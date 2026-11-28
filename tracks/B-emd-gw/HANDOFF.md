@@ -1,57 +1,54 @@
 # HANDOFF of B-emd-gw
 
-Written for a reader with no memory of the last session (lead of batch 40, wave 3, 2026-11-27
-23:26 PST to about 00:10: q0107 closed and partly judged; W5 found void; two analyses left running).
-Rewritten every session.
+Written for a reader with no memory of the last session (lead of batch 42, wave 3, 2026-11-28
+10:25 to about 11:15 PST). Rewritten every session.
 
-State in three lines: G0 and G1 are signed. G2 is HELD, NOT SIGNED (coord/GATES.md; decision
-0050). C2 reads FAIL in stage/G2/CHECKLIST.md and is now stated over the whole range (batch 40
-addendum at the end of its evidence). A second review limited to C2 follows this session.
+State in three lines: G0, G1 and G2 are signed (G2 pass with reservations, coord/GATES.md
+2026-11-28, decision 0051). The G3 scope is written (scope/SCOPE_G3.md) and awaits an independent
+review (outbox 20261128T185849Z); nothing of the production set may be queued before it.
 Owner: B-emd-gw, branch `track/B-emd-gw`, worktree `/data/haiyangw/nrpic/wt/B-emd-gw`.
 Run next: `cd /data/haiyangw/nrpic/wt/B-emd-gw && git merge --no-edit main && harness/bin/nrpic-ctx inbox && git status --short && harness/bin/nrpic-run status | grep -E "running|submitted"`
 
-Files to read first: `STATUS.md`; stage/G2/CHECKLIST.md item C2 (last paragraph, "Batch 40");
-`population/JOURNAL.md` entries 2026-11-27 19:36 (G8a-G8c), 23:35 (W5 void; W5b, W6), 23:55
-(outcomes so far); `stage/REVIEW-wave3.md` section "Batch 40"; `coord/DECISIONS/0050-track-b-g2-held.md`.
+Files to read first: `STATUS.md`; `scope/SCOPE_G3.md` (whole; items 7, 9, 10 are the plan);
+`population/JOURNAL.md` entries 2026-11-28 10:30 (predictions W5c, C1, C2), 10:33 (C1, C2), 10:40
+(prediction L0), 10:58 (W5c), 11:00 (L0 restart); `stage/REVIEW-wave3.md` section "Batch 42";
+`coord/DECISIONS/0051-*.md` item 1; `stage/G2/GATE_REVIEW.md` part 2 (P4, P5).
 
 `$S` = `/data/haiyangw/nrpic/scratch/B-emd-gw`.
 
-## Running at the end of the session (each must be read; none to be killed)
+## Running at the end of the session (both detached; neither to be killed)
 
 | What | How it is read |
 |---|---|
-| B-20261128-074111-e2fcd72: analyze_gr.py on q0107 (128^3, 8 ppc, Gamma driver) at t = 12, 14, 18, 21, two workers; started 07:41 UTC on a disk loaded by other owners (one 128^3 dump took 200-390 s instead of 13-35 s) | ended when `$S/B-20261128-074111-e2fcd72/run.log` has `# exit=`; then `harness/bin/nrpic-run finish B-20261128-074111-e2fcd72`; then the judgement, registered: `harness/bin/nrpic-run submit --kind scouting --gate G2 --package tracks/B-emd-gw/population --cores 1 --purpose "G8a, G8b, corollary" -- python3 tracks/B-emd-gw/population/scripts/judge_g8.py --gd8 $S/B-20261128-074111-e2fcd72/analysis_gr_p8gd.json --out '$NRPIC_RUN_DIR'`; read the JSON rows Pgd (G8a: within 1 per cent at a = 64, 100, 2 at 132; REFUTED outside 0.95-1.05), R8 against R1 (corollary: within 2 per cent of 0.950, 0.803, 0.643), Mr_gd8 at a = 141 against Mr_gd1 0.203 (G8b: at or below); look at judge_g8.png with the Read tool |
-| B-20261128-074116-363f95f: weyl_gauge.py splitx (W5b, W6), three workers, then two for the three 256^3 dumps (25-30 GB each); every dump chosen by its header time (files printed at the top of run.log) | when ended: finish; rerun judge_g8.py with `--weyl $S/B-20261128-074116-363f95f/weyl_splitx.json` (panel d); judge W6 (R8 against R1, median and larger-lapse half, a = 100, 132: refuted if \|R8-1\| >= 0.8 \|R1-1\| for both at 132) and W5b (M against R: refuted if every \|M-1\| < 0.5 \|R-1\| at 132); table keys R1_*, R8_*, Pgd_*, Pzs_*, M_* (the ratios of the B_ij B^ij statistics; take square roots for amplitudes) |
-| Initial data 256^3, eight per cell: B-20261128-030420-33ccdca (one core, since 19:04 PST, 30-55 h) | `tail $S/B-20261128-030420-33ccdca/run.log`; finish; I1-I4 (population/JOURNAL 2026-11-27 19:02); then the 256^3/8 ppc card member (command in git show a92d32519:tracks/B-emd-gw/HANDOFF.md, section 'The card member to queue'; decision 0050: not waited for) |
+| B-20261128-185816-4861ad2 L0: volume lapse (`lapse_volume = 1/3`, `lapse_harmonic = 0`) with the Gamma driver, 64^3, 8 ppc, sigma1 = 0.014, threaded v0.9 build, five threads, to t = 21.916; started 18:58 UTC. Pace at two threads was 27 s per cycle over 794 cycles; at five expect 2.5-5 h | `tail $S/B-20261128-185816-4861ad2/athena.log`; when run.log has `# exit=`: `harness/bin/nrpic-run finish <id>` if not finished; judge L0 (exit 0, no pop.guard.txt, t = 21.916) and L0b (<alpha>_V against a at t = 8; minimum lapse at t = 21 against q0070 B-20261127-232258-37c6773, indicative only) with a registered reader and a figure (read_constraints.py is a model: cstat columns 1, 12, 16; nrpic.hst column 16 is alpha_min) |
+| B-20261128-030420-33ccdca initial data 256^3, 8 ppc (one core, since 03:04 UTC, 30-55 h) | `tail $S/B-20261128-030420-33ccdca/run.log`; finish; I1-I4 (population/JOURNAL 2026-11-27 19:02); then M8 is step 4 of SCOPE_G3 item 9 (after the review; priority 2) |
 
-No card job of this owner is queued or running. q0107 is done and closed (0.774 card-h).
+No card job of this owner is queued or running. Card-hours this session: 0.
 
 ## What is established this session (registered; numbers with their runs)
 
-- q0107 = B-20261128-034731-640f4f4 closed (finish: completed, exit 0, 164 files, 88.2 GB hashed).
-  G8c HOLDS (0.7736 card-h). G8b guard part HOLDS (a = 141.7, STATUS DONE tlim, two SIGTERM cuts
-  continued, no exit 3).
-- W5 (B-20261128-040950-1404d91) is VOID: weyl_gauge.py's `split` mode took the 256^3 file index
-  for t; chain segment ends add dumps (headers: file 5 t = 4.484, 11 t = 9.195, 17 t = 14.164,
-  23 t = 19.414), so files 14, 18, 21 are t = 12, 15, 18. Its M_* ratios are not to be used (M_V
-  = 0.45 = (49/64)^3 gave it away). The 256^3 particle files have no extra dumps (22 files at
-  integer t), so the verifier's halo catalogues of that member are at the stated epochs.
-- First W6 rows (a = 49 only): eight per cell leaves the gauge ratio of the Weyl invariant
-  unchanged: I_B 0.9022 against 0.9021, median 0.9973 against 0.9976.
-- C2 written as measured over the whole range in CHECKLIST.md (mesh in the driven gauge met; zero
-  shift mesh not after a = 50; particle number zero shift met; gauge within 1.6 per cent only to
-  a = 49; invariant not met; particle number in the driven gauge: waiting for G8a).
-- Outbox: 20261128T075335Z__to-orch__g2-second-review-c2-ready-in-part.md.
+- W5c (B-20261128-182958-99fdfb5; judge B-20261128-185702-62d5af1, figure looked at): 256^3/128^3
+  of the Weyl statistics, Gamma driver, 1 ppc, dumps by header time: I_B 2.00, 1.80, 2.10, 2.19 at
+  a = 49, 64, 100, 132 (unresolved, excluded from G3); median 1.003, 1.009, 1.005, 1.035
+  (admitted); larger-lapse half 1.004-1.065 (excluded). (i), (ii) hold; (iii) failed, not refuted.
+- Constraints (B-20261128-183000-6803658): Mr at 8 ppc, Gamma driver, 0.0075, 0.0173, 0.0427,
+  0.0568 at a = 49, 64, 100, 132; C1 failed, not refuted; C2 held; G8b's constraint part holds.
+- G2 corrections of both reviews closed; C2 marked PASS (CHECKLIST.md); stage report regenerated
+  (harness FAIL only on 'runs', the 256^3 initial data running by design).
 
-## What G2 waits for
+## Decisions pending
 
-The second review limited to C2 (decision 0050 item 3). It can read G8a and W6 from the two runs
-above when they end. Do not reword condition (a) as met: it is not (batch 39, W2 failed, W4
-refuted), and at a = 49 the remainder does not fall with the sampling.
+- The independent review of scope/SCOPE_G3.md (orch). Then queue step 1 (L1) and step 2 (A2) at
+  priority 5 with `harness/bin/nrpic-queue add` (commit first), at most two entries of this owner.
+- A2 needs initial data at 128^3, 8 ppc, sigma1 = 0.028 (`population/scripts/run_gr_ic.sh 128 8
+  --nc 3.2 --sigma1 0.028 --seed 1 --ppc 2 --outer 36`, processors, one core; started detached
+  with setsid; the 0.028 data needed more outer iterations before, DESIGN.md section 9).
 
 Traps:
-- Pick dumps by the time in their header (`weyl_gauge.find_dump`), never by index, for any chain run.
-- 256^3 Weyl statistics need about 25-30 GB per worker; at most 2-3 workers.
-- The disk was saturated tonight; nrpic-run finish of a 30 GB run took 15 min, git status 30 s.
-- GR particle files carry the rest-mass weight (R25): use `--equal-mass` for halos.
-- Card runs only via `harness/bin/nrpic-queue add`; commit before adding; at most 6 cores.
+- Local runs die with the session that started them (both batch-40 analyses, exit -15): start
+  long runs with `setsid nohup harness/bin/nrpic-run submit ... &`. `nrpic-run stop` signals the
+  wrapper only: a detached athena child must then be ended by its process id.
+- Pick dumps by the time in their header (`weyl_gauge.find_dump`), never by index.
+- 256^3 Weyl statistics need 25-30 GB per worker and took 1500-1600 s each on a loaded disk.
+- GR particle files carry the rest-mass weight (R25): `--equal-mass` for halos.
+- Card runs only via `harness/bin/nrpic-queue add`; at most 6 cores (the 256^3 initial data hold one).

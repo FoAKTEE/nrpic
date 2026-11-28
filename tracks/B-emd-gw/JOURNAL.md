@@ -587,3 +587,36 @@ whole range in stage/G2/CHECKLIST.md (still FAIL); stage collect, verify, report
 to orch (20261128T075335Z). Card-hours used this session: 0.774 (q0107). Failed predictions: none
 newly judged as failed; W5 not judged (void run). G8a, its corollary, the constraint part of G8b,
 W5b and W6 are NOT judged yet: the second review or the next lead reads them (HANDOFF.md).
+
+## 2026-11-28 10:25-11:15 PST, lead of batch 42 (wave 3): G2 signed; G3 scope written before production; W5c and the constraint levels read
+
+commits 267e54b33..(this entry); runs B-20261128-183000-6803658, -182958-99fdfb5, -185702-62d5af1,
+-183546-b5c8d14 (stopped), -185816-4861ad2 (running).
+(1) G2 SIGNED, pass with reservations (decision 0051 item 1), recorded in STATUS, CHECKLIST (C2
+marked PASS with the second review's reading) and REVIEW-wave3 (batch 42). Corrections of both
+reviews closed: the stranded finish of B-20261128-074111-e2fcd72 committed; both batch-40 analyses
+ended with exit -15 when that session ended (recorded; R34); G8a, its corollary and W6 taken from
+the reviewer's runs. Inbox: release core-v0.9 acknowledged (uniform meshes keep v0.8 bytes).
+(2) G3 scope written and committed before any production run (scope/SCOPE_G3.md): statistic band
+strain h_B and R_rel (departure from the Newtonian similarity at equal stage); late numbers as
+Gamma-driver-gauge numbers with shift and lapse dependence beside them; Weyl statistics admitted
+only with a mesh ratio within 0.95-1.05; range a <= 132; eight per cell with Mr beside each late
+number; no halo-mass claim before M8; gauge leg = lapse condition (volume lapse) with L0-L4; the
+first-source three-mesh clause placed as F256 with F1, F2; criteria G3-1 to G3-8 with refutations;
+budget 24-36 card-h (32-52 with M8b) of 60, ordered by what can end the plan first (L1, A2, L4, M8,
+seeds, F256, A3, M8b). Science prediction written there: |R_rel| < 0.10 at a <= 32, refuted above
+with the slicing difference smaller. Independent review requested (outbox 20261128T185849Z).
+(3) Readings the scope needed first, each with its prediction committed before the run:
+- C1 FAILED, not refuted (Mr 8/1 ppc 0.201-0.287 at a = 49-132 against 0.25-0.45); C2 HELD
+  (Mr 256^3/128^3 at 1 ppc 0.875-0.902); G8b's constraint part holds (seen before the run).
+- W5c: (i) HELD (W5's valid rows repeat exactly), (ii) HELD (core-weighted I_B 1.80, 2.19 at
+  a = 64, 132: unresolved, excluded), (iii) FAILED, not refuted (median 1.035, larger-lapse half
+  1.065 at a = 132 against bounds 1.015, 1.03). Median admitted.
+- L0 started (prediction 10:40): first on two threads (27 s per cycle; stopped at cycle 48 to use
+  freed cores; its athena child had to be ended by pid), then B-20261128-185816-4861ad2 on five.
+Changed my mind about: the invariant as a whole is no gauge-free substitute in the cores at
+128^3 (its mesh error is five to ten times its gauge difference); only the bulk median carries a
+gauge-independent statement, and at a = 132 that statement is "the gauges differ by at most about
+3.4 per cent in amplitude", twice its mesh change at one per cell.
+Failed predictions on record: C1, W5c (iii). Card-hours used: 0. Open: L0, the 256^3 initial
+data, the scope review, A2's initial data (no core free this session).
