@@ -219,3 +219,73 @@ Predictions still open (written before the runs).
   cycle 3080 with particles of reason 5 counted at the deposit ending cycle 3079; their
   number may differ from the 288 of the serial build by a few (another order of the sums).
   Refuted by a stop on the fields or on the sources.
+
+## Entry 4, 2026-11-28 12:34 PST: threaded build, publication, card check queued; handoff
+
+- O1 HELD (run core-20261128-202420-76a97bc; threaded build `.work/build_omp_dr`, three
+  threads, 59 s): 55984 particles removed at cycle 3074, 288 of reason 5 at the deposit
+  ending cycle 3079, stop by the bound at cycle 3080; the printed history columns agree
+  with the serial build to 13 digits or more (E_max of row 3073: 3.041892766000157 against
+  3.041892766000139).
+- K (card check): NOT RUN. Queued in the shared queue as q0115 (label `core-dr-card`,
+  priority 2; eighth of ten waiting entries at 12:33 PST, five jobs of the account in the
+  Slurm queue, the cards held by another partition). No card time was used by this session.
+
+Published: `/data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/` with `athena_cpu`
+(sha256 0cfe10ee...), `athena_gpu` (4bf54986...), `athena_cpu_omp` (0e169130...), COMMIT
+(source 87da91ef1d04067f91cc8319a9dd19bafe532f31), SHA256SUMS, READY, `examples/`. Message to
+Track A: `tracks/core/outbox/20261128T203256Z__to-A-emd-pbh__deposit-adaptive-restart-fixed-use-core-deposit-restart.md`.
+
+### Handoff (for a reader with no memory)
+
+What this branch is. `core/deposit-restart` (worktree `wt/core-s6`) = main at 99daf1cd
+merged with `core/nrpic` at 63301bc5, plus one source change for release core-v0.10: new
+file `athenak/src/particles/nrpic_depstate.cpp` and hooks in nine files (lines in
+`tracks/core/interfaces/deposit_restart.md` section 8). It does four things: (1) a run with
+`deposit_adaptive` continued from a restart file written by this build repeats the
+uninterrupted run (block `NRPDEP01` in `<rst>.prt`); (2) a particle at which the
+reconstructed metric gives no finite Lorentz factor is not deposited and is removed (reason
+5; above `<particles> badmetric_max`, 100 when absent, the run stops with status 3); (3) the
+guard tests the deposited sources; (4) `<particles> interp_lapse_bound = true` keeps the
+lapse at a particle within the eight cell values around it (off when absent).
+
+State of the evidence. Processors: every prediction of entries 1 to 3 judged (held: R1,
+R2, R3, M2, G1, GA, GA3, L2, B, C1, F1, O1; held but for one statement: M1, L1). Byte
+regression against core-v0.9: 75 of 75. Card: not checked.
+
+What the lead has to do.
+1. When q0115 has run: `harness/bin/nrpic-queue show q0115` gives the run id; close the run
+   (`harness/bin/nrpic-run finish <run id>`), then
+   `harness/bin/nrpic-run submit --kind scouting --gate G2 --purpose "card check of
+   deposit-restart" -- python3 tracks/core/analysis/deposit_restart/dr_card_check.py --run
+   /data/haiyangw/nrpic/scratch/core/<run id> --out '$NRPIC_RUN_DIR'`, look at `fig_card.png`,
+   and write the verdict (K1 to K4) into READY and into this journal. If it was preempted:
+   `harness/bin/nrpic-queue retry q0115`.
+2. Merge the branch into `core/nrpic` (no conflict expected: the source of `core/nrpic`
+   equals main's), rebuild, repeat the byte regression, and take section 1 of the interface
+   text into the changelog of core-v0.10.
+3. Tell Track A when the release exists (decision 0054 item 2: it reruns what a gate rests
+   on).
+
+What is not done, plainly.
+- The card build is untested on a card.
+- Several MPI ranks: not run; the restart block is not written there, so the defect of
+  item 2 stays on several ranks.
+- The lapse test is Track A's file only; no processor deck with a known lapse profile was
+  written, so "undershoot" is shown against the cell values, not against an exact lapse.
+- No bound on the reconstructed metric gamma_ij (its determinant of -20 at the centre is
+  the same overshoot): the removal of item 1 takes its place.
+- A particle whose Lorentz factor is finite but below one is still deposited.
+- The cause of the stop of Track A's coarse member (the collapse the mesh does not resolve)
+  is untouched: with the removal it stops at cycle 3080 by the bound or at 3083 on the
+  fields, with the bounded lapse at 3078.
+- `tracks/core/STATUS.md`, `HANDOFF.md`, `CHANGELOG.md` and `NEXT_SOURCE.md` are the lead's
+  and were not changed.
+
+Errors of this session, on record: the first small-deck run (core-20261128-195730-c5b29ef)
+is closed as failed with exit 2 because its script was edited while it ran (its groups R
+and M1 had finished and are used); the second (core-20261128-195919-f73127a) printed exit 0
+for runs that had ended with status 3 (the status was read after a command substitution)
+and could not start the bound test from the command line; both were repeated
+(core-20261128-195949-e985048, core-20261128-201626-f6c0fa7).
+Processor time: about 0.5 core-hours of runs and four builds; at most six cores at a time.
