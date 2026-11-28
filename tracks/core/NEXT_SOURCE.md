@@ -46,9 +46,11 @@ of tracks are theirs unless a core run id is given.
      particle counted; whether the run then passes 48.14 depends on the growth at the
      centre (item 5), not on this fix. Byte regression 75 of 75 (no regression set-up has
      such a particle) [TO VERIFY by the run].
-2. **Defect (pending the outcome of RS, run core-20261128-184151-393d854): with
-   `deposit_adaptive = true` a run continued from a restart file is not the uninterrupted
-   run.** Track A's S1L (box deck, CIC, `deposit_adaptive`) continued on a card from
+2. **Defect: with `deposit_adaptive = true` a run continued from a restart file is not the
+   uninterrupted run** (test RS, run core-20261128-184151-393d854, reader
+   core-20261128-185441-e0bfaae: from S1L's file at t = 50 the continued run has E_max 22 per
+   cent off at the first row and alpha_min 1.2e-8 off at the second, on core-v0.6 and core-v0.9
+   alike; with `deposit_adaptive = false` every column repeats within 1e-13). Track A's S1L (box deck, CIC, `deposit_adaptive`) continued on a card from
    `rst/peak.00001.rst` at t = 50 differs from its own uninterrupted evolution by ~1e-3 in
    alpha_min from the first row (A's inbox 34).
    - Where: the level cap of each particle comes from the density of the previous deposit,

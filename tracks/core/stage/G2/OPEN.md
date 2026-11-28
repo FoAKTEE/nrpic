@@ -71,8 +71,10 @@ merge, then about 4.5 card-hours).
 Found in batch 42 (not gate items, but defects of the release): a non-finite Lorentz
 factor in the deposit writes NaN into E and S_ij silently and the guard does not test the
 sources (Track A's coarse member; runs core-20261128-183043-e270622,
-core-20261128-184203-896492d); a run with `deposit_adaptive` may not be continued exactly
-from a restart file (test RS, run core-20261128-184151-393d854). Both in `NEXT_SOURCE.md`
+core-20261128-184203-896492d); a run with `deposit_adaptive` is not continued exactly from
+a restart file (test RS, run core-20261128-184151-393d854, reader
+core-20261128-185441-e0bfaae: E_max 22 per cent off at the first row; without the adaptive cap
+round-off). Both in `NEXT_SOURCE.md`
 items 1 and 2.
 
 ## Release core-v0.8 (2026-11-26, batch 27): what it closes and what it adds

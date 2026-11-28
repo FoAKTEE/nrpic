@@ -2953,3 +2953,37 @@ changes only through the excision), tlim 49.0, threaded v0.9 build, 3 threads.
   holds no non-finite value at cycle 3080, and the run passes t = 48.5 without a guard
   stop. Refuted by a stop before 48.5. A stop between 48.5 and 49 would say that the growth
   at the centre (the gauge) ends the run even without the particles there.
+
+### Outcome RS (19:56Z): S1L's restart step is the adaptive level cap, not round-off
+
+Run core-20261128-184151-393d854 (three pairs from S1L's `rst/peak.00001.rst`, one core
+each; B continued from A's file of cycle 5388); reader core-20261128-185441-e0bfaae
+(`fig_rs.png` looked at: three panels, relative difference continued against straight per
+column, cycles 5389 and 5390; the axis prints them as -1 and 0 with an offset of 5390).
+- **RS1 HOLDS** (n6, core-v0.6, `deposit_adaptive = false`): every compared column within
+  1e-13: int_E 4.8e-16, mean_K 2.1e-14, alpha_min, alpha_max, E_max, sum_mW and time
+  identical. At t = 50, in the collapsing box, a processor run of this deck without the
+  adaptive cap continues from a restart file at round-off.
+- **RS2 HOLDS in its first clause, not in the timing of its second** (a6, core-v0.6, deck
+  as is): at the first row after the restart (cycle 5389) E_max differs by 22 per cent
+  (2.4497e-4 continued against 3.1365e-4 straight) and int_E by 7.9e-13, while alpha_min is
+  still identical (the first step runs on the step densities restored from the file); at
+  the second row (5390) alpha_min differs by 1.2e-8 relative (0.881157895 against
+  0.881157885) and mean_K by 8.9e-10. I had predicted alpha_min > 1e-10 at the first row:
+  it comes one row later, for the reason just named.
+- **RS3 HOLDS** (a9, core-v0.9 processor build, deck as is): the same numbers as a6 to the
+  last printed digit; the release keeps the defect.
+- Cause, named after a run in which it could have failed [VERIFIED by the n6/a6 pair and
+  by reading `nrpic.cpp` 775-791, 890-912, 1658-1666 and `nrpic_io.cpp` 1290-1313]: with
+  `deposit_adaptive` the level cap of each particle is taken from the previous deposit,
+  which the restart file does not hold; after a restart the caps come from a deposit at
+  the lowest level, so the first deposits put the collapsing matter on coarser clouds (the
+  E maximum 22 per cent lower) and the solution departs from the uninterrupted one at
+  once. It is a defect of the restart, not the growth of round-off and not the card path.
+  Its size on the card (A's ~1e-3 in alpha_min) is what the same departure grows into in
+  the collapsing state [JUDGEMENT; the processor pair covers two cycles].
+- Consequence for the tracks [JUDGEMENT]: every chain with `deposit_adaptive = true`
+  (Track A's boxes S1L, P0L6 and their kin) takes a source perturbation of order the cap
+  change at each continuation; continuations do not repeat an uninterrupted run. Decks
+  without the adaptive cap are not affected (n6). Fix proposed: `NEXT_SOURCE.md` item 2
+  (write the previous deposit into the restart file).
