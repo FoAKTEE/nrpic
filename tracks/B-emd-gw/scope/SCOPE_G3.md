@@ -182,8 +182,9 @@ strain and do not fall from 64 to 128 cells, and no 256-cell member exists
 
 Everything at L = 8, nc = 3.2, seed 1, Gamma driver (shift_Gamma 0.75, shift_eta 1.0, shift and
 lapse advected: q0107's deck and overrides),
-release core-v0.9 (compare members only within one build: v0.9 changes deposits at level faces,
-not this uniform mesh, but the rule holds), eight particles per cell, to t = 21.916, Z4c dumps
+release core-v0.9 (uniform meshes keep the bytes of core-v0.8, orch outbox
+20261128T085017Z, so the v0.8 members q0060 and q0107 compare with v0.9 members; the rule to
+compare within one build holds for anything refined), eight particles per cell, to t = 21.916, Z4c dumps
 every 0.25 in t in double precision. Costs from measured members: 128^3/8 ppc 0.774 card-h
 (q0107); 256^3/8 ppc 12.2 card-h, 8.0-16.4 by the particle-cost band (mem_fit,
 B-20261128-030350-19295a4) [VERIFIED]. Order is by what could end the plan first.
