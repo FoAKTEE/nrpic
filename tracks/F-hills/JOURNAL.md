@@ -1659,3 +1659,38 @@ we can afford, and G2's "passage at a second resolution" then reports a resoluti
 outcome, not a confirmed one (decision 0053 item 2: the outcome rests on one mesh). Horizon numbers
 of this member come from the core-v0.5 finder without polishing (R25): quoted with hrms; the
 polished re-search on its restart files waits for the cross-build check of part 2.
+
+C2's continuation is queued as q0113 (label F-C2-to200, priority 2, `continue_chain.sh --reopen
+F-20261126-131751-89eaff8 23 --extra-input .../fastflow_diag.athinput`; dry run checked the deck and
+the executable byte-identical with the chain's, newest restart hills.00072.rst; the build that wrote
+its restart files, core-v0.5 card build bc-ak05-gpu). Not yet dispatched at 10:40 PST.
+
+### Prediction F42 before the finder-branch test on A2's restart files (processors)
+
+Question (F1, decision 0053 item 3): which of the heavy hole's finder branches of 86.6-133 M is the
+apparent horizon. The summary of finder 2 holds an upper branch (hrms below 1e-6, median 1.004216 by
+the verifier's count) and lower branches (hrms 1e-4 to 6.5e-4). Core has NOT tested a core-v0.5
+restart file under a later build (outbox 20261128T021500Z item 3, carried over to core-v0.9 in
+20261128T074000Z): its suggested check comes first and is part of this run.
+Script `stage/review_wave3/b42_finder_branches.py` (registered run below): reads time and cycle from
+the headers of A2's restart files, takes the files nearest 90, 110 and 128 M, and continues each for
+ONE cycle on processors (6 threads; outputs other than history, trackers and finder switched off;
+member finders 0 and 1 stopped; finder 2 searched at that cycle, `find_every = 1`):
+  X5 / X9: threaded processor builds of core-v0.5 and core-v0.9, the deck's finder settings
+           unchanged (mass_tol_2 1e-5, no polishing), file at 110 M (the cross-build check);
+  P9: core-v0.9, `polish_iterations_2 = 100`, at all three files;
+  T9: core-v0.9, `mass_tol_2 = 1e-9`, `flow_iterations_2 = 4000`, at all three files.
+- (F42-1) X5 and X9 agree: finder 2's area mass and summary mass to 1e-10 (relative), the same
+  flow-iteration count, and the history row after the cycle to 1e-12 relative (threaded reductions
+  only). Refuted by a larger difference: then core-v0.9 does not read the core-v0.5 file the same
+  way, P9 and T9 are not used, and the test is redone with the core-v0.5 build and the tight rule.
+- (F42-2) P9 lands on the UPPER branch at each of the three times: summary mass within 3e-5 of the
+  median of the in-run rows with hrms below 1e-6 within 1 M of that time, with hrms below 1e-6.
+  Refuted if P9's mass lies nearer a lower-branch row (hrms above 1e-4) than that median, or its
+  hrms exceeds 1e-5 [then the decision of F1 by the summary's residual is wrong].
+- (F42-3) T9 agrees with P9 within 1e-6 in mass at each time (core's card check: 6.3e-8). Refuted
+  by a larger difference.
+- (F42-4) No branch prediction for X5/X9 (the unpolished rule stopped early in the run on both
+  branches) [JUDGEMENT].
+- (F42-5) Cost: each case below 30 min on 6 threads and 150 GB of memory. Refuted by a case that
+  takes longer than 45 min or is killed for memory.
