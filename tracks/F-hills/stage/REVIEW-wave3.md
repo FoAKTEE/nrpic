@@ -453,3 +453,21 @@ D35-1..9 judged in JOURNAL batch 41: eight met, D35-1 failed in its segment coun
 | OPEN item 1, the 200-M clause (0048 item 2(a)) | MET (batch 41) |
 | GATE_REVIEW 6 item 8, `--full` checksum pass | RUNNING (log `scratch/F-hills/tmp/stage-verify-full-G1-20261128-080654.log`) |
 | GATE_REVIEW 6 item 7, C17: note v3 with the passage | not done; written once from the record to 200 M (next session) |
+
+## Batch 42 (2026-11-28, lead): no helper package; G1 signed; checks of the lead's own records
+
+No helper finished since batch 41. Checked from the artefacts, not from reports:
+- The full checksum pass of G1 (pid 1346011) ended PASS: `[checksums] PASS 3915 output files:
+  3915 hashed again (bytes read, 2039.15 GB), 0 taken from the cache`, 0 failed checks (log
+  `scratch/F-hills/tmp/stage-verify-full-G1-20261128-080654.log`); VERIFY_RESULTS committed
+  (5f1f2e3db). G1 is SIGNED by the orchestrator, pass with reservations (decision 0053,
+  coord/GATES.md, tag `stage/F-hills/G1-pass-20261128`). Regenerating STAGE_REPORT.md now gives
+  "FAIL" only because the verify commit predates main's merge (files changed since: coord/, the
+  HANDOFF); the report was left as signed, not regenerated.
+- WRONG in my own HANDOFF of batch 41: "C2 stopped at its cap". C2's `chain/events.log` and
+  `chain/segment`/`uncounted` show 27 attempts, 18 uncounted, 9 counted of the cap 24; it ended
+  FAILED by the Slurm submission I/O error at 04:17 PST 2026-11-27, as A2 did (corrected in
+  RISKS R26, JOURNAL batch 42).
+- NOT JUDGED BEFORE, seen now: fig_b11_passage (F-20261127-232940-3f652bf) shows the m/12 member
+  off the m/16 track before 107 M (RISKS R28); prediction C42 for its continuation says what
+  would refute the m/16 fates.

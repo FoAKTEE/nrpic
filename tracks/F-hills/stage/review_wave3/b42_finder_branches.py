@@ -159,7 +159,8 @@ def figure(res, out):
     times = sorted({c["rst"]["time"] for c in res["cases"].values()})
     if not times:
         return
-    fig, axes = plt.subplots(1, len(times), figsize=(3.3 * len(times), 3.2), squeeze=False)
+    fig, axes = plt.subplots(1, len(times), figsize=(3.6 * len(times) + 1.2, 3.4), squeeze=False)
+    fig.subplots_adjust(left=0.13, right=0.84, bottom=0.16, top=0.88, wspace=0.42)
     mk = {"X5": ("s", fs.PAL.get("red", "C3")), "X9": ("D", fs.PAL.get("orange", "C1")),
           "P9": ("o", fs.PAL.get("blue", "C0")), "T9": ("^", fs.PAL.get("green", "C2"))}
     for ax, t0 in zip(axes[0], times):
@@ -175,25 +176,68 @@ def figure(res, out):
             m, col = mk.get(name.split("@")[0], ("x", "k"))
             ax.plot([r[1]], [r[2]], m, color=col, ms=8, mfc="none", mew=1.6,
                     label=f"{name.split('@')[0]} hrms {r[8]:.1e}", zorder=3)
+        ax.ticklabel_format(axis="y", useOffset=False)
         ax.set_xlabel(r"$t\ [M]$")
         ax.set_title(f"restart at {t0:.2f} M", fontsize=9)
         ax.legend(fontsize=6, loc="best")
     axes[0][0].set_ylabel("finder 2 mass (summary col. 3)")
     if "sc" in locals():
-        cb = fig.colorbar(sc, ax=axes[0].tolist(), shrink=0.85)
+        cax = fig.add_axes([0.87, 0.16, 0.018, 0.72])
+        cb = fig.colorbar(sc, cax=cax)
         cb.set_label(r"$\log_{10}$ hrms (in-run search)")
     fs.save(fig, os.path.join(out, "fig_b42_finder_branches"))
     plt.close(fig)
 
 
+def judge(res):
+    """F42-1..3 of JOURNAL batch 42 from the stored results."""
+    out = {}
+    last = {n: (c["summary_rows"][-1] if c["summary_rows"] else None) for n, c in res["cases"].items()}
+    st = {n: (c["status_rows"][-1] if c["status_rows"] else None) for n, c in res["cases"].items()}
+    if last.get("X5@110") and last.get("X9@110"):
+        a, b = last["X5@110"], last["X9@110"]
+        out["F42-1"] = {"mass_rel": abs(a[2] - b[2]) / b[2], "hrms_X5": a[8], "hrms_X9": b[8],
+                        "area_mass_rel": (abs(st["X5@110"][6] - st["X9@110"][6]) / st["X9@110"][6]
+                                          if st.get("X5@110") and st.get("X9@110") else None),
+                        "iters": [st["X5@110"][4] if st.get("X5@110") else None,
+                                  st["X9@110"][4] if st.get("X9@110") else None]}
+    for tag in ("90", "110", "128"):
+        p, t = last.get(f"P9@{tag}"), last.get(f"T9@{tag}")
+        c = res["cases"].get(f"P9@{tag}") or res["cases"].get(f"T9@{tag}")
+        if not c:
+            continue
+        w = res["windows"].get(f"{c['rst']['time']:.4f}", {})
+        up = (w.get("upper_mass") or {}).get("median")
+        lo = (w.get("lower_mass") or {})
+        d = {"t": c["rst"]["time"], "upper_median": up, "lower": lo}
+        if p:
+            d.update(P9_mass=p[2], P9_hrms=p[8], P9_minus_upper=(p[2] - up) if up else None)
+        if t:
+            d.update(T9_mass=t[2], T9_hrms=t[8])
+        if p and t:
+            d["T9_minus_P9"] = t[2] - p[2]
+        out[f"F42-2/3@{tag}"] = d
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--replot", action="store_true",
+                    help="redraw the figure and write the judgement from the stored JSON")
     ap.add_argument("--cases", default="X9@110,X5@110,P9@110,T9@110,P9@90,T9@90,P9@128,T9@128")
     ap.add_argument("--threads", type=int, default=6)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     js = os.path.join(a.out, "b42_finder_branches.json")
+    if a.replot:
+        with open(js) as f:
+            res = json.load(f)
+        figure(res, a.out)
+        with open(os.path.join(a.out, "b42_judge.json"), "w") as f:
+            json.dump(judge(res), f, indent=1)
+        print(json.dumps(judge(res), indent=1))
+        return 0
     table = rst_table()
     res = {"restart_files": table, "cases": {}, "windows": {}}
     summ = os.path.join(RUN_A2, "hills.horizon_summary_2.txt")
