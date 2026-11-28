@@ -2987,3 +2987,19 @@ column, cycles 5389 and 5390; the axis prints them as -1 and 0 with an offset of
   change at each continuation; continuations do not repeat an uninterrupted run. Decks
   without the adaptive cap are not affected (n6). Fix proposed: `NEXT_SOURCE.md` item 2
   (write the previous deposit into the restart file).
+
+### Correction to the GA reading of 18:45Z (20:00Z)
+
+I wrote that the lapse at the centre (0.27-0.34 on the mesh) is above alpha_exc 0.1, "so
+the particles at the centre are not excised". Wrong: the history of D1 (and of A's card run
+RT2a-A, the same numbers to 1e-14) shows n_excised 0 at cycle 3073, 55984 at 3074, 59248 at
+3075, 61072 at 3081; np falls from 77704 to 18456. The excision rule tests the lapse of the
+metric reconstructed at each particle (`nrpic.cpp` 538-542, `met(0, x, ap)`, with `interp =
+bspline`), and that lapse fell below 0.1 for 55984 particles while no mesh value was below
+0.34 (z4c dumps of D1, smallest alpha 0.342 at 3073). So the reconstruction near the steep
+centre undershoots the mesh values strongly [JUDGEMENT from these two numbers; not isolated
+by a run], and the non-finite W at cycle 3080 is most likely the same reconstruction giving
+an indefinite metric for one of the 18456 particles left. The E maximum of the centre falls
+from 3.04 to 0.012 over cycles 3073-3075 (the excision), which my reader showed but I had
+not explained. `NEXT_SOURCE.md` item 6 corrected; item 1 stands (a non-finite W must not
+reach the sources, and the guard must see the sources).

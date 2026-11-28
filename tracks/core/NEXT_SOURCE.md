@@ -82,9 +82,13 @@ of tracks are theirs unless a core run id is given.
 
 6. **The lapse inside a collapsed region and around a hole** (W30; gates: Track D G2/G3 with
    `lapse_leak`; now also Track A's coarse member): the relaxed lapse is pulled back towards
-   one inside a horizon (A's RT2a-A: alpha 0.27-0.34 at the origin at t = 48, above
-   `alpha_exc` 0.1, so the particles there stay, and |A_ij| at the origin grows 2-3 times
-   per cycle before the stop; reader core-20261128-184203-896492d). `lapse_leak_hole` needs
+   one inside a horizon (A's RT2a-A: the smallest lapse on the mesh 0.27-0.34 at the origin
+   at t = 48, and |A_ij| at the origin grows 2-3 times per cycle before the stop; reader
+   core-20261128-184203-896492d). Linked to item 1: the lapse excision (`alpha_exc` 0.1)
+   removed 55984 particles at cycle 3074 although no mesh value of the lapse was below 0.34
+   (RT2a-A's history and D1 agree), so the metric reconstructed at the particles undershoots
+   the mesh values near the steep centre (`interp = bspline`) [JUDGEMENT; not isolated by a
+   run]; the same reconstruction gives the non-finite W of item 1. `lapse_leak_hole` needs
    a tracked puncture and does not act here. Design work (candidates a-c in
    `interfaces/REQUESTS_WAVE3.md` W30, plus switching the leak off inside a found horizon);
    larger than two hours.
