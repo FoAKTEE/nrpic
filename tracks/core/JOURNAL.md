@@ -2745,3 +2745,21 @@ core-v0.9 passes its card check; the release records follow.
   in batch 17), q0086 superseded.
 - Not done this session: the row-4 note section; G2 package items. Card time used: none
   queued (q0094's 0.0067 card-hours were queued in batch 35). Processors: one analysis.
+
+## 2026-11-28T18:28Z (10:28 PST), session core-lead-42 (batch 42): round without source change
+
+Merged main (c6f70d6a; tag core-v0.9 on ad54460e, merge 226e8ab4). Pause flag absent. Task:
+(1) Track A's two messages (inbox 34, 36): the guard stop of its coarse member RT2a-A and
+the 1e-3 restart difference of S1L; (2) the G2 lacks with costs and one queue entry; (3)
+byte comparison of the release builds of core-v0.9; (4) NEXT_SOURCE.md after core-v0.9.
+
+### Prediction V9 (before the run)
+
+- **V9** `.work/build_cpu_v09/src/athena` (sha256 c4e4f66d..., built 2026-11-28 00:31 PST
+  from main after the merge 226e8ab4; `git diff ad54460e core-v0.9 -- athenak/src python
+  problems scripts docs` empty, and the clerk records the same for 226e8ab4) against
+  core's published `scratch/core/exe/core_nrpic_v09/athena_cpu` (b7a48e9a...),
+  `regress_v04.py`, twelve set-ups: 75 of 75 items identical, classes a, b, a+b, other
+  empty. Refuted by any item that differs or is missing. The card build
+  `.work/build_gpu_v09` (1c4e9b4b...) does not run on processors and is not compared by
+  this run.
