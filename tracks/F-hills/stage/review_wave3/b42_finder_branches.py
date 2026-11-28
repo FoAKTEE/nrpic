@@ -225,13 +225,15 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--replot", action="store_true",
                     help="redraw the figure and write the judgement from the stored JSON")
+    ap.add_argument("--src", default=None,
+                    help="with --replot: directory holding b42_finder_branches.json (default --out)")
     ap.add_argument("--cases", default="X9@110,X5@110,P9@110,T9@110,P9@90,T9@90,P9@128,T9@128")
     ap.add_argument("--threads", type=int, default=6)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     js = os.path.join(a.out, "b42_finder_branches.json")
     if a.replot:
-        with open(js) as f:
+        with open(os.path.join(a.src or a.out, "b42_finder_branches.json")) as f:
             res = json.load(f)
         figure(res, a.out)
         with open(os.path.join(a.out, "b42_judge.json"), "w") as f:
