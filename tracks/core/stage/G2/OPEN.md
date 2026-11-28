@@ -8,6 +8,73 @@ release core-v0.5, the release core-v0.4, and the list written after the wave-1
 integration (2026-11-15, below, with its numbering kept; items that a release changes
 are named in the section of that release).
 
+## State after release core-v0.9 (2026-11-28, batch 42, session core-lead-42): what G2 lacks, item by item, and what each costs
+
+**Is G2 met? No.** `CHECKLIST.md`: 13 PASS, 5 FAIL (C1, C2, C6, C7, C12), unchanged by
+core-v0.8 and core-v0.9 (no release changed a ladder verdict). Card budget of G2: 20.72
+used, 19.18 left of 40 card-hours (`nrpic-run budget`, 2026-11-28). Costs below are
+[JUDGEMENT] unless a run is named.
+
+1. **Ladder row 3, oblate and prolate collapse (C1, C7): PARTIAL.**
+   - Prolate: horizon at the paper's 32 M at M/16 and M/8 (32.00, 32.25 M), largest M_AH
+     0.967 and 0.957, the deficit falling with resolution; a third resolution needs more
+     than one card (wave 2, `verify/LADDER.md` row 3). Cost: no third resolution on one
+     A100; what remains is a reading of the two (a Richardson estimate of the deficit, no
+     card, about 30 min) and a ruling that two resolutions with a falling deficit suffice
+     for the row.
+   - Oblate: no component in any release. The branch `core/oblate` (tip 4f01a81f,
+     2026-11-20) is not merged; its card run core-20261119-144923-1a7c274 took 0.557
+     card-hours for M/4 and M/8 to 55 M (first horizon 41.875 M at M/8, not judged by the
+     lead). Cost: the merge by the lead (merge main, T1, T2, byte regression 75 items,
+     publish; about 1.5 h of processors, no Fable), the M/4 and M/8 runs again on the
+     merged build (0.56 card-hours), a third resolution M/16 for convergence (about 4
+     card-hours by the factor 8 from M/8, a chain). Queue: nothing yet (the merge comes
+     first; `NEXT_SOURCE.md` item 7).
+2. **Ladder row 4, cluster stability threshold (C1, C7): PARTIAL.** Bracket
+   (0.7175, 0.726875) by the 300-M rule (`verify/LADDER.md` row 4, fourth reading);
+   beyond the window every model from 0.605 to 0.73625 collapses by 421 M, and 0.755
+   survives 600 M while its central lapse drifts (50-M means of alpha_c/alpha_c^eq 0.858
+   member, 0.802 control at 550-600 M; fates core-20261128-021941-61b61a1). What it lacks
+   and what each costs:
+   (a) a criterion that does not depend on the window: a drift-rate reading of the fates
+   runs that exist (`windows_50M` of `row4_fate.json`), no card, about 1 h;
+   (b) the cause of the drift, particle noise or scheme: one control at y_c = 0.755 with
+   4 x 10^4 particles on M/8 to 300 M, about 1 card-hour (0.64 card-hours per 300 M at
+   10^4 particles, runs core-20261126-021633-50968b9 and core-20261126-110234-a72e07c; the
+   particle share of the cost is not measured), or first Track C's controls at 10^4 and
+   10^6 (reading, no card);
+   (c) P14 (joins) in `row4_fate.py`, about 20 min; (d) the fourth reading in note section
+   III D and `fig_row4_m8.py`, about 30 min. Queue: nothing this batch.
+3. **Three-way convergence on one coupled set-up (C2): FAIL.** Each direction exists on a
+   different set-up (`verify/figs/convergence_three_way.png`). Chosen now: the
+   Oppenheimer-Snyder collapse of row 2 (exact solution; 0.088 card-hours to 25 M,
+   regression O core-20261115-065901-3629622). First job queued in batch 42 (priority 2,
+   entry @QID@): N/4, N, 4N (2176, 9328, 36137 lattice particles), one level fewer, shift
+   damping 1 instead of 2, about 0.5 card-hours; set-up run core-20261128-184444-353f6cf,
+   prediction C2-OS (`JOURNAL.md` 2026-11-28T19:20Z). Then: one level more (num_levels 9;
+   cost from the first job's timing, 0.3 to 1.4 card-hours) and a reader of M_AH and the
+   formation time against the exact solution (about 1 h, no card).
+4. **Reproducibility package (C6): FAIL.** Last verify (batch 11, clean export of
+   c4a041dc) failed only on runs still open then; those chains are closed now (q0030-q0033,
+   q0059). Cost: one `nrpic-stage verify` with the rerun on a clean export (processors,
+   about 1 h, no card); the pre-program directories of rows 2 and 4 (inventoried by sha256,
+   `verify/preprogram/README.md`) need a waiver line from orch or a rerun of those rows on a
+   release (the C2 job above reruns the row-2 deck at N on core-v0.9).
+5. **Package documents (C12): FAIL.** No REVIEW.md (the lead's reviews are in
+   `RELEASE-v0.4.md` to `RELEASE-v0.9.md` and merge commits) and no SCOPE.md (core's scope is
+   sheet 9.3 and charter item 1). Cost: about 30 min, no card.
+
+Order by cost against effect: C12 and C6 (no card, about 1.5 h together), C2 (queued,
+then one more job), row 4 (a, c, d without a card; b about 1 card-hour), row 3 (the oblate
+merge, then about 4.5 card-hours).
+
+Found in batch 42 (not gate items, but defects of the release): a non-finite Lorentz
+factor in the deposit writes NaN into E and S_ij silently and the guard does not test the
+sources (Track A's coarse member; runs core-20261128-183043-e270622,
+core-20261128-184203-896492d); a run with `deposit_adaptive` may not be continued exactly
+from a restart file (test RS, run core-20261128-184151-393d854). Both in `NEXT_SOURCE.md`
+items 1 and 2.
+
 ## Release core-v0.8 (2026-11-26, batch 27): what it closes and what it adds
 
 - Closes restart defects a (conservation record) and b (repeated history headers) of
