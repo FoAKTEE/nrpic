@@ -173,7 +173,8 @@ centre is the same overshoot in the metric); a processor deck with a known lapse
 | B byte regression of the final build against `.work/build_cpu_v09`, twelve set-ups | core-20261128-200641-0de5456, figure core-20261128-201305-11d4333 | 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10); classes a, b, a+b, other empty: REGRESSION PASS. B HELD |
 | C1 restart files across the two formats, small deck | core-20261128-201225-dd976ee | core-v0.9 continues from this build's file (with the block), this build from core-v0.9's file (without): both histories equal core-v0.9 continued from its own file byte for byte. C1 HELD |
 | F1 the small decks again on the final build | core-20261128-201626-f6c0fa7, reader core-20261128-201834-9c460e3 | the outcomes of R, M1, M2, G1 repeat; the history files of R (new build, adaptive and fixed, A and B), of M1 and of M2 equal those of the first build byte for byte. F1 HELD |
-| K card check | RESULT_K |
+| O1 Track A's reproducer on the threaded build, three threads, no new option | core-20261128-202420-76a97bc | 55984 removed at cycle 3074, 288 particles of reason 5 at the deposit ending cycle 3079, stop by the bound at cycle 3080: as the serial build (history columns equal to 13 digits or more). O1 HELD |
+| K card check (`analysis/deposit_restart/card.list`, judge `dr_card_check.py`) | shared queue entry q0115 (label core-dr-card, priority 2) | NOT RUN at the end of the session: the cards were held by another partition. The card executable is built and untested on a card |
 
 Figures (looked at): `fig_small.png` of core-20261128-200012-4160af9, `fig_ga.png` of
 core-20261128-200341-3003933, `fig_s1l.png` of core-20261128-201135-0de7f64,
