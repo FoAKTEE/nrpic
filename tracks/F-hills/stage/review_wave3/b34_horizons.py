@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Horizons of the passage A2 from 133 M (lead, batch 34): what the finders' status files say
-(found or not, reason, flow iterations, mean expansion), the heavy hole's two branches (verifier
+(found or not, reason, flow iterations, status column 10 = surface integral of H), the heavy hole's two branches (verifier
 finding F1), m1's merger with M, m2's fate, against the tracker positions and the Newtonian
 three-body orbit from the same deck. Predictions D34-1 to D34-4 and C25-1, C25-2 (JOURNAL.md).
 
@@ -221,10 +221,10 @@ def main():
     ax.set_ylabel(r"area mass [$M$]")
     ax.legend(fontsize=6)
     ax = axs[3]
-    ax.semilogy(s2["t"][f2], np.abs(s2["hmean"][f2]), ".", color=fs.PAL["blue"], ms=1.5, label="finder 2 |mean expansion|")
+    ax.semilogy(s2["t"][f2], np.abs(s2["hmean"][f2]), ".", color=fs.PAL["blue"], ms=1.5, label="finder 2 |status col. 10| (surface integral of H)")
     ax.semilogy(s1["t"][f1], np.abs(s1["hmean"][f1]), ".", color=fs.PAL["orange"], ms=1.5, label="finder 1")
     ax.semilogy(s0["t"][f0], np.abs(s0["hmean"][f0]), ".", color=fs.PAL["red"], ms=1.5, label="finder 0")
-    ax.set_ylabel("|mean expansion| (found)")
+    ax.set_ylabel("|integral of H over the surface| (found)")
     ax.set_xlabel(r"$t$ [$M$]")
     ax.legend(fontsize=6)
     for a in axs:

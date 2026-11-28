@@ -3,7 +3,9 @@
 Batch 35 (gate review of G1, GATE_REVIEW.md section 6 item 7): two items now exist in a release:
 the tracker file kept and appended on a continued run (core-v0.8; before it, the track's wrapper
 that keeps the tracker copies) and the status file of each horizon search with its found flag,
-reason and mean expansion (`<fastflow> diagnostics`, core-v0.5; read in the passage from 133 M).
+reason and status column 10, the surface integral of the expansion (named `mean_expansion` in the
+file, a length, not a mean: core outbox 20261128T021500Z) (`<fastflow> diagnostics`, core-v0.5;
+read in the passage from 133 M).
 
 Note v2 (wave 3 batch 6): released in core-v0.4 to v0.6 and so marked "exists": the
 constraint solve inside the code (`<particles> id_solve`, punctures in the solve in v0.6), clumps

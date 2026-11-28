@@ -1,0 +1,73 @@
+# G2 plan of F-hills (lead, batch 42, 2026-11-28), written before any G2 run of this plan
+
+Gate G2 is "verified capability" (CLAUDE.md). Its criteria for this track are the scope text as it
+stands (decision 0053 item 2): `novelty/scope/SCOPE.md` l. 132-136, from the brief's track sheet
+(brief l. 818). Allotment: 60 card-hours toward G2 (decisions 0048, 0053). Order of the items below:
+what could end the plan first (decision 0053 item 2). Labels: [VERIFIED] with a run id or file,
+[JUDGEMENT] for estimates.
+
+## 1. What G2 asks (SCOPE.md l. 132-136)
+
+- (G2-a) At D >= 2 the NR binary survives as both references predict (Newtonian three-body and
+  HRNA, the geodesic model), and its change of internal energy agrees with HRNA within the
+  difference between two resolutions. (Written for q = 10, a_b = 30, r_p >= 13 r_g.)
+- (G2-b) Convergence at three resolutions for one r_p.
+- (G2-c) For the clump binary (object b): the numerical relaxation time of an isolated clump at
+  least ten times the passage time (223 GM/c^3 at q = 10), measured on the clump alone.
+- Added by decision 0053 item 2, in its order: the passage at a second resolution past the capture;
+  a gauge leg; the finder with its diagnostics, the shear flow where it applies and polishing in
+  every run, horizon numbers with their residual; then the first clump passage of decision 0013.
+
+## 2. What exists
+
+| item | runs | state |
+|---|---|---|
+| passage P1b (q = 4, a_b = 5, r_p = 9.8, so r_t = a_b q^(1/3) = 7.94 and D = 1.23 [arithmetic from the deck `binary_conv/inputs/p1b_R16n.athinput` l. 8]) at m/16 | A F-20261121-203144-b2cf16b + A2 F-20261124-210400-902c650, 0-200 M, 11.77 + 22.39 card-hours | complete (G1): m1 captured (common horizon from 137.5 M), m2 recedes (21.07 M at 200 M) |
+| same at m/12 | C F-20261121-203247-961801d + C2 F-20261126-131751-89eaff8, 0-106.69 M, C2 9.37 card-hours | stopped by a Slurm I/O error; continuation queued q0113 (prediction C42); already off the m/16 track at 107 M (fig_b11_passage of F-20261127-232940-3f652bf: m1 lags, m2 closer to M) |
+| same at m/8 | P1 F-20261119-150017-b45ec5f, 0-280 M | the binary merges at 48.8 M, a resolution effect (binary_conv README; JOURNAL BC-4): not a usable mesh member |
+| pair alone | R8, R12, R16n (F-20261121-130358-6cf186a, -153707-1eaa5d4, -130351-04074e1); B2 at m/16 to 140 M (F-20261126-052133-10f9a5f, 3.52 card-hours) | m/12 = m/16 within 2.1e-3 M to 21 M, m/8 off by 0.06-0.38 M (verifier run F-20261125-175931-32701e4); B2 not analysed |
+| Newtonian and HRNA references | `newton3/`, `geodesic_binary/`, `eih/` | complete for G1 (reverse fates of NR from the same deck) |
+| finder diagnostics | status files of A2 from 133 M (`-i fastflow_diag.athinput` on core-v0.5) | 'found' is not converged (R25); polished searches only offline (part 2 of batch 42, run F-20261128-183230-662ac2d) |
+| clump (object b) | none of this track; core's moving clumps and boosted clusters (core-v0.4, core-v0.7) | not started |
+| gauge leg | S2g (F-20261119-143443-f11ebb9, a gauge test of the m/8 era, 90 M) | no gauge variation of P1b |
+
+## 3. Criteria that cannot be met as written (said before the runs, decision 0053 item 2)
+
+1. (G2-b) "Convergence at three resolutions for one r_p" cannot be met within 60 card-hours on one
+   card. The coarse member m/8 is not usable (its binary merges by resolution at 48.8 M); a third
+   member finer than m/16 (m/24) needs more MeshBlocks than one card holds (m/16 already reaches
+   2584-2864 MeshBlocks against about 3000 slots: g2mesh G2M-1 items 4-6) and would cost about
+   34 x (24/16)^2.5 = 94 card-hours [JUDGEMENT: cost scaling of A + A2]. What the track can give:
+   two members (m/12, m/16) of the passage with their difference and no order, beside the
+   three-resolution set of the pair alone (R8, R12, R16n, of which m/8 is outside the asymptotic
+   regime). Request to orch: amend (G2-b) to "two resolutions of one passage, the difference
+   reported, no order" or allot about 100 more card-hours and two-card runs (MPI on two cards is
+   untested by core).
+2. (G2-a) at D >= 2 needs a new passage at two resolutions: about 20 (m/12) + 34 (m/16) = 54
+   card-hours [JUDGEMENT: costs of C/C2 and A/A2 scaled to 200 M], which with items 4.1-4.3 below
+   exceeds 60. Written for q = 10, a_b = 30; the track's passages are at q = 4, a_b = 5 (decision
+   0021, P1/P1b). As written it cannot be met within the allotment together with the second
+   resolution, the gauge leg and the clump items. Proposal: one passage at D = 2 (r_p = 15.9 for
+   q = 4, a_b = 5) at m/12 only, with the m/12-m/16 difference of P1b's approach (0-120 M) as the
+   resolution error, about 20 card-hours; or (G2-a) moved to G3.
+3. (G2-c) is met as written if the clump relaxation run is affordable (item 4.4); the passage time
+   at q = 4 is about 200 M, not 223 M.
+
+## 4. Remaining items, in the order of what could end the plan, with card-hours
+
+| # | item | why it could end the plan | card-hours [JUDGEMENT] | state |
+|---|---|---|---|---|
+| 4.1 | C2 to 200 M (m/12 past the capture), finder diagnostics on, core-v0.5 card build | if m/12 gives other fates (C42-1 refuted), the passage's outcome is resolution-dependent at affordable meshes and G2's "verified" passage at D = 1.23 is not available | 10-14 (C42-4; cap 16) | queued q0113, priority 2 |
+| 4.2 | finder: polished and tight searches on the restart files of A2 (and of C2 after 4.1); shear flow only after a processor test on a member (core: untested on punctures) | if the cross-build check fails, polished numbers need the core-v0.5 build with the tight rule (slower) | 0 (processors) | running: F-20261128-183230-662ac2d (prediction F42) |
+| 4.3 | gauge leg: P1b at m/12 with another shift damping (shift_eta 1 against 2), 0-150 M, core-v0.9 card build with polishing and diagnostics in the deck | if the capture moves by more than the m/12-m/16 difference, the outcome is gauge-dependent | 15-17 (C's 8.7 M per 50-min segment) | deck and prediction after 4.1 |
+| 4.4 | clump alone (object b): one clump of the passage on its own mesh for one passage time (200 M), relaxation from central density and Lagrangian radii | if the relaxation time is below ten passage times, the clump passage needs more particles or cells (scope R9) | 2-4 (SCOPE section 7, 1.84 per passage at R_c/16) | design with Track C's stability sequence |
+| 4.5 | first clump passage (decision 0013), q = 4 | none of the above; needs 4.4 | 2-9 (SCOPE section 7) | after 4.4 |
+| | sum | | 29-44 of 60; reserve 16-31 for preemption losses and one retry | |
+
+(G2-a) at D = 2, m/12 only (section 3 item 2), about 20 card-hours, fits only if 4.3 or 4.5 is
+dropped or the reserve is spent on it; the lead asks orch before choosing.
+
+## 5. Not changed by this plan
+
+Note v3 with the passage to 200 M waits for the second resolution (batch-42 task item 4); only the
+wording "mean expansion" (status column 10 is the surface integral of H) is corrected now.
