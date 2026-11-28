@@ -49,7 +49,7 @@ used, 19.18 left of 40 card-hours (`nrpic-run budget`, 2026-11-28). Costs below 
    different set-up (`verify/figs/convergence_three_way.png`). Chosen now: the
    Oppenheimer-Snyder collapse of row 2 (exact solution; 0.088 card-hours to 25 M,
    regression O core-20261115-065901-3629622). First job queued in batch 42 (priority 2,
-   entry @QID@): N/4, N, 4N (2176, 9328, 36137 lattice particles), one level fewer, shift
+   entry q0114, label core-c2-os1): N/4, N, 4N (2176, 9328, 36137 lattice particles), one level fewer, shift
    damping 1 instead of 2, about 0.5 card-hours; set-up run core-20261128-184444-353f6cf,
    prediction C2-OS (`JOURNAL.md` 2026-11-28T19:20Z). Then: one level more (num_levels 9;
    cost from the first job's timing, 0.3 to 1.4 card-hours) and a reader of M_AH and the
