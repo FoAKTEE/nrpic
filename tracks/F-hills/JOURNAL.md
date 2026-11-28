@@ -1609,3 +1609,53 @@ Card-hours this session: 0 new submissions; q0091's 2.69 card-hours were spent o
 - Card-hours this session: 0 submitted. Processor: two reader runs (one core, 23 s each), the
   finish (8 min, one core) and the full pass (one core, running).
 - Failed prediction this session: D35-1's clause "3 counted segments" (one counted).
+
+## 2026-11-28 batch 42 (lead, about an hour): G1 signed; C2 continued; finder-branch test; G2 plan
+
+Start 10:25 PST (`date`); main merged (decisions 0052, 0053; batch-42 spec); no pause flag; inbox
+empty (the five messages of batch 41 acknowledged then). The full checksum pass of G1 (pid
+1346011) had ended: `[checksums] PASS 3915 output files: 3915 hashed again (bytes read, 2039.15
+GB), 0 taken from the cache`, verify PASS (0 failed checks; log
+`scratch/F-hills/tmp/stage-verify-full-G1-20261128-080654.log`); VERIFY_RESULTS committed
+(5f1f2e3db). Gate G1 is SIGNED by the orchestrator, pass with reservations (decision 0053,
+coord/GATES.md, tag `stage/F-hills/G1-pass-20261128`); not by this lead.
+
+### State of C2 before its continuation (what was looked at before the prediction)
+
+C2 (F-20261126-131751-89eaff8, P1b at m/12, card build bc-ak05-gpu of core-v0.5) stopped at
+t = 106.69 M (cycle 40970, job 5491) by the Slurm submission I/O failure of 2026-11-27 04:17,
+NOT by its cap (HANDOFF said "at its cap": wrong; 9 counted segments of 24, 27 attempts, 18 cut by
+preemption; chain/events.log). Progress per 50-min segment 80.60 -> 89.18 -> 97.98 -> 106.69 M:
+8.6-8.8 M (m/16 over the same stretch: 5.6-6.6 M). Looked at: fig_b11_passage.png of
+F-20261127-232940-3f652bf (drawn in batch 34, not judged). It shows the m/12 member NOT on the
+m/16 track already before 107 M: at 106.7 M m1-M is about 11.5 M at m/12 against about 9 M at
+m/16, and m2-M about 10.5 M at m/12 against about 12 M at m/16 (read off the figure, not
+computed); E_bin's dip at 76 M is about -0.8 units at m/12 against -1.05 at m/16. So at m/12 m1
+lags by some 2.5 M (about 9 M of time at its approach speed) and m2 is closer to M.
+
+### Prediction C42 for the continuation of C2 (106.69 -> 200 M; queue entry below)
+
+Facts of the m/16 passage it is compared with (A + A2; journal batches 34 and 41): m1 merges with
+M, common horizon first found at 137.5 M (finder 2's area mass 1.0053 -> 1.1137); m2's one
+minimum distance 8.733 M at 134.3 M, 17.53 M at 186 M, 21.07 M at 200 M, receding; Newton from
+the same deck gives the reverse fates.
+- (C42-1) Same member merges [JUDGEMENT, probability about 2/3]: m1 forms a common horizon with M
+  (finder 2's area mass rises by 0.10-0.14 within 10 M of the m1-M tracker distance falling below
+  1 M), first found LATER than at m/16, between 140 and 155 M; m2 does not merge with M to 200 M.
+  Refuted if m2 merges with M, if both merge, or if no common horizon is found by 170 M.
+- (C42-2) m2's orbit: one minimum of the m2-M distance, deeper than at m/16 (6.0-8.7 M), between
+  110 and 140 M, then growing; m2-M at 186 M between 10 and 18 M (m/16: 17.53), monotonic over
+  170-200 M. Refuted if the minimum lies outside 6.0-8.7 M, if m2-M decreases over 170-200 M (a
+  second approach), or if the 186-M distance lies outside 10-18 M.
+- (C42-3) Remnant area mass 1.105-1.125 (m/16 1.1137); m2's area mass within 1e-3 of its value at
+  107 M; rms H (history) below 1e-4 throughout. Refuted by any value outside.
+- (C42-4) Chain: reaches tlim 200 within the new cap of 23 counted segments (14 more), 11-13
+  counted segments at 7.5-9 M each, 10-14 card-hours including the preempted attempts. Refuted by
+  a stop short of 200 M at the cap, or by more than 16 card-hours.
+- (C42-5) With the extra input file: a horizon_status file per finder from 106.69 M; trackers,
+  history, summaries, waveforms continue without a gap (overlaps below 1e-8 M).
+What a refutation of C42-1 means: the fates of the passage depend on the mesh at the resolutions
+we can afford, and G2's "passage at a second resolution" then reports a resolution-dependent
+outcome, not a confirmed one (decision 0053 item 2: the outcome rests on one mesh). Horizon numbers
+of this member come from the core-v0.5 finder without polishing (R25): quoted with hrms; the
+polished re-search on its restart files waits for the cross-build check of part 2.
