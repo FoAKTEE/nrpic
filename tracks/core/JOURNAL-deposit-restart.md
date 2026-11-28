@@ -288,4 +288,5 @@ and M1 had finished and are used); the second (core-20261128-195919-f73127a) pri
 for runs that had ended with status 3 (the status was read after a command substitution)
 and could not start the bound test from the command line; both were repeated
 (core-20261128-195949-e985048, core-20261128-201626-f6c0fa7).
-Processor time: about 0.5 core-hours of runs and four builds; at most six cores at a time.
+Processor time: about one core-hour of runs (sum of the wall times of the manifests times
+their cores) and four builds; at most six cores at a time. Card time: none.
