@@ -2914,3 +2914,29 @@ horizon are removed; the rule waits for a search of this run to succeed, `nrpic.
   c4e4f66d...) writes the bytes of core's `core_nrpic_v09/athena_cpu` (b7a48e9a...) on 75 of
   75 items, REGRESSION PASS; wall time about 5 min on 3 cores. The card build is not compared
   by a run (reason in `RELEASE-v0.9.md`, new section "Release builds").
+
+### Item 2, G2: the cheapest decisive item, C2 on one coupled set-up; prediction C2-OS (19:20Z)
+
+Choice [JUDGEMENT]: of the G2 lacks (list in `stage/G2/OPEN.md`, new first section), the
+cheapest item that a card run can decide is C2, three-way convergence on ONE coupled
+set-up, taken on ladder row 2: the Oppenheimer-Snyder dust collapse (deck
+`problems/os/os_amr.athinput`, exact solution; regression O took 0.0881 card-hours to 25 M
+with 9328 lattice particles, run core-20261115-065901-3629622). First job (list made by the
+registered set-up run core-20261128-184444-353f6cf, `analysis/c2_os/make_c2.sh`; lattices
+N/4 = 2176, N = 9328, 4N = 36137 particles; every line smoke-tested on processors), release
+core-v0.9 card build, all to t = 25 M: n16, n26, n41 (particle number), l7 (one level fewer,
+num_levels 7), eta1 (shift damping 1 instead of 2). The finer mesh (num_levels 9) is a second
+job once this one gives the cost. Quantities: M_AH/M - 1 of finder 0 at its first find and
+at its last find before 25 M, and the time of the first find (`os.horizon_summary_0.txt`).
+
+Prediction C2-OS (before the queue entry):
+- **C2a** (N leg): for X = M_AH at the last find and X = t of the first find,
+  |X(n16) - X(n26)| > |X(n26) - X(n41)|: the sequence contracts with N. Refuted otherwise.
+- **C2b** (mesh leg, coarse half): |M_AH(l7)/M - 1| > 2 |M_AH(n26)/M - 1| at the last find
+  (first order or better as the finest cells halve). Refuted if l7 is closer to 1 than twice.
+- **C2c** (gauge leg): |M_AH(eta1) - M_AH(n26)| <= |M_AH(l7) - M_AH(n26)| at the last find
+  (the gauge changes the mass by no more than one level of the mesh). Refuted if larger.
+- **C2d** (cost): every line ends with status 0 and a found horizon; the job uses <= 0.6
+  card-hours, n41 <= 0.2.
+A hold of C2a-C2c gives C2 its coupled set-up in three directions on the coarse side; the
+mesh leg is complete only with num_levels 9.
