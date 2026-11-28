@@ -3028,3 +3028,14 @@ reach the sources, and the guard must see the sources).
   reads this member only to t = 46, so nothing is needed for its gate.
 - D4 (excision from t = 44, run core-20261128-184550-5ced205) is still running at 11 s per
   cycle (t = 45.0 at 18:58Z); D5 answers its question at t = 48 already.
+
+### Reader for q0114 written (19:05Z), before the job runs
+
+`analysis/c2_os/c2_read.py` (debugged on copies of regression O's directory, unregistered,
+output in scratch/core/tmp/c2_test_out): per line the first-find time and mass, the mass of
+the last find at t <= 25 and the median of the found masses over 18-25; C2a-C2c judged as
+predicted (on m_last and t_first) and, in addition, on the median. A risk written now, not a
+change of the prediction: in regression O the found masses scatter by about 1e-4 from one
+search to the next (1.00035, 1.00026, 1.00043 at 16.4-16.7 M) while m_med - 1 = 4.1e-6 and
+m(25) - 1 = -3.1e-4, so the N and gauge differences may sit inside the scatter of single
+searches; the median is the steadier measure.
