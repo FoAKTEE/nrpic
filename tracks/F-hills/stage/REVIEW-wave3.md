@@ -471,3 +471,13 @@ No helper finished since batch 41. Checked from the artefacts, not from reports:
 - NOT JUDGED BEFORE, seen now: fig_b11_passage (F-20261127-232940-3f652bf) shows the m/12 member
   off the m/16 track before 107 M (RISKS R28); prediction C42 for its continuation says what
   would refute the m/16 fates.
+- WRONG in my own records, found by a test that could have confirmed them: F1 "decided for
+  86.6-131 M by hrms" (batch 35; stage/G1 CHECKLIST C8, STATUS T4): the in-run upper branch
+  (1.00421-1.00422, hrms 1e-8) is 6.5e-5 below the converged surface; polished and tight searches
+  on A2's restart files agree with each other to 5e-9 (1.0042858, 1.0042781, 1.0042733 at 90, 110,
+  128 M; F-20261128-183230-662ac2d, judged by F-20261128-190120-b4f091c; F42-2 refuted in its band).
+  The G1 package is signed; the correction is recorded here, in JOURNAL batch 42, RISKS R25 and the
+  line to orch, and goes into note v3. G1's reservation "horizon numbers quoted with their
+  residual" stands; the residual hrms is now known not to bound the mass error at 1e-4.
+- CONFIRMED (core's open item): a core-v0.5 card restart file is read by core-v0.9 the same way
+  (F42-1: identical mass, same iterations).

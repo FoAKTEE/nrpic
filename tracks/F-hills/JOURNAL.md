@@ -1694,3 +1694,48 @@ member finders 0 and 1 stopped; finder 2 searched at that cycle, `find_every = 1
   branches) [JUDGEMENT].
 - (F42-5) Cost: each case below 30 min on 6 threads and 150 GB of memory. Refuted by a case that
   takes longer than 45 min or is killed for memory.
+
+### Outcome F42 (run F-20261128-183230-662ac2d, 6 threads, 8 cases of 153-243 s, 10:32-10:59 PST;
+### judgement and figure by the registered replot F-20261128-190120-b4f091c; fig_b42_finder_branches.png read)
+
+Restart files (headers read by the script): hills.00055.rst t = 90.0 (cycle 46080), hills.00078.rst
+t = 110.0 (56320), hills.00099.rst t = 128.0 (65536). Each case made one search of finder 2 at the
+file's own time (the step after it reached nlim before the next search).
+- F42-1 MET. X5 (core-v0.5) and X9 (core-v0.9) at 110 M: summary mass 1.003301017312035 in both
+  (relative difference 0), area mass equal, 7 flow iterations each, hrms 4.2010156550140e-4
+  against ...139e-4 (1.6e-14). Both equal the card run's own search at 110.0 M (1.003300998,
+  hrms 4.2010158e-4) to 1.9e-8. core-v0.9 reads the core-v0.5 card restart file the same way.
+- F42-2 REFUTED as written. P9 (polish_iterations_2 100) lands ABOVE both in-run branches, not on
+  the upper one: 1.004285842 (90 M), 1.004278127 (110 M), 1.004273285 (128 M), i.e. 6.74e-5,
+  6.76e-5, 6.46e-5 above the median of the in-run rows with hrms < 1e-6 within 1 M (1.0042184,
+  1.0042106, 1.0042087), against the band 3e-5; hrms 1.6e-10, 2.0e-10, 8.4e-10 (below 1e-6, that
+  clause met); the lower branches lie 3.5e-4 to 1.3e-3 below.
+- F42-3 MET. T9 (mass_tol_2 1e-9) minus P9: -4.9e-9, -4.2e-9, -3.1e-9 (bound 1e-6).
+- F42-4 (no prediction): X5/X9 at 110.0 M land on the lower branch, as the card run's search at
+  that time did. The in-run searches cycle between branches search by search (two at 110 and
+  128 M, three at 90 M: 1.00422 hrms 2.4e-8, 1.00390 hrms 1.6e-4, 1.00372 hrms 2.6e-4).
+- F42-5 MET: 153-243 s per case, resident memory about 80 GB.
+What it establishes [VERIFIED by two stopping rules agreeing to 5e-9, on the same files, with the
+build check of F42-1]: the heavy hole's converged horizon mass is 1.0042858, 1.0042781, 1.0042733
+at 90, 110, 128 M (change -1.26e-5 over 38 M, -3.3e-7 per M). F1 as decided in batch 35 ("the
+upper branch, hrms 1e-8, is the horizon") is WRONG by 6.5e-5 in mass: no in-run branch is the
+converged surface, and a summary hrms of 1e-8 does not certify convergence at that level. The
+batch-25 statement "the heavy hole's mass changes by 1.55e-3 by 133 M" mixes branches; the
+converged mass changes by 1.3e-5 over 90-128 M. Not established: the cause of the 6.5e-5 offset
+of the unpolished upper branch (asked of core: what summary column 9 measures); the remnant's
+converged mass after 137.5 M (its in-run hrms 3.8e-4): next, the same polished search on A2's
+restart files after the merger (about 3 min per file on processors).
+Side effect, on record: each case wrote the run's final outputs, a 5-GB restart file among them
+(45.7 GB in the run directory, checksummed by `nrpic-run finish`; nothing deleted). Next time
+add `output4/file_type` handling or run in a directory meant to be discarded by decision.
+
+### Close of batch 42
+
+- C2's continuation: q0113 waiting (not dispatched by 11:03 PST); prediction C42 committed before.
+- G2 plan: `stage/G2/PLAN.md`; outbox to orch `g2-criteria-not-fitting-as-written` (request).
+- Note: only the wording of status column 10 corrected (schematic script docstring, b34 labels);
+  v3 waits for the second resolution.
+- Card-hours this session: 0 used (q0113 queued: 10-14 expected). Processors: the finder test
+  (6 threads, 27 min), the replot (1 core, seconds).
+- Failed predictions this session: F42-2 (band of 3e-5; the polished surface lies 6.5e-5 above the
+  in-run upper branch).
