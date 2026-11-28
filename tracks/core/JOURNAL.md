@@ -3039,3 +3039,12 @@ change of the prediction: in regression O the found masses scatter by about 1e-4
 search to the next (1.00035, 1.00026, 1.00043 at 16.4-16.7 M) while m_med - 1 = 4.1e-6 and
 m(25) - 1 = -3.1e-4, so the N and gauge differences may sit inside the scatter of single
 searches; the median is the steadier measure.
+
+### C2 set-up closed (19:06Z)
+
+Run core-20261128-184444-353f6cf completed: lattices N/4 = 2176, N = 9328, 4N = 36137
+particles (sum m 1.155147939 in each, the same rest mass as regression O); the processor
+smoke test (release core-v0.9 processor build, two cycles each) exits 0 on all five lines
+of `c2_os.list` (n16, n26, n41, l7, eta1), each reading its particle file. q0114 carries
+this list. D4 at 19:06Z: t = 45.77, the finder found the horizon and the excision left
+18824 particles (58880 removed).
