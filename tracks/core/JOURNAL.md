@@ -2745,3 +2745,324 @@ core-v0.9 passes its card check; the release records follow.
   in batch 17), q0086 superseded.
 - Not done this session: the row-4 note section; G2 package items. Card time used: none
   queued (q0094's 0.0067 card-hours were queued in batch 35). Processors: one analysis.
+
+## 2026-11-28T18:28Z (10:28 PST), session core-lead-42 (batch 42): round without source change
+
+Merged main (c6f70d6a; tag core-v0.9 on ad54460e, merge 226e8ab4). Pause flag absent. Task:
+(1) Track A's two messages (inbox 34, 36): the guard stop of its coarse member RT2a-A and
+the 1e-3 restart difference of S1L; (2) the G2 lacks with costs and one queue entry; (3)
+byte comparison of the release builds of core-v0.9; (4) NEXT_SOURCE.md after core-v0.9.
+
+### Prediction V9 (before the run)
+
+- **V9** `.work/build_cpu_v09/src/athena` (sha256 c4e4f66d..., built 2026-11-28 00:31 PST
+  from main after the merge 226e8ab4; `git diff ad54460e core-v0.9 -- athenak/src python
+  problems scripts docs` empty, and the clerk records the same for 226e8ab4) against
+  core's published `scratch/core/exe/core_nrpic_v09/athena_cpu` (b7a48e9a...),
+  `regress_v04.py`, twelve set-ups: 75 of 75 items identical, classes a, b, a+b, other
+  empty. Refuted by any item that differs or is missing. The card build
+  `.work/build_gpu_v09` (1c4e9b4b...) does not run on processors and is not compared by
+  this run.
+
+### Item 1a, Track A's guard stop (inbox 36): what I read first, and prediction GA (18:31Z)
+
+Read (no run): A's guard file of RT2a-A (`scratch/A-emd-pbh/A-20261128-081045-1e001cd/
+ball.guard.txt`) and of its processor reproducer A-20261128-160727-0d75d4e (same cycle
+3081, same cell, same count 317832). The counts are whole MeshBlocks of 8^3 = 512 cells:
+Khat, A_ij, Theta non-finite in 24064 = 47 x 512 cells; chi, gamma_ij, alpha in 5120 =
+10 x 512; Gam^i in 23480 (47 blocks less 584 cells); beta^i in 4640. At the first cell
+(MeshBlock 31, level 4, dx 1/8, interior index (4,4,4) so the block spans x, y in [-1, 0],
+z in [-2, -1], directly below the level-5 cube [-1, 1]^3) chi = 0.196, alpha = 0.911 and
+the metric are finite while Khat, A_ij, Theta are not. Reading of `z4c_calcrhs.cpp`: the
+RHS of Khat holds D^2 alpha, A A, K^2 and 4 pi alpha (rho + S); with every input finite in
+a cell, a non-finite Khat after one RK4 step means either a non-finite matter source there
+or non-finite values that reached the cell through stencils and ghost exchanges in the
+stages of that step (a few cells per stage, also across level faces by prolongation).
+The horizon of finder 0 has coordinate radius a0 = 0.523 (restart file), so the first
+cell (r = 1.56) is outside it. Deck: midpoint pusher, PCS with compensation (c 1/6, c2
+7/15), source_density and source_extrap, alpha_exc 0.1, lapse_leak 8 (T = M/8), RK4,
+cfl 0.25, no level cap.
+
+Script `analysis/guard_a/ga_diag.sh` (three continuations of A's `rst/ball.00015.rst`,
+t = 48.0, threaded v0.9 build, 3 threads): D1 = A's reproducer plus double-precision
+dumps of z4c, tmunu, adm, con and a particle snapshot every cycle; D2 = half the step
+(cfl 0.125); D3 = alpha_exc 0.3 from t = 48.0. Reader `ga_read.py` (to be written; it
+reads D1's dumps).
+
+Prediction GA (written before the run):
+- **GA1** D1 stops at cycle 3081, t = 48.140625, at MeshBlock 31 cell (4,4,4) with 317832
+  non-finite values: the dumps do not change the evolution. Refuted by any other stop.
+- **GA2** (my expectation: an under-resolved collapse, not a defect) in the dump of cycle
+  3080 every z4c and tmunu value is finite, and a precursor grows over cycles 3072-3080
+  in or next to the 10 blocks where chi is non-finite at 3081: the largest |Theta| or
+  |Khat| (or |A|) there grows by more than a factor 2 per cycle over the last cycles,
+  while the source E in those cells changes by less than a factor 3 over the same cycles.
+  Refuted (pointing to the deposit, a defect) if tmunu is non-finite at 3080, or if E
+  near the origin jumps by more than a factor 10 in a cycle while the z4c fields do not
+  grow; refuted (pointing to a sudden arithmetic failure) if nothing grows before 3081.
+- **GA3** D2 (half step) stops within 0.05 M of t = 48.14, from the same region: a
+  growth of the solution that the step does not control (resolution, not CFL). Refuted
+  if D2 runs to 48.5 or stops later than 48.25 (then a step-size instability).
+- **GA4** D3 (alpha_exc 0.3 from 48.0) runs to 48.5 without a stop, as A's v0.6 run with
+  alpha_exc 0.3 from t = 44 did. Not decisive for the cause (it removes matter); it is the
+  setting test. Refuted by a stop before 48.5.
+
+### Outcomes GA1, GA3, GA4 and the first reading of D1 (18:40Z), before the reader's registered run
+
+- **GA1 HOLDS** (run core-20261128-183043-e270622, D1): stop at cycle 3081, t =
+  48.140625, MeshBlock 31 cell (4,4,4), 317832 non-finite values, as A's reproducer; the
+  per-cycle dumps do not change the evolution.
+- **GA3 HOLDS** (D2, half step): stop at t = 48.1484375 (cycle 3091, dt 1/128), 0.008 M
+  after D1, same first cell, the same count 317832.
+- **GA4 REFUTED** (D3, alpha_exc 0.3 from t = 48.0): stop at t = 48.5 (cycle 3104, 57213
+  non-finite values, first cell (-0.0625, -0.0625, -1.4375) in block 31): raising
+  alpha_exc at 48.0 delays the stop by 0.36 M only.
+- Debug pass of `ga_read.py` on D1 (unregistered, output in scratch/core/tmp/ga_test; the
+  registered pass follows): **GA2 REFUTED in its first clause**. The dump of cycle 3080,
+  the last cycle the guard passed, already holds 4608 non-finite values, all in the
+  deposited sources: tmunu E and the six S_ij in 64 cells of each of the eight level-5
+  MeshBlocks around the origin (gid 42, 79, 116, 153, 190, 227, 264, 301; together the
+  8^3 cells centred on the origin), with S_x, S_y, S_z finite there; con_H and con_C
+  non-finite in the same cells. In the deposit kernel (`nrpic.cpp` lines 868-883 at
+  ad54460e) E = m W and S_ij = m u_i u_j / W carry the Lorentz factor W =
+  sqrt(1 + gamma^ij u_i u_j) of the metric reconstructed at the particle, S_i = m u_i
+  does not: so W was not finite for (at least) one particle at the origin, which means
+  the reconstructed metric there was not positive definite (or singular) for that
+  particle's momentum [JUDGEMENT from the code and the pattern; the particle is not
+  identified]. 8^3 cells = one cubic-cloud stencil (4 per direction) widened by the
+  compensation pass. The guard tests only the evolved Z4c fields, so it stops one cycle
+  later, after the RK4 stages have carried the non-finite sources into Khat, A_ij, Theta
+  (whose right-hand sides hold E and S_ij) and on to 47 blocks; the first cell it names
+  (block 31, r = 1.56, outside the horizon a0 = 0.52) is where the spread reached first
+  in gid order, not where it began.
+- The second clause of GA2 holds: a precursor grows at the origin. In the eight central
+  blocks the largest |A_ij| at the cell next to the origin (block 301, cell (0,0,0)) is
+  7.3, 13.6, 12.0, 12.3, 17.2, 31.4, 69.5, 219 over cycles 3073-3080 (a factor 2.2 to 3.2
+  per cycle at the end), |Theta| 2.4 -> 22.3 over the last four; the lapse there 0.27 to
+  0.34 (above alpha_exc 0.1, so the particles at the centre are not excised: the relaxed
+  lapse, lapse_leak 8, keeps it up inside the horizon), chi_min 0.012 -> 0.035.
+
+Reading [JUDGEMENT]: two things together. (i) The collapsed centre, inside the horizon,
+is not held by the gauge: the lapse is relaxed back towards one and the particles stay,
+and the curvature at the origin grows by a factor 2-3 per cycle in the last cycles; this
+is the known behaviour of an under-resolved collapse (with the relaxed lapse), consistent
+with A's earlier finding that lapse_leak 0 and alpha_exc 0.3 move the stop. (ii) A
+defect makes the end abrupt and the report misleading: the deposit accepts a particle
+whose reconstructed metric gives a non-finite Lorentz factor and writes NaN into E and
+S_ij without a word; the guard does not test the sources and names a cell outside the
+horizon one cycle later. Next: the registered reader, and one setting test (D4, horizon
+excision `ah_exc_factor` from t = 48.0, which removes the particles inside the found
+horizon, a0 = 0.52).
+
+### Item 1b, S1L's restart step: reading and prediction RS (18:41Z)
+
+Read: S1L's chain (`scratch/A-emd-pbh/A-20261123-025907-97bab8d/chain/events.log`): every
+segment ran the same executable (`.work/build_gpu_v06`, sha256 ea473498...); segment 3
+started from `rst/peak.00000.rst` and ran on past t = 50 (A: to 66.25) before SIGTERM;
+segment 5 continued from `rst/peak.00001.rst` (t = 50.004, cycle 5386; 700 MB + 338 MB
+particles) with `output7/dt=10.0` added (output7 is the restart output: no effect on the
+evolution). The deck: `nrpic_cosmo` box, static refinement, CIC, **deposit_adaptive =
+true** (deposit_min_level 0), source_density, source_extrap, dt_expansion 0.05,
+lapse_leak 20. Source read at ad54460e (`nrpic.cpp` 766-800, 890-912, 1641-1668;
+`nrpic_io.cpp` 1290-1313): with deposit_adaptive the level cap of each particle comes
+from the density of the PREVIOUS deposit (e_prev); the restart file holds the step
+densities (u_tmunu_step) but not that previous deposit, and the initialization after a
+restart makes two deposits, the first at the lowest allowed level (root, level 0), the
+second with caps from that smeared density. So the first deposits after a restart use
+coarser caps in the dense region than the uninterrupted run, and the extrapolation of
+the next step (source_extrap) starts from that deposit. At t ~ 0.02 (A's RX) the density
+is nearly uniform and the caps agree; at t = 50 the matter is collapsing.
+
+Test (script `analysis/restart_s1l/rs_run.sh`, reader `rs_compare.py`): from S1L's own
+file at t = 50, pairs A (4 cycles straight to 5390, restart files every 0.02 in t) and B
+(continued from A's first file, cycle 5388, to 5390), one core each: a6 = core-v0.6
+processor build, deck as is; n6 = core-v0.6 with deposit_adaptive = false in both arms;
+a9 = core-v0.9 processor build, deck as is.
+
+Prediction RS (written before the run):
+- **RS1** n6: B repeats A to round-off, every compared column of nrpic.hst (time, int_E,
+  sum_mW, alpha_min, alpha_max, mean_K, E_max) within 1e-13 relative in cycles 5389-5390.
+  Refuted by anything larger: then a state other than the adaptive cap is not restored.
+- **RS2** a6 and a9: B departs from A at the first row after its restart beyond
+  round-off, E_max or int_E by more than 1e-8 relative and alpha_min by more than 1e-10
+  (A saw ~1e-3 in alpha_min within a row on the card). Refuted if a6 repeats to 1e-13:
+  then the processor path is exact also at t = 50 and the card path (deposit order,
+  restart reading on the card) is what remains.
+- **RS3** a9 behaves as a6 (the restart format of core-v0.9 holds no previous deposit
+  either; by reading). Refuted if a9 repeats to round-off while a6 does not.
+If RS1 and RS2 hold, the cause is named: a run with deposit_adaptive is not continued
+exactly from a restart file (a defect; the fix writes the previous deposit, or e_prev,
+and tm_prev into the restart file), and it is not round-off growth.
+
+### Prediction GA5 (setting test D4, 18:45Z), before its run
+
+D4 (`analysis/guard_a/ga_exc.sh`): A's restart file at t = 44.0 (`rst/ball.00014.rst`,
+before the first find at 45.75), threaded v0.9 build, 2 threads, with `<particles>
+ah_exc_factor = 1.0` (particles inside the smallest coordinate radius of the found
+horizon are removed; the rule waits for a search of this run to succeed, `nrpic.cpp`
+458-475), tlim 49.0.
+- **GA5** the finder finds the horizon again near t = 45.75 and the particles inside
+  r ~ 0.5 are removed then (n_excised jumps); no particle is left where the metric is
+  reconstructed badly, and the run passes t = 48.5 (D3's stop) without a guard stop.
+  Refuted by a stop before 48.5. A stop between 48.5 and 49 would say: the deposit is
+  removed as a trigger but the growth at the centre (the gauge) still ends the run.
+
+### Outcome V9 (18:46Z)
+
+- **V9 HOLDS**, run core-20261128-182735-9bbd102 (figure core-20261128-183820-8137428 looked
+  at: twelve bars, one colour): the release build `.work/build_cpu_v09/src/athena` (sha256
+  c4e4f66d...) writes the bytes of core's `core_nrpic_v09/athena_cpu` (b7a48e9a...) on 75 of
+  75 items, REGRESSION PASS; wall time about 5 min on 3 cores. The card build is not compared
+  by a run (reason in `RELEASE-v0.9.md`, new section "Release builds").
+
+### Item 2, G2: the cheapest decisive item, C2 on one coupled set-up; prediction C2-OS (18:47Z; q0114's purpose line cites it as 19:20Z, a clock error of mine)
+
+Choice [JUDGEMENT]: of the G2 lacks (list in `stage/G2/OPEN.md`, new first section), the
+cheapest item that a card run can decide is C2, three-way convergence on ONE coupled
+set-up, taken on ladder row 2: the Oppenheimer-Snyder dust collapse (deck
+`problems/os/os_amr.athinput`, exact solution; regression O took 0.0881 card-hours to 25 M
+with 9328 lattice particles, run core-20261115-065901-3629622). First job (list made by the
+registered set-up run core-20261128-184444-353f6cf, `analysis/c2_os/make_c2.sh`; lattices
+N/4 = 2176, N = 9328, 4N = 36137 particles; every line smoke-tested on processors), release
+core-v0.9 card build, all to t = 25 M: n16, n26, n41 (particle number), l7 (one level fewer,
+num_levels 7), eta1 (shift damping 1 instead of 2). The finer mesh (num_levels 9) is a second
+job once this one gives the cost. Quantities: M_AH/M - 1 of finder 0 at its first find and
+at its last find before 25 M, and the time of the first find (`os.horizon_summary_0.txt`).
+
+Prediction C2-OS (before the queue entry):
+- **C2a** (N leg): for X = M_AH at the last find and X = t of the first find,
+  |X(n16) - X(n26)| > |X(n26) - X(n41)|: the sequence contracts with N. Refuted otherwise.
+- **C2b** (mesh leg, coarse half): |M_AH(l7)/M - 1| > 2 |M_AH(n26)/M - 1| at the last find
+  (first order or better as the finest cells halve). Refuted if l7 is closer to 1 than twice.
+- **C2c** (gauge leg): |M_AH(eta1) - M_AH(n26)| <= |M_AH(l7) - M_AH(n26)| at the last find
+  (the gauge changes the mass by no more than one level of the mesh). Refuted if larger.
+- **C2d** (cost): every line ends with status 0 and a found horizon; the job uses <= 0.6
+  card-hours, n41 <= 0.2.
+A hold of C2a-C2c gives C2 its coupled set-up in three directions on the coarse side; the
+mesh leg is complete only with num_levels 9.
+
+### Prediction GA6 (setting test D5, 18:52Z), before its run
+
+D4 runs at 11 s per cycle on 2 threads (297 cycles to t = 49: about 55 min, longer than
+this session). D5 (`analysis/guard_a/ga_exc48.sh`) asks the same question in 64 cycles:
+from `rst/ball.00015.rst` (t = 48.0) with `particles/ah_exc_factor = 1.0` and
+`fastflow/find_every = 1` (the file holds 8; the finder is a diagnostic, so the evolution
+changes only through the excision), tlim 49.0, threaded v0.9 build, 3 threads.
+- **GA6** the first search after the restart finds the horizon (a0 near 0.52), the
+  particles inside it are removed at once (n_excised rises in the first rows), the deposit
+  holds no non-finite value at cycle 3080, and the run passes t = 48.5 without a guard
+  stop. Refuted by a stop before 48.5. A stop between 48.5 and 49 would say that the growth
+  at the centre (the gauge) ends the run even without the particles there.
+
+### Outcome RS (18:55Z): S1L's restart step is the adaptive level cap, not round-off
+
+Run core-20261128-184151-393d854 (three pairs from S1L's `rst/peak.00001.rst`, one core
+each; B continued from A's file of cycle 5388); reader core-20261128-185441-e0bfaae
+(`fig_rs.png` looked at: three panels, relative difference continued against straight per
+column, cycles 5389 and 5390; the axis prints them as -1 and 0 with an offset of 5390).
+- **RS1 HOLDS** (n6, core-v0.6, `deposit_adaptive = false`): every compared column within
+  1e-13: int_E 4.8e-16, mean_K 2.1e-14, alpha_min, alpha_max, E_max, sum_mW and time
+  identical. At t = 50, in the collapsing box, a processor run of this deck without the
+  adaptive cap continues from a restart file at round-off.
+- **RS2 HOLDS in its first clause, not in the timing of its second** (a6, core-v0.6, deck
+  as is): at the first row after the restart (cycle 5389) E_max differs by 22 per cent
+  (2.4497e-4 continued against 3.1365e-4 straight) and int_E by 7.9e-13, while alpha_min is
+  still identical (the first step runs on the step densities restored from the file); at
+  the second row (5390) alpha_min differs by 1.2e-8 relative (0.881157895 against
+  0.881157885) and mean_K by 8.9e-10. I had predicted alpha_min > 1e-10 at the first row:
+  it comes one row later, for the reason just named.
+- **RS3 HOLDS** (a9, core-v0.9 processor build, deck as is): the same numbers as a6 to the
+  last printed digit; the release keeps the defect.
+- Cause, named after a run in which it could have failed [VERIFIED by the n6/a6 pair and
+  by reading `nrpic.cpp` 775-791, 890-912, 1658-1666 and `nrpic_io.cpp` 1290-1313]: with
+  `deposit_adaptive` the level cap of each particle is taken from the previous deposit,
+  which the restart file does not hold; after a restart the caps come from a deposit at
+  the lowest level, so the first deposits put the collapsing matter on coarser clouds (the
+  E maximum 22 per cent lower) and the solution departs from the uninterrupted one at
+  once. It is a defect of the restart, not the growth of round-off and not the card path.
+  Its size on the card (A's ~1e-3 in alpha_min) is what the same departure grows into in
+  the collapsing state [JUDGEMENT; the processor pair covers two cycles].
+- Consequence for the tracks [JUDGEMENT]: every chain with `deposit_adaptive = true`
+  (Track A's boxes S1L, P0L6 and their kin) takes a source perturbation of order the cap
+  change at each continuation; continuations do not repeat an uninterrupted run. Decks
+  without the adaptive cap are not affected (n6). Fix proposed: `NEXT_SOURCE.md` item 2
+  (write the previous deposit into the restart file).
+
+### Correction to the GA reading of 18:40Z (18:56Z)
+
+I wrote that the lapse at the centre (0.27-0.34 on the mesh) is above alpha_exc 0.1, "so
+the particles at the centre are not excised". Wrong: the history of D1 (and of A's card run
+RT2a-A, the same numbers to 1e-14) shows n_excised 0 at cycle 3073, 55984 at 3074, 59248 at
+3075, 61072 at 3081; np falls from 77704 to 18456. The excision rule tests the lapse of the
+metric reconstructed at each particle (`nrpic.cpp` 538-542, `met(0, x, ap)`, with `interp =
+bspline`), and that lapse fell below 0.1 for 55984 particles while no mesh value was below
+0.34 (z4c dumps of D1, smallest alpha 0.342 at 3073). So the reconstruction near the steep
+centre undershoots the mesh values strongly [JUDGEMENT from these two numbers; not isolated
+by a run], and the non-finite W at cycle 3080 is most likely the same reconstruction giving
+an indefinite metric for one of the 18456 particles left. The E maximum of the centre falls
+from 3.04 to 0.012 over cycles 3073-3075 (the excision), which my reader showed but I had
+not explained. `NEXT_SOURCE.md` item 6 corrected; item 1 stands (a non-finite W must not
+reach the sources, and the guard must see the sources).
+
+### Outcome GA6 (18:57Z) and the answer to item 1a
+
+- **GA6 REFUTED in its main clause**, run core-20261128-185419-02805a3 (D5, 3 threads, 70 s):
+  the first search after the restart finds the horizon (summary rows from t = 48.0156),
+  the excision removes 59728 particles at cycle 3074 (as the lapse rule alone removed 55984
+  in D1) and 17928 remain; no non-finite source appears at cycle 3080 and the run passes
+  t = 48.14 (D1's stop). But the smallest lapse on the mesh goes to -2.36e3 at cycle 3082
+  and -2.35e95 at 3083, and the guard stops at t = 48.171875 (cycle 3083): 204 non-finite
+  values, only A_ij, 34 cells each, first cell MeshBlock 42 (level 5) at (-0.03, -0.03,
+  -0.22), next to the origin. Excision moves the stop by two cycles; it does not remove it.
+- So, for Track A's question [JUDGEMENT on the runs D1, D2, D3, D5]: the stop of the
+  coarse member is the known blow-up of an under-resolved collapse at the centre, inside
+  the horizon: |A_ij| at the origin grows 2-3 times per cycle (D1), the time of the stop
+  does not depend on the step (D2: 48.148 at half the step), and removing the matter there
+  (D5) or more of it (D3, alpha_exc 0.3: 48.5) only delays it. Its first symptom in the
+  release is a defect: the deposit of one particle whose reconstructed metric gives a
+  non-finite Lorentz factor puts NaN into E and S_ij at cycle 3080, and the guard, which
+  does not test the sources, stops one cycle later at a cell outside the horizon. The
+  defect makes the report misleading but is not the cause. No setting tested avoids the
+  stop for long; what could: a finer centre (the stop is resolution-bound, not step-bound),
+  or a lapse that is not relaxed back inside the horizon (`NEXT_SOURCE.md` item 6). Track A
+  reads this member only to t = 46, so nothing is needed for its gate.
+- D4 (excision from t = 44, run core-20261128-184550-5ced205) is still running at 11 s per
+  cycle (t = 45.0 at 18:58Z); D5 answers its question at t = 48 already.
+
+### Reader for q0114 written (18:59Z), before the job runs
+
+`analysis/c2_os/c2_read.py` (debugged on copies of regression O's directory, unregistered,
+output in scratch/core/tmp/c2_test_out): per line the first-find time and mass, the mass of
+the last find at t <= 25 and the median of the found masses over 18-25; C2a-C2c judged as
+predicted (on m_last and t_first) and, in addition, on the median. A risk written now, not a
+change of the prediction: in regression O the found masses scatter by about 1e-4 from one
+search to the next (1.00035, 1.00026, 1.00043 at 16.4-16.7 M) while m_med - 1 = 4.1e-6 and
+m(25) - 1 = -3.1e-4, so the N and gauge differences may sit inside the scatter of single
+searches; the median is the steadier measure.
+
+### C2 set-up closed (19:06Z)
+
+Run core-20261128-184444-353f6cf completed: lattices N/4 = 2176, N = 9328, 4N = 36137
+particles (sum m 1.155147939 in each, the same rest mass as regression O); the processor
+smoke test (release core-v0.9 processor build, two cycles each) exits 0 on all five lines
+of `c2_os.list` (n16, n26, n41, l7, eta1), each reading its particle file. q0114 carries
+this list. D4 at 19:06Z: t = 45.77, the finder found the horizon and the excision left
+18824 particles (58880 removed).
+
+### Outcome GA5 (19:41Z): horizon excision from the first find avoids the stop
+
+- **GA5 HOLDS**, run core-20261128-184550-5ced205 (D4, from t = 44 with `ah_exc_factor` 1.0,
+  2 threads, 53 min): the finder finds the horizon at t = 45.77 and the excision removes
+  58880 particles at once (18504 left from 46.25 on); the run reaches tlim 49.0 with exit 0,
+  no guard stop; the smallest lapse on the mesh stays smooth between 0.19 and 0.23 (0.208 at
+  49.0). Figure core-20261128-193939-1cedc20 (`fig_ga_settings.png`, looked at): in the run
+  as is the smallest lapse falls to 0.155 at t = 46.5, climbs to 0.39 at 47.8, and the
+  lapse excision removes 55984 particles at 48.02, after which the centre fails within 0.12
+  M (D1), 0.15 M (D5) or 0.48 M (D3); with the excision from 45.77 none of this happens.
+- So the setting that avoids the stop [VERIFIED to t = 49 for this member, one run]:
+  `<particles> ah_exc_factor = 1.0` set before the first horizon find (from the start, or on a
+  continuation before the find; with core-v0.9 it can be added on the command line of a
+  restart). Switching it on at t = 48 (D5) is too late. Why it works is not isolated
+  [JUDGEMENT: the matter inside the horizon is removed while the lapse there is still
+  smooth, before the relaxed lapse has pulled the centre up and the reconstruction at the
+  particles fails]. Track A told in an addendum to its outbox message.
