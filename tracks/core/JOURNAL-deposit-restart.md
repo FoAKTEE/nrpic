@@ -1,0 +1,114 @@
+# Journal of the package deposit-restart (core, branch core/deposit-restart)
+
+Source session of batch 43a (2026-11-28), items 2 and 1 of `tracks/core/NEXT_SOURCE.md`
+(the lead's list of 2026-11-28T18:50Z) and decision 0054 item 2. Worktree `wt/core-s6`.
+Times are from `date` (PST, UTC-8). Labels: [VERIFIED] by a run named here or by reading
+the source at the line given, [JUDGEMENT], [TO VERIFY].
+
+## Entry 1, 2026-11-28 11:42 to 11:55 PST: state, reading, design, predictions (no test run yet)
+
+State. `git merge main` (96c01260) and `git merge core/nrpic` (63301bc5: the lead's records
+and analysis scripts of batch 42; `git diff main core/nrpic -- athenak/src` is empty), branch
+renamed `core/s6` -> `core/deposit-restart`. Worktree clean, nothing stranded. Baseline
+processor build `.work/build_cpu_dr` of the unchanged source built.
+
+Read [VERIFIED by reading, at this commit]:
+- `nrpic.cpp` `NrpicDepositSources`: with `deposit_adaptive` the level cap of a particle is
+  the finest level whose cells hold `deposit_ppc` particles at the density `e_prev`, and
+  `e_prev` is filled at the start of every deposit from what `u_tmunu` then holds, the
+  sources of the deposit before (after filter and Lambda), times sqrt(det gamma) of the
+  metric now. The caps of a deposit therefore depend on the deposit before, whose caps
+  depended on the one before it: a recursion over the run. `NrpicInitializeSources` (start,
+  restart, change of the mesh) sets `e_prev_valid = false` and deposits twice, the first at
+  `deposit_min_level`.
+- A continued run rebuilds the sources of the dump in `NrpicInitializeSources` by those two
+  deposits. Without `deposit_adaptive` one deposit of the particle state of the dump with
+  the metric of the dump gives the same sources as the uninterrupted run had (nothing but
+  the particles and the metric enters), and `tm_prev` of `source_extrap` is rebuilt from
+  them while the extrapolated densities of the coming step are in the file since NRPRST04.
+  With `deposit_adaptive` the two deposits give sources of the dump time with other caps
+  than the uninterrupted run used, and the next deposit takes its caps from those.
+  So the state the restart file lacks is `e_prev` as the last deposit before the dump used
+  it; `tm_prev` needs no place in the file once the sources of the dump are rebuilt exactly.
+- `nrpic_io.cpp`: blocks behind the particle records (accretion, then `NRPCNS01`), each read
+  only if its magic is there.
+- `nrpic_guard.cpp` `GuardCheck` sums over `pz4c->u0` only.
+- No regression set-up of `analysis/release/regress_v04.py` has `deposit_adaptive = true`
+  (grep of the twelve decks: east, flrw, deposit_smr, jeans say false, the others do not
+  name it).
+
+Design.
+- Item 2: block `NRPDEP01` at the end of `<rst>.prt` (model: `NRPCNS01`), written only with
+  `deposit_adaptive` (after a deposit that used `e_prev`) or with removed particles of item
+  1, one rank: `e_prev` on the active cells. A continued run that finds it deposits once
+  with caps from the stored density. New file `particles/nrpic_depstate.cpp`; hooks in
+  `nrpic.cpp` (deposit: 8 lines; initialization: 5), `nrpic_io.cpp` (write 3, read 5),
+  `nrpic_newton.cpp` (3).
+- Item 1a: in the deposit kernel a particle with W not in (0, 1e300) deposits nothing and
+  gets the grid ID -5; behind the loop `NrpicBadMetricRemove` counts them (one sum over the
+  grid IDs per deposit), writes a log line and `<basename>.badmetric.txt` (first one: tag,
+  position, level, 1 + gamma^ij u_i u_j, det gamma, lapse), and removes them through
+  `NrpicRemoveFlagged` (so they are in columns 17 and 18 of the history, n_excised and
+  m_excised, and have reason 5 in the removal record). Why removal is right: such a
+  particle has no energy the code can compute and the next push would read the same
+  metric; where this happens in a collapse it is inside the region a horizon would excise.
+  When it would hide an error: when the metric fails for another reason (a gauge or
+  boundary instability, bad initial data) outside any horizon; then matter would leak away
+  quietly. Hence `<particles> badmetric_max` (100 when absent): above it the guard stops
+  the run with status 3. The history file gets no new column (its bytes must not change).
+- Item 1b: the guard also sums over `u_tmunu` (and `u_tmunu_step`).
+- Lapse: decided after test L1 below.
+
+Predictions (written before any test of the new source ran).
+- R1 (own deck `problems/tests/deposit_adaptive_restart.athinput`: a Gaussian blob of 4e4
+  particles expanding over three static levels in flat space, `deposit_adaptive`, ppc 2;
+  A straight to t = 4 with restart files every 1; B continued from A's file of t = 2;
+  history every cycle). Release core-v0.9: B's rows differ from A's from the first row
+  after the restart in E_max or E_min (columns 31, 32) by more than 1e-6 relative; int_E
+  agrees to round-off (the deposit conserves whatever the caps). With `deposit_adaptive =
+  false` (cap fixed at level 1) on core-v0.9: B's rows equal A's byte for byte. Refuted if
+  the adaptive pair of core-v0.9 agrees to 1e-12 (the deck would then not see the defect and
+  another is needed).
+- R2 (new build, same deck): B's rows equal A's byte for byte, adaptive and fixed (flat
+  static metric, particle state exact in the file, one core, same order of sums). A's
+  history of the new build equals A's of core-v0.9 byte for byte. Refuted by one differing
+  byte in the rows of cycles 21 to 40.
+- R3 (Track A's S1L file of t = 50, the lead's pair a9 with the new build: A straight
+  cycles 5386 to 5390 with a restart file at 5388, B continued from that file): time,
+  int_E, sum_mW, alpha_min, E_max, alpha_max, mean_K of cycles 5389 and 5390 agree within
+  1e-12 relative (the lead's pair without `deposit_adaptive` agreed within 1e-13; core-v0.9
+  with it: E_max 22 per cent off). A's rows of the new build equal those of the lead's a9/A
+  (core-v0.9) byte for byte. Refuted if E_max differs by more than 1e-10.
+- M1 (item 1a, own deck: the flat SMR deck with one particle of u_x = 1e200, so that
+  gamma^ij u_i u_j overflows): new build: one line in the log and in `dep.badmetric.txt`
+  at start-up, np one less, n_excised = 1, and every other history column equal byte for
+  byte to core-v0.9 run on the file without that particle. core-v0.9 on the file with it:
+  int_E not finite in every row.
+- M2 (bound; periodic box with Z4c, deck `problems/tests/restart_outputs.athinput`, three
+  such particles): with `badmetric_max = 2` exit status 3 at the initial check with the
+  reason of the bound; without the option (bound 100) exit 0 and three particles counted.
+- G1 (item 1b; same box, one particle of mass 1e308*10 = inf, finite W): new build stops at
+  the initial check (cycle 0), status 3, reason "non-finite values in the deposited matter
+  sources", naming a cell next to the particle; core-v0.9 stops one cycle later with the
+  reason of the evolved fields. Refuted if the new build's first stop names the fields.
+- GA (Track A's reproducer, RT2a-A from its file of t = 48, nine cycles): new build: at
+  least one particle counted with reason 5 at the deposit of cycle 3080 (the lead predicted
+  one), no stop by the sources; whether the run then passes t = 48.14 is open (the lead's
+  GA6: the centre blows up two cycles later). Refuted if no particle is counted and the
+  guard stops by the sources at cycle 3080 (the NaN would then come from elsewhere).
+- L1 (lapse; same file, core-v0.9 behaviour, `removal_record = true` added on the restart):
+  at cycle 3074 about 55984 particles are removed with reason 2 and a recorded lapse below
+  0.1, some of them negative, while column 16 of the history (smallest lapse on the mesh)
+  stays above 0.3. Estimate before the run: a dip of the lapse two cells wide with 0.34 in
+  the eight central cells and 1 around gives 1 - 0.66 x (2 x 0.598)^3 = -0.13 at the common
+  corner with the cubic spline through the nodes (cardinal spline 0.598 at half a cell).
+  Refuted if the recorded lapses of the removed particles lie within the range of the mesh
+  values (the removal would then have another cause).
+- L2 (new option `interp_lapse_bound = true`, same run): no particle is removed with reason
+  2 at cycle 3074 while the smallest mesh lapse is above `alpha_exc` = 0.1. Refuted if more
+  than a thousand still are.
+- B (byte regression against `.work/build_cpu_v09`, 75 items): no item of class "other".
+  Items that could differ: none. The block `NRPDEP01` enters a `.prt` file only with
+  `deposit_adaptive` or after a removal of reason 5, the deposit kernel has one more
+  comparison per particle and no other arithmetic, the guard's new sums write nothing
+  unless they find something, and the new options are read only if present.
