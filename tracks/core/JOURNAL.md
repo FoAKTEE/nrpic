@@ -2906,3 +2906,11 @@ horizon are removed; the rule waits for a search of this run to succeed, `nrpic.
   reconstructed badly, and the run passes t = 48.5 (D3's stop) without a guard stop.
   Refuted by a stop before 48.5. A stop between 48.5 and 49 would say: the deposit is
   removed as a trigger but the growth at the centre (the gauge) still ends the run.
+
+### Outcome V9 (19:15Z)
+
+- **V9 HOLDS**, run core-20261128-182735-9bbd102 (figure core-20261128-183820-8137428 looked
+  at: twelve bars, one colour): the release build `.work/build_cpu_v09/src/athena` (sha256
+  c4e4f66d...) writes the bytes of core's `core_nrpic_v09/athena_cpu` (b7a48e9a...) on 75 of
+  75 items, REGRESSION PASS; wall time about 5 min on 3 cores. The card build is not compared
+  by a run (reason in `RELEASE-v0.9.md`, new section "Release builds").
