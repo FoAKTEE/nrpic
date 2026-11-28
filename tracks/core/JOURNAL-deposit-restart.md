@@ -112,3 +112,67 @@ Predictions (written before any test of the new source ran).
   `deposit_adaptive` or after a removal of reason 5, the deposit kernel has one more
   comparison per particle and no other arithmetic, the guard's new sums write nothing
   unless they find something, and the new options are read only if present.
+
+## Entry 2, 2026-11-28 12:10 PST: outcomes of the first tests; predictions for the rest
+
+Build `.work/build_cpu_dr` (source c5b29ef4) for the runs of this entry. Runs:
+core-20261128-195730-c5b29ef (small decks R and M1; ended with exit 2 after those groups:
+the script was edited while it ran, an error of the session, the data of R and M1 are
+complete), core-20261128-195919-f73127a (M2 default and G1; M2 with the bound did not
+start: a new start refuses a parameter its deck lacks), core-20261128-195949-e985048 (M2 and
+G1 again, bound in the deck), reader core-20261128-200012-4160af9 (figure `fig_small.png`,
+looked at); core-20261128-200005-b7e2a18 (GA1, L2), reader core-20261128-200341-3003933
+(`fig_ga.png`, looked at).
+
+- R1 HELD. core-v0.9 with the adaptive cap: 20 of 20 rows of the continued run differ,
+  E_max 0.329 off at the first row (cycle 21), at most 0.363, int_E within 8.5e-14; fixed
+  cap: 0 of 20 rows differ.
+- R2 HELD. New build: 0 of 20 rows differ with the adaptive cap and with the fixed cap;
+  the straight runs of the new build equal those of core-v0.9 byte for byte in both modes;
+  `dar.00001.rst.prt` 8807616 bytes with the block against 3040384 without.
+- M1 HELD but for one statement. New build: particle 17 removed at start-up (log line,
+  `dep.badmetric.txt`: 1 + gamma^ij u_i u_j = inf), np 9999, n_excised 1, m_excised
+  1.2108e-4; columns 17 and 18 are the only ones that differ from core-v0.9 on the file
+  without the particle. REFUTED: "core-v0.9: int_E not finite in every row": only the row
+  of cycle 0 is not finite, the first push removes the particle (reason 4, state not
+  finite after the push).
+- M2 HELD. Bound 2: exit 3 at cycle 0, reason of the bound, three counted. Default: exit 0.
+- G1 HELD. New build: exit 3 at cycle 0 on the sources (160 values: eight cells, ten
+  sources, deposited and step densities), first cell named; core-v0.9: exit 3 at cycle 1 on
+  the fields (24288 values).
+- GA HELD, with a count nobody predicted. 288 particles (the lead expected one) lose their
+  Lorentz factor at the deposit that ends cycle 3079 (first: tag 505 at r = 0.010, 1 +
+  gamma^ij u_i u_j = -3316, det gamma = -20.0, lapse 1.79); they are removed, no source and
+  no field is non-finite, and the bound of 100 stops the run at cycle 3080 with status 3.
+- L1 HELD in its main statement, REFUTED in one. 55984 particles removed at cycle 3074 with
+  a recorded lapse of 0.0863 to 0.09999 (median 0.0932) while the smallest lapse on the
+  mesh is 0.3265; all of them within 0.0053 of the origin. At cycle 3075 3264 more with
+  0.0185 to 0.0989 (mesh 0.3069). None is negative (predicted: some): the estimate of -0.13
+  was for a dip with a flat floor of eight cells, the real profile is less steep.
+- L2 HELD. With `interp_lapse_bound` no particle is removed at cycles 3074 to 3076. Not
+  predicted: the run then fails sooner. E_max rises 3.04, 3.57, 4.45, 9.13 over cycles 3073
+  to 3076, 30 particles lose their Lorentz factor at the deposit ending cycle 3076, 59767
+  are removed at cycle 3077 with reason 4, E_max 2.6e57, and the guard stops at cycle 3078
+  on the fields (core-v0.9: 3081). The bounded lapse is not a cure for this run.
+
+Source change after these runs: one format string of the guard report (names of the
+sources printed with a doubled prefix), commit 87da91ef, build `.work/build_cpu_dr2`. This is
+the build that is published; the byte regression and the runs of entry 3 use it.
+
+Predictions for the runs still to come (written before they start).
+- R3: as in entry 1 (the run core-20261128-200003-a46f266 is under way with the first build).
+- F1 (the small decks again on the final build): the outcomes of this entry repeat, and the
+  history files of R (both arms of the new build) and of M1/new_bad equal those of the
+  first build byte for byte.
+- C1 (`dr_cross.sh`): core-v0.9 continues from the new build's file with the block, and the
+  new build from core-v0.9's file without it; both histories equal core-v0.9 continued from
+  its own file byte for byte. Refuted by an error at start-up or a differing byte.
+- GA3 (`badmetric_max = -1`): the 288 particles are removed as in GA1 and the run goes on;
+  the guard stops it on the fields by cycle 3085 (the lead's GA6: the centre blows up two
+  cycles after the NaN deposit is avoided). Refuted if the run reaches cycle 3096.
+- K (card, `card.list`, judged by `dr_card_check.py`): K1 the continued run on the card
+  agrees with the straight one within ten times the difference of two straight card runs
+  (card deposits do not repeat bit for bit, and a cap can flip on a rounding difference)
+  or 1e-10, and nowhere near the 0.33 of the defect in cycles 21 to 24; K2 one particle
+  counted in m1_bad; K3 the two stops at cycle 0; K4 55984 removed at cycle 3074 in ga1 and
+  none in l2 at cycles 3074 to 3076.
