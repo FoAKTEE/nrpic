@@ -129,7 +129,8 @@ d_t alpha = beta^i d_i alpha - (1/3) gamma^(1/6) alpha Khat (`lapse_volume = 1/3
 universe, so the background time coordinate is the same and the two slicings differ only where
 matter clusters; it keeps alpha - gamma^(1/6) constant, so the lapse falls where matter
 collapses (`coord/INTERFACES/cosmo_gauge.md` lines 34-35) [VERIFIED as documented; not yet run
-by this track]. Shift, damping, step, data and executable as q0107.
+by this track]. Shift, damping, step and data as q0107; executable the release core-v0.9 (q0107
+ran on core-v0.8; on a uniform mesh the two give the same bytes, item 9).
 
 Predictions for the leg (L), written now; each can fail:
 - L0 (processors, before any card): the 64^3 eight-per-cell box of q0070 (data
