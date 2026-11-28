@@ -43,17 +43,20 @@ pair() {     # name exe [args]: A straight, B continued from A's second restart 
   mkdir -p "$A" "$B"
   (cd "$A" && "$exe" -i "$DAR" -d "$A" particles/particle_file="$IC/blob.nrp" \
       output1/dt=2.0 "$@" > "$A/athena.log" 2>&1)
-  echo "R $name A exit $?"
+  local rc=$?
+  echo "R $name A exit $rc"
   local R
   R=$(ls "$A"/rst/dar.*.rst | sort | sed -n 2p)
   (cd "$B" && "$exe" -r "$R" -d "$B" > "$B/athena.log" 2>&1)
-  echo "R $name B exit $? from $(basename "$R")"
+  rc=$?
+  echo "R $name B exit $rc from $(basename "$R")"
 }
 one() {      # dir exe deck [args]
   local D=$OUT/$1 exe=$2 deck=$3; shift 3
   mkdir -p "$D"
   (cd "$D" && "$exe" -i "$deck" -d "$D" "$@" > "$D/athena.log" 2>&1)
-  echo "$(basename "$(dirname "$D")")/$(basename "$D") exit $?"
+  local rc=$?
+  echo "$(basename "$(dirname "$D")")/$(basename "$D") exit $rc"
 }
 FIX="particles/deposit_adaptive=false particles/deposit_max_level=1"
 if want R; then
@@ -73,8 +76,12 @@ if want M1; then
   one M1/old_drop "$EXO" "$DEP" time/tlim=1.0 particles/particle_file="$IC/rand_drop.nrp" &
 fi
 if want M2; then
-  one M2/bound2 "$EXN" "$RSO" time/tlim=0.3 particles/particle_file="$IC/box_bad3.nrp" \
-      particles/badmetric_max=2 &
+  # a new start refuses a command-line parameter its deck does not hold: a deck with it
+  sed 's/^particle_type  = nrpic$/particle_type  = nrpic\nbadmetric_max  = 2/' "$RSO" \
+      > "$IC/rso_bound2.athinput"
+  grep -q "^badmetric_max  = 2$" "$IC/rso_bound2.athinput" || echo "deck edit failed"
+  one M2/bound2 "$EXN" "$IC/rso_bound2.athinput" time/tlim=0.3 \
+      particles/particle_file="$IC/box_bad3.nrp" &
   one M2/default "$EXN" "$RSO" time/tlim=0.3 particles/particle_file="$IC/box_bad3.nrp" &
 fi
 if want G1; then
