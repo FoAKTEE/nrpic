@@ -2806,3 +2806,50 @@ Prediction GA (written before the run):
 - **GA4** D3 (alpha_exc 0.3 from 48.0) runs to 48.5 without a stop, as A's v0.6 run with
   alpha_exc 0.3 from t = 44 did. Not decisive for the cause (it removes matter); it is the
   setting test. Refuted by a stop before 48.5.
+
+### Outcomes GA1, GA3, GA4 and the first reading of D1 (19:00Z), before the reader's registered run
+
+- **GA1 HOLDS** (run core-20261128-183043-e270622, D1): stop at cycle 3081, t =
+  48.140625, MeshBlock 31 cell (4,4,4), 317832 non-finite values, as A's reproducer; the
+  per-cycle dumps do not change the evolution.
+- **GA3 HOLDS** (D2, half step): stop at t = 48.1484375 (cycle 3091, dt 1/128), 0.008 M
+  after D1, same first cell, the same count 317832.
+- **GA4 REFUTED** (D3, alpha_exc 0.3 from t = 48.0): stop at t = 48.5 (cycle 3104, 57213
+  non-finite values, first cell (-0.0625, -0.0625, -1.4375) in block 31): raising
+  alpha_exc at 48.0 delays the stop by 0.36 M only.
+- Debug pass of `ga_read.py` on D1 (unregistered, output in scratch/core/tmp/ga_test; the
+  registered pass follows): **GA2 REFUTED in its first clause**. The dump of cycle 3080,
+  the last cycle the guard passed, already holds 4608 non-finite values, all in the
+  deposited sources: tmunu E and the six S_ij in 64 cells of each of the eight level-5
+  MeshBlocks around the origin (gid 42, 79, 116, 153, 190, 227, 264, 301; together the
+  8^3 cells centred on the origin), with S_x, S_y, S_z finite there; con_H and con_C
+  non-finite in the same cells. In the deposit kernel (`nrpic.cpp` lines 868-883 at
+  ad54460e) E = m W and S_ij = m u_i u_j / W carry the Lorentz factor W =
+  sqrt(1 + gamma^ij u_i u_j) of the metric reconstructed at the particle, S_i = m u_i
+  does not: so W was not finite for (at least) one particle at the origin, which means
+  the reconstructed metric there was not positive definite (or singular) for that
+  particle's momentum [JUDGEMENT from the code and the pattern; the particle is not
+  identified]. 8^3 cells = one cubic-cloud stencil (4 per direction) widened by the
+  compensation pass. The guard tests only the evolved Z4c fields, so it stops one cycle
+  later, after the RK4 stages have carried the non-finite sources into Khat, A_ij, Theta
+  (whose right-hand sides hold E and S_ij) and on to 47 blocks; the first cell it names
+  (block 31, r = 1.56, outside the horizon a0 = 0.52) is where the spread reached first
+  in gid order, not where it began.
+- The second clause of GA2 holds: a precursor grows at the origin. In the eight central
+  blocks the largest |A_ij| at the cell next to the origin (block 301, cell (0,0,0)) is
+  7.3, 13.6, 12.0, 12.3, 17.2, 31.4, 69.5, 219 over cycles 3073-3080 (a factor 2.2 to 3.2
+  per cycle at the end), |Theta| 2.4 -> 22.3 over the last four; the lapse there 0.27 to
+  0.34 (above alpha_exc 0.1, so the particles at the centre are not excised: the relaxed
+  lapse, lapse_leak 8, keeps it up inside the horizon), chi_min 0.012 -> 0.035.
+
+Reading [JUDGEMENT]: two things together. (i) The collapsed centre, inside the horizon,
+is not held by the gauge: the lapse is relaxed back towards one and the particles stay,
+and the curvature at the origin grows by a factor 2-3 per cycle in the last cycles; this
+is the known behaviour of an under-resolved collapse (with the relaxed lapse), consistent
+with A's earlier finding that lapse_leak 0 and alpha_exc 0.3 move the stop. (ii) A
+defect makes the end abrupt and the report misleading: the deposit accepts a particle
+whose reconstructed metric gives a non-finite Lorentz factor and writes NaN into E and
+S_ij without a word; the guard does not test the sources and names a cell outside the
+horizon one cycle later. Next: the registered reader, and one setting test (D4, horizon
+excision `ah_exc_factor` from t = 48.0, which removes the particles inside the found
+horizon, a0 = 0.52).
