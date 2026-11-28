@@ -2940,3 +2940,16 @@ Prediction C2-OS (before the queue entry):
   card-hours, n41 <= 0.2.
 A hold of C2a-C2c gives C2 its coupled set-up in three directions on the coarse side; the
 mesh leg is complete only with num_levels 9.
+
+### Prediction GA6 (setting test D5, 19:30Z), before its run
+
+D4 runs at 11 s per cycle on 2 threads (297 cycles to t = 49: about 55 min, longer than
+this session). D5 (`analysis/guard_a/ga_exc48.sh`) asks the same question in 64 cycles:
+from `rst/ball.00015.rst` (t = 48.0) with `particles/ah_exc_factor = 1.0` and
+`fastflow/find_every = 1` (the file holds 8; the finder is a diagnostic, so the evolution
+changes only through the excision), tlim 49.0, threaded v0.9 build, 3 threads.
+- **GA6** the first search after the restart finds the horizon (a0 near 0.52), the
+  particles inside it are removed at once (n_excised rises in the first rows), the deposit
+  holds no non-finite value at cycle 3080, and the run passes t = 48.5 without a guard
+  stop. Refuted by a stop before 48.5. A stop between 48.5 and 49 would say that the growth
+  at the centre (the gauge) ends the run even without the particles there.
