@@ -144,7 +144,7 @@ def p3(rc2):
 # ---------------------------------------------------------------- P4: Newtonian pair -----------
 def p4():
     """Newtonian-mode near field at equal stage. The 128^3 L = 8 pair has GW rows for 0.014 only
-    (analysis_n128.json), so the pair is fid/amp2 at 64^3, L = 4 (JOURNAL 11:55, P4')."""
+    (analysis_n128.json), so the pair is fid/amp2 at 64^3, L = 4 (JOURNAL 11:54, P4')."""
     R = os.path.join(ROOT, "tracks/B-emd-gw/population/results")
     fid = [c for c in json.load(open(os.path.join(R, "analysis_fid.json"))) if c["name"] == "fid"][0]
     amp = json.load(open(os.path.join(R, "analysis_amp2.json")))

@@ -75,7 +75,7 @@ Predictions, before any calculation of mine (each with what refutes it):
 
 One registered processor run computes P1-P8 and draws one figure (`scripts/review_calc.py`).
 
-## 2026-11-28 11:55 PST: first run failed; P4 amended to the only Newtonian pair with GW rows
+## 2026-11-28 11:54 PST: first run failed; P4 amended to the only Newtonian pair with GW rows
 
 Run B-20261128-195349-a08d583 (review_calc.py) FAILED, exit 1, before any output: the Newtonian
 128^3 analysis carries GW rows only for newton_s014 (`analysis_n128.json`: newton_s028 has no
@@ -93,7 +93,7 @@ near-field estimator does deliver the factor 4 to 5 per cent and P9's spread cam
 elsewhere). The 128^3 L = 8 Newtonian pair would need `analyze.py --gw newton_s028` first
 (a request in README).
 
-## 2026-11-28 12:04 PST: outcomes of P1-P8 (run B-20261128-195432-abda58d, exit 0; figure looked at)
+## 2026-11-28 11:57 PST: outcomes of P1-P8 (run B-20261128-195432-abda58d, exit 0; figure looked at)
 
 Run B-20261128-195432-abda58d (`scripts/review_calc.py`, processors, one core, seconds; outputs
 `review_calc.json`, `review_calc.png/.pdf` in scratch/B-emd-gw/B-20261128-195432-abda58d). The
@@ -144,3 +144,12 @@ that run unless said otherwise]
 - Detectability (envelopes of GATE_REVIEW part 2 P4, e_R = sqrt(2) e_M(2a)): 3e = 0.047 at
   a <= 32 and 0.119 at a = 49-66. The measured +0.171 at a = 49 exceeds 3e and lies inside the
   shift bracket (0.215).
+
+## 2026-11-28 12:02 PST: review written
+
+SCOPE_REVIEW.md written from the outcomes above: verdict "change B1-B3 (blocking) and S1-S4
+first, then queue in the order of its section 4". README.md written. The script's docstring was
+edited after the run only to correct a journal time it cites (11:55 to 11:54); the computation
+is unchanged from the run's commit abda58d15. Not done: the band reading of the 128^3 L = 8
+Newtonian pair (needs analyze.py --gw newton_s028 first; requested), the initial TT content
+check (N6), any card run.
