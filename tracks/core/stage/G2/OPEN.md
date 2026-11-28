@@ -51,7 +51,7 @@ used, 19.18 left of 40 card-hours (`nrpic-run budget`, 2026-11-28). Costs below 
    regression O core-20261115-065901-3629622). First job queued in batch 42 (priority 2,
    entry q0114, label core-c2-os1): N/4, N, 4N (2176, 9328, 36137 lattice particles), one level fewer, shift
    damping 1 instead of 2, about 0.5 card-hours; set-up run core-20261128-184444-353f6cf,
-   prediction C2-OS (`JOURNAL.md` 2026-11-28T19:20Z). Then: one level more (num_levels 9;
+   prediction C2-OS (`JOURNAL.md` entry of 18:47Z). Then: one level more (num_levels 9;
    cost from the first job's timing, 0.3 to 1.4 card-hours) and a reader of M_AH and the
    formation time against the exact solution (about 1 h, no card).
 4. **Reproducibility package (C6): FAIL.** Last verify (batch 11, clean export of

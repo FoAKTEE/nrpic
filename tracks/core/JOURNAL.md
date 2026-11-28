@@ -2764,7 +2764,7 @@ byte comparison of the release builds of core-v0.9; (4) NEXT_SOURCE.md after cor
   `.work/build_gpu_v09` (1c4e9b4b...) does not run on processors and is not compared by
   this run.
 
-### Item 1a, Track A's guard stop (inbox 36): what I read first, and prediction GA (18:45Z)
+### Item 1a, Track A's guard stop (inbox 36): what I read first, and prediction GA (18:31Z)
 
 Read (no run): A's guard file of RT2a-A (`scratch/A-emd-pbh/A-20261128-081045-1e001cd/
 ball.guard.txt`) and of its processor reproducer A-20261128-160727-0d75d4e (same cycle
@@ -2807,7 +2807,7 @@ Prediction GA (written before the run):
   alpha_exc 0.3 from t = 44 did. Not decisive for the cause (it removes matter); it is the
   setting test. Refuted by a stop before 48.5.
 
-### Outcomes GA1, GA3, GA4 and the first reading of D1 (19:00Z), before the reader's registered run
+### Outcomes GA1, GA3, GA4 and the first reading of D1 (18:40Z), before the reader's registered run
 
 - **GA1 HOLDS** (run core-20261128-183043-e270622, D1): stop at cycle 3081, t =
   48.140625, MeshBlock 31 cell (4,4,4), 317832 non-finite values, as A's reproducer; the
@@ -2854,7 +2854,7 @@ horizon one cycle later. Next: the registered reader, and one setting test (D4, 
 excision `ah_exc_factor` from t = 48.0, which removes the particles inside the found
 horizon, a0 = 0.52).
 
-### Item 1b, S1L's restart step: reading and prediction RS (19:05Z)
+### Item 1b, S1L's restart step: reading and prediction RS (18:41Z)
 
 Read: S1L's chain (`scratch/A-emd-pbh/A-20261123-025907-97bab8d/chain/events.log`): every
 segment ran the same executable (`.work/build_gpu_v06`, sha256 ea473498...); segment 3
@@ -2894,7 +2894,7 @@ If RS1 and RS2 hold, the cause is named: a run with deposit_adaptive is not cont
 exactly from a restart file (a defect; the fix writes the previous deposit, or e_prev,
 and tm_prev into the restart file), and it is not round-off growth.
 
-### Prediction GA5 (setting test D4, 19:10Z), before its run
+### Prediction GA5 (setting test D4, 18:45Z), before its run
 
 D4 (`analysis/guard_a/ga_exc.sh`): A's restart file at t = 44.0 (`rst/ball.00014.rst`,
 before the first find at 45.75), threaded v0.9 build, 2 threads, with `<particles>
@@ -2907,7 +2907,7 @@ horizon are removed; the rule waits for a search of this run to succeed, `nrpic.
   Refuted by a stop before 48.5. A stop between 48.5 and 49 would say: the deposit is
   removed as a trigger but the growth at the centre (the gauge) still ends the run.
 
-### Outcome V9 (19:15Z)
+### Outcome V9 (18:46Z)
 
 - **V9 HOLDS**, run core-20261128-182735-9bbd102 (figure core-20261128-183820-8137428 looked
   at: twelve bars, one colour): the release build `.work/build_cpu_v09/src/athena` (sha256
@@ -2915,7 +2915,7 @@ horizon are removed; the rule waits for a search of this run to succeed, `nrpic.
   75 items, REGRESSION PASS; wall time about 5 min on 3 cores. The card build is not compared
   by a run (reason in `RELEASE-v0.9.md`, new section "Release builds").
 
-### Item 2, G2: the cheapest decisive item, C2 on one coupled set-up; prediction C2-OS (19:20Z)
+### Item 2, G2: the cheapest decisive item, C2 on one coupled set-up; prediction C2-OS (18:47Z; q0114's purpose line cites it as 19:20Z, a clock error of mine)
 
 Choice [JUDGEMENT]: of the G2 lacks (list in `stage/G2/OPEN.md`, new first section), the
 cheapest item that a card run can decide is C2, three-way convergence on ONE coupled
@@ -2941,7 +2941,7 @@ Prediction C2-OS (before the queue entry):
 A hold of C2a-C2c gives C2 its coupled set-up in three directions on the coarse side; the
 mesh leg is complete only with num_levels 9.
 
-### Prediction GA6 (setting test D5, 19:30Z), before its run
+### Prediction GA6 (setting test D5, 18:52Z), before its run
 
 D4 runs at 11 s per cycle on 2 threads (297 cycles to t = 49: about 55 min, longer than
 this session). D5 (`analysis/guard_a/ga_exc48.sh`) asks the same question in 64 cycles:
@@ -2954,7 +2954,7 @@ changes only through the excision), tlim 49.0, threaded v0.9 build, 3 threads.
   stop. Refuted by a stop before 48.5. A stop between 48.5 and 49 would say that the growth
   at the centre (the gauge) ends the run even without the particles there.
 
-### Outcome RS (19:56Z): S1L's restart step is the adaptive level cap, not round-off
+### Outcome RS (18:55Z): S1L's restart step is the adaptive level cap, not round-off
 
 Run core-20261128-184151-393d854 (three pairs from S1L's `rst/peak.00001.rst`, one core
 each; B continued from A's file of cycle 5388); reader core-20261128-185441-e0bfaae
@@ -2988,7 +2988,7 @@ column, cycles 5389 and 5390; the axis prints them as -1 and 0 with an offset of
   without the adaptive cap are not affected (n6). Fix proposed: `NEXT_SOURCE.md` item 2
   (write the previous deposit into the restart file).
 
-### Correction to the GA reading of 18:45Z (20:00Z)
+### Correction to the GA reading of 18:40Z (18:56Z)
 
 I wrote that the lapse at the centre (0.27-0.34 on the mesh) is above alpha_exc 0.1, "so
 the particles at the centre are not excised". Wrong: the history of D1 (and of A's card run
@@ -3004,7 +3004,7 @@ from 3.04 to 0.012 over cycles 3073-3075 (the excision), which my reader showed 
 not explained. `NEXT_SOURCE.md` item 6 corrected; item 1 stands (a non-finite W must not
 reach the sources, and the guard must see the sources).
 
-### Outcome GA6 (20:05Z) and the answer to item 1a
+### Outcome GA6 (18:57Z) and the answer to item 1a
 
 - **GA6 REFUTED in its main clause**, run core-20261128-185419-02805a3 (D5, 3 threads, 70 s):
   the first search after the restart finds the horizon (summary rows from t = 48.0156),
@@ -3027,4 +3027,4 @@ reach the sources, and the guard must see the sources).
   or a lapse that is not relaxed back inside the horizon (`NEXT_SOURCE.md` item 6). Track A
   reads this member only to t = 46, so nothing is needed for its gate.
 - D4 (excision from t = 44, run core-20261128-184550-5ced205) is still running at 11 s per
-  cycle (t = 44.4 at 19:00Z); D5 answers its question at t = 48 already.
+  cycle (t = 45.0 at 18:58Z); D5 answers its question at t = 48 already.

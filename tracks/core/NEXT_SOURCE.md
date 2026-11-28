@@ -1,7 +1,7 @@
 # Next source session of core (one Fable session of about two hours)
 
 Written 2026-11-25T12:20Z by the core lead (batch 17); rewritten 2026-11-26T02:55Z (batch 23);
-rewritten 2026-11-28T19:15Z (batch 42) after release core-v0.9 (tag on ad54460e, merged into
+rewritten 2026-11-28T18:50Z (batch 42) after release core-v0.9 (tag on ad54460e, merged into
 main at 226e8ab4). Items 0, 0b and 1 of batch 23 are DONE in core-v0.9 (`deposit_fine_shape`
 inert at a level face, the compensation pass conservative across a level face, parameters
 added on a restart; `CHANGELOG.md` section core-v0.9). Order below: defects first, then what a
