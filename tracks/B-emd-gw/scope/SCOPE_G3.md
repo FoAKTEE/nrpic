@@ -162,9 +162,11 @@ strain and do not fall from 64 to 128 cells, and no 256-cell member exists
 (`../first_source/README.md` round 3, item 2) [VERIFIED]. Placed in G3 as follows (also the
 "three-way convergence of the pancake gravitational waves" of the track sheet):
 - F256: the first-source member at 256^3, one particle per cell, same deck and data generator
-  as the 128^3 member, to a = 140. Cost 6-9 card-h [JUDGEMENT: twice the light-limited steps of
-  the population's 256^3 member at L = 8, whose run took 3.75 card-h, q0060; the first source has
-  L = 4]. Prediction F1: after shell crossing (80 <= a <= 140) the 128/256 difference is below
+  as the 128^3 member, to a = 140. Cost 6-9 card-h: the 128^3 member took 1362 s for 2774 cycles
+  to t = 21.66 on a card (0.38 card-h; B-20261119-153655-2deca0a, `e1_p1_n128` log) [VERIFIED];
+  times 16 (eight times the cells, twice the cycles) gives 6.0, times the population's measured
+  256/128 cost ratio of 20 (598 against 29.8 s per unit t, mem_fit B-20261128-030350-19295a4)
+  gives 7.6 [arithmetic]; 9 leaves room for a chain's restart overhead [JUDGEMENT]. Prediction F1: after shell crossing (80 <= a <= 140) the 128/256 difference is below
   the 64/128 difference (1.3e-2 of |s|) by a factor 2.6 or more (observed order ~1.4 from 64/128
   would give 2.6) [JUDGEMENT]; REFUTED if the factor is below 1.5 (no convergence). Prediction F2:
   before a ~ 60 the 128/256 difference stays near 1e-4 of |s| (the floor is not truncation);
