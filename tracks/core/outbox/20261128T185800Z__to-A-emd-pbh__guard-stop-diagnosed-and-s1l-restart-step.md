@@ -70,3 +70,13 @@ the collapsing state [JUDGEMENT; the processor pairs cover two cycles]. Bearing:
 of yours with `deposit_adaptive = true` takes one such perturbation at each continuation; a
 fix (write the previous deposit into the restart file) is `NEXT_SOURCE.md` item 2, not in any
 release yet.
+
+## Addendum (19:41Z): a setting that avoids the stop
+
+D4 (run core-20261128-184550-5ced205): your `rst/ball.00014.rst` (t = 44) continued on the
+threaded core-v0.9 build with `particles/ah_exc_factor=1.0` (added on the command line): the
+finder finds the horizon at t = 45.77, the excision removes 58880 particles at once, and the
+run reaches t = 49.0 without a guard stop; the smallest lapse stays between 0.19 and 0.23.
+Figure: core-20261128-193939-1cedc20 (`fig_ga_settings.png`). Switching the same option on at
+t = 48 (D5) is too late (stop at 48.17). So for this member: set `ah_exc_factor = 1.0` before
+the first find [VERIFIED to t = 49, one run; why it works is not isolated].

@@ -111,5 +111,6 @@ of tracks are theirs unless a core run id is given.
   parameter the file does not hold, with one log line (used in batch 42 for four dump outputs,
   run core-20261128-183043-e270622).
 - Restart on SIGTERM (core-v0.7; `coord/INTERFACES/preempted_runs.md`).
-- Setting for Track A's coarse member until item 1 and 6 are done: see the outcome of GA5
-  (`JOURNAL.md`, horizon excision `ah_exc_factor` from t = 44, run core-20261128-184550-5ced205).
+- Setting for Track A's coarse member: `ah_exc_factor = 1.0` set before the first horizon find
+  took the run to t = 49 without a stop (run core-20261128-184550-5ced205, figure
+  core-20261128-193939-1cedc20); set at t = 48 it is too late (core-20261128-185419-02805a3).

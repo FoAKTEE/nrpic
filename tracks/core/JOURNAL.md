@@ -3048,3 +3048,21 @@ smoke test (release core-v0.9 processor build, two cycles each) exits 0 on all f
 of `c2_os.list` (n16, n26, n41, l7, eta1), each reading its particle file. q0114 carries
 this list. D4 at 19:06Z: t = 45.77, the finder found the horizon and the excision left
 18824 particles (58880 removed).
+
+### Outcome GA5 (19:41Z): horizon excision from the first find avoids the stop
+
+- **GA5 HOLDS**, run core-20261128-184550-5ced205 (D4, from t = 44 with `ah_exc_factor` 1.0,
+  2 threads, 53 min): the finder finds the horizon at t = 45.77 and the excision removes
+  58880 particles at once (18504 left from 46.25 on); the run reaches tlim 49.0 with exit 0,
+  no guard stop; the smallest lapse on the mesh stays smooth between 0.19 and 0.23 (0.208 at
+  49.0). Figure core-20261128-193939-1cedc20 (`fig_ga_settings.png`, looked at): in the run
+  as is the smallest lapse falls to 0.155 at t = 46.5, climbs to 0.39 at 47.8, and the
+  lapse excision removes 55984 particles at 48.02, after which the centre fails within 0.12
+  M (D1), 0.15 M (D5) or 0.48 M (D3); with the excision from 45.77 none of this happens.
+- So the setting that avoids the stop [VERIFIED to t = 49 for this member, one run]:
+  `<particles> ah_exc_factor = 1.0` set before the first horizon find (from the start, or on a
+  continuation before the find; with core-v0.9 it can be added on the command line of a
+  restart). Switching it on at t = 48 (D5) is too late. Why it works is not isolated
+  [JUDGEMENT: the matter inside the horizon is removed while the lapse there is still
+  smooth, before the relaxed lapse has pulled the centre up and the reconstruction at the
+  particles fails]. Track A told in an addendum to its outbox message.

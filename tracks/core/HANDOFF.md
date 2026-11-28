@@ -2,7 +2,7 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-11-28 ~19:00Z = 11:00 PST, batch 42, session core-lead-42): a round without
+State (2026-11-28 19:42Z = 11:42 PST, batch 42, session core-lead-42): a round without
 AthenaK source change. Release core-v0.9 is on main (tag on ad54460e, merge 226e8ab4); its
 release processor build `.work/build_cpu_v09` writes the bytes of the published candidate on
 75 of 75 items. Gate G2 of core is NOT met (CHECKLIST 14 PASS, 4 FAIL: C1, C2, C6, C7).
@@ -42,13 +42,12 @@ Owner: core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`.
   (entry of 2026-11-28T18:47Z). When done (`nrpic-queue status`, `sacct`): close with `nrpic-run
   finish`, write a reader of M_AH/M - 1 and of the first-find time per line
   (`os.horizon_summary_0.txt`), judge C2a-C2d, then queue num_levels 9.
-- Local run **D4** core-20261128-184550-5ced205 (`ga_exc.sh`: A's RT2a-A from t = 44 with
-  `ah_exc_factor` 1.0 to 49, 2 threads, about 9 s per cycle): see the last journal entry for
-  whether it ended in this session; if it is still open, `nrpic-run status` it; prediction
-  GA5 in the journal. D5 has already answered the question at t = 48.
-- The C2 set-up run core-20261128-184444-353f6cf ran processor smoke tests of every line
-  (n16 and n26 exit 0 at the time of writing); check its `run.log` for n41, l7, eta1 before
-  reading q0114.
+- Local run D4 (core-20261128-184550-5ced205) ENDED: t = 49.0, exit 0, no guard stop:
+  `ah_exc_factor = 1.0` before the first horizon find avoids Track A's stop (GA5 held; figure
+  core-20261128-193939-1cedc20); told A in the addendum of outbox 20261128T185800Z.
+- The C2 set-up run core-20261128-184444-353f6cf is closed: all five lines smoke-tested
+  (exit 0). Stage verify of batch 42: FAIL on style (fixed after) and runs (waivers asked of
+  orch for four runs with republished executables, outbox 20261128T191100Z).
 
 ## What G2 still lacks (OPEN.md, first section, with costs)
 

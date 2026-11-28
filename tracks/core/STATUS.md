@@ -4,7 +4,7 @@ gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 18 items, 14 PASS, 4 F
              C1 ladder rows 3, 4 partial; C2 three-way convergence; C6 reproducibility
              package; C7 = C1). C12 PASS this session (REVIEW.md, SCOPE.md). What each
              missing item costs: OPEN.md, first section (batch 42).
-             Batch 42 (2026-11-28T18:25-19:00Z): round without AthenaK source change.
+             Batch 42 (2026-11-28T18:25-19:42Z): round without AthenaK source change.
 headline:    Track A's guard stop diagnosed: the coarse member's centre blows up inside the
              horizon (|A_ij| x2-3 per cycle; half step stops at the same time, D2; horizon
              excision moves the stop by two cycles only, D5: lapse -2e95); its first symptom
@@ -12,6 +12,8 @@ headline:    Track A's guard stop diagnosed: the coarse member's centre blows up
              not positive definite) writes NaN into E and S_ij at cycle 3080 and the guard,
              which does not test sources, stops one cycle later at a cell outside the
              horizon (runs core-20261128-183043-e270622, -184203-896492d, -185419-02805a3).
+             Setting that avoids it: ah_exc_factor 1.0 before the first find (D4 to t = 49,
+             -184550-5ced205, figure -193939-1cedc20).
              S1L's restart step is a DEFECT, not round-off: with deposit_adaptive the
              previous deposit (level caps) is not in the restart file; continued vs straight
              from S1L's t = 50 file: E_max 22 % off at once, alpha_min 1.2e-8 next row;
@@ -22,8 +24,7 @@ headline:    Track A's guard stop diagnosed: the coarse member's centre blows up
 last-result: RS (core-20261128-185441-e0bfaae, figure looked at); GA D5
              (core-20261128-185419-02805a3); V9 (core-20261128-182735-9bbd102)
 pending:     q0114 (core-c2-os1, priority 2, C2 first job, 0.6 card-hours asked) waiting;
-             local run D4 core-20261128-184550-5ced205 (excision from t = 44, 2 threads)
-             may still run at the end of the session (HANDOFF)
+             no local run open (D4 ended: t = 49, exit 0)
 next:        1. a Fable session on NEXT_SOURCE.md items 1 (NaN W in the deposit, guard on
                 sources) and 2 (previous deposit in the restart file)
              2. read q0114 against C2-OS (reader to write: M_AH and t_AH vs N, mesh, gauge);
