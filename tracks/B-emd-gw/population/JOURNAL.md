@@ -1629,3 +1629,23 @@ Predictions (written before the runs; neither run has started):
 - C2 (momentum constraint against the mesh at one per cell): Mr(gd256)/Mr(gd1) between 0.8 and 1.1
   at a = 49-132 (the constraint is set by the sampling per cell, not by the mesh; seen at a = 141:
   0.886); REFUTED if it is below 0.6 at both a = 100 and 132.
+
+## 2026-11-28 10:33 PST (lead of batch 42): outcomes G8b (constraint part), C1, C2
+
+Run B-20261128-183000-6803658 (read_constraints.py, completed, exit 0; constraints.png looked at).
+Mean relative momentum constraint Mr at a = 49, 64, 100, 132, 141 [VERIFIED by that run]:
+gd8 (q0107) 0.0075, 0.0173, 0.0427, 0.0568, 0.0595; gd1 0.0374, 0.0745, 0.1636, 0.1977, 0.2031;
+zs8 0.0081, 0.0194, 0.0489, 0.0672, 0.0691; zs1 0.0380, 0.0761, 0.1676, 0.2024, 0.2026;
+gd256 (1 ppc) 0.0331, 0.0652, 0.1476, 0.1772, 0.1796. Hamiltonian Hr at a = 132: gd8 1.9e-3,
+gd1 5.8e-3, zs8 1.7e-2, zs1 2.7e-2, gd256 5.3e-3.
+- G8b constraint part: HOLDS (0.0595 at a = 141 against 0.203; near the zero-shift 8 ppc 0.069).
+  Seen before the run (entry 10:30), so it is a record, not a test.
+- C1: FAILED as predicted, NOT REFUTED. Mr(gd8)/Mr(gd1) = 0.201, 0.232, 0.261, 0.287 at a = 49, 64,
+  100, 132: below my band 0.25-0.45 at a = 49 and 64, above the refutation edge 0.2 (at a = 49 by
+  0.001). The sampling lowers the momentum constraint by more than ppc^-1/2 while the structure
+  forms and the ratio climbs toward 0.354 late; I named no cause and name none now.
+- C2: HOLDS. Mr(gd256)/Mr(gd1) = 0.887, 0.875, 0.902, 0.896 at a = 49, 64, 100, 132 (band 0.8-1.1):
+  at one particle per cell halving the cell lowers the momentum constraint by only 10-13 per cent,
+  while eight particles per cell at fixed mesh lower it 3.5-5 times. The constraint level of the
+  population is set by the sampling, so G3 quotes it at eight per cell: Mr 0.043-0.057 and Hr
+  1.5e-3-1.9e-3 at a = 100-132 in the Gamma driver.

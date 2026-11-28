@@ -190,6 +190,10 @@ For the first source, numbers I propose for G1 to G3 [JUDGEMENT]:
   1); at delta = 0.01 it holds to 0.5 percent for 2 <= a <= 10 and departs by 1-2 percent
   at a = 20 (first_source P2): the quantitative comparison window is a <= 10 at this
   amplitude, wider at smaller delta.
+  Amended 2026-11-28 (lead of batch 42; decision 0051 item 1): the clause below is placed in
+  `SCOPE_G3.md` item 8 (the first-source member at 256^3, F256, with predictions F1 and F2
+  written before it runs); the gauge leg of G3 is named there in item 7 (the volume lapse
+  against the conformal-time lapse, at fixed Gamma-driver shift).
   Amended 2026-11-27 (decision 0050 item 3; stage/G2/GATE_REVIEW.md section 4) [JUDGEMENT]:
   the clause "within a truncation error that falls at second order between 64, 128 and 256
   cells" was never assigned to a gate and is NOT MET: before a ~ 60 the first-source mesh
