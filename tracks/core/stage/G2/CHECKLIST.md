@@ -52,9 +52,9 @@ in VERIFY_RESULTS.md (`nrpic-stage verify`), not here.
 
 ## Package (brief 13.3, decision 0012; judged by the session)
 
-- [ ] **C12** Package documents of decision 0012: STAGE_REPORT.md (nrpic-stage report), EVIDENCE.md, OPEN.md and this CHECKLIST.md in the stage directory; REVIEW.md where the lead rechecked helpers; the scoping text in SCOPE.md or SCOPING.md beside them or in the scope directory, named in the report (no REPORT.md needed)
-  - status: FAIL
-  - evidence: STAGE_REPORT.md, EVIDENCE.md, OPEN.md and this CHECKLIST.md are in tracks/core/stage/G2/. No REVIEW.md: the lead's reviews of the helper branches are in RELEASE-v0.4.md, RELEASE-v0.5.md, RELEASE-v0.6.md and the merge commit messages. No SCOPE.md or SCOPING.md: core's scope is its sheet in the brief (9.3) and the charter's 'What differs from the brief' item 1.
+- [x] **C12** Package documents of decision 0012: STAGE_REPORT.md (nrpic-stage report), EVIDENCE.md, OPEN.md and this CHECKLIST.md in the stage directory; REVIEW.md where the lead rechecked helpers; the scoping text in SCOPE.md or SCOPING.md beside them or in the scope directory, named in the report (no REPORT.md needed)
+  - status: PASS
+  - evidence: Batch 42 (2026-11-28): stage/G2/REVIEW.md (the lead's reviews of every release, with the record of each and what was rechecked) and stage/G2/SCOPE.md (core's scope: brief 9.3 lines 688-706, 9.2 line 682, section 10 lines 834-860, charter items 1 and 5; the G2 criteria and where each is judged) added beside STAGE_REPORT.md, EVIDENCE.md, OPEN.md and this CHECKLIST.md. Earlier: STAGE_REPORT.md, EVIDENCE.md, OPEN.md and this CHECKLIST.md are in tracks/core/stage/G2/. No REVIEW.md: the lead's reviews of the helper branches are in RELEASE-v0.4.md, RELEASE-v0.5.md, RELEASE-v0.6.md and the merge commit messages. No SCOPE.md or SCOPING.md: core's scope is its sheet in the brief (9.3) and the charter's 'What differs from the brief' item 1.
 - [x] **C13** Data figures drawn with /zoom-figure-style from registered run outputs, one script per figure, every PNG looked at
   - status: PASS
   - evidence: Figures use python/nrpic/figstyle.py and are drawn from registered runs: release figures fig_regress_v04, fig_quick_v06, fig_card_v06 (core-20261121-154700-2de4974), fig_card_v05 (core-20261121-154710-220c1b0), ladder figures of verify/figs/; every one named in EVIDENCE.md was looked at (column 'looked at' there and in RELEASE-v0.x.md). Exceptions on record: interfaces/figs/d1_*.png were not opened by the lead.
