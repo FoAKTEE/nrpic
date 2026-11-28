@@ -3003,3 +3003,28 @@ an indefinite metric for one of the 18456 particles left. The E maximum of the c
 from 3.04 to 0.012 over cycles 3073-3075 (the excision), which my reader showed but I had
 not explained. `NEXT_SOURCE.md` item 6 corrected; item 1 stands (a non-finite W must not
 reach the sources, and the guard must see the sources).
+
+### Outcome GA6 (20:05Z) and the answer to item 1a
+
+- **GA6 REFUTED in its main clause**, run core-20261128-185419-02805a3 (D5, 3 threads, 70 s):
+  the first search after the restart finds the horizon (summary rows from t = 48.0156),
+  the excision removes 59728 particles at cycle 3074 (as the lapse rule alone removed 55984
+  in D1) and 17928 remain; no non-finite source appears at cycle 3080 and the run passes
+  t = 48.14 (D1's stop). But the smallest lapse on the mesh goes to -2.36e3 at cycle 3082
+  and -2.35e95 at 3083, and the guard stops at t = 48.171875 (cycle 3083): 204 non-finite
+  values, only A_ij, 34 cells each, first cell MeshBlock 42 (level 5) at (-0.03, -0.03,
+  -0.22), next to the origin. Excision moves the stop by two cycles; it does not remove it.
+- So, for Track A's question [JUDGEMENT on the runs D1, D2, D3, D5]: the stop of the
+  coarse member is the known blow-up of an under-resolved collapse at the centre, inside
+  the horizon: |A_ij| at the origin grows 2-3 times per cycle (D1), the time of the stop
+  does not depend on the step (D2: 48.148 at half the step), and removing the matter there
+  (D5) or more of it (D3, alpha_exc 0.3: 48.5) only delays it. Its first symptom in the
+  release is a defect: the deposit of one particle whose reconstructed metric gives a
+  non-finite Lorentz factor puts NaN into E and S_ij at cycle 3080, and the guard, which
+  does not test the sources, stops one cycle later at a cell outside the horizon. The
+  defect makes the report misleading but is not the cause. No setting tested avoids the
+  stop for long; what could: a finer centre (the stop is resolution-bound, not step-bound),
+  or a lapse that is not relaxed back inside the horizon (`NEXT_SOURCE.md` item 6). Track A
+  reads this member only to t = 46, so nothing is needed for its gate.
+- D4 (excision from t = 44, run core-20261128-184550-5ced205) is still running at 11 s per
+  cycle (t = 44.4 at 19:00Z); D5 answers its question at t = 48 already.
