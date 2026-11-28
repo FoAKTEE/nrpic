@@ -2853,3 +2853,43 @@ S_ij without a word; the guard does not test the sources and names a cell outsid
 horizon one cycle later. Next: the registered reader, and one setting test (D4, horizon
 excision `ah_exc_factor` from t = 48.0, which removes the particles inside the found
 horizon, a0 = 0.52).
+
+### Item 1b, S1L's restart step: reading and prediction RS (19:05Z)
+
+Read: S1L's chain (`scratch/A-emd-pbh/A-20261123-025907-97bab8d/chain/events.log`): every
+segment ran the same executable (`.work/build_gpu_v06`, sha256 ea473498...); segment 3
+started from `rst/peak.00000.rst` and ran on past t = 50 (A: to 66.25) before SIGTERM;
+segment 5 continued from `rst/peak.00001.rst` (t = 50.004, cycle 5386; 700 MB + 338 MB
+particles) with `output7/dt=10.0` added (output7 is the restart output: no effect on the
+evolution). The deck: `nrpic_cosmo` box, static refinement, CIC, **deposit_adaptive =
+true** (deposit_min_level 0), source_density, source_extrap, dt_expansion 0.05,
+lapse_leak 20. Source read at ad54460e (`nrpic.cpp` 766-800, 890-912, 1641-1668;
+`nrpic_io.cpp` 1290-1313): with deposit_adaptive the level cap of each particle comes
+from the density of the PREVIOUS deposit (e_prev); the restart file holds the step
+densities (u_tmunu_step) but not that previous deposit, and the initialization after a
+restart makes two deposits, the first at the lowest allowed level (root, level 0), the
+second with caps from that smeared density. So the first deposits after a restart use
+coarser caps in the dense region than the uninterrupted run, and the extrapolation of
+the next step (source_extrap) starts from that deposit. At t ~ 0.02 (A's RX) the density
+is nearly uniform and the caps agree; at t = 50 the matter is collapsing.
+
+Test (script `analysis/restart_s1l/rs_run.sh`, reader `rs_compare.py`): from S1L's own
+file at t = 50, pairs A (4 cycles straight to 5390, restart files every 0.02 in t) and B
+(continued from A's first file, cycle 5388, to 5390), one core each: a6 = core-v0.6
+processor build, deck as is; n6 = core-v0.6 with deposit_adaptive = false in both arms;
+a9 = core-v0.9 processor build, deck as is.
+
+Prediction RS (written before the run):
+- **RS1** n6: B repeats A to round-off, every compared column of nrpic.hst (time, int_E,
+  sum_mW, alpha_min, alpha_max, mean_K, E_max) within 1e-13 relative in cycles 5389-5390.
+  Refuted by anything larger: then a state other than the adaptive cap is not restored.
+- **RS2** a6 and a9: B departs from A at the first row after its restart beyond
+  round-off, E_max or int_E by more than 1e-8 relative and alpha_min by more than 1e-10
+  (A saw ~1e-3 in alpha_min within a row on the card). Refuted if a6 repeats to 1e-13:
+  then the processor path is exact also at t = 50 and the card path (deposit order,
+  restart reading on the card) is what remains.
+- **RS3** a9 behaves as a6 (the restart format of core-v0.9 holds no previous deposit
+  either; by reading). Refuted if a9 repeats to round-off while a6 does not.
+If RS1 and RS2 hold, the cause is named: a run with deposit_adaptive is not continued
+exactly from a restart file (a defect; the fix writes the previous deposit, or e_prev,
+and tm_prev into the restart file), and it is not round-off growth.
