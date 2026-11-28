@@ -661,7 +661,14 @@ Own readings of this batch (registered, figures looked at):
   run, so a record, not a test); C1 FAILED, not refuted (Mr ratio 8/1 per cell 0.201-0.287 at
   a = 49-132 against my band 0.25-0.45); C2 HOLDS (256^3/128^3 at one per cell 0.875-0.902):
   the constraint level follows the sampling, not the mesh.
-- W5c (B-20261128-182958-99fdfb5) and L0 (B-20261128-183546-b5c8d14): outcomes below when read.
+- W5c (B-20261128-182958-99fdfb5, judged B-20261128-185702-62d5af1, judge_w5c.png looked at): (i) and
+  (ii) HOLD, (iii) FAILS, not refuted. The core-weighted Weyl invariant is not resolved at 128^3
+  (mesh ratio 2.19 at a = 132 in power) and is excluded from G3; the median is admitted (1.035).
+  CONFIRMED from the rows: W5's two rows at valid epochs repeat exactly.
+- L0 (volume lapse, 64^3 at eight per cell, processors): B-20261128-183546-b5c8d14 (two threads)
+  stopped at cycle 48 by nrpic-run stop to use the freed cores; the athena child, detached, had to
+  be ended by its process id (it wrote a restart file at cycle 48); B-20261128-185816-4861ad2 (five
+  threads) running, read by the next session.
 
 G3 scope: `scope/SCOPE_G3.md` (c5f09ad48 and later), written before any production run; the
 first-source clause of SCOPE.md section 6 placed there (item 8, F256) with a dated pointer in

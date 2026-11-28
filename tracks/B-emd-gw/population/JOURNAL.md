@@ -1699,3 +1699,13 @@ in blue and orange, all in amplitude; the grey band is the admission band 0.95-1
   which is the size of the gauge-independent statement G3 can make with this measure at 128^3.
   The mesh ratio was read at one per cell; the 256^3 member at eight per cell (M8) reads it at the
   sampling of G3.
+
+## 2026-11-28 11:00 PST (lead of batch 42): L0 restarted on five threads
+
+B-20261128-183546-b5c8d14 (two threads) reached cycle 48, t = 0.35, in 22 min (27 s per cycle;
+its log: particle updates 7.6e4 per second, the particles dominate). Stopped with nrpic-run stop
+when W5c freed four cores; the detached athena child did not get the signal from the wrapper and was
+ended by its process id (it wrote rst/pop.00001.rst and exited). Its first rows: Kmax -1.84 at
+t = 0.35, Mr 6.7e-5, Hr 1.8e-7 (nothing to judge yet). Restarted from t = 0 as
+B-20261128-185816-4861ad2, five threads, same command otherwise; L0 and L0b stand as written at
+10:40 and are judged on this run.
