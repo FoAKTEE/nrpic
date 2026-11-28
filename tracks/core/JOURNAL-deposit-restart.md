@@ -176,3 +176,46 @@ Predictions for the runs still to come (written before they start).
   or 1e-10, and nowhere near the 0.33 of the defect in cycles 21 to 24; K2 one particle
   counted in m1_bad; K3 the two stops at cycle 0; K4 55984 removed at cycle 3074 in ga1 and
   none in l2 at cycles 3074 to 3076.
+
+## Entry 3, 2026-11-28 12:20 PST: R3, regression, cross-format, GA3, final build; predictions K and O1
+
+- R3 HELD (run core-20261128-200003-a46f266, first build; reader core-20261128-201135-0de7f64,
+  `fig_s1l.png` looked at: left panel core-v0.9 with E_max at 0.2 and alpha_min rising to
+  1e-8, right panel new build with nothing above 3e-14). Continued against straight at
+  cycles 5389, 5390: time, sum_mW, int_E, alpha_min, alpha_max equal; E_max within 1.4e-15,
+  mean_K within 2.8e-14 (prediction: 1e-12). The lead's pair on core-v0.9: E_max 0.219,
+  alpha_min 1.2e-8, mean_K 8.9e-10, int_E 7.9e-13. The straight run of the new build equals
+  the lead's straight run of core-v0.9 byte for byte in the four rows 5387 to 5390. The
+  restart file `peak.00002.rst.prt` has 347865576 bytes, the block from byte 338428328 (the
+  size of core-v0.9's file): 9.4 MB, 2.8 per cent more. The rows of the pair are not byte
+  for byte equal (two columns at 1e-14 and 1e-15); the small deck's are. Cause not sought:
+  S1L has refinement and Z4c, whose mesh state after a restart is known to differ at
+  round-off (CLAUDE.md "Machine").
+- B HELD (run core-20261128-200641-0de5456, final build; figure core-20261128-201305-11d4333
+  looked at: twelve bars, one colour): 75 of 75 items identical, classes a, b, a+b, other
+  empty.
+- C1 HELD (run core-20261128-201225-dd976ee): core-v0.9 continued from the new build's file
+  with the block, and the new build continued from core-v0.9's file, both give the history
+  of core-v0.9 continued from its own file byte for byte.
+- GA3 HELD (run core-20261128-201152-a8fccec, final build): with `badmetric_max = -1` the
+  288 particles are removed at the deposit ending cycle 3079 and the run goes on to cycle
+  3083, where the guard stops it on the fields (smallest lapse on the mesh -2.2e119 in that
+  row; 119 more particles removed at 3082 and 870 at 3083). core-v0.9 stopped at 3081. The
+  rows up to cycle 3080 equal those of GA1 on the first build (read from both histories).
+- F1 HELD (run core-20261128-201626-f6c0fa7, reader core-20261128-201834-9c460e3, figure
+  looked at: the same three panels as entry 2): outcomes repeat on the final build; the
+  histories of R (new arms), M1/new_bad, M2/default and `dep.badmetric.txt` equal those of
+  the first build byte for byte (`cmp`); the guard report now prints `tmunu_Sxx` once.
+
+What Track A's coarse member gets from this session: the first symptom (a NaN deposit) is
+gone and the stop says what happened (288 particles at a centre whose reconstructed metric
+has a negative determinant); the cause of its stop, the unresolved collapse of the centre,
+is untouched, and the bounded lapse makes that run fail sooner, not later.
+
+Predictions still open (written before the runs).
+- K (card; `card.list`, judge `dr_card_check.py`): as in entry 2.
+- O1 (threaded processor build of the same source, three threads, Track A's reproducer
+  without a new option): 55984 particles removed at cycle 3074 and a stop by the bound at
+  cycle 3080 with particles of reason 5 counted at the deposit ending cycle 3079; their
+  number may differ from the 288 of the serial build by a few (another order of the sums).
+  Refuted by a stop on the fields or on the sources.

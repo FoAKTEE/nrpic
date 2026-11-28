@@ -172,7 +172,7 @@ centre is the same overshoot in the metric); a processor deck with a known lapse
 | L1, L2 lapse at the particles | section 5 | L1 HELD (none negative: that part refuted), L2 HELD |
 | B byte regression of the final build against `.work/build_cpu_v09`, twelve set-ups | core-20261128-200641-0de5456, figure core-20261128-201305-11d4333 | 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10); classes a, b, a+b, other empty: REGRESSION PASS. B HELD |
 | C1 restart files across the two formats, small deck | core-20261128-201225-dd976ee | core-v0.9 continues from this build's file (with the block), this build from core-v0.9's file (without): both histories equal core-v0.9 continued from its own file byte for byte. C1 HELD |
-| F1 the small decks again on the final build | RESULT_F1 |
+| F1 the small decks again on the final build | core-20261128-201626-f6c0fa7, reader core-20261128-201834-9c460e3 | the outcomes of R, M1, M2, G1 repeat; the history files of R (new build, adaptive and fixed, A and B), of M1 and of M2 equal those of the first build byte for byte. F1 HELD |
 | K card check | RESULT_K |
 
 Figures (looked at): `fig_small.png` of core-20261128-200012-4160af9, `fig_ga.png` of
