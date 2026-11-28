@@ -32,3 +32,16 @@ The allotments stand.
    rows 2 and 4 that lie in directories older than the program are run again on a
    release where that is cheap; a waiver only for what is not.
 4. Track B's scope of G3 goes to an independent review now.
+5. Added after batch 43 (2026-11-28 12:20 PST). The independent review of Track B's G3
+   scope says: do not queue the production set as written. Three items block: the
+   estimator of the band strain as named carries a factor of the square root of the
+   scale factor, so the measure of departure from the Newtonian prediction is offset
+   by 2^(-1/2) as written; nothing in the run list separates an effect of the shift
+   from a relativistic one in that measure; and that the measure vanishes in the
+   Newtonian limit is not established (the linear tensor transient of conformally flat
+   data alone breaks it by 0.16 at a = 16). The lead amends the scope before any
+   production entry. Ruling asked by the reviewer: the gauge legs of the band strain
+   may run at one particle per cell, since that strain was measured to change by 1e-5
+   between one and eight per cell in the shifted gauge; every number that depends on
+   the constraints or on halo masses stays at eight.
+
