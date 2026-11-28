@@ -1,94 +1,77 @@
 # HANDOFF of F-hills
 
-State in three lines (2026-11-28 08:16 PST, end of the batch-41 lead session, processors only):
-- G0 signed. G1: the 200-M clause is MET (q0091 DONE at 200.0 M, read by two registered readers);
-  decision 0048 item 2 signs G1 on the line to orch (outbox g1-passage-200m) and the full checksum
-  pass, which RUNS detached (below). The lead did not pass G1.
-- P1b at m/16 (A + A2) is recorded to 200.0 M: m1 captured by M (common horizon 137.5 M), m2
-  recedes (21.07 M at 200 M); Newton gives the reverse fates. No card job of this owner queued.
+State in three lines (2026-11-28 11:05 PST, end of the batch-42 lead session):
+- G0 and G1 SIGNED (coord/GATES.md; G1 pass with reservations, decision 0053). Work is toward G2:
+  plan `stage/G2/PLAN.md` (29-44 of 60 card-hours; two scope criteria do not fit as written,
+  request to orch outbox `g2-criteria-not-fitting-as-written`).
+- C2 (P1b at m/12) is queued to continue past the capture: q0113 (prediction C42). The finder
+  test on A2's restart files is done (F42): the heavy hole's converged mass is 6.5e-5 above F1's branch.
 
 Owner F-hills, branch `track/F-hills`, worktree `/data/haiyangw/nrpic/wt/F-hills`. Start every
 session with `cd /data/haiyangw/nrpic/wt/F-hills && git merge --no-edit main`, then
 `harness/bin/nrpic-ctx inbox`, then `test -e /data/haiyangw/nrpic/locks/PAUSE`.
 
-## Check first: the full checksum pass of G1
+## Check first: q0113, C2's continuation (card, priority 2)
 
-Started 08:06 PST 2026-11-28 with `setsid nohup harness/bin/nrpic-stage verify F-hills G1 --full`
-(pid 1346011; it verifies commit f0e18c850, an export under scratch/F-hills/tmp/stage-verify/).
-Log: `/data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify-full-G1-20261128-080654.log` (empty
-until the end). About 2 TB to read: hours. Is it still running: `ps -p 1346011 -o etime,cmd`.
-When it has ended it has rewritten `tracks/F-hills/stage/G1/VERIFY_RESULTS.{json,md}` in this
-worktree (uncommitted): read the `[checksums]` line (every byte read, no cache), then commit
-them path-limited (`git add tracks/F-hills/stage/G1/VERIFY_RESULTS.*`), regenerate the report
-(`harness/bin/nrpic-stage report F-hills G1`), and send one line to orch with the outcome
-(`harness/bin/nrpic-ctx post --to orch --type info --slug g1-full-checksum-result --body "..."`).
-If it failed on a checksum: name the file and run, do not rerun anything that writes; report.
-If the process is gone and the log is empty or cut: start it again the same way (it is
-read-only apart from VERIFY_RESULTS) and say so.
+`harness/bin/nrpic-queue show q0113` and `status`. Command:
+`tracks/F-hills/binary_conv/scripts/continue_chain.sh --reopen F-20261126-131751-89eaff8 23
+--extra-input tracks/F-hills/binary_conv/inputs/fastflow_diag.athinput` (core-v0.5 card build
+bc-ak05-gpu, the build that wrote C2's restart files; diagnostics through `-i`; cap 23 counted
+segments, 9 used). Run directory `/data/haiyangw/nrpic/scratch/F-hills/F-20261126-131751-89eaff8/`
+(`chain/STATUS`, `chain/events.log`, `hills.horizon_status_{0,1,2}.txt` from 106.69 M on).
+When it ends: `nrpic-run finish F-20261126-131751-89eaff8` (from its chain STATUS), then judge
+C42-1..5 (JOURNAL batch 42) with registered readers: `stage/review_wave3/b11_passage.py` (trackers,
+C + C2 against A + A2 and Newton) and a copy of `b34_horizons.py` pointed at C2 (status files;
+rows end with "# words"). If it ended other than DONE: continue with the same wrapper and a
+higher cap through one `nrpic-queue add --priority 2 --cmd ...` entry.
+
+## The finder test (processors, DONE in batch 42)
+
+Run F-20261128-183230-662ac2d (`stage/review_wave3/b42_finder_branches.py`, 6 threads, 153-243 s
+per case, closed with `nrpic-run finish`), judged by F-20261128-190120-b4f091c (`--replot --src`;
+`b42_judge.json`, fig_b42_finder_branches.png read). Outcome (JOURNAL batch 42, F42): core-v0.9
+reads A2's core-v0.5 restart files as core-v0.5 does; polished = tight to 5e-9; heavy hole
+1.0042858, 1.0042781, 1.0042733 at 90, 110, 128 M, 6.5e-5 above the in-run upper branch (F1 of
+batch 35 corrected). Each case wrote the run's final outputs (a 5-GB restart file each; 45.7 GB in
+the run directory, nothing deleted): a next use should run in a directory meant to be discarded
+or suppress the final restart output. Next uses of the same script: A2's files after 137.5 M
+(remnant), C2's files after q0113 (change `RUN_A2` or add an option; the 133-M cut in `main`
+picks files before the capture).
 
 ## Runs of this owner
 
 | | run id | state | read by |
 |---|---|---|---|
-| A + A2 | F-20261121-203144-b2cf16b + F-20261124-210400-902c650 | A2 closed, completed at 200.0 M (batch 41) | `stage/review_wave3/b21_a2_state.py`, `b34_horizons.py`, `b11_passage.py` |
-| batch 41 readers | F-20261128-160721-f0e18c8 (b21), F-20261128-160749-2ba694f (b34) | completed | |
-| B2 | F-20261126-052133-10f9a5f | closed, DONE at 140 M (G2) | `b11_cards.py` (not analysed) |
-| C2 | F-20261126-131751-89eaff8 | closed, stopped at 106.69 M (G2) | `b11_passage.py` draws C + C2 (not judged) |
+| A + A2 (P1b m/16, 0-200 M) | F-20261121-203144-b2cf16b + F-20261124-210400-902c650 | closed, G1 | b21_a2_state.py, b34_horizons.py, b11_passage.py |
+| C + C2 (P1b m/12) | F-20261121-203247-961801d + F-20261126-131751-89eaff8 | C2 stopped at 106.69 M by the Slurm I/O error (9 of 24 segments, NOT its cap); q0113 continues it | b11_passage.py; C42 |
+| B2 (pair alone m/16 to 140 M) | F-20261126-052133-10f9a5f | closed, not analysed (G2) | b11_cards.py |
+| finder test | F-20261128-183230-662ac2d | processors, see above | b42_finder_branches.py |
 
-Queue audit (`nrpic-queue audit --owner F-hills`): q0001, q0069 (A2's earlier chains) and q0003
-(C2) are "NOT COMPLETED" chains that ended FAILED; all known: A2 was continued by q0091 (DONE),
-C2 stopped at its cap (continuation is G2 work).
+## Restart files (decisions 0048, 0053 item 3: nothing deleted; about 0.8 TB of A2 kept)
 
-## Restart files (decision 0048 items 2 and 8: nothing deleted; sizes for a later decision)
-
-| run | what | restart files | rst/ size |
-|---|---|---|---|
-| F-20261121-203144-b2cf16b | A, P1b m/16, 0-61.8 M (G1) | 24 | 134 GB |
-| F-20261124-210400-902c650 | A2, P1b m/16, 61.8-200.0 M (G1) | 157 (newest hills.00180.rst) | 791 GB (measured batch 41) |
-| F-20261121-203156-03efdd3 | B, binary alone m/16 to 107.85 M (G1) | 27 | 103 GB |
-| F-20261126-052133-10f9a5f | B2, binary alone m/16 to 140 M (G2) | 39 | 150 GB |
-| F-20261121-203247-961801d | C, P1b m/12 to 20 M (G2) | 7 | 37 GB |
-| F-20261126-131751-89eaff8 | C2, P1b m/12 to 106.69 M (G2; to continue) | 66 | 320 GB |
-| F-20261119-150017-b45ec5f | P1, m/8 to 280 M (G1, closed) | 57 | 162 GB |
-| R16n, R12, R8 (F-20261121-130351-04074e1, -153707-1eaa5d4, -130358-6cf186a) | binary alone | 8, 7, 6 | 31, 28, 17 GB |
-
-Sizes of batch 35 (`du --apparent-size`), A2's updated from `nrpic-run finish` (854 GB of outputs
-in all). A2's restart files between 87 and 133 M are needed for F1's polished-search test (G2);
-C2's newest (`rst/hills.00072.rst`) for its continuation.
+A2's restart files between 87 and 133 M serve the finder test; C2's (`rst/hills.00072.rst` newest,
+66 files, 320 GB) its continuation. Sizes of all runs: HANDOFF of batch 41 in git history
+(`git show 5f1f2e3db:tracks/F-hills/HANDOFF.md`).
 
 ## Packages and their state
 
 | package | state | what remains |
 |---|---|---|
-| stage/G1 | C8 met with the 200-M clause; collect, verify (cache) PASS, report (batch 41) | the full pass (above); the signature is orch's |
-| note | v2.1 (24 pages; schematics to core-v0.8) | v3: the passage to 200 M with a figure script (A + A2 trackers and finder summaries; hrms and the integral of H beside each mass), ledger rows from the batch-41 reader runs, the reverse fates, the junk at P1b's spheres |
-| binary_conv | A2 closed; B2, C2 closed | README "Results" rows for A2 (200 M), B2; C2's continuation (G2) |
-| stage/review_wave3 | b21_a2_state.py, b34_horizons.py, b11_passage.py | b11_passage: m1's energies after the merger meaningless, M pre-merger; the figure label "mean expansion" of b34_horizons is status column 10, an integral |
-| g2mesh | cut 2026-11-20 | G2M-1b outcome; G2M-2/3 |
-| novelty | kb's claims5: claim 451 superseded by 638 | SCOPING l. 210 cites the paper locator, not the id: nothing to change |
-
-## Files to read first
-
-`CLAUDE.md`; `STATUS.md`; `JOURNAL.md` batch 41 (D35 outcomes); `stage/G1/OPEN.md`,
-`stage/G1/CHECKLIST.md` C8, `stage/G1/GATE_REVIEW.md`; `stage/REVIEW-wave3.md` batch 41;
-`RISKS.md` (R25); `coord/DECISIONS/0048-rulings-after-batch-34.md` item 2; core's outbox
-`20261128T021500Z__to-F-hills__found-flag-hmean-tol-and-v05-restarts.md` (column 10 is an integral;
-`hmean_tol` is an abort test; a v0.5 restart file under v0.8 is untested: one-cycle check).
-
-## Decisions pending
-
-- orch: the signature of G1 (0048 item 2) after the full pass; retention of the restart files.
+| stage/G1 | SIGNED (0053); full pass PASS, VERIFY_RESULTS committed | nothing; do not regenerate STAGE_REPORT (it reads FAIL only because the verify commit predates later merges) |
+| stage/G2 | `PLAN.md` written (batch 42) | orch's answer on the two criteria; then decks of items 4.3-4.5 with predictions |
+| note | v2.1 | v3 with the passage to 200 M waits for the second resolution (task of batch 42); "mean expansion" wording fixed in the schematic script |
+| binary_conv | C2 continuation queued | README rows for A2, B2, C2 after q0113 |
 
 ## Traps
 
-- Status column 10 and the summary's hmean ("mean_expansion") are the surface INTEGRAL of H
-  (a length): area-mean H = col10 / (16 pi m^2). Texts before batch 41 call it a mean.
-- Status rows end with `# <reason in words>`: `nrread.read_table` skips them; use
-  `b34_horizons.status()` or `b21_a2_state.status_rows()`.
-- 'found' is not converged: read the summary's hrms (column 9) beside every mass (R25).
-- The summary's column 3 is the mass with spin; the status file's column 7 is the area mass.
-- Status files hold repeated rows after restarts (517 rows for 447 search times over 186-200 M).
-- A2's directory starts at 61.80 M: always read A + A2 joined (`b11_cards.trackers("A")`).
-- `fastflow/diagnostics=true` on the command line of a core-v0.5 restart is FATAL; only `-i <file>`
-  works (A2 kept its core-v0.5 executable `scratch/F-hills/tmp/binary_conv/exe/bc-ak05-gpu`).
+- Status column 10 and the summary's hmean ("mean_expansion") are the surface INTEGRAL of H.
+- 'found' is not converged (R25). In A2 the heavy hole's in-run searches ALTERNATE between the two
+  branches every other search (rows at 109.53-110.47 M: 1.00421 with hrms 1.2e-8, 1.00330 with
+  hrms 4.2e-4); the restart at 110.0 M lands on the lower one.
+- Restart file header: after `<par_end>\n`, int nmb, int root_level, RegionSize (72 bytes), two
+  RegionIndcs of 19 ints (76 bytes each), then double time, double dt, int ncycle
+  (`b42_finder_branches.header`).
+- `fastflow/diagnostics=true` on the command line of a core-v0.5 restart is FATAL; `-i <file>` works.
+  core-v0.9 takes new parameters from the command line on a restart.
+- Status files hold repeated rows after restarts; A2's directory starts at 61.80 M (read A + A2).
 - Never kill by pattern; `scancel`, `scripts/submit_chain.sh --stop <rundir>`, numeric PIDs.
