@@ -132,10 +132,13 @@ collapses (`coord/INTERFACES/cosmo_gauge.md` lines 34-35) [VERIFIED as documente
 by this track]. Shift, damping, step, data and executable as q0107.
 
 Predictions for the leg (L), written now; each can fail:
-- L0 (processors, before any card): a 32^3 one-per-cell box with the volume lapse and the Gamma
-  driver reaches t = 21.9 without a guard stop on the release build core-v0.9. Refuted by a
-  stop; then the leg is replaced by the K-driver (`lapse_kdriver`, same file line 36) with its
-  own L0, and the plan waits.
+- L0 (processors, before any card): the 64^3 eight-per-cell box of q0070 (data
+  B-20261126-222552-2e44186) with the volume lapse and
+  the Gamma driver reaches t = 21.9 without a guard stop on the threaded release build
+  core-v0.9. Refuted by a stop; then the leg is replaced by the K-driver (`lapse_kdriver`, same
+  file line 36) with its own L0, and the plan waits. (Amended 2026-11-28 10:40 PST, before the
+  run: 64^3 at eight per cell instead of 32^3 at one, because those data exist and have the
+  sampling of G3; at 32^3 the halo cores, where the two lapses differ, are not resolved.)
 - L1 (card, sigma1 = 0.014, 128^3, eight per cell): reaches a = 132 without a guard stop.
   Refuted by a stop before a = 132: then no lapse dependence is known after the stop and the
   science of item 1 ends at the stop epoch for both amplitudes.

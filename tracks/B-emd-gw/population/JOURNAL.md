@@ -1649,3 +1649,21 @@ gd1 5.8e-3, zs8 1.7e-2, zs1 2.7e-2, gd256 5.3e-3.
   while eight particles per cell at fixed mesh lower it 3.5-5 times. The constraint level of the
   population is set by the sampling, so G3 quotes it at eight per cell: Mr 0.043-0.057 and Hr
   1.5e-3-1.9e-3 at a = 100-132 in the Gamma driver.
+
+## 2026-11-28 10:40 PST (lead of batch 42): prediction L0 (volume lapse with the Gamma driver, processors) before the run
+
+Run to come: the 64^3, eight-per-cell, sigma1 = 0.014 box (data B-20261126-222552-2e44186, deck
+`inputs/pop_gr_run.athinput` with the overrides of q0070's entry for the mesh and files) with
+q0107's Gamma-driver overrides (shift_Gamma 0.75, shift_eta 1.0, shift and lapse advected) and
+the lapse changed to the volume lapse (`z4c/lapse_harmonic=0`, `z4c/lapse_volume=0.3333333333333333`),
+threaded release build core-v0.9 (`scratch/core/exe/core_nrpic_v09/athena_cpu_omp`), two threads,
+to t = 21.916. Nothing of this configuration has been run by the track.
+- L0 (scope G3 item 7): reaches t = 21.916 with no guard stop (exit 0, no pop.guard.txt).
+  REFUTED by a guard stop or any non-finite field before t = 21.916.
+- L0b (side prediction, not a criterion): the volume-averaged lapse <alpha>_V equals a within
+  1e-3 at t = 8 (a = 25), as the conformal-time lapse does, because the two conditions agree on
+  the homogeneous background; at t = 21 the minimum lapse in the box is below the conformal-time
+  lapse run's (the volume lapse falls where matter collapses) [JUDGEMENT]. No 64^3 Gamma-driver
+  partner with the conformal lapse exists, so L0b's second part is read against q0070 (zero shift)
+  and stated as indicative only.
+- Cost: q0070 took 794 cycles in 134 s on a card; on two threads I expect 30-120 min of wall time.
