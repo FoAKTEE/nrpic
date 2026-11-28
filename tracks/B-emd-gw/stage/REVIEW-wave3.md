@@ -635,3 +635,36 @@ No helper packages this batch; the items are the lead's own readings, checked fr
   particle number with zero shift met to 2e-3 (Q1, reviewer's RC1); gauge within 1.6 per cent only
   to a = 49; invariant not met. C2 stays FAIL; I recommend nothing about the signature: that is
   the second review's.
+
+## Batch 42 (2026-11-28 10:25 PST on, lead): G2 signed; G3 scope written before production; the readings it needs first
+
+No helper packages this batch. Gate G2 is SIGNED, pass with reservations (coord/GATES.md
+2026-11-28, tag stage/B-emd-gw/G2-pass-20261128, decision 0051 item 1), on the second review.
+
+Corrections the reviews still listed, checked against the artefacts:
+- Part 1 section 6, items 1-4: made in batch 39 (this file, batch 39 section); not reopened.
+- Part 2 P5: (a) the finish of B-20261128-074111-e2fcd72 was in the worktree uncommitted: COMMITTED
+  (267e54b33; status failed, exit -15, no row written). (b) Both batch-40 analyses ended with exit
+  -15 at 08:00:35Z although the handoff said none was to be killed: RECORDED (population JOURNAL
+  2026-11-28 10:30, CHECKLIST C2). Cause [JUDGEMENT, not tested]: they were children of the batch-40
+  session and ended with it; the 256^3 initial data, started with its own session id (setsid),
+  survived. Long local runs are started detached from now on (L0 is). (c) G8a, its corollary and W6
+  judged from the reviewer's runs, not rerun: CONFIRMED by reading GATE_REVIEW part 2 P2 against its
+  run ids; recorded in population JOURNAL 10:30. (d) C2 marked PASS in CHECKLIST.md with the second
+  review's reading (07990f09e). (e) main merged (c0b8e9558, release core-v0.9).
+- The harness verdict of G2 stays FAIL on 'runs' only (the 256^3 initial data run by design);
+  STAGE_REPORT.md regenerated. Not a reservation of the signature.
+
+Own readings of this batch (registered, figures looked at):
+- B-20261128-183000-6803658 (read_constraints.py, constraints.png): G8b's constraint part HOLDS
+  (Mr 0.0595 at a = 141 at eight per cell against 0.203 at one; seen in the file tail before the
+  run, so a record, not a test); C1 FAILED, not refuted (Mr ratio 8/1 per cell 0.201-0.287 at
+  a = 49-132 against my band 0.25-0.45); C2 HOLDS (256^3/128^3 at one per cell 0.875-0.902):
+  the constraint level follows the sampling, not the mesh.
+- W5c (B-20261128-182958-99fdfb5) and L0 (B-20261128-183546-b5c8d14): outcomes below when read.
+
+G3 scope: `scope/SCOPE_G3.md` (c5f09ad48 and later), written before any production run; the
+first-source clause of SCOPE.md section 6 placed there (item 8, F256) with a dated pointer in
+SCOPE.md; the gauge leg named as the lapse condition (volume lapse against conformal-time lapse,
+item 7) with L0-L4, each able to fail. Nothing of the production set is queued; the scope asks for
+an independent review first (outbox).
