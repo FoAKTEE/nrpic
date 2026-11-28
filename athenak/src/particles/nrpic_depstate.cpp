@@ -417,7 +417,7 @@ void GuardSourcesReport(std::FILE *out, Mesh *pm, const int first) {
       if (step && !(Kokkos::isfinite(ts(m,n,k+ks,j+js,i+is)))) { ls += 1; }
     }, Kokkos::Sum<std::int64_t>(cnt), Kokkos::Sum<std::int64_t>(cnts));
     if (cnt + cnts > 0) {
-      std::fprintf(out, "  tmunu_%-6s %lld non-finite (deposited), %lld (densities of "
+      std::fprintf(out, "  %-12s %lld non-finite (deposited), %lld (densities of "
                    "the coming step)\n", Tmunu::Tmunu_names[n],
                    static_cast<long long>(cnt), static_cast<long long>(cnts));
     }
