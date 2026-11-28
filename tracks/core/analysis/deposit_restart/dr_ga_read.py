@@ -69,8 +69,11 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     res = {}
     data = {}
-    for name in ("GA1", "L2"):
+    for name in ("GA1", "L2", "GA3"):
         d = os.path.join(a.run, name)
+        if not os.path.isdir(d):
+            data[name] = (np.zeros((0, 6)), np.zeros((0, 20)))
+            continue
         rec = {}
         h = history(os.path.join(d, "ball.nrpic.hst"))
         r = removed(os.path.join(d, "ball.removed.bin"))
@@ -117,10 +120,11 @@ def main():
     figstyle.use_style()
     PAL = figstyle.PAL
     fig, axs = plt.subplots(1, 3, figsize=(12.0, 3.6))
-    col = {"GA1": PAL["red"], "L2": PAL["blue"]}
-    lab = {"GA1": "cubic spline (as core-v0.9)", "L2": "interp_lapse_bound"}
+    col = {"GA1": PAL["red"], "L2": PAL["blue"], "GA3": PAL["orange"]}
+    lab = {"GA1": "cubic spline (as core-v0.9)", "L2": "interp_lapse_bound",
+           "GA3": "cubic spline, badmetric_max = -1"}
     ax = axs[0]
-    for name in ("GA1", "L2"):
+    for name in ("GA1", "L2", "GA3"):
         h, r = data[name]
         if len(r) == 0:
             continue
@@ -131,16 +135,16 @@ def main():
             ax.plot(cyc + (0.12 if name == "L2" else -0.12), r[m, 12], ".", ms=2,
                     color=col[name], alpha=0.3, rasterized=True,
                     label="at removed particles, " + lab[name])
-    h = data["GA1"][0]
+    h = data["GA1"][0] if len(data["GA1"][0]) else data["GA3"][0]
     if len(h):
-        ax.plot(h[:, 0], h[:, 3], "-", color="k", lw=1.0, label="smallest on the mesh (GA1)")
+        ax.plot(h[:, 0], h[:, 3], "-", color="k", lw=1.0, label="smallest on the mesh")
     ax.axhline(0.1, color="0.6", lw=0.8, ls="--")
     ax.axhline(0.0, color="0.6", lw=0.8, ls=":")
     ax.set_xlabel("cycle")
     ax.set_ylabel("lapse")
     ax.legend(fontsize=7)
     ax = axs[1]
-    for name in ("GA1", "L2"):
+    for name in ("GA1", "L2", "GA3"):
         h = data[name][0]
         if len(h):
             ax.plot(h[:, 0], h[:, 4] - h[0, 4], "o-", ms=3, color=col[name],
@@ -150,7 +154,7 @@ def main():
     ax.legend(fontsize=7)
     ax = axs[2]
     ax2 = ax.twinx()
-    for name in ("GA1", "L2"):
+    for name in ("GA1", "L2", "GA3"):
         h = data[name][0]
         if len(h):
             ax.plot(h[:, 0], h[:, 3], "-", color=col[name], label=lab[name])
