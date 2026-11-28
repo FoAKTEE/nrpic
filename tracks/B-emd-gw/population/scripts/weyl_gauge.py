@@ -431,8 +431,20 @@ def cmd_splitx(args):
     for j in small + big:
         print("file", j[0], j[1], j[2], flush=True)
     os.makedirs(args.out, exist_ok=True)
-    with Pool(args.np) as pool:
-        rows = pool.map(splitx_job, small, chunksize=1)
+    if args.reuse_small:
+        # rows of the 128^3 members from an earlier splitx run of this script; each must be
+        # the dump this run would read (same file, header time within 0.02)
+        old = {(r["run"], r["t_req"]): r for r in json.load(open(args.reuse_small))["rows"]}
+        rows = []
+        for m, t, p in small:
+            r = old[(m, t)]
+            if r["file"] != p or abs(r["t"] - t) > 0.02:
+                raise ValueError(f"reuse mismatch {m} {t}: {r['file']} {r['t']} against {p}")
+            rows.append(r)
+        print(f"reused {len(rows)} rows of {args.reuse_small}", flush=True)
+    else:
+        with Pool(args.np) as pool:
+            rows = pool.map(splitx_job, small, chunksize=1)
     if big:
         with Pool(args.np_big) as pool:
             rows += pool.map(splitx_job, big, chunksize=1)
@@ -464,6 +476,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--np", type=int, default=3)
     ap.add_argument("--np-big", type=int, default=2)
+    ap.add_argument("--reuse-small", default=None,
+                    help="splitx: take the 128^3 rows from this weyl_splitx.json")
     args = ap.parse_args()
     {"test": cmd_test, "data": cmd_data, "fig": cmd_fig, "split": cmd_split,
      "splitx": cmd_splitx}[args.mode](args)

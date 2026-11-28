@@ -1577,3 +1577,55 @@ driver), 0.9943 (zero shift). So to a = 64 the invariant's gauge difference does
 the sampling (|R-1| of I_B 0.083 against 0.087). W6 itself is judged at a = 100, 132. The band
 analysis B-20261128-074111-e2fcd72 is CPU-bound (two workers, 18 min each at 00:00 PST, no dump
 finished yet; eight per cell means eight times the particles for the particle-side estimator).
+
+## 2026-11-28 10:30 PST (lead of batch 42): G2 signed; the two readings the G3 scope needs first; predictions W5c, C1, C2 before the runs
+
+Gate G2 is SIGNED, pass with reservations (coord/GATES.md 2026-11-28; decision 0051 item 1).
+Recorded from the second review (stage/G2/GATE_REVIEW.md part 2): G8a HOLDS (reviewer's run
+B-20261128-085358-7d3a1b4, judged in B-20261128-090728-b147338: band rms 8/1 per cell in the
+Gamma driver 1.00000, 0.99999, 1.00000, 0.99999 at a = 49, 64, 100, 132); its corollary HOLDS
+(gauge ratio at 8 ppc 0.95032, 0.80289, 0.64387 against 0.95032, 0.80264, 0.64258 at 1 ppc);
+W6 NOT REFUTED and its "at most half" bound met at a = 132 only (reviewer's weyl run
+B-20261128-084129-a0a5947, judged in B-20261128-085530-88085a3: |R8-1|/|R1-1| of the median and
+the larger-lapse half 0.65, 0.62 at a = 100 and 0.37, 0.31 at a = 132). Both batch-40 analyses
+(B-20261128-074111-e2fcd72, B-20261128-074116-363f95f) ended with exit -15 at 08:00:35Z although
+the handoff said none was to be killed; the first wrote no row. Their readings are taken from the
+reviewer's runs above, not rerun.
+
+Seen before writing the predictions below [VERIFIED from the files named]:
+- W5 (B-20261128-040950-1404d91) read the 256^3 files 14, 18, 21, whose header times are 12, 15, 18.
+  Two of its rows are therefore at valid epochs, t = 12 and 18 (a = 49, 100). Against the gd128 rows
+  of B-20261128-084129-a0a5947 at t = 12.008 and 18.008 they give the mesh ratio M = 256^3/128^3
+  (power, Gamma driver, 1 ppc): I_B 2.00 and 2.10; I_B_core 2.02 and 2.14; median 1.003 and 1.005;
+  q90 1.000 and 0.979; larger-lapse half (I_B_void) 1.004 and 1.015. So the core-weighted invariant
+  doubles when the mesh is halved: its mesh error is about ten times its gauge difference
+  (R1 of I_B 0.837 at a = 100). The bulk statistics move by 0.3-2 per cent.
+- The last row of every member's pop.cstat.hst (tail, t = 21.73, a = 141): Mr_mean gd8 0.0595,
+  gd1 0.203, zs8 0.0691, zs1 0.203; gd256 0.180 at t = 21.875. So G8b's constraint part (written at
+  2026-11-27 19:36: at or below the one-per-cell Gamma-driver member's, near 0.07) is seen to hold
+  before its registered reading; the reading below is its formal record, not a test.
+
+Predictions (written before the runs; neither run has started):
+- W5c (W5b as written at 20:10, rerun with every 256^3 dump chosen by its header time, t = 12, 14,
+  18, 21; weyl_gauge.py splitx with the 128^3 rows reused from B-20261128-084129-a0a5947):
+  (i) the rows at t = 12 and 18 repeat W5's rows of the same files to every printed digit
+  (refuted if any statistic differs by more than 1e-4 relative: the reader or the file choice
+  would then not be what W5 read);
+  (ii) cores: M of I_B (power) between 1.7 and 2.6 at a = 64 and 132; REFUTED if at a = 132 it lies
+  within 0.84-1.19 (then the core mesh change would be smaller than the core gauge difference
+  |R1 - 1| = 0.16 and the cores could carry a gauge comparison at 128^3);
+  (iii) bulk: |M - 1| of the median at most 0.015 and of the larger-lapse half at most 0.03 at
+  a = 64 and 132; REFUTED if |M - 1| of the median exceeds 0.05 at a = 132 (then the bulk invariant
+  is not resolved either and the gauge reading at 8 ppc, 0.933 in the median at a = 132, has no
+  mesh scale below it).
+  W5b's own words: the core statistic should meet "|M - 1| >= |R - 1|" (truncation at least as
+  large as the gauge difference) and the median should not. What follows for the scope: if (ii)
+  holds, no gauge-independent statement is made about the halo cores at 128^3 (and the 256^3
+  member has no zero-shift partner, so none at 256^3); the invariant cross-check of the late
+  strain uses the bulk statistics only, if (iii) holds.
+- C1 (momentum constraint against sampling, Gamma driver, 128^3): Mr(gd8)/Mr(gd1) between 0.25 and
+  0.45 at each of a = 49, 64, 100, 132 (deposit noise as ppc^-1/2 gives 0.354; seen at a = 141:
+  0.293); REFUTED if any lies outside 0.2-0.6.
+- C2 (momentum constraint against the mesh at one per cell): Mr(gd256)/Mr(gd1) between 0.8 and 1.1
+  at a = 49-132 (the constraint is set by the sampling per cell, not by the mesh; seen at a = 141:
+  0.886); REFUTED if it is below 0.6 at both a = 100 and 132.
