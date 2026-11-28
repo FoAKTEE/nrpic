@@ -1,0 +1,14 @@
+{
+ "name": "43 (2026-11-28 midday)",
+ "what": "independent review of the scope of gate G3 of Track B",
+ "note": "Release core-v0.9 is on main. Rulings: coord/DECISIONS/0047 to 0054. The cards have been held by another partition since the morning. Keep to the time given; every number with its run id; prediction before every test; figures made by registered scripts and looked at; at most 6 cores.",
+ "items": [
+  {
+   "type": "task",
+   "owner": "B-emd-gw",
+   "key": "g3/scope_review",
+   "title": "independent review of the scope of gate G3 before its runs",
+   "task": "Independent review of the scope of gate G3 of this track BEFORE its production runs (tracks/B-emd-gw/scope/SCOPE_G3.md, written by the lead on 2026-11-28; coord/DECISIONS/0051 item 1 lists the conditions it must meet; the reservations of the two G2 gate reviews: stage/G2/GATE_REVIEW.md). You did not write it. About an hour; small registered calculations on processors with predictions first; no card run. Judge whether the scope, as written, can be failed by the runs it plans and whether passing it would mean what it says: (1) the statistic (the band strain read by two readers; the measure of departure from the Newtonian prediction at equal stage): its estimator, the reference (is the Newtonian mode's prediction the right reference for what the relativistic box measures in the Gamma-driver gauge? what is 'equal stage'?), the size of difference the test can detect against the measured dependence on the gauge (5, 20, 36 per cent at a = 64, 100, 132): can any claim about a relativistic effect after a = 50 survive a gauge dependence of that size, and does the scope say what it would take? (2) The Weyl statistics admitted by their mesh ratio (the median moves by 1.035 between 128 and 256 cells, the core-weighted one doubles and is excluded): is the admission rule fixed before the data it admits, and is the median a measure of the signal or of the bulk? (3) Each criterion G3-1 to G3-8: a number fixed in advance and a model test; name the ones that cannot fail. (4) The gauge leg (volume lapse against conformal-time lapse, predictions L0 to L4): can it fail, and what does a failure mean for the claims? (5) The first-source clause across three meshes (F256). (6) Eight particles per cell, the momentum-constraint level beside each late number (0.0075 to 0.057): what level makes a number unusable, and is that fixed in advance? (7) The budget (24 to 36 card-hours of 60) and the order of the runs: what should run first because it could end the plan. Deliver g3/scope_review/SCOPE_REVIEW.md: findings ranked (blocking / should change / note), each with its evidence and run id and a proposed wording where a criterion should change; a verdict line: queue the production set as written, or change these items first. The scope text is changed by the lead, not by you."
+  }
+ ]
+}
