@@ -3029,7 +3029,7 @@ reach the sources, and the guard must see the sources).
 - D4 (excision from t = 44, run core-20261128-184550-5ced205) is still running at 11 s per
   cycle (t = 45.0 at 18:58Z); D5 answers its question at t = 48 already.
 
-### Reader for q0114 written (19:05Z), before the job runs
+### Reader for q0114 written (18:59Z), before the job runs
 
 `analysis/c2_os/c2_read.py` (debugged on copies of regression O's directory, unregistered,
 output in scratch/core/tmp/c2_test_out): per line the first-find time and mass, the mass of
