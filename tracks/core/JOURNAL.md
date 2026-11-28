@@ -2763,3 +2763,46 @@ byte comparison of the release builds of core-v0.9; (4) NEXT_SOURCE.md after cor
   empty. Refuted by any item that differs or is missing. The card build
   `.work/build_gpu_v09` (1c4e9b4b...) does not run on processors and is not compared by
   this run.
+
+### Item 1a, Track A's guard stop (inbox 36): what I read first, and prediction GA (18:45Z)
+
+Read (no run): A's guard file of RT2a-A (`scratch/A-emd-pbh/A-20261128-081045-1e001cd/
+ball.guard.txt`) and of its processor reproducer A-20261128-160727-0d75d4e (same cycle
+3081, same cell, same count 317832). The counts are whole MeshBlocks of 8^3 = 512 cells:
+Khat, A_ij, Theta non-finite in 24064 = 47 x 512 cells; chi, gamma_ij, alpha in 5120 =
+10 x 512; Gam^i in 23480 (47 blocks less 584 cells); beta^i in 4640. At the first cell
+(MeshBlock 31, level 4, dx 1/8, interior index (4,4,4) so the block spans x, y in [-1, 0],
+z in [-2, -1], directly below the level-5 cube [-1, 1]^3) chi = 0.196, alpha = 0.911 and
+the metric are finite while Khat, A_ij, Theta are not. Reading of `z4c_calcrhs.cpp`: the
+RHS of Khat holds D^2 alpha, A A, K^2 and 4 pi alpha (rho + S); with every input finite in
+a cell, a non-finite Khat after one RK4 step means either a non-finite matter source there
+or non-finite values that reached the cell through stencils and ghost exchanges in the
+stages of that step (a few cells per stage, also across level faces by prolongation).
+The horizon of finder 0 has coordinate radius a0 = 0.523 (restart file), so the first
+cell (r = 1.56) is outside it. Deck: midpoint pusher, PCS with compensation (c 1/6, c2
+7/15), source_density and source_extrap, alpha_exc 0.1, lapse_leak 8 (T = M/8), RK4,
+cfl 0.25, no level cap.
+
+Script `analysis/guard_a/ga_diag.sh` (three continuations of A's `rst/ball.00015.rst`,
+t = 48.0, threaded v0.9 build, 3 threads): D1 = A's reproducer plus double-precision
+dumps of z4c, tmunu, adm, con and a particle snapshot every cycle; D2 = half the step
+(cfl 0.125); D3 = alpha_exc 0.3 from t = 48.0. Reader `ga_read.py` (to be written; it
+reads D1's dumps).
+
+Prediction GA (written before the run):
+- **GA1** D1 stops at cycle 3081, t = 48.140625, at MeshBlock 31 cell (4,4,4) with 317832
+  non-finite values: the dumps do not change the evolution. Refuted by any other stop.
+- **GA2** (my expectation: an under-resolved collapse, not a defect) in the dump of cycle
+  3080 every z4c and tmunu value is finite, and a precursor grows over cycles 3072-3080
+  in or next to the 10 blocks where chi is non-finite at 3081: the largest |Theta| or
+  |Khat| (or |A|) there grows by more than a factor 2 per cycle over the last cycles,
+  while the source E in those cells changes by less than a factor 3 over the same cycles.
+  Refuted (pointing to the deposit, a defect) if tmunu is non-finite at 3080, or if E
+  near the origin jumps by more than a factor 10 in a cycle while the z4c fields do not
+  grow; refuted (pointing to a sudden arithmetic failure) if nothing grows before 3081.
+- **GA3** D2 (half step) stops within 0.05 M of t = 48.14, from the same region: a
+  growth of the solution that the step does not control (resolution, not CFL). Refuted
+  if D2 runs to 48.5 or stops later than 48.25 (then a step-size instability).
+- **GA4** D3 (alpha_exc 0.3 from 48.0) runs to 48.5 without a stop, as A's v0.6 run with
+  alpha_exc 0.3 from t = 44 did. Not decisive for the cause (it removes matter); it is the
+  setting test. Refuted by a stop before 48.5.
