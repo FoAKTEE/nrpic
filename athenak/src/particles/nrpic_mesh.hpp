@@ -79,6 +79,11 @@ struct MeshMetric {
   int ncell[3];       // number of cells including ghost cells in each direction
   bool is_static;
   bool bspline = false;   // m0, m1 hold sharpened values: cubic B-spline weights
+  // <particles> interp_lapse_bound: the lapse is kept within the range of the eight cell
+  // values around the point; p0 and p1 hold the cell values at the two time levels
+  // (they are m0 and m1 unless those are sharpened)
+  bool bound_alp = false;
+  DvceArray5D<Real> p0, p1;
 
   KOKKOS_INLINE_FUNCTION
   bool IsStatic() const { return is_static; }
@@ -146,12 +151,47 @@ struct MeshMetric {
     }
   }
 
+  //! keeps the lapse of p within the smallest and largest of the eight cell values of
+  //! a around x.  Both cubic reconstructions have negative weights: next to a centre
+  //! that is steep on the mesh (a collapsed lapse a few cells wide) they return a lapse
+  //! below every cell value, even a negative one.  The derivatives of the lapse are
+  //! left as reconstructed.
+  KOKKOS_INLINE_FUNCTION
+  void BoundLapse(const DvceArray5D<Real> &a, const Real x[3], AdmPoint &p) const {
+    int ib[3];
+    for (int d=0; d<3; ++d) {
+      Real xi = (x[d] - xmin[d])*idx[d] - 0.5;      // cell-centre coordinate
+      int i0 = ist[d] + static_cast<int>(floor(xi));
+      i0 = (i0 < 1) ? 1 : i0;
+      i0 = (i0 > ncell[d]-3) ? ncell[d]-3 : i0;
+      ib[d] = i0;
+    }
+    Real lo = a(m,NRM_ALP,ib[2],ib[1],ib[0]);
+    Real hi = lo;
+    for (int c=0; c<2; ++c) {
+      for (int b=0; b<2; ++b) {
+        for (int aa=0; aa<2; ++aa) {
+          const Real v = a(m,NRM_ALP,ib[2]+c,ib[1]+b,ib[0]+aa);
+          lo = (v < lo) ? v : lo;
+          hi = (v > hi) ? v : hi;
+        }
+      }
+    }
+    if (p.alp < lo) {
+      p.alp = lo;
+    } else if (p.alp > hi) {
+      p.alp = hi;
+    }
+  }
+
   KOKKOS_INLINE_FUNCTION
   void operator()(const int lev, const Real x[3], AdmPoint &p) const {
     if (lev == 0 && !is_static) {
       Gather(m0, x, p);
+      if (bound_alp) { BoundLapse(p0, x, p); }
     } else {
       Gather(m1, x, p);
+      if (bound_alp) { BoundLapse(p1, x, p); }
     }
   }
 };
