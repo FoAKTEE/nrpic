@@ -81,7 +81,7 @@ Late means a > 49. Format of every late number in the note and the ledger:
   (M = 2.00, 2.10 at a = 49, 100) and moves the median by 0.3-0.5 per cent. Rule fixed now:
   a Weyl statistic enters G3 only if its mesh ratio 256^3/128^3 at a = 132 lies within 0.95-1.05
   (power); the core statistic is excluded on the two rows already read; the bulk statistics are
-  admitted or excluded by W5c (outcome in section 11 when it is read).
+  admitted or excluded by W5c: read, section 11 (median and 90th percentile admitted).
 - A statement meant to be independent of the gauge is made only with an admitted invariant
   statistic, compared between the gauges, with its measured gauge difference (bulk median at
   eight per cell: 0.9580 and 0.9332 in power at a = 100, 132; run B-20261128-084129-a0a5947)
@@ -231,8 +231,13 @@ at a <= 32 with the slicing difference smaller than R_rel.
 
 - Constraint level at eight per cell (B-20261128-183000-6803658): read, item 5. G8b's
   constraint part held (seen before the run); C1 failed, not refuted; C2 held.
-- W5c, the mesh scale of the Weyl statistics (B-20261128-182958-99fdfb5): outcome appended
-  below when read.
+- W5c, the mesh scale of the Weyl statistics (B-20261128-182958-99fdfb5, judged in
+  B-20261128-185702-62d5af1, figure looked at): mesh ratio 256^3/128^3 at a = 132, in power,
+  median 1.035, 90th percentile 1.012 (ADMITTED by the rule of item 3), larger-lapse half 1.065,
+  core-weighted I_B 2.19 (EXCLUDED). With the admitted median the gauge-independent statement at
+  a = 132 is: the two shift gauges differ by 3.4 per cent in amplitude at eight per cell, against a
+  mesh change of 1.7 per cent at one per cell (a = 100: 2.1 against 0.2). Prediction (iii) of W5c
+  failed, not refuted (population JOURNAL 2026-11-28 10:58).
 
 ## 12. Not in this scope
 

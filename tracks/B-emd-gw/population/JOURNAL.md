@@ -1667,3 +1667,35 @@ to t = 21.916. Nothing of this configuration has been run by the track.
   partner with the conformal lapse exists, so L0b's second part is read against q0070 (zero shift)
   and stated as indicative only.
 - Cost: q0070 took 794 cycles in 134 s on a card; on two threads I expect 30-120 min of wall time.
+
+## 2026-11-28 10:58 PST (lead of batch 42): outcomes W5c (i)-(iii); which Weyl statistic the G3 scope admits
+
+Runs: B-20261128-182958-99fdfb5 (weyl_gauge.py splitx, the four 256^3 dumps chosen by header time,
+t = 12.000, 14.000, 18.000, 21.000; the sixteen 128^3 rows reused from B-20261128-084129-a0a5947,
+each checked to be the same file; 1526-1593 s per 256^3 dump with four workers on a loaded disk)
+and B-20261128-185702-62d5af1 (judge_w5c.py, judge_w5c.png looked at: three panels, median,
+larger-lapse half, core-weighted mean; mesh ratio in green, gauge ratios at one and eight per cell
+in blue and orange, all in amplitude; the grey band is the admission band 0.95-1.05 in power).
+[VERIFIED by these runs]
+- (i) HOLDS: the rows at t = 12 and 18 repeat W5's rows of the same files (14, 21) exactly
+  (largest relative difference 0). W5's two rows at valid epochs were right; only its pairing was
+  wrong.
+- (ii) HOLDS: M(I_B) = 1.80 at a = 64 and 2.19 at a = 132 (2.00, 2.10 at a = 49, 100), against a
+  gauge ratio of 0.84-0.92: the core-weighted invariant is not resolved at 128^3 (its mesh change is
+  five to ten times its gauge difference) and is EXCLUDED from G3 (SCOPE_G3 item 3 rule).
+- (iii) FAILS, not refuted: |M - 1| of the median 0.0089 (a = 64) and 0.0353 (a = 132), of the
+  larger-lapse half 0.0104 and 0.0652; my bounds were 0.015 and 0.03 at both epochs, the
+  refutation edge 0.05 for the median at a = 132. The bulk is resolved to 1 per cent at a = 64 and
+  to 2-7 per cent in power at a = 132.
+- Admission (rule fixed in the scope before this outcome: M at a = 132 within 0.95-1.05): the
+  median (1.035) and the 90th percentile (1.012) are ADMITTED; the larger-lapse half (1.065), I_B
+  and its core part are EXCLUDED.
+- What the admitted median says about the gauge at a = 132, in amplitude: gauge difference at
+  eight per cell 3.4 per cent (R8 = 0.933 in power), mesh change at one per cell 1.7 per cent
+  (M = 1.035). So the gauge difference of the bulk invariant is about twice its mesh change: not
+  shown to be truncation, not shown to be beyond it. At a = 100: gauge 2.1 per cent against mesh
+  0.2 per cent in amplitude. [JUDGEMENT] The band strain's 36 per cent gauge dependence at a = 132
+  is therefore almost all coordinate; the invariant bulk differs by at most about 3.4 per cent,
+  which is the size of the gauge-independent statement G3 can make with this measure at 128^3.
+  The mesh ratio was read at one per cell; the 256^3 member at eight per cell (M8) reads it at the
+  sampling of G3.
