@@ -92,3 +92,55 @@ expect |R^N| > 0.05 at some a in 12-50 and R^N within -0.13 to +0.18 (the square
 near-field estimator does deliver the factor 4 to 5 per cent and P9's spread came from
 elsewhere). The 128^3 L = 8 Newtonian pair would need `analyze.py --gw newton_s028` first
 (a request in README).
+
+## 2026-11-28 12:04 PST: outcomes of P1-P8 (run B-20261128-195432-abda58d, exit 0; figure looked at)
+
+Run B-20261128-195432-abda58d (`scripts/review_calc.py`, processors, one core, seconds; outputs
+`review_calc.json`, `review_calc.png/.pdf` in scratch/B-emd-gw/B-20261128-195432-abda58d). The
+figure was looked at: (a) R_rel against a for the existing members, the shift bracket, the
+Newtonian pair and the linear transient; (b) files' form over band power against a for the four
+128^3 members; (c) Mr against stage; (d) 3e, the shift bracket and |R_rel| at the five epochs.
+Cosmetic defect: in (a) the legend touches the highest Newtonian peak (a = 23.5). [VERIFIED by
+that run unless said otherwise]
+
+- P1 HOLDS (its refutation edge): raw_form/raw_exact of gd1 grows by 5.426 from a = 25 to 132
+  (a grows by 5.285); q = 1.096-1.429 over the four members and eight epochs (my band 0.9-1.4
+  missed by 0.03 at the top: gd8/gd1 at a = 132). The files' form named by SCOPE_G3 item 2 is
+  sqrt(a) times the band rms up to q, so R_rel computed with it carries 2^(-1/2).
+- P2 HOLDS in its refutation part: R_form equals (1 + R_free)/sqrt(2) - 1 to 2e-4 at every
+  epoch. Values (raw, 1 ppc, 0.028 with the driver from a = 26.3): R_free = -0.034, +0.019,
+  -0.010, +0.171, -0.025 at a = 16, 25, 32, 49, 66 (largest +0.177 at a = 50.8, smallest
+  -0.053 at a = 19.2); R_form = -0.317, -0.279, -0.300, -0.172, -0.310. My band "0.0 to +0.25 at
+  a = 49-66" FAILED at a = 66 (-0.025). The full-box rms reproduces S3 (R_rms +0.179 at a = 49,
+  +0.025 at a = 66).
+- P3 as predicted (arithmetic): H_clock = +0.000, +0.019, +0.052, +0.215, +0.460 at a = 16-66
+  (RD1's lower edge changes the a <= 32 values by 2e-3). It is NOT refuted as a concern. The data
+  of P2 refute H_clock itself at a = 66 (measured -0.025 against +0.46) and are within it at
+  a = 49 (+0.171 against +0.215): the shift's share of R_rel lies between the two hypotheses and
+  is not measured.
+- P4' NOT REFUTED (|R^N| > 0.05 at many epochs); its range FAILED: R^N of the 64^3, L = 4
+  Newtonian pair (all k, k^2-weighted near field, sigma1 ratio 2.000000) runs from -0.214 to
+  +0.361 over 12 <= a <= 50, oscillating with a period of about 8 in a (+0.013, -0.013, +0.040,
+  -0.153 at a = 16, 25, 32, 49), against my -0.13 to +0.18. Not the band and not the box of G3:
+  it shows that a near-field estimator of the code's Newtonian mode does not keep the factor 8 to
+  5 per cent after collapse; what the band of the L = 8 pair does is unread.
+- P5 REFUTED: the linear transient from h = h' = 0 is not small. Band-weighted (measured shell
+  power of 0.014 at 2a): +0.158, -0.008, -0.067, +0.012, +0.018 at a = 16-66; the shell n = 1
+  alone +0.18 at a = 16. My bounds were 0.04 at a = 16 and 0.05 at a >= 25. The ODE and the
+  closed form agree to 1.1e-11. The GR data of P2 do NOT show this transient (R_free = -0.034 at
+  a = 16 against the model's +0.158): either the code's TT strain does not start from h = h' = 0
+  in the band, or its early evolution is not that of the Poisson-gauge source; no cause named.
+- P6 REFUTED: Mr(0.028, 1 ppc) falls late: 0.258, 0.181, 0.110, 0.066 at a = 49, 66, 100, 132
+  (largest 0.279 at a = 43.7, inside the science window); stage check 0.917 (holds). With the
+  0.014 ratio 8/1 = 0.287 at a = 132 the 8 ppc estimate at a = 132 is 0.019-0.023: the trigger of
+  scope item 5 will not fire on A2 at a = 132; at the epoch where the 0.028 member's constraint
+  is largest (a = 44, 1 ppc 0.279) the 8 ppc level would be 0.056-0.08 [JUDGEMENT: ratio 0.20-0.29
+  of the 0.014 member carried over].
+- P7 HOLDS: steps 1-7 and reserve sum to 24.2-37.5 card-h (printed 24-36), with step 8 to
+  32.2-53.9 (printed 32-52). Within 60 either way.
+- P8 HOLDS: the band n <= 8 carries 1.4, 1.2, 1.0, 0.8 per cent of the k^4-weighted corrected
+  TT power at a = 100, 110, 121, 132 (99 per cent of the plain power, 44-60 per cent of the
+  k^2-weighted). A curvature statistic of the TT field is set by k > 8 k_f.
+- Detectability (envelopes of GATE_REVIEW part 2 P4, e_R = sqrt(2) e_M(2a)): 3e = 0.047 at
+  a <= 32 and 0.119 at a = 49-66. The measured +0.171 at a = 49 exceeds 3e and lies inside the
+  shift bracket (0.215).
