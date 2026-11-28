@@ -2893,3 +2893,16 @@ Prediction RS (written before the run):
 If RS1 and RS2 hold, the cause is named: a run with deposit_adaptive is not continued
 exactly from a restart file (a defect; the fix writes the previous deposit, or e_prev,
 and tm_prev into the restart file), and it is not round-off growth.
+
+### Prediction GA5 (setting test D4, 19:10Z), before its run
+
+D4 (`analysis/guard_a/ga_exc.sh`): A's restart file at t = 44.0 (`rst/ball.00014.rst`,
+before the first find at 45.75), threaded v0.9 build, 2 threads, with `<particles>
+ah_exc_factor = 1.0` (particles inside the smallest coordinate radius of the found
+horizon are removed; the rule waits for a search of this run to succeed, `nrpic.cpp`
+458-475), tlim 49.0.
+- **GA5** the finder finds the horizon again near t = 45.75 and the particles inside
+  r ~ 0.5 are removed then (n_excised jumps); no particle is left where the metric is
+  reconstructed badly, and the run passes t = 48.5 (D3's stop) without a guard stop.
+  Refuted by a stop before 48.5. A stop between 48.5 and 49 would say: the deposit is
+  removed as a trigger but the growth at the centre (the gauge) still ends the run.
