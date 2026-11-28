@@ -74,3 +74,21 @@ Predictions, before any calculation of mine (each with what refutes it):
   of B_ij is gravitomagnetic, not TT, so this indicates the k-content, it does not compute B.]
 
 One registered processor run computes P1-P8 and draws one figure (`scripts/review_calc.py`).
+
+## 2026-11-28 11:55 PST: first run failed; P4 amended to the only Newtonian pair with GW rows
+
+Run B-20261128-195349-a08d583 (review_calc.py) FAILED, exit 1, before any output: the Newtonian
+128^3 analysis carries GW rows only for newton_s014 (`analysis_n128.json`: newton_s028 has no
+`gw` key; analyze.py was run with `--gw newton_s014`). Nothing of P1-P8 was printed.
+
+P4 amended before the rerun (no number of the replacement read; seen earlier, DESIGN.md
+section 6: "doubling sigma1 raises ... the near field 6.1 to 11.1 times (8 expected)" at equal
+stage, 64 cells, L = 4, P9): the Newtonian pair with GW rows at both amplitudes is the 64^3,
+L = 4 pair fid (sigma1 0.0495 realised) and amp2 (0.0991, stopped at a = 57) of
+`population/results/analysis_fid.json`, `analysis_amp2.json`. P4': R^N(a) =
+sqrt(Omega_qs(amp2, a)/(8 Omega_qs(fid, 2a))) - 1 for 12 <= a <= 50. Given P9's range I now
+expect |R^N| > 0.05 at some a in 12-50 and R^N within -0.13 to +0.18 (the square roots of
+6.1/8 and 11.1/8). REFUTED if |R^N| <= 0.05 at every a in 12-50 (then the code's Newtonian
+near-field estimator does deliver the factor 4 to 5 per cent and P9's spread came from
+elsewhere). The 128^3 L = 8 Newtonian pair would need `analyze.py --gw newton_s028` first
+(a request in README).

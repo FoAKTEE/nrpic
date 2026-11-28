@@ -143,27 +143,29 @@ def p3(rc2):
 
 # ---------------------------------------------------------------- P4: Newtonian pair -----------
 def p4():
-    d = json.load(open(os.path.join(ROOT, "tracks/B-emd-gw/population/results/analysis_n128.json")))
-    by = {c["name"]: c for c in d}
-    c14, c28 = by["newton_s014"], by["newton_s028"]
-    cols = c14["gw"]["columns"]
-    ia, iq, ir = cols.index("a"), cols.index("Omega_qs"), cols.index("Omega_rad")
-    r14 = np.array(c14["gw"]["rows"], float)
-    r28 = np.array(c28["gw"]["rows"], float)
-    s_ratio = c28["meta"]["sigma1_realized"]/c14["meta"]["sigma1_realized"]
+    """Newtonian-mode near field at equal stage. The 128^3 L = 8 pair has GW rows for 0.014 only
+    (analysis_n128.json), so the pair is fid/amp2 at 64^3, L = 4 (JOURNAL 11:55, P4')."""
+    R = os.path.join(ROOT, "tracks/B-emd-gw/population/results")
+    fid = [c for c in json.load(open(os.path.join(R, "analysis_fid.json"))) if c["name"] == "fid"][0]
+    amp = json.load(open(os.path.join(R, "analysis_amp2.json")))
+    amp = amp[0] if isinstance(amp, list) else amp
+    cols = fid["gw"]["columns"]
+    ia, iq = cols.index("a"), cols.index("Omega_qs")
+    r1 = np.array(fid["gw"]["rows"], float)
+    r2 = np.array(amp["gw"]["rows"], float)
+    s_ratio = amp["meta"]["sigma1_realized"]/fid["meta"]["sigma1_realized"]
     rows = []
-    for row in r28:
+    for row in r2:
         a = row[ia]
-        if a < 12 or 2*a > r14[:, ia].max():
+        if a < 12 or 2*a > r1[:, ia].max() or row[iq] <= 0:
             continue
-        q14 = loginterp(2*a, r14[:, ia], np.log(np.maximum(r14[:, iq], 1e-300)))
-        rad14 = loginterp(2*a, r14[:, ia], np.log(np.maximum(r14[:, ir], 1e-300)))
-        rows.append({"a": float(a), "RN_qs": float(np.sqrt(row[iq]/(8*np.exp(q14))) - 1),
-                     "rad_ratio": float(row[ir]/np.exp(rad14)) if row[ir] > 0 else None})
-    at = {str(a0): loginterp(a0, [r["a"] for r in rows], [r["RN_qs"] for r in rows]) for a0 in A_EVAL}
-    worst = max(abs(v) for v in at.values() if np.isfinite(v))
-    return {"sigma1_ratio": s_ratio, "rows": rows, "at": at, "max_abs_at_eval": worst,
-            "refuted": bool(worst > 0.05)}
+        q1 = loginterp(2*a, r1[:, ia], np.log(np.maximum(r1[:, iq], 1e-300)))
+        rows.append({"a": float(a), "RN_qs": float(np.sqrt(row[iq]/(8*np.exp(q1))) - 1)})
+    vals = [r["RN_qs"] for r in rows]
+    at = {str(a0): loginterp(a0, [r["a"] for r in rows], vals) for a0 in A_EVAL}
+    return {"pair": "fid/amp2, 64^3, L = 4", "sigma1_ratio": s_ratio, "rows": rows, "at": at,
+            "range": [min(vals), max(vals)], "max_abs": max(abs(v) for v in vals),
+            "refuted": bool(max(abs(v) for v in vals) <= 0.05)}
 
 
 # ---------------------------------------------------------------- P5: wave transient ----------
@@ -280,7 +282,7 @@ def figure(od, r1, r2, r3, r4, r5, r6, det):
     x.plot(a2, [r["R_form"] for r in r2["rows"]], "--", color=P["red"], label="GR, band, files' form")
     x.plot(a2, [r["R_rms"] for r in r2["rows"]], ":", color="k", label="GR, full rms (S3)")
     x.plot([r["a"] for r in r4["rows"]], [r["RN_qs"] for r in r4["rows"]], "-", color=P["green"],
-           label="Newtonian mode, near field")
+           label="Newtonian mode, near field (64$^3$, $L$ = 4)")
     x.plot([float(k) for k in r5["at"]], list(r5["at"].values()), "s", color="0.4", ms=4,
            label="linear wave transient")
     x.axhline(0, color="0.6", lw=0.6)
@@ -355,7 +357,7 @@ def main():
     print(f"P2 max|R_form - pred| = {r2['max_dev_form_vs_pred']:.4f}; refuted={r2['refuted']}; "
           f"0.028 switches to the driver at a = {r2['switch_a_of_0028']:.2f}")
     print(f"P3 check R1/R8 from json: {r3['check_R1_R8_from_json']}; refuted_as_concern={r3['refuted_as_concern']}")
-    print(f"P4 sigma1 ratio {r4['sigma1_ratio']:.6f}; max |RN| at eval {r4['max_abs_at_eval']:.4f}; refuted={r4['refuted']}")
+    print(f"P4' {r4['pair']} sigma1 ratio {r4['sigma1_ratio']:.6f}; RN range {r4['range']}; max |RN| {r4['max_abs']:.4f}; refuted={r4['refuted']}")
     print(f"P5 exact vs ode {r5['exact_vs_ode_maxdiff']:.2e}; refuted={r5['refuted']}")
     print(f"P6 Mr(0.028, 1 ppc) {r6['Mr028_1ppc']}; 8/1 at 132 (0.014) {r6['ratio_8_over_1_0014_a132']:.3f}; "
           f"est Mr(0.028, 8 ppc, 132) {r6['Mr028_8ppc_a132_est']:.4f} range {r6['Mr028_8ppc_a132_est_range']}; "
