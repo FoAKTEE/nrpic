@@ -39,3 +39,4 @@ tracks/orch/outbox/20261126T130731Z__to-all__release-core-v0.8.md	2026-11-27T08:
 tracks/orch/outbox/20261128T023000Z__to-all__queue-done-means-completed-audit.md	2026-11-29T06:12:03Z	
 tracks/core/outbox/20261128T074500Z__to-C-sidm__finder-start-stop-documented.md	2026-11-29T06:12:04Z	
 tracks/kb/outbox/20261128T025856Z__to-C-sidm__claims5-cited-claims-read.md	2026-11-29T06:12:07Z	
+tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-11-29T06:12:07Z	
