@@ -1,0 +1,13 @@
+# Card check of branch core/deposit-restart (prediction K of tracks/core/JOURNAL-deposit-restart.md,
+# entry 3). Decks and particle files: scratch/core/exe/core_deposit-restart/examples/ (copies of
+# problems/tests/ and of the files of run core-20261128-195949-e985048). Judged by dr_card_check.py.
+#   harness/bin/nrpic-queue add --label core-dr-card --priority 2 -- --kind scouting --gate G2 \
+#     --launcher batch --list <this file> --exe /data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/athena_gpu --gpu-hours 0.25 --purpose "..."
+dar_A /data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/deposit_adaptive_restart.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/blob.nrp output1/dt=2.0
+dar_A2 /data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/deposit_adaptive_restart.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/blob.nrp output1/dt=2.0
+dar_B /data/haiyangw/nrpic/scratch/core/core-20261128-195730-c5b29ef/R/new_adp/A/rst/dar.00001.rst
+m1_bad /data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/deposit_smr.athinput time/tlim=1.0 particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/rand_bad.nrp
+m2_bound /data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/rso_bound2.athinput time/tlim=0.3 particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/box_bad3.nrp
+g1_minf /data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/restart_outputs.athinput time/tlim=0.3 particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_deposit-restart/examples/box_minf.nrp
+ga1 /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261128-081045-1e001cd/rst/ball.00015.rst time/tlim=48.5 time/nlim=3096 particles/removal_record=true
+l2 /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261128-081045-1e001cd/rst/ball.00015.rst time/tlim=48.5 time/nlim=3096 particles/removal_record=true particles/interp_lapse_bound=true
