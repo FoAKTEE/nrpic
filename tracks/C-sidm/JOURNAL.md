@@ -1505,3 +1505,51 @@ Card runs (reference: G3A-60 on mesh A, C-20261128-155317-6cf328f: marker 224.79
   number of G3 and the deficit goes to core as a defect.
 - M.3 (cost) G3M4 0.5-1.0 card-hours, G3M16 3.0-5.0 (scope 0.7 and 4.0; G3A-60 cost 1.80 on A,
   cheaper than the stable members once its particles were excised).
+
+## 2026-11-29T09:10Z  batch 45: SM.1 outcome; queue entries; predictions before the offline finder search on G3A-60's restart files
+
+SM.1 HOLDS (run C-20261129-085118-e6b6c5c, core-v0.9 threaded build): both decks read 1e6
+particles, ran three cycles (dt = 0.0625 = M/16 on mesh C, 0.015625 = M/64 on mesh B, so the
+finest levels are as intended), wrote the status file, every search "mean radius negative"
+(not found). Queued, priority 2, release card build core-v0.9, chain launcher: q0116 G3M4-60
+(1.5 card-hours requested), q0117 G3M16-60 (6 requested).
+
+Offline search (ruling 0056 item 4; review B1, N5). Restart files of G3A-60
+(C-20261128-155317-6cf328f/rst; times read from the binary header, offset 232 after the
+parameter dump): cc.00027 (230 M, nothing found yet, nothing excised: history column 18 = 0 at
+230 M, 0.1903 at 233 M), cc.00029 (240 M), cc.00040 (340 M, t_H + 107), cc.00070 (600 M). Each
+is continued for one cycle with the processor build of core-v0.9 and `find_every = 1`; after a
+found search the restart file holds `last_a0_0` and `ah_found_a0_0 = true`, and the finder then
+starts from the last surface and skips the scan (fastflow.cpp:585-591), so the scan cases set
+`fastflow/ah_found_a0_0=false`. Cases: (a) the deck's finder as it ran; (b) start scan of 24
+round spheres from 0.1 to 4 M, `trapped_tol_0 = 0.05`, verbose (scan table: radius, area, mean
+expansion); (c) as b with `trapped_tol_0 = 0.01`; (d) as b with `ntheta = 9, lmax = 8` (the
+defaults are 5 and 4, fastflow.cpp:59-61). In-run reference at 340 M: area mass 0.88594, mean
+radius 1.0406, smallest radius 0.9413 (status file); residual sqrt(<H^2>) M_irr about 0.08.
+
+- O.1 (a, 340 M) reproduces the in-run surface: area mass within 1e-4 of 0.88594. Refuted: a
+  different surface from the same start (then the in-run reading is not reproducible offline).
+- O.2 (b, 340 M; the question "is the finder's surface the horizon?") round spheres are trapped
+  from 0.1 M up to a radius below the found surface's smallest radius 0.94, and no round sphere
+  with area mass above 0.886 is trapped. Refuted: a trapped round sphere with area mass above
+  0.896 (then a trapped surface lies outside the found one, the finder's surface is not the
+  apparent horizon, and that is (part of) the deficit).
+- O.3 (b, c at 340 M) with `trapped_tol` 0.05 the search ends with reason 7 (no surface passes:
+  the residual on mesh A with lmax 4 stays near 0.08); with 0.01 reason 7 as well. Refuted for
+  0.05: a surface passes (then its area mass is the answer to "a trapped surface with residual
+  below tolerance": I expect it within 2e-3 of 0.886 if it exists).
+- O.4 (d, 340 M; angular truncation) with lmax 8 the residual falls below half of the lmax-4
+  value and the area mass changes by less than 2e-3. Refuted: area mass up by more than 0.01
+  (the angular truncation then carries part of the deficit), or no fall of the residual (the
+  residual is then set by the mesh fields, not by the surface's expansion in l <= 4).
+- O.5 (b, 230 M; when the horizon forms against when excision starts) the scan finds trapped
+  round spheres at 230 M, i.e. a trapped region exists before the first found search (233 M)
+  and before any particle is excised (0 at 230 M). Refuted: reason 8 (nothing trapped at 230 M);
+  then excision (from 230-233 M on) and the first found surface begin within 3 M of each other
+  and matter may be removed from outside every trapped surface [a candidate cause of the
+  deficit, testable only by a run with a smaller alpha_exc, not in this session].
+- O.6 (b, 240 and 600 M) the same pattern as O.2: outermost trapped round sphere inside the found
+  surface, no trapped sphere above the found area mass by more than 0.01.
+What would name a cause: O.2 or O.4 refuted names the finder (its start or its angular
+truncation); O.2, O.4 holding leaves the slice and the evolution (excision, mesh, the mass
+divided by), which this search cannot separate.
