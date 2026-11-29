@@ -1585,3 +1585,63 @@ move at all, near collapse it falls by less than 2. The violation of condition (
 truncation error of the mesh at the peak; what the pair cannot separate is the sampling (fixed particle number: the
 finer cells hold fewer particles) and the gauge. Next test of (d), written for the next session: the sampling leg
 at fixed mesh (P0L's deck with 8 times the particles, processors to t ~ 50 or a card member to 100), prediction first.
+
+## 2026-11-28 22:05 PST (lead of batch 44): restart audit (0054 item 2, 0055 item 3) and condition (c) on paper
+
+### Restart audit (runs A-20261129-060054-fa94406; the first attempt A-20261129-060027-bf7d4b3 read dt as the restart time - RegionIndcs holds 19 ints, not 20 - kept on record; fig_restart_audit.png looked at)
+
+Prediction written before the reader ran (22:00 PST, in the commit of restart_audit.py): every periodic chain of this
+package uses deposit_adaptive = true and was cut and continued; the threshold_ball decks never set it (default false,
+particles/nrpic.cpp line 107). Outcome [VERIFIED from the chains' events.log and the restart-file headers]:
+| chain | build | continued from t = | gate results read at | rests on a continuation? |
+|---|---|---|---|---|
+| P0L A-20261122-235305-4ea0aa5 | v0.6 | none (one segment to 140) | DR at 100, 130 | no |
+| S1L A-20261123-025907-97bab8d | v0.6 | 0, 0, 50, 198.7 | A2 crossing ~60-70; FD restart files 190-220; G1 no horizon to 220 | yes (from t = 50) |
+| P0L6 A-20261125-044641-7d5bd16 | v0.6 | 10, 20, 30, 60.7, 91.6, 120.1, 130 | DR at 100, 130 | yes |
+| S1L-h A-20261126-125306-0653547 | v0.7 | 160.3 | A2H crossing (135.0, 140.0] | NO: crossing before the only continuation |
+| S1L-q A-20261128-011607-3e2d530 | v0.8 | 18 times from 0.046 | A2Q crossing (340, 345] | yes |
+| S1L-F A-20261128-012211-c9cedc1 | v0.8 | 0.35, 7.9, 8.7, 10.6, 125.2, 197.1 (x3) | (b) detection 169.28; (d) ratio 0.514 to 205 | yes |
+Gate items: (a) not affected (ball decks: no deposit_adaptive; RT2a-A/B continued but exact up to Z4c round-off).
+(b) affected: S1L-F and the FD/FP probes on S1L's restart files. (c) A2 (S1L) and A2Q affected; A2H not. (d) S1L-F
+affected; DR half affected (P0L6). The size [core's test, decision 0055 item 1]: 22 per cent in the largest deposit
+right after a continuation, 1e-3 in the smallest lapse later; the crossing brackets are 3-8 per cent wide, so the
+expected change is below the bracket width [JUDGEMENT] - but under 0055 item 3 none of these is a gate result until
+rerun. Reruns planned for core-v0.10 (not queued: the candidate's card build is untested, q0115):
+- RR1 S1L-F (deck peak_leak_f, mu = 0.3) to t = 205: (b) and (d). v0.8 cost 1.06 card-hours. Prediction: first
+  persistent find within 1 t of 169.28; ratio outside the horizon at detection within 10 per cent of 0.514.
+- RR2 S1L-q to t = 350: A2Q. v0.8 cost 2.25 card-hours (410). Prediction: crossing bracket (34.77, 35.28] t_H again
+  (same snapshot pair) or one snapshot later at most.
+- RR3 S1L to t = 75: A2's crossing. ~0.5 card-hours. Prediction: crossing within the bracket of the v0.6 run.
+- P0L6 (4.9 card-hours) is not rerun for DR unless (d)'s argument needs it; the (d) leg is new runs on v0.10 anyway.
+Total ~3.8 card-hours, one entry each at priority 2 once core-v0.10 is on main.
+
+### Condition (c): the orchestrator's candidate (decision 0052 item 2), on paper before any run
+
+[VERIFIED as arithmetic] Definitions in this journal: c = ln(lag_a)/zeta_max with lag_a the ratio of the background
+scale factors at the GR and the (scaled) Newtonian first crossings; the lag in time is lag_t = lag_a^(3/2) (a ~ t^(2/3);
+A2H: 1.38 in time = 1.24 in a). Measured: c = 1.45 at zeta 0.148 (A2H), 1.45-1.78 at 0.074 (A2Q), 1.06-1.57 at 0.296.
+1. The candidate's derivation (t_coll ~ a^(3/2); local scale factor a e^zeta; reference early by exp(3 zeta/2))
+   gives the exponent 3/2 for the lag in TIME. In the track's c (lag in a) that is c = 1. A2H, the one result the
+   restart defect does not touch, measures lag_t in (13.85/10.2, 14.36/10.2] = (1.358, 1.408]; the candidate gives
+   exp(1.5 x 0.148) = 1.248 (crossing at 12.73 t_H, below the bracket). As derived, the candidate is REFUTED by an
+   existing measurement (premise: the scaled Newtonian reference 10.2 t_H, exact for a pure growing mode in an
+   Einstein-de Sitter background, not yet measured at that amplitude). Read instead as the exponent of a (c = 3/2),
+   it fits all three measurements (A2H: lag_a 1.249, crossing 14.23 t_H inside the bracket), but then t ~ a^(3/2)
+   does not derive it; it is a fit, not a cause.
+2. The run the candidate proposes (a constant added to zeta at fixed tidal field) cannot test it in this pipeline:
+   make_peak_ic.py builds the data from zeta only through psi_N = -(3/5) zeta and delta_N = -(2/5) lap zeta (lines
+   119-121) and the torus constraint solve, so a constant in zeta gives byte-identical particles and metric. In GR
+   generally, a constant zeta0 at fixed physical tidal field is the coordinate rescaling x' = e^zeta0 x: the same
+   peak in a box larger by e^zeta0. The crossing on the dust's clock can move only through the periodic images.
+   The equivalent run is therefore a box-size leg (the same peak, box 1.22 L for zeta0 = 0.2): the candidate says
+   the crossing moves by exp(0.3) = 1.35 in time; invariance says by the image effect only, which a Newtonian pair
+   in the two boxes measures. That run refutes the candidate; it names no cause.
+3. A run that can name the cause within the class (written now, run next session on processors, no card): the
+   Newtonian quarter control from the SAME particle state as S1L-q, twice: N-q (coordinate positions and
+   velocities, as the scaled premise assumes: replaces 28.7-29.8 t_H by a measurement) and N-q-psi (positions mapped
+   to proper distance on the t = 0 slice with the data's own conformal factor, velocities scaled the same way).
+   Predictions [JUDGEMENT]: N-q crosses in [28.7, 29.8] t_H (refuted outside: then the premise of every c is
+   wrong); N-q-psi crosses later than N-q by exp(c_psi zeta_max) in a with c_psi in [1.0, 1.3] (the data's psi^4
+   factor, ~1.15) and earlier than GR's (34.77, 35.28]. If N-q-psi falls inside GR's bracket, the lag is the map
+   between coordinate and proper lengths in the data (a cause with its coefficient from psi); if it stays at N-q,
+   the lag is dynamical. Neither run uses deposit_adaptive or a card.
