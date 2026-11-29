@@ -3253,5 +3253,5 @@ for q0122 (written when q0122 has run). Card time used by this session: none sta
 and q0115 had been queued in earlier batches: 0.34 and 0.006 card-hours); queued 0.8 (q0122).
 Processor time: two builds (3 jobs each, about 6 min), R10 2 cores 8 min, Q10 1 core 3 min,
 M10 2 cores under 1 min, T10 up to 6 cores 2 min, C2 set-up 1 core 13 min, four analyses
-of 1 core under 1 min each; at most 6 cores at a time apart from one minute at the start of
-T10 when the C2 set-up's last smoke test was still running (7 processes).
+of 1 core under 1 min each; at most 6 cores at a time (the C2 set-up ended at 09:05:49Z,
+before T10 started at 09:08:51Z; run.log times).
