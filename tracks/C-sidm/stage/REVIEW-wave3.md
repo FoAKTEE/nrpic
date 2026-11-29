@@ -514,3 +514,30 @@ Not confirmed by me: the verifier's own equilibrium solver value 0.3340322 and i
 crossings (I rely on the reviewer, who reproduced them with a third reader). Not wrong: nothing
 found. What the track does with each WRONG or NOT CONFIRMED item of the verifier and reviewer:
 `stage/G2/OPEN.md` (requests a-e applied; reservations mapped to scope/SCOPE_G3.md sections).
+
+## 20. Batch 44 (2026-11-29 UTC, step 1a of G3 and the heat reruns ended): what the lead checked
+
+No helper packages ran; this section reviews the six card runs of batch 35 from their outputs.
+Closed first (`nrpic-run finish`, sacct COMPLETED for the final attempt of each entry): heat_C1r
+C-20261128-063612-67482e6 (job 5623), heat_C2r C-20261128-120100-747d6d3 (job 5686); their four
+preempted attempts C-20261128-021624-9c11a74, -055059-e9ee83d, -060533-5216046, -072021-54e1d1e
+closed as failed (not read); the four G3A chains C-20261128-074030-b15f0fe, -140309-671b7ff,
+-150913-51d43ec, -155317-6cf328f (each chain/STATUS DONE at tlim 600).
+
+Checked from the artefacts:
+- Heat reruns: the 11 cases' heat.coll.hst, heat.nrpic.hst and reduced.npz are byte-identical to
+  the core-v0.6 runs' (hr_compare.py, C-20261129-060856-4248a2c; figure looked at: every
+  difference 0). The card collision path repeated itself bit for bit across releases v0.6 and
+  v0.8, so kappa/kappa_1 = 1.0200 +- 0.0036 is reproduced exactly, with raw snapshots now kept
+  (17 per case, no deletion: `nrpic-run verify` PASS on both card runs after the reductions
+  C-20261129-060432-4fc281c and -060617-8d34351). This repairs provenance; it is not a second
+  realisation (one seed per point, as before).
+- G3A: the finder status files (600 searches each) and histories read by g3a_read.py (registered
+  run in the JOURNAL outcome entry 2026-11-29); figure looked at. Fates, residuals and the M_irr
+  deficit are in scope/SCOPE_G3.md section 0. The deck header comment of the G3A decks still names
+  the King template ("model king_y0p32400 ... particle file king_..."): a cosmetic defect of
+  make_decks_g3a.py; the particle_file and comp0_file keys point to the right tmb01 files (checked
+  for 0.60). Fix in the generator before 1b.
+- Not confirmed by me: that the accepted surfaces of G3A-60 are trapped to the tolerance core-v0.9
+  uses (residual 0.08-0.11 against 0.05): open, next action. Wrong: my bracket prediction
+  (0.52, 0.56) and G3A.3; recorded in the JOURNAL as failed predictions.

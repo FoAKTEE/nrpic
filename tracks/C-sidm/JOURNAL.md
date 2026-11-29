@@ -1392,3 +1392,55 @@ and G3A.1-G3A.7, F2, F3 (2026-11-28T02:12Z), all written before the runs.
   excised and escaped mass from the history, and the cost from the chain logs. Figure: lapse
   minimum, block means, M_irr with residual, and the binding-energy curve of the b = 0.1 grid with
   the four fates. A refutation of G3A.3 is already visible in (i): G3A-56 has no found horizon.
+
+## 2026-11-29T06:32Z  batch 44: outcomes HR.0-HR.5 (heat reruns) and G3A.1-G3A.7, F2, F3 (step 1a of G3)
+
+Closed first (`nrpic-run finish`): heat_C1r C-20261128-063612-67482e6 (job 5623 COMPLETED, 0.1950
+card-hours), heat_C2r C-20261128-120100-747d6d3 (job 5686 COMPLETED, 0.2128), the four preempted
+attempts C-20261128-021624-9c11a74, -055059-e9ee83d, -060533-5216046, -072021-54e1d1e (failed,
+0.1321 together, not read), and the chains G3A-C C-20261128-074030-b15f0fe (2.6247, 11 jobs),
+G3A-56 -140309-671b7ff (2.6347, 12), G3A-52 -150913-51d43ec (2.6644, 12), G3A-60 -155317-6cf328f
+(1.8033, 11), each chain/STATUS DONE at tlim 600. Card-hours of these ten runs: 10.27.
+
+Heat (reductions C-20261129-060432-4fc281c, -060617-8d34351; series C-20261129-060708-dd630c3;
+comparison C-20261129-060856-4248a2c; both figures looked at):
+- HR.0 HOLDS for the final attempts (11 cases rc=0, 17 snapshots each); the preempted attempts
+  were retried by the queue, as the prediction allowed, and are not read.
+- HR.1 HOLDS: every per-case difference is exactly 0 (0 of 11 beyond 2 sqrt(2) sd).
+- HR.2 HOLDS: f0 = 1.01491 (k lambda 0.2), 1.01874 (0.1), kappa/kappa_1 = 1.0200 +- 0.0036.
+- HR.3 REFUTED (I gave it even odds): heat.coll.hst, heat.nrpic.hst and reduced.npz of all 11
+  cases are byte-identical to the core-v0.6 runs; the card collision path repeated bit for bit
+  across two releases and two card jobs. (The v0.6 run kept no heat.part file at all, so the
+  comparison is on histories and reduced fields, not on snapshot 16.) Consequence: the rerun
+  repairs provenance and is not a second realisation; one seed per point stays the statement.
+- HR.4 HOLDS: `nrpic-run verify` PASS on both card runs after their reductions (from the
+  checksum cache: size and mtime unchanged); each reduction's sha256sums lists its reduced.npz.
+- HR.5 HOLDS: 0.195 and 0.213 card-hours (window 0.15-0.30); with preempted attempts 0.540.
+
+G3 step 1a (g3a_read.py, C-20261129-062957-904ff3d; fig_g3a.png looked at):
+- G3A.1 / F2 HOLDS: the unkicked control at 0.5404 has no found search in 600, alpha_min >= 0.648,
+  20 M block means in [-0.0009, +0.0109].
+- G3A.2 HOLDS: 0.52 kicked holds 600 M, no found search, block means in [-0.0091, +0.0130]; the
+  kick's contraction turns back (minimum near 90 M, maximum near 310 M).
+- G3A.3 REFUTED: 0.56 kicked has no found search in 600 and no marker crossing (alpha_min >= 0.626
+  at 187 M); block means in [-0.0150, +0.0223], minimum near 190 M, then a rise to +0.022 at
+  550 M, 0.020 at 590 M. So the threshold of this family lies beyond 0.56, the outcome the
+  refutation clause named (core-halo shift, arXiv:2105.05556 [BACKGROUND]).
+- G3A.4 holds only vacuously (0.60 collapses, 0.56 does not): not informative.
+- G3A.5 SPLIT: no false acceptance (0 found of 1800 searches in the three members without
+  collapse) HOLDS; the first found search (233.0 M) lies 8.2 M after the marker crossing
+  (224.79 M) HOLDS; M_irr non-decreasing within 1e-3 after t_H REFUTED over the whole run (largest
+  fall 4.9e-3 relative, from its maximum 0.88600 at 345 M to 0.88165 at 599 M), holds over
+  [t_H, t_H + 100] (fall 0). Every search from 233 M to 599 M is found (367 in a row).
+- G3A.6 HOLDS: M_irr(t_H + 50) = 0.8710 M_ADM (>= 0.8). But M_irr never exceeds 0.886 although
+  99.9994 per cent of the rest mass is excised by 600 M (97.4 per cent at t_H + 50); the residual
+  rms(H) M_irr of the accepted surfaces is 0.110 at t_H, median 0.083, 0.087 at the end; the mean
+  expansion times m stays below 1.3e-4. Not explained; no cause named [TO VERIFY: mesh B; offline
+  finder with trapped_tol on restart files; question to core].
+- G3A.7 PARTLY REFUTED: 2.62, 2.63, 2.66 card-hours in the window 2.0-3.5; G3A-60 1.80 below it
+  (after the collapse the particles are excised and the push costs nothing).
+- F3 (my reading before the runs: bracket (0.52, 0.56) containing 0.5404) REFUTED: the bracket is
+  (0.56, 0.60) and the binding-energy maximum lies on its stable side.
+- deposit_adaptive: false in all four decks; each chain was continued 10-11 times from restart
+  files written on SIGTERM (decision 0054 item 2 concerns deposit_adaptive only).
+Scope updated (scope/SCOPE_G3.md section 0, dated), review requested; nothing queued.

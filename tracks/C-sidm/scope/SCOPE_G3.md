@@ -9,6 +9,74 @@ scope is reviewed independently before production; eighty card-hours toward G3. 
 step 1a (section 2) are queued with this text; nothing of sections 4 to 7 runs before the review.
 Labels as in the brief: [VERIFIED], [BACKGROUND], [JUDGEMENT], [TO VERIFY].
 
+## 0. State after step 1a (added 2026-11-29, batch 44; the text below section 0 is the scope as written on 2026-11-28, amended only where an "Amended 2026-11-29" line says so)
+
+Step 1a ran: four chains on the release card build of core-v0.8, N = 1e6, seed 1, mesh A (M/8),
+600 M each, finder in every deck (queue q0096-q0099; runs C-20261128-074030-b15f0fe (0.5404,
+unkicked control), -150913-51d43ec (0.52), -140309-671b7ff (0.56), -155317-6cf328f (0.60), all
+kicked one per cent inward except the control). Reader `longruns/scripts/g3a_read.py`, registered
+run C-20261129-062957-904ff3d; figure `fig_g3a.png` of that run, looked at.
+None used `deposit_adaptive` (all four decks: `deposit_adaptive = false`); every chain was cut by
+SIGTERM and continued from its restart files 10 to 11 times (restart written in about 1.2 s,
+status 143; chain logs), which decision 0054 item 2 does not touch (that defect is the
+`deposit_adaptive` restart); with refinement and outflow faces a continued run equals an
+uninterrupted one only to round-off growth (CLAUDE.md, machine section) [VERIFIED for the
+settings; the size of the round-off growth in these runs is not measured].
+
+| Member | Z(0) | Fate to 600 M (finder status) | Lapse | Reading |
+|---|---|---|---|---|
+| G3A-52 | 0.52 kicked | no found search of 600 (all "mean radius negative") | alpha_min >= 0.649; block means in [-0.009, +0.013], turned back from the kick's contraction (minimum near 90 M) | stable |
+| G3A-C | 0.5404 unkicked | no found search of 600 | alpha_min >= 0.648; block means in [-0.001, +0.011] | stable: F2 holds |
+| G3A-56 | 0.56 kicked | no found search of 600 | alpha_min >= 0.626 (at 187 M); block means in [-0.015, +0.022], minimum near 190 M, then a rise to +0.022 at 550 M, slightly down at 590 M | stable to 600 M; predicted to collapse (G3A.3 refuted) |
+| G3A-60 | 0.60 kicked | collapse: first found search at 233 M, then all 367 searches to 599 M found | marker 0.3 crossed at 224.8 M; alpha_min 0.020 at the end | horizon found 8.2 M after the marker |
+
+What step 1a shows, for the review:
+1. The bracket at N = 1e6, seed 1, mesh A is (0.56, 0.60): the threshold of the b = 0.1 family
+   lies past its first binding-energy maximum (0.54041), as arXiv:2105.05556 allows for a
+   core-halo family [BACKGROUND], and past the Juttner fluid onset 0.53306. The maximum
+   (0.5404) lies on the stable side, outside the bracket (F3; my prediction of the bracket
+   (0.52, 0.56) is refuted). The width 0.04 meets F1's bound; F1 still needs seeds 2 and 3 and
+   mesh B.
+2. The horizon of G3A-60: M_irr = (A/16 pi)^(1/2) = 0.562 M_ADM at t_H = 233 M, 0.871 at
+   t_H + 50, 0.886 at t_H + 100 (largest 0.8860 at 345 M), 0.882 at 599 M. Non-decreasing over
+   [t_H, t_H + 100]; afterwards it falls by 4.9e-3 (relative) to 599 M. 99.9994 per cent of the
+   rest mass is excised by 600 M (six particles left). Two facts weigh on the G3 statistic:
+   (a) M_irr stays 11 to 12 per cent below M_ADM = 1 although all matter fell in; the first
+   paper's unstable monoenergetic runs reach M_AH/M = 1.0000 (SCOPE.md:96-100). Either the
+   horizon of radius about 1.1 M coordinate (nine cells of M/8) is under-resolved, or energy is
+   lost by excision or the outer faces [TO VERIFY by mesh B; no cause is named]. K1 (f_BH >= 0.95
+   on mesh A) would fail as measured here. (b) The residual of the accepted surfaces,
+   rms(H) M_irr = sqrt(hrms) M_irr from the summary file, is 0.110 at t_H, median 0.083, 0.087 at
+   the end, above the 0.05 that the acceptance test `trapped_tol` of core-v0.9 is used with
+   (coord/INTERFACES/finder_box.md section 3); the mean expansion, integral/(16 pi m), stays below
+   1.3e-4 in magnitude. A v0.8 "found" means the mass rule only (finder_stop.md); whether these
+   surfaces pass a trapped-surface test is [TO VERIFY] (next action 3 below). The fate is not in
+   doubt (lapse, excised mass, 367 found searches in a row); the horizon mass to 1e-3 is.
+3. The finder: no false acceptance in the three members without collapse (0 of 1800 searches
+   found); first found search 8.2 M after the lapse marker; never lost once found.
+4. Costs (manifests): G3A-C 2.62, G3A-56 2.63, G3A-52 2.66, G3A-60 1.80 card-hours (the last cheaper once its particles were excised); 9.73 together, against 10.8 reserved.
+
+Amended 2026-11-29 (proposals for the review; nothing below is run before it):
+- Section 2a, step 1b and 1c: "the two kicked members next to the threshold" are now 0.56 and
+  0.60. Optional, before 1b: 0.58 (seed 1, mesh A, 2.7 card-hours) halves the bracket to 0.02.
+- H1: the monotonicity clause is read over [t_H, t_H + 100 M], the window of the statistic
+  f_BH = M_irr(t_H + 100)/M_ADM; a later fall is reported with its size (G3A-60: 4.9e-3 from
+  345 to 599 M), not read as a finder defect. Every quoted horizon mass carries the residual
+  rms(H) M_irr; from core-v0.9 on, decks set `trapped_tol_0 = 0.05`, and a member whose surfaces
+  fail it is "undecided" until a finer mesh or the offline check of next action 3 decides.
+- K1: before step 2, f_BH(Kn = infinity) of 0.60 is read on meshes A and B (1c) and C (1c');
+  if it stays below 0.95 on B, K1 becomes a statement of the measured value and its mesh
+  trend, and the collisional scan reads f_BH(Kn) - f_BH(infinity) on one mesh (a difference,
+  less sensitive to an under-resolved horizon) [JUDGEMENT]; the review decides.
+- Release: G3 runs that are queued after the review use the release in force then (core-v0.9, or
+  core-v0.10 once its card check passes); none of them uses `deposit_adaptive`.
+
+Next step of the bracket and its cost (from the G2 and step-1a manifests): 1b seeds 2 and 3 of
+0.56 and 0.60 on mesh A, 4 x 2.7 = 10.8 card-hours (the seeds' particle files are processor
+work, about 4 minutes each); 1c both members on mesh B, 6.4 (stable) + 4.0 (unstable); 1c' 0.60
+on mesh C, 0.7; together 21.9 card-hours, 24.6 with the optional 0.58. The monoenergetic family
+(2b, 12 card-hours) still needs its deck generator.
+
 ## 1. The question and what G3 must deliver
 
 The track's second measurement (SCOPE.md:58-59): the collapsed mass fraction f_BH = M_BH/M of a
