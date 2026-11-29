@@ -217,8 +217,11 @@ def selftest():
             fp.write(f"{tt} {1 - 0.05 * tt}\n")
     h = read_hist(p)
     assert len(h) == 13 and abs(h[8, 1] - 0.6) < 1e-12, h
-    c = crossing(h[:, 0], h[:, 1], 0.55)
-    assert abs(c - 9.0) < 1e-12, c
+    # rows 8-10 of the first segment (0.2, 0.1, 0.0) are replaced: the minimum is 0.3 at t = 7
+    assert abs(h[:, 1].min() - 0.3) < 1e-12, h
+    c = crossing(h[:, 0], h[:, 1], 0.35)
+    assert abs(c - 6.5) < 1e-12, c
+    assert crossing(h[:, 0], h[:, 1], 0.25) is None
     os.remove(p)
     os.rmdir(d)
     return True
