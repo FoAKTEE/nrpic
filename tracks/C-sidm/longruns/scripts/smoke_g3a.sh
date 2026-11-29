@@ -6,7 +6,7 @@
 #   smoke_g3a.sh OUTDIR DECK [DECK ...]     (DECK: name under tracks/C-sidm/longruns/inputs/)
 set -euo pipefail
 OUT=$1; shift
-EXE=/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v08/athena_cpu_omp
+EXE=${SMOKE_EXE:-/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v08/athena_cpu_omp}   # batch 45: SMOKE_EXE overrides (core-v0.9 for the 1c decks)
 export OMP_NUM_THREADS=4 OMP_PROC_BIND=false
 for d in "$@"; do
   mkdir -p "$OUT/$d"
