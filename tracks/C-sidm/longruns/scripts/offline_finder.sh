@@ -8,8 +8,11 @@ OUT=$1; RUN=$2
 EXE=${OFF_EXE:-/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v09/athena_cpu_omp}
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-3} OMP_PROC_BIND=false
 SCAN="fastflow/ah_found_a0_0=false fastflow/start_scan_0=24 fastflow/start_scan_rmin_0=0.1 fastflow/start_scan_rmax_0=4.0 fastflow/verbose=true"
-# case  restart-file  time  extra parameters
-CASES=(
+# case  restart-file  time  extra parameters; OFF_SET=angular: the follow-up of O.7 (JOURNAL 2026-11-29T09:03Z)
+if [[ "${OFF_SET:-first}" == angular ]]; then CASES=(
+  "e340 cc.00040.rst 340 $SCAN fastflow/trapped_tol_0=0.05 fastflow/ntheta=13 fastflow/lmax=12"
+  "f340 cc.00040.rst 340 $SCAN fastflow/trapped_tol_0=0.05 fastflow/ntheta=17 fastflow/lmax=16"
+); else CASES=(
   "a340 cc.00040.rst 340"
   "b340 cc.00040.rst 340 $SCAN fastflow/trapped_tol_0=0.05"
   "c340 cc.00040.rst 340 $SCAN fastflow/trapped_tol_0=0.01"
@@ -17,7 +20,7 @@ CASES=(
   "b230 cc.00027.rst 230 $SCAN fastflow/trapped_tol_0=0.05"
   "b240 cc.00029.rst 240 $SCAN fastflow/trapped_tol_0=0.05"
   "b600 cc.00070.rst 600 $SCAN fastflow/trapped_tol_0=0.05"
-)
+); fi
 run_case() {
   local name=$1 rst=$2 t=$3; shift 3
   local n=$(( t * 32 + 1 ))
