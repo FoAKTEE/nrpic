@@ -130,6 +130,15 @@ struct NrpicOptions {
                                // each cloud cell is distributed over its leaf cells to
                                // first order (weight and slope of the assignment
                                // function), not as a constant
+  // ---- package deposit-restart (particles/nrpic_depstate.cpp) ----
+  int badmetric_max = 100;     // <particles> badmetric_max: the guard stops the run when
+                               // more particles than this were removed because the
+                               // metric at their position gave no finite Lorentz
+                               // factor (negative: no bound)
+  bool interp_lapse_bound = false;  // <particles> interp_lapse_bound: the lapse at a
+                               // particle is kept within the range of the eight cell
+                               // values around it (the cubic reconstructions overshoot
+                               // next to a steep centre)
 };
 
 //----------------------------------------------------------------------------------------
@@ -367,6 +376,21 @@ class Particles {
   int field_next = 0;
   std::vector<double> ts_restart;      // source densities read from a restart file
   std::int64_t ts_restart_dims[5] = {0, 0, 0, 0, 0};
+  // deposit state across a restart, particles without a finite Lorentz factor
+  // (nrpic_depstate.cpp)
+  std::vector<double> eprev_restart;   // e_prev read from a restart file
+  std::int64_t eprev_restart_dims[4] = {0, 0, 0, 0};
+  bool e_prev_loaded = false;      // e_prev holds the density of a restart file: the
+                                   // next deposit takes its level caps from it
+  bool e_prev_used = false;        // the last deposit took its level caps from e_prev
+  std::int64_t n_badmetric = 0;    // particles removed for want of a finite Lorentz factor
+  Real mass_badmetric = 0.0;       // their rest mass
+  bool badmetric_stop = false;     // more of them than <particles> badmetric_max
+  void NrpicDepStateInit(ParameterInput *pin);
+  void NrpicBadMetricRemove();
+  void NrpicDepStateWriteRestart(std::FILE *fp);
+  void NrpicDepStateReadRestart(std::FILE *fp);
+  bool NrpicDepStateApply();
   // statistics of the last step
   int  push_maxit = 0, push_unconverged = 0;
   Real sum_m = 0.0, sum_mw = 0.0, sum_mu[3] = {0.0, 0.0, 0.0};
