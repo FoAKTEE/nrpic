@@ -1444,3 +1444,23 @@ G3 step 1a (g3a_read.py, C-20261129-062957-904ff3d; fig_g3a.png looked at):
 - deposit_adaptive: false in all four decks; each chain was continued 10-11 times from restart
   files written on SIGTERM (decision 0054 item 2 concerns deposit_adaptive only).
 Scope updated (scope/SCOPE_G3.md section 0, dated), review requested; nothing queued.
+
+## 2026-11-29T06:40Z  session C-sidm lead (batch 44)  commits a258815df..(this entry's commit)  runs C-20261129-060432-4fc281c, -060617-8d34351, -060708-dd630c3, -060856-4248a2c, -062957-904ff3d (closed: C-20261128-021624-9c11a74, -055059-e9ee83d, -060533-5216046, -072021-54e1d1e, -063612-67482e6, -120100-747d6d3, -074030-b15f0fe, -140309-671b7ff, -150913-51d43ec, -155317-6cf328f)
+
+- did: merged main; closed the ten card runs of q0092, q0093, q0096-q0099 (sacct COMPLETED for
+  every final attempt); reduced the heat reruns into their own run directories and compared them
+  with the core-v0.6 runs (new hr_compare.py); read step 1a with a new reader (g3a_read.py);
+  looked at both figures; wrote SCOPE_G3 section 0 (dated) with the amendments for the review;
+  REVIEW-wave3 section 20; RISKS 5, 16, 28, 29 changed, 30, 31 new; acknowledged four inbox
+  messages; two outbox posts (orch: review request and card-hours; core: horizon residual and
+  mass deficit).
+- found: bracket (0.56, 0.60) for b = 0.1 at N = 1e6, M/8, seed 1; the horizon of 0.60 at
+  0.886 M_ADM with residual 0.08-0.11; the card collision path bit-identical across releases.
+- changed my mind about: the threshold of the b = 0.1 family sitting at its binding-energy
+  maximum (it lies past 0.56 here); the heat reruns being a second realisation (they are not).
+- failed predictions: HR.3; G3A.3; F3 (bracket (0.52, 0.56)); G3A.5 in part (M_irr falls 4.9e-3
+  after 345 M); G3A.7 in part (G3A-60 1.80 card-hours). Failed runs: the four preempted heat
+  attempts (retried by the queue).
+- open: the independent review of SCOPE_G3.md; 1b/1c/1c' after it; offline trapped-surface
+  check on G3A-60 restart files; monoenergetic deck generator; G2 leftovers.
+- card-hours: 10.27 used by the runs closed here (heat 0.54, step 1a 9.73); none queued.
