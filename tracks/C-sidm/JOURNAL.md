@@ -1366,3 +1366,29 @@ READY of the finder.
   bracket legs' constraint histories in a package figure and two schem_ladder labels; the
   independent review of SCOPE_G3.md; the monoenergetic deck generator.
 - card-hours: none used by this session; reserved 0.6 + 16 toward G3 (80).
+
+## 2026-11-29T06:12Z  session C-sidm lead (batch 44): what the readers of step 1a and of the heat reruns compute, before they run
+
+Written after closing the runs and after two looks I record here so the readings are not taken
+for blind: (i) the finder status files of the four G3A members (only G3A-60 has found rows; first
+found at t = 233 M); (ii) the per-case f_S of the core-v0.8 heat series equal the core-v0.6 ones
+to all printed digits (registered run C-20261129-060708-dd630c3), and the histories and reduced.npz
+of the 11 cases are byte-identical. The predictions being judged are HR.0-HR.5 (2026-11-28T01:59Z)
+and G3A.1-G3A.7, F2, F3 (2026-11-28T02:12Z), all written before the runs.
+
+- `longruns/scripts/hr_compare.py` (new): per case byte comparison of heat.coll.hst,
+  heat.nrpic.hst and reduced.npz between the v0.6 and v0.8 card runs; |f_S(v0.8) - f_S(v0.6)|
+  against 2 sqrt(2) sd and 3 sqrt(2) sd (HR.1); f0 at k lambda 0.2, 0.1 and the extrapolated
+  kappa/kappa_1 against the HR.2 windows; a figure. Expected from (ii): every difference 0, HR.1
+  and HR.2 hold trivially, HR.3 (not byte-identical) refuted in the sense that the card collision
+  path repeated itself; the v0.6 run kept no snapshot (its reduction deleted all 17), so HR.3 is
+  judged on histories and reduced fields, not on heat.part.00016.bin.
+- `longruns/scripts/g3a_read.py` (new): per member the first crossing of alpha_min = 0.3, the
+  20 M block means of alpha_c - alpha_c(0) and of the mean Lorentz factor (nseries.py's reader),
+  the status file (found rows, first found t_H, H1: five consecutive found from t_H, longest run
+  of found, reasons), M_irr = (A/16 pi)^(1/2) of found searches at t_H, t_H + 50, t_H + 100 and
+  the last, its largest relative fall after t_H (H1: below 1e-3), the residual rms(H) M_irr =
+  sqrt(hrms) M_irr of the summary file and the mean expansion times m of the status file,
+  excised and escaped mass from the history, and the cost from the chain logs. Figure: lapse
+  minimum, block means, M_irr with residual, and the binding-energy curve of the b = 0.1 grid with
+  the four fates. A refutation of G3A.3 is already visible in (i): G3A-56 has no found horizon.
