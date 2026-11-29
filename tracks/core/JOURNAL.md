@@ -3066,3 +3066,48 @@ this list. D4 at 19:06Z: t = 45.77, the finder found the horizon and the excisio
   [JUDGEMENT: the matter inside the horizon is removed while the lapse there is still
   smooth, before the relaxed lapse has pulled the centre up and the reconstruction at the
   particles fails]. Track A told in an addendum to its outbox message.
+
+## 2026-11-29T08:48Z (00:48 PST), session core-lead-45 (batch 45): round without source change
+
+Merged main (b67d40ad; rulings 0047 to 0056). Pause flag absent. Task: (1) judge the card
+check q0115 of the candidate core-v0.10 (branch `core/deposit-restart`, worktree
+`wt/core-s6`) and, if it passes, release; (2) close q0114 (C2 first job), judge C2a-C2d,
+queue the next member; (3) the surface integral of the total mass that Track C's review
+asks (decision 0056 item 4) on `NEXT_SOURCE.md`.
+
+State read before any analysis (sacct and status files only):
+- q0115: run core-20261129-060923-04b34f2, Slurm job 5818, COMPLETED 0:0 in 00:00:20
+  (23:50:30 to 23:50:50 PST), executable `scratch/core/exe/core_deposit-restart/athena_gpu`;
+  `batch.list.status`: rc 0 for dar_A, dar_A2, dar_B, m1_bad; rc 3 for m2_bound, g1_minf,
+  ga1, l2 (the four stops K3 and K4 expect). Twenty seconds for eight small cases is short,
+  not a sign of a preempted job (sacct COMPLETED, every member wrote its outputs).
+- q0114: run core-20261129-041101-63301bc, job 5812, COMPLETED 0:0 in 00:20:11; members
+  n26, n41, l7, eta1 rc 0, **n16 rc 1**: its log ends at t = 6.55 M (cycle 172) with the
+  fatal error of `mesh_refinement.cpp` line 495, "Number of MeshBlocks in this rank on new
+  tree = 3200 ... exceeds max_nmb_per_rank = 640". So C2d ("every line ends with status 0
+  and a found horizon") is REFUTED already by the status file, and C2a cannot be judged as
+  predicted (n16 has no horizon and nothing after 6.55 M). Seen before the reader ran.
+
+The branch's script and the q0115 manifest are brought into `core/nrpic` with `git checkout
+origin/core/deposit-restart -- <paths>` so that the run is closed and judged from this
+worktree (the branch's worktree `wt/core-s6` is not mine to write in this session); the
+later merge meets these paths as identical additions, except the manifest that `finish`
+rewrites (resolved to this branch's closed copy).
+
+Prediction before judging q0115: K of `JOURNAL-deposit-restart.md` entry 2 (lines 173-178),
+unchanged: K1 dar_B (continued on the card from the processor's restart file at t = 2)
+against dar_A over cycles 21-40: int_E within 1e-12, E_max within max(10 x |dar_A2 -
+dar_A|, 1e-10), and nowhere near the 0.33 of the defect in cycles 21-24; K2 m1_bad: one
+particle counted, np 9999, int_E finite; K3 m2_bound stops at cycle 0 on the bound,
+g1_minf at cycle 0 on the sources; K4 ga1 removes 55984 at cycle 3074 and stops by cycle
+3081, l2 removes none at cycles 3074-3076. Refuted by any of these failing. My expectation
+beyond K: the processor numbers of entries 2-3 repeat on the card to 1e-12 or better in
+ga1 and l2 up to the cycle of the stop (stop cycles 3080 for ga1 by the bound and 3078 for
+l2 on the fields, as on processors), because the deposit order on the card changes sums at
+1e-15 and the excision count is a threshold test that a 1e-15 change rarely flips; and a
+dar_A2 - dar_A difference of 0 or of order 1e-15.
+
+Prediction C2-OS for the remaining members (written 2026-11-28T18:47Z, entry above)
+stands for C2b, C2c and the cost part of C2d; C2a is judged on n26 and n41 only as far as
+it can be (no contraction can be shown with two members: recorded as NOT JUDGED, not as
+held).
