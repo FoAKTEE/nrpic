@@ -290,3 +290,19 @@ and could not start the bound test from the command line; both were repeated
 (core-20261128-195949-e985048, core-20261128-201626-f6c0fa7).
 Processor time: about one core-hour of runs (sum of the wall times of the manifests times
 their cores) and four builds; at most six cores at a time. Card time: none.
+
+## Entry 5, 2026-11-29 01:13 PST (09:13Z), core lead, batch 45: K judged, merged, released
+
+- K HELD (card run core-20261129-060923-04b34f2, job 5818, judged by
+  core-20261129-084920-c430b8c, `fig_card.png` looked at): K1 E_max 1.6e-14 and int_E 4.0e-16
+  continued against straight on the card; K2 tag 17 removed at cycle 0; K3 both stops at cycle
+  0 with their reasons; K4 55984 at 3074 and 288 of reason 5 before the stop at 3080 in ga1,
+  none at 3074-3076 and a stop on the fields at 3078 in l2. Details: `JOURNAL.md`
+  2026-11-29T08:50Z.
+- Merged into `core/nrpic` at 37eeb029 (source identical to 87da91ef). Byte regression of the
+  merged build 75 of 75 (core-20261129-085622-8097c58); this journal's small decks repeat byte
+  for byte with the merged build (core-20261129-090851-ee88c9c); restart test ALL OK; MPI smoke
+  test held. Release record `RELEASE-v0.10.md`; executables `scratch/core/exe/core_nrpic_v10/`.
+- The run manifest of q0115 was closed on `core/nrpic`, not on this branch (the branch's copy
+  of `tracks/core/runs/core-20261129-060923-04b34f2/manifest.json` still says submitted; the
+  closed copy is on `core/nrpic`).

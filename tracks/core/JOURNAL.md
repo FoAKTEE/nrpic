@@ -3215,3 +3215,27 @@ from the figure of core-20261129-085040-37eeb02; n26 about 0).
 - **C2d'** (cost and health): all three lines exit 0 with a found horizon before 25 M; the
   job uses <= 0.8 card-hours, each l9 line <= 0.35; the largest block count of l9 stays
   below 1000.
+
+### Outcomes R10, T10, Q10, M10 (09:13Z) and publication
+
+- **R10 HOLDS**, run core-20261129-085622-8097c58 (figure core-20261129-090456-f4595f2 looked
+  at: twelve bars, one colour): 75 of 75 identical with release core-v0.9, REGRESSION PASS.
+- **T10 HOLDS for every AthenaK output**: run core-20261129-090851-ee88c9c compared by
+  core-20261129-091042-9a656b9 with the branch's core-20261128-201626-f6c0fa7: 88 files
+  identical, 24 identical up to the run directory's path, 1 differs: `inputs.sha256`, the
+  harness's checksum list, whose first line is the executable (5be57988 against 0cfe10ee,
+  another build directory; `diff` read). The comparison run is closed as failed because
+  `rerun_compare.py` does not skip that harness file; an error of my prediction's wording
+  (I wrote "every AthenaK output file", the script compares every file). Figure looked at.
+- **Q10 HOLDS**, run core-20261129-090508-c44601d: ALL OK, 20 checks (figure looked at).
+- **M10 HOLDS**, run core-20261129-085809-e7b9aa6: one rank = serial (17 files), two ranks =
+  one rank (0.0).
+- Published `scratch/core/exe/core_nrpic_v10/` (new directory): athena_cpu 5be57988 (R10,
+  T10, Q10 build), athena_cpu_mpi 8a2f1549 (M10), athena_cpu_omp 0e169130 and athena_gpu
+  4bf54986 (copies of the branch's; the card-checked one), COMMIT, SHA256SUMS (`sha256sum -c`
+  OK), READY, `examples/`. The branch's READY got a first paragraph pointing here.
+- `RELEASE-v0.10.md` written final: first line `RELEASE core-v0.10 87da91ef... REGRESSION
+  PASS, CARD CHECK PASS`. Changelog section core-v0.10 written.
+- q0122 (label core-c2-os2, priority 2) queued: the second C2 job (n33, l9, l9eta1, 0.8
+  card-hours asked, wall 55 min), prediction C2-OS2 above. Five jobs of the account were in
+  Slurm at queueing; the dispatcher submits it when one ends.
