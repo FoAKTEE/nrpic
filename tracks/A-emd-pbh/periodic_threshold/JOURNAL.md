@@ -1590,8 +1590,8 @@ at fixed mesh (P0L's deck with 8 times the particles, processors to t ~ 50 or a 
 
 ### Restart audit (runs A-20261129-060054-fa94406; the first attempt A-20261129-060027-bf7d4b3 read dt as the restart time - RegionIndcs holds 19 ints, not 20 - kept on record; fig_restart_audit.png looked at)
 
-Prediction written before the reader ran (22:00 PST, in the commit of restart_audit.py): every periodic chain of this
-package uses deposit_adaptive = true and was cut and continued; the threshold_ball decks never set it (default false,
+No prediction was written before this reader ran (it audits records; it tests nothing). Found before it ran, from
+the decks: the periodic decks set deposit_adaptive = true; the threshold_ball decks never set it (default false,
 particles/nrpic.cpp line 107). Outcome [VERIFIED from the chains' events.log and the restart-file headers]:
 | chain | build | continued from t = | gate results read at | rests on a continuation? |
 |---|---|---|---|---|

@@ -535,3 +535,46 @@ where the latest search found one (46.0 and 47.0 here).
 
 q0109 (B-F, mesh B, cap 1.2 card-hours) waits in the shared queue (five jobs of other owners in Slurm at 08:00 PST).
 It is read with rt2a_read.py (add B-F=<run dir>) and analyse.py at its detection; R1-R3 of entry 20 are judged then.
+
+## 17. Batch 44 (2026-11-28 night, lead; q0109 read, restart audit, condition (c) on paper)
+
+No helper ran in this batch; the lead read the card run that had ended from its registered outputs with a reader
+registered this session (predictions RB4-RB7 committed before it ran, threshold_ball entry 22); every number has its
+run id; both figures were looked at. Card-hours closed this session: 0.6172 (q0109, 3 jobs, two cut by preemption and
+continued by the chain). None newly queued (the reruns wait for release core-v0.10).
+
+### 17.1 Condition (a): RT2a-B (threshold_ball entries 20, 22)
+
+Confirmed from the artefacts: chain/STATUS DONE at t = 51, cycle 6528 (events.log); 468 finder searches, 81 found,
+persistent from 45.9375 (status file; detection rule of entry 1, analyse.persistence). Reader rt2a_judge.py (new;
+A-20261129-055646-5ed9a78; fig_rt2a_judge.png). Outcomes: R1 partly refuted (first-find clause), R2 refuted (0.688,
+the matter part, not the faces), R3 refuted on the line on both clauses (line normalisation differs between meshes;
+in region norms the outer clause holds), RB4 holds (0.977 at detection: NOT MET), RB5 first clause refuted (finer
+mesh higher), RB6 refuted (inner part does not fall with the mesh), RB7 first clause holds, second refuted at the
+detection row only. New fact the earlier sessions could not see: after the horizon excises the matter (t > 47.1) the
+exterior holds 50-97 per cent of the box E, and the ratio as written is still 0.43-0.58; the normalisation argument
+of decision 0052 item 3 explains the value at detection, not the value after it. Against the box E of t = 0 the
+exterior norm is 0.075-0.102 from 46.75 to 51. Premise corrected from the decks: the older bracket members also had
+faces at 32. Defect of the reader seen and not fixed: none; limitation: rt2a_judge.py reads only region rows (every
+0.125 M on B, 0.25 on A) and the line outputs (every 0.25).
+
+### 17.2 Restart defect (0054 item 2, 0055 item 3)
+
+restart_audit.py (new; A-20261129-060054-fa94406 after a defective first attempt A-20261129-060027-bf7d4b3 that read
+dt as the restart time - RegionIndcs has 19 ints - kept; fig_restart_audit.png). Cross-checked: core's message of
+18:58Z continued S1L from t = 50, which the audit lists. Results resting on continued chains with deposit_adaptive:
+(b), (d), A2 and A2Q of (c), DR's P0L6 half. Not touched: (a), A2H, P0L, Szekeres. Reruns RR1-RR3 (~3.8 card-hours)
+planned for core-v0.10 with predictions (periodic_threshold JOURNAL 2026-11-28 22:05).
+
+### 17.3 Condition (c): the orchestrator's candidate, on paper
+
+As derived (t ~ a^(3/2), local scale factor e^zeta) the candidate gives exp(3 zeta/2) in time, c = 1 in the track's
+definition; A2H (not touched by the restart defect) measures a time lag (1.358, 1.408] against 1.248: refuted as
+derived, under the premise of the scaled Newtonian reference. Read as the exponent of a (c = 3/2) it fits all three
+measurements but is not derived. Its constant-shift run is a no-op in this pipeline (make_peak_ic.py lines 119-121)
+and a coordinate rescaling in GR. Not run this session: the Newtonian pair N-q / N-q-psi that separates the data's
+length map from dynamics (predictions written; processors only). A second agent has not checked this derivation.
+
+### 17.4 What is still pending
+
+No card run of A is queued or running. RR1-RR3 wait for core-v0.10 (q0115 is core's card check of the candidate).
