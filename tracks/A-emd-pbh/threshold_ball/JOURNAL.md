@@ -1056,3 +1056,33 @@ x 0.047 = 0.0047 of it. So the outer part must fall by a further factor ~1.5-2 (
 faces at 64, or a coarser outer level) and the inner part (0.89) by a factor ~9 with the mesh: mesh B (q0109)
 measures the first factor of that. If the inner part falls at second order, mesh B gives ~0.22 and mesh C ~0.06.
 R1-R3 of entry 20 wait for q0109 (B-F, waiting in the shared queue).
+
+## Entry 22, 2026-11-28 22:05 PST (lead of batch 44): RT2a-B ended; predictions before any number of it is read
+
+State (read before any number of the member was computed): q0109 (B-F = A-20261128-164121-9ce7b8a, mesh B, faces at
+32 + core-v0.6 face set + region norms, core-v0.9 card build) completed: chain/STATUS DONE, segments 1 and 2 cut by
+SIGTERM (jobs 5710, 5725 PREEMPTED) and continued from their restart files (rst/ball.00004.rst, ball.00009.rst), the
+last job 5734 COMPLETED at t = 51.0, cycle 6528; closed with nrpic-run finish (0.6172 card-hours, 895 files hashed).
+The deck has no deposit_adaptive (nest32_L32_fr.athinput: deposit, PCS, compensation only), so the restart defect of
+decision 0054 item 2 does not touch this chain; what a continuation with outflow faces and refinement changes is the
+round-off of the Z4c mesh state (CLAUDE.md, machine section).
+Correction of a premise, from the decks (before any reading): the older bracket members A-d0.42 and B-d0.42 had their
+outer faces at 32 already (decks nest16_L32, nest32_L32: x1max = 32); faces at 16 were the conv_ball members (S2c-A,
+S2c-B, decks nest*_L16) and OB moved them 16 -> 32 at t <= 1 only. RT2a therefore adds the face set at the same
+distance as the older bracket members; it does not double their distance. A domain leg at 64 is what would.
+New registered reader rt2a_judge.py (uses rt2a_read.read_region and analyse.searches/persistence; nothing else new):
+detection by the rule of entry 1 (m_AH 0.390), the region ratio as written over the exterior, and each part also in
+units of the whole-box ||16 pi E|| at the same time and at t = 0 (decision 0052 item 3).
+Predictions [JUDGEMENT], beside R1-R3 of entry 20 (which stand as written):
+- RB4 (0051 item 4 as written): at B-F's first region row that holds a found horizon at or after its persistent
+  detection, the ratio over the exterior is above 0.1: condition (a) NOT met on mesh B. Expected 0.2-1.0 (the
+  exterior E is a few per cent of the box once the matter is inside). Refuted toward a pass if below 0.1.
+- RB5 (whole-box units, same row; 0052 item 3): the exterior ||H|| over the whole-box ||16 pi E|| at that time lies
+  below A-F's 0.043 (t = 46.0) by a factor >= 1.5; against the whole-box ||16 pi E|| of t = 0 it is LARGER than
+  against that of the same time (the matter term grows as the ball collapses). Refuted otherwise.
+- RB6 (inner part, horizon to 4.25, at t = 46.0 on both meshes, whole-box units of that time): A-F 0.0418 (0.890 x
+  0.047) falls to B-F by a factor between 1.5 and 4.5 (first to second order). Refuted toward non-convergence if
+  below 1.5; toward better than second order if above 4.5.
+- RB7 (outer part 13-32, whole-box units, t = 46.0): B-F equals A-F's 0.0071 within a factor 1.5 (the face part does
+  not converge with the mesh: FC), and stays above the 0.1 x (exterior E / box E) that the bound would need of it.
+  Refuted if B-F's outer part is below 0.0071/1.5.
