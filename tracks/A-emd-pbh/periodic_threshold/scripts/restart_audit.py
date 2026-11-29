@@ -6,7 +6,7 @@ For each registered chain RUN_ID given, reads (read-only) the run directory unde
   - chain/events.log: every continuation ("athena -r <file>") and the executable the chain started with;
   - the header of every restart file continued from: the simulation time and cycle (AthenaK restart layout:
     parameter dump up to "<par_end>\\n", then int nmb_total, int root_level, RegionSize (9 doubles),
-    2 x RegionIndcs (20 ints each), double time, double dt, int ncycle; outputs/restart.cpp lines 216-237);
+    2 x RegionIndcs (19 ints each), double time, double dt, int ncycle; outputs/restart.cpp lines 216-237);
   - the card-hours of the run from its manifest.
 Writes DIR/restart_audit.json and DIR/restart_audit.md, and a figure DIR/fig_restart_audit.{pdf,png}: for each
 chain a bar from t = 0 to its end, a tick at every continuation, and the times its gate results are read at
@@ -32,7 +32,7 @@ def rst_header(path):
     if k < 0:
         return None
     off = buf.index(b"\n", k) + 1
-    off += 4 + 4 + 9 * 8 + 2 * 20 * 4
+    off += 4 + 4 + 9 * 8 + 2 * 19 * 4          # RegionIndcs holds 19 ints (mesh/mesh.hpp)
     t, dt = struct.unpack_from("<dd", buf, off)
     (ncyc,) = struct.unpack_from("<i", buf, off + 16)
     return dict(time=t, dt=dt, ncycle=ncyc)
