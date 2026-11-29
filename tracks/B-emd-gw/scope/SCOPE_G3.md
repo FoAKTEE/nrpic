@@ -30,7 +30,8 @@ Primary statistic (the one every criterion below is about):
   Estimator: Z4c dumps in double precision, each chosen by the time in its header (never by
   index: chain segment ends add dumps, `../population/JOURNAL.md` 2026-11-27 23:35); TT
   projection and gauge correction `gw_diag` (`gauge.tt_strain_from_conformal`), band sum
-  `population/scripts/compare_legs.py band_rms2` over `spec_cor`. The reader is tested on a
+  `population/scripts/compare_legs.py band_rms2` over `spec_cor`. [AMENDED 2026-11-29, A1: this
+  estimator is withdrawn; the files' form carries a factor a and a shell weight q.] The reader is tested on a
   plane TT wave (raw band equals A^2 to 6e-14, corrected equals raw; second review RE0, run
   B-20261128-090728-b147338) [VERIFIED]. A second, independent reader exists
   (`stage/G2/verifier/scripts/vlib.py`; it reproduced the lead's spectra to 1e-15,
@@ -45,7 +46,8 @@ Derived statistic for the science question:
   only (DESIGN.md section 3, property 2, measured P4) [VERIFIED], so a Newtonian strain at
   amplitude 2 sigma1 and scale factor a equals 4 times the strain at sigma1 and 2a (second-order
   source, Phi^2) [BACKGROUND; the S3 bound 3-5.5 around 4 was written on it]. Define
-  R_rel(a) = h_B(0.028, a) / [4 h_B(0.014, 2a)] - 1, read at a = 16, 25, 32, 49, 66 (so that
+  R_rel(a) = h_B(0.028, a) / [4 h_B(0.014, 2a)] - 1 [AMENDED 2026-11-29, A1, A3: with h_B the
+  exact per-mode band power, and the claim made for Delta R = R_rel - R_rel^N], read at a = 16, 25, 32, 49, 66 (so that
   the partner epoch 2a stays at or below a = 132). In the Newtonian limit R_rel = 0 up to the
   transient of starting the two members at different stages [JUDGEMENT]; general relativity
   breaks the symmetry through the horizon scale (k/H changes with a). Measured so far, one per
@@ -80,7 +82,7 @@ Late means a > 49. Format of every late number in the note and the ledger:
   (t = 12, 18) [VERIFIED, entry 10:30]: halving the cell doubles the core-weighted I_B
   (M = 2.00, 2.10 at a = 49, 100) and moves the median by 0.3-0.5 per cent. Rule fixed now:
   a Weyl statistic enters G3 only if its mesh ratio 256^3/128^3 at a = 132 lies within 0.95-1.05
-  (power); the core statistic is excluded on the two rows already read; the bulk statistics are
+  (power) [AMENDED 2026-11-29, A4: replaced by the rule of a third of the gauge difference]; the core statistic is excluded on the two rows already read; the bulk statistics are
   admitted or excluded by W5c: read, section 11 (median and 90th percentile admitted).
 - A statement meant to be independent of the gauge is made only with an admitted invariant
   statistic, compared between the gauges, with its measured gauge difference (bulk median at
@@ -104,7 +106,7 @@ relative momentum constraint Mr = 0.0075, 0.0173, 0.0427, 0.0568 at a = 49, 64, 
 1.92e-3. At one per cell halving the cell lowers Mr by only 10-13 per cent (C2 held), so the
 constraint level is set by the sampling per cell, not by the mesh. The band strain itself does
 not move with the sampling (8/1 per cell: 1e-5) [VERIFIED, RE1]: eight per cell is for the
-constraints and the halo catalogue. Trigger fixed now: if Mr at a = 132 exceeds 0.10 in any
+constraints and the halo catalogue. Trigger fixed now [AMENDED 2026-11-29, A6: read over each member's science window]: if Mr at a = 132 exceeds 0.10 in any
 production member at eight per cell, its late numbers are not quoted and a 27-per-cell member
 of that amplitude at 128^3 is run first (1.9-2.8 card-h, three to four times q0107's cost by
 the particle share of mem_fit, B-20261128-030350-19295a4) [JUDGEMENT].
@@ -151,7 +153,8 @@ Predictions for the leg (L), written now; each can fail:
   production one only inside the clustered matter, the shift everywhere the matter moved)
   [JUDGEMENT]. REFUTED if |R_l - 1| >= |R_s - 1| at both epochs. Not a pass or fail of G3:
   R_l is quoted beside every late number whatever its size.
-- L4: the same leg at sigma1 = 0.028 (L1-L3 at a <= 66): R_rel computed in both slicings
+- [Outcome 2026-11-29, A10: L0 HOLDS; L0b (ii) refuted, indicative.]
+- L4: the same leg at sigma1 = 0.028 (L1-L3 at a <= 66) [AMENDED 2026-11-29, A2, A5: thresholds]: R_rel computed in both slicings
   differs by less than |R_rel| itself at every epoch where |R_rel| > 0.05. If not, a departure
   from the Newtonian similarity is not claimed as relativistic: it is a slicing effect.
 
@@ -178,7 +181,8 @@ strain and do not fall from 64 to 128 cells, and no 256-cell member exists
   in first_source/README.md]; the gauge leg of the first source is L0's processor build at
   64^3 with the volume lapse (processors), predicted to move the post-crossing box-mode strain
   by less than the 64/128 mesh difference; refuted above it.
-- F256 runs after L1 and A2 (item 9): it does not bear on the population's question, and the
+- [AMENDED 2026-11-29, A8: F2 is judged as mesh and particles together; F256 runs independently
+  of the population's outcome, after step 1.] F256 runs after L1 and A2 (item 9): it does not bear on the population's question, and the
   population can end the plan first.
 
 ## 9. Runs, order, and card budget (60 card-hours toward G3, decision 0051)
@@ -191,6 +195,9 @@ compare within one build holds for anything refined), eight particles per cell, 
 every 0.25 in t in double precision. Costs from measured members: 128^3/8 ppc 0.774 card-h
 (q0107); 256^3/8 ppc 12.2 card-h, 8.0-16.4 by the particle-cost band (mem_fit,
 B-20261128-030350-19295a4) [VERIFIED]. Order is by what could end the plan first.
+
+[AMENDED 2026-11-29, A10: the order and step 1 below are replaced by the amended order; the table is
+kept as written on 2026-11-28; its sums are corrected in A9.]
 
 | Step | Run | What it decides, and how it ends the plan | Card-h |
 |---|---|---|---|
@@ -213,6 +220,8 @@ independent review of this text.
 
 ## 10. Criteria of G3, fixed now, and what refutes each
 
+[AMENDED 2026-11-29, A5, A7: G3-1, G3-2, G3-3, G3-5, G3-6, G3-8 changed; G3-4b added.]
+
 | Id | Criterion | Number | Refuted by |
 |---|---|---|---|
 | G3-1 | particle number, each amplitude (8 against 1 per cell, 128^3, same gauge) | h_B ratio within 0.99-1.01 at a = 49, 64, 100, 132 (0.014: 1e-5 measured) | a ratio outside 0.95-1.05 at any of those epochs |
@@ -224,6 +233,8 @@ independent review of this text.
 | G3-7 | first source (item 8) | F1, F2 | as written there |
 | G3-8 | literature | the Newtonian sigma^(7/2) law (DESIGN.md section 2; P9) compared with the GR runs at equal stage; the band strain of 0.014 against the near-field estimate of the particles (9-13 per cent at 6 <= a <= 20 with zero shift, DESIGN.md section 11) redone in the Gamma driver | a disagreement is reported, not hidden; no number is adjusted |
 
+[AMENDED 2026-11-29, N4 of the review: the prediction below was written after S3 had been seen and
+the existing band data meet it; it describes the data. The test is the shift leg, A2.]
 Prediction for the science result, written before any production run [JUDGEMENT]: in the
 Gamma driver at eight per cell, abs(R_rel) stays below 0.10 at a <= 32 (virial potentials of
 0.028's halos at that stage are those of 0.014's at a = 64, below 0.02 by DESIGN.md section 3)
@@ -248,3 +259,159 @@ The zero shift (fails in resolved cores); the shearing-dust case (failed as run,
 G2 reservation 5); any number above |k| = 8 k_f; black-hole formation (sigma1 = 0.056 is a
 scouting step that may end at a stop); refinement (`cosmo_amr`), which would change the
 estimator's mesh and is a separate leg.
+
+## 13. Amendments of 2026-11-29 (lead of batch 45), after the independent review
+
+Review: `../g3/scope_review/SCOPE_REVIEW.md` (findings B1-B3 blocking, S1-S5, N1-N6); ruling
+`coord/DECISIONS/0054` item 5. Checked with numbers of my own in `../g3/scope_check/` (JOURNAL
+entries 2026-11-29 00:49-00:59, predictions committed before each run). The wording of sections
+1-12 above is kept as written on 2026-11-28; where it is replaced, a bracketed pointer names the
+amendment here. `$S` as above.
+
+**A1 (B1, the estimator; CONFIRMED and widened).** The files' form sum_n S_n/n^2 equals
+c_f a q times the band power, with c_f = k_f^2/(32 pi rho_c) and a shell weight q: the shell
+index n = rint(|k|/k_f) divides each mode's k^2 by n^2 k_f^2, which is 2 for the off-axis modes of
+shell 1. Measured q = 1.10-1.43, depending on the gauge and the epoch (rows of
+B-20261128-085358-7d3a1b4) [VERIFIED, B-20261129-085431-cd54fdf]. A synthetic pair with
+h(0.028, a) = 4 h(0.014, 2a) exactly gives R_rel = 2^(-1/2) - 1 = -0.2929 through the files' form
+(same run). Amended definition: **h_B^2 is the exact per-mode band power**, the sum over the
+modes with 1 <= rint(|k|/k_f) <= 8, Nyquist planes out, of the TT strain power (raw and
+corrected), as `stage/G2/gate_review/review_check2.py bands` ("exact") and the verifier's
+`vlib.tt_power` compute it. Neither the files' form nor the files' form divided by c_f a is used
+for any G3 number: the second still carries q, which differs between the two members by up to
+10 per cent (1.300 against 1.429 at a = 66) and moves R_rel by up to 0.047 (K2',
+B-20261129-085800-8eb4cc6). Reader test before any G3 number (RE-R): two synthetic TT fields with
+h(2 sigma, a) = 4 h(sigma, 2a) give R_rel = 0 to 1e-12 through the reader actually used.
+Measured with the named estimator, 128^3, 1 ppc, raw strain (the existing members: 0.014 in the
+driver; 0.028 at zero shift to a = 25, in the driver from t = 8): R_rel = -0.003, +0.026, -0.025,
++0.179, +0.023 at a = 16, 25, 32, 49, 66 [VERIFIED, B-20261129-085800-8eb4cc6]. The shift ratio of
+item 3 in the named estimator (corrected band, driver over zero shift): R_s = 0.983, 0.947,
+0.768, 0.591 at a = 49, 64, 100, 132 (the files' form gave 0.984, 0.950, 0.803, 0.643) [VERIFIED,
+same run]; every later quotation of R_s uses these.
+
+**A2 (B2, the shift; CONFIRMED, sharper).** If the shift's effect on the band followed coordinate
+time and not the stage, it would put R_s(a)/R_s(2a) - 1 into R_rel: +0.006, +0.020, +0.049,
++0.268, +0.577 at a = 16, 25, 32, 49, 66 in the named estimator (the review's files'-form numbers
+reproduced within 0.006) [VERIFIED, B-20261129-085800-8eb4cc6]. The measured +0.179 at a = 49 lies
+inside that bracket; +0.023 at a = 66 rules the coordinate-time hypothesis out there. New item
+7b, G3-4b, the shift leg inside the driver family, at one particle per cell (ruling 0054 item 5),
+128^3, all else as q0107 (shift_Gamma 0.75, shift and lapse advected), release core-v0.9:
+- S-a: 0.028 in the driver from t = 0, shift_eta = 1.0 (also the 0.028 member of G3-1 at 1 ppc).
+- S-b: 0.014, shift_eta = 2.0 (partner: gd1, B-20261124-210431-6bf48af, eta 1).
+- S-c: 0.028, shift_eta = 2.0.
+Prediction (written now, before the runs) [JUDGEMENT: 1/eta is the gauge's own clock in
+coordinate time]: |R_rel(eta = 2) - R_rel(eta = 1)| <= 0.05 at a <= 32; at a = 49-66 the
+difference is at least 0.06 (the shift dependence of the band grows from a ~ 50 on, R_s = 0.983 at
+a = 49, 0.947 at 64). REFUTED in its first part if the difference exceeds 0.05 at any a <= 32:
+then R_rel is a property of the shift gauge at every epoch and no departure is claimed at all.
+A departure at a = 49-66 is claimed only if the eta difference is below |Delta R|/3 (A5).
+Survival (written now): S-a and S-c reach a >= 66 (t >= 14.25) without a guard stop, as the 0.028
+box did in the driver from t = 8 (to a = 143, population JOURNAL 2026-11-25 18:51); REFUTED by a
+stop before a = 66 (then R_rel at eta = 2 ends at the stop). S-b reaches t = 21.916.
+
+**What the track can and cannot claim about a relativistic effect after a = 50 (stated plainly).**
+The band strain after a ~ 50 depends on the shift at the 5 to 41 per cent level in amplitude
+(R_s = 0.947 at a = 64, 0.768 at 100, 0.591 at 132, named estimator) and the departure sought is
+of order 0.18 (a = 49) or less. The only gauge-independent statistic admitted (A4) measures the
+bulk curvature, which carries about 1 per cent of the band's k^4-weighted TT power at a = 100-132
+(review P8), so it does not measure the band.
+- The track CAN claim: (i) values of the band strain and of R_rel after a = 50 as quantities of
+  the Gamma-driver gauge (Gamma 0.75, eta 1, advected), each with R_s, the eta difference (A2) and
+  R_l (lapse leg) beside it; (ii) a bound: if |Delta R| stays below the measured gauge spread,
+  "no departure from the Newtonian similarity larger than the gauge spread X is seen in this gauge
+  family"; (iii) at a <= 32, where R_s = 1 to 0.017 and the coordinate-time bracket is <= 0.05, a
+  departure in Delta R, if the eta leg holds there and A5's threshold is met.
+- The track CANNOT claim: that any departure of the band strain from the Newtonian similarity
+  after a = 50 is a relativistic (physical) effect. Unless the eta leg shows R_rel to change by
+  less than a third of its size there (A2), no departure after a = 50 is called relativistic, and
+  even then it is reported as "in the Gamma-driver family", since a gauge-invariant measure of the
+  band does not exist in the track. A physical statement after a = 50 needs an invariant band
+  observable (for example the electric and magnetic Weyl parts filtered to |k| <= 8 k_f and shown
+  to converge with the mesh), which is outside this scope and goes to G4 or later.
+
+**A3 (B3, the Newtonian reference; CONFIRMED in part).** The derived statistic is
+Delta R(a) = R_rel^GR(a) - R_rel^N(a); a departure is claimed for Delta R, not for R_rel.
+- R_rel^N, quasi-static: the Newtonian-mode pair of the same box and particles (128^3, L = 8;
+  newton_s014 B-20261124-172958-fc4a2cf, newton_s028 B-20261124-172958-73b0662) through the code's
+  own near-field source (`population/scripts/analyze.py` TTBox.source, h = F/(a k^2), exact band):
+  -0.002, -0.003, -0.010, -0.001, +0.005, +0.012, +0.011 at a = 4, 8, 16, 25, 32, 49, 66
+  [VERIFIED, B-20261129-085401-c5c3943; qs/a^2 constant to 0.5 per cent in the linear regime]. The
+  code's Newtonian near field obeys the similarity in the band to 0.012.
+- R_rel^{N,wave}: the same Newtonian source sequence propagated by the linear tensor equation of
+  the matter era from h = h' = 0 at tau0 = 2 (the procedure of the brief's S2 question: N-body plus
+  the TT formula). Not yet computed; a constant source alone gives +0.158, -0.008, -0.067, +0.012,
+  +0.018 at a = 16-66 (weighted by the measured shell power; shell 1 at a = 16: +0.183)
+  [VERIFIED, B-20261129-085431-cd54fdf]. It is a processor reference built from AthenaK output
+  (decision 0010 allows it): step 0 of A10.
+- The GR band at a = 16 gives R_rel = -0.003, not the +0.158 of the constant-source transient: the
+  code's early TT strain does not follow that model, cause untested (review B3.2) [VERIFIED].
+  Step 0 reads the band TT power of both GR members at t = 0 and a <= 4 (review N6).
+- Rule: at a <= 32 a departure is claimed only against both references, i.e. |Delta R| larger than
+  3e (A5) and larger than |R_rel^{N,wave} - R_rel^N|. At a = 16 that difference is about 0.16
+  until R_rel^{N,wave} is computed, so no claim at a = 16 before step 0.
+- The Newtonian mode's -21/+36 per cent in the near-field energy after collapse (review P4') is
+  all-k, k^2-weighted, 64^3, L = 4; in the band of the G3 box the pair holds the similarity to
+  0.012 (above). That P4' finding is not carried into G3.
+- The 0.028 Newtonian member's analysis the review could not do (`analyze.py --gw newton_s028`):
+  started as B-20261129-084952-09bf2f4 (one core); its output is the energy measure of the box,
+  not the band strain, and is not needed for A3 (the band is read above).
+
+**A4 (S1, Weyl admission; ACCEPTED).** A Weyl statistic is admitted for a comparison only if its
+256^3/128^3 mesh change, at the sampling of that comparison, is at most a third of the difference
+it is compared with. The bulk median (mesh change 3.5 per cent in power at a = 132, 1 ppc, against
+a shift difference of 6.7 per cent, 8 ppc) fails this (0.52); the statement of section 11 becomes:
+"the bulk curvature of the two shift gauges differs by 3.4 per cent in amplitude at a = 132 at
+eight per cell, with a mesh change of 1.7 per cent at one per cell: not resolved by the rule,
+indicative". It is not used for the band strain. The inference of population JOURNAL
+2026-11-28 10:58 ("the band strain's 36 per cent gauge dependence is almost all coordinate") is
+withdrawn.
+
+**A5 (S2, significance; ACCEPTED).** Significant = |Delta R| > 3e and > 3 times each measured
+gauge difference of R_rel (slicing, L4; shift, A2), with
+e = sqrt(e_N^2 + e_M(0.014)^2 + e_M(0.028)^2 + e_seed^2). The 0.028 mesh error is measured (M8b, or
+R_rel at 64^3 against 128^3 at both amplitudes at one per cell, 0.1 card-h); without it no claim
+at a >= 49. L4's criterion becomes "the slicing difference of R_rel is below |Delta R|/3".
+
+**A6 (S3, constraints; ACCEPTED).** Each member's largest Mr over the epochs its science uses
+(a <= 132 for 0.014; a <= 66 for 0.028) is quoted. A late number is usable if its change between 1
+and 8 per cell at that epoch is below a third of its quoted error (h_B: 1e-5, RE1). Halo counts,
+masses and the Weyl statistics are read per epoch before they are quoted. If Mr > 0.10 at eight per
+cell anywhere in a member's window, a 27-per-cell member of that amplitude is run first. Measured
+for L0 (64^3, 8 ppc, volume lapse): Mr = 0.108 at a = 132 (B-20261129-085851-76a4214); at 128^3,
+8 ppc, conformal lapse: 0.057 (B-20261128-183000-6803658).
+
+**A7 (S4, criteria that could not fail).** G3-1 for 0.028: S-a (1 ppc, driver from t = 0) against
+A2 (8 ppc). G3-2: "if refuted, the mesh error is quoted as the difference and no order is
+claimed". G3-3: replaced for R_rel by G3-4b (the shift leg, A2); R_s stays quoted. G3-5: A6.
+G3-6: A3 and A5. G3-8 gets a number: the band strain of 0.014 against the particles' near-field
+estimate in the driver gauge within 15 per cent at 6 <= a <= 20 (zero shift: 9-13 per cent,
+DESIGN.md section 11); refuted above 25 per cent.
+
+**A8 (S5, first source; ACCEPTED).** F2 is judged as mesh and particles together unless a 128^3
+member at eight per cell or a 256^3 member on the 128^3 particle lattice separates them. F256 runs
+independently of the population's outcome (it is the track sheet's own G3 criterion), after
+step 1 below.
+
+**A9 (N1-N6).** N1: the table of item 9 sums to 24.2-37.5 card-h without step 8 and 32.2-53.9 with
+it (printed 24-36 and 32-52); with step 1 below (0.6-0.9) 24.8-38.4 and 32.8-54.8, within 60.
+N2: step 0's "L0 at 32^3" was amended to 64^3 at eight per cell in item 7; L0 has run and HOLDS
+(exit 0, t = 21.916, no guard stop; B-20261128-185816-4861ad2, read in B-20261129-085851-76a4214).
+L0b (i) holds (<alpha>/a = 1.0005 at t = 8); L0b (ii) refuted, indicative only (alpha_min/a at
+t = 21 is 0.874 with the volume lapse against 0.850 in the zero-shift q0070). N3: the "3.84-4.76"
+of item 2 is the full-box rms with the 0.028 member in the driver from t = 8, not zero shift; the
+band values are those of A1. N4: see the bracket at the science prediction. N5: the GR initial data
+of the two amplitudes are separate nonlinear constraint solves, not scaled copies; that difference
+is part of what R_rel measures, and R_rel^N (same particles) does not contain it. N6: step 0.
+
+**A10 (order and first step; replaces item 9's order, its costs kept).**
+- Step 0 (processors, now): RE-R reader test; band TT power of the GR members at t = 0 and a <= 4
+  (N6); R_rel^{N,wave} (A3); the 0.028 initial data at 128^3, eight per cell, for A2.
+- Step 1 (cards, one per cell, priority 2, four entries, about 0.8-1.2 card-h): S-a, S-b, S-c
+  (A2) and L1' = L1 at one per cell (0.014, volume lapse, partner gd1; the band legs L2 and L3 of
+  item 7). It decides whether any departure can be claimed after a ~ 40 (A2), and whether the band
+  depends on the slicing before a = 49 (L2). L2 and L3 of item 7 are read on L1' against gd1 in the
+  named estimator (A1); L1's survival criterion stays with the eight-per-cell member of step 2.
+- Step 2: A2 (0.028, 8 ppc) and L1 (8 ppc), then L4 (0.028, volume lapse, 1 ppc), seed 2.
+- Step 3: M8. F256 at any point after step 1 (A8). A3 and M8b last.
+- If step 1 refutes A2's first part, L4, seed 2 at 0.028, A3 and M8b lose their purpose for the
+  science question (10-19 card-h saved), and G3 reports the 0.014 band strain with its legs.
