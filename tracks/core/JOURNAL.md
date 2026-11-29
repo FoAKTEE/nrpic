@@ -3111,3 +3111,83 @@ Prediction C2-OS for the remaining members (written 2026-11-28T18:47Z, entry abo
 stands for C2b, C2c and the cost part of C2d; C2a is judged on n26 and n41 only as far as
 it can be (no contraction can be shown with two members: recorded as NOT JUDGED, not as
 held).
+
+### Outcome K (08:50Z): CARD CHECK PASS, K1 to K4 HOLD
+
+Card run core-20261129-060923-04b34f2 closed (finish recorded it first as "failed (exit 3)"
+because four of the eight cases end with status 3 by design; closed again as completed,
+both records in its history). Judge: registered analysis core-20261129-084920-c430b8c
+(`analysis/deposit_restart/dr_card_check.py`, figure `fig_card.png` looked at: left panel
+continued-against-straight E_max between 1e-16 and 3e-14 over cycles 21-40, far below the
+dashed 0.33 of the defect; straight-against-straight at 0 (drawn at the 1e-18 floor) with
+four points at 1e-16 to 1e-15; right panel ga1 removes 55984 at cycle 3074 and l2 none
+before 3077).
+- K1 HOLDS: int_E 4.0e-16, E_max 1.6e-14 continued against straight (bound max(10 x
+  1.1e-15, 1e-10) = 1e-10), first four cycles 6.3e-15.
+- K2 HOLDS: tag 17 removed at cycle 0 (reason 5), np 9999, n_excised 1, int_E finite.
+- K3 HOLDS: m2_bound stops at cycle 0 on the bound, g1_minf at cycle 0 on the sources.
+- K4 HOLDS: ga1 55984 removed at 3074, 288 particles without a finite Lorentz factor at the
+  deposit ending cycle 3079, stop by the bound at 3080; l2 none at 3074-3076, 30 at the
+  deposit ending 3076, guard stop on the fields at 3078.
+My expectation beyond K, as far as judged: the counts (288, 30, 55984) and stop cycles
+(3080, 3078) are the processors' (entries 2-3 of the branch journal); the history columns
+of ga1/l2 were not compared with the processor runs digit by digit (not done). The card
+deposit of dar_A2 against dar_A differs at 1e-16 to 1e-15 in four of twenty rows: card
+deposits do not repeat bit for bit, as known.
+
+Merged `origin/core/deposit-restart` into `core/nrpic` (37eeb029; one add/add conflict, the
+q0115 manifest, resolved to this branch's closed copy). `git diff 87da91ef HEAD --
+athenak/src python problems scripts docs` is empty [VERIFIED]: the merged source is the
+branch's source commit 87da91ef1d04067f91cc8319a9dd19bafe532f31, from which the published
+`core_deposit-restart` executables (the card-checked athena_gpu among them) were built.
+Builds started: serial `.work/build_cpu_v10rc`, MPI `.work/build_cpu_mpi_v10rc` (3 jobs
+each).
+
+### Outcome C2-OS (08:52Z), q0114
+
+Card run core-20261129-041101-63301bc closed as failed (exit 1: member n16); reader
+core-20261129-085040-37eeb02 (`analysis/c2_os/c2_read.py`, figure `fig_c2_os.png` looked
+at: n26, n41, l7 oscillate together within +-7e-4 of M_AH/M = 1 with a period near 1.5 M;
+eta1 falls almost linearly from -2e-4 at 16.2 M to -5.8e-3 at 25 M).
+- n16 (N/4 = 2176 particles): stopped at t = 6.55 M by the fatal error of
+  `mesh_refinement.cpp` line 495, 3200 MeshBlocks asked against `max_nmb_per_rank = 640`;
+  the other members end with 456 (n26, n41, eta1) or 400 (l7) blocks. The Lohner
+  criterion of the deck (`<z4c_amr> lohner_refine 0.2`) acts on the Z4c fields; with a
+  quarter of the particles it asks for refinement over most of the domain [JUDGEMENT: the
+  particle noise of the sources roughens the metric; not isolated by a run].
+- **C2a NOT JUDGED** (n16 has no horizon; contraction cannot be shown with two members).
+  n26 against n41: t_first 16.389 and 16.200, m_med - 1 = 4.1e-6 and 2.1e-4.
+- **C2b REFUTED as predicted** (on m_last): |m_last(l7) - 1| = 4.7e-4 against 2 x 3.1e-4
+  for n26. On the median over 18-25 M it holds (4.5e-5 against 4.1e-6). The risk written
+  before the job is what happened: single searches scatter by about 3e-4 (the
+  oscillation in the figure), so the last find is not a measure of the mesh error.
+- **C2c REFUTED**: the gauge leg changes the mass by 5.5e-3 (m_last) and 3.5e-3 (m_med),
+  30 to 70 times the mesh leg (1.6e-4, 4.9e-5). With shift damping eta = 1 the area mass
+  drifts down by about 6e-4 per M after the horizon forms; with eta = 2 (the deck) it does
+  not. Cause not named [TO VERIFY: a coordinate effect of the weaker damping that the mesh
+  does not resolve would fall with num_levels 9; a property of the slicing would not].
+- **C2d REFUTED** in its first clause (n16); cost held: job 20 min 11 s = 0.34 card-hours
+  (asked 0.6), n41 5 min 23 s = 0.09 card-hours (limit 0.2).
+What C2 has after this job [JUDGEMENT]: an N pair and a coarse mesh pair that agree to
+the scatter of the finder (a few 1e-4), and a gauge leg that does not converge with them.
+
+### Predictions R10, T10, Q10, M10 (before the runs, 08:56Z)
+
+- **R10** byte regression (`regress_v04.py`, twelve set-ups, 75 items) of
+  `.work/build_cpu_v10rc` against release `.work/build_cpu_v09/src/athena`: 75 of 75
+  identical, as the branch's B (core-20261128-200641-0de5456): no item uses
+  `deposit_adaptive` with a restart, a non-finite particle or non-finite sources. Refuted
+  by any item not identical.
+- **T10** the branch's small-deck tests (`dr_small.sh` R, M1, M2, G1) with the merged
+  build in place of `build_cpu_dr2`, compared by `faces_finder/rerun_compare.py` with the
+  branch's final-build run core-20261128-201626-f6c0fa7: every AthenaK output file
+  identical or identical up to the run directory's path; the core-v0.9 arms identical
+  (same executable). Refuted by a differing file. The S1L test (R3, 347 MB restart file)
+  and Track A's reproducer (GA, GA3, L2) are not repeated with the merged build: the
+  source is byte-identical to 87da91ef and the card check repeated GA and L2.
+- **Q10** `restart_finder/restart_test.py` with the merged build against core-v0.9: ALL
+  OK (the deck has no `deposit_adaptive`, so the new restart block is not written).
+  Refuted by any failed check.
+- **M10** `release/mpi_smoke_v08.py` with the MPI build: one rank writes the serial
+  build's files byte for byte; two ranks equal one rank within 1e-6 (v0.9: 0.0). Refuted
+  by a differing file or a column above 1e-6.
