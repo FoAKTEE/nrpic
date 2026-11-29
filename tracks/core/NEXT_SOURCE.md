@@ -12,7 +12,7 @@ and a new directory under `scratch/core/exe/` (never replacing a published one:
 `EXE_PROVENANCE.md`). Source facts below were read at ad54460e [VERIFIED by reading]; numbers
 of tracks are theirs unless a core run id is given.
 
-Update 2026-11-29T09:00Z (batch 45, core lead): items 1 and 2 below are DONE in the candidate
+Update 2026-11-29T08:57Z (batch 45, core lead): items 1 and 2 below are DONE in the candidate
 core-v0.10 (branch `core/deposit-restart`, source 87da91ef, merged into `core/nrpic` at
 37eeb029; card check PASS, run core-20261129-084920-c430b8c; `RELEASE-v0.10.md`). What they
 left open is item 2b. New item 0 (Track C's review, decision 0056 item 4) goes first: a gate
