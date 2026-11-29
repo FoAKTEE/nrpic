@@ -83,3 +83,74 @@ lapse); collision products from isotropic CM-frame scattering of pairs drawn wit
 - R3.4 Expected collisions in (0, t_H] of a member at N = 1e6 and Kn_c = 1 above 1e6, so the
   one per cent shortfall of G2 (z = -3.34 at N = 1e5, VERIFIER.md:223) gives |z| > 10: C1 as
   written fails by construction if that shortfall persists.
+
+## 2026-11-29T06:50Z  entry 2: outcomes of R1-R3
+
+Runs: C-20261129-064128-7adb325 FAILED (my self-test expected the crossing in replaced rows;
+the reader was right, the expectation wrong), C-20261129-064147-ea7fd87 FAILED (numbers written,
+then the figure import failed; its mean-expansion column also used the wrong normalisation:
+column 10 of the status file is the surface integral of H, fastflow.cpp:994, not its mean),
+C-20261129-064237-835af04 completed (R1; inputs checked by sha256 in the manifest);
+C-20261129-064444-2cc77e7 completed (R2, R3). Both figures looked at (fig_sr_read.png,
+fig_sr_equil.png in the run directories).
+
+R1 (C-20261129-064237-835af04):
+- R1.1 HOLDS: G3A-60 first found at 233.0 M, 367 of 367 searches found from there to 599 M;
+  0 of 600 found in G3A-C, G3A-52, G3A-56 (all "mean radius negative"); marker crossing of
+  G3A-60 224.79 M; lowest alpha_min of G3A-56 0.6259 at 187.25 M. Mass column equals the area
+  mass to 3.5e-7.
+- R1.2 HOLDS: block means G3A-C [-0.00089, +0.01090], G3A-52 [-0.00910, +0.01298], G3A-56
+  [-0.01495, +0.02227].
+- R1.3 REFUTED: the unkicked control does not drift upward. Its block means rise to +0.0109 at
+  250 M and fall back to -0.0009 at 490 M (an oscillation of the unkicked model); the slope of a
+  line over 100-600 M is -2.3e-5 per M. So "every stable member drifts up" (my reading before the
+  run) is wrong; the 0.56 member's rise to +0.022 is its own swing.
+- R1.4 SPLIT: G3A-56 minus G3A-C has its interior minimum at 210 M and its interior maximum at
+  550 M (both in the predicted windows), but its range is [-0.0243, +0.0225], beyond +-0.02.
+  The minimum of the kicked member itself is at 190 M, its zero crossing near 370 M, its maximum
+  at 550 M: a quarter, half and three quarters of a period of about 750 M. G3A-52: minimum 110 M,
+  zero near 195 M, maximum 310 M, minimum 550 M: period about 420-440 M.
+- R1.5 REFUTED (narrowly): excised rest mass at t_H = 233 M is 0.184 of sum m (predicted
+  0.2-0.6); the first excision at 232.5 M; 0.9735 at t_H + 50, 0.99807 at t_H + 100 (> 0.98
+  holds), 0.999994 at 600 M. So the horizon found at 233 M (M_irr 0.562) encloses mostly matter
+  that is not yet excised.
+- R1.6 HOLDS: jitter of M_irr about a cubic over [383, 599] M is 9.5e-6 relative; search to
+  search 3.2e-6. The finder's mass is reproducible to 1e-5 from search to search, while it sits
+  11.4 per cent below M_ADM: the deficit is systematic, not noise.
+- R1.7 HOLDS: dM_irr/dt at t_H is 0.0295 per M.
+- Residual sqrt(<H^2>) M_irr: 0.110 at t_H, 0.050 at about 240 M (lowest), then rising
+  monotonically to 0.087 at 599 M; median 0.083. Mean expansion integral/(16 pi M_irr) at most
+  1.25e-4 in magnitude (the lead's number). The rise of the residual after 250 M accompanies the
+  fall of M_irr after 345 M (figure, bottom row).
+
+R2 (C-20261129-064444-2cc77e7):
+- R2.0 HOLDS: b = 1 maximum at y0 = 0.334032, Z(0) = 0.511911, E_b = 0.0355886, R/M = 13.630,
+  K = 168.9 (the track's K = 168.9, collide/SPEC.md:50); Z(0) at y0 = 0.33403 is 0.511907.
+- R2.1 HOLDS: b = 0.1 maximum at Z(0) = 0.540413 (w0 = 3.16524), E_b = 0.0351789,
+  R/M = 20.4397, alpha_c = 0.64918, K = 142.60, H_c = 1.114 M.
+- R2.2 HOLDS: E_b(max) - E_b = 2.71e-5 (0.52), 2.38e-5 (0.56), 9.49e-5 (0.58), 2.10e-4 (0.60),
+  5.05e-4 (0.6348). The stable kicked member 0.56 is as close to the maximum in E_b as the
+  stable member 0.52 on the other side and as the G2 bracket members of b = 1.
+
+R3 (C-20261129-064444-2cc77e7; static equilibrium, sigma_m = 142.60/Kn_c for all members):
+- R3.1 HOLDS: mass-weighted collisions per particle per M at Kn_c = 1: 0.074 (0.5404), 0.079
+  (0.56), 0.090 (0.60); at the centre 0.36, 0.39, 0.45 per M (coordinate time); t_dyn at the
+  centre 1/sqrt(4 pi rho_0c) = 3.2-3.6 M. At Kn_c = 10 a particle collides 2.1 times on average
+  by 233 M (0.60) and 4.7 times by 600 M (0.56); a central particle about 25 times by 600 M.
+- R3.2 SPLIT: products above E0: 0.017-0.020 at the centre, 0.025 mass-weighted (holds); above
+  1 (unbound): 0.006 at the centre (REFUTED, predicted below 1e-3), none beyond r = 9 M.
+- R3.3 REFUTED: the static production of unbound rest mass by t_H + 100 M for U (0.60) is
+  0.018 of M0 at Kn = 10, 0.18 at Kn = 1, 0.61 at Kn = 0.3; of mass pushed above E0 0.069 at
+  Kn = 10. Below Kn ~ 1 these numbers overstate the escape (an unbound product re-collides
+  within lambda ~ Kn H_c of the core; optical depth from the centre ~ 2/Kn) [JUDGEMENT]; at
+  Kn = 10 the core is optically thin and the static number stands as an order of magnitude.
+  So collisions can change the collapsed fraction of U by several per cent at Kn = 10, not
+  below 1 per cent as I predicted.
+- R3.4 HOLDS: expected collisions in (0, 233 M] for 0.60 at N = 1e6: 1.0e6 (Kn = 10), 1.0e7
+  (Kn = 1), 3.5e7 (Kn = 0.3); a one per cent shortfall gives z = -10, -32, -59. For 0.56 over
+  600 M: z = -15, -49, -89.
+
+Not done: an offline trapped-surface check of the accepted surfaces of G3A-60 on its restart
+files (the lead's next action 2 in HANDOFF.md; needs the core-v0.9 processor build and about
+20 GB of memory per restart file; left to the lead); no run that tests the cause of the M_irr
+deficit.
