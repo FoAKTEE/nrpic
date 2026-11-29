@@ -1,0 +1,33 @@
+{
+ "name": "44 (2026-11-28 night)",
+ "what": "Track C reads the first step of G3 (the bracket of the b = 0.1 family), then the independent review of its G3 scope; Track A reads its retest on the finer mesh and lists what the restart defect touches",
+ "note": "Release core-v0.9 is on main; a candidate for core-v0.10 is published for scouting at scratch/core/exe/core_deposit-restart/ (its card build is untested until core judges queue entry q0115): it continues a run with deposit_adaptive exactly from a restart file (no release before it does: decisions 0054 item 2 and 0055), and a particle whose Lorentz factor is not finite is removed and counted instead of deposited. Rulings: coord/DECISIONS/0047 to 0055. The shared queue calls an entry done only when its jobs completed (`nrpic-queue status`). The week's usage is budgeted tightly: keep to the time given. Close a finished run before you analyse it; every number with its run id; prediction before every new run or analysis; figures made by registered scripts and looked at; at most 6 cores.",
+ "stages": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ]
+ ],
+ "items": [
+  {
+   "type": "lead",
+   "owner": "C-sidm",
+   "extra": "Extra for this session (about an hour). Ended: the first step of G3, the bracket members of the King family with b = 0.1 (queue entries q0096 G3A-C, q0097 G3A-56, q0098 G3A-52, q0099 G3A-60), and both conductivity reruns (q0092, q0093). (1) Check that their jobs completed, close them, and judge each against its predictions with registered analyses and figures you look at: the fates of the b = 0.1 members with the horizon finder (found or not, from the status file, with the residual: a collapse is a found horizon now; the lapse marker beside it); where the threshold of this family lies against the maximum of its binding energy; the control. Did any member use deposit_adaptive and a restart (decision 0054 item 2)? Say so per run. (2) The conductivity reruns against predictions HR.0 to HR.5 (is 1.020 +- 0.004 reproduced?). (3) Bring scope/SCOPE_G3.md up to date with what the first step shows (dated), and commit and push it: an independent reviewer reads it right after this session; queue no production run before that review. Say in one line what the next step of the bracket needs (seeds, the second mesh, the monoenergetic family) and its cost."
+  },
+  {
+   "type": "lead",
+   "owner": "A-emd-pbh",
+   "extra": "Extra for this session (about seventy-five minutes). Gate G2 stays not passed; rulings: decisions 0051 item 4, 0052 items 2 and 3, 0054 item 2, 0055 item 3. Ended: queue entry q0109 a-rt2a-B (the bracket member on the finer mesh with the faces at twice the distance and the face options, release core-v0.9). (1) Check that its jobs completed, close it, and judge the retest of condition (a) as decision 0051 item 4 says: the ratio of scope section 3 at detection as written, over the whole exterior; beside it the same exterior norm against the matter term of the whole box at that time and at t = 0 (decision 0052 item 3); the inner part between the two meshes; the outer-face part against the distance of the faces (faces at 16 in the older members, at 32 here). Registered analysis, figure looked at. State what is met and what is not. (2) Decision 0054 item 2: list every result of the track that rests on a chain continued from a restart file with deposit_adaptive = true under a build older than core's candidate (which runs used the option; which were cut and continued), and say for each gate item whether it is affected; core's test puts the size at 22 per cent in the largest deposit right after a restart and 1e-3 in the smallest lapse later. Plan the reruns a gate rests on for the release that carries the fix (do not queue them on the untested card build). (3) Condition (c): the orchestrator's candidate (decision 0052 item 2: c = 3/2 from the local scale factor; a constant added to zeta at fixed tidal field moves the crossing by exp(3/2 times the constant)): derive it or refute it on paper first, then say what run tests it and write its prediction; queue it only on a released build. (4) OPEN.md with the state of conditions (a) to (d)."
+  },
+  {
+   "type": "task",
+   "owner": "C-sidm",
+   "key": "g3/scope_review",
+   "title": "independent review of the scope of gate G3 before its production runs",
+   "task": "Independent review of the scope of gate G3 of this track BEFORE its production runs (tracks/C-sidm/scope/SCOPE_G3.md as the lead left it today; coord/DECISIONS/0048 item 1 lists the conditions it must meet; the reservations of the G2 gate review: stage/G2/GATE_REVIEW.md). You did not write it. About an hour; small registered calculations on processors with predictions first; no card run. Judge whether the scope, as written, can be failed by the runs it plans and whether passing it would mean what it says: (1) the first step (the brackets of the King family with b = 0.1 and of the monoenergetic family at a million particles on two meshes with the horizon finder, three seeds next to the threshold): what the members that have run show, read by you from their outputs (found horizons from the status files with their residual; the lapse marker), against the maximum of the binding energy computed by you for that family; is a bracket located, and can the remaining members fail? (2) The science claim (the collapsed mass fraction against the Knudsen number on thermal cores): the statistic and its estimator (which mass: the horizon's area mass with a converged finder? at what time?), the reference or expectation it is compared with, the size of effect it can detect against seed scatter and against the finite-particle-number effect that made the controls collapse at lower particle number, and whether a plausible defect (the collapse time not converged between meshes by 13.6 per cent; deposit noise that rises when the core is refined; the collision count one per cent short in two members) would be seen or pass as physics; (3) each criterion: a number fixed in advance and a model test; name the ones that cannot fail; (4) convergence legs that can fail (a slicing or domain-size leg, not only the shift damping), the whole-system budget with the collisionless drift; (5) the budget within 80 card-hours and the order of runs: what should run first because it could end the plan. Deliver g3/scope_review/SCOPE_REVIEW.md: findings ranked (blocking / should change / note), each with its evidence and run id and a proposed wording where a criterion should change; a verdict line: queue the production set as written, or change these items first. The scope text is changed by the lead, not by you."
+  }
+ ]
+}
