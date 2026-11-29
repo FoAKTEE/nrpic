@@ -42,3 +42,21 @@ Inputs: `$S/B-20261125-115558-2ab4161/analysis_gr_gd.json` (0.014, 128^3, 1 ppc,
   departs by more (shot noise does not follow the similarity). Refuted if |R_rel^N(band)| > 0.10
   at a = 10 or 20: then the code's own Newtonian reference does not obey the similarity in the
   band and a GR departure must be measured against R_rel^N, not against 0.
+
+## 2026-11-29 00:58 PST: K5b and L0 reading, predictions before the calculation
+
+- Started: B-20261129-084952-09bf2f4 (analyze.py --gw newton_s028, one core; K5 is judged on it).
+- Read from the code before any number (`population/scripts/analyze.py:202-219`): the box source
+  is F = a S^TT, and qs sums |F|^2/k^2, so the shell strain power of the near field is
+  qs_n / (a^2 (n k_f)^2) up to a constant. In the linear regime S is constant, so qs/a^2 must be
+  constant on newton_s014 at a <= 3 (to 5 per cent); refuted if it grows like a or a^2 there.
+- K5b (own reader `scripts/newton_band.py`, the code's own TTBox source on the snapshots nearest
+  a and 2a, the five scope epochs a = 16, 25, 32, 49, 66): |R_rel^N(band n <= 8)| <= 0.05 at
+  every epoch [JUDGEMENT: the Newtonian quasi-static field has no transient, and the two members
+  differ only by the scaled initial displacement]. Refuted above 0.10 at any epoch; then R_rel^N
+  is the reference and R_rel = 0 is not.
+- L0 (written 2026-11-28 10:40 in population/JOURNAL): to be judged now from the closed run
+  B-20261128-185816-4861ad2 (its run.log has exit 0 and "Terminating on time limit" at
+  t = 21.916, read before this entry; no pop.guard.txt in its directory). L0b is read by
+  `scripts/read_l0.py`: <alpha> over cells (and weighted by chi^(-3/2)) against a at t = 8, and
+  alpha_min at t = 21 against q0070 (B-20261127-232258-37c6773).
