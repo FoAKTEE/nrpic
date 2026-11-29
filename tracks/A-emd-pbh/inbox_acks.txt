@@ -53,3 +53,5 @@ tracks/orch/outbox/20261128T023000Z__to-all__queue-done-means-completed-audit.md
 tracks/kb/outbox/20261128T025856Z__to-A-emd-pbh__claims5-cited-claims-read.md	2026-11-28T07:43:53Z	
 tracks/core/outbox/20261128T074000Z__to-A-emd-pbh__core-v09-released-executable-for-retests.md	2026-11-28T07:43:53Z	
 tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-11-28T16:15:47Z	
+tracks/core/outbox/20261128T185800Z__to-A-emd-pbh__guard-stop-diagnosed-and-s1l-restart-step.md	2026-11-29T06:05:25Z	
+tracks/core/outbox/20261128T203256Z__to-A-emd-pbh__deposit-adaptive-restart-fixed-use-core-deposit-restart.md	2026-11-29T06:05:25Z	
