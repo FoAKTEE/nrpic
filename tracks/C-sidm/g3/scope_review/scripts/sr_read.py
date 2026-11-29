@@ -20,7 +20,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, *[".."] * 5))
-sys.path.insert(0, os.path.join(REPO, "python"))
+sys.path.insert(0, os.path.join(REPO, "python", "nrpic"))
 
 
 def sha256(path):
@@ -164,9 +164,10 @@ def member(label, z, rundir):
         res["resid_median"] = float(np.median(resid))
         res["resid_last"] = float(resid[-1])
         res["resid_max"] = float(resid.max())
-        # mean expansion times m from status
-        mexp = np.array([r[7] for r in st if r[2] == 1])
-        res["mean_exp_times_m_absmax"] = float(np.max(np.abs(mexp * ms)))
+        # column 10 is the surface integral of H (fastflow.cpp:994), so the dimensionless mean
+        # expansion is integral/area * M_irr = integral/(16 pi M_irr)
+        hint = np.array([r[7] for r in st if r[2] == 1])
+        res["mean_exp_times_m_absmax"] = float(np.max(np.abs(hint / (16 * np.pi * ms))))
         for dt in (0, 1, 50, 100):
             j = np.argmin(np.abs(ts - (t_h + dt)))
             res[f"Mirr_tH+{dt}"] = float(ms[j])
