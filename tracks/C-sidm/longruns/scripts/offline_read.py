@@ -84,12 +84,12 @@ def inrun_at(run, t):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cases", required=True)
+    ap.add_argument("--cases", required=True, nargs="+")
     ap.add_argument("--run", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     res = {}
-    for d in sorted(glob.glob(os.path.join(a.cases, "*"))):
+    for d in sorted(sum((glob.glob(os.path.join(c, "*")) for c in a.cases), [])):
         if not os.path.isdir(d):
             continue
         name = os.path.basename(d)
@@ -129,7 +129,7 @@ def main():
     import matplotlib.pyplot as plt
     from nrpic import figstyle as fs
     fs.use_style()
-    fig, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    fig, axs = plt.subplots(1, 3, figsize=(13.0, 3.6))
     ax = axs[0]
     cols = fs.series_colors(4)
     for c, k in zip(cols, ["b230", "b240", "b340", "b600"]):
@@ -151,7 +151,7 @@ def main():
     ax.legend(fontsize=7, loc="lower right")
     ax.set_title("start scan (dashed: in-run found surface; dotted: $M_{\\rm ADM}$)", fontsize=8)
     ax = axs[1]
-    names = [k for k in ["a340", "b340", "c340", "d340", "b230", "b240", "b600"] if k in res and "error" not in res[k]]
+    names = [k for k in ["a340", "b340", "c340", "d340", "e340", "f340", "b230", "b240", "b600"] if k in res and "error" not in res[k]]
     xs = np.arange(len(names))
     resid = [res[k]["summary"]["residual"] if res[k]["summary"] else np.nan for k in names]
     c16 = [res[k]["status"].get("rms_exp_x_mass", np.nan) for k in names]
@@ -164,6 +164,19 @@ def main():
     ax.set_ylabel("residual")
     ax.legend(fontsize=7)
     ax.set_title("case / found(F) reason / area mass of last surface", fontsize=8)
+    ax = axs[2]
+    lm = [(4, "b340"), (8, "d340"), (12, "e340"), (16, "f340")]
+    lm = [(l, k) for l, k in lm if k in res and "error" not in res[k]]
+    ls_ = [l for l, _ in lm]
+    ax.plot(ls_, [res[k]["status"]["area_mass"] for _, k in lm], "o-", color=fs.PAL["blue"], label="area mass of last surface")
+    ax.plot(ls_, [res[k]["status"].get("rms_exp_x_mass", np.nan) + 0.8 for _, k in lm], "s--", color=fs.PAL["red"], label="col 16 + 0.8")
+    ax.axhline(1.0, color="k", lw=0.8, ls=":")
+    ax.set_xlabel("finder lmax (ntheta = lmax + 1)")
+    ax.set_ylabel(r"[$M_{\rm ADM}$]")
+    ax.set_title("340 M: angular grid of the finder", fontsize=8)
+    ax.legend(fontsize=7)
+    res["_lmax_series"] = {str(l): res[k]["status"]["area_mass"] for l, k in lm}
+    json.dump(res, open(os.path.join(a.out, "offline.json"), "w"), indent=1)
     fig.tight_layout()
     fig.savefig(os.path.join(a.out, "fig_offline.png"), dpi=150)
     print("wrote", os.path.join(a.out, "fig_offline.png"))
