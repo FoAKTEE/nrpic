@@ -99,7 +99,7 @@ states what is expected. Two pieces of evidence give an expectation:
   judgement there: collisional collapse is set by gravothermal contraction, in collisions per
   particle, not by the distance from the relativistic onset. So S = 0.56 is expected to collapse at
   Kn = 1 and 0.3 regardless of which side of the collisionless threshold it lies on, and "models on
-  both sides of the threshold" lose their meaning below Kn ~ 10.
+  both sides of the threshold" lose their meaning below Kn ~ 10 [JUDGEMENT from those runs].
 - My static estimate (C-20261129-064444-2cc77e7): at Kn_c = 1 a particle of the b = 0.1 model
   collides 0.074-0.090 times per M on average (0.36-0.45 per M at the centre), so at Kn = 10 it
   collides 2.1 times by 233 M (U) and 4.7 times by 600 M (S), a central particle about 25 times. Of
@@ -110,7 +110,8 @@ states what is expected. Two pieces of evidence give an expectation:
   because products re-collide in the core [JUDGEMENT].
 So the expected change of the collapsed fraction of U at Kn = 10 is a decrease of order 0.02-0.07,
 smaller than the 0.114 deficit of B1, and the fate of S is expected to change between Kn = infinity
-and Kn = 10, where the grid (infinity, 10, 1, 0.3) has no member.
+and Kn = 10 (S collects 4.7 collisions per particle by 600 M at Kn = 10, CC2 collapsed after 2.89),
+where the grid (infinity, 10, 1, 0.3) has no member [JUDGEMENT, static estimate and one precedent].
 Proposed wording (section 4 and K3, K4):
 - "Clock: collisions per particle (history of the collision counts), not Kn alone."
 - "Expectation [from C-20261129-064444-2cc77e7 and the decisive runs]: f_0(U, Kn = 10) - f_0(U,
@@ -155,13 +156,15 @@ t_H + 100 = 333 M (earlier with collisions). Replace it by a second seed of one 
 (U at Kn = 1), which is what sigma_f needs (S6).
 
 **S4. The particle-number leg is placed where it cannot fail.** At Kn = 1 on U a particle collides
-about 21 times before t_H, while the finite-N relaxation that collapsed the controls needed 535 M
+up to about 21 times before t_H (static estimate with the collisionless t_H; fewer if collisions
+hasten the collapse), while the finite-N relaxation that collapsed the controls needed 535 M
 at N = 1e5 (GATE_REVIEW section 8) and does not show at 1e6 in 600 M. Run the N = 3e5 leg on S at
 Kn = 10, where the fate is decided by a few collisions per particle (2.89 for CC2) and numerical
 relaxation competes.
 
-**S5. The slicing leg has never run through a collapse.** No deck of the program collapses to a
-horizon with `lapse_harmonic = 1` (the only one is Track B's periodic shear box); harmonic slicing
+**S5. The slicing leg has never run through a collapse.** No deck under `tracks/` or `problems/` of
+any worktree collapses to a horizon with `lapse_harmonic = 1` (the only one is Track B's periodic
+shear box); harmonic slicing
 is only marginally singularity-avoiding [BACKGROUND]. Smoke-test it on mesh C at Kn = infinity (0.60,
 to 350 M, about 0.5 card-hours) before the Kn = 1 leg; read the statistic at its plateau (dM/dt below
 1e-4 per M), not at coordinate t_H + 100, which is a different event in another slicing.
@@ -179,7 +182,8 @@ above) and the finder searches once per M, so the cadence alone moves it by up t
 and mass of the first marginally trapped surface depend on the slicing.
 
 **S8. H1's window hides the only sign of the late defect.** Over [t_H + 100, 600] M_irr falls by
-4.9e-3 while the residual rises from 0.050 to 0.087 (fig_sr_read.png, bottom row). Keep [t_H,
+4.9e-3 (from its maximum at 345 M) while the residual rises from about 0.08 to 0.087; it is lowest,
+0.050, near 240 M (fig_sr_read.png, bottom row). Keep [t_H,
 t_H + 100] for the statistic, but record the late fall and the residual trend in every collapsed
 member with a bound fixed now (fall below 1e-2 relative over 250 M), and report a member beyond it.
 

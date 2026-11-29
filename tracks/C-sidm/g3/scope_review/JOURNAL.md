@@ -153,3 +153,14 @@ R3 (C-20261129-064444-2cc77e7; static equilibrium, sigma_m = 142.60/Kn_c for all
 Not done: an offline trapped-surface check of the accepted surfaces of G3A-60 on its restart
 files (the lead's next action 2 in HANDOFF.md, with the core-v0.9 processor build; left to the
 lead); no run that tests the cause of the M_irr deficit.
+
+## 2026-11-29T07:05Z  entry 3: review written
+
+`SCOPE_REVIEW.md`: verdict "do not queue step 2 as written"; blocking B1 (M_irr not validated as
+an estimator; trapped_tol 0.05 would refuse every accepted surface of G3A-60), B2 (K3/K4 cannot fail
+and carry no expectation; the decisive runs and my static estimate predict S's fate and an effect
+of 0.02-0.07 at Kn = 10), B3 (C1 fails by construction at N = 1e6). Ten "should change" items and
+five notes. What I changed my mind about: I expected collisions to change the collapsed fraction of
+U by less than one per cent (R3.3); the static estimate says several per cent at Kn = 10. Open: the
+offline trapped-surface check and the cause of the M_irr deficit (lead and core); the cost of
+collisional members at N = 1e6. Card-hours used: none.
