@@ -151,6 +151,5 @@ R3 (C-20261129-064444-2cc77e7; static equilibrium, sigma_m = 142.60/Kn_c for all
   600 M: z = -15, -49, -89.
 
 Not done: an offline trapped-surface check of the accepted surfaces of G3A-60 on its restart
-files (the lead's next action 2 in HANDOFF.md; needs the core-v0.9 processor build and about
-20 GB of memory per restart file; left to the lead); no run that tests the cause of the M_irr
-deficit.
+files (the lead's next action 2 in HANDOFF.md, with the core-v0.9 processor build; left to the
+lead); no run that tests the cause of the M_irr deficit.
