@@ -102,3 +102,38 @@ Predictions before the next reading (written 00:57, script `scripts/exact_rrel.p
 - Note on times: the run purposes of B-20261129-084952-09bf2f4, -085401-c5c3943 and
   -085404-660493a cite "JOURNAL 00:50" and "00:58"; those are the entries headed 00:49 and
   00:53 above (labelled before I read the clock; the commit times are the record).
+
+## 2026-11-29 00:59 PST: outcomes K2', K3', K5b, L0, L0b (figures looked at: check_b123.png, exact_rrel.png, newton_band.png, read_l0.png)
+
+- Figure check_b123.png (B-20261129-085431-cd54fdf): panel 1's orange curve, labelled "exact band
+  power", is the files' form divided by a (it still carries q); panel 2 is the wrong (raw) bracket
+  of K3. Both are superseded by exact_rrel.png; the json numbers of K1 and K4 stand.
+- K2' (B-20261129-085800-8eb4cc6; 20 dumps read by header time, log-interpolated in a): R_rel in
+  the exact per-mode band power (raw strain, 1 ppc) = -0.003, +0.026, -0.025, +0.179, +0.023 at
+  a = 16, 25, 32, 49, 66; files' form / a = -0.034, +0.019, -0.010, +0.172, -0.025. Differences
+  +0.030, +0.007, -0.015, +0.007, +0.047: FAILED (not within 0.03 at a = 16 and 66), NOT
+  REFUTED (none above 0.05). q of the two members differs by up to 10 per cent (1.300 against
+  1.429 at a = 66). The exact per-mode band power is the estimator G3 names.
+- K3' HOLDS: corrected rows, files' form: H_clock = +0.006, +0.019, +0.046, +0.216, +0.459 (the
+  review's +0.000, +0.019, +0.052, +0.215, +0.460 within 0.006); exact band: R_s = 0.983, 0.947,
+  0.768, 0.591 at a = 49, 64, 100, 132 and H_clock = +0.006, +0.020, +0.049, +0.268, +0.577
+  (inside my ranges 0.20-0.35 and 0.45-0.75). The measured R_rel (exact) at a = 49, +0.179, lies
+  inside [0, +0.268]; at a = 66, +0.023, rules H_clock out (+0.577). B2 stands, sharper in the
+  exact band.
+- K5b HOLDS (B-20261129-085401-c5c3943): the code's own Newtonian near field of the 128^3 pair
+  obeys the similarity in the band: R_rel^N = -0.002, -0.003, -0.010, -0.001, +0.005, +0.012,
+  +0.011 at a = 4, 8, 16, 25, 32, 49, 66 (all k: the same to 6e-4; the band strain is dominated by
+  n = 1-2). Per shell it is broken at n >= 6 early (-0.11 at n = 8, a = 4). Linear check: qs/a^2
+  constant to 0.5 per cent at a = 1.27-2.95 (qs/a varies by 83 per cent), so the near-field strain
+  is F/(a k^2) as read from the code. The quasi-static Newtonian reference is R_rel^N = 0 to 0.012.
+  It contains no wave part: the transient of K4 is not in it.
+- L0 HOLDS (B-20261128-185816-4861ad2, read in B-20261129-085851-76a4214): exit 0, "Terminating
+  on time limit" at t = 21.916, last dump t = 21.916, no pop.guard.txt. The first reading
+  (B-20261129-085404-660493a) flagged False because my reader compared the last history row
+  (t = 21.61; the history is written every 0.5) with 21.9: a reader error, corrected.
+- L0b (i) HOLDS: <alpha>/a = 1.00051 at t = 8.016 (chi^(-3/2)-weighted 1.00042); |<alpha>/a - 1|
+  <= 6e-4 over the whole run. L0b (ii) REFUTED (indicative only, the partner q0070 has zero
+  shift): alpha_min/a at t = 21.02 is 0.874 with the volume lapse against 0.850 in q0070: the
+  volume lapse does not fall below the conformal one where matter collapses, at 64^3.
+  Side reading: Hr at a = 132 is 0.0037 with the volume lapse and the driver against 0.029 in
+  q0070; Mr 0.108 against 0.119 (64^3, 8 ppc).
