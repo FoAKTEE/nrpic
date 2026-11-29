@@ -1464,3 +1464,44 @@ Scope updated (scope/SCOPE_G3.md section 0, dated), review requested; nothing qu
 - open: the independent review of SCOPE_G3.md; 1b/1c/1c' after it; offline trapped-surface
   check on G3A-60 restart files; monoenergetic deck generator; G2 leftovers.
 - card-hours: 10.27 used by the runs closed here (heat 0.54, step 1a 9.73); none queued.
+
+## 2026-11-29T08:55Z  session C-sidm lead (batch 45): predictions before G3M4 and G3M16 (steps 1c', 1c of the 0.60 member) and their smoke test
+
+Why: the independent review (g3/scope_review/SCOPE_REVIEW.md, B1 and S1, order 1-2) and ruling
+coord/DECISIONS/0056 item 4: run the 0.60 member on mesh C (M/4) and mesh B (M/16) first, because
+they decide whether the horizon reading of step 1a measures anything. Decks
+`longruns/inputs/G3M4_tmb01_Z0p6000_N1e6_s1_kin.athinput` and `G3M16_...` from the new
+`longruns/scripts/make_decks_g3c.py`: the deck of G3A-60 with refined_region2 removed (C) or
+refined_region3 (level 8 inside 1.95 M, the G2 geometry of A16N) added (B), cycle cadences
+scaled so the cadences in time are equal; same particle file, table, gauge, deposit, finder
+(no start scan, no trapped_tol: the estimator of 1a is compared as it was run; the review says no
+deck sets trapped_tol before its floor is measured). Release card build of core-v0.9
+(`.work/build_gpu_v09/src/athena`); v0.9 changes no deposit of these decks (no deposit_comp_c,
+no deposit_fine_shape: CHANGELOG core-v0.9 line 118, nrpic.cpp:99) [VERIFIED by reading].
+
+Smoke test (threaded processor build of core-v0.9, three cycles, finder every cycle):
+- SM.1 both decks load, run three cycles and write `cc.horizon_status_0.txt` with every
+  search "not found" (nothing is trapped at t = 0); the log shows 1e6 particles; mesh C has no
+  level 7 and mesh B has level 8. Refuted: a parse error, a missing file, a found search at t = 0.
+
+Card runs (reference: G3A-60 on mesh A, C-20261128-155317-6cf328f: marker 224.79 M, first found
+233.0 M, M_irr/M_ADM 0.5616 at t_H, 0.8857 at t_H + 100, residual sqrt(<H^2>) M_irr 0.050-0.110):
+- M4.1 (fate) G3M4 collapses: a found horizon (H1) before 600 M, with the marker crossing later
+  than on mesh A, in [225, 400] M (the G2 collisional member collapsed later on M/4 than on M/8:
+  206.64 against 163.41 M, C-20261126-121702-b6b1eda). Refuted: no found horizon by 600 M (then
+  mesh C does not hold the unstable side; recorded, not a failure of the bracket on A).
+- M4.2 (B1, the deficit) 1 - M_irr/M_ADM at t_H + 100 on mesh C is larger than on A (0.114):
+  in [0.13, 0.40]; the median residual of its found surfaces is larger than A's 0.083.
+  Refuted: a deficit at most 0.114 or a residual at most A's (then the deficit does not grow on
+  the coarser mesh, and resolution of the horizon is not its main cause).
+- M16.1 (fate) G3M16 collapses, the marker earlier than on A, in [170, 224] M (G2: -13.6 per
+  cent from M/8 to M/16 for the unstable King member). Refuted: no found horizon by 600 M.
+- M16.2 (B1 and the review's K1 clause) 1 - M_irr/M_ADM at t_H + 100 on mesh B is at most 0.6
+  of A's, i.e. M_irr/M_ADM >= 0.932, and the median residual is below A's 0.083. My own
+  expectation is weaker: the deficit falls, to between 0.03 and 0.09 [JUDGEMENT: an 11 per cent
+  deficit with nine cells across the horizon radius is more than the truncation error of the
+  mesh alone; the offline search of this session may name a part that the mesh cannot fix].
+  Refuted (as the review words it): deficit on B above 0.6 of A's; then M_irr is not used for any
+  number of G3 and the deficit goes to core as a defect.
+- M.3 (cost) G3M4 0.5-1.0 card-hours, G3M16 3.0-5.0 (scope 0.7 and 4.0; G3A-60 cost 1.80 on A,
+  cheaper than the stable members once its particles were excised).
