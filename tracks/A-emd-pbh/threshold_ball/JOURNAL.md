@@ -1086,3 +1086,45 @@ Predictions [JUDGEMENT], beside R1-R3 of entry 20 (which stand as written):
 - RB7 (outer part 13-32, whole-box units, t = 46.0): B-F equals A-F's 0.0071 within a factor 1.5 (the face part does
   not converge with the mesh: FC), and stays above the 0.1 x (exterior E / box E) that the bound would need of it.
   Refuted if B-F's outer part is below 0.0071/1.5.
+
+### Entry 22, outcomes (reader A-20261129-055646-5ed9a78, rt2a_judge.py, fig_rt2a_judge.png looked at) - 22:12 PST
+
+B-F (A-20261128-164121-9ce7b8a): 468 searches, 81 finds, first find = persistent detection at t = 45.9375 (no
+isolated find before), last search 50.94; the horizon held to t = 51 (r_h 0.168-0.171). A-F: 5 finds, no persistent
+detection (entry 21). Box ||16 pi E|| at t = 0: 3.169 (A), 3.131 (B).
+- R1 PARTLY REFUTED: no guard stop, t = 51 reached (holds); persistent detection 45.9375, within 0.5 of 45.875
+  (holds); the first find is 45.9375, not within 0.2 of 43.686 (REFUTED: the v0.9 finder makes no early isolated
+  find on this member; the v0.6 member's first find at 43.686 is not repeated).
+- R2 REFUTED (above the band): the x-line ratio outside the finder radius at the line output nearest detection (t =
+  46.0, r_h 0.167) is 0.688, against (0.1, 0.5). The written branch "the face set does not help over 45 M" does NOT
+  follow: the line part 13-32 is 0.047 (A-d0.42 stock: 0.70 at 46.0); what stays above 0.5 is the matter part
+  (x < 4.25: 0.47).
+- R3 REFUTED on both clauses as written (x line): matter part A/B = 0.286/0.366 = 0.78 (45.75) and 0.474/0.474 =
+  1.00 (46.0), not >= 1.5; part 13-32 A/B = 0.086/0.043 = 2.0 and 0.097/0.047 = 2.1, not within 1.5. The line
+  normalises by the line's own E, which is larger on the finer mesh; in region norms at a common normaliser (box E
+  at t = 0) the outer part A/B is 1.15 at every row 40-48 (clause 2 holds there) and the inner part A/B is below 1.5
+  everywhere (clause 1 refuted there too).
+- RB4 HOLDS: at B-F's detection row (t = 46.0) the ratio over the exterior as written is 0.977 (inner 0.972, middle
+  0.033, outer 0.085). It stays 0.43-0.58 at every row from 46.25 to 51. Condition (a) as written is NOT MET on mesh B.
+- RB5 first clause REFUTED: in units of the box E at the same time the exterior ||H|| is 0.068 on B against 0.043 on
+  A (larger on the finer mesh); second clause holds: against the box E of t = 0 it is 0.373 (box E grew 5.45x).
+- RB6 REFUTED toward non-convergence: inner part in box-E(t) units at t = 46.0: A 0.0420, B 0.0681 (B/A 1.62). Over
+  the whole window, in units of the box E at t = 0 (one normaliser for both): B/A = 0.96-1.14 at t = 40-41, 0.66-0.84
+  at 41.5-44.75, 1.0-2.5 at 45-46 (collapse not resolved; detection times differ). Effective order <= 0.6 where it
+  falls at all. The part inside does not fall with the mesh at fixed sampling as decision 0051 item 4 requires.
+- RB7 first clause HOLDS (outer part B/A 0.835 at 46.0 in box-E(t) units; 0.87-0.88 at every row 40-48 in box-E(0)
+  units: it does not fall with the mesh); second clause REFUTED at the detection row (outer over the exterior 0.085
+  < 0.1, because B's exterior holds 7.0 per cent of the box E against A's 4.7), holds from 46.25 on (0.11-0.20).
+What the readings add [VERIFIED as arithmetic on the region columns of the two runs]:
+- After t = 47.1 the found horizon on B excises the matter inside it: the box E falls to 0.19-0.39 of its t = 0
+  value and the exterior holds 50-97 per cent of it. From then on the denominator does NOT vanish, and the exterior
+  ratio is still 0.43-0.58 (inner part 0.39-0.54, outer 0.17-0.20, middle 0.06-0.07). The large ratio at detection
+  is the vanishing denominator (0052 item 3); the ratio after excision is not.
+- Against the box E of t = 0 the exterior ||H|| on B is 0.075-0.102 from t = 46.75 to 51 (outer part 0.033-0.036
+  of it, growing by 0.0003 per M): about the bound, in a normalisation the scope did not write.
+- The outer-face part at faces 32 with the set is 0.029-0.035 of the box E(0) on both meshes from t = 40 to 51 and
+  falls by 0.88 from A to B: no convergence (FC repeated at late time). The bracket members all had faces at 32
+  (entry 22 premise): its dependence on the distance at late time is unmeasured (OB: 16 -> 32 cut it 300-fold at t <= 1).
+Judgement of (a) under 0051 item 4: NOT MET on either leg. Inside: the part does not fall with the mesh at fixed
+sampling (orders 0-0.6 between M/16 and M/32; C3's earlier mesh leg gave ~0.35 at t = 1 on the smoothed member).
+Outer faces: falls neither with the mesh (expected) nor yet shown with distance. Card-hours: 0.6172.
