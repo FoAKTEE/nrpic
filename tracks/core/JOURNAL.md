@@ -3191,3 +3191,27 @@ the scatter of the finder (a few 1e-4), and a gauge leg that does not converge w
 - **M10** `release/mpi_smoke_v08.py` with the MPI build: one rank writes the serial
   build's files byte for byte; two ranks equal one rank within 1e-6 (v0.9: 0.0). Refuted
   by a differing file or a column above 1e-6.
+
+### Prediction C2-OS2 (09:03Z), before the second C2 job is queued
+
+Set-up run core-20261129-085244-b19a692 (`analysis/c2_os/make_c2b.sh`): lattice nlat 33 =
+18853 particles (2.02 N), list `c2_os2.list`: n33 (2N, deck mesh and gauge), l9 (N, one
+level more, `max_nmb_per_rank` 1000), l9eta1 (N, one level more, shift damping 1). Same card
+build as the first job (`.work/build_gpu_v09`), so that the five members of q0114 and these
+three form one set. Quantities as in C2-OS, from `os.horizon_summary_0.txt`; slope s =
+d(M_AH/M)/dt by a straight-line fit over 18-25 M (eta1 of q0114: about -6e-4 per M, read
+from the figure of core-20261129-085040-37eeb02; n26 about 0).
+- **C2a'** (N leg, ratio 2): |m_med(n26) - m_med(n33)| > |m_med(n33) - m_med(n41)|, and
+  t_first(n33) between t_first(n41) = 16.200 and t_first(n26) = 16.389 inclusive.
+  Refuted otherwise (then the N differences are the finder's scatter, not a convergent
+  sequence, and C2 needs a different measure than single-surface masses).
+- **C2b'** (mesh leg, fine half): |m_med(l9) - m_med(n26)| < |m_med(l7) - m_med(n26)| =
+  4.9e-5. Refuted if larger or equal.
+- **C2c'** (does the gauge drift fall with the mesh?): |s(l9eta1)| <= 0.5 |s(eta1)| would
+  say the drift of eta = 1 is a resolution effect; |s(l9eta1)| >= 0.8 |s(eta1)| would say
+  it belongs to the gauge and not to the mesh. I expect the second [JUDGEMENT: the n26/l7
+  pair shows the mesh moves the mass by 5e-5, a hundred times less than the drift]. In
+  between: no conclusion.
+- **C2d'** (cost and health): all three lines exit 0 with a found horizon before 25 M; the
+  job uses <= 0.8 card-hours, each l9 line <= 0.35; the largest block count of l9 stays
+  below 1000.
