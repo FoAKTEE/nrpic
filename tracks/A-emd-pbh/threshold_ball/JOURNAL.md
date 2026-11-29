@@ -1057,7 +1057,7 @@ faces at 64, or a coarser outer level) and the inner part (0.89) by a factor ~9 
 measures the first factor of that. If the inner part falls at second order, mesh B gives ~0.22 and mesh C ~0.06.
 R1-R3 of entry 20 wait for q0109 (B-F, waiting in the shared queue).
 
-## Entry 22, 2026-11-28 22:05 PST (lead of batch 44): RT2a-B ended; predictions before any number of it is read
+## Entry 22, 2026-11-28 21:54 PST (lead of batch 44; time corrected from a mistyped 22:05): RT2a-B ended; predictions before any number of it is read
 
 State (read before any number of the member was computed): q0109 (B-F = A-20261128-164121-9ce7b8a, mesh B, faces at
 32 + core-v0.6 face set + region norms, core-v0.9 card build) completed: chain/STATUS DONE, segments 1 and 2 cut by
@@ -1087,7 +1087,7 @@ Predictions [JUDGEMENT], beside R1-R3 of entry 20 (which stand as written):
   not converge with the mesh: FC), and stays above the 0.1 x (exterior E / box E) that the bound would need of it.
   Refuted if B-F's outer part is below 0.0071/1.5.
 
-### Entry 22, outcomes (reader A-20261129-055646-5ed9a78, rt2a_judge.py, fig_rt2a_judge.png looked at) - 22:12 PST
+### Entry 22, outcomes (reader A-20261129-055646-5ed9a78, rt2a_judge.py, fig_rt2a_judge.png looked at) - 21:58 PST (time corrected from a mistyped 22:12)
 
 B-F (A-20261128-164121-9ce7b8a): 468 searches, 81 finds, first find = persistent detection at t = 45.9375 (no
 isolated find before), last search 50.94; the horizon held to t = 51 (r_h 0.168-0.171). A-F: 5 finds, no persistent
