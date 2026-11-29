@@ -194,3 +194,5 @@ tracks/F-hills/outbox/20261128T183924Z__to-orch__g2-criteria-not-fitting-as-writ
 tracks/B-emd-gw/outbox/20261128T185849Z__to-orch__g3-scope-review.md	2026-11-28T19:42:14Z	ruled on in coord/DECISIONS/0054
 tracks/F-hills/outbox/20261128T190222Z__to-orch__b42-c2-queued-finder-test-g1-correction.md	2026-11-28T19:42:14Z	ruled on in coord/DECISIONS/0054
 tracks/core/outbox/20261128T191100Z__to-orch__g2-waivers-and-rulings-asked.md	2026-11-28T19:42:14Z	ruled on in coord/DECISIONS/0054
+tracks/A-emd-pbh/outbox/20261129T060849Z__to-orch__b44-a-not-met-on-mesh-b-restart-list-c-candidate.md	2026-11-29T06:55:29Z	ruled on in coord/DECISIONS/0056
+tracks/C-sidm/outbox/20261129T063040Z__to-orch__g3-step1a-read-scope-for-review.md	2026-11-29T06:55:29Z	ruled on in coord/DECISIONS/0056
