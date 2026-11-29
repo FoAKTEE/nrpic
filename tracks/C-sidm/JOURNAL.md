@@ -1553,3 +1553,33 @@ radius 1.0406, smallest radius 0.9413 (status file); residual sqrt(<H^2>) M_irr 
 What would name a cause: O.2 or O.4 refuted names the finder (its start or its angular
 truncation); O.2, O.4 holding leaves the slice and the evolution (excision, mesh, the mass
 divided by), which this search cannot separate.
+
+## 2026-11-29T09:03Z  batch 45: first offline cases read; prediction O.7 before an angular-resolution follow-up
+
+Correction of labels: the two entries above headed 08:55Z and 09:10Z were written at about 08:50Z
+and 08:58Z (commits 12a29f41a before the smoke test registered at 08:51:18Z; 227815c3b at
+08:59:00Z before the offline run registered at 08:59:15Z); the clock in the headings was ahead.
+
+Read so far (run C-20261129-085915-d16e623, still running for b230, b240, b600):
+- a340: found, area mass 0.8859434709 = the in-run value to all printed digits: O.1 HOLDS.
+- b340 (scan, trapped_tol 0.05): scan start 1.0505, 12 trapped round spheres (0.162 to 0.944);
+  the flow from there ends on the same surface (area mass 0.88594) with column 16 = 0.0820 and
+  reason 7: the mass rule is met, the surface is not trapped to 0.05. O.3 HOLDS (0.05); c340
+  (0.01) reason 7 as well. Round spheres with ntheta 5: r = 0.944 trapped (m_A 0.858), r = 1.109
+  not (m_A 0.900). O.2 HOLDS as worded (no trapped round sphere above 0.886).
+- d340 (ntheta 9, lmax 8): the flow ends on another surface, area mass 0.94168, mean radius 1.237,
+  smallest 1.154, column 16 = 0.0630, reason 7; its scan finds r = 1.109 trapped (mean expansion
+  -0.068, m_A 0.905) and r = 1.302 not (m_A 0.958). O.4 REFUTED: the area mass rises by 0.056
+  with the angular grid (prediction: below 2e-3), and the residual falls by a quarter only
+  (prediction: by half). With the default grid (ntheta 5, lmax 4, fastflow.cpp:59-61) both the
+  expansion integral of a round sphere and the surface are under-resolved at this horizon.
+
+Prediction O.7, before cases e340 (ntheta 13, lmax 12) and f340 (ntheta 17, lmax 16), same scan
+and trapped_tol 0.05 as b340: the area mass rises further and levels off: e340 in [0.95, 1.00],
+|f340 - e340| < 0.01; column 16 falls with lmax (f340 below d340's 0.063). Refuted: the area mass
+falls back below 0.942, or moves by more than 0.02 from e340 to f340 (no convergence in the
+angular grid; then the finder's surface is not a measurement at any grid I can afford), or
+column 16 does not fall (then the residual is set by the mesh fields).
+If O.7 holds, the cause of most of the 0.114 deficit of step 1a is the finder's default angular
+grid [a cause named after O.4 could have failed and did]; the remainder, if any, is what mesh B
+and the mass divided by must answer.
