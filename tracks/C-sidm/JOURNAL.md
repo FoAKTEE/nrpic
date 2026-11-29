@@ -1612,3 +1612,24 @@ will say whether the residual floor 0.057 and the remainder fall with the mesh.
 Consequence: K1 stays failed as written (0.8857); K1b (SCOPE_G3 0b) is read on the converged grid
 over the three meshes. Every G3 horizon reading of this track (and of any deck that keeps the
 default grid) under-reads the area mass by several per cent at this resolution: to core and orch.
+
+## 2026-11-29T09:12Z  session C-sidm lead (batch 45)  commits 12a29f41a..(this entry's commit)  runs C-20261129-085118-e6b6c5c, -085915-d16e623, -090225-d2723cc, -090346-4c3c299
+
+- did: merged main (decision 0056); wrote decks of the 0.60 member on meshes C and B
+  (make_decks_g3c.py), predictions, smoke test, queued q0116 and q0117 (priority 2, core-v0.9
+  card build); offline finder search on G3A-60's restart files (scan, trapped_tol, angular grid)
+  with predictions O.1-O.7; reader and figure (looked at); SCOPE_G3 section 0b answering the
+  review (B1-B3, S1-S10, N1, N3, N4; K1 kept failed; K1b, K3b, C1b new); REVIEW-wave3 section 21;
+  RISKS 30 rewritten, 32, 33 new; outbox to core (finder grid default) and orch (batch summary,
+  ruling asked on telling A, D, F); inbox empty.
+- found: the finder's default angular grid (ntheta 5, lmax 4) under-reads the horizon of G3A-60
+  by most of the 0.114 deficit (0.977 at lmax 16, not converged); no surface on mesh A passes
+  trapped_tol 0.05 at any grid; nothing trapped and nothing excised at 230 M.
+- changed my mind about: the deficit being a mesh or excision effect (it is mostly the finder's
+  grid); M_irr as the G3 statistic (f_0 now, M_irr only after K1b).
+- failed predictions: O.4 (grid change below 2e-3), O.5 (trapped region at 230 M), O.7 in part
+  (lmax 12 to 16 step 0.011 against < 0.01). Failed runs: none. Mislabelled journal headings
+  (08:55Z, 09:10Z) corrected in the 09:03Z entry.
+- open: q0116, q0117 to close and read (K1b); the remainder 0.01-0.02 of the deficit; the
+  in-run grid for later decks; monoenergetic generator; G2 leftovers.
+- card-hours: none used in this session; 4.7 estimated queued.

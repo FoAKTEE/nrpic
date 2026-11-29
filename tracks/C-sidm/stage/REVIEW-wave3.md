@@ -541,3 +541,32 @@ Checked from the artefacts:
 - Not confirmed by me: that the accepted surfaces of G3A-60 are trapped to the tolerance core-v0.9
   uses (residual 0.08-0.11 against 0.05): open, next action. Wrong: my bracket prediction
   (0.52, 0.56) and G3A.3; recorded in the JOURNAL as failed predictions.
+
+## 21. Batch 45 (2026-11-29 UTC, after the independent review of the G3 scope): what the lead checked
+
+Package reviewed: `g3/scope_review/` (helper of batch 44; SCOPE_REVIEW.md, JOURNAL.md, runs
+C-20261129-064237-835af04 and -064444-2cc77e7, two failed reader attempts kept on record).
+Checked from the artefacts, not from its conclusions:
+- Confirmed by my own runs: the in-run horizon of G3A-60 is reproducible (restart at 340 M gives
+  area mass 0.8859434709, run C-20261129-085915-d16e623 case a340); no surface passes
+  `trapped_tol_0 = 0.05` (reason 7 at 240, 340 and 600 M, residual 0.082-0.087), so the review's
+  B1 statement that the batch-44 amendment "would refuse every surface it found" holds; the
+  excised rest mass (history column 18) 1.03494 of sum m 1.03623 at 340 M, consistent with the
+  review's 0.99807 at t_H + 100.
+- Confirmed with a cause the review did not have: the 11 per cent deficit (B1) is mostly the
+  finder's default angular grid (ntheta 5, lmax 4): 0.886, 0.942, 0.966, 0.977 at lmax 4, 8, 12,
+  16 on the same restart file (runs C-20261129-085915-d16e623, -090225-d2723cc; reader
+  C-20261129-090346-4c3c299, fig_offline.png looked at). The review's N5 question (late fall:
+  mass loss or finder) is not answered by this; the 600 M file reads 0.8816 on the default grid.
+- Not confirmed (not recomputed): the static collision estimates of B2 (sr_equil.py) and the
+  expected collision counts of B3; I adopt B2's expectation and B3's wording as the reviewer's
+  numbers, labelled so in SCOPE_G3 section 0b. The E_b maximum 0.540413 was already the track's
+  number (models README).
+- Wrong in the package: nothing found. One premise needs care: B1's "converged collapsed
+  fraction is 1 up to radiation" is a statement about the event, while the finder reads the
+  apparent horizon on a slice; with the finer grid the reading approaches it (0.977 and rising),
+  which is consistent.
+What the track does: B1-B3 and S1-S10, N1, N3, N4 answered in SCOPE_G3 section 0b (dated); K1
+stays failed as written; K1b, K3b, C1b added before any data they judge; the two members the
+review names are queued (q0116, q0117, priority 2, release core-v0.9 card build); nothing else
+of G3 is queued.

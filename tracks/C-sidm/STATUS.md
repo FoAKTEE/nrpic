@@ -1,34 +1,40 @@
 # STATUS of C-sidm
 
 gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with
-             reservations (2026-11-27, decision 0048 item 1; coord/GATES.md). Working toward G3
-             (80 card-hours). G3 scope (scope/SCOPE_G3.md) updated with step 1a (section 0,
-             2026-11-29) and waiting for its independent review; nothing of G3 queued
-headline:    the collisionless threshold of the b = 0.1 thermal core lies in (0.56, 0.60) at
-             N = 1e6, seed 1, mesh M/8, past the first binding-energy maximum 0.5404 (which holds
-             600 M); the 0.60 member forms a horizon found at 233 M (lapse marker 224.8 M). King
-             b = 1 bracket (0.324, 0.344) of G2 unchanged
-last-result: batch 44 (JOURNAL 2026-11-29):
-             - step 1a closed and read (g3a_read.py, run C-20261129-062957-904ff3d; fig looked at): G3A.1/F2,
-               G3A.2, G3A.6 held; G3A.3 (0.56 collapses) and the predicted bracket (0.52, 0.56)
-               refuted; G3A.5 split (no false acceptance, found 8.2 M after the marker; M_irr
-               falls 4.9e-3 after 345 M); G3A.7 held for three members (2.62-2.66), G3A-60 cost 1.80 (below 2.0)
-             - horizon of 0.60: M_irr max 0.886 M_ADM with all matter excised; residual
-               rms(H) M_irr 0.08-0.11 (above core-v0.9's 0.05): K1 at risk, [TO VERIFY]
-             - heat reruns q0092/q0093 byte-identical to core-v0.6 (hr_compare
-               C-20261129-060856-4248a2c): kappa/kappa_1 = 1.0200 +- 0.0036 reproduced with
-               raw snapshots kept; HR.0-HR.2, HR.4, HR.5 held, HR.3 refuted
-in-flight:   none (no card job of C-sidm queued or running)
-budget:      G3 80 card-hours; used 10.27 (heat 0.54 incl. preempted attempts, step 1a
-             9.73); next step of the bracket 21.9 (24.6 with 0.58), monoenergetic 12
-next:        1. independent review of scope/SCOPE_G3.md (requested from orch); then queue 1b
-                (seeds 2, 3 of 0.56 and 0.60), 1c (M/16), 1c' (M/4) with predictions first
-             2. offline finder check on G3A-60 restart files with the core-v0.9 processor build
-                (trapped_tol 0.05, start scan), prediction first
-             3. fix the header comment of make_decks_g3a.py; seed files for 1b; monoenergetic
-                deck generator (2b)
-risks:       RISKS.md 1-31; changed 5, 16, 28, 29; new 30 (horizon mass deficit and residual
-             on M/8), 31 (deck header comment)
+             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours).
+             G3 scope reviewed independently (g3/scope_review/SCOPE_REVIEW.md: do not queue
+             production as written); answered in scope/SCOPE_G3.md section 0b (dated
+             2026-11-29, batch 45). K1 FAILED as written on mesh A (0.8857), not reworded
+headline:    the 11 per cent horizon-mass deficit of step 1a is mostly the finder's default
+             angular grid: on G3A-60's restart file at 340 M the area mass is 0.886, 0.942,
+             0.966, 0.977 at lmax 4, 8, 12, 16 (ntheta = lmax + 1); no surface passes
+             trapped_tol 0.05 at any grid (residual 0.082 -> 0.057). Bracket of b = 0.1 at
+             N = 1e6, seed 1, M/8 still (0.56, 0.60)
+last-result: batch 45 (JOURNAL 2026-11-29, entries 08:55Z, 09:10Z, 09:03Z, 09:06Z):
+             - queued q0116 G3M4-60 (0.60 on M/4) and q0117 G3M16-60 (0.60 on M/16), priority
+               2, core-v0.9 card build; smoke test C-20261129-085118-e6b6c5c (SM.1 held)
+             - offline finder search C-20261129-085915-d16e623, -090225-d2723cc, reader
+               C-20261129-090346-4c3c299 (fig_offline.png looked at): O.1, O.2, O.3, O.6 held;
+               O.4 refuted (grid moves the mass by 0.056 at lmax 8); O.5 refuted (nothing
+               trapped at 230 M, nothing excised; first surface and 18.4 per cent excised at
+               233 M); O.7 held in part (|lmax16 - lmax12| = 0.011 against < 0.01)
+             - SCOPE_G3 0b: f_0 (excised rest-mass fraction) is the primary statistic; M_irr
+               only after K1b (meshes C, A, B on a converged grid); K3b, C1b added; S1-S10,
+               N1, N3, N4 answered; monoenergetic family on mesh A, seed 1 first (0056 item 4)
+in-flight:   q0116 G3M4-60 and q0117 G3M16-60 (waiting in the shared queue at 09:05Z);
+             outputs under scratch/C-sidm/<run id>/ once dispatched (run ids in nrpic-queue
+             list); read by K1b, M4.1-2, M16.1-2 (JOURNAL 08:55Z)
+budget:      G3 80 card-hours; used 10.27 (heat 0.54, step 1a 9.73); queued 4.7 estimated;
+             this session no card time; processors about 0.3 core-hours
+next:        1. when q0116/q0117 end: close, read fates and the in-run horizon, then the offline
+                search on their restart files at t_H + 100 with lmax 4, 8, 12, 16 (K1b, M4.2,
+                M16.2); choose the converged grid
+             2. then (review order): 0.56 on mesh B to 800 M; 1b seeds 2, 3 of 0.56 and 0.60
+                (seed files with make_ic_seeds.py); harmonic-slicing smoke test on mesh C
+             3. monoenergetic deck generator (mesh A, seed 1); answer of core on the finder grid
+                and the surface-integral mass
+risks:       RISKS.md 1-33; 30 rewritten (cause of the deficit), new 32 (excision before the
+             first trapped surface), 33 (in-run grid of q0116/q0117)
 open G2 owed: bracket-leg constraint histories in a package figure; two labels of
-             schem_ladder.png still say "turning-point" (need a registered note run); OPEN.md
-             'runs' item (heat snapshots) can close with C-20261129-060708-dd630c3
+             schem_ladder.png say "turning-point"; OPEN.md 'runs' item can close with
+             C-20261129-060708-dd630c3
