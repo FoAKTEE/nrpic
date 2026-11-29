@@ -1583,3 +1583,32 @@ column 16 does not fall (then the residual is set by the mesh fields).
 If O.7 holds, the cause of most of the 0.114 deficit of step 1a is the finder's default angular
 grid [a cause named after O.4 could have failed and did]; the remainder, if any, is what mesh B
 and the mass divided by must answer.
+
+## 2026-11-29T09:06Z  batch 45: outcomes O.5-O.7 (offline finder search, runs C-20261129-085915-d16e623, -090225-d2723cc; reader C-20261129-090346-4c3c299, fig_offline.png looked at)
+
+- O.5 REFUTED: at 230 M no round sphere is trapped (reason 8, ntheta 5), and nothing is excised
+  (history column 18 = 0); at 233 M the first surface is found with 0.190 of rest mass excised.
+  Excision and the first trapped surface start within 3 M of each other. Not decided: whether
+  matter was removed outside every trapped surface (the 230 M scan used the default grid, which
+  O.4 showed to under-read trapping; no restart file lies between 230 and 233 M).
+- O.6 HOLDS: 240 M reason 7, area mass 0.72327 = the in-run value, residual 0.0825, outermost
+  trapped round sphere 0.700; 600 M reason 7, 0.88164 (in-run 0.88165), residual 0.0869,
+  outermost trapped round sphere 0.865.
+- O.7 HOLDS in part: area mass at 340 M against the finder grid (ntheta, lmax) = (5, 4) 0.88594,
+  (9, 8) 0.94168, (13, 12) 0.96617, (17, 16) 0.97730; e340 in [0.95, 1.00] HOLDS; column 16
+  0.0820, 0.0630, 0.0576, 0.0573, so f340 below d340 HOLDS; |f340 - e340| = 0.0111 against the
+  predicted < 0.01: FAILED narrowly (not converged at lmax 16). Steps 0.056, 0.024, 0.011 fall by
+  a factor of about 0.45 per step of 4 in lmax; a geometric extrapolation gives about 0.986
+  [JUDGEMENT: three differences]. The residual levels off at 0.057 from lmax 12 on: it is set by
+  the slice on mesh A, not by the angular grid, and no surface passes trapped_tol 0.05 on mesh A
+  at any grid tried.
+- The scan with ntheta 17 has round spheres trapped out to r = 1.302 (area mass 0.959).
+Cause named, with the test that could have refuted it (O.4): most of the 0.114 deficit of step 1a
+is the finder's default angular grid (ntheta 5, lmax 4; fastflow.cpp:59-61), which under-reads
+both the area and the expansion of a surface of mean radius 1.0-1.4 on mesh A. The remainder
+(about 0.01-0.02 by the extrapolation) is not named: rest mass outside 0.2 per cent at t_H + 100;
+the mass divided by is the table's M_ADM = 1, not a measured mass of the evolved data; mesh B
+will say whether the residual floor 0.057 and the remainder fall with the mesh.
+Consequence: K1 stays failed as written (0.8857); K1b (SCOPE_G3 0b) is read on the converged grid
+over the three meshes. Every G3 horizon reading of this track (and of any deck that keeps the
+default grid) under-reads the area mass by several per cent at this resolution: to core and orch.

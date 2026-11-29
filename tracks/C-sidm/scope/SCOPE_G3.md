@@ -77,6 +77,124 @@ work, about 4 minutes each); 1c both members on mesh B, 6.4 (stable) + 4.0 (unst
 on mesh C, 0.7; together 21.9 card-hours, 24.6 with the optional 0.58. The monoenergetic family
 (2b, 12 card-hours) still needs its deck generator.
 
+## 0b. Amended 2026-11-29 (batch 45), after the independent review
+
+Sources: the review `g3/scope_review/SCOPE_REVIEW.md` (verdict: do not queue step 2 as written),
+ruling coord/DECISIONS/0056 item 4, the offline finder search of this batch (runs
+C-20261129-085915-d16e623 and C-20261129-090225-d2723cc, reader C-20261129-090346-4c3c299 (figure fig_offline.png), JOURNAL
+2026-11-29T09:03Z and later). Nothing above is deleted; where a line of sections 0 to 11 is
+replaced, this section says so, and the earlier wording stays where it is. Of the amendments
+proposed in section 0 on 2026-11-29 (batch 44) two are WITHDRAWN: "decks set trapped_tol_0 =
+0.05" (it would refuse every surface of step 1a: B1) and "K1 becomes a statement of the measured
+value" (a rewording of a criterion that failed as measured: B1, decision 0047 item 1).
+
+**K1 stays as written and stays failed.** K1 (section 5: f_BH(Kn = infinity) >= 0.95 for U on
+mesh A, all three seeds) is FAILED as measured on seed 1: M_irr(t_H + 100)/M_ADM = 0.8857 (run
+C-20261129-062957-904ff3d; recomputed by the review, C-20261129-064237-835af04). It is not
+reworded and not re-read with another finder setting; a later reading with another angular grid
+is a new measurement under a new criterion (K1b below), not K1.
+
+**What the offline search shows (G3A-60, mesh A).** [VERIFIED by the runs above; numbers in
+JOURNAL]
+1. The in-run surface is reproduced exactly on the restart file at 340 M (area mass 0.8859434709).
+2. With the start scan, round spheres (finder grid ntheta 5) are trapped out to r = 0.944
+   (area mass 0.858) and not at r = 1.109 (0.900); the flow from the scan's start ends on the
+   in-run surface. No trapped surface lies outside it on that grid.
+3. No surface passes `trapped_tol_0 = 0.05` (nor 0.01): every search ends with reason 7, residual
+   0.082 (240 M: 0.083; 600 M: 0.087).
+4. The finder's angular grid moves the answer: ntheta 9, lmax 8 (the defaults are 5 and 4,
+   fastflow.cpp:59-61) gives a surface of area mass 0.9417 at mean radius 1.237 with residual
+   0.063, and round spheres trapped out to r = 1.109; ntheta 13, lmax 12 gives 0.9662 and
+   ntheta 17, lmax 16 gives 0.9773 (residual 0.058, 0.057), not yet converged (steps 0.056,
+   0.024, 0.011; about 0.986 by a geometric extrapolation [JUDGEMENT]). So the 0.886 of step 1a
+   is mostly a property of the finder's default angular grid on this slice; prediction O.4
+   (change below 2e-3) is refuted.
+5. At 230 M no round sphere is trapped (reason 8) and no particle is excised; at 233 M the first
+   surface is found and 0.190 of rest mass (18.4 per cent) is excised. Excision and the first
+   trapped surface begin within 3 M of each other [the ntheta-5 grid; whether matter is removed
+   outside every trapped surface is not decided by this].
+Where the rest of the difference to 1 lies is not named: the finer-grid surfaces do not pass
+0.05 either, the mass divided by (M_ADM = 1 of the table, `M_ADM = 1.0` in its header) is not
+the measured mass of the evolved data (no surface integral exists: S9; core's source list,
+ruling 0056 item 4), and mesh B (q0117) is the test of the mesh.
+
+**B1 (estimator) answered.**
+- Primary statistic of the scan: the rest-mass fraction swallowed, f_0(t) = m_excised(t)/sum m(0)
+  (history column 18), read at t_H + 100 M and at 600 M, with the rest mass outside and its
+  energy distribution from the particle snapshot nearest t_H + 100. It needs no horizon area.
+  For G3A-60: 0.99807 at t_H + 100, 0.999994 at 600 M (review run).
+- Second reading: M_irr from the restart files every 10 M with the finder on a converged angular
+  grid (the grid chosen from O.7: the coarsest whose area mass is within 2e-3 of the next finer
+  one), quoted with its residual. It enters a claim only after K1b.
+- K1b (new, 2026-11-29; the estimator test, before step 2): on the collisionless 0.60 member,
+  1 - M_irr(t_H + 100)/M_ADM on the converged angular grid falls from mesh C to A to B (G3M4,
+  G3A-60, G3M16), and on mesh B it is at most 0.6 of its value on mesh A. Refuted: M_irr is not
+  used for any number of G3; f_0 alone carries the scan, and the deficit goes to core as a defect
+  together with the angular-grid finding.
+- `trapped_tol_<n>` is set only after 1c and 1c', to three times the median residual of the found
+  surfaces of the 0.60 member on mesh B on the chosen grid; no G3 deck sets 0.05 before that.
+- The queued members q0116 (mesh C) and q0117 (mesh B) keep the finder of step 1a (default grid),
+  so that the in-run readings of the three meshes are the same estimator; their restart files
+  (every 10 M) are searched offline on the chosen grid as for G3A-60.
+
+**What the science claim rests on.** The curve of G3 is f_0(Kn) - f_0(infinity) for U on one mesh
+and seed, and the fate of S (found horizon or not, read on the converged angular grid offline
+when the in-run grid is in doubt), each against the collisionless twin of the same model, seed
+and mesh, with sigma_f as amended under S6. The irreducible mass of the horizon is a second
+reading and enters only if K1b holds. If K1b fails the paper says so, and the horizon mass of
+these runs is not quoted.
+
+**B2 (expectation) answered.** Accepted as the review words it, with its numbers cited as the
+reviewer's static estimate (C-20261129-064444-2cc77e7) and the decisive runs
+(C-20261121-062412-7473ef1), not recomputed by me [JUDGEMENT on their weight]:
+- Clock: collisions per particle (history of the collision counts), not Kn alone.
+- K3b (new): f_0(U, Kn = 10) - f_0(U, infinity) lies in [-0.10, -0.005]; S collapses at Kn = 1
+  and 0.3; its fate changes between Kn = infinity and Kn = 10. Refuted if f_0(U, 10) -
+  f_0(U, infinity) is positive by more than 3 sigma_f, or if S does not collapse at Kn = 1.
+  K3 as written (a decision rule) stays and is read as well.
+- Kn = 30 is added for S (and for U if the budget allows), so that the change of fate is
+  bracketed in Kn and in collisions per particle.
+
+**B3 (C1) answered.** C1 has not been measured, so it is replaced before any data: C1b (new): per
+member, counted plus rejected collisions over (0, t_marker] against the code's expectation
+sum_P, |ratio - 1| <= 0.02; z is reported, not judged; the ratio over (t_marker, t_H] is
+reported separately. Refuted: a ratio outside 0.98-1.02 in any member; then the rate is
+investigated before more collisional runs. C1 as written in section 5 is superseded unread.
+
+**The other findings.**
+- S1: order adopted: q0116 and q0117 first (queued); then 0.56 on mesh B with tlim 800 M (about
+  8.5 card-hours), F1 kept as written; then 1b.
+- S2: the optional 0.58 is dropped.
+- S3: the domain leg is replaced by a second seed of U at Kn = 1.
+- S4: the particle-number leg (N = 3e5) runs on S at Kn = 10.
+- S5: a harmonic-slicing smoke test of 0.60 on mesh C at Kn = infinity to 350 M (about 0.5
+  card-hours) comes before the slicing leg; that leg is read at its plateau (dM/dt below 1e-4
+  per M), not at coordinate t_H + 100.
+- S6: sigma_seed comes from two seeds at the Kn where a claim is made; each leg enters through
+  its difference with its collisionless twin, or is stated as a bound on f(Kn) only.
+- S7: f_form = M_irr(t_H) is no statistic; t_H and M_irr(t_H) are reported, not judged.
+- S8: the window [t_H, t_H + 100] stays for the statistic; every collapsed member also reports
+  the late fall of M_irr and the residual trend, with the bound fixed now: a fall below 1e-2
+  relative over 250 M; a member beyond it is reported as such.
+- S9: B1(c) of section 7 cannot be evaluated as written (no evolution-time ADM mass in the
+  history); it is "not evaluated" until core's surface integral exists (ruling 0056 item 4);
+  (a) and (b) stand.
+- S10: the Kn = 0.3 members use collision cells of M/8, and the note says that heat transport
+  below the collision cell is not resolved.
+- N1, ruling 0056 item 4: the monoenergetic family is located on mesh A with seed 1 first; a
+  second mesh and more seeds only for its members next to the threshold, and only if the
+  b = 0.1 family shows the location to move with the mesh by more than the width of the
+  bracket. Its deck generator is still to be written.
+- N4: section 2a's "H_c = 0.96 M" belongs to the energy-density convention; with the convention
+  that sets sigma_m (v1^2 = p/rho_0, collide/SPEC.md:41-48) H_c = 1.114 M at the maximum, which
+  reproduces K = 142.60 (review run C-20261129-064444-2cc77e7). K is unchanged.
+- N3: the cost of a collisional member at N = 1e6 is measured on the first one (S at Kn = 10)
+  before the others are queued.
+
+Budget (80 card-hours toward G3; 10.27 used before this batch): queued now 1c' and 1c of 0.60
+(q0116, q0117; 4.7 estimated). Then in the review's order (section 4 of SCOPE_REVIEW.md, with
+2b on mesh A and seed 1 only): about 66 card-hours in all, reserve about 3.7.
+
 ## 1. The question and what G3 must deliver
 
 The track's second measurement (SCOPE.md:58-59): the collapsed mass fraction f_BH = M_BH/M of a
