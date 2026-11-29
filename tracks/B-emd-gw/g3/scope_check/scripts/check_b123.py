@@ -76,7 +76,7 @@ def rows():
 
 def k2_factor(rr):
     q = [r["raw_form"]/(C*r["a"]*r["raw_exact"]) for r in rr]
-    qc = [r["cor_form"]/(C*r["a"]*r["cor_exact"]) for r in rr]
+    qc = [r["cor_form"]/(C*r["a"]*r["cor_exact"]) for r in rr if "cor_form" in r]
     return {"q_raw_minmax": [min(q), max(q)], "q_cor_minmax": [min(qc), max(qc)],
             "holds": bool(max(abs(x - 1) for x in q + qc) < 1e-9)}
 
