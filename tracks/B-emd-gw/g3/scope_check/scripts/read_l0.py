@@ -69,7 +69,12 @@ def main():
     L0 = res["L0 volume lapse, driver"]
     Q = res["q0070 conformal lapse, zero shift"]
     x8 = L0["at_t8"]
-    res["L0"] = {"holds": bool((not L0["guard_file"]) and L0["t_end_nrpic"] >= 21.9)}
+    # the history is written every 0.5 in t; the end time is that of the last dump and the log
+    t_last = max(x["t"] for x in L0["dumps"])
+    log = open(os.path.join(RUNS["L0 volume lapse, driver"], "athena.log")).read()
+    res["L0"] = {"t_last_dump": t_last, "time_limit_in_log": "Terminating on time limit" in log,
+                 "holds": bool((not L0["guard_file"]) and t_last >= 21.9 and L0["exit0_in_log"]
+                               and "Terminating on time limit" in log)}
     res["L0b_part1"] = {"t": x8["t"], "a": x8["a"], "alpha_mean_over_a": x8["alpha_mean"]/x8["a"],
                         "alpha_volw_over_a": x8["alpha_volw"]/x8["a"],
                         "holds": bool(abs(x8["alpha_mean"]/x8["a"] - 1) < 1e-3)}
