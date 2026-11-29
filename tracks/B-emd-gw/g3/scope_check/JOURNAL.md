@@ -4,7 +4,7 @@ Purpose: check the three blocking findings of `../scope_review/SCOPE_REVIEW.md` 
 numbers of my own, from the registered outputs, before amending `../../scope/SCOPE_G3.md`.
 `$S` = `/data/haiyangw/nrpic/scratch/B-emd-gw`.
 
-## 2026-11-29 00:50 PST: predictions, written before any calculation of this package
+## 2026-11-29 00:49 PST: predictions, written before any calculation of this package (committed in 09bf2f4c6)
 
 Script `scripts/check_b123.py` (mine; it imports nothing of the reviewer's `review_calc.py`).
 Inputs: `$S/B-20261125-115558-2ab4161/analysis_gr_gd.json` (0.014, 128^3, 1 ppc, Gamma driver),
@@ -43,7 +43,7 @@ Inputs: `$S/B-20261125-115558-2ab4161/analysis_gr_gd.json` (0.014, 128^3, 1 ppc,
   at a = 10 or 20: then the code's own Newtonian reference does not obey the similarity in the
   band and a GR departure must be measured against R_rel^N, not against 0.
 
-## 2026-11-29 00:58 PST: K5b and L0 reading, predictions before the calculation
+## 2026-11-29 00:53 PST: K5b and L0 reading, predictions before the calculation (committed in f37c59183 at 00:53:58, before its runs started at 00:54:02)
 
 - Started: B-20261129-084952-09bf2f4 (analyze.py --gw newton_s028, one core; K5 is judged on it).
 - Read from the code before any number (`population/scripts/analyze.py:202-219`): the box source
@@ -60,3 +60,45 @@ Inputs: `$S/B-20261125-115558-2ab4161/analysis_gr_gd.json` (0.014, 128^3, 1 ppc,
   t = 21.916, read before this entry; no pop.guard.txt in its directory). L0b is read by
   `scripts/read_l0.py`: <alpha> over cells (and weighted by chi^(-3/2)) against a at t = 8, and
   alpha_min at t = 21 against q0070 (B-20261127-232258-37c6773).
+
+## 2026-11-29 00:57 PST: outcomes K1-K4 (run B-20261129-085431-cd54fdf; the first attempt B-20261129-085358-f37c591 failed on raw-only rows and stays on record)
+
+- K1 HOLDS: synthetic TT fields with h(0.028, a) = 4 h(0.014, 2a) exactly, read by
+  `analyze_gr.Modes.measures` + `compare_legs.band_rms2`, give R_rel = -0.292893 (= 2^(-1/2) - 1
+  to 1e-15) in the files' form and 0 in form/(C a). B1's factor is in the code [VERIFIED].
+- K2 first part REFUTED (a failed prediction, and a finding beyond the review): the files' form
+  is not "C a times the exact band power". In the 32 rows of B-20261128-085358-7d3a1b4,
+  q = raw_form/(C a raw_exact) is 1.379-1.429 for the driver members and 1.096-1.422 for the
+  zero shift (corrected: 1.208-1.429), and the synthetic field of K1 gives 1/0.962. The cause is
+  in the code: the shell index n = rint(|k|/k_f) divides each mode's k^2 by n^2 k_f^2, which is
+  not 1 for the off-axis modes (|k| = sqrt(2) k_f sits in shell 1 with weight 2), so the files'
+  form weighs the band by the spectrum's shape inside the low shells, and that shape changes with
+  the gauge and the epoch. Consequence: (i) "S_n/(n^2 c_f a)" (the review's first wording) is
+  still not the band power; only the exact per-mode band power is; (ii) R_s of the scope
+  (0.64258 at a = 132) is the files' form; in the exact corrected band it is
+  sqrt(9.6226e-9/2.7565e-8) = 0.591 (0.983, 0.947, 0.768 at a = 49, 64, 100), from the same rows.
+- K2 second part HOLDS: 1 + R_form = (1 + R_form/a)/sqrt(2) to 1e-16, and R_form/a =
+  -0.0337, +0.0194, -0.0103, +0.1716, -0.0246 at a = 16, 25, 32, 49, 66 (the review's
+  -0.034, +0.019, -0.010, +0.171, -0.025). These still carry q of the two members.
+- K3 REFUTED as computed, by my own error of input: I formed R_s from the RAW band of both
+  shifts, which carries the zero shift's spatial gauge piece (raw zs1 at a = 132 is 24 times
+  the corrected), and got brackets of +0.12 to +4.3. That is not the quantity of B2. Redone
+  below (K3') with the corrected rows.
+- K4 HOLDS: own ODE (DOP853) and the closed form 1 + c1 j1(x)/x + c2 y1(x)/x agree to 7e-12;
+  shell n = 1 at a = 16: +0.183 (review +0.18); weighted by the 0.014 member's shell power at 2a:
+  +0.158, -0.008, -0.067, +0.012, +0.018 at a = 16, 25, 32, 49, 66 (review's numbers to 1e-3);
+  with equal weights +0.019, -0.031, -0.010, -0.001, +0.005. The shells n >= 3 are NOT all
+  below 0.05 at a = 16 (n = 4: -0.085, n = 6: +0.093); that sub-prediction failed: the
+  transient falls as 1/x^2 in amplitude only after averaging over its phase.
+
+Predictions before the next reading (written 00:57, script `scripts/exact_rrel.py`):
+- K3' (corrected rows, a < 49 taken as R_s = 1, log-interpolated): the files'-form bracket
+  reproduces the review's +0.000, +0.019, +0.052, +0.215, +0.460 within 0.01; in the exact
+  corrected band the bracket is wider: +0.20 to +0.35 at a = 49 and +0.45 to +0.75 at a = 66.
+- K2' (raw dumps read again, exact per-mode band power |k| <= 8 k_f, by the second G2 review's
+  reader `stage/G2/gate_review/review_check2.py bands`): R_rel in the exact band differs from
+  R_rel = R_form/a by less than 0.03 at each of a = 16, 25, 32, 49, 66 [JUDGEMENT: q changes by
+  at most 4 per cent within the driver member over a = 25-132]. Refuted above 0.05 at any epoch.
+- Note on times: the run purposes of B-20261129-084952-09bf2f4, -085401-c5c3943 and
+  -085404-660493a cite "JOURNAL 00:50" and "00:58"; those are the entries headed 00:49 and
+  00:53 above (labelled before I read the clock; the commit times are the record).
