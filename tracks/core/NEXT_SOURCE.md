@@ -12,9 +12,67 @@ and a new directory under `scratch/core/exe/` (never replacing a published one:
 `EXE_PROVENANCE.md`). Source facts below were read at ad54460e [VERIFIED by reading]; numbers
 of tracks are theirs unless a core run id is given.
 
+Update 2026-11-29T09:00Z (batch 45, core lead): items 1 and 2 below are DONE in the candidate
+core-v0.10 (branch `core/deposit-restart`, source 87da91ef, merged into `core/nrpic` at
+37eeb029; card check PASS, run core-20261129-084920-c430b8c; `RELEASE-v0.10.md`). What they
+left open is item 2b. New item 0 (Track C's review, decision 0056 item 4) goes first: a gate
+review waits for it.
+
 ## For the Fable session, in this order
 
-1. **Defect: a particle whose reconstructed metric gives a non-finite Lorentz factor writes
+0. **ADM mass on coordinate spheres in a history file** (Track C's G3 scope review S9,
+   `track/C-sidm:tracks/C-sidm/g3/scope_review/SCOPE_REVIEW.md` lines 190-195; decision 0056
+   item 4; earlier W6 of `interfaces/REQUESTS_WAVE3.md`, deferred). The question behind it:
+   C's collapsing member G3A-60 has a horizon of area mass 0.886 of the total while 99.8 per
+   cent of the rest mass is excised; without an evolution-time mass nobody can say whether
+   the rest left through the outer faces, is in matter outside the horizon, or is a defect
+   of the horizon (C's numbers, same file lines 32-33, 67-70). Today no history of this code
+   holds a mass integral: `outputs/history.cpp` `LoadZ4cHistoryData` (lines 176-) writes nine
+   constraint norms and the volume, and only the initial-data code computes an ADM mass.
+   - What: `<z4c> adm_mass_nrad = 0` (off when absent), `adm_mass_radius_<k>` (C asks for
+     50, 100, 200 M), written every `adm_mass_dt` to a separate file `<basename>.adm_mass.txt`
+     (time, then one column per radius; a separate file so that every `z4c.user.hst` stays
+     byte-identical). Quantity: M(r) = (1/16 pi) oint_{S_r} (d_j gamma_ij - d_i gamma_jj) n^i
+     r^2 dOmega, Cartesian components, flat unit normal [BACKGROUND: the ADM surface integral
+     at finite radius; it equals the total mass only as r grows and in a slice that is
+     asymptotically flat there: at finite r it carries O(M^2/r) and gauge terms]. Add the
+     rest mass of particles outside each sphere (sum m over |x| > r, one reduction in the
+     particle module) as a second column per radius, so that matter that crosses a sphere is
+     not mistaken for a mass loss.
+   - Where: the spheres exist for wave extraction: `z4c/z4c.cpp` 231-244 builds
+     `spherical_grids` (`nrad_wave_extraction`, `extraction_radius_<n>`) of class
+     `SphericalGrid` (`geodesic-grid/spherical_grid.hpp` 20-45: `InterpolateToSphere`,
+     `interp_coord`, `interp_vals`; solid angles in `geodesic_grid.hpp` line 25). New file
+     `z4c/z4c_adm_mass.cpp`: the vector f_i = d_j gamma_ij - d_i gamma_jj from `adm.g_dd` with
+     the stencils `Dx<NGHOST>` already used in `z4c_calculate_weyl_scalars.cpp` line 145, into
+     a three-component scratch array; interpolate to a second vector of spheres with their own
+     radii; sum f_i n^i r^2 dOmega; global sum over ranks; write on rank 0. Called from the
+     task list at the cadence of the waveform output (`z4c_wave_extr.cpp`).
+   - Tests: (T1) one puncture in isotropic coordinates at t = 0 (psi = 1 + M/2r): M(r) = M at
+     r = 10, 20, 40 M up to the interpolation and stencil error, which falls with the cell
+     size at the order of the stencil on two meshes; (T2) a table cluster of `nrpic_cf` at
+     t = 0 (C's b = 0.1 equilibrium): M(r) outside the matter equals the ADM mass the
+     initial-data code prints, and the particle column equals the rest mass outside r from
+     the particle file; (T3) the Oppenheimer-Snyder collapse `problems/os/os_amr.athinput`
+     (M = 1) to 25 M: M(20) within 1e-3 of 1 after the gauge pulse has passed r = 20; (T4)
+     byte regression 75 of 75 (off by default); a card run of T1 and T3. About 1.5 hours.
+   - What Track C can use today, without new source [JUDGEMENT on the route; each piece
+     exists]: the metric at any time of a run with a restart file, by continuing that file
+     one cycle with dump outputs added on the command line (core-v0.9, parameters added on a
+     restart), e.g. `athena -r <rst> time/nlim=<restart cycle + 1> output9/file_type=bin
+     output9/variable=adm output9/dcycle=1 output9/double_precision=true` (the same blocks
+     were added on a restart in run core-20261128-183043-e270622, script
+     `analysis/guard_a/ga_diag.sh` lines 18-21) [VERIFIED that such a continuation writes the
+     dumps; the one-cycle form is TO VERIFY]; the dumps are read by `python/nrpic/athena_bin.py`
+     `read_bin`; the particle snapshot of the same time gives the rest mass outside r. Missing
+     is the offline integral itself (no script in `python/` or in any track's analysis
+     computes a surface integral of the ADM mass; searched for adm_mass, ADM mass, madm): a
+     short analysis script (finite differences of g_dd on the dump, trilinear interpolation to
+     a sphere, quadrature) that must first pass T1 on a t = 0 dump of a puncture. C's restart
+     files at t = 0, t_H and 600 M are what S9 names. Either C or core writes it; it is
+     analysis of AthenaK output and needs no release.
+
+1. **[DONE in core-v0.10] Defect: a particle whose reconstructed metric gives a non-finite Lorentz factor writes
    NaN into E and S_ij without a word, and the guard does not see the sources** (found by
    core's diagnosis of Track A's guard stop, batch 42: runs core-20261128-183043-e270622,
    reader core-20261128-184203-896492d; `JOURNAL.md` entries from 2026-11-28T18:45Z).
@@ -46,7 +104,7 @@ of tracks are theirs unless a core run id is given.
      particle counted; whether the run then passes 48.14 depends on the growth at the
      centre (item 5), not on this fix. Byte regression 75 of 75 (no regression set-up has
      such a particle) [TO VERIFY by the run].
-2. **Defect: with `deposit_adaptive = true` a run continued from a restart file is not the
+2. **[DONE in core-v0.10] Defect: with `deposit_adaptive = true` a run continued from a restart file is not the
    uninterrupted run** (test RS, run core-20261128-184151-393d854, reader
    core-20261128-185441-e0bfaae: from S1L's file at t = 50 the continued run has E_max 22 per
    cent off at the first row and alpha_min 1.2e-8 off at the second, on core-v0.6 and core-v0.9
@@ -65,6 +123,15 @@ of tracks are theirs unless a core run id is given.
      read. Test: `analysis/restart_s1l/rs_run.sh` pair a9 with the new build (continued =
      straight to 1e-13 in every compared column of `nrpic.hst`); pair n6 unchanged;
      `restart_test.py`; byte regression 75 of 75.
+2b. **What core-v0.10 left open of items 1 and 2** (`interfaces/deposit_restart.md`; branch
+   journal `JOURNAL-deposit-restart.md` entry 4): the restart block `NRPDEP01` is neither
+   written nor read on several MPI ranks, so a continued run with `deposit_adaptive` on
+   several ranks keeps the defect of item 2 (test: the small deck of `dr_small.sh` group R on
+   2 ranks of the MPI build); no bound on the reconstructed metric gamma_ij at a particle
+   (determinant -20 at the centre of Track A's member; the removal of item 1 stands in for
+   it); a particle whose Lorentz factor is finite but below one is still deposited; the
+   lapse option `interp_lapse_bound` was tested only on Track A's file, not on a deck with a
+   known lapse profile.
 3. **Level faces between MPI ranks** (core-v0.9, not done): the compensation pass and the
    fine-shape rule correct a level face only when both blocks are on one rank
    (`particles/nrpic_levelface.cpp`); on several ranks a level face between blocks of
@@ -100,7 +167,7 @@ of tracks are theirs unless a core run id is given.
 8. **Cost of the compensated deposit on a card and inside a coupled run** (core-v0.9, not
    measured): a timing run, no source.
 9. Later, no gate waits now: W18 in-situ Fourier modes (Track B); W25 sub-steps of E's
-   lockstep record; W22 collisions on several ranks (C); W6 ADM energy on spheres (C); W1 an
+   lockstep record; W22 collisions on several ranks (C); (W6 is now item 0); W1 an
    hrms criterion of the finder (F); F's wave extraction beyond l = 8; W31 ii, a step limit
    for `lapse_leak` x dt; Track A's false acceptance of P0L6 at t = 118.12 (no restart file
    between 110 and 120 to retest).
