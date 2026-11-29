@@ -3171,7 +3171,7 @@ eta1 falls almost linearly from -2e-4 at 16.2 M to -5.8e-3 at 25 M).
 What C2 has after this job [JUDGEMENT]: an N pair and a coarse mesh pair that agree to
 the scatter of the finder (a few 1e-4), and a gauge leg that does not converge with them.
 
-### Predictions R10, T10, Q10, M10 (before the runs, 08:56Z)
+### Predictions R10, T10, Q10, M10 (before the runs, 08:55Z)
 
 - **R10** byte regression (`regress_v04.py`, twelve set-ups, 75 items) of
   `.work/build_cpu_v10rc` against release `.work/build_cpu_v09/src/athena`: 75 of 75
@@ -3192,7 +3192,7 @@ the scatter of the finder (a few 1e-4), and a gauge leg that does not converge w
   build's files byte for byte; two ranks equal one rank within 1e-6 (v0.9: 0.0). Refuted
   by a differing file or a column above 1e-6.
 
-### Prediction C2-OS2 (09:03Z), before the second C2 job is queued
+### Prediction C2-OS2 (09:00Z), before the second C2 job is queued
 
 Set-up run core-20261129-085244-b19a692 (`analysis/c2_os/make_c2b.sh`): lattice nlat 33 =
 18853 particles (2.02 N), list `c2_os2.list`: n33 (2N, deck mesh and gauge), l9 (N, one
