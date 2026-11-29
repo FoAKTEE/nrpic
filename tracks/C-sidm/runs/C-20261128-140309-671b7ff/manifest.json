@@ -90,30 +90,58 @@
     "nodes": 1,
     "gpus": 1,
     "cores": 1,
-    "walltime_s": null,
+    "walltime_s": 9507.0,
     "wall_limit": null,
     "segments_max": 4,
     "gpu_hours_requested": 3.9333,
-    "gpu_hours": null,
-    "particles": 1000000.0
+    "gpu_hours": 2.6347,
+    "particles": 1000000.0,
+    "gpu_hours_basis": "sum over 12 jobs of the chain: sacct ElapsedRaw for 12",
+    "gpu_seconds_by_job": {
+      "5692": 3003.0,
+      "5701": 420.0,
+      "5712": 701.0,
+      "5726": 54.0,
+      "5738": 614.0,
+      "5751": 490.0,
+      "5761": 75.0,
+      "5772": 924.0,
+      "5781": 914.0,
+      "5790": 1127.0,
+      "5801": 806.0,
+      "5810": 357.0
+    }
   },
   "slurm": {
     "partition": "preempt",
     "job_name": "C-20261128-140309-671b7ff",
-    "job_ids": []
+    "job_ids": [
+      "5692",
+      "5701",
+      "5712",
+      "5726",
+      "5738",
+      "5751",
+      "5761",
+      "5772",
+      "5781",
+      "5790",
+      "5801",
+      "5810"
+    ]
   },
   "outputs": {
     "dir": "scratch/C-sidm/C-20261128-140309-671b7ff",
     "sha256sums": "sha256sums.txt",
-    "sha256sums_sha256": null,
-    "bytes": null,
-    "files": null
+    "sha256sums_sha256": "08b5548dde5da9a12b6986a9f0b1ecbdfb1e2d699da57e2d8a14e3b8735448f6",
+    "bytes": 90471900879,
+    "files": 261
   },
-  "status": "submitted",
-  "exit_code": null,
+  "status": "completed",
+  "exit_code": 0,
   "registered": "2026-11-28T14:03:10Z",
-  "started": null,
-  "ended": null,
+  "started": "2026-11-28T07:08:14-08:00",
+  "ended": "2026-11-28T21:43:35-08:00",
   "parents": [],
   "notes": "",
   "budget_at_submit": {
@@ -125,5 +153,6 @@
     "cores_busy": 0,
     "runs": 284,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md"
-  }
+  },
+  "finished": "2026-11-29T06:16:43Z"
 }
