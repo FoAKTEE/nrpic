@@ -1,6 +1,6 @@
 # Stage report: A-emd-pbh G2
 
-Date: 2026-11-29 · branch `track/A-emd-pbh` at `646ef049993b` · checklist
+Date: 2026-11-29 · branch `track/A-emd-pbh` at `38b541222e74` · checklist
 `tracks/A-emd-pbh/stage/G2/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
@@ -8,7 +8,6 @@ Date: 2026-11-29 · branch `track/A-emd-pbh` at `646ef049993b` · checklist
 **FAIL**. Tag: `stage/A-emd-pbh/G2-fail-20261129` (created and pushed by the orchestrator after review, decision 0003).
 
 - 2 checklist items not PASS or NA: C1 FAIL, C3 FAIL
-- verify ran on 84744c5; files changed since: coord/BOARD.md, coord/DECISIONS/0052-rulings-after-batch-41.md, coord/DECISIONS/0053-track-f-g1-signed.md, coord/DECISIONS/0054-rulings-after-batch-42.md, coord/DECISIONS/0055-rulings-after-batch-43.md, coord/GATES.md (run verify again)
 
 ## Package documents (decision 0012)
 
@@ -49,13 +48,13 @@ Date: 2026-11-29 · branch `track/A-emd-pbh` at `646ef049993b` · checklist
 
 ## Re-verification on a clean checkout (`nrpic-stage verify`)
 
-`nrpic-stage verify` on 2026-11-28T16:19:41Z, clean export of `84744c5ecb3a`: **PASS**. Details: `VERIFY_RESULTS.md`.
+`nrpic-stage verify` on 2026-11-29T06:08:09Z, clean export of `38b541222e74`: **PASS**. Details: `VERIFY_RESULTS.md`.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 84744c5ecb3a (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-84744c5-20261128T161905Z/tree |
+| export | PASS | clean export of 38b541222e74 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-38b5412-20261129T060612Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: scope/SCOPE.md; verifier's report VERIFIER.md |
@@ -63,10 +62,10 @@ Date: 2026-11-29 · branch `track/A-emd-pbh` at `646ef049993b` · checklist
 | style | PASS | 3 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py, figstyle.py) |
 | fig-script | PASS | 10 figures, each with its script |
 | min-figs | PASS | 4 schematics and 6 data figures (brief 13.4 asks at least 1 and 5 at G2) |
-| runs | PASS | 370 run manifests finished (102 hand-written, read as decision 0012 allows); failures of 1 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded |
+| runs | PASS | 374 run manifests finished (102 hand-written, read as decision 0012 allows); failures of 1 runs waived by coord/WAIVERS.md (decision 0019) |
 | runs-waived | WARN | failures of the manifest check waived: 1 runs named in main's coord/WAIVERS.md (decision 0019 item 6): A-20261121-064515-aa13c8f: the gate reviewer's failed first attempt; its scratch script was edited for the rerun A-20261121-064537-2bcf310 |
-| run-notes | WARN | 80 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | 36140 output files: 4 hashed again (bytes read, 0.6 MB), 36136 taken from the cache (902.58 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
+| run-notes | WARN | 55 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
+| checksums | WARN | output checksums not re-verified (--no-checksums) |
 | status | PASS | STATUS.md has 36 lines |
 | rerun | WARN | re-run skipped (--no-rerun) |
 
