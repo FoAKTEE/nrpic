@@ -54,6 +54,16 @@ used, 19.18 left of 40 card-hours (`nrpic-run budget`, 2026-11-28). Costs below 
    prediction C2-OS (`JOURNAL.md` entry of 18:47Z). Then: one level more (num_levels 9;
    cost from the first job's timing, 0.3 to 1.4 card-hours) and a reader of M_AH and the
    formation time against the exact solution (about 1 h, no card).
+   Update 2026-11-29 (batch 45): q0114 ran (job 5812, 0.34 card-hours; run
+   core-20261129-041101-63301bc, reader core-20261129-085040-37eeb02). N/4 stopped at 6.55 M
+   on the block limit (3200 > 640: the Lohner criterion refines most of the domain with a
+   quarter of the particles); N and 4N, and one level fewer, agree within the finder's
+   scatter (a few 1e-4 in M_AH/M); the gauge leg (shift damping 1) drifts by -6e-4 per M and
+   ends 5.5e-3 below, 30 to 70 times the mesh leg. C2a not judged, C2b refuted on the last
+   find and held on the median, C2c and C2d refuted (`JOURNAL.md` 2026-11-29T08:50Z). Second
+   job q0122 (priority 2): 2N in place of N/4, one level more, and one level more with
+   damping 1 (does the drift fall with the mesh?); prediction C2-OS2. The reader must be
+   extended to the lines n33, l9eta1 and to a slope over 18-25 M before it reads q0122.
 4. **Reproducibility package (C6): FAIL.** Last verify (batch 11, clean export of
    c4a041dc) failed only on runs still open then; those chains are closed now (q0030-q0033,
    q0059). Cost: one `nrpic-stage verify` with the rerun on a clean export (processors,

@@ -3239,3 +3239,19 @@ from the figure of core-20261129-085040-37eeb02; n26 about 0).
 - q0122 (label core-c2-os2, priority 2) queued: the second C2 job (n33, l9, l9eta1, 0.8
   card-hours asked, wall 55 min), prediction C2-OS2 above. Five jobs of the account were in
   Slurm at queueing; the dispatcher submits it when one ends.
+
+### Session close (2026-11-29T09:14Z), batch 45
+
+Done: (1) q0115 closed and judged, K1-K4 held, CARD CHECK PASS; merge 37eeb029; builds;
+R10, T10 (outputs), Q10, M10 held; core-v0.10 final (RELEASE-v0.10.md, changelog,
+interface row K, executables core_nrpic_v10). (2) q0114 closed (failed: n16 on the block
+limit), C2-OS judged (C2a not judged, C2b split, C2c and C2d refuted); second job q0122
+queued with prediction C2-OS2. (3) NEXT_SOURCE.md item 0 (ADM mass on spheres; Track C S9)
+with the offline route; outbox to orch, A, C; OPEN.md C2 updated; STATUS, HANDOFF.
+Not done: the offline ADM integral script (route named, not written); c2_read.py extension
+for q0122 (written when q0122 has run). Card time used by this session: none started (q0114
+and q0115 had been queued in earlier batches: 0.34 and 0.006 card-hours); queued 0.8 (q0122).
+Processor time: two builds (3 jobs each, about 6 min), R10 2 cores 8 min, Q10 1 core 3 min,
+M10 2 cores under 1 min, T10 up to 6 cores 2 min, C2 set-up 1 core 13 min, four analyses
+of 1 core under 1 min each; at most 6 cores at a time apart from one minute at the start of
+T10 when the C2 set-up's last smoke test was still running (7 processes).
