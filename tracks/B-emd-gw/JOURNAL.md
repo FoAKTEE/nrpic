@@ -620,3 +620,27 @@ gauge-independent statement, and at a = 132 that statement is "the gauges differ
 3.4 per cent in amplitude", twice its mesh change at one per cell.
 Failed predictions on record: C1, W5c (iii). Card-hours used: 0. Open: L0, the 256^3 initial
 data, the scope review, A2's initial data (no core free this session).
+
+## 2026-11-29 00:46-01:10 PST, lead of batch 45 (wave 3): the G3 scope review checked with own numbers; scope amended; step 1 queued
+
+Started from main (merge 235af5d13; decisions 0055, 0056 new, nothing for B beyond 0054 item 5).
+Inbox empty. Pause flag absent throughout.
+- Checked the three blocking findings of g3/scope_review with readers of my own
+  (g3/scope_check/, predictions committed before each run; JOURNAL there 00:49-00:59):
+  B1 confirmed and wider (the files' form also carries a shell weight q = 1.10-1.43; my
+  prediction that it is exactly c_f a times the band power FAILED); B2 confirmed, sharper in the
+  exact band (+0.27, +0.58 at a = 49, 66); B3 confirmed in its linear part, and the Newtonian pair
+  at 128^3 holds the similarity in the band to 0.012 (the reading the review could not do, done
+  through the code's own near-field source). Runs: B-20261129-085431-cd54fdf, -085800-8eb4cc6,
+  -085401-c5c3943; failed on record: -085358-f37c591 (KeyError), and my K3 used the raw band
+  (wrong input, redone as K3').
+- L0 read (B-20261128-185816-4861ad2 in B-20261129-085851-76a4214): HOLDS; L0b (i) holds,
+  (ii) refuted (indicative). My first reader flagged L0 on the history's last row (cadence 0.5):
+  a reader error (B-20261129-085404-660493a, superseded).
+- scope/SCOPE_G3.md section 13 (A1-A10), earlier wording kept with dated pointers; pushed
+  (7e3d1bf46) before any entry. What can be claimed after a = 50 is written there plainly.
+- Queued step 1 (priority 2, 1 ppc, release core-v0.9): q0118 S-a, q0119 S-c, q0120 S-b,
+  q0121 L1'. Waiting at session end (queue at five jobs).
+- Started `analyze.py --gw newton_s028` as the task asked (B-20261129-084952-09bf2f4, one core);
+  running at session end; A3 does not wait for it.
+- Outbox 20261129T090313Z to orch. Card-hours this session: 0.

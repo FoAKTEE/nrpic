@@ -675,3 +675,36 @@ first-source clause of SCOPE.md section 6 placed there (item 8, F256) with a dat
 SCOPE.md; the gauge leg named as the lapse condition (volume lapse against conformal-time lapse,
 item 7) with L0-L4, each able to fail. Nothing of the production set is queued; the scope asks for
 an independent review first (outbox).
+
+## Batch 45 (2026-11-29 00:46 PST on, lead): the independent review of the G3 scope checked; scope amended; step 1 queued
+
+Package reviewed: `g3/scope_review/` (helper of batch 43; SCOPE_REVIEW.md, JOURNAL.md,
+scripts/review_calc.py, run B-20261128-195432-abda58d; failed first attempt B-20261128-195349-a08d583
+on record). Checked from the artefacts with readers of my own (`g3/scope_check/`, predictions
+committed before each run: 09bf2f4c6, f37c59183, cd54fdfd8 and the 00:57 entry):
+- B1 CONFIRMED and found WIDER than stated. The factor a is in the code (synthetic pair through the
+  population reader: R_rel = -0.292893 in the files' form, 0 without a; B-20261129-085431-cd54fdf).
+  The review's fix "S_n/(n^2 c_f a)" is NOT sufficient: the files' form also carries a shell weight
+  q = 1.10-1.43 (rint shells, off-axis modes weighted by (|k|/n k_f)^2), different between members by up to
+  10 per cent; my prediction that the form is exactly c_f a times the band power FAILED. The exact
+  per-mode band changes R_rel by up to 0.047 against form/a (B-20261129-085800-8eb4cc6). The review's
+  R_rel numbers without a (-0.034, +0.019, -0.010, +0.171, -0.025) reproduce exactly; in the exact
+  band they are -0.003, +0.026, -0.025, +0.179, +0.023.
+- B2 CONFIRMED (sharper): the review's bracket reproduces within 0.006 in the files' form; in the
+  exact corrected band it is +0.006, +0.020, +0.049, +0.268, +0.577 at a = 16-66. My first reading
+  of it (K3, raw band of both shifts) was wrong by my input, and is on record as such.
+- B3 CONFIRMED in its linear part (own ODE and closed form agree to 7e-12; shell 1 at a = 16:
+  +0.183; weighted +0.158, -0.008, -0.067, +0.012, +0.018). The reading the review could not do: the
+  Newtonian pair at 128^3 holds the similarity in the band to 0.012 at a = 4-66 through the code's
+  own quasi-static source (B-20261129-085401-c5c3943). `analyze.py --gw newton_s028` was started as
+  asked (B-20261129-084952-09bf2f4, one core, running at the end of the session; its output is the
+  box energy measure, not the band, so A3 does not wait for it). NOT CONFIRMED: B3.3 (the -21/+36
+  per cent of P4') does not carry into the band of the G3 box.
+- S1-S5 ACCEPTED (A4-A8); under S1's own rule the median Weyl statistic is not admitted for the shift
+  comparison (mesh/gauge 0.52 > 1/3), which the review's wording left implicit. N1-N6 accepted (A9).
+- Arithmetic: none of the review's numbers I recomputed was wrong.
+
+What the track does: scope/SCOPE_G3.md section 13 (A1-A10, dated, earlier wording kept, pointers
+in sections 2, 3, 5, 7, 8, 9, 10); pushed (7e3d1bf46) before any production entry; step 1 queued
+(q0118-q0121, priority 2, one per cell, 0054 item 5). L0 read: HOLDS; L0b (ii) refuted
+(indicative). Card-hours this session: 0 (four entries waiting, about 0.8-1.2 card-h).

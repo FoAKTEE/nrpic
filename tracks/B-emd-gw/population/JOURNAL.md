@@ -1709,3 +1709,13 @@ ended by its process id (it wrote rst/pop.00001.rst and exited). Its first rows:
 t = 0.35, Mr 6.7e-5, Hr 1.8e-7 (nothing to judge yet). Restarted from t = 0 as
 B-20261128-185816-4861ad2, five threads, same command otherwise; L0 and L0b stand as written at
 10:40 and are judged on this run.
+
+## 2026-11-29 01:05 PST (lead of batch 45): L0 judged (pointer)
+
+L0 and L0b (prediction 2026-11-28 10:40) are judged in `../g3/scope_check/JOURNAL.md` entry 00:59
+(read in B-20261129-085851-76a4214, figure read_l0.png looked at): L0 HOLDS (t = 21.916, exit 0, no
+guard stop); L0b (i) holds (<alpha>/a = 1.0005 at t = 8); L0b (ii) REFUTED, indicative only
+(alpha_min/a at t = 21: 0.874 with the volume lapse against 0.850 in the zero-shift q0070). The
+inference of the entry 2026-11-28 10:58 that "the band strain's 36 per cent gauge dependence is
+almost all coordinate" is withdrawn (scope/SCOPE_G3.md A4). Step-1 runs q0118-q0121 are queued
+under this package (scope/SCOPE_G3.md A2, A10).
