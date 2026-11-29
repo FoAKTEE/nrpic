@@ -656,3 +656,24 @@ open: q0109 (B-F) waiting in the shared queue; (c) ruling asked; (d) sampling le
 Records: OPEN.md rewritten, REVIEW-wave3 section 16, STATUS, HANDOFF, RISKS 55-57 and 39; outbox to orch (ruling on
 (c), (a) on mesh A) and core (info: guard-stop reproducer); one inbox ack (release-core-v0.9). Card-hours ran in the
 session: 0; closed 2.343.
+
+## 2026-11-28 21:51-22:30 PST, lead of batch 44 (q0109 read; restart audit; condition (c) on paper)
+
+- q0109 (RT2a-B, mesh B, core-v0.9 card build) completed (3 jobs, two preempted and continued); closed
+  A-20261128-164121-9ce7b8a (0.6172 card-hours). Predictions RB4-RB7 committed before the new reader ran (threshold_ball
+  entry 22, with a premise corrected from the decks: the older bracket members had faces at 32 too). Reader
+  rt2a_judge.py A-20261129-055646-5ed9a78, figure looked at. Held: RB4 (0.977 over the exterior at detection: (a) NOT
+  met), RB5's second clause, RB7's first clause, R1's run and detection clauses. Refuted: R1's first-find clause, R2
+  (0.688), R3 on the line (both clauses), RB5's first clause, RB6 (inner part does not fall with the mesh), RB7's second
+  clause at the detection row. New: after excision the ratio stays 0.43-0.58 with the exterior holding 50-97 per cent
+  of the box E; against the box E of t = 0 it is 0.075-0.102.
+- Restart audit for 0054 item 2 (restart_audit.py; first attempt A-20261129-060027-bf7d4b3 read dt as the restart
+  time - RegionIndcs has 19 ints - kept; rerun A-20261129-060054-fa94406, figure looked at). (b), (d), A2, A2Q rest on
+  continued deposit_adaptive chains; (a) and A2H do not. Reruns RR1-RR3 planned with predictions for core-v0.10.
+  No prediction was written before the audit (it tests nothing); said so in the package journal.
+- (c) on paper: the candidate of 0052 item 2 as derived gives c = 1 in the track's c (exp(3 zeta/2) in time) and is
+  refuted by A2H (time lag (1.358, 1.408] against 1.248); the constant-shift run is a no-op in make_peak_ic.py and a
+  coordinate rescaling in GR. Proposed the Newtonian pair N-q / N-q-psi with predictions; not run (time).
+- Two journal times mistyped (22:05, 22:12 for 21:54, 21:58) and corrected in a separate commit.
+- Inbox: core's two messages (guard stop diagnosed; deposit_adaptive restart fixed on core/deposit-restart)
+  acknowledged. Outbox: one request to orch (R1-R4). Stage G2: collect, verify (PASS without reruns), report (FAIL).

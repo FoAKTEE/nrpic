@@ -1,69 +1,72 @@
 # HANDOFF of A-emd-pbh
 
-Written for a reader with no memory, by the lead of batch 41 (wave 3), 2026-11-28 ~08:40 PST.
+Written for a reader with no memory, by the lead of batch 44 (wave 3), 2026-11-28 ~22:30 PST.
 
 State in three lines: G0 and G1 are signed. Gate G2 was NOT PASSED (decision 0047); the second review is limited to
-conditions (a)-(d), whose state is in stage/G2/OPEN.md: (a) NOT met (mesh A 0.907 at detection; mesh B queued),
-(b) met, (c) PARTLY (first order confirmed, c ~ 1.5; ruling asked), (d) NOT met (box violation not mesh-limited).
+conditions (a)-(d), whose state is in stage/G2/OPEN.md: (a) NOT met on two meshes, (b) met but on runs to be rerun on
+core-v0.10, (c) NOT met (no cause; the orchestrator's candidate refuted as derived), (d) NOT met.
 
 Owner: A-emd-pbh, branch `track/A-emd-pbh`, worktree `/data/haiyangw/nrpic/wt/A-emd-pbh`.
 Run first: `cd /data/haiyangw/nrpic/wt/A-emd-pbh && git merge --no-edit main && git status --short &&
 harness/bin/nrpic-queue list | grep A-emd; harness/bin/nrpic-ctx inbox; test -e /data/haiyangw/nrpic/locks/PAUSE && echo PAUSED`
 
-Files to read first: `STATUS.md`; `stage/G2/OPEN.md`; `threshold_ball/JOURNAL.md` entries 20 and 21 (RT2a
-predictions R1-R3; RT2a-A outcomes RA1-RA3, GA); `periodic_threshold/JOURNAL.md` from "2026-11-28 08:14 PST" (A2Q
-outcome, DR); `stage/REVIEW-wave3.md` section 16; `coord/DECISIONS/0051-*.md` item 4 (the ruling on (a)).
+Files to read first: `STATUS.md`; `stage/G2/OPEN.md`; `threshold_ball/JOURNAL.md` entry 22 (RT2a-B outcomes);
+`periodic_threshold/JOURNAL.md` from "2026-11-28 22:05 PST" (restart audit, (c) on paper, predictions of RR1-RR3 and
+N-q / N-q-psi); `stage/REVIEW-wave3.md` section 17; `coord/DECISIONS/0051`-`0055`; outbox
+`20261129T060849Z__to-orch__b44-a-not-met-on-mesh-b-restart-list-c-candidate.md` (requests R1-R4).
 
-## Card runs of A (shared queue, priority 2)
+## Card runs of A
 
-| queue id | label | run | what it is | read with | prediction |
-|---|---|---|---|---|---|
-| q0109 | a-rt2a-B | (registered at dispatch) WAITING at 08:40 (five jobs of other owners in Slurm) | bracket member d0.42 on mesh B (deck threshold_ball/decks/nest32_L32_fr: faces at 32 + core-v0.6 face set + region norms), core-v0.9 card build, to t = 51, cap 1.2 | `threshold_ball/scripts/rt2a_read.py --out $NRPIC_RUN_DIR A-F=<scratch>/A-20261128-081045-1e001cd B-F=<B's run dir>` (registered), and `analyse.py` (detection rule) | R1-R3 of threshold_ball entry 20: R1 detection within 0.5 of 45.875, no guard stop; R2 ratio at detection in (0.1, 0.5); R3 matter part falls A -> B by >= 1.5, part 13-32 does not. Also judge (a) per 0051 item 4 (exterior at detection; inner part against A's 0.890; outer against A's 0.150) |
+None queued or running. Closed this session: q0109 (a-rt2a-B, A-20261128-164121-9ce7b8a, completed, 0.6172 card-hours).
 
-Close it with `harness/bin/nrpic-run finish <run_id>` before reading; check its jobs completed (`nrpic-queue status`).
-A chain cut between segments is continued with `threshold_ball/scripts/continue_chain.sh <run_id> <max_segments>`
-via `nrpic-queue add --cmd`. The dispatcher submits from this worktree: keep it committed.
-
-Done this session: q0089 (S1L-q, 2.2517 card-hours, completed) and q0108 (RT2a-A, FAILED at the guard at t = 48.14
-after its reading time; marked done; 0.0908 card-hours).
+Planned, NOT queued (wait for release core-v0.10 on main; core's candidate card build is untested until q0115):
+| label | what | deck | cost (v0.8 measure) | prediction |
+|---|---|---|---|---|
+| RR1 | S1L-F from t = 0 to 205: (b) and (d) | periodic_threshold/inputs/peak_leak_f.athinput as A-20261128-012211-c9cedc1 | ~1.1 card-h | first persistent find within 1 of 169.28; ratio at detection within 10 per cent of 0.514 |
+| RR2 | S1L-q to t = 350: A2Q | peak_leak.athinput as A-20261128-011607-3e2d530 | ~2.0 | crossing bracket (34.77, 35.28] t_H or one snapshot later |
+| RR3 | S1L to t = 75: A2's crossing | peak_leak.athinput as A-20261123-025907-97bab8d | ~0.5 | crossing within the v0.6 run's bracket |
+Copy each queue entry's argv from the manifest of the run it repeats (nrpic-queue add ... -- <args>), with the
+core-v0.10 card executable, priority 2, prediction already in the journal.
 
 ## Processor runs
 
-None running. This session: A2Q readers (A-20261128-160444-e6c646e, -160447-c41d66a, -160446-6c171f3), GA
-reproducer (A-20261128-160727-0d75d4e, 4 threads, 48 s), RT2a reader (A-20261128-160831-6fd1da1), DR reader
-(A-20261128-161728-cabd2c5).
+None running. This session: rt2a_judge A-20261129-055646-5ed9a78; restart_audit A-20261129-060054-fa94406 (and the
+defective first attempt A-20261129-060027-bf7d4b3, kept). At most 6 cores per session.
 
 ## Next, in order
 
-1. (a): read q0109 when it ends (above). If the inner part on B is still above 0.1 (expected ~0.2 if second order),
-   the route is mesh C (8.6 card-hours on v0.6) or a smooth-profile bracket; the outer part needs a domain leg with the
-   faces at 64 and the face set (deck to build from nest32_L32_fr with one more coarse level; smoke-test on the v0.9
-   processor build; prediction first: outer part in whole-box E units 0.0071 -> <= 0.0047).
-2. (d): the sampling leg at fixed mesh (P0L's deck peak_leak with 8x the particles: make_peak_ic.py with a finer
-   particle lattice; processors to t ~ 50, or one card member to 100), prediction first (DR showed two more levels do
-   not lower the box violation at the same particles).
-3. (c): wait for orch's ruling (outbox b41-condition-c-ruling-and-a-on-mesh-a). In either case run the Newtonian
-   quarter control (a2_newton.sh with the quarter data: N-z128 at mu = 0.075, eta scaled x2; ~2 h on one core) to turn
-   the scaled premise (28.7-29.8 t_H) into a measurement; prediction first.
+1. (c): write `periodic_threshold/scripts/a2_newton_q.sh` from a2_newton.sh: source = S1L-q's particle file (the
+   input of A-20261128-011607-3e2d530, see its manifest), Newtonian deck a2_newton.athinput with tlim for a crossing at
+   ~29 t_H (eta scaled x2 against N-z128), members N-q (positions and velocities as they are) and N-q-psi (positions
+   mapped to proper distance with the data's conformal factor on the t = 0 slice, velocities scaled alike; needs a
+   small mapping script). Release v0.9 processor build. Predictions are already written (22:05 entry). ~2 h per member
+   on one core: run them in the background and say so.
+2. RR1-RR3 when core-v0.10 is on main (table above).
+3. (a): after orch's answer to R3: domain leg (faces at 64 + face set; deck from nest32_L32_fr with one more coarse
+   level; prediction: outer part in box-E(0) units 0.032 -> <= 0.016) and/or a smooth-profile bracket pair; smoke-test
+   on processors first.
+4. (d): the sampling leg at fixed mesh (peak_leak with 8x the particles), on core-v0.10, prediction first.
 
 ## Packages
 
 | Package | State | What remains |
 |---|---|---|
-| `periodic_threshold/` | A2Q and DR judged this session | Newtonian quarter control; sampling leg for (d) |
-| `threshold_ball/` | entry 21 (RT2a-A, GA) judged | q0109 reading (R1-R3); domain leg |
+| `threshold_ball/` | entry 22 (RT2a-B) judged | domain leg / smooth bracket per orch's answer |
+| `periodic_threshold/` | restart audit and (c) on paper done | N-q / N-q-psi; RR1-RR3; sampling leg |
 | `conv_ball/` | unchanged | turnaround columns and A-R1.35 unchecked by any verifier |
 | `note/`, `szekeres/` | unchanged | new results of the next review |
 
 ## Traps
 
-- The ball's exterior ratio at detection divides by the E OUTSIDE the found horizon (4.7 per cent of the box on mesh
-  A): read every part also in whole-box units (rt2a_read.py writes E_exterior_over_box), or a constant face part
-  looks like a jump at detection.
-- Region rows hold a horizon only where the latest finder search found one; on mesh A the finder holds it at 46.0 and
-  47.0 only. Mesh A stops at the guard at 48.14 (deterministic; reproducer ga_repro.sh): read A only to t = 46.
+- The ball's exterior ratio at detection divides by the E outside the found horizon (4.7 per cent of the box on mesh A,
+  7.0 on B): read every part also in box-E units at the same time and at t = 0 (rt2a_judge.py writes both). After the
+  horizon excises the matter (B: t > 47.1) the box E itself falls to 0.2-0.4 of its t = 0 value.
+- Every bracket member of the ball (v0.6 and RT2a) had its outer faces at 32; faces at 16 were conv_ball's S2c members.
+- Restart files: AthenaK's header has RegionIndcs of 19 ints (time at byte 232 after "<par_end>\n"); restart_audit.py
+  reads it. Chains with deposit_adaptive = true continued on any release up to v0.9 are not gate results (0055 item 3).
+- In make_peak_ic.py zeta enters only through its gradient and Laplacian (lines 119-121): a constant shift of zeta is
+  a no-op.
+- Region rows hold a horizon only where the latest finder search found one. Mesh A stops at the guard at 48.14.
 - A whole-line section-3 ratio to an outflow face never converges with the mesh (FC); split it by region.
-- History files of chains continued from earlier restart files hold repeated time ranges: later rows win.
-- `nrpic.hst` momentum sums are round-off (|x| < 1e-12): compare them by absolute difference.
-- Box decks: `flow = shear`; found or not found is ONLY in `<base>.horizon_status_<n>.txt`. P0L6's region history has
-  spikes to ~2 at t = 118-133: never read a single row near there. At most 6 cores per session.
+- History files of chains continued from restart files hold repeated time ranges: later rows win.
+- Box decks: `flow = shear`; found or not found is ONLY in `<base>.horizon_status_<n>.txt`.
