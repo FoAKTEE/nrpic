@@ -117,3 +117,41 @@ and does not prove, that P1's real-space figures carry P2's printed draw prefact
 precision of 10 per cent to a factor 2 limits it; P1's code is not available). The remaining
 factor 2.5 in the second-order H plateau is not explained by it (A11, Z4c against BSSN, is the
 candidate; AUDIT.md section 5 item 3).
+
+## Entry 5 (2026-12-01 05:15 PST): outcomes of the predictions R5b-R10 (run E-20261201-130014-3119a26)
+
+Closed run (completed, 7.5 min on five processes); `predictions.json`, figures `fig_modes.png`,
+`fig_ratio.png`, `fig_power_aniso.png` looked at (tensor modes freeze after crossing and W h joins
+h; the USR scalar |n| = 1 mode shows its deep minimum near N = 4.7 before the USR growth, the
+known dip of such potentials; the SR ratio curve lies 2.6e-4 below the next-order line over the
+whole range; the right panel shows the predicted tensor median above the measured scalar medians
+from N = 2 on). Copies in `fig/`; the four tensor mode files in `modes/`.
+
+- R5b (cross-check, no number was predicted in entry 1, recorded as such): my scalar R_q at t*
+  from Bunch-Davies at k/aH = 200 against Track E's scalar mode files: SR max |R| difference
+  1.6e-6 over all 3414 shells (median 1.1e-6); USR max 2.1e-4, median 2.3e-6 (the USR file starts
+  every shell at N0 = N* - 3, i.e. at k/aH = 20 for |n| = 1). The normalisation chain of the
+  reference (code units, H*/Mpl, eps:eps convention aside) is the one of the scalar files.
+- R6 HELD (quadratic): r/(16 eps1 at crossing) between 0.98195 and 0.98364 over all shells
+  (prediction [0.97, 1.00]); against the next-order 16 eps1 (1 + C eps2_std): 0.99974 to 0.99978
+  (prediction within 1e-2); P_t/(2 H_c^2/(pi^2 Mpl^2)) 0.9935 to 0.9939. r = 0.175 at k_min and
+  0.192 at k_max.
+- R7 HELD (inflection): r/(16 eps1 at crossing) between 2.4e-9 and 8.2e-6 (prediction below 1e-2
+  for shells crossing before N = 2.5; in fact all shells cross before N = 4.21); P_t at the end
+  within 0.989 to 1.00003 of 2 H_c^2/(pi^2 Mpl^2) (prediction within 10 per cent). r = 1.7e-6 at
+  k_min and 1.6e-11 at k_max.
+- R8 IN PART. Median over all 3414 shells of the tensor Delta[At] against the medians of the
+  scalar Delta[Kt] measured by repro/figs (fig6 json; P1 units): SR ratio 406, 444, 807, 540 at
+  N = 1.98, 2.71, 3.44, 5.57 (prediction 100 to 1000 near crossing: held), 39 at N_f = 8.10, but
+  2.4e-5 and 5.0 at N = 0.75 and 1.49: there my median runs over all shells, most of them still
+  outside the window, while the measured scalar medians are over the injected shells of the
+  repro reader; the early ratios compare different shell sets and are not a test. USR: 225, 1.5e3,
+  2.5e4, 8.5e5, 3.0e6, 3.4e6 at N = 2.05, 2.80, 3.55, 5.53, 8.01, 10.0 (prediction above 1e6 once
+  eps1 has fallen: held from N = 8; 8.5e5 at 5.53). A per-shell comparison needs the per-shell
+  scalar spectra of the repro dumps (not done; T9 (d) does it on the run with both sectors).
+- Coarse-grained lattice tensor variance at the end: <h_ij h_ij> = 7.74e-11 (SR), 7.41e-11 (USR),
+  equal to the unwindowed lattice sum (all shells in); sampling standard deviation of one draw
+  5.4 and 5.5 per cent (dominated by the few lowest shells).
+- R10 HELD: (H*/(2 pi Mpl))^4 = 5.2e-24 (SR), 4.9e-24 (USR); with a factor 10 for the geometry the
+  estimate stays below 2.8e-12 of P_t (prediction below 1e-10). Order-of-magnitude only; not a
+  second-order computation.

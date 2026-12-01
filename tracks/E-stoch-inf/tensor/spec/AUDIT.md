@@ -73,18 +73,25 @@ normalisation factor"; it does not change any of our numbers.
 
 ## 4. What the tensor sector changes in the audit (predictions, before any implementation)
 
-- P1 Fig. 6, middle panel: with the graviton sources on, Delta[Kt] near crossing is dominated by
-  the tensor part (R8 of `ref/predictions.py`; numbers in `JOURNAL.md` entry 2), so a reproduction
-  "with everything" cannot be compared with P1's scalar-only panel; both runs are needed (T9 keeps
-  USF256 as the scalar-only twin).
-- The scalar-induced tensor power that P1:562 announces is of order (H/(2 pi Mpl))^4 ~ 1e-23
-  (R10), eleven to twelve orders below the primordial P_t ~ 2e-11 of the same run, and below the
+- P1 Fig. 6, middle panel: with the graviton sources on, Delta[Kt] is dominated by the tensor
+  part: the median over shells of the predicted tensor Delta[At] exceeds the measured scalar
+  median by 406 to 807 in the quadratic deck at N = 2.0-5.6 and by 2.5e4 to 3.4e6 in the
+  inflection deck at N = 3.5-10 (R8, run E-20261201-130014-3119a26, JOURNAL entry 5; early times
+  not comparable). This is P0:780's "competition ... in favor of the latter" made quantitative.
+  A reproduction "with everything" therefore cannot be compared with P1's scalar-only panel;
+  both runs are needed (T9 keeps USF256 as the scalar-only twin).
+- Tensor-to-scalar ratio (not in P1): quadratic deck r = 0.175 to 0.192, i.e. 0.982-0.984 of
+  16 eps1 at crossing and within 2.6e-4 of the next-order slow-roll value; inflection deck r =
+  1.6e-11 to 1.7e-6, far below 16 eps1 because P_R grows after crossing while P_t freezes at
+  2 H_c^2/(pi^2 Mpl^2) within 1.1 per cent (R6, R7, same run).
+- The scalar-induced tensor power that P1:562 announces is of order (H/(2 pi Mpl))^4 = 5e-24
+  (R10, order of magnitude only), eleven to twelve orders below the primordial P_t = 1.8e-11 of
+  the same run, and below the
   first-order lattice leakage of the scalar sector into the TT projection (SPEC 6.3: the stencil
   mismatch qh^2 - qq^2 acts on the longitudinal scalar At as on the tensor). It can be looked for
   only in scalar-only runs and only at low shells, with a resolution pair to separate leakage
   (order 6 in dx) from physics (resolution independent) [JUDGEMENT]. Analysis of existing dumps:
   RSF256, USF256 and the k_max/dk = 8 pair C128S/CL256S, 1-2 processor hours.
-- The tensor-to-scalar ratio is not in P1; R6/R7 give the reference for T8 and T9.
 
 ## 5. Gaps that need the cards, and what was queued
 

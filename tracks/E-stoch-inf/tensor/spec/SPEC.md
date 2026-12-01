@@ -217,8 +217,10 @@ In code units, `h_q(code) = (H*)^(3/2) h_q(Mpl = 1 units)` with comoving k in un
 
 Text rows `|n|^2  Re h  Im h  Re dh/dtau  Im dh/dtau` at t* for every shell with
 |n|^2 <= nmax2 (format of the scalar mode file, `scalar_field.md` 7.3 last paragraph), comment lines
-with `#`. Written by `ref/tensor_ref.py modefile` for the quadratic and inflection decks at
-nmax2 = 4096 (256^3) and nmax2 = 64 (convergence decks); paths in `README.md`.
+with `#`. Written by `ref/predictions.py` (or `ref/tensor_ref.py modefile`) for the quadratic and
+inflection decks; the files of run E-20261201-130014-3119a26 are committed as
+`tracks/E-stoch-inf/tensor/spec/modes/modes_tensor_{sr,usr}_n{4096,64}.txt` (3414 and 54 shells;
+|h| = 1.343e-5 at |n| = 1 in the quadratic deck, i.e. sqrt 2 H*/Mpl at crossing as in de Sitter).
 
 ## 5. Window
 

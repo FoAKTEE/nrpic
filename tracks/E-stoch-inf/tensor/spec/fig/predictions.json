@@ -1,0 +1,203 @@
+{
+ "sr": {
+  "case": "sr",
+  "Nend": 8.098854923044485,
+  "nshell": 3414,
+  "nmode_hemisphere": 548958,
+  "R5b_scalar_vs_trackE_modefile": {
+   "shells": 3414,
+   "max_rel_absR": 1.594005899052675e-06,
+   "median_rel_absR": 1.1034191490510992e-06,
+   "max_rel_absRdot": 1.5941165339983243e-06
+  },
+  "R6_R7": {
+   "r_over_16eps1_min": 0.9819490170699828,
+   "r_over_16eps1_max": 0.9836351865191649,
+   "r_over_next_order_min": 0.9997439207885227,
+   "r_over_next_order_max": 0.9997808137842933,
+   "Pt_over_2Hc2_min": 0.9934537686311057,
+   "Pt_over_2Hc2_max": 0.9938714707378725,
+   "r_at_kmin": 0.17480542616169434,
+   "r_at_kmax": 0.19242396940110484,
+   "Ncross_kmin": -1.8340840366079974e-13,
+   "Ncross_kmax": 4.207942662057506
+  },
+  "power": {
+   "sig2_end": 7.736207322993152e-11,
+   "sig2_rel_sd_end": 0.05386068174730758,
+   "sig2_over_unwindowed_end": 1.0
+  },
+  "R8_aniso": [
+   {
+    "N": -7.77156117237609e-16,
+    "scalar_Kt_median_p1": 0.0,
+    "scalar_K_median_p1": 8.863955089234658e-39,
+    "tensor_At_median_p1": 1.7921382882905532e-44,
+    "ratio": null
+   },
+   {
+    "N": 0.7515553084766518,
+    "scalar_Kt_median_p1": 8.981325369344356e-35,
+    "scalar_K_median_p1": 1.935535553013938e-34,
+    "tensor_At_median_p1": 2.1806762714746502e-39,
+    "ratio": 2.4280116595239676e-05
+   },
+   {
+    "N": 1.4907511348667892,
+    "scalar_Kt_median_p1": 7.516006822584752e-35,
+    "scalar_K_median_p1": 1.0814379835323482e-34,
+    "tensor_At_median_p1": 3.7432629852444156e-34,
+    "ratio": 4.980387955471691
+   },
+   {
+    "N": 1.9780910504631437,
+    "scalar_Kt_median_p1": 3.419593506761085e-33,
+    "scalar_K_median_p1": 3.111924063829402e-33,
+    "tensor_At_median_p1": 1.3892121218954066e-30,
+    "ratio": 406.2506608310933
+   },
+   {
+    "N": 2.712880200818992,
+    "scalar_Kt_median_p1": 1.1555897083580178e-27,
+    "scalar_K_median_p1": 8.954476539542895e-28,
+    "tensor_At_median_p1": 5.130983404436201e-25,
+    "ratio": 444.0142870194679
+   },
+   {
+    "N": 3.4354472535181073,
+    "scalar_Kt_median_p1": 1.3964201765812734e-22,
+    "scalar_K_median_p1": 3.1945722848542215e-22,
+    "tensor_At_median_p1": 1.1269507257511923e-19,
+    "ratio": 807.028389198874
+   },
+   {
+    "N": 5.571560448992995,
+    "scalar_Kt_median_p1": 6.827950829019588e-24,
+    "scalar_K_median_p1": 9.575861665973417e-20,
+    "tensor_At_median_p1": 3.6863916524967056e-21,
+    "ratio": 539.8972173070009
+   },
+   {
+    "N": 8.098854921767586,
+    "scalar_Kt_median_p1": 4.078516052703777e-27,
+    "scalar_K_median_p1": 9.415940035975572e-20,
+    "tensor_At_median_p1": 1.5857589812898365e-25,
+    "ratio": 38.88078312793661
+   }
+  ],
+  "R10_sigw": {
+   "H_over_2piMpl_4": 5.197333476559143e-24,
+   "Pt_star": 1.8238128810264095e-11,
+   "estimate_range": [
+    5.197333476559143e-24,
+    5.197333476559143e-23
+   ],
+   "ratio_to_Pt_upper": 2.849707626603764e-12
+  }
+ },
+ "usr": {
+  "case": "usr",
+  "Nend": 10.00000000000017,
+  "nshell": 3414,
+  "nmode_hemisphere": 548958,
+  "R5b_scalar_vs_trackE_modefile": {
+   "shells": 3414,
+   "max_rel_absR": 0.00021358440573693294,
+   "median_rel_absR": 2.307913612831225e-06,
+   "max_rel_absRdot": 0.0003209317129465594
+  },
+  "R6_R7": {
+   "r_over_16eps1_min": 2.378525901928975e-09,
+   "r_over_16eps1_max": 8.173167807784039e-06,
+   "r_over_next_order_min": 6.891028677415961e-10,
+   "r_over_next_order_max": 1.1918195839617797e-05,
+   "Pt_over_2Hc2_min": 0.989023697028063,
+   "Pt_over_2Hc2_max": 1.0000345165027684,
+   "r_at_kmin": 1.7214511635733813e-06,
+   "r_at_kmax": 1.5826150796361326e-11,
+   "Ncross_kmin": -2.1804802131836913e-13,
+   "Ncross_kmax": 4.20826831393746,
+   "r_over_16eps1_max_crossing_before_N2.5": 8.173167807784039e-06,
+   "r_over_16eps1_min_crossing_before_N2.5": 2.381141435841025e-09
+  },
+  "power": {
+   "sig2_end": 7.408338487649644e-11,
+   "sig2_rel_sd_end": 0.05453593806482807,
+   "sig2_over_unwindowed_end": 1.0
+  },
+  "R8_aniso": [
+   {
+    "N": 7.216449660063522e-16,
+    "scalar_Kt_median_p1": 0.0,
+    "scalar_K_median_p1": 8.647448962954917e-39,
+    "tensor_At_median_p1": 1.699468995904084e-44,
+    "ratio": null
+   },
+   {
+    "N": 0.780863702029009,
+    "scalar_Kt_median_p1": 8.806139350139135e-35,
+    "scalar_K_median_p1": 1.9164739459037654e-34,
+    "tensor_At_median_p1": 3.076769693469915e-39,
+    "ratio": 3.493891671633952e-05
+   },
+   {
+    "N": 1.2934081054093882,
+    "scalar_Kt_median_p1": 7.885293581495577e-35,
+    "scalar_K_median_p1": 1.103061296282765e-34,
+    "tensor_At_median_p1": 1.1370445894504699e-35,
+    "ratio": 0.1441981300631308
+   },
+   {
+    "N": 2.0541651371941567,
+    "scalar_Kt_median_p1": 1.4742801223430788e-32,
+    "scalar_K_median_p1": 1.3438351804292457e-32,
+    "tensor_At_median_p1": 3.315998717361985e-30,
+    "ratio": 224.92324674986838
+   },
+   {
+    "N": 2.798550900229094,
+    "scalar_Kt_median_p1": 1.0367945294672923e-27,
+    "scalar_K_median_p1": 9.105263030395443e-28,
+    "tensor_At_median_p1": 1.5743722600924815e-24,
+    "ratio": 1518.499775361853
+   },
+   {
+    "N": 3.5462233258296916,
+    "scalar_Kt_median_p1": 1.0616903246791745e-23,
+    "scalar_K_median_p1": 3.684496268340616e-24,
+    "tensor_At_median_p1": 2.6071600694719815e-19,
+    "ratio": 24556.69048561616
+   },
+   {
+    "N": 5.531913080383752,
+    "scalar_Kt_median_p1": 4.714938938590536e-27,
+    "scalar_K_median_p1": 1.5307282026764889e-27,
+    "tensor_At_median_p1": 4.010073046741613e-21,
+    "ratio": 850503.7072527534
+   },
+   {
+    "N": 8.014023054618871,
+    "scalar_Kt_median_p1": 6.450946075099437e-32,
+    "scalar_K_median_p1": 4.029550375289164e-30,
+    "tensor_At_median_p1": 1.9557160717463888e-25,
+    "ratio": 3031673.259981859
+   },
+   {
+    "N": 9.999999998393733,
+    "scalar_Kt_median_p1": 2.0694149616425632e-35,
+    "scalar_K_median_p1": 5.777427628647733e-30,
+    "tensor_At_median_p1": 6.939224718490724e-29,
+    "ratio": 3353230.1868460597
+   }
+  ],
+  "R10_sigw": {
+   "H_over_2piMpl_4": 4.92962885671529e-24,
+   "Pt_star": 1.7762214018240477e-11,
+   "estimate_range": [
+    4.92962885671529e-24,
+    4.9296288567152903e-23
+   ],
+   "ratio_to_Pt_upper": 2.775345940350075e-12
+  }
+ }
+}

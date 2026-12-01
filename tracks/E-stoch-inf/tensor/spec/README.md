@@ -17,7 +17,8 @@ Package of owner E-stoch-inf (decision 0057 item 5), helper session of 2026-12-0
 | `ref/predictions.py` | R5b-R8, R10 and the tensor mode files (`predictions.json`, `modes_tensor_*.txt`, `modes_*.npz`, `fig_modes.png`, `fig_ratio.png`, `fig_power_aniso.png`) |
 | `ref/audit_amp.py` | the arithmetic of AUDIT.md section 3 (`audit_amp.json`, `fig_audit_amp.png`) |
 | `ref/figstyle.py` | copy of `harness/style/figstyle.py` |
-| `fig/` | copies of the figures looked at (PNG) |
+| `fig/` | copies of the figures looked at (PNG) and the result json of each run |
+| `modes/` | tensor mode files for the decks (SPEC 4.4), from run E-20261201-130014-3119a26 |
 | `outbox_draft/to-core-orch__tensor-spec.md` | the post to core and orch (for the lead to copy into `tracks/E-stoch-inf/outbox/`) |
 
 ## How to rerun
@@ -36,8 +37,9 @@ Costs: checks about 10 min on one core, predictions about 15-20 min on five, aud
 | Run | What | State |
 |---|---|---|
 | E-20261201-125341-f0a2854 | checks, first attempt | failed (stopped by hand: a scale-free tolerance made the sourced system crawl) |
-| E-20261201-130021-13d9216 | checks R1-R5, R9 | see JOURNAL entry 3 |
-| E-20261201-130014-3119a26 | predictions R5b-R10, tensor mode files | see JOURNAL entry 3 |
+| E-20261201-130021-13d9216 | checks R1-R5, R9 | completed; R1-R5 held, R9 in part (entry 3) |
+| E-20261201-130014-3119a26 | predictions R5b-R10, tensor mode files | completed; R6, R7, R10 held, R8 in part (entry 5) |
+| E-20261201-130246-b7bcb69 | audit arithmetic (AUDIT.md section 3) | completed; prediction of entry 2 held (entry 4) |
 
 ## Requests
 
