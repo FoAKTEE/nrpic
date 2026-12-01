@@ -471,3 +471,16 @@ priority 2. G-12u is queued now, before the processor work of A5 (the reader of 
 vacuum offsets, the power of A3 on measured noise): no output of G-12u or G-6u is read for a criterion before that
 work is committed, and no criterion changes after a member has ended (A5's rule protected exactly that; the queue's
 waits of a day make holding the entry back cost the leg its time).
+
+### Note under A6 of 2026-12-01 04:45 PST (lead of batch 46), before G-12u or G-8-4N is read: what A6's rule covers
+
+T-6u (q0110, run D-20261129-010630-a0fa938) did not find the search at t = 0 on the card (reason 6, area mass
+1.005330): Q1 fails, G-6u is not run, the null pair at M/6 is not queued. The ladder is G-8 and G-12u, no order.
+A6's rule ("no output of G-12u or G-6u is read for a criterion before the processor work of A5 is committed") is
+read item by item, with no criterion changed: G3-G1 and G3-G5 depend on none of that work and are read now; the
+mesh error |e-bar_8 - e-bar_12| (no criterion without G-6u) uses A3's vacuum offsets, re-searched with the release
+finder before the read (g3/amend entry 14, set P-vac); G3-G3 lapses for this ladder (it is defined by D_6,8 / D_8,12)
+and D_8,12 is reported as measured; G3-L1, the per-particle lead and Claim D are not read from any G3 member until A2's
+reader has run on G2's snapshots and D1* is committed. Every horizon mass of G3 is on the grid ntheta 16, lmax 8
+(stated in every deck); one mass per mesh is repeated offline on finer grids (decision 0057 item 3; entry 14, set
+P-grid).
