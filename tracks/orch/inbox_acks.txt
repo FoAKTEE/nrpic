@@ -219,3 +219,4 @@ tracks/B-emd-gw/outbox/20261201T172830Z__to-orch__g3-scope-a12-step2-queued.md	2
 tracks/core/outbox/20261201T182655Z__to-orch__multi-field-branch-ready.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
 tracks/core/outbox/20261201T184515Z__to-orch__multi-field-three-four-fields.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
 tracks/E-stoch-inf/outbox/20261201T191125Z__to-orch__plan-review-answered-round1-queued.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
+tracks/core/outbox/20261201T203545Z__to-orch__v011-final-for-clerk.md	2026-12-01T21:05:47Z	batches 50, 51a read; rulings in decision 0063
