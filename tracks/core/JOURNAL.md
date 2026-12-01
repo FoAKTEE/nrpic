@@ -4053,7 +4053,7 @@ Each variant 61 to 67 s and about 10 GB on one core; outputs under 10 MB.
 items (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4,
 c5 10), classes a, b, a+b, other empty. Disk: 7.5 GB (superseded once v0.12 is judged).
 
-### Outcome T12 (21:33Z), run core-20261201-212314-caf3ac2 (figure `fig_regress.png` looked at: fourteen bars, one colour)
+### Outcome T12 (21:32Z), run core-20261201-212314-caf3ac2 (figure `fig_regress.png` looked at: fourteen bars, one colour)
 
 **T12 HOLDS**: 180 files of ten scalar decks and four continued runs identical between the
 trial-merge build and release core-v0.11 (classes a, b, a+b, other empty; `flrw_dust_field`
