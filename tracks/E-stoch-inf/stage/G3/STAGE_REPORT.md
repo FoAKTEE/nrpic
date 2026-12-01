@@ -1,6 +1,6 @@
 # Stage report: E-stoch-inf G3
 
-Date: 2026-12-01 · branch `track/E-stoch-inf` at `fe8e01e67d9e` · checklist
+Date: 2026-12-01 · branch `track/E-stoch-inf` at `4bfd83deae6b` · checklist
 `tracks/E-stoch-inf/stage/G3/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
@@ -8,7 +8,6 @@ Date: 2026-12-01 · branch `track/E-stoch-inf` at `fe8e01e67d9e` · checklist
 **FAIL**. Tag: `stage/E-stoch-inf/G3-fail-20261201` (created and pushed by the orchestrator after review, decision 0003).
 
 - 3 checklist items not PASS or NA: C9 OPEN, C15 OPEN, C17 OPEN
-- verify reported FAIL: runs
 - no VERIFIER.md (step 7: verifier subagent; decision 0016 item 1, VERIFIER_REPORT.md accepted too)
 
 ## Package documents (decision 0012)
@@ -49,13 +48,13 @@ Date: 2026-12-01 · branch `track/E-stoch-inf` at `fe8e01e67d9e` · checklist
 
 ## Re-verification on a clean checkout (`nrpic-stage verify`)
 
-`nrpic-stage verify` on 2026-12-01T17:02:02Z, clean export of `fe8e01e67d9e`: **FAIL**. Details: `VERIFY_RESULTS.md`.
+`nrpic-stage verify` on 2026-12-01T22:58:07Z, clean export of `02526a69b212`: **PASS**. Details: `VERIFY_RESULTS.md`.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of fe8e01e67d9e (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-fe8e01e-20261201T165533Z/tree |
+| export | PASS | clean export of 02526a69b212 (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-02526a6-20261201T225458Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
@@ -63,11 +62,11 @@ Date: 2026-12-01 · branch `track/E-stoch-inf` at `fe8e01e67d9e` · checklist
 | style | PASS | 2 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py) |
 | fig-script | PASS | 12 figures, each with its script |
 | min-figs | PASS | 3 schematics and 9 data figures (brief 13.4 asks at least 1 and 1 at G3) |
-| runs | FAIL | 1 of 445 runs have problems; 7 waived |
+| runs | PASS | 502 run manifests finished (30 hand-written, read as decision 0012 allows); failures of 7 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded |
 | runs-waived | WARN | failures of the manifest check waived: 7 runs named in main's coord/WAIVERS.md (decision 0019 item 6): E-20261123-035724-b661081: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-152119-38957ba: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-153146-d965002: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-153347-18e7c21: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-164235-49b0945: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1) |
 | run-notes | WARN | 30 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | 27477 output files: 216 hashed again (bytes read, 0.38 GB), 27261 taken from the cache (3533.07 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
-| status | PASS | STATUS.md has 27 lines |
+| checksums | WARN | 29811 output files: 393 hashed again (bytes read, 92.4 MB), 29418 taken from the cache (3554.00 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
+| status | PASS | STATUS.md has 28 lines |
 | rerun | PASS | 12 of 12 scripts and commands ran cleanly in the export |
 | compare | PASS | 24 regenerated files compared with the committed ones; 0 differ beyond tolerance (rtol 1e-06, atol 1e-12, PNG rms 0.005) |
 | regenerate | PASS | all 24 committed figure files regenerated |
@@ -170,6 +169,7 @@ MISSING: the verifier subagent has not reported (`stage/G3/VERIFIER.md`, decisio
 - `E-20261201-144230-0d0a8e9`: failed (exit 2), G2T tensor/check list A: T0 neutrality (SR64, 64 cycles, core-v0.10 vs branch, scale 0) and T1 slice/kick (JOURNAL entry 3)
 - `E-20261201-145534-0ee1eea`: failed (exit 1), future/plan F12/F7: two-field linear reference tests MF1-MF5 (Wronskian, single-field limit, massless spectator, double quadratic turn vs delta-N, kick factors) and figure; JOURNAL entry 3
 - `E-20261201-154509-34e6881`: failed (exit 2), G2T tensor/check analysis 3: T2 (L3, L3b against the lattice reference), T6 (SB, S6b, S6c), item 3a (+-1e-3 and continuum pairs), item 3b (TT of SA, SAh), item 3c (KF against the no-kick reference, BE, NG2, NG3 with their own stencils) (JOURNAL entry 4)
+- `E-20261201-193018-b602f35`: failed (exit 1), mf_check item 2: deck S2 to t = 3, mode scales +-1, +-0.5, negative control noise_pi_sign = -1, quantum mode 1 flipped (core_multi-field athena_cpu, 32^3)
 - `E-stoch-inf-20261115-125316-dafadc4`: failed (exit 1), V2: quadratic inflation m = M_Pl, phi_in = phi_UV = sqrt42 (2206.11234 Fig. 2): Monte Carlo (direct and importance sampling) vs closed-form characteristic function, BDF2 survival solver, moment recursion; pole structure
 - `E-stoch-inf-20261115-131526-629fed8`: failed (exit 1), T-N6 of noise/JOURNAL.md: calibration of the A3 decisions (KS of |w|^2 and arg w, fourth moment) on correct amplitudes, 2000 seeds of the base case; single-decision calibration and family-wise false-alarm rate per validation
 

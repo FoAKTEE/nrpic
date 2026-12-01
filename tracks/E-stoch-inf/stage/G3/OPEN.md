@@ -28,3 +28,11 @@ Open, in the order they close:
 3. C9 (parameter-space sketch) and C15 (architecture and timeline schematics updated for G3) are not drawn.
 4. Reservations carried: geodesic slicing only (A8); U-A4'(a) of G2 stays FAILED as written (answered by G3-C); the
    variance comparison at a fixed coarse-graining is limited by the reference's own sigma dependence (R39, A4).
+
+## Update (batch 52, 2026-12-01 14:57 PST, lead of E)
+
+Item 1 CLOSED: the full checksum pass ended at 14:54 PST: 27345 output files, 3541.96 GB, every byte hashed again,
+checksums PASS (commit 02526a69b, `VERIFY_RESULTS` of the export of d8dd7af84; its one FAIL row was q0137's run seen as
+submitted in that export). A cached verify on 02526a69b then PASSED with 0 failed checks (502 manifests finished;
+committed after it). Open now: item 2 (the fresh verifier; requested from orch, outbox
+fresh-verifier-g3-after-checksums) and item 3 (C9, C15 schematics); C17 waits for the verifier.
