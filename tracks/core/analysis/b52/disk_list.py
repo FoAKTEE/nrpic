@@ -91,7 +91,7 @@ def classify(name, info, cited, merged):
         return "open", "this batch or not a run directory"
     if info is None:
         return "open", "no manifest on any core branch"
-    ref, merged, m = info
+    ref, _on_merged, m = info
     cmd = m.get("command", "")
     cmd = " ".join(cmd) if isinstance(cmd, list) else str(cmd)
     status = str(m.get("status", ""))
