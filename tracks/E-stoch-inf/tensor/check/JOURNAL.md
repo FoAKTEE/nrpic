@@ -165,7 +165,7 @@ noise_mode_scale 0.5, KF `noise_kick_tensor = false` (tensor only), BE `noise_ba
   lattice reference built with their own stencil symbols <= 1e-4 (the polarisation rule of the nghost); against the
   continuum much larger (second-order stencils: qq^2/k^2 = 0.81 at k dx = pi/2).
 
-## entry-5 (2026-12-01 06:58 PST, helper tensor/check): Track E's n1024 tensor mode files; predictions of the card members of T8 and T9
+## entry-5 (2026-12-01 06:56 PST, helper tensor/check): Track E's n1024 tensor mode files; predictions of the card members of T8 and T9
 
 (The header times of entries 3 and 4 were written by hand: entry 4 was committed at 06:50 PST, not 06:55. From this
 entry on the time comes from `date`.)
