@@ -125,3 +125,23 @@ nonlinear and the reference comparison at sigma = 0.01 measures a real nonlinear
 V-P12 (mesh). [JUDGEMENT, low confidence] the excess is discretisation of the linear evolution or of the injection:
 E_1(160) - E_1(128) differs from zero by more than 3e-4. Refuted (the excess does not depend on the mesh at the
 level of the (V) excess) if |E_1(160) - E_1(128)| < 3e-4 and the same holds at s = 1/2.
+
+## entry-5 (2026-12-01 15:35 PST): outcomes of V-P11 and V-P12 (run E-20261201-233212-8685893)
+
+Clock note: entries 3 and 4 carry times written ahead of the clock (actual about 15:25 and 15:31 PST).
+
+Seed 20262000, E_s = pair mean of var(zeta)/sigma_lin,s^2 - 1 (my map; DOP853 spot check at most 1.6e-11 on every box):
+128^3: E_1 = 2.713e-3, E_1/2 = 2.649e-3, E_1/4 = 2.633e-3; 160^3: E_1 = 2.162e-3, E_1/2 = 2.098e-3.
+- V-P11 HOLDS: E_1 - E_1/4 = +8.1e-5, E_1 - E_1/2 = +6.4e-5 (the ratio 1.26 is that of s^2: (1 - 1/16)/(1 - 1/4) = 1.25),
+  so a part of 8.6e-5 at s = 1 is second order in the amplitude and the rest of the box's excess over its own lattice
+  sum is first order. [VERIFIED, run above]
+- V-P12 HOLDS: E(160) - E(128) = -5.51e-4 at s = 1 and -5.51e-4 at s = 1/2: with the same random numbers the box
+  variance over its lattice sum falls by 0.055 per cent from 128^3 to 160^3, at first order in the amplitude. The
+  excess of the 128^3 boxes over the linear lattice sum (the lead's +0.157 +- 0.033 per cent over 128 pairs) is
+  therefore, at least in part, discretisation of the first-order lattice evolution, not physics the reference lacks.
+  [VERIFIED for seed 0 on two meshes; the convergence order is not measured: with order 5 (the G3-R factor 3.12 per
+  step) the 128^3 discretisation part would be 0.08 per cent, with order 2 0.15 per cent - JUDGEMENT]
+  Consequence for (V) [JUDGEMENT]: the first clause of (V) failed at 128^3 by 0.30 +- 0.06 per cent; one mesh step
+  moves the box variance by 0.055 per cent, about one combined standard error of (V), and the continuum value of the
+  excess is not known from one mesh. Figure fig_resolution_amp.png looked at: two parallel lines in s^2, the 160^3
+  line 0.55e-3 below the 128^3 line, slopes 8.6e-5 per unit s^2 on both.
