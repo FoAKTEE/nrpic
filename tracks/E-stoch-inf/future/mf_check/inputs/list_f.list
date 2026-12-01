@@ -1,0 +1,2 @@
+# mf_check list F (JOURNAL entry 8): SP with quantum mode 2 (the spectator) off: M1 within one code path
+SPoff mf tracks/E-stoch-inf/future/mf_check/inputs/SPq.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/SP_modes.txt scalar_field/noise_mode_scale_2=0.0

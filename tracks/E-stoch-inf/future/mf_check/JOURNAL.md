@@ -210,3 +210,20 @@ fig_spect looked at):
 If the M1 difference is the step error of the two lockstep integrators, halving the step (cfl 0.125 for both SP and
 SP1) reduces every field's difference at t >= 1 by 16 +- 5 (fourth order); refuted if it falls by less than 4 at
 the dumps after t = 2 (then the two paths differ by something else, e.g. a source term, and M1 would be a finding).
+
+Outcome of entry 6 (11:53 PST; AthenaK run E-20261201-194347-44317eb (list D); analysis E-20261201-194728-416abe5;
+figure fig_con_S2 (new) looked at):
+- P6.1 HELD for H, FAILED AS WRITTEN for M_i at one dump: the part linear in quantum mode 1 alone is at most 5.7e-5
+  (H) and 1.24e-4 (M_i, t = 2.5) of the first-order terms, in mode 2 alone at most 4.1e-5 and 5.1e-5; my bound 1e-4
+  was the size I expected of the global odd part, which at t = 2.5 is itself 1.23e-4 for M_i (P3.6). The mixed
+  a_1 a_2 part is 4.6e-6 at t = 0 and falls to 1e-7, of the size of the even part as predicted.
+- P6.2 HELD: at cfl 0.125 the `.modes` u deviates from my integration by 4.5e-6 (t = 0.515) and 8.2e-6 (t = 1.006),
+  u' by 8.9e-6 and 6.5e-6, against 7.3e-5, 1.3e-4, 1.4e-4, 1.1e-4 at cfl 0.25: ratios 16.3, 16.3, 16.2, 16.5. The
+  lockstep's 1e-4 is the fourth-order step error of RK4, not a wrong term.
+
+## Entry 8 (11:54 PST): prediction of list F (M1 within one code path)
+
+SPoff = SP with `noise_mode_scale_2 = 0` (the spectator's quantum mode off; deck variant SPq). Against SPp (spectator
+on), the inflaton sector differs only through the spectator's second-order back-reaction: rms difference over rms
+perturbation below the spec bound 10 (rms dchi)^2 (5e-11) at every dump. Refuted if above it (then the spectator
+acts on the inflaton at first order).
