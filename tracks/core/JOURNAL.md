@@ -3271,7 +3271,7 @@ is empty today. Expect: 75 of 75 items identical, classes a, b, a+b, other empty
 Refuted by any differing item; then the two builds differ in more than their directory
 (flags, compiler, source), and the clerk's build is not the tested one.
 
-### Outcome C2-OS2 (12:58Z), reader core-20261201-123725-1e1c64f (figure looked at)
+### Outcome C2-OS2 (12:40Z; heading first written as 12:58Z by estimate, corrected from the commit time 12:42:40Z), reader core-20261201-123725-1e1c64f (figure looked at)
 
 `c2_read.py` now reads both jobs (q0114 run core-20261129-041101-63301bc, q0122 run
 core-20261129-104950-05a1a89, closed completed at d13970df: three lines rc=0, job 5835,
@@ -3308,7 +3308,7 @@ only partly at the horizon (l7 horizon on level 6, n26 across levels 6/7) and l9
 the interior; gauge leg: the eta1 drift (-5.9e-4/M) is 5x the deck gauge's and does not
 change with the interior mesh. Next member, below.
 
-### Prediction C2-OS3 (13:00Z), before the third C2 job is queued
+### Prediction C2-OS3 (12:41Z; first written as 13:00Z by estimate, corrected), before the third C2 job is queued
 
 Set-up `analysis/c2_os/make_c2c.sh` (registered run follows); list `c2_os3.list`, card
 build `.work/build_gpu_v09` as before. Lines: n41eta1 (4N, deck mesh, eta 1) and h7 (N, deck
@@ -3327,3 +3327,12 @@ on level 7 from the first refinement; model 624 blocks).
   blocks x 4.78e-4 s per block-cycle from l9 = 0.22 card-hours); the job at most 0.40.
 Then h8 (radius rule to level 8, model 1240 blocks, about 0.87 card-hours to 25 M: a chain or
 two jobs) would make the mesh leg at the horizon l7/h7/h8, ratio 2.
+
+### Set-up of C2-OS3, first try (12:47Z), run core-20261201-124244-6a3f30a
+
+Smoke n41eta1 exit 0; smoke h7 exit 1: "Parameter 'radius_1_rad' in block 'z4c_amr' on
+command line not found" (a fresh start refuses a name its input does not hold, core-v0.9
+changelog). The block model printed n26 456, l9 512 (both as in the history), h7 624, h8
+1240. Fix: the set-up writes a copy of the deck with the two radius lines under
+`radius_0_reflevel` into the run directory and the h7 line reads it. Prediction C2-OS3
+unchanged.

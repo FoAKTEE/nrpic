@@ -27,13 +27,18 @@ mkdir -p "$OUT"
 COMMON="time/tlim=25.0 particles/deposit_adaptive=false output2/dt=1.0e6"
 ic26="particles/particle_file=$IC1/os_nlat26.nrp problem/comp0_file=$IC1/os_nlat26.tab"
 ic41="particles/particle_file=$IC1/os_nlat41.nrp problem/comp0_file=$IC1/os_nlat41.tab"
-H7="z4c_amr/radius_1_rad=1.35 z4c_amr/radius_1_reflevel=7 mesh_refinement/max_nmb_per_rank=1000"
+# a fresh start refuses a parameter its input does not hold (core-v0.9), so the radius rule
+# goes into a copy of the deck in the set-up's directory
+DECK7=$OUT/os_amr_h7.athinput
+sed 's/^radius_0_reflevel = 4$/radius_0_reflevel = 4\nradius_1_rad      = 1.35\nradius_1_reflevel = 7/' "$DECK" > "$DECK7"
+grep -n "radius_" "$DECK7"
+H7="mesh_refinement/max_nmb_per_rank=1000"
 LIST=$OUT/c2_os3.list
 {
   echo "# C2 on the Oppenheimer-Snyder collapse, third job (batch 46); run directories"
   echo "# are names under the card run's own directory (nrpic-run, launcher batch)."
   echo "n41eta1 $DECK $COMMON $ic41 z4c/shift_eta=1.0"
-  echo "h7 $DECK $COMMON $ic26 $H7"
+  echo "h7 $DECK7 $COMMON $ic26 $H7"
 } > "$LIST"
 # block-count model: 4^3 root blocks over [-155.04, 155.04]^3, a block is refined while its
 # nearest point lies within a radius rule (deck: r < 6 to level 4; h7: r < 1.35 to level 7)
@@ -81,5 +86,5 @@ grep -v '^#' "$LIST" | while read -r dir deck args; do
   echo "smoke $name exit $rc $(grep -E 'cycle=' "$d/athena.log" | tail -1)"
   grep -h "Total number of MeshBlocks\|radius_1" "$d/athena.log" | head -2
 done
-sha256sum "$IC1/os_nlat26.nrp" "$IC1/os_nlat26.tab" "$IC1/os_nlat41.nrp" "$IC1/os_nlat41.tab"
+sha256sum "$DECK7" "$IC1/os_nlat26.nrp" "$IC1/os_nlat26.tab" "$IC1/os_nlat41.nrp" "$IC1/os_nlat41.tab"
 exit 0
