@@ -415,3 +415,28 @@ package so far: 0 (q0137 not started). Processor time: about 7 core-hours (lists
 - Predictions: entry 5 stands unchanged. Added for the normalisation: if the ratio leg comes out near 0.49, 1.97 or
   (2 pi)^{+-3} times 0.983 the cause is the convention of the reader, not the run; that would be written as a reader
   defect and fixed, not as a failure of T8(c).
+
+## entry-14 (2026-12-01 10:54 PST, lead of E, batch 49): outcome of q0137 (analysis E-20261201-185141-cfbc687; figures fig_t8card, fig_t9 looked at)
+
+Card build of core/noise-tensor (sha256 df1e1dae...), read before core's q0136 has run. Cost 0.11 card-hours (6 min 22 s).
+- T8(a) HELD: per-mode TT amplitudes against the realisation's lattice reference, rms 7.1e-6 at |n|^2 <= 256 (bound 1e-3;
+  the processor 64^3 runs gave the same order); continuum reference over all 68532 modes rms 3.3e-4 (predicted 3e-4),
+  per-mode relative max 4.1e-3 against "at most 4e-3" predicted (a marginal excess of the prediction, inside 2e-2).
+- T8(b): 7 of 854 shells beyond 3 sigma (all upward), none beyond 5, chi^2 per shell 1.04. The prediction "about 2 beyond
+  3 sigma" FAILED (7 seen); the tolerance assumes a Gaussian ratio, while the ratio of two chi^2 variables with few
+  modes has a heavier upper tail [JUDGEMENT: consistent with all excursions being upward; not tested]. Not refuted (none
+  beyond 5 sigma).
+- T8(c) HELD: median over 838 shells (more than 10 modes) of r/(16 eps1(N_cross)) = 0.9849 (prediction 0.983 +- 0.01);
+  mode-weighted mean 0.9898. So the normalisation of the reader (2 <|c|^2>/(L^3 <|R|^2>)) is the SPEC 10 ratio.
+- T9(b) HELD: R^NR shell spectra of USR128T within 1.2e-6 of USR128S (predicted 1e-6 to 1e-3).
+- T9(c) as written FAILED, and the prediction of its size FAILED: <|H|/[H]> ratio up to 29.1 (N = 3.67; predicted 3 to
+  10), <|M|/[M]> ratio up to 9.26 (N = 2.53; predicted about 2). Below the refutation "factor 30" of entry 5 for both.
+  Under A7: H holds where A7 applies (t = 5.23, rms(H_T - H_S) = 21 x the scalar-only rms; remainder after the stencil
+  residual 1.1e-3 of it, bound 1e-2); at t = 7.83 the residual still explains H_T - H_S to 6.4e-3 (A7 does not apply,
+  5.9 x). M fails A7 (9.26 > 3). The figure shows the M excess where the scalar-only <|M|/[M]> has its minimum (about
+  1e-5, N = 1.5-3), so the factor depends on the floor of the twin; I name no cause.
+- T9(a) not read: t8card.py and tcheck.dumps know only the quadratic background and the basename sr; (d) needs 256^3.
+- What it shows about the card build: on this one card run the tensor amplitudes, the ratio and the unchanged scalar
+  spectrum agree with Track E's references as on processors; the one difference from the processor reading is the size of
+  the constraint ratios (H 29 vs 7.85, M 9.3 vs 2.06 at 32^3), which may come from the mesh (128^3 vs 32^3) and not the
+  build: a processor 128^3 twin would separate the two [TO VERIFY]. It is not core's release condition (a) (q0136).

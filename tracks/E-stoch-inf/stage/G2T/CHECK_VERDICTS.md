@@ -15,8 +15,8 @@ entries 3-11. This file does not change `CRITERIA.md`; the lead copies the State
 | T5 | (a), (b) change, (c) held; (b) even part failed as written (5.8e-8 > 1e-8) | held under A6 (1e-6); its s^2 scaling not run | E-20261201-150610-66f7645, E-20261201-153025-e3c0bd8 |
 | T6 | held (16.09) | - | E-20261201-150610-66f7645, E-20261201-154640-665bb5f |
 | T7 | held (78/78 files, 133/133 record lines) | - | E-20261201-152201-cdf4de7, E-20261201-152824-3df879a |
-| T8 | not run (card entry q0137 queued, 128^3) | - | predictions: JOURNAL entry 5 |
-| T9 | (b) held and (c) failed as written on processors (32^3: H 7.85, M 2.06); (a), (d) not run | (c) held under A7 (H residual 5.4e-4, 2.0e-3; M 2.06 < 3) | E-20261201-153133-f431df9, E-20261201-155311-c47f979; card member q0137 |
+| T8 | at 128^3 on the CARD build of core/noise-tensor (q0137 ran before core's q0136; scouting): (a) HELD: lattice ref. rms 7.1e-6 at |n|^2 <= 256 (bound 1e-3), continuum ref. 3.3e-4 over all modes (per mode max 4.1e-3, rms 1.0e-3; bound 2e-2); (b) 7 of 854 shells beyond 3 sigma, all upward, none beyond 5 (chi^2/shell 1.04; predicted about 2 beyond 3 sigma: that number failed); (c) HELD: median r/(16 eps1) 0.9849 (0.983 +- 0.01) | - | card E-20261201-153921-9bc2b1f; analysis E-20261201-185141-cfbc687 (t8card.py); JOURNAL entries 5, 13, 14 |
+| T9 | (b) held and (c) failed as written on processors (32^3: H 7.85, M 2.06); (a), (d) not run. CARD 128^3 (q0137): (b) HELD, 1.2e-6 max per shell; (c) FAILED as written (H ratio up to 29.1 at N = 3.67, M up to 9.26 at N = 2.53; refutation "factor 3" met for M and H); (a) not read (reader has the quadratic background only), (d) needs 256^3 | (c) under A7: H HELD at the one dump where it applies (t = 5.23: remainder 1.1e-3 of rms(H_T - H_S)); M FAILED (9.26 > 3), cause not named | E-20261201-153133-f431df9, E-20261201-155311-c47f979; card E-20261201-153921-9bc2b1f, analysis E-20261201-185141-cfbc687 |
 | T10 | held (4.5e-5; z = 0.84) | - | E-20261201-150553-0707bfd, E-20261201-152824-3df879a |
 
 Open items of the check: (3a) odd M is rounding (amplitude pair and 64^3 mesh pair: it is independent of the amplitude
