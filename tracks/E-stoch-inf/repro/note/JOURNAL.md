@@ -708,3 +708,18 @@ Entry 32's predictions hold: checks.json all true; ledger.csv equal to R18's up 
 byte-identical to R18's except fig_g3_ladder.png, which shows the three changed labels and nothing else (looked at).
 Compile clean (37 pages, no undefined references or citations, no overfull boxes); ghostscript 5.16 MB; page 13 read
 (Fig. 16 and its caption). Committed figures: fig_g3_ladder.pdf from R20; tables from R20.
+
+## Entry 35 (2026-12-01 11:05 PST, lead of E, batch 49): R21 predictions (wording of ruling 0061 item 2; tensor section)
+
+Changes: ledger.py (amplitude-factor row now cites audit_check CHECK.md:153, "3.92, 3.92, 4.05" from run
+E-20261201-152248-5502b82; two new rows: SR rows 3.46-3.92, early USR seed scatter 1.42-1.53; new group "Tensor sources"
+with eleven rows from tensor/check/CHECK.md and run E-20261201-185141-cfbc687); run_all.py copies fig_t8card of that run
+as figures/fig_tensor; main.tex: abstract, results list item (vi), amplitude paragraph, Discussion (ruling 0061 item 2:
+reproduced in shape and in amplitude after division by (2 pi)^(3/4); early USR rows about the scatter of three seeds,
+stated not proven; nothing about the authors' code), new Sec. "Tensor sources" (the source in the code's variables, the
+linear checks, what is not done) with Fig. fig_tensor.
+Predictions for R21 (run_all, 2 cores, about 2 min): checks.json all true; every quoted line found (the script stops on a
+moved line); ledger.csv equal to R20's except the changed and added rows and the run's own id; every figure PNG
+byte-identical to R20's; fig_tensor identical to the PNG of E-20261201-185141-cfbc687 (copied). Compile: no undefined
+references or citations; 38 or 39 pages; the PDF stays under 5 MB after ghostscript. Refuted by a missing quote, a changed
+figure other than the new one, or a PDF above 5 MB.

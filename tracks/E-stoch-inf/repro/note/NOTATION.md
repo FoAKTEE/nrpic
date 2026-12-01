@@ -86,3 +86,18 @@ Overlap: s stays the window steepness; the noise amplitude is lambda (the progra
 | a | `a` | quadratic coefficient of the even part of a mirrored pair on the square of its odd part | Sec. V C |
 
 Overlap: A(nu) is calligraphic; A without argument stays the second-order constraint field of Sec. IV C.
+
+## Section on the tensor sources (batch 49)
+
+| Symbol | LaTeX | Meaning | First use |
+|---|---|---|---|
+| gt_ij | `\tilde\gamma_{ij}` | conformal metric of unit determinant (the code's variable) | Sec. VII |
+| At_ij | `\tilde A_{ij}` | conformal trace-free extrinsic curvature (the code's variable) | Sec. VII |
+| alpha_b | `\alpha_b` | lapse of the background | Sec. VII |
+| eps^s_ij | `\epsilon^s_{ij}(\bm k)` | polarization tensor of polarization s on the lattice wave vector, eps^s eps^s' = 2 delta | Sec. VII |
+| h_k | `h_k` | Bunch-Davies tensor mode per polarization | Sec. VII |
+| S_h | `S_h` | tensor noise of one mode, h W'' + (2h' + 3H h) W' in time derivatives | Sec. VII |
+| the tensor source | the source of the At equation of Sec. VII (named, never numbered) | Sec. VII |
+
+Overlap: epsilon_1, epsilon_2 (slow-roll parameters) and epsilon^s_ij (polarization tensors) share the letter; the
+superscript s and the two indices separate them. alpha_b carries the subscript b like the other background quantities.

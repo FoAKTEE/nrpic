@@ -33,6 +33,7 @@ TRACK = os.path.abspath(os.path.join(HERE, *[".."] * 4))
 S = "/data/haiyangw/nrpic/scratch/E-stoch-inf/"
 SIM = S + "E-20261123-021043-d00a314"
 G3READ = S + "E-20261127-232843-3bf1357"   # reading of the pilot boxes with their zeta fields
+T8R = S + "E-20261201-185141-cfbc687"   # tensor sources: reading of the 128^3 card members (tensor/check t8card.py)
 G3PAIRS = S + "E-20261201-134431-f4001b0"                    # G3 statistics on 128 pairs: pairs/ (g3/pairs_g3.py), r39/ (g3/r39_paired.py)
 LATTICE_ARGS = [
     "--usr256", S + "E-20261124-130628-6790851",
@@ -48,6 +49,7 @@ LATTICE_ARGS = [
 ]
 FIGS = {  # manuscript name: source (without extension)
     "fig_pipeline": "figures_raw/schem_pipeline",
+    "fig_tensor": "tensor/fig_t8card",
     "fig_background": "lattice/fig1_meanrolls",
     "fig_spec_sr": "lattice/fig3_sr_spec_P256v6",
     "fig_spec_usr": "lattice/fig5_usr_spec",
@@ -110,6 +112,10 @@ def main():
                       ("r39", "fig_g3_r39")):
         for ext in (".pdf", ".png"):
             shutil.copy(os.path.join(G3PAIRS, sub, stem + ext), os.path.join(g3, stem + ext))
+    tdir = os.path.join(out, "tensor")
+    os.makedirs(tdir, exist_ok=True)
+    for ext in (".pdf", ".png"):
+        shutil.copy(os.path.join(T8R, "t8", "fig_t8card" + ext), os.path.join(tdir, "fig_t8card" + ext))
     run([os.path.join(HERE, "ledger.py"), out])
     fdir = os.path.join(out, "figures")
     os.makedirs(fdir, exist_ok=True)

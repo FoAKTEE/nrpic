@@ -69,6 +69,8 @@ CORE_MSG = "git:core/noise-level2:tracks/core/outbox/20261124T143303Z__to-E-stoc
 VERIFIER = "tracks/E-stoch-inf/repro/verify/VERIFIER.md"
 RES = "tracks/E-stoch-inf/repro/figs/RESULTS.md"
 AUD = "tracks/E-stoch-inf/tensor/audit_check/CHECK.md"       # second check of the amplitude finding (batch 48)
+TCH = "tracks/E-stoch-inf/tensor/check/CHECK.md"             # Track E's check of the tensor sources (batch 48)
+T8R = "E-20261201-185141-cfbc687"                            # reading of the 128^3 card members T8, T9 (batch 49)
 LVR = "tracks/E-stoch-inf/repro/langevin/README.md"
 
 # Definitions behind the rows of each section (verifier, weakest point 2): printed under each table.
@@ -123,6 +125,12 @@ SECNOTE = {
                         "one-patch $\\delta N$ of the same band, two direct runs pooled (batch means), the importance-sampled tail "
                         "at four standard deviations. Constraint and resolution rows: the three-amplitude and $160^3$ runs of the "
                         "same gate. No independent check yet (Check column: none)."),
+    "Tensor sources": ("Development version of the code with the tensor sources, checked by an agent that did not write them. "
+                       "T0 to T7 and T10 on processors at $32^3$ and $64^3$ (quadratic deck); T8 and T9 on a graphics card at "
+                       "$128^3$ with the modes up to $|n|^2 = 1024$. Lattice reference: the realization's own random amplitudes times "
+                       "the linear tensor mode with the sixth-order lattice wave number. Ratio $r$: shell power of the transverse "
+                       "traceless metric over that of $\\mathcal{R}^\\mathrm{NR}$ at the end; reference $16\\epsilon_1$ at the crossing "
+                       "times the next-order slow-roll factor. Record means: inflection deck, both sectors over scalar only."),
     "Backreaction": ("Relative change of the final power per shell with more than ten independent modes, same random amplitudes, "
                      "noise on the mesh unless stated; SR at $N = 7.19$, after the last crossing, and at $N_f$."),
     "One-patch drift and noise amplitude": ("The drift of the lapse measured by Monte Carlo against the two forms of the "
@@ -208,7 +216,9 @@ ROWS = [
     ("One-point statistics", "Paper II, Fig. 2 read off (SR bands of dphi/phi_b)", "q", (RES, 86, "about 1.0e-6"), None, V("yes", 80, "31 and 34", "own read-off")),
     ("One-point statistics", "SR amplitude factor, Paper II over ours", "q", (RES, 86, "3.5: P1's 68 per cent bands", "about 3.5"), None, V("yes", 58, "my value is about 3.5", "about 3.5")),
     ("One-point statistics", "USR amplitude factor, Paper II over ours", "q", (RES, 122, "by a factor 2.3 to 4"), None, V("yes", 58, "CONFIRMED at its upper end", "upper end")),
-    ("One-point statistics", "Amplitude factor where many modes contribute, pixel readings (second check)", "q", (AUD, 29, "3.92-4.05 (late USR) and 3.86-3.92", "3.86 to 4.05"), None, NONE),
+    ("One-point statistics", "Amplitude factor, late USR rows where many modes contribute, pixel readings (second check, run E-20261201-152248-5502b82)", "q", (AUD, 153, "3.92, 3.92, 4.05", "3.92 to 4.05"), None, NONE),
+    ("One-point statistics", "Amplitude factor, SR rows resting on a few long modes (second check)", "q", (AUD, 157, "3.46-3.92", "3.46 to 3.92"), None, NONE),
+    ("One-point statistics", "Early USR rows: largest over smallest width among three seeds at 64^3 (second check)", "q", (AUD, 166, "three seeds 1.42-1.53", "1.42 to 1.53"), None, NONE),
     ("One-point statistics", "Printed real-space prefactor of the cited draw recipe over the spectrum's normalization", "q", (AUD, 18, "(2pi)^{3/4} = 3.969 per order", "(2 pi)^(3/4) = 3.969 per order"), None, NONE),
     ("One-point statistics", "Lattice draw with that prefactor (64^3, 8 seeds): amplitude, variance over target", "x", ("E-20261201-144208-d15fac1", "results.json", lambda d: "{:.4f}; {:.2f} +- {:.2f}".format(d["results"][1]["draws"]["881"]["A_over_correct"], d["results"][1]["draws"]["881"]["var_over_target_mean"], d["results"][1]["draws"]["881"]["var_over_target_sem"])), None, NONE),
     ("One-point statistics", "Paper II, Fig. 4 read off: 100 per cent band of R^NR", "q", (RES, 125, "about 18"), None, V("yes", 80, "31 and 34", "own read-off")),
@@ -362,6 +372,17 @@ ROWS = [
     ("Tail statistics", "A8 (K-driven lapse, two boxes): rms(alpha - 1) at N_f; rms H int(alpha - 1)dt over sigma_lin", "x", (G3A4, "a4.json", lambda d: "; ".join("{:.1e}, {:.1e}".format(k["rms_alpha_m1"], k["rms_HintA_nomean_over_sigma"]) for k in d["a8"])), None, NONE),
     ("Tail statistics", "Constraints, three amplitudes: largest |factor - 4| over the judged records, H and M", "x", (G3C, "g3c.json", lambda d: "{:.1e}, {:.1e}".format(max(d["verdict"]["H"]["f_a"]["max_dev"], d["verdict"]["H"]["f_b"]["max_dev"]), max(d["verdict"]["M"]["f_a"]["max_dev"], d["verdict"]["M"]["f_b"]["max_dev"]))), None, NONE),
     ("Tail statistics", "Resolution 128 to 160: factor of the largest departure of the first-order part; median per-mode ratio", "x", (G3R, "g3r.json", lambda d: "{:.2f}; {:.2f}".format(d["L"]["factor_max"], d["L"]["median_of_ratio"])), None, NONE),
+    ("Tensor sources", "T0: option absent, files identical to the release (one deck, 64 cycles)", "q", (TCH, 27, "20 of 20 files identical", "20 of 20"), None, NONE),
+    ("Tensor sources", "T1: kick field against the specification's synthesis, over its rms", "q", (TCH, 31, "1.2e-15 against my algebraic synthesis", "1.2e-15"), None, NONE),
+    ("Tensor sources", "T2: per-mode amplitudes against the lattice reference at Courant 0.25 and 0.125; their ratio", "q", (TCH, 33, "14.9 (5.44e-5 / 3.65e-6)", "5.44e-5, 3.65e-6; 14.9"), None, NONE),
+    ("Tensor sources", "T3: momentum violation at amplitude 1/2 over 1, background subtracted", "q", (TCH, 36, "with P0 subtracted 0.2481-0.2509", "0.2481 to 0.2509"), None, NONE),
+    ("Tensor sources", "T7: files identical after a restart", "q", (TCH, 48, "78 of 78", "78 of 78"), None, NONE),
+    ("Tensor sources", "T10: box variance of h over the realization's own sum minus one; offset from the expectation", "q", (TCH, 53, "z = +0.84", "4.5e-5; +0.84 sd"), None, NONE),
+    ("Tensor sources", "T8 (128^3, card): per-mode amplitudes against the lattice reference for |n|^2 <= 256, largest rms over the dumps", "x", (T8R, "t8/t8card.json", lambda d: "{:.1e}".format(d["a"]["e_lat_low_max"])), None, NONE),
+    ("Tensor sources", "T8: the same against the continuum mode, all modes, at the end", "x", (T8R, "t8/t8card.json", lambda d: "{:.1e}".format(d["a"]["e_con_all_end"])), None, NONE),
+    ("Tensor sources", "T8: median over shells of r over 16 eps1 at the crossing; shells beyond 3 sd of the reference, of all", "x", (T8R, "t8/t8card.json", lambda d: "{:.4f}; {} of {}".format(d["c"]["median_r_over_16eps1_gt10"], d["b"]["outside_3sigma"], d["b"]["shells"])), None, NONE),
+    ("Tensor sources", "T9 (128^3, card): largest change of the scalar shell power with the tensor sector on", "x", (T8R, "t9/t9.json", lambda d: "{:.1e}".format(d["R_shell_ratio_minus_1_max"])), None, NONE),
+    ("Tensor sources", "T9: largest ratio of record means, both sectors over scalar only, H and M", "x", (T8R, "t9/t9.json", lambda d: "{:.1f}, {:.2f}".format(d["H_ratio_max"], d["M_ratio_max"])), None, NONE),
 ]
 
 
