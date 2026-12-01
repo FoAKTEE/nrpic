@@ -81,7 +81,7 @@ Predictions:
 - P3.8 (each quantum mode alone): the part of H and M_i odd in quantum mode 1 alone ((p1 - f1m)/2) is at most 1e-3 of
   the first-order terms.
 
-## Entry 4 (11:36 PST): predictions of items 2 (M4), 3 and 4 (three fields), list `inputs/list_b.list`
+## Entry 4 (11:34 PST): predictions of items 2 (M4), 3 and 4 (three fields), list `inputs/list_b.list`
 
 The quantum-mode-1 flip of list S2 (f1m) stopped at start (exit 1): "Parameter 'noise_mode_scale_1' ... on command
 line not found". The branch reads `noise_mode_scale_<alpha>` with GetOrAddReal, so a fresh start takes it from the

@@ -701,6 +701,189 @@ def cmd_m4(a):
     fs.save(fig, os.path.join(a.out, "fig_m4"))
 
 
+# ------------------------------------------------------------------ tensor sector beside two fields (item 4)
+def read_tmodes(path):
+    hdr = {}
+    with open(path) as fp:
+        for ln in fp:
+            if not ln.startswith("#"):
+                continue
+            w = ln[1:].split()
+            for i, x in enumerate(w[:-1]):
+                if x in ("time", "H", "a", "eps1", "eps2") and _isnum(w[i + 1]) and x not in hdr:
+                    hdr[x] = float(w[i + 1])
+    rows = np.loadtxt(path, comments="#")
+    return hdr, rows
+
+
+def cmd_tensor(a):
+    import figstyle as fs
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import make_tensor as MT
+    import make_cases as MC
+    import tensor_ref as TR
+    cs = MC.CASES["S2"]
+    cc = R.CodeCase(cs["M2"], cs["p0"], cs["Nstar"], MC.HS, cs["nmax2"])
+    bg = MT.TwoFieldBG(cc)
+    ms = TR.ModeSolver(bg, MC.HS * math.sqrt(8 * math.pi), x_start=200.0)
+    c = load_case("S2")
+    tms = sorted(glob.glob(os.path.join(a.run, "mfc.sf.*.tmodes")))
+    hdrs = [read_tmodes(p) for p in tms]
+    times = [max(h["time"], 1e-12) for h, _ in hdrs]
+    ref = R.evolve_after(c["M2_code"], c["phi"], c["pi"], c["modes"], times)
+    rk = sorted(ref.keys())
+    out = {"run": a.run, "twin": a.twin, "records": []}
+    shells = [int(q) for q in hdrs[0][1][:, 0]]
+    sol = {}
+    Nts = [ref[t][2] for t in rk]
+    for q in shells:
+        h, hN = ms.solve(math.sqrt(q), np.array(Nts), "t")
+        sol[q] = (h, hN)
+    for j, (h, rows) in enumerate(hdrs):
+        phi_r, pi_r, lna_r, _ = ref[rk[j]]
+        b = R.bg_quantities(c["M2_code"], phi_r, pi_r)
+        dh, ddh = [], []
+        for r in rows:
+            q = int(r[0])
+            hc = complex(r[1], r[2]); dhc = complex(r[3], r[4])
+            hr = sol[q][0][j]; dhr = sol[q][1][j] * b["H"]
+            dh.append(abs(hc - hr) / abs(hr)); ddh.append(abs(dhc - dhr) / max(abs(dhr), 1e-300))
+        rec = dict(t=h["time"], lna_code=math.log(h["a"]), lna_ref=lna_r, H_code=h["H"], H_ref=b["H"],
+                   h_dev_max=float(max(dh)), dh_dev_max=float(max(ddh)), h_dev_med=float(np.median(dh)))
+        out["records"].append(rec)
+        print(json.dumps(rec), flush=True)
+    # the scalar sector beside the tensor one: fields against the scalar-only twin, and the scalar .modes bytes
+    phn, pin = field_names(2)
+    names = phn + pin + ["chi", "K"]
+    sc = []
+    for p, q in zip(dumps(a.run), dumps(a.twin)):
+        _, f1 = read_fields(p, names); h0, f0 = read_fields(q, names)
+        d = {}
+        for nm in names:
+            pert = f0[nm] - np.mean(f0[nm])
+            d[nm] = float(np.sqrt(np.mean((f1[nm] - f0[nm]) ** 2)) / max(np.sqrt(np.mean(pert ** 2)), 1e-300))
+        sc.append(dict(t=h0["time"], rel=d))
+    out["scalar_vs_twin"] = sc
+    print("scalar sector vs twin (max over fields):", [max(x["rel"].values()) for x in sc], flush=True)
+    mm = [(os.path.basename(p), sha(p) == sha(os.path.join(a.twin, os.path.basename(p))))
+          for p in modes_files(a.run) if os.path.exists(os.path.join(a.twin, os.path.basename(p)))]
+    out["scalar_modes_identical"] = mm
+    print("scalar .modes identical:", sum(x[1] for x in mm), "of", len(mm), flush=True)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "tensor_S2.json"), "w") as fp:
+        json.dump(out, fp, indent=1)
+    fs.use_style()
+    cols = fs.series_colors(4)
+    fig, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    T = [r["t"] for r in out["records"]]
+    ax = axs[0]
+    ax.semilogy(T, [max(r["h_dev_max"], 1e-17) for r in out["records"]], "o-", color=cols[0], ms=3, label="$h$ (max over shells)")
+    ax.semilogy(T, [max(r["dh_dev_max"], 1e-17) for r in out["records"]], "s-", color=cols[1], ms=3, label="$h'$ (max over shells)")
+    ax.semilogy(T, [max(abs(r["lna_code"] - r["lna_ref"]), 1e-17) for r in out["records"]], "^-", color=cols[2], ms=3, label=r"$|\ln a_{\rm code}-\ln a_{\rm ref}|$")
+    ax.set_xlabel("$t$"); ax.set_ylabel("relative deviation")
+    ax.set_title("(a) S2 + tensor: lockstep tensor modes vs Track E's solver", fontsize=8)
+    ax.legend(fontsize=6, frameon=False)
+    ax = axs[1]
+    for i, nm in enumerate(names):
+        ax.semilogy([x["t"] for x in sc], [max(x["rel"][nm], 1e-18) for x in sc], "o-", ms=2.5, color=fs.series_colors(len(names))[i], label=nm)
+    ax.set_xlabel("$t$"); ax.set_ylabel("rms(with tensor - without)/rms perturbation")
+    ax.set_title("(b) scalar sector beside the tensor sector", fontsize=9)
+    ax.legend(fontsize=6, frameon=False, ncol=2)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, "fig_tensor_S2"))
+
+
+# ------------------------------------------------------------------ bytes and lean dumps (item 3)
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fp:
+        for chunk in iter(lambda: fp.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def data_files(d):
+    out = []
+    for root, _, files in os.walk(d):
+        for f in files:
+            if f.endswith(".athinput") or f == "athena.log":
+                continue
+            out.append(os.path.relpath(os.path.join(root, f), d))
+    return sorted(out)
+
+
+def cmd_bytes(a):
+    res = []
+    for A, B, lab in zip(a.a, a.b, a.labels):
+        fa, fb = set(data_files(A)), set(data_files(B))
+        common = sorted(fa & fb)
+        if a.after is not None:
+            # restart comparison: only dumps/records written after the restart time
+            keep = []
+            for f in common:
+                if f.endswith(".dump"):
+                    if ll.read_header(os.path.join(A, f))["time"] > a.after + 1e-12:
+                        keep.append(f)
+                elif f.endswith(".modes"):
+                    if read_modes_record(os.path.join(A, f), 2)[0]["time"] > a.after + 1e-12:
+                        keep.append(f)
+            common = keep
+        same = [f for f in common if sha(os.path.join(A, f)) == sha(os.path.join(B, f))]
+        diff = [f for f in common if f not in same]
+        res.append(dict(label=lab, a=A, b=B, common=len(common), identical=len(same), differ=diff,
+                        only_a=sorted(fa - fb), only_b=sorted(fb - fa)))
+        print(f"{lab}: {len(same)} of {len(common)} common files identical; differ {diff}; only a {sorted(fa - fb)}; only b {sorted(fb - fa)}", flush=True)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, f"bytes_{a.name}.json"), "w") as fp:
+        json.dump(res, fp, indent=1)
+
+
+def cmd_hist(a):
+    """History and constraint records after the restart time: rows of R1 against the same times of R0."""
+    res = {}
+    for f in ("mfc.sf.hst", "mfc.sf.con.hst"):
+        def rows(path):
+            out = []
+            with open(path) as fp:
+                for ln in fp:
+                    if ln.startswith("#") or not ln.strip():
+                        continue
+                    out.append(ln.rstrip("\n"))
+            return out
+        r0 = rows(os.path.join(a.full, f)); r1 = rows(os.path.join(a.cont, f))
+        t0 = {float(x.split()[0]): x for x in r0}
+        t1 = {float(x.split()[0]): x for x in r1 if float(x.split()[0]) > a.after + 1e-12}
+        both = sorted(set(t0) & set(t1))
+        same = sum(1 for t in both if t0[t] == t1[t])
+        res[f] = dict(rows_after=len(t1), matched_times=len(both), identical_text=same)
+        print(f, res[f], flush=True)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "hist_restart.json"), "w") as fp:
+        json.dump(res, fp, indent=1)
+
+
+def cmd_lean(a):
+    full = dumps(a.full)
+    res = []
+    for p in dumps(a.lean):
+        hl = ll.read_header(p)
+        match = [q for q in full if ll.read_header(q)["time"] == hl["time"]]
+        if not match:
+            continue
+        hf = ll.read_header(match[0])
+        _, fl = ll.read_dump(p, hl["names"])
+        _, ff = ll.read_dump(match[0], hl["names"])
+        cols = {nm: bool(np.array_equal(fl[nm].view(np.uint64), ff[nm].view(np.uint64))) for nm in hl["names"]}
+        res.append(dict(time=hl["time"], names=hl["names"], identical=cols, size_lean=os.path.getsize(p),
+                        size_full=os.path.getsize(match[0]), nvar_full=hf["nvar"]))
+        print(f"t={hl['time']}: {sum(cols.values())} of {len(cols)} columns byte-identical; size {os.path.getsize(p)} vs {os.path.getsize(match[0])}", flush=True)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "lean.json"), "w") as fp:
+        json.dump(res, fp, indent=1)
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -710,8 +893,14 @@ def main():
     q = sub.add_parser("cross"); q.add_argument("out"); q.add_argument("--run"); q.add_argument("--case", default="S2")
     q = sub.add_parser("con"); q.add_argument("out"); q.add_argument("--runs", nargs="+"); q.add_argument("--labels", nargs="+"); q.add_argument("--case", default="S2")
     q = sub.add_parser("m4"); q.add_argument("out"); q.add_argument("--runs", nargs="+"); q.add_argument("--labels", nargs="+")
+    q = sub.add_parser("bytes"); q.add_argument("out"); q.add_argument("--a", nargs="+"); q.add_argument("--b", nargs="+")
+    q.add_argument("--labels", nargs="+"); q.add_argument("--name", default="cmp"); q.add_argument("--after", type=float, default=None)
+    q = sub.add_parser("hist"); q.add_argument("out"); q.add_argument("--full"); q.add_argument("--cont"); q.add_argument("--after", type=float)
+    q = sub.add_parser("lean"); q.add_argument("out"); q.add_argument("--full"); q.add_argument("--lean")
+    q = sub.add_parser("tensor"); q.add_argument("out"); q.add_argument("--run"); q.add_argument("--twin")
     a = p.parse_args()
-    {"predict": cmd_predict, "slice": cmd_slice, "kicks": cmd_kicks, "cross": cmd_cross, "con": cmd_con, "m4": cmd_m4}[a.cmd](a)
+    {"predict": cmd_predict, "slice": cmd_slice, "kicks": cmd_kicks, "cross": cmd_cross, "con": cmd_con, "m4": cmd_m4,
+     "bytes": cmd_bytes, "hist": cmd_hist, "lean": cmd_lean, "tensor": cmd_tensor}[a.cmd](a)
 
 
 if __name__ == "__main__":
