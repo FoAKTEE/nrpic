@@ -415,3 +415,27 @@ is part of what R_rel measures, and R_rel^N (same particles) does not contain it
 - Step 3: M8. F256 at any point after step 1 (A8). A3 and M8b last.
 - If step 1 refutes A2's first part, L4, seed 2 at 0.028, A3 and M8b lose their purpose for the
   science question (10-19 card-h saved), and G3 reports the 0.014 band strain with its legs.
+
+**A11 (outcomes of step 0, 2026-12-01, lead of batch 46; no criterion is loosened; predictions and
+outcomes in `../g3/step01/JOURNAL.md`).**
+- RE-R (A1) passed: R_rel of a synthetic similar pair through the step-1 reader is 2e-15 (RE-R2:
+  0.1 to 3e-15) [VERIFIED, B-20261201-124722-8226f3c]; the 7e-12 of the first run was float64
+  cancellation in my synthetic 1 + h (B-20261201-124332-b13d2bc).
+- N6: the raw band power is exactly zero at t = 0 in both GR members, and P(0.028)/P(0.014) at equal
+  a is 19.5 to 16.4 over a = 1.27-3.53 (second order; no first-order leak of the scalar sector)
+  [VERIFIED, B-20261201-124340-b919c7c].
+- R^{N,wave} of A3, per mode (not per shell): -0.208, +0.013, -0.002, -0.035, -0.004, +0.164, +0.050
+  at a = 4, 8, 16, 25, 32, 49, 66; R^{N,qs} from the same script reproduces K5b within 0.002
+  [VERIFIED, B-20261201-124716-b4fcace]. The constant-source estimate of A3 (+0.158 at a = 16) is
+  WITHDRAWN: it put all of shell n at |k| = n k_f [JUDGEMENT on the cause]. The GR zero-shift pair
+  gives R_rel = -0.199, +0.023, +0.004 at a = 4, 8, 16, following R^{N,wave} within 0.011 [VERIFIED,
+  B-20261201-130237-fcf6527, figure in its rerun].
+- Amended rule of A3 (effective now): Delta R is taken against R^{N,wave}. The two references differ
+  by 0.008 at a = 16 (not 0.16), so A3's embargo on a = 16 is lifted; at a = 49 the GR value of
+  batch 45 (+0.179, members mixed in the shift) is matched by R^{N,wave} = +0.164: the excess there
+  is a propagation effect present with Newtonian sources, not a relativistic correction. The
+  science prediction of item 10 ("the first significant departure, if any, at a = 49-66") is
+  therefore expected to fail [JUDGEMENT]; it is judged on step 1 and A2 as written.
+- R_rel in the raw band is read only between members in the same shift gauge: batch 45's a = 25
+  value (+0.026: 0.028 at zero shift against 0.014 in the driver) is not used; the zero-shift pair
+  gives -0.074 there, and the driver pair (S-a against gd1) comes from step 1.
