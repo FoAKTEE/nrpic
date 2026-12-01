@@ -3493,3 +3493,25 @@ new directory), the venv of `wt/core` (numpy 2.2.6, SciPy 1.15.3, the versions o
   branch journal and are not rewritten.
 Refuted by any number outside the T3/T4 aggregates that differs (then the reader is not
 the one that ran, or a library differs), or by a flag other than these.
+
+### Outcome B2, part (16:41Z), run core-20261201-163809-2415c21 (62 s, one core)
+
+From the run's log, before the comparison: thirteen tests read and judged; **T2 did not run:
+`KeyError(0)`** in the corrected criterion of 30590b48 (`early = [x[1]/y[1] ... x[0]]` on
+rows that are dicts with keys `time`, `e`): the corrected T2 criterion was written after the
+battery and never executed. **B2b REFUTED for T2** (no flag at all); the other flags are as
+predicted: T0b, T1, T3, T4, T5, T6, T7, T8, T9, T10, L, B held; G not held (e_max
+3.84e-5 against its bound 1e-5, kept as written). B2a (numbers unchanged) is judged by
+`analysis/b48/compare_summaries.py` (registered next).
+
+### Prediction B3 (16:41Z), before the patched rerun
+
+Patch `analysis/b48/t_runs_t2_rows.patch` (one line: index the rows by `time` and `e`),
+applied to a second export `scratch/core/tmp/nt-701937c-p1/`; the same command as B2.
+Expect: T2 held with lattice_ratio_early between 8 and 24 (entry 5 of the branch journal:
+14 to 17 while the modes enter), lattice_e_max 2.3e-5 (<= 5e-5), lattice_e_end 2.53e-6 (<=
+5e-6), shells 2.9e-4, low shells 7.6e-6, lockstep 1.6e-4, lockstep ratio 15.98; every other
+leaf of summary.json identical to B2's, and every leaf of both identical to the first pass
+except the T3/T4 aggregates (equal-time dumps) and the new keys of the corrected criteria.
+Refuted by T2 not held, or by any other differing leaf. The patch goes to the branch's
+script at the merge (the release clerk or the next core session), with this run id.
