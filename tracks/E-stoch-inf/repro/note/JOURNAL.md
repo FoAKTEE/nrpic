@@ -733,3 +733,25 @@ undefined references or citations; one overfull box from the tensor-source equat
 was 5.36 MB; ghostscript /prepress made it larger (5.42 MB), /default with duplicate-image detection gives 4.80 MB
 (committed). Pages 1, 18 and 19 read (abstract, Sec. VII, Fig. 26 and its caption of four lines). Checker: no new hit in
 the edited lines (the old ones stand as accepted in the guide). Date line set to 1 December 2026.
+
+## Entry 37 (2026-12-01 16:20 PST, lead of E, batch 54): R22 predictions (G3 corrections of decision 0065 item 4; tensor section of item 5)
+
+Changes: ledger.py: the 19 checked rows of "Tail statistics" cite the fresh verifier of G3 (stage/G3/verifier/VERIFIER.md
+lines 100-118: yes or differs with its value), rows 180-182 stay "none" (not checked); row 163 names its lattice sum (the
+reference's at N_e; the box's own at N_f in the Check column); new row: the verifier's mesh check of seed 20262000 (run
+E-20261201-233212-8685893, resolution_amp.json, 128^3 against 160^3 at s = 1 and 1/2); group caption without "no
+independent check yet". Tensor group: caption names release 0.11; T3 row split (checker to t = 5.01; the G2T verifier's
+20 dumps 0.2413-0.2797 with the failing t = 5.25); three rows from the G2T gate review (R1 tensor-only amplitude factor,
+R2 tensor-only and scalar-only mesh ratios, run E-20261201-230809-689017e). main.tex: Sec. "Width and tail shape": (V)
+stated as failed as written with no statement of agreement, disagreement or cause; the mesh dependence; "lies within"
+qualified (composite reference only; the paired run's widest window, 0.99998 of the sum, stays below the lattice 1.00157:
+r39.json of E-20261201-134431-f4001b0, read by me); the three steps that come first. Sec. "What the comparison does not
+yet cover": one mesh, box and band named; 1.1 per cent; the verifier's check and what it did not check. Tensor section and
+abstract: release, no "development version", T8(b) failed as written, the momentum residual measured and not derived, no
+twin-ratio statement, the four steps before a non-linear tensor result (decision 0065 item 3).
+Predictions for R22 (run_all, 2 cores, about 2 min): checks.json all true; every quoted line and every verifier line found
+(the script stops otherwise); ledger.csv equal to R21's up to the run's own id except the changed check cells of the 22
+tail rows, the changed label of row 163, the new mesh row (2.713e-03, 2.162e-03; 2.649e-03, 2.098e-03), the tensor
+caption and the four new or relabelled tensor rows; every figure PNG byte-identical to R21's. Compile: no undefined
+references or citations, 39 or 40 pages, PDF under 5 MB after ghostscript. Refuted by a stopped script, a changed figure,
+or a ledger difference outside the rows named.
