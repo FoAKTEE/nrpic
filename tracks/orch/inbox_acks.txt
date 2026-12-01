@@ -211,3 +211,4 @@ tracks/C-sidm/outbox/20261201T133550Z__to-orch__batch46-finder-grid-meshb-queued
 tracks/D-bh-dress/outbox/20261201T133709Z__to-orch__g3-mesh-leg-read-and-a6-reading.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
 tracks/kb/outbox/20261201T134554Z__to-orch__future-work.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
 tracks/E-stoch-inf/outbox/20261201T135252Z__to-orch__g3-128-pairs-r39-tensor-check.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/core/outbox/20261201T143240Z__to-orch__noise-tensor-branch-ready.md	2026-12-01T14:37:41Z	batch 47 read; rulings in decision 0060
