@@ -218,7 +218,7 @@ def p_staro(k):
 
 def sigma_cont(k1, k2, n=200000):
     lk = np.linspace(math.log(k1), math.log(k2), n)
-    return float(math.sqrt(np.trapz(p_staro(np.exp(lk)), lk)))
+    return float(math.sqrt(np.trapezoid(p_staro(np.exp(lk)), lk)))
 
 
 def part_c():
@@ -279,7 +279,7 @@ def figure(A, ratios, B, Ckk, Ccum, path):
     figstyle.use_style()
     pal = figstyle.PAL
     fig, axs = plt.subplots(2, 2, figsize=(figstyle.FULL_WIDTH, 6.0))
-    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.08, top=0.97, wspace=0.28, hspace=0.30)
+    fig.subplots_adjust(left=0.09, right=0.92, bottom=0.08, top=0.97, wspace=0.30, hspace=0.30)
     cols = figstyle.series_colors(4)
     ax = axs[0, 0]
     for c, N in zip(cols, (32, 64, 128, 256)):
@@ -300,12 +300,13 @@ def figure(A, ratios, B, Ckk, Ccum, path):
         ax.loglog(rr[:, 1], rr[:, 2], "o-", ms=2, color=c, label=key)
     ax.axhline(4096, color=pal["blue"], lw=0.8, ls="--")
     ax.axhline(64, color=pal["red"], lw=0.8, ls="--")
-    ax.text(0.04, 4096 * 1.3, r"$2^{12}$", color=pal["blue"], fontsize=8)
-    ax.text(0.04, 64 * 1.3, r"$2^{6}$ (plan F1-a)", color=pal["red"], fontsize=8)
+    ax.text(0.3, 4096 * 0.75, r"$2^{12}$", color=pal["blue"], fontsize=8)
+    ax.text(0.3, 64 * 1.2, r"$2^{6}$ (plan F1-a)", color=pal["red"], fontsize=8)
+    ax.set_ylim(40, 8000)
     ax.set_xlabel(r"$kh$ on the coarser mesh")
     ax.set_ylabel("leaked power, coarse / fine")
-    ax.legend(frameon=False, fontsize=7, loc="lower left")
-    ax.text(0.04, 0.92, "(b) mesh ratio at fixed $k$", transform=ax.transAxes, fontsize=8)
+    ax.legend(frameon=False, fontsize=7, loc="center left")
+    ax.text(0.04, 0.06, "(b) mesh ratio at fixed $k$", transform=ax.transAxes, fontsize=8)
     ax = axs[1, 0]
     b = B[256]
     nn = np.arange(1, b["nmax"] + 1)
