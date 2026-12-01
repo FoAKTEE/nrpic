@@ -1719,3 +1719,39 @@ guard stop); L0b (i) holds (<alpha>/a = 1.0005 at t = 8); L0b (ii) REFUTED, indi
 inference of the entry 2026-11-28 10:58 that "the band strain's 36 per cent gauge dependence is
 almost all coordinate" is withdrawn (scope/SCOPE_G3.md A4). Step-1 runs q0118-q0121 are queued
 under this package (scope/SCOPE_G3.md A2, A10).
+
+## 2026-12-01 04:39 PST (lead of batch 46): 256^3 data at eight per cell, I1-I4 judged; M8 queued
+
+B-20261128-030420-33ccdca ended with exit 0 at 2026-11-29T22:00:26Z (run.log; `L=8 done in
+154566 s`); closed with nrpic-run finish in this session. Outcomes against the entry 2026-11-27
+19:02 (numbers from `$S/B-20261128-030420-33ccdca/gr_L8_n256/meta.json` and `id.json`):
+- I1 HOLDS: mesh_modes_kept 146; sigma1_realized 0.01234302053198381 against 0.012343020531983813
+  of the 128^3/8 ppc data B-20261124-135029-3fe13f6 (relative difference 3e-16).
+- I2 HOLDS: max_hamiltonian_residual 3.28e-11 (< 1e-10); max_momentum_residual 6.699e-7 (the
+  modes' value 6.69e-7).
+- I3 HOLDS: N_particles 134217728 = 2^27; meta's mass_min/max_over_mean 0.99841/1.00116 (within
+  2e-3 of one). The id.json fields of the same names (0.92705/1.11334, the per-particle rest mass
+  over its mean) equal those of the 128^3/8 ppc data (0.92705/1.11333) and are not the quantity
+  of I3; recorded so that a reader does not take them for a refutation.
+- I4 HOLDS: 154566 s = 42.9 h on one core (30-55 h); no memory failure.
+The data are one realisation with q0060 and the 128^3 members. M8 is queued now (task of batch
+46 and HANDOFF of batch 45; scope/SCOPE_G3.md A10 puts M8 at step 3, and A10's last item keeps M8
+whatever step 1 shows, so queueing it beside step 1 changes no decision of the scope).
+Entry: q0060's deck and options exactly (dumps and restarts every 1.0 in t, 256^3 mesh in
+128^3 blocks, Gamma driver 0.75, eta 1, shift and lapse advected), the two files of this run,
+card build of release core-v0.9 (scope item 9; uniform mesh: the bytes of v0.8 and v0.10 for
+this deck), chain, `--gpu-hours 20` (the refutation bound of item 9), priority 2, production,
+preregistered at scope section 13. Disk: about 0.64 TB (22 particle dumps of 9.7 GB, Z4c dumps
+75 GB as q0060, 22 restart files of about 16 GB); /data had 7.3 TB free at 04:37. Restarts every
+1.0 in t are about 33 min of card time apart (12.2 card-h over 21.9 in t, mem_fit), longer than
+the ten minutes of the machine rule; from release core-v0.7 a preempted segment writes a restart
+on SIGTERM, which is what the chain relies on (as q0060 did) [JUDGEMENT; a failure of that write
+for a 16 GB file inside 30 s is possible and would show as a lost segment in chain/events.log].
+Predictions K1-K3 stand as written on 2026-11-27 19:02 (K1 peak card memory 40-48 GiB, a = 143
+without a guard stop, K_max < 0 after t = 9; K2 band strain within 2 per cent of q0060 at every
+common dump to a = 132; K3 halo counts above 100 m_N against q0060 within 2 sqrt(N) + 2 at
+a = 64, 81, 100, 121, 132, the deliberate null). Added now, from scope G3-2 and A1: the exact
+per-mode band power of M8 against q0107 (128^3, 8 ppc, same gauge) within 0.97-1.03 in amplitude
+to a = 132; refuted above 5 per cent at any of a = 64, 100, 132, and then the mesh error is quoted
+as that difference with no order. Card time E2' (replacing E2): 8.0-16.4 card-h (mem_fit band);
+refuted above 20.
