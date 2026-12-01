@@ -90,3 +90,24 @@ references of the same particles (quasi-static and wave), per amplitude and gaug
 - Early epochs (a = 4-16) are a check of units: the GR and Newtonian bands agree within 15 per cent
   in both gauges (G3-8's zero-shift comparison found 9-13 per cent at 6 <= a <= 20); refuted above
   30 per cent (then the normalisations differ and A-1, A-2 are void).
+
+## 2026-12-01 06:28 PST: outcomes G-a to G-d (B-20261201-141359-c3ea71b, 139 dumps, 42 with the corrected strain; own_band.png looked at)
+
+- G-a HOLDS: R_rel of the eta-1 pair (S-a at a, gd1 at 2a; raw exact band) with my reader:
+  -0.1990, +0.0219, +0.0016, -0.0593, -0.0381, +0.1791, +0.0050 at a = 4, 8, 16, 25, 32, 49, 66;
+  own minus lead within 0.0009 (largest at a = 8). Zero-shift pair: -0.1988, +0.0234, +0.0040,
+  -0.0735 at a = 4-25, own minus lead within 0.0005.
+- G-b HOLDS: R_rel(eta 2) - R_rel(eta 1) = +0.0002, +0.0002, +0.0006, +0.0010, +0.0008, +0.0008,
+  -0.0017. Band ratio eta 2/eta 1 at 0.014 and equal a (raw): 0.9976-1.0011 over a = 16-132.
+- G-c HOLDS: R_l (L1'/gd1) raw 1.0050, 0.9651, 0.9798, 1.0017, 0.9995, 1.0012, 0.9984 and
+  corrected 0.9793, 0.9681, 0.9818, 0.9987, 0.9978, 0.9997, 1.0003 at a = 16, 25, 32, 49, 64, 100,
+  132; own minus lead within 0.0005 everywhere. So L2 (outside 0.98-1.02 at a = 16 corrected and
+  a = 25 both; nothing beyond 5 per cent) and L3 (|R_l - 1| <= 0.0003 at a = 100, 132 corrected)
+  read as the lead read them.
+- G-d HOLDS: q(0.028, a)/q(0.014, 2a) - 1 = -0.019, +0.100, -0.059, +0.008, +0.028, -0.012, -0.086
+  (q from 1.306 to 1.469), and R_rel through (files' form)/(c_f a) differs from the exact one by
+  -0.008, +0.050, -0.030, +0.004, +0.013, -0.007, -0.044. The files' form itself gives R_rel =
+  -0.44 to -0.17 (the 2^(-1/2) offset of B1). A1's withdrawal of both forms is needed: the second
+  form alone would have moved R_rel by up to 0.05, the size of the residual it is meant to judge.
+- Residual against the lead's R^{N,wave} with my GR numbers: Delta R = +0.009, +0.009, +0.004,
+  -0.024, -0.034, +0.015, -0.045 (the lead: +0.009, +0.008, +0.004, -0.024, -0.034, +0.015, -0.045).
