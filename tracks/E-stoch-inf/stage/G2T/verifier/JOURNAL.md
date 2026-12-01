@@ -104,3 +104,49 @@ s); even part (dM(1) + dM(-1))/2 = tensor x tensor (s^2).
 - Meaning, predicted: the tensor-induced momentum violation is second order, about h^2 relative to the first-order
   fields, so a tensor result at first order (spectra, r) is untouched at the 1e-5 level, while any second-order
   tensor statement (induced tensors, tensor-scalar correlations) carries a violation of its own order.
+
+## Entry 4 (13:23 PST): outcomes of P1d, P1a-c, P2a-d, W3 and P4a
+
+Runs: analytic tests E-20261201-211525-7b1cb05; W1-W3 E-20261201-211941-e079904 (`w123.json`, figures fig_w1-3
+looked at); own linear reference E-20261201-212203-22d634c (`v1lin.json`, fig_v1lin looked at).
+- P1d HELD: three Random123 known-answer vectors and 200 of 200 numpy.random.Philox calls agree word for word; the AGM
+  logarithm differs from numpy.log by at most 1.0e-13 in the normals (V2). V3-V6 held: polarisation identities 1.8e-15;
+  Fourier round trip 1.4e-15; TT reader recovers planted amplitudes to 1.9e-15, scalar and vector fields put 2e-32 of
+  their power into TT; R_lin by real-space stencils equals the symbol formula within 1.9e-13 (stencil vector), and
+  misses by 1.3e-2 with the continuum vector (the control fails as it should).
+- P1a HELD: At_ij of dump 0 within 2.7e-15 to 3.4e-15 of rms in all six components.
+- P1b HELD as predicted: off-diagonal gt within 2.3e-15 of rms h; diagonal gt 4.4e-16 absolute (2 ulp(1)) = 5.3e-10
+  of rms h, so T1(a) as written fails for the diagonal and holds under A1.
+- P1c: the kick field T^h with the record's S_h HELD (2.5e-15 at dump 0, 3.1e-15 at dump 1, T^h_zz = -xx - yy
+  2.4e-15). My own S_h FAILED as predicted-refuted: 2.2e-4 relative. Cause found by a check that could have failed:
+  the .tmodes header's eps2 is -dln eps1/dN (header -0.0221331, my background +0.0221331 for dln eps1/dN at t*,
+  v1lin (a)); the interface does not state the sign. With that reading my S_h equals the record within 9.0e-16.
+  Not a defect of the code [JUDGEMENT]; a missing sentence in `noise_tensor.md` section 5.
+- P2a HELD: odd M absolute rms 6.9e-16 (t = 0) to 2.2e-14, s = 1 over s = 1e-3 at most 1.76 (A2's factor 2 holds,
+  with little margin); relative to my rms(qh At) 1.6e-9 at t = 0 rising to 1.8e-4 at t = 8.5 (T3(i) as written fails).
+- P2b HELD: least-squares factor odd H / R_lin = 1.0000 (0.934 at t = 0, where both sit near rounding); the
+  remainder is under 1e-3 of rms odd H only for 1.03 <= t <= 6.04 (T3(iii) as written fails at t <= 0.79 and t >=
+  6.28); A3 holds at all 35 dumps (remainder at s = 1 and s = 1e-3 equal within a factor 2).
+- P2c: E[H] ratio 0.2483-0.2554 at the 15 dumps after t = 0 above 10 floors (HELD); E[M] 0.2413-0.2797 at 20 such
+  dumps, t = 5.25 (0.2797, 10.6 floors) outside [0.24, 0.26] (one failure under A4, as the checker recorded); without
+  P0 subtracted E[H] ratio 1.00-1.75 and E[M] 0.24-1.05 (as written: FAILED, as predicted).
+- P2d HELD: |det gt - 1| <= 1.3e-15, |gt^ij At_ij| <= 6.5e-16 max|At|, TT fraction of odd gt 1 - 2e-16 over the mode
+  set and no power outside it (1e-15). Odd divergence absolute: equal at s = 1 and 1e-3 after t = 0 (factor <= 1.05);
+  at t = 0 it is 1.3e-11 of my rms(qh At) at s = 1 and 1.6e-14 at s = 1e-3, so it is not first order (it would be
+  equal in relative terms); my scale gives 1.3e-11 where the checker reports 9.6e-13 with its own scale definition.
+- W3 / T10: z = +0.844 at the end (HELD, as predicted). The 1e-4 clause depends on what "the realisation's own lattice
+  sum" means: with the lattice mode functions (my y_n, run 212203) the mesh variance is within 4.5e-5 after t = 0.25
+  (2.4e-5 at the end): HELD; with the continuum mode functions W h_q of the record it is 1.8e-4 (with mine 2.1e-4):
+  FAILED as I had predicted it (I wrote "own sum (record h, W)" within 1e-4). The difference is the stencil dispersion
+  of the top shells under `noise_tensor_mode_eq = shells` (interface 3.4), not normalisation (the refutation bound
+  1e-3 is not reached either way).
+- P4a HELD: my mode functions at t* against the mode files: |h| 1.2e-7, h'/h 2.5e-7, |R| 2.2e-7, R'/R 8.6e-7.
+
+## Entry 5 (13:26 PST): prediction for item (4), card run E-20261201-153921-9bc2b1f member SR128T, one quantity
+
+Quantity: T8(a) at the last dump (t = 8.5): per shell the mesh Delta[h^TT] (my TT reader, stencil polarisations) over
+the realisation's linear spectrum (the .tmodes record's W h of that dump x my own Philox draws), and e per mode.
+Prediction: |ratio - 1| <= 1e-4 at every shell with |n|^2 <= 256 (k dx <= pi/4, dispersion tiny), at most 1e-2 at
+the top shells (stencil dispersion of the `shells` mode equation at k dx = pi/2: 1.8 per cent in k^2, a frozen
+amplitude moved by a few 1e-3); box variance of the trace-free gt over the realisation's own (continuum) sum within
+5e-4. Refuted: any low shell beyond 1e-3 (normalisation, draws or polarisation of the card build differ).
