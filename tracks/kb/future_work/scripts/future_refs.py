@@ -157,7 +157,7 @@ def sra_step(a, b, t, y, h, I1, I10, tab):
 
 
 def strong_test(M=4000, T=1.0, gamma=2.0, b0=0.5, beta=0.5, kfine=14, levels=(3, 4, 5, 6, 7, 8, 9),
-                seed=20261201):
+                seed=20261201, nonlin=0.0):
     rng = np.random.default_rng(seed)
     nf = 2 ** kfine
     hf = T / nf
@@ -168,14 +168,19 @@ def strong_test(M=4000, T=1.0, gamma=2.0, b0=0.5, beta=0.5, kfine=14, levels=(3,
     tf = np.arange(nf) * hf
     b = lambda t: b0 * (1.0 + beta * np.sin(2.0 * math.pi * t))
     db = lambda t: b0 * beta * 2.0 * math.pi * np.cos(2.0 * math.pi * t)
-    a = lambda t, x: -gamma * x
+    a = lambda t, x: -gamma * x - nonlin * x ** 3
     x0 = 1.0
     # exact: X(T) = e^{-gamma T} x0 + int g(s) dW, g(s) = e^{-gamma (T-s)} b(s); g linearised per fine step
     g = np.exp(-gamma * (T - tf)) * b(tf)
     dg = np.exp(-gamma * (T - tf)) * (gamma * b(tf) + db(tf))
-    Xex = math.exp(-gamma * T) * x0 + (g[:, None] * dW + dg[:, None] * dZ).sum(axis=0)
     tab_flip = dict(SRA_PRINTED)
     tab_flip["beta2"] = [-1.0, 1.0, 0.0]
+    if nonlin == 0.0:
+        Xex = math.exp(-gamma * T) * x0 + (g[:, None] * dW + dg[:, None] * dZ).sum(axis=0)
+    else:   # no closed form: the reversed-sign SRK on the fine grid (its own error ~ hf^1.5)
+        Xex = np.full(M, x0)
+        for j in range(nf):
+            Xex = sra_step(a, b, tf[j], Xex, hf, dW[j], hf * dW[j] - dZ[j], tab_flip)
     res = {"EM": [], "RK4_held": [], "SRA_printed": [], "SRA_beta2_flipped": [], "h": []}
     for L in levels:
         n = 2 ** L
@@ -213,6 +218,12 @@ def strong_test(M=4000, T=1.0, gamma=2.0, b0=0.5, beta=0.5, kfine=14, levels=(3,
 def strong_test_constb(**kw):
     kw = dict(kw)
     kw["beta"] = 0.0
+    return strong_test(**kw)
+
+
+def strong_test_nonlin(**kw):
+    kw = dict(kw)
+    kw["nonlin"] = 1.0
     return strong_test(**kw)
 
 
@@ -261,7 +272,7 @@ def main():
 
     # A5: USR-type spectra
     Pst = starobinsky()
-    kst = np.exp(np.linspace(math.log(0.05), math.log(40.0), 120))
+    kst = np.exp(np.linspace(math.log(0.01), math.log(40.0), 140))
     Pk = Pst(kst)
     om_st = omega_numeric(Pst, kst)
     res["A5_starobinsky_Pzeta_max"] = float(Pk.max())
@@ -272,13 +283,13 @@ def main():
     res["A5_starobinsky_Omega_at_k20"] = float(om_st[np.argmin(np.abs(kst - 20.0))])
     res["A5_starobinsky_Omega_over_0p8222PUV2_at_k20"] = float(
         res["A5_starobinsky_Omega_at_k20"] / (0.8222 * res["A5_starobinsky_Pzeta_UV"] ** 2))
-    kdip = np.exp(np.linspace(math.log(0.05), math.log(3.0), 4000))
+    kdip = np.exp(np.linspace(math.log(1e-3), math.log(3.0), 8000))
     pd_ = Pst(kdip)
     jmin = int(np.argmin(pd_[: np.argmax(pd_)]))
     res["A5_starobinsky_dip_k"] = float(kdip[jmin])
     res["A5_starobinsky_dip_over_PIR"] = float(pd_[jmin] / 8.5e-10)
     # local slope between dip and first maximum
-    sel = (kdip > kdip[jmin] * 1.5) & (kdip < 0.6 * kdip[np.argmax(pd_)])
+    sel = (kdip > kdip[jmin] * 3.0) & (kdip < 0.5 * kdip[np.argmax(pd_)])
     res["A5_starobinsky_max_local_slope"] = float(np.max(np.gradient(np.log(pd_[sel]), np.log(kdip[sel]))))
 
     # Part B
@@ -289,8 +300,12 @@ def main():
     res["B_timedep_b_slopes"] = sb
     res["B_const_b_errors"] = rc
     res["B_const_b_slopes"] = sc
+    rn, sn = strong_test_nonlin(M=M)
+    res["B_nonlin_errors"] = rn
+    res["B_nonlin_slopes"] = sn
     res["B_note"] = ("strong error E|X_N - X(T)| over M paths; slopes fitted on the five finest levels; "
-                     "gamma = 2, b0 = 0.5, beta = 0.5 (time-dependent) or 0 (constant), T = 1, fine level 2^14")
+                     "gamma = 2, b0 = 0.5, beta = 0.5 (time-dependent) or 0 (constant), T = 1, fine level 2^14; "
+                     "nonlin: drift -2x - x^3, beta = 0.5, reference = reversed-sign SRK on the fine grid")
 
     with open(os.path.join(a.out, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
@@ -343,13 +358,14 @@ def main():
     for kk, c in cols.items():
         ax.loglog(rb["h"], rb[kk], "o-", color=c, ms=3, label=f"{kk}: slope {sb[kk]:.2f}")
         ax.loglog(rc["h"], rc[kk], "x:", color=c, ms=3)
+        ax.loglog(rn["h"], rn[kk], "s--", color=c, ms=2, alpha=0.6)
     hh = np.array(rb["h"])
     ax.loglog(hh, 0.5 * rb["EM"][-1] * (hh / hh[-1]), **fs.GUIDE)
     ax.loglog(hh, 0.5 * rb["SRA_beta2_flipped"][-1] * (hh / hh[-1]) ** 1.5, color="k", lw=1.0, ls="-.")
     ax.set_xlabel(r"step $h$")
     ax.set_ylabel(r"strong error $\langle|X_N-X(T)|\rangle$")
     ax.legend(frameon=False, fontsize=6.5)
-    ax.set_title("(d) strong order, additive noise (x: constant $b$)", fontsize=9)
+    ax.set_title("(d) strong order (o: b(t); x: const b; s: cubic drift)", fontsize=9)
     fs.save(fig, os.path.join(a.out, "fig_future_refs"))
     return 0
 

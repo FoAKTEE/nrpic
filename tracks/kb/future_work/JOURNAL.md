@@ -115,3 +115,21 @@ Predictions:
   held increments 1.0 +- 0.15, SRK as printed 1.0 +- 0.2, SRK with beta^(2) reversed 1.5 +- 0.2.
   Refuted (my sign reading wrong) if the printed SRK shows 1.5.
 - R-B2 (constant b). Both SRK variants coincide and show 1.5 +- 0.2; EM and RK4-held 1.0 +- 0.15.
+
+## Entry 2 (2026-12-01 05:50 PST): smoke run (not used); script changes; added prediction R-B3
+
+A smoke run of `future_refs.py --quick` (800 paths) went to scratch/kb/tmp/smoke_fw before
+registration. It is not used for any number; it is recorded because it changed the script:
+- the dip of the Starobinsky spectrum lies below k = 0.05 k0, the lower end of my dip search, so
+  the search range was extended to 1e-3 k0 and the slope window moved to [3 k_dip, 0.5 k_max]
+  ("once transients have died down", 1811.11158 L111); the spectrum grid now starts at 0.01 k0;
+- the smoke numbers already showed that the tail formulas of 2109.01398 (R-A4) and the Pi-Sasaki
+  peak value (R-A3) do not match my KT-normalised integrals in amplitude (ratios about 0.21 and
+  0.26, and 0.83), while A1 (1e-13) and A2 (0.82224356 vs 0.82224357) match. Predictions R-A3 and
+  R-A4 are left as written; the registered run decides them.
+- the SRK with reversed beta^(2) showed slope about 2 on the linear problem, above my 1.5: a linear
+  drift can hide the leading error term. Added a nonlinear case.
+New prediction, written before the registered run:
+- R-B3 (drift -2x - x^3, b(t) as R-B1; reference = reversed-sign SRK on the fine grid 2^14):
+  EM 1.0 +- 0.15, RK4-held 1.0 +- 0.15, SRK as printed 1.0 +- 0.2, SRK reversed between 1.3 and 2.1.
+  Refuted (for the printed table) if the printed SRK reaches 1.3 or more.
