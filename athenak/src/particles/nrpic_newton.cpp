@@ -285,8 +285,10 @@ void Particles::NrpicNewtonInitialize() {
   NrpicRemoveFlagged();
   e_prev_valid = false;
   tm_prev_valid = false;
+  // a continued run: level caps of the dump from the restart file (nrpic_depstate.cpp)
+  const bool caps_restart = NrpicDepStateApply();
   NrpicDepositSources();
-  if (nropt.deposit_adaptive) {
+  if (nropt.deposit_adaptive && !caps_restart) {
     NrpicDepositSources();
   }
   NrpicFilterSources();

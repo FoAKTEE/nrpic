@@ -303,6 +303,7 @@ void Particles::NrpicInit(ParameterInput *pin) {
     nropt.deposit_fine = pin->GetBoolean("particles", "deposit_fine_shape");
   }
   NrpicRegionInit(pin);
+  NrpicDepStateInit(pin);   // badmetric_max, interp_lapse_bound (nrpic_depstate.cpp)
   NrpicKickInit(pin);       // test kick with reproducible random numbers
   NrpicCollideInit(pin);    // Monte Carlo collisions
   NrpicAccInit(pin);        // accretion diagnostics
@@ -490,6 +491,11 @@ TaskStatus Particles::NrpicPush(Driver *pdriver, int stage) {
     proto.ncell[0] = indcs.nx1 + 2*indcs.ng;
     proto.ncell[1] = indcs.nx2 + 2*indcs.ng;
     proto.ncell[2] = indcs.nx3 + 2*indcs.ng;
+    if (nropt.interp_lapse_bound) {       // <particles> interp_lapse_bound
+      proto.bound_alp = true;
+      proto.p1 = met1;
+      proto.p0 = metric_is_static ? met1 : met0;
+    }
   }
 
   int nun = 0, mxit = 0;
@@ -663,7 +669,8 @@ void Particles::NrpicAssignBlocks() {
 //----------------------------------------------------------------------------------------
 //! \fn  void Particles::NrpicRemoveFlagged
 //! \brief removes particles with negative grid ID (-1 left the mesh; excised: -2 lapse
-//! threshold, -3 inside a horizon, -4 state not finite) and compacts the particle
+//! threshold, -3 inside a horizon, -4 state not finite, -5 no finite Lorentz factor
+//! from the metric at the particle, set by the deposit) and compacts the particle
 //! arrays, keeping the order of the remaining particles
 
 void Particles::NrpicRemoveFlagged() {
@@ -776,9 +783,14 @@ void Particles::NrpicDepositSources() {
   // deposit selects the representation level of each particle.  It is not available
   // for the first deposit on a new mesh, which then uses the lowest allowed level.
   const bool adaptive = nropt.deposit_adaptive;
-  const bool have_prev = adaptive && e_prev_valid;
+  // ... or it was read from a restart file (nrpic_depstate.cpp): the first deposit of a
+  // continued run takes the caps of the last deposit before the dump from it
+  const bool prev_loaded = adaptive && e_prev_loaded;
+  const bool have_prev = adaptive && (e_prev_valid || prev_loaded);
+  e_prev_loaded = false;
+  e_prev_used = have_prev;
   auto ep = e_prev;
-  if (have_prev) {
+  if (have_prev && !prev_loaded) {
     auto mm = met1;
     const int nb1 = pmy_pack->nmb_thispack - 1;
     par_for("nrpic_eprev", DevExeSpace(), 0, nb1, indcs.ks, indcs.ke, indcs.js, indcs.je,
@@ -867,6 +879,13 @@ void Particles::NrpicDepositSources() {
       Real gi[3][3], uup[3];
       nrpic::Inv3Sym(ap.g, gi);
       const Real wrel = nrpic::LorentzFactor(gi, up, uup);
+      // no finite Lorentz factor from the metric reconstructed here (not positive
+      // definite or not finite, inside a collapse the mesh does not resolve): the
+      // particle deposits nothing and is removed behind the loop (NrpicBadMetricRemove)
+      if (!newton && !(wrel > 0.0 && wrel < 1.0e300)) {
+        pi(PGID,p) = -5;
+        return;
+      }
       const Real W = newton ? 1.0 : wrel;
       lsmw += mp*W;
 
@@ -1042,6 +1061,15 @@ void Particles::NrpicDepositSources() {
               floor((yf - 0.5*h[1] - sz(mb).x2min)/sz(mb).dx2 + 0.5));
           const int k0 = ks + static_cast<int>(
               floor((zf - 0.5*h[2] - sz(mb).x3min)/sz(mb).dx3 + 0.5));
+          // A lattice cell beside a linear cloud gets a share that sums to zero, one
+          // half of a scheme whose other half is the share of the clouds that own the
+          // cell on the SAME lattice.  That is so only when this lattice is the one
+          // of the level cap, on which the clouds of every finer block are held.  A
+          // cloud on a coarser lattice than the cap meets a finer block whose own
+          // clouds lie on the finer lattice: nothing would cancel the share there
+          // (a dipole of +-1/8 in the two fine cells next to a level face that is not
+          // capped), so the cell beside the cloud is left alone.
+          if (!own && ldep != lcap) continue;
           if (fine_shape && nsub <= 32) {
             // <particles> deposit_fine_shape: inside a lattice cell of the cloud the
             // weight follows the assignment function instead of being the same in every
@@ -1132,6 +1160,7 @@ void Particles::NrpicDepositSources() {
   }
   thread_dep.End(dep);
   if (nr_multirank) { NrpicMpiDepositRemote(); }     // several ranks: clouds across them
+  if (!newton) { NrpicBadMetricRemove(); }   // particles flagged above (nrpic_depstate.cpp)
 
   // Compensation of the cloud (deposit_comp_c = c > 0): one pass (-c, 1+2c, -c)^3 over
   // the deposited densities.  A cloud of second moment s^2 dx^2 per direction lowers a
@@ -1142,9 +1171,13 @@ void Particles::NrpicDepositSources() {
   // into, and not on the sources: the division by sqrt(gamma) that follows is local, so
   // a pass after it would leave the part of the density that follows sqrt(gamma)
   // smoothed.
+  // On a mesh with refinement the pass is always taken in flux form, also the plain
+  // one (no fourth-order term, no limiter), which the product form serves on a uniform
+  // mesh: only the flux form can be made conservative across the faces between levels
+  // (NrpicCompensateLevelFaces).
   if (nropt.deposit_comp_c > 0.0) {
-    if ((nropt.deposit_comp_limit > 0.0 || nropt.deposit_comp_c2 != 0.0) &&
-        pmy_pack->pmesh->three_d) {
+    if ((nropt.deposit_comp_limit > 0.0 || nropt.deposit_comp_c2 != 0.0 ||
+         pmy_pack->pmesh->multilevel) && pmy_pack->pmesh->three_d) {
       NrpicCompensateLimited(nropt.deposit_comp_c, nropt.deposit_comp_c2,
                              nropt.deposit_comp_limit);
     } else {
@@ -1312,7 +1345,9 @@ void Particles::NrpicFilterPass(const Real w0, const Real w1) {
 //! source component at that face.  In smooth flow theta = 1 and the result is the plain
 //! pass (the three directions applied in turn equal the product stencil); with
 //! lim <= 1/6 the energy density stays positive.  The sums over the mesh are conserved.
-//! One ghost exchange serves the three directions (two ghost layers are used).
+//! One ghost exchange serves the three directions (two ghost layers are used) on a
+//! uniform mesh; with refinement there is one exchange per direction, and the flux
+//! through a face between levels is that of the fine side for both sides.
 
 void Particles::NrpicCompensateLimited(const Real c, const Real c2, const Real lim) {
   Mesh *pm = pmy_pack->pmesh;
@@ -1328,23 +1363,34 @@ void Particles::NrpicCompensateLimited(const Real c, const Real c2, const Real l
   const Real q = c2/16.0;
   const bool limit = (lim > 0.0);
 
-  if (pm->multilevel) {
-    pm->pmr->RestrictCC(tmu, coarse_tm);
-  }
-  (void) pbval_tm->InitRecv(Tmunu::N_Tmunu);
-  (void) pbval_tm->PackAndSendCC(tmu, coarse_tm);
-  (void) pbval_tm->ClearSend();
-  (void) pbval_tm->ClearRecv();
-  (void) pbval_tm->RecvAndUnpackCC(tmu, coarse_tm);
-  if (pm->multilevel) {
-    pbval_tm->FillCoarseInBndryCC(tmu, coarse_tm);
-    pbval_tm->ProlongateCC(tmu, coarse_tm);
-  }
+  auto exchange = [&]() {
+    if (pm->multilevel) {
+      pm->pmr->RestrictCC(tmu, coarse_tm);
+    }
+    (void) pbval_tm->InitRecv(Tmunu::N_Tmunu);
+    (void) pbval_tm->PackAndSendCC(tmu, coarse_tm);
+    (void) pbval_tm->ClearSend();
+    (void) pbval_tm->ClearRecv();
+    (void) pbval_tm->RecvAndUnpackCC(tmu, coarse_tm);
+    if (pm->multilevel) {
+      pbval_tm->FillCoarseInBndryCC(tmu, coarse_tm);
+      pbval_tm->ProlongateCC(tmu, coarse_tm);
+    }
+  };
+  exchange();
 
-  // directions in turn; the ranges shrink so that every pass finds its neighbours
+  // Directions in turn.  On a uniform mesh one exchange serves the three: the ranges
+  // shrink so that every pass finds its neighbours, the earlier passes having acted in
+  // the ghost cells too.  On a mesh with refinement the ghost cells are filled again
+  // before the passes along x2 and x3: the pass of a block in its ghost cells is not the
+  // pass of its neighbour where the neighbour's cell lies at a level face (corrected
+  // there, NrpicCompensateLevelFaces) or where the ghost cells were prolongated, and
+  // two blocks of one level would then disagree on the flux through their common face.
+  const bool ml = pm->multilevel;
   for (int dir=0; dir<3; ++dir) {
-    const int kl = (dir < 2) ? ks - 2 : ks, ku = (dir < 2) ? ke + 2 : ke;
-    const int jl = (dir < 1) ? js - 2 : js, ju = (dir < 1) ? je + 2 : je;
+    if (ml && dir > 0) { exchange(); }
+    const int kl = (dir < 2 && !ml) ? ks - 2 : ks, ku = (dir < 2 && !ml) ? ke + 2 : ke;
+    const int jl = (dir < 1 && !ml) ? js - 2 : js, ju = (dir < 1 && !ml) ? je + 2 : je;
     const int di = (dir == 0) ? 1 : 0, dj = (dir == 1) ? 1 : 0, dk = (dir == 2) ? 1 : 0;
     par_for("nrpic_complim", DevExeSpace(), 0, nmb1, 0, nv1, kl, ku, jl, ju, is, ie,
     KOKKOS_LAMBDA(const int m, const int n, const int k, const int j, const int i) {
@@ -1369,6 +1415,8 @@ void Particles::NrpicCompensateLimited(const Real c, const Real c2, const Real l
       }
       wk(m,n,k,j,i) = u0 - thp*fp + thm*fm;
     });
+    // faces between refinement levels: one flux for both sides (nrpic_levelface.cpp)
+    if (ml) { NrpicCompensateLevelFaces(dir, c, q, lim); }
     par_for("nrpic_complim_copy", DevExeSpace(), 0, nmb1, 0, nv1, kl, ku, jl, ju, is, ie,
     KOKKOS_LAMBDA(const int m, const int n, const int k, const int j, const int i) {
       tm(m,n,k,j,i) = wk(m,n,k,j,i);
@@ -1632,8 +1680,12 @@ void Particles::NrpicInitializeSources() {
     // Two deposits give the adaptive level cap a density estimate on the new mesh.
     e_prev_valid = false;
     tm_prev_valid = false;
+    // A continued run takes the density that set the level caps of the last deposit
+    // before the dump from the restart file; one deposit then rebuilds the sources of
+    // the dump (nrpic_depstate.cpp).
+    const bool caps_restart = NrpicDepStateApply();
     NrpicDepositSources();
-    if (nropt.deposit_adaptive) {
+    if (nropt.deposit_adaptive && !caps_restart) {
       NrpicDepositSources();
     }
     NrpicFilterSources();

@@ -17,6 +17,8 @@
 //! parameter dump of an existing input does not change.
 
 #include <cmath>
+#include <cstdint>
+#include <cstdio>
 #include <string>
 
 #include "athena.hpp"
@@ -78,6 +80,15 @@ bool GuardCheck(Mesh *pm);
 //! exit status of the executable: 0, or kGuardStatus after a stop by the guard
 int GuardExitStatus();
 constexpr int kGuardStatus = 3;
+// ---- its tests of the particle module (nrpic_depstate.cpp) ----
+//! number of non-finite values in the deposited matter sources on this rank; first: the
+//! first cell with one
+std::int64_t GuardSourcesCount(Mesh *pm, int &first);
+//! per source the number of non-finite values, and the sources of the cell `first`
+void GuardSourcesReport(std::FILE *out, Mesh *pm, const int first);
+//! true when more particles than <particles> badmetric_max were removed for want of a
+//! finite Lorentz factor; count: how many were
+bool GuardBadMetric(Mesh *pm, std::int64_t &count);
 
 } // namespace nrpic
 #endif // PARTICLES_NRPIC_COSMO_EXT_HPP_

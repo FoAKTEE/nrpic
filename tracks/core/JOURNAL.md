@@ -2532,3 +2532,726 @@ are judged: q0049 PASS with K3 in part refuted (release v0.8 final), q0039 K7 CA
 P4a/P4c held and P4b held in its test, q0035 R5 held. Card time of this session: none
 submitted. Processor time: MPI build 2.5 min on 4 jobs; analyses on 1 to 2 cores, about 25
 core-minutes. Where I stopped: nothing half-done; q0059 (row 4, 0.755 member) pending in Slurm.
+
+## 2026-11-28T02:02Z (18:02 PST), session core-lead-35 (batch 35): merge of core/faces-finder for core-v0.9
+
+State at start: `core/nrpic` was an ancestor of main (fast-forward to 9d5cb255). Merge
+8139c969 of `origin/core/faces-finder` (no conflict): `git diff ad54460e HEAD --
+athenak/src` is empty [VERIFIED], so the merged source is the branch's source commit
+ad54460e, the one the published `scratch/core/exe/core_faces-finder/` was built from.
+Card check q0086: the queue lists it as done, but `sacct -j 5544` says PREEMPTED after 5 s
+(2026-11-27T17:24, four of eight cases started); run core-20261128-002929-335815e closed as
+stopped (55771e22). It is added again at priority 2 (below), judged against prediction K
+of `JOURNAL-faces-finder.md` entry 5 unchanged.
+
+Serial build of the merged tree: `.work/build_cpu_v09rc/src/athena` (JOBS=6).
+
+### Predictions B35 (before the runs)
+
+- **R9** byte regression (`regress_v04.py`, twelve set-ups, 75 items) of the merged build
+  against release `.work/build_cpu_v08/src/athena`: 75 of 75 identical (no item sets
+  `deposit_comp_c` or `deposit_fine_shape` on a refined mesh, none is continued with new
+  parameters, none uses the new finder options). Refuted by any item not identical.
+- **T9** the branch's processor tests with the merged build (`dep_compare.py`,
+  `comp_cons.py`, `cap_mid.py`, `diag_restart.py`, `finder_bytes.py`, `finder_box.py` with
+  `case_new_s1l_shear.json` on Track A's S1L restart file): every output file AthenaK
+  writes equals the branch session's run of the same script byte for byte (same source,
+  compiler and flags; only the build directory differs), and each script's own verdict is
+  the branch's: dep_compare closes failed only by the split check of C0 (entry 4), the
+  others pass; in `diag_restart.py` case a (`-r rst fastflow/diagnostics=true`) starts
+  and logs "Parameter added on restart from the command line". Compared by a registered
+  script `analysis/faces_finder/rerun_compare.py`. Refuted by any differing output file
+  or a changed verdict.
+- **Q9** quick test of the restart path (`parameter_input.cpp` and `main.cpp` changed):
+  `restart_test.py` with the merged build against release core-v0.8: ALL OK, 19 checks, as
+  Q8 (run core-20261126-024518-e1e16dc). Refuted by any failed check.
+- **V8** (clerk's request, orch outbox 20261126T130731Z) `.work/build_cpu_v08/src/athena`
+  against core's published `core_nrpic_v08/athena_cpu`, `regress_v04.py`: 75 of 75
+  identical (same tree 01d4aeeb; other build directory). The card build
+  `.work/build_gpu_v08` does not run on processors: not compared by a run here.
+
+### Addition to Q9 before its run (02:12Z)
+
+`restart_test.py` takes core-v0.8 as `--ref-exe` this time (Q8 took core-v0.7). Its
+reference cuts are not part of the verdict; for the record I expect them to lose no
+tracker record and no `cons.hst` record and to write two header lines (the fix of
+core-v0.8), unlike the v0.7 cuts of Q8. The figure labels those cuts "v0.7" (the script's
+text, not changed). Outcomes so far: dep_compare (run core-20261128-020214-a173064)
+closed failed only by the split check C0_change, with the branch's numbers (-0.00755,
+-0.03377); comp_cons (core-20261128-020250-1981d90) COMP CONS PASS; finder_bytes
+(core-20261128-020317-73134bb) PASS; finder_box S1L (core-20261128-020447-28dbb9f) exit 0;
+R9 (core-20261128-020122-3a1a3dd) REGRESSION PASS. Byte comparison with the branch's runs
+follows in one registered run (T9).
+
+### Outcomes R9, T9, Q9 (02:16Z)
+
+- **R9 HOLDS**, run core-20261128-020122-3a1a3dd (figure core-20261128-020936-0826227
+  looked at: twelve bars, one colour): 75 of 75 items identical with release core-v0.8
+  (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4,
+  c5 10), REGRESSION PASS. Wall time about 5 min on 3 cores.
+- **T9 HOLDS** (second pass), run core-20261128-021251-d4575ac (figure looked at): of 416
+  files of the six branch runs, 371 byte-identical and 45 identical once the run
+  directory's name is replaced (input decks and the restart files, which store the input
+  with its paths); none differs, none is missing; the scripts' verdicts are the branch's
+  (dep_compare closes failed by its split check C0_change, -0.00755 and -0.03377 as in
+  entry 4 of the branch journal; comp_cons, diag_restart F1a-F1e, finder_bytes, cap_mid
+  PASS; finder_box exit 0 with every horizon file identical). The first pass,
+  core-20261128-021119-fb199ef, is on record as failed: my script compared the test
+  scripts' own `summary.json` files, which differ only by wall times and the executable's
+  path; the prediction was about the files AthenaK writes. The script now skips them
+  and compares the verdict lines instead (committed before the second pass).
+  The six runs of the merged build: dep_compare core-20261128-020214-a173064 (figure
+  looked at: the dipole of core-v0.8 at 7.25/7.75 gone, only the point at 8.5 moves),
+  comp_cons -020250-1981d90 (largest E error 2.7e-14 against 9.9e-4), diag_restart
+  -020255-72e53c6 (case a starts, "Parameter added on restart from the command line"),
+  finder_bytes -020317-73134bb, finder_box S1L -020447-28dbb9f (154.7 s), cap_mid
+  -020922-7d1da68.
+- **Q9 HOLDS**, run core-20261128-020910-9292e5d (figure looked at): ALL OK; the script
+  prints 20 "ok" lines (I wrote 19, the count I took from Q8's text; the checks are the
+  same). The core-v0.8 reference cuts lose nothing (tracker continuous, cons records
+  complete, two header lines), as added before the run.
+- So the merged tree is on processors what the branch was: candidate core-v0.9 prepared,
+  `RELEASE-v0.9.md` written NOT RELEASED (card check q0094 waiting, priority 2).
+
+### Outcome V8 (02:15Z) and close of the session (02:25Z)
+
+- **V8 HOLDS**, run core-20261128-020855-e27868f (figure core-20261128-021505-7852e7f
+  looked at): the release build `.work/build_cpu_v08/src/athena` (sha256 1da3267e...)
+  writes the bytes of core's `core_nrpic_v08/athena_cpu` (7599042f...) on 75 of 75
+  items. `git diff 01d4aeeb 73178619 -- athenak/src python problems scripts docs` empty.
+  The card build `.work/build_gpu_v08` is not compared by a run (no card run queued:
+  card runs with deposition are not byte-reproducible run to run). Recorded in
+  `RELEASE-v0.8.md`.
+- Inbox: answers to A (outer faces, outbox 20261128T021000Z) and F (found flag, hmean_tol,
+  v0.5 restarts; outbox 20261128T021500Z); the reading of `fastflow.cpp` behind the F
+  answer: column 10 is sum dA H (lines 994, 1690-1691), `hmean_tol` defaults to 100
+  (line 84) and aborts a search at any iteration (lines 1050-1057), identical in the
+  core-v0.5 tag. `interfaces/finder_stop.md` section 2 gained a paragraph on it.
+- Not done: q0094 has not run (nothing to judge); no v0.9 executables published (by the
+  rule); q0059's run (row 4) left unclosed though its job COMPLETED on 2026-11-26.
+  Card time of this session: none used (q0094 queued, 0.2 asked). Processor time: build
+  180 s on 6 jobs; R9 and V8 about 5 min each on 3 cores; six tests and three analyses
+  on 1 core each, about 20 core-minutes.
+
+## 2026-11-28T02:22Z: row 4, the 0.755 member (q0059) closed and P13 judged in full
+
+q0059's job 5378 COMPLETED on 2026-11-26T04:52 PST (sacct; chain STATUS DONE, last record
+t = 600). Its run core-20261126-110234-a72e07c closed (0.6547 card-hours for 300 M). Fates
+run core-20261128-021941-61b61a1 with the line of the batch-27 handoff (figure
+`fig_row4_m8.png` looked at: the solid yellow 0.755 member stays above 0.8 to 600 M).
+- **P13 HOLDS for the member** (the control half held on 2026-11-26): no collapse before
+  450 M (none by 600 M); 50-M means of alpha_c / alpha_c^eq 0.9638 (250-300 M) and 0.9262
+  (400-450 M), 0.0375 below (at least 0.01 predicted). 550-600 M mean 0.8577 (minimum
+  0.820); the control's 0.8022 (minimum 0.736).
+- P15 for the member: 0.6547 card-hours for 300 M = 7.86 s per M (bound 9 s): held.
+- P14 (joins) is still not computed by the script.
+- Fates and bracket unchanged, (0.7175, 0.726875) by the 300-M rule; next midpoint by the
+  script 0.7221875. `verify/LADDER.md` row 4, fourth reading.
+
+## 2026-11-28T02:23Z: MPI build of the merged tree (for publication after q0094), prediction M9
+
+MPI build `.work/build_cpu_mpi_v09rc` (CMAKE_EXTRA=-DAthena_ENABLE_MPI=ON, as the v0.8 MPI
+build). Prediction before `analysis/release/mpi_smoke_v08.py` with `--serial` the R9 build:
+**M9a** the MPI build started without mpirun writes every output file of the serial build of
+the merged tree byte for byte (logs and restart files excluded); **M9b** on two ranks status
+0 and `cons.hst`, the tracker file and the mesh history as on one rank, every column within
+1e-6 relative (v0.8 gave 0.0). The deck has a uniform mesh, so the level-face kernel of
+change 2, which is not corrected between ranks, is not exercised. Refuted by any differing
+file in M9a or a column above 1e-6 in M9b. Not a publication: the executables wait for q0094.
+
+Outcome M9 (02:26Z), run core-20261128-022409-4720043 (figure looked at; the left panel
+clips its tick labels, as in batch 27): **M9a and M9b HOLD**. The MPI build
+`.work/build_cpu_mpi_v09rc` (185 s on 6 jobs) on one rank writes the 17 files of the serial
+merged build byte for byte; on two ranks `cons.hst`, tracker file and mesh history equal one
+rank (relative difference 0.0). Ready to be published with the others once q0094 passes.
+
+## 2026-11-28T07:27Z: batch 40, session core-lead-40; prediction before judging q0094
+
+State at start: `git merge main` clean; pause flag absent. q0094 (core-ff-card2) was
+dispatched at 05:21Z as run core-20261128-052151-e5a2d55, Slurm job 5601; `sacct -j 5601`:
+COMPLETED, exit 0:0, 00:00:24 (21:39:47 to 21:40:11 PST), so not a preempted job listed as
+done. `batch.list.status` has rc=0 for all eight cases. A 24-s job for eight cases is short
+but the cases are small (the branch session's processor twins took seconds each); the
+S1L case restarts at cycle 22795 and runs to the cycle limit.
+
+Prediction (the analysis `card_check.py`, no new run on a card): K of
+`JOURNAL-faces-finder.md` entry 5, unchanged. K1 the three planar deposit lines equal the
+processor run (dep run core-20261127-234848-7d666df, `new/`) to 1e-12 in every cell,
+`cic_fs` = `cic` to 1e-13, line sum of `pcs_comp` 32 to 1e-10; K2 the three compensated
+cases conserve the E integral against sum m W to 1e-12 at every record; K3 every S1L
+member found on processors (run core-20261127-235215-27c6606) is found on the card, masses
+within 1e-6 relative, column 16 within 1e-4, scan start within 1e-6; K4 `rst_add` exit 0,
+a status file with a record, and the log line "Parameter added on restart from the command
+line". Refuted by any of these failing. What I expect beyond K: card and processor agree
+in the deposit to round-off (1e-15 to 1e-14, the deposit is a sum whose order differs on
+the device), and the finder masses to 1e-9 or better with polishing (core-v0.8 card check:
+masses of card and processor agree with polishing; RELEASE-v0.8.md).
+
+Outcome (07:31Z), analysis run core-20261128-072820-d5fa2ca (`card_check.py`, figure
+`fig_card_check.png` looked at): **CARD CHECK PASS, K1 to K4 HOLD**. Card run
+core-20261128-052151-e5a2d55 closed (job 5601, 24 s, 0.0067 card-hours, executable
+`core_faces-finder/athena_gpu` sha256 20172cae...).
+- K1: `cic` and `cic_fs` lines equal the processor run in every cell (0.0); `pcs_comp`
+  differs by at most 2.0e-15 (figure (a): scatter of +-2e-15 only in the coarse cells
+  beyond |x1| = 8); `cic_fs` - `cic` = 0.0; line sum of `pcs_comp` 32.0.
+- K2: all three compensated cases at 12 records each (as on processors) have a largest
+  relative error of the E integral of 9.92e-16, which is one unit in the 16th digit that
+  the history file prints (1.119529746732075 against ...074 at t = 0), or exactly 0. The
+  processors' 2.1e-14 to 2.7e-14 (run core-20261128-020250-1981d90) are larger than the
+  card's: the order of the sums differs; both are round-off.
+- K3: all six S1L members found as on processors (iterations as there), masses equal to
+  1e-15 relative (members 4, 5: 10.75124200842111 against ...110), column 16 within 3e-16,
+  scan start 0.1615097240063816 identical.
+- K4: `rst_add` exit 0, a status file with one record, the log line of the added
+  parameter.
+My expectation beyond K (deposit to 1e-14, masses to 1e-9) held with room. The candidate
+core-v0.9 passes its card check; the release records follow.
+
+## 2026-11-28T07:52Z: batch 40 closed: core-v0.9 final and published
+
+- Release record `RELEASE-v0.9.md` rewritten in the form of `RELEASE-v0.8.md`: first line
+  `RELEASE core-v0.9 ad54460e... REGRESSION PASS, CARD CHECK PASS`; NOT RELEASED removed;
+  card-check table K1-K4; executables; a section for the clerk.
+- Published `scratch/core/exe/core_nrpic_v09/` (new directory, nothing replaced):
+  athena_cpu (R9 build, b7a48e9a), athena_cpu_mpi (M9 build, a44b7c85), athena_cpu_omp
+  (2e31b69e) and athena_gpu (20172cae, the card-checked one); checksums equal those
+  recorded at the builds and in q0094's manifest. COMMIT, SHA256SUMS, READY. `git diff
+  ad54460e 2b741dee -- athenak/src python problems scripts docs` empty. The branch's READY
+  (`core_faces-finder`) says the card check ran and points to the release directory.
+- Changelog section core-v0.9 complete (options table; the three changes without an option
+  and the runs they change; start/stop times of the finder; not done: level faces between
+  ranks, the cost of the compensated deposit, the false acceptance of Track A's chain not
+  retested; card-check paragraph).
+- Interface texts made ready for the clerk: `level_faces.md`, `restart_parameters.md`,
+  `finder_box.md` (new section 0: without `puncture_setup` a finder deck must name
+  `start_time_<n>` and `stop_time_<n>`; source lines read at ad54460e and core-v0.8;
+  decision 0049 item 3; Track C's request and its two runs), `finder_stop.md` (that
+  paragraph, and "a continued run may add options on the command line"). One claim I had
+  written into `restart_parameters.md` (restart files of core-v0.8 and core-v0.9
+  byte-identical in `restart_test.py`) was withdrawn before commit: that script skips
+  `rst/`; the format statement now rests on the source diff only [by reading], and a
+  continuation across the two executables is [TO VERIFY].
+- Decks of the tracks read on their worktrees (grep, no run): 17 of Track A's decks have
+  refinement with `deposit_comp_c > 0` (nested balls of threshold_ball, conv_ball,
+  runs_ball) and change from their first deposit; A's periodic boxes are refined with
+  `deposit_comp_c = 0` and do not change; no deck under `tracks/D-bh-dress/` or
+  `tracks/F-hills/` has refinement with either deposit setting; every finder deck of A, D,
+  F names the times or uses `puncture_setup`.
+- Outbox: A, D, F (which executable serves their retests, what changes without an
+  option), orch (clerk request, proposed CLAUDE.md row; the v0.8 release-build comparison:
+  processor build done in batch 35, card build not, as for v0.7: not owed beyond that by
+  my reading of the clerk's request), C (start/stop answered). Inbox items 32 (C) and 33
+  (orch queue audit) acknowledged; `nrpic-queue audit`: q0028 NOT COMPLETED (old, handled
+  in batch 17), q0086 superseded.
+- Not done this session: the row-4 note section; G2 package items. Card time used: none
+  queued (q0094's 0.0067 card-hours were queued in batch 35). Processors: one analysis.
+
+## 2026-11-28T18:28Z (10:28 PST), session core-lead-42 (batch 42): round without source change
+
+Merged main (c6f70d6a; tag core-v0.9 on ad54460e, merge 226e8ab4). Pause flag absent. Task:
+(1) Track A's two messages (inbox 34, 36): the guard stop of its coarse member RT2a-A and
+the 1e-3 restart difference of S1L; (2) the G2 lacks with costs and one queue entry; (3)
+byte comparison of the release builds of core-v0.9; (4) NEXT_SOURCE.md after core-v0.9.
+
+### Prediction V9 (before the run)
+
+- **V9** `.work/build_cpu_v09/src/athena` (sha256 c4e4f66d..., built 2026-11-28 00:31 PST
+  from main after the merge 226e8ab4; `git diff ad54460e core-v0.9 -- athenak/src python
+  problems scripts docs` empty, and the clerk records the same for 226e8ab4) against
+  core's published `scratch/core/exe/core_nrpic_v09/athena_cpu` (b7a48e9a...),
+  `regress_v04.py`, twelve set-ups: 75 of 75 items identical, classes a, b, a+b, other
+  empty. Refuted by any item that differs or is missing. The card build
+  `.work/build_gpu_v09` (1c4e9b4b...) does not run on processors and is not compared by
+  this run.
+
+### Item 1a, Track A's guard stop (inbox 36): what I read first, and prediction GA (18:31Z)
+
+Read (no run): A's guard file of RT2a-A (`scratch/A-emd-pbh/A-20261128-081045-1e001cd/
+ball.guard.txt`) and of its processor reproducer A-20261128-160727-0d75d4e (same cycle
+3081, same cell, same count 317832). The counts are whole MeshBlocks of 8^3 = 512 cells:
+Khat, A_ij, Theta non-finite in 24064 = 47 x 512 cells; chi, gamma_ij, alpha in 5120 =
+10 x 512; Gam^i in 23480 (47 blocks less 584 cells); beta^i in 4640. At the first cell
+(MeshBlock 31, level 4, dx 1/8, interior index (4,4,4) so the block spans x, y in [-1, 0],
+z in [-2, -1], directly below the level-5 cube [-1, 1]^3) chi = 0.196, alpha = 0.911 and
+the metric are finite while Khat, A_ij, Theta are not. Reading of `z4c_calcrhs.cpp`: the
+RHS of Khat holds D^2 alpha, A A, K^2 and 4 pi alpha (rho + S); with every input finite in
+a cell, a non-finite Khat after one RK4 step means either a non-finite matter source there
+or non-finite values that reached the cell through stencils and ghost exchanges in the
+stages of that step (a few cells per stage, also across level faces by prolongation).
+The horizon of finder 0 has coordinate radius a0 = 0.523 (restart file), so the first
+cell (r = 1.56) is outside it. Deck: midpoint pusher, PCS with compensation (c 1/6, c2
+7/15), source_density and source_extrap, alpha_exc 0.1, lapse_leak 8 (T = M/8), RK4,
+cfl 0.25, no level cap.
+
+Script `analysis/guard_a/ga_diag.sh` (three continuations of A's `rst/ball.00015.rst`,
+t = 48.0, threaded v0.9 build, 3 threads): D1 = A's reproducer plus double-precision
+dumps of z4c, tmunu, adm, con and a particle snapshot every cycle; D2 = half the step
+(cfl 0.125); D3 = alpha_exc 0.3 from t = 48.0. Reader `ga_read.py` (to be written; it
+reads D1's dumps).
+
+Prediction GA (written before the run):
+- **GA1** D1 stops at cycle 3081, t = 48.140625, at MeshBlock 31 cell (4,4,4) with 317832
+  non-finite values: the dumps do not change the evolution. Refuted by any other stop.
+- **GA2** (my expectation: an under-resolved collapse, not a defect) in the dump of cycle
+  3080 every z4c and tmunu value is finite, and a precursor grows over cycles 3072-3080
+  in or next to the 10 blocks where chi is non-finite at 3081: the largest |Theta| or
+  |Khat| (or |A|) there grows by more than a factor 2 per cycle over the last cycles,
+  while the source E in those cells changes by less than a factor 3 over the same cycles.
+  Refuted (pointing to the deposit, a defect) if tmunu is non-finite at 3080, or if E
+  near the origin jumps by more than a factor 10 in a cycle while the z4c fields do not
+  grow; refuted (pointing to a sudden arithmetic failure) if nothing grows before 3081.
+- **GA3** D2 (half step) stops within 0.05 M of t = 48.14, from the same region: a
+  growth of the solution that the step does not control (resolution, not CFL). Refuted
+  if D2 runs to 48.5 or stops later than 48.25 (then a step-size instability).
+- **GA4** D3 (alpha_exc 0.3 from 48.0) runs to 48.5 without a stop, as A's v0.6 run with
+  alpha_exc 0.3 from t = 44 did. Not decisive for the cause (it removes matter); it is the
+  setting test. Refuted by a stop before 48.5.
+
+### Outcomes GA1, GA3, GA4 and the first reading of D1 (18:40Z), before the reader's registered run
+
+- **GA1 HOLDS** (run core-20261128-183043-e270622, D1): stop at cycle 3081, t =
+  48.140625, MeshBlock 31 cell (4,4,4), 317832 non-finite values, as A's reproducer; the
+  per-cycle dumps do not change the evolution.
+- **GA3 HOLDS** (D2, half step): stop at t = 48.1484375 (cycle 3091, dt 1/128), 0.008 M
+  after D1, same first cell, the same count 317832.
+- **GA4 REFUTED** (D3, alpha_exc 0.3 from t = 48.0): stop at t = 48.5 (cycle 3104, 57213
+  non-finite values, first cell (-0.0625, -0.0625, -1.4375) in block 31): raising
+  alpha_exc at 48.0 delays the stop by 0.36 M only.
+- Debug pass of `ga_read.py` on D1 (unregistered, output in scratch/core/tmp/ga_test; the
+  registered pass follows): **GA2 REFUTED in its first clause**. The dump of cycle 3080,
+  the last cycle the guard passed, already holds 4608 non-finite values, all in the
+  deposited sources: tmunu E and the six S_ij in 64 cells of each of the eight level-5
+  MeshBlocks around the origin (gid 42, 79, 116, 153, 190, 227, 264, 301; together the
+  8^3 cells centred on the origin), with S_x, S_y, S_z finite there; con_H and con_C
+  non-finite in the same cells. In the deposit kernel (`nrpic.cpp` lines 868-883 at
+  ad54460e) E = m W and S_ij = m u_i u_j / W carry the Lorentz factor W =
+  sqrt(1 + gamma^ij u_i u_j) of the metric reconstructed at the particle, S_i = m u_i
+  does not: so W was not finite for (at least) one particle at the origin, which means
+  the reconstructed metric there was not positive definite (or singular) for that
+  particle's momentum [JUDGEMENT from the code and the pattern; the particle is not
+  identified]. 8^3 cells = one cubic-cloud stencil (4 per direction) widened by the
+  compensation pass. The guard tests only the evolved Z4c fields, so it stops one cycle
+  later, after the RK4 stages have carried the non-finite sources into Khat, A_ij, Theta
+  (whose right-hand sides hold E and S_ij) and on to 47 blocks; the first cell it names
+  (block 31, r = 1.56, outside the horizon a0 = 0.52) is where the spread reached first
+  in gid order, not where it began.
+- The second clause of GA2 holds: a precursor grows at the origin. In the eight central
+  blocks the largest |A_ij| at the cell next to the origin (block 301, cell (0,0,0)) is
+  7.3, 13.6, 12.0, 12.3, 17.2, 31.4, 69.5, 219 over cycles 3073-3080 (a factor 2.2 to 3.2
+  per cycle at the end), |Theta| 2.4 -> 22.3 over the last four; the lapse there 0.27 to
+  0.34 (above alpha_exc 0.1, so the particles at the centre are not excised: the relaxed
+  lapse, lapse_leak 8, keeps it up inside the horizon), chi_min 0.012 -> 0.035.
+
+Reading [JUDGEMENT]: two things together. (i) The collapsed centre, inside the horizon,
+is not held by the gauge: the lapse is relaxed back towards one and the particles stay,
+and the curvature at the origin grows by a factor 2-3 per cycle in the last cycles; this
+is the known behaviour of an under-resolved collapse (with the relaxed lapse), consistent
+with A's earlier finding that lapse_leak 0 and alpha_exc 0.3 move the stop. (ii) A
+defect makes the end abrupt and the report misleading: the deposit accepts a particle
+whose reconstructed metric gives a non-finite Lorentz factor and writes NaN into E and
+S_ij without a word; the guard does not test the sources and names a cell outside the
+horizon one cycle later. Next: the registered reader, and one setting test (D4, horizon
+excision `ah_exc_factor` from t = 48.0, which removes the particles inside the found
+horizon, a0 = 0.52).
+
+### Item 1b, S1L's restart step: reading and prediction RS (18:41Z)
+
+Read: S1L's chain (`scratch/A-emd-pbh/A-20261123-025907-97bab8d/chain/events.log`): every
+segment ran the same executable (`.work/build_gpu_v06`, sha256 ea473498...); segment 3
+started from `rst/peak.00000.rst` and ran on past t = 50 (A: to 66.25) before SIGTERM;
+segment 5 continued from `rst/peak.00001.rst` (t = 50.004, cycle 5386; 700 MB + 338 MB
+particles) with `output7/dt=10.0` added (output7 is the restart output: no effect on the
+evolution). The deck: `nrpic_cosmo` box, static refinement, CIC, **deposit_adaptive =
+true** (deposit_min_level 0), source_density, source_extrap, dt_expansion 0.05,
+lapse_leak 20. Source read at ad54460e (`nrpic.cpp` 766-800, 890-912, 1641-1668;
+`nrpic_io.cpp` 1290-1313): with deposit_adaptive the level cap of each particle comes
+from the density of the PREVIOUS deposit (e_prev); the restart file holds the step
+densities (u_tmunu_step) but not that previous deposit, and the initialization after a
+restart makes two deposits, the first at the lowest allowed level (root, level 0), the
+second with caps from that smeared density. So the first deposits after a restart use
+coarser caps in the dense region than the uninterrupted run, and the extrapolation of
+the next step (source_extrap) starts from that deposit. At t ~ 0.02 (A's RX) the density
+is nearly uniform and the caps agree; at t = 50 the matter is collapsing.
+
+Test (script `analysis/restart_s1l/rs_run.sh`, reader `rs_compare.py`): from S1L's own
+file at t = 50, pairs A (4 cycles straight to 5390, restart files every 0.02 in t) and B
+(continued from A's first file, cycle 5388, to 5390), one core each: a6 = core-v0.6
+processor build, deck as is; n6 = core-v0.6 with deposit_adaptive = false in both arms;
+a9 = core-v0.9 processor build, deck as is.
+
+Prediction RS (written before the run):
+- **RS1** n6: B repeats A to round-off, every compared column of nrpic.hst (time, int_E,
+  sum_mW, alpha_min, alpha_max, mean_K, E_max) within 1e-13 relative in cycles 5389-5390.
+  Refuted by anything larger: then a state other than the adaptive cap is not restored.
+- **RS2** a6 and a9: B departs from A at the first row after its restart beyond
+  round-off, E_max or int_E by more than 1e-8 relative and alpha_min by more than 1e-10
+  (A saw ~1e-3 in alpha_min within a row on the card). Refuted if a6 repeats to 1e-13:
+  then the processor path is exact also at t = 50 and the card path (deposit order,
+  restart reading on the card) is what remains.
+- **RS3** a9 behaves as a6 (the restart format of core-v0.9 holds no previous deposit
+  either; by reading). Refuted if a9 repeats to round-off while a6 does not.
+If RS1 and RS2 hold, the cause is named: a run with deposit_adaptive is not continued
+exactly from a restart file (a defect; the fix writes the previous deposit, or e_prev,
+and tm_prev into the restart file), and it is not round-off growth.
+
+### Prediction GA5 (setting test D4, 18:45Z), before its run
+
+D4 (`analysis/guard_a/ga_exc.sh`): A's restart file at t = 44.0 (`rst/ball.00014.rst`,
+before the first find at 45.75), threaded v0.9 build, 2 threads, with `<particles>
+ah_exc_factor = 1.0` (particles inside the smallest coordinate radius of the found
+horizon are removed; the rule waits for a search of this run to succeed, `nrpic.cpp`
+458-475), tlim 49.0.
+- **GA5** the finder finds the horizon again near t = 45.75 and the particles inside
+  r ~ 0.5 are removed then (n_excised jumps); no particle is left where the metric is
+  reconstructed badly, and the run passes t = 48.5 (D3's stop) without a guard stop.
+  Refuted by a stop before 48.5. A stop between 48.5 and 49 would say: the deposit is
+  removed as a trigger but the growth at the centre (the gauge) still ends the run.
+
+### Outcome V9 (18:46Z)
+
+- **V9 HOLDS**, run core-20261128-182735-9bbd102 (figure core-20261128-183820-8137428 looked
+  at: twelve bars, one colour): the release build `.work/build_cpu_v09/src/athena` (sha256
+  c4e4f66d...) writes the bytes of core's `core_nrpic_v09/athena_cpu` (b7a48e9a...) on 75 of
+  75 items, REGRESSION PASS; wall time about 5 min on 3 cores. The card build is not compared
+  by a run (reason in `RELEASE-v0.9.md`, new section "Release builds").
+
+### Item 2, G2: the cheapest decisive item, C2 on one coupled set-up; prediction C2-OS (18:47Z; q0114's purpose line cites it as 19:20Z, a clock error of mine)
+
+Choice [JUDGEMENT]: of the G2 lacks (list in `stage/G2/OPEN.md`, new first section), the
+cheapest item that a card run can decide is C2, three-way convergence on ONE coupled
+set-up, taken on ladder row 2: the Oppenheimer-Snyder dust collapse (deck
+`problems/os/os_amr.athinput`, exact solution; regression O took 0.0881 card-hours to 25 M
+with 9328 lattice particles, run core-20261115-065901-3629622). First job (list made by the
+registered set-up run core-20261128-184444-353f6cf, `analysis/c2_os/make_c2.sh`; lattices
+N/4 = 2176, N = 9328, 4N = 36137 particles; every line smoke-tested on processors), release
+core-v0.9 card build, all to t = 25 M: n16, n26, n41 (particle number), l7 (one level fewer,
+num_levels 7), eta1 (shift damping 1 instead of 2). The finer mesh (num_levels 9) is a second
+job once this one gives the cost. Quantities: M_AH/M - 1 of finder 0 at its first find and
+at its last find before 25 M, and the time of the first find (`os.horizon_summary_0.txt`).
+
+Prediction C2-OS (before the queue entry):
+- **C2a** (N leg): for X = M_AH at the last find and X = t of the first find,
+  |X(n16) - X(n26)| > |X(n26) - X(n41)|: the sequence contracts with N. Refuted otherwise.
+- **C2b** (mesh leg, coarse half): |M_AH(l7)/M - 1| > 2 |M_AH(n26)/M - 1| at the last find
+  (first order or better as the finest cells halve). Refuted if l7 is closer to 1 than twice.
+- **C2c** (gauge leg): |M_AH(eta1) - M_AH(n26)| <= |M_AH(l7) - M_AH(n26)| at the last find
+  (the gauge changes the mass by no more than one level of the mesh). Refuted if larger.
+- **C2d** (cost): every line ends with status 0 and a found horizon; the job uses <= 0.6
+  card-hours, n41 <= 0.2.
+A hold of C2a-C2c gives C2 its coupled set-up in three directions on the coarse side; the
+mesh leg is complete only with num_levels 9.
+
+### Prediction GA6 (setting test D5, 18:52Z), before its run
+
+D4 runs at 11 s per cycle on 2 threads (297 cycles to t = 49: about 55 min, longer than
+this session). D5 (`analysis/guard_a/ga_exc48.sh`) asks the same question in 64 cycles:
+from `rst/ball.00015.rst` (t = 48.0) with `particles/ah_exc_factor = 1.0` and
+`fastflow/find_every = 1` (the file holds 8; the finder is a diagnostic, so the evolution
+changes only through the excision), tlim 49.0, threaded v0.9 build, 3 threads.
+- **GA6** the first search after the restart finds the horizon (a0 near 0.52), the
+  particles inside it are removed at once (n_excised rises in the first rows), the deposit
+  holds no non-finite value at cycle 3080, and the run passes t = 48.5 without a guard
+  stop. Refuted by a stop before 48.5. A stop between 48.5 and 49 would say that the growth
+  at the centre (the gauge) ends the run even without the particles there.
+
+### Outcome RS (18:55Z): S1L's restart step is the adaptive level cap, not round-off
+
+Run core-20261128-184151-393d854 (three pairs from S1L's `rst/peak.00001.rst`, one core
+each; B continued from A's file of cycle 5388); reader core-20261128-185441-e0bfaae
+(`fig_rs.png` looked at: three panels, relative difference continued against straight per
+column, cycles 5389 and 5390; the axis prints them as -1 and 0 with an offset of 5390).
+- **RS1 HOLDS** (n6, core-v0.6, `deposit_adaptive = false`): every compared column within
+  1e-13: int_E 4.8e-16, mean_K 2.1e-14, alpha_min, alpha_max, E_max, sum_mW and time
+  identical. At t = 50, in the collapsing box, a processor run of this deck without the
+  adaptive cap continues from a restart file at round-off.
+- **RS2 HOLDS in its first clause, not in the timing of its second** (a6, core-v0.6, deck
+  as is): at the first row after the restart (cycle 5389) E_max differs by 22 per cent
+  (2.4497e-4 continued against 3.1365e-4 straight) and int_E by 7.9e-13, while alpha_min is
+  still identical (the first step runs on the step densities restored from the file); at
+  the second row (5390) alpha_min differs by 1.2e-8 relative (0.881157895 against
+  0.881157885) and mean_K by 8.9e-10. I had predicted alpha_min > 1e-10 at the first row:
+  it comes one row later, for the reason just named.
+- **RS3 HOLDS** (a9, core-v0.9 processor build, deck as is): the same numbers as a6 to the
+  last printed digit; the release keeps the defect.
+- Cause, named after a run in which it could have failed [VERIFIED by the n6/a6 pair and
+  by reading `nrpic.cpp` 775-791, 890-912, 1658-1666 and `nrpic_io.cpp` 1290-1313]: with
+  `deposit_adaptive` the level cap of each particle is taken from the previous deposit,
+  which the restart file does not hold; after a restart the caps come from a deposit at
+  the lowest level, so the first deposits put the collapsing matter on coarser clouds (the
+  E maximum 22 per cent lower) and the solution departs from the uninterrupted one at
+  once. It is a defect of the restart, not the growth of round-off and not the card path.
+  Its size on the card (A's ~1e-3 in alpha_min) is what the same departure grows into in
+  the collapsing state [JUDGEMENT; the processor pair covers two cycles].
+- Consequence for the tracks [JUDGEMENT]: every chain with `deposit_adaptive = true`
+  (Track A's boxes S1L, P0L6 and their kin) takes a source perturbation of order the cap
+  change at each continuation; continuations do not repeat an uninterrupted run. Decks
+  without the adaptive cap are not affected (n6). Fix proposed: `NEXT_SOURCE.md` item 2
+  (write the previous deposit into the restart file).
+
+### Correction to the GA reading of 18:40Z (18:56Z)
+
+I wrote that the lapse at the centre (0.27-0.34 on the mesh) is above alpha_exc 0.1, "so
+the particles at the centre are not excised". Wrong: the history of D1 (and of A's card run
+RT2a-A, the same numbers to 1e-14) shows n_excised 0 at cycle 3073, 55984 at 3074, 59248 at
+3075, 61072 at 3081; np falls from 77704 to 18456. The excision rule tests the lapse of the
+metric reconstructed at each particle (`nrpic.cpp` 538-542, `met(0, x, ap)`, with `interp =
+bspline`), and that lapse fell below 0.1 for 55984 particles while no mesh value was below
+0.34 (z4c dumps of D1, smallest alpha 0.342 at 3073). So the reconstruction near the steep
+centre undershoots the mesh values strongly [JUDGEMENT from these two numbers; not isolated
+by a run], and the non-finite W at cycle 3080 is most likely the same reconstruction giving
+an indefinite metric for one of the 18456 particles left. The E maximum of the centre falls
+from 3.04 to 0.012 over cycles 3073-3075 (the excision), which my reader showed but I had
+not explained. `NEXT_SOURCE.md` item 6 corrected; item 1 stands (a non-finite W must not
+reach the sources, and the guard must see the sources).
+
+### Outcome GA6 (18:57Z) and the answer to item 1a
+
+- **GA6 REFUTED in its main clause**, run core-20261128-185419-02805a3 (D5, 3 threads, 70 s):
+  the first search after the restart finds the horizon (summary rows from t = 48.0156),
+  the excision removes 59728 particles at cycle 3074 (as the lapse rule alone removed 55984
+  in D1) and 17928 remain; no non-finite source appears at cycle 3080 and the run passes
+  t = 48.14 (D1's stop). But the smallest lapse on the mesh goes to -2.36e3 at cycle 3082
+  and -2.35e95 at 3083, and the guard stops at t = 48.171875 (cycle 3083): 204 non-finite
+  values, only A_ij, 34 cells each, first cell MeshBlock 42 (level 5) at (-0.03, -0.03,
+  -0.22), next to the origin. Excision moves the stop by two cycles; it does not remove it.
+- So, for Track A's question [JUDGEMENT on the runs D1, D2, D3, D5]: the stop of the
+  coarse member is the known blow-up of an under-resolved collapse at the centre, inside
+  the horizon: |A_ij| at the origin grows 2-3 times per cycle (D1), the time of the stop
+  does not depend on the step (D2: 48.148 at half the step), and removing the matter there
+  (D5) or more of it (D3, alpha_exc 0.3: 48.5) only delays it. Its first symptom in the
+  release is a defect: the deposit of one particle whose reconstructed metric gives a
+  non-finite Lorentz factor puts NaN into E and S_ij at cycle 3080, and the guard, which
+  does not test the sources, stops one cycle later at a cell outside the horizon. The
+  defect makes the report misleading but is not the cause. No setting tested avoids the
+  stop for long; what could: a finer centre (the stop is resolution-bound, not step-bound),
+  or a lapse that is not relaxed back inside the horizon (`NEXT_SOURCE.md` item 6). Track A
+  reads this member only to t = 46, so nothing is needed for its gate.
+- D4 (excision from t = 44, run core-20261128-184550-5ced205) is still running at 11 s per
+  cycle (t = 45.0 at 18:58Z); D5 answers its question at t = 48 already.
+
+### Reader for q0114 written (18:59Z), before the job runs
+
+`analysis/c2_os/c2_read.py` (debugged on copies of regression O's directory, unregistered,
+output in scratch/core/tmp/c2_test_out): per line the first-find time and mass, the mass of
+the last find at t <= 25 and the median of the found masses over 18-25; C2a-C2c judged as
+predicted (on m_last and t_first) and, in addition, on the median. A risk written now, not a
+change of the prediction: in regression O the found masses scatter by about 1e-4 from one
+search to the next (1.00035, 1.00026, 1.00043 at 16.4-16.7 M) while m_med - 1 = 4.1e-6 and
+m(25) - 1 = -3.1e-4, so the N and gauge differences may sit inside the scatter of single
+searches; the median is the steadier measure.
+
+### C2 set-up closed (19:06Z)
+
+Run core-20261128-184444-353f6cf completed: lattices N/4 = 2176, N = 9328, 4N = 36137
+particles (sum m 1.155147939 in each, the same rest mass as regression O); the processor
+smoke test (release core-v0.9 processor build, two cycles each) exits 0 on all five lines
+of `c2_os.list` (n16, n26, n41, l7, eta1), each reading its particle file. q0114 carries
+this list. D4 at 19:06Z: t = 45.77, the finder found the horizon and the excision left
+18824 particles (58880 removed).
+
+### Outcome GA5 (19:41Z): horizon excision from the first find avoids the stop
+
+- **GA5 HOLDS**, run core-20261128-184550-5ced205 (D4, from t = 44 with `ah_exc_factor` 1.0,
+  2 threads, 53 min): the finder finds the horizon at t = 45.77 and the excision removes
+  58880 particles at once (18504 left from 46.25 on); the run reaches tlim 49.0 with exit 0,
+  no guard stop; the smallest lapse on the mesh stays smooth between 0.19 and 0.23 (0.208 at
+  49.0). Figure core-20261128-193939-1cedc20 (`fig_ga_settings.png`, looked at): in the run
+  as is the smallest lapse falls to 0.155 at t = 46.5, climbs to 0.39 at 47.8, and the
+  lapse excision removes 55984 particles at 48.02, after which the centre fails within 0.12
+  M (D1), 0.15 M (D5) or 0.48 M (D3); with the excision from 45.77 none of this happens.
+- So the setting that avoids the stop [VERIFIED to t = 49 for this member, one run]:
+  `<particles> ah_exc_factor = 1.0` set before the first horizon find (from the start, or on a
+  continuation before the find; with core-v0.9 it can be added on the command line of a
+  restart). Switching it on at t = 48 (D5) is too late. Why it works is not isolated
+  [JUDGEMENT: the matter inside the horizon is removed while the lapse there is still
+  smooth, before the relaxed lapse has pulled the centre up and the reconstruction at the
+  particles fails]. Track A told in an addendum to its outbox message.
+
+## 2026-11-29T08:48Z (00:48 PST), session core-lead-45 (batch 45): round without source change
+
+Merged main (b67d40ad; rulings 0047 to 0056). Pause flag absent. Task: (1) judge the card
+check q0115 of the candidate core-v0.10 (branch `core/deposit-restart`, worktree
+`wt/core-s6`) and, if it passes, release; (2) close q0114 (C2 first job), judge C2a-C2d,
+queue the next member; (3) the surface integral of the total mass that Track C's review
+asks (decision 0056 item 4) on `NEXT_SOURCE.md`.
+
+State read before any analysis (sacct and status files only):
+- q0115: run core-20261129-060923-04b34f2, Slurm job 5818, COMPLETED 0:0 in 00:00:20
+  (23:50:30 to 23:50:50 PST), executable `scratch/core/exe/core_deposit-restart/athena_gpu`;
+  `batch.list.status`: rc 0 for dar_A, dar_A2, dar_B, m1_bad; rc 3 for m2_bound, g1_minf,
+  ga1, l2 (the four stops K3 and K4 expect). Twenty seconds for eight small cases is short,
+  not a sign of a preempted job (sacct COMPLETED, every member wrote its outputs).
+- q0114: run core-20261129-041101-63301bc, job 5812, COMPLETED 0:0 in 00:20:11; members
+  n26, n41, l7, eta1 rc 0, **n16 rc 1**: its log ends at t = 6.55 M (cycle 172) with the
+  fatal error of `mesh_refinement.cpp` line 495, "Number of MeshBlocks in this rank on new
+  tree = 3200 ... exceeds max_nmb_per_rank = 640". So C2d ("every line ends with status 0
+  and a found horizon") is REFUTED already by the status file, and C2a cannot be judged as
+  predicted (n16 has no horizon and nothing after 6.55 M). Seen before the reader ran.
+
+The branch's script and the q0115 manifest are brought into `core/nrpic` with `git checkout
+origin/core/deposit-restart -- <paths>` so that the run is closed and judged from this
+worktree (the branch's worktree `wt/core-s6` is not mine to write in this session); the
+later merge meets these paths as identical additions, except the manifest that `finish`
+rewrites (resolved to this branch's closed copy).
+
+Prediction before judging q0115: K of `JOURNAL-deposit-restart.md` entry 2 (lines 173-178),
+unchanged: K1 dar_B (continued on the card from the processor's restart file at t = 2)
+against dar_A over cycles 21-40: int_E within 1e-12, E_max within max(10 x |dar_A2 -
+dar_A|, 1e-10), and nowhere near the 0.33 of the defect in cycles 21-24; K2 m1_bad: one
+particle counted, np 9999, int_E finite; K3 m2_bound stops at cycle 0 on the bound,
+g1_minf at cycle 0 on the sources; K4 ga1 removes 55984 at cycle 3074 and stops by cycle
+3081, l2 removes none at cycles 3074-3076. Refuted by any of these failing. My expectation
+beyond K: the processor numbers of entries 2-3 repeat on the card to 1e-12 or better in
+ga1 and l2 up to the cycle of the stop (stop cycles 3080 for ga1 by the bound and 3078 for
+l2 on the fields, as on processors), because the deposit order on the card changes sums at
+1e-15 and the excision count is a threshold test that a 1e-15 change rarely flips; and a
+dar_A2 - dar_A difference of 0 or of order 1e-15.
+
+Prediction C2-OS for the remaining members (written 2026-11-28T18:47Z, entry above)
+stands for C2b, C2c and the cost part of C2d; C2a is judged on n26 and n41 only as far as
+it can be (no contraction can be shown with two members: recorded as NOT JUDGED, not as
+held).
+
+### Outcome K (08:50Z): CARD CHECK PASS, K1 to K4 HOLD
+
+Card run core-20261129-060923-04b34f2 closed (finish recorded it first as "failed (exit 3)"
+because four of the eight cases end with status 3 by design; closed again as completed,
+both records in its history). Judge: registered analysis core-20261129-084920-c430b8c
+(`analysis/deposit_restart/dr_card_check.py`, figure `fig_card.png` looked at: left panel
+continued-against-straight E_max between 1e-16 and 3e-14 over cycles 21-40, far below the
+dashed 0.33 of the defect; straight-against-straight at 0 (drawn at the 1e-18 floor) with
+four points at 1e-16 to 1e-15; right panel ga1 removes 55984 at cycle 3074 and l2 none
+before 3077).
+- K1 HOLDS: int_E 4.0e-16, E_max 1.6e-14 continued against straight (bound max(10 x
+  1.1e-15, 1e-10) = 1e-10), first four cycles 6.3e-15.
+- K2 HOLDS: tag 17 removed at cycle 0 (reason 5), np 9999, n_excised 1, int_E finite.
+- K3 HOLDS: m2_bound stops at cycle 0 on the bound, g1_minf at cycle 0 on the sources.
+- K4 HOLDS: ga1 55984 removed at 3074, 288 particles without a finite Lorentz factor at the
+  deposit ending cycle 3079, stop by the bound at 3080; l2 none at 3074-3076, 30 at the
+  deposit ending 3076, guard stop on the fields at 3078.
+My expectation beyond K, as far as judged: the counts (288, 30, 55984) and stop cycles
+(3080, 3078) are the processors' (entries 2-3 of the branch journal); the history columns
+of ga1/l2 were not compared with the processor runs digit by digit (not done). The card
+deposit of dar_A2 against dar_A differs at 1e-16 to 1e-15 in four of twenty rows: card
+deposits do not repeat bit for bit, as known.
+
+Merged `origin/core/deposit-restart` into `core/nrpic` (37eeb029; one add/add conflict, the
+q0115 manifest, resolved to this branch's closed copy). `git diff 87da91ef HEAD --
+athenak/src python problems scripts docs` is empty [VERIFIED]: the merged source is the
+branch's source commit 87da91ef1d04067f91cc8319a9dd19bafe532f31, from which the published
+`core_deposit-restart` executables (the card-checked athena_gpu among them) were built.
+Builds started: serial `.work/build_cpu_v10rc`, MPI `.work/build_cpu_mpi_v10rc` (3 jobs
+each).
+
+### Outcome C2-OS (08:52Z), q0114
+
+Card run core-20261129-041101-63301bc closed as failed (exit 1: member n16); reader
+core-20261129-085040-37eeb02 (`analysis/c2_os/c2_read.py`, figure `fig_c2_os.png` looked
+at: n26, n41, l7 oscillate together within +-7e-4 of M_AH/M = 1 with a period near 1.5 M;
+eta1 falls almost linearly from -2e-4 at 16.2 M to -5.8e-3 at 25 M).
+- n16 (N/4 = 2176 particles): stopped at t = 6.55 M by the fatal error of
+  `mesh_refinement.cpp` line 495, 3200 MeshBlocks asked against `max_nmb_per_rank = 640`;
+  the other members end with 456 (n26, n41, eta1) or 400 (l7) blocks. The Lohner
+  criterion of the deck (`<z4c_amr> lohner_refine 0.2`) acts on the Z4c fields; with a
+  quarter of the particles it asks for refinement over most of the domain [JUDGEMENT: the
+  particle noise of the sources roughens the metric; not isolated by a run].
+- **C2a NOT JUDGED** (n16 has no horizon; contraction cannot be shown with two members).
+  n26 against n41: t_first 16.389 and 16.200, m_med - 1 = 4.1e-6 and 2.1e-4.
+- **C2b REFUTED as predicted** (on m_last): |m_last(l7) - 1| = 4.7e-4 against 2 x 3.1e-4
+  for n26. On the median over 18-25 M it holds (4.5e-5 against 4.1e-6). The risk written
+  before the job is what happened: single searches scatter by about 3e-4 (the
+  oscillation in the figure), so the last find is not a measure of the mesh error.
+- **C2c REFUTED**: the gauge leg changes the mass by 5.5e-3 (m_last) and 3.5e-3 (m_med),
+  30 to 70 times the mesh leg (1.6e-4, 4.9e-5). With shift damping eta = 1 the area mass
+  drifts down by about 6e-4 per M after the horizon forms; with eta = 2 (the deck) it does
+  not. Cause not named [TO VERIFY: a coordinate effect of the weaker damping that the mesh
+  does not resolve would fall with num_levels 9; a property of the slicing would not].
+- **C2d REFUTED** in its first clause (n16); cost held: job 20 min 11 s = 0.34 card-hours
+  (asked 0.6), n41 5 min 23 s = 0.09 card-hours (limit 0.2).
+What C2 has after this job [JUDGEMENT]: an N pair and a coarse mesh pair that agree to
+the scatter of the finder (a few 1e-4), and a gauge leg that does not converge with them.
+
+### Predictions R10, T10, Q10, M10 (before the runs, 08:55Z)
+
+- **R10** byte regression (`regress_v04.py`, twelve set-ups, 75 items) of
+  `.work/build_cpu_v10rc` against release `.work/build_cpu_v09/src/athena`: 75 of 75
+  identical, as the branch's B (core-20261128-200641-0de5456): no item uses
+  `deposit_adaptive` with a restart, a non-finite particle or non-finite sources. Refuted
+  by any item not identical.
+- **T10** the branch's small-deck tests (`dr_small.sh` R, M1, M2, G1) with the merged
+  build in place of `build_cpu_dr2`, compared by `faces_finder/rerun_compare.py` with the
+  branch's final-build run core-20261128-201626-f6c0fa7: every AthenaK output file
+  identical or identical up to the run directory's path; the core-v0.9 arms identical
+  (same executable). Refuted by a differing file. The S1L test (R3, 347 MB restart file)
+  and Track A's reproducer (GA, GA3, L2) are not repeated with the merged build: the
+  source is byte-identical to 87da91ef and the card check repeated GA and L2.
+- **Q10** `restart_finder/restart_test.py` with the merged build against core-v0.9: ALL
+  OK (the deck has no `deposit_adaptive`, so the new restart block is not written).
+  Refuted by any failed check.
+- **M10** `release/mpi_smoke_v08.py` with the MPI build: one rank writes the serial
+  build's files byte for byte; two ranks equal one rank within 1e-6 (v0.9: 0.0). Refuted
+  by a differing file or a column above 1e-6.
+
+### Prediction C2-OS2 (09:00Z), before the second C2 job is queued
+
+Set-up run core-20261129-085244-b19a692 (`analysis/c2_os/make_c2b.sh`): lattice nlat 33 =
+18853 particles (2.02 N), list `c2_os2.list`: n33 (2N, deck mesh and gauge), l9 (N, one
+level more, `max_nmb_per_rank` 1000), l9eta1 (N, one level more, shift damping 1). Same card
+build as the first job (`.work/build_gpu_v09`), so that the five members of q0114 and these
+three form one set. Quantities as in C2-OS, from `os.horizon_summary_0.txt`; slope s =
+d(M_AH/M)/dt by a straight-line fit over 18-25 M (eta1 of q0114: about -6e-4 per M, read
+from the figure of core-20261129-085040-37eeb02; n26 about 0).
+- **C2a'** (N leg, ratio 2): |m_med(n26) - m_med(n33)| > |m_med(n33) - m_med(n41)|, and
+  t_first(n33) between t_first(n41) = 16.200 and t_first(n26) = 16.389 inclusive.
+  Refuted otherwise (then the N differences are the finder's scatter, not a convergent
+  sequence, and C2 needs a different measure than single-surface masses).
+- **C2b'** (mesh leg, fine half): |m_med(l9) - m_med(n26)| < |m_med(l7) - m_med(n26)| =
+  4.9e-5. Refuted if larger or equal.
+- **C2c'** (does the gauge drift fall with the mesh?): |s(l9eta1)| <= 0.5 |s(eta1)| would
+  say the drift of eta = 1 is a resolution effect; |s(l9eta1)| >= 0.8 |s(eta1)| would say
+  it belongs to the gauge and not to the mesh. I expect the second [JUDGEMENT: the n26/l7
+  pair shows the mesh moves the mass by 5e-5, a hundred times less than the drift]. In
+  between: no conclusion.
+- **C2d'** (cost and health): all three lines exit 0 with a found horizon before 25 M; the
+  job uses <= 0.8 card-hours, each l9 line <= 0.35; the largest block count of l9 stays
+  below 1000.
+
+### Outcomes R10, T10, Q10, M10 (09:13Z) and publication
+
+- **R10 HOLDS**, run core-20261129-085622-8097c58 (figure core-20261129-090456-f4595f2 looked
+  at: twelve bars, one colour): 75 of 75 identical with release core-v0.9, REGRESSION PASS.
+- **T10 HOLDS for every AthenaK output**: run core-20261129-090851-ee88c9c compared by
+  core-20261129-091042-9a656b9 with the branch's core-20261128-201626-f6c0fa7: 88 files
+  identical, 24 identical up to the run directory's path, 1 differs: `inputs.sha256`, the
+  harness's checksum list, whose first line is the executable (5be57988 against 0cfe10ee,
+  another build directory; `diff` read). The comparison run is closed as failed because
+  `rerun_compare.py` does not skip that harness file; an error of my prediction's wording
+  (I wrote "every AthenaK output file", the script compares every file). Figure looked at.
+- **Q10 HOLDS**, run core-20261129-090508-c44601d: ALL OK, 20 checks (figure looked at).
+- **M10 HOLDS**, run core-20261129-085809-e7b9aa6: one rank = serial (17 files), two ranks =
+  one rank (0.0).
+- Published `scratch/core/exe/core_nrpic_v10/` (new directory): athena_cpu 5be57988 (R10,
+  T10, Q10 build), athena_cpu_mpi 8a2f1549 (M10), athena_cpu_omp 0e169130 and athena_gpu
+  4bf54986 (copies of the branch's; the card-checked one), COMMIT, SHA256SUMS (`sha256sum -c`
+  OK), READY, `examples/`. The branch's READY got a first paragraph pointing here.
+- `RELEASE-v0.10.md` written final: first line `RELEASE core-v0.10 87da91ef... REGRESSION
+  PASS, CARD CHECK PASS`. Changelog section core-v0.10 written.
+- q0122 (label core-c2-os2, priority 2) queued: the second C2 job (n33, l9, l9eta1, 0.8
+  card-hours asked, wall 55 min), prediction C2-OS2 above. Five jobs of the account were in
+  Slurm at queueing; the dispatcher submits it when one ends.
+
+### Session close (2026-11-29T09:14Z), batch 45
+
+Done: (1) q0115 closed and judged, K1-K4 held, CARD CHECK PASS; merge 37eeb029; builds;
+R10, T10 (outputs), Q10, M10 held; core-v0.10 final (RELEASE-v0.10.md, changelog,
+interface row K, executables core_nrpic_v10). (2) q0114 closed (failed: n16 on the block
+limit), C2-OS judged (C2a not judged, C2b split, C2c and C2d refuted); second job q0122
+queued with prediction C2-OS2. (3) NEXT_SOURCE.md item 0 (ADM mass on spheres; Track C S9)
+with the offline route; outbox to orch, A, C; OPEN.md C2 updated; STATUS, HANDOFF.
+Not done: the offline ADM integral script (route named, not written); c2_read.py extension
+for q0122 (written when q0122 has run). Card time used by this session: none started (q0114
+and q0115 had been queued in earlier batches: 0.34 and 0.006 card-hours); queued 0.8 (q0122).
+Processor time: two builds (3 jobs each, about 6 min), R10 2 cores 8 min, Q10 1 core 3 min,
+M10 2 cores under 1 min, T10 up to 6 cores 2 min, C2 set-up 1 core 13 min, four analyses
+of 1 core under 1 min each; at most 6 cores at a time (the C2 set-up ended at 09:05:49Z,
+before T10 started at 09:08:51Z; run.log times).
