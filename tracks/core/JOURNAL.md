@@ -3809,7 +3809,7 @@ empty at 21:07Z. The two files differ in their sha256 (as v10's did: the build p
 binary). Expect: 75 of 75 items identical, classes a, b, a+b, other empty (V11). Refuted by any
 differing item; then the clerk's build is not the tested one.
 
-### Track A's question (root-cell steps under deposit_adaptive): source read, predictions DS1-DS4 (21:25Z)
+### Track A's question (root-cell steps under deposit_adaptive): source read, predictions DS1-DS4 (21:12Z; heading first written as 21:25Z by estimate, corrected from the commit time 21:13:2xZ; the purpose lines of runs core-20261201-211353-129d57d and -211439-dd47e3b quote the wrong 21:25Z)
 
 What the source does (core-v0.11 = core-v0.10 here; `athenak/src/particles/nrpic.cpp`):
 (a) `NrpicDepositSources` 773-776, 911-932: with `deposit_adaptive` the level cap of each
