@@ -1954,3 +1954,12 @@ alone does; the difference grows through the pair's first pericentre in the tida
 not before. A two-mesh comparison of the passage on quantities before about 60 M is meaningful
 (differences of order 1 deg and 0.1 M); after the pair's pericentre it is not. No order is claimed
 (m/8 and m/12 differ from m/16 with opposite signs).
+
+### Finder-grid rerun F-20261201-130045-178e763: the case A2@200:G was terminated from outside
+
+The executable of case A2@200:G received SIGTERM about 431 s after its start (05:09 PST), finished
+its cycle and exited with status 143 after 676 s without a search result ("Terminating on signal
+SIGTERM ... done 249.537 s after the signal"; restart outputs 0, as the overrides intended). The
+lead sent no signal. At 05:14 the machine had 87 GB free and 127 GB available of 503 GB; each case
+holds about 85 GB resident. Cause not established [TO VERIFY: a memory guard of the machine that
+terminates the largest process]. The script went on to A2@200:F.
