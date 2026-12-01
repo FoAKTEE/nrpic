@@ -19,10 +19,11 @@ entries 3-11. This file does not change `CRITERIA.md`; the lead copies the State
 | T9 | (b) held and (c) failed as written on processors (32^3: H 7.85, M 2.06); (a), (d) not run | (c) held under A7 (H residual 5.4e-4, 2.0e-3; M 2.06 < 3) | E-20261201-153133-f431df9, E-20261201-155311-c47f979; card member q0137 |
 | T10 | held (4.5e-5; z = 0.84) | - | E-20261201-150553-0707bfd, E-20261201-152824-3df879a |
 
-Open items of the check: (3a) odd M is rounding (amplitude pair, verified); (3b) TT of scalar-only runs: second order
-at low shells and early, first-order leakage at the other shells (amplitude pair, verified); mesh dependence of both
-from the 64^3 pair: see CHECK.md (MESH rows). (3c) noise_kick_tensor = false, nghost 2 and 3, noise_background_eq =
-evolved: held.
+Open items of the check: (3a) odd M is rounding (amplitude pair and 64^3 mesh pair: it is independent of the amplitude
+and grows 5-6 times on the finer mesh; E-20261201-154454-2897314, E-20261201-162901-79228c8); (3b) TT of scalar-only
+runs: second order (scalar-induced, converged between 32^3 and 64^3) at low shells, early, and on axis/diagonal shells;
+first-order leakage from the stencil direction mismatch at the other shells, falling with resolution (same runs).
+(3c) noise_kick_tensor = false, nghost 2 and 3, noise_background_eq = evolved: held.
 
 **Blocking for release core-v0.11: none** (processor build). The card build is unjudged until core's q0136 and
 Track E's q0137 have run. CRITERIA.md's last condition (a fresh verifier reruns at least T1, T3 and T10 from the

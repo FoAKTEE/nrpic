@@ -20,7 +20,7 @@ E = E-20261201-154454-2897314 (P1_64, PM_64, SA_64 to t = 3; P0 32^3); F = E-202
 Analyses: a1 = E-20261201-152119-81d06a1 (T0, T1), a2 = E-20261201-152824-3df879a (T7, T10, +-1 pair),
 a3 = E-20261201-153025-e3c0bd8 (T5, T3 pairs, T4), a4 = E-20261201-154640-665bb5f (T2, T6, items 3a-3c;
 E-20261201-154509-34e6881 superseded), a5 = E-20261201-155311-c47f979 (T3 even with s = 0, T9 processors),
-a6 = E-20261201-155447-30e43bd (amended T3/T4 criteria), a7 = MESH_ANALYSIS (64^3 pairs).
+a6 = E-20261201-155447-30e43bd (amended T3/T4 criteria), a7 = E-20261201-162901-79228c8 (64^3 pairs).
 
 | Test | Criterion (TESTS.md, abridged) | Verdict | Mine (run) | Core's (interface text section 7) |
 |---|---|---|---|---|
@@ -56,8 +56,8 @@ Items of the task beyond TESTS.md:
 
 | Item | Verdict | Evidence |
 |---|---|---|
-| (3a) odd part of M_i: rounding or not | **rounding** [VERIFIED by amplitude; mesh: MESH_3A] | absolute rms O[M] identical within a factor 1.76 at s = 1 and s = 1e-3 at every dump (a6); relative values 760-1240 times larger at s = 1e-3 (a4); same for the centred divergence of odd At (factor <= 1.05 after t = 0) |
-| (3b) TT part of scalar-only runs: induced or discretisation | **both, separated** [VERIFIED by amplitude; mesh: MESH_3B] | TT power SA/SAh (scalar amplitude 1 vs 1/2) = 16.0 early and at |n|^2 <= 4 (second order: induced), 4.01 after t = 5 at the other shells (first order: leakage of the scalar part into the TT projection, a discretisation property); share 1.25e-9 at the end at both amplitudes (C, a4) |
+| (3a) odd part of M_i: rounding or not | **rounding** [VERIFIED by amplitude and mesh] | absolute rms O[M] identical within a factor 1.76 at s = 1 and s = 1e-3 at every dump (a6); relative values 760-1240 times larger at s = 1e-3 (a4); same for the centred divergence of odd At (factor <= 1.05 after t = 0). Mesh: on 64^3 rms O[M] is 4.7 to 6.4 times the 32^3 value (t = 0.5 to 3; 1.3e-8 against 3.1e-9 of rms(qh At) at t = 3): a truncation term of the sixth-order stencils would fall by about 64, rounding through derivative operators grows (E, a7) |
+| (3b) TT part of scalar-only runs: induced or discretisation | **both, separated** [VERIFIED by amplitude and mesh] | TT power SA/SAh (scalar amplitude 1 vs 1/2) = 16.0 early and at |n|^2 <= 4 (second order: induced), 4.01 after t = 5 at the other shells (first order: leakage of the scalar part into the TT projection); share 1.25e-9 at the end at both amplitudes (C, a4). Mesh: TT share equal on 64^3 and 32^3 while the second-order part dominates (2.94e-12 / 2.99e-12 at t = 1.25), 20-30 times lower on 64^3 once the leakage dominates on 32^3 (4.6e-12 / 1.5e-10 at t = 2.8); per shell at t = 3 the 64^3/32^3 ratio is 0.98-1.02 for |n|^2 <= 8 and on the axis and diagonal shells (no stencil-direction mismatch there), 0.001-0.7 elsewhere: the induced part converges, the leakage is the stencil direction mismatch (E, a7) |
 | (3c) noise_kick_tensor = false | **held** | t = 0 dump byte-identical to P1's; mesh against my no-kick lattice reference within 1.5e-6 (C, a4) |
 | (3c) nghost 2 and 3 | **held** | e against references built from their own stencils 5.5e-5 and 5.4e-5 (continuum 8.1e-3, 1.3e-3) (C, a4) |
 | (3c) noise_background_eq = evolved | **held** (tensor sector) | e = 3.4e-5 against my lattice reference (C, a4); scalar sector of that run not compared |
