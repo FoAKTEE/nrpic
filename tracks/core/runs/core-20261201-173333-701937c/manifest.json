@@ -1,0 +1,254 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261201-173333-701937c",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "noise-tensor K: card check of the tensor stochastic sources (card against processor, scale 0 against absent, quadratic and inflection decks at 128^3 with both sectors; journal entry 3)",
+  "preregistered_in": null,
+  "launcher": "batch",
+  "command": [
+    "scripts/gpu_batch.sh",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-173333-701937c/batch.list"
+  ],
+  "cwd": "scratch/core/core-20261201-173333-701937c",
+  "git": {
+    "sha": "701937c042cb7506f8880fd971617412c4943056",
+    "branch": "core/noise-tensor",
+    "dirty": false,
+    "merge_base_main": "92f7180bf133e69a78d154f5011fc8a865eb09c4",
+    "worktree": "wt/core-s7"
+  },
+  "code": {
+    "core_tag": "core-v0.10",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": "scalar_field",
+    "exe": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/athena_gpu",
+    "exe_sha256": "df1e1daef9aaf2b9417eb2497ceb2f78d4c5d66ee04539f8a54d10fdca4b248d",
+    "cmake_flags": null,
+    "toolchain": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "28905914a2d7a7e551b14d35b42b7ee7354a9c7b3da4df2056b13d1bf558eac7",
+    "machine_file_sha256": "ba5f3406a30104e25995f595f1352dcc813b761a23eba8a9934a02089b489dda",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": "NVIDIA A100 80GB (Slurm partition preempt)",
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s7/.venv"
+  },
+  "input": {
+    "file": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor.athinput",
+    "sha256": "927d7b9c391ef909dda9df3bdb957a9b8c78d21e9186a35f98ffe48a5e1127cb",
+    "overrides": {
+      "scalar_field/noise_mode_file": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_modes.txt",
+      "scalar_field/noise_tensor_mode_file": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor_modes.txt",
+      "scalar_field/noise_mode_scale": "0",
+      "time/tlim": "6.0",
+      "scalar_field/dump_dt": "0.5",
+      "scalar_field/noise_tensor_mode_eq": "lattice",
+      "scalar_field/noise_tensor_modes_dump": "true"
+    }
+  },
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/athena_gpu",
+      "role": "exe",
+      "sha256": "df1e1daef9aaf2b9417eb2497ceb2f78d4c5d66ee04539f8a54d10fdca4b248d",
+      "bytes": 112459944,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/core/analysis/noise_tensor/card.list",
+      "role": "list",
+      "sha256": "a81c987c8a45de7eca5b1a2cee1274b125afaa09c07024f11870c909b796a84b",
+      "bytes": 3313,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor.athinput",
+      "role": "athinput:k1_la32",
+      "sha256": "927d7b9c391ef909dda9df3bdb957a9b8c78d21e9186a35f98ffe48a5e1127cb",
+      "bytes": 4230,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic.athinput",
+      "role": "athinput:k2_sc32",
+      "sha256": "d1ad721d9b2b495b49782ca31a3c18efc24f1eb58c23eeff29d3fc12747efea6",
+      "bytes": 3321,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor.athinput",
+      "role": "athinput:k2_s032",
+      "sha256": "927d7b9c391ef909dda9df3bdb957a9b8c78d21e9186a35f98ffe48a5e1127cb",
+      "bytes": 4230,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor.athinput",
+      "role": "athinput:k3_sr128",
+      "sha256": "927d7b9c391ef909dda9df3bdb957a9b8c78d21e9186a35f98ffe48a5e1127cb",
+      "bytes": 4230,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/usr_stochastic.athinput",
+      "role": "athinput:k4_usr128s",
+      "sha256": "21e56b0890bec9bf6d4db19846e0b5777d099d9613fa8e6cea86283f234635eb",
+      "bytes": 3708,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/usr_stochastic_tensor.athinput",
+      "role": "athinput:k4_usr128",
+      "sha256": "351a7bf5ea64b4cc50ce9a7358b80ea932a9e673ffd219e722ea06bb50328534",
+      "bytes": 3994,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": [
+    {
+      "name": "k1_la32",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor.athinput",
+      "args": [
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_modes.txt",
+        "scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor_modes.txt",
+        "scalar_field/noise_mode_scale=0",
+        "time/tlim=6.0",
+        "scalar_field/dump_dt=0.5",
+        "scalar_field/noise_tensor_mode_eq=lattice",
+        "scalar_field/noise_tensor_modes_dump=true"
+      ]
+    },
+    {
+      "name": "k2_sc32",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic.athinput",
+      "args": [
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_modes.txt",
+        "time/tlim=6.0",
+        "scalar_field/dump_noise=true"
+      ]
+    },
+    {
+      "name": "k2_s032",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor.athinput",
+      "args": [
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_modes.txt",
+        "scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor_modes.txt",
+        "time/tlim=6.0",
+        "scalar_field/dump_noise=true",
+        "job/basename=sr",
+        "scalar_field/noise_tensor_scale=0"
+      ]
+    },
+    {
+      "name": "k3_sr128",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_stochastic_tensor.athinput",
+      "args": [
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_modes_n1024.txt",
+        "scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/sr_tmodes_n1024.txt",
+        "mesh/nx1=128",
+        "mesh/nx2=128",
+        "mesh/nx3=128",
+        "meshblock/nx1=128",
+        "meshblock/nx2=128",
+        "meshblock/nx3=128",
+        "scalar_field/noise_nmax2=1024",
+        "scalar_field/hist_dcycle=8",
+        "scalar_field/con_dcycle=8",
+        "time/tlim=8.44",
+        "scalar_field/dump_dt=4.22"
+      ]
+    },
+    {
+      "name": "k4_usr128s",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/usr_stochastic.athinput",
+      "args": [
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/usr_modes_n1024.txt",
+        "mesh/nx1=128",
+        "mesh/nx2=128",
+        "mesh/nx3=128",
+        "meshblock/nx1=128",
+        "meshblock/nx2=128",
+        "meshblock/nx3=128",
+        "scalar_field/noise_nmax2=1024",
+        "scalar_field/hist_dcycle=8",
+        "scalar_field/con_dcycle=8",
+        "time/tlim=10.43",
+        "scalar_field/dump_dt=5.215"
+      ]
+    },
+    {
+      "name": "k4_usr128",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/usr_stochastic_tensor.athinput",
+      "args": [
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/usr_modes_n1024.txt",
+        "scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/examples/usr_tmodes_n1024.txt",
+        "mesh/nx1=128",
+        "mesh/nx2=128",
+        "mesh/nx3=128",
+        "meshblock/nx1=128",
+        "meshblock/nx2=128",
+        "meshblock/nx3=128",
+        "scalar_field/noise_nmax2=1024",
+        "scalar_field/hist_dcycle=8",
+        "scalar_field/con_dcycle=8",
+        "time/tlim=10.43",
+        "scalar_field/dump_dt=5.215"
+      ]
+    }
+  ],
+  "resources": {
+    "nodes": 1,
+    "gpus": 1,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": "00:59:00",
+    "segments_max": null,
+    "gpu_hours_requested": 0.6,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": {
+    "partition": "preempt",
+    "job_name": "core-20261201-173333-701937c",
+    "job_ids": []
+  },
+  "outputs": {
+    "dir": "scratch/core/core-20261201-173333-701937c",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "submitted",
+  "exit_code": null,
+  "registered": "2026-12-01T17:33:36Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.5841,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 1735,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
