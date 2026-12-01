@@ -4035,3 +4035,14 @@ region rho > rho_m (|x| below about 1) and its jumps at +-0.3125 between 0.3 and
 no alternating lattice pattern (one particle per level-1 cell). Refuted by jumps at least
 D0's or by a lattice pattern: then a finer cap does not help with eight particles per root
 cell and the answer to A's question 3 is "more particles" only.
+
+### Outcome DS6 (21:28Z), run core-20261201-212509-8033304 (figure looked at)
+
+**DS6 HOLDS.** D0 on A's P2p data equals A's P2p tab to 4.1e-6 (6 printed digits); jumps of E
+1.93 and 2.43 per cent at +-0.3125 and +-0.625 (A: 1.9, 2.4). D6 (`deposit_ppc = 1`): jumps of
+E 0.63 and 1.02 per cent there (0.33 and 0.42 of D0's; of rho_c 0.37 and 0.49), new steps at
+the level-1 faces +-0.156 (0.32 per cent) and +-0.469 (0.92), no alternating lattice pattern
+(figure: a staircase of half the spacing). The cap one level finer halves the step, as a
+first-order step should. Not explained: E at the peak is 1.3 per cent lower with D6 (0.1743
+against 0.1766) [TO VERIFY; not needed for the answer].
+Each variant 61 to 67 s and about 10 GB on one core; outputs under 10 MB.
