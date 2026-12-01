@@ -98,6 +98,7 @@ fields A1-A8, run E-20261201-132521-7ac322a); momentum-constraint split with
     between the 128^3 and 256^3 members of the k_max/dk = 8 pair (C128S/CL256S, existing) decides:
     ratio 64 (sixth-order stencil leakage, 2^6) within a factor 1.5 means leakage-dominated and only
     an upper bound on the scalar-induced power is stated; ratio within 1 +- 0.1 means a
+    [AMENDED 2026-12-01 (lead, batch 49), section 6, A-B1: this rule is withdrawn; the amplitude pair decides]
     resolution-independent signal, reported as new with the convergence of 1.2. Expected size of the
     physical SR signal (H/(2 pi Mpl))^4 ~ 5e-24 (`tensor/spec/AUDIT.md` R10, order of magnitude), far
     below the leakage [JUDGEMENT], so SR gives a bound; USR is where a signal can exceed it.
@@ -171,6 +172,8 @@ fields A1-A8, run E-20261201-132521-7ac322a); momentum-constraint split with
   on delta_phi measured (two widths); mode file from our MS reference with the same table; start
   N* so that the 256^3 window covers 0.06 k0 to 4 k0 (4.2 e-folds: the k^4 rise and the first maximum;
   the dip at 0.038 k0 lies outside one box and needs a second box shifted by ln 2).
+- [AMENDED 2026-12-01, section 6, A-B2: F4-a's exact-formula leg gets a sampling tolerance; F4-c compares
+  NR/linear ratios over the same k range; STOLAS peak at 3.14 k0]
 - Criteria fixed now: F4-a, NR per-shell power after freeze within 1 per cent of the exact formula
   (evaluated at the shell's k, Lambda and P_IR of the deck) for k <= k_max/2, and within 2 per cent
   of the realisation's own linear power (MS reference with the smoothed kink) at every shell;
@@ -266,6 +269,7 @@ fields A1-A8, run E-20261201-132521-7ac322a); momentum-constraint split with
   mu^2)], mu^2 = Delta phi_well^2/(v0 Mpl^2), 1707.00537v3:PBH.tex L572-576, L164, L630; USR well,
   decay rate pi^2/(4 mu^2) with mu = 2 sqrt2 pi Delta phi_well/H, 2101.05741v3:USRStochastic.tex L234,
   L521, L641 [VERIFIED in the kb survey]); every difference from them is new (gradients, full GR).
+- [AMENDED 2026-12-01, section 6, A-B3: no card run before a design note and a 32^3 feasibility run]
 - Scenario: a flat plateau of width Delta phi with mu about 1 (Delta phi about H/(2 sqrt2 pi), about
   1e-6 Mpl for H = 1e-5 Mpl) between slow-roll segments, `potential = table`, the box window placed
   so that the plateau is crossed while the box's modes enter.
@@ -322,6 +326,8 @@ fields A1-A8, run E-20261201-132521-7ac322a); momentum-constraint split with
   reproduces Figs. 1, 3, 4 with it [JUDGEMENT from that consistency]), with the e-fold number N and the lapse read on uniform-phi
   slices from the dumps (a reader to write, Track E, from the G3 delta-N reader); compare the PDF
   histories (skewness, kurtosis of N and alpha) with the Langevin reference at the same coarse-graining.
+- [AMENDED 2026-12-01, section 6, A-B4: like-for-like at 256^3 or against the Langevin reference with the box's
+  interval; the three causes of a difference named]
 - Criteria fixed now: F11-a, the mesh's one-point PDF of N on the uniform-phi surface agrees with the
   Langevin reference where the long-wavelength approximation holds (scales well outside the window
   at the end: variance within 2 per cent); F11-b, the difference of skewness and kurtosis histories
@@ -352,6 +358,7 @@ states that no derivation including all metric degrees of freedom exists.
 
 ## 3. Order
 
+- [AMENDED 2026-12-01, section 6, A-order: the first round as queued after the review]
 - Round A (now; release core-v0.10; processors only; no card-hours): F3 256^3 reading and the linear
   r_M reference; F1 TT projection of existing scalar-only dumps (one pass with F3); F7-a estimator on
   synthetic maps, then F7-b on G3 maps; F4.1 deck, table potential, mode file and 32^3/64^3 tests;
@@ -393,3 +400,108 @@ F9 needs nothing more (section F9).
 - Check that each criterion is a number fixed before the run and that each "new" result has the four
   convergence legs of 1.2.
 - Check the budget arithmetic (section 0) against `CARD_COSTS.md` and `STATUS.md`.
+
+## 6. Amendments after the independent review (2026-12-01, lead of E, batch 49)
+
+The review `future/plan_review/REVIEW.md` (runs E-20261201-172622-d5abb35, -172723-dd0d08d) found five blocking
+items. Its numbers for B1-B4 were recomputed by the lead with code of its own (`stage/review49/lead_check49.py`, run
+E-20261201-185650-d54361a, LR49-1 to LR49-5 held; one predicted digit of mine failed: the STOLAS maximum lies at
+3.14 k0, not the 3.07 k0 quoted in F4.1 from the kb run). The text above is kept; where it and this section differ,
+this section governs.
+
+**A-B1 (F1-a, replaces the "ratio 64" rule).** The rule of F1-a is withdrawn: AthenaK's Hessian has Dxx on the
+diagonal and Dx Dx off it, whose symbols differ by 7/560 theta^8 (LR49-1), so a static leak's power falls by 2^12 per
+mesh doubling, and the evolved leak of tensor/check (3b) follows neither 2^6 nor 2^12. New rule, fixed before any F1
+run:
+- F1-a1 (the decision): per shell at a dump, the ratio Q = P_TT(s = 1)/P_TT(s = 1/2) of the scalar-only pair at the
+  same seed (`noise_mode_scale` 1 and 0.5). Q in [15, 17] (the induced, second-order part dominates; tensor/check
+  measured 16.0) means "induced": the shell's TT power is reported as the TT part of the geodesic-gauge metric at
+  second order, with its value. Q in [3.8, 4.2] (first-order leak dominates; measured 4.01) means "leak": the shell is
+  stated as leak-dominated and no induced value is reported for it. Q between the two: the induced part
+  is solved from the pair as P_ind(1) = (16/12)(P(1) - 4 P(1/2)) and reported with the error that the two-term
+  model leaves (stated as [JUDGEMENT] until a third amplitude, s = 1/4, confirms the model on that shell).
+- F1-a2 (direction classes): (n,0,0) and (n,n,n) shells reported separately (the static leak vanishes there to
+  rounding); (n,n,0) and generic shells reported as a second set.
+- F1-a3 (mesh leg, convergence only): the induced part of a shell at 128^3 and at 256^3 (same nmax2 = 1024, same box)
+  agree within 10 per cent where both are "induced" by F1-a1; failure is reported, not used to choose a rule.
+- F1-a4 (gauge): the quantity is "the TT part of the conformal metric gt_ij - delta_ij in geodesic slicing with zero
+  shift, at second order in the scalar sources"; it is never called the scalar-induced GW spectrum without that
+  qualifier (kb survey F1 L63-64; 1912.00785 and 2111.09163 [TO VERIFY]).
+- Existing data: FL128h/FL256h with C128S/CL256S (SR) give the pair at both meshes if their dumps carry gt_ij [TO
+  VERIFY on a dump header before use]; for USR there is no half-amplitude member: queued (section 6, A-order).
+- Expected sizes: SR (H/(2 pi Mpl))^4 = 6.4e-24 for the vacuum part; tensor/check (3b) measured an induced part at
+  |n|^2 <= 4 that is resolution independent (64^3/32^3 = 0.98-1.02): F1 in SR is a measurement at those shells,
+  not only a bound (the earlier sentence "SR gives a bound" is withdrawn).
+
+**A-B2 (F4-a, F4-c).**
+- F4-a, exact-formula leg: per shell |P_NR/P_exact - 1| <= 0.01 + 3/sqrt(S M_n) (M_n independent modes of the
+  shell, S seeds), and, as a single number, chi^2 over the shells k <= k_max/2 with the per-shell variance
+  1/(S M_n) below the 99th percentile of chi^2 with that many degrees of freedom. The leg against the realisation's
+  own linear field (paired, sampling-free) keeps 2 per cent at every shell and becomes 1 per cent for k <= k_max/2.
+- F4-c: first read STOLAS's k range and coarse-graining (kb request 4a; its lattice N_L = 64, 2405.10692v2 L370).
+  The comparison is of NR/linear ratios: sigma_NR/sigma_lin in our box against sigma_STOLAS/sigma_lin over STOLAS's
+  range, with sigma_lin computed for each range (0.0685 over 0.0625-4 k0; 0.095 needs k_max = 21.8 k0, LR49-3).
+  Matching 0.095 itself needs a second box placed near 0.34-22 k0: a second deck, about 3 card-hours, budgeted
+  under F4 only after the first box has run.
+- F4.1 text: "maximum 6.40e-3 at 3.07 k0" reads "maximum 6.41e-3 at 3.14 k0" (LR49-3).
+- F4 in this gate is F4.1 only (S9); F4.1b, F4.3-F4.7 are named, not budgeted.
+
+**A-B3 (F8).** Round A's "F8 plateau deck" is replaced by:
+- a design note `future/f8/DESIGN.md` that fixes the entry velocity by y = pi_in/(3 Delta phi) slightly above 1
+  (the box background exits the well; the coasting distance over the well is 4.2e4, 419, 13 for eps_in = 1e-2,
+  1e-6, 1e-9, and 1 only at eps_in = 5.7e-12, where P_zeta = 0.22, LR49-4), states whether the release's noise
+  factor (Pi_b/H) stays regular there, and names the one-patch reference with the same noise interval and window
+  (s = 5) as the box;
+- a 32^3 processor feasibility run with predictions in the journal before it.
+No card-hours are spent on F8 before both exist. The window of F8 and of F11 is the papers' smooth one (s = 5,
+frozen draws): SPEC_F9's conclusion covers it (review N1); a Heaviside or Markovian window would bring F9 back.
+
+**A-B4 (F11).** A 128^3 box holds ln 32 = 3.47 e-folds of modes, a 256^3 box 4.16 (LR49-5): paper A's noise interval
+of 4 e-folds (2 to 6) does not fit. The like-for-like is (a) the Langevin reference rerun with the box's interval and
+its lattice of crossings (the lattice sum of T10), at 128^3, or (b) 256^3 members only. We take (a) for the 16
+members and keep 2 members at 256^3. A difference in F11-b is stated as the sum of three causes (gradients and the
+long-wavelength constraint; the gauge of the noise, geodesic vs uniform-field; the window, smooth vs Heaviside and
+white) and is attributed to the long-wavelength approximation only with a control that separates them. F11-a's
+2 per cent is safe only where the variance is dominated by the peak (0.2 per cent sampling sd for a k^4 rise,
+2.2 per cent for a flat spectrum); the comparison is made against the paired lattice sum. The uniform-phi reader is
+tested first on a known answer (linear delta N on uniform-phi slices against the MS zeta per mode, review S8), and
+the plan says plainly that F11 reads the full mesh on uniform-phi slices and does not solve a Langevin system with
+gradient terms (decision 0058's "Needs" column: reference code plus mesh comparison).
+
+**A-B5 (multi-field, blocks slot 8, not Round A).** `mf/SPEC_MULTIFIELD.md` gets before core starts slot 8: (i) a
+direct test of the noise of both fields at a dump of the M4 deck against sum_alpha S_I^alpha a^alpha from the
+reference with the same keys, relative 1e-8 (as tensor T1); (ii) the run of `twofield_ref.py` with the off-diagonal
+u_I^alpha zeroed, with the change of P_R per shell reported, to show whether M4 can see a missing correlation;
+(iii) M5 run on M4's deck with each field's scale doubled separately, and the negative control of paper B (one
+contribution's sign flipped, PRD_v2.tex L541); (iv) M3 judged by chi^2 over shells (or 1 + 2 per cent of shells
+allowed); (v) M7 against the realisation's own lattice sum (1e-4, as T10). This is posted to core (outbox) because
+q0145 (core-mf-card) is already in the queue.
+
+**Should-change items S1-S9.**
+- S1: F1-b is renamed "derived from the scalar spectrum" and is not called a reproduction; the edge shells where the
+  KT kernel reaches beyond the box's k range are marked.
+- S2: the convergence legs missing from run lists are added when the item's card round is queued, or the waived leg
+  is named with its reason in that round's journal entry; no "new" result is stated without all four legs.
+- S3: F5 says that it narrows paper B L587 (no PBH measure in this gate; debate 3 not addressable in a box; the
+  amplitude scan by `noise_mode_scale` is a numerical rescaling, not a model); F5 waits for the G3 review.
+- S4: F6-a, F6-d, F10-a get numerical thresholds before Round B is queued (skewness change above 3 sampling standard
+  errors; F10's ladder extended to 1000).
+- S5: F7-b's expected standard error of f_NL for the 128 G3 pairs is computed before reading; F7-a's synthetic maps
+  at the amplitude of the G3 maps.
+- S6: F3-a uses r_M of the realisation's own modes; the comparison with Artigas et al. is not a reproduction until
+  the mapping exists.
+- S7: the tensor sources' cost: q0137 took 115 s for SR128T (a shorter deck), 138 s for USR128T and 129 s for its
+  scalar-only twin USR128S (job 6006 status file), so the tensor sector adds about 7 per cent at 128^3 [VERIFIED from batch.list.status of
+  E-20261201-153921-9bc2b1f]. Disk total of the plan: about 1.1 TB, no run above 0.23 TB.
+- S8: as A-B4.
+- S9: as A-B2.
+
+**A-order (the first round, queued 2026-12-01 by the lead; predictions in `future/round1/JOURNAL.md`).**
+- On release core-v0.10 (gate-capable): F1 amplitude pair at 128^3 (SR and USR, s = 1 and 1/2, scalar only); F1
+  mesh leg at 256^3 (USR, nmax2 = 1024, s = 1, then s = 1/2 when it has run); F3-c, four USR seeds at 128^3.
+- On the branch executables of core/noise-tensor (scouting only, decision 0061 item 1; to be repeated on the
+  release for a gate result): F1 tensor-on at half scalar amplitude (USR and SR, 128^3), the partner of q0137's
+  SR128T/USR128T.
+- Processors: F3 256^3 reading of existing dumps and the linear r_M reference; F1 reading of existing SR pairs
+  (FL128h/FL256h vs C128S/CL256S) after the dump-header check; F4.1 deck, table potential, mode file and 32^3/64^3
+  tests; F8 design note and 32^3 feasibility run; F11 reader test. F4's and F8's card members wait for these.
