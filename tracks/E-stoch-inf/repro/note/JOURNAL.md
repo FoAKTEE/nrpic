@@ -723,3 +723,13 @@ moved line); ledger.csv equal to R20's except the changed and added rows and the
 byte-identical to R20's; fig_tensor identical to the PNG of E-20261201-185141-cfbc687 (copied). Compile: no undefined
 references or citations; 38 or 39 pages; the PDF stays under 5 MB after ghostscript. Refuted by a missing quote, a changed
 figure other than the new one, or a PDF above 5 MB.
+
+## Entry 36 (2026-12-01 11:09 PST, lead of E, batch 49): outcome of R21 (E-20261201-190515-3c07e93)
+
+Entry 35's predictions hold: checks.json all true; ledger.csv equal to R20's up to the run's own id except the changed
+amplitude-factor row (now CHECK.md:153, 3.92 to 4.05), two added one-point rows and eleven tensor rows; every figure PNG
+byte-identical to R20's; fig_tensor identical to fig_t8card of E-20261201-185141-cfbc687. Compile: 39 pages, no
+undefined references or citations; one overfull box from the tensor-source equation, removed by splitting it. The PDF
+was 5.36 MB; ghostscript /prepress made it larger (5.42 MB), /default with duplicate-image detection gives 4.80 MB
+(committed). Pages 1, 18 and 19 read (abstract, Sec. VII, Fig. 26 and its caption of four lines). Checker: no new hit in
+the edited lines (the old ones stand as accepted in the guide). Date line set to 1 December 2026.
