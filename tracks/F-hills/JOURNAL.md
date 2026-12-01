@@ -1834,3 +1834,74 @@ proxies (header of the script). Also the NR pair phase m/12 minus m/16 from the 
 - (N46-3) NR pair phase m/12 - m/16: below 5 deg in magnitude at 20 M, growing to 10-60 deg by
   100 M [JUDGEMENT: the separations differ by 0.5 M at 75-100 M, figure of b46_two_res]. Refuted
   outside either band.
+
+### Outcomes C42 and B46 (reader b46_two_res.py: F-20261201-123839-a7cc457, rerun after a label fix
+### F-20261201-124822-9949682; fig_b46_two_res.png read). Chain record: chain/events.log, sacct.
+
+The m/12 passage C + C2 (P1b, 0-200 M):
+- Members' common surface: finder 0 first above area mass 0.2 at 137.125 M, both finders at
+  137.75 M (last separate search 137.708 M), centres equal to 1e-6 M from 148.08 M; merged pair's
+  area mass 0.2445 (median after +5 M; range 0.2425-0.2453; grid ntheta 16, lmax 8, unpolished).
+- M captures nothing: finder 2 at most 1.00437, 1.00397 at 200 M (no surface above 1.10).
+- Merged pair to M (coordinate tracker distance): minimum 5.864 M at 156.85 M, 6.24 at 140 M,
+  8.31 at 186 M, 10.33 at 200 M, growing 0.135 M/M over the last 30 M; two-body energy with M from
+  tracker velocities -0.0188 (range -0.0218 to -0.0118): bound, on an orbit about M [coordinate
+  energy, JUDGEMENT on its meaning].
+- Constraint (volume rms of H on the 0.5-M schedule): 5e-5 at 20 M, 6.3e-5 at 100 M, maximum
+  1.445e-4 at 134.5 M, 8.8e-6 at 200 M (m/16: 1.8e-5, 2.6e-5, maximum 6.2e-5 at 135.5 M). One row
+  off the schedule, the final output of segment 29 cut by the wall clock at 123.281 M, reads 1.0e-2
+  (volume 1.3724e8 against 1.3660e8 in every other row); the 18 other off-schedule rows of C and the
+  27 of A are at the level of their neighbours. Not explained [TO VERIFY: which field of that final
+  history output; the evolved state shows nothing at 123.5 M].
+- Trackers: largest step between rows 0.0026 M (C), 0.0020 M (A); history 0.5 M. No gap.
+- Chain: 10 jobs 5811-5878, all COMPLETED, none preempted; 10 counted segments of 8.3-10.4 M;
+  8.10 card-hours (sacct ElapsedRaw 29162 s).
+
+Two-resolution differences (m/12 minus m/16; reported, no order claimed, decision 0054 item 1(a)):
+fate (m/16: m1 merges with M at 137.5 M, m2 recedes to 21.07 M at 200 M; m/12: m1 and m2 merge
+with each other at 137.75 M and the merged pair stays bound to M); heavy hole's early area mass
+-2.6e-6; members' early area masses -2.0e-5, -4.9e-5; pair separation (20-M running mean)
++0.44 M at 100 M and -1.31 M at 120 M; m1-M +3.04 M and m2-M -1.68 M at 120 M; volume rms of H
++3.8e-5 at 100 M (a factor 2.5 to 3 above m/16 before the capture).
+
+- C42-1 REFUTED: no common horizon with M by 170 M (none to 200 M); the members merge with each
+  other instead. The fates of the passage depend on the mesh at the meshes we can afford.
+- C42-2 REFUTED (clauses about m2 read on the merged pair after 137.75 M): minimum 5.86 M at
+  156.85 M, outside both the 6.0-8.7 M band and the 110-140 M window; 8.31 M at 186 M, outside
+  10-18 M; monotonic growth over 170-200 M (that clause met).
+- C42-3 REFUTED: no remnant of M + m1 (finder 2 stays at 1.0040); m2's area mass rose from 0.12692
+  (106.7 M) to 0.12886 (136.5 M), 1.9e-3, before it merged; the volume rms of H exceeds 1e-4 from
+  about 125 M to 137 M on the schedule (maximum 1.445e-4) and once at 1.0e-2 off it.
+- C42-4 MET by its refutation clauses (reached tlim within the cap, 8.10 card-hours below 16);
+  its bands missed low: 10 counted segments (predicted 11-13), 8.3-10.4 M each (7.5-9), 8.10
+  card-hours (10-14). No preemption in this stretch.
+- C42-5 MET: status files from 106.708 M; trackers and history without a gap.
+- B46-1 MET with a correction of its measure: a 20-M window is not an orbit average (the pair's
+  Kepler period at a_b = 5, m_b = 0.25 is 140 M, arithmetic); the m/16 pair alone keeps its two
+  finders separate to 140 M (area masses at most 0.1277) and its separation one period apart is
+  4.84 M (15 M) and 4.85 M (130 M); minimum 3.12 M.
+- B46-2 MET: common surface at 137.75 M (window 136-141); merged pair bound to M, 5.86-10.33 M.
+- B46-3: judged as written above.
+What it establishes [VERIFIED from the registered outputs]: at the two affordable meshes the
+passage P1b ends in different fates, so the passage at D = 1.23 is not a verified outcome at
+present resolution. What it does not establish: which mesh is closer to the continuum fate, and
+whether the m/12 pair merges by itself (queued P46, q0129) or through the encounter.
+
+### Outcome N46 (F-20261201-124414-d5e5447; fig_b46_newton_phase.png read)
+
+170 Newtonian integrations to 200 M. Four fates over the full circle: 'm1u m2b' 43 %, 'm1b m2u'
+43 %, 'pair<1' 12 % (two bands of about 20 deg, near -40 to -18 deg and 140 to 162 deg),
+'m1u m2u' 2 %. At the deck's phase 'm1u m2b'. The fate is constant from about -15 to +138 deg;
+the members' closest approach falls from 3.7 M (delta 0) to 2.0 M (delta -15 deg) and below 1 M
+from about -18 deg.
+- N46-1 REFUTED in its +-15-deg clause (no change of fate within +-15 deg); the full-circle clause
+  (at least three fates) met.
+- N46-2 MET ('m1u m2b' at delta 0).
+- N46-3 REFUTED in its second band: NR pair phase m/12 minus m/16 (trackers, coordinate) +0.28 deg
+  at 20 M, +1.35 at 40 M, -4.9 at 60 M, -47 at 80 M, -71 at 100 M, -94 at 120 M (predicted 10-60
+  deg by 100 M). The phase splits through the pair's pericentre near 75 M.
+Reading [JUDGEMENT, not a cause]: by 80-100 M the two meshes differ in the pair's phase by more
+than the width of the Newtonian 'pair<1' band (about 20 deg) and in the sense (m/12 lagging) that
+in Newton leads toward the close-approach band; a phase error of this size is enough to change
+the fate in the reference problem. A rotation of the initial phase is not the same as a phase
+error accumulated during the approach, so this is no proof.
