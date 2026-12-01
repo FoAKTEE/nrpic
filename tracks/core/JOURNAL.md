@@ -3471,7 +3471,7 @@ this session (card queue full, and the h7 block count must first be reproduced o
 processors): h7 with `max_nmb_per_rank` 2000 after a processor regrid test of the block
 count (one cycle past the first regrid on `.work/build_cpu_v10`, a few minutes).
 
-### Prediction B2 (16:41Z), before the battery's analysis is rerun with the corrected criteria (decision 0060 item 1(c))
+### Prediction B2 (16:38Z), before the battery's analysis is rerun with the corrected criteria (decision 0060 item 1(c))
 
 The battery core-20261201-133628-edb953a stored the `held` words of the script as it ran
 (T0b, T1, T2, T3, T5, T9 "not held"; entry 5 of `JOURNAL-noise-tensor.md` on the branch
