@@ -17,3 +17,23 @@ Own code (`lead_check49.py`, written this session; the reviewer's `review_calcs.
   4.2e4, 419, 13 for eps = 1e-2, 1e-6, 1e-9; equality at eps = 5.7e-12 where P_zeta = H^2/(8 pi^2 eps) = 0.22.
   Refuted by any of these off by more than 2 per cent.
 - LR49-5 (B4): e-folds of modes in a box with k_max = N/4: ln 32 = 3.47 (128^3), ln 64 = 4.16 (256^3).
+
+## LR49 outcomes (10:57 PST; run E-20261201-185650-d54361a, figure `fig_lead_check49.png` looked at)
+
+- LR49-1 HOLDS where my evaluation is meaningful, FAILS at the smallest arguments by my own round-off: the limit is
+  0.012494 at theta = 0.05 (0.0125 predicted; 0.05 per cent); the power ratio per doubling is 4084, 4047, 3904 at
+  kh = 0.1, 0.2, 0.4 (in [3800, 4100]). At theta <= 0.025 my symbols cancel O(1) terms to 1e-15 in double precision
+  (theta = 0.01 gave -0.75, kh = 0.05 gave 3352): a defect of my test, not of the claim; the figure shows
+  |D2 - D1^2|/theta^2 on 0.0125 theta^6 down to 1e-12. B1's arithmetic (power 2^12 per doubling, not 2^6) confirmed.
+- LR49-2 HOLDS: 19 of 32 shells above 1 per cent; 2.56 per cent at n = 8, 0.630 at n = 32; probability that all 32
+  pass if NR were exact 8.65e-12 (reviewer 8.7e-12).
+- LR49-3 HOLDS for sigma and k_max: 0.0685 (0.0625-4 k0), 0.0319 (to 2), 0.0809 (to 8), 0.095 reached at
+  k_max = 21.8 k0; peak 6.413e-3. The peak position I predicted "near 3.07 k0" (the kb run's number quoted in PLAN
+  F4.1) comes out at 3.14 k0 on a grid of d ln k = 4e-4 (2.2 per cent off: that part of the prediction FAILED; PLAN
+  F4.1's "3.07" is amended to 3.14 with this run id).
+- LR49-4 HOLDS: Delta phi = 1.1254e-6; coasting/Delta phi = 4.19e4, 419, 13.2; equality at eps = 5.70e-12, where
+  P_zeta = 0.222.
+- LR49-5 HOLDS: 3.466 and 4.159 e-folds.
+- Not recomputed by the lead: B5's Monte Carlo numbers (M3 7.9 and 1.0 per cent; M7 0.67 and 0.31 standard
+  deviations), S7's budget sum. They concern slot 8 (core) and Round C; the review's run E-20261201-172723-dd0d08d
+  holds them.
