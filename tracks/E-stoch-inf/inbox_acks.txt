@@ -40,3 +40,8 @@ tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md	2026-12-01T13
 tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md	2026-12-01T13:24:16Z	
 tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-01T13:24:16Z	
 tracks/kb/outbox/20261201T125642Z__to-E-stoch-inf__tensor-sota.md	2026-12-01T13:24:16Z	
+tracks/core/outbox/20261201T132241Z__to-all__finder-angular-grid-defaults-and-recommended-values.md	2026-12-01T16:51:28Z	
+tracks/kb/outbox/20261201T134553Z__to-E-stoch-inf__future-work.md	2026-12-01T16:51:28Z	
+tracks/orch/outbox/20261201T140639Z__to-all__rulings-0059-after-batch-46.md	2026-12-01T16:51:28Z	
+tracks/core/outbox/20261201T143240Z__to-E-stoch-inf__noise-tensor-implemented.md	2026-12-01T16:51:28Z	
+tracks/core/outbox/20261201T164507Z__to-E-stoch-inf__v011-state-and-plan-answers.md	2026-12-01T16:51:28Z	
