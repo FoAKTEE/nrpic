@@ -191,3 +191,21 @@ the other three. Predictions [JUDGEMENT], written while S-a runs and before any 
   at any a <= 32: then the driver pair departs from the wave reference where the zero-shift pair did
   not, and the shift enters R_rel before a = 32.
 - N6 for the driver pair (gd1, S-a): ratio within 12-20 at t <= 1.76.
+
+## 2026-12-01 05:42 PST: outcomes for S-a read alone (q0118 closed: B-20261201-123634-1957b7e, 0.2097 card-h; readings B-20261201-133735-2a562a1 and -133745-f6b5d70; step1.png and n6.png looked at)
+
+- Survival (A2) HOLDS for S-a: t = 21.916 (a = 143), 89 dumps, chain DONE, no guard file.
+- R_rel(eta 1), the driver pair S-a/gd1 (both in the driver from t = 0), raw exact band:
+  -0.199, +0.021, +0.002, -0.059, -0.038, +0.179, +0.005 at a = 4, 8, 16, 25, 32, 49, 66.
+  Against R^{N,wave} (-0.208, +0.013, -0.002, -0.035, -0.004, +0.164, +0.050):
+  Delta R^{wave}(eta 1) = +0.009, +0.008, +0.004, -0.024, -0.034, +0.015, -0.045.
+  Prediction (05:21) HOLDS: within 0.03 at a = 4, 8, 16; +0.179 at a = 49 inside +0.10..+0.25;
+  largest |Delta R| at a <= 32 is 0.034, far from the refutation bound 0.10.
+- N6 for the driver pair HOLDS: ratio 19.50 to 16.45 at t = 0.25-1.76, t = 0 exactly zero; the two
+  pairs agree to 0.01 in the ratio (the shift is negligible at a <= 3.5).
+- What this says [JUDGEMENT]: in the Gamma-driver gauge with eta 1, the 0.028/0.014 pair follows
+  the Newtonian sources propagated by the linear tensor equation to |Delta R| <= 0.045 at every
+  epoch a = 4-66; the a = 49 excess (+0.179) is a propagation effect (+0.164 in the Newtonian wave
+  reference). No departure larger than 0.045 is seen in this gauge at 1 ppc, 128^3, one seed; its
+  significance (A5) needs e_N, e_M(0.014), e_M(0.028), e_seed and the eta and lapse legs (S-c, S-b,
+  L1' still running or pending at this entry).
