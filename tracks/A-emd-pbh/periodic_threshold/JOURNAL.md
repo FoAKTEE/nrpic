@@ -1840,7 +1840,7 @@ x = +-0.3125 and 2.0 per cent at +-0.625).
   the Newtonian 3.59-3.73 t_H (1.21-1.30 with 3.62), from 1.14-1.57. Against the code's own spherical pair
   (0.99-1.07) the triaxial excess is 0.07-0.33 in c. Condition (c) stays NOT JUDGED (decision 0061 item 7).
 
-### Outcome P2p (i), the slice of the card member (data A-20261201-172832-0d02a5e, reader A-20261201-180611-3441b3f id_slice.py; slice/fig_id_slice.png looked at) - 10:08 PST
+### Outcome P2p (i), the slice of the card member (data A-20261201-172832-0d02a5e, reader A-20261201-180611-3441b3f id_slice.py; slice/fig_id_slice.png looked at) - 10:06 PST
 - P2p (i) REFUTED. With 2x2x2 particles per root cell on the SAME 64^3 mesh, the ID solve's deposit at the peak is
   1.4803 rho_m (P0: 1.4512; continuum target 1.4763), and the exact crunch of the r0 = 0.30 shell from the slice is
   46.57 (P0: 56.83; predicted 56.8 +- 1.5). The offset-1 shell of the finer lattice (r0 = 0.15) crunches at 44.78, the
