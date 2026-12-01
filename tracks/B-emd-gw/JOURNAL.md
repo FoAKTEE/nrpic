@@ -645,7 +645,7 @@ Inbox empty. Pause flag absent throughout.
   running at session end; A3 does not wait for it.
 - Outbox 20261129T090313Z to orch. Card-hours this session: 0.
 
-## 2026-12-01 04:33-05:50 PST, lead of batch 46 (wave 3): the stranded file; step 0 on processors; M8 queued; step 1 dispatched
+## 2026-12-01 04:33-06:06 PST, lead of batch 46 (wave 3): the stranded file; step 0 on processors; M8 queued; step 1 dispatched
 
 commits 1957b7ec3..(this entry); runs B-20261201-124121-61d2b30 (running), -124332-b13d2bc,
 -124340-b919c7c, -124531-a3abc1e (failed, stopped), -124716-b4fcace, -124722-8226f3c,
@@ -666,13 +666,14 @@ commits 1957b7ec3..(this entry); runs B-20261201-124121-61d2b30 (running), -1243
   idea that a departure might first appear at a = 49-66. Per mode the transients cancel at a = 16,
   and the a = 49 excess of the GR band (+0.179) is a propagation effect that Newtonian sources
   produce too (+0.164). Scope A11 records this; Delta R is taken against R^{N,wave}.
-- Failed predictions on record: RE-R1/RE-R2 as written, W0 (first run), W2, W3, A2 part 2. Held: I1-I4,
+- Failed predictions on record: RE-R1/RE-R2 as written, W0 (first run), W2, W3, A2 part 2, L2. Held: I1-I4,
   RE-R1', W0', W1, N6a, N6b, G-early.
 - stage/G3/CHECKLIST.md collected (all items open); REVIEW-wave3 batch 46; RISKS R36 changed, R37,
   R38 new. Inbox: three messages of orch acknowledged (release v0.10, rulings 0057, decision 0058).
 - Step 1 (cards, after 05:15): S-a, S-c, S-b closed (0.21, 0.21, 0.19 card-h) and read: the driver
   pair follows R^{N,wave} within 0.045 at a = 4-66 (prediction held); A2 part 1 holds (eta
   difference <= 0.001 at a <= 32), part 2 FAILED (0.0008, 0.0017 at a = 49, 66). No relativistic
-  departure is claimed after a = 50. L1' still running at the end.
-- Card-hours this session: 0.61. Cores: up to 7 nominal for a few minutes (N6 was disk-bound at
+  departure is claimed after a = 50. L1' closed and read: L3 holds (R_l within 0.0003 of one at
+  a = 100, 132), L2 FAILED, not refuted (0.968 at a = 25).
+- Card-hours this session: 0.80. Cores: up to 7 nominal for a few minutes (N6 was disk-bound at
   under 15 per cent CPU), otherwise at most 6.

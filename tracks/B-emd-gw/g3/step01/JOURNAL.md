@@ -232,3 +232,22 @@ the other three. Predictions [JUDGEMENT], written while S-a runs and before any 
   leg (L1', q0121) was still running at this entry (42 of 89 dumps); L2/L3 are read next session.
 - Note on the test [JUDGEMENT]: eta damps the shift on the time 1/eta, long against the box's
   dynamics only if the shift is small; a stronger shift leg would vary shift_Gamma, not eta.
+
+## 2026-12-01 06:04 PST: L2, L3 (the lapse leg) judged (L1' B-20261201-123638-e75338d closed, 0.1875 card-h; reading B-20261201-135554-ff56904; step1.png looked at)
+
+- L1' survives to t = 21.916 (a = 143), no guard file.
+- R_l = h_B(volume lapse)/h_B(conformal lapse), 0.014, 1 ppc, corrected exact band: 0.979, 0.968,
+  0.982, 0.999, 0.998, 1.000, 1.000 at a = 16, 25, 32, 49, 64, 100, 132 (raw: 1.005, 0.965, 0.980,
+  1.002, 1.000, 1.001, 0.998).
+- L2 FAILED, NOT REFUTED: R_l is outside 0.98-1.02 at a = 16 (0.979) and 25 (0.968), inside at 32
+  and 49; no value is more than 5 per cent from one (largest 3.2 per cent at a = 25).
+- L3 HOLDS: |R_l - 1| = 0.0003 at a = 100 and 132, against half of |R_s - 1| = 0.116, 0.205.
+- What the gauge legs show together about a relativistic departure after a = 50 [JUDGEMENT]: after
+  a = 50 the band strain of 0.014 is insensitive to the slicing (volume against conformal-time
+  lapse, <= 0.2 per cent) and to the driver's damping (eta 2 against 1, <= 0.15 per cent), but
+  depends on the shift's presence by 5-41 per cent (R_s). R_rel after a = 50 follows the Newtonian
+  wave reference to Delta R = +0.015 (a = 49) and -0.045 (a = 66) in the driver gauge. So no
+  relativistic departure is claimed after a = 50; the band number there is a quantity of the
+  Gamma-driver gauge, robust to eta and to the lapse condition, and the slicing leg of R_rel itself
+  (L4, 0.028 with the volume lapse) and the error terms of A5 are still missing. The lapse moves the
+  early band (a = 16-32) by up to 3 per cent, more than predicted.

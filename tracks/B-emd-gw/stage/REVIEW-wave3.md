@@ -748,7 +748,8 @@ No helper package finished since batch 45; this section reviews the batch-45 lea
   difference <= 0.001 at a <= 32), second part FAILED (0.0008, 0.0017 at a = 49, 66, not >= 0.06):
   eta does not move R_rel; what the track does: no departure is claimed after a = 50 (Delta R
   +0.015, -0.045 against R^{N,wave}, A5's error terms and L4 missing); a stronger shift leg would
-  vary shift_Gamma. L1' (lapse leg) still running at session end: L2/L3 next session.
-- Card-hours this session: 0.61 (S-a, S-c, S-b); L1' about 0.2 running; M8 8-16 queued.
+  vary shift_Gamma. L1' closed and read (B-20261201-135554-ff56904): L3 HOLDS (R_l within 0.0003
+  at a = 100, 132), L2 FAILED, not refuted (0.968 at a = 25, 0.979 at 16).
+- Card-hours this session: 0.80 (S-a, S-c, S-b, L1'); M8 8-16 queued.
 - Horizon masses (0057 item 3): none in B's packages since G2 (no horizon is formed at the
   amplitudes of G3); nothing to repeat.
