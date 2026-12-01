@@ -303,6 +303,7 @@ void Particles::NrpicInit(ParameterInput *pin) {
     nropt.deposit_fine = pin->GetBoolean("particles", "deposit_fine_shape");
   }
   NrpicRegionInit(pin);
+  NrpicDepStateInit(pin);   // badmetric_max, interp_lapse_bound (nrpic_depstate.cpp)
   NrpicKickInit(pin);       // test kick with reproducible random numbers
   NrpicCollideInit(pin);    // Monte Carlo collisions
   NrpicAccInit(pin);        // accretion diagnostics
@@ -490,6 +491,11 @@ TaskStatus Particles::NrpicPush(Driver *pdriver, int stage) {
     proto.ncell[0] = indcs.nx1 + 2*indcs.ng;
     proto.ncell[1] = indcs.nx2 + 2*indcs.ng;
     proto.ncell[2] = indcs.nx3 + 2*indcs.ng;
+    if (nropt.interp_lapse_bound) {       // <particles> interp_lapse_bound
+      proto.bound_alp = true;
+      proto.p1 = met1;
+      proto.p0 = metric_is_static ? met1 : met0;
+    }
   }
 
   int nun = 0, mxit = 0;
@@ -663,7 +669,8 @@ void Particles::NrpicAssignBlocks() {
 //----------------------------------------------------------------------------------------
 //! \fn  void Particles::NrpicRemoveFlagged
 //! \brief removes particles with negative grid ID (-1 left the mesh; excised: -2 lapse
-//! threshold, -3 inside a horizon, -4 state not finite) and compacts the particle
+//! threshold, -3 inside a horizon, -4 state not finite, -5 no finite Lorentz factor
+//! from the metric at the particle, set by the deposit) and compacts the particle
 //! arrays, keeping the order of the remaining particles
 
 void Particles::NrpicRemoveFlagged() {
@@ -776,9 +783,14 @@ void Particles::NrpicDepositSources() {
   // deposit selects the representation level of each particle.  It is not available
   // for the first deposit on a new mesh, which then uses the lowest allowed level.
   const bool adaptive = nropt.deposit_adaptive;
-  const bool have_prev = adaptive && e_prev_valid;
+  // ... or it was read from a restart file (nrpic_depstate.cpp): the first deposit of a
+  // continued run takes the caps of the last deposit before the dump from it
+  const bool prev_loaded = adaptive && e_prev_loaded;
+  const bool have_prev = adaptive && (e_prev_valid || prev_loaded);
+  e_prev_loaded = false;
+  e_prev_used = have_prev;
   auto ep = e_prev;
-  if (have_prev) {
+  if (have_prev && !prev_loaded) {
     auto mm = met1;
     const int nb1 = pmy_pack->nmb_thispack - 1;
     par_for("nrpic_eprev", DevExeSpace(), 0, nb1, indcs.ks, indcs.ke, indcs.js, indcs.je,
@@ -867,6 +879,13 @@ void Particles::NrpicDepositSources() {
       Real gi[3][3], uup[3];
       nrpic::Inv3Sym(ap.g, gi);
       const Real wrel = nrpic::LorentzFactor(gi, up, uup);
+      // no finite Lorentz factor from the metric reconstructed here (not positive
+      // definite or not finite, inside a collapse the mesh does not resolve): the
+      // particle deposits nothing and is removed behind the loop (NrpicBadMetricRemove)
+      if (!newton && !(wrel > 0.0 && wrel < 1.0e300)) {
+        pi(PGID,p) = -5;
+        return;
+      }
       const Real W = newton ? 1.0 : wrel;
       lsmw += mp*W;
 
@@ -1141,6 +1160,7 @@ void Particles::NrpicDepositSources() {
   }
   thread_dep.End(dep);
   if (nr_multirank) { NrpicMpiDepositRemote(); }     // several ranks: clouds across them
+  if (!newton) { NrpicBadMetricRemove(); }   // particles flagged above (nrpic_depstate.cpp)
 
   // Compensation of the cloud (deposit_comp_c = c > 0): one pass (-c, 1+2c, -c)^3 over
   // the deposited densities.  A cloud of second moment s^2 dx^2 per direction lowers a
@@ -1660,8 +1680,12 @@ void Particles::NrpicInitializeSources() {
     // Two deposits give the adaptive level cap a density estimate on the new mesh.
     e_prev_valid = false;
     tm_prev_valid = false;
+    // A continued run takes the density that set the level caps of the last deposit
+    // before the dump from the restart file; one deposit then rebuilds the sources of
+    // the dump (nrpic_depstate.cpp).
+    const bool caps_restart = NrpicDepStateApply();
     NrpicDepositSources();
-    if (nropt.deposit_adaptive) {
+    if (nropt.deposit_adaptive && !caps_restart) {
       NrpicDepositSources();
     }
     NrpicFilterSources();

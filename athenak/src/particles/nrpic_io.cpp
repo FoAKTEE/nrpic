@@ -1316,6 +1316,9 @@ void Particles::NrpicWriteRestart(const std::string &fname) {
   NrpicAccWriteRestart(fp);
   // conservation diagnostic: a block of its own, only when a record is due next cycle
   NrpicConsWriteRestart(fp);
+  // deposit state: a block of its own, only with deposit_adaptive or removed particles
+  // without a finite Lorentz factor (nrpic_depstate.cpp)
+  NrpicDepStateWriteRestart(fp);
   std::fclose(fp);
   NrpicMpiGatherEnd();
   if (nropt.newton) { NrpicNewtonWriteRestart(fname + ".nwt"); }
@@ -1417,7 +1420,12 @@ void Particles::NrpicReadRestart(const std::string &fname) {
   // conservation diagnostic: its block follows (the reader above has taken eight bytes
   // of it if the dump has no accretion block)
   if (!acc_restart_read) { std::fseek(fp, pos_acc, SEEK_SET); }
+  const long pos_cons = std::ftell(fp);
   NrpicConsReadRestart(fp);
+  // deposit state: its block follows (the reader above has taken eight bytes of it if
+  // the dump has no conservation block)
+  if (cons_restart.empty()) { std::fseek(fp, pos_cons, SEEK_SET); }
+  NrpicDepStateReadRestart(fp);
   std::fclose(fp);
   Kokkos::deep_copy(prtcl_rdata, rh);
   Kokkos::deep_copy(prtcl_idata, ih);

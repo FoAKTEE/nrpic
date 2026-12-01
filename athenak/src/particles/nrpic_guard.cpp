@@ -24,6 +24,11 @@
 //!   stop_no_particles    true: also stop when a run that started with NRPIC particles
 //!                        has none left
 //!   check_dcycle         cycles between checks (default 1)
+//! With stop_nonfinite the deposited matter sources of the NRPIC particles are tested
+//! as well (a non-finite source stops the run in the cycle in which it appears, before
+//! the spacetime solver has spread it), and the run stops when more particles than
+//! <particles> badmetric_max were removed because the metric at their position gave no
+//! finite Lorentz factor (nrpic_depstate.cpp).
 //! The options are read in the constructor of the spacetime solver (before the input
 //! parser reports unused parameters).
 //! A check is one sum over the evolved fields, small against one evaluation of the
@@ -107,7 +112,8 @@ bool GuardCheck(Mesh *pm) {
   MeshBlockPack *pmbp = pm->pmb_pack;
   z4c::Z4c *pz4c = pmbp->pz4c;
   if (pz4c == nullptr) return false;
-  if (!gst.on && !gst.chi_nonpositive && gst.dt_below <= 0.0 && !gst.no_particles) {
+  if (!gst.on && !gst.chi_nonpositive && gst.dt_below <= 0.0 && !gst.no_particles &&
+      !(pmbp->ppart != nullptr && pmbp->ppart->badmetric_stop)) {
     return false;
   }
   particles::Particles *ppart = pmbp->ppart;
@@ -156,17 +162,32 @@ bool GuardCheck(Mesh *pm) {
     }, Kokkos::Sum<std::int64_t>(nbad), Kokkos::Sum<std::int64_t>(nchi),
        Kokkos::Min<int>(first), Kokkos::Min<int>(firstchi));
   }
+  // the deposited matter sources, and the particles removed for want of a finite
+  // Lorentz factor (nrpic_depstate.cpp)
+  std::int64_t nsrc = 0, nbm = 0;
+  int firstsrc = ncell;
+  if (test_fin && nrp) { nsrc = GuardSourcesCount(pm, firstsrc); }
+  const bool bm_stop = nrp && GuardBadMetric(pm, nbm);
 #if MPI_PARALLEL_ENABLED
   {
-    std::int64_t buf[2] = {nbad, nchi};
-    MPI_Allreduce(MPI_IN_PLACE, buf, 2, MPI_INT64_T, MPI_SUM, MPI_COMM_WORLD);
-    nbad = buf[0]; nchi = buf[1];
+    std::int64_t buf[3] = {nbad, nchi, nsrc};
+    MPI_Allreduce(MPI_IN_PLACE, buf, 3, MPI_INT64_T, MPI_SUM, MPI_COMM_WORLD);
+    nbad = buf[0]; nchi = buf[1]; nsrc = buf[2];
   }
 #endif
 
   std::string reason;
+  bool src_stop = false;
   if (test_fin && nbad > 0) {
     reason = "non-finite values in the evolved fields of the spacetime solver";
+  } else if (test_fin && nsrc > 0) {
+    reason = "non-finite values in the deposited matter sources";
+    first = firstsrc;
+    src_stop = true;
+  } else if (bm_stop) {
+    reason = "more particles without a finite Lorentz factor than <particles> "
+             "badmetric_max";
+    first = ncell;
   } else if (test_chi && nchi > 0) {
     reason = "conformal factor chi not positive";
     first = firstchi;
@@ -199,6 +220,11 @@ bool GuardCheck(Mesh *pm) {
                  "chi <= 0 %lld%s\n", nmb, ncell,
                  static_cast<long long>(nbad), static_cast<long long>(nchi),
                  test_chi ? "" : " (not tested)");
+    if (src_stop) {
+      std::fprintf(out, "non-finite values in the matter sources %lld\n",
+                   static_cast<long long>(nsrc));
+      GuardSourcesReport(out, pm, firstsrc);
+    }
   }
   if (nbad > 0) {
     for (int n=0; n<nvar; ++n) {
@@ -260,6 +286,11 @@ bool GuardCheck(Mesh *pm) {
       if (out == nullptr) continue;
       std::fprintf(out, "particles: %d left, %d excised, %d escaped\n", pm->nprtcl_total,
                    ppart->n_excised, ppart->n_escaped);
+      if (nbm > 0) {
+        std::fprintf(out, "of the excised, %lld had no finite Lorentz factor from the "
+                     "metric at their position (<basename>.badmetric.txt)\n",
+                     static_cast<long long>(nbm));
+      }
     }
   }
   for (int pass=0; pass<2; ++pass) {
