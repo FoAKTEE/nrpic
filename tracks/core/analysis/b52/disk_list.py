@@ -10,8 +10,10 @@ Classes (a directory is put in the first that applies):
   exe          published executables (kept: old releases stay)
   regression   a byte regression (regress_v04.py, t_regress.py, rerun_compare.py) whose
                verdict is in a release file: its outputs repeat those of two executables
-  merged-test  a run registered on a branch that is merged into core/nrpic (its release
-               has its verdict), kind scouting
+  merged-test  a run registered (manifest field git.branch) on a branch other than
+               core/nrpic that is merged into core/nrpic (its release has its verdict),
+               kind scouting, and not cited in a gate package or note of core
+               (tracks/core/stage/, tracks/core/note/)
   failed       manifest status failed or stopped
   open         everything else (production, unmerged branches, runs of this batch,
                runs with no manifest found)
@@ -74,7 +76,15 @@ def manifests(repo):
     return {rid: (ref, ref in merged, blob[sha]) for rid, (ref, sha) in where.items()}, merged
 
 
-def classify(name, info):
+def cited_runs(repo):
+    """run ids named anywhere under tracks/core/stage and tracks/core/note on core/nrpic"""
+    out = subprocess.run(["git", "-C", repo, "grep", "-ohE", "core-20[0-9]{6}-[0-9]{6}-[0-9a-f]{7}",
+                          "core/nrpic", "--", "tracks/core/stage", "tracks/core/note"],
+                         capture_output=True).stdout.decode().split()
+    return {x.split(":")[-1] for x in out}
+
+
+def classify(name, info, cited, merged):
     if name == "exe":
         return "exe", ""
     if name.startswith(THIS_BATCH) or not name.startswith("core-"):
@@ -90,9 +100,13 @@ def classify(name, info):
         return "regression", purpose
     if status in ("failed", "stopped"):
         return "failed", purpose
-    if merged and str(m.get("kind", "scouting")) == "scouting":
-        return "merged-test", purpose
-    return "open", purpose
+    br = (m.get("git") or {}).get("branch") if isinstance(m.get("git"), dict) else None
+    if name in cited:
+        return "open", "cited in stage/ or note/: " + purpose
+    if (br and br not in ("core/nrpic", "main") and (br in merged or "origin/" + br in merged)
+            and str(m.get("kind", "scouting")) == "scouting"):
+        return "merged-test", br + ": " + purpose
+    return "open", (br or "no branch in manifest") + ": " + purpose
 
 
 def main():
@@ -103,6 +117,7 @@ def main():
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     man, merged = manifests(a.repo)
+    cited = cited_runs(a.repo)
     rows = []
     with open(a.du) as fp:
         for line in fp:
@@ -112,7 +127,7 @@ def main():
                 continue
             name = os.path.basename(path)
             info = man.get(name)
-            cls, why = classify(name, info)
+            cls, why = classify(name, info, cited, merged)
             ref = info[0] if info else ""
             rows.append((int(mb), name, cls, ref, why))
     rows.sort(reverse=True)
@@ -127,6 +142,7 @@ def main():
             fp.write("%d\t%s\t%s\t%s\t%s\n" % r)
     summ = {"total_MB": sum(tot.values()), "by_class_MB": dict(tot), "count": dict(cnt),
             "merged_branches": sorted(merged), "manifests_found": len(man),
+            "cited_in_stage_or_note": len(cited),
             "largest": [list(r[:4]) for r in rows[:40]]}
     with open(os.path.join(a.out, "disk_summary.json"), "w") as fp:
         json.dump(summ, fp, indent=1)
