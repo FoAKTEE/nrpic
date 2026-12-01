@@ -1814,7 +1814,7 @@ CIC, two binomial passes, compensation).
   of a card to t = 140 with 262144 particles (v0.6); 8x particles, to t = 105: 2-4 card-hours; queued with 5 segments.
   Disk: 22 snapshots of 2.1e6 particles (~134 MB each) plus restart files: ~10-15 GB on /data.
 
-### Prediction SM-P2p before its run (09:30 PST): processor smoke test of P2p and the t = 0 deposit on core-v0.10
+### Prediction SM-P2p before its run (09:27 PST): processor smoke test of P2p and the t = 0 deposit on core-v0.10
 scripts/smoke_p2p.sh (one cycle each of inputs/peak_leak.athinput, release core-v0.10 threaded processor build, finder
 off) on P0's data (P0v10) and on P2p's data; scripts/deposit_t0.py compares the t = 0 tab of tmunu_E along x with
 P0L's (v0.6). deposit_t0.py was tried once on P0L alone under scratch/A-emd-pbh/tmp/dep_try (a reader check: E at the

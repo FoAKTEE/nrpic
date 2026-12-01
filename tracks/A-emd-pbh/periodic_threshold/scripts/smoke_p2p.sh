@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Batch 49 (decision 0061 item 7; predictions periodic_threshold JOURNAL 2026-12-01 09:28 PST): processor smoke test
+# Batch 49 (decision 0061 item 7; predictions periodic_threshold JOURNAL 2026-12-01 09:27 PST): processor smoke test
 # of the card member P2p and the t = 0 deposit of the box deck on release core-v0.10:
 #   P0v10: P0's data (P0L's member) with inputs/peak_leak.athinput, one cycle, v0.10 processor build;
 #   P2p:   the data of P2p (twice the particles per direction, res_id.sh), same deck, one cycle.
