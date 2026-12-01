@@ -40,7 +40,7 @@ done
 } > "$D/COMMIT.new"
 mv -f "$D/COMMIT.new" "$D/COMMIT"
 ( cd "$D" && sha256sum athena_gpu athena_cpu examples/* > SHA256SUMS.new && mv -f SHA256SUMS.new SHA256SUMS )
-cp "$R" "$D/READY.new"
-mv -f "$D/READY.new" "$D/READY"
+if [ "$R" != "-" ]; then cp "$R" "$D/READY.new"; mv -f "$D/READY.new" "$D/READY"; fi
+
 ls -la "$D" "$D/examples"
 cat "$D/COMMIT"

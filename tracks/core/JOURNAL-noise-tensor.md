@@ -183,3 +183,56 @@ c_ref| over the rms of |c_ref|, c the TT coefficient of gt_ij - delta_ij from a 
 | B (MeshBlocks) | tensor only, 32^3 in one MeshBlock against eight of 16^3: gt_ij and At_ij of the t = 0 dump identical bits, at t = 2 equal within 1e-12 of their rms | a difference at t = 0 (synthesis or Gam^i depending on the division) |
 | R (regression) | option absent: the 75 items of `analysis/release/regress_v04.py` against `.work/build_cpu_v10` identical; the scalar-field cases of `scalar3/r1_regress.py` and the level-2 deck identical | any differing byte |
 | K (card) | card against processor on the same decks (queue entry): tensor coefficients equal within 1e-9 relative (rms), constraint records within 1e-6 relative; scale-0 dump equals the scalar-only dump on the card bit for bit | differences above 1e-6 in the coefficients |
+
+## Entry 3 (05:47): first outcomes (M, U) and the prediction of the card check
+
+**M, mode files** (runs core-20261201-133130-931d084 and, with phase-invariant checks,
+core-20261201-133625-7e352d2). Held: exact de Sitter reproduced to 2.5e-11; |h| of the
+first shell 1.3432e-5 against sqrt 2 H*/Mpl = 1.3417e-5 (0.11 per cent); kstart 100 or
+400 instead of 200 moves |h| by 7.0e-7 and 2.2e-7; quadratic case r/(16 eps1 at
+crossing) = 0.9828 to 0.9836 (predicted 0.975 to 0.99) and P_t at the end = 0.9936 to
+0.9939 of 2 H^2/pi^2 at crossing; inflection case P_t = 0.989 to 0.996 of it (r there is
+1e-5 of 16 eps1 because the scalar grows after crossing). **Two things failed as first
+written:** (1) the first run compared my de Sitter closed form and Track E's files
+without regard to the phase of the mode function and measured sqrt 2 and 1.95: a mode
+function is defined up to a constant phase per shell (my closed form lacked the factor i
+of the start convention; Track E's start has another phase, 2.62 to 2.69 rad in the
+quadratic case). Redone on |h| and h'/h. (2) Against Track E's committed files: quadratic
+case |h| within 2.6e-7 and h'/h within 6.2e-7 (prediction 1e-6 held); inflection case
+8.2e-6 and 3.3e-5: the prediction 1e-6 FAILED there (not above the refutation bound
+1e-4). Cause not established by a run; the two references start the inflection modes
+differently [JUDGEMENT: mine at the Bunch-Davies time N0 of the deck, where k/(aH) is 20
+to 160, as the scalar file of this repository does; Track E's at k/(aH) = 200, which
+lies before N0]. The difference is three orders below the sampling error of any shell.
+
+**U, extraction on analytic fields** (run core-20261201-133623-bba6f13, figure
+`fig_unit.png` looked at: recovered amplitudes scatter between 1e-17 and 2e-14, the TT
+spectrum lies on the input points, the remainder above it). Held: polarisation
+identities at most 2.9e-15 over 548958 modes and four stencils; TT amplitudes recovered
+to 2.9e-15, also under a field without TT part (3.0e-15); that field's TT power 1.2e-32
+of its total; sum rules 2.2e-16; shell spectrum 1.4e-15. **Failed:** "remainder of a
+pure TT field below 1e-24 of the total": measured 2.4e-16. The remainder is formed as
+total minus TT, a difference of two equal numbers, so it carries their rounding (1e-16),
+not its square; my prediction ignored that. The interface text says "to rounding".
+
+**Prediction K (card check, one queue entry `core-nt-card`, list `analysis/
+noise_tensor/card.list`, executables of `scratch/core/exe/core_noise-tensor/`, at most
+0.6 card-hours).**
+- K1 (`k1_la32` against processor run `c_la25` of the run battery): TT coefficients of gt
+  per dump equal within 1e-9 rms relative; mesh against lockstep on the card e <= 1e-5;
+  records <|H|/[H]> and <|M|/[M]> within 1e-6 relative after t = 0.5. Refuted by 1e-6 in
+  the coefficients. [The constraint records of a tensor-only run are second order, 1e-10
+  of [H]; their relative agreement may be worse than 1e-6 from rounding alone: if so it
+  is reported as such.]
+- K2 (`k2_sc32` against `k2_s032`): every file of the scalar field byte-identical on the
+  card (the option with scale 0 against the option absent).
+- K3 (`k3_sr128`, quadratic deck at 128^3, nmax2 = 1024, both sectors, t = 8.44): mesh
+  ratio Delta[h^TT]/Delta[R^NR] over the realisation's linear ratio within 1 per cent
+  for |n|^2 <= 256; lockstep ratio over 16 eps1 at crossing between 0.975 and 0.99;
+  tensor mesh against lockstep (shells) below 1e-2 at the end, below 2e-4 for |n|^2 <=
+  256. Refuted by 5 per cent in the low shells.
+- K4 (`k4_usr128` against its scalar-only twin `k4_usr128s`, t = 10.43): both run to the
+  end; tensor e below 1e-2; phi with tensors against without below 1e-3 of the rms of
+  delta phi; <|H|/[H]> and <|M|/[M]> within a factor 1.5 of the twin after t = 0.5; cost
+  of the tensor sector: zone-cycles per second lower by at most a factor 1.6 (five more
+  synthesised fields beside six). Refuted by a stop, or a scalar field moved by 1e-2.
