@@ -1,0 +1,48 @@
+{
+ "name": "46 (2026-12-01)",
+ "what": "leads of Tracks B, C, D, A and F load the cards and read what ended; core reads its C2 job, compares the release build and answers the finder's angular grid",
+ "note": "Release core-v0.10 is on main (tag core-v0.10; executables .work/build_gpu_v10, .work/build_cpu_v10, scratch/core/exe/core_nrpic_v10/): a run with deposit_adaptive is continued exactly from its own restart files; a particle with a non-finite Lorentz factor is removed and counted. Rulings: coord/DECISIONS/0047 to 0057 (0057 is new: read it first). The cards stood idle for two days and the shared queue is EMPTY of running jobs: what you queue starts as soon as a card is free, so queue FIRST and analyse while it runs. Rule of 0057 item 4: leave no local run that writes into your worktree after your last commit (outputs under scratch/<ID>/), or your queue entries wait on 'worktree not clean'. Rule of 0057 item 3: a horizon mass states the finder's angular grid and is repeated once offline on a finer grid. Close a finished run before you analyse it; every number with its run id; prediction before every new run or analysis; figures made by registered scripts and looked at; at most 6 cores; at most five jobs of the account in Slurm, through nrpic-queue only.",
+ "stages": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ ],
+ "items": [
+  {
+   "type": "lead",
+   "owner": "B-emd-gw",
+   "extra": "Extra for this session (about ninety minutes). (1) IN THE FIRST MINUTE: your worktree holds one untracked file, tracks/B-emd-gw/population/results/analysis_n128s028.json, written by your local analysis B-20261129-084952-09bf2f4 after your last commit; because of it the queue entries q0118 to q0121 have waited two days on 'worktree not clean'. Look at it, commit it (or move it under scratch/B-emd-gw/ if it does not belong in git), push, and check with harness/bin/nrpic-queue list that the four entries dispatch. Ruling 0057 item 2: the lapse leg q0121 is covered (name its partner run in your journal). (2) While they run: step 0 on processors as your handoff lists it (the exact band reader tested on a synthetic pair; the band strain of the relativistic members at t = 0 and a <= 4; the Newtonian reference that includes the linear tensor transient; the 0.028 initial data at 128 cells and 8 particles per cell), predictions first. (3) The 256-cell initial data at 8 particles per cell (run B-20261128-030420-33ccdca): has it ended? If so its checks I1 to I4 and the member M8 into the queue (priority 2). (4) As the four entries end: close each, read R_rel and R_s in the exact band against amendment A2 and items L2, L3, figures looked at. Say plainly what the gauge legs show about a relativistic departure after a = 50."
+  },
+  {
+   "type": "lead",
+   "owner": "C-sidm",
+   "extra": "Extra for this session (about ninety minutes). Ended: q0117 G3M16-60 (the 0.60 member on mesh B). NOT completed: q0116 G3M4-60 (chain/STATUS FAILED: MAX_SEGMENTS=1 reached after attempt 1; the run is not finished). (1) FIRST continue q0116 as nrpic-queue show q0116 says (a wrapper entry with more segments), so that it runs. (2) Close q0117, read its fate (M16.1), then the offline horizon search on its restart files at lmax 4, 8, 12, 16 (flow = shear, polishing, trapped_tol, a start scan), predictions first: K1b, M16.2, and which angular grid is converged; the same for q0116 when it ends. (3) Ruling 0057 item 3: your finding on the angular grid went to all owners; state for your own G2 numbers which of them it touches (a registered offline repeat on one G2 restart file at a finer grid, if a file exists). (4) Then, predictions first and at most four entries at a time: the 0.56 member on mesh B, seeds 2 and 3 of 0.56 and 0.60 on mesh A, with the angular grid you found converged set in the deck. (5) The offline surface integral of the total mass by the route core described (outbox of core, 20261129T091500Z): try it on one restart file of G3A-60 and say what it gives against the area mass. Records, commit, push."
+  },
+  {
+   "type": "lead",
+   "owner": "D-bh-dress",
+   "extra": "Extra for this session (about ninety minutes). Ended since your last session: q0110 D-T6u, q0111 D-G3-G12u, q0112 D-G3-G8-4N. (1) FIRST queue what your amended scope allows next (at most four entries, priority 2, predictions first, release core-v0.10), so that the cards work while you read. (2) Close the three runs; read the growth law against the exact one on M/12 and with four times the particles, with your registered reader, figures looked at: the mesh error as |M/8 - M/12| (no order is claimed, decision 0051 item 3) and the particle leg; criteria G3-G1 and the lead bias. (3) Ruling 0057 item 3: state the angular grid of the finder in your decks, and repeat one horizon mass offline on a finer grid from a restart file (prediction first). (4) What G3 still lacks, item by item with card-hours, in stage/G3/OPEN.md; the note section for the growth law if the numbers hold. Records, commit, push."
+  },
+  {
+   "type": "lead",
+   "owner": "A-emd-pbh",
+   "extra": "Extra for this session (about ninety minutes). Gate G2 stays not passed (decision 0047; rulings 0051 item 4, 0052, 0054 item 2, 0055 item 3, 0056 items 1 to 3). Release core-v0.10 carries the fix of the restart defect. (1) FIRST, so that they run (at most four entries at a time, priority 2, predictions first, release core-v0.10, the finder with flow = shear, polishing and diagnostics, the angular grid stated): the three reruns RR1 to RR3 of the results that rest on chains continued with deposit_adaptive under older builds (conditions (b), (d) and the quarter-amplitude run), then the domain leg with the faces at 64 and the bracket pair with a smooth profile for condition (a). (2) While they run: write the derivation behind your reading of condition (c) (the lag that scales as exp(c zeta) with c near 1.5 over a factor of four in amplitude) as one self-contained text with every step, tracks/A-emd-pbh/stage/G2/DERIVATION_C.md, for a reader with no memory who will check it next round; name a cause only if a run could have refuted it, and say which run. (3) As runs end: close, judge against the predictions with registered analyses, figures looked at; condition (a) in all normalisations on both meshes (decision 0056 item 3). (4) stage/G2/OPEN.md item by item for the second review. Records, commit, push."
+  },
+  {
+   "type": "lead",
+   "owner": "F-hills",
+   "extra": "Extra for this session (about seventy-five minutes). Ended: q0113 F-C2-to200 (the second resolution of the passage, continued to 200 M). (1) Close it; read the passage on the second resolution with your registered readers against the predictions of stage/G2/PLAN.md, figures looked at: the two-resolution difference of every G2 criterion (no order is claimed, decision 0054). (2) Ruling 0057 item 3: state the finder's angular grid in your decks and repeat one horizon mass of each black hole offline on a finer grid from a restart file (prediction first). (3) Queue the next runs of the G2 plan (at most four entries, priority 2, predictions first, release core-v0.10 unless a comparison needs the release of its partner: never mix releases within one comparison). (4) What G2 still lacks, item by item with card-hours. Your restart files stay (decision 0048 item 8). Records, commit, push."
+  },
+  {
+   "type": "core-task",
+   "key": "g2-c2-read",
+   "fable": false,
+   "task": "Round for core's lead without writing new source (about seventy-five minutes). A separate session of core works in slot 7 on a new source item (branch core/noise-tensor, decision 0057 item 5): do not touch athenak/src/scalar_field/ or that branch. (1) q0122 (core-c2-os2, run core-20261129-104950-05a1a89) has ended: check with sacct, close it, extend c2_read.py as your handoff says, judge prediction C2-OS2 with a registered analysis, figure looked at; then say for item C2 of your gate G2 what is met and what the next member is, and queue it (priority 2, prediction first). (2) Owed from the release (decision 0057 item 1): the byte comparison of the release processor build .work/build_cpu_v10/src/athena against your published athena_cpu on the 75 regression items (prediction: identical), as a registered run; add the line to RELEASE-v0.10.md. (3) Track C found that the horizon finder's default angular grid moves the area mass of a found surface from 0.886 to 0.977 between lmax 4 and 16 (outbox of C, 20261129T090511Z; decision 0057 item 3): say what the defaults are in the source, reproduce the dependence once on a case with a known mass (a vacuum puncture or the collapsed ball: prediction first, processors), and write the recommended values and their cost into tracks/core/interfaces/finder_stop.md and the READY file's text for the next release; post the answer to all owners. (4) Gate G2 of core: the four failing items C1, C2, C6, C7, each with what would close it and its cost, in stage/G2/OPEN.md. Records, commit, push."
+  }
+ ]
+}
