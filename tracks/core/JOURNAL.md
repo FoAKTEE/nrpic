@@ -3336,3 +3336,12 @@ changelog). The block model printed n26 456, l9 512 (both as in the history), h7
 1240. Fix: the set-up writes a copy of the deck with the two radius lines under
 `radius_0_reflevel` into the run directory and the h7 line reads it. Prediction C2-OS3
 unchanged.
+
+### Outcome V10 (12:57Z), run core-20261201-123540-b455ed1, figure core-20261201-125700-9e390ec
+
+**V10 HOLDS**: 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5,
+binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty, REGRESSION PASS;
+figure looked at (twelve bars, one colour). Line added to RELEASE-v0.10.md. The C2 third job
+is queued: **q0131** (label core-c2-os3, priority 2, 0.4 card-hours asked, wall 45 min, list
+of set-up run core-20261201-124749-e2d212e: smoke tests of both lines exit 0); five jobs of
+the account were in Slurm at queueing.
