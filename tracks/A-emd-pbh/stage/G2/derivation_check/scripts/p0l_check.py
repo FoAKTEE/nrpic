@@ -283,6 +283,12 @@ def main():
         Rc = np.abs(proj) * np.sqrt(gtt)
         tau = s_tm[:, 12]
         rec["code_R0"] = float(Rc[0])
+        # coordinate distance and areal radius at fixed coordinate times: the coordinate Jacobian is not a
+        # measure of physical compression (the transverse metric component grows by orders of magnitude)
+        for tq in (20.0, 60.0, 80.0, 88.0):
+            kq = int(np.argmin(np.abs(s_tr[:, 0] - tq)))
+            rec[f"at_t{int(tq)}"] = dict(t=float(s_tr[kq, 0]), coord_over_r0=float(abs(proj[kq]) / np.linalg.norm(x[rec["tag"]])),
+                                         R_over_R0=float(Rc[kq] / Rc[0]), g_tt=float(gtt[kq]), tau=float(tau[kq]))
         sgn = np.nonzero(proj <= 0)[0]
         if len(sgn):
             k = int(sgn[0])
