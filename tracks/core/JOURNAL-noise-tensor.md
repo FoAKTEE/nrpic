@@ -304,3 +304,18 @@ exercised by a run; options listed in section 9 of the interface text.
   preempted: `harness/bin/nrpic-queue retry q0136`.
 - Merge into `core/nrpic`: the lines touched in shared files are listed in
   `tracks/core/interfaces/CHANGELOG-v0.11-draft.md`.
+
+## Entry 6 (06:36): prediction of test I (TT reading of a scalar-only run)
+
+Requirement (f): the reader on a run without tensor sources. Data: the dumps of the
+scalar-only run `a0` and of its twin with tensors `eB` of core-20261201-133628-edb953a
+(32^3, t = 0 to 6). Measured: `sf_tensor.tt_power` of gt_ij - delta_ij with the stencil
+vector and with the continuum vector. Prediction: (1) scalar only, stencil vector: the
+TT share of the power of gt_ij - delta_ij is below 1e-8 at every dump after t = 1 (the
+scalar source is longitudinal for that vector at first order; what remains is second
+order, the square of an amplitude of 1e-5); (2) with the continuum vector the share is
+larger, between 1e-9 and 1e-3, carried by the top shells (first-order leakage of the
+difference between the two vectors); (3) the TT spectrum of the run with tensors exceeds
+that of the scalar-only run by more than 1e6 in every shell up to |n| = 8. Refuted by a
+scalar-only TT share above 1e-6 with the stencil vector (a reader that leaks, or a scalar
+source that is not longitudinal).
