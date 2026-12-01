@@ -7,7 +7,8 @@ headline:    the whole 11 per cent horizon-mass deficit of step 1a is the finder
              on G3A-60 at 340 M (mesh A) the area mass is 0.886, 0.977, 0.998, 1.0006, 1.0023
              at lmax 4, 16, 28, 32, 36 (ntheta = lmax + 1); the ADM mass of that slice in shells
              at 100-200 M is 1.0012. Converged grid by SCOPE_G3 0b: lmax 32. On mesh B the shear
-             flow does not converge at any lmax >= 8 (reason 6)
+             flow stalls at lmax 4-28 (reason 6); at lmax 32 with 2000 iterations it converges
+             at 0.964 (t_H + 101): B reads 0.036 below A on the same grid (K1b fails on B so far)
 last-result: batch 46 (JOURNAL 2026-12-01, entries 12:35Z to 13:3xZ):
              - q0117 G3M16-60 closed (3.88 card-hours): collapse, marker 179.96 M, t_H 189 M
                (M16.1 held); in-run M_irr 0.8722 at t_H + 100 (M16.2 refuted); in-run flow

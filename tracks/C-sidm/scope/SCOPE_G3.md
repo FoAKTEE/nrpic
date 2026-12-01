@@ -398,7 +398,11 @@ Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-1
   is the finder's grid. Mesh B (q0117): no flow with lmax >= 8 converges (reason 6) at 270 or 290 M
   (runs C-20261201-125618-d3f9ef5, -123803-2294019); the in-run lmax-4 reading is 0.8722 at t_H +
   100 (M16.2 refuted). Mesh C: q0123 continues q0116. K1b is open until B is read with a flow that
-  converges (core asked, outbox 20261201T132107Z) and C has ended.
+  converges (core asked, outbox 20261201T132107Z) and C has ended. Added the same day (OB.7, run
+  C-20261201-131455-c5ea121): with flow_iterations_0 = 2000 the lmax-32 flow at 290 M meets the
+  mass rule (reason 7, residual 0.059) with area mass 0.9642, while lmax 4 and 16 still stall.
+  That one reading puts mesh B's deficit (0.036) above mesh A's (-0.0006) on the same grid: K1b
+  as written fails on B unless a finer grid or a later time on B reads higher (not yet tested).
 - trapped_tol: on mesh A the lmax 28-36 surfaces pass 0.05 (residual 0.050, 0.046, 0.041); it stays
   unset in decks until mesh B is readable (0b).
 - New decks (make_decks_g3d.py): the 0.56 member on mesh B to 800 M and seeds 2, 3 of 0.56 and 0.60

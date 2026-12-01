@@ -1858,3 +1858,16 @@ The fifth member (G3A-56 seed 3) is queued by the next session (at most four ent
   from a vacuum puncture (0.58 per cent under-count at the default). On G3A-60's horizon lmax 16
   still under-reads by 2.3 per cent; the new decks keep lmax 32 (this track's converged grid),
   stated in each deck.
+
+## 2026-12-01T13:36Z  batch 46: OB.7 lmax 32 read; OB.5 and K1b on mesh B
+
+OB.7, third case (run C-20261201-131455-c5ea121, closed): lmax 32 at 290 M with 2000 iterations
+meets the mass rule (reason 7; residual 0.0586; mean expansion 3e-5), area mass 0.9642. So the
+stall of the mesh-B flow is not universal: at lmax 32 more iterations suffice (400 iterations at
+lmax 32 were not tried). The OB.7 outcome above ("refuted") stands for lmax 4 and 16.
+- OB.5 REFUTED: mesh B's deficit at t_H + 101 on lmax 32 is 1 - 0.9642 = 0.036, above A's
+  -0.0006 at t_H + 107 (prediction: B in [0.003, 0.010] and at most 0.6 of A's). K1b as written
+  (deficit falls from C to A to B; B at most 0.6 of A) fails on B on this one reading. Not tested:
+  lmax 36 on B, later times on B (the area may still grow on B, whose horizon formed 44 M
+  earlier relative to the marker... t_H - t_c is 9.0 M on B against 8.2 M on A), 400 iterations.
+  Cause not named. SCOPE_G3 0c, STATUS, RISKS 34 and HANDOFF updated the same minute.
