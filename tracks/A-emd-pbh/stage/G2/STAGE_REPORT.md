@@ -1,6 +1,6 @@
 # Stage report: A-emd-pbh G2
 
-Date: 2026-12-01 · branch `track/A-emd-pbh` at `b446b2d30bae` · checklist
+Date: 2026-12-01 · branch `track/A-emd-pbh` at `1670b6701492` · checklist
 `tracks/A-emd-pbh/stage/G2/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
@@ -8,7 +8,7 @@ Date: 2026-12-01 · branch `track/A-emd-pbh` at `b446b2d30bae` · checklist
 **FAIL**. Tag: `stage/A-emd-pbh/G2-fail-20261201` (created and pushed by the orchestrator after review, decision 0003).
 
 - 2 checklist items not PASS or NA: C1 FAIL, C3 FAIL
-- verify ran on bcdd468; files changed since: coord/BOARD.md, coord/DECISIONS/0058-future-work-of-the-two-papers-in-scope.md, harness/workflows/batch-47.json, harness/workflows/batch-48a.json, tracks/orch/inbox_acks.txt, tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md (run verify again)
+- verify ran on bcdd468; files changed since: coord/BOARD.md, coord/DECISIONS/0058-future-work-of-the-two-papers-in-scope.md, coord/DECISIONS/0059-rulings-after-batch-46.md, coord/DECISIONS/0060-rulings-after-batch-47-tensor-candidate.md, coord/DECISIONS/0061-rulings-after-batch-48.md, harness/workflows/batch-47.json (run verify again)
 - verify reported FAIL: sync, runs
 
 ## Package documents (decision 0012)
@@ -192,4 +192,4 @@ core's messages of 2026-11-20/21, the helpers' journals. "Realized" means a run 
 
 ## Decision requested from the group
 
-not passed (decision 0047); second review not yet asked for: (a) not met, (b) rerun queued (RR1 q0124), (c) derivation explains about half of the lag (DERIVATION_C.md), P0X refuted, (d) not met; verify FAIL only because four runs of this batch are still running or queued and main moved
+not ready for the second review: conditions (a), (b), (d) not met; (c) not judged (decision 0061 item 7); see stage/G2/OPEN.md
