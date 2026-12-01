@@ -72,10 +72,7 @@ def snap_job(fn):
 def rk4(tau_s, H, k, tau_out):
     """Integrate per mode/component; H: (nsnap, modes, 6) quasi-static strain at tau_s."""
     k2 = (k**2)[:, None]
-    kmax = float(k.max())
-    tau0, tau1 = 2.0, max(tau_out)
-    nstep = int(np.ceil((tau1 - tau0)/(0.1/kmax)))
-    dt = (tau1 - tau0)/nstep
+    hmax = 0.1/float(k.max())
 
     def src(tau):
         i = int(np.clip(np.searchsorted(tau_s, tau) - 1, 0, len(tau_s) - 2))
@@ -86,23 +83,21 @@ def rk4(tau_s, H, k, tau_out):
         return v, k2*src(tau) - k2*y - (4.0/tau)*v
     y = np.zeros(H.shape[1:], complex)
     v = np.zeros_like(y)
-    out, tau = {}, tau0
-    targets = sorted(tau_out)
-    j = 0
-    for _ in range(nstep):
-        while j < len(targets) and targets[j] <= tau + 1e-12:
-            out[targets[j]] = y.copy()
-            j += 1
-        a1, b1 = f(tau, y, v)
-        a2, b2 = f(tau + dt/2, y + dt/2*a1, v + dt/2*b1)
-        a3, b3 = f(tau + dt/2, y + dt/2*a2, v + dt/2*b2)
-        a4, b4 = f(tau + dt, y + dt*a3, v + dt*b3)
-        y = y + dt/6*(a1 + 2*a2 + 2*a3 + a4)
-        v = v + dt/6*(b1 + 2*b2 + 2*b3 + b4)
-        tau += dt
-    while j < len(targets):
-        out[targets[j]] = y.copy()
-        j += 1
+    out, tau = {}, 2.0
+    # segment by segment, so that every output time is a step boundary (the first version took
+    # the first step boundary after each target: an error of up to one step times h', W0 = 0.012)
+    for target in sorted(tau_out):
+        n = max(1, int(np.ceil((target - tau)/hmax)))
+        dt = (target - tau)/n
+        for _ in range(n):
+            a1, b1 = f(tau, y, v)
+            a2, b2 = f(tau + dt/2, y + dt/2*a1, v + dt/2*b1)
+            a3, b3 = f(tau + dt/2, y + dt/2*a2, v + dt/2*b2)
+            a4, b4 = f(tau + dt, y + dt*a3, v + dt*b3)
+            y = y + dt/6*(a1 + 2*a2 + 2*a3 + a4)
+            v = v + dt/6*(b1 + 2*b2 + 2*b3 + b4)
+            tau += dt
+        out[target] = y.copy()
     return out
 
 

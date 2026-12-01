@@ -92,3 +92,22 @@ h'' + (4/tau) h' + k^2 h = k^2 h_qs(tau) from h = h' = 0 at tau0 = 2.
   ("no claim at a = 16 before step 0") is settled by this number, whatever it is.
 - W3: at a >= 49, |R^{N,wave} - R^{N,qs}| <= 0.03 (the transient decays as the matter era
   redshifts it; shells 1-2 dominate the band). Refuted above 0.05.
+
+## 2026-12-01 04:50 PST: outcomes RE-R (B-20261201-124332-b13d2bc, re_r.png looked at); W0 failed in the first R^{N,wave} run; predictions RE-R1' and W0'
+
+- RE-R1 FAILED as written: max |R_rel| = 7.2e-12 at a = 8 (the others 8.5e-14 to 3.9e-12), not
+  within 1e-12. RE-R2 FAILED as written in the same way: max |R_rel - 0.1| = 8.1e-12. RE-R3 HOLDS:
+  max |R_rel| = 9.6e-5 (a = 4), falling to 8e-8 at a = 66; refutation bound 1e-2 far away: the
+  log interpolation over 0.25 in t is good to 1e-4 even for a source that is not a power law.
+  The figure shows the RE-R1/RE-R2 residual largest where the synthetic amplitude is smallest
+  (a = 4-8). Candidate cause [JUDGEMENT, untested]: the synthetic metric is stored as 1 + h with
+  h of 1e-10 to 1e-6 here, and the reader subtracts the 1 again (float64 cancellation), so the
+  residual is a property of my synthetic fields, not of the reader's logic. Test (can fail),
+  RE-R1': the same run with the synthetic strain multiplied by 1e4 (`--amp 1e4`): max |R_rel|
+  below 1e-12 for RE-R1 and RE-R2. Refuted if still above 1e-12: then the residual is in the reader.
+- W0 FAILED in B-20261201-124531-a3abc1e (stopped by me after the check line; manifest closed as
+  failed): integrator against the closed form 1.16e-2, not 1e-6. Cause found in the code, not yet
+  tested by a run: the first rk4() recorded each output at the first step boundary after the target
+  time (an error up to one step times h'). Fixed: integration segment by segment so that every
+  output time is a step boundary. W0' (prediction for the rerun): below 1e-6. W1-W3 stand as
+  written for the rerun.

@@ -109,11 +109,14 @@ def measure(plan, npr):
 
 
 # ------------------------------------------------------------------------------- RE-R
+AMP = [1.0]     # --amp: overall factor of the synthetic strain (RE-R1': float64 cancellation in 1 + h)
+
+
 def synth_job(args):
-    fn_base, sigma, t, G, fac = args
+    fn_base, sigma, t, G, fac, amp0 = args
     d, h = rc.vlib.read_mesh(fn_base, rc.G6)
     a = float(rc.vlib.scale(t))
-    amp = fac*sigma**2*G(sigma*a)
+    amp = amp0*fac*sigma**2*G(sigma*a)
     g = {nm: (1.0 if nm in ("z4c_gxx", "z4c_gyy", "z4c_gzz") else 0.0) + amp*(d[nm] - (1.0 if nm in ("z4c_gxx", "z4c_gyy", "z4c_gzz") else 0.0))
          for nm in rc.G6}
     r = rc.measure_arrays(g, a, corrected=False)
@@ -134,7 +137,7 @@ def run_test(out, npr):
     s14, s28 = 0.012343020531983813, 0.024686041063967625
     cases = {"RE-R1 power law": (G_pow, 1.0), "RE-R2 0.028 x 1.10": (G_pow, 1.10),
              "RE-R3 not a power law": (G_curved, 1.0)}
-    res = {"base_dump": base, "cases": {}}
+    res = {"base_dump": base, "amp": AMP[0], "cases": {}}
     for name, (G, fac) in cases.items():
         jobs = []
         for e in RREL_EPOCHS:
@@ -142,7 +145,7 @@ def run_test(out, npr):
                 t = t_of(aa)
                 lo = max(x for x in times if x < t)
                 hi = min(x for x in times if x > t)
-                jobs += [(base, sig, lo, G, f), (base, sig, hi, G, f)]
+                jobs += [(base, sig, lo, G, f, AMP[0]), (base, sig, hi, G, f, AMP[0])]
         uniq = list({(j[1], j[2], j[4]): j for j in jobs}.values())
         with Pool(npr) as p:
             rows = p.map(synth_job, uniq)
@@ -367,7 +370,9 @@ def main():
     ap.add_argument("mode", choices=("test", "n6", "step1"))
     ap.add_argument("out")
     ap.add_argument("--np", type=int, default=2)
+    ap.add_argument("--amp", type=float, default=1.0)
     args = ap.parse_args()
+    AMP[0] = args.amp
     os.makedirs(args.out, exist_ok=True)
     {"test": run_test, "n6": run_n6, "step1": run_step1}[args.mode](args.out, args.np)
 
