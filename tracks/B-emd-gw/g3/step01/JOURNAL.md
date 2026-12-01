@@ -73,3 +73,22 @@ Reader `scripts/read_step1.py` (exact per-mode band, raw and corrected; the mode
 - Added now, a side reading with no criterion attached [JUDGEMENT]: the eta leg at 0.014 (S-b
   against gd1 at the same a, corrected exact band) moves the band by less than R_s did (zero shift
   against eta 1): |h(eta 2)/h(eta 1) - 1| < |R_s - 1| at a = 64, 100, 132.
+
+## 2026-12-01 04:52 PST: prediction for R_rel^{N,wave} (A3), before the run
+
+Script `scripts/newton_wave.py` (header): the code's Newtonian near-field source of the 128^3 pair
+(newton_s014 B-20261124-172958-fc4a2cf to t = 21.2, newton_s028 B-20261124-172958-73b0662 to
+t = 14.5, every snapshot), h_qs = F/(a k^2) per band mode (ng = 64), propagated by
+h'' + (4/tau) h' + k^2 h = k^2 h_qs(tau) from h = h' = 0 at tau0 = 2.
+- W0: the RK4 integrator against the closed form with a constant source (shell-1 mode) within
+  1e-6 at tau = 4, 8, 16.2.
+- W1: R_rel^{N,qs} from this script reproduces K5b (B-20261129-085401-c5c3943: -0.002, -0.003,
+  -0.010, -0.001, +0.005, +0.012, +0.011 at a = 4-66) within 0.005 (the script interpolates in
+  tau between snapshots where K5b took the nearest snapshot).
+- W2 [JUDGEMENT]: R_rel^{N,wave} at a = 16 lies within +0.06 to +0.20 (the constant-source
+  transient of batch 45 gave +0.158 weighted, +0.019 flat; the real source is constant only while
+  linear and grows for 0.028 near a = 16). Refuted below +0.03: then the transient is not what
+  separates the constant-source model from the GR band at a = 16 (review B3.2), and the rule of A3
+  ("no claim at a = 16 before step 0") is settled by this number, whatever it is.
+- W3: at a >= 49, |R^{N,wave} - R^{N,qs}| <= 0.03 (the transient decays as the matter era
+  redshifts it; shells 1-2 dominate the band). Refuted above 0.05.
