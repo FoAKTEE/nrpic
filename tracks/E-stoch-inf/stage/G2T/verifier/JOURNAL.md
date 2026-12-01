@@ -142,7 +142,7 @@ looked at); own linear reference E-20261201-212203-22d634c (`v1lin.json`, fig_v1
   1e-3 is not reached either way).
 - P4a HELD: my mode functions at t* against the mode files: |h| 1.2e-7, h'/h 2.5e-7, |R| 2.2e-7, R'/R 8.6e-7.
 
-## Entry 5 (13:26 PST): prediction for item (4), card run E-20261201-153921-9bc2b1f member SR128T, one quantity
+## Entry 5 (13:25 PST, before run 212509 started at 13:25:09): prediction for item (4), card run E-20261201-153921-9bc2b1f member SR128T, one quantity
 
 Quantity: T8(a) at the last dump (t = 8.5): per shell the mesh Delta[h^TT] (my TT reader, stencil polarisations) over
 the realisation's linear spectrum (the .tmodes record's W h of that dump x my own Philox draws), and e per mode.
@@ -150,3 +150,46 @@ Prediction: |ratio - 1| <= 1e-4 at every shell with |n|^2 <= 256 (k dx <= pi/4, 
 the top shells (stencil dispersion of the `shells` mode equation at k dx = pi/2: 1.8 per cent in k^2, a frozen
 amplitude moved by a few 1e-3); box variance of the trace-free gt over the realisation's own (continuum) sum within
 5e-4. Refuted: any low shell beyond 1e-3 (normalisation, draws or polarisation of the card build differ).
+
+## Entry 6 (13:26 PST): outcome of item (4), card SR128T (run E-20261201-212509-7463365, fig_card4 looked at)
+
+68532 hemisphere modes, 854 shells, t = 8.5. Per shell mesh Delta[h^TT] over the realisation's linear spectrum: at
+|n|^2 <= 256 max |dev| 1.6e-4, rms 2.4e-5; e per mode 5.4e-6; all shells max 7.7e-3, rising smoothly with k (about
+k^6 on the log plot, the stencil dispersion of `shells`). My prediction (<= 1e-4 at low shells) FAILED by a factor
+1.6 at the shells just below |n| = 16; T8(a) itself (1e-3 at k <= k_max/2, 2e-2 above) HELD. Box variance over the
+realisation's continuum sum 3.7e-3: my 5e-4 FAILED; the variance weights every ln k equally, so the top-shell
+dispersion (a few 1e-3) dominates it, as for T10 on 32^3 (entry 4). The card build's realisation (draws, polarisation,
+normalisation) is the one my processor reader reconstructs: e = 5.4e-6 per mode at |n|^2 <= 256.
+
+## Entry 7 (13:28 PST): item (2), the amendments A1-A7, judged before the item-(3) runs end
+
+For each: could the amended criterion still fail (and on what), and is the earlier wording on record as failed.
+Numbers from my runs of entries 4-6. Record of the failures as written: TESTS.md (header of the amendments: "every
+failure as written stays on record"), CHECK.md column "Verdict", CRITERIA.md column "State" [VERIFIED by reading].
+- A1 (diagonal gt <= 4 ulp(1)): the written bound, 1e-12 of rms(h) = 2.5e-18 absolute, lies below the spacing of
+  doubles near 1 (2.2e-16): no double-precision code could meet it. The amendment can fail: any first-order defect of
+  the diagonal is of order h = 1e-6. Measured 4.4e-16 = 2 ulp, margin 2. Earlier wording on record as failed: yes.
+- A2 (odd M at s = 1 within 2 x the s = 1e-3 floor): can fail on any part proportional to s that exceeds the floor
+  (about 3e-15 absolute), i.e. a first-order term above 1.6e-9 (t = 0) to 1.8e-4 (t = 8.5) of rms(qh At): the test's
+  power falls by 1e5 over the run because At decays while the floor does not. The factor 2 was set after the
+  checker saw 1.76; I measure 1.763 on the same runs, and the floor ratio of single pairs scatters 0.6-1.8, so the
+  bound can also fail by chance on another seed [JUDGEMENT]. On record as failed: yes. The t = 0 divergence clause:
+  my scale gives 1.3e-11 (s = 1), above 1e-12; its first-order part is bounded by the s = 1e-3 pair at 1.6e-14 of
+  rms(qh At) (the s = 1 value is the third-order rescaling term). TESTS.md does not define rms(qh At); the number
+  depends on that definition (mine: rms of sum_ij (D_j At_ij)^2 without the cancellation).
+- A3 (odd H minus R_lin <= 1e-3 rms + 2 F_H): R_lin was predicted in SPEC 6.3 before the implementation and
+  confirmed with factor 1.0000; the amendment only adds the rounding floor. It can fail on a first-order term other
+  than the stencil residual wherever odd H is well above the floor (1 <= t <= 6); it is vacuous where odd H is within
+  a few floors (t >= 7.5). On record as failed: yes.
+- A4 (even parts with s = 0 subtracted, 10 floors): the written test could not hold for H (the homogeneous
+  violation, even in s, dominates E[H]); subtracting s = 0 is the test that was meant. It can fail and does: one dump
+  of E[M] (t = 5.25) fails it on my numbers too; the lead kept that failure and did not adopt the 20-floor variant.
+  On record: yes. The most defensible amendment.
+- A5 (continuum control after t = 0): a control, not a criterion on the code; it still shows the test can fail from
+  t = 0.79 on. I did not recompute PC/PCm.
+- A6 (even part of R^NR change <= 1e-6, was 1e-8): raised 100 x after a 5.8e-8 measurement, without the s^2 scaling
+  pair it calls for (not run). An even part cannot show a first-order defect, so A6 tests little; with 17 x margin it
+  fails only on a gross second-order error. On record: yes. Weak [JUDGEMENT]; not recomputed by me.
+- A7 (M record within 3 x, H with R_lin removed): the H part rests on the predicted R_lin and is sound. The M part's
+  factor 3 was set after seeing 2.06 on 32^3, with no cause named, and it fails on the card (9.26). Both wordings are
+  on record as failed for M. A bound without a mechanism; item (3) asks for the mechanism.
