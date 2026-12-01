@@ -90,3 +90,21 @@ Predictions:
   over |I|^2, is small (< 1e-2) at every shell below k_max/2 (the constraints converge, G1/G2), so
   the split is a split of a satisfied constraint. S_i is computed from the dumps as -Pi d_i phi
   (sign checked against the box at one dump first). Refuted if above 1e-2 at k < k_max/2.
+
+## Entry 2, 2026-12-01 07:00 PST: predictions for the F9 reference tests (before the registered run)
+
+`f9/srk_ref.py` holds the additive-noise SRK class, its order conditions C1-C9 (derived in
+`f9/SPEC_F9.md` section 3), five tableaux (Euler-Maruyama, RK4 with the increment held, the
+Cruces-Germani tableau as printed and with beta2 reversed, and RK4-SRA of this package), exact or
+exactly conditioned references, and the window-forcing problem whose exact solution is X = W R.
+A smoke test of the code (not a result) gave stage-evaluated RK4 errors falling by 16 per halving
+at s = 5 and held-average errors by 4. Predictions for `f9/test_srk_ref.py` (registered):
+- F9-R1: RK4-SRA meets C1-C9 and the four deterministic order-4 conditions; the printed tableau
+  fails C7 only (sum beta2 c1 = +1 instead of -1); the reversed one meets C1-C9.
+- F9-R2 (linear, b(t) time dependent, exact reference): Euler-Maruyama and RK4-held order 1
+  (0.8-1.2); printed SRK <= 1.2; reversed SRK and RK4-SRA >= 1.4 (expected near 2 for a linear
+  drift). Refuted if RK4-SRA < 1.4 or printed > 1.2.
+- F9-R3 (cubic drift): printed <= 1.2; reversed and RK4-SRA >= 1.35 (strong order 1.5 nominal).
+- F9-R4 (window forcing, frozen draw): stage evaluation order 4 (>= 3.6) at s = 5 for
+  lambda <= 0.25; held average order 2 (1.6-2.4); at s = 320 no pair with lambda(coarse) >= 2
+  reaches order 3.
