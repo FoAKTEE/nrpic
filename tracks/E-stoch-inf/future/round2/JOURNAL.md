@@ -38,3 +38,32 @@ Refuted by: any member not completing (P1); (P2) outside 1e-3; (P3)-(P6) outside
 **Not queued in this batch, with the reason.** F6 and F10 on the published lattice set-up (Florio and Shellard,
 arXiv:2412.19731): the deck exists (`inputs/fs128_tensor.athinput`, numbers from run E-20261201-222015-dac98ab), but
 its amplitude does not: see entry 2.
+
+## entry-2 (2026-12-01 14:34 PST, lead of E, batch 52): F6 and F10 on the published lattice set-up; the amplitude; predictions
+
+Deck `inputs/fs128_tensor.athinput` from run E-20261201-222015-dac98ab (`scripts/make_fs.py`; H* = 8.19339e-4 m_pl
+against FS's 8.1934e-4, |phidot*| = 1.62733e-5 against 1.6273e-5, both [VERIFIED] against numerical-methods.tex
+L39-45; eps1* = 4.96e-3 where FS write "eps_0 ~ 2e-3" [TO VERIFY: not the eps1 of their own H0 and phidot0]). Its
+figure `fig_fs_setup.png` has a y axis 1/H* = 244 too high (a fault of the plotting line, corrected in the script for
+later runs; the mode files are right: |n| = 1 gives P_t = 2.5e-5 = 3.42e-6 (1 + 2.56^2)).
+
+**The amplitude (run E-20261201-222015-dac98ab's mode file read by `scripts/fs_scales.py`, run
+E-20261201-223300-a81991d, `fig_fs_scales.png` looked at).** With physical Bunch-Davies tensor modes for FS's H*/M_Pl
+(4.11e-3 reduced) and FS's slice window (k* = 3/4 k_Nyq, s = Delta_k k* matched at k*), the slice at t* holds the
+vacuum of every sub-horizon mode up to k*/(a* H*) = 122.7 at 128^3: sigma_+ = 0.0768 and rho_gw/rho_b = 13.8 at
+noise_tensor_scale = 1 (0.048 at 32^3, 0.80 at 64^3). FS state sigma_h ~ 1e-5 at their A = 1 (results.tex L314,
+L391) with sigma_h the lattice standard deviation of h_s (L246-249). So FS's A = 1 is not the physical vacuum of
+their H*; their mode function (cosmo-theory.tex L216-217, 1/(m_pl sqrt(2k)) without sqrt(16 pi) or 1/a) and their
+lattice normalisation (appendices.tex L73-98) are where the difference must lie [TO VERIFY; not resolved here].
+Decision (lead, [JUDGEMENT]): the like-for-like is fixed by FS's own measure, sigma_+(t*) = A x 1e-5:
+noise_tensor_scale = A x 1.3028e-4 at 128^3 (A = 1: 1.3028e-4; A = 1000: 0.13028, rho_gw/rho_b = 0.234). F10 uses the
+same scales with the kicks on and the window at horizon crossing (sigma = 1, s = 5, nmax2 = 48^2 = 2304: the modes FS
+keep), so F6 and F10 end with the same linear super-horizon spectrum and differ by how the modes got there, plus F10S1
+at the physical scale 1 (super-horizon P_t = 3.42e-6, no vacuum energy problem because the kicks inject at crossing).
+
+**S1 smoke (processors, release core-v0.11 `.work/build_cpu_v11`, `smoke.sh`, 32^3, 4 cycles, 1 core; scales for
+32^3: A = 1 -> 5.659e-4, A = 1000 -> 0.5659).** Prediction: F6A1, F6A1000 (no kick, window at 3/4 k_Nyq) and
+F10A1000 (kicks, sigma = 1) start and run 4 cycles with rc = 0, reading the n4096 mode files with nmax2 below 4096;
+the tensor history's trace-free gt norm at t = 0 is within a factor 2 of 2 sigma_+ x scale (its definition is the
+code's, interface section 6: [TO VERIFY] which norm) for F6, and near zero for F10 (empty slice). Refuted by a refused
+parameter, a nonzero rc, or the F6 norm off by more than a factor 10 (a units error in the scale).
