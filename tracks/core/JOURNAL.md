@@ -3791,3 +3791,20 @@ published the file as a private page (claude.ai/artifact/9sbojiVntMoiEQRqtc3ewd)
 Card time used by this session: none started (q0136 had been queued in batch 47; 0.11
 card-hours). Processors: at most 6 cores at a time (builds 3+3, then tests 2+2+1, M11 2,
 threaded build 4 with the figure run 1).
+
+## 2026-12-01T21:06Z (13:06 PST), batch 52, session core-lead-52 (round without new source)
+
+Start 21:06Z: worktree clean, merged main (decision 0063 new: release core-v0.11 stands; item
+2 the rule for the next release). q0145 (`core-mf-card`, the card check of the multi-field
+candidate) is `waiting` in the shared queue (attempts 0; five jobs of the account in Slurm at
+21:07Z): it has not run.
+
+### Prediction V11 (21:08Z), before the release-build comparison
+
+The clerk's release build `.work/build_cpu_v11/src/athena` (sha256 21b0efa2..., built
+2026-12-01 12:47 PST) against core's published `scratch/core/exe/core_nrpic_v11/athena_cpu`
+(3f168be7...), `analysis/release/regress_v04.py`, twelve set-ups, 2 cores. Tag core-v0.11 is
+on 01202bb7; `git diff --stat core-v0.11 main -- athenak/src python problems scripts docs` is
+empty at 21:07Z. The two files differ in their sha256 (as v10's did: the build path is in the
+binary). Expect: 75 of 75 items identical, classes a, b, a+b, other empty (V11). Refuted by any
+differing item; then the clerk's build is not the tested one.
