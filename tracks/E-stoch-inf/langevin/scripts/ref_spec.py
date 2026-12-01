@@ -106,6 +106,7 @@ VARIANTS = [
     ("s0.01_desitter", 0.01, "desitter", 1.0, False, 2e-3, 0.25),
     ("s0.01_lattice", 0.01, "modes", 1.0, True, 2e-3, 1.0),
     ("s0.1_lattice", 0.1, "modes", 1.0, True, 2e-3, 1.0),   # batch 20: coarse-graining bound of A10 on the lattice
+    ("s0.05_lattice", 0.05, "modes", 1.0, True, 2e-3, 1.0),  # batch 47: middle point of the sigma-paired reference (R39)
     ("s0.01_lin", 0.01, "modes", 1e-3, False, 2e-3, 0.25),
 ]
 
@@ -173,8 +174,14 @@ def main():
         nch = CH if n >= CH * 100 else 1
         tab = tabs.get((s, kd))
         stag = os.environ.get("NRPIC_REF_SEEDTAG", "")   # batch 20: an independent repeat (empty: the seeds of every earlier run)
+        # batch 47 (R39): NRPIC_REF_PAIRSEED gives every variant of the run the same streams, so that the
+        # noise draws of step i after the window opens coincide between sigma values (paired noise per
+        # path; step i covers nearly the same k at every sigma since d ln(aH)/dN = 1 - eps1). Unset: the
+        # seeds of every earlier run, unchanged.
+        pseed = os.environ.get("NRPIC_REF_PAIRSEED", "")
+        skey = f"{CASE}:pair:{pseed}" if pseed else f"{CASE}:{name}{stag}"
         res = pmap(run_chunk, [(n // nch, r, s, kd, amp, latt, dN, tab)
-                               for r in seeds(zlib.crc32(f"{CASE}:{name}{stag}".encode()), nch)])
+                               for r in seeds(zlib.crc32(skey.encode()), nch)])
         Nall = np.concatenate(res, axis=0)
         samples[name] = Nall
         rec = dict(n=len(Nall), sigma=s, kind=kd, amp=amp, lattice=latt, dN=dN)

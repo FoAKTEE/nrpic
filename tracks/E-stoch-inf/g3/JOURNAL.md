@@ -478,3 +478,46 @@ Predictions (written before the entries are queued):
   that the plan needs a lead, if an entry ends `incomplete` after its third preemption.
 - The readings and pair statistics follow entries 15 and 17 unchanged (same reader, rules, script, `--pairs 0-127`); the
   pairs read in entry 17 are not read again except with --save-fields where a member lacks them.
+
+## entry-20 (2026-12-01 05:30 PST, lead of E, batch 47): the last members, 128 pairs, level 2, and the sigma-paired reference; predictions before any read
+
+State found (sacct-equivalent record: each run's `batch.list.status` and, per member, the final dump; nothing of the dumps
+read): q0088 (E-20261128-112653-f7f60b8, 14 of 14 rc = 0), q0101 (E-20261129-075140-3041dfa, 11 of 11), q0102
+(-141111-8495e1b, 12 of 12), q0103 (-220410-3c3b5c3, 12 of 12), q0104 (E-20261129-075142-e69a67b, 12 of 12), q0105
+(E-20261128-213607-27374c8, 12 of 12), q0106 (E-20261129-054521-21160eb, 11 of 11) completed; they are closed this
+session by `nrpic-run finish`. The first attempts of q0101 (E-20261128-200346-6cc90c9, m077 only) and q0104
+(E-20261129-012847-ca5565d, p120 only) were cut when the orchestrator entered the two entries again; both are closed as
+stopped and are not read (the complete repeats hold the same members). Seen before this entry (so not predictions): the
+status times give 125 s a baseline member and 138-139 s a level-2 member (ratio 1.10: C6-2's band 1.1-1.7 holds at its
+lower edge; P19-2's expectation 1.05-1.15 holds); P19-1 holds (jobs of 11-12 members in 23-25 min); P19-3's rc part holds.
+Unread so far: the members of the six earlier runs listed in entry 19 (m071, pairs 72-76, p077, 82-104, 115-116, lp005)
+and of the seven runs above. Reading: `read_pilot.py --map table --msteps 4000 --save-fields` unchanged (entry 15 rules),
+in two registered runs (A: the six earlier card runs; B: the seven above), 3 cores each at most; then `pairs_g3.py
+--pairs 0-127`; then `level2_pairs.py` (new, this session): per pair i in 0-15 the paired differences level 2 minus
+level 0 of skewness, excess kurtosis, F_pm(3), F_pm(4) at the own width and the variance, for zeta and R^NR, mean over
+the 16 pairs with the standard error over pairs.
+Predictions:
+- P20-1 (health, P15-1 restated): every new member finite, max <|H-<H>|/[H]> < 1e-9, max <|M|/[M]> < 0.1, table spot
+  check below 1e-8, no pair dropped. Refuted by one member that fails.
+- P20-2 ((V) of entry 4 on 128 pairs, as written): I expect the excess to stay: sigma^2_NR/var_ref - 1 in [+0.0015,
+  +0.0040] with a combined standard error near 6e-4 (the reference's 5e-4 dominates), i.e. (V) fails again by its first
+  clause (3 to 5 combined errors); NR over the lattice sum in [1.0005, 1.0022]. If the excess falls below three combined
+  errors, the 71-pair failure was a fluctuation and is recorded as such.
+- P20-3 ((T) on 128 pairs): every item agrees within three combined errors, as on 71 pairs; the bands of entry 4 hold.
+- P20-4 (level 2, G3-L2 of entry 2 and C6-4, reported, not judged): over the 16 pairs, level 2 moves F_pm(3) of zeta by
+  less than 10 per cent and the skewness by less than 0.02 [the bands as written]. My expectation [JUDGEMENT, low
+  confidence: the USR box has sd(R) about 0.49, so local coefficients do move]: mean paired change of the skewness below
+  0.005 in size and of F_pm(3) below 5 per cent.
+- P20-5 (R39, the sigma-paired reference; `langevin/scripts/ref_spec.py` with the new `NRPIC_REF_PAIRSEED`: the lattice
+  variants sigma = 0.01, 0.05, 0.1 with the same random streams, so step i after the window opens draws the same normals
+  at every sigma; 1.5e6 paths each, 128 band; `g3/r39_paired.py` reads the samples at N_e). From the unpaired values on
+  record (0.99855 +- 0.0005 of the lattice sum at 0.01, pooled 8e6; 1.0025 +- 0.0005 at 0.1, E-20261125-160722-a6d1f26)
+  I expect D = [var(0.1) - var(0.01)] / var_lattice in [+0.002, +0.006], at least five paired standard errors from zero
+  (pair correlation above 0.9), and var(0.05) between the two. How it is read (fixed now): (a) if D is below three
+  paired standard errors or below +0.0014 (half the NR excess of entry 17), the reference does not move with the
+  coarse-graining enough to carry the excess, and coarse-graining of the reference is REFUTED as the cause of (V)'s
+  failure; (b) if D is at least the NR excess minus its combined error and the NR value lies inside the range the
+  reference spans over sigma in [0.01, 0.1], the failure of (V) is within the coarse-graining dependence of the
+  one-patch reference and is stated so ("consistent with"; the code's window sigma = 1 lies outside the tested range,
+  so this does not show which sigma the lattice corresponds to); (c) anything between is reported as undecided. The
+  skewness: the paired difference of the skewness between 0.01 and 0.1 is reported against A10's bound 0.0027.
