@@ -78,3 +78,40 @@ Planned analysis (registered, local, one core, after the reading): a semi-analyt
 F1/F6 (radiation-era SIGW from a peaked P_zeta with the closed kernel), checked against the
 published scale-invariant and delta-peak results before it is applied to USR-like peaks.
 Prediction for it is written at entry 1, before the run.
+
+## Entry 1 (2026-12-01 05:40 PST): reading done (outcomes of P1-P8 at entry 3); predictions for the reference run R
+
+Reading of the literature at locators is done (sources listed in SURVEY.md as it is written). Two
+findings that shape the run, recorded before it:
+- F9: Cruces and Germani print the order-1.5 SRK step for additive noise (2107.12735v2
+  Stochastic_PRD.tex L793-855). Two things in the printed text look wrong on paper: (i)
+  E(I_(1)^2) = h_n^2 (L842) where the variance of the Wiener increment is h_n (their own sampling
+  rule L851 gives h_n); (ii) with c^(1) = (1, 0, 0) and beta^(2) = (1, -1, 0) the noise part of a
+  step for a time-dependent amplitude b(t) is b(t_n) I1 + b' h I1 + b' I10, while the exact
+  integral is b(t_n) I1 + b' (h I1 - I10), so the I10 term has the wrong sign; with beta^(2) =
+  (-1, 1, 0) it is right. For constant b the beta^(2) term vanishes. [JUDGEMENT, to be tested]
+- F9 context: in paper B (L489-497) and in this repository's AthenaK (scalar_field_noise.cpp
+  header, model mukhanov_sasaki) the random numbers are drawn once and the sources are smooth
+  functions of time built from the window, so the step-order question of white noise applies to
+  the sharp-window limit only. [JUDGEMENT]
+
+Run R (registered, local, 1 core; `scripts/future_refs.py`): Part A, radiation-era SIGW with the
+Kohri-Terada kernel; Part B, strong order of four steps on dX = -2 X dt + b(t) dW with an exact
+reference (fine increments dW and dZ, 2^14 fine steps, 4000 paths).
+Predictions:
+- R-A1. The delta peak pushed through my kernel equals the closed form 1804.08577 L322 to < 1e-10
+  relative (pure algebra). Refuted above 1e-6 (transcription error).
+- R-A2. Scale-invariant P = A: Omega_GW/A^2 = 0.8222 within 0.3 %. Refuted outside 1 %.
+- R-A3. Log-normal Delta = 1: peak Omega_GW/A^2 = 0.125 within 15 %, at k/kp within a factor 1.3
+  of 1 (Pi-Sasaki approximation quoted in 2109.01398 L981-984). Refuted outside 30 %.
+- R-A4. Broken power law n_IR = 4, n_UV = 2: Omega/IR-formula in [0.6, 1.4] at k/kp <= 0.01 (a
+  leading-log formula); Omega/UV-formula in [0.8, 1.25] at k/kp >= 10 (a fit). Refuted outside.
+- R-A5. Starobinsky linear potential, Lambda = 1700, P_IR = 8.5e-10: UV plateau Lambda^2 P_IR =
+  2.46e-3; maximum of P a factor 1.5-4 above the plateau; a dip before the rise; steepest local
+  growth between the dip and the first maximum between k^3.5 and k^4.5 (the k^4 bound of
+  1811.11158 L111); Omega_GW at k = 20 k0 between 0.85 and 1.05 of 0.8222 P_UV^2; maximum of
+  Omega a factor 1-5 above 0.8222 P_UV^2.
+- R-B1 (time-dependent b, beta = 0.5). Fitted strong orders: Euler-Maruyama 1.0 +- 0.15, RK4 with
+  held increments 1.0 +- 0.15, SRK as printed 1.0 +- 0.2, SRK with beta^(2) reversed 1.5 +- 0.2.
+  Refuted (my sign reading wrong) if the printed SRK shows 1.5.
+- R-B2 (constant b). Both SRK variants coincide and show 1.5 +- 0.2; EM and RK4-held 1.0 +- 0.15.
