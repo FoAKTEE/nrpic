@@ -110,6 +110,8 @@ def member_cmd(logpath):
         for line in fp:
             if line.startswith("# cmd:"):
                 toks = line.split()[2:]
+                if "-i" not in toks:      # a restart (-r) or another tool: not a G3 member start
+                    return None, None
                 deck = toks[toks.index("-i") + 1]
                 over = {}
                 for t in toks:
