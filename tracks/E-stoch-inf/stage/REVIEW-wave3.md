@@ -876,3 +876,62 @@ No helper package finished since batch 27; this part reviews the card runs and t
 - Card-hours: none submitted this session. Ran since batch 36 (from the status times, approximate): 51 baseline runs at
   0.035 = 1.8, 31 level-2 runs at 0.038 = 1.2, k000/k001 0.07, cut attempts about 0.1: about 3.2 card-hours; G3 about 11.2
   of the allotment of 60 [JUDGEMENT: sum of status intervals, start-up included].
+
+## N. Batch 48 (2026-12-01 08:32- PST, lead of E): the tensor check, the future-work plan, the audit check; A4 and A8
+
+### N.1 State found
+- Worktree clean, 153 commits not pushed (pushed at once). The three helpers had committed everything; their outbox texts
+  were drafts (`tensor/check/outbox_draft/`, `future/plan/README.md` Requests): posted as five outbox files (to core and
+  orch: tensor-check verdict; to core, kb, orch: future-work plan). Queue: q0137 (T8/T9) submitted as job 6006, pending
+  (Priority); it waits on nothing of the worktree. `nrpic-stage verify E-stoch-inf G3 --full` started 08:35 on d8dd7af84.
+
+### N.2 tensor/check (independent check of core's tensor sources)
+- Own tools only [VERIFIED by reading]: `tcheck.py` imports `ladder_lib`, `philox_ref`, `tt_power`, `tensor_ref` (all
+  Track E's); nothing of `python/nrpic/`; core's analysis scripts not run.
+- Numbers written first [VERIFIED by commit times]: predictions entry 3 committed 06:40 before run A (06:42); entry 4
+  (06:50) before lists B, C (07:05); entry 5 (06:56) before the card entry; entry 6 (07:18) before lists D, F. Hand-written
+  header times of entries 3-4 were wrong and corrected in the journal itself.
+- Recomputed by the lead with own code (stage/review48, run E-20261201-164343-354fb19, predictions LR48 first):
+  T7 78/78 files and 133/133 record lines identical; T9(c) from the records alone 7.853 at N = 6.00 and 2.056 at N = 0.88;
+  rerun of the helper's `tcheck.py lin` for T2: 5.4375e-5 / 3.6471e-6 = 14.91. All three as the helper wrote.
+- Failed predictions on record in the helper's journal: T2(a) "<= 3e-5" (5.9e-5); item 3a "the floor does not fall"
+  (it grows 5-6 times on 64^3); TESTS failures as written: T1 gt diagonal, T3(i)-(iv), T4 divergence, T5(b) even part,
+  T9(c). Not confirmed by me: T0, T1, T3-T6, T10, 3b, 3c (not rerun); the 64^3 mesh pairs (not rerun).
+- Decision on the amendments: A1-A7 accepted as dated amendments of TESTS.md, stated as written after the runs; A4's
+  20-floor variant not adopted (one E[M] dump fails A4 as amended). G2T CRITERIA state column filled.
+- Blocking line for core-v0.11: I agree, none on the processor build. The card build is unjudged: core's q0136 is still
+  waiting and Track E's q0137 (T8/T9) has not run.
+
+### N.3 future/plan (decision 0058 item 3)
+- Every item F1-F13 states its kind: reproduction against an exact limit or a published number with locator (F2, F3
+  first part, F4, F11, F12 first part), comparison with a published simulation (F6 Florio-Shellard 2412.19731, F8 exact
+  separate-universe tails), or "new" with the four convergence legs of section 1.2 (F1, F5, F7 extra field, F10 with
+  sources); F9 is a measurement (done), F13 theory without a run (kb survey references). Spot checks of locators: PRD_v2.tex
+  L587 (future work: USR, PBH, non-linear PGWs) and L711 (RK4 on the stochastic part) say what the plan cites.
+- Predictions before runs (entries 1-2 at 06:45-07:00, scan run at 06:45 registered after entry 1); failed predictions
+  recorded (F9-P1, parts of P3; MF1 as written). The F9 conclusion (order kept at lambda 0.031-0.061) rests on the scan
+  E-20261201-144554-f7a5540 and reading E-20261201-155005-5e56879; not rerun by me.
+- Open for the independent reader (decision 0058 item 3): the plan is posted to orch for it.
+
+### N.4 tensor/audit_check (second agent on the audit's amplitude finding, decision 0060 item 5)
+- I read the two printed lines myself (2502.06783 main_V2PRD.tex:879-881) and paper B's citation (PRD_v2.tex:486 ->
+  Launay2025 = 2502.06783): line 880 evaluates to dk^{3/2} IRFFTN, line 881 to dk^{3/2} (2 pi)^{-3/4} IRFFTN; against
+  the normalisation (dk/2 pi)^{3/2} that gives Delta = k^3|f_k|^2/(2 pi^2), line 881 is (2 pi)^{3/4} high [VERIFIED,
+  algebra]. The lattice draw (E-20261201-144208-d15fac1) shows 3.9686 per order.
+- Wording: the note had to change. "cause open" in the verdict row and "about 3.5 in SR" alone were no longer the full
+  record; the note now states the many-mode readings (3.86-4.05), the size of the cited recipe's printed prefactor, and
+  that the paper does not state its use (decision 0060 item 5: nothing about the authors' code). The constraint paragraph
+  gains the Z4c/BSSN bracket at the raised amplitude. AUDIT.md section 3 got a dated amendment (its [JUDGEMENT] narrowed).
+  Rebuilt as R18 (repro/note entries 30-31).
+
+### N.5 G3 items closed this session
+- A4 (g3 entries 22-23, E-20261201-164232-8de7071): unit map written first and verified on the box means; state variance
+  +0.303 +- 0.060 per cent (d phi), +0.288 +- 0.060 (d varpi), equal to the (V) excess: the excess is in the state.
+  A8 record: rms(alpha - 1) 2.8e-6, H int(alpha - 1)dt 5e-5 sigma_lin. All predictions of entry 22 held; entry 4's
+  skewness bar failed for d varpi as entry 22 expected.
+- (V) stated per ruling 0060 item 3 in EVIDENCE.md and the note: failed as written (+0.30 +- 0.06 per cent, 5.0 s.e.),
+  with the reference's own coarse-graining dependence (+0.315 +- 0.018 per cent, R39) beside it.
+- EVIDENCE.md written; note run_all R18 on 128 pairs.
+
+### N.6 Not confirmed by a second agent
+- A4 and the A8 record (this session's); the R18 ledger rows. They go to the fresh G3 verifier with the rest of A13.
