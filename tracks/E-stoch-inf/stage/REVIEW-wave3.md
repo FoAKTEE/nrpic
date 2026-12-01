@@ -944,7 +944,7 @@ No helper package finished since batch 27; this part reviews the card runs and t
 - Package committed by the helper (README, REVIEW.md, JOURNAL.md entries 1-2, scripts/review_calcs.py; runs
   E-20261201-172622-d5abb35, E-20261201-172723-dd0d08d, completed). Nothing stranded. Predictions committed before its
   runs (ef8889520); three failed predictions on record (P-A3 static leak against the evolved one; P-B2 sampling
-  overstated; one more in entry 2).
+  overstated; P-D3 the budget sum, rounding).
 - Checked from artefacts with my own code (stage/review49/lead_check49.py, run E-20261201-185650-d54361a, predictions
   LR49 before the run): B1 (Dxx against Dx Dx: 7/560 theta^8, power 2^12 per doubling; 4084, 4047, 3904 at kh 0.1, 0.2,
   0.4) CONFIRMED; B2 sampling (19 of 32 shells above 1 per cent at 256^3 with 4 seeds; 8.65e-12 for all to pass)
