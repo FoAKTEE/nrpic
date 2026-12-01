@@ -47,7 +47,8 @@ Derived statistic for the science question:
   amplitude 2 sigma1 and scale factor a equals 4 times the strain at sigma1 and 2a (second-order
   source, Phi^2) [BACKGROUND; the S3 bound 3-5.5 around 4 was written on it]. Define
   R_rel(a) = h_B(0.028, a) / [4 h_B(0.014, 2a)] - 1 [AMENDED 2026-11-29, A1, A3: with h_B the
-  exact per-mode band power, and the claim made for Delta R = R_rel - R_rel^N], read at a = 16, 25, 32, 49, 66 (so that
+  exact per-mode band power, and the claim made for Delta R = R_rel - R_rel^N; AMENDED 2026-12-01,
+  A11, A12: R_rel^N is R^{N,wave}, read on the analysis mesh ng = 128], read at a = 16, 25, 32, 49, 66 (so that
   the partner epoch 2a stays at or below a = 132). In the Newtonian limit R_rel = 0 up to the
   transient of starting the two members at different stages [JUDGEMENT]; general relativity
   breaks the symmetry through the horizon scale (k/H changes with a). Measured so far, one per
@@ -220,7 +221,10 @@ independent review of this text.
 
 ## 10. Criteria of G3, fixed now, and what refutes each
 
-[AMENDED 2026-11-29, A5, A7: G3-1, G3-2, G3-3, G3-5, G3-6, G3-8 changed; G3-4b added.]
+[AMENDED 2026-11-29, A5, A7: G3-1, G3-2, G3-3, G3-5, G3-6, G3-8 changed; G3-4b added.
+AMENDED 2026-12-01, A11, A12: G3-6 is judged against R^{N,wave} (A11) with the error e of A12
+(the reference's own error and the seed scatter of Delta R added); what G3-6 can state is written
+in A12 in plain words.]
 
 | Id | Criterion | Number | Refuted by |
 |---|---|---|---|
@@ -439,3 +443,109 @@ outcomes in `../g3/step01/JOURNAL.md`).**
 - R_rel in the raw band is read only between members in the same shift gauge: batch 45's a = 25
   value (+0.026: 0.028 at zero shift against 0.014 in the driver) is not used; the zero-shift pair
   gives -0.074 there, and the driver pair (S-a against gd1) comes from step 1.
+
+## 14. Amendment of 2026-12-01 (lead of batch 49), after the independent check of section 13
+
+Check: `../g3/scope_check2/CHECK.md` (a reader who wrote none of section 13; runs
+B-20261201-141229-a17e8db, -141359-c3ea71b, -142636-0c4d0c6); ruling `coord/DECISIONS/0061` item 8:
+step 2 is queued once the check's R1-R4 are in this scope. They are A12 below; R5 is answered in
+A12 as a duty before the step-2 numbers are read. Nothing is loosened.
+
+**A12 (R1-R4 of the check; written before any step-2 entry).**
+
+*What the track's result at G3 will be, in plain words.* The G3 result of Track B is the
+agreement of the relativistic band strain of the box (Gamma-driver gauge: shift_Gamma 0.75,
+eta 1, advected; 128^3, L = 8) with the Newtonian wave reference of the same particles (their
+Newtonian source propagated by the linear tensor equation of the matter era, A11), stated as
+Delta R(a) = R_rel^GR(a) - R^{N,wave}(a) at a = 16-66 and as h_GR/h_wave per member, each with its
+error e(a) as defined below. **No relativistic departure is claimed from these runs, whatever they
+show.** The step-1 residual is already below every threshold A5 allows (CHECK.md section 4), and
+step 2 can only add terms to the threshold; so the statement the runs support is a bound,
+"in the Gamma-driver family at 128^3 the band of the pair follows the Newtonian-propagated band
+of the same particles to |Delta R| < X(a)", with X(a) given by the measured terms. The track does
+NOT write that the band strain or R_rel is gauge invariant, that the driver's 5-10 per cent
+absolute excess over h_wave near the late stage is relativistic, or that the zero-shift excess is
+radiation (CHECK.md section 5) [JUDGEMENT, agreed with the check]. The question of item 1 ("when
+do relativistic corrections become significant") is answered "not in this box to a = 66, at X",
+and the bound means something only beside an expected size of the leading relativistic
+correction (R5, below).
+
+*R1: the reference's own error enters e.* A5's error becomes
+e = sqrt(e_N^2 + e_M(0.014)^2 + e_M(0.028)^2 + e_seed^2 + e_ref^2), with e_ref the error of
+R^{N,wave} itself:
+- propagation scheme <= 5e-4 (W-a), interpolation and cadence <= 1e-4 (W-b);
+- analysis mesh: R^{N,wave}(ng 128) - R^{N,wave}(ng 64) = +0.0001, -0.0005, -0.0003, -0.0064,
+  -0.0081, +0.0068, -0.0218 at a = 4, 8, 16, 25, 32, 49, 66 [VERIFIED, B-20261201-141229-a17e8db,
+  `own_wave.json` key `W-c ng128 - ng64`, read by me]. At a = 66 this is half the step-1 residual;
+- Newtonian particle mesh (the same particles on a 64^3 Fourier mesh, processors): not yet run;
+  it enters e_ref when run [TO VERIFY: that `run_newton.sh`/`pop_newton128.athinput` accept a
+  64^3 mesh with the 128^3 particle file; a deck change only].
+Rule: **Delta R is quoted on the analysis mesh ng = 128** (the mesh of the GR members, whose band
+is read on their full 128^3 dumps), with the ng = 64 value beside it; the ng 128/64 difference is
+the analysis-mesh term of e_ref. Step 1 then reads, eta 1, 1 ppc, raw exact band:
+Delta R = +0.009, +0.009, +0.004, -0.017, -0.026, +0.009, -0.024 at a = 4, 8, 16, 25, 32, 49, 66
+(ng 64: +0.009, +0.008, +0.004, -0.024, -0.034, +0.015, -0.045) [VERIFIED, arithmetic on the two
+keys of the same file].
+
+*R2: the seed term is measured on Delta R, not on R_rel.* The realisation scatter of this
+few-mode band is common to R_rel^GR and R^{N,wave} (half-mode jackknife of R^{N,wave}: std 0.011 to
+0.068, W-f), so e_seed = |Delta R(seed 2) - Delta R(seed 1)|/sqrt 2 per epoch, which needs both a
+GR seed-2 pair and a **Newtonian seed-2 pair** at 128^3, L = 8, 1 ppc, on processors, with the deck
+and build of the seed-1 pair (B-20261124-172958-fc4a2cf, -73b0662: `pop_newton128.athinput`,
+`.work/build_cpu_v06`, about 12.6 h on one core each), its particles the `particles_newton.nrp`
+of the seed-2 GR initial data. The GR seed-2 members alone are not used for e_seed. Seed 2 runs at
+one particle per cell, not eight (item 9): its partners are the step-1 pair S-a/gd1 at 1 ppc, and
+the band moved by 1e-5 between 1 and 8 ppc (G3-1 at 0.014, RE1) [JUDGEMENT: a fifth of the card
+cost for the same information; if A2 shows G3-1 to fail at 0.028, seed 2 at 0.028 is rerun at 8 ppc].
+
+*R3: the 64^3/128^3 pair at both amplitudes is in step 2.* e_M(0.028) and the mesh change of
+R_rel are measured directly: R_rel at 64^3 (both members) against R_rel at 128^3 (S-a/gd1), all in
+the driver (eta 1, conformal-time lapse), release core-v0.9 card build. The 64^3 members carry
+eight particles per cell (2 097 152 particles, the number of the 128^3/1 ppc partners): 0.014 from
+the data B-20261126-222552-2e44186 (L0's data), 0.028 from new data (processors, this session).
+e_M(0.028) is then the 64/128 change of R_rel (not the quadrature sum of two band changes, which
+assumed uncorrelated errors). Whether the two particle sets coincide is not claimed (the Newtonian
+particle files of 64^3/8 ppc and 128^3/1 ppc differ from byte 17; ordering or positions, not
+checked) [TO VERIFY]; the band is insensitive to sampling at the 1e-5 level (RE1).
+
+*R4: the outcomes of step 1 (cards, 1 ppc, 128^3, 0.798 card-h; `../g3/step01/JOURNAL.md`
+05:42-06:04; second reading in CHECK.md).*
+- Survival (A2) HOLDS: S-a and S-c reach a = 143 without a guard stop; S-b and L1' reach
+  t = 21.916 (B-20261201-123634-1957b7e, -123636-e64750e, -123637-2834ac3, -123638-e75338d).
+- A2 first part HOLDS (|R_rel(eta 2) - R_rel(eta 1)| <= 0.0010 at a = 16-32, bound 0.05); A2 second
+  part FAILED (0.0008, 0.0017 at a = 49, 66, predicted >= 0.06): the damping does not move R_rel at
+  any epoch (B-20261201-134455-b3b4cef; check: within 0.0009). The eta leg does not probe the
+  shift's presence (R_s); after a = 25 nothing measures the shift's share of R_rel directly, so no
+  bound after a ~ 30 carries a shift term (CHECK.md B2).
+- L2 FAILED, NOT REFUTED (R_l = 0.979 at a = 16, 0.968 at 25, outside 0.98-1.02, inside 5 per cent);
+  L3 HOLDS (|R_l - 1| = 0.0003 at a = 100, 132). R_l (corrected exact band, 0.014) = 0.979, 0.968,
+  0.982, 0.999, 0.998, 1.000, 1.000 at a = 16, 25, 32, 49, 64, 100, 132 (B-20261201-135554-ff56904;
+  check within 0.0005).
+- Delta R against R^{N,wave}: as in R1 above. h_GR/h_wave (driver, raw band, 1 ppc) = 1.015, 1.014,
+  1.013, 1.005, 1.015, 1.054, 1.086, 1.043 at a = 4-132 (0.014) and 1.027, 1.022, 1.009, 0.992,
+  1.018, 1.105, 0.998 at a = 4-66 (0.028) [VERIFIED by the check, B-20261201-142636-0c4d0c6].
+- The science prediction of item 10: its first part (|R_rel| < 0.10 at the read epochs a = 16-32)
+  holds at 1 ppc (R_rel(eta 1) = +0.002, -0.059, -0.038); its second part ("first significant
+  departure at a = 49-66") is judged after step 2 and is expected to fail (A11).
+- Pointers: G3-6 (section 10) and the derived statistic (section 2) now name A11 and A12.
+
+*R5 (a duty, not a criterion): before the step-2 numbers are read, the lead writes into this
+section the expected size of the leading relativistic correction to the band at a = 16-66, with
+a locator (paper source line or kb locator). Not done in this session.*
+
+*Step 2 as queued (replaces A10's step-2 line; costs measured on step 1 and q0107):*
+
+| Entry | Run | Partner | Reads | Card-h | Disk |
+|---|---|---|---|---|---|
+| L1 | 0.014, 128^3, 8 ppc, volume lapse, driver eta 1 (data B-20261124-135029-3fe13f6) | q0107 (B-20261128-034731-640f4f4) | item 7 L1 survival; R_l at 8 ppc | 0.8-1.0 | ~85 GB |
+| L4 | 0.028, 128^3, 1 ppc, volume lapse, driver eta 1 (data B-20261123-014850-7b7d986) | S-a; with L1' at 2a | slicing difference of R_rel (A5) | 0.2-0.3 | ~45 GB |
+| M64a | 0.014, 64^3, 8 ppc, driver eta 1, conformal lapse (data B-20261126-222552-2e44186) | gd1 | R3 | 0.05-0.15 | ~11 GB |
+| M64b | 0.028, 64^3, 8 ppc, as M64a (data: processors, this session) | S-a | R3 | 0.05-0.15 | ~11 GB |
+| A2 | 0.028, 128^3, 8 ppc, driver eta 1 (data B-20261201-124121-61d2b30, running) | S-a (G3-1), q0107 at 2a | G3-1 at 0.028; R_rel at 8 ppc | 0.8-1.2 | ~85 GB |
+| S2a, S2b | seed 2, 0.014 and 0.028, 128^3, 1 ppc, driver eta 1 (data: processors, this session) | gd1, S-a; Newtonian seed-2 pair | e_seed (R2) | 0.4-0.6 | ~90 GB |
+| processors | Newtonian seed-2 pair (R2); Newtonian 64^3 leg (R1) | seed-1 Newtonian pair | e_seed, e_ref | 0 | ~100 GB |
+
+Total 2.3-3.4 card-h, about 0.43 TB on /data. At most four step-2 entries wait at a time
+(batch 49), priority 2, build `.work/build_gpu_v09` (the build of step 1 and of M8; uniform meshes
+keep the bytes of core-v0.8 to core-v0.10). Predictions are written in `../g3/step2/JOURNAL.md`
+before each entry.

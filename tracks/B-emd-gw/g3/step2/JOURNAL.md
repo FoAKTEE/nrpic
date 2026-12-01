@@ -1,0 +1,96 @@
+# g3/step2: step 2 of the amended G3 order (scope/SCOPE_G3.md section 14, A12)
+
+Lead of batch 49 (2026-12-01). Predictions are written here before each run or entry; outcomes
+after, failed ones included. `$S` = `/data/haiyangw/nrpic/scratch/B-emd-gw`. Reader of every
+card member: `../step01/scripts/read_step1.py` (exact per-mode band, dumps by header time; RE-R
+passed, B-20261201-124722-8226f3c), Newtonian wave reference `../step01/scripts/newton_wave.py`
+read on ng = 128 (A12, R1).
+
+## 2026-12-01 09:22 PST: predictions for the step-2 entries and the processor runs, before any of them
+
+Card budget of this step: 2.3-3.4 card-h (A12 table); disk about 0.43 TB on /data
+(/data at 94 per cent, 6.8 TB free at 09:18). Build `.work/build_gpu_v09` for every card entry.
+
+### Entries queued now (data exist)
+
+**L1** (0.014, 128^3, 8 ppc, volume lapse, driver eta 1; data B-20261124-135029-3fe13f6;
+partner q0107 B-20261128-034731-640f4f4). 0.8-1.0 card-h (q0107: 0.774), about 85 GB.
+- L1-a (item 7 L1): reaches a = 132 (t = 21.0) without a guard stop; expected t = 21.916 as L1'
+  (1 ppc) and L0 (64^3, 8 ppc). REFUTED by a stop before a = 132.
+- L1-b [JUDGEMENT]: R_l at 8 ppc (L1 against q0107, corrected exact band, equal a) equals R_l at
+  1 ppc (L1' against gd1: 0.979, 0.968, 0.982, 0.999, 0.998, 1.000, 1.000 at a = 16, 25, 32, 49,
+  64, 100, 132) within 0.003 at every epoch (the band moved by 1e-5 between 1 and 8 ppc in the
+  conformal lapse, RE1). REFUTED above 0.01 at any epoch: then the lapse leg depends on the
+  sampling and L2/L3 are re-judged at 8 ppc.
+- L1-c (G3-5, A6): Mr at a = 132 lies within 0.04-0.10 (conformal lapse at 128^3/8 ppc: 0.057,
+  B-20261128-183000-6803658; volume lapse at 64^3/8 ppc: 0.108, B-20261129-085851-76a4214).
+  REFUTED above 0.10: then the trigger of item 5 (a 27-per-cell member) fires for the lapse leg.
+
+**L4** (0.028, 128^3, 1 ppc, volume lapse, driver eta 1; data B-20261123-014850-7b7d986;
+partners S-a at a and L1' at 2a). 0.2-0.3 card-h, about 45 GB.
+- L4-a: reaches a >= 66 (t >= 14.25) without a guard stop; expected t = 21.916 as S-a. REFUTED by
+  a stop before a = 66.
+- L4-b [JUDGEMENT: where the two lapses differ is set by clustering, which follows the stage]:
+  the slicing difference R_rel(volume) - R_rel(conformal), R_rel(volume) = L4(a)/[4 L1'(2a)] - 1
+  and R_rel(conformal) = S-a(a)/[4 gd1(2a)] - 1, raw exact band, is at most 0.015 in size at every
+  a = 16-66. The coordinate-time bracket of the check (R_l(0.014, a)/R_l(0.014, 2a) - 1 = 0.026,
+  0.037, 0.020, 0.0005, 0.001 at a = 16, 25, 32, 49, 66) is what a lapse effect following
+  coordinate time would give. REFUTED above 0.04 at any epoch: outside both pictures.
+- L4's criterion of A5 ("the slicing difference of R_rel is below |Delta R|/3") is judged as
+  written on the outcome; with |Delta R| = 0.004-0.026 on ng 128 it asks for a difference below
+  0.001-0.009, and I expect it to FAIL at a = 16-32 at least once [JUDGEMENT]; a failure there
+  only adds the slicing term to the threshold (no claim is made in any case, A12).
+
+**M64a** (0.014, 64^3, 8 ppc, driver eta 1, conformal-time lapse; data
+B-20261126-222552-2e44186, L0's data; partner gd1 B-20261124-210431-6bf48af at 128^3/1 ppc, the
+same particle number). 0.05-0.15 card-h, about 11 GB.
+- M64-a: reaches t = 21.916 without a guard stop (L0 did with the volume lapse).
+- M64-b: h_B(64)/h_B(128) (raw exact band, equal a) within 0.90-1.10 at a <= 132 [JUDGEMENT: the
+  256/128 change at 1 ppc was 1.1 per cent to a = 64 and 2.8 per cent to 132 (P4); a 64/128 change
+  four times larger at second order is 4-11 per cent]. REFUTED outside 0.85-1.15 at any a <= 64.
+
+### Entries queued when their data exist (predictions now)
+
+**M64b** (0.028, 64^3, 8 ppc, as M64a; data from the processor run below; partner S-a).
+- M64-a for 0.028: reaches a >= 66 without a guard stop. REFUTED by a stop before a = 66.
+- M64-c (R3) [JUDGEMENT]: the mesh change of R_rel, R_rel(64^3 pair) - R_rel(128^3 pair S-a/gd1),
+  is at most 0.02 in size at a = 16-49 and 0.04 at a = 66 (the two members' band changes are
+  largely common at equal stage). REFUTED above 0.06 at any a <= 49: then e_M(0.028) dominates e
+  and the bound X(a) is set by the mesh.
+
+**A2** (0.028, 128^3, 8 ppc, driver eta 1; data B-20261201-124121-61d2b30 when it ends;
+partners S-a for G3-1 and q0107 at 2a). 0.8-1.2 card-h, about 85 GB.
+- A2-a (survival, A2): reaches a >= 66 without a guard stop. REFUTED by a stop before a = 66.
+- A2-b (G3-1 at 0.028): h_B(8 ppc)/h_B(1 ppc) = A2/S-a within 0.99-1.01 at a = 49, 64, 100, 132
+  (and at a <= 66 for R_rel). REFUTED outside 0.95-1.05.
+- A2-c: R_rel(8 ppc pair A2/q0107) - R_rel(1 ppc pair S-a/gd1) at most 0.005 in size at
+  a = 16-66. REFUTED above 0.02.
+
+**S2a, S2b** (seed 2 at 0.014 and 0.028, 128^3, 1 ppc, driver eta 1; data from the processor runs
+below; partners gd1, S-a and the Newtonian seed-2 pair).
+- S2-a: S2a reaches t = 21.916, S2b reaches a >= 66, no guard stop.
+- S2-b [JUDGEMENT]: R_rel^GR(seed 2) - R_rel^GR(seed 1) is 0.01-0.07 in size at a = 16-66 (the
+  half-mode jackknife std of R^{N,wave}, 0.011-0.068, W-f), but Delta R(seed 2) - Delta R(seed 1)
+  is smaller than that by at least a factor two at every a >= 25 (the realisation scatter is
+  common to the GR and the Newtonian band). REFUTED if the Delta R scatter is not smaller than
+  the R_rel scatter at a majority of the five epochs: then the seed scatter is not common and
+  e_seed is as large as the R_rel scatter.
+
+### Processor runs (started this session, detached; at most 6 cores with the running A2 data)
+
+- **D64** (data of M64b): `run_gr_ic.sh 64 8 "--nc 3.2 --sigma1 0.028 --seed 1 --ppc 2 --outer 36"`,
+  one core. D64-a: mesh_modes_kept 146, sigma1_realized 0.024686041063967625 within 1e-12
+  relative (same modes as the 128^3 data); D64-b: max_hamiltonian_residual below 1e-10 and
+  outer_last_change_of_psi below 1e-7; N_particles 2097152; D64-c: wall 1-4 h (0.014 at the same
+  size: 3664 s, B-20261126-222552-2e44186). REFUTED by a memory failure or an unconverged outer loop.
+- **D2a, D2b** (data of S2a, S2b): `run_gr_ic.sh 128 8 "--nc 3.2 --sigma1 0.014|0.028 --seed 2
+  --ppc 1 --outer 36"`, one core each. D2-a: mesh_modes_kept 146; sigma1_realized(0.028)/
+  sigma1_realized(0.014) = 2 within 1e-12; each realised value within 0.75-1.25 of its target
+  [JUDGEMENT: 146 modes, seed 1 realised 0.882 of target]; D2-b: as D64-b; N_particles 2097152;
+  D2-c: wall 0.5-3 h. REFUTED as D64.
+- **NS2a, NS2b** (R2, the Newtonian seed-2 pair): `.work/build_cpu_v06/src/athena -i
+  population/inputs/pop_newton128.athinput` with `particles/particle_file` the
+  `particles_newton.nrp` of D2a, D2b (the seed-1 pair's command exactly), one core each, started
+  when those files are complete. NS2-a: exit 0, wall 9-16 h each (seed 1: 12.6 h); NS2-b: the
+  same number of snapshots as seed 1 within 2 per cent (340 and 233). Read by `newton_wave.py`
+  (ng 64 and 128) into R^{N,wave}(seed 2) next session; e_seed by A12 R2.
