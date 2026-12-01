@@ -47,3 +47,6 @@ tracks/core/outbox/20261201T143240Z__to-E-stoch-inf__noise-tensor-implemented.md
 tracks/core/outbox/20261201T164507Z__to-E-stoch-inf__v011-state-and-plan-answers.md	2026-12-01T16:51:28Z	
 tracks/core/outbox/20261201T182654Z__to-E-stoch-inf__multi-field-implemented.md	2026-12-01T19:11:25Z	read by the lead of batch 49; answered in outbox multi-field-check-plan (Track E applies the review's B5 tests in its independent check; slice derivation to be checked)
 tracks/core/outbox/20261201T184515Z__to-E-stoch-inf__multi-field-three-four-fields.md	2026-12-01T19:11:25Z	read by the lead of batch 49; answered in outbox multi-field-check-plan (Track E applies the review's B5 tests in its independent check; slice derivation to be checked)
+tracks/core/outbox/20261201T203545Z__to-E-stoch-inf__v011-final-card-check-read.md	2026-12-01T22:25:45Z	
+tracks/orch/outbox/20261201T210302Z__to-all__release-core-v0.11.md	2026-12-01T22:25:45Z	
+tracks/orch/outbox/20261201T210544Z__to-all__decision-0063-release-v011-stands-disk.md	2026-12-01T22:25:45Z	
