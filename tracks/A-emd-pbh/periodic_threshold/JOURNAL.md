@@ -1749,3 +1749,67 @@ re-deposit of the particles on the code's mesh (PCS/CIC with the binomial filter
 evolved metric. That re-deposit smooths the peak and is the first suspect [JUDGEMENT]; the test that can refute it:
 the code's deposited E at t = 0 at the centre against the spectral E of the data (P0L's first E output or a one-cycle
 processor run), prediction first.
+
+## 2026-12-01 09:22 PST (lead of batch 49): N-q128 and N-P0 closed; queue repairs; predictions before the tests of CHECK.md section 2.6 (decision 0061 item 7)
+
+### Outcome N-q128 (run A-20261201-124942-504bda2, finished; its a2_crossing.py output a2/a2.json, fig_a2_crossing.png looked at)
+- First crossing along z at the centre, bracket (29.28, 29.87] t_H, interpolated 29.35 (x and y not crossed to 41.8).
+  Prediction of 04:49 ([29.0, 30.6], refuted outside [28.0, 31.5]): HOLDS. Prediction of 2026-11-28 22:05 ([28.7,
+  29.8]): holds (interpolated value inside; the bracket's upper end 0.07 above). [VERIFIED by the run]
+- Figure defect, small: the grey band of the figure is the script default [3.4, 5.0] t_H, not this run's prediction.
+- Consequence (arithmetic, zeta_max 0.07409 from id.json of S_mu0.075): with the MEASURED quarter control, S1L-q's c is
+  (2/3) ln(t_GR/t_N)/zeta = 1.37-1.68 from the brackets (GR (34.77, 35.28] of the v0.8 run, to be redone by RR2;
+  Newton (29.28, 29.87]), 1.58 from the interpolated pair 34.99/29.35. This replaces 1.45-1.78 / 1.39-1.86 that rested on
+  the Newtonian crossing scaled from 0.296.
+
+### Outcome N-P0 (part (2) of run A-20261201-125233-f505653, finished; read by the checker, stage/G2/derivation_check)
+- First crossing of the central cell (4.863, 5.041] t_H. My prediction of 04:52 ([3.4, 4.2], refuted outside [3.0,
+  4.6]): REFUTED. The Newtonian control of the same particles is late against its own continuum central collapse
+  (3.716 t_H) by 31-36 per cent, as late as the GR member against reference B (33.5 per cent for the first-crossing
+  shell). The code's spherical pair gives c_sph = 0.99-1.07 (CHECK.md 2.5), not the 1.2-1.3 of the P0X addendum, which
+  is withdrawn. [VERIFIED by the checker's reader; the figure of the run looked at here]
+
+### Card queue (done before anything else this session)
+- q0124 (RR1) ended at its segment cap (MAX_SEGMENTS 1, t = 166.56, the job itself completed): continued in place by
+  q0138 (continue_chain.sh A-20261201-123639-06316f0 3; the wrapper now tests its dispatch with nrpic-queue
+  check-dispatch), q0124 marked done.
+- Segment caps: nrpic-run gives floor(gpu-hours / 59 min) segments of 50 min of athena. q0126 (RR2, ~2.0 card-hours
+  estimated) had 2 and q0130 (DL, ~1.2) had 1: both were waiting, removed and re-queued with 4 and 3 segments (q0139,
+  q0140; same arguments otherwise). q0125 (RR3, ~0.5 card-hours) was already submitted (job 6007) with 1 segment;
+  left as it is (if it is cut, continue it with continue_chain.sh).
+
+### Predictions before the runs that can refute "under-resolution of the peak by the particle lattice and its deposit" (CHECK.md 2.6)
+Scripts: scripts/id_slice.py (the slice part of the checker's p0l_check.py, imported from it, for any initial-data
+directory), scripts/res_id.sh, scripts/res_newton.sh. Every member keeps P0's peak (mu = 0.3, e = p = 0, eps_i = 1,
+CIC, two binomial passes, compensation).
+- ID2: the GR initial data rebuilt at twice the mesh (make_peak_ic.py --n 128: psi solved on 128^3, 128^3 particles),
+  no evolution. id_slice.py on P0 first (a check of the script: it must give the checker's 56.83 for the r0 = 0.30
+  shell and 1.4512 for the ID-deposit density at the peak, to 1e-3). Predictions [JUDGEMENT; the deficit of a
+  CIC-plus-filter smoothing of a smooth peak falls as h^2]: (i) the ID deposit's E at the peak rises from 1.4512
+  to [1.464, 1.474] rho_m (continuum target 1.4763); (ii) the LTB crunch of the shell at r0 = 0.31 (offset 2 of the
+  128 lattice) from the slice falls from 56.83 to [49.5, 54.0]; the offset-1 shell (r0 = 0.16) lies in [49.0, 53.5].
+  Refuted: (ii) at or above 55.5 (then the ID-deposit attribution of CHECK.md 2.2 is wrong) or below 48.4 (below the
+  continuum central element: the map would be wrong).
+- N2: the Newtonian control at twice the particles per direction and twice the Fourier mesh (ID2's 128^3 particles,
+  a2_newton_ic.py --n 128, 256^3 mesh, release v0.10 threaded processor build, 2 threads, to eta = 8.5).
+  The checker's prediction: the lateness against the continuum central collapse (3.716 t_H) falls from 31-36 to
+  below ~10 per cent. Mine [JUDGEMENT]: if the lateness is the smoothing of the peak at the deposit scale it falls
+  roughly as h^2, first crossing in [3.85, 4.35] t_H; if it is a lattice-scale effect of the innermost shells that
+  scales with the lattice (self-similar in h, the first crossing always made by the offset-1 shell), it stays at or
+  above 25 per cent. Refuted ("under-resolution of the peak" is not the cause): first crossing at or after 4.65 t_H.
+- NB: the Newtonian control in a box of twice the side at the same lattice spacing (make_peak_ic.py --boxk 40 --n 128,
+  h = 0.3125; a2_newton_ic.py --box 40 --n 128; 256^3 mesh, h_mesh 0.156 as N-P0; same build, 2 threads, to eta = 8.5).
+  By cubic symmetry the images cannot act on the central element; delta = -0.4 lap zeta has no mean to remove.
+  Prediction: the central crossing stays in N-P0's bracket (4.863, 5.041] t_H within one snapshot interval (eta step
+  0.1, ~0.18 t_H): in [4.80, 5.10]. Refuted (a box effect): outside [4.80, 5.10].
+- P2p (card, approved by decision 0061 item 7): P0's peak at twice the particles per direction on the SAME mesh and
+  levels (make_peak_ic.py --n 64 --ppc 2 --stagger yes: 128^3 particles, 2x2x2 per root cell, psi solved on 64^3),
+  deck peak_leak_f.athinput, release core-v0.10 card build, to t = 105, snapshots every 5, trajectories of the 317
+  tracked particles of the 128 lattice. With deposit_adaptive and deposit_ppc = 2 the deposit at the peak sits one
+  level finer than P0L's. Predictions [JUDGEMENT]: (i) slice: the r0 = 0.31 shell's LTB crunch stays at 56.8 +- 1.5
+  (the ID solve's smoothing is set by the 64^3 mesh and its filter, not by the particle count); (ii) evolution: the
+  central cell's first crossing (offset-1 shells through the centre) on the probe's proper time comes at tau in
+  [58, 68] (lateness against its own B at most ~20 per cent, from 33.5 in P0L). Refuted: tau at or after 72 (lateness
+  >= 27 per cent: the particle lattice and its deposit level are not what delays P0L). Cost estimate: P0L took 46 min
+  of a card to t = 140 with 262144 particles (v0.6); 8x particles, to t = 105: 2-4 card-hours; queued with 5 segments.
+  Disk: 22 snapshots of 2.1e6 particles (~134 MB each) plus restart files: ~10-15 GB on /data.
