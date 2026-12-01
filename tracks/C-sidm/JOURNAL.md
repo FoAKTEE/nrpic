@@ -1679,3 +1679,14 @@ mesh B: restart cc.00031.rst (290 M = t_H + 101; 64 cycles per M), case a (in-ru
 - OB.5 (half of K1b; mesh C waits for q0116) on the converged grid 1 - M_irr/M_ADM at t_H + 100 on B
   is at most 0.6 of A's at t_H + 107; my number: A about 0.014, B in [0.003, 0.010] [JUDGEMENT].
   Refuted: B above 0.6 of A (then K1b fails: M_irr enters no G3 number, f_0 carries the scan).
+
+## 2026-12-01T12:41Z  batch 46: particle files of seeds 2 and 3 (step 1b), before they are made
+
+Two registered processor runs of `longruns/scripts/make_ic_seeds.py --maker models --seeds 2 3
+--N 1000000` for tags tmb01_Z0p5600 and tmb01_Z0p6000 (the maker of seed 1, runs
+C-20261128-020724-14139b1 and -3fb58bb; 208 s per seed there).
+- SD.1 each writes s2/ and s3/ with the kicked file `_kin.nrp` of 1e6 particles and a `.tab`
+  byte-identical to seed 1's table (the model does not depend on the seed); the index json of each
+  seed reports a sample whose kinetic and potential sums differ from seed 1's by less than 0.5 per
+  cent. Refuted: a table that differs from seed 1's (then the decks of seeds 2, 3 do not run the
+  same model), or a sum off by more than 1 per cent.
