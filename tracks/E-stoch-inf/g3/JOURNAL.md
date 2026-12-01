@@ -479,7 +479,7 @@ Predictions (written before the entries are queued):
 - The readings and pair statistics follow entries 15 and 17 unchanged (same reader, rules, script, `--pairs 0-127`); the
   pairs read in entry 17 are not read again except with --save-fields where a member lacks them.
 
-## entry-20 (2026-12-01 05:30 PST, lead of E, batch 47): the last members, 128 pairs, level 2, and the sigma-paired reference; predictions before any read
+## entry-20 (2026-12-01 05:15 PST, lead of E, batch 47): the last members, 128 pairs, level 2, and the sigma-paired reference; predictions before any read
 
 State found (sacct-equivalent record: each run's `batch.list.status` and, per member, the final dump; nothing of the dumps
 read): q0088 (E-20261128-112653-f7f60b8, 14 of 14 rc = 0), q0101 (E-20261129-075140-3041dfa, 11 of 11), q0102
