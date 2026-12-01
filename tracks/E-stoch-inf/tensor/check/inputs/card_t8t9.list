@@ -1,0 +1,7 @@
+# tensor/check card list (JOURNAL entry 5): T8 and T9 of tensor/spec/TESTS.md at 128^3 (nmax2 = 1024) on the card build of
+# core/noise-tensor (scratch/core/exe/core_noise-tensor/athena_gpu; untested until core's q0136 has run). Format of
+# scripts/gpu_batch.sh: <name> <athinput> [athena args...]. Track E's mode files (scalar: ladder/inputs/modes_n1024.txt,
+# usr/inputs/modes_usr_n1024.txt; tensor: inputs/modes_tensor_{sr,usr}_n1024.txt of run E-20261201-145258-871c313).
+SR128T tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=128 meshblock/nx2=128 meshblock/nx3=128 scalar_field/noise_nmax2=1024 scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/ladder/inputs/modes_n1024.txt scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/check/inputs/modes_tensor_sr_n1024.txt scalar_field/dump_dt=2.125 scalar_field/dump_noise=false scalar_field/dump_magnitudes=false output1/dt=100.0
+USR128T tracks/E-stoch-inf/tensor/check/inputs/usr128_tensor.athinput
+USR128S tracks/E-stoch-inf/tensor/check/inputs/usr128_tensor.athinput scalar_field/noise_tensor=false
