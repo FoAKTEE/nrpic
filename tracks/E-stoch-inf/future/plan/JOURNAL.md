@@ -163,3 +163,17 @@ All 15 tests PASS; `fig_f9_ref.png` looked at.
   crossing, so the adiabatic direction at crossing is mostly chi and most of the final power comes
   from the phi fluctuation fed in at the turn: factor (phi_*^2 + chi_*^2)/chi_*^2 ~ 2 at least).
 - MF5: the multi-field kick factors reduce to the release's single-field ones for n = 1 exactly.
+
+## Entry 4, 2026-12-01 07:00 PST: MF outcome, first run (E-20261201-145534-0ee1eea, exit 1)
+
+- MF1 FAILED as written: max |W - i 1| = 8.3e-4 (case S) and 9.4e57 (case T) over the whole run.
+  Cause (named after looking, could have been otherwise): after crossing W is a difference of two
+  terms of size a^3 |u||du| that grows like a^3 (e^36 for case S at N_k + 12, e^165 for case T at the
+  end of inflation); the absolute test measures round-off of those terms, not a violation.
+  Amendment (dated 2026-12-01, earlier wording kept in the test file and in the json): MF1a, the
+  deviation over 2 a^3 max sum_I |u_I^a||du_I^b| < 1e-8 at all times; MF1b, absolute < 1e-7 up to
+  N_k + 1. Prediction for the rerun: both hold (a rerun could fail them).
+- MF2 HELD: 1.2e-10. MF3 HELD: P_chichi/(H_k/2 pi)^2 - 1 = -0.0054 at eps_k = 0.0096; cross 0.
+- MF4 HELD: final P_R / delta-N - 1 = +0.0075; growth through the turn 2.08 (predicted > 2, from an
+  estimate of 2.2).
+- MF5 HELD.

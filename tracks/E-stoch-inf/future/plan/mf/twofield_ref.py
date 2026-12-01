@@ -108,6 +108,9 @@ def spectra(k, st, model):
         out["CRS"] = k**3/(2*math.pi**2)*complex(np.sum(Rvec*svec.conj()))
     W = a**3*(u.T @ du.conj() - du.T @ u.conj())    # W^{ab} = a^3 sum_I (u_I^a du_I^b* - du_I^a u_I^b*)
     out["wronskian_dev"] = float(np.max(np.abs(W - 1j*np.eye(model.n))))
+    # the size of the terms that cancel in W: a^3 sum_I |u_I^a| |du_I^b| (times 2)
+    scale = 2*a**3*float(np.max(np.abs(u).T @ np.abs(du)))
+    out["wronskian_rel"] = out["wronskian_dev"]/scale
     return out
 
 
