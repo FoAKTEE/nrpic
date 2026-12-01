@@ -677,3 +677,33 @@ session: 0; closed 2.343.
 - Two journal times mistyped (22:05, 22:12 for 21:54, 21:58) and corrected in a separate commit.
 - Inbox: core's two messages (guard stop diagnosed; deposit_adaptive restart fixed on core/deposit-restart)
   acknowledged. Outbox: one request to orch (R1-R4). Stage G2: collect, verify (PASS without reruns), report (FAIL).
+
+## 2026-12-01 04:33-05:30 PST, lead of batch 46 (reruns queued on core-v0.10; derivation for (c); spherical pair)
+
+- First, so that they run: RR1 (S1L-F to 205), RR3 (S1L to 75, snapshots every 2.5), RR2 (S1L-q to 360) queued as
+  q0124-q0126 on the v0.10 card build with peak_leak_f (shear flow, polish 100, diagnostics; grid ntheta 16, lmax 8
+  stated), predictions in periodic_threshold JOURNAL 04:35. The domain leg DL (faces at 64, deck nest64f_L32_fr, one
+  more coarse level) after its smoke test DL0 (held, A-20261201-123921-551e8f4): q0130, predictions DL1-DL3 in
+  threshold_ball entry 23. Four entries, the limit; the smooth-profile bracket pair is not built (next session).
+  None of the four started: both cards held by another user's jobs; RR1 is job 5995, pending.
+- (c): stage/G2/DERIVATION_C.md written. Derived: GR = Newton at linear order for dust in EdS, so the lag is first
+  order in zeta with a fixed coefficient for the family; in spherical symmetry the central shell obeys the same
+  Friedmann equation in proper time in both theories, so the lag is set by the initial data; for this pipeline's data
+  c1 = 18/25 + 27/(50 eps^2) + 4 eps^2/25 - 2/5 = 1.02 (c_sph.py A-20261201-124915-6a23d9b; finite amplitude
+  0.67-0.93). Measured c 1.06-1.78: about half explained. c_sph.py was dry-run once before its prediction entry
+  (said so in the entry).
+- Spherical pair: P0X REFUTED - P0L first crosses at (80, 90] coordinate, proper time 72-76, against the exact LTB
+  crunch 56.83 of its own data; that delay in c-units (0.53-0.65) plus the data map gives 1.2-1.3, inside S1L's range.
+  Reading, not a cause: the remainder may be the code's own late collapse (or a reference that does not see the
+  deposited centre). N-P0 and N-q128 running on processors.
+- FG (ball mass on ntheta 32 / lmax 16, decision 0057 item 3): first attempt failed on a wrong restart file (index 00012
+  is t = 40); stopped by process id, rerun from 00014 (t = 48), running.
+- Journal times mistyped three times (wrote planned times); corrected in separate commits each time.
+- Inbox: four messages acknowledged (core-v0.10 from core and orch; rulings 0057; decision 0058). Outbox: one request
+  to orch (fresh-context check of DERIVATION_C.md, with the P0X finding for information).
+changed my mind about: the lag of (c) being physics within the class. Before: a first-order effect of unknown origin.
+Now: half of it is an initial-data effect derived exactly for spherical data, and the code's own spherical collapse
+is late against its exact solution by an amount that could make up the rest.
+evidence: fig_c_sph.png, P0L_inv/fig_a2x.png looked at.
+open: N-q128, N-P0, FG (processors); RR1-RR3, DL (cards, queued); smooth pair; P0L reference check.
+Records: OPEN.md rewritten, REVIEW-wave3 section 18, STATUS, HANDOFF, RISKS 60-62. Card-hours run: 0.

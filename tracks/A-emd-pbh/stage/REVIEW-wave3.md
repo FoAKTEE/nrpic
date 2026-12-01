@@ -578,3 +578,25 @@ length map from dynamics (predictions written; processors only). A second agent 
 ### 17.4 What is still pending
 
 No card run of A is queued or running. RR1-RR3 wait for core-v0.10 (q0115 is core's card check of the candidate).
+
+## 18. Batch 46 (2026-12-01 morning, lead; reruns queued on core-v0.10, derivation for (c), spherical pair)
+
+No helper package ended since batch 44; this section reviews the lead's own new artefacts for the next reader.
+- Queued first (priority 2, predictions committed before each entry): RR1 q0124, RR3 q0125, RR2 q0126 on the v0.10
+  card build with the shear-flow finder (grid ntheta 16, lmax 8), and the domain leg DL q0130 after its smoke test
+  (DL0 held, A-20261201-123921-551e8f4: the faces-at-64 deck equals mesh B inside |x| < 29 at t = 0, con_Mx differs
+  at 29.5-31.5 only, where RT2a-B's stencils met its ghost fill). None started in the session: both cards ran another
+  user's jobs.
+- DERIVATION_C.md: checked by the lead in two ways only - the analytic first-order coefficient against finite
+  differences of the exact cycloid (1.020 against 1.0199, c_sph.py A-20261201-124915-6a23d9b, fig_c_sph.png looked
+  at) and the locators of every input line. Not checked: the second-order algebra by a second person (asked of orch),
+  and whether the dust expansion at the peak is the one the code evolves (the deposit smooths the centre).
+- P0X (prediction committed 04:52) REFUTED: the code's spherical first crossing is 27-34 per cent late on the dust
+  clock against the exact LTB of its own data. fig_a2x.png of P0L_inv looked at: the probe's proper time separates
+  from coordinate time from t ~ 50 (central lapse collapse); min J ~ 0.01 at t = 60 and 7.9e-5 at 80 before turning
+  negative at 90. What is NOT known: whether reference B reproduces P0L's deposited central density (the deposit and
+  filter smooth the peak); until that is checked the 27-34 per cent mixes a reference defect and a code delay.
+- FG first attempt failed on my own arithmetic (restart index 00012 is t = 40); stopped by process id, kept on record,
+  rerun with 00014 (t = 48).
+- Card-hours: none ran. Processor runs: 3 completed or failed (smoke, c_sph, FG-1), 3 running (N-q128, P0 pair's
+  N-P0, FG-2).
