@@ -1739,3 +1739,39 @@ add `output4/file_type` handling or run in a directory meant to be discarded by 
   (6 threads, 27 min), the replot (1 core, seconds).
 - Failed predictions this session: F42-2 (band of 3e-5; the polished surface lies 6.5e-5 above the
   in-run upper branch).
+
+## 2026-12-01 batch 46 (lead, about 75 minutes): C2 to 200 M read; finder grid; next G2 runs
+
+Start 04:33 PST (`date`); main merged (decisions 0054 to 0057; 0057 item 3: a horizon mass states
+the finder's angular grid and is repeated once offline on a finer grid); no pause flag; inbox: one
+message (release core-v0.10, info). q0113 (F-C2-to200) is `done`: chain/STATUS DONE, last job 5878
+ended at t = 200.000 (cycle 76801); `nrpic-run finish F-20261126-131751-89eaff8` started in the
+background (608 GB in the run directory, 138 restart files; nothing deleted, decision 0048 item 8).
+Defect on record: the continuation record of q0113 in C2's manifest gives as its reason "ended the
+chain at 186.0 M (decision 0048 item 2(a); batch 35)", the text of A2's wrapper; C2 was cut at
+106.69 M by the Slurm I/O error (JOURNAL batch 42). The wrapper's reason string is fixed below.
+
+### What was looked at before the registered reader (said so that the judgement is not post hoc)
+
+Before writing the reader, the status files of C2 were sampled with awk (every 60th row): from
+about 139 M finders 0 and 1 (m1, m2) both report the SAME surface (centre equal to 1e-9, area mass
+0.2425-0.2453), finder 2 (M) stays at 1.0028-1.0044 to 200 M. So at m/12 the binary members
+merge WITH EACH OTHER near 138 M and M captures nothing, where at m/16 m1 merged with M at 137.5 M.
+C42-1 (written in batch 42, before the run) is refuted by this; the registered reader below gives
+the numbers.
+
+### Predictions B46 before the registered reader `stage/review_wave3/b46_two_res.py`
+
+The reader joins trackers, finder status/summaries and the history of A + A2 (m/16), C + C2
+(m/12), the pair alone at m/16 (R16n + B + B2, 0-140 M, NOT read before) and at m/12 (R12, 0-21 M),
+and the Newtonian three-body orbit from the deck. For the two-resolution difference of every G2
+criterion of the passage (decision 0054 item 1(a): reported, no order).
+- (B46-1) Pair alone at m/16 (B2, first reading): the two member finders stay separate to 140 M
+  (no surface of area mass above 0.2), the orbit-averaged separation falls by less than 0.5 M over
+  0-140 M [JUDGEMENT: the GW inspiral time of a_b = 5, m_b = 0.25 is about 3e3 M (Peters)].
+  Refuted by a common surface or a larger fall.
+- (B46-2) C (m/12): the members' common surface is first found between 136 and 141 M (the awk
+  sample saw 0.128 at 136.5 and 0.242 at 139); after it the merged pair is bound to M (its
+  two-body energy with M negative; distance to M stays below 12 M to 200 M). Refuted otherwise.
+- (B46-3) C42-2 to C42-5 are judged as written; C42-2's clauses about m2 alone lose their object
+  after m2 merges with m1 (said now: they are judged on the merged pair's tracker of m2).
