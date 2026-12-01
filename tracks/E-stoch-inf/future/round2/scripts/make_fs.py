@@ -112,7 +112,9 @@ def main():
     figstyle.use() if hasattr(figstyle, "use") else None
     n = np.sqrt(tm["n2"])
     k = n*dk_code
-    pt = 2.0*k**3*np.abs(tm["h"])**2/np.pi**2/(hs**3)*hs**2   # |h_code|^2 = |h|^2 H*^3 -> P_t in units of 1
+    # P_t = 2 k^3 |h_k|^2/pi^2 = 2 k_code^3 |h_code|^2/pi^2 (h_code = h_k H*^(3/2), k_code = k/H*). Corrected
+    # 2026-12-01 14:33: the first run (E-20261201-222015-dac98ab) divided by H* once more (y axis 1/H* = 244 too high).
+    pt = 2.0*k**3*np.abs(tm["h"])**2/np.pi**2
     fig, ax = plt.subplots(figsize=(5.0, 3.6))
     ax.loglog(n, pt, ".", ms=2, label=r"$P_t(k)$ at $t_*$ (mode file)")
     ax.axhline(2.0*hs*hs/np.pi**2, ls="--", lw=0.8, label=r"$2H_*^2/(\pi^2 M_{\rm Pl}^2)$")
