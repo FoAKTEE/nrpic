@@ -2,7 +2,7 @@
 """Processor tests of the tensor stochastic sources (tracks/core/JOURNAL-noise-tensor.md,
 entry 2: T0b, T1 to T10, G, L, B).
 
-    python3 t_runs.py OUTDIR [--exe ATHENA] [--workers 5] [--analyse-only] [--skip64]
+    python3 t_runs.py OUTDIR [--exe ATHENA] [--workers 5] [--analyse-only] [--with64]
 
 Runs the decks problems/scalar/{sr,usr}_stochastic_tensor.athinput (32^3, nmax2 = 64)
 and their scalar-only twins with the options of each test, then reads the dumps with
@@ -23,7 +23,7 @@ NMAX2 = 64
 LEN = 2.0*np.pi
 SR0 = os.path.join(common.PROB, "sr_stochastic.athinput")
 USR0 = os.path.join(common.PROB, "usr_stochastic.athinput")
-TEND = 8.44
+TEND = 6.0
 
 
 def a(**kw):
@@ -428,9 +428,9 @@ def t7(R):
                 held=bool(comp > 10 and not diff))
 
 
-def t8(R, out, fs, plt):
-    rd = R["h64"][1]
-    n, n2 = sf.mode_set(256)
+def t8(R, out, fs, plt, name="eB", nmax2=NMAX2, low2=16, tag=""):
+    rd = R[name][1]
+    n, n2 = sf.mode_set(nmax2)
     bp, bc = st.amplitudes(common.SEED, n)
     al = sf.mode_alpha(common.SEED, 0, 0, n)
     f = dumps(rd, "srt")[-1]
@@ -466,8 +466,8 @@ def t8(R, out, fs, plt):
     ncr = np.array([brentq(lambda x: q/bg.a_h(x) - 1.0, 0.0, bg.n_star + 8.0)
                     for q in kk])
     sr16 = 16.0*bg.state(ncr)["eps1"]
-    low = sh <= 64
-    s = dict(time=float(d["time"]), shells=int(sh.size),
+    low = sh <= low2
+    s = dict(time=float(d["time"]), shells=int(sh.size), low_shells_n2_max=low2,
              mesh_over_realisation_low=[float((r_mesh/r_real)[low].min()),
                                         float((r_mesh/r_real)[low].max())],
              mesh_over_realisation_all=[float((r_mesh/r_real).min()),
@@ -493,7 +493,7 @@ def t8(R, out, fs, plt):
     ax[1].set_xlabel(r"$|n|$")
     ax[1].set_ylabel("mesh ratio over linear ratio, minus 1")
     fig.tight_layout()
-    fs.save(fig, os.path.join(out, "fig_t8_ratio"))
+    fs.save(fig, os.path.join(out, "fig_t8_ratio" + tag))
     plt.close(fig)
     return s
 
@@ -509,8 +509,8 @@ def t9(R, n, n2, out, fs, plt):
         pu, pw = u["fields"]["phi"], w["fields"]["phi"]
         rows.append((u["time"], rms(pw - pu)/rms(pu - pu.mean()),
                      rms(pu - pu.mean())/abs(pu.mean())))
-    ca = sf.read_con_history(os.path.join(R["iA"][1], "usr.sf.con.hst"))
-    cb = sf.read_con_history(os.path.join(R["iB"][1], "usrt.sf.con.hst"))
+    ca = np.loadtxt(os.path.join(R["iA"][1], "usr.sf.con.hst"))
+    cb = np.loadtxt(os.path.join(R["iB"][1], "usrt.sf.con.hst"))
     s = dict(dumps=len(fb), end_time=float(sf.read_dump(fb[-1])["time"]),
              tensor_e_end=err[-1]["e"], tensor_e_low_end=err[-1]["e_low"],
              dphi_rel_max=max(r[1] for r in rows), dphi_rel_end=rows[-1][1],
@@ -525,19 +525,19 @@ def t9(R, n, n2, out, fs, plt):
     ax[0].set_xlabel(r"$t\,H_*$")
     ax[0].set_ylabel("relative rms difference")
     ax[0].legend(fontsize=7)
-    try:
-        ta, tb = np.asarray(ca)[:, 0], np.asarray(cb)[:, 0]
-        ax[1].semilogy(ta, np.asarray(ca)[:, 2], color=fs.PAL["blue"],
-                       label="scalar only")
-        ax[1].semilogy(tb, np.asarray(cb)[:, 2], color=fs.PAL["red"], ls="--",
-                       label="scalar and tensor")
-        ax[1].set_ylabel("column 3 of the constraint record")
-        ax[1].legend(fontsize=7)
-        m = min(len(ca), len(cb))
-        q = np.asarray(cb)[1:m, 2]/np.asarray(ca)[1:m, 2]
-        s["con_col3_ratio"] = [float(np.nanmin(q)), float(np.nanmax(q))]
-    except Exception as exc:       # the record is a diagnostic of this test only
-        s["con_record"] = repr(exc)
+    # record columns 4 and 7: <|H|/[H]>, <|M|/[M]>
+    for col, c, lab in ((3, "blue", r"$\langle|H|/[H]\rangle$"),
+                        (6, "red", r"$\langle|M|/[M]\rangle$")):
+        ax[1].semilogy(ca[:, 0], ca[:, col], color=fs.PAL[c], label=lab + ", scalar only")
+        ax[1].semilogy(cb[:, 0], cb[:, col], color=fs.PAL[c], ls="--",
+                       label=lab + ", with tensors")
+    m = min(len(ca), len(cb))
+    late = ca[:m, 0] > 0.5
+    for col, key in ((3, "H_ratio"), (6, "M_ratio")):
+        q = cb[:m, col][late]/ca[:m, col][late]
+        s[key] = [float(q.min()), float(q.max())]
+    ax[1].set_ylabel("constraint record")
+    ax[1].legend(fontsize=6)
     ax[1].set_xlabel(r"$t\,H_*$")
     fig.tight_layout()
     fs.save(fig, os.path.join(out, "fig_t9_usr"))
@@ -629,8 +629,9 @@ def main():
     ap.add_argument("--exe", default=common.EXE_NEW)
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--analyse-only", action="store_true")
-    ap.add_argument("--skip64", action="store_true")
+    ap.add_argument("--with64", action="store_true")
     a_ = ap.parse_args()
+    a_.skip64 = not a_.with64
     out = os.path.abspath(a_.out)
     os.makedirs(out, exist_ok=True)
     R = run_list(out, a_.exe, a_.skip64)
@@ -690,8 +691,9 @@ def main():
     do("G", tg, R, n, n2, bp, bc)
     do("L", tl, R, n, n2, bp, bc)
     do("B", tb, R)
+    do("T8", t8, R, out, fs, plt)
     if not a_.skip64:
-        do("T8", t8, R, out, fs, plt)
+        do("T8_64", t8, R, out, fs, plt, "h64", 256, 64, "_64")
 
 
 if __name__ == "__main__":
