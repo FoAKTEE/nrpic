@@ -1,0 +1,87 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "E-20261201-131547-dad2014",
+  "track": "E-stoch-inf",
+  "gate": "G3",
+  "kind": "production",
+  "purpose": "G3 R39 sigma-paired one-patch reference (SCOPE 4d.9 A10, R39): lattice variants sigma = 0.01, 0.05, 0.1 with the same random streams (NRPIC_REF_PAIRSEED), 1.5e6 paths each, 128 band; tests coarse-graining as the cause of (V)'s failure; predictions g3/JOURNAL.md entry 20 (P20-5)",
+  "preregistered_in": "tracks/E-stoch-inf/g3/JOURNAL.md#entry-20",
+  "launcher": "local",
+  "command": [
+    "bash",
+    "-c",
+    "export RUN_DIR=\"$NRPIC_RUN_DIR\" RUN_ID=\"$NRPIC_RUN_ID\" NRPIC_CORES=3 NRPIC_REF_NLAT=32 NRPIC_REF_SUFFIX=_r39pair NRPIC_REF_PAIRSEED=r39 NRPIC_REF_VARIANTS=s0.01_lattice,s0.05_lattice,s0.1_lattice OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg && cd tracks/E-stoch-inf/langevin/scripts && python3 ref_spec.py inflection 1500000 > \"$NRPIC_RUN_DIR/ref.log\" 2>&1"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "dad2014535acd32953a7e0eded2db90ad73b31cd",
+    "branch": "track/E-stoch-inf",
+    "dirty": false,
+    "package": [
+      "tracks/E-stoch-inf/langevin"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "92f7180bf133e69a78d154f5011fc8a865eb09c4",
+    "worktree": "wt/E-stoch-inf"
+  },
+  "code": {
+    "core_tag": "core-v0.10",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "28905914a2d7a7e551b14d35b42b7ee7354a9c7b3da4df2056b13d1bf558eac7",
+    "machine_file_sha256": "ba5f3406a30104e25995f595f1352dcc813b761a23eba8a9934a02089b489dda",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/E-stoch-inf/.venv"
+  },
+  "input": null,
+  "inputs": [],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 3,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/E-stoch-inf/E-20261201-131547-dad2014",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-01T13:16:34Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 120.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 8.1095,
+    "gpu_hours_reserved": 14.85,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 397,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
