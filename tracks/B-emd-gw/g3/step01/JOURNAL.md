@@ -178,3 +178,16 @@ conformally flat GR data. At a = 25 the zero-shift pair gives -0.074 against R^{
 (difference -0.039, no prediction was written for a = 25); batch 45's +0.026 there mixed the shift
 gauges (0.028 zero shift, 0.014 in the driver) in the raw band and is not used (A11).
 Scope amended accordingly: `../../scope/SCOPE_G3.md` A11 (commit 29950b58f).
+
+## 2026-12-01 05:21 PST: prediction for the first step-1 member read alone (S-a, job 5991 running since about 05:15)
+
+If S-a ends in this session it is read with `read_step1.py step1` (and `n6` for the driver pair) before
+the other three. Predictions [JUDGEMENT], written while S-a runs and before any of its dumps is read:
+- S-a survival as in A2 (a >= 66 without a guard stop; it should reach t = 21.916 like the 0.028 box
+  in the driver from t = 8).
+- R_rel(eta 1) = S-a at a against gd1 at 2a (both in the driver from t = 0) follows R^{N,wave} within
+  0.03 at a = 4, 8, 16 (as the zero-shift pair did) and lies within +0.10 to +0.25 at a = 49
+  (R^{N,wave} +0.164; batch 45 with mixed shifts +0.179). Refuted if |R_rel(eta 1) - R^{N,wave}| > 0.10
+  at any a <= 32: then the driver pair departs from the wave reference where the zero-shift pair did
+  not, and the shift enters R_rel before a = 32.
+- N6 for the driver pair (gd1, S-a): ratio within 12-20 at t <= 1.76.
