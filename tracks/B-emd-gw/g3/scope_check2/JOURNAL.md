@@ -142,3 +142,27 @@ references of the same particles (quasi-static and wave), per amplitude and gaug
   0.022 at a = 66: below 0.045 everywhere, as predicted, and not below a tenth of it at a = 66.
   Not measured by any run: the Newtonian member's own particle-mesh resolution (both members ran
   with the 128^3 Fourier Poisson solver) and a second seed of the Newtonian pair.
+
+## 2026-12-01 06:42 PST: outcomes A-1, A-2 and the unit check (B-20261201-142636-0c4d0c6; own_abs.png looked at)
+
+h_GR/h_wave (raw exact band, 1 ppc; Newtonian wave band of the same particles, ng = 64):
+- 0.014, Gamma driver (gd1): 1.015, 1.014, 1.013, 1.005, 1.015, 1.054, 1.086, 1.043 at a = 4, 8, 16,
+  32, 49, 64, 100, 132.
+- 0.014, zero shift (zs1): 1.015, 1.014, 1.009, 0.998, 1.108, 1.555, 4.52, 8.66.
+- 0.028, Gamma driver (S-a): 1.027, 1.022, 1.009, 0.992, 1.018, 1.105, 0.998 at a = 4, 8, 16, 25, 32,
+  49, 66.
+- 0.028, zero shift (s028_zs): 1.026, 1.020, 1.004, 1.082 at a = 4-25.
+- Unit check HOLDS: within 3 per cent at a = 4-16 in all four members (against the quasi-static near
+  field 0.85 at a = 4: the wave transient, as N6 and G-early found).
+- A-1 HOLDS: the driver's band equals the Newtonian-propagated band of its own particles within
+  1.6 per cent to a = 49 and within 9 per cent to a = 132 (0.014); within 10.5 per cent to a = 66
+  (0.028). The largest departures sit at equal stage (0.028 at a = 49: 1.105; 0.014 at a = 100:
+  1.086), which is why they nearly cancel in R_rel.
+- A-2 HOLDS, by far: the zero-shift raw band leaves the wave band from a ~ 49 (x1.11) and is 4.5 and
+  8.7 times it at a = 100 and 132. (R_s of A1 is the corrected band, 0.768 and 0.591 there; the
+  corrected strain removes most of the zero shift's excess but not all; I did not read the corrected
+  zero-shift band.)
+- Meaning for item 3 [JUDGEMENT]: the 5-41 per cent of R_s is the zero shift leaving the Newtonian
+  band, not an uncertainty of the driver's band of that size. That makes the driver band a
+  well-identified coordinate observable (the one a Newtonian N-body code plus linear tensor
+  propagation computes), not a gauge-invariant one.
