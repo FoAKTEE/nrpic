@@ -45,6 +45,21 @@ def main(rundir, out):
     N, L = d0["n"][0], d0["L"]
     shells, ymode = v1lin.reference(times, N, L)
     modes = vlib.hemisphere(64)
+    # a mode function is fixed up to a constant phase per shell (interface 4): align my Bunch-Davies phase to the
+    # mode files' at t* (|h| and h'/h agree within 1e-6, run E-20261201-212203-22d634c); powers do not depend on it
+    tm, sm = vlib.read_modefile(v1lin.TMODE), vlib.read_modefile(v1lin.SMODE)
+    for n2, r in shells.items():
+        pt = tm[n2][0] / r["h_star"]
+        pt /= abs(pt)
+        ps = sm[n2][0] / r["R_star"]
+        ps /= abs(ps)
+        r["h"] = r["h"] * pt
+        r["hd"] = r["hd"] * pt
+        r["R"] = r["R"] * ps
+        r["Rd"] = r["Rd"] * ps
+        r["phase_t"], r["phase_s"] = pt, ps
+    for n in ymode:
+        ymode[n] = ymode[n] * shells[n[0] ** 2 + n[1] ** 2 + n[2] ** 2]["phase_t"]
     n2of = lambda n: n[0] ** 2 + n[1] ** 2 + n[2] ** 2  # noqa: E731
     B = {n: (vlib.beta(SEED, n, 1), vlib.beta(SEED, n, 2)) for n in modes}
     Al = {n: vlib.beta(SEED, n, 0) for n in modes}
