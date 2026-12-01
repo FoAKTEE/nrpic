@@ -1,0 +1,5 @@
+# tensor/check list A (JOURNAL entry 3): T0 neutrality on SR64 (64 cycles) and T1 slice/kick (one cycle)
+T0r v10 tracks/E-stoch-inf/tensor/check/inputs/sr64_scalar.athinput time/nlim=64
+T0a nt  tracks/E-stoch-inf/tensor/check/inputs/sr64_scalar.athinput time/nlim=64
+T0s nt  tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput time/nlim=64 scalar_field/noise_tensor_scale=0.0
+T1  nt  tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 time/nlim=1 scalar_field/dump_dt=1.0e-6 scalar_field/dump_tensor=true
