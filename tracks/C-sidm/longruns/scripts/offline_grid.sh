@@ -14,15 +14,21 @@
 # and "g<lmax>" with the start scan of batch 45 (24 round spheres, 0.1 to 4 M; the found flag of the
 # restart file cleared so the scan runs) and trapped_tol_0 = 0.05 (reported, column 16; the area
 # mass is that of the surface the flow ends on, whether it passes or not).
+# Environment (batch 46, added after run C-20261201-123803-2294019): OFF_EXTRA, parameters added to
+# every case (e.g. "fastflow/flow_iterations_0=2000", or the whole finder block for a restart file
+# of a deck without one); OFF_NOA=1 skips case a.
 set -euo pipefail
 OUT=$1; RUN=$2; RST=$3; T=$4; CPM=$5; GRIDS=${6:-"4 8 12 16 20 24"}
 EXE=${OFF_EXE:-/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v10/athena_cpu_omp}
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-3} OMP_PROC_BIND=false
 SCAN="fastflow/ah_found_a0_0=false fastflow/start_scan_0=24 fastflow/start_scan_rmin_0=0.1 fastflow/start_scan_rmax_0=4.0 fastflow/verbose=true"
-CASES=("a")
+CASES=()
+[[ ${OFF_NOA:-0} == 1 ]] || CASES+=("a")
+# shellcheck disable=SC2206
+BASE=(${OFF_EXTRA:-})
 for l in $GRIDS; do CASES+=("g$l"); done
 n=$(( T * CPM + 1 ))
-echo "offline_grid: exe $EXE ($(sha256sum "$EXE" | cut -c1-12)); $RUN/rst/$RST at t = $T, nlim $n"
+echo "offline_grid: extra ${OFF_EXTRA:-none}; exe $EXE ($(sha256sum "$EXE" | cut -c1-12)); $RUN/rst/$RST at t = $T, nlim $n"
 run_case() {
   local name=$1 extra=()
   if [[ $name == g* ]]; then
@@ -32,7 +38,7 @@ run_case() {
   fi
   mkdir -p "$OUT/$name"
   ( cd "$OUT/$name" && "$EXE" -r "$RUN/rst/$RST" -d "$OUT/$name" time/nlim=$n time/tlim=$((T + 1)) \
-      output2/dt=1e9 fastflow/find_every=1 "${extra[@]}" > athena.log 2>&1; echo "$name rc=$?" )
+      output2/dt=1e9 fastflow/find_every=1 "${BASE[@]}" "${extra[@]}" > athena.log 2>&1; echo "$name rc=$?" )
 }
 # two cases at a time, three threads each (six cores)
 i=0
