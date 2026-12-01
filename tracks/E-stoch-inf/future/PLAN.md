@@ -221,7 +221,10 @@ fields A1-A8, run E-20261201-132521-7ac322a); momentum-constraint split with
   chosen so that every mode below the cut-off is in the slice at t* and none enters later: the slice
   window at t* is (1 + tanh[s ln(sigma a*H*/k)])/2, so sigma a*H* = (3/4) k_Nyq puts the cut where
   FS put it, but the later kicks must be off for the tensor sector while its slice is on - an option
-  the candidate does not have (`noise_tensor_scale` scales both): request to core, section 4. With it:
+  the candidate does not have (`noise_tensor_scale` scales both): request to core, section 4. [Correction,
+  2026-12-01, lead of E: the candidate has it: `noise_kick_tensor = false` keeps the tensor part of the slice
+  and drops the later kicks; tensor/check item 3c ran it (KF, E-20261201-150610-66f7645: t = 0 dump identical
+  to the kicked run, then the no-kick reference within 1.5e-6); core's answer of 16:45Z. No request needed.] With it:
   F6-a, binned P_h+ follows the MS evolution over 7 e-folds for all bins but the first within the
   scatter FS show (FS results L176-195 [TO VERIFY the percentage they quote]); F6-b, Hamiltonian and
   momentum constraint norms of order sigma_h^2 and not growing at N = 64, 128, 256 (FS L313-316);
@@ -366,7 +369,8 @@ F9 needs nothing more (section F9).
 ## 4. Requests to other owners (also in `future/plan/README.md`, Requests)
 
 1. core: a "slice only" switch for the tensor sector (tensor part of the initial slice on, later
-   tensor kicks off) for F6's like-for-like with Florio-Shellard; and the same for the scalar sector
+   tensor kicks off) for F6's like-for-like with Florio-Shellard [served by `noise_kick_tensor = false`,
+   see the correction in F6]; and the same for the scalar sector
    (`noise_kick_* = false` exists).
 2. core: several scalar fields per `mf/SPEC_MULTIFIELD.md` (decision 0060 item 7: next source item
    after v0.11). F9: no source item now (section F9 / SPEC_F9.md).
