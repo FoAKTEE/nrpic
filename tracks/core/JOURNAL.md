@@ -3749,3 +3749,24 @@ main checkout was touched.
 - **Q11** `restart_finder/restart_test.py` with the merged build against core-v0.10: ALL OK.
 - **M11** `release/mpi_smoke_v08.py` with the MPI build: one rank writes the serial build's
   files byte for byte; two ranks equal one rank within 1e-6.
+
+### Outcomes R11, T11, B4, Q11, M11 (20:34Z), merged build `.work/build_cpu_v11rc` (sha256 3f168be7), MPI build `.work/build_cpu_mpi_v11rc` (8bd69eac)
+
+- **R11 HOLDS**, run core-20261201-202347-756f17e (2 cores, about 10 min; figure
+  core-20261201-203329-53c7f6a looked at: twelve bars, one colour): 75 of 75 items identical
+  with release core-v0.10 (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5,
+  c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS.
+- **T11 HOLDS**, run core-20261201-202358-b87f621 (2 workers, 6 min; figure `fig_regress.png`
+  looked at: fourteen bars, one colour): 180 files of ten scalar-field decks and four
+  continued runs identical with core-v0.10 (`flrw_dust_field` skipped, as on the branch).
+- **B4 HOLDS**, run core-20261201-202940-19a088c, compared by core-20261201-203130-599a59a:
+  462 numeric leaves equal to core-20261201-164046-e13653b, none differing, the same flags
+  (G not held); the only differing leaf of summary.json is the string `exe` (the path given
+  on the command line, not used by `--analyse-only`).
+- **Q11 HOLDS**, run core-20261201-202403-b4cf7f3: ALL OK (figure looked at; the script still
+  labels the reference "v0.7", here core-v0.10).
+- **M11 HOLDS**, run core-20261201-202817-ba9896a: one rank writes the 17 files of the serial
+  build byte for byte; two ranks equal one rank (0.0). Uniform mesh, no scalar field: the
+  tensor option is not exercised on ranks (it stops there).
+Threaded build `.work/build_omp_v11rc` started 20:33Z (JOBS=4) for publication; not tested
+beyond what the serial and card builds were.
