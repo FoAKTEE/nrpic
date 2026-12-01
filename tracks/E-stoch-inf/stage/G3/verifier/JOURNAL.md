@@ -1,0 +1,67 @@
+# Journal of the fresh verifier of G3, Track E (batch 53, 2026-12-01)
+
+Helper package `stage/G3/verifier/` (decisions 0016, 0061 item 6, 0064 item 3). I produced nothing of what I check.
+Read before any run: CLAUDE.md, CHARTER to "Owners", decision 0064, `stage/G3/{VERIFIER_LIST,EVIDENCE,CHECKLIST,OPEN}.md`,
+SCOPE 4d with 4d.9 A1-A14, the dump format in `athenak/src/scalar_field/scalar_field_{io,diag}.cpp`, the inflection
+potential in `scalar_field.hpp` lines 57-89, the wave initial data in `pgen/nrpic/scalar_field_tests.cpp`. Of the
+track's scripts I read, not imported: the docstring and definitions of `zeta/zeta_reader.py` (lines 1-120, the
+definition of zeta and of the map), `g3/zeta_table.py` (what "the table map" is) and the sample layout of
+`langevin/scripts/ref_spec.py` (columns of the sample files). The task text and g3 entry 21 (read for its run list)
+told me the lead's numbers before I computed anything; my recomputation does not start from them.
+
+## entry-1 (2026-12-01 15:10 PST): predictions, written before any run of this package
+
+Definitions I use (mine, from SCOPE 4d.1 and 4d.9 A2/A4/A5): zeta(x) = -1/2 ln(chi/<chi>) + DN(phi, v) - <DN>,
+v = Pi/H_cell, H_cell = -K/3 (alpha = 1 on the geodesic slice), DN the e-folds of a homogeneous Friedmann-Klein-Gordon
+universe in the code's units (G = 1, H^2 = 8 pi V/(3 - 4 pi v^2)) from (phi, v) to phi_e = background field at
+N_e = N* + 15. My map: classical RK4 in N (not in phi, as the track's), all nodes of a 2-D Chebyshev grid in
+(phi, v) over the union of the cells of every box at once, crossing of phi_e by cubic Hermite interpolation between
+steps; per cell a 2-D Chebyshev sum. Checked against scipy DOP853 in cosmic time at random cells.
+
+V-P1 (reader, analytic field). A 16 x 12 x 8 periodic box of eight MeshBlocks (8 x 6 x 4), id = wave with
+n = (1, 2, 3), amp = 0.01, run on the release processor build core-v0.7 to one dump at t = 0, written once in layout
+NRSFDMP1 and once in NRSFDMP2 (dump_metric on, constraints off): my reader returns phi and Pi equal to
+phi0 + amp cos(k.(x - x0)) and pi0 + amp omega sin(k.(x - x0)) within 1e-15 absolute, chi = alpha = 1 exactly, in
+both layouts. Refuted by an error above 1e-13 or by an O(amp) error (a block placed wrongly or axes transposed).
+
+V-P2 (inventory and pairing). From each member's own command line (log line "# cmd:") I find exactly 128 seeds
+20262000 + i, i = 0..127, each with one complete member at noise_mode_scale +1 and one at -1 (level 0, geodesic),
+and 16 seeds with both signs at level 2; the members of a pair differ in nothing but noise_mode_scale. Refuted by a
+missing or doubled member, or by a pair whose decks differ elsewhere.
+
+V-P3 (my map). Chebyshev table against DOP853 at 2000 random cells of four boxes: max |difference| below 1e-9 e-folds.
+
+V-P4 (table map on a second member, cell by cell). My zeta against the track's saved zeta (float32) for b001 of the
+pilot and one card member of a later job: max |difference| below 2e-7 (float32 half-ulp at |zeta| < 2.5 is 1.2e-7,
+plus the track's 1e-8 table rule), rms below 5e-8. Refuted above 1e-6.
+
+V-P5 ((T) on 128 pairs). Same data and estimator as the lead's, so my pair means agree with the ledger to the last
+digit quoted where the definitions agree. Skewness of zeta about 0.0197 (6 a sigma with a ~ 6.6e-3 at sigma ~ 0.494:
+the map's own quadratic term); every (T) item within 3 combined s.e. of the reference. I predict the pair s.e. of
+the skewness to be tiny (1e-5) because mirroring cancels the Gaussian sample skewness. Refuted if any (T) item
+exceeds 3 combined s.e. in my numbers, or my values differ from the ledger beyond rounding.
+
+V-P6 ((V) and its error). sigma^2_NR/var_ref - 1 = +0.003 with combined s.e. about 0.0006 (NR pair s.e. about 3e-4
+relative, reference 5e-4 at 8e6 paths). Error check I add: the box-to-box scatter of the box variance predicted from
+the lattice spectrum of the run's own lockstep record (Gaussian field: Var(S)/S^2 = sum_half P^2/(sum_half P)^2)
+must match the measured pair scatter within 20 per cent; mirroring does not reduce it (both members share the
+Gaussian part). Refuted if the measured scatter differs from that prediction by more than 20 per cent, or if (V)
+moves by more than 0.5 of its s.e. under a different but defensible estimator (pooled variance instead of mean of
+per-box variances).
+
+V-P7 (R39). From the paired samples of E-20261201-131547-dad2014: var(0.1)/var(0.01) - 1 = +0.003 with paired s.e.
+about 2e-4; var(0.05)/var(0.01) - 1 much smaller (an order of magnitude). The paired s.e. by batch means equals the
+delta-method s.e. within 20 per cent. Judgement to be made, not a number: R39 measures the reference's dependence
+between 0.01 and 0.1; the box's window has sigma = 1, so R39 cannot show that the NR excess IS the coarse-graining
+dependence, only that the comparison at sigma = 0.01 is not sharper than that dependence.
+
+V-P8 (A4). Box d phi and d varpi at N_f (unit map varpi = sqrt(8 pi) H* Pi, phi = sqrt(8 pi) phi) against columns 2,
+3 of the 8e6 reference samples: variance excess of both about +0.3 per cent, equal within errors to (V)'s, since the
+map DN is nearly linear along the box relation; skewness of d phi and d varpi consistent with the reference within
+3 combined s.e. Refuted if the d phi excess differs from the zeta excess by more than 2 combined s.e.
+
+V-P9 (level 2, 16 pairs). Paired change level 2 minus level 0: variance of zeta changes by less than 0.1 per cent,
+skewness by less than 1e-3; per pair F_pm(3) by less than 3 per cent.
+
+V-P10 (A5). a_zeta from the even part of each pair regressed on O^2 - <O^2>: about 6.6e-3, the same in every pair
+within 2 per cent.
