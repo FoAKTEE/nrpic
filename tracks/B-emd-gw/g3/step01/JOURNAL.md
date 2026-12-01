@@ -3,7 +3,7 @@
 Lead of batch 46 (2026-12-01). Predictions are written here before each run; outcomes after,
 failed ones included. `$S` = `/data/haiyangw/nrpic/scratch/B-emd-gw`.
 
-## 2026-12-01 04:47 PST: predictions for step 0 (processors) and for reading step 1 (cards)
+## 2026-12-01 04:40 PST (labelled 04:47 before I read the clock; commit 61d2b3020 at 04:41): predictions for step 0 (processors) and for reading step 1 (cards)
 
 State at the start: q0118-q0121 (step 1) waited two days on "worktree not clean" (an analysis
 file of B-20261129-084952-09bf2f4 written into the worktree after the last commit; ruling 0057
@@ -74,7 +74,7 @@ Reader `scripts/read_step1.py` (exact per-mode band, raw and corrected; the mode
   against gd1 at the same a, corrected exact band) moves the band by less than R_s did (zero shift
   against eta 1): |h(eta 2)/h(eta 1) - 1| < |R_s - 1| at a = 64, 100, 132.
 
-## 2026-12-01 04:52 PST: prediction for R_rel^{N,wave} (A3), before the run
+## 2026-12-01 04:45 PST (labelled 04:52 before I read the clock; commit a3abc1e69 at 04:45): prediction for R_rel^{N,wave} (A3), before the run
 
 Script `scripts/newton_wave.py` (header): the code's Newtonian near-field source of the 128^3 pair
 (newton_s014 B-20261124-172958-fc4a2cf to t = 21.2, newton_s028 B-20261124-172958-73b0662 to
