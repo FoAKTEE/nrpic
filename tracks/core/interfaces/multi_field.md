@@ -169,3 +169,62 @@ The window W of the slice and of the `.tmodes` record stays (1 + tanh x)/2: the 
 1/(1 + exp(-2x)) changes bits of W at the arguments of the release decks (section 7, W),
 hence the t = 0 fields of every stochastic deck, and NEXT_SOURCE item 13 allowed the
 change only without that.
+
+## 7. What is tested [VERIFIED by the runs named]
+
+Processor build, 32^3, nghost = 4, cfl 0.25 unless said. Simulation cases: runs
+core-20261201-174305-7cadfe5 (built from 7cadfe5), core-20261201-175558-5d06426,
+core-20261201-180859-999a768 and core-20261201-181055-3ec7207 (final build). Readings and
+figures (`fig_t*.png` in the run directories, each looked at): core-20261201-175955-df49c9e,
+-180603-fbefb2a, -181346-5337ddf, -182321-7f2cfdb, -181426-6e72bf2 (bytes), -181353-fa55d9e.
+Scripts: `tracks/core/analysis/multi_field/`. Predictions and what failed of them:
+`tracks/core/JOURNAL-multi-field.md`, entries 2 to 10.
+
+| Test | Result |
+|---|---|
+| T0 bytes (E's M0, core's N0) | options absent, final build against the tensor candidate: 75 of 75 items of `regress_v04.py` identical (verdict PASS); 42 output files of 11 scalar decks identical (two more decks stop at start in both builds for input files that are not in the tree); `nfields = 1` in the deck: 4 of 4 files identical |
+| B builds | 16 output files of two multi-field decks identical between the build the tests ran with (7cadfe5) and the final build (the lean-dump commit and the stop of `id = plane` lie between) |
+| T1 wave of two test fields | sixth-order stencil: errors fall by 58.3 and 59.4 from 8^3 to 16^3 (orders 5.86, 5.89); field 1 identical bits to the single-field run |
+| T2 two free fields in de Sitter space | lockstep against the exact Hankel functions 1.11e-4; mesh amplitude of every wave vector against the lattice response contracted with the Python twin of the draws 2.7e-5 and 2.9e-5 (5e-16 at t = 0); shell power against the continuum field 1.3e-5 (|n| <= 3), 5.0e-4 (every shell); massless power (H/2 pi)^2 (1 + (k/aH)^2) to 1e-6; correlation of the two fields inside 3/sqrt(count) at all 22 shells with at least 12 modes; J and T^J_ij zero in every cell |
+| T3 bilinear coupling | lockstep against U = O V O^T 1.12e-4 (my SciPy integration against it 7e-12); mesh against lattice response 3.1e-5; expected correlation -0.51 to -0.35 at t = 4.5 and the mesh cross power within 3.1e-4 of the realisation's own |
+| T4 spectator beside the inflaton (E's M1, M2, M3, M7) | two fields with the spectator off against the single-field code path: 5.6e-7 (phi), 1.7e-6 (Pi) of the rms perturbation; u_1^1, I_1, J identical bits with spectator scales 0, 1, 2; inflaton sector changes at second order: ratio 4.0000 for phi, Pi, K, chi at scales 200/100 (at scales 2/1 the differences of phi and Pi are 1e-14, rounding); E's M1 number 1.4e-3 of its bound; spectator power against the continuum field 1.6e-4 (|n| <= 4) and 7.6e-3 at the top shell of this deck (k h = pi/2), against the lattice response 3.9e-4 at every shell; correlation with the inflaton inside 3/sqrt(count) at all 46 shells; one-point variance over the sum of its linear modes 1.00014 |
+| T5 two rolling fields coupled through gravity | Q_I = dphi_I + (Pi_b,I/H) psi of every wave vector of the mesh against L^(-3/2) W sum_alpha u_I^alpha a_n^alpha of the lockstep: 5.1e-5, 5.2e-5 at every dump (9e-11, 2e-11 at t = 0); the bare field perturbations differ by up to 6.6 and 32 per cent; lockstep against my SciPy integration 1.11e-4, against the same with M_12 = 0: 13 per cent |
+| T13 through the turn (kind of E's M4) | the same deck to t = 13 (9.6 e-folds, turn rate up to 0.165 H): Q_I 5.2e-5, 5.3e-5 at every dump; shell power of R = H sum Pi_I Q_I/P2, mesh over linear, within 5.3e-4; growth of the shell power from t = 3.5 to 13 equal to the linear one within 1.1e-4 (expectation 4.4 to 4.7; shells of this realisation 1.8 to 10) |
+| T6 constraints (E's M5) | odd parts at t = 0: 6.1e-9 (H), 2.3e-9 (M) of the first-order terms (1.1e-7 for H with `slice_k2 = continuum`); during the run up to 4.6e-5 and 1.3e-4, against 0.19 and 0.49 without the kick of Khat and 5.9e-5 and 1.27e-4 for the single-field release on its own deck; even parts of H - <H> and M_i at half scale: 0.2500 to 0.2507 and 0.2500 to 0.2504 of those at full scale. The rms of H and M of one run does not show the second order on this mesh (uniform background error in H, linear truncation residual in M) |
+| T7 step | orders 4.03 to 4.09 for phi_I, Pi_I, K, chi (cfl 0.25, 0.125, 0.0625) |
+| T8 restart (E's M6) | two fields with the tensor sector: dumps, `.modes`, `.tmodes` and the later records of the three histories identical bytes |
+| T9 tensor sector beside two fields (core's N2) | tensor only on the two-field background: gtTF variance against the realisation's linear sum 6.7e-5, At_ij variance 7.8e-4 with `shells` and 6.1e-5 (1.3e-6 at the end) with `lattice`; `.tmodes` independent of the scalar scale and scalar `.modes` independent of the tensor: identical bytes; phi_I moves by 3.5e-7 of its perturbation |
+| T10 potentials | homogeneous test fields against an independent integration: 6.8e-8 (none), 7.0e-8 (bilinear), 7.2e-8 (biquadratic), 6.8e-8 (table); table against closed form 6.8e-15 |
+| T11 level 1 | against level 0 at most 4.2e-5 of the rms perturbation |
+| T12 stops | non-periodic face, `noise_level = 2`, `noise = power`, `id = plane`: exit status 1 and a message naming the reason |
+| L lean dump | 9 of 38 and 5 of 37 variables: every column byte-identical to the full dump's at 3 dumps each; file 2.36 MB against 9.96 MB; `read_dump` reads it |
+| W window | (1 + tanh x)/2 and 1/(1 + exp(-2x)) differ in bits at 17879 of 41984 arguments of the release decks, at 62 of the 64 shells of a slice at a = 1: the form is not changed |
+| Numbers beside E's reference | massless spectator on the slow-roll background: P/(H_k/2 pi)^2 - 1 = -0.0061 to -0.0064 at eps_k = 0.0112 to 0.0116, slow-roll value 2 eps_k (C - 1) within 7.5e-5 (E's MF3: -0.0054 at eps_k = 0.0096); Wronskian of the two-field mode matrices conserved to 1.2e-9 (E's MF1: 6e-10); mass matrix M_IJ identical in form to E's SPEC section 2 |
+
+Card build: compiled, not run. Card check queued as ONE entry, q0145 (`core-mf-card`,
+priority 2, 0.4 card-hours asked), list `tracks/core/analysis/multi_field/card.list`,
+predictions K1 to K5 in journal entry 6, reader `mf_card.py`.
+
+## 8. Lines touched in shared files
+
+Listed for the merge in `tracks/core/interfaces/CHANGELOG-multi-field-draft.md` (last
+paragraph). The single-field functions are not edited beyond branches `if (nfields > 1)`
+and the line end of the history record; the new code is in
+`athenak/src/scalar_field/scalar_field_multi.cpp`.
+
+## 9. Not done
+
+- Three and four fields: written (arrays of `kSfMaxFields = 4`), no run has n > 2.
+  [TO VERIFY]
+- Sources and slice with local coefficients (`noise_level = 2`, `noise_mode_eq = mesh`)
+  and `noise_background_eq = evolved` for several fields: stop with a message.
+- Refined meshes, several MPI ranks, non-periodic boxes: stop with a message (the refined
+  and MPI stops are not exercised by a run).
+- A curved field-space metric; more kinds of V_int (one case each in two functions).
+- `<output> variable = sf` mesh outputs of fields 2..n.
+- Track E's decks M4 (turn 2 to 4 e-folds after the last crossing) and M8 (128^3): E's to
+  run; T13 and the card cases K3, K4 are the same kind on core's deck.
+- The window as 1/(1 + exp(-2x)): changes the bytes of the release (W).
+- Profile of one cycle (NEXT_SOURCE item 13, second part): not done; observed only that
+  13 cycles with `hist_dcycle = con_dcycle = 1` cost 34 s and cycles with records every
+  fourth cycle about 1.1 s on one core of the serial build.
