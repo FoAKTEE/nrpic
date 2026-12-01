@@ -75,3 +75,8 @@ P_ind; built on tensor/check/tt_power.py). Prediction for `f1pair.py selftest` (
 + s^2 B on disjoint shells and a mixed set with B = i c A, c = 0.7): A1 Q = 4 and A2 Q = 16 on the linear and quadratic
 shells, A3 Q = (1 + c^2)/(1/4 + c^2/16) = 7.69 on the mixed ones, A4 the solved P_ind equal to c^2 P_A, all within
 1e-9; all four direction classes present. Refuted by any deviation above 1e-9.
+- Outcome (14:41 PST, run E-20261201-224044-aa9af83, `fig_f1pair_selftest.png` looked at: Q at 4, 16 and 5.31 on
+  the three shell sets, every class on its line): HOLDS. A1 and A2 deviation 0.0, A3 8.9e-16, A4 7.8e-16 relative;
+  classes axis 4, diagonal 2, face 3, generic 14 shells. One slip of mine in the prediction: the number 7.69 written
+  for A3 is wrong arithmetic; the formula (1 + c^2)/(1/4 + c^2/16) gives 5.31 at c = 0.7, which is what the test
+  checks. The reader is ready for q0147 (`f1pair.py pair OUT --one SR128S/sr.sf.NNNNN.dump --half SR128Sh/...`).
