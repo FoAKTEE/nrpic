@@ -7,6 +7,7 @@
 # deposit_t0.py.   smoke_p2p.sh <outdir> <P2p data dir>
 set -uo pipefail
 OUT=$1; P2P=$2
+mkdir -p "$OUT"
 HERE=$(cd "$(dirname "$0")" && pwd)
 EXE=/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v10/athena_cpu_omp
 DECK=$HERE/../inputs/peak_leak.athinput
