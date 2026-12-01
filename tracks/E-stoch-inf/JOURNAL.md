@@ -826,3 +826,29 @@ Card-hours this session: 0.
   (E-20261201-170730-6636364, repro/note entries 32-34). Slip on record: my first edit script failed on an assertion and
   R19 (E-20261201-170354-cb45f84) ran the unchanged sources; commit cb45f8470 names a fix it does not contain (R19 is a
   byte-identical repeat of R18's figures; entry 33).
+
+## Lead batch 49 (2026-12-01 10:46-11:12 PST, lead of E, no helpers this session)
+
+- Start: merge of main (batch-50 workflow file only); worktree clean; plan_review package already committed (helper).
+- q0137 (T8/T9 on the card build of core/noise-tensor, job 6006, 0.11 card-hours) had run 09:26-09:32, before core's
+  q0136; closed (nrpic-run finish, 8.55 GB) and read with a new reader t8card.py (tensor/check entries 13-14, analysis
+  E-20261201-185141-cfbc687, figures looked at): T8(a) 7.1e-6 (bound 1e-3), T8(c) median 0.9849 (0.983 +- 0.01), T9(b)
+  1.2e-6 held; T8(b) 7 of 854 shells beyond 3 sigma, all upward (predicted about 2: FAILED); T9(c) H 29.1, M 9.26
+  (predicted 3-10 and about 2: FAILED); under A7 H holds where it applies, M fails (9.26 > 3), cause open (R51).
+- Plan review checked with my own code (stage/review49, LR49 predicted first, run E-20261201-185650-d54361a): B1-B4
+  confirmed; my failures: round-off of my own symbol at theta <= 0.025; STOLAS peak 3.14 k0 not 3.07.
+- PLAN.md section 6: dated amendments A-B1 (amplitude pair decides; Q in [15,17] induced, [3.8,4.2] leak; mesh leg only
+  for convergence; gauge named), A-B2 (sampling tolerance; NR/linear ratios over the same k range; second box costed),
+  A-B3 (F8: design note and 32^3 feasibility run before cards), A-B4 (F11 like-for-like at 256^3 or a Langevin
+  reference with the box's interval; three causes named), A-B5 (multi-field tests), S1-S9, A-order.
+- First round (future/round1, predictions entry 1 before any run; smoke S0 E-20261201-190001-7106d73 held): q0146
+  E-f1t-half128 (branch, scouting, 0.3 card-h, ~6 GB), q0147 E-f1-amp128 (release, 0.4, ~11 GB), q0148 E-f3c-seeds128
+  (release, 0.4, ~24 GB), q0149 E-f1-mesh256s (release, 1.0, ~18 GB); all waiting; production entries preregistered.
+- Note R21 (repro/note entries 35-36, E-20261201-190515-3c07e93): ruling 0061 item 2 wording (abstract, results list,
+  amplitude paragraph, Discussion); new Sec. VII "Tensor sources" with Fig. 26 and ledger table; predictions held;
+  39 pages, 4.8 MB; pages 1, 18, 19 read.
+- G3: full checksum pass PID 2835876 still running at 11:12 (started 08:35; expected end about 14:30); not waited for.
+  Verifier lists written: stage/G3/VERIFIER_LIST.md, stage/G2T/VERIFIER_LIST.md.
+- Inbox: core's two multi-field posts acknowledged and answered (outbox multi-field-check-plan); outbox to core
+  (tensor-card-rows-q0137) and orch (plan-review-answered-round1-queued).
+- Card-hours: none spent by this session's own submissions (q0146-q0149 waiting, 2.1 requested); q0137 used 0.11.
