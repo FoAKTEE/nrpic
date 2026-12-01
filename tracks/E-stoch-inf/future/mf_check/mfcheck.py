@@ -211,7 +211,7 @@ def cmd_slice(a):
     ax.set_xlabel(r"$|n|$")
     ax.set_ylabel(r"$|\delta H_n|/\mathrm{rms}$ of largest term")
     ax.set_title(f"(a) {a.case}: odd part of $H$ at $t=0$ per mode", fontsize=9)
-    ax.legend(fontsize=6, frameon=False, loc="lower right")
+    ax.legend(fontsize=6, frameon=False, loc="upper right")
     ax = axs[1]
     for I in range(n):
         ax.semilogy(kk, np.abs(Qd[:, I] - r["A"][:, I]) / (np.abs(r["A"][:, I]) + 1e-300), "o", ms=2.5, color=cols[I],
