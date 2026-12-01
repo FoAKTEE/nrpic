@@ -17,7 +17,9 @@ tail -20 /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/b48/verify_full_G3.log
   If the files changed after 09:05 and the log ends with PASS: commit them ("full checksum pass"), then
   `harness/bin/nrpic-stage report E-stoch-inf G3`. Expect its `runs` row to FAIL on one run only: q0137's card run
   E-20261201-153921-9bc2b1f was "submitted" in the export it read (the cached verify of fe8e01e67 fails on that row
-  alone); the `checksums` row is what the full pass is for. After q0137 is closed, a cached verify clears that row.
+  alone); the `checksums` row is what the full pass is for. After q0137 is closed, a cached verify on the final commit
+  clears that row and hashes the runs registered after d8dd7af84 (R19 E-20261201-170354-cb45f84, R20
+  E-20261201-170730-6636364; about 70 MB).
   If it failed otherwise or was stopped: read the failing rows; rerun in a session that can wait. Do not start a
   second --full while it runs.
 - q0137 (label E-tcheck-t8t9, job 6006, run E-20261201-153921-9bc2b1f): SR128T, USR128T, USR128S on the card build of
@@ -42,7 +44,8 @@ tail -20 /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/b48/verify_full_G3.log
 - G3: scope spec/scope/SCOPE.md 4d, 4d.9 (A13 = "G3 met"); predictions/outcomes g3/JOURNAL.md entries 2-23; readers
   g3/read_pilot.py, g3/pairs_g3.py, g3/level2_pairs.py, g3/r39_paired.py, g3/a4_state.py; package stage/G3/ (EVIDENCE,
   CHECKLIST, OPEN, STAGE_REPORT, VERIFY_RESULTS). Results: E-20261201-134431-f4001b0 (pairs, level 2, R39),
-  E-20261201-164232-8de7071 (A4, A8). Note: repro/note/manuscript (R18 E-20261201-164829-b4a0d53).
+  E-20261201-164232-8de7071 (A4, A8). Note: repro/note/manuscript (R20 E-20261201-170730-6636364; ledger as R18
+  E-20261201-164829-b4a0d53, only Fig. 16 changed).
 - Tensor: tensor/spec (SPEC, TESTS with dated amendments A1-A7, AUDIT with the section-3 amendment), tensor/check
   (CHECK.md, tcheck.py, tt_power.py), tensor/audit_check (CHECK.md), stage/G2T.
 - Future work: future/PLAN.md (F1-F13), future/plan/ (F9 measurement, multi-field spec, F3 reading).

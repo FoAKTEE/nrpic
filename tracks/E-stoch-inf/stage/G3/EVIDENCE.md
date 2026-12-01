@@ -21,7 +21,7 @@ kdriver members; release core-v0.10 processor build for the processor checks. Re
 | A5 even part | E-20261201-134431-f4001b0 | a_zeta = 6.647e-3, a_R = 3.0e-4; mirroring gain 40 | reported |
 | 4d.7 level 2 (A11), 16 pairs | card runs of entry 21; E-20261201-134431-f4001b0 (`level2/`) | variance +2.6e-4 relative; skewness +1.8e-4 +- 1.7e-6; F_pm(3) at most 1.1 per cent per pair | reported |
 | A8 slicing limitation and record | k000, k001 of E-20261128-213607-27374c8 against b000, b001; E-20261201-164232-8de7071 | rms(alpha - 1) 2.8e-6, 2.5e-6; H int(alpha - 1)dt 5.0e-5, 4.3e-5 sigma_lin | limitation stated: geodesic slicing only |
-| Working note, G3 section and ledger (C5, C6, C10-C12, C16) | run_all R18 E-20261201-164829-b4a0d53 | repro/note/manuscript/main.pdf section "Tail statistics"; ledger table "Tail statistics" from the runs above | repro/note entry 30-31 |
+| Working note, G3 section and ledger (C5, C6, C10-C12, C16) | run_all R18 E-20261201-164829-b4a0d53; R20 E-20261201-170730-6636364 (Fig. 16 redrawn, ledger equal) | repro/note/manuscript/main.pdf section "Tail statistics"; ledger table "Tail statistics" from the runs above | repro/note entry 30-31 |
 | Fresh verifier recomputing the statistic from the dumps (A13, C17) | - | not yet sent | OPEN |
 | Full checksum pass | `nrpic-stage verify E-stoch-inf G3 --full` (started 08:35 PST on d8dd7af84; see VERIFY_RESULTS) | - | see VERIFY_RESULTS.md |
 

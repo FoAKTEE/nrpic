@@ -12,10 +12,12 @@ Every item of A13 except the fresh verifier now exists:
   (V) excess is in the state at N_f, not in the end-surface map.
 - A1 gate, Z0-Z2 (Z1 as amended), 4d.4 + A6 and 4d.5 + A7 pass; 4d.7 level 2 reported; A8 slicing limitation stated with
   its record (rms(alpha - 1) 2.8e-6, end state moved by 5e-5 sigma_lin).
-- Note R18 (E-20261201-164829-b4a0d53): G3 section and Table XVII on 128 pairs, A4, A8, R39, level 2.
+- Note R18 (E-20261201-164829-b4a0d53): G3 section and Table XVII on 128 pairs, A4, A8, R39, level 2; R20
+  (E-20261201-170730-6636364) redrew the G3 ladder (Fig. 16) without the stale "queued", ledger unchanged.
 
 Open, in the order they close:
-1. Full checksums: `nrpic-stage verify E-stoch-inf G3 --full` runs detached since 08:35 PST (PID 2835876, export of
+1. Full checksums (runs registered after d8dd7af84, e.g. R19, R20, are not in its export: a cached verify on the
+   final commit covers them): `nrpic-stage verify E-stoch-inf G3 --full` runs detached since 08:35 PST (PID 2835876, export of
    d8dd7af84, log scratch/E-stoch-inf/tmp/b48/verify_full_G3.log). The track's run outputs hold 3.5 TB, not the 300 GB
    estimated: at the measured 170 MB/s it ends about 14:30 PST and writes VERIFY_RESULTS.md/.json here (overwriting the
    cached verify of this batch). The next session commits that result; if it fails or is stopped, rerun it in a session

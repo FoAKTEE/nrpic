@@ -12,7 +12,8 @@ last-result: Lead batch 48 (2026-12-01 08:32-09:05 PST, processors only):
                to 2e-10); var(d phi) +0.303 +- 0.060 per cent, var(d varpi) +0.288 +- 0.060 over the one-patch
                state; skewness within 0.22 s.e.; so (V)'s excess is in the state, not the map. A8 record:
                rms(alpha - 1) 2.8e-6, end state moved 5e-5 sigma_lin. Every prediction of entry 22 held.
-             - Note R18 (E-20261201-164829-b4a0d53): Table XVII on 128 pairs with A4, A8, R39, level 2;
+             - Note R18 (E-20261201-164829-b4a0d53), R20 (E-20261201-170730-6636364, ladder Fig. 16 no longer
+               "queued"): Table XVII on 128 pairs with A4, A8, R39, level 2;
                amplitude factor stated with the cited recipe's printed prefactor (2 pi)^(3/4) after the second
                check, without claims about the authors' code; 37 pages, 5.16 MB.
              - Review of tensor/check, future/plan, audit_check (REVIEW-wave3 part N; lead checks
