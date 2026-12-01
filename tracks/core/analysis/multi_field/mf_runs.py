@@ -1,0 +1,157 @@
+"""Simulation cases of the multi-field tests (tracks/core/JOURNAL-multi-field.md, entry
+2).  One registered run executes the cases of the groups named on the command line, on at
+most --workers cores, each case in <outdir>/<group>/<case>/.
+
+  python3 mf_runs.py <outdir> [--exe PATH] [--workers N] group [group ...]
+
+Groups: w (wave, T1), a (de Sitter, T2 and T3), b (spectator, T4), c (two rolling fields,
+T5 and T6), d (step convergence, T7), e (restart and tensor sector, T8 and T9).
+"""
+import concurrent.futures
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+PROB = os.path.join(REPO, "problems", "scalar")
+EXE = os.path.join(REPO, ".work", "build_cpu_mf", "src", "athena")
+
+
+def mesh(n):
+    return [f"mesh/nx1={n}", f"mesh/nx2={n}", f"mesh/nx3={n}",
+            f"meshblock/nx1={n}", f"meshblock/nx2={n}", f"meshblock/nx3={n}"]
+
+
+def mf(name):
+    return f"scalar_field/noise_mode_file={PROB}/{name}"
+
+
+DS = os.path.join(PROB, "mf_desitter.athinput")
+SP = os.path.join(PROB, "mf_spectator.athinput")
+DQ = os.path.join(PROB, "mf_double_quadratic.athinput")
+SR = os.path.join(PROB, "sr_stochastic.athinput")
+KG = os.path.join(PROB, "kg_wave.athinput")
+KG2 = os.path.join(PROB, "mf_wave.athinput")
+TENS = ["scalar_field/noise_tensor=true",
+        f"scalar_field/noise_tensor_mode_file={PROB}/mf_double_quadratic_tensor_modes.txt"]
+DQM = mf("mf_double_quadratic_modes.txt")
+B_COMMON = ["time/tlim=5.0", "scalar_field/dump_dt=0.5", "scalar_field/hist_dcycle=4",
+            "scalar_field/con_dcycle=4", "scalar_field/dump_noise=true"]
+W2 = ["time/tlim=0.5", "scalar_field/dump_dt=0.5", "scalar_field/hist_dcycle=0"]
+W1 = ["time/tlim=0.5", "scalar_field/dump_dt=0.5", "scalar_field/hist_dcycle=0"]
+
+# group -> list of (case, deck, arguments); a deck given as (base deck, text) is the base
+# deck with the text appended, written into the case directory
+GROUPS = {
+    "w": [
+        ("w2_8", KG2, W2 + mesh(8) + ["time/cfl_number=0.025"]),
+        ("w2_16", KG2, W2 + mesh(16) + ["time/cfl_number=0.05"]),
+        ("w1_16", KG, W1 + mesh(16) + ["time/cfl_number=0.05"]),
+    ],
+    "a": [
+        ("ds", DS, [mf("mf_desitter_modes.txt"), "time/tlim=4.5",
+                    "scalar_field/dump_noise=true"]),
+        ("dsm", DS, [mf("mf_desitter_mix_modes.txt"), "time/tlim=4.5",
+                     "scalar_field/mass=0.3", "scalar_field/mass_2=0.6",
+                     "scalar_field/v_int=bilinear", "scalar_field/v_int_g12=0.15"]),
+    ],
+    "b": [
+        ("A", SR, B_COMMON + [mf("sr_stochastic_modes.txt")]),
+        ("B", SP, B_COMMON + [mf("mf_spectator_modes.txt"),
+                              "scalar_field/noise_mode_scale_2=0.0"]),
+        ("C", SP, B_COMMON + [mf("mf_spectator_modes.txt")]),
+        ("D", SP, B_COMMON + [mf("mf_spectator_modes.txt"),
+                              "scalar_field/noise_mode_scale_2=2.0"]),
+    ],
+    "c": [
+        ("p", DQ, [DQM, "time/tlim=4.5"]),
+        ("m", DQ, [DQM, "time/tlim=4.5", "scalar_field/noise_mode_scale=-1.0"]),
+        ("h", DQ, [DQM, "time/tlim=4.5", "scalar_field/noise_mode_scale=0.5"]),
+        ("nok_p", DQ, [DQM, "time/tlim=2.0", "scalar_field/noise_kick_k=false"]),
+        ("nok_m", DQ, [DQM, "time/tlim=2.0", "scalar_field/noise_kick_k=false",
+                       "scalar_field/noise_mode_scale=-1.0"]),
+        ("cont_p", DQ, [DQM, "time/nlim=0", "problem/slice_k2=continuum"]),
+        ("cont_m", DQ, [DQM, "time/nlim=0", "problem/slice_k2=continuum",
+                        "scalar_field/noise_mode_scale=-1.0"]),
+    ],
+    "d": [
+        ("cfl1", DQ, [DQM, "time/tlim=2.0", "scalar_field/dump_dt=2.0",
+                      "time/cfl_number=0.25"]),
+        ("cfl2", DQ, [DQM, "time/tlim=2.0", "scalar_field/dump_dt=2.0",
+                      "time/cfl_number=0.125"]),
+        ("cfl4", DQ, [DQM, "time/tlim=2.0", "scalar_field/dump_dt=2.0",
+                      "time/cfl_number=0.0625"]),
+    ],
+    "e": [
+        ("full", (DQ, "\n<output1>\nfile_type  = rst\ndt         = 0.5\n"),
+         [DQM, "time/tlim=1.0", "scalar_field/dump_dt=0.25", "scalar_field/hist_dcycle=1",
+          "scalar_field/con_dcycle=1"] + TENS),
+        ("tonly", DQ, [DQM, "time/tlim=4.5", "scalar_field/noise_mode_scale=0.0"] + TENS),
+        ("tboth", DQ, [DQM, "time/tlim=4.5"] + TENS),
+    ],
+}
+
+
+def run_case(exe, rundir, deck, args):
+    os.makedirs(rundir, exist_ok=True)
+    if isinstance(deck, tuple):
+        base, text = deck
+        deck = os.path.join(rundir, os.path.basename(base))
+        with open(deck, "w") as fp:
+            fp.write(open(base).read() + text)
+    t0 = time.time()
+    env = dict(os.environ, OMP_NUM_THREADS="1")
+    flag = "-r" if deck.endswith(".rst") else "-i"
+    with open(os.path.join(rundir, "athena.log"), "a") as log:
+        proc = subprocess.run([exe, flag, deck] + list(args) + ["-d", rundir], cwd=rundir,
+                              stdout=log, stderr=subprocess.STDOUT, env=env)
+    return dict(dir=rundir, deck=deck, args=list(args), status=proc.returncode,
+                wall=round(time.time() - t0, 1))
+
+
+def main():
+    out = sys.argv[1]
+    argv = sys.argv[2:]
+    exe, workers = EXE, 5
+    if "--exe" in argv:
+        i = argv.index("--exe")
+        exe = argv[i+1]
+        del argv[i:i+2]
+    if "--workers" in argv:
+        i = argv.index("--workers")
+        workers = int(argv[i+1])
+        del argv[i:i+2]
+    jobs = []
+    for g in argv:
+        for case, deck, args in GROUPS[g]:
+            jobs.append((exe, os.path.join(out, g, case), deck, args))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        res = list(pool.map(lambda j: run_case(*j), jobs))
+    # the continued run of the restart test: from the restart file at t = 0.5 of e/full
+    if "e" in argv:
+        full = os.path.join(out, "e", "full")
+        rst = sorted(f for f in os.listdir(os.path.join(full, "rst"))
+                     if f.endswith(".rst")) if os.path.isdir(os.path.join(full, "rst")) \
+            else []
+        cont = os.path.join(out, "e", "cont")
+        if rst:
+            # the file written at t = 0.5 is the second (number 00001)
+            pick = [f for f in rst if ".00001." in f]
+            src = os.path.join(full, "rst", pick[0] if pick else rst[0])
+            os.makedirs(cont, exist_ok=True)
+            res.append(run_case(exe, cont, src, ["time/tlim=1.0"]))
+        else:
+            res.append(dict(dir=cont, status=-1, note="no restart file in e/full"))
+    with open(os.path.join(out, "runs_" + "".join(argv) + ".json"), "w") as fp:
+        json.dump(dict(exe=exe, results=res), fp, indent=1)
+    bad = [r for r in res if r["status"] != 0]
+    for r in res:
+        print(r["dir"], r["status"], r.get("wall"))
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

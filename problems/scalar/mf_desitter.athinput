@@ -71,6 +71,7 @@ v_offset         = 1.19366207318921502e-01   # 3/(8 pi): H = 1
 potential_2      = quadratic  # field 2: keys with the suffix _2
 mass_2           = 0.5
 v_int            = none       # bilinear: sum g_IJ phi_I phi_J; biquadratic: sum (g_IJ/2) phi_I^2 phi_J^2
+v_int_g12        = 0.0        # coupling of fields 1 and 2 (read with v_int other than none)
 diss             = 0.0
 hist_dcycle      = 4
 con_dcycle       = 4

@@ -131,6 +131,15 @@ def case_dq(n2):
     t_i = -t_end*h_end
     phi0, pi0, u, du = sm.code_modes(pot, start, slow_start(pot, start), t_i, n2, LENGTH,
                                      kstart=100.0, amp=AMP)
+    # tensor mode functions on this background: sqrt(16 pi) times the mode function of
+    # a massless third field without background (h = sqrt(2) v/a in Planck units)
+    pot3 = sm.Potential([("quadratic", dict(mass=m1)), ("quadratic", dict(mass=ratio*m1)),
+                         ("quadratic", dict(mass=0.0))])
+    s3 = np.append(start, 0.0)
+    _, _, u3, du3 = sm.code_modes(pot3, s3, np.append(slow_start(pot, start), 0.0), t_i,
+                                  n2, LENGTH, kstart=100.0, amp=AMP)
+    case_dq.tensor = (np.sqrt(16.0*np.pi)*u3[:, 2, 2], np.sqrt(16.0*np.pi)*du3[:, 2, 2])
+    case_dq.embed = float(np.abs(u3[:, :2, :2] - u).max()/np.abs(u).max())
     h, e1, e2 = sm.slow_roll(pot, phi0, pi0)
     dpi = -3.0*h*pi0 - pot.dv(phi0)
     perp = dpi - pi0*np.dot(pi0, dpi)/np.dot(pi0, pi0)
@@ -231,6 +240,13 @@ def main():
                            "two quadratic fields, m2 = 5 m1, turning trajectory, H(0) = 1; "
                            "Bunch-Davies start at k = 100 a H\n(make_cases.py, case dq), "
                            "times %.17e" % AMP)
+    info["embed_diff"] = case_dq.embed
+    for d in dirs:
+        inf.write_mode_file(os.path.join(d, "mf_double_quadratic_tensor_modes.txt"), n2,
+                            case_dq.tensor[0], case_dq.tensor[1],
+                            "tensor mode functions h, dh/dtau on the background of "
+                            "mf_double_quadratic.athinput:\nsqrt(16 pi) times the mode "
+                            "function of a massless field (make_cases.py, case dq)")
     deck = deck_from_sr(
         "dq",
         ["Two-field inflation with the stochastic sources of both fields (<scalar_field>",
@@ -251,7 +267,9 @@ def main():
         ["nfields          = 2          # field 2: keys with the suffix _2",
          "potential_2      = quadratic",
          "mass_2           = " + f17(info["mass_2"]),
-         "noise_mode_scale_2 = 1.0      # factor on quantum mode 2"],
+         "noise_mode_scale_2 = 1.0      # factor on quantum mode 2",
+         "noise_tensor     = false      # true: the tensor sources beside the two fields",
+         "noise_tensor_mode_file = mf_double_quadratic_tensor_modes.txt"],
         ["phi0_2         = " + f17(info["phi0"][1]) + "   # field 2",
          "pi0_2          = " + f17(info["pi0"][1])])
     for d in dirs:

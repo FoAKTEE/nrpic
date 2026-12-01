@@ -289,3 +289,10 @@ used). "Refuted by" names what would falsify.
   (c) the tensor moves phi_I only at second order: rms difference with and without the
   tensor at most 1e-4 of the rms perturbation of phi_I.
 - **Lean dump and window (separate commit, after these).** Stated there.
+
+Amendment to T1 before it ran (09:45): one cycle of 32^3 costs 2.6 s also for a test
+field, so the wave test uses 8^3 and 16^3 at the same step (cfl 0.025 and 0.05, dt =
+3.125e-3, t = 0.5) on the deck `problems/scalar/mf_wave.athinput`; the prediction stays:
+errors fall by 64 (within 40 to 80), field 1 equals the single-field run on 16^3 to 1e-13.
+Runs are started with keys that exist in the decks (a fresh start refuses a key the deck
+does not hold), hence the new deck and `v_int_g12` in `mf_desitter.athinput`.
