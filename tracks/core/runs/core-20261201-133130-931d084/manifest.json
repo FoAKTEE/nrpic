@@ -1,0 +1,108 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261201-133130-931d084",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "noise-tensor M: tensor mode files of the quadratic and inflection decks (nmax2 64), de Sitter check, kstart dependence, r against slow roll, comparison with Track E's files",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/core/analysis/noise_tensor/make_modes.py",
+    "--out",
+    "$NRPIC_RUN_DIR",
+    "--compare",
+    "/data/haiyangw/nrpic/scratch/core/tmp/nt/Emodes/modes_tensor_sr_n64.txt",
+    "/data/haiyangw/nrpic/scratch/core/tmp/nt/Emodes/modes_tensor_usr_n64.txt"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "931d084dd55c4593df35b6398a37c4287487f3c2",
+    "branch": "core/noise-tensor",
+    "dirty": false,
+    "merge_base_main": "92f7180bf133e69a78d154f5011fc8a865eb09c4",
+    "worktree": "wt/core-s7"
+  },
+  "code": {
+    "core_tag": "core-v0.10",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "28905914a2d7a7e551b14d35b42b7ee7354a9c7b3da4df2056b13d1bf558eac7",
+    "machine_file_sha256": "ba5f3406a30104e25995f595f1352dcc813b761a23eba8a9934a02089b489dda",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s7/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/noise_tensor/make_modes.py",
+      "role": "argv",
+      "sha256": "2eb39726357761ecff0321cbb028074f03b34e145a4f2de22310b52ad9750ce2",
+      "bytes": 4858,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/nt/Emodes/modes_tensor_sr_n64.txt",
+      "role": "argv",
+      "sha256": "c2dedc514d6e76f4e7f03f03f5fc90bd460e6946a506ec489bbb7dfb94761fc8",
+      "bytes": 5755,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/nt/Emodes/modes_tensor_usr_n64.txt",
+      "role": "argv",
+      "sha256": "9ad83b5336a7e6c861548835336ca37ef0d85fb983b3853411da62efeab94440",
+      "bytes": 5763,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261201-133130-931d084",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-01T13:31:45Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.4894,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 1718,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
