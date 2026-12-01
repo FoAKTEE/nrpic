@@ -1872,3 +1872,16 @@ x = +-0.3125 and 2.0 per cent at +-0.625).
   (the level of the cap or the prolongation), not from the particle sampling; P2p tests the sampling, not the cap.
 - Queued: P2p as q0144 (priority 2, 3 segments, release core-v0.10 card build, to t = 105, restart every 15, finder
   off; estimate 1-1.5 card-hours from the CPU ratio and P0L's 46 min to 140; disk 10-30 GB on /data).
+
+### Outcome ID2 (data A-20261201-172359-61173d5, stopped by me with SIGTERM at 10:20 PST AFTER ID2's data and tracked ordering were complete, to skip its duplicate rebuild of P2p's data - recorded "failed (exit -15)" by nrpic-run, ID2 files checksummed; reader A-20261201-182037-14dd0ae id_slice.py on P0, ID2, P2p; slice/fig_id_slice.png looked at) - 10:22 PST
+- ID2 (i) HOLDS (at the lower edge): the ID deposit at the peak at mesh 128 / lattice 128 is 1.4644 rho_m (predicted
+  [1.464, 1.474]; P0 1.4512; target 1.4763).
+- ID2 (ii) HOLDS: the r0 = 0.30 shell's exact crunch from the slice is 53.28 (predicted [49.5, 54.0]; P0 56.83); the
+  offset-1 shell (r0 = 0.15) 52.24 (predicted [49.0, 53.5]); the central element from the ID deposit 52.63 (P0 58.70).
+  Not refuted (neither >= 55.5 nor < 48.4).
+- Together with P2p's slice (same 128 lattice on the 64 mesh: r0 = 0.30 at 46.57, deposit 1.4803): at one particle per
+  cell the deficit of the ID deposit halves from mesh 64 to mesh 128 (0.025 -> 0.012 rho_m), and at eight particles per
+  cell on the 64 mesh it is gone (+0.004). The ID part of the spherical lateness is a property of the particle lattice
+  and its deposit in the ID solve, converging with the lattice spacing; the CHECK.md 2.2 attribution holds. Whether the
+  evolution part converges is what N2 (Newton) and P2p (card) decide.
+- N2 started at 10:21 PST: A-20261201-182112-b4bcbab (ID2's 128^3 particles, 256^3 mesh, 3 threads, to eta 7.0).
