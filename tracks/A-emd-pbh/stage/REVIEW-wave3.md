@@ -600,3 +600,34 @@ No helper package ended since batch 44; this section reviews the lead's own new 
   rerun with 00014 (t = 48).
 - Card-hours: none ran. Processor runs: 3 completed or failed (smoke, c_sph, FG-1), 3 running (N-q128, P0 pair's
   N-P0, FG-2).
+
+## 19. Batch 49 (2026-12-01 morning, lead; the fresh-context check of DERIVATION_C.md applied, resolution tests started)
+
+Package reviewed: stage/G2/derivation_check/ (helper of batch 48b; CHECK.md, JOURNAL.md, scripts c1_check.py and
+p0l_check.py, runs A-20261201-142451-ca57a5d, -142506-b190f2d, -142716-8307a10). Checked from the artefacts:
+- Confirmed: the slice part of p0l_check.py, called from my own wrapper id_slice.py on P0's data (dry run in
+  scratch/A-emd-pbh/tmp/idslice_try), reproduces the checker's table: LTB crunch 56.83 / 61.45 / 69.71 / 82.55 /
+  101.65 for r0 = 0.30-1.52 on +x and 59.94 on the diagonal; ID deposit at the peak 1.45122; central crunch 49.05 (target,
+  finite-difference div v) and 58.70 (ID deposit). Not independent of the checker's code (imported), but the inputs and
+  the call are mine.
+- Confirmed by arithmetic: S1L c = (2/3) ln(6.19/3.73)/0.29636 = 1.14 and ln(7.21/3.59) gives 1.57; S1L-q with the
+  printed bracket 1.39-1.86; with the measured N-q128 bracket (29.28, 29.87]: 1.37-1.68 (1.58 interpolated).
+- Figures looked at: fig_c1_check.png (measured bars above the proxy curves; first-order line 1.02), fig_p0l_shells.png
+  (code shells turn around later and higher than LTB for r0 <= 0.91; r0 = 1.52 follows LTB; the inner shells pass the
+  centre together near tau 76), fig_p0l_centre.png (code's t = 0 E sawtooth with jumps at x = +-0.3125, +-0.625 below the
+  ID deposit; felt mass of r0 = 0.30 dips to ~0.78 near tau 12), and the a2_crossing figures of N-P0 and N-q128 (both
+  runs finished and closed this session).
+- Not confirmed (not rechecked): the trajectory reading of the shells' passage times (75.87 etc.) - taken from the
+  check; my own reader of the trajectory file was not written this session.
+- What the track does about each finding: the two table entries corrected and the S1L-q interpolated crossing named
+  (DERIVATION_C.md section 1); "about half" withdrawn for 0.1-0.5 against the code's spherical pair (sections 0, 6);
+  P0X restated as 33.5 / 23.5 per cent, "27-34" and the reading of a small coordinate Jacobian as compression withdrawn
+  (section 7); N-P0's crossing recorded as refuting my prediction; the sum 1.2-1.3 withdrawn; condition (c) not judged
+  until the lateness is explained (OPEN.md); the deposit steps asked of core (outbox b49-deposit-steps-at-root-faces);
+  the four tests of CHECK.md 2.6 written with predictions (periodic_threshold JOURNAL 09:22, 09:27) and started:
+  ID2 + P2p data (A-20261201-172359-61173d5), NB (A-20261201-172403-ac06e1b), P2p data + smoke (A-20261201-172832-0d02a5e);
+  N2 after ID2's data; P2p on a card after its smoke test.
+Card queue: q0124 (RR1) ended at its segment cap after 50 min (t 0 to 166.56, 26 finder searches from 150.5, none
+found, reason 4 each: no false acceptance; prediction (i) window starts at 168.28, not yet reached); continued in place
+as q0138. q0126 and q0130 re-queued with enough segments (q0139, q0140). continue_chain.sh now tests its dispatch with
+nrpic-queue check-dispatch, as harness/RULES.md asks.
