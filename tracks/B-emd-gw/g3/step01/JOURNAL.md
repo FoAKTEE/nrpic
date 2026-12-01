@@ -209,3 +209,26 @@ the other three. Predictions [JUDGEMENT], written while S-a runs and before any 
   reference). No departure larger than 0.045 is seen in this gauge at 1 ppc, 128^3, one seed; its
   significance (A5) needs e_N, e_M(0.014), e_M(0.028), e_seed and the eta and lapse legs (S-c, S-b,
   L1' still running or pending at this entry).
+
+## 2026-12-01 05:56 PST: A2 (the shift leg) judged (S-c B-20261201-123636-e64750e 0.2064 card-h, S-b B-20261201-123637-2834ac3 0.1944 card-h, both closed; reading B-20261201-134455-b3b4cef; step1.png looked at)
+
+- Survival (A2) HOLDS for S-c (a = 143, no guard) and S-b (t = 21.916).
+- R_rel(eta 2) = S-c/S-b: -0.199, +0.022, +0.002, -0.058, -0.038, +0.180, +0.004 at a = 4-66.
+  Eta difference R_rel(eta 2) - R_rel(eta 1): +0.0002, +0.0002, +0.0006, +0.0010, +0.0008,
+  +0.0008, -0.0017.
+- A2 first part HOLDS: max |difference| at a = 16-32 is 0.0010 (bound 0.05).
+- A2 second part FAILED: at a = 49-66 the difference is 0.0008 and 0.0017, not >= 0.06. The shift's
+  damping parameter does not move R_rel at any epoch.
+- Side reading HOLDS: the band ratio eta 2/eta 1 at equal a (corrected) is 1.0000-1.0003 for 0.014
+  to a = 132 and 0.9986-1.0003 for 0.028 (raw within 0.5 per cent), against R_s = 0.983-0.591.
+- What the gauge legs show about a relativistic departure after a = 50 (plainly) [JUDGEMENT]:
+  within the Gamma-driver family the numbers do not depend on eta (|Delta| <= 0.002 in R_rel), so
+  A2's rule (eta difference below |Delta R|/3) is met at a = 49 and 66; but against the Newtonian
+  wave reference Delta R is only +0.015 (a = 49) and -0.045 (a = 66), the significance tests of A5
+  (3e with e_M and e_seed, and the slicing leg L4) are not yet available, and eta does not probe
+  what R_s measures (zero shift against the driver: 5-41 per cent in the band after a = 50). So no
+  relativistic departure is claimed after a = 50: what is seen there is the Newtonian propagation
+  effect, with a residual of at most 0.045 in this gauge family at 1 ppc, 128^3, one seed. The lapse
+  leg (L1', q0121) was still running at this entry (42 of 89 dumps); L2/L3 are read next session.
+- Note on the test [JUDGEMENT]: eta damps the shift on the time 1/eta, long against the box's
+  dynamics only if the shift is small; a stronger shift leg would vary shift_Gamma, not eta.

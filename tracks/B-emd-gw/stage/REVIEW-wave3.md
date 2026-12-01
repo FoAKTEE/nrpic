@@ -744,9 +744,11 @@ No helper package finished since batch 45; this section reviews the batch-45 lea
   equation from zero data, as the scope assumed for A3.
 - Step 1: S-a (q0118) closed and read (B-20261201-133735-2a562a1): it survives to a = 143 and the
   driver pair S-a/gd1 follows R^{N,wave} within 0.045 at a = 4-66 (+0.179 against +0.164 at
-  a = 49). The eta and lapse legs (A2, L2, L3) need S-c, S-b, L1': see g3/step01/JOURNAL.md for
-  whether they were read in this session; otherwise the next session reads them with
-  `read_step1.py step1` (it reads only closed chains).
-- Card-hours this session: 0.21 (S-a); S-b, S-c, L1' about 0.6; M8 8-16 queued.
+  a = 49). S-c and S-b closed and read (B-20261201-134455-b3b4cef): A2 first part HOLDS (eta
+  difference <= 0.001 at a <= 32), second part FAILED (0.0008, 0.0017 at a = 49, 66, not >= 0.06):
+  eta does not move R_rel; what the track does: no departure is claimed after a = 50 (Delta R
+  +0.015, -0.045 against R^{N,wave}, A5's error terms and L4 missing); a stronger shift leg would
+  vary shift_Gamma. L1' (lapse leg) still running at session end: L2/L3 next session.
+- Card-hours this session: 0.61 (S-a, S-c, S-b); L1' about 0.2 running; M8 8-16 queued.
 - Horizon masses (0057 item 3): none in B's packages since G2 (no horizon is formed at the
   amplitudes of G3); nothing to repeat.
