@@ -1798,3 +1798,21 @@ a puncture horizon at r about 2.2 M is 1.80e-4 to 1.85e-4 below its value at (32
   (core-v0.10 writes core-v0.9's bytes without deposit_adaptive). Refuted by a larger difference.
 - (G46-4) Cost: each case below 10 min on 6 threads; no file above 100 MB written. Refuted
   otherwise (then the slice overrides did not suppress the final 3D and restart outputs).
+
+### Prediction P46 before the card run F-B12-to140 (pair alone at m/12, 21 -> 140 M; queued below)
+
+Why this run first (and not the gauge leg of PLAN 4.3): C (m/12) and A (m/16) give different fates
+(reader b46_two_res, run F-20261201-123839-a7cc457: at m/12 the members merge with each other at
+137.75 M; at m/16 m1 merges with M at 137.5 M). The m/8 member was rejected because its pair merged
+by resolution (BC-4). Whether the m/12 PAIR ALONE keeps its orbit over the same 140 M decides if C
+is an admissible second mesh at all; the pair alone at m/16 (R16n + B + B2) keeps it (first
+reading, b46: separation 4.84 M at 15 M, minimum 3.12 M, 4.85 M at 130 M, member masses 0.127). Run:
+R12 (F-20261121-153707-1eaa5d4, m/12, 0-21.06 M) continued from its restart 6 (t = 21.0599, cycle
+8087) to tlim 140, restart files every 1.5 M, with the build of R12, C, C2, B and B2 (bc-ak05-gpu,
+core-v0.5 card build: one build within the comparison, decision 0057 task rule).
+- (P46-1) No common surface to 140 M: both member finders stay at area mass 0.126-0.129.
+  Refuted by a found surface above 0.2 (then C's merger at 137.75 M is the pair's own numerical
+  decay, m/12 is not an admissible mesh for 140 M, and G2's two-mesh item has one member).
+- (P46-2) The pair's first pericentre after 21 M: minimum separation 2.9-3.3 M (m/16 alone 3.12)
+  between 65 and 90 M; separation at 130 M 4.5-5.0 M (m/16 4.85). Refuted outside either band.
+- (P46-3) Cost 8-11 card-hours, at most 12 counted segments. Refuted above 12 card-hours.
