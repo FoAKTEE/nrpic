@@ -573,3 +573,24 @@ pass all tests above.
   different sizes in (a) and zero in (b); J and T^J_ij zero in (b). Refuted by a field
   whose mesh amplitude differs from the reference at order one (a draw on a wrong degree
   of freedom, an index of the mode matrix, a field variable overwritten).
+
+## Entry 12 (10:37): outcome of T15 (three and four fields)
+
+Runs: cases core-20261201-182816-e63ff6f (the earlier mode files came out with the same
+bytes: only the new files and `cases.json` changed in the tree), simulations
+core-20261201-182918-cde81c1 (final build), reading core-20261201-183341-1798b4e. Figures
+looked at: `fig_t15_three_fields`, `fig_t15_four_fields`.
+
+| Clause | Outcome |
+|---|---|
+| lockstep against exact at most 1.5e-4 | HELD: 1.13e-4 (three fields, U = O V O^T), 1.13e-4 (four) |
+| mesh against lattice response at most 5e-5, every field | HELD: 2.7e-5, 3.0e-5, 3.2e-5 (three fields); 2.7e-5, 3.0e-5, 3.3e-5, 4.3e-5 (four); 5e-16 at t = 0 in all seven: the draws of quantum modes 2, 3, 4 are those of the Python twin on the degrees of freedom 3, 4, 5 |
+| cross power of every pair within 5e-4 of the realisation's own | HELD: 3.5e-4 (three pairs), 4.2e-4 (six pairs) |
+| expected correlations of three different sizes in (a), zero in (b) | HELD in part: pair 23 is +0.52 to +0.76, pairs 12 and 13 are both about -0.55 to -0.35 (-0.546..-0.370 and -0.560..-0.336 over the shells), so two of the three are not told apart by size; they are told apart by the per-wave-vector comparison of the line above. Zero in (b) |
+| J and T^J_ij zero in (b) | HELD: exactly 0 in every cell of the last dump |
+| shell power against the continuum field | 1.4e-5 (|n| <= 3), 5.8e-4 and 6.5e-4 (every shell), as with two fields |
+
+What this does and does not test: the field loops, the mode matrix, the draws and the
+synthesis for n = 3 and 4 with V_IJ only. The backgrounds are zero, so the gravitational
+part of M_IJ and the kicks of the metric (J, T^J_ij) with n > 2 are not exercised: next
+entry.
