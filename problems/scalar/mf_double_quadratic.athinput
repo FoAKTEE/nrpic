@@ -87,6 +87,7 @@ potential_2      = quadratic
 mass_2           = 6.30798018870278199e-01
 noise_mode_scale_2 = 1.0      # factor on quantum mode 2
 noise_tensor     = false      # true: the tensor sources beside the two fields
+noise_tensor_mode_eq = shells # shells | lattice (read with noise_tensor = true)
 noise_tensor_mode_file = mf_double_quadratic_tensor_modes.txt
 
 <problem>
