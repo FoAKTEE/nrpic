@@ -23,7 +23,8 @@ import figstyle  # noqa: E402
 
 def record(path):
     a = vlib.read_table(path)
-    return dict(t=a[:, 0], cyc=a[:, 1].astype(int), N=a[:, 2], H=a[:, 3], M=a[:, 6], Hmean=a[:, 9], Mmean=a[:, 10])
+    return dict(t=a[:, 0], cyc=a[:, 1].astype(int), N=a[:, 2], H=a[:, 3], M=a[:, 6], Hmean=a[:, 9], Mmean=a[:, 10],
+                absM=a[:, 12])
 
 
 def ratio(rec_a, rec_b, key):
@@ -71,6 +72,32 @@ def main(rundir, out):
         if os.path.exists(a) and os.path.exists(b):
             ident[m] = open(a, "rb").read() == open(b, "rb").read()
     res["release_equals_branch_records"] = ident
+    # step pair at the dumps that fall on the same time (cycle k at dt and 2k at dt/2): rms dM of both
+    pr = {}
+    if all(m in have for m in ("U32T", "U32S", "U32Td", "U32Sd")):
+        fT = {m: dumps(rundir, m) for m in ("U32T", "U32S", "U32Td", "U32Sd")}
+        tTd = []
+        for f in fT["U32Td"]:
+            with open(f, "rb") as fh:
+                fh.seek(64)
+                tTd.append(float(np.frombuffer(fh.read(8), "<f8")[0]))
+        rows_s = []
+        for i, f in enumerate(fT["U32T"]):
+            dT = vlib.read_dump(f)
+            j = int(np.argmin(np.abs(np.array(tTd) - dT["time"])))
+            if abs(tTd[j] - dT["time"]) > 1e-9 or dT["time"] == 0.0:
+                continue
+            a = rmsv(mvec(dT) - mvec(vlib.read_dump(fT["U32S"][i])))
+            b = rmsv(mvec(vlib.read_dump(fT["U32Td"][j])) - mvec(vlib.read_dump(fT["U32Sd"][j])))
+            rows_s.append(dict(t=dT["time"], dM_dt=a, dM_halfdt=b, ratio=b / a))
+        pr["step_fields"] = rows_s
+    if all(m in rec for m in ("U32Sd", "U64S")):
+        S32, S64 = rec["U32Sd"]["absM"], rec["U64S"]["absM"]
+        n = min(len(S32), len(S64))
+        sel = (rec["U64S"]["t"][:n] > 2.0)
+        pr["mesh_scalar_absM_32_over_64_after_t2"] = dict(min=float(np.min(S32[:n][sel] / S64[:n][sel])),
+                                                          max=float(np.max(S32[:n][sel] / S64[:n][sel])))
+    res["pairs"] = pr
     # absolute record levels
     lev = {}
     for m in have:
@@ -188,7 +215,7 @@ def main(rundir, out):
             ax[1].set_title("mode-set pair, 64$^3$", fontsize=9)
         fig.tight_layout()
         fig.savefig(os.path.join(out, "fig_u3_mesh.png"), dpi=150)
-    print(json.dumps(dict(record_ratios=recr, record_levels=lev), indent=1, default=float))
+    print(json.dumps(dict(record_ratios=recr, pairs=pr, ident=ident), indent=1, default=float))
     for r in fl:
         print("t %.2f MS %.2e dM1 %.2e even %.2e odd %.2e TO %.2e half/one %.3f qhA_TO %.2e corr %.3f dML/dM1 %.3f" % (
             r["t"], r["rms_MS"], r["rms_dM1"], r["rms_even"], r["rms_odd"], r["rms_MTO"], r["half_over_one"],
