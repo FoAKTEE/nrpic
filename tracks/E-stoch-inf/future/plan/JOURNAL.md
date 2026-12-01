@@ -108,3 +108,58 @@ at s = 5 and held-average errors by 4. Predictions for `f9/test_srk_ref.py` (reg
 - F9-R4 (window forcing, frozen draw): stage evaluation order 4 (>= 3.6) at s = 5 for
   lambda <= 0.25; held average order 2 (1.6-2.4); at s = 320 no pair with lambda(coarse) >= 2
   reaches order 3.
+
+## Entry 3, 2026-12-01 07:00 PST: outcomes of F3 and of the F9 reference tests; predictions for the two-field reference
+
+### F3 outcome (runs E-20261201-144726-86d8701 reading, E-20261201-145203-e0fe3ef figure and judgements;
+the first figure run E-20261201-145059-61bab9a gave the same numbers with a clipped panel title)
+
+Figure `fig_f3_momsplit.png` of E-20261201-145203-e0fe3ef looked at: per-shell r_M against k/(aH) for
+M64S and M64U, and the median over injected shells against N.
+- F3-P1 HELD: r_M / (1.5 P_Kt/P_K) - 1 at most 7.6e-6 below k_max/2 over all dumps after t = 0.
+- F3-P2 HELD: slow roll, median r_M 1.1e-5 at most for N >= 5, 5.0e-10 at the last dump (N = 8.1).
+  On super-Hubble shells r_M falls steeply with k/aH (panel a: from 1e-5 at k/aH = 1e-2 to 1e-14
+  at 3e-4, all dumps on one curve).
+- F3-P3 HELD: inflection (USR), median r_M at least 0.52 for 0 < N < 5 and of order one up to
+  N about 7 (panel c); on shells with k < 0.1 aH it is 0.5-1 from N = 3.5 to 7, i.e. the anisotropic
+  term d_j At_ij carries a share of the momentum constraint comparable with the isotropic one while
+  modes are super-Hubble during USR; it falls after the USR phase ends (1.1e-4 at N = 10).
+- F3-P4 HELD: linear momentum-constraint residual with S_i = -Pi d_i phi at most 7.7e-5 of |I|^2
+  below k_max/2 (the code's own M_i gives 7.7e-5); the sign s = +1 gives at least 3.1e-4 (and O(1)
+  at most dumps), so the sign is fixed by the data.
+What this is: a new quantitative reading (one realisation, 64^3, paper-design k range) of what
+paper B states qualitatively (PRD_v2.tex L570-572) and of the linear expectation of Artigas et al.
+(2504.05937 L375-381, L575, L620 per the kb survey: in USR the anisotropic part does not decay). Not
+yet compared with that linear prediction on the same background, not converged in mesh or box,
+not at level 2. Labels: [VERIFIED] for the numbers of the runs; the reading as "the
+separate-universe momentum constraint misses an O(1) share in USR" is [JUDGEMENT] until the linear
+comparison and a second mesh exist (PLAN.md F3).
+
+### F9 reference outcome (run E-20261201-145013-421cae9; figure rerun E-20261201-145207-75c14e8, same numbers)
+
+All 15 tests PASS; `fig_f9_ref.png` looked at.
+- F9-R1 HELD: RK4-SRA meets C1-C9 and D3a-D4d; the printed Cruces-Germani tableau fails C7 only
+  (sum beta2 c1 = +1, residual 2); reversed meets C1-C9 (it fails D4: a 3-stage scheme).
+- F9-R2 HELD: linear, strong orders EM 1.00, RK4-held 1.00, printed 1.01, reversed 2.01, RK4-SRA 1.99.
+- F9-R3 HELD: cubic, printed 1.00, reversed 1.79, RK4-SRA 1.79.
+- F9-R4 HELD: window forcing, stage evaluation order 4.00-4.01 at s = 5 (all pairs, lambda 0.25 to
+  0.03); held average 2.00; s = 20 reaches order 4 from lambda = 0.5; s = 80 errors 26, 4.9, 0.04 of
+  the solution at lambda = 3.9, 2.0, 0.98, then 1.3e-5 and 5.3e-9; s = 320 errors O(10-70) at
+  lambda >= 2. The order is lost, and the error is of the size of the answer, when lambda = s H dt
+  exceeds about 1; below 0.5 stage evaluation is fourth order. Held averaging is robust (error
+  1e-2 at lambda = 16) but second order everywhere.
+
+### Predictions for the two-field reference `mf/test_twofield.py` (before its registered run)
+
+- MF1: the Wronskian matrix W^ab = a^3 sum_I (u_I^a du_I^b* - du_I^a u_I^b*) stays i delta^ab within
+  1e-7 (DOP853, rtol 1e-10) in both cases. Refuted if above 1e-7.
+- MF2: with a decoupled massless spectator, P_R from the two-field system equals the independent
+  single-field Mukhanov-Sasaki integration within 1e-6 after crossing.
+- MF3: the spectator's P_chichi tends to (H_k/2 pi)^2 within 5 eps_k (eps_k about 0.01: expected
+  about +1-2 per cent); the phi-chi cross spectrum is zero to round-off.
+- MF4: double quadratic m2/m1 = 9, phi0 = chi0 = 2.2 (G = 1): the final P_R lies within 5 per cent of
+  the slow-roll delta-N value (H_*/2 pi)^2 16 pi^2 (phi_*^2 + chi_*^2), and P_R grows by more than a
+  factor 2 on super-Hubble scales through the turn (the heavy field dominates the energy at
+  crossing, so the adiabatic direction at crossing is mostly chi and most of the final power comes
+  from the phi fluctuation fed in at the turn: factor (phi_*^2 + chi_*^2)/chi_*^2 ~ 2 at least).
+- MF5: the multi-field kick factors reduce to the release's single-field ones for n = 1 exactly.
