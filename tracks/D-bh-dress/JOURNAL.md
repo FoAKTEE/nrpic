@@ -725,5 +725,6 @@ open: G-8-e1 when a D chain ends; the processor work of A5; G-12u's and G-8-4N's
 - stage/G3/OPEN.md written (claim by claim, card-hours); REVIEW-wave3 section 29; RISKS R30, R31.
 - Outbox: orch g3-mesh-leg-read-and-a6-reading (request). Acked: release-core-v0.10, rulings-0057, decision-0058,
   core finder-angular-grid.
-- Not done: the note section of the growth law (handed over; HANDOFF item 3).
+- Note: section "Growth law on two meshes" written in note/main.tex with the reader's figure; compiles (26 pages, pages
+  14-15 looked at); main.pdf not committed (1.34 MB); ledger rows and a note-style figure owed (HANDOFF item 3).
 open: G-8-e1 (q0128) read; A2's reader and D1*; Claim N probes; G-8-16N data and smoke test; the note section.

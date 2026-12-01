@@ -41,9 +41,12 @@ this session); `scope/SCOPE_G3.md` section 11 (A6 and the note under it); the or
    (iii) G-8-16N: data by flux_tools/esf_data.py at lattice h/2.52 (about 1.36e7 particles), processor smoke test
    with host memory (4N took 31.4 GiB) and a card-memory estimate, deck by make_g3_decks.py, prediction (P-A4: cost
    [4.5, 8]), queue (chain, cap 8, priority 2).
-3. The note section of the growth law (note/main.tex after section "Verified capability"; figure from
-   D-20261201-133352-d1a0523/legs_read.png and D-20261201-133715-bd0780f/probe_fig.png; ledger rows; registered
-   run_all; compile; read the pages). Not written this session.
+3. The note: section "Growth law on two meshes" (sec:g3) is WRITTEN in note/main.tex with Fig. fig_g3legs (a copy of
+   D-20261201-133352-d1a0523/legs_read.png); it compiles (26 pages, pages 14-15 looked at). Owed: a note script that
+   remakes the figure in the note's style (titles without criterion labels), ledger rows for every number of the
+   section (runs D-20261201-133352-d1a0523, D-20261201-124242-d313a1c, D-20261201-133715-bd0780f), a registered
+   run_all, and main.pdf: the rebuilt PDF is 1.34 MB, above this session's 1 MB commit limit, so the committed
+   main.pdf is the old build (the new one is in scratch/D-bh-dress/tmp/note_main_b46.pdf).
 4. Then Claim D at G-12u, the G3 package (CHECKLIST, EVIDENCE, nrpic-stage collect/verify/report) and its verifier.
 
 ## What this session did (batch 46)
