@@ -4001,7 +4001,7 @@ nrpic.cpp 1077-1084: the sum of a smooth distribution is second order on the lea
 Refuted by D4 jumps above 1/3 of D5's: then no option of the release removes the step and
 the answer to A's question 3 is "more particles per root cell" only.
 
-### Prediction T12 (21:24Z), scalar-field regression of the trial-merge build
+### Prediction T12 (21:23Z), scalar-field regression of the trial-merge build
 
 `analysis/noise_tensor/t_regress.py` (ten scalar decks of core-v0.10 for 12 cycles, four
 continued from a restart file), base `.work/build_cpu_v11/src/athena`, new the trial-merge
