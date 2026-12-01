@@ -144,6 +144,8 @@ add_executable(
         particles/nrpic_newton_groups.cpp
         particles/nrpic_idsolve.cpp
         particles/nrpic_accretion.cpp
+        particles/nrpic_levelface.cpp
+        particles/nrpic_depstate.cpp
         particles/nrpic_refine.cpp
         particles/nrpic_guard.cpp
         particles/nrpic_region.cpp

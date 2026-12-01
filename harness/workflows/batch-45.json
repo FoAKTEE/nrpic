@@ -1,0 +1,37 @@
+{
+ "name": "45 (2026-11-29 night)",
+ "what": "core judges the card check and makes release core-v0.10 final, then the release clerk; Track C answers its scope review, checks its horizon offline and queues the two members named; Track B amends its G3 scope and queues its first step",
+ "note": "Release core-v0.9 is on main; the candidate for core-v0.10 (branch core/deposit-restart: a run with deposit_adaptive is continued exactly from a restart file; a particle with a non-finite Lorentz factor is removed and counted) has had its card check run and is being released in this round. Rulings: coord/DECISIONS/0047 to 0056. The shared queue calls an entry done only when its jobs completed (`nrpic-queue status`); it is nearly EMPTY: what you queue starts as soon as a card is free. The week's usage is budgeted tightly: keep to the time given. Close a finished run before you analyse it; every number with its run id; prediction before every new run or analysis; figures made by registered scripts and looked at; at most 6 cores.",
+ "stages": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ]
+ ],
+ "items": [
+  {
+   "type": "core-task",
+   "key": "release-v010",
+   "fable": false,
+   "task": "Round for core without writing new source (about an hour). The release clerk follows this session. (1) The card check of the candidate for core-v0.10 has run (queue entry q0115, core-dr-card): check with sacct that its job COMPLETED, close it, judge it with tracks/core/analysis/deposit_restart/dr_card_check.py as a registered analysis (journal entry 4 of JOURNAL-deposit-restart.md has the commands and prediction K), figure looked at. If it passes: merge origin/core/deposit-restart into core/nrpic, build, the byte regression against .work/build_cpu_v09 (75 items: all identical is the prediction), the branch's tests and the quick tests; write tracks/core/RELEASE-v0.10.md final in the form of RELEASE-v0.9.md (first line: release, source commit, REGRESSION PASS, CARD CHECK PASS; no words NOT RELEASED), the changelog section core-v0.10 (the options; what changes without an option: continued runs with deposit_adaptive, and runs in which a particle would have been deposited with a non-finite Lorentz factor; not done: several ranks, a deck with a known lapse profile, the metric's overshoot at the centre), the interface document ready for the clerk (deposit_restart.md), the executables under scratch/core/exe/core_nrpic_v10/ with COMMIT, SHA256SUMS and READY; commit and push core/nrpic. If it fails: leave NOT RELEASED, write what failed, say so first in your report. (2) q0114 (core's own G2, the first job of item C2): check, close, judge C2a to C2d, queue the next member (priority 2, prediction first). (3) Track C's review asks for the surface integral of the total mass at a few extraction radii in the history of nrpic_cf runs (its horizon's area mass is 0.886 of the total with 99.8 per cent of the rest mass excised): put it on tracks/core/NEXT_SOURCE.md with the place in the source and a test, and say what exists today that Track C can use instead (an offline integral from a dump?). Records, commit, push."
+  },
+  {
+   "type": "lead",
+   "owner": "C-sidm",
+   "extra": "Extra for this session (about seventy-five minutes). The independent review of your G3 scope says: do not queue production as written (g3/scope_review/SCOPE_REVIEW.md; ruling coord/DECISIONS/0056 item 4). (1) FIRST, so that they run: the two members the review names (the 0.60 member on mesh C, 0.7 card-hours; the 0.60 member of step 1c on mesh B, 4.0 card-hours), predictions first, priority 2, the release build, the finder with its diagnostics. (2) The offline search on the restart files of the collapsed member with the processor build of core-v0.9 (<fastflow> flow = shear, polishing, trapped_tol, a start scan), prediction first: is there a trapped surface with a residual below tolerance, and what is its area mass against the total? The found surface has 0.886 of the total while 99.8 per cent of the rest mass is excised: where is the difference (the finder's surface is not the horizon; the total mass you divide by; mass still outside; the excision)? Name a cause only if a test could have refuted it. (3) Answer the three blocking items and the others with dated amendments of scope/SCOPE_G3.md, the earlier wording kept; the criterion on the collapsed mass fraction that failed as measured stays failed as written and is NOT reworded: say instead what the science claim will rest on once (2) is known. The monoenergetic family: one mesh and one seed first (ruling 0056 item 4). Commit and push before any further entry."
+  },
+  {
+   "type": "lead",
+   "owner": "B-emd-gw",
+   "extra": "Extra for this session (about seventy-five minutes). The independent review of your G3 scope says: do not queue the production set as written (g3/scope_review/SCOPE_REVIEW.md; ruling coord/DECISIONS/0054 item 5). (1) Check its three blocking findings from its artefacts with numbers of your own (the factor of the square root of the scale factor in the named estimator of the band strain, and the offset of 2^(-1/2) it puts into the measure of departure from the Newtonian prediction; that nothing in the run list separates an effect of the shift from a relativistic one; that the measure is not shown to vanish in the Newtonian limit: the linear tensor transient of conformally flat data, and the reading on the Newtonian pair of 128 cells that it could not do: run analyze.py --gw on that member), predictions first. (2) Amend scope/SCOPE_G3.md, each amendment dated and the earlier wording kept, for the blocking items, the should-change items and the notes; say plainly what the track can claim about a relativistic effect after a = 50 given the measured dependence on the gauge, and what it cannot. Commit and push before any production entry. (3) Read your run L0 (the volume lapse) if it has ended. (4) Then queue what the amended scope allows as its first step, in the order of what could end the plan: the gauge legs of the band strain may run at one particle per cell (ruling 0054 item 5); four entries at most, priority 2 for what the gate waits for."
+  },
+  {
+   "type": "clerk",
+   "version": "v0.10"
+  }
+ ]
+}
