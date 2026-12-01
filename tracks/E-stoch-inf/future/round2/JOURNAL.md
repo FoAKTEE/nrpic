@@ -103,3 +103,11 @@ Predictions:
 - Queued: q0150 E-t128-mech at 14:26 PST (production, preregistered entry-1; 0.5 card-h requested, about 10 GB);
   q0151 E-fs128-r1 at 14:35 PST (scouting; 0.9 card-h requested, wall 55 min, about 11 GB). Both priority 2 on the
   release card executable. Waiting of this owner: q0147, q0148, q0150, q0151 (four).
+
+## entry-3 (2026-12-01 14:41 PST, lead of E, batch 52): the reader for q0150, tested on q0137 first
+
+`scripts/mech.py` = the G2T verifier's u3.py with its members renamed to the 128^3 names (computation unchanged).
+Prediction for its test on q0137 (run E-20261201-153921-9bc2b1f, members USR128T and USR128S only): the record
+ratios peak at M 9.26 and H 29.1 (to the digits of the checker's reading E-20261201-185141-cfbc687, which used
+tcheck.py t9, another reader); the field decomposition is skipped (no -1, 1/2 or tensor-only member). Refuted by a
+peak off by more than 1 per cent (a reader or a time-pairing fault).
