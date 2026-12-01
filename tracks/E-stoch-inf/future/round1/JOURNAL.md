@@ -39,3 +39,8 @@ scratch/core/exe/core_noise-tensor/athena_gpu (sha256 df1e1dae..., the build of 
   cross term averages out over a shell). Refuted by a difference above 30 per cent on those shells. Not a gate
   result (decision 0061 item 1).
 - S0 outcome (11:00 PST, run E-20261201-190001-7106d73): HOLDS; sr128_s, usr128_s, the seed and the half-amplitude overrides start on the release processor build and run 2 cycles with rc = 0; no unknown parameter.
+- Queued 11:01 PST, priority 2 (shared queue; nine entries of other owners wait ahead, two cards shared FIFO
+  with another user): q0146 E-f1t-half128 (branch, scouting, 0.3 card-h requested, ~6 GB), q0147 E-f1-amp128 (release,
+  0.4, ~11 GB), q0148 E-f3c-seeds128 (release, 0.4, ~24 GB), q0149 E-f1-mesh256s (release, 1.0, ~18 GB); production
+  entries preregistered at this entry. Total requested 2.1 card-hours, about 59 GB on /data. Next (not queued: at most
+  four at a time): E-f1-mesh256h (`inputs/f1_mesh256h.list`, 1.0, ~18 GB).
