@@ -561,3 +561,6 @@ second copy of reading B (E-20261201-133534-f1d8cab) started at 05:35 from the c
   0.01 -> 0.1 = -0.00016 +- 0.00045, so A10's bound (0.0027) is met: OPEN item 3 closes.
 - Not done this session: A4 (box d phi, d Pi at N_f against the reference state; needs a pass over the dumps), the A8
   record of k000/k001 (rms(alpha - 1)), the fresh verifier. A13 therefore is not yet met (A4 is one of its items).
+- Later the same session: 12 automatic retries of preempted G3 entries (2026-11-28/29) were still "submitted"; closed
+  as stopped (none read; their members are repeated by completed runs). `nrpic-stage verify E-stoch-inf G3 --no-rerun`
+  then PASSES with cached checksums; --full not run.

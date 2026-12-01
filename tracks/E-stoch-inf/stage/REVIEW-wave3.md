@@ -860,6 +860,10 @@ No helper package finished since batch 27; this part reviews the card runs and t
 - My wrapper waited for reading A by testing "not submitted"; local runs read "running", so reading B started early:
   9 cores of this session for about ten minutes (cap 6). A second copy of reading B was stopped and closed as stopped
   (E-20261201-133534-f1d8cab). Waits on runs now test for "completed" or "failed".
+- The first cached `nrpic-stage verify` failed on 12 runs left "submitted": the automatic retries of preempted G3 batch
+  entries of 2026-11-28/29 (0-8 members each, every member repeated by a completed run). All 12 closed as stopped this
+  session (E-20261128-054038-9066caf ... E-20261129-020855-de3a7e8, g3 entry 21 runs); the rerun verify PASSES (cached
+  checksums, no rerun; 0 failed checks).
 - The finish of the first card run was split into two parallel chains by killing the first chain's shell by PID; the
   running finish completed and its manifest is committed.
 
