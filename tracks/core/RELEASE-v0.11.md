@@ -17,7 +17,7 @@ item 1).
 # Release core-v0.11: branch core/noise-tensor on top of core-v0.10
 
 Prepared and made final by the lead of core on 2026-12-01 UTC (batch 50, session
-core-lead-50; batch 48 had left this file NOT RELEASED for want of the card check). The
+core-lead-50; batch 48 had left this file unreleased for want of the card check). The
 commit of the first line is the source commit (last change of `athenak/`); `core/nrpic`
 holds it through the merge 794cf797, and `git diff 01202bb7 HEAD -- athenak python problems
 scripts` is empty at every commit of this session [VERIFIED]. Options, what changes without
