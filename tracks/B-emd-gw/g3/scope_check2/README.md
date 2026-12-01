@@ -18,9 +18,9 @@ Runs (manifests in `../../runs/<run id>/`, outputs in `scratch/B-emd-gw/<run id>
 | Run | What | Outcome |
 |---|---|---|
 | B-20261201-141215-bf0765f | own_wave.py, first attempt | FAILED in its own self-test (closed form solved a stacked 2x2), exit 1, on record |
-| B-20261201-141229-a17e8db | own_wave.py | see JOURNAL.md; figure `own_wave.png` looked at |
+| B-20261201-141229-a17e8db | own_wave.py | W-a, W-b, W-d, W-e held; W-c and W-f failed as written, not refuted; figure `own_wave.png` looked at |
 | B-20261201-141359-c3ea71b | own_band.py | G-0 to G-d held; figure `own_band.png` looked at |
-| B-20261201-142636-0c4d0c6 | own_abs.py | see JOURNAL.md; figure `own_abs.png` looked at |
+| B-20261201-142636-0c4d0c6 | own_abs.py | A-1, A-2 and the unit check held; figure `own_abs.png` looked at |
 
 How to rerun (worktree root, processors only):
 
@@ -41,7 +41,20 @@ zs1 `B-20261123-014847-f295ab4`, s028_zs `B-20261123-035002-bcc82bd`; the lead's
 `population/scripts/analyze.py` (TTBox.source, the definition of the Newtonian source) and
 `gw_diag/gwdiag/gauge.py` (the definition of the corrected strain).
 
+Result in one line: step 2 may be queued as written; its science outcome (no relativistic
+departure claimed) is fixed in advance, and R1-R5 of `CHECK.md` belong in the scope before G3-6 is
+judged.
+
 ## Requests
 
-See `CHECK.md`, section 6. To the lead of B-emd-gw (the scope is the lead's); none to core; one
-to orch only if the lead disputes the step-2 line.
+To the lead of B-emd-gw (the scope is the lead's), details in `CHECK.md` section 2:
+- R1: the reference's own error (analysis mesh 0.022 at a = 66; Newtonian particle mesh unmeasured)
+  into A5's e.
+- R2: a seed-2 Newtonian pair (processors, about 12.5 h per member on one core) beside the GR
+  seed-2 members, so that e_seed is the scatter of Delta R.
+- R3: the 64^3/128^3 pair at both amplitudes (0.1 card-h) into step 2.
+- R4: step-1 outcomes into section 13; A11 named in the pointers of sections 2 and 10.
+- R5: the expected size of the leading relativistic correction to the band, with a locator,
+  before the step-2 numbers are read.
+
+None to core. To orch only if the lead disputes the step-2 line.

@@ -66,7 +66,7 @@ R^{N,wave} stays within |Delta R| <= 0.05 at every epoch with my readers (lead: 
 reference's own spread (largest of W-a, W-b, W-c changes) is below 0.045 at a = 49 and 66 but not
 below a tenth of it.
 
-## 2026-12-01 06:20 PST: G-0 held; prediction A for the absolute band (item 3), before own_abs.py runs
+## 2026-12-01 06:16 PST (labelled 06:20 before I read the clock; commit eb5cb5af7): G-0 held; prediction A for the absolute band (item 3), before own_abs.py runs
 
 - G-0 HOLDS (B-20261201-141359-c3ea71b, first log line): plane TT waves give band/A^2 - 1 = 4e-16
   (axis mode of shell 2, q - 1 = 0) and 0 (mode (1,1,0) of shell 1, q - 2 = 0).
@@ -91,7 +91,7 @@ references of the same particles (quasi-static and wave), per amplitude and gaug
   in both gauges (G3-8's zero-shift comparison found 9-13 per cent at 6 <= a <= 20); refuted above
   30 per cent (then the normalisations differ and A-1, A-2 are void).
 
-## 2026-12-01 06:28 PST: outcomes G-a to G-d (B-20261201-141359-c3ea71b, 139 dumps, 42 with the corrected strain; own_band.png looked at)
+## 2026-12-01 06:27 PST: outcomes G-a to G-d (B-20261201-141359-c3ea71b, 139 dumps, 42 with the corrected strain; own_band.png looked at)
 
 - G-a HOLDS: R_rel of the eta-1 pair (S-a at a, gd1 at 2a; raw exact band) with my reader:
   -0.1990, +0.0219, +0.0016, -0.0593, -0.0381, +0.1791, +0.0050 at a = 4, 8, 16, 25, 32, 49, 66;
@@ -112,7 +112,7 @@ references of the same particles (quasi-static and wave), per amplitude and gaug
 - Residual against the lead's R^{N,wave} with my GR numbers: Delta R = +0.009, +0.009, +0.004,
   -0.024, -0.034, +0.015, -0.045 (the lead: +0.009, +0.008, +0.004, -0.024, -0.034, +0.015, -0.045).
 
-## 2026-12-01 06:40 PST: outcomes W-a to W-f (B-20261201-141229-a17e8db, 340 + 233 snapshots, 1388 band modes on both analysis meshes; own_wave.png looked at)
+## 2026-12-01 06:35 PST (labelled 06:40 before I read the clock): outcomes W-a to W-f (B-20261201-141229-a17e8db, 340 + 233 snapshots, 1388 band modes on both analysis meshes; own_wave.png looked at)
 
 - W-a HOLDS: my Green's-function propagation (self-test 2.4e-14) of the same source gives
   R^{N,wave} = -0.2085, +0.0126, -0.0022, -0.0353, -0.0041, +0.1636, +0.0504 at a = 4-66; minus the
@@ -143,7 +143,7 @@ references of the same particles (quasi-static and wave), per amplitude and gaug
   Not measured by any run: the Newtonian member's own particle-mesh resolution (both members ran
   with the 128^3 Fourier Poisson solver) and a second seed of the Newtonian pair.
 
-## 2026-12-01 06:42 PST: outcomes A-1, A-2 and the unit check (B-20261201-142636-0c4d0c6; own_abs.png looked at)
+## 2026-12-01 06:37 PST (labelled 06:42 before I read the clock): outcomes A-1, A-2 and the unit check (B-20261201-142636-0c4d0c6; own_abs.png looked at)
 
 h_GR/h_wave (raw exact band, 1 ppc; Newtonian wave band of the same particles, ng = 64):
 - 0.014, Gamma driver (gd1): 1.015, 1.014, 1.013, 1.005, 1.015, 1.054, 1.086, 1.043 at a = 4, 8, 16,
@@ -166,3 +166,13 @@ h_GR/h_wave (raw exact band, 1 ppc; Newtonian wave band of the same particles, n
   band, not an uncertainty of the driver's band of that size. That makes the driver band a
   well-identified coordinate observable (the one a Newtonian N-body code plus linear tensor
   propagation computes), not a gauge-invariant one.
+
+## 2026-12-01 06:40 PST: close
+
+CHECK.md written. Line: step 2 may be queued as written. B1 answered; B2 answered in part (the eta
+leg does not probe the shift's presence; the zero-shift pair bounds the shift's share in R_rel by
+0.014 only to a = 25); B3 answered (R^{N,wave} reproduced within 5e-4 by an independent
+propagation; its analysis-mesh change is 0.022 at a = 66). With A5's terms filled as stated, the
+threshold is 0.047-0.11 at a = 16-32 and 0.12-0.19 at a = 49-66 against a measured |Delta R| <= 0.045:
+step 2 cannot end in a claimed departure, only in a bound. Requests R1-R5 to the lead. No local run
+of mine is still running; nothing writes into the worktree.
