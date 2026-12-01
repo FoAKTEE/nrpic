@@ -1839,3 +1839,21 @@ x = +-0.3125 and 2.0 per cent at +-0.625).
 - Consequence (arithmetic, zeta_max 0.29636): S1L's c on a build that was never continued becomes 1.14-1.32 against
   the Newtonian 3.59-3.73 t_H (1.21-1.30 with 3.62), from 1.14-1.57. Against the code's own spherical pair
   (0.99-1.07) the triaxial excess is 0.07-0.33 in c. Condition (c) stays NOT JUDGED (decision 0061 item 7).
+
+### Outcome P2p (i), the slice of the card member (data A-20261201-172832-0d02a5e, reader A-20261201-180611-3441b3f id_slice.py; slice/fig_id_slice.png looked at) - 10:08 PST
+- P2p (i) REFUTED. With 2x2x2 particles per root cell on the SAME 64^3 mesh, the ID solve's deposit at the peak is
+  1.4803 rho_m (P0: 1.4512; continuum target 1.4763), and the exact crunch of the r0 = 0.30 shell from the slice is
+  46.57 (P0: 56.83; predicted 56.8 +- 1.5). The offset-1 shell of the finer lattice (r0 = 0.15) crunches at 44.78, the
+  r0 = 0.60 shell at 53.30 (P0: 61.45); the central element from the ID deposit at 47.30 (P0: 58.70), from the target
+  48.55 / 48.34. My premise - the ID smoothing is set by the mesh and its filter - is wrong: at fixed mesh the deposit
+  of the 1-ppc lattice loses about 0.03 rho_m over the whole peak (|x| < 1.5), the 8-ppc lattice does not (it
+  overshoots the target by 0.004 at the centre). The 16-17 per cent by which reference B of P0 is later than the
+  continuum (CHECK.md 2.2) is a particle-sampling effect of the ID solve at one particle per cell [VERIFIED as the
+  difference of the two slices; why the 1-ppc deposit is low over the whole peak is JUDGEMENT, not tested].
+- What it changes: P0L's 33.5 per cent is lateness against a reference that is itself late; against the continuum
+  central element (48.3-49.1) P0L's first crossing (75.87) is 55 per cent late. The card member P2p is now the test of
+  the evolution part with an ID that is close to the continuum.
+- Sharpened prediction P2p (ii') for the card run, written BEFORE it runs (the 09:22 (ii) stays on record): the
+  central cell's first crossing (offset-1 particles, r0 = 0.15, through the centre) on the probe's proper time at tau in
+  [47, 56] (at most 20 per cent late against its own slice's 44.8-46.6). Refuted: at or after 60 (the lateness does
+  not fall with the particle count at fixed mesh; then the mesh or the evolution, not the sampling, sets it).
