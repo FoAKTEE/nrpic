@@ -145,3 +145,34 @@ Seed 20262000, E_s = pair mean of var(zeta)/sigma_lin,s^2 - 1 (my map; DOP853 sp
   moves the box variance by 0.055 per cent, about one combined standard error of (V), and the continuum value of the
   excess is not known from one mesh. Figure fig_resolution_amp.png looked at: two parallel lines in s^2, the 160^3
   line 0.55e-3 below the 128^3 line, slopes 8.6e-5 per unit s^2 on both.
+
+## entry-6 (2026-12-01 15:52 PST): outcomes of V-P2..V-P10 (full pass E-20261201-232801-d2ee631, statistics
+E-20261201-234450-f747891); prediction for the remaining ledger rows
+
+- V-P2 HOLDS: 370 member logs, 330 complete; 128 seeds 20262000-20262127 with both signs at level 0, 16 seeds (0-15)
+  with both signs at level 2; within a level the members differ only in rng_seed and noise_mode_scale (two override
+  sets at level 0: the pilot's ten + members carry no dump_constraints=false, which changes the dump layout, not the
+  evolution); one copy of the deck file in all 330; 23 members doubled, equal sha256 of their final dumps.
+- V-P3 HOLDS: 7680 spot cells over 288 boxes, max |table - DOP853| 2.3e-11 (bar 1e-9).
+- V-P4 HOLDS, on all 288 boxes instead of one: my zeta against the track's saved float32 zeta, max 1.23e-7, rms at
+  most 1.26e-8 in every box; no box without a saved zeta of the track.
+- V-P5 HOLDS: every (T) item within 3 combined s.e. (pulls: S -0.15, K -0.69, F+(3) -1.86, F-(3) +1.12, F+(4) -1.51
+  and F-(4) -0.57 against the direct 8e6 reference, A(3) -2.12, A(4) -0.53 direct); my NR values equal the ledger's
+  to the digits quoted; the reference F+(3) at the own width comes out 1.106 Q(3) against the ledger's 1.104.
+- V-P6 HOLDS: (V) = +0.00302 +- 0.00056 (5.4 combined s.e.; the ledger 5.0 with the Gaussian s.e. 5e-4 of the
+  reference variance, mine 4.5e-4 by batch means); measured relative s.d. of the pair variance 0.00378 against the
+  Gaussian prediction 0.00389 from the lattice spectrum (3 per cent apart): the NR error of (V) is right. Pooled
+  variance and mean of box variances are the same estimator here (equal cell counts, box means removed).
+- V-P7 HOLDS: D(0.1) = +0.00316 +- 0.00019 (delta method; batch means 0.00020), D(0.05) = +0.00037 +- 0.00007, path
+  correlation 0.993; unpaired cross-check from independent streams (a6d1f26 against the pooled 8e6): +0.0039 +- 0.0008.
+- V-P8 HOLDS: d phi excess +0.00302 +- 0.00056, d varpi +0.00287 +- 0.00056, skewness pulls +0.18, +0.21.
+- V-P9 HOLDS: level 2 - level 0 over 16 pairs: variance +2.56e-4 relative, skewness +1.81e-4 +- 1.7e-6, F+(3) +0.29
+  +- 0.08 per cent, at most 1.1 per cent per pair.
+- V-P10 HOLDS: a_zeta = 6.6467e-3, pair-to-pair s.d. 8.0e-8 (1.2e-5 relative).
+Figures looked at: fig_v_variance (pairs scatter around +0.30 per cent, ref ladder 0.01 / 0.05 / 0.1 and NR),
+fig_t_pulls (all inside +-3), fig_onepoint (NR and one patch overlap to |x| = 4, both above the Gaussian on the right,
+below on the left), fig_map_checks (spot checks 4e-12 to 2e-11; track differences all at 1.2e-7 max, 1.26e-8 rms),
+fig_a4_level2 (the three excesses equal; level-2 changes in a tight cloud).
+Prediction for ledger_rows.py: rows 172 (R skewness 0.00089), 173 (mirroring gain 40.4), 175 (0.172) and the nu = 4
+pulls against the importance-sampled reference (-0.1, 0.8; A(4) -1.7) come out as in the ledger to its digits, given
+one of the two definitions of the mirroring gain matches.
