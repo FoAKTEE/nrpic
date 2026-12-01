@@ -697,7 +697,14 @@ difference.
 
 The edit of entry 32 did not apply: my replacement script stopped at its first assertion (a docstring string copied
 without its closing parenthesis), so commit cb45f8470 holds only the journal entry, not the fix its message names, and
-R19 (E-20261201-170354-cb45f84) ran the sources of R18. Read as a repeat: its ledger.csv and fig_g3_ladder.png are
-byte-identical to R18's (checked), so R19 is a reproducibility rerun of R18 and nothing else. The fix is applied now
+R19 (E-20261201-170354-cb45f84) ran the sources of R18. Read as a repeat: its fig_g3_ladder.png is byte-identical to
+R18's and its ledger.csv equal up to its own run id in the self-referencing rows (checked), so R19 is a reproducibility rerun of R18 and nothing else. The fix is applied now
 (schem_ladder_g3.py: level 2 "16 mirrored pairs", outcome "reported, tails move little", legend "fixed in advance /
 reported"; caption of Fig. 16). Entry 32's predictions are carried unchanged to R20.
+
+## Entry 34 (2026-12-01 09:10 PST, lead of E, batch 48): outcome of R20 (E-20261201-170730-6636364)
+
+Entry 32's predictions hold: checks.json all true; ledger.csv equal to R18's up to the run's own id; every figure PNG
+byte-identical to R18's except fig_g3_ladder.png, which shows the three changed labels and nothing else (looked at).
+Compile clean (37 pages, no undefined references or citations, no overfull boxes); ghostscript 5.16 MB; page 13 read
+(Fig. 16 and its caption). Committed figures: fig_g3_ladder.pdf from R20; tables from R20.
