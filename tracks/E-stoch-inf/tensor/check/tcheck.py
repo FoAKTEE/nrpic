@@ -222,6 +222,36 @@ def cmd_t0(a):
     json.dump(out, open(os.path.join(a.out, "bytes.json"), "w"), indent=1)
 
 
+def cmd_t7(a):
+    """Restart: files of the continued run R against the straight run S (dumps, .modes, .tmodes by bytes; the
+    data lines of each history file of R against the lines of S with the same time and cycle)."""
+    res = dict(identical=[], differ=[], missing_in_straight=[], hist={})
+    fr = data_files(a.restarted)
+    fs_ = data_files(a.straight)
+    for rel, p in fr.items():
+        if rel.startswith("rst") or rel.endswith(".hst"):
+            continue
+        if rel not in fs_:
+            res["missing_in_straight"].append(rel)
+        elif sha(p) == sha(fs_[rel]):
+            res["identical"].append(rel)
+        else:
+            res["differ"].append(rel)
+    for rel, p in fr.items():
+        if not rel.endswith(".hst") or rel not in fs_:
+            continue
+        lr = [ln for ln in open(p).read().splitlines() if ln and not ln.startswith("#")]
+        ls = [ln for ln in open(fs_[rel]).read().splitlines() if ln and not ln.startswith("#")]
+        keys = {tuple(ln.split()[:2]): ln for ln in ls}
+        same = sum(1 for ln in lr if keys.get(tuple(ln.split()[:2])) == ln)
+        res["hist"][rel] = dict(lines_restarted=len(lr), identical_lines=same,
+                                first_time=lr[0].split()[0] if lr else None)
+    os.makedirs(a.out, exist_ok=True)
+    json.dump(res, open(os.path.join(a.out, "t7.json"), "w"), indent=1)
+    print("identical", len(res["identical"]), "differ", res["differ"], "missing", res["missing_in_straight"])
+    print(json.dumps(res["hist"], indent=1))
+
+
 # ------------------------------------------------------------------ T1: slice and kick
 def synth_slice(N, nlist, bp, bx, ep, ex, scale=1.0, mf=None):
     """gt_ij, At_ij of SPEC 8 / core 3.5 (tensor only: chi = 1, scalar At = 0)."""
@@ -858,6 +888,10 @@ def main():
     p = sub.add_parser("t1")
     p.add_argument("out")
     p.add_argument("--run", required=True)
+    p = sub.add_parser("t7")
+    p.add_argument("out")
+    p.add_argument("--straight", required=True)
+    p.add_argument("--restarted", required=True)
     p = sub.add_parser("lin")
     p.add_argument("out")
     p.add_argument("--runs", nargs="+", required=True)
@@ -885,7 +919,7 @@ def main():
     p.add_argument("--runs", nargs="+", required=True)
     p.add_argument("--labels", nargs="+", required=True)
     a = ap.parse_args()
-    dict(predict=cmd_predict, t0=cmd_t0, t1=cmd_t1, lin=cmd_lin, con=cmd_con, sc=cmd_sc, tt=cmd_tt)[a.cmd](a)
+    dict(predict=cmd_predict, t0=cmd_t0, t1=cmd_t1, t7=cmd_t7, lin=cmd_lin, con=cmd_con, sc=cmd_sc, tt=cmd_tt)[a.cmd](a)
 
 
 if __name__ == "__main__":
