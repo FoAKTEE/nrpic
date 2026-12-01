@@ -1645,3 +1645,34 @@ A2H: 1.38 in time = 1.24 in a). Measured: c = 1.45 at zeta 0.148 (A2H), 1.45-1.7
    factor, ~1.15) and earlier than GR's (34.77, 35.28]. If N-q-psi falls inside GR's bracket, the lag is the map
    between coordinate and proper lengths in the data (a cause with its coefficient from psi); if it stays at N-q,
    the lag is dynamical. Neither run uses deposit_adaptive or a card.
+
+## 2026-12-01 04:35 PST (lead of batch 46): reruns RR1-RR3 on release core-v0.10, predictions before queueing
+
+Why: decision 0056 item 2 and 0055 item 3: (b), (d) and A2Q (and A2's crossing of S1L) rest on chains continued with
+deposit_adaptive = true under v0.6 / v0.8, which did not repeat their uninterrupted evolution. Release core-v0.10 (tag
+87da91ef) writes the deposit state into the restart file (block NRPDEP01), so a chain of it continues exactly
+(coord/INTERFACES/deposit_restart.md). All three reruns use the card build /data/haiyangw/nrpic/.work/build_gpu_v10/src/athena
+and the deck peak_leak_f.athinput (= peak_leak.athinput with the finder lines of batch 34: flow = shear, 4000 flow
+iterations, polish 100, mass_tol 1e-5, diagnostics = true). Finder angular grid of all three (decision 0057 item 3):
+ntheta = 16, lmax = 8 (deck lines, unchanged). Physics, mesh, particles and seed as in the runs they repeat.
+
+- RR1 = S1L-F again (data S_mu0.3 of A-emd-pbh-20261115-155802-9a6596f), finder from t = 150, to t = 205, restart
+  every 30. Predictions [JUDGEMENT]: (i) first found row in [168.28, 170.28] (169.28 in the v0.8 run); (ii) the
+  section-3 ratio outside the found horizon at the first region row after detection in [0.46, 0.57] (0.514); (iii) area
+  mass at the first find within 5 per cent of 5.828; (iv) offline repeat of the finder on the restart file at t = 180 on
+  the grid ntheta = 32, lmax = 16 (processors, v0.10): area mass within 1 per cent of the ntheta 16 / lmax 8 value on
+  the same file. Refuted: (i) outside the window (then (b) as judged in batch 40 does not stand on v0.10), (ii) outside
+  [0.46, 0.57], (iv) a difference above 1 per cent (then every horizon mass of the track is quoted with the finer grid).
+- RR2 = S1L-q again (data S_mu0.075 of A-20261128-003940-60a3521), finder from t = 40 (deck value; v0.8 run had the
+  default flow), snapshots every 5, restart every 30, to t = 360 (36.8 t_H). Predictions: (i) first min det(dx/dq) <= 0
+  at t = 345 (bracket (340, 345], 34.77-35.28 t_H, as in v0.8) or at 350 at the latest; (ii) along z at the centre;
+  (iii) no horizon accepted to t = 360 (no false acceptance with the shear flow at quarter amplitude). Refuted: a
+  crossing at or before 340 or after 350; any found row.
+- RR3 = S1L again (data S_mu0.3), finder from t = 40, snapshots every 2.5 (v0.6 run: every 10), to t = 75.
+  Predictions: (i) first min det(dx/dq) <= 0 in (60, 70] (the v0.6 bracket, 6.19-7.21 t_H), with the finer snapshots
+  narrowing it to 2.5; (ii) no horizon accepted to t = 75. Refuted: a crossing at or before 60 or after 70; any found
+  row (S1L-F found its first horizon at 169).
+Expected effect of the fix on the crossings [JUDGEMENT]: below the bracket widths (core's test: 22 per cent in the
+largest deposit right after a continuation, 1e-3 in the smallest lapse later; batch 44 entry). A move by a whole
+snapshot interval would mean the continuation defect, not the physics, set the earlier brackets.
+Cost (v0.8 measures): RR1 ~1.1, RR2 ~2.0 (to 360), RR3 ~0.5 card-hours; priority 2.
