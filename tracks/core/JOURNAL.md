@@ -3865,7 +3865,7 @@ writes a copy of the deck with `data_format = %23.16e` in output2 and output4 an
 `deposit_fine_shape = false` (its default) in <particles>, and gives only parameters the
 deck holds on the command line. Predictions DS1-DS4 unchanged.
 
-### Candidate core-v0.12 (several scalar fields): the card check's clauses rewritten under decision 0063 item 2 (21:18Z, before q0145 has run)
+### Candidate core-v0.12 (several scalar fields): the card check's clauses rewritten under decision 0063 item 2 (21:16Z, before q0145 has run)
 
 q0145 (`core-mf-card`, entered 2026-12-01T18:25Z by the branch session, list
 `tracks/core/analysis/multi_field/card.list` on `core/multi-field`) is `waiting`, attempts 0
@@ -3913,7 +3913,7 @@ processors (entry 8 of that journal, run core-20261201-174305-7cadfe5) or listed
 Release rule for v0.12 (written before any number): every rewritten clause that is judged
 holds, or the release file's first line says HELD FOR RULING and the session stops.
 
-### Prediction K3P (21:20Z), processor counterpart of k3_dq64 to t = 1.5
+### Prediction K3P (21:16Z), processor counterpart of k3_dq64 to t = 1.5
 
 The branch's processor build `scratch/core/exe/core_multi-field/athena_cpu` (source = the
 trial merge's source, below), the card list's line `k3_dq64` with `time/tlim=1.5`, one core,
