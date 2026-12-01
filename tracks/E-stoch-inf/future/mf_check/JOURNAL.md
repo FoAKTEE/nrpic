@@ -239,3 +239,20 @@ shell has crossed at about 2.3):
   M4's 1e-2 would see a missing off-diagonal mode matrix at every shell of this deck, but only just at the least
   sensitive one; my "more than 5 per cent" FAILED AS WRITTEN for some shells (minimum 1.36e-2).
 - 64^3 not run (cost about 16 times the 32^3 run, about 4 h on one core); M4's resolution leg and M8 stay open.
+
+Outcome of entry 8 (11:55 PST; AthenaK run E-20261201-194807-9fad71f (SPoff); analysis E-20261201-195338-*, see
+CHECK.md): prediction FAILED. SPp against SPoff (one code path, spectator's quantum mode on/off) differs by the
+same amounts as SPp against the single-field twin SP1 (phi 2e-7, Pi 2.5e-6, gxx 2.5e-5, At_ij 3.7e-4 of their
+perturbations, the same numbers to three digits), far above the spec bound 10 (rms dchi)^2 = 5e-11. So the
+difference of entry 5 is the spectator's effect, not the code path, and my entry-5 hypothesis (step error of two
+integrators) is not the cause (list E will measure the path difference SPoff against SP1 directly).
+Reading [JUDGEMENT, to be tested]: the bound is mis-scaled, not the code. The spectator enters the metric at second
+order, about 4 pi (k/a)^2 dchi^2 (gradient energy), while the inflaton's own metric perturbation is first order but
+suppressed by Pi_b/H = 0.03: their ratio is about 113 dchi^2/(0.37 dphi) = 6e-4 for dchi = dphi = 2e-6 at k = 3,
+the size seen in At_ij. The spec's 10 (rms dchi)^2 compares a relative difference with an absolute square.
+
+## Entry 9 (11:56 PST): prediction of list G (is the spectator's effect second order?)
+
+SP2x = SP with `noise_mode_scale_2 = 2`. If the spectator acts on the inflaton sector at second order only, the
+difference SP2x - SPoff is 4.00 +- 0.05 times SPp - SPoff for every inflaton-sector field at every dump t >= 0.5
+(core's T4: 4.0000 at scales 200/100). Refuted if the ratio is near 2 (first order) or wanders.

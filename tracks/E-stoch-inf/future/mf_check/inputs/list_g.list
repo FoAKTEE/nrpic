@@ -1,0 +1,3 @@
+# mf_check list G (JOURNAL entry 9): SP with the spectator's quantum mode doubled: is the spectator's effect on the
+# inflaton sector second order (difference to SPoff four times that of SPp)?
+SP2x mf tracks/E-stoch-inf/future/mf_check/inputs/SPq.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/SP_modes.txt scalar_field/noise_mode_scale_2=2.0
