@@ -402,3 +402,12 @@ to N = 1.8 where ours falls after 1.8).
 - Reading [JUDGEMENT]: the early-USR deficit of the audit is mostly the realisation of the lowest modes
   (USF256's draw is on the high side), not a second discrepancy; what remains (0.78-0.86) is of the
   size of the SR end-time rows. The timing difference of the delta K peak (P1 later) is not explained.
+
+## Entry 13 (2026-12-01T16:02Z): close
+
+CHECK.md written (verdict in section 0; wording for the note in section 5; requests in section 6);
+README.md lists every run with its disk use (about 3.1 GB on /data, all processor runs). Card time: none.
+Cores: at most six of mine at once, except a development pass of band_read.py (seconds) while the six
+64^3 tests ran (recorded here). Not done: the per-cell |H|/[H] band of S4/B4 against P1's Fig. 2 (needs a
+rerun with dumps, about 30 min); P1's initial-slice construction (not in our code); more than three
+seeds. Nothing pushed (helper rule); commits path-limited to tensor/audit_check and runs/.

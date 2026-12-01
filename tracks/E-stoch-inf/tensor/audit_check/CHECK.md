@@ -10,7 +10,37 @@ stated) and are approximate.
 
 ## 0. Verdict
 
-**SECTION0**
+**The finding holds as stated for the amplitude factor, with one correction of its source and one
+qualification; the factor 2.5 in the H plateau is not left unexplained in size but is not identified.**
+
+1. Factor and source [VERIFIED]. The ratio between the real-space prefactor printed in the last line of
+   the draw recipe P1 refers to (arXiv:2502.06783, main_V2PRD.tex:881) and the normalisation that
+   reproduces P1's own spectrum is (2pi)^{3/4} = 3.969 per order in the amplitude, (2pi)^{3/2} = 15.75
+   in a variance or a second-order quantity; independent of N, box, dk and code units; not a
+   transform, box or mode-count convention (section 1; lattice check E-20261201-144208-d15fac1). The
+   prefactor is printed in 2502.06783, not in P1 itself (P1 prints only `\propto delta^(3)` and cites
+   2502.06783 for the draw); the audit's own text says so ("P2"), the work-package summary does not.
+2. Spectra and real space [VERIFIED for the lattice, JUDGEMENT for P1's figures]. Both can hold: a
+   spectrum estimated with the inverse of the generator is blind to the prefactor. In P1 they do hold
+   within P1's own figures: its SR spectrum ends at Delta = 1e-10 (the physical value), which
+   integrates to a 68 per cent width of about 2e-5, while its Fig. 2 shows 7.96e-5 (section 2).
+3. The ten rows [VERIFIED]. My reader reproduces the audit's "ours" within 1-8 per cent and its
+   9-of-10 statement (0.577-1.014, median of the nine 0.879). With pixel readings of P1, the rows to
+   which many modes contribute give P1/ours = 3.92-4.05 (late USR) and 3.86-3.92 (SR delta Pi before
+   entry): (2pi)^{3/4} within 3 per cent, sqrt(4pi) = 3.54 excluded by these rows. The SR end-time rows give 3.46-3.48
+   and the early-USR rows 2.2-2.5; the latter become 3.1-3.4 with two other random seeds (section 3),
+   so they are of the size of the realisation scatter of the lowest modes.
+4. The factor 2.5 in the H plateau [VERIFIED for our runs, JUDGEMENT for P1's value read by eye].
+   Not a reading error, not resolution, build, Courant number or backreaction level (all tested). Our
+   plateau depends on the evolution system by a factor 3.1-3.4 (BSSN above Z4c), is dominated by the
+   box mean of H and relaxes from the initial slice. Run at P1's apparent amplitude our code brackets
+   P1's 2e-11: Z4c 8.4e-12 (P1 2.4 times above), BSSN 2.8e-11 (P1 1.4 times below); the first-order M
+   plateau lands at 2.06-2.09e-5 against P1's 1.5-2e-5. So the remaining factor is of the size of the
+   Z4c-BSSN choice; P1's text does not settle which system its runs correspond to (section 4).
+5. Wording for the note (section 5): "reproduced in shape; in amplitude after dividing P1's real-space
+   values by (2pi)^{3/4}, the ratio between the prefactor printed in the draw recipe P1 cites and the
+   normalisation of P1's own spectrum; whether P1's runs used that prefactor is not stated".
+
 
 ## 1. What the texts print, and what the printed prefactor gives
 
@@ -128,9 +158,17 @@ The implied factor is not one number across the rows (pixel column):
   (flat Delta over ln 64, the n = 1 shell holds 6 modes), so two realisations differ by several per
   cent [JUDGEMENT: my estimate is about 7 per cent in the half-width]; rows 1 and 3 (and delta K) move
   together (same realisation), so they count as one.
-- USR early (rows 4, 5): 2.2-2.5, as the audit found ("1.7 times over" after the correction). Not
-  explained here. The timing differs: P1's delta K/K_b band peaks near N = 1.75-1.8, ours at N = 1.55
-  (RESULTS.md line 115; my 4.203e-7 at 1.55 against 4.15e-7 at 1.80).
+- USR early (rows 4, 5): 2.2-2.5, as the audit found ("1.7 times over" after the correction). This is
+  mostly the realisation of the lowest modes [VERIFIED for our runs]: the noise is keyed per wave
+  vector, so a 64^3 run of the USR deck with |n| <= 16 and the same seed (U0) repeats USF256's widths
+  (8.606e-6 against 8.611e-6 for delta phi/phi_b near N = 2.06; 4.200e-7 against 4.203e-7 for delta
+  K/K_b at N = 1.55), while two other seeds (U1, U2) give widths 27-35 per cent lower (max/min over the
+  three seeds 1.42-1.53). Against U1 and U2, P1 (pixel) / (ours x 3.97) is 0.78-0.86 in these rows, as
+  in the SR end-time rows; USF256's draw is the largest of the three. Runs E-20261201-152621-a6d5ea6
+  (three seeds, 64^3, to N = 2.31), reading E-20261201-160044-bceeea9 (`fig_seeds.png` looked at).
+  Three seeds do not make a distribution; the statement is that the early-USR deficit is of the size
+  of the seed scatter, not that it is explained by it. Not explained: the timing of the delta K/K_b
+  peak (P1 near N = 1.75-1.8; ours flat from 1.55 to 1.8 and falling after, in all three seeds).
 
 
 ## 4. The factor 2.5 in the second-order H plateau
@@ -171,7 +209,6 @@ Cheapest tests not run, with their cost: the per-cell |H|/[H] band of S4/B4 agai
 panel (band about 8e-12 to 4e-11, read) needs dumps of S4/B4 (one 64^3 rerun with dumps, 30 min);
 our initial slice with P1's construction cannot be run without implementing it (core work, not asked).
 
-**SEEDS**
 
 
 ## 5. What the working note may say
@@ -196,7 +233,7 @@ and, for the constraint figure:
 > The second-order Hamiltonian plateau of paper B's Fig. 8a lies a factor of about 2.4 above ours
 > after the factor (2 pi)^{3/2} expected from the amplitude. Our plateau depends on the evolution
 > system: run at paper B's apparent amplitude, our code gives a plateau 2.5 times below paper B's with
-> the Z4c system and 1.3 times above it with BSSN (Theta frozen), so the remaining factor is of the
+> the Z4c system and 1.4 times above it with BSSN (Theta frozen), so the remaining factor is of the
 > size of this choice; paper B's text does not settle which of the two its runs correspond to.
 
 Labels: the first paragraph [VERIFIED] for the derivation, the lattice check and our numbers,
@@ -213,7 +250,8 @@ printed prefactor, that paper B's figures are wrong, or that the factor is "the"
      at 3.92-4.05 (pixel readings, this package), which excludes sqrt(4 pi) = 3.54 and so supports
      the identification with (2pi)^{3/4}; (b) "the remaining factor 2.5 in H is A11" can be upgraded
      from [JUDGEMENT] to "of the size of the Z4c-BSSN difference of our own code at P1's apparent
-     amplitude" (section 4), not to "explained"; (c) the early-USR rows: see section 4 (seed scatter).
+     amplitude" (section 4), not to "explained"; (c) the early-USR rows ("1.7 times over") are of the
+     size of the seed scatter of the lowest modes (section 3: other seeds give 0.78-0.86).
   2. AUDIT.md section 5 item 3 ("C64S with BSSN for the factor 2.5") is done here (B1, B4).
   3. The work package text and any summary that says the prefactor is printed "in paper B" should
      say "in arXiv:2502.06783, which paper B cites for its draws (PRD_v2.tex:486)".
