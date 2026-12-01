@@ -29,16 +29,28 @@ admissible mesh, as m/8 was not, and G2's two-mesh item has one member.
   bound to M at 5.9-10.3 M. Reader `stage/review_wave3/b46_two_res.py` (F-20261201-124822-9949682).
 - Newtonian phase map (F-20261201-124414-d5e5447, `b46_newton_phase.py`): fate constant within
   +-15 deg of the deck's phase; the meshes' pair phases differ by 47-94 deg at 80-120 M.
-- Finder grid (0057 item 3; F-20261201-124133-a982379, `b46_finder_grid.py`): every mass of this
-  track is on puncture_setup's grid ntheta 16, lmax 8; the grid (32, 16) gives +1.7e-4 to +1.9e-4
-  relative at 110 M (M, m1, m2); the 200-M results are in JOURNAL batch 46 (outcome G46).
+- Finder grid (0057 item 3; F-20261201-124133-a982379, figure F-20261201-132708-494b444,
+  `b46_finder_grid.py`): every mass of this track is on puncture_setup's grid ntheta 16, lmax 8;
+  the grid (32, 16) gives +1.7e-4 to +1.9e-4 relative at 110 M (M, m1, m2). NOT DONE: the 200-M
+  cases (A2 remnant, C2 merged pair; prediction G46-2). Rerun F-20261201-130045-178e763 failed:
+  one case got an outside SIGTERM (about 85 GB resident per case on a loaded machine), the next
+  was stopped by the lead at the session's end. Command for the next session (6 threads, about
+  8-12 min per case when the disk is quiet): `harness/bin/nrpic-run submit --kind scouting --gate
+  G2 --launcher local --cores 6 --purpose ... -- python3 tracks/F-hills/stage/review_wave3/
+  b46_finder_grid.py --out '$NRPIC_RUN_DIR' --threads 6 --cases A2@200:G,A2@200:F,C2@200:G,C2@200:F
+  --prior /data/haiyangw/nrpic/scratch/F-hills/F-20261201-124133-a982379/b46_finder_grid.json`
+  (check `free -g` first: at least 100 GB available).
+- Pair phase (F-20261201-130203-a828483, `b46_pair_phase.py`, PP46 met): the meshes agree on
+  the pair to about 1 deg until 40 M; the difference grows through the pair's pericentre near 75 M.
+- Clump alone: design draft `clump_alone/DESIGN.md` (core's y_c = 0.819 cluster, 1600 cluster
+  masses = 200 M_BH, about 0.7 card-hours at M/2) [JUDGEMENT]; no deck yet.
 
 ## Runs of this owner
 
 | | run id | state | read by |
 |---|---|---|---|
 | A + A2 (P1b m/16, 0-200 M) | F-20261121-203144-b2cf16b + F-20261124-210400-902c650 | closed, G1 | b46_two_res, b34_horizons, b11_passage |
-| C + C2 (P1b m/12, 0-200 M) | F-20261121-203247-961801d + F-20261126-131751-89eaff8 | closed in batch 46 (finish ran in the background; check its manifest status is `completed`) | b46_two_res |
+| C + C2 (P1b m/12, 0-200 M) | F-20261121-203247-961801d + F-20261126-131751-89eaff8 | `nrpic-run finish` was still hashing 608 GB at the session's end (pid 1858541; log scratch/F-hills/tmp/finish-C2-b46.log): if the manifest status is not `completed`, run `harness/bin/nrpic-run finish F-20261126-131751-89eaff8` again (the cache keeps what was hashed) and commit | b46_two_res |
 | B2 (pair alone m/16 to 140 M) | F-20261126-052133-10f9a5f | closed; read first in batch 46 | b46_two_res |
 | pair alone m/12 to 140 M | q0129 | waiting | P46 |
 

@@ -16,9 +16,11 @@ last-result: - C2 closed (q0113 DONE; jobs 5811-5878, 8.10 card-hours, none pree
              - Newtonian phase map F-20261201-124414-d5e5447: fate constant within +-15 deg of the
                deck's phase; a close-approach band 20 deg wide at -40..-18 deg (N46-1 and N46-3
                refuted in one clause each, N46-2 met)
-             - finder grid (0057 item 3) F-20261201-124133-a982379: at A2's 110-M file the grid
-               (32, 16) gives polished area masses +1.70e-4 (M), +1.76e-4 (m1), +1.89e-4 (m2)
-               relative above (16, 8) (G46-1 met); 200-M files: see JOURNAL batch 46
+             - finder grid (0057 item 3) F-20261201-124133-a982379, figure F-20261201-132708-494b444:
+               at A2's 110-M file the grid (32, 16) gives polished area masses +1.70e-4 (M),
+               +1.76e-4 (m1), +1.89e-4 (m2) relative above (16, 8) (G46-1 met); the 200-M cases
+               (remnant, merged pair) did not run (outside SIGTERM, then stopped): G46-2 open
+             - pair phase F-20261201-130203-a828483 (PP46 met): meshes agree to 1 deg until 40 M
              - core-v0.10 reproduces core-v0.9's polished heavy-hole mass at 110 M to 1e-10
              - C2's history has one off-schedule row at 123.281 M with rms H 1.0e-2 (asked of core)
 decision:    the gauge leg is held (its criterion lost its object); q0129 first decides whether the
@@ -27,9 +29,10 @@ card jobs:   q0129 F-B12-to140 (priority 2, waiting): pair alone at m/12 from R1
              (21.06 M) to 140 M, build bc-ak05-gpu; prediction P46; output in a new run directory
              scratch/F-hills/<run id>/ (registered at dispatch); read with b46_two_res.py (B, R12)
 next:        1. when q0129 ends: finish it, judge P46 (does the m/12 pair merge alone by 140 M?)
-             2. orch's ruling on G2's passage item; then gauge leg or the D >= 2 passage
-             3. clump alone (PLAN 4.4): design with Track C's stability sequence and core's
-                boosted/table clusters (problems/clump/), deck naming the finder grid, prediction
+             2. finder grid at 200 M (A2 remnant, C2 merged pair): rerun the four cases of
+                b46_finder_grid.py on a quiet machine or as one-cycle card jobs (G46-2)
+             3. clump alone (PLAN 4.4, clump_alone/DESIGN.md): deck, smoke test, prediction, queue;
+                then orch's ruling on the passage item (gauge leg or D >= 2)
 readers:     stage/review_wave3/b46_two_res.py, b46_newton_phase.py, b46_finder_grid.py,
              b42_finder_branches.py, b11_passage.py, b34_horizons.py
 blockers:    orch's ruling on the passage item (outbox b46-g2-passage-fates-differ-between-meshes)

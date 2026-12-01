@@ -504,3 +504,7 @@ No helper package finished since batch 42. Checked from the artefacts, not from 
   heavy hole 1.004278127108, the value F42 got with core-v0.9 (1.004278127). The status file's
   area mass column differs from the summary mass by 2.1e-7 after polishing (1.004277919):
   two quantities, not a build difference; asked of core what each column is.
+- CONFIRMED (PP46, F-20261201-130203-a828483, figure read): the pair alone at m/12 tracks m/16 to
+  0.34 deg at 20 M; the passage's phase difference grows only after 40 M.
+- NOT DONE: the finder grid at 200 M (two attempts failed: an outside SIGTERM on a loaded machine,
+  then a stop at the session's end); the 110-M results stand (G46-1 met, figure read).
