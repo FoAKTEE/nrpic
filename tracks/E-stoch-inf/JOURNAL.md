@@ -872,7 +872,8 @@ Card-hours this session: 0.
   (E-20261201-223405-1eadbed); predictions entry 2 before q0151 (E-fs128-r1). q0149 removed (four waiting at most).
   The repeat of q0146 not queued: same binary as the release card executable by sha256 (ruling requested).
 - q0146 ended (job 6024, 0.07 card-hours): run closed; T8(a) of SR128Th holds (7.09e-6, E-20261201-223206-d97fc46);
-  an unpredicted low-shell r ratio 2.2 instead of 4 recorded as open (round1 entry 2).
+  an apparent low-shell r ratio of 2.2 instead of 4 was my misreading (compared with r_ref, not with q0137's
+  member): against SR128T the ratio is 4.0000000 shell by shell (round1 entry 2, correction).
 - Failed predictions of this session: S1 (F6 members refused at start-up: nmax2 = N^2/4 violates the code's cut).
   My figure of run 222015 has a y axis 1/H* too high (plotting line; corrected in the script; mode files right).
 - DISK.md: 3.24 TB in 501 directories; 0.17 TB superseded (class A), 1.09 TB read under signed gates (class B).

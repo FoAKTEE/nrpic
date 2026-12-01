@@ -62,3 +62,8 @@ scratch/core/exe/core_noise-tensor/athena_gpu (sha256 df1e1dae..., the build of 
 - The F1 difference prediction (tensor-on minus scalar-only at s = 1 and 1/2) waits for q0147 (E-f1-amp128).
 - q0149 removed from the queue at 14:35 PST (round2 entry 2: four entries waiting at most; it returns with its
   s = 1/2 partner).
+- Correction (14:38 PST, same session): the "2.2 instead of 4" above compared SR128Th's first shell with the reference
+  r_ref, not with q0137's SR128T at the same seed. Against SR128T the per-shell ratio is 4.0000000 on the first shell
+  (0.391675/0.097919) and on the last (0.862128/0.215532) (t8card.json of E-20261201-223206-d97fc46 and
+  E-20261201-185141-cfbc687): the quartered scalar power holds shell by shell; the first shell's distance from r_ref
+  is its 3-mode sampling, the same in q0137. The open item is withdrawn.
