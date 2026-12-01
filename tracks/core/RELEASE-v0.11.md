@@ -47,6 +47,11 @@ Facts for the session that releases (checked 16:42Z):
   slice_window = false` by core, the first exercised by Track E's check (3c)); interface
   texts `noise_tensor.md` and `rng.md` section 6.2 (dof 1 and 2 in use); executables in
   `scratch/core/exe/core_nrpic_v11/` with COMMIT, SHA256SUMS, READY.
+- Wording for the interface text at the release (Track E's CHECK.md, request (ii), and message
+  of 16:34Z): `noise_tensor.md` section 7 states the odd part of M_i as "at most 1.5e-8 of
+  rms(At)/dx"; Track E shows it is an amplitude-independent rounding floor (same absolute rms
+  at s = 1, 1/2, 1e-3; 5-6 times larger on 64^3 than on 32^3; 1e-15 to 2e-14 absolute on
+  32^3; runs a2, a3, a4, a6, a7 of CHECK.md): state it as that floor, with E's run ids.
 - What the candidate does not do, to be said wherever it is used (decision 0060 item 2): at
   noise level 2 the tensor sector runs with uniform coefficients; uniform mesh and one rank;
   no tensor power per shell during the run (read from dumps).

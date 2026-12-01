@@ -213,10 +213,12 @@ session at a time (decision 0060 item 7), each with its specification from Track
      Before those two calls record `grid_default = !pin->DoesParameterExist("fastflow",
      "ntheta") || !pin->DoesParameterExist("fastflow", "lmax")`; after them, if `nh == 0 &&
      global_variable::my_rank == 0 && grid_default`, print one line to stdout (the run log),
-     for example `### WARNING fastflow: angular grid ntheta = 5, lmax = 4 (defaults); the area
-     mass of a round vacuum horizon is 0.58 per cent low on this grid at 8 cells per M (run
-     core-20261201-125949-0be431b); for a horizon mass that enters a result set ntheta = 17,
-     lmax = 16 (decision 0059 item 1)`. The text must not contain the words `Error`, `norm`,
+     for example `### WARNING fastflow: angular grid ntheta = 5, lmax = 4 (defaults); on this
+     grid the area mass of a round vacuum horizon is 0.58 per cent low at 8 cells per M (run
+     core-20261201-125949-0be431b) and that of a collapsed cluster about 11 per cent low (Track
+     C, run C-20261201-130613-5c0c582); for a horizon mass that enters a result set ntheta and
+     lmax as decision 0059 item 1 says`. (Track C's message of 2026-12-01 13:21Z: on its
+     collapsed core lmax about 32 is needed for 2e-3; the warning names no single grid.) The text must not contain the words `Error`, `norm`,
      `defect`, `L1`, `Potential` or `Acceleration`: `analysis/release/regress_v04.py` compares
      the log lines holding them (`LOGKEYS`, line 38). The `FastFlow` objects are built per
      horizon in `z4c/z4c.cpp` line 287 (`pfastflow.push_back(...)`), hence `nh == 0` for one
@@ -289,6 +291,15 @@ session at a time (decision 0060 item 7), each with its specification from Track
     `DumpIsExtended` (line 394) / `WriteDumpExtended`, options read near lines 83-99. Tests:
     absent = bytes of the release; a listed subset equals the corresponding columns of a full
     dump bit for bit; `python/nrpic/scalar_field.read_dump` reads both.
+
+13. **Minor, from Track E's check** (CHECK.md "Requests", message of 2026-12-01 16:34Z): the
+    window W of the `.tmodes` record and of the slice is computed as (1 + tanh x)/2 and loses
+    up to 2.2e-8 relative where W ~ 1e-9; 1/(1 + e^(-2x)) costs nothing. Harmless for the
+    source (it uses W' and W''), not a release blocker; changes the bytes of the record, so
+    only with the next scalar-field item and stated in its changelog. Also observed by Track
+    E, not investigated: the 32^3 slow-roll deck at about 2.5 s per cycle on one core of the
+    serial build with `hist_dcycle = con_dcycle = 1` (run E-20261201-144554-f7a5540): a
+    profile of one cycle (constraint record against evolution) before any change.
 
 Served without new source (batch 48): Track E's request 1 of PLAN section 4 ("slice only"
 for the tensor sector: the tensor part of the initial slice on, later tensor kicks off) is
