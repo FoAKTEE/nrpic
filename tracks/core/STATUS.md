@@ -32,8 +32,8 @@ next:        1. when q0136 has run: judge K1-K4 (t_card.py, JOURNAL-noise-tensor
              2. C2: reproduce h7's block count on processors (one cycle past the first regrid,
                 .work/build_cpu_v10) and fix the block model of make_c2c.sh before queueing h7
                 again with max_nmb_per_rank 2000
-             3. Track C's message 43 (finder grid on G3A-60, shear flow stalls on mesh B, ADM
-                shells): not answered yet
+             3. Track C's item (c): the shear flow ends with reason 6 on mesh B at lmax >= 8
+                (message 43 answered otherwise; finder_stop.md section 8)
              4. C6 waiver line from orch; row 4 drift reading; the oblate merge (row 3)
 blockers:    none (the release waits for the shared card queue)
 needs:       orch: q0136 is the release's only missing piece; a waiver line for four

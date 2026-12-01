@@ -51,8 +51,9 @@ executables `scratch/core/exe/core_noise-tensor/`); do not edit that worktree fr
    made final, changelog from `interfaces/CHANGELOG-v0.11-draft.md`, `noise_tensor.md` with
    E's odd-M wording, `rng.md` 6.2, `scratch/core/exe/core_nrpic_v11/`).
 3. C2: reproduce h7's 1632 blocks on processors before re-queueing it (STATUS next 2).
-4. Track C's message 43 (inbox): finder grid on its collapsed core (lmax 32 for 2e-3), the
-   shear flow stalling on mesh B, ADM in shells (a reference for NEXT_SOURCE item 0).
+4. Track C's message 43: answered (outbox `finder-grid-answer`; finder_stop.md section 8 has
+   C's converged ladder); its item (c), the shear flow ending with reason 6 on mesh B at
+   lmax >= 8, is open: read C's run C-20261201-131455-c5ea121 (flow_iterations 2000) first.
 
 ## Files to read first
 

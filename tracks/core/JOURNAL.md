@@ -3550,6 +3550,7 @@ run core-20261201-164046-e13653b); the corrected T2 criterion needed a one-line 
 a patch for the merge. (4) **core-v0.11 NOT RELEASED**: RELEASE-v0.11.md names the missing
 card check and the release steps; no merge, build or publication. (5) NEXT_SOURCE items
 9-13. (6) q0131 closed failed and judged (C2e held, C2f not judged, C2g refuted). Answer to
-Track E posted, messages 47 and 48 acknowledged; Track C's message 43 left for the next
-session. Card time used by this session: none ran. Processors: four analyses of one core,
+Track E posted, messages 47 and 48 acknowledged; Track C's message 43 answered after the
+close line was first written (finder_stop.md section 8 with C's converged ladder; card cost
+at (33,32) estimated, not timed; C's item (c) open), acknowledged. Card time used by this session: none ran. Processors: four analyses of one core,
 under two minutes in all. No local run open at close.
