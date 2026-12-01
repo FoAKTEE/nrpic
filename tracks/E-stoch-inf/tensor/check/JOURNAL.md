@@ -335,3 +335,29 @@ the key); the rerun gives the numbers below. Figures looked at: `t2/fig_lin.png`
   projection), with the total power ratio 4.000. Per shell at the end: 16.0 for |n|^2 <= 4 and the top shell, 4.0 for
   the others. The TT share of the power, 1.25e-9 at the end (stencil projector; 2.45e-9 with the continuum one), is the
   first-order leakage, the same at both amplitudes; it is a discretisation property, not physics. Mesh pair: list E.
+
+## entry-10 (2026-12-01 07:54 PST, helper tensor/check): T3 even parts with s = 0 subtracted; T9(b, c) on processors (analysis E-20261201-155311-c47f979)
+
+Runs: P0 of list E (E-20261201-154454-2897314, scale 0, tensor only, 32^3); list F (E-20261201-153133-f431df9: U32T,
+U32S, inflection deck 32^3, nmax2 = 64, Track E's mode files). Figures looked at: `con_even/fig_con.png`, `t9/fig_t9.png`.
+
+- **T3 (ii), (iv) with the s = 0 member subtracted**: E[H](1/2)/E[H](1) = 0.2483 to 0.2512 and E[M](1/2)/E[M](1) =
+  0.2481 to 0.2509 at every dump from t = 0 to t = 4.03 (H) and 5.01 (M); afterwards both even parts reach the
+  amplitude-independent floor (the +-1e-3 pair: E[H] 2e-15 to 7e-15, E[M] 2e-15 to 5e-15) and the ratio leaves the band
+  (0.27 at 4.52 for H, 0.26 at 5.55 for M, then up to 1.1). The even parts scale as s^2 wherever they exceed ten times
+  the floor [VERIFIED]. The prediction of entry 8 (0.24-0.26 after the subtraction, above the floor) holds.
+- Floors for the amendments (rms over the box, s = 1e-3 pair, any dump): O[M] 6.5e-16 at t = 0, at most 2.3e-14
+  (t = 0.54), 1.5e-15 to 5e-15 for t >= 2.5; the s = 1 pair's O[M] lies within a factor 1.3 of it at every dump.
+  O[H] - R_lin of the s = 1 pair: 3.4e-14 at t = 0, 1.6e-14 at t = 1, 2e-15 for t >= 3: the same size as the
+  s = 1e-3 pair's O[H] where its R_lin is negligible (2.3e-14 at t = 0, 1.5e-15 to 3e-15 late).
+- **T9(b) HOLDS on processors** (inflection deck, 32^3): R^NR shell spectra of the last dump with and without tensors
+  differ by at most 1.2e-6 (criterion 1e-3); rms relative change of R^NR 1.0e-6.
+- **T9(c) FAILS AS WRITTEN on processors, as predicted**: after N = 0.5 the record mean <|H|/[H]> with tensors is up to
+  7.85 times the scalar-only one (at N = 6.0) and <|M|/[M]> up to 2.06 times (at N = 0.88); core's 32^3 numbers 7.8 and
+  2.05 are reproduced with Track E's deck, mode files and reader. Cause of the H ratio [VERIFIED]: per dump H_T - H_S
+  equals the stencil residual of gt_T - gt_S (chi_b IFFT[sum_a (qh_a^2 - qq_a^2)(gt_aa)]) within 5.4e-4 of its rms at
+  t = 2.65 and 2.0e-3 at t = 5.25 (the times of the large ratio); at t = 0 the difference 3.4e-11 is not the residual
+  but the second-order -At_ij At^ij of the tensor slice (rms At ~ 5.6e-6), and at the end both are at the floor
+  (4.7e-15). The H ratio is the diagnostic's first-order truncation term on a tensor field, not a violation by the
+  evolution (Z4c's own Ricci has no such term; core's section 8). The M ratio of 2 is early (N < 1.5), where the
+  tensor's second-order terms are comparable to the scalar's (r = 0.18).
