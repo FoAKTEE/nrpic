@@ -18,8 +18,8 @@ Journals: threshold_ball/JOURNAL.md entries 19-24; periodic_threshold/JOURNAL.md
 | RR3 = S1L to t = 75, (c) | A-20261201-154523-15ee648 | DONE (job 6007, 0.38 card-hours) | A-20261201-175652-9864136: (i) HOLDS, crossing (6.19, 6.45] t_H; (ii) HOLDS, 0 of 56 searches accepted |
 | RR2 = S1L-q to t = 360, (c) | registered at dispatch | q0139 waiting (re-queued with 4 segments; was q0126 with 2) | as RR3; RR2 |
 | DL = ball d0.42, mesh B, faces at 64, (a) | registered at dispatch | q0140 waiting (re-queued with 3 segments; was q0130 with 1) | rt2a_judge.py; DL1-DL3 |
-| P2p = P0's spherical peak at twice the particles per direction, (c) | registered at dispatch | to be queued after its processor smoke test (5 segments, ~2-4 card-hours, ~10-15 GB) | p0l_check.py-style shell reader; P2p (i)-(ii) |
-| ID2 + P2p data + slice LTB, (c) | A-20261201-172359-61173d5 | running (processors, 2 cores) | id_slice.py inside; ID2 (i)-(ii) |
+| P2p = P0's spherical peak at twice the particles per direction, (c) | registered at dispatch | q0144 waiting (3 segments, ~1-1.5 card-hours, 10-30 GB); data and smoke A-20261201-172832-0d02a5e (SM1, SM2 hold; SM3 failed as written) | P2p (i) REFUTED by its slice (A-20261201-180611-3441b3f: r0 = 0.30 crunch 46.57); (ii') for the run |
+| ID2 (+ P2p data again) + slice LTB, (c) | A-20261201-172359-61173d5 | running (processors) | id_slice.py inside; ID2 (i)-(ii) |
 | NB = Newton in a box of twice the side, (c) | A-20261201-172403-ac06e1b | running (processors, 3 threads, hours) | a2_crossing.py inside; NB |
 | N2 = Newton at twice the particles per direction, (c) | after ID2's data exist | to start (processors, threaded build) | a2_crossing.py inside; N2 |
 | N-q128, Newtonian quarter control, (c) | A-20261201-124942-504bda2 | finished | (29.28, 29.87] t_H: HOLDS |

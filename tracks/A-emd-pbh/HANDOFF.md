@@ -19,10 +19,10 @@ predictions every run below is judged against); `stage/REVIEW-wave3.md` section 
 | queue | label | run id | what | predictions | reader |
 |---|---|---|---|---|---|
 | q0138 | a-rr1-s1lf-cont | A-20261201-123639-06316f0 | RR1 = S1L-F on v0.10, continued in place from peak.00006.rst (t 166.56), MAX_SEGMENTS 3, to t = 205 | periodic_threshold 04:35 RR1 (i)-(iv) | f_read.py; offline finder on the t = 180 restart file with ntheta 32, lmax 16 (iv) |
-| q0125 | a-rr3-s1l | A-20261201-154523-15ee648 (job 6007) | RR3 = S1L to 75, snapshots 2.5, 1 segment | RR3 | a2_invariant.py, a2_crossing.py |
+| q0125 | a-rr3-s1l | A-20261201-154523-15ee648 (job 6007) | RR3: DONE and closed (0.38 card-hours); read by A-20261201-175652-9864136: both predictions hold | RR3 | done |
 | q0139 | a-rr2-s1lq-4seg | registered at dispatch | RR2 = S1L-q to 360, 4 segments (replaces q0126) | RR2 | as RR3 |
 | q0140 | a-dl-faces64-3seg | registered at dispatch | DL: ball d0.42, mesh B, faces at 64, to 51, 3 segments (replaces q0130) | threshold_ball entry 23 DL1-DL3 | rt2a_judge.py (adapt the member list) |
-| (see below) | a-p2p-sph2x | registered at dispatch | P2p: P0's spherical peak at twice the particles per direction, 64^3 mesh, peak_leak.athinput, v0.10, to t = 105, 5 segments | periodic_threshold 09:22 P2p (i)-(ii) | the checker's shell method (p0l_check.py structure) on its trajectories; deposit_t0.py |
+| q0144 | a-p2p-sph2x | registered at dispatch | P2p: P0's spherical peak at 2x2x2 particles per root cell (data A-20261201-172832-0d02a5e/P2p_mu0.3), 64^3 mesh, peak_leak.athinput, v0.10, finder off, to t = 105, 3 segments, ~1-1.5 card-hours, 10-30 GB | periodic_threshold 10:06 P2p (ii') (and 09:22 (ii) on record) | a2_invariant.py --n 128 on its snapshots; shell passages from peak.traj*.bin as in derivation_check/scripts/p0l_check.py (adapt: lattice 128, tracked tags of P2p_mu0.3/track.json); compare with A-20261201-180611-3441b3f/slice/id_slice.json |
 Close each with `harness/bin/nrpic-run finish <run_id>` once `nrpic-queue status` shows it done. A chain cut between
 segments is "incomplete": continue it with `nrpic-queue add --label <x>-cont --cmd
 'tracks/A-emd-pbh/threshold_ball/scripts/continue_chain.sh <run_id> <MAX_SEGMENTS>'` then `nrpic-queue mark-done <id>`.
@@ -35,8 +35,8 @@ Segment caps: nrpic-run gives floor(gpu-hours / 59 min) segments of 50 min each;
   P2p_mu0.3 files equal those of A-20261201-172832-0d02a5e (sha256).
 - A-20261201-172403-ac06e1b (res_newton.sh NB, 3 threads, several hours): Newton in a box of side 40, 128^3 particles,
   256^3 mesh, to eta 7.0 -> NB/a2/a2.json, fig. Judge NB ([4.80, 5.10] t_H).
-- A-20261201-172832-0d02a5e (p2p_prep.sh, 1 core): P2p data + smoke (smoke/P0v10, smoke/P2p, smoke/deposit_t0/).
-  Judge SM1-SM3 of the 09:27 entry; SM2 answers core's question 2 on our side.
+- A-20261201-172832-0d02a5e (p2p_prep.sh): DONE and closed; SM1, SM2 hold, SM3 failed as written; P2p's slice read
+  by A-20261201-180611-3441b3f (P2p (i) refuted: 46.57, not 56.8).
 - N2 (NOT started unless the table above says so): `harness/bin/nrpic-run submit --kind scouting --gate G2 --package
   tracks/A-emd-pbh/periodic_threshold --cores 3 --background --purpose "..." -- env OMP_NUM_THREADS=3 bash
   tracks/A-emd-pbh/periodic_threshold/scripts/res_newton.sh N2 '$NRPIC_RUN_DIR'
