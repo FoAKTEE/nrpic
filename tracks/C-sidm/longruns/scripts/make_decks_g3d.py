@@ -12,7 +12,9 @@ From the step-1a decks (make_decks_g3a.py) of the b = 0.1 members 0.56 and 0.60 
   G3A_tmb01_Z0p6000_N1e6_s<k>_kin   0.60 on mesh A, particle seed k (2, 3)
 
 Every deck sets the finder grid `<fastflow> ntheta = lmax + 1, lmax = LMAX` (the defaults are 5
-and 4, fastflow.cpp:59-61) and nothing else of the finder changes (no start scan, no
+and 4, fastflow.cpp:59-61) and a search every FIND_EVERY_M M (2 by default; 1 in step 1a: a
+search on a fine grid costs seconds of host time, fastflow.cpp's transforms run on the host), and
+nothing else of the finder changes (no start scan, no
 trapped_tol: SCOPE_G3 0b sets trapped_tol only after 1c and 1c'). The seed decks read the
 particle file and table of the registered seed run SEEDRUN (make_ic_seeds.py --maker models)
 and set <job> rng_seed = k.
@@ -32,10 +34,14 @@ SCR = "/data/haiyangw/nrpic/scratch/C-sidm"
 SRC = {"0p5600": "G3A_tmb01_Z0p5600_N1e6_s1_kin.athinput",
        "0p6000": "G3A_tmb01_Z0p6000_N1e6_s1_kin.athinput"}
 SEED1 = {"0p5600": "C-20261128-020724-14139b1", "0p6000": "C-20261128-020724-3fb58bb"}
+EVERY = 2.0
 FINDER_OLD = "diagnostics         = true      # cc.horizon_status_0.txt: found or not, reason, iterations\n"
 
 
-def finder_grid(t, lmax, why):
+def finder_grid(t, lmax, why, every_m, cpm):
+    old = f"find_every          = {cpm}        # every 1 M at dt = M/{cpm}"
+    t = sub1(t, old, f"find_every          = {int(every_m * cpm)}        # every {every_m:g} M at dt = M/{cpm}"
+                     " (batch 46: a search on a fine grid costs more)")
     new = (FINDER_OLD + f"ntheta              = {lmax + 1}        # finder grid (defaults 5 and 4, fastflow.cpp:59-61);"
            f" {why}\nlmax                = {lmax}\n")
     return sub1(t, FINDER_OLD, new)
@@ -51,12 +57,15 @@ def deck_b56(lmax, why):
     t = open(os.path.join(INP, SRC["0p5600"])).read()
     t = sub1(t, REGION2, REGION2 + REGION3)
     for key, val in CADENCE:
+        if "find_every" in key:
+            t = sub1(t, f"{key}{val}        # every 1 M at dt = M/32", f"{key}{int(val * 2)}        # every 1 M at dt = M/64")
+            continue
         t = sub1(t, f"{key}{val}", f"{key}{int(val * 2)}")
     t = t.replace("at dt = M/32", "at dt = M/64")
     t = sub1(t, "tlim             = 600", "tlim             = 800")
     t = sub1(t, "problem          = F21 b = 0.1 thermal core G3A_tmb01_Z0p5600_N1e6_s1_kin",
              f"problem          = F21 b = 0.1 thermal core {name}")
-    t = finder_grid(t, lmax, why)
+    t = finder_grid(t, lmax, why, EVERY, 64)
     return name, head(name, "the deck of G3A-56 on mesh B (cells of M/16 inside 1.95 M), cadences doubled, "
                             f"tlim 800 M, finder grid lmax {lmax}") + t
 
@@ -71,7 +80,7 @@ def deck_seed(z, k, seedrun, lmax, why):
     t = sub1(t, "rng_seed         = 1", f"rng_seed         = {k}")
     t = sub1(t, f"problem          = F21 b = 0.1 thermal core G3A_tmb01_Z{z}_N1e6_s1_kin",
              f"problem          = F21 b = 0.1 thermal core {name}")
-    t = finder_grid(t, lmax, why)
+    t = finder_grid(t, lmax, why, EVERY, 32)
     return name, head(name, f"the deck of G3A_tmb01_Z{z}_N1e6_s1_kin with particle seed {k} "
                             f"(run {seedrun}), finder grid lmax {lmax}") + t
 
@@ -82,8 +91,11 @@ def main():
     ap.add_argument("--why", default="grid found converged offline, batch 46")
     ap.add_argument("--seedrun56", required=True)
     ap.add_argument("--seedrun60", required=True)
+    ap.add_argument("--find-every-m", type=float, default=2.0, help="finder cadence in M (1 in step 1a)")
     ap.add_argument("--check", action="store_true", help="compare with the committed decks, write nothing")
     a = ap.parse_args()
+    global EVERY
+    EVERY = a.find_every_m
     decks = [deck_b56(a.lmax, a.why)]
     for z, run in (("0p5600", a.seedrun56), ("0p6000", a.seedrun60)):
         for k in (2, 3):
