@@ -3864,3 +3864,60 @@ command line not found" (a command-line parameter must exist in its block). The 
 writes a copy of the deck with `data_format = %23.16e` in output2 and output4 and
 `deposit_fine_shape = false` (its default) in <particles>, and gives only parameters the
 deck holds on the command line. Predictions DS1-DS4 unchanged.
+
+### Candidate core-v0.12 (several scalar fields): the card check's clauses rewritten under decision 0063 item 2 (21:18Z, before q0145 has run)
+
+q0145 (`core-mf-card`, entered 2026-12-01T18:25Z by the branch session, list
+`tracks/core/analysis/multi_field/card.list` on `core/multi-field`) is `waiting`, attempts 0
+(nrpic-queue show, 21:07Z): no card output exists. Rule of 0063 item 2: a card check
+predicts card against processor; statements about the scheme belong to the processor
+battery. The earlier wording is entry 6 of `JOURNAL-multi-field.md` (branch
+`core/multi-field` 2bbc068b, 09:57 PST), kept there unchanged; quoted in short here. The
+judgement of q0145 uses the rewritten clauses below; the scheme statements are judged on
+processors (entry 8 of that journal, run core-20261201-174305-7cadfe5) or listed as open.
+
+- **K1** (`k1_ds32`). Earlier: "mesh against lattice response at most 5e-5 (processor
+  3e-5), lockstep against exact at most 1.2e-4; card against processor: rms difference of
+  phi_1, phi_2 at the last dump at most 1e-9 of their rms ... refuted by a difference above
+  1e-6." Rewritten: **K1c** card against processor (`a/ds` of 7cadfe5): rms difference of
+  phi_1, phi_2 at the last dump at most 1e-9 of their rms (refuted above 1e-6), as before;
+  **K1r** the T2 reader's numbers on the card (max mesh-against-lattice error per field,
+  max lockstep error) differ from the same reader's numbers on the processor run by at most
+  1e-6 absolute (a field difference of 1e-9 of the rms moves an error of 3e-5 by about 1e-9).
+  The bounds 5e-5 and 1.2e-4 are statements about the scheme: held on processors (entry 8,
+  T2: 2.7e-5, 2.9e-5, 1.11e-4); not a card clause.
+- **K2** (`k2_dq32t`). Already card against processor (Q_I error within 20 per cent of the
+  processor run `e/tboth` at every dump; phi_I within 1e-8 of the rms perturbation; mode
+  matrices within 1e-12 relative): unchanged.
+- **K3, K4** (`k3_dq64`, `k4_dq128`). Earlier: per-shell Q error for |n| <= 6 at most 2e-5 at
+  64^3, the ratio 64^3 over 128^3 between 1 and 64, every shell at 128^3 at most 5e-4: all
+  statements about the scheme, with no processor run of these decks (a 32^3 case takes
+  about 240 s on one core, run list of 7cadfe5; 64^3 to t = 4.5 about 16 times that, 128^3
+  about 256 times). Rewritten: **K3c** card against processor at 64^3 on the first interval:
+  the processor run of `k3_dq64` to t = 1.5 (run K3P below, branch processor build) and the
+  card's dumps at t = 0 and 1.5: phi_1, phi_2 within 1e-8 of their rms (refuted above 1e-6),
+  the per-shell Q error of the card within 1e-6 absolute of the processor's at t = 1.5.
+  **K4c** the 128^3 card run completes with every dump and record finite and its lean dump
+  holds 12 x 128^3 x 8 bytes of data (201 MB) plus its header (a statement about the card
+  build: memory and output on the card). The bounds of the earlier K3/K4 move to the
+  processor battery and are open there (no processor run at 64^3 to t = 4.5 or at 128^3;
+  Track E's M8 is the same kind of test on E's side); the card's per-shell numbers are
+  recorded, not judged.
+- **K5** (`k5_dq64p`, `k5_dq64m`). Earlier: odd parts of H and M_i at 64^3 at least 10 times
+  smaller than at 32^3 (refuted below 3): a statement about the scheme (truncation falls
+  with the mesh), compared card 64^3 against processor 32^3. Rewritten: **K5c** the card's
+  odd parts at 64^3 and t <= 1.5 equal those of a processor run of the same pair to t = 1.5
+  within 1e-6 absolute of the first-order terms - only if such a processor pair exists when
+  q0145 is judged (each about 20 min on one core); otherwise K5 is recorded, not judged, and
+  the fall with the mesh moves to the processor battery (open).
+Release rule for v0.12 (written before any number): every rewritten clause that is judged
+holds, or the release file's first line says HELD FOR RULING and the session stops.
+
+### Prediction K3P (21:20Z), processor counterpart of k3_dq64 to t = 1.5
+
+The branch's processor build `scratch/core/exe/core_multi-field/athena_cpu` (source = the
+trial merge's source, below), the card list's line `k3_dq64` with `time/tlim=1.5`, one core,
+about 20 min, two dumps (t = 0, 1.5; lean, about 12 x 64^3 x 8 = 25 MB each). Expect: runs to
+the end with exit 0; Q_I against the lockstep at t = 1.5 per shell at most 2e-5 for |n| <= 6
+on processors as well (the earlier K3 bound, now a processor statement, at an earlier time
+than the earlier clause's last dump). Refuted by a non-zero exit or by a larger error.
