@@ -1737,3 +1737,15 @@ Predictions [JUDGEMENT]:
   can is P0L's central collapse on a finer mesh or with more particles (prediction first), and the comparison of
   reference B's input with P0L's deposited t = 0 density at the centre.
 - N-P0 (part (2)) is still running (Newtonian, processors); read next session.
+
+### P0X addendum (05:17 PST; arithmetic on the registered reference A-20261121-125808-7366ccd, no new run)
+
+Reference B is built from the spectral data the run starts from (fields.bin psi, K, Ahat and the particle momenta,
+Misner-Sharp M and energy E at each tracked particle by Fourier interpolation; ltbref.py lines 18-31), not from the
+code's own deposit on its mesh. Its exact crunch times for the particles that span P0L's first-crossing cells
+(r0 = 0.30 to 0.78; corner set of the reader) are 56.8 to 61.5; P0L had not crossed when its central particle had
+lived 72. So the delay is against the exact evolution of the code's initial slice; what B does not contain is the
+re-deposit of the particles on the code's mesh (PCS/CIC with the binomial filter of the deck) that sources the
+evolved metric. That re-deposit smooths the peak and is the first suspect [JUDGEMENT]; the test that can refute it:
+the code's deposited E at t = 0 at the centre against the spectral E of the data (P0L's first E output or a one-cycle
+processor run), prediction first.

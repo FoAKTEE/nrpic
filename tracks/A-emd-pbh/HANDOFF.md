@@ -37,9 +37,10 @@ segments is "incomplete": continue it with threshold_ball/scripts/continue_chain
 ## Next, in order
 
 1. Judge what ended (above), figures looked at, outcomes in the package journals, OPEN.md updated.
-2. (c): check reference B (ltb_reference.py / ltbref.py, A-20261121-125808-7366ccd) against P0L's DEPOSITED central
-   density at t = 0 (the deposit and nfilter smooth the peak); then P0L's centre finer (mesh or particles), prediction
-   first; await the fresh-context check of DERIVATION_C.md (asked of orch, outbox b46-derivation-c-fresh-check).
+2. (c): reference B (ltbref.py, A-20261121-125808-7366ccd) is built from the SPECTRAL data, not from the code's
+   re-deposit; compare the code's deposited central E at t = 0 (P0L's first E output, or a one-cycle processor run of
+   peak_leak on P0's data) with the spectral E, prediction first; then P0L's centre finer (mesh or particles); await
+   the fresh-context check of DERIVATION_C.md (asked of orch, outbox b46-derivation-c-fresh-check).
 3. (a): build the smooth-profile bracket pair (decision 0056 item 3): prep_bh.py smooth_tophat (edge_data.sh shows the
    options) at a delta_c whose exact LTB horizon forms near t ~ 45 (exact.json of prep_bh), lattices nestA/nestB, decks
    nest16_L32_fr and nest32_L32_fr, processor smoke test, predictions; queue when fewer than four A entries wait.
