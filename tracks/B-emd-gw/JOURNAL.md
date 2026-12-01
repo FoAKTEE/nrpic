@@ -644,3 +644,31 @@ Inbox empty. Pause flag absent throughout.
 - Started `analyze.py --gw newton_s028` as the task asked (B-20261129-084952-09bf2f4, one core);
   running at session end; A3 does not wait for it.
 - Outbox 20261129T090313Z to orch. Card-hours this session: 0.
+
+## 2026-12-01 04:33-05:50 PST, lead of batch 46 (wave 3): the stranded file; step 0 on processors; M8 queued; step 1 dispatched
+
+commits 1957b7ec3..(this entry); runs B-20261201-124121-61d2b30 (running), -124332-b13d2bc,
+-124340-b919c7c, -124531-a3abc1e (failed, stopped), -124716-b4fcace, -124722-8226f3c,
+-130237-fcf6527 (failed in its figure), -131027-e015f8f; closed B-20261128-030420-33ccdca.
+- First minute: the untracked analysis_n128s028.json (output of B-20261129-084952-09bf2f4) was the
+  "worktree not clean" that held q0118-q0121 for two days (0057 item 4). Committed and pushed at
+  04:33; all four dispatched at 04:36 (jobs 5991-5994); both cards were held by another user, S-a
+  started 05:15. Ruling 0057 item 2: q0121 is the lapse leg, partner gd1 B-20261124-210431-6bf48af.
+- 256^3/8 ppc data ended (42.9 h): I1-I4 hold; M8 queued as q0127 (priority 2, chain, v0.9,
+  --gpu-hours 20, q0060's deck), predictions K1-K3 and G3-2 restated before queueing.
+- Step 0 (g3/step01/JOURNAL.md, predictions before each run): RE-R passes at realistic amplitude
+  (2e-15; the first run's 7e-12 was float64 cancellation in my synthetic fields, a cause tested);
+  N6: early band power is second order (ratio 16.4-19.5); R^{N,wave} computed per mode (after a
+  first run with an output-time bug, W0 failed, fixed): -0.208, +0.013, -0.002, -0.035, -0.004,
+  +0.164, +0.050 at a = 4-66; the GR zero-shift pair follows it at a <= 16 within 0.011 (G-early).
+  The 0.028 data at 128^3/8 ppc started (one core, 4-8 h).
+- Changed my mind about: the batch-45 constant-source transient (+0.158 at a = 16) and with it the
+  idea that a departure might first appear at a = 49-66. Per mode the transients cancel at a = 16,
+  and the a = 49 excess of the GR band (+0.179) is a propagation effect that Newtonian sources
+  produce too (+0.164). Scope A11 records this; Delta R is taken against R^{N,wave}.
+- Failed predictions on record: RE-R1/RE-R2 as written, W0 (first run), W2, W3. Held: I1-I4,
+  RE-R1', W0', W1, N6a, N6b, G-early.
+- stage/G3/CHECKLIST.md collected (all items open); REVIEW-wave3 batch 46; RISKS R36 changed, R37,
+  R38 new. Inbox: three messages of orch acknowledged (release v0.10, rulings 0057, decision 0058).
+- Card-hours this session: 0 used. Cores: up to 7 nominal for a few minutes (N6 was disk-bound at
+  under 15 per cent CPU), otherwise at most 6.

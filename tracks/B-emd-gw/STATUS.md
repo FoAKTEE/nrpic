@@ -2,45 +2,41 @@
 
 gate:        G0 PASS (2026-11-19), G1 PASS with reservations (2026-11-21), G2 PASS with
              reservations (2026-11-28, tag stage/B-emd-gw/G2-pass-20261128; decision 0051).
-             G3: scope reviewed independently (g3/scope_review, 0054 item 5: do not queue as
-             written); amended 2026-11-29 (scope/SCOPE_G3.md section 13, A1-A10, pushed
-             7e3d1bf46); step 1 queued (q0118-q0121). No G3 number exists yet.
-headline:    The band strain is now the exact per-mode band power (the files' form carried a
-             factor a and a shell weight q = 1.10-1.43). After a = 50 the track claims only
-             gauge-labelled numbers and bounds in the Gamma-driver family; no departure there
-             is called relativistic unless the shift (eta) leg shows R_rel insensitive to the
-             gauge, and even then only "in this gauge family".
-last-result: batch 45 (2026-11-29 00:46-01:10 PST), processors only, figures looked at:
-             - B1 confirmed and wider: q in the files' form (B-20261129-085431-cd54fdf); R_rel in
-               the exact band at 1 ppc -0.003, +0.026, -0.025, +0.179, +0.023 at a = 16-66;
-               R_s (exact, corrected) 0.983, 0.947, 0.768, 0.591 at a = 49-132
-               (B-20261129-085800-8eb4cc6).
-             - B2 confirmed: coordinate-time shift bracket +0.27 (a = 49), +0.58 (a = 66).
-             - B3: Newtonian 128^3 pair obeys the similarity in the band to 0.012 at a = 4-66
-               (B-20261129-085401-c5c3943); the conformally-flat linear transient (+0.158 at
-               a = 16, own ODE) is not in it; the GR band does not show it (-0.003).
-             - L0 HOLDS (volume lapse + driver, 64^3, 8 ppc, to t = 21.916; B-20261128-185816-
-               4861ad2 read in B-20261129-085851-76a4214); L0b (ii) refuted, indicative.
-             Failed predictions: K2 part 1 (form = c_f a x band), K3 (my raw-band input), K2'
-             (exact vs form/a within 0.03: 0.047 at a = 66), L0b (ii).
-running:     processors, registered, detached:
-             B-20261129-084952-09bf2f4 analyze.py --gw newton_s028 (one core; started 00:49).
-             B-20261128-030420-33ccdca initial data 256^3 at 8 ppc (one core, since 2026-11-28
-               03:04 UTC, 30-55 h).
-             cards (shared queue, priority 2, waiting at session end; queue full with 5 jobs):
-             q0118 S-a (0.028, driver from t = 0, eta 1), q0119 S-c (0.028, eta 2),
-             q0120 S-b (0.014, eta 2), q0121 L1' (0.014, volume lapse); 128^3, 1 ppc, v0.9.
-next:        1. when q0118-q0121 end: close each run, read R_rel(eta 1, eta 2) and R_l in the
-                exact band (exact_rrel.py is the model) against A2 and item 7 L2/L3
-             2. step 0 (processors): RE-R reader test; band TT power of the GR members at
-                t = 0 and a <= 4 (N6); R_rel^{N,wave} from the Newtonian source sequence; the
-                0.028 initial data at 128^3, 8 ppc (run_gr_ic.sh 128 8 --sigma1 0.028 --outer 36)
-             3. when the 256^3/8 ppc data end: I1-I4, then M8 (8-16.4 card-h); F256 after step 1
-needs:       orch: a look at scope section 13 before step 2 (outbox 20261129T090313Z); whether
-             0054 item 5 covers the lapse leg at 1 ppc (q0121).
-offers:      g3/scope_check/scripts: exact_rrel.py (R_rel in the exact band from dumps by header
-             time), newton_band.py (Newtonian near field in the band), check_b123.py (synthetic
-             R_rel test, linear tensor transient), read_l0.py; earlier: gw_diag, weyl_gauge.py,
-             analyze_gr.py, compare_legs.py; findings R25-R35
-budget:      card-hours toward G3: 0 used of 60 (decision 0051); step 1 about 0.8-1.2 queued.
-             Toward G2: 12.42 used.
+             G3 open: scope reviewed and amended (scope/SCOPE_G3.md section 13, A1-A11); step 0
+             done on processors; step 1 on cards (q0118-q0121, first job running 05:15 PST);
+             stage/G3/CHECKLIST.md collected, all items open. Not ready for review.
+headline:    The GR excess of the band strain over the Newtonian similarity at a = 49 (+0.179) is
+             matched by the Newtonian source sequence propagated by the linear tensor equation
+             (+0.164): a propagation effect, not a relativistic correction. Delta R against that
+             wave reference is -0.001 to +0.061 at a = 16-66 (members of batch 45, shifts mixed).
+             Nothing is called relativistic after a = 50; the eta and lapse legs are not yet read.
+last-result: batch 46 (2026-12-01 04:33-05:45 PST), processors, figures looked at:
+             - RE-R (A1 reader test) passes: 2e-15 (B-20261201-124722-8226f3c); first run 7e-12 was
+               float64 cancellation in my synthetic 1 + h (B-20261201-124332-b13d2bc).
+             - N6: early band power zero at t = 0, ratio 0.028/0.014 = 16.4-19.5 (second order)
+               (B-20261201-124340-b919c7c).
+             - R^{N,wave} per mode: -0.208, +0.013, -0.002, -0.035, -0.004, +0.164, +0.050 at
+               a = 4-66 (B-20261201-124716-b4fcace); R^{N,qs} reproduces K5b within 0.002.
+             - G-early: GR zero-shift pair -0.199, +0.023, +0.004, -0.074 at a = 4, 8, 16, 25,
+               following R^{N,wave} within 0.011 at a <= 16 (B-20261201-130237-fcf6527, figure in
+               B-20261201-131027-e015f8f).
+             - 256^3/8 ppc initial data: I1-I4 hold (B-20261128-030420-33ccdca, 42.9 h).
+             Failed predictions: RE-R1/RE-R2 as written (7e-12 vs 1e-12; cause tested), W0 of the
+             first R^{N,wave} run (output-time bug, fixed), W2 (transient at a = 16: -0.002, not
+             +0.06..0.20), W3 (|wave - qs| = 0.154 at a = 49, bound 0.05).
+running:     cards: q0118 S-a (job 5991, running), q0119 S-c (5992), q0120 S-b (5993),
+             q0121 L1' (5994) pending; q0127 M8 (256^3, 8 ppc, chain, 8-16 card-h) waiting.
+             processors: B-20261201-124121-61d2b30, 0.028 initial data 128^3/8 ppc (one core,
+             since 04:41 PST, 4-8 h; J1-J4 in g3/step01/JOURNAL.md).
+next:        1. close q0118-q0121 (nrpic-run finish); read_step1.py step1 and n6 on them: A2 (eta
+                difference at a <= 32 and 49-66), L2/L3 (R_l), the eta-1 driver pair against
+                R^{N,wave} (prediction 2026-12-01 05:21)
+             2. when the 0.028 128^3/8 ppc data end: J1-J4, then queue A2 (step 2) and L1 (8 ppc)
+             3. M8 when it ends: K1-K3, G3-2; the reader of section 13 (0057 item 2) before step 2
+needs:       orch: a reader who did not write section 13 checks A1-A11 before step 2 (0057 item 2);
+             note of q0127's disk (about 0.64 TB) and card time (8-16 card-h, refuted above 20).
+offers:      g3/step01/scripts/read_step1.py (step-1 reader; RE-R; N6), newton_wave.py (per-mode
+             Newtonian wave reference from any analyze.py snapshot sequence); earlier: exact_rrel.py,
+             newton_band.py, check_b123.py, gw_diag, weyl_gauge.py; findings R25-R38
+budget:      card-hours toward G3: 0 used of 60 (decision 0051); queued about 0.8 (step 1) and
+             8-16 (M8). Toward G2: 12.42 used.
