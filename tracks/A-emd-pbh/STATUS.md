@@ -20,8 +20,9 @@ last-result: batch 49 (09:15-~10:40 PST):
              - core asked about the root-face steps (b49-deposit-steps-at-root-faces + follow-up).
 cards:       q0144 P2p (new, 3 segments, ~1-1.5 card-hours, 10-30 GB); q0138 RR1 continuation; q0139 RR2 (4 segments);
              q0140 DL (3 segments). RR3 done (job 6007). Readers in HANDOFF.
-processors:  ID2 (A-20261201-172359-61173d5) and NB (A-20261201-172403-ac06e1b) running; N2 per HANDOFF. Outputs under
-             scratch/A-emd-pbh/<run_id>/ only; close each with nrpic-run finish.
+processors:  NB (A-20261201-172403-ac06e1b) and N2 (A-20261201-182112-b4bcbab) running, 3 threads each, hours. ID2
+             done: both predictions hold (deposit 1.4644, r0 = 0.30 crunch 53.28; A-20261201-182037-14dd0ae). Outputs
+             under scratch/A-emd-pbh/<run_id>/ only; close each with nrpic-run finish.
 next:        1. Judge ID2, NB, N2 and P2p (ii') against the 09:22/10:06 predictions; then name (or not) the cause of the
                 spherical lateness, split into the initial-data part and the evolution part; only then judge (c).
              2. RR1, RR2, DL as they end (RR1 (iv): offline finder 32/16 on the t = 180 restart file).

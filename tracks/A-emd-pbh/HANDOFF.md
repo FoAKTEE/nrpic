@@ -1,6 +1,6 @@
 # HANDOFF of A-emd-pbh
 
-Written for a reader with no memory, by the lead of batch 49 (wave 3), 2026-12-01 ~10:30 PST.
+Written for a reader with no memory, by the lead of batch 49 (wave 3), 2026-12-01 10:25 PST.
 
 State in three lines: G0 and G1 are signed. Gate G2 was NOT PASSED (decision 0047); the second review is limited to
 conditions (a)-(d), whose state is in stage/G2/OPEN.md: (a) NOT met, (b) not yet (RR1 continuing), (c) NOT JUDGED
@@ -56,7 +56,7 @@ Segment caps: nrpic-run gives floor(gpu-hours / 59 min) segments of 50 min each;
 | Package | State | What remains |
 |---|---|---|
 | `stage/G2/derivation_check/` | finished (CHECK.md); applied in batch 49 | its trajectory reading of shell passages not re-read by the lead |
-| `periodic_threshold/` | N-q128 holds, N-P0 refuted; ID2/NB/P2p running; RR1-RR3 queued | outcomes; N2 |
+| `periodic_threshold/` | N-q128, RR3, ID2 hold; N-P0, P0X, P2p (i) refuted; NB, N2 running; P2p, RR1, RR2 queued | outcomes of NB, N2, P2p, RR1, RR2 |
 | `threshold_ball/` | entry 23 (DL) queued (q0140), entry 24 (FG) holds | DL outcome; smooth pair |
 | `conv_ball/`, `note/`, `szekeres/` | unchanged | new results of the next review |
 
