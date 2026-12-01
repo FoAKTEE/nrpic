@@ -2,69 +2,73 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-12-01 13:25Z, batch 46, session core-lead-46): a round without AthenaK source
-change. Release core-v0.10 is on main (tag on 87da91ef). Gate G2 of core is NOT met
-(CHECKLIST 14 PASS, 4 FAIL: C1, C2, C6, C7). A separate source session of core works on
-branch `core/noise-tensor` (decision 0057 item 5, slot 7): do not touch
-`athenak/src/scalar_field/` or that branch from the lead.
-Owner: core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`.
+State (2026-12-01 16:46Z, batch 48, session core-lead-48): a round without AthenaK source
+change. Release core-v0.10 is on main (tag on 87da91ef). **core-v0.11 is NOT RELEASED**: its
+card check has not run. Gate G2 of core is NOT met (CHECKLIST 14 PASS, 4 FAIL: C1, C2, C6, C7).
+Owner: core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`. The candidate is
+branch `core/noise-tensor` (worktree `wt/core-s7`, source commit 01202bb7, head 701937c0,
+executables `scratch/core/exe/core_noise-tensor/`); do not edit that worktree from the lead.
 
-## Done in this session (journal `JOURNAL.md`, entries from 2026-12-01 12:33Z)
+## Done in this session (journal `JOURNAL.md`, entries from 2026-12-01 16:33Z)
 
-1. **q0122 (C2 second job)** closed (job 5835 COMPLETED, run core-20261129-104950-05a1a89).
-   `analysis/c2_os/c2_read.py` now reads several job directories (`--run A B`), lines n16,
-   n26, n33, n41, l7, l9, eta1, l9eta1, slopes over 18-25 M, block counts and card time from
-   the logs, judgements C2a'-C2d'. Reader run core-20261201-123725-1e1c64f (figure looked
-   at). Outcome: C2a' and C2b' hold as written, C2d' holds; but level 9 of the l9 lines
-   covers only |x_i| < 0.61 M (inside the horizon at 1.27 M; history column nmb, block model
-   reproduces 456 and 512), so C2c' (does the eta1 drift fall with the mesh) has no
-   conclusion. The eta1 drift starts before excision (19.03 M).
-2. **Third C2 job queued: q0131** (label core-c2-os3, priority 2, 0.4 card-hours, wall
-   45 min, card build `.work/build_gpu_v09`; list from set-up run
-   core-20261201-124749-e2d212e, `analysis/c2_os/make_c2c.sh`): n41eta1 (4N, eta 1) and h7
-   (radius rule `radius_1_rad 1.35, radius_1_reflevel 7` in a deck copy, because a fresh
-   start refuses a command-line name its input lacks; first set-up try
-   core-20261201-124244-6a3f30a failed on that). Prediction C2-OS3 in the journal.
-3. **V10** (decision 0057 item 1): `.work/build_cpu_v10` = `core_nrpic_v10/athena_cpu` on 75
-   of 75 items (core-20261201-123540-b455ed1, figure -125700-9e390ec); RELEASE-v0.10.md
-   section added.
-4. **Finder grid** (decision 0057 item 3): defaults ntheta 5, lmax 4 (`fastflow.cpp` 59-61).
-   Test FG on Track D's V-1L dumps (core-20261201-125949-0be431b, `analysis/finder_grid/
-   grid_probe.py`, figure looked at): area mass 0.99526, 1.00008, 1.00082, 1.00103 at (5,4),
-   (9,8), (13,12), (17,16); same surface, different area. Recommended 17/16 plus an offline
-   repeat on (21,20): `interfaces/finder_stop.md` section 8 (with the READY text for the next
-   release). Outbox to all and to orch (20261201T132241Z). NEXT_SOURCE item added (where the
-   area is lost).
-5. **OPEN.md** first section rewritten: C1, C7 (rows 3, 4), C2, C6, each with what closes it
-   and its cost; CHECKLIST C2 evidence updated.
+1. **q0136** (`core-nt-card`): waiting, never dispatched (attempts 0); first in the dispatch
+   order at 16:43Z; `wt/core-s7` is clean so the dispatcher can submit it. Not preempted:
+   no retry needed.
+2. **Track E's check** read (`tracks/E-stoch-inf/tensor/check/CHECK.md` at e857d228 on
+   `track/E-stoch-inf`): "Blocking for release core-v0.11: none" for processors; the card
+   build is not judged by it (E's own card entry q0137 = job 6006, pending).
+3. **Battery analysis rerun** (decision 0060 item 1(c)): B2 run core-20261201-163809-2415c21
+   (the corrected T2 criterion of 30590b48 raised `KeyError(0)`), B3 run
+   core-20261201-164046-e13653b with `analysis/b48/t_runs_t2_rows.patch` (flags of record:
+   all held but G), comparisons core-20261201-164025-14300f5 and -164108-98fedf5
+   (`analysis/b48/compare_summaries.py`). Scripts were exported with `git archive` from
+   701937c0 into `scratch/core/tmp/nt-701937c{,-p1}/` because the branch is not merged.
+4. **`RELEASE-v0.11.md`** written with NOT RELEASED in its first line, what is missing, the
+   facts for the release session (clean merge; code of a merge = branch source; its
+   regression run core-20261201-134705-01202bb) and the interface wording E asks for.
+5. **q0131** closed as failed (h7 exit 1: 1632 blocks at the first regrid against
+   `max_nmb_per_rank = 1000`; model of `make_c2c.sh` said 624); reader extended (lines
+   n41eta1, h7; C2e-C2g), run core-20261201-163615-9ff96e4, figure looked at: C2e held (eta1
+   drift independent of N), C2f not judged, C2g refuted.
+6. **`NEXT_SOURCE.md`** items 9-13 (finder default-grid warning; several scalar fields;
+   F9 not a source item; lean dump; W precision); answer to E posted
+   (`outbox/20261201T164507Z__to-E-stoch-inf__v011-state-and-plan-answers.md`), messages
+   47 and 48 acknowledged.
 
-## Pending
+## Run next
 
-- **q0131** waiting in the shared queue. When done: `nrpic-queue show q0131`, `sacct -j
-  <job>`, `nrpic-run finish <run id>`; add `h7` and `n41eta1` to `LINES` in `c2_read.py`
-  (and the particle count 36137 for n41eta1 in panel c; h7 is N = 9328 on the mesh axis);
-  run it with `--run` on the three job directories (core-20261129-041101-63301bc,
-  core-20261129-104950-05a1a89, and q0131's); judge C2e, C2f, C2g.
-- Next member after q0131: h8 (radius rule to level 8, model 1240 blocks, about 0.87
-  card-hours to 25 M: needs a chain or tlim 22 M), then h8eta1 if n41eta1 keeps the drift.
+1. **When q0136 has run** (`harness/bin/nrpic-queue show q0136` gives a run id and job):
+   `sacct -j <job>`; `harness/bin/nrpic-run finish <run id>`; judge K1-K4 of
+   `JOURNAL-noise-tensor.md` entry 3 with the registered reader (handoff section of that
+   journal: `t_card.py '$NRPIC_RUN_DIR' --card <card run dir> --cpu
+   /data/haiyangw/nrpic/scratch/core/core-20261201-133628-edb953a`; `t_card.py` is on the
+   branch only: export it with `git archive` as this session did, or merge first only if
+   K passes). Look at `fig_t8_ratio_128` and `fig_t9_usr_128`. If preempted: `nrpic-queue
+   retry q0136`.
+2. **If K1-K4 hold**: the release steps of `RELEASE-v0.11.md` (merge `origin/core/noise-tensor`,
+   apply `analysis/b48/t_runs_t2_rows.patch` to `analysis/noise_tensor/t_runs.py`, build,
+   75-item regression against `.work/build_cpu_v10`, branch tests and quick tests, the file
+   made final, changelog from `interfaces/CHANGELOG-v0.11-draft.md`, `noise_tensor.md` with
+   E's odd-M wording, `rng.md` 6.2, `scratch/core/exe/core_nrpic_v11/`).
+3. C2: reproduce h7's 1632 blocks on processors before re-queueing it (STATUS next 2).
+4. Track C's message 43 (inbox): finder grid on its collapsed core (lmax 32 for 2e-3), the
+   shear flow stalling on mesh B, ADM in shells (a reference for NEXT_SOURCE item 0).
 
 ## Files to read first
 
-`STATUS.md`; the last entries of `JOURNAL.md`; `stage/G2/OPEN.md` first section;
-`interfaces/finder_stop.md` section 8; `NEXT_SOURCE.md` last item.
+`STATUS.md`; `RELEASE-v0.11.md`; the last entries of `JOURNAL.md` (B2, B3, C2-OS3);
+`NEXT_SOURCE.md` section "Added in batch 48"; `git show origin/core/noise-tensor:tracks/core/JOURNAL-noise-tensor.md`
+(entries 2, 3, 5 and its handoff).
 
 ## Traps
 
-- **The radius rule and other parameters the deck lacks**: a fresh start refuses them on
-  the command line; put them into a deck copy (as `make_c2c.sh` does).
-- **num_levels does not refine the horizon** in the OS deck: the Loehner criterion refines
-  the centre; to refine the horizon use a radius rule (block model in `make_c2c.sh`).
-- **nrpic-run hashes every input file**, also 2.6 GB restart files: a local run with two of
-  them takes about 6 minutes before its directory appears. Do not start a second copy
-  (this session did by mistake and killed it by PID before it registered).
-- `nrpic-run finish` records a batch job "failed" when any member exits non-zero, also a
-  member that stops with status 3 by design; close again with `--status completed`.
-- `faces_finder/rerun_compare.py` compares `inputs.sha256` too.
-- The clock: `date -u`; write journal times from it or from commit times, not by estimate
-  (two headings of this session were first written ahead and corrected).
-  Temporary files: `scratch/core/tmp/`.
+- **The corrected T2 criterion on the branch does not run** (rows are dicts); the patch in
+  `analysis/b48/` fixes one line. Without it `t_runs.py --analyse-only` stores no T2 flag.
+- **Core's flags and Track E's verdicts use different criteria** (core's corrected
+  criteria vs. E's `TESTS.md` with proposed amendments A1-A7): quote both, do not merge them.
+- **The radius rule block model** of `make_c2c.sh` undercounts by 2.6 (h7): do not trust it
+  for `max_nmb_per_rank`.
+- **nrpic-run hashes every input file**; a local run needs a clean tree (commit journal
+  edits first). `nrpic-run finish` records a batch "failed" when any member exits non-zero.
+- **The clock**: write journal times from `date -u`, not by estimate (this session corrected
+  three headings). Temporary files: `scratch/core/tmp/`.

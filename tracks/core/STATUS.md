@@ -2,46 +2,44 @@
 
 gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 14 PASS, 4 FAIL: C1 and C7 ladder
              rows 3, 4 partial; C2 three-way convergence; C6 reproducibility package).
-             What closes each and its cost: OPEN.md, first section (rewritten in batch 46:
-             about 7.8 card-hours of the 18.5 left, about 9 h of lead time).
-             Batch 46 (2026-12-01T12:33-13:25Z): round without AthenaK source change.
-headline:    (1) C2 second job read (q0122, job 5835, closed completed; reader
-             core-20261201-123725-1e1c64f, figure looked at): particle leg n26/n33/n41
-             agrees within 2.4e-4 in the median M_AH/M (no rate); num_levels 9 refines only
-             the interior (level 9 within |x_i| < 0.61 M, horizon at 1.27 M), so the mesh leg
-             at the horizon is not tested yet and C2c' gives no conclusion; the shift-eta-1
-             drift (-5.9e-4/M) starts before excision. Third job q0131 queued (n41eta1, h7:
-             radius rule puts the horizon on level 7), prediction C2-OS3.
-             (2) V10 held: release build .work/build_cpu_v10 = core's athena_cpu on 75 of 75
-             items (core-20261201-123540-b455ed1, figure -125700-9e390ec); RELEASE-v0.10.md.
-             (3) Finder grid (0057 item 3): defaults ntheta 5, lmax 4 (fastflow.cpp 59-61)
-             under-count the area mass of a settled vacuum puncture by 0.58 per cent (same
-             surface, area 1.15 per cent low; core-20261201-125949-0be431b, figure looked at);
-             (9,8) 9.5e-4, (13,12) 2.1e-4 below (17,16). Recommended ntheta 17, lmax 16 plus
-             an offline repeat on (21,20): finder_stop.md section 8 (with READY text); posted
-             to all. FG1 refuted (I expected a round surface to be exact at any grid).
-             (4) OPEN.md first section: C1, C2, C6, C7 with closure and cost.
-last-result: FG (core-20261201-125949-0be431b); C2-OS2 (-123725-1e1c64f); V10
-             (-123540-b455ed1)
-pending:     q0131 (core-c2-os3, priority 2, 0.4 card-hours asked, card build v09, list of
-             set-up run core-20261201-124749-e2d212e) waiting: five jobs of the account were
-             in Slurm at queueing. No local run open.
-next:        1. read q0131 against C2-OS3 (c2_read.py: add h7 and n41eta1 to LINES; slope and
-                median as now); then h8 (radius rule to level 8, about 0.87 card-hours, a
-                chain or tlim 22 M) and, if n41eta1 keeps the drift, h8eta1
-             2. C6: nrpic-stage verify with the rerun on a clean export; orch's waiver line
-             3. row 4 (a) drift-rate reading without a card; then (b)
-             4. NEXT_SOURCE batch-46 item: where the finder loses area at small ntheta
-                (a check without source: (17,4) against (5,4) separates ntheta from lmax)
-             5. the oblate merge (row 3)
-blockers:    none
-needs:       orch: a waiver line for four republished-executable runs and a word on whether
-             the registered row-2 reruns retire row 2's pre-program directory (outbox
-             20261201T132241Z)
-offers:      finder_grid/grid_probe.py (offline finder on restart files for several grids);
-             c2_os/make_c2c.sh (radius rule in a deck copy); block-count model of nested AMR
-             in make_c2c.sh; core_nrpic_v10 executables
-budget:      G2 card-hours: 21.49 used, 18.51 left before q0131 (0.4 asked). This session's
-             processors (run.log times): V10 3 cores 12:36-12:50Z, C2 set-ups 1 core
-             12:42-12:47Z and 12:47-12:56Z, FG 6 cores (3 x 2 threads) 13:02-13:21Z, three
-             analyses 1 core under 1 min; at most 6 cores at a time
+             What closes each and its cost: OPEN.md, first section (batch 46).
+             Batch 48 (2026-12-01T16:33-16:46Z): round without AthenaK source change.
+headline:    (1) core-v0.11 NOT RELEASED: the card check q0136 (core-nt-card) has not been
+             dispatched (five jobs of the account in Slurm, all pending; q0136 first in the
+             dispatch order at 16:43Z). Track E's independent check names nothing blocking
+             for processors (CHECK.md at e857d228). RELEASE-v0.11.md says what is missing and
+             what the release session does; the merge would be clean (no path changed on both
+             sides; athenak/src of core/nrpic unchanged since the branch point).
+             (2) Battery analysis rerun with the corrected criteria (decision 0060 1(c)):
+             the corrected T2 criterion of 30590b48 raised KeyError (run
+             core-20261201-163809-2415c21); with a one-line row fix
+             (analysis/b48/t_runs_t2_rows.patch) run core-20261201-164046-e13653b gives the
+             flags of record: all held except G (3.84e-5 against 1e-5). Every number equals
+             the first pass except the T3/T4 aggregates (B2a, B3 held; comparisons
+             -164025-14300f5, -164108-98fedf5; figures looked at). First wordings stay failed.
+             (3) C2-OS3 (q0131, job 6000): run closed failed (h7 refused at 1632 blocks at
+             the first regrid, model 624); C2e held: the eta1 drift does not fall with N
+             (r_N 1.12); C2f not judged; C2g refuted. Reader core-20261201-163615-9ff96e4.
+             (4) NEXT_SOURCE items 9-13: finder default-grid warning (0059 item 1), several
+             scalar fields (E's SPEC_MULTIFIELD), F9 not a source item (E's scan: fourth order
+             kept at lambda 0.031-0.061), lean dump, W precision. E's "slice only" request is
+             served by noise_kick_tensor = false. Answer posted to E; messages 47, 48 acked.
+last-result: B3 (core-20261201-164046-e13653b); C2-OS3 (core-20261201-163615-9ff96e4)
+pending:     q0136 (core-nt-card, priority 2, 0.6 card-hours asked, from wt/core-s7, clean)
+             waiting; no local run open.
+next:        1. when q0136 has run: judge K1-K4 (t_card.py, JOURNAL-noise-tensor handoff);
+                if PASS, the release steps listed in RELEASE-v0.11.md
+             2. C2: reproduce h7's block count on processors (one cycle past the first regrid,
+                .work/build_cpu_v10) and fix the block model of make_c2c.sh before queueing h7
+                again with max_nmb_per_rank 2000
+             3. Track C's message 43 (finder grid on G3A-60, shear flow stalls on mesh B, ADM
+                shells): not answered yet
+             4. C6 waiver line from orch; row 4 drift reading; the oblate merge (row 3)
+blockers:    none (the release waits for the shared card queue)
+needs:       orch: q0136 is the release's only missing piece; a waiver line for four
+             republished-executable runs (outbox 20261201T132241Z)
+offers:      analysis/b48/compare_summaries.py (exact comparison of two summary.json);
+             c2_os/c2_read.py with three jobs; core_nrpic_v10 executables
+budget:      G2 card-hours: 21.49 + 0.09 (job 6000, n41eta1; h7 under a minute) used. This
+             session's processors: four analyses on one core each, under 2 minutes in all;
+             at most 1 core at a time. Disk: scratch writes under 2 MB (/data 94 per cent).

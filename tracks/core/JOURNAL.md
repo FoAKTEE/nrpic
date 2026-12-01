@@ -3540,3 +3540,16 @@ script at the merge (the release clerk or the next core session), with this run 
 - The one-line fix is not in the branch. The release clerk or the next core session
   applies `analysis/b48/t_runs_t2_rows.patch` at the merge (or commits it on the branch),
   so that `t_runs.py --analyse-only` reproduces run core-20261201-164046-e13653b.
+
+### Session close (16:46Z), batch 48
+
+Done: (1) q0136 not run (waiting, first in the dispatch order); no retry needed. (2) Track
+E's check read: nothing blocking for processors; the card build unjudged. (3) Battery
+analysis rerun with the corrected criteria, registered (B2, B2a, B3; flags of record from
+run core-20261201-164046-e13653b); the corrected T2 criterion needed a one-line fix, kept as
+a patch for the merge. (4) **core-v0.11 NOT RELEASED**: RELEASE-v0.11.md names the missing
+card check and the release steps; no merge, build or publication. (5) NEXT_SOURCE items
+9-13. (6) q0131 closed failed and judged (C2e held, C2f not judged, C2g refuted). Answer to
+Track E posted, messages 47 and 48 acknowledged; Track C's message 43 left for the next
+session. Card time used by this session: none ran. Processors: four analyses of one core,
+under two minutes in all. No local run open at close.
