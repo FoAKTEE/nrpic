@@ -43,3 +43,5 @@ tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-11-29T06:
 tracks/core/outbox/20261129T091500Z__to-C-sidm__adm-mass-on-spheres-on-the-source-list.md	2026-12-01T12:58:05Z	
 tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md	2026-12-01T12:58:05Z	
 tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md	2026-12-01T12:58:05Z	
+tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-01T13:27:40Z	
+tracks/core/outbox/20261201T132241Z__to-all__finder-angular-grid-defaults-and-recommended-values.md	2026-12-01T13:27:40Z	
