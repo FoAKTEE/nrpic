@@ -639,7 +639,7 @@ message "<scalar_field> nfields > 1 needs a uniform mesh ...", with no output fi
 Refuted by a run that starts, or by a stop with another message first (then the stop of
 several fields on a refined mesh is not what protects the user).
 
-## Entry 15 (10:47): outcome of T17; state at the end of the session
+## Entry 15 (10:44): outcome of T17; state at the end of the session
 
 T17. HELD: exit status 1, "### FATAL ERROR in scalar_field_multi.cpp <scalar_field>
 nfields > 1 needs a uniform mesh (several fields on a refined mesh are not implemented)"
