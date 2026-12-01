@@ -167,3 +167,14 @@ Rows (a: R^{N,wave}, R^{N,qs}): 4: -0.208, -0.002; 8: +0.013, -0.004; 16: -0.002
   REFUTED if |R^GR(4) - R^{N,wave}(4)| > 0.10: then the GR early band does not follow the
   Newtonian-sourced wave equation from zero data, and R^{N,wave} is not the reference for
   conformally flat GR data.
+
+## 2026-12-01 05:12 PST: outcome G-early (B-20261201-130237-fcf6527: step1.json written, then the figure failed on an empty log axis; exit 1, on record; figure from the rerun B-20261201-131027-e015f8f)
+
+Zero-shift GR pair, raw exact band, 1 ppc, 128^3: R_rel = -0.199 (a = 4), +0.023 (8), +0.004 (16),
+-0.074 (25). G-early HOLDS: a = 4 inside [-0.26, -0.16] (R^{N,wave} -0.208, difference +0.009);
+a = 8 and 16 within 0.03 of R^{N,wave} (+0.010, +0.006). The GR early band follows the Newtonian
+sources propagated by the tensor equation from zero data: R^{N,wave} is the reference for these
+conformally flat GR data. At a = 25 the zero-shift pair gives -0.074 against R^{N,wave} -0.035
+(difference -0.039, no prediction was written for a = 25); batch 45's +0.026 there mixed the shift
+gauges (0.028 zero shift, 0.014 in the driver) in the raw band and is not used (A11).
+Scope amended accordingly: `../../scope/SCOPE_G3.md` A11 (commit 29950b58f).
