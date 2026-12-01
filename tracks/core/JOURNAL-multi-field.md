@@ -574,7 +574,7 @@ pass all tests above.
   whose mesh amplitude differs from the reference at order one (a draw on a wrong degree
   of freedom, an index of the mode matrix, a field variable overwritten).
 
-## Entry 12 (10:37): outcome of T15 (three and four fields)
+## Entry 12 (10:35): outcome of T15 (three and four fields)
 
 Runs: cases core-20261201-182816-e63ff6f (the earlier mode files came out with the same
 bytes: only the new files and `cases.json` changed in the tree), simulations
@@ -595,7 +595,7 @@ synthesis for n = 3 and 4 with V_IJ only. The backgrounds are zero, so the gravi
 part of M_IJ and the kicks of the metric (J, T^J_ij) with n > 2 are not exercised: next
 entry.
 
-## Entry 13 (10:50): T16, three rolling fields coupled through gravity, prediction first
+## Entry 13 (10:36): T16, three rolling fields coupled through gravity, prediction first
 
 T15 leaves the gravitational part of M_IJ, the slice (Psi from the comoving density with
 three terms) and the kicks of Khat and At_ij (J = sum of three terms) untested for n > 2.
