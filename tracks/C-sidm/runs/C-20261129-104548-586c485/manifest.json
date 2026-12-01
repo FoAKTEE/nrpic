@@ -125,5 +125,17 @@
     "cores_busy": 0,
     "runs": 300,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md"
-  }
+  },
+  "continuations": [
+    {
+      "at": "2026-12-01T05:51:16-0800",
+      "job_id": "6001",
+      "from_restart": "/data/haiyangw/nrpic/scratch/C-sidm/C-20261129-104548-586c485/rst/cc.00054.rst",
+      "segments_used_before": 1,
+      "max_segments": 2,
+      "status_before": "FAILED",
+      "via": "harness/bin/nrpic-queue --cmd tracks/C-sidm/longruns/scripts/continue_chain.sh",
+      "reason": "continued in place: the chain ended before its tlim (segment cap or cut)"
+    }
+  ]
 }
