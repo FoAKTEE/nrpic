@@ -521,3 +521,43 @@ Predictions:
   one-patch reference and is stated so ("consistent with"; the code's window sigma = 1 lies outside the tested range,
   so this does not show which sigma the lattice corresponds to); (c) anything between is reported as undecided. The
   skewness: the paired difference of the skewness between 0.01 and 0.1 is reported against A10's bound 0.0027.
+
+## entry-21 (2026-12-01 05:52 PST, lead of E, batch 47): outcomes of entry 20 (128 pairs, level 2, R39)
+
+Runs (all registered and closed; figures looked at: fig_g3_onepoint, fig_g3_tails, fig_g3_pairs, fig_g3_level2, fig_g3_r39):
+card runs closed by `nrpic-run finish` (q0088 E-20261128-112653-f7f60b8, q0101 E-20261129-075140-3041dfa, q0102
+E-20261128-141111-8495e1b, q0103 E-20261128-220410-3c3b5c3, q0104 E-20261129-075142-e69a67b, q0105
+E-20261128-213607-27374c8, q0106 E-20261129-054521-21160eb completed; the cut first attempts E-20261128-200346-6cc90c9 and
+E-20261129-012847-ca5565d closed as stopped, not read); readings E-20261201-131800-0dc17a7 (A, 63 boxes of six earlier card
+runs) and E-20261201-132556-0445852 (B, 76 boxes of the seven above); R39 E-20261201-131547-dad2014; statistics
+E-20261201-134431-f4001b0 (`pairs/`, `level2/`, `r39/`). Two process faults, on record: (1) my wrapper waited for reading
+A by testing for the state "submitted", which a local run never has ("running"), so reading B started at 05:25:56 beside
+reading A and R39: 9 of my cores ran for about ten minutes against the cap of 6 (load average about 50 of 144); (2) a
+second copy of reading B (E-20261201-133534-f1d8cab) started at 05:35 from the corrected wrapper and was stopped by
+`nrpic-run stop` after one card run; closed as stopped, not used.
+- P20-1 HOLDS: 256 baseline boxes and 32 level-2 boxes pass every rule of entry 15 (pairs_g3 drops no pair; level 2: max
+  <|H-<H>|/[H]> 7.2e-12, max <|M|/[M]> 0.032, table spot check at most 6.5e-9, no cell with v <= 0).
+- P20-2 HOLDS (band) and (V) of entry 4 FAILS again as written, first clause: on 128 of 128 pairs sigma^2_NR/var_ref - 1 =
+  +0.00303 +- 0.00060, 5.04 combined standard errors (second clause, below 0.01, holds). NR over the lattice sum 1.00157
+  +- 0.00033. My parenthesis "3 to 5 errors" is exceeded by 0.04; the band [+0.0015, +0.0040] holds.
+- P20-3 HOLDS: (T) agrees on every item: skewness 0.019713 +- 0.000007 vs 0.01985 +- 0.00088 (-0.16), excess kurtosis
+  (-0.65), F_+(3) (-1.70), F_-(3) (+1.20), F_+(4) (-0.08), F_-(4) (+0.78), A(3) 0.0860 vs 0.0996 (-2.13), A(4) 0.204 vs
+  0.209 (-1.73 combined s.e.); entry 4's bands all hold; A5: a_zeta = 6.647e-3, a_R = 3.0e-4; mirroring gain 40.
+- P20-4 HOLDS (level 2 minus level 0, 16 pairs, mean +- s.e. over pairs): variance +2.6e-4 relative (+6.26e-5 +- 3.3e-7);
+  skewness of zeta +1.81e-4 +- 1.7e-6 (0.9 per cent of it); F_+(3) +0.29 +- 0.08 per cent, F_-(3) +0.08 +- 0.11, F_+(4)
+  -1.2 +- 0.6, F_-(4) +0.4 +- 1.1 per cent; per pair at most 1.1 per cent in F_pm(3) and 1.9e-4 in the skewness (bands
+  10 per cent and 0.02). Cell by cell the field moves more than its statistics: rms(zeta_L2 - zeta_L0) = 0.048-0.049
+  sigma_lin in every box, correlation >= 0.9988 (reported; no cause named). Cost ratio 1.10 (entry 20, C6-2 at its edge).
+- P20-5 HOLDS and decides by rule (b): with paired streams (path correlation 0.993) the one-patch variance rises from
+  sigma = 0.01 to 0.1 by D = +0.00315 +- 0.00018 of the lattice sum (17.6 paired errors), to 0.05 by +0.00037 +- 0.00006;
+  rule (a) cannot apply (D > 3 errors and > 0.0015); D is at least the NR excess minus its error (0.00315 >= 0.00243).
+  NR against the range the reference spans: this run's own values are 0.99684, 0.99721, 0.99998 (each +- 0.0012,
+  unpaired), NR 1.00157 lies 1.3 of those errors above the top; with the pooled 8e6 value at 0.01 (0.99855 +- 0.0005)
+  plus the paired D, the reference at sigma = 0.1 reads 1.00170 +- 0.0005 and NR differs from it by -0.00013 +- 0.0006.
+  Statement (entry 20 (b)): the failure of (V) lies within the coarse-graining dependence of the one-patch reference; the
+  comparison at the fixed sigma = 0.01 is not sharper than that dependence. The test could have refuted coarse-graining
+  as the cause (rule (a)) and did not [VERIFIED, runs above]. It does not show which coarse-graining the lattice
+  corresponds to (the code's window has sigma = 1, outside the tested range) [JUDGEMENT]. Skewness: paired change
+  0.01 -> 0.1 = -0.00016 +- 0.00045, so A10's bound (0.0027) is met: OPEN item 3 closes.
+- Not done this session: A4 (box d phi, d Pi at N_f against the reference state; needs a pass over the dumps), the A8
+  record of k000/k001 (rms(alpha - 1)), the fresh verifier. A13 therefore is not yet met (A4 is one of its items).
