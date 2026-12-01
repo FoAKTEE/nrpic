@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Spherical pair of condition (c) (DERIVATION_C.md step 6; predictions periodic_threshold JOURNAL 2026-12-01 04:56 PST):
+# Spherical pair of condition (c) (DERIVATION_C.md step 6; predictions periodic_threshold JOURNAL 2026-12-01 04:52 PST):
 # (1) P0L's first crossing from its existing snapshots (A-20261122-235305-4ea0aa5: spherical peak mu = 0.3, release
 #     v0.6, one segment, never continued) with the shift-invariant reader a2_invariant.py;
 # (2) N-P0, the Newtonian control of P0's own particles (equal masses, Zel'dovich momenta; a2_newton_ic.py) on the

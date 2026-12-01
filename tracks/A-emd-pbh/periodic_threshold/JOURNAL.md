@@ -1698,7 +1698,7 @@ build, one core, to eta = 15, ~3-4 h in the background; output under scratch onl
   Refuted outside [28.0, 31.5] (then the scaled premise of every c is wrong by more than the spherical transient).
   If it crosses at 29.8, the quarter lag becomes lag_a = (34.99/29.8)^(2/3) = 1.113, c = 1.45 (from 1.69).
 
-## 2026-12-01 04:56 PST (lead of batch 46): the spherical pair of condition (c) (P0X, N-P0), predictions before the run
+## 2026-12-01 04:52 PST (lead of batch 46): the spherical pair of condition (c) (P0X, N-P0), predictions before the run
 
 Why: stage/G2/DERIVATION_C.md derives, for SPHERICAL data, that the GR/Newton lag of the central collapse is a property
 of the initial data only, with first-order coefficient c1 = 18/25 + 27/(50 eps_i^2) + 4 eps_i^2/25 - 2/5 = 1.02 at
