@@ -959,9 +959,16 @@ def cmd_bytes(a):
             common = keep
         same = [f for f in common if sha(os.path.join(A, f)) == sha(os.path.join(B, f))]
         diff = [f for f in common if f not in same]
+        # a restart file begins with the text of the input deck (to the marker <par_end>): compare what follows
+        tails = {}
+        for f in diff:
+            if f.endswith(".rst"):
+                ra = open(os.path.join(A, f), "rb").read(); rb = open(os.path.join(B, f), "rb").read()
+                ia, ib = ra.find(b"<par_end>"), rb.find(b"<par_end>")
+                tails[f] = bool(ia >= 0 and ib >= 0 and ra[ia:] == rb[ib:])
         res.append(dict(label=lab, a=A, b=B, common=len(common), identical=len(same), differ=diff,
-                        only_a=sorted(fa - fb), only_b=sorted(fb - fa)))
-        print(f"{lab}: {len(same)} of {len(common)} common files identical; differ {diff}; only a {sorted(fa - fb)}; only b {sorted(fb - fa)}", flush=True)
+                        rst_identical_after_deck_text=tails, only_a=sorted(fa - fb), only_b=sorted(fb - fa)))
+        print(f"{lab}: {len(same)} of {len(common)} common files identical; differ {diff}; rst identical after the deck text {tails}; only a {sorted(fa - fb)}; only b {sorted(fb - fa)}", flush=True)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, f"bytes_{a.name}.json"), "w") as fp:
         json.dump(res, fp, indent=1)
