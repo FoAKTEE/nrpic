@@ -3412,3 +3412,15 @@ every search found (status reason 0, 103 flow iterations, mean expansion below 1
 Recommendation (finder_stop.md section 8): ntheta 17 and lmax 16 for every horizon mass
 that enters a result (2.1e-4 between (13,12) and (17,16) here), and one offline repeat on
 a finer grid (21, 20) from a restart file as decision 0057 item 3 asks.
+
+### Session close (13:23Z), batch 46
+
+Done: (1) q0122 closed, c2_read.py extended, C2-OS2 judged (C2a', C2b', C2d' held; C2c' no
+conclusion because level 9 refines only the interior); q0131 queued with prediction C2-OS3.
+(2) V10 held, RELEASE-v0.10.md section. (3) Finder grid: defaults read, FG run (FG1 refuted,
+FG2 held), finder_stop.md section 8 with recommended values, cost and READY text, outbox to
+all and orch, NEXT_SOURCE item. (4) OPEN.md first section: C1, C2, C6, C7 with closure and
+cost; CHECKLIST C2 evidence. Card time used by this session: none ran (q0131 queued, 0.4
+asked). Processors: see STATUS budget line (at most 6 cores at a time). A duplicate FG
+submit started by a background "&" was killed by PID before it registered a run (no
+manifest, no output). No local run open at close.

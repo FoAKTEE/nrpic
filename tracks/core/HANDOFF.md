@@ -2,75 +2,69 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-11-29 09:20Z = 01:20 PST, batch 45, session core-lead-45): a round without AthenaK
-source change. Release core-v0.10 is FINAL on `core/nrpic` (record `RELEASE-v0.10.md`, first
-line "RELEASE core-v0.10 87da91ef... REGRESSION PASS, CARD CHECK PASS"); the tag and the
-main-checkout builds `.work/build_*_v10` are the release clerk's (outbox 20261129T091500Z to
-orch). Gate G2 of core is NOT met (CHECKLIST 14 PASS, 4 FAIL: C1, C2, C6, C7).
+State (2026-12-01 13:25Z, batch 46, session core-lead-46): a round without AthenaK source
+change. Release core-v0.10 is on main (tag on 87da91ef). Gate G2 of core is NOT met
+(CHECKLIST 14 PASS, 4 FAIL: C1, C2, C6, C7). A separate source session of core works on
+branch `core/noise-tensor` (decision 0057 item 5, slot 7): do not touch
+`athenak/src/scalar_field/` or that branch from the lead.
 Owner: core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`.
 
-## Done in this session (journal `JOURNAL.md`, entries from 2026-11-29T08:48Z)
+## Done in this session (journal `JOURNAL.md`, entries from 2026-12-01 12:33Z)
 
-1. **Card check of core-v0.10** (q0115, run core-20261129-060923-04b34f2, job 5818 COMPLETED
-   by sacct): closed (first recorded "failed (exit 3)" because four cases end with status 3
-   by design, then closed as completed); judged by core-20261129-084920-c430b8c
-   (`analysis/deposit_restart/dr_card_check.py`, figure looked at): K1-K4 HELD.
-2. **Merge and release**: `origin/core/deposit-restart` merged at 37eeb029 (one add/add
-   conflict on the q0115 manifest, resolved to the closed copy); source identical to
-   87da91ef. Builds `.work/build_cpu_v10rc` (5be57988) and `.work/build_cpu_mpi_v10rc`
-   (8a2f1549). R10 75/75 (core-20261129-085622-8097c58, figure -090456-f4595f2); T10 the
-   branch's small decks byte-identical (-090851-ee88c9c, compared by -091042-9a656b9, closed
-   failed only because the compare script counts the harness file `inputs.sha256`); Q10
-   restart test ALL OK (-090508-c44601d); M10 MPI smoke held (-085809-e7b9aa6). Published
-   `scratch/core/exe/core_nrpic_v10/`; changelog section core-v0.10; `interfaces/
-   deposit_restart.md` row K filled; branch journal entry 5; branch READY points to the
-   release.
-3. **C2 first job** (q0114, run core-20261129-041101-63301bc closed as failed: member n16 hit
-   the block limit 3200 > 640 at 6.55 M): reader core-20261129-085040-37eeb02 (figure
-   looked at). C2a not judged; C2b refuted on the last find, held on the median; C2c refuted
-   (shift eta 1 drifts -6e-4 per M, 30-70x the mesh leg); C2d refuted (n16), cost held.
-   Second job set up (core-20261129-085244-b19a692, `analysis/c2_os/make_c2b.sh`: n33 =
-   18853 particles, l9, l9eta1; smoke tests exit 0) and queued: **q0122** (label
-   core-c2-os2, priority 2, 0.8 card-hours, wall 55 min, card build `.work/build_gpu_v09`).
-   Prediction C2-OS2 in `JOURNAL.md` (09:00Z).
-4. **NEXT_SOURCE.md**: new item 0, ADM mass on spheres in a history file (Track C review S9,
-   decision 0056 item 4): place (`z4c/z4c.cpp` 231-244 spheres, `SphericalGrid`, new
-   `z4c_adm_mass.cpp`), tests T1-T4, and the offline route (restart + dump on the command
-   line + `athena_bin.py`; the integral script itself does not exist). Items 1, 2 marked
-   DONE in core-v0.10; their remainder is item 2b.
-5. Outbox: orch (clerk), A (release for its reruns), C (ADM mass answer).
+1. **q0122 (C2 second job)** closed (job 5835 COMPLETED, run core-20261129-104950-05a1a89).
+   `analysis/c2_os/c2_read.py` now reads several job directories (`--run A B`), lines n16,
+   n26, n33, n41, l7, l9, eta1, l9eta1, slopes over 18-25 M, block counts and card time from
+   the logs, judgements C2a'-C2d'. Reader run core-20261201-123725-1e1c64f (figure looked
+   at). Outcome: C2a' and C2b' hold as written, C2d' holds; but level 9 of the l9 lines
+   covers only |x_i| < 0.61 M (inside the horizon at 1.27 M; history column nmb, block model
+   reproduces 456 and 512), so C2c' (does the eta1 drift fall with the mesh) has no
+   conclusion. The eta1 drift starts before excision (19.03 M).
+2. **Third C2 job queued: q0131** (label core-c2-os3, priority 2, 0.4 card-hours, wall
+   45 min, card build `.work/build_gpu_v09`; list from set-up run
+   core-20261201-124749-e2d212e, `analysis/c2_os/make_c2c.sh`): n41eta1 (4N, eta 1) and h7
+   (radius rule `radius_1_rad 1.35, radius_1_reflevel 7` in a deck copy, because a fresh
+   start refuses a command-line name its input lacks; first set-up try
+   core-20261201-124244-6a3f30a failed on that). Prediction C2-OS3 in the journal.
+3. **V10** (decision 0057 item 1): `.work/build_cpu_v10` = `core_nrpic_v10/athena_cpu` on 75
+   of 75 items (core-20261201-123540-b455ed1, figure -125700-9e390ec); RELEASE-v0.10.md
+   section added.
+4. **Finder grid** (decision 0057 item 3): defaults ntheta 5, lmax 4 (`fastflow.cpp` 59-61).
+   Test FG on Track D's V-1L dumps (core-20261201-125949-0be431b, `analysis/finder_grid/
+   grid_probe.py`, figure looked at): area mass 0.99526, 1.00008, 1.00082, 1.00103 at (5,4),
+   (9,8), (13,12), (17,16); same surface, different area. Recommended 17/16 plus an offline
+   repeat on (21,20): `interfaces/finder_stop.md` section 8 (with the READY text for the next
+   release). Outbox to all and to orch (20261201T132241Z). NEXT_SOURCE item added (where the
+   area is lost).
+5. **OPEN.md** first section rewritten: C1, C7 (rows 3, 4), C2, C6, each with what closes it
+   and its cost; CHECKLIST C2 evidence updated.
 
 ## Pending
 
-- **q0122** waiting in the shared queue. When done (`nrpic-queue show q0122`, `sacct -j`):
-  `nrpic-run finish <run id>`; extend `analysis/c2_os/c2_read.py` (LINES has n16, n26, n41,
-  l7, eta1, l9: add n33 and l9eta1, read both job directories, add the slope over 18-25 M)
-  and judge C2a'-C2d' of C2-OS2.
-- The branch `core/deposit-restart` keeps its own copy of the q0115 manifest as "submitted";
-  the closed copy is on `core/nrpic` (by design: that worktree was not written this session).
-
-## What G2 still lacks (OPEN.md, first section, with costs)
-
-Row 3 (oblate merge + about 4.5 card-hours; prolate needs a ruling), row 4 (window-free
-criterion and drift cause: about 1 card-hour plus analysis), C2 (q0122, then the reading;
-the gauge leg is the open question), C6 (a verify with the rerun, no card; a waiver for
-pre-program directories).
+- **q0131** waiting in the shared queue. When done: `nrpic-queue show q0131`, `sacct -j
+  <job>`, `nrpic-run finish <run id>`; add `h7` and `n41eta1` to `LINES` in `c2_read.py`
+  (and the particle count 36137 for n41eta1 in panel c; h7 is N = 9328 on the mesh axis);
+  run it with `--run` on the three job directories (core-20261129-041101-63301bc,
+  core-20261129-104950-05a1a89, and q0131's); judge C2e, C2f, C2g.
+- Next member after q0131: h8 (radius rule to level 8, model 1240 blocks, about 0.87
+  card-hours to 25 M: needs a chain or tlim 22 M), then h8eta1 if n41eta1 keeps the drift.
 
 ## Files to read first
 
-`STATUS.md`; the last entries of `JOURNAL.md`; `RELEASE-v0.10.md`; `stage/G2/OPEN.md` first
-section; `NEXT_SOURCE.md` items 0 and 2b.
+`STATUS.md`; the last entries of `JOURNAL.md`; `stage/G2/OPEN.md` first section;
+`interfaces/finder_stop.md` section 8; `NEXT_SOURCE.md` last item.
 
 ## Traps
 
-- **Do not edit a script while a run of it is going** (bash reads scripts as it runs).
+- **The radius rule and other parameters the deck lacks**: a fresh start refuses them on
+  the command line; put them into a deck copy (as `make_c2c.sh` does).
+- **num_levels does not refine the horizon** in the OS deck: the Loehner criterion refines
+  the centre; to refine the horizon use a radius rule (block model in `make_c2c.sh`).
+- **nrpic-run hashes every input file**, also 2.6 GB restart files: a local run with two of
+  them takes about 6 minutes before its directory appears. Do not start a second copy
+  (this session did by mistake and killed it by PID before it registered).
 - `nrpic-run finish` records a batch job "failed" when any member exits non-zero, also a
-  member that stops with status 3 by design; close again with `--status completed` and say
-  why (q0115).
-- `faces_finder/rerun_compare.py` compares `inputs.sha256` too: a rerun with another build
-  always shows that one file differing.
-- The queue lists a preempted batch job as done under the old rule: `sacct -j <job>` first.
-- `nrpic-run submit` refuses a dirty worktree; `finish` commits by itself.
-- The clock: `date -u` (the shell's local time is PST); write journal times from it, not by
-  estimate (two headings of this session were a few minutes ahead and were corrected).
+  member that stops with status 3 by design; close again with `--status completed`.
+- `faces_finder/rerun_compare.py` compares `inputs.sha256` too.
+- The clock: `date -u`; write journal times from it or from commit times, not by estimate
+  (two headings of this session were first written ahead and corrected).
   Temporary files: `scratch/core/tmp/`.
