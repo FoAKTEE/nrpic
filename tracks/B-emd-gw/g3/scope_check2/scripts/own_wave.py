@@ -114,12 +114,15 @@ def closed_form(k, tau):
     """Constant h_qs = 1 from h = h' = 0 at tau0 = 2: 1 + c1 u1 + c2 u2 (my own solve)."""
     def du(n, x, fn):
         return (fn(n, x, derivative=True) - fn(n, x)/x)/x
-    x0 = 2*k
-    M = np.array([[spherical_jn(1, x0)/x0, spherical_yn(1, x0)/x0],
-                  [k*du(1, x0, spherical_jn), k*du(1, x0, spherical_yn)]])
-    c = np.linalg.solve(M, [-1.0, 0.0])
-    x = k*tau
-    return 1 + c[0]*spherical_jn(1, x)/x + c[1]*spherical_yn(1, x)/x
+    out = []
+    for kk in np.atleast_1d(k):               # one 2x2 solve per wavenumber
+        x0 = 2*kk
+        M = np.array([[spherical_jn(1, x0)/x0, spherical_yn(1, x0)/x0],
+                      [kk*du(1, x0, spherical_jn), kk*du(1, x0, spherical_yn)]])
+        c = np.linalg.solve(M, [-1.0, 0.0])
+        x = kk*tau
+        out.append(1 + c[0]*spherical_jn(1, x)/x + c[1]*spherical_yn(1, x)/x)
+    return np.array(out)
 
 
 def power(h, w, sel=None):
