@@ -241,3 +241,51 @@ off by more than 5 sigma; the scalar spectrum moved by more than 1e-2; constrain
   code evaluates W as (1 + tanh x)/2, which loses 1e-16/W of relative precision. Harmless here (the absolute error is
   2e-17 of |h|; the source uses W' and W'', which agree to 5e-16) [JUDGEMENT]; my own first debug pass had the same
   loss (6e-8) before I changed the formula.
+
+## entry-8 (2026-12-01 07:31 PST, helper tensor/check): outcomes of T7, T10, T4, T5 and of T3 on the pairs +-1, +-1/2 (analyses E-20261201-152824-3df879a, E-20261201-153025-e3c0bd8)
+
+Runs: list B E-20261201-150553-0707bfd (P1, PM, PH, PMH, L3b done), list C E-20261201-150610-66f7645 (SA, SB, SC, SAh,
+S6b done), list D E-20261201-152201-cdf4de7 (T7r). Figures looked at: `con_t3/fig_con.png`, `t5/fig_t5.png`,
+`lin_P1/fig_lin.png` (analysis directories under scratch/E-stoch-inf/<analysis run id>/).
+
+- **T7 HOLDS**: SB continued from `rst/sr.00001.rst` (t = 2.06) to t = 8.5: 78 of 78 dumps, `.modes`, `.tmodes`
+  byte-identical to the straight run, and all 133 data lines of each of `.sf.hst`, `.sf.con.hst`, `.sf.tens.hst`
+  written after the restart identical to the straight run's lines of the same time and cycle.
+- **T10 HOLDS** (P1, scale 1, 32^3): mesh TT box variance over the realisation's own lattice sum at most 4.5e-5 for
+  t >= 0.25 (2.5e-5 at the end; criterion 1e-4), over the continuum sum 2.06e-4 at the end (lattice dispersion: my
+  reference predicted 1.8e-4); the realisation sits z = +0.84 sampling sd above the expectation (prediction 0.84).
+- Per-mode, P1 against my lattice reference: e = 5.4e-5 from t = 2.3 on (|n|^2 <= 16: 3.1e-6), against the continuum
+  W h_q 3.2e-4 (my lattice-continuum distance 2.9e-4). Whether 5.4e-5 is the step error is T2's question (L3/L3b).
+- **T4**: |det gt - 1| <= 1.3e-15 (P1) and 1.6e-15 (SB); |gt^ij At_ij| <= 7.3e-16 and 6.5e-16 of max|At| (HOLD,
+  criterion 1e-13); TT projection of the odd part of gt - delta holds 1 - 2.1e-19 of its power (HOLDS). The centred
+  divergence of the odd part of At: 9.6e-13 of rms(qh At) at t = 0, then 1e-9 to 2e-9 while the modes enter and
+  rising to 8.9e-7 at t = 8.5 (where At has decayed to 6.7e-12): **FAILS AS WRITTEN (1e-12) after t = 0**. Its absolute
+  size does not depend on the amplitude: 3.8e-17 at t = 8.5 for both the +-1 and the +-1/2 pair, and at every dump the
+  relative value of the +-1/2 pair is twice that of +-1 (fig_con, left panel). An amplitude-independent floor is
+  rounding, not a first-order truncation term [VERIFIED for the factor 2 between s = 1 and 1/2; the +-1e-3 pair is the
+  stronger test, pending].
+- **T3(i) momentum FAILS AS WRITTEN**: rms O[M]/rms(qh At) = 1.2e-10 at t = 0, 2e-9 to 4e-9 during entry, then rising
+  to 8.2e-5 at t = 8.5; rms O[M] itself is an absolute floor (2e-14 early, 3e-15 for t >= 3) and the same for the
+  +-1/2 pair (3.6e-15 at the end): rounding of M, whose terms carry the O(1) background (K_ij = (At_ij + gt_ij K/3)/chi
+  with K ~ -3, gamma_ij = gt_ij/chi growing as a^2), not a first-order momentum residual (which would be proportional
+  to s). Core reported "up to 1.5e-8 of rms(At)/dx"; my number on the same normalisation is 1.0e-4 at t = 8.5,
+  because At decays by 1e6 after the modes freeze while the floor does not. Below 1e-8 of rms(At)/dx for t <= 4.
+- **T3(iii) Hamiltonian, odd part = stencil residual: FAILS AS WRITTEN at early and late times**: rms(O[H] - R_lin)/rms
+  O[H] = 0.50 at t = 0, 0.13 at 0.29, 2.4e-2 at 0.54, 3.6e-3 at 0.79, below 1e-3 from t = 1.03 to 6.0 (minimum 9e-7 at
+  t = 2.26), then 1.2e-3 at 6.28 rising to 8.2e-2 at 8.5. The sign is the one I predicted (O[H] + R_lin is 2 rms O[H]).
+  The remainder O[H] - R_lin is again an amplitude-independent floor (the +-1/2 pair's relative remainder is twice
+  +-1's): the rounding of H (second differences of gamma_ij near 1 and a^2, of 2K^2/3 - 16 pi rho ~ 6), 3e-14 at
+  t = 0 and 2e-15 late, against an O[H] that is small early (W h at the top shells, where the residual lives, is small
+  before crossing) and decays as chi_b = a^-2 after freezing.
+- **T3(ii), (iv) even parts FAIL AS WRITTEN**: E[M](1/2)/E[M](1) = 0.2500 to 0.2509 for t <= 4.0 (holds there), then
+  0.41, 0.73, 0.89 at t = 6, 7, 8 as both even parts reach the rounding floor (5e-15); E[H](1/2)/E[H](1) = 0.2497 at
+  t = 0 and then 1.27 to 1.0000: E[H] is dominated by the constraint violation of the homogeneous evolution
+  (rms E[H] = 3.07e-11 for both pairs), which is even in s and was not removed. TESTS T3 asks for E at s = 1/2 from
+  the pair without subtracting s = 0; core subtracted its s = 0 run. Run P0 (list E) gives the s = 0 member for the
+  subtraction (prediction: E[H] - H(s=0) halves to 0.24-0.26 where it exceeds the rounding floor).
+- **T5(a) HOLDS**: phi, Pi, chi, K at t = 0 bit-identical (SA vs SB); the six scalar noise fields identical at all
+  35 dumps. **T5(b)**: rms(R_B - R_A)/rms(R_A) = 9.4e-7 at the end (holds, 1e-4); its odd part 9.4e-7, its even part
+  (R_B + R_C)/2 - R_A = 5.8e-8 of rms(R_A) from t = 2 on (9.6e-9 at t = 0): **FAILS AS WRITTEN (1e-8)**, inside my
+  predicted range 1e-9 to 1e-7: second order in h ~ 3e-6 against R ~ 5e-5 is h^2/R ~ 2e-7, not the "h^2 ~ 1e-10"
+  TESTS assumed [JUDGEMENT on the order; the scaling with s of the scalar+tensor even part was not run].
+  **T5(c) HOLDS**: 44 shells with more than 10 modes, max |Delta_B/Delta_A - 1| = 4.3e-6 (criterion 1e-4).
