@@ -3921,3 +3921,31 @@ about 20 min, two dumps (t = 0, 1.5; lean, about 12 x 64^3 x 8 = 25 MB each). Ex
 the end with exit 0; Q_I against the lockstep at t = 1.5 per shell at most 2e-5 for |n| <= 6
 on processors as well (the earlier K3 bound, now a processor statement, at an earlier time
 than the earlier clause's last dump). Refuted by a non-zero exit or by a larger error.
+
+### Outcome V11 (21:17Z), run core-20261201-210758-b673c5a
+
+**V11 HOLDS**: 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5,
+binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS.
+The clerk's `.work/build_cpu_v11/src/athena` (21b0efa2) writes the bytes of core's published
+`core_nrpic_v11/athena_cpu` (3f168be7). Disk: 7.5 GB in the run directory (the outputs of
+both executables), superseded once this line is in the release file (DISK.md). Figure: run
+below.
+
+### Trial merge for candidate core-v0.12 (21:10Z) and prediction R12 (21:17Z)
+
+Done at 21:09Z in a clone of my own under `scratch/core/tmp/trial_v012` (git clone --shared
+of this worktree; nothing written to core/nrpic, which stays without the branch until the
+card check is judged): `git merge --no-ff` of `origin/core/multi-field` (2bbc068b) into
+core/nrpic (c5a4b65b), no conflict; trial merge commit fdbcaf36 (tree 6e1581a7), not
+pushed. `git diff mf HEAD -- athenak/src python problems scripts docs` is empty: the
+source of the trial merge is the branch's source (athenak/src tree 6b877f9c on both). Kokkos
+in the clone: a link to this worktree's `athenak/kokkos` (6739bc62, the same commit).
+Serial processor build `scratch/core/tmp/trial_v012/.work/build_cpu_v12rc` (JOBS=3,
+21:10:08Z to about 21:15Z). When q0145 holds, the real merge into core/nrpic gives the same
+source if core/nrpic's source has not moved (check `git diff fdbcaf36 <merge> -- athenak/src
+python problems scripts docs` empty) and this build can be the release candidate's.
+
+- **R12** (prediction): the trial-merge build against the release build
+  `.work/build_cpu_v11/src/athena`, `regress_v04.py`, 2 cores: 75 of 75 items identical
+  (the branch claims no change without an option, `nfields` and `dump_vars` absent).
+  Refuted by any differing item.
