@@ -3646,3 +3646,33 @@ the card build NOT cleared, if <|M|> at scale 1e-3 is below 1e-2 of its value at
 anywhere after t = 0.5 (then M is a field quantity and 2.5e-3 is a card/processor
 difference beyond rounding). Registered script `analysis/b50/k1_con.py`, figure
 `fig_k1_con.png`.
+
+### Outcome KM (20:06Z), run core-20261201-200454-5d71333 (`k1_con.py`, figure `fig_k1_con.png`)
+
+**KM (i) REFUTED as framed.** <|M|> at scale 1e-3 over scale 1 is 1.6e-4 to 0.21 after t =
+0.5, not near 1: at scale 1 the record is a field quantity (4e-12 to 4.5e-11 for t < 2.1,
+about 1e-3 of it at scale 1e-3, so first order in the amplitude), which then decays (At
+decays) to 2.8e-14 at t = 5.9, where the scale-1e-3 run sits on 2e-15 to 5e-15 (the floor
+Track E measured). (ii) <[M]> falls with the scale (3e-4 to 5e-2): as predicted. (iii)
+card against processor in <|M|> at most 1.6e-3 (<= 1e-2): as predicted. By the rule I wrote
+before the run, the card build is NOT cleared on the M clause of K1 by this test. What the
+numbers show without naming a cause: the card/processor difference of <|M|> is 1e-6..5e-5
+while the record is 1e3 times the floor (t < 4.3) and grows to 2e-4..1.6e-3 as the record
+falls to 6 to 20 times the floor (t > 4.7); per record, difference over floor share = 3e-3
+to 3e-2. That is the pattern of a rounding part that decorrelates between two builds, but
+this was seen after the run and is not yet a tested cause.
+
+### Prediction KP (20:12Z): the decisive test of the K1 constraint clause
+
+Run on the processor build of the battery (`scratch/core/exe/core_noise-tensor/athena_cpu`,
+sha256 4a10d416, the executable of c_la25) the K1 deck once more with `time/cfl_number =
+0.25000000000025` (1e-12 relative): every operation gets other inputs at 1e-12, so the
+rounding of every cell decorrelates from c_la25, while every field quantity moves by about
+1e-12. Compare its records with c_la25 (processor against processor) and with the card.
+- If the card/processor difference of the M and H records is rounding: the processor pair
+  differs by the same order as card/processor at late times, 1e-4 to 3e-3 in <|M|/[M]> for
+  t > 4.7 (within a factor 10 of the card's 2.5e-3 maximum), and by 1e-7 to 1e-5 in
+  <|H|/[H]> for t < 1.2.
+- Refuted (the card's 2.5e-3 is beyond rounding; core-v0.11 NOT RELEASED) if the processor
+  pair's <|M|/[M]> maximum after t = 0.5 is below 2.5e-5 (100 times below the card's).
+One core, about 6 min (c_la25 took 334 s of processor time).

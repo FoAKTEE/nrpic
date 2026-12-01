@@ -32,6 +32,8 @@ def main():
     ap.add_argument("--card", required=True)
     ap.add_argument("--cpu", required=True)
     ap.add_argument("--floor", required=True)
+    ap.add_argument("--pert", default=None,
+                    help="processor rerun of the K1 deck with cfl_number 0.25*(1+1e-12)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     c = load(os.path.join(a.card, "k1_la32"))
@@ -67,6 +69,18 @@ def main():
     out["held_i"] = bool(rM[late].min() > 1/3 and rM[late].max() < 3)
     out["refuted"] = bool(rM[late].min() < 1e-2)
     out["held_iii"] = bool(out["card_vs_cpu_absM_rel_max"] <= 1e-2)
+    if a.pert:
+        q = load(a.pert)[:m]
+        out["pert_time_max_rel"] = float(np.abs(q[late, T]/p[late, T] - 1.0).max())
+        dq = np.abs(q[:, MR]/p[:, MR] - 1.0)
+        dqh = np.abs(q[:, HR]/p[:, HR] - 1.0)
+        out["pert_vs_cpu_relM_rel_max"] = float(dq[late].max())
+        out["pert_vs_cpu_relH_rel_max_t_lt_1.2"] = float(dqh[early_h].max())
+        out["pert_vs_cpu_relH_rel_max"] = float(dqh[late].max())
+        out["pert_vs_card_relM_rel_max"] = float(np.abs(q[:, MR]/c[:, MR] - 1.0)[late].max())
+        out["KP_refuted"] = bool(out["pert_vs_cpu_relM_rel_max"] < 2.5e-5)
+        out["KP_held"] = bool(out["card_vs_cpu_relM_rel_max"]/10 <= out["pert_vs_cpu_relM_rel_max"]
+                              <= 10*out["card_vs_cpu_relM_rel_max"])
     with open(os.path.join(a.out, "summary.json"), "w") as fp:
         json.dump(out, fp, indent=1)
     print(json.dumps(out, indent=1))
@@ -89,6 +103,9 @@ def main():
     ax[1].legend(fontsize=6)
     ax[2].semilogy(t[1:], dM[1:] + 1e-17, color=fs.PAL["red"], label=r"$\langle|M|\rangle$")
     ax[2].semilogy(t[1:], dH[1:] + 1e-17, color=fs.PAL["blue"], label=r"$\langle|H|\rangle$")
+    if a.pert:
+        ax[2].semilogy(t[1:], dq[1:] + 1e-17, color=fs.PAL["green"],
+                       label=r"processor $c(1+10^{-12})$ over processor, $\langle|M|/[M]\rangle$")
     ax[2].axhline(1e-6, **fs.GUIDE)
     ax[2].set_ylabel("card over processor, minus 1")
     ax[2].legend(fontsize=6)
