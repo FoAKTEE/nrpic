@@ -1,0 +1,9 @@
+# future/round2 (JOURNAL entry 2): F6 and F10 on the set-up of arXiv:2412.19731 at 128^3, release core-v0.11 card executable
+# (scratch/core/exe/core_nrpic_v11/athena_gpu). Scales: sigma_+(t*) = A x 1e-5 at 128^3 -> noise_tensor_scale = A x 1.302814e-4
+# (run E-20261201-223300-a81991d). F6: deck as written (slice window at 3/4 k_Nyq, no kicks). F10: kicks on, window at horizon
+# crossing (sigma = 1, s = 5), nmax2 = 48^2 (the modes F6 keeps); F10S1 at the physical scale 1. Five dumps each (0.45 GB).
+F6A1 tracks/E-stoch-inf/future/round2/inputs/fs128_tensor.athinput scalar_field/noise_tensor_scale=1.302814429272755e-04
+F6A1000 tracks/E-stoch-inf/future/round2/inputs/fs128_tensor.athinput scalar_field/noise_tensor_scale=0.1302814429272755
+F10A1 tracks/E-stoch-inf/future/round2/inputs/fs128_tensor.athinput scalar_field/noise_tensor_scale=1.302814429272755e-04 scalar_field/noise_kick_tensor=true scalar_field/noise_sigma=1.0 scalar_field/noise_sharpness=5.0 scalar_field/noise_nmax2=2304
+F10A1000 tracks/E-stoch-inf/future/round2/inputs/fs128_tensor.athinput scalar_field/noise_tensor_scale=0.1302814429272755 scalar_field/noise_kick_tensor=true scalar_field/noise_sigma=1.0 scalar_field/noise_sharpness=5.0 scalar_field/noise_nmax2=2304
+F10S1 tracks/E-stoch-inf/future/round2/inputs/fs128_tensor.athinput scalar_field/noise_tensor_scale=1.0 scalar_field/noise_kick_tensor=true scalar_field/noise_sigma=1.0 scalar_field/noise_sharpness=5.0 scalar_field/noise_nmax2=2304

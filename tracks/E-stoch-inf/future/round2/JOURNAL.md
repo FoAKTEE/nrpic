@@ -74,3 +74,29 @@ parameter, a nonzero rc, or the F6 norm off by more than a factor 10 (a units er
   3969 at 128^3 (W at |n| = 63 is 4.3e-3; sigma_+ moves by less than 1e-4 relative, the scales stand). The norm check
   of F6 waits for S1b. Prediction S1b (same smoke, F6 only, nmax2 = 225): rc 0; column 3 of `fs.sf.tens.hst` at t = 0
   (<gtTF_ij gtTF_ij>, the code's mesh mean) = 4 sigma_+^2 = 4.0e-10 within a factor 2 at A = 1, 4.0e-4 at A = 1000.
+- S1b outcome (14:34 PST, run E-20261201-223405-1eadbed): HOLDS. All three start and run 4 cycles (rc 0). F6A1's
+  <gtTF_ij gtTF_ij> at t = 0 is 3.874e-10 (predicted 4.0e-10; the scale was computed with nmax2 = 256, the run has 225),
+  F6A1000's 3.875e-4 (ratio 1.0000e6 = 1000^2), F10A1000's 2.3e-14 (empty slice).
+
+**Card entry E-fs128-r1 (list `inputs/fs128.list`, scouting, release card executable core_nrpic_v11/athena_gpu).**
+Members F6A1, F6A1000 (no kicks, slice at 3/4 k_Nyq), F10A1, F10A1000 (kicks at horizon crossing, same scales,
+nmax2 = 2304), F10S1 (kicks, physical scale 1). Cost: SR128T took 115 s for 692 steps (q0137); the FS deck takes
+1484 steps (tlim 7.126, dt = 0.25 x 2.458/128), so about 250-400 s a member [JUDGEMENT: the larger mode set adds
+little, USF256's step cost scaled with cells, not modes], 5 members about 0.5 card-hours, requested 0.9 with a wall
+of 55 min. Disk: 5 x 5 dumps x 0.45 GB = 11 GB. To keep at most four entries waiting, q0149 (E-f1-mesh256s, 1.0
+card-h, 18 GB, the F1-a3 mesh leg whose partner was never queued) is removed and goes back with its partner later.
+Predictions:
+- (Q1) all five complete inside the job.
+- (Q2) F6A1 at t = 0: column 3 of `fs.sf.tens.hst` = 4 (1e-5)^2 = 4.0e-10 within 5 per cent.
+- (Q3) F6A1, F6-a: the mesh shell powers (columns 9-12) follow the lockstep linear record of the same shells within
+  2 per cent at every record row up to N* + 7 (both are the realisation's own modes; the code's evolution of an
+  initial vacuum at amplitude 1e-5 is linear). Refuted above 5 per cent on any of the four shells before N* + 4.
+- (Q4) F6A1000: completes without a guard stop; its Hamiltonian record at t = 0 is of the order of
+  rho_gw/rho_b = 0.23 (the slice's background ignores the tensor energy, second order): between 0.02 and 1.
+  F6A1's is 1e6 times smaller at t = 0. Refuted: A1000 below 1e-3 at t = 0, or a stop.
+- (Q5) F10 against F6 at the same scale, at N* + 7: shell powers of the shells that crossed the horizon more than two
+  e-folds before the end agree within 10 per cent [JUDGEMENT: F6 starts from the exact vacuum, F10 injects at
+  crossing through a window of s = 5]. Refuted above 30 per cent.
+- (Q6) F6-d first look: the skewness of h_+ at the end, A = 1000 against A = 1 at the same seed, differs by more than
+  1e-4 (a linear evolution at a fixed seed gives exactly the same skewness at every A) [JUDGEMENT: FS find a
+  discernible difference above A = 100]. Reader to write (h_+ from the dumped gt with a fixed polarisation basis).
