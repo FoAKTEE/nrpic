@@ -89,13 +89,13 @@
     "nodes": 1,
     "gpus": 1,
     "cores": 1,
-    "walltime_s": 33724.0,
+    "walltime_s": 62874.0,
     "wall_limit": null,
     "segments_max": 24,
     "gpu_hours_requested": 23.6,
-    "gpu_hours": 9.3697,
+    "gpu_hours": 17.4703,
     "particles": null,
-    "gpu_hours_basis": "sum over 27 jobs of the chain: sacct ElapsedRaw for 27",
+    "gpu_hours_basis": "sum over 37 jobs of the chain, 1 continuation(s) in place included: sacct ElapsedRaw for 37",
     "gpu_seconds_by_job": {
       "5386": 3018.0,
       "5391": 3014.0,
@@ -123,7 +123,17 @@
       "5485": 3011.0,
       "5487": 3010.0,
       "5489": 3009.0,
-      "5491": 3009.0
+      "5491": 3009.0,
+      "5811": 3010.0,
+      "5820": 3012.0,
+      "5829": 3010.0,
+      "5838": 3008.0,
+      "5846": 3010.0,
+      "5853": 3009.0,
+      "5860": 3008.0,
+      "5867": 3007.0,
+      "5873": 3010.0,
+      "5878": 2078.0
     }
   },
   "slurm": {
@@ -156,21 +166,31 @@
       "5485",
       "5487",
       "5489",
-      "5491"
+      "5491",
+      "5811",
+      "5820",
+      "5829",
+      "5838",
+      "5846",
+      "5853",
+      "5860",
+      "5867",
+      "5873",
+      "5878"
     ]
   },
   "outputs": {
     "dir": "scratch/F-hills/F-20261126-131751-89eaff8",
     "sha256sums": "sha256sums.txt",
-    "sha256sums_sha256": "7ee205ec3b2f93b15df06df519d1f4a8365890e19c37c51ec54e0fcabaadddc8",
-    "bytes": 345308995978,
-    "files": 308
+    "sha256sums_sha256": "b671dc9062e712c86b19d4a83d34ef80abffe237767952b6fc0387c4d477accd",
+    "bytes": 652733962593,
+    "files": 502
   },
-  "status": "stopped",
-  "exit_code": 1,
+  "status": "completed",
+  "exit_code": 0,
   "registered": "2026-11-26T13:18:07Z",
   "started": "2026-11-26T06:43:47-08:00",
-  "ended": "2026-11-27T04:17:26-08:00",
+  "ended": "2026-11-29T23:52:53-08:00",
   "parents": [
     "F-20261121-203247-961801d",
     "F-20261124-130009-33bef4d"
@@ -186,7 +206,7 @@
     "runs": 269,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md"
   },
-  "finished": "2026-11-28T00:52:20Z",
+  "finished": "2026-12-01T13:39:56Z",
   "continuations": [
     {
       "at": "2026-11-28T19:51:00-0800",
