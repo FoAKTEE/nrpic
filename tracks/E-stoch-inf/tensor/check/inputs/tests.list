@@ -1,0 +1,26 @@
+# tensor/check: the processor runs of tensor/spec/TESTS.md (lead of E-stoch-inf, 2026-12-01), format of
+# repro/scope/inputs/small.list: LABEL DECK override ... Every override names a line the deck has (check_lists.py
+# rule). Option names of the tensor sources as PROPOSED in SPEC 9; rename to core's names from its READY.
+# T0 neutrality: T0r on the release processor build core-v0.10, T0a and T0s on the branch build.
+T0r tracks/E-stoch-inf/tensor/check/inputs/sr64_scalar.athinput time/nlim=64
+T0a tracks/E-stoch-inf/tensor/check/inputs/sr64_scalar.athinput time/nlim=64
+T0s tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput time/nlim=64 scalar_field/noise_tensor_scale=0.0
+# T1 kick and slice, tensor only, one cycle, dumps at t = 0 and after the first step
+T1 tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 time/nlim=1 scalar_field/dump_dt=1.0e-6
+# T2 linear regime, tensor only, two Courant numbers
+T2a tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 scalar_field/noise_tensor_scale=1.0e-3
+T2b tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 scalar_field/noise_tensor_scale=1.0e-3 time/cfl_number=0.125
+# T3 constraints: scales 1, 1/2, -1 (same seed) and the continuum-projector control; T4 and T10 read T3p
+T3p tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0
+T3h tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 scalar_field/noise_tensor_scale=0.5
+T3m tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 scalar_field/noise_tensor_scale=-1.0
+T3c tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 scalar_field/noise_projector=continuum
+# T5 scalar plus tensor: A scalar only (option false), B scale 1, C scale -1
+T5A tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_tensor=false
+T5B tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput
+T5C tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_tensor_scale=-1.0
+# T6 step convergence (T5B is the Courant 0.25 member)
+T6b tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput time/cfl_number=0.125
+T6c tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput time/cfl_number=0.0625
+# T7 exact restart: T5B is the straight run; T7r continues T5B's restart file at t = 2 (sr.00001.rst) with -r
+# (not expressible as a list line: run by hand as  athena -r <T5B dir>/sr.00001.rst -d <T7r dir>)

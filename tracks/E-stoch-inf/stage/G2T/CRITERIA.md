@@ -1,0 +1,29 @@
+# G2T: the tensor sources as an addendum to Track E's G2 (decision 0057 item 5(c))
+
+Opened 2026-12-01 by the lead of E-stoch-inf (batch 47), before any implementation exists (core's branch
+`core/noise-tensor` holds no commit beyond main at this date). The criteria are those of
+`tensor/spec/TESTS.md` (fixed 2026-12-01 by the spec session, commit 056261198), listed here with who runs
+what and Track E's own check. Nothing below is judged yet.
+
+| Item | What (TESTS.md) | Criterion (abridged; TESTS.md governs) | Core runs | Track E reruns with | State |
+|---|---|---|---|---|---|
+| T0 | neutrality | option absent: 75 regression items and SR64 byte-identical to core-v0.10; scale 0: identical except new lockstep rows | branch vs `.work/build_cpu_v10` | `tensor/check/inputs/tests.list` T0r, T0a, T0s; `cmp` | open |
+| T1 | kick and slice fields, one step | max difference below 1e-12 of the rms, six components, (a) slice, (b) kick T^h | SR64 tensor only | tests.list T1; synthesis from the mode file, Philox twin, own polarisation rule (`tt_power.py`, A7) | open |
+| T2 | tensor only, linear regime | e <= 1e-4 at every dump; e(0.25)/e(0.125) in [12, 20]; continuum offset within 2x of R9 | SR64 at 1e-3 | T2a, T2b; `tensor/spec/ref` sourced_system with qq^2 | open |
+| T3 | constraints second order | O[M] < 1e-12 rms(qh At); E halves to [0.24, 0.26]; O[H] = stencil residual within 1e-3; continuum control fails as it should | SR64 scales 1, 1/2, -1, continuum | T3p, T3h, T3m, T3c | open |
+| T4 | det, trace, transversality | all at or below 1e-13 (det, trace), 1e-12 (divergence), TT fraction >= 1 - 1e-10 | T3 and T5 runs | `tt_power.py dump` (TT fraction) | open |
+| T5 | scalar + tensor vs scalar | scalar fields at t = 0 and scalar noise bit-identical; R^NR change <= 1e-4, odd; spectrum per shell <= 1e-4 | SR64 A, B, C | T5A, T5B, T5C | open |
+| T6 | step convergence | per-mode h order 3.6-4.4 | SR64 at 0.25, 0.125, 0.0625 | T5B, T6b, T6c | open |
+| T7 | exact restart | byte-identical after t = 2 | SR64 straight and restarted | T5B and T7r (by hand, `-r`) | open |
+| T8 | ratio, quadratic deck | Delta[h^TT] vs realisation within 1e-3 (k <= k_max/2); r_meas vs R6 per shell within 3 sigma; median r/(16 eps1) = 0.983 +- 0.01 | SR256 card (or SR128) | `tt_power.py dump` on the card dumps, R6 of `tensor/spec/fig/predictions.json` | open (card) |
+| T9 | inflection deck, both sectors | scalar spectrum within 1e-3 of USF256 (E-20261123-021204-2f573ec); constraints within 1.5x; Fig. 6 tensor medians of R8 within 20 % | USR256 card | as T8 and `repro/figs` Fig. 6 reader | open (card) |
+| T10 | lattice power | box variance = realisation's own sum within 1e-4; within 3 sampling sd of the expectation (recomputed for nmax2 = 64) | T3p | `tt_power.py` (Parseval, A4) | open |
+
+Track E's readers: `tensor/check/tt_power.py` (TT projector, polarisation amplitudes, shell power, box
+variance; its analytic tests A1-A8 in `tensor/check/JOURNAL.md` entry 1). Reference: `tensor/spec/ref/`.
+Card time (T8, T9): from Track E's allotment (decision 0057 item 5(c)); about 0.9 card-hours plus the tensor
+overhead core measures.
+
+The capability is judged as G2T only after core's branch executables are published with a READY that names an
+example deck per option (request R-T4 of `tensor/spec/README.md`), every row above has a verdict with a run id,
+and a fresh verifier has rerun at least T1, T3 and T10 from the dumps.
