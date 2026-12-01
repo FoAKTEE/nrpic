@@ -616,3 +616,25 @@ three terms) and the kicks of Khat and At_ij (J = sum of three terms) untested f
   4.6e-5, 1.3e-4). Refuted by a Q_I that differs at order one (an index of the kicks,
   of the gravitational part of M_IJ or of the slice), or by an odd part at t = 0 above
   1e-5 (the slice's Psi with three fields).
+
+## Entry 14 (10:45): outcome of T16; T17 (stop on a refined mesh), prediction first
+
+T16. Runs: case core-20261201-183639-64bf273 (eps1 = 0.0447, turn rate 0.019 H,
+off-diagonal elements of M at the slice -0.034, -0.014, -0.092; the earlier mode files
+unchanged), simulations core-20261201-183752-cec4046 (final build), reading
+core-20261201-184214-84f31ba. Figure looked at: `fig_t16_three_rolling`.
+
+| Clause | Outcome |
+|---|---|
+| (i) Q_I against the lockstep at most 8e-5, below 1e-9 at t = 0, bare dphi_I off by more than one per cent | HELD: 5.4e-5, 5.5e-5, 6.8e-5 at most over the ten dumps; 9e-11, 2e-11, 3e-11 at t = 0; the bare dphi_I differ by 2.1, 11 and 6.9 per cent late (2.6, 15, 9.8 at t = 0). Shell power of sum_I Pi_b,I Q_I, mesh over linear, within 5.4e-4 |
+| (ii) lockstep against SciPy at most 1.5e-4, against the diagonal mass matrix more than one per cent | HELD for the first; the second holds from t = 1.0 on (2.4 per cent, 12.9 per cent at the end) and FAILED as written at the first dump, t = 0.54: 0.88 per cent (the off-diagonal elements have had half an e-fold to act) |
+| (iii) odd parts of the constraints: below 1e-7 at t = 0, at most 1e-4 (H) and 3e-4 (M) later | HELD: 1.1e-8 (H), 3.9e-9 (M) at t = 0; at most 5.0e-5 (H) and 1.3e-4 (M) at t = 2 to 2.5, falling to 1.2e-6 and 2.0e-5 at t = 4.5: the sizes of the two-field deck and of the single-field release |
+
+So the gravitational part of M_IJ, the slice and the kicks of the metric hold for three
+fields. Four fields with rolling backgrounds: not run (T15 has four fields with V_IJ only).
+
+T17, prediction. The de Sitter deck with a statically refined region (level 1 in
+[1, 3]^3, blocks of 16^3): the run stops in the constructor with exit status 1 and the
+message "<scalar_field> nfields > 1 needs a uniform mesh ...", with no output file.
+Refuted by a run that starts, or by a stop with another message first (then the stop of
+several fields on a refined mesh is not what protects the user).

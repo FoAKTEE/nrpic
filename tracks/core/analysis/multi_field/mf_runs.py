@@ -140,6 +140,14 @@ GROUPS = {
          [mf("mf_triple_quadratic_modes.txt"), "time/tlim=4.5",
           "scalar_field/noise_mode_scale=-1.0"]),
     ],
+    # stop on a statically refined mesh (T17): the de Sitter deck with one refined region
+    "s3": [
+        ("smr", (DS, "\n<mesh_refinement>\nrefinement = static\n\n<refinement1>\n"
+                     "level = 1\nx1min = 1.0\nx1max = 3.0\nx2min = 1.0\nx2max = 3.0\n"
+                     "x3min = 1.0\nx3max = 3.0\n"),
+         [mf("mf_desitter_modes.txt"), "meshblock/nx1=16", "meshblock/nx2=16",
+          "meshblock/nx3=16", "time/nlim=1"]),
+    ],
     "s2": [
         ("plane", KG2, ["problem/id=plane", "problem/pi0=0.1", "time/nlim=1"]),
     ],
@@ -224,7 +232,8 @@ def main():
         json.dump(dict(exe=exe, results=res), fp, indent=1)
     # the cases of group s are expected to stop with a message
     bad = [r for r in res if (r["status"] != 0) != (os.sep + "s" + os.sep in r["dir"]
-                                                    or os.sep + "s2" + os.sep in r["dir"])]
+                                                    or os.sep + "s2" + os.sep in r["dir"]
+                                                    or os.sep + "s3" + os.sep in r["dir"])]
     for r in res:
         print(r["dir"], r["status"], r.get("wall"))
     sys.exit(1 if bad else 0)

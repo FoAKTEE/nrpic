@@ -1049,6 +1049,22 @@ def t16(runs, out):
     return res
 
 
+# -------------------------------------------------- T17 stop on a refined mesh
+def t17(runs, out):
+    info = json.load(open(os.path.join(runs, "runs_s3.json")))
+    res = {}
+    for r in info["results"]:
+        case = os.path.basename(r["dir"])
+        log = open(os.path.join(r["dir"], "athena.log")).read()
+        i = log.find("### FATAL")
+        res[case] = dict(status=r["status"],
+                         message=" ".join(log[i:].split())[:260] if i >= 0 else None,
+                         outputs=sorted(f for f in os.listdir(r["dir"])
+                                        if f not in ("athena.log",)
+                                        and not f.endswith(".athinput")))
+    return res
+
+
 runs2 = None
 
 
@@ -1059,10 +1075,10 @@ def main():
     if "--runs2" in sys.argv:      # run directory of the groups f, s, g
         runs2 = sys.argv[sys.argv.index("--runs2") + 1]
     tests = [a for a in sys.argv[2:] if a in ("t1", "t2", "t3", "t4", "t5", "t6", "t7",
-                                             "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16")]
+                                             "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17")]
     os.makedirs(out, exist_ok=True)
     table = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t7=t7, t8=t8, t9=t9, t10=t10,
-                 t11=t11, t12=t12, t13=t13, t14=t14, t15=t15, t16=t16)
+                 t11=t11, t12=t12, t13=t13, t14=t14, t15=t15, t16=t16, t17=t17)
     res = {}
     for t in tests:
         res[t] = table[t](runs2 if t in ("t10", "t11", "t12") else runs, out)
