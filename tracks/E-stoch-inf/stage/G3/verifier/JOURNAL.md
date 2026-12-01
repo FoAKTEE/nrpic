@@ -105,3 +105,23 @@ registered pass (recompute.py) and is the yardstick for "are the errors of (V) r
   against the track's saved float32 zeta of b000, m000, b001, m001: max 1.20e-7, rms 1.26e-8 (V-P4 bar 2e-7). The
   level-2 boxes found no saved zeta of the track (the reading B writes per card run in subdirectories: the index now
   reads those too). The full pass follows (all 144 seeds, 5 processes).
+
+## entry-4 (2026-12-01 15:45 PST): two extra discriminating readings of the (V) excess, predictions before they run
+
+Context, from the full pass running now and from my reading of the definitions: the box variance over the box's OWN
+linear lattice sum (sigma_lin^2 from the lockstep record) is a lattice-internal number, free of the reference. If it
+exceeds 1 by more than the pair errors, the (V) excess is partly a property of the lattice run itself. The two runs
+below reuse dumps of seed 20262000 that exist already (no new card time): G3-C at 128^3 with s = +-1, +-1/2, +-1/4
+(E-20261126-030044-6933f21, final dump 00020) and G3-R at 160^3 with s = +-1, +-1/2 (E-20261126-041110-0a78c93).
+The same seed and the same mode keys give the same random numbers at every s and both meshes, so the realisation's
+own sampling deviation (about 0.4 per cent, a linear-order effect) is common to all and cancels in the differences.
+E_s = <var(zeta)/(sigma_lin,s^2)> over the +- pair minus 1.
+
+V-P11 (amplitude). The quadratic part of the map gives var/sigma_lin^2 - 1 = 2 a^2 sigma^2 ~ 2e-5 and the lattice's own
+second-order part far less, so I expect E_1 - E_1/4 below 3e-4 in size: the excess over the lattice sum does not
+come from second order in the amplitude. Refuted if |E_1 - E_1/4| > 5e-4 with E_1/2 between them (then the excess is
+nonlinear and the reference comparison at sigma = 0.01 measures a real nonlinear difference).
+
+V-P12 (mesh). [JUDGEMENT, low confidence] the excess is discretisation of the linear evolution or of the injection:
+E_1(160) - E_1(128) differs from zero by more than 3e-4. Refuted (the excess does not depend on the mesh at the
+level of the (V) excess) if |E_1(160) - E_1(128)| < 3e-4 and the same holds at s = 1/2.
