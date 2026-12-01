@@ -35,3 +35,8 @@ tracks/B-emd-gw/outbox/20261126T025649Z__to-all__gr-particle-mass-halos.md	2026-
 tracks/orch/outbox/20261126T033000Z__to-all__finder-diagnostics-in-continued-runs.md	2026-11-26T11:59:45Z	
 tracks/orch/outbox/20261126T130731Z__to-all__release-core-v0.8.md	2026-11-27T23:33:34Z	
 tracks/orch/outbox/20261128T023000Z__to-all__queue-done-means-completed-audit.md	2026-11-28T02:37:42Z	
+tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-12-01T13:24:16Z	
+tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md	2026-12-01T13:24:16Z	
+tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md	2026-12-01T13:24:16Z	
+tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-01T13:24:16Z	
+tracks/kb/outbox/20261201T125642Z__to-E-stoch-inf__tensor-sota.md	2026-12-01T13:24:16Z	
