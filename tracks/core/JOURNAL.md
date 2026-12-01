@@ -3470,3 +3470,26 @@ mesh (C2c'); the mesh at the horizon not yet varied (h7 refused). Next member, n
 this session (card queue full, and the h7 block count must first be reproduced on
 processors): h7 with `max_nmb_per_rank` 2000 after a processor regrid test of the block
 count (one cycle past the first regrid on `.work/build_cpu_v10`, a few minutes).
+
+### Prediction B2 (16:41Z), before the battery's analysis is rerun with the corrected criteria (decision 0060 item 1(c))
+
+The battery core-20261201-133628-edb953a stored the `held` words of the script as it ran
+(T0b, T1, T2, T3, T5, T9 "not held"; entry 5 of `JOURNAL-noise-tensor.md` on the branch
+names four of these as faults of the script). Commit 30590b48 corrected the criteria of
+`t_runs.py` (last change of that file on `origin/core/noise-tensor`, head 701937c0). Rerun:
+the branch's scripts, `python/nrpic` and `problems/scalar` exported with `git archive` at
+701937c0 into `scratch/core/tmp/nt-701937c/` (the branch is not merged before the card
+check), `t_runs.py --analyse-only` on the battery's 29 run directories (a symbolic link
+`runs` in the new run directory; the reader writes only summary.json and figures into the
+new directory), the venv of `wt/core` (numpy 2.2.6, SciPy 1.15.3, the versions of
+`wt/core-s7`), one core. Expect:
+- **B2a** every number of the first summary.json equal to the last digit, except the T3/T4
+  aggregates, which are now taken over the eight equal-time dumps only (the t = 4 dump of
+  the long run is excluded).
+- **B2b** stored flags: T0b, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, L, B held; **G not
+  held**, its bound 1e-5 kept as written (e at most 3.8e-5, entry 5): a failed
+  prediction that stays on record, as do the first wordings of T1 (1e-11), T2 (1e-5, 8-24
+  at the end), T3 (1e-9), T5 (1e-8) and T9 (dump after 10.4), which are in entry 2/5 of the
+  branch journal and are not rewritten.
+Refuted by any number outside the T3/T4 aggregates that differs (then the reader is not
+the one that ran, or a library differs), or by a flag other than these.
