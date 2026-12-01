@@ -207,3 +207,32 @@ Fig. 8 line: ratios 0.99-1.17, 1.03-1.12), so it does not depend on dx at fixed 
 - Not tested (no processor test can): P1's code, its [H] evaluation (stencil order, where in the RK
   stage the constraint is taken), its time-integration of the noise (P1 App. D: RK4 applied to the
   stochastic term).
+
+## Entry 5 (2026-12-01T14:49Z): runs under way; B1 failed at start; my reading of P1's figures
+
+- Run E-20261201-144630-eb61ebc (six 64^3 tests, 6 cores, serial release build): Z1, Z2, Z3, C1, L2
+  running (about 17 s per cycle on this machine, so about 25 min for 90 cycles, 50 min for C1).
+  B1 FAILED at start: "Parameter 'use_z4c' in block 'z4c' on command line not found" (a fresh start
+  refuses a command-line name its deck does not hold). Not a result about BSSN. Redone as a separate
+  run from a deck copy with the one line added (, ),
+  launched with --wait (my six cores are taken until the first five end).
+- Test (f), my own reading of P1's figures (rendered from the paper source into
+  scratch/E-stoch-inf/tmp/audit_check/p1fig/, not committed; values approximate, read by eye on log
+  or linear axes):
+  - P1 Fig. 8a (quad__convergence.pdf): the N = 256 (solid) blue <|H|/[H]> curve sits at about 2e-11
+    from N = 0.7 to 2.0, the 32 and 64 curves above it after N = 1; at N = 0 the 128/256 curves start
+    near 4e-12 and rise to the plateau by N about 0.7. Red <|M|/[M]> plateau about 1.5e-5 to 2e-5.
+    The audit's readings (2e-11, 1.5e-5) agree with mine within a factor 1.3: prediction (f) HELD.
+  - P1 Fig. 2 (256quad_back__Contrastfields.pdf), 68 per cent bands: delta phi/phi_b +-1.0e-6 and
+    delta K/K_b +-1.0e-6 at the end, delta Pi/Pi_b about +-0.6e-4 before N = 4.3, R^NR about
+    +-0.8e-4 at the end: the audit's readings agree with mine.
+  - Ratios inside one P1 figure do not depend on the draw normalisation: P1 R^NR/(delta phi/phi_b) at
+    the end about 0.8e-4/1.0e-6 = 80, ours 2.28e-5/2.88e-7 = 79 (the audit's "ours"); P1
+    (delta Pi/Pi_b before entry)/(delta phi/phi_b at the end) about 60, ours 1.5e-5/2.88e-7 = 52. So
+    P1's first-order real-space bands are ours times one common factor, within the reading
+    precision. [JUDGEMENT, from figure readings]
+  - P1 Fig. 2, |H|/[H] per cell during the plateau: 68 per cent band about 8e-12 to 4e-11 (a factor of
+    about 5 wide); ours (RESULTS.md line 70, P256v6) 6.4e-14 to 1.3e-12 (a factor 20 wide). A pure
+    rescaling of a second-order field moves the band on a log axis without changing its width: the
+    distributions differ in shape, not only in level. [JUDGEMENT, reading by eye; a hint that P1's
+    H plateau holds a part that ours does not, e.g. a part with a nonzero box mean]
