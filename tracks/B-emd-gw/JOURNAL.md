@@ -677,3 +677,24 @@ commits 1957b7ec3..(this entry); runs B-20261201-124121-61d2b30 (running), -1243
   a = 100, 132), L2 FAILED, not refuted (0.968 at a = 25).
 - Card-hours this session: 0.80. Cores: up to 7 nominal for a few minutes (N6 was disk-bound at
   under 15 per cent CPU), otherwise at most 6.
+
+## 2026-12-01 09:15-09:31 PST, lead of batch 49 (wave 3): A12 written, step 2 queued in part, the check reviewed, M8 read early
+
+- Merged main (rulings 0061). Ruling 0061 item 8 carried out: scope/SCOPE_G3.md section 14, A12 (R1-R4 of
+  g3/scope_check2/CHECK.md; plain statement of the G3 result: agreement with the Newtonian wave reference and
+  its error, no relativistic departure claimed), committed and pushed (a2dadef13) before any entry.
+  Delta R on ng 128: +0.009, +0.009, +0.004, -0.017, -0.026, +0.009, -0.024 at a = 4-66.
+- Predictions for step 2 in g3/step2/JOURNAL.md (09:20, labelled 09:22). Queued at 09:21 (priority 2, v0.9):
+  q0141 L1, q0142 L4, q0143 M64a. Started on processors (one core each): D64 B-20261201-172212-a2dadef, D2a
+  -172248-c8a7ae6, D2b -172303-098ca8d, NS2a -172732-6b235fe, NS2b -172744-bcc6297; with the A2 data
+  B-20261201-124121-61d2b30 six cores.
+- M8 (q0127): segment 1 ran to t = 1.4375 (39.6 GiB peak; K1's window 40-48 failed as written by 0.4 GiB),
+  job 6009 pending. Early band (B-20261201-172442-cf96c6d): equal to q0060 at t = 1 to 1.5e-7. M8-e1 refuted
+  as written at t = 1.4375 (1.084); cause tested and held: interpolation of q0060 over 1.0 in t
+  (B-20261201-172707-e07b702; first attempt -172638-cce6ad4 failed on my dump selection).
+- 0.028 data at 128^3/8 ppc: not ended (outer 14, 4 h 44 min at 09:25); J1-J3 open, J4 holds so far.
+- Check of section 13 reviewed (REVIEW-wave3 "Batch 49"): numbers confirmed from its JSON outputs, three
+  figures looked at, nothing wrong; R3 changed to 8 ppc at 64^3, seed 2 at 1 ppc, both stated.
+- Outbox: orch (A12 and step 2), kb (R5 locator). Inbox: two acknowledged (core finder grid, orch 0059).
+  RISKS: R37 addendum, R39-R41 new. Card-hours this session: none run (step 2 queued, 2.3-3.4).
+- Clock: three journal entries were labelled 1-2 minutes ahead before I read `date`; corrected in place.

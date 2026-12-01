@@ -753,3 +753,62 @@ No helper package finished since batch 45; this section reviews the batch-45 lea
 - Card-hours this session: 0.80 (S-a, S-c, S-b, L1'); M8 8-16 queued.
 - Horizon masses (0057 item 3): none in B's packages since G2 (no horizon is formed at the
   amplitudes of G3); nothing to repeat.
+
+## Batch 49 (2026-12-01 09:15 PST on, lead): the independent check of section 13 reviewed; A12 written; step 2 queued
+
+Reviewed: `g3/scope_check2/` (helper of batch 48b; CHECK.md, JOURNAL.md, scripts own_wave.py,
+own_band.py, own_abs.py; runs B-20261201-141215-bf0765f failed in its own self-test, on record,
+B-20261201-141229-a17e8db, -141359-c3ea71b, -142636-0c4d0c6). Ruling 0061 item 8. What I did:
+read the three JSON outputs, compared every number CHECK.md quotes in sections 1, 4 and 5 that
+rests on them, compared with my own step-1 numbers (`g3/step01/JOURNAL.md` 05:42-06:04), and
+looked at the three figures (own_wave.png, own_band.png, own_abs.png). I did not rerun the
+check's scripts (four processor cores were busy with step-2 data; the outputs are registered
+and checksummed in each run's sha256sums.txt).
+
+- CONFIRMED from own_wave.json: R^{N,wave} by the exact Green's function, -0.2085, +0.0126,
+  -0.0022, -0.0353, -0.0041, +0.1636, +0.0504 at a = 4-66, within 0.0005 of my RK4
+  (B-20261201-124716-b4fcace); the analysis-mesh change ng 128 - ng 64 = +0.0001, -0.0005,
+  -0.0003, -0.0064, -0.0081, +0.0068, -0.0218 (W-c failed as written, not refuted: 0.022 at
+  a = 66 is half my residual there); Delta R(eta 1, ng 64) = +0.0095, +0.0084, +0.0042, -0.0237,
+  -0.0339, +0.0154, -0.0454, mine within 0.0005; on ng 128 it becomes +0.009, +0.009, +0.004,
+  -0.017, -0.026, +0.009, -0.024; half-mode jackknife std 0.060, 0.052, 0.034, 0.011, 0.023, 0.026,
+  0.068 (the check's "0.011-0.068").
+- CONFIRMED from the figures: own_band.png shows the eta difference flat at zero, the shell-weight
+  ratio q swinging +0.10/-0.09 (why A1 withdrew the files' form), and R_l raw/corrected as I read
+  them (0.968 at a = 25); own_abs.png shows the driver/wave ratio near one to a = 132 (0.014) and
+  1.105 at a = 49 (0.028), and the zero shift leaving the wave reference from a ~ 49 (8.7 at 132).
+- CONFIRMED (arithmetic): step 1 used 0.798 card-h (0.2097 + 0.2064 + 0.1944 + 0.1875).
+- ACCEPTED, the check's central reading (section 4): step 2 cannot end in a detected relativistic
+  departure; its outcome is a bound X(a). What the track does: A12 says in plain words that the
+  G3 result is the agreement with the Newtonian wave reference and its error, and that no
+  relativistic departure is claimed from these runs (ruling 0061 item 8).
+- ACCEPTED, R1 (the reference's own error): e_ref added to e; Delta R quoted on ng = 128. NOT YET
+  DONE: the Newtonian particle-mesh leg (same particles, 64^3 mesh) - planned, deck change
+  [TO VERIFY].
+- ACCEPTED, R2 (seed term measured on Delta R): Newtonian seed-2 pair on processors (this session,
+  after the seed-2 data D2a/D2b); GR seed 2 at 1 ppc (my change, A12, reason given there).
+- ACCEPTED WITH A CHANGE, R3: the 64^3 members at eight per cell (2 097 152 particles, as the
+  128^3/1 ppc partners), not one per cell: the 0.014 data existed (L0's), and the particle number
+  stays fixed while the mesh changes. M64a queued (q0143); M64b's data on processors (D64).
+- DONE, R4 (step-1 outcomes and the pointers of sections 2 and 10).
+- OPEN, R5 (expected size of the leading relativistic correction with a locator): a duty before
+  the step-2 numbers are read, not done this session.
+- NOT CHECKED by the check and still open: Delta R in the corrected band (A11 compares the raw GR
+  band with a gauge-free Newtonian band); A6's Mr values; A4's numbers. Listed in HANDOFF.
+- Nothing WRONG found in the check. One wording I would sharpen [JUDGEMENT]: section 5's
+  "the 5-41 per cent is the zero shift leaving that band" rests on one seed and 1 ppc; it is
+  adopted in A12 as a statement about this box, not about the gauge in general.
+
+State of runs read this session:
+- M8 (q0127, B-20261201-143118-79d4c7a): segment 1 ran (job 6002, 50 min, t = 0-1.4375, peak 39.6
+  GiB, no guard stop), segment 2 job 6009 pending. K1's memory window 40-48 GiB failed as written
+  by 0.4 GiB so far (not refuted); K2, K3, G3-2 are judged at a = 64-132. Early band
+  (B-20261201-172442-cf96c6d, m8_early.png looked at): at t = 1 (a = 2.25) M8 equals q0060 to
+  1.5e-7 and q0107 to 0.26 per cent in amplitude; at t = 1.4375 M8/q0107 = 1.0046 and M8/q0060 =
+  1.084, my prediction M8-e1 refuted as written; the cause, q0060 interpolated over 1.0 in t, was
+  tested and holds (q0107 interpolated the same way is off by 7.7 per cent,
+  B-20261201-172707-e07b702; the first attempt B-20261201-172638-cce6ad4 failed on my dump
+  selection, on record). Rule: K2 at integer t only.
+- 0.028 data at 128^3/8 ppc (B-20261201-124121-61d2b30): not ended at 09:25 (4 h 44 min, outer
+  iteration 13 of at most 36, change of psi 2.3e-6 at the last logged one; J4's window is 4-8 h).
+  J1-J3 are judged on its meta.json when it ends; J4 holds so far (not below 2 h, no memory failure).
