@@ -137,3 +137,73 @@ measure the real-space variance and the spectrum with the two estimators.
   printed line 881 of 2502.06783 gives real-space amplitudes (2pi)^{3/4} = 3.97 times the
   normalisation that reproduces `<f^2> = int dk/k Delta`, independent of N and of the box; a
   spectrum estimated by inverting the generator agrees with the input for any prefactor.
+
+(Timestamps of entries 1-3 were written by estimate; the clock (`date -u`) read 14:37Z at the
+merge, 14:41Z at run E-20261201-144142-7ca0542 and 14:45Z now. From here on `date -u`.)
+
+## Entry 4 (2026-12-01T14:46Z): the audit read; predictions for steps (3) and (4)
+
+Read after entries 1-3 were committed: tensor/spec/AUDIT.md (whole), tensor/spec/JOURNAL.md entry 4,
+repro/figs/RESULTS.md lines 70-130 and 195-232, repro/figs/figures/runs.py (run registry),
+coord/INTERFACES/scalar_field_2.md sections 3-4 (record columns, dump layout NRSFDMP2).
+
+Comparison with my derivation: the audit says the two prefactors are printed by "P2" (it calls
+arXiv:2502.06783 P2, not paper B): agrees with entry 1 (paper B prints none; it cites 2502.06783).
+The audit's factors (2pi)^3 and (2pi)^{3/2} in the power for lines 880 and 881 agree with mine
+(NC: 244-262 and 15.5-16.7; the audit's earlier run 241.8 and 15.35). The work package text says
+"the draw prefactor as printed in paper B": that wording is not right; the prefactor is printed in
+2502.06783 (main_V2PRD.tex:881), which paper B cites at PRD_v2.tex:486 for its draws.
+
+### Step (3): the ten rows with my own reader (`amp_rows.py`), predictions
+
+My reader: own NRSFDMP2 parser (header, one MeshBlock, seek to the named variables), e-folds from
+the run's `sf.con.hst` (column 3 against column 1, linear interpolation at the dump time),
+contrasts `(f - <f>)/|<f>|`, 68 per cent half-width `(P84.13 - P15.87)/2`, 100 per cent band as
+`(max - min)/2` and as `max |f - <f>|`; R^NR from chi and gt_ij myself:
+`Psi = (1/2)(ln chi - <ln chi>) + (1/3) lap E`, `lap E = -(3/4) k_i k_j hgt_ij(k)/k^2` (continuum
+k, my choice), `R^NR = Psi + (H/<Pi>)(phi - <phi>)`, `H = -<K>/3`. Constraint plateaus: median of
+columns 4 and 7 of the records over N in [0.75, 2.0] (my window; P1's Fig. 8 runs give ln 8 = 2.08
+e-folds of sourcing), for C64S, C128S, CL256S.
+Dumps: SR P256v6 (E-20261121-202935-31520bc/P256, same bits as RSF256 at N_f per RESULTS) 00002,
+00004, 00006, 00017; USR USF256 (E-20261123-021204-2f573ec) 00006-00010 and 00040.
+
+Predictions (refuted if outside):
+- P3a: the one-point 68 per cent rows (1, 2, 4, 5, 6, 7) equal the audit's "ours" within 3 per cent
+  when read at the same N (rows 2, 4, 5 move with N: I report the dump nearest the stated N and the
+  neighbours; within 10 per cent there).
+- P3b: the R^NR rows: 68 per cent at N_f within 3 per cent of 2.28e-5 (SR) and 0.89 (USR); the USR
+  100 per cent band within 5 per cent of 4.57 in one of my two definitions.
+- P3c: the constraint plateaus: SR <|M|/[M]> within a factor 1.3 of 5e-6, SR <|H|/[H]> within a
+  factor 1.3 of 5e-13 (the audit's "plateau" values are rounded, "about").
+- P3d: after multiplying by 3.97^n, P1/(ours x 3.97^n) stays in [0.5, 2] for 9 of 10 rows with my
+  numbers too (the P1 values are the audit's readings, re-quoted, not mine).
+
+### Step (4): candidate causes of the factor 2.5 in the SR H plateau, cheapest refuting tests
+
+Facts that bound it: our plateau is the same at N = 64, 128, 256 with Courant 0.25 fixed (RESULTS
+Fig. 8 line: ratios 0.99-1.17, 1.03-1.12), so it does not depend on dx at fixed dt/dx. Each test is a
+64^3 processor run of the C64S deck to t = 2.2 (N about 2.1), release build core-v0.10
+(`.work/build_cpu_v10/src/athena`), records only; plateau = median <|H|/[H]> over N in [0.75, 2.0].
+- (a) Z4c against BSSN (A11, the audit's candidate): run B1 with `<z4c> use_z4c = false` against Z1
+  (`use_z4c = true`). Refuted as the cause of 2.5 if plateau(B1)/plateau(Z1) is in [0.8, 1.25];
+  supported if it is 2 or more.
+- (b) Courant number (P1's theta is not printed in the parts read): C1 at `cfl_number = 0.125`.
+  Refuted if plateau(C1)/plateau(Z1) in [0.8, 1.25].
+- (c) Backreaction level (P1's runs are level 2, "back" in its file names and PRD_v2.tex:520; ours
+  level 0): L2 with `noise_level = 2`. Refuted if ratio in [0.8, 1.25]. (Level 2 changes the noise at
+  second order, the order of the H plateau, so this is a live candidate.)
+- (d) Our plateau is not pure second order (background step residual, first-order truncation):
+  Z2 (`noise_mode_scale = 0.5`) and Z3 (`= 0`). Prediction: plateau(Z3) <= 0.35 plateau(Z1);
+  plateau(Z1)/plateau(Z2) in [3.4, 4.2] (pure second order would give 4; the background residual,
+  even in s, pulls it below 4). Also from existing records: C128S against FL128h
+  (E-20261125-041742-71d74fb, half amplitude): ratio in [3.4, 4.2]. If the plateau were first order
+  the ratio would be 2, and P1/ours would be predicted 3.97, not 15.7: that would turn the "2.5" into
+  "6.3" and change the reading.
+- (e) Z1 against the card record of C64S: equal within 10 per cent (same deck, other build and
+  device); otherwise the comparison of (a)-(d) with the card ladder is not like with like.
+- (f) The reading of P1's Fig. 8 (about 2e-11): I look at the figure myself (rendered from the
+  paper source into scratch, not committed). A misreading by 2.5 is 0.4 decades on a log axis; I
+  predict my reading agrees with 2e-11 within a factor 1.5.
+- Not tested (no processor test can): P1's code, its [H] evaluation (stencil order, where in the RK
+  stage the constraint is taken), its time-integration of the noise (P1 App. D: RK4 applied to the
+  stochastic term).
