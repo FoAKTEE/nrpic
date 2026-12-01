@@ -734,7 +734,7 @@ was 5.36 MB; ghostscript /prepress made it larger (5.42 MB), /default with dupli
 (committed). Pages 1, 18 and 19 read (abstract, Sec. VII, Fig. 26 and its caption of four lines). Checker: no new hit in
 the edited lines (the old ones stand as accepted in the guide). Date line set to 1 December 2026.
 
-## Entry 37 (2026-12-01 16:20 PST, lead of E, batch 54): R22 predictions (G3 corrections of decision 0065 item 4; tensor section of item 5)
+## Entry 37 (2026-12-01 15:56 PST, lead of E, batch 54): R22 predictions (G3 corrections of decision 0065 item 4; tensor section of item 5)
 
 Changes: ledger.py: the 19 checked rows of "Tail statistics" cite the fresh verifier of G3 (stage/G3/verifier/VERIFIER.md
 lines 100-118: yes or differs with its value), rows 180-182 stay "none" (not checked); row 163 names its lattice sum (the
