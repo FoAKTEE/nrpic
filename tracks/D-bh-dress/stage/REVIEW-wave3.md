@@ -697,3 +697,30 @@ The ruling: G-6u's qualifying test failed on processors at t = 0, so by A6 (writ
 null pair at M/6 is not queued; the mesh error of G3 will be the envelope of |e-bar_8 - e-bar_12| with no order, FL16
 beside it. The card twin T-6u is queued once (q0110) as the ruling's literal test. Queued: q0110 D-T6u (batch, cap
 0.2), q0111 D-G3-G12u (chain, cap 11), q0112 D-G3-G8-4N (chain, cap 4), all core-v0.9, priority 2.
+
+## 29. Lead session of batch 46 (2026-12-01 04:33 PST on, Opus): the mesh and particle legs read; the finder grid
+
+No helper package ended since batch 41. Three card runs ended (q0110-q0112); every one was closed by `nrpic-run finish`
+before it was read, every reader and probe tool was committed before it ran, and predictions were written first
+(g3/amend entries 14 and the earlier entries 10, 11). Figures looked at: `legs_read.png`, `probe_fig.png`.
+
+| Run | Jobs (sacct) | Closed | Reader | Verdict against the predictions written before |
+|---|---|---|---|---|
+| T-6u D-20261129-010630-a0fa938 (q0110, core-v0.9) | 5785 COMPLETED, 0.008 card-h | 28 files | status file, log | the search at t = 0 NOT found (reason 6, 1.005330): entry 11 holds, entry 10's Q1 refuted; memory 17.8 GiB and 9.8 s per M in their bands. G-6u is not run (A6) |
+| G-12u D-20261129-020450-a57f69b (q0111, core-v0.9) | 11 jobs, one preempted, 8.547 card-h | 268 files, 188.7 GB | legs_read.py, D-20261201-133352-d1a0523 | G3-G1 holds (+0.04 to +0.13 %); entry 10's band [+0.05, +0.25] fails at its low end (0.040 %); e-bar_12 below e-bar_8 in 8 of 8 windows (held); cost inside the cap (held); G3-G5 holds (4.4e-3) |
+| G-8-4N D-20261129-053913-b1e0fcb (q0112, core-v0.9) | 4 jobs, 2.871 card-h | 214 files, 62.4 GB | same | G3-G1 holds (+0.22 to +0.24 %); the particle-leg direction refuted (4N above N by 2-3e-4 after 200 M) and the N - 4N rms band refuted after 100 M |
+| K4 D-20261201-124227-ba1334a (processors) | local | closed | k4_v10.py | core-v0.10 = core-v0.8 bytes on the G-8 deck (20 of 20 files) |
+| P-vac D-20261201-125406-d4a8a2d, P-grid D-20261201-124242-d313a1c (processors) | local | closed | polish_probe.py, probe_fig.py (D-20261201-133715-bd0780f) | polished = FP's tight to 7e-9 (vacuum); the card's own search reproduced to 4.3e-7 (G-12u); deck grid (16,8) 2.2e-4 below (48,24) at both meshes, equal to 3e-6 |
+
+Confirmed from the artefacts: at M/12 the horizon mass follows the exact LTB growth law to +0.04 to +0.13 per cent in
+every bin over 50-494 M of the swallowed dust's proper time; from M/8 to M/12 the deviation falls by 2.1-3.5 in every
+50 M window; the slope agrees to 4e-3; every dust removal is by the horizon rule; every search was found. The mesh
+difference is an offset of the horizon mass fixed in the first 20 M (D_8,12 = -2.7e-4 +- 2.7e-4 after it).
+Could not confirm: an order (two members; ruling 0051 item 3); why 4N lies above N late (one card run per particle
+number: noise and a systematic cannot be told apart); the lead at M/12 and 4N (A2's reader not run).
+Wrong and recorded: my band for the mesh difference (entry 14: [1e-4, 8e-4], measured 1.7e-3 raw); my direction of the
+particle leg; my PR1 test on G-8, which could not be made (G-8 has no search of its own at 400 M; entry 15); a 60 s
+timeout I put on the first K4 submit, which cut that run (D-20261201-124101-171bc5d, failed, its orphaned process
+stopped by pid).
+Reading of A6 written before the read (note under A6 in SCOPE_G3) and sent to the orchestrator for confirmation
+(outbox g3-mesh-leg-read-and-a6-reading). Queued: q0128 D-G3-G8-e1 (chain, cap 3.5, core-v0.10, priority 2).
