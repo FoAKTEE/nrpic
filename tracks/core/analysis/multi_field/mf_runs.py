@@ -43,6 +43,10 @@ B_COMMON = ["time/tlim=5.0", "scalar_field/dump_dt=0.5", "scalar_field/hist_dcyc
 W2 = ["time/tlim=0.5", "scalar_field/dump_dt=0.5", "scalar_field/hist_dcycle=0"]
 W1 = ["time/tlim=0.5", "scalar_field/dump_dt=0.5", "scalar_field/hist_dcycle=0"]
 
+HOM = mesh(8) + ["time/tlim=2.0", "time/cfl_number=0.05", "scalar_field/dump_dt=2.0",
+                 "scalar_field/hist_dcycle=0", "problem/amp=0.0", "problem/amp_2=0.0",
+                 "problem/phi0=1.0", "problem/phi0_2=0.5"]
+
 # group -> list of (case, deck, arguments); a deck given as (base deck, text) is the base
 # deck with the text appended, written into the case directory
 GROUPS = {
@@ -85,6 +89,24 @@ GROUPS = {
         ("cfl4", DQ, [DQM, "time/tlim=2.0", "scalar_field/dump_dt=2.0",
                       "time/cfl_number=0.0625"]),
     ],
+    # homogeneous coupled test fields in flat space (T10), level 1 (T11), stops (T12)
+    "f": [
+        ("bil", KG2, HOM + ["scalar_field/v_int=bilinear", "scalar_field/v_int_g12=4.0"]),
+        ("biq", KG2, HOM + ["scalar_field/v_int=biquadratic", "scalar_field/v_int_g12=3.0"]),
+        ("quad", KG2, HOM),
+        ("tab", KG2, HOM + ["scalar_field/potential_2=table",
+                            "scalar_field/table_file_2=@OUT@/f/table_m3.txt"]),
+        ("lev0", DQ, [DQM, "time/tlim=1.0"]),
+        ("lev1", DQ, [DQM, "time/tlim=1.0", "scalar_field/noise_level=1"]),
+    ],
+    "s": [
+        ("bc", KG2, ["mesh/ix1_bc=outflow", "mesh/ox1_bc=outflow", "time/nlim=1"]),
+        ("level2", DS, [mf("mf_desitter_modes.txt"), "scalar_field/noise_level=2",
+                        "time/nlim=1"]),
+        ("power", DS, [mf("mf_desitter_modes.txt"), "scalar_field/noise=power",
+                       "time/nlim=1"]),
+        ("plane", KG2, ["problem/id=plane", "problem/pi0=0.1", "time/nlim=1"]),
+    ],
     "e": [
         ("full", (DQ, "\n<output1>\nfile_type  = rst\ndt         = 0.5\n"),
          [DQM, "time/tlim=1.0", "scalar_field/dump_dt=0.25", "scalar_field/hist_dcycle=1",
@@ -125,9 +147,18 @@ def main():
         workers = int(argv[i+1])
         del argv[i:i+2]
     jobs = []
+    if "f" in argv:
+        # table of V = 9 phi^2/2 for field 2 (the quadratic potential of mass 3)
+        os.makedirs(os.path.join(out, "f"), exist_ok=True)
+        with open(os.path.join(out, "f", "table_m3.txt"), "w") as fp:
+            fp.write("# phi V dV/dphi of V = 9 phi^2/2\n")
+            for i in range(401):
+                x = -2.0 + 0.01*i
+                fp.write(f"{x:.17e} {4.5*x*x:.17e} {9.0*x:.17e}\n")
     for g in argv:
         for case, deck, args in GROUPS[g]:
-            jobs.append((exe, os.path.join(out, g, case), deck, args))
+            jobs.append((exe, os.path.join(out, g, case), deck,
+                         [a.replace("@OUT@", out) for a in args]))
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         res = list(pool.map(lambda j: run_case(*j), jobs))
     # the continued run of the restart test: from the restart file at t = 0.5 of e/full
@@ -147,7 +178,8 @@ def main():
             res.append(dict(dir=cont, status=-1, note="no restart file in e/full"))
     with open(os.path.join(out, "runs_" + "".join(argv) + ".json"), "w") as fp:
         json.dump(dict(exe=exe, results=res), fp, indent=1)
-    bad = [r for r in res if r["status"] != 0]
+    # the cases of group s are expected to stop with a message
+    bad = [r for r in res if (r["status"] != 0) != (os.sep + "s" + os.sep in r["dir"])]
     for r in res:
         print(r["dir"], r["status"], r.get("wall"))
     sys.exit(1 if bad else 0)

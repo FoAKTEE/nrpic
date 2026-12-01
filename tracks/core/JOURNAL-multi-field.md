@@ -330,3 +330,28 @@ the list of names.
   differ in the last bits. Then the source keeps the tanh form in all three sectors (the
   new multi-field slice too, so that scalar, tensor and multi-field windows are one
   function), and the item stays open for a release that changes the scalar bytes anyway.
+
+## Entry 4 (09:52): three more tests, predictions before they run
+
+Written while the cases of T1 to T9 run (registered run core-20261201-174305-7cadfe5);
+nothing of them is judged yet (a trial reading of T2 and T3 was made to debug the reader;
+the registered reading follows and is the one that counts).
+
+- **T10 potentials (requirement c).** Homogeneous test fields in flat space
+  (`mf_wave.athinput` with amp = amp_2 = 0, phi0 = 1, phi0_2 = 0.5, masses 5 and 3, 8^3,
+  cfl 0.05, t = 2): the fields obey phi_I'' = -dV/dphi_I. Cases: no coupling; `v_int =
+  bilinear`, g12 = 4; `v_int = biquadratic`, g12 = 3; field 2 with `potential_2 = table`
+  (401 points of V = 9 phi^2/2 on [-2, 2]). Box means of phi_I, Pi_I at t = 2 against my
+  SciPy integration (rtol 1e-12): within 1e-6 of the amplitude (rk4 with omega dt = 0.03);
+  every cell equals the mean to 1e-13; the table run equals the closed form to 1e-12
+  (a cubic Hermite polynomial reproduces a parabola). Refuted by a deviation of the
+  coupled cases above 1e-4 (a wrong gradient of V_int would give order one).
+- **T11 background of level 1.** `mf_double_quadratic` to t = 1 with `noise_level = 1`
+  (box means of every field) against level 0: rms difference of phi_I, Pi_I at most 1e-4
+  of the rms perturbation at the dumps (the two backgrounds differ at fourth order in
+  the step and at second order in the perturbations). Refuted by a difference of order
+  one (a mean of the wrong field).
+- **T12 stops (requirement f).** Four starts end with a non-zero exit status and a
+  message that names the reason: a non-periodic face; `noise_level = 2`; `noise = power`;
+  `id = plane`. Not exercised by a run: a refined mesh (the message exists), several MPI
+  ranks (the constructor of the single field stops there; no MPI build was made here).
