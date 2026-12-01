@@ -508,3 +508,50 @@ at t = 4.5, before the turn.
   integration at most 3e-4 to the end. Refuted by a growth factor of the mesh that
   differs from the linear one by more than 1e-2: then the kicks or M_IJ are wrong where
   the trajectory turns (T5 could not see that; its turn rate was below 0.07 H).
+
+## Entry 10 (10:27): outcomes of T0, L, B, W, the two follow-ups and T13; state
+
+Runs: byte tests core-20261201-181426-6e72bf2 (the first attempt,
+core-20261201-180905-7acb765, FAILED in the test script: it wrote the line `dump_vars`
+into the header comment of a deck, which mentions `<scalar_field>`; no result was taken
+from it); third batch core-20261201-180859-999a768 read by core-20261201-181346-5337ddf;
+T13 core-20261201-181055-3ec7207 read by core-20261201-182321-7f2cfdb (first reading
+core-20261201-182242-1f11c84 had one figure panel with the expectation not normalised
+like the mesh coefficients; numbers identical); comparison core-20261201-181353-fa55d9e.
+Figures looked at: `fig_t0_bytes`, `fig_t13_turn`.
+
+| Test | Outcome |
+|---|---|
+| T0 | HELD. 75 of 75 regression items identical (PASS); 42 files of 11 scalar decks identical; `flrw_dust_field` and `noise_ms` stop at start in both builds (particle file and mode file that the tree does not hold): nothing compared there; `nfields = 1`: 4 of 4 files identical |
+| L1, L2 | HELD. Lean dump: 9 of 38 variables (single field with tensor sources) and 5 of 37 (two fields): every column byte-identical at 3 dumps each; 2.36 MB against 9.96 MB; `read_dump` reads both |
+| B | HELD. 16 files of two multi-field decks identical between the executable of the tests and the final build |
+| W | HELD as predicted: bits differ at 17879 of 41984 window arguments and at 62 of 64 shells of a slice; the source keeps (1 + tanh x)/2 |
+| T9 (a) with `lattice` | gtTF 1.7e-5; At_ij 6.1e-5 at t = 0.39 and 1.3e-6 at the end. My bound 5e-5 FAILED at one early record by a factor 1.2; the explanation HELD: the deficit of 7.8e-4 at late times is that of the continuum k^2 of `shells` |
+| T12 `id = plane` | HELD: "id = plane is a solution of the constraints for one field; it is not available with <scalar_field> nfields > 1", exit status 1 |
+| T13 through the turn | HELD: Q_I against the lockstep at most 5.2e-5 and 5.3e-5 to t = 13; shell power of R, mesh over linear, within 5.3e-4; growth of the shell power from t = 3.5 to 13, mesh against linear, within 1.1e-4; lockstep against SciPy 1.11e-4; turn rate up to 0.165 H. One clause FAILED as written: "growth between 3.5 and 5.5 for every shell" holds for the expectation (4.40 to 4.75), not for the shells of one realisation (1.84 to 9.97): the curvature perturbation of a wave vector mixes two draws whose weights change through the turn, which I had not thought of |
+| Beside E's reference | spectator power over (H_k/2 pi)^2 - 1 = -0.0061 to -0.0064 at eps_k = 0.0112 to 0.0116, within 7.5e-5 of 2 eps_k (C - 1) (E's MF3: -0.0054 at 0.0096, the same relation); Wronskian 1.2e-9 (E's MF1: 6e-10) |
+
+Executables published: `scratch/core/exe/core_multi-field/` (source of athenak/ at
+1bf92df8, COMMIT, SHA256SUMS verified, READY, examples). Card check queued: q0145
+(`core-mf-card`, priority 2), not run.
+
+Difference from Track E's specification (posted to E): section 4 takes the metric
+potential from the adiabatic curvature perturbation; on a turning trajectory that leaves
+a first-order Hamiltonian residual (entry 1.5). The code takes Psi from the comoving
+density. T6 (odd part of H at t = 0: 6e-9 on a deck with turn rate 0.02 H) and T13 test
+this line. Everything else of the specification agrees with my derivation.
+
+## Handoff (for a session with no memory)
+
+- Branch `core/multi-field` in `wt/core-s8`, pushed. Built on `origin/core/noise-tensor`
+  (the candidate of core-v0.11) and main at batch 50. Interface:
+  `tracks/core/interfaces/multi_field.md`; changelog draft with the lines touched:
+  `tracks/core/interfaces/CHANGELOG-multi-field-draft.md`.
+- Card check q0145: when `harness/bin/nrpic-queue show q0145` gives a run id, close it
+  (`harness/bin/nrpic-run finish <id>`), then
+  `harness/bin/nrpic-run submit --kind scouting --gate G2 --purpose "multi-field K: card check read" --launcher local --cores 2 --wait 1800 -- python3 tracks/core/analysis/multi_field/mf_card.py '$NRPIC_RUN_DIR' --card /data/haiyangw/nrpic/scratch/core/<id> --cpu /data/haiyangw/nrpic/scratch/core/core-20261201-174305-7cadfe5`
+  and judge K1 to K5 of entry 6 (look at `fig_k1_desitter`, `fig_k_card`, `fig_k5_odd`).
+  `mf_card.py` has not run on card output (no card output exists): expect small fixes of
+  paths (the batch launcher's case directories). If preempted: `nrpic-queue retry q0145`.
+- Left for a second session: runs with three and four fields; E's decks M4 and M8;
+  the profile of one cycle; anything E's independent check finds.
