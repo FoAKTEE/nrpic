@@ -89,6 +89,13 @@ std::uint64_t ModeEntity(const std::int64_t nx, const std::int64_t ny,
                     static_cast<std::uint64_t>(nz + kModeEntityOffset));
 }
 
+//! degrees of freedom of the mode-keyed draws of <scalar_field> noise = mukhanov_sasaki
+//! (coord/INTERFACES/rng.md, section 6.2): the curvature perturbation and the two
+//! polarisations of the tensor sources (scalar_field_noise_tensor.cpp)
+enum StochasticModeDof : std::uint32_t {
+  kDofScalar = 0, kDofTensorPlus = 1, kDofTensorCross = 2
+};
+
 //! stream word of the amplitudes of degree of freedom dof (below 2^16) keyed by modes:
 //! Stream(kStreamStochastic, 2^16 + dof)
 KOKKOS_INLINE_FUNCTION
