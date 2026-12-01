@@ -937,3 +937,35 @@ No helper package finished since batch 27; this part reviews the card runs and t
 - A4 and the A8 record (this session's); the R18 ledger rows. They go to the fresh G3 verifier with the rest of A13.
 - Addendum: note Fig. 16 (G3 ladder) showed level 2 as queued; fixed in R20 (E-20261201-170730-6636364). R19
   (E-20261201-170354-cb45f84) ran unchanged sources after a failed edit and repeats R18 (repro/note entry 33).
+
+## O. Batch 49 (2026-12-01 10:46-11:30 PST, lead of E): the plan review, q0137, the first round, the note
+
+### O.1 future/plan_review (helper, independent reader of future/PLAN.md; decisions 0058 item 3, 0061 item 5)
+- Package committed by the helper (README, REVIEW.md, JOURNAL.md entries 1-2, scripts/review_calcs.py; runs
+  E-20261201-172622-d5abb35, E-20261201-172723-dd0d08d, completed). Nothing stranded. Predictions committed before its
+  runs (ef8889520); three failed predictions on record (P-A3 static leak against the evolved one; P-B2 sampling
+  overstated; one more in entry 2).
+- Checked from artefacts with my own code (stage/review49/lead_check49.py, run E-20261201-185650-d54361a, predictions
+  LR49 before the run): B1 (Dxx against Dx Dx: 7/560 theta^8, power 2^12 per doubling; 4084, 4047, 3904 at kh 0.1, 0.2,
+  0.4) CONFIRMED; B2 sampling (19 of 32 shells above 1 per cent at 256^3 with 4 seeds; 8.65e-12 for all to pass)
+  CONFIRMED; B2 STOLAS sigma (0.0685, 0.0319, 0.0809; 0.095 at k_max 21.8 k0) CONFIRMED; B3 (coasting/Delta phi 4.19e4,
+  419, 13.2; equality at eps 5.70e-12 with P_zeta 0.222) CONFIRMED; B4 (3.47, 4.16 e-folds) CONFIRMED. My own failures:
+  round-off of my symbol evaluation at theta <= 0.025 (a test defect), and the STOLAS maximum at 3.14 k0 where I
+  predicted the plan's 3.07 (the plan is corrected). Figure fig_review.png of the helper looked at: panel (b) shows the
+  same round-off point at the smallest kh.
+- Not confirmed by me: B5's Monte Carlo numbers (M3, M7), S7's budget sum. B5 concerns core's slot 8, which core has
+  already written (inbox 2026-12-01 18:26Z, 18:45Z); Track E applies B5's tests in its independent check (outbox
+  multi-field-check-plan). Nothing WRONG found in the review.
+- What the track does: PLAN.md section 6 (A-B1 to A-B5, S1-S9, A-order), earlier wording kept, inline pointers dated.
+
+### O.2 q0137 (T8/T9 at 128^3 on the card build, before core's q0136)
+- Closed (job 6006 COMPLETED, 6 min 22 s, 0.11 card-hours, 8.55 GB checksummed). Read with t8card.py (new; the lin
+  reader extended to nmax2 = 1024) and tcheck.py t9, run E-20261201-185141-cfbc687; figures fig_t8card, fig_t9 looked at.
+  T8(a), T8(c), T9(b) held; T8(b) 7 of 854 shells beyond 3 sigma (prediction "about 2" failed; none beyond 5); T9(c)
+  failed as written (H 29.1, M 9.26) and M fails A7. Recorded in tensor/check entries 13-14, stage/G2T.
+
+### O.3 First round and the note
+- future/round1: decks without the tensor keys (release refuses unknown names), smoke S0 held on the release processor
+  build (E-20261201-190001-7106d73), predictions entry 1, queue q0146-q0149 (2.1 card-hours requested, about 59 GB).
+- Note R21 (E-20261201-190515-3c07e93): ruling 0061 item 2 wording; Sec. VII tensor sources; ledger table; predictions
+  of entry 35 held; 39 pages, 4.8 MB (ghostscript /default; /prepress grew the file). Pages 1, 18, 19 read.
