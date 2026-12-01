@@ -3515,3 +3515,28 @@ leaf of summary.json identical to B2's, and every leaf of both identical to the 
 except the T3/T4 aggregates (equal-time dumps) and the new keys of the corrected criteria.
 Refuted by T2 not held, or by any other differing leaf. The patch goes to the branch's
 script at the merge (the release clerk or the next core session), with this run id.
+
+### Outcomes B2a and B3 (16:41Z), runs core-20261201-164025-14300f5 (B2 against the first pass), core-20261201-164046-e13653b (B3), core-20261201-164108-98fedf5 (B3 against the first pass); figures fig_compare, fig_t2_linear, fig_t3_constraints looked at
+
+- **B2a HOLDS**: every numeric leaf of B2's summary.json equals the first pass's to the
+  last digit, except the four T3/T4 aggregates (oddM_max 1.58e-7 -> 1.51e-8, oddH_vs_pred_max
+  0.0296 -> 6.26e-4, evenH_quarter low end 0.0107 -> 0.248, evenM_quarter high end 0.2562 ->
+  0.2503: the first pass included the t = 4 dump taken one step apart in the two runs,
+  entry 5 of the branch journal) and the new keys `gt_max_abs` and `time_minus`.
+- **B3 HOLDS as predicted**: T2 held (lattice_e_max 2.33e-5, lattice_e_end 2.53e-6,
+  lattice_ratio_early 13.98 to 17.31, shells 2.92e-4, low shells 7.57e-6, lockstep max
+  1.60e-4, lockstep ratio 15.98); its 218 leaves equal the first pass, only the three new
+  keys added; every other test byte-equal in summary to B2. In fig_t2_linear the lattice
+  runs fall by about 16 while the modes enter and the 0.25 run sits on 2.5e-6 from t = 2.5
+  (the amplitude floor of test F).
+- **Stored flags of record (B3)**: T0b, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, L, B held;
+  **G not held** (e_max 3.84e-5 against 1e-5 as written). These are judged against the
+  criteria as corrected in 30590b48 **after** the battery had run (entry 5): the first
+  wordings failed and stay failed on record (T1 1e-11 relative; T2 "at most 1e-5" and
+  "8-24 at the end"; T3 odd M below 1e-9, now 1e-7; T5 even part below 1e-8, now 1e-6; T9
+  a dump after t = 10.4; T0b more than 20 files). Core's T3 flag judges the odd-H
+  comparison from t = 0.99 on; Track E's TESTS T3(iii) asks every dump and fails as written
+  at t <= 0.8 (E's CHECK.md): the two are different criteria, both on record.
+- The one-line fix is not in the branch. The release clerk or the next core session
+  applies `analysis/b48/t_runs_t2_rows.patch` at the merge (or commits it on the branch),
+  so that `t_runs.py --analyse-only` reproduces run core-20261201-164046-e13653b.
