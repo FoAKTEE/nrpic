@@ -43,12 +43,11 @@ done
 T=$(mktemp -p /data/haiyangw/nrpic/scratch/core/tmp)
 python3 - "$T" <<'PY'
 import sys
-s = open("problems/scalar/mf_double_quadratic.athinput").read()
-tag = "<scalar_field>\n"
-assert tag in s
-line = ("dump_vars        = phi, Pi, phi2, Pi2, chi, K, gxx, gxy, gxz, gyy, gyz, gzz"
-        "   # lean dump: these variables only\n")
-open(sys.argv[1], "w").write(s.replace(tag, tag + line, 1))
+lines = open("problems/scalar/mf_double_quadratic.athinput").read().split("\n")
+i = lines.index("<scalar_field>")      # the block line, not its mention in the header
+lines.insert(i + 1, "dump_vars        = phi, Pi, phi2, Pi2, chi, K, gxx, gxy, gxz, gyy, gyz, gzz"
+             "   # lean dump: these variables only")
+open(sys.argv[1], "w").write("\n".join(lines))
 PY
 put "$T" "$D/examples/mf_double_quadratic_lean.athinput"
 {

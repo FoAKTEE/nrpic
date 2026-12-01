@@ -80,10 +80,10 @@ def compare(d1, d2):
 
 def with_line(deck, out, line, block="scalar_field"):
     """copy of a deck with one more line in a block"""
-    s = open(deck).read()
-    tag = f"<{block}>\n"
-    assert tag in s
-    open(out, "w").write(s.replace(tag, tag + line + "\n", 1))
+    lines = open(deck).read().split("\n")
+    i = lines.index(f"<{block}>")      # the block line itself, not a mention in a comment
+    lines.insert(i + 1, line)
+    open(out, "w").write("\n".join(lines))
     return out
 
 
