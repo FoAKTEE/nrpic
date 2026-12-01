@@ -12,7 +12,8 @@ headline:    (1) V11 HELD: the clerk's .work/build_cpu_v11 writes the bytes of c
              (JOURNAL 21:16Z, 0063 item 2); trial merge fdbcaf36 in a scratch clone (source =
              branch source, athenak/src 6b877f9c), serial build; R12 75/75 identical with
              core-v0.11 (core-20261201-211748-585fb5d); T12 180 scalar files identical
-             (core-20261201-212314-caf3ac2); K3P (k3_dq64 on processors to t = 1.5,
+             (core-20261201-212314-caf3ac2); M12 two-field decks byte-identical with the
+             branch build (core-20261201-214152-3e77461); K3P (k3_dq64 on processors to t = 1.5,
              core-20261201-211817-9a99a7d; held, |n|<=6 at most 8.7e-6) for clause K3c. RELEASE-v0.12.md first line:
              NOT RELEASED: CARD CHECK MISSING.
              (3) Track A's root-face steps answered (outbox 20261201T212817Z): the level cap

@@ -4095,3 +4095,11 @@ build. `analysis/b52/mf_twobuild.py`: card cases k1_ds32 and k2_dq32t (32^3, t =
 each, about 5 min. Expect: exit 0 everywhere and every output file identical (cmp). Refuted
 by any differing file: then the two builds differ in more than their directory, and the
 release's processor executable must be the one the card's twin was checked against.
+
+### Outcome M12 (21:42Z), run core-20261201-214152-3e77461 (figure `fig_twobuild.png` looked at: two bars, one colour)
+
+**M12 HOLDS**: the two-field card decks k1_ds32 (22 files) and k2_dq32t with the tensor
+sector (33 files) give byte-identical outputs with the branch's published processor build
+and the trial-merge build; all four runs exit 0. So the trial build is the twin of the
+build the card executable q0145 runs was published beside, on the new code path as well.
+Disk 0.19 GB.
