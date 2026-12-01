@@ -133,3 +133,40 @@ New prediction, written before the registered run:
 - R-B3 (drift -2x - x^3, b(t) as R-B1; reference = reversed-sign SRK on the fine grid 2^14):
   EM 1.0 +- 0.15, RK4-held 1.0 +- 0.15, SRK as printed 1.0 +- 0.2, SRK reversed between 1.3 and 2.1.
   Refuted (for the printed table) if the printed SRK reaches 1.3 or more.
+
+## Entry 3 (2026-12-01 05:40 PST): outcome of run R (kb-20261201-133140-7d6c2c8)
+
+Registered local run, 1 core, 71 s wall; outputs copied to results/ and figures/; the figure
+`figures/fig_future_refs.png` was looked at (four panels as described below).
+- R-A1 HOLDS: delta peak through my kernel vs the closed form 1804.08577 L322, max relative
+  deviation 6.7e-14 (panel a: zero at k/kp = sqrt(2/3), log resonance at 2/sqrt3, cutoff at 2).
+- R-A2 HOLDS: flat spectrum, Omega_GW/A^2 = 0.82224356 against 0.8222 (KT L349; their comment
+  gives 0.8222435684): relative 5e-9.
+- R-A3 PARTLY REFUTED: log-normal Delta = 1 peaks at 0.1032 A^2 at k = kp, 17 % below the
+  quoted 0.125 A^2/Delta^2 (outside my 15 %, inside the 30 % refutation bound). The quoted value is
+  an approximation of Pi and Sasaki; not resolved here.
+- R-A4 REFUTED IN AMPLITUDE, HOLDS IN SHAPE: for n_IR = 4, n_UV = 2 my Omega is 0.206-0.211 of the
+  IR-tail formula of 2109.01398 L1011-1012 at k <= 0.01 kp and 0.2568-0.2574 of its UV-tail fit
+  (L1018-1023) at k >= 10 kp; the ratios are constant across each range, so the k^3 ln^2 k and
+  k^(-2 n_UV) laws hold. With n_UV -> 0 the review's UV formula gives F(0)/12 = 3.42 A^2, a factor
+  4.2 above KT's flat 0.8222 A^2, so the factor sits in the review's formulas as I applied them, not
+  in my integrator (A1, A2). A hypothesis, not tested: the review writes its kernel integral with
+  P_Phi (L721-722), and Phi = (2/3) R in radiation gives (2/3)^4 = 0.198. [TO VERIFY]
+- R-A5 HOLDS except one bound: Starobinsky linear model, Lambda = 1700: plateau P_UV = 2.425e-3
+  (Lambda^2 P_IR = 2.457e-3 up to the 1/Lambda terms); maximum P = 6.40e-3 at k = 3.07 k0 (2.64
+  times the plateau, inside 1.5-4); dip at k = 0.0383 k0 with P = 1.02e-3 P_IR; steepest local
+  growth in [3 k_dip, 0.5 k_max] k^4.49 (inside 3.5-4.5, at its edge); Omega_GW maximum 1.72e-5 at
+  k = 3.46 k0, 3.56 times 0.8222 P_UV^2 (inside 1-5); Omega at k = 20 k0 is 1.054 of 0.8222
+  P_UV^2, just outside my 0.85-1.05 (the oscillating plateau of P is slightly above P at 200 k0).
+- R-B1: EM 1.00, RK4-held 1.00, SRK as printed 1.02 (HOLDS: the printed beta^(2) loses the order
+  for a time-dependent amplitude), SRK with beta^(2) reversed 2.00 (prediction 1.5 +- 0.2
+  REFUTED in the favourable direction: on a linear drift the scheme converges at order 2).
+- R-B2 (constant b): EM 1.00, RK4-held 0.99, both SRK variants 2.00 (identical, as predicted;
+  the order 1.5 +- 0.2 again exceeded on a linear problem).
+- R-B3 (cubic drift): EM 1.00, RK4-held 1.00, SRK printed 1.02 (HOLDS), SRK reversed 1.93 (HOLDS,
+  inside 1.3-2.1; reference is the reversed SRK itself on the fine grid).
+Conclusion for F9 [VERIFIED by run R, a JUDGEMENT about the printed source]: the tableau printed in
+2107.12735v2 L813-826 with beta^(2) = (1, -1, 0) is first order for a time-dependent noise amplitude;
+with beta^(2) = (-1, 1, 0) it reaches the expected higher order (>= 1.5, here about 2). Its stated
+E(I_(1)^2) = h_n^2 (L842) is a misprint (the sampling rule L851 has variance h_n). Whether
+Roessler's original table has (-1, 1, 0) is TO VERIFY (SIAM J. Numer. Anal. 2010, not on arXiv).
