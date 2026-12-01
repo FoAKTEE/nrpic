@@ -216,3 +216,28 @@ off by more than 5 sigma; the scalar spectrum moved by more than 1e-2; constrain
   written for H, and the cause is the diagnostic: per dump the difference H_T - H_S equals the stencil residual of
   gt_T - gt_S (`tcheck.py t9`) within 1e-2 of its rms where H_T - H_S is dominated by the tensor (refuted if the
   residual explains less than half of rms(H_T - H_S) at the times of the largest ratio).
+
+## entry-7 (2026-12-01 07:21 PST, helper tensor/check): outcomes of T0 and T1 (analysis E-20261201-152119-81d06a1 of run E-20261201-144230-0d0a8e9)
+
+- **T0(a) HOLDS**: SR64, 64 cycles, scalar deck on the branch against core-v0.10: all 20 output files byte-identical
+  (7 dumps, 7 `.modes`, `.sf.hst`, `.sf.con.hst`, 4 restart files including their headers; `t0/bytes.json`).
+  This is one deck, not core's 75-item regression; my sample agrees with core's run core-20261201-134705-01202bb.
+- **T0(b) HOLDS**: tensor deck with `noise_tensor_scale = 0` against the scalar deck (both branch): the 16 common data
+  files identical (7 dumps, 7 `.modes`, both records); the 4 restart files differ (predicted: input text and the
+  longer lockstep side file); 7 `.tmodes` and `.sf.tens.hst` exist only with the option.
+- **T1(a) At_ij HOLDS**: max over cells of |At_code - At_mine| = 1.2e-15 of rms(At) (all six components, rms(At) =
+  5.6e-6), with my synthesis from the mode file, my Philox draws, my polarisation rule, the algebraic window and the
+  det/trace rescaling. The difference map (`t1/fig_t1.png`, looked at) is structureless rounding.
+- **T1(a) gt_ij FAILS AS WRITTEN, as predicted (entry 3)**: off-diagonal 6-8e-16 of rms (holds), diagonal 4.4e-16
+  absolute = 1.78e-10 of rms(gt - delta) = 2.5e-6; this is two units in the last place of a number near one, the
+  rounding of 1 + h_ii and of the det^(-1/3) rescaling, not a defect; it even exceeds TESTS's refutation bound 1e-10.
+  A wording that can hold: |gt_ij - gt_ij(mine)| <= 4 ulp(1) = 8.9e-16 absolute on the diagonal (measured 4.4e-16),
+  1e-12 of the rms off the diagonal (dated amendment proposed in CHECK.md).
+- **T1(b) HOLDS**: the dump at t = 0 holds the kick field of the first stage; T^h_ij against my algebraic synthesis
+  1.2e-15 of rms(T^h) = 3.1e-5, against the synthesis from the record's S_h column 1.2e-15 (also at the dump after
+  the first step, 1.2e-15); the record at t = 0 against my values: h and h' exact (0.0, the mode file), S_h 6.8e-16,
+  W' 4.6e-16 relative, H, eps1, eps2 equal to 15 digits. **Observation**: the record's W column (and so the W of the
+  slice) differs from my cancellation-free W = 1/(1 + e^{-2x}) by up to 2.2e-8 relative where W ~ 1e-9 (|n| = 8): the
+  code evaluates W as (1 + tanh x)/2, which loses 1e-16/W of relative precision. Harmless here (the absolute error is
+  2e-17 of |h|; the source uses W' and W'', which agree to 5e-16) [JUDGEMENT]; my own first debug pass had the same
+  loss (6e-8) before I changed the formula.
