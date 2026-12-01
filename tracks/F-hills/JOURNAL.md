@@ -1963,3 +1963,29 @@ SIGTERM ... done 249.537 s after the signal"; restart outputs 0, as the override
 lead sent no signal. At 05:14 the machine had 87 GB free and 127 GB available of 503 GB; each case
 holds about 85 GB resident. Cause not established [TO VERIFY: a memory guard of the machine that
 terminates the largest process]. The script went on to A2@200:F.
+
+### Finder grid, end of the session (G46-2 not judged)
+
+- Rerun F-20261201-130045-178e763 FAILED (stopped): A2@200:G ended by an outside SIGTERM (above);
+  A2@200:F was still reading A2's 200-M restart file after 12 min (the background checksum pass
+  of C2's finish read the same file system at about 83 MB/s); the lead stopped the script (SIGTERM)
+  and the executable (SIGKILL) at 05:26 PST so that no run writes after the session's last commit
+  (0057 item 4). No 200-M case gave a search. G46-2 (remnant of A2, merged pair of C2) is NOT
+  judged; next: the same four cases on a quiet machine, or one-cycle card jobs through the queue
+  (the card build reads these files; 85 GB resident on processors).
+- Figure and comparison of the 110-M cases: replot F-20261201-132708-494b444
+  (fig_b46_finder_grid.png read: +1.76e-4 (m1), +1.89e-4 (m2), +1.70e-4 (M), all inside the
+  predicted band of G46-1).
+
+### Close of batch 46 (05:30 PST)
+
+- q0113 closed (C2 to 200 M); the m/12 passage ends in a different fate (C42-1..3 refuted).
+- Queued: q0129 F-B12-to140 (prediction P46), waiting.
+- Processor runs this session: F-20261201-123839-a7cc457, -124822-9949682 (two-mesh reader),
+  -124414-d5e5447 (Newtonian phase map), -130203-a828483 (pair phase), -124133-a982379 (finder
+  grid 110 M; failed at 200 M), -130045-178e763 (finder rerun, failed), -132708-494b444 (replot).
+- Card-hours used by this session's new runs: 0. C2's continuation (q0113, run before this
+  session) used 8.10.
+- Failed predictions: C42-1, C42-2, C42-3; N46-1 (+-15-deg clause), N46-3 (second band).
+- Background at the end: `nrpic-run finish F-20261126-131751-89eaff8` (checksums of C2, 608 GB);
+  see HANDOFF for what it writes.
