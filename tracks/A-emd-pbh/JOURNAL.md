@@ -727,7 +727,9 @@ Records: OPEN.md rewritten, REVIEW-wave3 section 18, STATUS, HANDOFF, RISKS 60-6
   P2p (i) REFUTED - at 8 particles per root cell on the same mesh the ID deposit reaches the continuum (1.4803) and the
   r0 = 0.30 shell crunches at 46.57 instead of 56.83; reference B's 16-17 per cent is a one-particle-per-cell effect of
   the ID solve. P2p queued (q0144, ~1-1.5 card-hours) with a sharpened prediction (ii') written before it runs.
-  ID2 + NB running on processors; N2 to start when ID2's data exist (HANDOFF).
+  ID2 (A-20261201-172359-61173d5, read by A-20261201-182037-14dd0ae): both predictions HOLD - at mesh/lattice 128 the
+  ID deposit at the peak is 1.4644 and the r0 = 0.30 shell crunches at 53.28; the ID part of the lateness converges
+  with the lattice. NB (A-20261201-172403-ac06e1b) and N2 (A-20261201-182112-b4bcbab) running on processors.
 - Core asked about the root-face steps (outbox b49-deposit-steps-at-root-faces) and told what SM2/SM3 showed
   (b49-deposit-steps-followup). Inbox: two messages acknowledged (core's finder grid advice; rulings 0059).
 - Journal entry times mistyped twice (planned instead of printed time) and corrected in separate commits.
@@ -736,5 +738,5 @@ reference of the same data. Now: a large part is in the initial data the ID solv
 (reference B itself is late); whether the evolution adds its own delay is what P2p and N2 decide.
 evidence: fig_a2_crossing.png (N-P0, N-q128), RR3_inv/fig_a2x.png, slice/fig_id_slice.png, fig_deposit_t0.png, and the
 check's three figures, all looked at.
-open: ID2, NB, N2 (processors); P2p q0144, RR1 q0138, RR2 q0139, DL q0140 (cards); core's answer; smooth pair for (a).
+open: NB, N2 (processors); P2p q0144, RR1 q0138, RR2 q0139, DL q0140 (cards); core's answer; smooth pair for (a).
 Card-hours run in this session: 0.38 (RR3). Records: OPEN.md, REVIEW-wave3 section 19, STATUS, HANDOFF, RISKS 60b-65.

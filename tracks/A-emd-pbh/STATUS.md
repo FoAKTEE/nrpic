@@ -23,7 +23,7 @@ cards:       q0144 P2p (new, 3 segments, ~1-1.5 card-hours, 10-30 GB); q0138 RR1
 processors:  NB (A-20261201-172403-ac06e1b) and N2 (A-20261201-182112-b4bcbab) running, 3 threads each, hours. ID2
              done: both predictions hold (deposit 1.4644, r0 = 0.30 crunch 53.28; A-20261201-182037-14dd0ae). Outputs
              under scratch/A-emd-pbh/<run_id>/ only; close each with nrpic-run finish.
-next:        1. Judge ID2, NB, N2 and P2p (ii') against the 09:22/10:06 predictions; then name (or not) the cause of the
+next:        1. Judge NB, N2 and P2p (ii') against the 09:22/10:06 predictions; then name (or not) the cause of the
                 spherical lateness, split into the initial-data part and the evolution part; only then judge (c).
              2. RR1, RR2, DL as they end (RR1 (iv): offline finder 32/16 on the t = 180 restart file).
              3. (a): the smooth-profile bracket pair (prep_bh smooth_tophat, meshes A and B), prediction first.
