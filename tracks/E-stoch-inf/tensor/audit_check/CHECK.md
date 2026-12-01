@@ -1,0 +1,106 @@
+# Second-agent check of the audit's amplitude finding (tensor/spec/AUDIT.md section 3)
+
+Checker: helper `tensor/audit_check` of E-stoch-inf, 2026-12-01. I did not write the audit. Order of
+work (JOURNAL.md): derivation from the paper texts first (entry 1, committed b6d4b1bcd before the
+audit was opened), then the audit, then the recomputation and the tests. Papers: paper B = P1 =
+arXiv:2512.14649 (`kb-data/raw/arxiv/2512.14649/v2/src/PRD_v2.tex`); the paper P1 cites for its
+draws, arXiv:2502.06783 (`kb-data/raw/arxiv/2502.06783/v3/src/main_V2PRD.tex`, the audit's "P2").
+Nothing of either paper is committed; figure values below are readings (by eye or by pixel, as
+stated) and are approximate.
+
+## 0. Verdict
+
+**SECTION0**
+
+## 1. What the texts print, and what the printed prefactor gives
+
+[VERIFIED, locators] P1 itself prints no draw prefactor: `<alpha_k alpha_k'^*> \propto
+delta^(3)(k - k')` (PRD_v2.tex:126), "inverse hermitian Fourier transform" without a normalisation
+(297), and for the real-space draw "see methodology in [Launay2025]" (486) = arXiv:2502.06783
+(mybiblio.bib:3423-3426). P1 does print the dimensionless spectrum `Delta[.] = k^3/(2 pi^2) |._k|^2`
+(captions, 454, 468, 559), the lattice `dk = 2 pi/L`, `L k_sigma* = 2 pi`, `k_max = N k_sigma*/4`
+(509-512) and the units `M_Pl = 100` (519). (The work package says the prefactor is "printed in
+paper B"; it is printed in 2502.06783, which P1 cites for the draw.)
+
+2502.06783, appendix "Randomness with a power spectrum" (main_V2PRD.tex:834-883): RFFTN/IRFFTN
+unnormalised, `RFFTN{IRFFTN} = N^3` (837); `s_k = N^{-3/2} RFFTN{white}` (871); final strategy
+
+    f(x) = (dk/2pi)^3 IRFFTN{(dk/2pi)^{-3/2} f_k (2pi)^{3/2} s_k}     (line 880) = dk^{3/2} IRFFTN{f_k s_k}
+         = (dk/sqrt(2pi))^{3/2} IRFFTN{f_k s_k}                         (line 881) = dk^{3/2} (2pi)^{-3/4} IRFFTN{f_k s_k}
+
+The two printed lines are not equal as algebra.
+
+My derivation (JOURNAL entry 1): with P1's spectrum, `<f^2> = int d^3k/(2pi)^3 |f_k|^2 = int dk/k
+Delta`, on the lattice `(dk/2pi)^3 sum_k |f_k|^2 = L^{-3} sum_k |f_k|^2`; the field `A IRFFTN{f_k s_k}`
+has `<f^2> = A^2 sum_k |f_k|^2`; so the normalisation that reproduces the linear spectrum is
+`A = (dk/2pi)^{3/2} = L^{-3/2}` (the one this program's code uses: coord/INTERFACES/scalar_field_2.md,
+"R^NR_n ... equals L^(-3/2) W R alpha_n"). Against it:
+
+| Prefactor | amplitude / correct | variance / correct | lattice check (run E-20261201-144208-d15fac1, 8 seeds, N = 32, 64, 128) |
+|---|---|---|---|
+| (dk/2pi)^{3/2} | 1 | 1 | 1.058 +- 0.068, 0.985 +- 0.021, 1.029 +- 0.045 |
+| line 881 | (2pi)^{3/4} = 3.969 | (2pi)^{3/2} = 15.75 | 16.67 +- 1.08, 15.51 +- 0.34, 16.21 +- 0.70 |
+| line 880 | (2pi)^{3/2} = 15.75 | (2pi)^3 = 248 | 262 +- 17, 244 +- 5, 255 +- 11 |
+
+The factor is a pure number: it does not depend on N, on the box (the N = 64 values are identical for
+dk = 1e-3 and dk = 0.37), on dk or on the code units (M_Pl = 100 enters neither prefactor; the plotted
+contrasts and R are dimensionless). It is not a mode-count factor (no factor 2 from the hemisphere;
+`s_k` already carries the hermitian symmetry) and not a box convention (`dk = 1/L` would go the other
+way, (2pi)^{-3/2} per order). One other convention slip lands near it: drawing with `|f_k|^2 =
+(2pi)^3 Delta/k^3` (the `k^3/(2pi)^3` definition of the spectrum) instead of `2 pi^2 Delta/k^3` gives
+sqrt(4 pi) = 3.545 per order. So: **the factor (2pi)^{3/4} per order in the amplitude is what the
+final printed line of 2502.06783 gives, against the normalisation of P1's own spectrum.** Figure
+`norm_check.png` of that run looked at (JOURNAL entry 3).
+
+## 2. Spectra that match linear theory, real-space amplitudes 3.97 too high: can both hold?
+
+Yes. A spectrum estimated by inverting the generator, `|f_k|^2 = |RFFTN{f}|^2/(N^6 A^2)` with the A
+that drew the field, returns the input spectrum for any A (lattice check: bin means 1.02, 1.000, 1.006
+for all three prefactors, run E-20261201-144208-d15fac1, right panel of `norm_check.png`), while the
+one-point variance carries A^2. An estimator fixed by the continuum convention (`L^3 |N^{-3}
+RFFTN{f}|^2`) shows the spectrum 15.75 times too high for line 881.
+
+In P1 both hold, within P1's own figures and without our runs [JUDGEMENT, from readings]:
+- P1's Fig. 3 (SR spectra; `256quad_back__spec_panels.pdf`, read by eye) ends at a flat `Delta[R^NR]`
+  of about 1e-10 on top of the Mukhanov-Sasaki line, which is the physical value for the parameters of
+  P1's Table I (`H^2/(8 pi^2 eps1 M_Pl^2)` with H*/M_Pl = 9.487e-6 and eps1* = 1.111e-2, the values of
+  coord/INTERFACES/scalar_field_2.md section 5: 1.03e-10).
+- A flat `Delta = 1e-10` from k_min to k_max = 64 k_min gives `<R^2> = Delta ln 64 = 4.2e-10`, a
+  one-point 68 per cent half-width of about 2.0e-5 (ours: 2.28e-5 measured, 2.278e-5 the realisation's
+  linear sigma, RESULTS.md line 83).
+- P1's Fig. 2 (SR contrasts; pixel reading, section 3) shows a 68 per cent half-width of R^NR of
+  7.96e-5 at the end, i.e. a variance 15 times what P1's own Fig. 3 integrates to.
+- All first-order quantities of P1's Fig. 2 carry the same factor: R^NR over delta phi/phi_b at the end
+  is 79.5 in P1 (pixel) and 79 in ours (2.28e-5/2.88e-7, the audit's numbers), delta K/K_b equals delta
+  phi/phi_b in both. A common factor on all first-order fields is what a draw normalisation does;
+  a physics difference would not keep the ratios.
+
+What this implies about how P1's figures were made: P1's spectrum panels and P1's real-space panels
+cannot both be the plain statistics of one lattice field with the stated `Delta = k^3|f_k|^2/(2pi^2)`
+and the continuum transform. The pattern (real-space amplitude (2pi)^{3/4}-like, spectra right) is
+what one gets when the real-space fields are drawn with the printed line 881 and the spectra are
+estimated with a normalisation that cancels the draw constant (for example the inverse of the
+generator). What cannot be concluded from the texts: which prefactor P1's runs used (no code or
+deck is printed); which estimator P1's spectra used; whether the real-space panels show the evolved
+fields or rescaled ones; and whether the factor is (2pi)^{3/4} = 3.97 or another constant near 4
+(sqrt(4pi) = 3.54, or 4): the figure readings fix it only to about 10 per cent (section 3). The
+identification with (2pi)^{3/4} rests on the printed formula, not on the measurement.
+P1's text is closer to our amplitudes than to its own figure in one place: "In its entry phase, the
+noise in R has a maximum amplitude of ~1e-5" (PRD_v2.tex:539) [JUDGEMENT: an order-of-magnitude
+statement; it does not decide the question].
+
+## 3. The ten rows recomputed with my own reader
+
+**SECTION3**
+
+## 4. The factor 2.5 in the second-order H plateau
+
+**SECTION4**
+
+## 5. What the working note may say
+
+**SECTION5**
+
+## 6. Requests
+
+**SECTION6**
