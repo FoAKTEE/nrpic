@@ -797,3 +797,28 @@ Card-hours this session: 0.
 - Failed predictions: (V) (as written), tensor/check A6 (its number). Faults: core cap exceeded about ten minutes (wrapper
   tested the wrong run state); duplicate reading B closed as stopped.
 - Card-hours: none submitted; about 3.2 ran since batch 36 (G3 about 11.2 of 60).
+
+## 2026-12-01 08:32-09:05 PST, lead of E, batch 48 (helpers tensor/check, future/plan, tensor/audit_check finished before; processors only, at most 5 cores)
+
+- Worktree found clean, 153 commits unpushed: pushed first. The helpers' outbox drafts posted (tensor-check verdict to
+  core and orch; future-work plan requests to core, kb, orch). q0137 (T8/T9) submitted as job 6006, pending.
+- `nrpic-stage verify E-stoch-inf G3 --full` started 08:35, detached (PID 2835876, export of d8dd7af84). It reads the
+  whole track, 3.5 TB, at about 170 MB/s: about six hours, not the 300 GB the task assumed. Left running; its
+  VERIFY_RESULTS lands in stage/G3/ (R49).
+- A4 and A8 (g3 entries 22-23, run E-20261201-164232-8de7071): unit map and predictions committed first (85209bfcb);
+  every prediction held; the (V) excess (+0.303 +- 0.060 per cent) is in the state at N_f, field and momentum alike, not
+  in the map. Entry 4's skewness bar for d varpi failed as written, as entry 22 expected (the reference has 0.011 too).
+- Review (REVIEW-wave3 part N): tensor/check checked with my own code (stage/review48, LR48-1..3 predicted first, all
+  held, E-20261201-164343-354fb19); future/plan items each labelled reproduction, comparison or new with locators;
+  audit_check's algebra and locators checked by reading the two printed lines and paper B's citation myself.
+- Note R18 (repro/note entries 30-31, E-20261201-164829-b4a0d53): G3 ledger rows on 128 pairs plus A4, A8, R39, level 2;
+  the amplitude paragraph, the constraint paragraph and the verdict row updated after the second check (decision 0060
+  item 5); compiled, checker, pages 4, 14, 22, 35 read; 5.16 MB.
+- Tensor: TESTS.md amendments A1-A7 accepted as dated, post hoc (A4's 20-floor variant not adopted); AUDIT.md section 3
+  narrowed; G2T state column filled; PLAN.md's slice-only request withdrawn (noise_kick_tensor = false exists).
+- G3 package: EVIDENCE.md, CHECKLIST, OPEN.md; (V) stated with its error beside R39 (ruling 0060 item 3).
+- Inbox 1-5 acknowledged (core finder grid, kb future work, orch 0059, core noise-tensor, core v0.11 answers).
+- Failed predictions: none of this session's (LR48-1..3, A4-0..4, A8, R18 all held); recorded failures carried: entry 4's
+  d varpi skewness bar; the helpers' T2(a) and 3a floor predictions (their journal). Process note: two hand-written
+  journal times were too late and corrected from the commits.
+- Card-hours: none run; q0137 requests 0.6.
