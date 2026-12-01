@@ -308,3 +308,28 @@ section 2 on the branch; exercised by Track E's check, CHECK.md item (3c): the t
 byte-identical to the run with the kick, the mesh against E's no-kick reference within
 1.5e-6); the scalar sector has `noise_kick_pi`, `noise_kick_k`, `noise_kick_a`. Available
 to tracks with core-v0.11.
+
+## Added in batch 52 (2026-12-01, core lead): Track A's root-face steps of capped clouds
+
+14. **A continuous spread of capped clouds onto finer leaf cells** (Track A, outbox
+    b49-deposit-steps-at-root-faces and its follow-up; batch 52 runs
+    core-20261201-211734-fc546cb, -212149-463cdb6, and DS6). Where the leaf is finer than the
+    level cap, `NrpicDepositSources` (nrpic.cpp 1054-1072) gives every leaf cell of a lattice
+    cell the same density (order zero), so the deposited density has steps of the size
+    |d rho/dx| h_cap at every lattice face of the cap: 2.4 and 4.7 per cent at A's root faces
+    unfiltered, 1.1 and 2.0 after two binomial passes with compensation. With
+    `deposit_fine_shape` the step falls to 0.92 and 0.39 of it (CIC) or 0.64 and 0.17 (TSC):
+    the per-lattice-cell shift of the linear cloud and the linear-in-cell weight of the
+    quadratic one keep a jump at lattice faces. Not a defect against the documented design
+    (nrpic.cpp 768-772), but a first-order bias of the cap spacing in every capped deposit.
+    Wanted: a spread that is conservative per lattice cell (the leaf cells of a lattice cell
+    sum to its weight, as now) and continuous across lattice faces for a smooth particle
+    distribution, e.g. the leaf-cell integrals of the cloud's assignment function of the
+    cap's spacing evaluated on the leaf lattice (the B-spline of degree nb-1 integrated over
+    each leaf cell), with the lattice-cell sums restored by a correction that vanishes for a
+    smooth distribution to second order. Test: `analysis/b52/deposit_step.py` on A's deck
+    and P0 data: unfiltered rho_c jumps at +-0.3125 and +-0.625 at most 1/10 of D1's (0.24 and
+    0.47 per cent), sums of E sqrt(gamma) dV equal to the particle sums to 1e-12, a uniform
+    lattice stays uniform to 1e-12, and the bytes of the release with the option absent.
+    Until then a track lowers the cap's spacing by more particles per cell or a smaller
+    `deposit_ppc` (DS6), or reads profiles only at scales above the cap's spacing.
