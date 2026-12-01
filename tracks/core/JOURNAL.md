@@ -3714,3 +3714,38 @@ shells (7 against about 2) and T9(c) failed as written; nothing named blocking.
 So the release proceeds (step 2 of the batch). [JUDGEMENT that this suffices, as for
 core-v0.8 (K3 in part refuted, released); the orchestrator may rule otherwise before the
 clerk tags.]
+
+### Merge and builds (20:16Z)
+
+Merged `origin/core/noise-tensor` (f268733d) into `core/nrpic`: 794cf797. One add/add
+conflict, the q0136 manifest, resolved to this branch's closed copy; the T2 row patch
+(`analysis/b48/t_runs_t2_rows.patch`) applied to `analysis/noise_tensor/t_runs.py` in the
+merge commit. `git diff 01202bb7 HEAD -- athenak python problems scripts` is empty
+[VERIFIED]: the merged source is the branch's source commit 01202bb7, from which the
+card-checked `athena_gpu` was built. Builds started 20:15-20:16Z: serial
+`wt/core/.work/build_cpu_v11rc` and MPI `wt/core/.work/build_cpu_mpi_v11rc`, 3 jobs each.
+**A slip, recorded:** the first MPI build command ran from the main checkout's directory
+(my `cd` applied to the first command of the line only), so `scripts/build_cpu.sh` of the
+main checkout started a build of main's source in `/data/haiyangw/nrpic/.work/
+build_cpu_mpi_v11rc`; stopped by process id after about 30 s (Kokkos objects only) and
+that directory, created by this session at 12:15:52 PST, removed by its literal path; the
+MPI build restarted in this worktree with absolute paths at 20:16Z. Nothing else of the
+main checkout was touched.
+
+### Predictions R11, T11, B4, Q11, M11 (20:18Z), before the runs
+
+- **R11** byte regression (`release/regress_v04.py`, 75 items) of `.work/build_cpu_v11rc`
+  against release `.work/build_cpu_v10/src/athena`: 75 of 75 identical, as the branch's own
+  build (core-20261201-134705-01202bb, same source). Refuted by any item not identical.
+- **T11** the branch's scalar-field regression (`noise_tensor/t_regress.py`, eleven decks
+  with continued runs; `flrw_dust_field` needs a particle file and is skipped as on the
+  branch) with the merged build as `--new` against core-v0.10: every compared file
+  identical, as the branch's R2 (core-20261201-140129-8fa2dbc). Refuted by a differing
+  file.
+- **B4** `t_runs.py --analyse-only` from the merged tree (patch applied) on the battery
+  core-20261201-133628-edb953a: summary.json equal leaf by leaf to that of
+  core-20261201-164046-e13653b (same reader bytes, same data, same libraries). Refuted by
+  any differing leaf.
+- **Q11** `restart_finder/restart_test.py` with the merged build against core-v0.10: ALL OK.
+- **M11** `release/mpi_smoke_v08.py` with the MPI build: one rank writes the serial build's
+  files byte for byte; two ranks equal one rank within 1e-6.
