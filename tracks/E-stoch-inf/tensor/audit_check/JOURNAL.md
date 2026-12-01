@@ -348,3 +348,11 @@ max/min over the three seeds exceeds 1.7, a factor 1.7 between P1 and ours in th
 realisation scatter; if all three are within 15 per cent of each other, it is not, and the early-USR
 difference is real (cause open). Disk: three runs x 10 dumps x 17 fields x 64^3 x 8 B = about 1.1 GB on
 /data (scratch/E-stoch-inf).
+
+## Entry 10 (2026-12-01T15:37Z): first look at S4, B4, B0 at N = 1 (awk on the running records)
+
+S4 (Z4c, s = 3.97): <|H|/[H]> 8.14e-12, <|M|/[M]> 2.04e-5. B4 (BSSN, s = 3.97): 2.68e-11, 2.12e-5.
+B0 (BSSN, s = 0): 1.34e-14. So far: S4 and B4 inside their predicted ranges (P1/S4 = 2.5, P1/B4 = 0.75
+with P1's 2e-11 read); B0 is 12 times below Z3, outside the predicted [0.5, 2] x Z3: the uniform residual
+of the background step is mostly a Z4c (Theta) effect, the prediction FAILED. Registered reading at
+the end of the runs. Seed runs (E-20261201-152621-a6d5ea6) at 32 of 97 cycles.
