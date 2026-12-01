@@ -3630,7 +3630,7 @@ Stored flags of the script: K1 not held, K2 not held, K3 held, K4 held. Clause b
   after t = 0.5: H ratio 0.95 to 28.9, M ratio 1.0004 to 9.2: the clause "within a factor
   1.5" FAILED as written, as predicted (processors at 32^3: 7.8 and 2.05).
 
-### Prediction KM (19:59Z): is the K1 momentum record rounding? (test that can fail)
+### Prediction KM (20:03Z; first written as 19:59Z by estimate, corrected from `date -u`): is the K1 momentum record rounding? (test that can fail)
 
 Track E measured the odd part of M_i in these decks as an amplitude-independent rounding
 floor (CHECK.md runs a2-a7). If the <|M|/[M]> record of k1/c_la25 is rounding, then (i)
@@ -3647,7 +3647,7 @@ anywhere after t = 0.5 (then M is a field quantity and 2.5e-3 is a card/processo
 difference beyond rounding). Registered script `analysis/b50/k1_con.py`, figure
 `fig_k1_con.png`.
 
-### Outcome KM (20:06Z), run core-20261201-200454-5d71333 (`k1_con.py`, figure `fig_k1_con.png`)
+### Outcome KM (20:05Z), run core-20261201-200454-5d71333 (`k1_con.py`, figure `fig_k1_con.png`)
 
 **KM (i) REFUTED as framed.** <|M|> at scale 1e-3 over scale 1 is 1.6e-4 to 0.21 after t =
 0.5, not near 1: at scale 1 the record is a field quantity (4e-12 to 4.5e-11 for t < 2.1,
@@ -3662,7 +3662,7 @@ falls to 6 to 20 times the floor (t > 4.7); per record, difference over floor sh
 to 3e-2. That is the pattern of a rounding part that decorrelates between two builds, but
 this was seen after the run and is not yet a tested cause.
 
-### Prediction KP (20:12Z): the decisive test of the K1 constraint clause
+### Prediction KP (20:06Z; first written as 20:12Z by estimate, corrected from `date -u`): the decisive test of the K1 constraint clause
 
 Run on the processor build of the battery (`scratch/core/exe/core_noise-tensor/athena_cpu`,
 sha256 4a10d416, the executable of c_la25) the K1 deck once more with `time/cfl_number =
