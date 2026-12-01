@@ -155,3 +155,14 @@ from N = 2 on). Copies in `fig/`; the four tensor mode files in `modes/`.
 - R10 HELD: (H*/(2 pi Mpl))^4 = 5.2e-24 (SR), 4.9e-24 (USR); with a factor 10 for the geometry the
   estimate stays below 2.8e-12 of P_t (prediction below 1e-10). Order-of-magnitude only; not a
   second-order computation.
+
+## Entry 6 (2026-12-01 05:12 PST): close of the session
+
+Delivered: SPEC.md (first complete version deea673bd, values entered from the runs), TESTS.md
+(T0-T10, fixed before any implementation), AUDIT.md, ref/ with four registered runs, tensor
+mode files in modes/, the post draft in outbox_draft/. No card entry queued (AUDIT.md section 5).
+Not done here: pushing (helper rule; core reads `track/E-stoch-inf` through the shared object
+store), copying the post into the owner's outbox, the processor analyses of AUDIT.md section 5,
+a real second-order computation of the scalar-induced tensor power (R10 is an order of
+magnitude), and a per-shell comparison of tensor and scalar Delta[At] (R8 compares medians over
+different shell sets at early times). No local run writes into the worktree.
