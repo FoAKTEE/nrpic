@@ -79,7 +79,8 @@ def distances(name, dt=0.05):
 
 
 def orbit_mean(t, s, width=20.0):
-    """Mean of s over a sliding window (removes the orbital oscillation of the pair)."""
+    """Mean of s over a sliding 20-M window. NOT an orbit average: the pair's Kepler period at
+    a_b = 5, m_b = 0.25 is 2 pi (a^3/m)^(1/2) = 140 M (arithmetic); the window only smooths."""
     return np.array([s[np.abs(t - ti) <= width / 2].mean() for ti in t])
 
 
@@ -148,6 +149,18 @@ def run_block(name):
     res["s01_orbitmean_at"] = {f"{T:g}": at(t, sm, T) for T in (15, 40, 60, 80, 100, 120)}
     # history
     H = np.sqrt(h["H2"])
+    # rows off the 0.5-M history schedule are the final outputs of chain segments cut by the wall
+    # clock (driver.cpp Driver::Finalize); listed apart
+    on = np.abs(h["time"] / 0.5 - np.round(h["time"] / 0.5)) < 1e-6
+    res["H_rms_on_schedule"] = {"max": float(H[on].max()), "t_max": float(h["time"][on][np.argmax(H[on])]),
+                                "max_after_20": float(H[on & (h["time"] > 20)].max())}
+    res["H_rms_off_schedule_rows"] = [[float(a), float(b)] for a, b in zip(h["time"][~on], H[~on])]
+    gaps = {}
+    for n, tr in bc.trackers(name).items():
+        dtt = np.diff(tr["t"])
+        gaps[str(n)] = float(dtt.max())
+    res["tracker_max_gap"] = gaps
+    res["hst_max_gap"] = float(np.diff(h["time"]).max())
     res["H_rms"] = {"max": float(H.max()), "t_max": float(h["time"][np.argmax(H)]),
                     "at": {f"{T:g}": at(h["time"], H, T) for T in (20, 100, 140, 200)}}
     return D, st, h, res
@@ -247,11 +260,11 @@ def main():
     ax = axs[1]
     ax.plot(DA["t"], DA["s01"], color=cA, lw=0.6, alpha=0.5)
     ax.plot(DC["t"], DC["s01"], color=cC, lw=0.6, alpha=0.5)
-    ax.plot(DA["t"], orbit_mean(DA["t"], DA["s01"]), color=cA, lw=1.4, label="passage m/16 (orbit mean)")
-    ax.plot(DC["t"], orbit_mean(DC["t"], DC["s01"]), color=cC, lw=1.4, label="passage m/12 (orbit mean)")
+    ax.plot(DA["t"], orbit_mean(DA["t"], DA["s01"]), color=cA, lw=1.4, label="passage m/16 (20-M running mean)")
+    ax.plot(DC["t"], orbit_mean(DC["t"], DC["s01"]), color=cC, lw=1.4, label="passage m/12 (20-M running mean)")
     for name, col, lab in (("B", fs.PAL["red"], "pair alone m/16"), ("R12", fs.PAL["orange"], "pair alone m/12")):
         D, sm, _ = pa[name]
-        ax.plot(D["t"], sm, color=col, lw=1.2, ls="-.", label=lab + " (orbit mean)")
+        ax.plot(D["t"], sm, color=col, lw=1.2, ls="-.", label=lab + " (20-M running mean)")
     ax.plot(tN, s01N, color="k", lw=0.8, ls="--", label="Newton")
     ax.set_ylim(0, 12)
     ax.set_ylabel(r"$m_1$ to $m_2$ [$M$]")
