@@ -95,3 +95,18 @@ the grid is named in `binary_conv/README.md` and every new deck names it.
 G2 card-hours: 26.49 used before this batch by the budget command plus C2's continuation 8.10 =
 34.6 of 60; q0129 would bring it to about 44; the gauge leg and both clump items do not all fit in
 the 16 that remain.
+
+What G2 still lacks, item by item (card-hours [JUDGEMENT] from the costs of C, C2, B2, R12):
+1. A ruling on what the passage item is judged on (orch; 0 card-hours). Without it no run of the
+   passage can close C7.
+2. q0129, the m/12 pair alone to 140 M (queued): 8-11 card-hours.
+3. The gauge leg (held): 11 card-hours to 110 M (before the fate-deciding encounter) or 17 to
+   150 M, on the build of C (bc-ak05-gpu) so that the partner is of the same release.
+4. Clump alone (C8): a deck (Track C's stability sequence, core's table or boosted clusters,
+   finder grid named), a processor smoke test, then 2-4 card-hours on core-v0.10.
+5. First clump passage (C9, decision 0013): 2-9 card-hours on core-v0.10 after item 4.
+6. Package items without cards: C10 verification-ladder schematic, C11-C13 figures in the note,
+   note v3 (C17), a fresh verifier (C18), EVIDENCE.md, OPEN.md, STAGE_REPORT.md (nrpic-stage
+   report), the full checksum pass.
+Sum of card items 2-5: 23-41 card-hours against the 25 left; with the D >= 2 passage (about 54) it
+does not fit without a new allotment.
