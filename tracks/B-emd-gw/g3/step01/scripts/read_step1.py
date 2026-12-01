@@ -190,7 +190,8 @@ def run_test(out, npr):
 # --------------------------------------------------------------------------------- N6
 def run_n6(out, npr):
     pairs = {"zero shift": ("zs1", "s028_zs")}
-    if index(DIRS["Sa"]):
+    st = os.path.join(os.path.dirname(DIRS["Sa"]), "chain", "STATUS")
+    if index(DIRS["Sa"]) and os.path.exists(st) and open(st).read().strip() == "DONE":
         pairs["Gamma driver (gd1, S-a)"] = ("gd1", "Sa")
     plan, sel = [], {}
     for name, (m14, m28) in pairs.items():
@@ -257,7 +258,13 @@ def survival(m):
 def run_step1(out, npr):
     surv = {m: survival(m) for m in ("Sa", "Sc", "Sb", "L1p", "gd1")}
     print(json.dumps(surv, indent=1), flush=True)
-    avail = {m: bool(index(DIRS[m])) for m in DIRS}
+    def closed(m):                     # a chain still RUNNING (or without STATUS) is not read
+        st = os.path.join(os.path.dirname(DIRS[m]), "chain", "STATUS")
+        if not os.path.isdir(os.path.dirname(st)):
+            return True
+        return os.path.exists(st) and open(st).read().strip() in ("DONE", "FAILED")
+    avail = {m: bool(index(DIRS[m])) and closed(m) for m in DIRS}
+    print("members read:", sorted(m for m in avail if avail[m]), flush=True)
     plan, need = [], []
     # R_rel pairs (raw): (0.028 member at a, 0.014 member at 2a)
     rpairs = {"eta1": ("Sa", "gd1"), "eta2": ("Sc", "Sb"), "zero shift": ("s028_zs", "zs1"),
