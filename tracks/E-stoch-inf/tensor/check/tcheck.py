@@ -615,11 +615,13 @@ def cmd_con(a):
         _, a6 = read6(d, NAMES_A)
         return h, f, g6, a6
 
+    dz = dumps(a.zero) if a.zero else None
+
     def pair(lp, lm, tag):
         dp, dm = dumps(runs[lp]), dumps(runs[lm])
         s = scales[lp]
         rows = []
-        for x, y in zip(dp, dm):
+        for idx, (x, y) in enumerate(zip(dp, dm)):
             hp, fp, gp, ap = load(lp, x)
             hm, fm, gm, am = load(lm, y)
             if abs(hp["time"] - hm["time"]) > 1e-12:
@@ -629,6 +631,13 @@ def cmd_con(a):
             EH = 0.5 * (fp["H"] + fm["H"])
             OM = [0.5 * (fp[c] - fm[c]) for c in ("Mx", "My", "Mz")]
             EM = [0.5 * (fp[c] + fm[c]) for c in ("Mx", "My", "Mz")]
+            if dz is not None:
+                # subtract the s = 0 run (the constraint violation of the homogeneous evolution, even in s)
+                hz, fz = read_fields(dz[idx], ["H", "Mx", "My", "Mz"])
+                if abs(hz["time"] - hp["time"]) > 1e-12:
+                    raise ValueError("zero run dump times differ")
+                EH = EH - fz["H"]
+                EM = [e - fz[c] for e, c in zip(EM, ("Mx", "My", "Mz"))]
             og = {c: 0.5 * (gp[c] - gm[c]) for c in COMP}
             oa = {c: 0.5 * (ap[c] - am[c]) for c in COMP}
             chib = 0.5 * (np.mean(fp["chi"]) + np.mean(fm["chi"]))
@@ -983,6 +992,7 @@ def main():
     p.add_argument("--pair", nargs=3, action="append", dest="pairs", metavar=("TAG", "PLUS", "MINUS"))
     p.add_argument("--even", nargs=2)
     p.add_argument("--alg", nargs="+")
+    p.add_argument("--zero", help="the s = 0 run whose H and M are subtracted from the even parts")
     p = sub.add_parser("sc")
     p.add_argument("out")
     p.add_argument("--A", required=True)
