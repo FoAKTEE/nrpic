@@ -876,6 +876,28 @@ def t13(runs, out):
     return res
 
 
+# ----------------------------- T9 again with the lattice mode equation, T12 plane again
+def t14(runs, out):
+    h = np.loadtxt(os.path.join(runs, "h", "tlat", "mfdq.sf.tens.hst"))
+    sel = h[:, 0] >= 0.2
+    g = np.abs(h[sel, 2]/h[sel, 4] - 1.0)
+    a = np.abs(h[sel, 3]/h[sel, 5] - 1.0)
+    res = dict(g_ratio_max=float(g.max()), a_ratio_max=float(a.max()),
+               a_ratio_max_time=float(h[sel, 0][np.argmax(a)]), a_ratio_last=float(a[-1]),
+               records=int(len(h)))
+    log = open(os.path.join(runs, "s2", "plane", "athena.log")).read()
+    i = log.find("### FATAL")
+    res["plane_message"] = " ".join(log[i:].split())[:220] if i >= 0 else None
+    fig, ax = plt.subplots(figsize=(4.6, 3.3), constrained_layout=True)
+    ax.semilogy(h[sel, 0], g, "-", label=r"$\langle\tilde\gamma^{TF}\tilde\gamma^{TF}\rangle$")
+    ax.semilogy(h[sel, 0], a, "--", label=r"$\langle\tilde A\tilde A\rangle$")
+    ax.set_xlabel(r"$t$ [$1/H_0$]")
+    ax.set_ylabel("|mesh / linear sum - 1|, lattice mode equation")
+    ax.legend()
+    save(fig, out, "fig_t14_tensor_lattice")
+    return res
+
+
 runs2 = None
 
 
@@ -886,10 +908,10 @@ def main():
     if "--runs2" in sys.argv:      # run directory of the groups f, s, g
         runs2 = sys.argv[sys.argv.index("--runs2") + 1]
     tests = [a for a in sys.argv[2:] if a in ("t1", "t2", "t3", "t4", "t5", "t6", "t7",
-                                             "t8", "t9", "t10", "t11", "t12", "t13")]
+                                             "t8", "t9", "t10", "t11", "t12", "t13", "t14")]
     os.makedirs(out, exist_ok=True)
     table = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t7=t7, t8=t8, t9=t9, t10=t10,
-                 t11=t11, t12=t12, t13=t13)
+                 t11=t11, t12=t12, t13=t13, t14=t14)
     res = {}
     for t in tests:
         res[t] = table[t](runs2 if t in ("t10", "t11", "t12") else runs, out)
