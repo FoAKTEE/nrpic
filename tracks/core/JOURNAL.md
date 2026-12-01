@@ -3604,3 +3604,45 @@ by the same amount and for the same established cause as on the processors are r
 failed as written and do not by themselves block the release (precedent: core-v0.8, K3 in
 part refuted, released); any clause in which card and processor differ beyond rounding
 blocks it (NOT RELEASED kept).
+
+### Outcome KJ (19:58Z), run core-20261201-195530-2e8ab13 (`t_card.py`, 2 cores, under a minute)
+
+Stored flags of the script: K1 not held, K2 not held, K3 held, K4 held. Clause by clause:
+- **K1**: coefficients card against processor 1.03e-10 rms relative at most (bound 1e-9):
+  HELD. Card e at most 2.3253981e-5 against the processor's 2.3253982e-5: equal to 3e-9;
+  the clause "e <= 1e-5" FAILED as written, as predicted (same value as T2 on processors,
+  cause from F). Constraint records after t = 0.5: <|H|/[H]> 5.5e-6 relative at most (at
+  t = 0.98, where the record is 2.2e-12), <|M|/[M]> **2.5e-3** at most (t = 5.74): both
+  above 1e-6, so the clause FAILED as written, and my prediction "between 1e-9 and 1e-6"
+  FAILED for both (by 5.5 for H, by 2500 for M). Read from the record columns before any
+  cause is named: <|M|/[M]> is 0.28 to 1.0 throughout this tensor-only run (the momentum
+  constraint is as large as the scale built from its own terms), and the card/processor
+  difference rises from 1e-6..5e-5 (t < 4.3) to 3e-4..2.5e-3 (t > 4.5) while At decays.
+  Whether this is rounding or a card defect is tested next (KM) before any judgement.
+- **K2**: 16 files `sr.sf.*` compared, none differs: bytes identical, HELD on the bytes; the
+  script's "more than 20 files" says not held, a fault of the script as in T0b (predicted).
+- **K3** HELD: mesh over realisation 0.999992 to 1.0000096 for |n|^2 <= 256 (all shells
+  0.99952 to 1.00062); r over 16 eps1 at crossing 0.98224 to 0.98363; tensor e at the end
+  2.54e-4 (bound 1e-2), 5.39e-6 for |n|^2 <= 256 (bound 2e-4).
+- **K4**: both lines to t = 10.43; tensor e 2.50e-4; phi with against without tensors
+  6.2e-7 of rms(delta phi) (bound 1e-3); cost factor 1.070 (14.54e6 against 13.60e6
+  zone-cycles per second; bound 1.6): HELD. Constraint records against the scalar-only twin
+  after t = 0.5: H ratio 0.95 to 28.9, M ratio 1.0004 to 9.2: the clause "within a factor
+  1.5" FAILED as written, as predicted (processors at 32^3: 7.8 and 2.05).
+
+### Prediction KM (19:59Z): is the K1 momentum record rounding? (test that can fail)
+
+Track E measured the odd part of M_i in these decks as an amplitude-independent rounding
+floor (CHECK.md runs a2-a7). If the <|M|/[M]> record of k1/c_la25 is rounding, then (i)
+the absolute box mean <|M|> (column 13) of the processor run at noise_tensor_scale = 1e-3
+(`la25s` of test F, core-20261201-141852-08d810e) is within a factor 3 of that at scale 1
+(`c_la25`) at every common record after t = 0.5, not 1e-6 of it (second order) nor 1e-3
+(first order); (ii) <[M]> (column 11) falls with the scale (it carries the first-order
+terms) so that <|M|/[M]> at scale 1e-3 is larger, not equal; (iii) the card/processor
+relative difference of <|M|> is of the size expected when the rounding of 32768 cells
+decorrelates, at most about 1e-2 (cv/sqrt(32768) with cv near 1). The same for <|H|> at t
+< 1.2, where the H record sits at 1e-12 before the second-order part grows. Refuted, and
+the card build NOT cleared, if <|M|> at scale 1e-3 is below 1e-2 of its value at scale 1
+anywhere after t = 0.5 (then M is a field quantity and 2.5e-3 is a card/processor
+difference beyond rounding). Registered script `analysis/b50/k1_con.py`, figure
+`fig_k1_con.png`.
