@@ -65,3 +65,28 @@ Combination (no new run; arithmetic on the outputs) [JUDGEMENT]: Delta R = R_rel
 R^{N,wave} stays within |Delta R| <= 0.05 at every epoch with my readers (lead: <= 0.045), and the
 reference's own spread (largest of W-a, W-b, W-c changes) is below 0.045 at a = 49 and 66 but not
 below a tenth of it.
+
+## 2026-12-01 06:20 PST: G-0 held; prediction A for the absolute band (item 3), before own_abs.py runs
+
+- G-0 HOLDS (B-20261201-141359-c3ea71b, first log line): plane TT waves give band/A^2 - 1 = 4e-16
+  (axis mode of shell 2, q - 1 = 0) and 0 (mode (1,1,0) of shell 1, q - 2 = 0).
+- The first own_wave run B-20261201-141215-bf0765f FAILED in its self-test (my closed form solved a
+  stacked 2x2 system for an array of k; numpy refused it), exit 1, closed as failed; fixed and rerun
+  as B-20261201-141229-a17e8db, whose self-test passes: Green's function against the closed form
+  with a constant source, 2.4e-14 at k = 1, sqrt 2, 8.4 k_f, tau up to 2 sqrt(132).
+
+Item 3 asks what a reader outside the track would conclude from R_s (5-41 per cent between the
+driver and zero shift) next to the insensitivity within the driver family. A ratio of two gauges
+says nothing about which of them, if either, carries the Newtonian-propagated band. `own_abs.py`
+reads the absolute band strain of each GR member (raw, exact band, 1 ppc) against the Newtonian
+references of the same particles (quasi-static and wave), per amplitude and gauge.
+- A-1 [JUDGEMENT: the Gamma driver drives toward Gamma~^i = 0, a spatially transverse gauge like the
+  spatial part of the Poisson gauge in which the Newtonian TT source is written]: for 0.014 in the
+  driver, h_GR/h_wave lies within 0.85-1.15 at a = 49-132. Refuted if it leaves 0.75-1.25 at any a
+  in 16-132 (then the driver's late band is not the Newtonian-propagated band either, and R_rel's
+  agreement with R^{N,wave} is an agreement of ratios only).
+- A-2: the zero-shift member of 0.014 departs from the wave band by more than 20 per cent at
+  a = 100 (it is 1/0.768 = 1.30 times the driver's corrected band there, A1). Refuted below 20.
+- Early epochs (a = 4-16) are a check of units: the GR and Newtonian bands agree within 15 per cent
+  in both gauges (G3-8's zero-shift comparison found 9-13 per cent at 6 <= a <= 20); refuted above
+  30 per cent (then the normalisations differ and A-1, A-2 are void).
