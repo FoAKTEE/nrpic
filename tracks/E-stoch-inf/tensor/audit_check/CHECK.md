@@ -135,7 +135,44 @@ The implied factor is not one number across the rows (pixel column):
 
 ## 4. The factor 2.5 in the second-order H plateau
 
-**SECTION4**
+All tests on processors, release core-v0.10 (`.work/build_cpu_v10/src/athena`), the C64S deck of
+repro/scope (P1's Fig. 8 set-up, k_max/dk = 8) at 64^3 to t = 2.2 (N = 2.17), records every cycle;
+plateau = median of <|H|/[H]> over N in [0.75, 2.0]; ratios time-matched (interpolated at equal N).
+Runs: E-20261201-144630-eb61ebc (Z1, Z2, Z3, C1, L2; B1 failed there at start: a fresh start refuses a
+command-line name its deck lacks), E-20261201-144918-70aba34 (B1 from a deck copy with
+`use_z4c = false`), E-20261201-152103-fae3aad (S4, B4, B0); readings E-20261201-152411-0ea9d3a and
+E-20261201-155334-cd44000 (`fig_tests.png` looked at).
+
+| Candidate | Test | Result | Verdict |
+|---|---|---|---|
+| reading of P1's Fig. 8a | my own reading of the figure file | about 2e-11 (H), 1.5-2e-5 (M), as the audit | not a misreading |
+| resolution | existing ladder C64S/C128S/CL256S | 5.12e-13, 5.34e-13, 6.65e-13 | not the cause |
+| build or device | Z1 (processor, v0.10) against C64S (card, v0.6) | ratio 1.00001 | not the cause |
+| Courant number (P1's not printed) | C1 at 1/8 against Z1 at 1/4 (to N = 1.16; C1 stopped to free cores) | 1.18 | refuted as the cause of 2.5 |
+| backreaction level (P1's runs are level 2) | L2 against Z1 | 1.000008 | refuted |
+| our plateau not of second order | Z2 (s = 1/2), Z3 (s = 0); C128S/FL128h | Z1/Z2 = 3.42, Z3/Z1 = 0.32; 128: 3.95 | second order at 128 and above; at 64^3 a third of Z1 is the s-independent residual of the background step (a Z4c effect: BSSN's B0 is 12 times smaller) |
+| evolution system (the audit's A11) | B1 (BSSN) against Z1 (Z4c, kappa = 0) | 3.44 (M: 1.04) | moves H by the size in question |
+| direct: our code at P1's apparent amplitude | S4 (Z4c) and B4 (BSSN), `noise_mode_scale = (2pi)^{3/4}` | 8.41e-12 and 2.76e-11; P1 (2e-11) / S4 = 2.38, / B4 = 0.73; M 2.06e-5 and 2.09e-5 (P1 1.5-2e-5) | P1's plateau lies between our two systems |
+
+What this establishes [VERIFIED for our runs, JUDGEMENT for P1's values]: the second-order H plateau is
+not a clean measure of the amplitude. In our code it is dominated by the box mean of H (median
+|<H>|/<|H|> 0.82 for Z1, 0.98 for S4, 1.000 for B1 and B4), it starts from the second order of the
+initial slice and relaxes, and it changes by a factor 3.1-3.4 between Z4c and BSSN at equal amplitude.
+At P1's apparent amplitude our two systems bracket P1's value (2.4 below, 1.4 above). The first-order
+M plateau scales with the amplitude as it should (S4/Z1 = 3.966, B4/B1 = 3.955) and lands at 2.06e-5,
+against P1's 1.5-2e-5 by eye. So the "unexplained factor 2.5" is of the size of a formulation choice
+that our runs can switch; whether it is that choice cannot be decided from P1's text (CCZ4 "with the
+damping switched off", PRD_v2.tex:483, is a Z4-type system like our Z4c with kappa = 0, the one 2.4
+below; the appendix writes the BSSN equations, 477, 645-690). A further difference is visible in the
+figures: P1's 128/256 curves start near 4e-12 at N = 0 and rise to the plateau by N of about 0.7
+(read), ours at P1's amplitude start at 4e-11 and relax; the initial slices differ (P1:488 item iii).
+
+Cheapest tests not run, with their cost: the per-cell |H|/[H] band of S4/B4 against P1's Fig. 2 bottom
+panel (band about 8e-12 to 4e-11, read) needs dumps of S4/B4 (one 64^3 rerun with dumps, 30 min);
+our initial slice with P1's construction cannot be run without implementing it (core work, not asked).
+
+**SEEDS**
+
 
 ## 5. What the working note may say
 
