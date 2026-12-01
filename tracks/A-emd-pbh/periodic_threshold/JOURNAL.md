@@ -1718,3 +1718,22 @@ Predictions [JUDGEMENT]:
   at 128^3 too). Refuted toward an isotropic remainder if the whole bracket of c_sph,meas lies at or above 1.25: then
   the spherical derivation does not describe the code's spherical collapse, and the triaxial remainder is not shown
   to be anisotropic.
+
+### Outcome P0X (part (1) of run A-20261201-125233-f505653, a2_invariant.py on P0L's snapshots; fig_a2x.png of P0L_inv looked at) - 04:55 PST
+
+- P0X REFUTED. P0L's first det(dx/dq) <= 0 is at the centre (lattice index 32,32,32) at t = 90.0, last positive at
+  t = 80.0 (min J 7.9e-5: the central cell compressed 1e4-fold but not crossed): bracket (80, 90] in coordinate time,
+  not (50, 60]. On the central particle's own clock (probe proper time; int alpha_min dt = 71.9 to t = 80) the bracket
+  is (7.41, 7.82] t_H, i.e. proper time 72-76 from the slice, against the exact LTB crunch of the innermost shell of
+  the same data at 56.83 (reference B, A-20261121-125808-7366ccd): the code's central collapse is LATE by 27-34 per
+  cent on the dust clock. In the figure the central cell's min J is ~0.01 at t = 60, when the probe has lived about
+  the exact crunch time.
+- What it means for condition (c) [JUDGEMENT; arithmetic VERIFIED]: in the spherical member the code itself lags the
+  exact solution of its own data by (2/3) ln(72/56.8 .. 76/56.8) = 0.16-0.19 in ln a, i.e. 0.53-0.65 in units of
+  zeta = 0.296. Added to the spherical data-map coefficient at that amplitude (0.67, c_sph.py) it gives 1.2-1.3,
+  inside S1L's measured 1.06-1.57. So a large part of the remainder of DERIVATION_C.md section 6 may be the code's
+  own delay of collapse at the peak (candidate (C) there: numerics, or the reference B not being the code's data at
+  the centre), not anisotropy. Not named as a cause: no run yet could have refuted that reading; the next one that
+  can is P0L's central collapse on a finer mesh or with more particles (prediction first), and the comparison of
+  reference B's input with P0L's deposited t = 0 density at the centre.
+- N-P0 (part (2)) is still running (Newtonian, processors); read next session.

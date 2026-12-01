@@ -169,6 +169,14 @@ measured triaxial coefficient is about twice that, and the excess has no named c
   whole bracket. If the spherical pair shows the spherical coefficient, the triaxial remainder is anisotropic ((A) or
   (B)); if it shows the triaxial one, the spherical derivation does not describe the code and the remainder is
   isotropic (then (C) is first suspect).
+  OUTCOME of part (1), P0X (04:55 PST, same run): REFUTED. P0L first crosses at the centre in (80, 90] coordinate
+  time, (7.41, 7.82] t_H on the central particle's proper time (proper time 72-76 from the slice), against the exact
+  LTB crunch of its own data at 56.83: the code's central collapse is late by 27-34 per cent on the dust clock. In
+  units of zeta = 0.296 that is 0.53-0.65 in c, and with the data map's 0.67 it gives 1.2-1.3, inside S1L's measured
+  1.06-1.57 [arithmetic; the reading is JUDGEMENT]. Section 6's remainder may therefore be mostly the code's own delay
+  of the central collapse (candidate (C)), not anisotropy. Not named: the run that can refute it is P0L's centre on a
+  finer mesh or with more particles, plus a check that reference B's central density is P0L's deposited one.
+  Part (2), N-P0, still running.
 - N-q128 (refutes the scaled premise of every c): the Newtonian quarter control from S1L-q's particles at 128^3,
   a2_newton_q.sh, run A-20261201-124942-504bda2 (processors, running). Predictions: [28.7, 29.8] t_H (2026-11-28) and
   [29.0, 30.6] t_H (2026-12-01, from the proxy's -0.018 in ln a). At 29.8 the measured quarter c becomes 1.45.
