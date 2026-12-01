@@ -116,7 +116,7 @@ def main(indir, outdir):
             ax.semilogy(*zip(*sup), "--", color=cols[i], lw=0.9, label=f"{name}: shells with $k<0.1aH$")
     ax.set_xlabel(r"$N=\ln a$")
     ax.set_ylabel(r"median $r_M$")
-    ax.set_title("(c) anisotropic share of the momentum constraint", fontsize=9)
+    ax.set_title("(c) median over injected shells", fontsize=9)
     ax.legend(fontsize=6, frameon=False)
     fig.tight_layout()
     figstyle.save(fig, os.path.join(outdir, "fig_f3_momsplit"))
