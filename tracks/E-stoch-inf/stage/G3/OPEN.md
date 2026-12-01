@@ -1,30 +1,28 @@
-# G3 of Track E: what is open (batch 47, 2026-12-01 06:00 PST)
+# G3 of Track E: what is open (batch 48, 2026-12-01 09:00 PST)
 
-G3 is NOT yet ready for its fresh verifier: one item of A13 (A4) has not been computed. Scope: spec/scope/SCOPE.md 4d with
-4d.9 A1-A14; "G3 met" is A13. Reading of this batch: g3/JOURNAL.md entries 20-21; stage/REVIEW-wave3.md part M.
+Scope: spec/scope/SCOPE.md 4d with 4d.9 A1-A14; "G3 met" is A13. Evidence row by row: EVIDENCE.md. Readings:
+g3/JOURNAL.md entries 20-23; stage/REVIEW-wave3.md parts M and N.
 
-Done (each with its registered run):
-- Reference (A1, A9, A10) and the zeta reader (Z0-Z2); table map (entry 12).
-- G3-C (4d.4 + A6) PASSES (E-20261126-115943-32970f2); G3-R (4d.5 + A7) PASSES (E-20261126-120438-9d48377).
-- All 128 mirrored baseline pairs and all 16 level-2 pairs ran and were read (every card run closed; entry 21).
-- 4d.1 on 128 pairs (E-20261201-134431-f4001b0): (T) agrees on every item; (V) FAILED as written (+0.30 +- 0.06 per cent,
-  5.0 combined s.e., against sigma = 0.01); A5 even part a_zeta = 6.647e-3; mirroring gain 40.
-- R39, the sigma-paired reference (E-20261201-131547-dad2014): the one-patch variance rises by 0.315 +- 0.018 per cent from
-  sigma = 0.01 to 0.1, the size of the NR excess; by the rule fixed beforehand (entry 20 (b)) the failure of (V) lies within
-  the coarse-graining dependence of the reference. The skewness moves by -0.00016 +- 0.00045 (A10's bound 0.0027 met).
-- 4d.7 level 2 reported (16 pairs): F_pm(3) moved by at most 1.1 per cent per pair, the skewness by 1.8e-4.
+Every item of A13 except the fresh verifier now exists:
+- 128 mirrored pairs read; (T) agrees on every item; (V) FAILED as written (+0.30 +- 0.06 per cent, 5.0 combined s.e.
+  against sigma = 0.01), stated beside the reference's own coarse-graining dependence (+0.315 +- 0.018 per cent from
+  sigma = 0.01 to 0.1, R39) as ruling 0060 item 3 asks; whether that reading suffices is the gate reviewer's question.
+- A4 (E-20261201-164232-8de7071): the box's state at N_f against the one-patch state, with errors: variance +0.303 +- 0.060
+  per cent (d phi), +0.288 +- 0.060 (d varpi), skewness within 0.22 combined s.e., correlation as in one patch. The
+  (V) excess is in the state at N_f, not in the end-surface map.
+- A1 gate, Z0-Z2 (Z1 as amended), 4d.4 + A6 and 4d.5 + A7 pass; 4d.7 level 2 reported; A8 slicing limitation stated with
+  its record (rms(alpha - 1) 2.8e-6, end state moved by 5e-5 sigma_lin).
+- Note R18 (E-20261201-164829-b4a0d53): G3 section and Table XVII on 128 pairs, A4, A8, R39, level 2.
 
 Open, in the order they close:
-1. A4 (SCOPE 4d.9): the box's d phi and d Pi at N_f against the reference's state at N_f (`state_Nf` of the reference json:
-   variances, skewness, correlation). Needs one pass over the 256 final dumps (phi, Pi), a small reader beside
-   read_pilot.py; processors, about 40 minutes at 3 cores. Prediction first in g3/JOURNAL.md.
-2. A8 record of the kdriver members k000, k001 (E-20261128-213607-27374c8): rms(alpha - 1) at N_f and rms of
-   H int (alpha - 1) dt in units of sigma_lin (for the record only; the slicing limitation stays stated).
-3. Note section V and its ledger rows: rerun the note's run_all registered with the pair run E-20261201-134431-f4001b0
-   (the manuscript text of section V was updated this batch where it states numbers; see REVIEW part M).
-4. EVIDENCE.md of the package (C13) and the fresh verifier (decision 0016): it recomputes (V), (T), A5, level 2 and the R39
-   reading from the dumps and the reference samples with its own reader; repeats the table check on a second member.
-5. Full checksums: `nrpic-stage verify E-stoch-inf G3 --full` was not run this batch (the card runs hold about 300 GB);
-   the batch ran the cached verify (VERIFY_RESULTS.md). Run --full in a session that can wait for it.
-6. Reservations carried: geodesic slicing only (A8); U-A4'(a) of G2 stays FAILED as written (answered by G3-C);
-   the comparison of the variance at a fixed coarse-graining is limited by the reference's own sigma dependence (R39).
+1. Full checksums: `nrpic-stage verify E-stoch-inf G3 --full` runs detached since 08:35 PST (PID 2835876, export of
+   d8dd7af84, log scratch/E-stoch-inf/tmp/b48/verify_full_G3.log). The track's run outputs hold 3.5 TB, not the 300 GB
+   estimated: at the measured 170 MB/s it ends about 14:30 PST and writes VERIFY_RESULTS.md/.json here (overwriting the
+   cached verify of this batch). The next session commits that result; if it fails or is stopped, rerun it in a session
+   that can wait about six hours.
+2. The fresh verifier (decision 0016; C17): recomputes (V), (T), A4, A5, level 2 and the R39 reading from the dumps and
+   the reference samples with its own reader, repeats the table check on a second member, and reads Table XVII. Send it
+   with the artefacts (EVIDENCE.md runs, the dumps, the reference samples), not the conclusions.
+3. C9 (parameter-space sketch) and C15 (architecture and timeline schematics updated for G3) are not drawn.
+4. Reservations carried: geodesic slicing only (A8); U-A4'(a) of G2 stays FAILED as written (answered by G3-C); the
+   variance comparison at a fixed coarse-graining is limited by the reference's own sigma dependence (R39, A4).
