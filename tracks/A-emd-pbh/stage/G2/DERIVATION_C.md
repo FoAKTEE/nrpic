@@ -5,6 +5,12 @@ Written by the lead of batch 46 (A-emd-pbh), 2026-12-01, for a reader with no me
 Labels: [VERIFIED] = checked by arithmetic or a registered run named here; [BACKGROUND] = textbook result; [JUDGEMENT]
 = reasoning not yet tested; [TO VERIFY] = open.
 
+Corrected 2026-12-01 (lead of batch 49) after the fresh-context check stage/G2/derivation_check/CHECK.md (decision
+0061 item 7): the derivation of sections 2-5 holds step by step (CHECK.md section 1); the two table entries of section
+1 are corrected as the check says; the measured Newtonian quarter control N-q128 replaces the scaled one; the P0X
+statement of section 7 is replaced by the check's numbers (33.5 per cent late for the first-crossing shell, 23.5 for
+the next) and the code's own spherical pair (c_sph,code = 0.99-1.07) replaces the sum 1.2-1.3, which is withdrawn.
+
 ## 0. Result in five lines
 
 1. At first order in the amplitude a GR and a Newtonian run of the same linear growing mode of dust in an
@@ -17,8 +23,12 @@ Labels: [VERIFIED] = checked by arithmetic or a registered run named here; [BACK
    finite amplitudes of the members, 0.93 / 0.85 / 0.67 (same-amplitude control) or 0.69 / 0.77 / 0.67 (against the
    scaled Newtonian member, as the track measured) (sections 4-5; run A-20261201-124915-6a23d9b). [VERIFIED as
    arithmetic: analytic 1.020 against finite differences 1.0199]
-4. The measured triaxial c is 1.06-1.57, 1.38-1.54, 1.45-1.78 at zeta_max 0.296, 0.148, 0.074: the spherical data
-   map accounts for about half of ln(lag_a). The other half has NO named cause (section 6). [arithmetic + JUDGEMENT]
+4. The measured triaxial c is 1.14-1.57, 1.38-1.54, 1.37-1.68 at zeta_max 0.296, 0.148, 0.074 (section 1, corrected).
+   The continuum data map alone (0.67 at 0.296) is not the comparison to make: the code's OWN spherical pair (P0L
+   against its Newtonian control N-P0, same pipeline) gives c_sph,code = 0.99-1.07 at 0.296 (CHECK.md 2.5), so against
+   S1L's 1.14-1.57 the part without a named cause is 0.1-0.5 in c, not half [arithmetic VERIFIED by the check; the
+   reading JUDGEMENT]. Both spherical members are late against their own exact central collapse by about a third
+   (section 7), so the spherical c of the code carries a resolution question of its own (section 7, tests running).
 5. Condition (c) is therefore not met by this text. It names a cause for a part (the initial-data map, first order
    in zeta) and the runs that can refute it, two of which run now (section 7).
 
@@ -48,10 +58,17 @@ A-20261126-022631-dafbb4f; the half and quarter Newtonian crossings are that num
 premise, not a run):
 | member | zeta_max | GR bracket (t_H) | run | Newton (t_H) | c |
 |---|---|---|---|---|---|
-| S1L | 0.296 | (6.19, 7.21] | A-20261123-025907-97bab8d (continued chain: rerun RR3 = q0125) | 3.62 | 1.06-1.57 |
+| S1L | 0.296 | (6.19, 7.21] | A-20261123-025907-97bab8d (continued chain: rerun RR3 = q0125) | 3.59-3.73 (3.62) | 1.14-1.57 (1.21-1.55 with 3.62) |
 | S1L-h | 0.148 | (13.85, 14.36] | A-20261126-125306-0653547 (crossing before its only continuation) | 10.2 (scaled) | 1.38-1.54 |
-| S1L-q | 0.0741 | (34.77, 35.28] | A-20261128-011607-3e2d530 (continued chain: rerun RR2 = q0126) | 28.7-29.8 (scaled) | 1.45-1.78 |
-Coefficients from periodic_threshold JOURNAL 2026-11-28 08:14 PST (lines 1539-1547) and 22:05 PST (lines 1620-1622).
+| S1L-q | 0.0741 | (34.77, 35.28] | A-20261128-011607-3e2d530 (continued chain: rerun RR2 = q0139) | (29.28, 29.87] measured, N-q128 | 1.37-1.68 (1.58 interpolated) |
+Corrections of 2026-12-01 (CHECK.md section 1): the S1L entry read 1.06-1.57; 1.06 follows from no number of the
+table, and the printed bracket with the Newtonian 3.59-3.73 gives 1.14-1.57. The S1L-q entry read 1.45-1.78: that
+range used the INTERPOLATED GR crossing 34.99 (periodic_threshold JOURNAL 2026-11-28 08:14) with the scaled Newtonian
+28.7-29.8; the printed bracket gives 1.39-1.86. Both are now superseded by the measured Newtonian quarter control
+N-q128 (A-20261201-124942-504bda2; first crossing along z, bracket (29.28, 29.87] t_H, interpolated 29.35): 1.37-1.68
+from the two brackets, 1.58 from the interpolated pair 34.99/29.35. [arithmetic VERIFIED; periodic_threshold JOURNAL
+2026-12-01 09:22 PST]. The GR brackets of S1L and S1L-q rest on chains continued under v0.6/v0.8 and are being
+repeated on v0.10 (RR3 q0125, RR2 q0139).
 
 ## 2. Step 1: no lag at linear order; first order in zeta at crossing
 
@@ -135,8 +152,11 @@ amplitude are not self-similar): that is 0.24 in c at the quarter, and is what N
 ## 6. Step 5: comparison and what is named
 
 - [VERIFIED as arithmetic] The spherical proxy, read the way the track read its measurements (against the scaled
-  Newtonian member), gives c = 0.67-0.77; measured c = 1.06-1.57, 1.38-1.54, 1.45-1.78. The data map of section 5
-  accounts for 0.45-0.55 of ln(lag_a); about half of the measured lag is left over at every amplitude.
+  Newtonian member), gives c = 0.67-0.77; measured c = 1.14-1.57, 1.38-1.54, 1.37-1.68 (section 1, corrected).
+  Corrected reading (2026-12-01, CHECK.md section 1 last row): comparing the continuum proxy with code measurements
+  mixes two things. The code's own spherical pair (P0L against N-P0, both through the same pipeline) gives
+  c_sph,code = 0.99-1.07 at zeta 0.296; against S1L's 1.14-1.57 the part of the triaxial lag without a named cause is
+  0.1-0.5 in c. The earlier sentence "about half of the measured lag is left over at every amplitude" is withdrawn.
 - [JUDGEMENT] Whether the spherical number applies to the triaxial crossing at all: the S1L family crosses first
   along z (shortest axis), set by the largest eigenvalue of the deformation, not by the isotropic part alone. The
   isotropic part of the GR/Newton difference is the one computed here; the anisotropic part is not.
@@ -158,6 +178,9 @@ Reading [JUDGEMENT]: the lag is first order in zeta because GR and Newton differ
 spherical data in this pipeline its coefficient is the initial-data map (derived, exact in spherical symmetry); the
 measured triaxial coefficient is about twice that, and the excess has no named cause. Condition (c) as written
 ("cause named within the class") is NOT met by this derivation.
+Corrected reading (2026-12-01): against the code's own spherical pair (0.99-1.07) the triaxial excess is 0.1-0.5 in
+c, not a doubling; and since the spherical member is itself a third late against the exact evolution of its own data
+(section 7), condition (c) is not judged on any member until that lateness is explained (decision 0061 item 7).
 
 ## 7. Runs that can refute it (and which run now)
 
@@ -169,20 +192,33 @@ measured triaxial coefficient is about twice that, and the excess has no named c
   whole bracket. If the spherical pair shows the spherical coefficient, the triaxial remainder is anisotropic ((A) or
   (B)); if it shows the triaxial one, the spherical derivation does not describe the code and the remainder is
   isotropic (then (C) is first suspect).
-  OUTCOME of part (1), P0X (04:55 PST, same run): REFUTED. P0L first crosses at the centre in (80, 90] coordinate
-  time, (7.41, 7.82] t_H on the central particle's proper time (proper time 72-76 from the slice), against the exact
-  LTB crunch of its own data at 56.83: the code's central collapse is late by 27-34 per cent on the dust clock. In
-  units of zeta = 0.296 that is 0.53-0.65 in c, and with the data map's 0.67 it gives 1.2-1.3, inside S1L's measured
-  1.06-1.57 [arithmetic; the reading is JUDGEMENT]. Section 6's remainder may therefore be mostly the code's own delay
-  of the central collapse (candidate (C)), not anisotropy. Not named: the run that can refute it is P0L's centre on a
-  finer mesh or with more particles, plus the code's deposited central density at t = 0 against the spectral one
-  (reference B is built from the spectral data, not from the code's re-deposit on its mesh; its crunch times for the
-  particles spanning the first-crossing cells are 56.8-61.5, periodic_threshold JOURNAL P0X addendum 05:14 PST).
-  Part (2), N-P0, still running.
+  OUTCOME of part (1), P0X (04:55 PST, same run): REFUTED (P0L first crosses at the centre in (80, 90] coordinate
+  time, not (50, 60]). Corrected statement of the lateness (CHECK.md 2.3-2.6, runs A-20261201-142506-b190f2d and
+  A-20261201-142716-8307a10, each shell on its own proper time from the trajectory file): the first-crossing shell
+  (r0 = 0.30) passes the centre at tau = 75.87 against its LTB crunch 56.83 from the slice, 33.5 per cent late; the
+  next shell on the axis (r0 = 0.60) 23.5 per cent (75.91 against 61.45); then 12.4, 4.6 and 0.2 per cent at r0 =
+  0.91, 1.21, 1.52: the lateness is confined to the inner three lattice spacings. The earlier "27-34 per cent" took
+  its lower end from the snapshot at t = 80 and is withdrawn, and so is the reading of the small coordinate Jacobian
+  as compression (the Gamma-driver coordinates contract around the peak; the shell's areal radius was still 2.5 R0).
+  Part (2), N-P0 (finished): the Newtonian control's central crossing is (4.863, 5.041] t_H, against my prediction
+  [3.4, 4.2] (refuted outside [3.0, 4.6]): REFUTED. N-P0 is late against its own continuum central collapse (3.716
+  t_H) by 31-36 per cent, as late as the GR member. The code's spherical pair therefore gives c_sph,code =
+  (2/3) ln(t_GR/t_N)/0.296 = 0.99-1.07 (inside the predicted [0.4, 1.1]); the sum "0.67 + 0.53-0.65 = 1.2-1.3" of
+  the P0X addendum omitted the Newtonian control's own lateness and is withdrawn. Cause of the lateness common to
+  both codes [JUDGEMENT of the check, not yet tested]: under-resolution of the peak by the particle lattice and its
+  deposit. The tests that can refute it run now (decision 0061 item 7; predictions periodic_threshold JOURNAL
+  2026-12-01 09:22 PST): ID2 (GR data at twice the mesh, no evolution), N2 (Newton at twice the particles per
+  direction), NB (Newton in a box of twice the side) on processors, P2p (GR at twice the particles per direction) on
+  a card.
+- The deposited density of the code at t = 0 lies below the ID solve's deposit at the peak (1.4442 against 1.4512
+  rho_m) with steps of 2-3 per cent at root-cell faces (CHECK.md 2.2, figures/fig_p0l_centre.png): asked of core
+  (decision 0061 item 7) whether this is the level cap with prolongation under deposit_adaptive and whether
+  core-v0.10 still has it.
 - N-q128 (refutes the scaled premise of every c): the Newtonian quarter control from S1L-q's particles at 128^3,
-  a2_newton_q.sh, run A-20261201-124942-504bda2 (processors, running). Predictions: [28.7, 29.8] t_H (2026-11-28) and
-  [29.0, 30.6] t_H (2026-12-01, from the proxy's -0.018 in ln a). At 29.8 the measured quarter c becomes 1.45.
-- RR2, RR3 (q0126, q0125; release core-v0.10): the quarter and full-amplitude GR crossings repeated on a build that
+  a2_newton_q.sh, run A-20261201-124942-504bda2 (processors, finished). Predictions: [28.7, 29.8] t_H (2026-11-28) and
+  [29.0, 30.6] t_H (2026-12-01, from the proxy's -0.018 in ln a). OUTCOME: first crossing along z, (29.28, 29.87] t_H,
+  interpolated 29.35: both predictions hold; the quarter c becomes 1.37-1.68 (section 1).
+- RR2, RR3 (q0139, q0125; release core-v0.10): the quarter and full-amplitude GR crossings repeated on a build that
   continues deposit_adaptive exactly (predictions periodic_threshold JOURNAL 2026-12-01 04:35 PST).
 - Not yet designed, needed for (A)-(C): a third Newtonian resolution (N-z at 256^3, processors, threaded build) for
   (C); a GR member with e = 0 at the S1L amplitude and mesh (the spherical member of the same deck: P0L is it, on the
