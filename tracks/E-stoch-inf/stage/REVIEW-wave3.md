@@ -814,3 +814,61 @@ No helper package finished since batch 27; this part reviews the card runs and t
 - Card-hours of this session: the six baseline jobs of batch 26-27 that ran now (G3B00-G3B06, 143 runs at 0.0349 card-h,
   about 5.0 card-hours) were queued before this batch; new this session: preempted jobs only (seconds each) and G3B07b
   running (about 0.75 card-hours when it ends).
+
+## M. Batch 47 (2026-12-01 05:11-06:35 PST, lead of E, no helpers this session): G3 read in full, the sigma-paired reference, the tensor check prepared
+
+### M.1 State found (before any read)
+- All G3 card entries had ended (q0088, q0101-q0106 "done" by the queue's record). Each run's `batch.list.status` and the
+  final dump of every member: the seven runs complete (11-14 members each, every rc = 0); the first attempts of q0101 and
+  q0104 (E-20261128-200346-6cc90c9, E-20261129-012847-ca5565d) cut after one member each and still "submitted".
+- The tensor spec session (`tensor/spec/`, decision 0057 item 5) had finished and committed: SPEC, TESTS, AUDIT, `ref/`, the
+  mode files, runs E-20261201-125341-f0a2854 (failed, stopped by hand), -130021-13d9216, -130014-3119a26, -130246-b7bcb69
+  (completed). Its post to core and orch was a draft. No card entry was queued by it (AUDIT section 5). `core/noise-tensor`
+  holds no commit beyond main.
+
+### M.2 Checked from the artefacts
+- Every card run closed (`nrpic-run finish`, bytes read for every file: 17.0 GB for the 11-member run); the two cut
+  attempts closed as stopped and not read. Readings with the reader of batch 34 unchanged (`read_pilot.py`, table map,
+  msteps 4000, fields saved) in two runs (A: E-20261201-131800-0dc17a7, B: E-20261201-132556-0445852); `pairs_g3.py`
+  unchanged, with every reading directory and `--pairs 0-127`.
+- `level2_pairs.py` and `r39_paired.py` are new (lead); `ref_spec.py` gained `NRPIC_REF_PAIRSEED` and the variant
+  s0.05_lattice: read in the diff, the default path is unchanged (the new key is used only when the variable is set).
+  The pairing works as intended: path correlation 0.993 (sigma 0.1 against 0.01) and 0.9992 (0.05).
+- The paired run's own sigma = 0.01 variance (0.99684 +- 0.0012 of the lattice sum) is an independent sample of the
+  quantity the pooled 8e6 reference gives as 0.99855 +- 0.0005: 1.3 s.e. apart.
+- Figures looked at: fig_g3_onepoint, fig_g3_tails, fig_g3_pairs (128 pairs), fig_g3_level2, fig_g3_r39,
+  fig_tt_selftest; note pages 15-16 after the rebuild.
+- Tensor spec package: my own TT reader (`tensor/check/tt_power.py`, written from SPEC 4.3, 6.1, 6.2, 10 without the
+  spec session's code) agrees with `tensor_ref.polarisations` to 8.9e-16 on all 548958 modes of nmax2 = 4096 (A7, run
+  E-20261201-132521-7ac322a): the polarisation rule is read the same way twice. NOT rerun by me: the spec session's
+  checks R1-R10 (exact de Sitter, the At-only split, R6 ratio, R8 anisotropic medians), the erratum T1 ((k/a)^2 for P0:752)
+  and the AUDIT arithmetic; these go to the G2T reviewer. kb's tensor_sota item 4 (1/sqrt 2 and c.c. of P0:766-774 against
+  the thesis) is the subject of SPEC 2.2 T2, T3; not re-derived this session.
+
+### M.3 Outcomes against the predictions (g3 entries 20-21; tensor/check entries 1-2)
+- Confirmed: P20-1 (health of 288 boxes), P20-2 (band), P20-3 ((T) on every item), P20-4 (level 2 within the bands; my
+  tighter expectation too), P20-5 (D in [0.002, 0.006], > 5 paired errors, sigma = 0.05 between), P19-1, P19-3, C6-2 at its
+  lower edge; tensor/check A1-A5, A7, A8.
+- FAILED as written: (V) of entry 4 on 128 pairs (+0.30 +- 0.06 per cent, 5.0 s.e.). Read by the rule of entry 20 (b): it
+  lies within the coarse-graining dependence of the one-patch reference (D = +0.315 +- 0.018 per cent); the test could
+  have refuted that reading and did not. FAILED in its number: tensor/check A6 (leak at the top shell predicted 1e-6 to
+  1e-3; the top shell holds axis vectors only, 2e-33; off-axis shells about 3e-8).
+- Not judged: A4, the A8 record of k000/k001.
+- Not confirmed by a second agent: everything of this part.
+
+### M.4 Process faults of this session (on record)
+- My wrapper waited for reading A by testing "not submitted"; local runs read "running", so reading B started early:
+  9 cores of this session for about ten minutes (cap 6). A second copy of reading B was stopped and closed as stopped
+  (E-20261201-133534-f1d8cab). Waits on runs now test for "completed" or "failed".
+- The finish of the first card run was split into two parallel chains by killing the first chain's shell by PID; the
+  running finish completed and its manifest is committed.
+
+### M.5 Gate
+- G0, G1, G2 signed (coord/GATES.md). G3 is NOT complete for review: A4 (one item of A13) is not computed, the A8 record is
+  not read, EVIDENCE.md is not written, the fresh verifier is not sent, and `verify --full` was not run (cached verify
+  only). Everything else of A13 holds: 128 pairs, (V) and (T) stated with errors, A1 gate, Z0-Z2, 4d.4, 4d.5, 4d.7
+  reported, slicing limitation stated.
+- G2T opened (`stage/G2T/CRITERIA.md`); nothing to judge until core publishes the branch executables.
+- Card-hours: none submitted this session. Ran since batch 36 (from the status times, approximate): 51 baseline runs at
+  0.035 = 1.8, 31 level-2 runs at 0.038 = 1.2, k000/k001 0.07, cut attempts about 0.1: about 3.2 card-hours; G3 about 11.2
+  of the allotment of 60 [JUDGEMENT: sum of status intervals, start-up included].

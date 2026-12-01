@@ -778,3 +778,22 @@ Card-hours this session: 0.
 - Failed predictions: none judged this session. Failed runs: the preemptions of jobs 5537, 5541, 5546, 5552, 5558, 5561.
 - Card-hours: none submitted by hand; about 2.3 card-h ended since batch 34 (5538, 5540 complete: 1.53; preempted
   fragments 0.75; G3 now 8.01 used of 60); about 3 card-h queued.
+
+## 2026-12-01 05:11-06:35 PST, lead of E, batch 47 (no helpers; processors only; at most 6 cores, exceeded once)
+
+- Closed every G3 card run: q0088, q0101-q0106 completed (seven runs), the cut first attempts of q0101, q0104 stopped.
+- Prediction first (g3 entry 20, committed b0bb2c3f8), then: readings A and B (288 boxes), the sigma-paired reference R39
+  (ref_spec.py with paired streams, sigma 0.01/0.05/0.1, 1.5e6 paths each), and one statistics run (pairs on 128 of 128,
+  level 2 on 16 pairs, R39 read against NR): E-20261201-134431-f4001b0. Outcomes in g3 entry 21: (V) fails again
+  (+0.30 +- 0.06 per cent, 5.0 s.e.) and lies within the reference's coarse-graining dependence (+0.315 +- 0.018 per cent
+  from 0.01 to 0.1) by the rule fixed beforehand; (T) agrees; level 2 within its bands.
+- G3 package: CHECKLIST (C1, C2 PASS; C3, C7 open on A4), OPEN.md rewritten, cached verify, report; note section V
+  rewritten for 128 pairs with the new Fig. 20 (R39) and level 2; compiled, checker clean, PDF 5.15 MB after ghostscript,
+  pages 15-16 read. The ledger rows of section V still quote the 71-pair run: a registered run_all is owed.
+- Tensor sector (decision 0057 item 5): posted the spec to core and orch (outbox), acknowledged inbox 1-5 (kb's
+  tensor_sota among them); tensor/check: own TT reader with analytic tests (entry 1 predictions, entry 2 outcomes, run
+  E-20261201-132521-7ac322a), SR64 decks and tests.list for TESTS.md, stage/G2T/CRITERIA.md. AUDIT.md queued no card entry,
+  so there was nothing of it to read.
+- Failed predictions: (V) (as written), tensor/check A6 (its number). Faults: core cap exceeded about ten minutes (wrapper
+  tested the wrong run state); duplicate reading B closed as stopped.
+- Card-hours: none submitted; about 3.2 ran since batch 36 (G3 about 11.2 of 60).
