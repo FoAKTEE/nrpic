@@ -1,0 +1,71 @@
+READY: executables of branch core/multi-field (several scalar fields with their stochastic
+sources, decisions 0058 items F7/F12 and 0061 item 4; lean dump), built on top of the tensor
+candidate core/noise-tensor. Source of athenak/ at the commit in COMMIT. Built on anta 2026-12-01.
+  athena_gpu  card build (scripts/build_gpu.sh)        sha256 in SHA256SUMS
+  athena_cpu  processor build (scripts/build_cpu.sh)   sha256 in SHA256SUMS
+Interface: tracks/core/interfaces/multi_field.md (branch core/multi-field); journal with
+predictions and outcomes: tracks/core/JOURNAL-multi-field.md. Scouting only (decision 0013):
+the card build has NOT run yet (card check queued, see the end).
+
+NEW OPTIONS (<scalar_field> unless a block is named; nothing is read, and every output has the
+bytes of the tensor candidate, when nfields and dump_vars are absent):
+  nfields = 2..4                 number of fields; field I >= 2 has the keys of field 1 with the
+                                 suffix _<I>: potential_2, mass_2, lambda_2, v0_2, mu_2, vev_2,
+                                 v_offset_2, table_file_2
+  v_int = none|bilinear|biquadratic, v_int_g12 (g13, g23, ...)   interaction sum g_IJ phi_I phi_J
+                                 or sum (g_IJ/2) phi_I^2 phi_J^2
+  noise_mode_file = FILE         with nfields > 1: rows  n2 I alpha Re_u Im_u Re_du Im_du  for
+                                 every shell and every I, alpha (python/nrpic/sf_multi.py)
+  noise_mode_scale_<alpha>       factor on quantum mode alpha (0: its perturbations off)
+  <problem> phi0_<I>, pi0_<I>    homogeneous values of field I (id = flrw, stochastic, wave)
+  <problem> amp_<I>, omega_<I>   id = wave: plane wave of field I
+  dump_vars = name, name, ...    lean dump: exactly these variables (one or several fields)
+Existing keys act on all fields: noise_level 0|1, noise_sigma, noise_sharpness, noise_kick_pi/k/a,
+noise_projector, slice_window, slice_k2, couple, diss; noise_tensor and its keys run beside.
+Stops with a message: refined mesh, non-periodic face, noise = power, noise_level = 2 or
+noise_mode_eq = mesh, noise_background_eq = evolved, id = plane, several MPI ranks.
+New outputs with nfields > 1: dumps NRSFDMP2 with phi2, Pi2, ... and noise0..noise<n+5> (I_1..I_n,
+J, T^J_xx xy xz yy yz); six more columns per further field in .sf.hst; .modes with rows per shell,
+field and quantum mode.
+
+EXAMPLES (run from examples/ or give the mode files absolutely):
+  athena_cpu -i examples/mf_double_quadratic.athinput \
+     scalar_field/noise_mode_file=examples/mf_double_quadratic_modes.txt        two rolling fields
+  ... scalar_field/noise_tensor=true \
+     scalar_field/noise_tensor_mode_file=examples/mf_double_quadratic_tensor_modes.txt   with tensors
+  athena_cpu -i examples/mf_spectator.athinput scalar_field/noise_mode_file=examples/mf_spectator_modes.txt
+  athena_cpu -i examples/mf_desitter.athinput scalar_field/noise_mode_file=examples/mf_desitter_modes.txt
+  mixed spectators: ... mf_desitter.athinput scalar_field/noise_mode_file=examples/mf_desitter_mix_modes.txt
+     scalar_field/mass=0.3 scalar_field/mass_2=0.6 scalar_field/v_int=bilinear scalar_field/v_int_g12=0.15
+  athena_cpu -i examples/mf_wave.athinput                                         two test fields
+  lean dump: examples/mf_double_quadratic_lean.athinput (dump_vars = phi, Pi, phi2, Pi2, chi, K,
+     gxx..gzz: what the reading of Q_I needs); 64^3 and 128^3: mode file examples/mf_dq_modes_n256.txt
+     with mesh/nx1=128 ... scalar_field/noise_nmax2=256 (lines of tracks/core/analysis/multi_field/card.list)
+Mode files for another case: python/nrpic/sf_multi.py (code_modes, write_mode_file); the cases
+here: tracks/core/analysis/multi_field/make_cases.py. Reading of a run: mf_read.py, mf_card.py.
+
+TESTED (processor build, 32^3 unless said; run ids and numbers: interface text section 7):
+  bytes of the tensor candidate with the options absent (75 of 75 regression items, 42 files of
+  11 scalar decks, nfields = 1 given); wave of two test fields (order 5.9, field 1 identical bits);
+  two spectators in de Sitter space against the exact functions (lockstep 1.1e-4, mesh against the
+  lattice response 3e-5, no kick of the metric, correlation compatible with zero); bilinear mixing
+  (correlation -0.35 to -0.51 as the mode matrix says, mesh cross power within 3e-4); spectator
+  beside the slow-roll inflaton (reduction to the single field 5.6e-7, draws of field 1 identical
+  bits, second order 4.0000); two rolling fields coupled through gravity: gauge-invariant Q_I of
+  the mesh against the lockstep 5e-5 at every dump, through a turn of 0.165 H to 9.6 e-folds, growth
+  of the curvature power through the turn within 1.1e-4 of the linear one; constraints (odd parts
+  6e-9 at t = 0, even parts scale as 0.2500 to 0.2507); fourth order in the step (4.03 to 4.09);
+  restart byte-exact with the tensor sector on; tensor sector beside two fields; potentials
+  (bilinear, biquadratic, table) against an independent integration (7e-8); level 1; four stops;
+  lean dump columns byte-identical to the full dump.
+NOT TESTED / NOT DONE: the card build (queued); refined meshes and several ranks (stop);
+  noise_level = 2 and noise_mode_eq = mesh for several fields (stop); three and four fields (the
+  code is written for n <= 4, every run here has n = 2); Track E's own decks M4 and M8;
+  mesh outputs <output> variable = sf hold field 1 only.
+KNOWN, NOT A DEFECT OF THIS BRANCH: on a 32^3 deck with nmax2 = 64 the top shells differ from a
+  continuum reference by up to 0.8 per cent in power (stencil; 4e-4 against the lattice
+  response); odd (first-order) constraint residuals of 5e-5 (H) and 1.3e-4 (M) of the
+  first-order terms while the top shells enter, the same size as in the single-field release.
+
+CARD CHECK: one queue entry (label core-mf-card), list tracks/core/analysis/multi_field/card.list,
+predictions K1 to K5 in the journal (entry 6); read with mf_card.py.
