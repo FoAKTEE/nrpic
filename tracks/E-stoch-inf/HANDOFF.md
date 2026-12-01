@@ -41,8 +41,7 @@ harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-
    (A10 on the card, q0150) and T9(a), (d) (256^3, not run).
 3. Round B: read q0150 (A10) and q0151 (F6/F10) when they end, against round2 entries 1-2; then the F10 ladder
    (A = 10, 100, 300, scale 10) and F6's 8 seeds. The published normalisation of sigma_h stays [TO VERIFY] (R54).
-4. Processor work: the F1 pair reader; F3 256^3 reading; F4.1 deck; F8 design note; F11 reader; mf_check Q_1 per
-   shell at t = 0 (REVIEW-wave3 P.2).
+4. Processor work: the F1 pair reader; F3 256^3 reading; F4.1 deck; F8 design note; F11 reader.
 
 ## Where things are
 

@@ -1018,3 +1018,9 @@ Packages finished since part O: `stage/G2T/verifier` (fresh verifier of G2T, bat
 - Round B (future/round2, JOURNAL entry 1): q0150 E-t128-mech queued (A10 on the card); the repeat of q0146 not
   queued (same binary as the release's card executable by sha256; ruling requested); F6/F10 deck built from the
   published set-up (run E-20261201-222015-dac98ab), queued only after its amplitude is fixed (entry 2).
+- P.2 addendum (14:45 PST): the Q_1 question is settled from the registered output of E-20261201-194104-85dde1e
+  (`cross_S2.json`, read directly): CHECK.md's "at most 1.5e-4 for all shells" is the power-weighted deviation over all
+  modes (`Q_dev_all`: 2.7e-10 at t = 0, at most 1.49e-4 for field 2 at t = 3.0), not a per-shell maximum. Per shell
+  the relative deviation reaches 3.0e-3 (|n|^2 = 32) and 1.9e-3 (|n|^2 = 36) at t = 0, on shells the slice window
+  still suppresses, which is what panel (b) of fig_slice_S2 shows. CONFIRMED with that reading; CHECK.md's sentence is
+  ambiguous (it should say "power-weighted over all shells"), not wrong. Nothing for the track to do beyond this note.

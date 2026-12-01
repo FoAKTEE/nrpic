@@ -19,8 +19,8 @@ last-result: Lead batch 52 (2026-12-01 14:11- PST):
              - DISK.md: 3.24 TB; 0.17 TB superseded, 1.09 TB read under signed gates; nothing deleted.
 open:        G3: commit the full pass, then the fresh verifier (stage/G3/VERIFIER_LIST.md); C9/C15 schematics.
              G2T: gate review; A10 on the card (q0150). F6/F10: see future/round2 entry 2 and HANDOFF.
-             mf_check: Q_1 per shell at t = 0 (REVIEW P.2). Future work on processors: F3 256^3 reading, F4.1
-             deck, F8 design note, F11 reader, the F1 pair reader.
+             Future work on processors: F3 256^3 reading, F4.1 deck, F8 design note, F11 reader, the F1
+             pair reader; mech.py (q0150 reader) tested on q0137 (E-20261201-223848-f41c80b).
 queue:       q0146 done (job 6024; SR128Th T8(a) holds, E-20261201-223206-d97fc46); waiting: q0147 E-f1-amp128,
              q0148 E-f3c-seeds128, q0150 E-t128-mech, q0151 E-fs128-r1; q0149 removed (returns with its partner).
 card-hours:  G3 about 11.2 of 60; tensor q0137 0.11; future work 0.07 used (q0146), 2.2 requested in the queue.
