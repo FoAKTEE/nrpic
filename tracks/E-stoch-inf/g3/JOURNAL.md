@@ -564,3 +564,58 @@ second copy of reading B (E-20261201-133534-f1d8cab) started at 05:35 from the c
 - Later the same session: 12 automatic retries of preempted G3 entries (2026-11-28/29) were still "submitted"; closed
   as stopped (none read; their members are repeated by completed runs). `nrpic-stage verify E-stoch-inf G3 --no-rerun`
   then PASSES with cached checksums; --full not run.
+
+## entry-22 (2026-12-01 08:41 PST, lead of E, batch 48): A4 (state at N_f) and the A8 record; unit map, precision and predictions before any read
+
+What is compared (SCOPE 4d.9 A4): the box's d phi and d Pi at N_f (final dump `usr.sf.00001.dump` of each of the 256
+baseline members of pairs 0-127, box means removed) against the (phi, varpi) state that `ref_spec.py` recorded for every
+path of the lattice variant sigma = 0.01 at N = N_f = 13 (`state_Nf` and columns 3-4 of `ref_inflection_samples.npz`
+of E-20261125-152832-c301e92 and E-20261125-163825-ca2ebaa, 4e6 paths each, pooled 8e6). Reader: `g3/a4_state.py`
+(new; reads only phi, Pi, alpha from the dump by offset; its first member is checked against
+`g3/zeta_verify/scripts/zv_lib.read_dump` inside the run, bit for bit).
+
+Unit map (risk R48), written before the read. The deck is in code units G = c = 1, time unit 1/H*, a* = 1
+(`g2prod/inputs/usr_prod.athinput` header); the reference uses the reduced M_Pl = 1 and time in 1/M_Pl. So
+- phi_ref = S phi_code with S = sqrt(8 pi) = 5.013257: the deck's phi0 = -0.164328188347 times S is -0.823819366,
+  the reference background phi at N* = 3 (-0.8238193664599758, ref json `background`) [VERIFIED, arithmetic];
+- varpi_ref = dphi_ref/dt_ref = S H* Pi_code, H* = 9.36231877388068e-6 (`usr/results/usr_reference.json` T1/H_star,
+  equal to the ref background H at N = 3): the deck's pi0 = 0.0323658652791 gives 1.51910e-6 against the reference's
+  dphi/dN H = 0.16225839 x 9.36232e-6 = 1.51912e-6 at N* [VERIFIED, arithmetic; Pi_code = +dphi/dt on the geodesic
+  slice, alpha = 1, zero shift].
+Variances map with S^2 and (S H*)^2, skewness and correlation are unit-free. The box's slice at tlim is the
+reference's slice: on the geodesic slice K is uniform (rms dK/|K| 5e-13 at N_f, member json `rms_dK_over_K`) and rms
+dchi/chi is 8e-7, so local e-folds agree to 4e-7 while zeta ~ 0.49 (A8's finding).
+
+Reference values (sigma = 0.01 lattice variant, N_f = 13): var_phi 4.9133e-13 +- 2.8e-16 and 4.9124e-13 +- 2.7e-16
+(the two runs; 0.06 per cent each, 0.04 pooled), skew_phi 0.0007 +- 0.0012 and 0.0008 +- 0.0013, var_varpi 7.534e-27 +-
+4.4e-30 and 7.532e-27, skew_varpi 0.0110 +- 0.0012 (both), corr(phi, varpi) 0.9999971 (both); mean_phi -0.27981015
+(background -0.2798101506, difference 1 s.e.), mean_varpi 1.26546e-11 (background 1.26545e-11).
+
+Precision, fixed now: box statistics per pair = mean of the two members' (variance, skewness, excess kurtosis,
+correlation); mean and standard error over the 128 pairs. Expected s.e. of the box variance about 0.035 per cent (the
+per-pair scatter of the zeta variance about the ensemble, 0.0037, over sqrt(128): entry 21's 1.00157 +- 0.00033), the
+reference's 0.04 per cent pooled, combined about 0.055 per cent. Skewness: the box's pair mean removes the first-order
+(Gaussian) sample part (mirroring gain 40 for zeta, entry 21), so the reference's 0.0009 pooled dominates.
+
+Predictions:
+- A4-0 (map, R48): the box mean of phi at tlim mapped by S lies within 5e-9 of the reference's mean_phi (0.7 per cent of
+  sd(phi) = 7.0e-7) in every member; the mapped box mean of Pi within 1 per cent of mean_varpi. A wrong factor in the
+  map shows as an order-one miss. Refuted by any member outside.
+- A4-1 (variance of d phi): var_box/var_ref - 1 = +0.0030 +- 0.0007, the excess of (V) (entry 21: +0.00303 +- 0.00060),
+  because zeta at N_f is the end-surface map of this state and the map is shared by reader and reference: the excess
+  is in the state, not in the map. Refuted if the ratio lies outside [+0.0010, +0.0050], i.e. if more than about three
+  combined errors of the (V) excess are not in the state (then part of it is in the map). The bar of entry 4 ("within
+  1 per cent") is reported as well.
+- A4-2 (variance of d Pi): the same ratio as d phi within 0.002 (the reference's corr 0.999997: varpi follows phi on the
+  attractor) [JUDGEMENT].
+- A4-3 (skewness): box skew(d phi) in [-0.002, +0.003] and within three combined s.e. of the reference's 0.0007; box
+  skew(d Pi) in [0.007, 0.015] and within three combined s.e. of the reference's 0.0110 (the curvature of the attractor
+  varpi(phi), which the box shares if it is on it) [JUDGEMENT]. Entry 4's "both below 0.005 in magnitude" is reported as
+  written: I expect it to FAIL for d Pi (the reference itself sits at 0.011, which was not known when entry 4 was
+  written).
+- A4-4 (correlation): box corr(d phi, d Pi) per member at least 0.9999.
+- A8 record (k000, k001 of E-20261128-213607-27374c8, K-driven lapse, seeds 20262000 and 20262001, twins: the pilot's
+  geodesic b000 and b001 of E-20261126-002413-65295f3, same seed and amplitude): rms(alpha - 1) at N_f below 1e-5 (entry
+  4); H int (alpha - 1) dt per cell estimated without a time series as (phi_k - phi_twin)/(dphi/dN) at N_f (first order,
+  box means removed and kept, both reported) below 1e-3 sigma_lin in rms; the uniform part from the history's <alpha>
+  (column 7, trapezoid in t). Refuted if either rms is above its bar.
