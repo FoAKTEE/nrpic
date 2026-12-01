@@ -1,0 +1,127 @@
+# Tests of the tensor stochastic sources (fixed 2026-12-01, before any implementation exists)
+
+Each test names the deck, what is measured, the numerical criterion, and what would refute it.
+Core runs them on `core/noise-tensor` before asking for a release; Track E reruns every one of
+them with its own readers and the reference of `ref/` (decision 0010; capability judged as the
+G2 addendum `stage/G2T/`, decision 0057 item 5(c)). Section numbers refer to `SPEC.md`.
+
+## Common set-up
+
+- Decks: the quadratic (SR) and inflection (USR) decks of `repro/scope/inputs/{sr,usr}_paper.athinput`
+  (geodesic slicing, nghost 4, RK4, Courant 0.25, L = 2 pi, `noise_level = 0`, stencil projector),
+  scaled down where said: "SR64" = 64^3, `noise_nmax2 = 64` (k_max/dk = 8, the convergence decks of
+  `repro`), mode files `ladder/inputs/modes_l5_n5.txt`-style for the scalar and
+  `modes_tensor_sr_n64.txt` from `ref/predictions.py` for the tensor; "SR256", "USR256" the
+  production decks with `noise_nmax2 = 4096`.
+- Tensor options of SPEC 9: `noise_tensor = true`, `noise_tensor_mode_file`,
+  `noise_tensor_scale = s`. "Tensor only" = `noise_mode_scale = 0` (scalar slice and kicks vanish).
+- Extraction (SPEC 10): numpy FFT of `gt_ij - delta_ij` and `At_ij` from the double-precision
+  dumps (`dump_metric = true`), projection on `eps^s_ij(n)/2` built by the rule of SPEC 6.2 with
+  the stencil vector, draws beta^s_n regenerated with Track E's own Philox twin
+  (`noise/ref/philox_ref.py`, keys of SPEC 7).
+- Reference: `ref/tensor_ref.py` (mode functions, window, symbols, polarisations) and
+  `ref/run_checks.py` (`sourced_system`: the first-order system per wave vector with the lattice
+  dispersion qq^2(n) of SPEC 6.3).
+- "rms" without qualifier is over all cells (or all modes) of the box.
+
+## T0 Neutrality
+
+| | |
+|---|---|
+| Runs | the 75 items of core's byte regression and SR64 for 64 cycles, executable of the branch against core-v0.10 (`.work/build_cpu_v10`); SR64 with `noise_tensor = true, noise_tensor_scale = 0` against SR64 without the option |
+| Criterion | (a) option absent: every output byte-identical (restart headers masked as in `scalar_field.md` section 10); (b) scale 0: every dump and history column byte-identical except the lockstep rows added for the tensor shells |
+| Refuted by | any differing byte outside the masked header and the new lockstep rows |
+
+## T1 Kick and slice fields against the reference (one step, processors)
+
+| | |
+|---|---|
+| Run | SR64, tensor only, `dump_dcycle = 1`, 1 cycle, `dump_noise = true` with the tensor field T^h_ij added to the noise fields (request R-T3) |
+| Measured | (a) at t = 0: `gt_ij - delta_ij` and `At_ij` against the slice of SPEC 8 synthesised by Track E from the mode file, the twin draws and the polarisation rule, with the same det^(-1/3) rescaling and trace removal; (b) T^h_ij of the first stage against the reference synthesis of SPEC 0 item 3 |
+| Criterion | max over cells of the difference below 1e-12 of the rms of the field, in (a) and (b), for all six components |
+| Refuted by | a difference above 1e-10 of the rms (a wrong basis, sign, polarisation, phase, key or normalisation shows at order 1) |
+
+## T2 Tensor only, linear regime, against the reference
+
+| | |
+|---|---|
+| Runs | SR64 tensor only with `noise_tensor_scale = 1e-3` (second order then 1e-8 relative), Courant 0.25 and 0.125, to t = 8.5 (N = 8.10), dumps every 0.25 |
+| Measured | per wave vector n (every hemisphere mode with |n|^2 <= 64) and polarisation: h^s_n(t) from the dumps, against beta^s_n x g_n(t) of `sourced_system` with the lattice dispersion qq^2(n) and the continuum source; error e(t) = rms over modes of |h_code - h_ref| / rms over modes of |h_ref| |
+| Criterion | (a) e <= 1e-4 at every dump at Courant 0.25; (b) e(0.25)/e(0.125) between 12 and 20 at the last dump (time order 3.6 to 4.3 towards the reference, i.e. the reference is what the code converges to); (c) against the continuum W h_q instead of the lattice reference the frozen amplitudes differ by the dispersion effect of R9 (`checks.json`, key R9.frozen) within a factor 2 |
+| Refuted by | e above 1e-3, or no convergence towards the lattice reference (ratio below 8), or agreement with the continuum W h_q better than with the lattice reference by a factor 10 (then the code does not evolve gt with the stencils SPEC 6.3 assumes) |
+
+## T3 Constraints second order in the tensor amplitude
+
+| | |
+|---|---|
+| Runs | SR64 tensor only at `noise_tensor_scale` = 1, 1/2 and -1 (same seed), dumps every 0.25; and the control `noise_projector = continuum` at scale 1 |
+| Measured | from the dumps of H and M_i: odd parts O = (C_s - C_-s)/2 and even parts E = (C_s + C_-s)/2 (s = 1), and E at s = 1/2 from the pair (1/2, -1/2) or, without a -1/2 run, C_(1/2) - O/2 |
+| Criterion (momentum) | rms of O[M_i] below 1e-12 of rms(qh At) (first order zero with the stencil vector); rms E[M](1/2)/rms E[M](1) between 0.24 and 0.26 at every dump after the first crossing |
+| Criterion (Hamiltonian) | O[H] equals the diagnostic stencil residual of SPEC 6.3, `a^-2 IFFT[ sum_a (qh_a^2 - qq_a^2) gt_aa(n) ]` computed by Track E from the same dump, within 1e-3 of rms(O[H]) at every dump; E[H] halves to a quarter (0.24 to 0.26) |
+| Control | with the continuum projector rms O[M] is at least 1e-6 of rms(qh At) (the discrete divergence is first order), which shows the test can fail |
+| Refuted by | a first-order momentum residual, or a first-order Hamiltonian residual that is not the predicted stencil term, or even parts that do not scale as the square |
+
+## T4 Tracelessness, transversality, unit determinant
+
+| | |
+|---|---|
+| Runs | the runs of T3 (scale 1) and of T5 (scalar plus tensor) |
+| Criterion | max over cells and dumps: |det gt - 1| <= 1e-13; |gt^ij At_ij| <= 1e-13 max|At|; first-order (odd) part of the centred divergence D_j At_ij of the TT projection <= 1e-12 of rms(qh At); the TT projection of the odd part of gt holds at least 1 - 1e-10 of its power (the tensor source puts nothing into scalar or vector parts at first order) |
+| Refuted by | any of these above 1e-10 |
+
+## T5 Scalar plus tensor against scalar only
+
+| | |
+|---|---|
+| Runs | SR64 at scale 1: A scalar only (`noise_tensor` absent), B scalar + tensor, C scalar + tensor at scale -1 |
+| Criterion | (a) at t = 0, phi, Pi, chi and K bit-identical between A and B (the tensor slice touches gt and At only); the scalar noise fields (dump_noise) bit-identical at every dump; (b) R^NR at N_f: rms(R_B - R_A)/rms(R_A) <= 1e-4 and (R_B + R_C)/2 - R_A at most 1e-8 of rms(R_A) (the change is odd in the tensor amplitude at its leading order, h R ~ 1e-5, and even at h^2 ~ 1e-10); (c) per shell with more than 10 modes, |Delta_B[R]/Delta_A[R] - 1| <= 1e-4 |
+| Refuted by | any scalar draw or scalar t = 0 field that differs (the streams are not separate), or a change of the scalar spectrum above 1e-3 |
+
+## T6 Convergence in the step
+
+| | |
+|---|---|
+| Runs | SR64 scalar + tensor at Courant 0.25, 0.125, 0.0625 |
+| Criterion | the per-mode tensor amplitudes h^s_n at N_f converge at order 3.6 to 4.4 (Richardson ratio 12 to 21 between successive differences), as the scalar sector does (A6 of the ladder: 3.93 to 4.08); the lockstep tensor mode functions against `ref/` at order 4 |
+| Refuted by | order below 3 (a source evaluated at the wrong stage time, or a first-order splitting) |
+
+## T7 Exact restart
+
+| | |
+|---|---|
+| Runs | SR64 scalar + tensor to t = 8.5 straight, and the same restarted from the restart file written at t = 2.0 (tensor modes entering) |
+| Criterion | every dump and history line after t = 2 byte-identical (processor build); the restart side file carries the tensor lockstep rows |
+| Refuted by | any differing byte |
+
+## T8 The ratio in the quadratic deck
+
+| | |
+|---|---|
+| Run | SR256 scalar + tensor (production deck, `noise_nmax2 = 4096`) or, if cards are short, SR128 (`nmax2 = 1024`) |
+| Measured | per shell at N_f: Delta[h^TT] (SPEC 10) and Delta[R^NR]; r_meas = Delta[h]/Delta[R]; the same from the realisation's own linear amplitudes (mode functions x |beta|^2 summed per shell) |
+| Criterion | (a) Delta[h^TT] over the realisation's linear tensor spectrum within 1e-3 for k <= k_max/2 and within the R9 dispersion bound (2e-2) above; (b) r_meas over the reference r(k) of `predictions.json` (R6) within 3 sqrt(1/(2 m) + 1/m) per shell (m modes in the hemisphere shell); (c) the median over shells of r_meas/(16 eps1(N_cross)) within 0.01 of the reference value of R6 |
+| Refuted by | (a) above 1e-2 at k <= k_max/2, or a shell-mean r off by more than 5 sigma |
+
+## T9 The inflection deck with both sectors
+
+| | |
+|---|---|
+| Run | USR256 scalar + tensor, and the existing scalar-only USF256 (E-20261123-021204-2f573ec, same seed) |
+| Criterion | (a) tensor spectrum as T8 (a); (b) R^NR spectrum per shell within 1e-3 of USF256 at N_f (scalar statistics unchanged to second order also where Delta[R] ~ 1); (c) the record means <|H|/[H]> and <|M|/[M]> within a factor 1.5 of USF256 at every record after N = 0.5 (the tensor adds second-order terms h^2 ~ 1e-11 relative to [H]); (d) the median over injected shells of Delta[At] at P1's Fig. 6 times equals the predicted tensor median of `predictions.json` (R8) within 20 per cent where that prediction exceeds the scalar median by 10 or more |
+| Refuted by | a scalar spectrum moved by more than 1e-2, constraint means moved by more than a factor 3, or the anisotropic panel not dominated by the tensor where R8 predicts a ratio above 100 |
+
+## T10 Lattice power and sampling
+
+| | |
+|---|---|
+| Run | the tensor-only SR64 run of T3 (scale 1) |
+| Criterion | the box variance <h_ij h_ij>(t) equals the realisation's own lattice sum (its beta, its mode functions, the window) within 1e-4 at every dump, and lies within 3 sampling standard deviations of the expectation of `predictions.json` (key power) |
+| Refuted by | a mismatch with the realisation's own sum above 1e-3 (normalisation, missing factor 2 of the hemisphere or of eps:eps) |
+
+## Order and cost
+
+T0, T1, T3, T4, T5, T7, T10 run on processors in minutes (64^3); T2 and T6 on processors in
+tens of minutes; T8 and T9 need the card: SR256 and USR256 as the scalar production runs, about
+0.4 and 0.5 card-hours (`repro/figs/CARD_COSTS.md` scale) plus the tensor synthesis (two more
+trace-free fields per stage, estimated +10 per cent; to be measured by core). Track E's rerun of
+T1 to T10 uses only its own readers and `ref/`.

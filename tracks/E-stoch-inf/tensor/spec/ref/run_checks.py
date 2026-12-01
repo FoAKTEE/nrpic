@@ -132,7 +132,7 @@ def sourced_system(bg, amp, k, Nend, qlat2=None, Nout=None):
     y0 = [h0.real, h0.imag, hN0.real, hN0.imag, g0.real, g0.imag, A0.real, A0.imag]
     if Nout is None:
         Nout = np.linspace(0, Nend, 400)
-    sol = solve_ivp(f, (0.0, Nend), y0, method="DOP853", rtol=1e-12, atol=1e-30, t_eval=Nout)
+    sol = solve_ivp(f, (0.0, Nend), y0, method="DOP853", rtol=1e-11, atol=1e-13 * abs(h0), t_eval=Nout)
     h = sol.y[0] + 1j * sol.y[1]
     g = sol.y[4] + 1j * sol.y[5]
     W = tr.window(k, sol.t, bg)[0]
