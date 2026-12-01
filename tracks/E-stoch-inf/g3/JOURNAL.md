@@ -619,3 +619,34 @@ Predictions:
   4); H int (alpha - 1) dt per cell estimated without a time series as (phi_k - phi_twin)/(dphi/dN) at N_f (first order,
   box means removed and kept, both reported) below 1e-3 sigma_lin in rms; the uniform part from the history's <alpha>
   (column 7, trapezoid in t). Refuted if either rms is above its bar.
+
+## entry-23 (2026-12-01 08:48 PST, lead of E, batch 48): outcomes of entry 22 (A4 and the A8 record; run E-20261201-164232-8de7071)
+
+Run: `g3/a4_state.py`, 256 final dumps of pairs 0-127 (phi, Pi read by offset; 3 workers, about 4 min), reference
+pooled from the two 4e6-path samples (block standard errors, 80 blocks), A8 from k000/k001 against b000/b001. Reader
+check: phi and Pi of p000 bit-identical to `zv_lib.read_dump`. Figure `fig_a4_state.png` looked at (per-pair variance
+ratios scatter by about 0.004 around the mean; the (V) band of entry 21 lies on the A4 band; skewness points; box
+means against the reference).
+- A4-0 HOLDS (map, R48 closed): the mapped box mean of phi differs from the reference's mean_phi by at most 2.0e-10 in
+  every member (0.03 per cent of sd(phi) = 7.0e-7; bar 5e-9), and from the background phi(N_f) by -5.1e-11; the
+  mapped box mean of Pi from mean_varpi by at most 2.1e-6 relative (bar 1 per cent). The map phi_ref = sqrt(8 pi)
+  phi_code, varpi_ref = sqrt(8 pi) H* Pi_code is right.
+- A4-1 HOLDS: var_box(d phi)/var_ref - 1 = +0.00303 +- 0.00060 (5.0 combined standard errors; box s.e. 0.00033,
+  reference 0.00050), equal to the (V) excess of zeta (+0.00303 +- 0.00060, entry 21) to the digits shown. So the
+  excess of (V) is in the state at N_f, not in the end-surface map that reader and reference share. Entry 4's bar
+  ("within 1 per cent") holds.
+- A4-2 HOLDS: var_box(d varpi)/var_ref - 1 = +0.00288 +- 0.00060, 0.00015 from d phi's (bar 0.002).
+- A4-3 HOLDS: skew(d phi) box 0.000892 +- 0.0000003 (pair means), reference 0.00073 +- 0.00088, difference +0.18
+  combined s.e.; skew(d varpi) box 0.011170 +- 0.000004, reference 0.01098 +- 0.00088, +0.22 combined s.e. Both in
+  their bands. Entry 4's "both skewnesses below 0.005 in magnitude" FAILS as written for d varpi (0.0112), as entry 22
+  expected: the one-patch state carries the same 0.011 (the curvature of the attractor varpi(phi)), which entry 4 did
+  not know.
+- A4-4 HOLDS: smallest per-member corr(d phi, d varpi) 0.9999970 (box mean 0.99999706, reference 0.99999708).
+- A8 record HOLDS (k000, k001): rms(alpha - 1) at N_f 2.8e-6 and 2.5e-6 (bar 1e-5; box means -4e-12); H int (alpha - 1)
+  dt per cell, estimated at first order as (phi_k - phi_twin)/(dphi/dN), rms 5.0e-5 and 4.3e-5 sigma_lin (bar 1e-3);
+  its uniform part from the history's <alpha>, -6e-11 sigma_lin. The K-driven lapse moves the end state by 5e-5 of the
+  width: the slicing limitation of A8 stands as written (a K-driven slicing tests nothing in this model).
+What (V)'s failure now rests on [VERIFIED, runs E-20261201-164232-8de7071, E-20261201-134431-f4001b0]: the boxes' state
+at N_f, field and momentum alike, is wider than the sigma = 0.01 one-patch state by 0.30 per cent, five combined errors;
+the one-patch state itself widens by 0.315 +- 0.018 per cent from sigma = 0.01 to 0.1 (R39). A13's "comparison of A4
+stated with its errors" is met by the lines above; the G3 note section takes them.
