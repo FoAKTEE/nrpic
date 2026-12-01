@@ -457,3 +457,33 @@ the registered reading replaces them in the interface text.
   Prediction: both ratios within 5e-5 of one at every record after t = 0.2; refuted if
   the At_ij ratio stays near 8e-4 (then the two-field background enters the tensor
   sector wrongly).
+
+## Entry 8 (10:10): outcomes of T1 to T12 (registered readings; figures looked at)
+
+Simulation cases: runs core-20261201-174305-7cadfe5 (23 cases, executable built from
+7cadfe5) and core-20261201-175558-5d06426 (15 cases: T10 to T12 and the discriminating
+runs of entry 5). Readings: core-20261201-175955-df49c9e (T1, T2, T3, T5, T7, T8, T9) and
+core-20261201-180603-fbefb2a (T4, T6, T10, T11, T12); figures `fig_t*.png` in their run
+directories, each looked at. All on processors, 32^3 unless said.
+
+| Test | Outcome |
+|---|---|
+| T1 wave | HELD. Errors 7.7e-4, 8.0e-4 (8^3) and 1.33e-5, 1.35e-5 (16^3): ratios 58.3 and 59.4, orders 5.86 and 5.89; field 1 of the two-field run and the single-field run: identical bits |
+| T2 de Sitter | HELD. (a) lockstep against exact at most 1.11e-4; (b) mesh against lattice response at most 2.7e-5 (phi_1), 2.9e-5 (phi_2), 5e-16 at t = 0; (c) shell power against the continuum field within 1.3e-5 for |n| <= 3 and 5.0e-4 at every shell; massless power over (H/2 pi)^2 at |n| = 1: 1.00012 (= 1 + (k/aH)^2); (d) correlation within 3/sqrt(count) at all 22 shells with count >= 12; (e) J and T^J_ij zero in every cell |
+| T3 coupling | HELD. (a) lockstep against U = O V O^T at most 1.12e-4, SciPy against exact 7.0e-12; (b) mesh against lattice response at most 3.1e-5; (c) expected correlation -0.51 (|n| = 1) to -0.35 (|n| = 6) at t = 4.5; the mesh cross power equals the realisation's own within 3.1e-4 of sqrt(P_1 P_2); the mesh correlations scatter about the expectation with the count of a shell and are not compatible with zero |
+| T4 spectator | Reduction HELD: two fields with the spectator off against the single-field path, at most 5.6e-7 (phi) and 1.7e-6 (Pi) of the rms perturbation. M1 HELD: rows u_1^1, fields I_1 and J identical bits in the three runs; E's number at most 1.4e-3 of its bound (my expectation "above one" FAILED). Second order: as written FAILED for phi and Pi (ratios 2.0 to 3.9 at scales 2/1; differences 1e-14 absolute), HELD for K (3.85 to 4.00) and chi (4.000); the discriminating run HELD: scales 200/100 give 4.0000 for phi, Pi, K, chi at every dump (3.999998 to 4.000009), so the scale-2 numbers were rounding. M2: against the continuum field 1.6e-4 for |n| <= 4 (HELD) and 7.6e-3 at the worst shell (bound 5e-3 FAILED); against the lattice response 5.3e-5 rms and 3.9e-4 at the worst shell: the stencil explanation HELD. M3 HELD (all 46 shells with count >= 12). M7 (added): variance of the mesh spectator over the sum of its linear modes 1.00014 (1054 modes) |
+| T5 two rolling fields | HELD, far inside the bound: Q_I of the mesh against the lockstep at most 5.1e-5 (Q_1) and 5.2e-5 (Q_2) at every dump (9e-11 and 2e-11 at t = 0); the field perturbations alone differ by 1.4 to 6.6 per cent (phi_1) and 5.9 to 32 per cent (phi_2), so the reading needs psi; lockstep against my SciPy integration at most 1.11e-4, against SciPy with M_12 = 0 up to 13 per cent (the test sees M_12; off-diagonal over diagonal elements 0.15 at the end) |
+| T6 constraints | At t = 0 HELD: odd H 6.1e-9, odd M 2.3e-9 of the first-order terms. Control with continuum k^2: 1.1e-7 ("above 1e-5" FAILED, entry 5). During the run: odd H up to 4.6e-5, odd M up to 1.3e-4 (bound 1e-5 FAILED); control without the kick of Khat 0.14 to 0.19 (H) and 0.21 to 0.49 (M). Discriminating run HELD in size: the single-field release path on its own deck gives odd H up to 5.9e-5 (t = 2.0) and odd M up to 1.27e-4 (t = 2.5), 1.3 and 0.95 times the two-field peaks, half an e-fold earlier (its background has eps1 = 0.011 against 0.072): the residual is common to the release, not a property of the n-field sources. Even parts: one-run rms as written FAILED (1.00 and 0.27 to 0.50); corrected test HELD: even parts of H - <H> and M_i at scale 1/2 over scale 1: 0.2500 to 0.2507 and 0.2500 to 0.2504 |
+| T7 step | HELD: orders 4.03 (phi_1), 4.05 (Pi_1), 4.03 (phi_2), 4.05 (Pi_2), 4.09 (K), 4.07 (chi); box means 3.85 to 4.16 |
+| T8 restart | HELD: 6 of 6 dump and record files and the 10 later records of the three histories identical bytes (two fields with the tensor sector) |
+| T9 tensor sector | (a) gtTF variance within 6.7e-5: HELD; At_ij variance within 7.8e-4: bound 3e-4 FAILED (entry 7, rerun with `lattice` pending); (b) HELD: `.tmodes` identical with scalar scale 0 and 1, scalar `.modes` identical with the tensor on and off; (c) HELD: phi_I moves by at most 3.5e-7 of its rms perturbation |
+| T10 potentials | HELD: 6.8e-8 (none), 7.0e-8 (bilinear), 7.2e-8 (biquadratic), 6.8e-8 (table); every cell equal (spread 0); table against closed form 6.8e-15 |
+| T11 level 1 | HELD: at most 1.3e-5 (phi_1), 4.2e-5 (Pi_1), 1.0e-5 (phi_2), 4.1e-5 (Pi_2) |
+| T12 stops | three of four as predicted; `id = plane` stopped with the single field's message (entry 7; one line added, rerun pending) |
+
+What the failed predictions were: three wrong sizes of mine (rounding of a second-order
+difference, the top shell of a 32^3 deck against a continuum reference, the content of
+the slice at t = 0), one test that could not see what it was meant to see (rms of H and
+M of one run), and two bounds on truncation residuals that the single-field release
+shares. None points at the n-field equations; each explanation above was put to a run
+in which it could have failed, except the At_ij variance (pending).
