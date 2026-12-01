@@ -336,12 +336,15 @@ void Particles::NrpicAccAfterPush() {
 //! \brief appends the particles flagged for removal to <basename>.removed.bin, records
 //! of 20 doubles after a header of 8 bytes "NRPREM01" and one int64 (20):
 //!   0 time, 1 tag, 2 species, 3 reason (1 left the mesh, 2 lapse below alpha_exc,
-//!   3 inside a horizon, 4 state not finite), 4-6 x^i, 7-9 u_i, 10 rest mass,
+//!   3 inside a horizon, 4 state not finite, 5 no finite Lorentz factor from the metric
+//!   reconstructed at the particle, found by the deposit), 4-6 x^i, 7-9 u_i, 10 rest mass,
 //!   11 proper time, 12 alpha, 13-15 beta^i, 16 W, 17 E = alpha W - beta^i u_i,
 //!   18 distance to the centre of the accretion diagnostics, 19 pericentre passages.
 //! Reasons 2 to 4: state and metric at the start of the step in which the particle was
 //! removed (it was not pushed).  Reason 1: state after the push, outside the mesh, no
-//! metric (fields 12 to 17 are zero).  Called by NrpicRemoveFlagged before the arrays
+//! metric (fields 12 to 17 are zero).  Reason 5: state at the time of the deposit that
+//! found it (after the push of the cycle) with the metric of that deposit, whose fields
+//! 16 and 17 are therefore not finite; field 0 is the time at the start of that cycle.  Called by NrpicRemoveFlagged before the arrays
 //! are compacted; after_push tells whether a push preceded (false at start-up and
 //! after a change of the mesh).
 
@@ -409,6 +412,11 @@ void Particles::NrpicAccRecordRemoved(const bool after_push) {
     proto.ncell[0] = indcs.nx1 + 2*indcs.ng;
     proto.ncell[1] = indcs.nx2 + 2*indcs.ng;
     proto.ncell[2] = indcs.nx3 + 2*indcs.ng;
+    if (nropt.interp_lapse_bound && !newton) {   // the lapse the excision compared
+      proto.bound_alp = true;
+      proto.p1 = met1;
+      proto.p0 = two ? met0 : met1;
+    }
   }
 
   DvceArray2D<Real> rec("nrpic_removed", kRemovedFields, nf);

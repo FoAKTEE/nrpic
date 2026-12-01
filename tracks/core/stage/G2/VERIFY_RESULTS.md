@@ -1,23 +1,24 @@
 # Re-verification: core G2
 
-`harness/bin/nrpic-stage verify core G2` on 2026-11-24T14:18:24Z, clean export of commit `c4a041dc0dcf` in `scratch/core/tmp/stage-verify/core-G2-c4a041d-20261124T135913Z`. Result: **FAIL**.
+`harness/bin/nrpic-stage verify core G2` on 2026-11-28T19:08:16Z, clean export of commit `5599e6d60089` in `scratch/core/tmp/stage-verify/core-G2-5599e6d-20261128T185930Z`. Result: **FAIL**.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of c4a041dc0dcf (HEAD) in /data/haiyangw/nrpic/scratch/core/tmp/stage-verify/core-G2-c4a041d-20261124T135913Z/tree |
+| export | PASS | clean export of 5599e6d60089 (HEAD) in /data/haiyangw/nrpic/scratch/core/tmp/stage-verify/core-G2-5599e6d-20261128T185930Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
-| package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); verifier's report VERIFIER.md |
+| package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: stage/G2/SCOPE.md; REVIEW.md present; verifier's report VERIFIER.md |
 | note-pdf | PASS | note/main.pdf committed after the last .tex change |
-| style | PASS | 2 style copies equal harness/style/SHA256SUMS (paperfig.py, figstyle.py) |
+| style | FAIL | copies differ from harness/style/SHA256SUMS: figstyle.py (copy them unchanged from harness/style/) |
 | fig-script | PASS | 5 figures, each with its script |
 | min-figs | WARN | 1 schematics and 4 data figures (brief 13.4 asks at least 1 and 5 at G2) |
-| runs | FAIL | 6 of 1457 runs have problems; 9 waived |
+| runs | FAIL | 8 of 1668 runs have problems; 9 waived |
 | runs-waived | WARN | failures of the manifest check waived: 9 runs named in main's coord/WAIVERS.md (decision 0019 item 6): core-20261120-220538-eafed07: records scratch/core/exe/core_cosmo-amr/athena_gpu, published again after the run; outputs unaffected (decision 0023 item 5); core-20261120-220816-09f6f79: records scratch/core/exe/core_cosmo-amr/athena_gpu, published again after the run; outputs unaffected (decision 0023 item 5); core-20261121-025527-eb8e6b7: records scratch/core/exe/core_cosmo-amr/athena_gpu, published again after the run; outputs unaffected (decision 0023 item 5); core-20261121-030438-e52cdb3: records scratch/core/exe/core_cosmo-amr/athena_cpu, published again after the run; outputs unaffected (decision 0023 item 5); core-20261121-031145-ffc12b3: records scratch/core/exe/core_cosmo-amr/athena_cpu, published again after the run; outputs unaffected (decision 0023 item 5) |
-| run-notes | WARN | 1147 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| status | PASS | STATUS.md has 42 lines |
+| run-notes | WARN | 1231 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
+| checksums | WARN | output checksums not re-verified (--no-checksums) |
+| status | PASS | STATUS.md has 40 lines |
 | rerun | PASS | 5 of 5 scripts and commands ran cleanly in the export |
 | compare | PASS | 10 regenerated files compared with the committed ones; 0 differ beyond tolerance (rtol 1e-06, atol 1e-12, PNG rms 0.005) |
 | regenerate | PASS | all 10 committed figure files regenerated |
@@ -27,23 +28,29 @@
 
 ```
 {
- "core-20261124-130310-597d9ca": [
+ "core-20261121-132629-47ccb97": [
   "status is submitted: not finished (nrpic-run finish)"
  ],
- "core-20261124-130321-ed96d4d": [
-  "status is submitted: not finished (nrpic-run finish)"
+ "core-20261124-130250-0a4a7cb": [
+  "input /data/haiyangw/nrpic/scratch/core/exe/core_noise-level2/athena_cpu changed since the run (sha256 differs)"
  ],
- "core-20261124-130340-31cf5e8": [
-  "status is submitted: not finished (nrpic-run finish)"
+ "core-20261124-140133-476fe0c": [
+  "status is running: not finished (nrpic-run finish)"
  ],
- "core-20261124-130347-7d6a10d": [
-  "status is submitted: not finished (nrpic-run finish)"
+ "core-20261125-001339-5005deb": [
+  "input /data/haiyangw/nrpic/scratch/core/exe/core_step-limit/athena_cpu changed since the run (sha256 differs)"
  ],
- "core-20261124-130356-d9d09bf": [
-  "status is submitted: not finished (nrpic-run finish)"
+ "core-20261125-001824-536b23f": [
+  "input /data/haiyangw/nrpic/scratch/core/exe/core_step-limit/athena_cpu changed since the run (sha256 differs)"
  ],
- "core-20261124-130406-09319a0": [
-  "status is submitted: not finished (nrpic-run finish)"
+ "core-20261125-003008-668d147": [
+  "input /data/haiyangw/nrpic/scratch/core/exe/core_step-limit/athena_cpu changed since the run (sha256 differs)"
+ ],
+ "core-20261128-184444-353f6cf": [
+  "status is running: not finished (nrpic-run finish)"
+ ],
+ "core-20261128-184550-5ced205": [
+  "status is running: not finished (nrpic-run finish)"
  ]
 }
 ```
