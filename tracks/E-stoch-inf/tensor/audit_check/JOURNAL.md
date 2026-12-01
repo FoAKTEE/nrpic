@@ -250,3 +250,38 @@ ticks, right frame dropped) gave e.g. SR R^NR 68 per cent half-width 7.96e-5, US
 per cent 18.3). Prediction for the registered run: the same numbers to all digits (deterministic
 rendering and reading); the pixel precision is one row in 249 per 2 tick units, i.e. 0.5 per cent of
 a band of +-1 tick unit, plus antialiasing of the band edge (one row).
+
+## Entry 7 (2026-12-01T15:13Z): a look at the partial records at N = 1; predictions for S4, B4, B0
+
+Looked (by awk on the records, not a registered analysis; the registered reading follows at the end
+of the runs) at the first record past N = 1 of the running tests, in code units ([H] about 12):
+
+| case | <\|H\|/[H]> | <\|M\|/[M]> | <H> |
+|---|---|---|---|
+| Z1 (Z4c, s=1) | 4.404e-13 | 5.131e-6 | -4.13e-12 |
+| card C64S (same deck, release v0.6, card) | 4.404e-13 | 5.131e-6 | -4.13e-12 |
+| Z2 (s=1/2) | 1.313e-13 | 2.585e-6 | +3.9e-13 |
+| Z3 (s=0) | 1.632e-13 | (meaningless, [M] ~ 0) | +1.91e-12 |
+| L2 (level 2) | 4.404e-13 | 5.131e-6 | -4.13e-12 |
+| B1 (BSSN, s=1) | 1.693e-12 | 5.348e-6 | -1.99e-11 |
+
+Reading: (e) holds (Z1 = card to 4 digits). The H "plateau" of our SR set-up is not a pure second
+order of the fluctuations: H has a uniform part (the s = 0 run carries +1.9e-12, the background step
+residual) and the second-order part has a large negative box mean (from Z1 and Z3: about -6.0e-12 at
+s = 1; at s = 1/2 it is -1.5e-12 and nearly cancels the residual, which is why Z2's |H| is below Z3's).
+So Z1/Z2 = 3.35, not 4. Level 2 changes nothing at N = 1. BSSN raises <|H|/[H]> by 3.8 at N = 1, the
+box mean by 4.8. These are first looks; the verdicts come from the registered reading.
+
+This makes the simplest direct test possible: run our code at P1's apparent amplitude
+(noise_mode_scale = (2pi)^{3/4} = 3.9686) and compare the plateau with P1's 2e-11 directly, in Z4c (S4)
+and BSSN (B4), with the BSSN residual B0 (s = 0). Run script `run_scaled.sh`.
+Predictions (superposition of the residual and 15.75 times the second-order part, from the numbers
+above; plateau = median over N in [0.75, 2.0]):
+- S4 (Z4c): <|H|/[H]> plateau 6e-12 to 1.0e-11, so P1 (2e-11, read) / S4 in [2, 3.5]: the factor 2.5
+  survives under Z4c. <|M|/[M]> plateau 2.0e-5 within 10 per cent (first order, 3.97 x 5.1e-6), against
+  P1's 1.5e-5 to 2e-5 (read). Refuted if P1/S4 for H is below 1.5 or above 5.
+- B4 (BSSN): <|H|/[H]> plateau 2e-11 to 4e-11, so P1/B4 in [0.5, 1.0]. Refuted if P1/B4 is above 1.5
+  (then BSSN does not explain the 2.5) or below 0.33.
+- B0: <|H|/[H]> between 0.5 and 2 times Z3's (the residual of the background step does not depend
+  much on the formulation in a homogeneous box) [weak prediction; a homogeneous Z4c run keeps Theta
+  at its own residual].
