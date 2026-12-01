@@ -1677,7 +1677,7 @@ largest deposit right after a continuation, 1e-3 in the smallest lapse later; ba
 snapshot interval would mean the continuation defect, not the physics, set the earlier brackets.
 Cost (v0.8 measures): RR1 ~1.1, RR2 ~2.0 (to 360), RR3 ~0.5 card-hours; priority 2.
 
-## 2026-12-01 04:52 PST (lead of batch 46): condition (c) - the spherical data-map coefficient (c_sph.py) and the Newtonian quarter control N-q128, predictions before the registered runs
+## 2026-12-01 04:49 PST (lead of batch 46): condition (c) - the spherical data-map coefficient (c_sph.py) and the Newtonian quarter control N-q128, predictions before the registered runs
 
 Record first: scripts/c_sph.py was dry-run once in scratch/A-emd-pbh/tmp/csph_try before this entry (to debug it); its
 numbers are therefore known to the writer and are NOT predictions. They are reported from the registered run below.
