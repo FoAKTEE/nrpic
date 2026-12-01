@@ -110,6 +110,28 @@ def main():
                                for f in range(2)],
                      dump_bytes=os.path.getsize(mr.dumps(os.path.join(card, "k4_dq128"),
                                                          "mfdq")[-1]))
+    # K5: odd parts of the constraints at 64^3 against 32^3 (processor, group c)
+    c64p, c64m = (mr.dumps(os.path.join(card, x), "mfdq") for x in ("k5_dq64p", "k5_dq64m"))
+    c32p, c32m = (mr.dumps(os.path.join(cpu, "c", x), "mfdq") for x in ("p", "m"))
+    o64 = [mr.odd_even(a, b) for a, b in zip(c64p, c64m)]
+    o32 = [mr.odd_even(a, b) for a, b in zip(c32p, c32m)]
+    t64 = [sf.read_dump(a)["time"] for a in c64p]
+    t32 = [sf.read_dump(a)["time"] for a in c32p]
+    sel64 = [i for i, t in enumerate(t64) if 2.4 <= t <= 3.1]
+    sel32 = [i for i, t in enumerate(t32) if 2.4 <= t <= 3.1]
+    res["k5"] = dict(times64=t64, odd_h64=[x[0] for x in o64], odd_m64=[x[1] for x in o64],
+                     fall_h=float(max(o32[i][0] for i in sel32)/max(o64[i][0] for i in sel64)),
+                     fall_m=float(max(o32[i][1] for i in sel32)/max(o64[i][1] for i in sel64)))
+    fig, ax = plt.subplots(figsize=(4.6, 3.4), constrained_layout=True)
+    ax.semilogy(t32, [x[0] for x in o32], "o:", ms=3, mfc="none", label=r"$H$, $32^3$ (processor)")
+    ax.semilogy(t32, [x[1] for x in o32], "s:", ms=3, mfc="none", label=r"$M_i$, $32^3$ (processor)")
+    ax.semilogy(t64, [x[0] for x in o64], "o-", ms=3, label=r"$H$, $64^3$ (card)")
+    ax.semilogy(t64, [x[1] for x in o64], "s-", ms=3, label=r"$M_i$, $64^3$ (card)")
+    ax.set_xlabel(r"$t$ [$1/H_0$]")
+    ax.set_ylabel("odd part / size of the first-order terms")
+    ax.legend(fontsize=6)
+    mr.save(fig, out, "fig_k5_odd")
+
     fig, ax = plt.subplots(1, 2, figsize=(8.4, 3.5), constrained_layout=True)
     for f in range(2):
         ax[0].semilogy(q32c["times"], q32c["e_q"][f], "o-", ms=3, label=rf"card $32^3$, $Q_{f+1}$")

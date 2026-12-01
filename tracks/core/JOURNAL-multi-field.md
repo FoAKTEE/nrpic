@@ -403,3 +403,38 @@ believe and the runs in which each could fail:
 
 My expectation that E's number for M1 would exceed one is wrong: it is 2e-4 to 1.4e-3,
 so E's criterion M1 holds as E wrote it.
+
+## Entry 6 (09:57): card check, predictions before it is queued
+
+One queue entry, priority 2, batch list `tracks/core/analysis/multi_field/card.list`,
+card executable of the final build under `scratch/core/exe/core_multi-field/`, 0.4
+card-hours asked; disk: `scratch/core/<run id>/` on /data, about 1.5 GB (lean dumps at
+64^3 and 128^3, four dumps each; no dump of the metric where it is not read). Read by
+`mf_card.py`. Processor numbers quoted here are those of the trial readings of entry 5;
+the registered reading replaces them in the interface text.
+
+- **K1** `k1_ds32` (two spectators in de Sitter space, the deck of T2): the reader of T2
+  gives on the card what it gives on the processor: mesh against lattice response at
+  most 5e-5 (processor 3e-5), lockstep against exact at most 1.2e-4; card against
+  processor: rms difference of phi_1, phi_2 at the last dump at most 1e-9 of their rms
+  (contraction of products at rounding; a linear field amplifies nothing). Refuted by a
+  difference above 1e-6.
+- **K2** `k2_dq32t` (two rolling fields with the tensor sector on): Q_I against the
+  lockstep within 20 per cent of the processor run `e/tboth` at every dump; phi_I of card
+  and processor within 1e-8 of the rms perturbation; the mode matrices of the `.modes`
+  record within 1e-12 relative.
+- **K3, K4** `k3_dq64`, `k4_dq128` (same deck, shells up to |n|^2 = 256, lean dump of the
+  twelve variables the reading needs): Q_I against the lockstep per shell at the last
+  dump. For the shells |n| <= 6: at most 2e-5 at 64^3 (the 32^3 value 5e-5 is the
+  fourth-order error of the step and the sixth-order one of the stencil; both fall), and
+  at 128^3 not above the 64^3 value: the ratio 64^3 over 128^3 lies between 1 (floor of
+  the second-order terms, relative size of the perturbation about 1e-6) and 64. All
+  shells at 128^3 (k h up to 0.79): at most 5e-4. The lean dump of 128^3 has
+  12 x 128^3 x 8 bytes of data (201 MB). This is the kind of E's M8 (per-shell error
+  against the linear reference, 64^3 to 128^3) on my deck; E's own M4 deck with the turn
+  after the last crossing is E's to run.
+- **K5** `k5_dq64p`, `k5_dq64m` (the deck of T6 at 64^3, mode scales +1 and -1, to
+  t = 3.5): the odd parts of H and M_i over their first-order terms at t = 2.5 to 3 are
+  at least 10 times smaller than on 32^3 (4.6e-5 and 1.3e-4 there): truncation of the
+  first-order evolution, which falls with the mesh; a first-order error of the sources
+  would not fall. Refuted by a ratio below 3.
