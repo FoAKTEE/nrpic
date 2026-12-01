@@ -3444,7 +3444,7 @@ C2-OS3; the reader also parses the refused block count of the fatal line). Befor
 reader runs, from the log alone: C2g fails for h7 (exit 1, 1632 blocks against the model's
 624 and the bound 700), and C2f cannot be judged (no horizon record). C2e is read now.
 
-### Outcome C2-OS3 (16:37Z; first written as 16:44Z by estimate, corrected from the run id and `date -u`), reader core-20261201-163615-9ff96e4 (figure fig_c2_os.png looked at)
+### Outcome C2-OS3 (16:36Z; first written as 16:44Z by estimate, corrected from the run id and `date -u`), reader core-20261201-163615-9ff96e4 (figure fig_c2_os.png looked at)
 
 - **C2e HOLDS as predicted ("not particles")**: s(n41eta1) = -6.62e-4/M against s(eta1) =
   -5.91e-4/M, r_N = 1.12 (predicted >= 0.85). Four times the particles do not reduce the
