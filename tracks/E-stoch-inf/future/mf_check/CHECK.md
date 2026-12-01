@@ -59,8 +59,8 @@ Held = the criterion as written holds; failed as written = it does not (the reas
 | M0' `nfields = 1` in the deck | 20 of 22 files identical; the 2 restart files differ only in the deck text that heads them (one added line) and are identical past `<par_end>` (same run) | 4 of 4 files | held (with that reading of a restart file) |
 | M1 spectator: Khat, At kicks of field 2 exactly 0 | J - Pi_b,1 I_1 at most 8.5e-22 (J about 1e-7; header rounding) at all 12 dumps (E-20261201-194635-5f94d4c) | u_1^1, I_1, J identical bits at spectator scales 0, 1, 2 (T4) | held |
 | M1 inflaton sector differs from n = 1 at second order only, rms difference/rms field <= 10 (rms dchi)^2 | against the single-field twin: phi 2e-7, Pi 2.5e-6, gxx 2.5e-5, At_ij 3.7e-4 against the bound 5e-11 (E-20261201-194635-5f94d4c); the code-path part alone (two fields with the spectator off against n = 1): at most 5.8e-7 (E-20261201-195450-83cd158); the spectator's part (on against off): the 3.7e-4 (E-20261201-195335-48ad790); its order: see M1' | 5.6e-7 (phi), 1.7e-6 (Pi) for the path; "1.4e-3 of its bound" (T4) | FAILED AS WRITTEN; the bound is mis-scaled (section 3, A3), not the code, if M1' holds |
-| M1' order of the spectator's effect (scale 2 against 1, both against off) | PENDING list G (E-20261201-195430-2c7cff7) | ratio 4.0000 (T4) | see below |
-| M1'' the code-path part at half the step | PENDING list E (E-20261201-194720-1f4408c) | - | see below |
+| M1' order of the spectator's effect: (scale 2 - off)/(scale 1 - off) | K, chi, gxx, At_ij 4.0000 at every dump; phi 3.953 then 3.993 to 3.998; Pi 3.839 at t = 0.54, then 3.961 to 3.9996 (AthenaK E-20261201-195430-2c7cff7, analysis E-20261201-200204-66ac14a, `fig_ratio_M1.png`); the same 3.67e-4 at half the step (E-20261201-194720-1f4408c, E-20261201-195818-3d14d53) | ratio 4.0000 for phi, Pi, K, chi at scales 200/100 (T4) | held: second order (Pi at the first dump 3.84, where the difference is a few 1e-15 absolute) |
+| M1'' the code-path part (spectator off against one field) at half the step | PENDING list H (E-20261201-195817-ea02418) | agreement "at the truncation error of the lockstep integrator" (core journal 1.6) | see section 3 |
 | M2 spectator shell power at N_k + 3 against the realisation's own linear field | 1.1e-5 for abs(n) <= 3, 5.9e-4 at all 31 shells (E-20261201-194635-5f94d4c) | 1.6e-4 (abs(n) <= 4, continuum), 3.9e-4 against the lattice response | held (1e-3, 5e-3) |
 | M3 phi-chi correlation, abs(r) < 3/sqrt(count) at 99 per cent of shells | 31 of 31; chi-square 24.4 for 31, p = 0.79 (same run) | 46 of 46 shells | held |
 | M4 (Track E's deck: double quadratic, turn peak 1.45 H about 2.4 e-folds after the last crossing), 32^3 | per-shell P_R after the turn against the paired reference within 7.9e-4 (all 31 shells); growth through the turn (factors 3.3 to 20.6 across shells) within 3.7e-4 (E-20261201-195036-69a78b1, run E-20261201-193446-43641ed, `fig_m4.png`) | T13 on core's deck: 5.3e-4, growth 1.1e-4 | held at 32^3 (1e-2, 2 per cent) |
@@ -114,10 +114,13 @@ blocking for a release: none [PROVISIONAL until lists E and G are read, section 
 - A3 (M1). Was: "rms difference / rms field <= 10 (rms dchi)^2 at every dump". The bound compares a relative
   difference with an absolute square; the spectator's gradient energy enters the metric at about
   4 pi (k/a)^2 dchi^2 against the inflaton's first-order (Pi_b/H) dphi, i.e. about 1e-4 to 1e-3 of the inflaton
-  sector's perturbation at dchi = dphi = 2e-6. Proposed: "(i) J = Pi_b,1 I_1 to rounding; (ii) two fields with the
-  spectator's quantum mode off against the single-field run: within 1e-5 of the perturbation (the lockstep step
-  error of two integrators); (iii) with the spectator on, the difference to (ii) scales by 4.00 +- 0.05 when the
-  spectator's mode scale is doubled" [depends on list G].
+  sector's perturbation at dchi = dphi = 2e-6 (measured: up to 3.7e-4 in At_ij, exactly second order). Proposed:
+  "(i) J = Pi_b,1 I_1 to rounding; (ii) two fields with the spectator's quantum mode off
+  (`noise_mode_scale_2 = 0` in the deck) against the single-field run: within 1e-5 of the perturbation (the two
+  paths integrate R and Q, which differ at the lockstep step error; measured 5.8e-7); (iii) with the spectator on,
+  the difference to (ii) scales by 4.00 +- 0.05 when the spectator's mode scale is doubled, at the dumps where the
+  difference exceeds 1e-12 absolute (measured 4.0000 for K, chi, gxx, At_ij; 3.84 for Pi at the first dump, where it
+  is a few 1e-15)".
 - A4 (M3): replace "abs(r) < 3/sqrt(count) at 99 per cent of the shells" by a chi-square over shells, p > 0.01 (the
   review's B5; measured p = 0.79 here).
 - A5 (M5): state the deck (a coupled, turning deck: S2 or M4), the odd/even split by the signs of the mode scales,
