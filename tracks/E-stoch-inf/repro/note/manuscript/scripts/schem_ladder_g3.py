@@ -4,8 +4,9 @@ From the bottom up: what was fixed before any production run (the statistic and 
 one-patch reference of the same band with its variance gate, the three tests of the delta-N reader, the
 pilot), the runs on the release build (mirrored pairs of the baseline, three amplitudes, a finer lattice,
 level 2 of the backreaction), the two readers (the tabulated delta-N map checked on every box, the pair
-statistics), and the outcome as read so far. The outcome texts are set in OUTCOME below from the pair
-reading of 71 baseline pairs, run E-20261128-000627-00ed437 (g3/JOURNAL.md entry 17); no data are read here.
+statistics), and the outcome. The outcome texts are set in OUTCOME below from the reading of 128 baseline
+pairs and 16 level-2 pairs, run E-20261201-134431-f4001b0 (g3/JOURNAL.md entry 21), and A4 (entry 23); no
+data are read here.
 """
 import os
 import sys
@@ -17,13 +18,13 @@ STEM = "schem_ladder_g3"
 W, H = 30.0, 15.6
 BH = 1.55
 
-# (label, kind) with kind in ok, bad, open, after; filled from the reading of the pairs (entry 17)
+# (label, kind) with kind in ok, bad, open (reported without a criterion), after; from g3 entries 21 and 23
 OUTCOME = [
     ("constraints with three\namplitudes: factor four", "ok"),
     ("finer lattice: odd part\nconverges at high order", "ok"),
     ("tail shape: skewness, tails\nat own width, asymmetry", "ok"),
     ("width: variance against\nthe one-patch reference", "bad"),
-    ("level 2 of the\nbackreaction (sensitivity)", "open"),
+    ("level 2 of the backreaction:\nreported, tails move little", "open"),
     ("slicing: geodesic only\n(a stated limitation)", "after"),
 ]
 
@@ -60,7 +61,7 @@ def main():
     for x, lab in zip(xs, ["$128^3$ baseline: mirrored\npairs of seeds, $\\lambda = \\pm1$",
                            "three amplitudes with\nconstraint fields",
                            "$160^3$ against $128^3$\nat the same modes",
-                           "level 2 of the backreaction,\nmirrored pairs (queued)"]):
+                           "level 2 of the backreaction,\n16 mirrored pairs"]):
         box(ax, x, y + 0.35, 6.85, lab, CODE)
     pf.arrow(ax, (W / 2, 3.5), (W / 2, 4.0 + 0.35), lw=1.1, head=7)
     y = 7.25
@@ -79,7 +80,7 @@ def main():
         box(ax, 0.7 + k * (cw * 2.07 + gap), y + 0.3, cw * 2.07, lab, col[kind], size=6.6)
     pf.arrow(ax, (W / 2, 10.0), (W / 2, 10.5 + 0.3), lw=1.1, head=7)
     pf.panel(ax, 0.2, 0.0, W - 0.4, 0.55, radius=0.25, fill=pf.CREAM_LEG)
-    for x0, c, lab in ((0.8, INP, "fixed in advance / open"), (7.6, CODE, "evolution"),
+    for x0, c, lab in ((0.8, INP, "fixed in advance / reported"), (7.6, CODE, "evolution"),
                        (12.0, ANA, "analysis"), (15.8, OK, "criterion holds"),
                        (20.6, BAD, "criterion fails"), (25.2, AFTER, "limitation")):
         pf.rbox(ax, x0, 0.12, 0.9, 0.32, fill=c, edge="none", radius=0.08, z=3)

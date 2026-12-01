@@ -692,3 +692,12 @@ the 71-pair state of batch 34. Changed: the run box reads "16 mirrored pairs", t
 2 cores): every output equal to R18's except fig_g3_ladder (its PNG differs only in the three labels); checks.json all
 true; ledger identical to R18's; compile clean; the PDF stays below 5.2 MB after ghostscript. Refuted by any other
 difference.
+
+## Entry 33 (2026-12-01 09:08 PST, lead of E, batch 48): R19 ran on unchanged sources; the fix and R20
+
+The edit of entry 32 did not apply: my replacement script stopped at its first assertion (a docstring string copied
+without its closing parenthesis), so commit cb45f8470 holds only the journal entry, not the fix its message names, and
+R19 (E-20261201-170354-cb45f84) ran the sources of R18. Read as a repeat: its ledger.csv and fig_g3_ladder.png are
+byte-identical to R18's (checked), so R19 is a reproducibility rerun of R18 and nothing else. The fix is applied now
+(schem_ladder_g3.py: level 2 "16 mirrored pairs", outcome "reported, tails move little", legend "fixed in advance /
+reported"; caption of Fig. 16). Entry 32's predictions are carried unchanged to R20.
