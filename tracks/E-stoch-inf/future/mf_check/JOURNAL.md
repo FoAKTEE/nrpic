@@ -107,3 +107,24 @@ Predictions:
   reference within 1e-9 (draws of dof 0, 3, 4); kick fields equal the synthesis from the code's src within 1e-10;
   the 3 x 3 mode matrices equal my independent integration within 3e-4 to t = 3 and differ from the control with
   M_IJ diagonal by more than 1e-2; Q_I of the mesh against my reference within 1e-3 rms for |n|^2 <= 9.
+
+## Entry 5 (11:41 PST): predictions of list C (tensor beside two fields, spectator deck, restart)
+
+- Tensor mode file of S2 from Track E's tensor solver (`tensor/spec/ref/tensor_ref.py` ModeSolver) on the two-field
+  background through an adapter (run E-20261201-194011-0396d7f).
+- P5.1 (tensor beside two fields, S2T to t = 3): the `.tmodes` h, h' of every shell equal Track E's solver integrated on
+  my two-field background to each record time within 3e-4 (lockstep RK4 against DOP853; core's single-field tensor
+  lockstep reached 1e-4 level); the background of the tensor record (a, H) equals mine within 1e-6; the scalar
+  sector differs from the scalar-only twin p1 (list S2) by at most 1e-4 of its perturbation (the tensor sources act
+  on the scalars only at second order; core: 3.5e-7); the scalar `.modes` records byte-identical to p1's.
+- P5.2 (M1, SP against SP1): J = Pi_b,1 I_1 exactly (Pi_b,2 = 0: no metric kick from the spectator); the inflaton
+  sector (phi, Pi, K, chi, gxx, Axx, Axy) differs from the single-field twin by less than the spec bound
+  10 (rms dchi)^2 relative (about 1e-9 at Hs = 1e-5) at every dump. Risk: the two code paths may differ at rounding
+  of the background (1e-16 relative to the background, i.e. 1e-11 of a perturbation of 1e-5), still below the bound;
+  core reports 5.6e-7 and 1.7e-6 for this comparison, which would FAIL the bound as written if it holds here.
+- P5.3 (M2): spectator shell power at N_k + 3 against the realisation's own linear field within 1e-3 for
+  |n| <= 3 and 5e-3 at every shell judged (core: 1.6e-4 at |n| <= 4, 7.6e-3 at the top shell against the continuum).
+- P5.4 (M3): |r| < 3/sqrt(count) at 99 per cent of the shells (as written) and a chi-square p > 0.01.
+- P5.5 (M7): box variance of the spectator against the expectation of the lattice sum: as written within
+  3/sqrt(N_ind); against the realisation's own lattice sum within 1e-3.
+- P5.6 (M6 restart): R1's dumps at t = 1.5, 2, `.modes` and the later history rows byte-identical to R0's.

@@ -1,0 +1,7 @@
+# mf_check list C (JOURNAL entry 5): S2 with the tensor sources (item 4); the spectator deck SP (two fields) and its
+# single-field twin SP1 (SPEC M1-M3, M7); R1 = R0 of list B (run E-20261201-193446-43641ed) continued from its restart
+# file at t = 1 to t = 2 (M6)
+S2T mf tracks/E-stoch-inf/future/mf_check/inputs/S2T.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_tmodes.txt
+SPp mf tracks/E-stoch-inf/future/mf_check/inputs/SP.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/SP_modes.txt
+SP1 mf tracks/E-stoch-inf/future/mf_check/inputs/SP1.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/SP1_modes.txt
+R1  mf -r /data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-193446-43641ed/R0/rst/mfc.00001.rst time/tlim=2.0
