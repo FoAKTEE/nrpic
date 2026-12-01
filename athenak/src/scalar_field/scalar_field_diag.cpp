@@ -396,7 +396,7 @@ void ScalarField::ConstraintSignedMeans(Real out[7]) {
 
 bool ScalarField::DumpIsExtended() const {
   return dopt.dump_metric || dopt.dump_magnitudes || !dopt.dump_constraints
-         || !dopt.dump_noise || (tens_active && topt.dump);
+         || !dopt.dump_noise || (tens_active && topt.dump) || nfields > 1;
 }
 
 //----------------------------------------------------------------------------------------
@@ -426,6 +426,10 @@ void ScalarField::WriteDumpExtended(Real time) {
   add("chi", 1, z4c::Z4c::I_Z4C_CHI);
   add("K", 2, 0);
   add("alpha", 1, z4c::Z4c::I_Z4C_ALPHA);
+  for (int f=1; f<nfields; ++f) {   // several fields: phi2, Pi2, ...
+    add(("phi" + std::to_string(f + 1)).c_str(), 0, 2*f);
+    add(("Pi" + std::to_string(f + 1)).c_str(), 0, 2*f + 1);
+  }
   if (dopt.dump_constraints) {
     add("H", 3, z4c::Z4c::I_CON_H);
     add("Mx", 3, z4c::Z4c::I_CON_MX);

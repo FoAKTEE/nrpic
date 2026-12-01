@@ -146,6 +146,7 @@ ScalarField::ScalarField(MeshBlockPack *ppack, ParameterInput *pin) :
   // ---- memory (R and Pi_R of the stochastic sources as components 2 and 3 only with
   // <scalar_field> noise_mode_eq = mesh or noise_level = 2)
   if (MeshModeRequested(pin)) { nvar_sf = nsf + 2; }
+  MultiInit(pin);   // several fields: nvar_sf = 2 nfields (scalar_field_multi.cpp)
   int nmb = std::max((ppack->nmb_thispack), (pm->nmb_maxperrank));
   {
     int ncells1 = indcs.nx1 + 2*(indcs.ng);
@@ -309,6 +310,10 @@ TaskStatus ScalarField::CopyU(Driver *pdrive, int stage) {
 
 TaskStatus ScalarField::CalcRHS_(Driver *pdrive, int stage) {
   NoiseStage(pdrive, stage);
+  if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
+    MultiCalcRHS(pdrive, stage);
+    return TaskStatus::complete;
+  }
   switch (pmy_pack->pmesh->mb_indcs.ng) {
     case 2: CalcRHS<2>(pdrive, stage); break;
     case 3: CalcRHS<3>(pdrive, stage); break;
@@ -328,6 +333,10 @@ TaskStatus ScalarField::SetTmunu(Driver *pdrive, int stage) {
 }
 
 void ScalarField::AssembleSources(const bool stage_sources) {
+  if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
+    MultiAssembleSources(stage_sources);
+    return;
+  }
   switch (pmy_pack->pmesh->mb_indcs.ng) {
     case 2: AssembleSourcesT<2>(stage_sources); break;
     case 3: AssembleSourcesT<3>(stage_sources); break;

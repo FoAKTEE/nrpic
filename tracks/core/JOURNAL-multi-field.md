@@ -1,0 +1,291 @@
+# Journal of the source item "several scalar fields with their stochastic sources"
+
+Branch `core/multi-field` (worktree `wt/core-s8`), on top of the tensor candidate
+(`origin/core/noise-tensor`, source frozen at 01202bb7). Batch 49, 2026-12-01. Decisions
+0058 (F7, F12), 0061 item 4. Specification of Track E:
+`track/E-stoch-inf:tracks/E-stoch-inf/future/plan/mf/SPEC_MULTIFIELD.md` (read; its Python
+reference `twofield_ref.py` is not imported anywhere here). Labels: [VERIFIED] by reading
+at the locator or by a registered run; [BACKGROUND]; [JUDGEMENT]; [TO VERIFY].
+
+## Entry 1 (09:20 PST): derivation, before any source is written
+
+Units and conventions of `scalar_field.hpp`: G = c = 1, signature -+++, K = -nabla_mu
+n^mu (K = -3H), Pi = n^mu d_mu phi. A prime is the derivative with respect to the proper
+time tau of the background. Field indices I, J = 1..n; quantum modes alpha, beta = 1..n.
+
+### 1.1 Fields and matter
+
+n fields phi_I, flat field-space metric, potential V(phi_1..phi_n), V_I = dV/dphi_I,
+V_IJ the second derivatives. From the action -(1/2) sum_I g^mn d_m phi_I d_n phi_I - V:
+
+    d_t phi_I = beta^i d_i phi_I + alpha Pi_I
+    d_t Pi_I  = beta^i d_i Pi_I + alpha (D^i D_i phi_I + K Pi_I - V_I) + gamma^ij d_i alpha d_j phi_I
+    E    = sum_I (Pi_I^2/2 + gamma^ij d_i phi_I d_j phi_I/2) + V
+    S_i  = -sum_I Pi_I d_i phi_I
+    S_ij = sum_I d_i phi_I d_j phi_I + gamma_ij (sum_I (Pi_I^2 - gamma^kl d_k phi_I d_l phi_I)/2 - V)
+
+(each field enters T_munu additively except through V; the single-field lines of
+`scalar_field.hpp` 15-22 summed over I). Background (alpha = 1):
+
+    phi_I' = Pi_I,  Pi_I' = -3 H Pi_I - V_I,  H^2 = (8 pi/3)(P2/2 + V),  H' = -4 pi P2,
+    P2 = sum_I Pi_I^2,  eps1 = -H'/H^2 = 4 pi P2/H^2,
+    eps2 = -dln eps1/dN = 6 + 2 sum_I V_I Pi_I/(H P2) - 2 eps1.
+
+For n = 1 eps1 and eps2 are those of `scalar_field_noise.cpp` lines 566-567.
+
+### 1.2 Linear mode equations in the flat gauge
+
+Flat gauge: ds^2 = -(1 + 2A) dt^2 + 2 a d_i B dx^i dt + a^2 delta_ij dx^i dx^j, Q_I the
+field perturbation. With X = (k^2/a) B in the sign in which the perturbed field equation
+reads (linearising the d_t Pi_I line above with delta alpha = A, delta K = -3 H A... or the
+standard result [BACKGROUND])
+
+    Q_I'' + 3 H Q_I' + (k^2/a^2) Q_I + sum_J V_IJ Q_J = -2 V_I A + Pi_I (A' + X),
+
+the constraints are: momentum H A = 4 pi sum_J Pi_J Q_J; Hamiltonian 3 H^2 A + H X =
+-4 pi sum_J (Pi_J Q_J' - Pi_J^2 A + V_J Q_J). Then A' = (4 pi/H) sum (Pi_J' Q_J + Pi_J Q_J')
+- (H'/H) A and the terms in Q_J' cancel in A' + X:
+
+    A' + X = (4 pi/H) sum_J (Pi_J' - V_J) Q_J - 2 (H'/H) A - 3 H A
+           = -(8 pi/H) sum_J V_J Q_J - 6 H A - 2 (H'/H) A        (Pi_J' - V_J = -3 H Pi_J - 2 V_J)
+
+so that the right-hand side is -sum_J (M_IJ - V_IJ) Q_J with
+
+    M_IJ = V_IJ + 8 pi [ 3 Pi_I Pi_J + (V_I Pi_J + Pi_I V_J)/H + (H'/H^2) Pi_I Pi_J ]
+         = V_IJ - (8 pi/a^3) d/dtau (a^3 Pi_I Pi_J/H),
+    Q_I'' + 3 H Q_I' + (k^2/a^2) Q_I + sum_J M_IJ Q_J = 0.
+
+M is symmetric. Compared with Track E's SPEC section 2 after writing this: the same matrix
+(its bracket expands to mine with dPi_I = -3 H Pi_I - V_I). In the code the matrix is
+evaluated as M_IJ = V_IJ + 8 pi [(3 - eps1) Pi_I Pi_J + (V_I Pi_J + Pi_I V_J)/H].
+
+Quantisation: Q_I(k) = sum_alpha u_I^alpha(t) a_k^alpha + h.c., n independent operators,
+one complex unit Gaussian a_n^alpha per wave vector of the hemisphere and per alpha, the
+mode matrix u_I^alpha per shell |n|^2: 4 n^2 real lockstep data per shell (the release:
+4). Wronskian a^3 sum_I (u_I^alpha u_I^beta'* - u_I^alpha' u_I^beta*) = i delta^alpha beta,
+conserved because M is symmetric (a test of the lockstep integrator).
+
+Bunch-Davies start (k >> a H, k^2/a^2 >> |M|): u_I^alpha = delta_I^alpha
+exp(-i k tau_c)/(a sqrt(2k)), u' = (-i k/a - H) u (tau_c the conformal time); the mode
+file holds the values at the start of the run from an integration that began there
+(my writer: `python/nrpic/sf_multi.py`).
+
+Single field: Q = f R with f = Pi/H; f'/f = -eps2 H/2 (from dlnPi/dN = -eps2/2 - eps1
+and dlnH/dN = -eps1), so Q'' + 3HQ' + ... = f [R'' + (3 - eps2) H R' + (k/a)^2 R] + (f'' +
+3 H f' + M f) R, and the last bracket vanishes (f is the k = 0 solution: Q = Pi/H solves
+the equation because a time shift of the background does): the release's mode equation.
+
+### 1.3 The noise of each field and momentum; the sources
+
+Coarse-grained field Q_I^> = sum_alpha W u_I^alpha a^alpha with the window W(k_sigma/k),
+k_sigma = sigma a H, of the release. Applying the mode operator,
+
+    (W u)'' + 3 H (W u)' + (k^2/a^2 + M)(W u) = u W'' + (2 u' + 3 H u) W' =: S_I^alpha
+
+so the second-order equation of Q_I^> has the source sum_alpha S_I^alpha a^alpha. Written
+as noises of the field and of the momentum, xi_phi,I = W' sum_alpha u_I^alpha a^alpha and
+xi_pi,I = W' sum_alpha u_I^alpha' a^alpha, S = xi_phi' + 3 H xi_phi + xi_pi. Per wave
+vector the covariances are
+
+    <xi_phi,I xi_phi,J*> = W'^2 sum_alpha u_I^alpha u_J^alpha*,
+    <xi_phi,I xi_pi,J*>  = W'^2 sum_alpha u_I^alpha u_J^alpha'*,
+    <xi_pi,I xi_pi,J*>   = W'^2 sum_alpha u_I^alpha' u_J^alpha'*,
+    C_IJ = <S_I S_J*> = sum_alpha S_I^alpha S_J^alpha*:
+
+off-diagonal whenever the mode matrix is, that is whenever M couples the fields. The
+draws are therefore per quantum mode alpha and contracted with the mode matrix; frozen
+draws keep the coherence in time as in the release. The n = 1 source is f S_R with
+S_R = R W'' + [2R' + (3 - eps2) H R] W' (2 f' + 3 H f = (3 - eps2) H f): the release's.
+
+### 1.4 The kicks of the mesh variables (derived, then compared with E's section 0 item 4)
+
+The mesh runs in its own gauge (geodesic slicing in Track E's decks). Claim: the kick
+(delta phi_I = 0, delta Pi_I = s_I, delta chi = 0, delta gt_ij = 0) with delta K and delta
+At_ij from the linearised constraints is, in gauge-invariant terms, delta Q_I = 0 and
+delta Q_I' = s_I. Proof: Q_I = delta phi_I + (Pi_I/H) psi with psi the curvature
+perturbation of the slice (from chi and the longitudinal part of gt_ij, both not kicked);
+with delta alpha = 0, (delta phi_I)' = delta Pi_I, and psi' = 4 pi sum_J Pi_J delta phi_J
+(momentum constraint with delta alpha = 0), which the kick does not change. So
+delta(Q_I') = delta Pi_I = s_I. Hence
+
+    d_t Pi_I += alpha_b I_I,   I_I(x) = L^(-3/2) sum_{n in H} 2 Re[ sum_alpha S_I^alpha a_n^alpha e^(i k.(x - x0)) ].
+
+Constraints at first order at the instant of a kick (phi, chi, gt_ij unchanged):
+Hamiltonian (4/3) K delta K - 16 pi sum_I Pi_I delta Pi_I = 0 with K = -3H gives
+delta K = -(4 pi/H) sum_I Pi_I delta Pi_I; momentum d^j delta At_ij = (2/3) d_i delta K
+(delta S_i = 0) gives the longitudinal trace-free delta At_ij = delta K (kh_i kh_j -
+delta_ij/3). With J(x) = sum_I Pi_b,I I_I(x) and T^J_ij its field with the factor
+qh_i qh_j/qh^2 (the wave vector of the first difference, as in the release):
+
+    d_t Khat  += -(4 pi alpha_b/H) J,
+    d_t At_ij += (4 pi alpha_b/H) (delta_ij J/3 - T^J_ij).
+
+For n = 1, J = Pi_b (Pi_b/H) I_R and (4 pi/H) Pi_b^2/H = eps1: the release's kicks. Same
+as E's item 4 (sum_I Pi_b,I T_I,ij = T^J_ij because the projector is linear). A field
+with Pi_b,I = 0 gives no metric kick at first order. The tensor sector adds
+-(1/2) alpha_b T^h_ij to d_t At_ij as before; it needs only (alpha_b, H, a, eps1, eps2),
+which exist for n fields (1.1).
+
+Synthesised fields: n + 6 (I_1..I_n, J, T^J_xx, xy, xz, yy, yz) against 6 of the release.
+
+### 1.5 The initial slice for n fields (id = stochastic)
+
+As the release (`scalar_field_slice.cpp` header): the hypersurface of the longitudinal
+gauge at t*, gt_ij = delta_ij, At_ij = 0, alpha = 1, chi = chi_b (1 - (p/2) Psi). Per mode,
+A_I = W Q_I, B_I = (W Q_I)'. In the longitudinal gauge (Phi = Psi):
+
+    delta phi_I = A_I - (Pi_I/H) Psi
+    delta K     = 12 pi sum_I Pi_I delta phi_I                 (momentum constraint)
+    delta Pi_I  = (delta phi_I)' - Psi Pi_I,  Psi' = 4 pi sum_J Pi_J delta phi_J - H Psi
+                = B_I - (Pi_I'/H + eps1 Pi_I) Psi - (4 pi Pi_I/H) sum_J Pi_J delta phi_J
+    Hamiltonian: -4 (k^2/a^2) Psi - 16 pi [sum_I (Pi_I delta Pi_I + V_I delta phi_I) + 3 H sum_I Pi_I delta phi_I] = 0.
+
+Inserting the first three lines into the bracket, Psi drops out of it:
+
+    bracket = sum_I [Pi_I B_I - (Pi_I' + eps1 H Pi_I) A_I],
+    Psi = -(4 pi a^2/k^2) sum_I [Pi_I B_I - (Pi_I' + eps1 H Pi_I) A_I],   Pi_I' = -3 H Pi_I - V_I.
+
+n = 1 check: A = f R^>, B = f' R^> + f R^>' gives bracket = (Pi^2/H) R^>' and
+Psi = -eps1 H a^2 R^>'/k^2, delta Pi = f B_R - Pi (eps1 + eps2/2)(A_R - Psi): the release.
+
+**Difference from E's SPEC section 4.** The spec says to use "the adiabatic combination
+R = H sum Pi_I Q_I/sum Pi^2 for the metric". With R so defined,
+R' = (H/P2) bracket + (2H/P2) sum_I (Pi'_perp)_I Q_I, Pi'_perp the part of Pi' orthogonal
+to Pi: the potential -eps1 H a^2 R'/k^2 equals my Psi only on a straight trajectory. On a
+turning one the adiabatic formula leaves a first-order Hamiltonian residual proportional
+to the turn rate times the entropy perturbation. I go on from my line (Psi from the
+comoving density, the bracket above) and tell E. The constraint test decides: with my
+Psi the first-order residual is rounding with `slice_k2 = stencil` for any background.
+
+### 1.6 What is implemented, and the reduction for n = 1
+
+`<scalar_field> nfields` absent or 1: the code path of the tensor candidate, untouched
+(the R variables, its mode file, its outputs): bytes. `nfields >= 2` (at most 4): the Q
+path of this entry in new functions (`scalar_field_multi.cpp`), reached by small hooks.
+The reduction of the Q path to the release for one field is analytic (1.2-1.5) and is
+tested numerically by a two-field run whose second field has zero background, zero
+potential and zero mode scale against the single-field run (agreement at the truncation
+error of the lockstep integrator, not bits: Q and R obey different equations).
+
+Potential: V = sum_I V_I(phi_I) + V_int, V_I any existing kind (table included);
+`v_int = none | bilinear | biquadratic`: sum_{I<J} g_IJ phi_I phi_J and sum_{I<J}
+(g_IJ/2) phi_I^2 phi_J^2, in one inline function with a kind switch so that further ones
+are one more case.
+
+Draws: quantum mode alpha = 1 on degree of freedom 0 (the release's scalar draws,
+unchanged), alpha >= 2 on 1 + alpha (3, 4, 5): clear of the tensor polarisations 1 and 2.
+Stops with a message: several MPI ranks (as now), refined mesh, non-periodic box,
+`noise = power`, `noise_mode_eq = mesh` / `noise_level = 2`, `noise_background_eq =
+evolved`, `id = plane`.
+
+## Entry 2 (09:40): source written; predictions before any test is read
+
+Source: new file `athenak/src/scalar_field/scalar_field_multi.cpp`; hooks of one to six
+lines in `scalar_field.cpp` (constructor, `CalcRHS_`, `AssembleSources`),
+`scalar_field_noise.cpp` (`NoiseInit` four places, `NoiseSetup`, `NoiseDrawAlpha`,
+`NoiseBackground`, `NoiseModeRHS`, `NoiseSynthesize`, `Kick`, `NoiseWriteState`),
+`scalar_field_slice.cpp` (`InitialSlice`), `scalar_field_io.cpp` (`WriteHistory`: the
+line end written separately), `scalar_field_diag.cpp` (`DumpIsExtended`,
+`WriteDumpExtended`), `pgen/nrpic/scalar_field_tests.cpp` (one line),
+`utils/rng_mesh.hpp` (`StochasticFieldDof`), `CMakeLists.txt`. Python:
+`python/nrpic/sf_multi.py` (my own background, mode matrices, exact de Sitter functions,
+lattice response), `rng.py` (`stochastic_field_dof`). Cases:
+`tracks/core/analysis/multi_field/make_cases.py`.
+
+A smoke run (unregistered, 13 cycles of `mf_desitter.athinput`) ran; nothing was judged
+from it. One cycle of a 32^3 deck costs 2.6 s on one core of the serial build.
+
+Cross-check already made while generating the cases (no prediction was written for it):
+my Bunch-Davies integration of the inflaton column of the two-field equations on the
+slow-roll background agrees with the release's mode file (`sr_stochastic_modes.txt`,
+written by `sf_inflation.py`) in amplitude within 1.0e-4 over the shells and in u'/u
+within 8.0e-4 absolute, and the amplitude factor is 1.89237e-6 = H*/sqrt(8 pi): two
+independent integrations, the mass term M_11 against the (3 - eps2) form.
+
+Predictions (each test is a registered run; figures are looked at before a number is
+used). "Refuted by" names what would falsify.
+
+- **T0 bytes (requirement a; E's M0, core's N0).** The 75 items of
+  `analysis/release/regress_v04.py`: outputs of `.work/build_cpu_mf` identical to those
+  of the tensor candidate `scratch/core/exe/core_noise-tensor/athena_cpu`; the scalar
+  decks `sr_stochastic`, `usr_stochastic`, `sr_stochastic_tensor`, `noise_ms`,
+  `noise_power`, `kg_wave`, `flrw_slowroll` (short runs): every output file identical;
+  `scalar_field/nfields=1` on the command line: identical output files. Refuted by one
+  differing byte.
+- **T1 wave (field equations per field).** `kg_wave.athinput` with `nfields = 2`,
+  `mass_2 = 3`, `amp_2 = 0.5`, test fields in flat space: each field against its exact
+  travelling wave at t = 1; errors fall by 2^6 = 64 (within 40 to 80) from 16^3 to 32^3 at
+  a fixed small step (sixth-order stencil, nghost = 4); field 1 of the two-field run
+  equals the single-field run to 1e-13 relative. Refuted by an order below 5 or a field-2
+  error above that of field 1 by more than 10.
+- **T2 two free fields in de Sitter space (exact).** `mf_desitter.athinput`, 32^3, t = 4.5.
+  (a) lockstep mode functions against the exact Hankel functions at every dump: at most
+  5e-4 relative (rk4 at the mesh step; the top shell |n| = 6 has k dt = 0.29 at the
+  start). (b) the mesh amplitude of every wave vector against my lattice response
+  (SciPy, k^2 of the mesh operator, continuum source) contracted with the draws: rms over
+  the modes at most 5e-4 of the rms amplitude at every dump. (c) per-shell power, mesh
+  over the realisation's own continuum field W u a: within 1e-3 for |n| <= 3 and 5e-3 at
+  every shell at the dumps with t >= ln|n| + 2 (E's M2). (d) cross-correlation of the two
+  mesh fields per shell: |r| < 3/sqrt(count) for at least 95 per cent of the shells with
+  count >= 12 (E's M3 asks 99 per cent; with 31 shells one outlier is 3 per cent).
+  (e) the fields J, T^J_ij of the dump are zero in every cell (Pi_b = 0: no metric kick).
+  Refuted by: (d) a correlation of order one (shared draws), (b) above 5e-3.
+- **T3 coupling (bilinear, exact and independently integrated).** The same deck with
+  masses 0.3, 0.6 and g12 = 0.15. (a) lockstep against U = O V O^T (exact) at most 5e-4;
+  my SciPy integration of the coupled 2 x 2 system from the same start values agrees
+  with the exact form to 1e-8. (b) mesh against the lattice response at most 5e-4.
+  (c) the cross-correlation per shell is not zero: predicted from the mode matrix,
+  rho = Re sum_alpha u_1 u_2*/sqrt(...), negative (g > 0 lowers the mass of the
+  antisymmetric combination) and growing in size to more than 0.1 by t = 4.5 for the
+  first shells; the mesh cross power sum_n phi_1 phi_2* agrees with the realisation's own
+  within 5e-3 of sqrt(P_1 P_2). Refuted by a mesh correlation compatible with zero where
+  rho is not (independent noises per field would give that).
+- **T4 spectator beside the inflaton (E's M1 to M3) and the reduction to the release.**
+  Runs to t = 5 on 32^3 with nmax2 = 64: A the single-field deck `sr_stochastic` (release
+  path); B `mf_spectator` with `noise_mode_scale_2 = 0`; C scale 1; D scale 2.
+  Reduction: B against A, rms difference of phi and Pi over the rms of their
+  perturbations at most 1e-5 at every dump (Q and R integrate different equations; not
+  bits). M1: the rows of u_1^1 in `.modes` and the dumped fields I_1 and J are identical
+  bits in B, C, D (draws of field 1 unchanged, no metric kick from field 2); the
+  inflaton-sector difference C - B is second order: (D - B)/(C - B) = 4 within 10 per cent
+  in rms for phi, Pi, K, chi at t >= 1; E's number rms(C - B)/rms(field) over 10 (rms
+  dchi)^2 is reported as measured (I expect it above 1 after several e-folds: the
+  spectator's energy acts on K for the whole run). M2: spectator power per shell against
+  its own linear field: within 1e-3 for |n| <= 4 and 5e-3 at every shell where
+  t >= ln|n| + 2. M3: correlation of phi_1 - <phi_1> with phi_2 per shell: |r| < 3/sqrt(count)
+  for at least 95 per cent of the shells with count >= 12.
+- **T5 two rolling fields coupled through gravity (`mf_double_quadratic`, the mass matrix
+  with its metric term; M_12 = -0.080 H^2 at the start).** Dumps with the metric. The
+  gauge-invariant Q_I = dphi_I + (Pi_b,I/H) psi of every wave vector, psi = dchi/(2 chi_b)
+  + kh_i kh_j dgt_ij/4, against L^(-3/2) W sum_alpha u_I^alpha a_n^alpha with the lockstep
+  matrices of the same dump: rms over the modes at most 1e-2 of the rms amplitude at
+  every dump with t >= 1 (stencil against continuum k, and terms of relative order eps
+  k^2/(aH)^2 that the flat-gauge reading of a synchronous mesh leaves; I expect about
+  3e-3), for each field; my SciPy integration with M_12 set to zero differs from the
+  lockstep by more than 3e-2 at late times (the control that the test sees M_12).
+  Lockstep against my SciPy integration of the full system: at most 5e-4.
+- **T6 constraints (E's M5 and first order).** Same deck. With mode scales +1, -1, 1/2:
+  odd parts (X(+1) - X(-1))/2 of H and M_i at t = 0 below 1e-8 of the size of their
+  first-order terms (4 H |dK| and (2/3)|grad dK|); with `slice_k2 = continuum` the odd
+  part of H at t = 0 is above 1e-5 of it (control); during the run the odd parts stay
+  below 1e-5 (truncation of first-order terms is allowed, a first-order error of the
+  sources is not); with `noise_kick_k = false` the odd part of H exceeds 1e-2 of 4 H |dK|
+  by t = 2 (control). Even parts: rms H and rms M at scale 1/2 are 0.25 of those at scale
+  1 within 10 per cent at t >= 0.5 (second order in the amplitude).
+- **T7 convergence in the step.** Same deck to t = 2 with cfl 0.25, 0.125, 0.0625: the
+  differences of phi_1, phi_2, Pi_1, Pi_2, K between successive steps fall by 16 (order
+  4.0 within 0.2). Refuted by an order below 3.5 (a source term evaluated once per step
+  would give 1 or 2).
+- **T8 restart.** Same deck with the tensor sector on, to t = 1 with a restart file at
+  t = 0.5: every output of the continued run from the restart on (dumps, `.modes`,
+  `.tmodes`, the three histories) equals the uninterrupted run byte for byte.
+- **T9 tensor sector beside two fields (requirement g; core's N2).** Same deck with
+  `noise_tensor = true` (tensor start values: sqrt(16 pi) times the mode function of a
+  massless third field on this background). (a) scalar mode scale 0: tensor-only on the
+  two-field background: mesh <gtTF gtTF> and <At At> over the realisation's linear sums
+  (columns 3/5 and 4/6 of `.sf.tens.hst`) within 3e-4 of one at every record (the
+  single-field number was 1.8e-4 with `shells`). (b) `.tmodes` of runs with scalar scale
+  0 and 1 identical bits; the scalar `.modes` with the tensor on and off identical bits.
+  (c) the tensor moves phi_I only at second order: rms difference with and without the
+  tensor at most 1e-4 of the rms perturbation of phi_I.
+- **Lean dump and window (separate commit, after these).** Stated there.

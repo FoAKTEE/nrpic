@@ -232,6 +232,9 @@ void ProblemGenerator::ScalarFieldTests(ParameterInput *pin, const bool restart)
     adm.alpha(m,k,j,i) = 1.0;
   });
 
+  // several fields: fields 2..n and the extrinsic curvature of the whole content
+  if (psf->nfields > 1) { psf->MultiHomogeneous(pin, kind); }
+
   // ---- Z4c variables; the constraints are evaluated with the sources of the field
   // when the run starts (ScalarField::Startup)
   switch (indcs.ng) {

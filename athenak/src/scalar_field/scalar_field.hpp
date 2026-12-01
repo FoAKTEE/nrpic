@@ -29,6 +29,7 @@
 //! Off by default.
 
 #include <cstdint>
+#include <cstdio>
 #include <string>
 #include <vector>
 
@@ -115,6 +116,68 @@ void SfPotentialEval(const SfPotential &p, const TableType &tab, const Real phi,
     }
   }
   v += p.offset;
+}
+
+//----------------------------------------------------------------------------------------
+// Several fields (<scalar_field> nfields > 1; scalar_field_multi.cpp):
+//   V(phi_1..phi_n) = sum_I V_I(phi_I) + V_int,
+// every V_I one of the kinds above with its own parameters (keys with the suffix _<I>
+// for I >= 2), and V_int chosen by <scalar_field> v_int.  A further interaction is one
+// more value of SfVintKind and one more case in SfMultiPotentialEval and
+// SfMultiPotentialD2.
+
+constexpr int kSfMaxFields = 4;
+
+enum SfVintKind {kVintNone = 0,
+                 kVintBilinear = 1,      // sum_{I<J} g_IJ phi_I phi_J
+                 kVintBiquadratic = 2};  // sum_{I<J} (g_IJ/2) phi_I^2 phi_J^2
+
+struct SfMultiPotential {
+  int n = 1;
+  SfPotential p[kSfMaxFields];
+  int vint = kVintNone;
+  Real g[kSfMaxFields][kSfMaxFields] = {};   // symmetric, zero diagonal
+};
+
+//! rows 2f and 2f+1 of the common table as the table of field f
+template <typename TableType>
+struct SfTableRows {
+  const TableType &tab;
+  int row;
+  KOKKOS_INLINE_FUNCTION
+  Real operator()(const int c, const int n) const { return tab(row + c, n); }
+};
+
+//! V and its gradient dv[I] = dV/dphi_I at the point phi[0..n-1]
+template <typename TableType>
+KOKKOS_INLINE_FUNCTION
+void SfMultiPotentialEval(const SfMultiPotential &mp, const TableType &tab,
+                          const Real phi[], Real &v, Real dv[]) {
+  v = 0.0;
+  for (int f=0; f<mp.n; ++f) {
+    const SfTableRows<TableType> rows{tab, 2*f};
+    Real vf, dvf;
+    SfPotentialEval(mp.p[f], rows, phi[f], vf, dvf);
+    v += vf;
+    dv[f] = dvf;
+  }
+  if (mp.vint == kVintBilinear) {
+    for (int f=0; f<mp.n; ++f) {
+      for (int g=f+1; g<mp.n; ++g) {
+        v += mp.g[f][g]*phi[f]*phi[g];
+        dv[f] += mp.g[f][g]*phi[g];
+        dv[g] += mp.g[f][g]*phi[f];
+      }
+    }
+  } else if (mp.vint == kVintBiquadratic) {
+    for (int f=0; f<mp.n; ++f) {
+      for (int g=f+1; g<mp.n; ++g) {
+        v += 0.5*mp.g[f][g]*phi[f]*phi[f]*phi[g]*phi[g];
+        dv[f] += mp.g[f][g]*phi[f]*phi[g]*phi[g];
+        dv[g] += mp.g[f][g]*phi[f]*phi[f]*phi[g];
+      }
+    }
+  }
 }
 
 //----------------------------------------------------------------------------------------
@@ -375,6 +438,40 @@ class ScalarField {
   void NoiseTensorGamma();
   void NoiseTensorWriteState(Real time, int number);
   void NoiseTensorHistory(Real time, int ncycle, bool header);
+
+  // ---- several fields (scalar_field_multi.cpp); nothing of this is used, and no
+  // parameter of it is read, unless <scalar_field> nfields > 1.  Layout of u0: (phi_1,
+  // Pi_1, phi_2, Pi_2, ...).  Lockstep data: (t, phi_b1, Pi_b1, ln a, phi_b2, Pi_b2, ...),
+  // then from iq0 on per shell the mode matrix, 4 n^2 numbers, (Re u, Im u, Re u', Im u')
+  // of u_I^alpha at 4 (I n + alpha), then the tensor data.  Fields of u_noise: I_1..I_n,
+  // J = sum_I Pi_b,I I_I, and (kick_a) T^J_xx, xy, xz, yy, yz.
+  int nfields = 1;
+  SfMultiPotential mpot;
+  DualArray2D<Real> mpot_tab;             // rows 2f, 2f+1: V, dV/dphi of the table of f
+  int iq0 = 4;                            // first lockstep index of the mode matrices
+  Real mscale[kSfMaxFields] = {1.0, 1.0, 1.0, 1.0};   // factor per quantum mode
+  DvceArray3D<Real> msh_re, msh_im;       // (field of u_noise, alpha, shell) at this stage
+  int msyn_nf = 0;                        // fields the next synthesis forms
+  void MultiInit(ParameterInput *pin);
+  void MultiNoiseOptions(ParameterInput *pin);
+  void MultiNoiseTables();
+  void MultiNoiseStart();
+  void MultiMeans(Real mphi[], Real mpi[], Real rphi[], Real rpi[]);
+  void MultiBackground(const std::vector<Real> &y, Real bg[8], Real phib[], Real pib[],
+                       Real dvb[]);
+  void MultiModeRHS(const std::vector<Real> &y, std::vector<Real> &f);
+  void MultiSynthesize();
+  void MultiKick();
+  void MultiWriteState(Real time, int number);
+  void MultiHistoryColumns(std::FILE *fp, bool header);
+  void MultiCalcRHS(Driver *d, int stage);
+  template <int NGHOST>
+  void MultiCalcRHST(Driver *d, int stage);
+  void MultiAssembleSources(const bool stage_sources);
+  template <int NGHOST>
+  void MultiAssembleSourcesT(const bool stage_sources);
+  void MultiHomogeneous(ParameterInput *pin, const int kind);
+  void MultiInitialSlice(ParameterInput *pin, const bool windowed, const bool stencil);
 
   // ---- initial slice of the stochastic-inflation runs (scalar_field_slice.cpp)
   void InitialSlice(ParameterInput *pin, const Real phib0, const Real pib0);

@@ -1,0 +1,103 @@
+# Two scalar fields with their stochastic sources in de Sitter space (<scalar_field>
+# nfields = 2, scalar_field/scalar_field_multi.cpp): both fields have zero background
+# (phi_b = Pi_b = 0), the vacuum energy v_offset = 3/(8 pi) gives H = 1, so the fields
+# are spectators: no kick of Khat and At_ij at first order, and the mesh field of every
+# wave vector is the windowed linear field W sum_alpha u_I^alpha a_n^alpha of its own
+# realisation.  Field 1 massless, field 2 of mass 0.5 H: exact mode functions (Hankel
+# functions; python/nrpic/sf_multi.py desitter_mode), written into the mode file by
+# tracks/core/analysis/multi_field/make_cases.py.  With v_int = bilinear and v_int_g12
+# the two fields mix (mode file mf_desitter_mix_modes.txt, masses 0.3 and 0.6, g12 =
+# 0.15).  Units: G = c = 1, time unit 1/H, a = 1 at t = 0, box L = 2 pi (k = |n| H).
+# Tests: tracks/core/JOURNAL-multi-field.md; interface: tracks/core/interfaces/
+# multi_field.md.  Run from the directory of this file or give the mode file with an
+# absolute path.
+
+<comment>
+problem   = two spectator fields in de Sitter space with their stochastic sources
+
+<job>
+basename  = mfds
+rng_seed  = 20261201
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = 0.0
+x1max     = 6.283185307179586
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 32
+x2min     = 0.0
+x2max     = 6.283185307179586
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 32
+x3min     = 0.0
+x3max     = 6.283185307179586
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 5.0
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 0.0     # geodesic slicing
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0     # zero shift
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+nfields          = 2          # absent or 1: the single field
+couple           = true
+potential        = quadratic  # field 1: the unsuffixed keys
+mass             = 0.0
+v_offset         = 1.19366207318921502e-01   # 3/(8 pi): H = 1
+potential_2      = quadratic  # field 2: keys with the suffix _2
+mass_2           = 0.5
+v_int            = none       # bilinear: sum g_IJ phi_I phi_J; biquadratic: sum (g_IJ/2) phi_I^2 phi_J^2
+diss             = 0.0
+hist_dcycle      = 4
+con_dcycle       = 4
+dump_dt          = 0.5
+dump_metric      = false
+dump_constraints = true
+dump_noise       = false
+noise            = mukhanov_sasaki
+noise_nmax2      = 36
+noise_sharpness  = 5.0
+noise_sigma      = 1.0
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_mode_file  = mf_desitter_modes.txt   # rows: n2 I alpha Re_u Im_u Re_du Im_du
+noise_mode_scale = 1.0        # factor on all mode functions
+noise_mode_scale_1 = 1.0      # factor on quantum mode 1 (draws of degree of freedom 0)
+noise_mode_scale_2 = 1.0      # factor on quantum mode 2 (draws of degree of freedom 3)
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = 0.0          # field 1
+pi0            = 0.0
+phi0_2         = 0.0          # field 2
+pi0_2          = 0.0
+slice_window   = true
+slice_k2       = stencil
