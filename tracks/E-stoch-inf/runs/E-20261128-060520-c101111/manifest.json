@@ -390,30 +390,32 @@
     "nodes": 1,
     "gpus": 1,
     "cores": 1,
-    "walltime_s": null,
+    "walltime_s": 80.0,
     "wall_limit": "00:45:00",
     "segments_max": null,
     "gpu_hours_requested": 0.75,
-    "gpu_hours": null,
+    "gpu_hours": 0.0222,
     "particles": null
   },
   "slurm": {
     "partition": "preempt",
     "job_name": "E-20261128-060520-c101111",
-    "job_ids": []
+    "job_ids": [
+      "5615"
+    ]
   },
   "outputs": {
     "dir": "scratch/E-stoch-inf/E-20261128-060520-c101111",
     "sha256sums": "sha256sums.txt",
-    "sha256sums_sha256": null,
-    "bytes": null,
-    "files": null
+    "sha256sums_sha256": "0dc14835d22cbb702b7ee2c9276f83fec7e27929e4f2c11c2a04a3898ac66bdd",
+    "bytes": 880003847,
+    "files": 13
   },
-  "status": "submitted",
-  "exit_code": null,
+  "status": "stopped",
+  "exit_code": 1,
   "registered": "2026-11-28T06:05:27Z",
-  "started": null,
-  "ended": null,
+  "started": "2026-11-28T06:05:32Z",
+  "ended": "2026-12-01T13:56:57Z",
   "parents": [],
   "notes": "",
   "budget_at_submit": {
@@ -425,5 +427,6 @@
     "cores_busy": 0,
     "runs": 373,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md"
-  }
+  },
+  "finished": "2026-12-01T13:56:57Z"
 }
