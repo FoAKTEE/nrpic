@@ -296,13 +296,16 @@ fields A1-A8, run E-20261201-132521-7ac322a); momentum-constraint split with
 
 ### F11. Langevin equations in the uniform-field gauge without the long-wavelength Hamiltonian constraint (A L800)
 
-- Kind: comparison with paper A's published Langevin statistics of the approximated system (A
-  L836-875: plateau + cubic, phi_b* = 10, pi_b* = -2.0001, H* = 1e-5, noise between 2 and 6 e-folds,
-  50 000 paths, 0.01 e-fold steps), which `repro/langevin` reproduces (Figs. 1, 3, 4 REPRODUCED;
+- Kind: comparison with paper A's published Langevin statistics of the approximated system
+  [VERIFIED, A L836-847]: V = V0 for phi > phi_c = 9.056, V0 [3 (phi/phi_c)^2 - 2 (phi/phi_c)^3]
+  below, phi_b* = 10, e-fold velocity pi_b* = d phi_b/dN_b = -2.0001, V0 from the Friedmann constraint
+  with H* = 1e-5, "M_Pl = c = 1 units" (A L847), USR from 2 e-folds on, slope reached at about 3.04
+  e-folds, noise on between 2 and 6 e-folds, 50 000 paths, 0.01 e-fold steps, Stratonovich evolver; which `repro/langevin` reproduces (Figs. 1, 3, 4 REPRODUCED;
   Fig. 2 with the Ito reading; `tensor/spec/AUDIT.md` section 2, `repro/langevin/README.md` L106-126);
   the full system (the mesh with all constraints) is new.
-- Like-for-like: the mesh run of the same potential and noise interval [TO VERIFY paper A's units of
-  phi_b* = 10 (reduced Planck units)], with the e-fold number N and the lapse read on uniform-phi
+- Like-for-like: the mesh run of the same potential and noise interval (reduced Planck units: `repro/langevin/README.md` L51 takes
+  V0 = 9.998e-11, which is 3 H*^2 (1 - eps1/3) with eps1 = pi_b*^2/2 = 2.0001, i.e. M_Pl reduced, and
+  reproduces Figs. 1, 3, 4 with it [JUDGEMENT from that consistency]), with the e-fold number N and the lapse read on uniform-phi
   slices from the dumps (a reader to write, Track E, from the G3 delta-N reader); compare the PDF
   histories (skewness, kurtosis of N and alpha) with the Langevin reference at the same coarse-graining.
 - Criteria fixed now: F11-a, the mesh's one-point PDF of N on the uniform-phi surface agrees with the

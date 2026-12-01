@@ -80,7 +80,7 @@ To kb:
 1. STOLAS's coarse-graining (cell size, window) of 2405.10692 for F4-c.
 2. A published two-field spectrum with parameters (double inflation or a code paper) for F12.
 3. A spectator/curvaton case with an analytic delta-N f_NL for F7-c.
-4. The units of paper A's phi_b* = 10 and of Florio-Shellard's Delta_k = L/30.
+4. The units of Florio-Shellard's Delta_k = L/30 (paper A's M_Pl is read as reduced, `../PLAN.md` F11).
 5. The mapping of Artigas et al.'s (2504.05937) anisotropic momentum-constraint variable to
    d_j At_ij in the geodesic slicing (F3).
 6. Correction: SURVEY.md F9 (lines 309-310) says AthenaK holds the source over the stages; that holds
