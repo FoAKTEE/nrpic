@@ -100,3 +100,6 @@ Predictions:
 - (Q6) F6-d first look: the skewness of h_+ at the end, A = 1000 against A = 1 at the same seed, differs by more than
   1e-4 (a linear evolution at a fixed seed gives exactly the same skewness at every A) [JUDGEMENT: FS find a
   discernible difference above A = 100]. Reader to write (h_+ from the dumped gt with a fixed polarisation basis).
+- Queued: q0150 E-t128-mech at 14:26 PST (production, preregistered entry-1; 0.5 card-h requested, about 10 GB);
+  q0151 E-fs128-r1 at 14:35 PST (scouting; 0.9 card-h requested, wall 55 min, about 11 GB). Both priority 2 on the
+  release card executable. Waiting of this owner: q0147, q0148, q0150, q0151 (four).

@@ -852,3 +852,30 @@ Card-hours this session: 0.
 - Inbox: core's two multi-field posts acknowledged and answered (outbox multi-field-check-plan); outbox to core
   (tensor-card-rows-q0137) and orch (plan-review-answered-round1-queued).
 - Card-hours: none spent by this session's own submissions (q0146-q0149 waiting, 2.1 requested); q0137 used 0.11.
+
+## Lead batch 52 (2026-12-01 14:11-14:40 PST, lead of E; helpers finished before: stage/G2T/verifier, future/mf_check)
+
+- Start: worktree clean, main merged (up to date); G3's full checksum pass (PID 2835876) still running all session
+  (6 h at 14:36); its VERIFY_RESULTS not yet rewritten, so nothing to commit from it.
+- Review (REVIEW-wave3 part P): the G2T verifier's U3 decomposition rerun byte-identical (E-20261201-222615-0a66cab)
+  and the mf_check slice test rerun byte-identical (E-20261201-222616-0bd9323); figures looked at; nothing WRONG;
+  one NOT CONFIRMED number (mf_check Q_1 per shell at t = 0: figure shows 2e-3 at |n| = 6 against CHECK's 1.5e-4).
+- G2T findings acted on: TESTS.md A8 (T10 reading), A9 (scale), A10 (A7-M replaced by a criterion with the mechanism),
+  A6's s^2 pair queued; CRITERIA.md: the verifier's verdicts and the claim/no-claim lists; eps2 sentence requested
+  from core. G2T judged ready for its gate review (open: T9(c) M on the card, T9(a), (d)).
+- Several fields: A1-A7 accepted into SPEC_MULTIFIELD section 8 (dated; the slice is core's); F12's first run under
+  core-v0.12 is M8 on the card, F7's is a processor deck after F7-c's analytic case exists.
+- Round B (future/round2): predictions entry 1 before q0150 (E-t128-mech, A10 at 128^3 on the release card
+  executable); FS deck built (E-20261201-222015-dac98ab), amplitude computed (E-20261201-223300-a81991d: physical
+  vacuum gives rho_gw/rho_b = 13.8 at 128^3; F6 matched by sigma_h = A x 1e-5), smoke S1 PARTLY REFUTED
+  (E-20261201-223333-fa3824a: nmax2 must keep 2 n_max < N; F6 members refused) and S1b held after the fix
+  (E-20261201-223405-1eadbed); predictions entry 2 before q0151 (E-fs128-r1). q0149 removed (four waiting at most).
+  The repeat of q0146 not queued: same binary as the release card executable by sha256 (ruling requested).
+- q0146 ended (job 6024, 0.07 card-hours): run closed; T8(a) of SR128Th holds (7.09e-6, E-20261201-223206-d97fc46);
+  an unpredicted low-shell r ratio 2.2 instead of 4 recorded as open (round1 entry 2).
+- Failed predictions of this session: S1 (F6 members refused at start-up: nmax2 = N^2/4 violates the code's cut).
+  My figure of run 222015 has a y axis 1/H* too high (plotting line; corrected in the script; mode files right).
+- DISK.md: 3.24 TB in 501 directories; 0.17 TB superseded (class A), 1.09 TB read under signed gates (class B).
+- Outbox: core (interface-sentences-eps2-mf-keys), orch (ruling-q0146-on-release-binary; gate readiness and disk,
+  below); inbox 1-3 acknowledged.
+- Card-hours: 0.07 used (q0146); queued 0.5 (q0150) + 0.9 (q0151) + 0.8 (q0147, q0148). Cores: at most 3 at a time.
