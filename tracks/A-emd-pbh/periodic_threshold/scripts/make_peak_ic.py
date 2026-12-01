@@ -109,6 +109,9 @@ def main():
     ap.add_argument("--shape", default="cic", choices=("cic", "tsc", "pcs"))
     ap.add_argument("--nfilter", type=int, default=2)
     ap.add_argument("--compensate", action="store_true")
+    ap.add_argument("--stagger", default="auto", choices=("auto", "yes", "no"),
+                    help="lattice offset of make_field (auto: its default, staggered for odd ppc); "
+                         "yes with an even ppc puts a particle on the peak (batch 49, P2p)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     cid.SHAPE = a.shape
@@ -121,7 +124,8 @@ def main():
     delta = -0.4*tor.lap(zeta)          # (2/3) lap psi_N at a = H = 1
     x, u, m, r, K, alpha, info, _ = mf.build(delta, L, H=1.0, ppc=a.ppc,
                                              growth_rate=1.0, omega_m=1.0,
-                                             nfilter=a.nfilter, compensate=a.compensate)
+                                             nfilter=a.nfilter, compensate=a.compensate,
+                                             stagger=None if a.stagger == "auto" else a.stagger == "yes")
     # the tool's own psi_N (spectral) against -(3/5) zeta: a check of the normalisation
     psiN_tool, _ = mf.spectral_fields(tor, delta, 1.0, 1.0)
     psi_dict = (1.0 - 2.0*psiN_tool)**0.25

@@ -49,9 +49,9 @@ def main():
     a = ap.parse_args()
     out = a.out or a.data
     info = json.load(open(os.path.join(a.data, "id.json")))
-    n, L = int(info["n"]), float(info["L"])
-    if int(info.get("ppc", 1)) != 1:
-        raise ValueError("expects one particle per cell")
+    n_mesh, L = int(info["n"]), float(info["L"])
+    ppc = int(info.get("ppc", 1))              # points per cell and direction (make_field.lattice_fields)
+    n = n_mesh*ppc                             # batch 49: the particle lattice, n_mesh*ppc per direction
     h = L/n
     rec, sp = read_particles(os.path.join(a.data, "particles.nrp"))
     x = rec[:, 0:3]
@@ -93,7 +93,7 @@ def main():
     write_particles(os.path.join(out, "particles_track.nrp"), rec[order], sp[order])
     xt = rec[chosen, 0:3]
     tr = dict(source=os.path.abspath(os.path.join(a.data, "particles.nrp")),
-              traj_ntrack=int(len(chosen)), n=n, L=L, h=h, origin_index=c,
+              traj_ntrack=int(len(chosen)), n=n, n_mesh=n_mesh, ppc=ppc, L=L, h=h, origin_index=c,
               max_offset_from_lattice_spacings=float(off),
               tracked=[dict(tag=int(t), label=lab, offset=int(o),
                             index=[int(v) for v in idx[p]],
