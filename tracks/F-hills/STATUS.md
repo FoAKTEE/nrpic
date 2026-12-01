@@ -25,9 +25,9 @@ last-result: - C2 closed (q0113 DONE; jobs 5811-5878, 8.10 card-hours, none pree
              - C2's history has one off-schedule row at 123.281 M with rms H 1.0e-2 (asked of core)
 decision:    the gauge leg is held (its criterion lost its object); q0129 first decides whether the
              m/12 pair merges by itself; orch asked what G2's passage item is judged on
-card jobs:   q0129 F-B12-to140 (priority 2, waiting): pair alone at m/12 from R12's restart
+card jobs:   q0129 F-B12-to140 = F-20261201-132855-a0e2e04, Slurm job 5998 (pending): pair alone at m/12 from R12's restart
              (21.06 M) to 140 M, build bc-ak05-gpu; prediction P46; output in a new run directory
-             scratch/F-hills/<run id>/ (registered at dispatch); read with b46_two_res.py (B, R12)
+             scratch/F-hills/F-20261201-132855-a0e2e04/; read with b46_two_res.py (B, R12)
 next:        1. when q0129 ends: finish it, judge P46 (does the m/12 pair merge alone by 140 M?)
              2. finder grid at 200 M (A2 remnant, C2 merged pair): rerun the four cases of
                 b46_finder_grid.py on a quiet machine or as one-cycle card jobs (G46-2)

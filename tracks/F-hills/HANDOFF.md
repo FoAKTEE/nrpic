@@ -16,7 +16,7 @@ session with `cd /data/haiyangw/nrpic/wt/F-hills && git merge --no-edit main`, t
 `binary_conv/inputs/bin_m12.athinput time/tlim=140 output4/dt=1.5
 nrpic_resume=scratch/F-hills/F-20261121-153707-1eaa5d4/rst/hills.00006.rst` with the wrapper
 `binary_conv/scripts/athena_resume_bc.sh` (real executable bc-ak05-gpu, the core-v0.5 card build of
-R12, C, C2, B, B2: one build within the comparison). The run id is made at dispatch (see `show`).
+R12, C, C2, B, B2: one build within the comparison). Dispatched at 05:28 PST: run F-20261201-132855-a0e2e04, Slurm job 5998 (pending at 05:40); output in scratch/F-hills/F-20261201-132855-a0e2e04/.
 When it ends: `harness/bin/nrpic-run finish <run id>`; add it to `b11_cards.py` RUNS and CHAIN
 (`"B12": ["R12", "<key>"]`) and read it with a copy of `b46_two_res.py`'s `pair_alone`; judge
 P46-1..3 (JOURNAL batch 46). If P46-1 is refuted (the m/12 pair merges by itself), m/12 is not an
@@ -50,9 +50,9 @@ admissible mesh, as m/8 was not, and G2's two-mesh item has one member.
 | | run id | state | read by |
 |---|---|---|---|
 | A + A2 (P1b m/16, 0-200 M) | F-20261121-203144-b2cf16b + F-20261124-210400-902c650 | closed, G1 | b46_two_res, b34_horizons, b11_passage |
-| C + C2 (P1b m/12, 0-200 M) | F-20261121-203247-961801d + F-20261126-131751-89eaff8 | `nrpic-run finish` was still hashing 608 GB at the session's end (pid 1858541; log scratch/F-hills/tmp/finish-C2-b46.log): if the manifest status is not `completed`, run `harness/bin/nrpic-run finish F-20261126-131751-89eaff8` again (the cache keeps what was hashed) and commit | b46_two_res |
+| C + C2 (P1b m/12, 0-200 M) | F-20261121-203247-961801d + F-20261126-131751-89eaff8 | closed `completed` in batch 46 (502 files, 17.47 card-hours over 37 jobs) | b46_two_res |
 | B2 (pair alone m/16 to 140 M) | F-20261126-052133-10f9a5f | closed; read first in batch 46 | b46_two_res |
-| pair alone m/12 to 140 M | q0129 | waiting | P46 |
+| pair alone m/12 to 140 M | q0129 = F-20261201-132855-a0e2e04 (job 5998) | submitted, pending | P46 |
 
 ## Restart files (decisions 0048 item 8, 0053 item 3: nothing deleted)
 
