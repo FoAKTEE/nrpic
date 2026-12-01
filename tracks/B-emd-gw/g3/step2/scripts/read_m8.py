@@ -93,9 +93,9 @@ def coarse(o):
     sel = {}
     for t in times:
         fine = r1.bracket(d, t)
-        ints = [(th, fn) for th, fn in rows_all if abs(th - round(th)) < 1e-6]
-        lo = [x for x in ints if x[0] <= t + 1e-9]
-        hi = [x for x in ints if x[0] > t + 1e-9]
+        ints = [(th, fn) for th, fn in rows_all if abs(th - round(th)) < 0.02]   # header times are 0.25 n + 0.008
+        lo = [x for x in ints if x[0] <= t + 0.02]
+        hi = [x for x in ints if x[0] > t + 0.02]
         crs = [lo[-1]] if abs(lo[-1][0] - t) < 1e-6 else [lo[-1], hi[0]]
         sel[t] = (fine, crs)
         plan += [(fn, False) for th, fn in fine + crs]
