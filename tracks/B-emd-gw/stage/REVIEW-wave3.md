@@ -708,3 +708,43 @@ What the track does: scope/SCOPE_G3.md section 13 (A1-A10, dated, earlier wordin
 in sections 2, 3, 5, 7, 8, 9, 10); pushed (7e3d1bf46) before any production entry; step 1 queued
 (q0118-q0121, priority 2, one per cell, 0054 item 5). L0 read: HOLDS; L0b (ii) refuted
 (indicative). Card-hours this session: 0 (four entries waiting, about 0.8-1.2 card-h).
+
+## Batch 46 (2026-12-01 04:33 PST on, lead): the stranded file; step 0 on processors; M8 queued; step 1 dispatched
+
+No helper package finished since batch 45; this section reviews the batch-45 lead's own claims
+(mine) against new registered numbers, and records what the track does about each.
+
+- The stranded file. `population/results/analysis_n128s028.json` (output of
+  B-20261129-084952-09bf2f4, written into the worktree after the batch-45 commit) kept q0118-q0121 on
+  "worktree not clean" for two days (decision 0057 item 4). It is the sibling of the committed
+  analysis_*.json files and belongs in git: committed 04:33 (1957b7ec3), pushed; the four entries
+  dispatched at 04:36 (jobs 5991-5994). Ruling 0057 item 2: the lapse leg q0121 is covered; its
+  partner is gd1, B-20261124-210431-6bf48af (same particles B-20261121-211707-d795743, seed 1).
+- 256^3, 8 ppc initial data (B-20261128-030420-33ccdca): CONFIRMED complete; I1-I4 hold
+  (population JOURNAL 2026-12-01 04:39); M8 queued as q0127 (priority 2, chain, v0.9 card build,
+  --gpu-hours 20).
+- A1's reader test RE-R: CONFIRMED passing at realistic amplitude (2e-15); my first test failed as
+  written (7e-12) because my synthetic fields were stored as 1 + h with tiny h (float64), a cause
+  tested by a second run.
+- WRONG (mine, batch 45): the constant-source linear transient "+0.158 at a = 16" (A3, K4 of
+  scope_check). The per-mode wave reference from the code's own Newtonian source sequence gives
+  -0.002 (B-20261201-124716-b4fcace). The batch-45 model put the whole of each shell at |k| = n k_f;
+  the off-axis modes of shell 1 have other phases and the transients cancel in R_rel [JUDGEMENT on
+  the cause]. What the track does: A11 withdraws the number and lifts the a = 16 embargo of A3.
+- NOT CONFIRMED (mine, batch 45 and scope item 10): that a departure from the Newtonian similarity
+  might appear first at a = 49-66. The GR excess +0.179 at a = 49 is reproduced by the Newtonian
+  wave reference, +0.164; Delta R(49) = +0.015 with the mixed-shift members of batch 45. What the
+  track does: Delta R is taken against R^{N,wave} (A11); the step-1 shift and lapse legs decide the
+  gauge part; the item-10 prediction is expected to fail and is judged as written.
+- WRONG in use (batch 45): R_rel at a = 25 (+0.026) paired a zero-shift 0.028 member with a
+  driver 0.014 member in the raw band; the zero-shift pair gives -0.074 (B-20261201-130237-fcf6527).
+  Not used (A11).
+- CONFIRMED: the early GR band is second order (N6, ratio 16.4-19.5) and follows R^{N,wave} at
+  a = 4-16 within 0.011 (G-early). The GR code's early TT strain is the Newtonian-sourced wave
+  equation from zero data, as the scope assumed for A3.
+- Step-1 legs (A2, L2, L3): NOT READ in this session (jobs 5991-5994 waited behind another user's
+  two jobs on both cards from 04:36). What the track does: the reader is committed and tested
+  (`g3/step01/scripts/read_step1.py step1`); the next session closes the four runs and reads them.
+- Card-hours this session: 0 used (step 1 about 0.8 card-h and M8 8-16 card-h queued).
+- Horizon masses (0057 item 3): none in B's packages since G2 (no horizon is formed at the
+  amplitudes of G3); nothing to repeat.
