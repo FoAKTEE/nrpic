@@ -105,3 +105,15 @@ shell with the sampled frozen effects below them). Copies in `fig/`.
   to it. The dispersion part held: |qq^2/k^2 - 1| at most 1.8e-2 at the top shell, frozen amplitude
   moved by 3.8e-3 (axis), 5.6e-4 (face diagonal), 1.8e-4 (body diagonal) at |n| = 64 and at most
   8.0e-5 at |n| = 32 (prediction: about 1e-2 at 64, below 1e-4 at 32).
+
+## Entry 4 (2026-12-01 05:10 PST): outcome of the audit arithmetic (run E-20261201-130246-b7bcb69)
+
+`audit_amp.json`, `fig_audit_amp.png` (looked at: the open circles sit near the dotted line
+(2 pi)^(3/4) except the H row near (2 pi)^(3/2) x 2.5; the filled squares sit on 1 except the two
+early USR rows near 0.6 and the H row at 2.5). Prediction of entry 2 HELD: P1/(ours x 3.97^n) in
+[0.5, 2] for 9 of 10 rows (0.57 to 1.02; the second-order H plateau 2.54 is the exception), median
+0.92; without the factor the median is 3.67 (2.26 to 4.03 for the one-point rows). This supports,
+and does not prove, that P1's real-space figures carry P2's printed draw prefactor (a reading
+precision of 10 per cent to a factor 2 limits it; P1's code is not available). The remaining
+factor 2.5 in the second-order H plateau is not explained by it (A11, Z4c against BSSN, is the
+candidate; AUDIT.md section 5 item 3).

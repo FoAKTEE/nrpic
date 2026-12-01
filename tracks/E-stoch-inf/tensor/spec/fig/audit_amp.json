@@ -1,0 +1,106 @@
+{
+ "factor": 3.9685778240728022,
+ "factor_power": 15.749609945722417,
+ "rows": [
+  {
+   "label": "SR dphi/phi 68% N_f",
+   "results_line": 86,
+   "ours": 2.88e-07,
+   "p1_read": 1e-06,
+   "order": 1,
+   "ours_times_factor": 1.142950413332967e-06,
+   "p1_over_pred": 0.8749285956193775,
+   "p1_over_ours": 3.4722222222222223
+  },
+  {
+   "label": "SR dPi/Pi pre-entry",
+   "results_line": 87,
+   "ours": 1.5e-05,
+   "p1_read": 6e-05,
+   "order": 1,
+   "ours_times_factor": 5.952866736109204e-05,
+   "p1_over_pred": 1.007917742153523,
+   "p1_over_ours": 4.0
+  },
+  {
+   "label": "SR R^NR 68%",
+   "results_line": 88,
+   "ours": 2.28e-05,
+   "p1_read": 8e-05,
+   "order": 1,
+   "ours_times_factor": 9.048357438885989e-05,
+   "p1_over_pred": 0.884138370310108,
+   "p1_over_ours": 3.508771929824562
+  },
+  {
+   "label": "USR dphi/phi N=2",
+   "results_line": 123,
+   "ours": 8.5e-06,
+   "p1_read": 2e-05,
+   "order": 1,
+   "ours_times_factor": 3.373291150461882e-05,
+   "p1_over_pred": 0.5928927895020724,
+   "p1_over_ours": 2.3529411764705883
+  },
+  {
+   "label": "USR dK/K N=1.8",
+   "results_line": 123,
+   "ours": 4.2e-07,
+   "p1_read": 9.5e-07,
+   "order": 1,
+   "ours_times_factor": 1.666802686110577e-06,
+   "p1_over_pred": 0.5699534851463374,
+   "p1_over_ours": 2.261904761904762
+  },
+  {
+   "label": "USR dPi/Pi late",
+   "results_line": 124,
+   "ours": 0.0124,
+   "p1_read": 0.05,
+   "order": 1,
+   "ours_times_factor": 0.04921036501850275,
+   "p1_over_pred": 1.016046111041858,
+   "p1_over_ours": 4.032258064516129
+  },
+  {
+   "label": "USR R^NR 68% late",
+   "results_line": 124,
+   "ours": 0.89,
+   "p1_read": 3.4,
+   "order": 1,
+   "ours_times_factor": 3.532034263424794,
+   "p1_over_pred": 0.9626180683488703,
+   "p1_over_ours": 3.8202247191011236
+  },
+  {
+   "label": "USR R^NR 100% band",
+   "results_line": 125,
+   "ours": 4.57,
+   "p1_read": 18.0,
+   "order": 1,
+   "ours_times_factor": 18.136400656012707,
+   "p1_over_pred": 0.9924791771752414,
+   "p1_over_ours": 3.9387308533916845
+  },
+  {
+   "label": "SR <|M|/[M]> plateau",
+   "results_line": 219,
+   "ours": 5e-06,
+   "p1_read": 1.5e-05,
+   "order": 1,
+   "ours_times_factor": 1.984288912036401e-05,
+   "p1_over_pred": 0.7559383066151423,
+   "p1_over_ours": 3.0
+  },
+  {
+   "label": "SR <|H|/[H]> plateau",
+   "results_line": 219,
+   "ours": 5e-13,
+   "p1_read": 2e-11,
+   "order": 2,
+   "ours_times_factor": 7.874804972861208e-12,
+   "p1_over_pred": 2.539745437369639,
+   "p1_over_ours": 40.0
+  }
+ ]
+}
