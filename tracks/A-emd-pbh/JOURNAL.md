@@ -707,3 +707,34 @@ is late against its exact solution by an amount that could make up the rest.
 evidence: fig_c_sph.png, P0L_inv/fig_a2x.png looked at.
 open: N-q128, N-P0, FG (processors); RR1-RR3, DL (cards, queued); smooth pair; P0L reference check.
 Records: OPEN.md rewritten, REVIEW-wave3 section 18, STATUS, HANDOFF, RISKS 60-62. Card-hours run: 0.
+
+## 2026-12-01 09:15-~10:40 PST, lead of batch 49 (derivation check applied; resolution tests of CHECK.md 2.6 started)
+- Cards first: q0124 (RR1) had ended at its segment cap (MAX_SEGMENTS 1; job 5995 ran t 0-166.56 in 50 min, 26
+  finder searches from 150.5, none accepted); continued in place as q0138 (continue_chain.sh now tests its dispatch
+  with nrpic-queue check-dispatch), q0124 marked done. q0126 (RR2) and q0130 (DL) had too few segments (nrpic-run gives
+  floor(gpu-hours / 59 min)); both waiting, removed and re-queued with 4 and 3 segments (q0139, q0140). RR3 (q0125)
+  ran this session: job 6007, 0.38 card-hours.
+- Processor runs of batch 46 closed: N-q128 HOLDS ((29.28, 29.87] t_H); N-P0 REFUTED my prediction ([3.4, 4.2]
+  predicted, (4.863, 5.041] measured).
+- The fresh check (derivation_check/CHECK.md) applied: DERIVATION_C.md table entries (S1L 1.14-1.57; S1L-q from the
+  measured N-q128 1.37-1.68, the interpolated crossing named), "about half" and "1.2-1.3" withdrawn, P0X restated as
+  33.5 / 23.5 per cent, the compression reading withdrawn; condition (c) NOT JUDGED (0061 item 7). OPEN.md rewritten.
+- RR3 (v0.10, never continued): both predictions HOLD; S1L's crossing (6.19, 6.45] t_H, no horizon to 75 (0 of 56);
+  S1L's c 1.14-1.32 (A-20261201-154523-15ee648, reader A-20261201-175652-9864136).
+- Tests of "under-resolution of the peak" (predictions 09:22 and 09:27 written first): P2p data + smoke
+  (A-20261201-172832-0d02a5e): SM1 HOLDS, SM2 HOLDS (v0.10 has the same root-face steps), SM3 FAILED as written (the
+  steps persist at 8 particles per root cell; the peak value rose to 1.4795). P2p slice (A-20261201-180611-3441b3f):
+  P2p (i) REFUTED - at 8 particles per root cell on the same mesh the ID deposit reaches the continuum (1.4803) and the
+  r0 = 0.30 shell crunches at 46.57 instead of 56.83; reference B's 16-17 per cent is a one-particle-per-cell effect of
+  the ID solve. P2p queued (q0144, ~1-1.5 card-hours) with a sharpened prediction (ii') written before it runs.
+  ID2 + NB running on processors; N2 to start when ID2's data exist (HANDOFF).
+- Core asked about the root-face steps (outbox b49-deposit-steps-at-root-faces) and told what SM2/SM3 showed
+  (b49-deposit-steps-followup). Inbox: two messages acknowledged (core's finder grid advice; rulings 0059).
+- Journal entry times mistyped twice (planned instead of printed time) and corrected in separate commits.
+changed my mind about: where the spherical lateness sits. Before: a code delay of the evolution against an exact
+reference of the same data. Now: a large part is in the initial data the ID solve makes at one particle per cell
+(reference B itself is late); whether the evolution adds its own delay is what P2p and N2 decide.
+evidence: fig_a2_crossing.png (N-P0, N-q128), RR3_inv/fig_a2x.png, slice/fig_id_slice.png, fig_deposit_t0.png, and the
+check's three figures, all looked at.
+open: ID2, NB, N2 (processors); P2p q0144, RR1 q0138, RR2 q0139, DL q0140 (cards); core's answer; smooth pair for (a).
+Card-hours run in this session: 0.38 (RR3). Records: OPEN.md, REVIEW-wave3 section 19, STATUS, HANDOFF, RISKS 60b-65.
