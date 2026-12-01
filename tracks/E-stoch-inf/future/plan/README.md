@@ -22,17 +22,20 @@ directory holds what supports it. Predictions and outcomes: `JOURNAL.md` (entrie
 
 | Run id | What | Status |
 |---|---|---|
-| E-20261201-144554-f7a5540 | F9 step-order scan, 24 members, 4 cores, about 0.4 GB | see JOURNAL entry 6 |
+| E-20261201-144554-f7a5540 | F9 step-order scan, 24 members, 4 cores, 404 MB, 64 min | completed |
 | E-20261201-144726-86d8701 | F3 reading of M64S/M64U dumps (run E-20261123-020704-2b99463) | completed |
 | E-20261201-145059-61bab9a, E-20261201-145203-e0fe3ef | F3 figure and judgements (second: shorter title) | completed |
 | E-20261201-145013-421cae9, E-20261201-145207-75c14e8 | F9 reference tests R1-R4 (15/15) and figure | completed |
 | E-20261201-145534-0ee1eea | two-field reference, first run: MF1 failed as written | failed (exit 1), kept |
 | E-20261201-145608-053a3e5, E-20261201-145630-9e270d5 | two-field reference with amended MF1a/MF1b; figure with readable axis | completed |
-| (F9 order reading, see JOURNAL entry 6) | `f9/order_read.py` on the scan | |
+| E-20261201-155005-5e56879 | F9 order reading of the scan, figure `fig_f9_order` | completed |
 
 ## Results in short
 
-- F9: see `f9/SPEC_F9.md` section 1 and JOURNAL entry 6 (the scan's reading).
+- F9 (measured): the release's kicks keep fourth order in the step (4.00-4.08, SR and USR) at paper
+  B's s = 5; order and accuracy are lost only for lambda = s H dt above about 0.5-1; the papers' set-ups
+  have lambda = 0.031-0.061. No stochastic-integrator source item is needed now (decision 0060 item 7).
+  Two predictions failed and stay on record (JOURNAL entry 6).
 - F9 reference: the release's way (source at every stage) is fourth order for a smooth window and
   fails (errors of the size of the answer) when lambda = s H dt exceeds about 1; paper B's way (step
   integral held over the stages) is second order everywhere; the tableau printed in the paper paper B
@@ -66,7 +69,7 @@ To core:
 1. Several scalar fields per `mf/SPEC_MULTIFIELD.md` (decision 0060 item 7: next source item after
    core-v0.11); please derive the n-field kicks independently (as for the tensor sector) and say
    where your derivation differs.
-2. F9: no source item now if JOURNAL entry 6 confirms the order at the papers' sharpness (decision
+2. F9: no source item now - JOURNAL entry 6 confirms fourth order at the papers' sharpness (decision
    0060 item 7); the scheme of `f9/SPEC_F9.md` sections 3-4 is ready if a Markovian or sharp-window
    model is ever needed.
 3. A "slice only" switch for the tensor sector (tensor part of the initial slice on, later tensor

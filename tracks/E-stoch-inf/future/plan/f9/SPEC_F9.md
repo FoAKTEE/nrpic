@@ -7,7 +7,36 @@ use. Labels as in `../../PLAN.md`. Paper B = arXiv:2512.14649v2 `PRD_v2.tex`.
 
 ## 1. The measurement and its outcome
 
-MEASUREMENT_RESULT_PLACEHOLDER
+Question (decision 0060 item 7): is the order in the step of the release's scalar kicks lost at the
+window sharpness the papers use? Answer [VERIFIED, runs E-20261201-144554-f7a5540 (scan) and
+E-20261201-155005-5e56879 (reading, `f9_order.json`, `fig_f9_order.png`); predictions and outcome
+`../JOURNAL.md` entries 1 and 6]: **no**. Nothing needs fixing for the papers' set-ups; no source item
+is opened.
+
+Set-up: release core-v0.10, serial processor build; paper B's quadratic (SR) and inflection (USR)
+decks at 32^3 with 64 noise shells (`../inputs/f9_sr32.athinput`, `f9_usr32.athinput`); fixed seed,
+so fixed draws; cfl 0.25, 0.125, 0.0625, 0.03125 (dt = pi/64 ... pi/512, H about 1); window sharpness
+s = 5 (paper B), 20, 80, 320; a kicks-off control and the USR deck at s = 5; dumps at t = pi/2 and pi.
+E = rms(u_dt - u_dt/2)/rms(u) for the perturbation of phi, Pi, K, chi, At_xx, At_xy; order of two
+successive pairs log2(E_j/E_j+1); lambda = s H dt.
+
+| Group | lambda of the members | E at t = pi (phi), three pairs | Orders (all fields, both dumps) |
+|---|---|---|---|
+| SR s = 5 | 0.245 ... 0.031 | 4.6e-5, 2.9e-6, 1.8e-7 | 4.00-4.08; At 3.56-3.98 in the finest pair (round-off floor) |
+| SR s = 20 | 0.98 ... 0.12 | 1.3e-2, 8.0e-5, 2.8e-6 | 6.7-12 (unresolved coarsest member), then 4.2-5.2 |
+| SR s = 80 | 3.9 ... 0.49 | 9.9, 1.3, 4.8e-2 | 2.8-3.2, then 3.7-5.3 |
+| SR s = 320 | 15.7 ... 2.0 | 33, 26, 9.3 | 0.04-1.6 (no convergence) |
+| SR kicks off | (no window) | 6.1e-8, 1.2e-8, 1.6e-8 | 3.8 then floor (perturbation 1e-7 of the background; round-off) |
+| USR s = 5 | 0.245 ... 0.031 | 2.9e-5, 1.8e-6, 1.1e-7 | 4.01-4.14; At 3.71-3.75 in the finest pair |
+
+Reading: the stage-evaluated kicks keep the fourth order of the driver's rk4 while lambda <= 0.25
+(and are pre-asymptotically convergent up to 0.5); between 0.5 and 1 the errors reach the per cent of
+the field; above 1 they exceed the field itself. The papers' set-ups use s = 5: lambda = 0.031 for
+paper B's 256^3 lattice at our cfl 0.25 (paper B's own Courant factor is not stated in the lines read
+[TO VERIFY], its appendix L716-733 discusses it), 0.061 for our G3 decks at 128^3: a factor 8-16
+inside the fourth-order range. The order would be lost only for s above about 80-160 at 256^3 (40-80
+at 128^3), and always for a Heaviside window. The Python reference (section 2) shows the same
+threshold and also that the held-average scheme paper B describes is second order there.
 
 ## 2. What the release does, what paper B does, and the exact reference of the frozen-draw case
 

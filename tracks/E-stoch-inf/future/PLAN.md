@@ -27,7 +27,7 @@ outcomes (`JOURNAL.md`).
 | F6 non-linear PGWs, scalar-induced included | comparison with a published simulation (Florio-Shellard, initial-data tensors) + new | FS quadratic set-up; USR with both sectors | F2 (+ one option, section 4) | 10.3 | B, C |
 | F7 non-Gaussianity of a new kind | estimator verified on a known map; USR f_NL vs exact limit; extra field: new | local-f_NL map; inflection; spectator | estimator (Track E); several fields (core) | 0 now; 3 later | A, D |
 | F8 diffusion-dominated regimes | comparison with exact separate-universe tails; differences new | flat well with mu about 1 | nothing (`potential = table`) | 5.4 | A, C |
-| F9 stochastic integrator | measurement: nothing to fix at the papers' sharpness; scheme specified for sharp and white-noise cases | paper B SR, USR at 32^3 | nothing (no source item now) | 0 | done |
+| F9 stochastic integrator | measured (runs E-20261201-144554-f7a5540, -155005-5e56879): fourth order kept at the papers' sharpness (lambda = s H dt = 0.031-0.061), lost above about 0.5-1; scheme specified for sharp and white-noise cases | paper B SR, USR at 32^3 | nothing (no source item now, decision 0060 item 7) | 0 | done |
 | F10 tensor DOF non-perturbatively | new (with sources); like-for-like with FS without sources | tensor-only, amplitude ladder | F2 | in F6 | B, C |
 | F11 uniform-field-gauge Langevin without the long-wavelength constraint | comparison with paper A's published Langevin statistics (reproduced in `repro/langevin`); differences new | paper A plateau + cubic | uniform-phi slice reader (Track E) | 2.1 | A, C |
 | F12 several fields; modified gravity, EFT, non-dS | several fields: reproduction of linear/delta-N limits then new; the rest: no run | spectator; double quadratic turn | several fields (core, `mf/SPEC_MULTIFIELD.md`) | 2.9 | D |
@@ -277,9 +277,20 @@ fields A1-A8, run E-20261201-132521-7ac322a); momentum-constraint split with
 
 ### F9. A stochastic integration scheme of proper order (B L711)
 
-- Measured first (decision 0060 item 7): run E-20261201-144554-f7a5540 (release core-v0.10,
-  processors) and its reading; outcome and the scheme: `future/plan/f9/SPEC_F9.md`, JOURNAL entries
-  1-2 and 6. Summary: SEE SPEC_F9.md section 1 (filled from the run).
+- Measured first (decision 0060 item 7): scan E-20261201-144554-f7a5540 (release core-v0.10,
+  processors, 24 members) and reading E-20261201-155005-5e56879 (`fig_f9_order.png`, looked at);
+  `future/plan/f9/SPEC_F9.md` section 1, JOURNAL entries 1 and 6. Result [VERIFIED by those runs]:
+  the release evaluates the frozen-draw sources at every RK stage, and the step order is 4.00-4.08 in
+  every field at paper B's s = 5 (SR and USR), pre-asymptotic above 4 for s = 20 at lambda <= 0.5, and
+  lost with errors above the signal for lambda = s H dt >= 1-2 (s = 80, 320). The papers' set-ups
+  have lambda = 0.031 (paper B at 256^3, our cfl) and 0.061 (our G3 decks): nothing to fix; no source
+  item now. Failed predictions on record: the kicks-off control hit a round-off floor (P1), and the
+  error did not scale as s^4 at small lambda (P3, part).
+- Specified for later (SPEC_F9.md sections 3-4): order conditions C1-C9 for additive white noise,
+  derived here (the printed tableau of the paper B cites violates C7: strong order 1 for
+  time-dependent noise), the RK4-SRA scheme (strong order 1.5-2 with a fourth-order drift, tests
+  R1-R3), a step limit or event splitting for sharp windows. Criteria for an implementation: R1-R4
+  reproduced with the code's generator and the scan of section 1 rerun.
 - Kind: reproduction of exact limits (the window-forcing identity X = W R; linear SDE with exact
   solution) [VERIFIED in runs E-20261201-145013-421cae9, -145207-75c14e8].
 - Runs: none on cards.

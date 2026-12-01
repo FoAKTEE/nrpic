@@ -186,3 +186,51 @@ counts it as excluded, so: 11 tests pass, 1 failed as written). MF2-MF5 as in en
 Figure looked at: panel (c) shows P_R/P^dN at 0.46 from crossing to the turn near N = 34 and 1.0075
 after it, the entropy power decaying by 40 decades after the turn; the log range hid P_R, so the
 next figure run limits the axis to 1e-4..10 (no number changes).
+
+## Entry 6, 2026-12-01 07:52 PST: F9 outcome (scan E-20261201-144554-f7a5540, reading E-20261201-155005-5e56879)
+
+Scan: 24 members, all exit 0, 404 MB on /data (scratch), 2.5 s per cycle per member (one core each,
+4 at a time), 64 min wall. Reading: `f9_order.json`, figure `fig_f9_order.png` (looked at: pair
+difference against lambda = s H dt of the coarser member for delta phi, delta K, At_xx at t = pi,
+grey lines at paper B's 0.031 and the G3 decks' 0.061). E = rms(u_dt - u_dt/2)/rms(u) per field.
+
+- F9-P2 HELD (SR, s = 5): orders 4.00-4.08 in phi, Pi, K, chi at both dump times; At_xx, At_xy
+  4.01-4.02 in the first pair, 3.94/3.98 (t = pi/2) and 3.60/3.56 (t = pi) in the finest pair, where
+  At has decayed to rms 1.3e-9 and the pair difference (5.9e-7 of it) approaches the round-off floor
+  seen in the control. Smallest value 3.56 against the bar 3.5: held, narrowly, for At_xy at t = pi.
+  The second half of P2 ("error within a factor 3 of the control's or larger") is not a meaningful
+  comparison (the control's perturbation is a different, much smaller field, below); not judged.
+- F9-P1 FAILED as written (kicks off): phi, K, Pi show 3.8 in the first pair and 0.4 to -0.5 in the
+  second; chi 4.08/3.92 and 4.09/3.59. Cause, named after looking (a run could have shown otherwise):
+  with the kicks off the perturbation is the initial slice's part only, Pi rms 8e-9 and At_xx 4e-9 at
+  t = pi/2 (with kicks 4.8e-7 and 5.9e-8), and the pair differences stop at about 1e-8 of phi's rms,
+  i.e. about 5e-15 absolute, the accumulated round-off of the background (phi_b about 2.6) over 512
+  steps [JUDGEMENT; not tested by a run with a larger slice amplitude].
+- F9-P3 in parts:
+  - HELD: s = 20 gives orders 4.2-5.2 (pre-asymptotic, approaching 4 from above) for the pairs whose
+    coarser member has lambda <= 0.5; s = 320 (lambda >= 2 for every coarser member) gives 0.04-1.6,
+    no pair above 3; s = 20 not below 3 in the finest pair.
+  - FAILED: "the error at fixed dt grows like s^4": at the finest pair E(s = 20)/E(s = 5) = 15.6
+    (phi, t = pi), not 256. The reference shows why (R4, entry 3): at lambda <= 0.25 the error of the
+    stage-evaluated scheme is dominated by the s-independent part (mode-function oscillation; the
+    reference's errors at h <= pi/256 are equal for s = 5 and 20), so s^4 holds only where the window
+    term dominates.
+  - PARTLY FAILED: "< 3 when lambda(coarser) >= 2": s = 80's first order (pairs at lambda 3.9 and 2.0)
+    is 2.77-3.24 (chi 3.24, Axy 3.14 above 3).
+  - The sizes matter more than the orders: at lambda(coarser) = 0.98 the pair difference is 1.3e-2
+    (s = 20) and 4.8e-2 (s = 80) of the field; at 2.0 it is 1.3 (s = 80); at 3.9-15.7 it is 9-33 (s = 80,
+    320): such runs are wrong by more than the signal. At lambda <= 0.25: below 3e-6 (s = 20) and
+    1.8e-7 (s = 5) at t = pi.
+- F9-P4 HELD (USR, s = 5): 4.01-4.14 in every field and pair except At_xx, At_xy 3.71/3.75 in the
+  finest pair at t = pi (same floor effect).
+- F9-P5 HELD: the papers' sharpness lies well inside the fourth-order range: paper B, s = 5 at 256^3
+  with our cfl 0.25, lambda = 0.031; the G3 decks (128^3) 0.061; the order and the accuracy are lost
+  only for lambda = s H dt above about 0.5-1, i.e. s above about 80-160 at 256^3 and 40-80 at 128^3
+  with cfl 0.25; a Heaviside window (s -> infinity) is never resolved by stage evaluation.
+
+Consequence for decision 0060 item 7: the order is not lost at the sharpness the papers use, so no
+stochastic-integrator source item is needed now; `f9/SPEC_F9.md` sections 3-4 hold the scheme if a
+sharp-window or Markovian model is ever run. Paper B's own step as described (step integral of the
+source held over the stages, L494-497, L698-711) is second order for a smooth window in our reference
+(R4); this is a statement about the scheme as described, implemented in `srk_ref.py`, not about the
+authors' code (decision 0060 item 5's caution applies).
