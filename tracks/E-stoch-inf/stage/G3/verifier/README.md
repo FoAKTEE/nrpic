@@ -27,7 +27,7 @@ Nothing of the track's scripts is imported. Read, not imported: the definition o
 | E-20261201-231202-9226135 | first smoke test of recompute.py | failed (restart logs without -i), on record |
 | E-20261201-231210-e5a5ee8 | second smoke test | stopped by me (DOP853 crawled on the expanded V'), on record |
 | E-20261201-232614-f6fff2d | smoke test on two seeds | completed |
-| E-20261201-232801-d2ee631 | full pass: 144 seeds, 288 boxes (production) | see VERIFIER.md |
+| E-20261201-232801-d2ee631 | full pass: 128 seeds, 288 boxes (production) | completed, 9 min on 5 cores |
 | E-20261201-233212-8685893 | amplitude and mesh dependence of the box variance, seed 0 | completed |
 | E-20261201-234450-f747891 | stats.py on the full pass: (V), (T), A4, A5, level 2, R39, five figures (production) | completed |
 | E-20261201-234650-5dc8b71 | ledger_rows.py: rows 172, 173, 175, nu = 4 against the importance-sampled reference | completed |
