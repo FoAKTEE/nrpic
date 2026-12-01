@@ -1924,6 +1924,5 @@ Results at 110 M (A2_at110_G and A2_at110_F, status column 7 and summary column 
 - G46-1 MET (all three in +1e-4..+5e-4; Track D's 1.80e-4 to 1.85e-4 reproduced for M).
 - G46-3 MET on the summary mass (1.004278127108 against F42's 1.004278127; the status column's
   area mass is 2.1e-7 lower, a different column, asked of core).
-- G46-4 REFUTED for the 200-M files: 492 s per case (bound 10 min met only barely; the bound on
-  written bytes met: 6 MB).
+- G46-4 MET so far: 193-492 s per case (bound 10 min), 6 MB written per case (bound 100 MB).
 Rerun of the 200-M cases registered next (same prediction G46-2).
