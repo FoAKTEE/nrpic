@@ -438,3 +438,44 @@ any). Added now:
   probe is the reproduction test.
 - PR2 at G-8 (400 M): A16 1.4921610, A32 1.4924496: (A32 - A16)/M_AH = +1.93e-4, inside [+0.5e-4, +3e-4] (held so
   far; G-12u and A48 pending).
+
+## Entry 16 (2026-12-01 05:38 PST, lead of batch 46): outcome of the read of G-12u and G-8-4N (reader run D-20261201-133352-d1a0523 after both chains were closed by nrpic-run: G-12u 268 files, 188.7 GB, 8.547 card-hours; G-8-4N 214 files, 62.4 GB, 2.871 card-hours; `legs_read.png` looked at)
+
+Outputs: `scratch/D-bh-dress/D-20261201-133352-d1a0523/legs_read.json`, `legs_read.png`. Vacuum offsets from the polished
+A16 probes (run D-20261201-125406-d4a8a2d, all three found, exit 0): M_AH - 1 = -9.093e-3, +9.934e-4, -2.024e-4 at 4, 8,
+16 cells per M; each within 7e-9 of FP's tight value (PR1 HELD for the vacuum: 6.4e-9, 6.1e-9, 7e-9).
+- G3-G1 HOLDS at G-12u: 45 counted bins from 50 M to 494 M of tau_rem, medians +0.040 to +0.132 per cent (limit 0.5).
+  Entry 10's band [+0.05, +0.25] per cent FAILED at its low end (the bins at 50-70 M lie at +0.040 to +0.05).
+- G3-G1 HOLDS at G-8-4N: 45 bins, +0.217 to +0.244 per cent; entry 14's band [+0.05, +0.30] HELD.
+- Direction of the mesh leg (entry 10): e-bar_12 below e-bar_8 in all 8 windows after 100 M (needed: four of six) -
+  HELD; no window with e-bar_12 above e-bar_8. e-bar_8 / e-bar_12 = 2.1 to 3.5 per window.
+- Mesh error (A6, no order, no criterion): max over the windows after 100 M of |e-bar_8 - e-bar_12| = 1.69e-3 raw
+  (1.09e-3 to 1.69e-3 per window) and 9.9e-4 with A3's vacuum offsets subtracted (5.6e-4 to 9.9e-4); one sign in all
+  windows (HELD). Entry 14's band [1e-4, 8e-4] FAILED: the raw difference is twice its top, the corrected one 1.2 times.
+  What the difference is, read from panel (c) and G3-G3's form, not a criterion: M_AH(G-8) - M_AH(G-12u) sits at
+  1.6-1.9e-3 from 20 to 400 M with no trend (window means 1.80e-3 at 50 M, 1.64e-3 at 350 M), and D_8,12 (growth after
+  the 20-40 M mean) averages -2.7e-4 with sd 2.7e-4 over 100-400 M: the mesh difference is an offset of the horizon
+  mass fixed in the first 20 M, not a difference of growth. [JUDGEMENT: the finder's and the mesh's error on the
+  horizon of a hole resolved by 8 against 12 cells per M; the vacuum offset rule removes about 40 per cent of it.]
+- G3-G3 lapses without G-6u (note under A6); D_8,12 = -2.7e-4 +- 2.7e-4 (mean, sd over 100-400 M) reported as measured.
+- G3-G5 HOLDS at the finest member G-12u: |s_12 - s_LTB| at most 0.0044 in the eight windows of 0.1 in ln a (bound
+  0.03); G-8 0.0027, G-8-4N 0.0008.
+- Particle leg (entry 14), REFUTED in direction: e-bar_4N lies ABOVE e-bar_N in 7 of the 8 windows after 100 M, by
+  1.8e-4 to 3.2e-4 after 200 M (three windows beyond three standard errors); I had predicted it below (smaller lead at
+  4N) by 0 to 4e-4. The rms of M_AH(N) - M_AH(4N) in 50 M windows of t: 1.6e-4 (0-50 M) rising to 6.6e-4 (350-400 M);
+  entry 14's band [1e-5, 3e-4] FAILED after 100 M. Its mean drifts to -2e-4 to -4e-4 after 150 M (4N above). Cause not
+  named: no run here could tell particle noise of one card run from a systematic of N; G3-G4 needs 16N.
+- Lead (carried, not a criterion): G-8's tracer brackets shift the window means by 1.3e-4 to 6.2e-4 after 100 M in
+  every member (the same correction, an upper bracket for M/12 and 4N, whose leads were 0.53 and 0.55 M predicted
+  against 0.78 M); A2's per-particle reader is not run.
+- FL16 beside them (t_rem <= 190 M; unpolished, G2): window means +0.067 to +0.081 per cent at 100-250 M of tau, below
+  G-8's as I expected and within 1e-4 of G-12u's; its 24112 removals by reason 2 (excision ended at 4 x its initial
+  radius in G2) are counted with the horizon rule, as in G2.
+- Excision and finder: every dust removal by reason 3 (G-12u 119680, G-8-4N 478984), none by reasons 2 or 5;
+  1194/1194 and 795/795 searches after 2 M found; t = 0 masses 0.99974773 (G-12u) and 0.99151469 (G-8-4N).
+- PR1 at G-12u (pgrid run D-20261201-124242-d313a1c): the polished A16 re-search of the 400 M restart file on processors
+  gives 1.4906834150 against the card run's own search at 400 M, 1.4906829850: 4.3e-7 (prediction: within 5e-6) - HELD.
+Summary: at M/12 the code reproduces the exact LTB growth law to +0.04 to +0.13 per cent in every bin from 50 to
+494 M of proper time (M/8: +0.17 to +0.25; 4N at M/8: +0.22 to +0.24), the deviation falls by a factor 2-3.5 from M/8
+to M/12, and the logarithmic slope agrees to 4e-3. The mesh error of the growth law at M/12 is at most |e-bar_8 -
+e-bar_12| = 1.7e-3 (no order), an offset of the horizon mass set in the first 20 M.
