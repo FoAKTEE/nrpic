@@ -2,7 +2,8 @@
 2) from the cases of mf_runs.py.  Writes <outdir>/results_<tests>.json and the figures
 <outdir>/fig_t*.png.
 
-  python3 mf_read.py <outdir> --runs <run directory of mf_runs.py> t1 t2 ...
+  python3 mf_read.py <outdir> --runs <run directory of mf_runs.py> [--runs2 <run
+      directory of the groups f, s, g>] t1 t2 ...
 """
 import glob
 import json
@@ -289,8 +290,31 @@ def t4(runs, out):
     kk = np.sqrt(n2s.astype(float))
     alpha = sm.amplitudes(20261115, n, 2)
     res = dict(times=[], red_phi=[], red_pi=[], so={v: [] for v in ("phi", "Pi", "K", "chi")},
-               e_num=[], spec_cont=[], bits_modes=True, bits_I1=True, bits_J=True,
-               time_equal=True)
+               so_abs={v: [] for v in ("phi", "Pi", "K", "chi")},
+               so_big={v: [] for v in ("phi", "Pi", "K", "chi")},
+               e_num=[], spec_cont=[], spec_lat=[], bits_modes=True, bits_I1=True,
+               bits_J=True, time_equal=True)
+    # runs with the spectator scales 100 and 200 (journal entry 5), if they exist
+    gdir = os.path.join(runs2 or runs, "g")
+    f100, f200 = (dumps(os.path.join(gdir, x), "mfsp") for x in ("sp100", "sp200"))
+    big = len(f100) >= nd and len(f200) >= nd
+    # lattice response of the spectator (field 2, no background momentum)
+    pot = sm.Potential([("quadratic", dict(mass=CASES["spec"]["mass"])),
+                        ("quadratic", dict(mass=0.0))])
+    _, u0, du0 = sm.read_mode_file(os.path.join(PROB, "mf_spectator_modes.txt"))
+    k2lat = second_symbol(2.0*np.pi*n/32.0).sum(axis=1)/(LEN/32.0)**2
+    uniq, inv = np.unique(np.round(k2lat, 10), return_inverse=True)
+    tdump = [sm.read_modes(f.replace(".dump", ".modes"))[0]["lockstep"] for f in fc[:nd]]
+    resp = np.zeros((len(uniq), nd), complex)
+    ph0 = [CASES["spec"]["phi0"], 0.0]
+    pi0 = [CASES["spec"]["pi0"], 0.0]
+    for j in range(len(uniq)):
+        sj = sidx[int(np.where(inv == j)[0][0])]
+        pj, _, _ = sm.lattice_response(pot, ph0, pi0, kk[sj], uniq[j], u0[sj], du0[sj],
+                                       tdump[1:])
+        h0, e10, e20 = sm.slow_roll(pot, np.array(ph0), np.array(pi0))
+        resp[j, 0] = sm.window(kk[sj], 1.0, h0, e10, e20)[0]*u0[sj, 1, 1]
+        resp[j, 1:] = pj[:, 1, 1]
     for it in range(nd):
         da, db, dc, dd_ = (sf.read_dump(f[it]) for f in (fa, fb, fc, fd))
         res["times"].append(db["time"])
@@ -302,6 +326,13 @@ def t4(runs, out):
             dcb = np.sqrt(np.mean((C[v] - B[v])**2))
             ddb = np.sqrt(np.mean((D[v] - B[v])**2))
             res["so"][v].append(float(ddb/dcb) if dcb > 0 else float("nan"))
+            res["so_abs"][v].append(float(dcb))
+        if big:
+            G1, G2 = (sf.read_dump(f[it])["fields"] for f in (f100, f200))
+            for v in res["so_big"]:
+                d1 = np.sqrt(np.mean((G1[v] - B[v])**2))
+                d2 = np.sqrt(np.mean((G2[v] - B[v])**2))
+                res["so_big"][v].append(float(d2/d1) if d1 > 0 else float("nan"))
         num = np.sqrt(np.mean((C["phi"] - B["phi"])**2))/np.sqrt(np.mean(B["phi"]**2))
         res["e_num"].append(float(num/(10.0*np.var(C["phi2"]))) if it > 0 else 0.0)
         res["bits_I1"] &= bool(np.array_equal(B["noise0"], C["noise0"])
@@ -317,10 +348,15 @@ def t4(runs, out):
         c_mesh = coef(C["phi2"], n)
         c_cont = NORM*(w*ul[:, 1, 1])[sidx]*alpha[1]
         res["spec_cont"].append(rel(c_mesh, c_cont))
+        c_lat = NORM*resp[inv, it]*alpha[1]
+        res["spec_lat"].append(rel(c_mesh, c_lat))
         if it == nd - 1:
             pm = np.array([np.sum(np.abs(c_mesh[sidx == s])**2) for s in range(len(n2s))])
             pc = np.array([np.sum(np.abs(c_cont[sidx == s])**2) for s in range(len(n2s))])
+            pl = np.array([np.sum(np.abs(c_lat[sidx == s])**2) for s in range(len(n2s))])
             ratio = pm/pc - 1.0
+            ratio_lat = pm/pl - 1.0
+            res["power_ratio_lattice_all"] = float(np.abs(ratio_lat).max())
             late = dc["time"] >= np.log(kk) + 2.0
             res["power_ratio_low"] = float(np.abs(ratio[(kk <= 4.0) & late]).max())
             res["power_ratio_all"] = float(np.abs(ratio[late]).max())
@@ -338,12 +374,19 @@ def t4(runs, out):
                         "perturbation")
     ax[0, 0].legend()
     for v, mk in zip(res["so"], "os^v"):
-        ax[0, 1].plot(t[1:], res["so"][v][1:], mk + "-", ms=3, label=v)
+        ln, = ax[0, 1].plot(t[1:], res["so"][v][1:], mk + ":", ms=3, mfc="none",
+                            label=v + ", scales 2 / 1")
+        if big:
+            ax[0, 1].plot(t[1:], res["so_big"][v][1:], mk + "-", ms=3,
+                          color=ln.get_color(), label=v + ", scales 200 / 100")
     ax[0, 1].axhline(4.0, color="k", lw=0.5)
     ax[0, 1].set_xlabel(r"$t$ [$1/H_*$]")
-    ax[0, 1].set_ylabel("rms(D - B)/rms(C - B): spectator scale 2 over 1")
-    ax[0, 1].legend()
-    ax[1, 0].plot(kk, ratio, "o", ms=3)
+    ax[0, 1].set_ylabel("ratio of the rms differences from the run\nwithout spectator "
+                        "perturbation")
+    ax[0, 1].legend(fontsize=5, ncol=2)
+    ax[1, 0].plot(kk, ratio, "o", ms=3, label=r"continuum $W u a$")
+    ax[1, 0].plot(kk, ratio_lat, "x", ms=4, label="lattice response")
+    ax[1, 0].legend(fontsize=6)
     ax[1, 0].axhline(0.0, color="k", lw=0.5)
     ax[1, 0].set_xlabel(r"$|n|$")
     ax[1, 0].set_ylabel(r"spectator shell power, mesh / $|W u a|^2 - 1$ (last dump)")
@@ -476,6 +519,19 @@ def rms_hm(f):
             float(np.sqrt(np.mean(F["Mx"]**2 + F["My"]**2 + F["Mz"]**2))))
 
 
+def even_rms(fa, fb):
+    """rms of the even parts (X(s) + X(-s))/2 of H - <H> and of M_i, and the rms of
+    the even part of H - <H> over the first-order size 4 H rms(dK)"""
+    A, B = sf.read_dump(fa)["fields"], sf.read_dump(fb)["fields"]
+    eh = 0.5*(A["H"] + B["H"])
+    eh = eh - eh.mean()
+    em = sum((0.5*(A[c] + B[c]))**2 for c in ("Mx", "My", "Mz"))
+    dk = 0.5*(A["K"] - B["K"])
+    s_h = 4.0*(-A["K"].mean()/3.0)*np.sqrt(np.mean(dk**2))
+    return (float(np.sqrt(np.mean(eh**2))), float(np.sqrt(np.mean(em))),
+            float(np.sqrt(np.mean(eh**2))/s_h))
+
+
 def t6(runs, out):
     base = os.path.join(runs, "c")
     fp, fm, fh = (dumps(os.path.join(base, x), "mfdq") for x in ("p", "m", "h"))
@@ -495,6 +551,20 @@ def t6(runs, out):
     res["nok_odd_m"] = [x[1] for x in nok]
     cp, cm = (dumps(os.path.join(base, x), "mfdq") for x in ("cont_p", "cont_m"))
     res["cont_odd_h"], res["cont_odd_m"] = odd_even(cp[0], cm[0])
+    # journal entry 5: even parts with the fourth run, and the single-field control
+    gdir = os.path.join(runs2 or runs, "g")
+    fhm = dumps(os.path.join(gdir, "hm"), "mfdq")
+    res["even4_h"], res["even4_m"], res["even_h_over_first"] = [], [], []
+    for a, b, c, d in zip(fp, fm, fh, fhm):
+        e1, eh_ = even_rms(a, b), even_rms(c, d)
+        res["even4_h"].append(eh_[0]/e1[0] if e1[0] > 0 else float("nan"))
+        res["even4_m"].append(eh_[1]/e1[1] if e1[1] > 0 else float("nan"))
+        res["even_h_over_first"].append(e1[2])
+    sp_, sm_ = (dumps(os.path.join(gdir, x), "sr") for x in ("sr_p", "sr_m"))
+    res["single_times"] = [sf.read_dump(a)["time"] for a in sp_]
+    one = [odd_even(a, b) for a, b in zip(sp_, sm_)]
+    res["single_odd_h"] = [x[0] for x in one]
+    res["single_odd_m"] = [x[1] for x in one]
     t = np.array(res["times"])
     fig, ax = plt.subplots(1, 2, figsize=(8.4, 3.5), constrained_layout=True)
     ax[0].semilogy(t, np.maximum(res["odd_h"], 1e-17), "o-", ms=3, label=r"$H$, sources as derived")
@@ -505,11 +575,21 @@ def t6(runs, out):
                    label=r"$M_i$, without the kick of $\hat K$")
     ax[0].semilogy([0.0], [res["cont_odd_h"]], "k*", ms=8,
                    label=r"$H$ at $t = 0$, continuum $k^2$ in the slice")
+    if res["single_times"]:
+        ax[0].semilogy(res["single_times"], np.maximum(res["single_odd_h"], 1e-17), "o:",
+                       ms=3, mfc="none", color="k", label=r"$H$, single field (release path)")
+        ax[0].semilogy(res["single_times"], np.maximum(res["single_odd_m"], 1e-17), "s:",
+                       ms=3, mfc="none", color="0.5",
+                       label=r"$M_i$, single field (release path)")
     ax[0].set_xlabel(r"$t$ [$1/H_0$]")
     ax[0].set_ylabel("odd part / size of the first-order terms")
     ax[0].legend(fontsize=6)
-    ax[1].plot(t, res["even_h"], "o-", ms=3, label=r"rms $H$")
-    ax[1].plot(t, res["even_m"], "s-", ms=3, label=r"rms $|M|$")
+    ax[1].plot(t, res["even_h"], "o:", ms=3, mfc="none", label=r"rms $H$ of one run")
+    ax[1].plot(t, res["even_m"], "s:", ms=3, mfc="none", label=r"rms $|M|$ of one run")
+    if res["even4_h"]:
+        tt = t[:len(res["even4_h"])]
+        ax[1].plot(tt, res["even4_h"], "o-", ms=3, label=r"even part of $H - \langle H\rangle$")
+        ax[1].plot(tt, res["even4_m"], "s-", ms=3, label=r"even part of $M_i$")
     ax[1].axhline(0.25, color="k", lw=0.5)
     ax[1].set_xlabel(r"$t$ [$1/H_0$]")
     ax[1].set_ylabel("mode scale 1/2 over mode scale 1")
@@ -694,16 +774,23 @@ def t12(runs, out):
     return res
 
 
+runs2 = None
+
+
 def main():
+    global runs2
     out = sys.argv[1]
     runs = sys.argv[sys.argv.index("--runs") + 1]
-    tests = [a for a in sys.argv[2:] if a.startswith("t")]
+    if "--runs2" in sys.argv:      # run directory of the groups f, s, g
+        runs2 = sys.argv[sys.argv.index("--runs2") + 1]
+    tests = [a for a in sys.argv[2:] if a in ("t1", "t2", "t3", "t4", "t5", "t6", "t7",
+                                             "t8", "t9", "t10", "t11", "t12")]
     os.makedirs(out, exist_ok=True)
     table = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t7=t7, t8=t8, t9=t9, t10=t10,
                  t11=t11, t12=t12)
     res = {}
     for t in tests:
-        res[t] = table[t](runs, out)
+        res[t] = table[t](runs2 if t in ("t10", "t11", "t12") else runs, out)
         short = {k: v for k, v in res[t].items()
                  if not isinstance(v, (list, dict)) or len(json.dumps(v)) < 400}
         print(t, json.dumps(short, indent=1))
