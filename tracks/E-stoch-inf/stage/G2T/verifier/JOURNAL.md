@@ -1,0 +1,106 @@
+# JOURNAL of the fresh verifier of G2T (tensor stochastic sources, release core-v0.11)
+
+Helper stage/G2T/verifier of E-stoch-inf, batch 52, 2026-12-01. I produced nothing of what I check. Release under
+test: core-v0.11 (tag on 01202bb7), processor executable `scratch/core/exe/core_nrpic_v11/athena_cpu` (sha256
+3f168be7..., COMMIT 01202bb7). My readers and references are in `scripts/` and import nothing of Track E
+(`tensor/check/*.py`, `tensor/spec/ref/*`, `noise/ref/*`, `ladder/scripts/*`) or of core (`python/nrpic/*`).
+
+## Entry 0 (13:05 PST): what I read, and in which order
+
+Read, in this order: CLAUDE.md, CHARTER.md to "Owners", decisions 0010 and 0063, `stage/G2T/VERIFIER_LIST.md`,
+`stage/G2T/CRITERIA.md`, `stage/G2T/CHECK_VERDICTS.md`, `tensor/spec/TESTS.md` (T0-T10, amendments A1-A7),
+`tensor/check/CHECK.md`, `tracks/core/RELEASE-v0.11.md`, `coord/INTERFACES/noise_tensor.md`, `tensor/spec/SPEC.md`
+sections 3-11 (equations, normalisation, polarisation rule, draws, slice, extraction), the dump layout in
+`athenak/src/scalar_field/scalar_field_diag.cpp:30-50`, `utils/rng.hpp`, `utils/rng_mesh.hpp`, the stencil
+symbols `scalar_field_noise.cpp:99-108`, `scalar_field_slice.cpp:60-70`, Track E's `ladder_lib.curvature` (for the
+definition of R^NR only; my R^NR is derived in entry 2). Independence is therefore partial: VERIFIER_LIST.md asks
+that the verifier not be given CHECK_VERDICTS.md and CHECK.md; my task named CHECK.md and I read both before
+writing a prediction. I say where my predictions lean on the checker's numbers.
+
+## Entry 1 (13:10 PST): predictions for item (1), before any reader exists
+
+W1 = T1 (run E-20261201-144230-0d0a8e9, member T1, 64^3, tensor only, one cycle, dump_tensor):
+- P1a: At_ij of dump 0 equals my synthesis (mode file, own Philox draws, own polarisation rule, window from the
+  .tmodes header's H, eps1 and noise_sigma, noise_sharpness; then minus a third of the gt-trace) within 1e-13 of
+  rms(At) in all six components. Refuted: above 1e-10 of rms (basis, sign, phase, key or normalisation).
+- P1b: off-diagonal gt within 1e-13 of rms(gt - delta); diagonal gt within 4 ulp(1) absolute but NOT within 1e-12 of
+  rms (I expect the rounding of 1 + h, as the checker reported: this leans on CHECK.md).
+- P1c: T^h_ij of dump 0 equals my synthesis with the record's S_h within 1e-13 of rms; my own S_h (window
+  derivatives from H, eps1, eps2 of the header) equals the record's S_h per shell within 1e-10 relative where
+  |S_h| > 1e-8 max|S_h|. Refuted: 1e-6 or worse (another W'' formula or another eps2 convention).
+- P1d: my Philox (pure Python from the published algorithm) agrees with numpy.random.Philox and with the
+  Random123 known-answer vectors for philox4x64-10; refuted by any differing word.
+W2 = T3/T4 (runs E-20261201-150553-0707bfd P1, PM, PH, PMH, L3, L3m; E-20261201-154454-2897314 P0; 32^3):
+- P2a: odd part O[M] absolute rms 1e-16 to 1e-13 at every dump, the same within a factor 3 at s = 1 and s = 1e-3
+  (rounding floor; leans on CHECK.md). O[M]/rms(qh At) above 1e-12 at late dumps (so T3(i) as written fails).
+- P2b: O[H] equals my R_lin = chi_b IFFT[sum_a (kappa_a^2 - qq_a^2) gt_aa] (derived in entry 2 from the stencil
+  symbols, before reading H) within 1e-3 of rms O[H] for 1 <= t <= 6; above that at t = 0 and the last dumps.
+  Refuted: a ratio O[H]/R_lin away from 1 by more than 1e-2 where O[H] is 100 floors above rounding (a factor
+  in the code's normalisation of H, or another stencil).
+- P2c: even parts after subtracting P0: E(1/2)/E(1) in [0.24, 0.26] (H and M) at every dump where E(1/2) is 10
+  floors (s = 1e-3 pair) above rounding; without P0 subtracted E[H] ratio near 1 (the homogeneous part).
+- P2d: T4: |det gt - 1| <= 1e-14, |gt^ij At_ij| <= 1e-14 max|At|, TT fraction of odd gt >= 1 - 1e-12; centred
+  divergence of odd At at the rounding floor (absolute, same at s = 1e-3).
+W3 = T10 (P1): box <gtTF gtTF> equals the realisation's own sum 4 L^-3 sum_H |W h|^2 (|b+|^2 + |bx|^2) (record h, W;
+  my draws) within 1e-4 at every dump after t = 0.25 (at t = 0: below 1e-6); the realisation lies within 3 sd of its
+  expectation 8 L^-3 sum_H |W h|^2 (sd from the chi^2 of 4 real dof per mode), z positive and below 2 [leans on 0.84].
+Own run V1 (release executable, quadratic deck, both sectors, 32^3, nmax2 = 64, to t = 8.5, dumps every 0.5):
+- P4a: my own linear reference (background and Bunch-Davies tensor and Mukhanov-Sasaki modes integrated from
+  k/aH = 200, written here, not from any mode file) gives at t* |h| and h'/h within 1e-5 of the tensor mode file
+  `tensor/spec/modes/modes_tensor_sr_n64.txt` (and |R|, R'/R within 1e-5 of `ladder/inputs/modes_n64.txt`).
+- P4b: mesh TT power per shell at t = 8.5 over (my linear |h|^2 x the realisation's |beta|^2, window W = 1 at the
+  end): within 1e-3 for |n|^2 <= 16, within 2e-2 for all shells (the `shells` dispersion at k dx up to pi/2).
+- P4c: lockstep (.tmodes, .modes) r per shell = 16 eps1(crossing) x (0.975 to 0.99); mesh Delta[h^TT]/Delta[R^NR]
+  per shell over the realisation's linear ratio (my mode functions x its draws) within 1e-3 for |n|^2 <= 16.
+  Refuted: a mesh ratio off by 1e-2 at low shells, or a lockstep r outside [0.97, 1.0] of 16 eps1.
+
+## Entry 2 (13:12 PST): derivations my readers use (written before reading any constraint field)
+
+- Fourier convention. A field X(x) = L^(-3/2) sum_{n in H} 2 Re[c_n e^(i k_n.(x - x0))] on cell centres x - x0 =
+  (j + 1/2) dx has numpy FFT F[n] = N^3 L^(-3/2) c_n e^(i pi (n_x + n_y + n_z)/N), so c_n = F[n] L^(3/2)
+  e^(-i pi sum n/N) / N^3; box variance <X^2> = 2 L^-3 sum_H |c_n|^2. For h_ij = sum_s eps^s_ij c^s with
+  eps:eps = 2: <h_ij h_ij> = 4 L^-3 sum_H (|c+|^2 + |cx|^2), and c^s = eps^s_ij X_ij(n)/2.
+- Spectra: Delta[X](k) = k^3/(2 pi^2) <|c_n|^2> over a shell (for h: sum_ij |X_ij(n)|^2), so that the variance is
+  the integral over ln k. P_t = (2 k^3/pi^2)|h|^2, P_R = k^3/(2 pi^2)|R|^2 for <|beta|^2> = <|alpha|^2> = 1.
+- R_lin. For gamma_ij = a^2 (delta_ij + h_ij) with h transverse to the stencil vector kappa (sum_j kappa_j h_ij = 0)
+  and trace-free, the first-order Ricci scalar as a diagnostic with Dxy = Dx Dy off the diagonal (symbol
+  -kappa_i kappa_j) and Dxx on it (symbol -qq_i^2) is a^-2 [-sum_{i!=j} kappa_i kappa_j h_ij - sum_i qq_i^2 h_ii]; the
+  transversality gives sum_{j!=i} kappa_i kappa_j h_ij = -kappa_i^2 h_ii, hence R_lin(n) = a^-2 sum_i (kappa_i^2 -
+  qq_i^2) h_ii(n). With chi = det(gamma)^(-1/3) = a^-2 at first order: R_lin = chi_b IFFT[...]. Symbols for nghost 4:
+  kappa dx = 1.5 sin t - 0.3 sin 2t + sin 3t/30, qq^2 dx^2 = 49/18 - 3 cos t + 0.3 cos 2t - cos 3t/45 (t = k_d dx).
+  I test the formula on an analytic TT field with real-space stencils before using it (test V5 of `test_vlib.py`).
+- R^NR (for r). gamma_ij = a^2 [(1 + 2A) delta_ij + 2 d_i d_j E]: chi = a^-2 (1 - 2A - (2/3) lap E), gt_ij - delta_ij =
+  2 d_i d_j E - (2/3) delta_ij lap E. In Fourier space delta chi/(2 chi) = -A + k^2 E/3 and (1/4) n_i n_j dgt_ij =
+  -k^2 E/3, so -A = delta chi/(2 chi) + (1/4) n_i n_j dgt_ij, and the comoving curvature (A - H dphi/dphi_dot, up to
+  sign) gives R = delta chi/(2 chi_b) + (H/Pi_b) delta phi + (1/4) n_i n_j dgt_ij(n) (n the continuum unit vector;
+  zeta = -R). Only |R|^2 enters r.
+
+## Entry 3 (13:12 PST): predictions for item (3), the momentum record of the inflection deck with both sectors
+
+Facts I start from (CHECK.md, RELEASE-v0.11.md; not mine): <|M|/[M]> with both sectors over the scalar-only twin
+reaches 2.06 at N = 0.88 on 32^3 (nmax2 = 64) and 9.26 at N = 2.53 on the card at 128^3 (nmax2 = 1024); the H
+record's excess is the diagnostic's first-order stencil term. Note: the card differs from 32^3 in the MODE SET
+(nmax2 1024 vs 64), not only in the mesh; both have the top shell at k dx = pi/2.
+Runs (release executable, inflection deck, nmax2 = 64 unless said; all members on one core each):
+U32S scalar only; U32T s = 1; U32Tm s = -1; U32Th s = 1/2; U32TO tensor only (noise_mode_scale = 0, s = 1); U32TL
+s = 1 with noise_tensor_mode_eq = lattice; U32Sd, U32Td the scalar-only and s = 1 members at Courant 0.125; U64S,
+U64T at 64^3 to t = 3.5; U64S2, U64T2 at 64^3 with nmax2 = 256 to t = 3.5 (top shell again at k dx = pi/2).
+Decomposition: dM(s) = M(s) - M(0) per cell; odd part (dM(1) - dM(-1))/2 = cross terms scalar x tensor (linear in
+s); even part (dM(1) + dM(-1))/2 = tensor x tensor (s^2).
+- P3a [main hypothesis]: the excess is second order in the tensor amplitude (tensor x tensor): rms of the even part
+  exceeds rms of the odd part at the dumps where the record ratio is largest; rms dM(1/2)/rms dM(1) in [0.2, 0.35]
+  there. Refuted: ratio above 0.4 (linear dominates: a cross term or a first-order diagnostic term) or near 1
+  (amplitude-independent: rounding).
+- P3b: the tensor-only member U32TO has an M field whose rms is within a factor 1.5 of the even part of U32T/U32Tm
+  (the s^2 part does not need the scalar sector). Refuted: U32TO's M at the rounding floor while the even part is not.
+- P3c: halving the step changes rms dM(1) by less than 10 per cent (not a time-discretisation error of the kick).
+  Refuted: a fall by 8 or more.
+- P3d: lattice mode equation: rms dM within 10 per cent of the shells member.
+- P3e: mesh 32^3 -> 64^3 at the same mode set: rms dM(1) changes by less than a factor 2 (a property of the
+  continuum second-order sources, not of truncation); the scalar-only M also within a factor 2 (also second order).
+  Refuted: dM falls by 16 or more (truncation) or grows by 4 or more (rounding through derivatives).
+- P3f: mode set 64 -> 256 at 64^3: the record ratio <|M|/[M]>_T/<|M|/[M]>_S grows (more tensor shells whose power is
+  flat, while the USR scalar power at the added shells is below the tensor's early on). Refuted: no growth.
+- Meaning, predicted: the tensor-induced momentum violation is second order, about h^2 relative to the first-order
+  fields, so a tensor result at first order (spectra, r) is untouched at the 1e-5 level, while any second-order
+  tensor statement (induced tensors, tensor-scalar correlations) carries a violation of its own order.
