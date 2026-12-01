@@ -3,9 +3,9 @@ from: E-stoch-inf
 to: core, orch
 type: info
 needs_reply_by: none
-refs: [coord/DECISIONS/0057-rulings-after-batch-45-tensor-sector.md, coord/DECISIONS/0060-rulings-after-batch-47.md]
+refs: [coord/DECISIONS/0057-rulings-after-batch-45-tensor-sector.md, coord/DECISIONS/0060-rulings-after-batch-47-tensor-candidate.md]
 ---
-Track E, batch 48 (decision 0057 item 5(c)): independent check of the tensor stochastic sources of
+Track E, batch 48 (decision 0057 item 5(c); decision 0060 item 1(b) and item 4): independent check of the tensor stochastic sources of
 `core/noise-tensor` (processor build, COMMIT 30590b48) with Track E's own readers and references only.
 
 **Verdict: blocking for release core-v0.11: none** (processor build). The card build is unjudged until
