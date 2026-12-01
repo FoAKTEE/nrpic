@@ -10,6 +10,9 @@ a(t*) = 1; Bunch-Davies start of every shell at k = 200 a H; hbar scale Hs = 1e-
       32^3 box with nmax2 = 36 crosses about 2.3 e-folds before the turn's peak (turn rate 1.45 H at N = 34.25).
   T3  three fields, M2 = [[1, 0, 0], [0, 81, 4], [0, 4, 16]] (bilinear g23 = 4), slice at N* = 25.5 (all three rolling,
       turn 0.15 H): item 4, three fields with rolling backgrounds against an independent integration.
+  SP  inflaton V = phi1^2/2 with a massless spectator (chi_b = Pi_chi = 0), slice at N* = 10 (SPEC M1-M3, M7); with it the
+      single-field twin SP1 (nfields absent; mode file of R in the release's format, R = H u_11/Pi_b,
+      R' = (H/Pi_b)(u_11' + (Pi_b eps2/2) R)).
 Every option of the deck has core's name (interface multi_field.md section 2; READY of core_multi-field).
 """
 import json
@@ -30,6 +33,7 @@ CASES = {
     "S2": dict(M2=[[1, 3], [3, 81]], p0=[2.2, 2.2], Nstar=35.5, nmax2=36, tlim=3.0),
     "M4": dict(M2=[[1, 0], [0, 81]], p0=[2.2, 2.2], Nstar=29.5, nmax2=36, dN_end=7.5),
     "T3": dict(M2=[[1, 0, 0], [0, 81, 4], [0, 4, 16]], p0=[2.2, 1.5, 1.5], Nstar=25.5, nmax2=36, tlim=3.0),
+    "SP": dict(M2=[[1, 0], [0, 0]], p0=[3.0, 0.0], Nstar=10.0, nmax2=36, tlim=5.5),
 }
 
 DECK = """# Track E mf_check deck {name}: {what}
@@ -123,6 +127,30 @@ slice_delta_pi = corrected
 {problines}"""
 
 
+def write_single_field_twin(out, cc, modes, deck):
+    """Single-field twin of SP: the release's mode file (rows n2 Re_R Im_R Re_dR Im_dR, scalar_field_2.md section 2)
+    from the inflaton's own mode u_11 (decoupled: u_12 = u_21 = 0), and the deck without the second field."""
+    b = R.bg_quantities(cc.M2, cc.phi, cc.pi)
+    H, pi1 = b["H"], cc.pi[0]
+    with open(os.path.join(out, "SP1_modes.txt"), "w") as fp:
+        fp.write("# single-field twin of SP (mf_check/make_cases.py): R = H u_11/Pi_b, dR = (H/Pi_b)(du_11 + Pi_b eps2/2 R)\n")
+        fp.write("# n2  Re_R  Im_R  Re_dR  Im_dR\n")
+        for n2 in sorted(modes):
+            u, du = modes[n2]
+            assert abs(u[0, 1]) == 0.0 or abs(u[0, 1]) < 1e-30 * abs(u[0, 0])
+            Rq = H * u[0, 0] / pi1
+            dR = (H / pi1) * (du[0, 0] + pi1 * b["e2"] / 2 * Rq)
+            fp.write(f"{n2} {Rq.real:.17e} {Rq.imag:.17e} {dR.real:.17e} {dR.imag:.17e}\n")
+    lines = []
+    skip = ("nfields", "potential_2", "mass_2", "phi0_2", "pi0_2")
+    for ln in deck.splitlines():
+        if ln.strip().startswith(skip):
+            continue
+        lines.append(ln.replace("SP_modes.txt", "SP1_modes.txt"))
+    with open(os.path.join(out, "SP1.athinput"), "w") as fp:
+        fp.write("# Single-field twin of SP (nfields absent; release's mode-file format)\n" + "\n".join(lines) + "\n")
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     meta = {}
@@ -156,12 +184,15 @@ def main(out):
             pl.append(f"pi0_{I}          = {cc.pi[I-1]:.17e}")
         what = {"S2": "two fields with a bilinear coupling, turning trajectory at the slice",
                 "M4": "double quadratic, turn 2-4 e-folds after the last crossing (SPEC M4)",
-                "T3": "three rolling fields with a bilinear coupling"}[name]
+                "T3": "three rolling fields with a bilinear coupling",
+                "SP": "slow-roll inflaton with a massless spectator at rest (SPEC M1-M3, M7)"}[name]
         deck = DECK.format(name=name, what=what, seed=SEED, tlim=tlim, m1=math.sqrt(cc.M2[0, 0]),
                            dump_dt=0.5, nmax2=c["nmax2"], modefile=f"{name}_modes.txt", n=n,
                            fieldlines="\n".join(fl) + "\n", phi1=cc.phi[0], pi1=cc.pi[0], problines="\n".join(pl) + "\n")
         with open(os.path.join(out, f"{name}.athinput"), "w") as fp:
             fp.write(deck)
+        if name == "SP":
+            write_single_field_twin(out, cc, modes, deck)
         # background history after t* for the record (turn rate, eps1 against code time)
         Ns = np.linspace(-1.0, c.get("dN_end", 4.0), 401)
         hist = []

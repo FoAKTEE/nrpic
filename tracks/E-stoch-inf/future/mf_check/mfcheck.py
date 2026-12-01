@@ -701,6 +701,133 @@ def cmd_m4(a):
     fs.save(fig, os.path.join(a.out, "fig_m4"))
 
 
+# ------------------------------------------------------------------ spectator deck: SPEC M1, M2, M3, M7
+def cmd_spect(a):
+    import figstyle as fs
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from scipy.stats import chi2 as C2
+    c = load_case("SP")
+    n = 2
+    nlist = R.hemisphere(c["nmax2"])
+    n2 = (nlist * nlist).sum(1)
+    k = np.sqrt(n2.astype(float))
+    al = R.draws(c["seed"], nlist, n)
+    shells = sorted(set(n2.tolist()))
+    d2, d1 = dumps(a.run2), dumps(a.run1, base="mfc")
+    recs = [read_modes_record(p, n)[0] for p in modes_files(a.run2)]
+    times = [max(h["time"], 1e-12) for h in recs]
+    ref = R.evolve_after(c["M2_code"], c["phi"], c["pi"], c["modes"], times)
+    rk = sorted(ref.keys())
+    out = {"M1": [], "M2": {}, "M3": None, "M7": None}
+    names_inf = ["phi", "Pi", "K", "chi", "gxx", "Axx", "Axy"]
+    # M1: J from field 1 alone; inflaton sector against the single-field twin
+    for j, (p2, p1) in enumerate(zip(d2, d1)):
+        h2, f2 = read_fields(p2, names_inf + ["phi2", "noise0", "noise1", "noise2"])
+        h1, f1 = read_fields(p1, names_inf)
+        hdr = recs[j]
+        Jdev = float(np.max(np.abs(f2["noise2"] - hdr["pi_b"][0] * f2["noise0"])))
+        dchi = float(np.sqrt(np.mean((f2["phi2"] - np.mean(f2["phi2"])) ** 2)))
+        rel = {}
+        for nm in names_inf:
+            pert = f1[nm] - np.mean(f1[nm])
+            rel[nm] = float(np.sqrt(np.mean((f2[nm] - f1[nm]) ** 2)) / max(np.sqrt(np.mean(pert ** 2)), 1e-300))
+        out["M1"].append(dict(t=h2["time"], J_minus_Pi1_I1_max=Jdev, rms_dchi=dchi, bound=10 * dchi ** 2, rel=rel,
+                              max_rel=max(rel.values())))
+        print(f"M1 t={h2['time']:.2f} J-Pi1 I1 {Jdev:.1e} max rel {max(rel.values()):.2e} bound {10 * dchi ** 2:.2e}", flush=True)
+    # M2: spectator shell power at N_k + 3 against the realisation's own linear field
+    lnas = np.array([ref[t][2] for t in rk])
+    Hs_ = np.array([R.bg_quantities(c["M2_code"], ref[t][0], ref[t][1])["H"] for t in rk])
+    m2rows = {}
+    for q in shells:
+        kq = math.sqrt(q)
+        aH = np.exp(lnas) * Hs_
+        if aH[-1] < kq:
+            continue
+        # crossing by interpolation in ln(aH)
+        Nk = float(np.interp(math.log(kq), np.log(aH), lnas))
+        jt = int(np.argmin(np.abs(lnas - (Nk + 3.0))))
+        if lnas[jt] < Nk + 2.75:
+            continue
+        m2rows[q] = dict(Nk=Nk, j=jt, N=float(lnas[jt]))
+    cache = {}
+    for q, r_ in m2rows.items():
+        j = r_["j"]
+        if j not in cache:
+            _, Q, _ = q_from_dump(d2[j], c, nlist, recs[j])
+            phi_r, pi_r, lna_r, Ur = ref[rk[j]]
+            b = R.bg_quantities(c["M2_code"], phi_r, pi_r)
+            W, _, _ = R.window(k, b["H"], math.exp(lna_r), b["e1"], b["e2"])
+            Ua = np.array([Ur[int(x)][0] for x in n2])
+            cache[j] = (Q, W[:, None] * np.einsum("mia,ma->mi", Ua, al))
+        Q, Qr = cache[j]
+        m = n2 == q
+        r_["ratio_minus_1"] = float(np.mean(np.abs(Q[m, 1]) ** 2) / np.mean(np.abs(Qr[m, 1]) ** 2) - 1)
+    out["M2"] = {int(q): v for q, v in m2rows.items()}
+    kmax = math.sqrt(c["nmax2"])
+    low = [abs(v["ratio_minus_1"]) for q, v in m2rows.items() if math.sqrt(q) <= kmax / 2]
+    allv = [abs(v["ratio_minus_1"]) for v in m2rows.values()]
+    out["M2_summary"] = dict(shells_judged=len(m2rows), max_low=max(low) if low else None, max_all=max(allv) if allv else None)
+    print("M2", out["M2_summary"], flush=True)
+    # M3 and M7 at the last dump
+    j = len(d2) - 1
+    _, Q, _ = q_from_dump(d2[j], c, nlist, recs[j])
+    phi_r, pi_r, lna_r, Ur = ref[rk[j]]
+    b = R.bg_quantities(c["M2_code"], phi_r, pi_r)
+    W, _, _ = R.window(k, b["H"], math.exp(lna_r), b["e1"], b["e2"])
+    Ua = np.array([Ur[int(x)][0] for x in n2])
+    Qr = W[:, None] * np.einsum("mia,ma->mi", Ua, al)
+    rows = []
+    for q in shells:
+        m = n2 == q
+        cnt = int(m.sum())
+        r = float(np.mean((Q[m, 0] * np.conj(Q[m, 1])).real) / math.sqrt(np.mean(np.abs(Q[m, 0]) ** 2) * np.mean(np.abs(Q[m, 1]) ** 2)))
+        rows.append(dict(n2=int(q), count=cnt, r=r, z=r * math.sqrt(2 * cnt)))
+    zz = np.array([x["z"] for x in rows])
+    frac_ok = float(np.mean([abs(x["r"]) < 3 / math.sqrt(x["count"]) for x in rows]))
+    x2 = float(np.sum(zz ** 2))
+    out["M3"] = dict(t=recs[j]["time"], shells=len(rows), frac_within_3_over_sqrt_count=frac_ok,
+                     chi2=x2, dof=len(rows), p=float(C2.sf(x2, len(rows))), rows=rows)
+    print("M3", {k_: v for k_, v in out["M3"].items() if k_ != "rows"}, flush=True)
+    _, fphi2 = read_fields(d2[j], ["phi2"])
+    var_mesh = float(np.mean((fphi2["phi2"] - np.mean(fphi2["phi2"])) ** 2))
+    var_own = float(np.sum(2 * np.abs(Qr[:, 1]) ** 2) / R.L ** 3)
+    var_exp = float(np.sum(2 * W ** 2 * np.sum(np.abs(Ua[:, 1, :]) ** 2, axis=1)) / R.L ** 3)
+    nind = int(np.sum(W > 0.5))
+    # sampling scatter of the box variance: each hemisphere mode contributes 2 W^2 |u|^2 |a|^2 / L^3 with |a|^2 ~ Exp(1)
+    contrib = 2 * W ** 2 * np.sum(np.abs(Ua[:, 1, :]) ** 2, axis=1) / R.L ** 3
+    sig = float(np.sqrt(np.sum(contrib ** 2)))
+    out["M7"] = dict(t=recs[j]["time"], var_mesh=var_mesh, var_own=var_own, var_expect=var_exp, n_ind=nind,
+                     mesh_over_expect_minus_1=var_mesh / var_exp - 1, criterion_as_written=3 / math.sqrt(nind),
+                     mesh_over_own_minus_1=var_mesh / var_own - 1, sampling_sigma_rel=sig / var_exp)
+    print("M7", out["M7"], flush=True)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "spect.json"), "w") as fp:
+        json.dump(out, fp, indent=1)
+    fs.use_style()
+    cols = fs.series_colors(5)
+    fig, axs = plt.subplots(1, 3, figsize=(12.0, 3.4))
+    ax = axs[0]
+    T = [x["t"] for x in out["M1"]]
+    ax.semilogy(T, [max(x["max_rel"], 1e-18) for x in out["M1"]], "o-", color=cols[0], ms=3, label="inflaton sector: two fields vs one (max over fields)")
+    ax.semilogy(T, [x["bound"] for x in out["M1"]], "--", color=cols[1], label=r"M1 bound $10\,(\mathrm{rms}\,\delta\chi)^2$")
+    ax.set_xlabel("$t$"); ax.set_ylabel("rms difference / rms perturbation")
+    ax.set_title("(a) M1", fontsize=9); ax.legend(fontsize=6, frameon=False)
+    ax = axs[1]
+    qs = sorted(m2rows)
+    ax.semilogy(np.sqrt(qs), [abs(m2rows[q]["ratio_minus_1"]) + 1e-18 for q in qs], "o", color=cols[0], ms=3, label=r"$|P^{\rm mesh}_{\chi}/P^{\rm own}_{\chi}-1|$ at $N_k+3$")
+    ax.axhline(1e-3, color="0.5", ls="--", lw=0.7); ax.axhline(5e-3, color="0.5", ls=":", lw=0.7)
+    ax.set_xlabel("$|n|$"); ax.set_title("(b) M2", fontsize=9); ax.legend(fontsize=6, frameon=False)
+    ax = axs[2]
+    ax.plot(np.sqrt([x["n2"] for x in rows]), [x["r"] for x in rows], "o", color=cols[0], ms=3, label=r"$r_{\phi\chi}$ per shell")
+    ax.plot(np.sqrt([x["n2"] for x in rows]), [3 / math.sqrt(x["count"]) for x in rows], "--", color="0.5", lw=0.7, label=r"$\pm 3/\sqrt{\rm count}$")
+    ax.plot(np.sqrt([x["n2"] for x in rows]), [-3 / math.sqrt(x["count"]) for x in rows], "--", color="0.5", lw=0.7)
+    ax.set_xlabel("$|n|$"); ax.set_title(f"(c) M3 at t = {recs[j]['time']:.2f}", fontsize=9); ax.legend(fontsize=6, frameon=False)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, "fig_spect"))
+
+
 # ------------------------------------------------------------------ tensor sector beside two fields (item 4)
 def read_tmodes(path):
     hdr = {}
@@ -898,9 +1025,10 @@ def main():
     q = sub.add_parser("hist"); q.add_argument("out"); q.add_argument("--full"); q.add_argument("--cont"); q.add_argument("--after", type=float)
     q = sub.add_parser("lean"); q.add_argument("out"); q.add_argument("--full"); q.add_argument("--lean")
     q = sub.add_parser("tensor"); q.add_argument("out"); q.add_argument("--run"); q.add_argument("--twin")
+    q = sub.add_parser("spect"); q.add_argument("out"); q.add_argument("--run2"); q.add_argument("--run1")
     a = p.parse_args()
     {"predict": cmd_predict, "slice": cmd_slice, "kicks": cmd_kicks, "cross": cmd_cross, "con": cmd_con, "m4": cmd_m4,
-     "bytes": cmd_bytes, "hist": cmd_hist, "lean": cmd_lean, "tensor": cmd_tensor}[a.cmd](a)
+     "bytes": cmd_bytes, "hist": cmd_hist, "lean": cmd_lean, "tensor": cmd_tensor, "spect": cmd_spect}[a.cmd](a)
 
 
 if __name__ == "__main__":
