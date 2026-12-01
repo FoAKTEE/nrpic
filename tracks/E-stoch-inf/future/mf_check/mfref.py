@@ -144,9 +144,10 @@ def read_mode_file(path, n):
 
 
 # ------------------------------------------------------------------ evolution after t* in cosmic time
-def evolve_after(M2, phi0, pi0, modes, t_out, rtol=1e-11):
+def evolve_after(M2, phi0, pi0, modes, t_out, rtol=1e-11, offdiag_zero=False):
     """Independent integration (DOP853) of the background and every shell's mode matrix from t* = 0 with the
-    values of `modes` (the mode file). Returns dict t -> (phi, pi, lna, {n2: (u, du)})."""
+    values of `modes` (the mode file). Returns dict t -> (phi, pi, lna, {n2: (u, du)}). offdiag_zero: the
+    control of review item B5 (the off-diagonal elements of M_IJ set to zero: a code without the coupling)."""
     mod, _ = quad_model(M2)
     n = mod.n
     shells = sorted(modes)
@@ -161,6 +162,8 @@ def evolve_after(M2, phi0, pi0, modes, t_out, rtol=1e-11):
         p, pi, lna = y[:n], y[n:2 * n], y[2 * n]
         H = mod.hubble(p, pi)
         M = mod.mass_matrix(p, pi)
+        if offdiag_zero:
+            M = np.diag(np.diag(M))
         o = 2 * n + 1
         ur = y[o:o + nn].reshape(S, n, n); ui = y[o + nn:o + 2 * nn].reshape(S, n, n)
         vr = y[o + 2 * nn:o + 3 * nn].reshape(S, n, n); vi = y[o + 3 * nn:o + 4 * nn].reshape(S, n, n)

@@ -1,0 +1,14 @@
+# mf_check list B (JOURNAL entry 4): M4 at 32^3 (lean dumps); quantum mode 1 flipped alone (S2q); S2q at default
+# (bytes against p1 of list S2); bytes on Track E's SR deck at 32^3 (tensor candidate; branch with nfields absent;
+# branch with nfields = 1); restart reference R0 (S2 with rst every 1.0, to t = 2); lean dump L (S2 to t = 1);
+# three fields T3 at +-1 to t = 3
+M4   mf tracks/E-stoch-inf/future/mf_check/inputs/M4_lean.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/M4_modes.txt
+f1m  mf tracks/E-stoch-inf/future/mf_check/inputs/S2q.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt scalar_field/noise_mode_scale_1=-1.0
+p1q  mf tracks/E-stoch-inf/future/mf_check/inputs/S2q.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt
+T3p  mf tracks/E-stoch-inf/future/mf_check/inputs/T3.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/T3_modes.txt
+T3m  mf tracks/E-stoch-inf/future/mf_check/inputs/T3.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/T3_modes.txt scalar_field/noise_mode_scale=-1.0
+Bnt  nt tracks/E-stoch-inf/tensor/check/inputs/sr64_scalar.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/nlim=40
+Bmf  mf tracks/E-stoch-inf/tensor/check/inputs/sr64_scalar.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/nlim=40
+Bmf1 mf tracks/E-stoch-inf/future/mf_check/inputs/sr64_scalar_nf1.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/nlim=40
+R0   mf tracks/E-stoch-inf/future/mf_check/inputs/S2_rst.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt time/tlim=2.0
+L    mf tracks/E-stoch-inf/future/mf_check/inputs/S2_lean.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt time/tlim=1.0

@@ -80,3 +80,30 @@ Predictions:
   by t = 1 (first-order violation): the test is sensitive.
 - P3.8 (each quantum mode alone): the part of H and M_i odd in quantum mode 1 alone ((p1 - f1m)/2) is at most 1e-3 of
   the first-order terms.
+
+## Entry 4 (11:36 PST): predictions of items 2 (M4), 3 and 4 (three fields), list `inputs/list_b.list`
+
+The quantum-mode-1 flip of list S2 (f1m) stopped at start (exit 1): "Parameter 'noise_mode_scale_1' ... on command
+line not found". The branch reads `noise_mode_scale_<alpha>` with GetOrAddReal, so a fresh start takes it from the
+deck only; rerun with the deck variant `S2q.athinput` (both keys present at 1.0). Not a defect (the release refuses
+unknown command-line names on a fresh start by design); a line in the interface would help (Requests).
+
+Predictions:
+- P4.1 (M4, Track E's deck, 32^3): per-shell P_R of the mesh after the turn (N - N* >= 5.75) against the paired linear
+  reference within 1e-2 at every shell (SPEC M4), probably within 3e-3; growth of the shell P_R from before the turn
+  (N - N* about 3) to the end within 2 per cent of the reference's at every shell. The control with M_IJ diagonal
+  (no coupling; review B5's TO VERIFY) changes the reference's late shell P_R by more than 5 per cent: M4's 1e-2 does
+  see a missing off-diagonal mode matrix on this deck. 64^3 is not run (about 3.7 h on one core: 666 cycles of
+  about 20 s), so M4's resolution leg and M8 stay open.
+- P4.2 (S2q at default values = p1): every output file byte-identical to p1 of list S2.
+- P4.3 (f1m): the part of H and M_i odd in quantum mode 1 alone at most 1e-3 of the first-order terms (P3.8).
+- P4.4 (bytes): Bnt (tensor candidate) against Bmf (branch, options absent) and Bmf1 (nfields = 1 in the deck) on
+  Track E's SR deck at 32^3, 40 cycles: every common output file byte-identical.
+- P4.5 (restart): R1 continued from R0's restart file at t = 1 to t = 2: every dump, `.modes` record and the history
+  and constraint records after t = 1 byte-identical to R0's.
+- P4.6 (lean dump): each of the 17 columns of L's dumps at t = 0, 0.5, 1 byte-identical to the same column of p1's
+  full dump; the file smaller in proportion (17 of 32 variables).
+- P4.7 (three fields T3, item 4): odd H at t = 0 below 1e-6 of the first-order terms; Q_I at t = 0 equal to my
+  reference within 1e-9 (draws of dof 0, 3, 4); kick fields equal the synthesis from the code's src within 1e-10;
+  the 3 x 3 mode matrices equal my independent integration within 3e-4 to t = 3 and differ from the control with
+  M_IJ diagonal by more than 1e-2; Q_I of the mesh against my reference within 1e-3 rms for |n|^2 <= 9.

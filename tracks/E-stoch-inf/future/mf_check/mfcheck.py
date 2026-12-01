@@ -230,13 +230,488 @@ def ref_psi(c, r, k2, kind):
     return R.slice_coeffs(c["M2_code"], c["phi"], c["pi"], r["k"], r["A"], r["B"], kind=kind, k2=k2)["Psi"]
 
 
+# ------------------------------------------------------------------ the code's .modes record
+def read_modes_record(path, n):
+    hdr = {}
+    with open(path) as fp:
+        lines = [ln for ln in fp if ln.startswith("#")]
+    for ln in lines:
+        w = ln[1:].split()
+        if w[0] == "time":
+            hdr["time"] = float(w[1]); hdr["lock_time"] = float(w[4])
+        elif w[0] == "ln_a":
+            v = [float(x) for x in w[1:] if _isnum(x)]
+            hdr["lna"] = v[0]
+            hdr["phi_b"] = np.array(v[1::2][:n]); hdr["pi_b"] = np.array(v[2::2][:n])
+        elif w[0] == "H":
+            hdr["H"] = float(w[1]); hdr["a"] = float(w[3]); hdr["eps1"] = float(w[5]); hdr["eps2"] = float(w[7])
+    rows = np.loadtxt(path, comments="#")
+    U, D, S = {}, {}, {}
+    for r in rows:
+        q, I, al = int(r[0]), int(r[1]) - 1, int(r[2]) - 1
+        if q not in U:
+            U[q] = np.zeros((n, n), complex); D[q] = np.zeros((n, n), complex); S[q] = np.zeros((n, n), complex)
+        U[q][I, al] = complex(r[3], r[4]); D[q][I, al] = complex(r[5], r[6]); S[q][I, al] = complex(r[7], r[8])
+    return hdr, U, D, S
+
+
+def _isnum(x):
+    try:
+        float(x)
+        return True
+    except ValueError:
+        return False
+
+
+def modes_files(run, base="mfc"):
+    return sorted(glob.glob(os.path.join(run, f"{base}.sf.*.modes")))
+
+
+def sources_ref(c, t, phi, pi, lna, U, D, k):
+    """S_I^alpha = u W'' + (2 u' + 3 H u) W' from my own integration (my background, my window)."""
+    b = R.bg_quantities(c["M2_code"], phi, pi)
+    a = math.exp(lna)
+    W, Wd, Wdd = R.window(k, b["H"], a, b["e1"], b["e2"])
+    return U * Wdd[:, None, None] + (2 * D + 3 * b["H"] * U) * Wd[:, None, None], W
+
+
+# ------------------------------------------------------------------ kicks (item 2, B5 direct test)
+def cmd_kicks(a):
+    import figstyle as fs
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    c = load_case(a.case)
+    n = c["n"]
+    nlist = R.hemisphere(c["nmax2"])
+    n2 = (nlist * nlist).sum(1)
+    k = np.sqrt(n2.astype(float))
+    al = R.draws(c["seed"], nlist, n)
+    mfs = modes_files(a.run)
+    ds = dumps(a.run)
+    recs = [read_modes_record(p, n) for p in mfs]
+    times = [h["time"] for h, *_ in recs]
+    ref = R.evolve_after(c["M2_code"], c["phi"], c["pi"], c["modes"], [max(t, 1e-12) for t in times])
+    ref0 = R.evolve_after(c["M2_code"], c["phi"], c["pi"], c["modes"], [max(t, 1e-12) for t in times], offdiag_zero=True)
+    rk = sorted(ref.keys()); rk0 = sorted(ref0.keys())
+    out = {"case": a.case, "run": a.run, "dumps": []}
+    for j, (p, (h, U, D, S)) in enumerate(zip(ds, recs)):
+        hd, f = read_fields(p, [f"noise{i}" for i in range(n + 1)])
+        assert abs(hd["time"] - h["time"]) < 1e-12
+        rec = {"t": h["time"]}
+        # (1) contraction: dumped I_I and J against my synthesis from the code's own src column and my draws
+        Sm = np.array([S[int(q)] for q in n2]) * R.L ** 1.5         # (M, I, alpha) = S_I^alpha
+        cI = np.einsum("mia,ma->mi", Sm, al)
+        dev = []
+        for I in range(n):
+            syn = R.place(f["noise0"].shape[0], nlist, cI[:, I])
+            fld = f[f"noise{I}"]
+            dev.append(float(np.sqrt(np.mean((fld - syn) ** 2)) / max(np.sqrt(np.mean(fld ** 2)), 1e-300)))
+        synJ = R.place(f["noise0"].shape[0], nlist, cI @ h["pi_b"])
+        fJ = f[f"noise{n}"]
+        rec["I_vs_own_src"] = dev
+        rec["J_vs_own_src"] = float(np.sqrt(np.mean((fJ - synJ) ** 2)) / max(np.sqrt(np.mean(fJ ** 2)), 1e-300))
+        rec["I_rms"] = [float(np.sqrt(np.mean(f[f"noise{I}"] ** 2))) for I in range(n)]
+        # (2) mode matrices against my integration (and against the decoupled control)
+        tt = rk[j]
+        phi_r, pi_r, lna_r, Ur = ref[tt]
+        _, _, _, U0 = ref0[rk0[j]]
+        du_, dd_, dz_ = [], [], []
+        for q in sorted(U):
+            sc = np.max(np.abs(Ur[q][0]))
+            du_.append(np.max(np.abs(U[q] - Ur[q][0])) / sc)
+            dd_.append(np.max(np.abs(D[q] - Ur[q][1])) / np.max(np.abs(Ur[q][1])))
+            dz_.append(np.max(np.abs(U[q] - U0[q][0])) / sc)
+        rec["u_dev_max"] = float(max(du_)); rec["du_dev_max"] = float(max(dd_)); rec["u_dev_vs_decoupled_max"] = float(max(dz_))
+        rec["u_dev_vs_decoupled_min"] = float(min(dz_))
+        rec["bg_dev"] = dict(phi=float(np.max(np.abs(h["phi_b"] - phi_r))), pi=float(np.max(np.abs(h["pi_b"] - pi_r))),
+                             lna=float(abs(h["lna"] - lna_r)))
+        # (3) sources from my own integration and window
+        Ua = np.array([Ur[int(q)][0] for q in n2]); Da = np.array([Ur[int(q)][1] for q in n2])
+        Sr, Wr = sources_ref(c, tt, phi_r, pi_r, lna_r, Ua, Da, k)
+        cr = np.einsum("mia,ma->mi", Sr, al)
+        dev2 = []
+        for I in range(n):
+            syn = R.place(f["noise0"].shape[0], nlist, cr[:, I])
+            fld = f[f"noise{I}"]
+            dev2.append(float(np.sqrt(np.mean((fld - syn) ** 2)) / max(np.sqrt(np.mean(fld ** 2)), 1e-300)))
+        rec["I_vs_my_integration"] = dev2
+        # expected correlation of the two noises per shell (reference): r = Re C_12 / sqrt(C_11 C_22)
+        if n >= 2:
+            rr = {}
+            for q in sorted(set(n2.tolist())):
+                m = np.where(n2 == q)[0][0]
+                C = Sr[m] @ Sr[m].conj().T
+                if abs(C[0, 0]) > 0 and abs(C[1, 1]) > 0:
+                    rr[int(q)] = float(C[0, 1].real / math.sqrt(abs(C[0, 0]) * abs(C[1, 1])))
+            rec["noise_corr_ref"] = rr
+        out["dumps"].append(rec)
+        print(f"t={h['time']:.3f} I/src {dev} J {rec['J_vs_own_src']:.2e} u {rec['u_dev_max']:.2e} du {rec['du_dev_max']:.2e} "
+              f"decoupled {rec['u_dev_vs_decoupled_min']:.2e}..{rec['u_dev_vs_decoupled_max']:.2e} I/myint {dev2}", flush=True)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, f"kicks_{a.case}.json"), "w") as fp:
+        json.dump(out, fp, indent=1)
+    fs.use_style()
+    cols = fs.series_colors(5)
+    T = [r["t"] for r in out["dumps"]]
+    fig, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    ax = axs[0]
+    for I in range(n):
+        ax.semilogy(T, [max(r["I_vs_own_src"][I], 1e-17) for r in out["dumps"]], "o-", color=cols[I], ms=3,
+                    label=f"$I_{I+1}$ vs own synthesis (code's src, my draws)")
+        ax.semilogy(T, [max(r["I_vs_my_integration"][I], 1e-17) for r in out["dumps"]], "s--", color=cols[I], ms=3,
+                    label=f"$I_{I+1}$ vs my integration and window")
+    ax.semilogy(T, [max(r["J_vs_own_src"], 1e-17) for r in out["dumps"]], "^-", color=cols[2], ms=3, label="$J$ vs own synthesis")
+    ax.set_xlabel("$t$"); ax.set_ylabel("rms deviation / rms field")
+    ax.set_title(f"(a) {a.case}: kick fields", fontsize=9)
+    ax.legend(fontsize=5.5, frameon=False)
+    ax = axs[1]
+    ax.semilogy(T, [max(r["u_dev_max"], 1e-17) for r in out["dumps"]], "o-", color=cols[0], ms=3, label="$u$ vs my integration (max over shells)")
+    ax.semilogy(T, [max(r["du_dev_max"], 1e-17) for r in out["dumps"]], "s-", color=cols[1], ms=3, label="$u'$ vs my integration")
+    ax.semilogy(T, [max(r["u_dev_vs_decoupled_min"], 1e-17) for r in out["dumps"]], "v--", color=cols[3], ms=3,
+                label="$u$ vs control with $M_{IJ}$ diagonal (min over shells)")
+    ax.set_xlabel("$t$"); ax.set_ylabel("relative deviation")
+    ax.set_title("(b) mode matrices of the lockstep", fontsize=9)
+    ax.legend(fontsize=5.5, frameon=False)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, f"fig_kicks_{a.case}"))
+
+
+# ------------------------------------------------------------------ Q per wave vector, cross power (item 2)
+def q_from_dump(path, c, nlist, hdr):
+    n = c["n"]
+    phn, _ = field_names(n)
+    G = ["gxx", "gxy", "gxz", "gyy", "gyz", "gzz"]
+    h, f = read_fields(path, phn + ["chi"] + G)
+    chi_b = float(np.mean(f["chi"]))
+    kk = nlist.astype(float)
+    kh = kk / np.linalg.norm(kk, axis=1)[:, None]
+    cchi = R.coeffs(f["chi"], nlist) / chi_b
+    pairs = [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
+    proj = np.zeros(len(nlist), complex)
+    for nm, (i, j) in zip(G, pairs):
+        w = 1.0 if i == j else 2.0
+        proj += w * R.coeffs(f[nm], nlist) * kh[:, i] * kh[:, j]
+    psi = 0.5 * cchi + 0.25 * proj
+    Q = np.array([R.coeffs(f[nm], nlist) for nm in phn]).T + np.outer(psi, hdr["pi_b"] / hdr["H"])
+    return h, Q, psi
+
+
+def cmd_cross(a):
+    import figstyle as fs
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    c = load_case(a.case)
+    n = c["n"]
+    nlist = R.hemisphere(c["nmax2"])
+    n2 = (nlist * nlist).sum(1)
+    k = np.sqrt(n2.astype(float))
+    al = R.draws(c["seed"], nlist, n)
+    ds = dumps(a.run)
+    mfs = modes_files(a.run)
+    recs = [read_modes_record(p, n) for p in mfs]
+    times = [max(h["time"], 1e-12) for h, *_ in recs]
+    ref = R.evolve_after(c["M2_code"], c["phi"], c["pi"], c["modes"], times)
+    rk = sorted(ref.keys())
+    shells = sorted(set(n2.tolist()))
+    out = {"case": a.case, "run": a.run, "dumps": []}
+    rng = np.random.default_rng(12345)
+    last = None
+    for j, (p, (h, *_)) in enumerate(zip(ds, recs)):
+        hd, Q, psi = q_from_dump(p, c, nlist, h)
+        phi_r, pi_r, lna_r, Ur = ref[rk[j]]
+        b = R.bg_quantities(c["M2_code"], phi_r, pi_r)
+        W, _, _ = R.window(k, b["H"], math.exp(lna_r), b["e1"], b["e2"])
+        Ua = np.array([Ur[int(q)][0] for q in n2])
+        Qr = W[:, None] * np.einsum("mia,ma->mi", Ua, al)
+        rec = {"t": h["time"], "Q_dev_all": [rms_c(Q[:, I] - Qr[:, I]) / rms_c(Qr[:, I]) for I in range(n)]}
+        low = n2 <= 9
+        rec["Q_dev_n2le9"] = [rms_c((Q[:, I] - Qr[:, I])[low]) / rms_c(Qr[:, I][low]) for I in range(n)]
+        sh = {}
+        for q in shells:
+            m = n2 == q
+            sh[int(q)] = [float(np.sqrt(np.mean(np.abs(Q[m, I] - Qr[m, I]) ** 2) / np.mean(np.abs(Qr[m, I]) ** 2)))
+                          for I in range(n)]
+        rec["Q_dev_shell"] = sh
+        out["dumps"].append(rec)
+        print(f"t={h['time']:.2f} Q dev all {rec['Q_dev_all']} n2<=9 {rec['Q_dev_n2le9']}", flush=True)
+        last = (h, Q, Qr, W, Ua)
+    # cross power per shell at the last dump, every pair
+    h, Q, Qr, W, Ua = last
+    pairs = [(I, J) for I in range(n) for J in range(I + 1, n)]
+    cp = {}
+    chi2 = {}
+    for (I, J) in pairs:
+        rows = []
+        for q in shells:
+            m = np.where(n2 == q)[0]
+            Pm = float(np.mean((Q[m, I] * np.conj(Q[m, J])).real))
+            Po = float(np.mean((Qr[m, I] * np.conj(Qr[m, J])).real))
+            Nm = math.sqrt(float(np.mean(np.abs(Q[m, I]) ** 2) * np.mean(np.abs(Q[m, J]) ** 2)))
+            U = Ua[m[0]] * W[m[0]]
+            C = U @ U.conj().T
+            E = float(C[I, J].real)
+            # sampling error of the shell mean of Re(X_I X_J*) by Monte Carlo over the draws
+            z = (rng.standard_normal((4000, len(m), n)) + 1j * rng.standard_normal((4000, len(m), n))) / math.sqrt(2)
+            X = np.einsum("ia,rma->rmi", U, z)
+            est = np.mean((X[:, :, I] * np.conj(X[:, :, J])).real, axis=1)
+            sig = float(np.std(est))
+            rows.append(dict(n2=int(q), count=int(len(m)), mesh=Pm, own=Po, expect=E, sigma=sig, norm=Nm,
+                             dev_own=abs(Pm - Po) / Nm, pull=(Pm - E) / sig if sig > 0 else 0.0,
+                             r_expect=E / math.sqrt(abs(C[I, I].real * C[J, J].real))))
+        cp[f"{I+1}{J+1}"] = rows
+        pulls = np.array([r["pull"] for r in rows])
+        from scipy.stats import chi2 as C2
+        x2 = float(np.sum(pulls ** 2))
+        chi2[f"{I+1}{J+1}"] = dict(chi2=x2, dof=len(rows), p=float(C2.sf(x2, len(rows))),
+                                   max_dev_own_n2le9=max(r["dev_own"] for r in rows if r["n2"] <= 9),
+                                   max_dev_own_all=max(r["dev_own"] for r in rows))
+    out["cross_last"] = cp
+    out["chi2_last"] = chi2
+    out["t_last"] = h["time"]
+    print(json.dumps(chi2, indent=1))
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, f"cross_{a.case}.json"), "w") as fp:
+        json.dump(out, fp, indent=1)
+    fs.use_style()
+    cols = fs.series_colors(5)
+    fig, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    ax = axs[0]
+    T = [r["t"] for r in out["dumps"]]
+    for I in range(n):
+        ax.semilogy(T, [max(r["Q_dev_n2le9"][I], 1e-17) for r in out["dumps"]], "o-", color=cols[I], ms=3,
+                    label=f"$Q_{I+1}$, $|n|^2\\leq 9$")
+        ax.semilogy(T, [max(r["Q_dev_all"][I], 1e-17) for r in out["dumps"]], "s--", color=cols[I], ms=3,
+                    label=f"$Q_{I+1}$, all shells")
+    ax.set_xlabel("$t$"); ax.set_ylabel("rms deviation / rms reference")
+    ax.set_title(f"(a) {a.case}: mesh $Q_I$ vs reference $W\\sum_\\alpha u_I^\\alpha a^\\alpha$", fontsize=8)
+    ax.legend(fontsize=6, frameon=False)
+    ax = axs[1]
+    for i, (key, rows) in enumerate(cp.items()):
+        x = np.sqrt([r["n2"] for r in rows])
+        ax.errorbar(x, [r["expect"] / r["norm"] for r in rows], yerr=[r["sigma"] / r["norm"] for r in rows], fmt="none",
+                    ecolor=cols[3], elinewidth=0.8, capsize=1.5)
+        ax.plot(x, [r["own"] / r["norm"] for r in rows], "o", mfc="none", color=cols[1], ms=5, label="realisation (reference)" if i == 0 else None)
+        ax.plot(x, [r["mesh"] / r["norm"] for r in rows], "x", color=cols[0], ms=4, label=f"mesh, pair {key}")
+        ax.plot(x, [r["r_expect"] for r in rows], "-", color=cols[3], lw=0.8, label="expectation $\\pm$ sampling error" if i == 0 else None)
+    ax.axhline(0, color="0.6", lw=0.6)
+    ax.set_xlabel("$|n|$"); ax.set_ylabel(r"$\langle \mathrm{Re}\,Q_IQ_J^*\rangle/\sqrt{P_{II}P_{JJ}}$")
+    ax.set_title(f"(b) cross power per shell at $t={h['time']:.2f}$", fontsize=9)
+    ax.legend(fontsize=6, frameon=False)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, f"fig_cross_{a.case}"))
+
+
+# ------------------------------------------------------------------ constraints: even and odd parts (M5)
+def con_fields(run, j, c, nlist):
+    n = c["n"]
+    phn, _ = field_names(n)
+    h, f = read_fields(dumps(run)[j], ["H", "Mx", "My", "Mz", "E", "K"] + phn)
+    return h, f
+
+
+def cmd_con(a):
+    import figstyle as fs
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    c = load_case(a.case)
+    nlist = R.hemisphere(c["nmax2"])
+    runs = dict(zip(a.labels, a.runs))
+    nd = min(len(dumps(r)) for r in a.runs)
+    recs = []
+    for j in range(nd):
+        F = {lab: con_fields(r, j, c, nlist)[1] for lab, r in runs.items()}
+        t = con_fields(runs["p1"], j, c, nlist)[0]["time"]
+        hdr = read_modes_record(modes_files(runs["p1"])[j], c["n"])[0]
+
+        def odd(x, y, key):
+            return 0.5 * (F[x][key] - F[y][key])
+
+        def even(x, y, key):
+            v = 0.5 * (F[x][key] + F[y][key])
+            return v - np.mean(v) if key == "H" else v
+
+        def rms(v):
+            return float(np.sqrt(np.mean(v ** 2)))
+
+        def rmsv(x, y, f):
+            return float(np.sqrt(np.mean(f(x, y, "Mx") ** 2 + f(x, y, "My") ** 2 + f(x, y, "Mz") ** 2)))
+        # first-order scales from the odd fields of the +-1 pair
+        sE = 16 * math.pi * rms(odd("p1", "m1", "E"))
+        sK = 4 * hdr["H"] * rms(odd("p1", "m1", "K"))
+        Hscale = max(sE, sK)
+        # 8 pi |sum Pi grad dphi|: spectral gradient of the odd field perturbations
+        N = F["p1"]["H"].shape[0]
+        kx = np.fft.fftfreq(N, d=1.0 / N)
+        g2 = 0.0
+        phn, _ = field_names(c["n"])
+        S = sum(hdr["pi_b"][I] * odd("p1", "m1", nm) for I, nm in enumerate(phn))
+        Sh = np.fft.fftn(S)
+        for d in range(3):
+            sh = [1, 1, 1]; sh[d] = N
+            g = np.real(np.fft.ifftn(1j * kx.reshape(sh) * Sh))
+            g2 = g2 + g ** 2
+        Mscale = 8 * math.pi * float(np.sqrt(np.mean(g2)))
+        rec = dict(t=t, Hscale=Hscale, Mscale=Mscale,
+                   H_odd=rms(odd("p1", "m1", "H")) / Hscale, M_odd=rmsv("p1", "m1", odd) / Mscale,
+                   H_even_ratio=rms(even("p05", "m05", "H")) / max(rms(even("p1", "m1", "H")), 1e-300),
+                   M_even_ratio=rmsv("p05", "m05", even) / max(rmsv("p1", "m1", even), 1e-300),
+                   H_even_rel=rms(even("p1", "m1", "H")) / Hscale, M_even_rel=rmsv("p1", "m1", even) / Mscale,
+                   H_odd_05=rms(odd("p05", "m05", "H")) / (0.5 * Hscale))
+        if "ncp" in runs:
+            rec["H_odd_negctl"] = rms(odd("ncp", "ncm", "H")) / Hscale
+            rec["M_odd_negctl"] = rmsv("ncp", "ncm", odd) / Mscale
+        if "f1m" in runs:
+            rec["H_odd_mode1"] = rms(odd("p1", "f1m", "H")) / Hscale
+            rec["M_odd_mode1"] = rmsv("p1", "f1m", odd) / Mscale
+        recs.append(rec)
+        print(json.dumps(rec), flush=True)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, f"con_{a.case}.json"), "w") as fp:
+        json.dump(recs, fp, indent=1)
+    fs.use_style()
+    cols = fs.series_colors(6)
+    fig, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    T = [r["t"] for r in recs]
+    ax = axs[0]
+    for key, lab, col, mk in (("H_odd", "odd $H$, scales $\\pm1$", 0, "o"), ("M_odd", "odd $M_i$", 1, "s"),
+                              ("H_odd_negctl", "odd $H$, negative control", 2, "^"), ("M_odd_negctl", "odd $M_i$, negative control", 3, "v"),
+                              ("H_odd_mode1", "$H$ odd in quantum mode 1", 4, "d")):
+        if key in recs[0]:
+            ax.semilogy(T, [max(r[key], 1e-18) for r in recs], mk + "-", color=cols[col], ms=3, label=lab)
+    ax.set_xlabel("$t$"); ax.set_ylabel("rms / rms of first-order terms")
+    ax.set_title(f"(a) {a.case}: first-order parts", fontsize=9)
+    ax.legend(fontsize=6, frameon=False)
+    ax = axs[1]
+    ax.plot(T, [r["H_even_ratio"] for r in recs], "o-", color=cols[0], ms=3, label="even $H-\\langle H\\rangle$: scale 1/2 over 1")
+    ax.plot(T, [r["M_even_ratio"] for r in recs], "s-", color=cols[1], ms=3, label="even $M_i$: scale 1/2 over 1")
+    ax.axhline(0.25, color="0.5", lw=0.7, ls="--")
+    ax.set_ylim(0.2, 0.3)
+    ax.set_xlabel("$t$"); ax.set_ylabel("ratio")
+    ax.set_title("(b) second-order parts", fontsize=9)
+    ax.legend(fontsize=6, frameon=False)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, f"fig_con_{a.case}"))
+
+
+# ------------------------------------------------------------------ M4: P_R per shell through the turn
+def cmd_m4(a):
+    import figstyle as fs
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    c = load_case("M4")
+    n = c["n"]
+    nlist = R.hemisphere(c["nmax2"])
+    n2 = (nlist * nlist).sum(1)
+    k = np.sqrt(n2.astype(float))
+    al = R.draws(c["seed"], nlist, n)
+    shells = sorted(set(n2.tolist()))
+    out = {"runs": {}}
+    tdump = None
+    allres = {}
+    for lab, run in zip(a.labels, a.runs):
+        ds = dumps(run)
+        recs = [read_modes_record(p, n)[0] for p in modes_files(run)]
+        times = [max(h["time"], 1e-12) for h in recs]
+        if tdump is None:
+            tdump = times
+            ref = R.evolve_after(c["M2_code"], c["phi"], c["pi"], c["modes"], times)
+            ref0 = R.evolve_after(c["M2_code"], c["phi"], c["pi"], c["modes"], times, offdiag_zero=True)
+        rk = sorted(ref.keys()); rk0 = sorted(ref0.keys())
+        res = []
+        for j, (p, h) in enumerate(zip(ds, recs)):
+            _, Q, _ = q_from_dump(p, c, nlist, h)
+            phi_r, pi_r, lna_r, Ur = ref[rk[j]]
+            _, _, _, U0 = ref0[rk0[j]]
+            b = R.bg_quantities(c["M2_code"], phi_r, pi_r)
+            W, _, _ = R.window(k, b["H"], math.exp(lna_r), b["e1"], b["e2"])
+            Ua = np.array([Ur[int(q)][0] for q in n2]); U0a = np.array([U0[int(q)][0] for q in n2])
+            Qr = W[:, None] * np.einsum("mia,ma->mi", Ua, al)
+            Q0 = W[:, None] * np.einsum("mia,ma->mi", U0a, al)
+            Rm = b["H"] * (Q @ pi_r) / b["P2"]       # mesh R with the reference background (lockstep agrees, kicks test)
+            Rr = b["H"] * (Qr @ pi_r) / b["P2"]
+            R0 = b["H"] * (Q0 @ pi_r) / b["P2"]
+            rec = dict(t=h["time"], N=lna_r, turn=R.turn_rate(R.quad_model(c["M2_code"])[0], phi_r, pi_r), shells={})
+            for q in shells:
+                m = n2 == q
+                Pm = float(np.mean(np.abs(Rm[m]) ** 2)); Pr = float(np.mean(np.abs(Rr[m]) ** 2)); P0 = float(np.mean(np.abs(R0[m]) ** 2))
+                rec["shells"][int(q)] = dict(mesh=Pm, ref=Pr, decoupled=P0)
+            res.append(rec)
+        allres[lab] = res
+        print(lab, "done", flush=True)
+    # judgement: after the turn (N > N_turn_peak + 1 = 34.25 - 29.5 + 1 = 5.75 e-folds after t*) and growth through it
+    N_peak = 34.25 - 29.5
+    summ = {}
+    for lab, res in allres.items():
+        after = [r for r in res if r["N"] >= N_peak + 1.0]
+        before = [r for r in res if r["N"] <= N_peak - 1.5 and r["N"] >= 2.5]
+        rb, ra = before[-1], after[-1]
+        dev_after = {q: max(abs(r["shells"][q]["mesh"] / r["shells"][q]["ref"] - 1) for r in after) for q in rb["shells"]}
+        grow_m = {q: ra["shells"][q]["mesh"] / rb["shells"][q]["mesh"] for q in rb["shells"]}
+        grow_r = {q: ra["shells"][q]["ref"] / rb["shells"][q]["ref"] for q in rb["shells"]}
+        grow_dev = {q: abs(grow_m[q] / grow_r[q] - 1) for q in rb["shells"]}
+        dec = {q: abs(ra["shells"][q]["decoupled"] / ra["shells"][q]["ref"] - 1) for q in rb["shells"]}
+        summ[lab] = dict(t_before=rb["t"], N_before=rb["N"], t_after=ra["t"], N_after=ra["N"],
+                         max_dev_after=max(dev_after.values()), dev_after=dev_after,
+                         growth_ref=grow_r, growth_mesh=grow_m, max_growth_dev=max(grow_dev.values()),
+                         decoupled_change_min=min(dec.values()), decoupled_change_max=max(dec.values()))
+        print(lab, json.dumps({k: v for k, v in summ[lab].items() if not isinstance(v, dict)}), flush=True)
+    out = dict(results=allres, summary=summ)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "m4.json"), "w") as fp:
+        json.dump(out, fp, indent=1)
+    fs.use_style()
+    cols = fs.series_colors(6)
+    fig, axs = plt.subplots(1, 3, figsize=(12.0, 3.4))
+    lab0 = a.labels[0]
+    res = allres[lab0]
+    ax = axs[0]
+    for i, q in enumerate([1, 4, 9, 16, 25, 36]):
+        if q in res[0]["shells"]:
+            ax.semilogy([r["N"] for r in res], [r["shells"][q]["ref"] for r in res], "-", color=cols[i], lw=0.9, label=f"$|n|^2={q}$")
+            ax.semilogy([r["N"] for r in res], [r["shells"][q]["mesh"] for r in res], "o", color=cols[i], ms=2.5)
+    ax2 = ax.twinx()
+    ax2.plot([r["N"] for r in res], [r["turn"] for r in res], color="0.5", lw=0.8, ls=":")
+    ax2.set_ylabel("turn rate / H", fontsize=7)
+    ax.set_xlabel(r"$N-N_*$"); ax.set_ylabel(r"shell $\langle|\mathcal{R}_n|^2\rangle$")
+    ax.set_title(f"(a) M4 {lab0}: mesh (dots) and paired reference", fontsize=8)
+    ax.legend(fontsize=5.5, frameon=False, loc="lower right")
+    ax = axs[1]
+    for i, lab in enumerate(a.labels):
+        r = allres[lab]
+        after = [x for x in r if x["N"] >= N_peak + 1.0]
+        qs = sorted(r[0]["shells"])
+        ax.semilogy(np.sqrt(qs), [summ[lab]["dev_after"][q] for q in qs], "o", color=cols[i], ms=3, label=lab)
+    ax.axhline(1e-2, color="0.5", lw=0.7, ls="--")
+    ax.set_xlabel("$|n|$"); ax.set_ylabel(r"max $|P^{\rm mesh}/P^{\rm ref}-1|$ after the turn")
+    ax.set_title("(b) M4 criterion 1 (1e-2)", fontsize=9)
+    ax.legend(fontsize=6, frameon=False)
+    ax = axs[2]
+    for i, lab in enumerate(a.labels):
+        qs = sorted(summ[lab]["growth_ref"])
+        ax.plot(np.sqrt(qs), [summ[lab]["growth_mesh"][q] for q in qs], "o", color=cols[i], ms=3, label=f"mesh {lab}")
+    ax.plot(np.sqrt(qs), [summ[a.labels[0]]["growth_ref"][q] for q in qs], "-", color="k", lw=0.8, label="reference")
+    ax.set_xlabel("$|n|$"); ax.set_ylabel("growth of shell $P_\\mathcal{R}$ through the turn")
+    ax.set_title("(c) M4 criterion 2 (2 per cent)", fontsize=9)
+    ax.legend(fontsize=6, frameon=False)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, "fig_m4"))
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     q = sub.add_parser("predict"); q.add_argument("out"); q.add_argument("--case", default="S2"); q.add_argument("--N", type=int, default=32)
     q = sub.add_parser("slice"); q.add_argument("out"); q.add_argument("--plus"); q.add_argument("--minus"); q.add_argument("--case", default="S2")
+    q = sub.add_parser("kicks"); q.add_argument("out"); q.add_argument("--run"); q.add_argument("--case", default="S2")
+    q = sub.add_parser("cross"); q.add_argument("out"); q.add_argument("--run"); q.add_argument("--case", default="S2")
+    q = sub.add_parser("con"); q.add_argument("out"); q.add_argument("--runs", nargs="+"); q.add_argument("--labels", nargs="+"); q.add_argument("--case", default="S2")
+    q = sub.add_parser("m4"); q.add_argument("out"); q.add_argument("--runs", nargs="+"); q.add_argument("--labels", nargs="+")
     a = p.parse_args()
-    {"predict": cmd_predict, "slice": cmd_slice}[a.cmd](a)
+    {"predict": cmd_predict, "slice": cmd_slice, "kicks": cmd_kicks, "cross": cmd_cross, "con": cmd_con, "m4": cmd_m4}[a.cmd](a)
 
 
 if __name__ == "__main__":
