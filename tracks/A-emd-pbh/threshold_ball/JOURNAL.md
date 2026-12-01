@@ -1169,3 +1169,15 @@ at t = 0: con_H max |diff| 3.0e-12 against max |ref| 0.085 (3.5e-11 relative), c
 the 224 common points |x| < 32; outside 32, |con_H| <= 4e-20 (vacuum). Not predicted, seen: con_Mx differs by up to
 4.0e-9 (1.6e-7 of max |ref|) at |x| = 29.5-31.5 only, the cells whose stencils reached RT2a-B's ghost fill at its faces;
 inside 29 the two agree to round-off. The domain leg changes the faces and nothing else inside. Queued next.
+
+## Entry 24, 2026-12-01 04:58 PST (lead of batch 46): FG, the ball's horizon mass on a finer angular grid (decision 0057 item 3), prediction before the run
+
+Every horizon mass of the ball members was found on the deck grid ntheta 16, lmax 8 (nest*_fr decks). Decision 0057
+item 3 asks for one offline repeat on a finer grid from a restart file. scripts/fg_offline.sh: RT2a-B's restart file
+rst/ball.00012.rst (t = 48, horizon held since 45.94 at area mass 0.394 near t = 47.6, ball.horizon_summary_0.txt),
+release v0.10 processor build, two members (16/8 and 32/16) for two cycles with a search every cycle, flow settings of
+the deck.
+- FG [JUDGEMENT]: the 16/8 member repeats the run's mass at t = 48 within 1e-3; the 32/16 mass differs from the 16/8 one
+  by less than 1 per cent (a nearly round surface, r_h 0.168-0.171; Track D measured 1.8e-4 for a puncture, Track C
+  0.886 -> 0.977 from lmax 4 to 16 for a distorted surface). Refuted if the difference exceeds 1 per cent: then the
+  ball's detection rule (m_AH >= 0.390) and every ball mass are re-read on the finer grid.
