@@ -223,3 +223,35 @@ more at every dump to t = 5.5. Same lesson as A2: TESTS.md must define rms(qh At
 Item (3), records only (members U32S, U32T, U32Tm of run 211309 finished; analysis follows in u3.py): the con.hst
 records of U32S and U32T on the release executable are byte-identical to the branch build's in the checker's run
 E-20261201-153133-f431df9 (to be confirmed inside the registered u3 run).
+
+## Entry 10 (14:10 PST): outcomes of item (3), P3a-P3f (simulations E-20261201-211309-cf82fa8, all 13 members rc 0;
+## analysis E-20261201-220828-3766d85, fig_u3 and fig_u3_mesh looked at)
+
+- Release vs branch: the `usr.sf.con.hst` records of U32S and U32T on the release executable are byte-identical to the
+  branch build's of the checker's run E-20261201-153133-f431df9. My record ratios therefore reproduce the checker's
+  32^3 numbers exactly: <|M|/[M]> ratio 2.056 at N = 0.88 (s = +1), 2.065 (s = -1); <|H|/[H]> 7.85 at N = 6.0.
+- P3a HELD: rms dM(1/2)/rms dM(1) = 0.254-0.271 for 0.5 <= t <= 5.0 (0.394 at t = 0, where the odd and even parts are
+  equal); the even part (tensor x tensor) exceeds the odd part (scalar x tensor) by 3.7-10 from t = 0.54 on. After
+  t = 6 both approach the rounding floor (5e-15) and the ratio goes to 1.
+- P3b HELD, more sharply than predicted: the tensor-only member's M equals the even part of the both-sector pair to
+  three digits with correlation 1.000 for t <= 5. The residual does not need the scalar sector.
+- P3c HELD: dM at Courant 0.25 and 0.125 at coinciding dumps (t = 1.52, 2.01, 2.50, 4.52, 5.01) agree within
+  1.2e-3; beyond t = 7 both are at rounding.
+- P3d HELD: lattice mode equation changes rms dM by 0.0-0.5 per cent.
+- P3e first half HELD: at the same mode set dM on 64^3 equals dM on 32^3 within 0.7 per cent (t <= 3), a property of
+  the continuum sources, not of truncation. Second half FAILED: the scalar-only M on 64^3 is 19-48 times lower than
+  on 32^3 after t = 2 (records), i.e. the scalar twin's early record is truncation-dominated on 32^3 and falls by
+  about 2^5.5 per doubling. Hence the record ratio grows with the mesh: 2.06 (32^3), 3.58 at N = 1.93 (64^3), the
+  card's 9.26 at 128^3 continues the trend [JUDGEMENT for the card: its mode set differs as well].
+- P3f FAILED: the mode set 64 -> 256 at 64^3 does not raise the record ratio (3.58 -> 3.44); dM grows with the added
+  shells after t = 2, but the scalar-only M grows more.
+- Size: rms of the even part over the tensor-only member's uncancelled divergence rms(qh At) = 3.2e-6 to 9.6e-6
+  (0.5 <= t <= 5), i.e. of the order of the tensor amplitude itself (rms of the trace-free gt about 2.5e-6 at t = 0
+  from `usr.sf.tens.hst`): a second-order term, relative O(h). In units of the record's magnitude, rms dM / <[M]> =
+  6.5e-6 to 7.4e-5, against the scalar-only 6.6e-6 (t = 1) rising to 1.7e-2 (t = 3.5, the USR phase).
+- Meaning (written into VERIFIER.md section 3): the residual is the second-order inconsistency of a first-order
+  source (kick on At only); it is mesh- and step-independent and needs no scalar sector. Statements at first order in
+  the tensor amplitude (spectra, r, variance) are untouched at O(h) = 1e-5 relative; statements at second order
+  (induced tensors, tensor-scalar cross terms, constraint ratios against a scalar twin) are not supported. A record
+  ratio against a scalar-only twin is not a property of the tensor sector: it grows as the mesh removes the twin's
+  truncation error.
