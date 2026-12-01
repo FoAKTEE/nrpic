@@ -94,3 +94,29 @@ below; partners gd1, S-a and the Newtonian seed-2 pair).
   when those files are complete. NS2-a: exit 0, wall 9-16 h each (seed 1: 12.6 h); NS2-b: the
   same number of snapshots as seed 1 within 2 per cent (340 and 233). Read by `newton_wave.py`
   (ng 64 and 128) into R^{N,wave}(seed 2) next session; e_seed by A12 R2.
+
+## 2026-12-01 09:27 PST: queued and started; M8 state; prediction for its early reading
+
+Queued (priority 2, build v0.9, at 09:21): q0141 L1, q0142 L4, q0143 M64a. Waiting: five jobs of
+the account in Slurm at 09:16 (6005-6009), two cards shared first-in first-out with another user.
+Started on processors, one core each, detached: D64 B-20261201-172212-a2dadef, D2a
+B-20261201-172248-c8a7ae6, D2b B-20261201-172303-098ca8d (with the A2 data
+B-20261201-124121-61d2b30 still running: four cores).
+
+M8 (q0127, B-20261201-143118-79d4c7a, chain, v0.9 card build, --gpu-hours 20), read from
+`chain/events.log` at 09:17: segment 1 (job 6002) ran 07:44-08:34 PST, 50 min of the 1 h job,
+t = 0 to 1.4375 (cycle 184 of about 2806, dt = 0.0078125), stopped at the wall clock and
+resubmitted itself as job 6009 (pending, Priority). Peak card memory 40553 MiB = 39.6 GiB;
+no guard file; three Z4c dumps (t = 0, 1, 1.4375); 70 GB on disk. At the rate of segment 1 the
+member needs about 15 segments, about 12.7 card-h of compute (E2' 8.0-16.4) if the rate holds
+as particles cluster [arithmetic]. K1's memory part (40-48 GiB) is FAILED AS WRITTEN at this
+point by 0.4 GiB (not refuted; the refutation bound was 70 GiB); the peak of later segments is
+read at the end.
+
+Prediction for `scripts/read_m8.py` (raw exact band at the M8 dumps with t > 0, against q0060
+and q0107, interpolated in a where the partner has no dump at that time) [JUDGEMENT]:
+- M8-e1 (K2 early): M8/q0060 amplitude ratio within 1 +- 1e-3 at t = 1 and 1.4375 (a = 2.25,
+  2.95; eight against one per cell at fixed mesh: 1e-5 at 128^3, RE1). REFUTED outside 0.98-1.02.
+- M8-e2 (G3-2 early): M8/q0107 within 0.99-1.01 (the band is eight modes per axis on both
+  meshes, early and smooth). REFUTED outside 0.97-1.03 (indicative only: G3-2 is judged at
+  a = 64, 100, 132).
