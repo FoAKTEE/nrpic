@@ -115,6 +115,15 @@ GROUPS = {
         ("sr_p", SR, SR36),
         ("sr_m", SR, SR36 + ["scalar_field/noise_mode_scale=-1.0"]),
     ],
+    # third batch, with the final build: the tensor sector with the lattice mode
+    # equation on the two-field background, and the stop of id = plane
+    "h": [
+        ("tlat", DQ, [DQM, "time/tlim=4.5", "scalar_field/noise_mode_scale=0.0",
+                      "scalar_field/noise_tensor_mode_eq=lattice"] + TENS),
+    ],
+    "s2": [
+        ("plane", KG2, ["problem/id=plane", "problem/pi0=0.1", "time/nlim=1"]),
+    ],
     "s": [
         ("bc", KG2, ["mesh/ix1_bc=outflow", "mesh/ox1_bc=outflow", "time/nlim=1"]),
         ("level2", DS, [mf("mf_desitter_modes.txt"), "scalar_field/noise_level=2",
@@ -195,7 +204,8 @@ def main():
     with open(os.path.join(out, "runs_" + "".join(argv) + ".json"), "w") as fp:
         json.dump(dict(exe=exe, results=res), fp, indent=1)
     # the cases of group s are expected to stop with a message
-    bad = [r for r in res if (r["status"] != 0) != (os.sep + "s" + os.sep in r["dir"])]
+    bad = [r for r in res if (r["status"] != 0) != (os.sep + "s" + os.sep in r["dir"]
+                                                    or os.sep + "s2" + os.sep in r["dir"])]
     for r in res:
         print(r["dir"], r["status"], r.get("wall"))
     sys.exit(1 if bad else 0)

@@ -438,3 +438,22 @@ the registered reading replaces them in the interface text.
   at least 10 times smaller than on 32^3 (4.6e-5 and 1.3e-4 there): truncation of the
   first-order evolution, which falls with the mesh; a first-order error of the sources
   would not fall. Refuted by a ratio below 3.
+
+## Entry 7 (10:05): two small follow-ups, predictions first
+
+- T12 as run: three of the four stops name their reason; `id = plane` stopped in the
+  single field's own check of its ordinary differential equation before the multi-field
+  stop was reached, with a message about K'(phi)^2. One line added to the problem
+  generator (stop first, with the reason). Prediction for the rerun with the final build:
+  exit status not zero and the message "id = plane is a solution of the constraints for
+  one field".
+- T9 (a) as read (registered run core-20261201-175955-df49c9e): the box variance of
+  gtTF agrees with the realisation's linear sum to 6.7e-5, that of At_ij to 7.8e-4 at the
+  end, against my bound 3e-4; the difference changes sign at t = 2.35 and settles
+  negative [JUDGEMENT: with `shells` the lockstep has the continuum k^2 while the mesh
+  has the k^2 of its second difference, 0.5 per cent lower at k h = 1.18; At_ij of a
+  mode outside the horizon is proportional to k^2 h, so the top shells carry the
+  deficit]. Discriminating run: the same case with `noise_tensor_mode_eq = lattice`.
+  Prediction: both ratios within 5e-5 of one at every record after t = 0.2; refuted if
+  the At_ij ratio stays near 8e-4 (then the two-field background enters the tensor
+  sector wrongly).

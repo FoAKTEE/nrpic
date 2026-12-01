@@ -297,7 +297,7 @@ def t4(runs, out):
     # runs with the spectator scales 100 and 200 (journal entry 5), if they exist
     gdir = os.path.join(runs2 or runs, "g")
     f100, f200 = (dumps(os.path.join(gdir, x), "mfsp") for x in ("sp100", "sp200"))
-    big = len(f100) >= nd and len(f200) >= nd
+    have_big = len(f100) >= nd and len(f200) >= nd
     # lattice response of the spectator (field 2, no background momentum)
     pot = sm.Potential([("quadratic", dict(mass=CASES["spec"]["mass"])),
                         ("quadratic", dict(mass=0.0))])
@@ -327,7 +327,7 @@ def t4(runs, out):
             ddb = np.sqrt(np.mean((D[v] - B[v])**2))
             res["so"][v].append(float(ddb/dcb) if dcb > 0 else float("nan"))
             res["so_abs"][v].append(float(dcb))
-        if big:
+        if have_big:
             G1, G2 = (sf.read_dump(f[it])["fields"] for f in (f100, f200))
             for v in res["so_big"]:
                 d1 = np.sqrt(np.mean((G1[v] - B[v])**2))
@@ -380,7 +380,7 @@ def t4(runs, out):
     for v, mk in zip(res["so"], "os^v"):
         ln, = ax[0, 1].plot(t[1:], res["so"][v][1:], mk + ":", ms=3, mfc="none",
                             label=v + ", scales 2 / 1")
-        if big:
+        if have_big:
             ax[0, 1].plot(t[1:], res["so_big"][v][1:], mk + "-", ms=3,
                           color=ln.get_color(), label=v + ", scales 200 / 100")
     ax[0, 1].axhline(4.0, color="k", lw=0.5)

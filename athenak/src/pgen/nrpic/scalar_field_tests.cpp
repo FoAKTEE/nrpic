@@ -91,6 +91,10 @@ void ProblemGenerator::ScalarFieldTests(ParameterInput *pin, const bool restart)
     SfTestFatal("<problem> id = '" + id + "' not recognized (wave, flrw, plane, "
                 "stochastic)");
   }
+  if (kind == 2 && psf->nfields > 1) {
+    SfTestFatal("<problem> id = plane is a solution of the constraints for one field; "
+                "it is not available with <scalar_field> nfields > 1");
+  }
   const Real phi0 = pin->GetOrAddReal("problem", "phi0", 0.0);
   const Real pi0 = pin->GetOrAddReal("problem", "pi0", 0.0);
   const Real amp = pin->GetOrAddReal("problem", "amp", 0.0);
