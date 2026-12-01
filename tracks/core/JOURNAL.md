@@ -4000,3 +4000,12 @@ D5's (inside a lattice cell the quadratic cloud's weight is w + (dw/dx)(x - x_c)
 nrpic.cpp 1077-1084: the sum of a smooth distribution is second order on the leaf cells).
 Refuted by D4 jumps above 1/3 of D5's: then no option of the release removes the step and
 the answer to A's question 3 is "more particles per root cell" only.
+
+### Prediction T12 (21:24Z), scalar-field regression of the trial-merge build
+
+`analysis/noise_tensor/t_regress.py` (ten scalar decks of core-v0.10 for 12 cycles, four
+continued from a restart file), base `.work/build_cpu_v11/src/athena`, new the trial-merge
+build `scratch/core/tmp/trial_v012/.work/build_cpu_v12rc`, 2 workers, about 6 min. The
+multi-field branch touches `scalar_field.cpp`, `_noise.cpp`, `_diag.cpp`, `_io.cpp`,
+`_slice.cpp` and `rng_mesh.hpp` and claims the bytes of the release with `nfields` absent.
+Expect: 180 files identical, none in another class (as T11). Refuted by any differing file.
