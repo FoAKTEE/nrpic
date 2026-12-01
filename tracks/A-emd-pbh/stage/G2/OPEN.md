@@ -1,67 +1,70 @@
-# What G2 of A-emd-pbh still lacks (lead of batch 46, 2026-12-01 ~05:10 PST)
+# What G2 of A-emd-pbh still lacks (lead of batch 49, 2026-12-01 ~09:40 PST)
 
 Gate G2 was NOT passed on the independent review (coord/GATES.md; decision 0047; GATE_REVIEW.md). The second review is
 limited to conditions (a)-(d) of decision 0047 item 2 ((e) is done). Rulings: 0051 item 4 (how (a) is read), 0052
 items 2-3, 0054 item 2 and 0055 item 3 (a gate result comes from a run started by the build that continues
-deposit_adaptive exactly, or one never continued), 0056 items 1-3 ((c): the track's own derivation, checked by a fresh
-reader; (a): all normalisations on both meshes; reruns on the release with the fix), 0057 item 3 (a horizon mass
-states the finder's angular grid and is repeated once offline on a finer grid). Release core-v0.10 carries the fix.
+deposit_adaptive exactly, or one never continued), 0056 items 1-3, 0057 item 3 and 0059 item 1 (a horizon mass states
+the finder's angular grid, 17/16 or finer for a result, repeated offline from a restart file), 0061 item 7 (the
+fresh-context check of DERIVATION_C.md; condition (c) is not judged on a member whose spherical counterpart is a third
+late; the tests that can refute "under-resolution of the peak" run first). Release core-v0.10 carries the restart fix.
 Journals: threshold_ball/JOURNAL.md entries 19-24; periodic_threshold/JOURNAL.md from "2026-11-27 23:45 PST" to
-"2026-12-01 04:52 PST". Derivation for (c): DERIVATION_C.md (this directory).
+"2026-12-01 09:22 PST". Derivation for (c): DERIVATION_C.md (corrected 2026-12-01 after derivation_check/CHECK.md).
 
-## Runs of this batch (all release core-v0.10 unless said; finder grid ntheta 16, lmax 8 in every deck)
+## Runs (release core-v0.10 unless said; in-run finder grid ntheta 16, lmax 8 in every box and ball deck)
 
-| what | id | queue / state | reads it |
+| what | run id | queue / state at 09:40 PST | reads it |
 |---|---|---|---|
-| RR1 = S1L-F again, (b) and (d) | A-20261201-123639-06316f0 | q0124, job 5995, pending at 05:00 | f_read.py; RR1 (i)-(iv) |
-| RR3 = S1L to t = 75, (c) | not yet registered | q0125 waiting | a2_invariant.py, a2_crossing.py; RR3 |
-| RR2 = S1L-q to t = 360, (c) | not yet registered | q0126 waiting | as RR3; RR2 |
-| DL = ball d0.42, mesh B, faces at 64, (a) | not yet registered | q0130 waiting | rt2a_judge.py; DL1-DL3 |
-| DL0 smoke test of the DL deck | A-20261201-123921-551e8f4 | completed | DL0 HOLDS |
-| c_sph.py, spherical data-map coefficient, (c) | A-20261201-124915-6a23d9b | completed | checks hold |
-| N-q128, Newtonian quarter control, (c) | A-20261201-124942-504bda2 | running (processors, background) | a2_crossing.py inside |
-| P0X + N-P0, spherical pair, (c) | A-20261201-125233-f505653 | P0X done (REFUTED); N-P0 running | p0_pair.sh |
-| FG, ball mass on ntheta 32 / lmax 16 | A-20261201-125919-3034cec (first attempt -125540-b9fe3fd FAILED) | completed; FG HOLDS (+2.3e-4) | fg_read.py A-20261201-131253-0e37274 |
-Predictions: periodic_threshold JOURNAL 2026-12-01 04:35 (RR1-RR3), 04:49 (c_sph, N-q128), 04:52 (P0X, N-P0);
-threshold_ball JOURNAL entries 23 (DL0-DL3) and 24 (FG).
+| RR1 = S1L-F again, (b) and (d) | A-20261201-123639-06316f0 | q0124 segment 1 done (job 5995, t 0 to 166.56, 50 min) then cut at its segment cap; continued in place by q0138 (MAX_SEGMENTS 3), waiting | f_read.py; RR1 (i)-(iv) |
+| RR3 = S1L to t = 75, (c) | A-20261201-154523-15ee648 | q0125, job 6007 pending (1 segment; continue with continue_chain.sh if cut) | a2_invariant.py, a2_crossing.py; RR3 |
+| RR2 = S1L-q to t = 360, (c) | registered at dispatch | q0139 waiting (re-queued with 4 segments; was q0126 with 2) | as RR3; RR2 |
+| DL = ball d0.42, mesh B, faces at 64, (a) | registered at dispatch | q0140 waiting (re-queued with 3 segments; was q0130 with 1) | rt2a_judge.py; DL1-DL3 |
+| P2p = P0's spherical peak at twice the particles per direction, (c) | registered at dispatch | to be queued after its processor smoke test (5 segments, ~2-4 card-hours, ~10-15 GB) | p0l_check.py-style shell reader; P2p (i)-(ii) |
+| ID2 + P2p data + slice LTB, (c) | A-20261201-172359-61173d5 | running (processors, 2 cores) | id_slice.py inside; ID2 (i)-(ii) |
+| NB = Newton in a box of twice the side, (c) | A-20261201-172403-ac06e1b | running (processors, 3 threads, hours) | a2_crossing.py inside; NB |
+| N2 = Newton at twice the particles per direction, (c) | after ID2's data exist | to start (processors, threaded build) | a2_crossing.py inside; N2 |
+| N-q128, Newtonian quarter control, (c) | A-20261201-124942-504bda2 | finished | (29.28, 29.87] t_H: HOLDS |
+| P0X + N-P0, spherical pair, (c) | A-20261201-125233-f505653 | finished | P0X REFUTED; N-P0 REFUTED (4.863-5.041 t_H) |
+| Fresh-context check of DERIVATION_C.md and P0X | A-20261201-142451-ca57a5d, -142506-b190f2d, -142716-8307a10 | finished (derivation_check/CHECK.md) | applied 2026-12-01 |
+Predictions: periodic_threshold JOURNAL 2026-12-01 04:35 (RR1-RR3), 04:49 (N-q128), 04:52 (P0X, N-P0), 09:22 (ID2,
+N2, NB, P2p); threshold_ball JOURNAL entries 23 (DL0-DL3) and 24 (FG).
 
-## State of the conditions
+## State of the conditions and what each waits for
 
-| condition (0047 item 2) | state after batch 46 | met? | what it still needs |
+| condition (0047 item 2) | state | met? | waits for |
 |---|---|---|---|
-| (a) section-3 ratio < 0.1 at detection over the whole exterior (0051 item 4; 0056 item 3: as written, after the matter is removed, and against the box E at the same time and at t = 0, each on both meshes) | Unchanged numbers (entry 22, reader A-20261129-055646-5ed9a78), all normalisations: AS WRITTEN at detection mesh B 0.977, mesh A 0.907 (46.0); AFTER EXCISION (B, t = 46.25-51) 0.43-0.58 (A stops at the guard 48.14: no such rows); BOX E SAME TIME at detection B 0.068, A 0.043; BOX E(0) at detection B 0.373, A 0.223 (first horizon row 46.0; box E had grown 5.2x on A), and B 0.075-0.102 from 46.75 to 51 (A has no rows after 48.14) - rt2a_judge.json of A-20261129-055646-5ed9a78. Legs: inner part does not fall with the mesh at fixed sampling (B/A 0.66-1.14 in box-E(0) units at 40-46); outer part 0.029-0.035 of box E(0) on both meshes, B/A 0.88. NEW: domain leg DL deck written, smoke test DL0 holds (A-20261201-123921-551e8f4: identical to mesh B inside |x| < 29 at t = 0), queued q0130 (~0.72 card-hours). FG (finer angular grid of the ball's mass) running. | **NOT MET** on both meshes in every normalisation that has a bound; no leg of 0051 item 4 shown yet | DL (q0130) judged against DL1-DL3; the smooth-profile bracket pair on meshes A and B (approved 0056 item 3; data and decks not yet made: next session, prediction first, after a queue slot frees: at most four entries at a time); FG outcome |
-| (b) finder finds the trapped surface on the restart files of the periodic chain and the triaxial run, no false acceptance | The v0.8 results (S1L-F find at 169.28, FD on S1L's files) rest on chains continued with deposit_adaptive under old builds (restart audit A-20261129-060054-fa94406): not gate results (0055 item 3). RR1 queued (q0124, job 5995 pending) on core-v0.10 with flow = shear, polish 100, diagnostics, grid 16/8, and an offline repeat on 32/16 from its t = 180 restart file. RR2 and RR3 run the same finder from t = 40 (no-false-acceptance clause). | **NOT YET** (to be rerun) | RR1-RR3 outcomes; the offline 32/16 repeat |
-| (c) cause of the lag of the triaxial crossing named within the class | NEW: DERIVATION_C.md. Derived: the lag is first order in zeta (GR = Newton at linear order for dust in EdS); in spherical symmetry it is a property of the initial data only, with c1 = 18/25 + 27/(50 eps_i^2) + 4 eps_i^2/25 - 2/5 = 1.02 (0.67-0.93 at the members' amplitudes; c_sph.py A-20261201-124915-6a23d9b). Measured triaxial c 1.06-1.78: the data map explains about half. P0X (A-20261201-125233-f505653) REFUTED its prediction: the code's spherical central collapse (P0L) is 27-34 per cent late on the dust clock against the exact LTB of its own data, which in c-units at zeta 0.296 is 0.53-0.65; with the data map that gives 1.2-1.3, inside S1L's measured range [arithmetic; reading JUDGEMENT]. N-q128 and N-P0 running. | **NOT MET**: a cause is derived for part of the lag; the remainder is unnamed and may be the code's own late collapse (numerics), which no run has yet been able to refute | fresh-context check of DERIVATION_C.md (0056 item 1); N-q128, N-P0, RR2, RR3 outcomes; P0L's centre on a finer mesh or with more particles (prediction first); reference B's central density against P0L's deposited one |
-| (d) one triaxial phase-1 run to a found horizon with the bound met | S1L-F (v0.8, continued chain): horizon from 169.28, ratio outside the horizon 0.514 at detection, 0.5-0.6 to 205; not a gate result until RR1. DR: two more levels did not lower the box violation. | **NOT MET** | RR1; the sampling leg (8x particles at fixed mesh, deck peak_leak_f) on core-v0.10, prediction first; then a member that meets the bound. If P0X's late collapse is numerical (c above), the same under-resolution of the peak may set (d)'s violation: one finer-peak member could serve both |
-| (e) corrections of text and figures | done in batch 31 (0047 item 6) | MET | |
+| (a) section-3 ratio < 0.1 at detection over the whole exterior, every normalisation, both meshes | Unchanged since batch 46 (reader A-20261129-055646-5ed9a78): as written at detection B 0.977, A 0.907; after excision B 0.43-0.58; box E same time B 0.068, A 0.043; box E(0) B 0.373, A 0.223. Inner part does not fall with the mesh at fixed sampling; outer part 0.029-0.035 of box E(0) on both meshes. Ball mass repeated on 32/16: +2.3e-4 (FG holds). | **NOT MET** | DL (q0140) judged against DL1-DL3; the smooth-profile bracket pair on meshes A and B (approved 0056 item 3; data and decks not yet made). |
+| (b) finder finds the trapped surface on the restart files of the periodic chain and the triaxial run, no false acceptance | The v0.8 results rest on chains continued under old builds: not gate results. RR1's first segment reached t = 166.56 (finder from 150: no find expected before ~168). | **NOT YET** | RR1 to t = 205 (q0138) and its offline repeat on 32/16 from the t = 180 restart file; RR2 and RR3 for the no-false-acceptance clause. |
+| (c) cause of the lag of the triaxial crossing named within the class | Derivation checked (CHECK.md): sections 2-5 hold step by step; c1 = 1.02 exact. Corrected measured c: S1L 1.14-1.57, S1L-h 1.38-1.54, S1L-q 1.37-1.68 (measured N-q128). The code's own spherical pair gives 0.99-1.07 at 0.296; both spherical members are late against their own exact central collapse: GR 33.5 per cent (first-crossing shell; 23.5 for the next), Newton 31-36 per cent. Judgement of the check, not yet tested: under-resolution of the peak by the particle lattice and its deposit. | **NOT JUDGED** (0061 item 7): not judged on a member whose spherical counterpart is a third late | ID2, N2, NB (processors) and P2p (card) against the 09:22 predictions; core's answer on the deposit steps at root-cell faces (outbox b49-deposit-steps-at-root-faces); then RR2/RR3 crossings and the triaxial remainder (0.1-0.5 in c against the code's spherical pair). |
+| (d) one triaxial phase-1 run to a found horizon with the bound met | S1L-F (v0.8, continued chain): horizon from 169.28, ratio outside 0.514 at detection; not a gate result until RR1. | **NOT MET** | RR1 (q0138); if the late collapse proves to be resolution (c), a finer-peak triaxial member (the P2p settings on S1L's data) may serve (c) and (d) together. |
+| (e) corrections of text and figures | done in batch 31 | MET | |
 
-## Horizon masses and their angular grid (decision 0057 item 3)
+## Horizon masses and their angular grid (0057 item 3, 0059 item 1)
 
-Every horizon mass of this track was found on ntheta 16, lmax 8 (all nest*_fr and peak_leak* decks). Offline repeats
-on ntheta 32, lmax 16: the ball DONE (FG, A-20261201-125919-3034cec read by A-20261201-131253-0e37274: at t = 48 on
-RT2a-B's restart file the 32/16 mass is larger by 2.3e-4 relative, 0.39484 against 0.39475; the 16/8 processor
-member equals the card run to 3.9e-9); the periodic box (RR1's restart file at t = 180) planned as RR1 (iv). Until
-then every periodic-box mass in this package is "ntheta 16, lmax 8, not repeated on a finer grid".
+Every in-run horizon mass of this track is on ntheta 16, lmax 8. Offline repeats: the ball on 32/16 DONE (FG,
+A-20261201-125919-3034cec read by A-20261201-131253-0e37274: +2.3e-4 relative at t = 48); the periodic box on 32/16
+from RR1's t = 180 restart file is RR1 (iv). Until then every periodic-box mass is "ntheta 16, lmax 8, not repeated on
+a finer grid" and enters no result. Continued chains keep their deck (continue_chain.sh refuses a changed deck), so
+the grid of RR1-RR3 stays 16/8 in the run; the 17/16-or-finer number comes from the offline repeat.
 
 ## Results that rest on chains continued with deposit_adaptive under builds older than core-v0.10
 
-From the restart audit (A-20261129-060054-fa94406): S1L (A2 crossing, FD files, G1's "no horizon to 220"), P0L6 (DR),
-S1L-q (A2Q), S1L-F ((b), (d)). Reruns RR1-RR3 queued (q0124-q0126). Not touched: P0L (and so P0X), S1L-h's crossing
-(A2H), every ball member (no deposit_adaptive), the Szekeres runs.
+S1L (A2 crossing, FD files), P0L6 (DR), S1L-q (A2Q), S1L-F ((b), (d)): reruns RR1-RR3. Not touched: P0L (and so P0X
+and the check's shell table), S1L-h (A2H), every ball member, the Szekeres runs.
 
 ## When the second review can be asked for
 
-Not yet. (a) fails as written on two meshes and no leg of 0051 item 4 is shown (DL queued, smooth pair not built);
-(b) needs RR1; (c) has a derivation for part of the lag and a refuted spherical prediction that points at the code's
-own late collapse - it needs the fresh-context check and the runs named above; (d) needs RR1, the sampling leg and a
+Not yet: (a) has no leg of 0051 item 4 shown (DL waits for a card, the smooth pair is not built); (b) waits for RR1;
+(c) is not judged until the spherical members' lateness is explained by the runs above; (d) waits for RR1 and a
 member that meets the bound.
 
-Failed criteria and predictions that stay on record: batch 46: P0X (spherical first crossing predicted in (50, 60],
-measured (80, 90]); batch 44: R1's first-find clause, R2, R3 both clauses, RB5's first clause, RB6, RB7's second clause
-at detection, reader run A-20261129-060027-bf7d4b3; batch 41: RA2 at 45.75, q0108 FAILED at the guard; batch 40: F1
-(window and stall clauses), F3, RX first attempt; batch 34: SM-q's start-up step clause, OB's total clause at t = 1,
-LF's null, OH's agreement clause, C3-G reading withdrawn; earlier C3, A2, C1 (ii) horizon part of the card run, T4, T5,
-T6, K, K2, K3, F1, F2, G, AZ1 (both clauses), D2-D4, A2X's bound, P17's lapse clause on N128/N256, P18 for N256 at tau
-10 and 40, P21 at tau 20, H's t = 0 clause, FP4, FP6.
+Failed criteria and predictions that stay on record: batch 49: N-P0 (predicted [3.4, 4.2] t_H, measured (4.863,
+5.041]); the P0X addendum's sum 1.2-1.3 and the lower end 27 of "27-34 per cent" withdrawn after the check; the S1L
+entry 1.06 of DERIVATION_C.md's table (no number gives it); batch 46: P0X (predicted (50, 60], measured (80, 90]);
+batch 44: R1's first-find clause, R2, R3 both clauses, RB5's first clause, RB6, RB7's second clause at detection,
+reader run A-20261129-060027-bf7d4b3; batch 41: RA2 at 45.75, q0108 FAILED at the guard; batch 40: F1 (window and
+stall clauses), F3, RX first attempt; batch 34: SM-q's start-up step clause, OB's total clause at t = 1, LF's null,
+OH's agreement clause, C3-G reading withdrawn; earlier C3, A2, C1 (ii) horizon part of the card run, T4, T5, T6, K, K2,
+K3, F1, F2, G, AZ1 (both clauses), D2-D4, A2X's bound, P17's lapse clause on N128/N256, P18 for N256 at tau 10 and 40,
+P21 at tau 20, H's t = 0 clause, FP4, FP6.
 
 No threshold amplitude of this track is compared with arXiv:2609.14218 before condition (c) is closed (0047 item 3).

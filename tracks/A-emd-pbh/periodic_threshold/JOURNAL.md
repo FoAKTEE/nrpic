@@ -1813,3 +1813,19 @@ CIC, two binomial passes, compensation).
   >= 27 per cent: the particle lattice and its deposit level are not what delays P0L). Cost estimate: P0L took 46 min
   of a card to t = 140 with 262144 particles (v0.6); 8x particles, to t = 105: 2-4 card-hours; queued with 5 segments.
   Disk: 22 snapshots of 2.1e6 particles (~134 MB each) plus restart files: ~10-15 GB on /data.
+
+### Prediction SM-P2p before its run (09:30 PST): processor smoke test of P2p and the t = 0 deposit on core-v0.10
+scripts/smoke_p2p.sh (one cycle each of inputs/peak_leak.athinput, release core-v0.10 threaded processor build, finder
+off) on P0's data (P0v10) and on P2p's data; scripts/deposit_t0.py compares the t = 0 tab of tmunu_E along x with
+P0L's (v0.6). deposit_t0.py was tried once on P0L alone under scratch/A-emd-pbh/tmp/dep_try (a reader check: E at the
+point nearest the peak 1.4442, as the checker read; relative jumps between neighbouring points 1.1 per cent at
+x = +-0.3125 and 2.0 per cent at +-0.625).
+- SM1: both runs complete one cycle without a guard stop; P2p fits the particle buffers of max_nmb_per_rank = 320
+  (2.1e6 particles). Refuted: an abort or a guard stop (then P2p is not queued as is).
+- SM2 (answers core's question 2 on our side): P0v10's t = 0 tab equals P0L's (v0.6) to 1e-10 relative: the steps at
+  the root-cell faces are still there in core-v0.10 (neither deposit_comp_c > 0 nor deposit_fine_shape is set, so the
+  v0.9 level-face changes do not act). Refuted: any difference above 1e-10.
+- SM3 [JUDGEMENT]: P2p's deposited E at the peak is higher than P0's and closer to its own ID deposit: in [1.446,
+  1.462] rho_m, and the jumps at x = +-0.3125 fall below 1 per cent (the level cap one level finer, its faces at
+  multiples of 0.156). Refuted: E at the peak at or below 1.4442 with the same jumps (then the particle count does not
+  move the cap, and P2p does not test what it is meant to test).
