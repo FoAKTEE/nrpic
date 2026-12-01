@@ -1738,7 +1738,7 @@ Predictions [JUDGEMENT]:
   reference B's input with P0L's deposited t = 0 density at the centre.
 - N-P0 (part (2)) is still running (Newtonian, processors); read next session.
 
-### P0X addendum (05:17 PST; arithmetic on the registered reference A-20261121-125808-7366ccd, no new run)
+### P0X addendum (05:14 PST; arithmetic on the registered reference A-20261121-125808-7366ccd, no new run)
 
 Reference B is built from the spectral data the run starts from (fields.bin psi, K, Ahat and the particle momenta,
 Misner-Sharp M and energy E at each tracked particle by Fourier interpolation; ltbref.py lines 18-31), not from the

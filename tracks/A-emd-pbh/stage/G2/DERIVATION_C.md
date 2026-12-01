@@ -177,7 +177,7 @@ measured triaxial coefficient is about twice that, and the excess has no named c
   of the central collapse (candidate (C)), not anisotropy. Not named: the run that can refute it is P0L's centre on a
   finer mesh or with more particles, plus the code's deposited central density at t = 0 against the spectral one
   (reference B is built from the spectral data, not from the code's re-deposit on its mesh; its crunch times for the
-  particles spanning the first-crossing cells are 56.8-61.5, periodic_threshold JOURNAL P0X addendum 05:17 PST).
+  particles spanning the first-crossing cells are 56.8-61.5, periodic_threshold JOURNAL P0X addendum 05:14 PST).
   Part (2), N-P0, still running.
 - N-q128 (refutes the scaled premise of every c): the Newtonian quarter control from S1L-q's particles at 128^3,
   a2_newton_q.sh, run A-20261201-124942-504bda2 (processors, running). Predictions: [28.7, 29.8] t_H (2026-11-28) and
