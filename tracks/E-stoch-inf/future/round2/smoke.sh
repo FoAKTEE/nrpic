@@ -10,7 +10,7 @@ O="$NRPIC_RUN_DIR"
 S1=$1
 S1000=$2
 M="mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/nlim=4"
-F6="scalar_field/noise_nmax2=256 scalar_field/noise_sigma=30.674426604524562 scalar_field/noise_sharpness=2.5132741228718345"
+F6="scalar_field/noise_nmax2=225 scalar_field/noise_sigma=30.674426604524562 scalar_field/noise_sharpness=2.5132741228718345"
 F10="scalar_field/noise_kick_tensor=true scalar_field/noise_sigma=1.0 scalar_field/noise_sharpness=5.0 scalar_field/noise_nmax2=144"
 run() {
   local c=$1; shift

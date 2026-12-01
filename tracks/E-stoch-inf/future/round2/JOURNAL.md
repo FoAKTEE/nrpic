@@ -67,3 +67,10 @@ F10A1000 (kicks, sigma = 1) start and run 4 cycles with rc = 0, reading the n409
 the tensor history's trace-free gt norm at t = 0 is within a factor 2 of 2 sigma_+ x scale (its definition is the
 code's, interface section 6: [TO VERIFY] which norm) for F6, and near zero for F10 (empty slice). Refuted by a refused
 parameter, a nonzero rc, or the F6 norm off by more than a factor 10 (a units error in the scale).
+- S1 outcome (14:33 PST, run E-20261201-223333-fa3824a): PARTLY REFUTED. F10A1000 started and ran 4 cycles (rc 0); its
+  slice is empty as predicted (<gtTF gtTF> = 2.3e-14 at t = 0, `fs.sf.tens.hst`). F6A1 and F6A1000 were refused at
+  start-up: "noise_nmax2 must be at least 1 and the cut must stay below the Nyquist wave number of the root mesh
+  (2 n_max < N)": nmax2 = 256 at 32^3 (and the deck's 4096 at 128^3) put n_max at N/2. Fix: nmax2 = 225 at 32^3 and
+  3969 at 128^3 (W at |n| = 63 is 4.3e-3; sigma_+ moves by less than 1e-4 relative, the scales stand). The norm check
+  of F6 waits for S1b. Prediction S1b (same smoke, F6 only, nmax2 = 225): rc 0; column 3 of `fs.sf.tens.hst` at t = 0
+  (<gtTF_ij gtTF_ij>, the code's mesh mean) = 4 sigma_+^2 = 4.0e-10 within a factor 2 at A = 1, 4.0e-4 at A = 1000.

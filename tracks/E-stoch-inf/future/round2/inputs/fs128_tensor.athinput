@@ -10,8 +10,8 @@
 #   (L = 3000 m_pl^-1, results.tex L150-155).
 #   Window of the slice: FS W = (1 - tanh(Delta_k (k - k*)))/2, k* = 3/4 k_Nyq, Delta_k = L/30 = 100 m_pl^-1; ours
 #   W = (1 + tanh(s ln(sigma a H/k)))/2 with sigma = k*/(a* H*) = 48 dk = 122.6977 and the slope at k* matched,
-#   s = Delta_k k* = 10.0531 (the shapes differ away from k*: log against linear). noise_nmax2 = 4096 (|n| <= 64 =
-#   k_Nyq on the axes; W(64 dk) = 4.2e-3).
+#   s = Delta_k k* = 10.0531 (the shapes differ away from k*: log against linear). noise_nmax2 = 3969 (|n| <= 63: the code requires
+#   2 n_max < N, smoke S1 of entry 2; W(63 dk) = 4.3e-3).
 #   tlim = 7.125853 = N* + 7 e-folds (FS show 7 e-folds, results.tex L188-194); dumps at N* + 0, 1.75, 3.5, 5.25, 7
 #   (5 dumps, about 0.45 GB each at 128^3, metric and constraints only).
 # Everything else as tensor/check/inputs/sr64_tensor.athinput: geodesic slicing, zero shift, no damping, no
@@ -84,7 +84,7 @@ dump_magnitudes  = false
 dump_constraints = true
 dump_noise       = false
 noise            = mukhanov_sasaki
-noise_nmax2      = 4096
+noise_nmax2      = 3969
 noise_sharpness  = 10.053096491487338
 noise_sigma      = 122.69770641809825
 noise_level      = 0
