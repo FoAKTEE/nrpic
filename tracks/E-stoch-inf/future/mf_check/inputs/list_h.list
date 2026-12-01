@@ -1,0 +1,3 @@
+# mf_check list H (JOURNAL entry 10): SP with the spectator's quantum mode off at half the step, to compare with SP1 at
+# half the step (list E): does the code-path difference fall as the fourth power of the step?
+SPoff125 mf tracks/E-stoch-inf/future/mf_check/inputs/SPq.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/SP_modes.txt scalar_field/noise_mode_scale_2=0.0 time/cfl_number=0.125

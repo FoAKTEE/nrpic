@@ -256,3 +256,12 @@ the size seen in At_ij. The spec's 10 (rms dchi)^2 compares a relative differenc
 SP2x = SP with `noise_mode_scale_2 = 2`. If the spectator acts on the inflaton sector at second order only, the
 difference SP2x - SPoff is 4.00 +- 0.05 times SPp - SPoff for every inflaton-sector field at every dump t >= 0.5
 (core's T4: 4.0000 at scales 200/100). Refuted if the ratio is near 2 (first order) or wanders.
+
+## Entry 10 (11:58 PST): list E is the wrong pair for entry 7; prediction of list H
+
+Entry 8 showed that SPp - SP1 is the spectator's effect, not the code path; so the halved step of list E (SPp125, SP1125;
+run E-20261201-194720-1f4408c) will NOT show the factor 16 of entry 7 (that prediction fails by construction; it is
+read anyway as a check that the spectator's effect does not depend on the step). The path difference alone (SPoff
+against SP1: at most 5.8e-7 of the perturbation, run E-20261201-195450-83cd158) needs SPoff at half the step: list H.
+Prediction: SPoff125 against SP1125 falls to 5.8e-7/16 = 3.6e-8 +- 30 per cent at the dumps t >= 1 (the lockstep step
+error of the R and Q integrators); refuted if it stays near 5.8e-7.
