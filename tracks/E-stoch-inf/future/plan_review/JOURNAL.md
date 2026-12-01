@@ -67,3 +67,51 @@ Predictions (calculation D, F8 and F11 design arithmetic):
   4 e-folds (2 to 6); a 256^3 box (4.16) can.
 - P-D3: the plan's card-hour sums (section 0, 37.2 + 15) and disk figures add up as printed within
   0.2 card-hours and 10 GB.
+
+## Entry 2 - 2026-12-01 09:30 PST - outcomes of the calculations
+
+Runs: E-20261201-172622-d5abb35 (first; figure labels overlapped) and E-20261201-172723-dd0d08d
+(same script with the figure layout fixed; the printed numbers are identical to the last digit).
+Output `review_calcs.json`, `fig_review.png` in `scratch/E-stoch-inf/<run_id>/` (looked at both
+figures; the second is the one cited).
+
+- P-A1 HELD. TT fraction of the discrete trace-free Hessian: exactly 0 on the axis shells, at most
+  2.2e-33 on the body diagonals (rounding), at least 1.1e-24 (N = 256, n = 1) and up to the shell
+  value on the face diagonals (n,n,0). Small-angle coefficient of the diagonal mismatch
+  (d2 - d1^2)/theta^8 = 0.0125.
+- P-A2 HELD. Leaked power, coarse/fine at fixed k: 4049 (kh = 0.20), 3911 (0.39) for 32 -> 64;
+  4080 (0.10), 3993 (0.29) for 64 -> 128; 4014 (0.29) for 128 -> 256: the power ratio is 2^12, a
+  factor 64 above the plan's "64 (2^6)".
+- P-A3 FAILED. At the top shell of a 32^3 box (kh = pi/2) the static symbol still gives 1892, not
+  3-1000. So the symbol is close to asymptotic everywhere in these boxes, and the measured
+  32^3 -> 64^3 ratios of tensor/check (3b) (box 20-30, per shell 1.4-1000) are NOT explained by the
+  static Hessian mismatch alone. Consequence for the review: the mesh ratio of the leak in an evolved
+  run is not known from first principles; neither 64 nor 4096 can be used as a decision rule. I do
+  not name a cause (no run of mine could have tested one).
+- P-B1 HELD. At 256^3 with 4 seeds, 19 of the 32 shells n <= 32 have a sampling s.d. above 1 per
+  cent (2.6 per cent at n = 8, 0.63 per cent at n = 32); if the NR spectrum equalled the exact one in
+  expectation, the chance that all 32 shells fall within 1 per cent is 8.7e-12.
+- P-B2 FAILED in its numbers. Relative s.d. of a box variance, flat Delta^2: 13.7, 10.6, 8.7,
+  7.3 per cent per box at 32^3, 64^3, 128^3, 256^3 (predicted 10-15 per cent at 128^3: 8.7 is
+  below); over 16 boxes at 128^3 2.2 per cent (predicted 2.5-4). For a k^4 rise to a peak at
+  n_max/4: 6.2, 2.2, 0.78, 0.28 per cent per box (predicted 2-6 at 128^3: 0.78 is below). The
+  conclusion is milder than predicted: F11-a's 2 per cent is about one standard deviation for a
+  flat spectrum (fails by chance about one time in three) and safe for a peaked one.
+- P-B3 HELD in part. M3 as written fails by chance with probability 7.9 per cent at 32^3 (54 |n|^2
+  shells, none may exceed) and 1.0 per cent at 64^3 (214 shells, two may). M7's tolerance
+  3/sqrt(N_ind) is 0.67 s.d. at 32^3 and 0.31 s.d. at 64^3 of the true scatter of a flat spectator's
+  box variance: it fails by chance 50 and 76 per cent of the time (my "factor 3 or more" held at
+  64^3, not at 32^3, where it is 1.5).
+- P-C1 HELD. Linear sigma_zeta of Starobinsky's spectrum summed over the plan's 256^3 box
+  (0.0625 to 4 k0): 0.0685 (lattice and continuum agree to 2e-5); to 2 k0: 0.032; to 8 k0: 0.081;
+  0.095 is reached only at k_max = 22 k0. Peak P_zeta = 6.41e-3 (the kb run's 6.40e-3 at 3.07 k0
+  reproduced independently).
+- P-D1 HELD. mu = 1 well: Delta phi = 1.13e-6 Mpl. Coasting distance / well width: 4.2e4
+  (eps_in = 1e-2), 4.2e3 (1e-4), 419 (1e-6), 13 (1e-9), 0.42 (1e-12). Diffusion can dominate only
+  below eps_in = 5.7e-12, where the entering modes have P_zeta = 0.22.
+- P-D2 HELD. ln(N/4) = 3.47 e-folds at 128^3, 4.16 at 256^3, against paper A's 4.
+- P-D3 FAILED narrowly (rounding, not an error). Sum of the item costs from the plan's own unit
+  costs: 36.83 card-hours against the printed 37.2 (each item rounded up: F1 4.36 -> 4.4, F3 0.16 ->
+  0.2, F4 2.96 -> 3.0, F5 7.84 -> 8.0, F8 5.36 -> 5.4, F11 2.04 -> 2.1); 51.8 with the reserve. FS
+  step count 1458 and 0.084 card-hours per 128^3 member reproduced; (H/(2 pi Mpl))^4 = 6.4e-24.
+  Disk, upper bound with 8 metric dumps per run where the plan does not say: about 1.1 TB in all.
