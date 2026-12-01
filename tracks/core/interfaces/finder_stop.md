@@ -260,3 +260,62 @@ Compare finder results between builds only with polishing on.
 - A stop on the residual (rejected, section 2); a guard relative to the last accepted
   radius (not implemented).
 - The angular offset of section 2 is Track D's measurement, not repeated.
+
+## 8. The angular grid of the finder: defaults, what they cost in mass, recommended values (batch 46, 2026-12-01; decision 0057 item 3)
+
+**Defaults** [VERIFIED by reading `z4c/fastflow.cpp` lines 59-61]: `<fastflow> ntheta = 5`
+(Gauss-Legendre points in theta; nphi = 2 ntheta, so 50 surface points) and `lmax = 4`. Both
+are global to every horizon of a run, not per horizon. Many decks of the program set them
+(the Oppenheimer-Snyder deck ntheta 16, lmax 8; Track D's V-1L the same); a deck without
+them gets 5 and 4.
+
+**Test FG** (run core-20261201-125949-0be431b, `tracks/core/analysis/finder_grid/grid_probe.py`,
+release threaded build `core_nrpic_v10/athena_cpu_omp`; prediction and outcome in
+`tracks/core/JOURNAL.md`, 2026-12-01): Track D's settled vacuum puncture V-1L (mass 1, cells
+M/8, dumps at 100 and 500 M), one polished search per grid (mass_tol 1e-5, 100 polishing
+iterations), centred and with the finder's centre 0.25 M off the puncture:
+
+| (ntheta, lmax) | surface points | area mass, centred (100 M / 500 M) | minus (17,16) |
+|---|---|---|---|
+| (5, 4) default | 50 | 0.995262 / 0.995253 | -5.8e-3 |
+| (9, 8) | 162 | 1.000079 / 1.000070 | -9.5e-4 |
+| (13, 12) | 338 | 1.000820 / 1.000811 | -2.1e-4 |
+| (17, 16) | 578 | 1.001032 / 1.001023 | 0 |
+
+The surface is the same at every grid (mean radius 2.178377 at 500 M, equal to 1e-7); its
+area is not (49.789 at (5,4), 50.368 at (17,16)): the default grid under-counts the area of a
+round, converged, centred horizon by 1.15 per cent, i.e. the mass by 0.58 per cent
+[VERIFIED for this case]. Where in the source that happens is not yet read [TO VERIFY:
+`integrals[iarea]`, near line 1696]. Moving the finder's centre by 0.25 M adds 5e-4 at the
+default grid and 7e-6 at (17,16). At M/8 the default-grid error is about five times the mesh
+error (the converged-grid mass is 1.0010) and of the other sign. Track C's case (0.886 to
+0.977 from (5,4) to (17,16), runs C-20261129-085915-d16e623, C-20261129-090225-d2723cc) is
+larger because its surfaces did not converge (reason 7) and are resolved by fewer cells
+[JUDGEMENT]; the vacuum number is a lower bound on the grid part.
+
+**Recommended values** for every horizon mass that enters a result:
+```
+<fastflow>
+ntheta = 17
+lmax   = 16
+```
+and, as decision 0057 item 3 asks, one offline repeat from a restart file on a finer grid
+(ntheta 21, lmax 20): continue the restart file for one cycle with `fastflow/ntheta=21
+fastflow/lmax=20 fastflow/find_every=1` on the command line (`grid_probe.py` does this for
+four grids). State the grid with every mass. With (13,12) the mass is 2.1e-4 below (17,16)
+on this case; with (9,8) 9.5e-4; with the default 5.8e-3.
+
+**Cost.** On a card, 3.3e-3 s per flow iteration at 512 points (section 5); scaling with the
+number of points [JUDGEMENT], (17,16) costs about 3.7e-3 s per iteration, about 0.4 s for a
+polished search of about 100 iterations, 11.6 times the points of the default. On processors
+the search was not separable from reading the restart file in FG (306 s per case, 195 s of
+it reading 2.6 GB). In a run with `find_every` 16 or more the finder stays a small part of
+the step; a run that searches every cycle should be timed first.
+
+**For the README of the next release** (text for `scratch/core/exe/core_nrpic_v11/READY`):
+"Horizon finder grid: the defaults `<fastflow> ntheta = 5, lmax = 4` under-count the area
+mass of a converged, centred Schwarzschild horizon by 0.58 per cent at cells M/8 (run
+core-20261201-125949-0be431b; (9,8): 0.095 per cent, (13,12): 0.021 per cent, against (17,16)).
+Set `ntheta = 17, lmax = 16` in every deck whose horizon mass enters a result, state the grid
+with the mass, and repeat the mass once offline from a restart file on (21,20).
+`interfaces/finder_stop.md` section 8."

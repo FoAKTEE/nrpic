@@ -3371,3 +3371,44 @@ the finder's centre displaced by 0.25 M; mass_tol 1e-5, polish 100.
   centre, or if the fine grid does not recover the centred mass.
 - **FG3** (cost): wall time of one restart cycle grows with the number of surface points
   (2 ntheta^2: 50, 162, 338, 578); recorded, no threshold.
+
+### Outcome FG (13:22Z), run core-20261201-125949-0be431b (figure fig_finder_grid.png looked at)
+
+Area mass of Track D's settled vacuum puncture (mass 1, cells M/8), one search per grid,
+every search found (status reason 0, 103 flow iterations, mean expansion below 1e-8):
+
+| (ntheta, lmax) | t = 100 M centred | offset 0.25 M | t = 500 M centred | offset 0.25 M |
+|---|---|---|---|---|
+| (5, 4) default | 0.995262 | 0.995764 | 0.995253 | 0.995748 |
+| (9, 8) | 1.000079 | 1.000147 | 1.000070 | 1.000138 |
+| (13, 12) | 1.000820 | 1.000838 | 1.000811 | 1.000829 |
+| (17, 16) | 1.001032 | 1.001039 | 1.001023 | 1.001030 |
+
+- **FG1 REFUTED.** The default grid moves the mass of a round, centred horizon by -5.77e-3
+  against (17,16) (prediction: at most 2e-4); (9,8) by -9.5e-4, (13,12) by -2.1e-4: the
+  differences fall by factors 6.1 and 4.5 per step of 4 in lmax. The surface is the same:
+  mean radius 2.178377 at (5,4) and (17,16) (t = 500 M, equal to 1e-7, status columns 8 and
+  9), area 49.789 against 50.368 (status column 6). So the dependence is in the area of a
+  given surface at small ntheta, not in the shape the finder can represent [VERIFIED for
+  this case]; the line of source that makes it is not read yet [TO VERIFY: the area sum
+  `integrals[iarea]` in `z4c/fastflow.cpp` near line 1696 and the Gauss-Legendre weights].
+  My prediction assumed a round surface is integrated exactly at any ntheta: wrong.
+- **FG2 HOLDS as written** (offset: |m(5,4) - m(17,16)| = 5.3e-3 >= 1e-3; offset and centred
+  at (17,16) within 6.7e-6), but the offset is not what makes the dependence: it adds 5e-4
+  at (5,4) and 7e-6 at (17,16).
+- **FG3**: wall time 306 s per case, of which about 195 s is reading the 2.6 GB restart file
+  (log line at cycle 3200/16000); the search itself is not separable here. Card cost from
+  finder_stop.md section 5: 3.3e-3 s per flow iteration at 512 surface points (ntheta 16,
+  nphi 32); surface points 2 ntheta^2 = 50, 162, 338, 578 [JUDGEMENT: cost per iteration
+  proportional to the points, so (17,16) about 3.7e-3 s per iteration, about 0.4 s per
+  polished search on a card].
+- Against the known mass 1: the converged grid is 1.0010 (the M/8 mesh error; the tight
+  rule of T5b at (16,8) gave 1.00098-1.00100), the default grid 0.9953: at M/8 the
+  default-grid error is about five times the mesh error and of the other sign.
+- For Track C's 0.886 to 0.977 (+10 per cent): this vacuum case shows 0.6 per cent from the
+  grid alone at about 17 cells per horizon radius; C's surfaces were not converged (reason 7,
+  rms expansion times mass 0.057) and resolved by about 10 cells, so the vacuum number
+  bounds only the quadrature part of C's change [JUDGEMENT].
+Recommendation (finder_stop.md section 8): ntheta 17 and lmax 16 for every horizon mass
+that enters a result (2.1e-4 between (13,12) and (17,16) here), and one offline repeat on
+a finer grid (21, 20) from a restart file as decision 0057 item 3 asks.

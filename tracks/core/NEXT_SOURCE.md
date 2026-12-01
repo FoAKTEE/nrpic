@@ -181,3 +181,16 @@ review waits for it.
 - Setting for Track A's coarse member: `ah_exc_factor = 1.0` set before the first horizon find
   took the run to t = 49 without a stop (run core-20261128-184550-5ced205, figure
   core-20261128-193939-1cedc20); set at t = 48 it is too late (core-20261128-185419-02805a3).
+
+## Added in batch 46 (2026-12-01): the area of the finder's surface at small ntheta
+
+Run core-20261201-125949-0be431b (`interfaces/finder_stop.md` section 8): on a settled
+vacuum puncture the same converged surface (mean radius equal to 1e-7) has area 49.789 at
+`ntheta` 5 and 50.368 at 17 (mass 0.58 per cent low at the default). Read `integrals[iarea]`
+in `z4c/fastflow.cpp` (near line 1696) and the Gauss-Legendre weights: is the area element
+integrated with the right measure at small ntheta, or is the sum truncated with the
+spectral representation (lmax)? If it is a quadrature defect, a fix with the default grid
+changes every horizon mass of decks without `ntheta`; if it is the expected quadrature error
+of an interpolated metric, change only the defaults (to 17 and 16) and the READY text. A
+check without source: the area of the same surface for (ntheta, lmax) = (5, 16) is not
+allowed (lmax < ntheta is required?) [TO VERIFY]; (17, 4) against (5, 4) separates the two.
