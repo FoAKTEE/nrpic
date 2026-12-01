@@ -1,7 +1,8 @@
 # Tensor (graviton) stochastic sources of inflation (`<scalar_field> noise_tensor`)
 
-Interface text of branch `core/noise-tensor` (batch 47, decision 0057 item 5; proposed
-release `core-v0.11`). Source: `athenak/src/scalar_field/scalar_field_noise_tensor.cpp`
+Interface text of release `core-v0.11` (branch `core/noise-tensor`, batch 47, decision
+0057 item 5; merged into `core/nrpic` at 794cf797, source commit 01202bb7; record
+`tracks/core/RELEASE-v0.11.md`). Source: `athenak/src/scalar_field/scalar_field_noise_tensor.cpp`
 with hooks in the files of the scalar sources; Python: `python/nrpic/sf_tensor.py`.
 Derivation and tests: `tracks/core/JOURNAL-noise-tensor.md`. Specification of Track E:
 `tracks/E-stoch-inf/tensor/spec/SPEC.md` and `TESTS.md` (branch `track/E-stoch-inf`,
@@ -169,7 +170,7 @@ keep their layout.
 - In-run: `<basename>.sf.tens.hst` (section 5); the power per shell on the mesh is not
   computed in the run.
 
-## 7. What is tested (processors; card check pending, section 9)
+## 7. What is tested (processors; the card build in section 7.1)
 
 Runs of `tracks/core/analysis/noise_tensor/` (32^3 cells, `noise_nmax2 = 64`, 1054 modes,
 quadratic deck unless said); predictions and outcomes with the failed predictions:
@@ -188,7 +189,7 @@ the rms of the latter.
 | Mode file, normalisation with the Planck mass | runs core-20261201-133130-931d084, core-20261201-133625-7e352d2: exact de Sitter to 2.5e-11; r of the mode functions = 0.9828 to 0.9836 of 16 eps1 at crossing (quadratic); P_t = 0.989 to 0.996 of 2 H^2/pi^2 at crossing (both cases); against Track E's independent files |h| and h'/h within 2.6e-7 and 6.2e-7 (quadratic), 8.2e-6 and 3.3e-5 (inflection; the references start the modes at different times) |
 | Linear regime, tensor only: the mesh follows W h | T2: `lattice` e at most 2.3e-5 during entry and 2.5e-6 from t = 2.5 on at Courant 0.25, falling by 14 to 17 on halving the step while the modes enter; `shells` 2.9e-4 at the end (dispersion of the top shells), 7.6e-6 for |n|^2 <= 16; lockstep h against SciPy 1.6e-4 at Courant 0.25, falling by 16.0. Run core-20261201-141852-08d810e (F): at scale 1e-3 the end value falls by 13.5 on halving (2.48e-6 to 1.84e-7); at scale 1 it ends on 6.2e-7, a floor of second order in the amplitude |
 | Power on the mesh, sampling | T10: mesh <gtTF gtTF> over the realisation's own sum within 6e-6 (`lattice`) and 1.8e-4 (`shells`) after t = 1; realisation 0.84 sampling standard deviations above the expectation; linear P_t of the four recorded shells 1.81e-11 to 1.73e-11 (2 (H*/Mpl)^2/pi^2 = 1.82e-11) |
-| Constraints | T3 (runs at scale 1, -1, 1/2, -1/2, 0; dumps at equal times): odd part of M_i at most 1.5e-8 of rms(At)/dx (3.9e-11 at t = 0), with `noise_projector = continuum` 1.5e-6 rising to 1e-2; odd part of H equals chi_b IFFT[sum_a (kappa_a^2 - qq_a^2) gt_aa] within 6.3e-4 from t = 1 on (within 3.6e-14 absolute before); even parts at half amplitude 0.248 to 0.251 (H) and 0.2500 to 0.2503 (M) of those at full amplitude |
+| Constraints | T3 (runs at scale 1, -1, 1/2, -1/2, 0; dumps at equal times): the odd part of M_i is a rounding floor that does not depend on the amplitude (1.5e-8 of rms(At)/dx at most at scale 1, 3.9e-11 at t = 0; Track E: absolute rms 6.5e-16 to 2.3e-14 on 32^3, the same within a factor 1.76 at s = 1 and s = 1e-3, so relative values 760 to 1240 times larger at s = 1e-3, and 4.7 to 6.4 times larger on 64^3 than on 32^3: runs E-20261201-155447-30e43bd, E-20261201-154640-665bb5f, E-20261201-162901-79228c8 of `tensor/check/CHECK.md` on `track/E-stoch-inf`); with `noise_projector = continuum` 1.5e-6 rising to 1e-2 (a first-order term); odd part of H equals chi_b IFFT[sum_a (kappa_a^2 - qq_a^2) gt_aa] within 6.3e-4 from t = 1 on (within 3.6e-14 absolute before); even parts at half amplitude 0.248 to 0.251 (H) and 0.2500 to 0.2503 (M) of those at full amplitude |
 | Unit determinant, trace-free, transverse | T4: |det gt - 1| <= 1.3e-15, |gt^ij At_ij| <= 6.2e-16 max|At|, non-TT part of the odd part of gt 1.9e-16 of its power |
 | Order in the step | T6 (scalar + tensor, Courant 0.25, 0.125, 0.0625, t = 4): differences of the tensor coefficients fall by 16.09 (order 4.01) |
 | Exact restart | T7: straight run to t = 3 against the run continued from the restart file of cycle 30: 15 of 15 files identical (dumps, `.modes`, `.tmodes`, tails of the three records) |
@@ -199,6 +200,24 @@ the rms of the latter.
 | MeshBlock division | B: one MeshBlock against eight: gt_ij and At_ij identical bits at t = 0 and t = 2 |
 | TT reading of a scalar-only run | run core-20261201-143333-24eee53 (dumps of the scalar-only run of the battery): TT share of the power of gt_ij - delta_ij 2.5e-12 (t = 1) to 1.2e-9 (t = 6) with the stencil vector, at most 3 times that with the continuum vector; TT spectrum 5e-25 at the low shells, 4.4e9 or more below the spectrum of the run with tensor sources. Not established whether it is the scalar-induced field or discretisation (amplitude and resolution pairs not run) |
 | Cost on a processor | 32^3, 122 steps: 335.5 s with both sectors against 331.7 s scalar only (one core, with dumps) |
+
+### 7.1 Card build (release check q0136 and Track E's q0137)
+
+Card run core-20261201-173333-701937c (queue q0136, Slurm job 6012, 6 min 19 s, list
+`analysis/noise_tensor/card.list`, executable `scratch/core/exe/core_noise-tensor/
+athena_gpu` = `core_nrpic_v11/athena_gpu`), read by core-20261201-195530-2e8ab13
+(`t_card.py`); the constraint-record clause tested further by core-20261201-200454-5d71333,
+core-20261201-200725-b0bd9df and core-20261201-201357-0d36ff3 (`analysis/b50/k1_con.py`).
+Prediction K: `JOURNAL-noise-tensor.md` entry 3; judgement: `JOURNAL.md`, batch 50.
+
+| Statement | Evidence |
+|---|---|
+| Card against processor, tensor only (`lattice`, 32^3, t = 6) | TT coefficients of gt per dump equal within 1.03e-10 rms relative (13 dumps); mesh against lockstep e on the card 2.3253981e-5 against 2.3253982e-5 on the processor. The constraint records differ by 5.5e-6 (<|H|/[H]>) and 2.5e-3 (<|M|/[M]>, at t = 5.7, where the record sits a few times above its rounding floor); a processor run whose step differs by 1e-12 differs from the processor by 2.4e-4 and 0.39 in the same records, so the card lies inside the processor's own spread. The clause "within 1e-6" of prediction K failed as written |
+| Scale 0 on the card | 16 of 16 files of the scalar field byte-identical to the run without the option |
+| Quadratic deck at 128^3 (`noise_nmax2 = 1024`, 854 shells, both sectors, t = 8.44) | mesh Delta[h^TT]/Delta[R^NR] over the realisation's linear ratio 0.999992 to 1.0000096 for |n|^2 <= 256 (0.99952 to 1.00062 over all shells); lockstep ratio 0.9822 to 0.9836 of 16 eps1 at crossing; tensor e 2.5e-4 at the end (5.4e-6 for |n|^2 <= 256) |
+| Inflection deck at 128^3 against its scalar-only twin (t = 10.43) | both run to the end; tensor e 2.5e-4; phi moved by 6.2e-7 of the rms of its perturbation; <|H|/[H]> up to 28.9 and <|M|/[M]> up to 9.2 times the twin's (section 8); cost of the tensor sector: 13.60e6 against 14.54e6 zone-cycles per second (factor 1.07) on one A100 |
+| Track E's own card run (witness) | run E-20261201-153921-9bc2b1f (q0137, same executable), read by E-20261201-185141-cfbc687 (`stage/G2T/CHECK_VERDICTS.md`): T8(a) lattice reference 7.1e-6 rms for |n|^2 <= 256, T8(c) median r/(16 eps1) = 0.9849, T9(b) scalar spectrum within 1.2e-6 per shell: held; T8(b) 7 of 854 shells beyond 3 sigma (Track E predicted about 2) and T9(c) (factor 1.5 on the constraint records) failed as written |
+| Options exercised by Track E's processor check | `noise_kick_tensor = false` (t = 0 dump byte-identical, mesh within 1.5e-6 of a no-kick reference), `nghost` 2 and 3, `noise_background_eq = evolved` (tensor sector): held (run E-20261201-154640-665bb5f) |
 
 ## 8. Properties a user should know
 
@@ -221,17 +240,19 @@ the rms of the latter.
 
 ## 9. Not done, not tested
 
-- Card runs: one queue entry `core-nt-card` (q0136, list `analysis/noise_tensor/
-  card.list`, reader `t_card.py`, prediction K in journal entry 3): card against processor,
-  scale 0 on the card, quadratic and inflection decks at 128^3 with both sectors, cost.
-  Pending at the time of writing.
-- A tensor mode equation with local coefficients (level 2): not implemented.
+- A tensor mode equation with local coefficients (level 2): not implemented; at
+  `noise_level = 2` the tensor sector runs with uniform coefficients (neither paper gives a
+  tensor equation with local ones).
 - Refined meshes and several MPI ranks: the option stops (uniform-mesh message of this
   module: not exercised by a run; ranks: the scalar field's own stop).
-- Not exercised by a run: `noise_kick_tensor = false`, `<problem> slice_window = false`
-  with tensors, `noise_background_eq = evolved`, `noise_level2_background = friedmann`,
-  `nghost` 2 and 3 in the code (the Python identities cover them), the tensor sector with
-  `noise_level = 2` beyond t = 2.
+- Not exercised by a run of core: `noise_kick_tensor = false`, `noise_background_eq =
+  evolved` and `nghost` 2 and 3 (Track E's check ran them: section 7.1). Not exercised by
+  any run: `<problem> slice_window = false` with tensors, `noise_level2_background =
+  friedmann` with tensors, the tensor sector with `noise_level = 2` beyond t = 2.
+- `noise_kick_tensor = false` gives a tensor initial slice without later kicks (the mode
+  functions are still integrated for the record): the set-up of lattice work that puts all
+  tensor modes into the initial data, which Track E's comparison needs (decision 0060 item
+  6).
 - The scalar-induced tensor power: one scalar-only run was read (section 7); its
   separation from discretisation effects (amplitude pair, resolution pair) is not done.
 - The power per shell on the mesh inside the run.
