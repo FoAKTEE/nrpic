@@ -62,6 +62,15 @@ def main(rundir, out):
                 recr[name + "_" + key] = dict(max=float(r[i]), t_at_max=float(t[i]), N_at_max=float(N[i]),
                                               end=float(r[-1]), t_end=float(t[-1]))
     res["record_ratios"] = recr
+    # the release processor build against the branch build of the checker's run F (same decks at 32^3)
+    ckF = "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-153133-f431df9"
+    ident = {}
+    for m in ("U32S", "U32T"):
+        a = os.path.join(rundir, m, "usr.sf.con.hst")
+        b = os.path.join(ckF, m, "usr.sf.con.hst")
+        if os.path.exists(a) and os.path.exists(b):
+            ident[m] = open(a, "rb").read() == open(b, "rb").read()
+    res["release_equals_branch_records"] = ident
     # absolute record levels
     lev = {}
     for m in have:
