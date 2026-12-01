@@ -826,7 +826,8 @@ def t13(runs, out):
         res["pr_mesh"].append([float(np.sum(np.abs(rm[sidx == s])**2)) for s in range(ns)])
         res["pr_lin"].append([float(np.sum(np.abs(rl[sidx == s])**2)) for s in range(ns)])
         rexp = hub*np.einsum("i,sia->sa", pib, w[:, None, None]*ul)/p2
-        res["pr_exp"].append(np.sum(np.abs(rexp)**2, axis=1).tolist())
+        # expectation of |R_n|^2 of one wave vector (field normalisation L^(-3/2))
+        res["pr_exp"].append((NORM**2*np.sum(np.abs(rexp)**2, axis=1)).tolist())
         if it > 0:
             nrm = np.sqrt(np.sum(np.abs(full[:, it-1])**2, axis=(1, 2)))
             res["lock_vs_scipy"].append(float(np.max(np.sqrt(np.sum(
