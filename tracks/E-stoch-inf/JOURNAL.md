@@ -880,3 +880,9 @@ Card-hours this session: 0.
 - Outbox: core (interface-sentences-eps2-mf-keys), orch (ruling-q0146-on-release-binary; gate readiness and disk,
   below); inbox 1-3 acknowledged.
 - Card-hours: 0.07 used (q0146); queued 0.5 (q0150) + 0.9 (q0151) + 0.8 (q0147, q0148). Cores: at most 3 at a time.
+- 14:54 PST: G3's full checksum pass ended: checksums PASS, 27345 files, 3541.96 GB re-hashed; the one FAIL row was
+  q0137's run seen as submitted in the export (as HANDOFF predicted); committed 02526a69b. Cached verify on it: PASS,
+  0 failed checks; STAGE_REPORT regenerated (f9d181224). Also this session: mech.py (q0150 reader) reproduces q0137's
+  record ratios (E-20261201-223848-f41c80b); f1pair.py (q0147 reader) self-test holds to rounding
+  (E-20261201-224044-aa9af83; my predicted number 7.69 for A3 was an arithmetic slip, the formula gives 5.31); round2
+  entry 4 restates Q3 on the history's real columns before q0151 runs.

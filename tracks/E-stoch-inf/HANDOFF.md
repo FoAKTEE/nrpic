@@ -2,21 +2,15 @@
 
 State in three lines: Track E (stochastic inflation in NR, S11) passed G0, G1, G2 (G1, G2 with reservations;
 coord/GATES.md). G2T (tensor sources, release core-v0.11) is ready for its gate review; G3 (tail statistics of zeta)
-waits for its full checksum pass and then a fresh verifier. Round B of the future-work plan has started on the release.
+has its full checksum pass (PASS) and waits for a fresh verifier and two schematics. Round B of the future-work plan has started on the release.
 
 Run next: cd /data/haiyangw/nrpic/wt/E-stoch-inf && git merge --no-edit main && git status --short &&
-harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-stoch|q0145" &&
-(ps -p 2835876 -o etime= || echo ended); ls -la tracks/E-stoch-inf/stage/G3/VERIFY_RESULTS.md
+harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-stoch|q0145"
 
 ## Processes and card jobs of this owner
 
-- `nrpic-stage verify E-stoch-inf G3 --full`, PID 2835876, started 08:35 PST 2026-12-01 on an export of d8dd7af84;
-  log `scratch/E-stoch-inf/tmp/b48/verify_full_G3.log` (empty until the end). It rewrites `stage/G3/VERIFY_RESULTS.md`
-  and `.json` (the committed ones are of 09:02). When the process has ended: if the log ends with PASS, commit those two
-  files ("full checksum pass"), then `harness/bin/nrpic-stage report E-stoch-inf G3`; a cached verify on the final
-  commit then clears runs registered after d8dd7af84. If it failed or was stopped: read the failing rows; rerun in a
-  session that can wait about six hours. Never start a second --full while it runs. An uncommitted VERIFY_RESULTS
-  makes every queue entry of this owner wait on "worktree not clean": commit it first.
+- G3's full checksum pass ENDED 14:54 PST: checksums PASS (27345 files, 3541.96 GB; commit 02526a69b); a cached verify
+  on 02526a69b PASSED with 0 failed checks; STAGE_REPORT regenerated (f9d181224). No process of this owner runs.
 - Queue (shared, priority 2):
   - q0146 E-f1t-half128: DONE (job 6024, 4 min 14 s, 5.4 GB; run E-20261201-210218-c5e2b57 closed). Ran the file
     df1e1dae... = `scratch/core/exe/core_nrpic_v11/athena_gpu` (release card executable by sha256); ruling requested
@@ -34,8 +28,8 @@ harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-
 
 ## Next, in order
 
-1. G3: commit the full pass (above); give the fresh verifier `stage/G3/VERIFIER_LIST.md` with SCOPE 4d/4d.9 and the
-   run outputs, not EVIDENCE's results (decision 0061 item 6). Then C9/C15 schematics.
+1. G3: the fresh verifier (requested from orch) gets `stage/G3/VERIFIER_LIST.md` with SCOPE 4d/4d.9 and the run
+   outputs, not EVIDENCE's results (decision 0061 item 6); meanwhile draw C9/C15 schematics (paperfig).
 2. G2T gate review: give the reviewer `stage/G2T/CRITERIA.md`, `CHECK_VERDICTS.md`, `verifier/VERIFIER.md`,
    `tensor/spec/TESTS.md` (A1-A10, dated), `tensor/check/CHECK.md`, and the run ids; the open items are T9(c) M
    (A10 on the card, q0150) and T9(a), (d) (256^3, not run).
