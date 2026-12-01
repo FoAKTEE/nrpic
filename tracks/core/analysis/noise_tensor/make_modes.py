@@ -88,9 +88,14 @@ def main():
             n2e, he, dhe = inf.read_mode_file(cf)
             assert np.array_equal(n2e, c["n2"])
             row["compare_file"] = cf
-            row["compare_max_rel_h"] = float(np.max(np.abs(he - c["h"])/np.abs(c["h"])))
-            row["compare_max_rel_dh"] = float(np.max(np.abs(dhe - c["dh"])
-                                                     / np.abs(c["dh"])))
+            # a mode function is defined up to a constant phase per shell (the
+            # amplitude beta has a uniform phase): compare |h| and h'/h
+            row["compare_max_rel_abs_h"] = float(np.max(np.abs(np.abs(he)/np.abs(c["h"])
+                                                               - 1.0)))
+            row["compare_max_rel_dh_over_h"] = float(np.max(
+                np.abs((dhe/he)/(c["dh"]/c["h"]) - 1.0)))
+            row["compare_phase_range_rad"] = [float(np.angle(he/c["h"]).min()),
+                                              float(np.angle(he/c["h"]).max())]
         summ["cases"][name] = row
     common.dump_json(summ, os.path.join(a.out, "summary.json"))
     import json

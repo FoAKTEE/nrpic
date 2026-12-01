@@ -81,10 +81,11 @@ def mode_functions(bg, k, n_out, kstart=200.0, rtol=1e-11, atol=1e-30):
 
 
 def de_sitter_mode(k, a, hub):
-    """Exact de Sitter mode function (Mpl = 1): h_k = (sqrt(2) H/sqrt(2 k^3)) (1 + i k
-    eta) exp(-i k eta), eta = -1/(a H); |h_k|^2 -> H^2/k^3."""
+    """Exact de Sitter mode function (Mpl = 1) in the phase convention of bunch_davies
+    (v -> exp(-i k eta)/sqrt(2k)): h_k = i (sqrt(2) H/sqrt(2 k^3)) (1 + i k eta)
+    exp(-i k eta), eta = -1/(a H); |h_k|^2 -> H^2/k^3."""
     eta = -1.0/(a*hub)
-    return np.sqrt(2.0)*hub/np.sqrt(2.0*k**3)*(1.0 + 1j*k*eta)*np.exp(-1j*k*eta)
+    return 1j*np.sqrt(2.0)*hub/np.sqrt(2.0*k**3)*(1.0 + 1j*k*eta)*np.exp(-1j*k*eta)
 
 
 def code_modes(model, nmax2, sigma=1.0, kstart=200.0, background=None):
