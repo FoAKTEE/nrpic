@@ -771,6 +771,78 @@ def cmd_sc(a):
     plt.close(fig)
 
 
+# ------------------------------------------------------------------ T9(b), (c): both sectors against the scalar-only twin
+def cmd_t9(a):
+    """Constraint records of a run with both sectors (T) against its scalar-only twin (S): ratios of <|H|/[H]> and
+    <|M|/[M]> (columns 3 and 6 of .sf.con.hst, zero-based) after N = nmin; per dump, H_T - H_S against the stencil
+    residual of gt_T - gt_S (the first-order term of the diagonal second differences, SPEC 6.3); R^NR shell spectra
+    of the last dump (T9(b))."""
+    import figstyle as fs
+    import matplotlib.pyplot as plt
+    base = a.base
+    cT = np.loadtxt(os.path.join(a.T, base + ".sf.con.hst"))
+    cS = np.loadtxt(os.path.join(a.S, base + ".sf.con.hst"))
+    n = min(len(cT), len(cS))
+    cT, cS = cT[:n], cS[:n]
+    sel = cT[:, 2] >= a.nmin
+    rH = cT[sel, 3] / cS[sel, 3]
+    rM = cT[sel, 6] / cS[sel, 6]
+    res = dict(records=int(sel.sum()), H_ratio_max=float(rH.max()), H_ratio_min=float(rH.min()),
+               M_ratio_max=float(rM.max()), M_ratio_min=float(rM.min()),
+               N_at_H_max=float(cT[sel, 2][np.argmax(rH)]), N_at_M_max=float(cT[sel, 2][np.argmax(rM)]))
+    rows = []
+    dT, dS = sorted(glob.glob(os.path.join(a.T, base + ".sf.*.dump"))), sorted(glob.glob(os.path.join(a.S, base + ".sf.*.dump")))
+    for x, y in zip(dT, dS):
+        hT, fT = read_fields(x, ["H", "chi"])
+        hS, fS = read_fields(y, ["H", "chi"])
+        _, gT = read6(x, NAMES_G)
+        _, gS = read6(y, NAMES_G)
+        N = gT[(0, 0)].shape[0]
+        dg = {c: gT[c] - gS[c] for c in COMP}
+        D = fT["H"] - fS["H"]
+        R = stencil_residual(dg, float(np.mean(fT["chi"])), N, a.nghost)
+        rD = float(np.sqrt(np.mean(D ** 2)))
+        rows.append(dict(time=hT["time"], rms_dH=rD, rms_Rlin=float(np.sqrt(np.mean(R ** 2))),
+                         rms_H_S=float(np.sqrt(np.mean(fS["H"] ** 2))),
+                         dH_minus_Rlin_over_dH=float(np.sqrt(np.mean((D - R) ** 2)) / max(rD, 1e-300))))
+    res["dumps"] = rows
+    # T9(b): R^NR shell spectra of the last dump
+    hdr = ll.read_header(dT[-1])
+    modes = ll.Modes(hdr["nx"][0], a.nmax2)
+    RT = ll.curvature(modes, ll.read_dump(dT[-1], ll.CURV_VARS)[1])[0]
+    RS = ll.curvature(modes, ll.read_dump(dS[-1], ll.CURV_VARS)[1])[0]
+    u, inv, cnt = np.unique(modes.n2, return_inverse=True, return_counts=True)
+    sT = np.bincount(inv, weights=np.abs(RT) ** 2) / cnt
+    sS = np.bincount(inv, weights=np.abs(RS) ** 2) / cnt
+    m = cnt > 10
+    res["R_shell_ratio_minus_1_max"] = float(np.max(np.abs(sT[m] / sS[m] - 1)))
+    res["R_rms_rel_change"] = float(np.sqrt(np.mean(np.abs(RT - RS) ** 2) / np.mean(np.abs(RS) ** 2)))
+    os.makedirs(a.out, exist_ok=True)
+    json.dump(res, open(os.path.join(a.out, "t9.json"), "w"), indent=1)
+    print(json.dumps({k: v for k, v in res.items() if k != "dumps"}, indent=1))
+    for r in rows:
+        print(r)
+    fs.use_style()
+    fig, ax = plt.subplots(1, 2, figsize=(fs.FULL_WIDTH * 0.8, 2.6))
+    N_ = cT[:, 2]
+    ax[0].semilogy(N_, cT[:, 3], "-", color=fs.PAL["red"], label=r"$\langle|H|/[H]\rangle$ both sectors")
+    ax[0].semilogy(N_, cS[:, 3], "--", color=fs.PAL["red"], label="scalar only")
+    ax[0].semilogy(N_, cT[:, 6], "-", color=fs.PAL["blue"], label=r"$\langle|M|/[M]\rangle$ both sectors")
+    ax[0].semilogy(N_, cS[:, 6], "--", color=fs.PAL["blue"], label="scalar only")
+    ax[0].set_xlabel("N - N*")
+    ax[0].legend(fontsize=5.5, frameon=False)
+    ax[1].plot(N_[sel], rH, "-", color=fs.PAL["red"], label="H ratio")
+    ax[1].plot(N_[sel], rM, "-", color=fs.PAL["blue"], label="M ratio")
+    ax[1].axhline(1.5, **fs.GUIDE)
+    ax[1].set_yscale("log")
+    ax[1].set_xlabel("N - N*")
+    ax[1].set_ylabel("both sectors / scalar only")
+    ax[1].legend(fontsize=6, frameon=False)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, "fig_t9"))
+    plt.close(fig)
+
+
 # ------------------------------------------------------------------ item (3): TT part of scalar-only runs
 def cmd_tt(a):
     import figstyle as fs
@@ -914,12 +986,20 @@ def main():
     p.add_argument("--A", required=True)
     p.add_argument("--B", required=True)
     p.add_argument("--C", required=True)
+    p = sub.add_parser("t9")
+    p.add_argument("out")
+    p.add_argument("--T", required=True)
+    p.add_argument("--S", required=True)
+    p.add_argument("--base", default="usr")
+    p.add_argument("--nmin", type=float, default=0.5)
+    p.add_argument("--nmax2", type=int, default=64)
+    p.add_argument("--nghost", type=int, default=4)
     p = sub.add_parser("tt")
     p.add_argument("out")
     p.add_argument("--runs", nargs="+", required=True)
     p.add_argument("--labels", nargs="+", required=True)
     a = ap.parse_args()
-    dict(predict=cmd_predict, t0=cmd_t0, t1=cmd_t1, t7=cmd_t7, lin=cmd_lin, con=cmd_con, sc=cmd_sc, tt=cmd_tt)[a.cmd](a)
+    dict(predict=cmd_predict, t0=cmd_t0, t1=cmd_t1, t7=cmd_t7, t9=cmd_t9, lin=cmd_lin, con=cmd_con, sc=cmd_sc, tt=cmd_tt)[a.cmd](a)
 
 
 if __name__ == "__main__":
