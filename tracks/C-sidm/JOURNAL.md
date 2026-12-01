@@ -1633,3 +1633,17 @@ default grid) under-reads the area mass by several per cent at this resolution: 
 - open: q0116, q0117 to close and read (K1b); the remainder 0.01-0.02 of the deficit; the
   in-run grid for later decks; monoenergetic generator; G2 leftovers.
 - card-hours: none used in this session; 4.7 estimated queued.
+
+## 2026-12-01T12:42Z  session C-sidm lead (batch 46): continuation of q0116 (G3M4-60), prediction
+
+q0116 (run C-20261129-104548-586c485, job 5833) ended with chain/STATUS FAILED: MAX_SEGMENTS = 1
+reached at t = 532.75 M (cycle 8524) of tlim 600 M (chain/events.log). The run is registered with
+segments_max 1 (0.98 card-hours), so the chain stopped after its only segment; nothing failed in
+the code. Continued in place from its own newest restart file rst/cc.00054.rst by the new wrapper
+`longruns/scripts/continue_chain.sh` (adapted from Track D's g2long/tools/continue_chain.sh: one
+job, JOB_NAME = run id, same executable byte-checked, manifest `continuations` record), queued as
+one `--cmd` entry with max_segments 2; q0116 then marked done (harness/RULES.md, shared queue).
+- CQ.1 the continuation reads cc.00054 and reaches tlim 600 M within its one segment (rate of
+  segment 1: 532.75 M in 50 min, so about 7 min of wall time for 67 M), chain STATUS DONE, history
+  rows from 532.75 M on replace nothing earlier. Refuted: a restart error, a second segment
+  needed, or rows before 532.75 M rewritten.
