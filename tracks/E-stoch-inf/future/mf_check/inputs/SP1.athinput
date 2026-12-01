@@ -1,0 +1,88 @@
+# Single-field twin of SP (nfields absent; release's mode-file format)
+# Track E mf_check deck SP: slow-roll inflaton with a massless spectator at rest (SPEC M1-M3, M7)
+# Written by tracks/E-stoch-inf/future/mf_check/make_cases.py; mode file SP1_modes.txt (Track E's reference mfref.py,
+# Bunch-Davies start at k = 200 a H). Code units: H(t*) = 1, a(t*) = 1, G = 1. Option names of core (multi_field.md).
+
+<comment>
+problem        = slow-roll inflaton with a massless spectator at rest (SPEC M1-M3, M7)
+
+<job>
+basename       = mfc
+rng_seed       = 20261201
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = 0.0
+x1max     = 6.283185307179586
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 32
+x2min     = 0.0
+x2max     = 6.283185307179586
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 32
+x3min     = 0.0
+x3max     = 6.283185307179586
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 5.500000
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = quadratic
+mass             = 1.79131371845702547e-01
+diss             = 0.0
+hist_dcycle      = 4
+con_dcycle       = 4
+dump_dt          = 0.5
+dump_metric      = true
+dump_magnitudes  = false
+dump_constraints = true
+dump_noise       = true
+noise            = mukhanov_sasaki
+noise_nmax2      = 36
+noise_sharpness  = 5.0
+noise_sigma      = 1.0
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_pi_sign    = 1.0
+noise_mode_file  = SP1_modes.txt
+noise_mode_scale = 1.0
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = 2.72277151002407436e+00
+pi0            = -2.91231704949618080e-02
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected
