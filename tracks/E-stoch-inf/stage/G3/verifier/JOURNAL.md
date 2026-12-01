@@ -176,3 +176,13 @@ fig_a4_level2 (the three excesses equal; level-2 changes in a tight cloud).
 Prediction for ledger_rows.py: rows 172 (R skewness 0.00089), 173 (mirroring gain 40.4), 175 (0.172) and the nu = 4
 pulls against the importance-sampled reference (-0.1, 0.8; A(4) -1.7) come out as in the ledger to its digits, given
 one of the two definitions of the mirroring gain matches.
+
+## entry-7 (2026-12-01 15:58 PST): outcome of the ledger-row prediction (run E-20261201-234650-5dc8b71); close
+
+HOLDS: R^NR skewness 0.000892 +- 3.4e-7 (row 172: 0.00089); mirroring gain 40.4 as the ratio of standard errors
+(row 173; 57.2 as a ratio of standard deviations); even part of F(3) 0.1723 +- 0.0007 (row 175: 0.172 +- 0.001);
+F_pm(4) against the track's importance-sampled values -0.08, +0.78 (rows 169: -0.1, 0.8), A(4) -1.73 (row 171).
+Checked beside it, from the outputs of E-20261201-232801-d2ee631: all 256 single-box skewnesses positive (0.0086 to
+0.031), all single-box A(3) positive; R^NR over its lattice sum +0.134 per cent against zeta's +0.151.
+Verdict written to VERIFIER.md (sections 1-9). Not done: own one-patch integrator (V4), the importance sampler, G3-C,
+G3-R, A8 (ledger rows 180-182). No card time used.
