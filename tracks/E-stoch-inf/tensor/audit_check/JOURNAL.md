@@ -214,7 +214,7 @@ Fig. 8 line: ratios 0.99-1.17, 1.03-1.12), so it does not depend on dx at fixed 
   running (about 17 s per cycle on this machine, so about 25 min for 90 cycles, 50 min for C1).
   B1 FAILED at start: "Parameter 'use_z4c' in block 'z4c' on command line not found" (a fresh start
   refuses a command-line name its deck does not hold). Not a result about BSSN. Redone as a separate
-  run from a deck copy with the one line added (, ),
+  run from a deck copy with the one line added (decks/sr_paper_bssn.athinput, run_bssn.sh),
   launched with --wait (my six cores are taken until the first five end).
 - Test (f), my own reading of P1's figures (rendered from the paper source into
   scratch/E-stoch-inf/tmp/audit_check/p1fig/, not committed; values approximate, read by eye on log
