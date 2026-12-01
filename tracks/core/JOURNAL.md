@@ -3808,3 +3808,52 @@ on 01202bb7; `git diff --stat core-v0.11 main -- athenak/src python problems scr
 empty at 21:07Z. The two files differ in their sha256 (as v10's did: the build path is in the
 binary). Expect: 75 of 75 items identical, classes a, b, a+b, other empty (V11). Refuted by any
 differing item; then the clerk's build is not the tested one.
+
+### Track A's question (root-cell steps under deposit_adaptive): source read, predictions DS1-DS4 (21:25Z)
+
+What the source does (core-v0.11 = core-v0.10 here; `athenak/src/particles/nrpic.cpp`):
+(a) `NrpicDepositSources` 773-776, 911-932: with `deposit_adaptive` the level cap of each
+particle is the finest level, clipped to [deposit_min_level, deposit_max_level], whose
+cells hold at least `deposit_ppc` particles at the coordinate density sqrt(gamma) E of the
+previous deposit; with no previous deposit (first deposit on a new mesh) the cap is
+`deposit_min_level`. (b) The set-up (1679-1691) deposits twice: the first deposit is
+capped at `deposit_min_level` (here the root level), the second takes its caps from the
+density of the first, which is piecewise constant on root cells. For A's deck (1 or 8
+particles per root cell, deposit_ppc = 2) the cap from that density is
+root + floor(log2(cbrt(N_root rho/rho_m / 2))): N_root = 1 at 1.45 rho_m gives -1 (clipped
+to the root level), N_root = 8 gives floor(0.85) = 0: the root level in both. (c) Where the
+leaf is finer than the cap (1054-1058) "the same density in every leaf cell inside the
+lattice cell": there is no prolongation step; each root lattice cell of the CIC cloud is
+spread uniformly (order zero) over its 16^3 leaf cells. (d) 1188-1222: the sum is divided
+by sqrt(gamma) = chi^(-3/2) at each leaf cell: the curved profile inside a root cell is
+1/sqrt(gamma), not a polynomial. (e) The filter (`NrpicFilterSources`, nfilter binomial
+passes and the compensation pass) acts on the leaf cells and smooths a step over a few
+leaf cells only. So the step at a root face is the difference of the CIC deposits of two
+neighbouring root cells, about |d rho/dx| h_root: first order in the root spacing,
+independent of the particle count as long as the cap stays at the root level (A's
+follow-up: it grows from 1.1 to 1.9 per cent at 8 particles per root cell, where the peak
+is better sampled). [JUDGEMENT until the runs below]
+
+Test (one registered processor run, release build `.work/build_cpu_v11/src/athena`, one
+core, zero cycles, A's deck `analysis/b52/peak_leak_A.athinput` = A's file sha256
+335bc3a3 on track/A-emd-pbh 9922d49e, A's P0 data A-20261120-223123-f436c39/P0_mu0.3;
+tab outputs in %.16e; restart output switched off; about 2 min and 10 GB per variant):
+- **DS1** D0 (the deck as it is): E along x equals A's P0v10 tab (v0.10 threaded build)
+  to its printed 6 digits (max relative difference <= 1e-5). Refuted by more: then v0.11
+  deposits differently from v0.10 here.
+- **DS2** D1 (nfilter = 0, no compensation): rho_c = E chi^(-3/2) is constant inside every
+  root cell on the line for |x| < 2.5 (max relative spread <= 1e-12) and jumps at root
+  faces (relative jump at x = +-0.3125 and +-0.625 between 0.5 and 4 per cent). Refuted
+  by a spread above 1e-10 inside a root cell: then something other than the order-zero
+  spread of a root-level cloud makes the profile (for instance a prolongation).
+- **DS3** D2 (D1 with deposit_min_level = 1): rho_c constant inside every level-1 cell
+  (spread <= 1e-12) but not inside root cells (spread >= 1e-3 in some root cell); steps
+  appear at the level-1 faces +-0.15625, +-0.46875 that are not root faces; the jumps at
+  +-0.3125 and +-0.625 are 0.25 to 0.75 of D1's (first order in the cap spacing). Refuted
+  if the steps stay at root faces only or keep D1's size: then the cap is not what sets
+  them.
+- **DS4** D3 (D1 with deposit_fine_shape = true): rho_c is no longer constant inside root
+  cells (spread >= 1e-3) and the jumps at +-0.3125 and +-0.625 are at most 1/3 of D1's.
+  [JUDGEMENT; the linear cloud's leaf weights add a uniform shift per lattice cell, so a
+  residual step of second order is expected.] Refuted by jumps above 1/3 of D1's: then
+  the option does not cure the step and the answer to A's question 3 is "not available".
