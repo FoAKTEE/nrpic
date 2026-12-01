@@ -505,3 +505,22 @@ q0145 (core-mf-card) is already in the queue.
 - Processors: F3 256^3 reading of existing dumps and the linear r_M reference; F1 reading of existing SR pairs
   (FL128h/FL256h vs C128S/CL256S) after the dump-header check; F4.1 deck, table potential, mode file and 32^3/64^3
   tests; F8 design note and 32^3 feasibility run; F11 reader test. F4's and F8's card members wait for these.
+
+## 7. Amendments of Round B (2026-12-01, lead of E, batch 52; future/round2 JOURNAL entries 1-2)
+
+The text above is kept; where it and this section differ, this section governs.
+- **A-F6 (amplitude of the like-for-like).** The published set-up's A = 1 is defined by its lattice measure
+  sigma_h ~ 1e-5 at the initial slice (2412.19731 results.tex L314, L391), not by the physical vacuum of its H*/M_Pl:
+  the physical vacuum up to 3/4 k_Nyq carries rho_gw/rho_b = 13.8 at 128^3 (run E-20261201-223300-a81991d). F6's
+  amplitudes are therefore noise_tensor_scale = A x 1.3028e-4 at 128^3 (sigma_+ = A x 1e-5); the normalisation
+  difference of the published mode function is stated as [TO VERIFY], not assumed. S4's thresholds for F6-a, F6-d
+  are those of round2 entry 2 (Q3: 2 per cent per shell against the lockstep record; Q6: |Delta S3| above 1e-4 at a
+  fixed seed), to be sharpened to "3 sampling standard errors" when the 8-seed set runs.
+- **A-F10 (deck and ladder).** F10 runs on the same deck with the kicks on at horizon crossing (sigma = 1, s = 5,
+  nmax2 = 48^2), at the scales of F6 (so F6 and F10 share the end-state linear spectrum) and at the physical scale 1;
+  the ladder A in {1, 10, 100, 300, 1000} of F10-a is read as these scales (first round: A = 1, 1000 and scale 1,
+  entry q0151; A = 10, 100, 300 and the extension to scale 10 follow when q0151 has been read).
+- **A-order (Round B as queued).** q0150 E-t128-mech (A10 of the tensor tests, card), q0151 E-fs128-r1 (F6/F10 first
+  round). The repeat of q0146 on the release is not queued: its binary is the release's card executable (sha256;
+  ruling requested). q0149 (F1-a3 mesh leg at 256^3) removed from the queue to keep four entries waiting; it returns
+  with its s = 1/2 partner as one entry when the disk and the queue allow (decision 0063 item 5).
