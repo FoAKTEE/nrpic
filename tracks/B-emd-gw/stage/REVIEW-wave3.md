@@ -742,9 +742,11 @@ No helper package finished since batch 45; this section reviews the batch-45 lea
 - CONFIRMED: the early GR band is second order (N6, ratio 16.4-19.5) and follows R^{N,wave} at
   a = 4-16 within 0.011 (G-early). The GR code's early TT strain is the Newtonian-sourced wave
   equation from zero data, as the scope assumed for A3.
-- Step-1 legs (A2, L2, L3): NOT READ in this session (jobs 5991-5994 waited behind another user's
-  two jobs on both cards from 04:36). What the track does: the reader is committed and tested
-  (`g3/step01/scripts/read_step1.py step1`); the next session closes the four runs and reads them.
-- Card-hours this session: 0 used (step 1 about 0.8 card-h and M8 8-16 card-h queued).
+- Step 1: S-a (q0118) closed and read (B-20261201-133735-2a562a1): it survives to a = 143 and the
+  driver pair S-a/gd1 follows R^{N,wave} within 0.045 at a = 4-66 (+0.179 against +0.164 at
+  a = 49). The eta and lapse legs (A2, L2, L3) need S-c, S-b, L1': see g3/step01/JOURNAL.md for
+  whether they were read in this session; otherwise the next session reads them with
+  `read_step1.py step1` (it reads only closed chains).
+- Card-hours this session: 0.21 (S-a); S-b, S-c, L1' about 0.6; M8 8-16 queued.
 - Horizon masses (0057 item 3): none in B's packages since G2 (no horizon is formed at the
   amplitudes of G3); nothing to repeat.
