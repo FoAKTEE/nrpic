@@ -594,3 +594,25 @@ What this does and does not test: the field loops, the mode matrix, the draws an
 synthesis for n = 3 and 4 with V_IJ only. The backgrounds are zero, so the gravitational
 part of M_IJ and the kicks of the metric (J, T^J_ij) with n > 2 are not exercised: next
 entry.
+
+## Entry 13 (10:50): T16, three rolling fields coupled through gravity, prediction first
+
+T15 leaves the gravitational part of M_IJ, the slice (Psi from the comoving density with
+three terms) and the kicks of Khat and At_ij (J = sum of three terms) untested for n > 2.
+
+- **T16.** V = sum m_I^2 phi_I^2/2 with m2 = 5 m1, m3 = 3 m1, slow-roll start at
+  (2.75, 1.3, 1.0) twelve e-folds before the slice, H(0) = 1 (case tq of
+  `make_cases.py`; a scouting calculation without a run id gave eps1 about 0.045 and
+  off-diagonal elements of M of -0.03, -0.01, -0.09 at t = 0: the values that count are
+  those the registered case run prints). Deck `mf_triple_quadratic.athinput`, 32^3,
+  nmax2 = 36, t = 4.5, mode scales +1 and -1, final build. Read as T5 and T6.
+  Predictions: (i) Q_I = dphi_I + (Pi_b,I/H) psi of every wave vector against the
+  lockstep at most 8e-5 for each of the three fields at every dump (two fields: 5.1e-5,
+  5.2e-5), below 1e-9 at t = 0, while the bare dphi_I differ by more than one per cent
+  for at least one field; (ii) lockstep against my SciPy integration at most 1.5e-4,
+  against the same with the off-diagonal elements removed more than one per cent;
+  (iii) odd parts of the constraints at t = 0 below 1e-7 of the first-order terms (two
+  fields: 6.1e-9, 2.3e-9), during the run at most 1e-4 (H) and 3e-4 (M) (two fields:
+  4.6e-5, 1.3e-4). Refuted by a Q_I that differs at order one (an index of the kicks,
+  of the gravitational part of M_IJ or of the slice), or by an odd part at t = 0 above
+  1e-5 (the slice's Psi with three fields).

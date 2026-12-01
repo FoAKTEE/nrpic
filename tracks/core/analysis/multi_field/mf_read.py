@@ -948,6 +948,107 @@ def t15(runs, out):
     return res
 
 
+# ------------------------------------- T16 three rolling fields coupled through gravity
+def t16(runs, out):
+    c = CASES["tq"]
+    nf = 3
+    names = ("phi", "phi2", "phi3")
+    pot = sm.Potential([("quadratic", dict(mass=m)) for m in c["masses"]])
+    base = os.path.join(runs, "q3")
+    files = dumps(os.path.join(base, "p"), "mftq")
+    fminus = dumps(os.path.join(base, "m"), "mftq")
+    n, n2 = sf.mode_set(36)
+    n2s, u0, du0 = sm.read_mode_file(os.path.join(PROB, "mf_triple_quadratic_modes.txt"))
+    sidx = shell_index(n2, n2s)
+    kk = np.sqrt(n2s.astype(float))
+    alpha = sm.amplitudes(20261115, n, nf)
+    kap = first_symbol(2.0*np.pi*n/32.0)
+    khat = kap/np.linalg.norm(kap, axis=1)[:, None]
+    recs = [sm.read_modes(f.replace(".dump", ".modes")) for f in files]
+    times = np.array([r[0]["lockstep"] for r in recs])
+    te = times[1:]
+    full = np.zeros((len(n2s), len(te), nf, nf), complex)
+    diag = np.zeros_like(full)
+    keep = sm.mass_matrix
+    for s in range(len(n2s)):
+        full[s] = sm.modes(pot, c["phi0"], c["pi0"], kk[s]**2, u0[s], du0[s], te)[0]
+    sm.mass_matrix = lambda p, a, b: np.diag(np.diag(keep(p, a, b)))
+    for s in range(len(n2s)):
+        diag[s] = sm.modes(pot, c["phi0"], c["pi0"], kk[s]**2, u0[s], du0[s], te)[0]
+    sm.mass_matrix = keep
+    res = dict(times=times.tolist(), e_q=[[] for _ in range(nf)],
+               e_phi=[[] for _ in range(nf)], lock_vs_scipy=[], lock_vs_diag=[],
+               odd_h=[], odd_m=[], pr_ratio=[])
+    pairs = (("gxx", 0, 0), ("gxy", 0, 1), ("gxz", 0, 2), ("gyy", 1, 1), ("gyz", 1, 2),
+             ("gzz", 2, 2))
+    for it, f in enumerate(files):
+        head, _, ul, _, _ = recs[it]
+        fl = sf.read_dump(f)["fields"]
+        chib = fl["chi"].mean()
+        psi = coef(fl["chi"], n)/(2.0*chib)
+        for name, a, b in pairs:
+            g = coef(fl[name], n)
+            psi += 0.25*(1.0 if a == b else 2.0)*khat[:, a]*khat[:, b]*g
+        w = sm.window(kk, head["a"], head["H"], head["eps1"], head["eps2"])[0]
+        pib = np.array(head["Pi_b"])
+        rm = np.zeros(len(n), complex)
+        rl = np.zeros(len(n), complex)
+        for fi, name in enumerate(names):
+            dphi = coef(fl[name], n)
+            q = dphi + pib[fi]/head["H"]*psi
+            lin = NORM*np.einsum("qa,aq->q", (w[:, None, None]*ul)[sidx, fi, :], alpha)
+            res["e_q"][fi].append(rel(q, lin))
+            res["e_phi"][fi].append(rel(dphi, lin))
+            rm += pib[fi]*q
+            rl += pib[fi]*lin
+        pm = np.array([np.sum(np.abs(rm[sidx == s])**2) for s in range(len(n2s))])
+        pl = np.array([np.sum(np.abs(rl[sidx == s])**2) for s in range(len(n2s))])
+        res["pr_ratio"].append(float(np.max(np.abs(pm/pl - 1.0))))
+        if it > 0:
+            nrm = np.sqrt(np.sum(np.abs(full[:, it-1])**2, axis=(1, 2)))
+            res["lock_vs_scipy"].append(float(np.max(np.sqrt(np.sum(
+                np.abs(ul - full[:, it-1])**2, axis=(1, 2)))/nrm)))
+            res["lock_vs_diag"].append(float(np.max(np.sqrt(np.sum(
+                np.abs(ul - diag[:, it-1])**2, axis=(1, 2)))/nrm)))
+    for a, b in zip(files, fminus):
+        oh, om = odd_even(a, b)
+        res["odd_h"].append(oh)
+        res["odd_m"].append(om)
+    late = times >= 1.0
+    res["e_q_max"] = [float(np.max(res["e_q"][f])) for f in range(nf)]
+    res["e_q_first"] = [float(res["e_q"][f][0]) for f in range(nf)]
+    res["e_phi_max_late"] = [float(np.max(np.array(res["e_phi"][f])[late]))
+                             for f in range(nf)]
+    last = recs[-1][2]
+    res["offdiag_over_diag_last"] = [
+        float(np.max(np.abs(last[:, i, j])/np.abs(last[:, i, i])))
+        for i, j in ((0, 1), (0, 2), (1, 2))]
+    res["Pi_b_last"] = [float(x) for x in recs[-1][0]["Pi_b"]]
+    fig, ax = plt.subplots(1, 3, figsize=(11.5, 3.5), constrained_layout=True)
+    for f in range(nf):
+        ax[0].semilogy(times, res["e_q"][f], "o-", ms=3,
+                       label=rf"$Q_{f+1}$ (with $\psi$)")
+        ax[0].semilogy(times, res["e_phi"][f], "x--", ms=3,
+                       label=rf"$\delta\phi_{f+1}$ alone")
+    ax[0].set_xlabel(r"$t$ [$1/H_0$]")
+    ax[0].set_ylabel(r"mesh vs $L^{-3/2} W \sum_\alpha u_I^\alpha a^\alpha$, rms over modes")
+    ax[0].legend(fontsize=6)
+    ax[1].semilogy(times[1:], res["lock_vs_scipy"], "o-", ms=3, label="lockstep vs SciPy")
+    ax[1].semilogy(times[1:], res["lock_vs_diag"], "s--", ms=3,
+                   label=r"lockstep vs SciPy with $M_{I \neq J} = 0$")
+    ax[1].set_xlabel(r"$t$ [$1/H_0$]")
+    ax[1].set_ylabel("max over shells, relative")
+    ax[1].legend(fontsize=6)
+    t2 = times[:len(res["odd_h"])]
+    ax[2].semilogy(t2, np.maximum(res["odd_h"], 1e-17), "o-", ms=3, label=r"$H$")
+    ax[2].semilogy(t2, np.maximum(res["odd_m"], 1e-17), "s-", ms=3, label=r"$M_i$")
+    ax[2].set_xlabel(r"$t$ [$1/H_0$]")
+    ax[2].set_ylabel("odd part / size of the first-order terms")
+    ax[2].legend()
+    save(fig, out, "fig_t16_three_rolling")
+    return res
+
+
 runs2 = None
 
 
@@ -958,10 +1059,10 @@ def main():
     if "--runs2" in sys.argv:      # run directory of the groups f, s, g
         runs2 = sys.argv[sys.argv.index("--runs2") + 1]
     tests = [a for a in sys.argv[2:] if a in ("t1", "t2", "t3", "t4", "t5", "t6", "t7",
-                                             "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15")]
+                                             "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16")]
     os.makedirs(out, exist_ok=True)
     table = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t7=t7, t8=t8, t9=t9, t10=t10,
-                 t11=t11, t12=t12, t13=t13, t14=t14, t15=t15)
+                 t11=t11, t12=t12, t13=t13, t14=t14, t15=t15, t16=t16)
     res = {}
     for t in tests:
         res[t] = table[t](runs2 if t in ("t10", "t11", "t12") else runs, out)

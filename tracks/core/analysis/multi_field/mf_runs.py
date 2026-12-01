@@ -132,6 +132,14 @@ GROUPS = {
         ("ds4", os.path.join(PROB, "mf_desitter4.athinput"),
          [mf("mf_desitter4_modes.txt"), "time/tlim=4.5", "scalar_field/dump_noise=true"]),
     ],
+    # three rolling fields coupled through gravity, mode scales +1 and -1 (T16)
+    "q3": [
+        ("p", os.path.join(PROB, "mf_triple_quadratic.athinput"),
+         [mf("mf_triple_quadratic_modes.txt"), "time/tlim=4.5"]),
+        ("m", os.path.join(PROB, "mf_triple_quadratic.athinput"),
+         [mf("mf_triple_quadratic_modes.txt"), "time/tlim=4.5",
+          "scalar_field/noise_mode_scale=-1.0"]),
+    ],
     "s2": [
         ("plane", KG2, ["problem/id=plane", "problem/pi0=0.1", "time/nlim=1"]),
     ],

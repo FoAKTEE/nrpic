@@ -231,6 +231,37 @@ def case_dq(n2):
     return u, du, info
 
 
+def case_tq(n2):
+    """three quadratic fields, all rolling, coupled through gravity only"""
+    ratios, start, npre = (1.0, 5.0, 3.0), np.array([2.75, 1.3, 1.0]), 12.0
+
+    def pot_of(m1):
+        return sm.Potential([("quadratic", dict(mass=r*m1)) for r in ratios])
+
+    def slow_start(pot, phi):
+        return -pot.dv(phi)/(3.0*np.sqrt((8.0*np.pi/3.0)*pot.v(phi)))
+    p1 = pot_of(1.0)
+    sol = sm.background(p1, start, slow_start(p1, start), (0.0, 60.0), dense=True)
+    tt = np.linspace(0.0, 60.0, 600001)
+    lna = sol.sol(tt)[6]
+    t_end = float(np.interp(npre, lna, tt))
+    y = sol.sol(t_end)
+    h_end = float(sm.hubble(p1, y[:3], y[3:6]))
+    m1 = 1.0/h_end
+    pot = pot_of(m1)
+    t_i = -t_end*h_end
+    phi0, pi0, u, du = sm.code_modes(pot, start, slow_start(pot, start), t_i, n2, LENGTH,
+                                     kstart=100.0, amp=AMP)
+    h, e1, e2 = sm.slow_roll(pot, phi0, pi0)
+    dpi = -3.0*h*pi0 - pot.dv(phi0)
+    perp = dpi - pi0*np.dot(pi0, dpi)/np.dot(pi0, pi0)
+    info = dict(masses=[r*m1 for r in ratios], phi0=phi0.tolist(), pi0=pi0.tolist(), H=h,
+                eps1=e1, eps2=e2, t_i=t_i,
+                turn_rate=float(np.linalg.norm(perp)/(h*np.linalg.norm(pi0))),
+                mass_matrix=sm.mass_matrix(pot, phi0, pi0).tolist())
+    return u, du, info
+
+
 def deck_from_sr(name, comment, repl, extra_sf, extra_pb):
     """A deck made from problems/scalar/sr_stochastic.athinput: header comment replaced,
     values of keys replaced, lines appended to <scalar_field> and <problem>."""
@@ -373,6 +404,43 @@ def main():
          "pi0_2          = " + f17(info["pi0"][1])])
     for d in dirs:
         open(os.path.join(d, "mf_double_quadratic.athinput"), "w").write(deck)
+
+    u, du, info = case_tq(n2)
+    cases["tq"] = info
+    for d in dirs:
+        sm.write_mode_file(os.path.join(d, "mf_triple_quadratic_modes.txt"), n2, u, du,
+                           "three quadratic fields, m2 = 5 m1, m3 = 3 m1, all rolling, "
+                           "H(0) = 1; Bunch-Davies start at k = 100 a H\n(make_cases.py, "
+                           "case tq), times %.17e" % AMP)
+    deck = deck_from_sr(
+        "tq",
+        ["Three-field inflation with the stochastic sources of all fields (<scalar_field>",
+         "nfields = 3): V = sum m_I^2 phi_I^2/2 with m2 = 5 m1, m3 = 3 m1, all fields",
+         "rolling (eps1 = %.4f, turn rate %.3f H at the start), coupled through gravity"
+         % (info["eps1"], info["turn_rate"]),
+         "only: the 3 x 3 mode matrix is full.  Initial slice at t = 0 (H = 1, a = 1) twelve",
+         "e-folds after a slow-roll start; background and mode file: tracks/core/analysis/",
+         "multi_field/make_cases.py (case tq).  Test T16 of tracks/core/",
+         "JOURNAL-multi-field.md; interface: tracks/core/interfaces/multi_field.md.  Run",
+         "from the directory of this file or give the mode file with an absolute path."],
+        {"problem": "stochastic inflation with three quadratic fields",
+         "basename": "mftq", "mass": f17(info["masses"][0]), "noise_nmax2": "36",
+         "noise_mode_file": "mf_triple_quadratic_modes.txt",
+         "phi0": f17(info["phi0"][0]), "pi0": f17(info["pi0"][0]),
+         "tlim": "5.0", "dump_dt": "0.5", "hist_dcycle": "4", "con_dcycle": "4"},
+        ["nfields          = 3          # fields 2 and 3: keys with the suffixes _2, _3",
+         "potential_2      = quadratic",
+         "mass_2           = " + f17(info["masses"][1]),
+         "potential_3      = quadratic",
+         "mass_3           = " + f17(info["masses"][2]),
+         "noise_mode_scale_2 = 1.0      # factor on quantum mode 2",
+         "noise_mode_scale_3 = 1.0      # factor on quantum mode 3"],
+        ["phi0_2         = " + f17(info["phi0"][1]) + "   # field 2",
+         "pi0_2          = " + f17(info["pi0"][1]),
+         "phi0_3         = " + f17(info["phi0"][2]) + "   # field 3",
+         "pi0_3          = " + f17(info["pi0"][2])])
+    for d in dirs:
+        open(os.path.join(d, "mf_triple_quadratic.athinput"), "w").write(deck)
 
     with open(os.path.join(outdir, "cases.json"), "w") as fp:
         json.dump(cases, fp, indent=1)
