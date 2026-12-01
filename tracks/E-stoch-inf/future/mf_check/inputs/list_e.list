@@ -1,0 +1,4 @@
+# mf_check list E (JOURNAL entry 7): the spectator deck SP and its single-field twin SP1 at half the step (cfl 0.125):
+# does the M1 difference between the two code paths fall as the fourth power of the step?
+SPp125 mf tracks/E-stoch-inf/future/mf_check/inputs/SP.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/SP_modes.txt time/cfl_number=0.125
+SP1125 mf tracks/E-stoch-inf/future/mf_check/inputs/SP1.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/SP1_modes.txt time/cfl_number=0.125

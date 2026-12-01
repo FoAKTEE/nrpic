@@ -180,3 +180,33 @@ E-20261201-194236-d163067; figures fig_slice_T3, fig_kicks_T3, fig_cross_T3 look
 - P6.2 (lockstep step error): at cfl 0.125 the deviation of the `.modes` u from my DOP853 integration at t = 0.54 and
   1.03 falls by 16 +- 3 against cfl 0.25 (7.3e-5 and 1.3e-4): fourth order in the step, so the 1e-4 of P3.2 is the
   RK4 step error and not a wrong term. Refuted if it does not fall (a wrong coefficient of order 1e-4 would not).
+
+Outcome of entry 5 (11:50 PST; AthenaK run E-20261201-194044-9f0a156 (list C); analyses E-20261201-194422-8612a3e
+(tensor), E-20261201-194635-5f94d4c (spectator), E-20261201-194236-d163067 (restart, item 3); figures fig_tensor_S2,
+fig_spect looked at):
+- P5.1 HELD: tensor lockstep h, h' of every shell against Track E's tensor solver on my two-field background within
+  1.1e-4 and 1.2e-4 (max over shells) at all 7 records; ln a within 5.3e-9, H within 1.5e-9; the scalar sector beside
+  the tensor sector differs from the scalar-only twin by at most 7.5e-6 of its perturbation (K and Pi largest);
+  scalar `.modes` 7 of 7 byte-identical to the twin's. Not done: the scale test that would show the 7.5e-6 to be
+  second order in the tensor amplitude.
+- P5.2 FAILED AS WRITTEN for the inflaton sector, HELD for J: J - Pi_b,1 I_1 at most 8.5e-22 (rounding of the header's
+  17 digits; J itself about 1e-7), so no metric kick from the spectator. The inflaton sector against the single-field
+  twin: 3.6e-12 at t = 0 (bound 7.8e-12, held), then phi 2e-7, Pi 2.5e-6, K and chi a few 1e-6, gxx 2.5e-5,
+  At_ij 3.7e-4 relative to their perturbations, against the bound 10 (rms dchi)^2 = 5e-11: failed by 1e4 to 1e7.
+  The two code paths integrate different linear variables (R in the single-field path, the Q mode matrix in the
+  several-field path) with the same RK4 step, so their sources differ by the step error of the lockstep (1e-4, P3.2)
+  at first order; the bound assumes the only difference is the spectator's second-order back-reaction, which is
+  false for two different integrators. Cause NOT yet established: list E tests it (entry 7).
+- P5.3 HELD (M2): spectator shell power at N_k + 3 against the realisation's own within 1.1e-5 for |n| <= 3 and
+  5.9e-4 at every one of the 31 shells (core: 1.6e-4 at |n| <= 4, 3.9e-4 against the lattice response).
+- P5.4 HELD (M3): |r| < 3/sqrt(count) at 31 of 31 shells; chi-square 24.4 for 31 (p = 0.79).
+- P5.5 HELD (M7): box variance of the spectator at t = 5.5 against the expectation of the lattice sum -0.0031 (as
+  written within 3/sqrt(462) = 0.14; the box-to-box scatter is 0.157, the review's point); against the realisation's
+  own lattice sum 5.7e-5 (core: 1.00014).
+- P5.6 HELD (M6): see entry 4 outcome (R1 against R0).
+
+## Entry 7 (11:51 PST): prediction of list E (M1 cause)
+
+If the M1 difference is the step error of the two lockstep integrators, halving the step (cfl 0.125 for both SP and
+SP1) reduces every field's difference at t >= 1 by 16 +- 5 (fourth order); refuted if it falls by less than 4 at
+the dumps after t = 2 (then the two paths differ by something else, e.g. a source term, and M1 would be a finding).
