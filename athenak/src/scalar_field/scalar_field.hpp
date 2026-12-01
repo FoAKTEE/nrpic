@@ -269,6 +269,8 @@ struct SfDiagOptions {
   bool dump_noise = true;        // dumps: the stochastic fields
   bool con_signed = false;       // record: signed means of H, M_i and the spread of H
                                  // about its mean (scalar_field_diag.cpp)
+  std::vector<std::string> dump_vars;   // dump_vars: the variables of a dump, by name and
+                                 // in this order (empty: those of the options above)
 };
 
 //----------------------------------------------------------------------------------------
