@@ -328,7 +328,7 @@ Two criteria guard the runs before any tail is read. With three amplitudes the e
 
 \subsection{Width and tail shape}\label{sec:tails_results}
 
-The first 71 of the 128 mirrored pairs fixed in advance have been read; the rest wait for the cards. In every box the delta-N curvature perturbation leans toward positive values: more e-folds in the regions that lag on the roll (Fig.~\ref{fig:g3onepoint}). Its density at the own width follows the one-patch density down to four standard deviations on both sides, and both rise above the Gaussian on the positive side and fall below it on the negative one.
+All 128 mirrored pairs fixed in advance have been read. In every box the delta-N curvature perturbation leans toward positive values: more e-folds in the regions that lag on the roll (Fig.~\ref{fig:g3onepoint}). Its density at the own width follows the one-patch density down to four standard deviations on both sides, and both rise above the Gaussian on the positive side and fall below it on the negative one.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{fig_g3_onepoint}
@@ -344,7 +344,15 @@ The tail shape agrees with one-patch $\delta N$ on every item judged (Fig.~\ref{
 \label{fig:g3tails}
 \end{figure*}
 
-The width does not agree. The variance of the lattice exceeds that of the reference by about three parts in a thousand, four combined standard errors. The two samples sit on opposite sides of the lattice sum of the linear power: the boxes slightly above it, in the linear extraction as well as in $\zeta$, the one-patch paths slightly below it. The comparison of the tails at a fixed threshold in units of the linear width carries this excess as a rise of a few per cent, which is why the tail shape is judged at the own width. The difference stands as a failure of the variance criterion as written; its cause is not yet identified.
+The width does not agree with the reference as fixed in advance. The variance of the lattice exceeds that of the reference at the coarse-graining scale $\sigma = 0.01$ by $(0.30 \pm 0.06)$ per cent, five combined standard errors. The two samples sit on opposite sides of the lattice sum of the linear power: the boxes slightly above it, in the linear extraction as well as in $\zeta$, the one-patch paths slightly below it. The comparison of the tails at a fixed threshold in units of the linear width carries this excess as a rise of a few per cent, which is why the tail shape is judged at the own width. The difference stands as a failure of the variance criterion as written.
+
+The reference itself moves by as much. Driving one-patch paths with the same random numbers at $\sigma = 0.01$, $0.05$ and $0.1$ (Fig.~\ref{fig:g3r39}) raises their variance by $(0.315 \pm 0.018)$ per cent from the narrowest to the widest window, while the skewness changes by less than its error. The lattice variance lies within this coarse-graining dependence of the reference, as the rule fixed before the paired run states; a dependence smaller than half the excess would have ruled this reading out. Which window the lattice corresponds to is not settled by it: the code adds its modes at $\sigma = 1$, outside the range tested.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig_g3_r39}
+\caption{Coarse-graining dependence of the one-patch reference. Left: variance over the lattice sum for paths driven by the same random numbers at three window scales $\sigma$ (squares), the reference of the variance criterion (diamond) and the lattice boxes (band, one standard error). Right: the paired change of the reference variance from $\sigma = 0.01$, against the excess of the lattice over the reference (band).}
+\label{fig:g3r39}
+\end{figure*}
 
 Mirroring makes the skewness comparison sharp (Fig.~\ref{fig:g3pairs}). The skewness of single boxes scatters by a quarter of its value, while the pair means scatter by a few parts in a thousand of it. The even part of each pair, regressed on the square of its odd part, gives one quadratic coefficient for every pair, the coefficient that makes $\zeta$ skewed. The same regression on $\mathcal{R}^\mathrm{NR}$ gives a coefficient twenty times smaller, the field's own second-order part.
 
@@ -356,7 +364,7 @@ Mirroring makes the skewness comparison sharp (Fig.~\ref{fig:g3pairs}). The skew
 
 \subsection{What the comparison does not yet cover}\label{sec:tails_open}
 
-The statement covers 71 pairs, geodesic slicing and level 0 of the backreaction. The remaining pairs and level 2 wait for the cards. On the geodesic slice of this model the mean curvature stays uniform, so a lapse driven by it coincides with the geodesic slicing and tests nothing about slicing; a slicing test needs a lapse condition that depends on the field. The dependence of the reference on its coarse-graining window is not yet bounded at the level of the skewness comparison, and the box's field and momentum at the end of the run have not yet been compared with the one-patch state. An independent check of the reading follows once the full set exists.
+The statement covers 128 pairs and geodesic slicing. Level 2 of the backreaction, run on the first 16 pairs with the same random numbers, changes the tail fractions at three standard deviations by at most one per cent in any pair and the skewness by two parts in ten thousand, although it moves the field in every cell by five per cent of its width. On the geodesic slice of this model the mean curvature stays uniform, so a lapse driven by it coincides with the geodesic slicing and tests nothing about slicing; a slicing test needs a lapse condition that depends on the field. The box's field and momentum at the end of the run have not yet been compared with the one-patch state, and an independent check of the reading is still to come.
 
 \section{The one-patch reproduction}\label{sec:onepatch}
 
