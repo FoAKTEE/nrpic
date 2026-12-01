@@ -78,3 +78,32 @@ second derivative, R_code/R_LTB at fixed proper time, and an optional reader of 
 snapshots). Their numbers are therefore known to me before the registered runs and are NOT predictions; the
 predictions above (06:20) were written before any of them. Outcomes are judged in the next entry from the registered
 runs only.
+
+## 2026-12-01 06:35 PST - outcomes (runs A-20261201-142451-ca57a5d, A-20261201-142506-b190f2d, A-20261201-142716-8307a10; all figures looked at)
+
+- D1 HOLDS: sympy c1 = 4 eps_i^2/25 + 8/25 + 27/(50 eps_i^2), equal to the document's expression; finite
+  differences 1.01988.
+- D2 HOLDS: cycloid against Raychaudhuri + continuity, largest relative difference 1.7e-12.
+- D3 HOLDS: 0.931/0.846/0.673 (same amplitude), 0.692/0.766/0.673 (scaled), within 0.005 of the document.
+- D4 HOLDS as predicted ("differs" for S1L: 1.14-1.57, 1.06 not reproduced); in addition S1L-q's 1.45-1.78 uses the
+  interpolated 34.99, the printed bracket gives 1.39-1.86.
+- Q1 HOLDS: tau_probe = int alpha_probe dt to 4e-8; 71.949 at t = 80; the trajectory clock of tag 0 within 0.2 per
+  cent; the shells' own clocks at the passage within 0.05 of tag 0's.
+- Q2 HOLDS, refined: the central cell turns non-positive between t = 90.125 and 90.281 (tau 75.870-75.915), inside
+  the lead's (80, 90.008] only through other cells at 90.008; the shell r0 = 0.30 passes x = 0 at t = 90.127.
+- Q3 HOLDS except one clause: metric-LTB crunch of the r0 = 0.30 shell 56.83 (in [54, 64]); centre with the ID
+  deposit 58.70 (in [52, 60]); continuum target 49.05 with the finite-difference divergence, outside my 48.4 +- 0.5
+  by 0.15 (48.42 with the analytic divergence) - FAILED narrowly, cause named: the finite difference of v over +-h.
+- Q4 first clause REFUTED: the innermost shell departs from its LTB curve by 6 per cent at tau = 20 (14 at 30), not
+  "within 5 per cent up to ~30"; the felt mass of r0 = 0.30 is 0.89 already for tau 2-20 (dip 0.78 near 12). Other
+  clauses hold: within 1.2 per cent at tau = 10 for every shell; R ~ 7 R0 at the LTB crunch; code's E(t = 0) at the
+  centre 0.032 rho_m below the continuum target.
+- Q5 HOLDS in substance with one change of number: lateness 33.5 per cent (first-crossing shell), confined to
+  r0 < 1.2; the lead's sum mixes references, and more: the Newtonian control is late by 31-36 per cent against its
+  own continuum, so the code's spherical pair gives c = 0.985-1.067 (not 1.2-1.3).
+- Not predicted, found: (i) the coordinate Jacobian's magnitude is not compression (gamma_yy 4286 at the shell at
+  t = 80, R = 2.5 R0 while the coordinate distance is 0.045 r0); (ii) the code's t = 0 re-deposit has 2-3 per cent
+  steps at the root-cell faces and is below the ID solve's deposit at the centre; (iii) the outer shells
+  (r0 >= 2.1) turn around 1.7-6 per cent EARLIER than LTB, opposite to the inner lateness (box effect candidate,
+  not tested).
+Verdict and requests: CHECK.md, README.md "Requests". No local run is left running.
