@@ -68,3 +68,13 @@ Predictions (reader p0l_check.py, registered):
   0.3125 against a peak of width sqrt(3)), not the periodic box; and the lead's sum "0.67 + 0.53-0.65 = 1.2-1.3"
   mixes two references (the continuum proxy for 0.67, B for 0.53-0.65), so it undercounts the code's lag against the
   continuum by the proxy-to-B gap.
+
+## 2026-12-01 06:35 PST - record before the registered runs
+
+Both scripts (scripts/c1_check.py, scripts/p0l_check.py) were dry-run in scratch/A-emd-pbh/tmp/dcheck_try to debug
+them (a broadcast error when tags have different record counts in the trajectory file; axis limits of the figures;
+added after the first look: turnaround and fixed-radius times per shell, the felt mass with a Savitzky-Golay
+second derivative, R_code/R_LTB at fixed proper time, and an optional reader of the Newtonian control N-P0's
+snapshots). Their numbers are therefore known to me before the registered runs and are NOT predictions; the
+predictions above (06:20) were written before any of them. Outcomes are judged in the next entry from the registered
+runs only.
