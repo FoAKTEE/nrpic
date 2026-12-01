@@ -364,6 +364,10 @@ def t4(runs, out):
             big = cnt >= 12
             res["frac_within_3sigma"] = float(np.mean(np.abs(r[big]) < 3.0/np.sqrt(cnt[big])))
             res["rms_dchi"] = float(np.std(C["phi2"]))
+            # E's M7: one-point variance of the mesh spectator against the sum over the
+            # shells of its own linear field (Parseval: sum over both partners of a mode)
+            res["m7_var_ratio"] = float(np.var(C["phi2"])/(2.0*np.sum(np.abs(c_cont)**2)))
+            res["m7_modes"] = int(len(c_cont))
     t = np.array(res["times"])
     fig, ax = plt.subplots(2, 2, figsize=(8.4, 6.4), constrained_layout=True)
     ax[0, 0].semilogy(t[1:], res["red_phi"][1:], "o-", ms=3, label=r"$\phi$")

@@ -269,6 +269,7 @@ def main():
          "mass_2           = " + f17(info["mass_2"]),
          "noise_mode_scale_2 = 1.0      # factor on quantum mode 2",
          "noise_tensor     = false      # true: the tensor sources beside the two fields",
+         "noise_tensor_mode_eq = shells # shells | lattice (read with noise_tensor = true)",
          "noise_tensor_mode_file = mf_double_quadratic_tensor_modes.txt"],
         ["phi0_2         = " + f17(info["phi0"][1]) + "   # field 2",
          "pi0_2          = " + f17(info["pi0"][1])])
