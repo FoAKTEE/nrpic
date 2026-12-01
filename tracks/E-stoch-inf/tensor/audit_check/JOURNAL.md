@@ -124,3 +124,16 @@ measure the real-space variance and the spectrum with the two estimators.
   which already shows the A-independence the prediction was about; corrected the formula
   (`N ** 6`) and rerun below. The fixed estimator gives 1, 15.7-16.1, 248-253 for the three draws,
   as predicted.
+
+## Entry 3 (2026-12-01T14:47Z): NC rerun, run E-20261201-144208-d15fac1
+
+- NC3 held after the fix: the round-trip estimator returns the input spectrum (bin mean 1.02,
+  1.000, 1.006 at N = 32, 64, 128) for all three prefactors; the fixed estimator returns 1, 15.7-16.1,
+  248-253. Variances as in entry 2 (same seeds). Figure `norm_check.png` of the run looked at:
+  left, the three draws sit on 1, (2pi)^{3/2}, (2pi)^3 at every N and both box sizes; right, the
+  dotted round-trip curves of the three draws lie on top of each other at 1 while the solid fixed
+  curves sit at 1, 15.7, 248. (The legend of the left panel overlaps the N = 64 points; cosmetic.)
+- Conclusion of (1) and (2) on the lattice [VERIFIED, run E-20261201-144208-d15fac1]: the final
+  printed line 881 of 2502.06783 gives real-space amplitudes (2pi)^{3/4} = 3.97 times the
+  normalisation that reproduces `<f^2> = int dk/k Delta`, independent of N and of the box; a
+  spectrum estimated by inverting the generator agrees with the input for any prefactor.
