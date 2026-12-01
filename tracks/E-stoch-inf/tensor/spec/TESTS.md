@@ -9,10 +9,11 @@ G2 addendum `stage/G2T/`, decision 0057 item 5(c)). Section numbers refer to `SP
 
 - Decks: the quadratic (SR) and inflection (USR) decks of `repro/scope/inputs/{sr,usr}_paper.athinput`
   (geodesic slicing, nghost 4, RK4, Courant 0.25, L = 2 pi, `noise_level = 0`, stencil projector),
-  scaled down where said: "SR64" = 64^3, `noise_nmax2 = 64` (k_max/dk = 8, the convergence decks of
-  `repro`), mode files `ladder/inputs/modes_l5_n5.txt`-style for the scalar and
-  `modes_tensor_sr_n64.txt` from `ref/predictions.py` for the tensor; "SR256", "USR256" the
-  production decks with `noise_nmax2 = 4096`.
+  scaled down where said: "SR64" = the C64S member of `repro/scope/inputs/small.list` (64^3,
+  `noise_nmax2 = 64`, k_max/dk = 8, scalar mode file `ladder/inputs/modes_n64.txt`) with the tensor
+  mode file `tensor/spec/modes/modes_tensor_sr_n64.txt`; "SR256", "USR256" the production decks
+  with `noise_nmax2 = 4096` and `modes/modes_tensor_{sr,usr}_n4096.txt` (run
+  E-20261201-130014-3119a26).
 - Tensor options of SPEC 9: `noise_tensor = true`, `noise_tensor_mode_file`,
   `noise_tensor_scale = s`. "Tensor only" = `noise_mode_scale = 0` (scalar slice and kicks vanish).
 - Extraction (SPEC 10): numpy FFT of `gt_ij - delta_ij` and `At_ij` from the double-precision
@@ -99,7 +100,7 @@ G2 addendum `stage/G2T/`, decision 0057 item 5(c)). Section numbers refer to `SP
 |---|---|
 | Run | SR256 scalar + tensor (production deck, `noise_nmax2 = 4096`) or, if cards are short, SR128 (`nmax2 = 1024`) |
 | Measured | per shell at N_f: Delta[h^TT] (SPEC 10) and Delta[R^NR]; r_meas = Delta[h]/Delta[R]; the same from the realisation's own linear amplitudes (mode functions x |beta|^2 summed per shell) |
-| Criterion | (a) Delta[h^TT] over the realisation's linear tensor spectrum within 1e-3 for k <= k_max/2 and within the R9 dispersion bound (2e-2) above; (b) r_meas over the reference r(k) of `predictions.json` (R6) within 3 sqrt(1/(2 m) + 1/m) per shell (m modes in the hemisphere shell); (c) the median over shells of r_meas/(16 eps1(N_cross)) within 0.01 of the reference value of R6 |
+| Criterion | (a) Delta[h^TT] over the realisation's linear tensor spectrum within 1e-3 for k <= k_max/2 and within the R9 dispersion bound (2e-2) above; (b) r_meas over the reference r(k) of `fig/predictions.json` (R6; quadratic deck: r = 0.175 to 0.192, 0.982-0.984 of 16 eps1 at crossing) within 3 sqrt(1/(2 m) + 1/m) per shell (m modes in the hemisphere shell); (c) the median over shells of r_meas/(16 eps1(N_cross)) within 0.01 of the reference value 0.983 of R6 |
 | Refuted by | (a) above 1e-2 at k <= k_max/2, or a shell-mean r off by more than 5 sigma |
 
 ## T9 The inflection deck with both sectors
@@ -107,7 +108,7 @@ G2 addendum `stage/G2T/`, decision 0057 item 5(c)). Section numbers refer to `SP
 | | |
 |---|---|
 | Run | USR256 scalar + tensor, and the existing scalar-only USF256 (E-20261123-021204-2f573ec, same seed) |
-| Criterion | (a) tensor spectrum as T8 (a); (b) R^NR spectrum per shell within 1e-3 of USF256 at N_f (scalar statistics unchanged to second order also where Delta[R] ~ 1); (c) the record means <|H|/[H]> and <|M|/[M]> within a factor 1.5 of USF256 at every record after N = 0.5 (the tensor adds second-order terms h^2 ~ 1e-11 relative to [H]); (d) the median over injected shells of Delta[At] at P1's Fig. 6 times equals the predicted tensor median of `predictions.json` (R8) within 20 per cent where that prediction exceeds the scalar median by 10 or more |
+| Criterion | (a) tensor spectrum as T8 (a); (b) R^NR spectrum per shell within 1e-3 of USF256 at N_f (scalar statistics unchanged to second order also where Delta[R] ~ 1); (c) the record means <|H|/[H]> and <|M|/[M]> within a factor 1.5 of USF256 at every record after N = 0.5 (the tensor adds second-order terms h^2 ~ 1e-11 relative to [H]); (d) the median over injected shells of Delta[At] at P1's Fig. 6 times equals the predicted tensor median of `fig/predictions.json` (R8: 2.6e-19 at N = 3.55, 4.0e-21 at 5.53, 2.0e-25 at 8.01 in P1 units) within 20 per cent where that prediction exceeds the scalar median by 10 or more |
 | Refuted by | a scalar spectrum moved by more than 1e-2, constraint means moved by more than a factor 3, or the anisotropic panel not dominated by the tensor where R8 predicts a ratio above 100 |
 
 ## T10 Lattice power and sampling
@@ -115,7 +116,7 @@ G2 addendum `stage/G2T/`, decision 0057 item 5(c)). Section numbers refer to `SP
 | | |
 |---|---|
 | Run | the tensor-only SR64 run of T3 (scale 1) |
-| Criterion | the box variance <h_ij h_ij>(t) equals the realisation's own lattice sum (its beta, its mode functions, the window) within 1e-4 at every dump, and lies within 3 sampling standard deviations of the expectation of `predictions.json` (key power) |
+| Criterion | the box variance <h_ij h_ij>(t) equals the realisation's own lattice sum (its beta, its mode functions, the window) within 1e-4 at every dump, and lies within 3 sampling standard deviations of the expectation of `fig/predictions.json` (key power: 7.74e-11 at N_f in the 256^3 SR deck with 5.4 per cent sampling sd; recompute for nmax2 = 64 with `ref/`) |
 | Refuted by | a mismatch with the realisation's own sum above 1e-3 (normalisation, missing factor 2 of the hemisphere or of eps:eps) |
 
 ## Order and cost

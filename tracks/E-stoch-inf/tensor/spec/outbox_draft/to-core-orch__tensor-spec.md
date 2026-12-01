@@ -17,8 +17,8 @@ ready for core's source session (`core/noise-tensor`, slot 7). Read it through g
 What to build (SPEC section 0):
 1. Per shell a tensor mode function h_q with `h'' + 3 H h' + (k/a)^2 h = 0` in lockstep with the
    background, like the scalar R_q; start values from a tensor mode file (format of the scalar
-   file; Track E supplies them: `ref/predictions.py`, files `modes_tensor_{sr,usr}_n{4096,64}.txt`
-   in the output of the run named in `tensor/spec/README.md`).
+   file; committed: `tracks/E-stoch-inf/tensor/spec/modes/modes_tensor_{sr,usr}_n{4096,64}.txt`,
+   run E-20261201-130014-3119a26).
 2. Source `S_h = h W'' + (2 h' + 3 H h) W'` with the scalar window (no eps2 term).
 3. One kick only: `d_t At_ij += -(1/2) alpha_b T^h_ij`, T^h_ij = L^(-3/2) sum_H 2 Re[sum_s eps^s_ij S_h beta^s_n e^(ik.x)];
    nothing in chi, gt, Khat, Theta, Gam, phi, Pi (proof that this equals paper A's second-order
@@ -42,6 +42,12 @@ Two findings core should know before coding:
 
 Tests T0-T10 (TESTS.md) are fixed before the implementation; Track E reruns them with its own
 readers. Track E also needs from core (requests R-T1 to R-T4 in `tensor/spec/README.md`).
+
+Reference results (JOURNAL entries 3-5): the reference reproduces exact de Sitter to 1.2e-11,
+the At-only split reproduces W h to 2.3e-10, the polarisation rule is exact to 3e-15 on all 548958
+modes; quadratic deck r = 0.982-0.984 x 16 eps1 at crossing (2.6e-4 from next order); with the
+tensors on, the anisotropic panel of P1 Fig. 6 is dominated by the gravitons (median ratio 400-800
+in SR, up to 3e6 in USR).
 
 For orch: the audit of the reproduction (`tensor/spec/AUDIT.md`) finds the amplitude factor of
 P1's real-space figures (Figs. 2, 4, 8; S10) consistent with (2 pi)^(3/4) = 3.97, the factor
