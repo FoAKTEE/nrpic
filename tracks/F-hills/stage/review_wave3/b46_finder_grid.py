@@ -43,7 +43,9 @@ S = "/data/haiyangw/nrpic/scratch/F-hills"
 RUNS = {"A2": f"{S}/F-20261124-210400-902c650", "C2": f"{S}/F-20261126-131751-89eaff8"}
 EXE = "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v10/athena_cpu_omp"
 GRID = {"G": ["fastflow/ntheta=16", "fastflow/lmax=8"], "F": ["fastflow/ntheta=32", "fastflow/lmax=16"]}
-COMMON = (["fastflow/find_every=1"] + [f"fastflow/polish_iterations_{n}=100" for n in (0, 1, 2)]
+# time/tlim: a restart file written at the deck's tlim (200 M) takes no step without it (batch 46:
+# the first run, F-20261201-124133-a982379, searched nothing at 200 M for that reason)
+COMMON = (["time/tlim=1.0e6", "fastflow/find_every=1"] + [f"fastflow/polish_iterations_{n}=100" for n in (0, 1, 2)]
           + ["output2/dt=1e9", "output3/dt=1e9", "output4/dt=1e9", "output5/dt=1e9", "output6/dt=1e9",
              "output4/file_type=bin", "output4/variable=z4c_alpha", "output4/slice_x3=0.001",
              "output5/slice_x3=0.001", "output6/slice_x3=0.001"])
@@ -92,7 +94,8 @@ def run_case(name, rst, out, threads):
 
 
 def last(c, n, which):
-    rows = c["finders"][n][which]
+    f = c["finders"]
+    rows = (f[n] if n in f else f[str(n)])[which]  # JSON turns the integer keys into strings
     return rows[-1] if rows else None
 
 
@@ -105,6 +108,9 @@ def compare(res):
             continue
         out[p] = {}
         for n in (0, 1, 2):
+            if last(g, n, "status") is None or last(f, n, "status") is None:
+                out[p][n] = None
+                continue
             sg, sf = last(g, n, "status"), last(f, n, "status")
             ug, uf = last(g, n, "summary"), last(f, n, "summary")
             if sg is None or sf is None:
@@ -151,6 +157,7 @@ def main():
     ap.add_argument("--cases", default="A2@110:G,A2@110:F,A2@200:G,A2@200:F,C2@200:G,C2@200:F")
     ap.add_argument("--threads", type=int, default=6)
     ap.add_argument("--replot", action="store_true")
+    ap.add_argument("--prior", default=None, help="b46_finder_grid.json of an earlier run whose cases are kept")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     jpath = os.path.join(a.out, "b46_finder_grid.json")
@@ -162,6 +169,10 @@ def main():
         return
     tables = {r: rst_table(r) for r in RUNS}
     res = {"exe": EXE, "cases": {}, "f42_p9_110": F42_P9_110}
+    if a.prior:
+        prior = json.load(open(a.prior))
+        res["prior"] = a.prior
+        res["cases"].update({k: v for k, v in prior["cases"].items() if any(last(v, n, "status") for n in (0, 1, 2))})
     for name in a.cases.split(","):
         run, tt = name.split(":")[0].split("@")
         rst = fb.nearest(tables[run], float(tt))
@@ -176,7 +187,7 @@ def main():
             json.dump(res, f, indent=1)
     g110 = res["cases"].get("A2@110:G")
     if g110 and last(g110, 2, "status"):
-        res["P10_minus_F42_P9_at_110"] = last(g110, 2, "status")[6] - F42_P9_110
+        res["P10_minus_F42_P9_at_110"] = last(g110, 2, "summary")[2] - F42_P9_110  # F42 quoted the summary mass
     with open(jpath, "w") as f:
         json.dump(res, f, indent=1)
     figure(res, a.out)

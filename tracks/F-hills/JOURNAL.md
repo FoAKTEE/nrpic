@@ -1905,3 +1905,25 @@ than the width of the Newtonian 'pair<1' band (about 20 deg) and in the sense (m
 in Newton leads toward the close-approach band; a phase error of this size is enough to change
 the fate in the reference problem. A rotation of the initial phase is not the same as a phase
 error accumulated during the approach, so this is no proof.
+
+### Finder-grid run, first attempt: F-20261201-124133-a982379 (FAILED, stopped by the lead)
+
+The 110-M cases ran (206 s and 193 s, 6 MB each: the slice overrides worked). The case A2@200:G
+took 492 s and searched NOTHING: A2's file hills.00180.rst is at t = 200.0 = the deck's tlim, so
+the continued run took no step. The same would hold for every 200-M case; the lead stopped the
+script and then the executable by PID (SIGTERM, then SIGKILL on the executable after the
+manifest was closed; nrpic-run recorded `failed (exit -15)`). The athena.log of A2_at200_F may have
+grown after the checksum. Fix: `time/tlim=1.0e6` in the script's overrides (nlim still stops after
+one cycle); `--prior` keeps the two 110-M cases of the failed run. G46-1 and G46-3 are judged on
+the 110-M cases of that run (outputs complete, read below); G46-2 on the rerun.
+Results at 110 M (A2_at110_G and A2_at110_F, status column 7 and summary column 3):
+- M: area mass 1.004277919 (16, 8) -> 1.004448417 (32, 16), +1.705e-4 relative; summary mass
+  1.004278127 -> 1.004448623; hrms 2.0e-10 and 7.4e-12.
+- m1: 0.129553175 -> 0.129576003, +1.762e-4; hrms 7.6e-5 on (16, 8), 2.1e-9 on (32, 16).
+- m2: 0.129504738 -> 0.129529212, +1.890e-4; hrms 8.7e-6 and 3.9e-9.
+- G46-1 MET (all three in +1e-4..+5e-4; Track D's 1.80e-4 to 1.85e-4 reproduced for M).
+- G46-3 MET on the summary mass (1.004278127108 against F42's 1.004278127; the status column's
+  area mass is 2.1e-7 lower, a different column, asked of core).
+- G46-4 REFUTED for the 200-M files: 492 s per case (bound 10 min met only barely; the bound on
+  written bytes met: 6 MB).
+Rerun of the 200-M cases registered next (same prediction G46-2).
