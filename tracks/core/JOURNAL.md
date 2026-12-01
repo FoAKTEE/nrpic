@@ -3676,3 +3676,41 @@ rounding of every cell decorrelates from c_la25, while every field quantity move
 - Refuted (the card's 2.5e-3 is beyond rounding; core-v0.11 NOT RELEASED) if the processor
   pair's <|M|/[M]> maximum after t = 0.5 is below 2.5e-5 (100 times below the card's).
 One core, about 6 min (c_la25 took 334 s of processor time).
+
+### Outcome KP (20:15Z), runs core-20261201-200725-b0bd9df (processor rerun, 1 core, 6 min) and core-20261201-201357-0d36ff3 (reader; figure `fig_k1_con.png` looked at: the green curve of the processor pair lies above the card's red curve from t = 0.3 on and reaches 0.4 at t = 6; the right panel mixes <|M|/[M]> (pair) with <|M|> (card) and its legend overlaps the axis label, the numbers below are per quantity)
+
+The processor run with cfl_number 0.25*(1 + 1e-12) (record times within 1.0e-12 of c_la25)
+against c_la25: <|M|/[M]> differs by up to **0.39** (t = 6.0; 1e-4..2e-3 for t < 4.2, 2e-2
+to 0.21 for t = 4.4..5.9); <|H|/[H]> by up to **2.4e-4** (t < 1.2); <|M|> itself by up to
+8.5e-2 (t = 6.0). The card against c_la25: 2.5e-3, 5.5e-6 and 1.6e-3 for the same three.
+- **Refutation criterion of KP NOT met** (the pair's maximum is 0.39, not below 2.5e-5):
+  the card/processor difference of the constraint records is smaller than the processor
+  build's own response to a 1e-12 change of its step, by 160 (M ratio), 40 (H ratio) and
+  50 (<|M|>) [VERIFIED by these runs].
+- **The magnitude I predicted FAILED**: I expected the pair within a factor 10 of the card
+  (1e-4 to 3e-3); it is 160 times the card's. I underrated how sensitive a box mean of the
+  pointwise ratio |M|/[M] is where [M] itself sits near its rounding floor (t > 4.4), and
+  the card shares most of its rounding with the processor (same IEEE operations), while
+  the pair decorrelates all of it [JUDGEMENT; not tested further].
+
+### Release judgement (20:16Z), by the rule fixed before the numbers (KJ)
+
+Card check q0136: **PASS for what the release changes**, with clauses failed as written:
+- K1: coefficients card against processor 1.03e-10 (HELD). "e <= 1e-5": FAILED as written,
+  card = processor to 3e-9 (2.3254e-5), the cause established on processors by test F.
+  "Constraint records within 1e-6": FAILED as written (H 5.5e-6, M 2.5e-3); by KP the
+  difference lies inside the processor's own spread under a 1e-12 perturbation (0.39 and
+  2.4e-4), so not a card/processor difference beyond rounding.
+- K2: bytes identical, 16 of 16 files (HELD on the bytes; the script's "more than 20 files"
+  is a fault of the script, as in T0b).
+- K3: HELD in every clause.
+- K4: HELD in the run, the tensor field, phi and the cost (1.07); "constraint records within
+  a factor 1.5 of the twin": FAILED as written (H 28.9, M 9.2), as on processors (T9) and in
+  Track E's own card run q0137 (H 29.1, M 9.26).
+Track E's independent card witness q0137 (run E-20261201-153921-9bc2b1f, read by
+E-20261201-185141-cfbc687, `stage/G2T/CHECK_VERDICTS.md` on `track/E-stoch-inf` 9f2030b7):
+T8(a) 7.1e-6, T8(c) 0.9849, T9(b) 1.2e-6 held on the card build; T8(b) count of 3-sigma
+shells (7 against about 2) and T9(c) failed as written; nothing named blocking.
+So the release proceeds (step 2 of the batch). [JUDGEMENT that this suffices, as for
+core-v0.8 (K3 in part refuted, released); the orchestrator may rule otherwise before the
+clerk tags.]
