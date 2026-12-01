@@ -1,0 +1,35 @@
+claim_id	label	status	loc_rows	loc_resolved	links	locator
+954	fulltext	checked	4	4		2512.14649v2:PRD_v2.tex:L520; 2512.14649v2:PRD_v2.tex:L543; 2512.14649v2:PRD_v2.tex:L562; 2512.14649v2:PRD_v2.tex:L587
+955	fulltext	checked	2	2		2512.14649v2:PRD_v2.tex:L489-497; 2512.14649v2:PRD_v2.tex:L698-711
+956	fulltext	checked	4	4		2107.12735v2:Stochastic_PRD.tex:L793-801; 2107.12735v2:Stochastic_PRD.tex:L822-830; 2107.12735v2:Stochastic_PRD.tex:L845-855; 2107.12735v2:Stochastic_PRD.tex:L857
+957	judgement	unlocated	3	3		2107.12735v2:Stochastic_PRD.tex:L822-830; 2107.12735v2:Stochastic_PRD.tex:L845; 2107.12735v2:Stochastic_PRD.tex:L853
+958	fulltext	checked	5	5		1804.08577v2:2ndOrderGW_rev.tex:L154; 1804.08577v2:2ndOrderGW_rev.tex:L207-209; 1804.08577v2:2ndOrderGW_rev.tex:L300-301; 1804.08577v2:2ndOrderGW_rev.tex:L320-327; 1804.08577v2:2ndOrderGW_rev.tex:L349
+959	judgement	unlocated	0	0		
+960	fulltext	checked	4	4		2109.01398v2:template_review.tex:L721-722; 2109.01398v2:template_review.tex:L985-988; 2109.01398v2:template_review.tex:L1011-1014; 2109.01398v2:template_review.tex:L1017-1028
+961	fulltext	checked	2	2		1811.11158v3:USR_draft_181211.tex:L111; 1811.11158v3:USR_draft_181211.tex:L165
+962	fulltext	checked	5	5		2504.05937v2:main.tex:L188-191; 2504.05937v2:main.tex:L375-381; 2504.05937v2:main.tex:L575; 2504.05937v2:main.tex:L620; 2504.05937v2:main.tex:L639
+963	fulltext	checked	1	1		2107.12735v2:Stochastic_PRD.tex:L339-343
+964	fulltext	checked	1	1		2311.03281v2:main.tex:L147
+965	fulltext	checked	1	1		2408.09964v2:main2025-05-21.tex:L73-76
+966	fulltext	checked	1	1		2509.05124v2:main.tex:L68
+967	fulltext	checked	2	2		2405.10692v2:draft_JCAP.tex:L683-692; 2405.10692v2:draft_JCAP.tex:L745-760
+968	fulltext	checked	3	3		2604.00978v3:main.tex:L735-750; 2604.00978v3:main.tex:L939-944; 2604.00978v3:main.tex:L1074-1078
+969	fulltext	checked	5	5		2410.23942v3:main.tex:L83; 2410.23942v3:main.tex:L146-158; 2410.23942v3:main.tex:L189-220; 2410.23942v3:main.tex:L475; 2410.23942v3:main.tex:L745
+970	fulltext	checked	4	4		2606.14853v2:Manuscript.tex:L122; 2606.14853v2:Manuscript.tex:L151-155; 2606.14853v2:Manuscript.tex:L250-254; 2606.14853v2:Manuscript.tex:L277
+971	fulltext	checked	4	4		1707.00537v3:PBH.tex:L164; 1707.00537v3:PBH.tex:L572-576; 1707.00537v3:PBH.tex:L630; 1707.00537v3:PBH.tex:L784
+972	fulltext	checked	3	3		2101.05741v3:USRStochastic.tex:L234; 2101.05741v3:USRStochastic.tex:L521; 2101.05741v3:USRStochastic.tex:L641
+973	fulltext	checked	1	1		2012.06551v3:stoc_letter_arXiv_v3.tex:L100
+974	fulltext	checked	1	1		2111.07437v3:stoc_arxiv_v3.tex:L151
+975	fulltext	checked	2	2		2510.09303v2:coll_arxiv_v2.tex:L163; 2312.12911v2:coll_letter_arxiv_v2.tex:L111
+976	fulltext	checked	4	4		astro-ph/0210603v5:main.tex:L534-547; astro-ph/0210603v5:main.tex:L1934-1954; astro-ph/0210603v5:main.tex:L2005-2030; astro-ph/0210603v5:main.tex:L2058-2071
+977	fulltext	checked	3	3		2412.19731v1:results.tex:L364-367; 2412.19731v1:results.tex:L409; 2412.19731v1:summary.tex:L19-22
+978	fulltext	checked	3	3		2401.08530v2:Stochastic_Inflation.tex:L798-808; 2401.08530v2:Stochastic_Inflation.tex:L836-847; 2401.08530v2:Stochastic_Inflation.tex:L871-879
+979	fulltext	checked	2	2		2610.32592v1:chap_SIGR.tex:L589-598; 2610.32592v1:chap_SIGR.tex:L634
+980	fulltext	checked	3	3		2610.32592v1:chap_SINR.tex:L304-306; 2610.32592v1:chap_SIbeyondGR.tex:L990-996; 2610.32592v1:conclusion.tex:L20-22
+981	fulltext	checked	1	1		2606.07467v2:draft.tex:L61-66
+982	fulltext	checked	1	1		2003.04327v2:scalar_tensor_letter.tex:L89-91
+983	fulltext	checked	1	1		2407.08775v1:Letter.tex:L72-74
+984	fulltext	checked	1	1		2611.15050v1:v5.tex:L106-112
+985	fulltext	checked	1	1		2605.11096v2:main.tex:L183-190
+986	fulltext	checked	1	1		2411.12465v3:main.tex:L518
+987	judgement	unlocated	0	0		

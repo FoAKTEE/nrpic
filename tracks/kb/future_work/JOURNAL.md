@@ -192,3 +192,34 @@ the registered run C resolve every locator row (including astro-ph/0210603 and 1
 today and not ingested, as for the four fetched sources of tensor_sota), leave all other claim rows
 unchanged (others.json agree), and add 34 claims. Refuted if any row fails to resolve or another
 row changes.
+
+## Entry 6 (05:47 PST): claim run C; outcomes of the reading predictions P1-P8; close
+
+- Run C (kb-20261201-134435-ae382d4) HOLDS its prediction: 34 claims 954-987 written (31 fulltext
+  checked, every locator row resolved, including astro-ph/0210603 and 1811.11158; 3 judgements),
+  other 953 claim rows unchanged (others.json agree). `results/claims_after.tsv`.
+- P1 (F1, F6) HOLDS: KT kernel closed form, resonance at 2k_*/sqrt3, cutoff 2k_*, 0.8222 A^2 (all
+  confirmed, run R); no inflation-era SIGW from a simulation with metric (B L562; thesis L291).
+- P2 (F3) HOLDS: Artigas et al. (isotropic part, dP_nad growing in USR), Cruces-Germani (order of
+  the error); no other 3D measurement of K~_ij vs K in USR found. Not predicted: Tomberg's remark that
+  the constraint is followed in practice for frozen squeezed modes (2210.17441 L134).
+- P3 (F4) HOLDS: published parameters and spectra or statistics for the Starobinsky kink, the
+  Higgs-like inflection, Caravano's eta(N) transient USR, a Gaussian bump (Mishra-Sahni), constant
+  roll (2606.09690), paper A's plateau-plus-cubic and the resonance; a step in the potential only
+  as a citation (TO VERIFY). The cheapest-first ordering is a judgement.
+- P4 (F5, F8) HOLDS with an addition: exponential tails with rate pi^2/(4 mu^2) in flat and USR
+  wells, lattice and stochastic delta N agree on heavy tails; the disagreements predicted are found
+  (SU at sudden transitions, backreaction at large P, one-loop) and one not predicted: FLRW lattices
+  without metric perturbations fail to freeze modes (2606.14853), which bears on the lattice side.
+- P5 (F7) HOLDS: Maldacena's shapes read at their lines; no 3D tensor or mixed bispectrum; Florio-
+  Shellard only skewness/kurtosis, bispectra announced. Not predicted: a one-point f_NL^(1pt) -> 5/2
+  measurement on a USR lattice (2604.00978).
+- P6 (F9) HOLDS in part: Roessler and Burrage not on arXiv (not read); the order conditions are not
+  stated in any corpus paper (TO VERIFY). Not predicted: the printed tableau's beta2 sign and the
+  E(I^2) misprint, both found and the first tested in run R.
+- P7 (F11) HOLDS: no study without the long-wavelength approximation; the thesis repeats it.
+- P8 (F12, F13) HOLDS: 2606.07467 and the thesis for scalar-tensor sources; well-posedness only for
+  weakly coupled 4-derivative scalar-tensor and polynomial vacuum EFTs (with regularisation);
+  path-integral pieces only in fixed dS or with linear metric.
+Not done: listed in SURVEY.md "Not done here". Next for the kb lead: ingest of two fetched sources,
+snapshot with claims 954-987, second-agent check of the claims.

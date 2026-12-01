@@ -11,7 +11,8 @@ the locator; [JUDGEMENT] = this package's reading, estimate or ranking; [TO VERI
 here. Locators are `<arXiv id><version>:<file>:L<lines>` of the sources under `kb-data/raw/arxiv/`
 (read-only; nothing of them is in git). Tensor-sector results already surveyed in
 `tracks/kb/tensor_sota/SOTA_TENSOR.md` (claims 937-953) are referred to, not repeated. Claims of
-this package: see README (claims entered by run kb-20261201-*, listed there).
+this package: 954-987 (working database `kb-data/db/kb.sqlite`, run kb-20261201-134435-ae382d4; not
+yet in a snapshot).
 
 Each section: (a) reference results; (b) one line "reference exists"; then what a like-for-like
 run needs. The table at the end collects (c).
