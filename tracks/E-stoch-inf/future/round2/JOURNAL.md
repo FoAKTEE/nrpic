@@ -114,3 +114,13 @@ peak off by more than 1 per cent (a reader or a time-pairing fault).
 - Outcome (14:39 PST, run E-20261201-223848-f41c80b, `fig_mech.png` looked at: one peak of the M ratio at N = 2.5,
   back to 1 by N = 4; the field panels empty as predicted): HOLDS, M 9.2592 at N = 2.53, H 29.119 at N = 3.67. The
   reader is ready for q0150.
+
+## entry-4 (2026-12-01 14:43 PST, lead of E, batch 52): Q3 of entry 2 restated before q0151 runs
+
+Entry 2's Q3 read columns 9-12 of `fs.sf.tens.hst` as mesh shell powers; the header of the smoke runs says they are
+the lockstep (linear) P_t of four shells, and the mesh columns are box-level: [3] <gtTF_ij gtTF_ij> on the mesh, [5]
+the realisation's linear <h_ij h_ij> (interface: no tensor power per shell during a run). Q3 is therefore, written
+before the run: (Q3a) for F6A1, column 3 against column 5 within 2 per cent at every record row up to N* + 7;
+(Q3b) at the five dumps, the per-shell TT power of gt (tensor/check/tt_power.py dump) against the realisation's
+linear per-shell power within 2 per cent for |n|^2 <= 1024. Refuted above 5 per cent before N* + 4. The other
+predictions of entry 2 stand as written.
