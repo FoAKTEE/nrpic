@@ -1871,3 +1871,25 @@ lmax 32 were not tried). The OB.7 outcome above ("refuted") stands for lmax 4 an
   lmax 36 on B, later times on B (the area may still grow on B, whose horizon formed 44 M
   earlier relative to the marker... t_H - t_c is 9.0 M on B against 8.2 M on A), 400 iterations.
   Cause not named. SCOPE_G3 0c, STATUS, RISKS 34 and HANDOFF updated the same minute.
+
+## 2026-12-01T13:37Z  session C-sidm lead (batch 46)  commits 9424091e5..(this entry's commit)  runs C-20261201-123803-2294019, -124023-f20a6b3, -124029-930d91f, -125618-d3f9ef5, -125625-4f54979, -125629-810b6d6, -125719-05de10b, -130613-5c0c582, -130659-3e811b4, -131455-c5ea121, -132059-18a35fa, -132541-b74dda5 (closed: C-20261129-140759-a5946b3)
+
+- did: merged main (0057); new wrapper continue_chain.sh and queue entry q0123 continuing q0116
+  (q0116 marked done); closed q0117 and read it (g3a_read); offline finder over the angular grid
+  on meshes A (lmax 16-36) and B (lmax 4-32, 270 and 290 M, 2000 iterations) and on the G2 restart
+  of N6b344; ADM mass in shells by core's route (adm_shell.py, adm_dump.sh, self-test and t = 0
+  check); grid figure; seeds 2, 3 of 0.56 and 0.60; decks of 1b/1c with lmax 32 every 2 M and
+  their smoke test; queued q0132-q0135; SCOPE_G3 0c; G2 OPEN note; REVIEW-wave3 section 22;
+  outbox to core (finder grid, mesh-B flow, ADM shells) and orch (summary); acks 5 messages.
+- found: the step-1a deficit is the finder's angular grid (mesh A converges at lmax 32 to 1.0006
+  against an ADM mass of 1.0012 in shells); on mesh B the flow stalls below lmax 32 and the one
+  converged reading (0.964) lies 0.036 below mesh A; the G2 collapse marker of N6b344 has an
+  apparent horizon behind it.
+- changed my mind about: the remaining 0.01-0.02 after the grid (there is none on mesh A); the
+  finer mesh B being the better horizon reading (its flow stalls and reads lower).
+- failed predictions: M16.2, OB.3, OB.5, OB.6, OB.7 (lmax 4, 16), OA.1 (steps), OA.2 refutation
+  clause (marginal), AD.2 (inner shells; size of the remaining deficit), G2.F in part. Failed
+  runs: none (one submit refused on a dirty tree and repeated after the commit).
+- open: q0123 and q0132-q0135 in the queue; G3A-56-s3 not queued; K1b on meshes B and C; core's
+  answer on the mesh-B flow.
+- card-hours: none run in this session (q0117's 3.88 closed); about 18-22 queued.
