@@ -1791,3 +1791,44 @@ Prediction OA.2 before lmax 32 and 36 (ntheta 33, 37) on the same file: the area
 below 1.0012 (the outer-shell mass), m(32) in [0.999, 1.0012], |m(36) - m(32)| < 2e-3, both found
 (residual below 0.05). Refuted: an area mass above 1.002 (then the finder over-reads at high lmax:
 quadrature or interpolation, a defect for core) or a step above 3e-3 (no convergence by 36).
+
+## 2026-12-01T13:17Z  batch 46: outcome OA.2; the converged grid; decks of 1c (0.56 on B) and 1b (seeds 2, 3); predictions before their smoke test and card runs
+
+OA.2 (run C-20261201-130613-5c0c582): lmax 32 area mass 1.000644 (found, residual 0.0459), lmax
+36 1.002288 (found, 0.0409). |m(36) - m(32)| = 1.6e-3 < 2e-3: HOLDS for the step; m(32) in
+[0.999, 1.0012] HOLDS; m(36) = 1.0023 > 1.002: the refutation clause is met (marginally): the area
+mass at lmax 36 exceeds the outer-shell ADM mass 1.0012 by 1.1e-3, so at fine grids the area mass
+over-reads by about 0.1-0.4 per cent (steps 0.0049, 0.0025, 0.0016 extrapolate to about 1.005)
+[JUDGEMENT: of the order of the truncation error of the M/8 mesh at a horizon of radius 1.44 M].
+Converged grid by the rule of SCOPE_G3 0b (coarsest lmax within 2e-3 of the next finer): lmax 32,
+ntheta 33, on mesh A at 340 M. K1b on mesh A: 1 - M_irr/M_ADM at t_H + 107 on that grid = -0.0006
+(M_ADM = the table's 1; the evolved outer-shell value is 1.0012): the deficit of step 1a is gone.
+Cost: one cycle with a search at lmax 32 took 159 s of one processor thread against 144 s at
+lmax 16 (C-20261201-125625-4f54979, -130613-5c0c582), so a fine-grid search costs seconds to tens
+of seconds of host time; the new decks search every 2 M instead of every 1 M.
+
+Decks (make_decks_g3d.py --lmax 32, seed runs C-20261201-124023-f20a6b3, -124029-930d91f;
+--check: same): G3M16_tmb01_Z0p5600_N1e6_s1_kin (0.56, mesh B, tlim 800 M), G3A_tmb01_Z0p5600_
+N1e6_s{2,3}_kin, G3A_tmb01_Z0p6000_N1e6_s{2,3}_kin (mesh A, 600 M); each differs from its seed-1
+deck only in particle file, table, rng_seed, finder grid (ntheta 33, lmax 32) and cadence (2 M),
+and for mesh B in refined_region3, cadences and tlim (diff read).
+
+- SM2.1 (smoke test, threaded processor build core-v0.10, three cycles, finder every cycle) on
+  G3M16-56 and G3A-60-s2: both load 1e6 particles, run three cycles (dt M/64 and M/32), and every
+  search ends "mean radius negative" (nothing trapped at t = 0) with lmax 32 accepted (no parse
+  error). Refuted: a parse error, a missing file, a found search at t = 0.
+Card runs (release card build core-v0.10, chain, priority 2), against F1 of SCOPE_G3 section 5:
+- Q56B (G3M16-56): stable to 800 M: no found search, alpha_min > 0.3, 20 M block means of
+  alpha_c - alpha_c(0) within +-0.03 [JUDGEMENT, about 60 per cent: on mesh B the 0.60 member
+  collapsed 45 M earlier than on A and its block means fell twice as fast before t_c]. Refuted:
+  H1 before 800 M or alpha_min below 0.3 (then F1 fails on mesh B: the bracket is not located on
+  B). Cost 7-10 card-hours (G3M16-60 took 3.88 for 600 M with its particles excised from 230 M on).
+- Q56S2 (G3A-56 seed 2): stable to 600 M as seed 1 (no found search, alpha_min > 0.3, block means
+  within +-0.03, extremes inside [-0.02, +0.03]). Refuted: a found horizon (F1 fails at seed 2).
+  Cost 2.6-3.2.
+- Q60S2, Q60S3 (G3A-60 seeds 2, 3): collapse, H1 before 600 M; marker t_c within 15 M of seed 1's
+  224.79 M [JUDGEMENT: particle noise at N = 1e6]; the in-run area mass at t_H + 100 on lmax 32
+  within 0.005 of 1 (the M_ADM of the table) and found (not reason 6). Refuted: no horizon (F1
+  fails), |t_c - 224.79| > 30 M, or an in-run area mass below 0.99 (then the in-run grid does not
+  reproduce the offline reading). Cost 2.0-3.5 each (searches after t_H at lmax 32 every 2 M).
+The fifth member (G3A-56 seed 3) is queued by the next session (at most four entries at a time).
