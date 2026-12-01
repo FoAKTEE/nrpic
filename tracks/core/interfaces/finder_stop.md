@@ -293,6 +293,24 @@ error (the converged-grid mass is 1.0010) and of the other sign. Track C's case 
 larger because its surfaces did not converge (reason 7) and are resolved by fewer cells
 [JUDGEMENT]; the vacuum number is a lower bound on the grid part.
 
+**Track C's collapsed core, converged surfaces** (added in batch 48, 2026-12-01, from Track
+C's message of 13:21Z; Track C's runs, not re-run by core): G3A-60 at 340 M on mesh A (M/8),
+`flow = shear`, mass_tol 1e-5, polishing, start scan, trapped_tol 0.05, ntheta = lmax + 1
+(runs C-20261129-085915-d16e623, -090225-d2723cc, C-20261201-125625-4f54979,
+-130613-5c0c582): area mass 0.8859 (lmax 4), 0.9417 (8), 0.9662 (12), 0.9773 (16), 0.9860
+(20), 0.9933 (24), 0.9982 (28, found), 1.0006 (32, found), 1.0023 (36, found), against an
+ADM mass of the same slice in shells at 100-200 M of 1.0012 (run C-20261201-125719-05de10b).
+So on a horizon of mean coordinate radius 1.0 to 1.4 M at M/8 **the default grid under-reads
+by about 11 per cent**, (17,16) by about 2 per cent, and **lmax about 32 is needed for 2e-3**.
+The vacuum recommendation (17,16) is therefore a floor, not a rule: decision 0059 item 1
+gives a collapsed cluster the grid its track finds converged (Track C: 33 and 32). Cost on a
+card at (33,32), scaled from section 5 by the number of points (2 x 33^2 = 2178 against 512)
+[JUDGEMENT, not timed]: about 1.4e-2 s per flow iteration, about 1.4 s for a search of 100
+iterations; a search every 2 M is a small part of a run whose cycle costs 0.1 s or more and
+whose step is 1e-2 M or less (one search per 200 cycles or more). Open (Track C's item 2,
+not investigated by core): on mesh B (M/16 inside 1.95 M) the shear flow ends with reason 6
+at every lmax >= 8 where lmax 4 converges.
+
 **Recommended values** for every horizon mass that enters a result:
 ```
 <fastflow>
