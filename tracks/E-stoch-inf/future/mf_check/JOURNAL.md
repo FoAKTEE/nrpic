@@ -227,3 +227,15 @@ SPoff = SP with `noise_mode_scale_2 = 0` (the spectator's quantum mode off; deck
 on), the inflaton sector differs only through the spectator's second-order back-reaction: rms difference over rms
 perturbation below the spec bound 10 (rms dchi)^2 (5e-11) at every dump. Refuted if above it (then the spectator
 acts on the inflaton at first order).
+
+Outcome of entry 4, M4 (11:53 PST; AthenaK run M4 of E-20261201-193446-43641ed, 333 cycles, 931 s on one core;
+analysis E-20261201-195036-69a78b1; figure fig_m4 looked at: the turn peaks at N - N* = 4.75, 1.45 H, after the last
+shell has crossed at about 2.3):
+- P4.1 HELD: per-shell P_R of the mesh against the paired linear reference after the turn (N - N* >= 5.75, dumps to
+  t = 16.0, N - N* = 7.26) within 7.9e-4 at every one of the 31 shells (my 3e-3, the spec's 1e-2); growth of the shell
+  P_R from N - N* = 3.16 to 7.26 (factors 3.3 to 20.6 across shells of this realisation) equal to the reference's
+  within 3.7e-4 (spec 2 per cent).
+- Control (review B5 TO VERIFY): my reference with M_IJ diagonal changes the late shell P_R by 1.4 to 40 per cent:
+  M4's 1e-2 would see a missing off-diagonal mode matrix at every shell of this deck, but only just at the least
+  sensitive one; my "more than 5 per cent" FAILED AS WRITTEN for some shells (minimum 1.36e-2).
+- 64^3 not run (cost about 16 times the 32^3 run, about 4 h on one core); M4's resolution leg and M8 stay open.
