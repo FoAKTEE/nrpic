@@ -969,3 +969,52 @@ No helper package finished since batch 27; this part reviews the card runs and t
   build (E-20261201-190001-7106d73), predictions entry 1, queue q0146-q0149 (2.1 card-hours requested, about 59 GB).
 - Note R21 (E-20261201-190515-3c07e93): ruling 0061 item 2 wording; Sec. VII tensor sources; ledger table; predictions
   of entry 35 held; 39 pages, 4.8 MB (ghostscript /default; /prepress grew the file). Pages 1, 18, 19 read.
+
+## P. Batch 52 (2026-12-01 14:11- PST, lead of E): the G2T verifier, the several-fields check, Round B
+
+Packages finished since part O: `stage/G2T/verifier` (fresh verifier of G2T, batch 52 helper; commits 596133514 to
+38d77fb14, all committed and pushed before this session) and `future/mf_check` (independent check of
+`core/multi-field`, batch 51a helper). The worktree was clean at the start; nothing stranded.
+
+### P.1 stage/G2T/verifier (VERIFIER.md)
+- Rerun from its registered outputs: the decomposition of the inflection deck (`scripts/u3.py` on run
+  E-20261201-211309-cf82fa8) as run E-20261201-222615-0a66cab: `u3.json` byte-identical to the verifier's
+  (E-20261201-220828-3766d85). Numbers read from it: record ratios M 2.056 (N = 0.88), H 7.85 (N = 6.0); at
+  t = 0.54 even/odd 3.73, rms dM(1/2)/rms dM(1) 0.2705, correlation of the tensor-only M with the even part
+  0.99998, rms dM/rms(qh At) 3.2e-6; the release's records equal the branch's (U32S, U32T). CONFIRMED.
+- Figure `fig_u3.png` (rerun copy) looked at: panel (a) the record ratio peaks at N ~ 1-2 and rises with the mesh
+  (32^3 to 64^3), panel (b) the even part sits on the tensor-only curve and above the odd part from t = 0.5 to 7,
+  both meeting a floor near 5e-15 after t = 8; panel (c) the half-amplitude ratio sits at 0.25 for 0.5 <= t <= 5
+  and rises to 1 after t = 6 where dM reaches its floor. Consistent with VERIFIER.md section 3; the ratio test is
+  meaningful only while dM is above its floor (A10 says "at those dumps").
+- Compared with the prediction written before the runs (verifier JOURNAL entry 3): recorded there; the verifier's
+  own failed predictions (the eps2 sign of the header, the scale of A5) are on record in its journal.
+- Not confirmed by me: section 1 rows other than T9(c) (T1, T3, T10 readings); they rest on its runs 211941 and
+  212203, which I did not rerun this session.
+- WRONG: nothing found. NOT CONFIRMED / weak: A2's margin (1.763 against 2), A6's missing s^2 pair, A7-M without a
+  mechanism, two undefined readings (T10, the scale of A2/A5/T4).
+- What the track does: TESTS.md A8-A10 (batch 52): T10's reading fixed, the scale removed from the t = 0 clause, A7-M
+  replaced by A10 (mechanism: second order, tensor-only, mesh-independent), A6's s^2 pair queued (q0150, member
+  USR128Tq); CRITERIA.md gets the verifier's verdicts and the claim/no-claim lists (section "Claims of G2T");
+  the eps2 sentence requested from core (outbox interface-sentences-eps2-mf-keys).
+
+### P.2 future/mf_check (CHECK.md)
+- Rerun from its registered outputs: the slice test (`mfcheck.py slice`, deck S2) as run E-20261201-222616-0bd9323:
+  `slice_S2.json` byte-identical to the helper's (E-20261201-192843-69d6fdb): code's odd H 1.6e-9, odd M 7.0e-10,
+  spec form 0.20 (H) and 0.22 (Psi per mode), core's Psi per mode 8.0e-13. CONFIRMED: core's slice satisfies the
+  linearised constraints on a turning trajectory and the specification's does not.
+- Figure `fig_slice_S2.png` looked at: panel (a) the spec slice's residual falls from order 1 at |n| = 1 to 1e-8 at
+  |n| = 6, core's sits at 1e-10 to 1e-11 at every shell. Panel (b): the dumped Q_1 deviates from the reference by up
+  to 2e-3 at |n| = 6 (Q_2 by 1e-4), larger than CHECK.md 2a's "at most 1.5e-4 for all shells" (a different run,
+  E-20261201-194104-85dde1e, and reader). NOT CONFIRMED as stated; not blocking (the slice criterion M9 is on Psi
+  and H); the next session reads both runs' Q per shell side by side and says which number holds at t = 0.
+- WRONG: nothing found. The check's own failures as written (M1's bound, the decoupled control's threshold, the
+  order of the At_ij path difference) are recorded in CHECK.md 2b.
+- What the track does: amendments A1-A7 accepted into `future/plan/mf/SPEC_MULTIFIELD.md` section 8 (dated; sections
+  0-7 kept); requests (1), (2) of CHECK.md section 6 posted to core.
+
+### P.3 The lead's own work this batch
+- G3: the full checksum pass (PID 2835876) was still running at 14:27 PST; see JOURNAL.
+- Round B (future/round2, JOURNAL entry 1): q0150 E-t128-mech queued (A10 on the card); the repeat of q0146 not
+  queued (same binary as the release's card executable by sha256; ruling requested); F6/F10 deck built from the
+  published set-up (run E-20261201-222015-dac98ab), queued only after its amplitude is fixed (entry 2).
