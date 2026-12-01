@@ -1926,3 +1926,15 @@ Results at 110 M (A2_at110_G and A2_at110_F, status column 7 and summary column 
   area mass is 2.1e-7 lower, a different column, asked of core).
 - G46-4 MET so far: 193-492 s per case (bound 10 min), 6 MB written per case (bound 100 MB).
 Rerun of the 200-M cases registered next (same prediction G46-2).
+
+### Prediction PP46 before `stage/review_wave3/b46_pair_phase.py` (processors, one core)
+
+The pair's phase m/12 minus m/16 in the passage is +0.28 deg at 20 M (N46 reader). The pair alone
+exists at m/16 to 140 M, at m/12 and m/8 to about 21 M (R12, R8).
+- (PP46-1) Pair alone, m/12 minus m/16 at 20 M: |dphi| below 1 deg and |dsep| below 0.01 M
+  (the verifier's m/12 = m/16 within 2.1e-3 M to 21 M, F-20261125-175931-32701e4) [JUDGEMENT].
+  Refuted by more.
+- (PP46-2) Pair alone, m/8 minus m/16 at 20 M: |dphi| at least 3 times the m/12 value (m/8 is
+  outside the asymptotic regime; its pair merges by resolution). Refuted otherwise.
+- (PP46-3) The passage's m/12 - m/16 phase at 20 M (+0.28 deg) lies within 0.5 deg of the pair
+  alone's (the early phase error is the binary's own, not the tide's). Refuted otherwise.
