@@ -30,7 +30,7 @@ harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-
   - q0150 E-t128-mech: waiting; release card executable; inflection deck both sectors at 128^3 with s = 1, -1, 1/2,
     tensor only, scalar only (future/round2 entry 1: predictions P1-P7, A10 of tensor/spec/TESTS.md).
   - Readers: q0150 with `stage/G2T/verifier/scripts/u3.py`-like decomposition (write `future/round2/scripts/mech.py`
-    from it, reading the 128^3 dumps); q0147 with the F1 pair reader (still to write, from tensor/check/tt_power.py).
+    from it, reading the 128^3 dumps); q0147 with `future/round1/scripts/f1pair.py pair` (written and self-tested, E-20261201-224044-aa9af83).
 
 ## Next, in order
 
@@ -41,7 +41,7 @@ harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-
    (A10 on the card, q0150) and T9(a), (d) (256^3, not run).
 3. Round B: read q0150 (A10) and q0151 (F6/F10) when they end, against round2 entries 1-2; then the F10 ladder
    (A = 10, 100, 300, scale 10) and F6's 8 seeds. The published normalisation of sigma_h stays [TO VERIFY] (R54).
-4. Processor work: the F1 pair reader; F3 256^3 reading; F4.1 deck; F8 design note; F11 reader.
+4. Processor work: F3 256^3 reading; F4.1 deck; F8 design note; F11 reader.
 
 ## Where things are
 
