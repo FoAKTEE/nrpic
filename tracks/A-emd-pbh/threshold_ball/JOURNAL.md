@@ -1160,3 +1160,12 @@ box ||16 pi E|| is the same integral on both domains: E vanishes outside the mat
 - Condition (a) as written: DL is predicted NOT to meet it either (the inner part was 0.972 of the 0.977 at
   detection on mesh B); DL tests the outer leg only.
 Cost: RT2a-B 0.617 card-hours x 400/344 = ~0.72 (cap 1.2).
+
+### Entry 23, outcome DL0 (smoke run A-20261201-123921-551e8f4, completed, 3 cycles, 488 s on one core) - 04:52 PST
+
+DL0 HOLDS: the deck parses on release v0.10 (no unknown parameter), 400 leaf MeshBlocks (56 per level 0-5, 64 on
+level 6), finite steps to cycle 3, dt = 7.8125e-3 as RT2a-B's first segment (chain/seg001.job5710.a1.log). On the x line
+at t = 0: con_H max |diff| 3.0e-12 against max |ref| 0.085 (3.5e-11 relative), con_M 5.2e-16 (<= 1e-10 relative) over
+the 224 common points |x| < 32; outside 32, |con_H| <= 4e-20 (vacuum). Not predicted, seen: con_Mx differs by up to
+4.0e-9 (1.6e-7 of max |ref|) at |x| = 29.5-31.5 only, the cells whose stencils reached RT2a-B's ghost fill at its faces;
+inside 29 the two agree to round-off. The domain leg changes the faces and nothing else inside. Queued next.
