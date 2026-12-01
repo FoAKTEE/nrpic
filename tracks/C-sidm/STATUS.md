@@ -1,40 +1,34 @@
 # STATUS of C-sidm
 
 gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with
-             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours).
-             G3 scope reviewed independently (g3/scope_review/SCOPE_REVIEW.md: do not queue
-             production as written); answered in scope/SCOPE_G3.md section 0b (dated
-             2026-11-29, batch 45). K1 FAILED as written on mesh A (0.8857), not reworded
-headline:    the 11 per cent horizon-mass deficit of step 1a is mostly the finder's default
-             angular grid: on G3A-60's restart file at 340 M the area mass is 0.886, 0.942,
-             0.966, 0.977 at lmax 4, 8, 12, 16 (ntheta = lmax + 1); no surface passes
-             trapped_tol 0.05 at any grid (residual 0.082 -> 0.057). Bracket of b = 0.1 at
-             N = 1e6, seed 1, M/8 still (0.56, 0.60)
-last-result: batch 45 (JOURNAL 2026-11-29, entries 08:55Z, 09:10Z, 09:03Z, 09:06Z):
-             - queued q0116 G3M4-60 (0.60 on M/4) and q0117 G3M16-60 (0.60 on M/16), priority
-               2, core-v0.9 card build; smoke test C-20261129-085118-e6b6c5c (SM.1 held)
-             - offline finder search C-20261129-085915-d16e623, -090225-d2723cc, reader
-               C-20261129-090346-4c3c299 (fig_offline.png looked at): O.1, O.2, O.3, O.6 held;
-               O.4 refuted (grid moves the mass by 0.056 at lmax 8); O.5 refuted (nothing
-               trapped at 230 M, nothing excised; first surface and 18.4 per cent excised at
-               233 M); O.7 held in part (|lmax16 - lmax12| = 0.011 against < 0.01)
-             - SCOPE_G3 0b: f_0 (excised rest-mass fraction) is the primary statistic; M_irr
-               only after K1b (meshes C, A, B on a converged grid); K3b, C1b added; S1-S10,
-               N1, N3, N4 answered; monoenergetic family on mesh A, seed 1 first (0056 item 4)
-in-flight:   q0116 G3M4-60 and q0117 G3M16-60 (waiting in the shared queue at 09:05Z);
-             outputs under scratch/C-sidm/<run id>/ once dispatched (run ids in nrpic-queue
-             list); read by K1b, M4.1-2, M16.1-2 (JOURNAL 08:55Z)
-budget:      G3 80 card-hours; used 10.27 (heat 0.54, step 1a 9.73); queued 4.7 estimated;
-             this session no card time; processors about 0.3 core-hours
-next:        1. when q0116/q0117 end: close, read fates and the in-run horizon, then the offline
-                search on their restart files at t_H + 100 with lmax 4, 8, 12, 16 (K1b, M4.2,
-                M16.2); choose the converged grid
-             2. then (review order): 0.56 on mesh B to 800 M; 1b seeds 2, 3 of 0.56 and 0.60
-                (seed files with make_ic_seeds.py); harmonic-slicing smoke test on mesh C
-             3. monoenergetic deck generator (mesh A, seed 1); answer of core on the finder grid
-                and the surface-integral mass
-risks:       RISKS.md 1-33; 30 rewritten (cause of the deficit), new 32 (excision before the
-             first trapped surface), 33 (in-run grid of q0116/q0117)
+             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours). K1
+             FAILED as written (0.8857, default finder grid), not reworded; K1b open
+headline:    the whole 11 per cent horizon-mass deficit of step 1a is the finder's angular grid:
+             on G3A-60 at 340 M (mesh A) the area mass is 0.886, 0.977, 0.998, 1.0006, 1.0023
+             at lmax 4, 16, 28, 32, 36 (ntheta = lmax + 1); the ADM mass of that slice in shells
+             at 100-200 M is 1.0012. Converged grid by SCOPE_G3 0b: lmax 32. On mesh B the shear
+             flow does not converge at any lmax >= 8 (reason 6)
+last-result: batch 46 (JOURNAL 2026-12-01, entries 12:35Z to 13:3xZ):
+             - q0117 G3M16-60 closed (3.88 card-hours): collapse, marker 179.96 M, t_H 189 M
+               (M16.1 held); in-run M_irr 0.8722 at t_H + 100 (M16.2 refuted); in-run flow
+               fails from 272 M (g3a_read C-20261201-125629-810b6d6)
+             - offline grid: A 340 M C-20261201-125625-4f54979, -130613-5c0c582; B 270, 290 M
+               C-20261201-125618-d3f9ef5, -123803-2294019; figure C-20261201-132541-b74dda5
+             - ADM mass in shells (core's route): C-20261201-125719-05de10b (t = 0 reads 1.000)
+             - G2: no G2 number is a horizon mass; N6b344 has an apparent horizon at t_c + 98,
+               0.991 at lmax 28 (C-20261201-130659-3e811b4; stage/G2/OPEN.md)
+             - seeds 2, 3 of 0.56 and 0.60 (C-20261201-124023-f20a6b3, -124029-930d91f); decks
+               with lmax 32 every 2 M (make_decks_g3d.py); wrapper continue_chain.sh
+in-flight:   q0123 (continues q0116 G3M4-60 from 532.75 M to 600 M); four new entries of
+             1c/1b (labels G3M16-56, G3A-56-s2, G3A-60-s2, G3A-60-s3; ids in HANDOFF);
+             processor run OB.7 (C-20261201-131455-c5ea121, mesh B 290 M, 2000 iterations)
+             and smoke test SM2.1 (C-20261201-132059-18a35fa) may still be running
+budget:      G3 80 card-hours; used 15.13 (heat 0.54, step 1a 9.73, q0116 0.98, q0117 3.88);
+             queued about 18-22 (q0123 0.2, G3M16-56 7-10, three mesh-A seeds 2-3.5 each)
+next:        1. close q0123, read G3M4-60 (M4.1, M4.2) and its offline grid at t_H + 100
+             2. mesh-B horizon: OB.7 (more iterations) and core's answer; K1b needs B and C
+             3. queue G3A-56-s3 (fifth member); read 1b/1c fates against F1 as they end
+risks:       RISKS.md 1-35; 30 and 33 updated, 34 (mesh-B flow), 35 (fine-grid cost) new
 open G2 owed: bracket-leg constraint histories in a package figure; two labels of
              schem_ladder.png say "turning-point"; OPEN.md 'runs' item can close with
              C-20261129-060708-dd630c3

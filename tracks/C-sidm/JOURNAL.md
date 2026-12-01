@@ -1832,3 +1832,29 @@ Card runs (release card build core-v0.10, chain, priority 2), against F1 of SCOP
   fails), |t_c - 224.79| > 30 M, or an in-run area mass below 0.99 (then the in-run grid does not
   reproduce the offline reading). Cost 2.0-3.5 each (searches after t_H at lmax 32 every 2 M).
 The fifth member (G3A-56 seed 3) is queued by the next session (at most four entries at a time).
+
+## 2026-12-01T13:34Z  batch 46: outcomes SM2.1, OB.6, OB.7, G2.F; figure of the grid
+
+- SM2.1 HOLDS (run C-20261201-132059-18a35fa): G3M16-56 and G3A-60-s2 read 1e6 particles, ran
+  three cycles (dt M/64, M/32), every search "mean radius negative" with ntheta 33, lmax 32 taken
+  (no unused-parameter warning for them; rng_seed is reported unused: collisionless decks).
+- OB.6 REFUTED (run C-20261201-125618-d3f9ef5): at 270 M case a reproduces the in-run found
+  surface to all digits (0.8766757034) and lmax 4 meets the mass rule (reason 7), but every grid
+  lmax 8-28 ends with reason 6: 0.9206, 0.9330, 0.9504, 0.9577, 0.9622, 0.9642.
+- OB.7 REFUTED (run C-20261201-131455-c5ea121, lmax 4 and 16 read; 32 still running at this
+  entry): with flow_iterations_0 = 2000 at 290 M the area masses equal the 400-iteration values
+  to 1e-10 (0.8724772, 0.9383017) and the searches still end with reason 6: the flow sits on a
+  fixed surface that the convergence test refuses, not a slow flow. Mesh B's horizon cannot be read
+  with this finder after 272 M; added to core's request (outbox 20261201T132107Z, item 2).
+- G2.F HOLDS in part (run C-20261201-130659-3e811b4): the core-v0.6 restart file of N6b344 is read
+  by core-v0.10; at 350 M the flow meets the mass rule at lmax 4 (0.8797) and 16 (0.9701), not
+  trapped to 0.05 (reason 7), and finds a trapped surface at lmax 28 (0.9906, residual 0.049);
+  lmax 16 - lmax 4 = 0.090 in [0.03, 0.10]. "Trapped at lmax 4 and 16" as worded is refuted.
+- Figure (run C-20261201-132541-b74dda5, grid_fig.py, fig_grid.png looked at): mesh A rises to
+  the shell mass 1.0012 and crosses it at lmax 36; the mesh-B curves (crosses, not converged) lie
+  0.03-0.04 below A at equal lmax; G2's N6b344 follows A's curve. Panel (b) labels the G2 steps as
+  steps of 4 although they are steps of 12 (label defect, noted).
+- Core's answer of 13:22Z (finder_stop.md section 8; acknowledged): recommended ntheta 17, lmax 16
+  from a vacuum puncture (0.58 per cent under-count at the default). On G3A-60's horizon lmax 16
+  still under-reads by 2.3 per cent; the new decks keep lmax 32 (this track's converged grid),
+  stated in each deck.
