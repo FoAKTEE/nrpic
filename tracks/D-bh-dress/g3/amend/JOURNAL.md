@@ -479,3 +479,21 @@ Summary: at M/12 the code reproduces the exact LTB growth law to +0.04 to +0.13 
 494 M of proper time (M/8: +0.17 to +0.25; 4N at M/8: +0.22 to +0.24), the deviation falls by a factor 2-3.5 from M/8
 to M/12, and the logarithmic slope agrees to 4e-3. The mesh error of the growth law at M/12 is at most |e-bar_8 -
 e-bar_12| = 1.7e-3 (no order), an offset of the horizon mass set in the first 20 M.
+
+## Entry 17 (2026-12-01 05:41 PST, lead of batch 46): outcome of the grid probes (decision 0057 item 3) - run D-20261201-124242-d313a1c closed by nrpic-run; figure run D-20261201-133715-bd0780f, `probe_fig.png` looked at
+
+One slice per mesh (the restart file at 400 M) re-searched with the release finder (polish 100, diagnostics) on three
+grids, processors (v0.10 threaded build), every search found, exit 0:
+| member | (16, 8) | (32, 16) | (48, 24) |
+|---|---|---|---|
+| G-8 (M/8) | 1.4921609692 | 1.4924496011 | 1.4924894471 |
+| G-12u (M/12) | 1.4906834150 | 1.4909787320 | 1.4910139520 |
+- PR2 HELD: (A32 - A16)/M_AH = +1.934e-4 (G-8) and +1.981e-4 (G-12u), inside [+0.5e-4, +3e-4] and 4.7e-6 apart (bound
+  5e-5); (A48 - A32)/M_AH = +2.67e-5 and +2.36e-5, below a third of the first step (the grid converges).
+- Consequence: every G3 horizon mass on the deck grid (16, 8) lies 2.20e-4 (G-8) and 2.22e-4 (G-12u) below the (48, 24)
+  value, the same at both meshes to 3e-6. The grid offset therefore cancels in the mesh difference e8 - e12 and in every
+  member difference; against the exact solution it RAISES each deviation by about 2.2e-4 (G-8 bins +0.19 to +0.27 per
+  cent, G-12u +0.06 to +0.15 per cent on the converged grid): G3-G1 holds on the finer grid too [from the table; the
+  bins themselves were not re-searched]. Core's numbers on V-1L (outbox 2026-12-01 13:22Z, run core-20261201-125949-0be431b)
+  agree in sign and size.
+- PR1 at G-12u HELD (entry 16: 4.3e-7). PR1 for the vacuum HELD (6.4e-9, 6.1e-9, 6.8e-9 against FP's tight values).
