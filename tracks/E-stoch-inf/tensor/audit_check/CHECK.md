@@ -139,8 +139,50 @@ The implied factor is not one number across the rows (pixel column):
 
 ## 5. What the working note may say
 
-**SECTION5**
+Proposed text for the working note (the reproduction's comparison with paper B's real-space figures),
+in words that state what the texts and our runs show and nothing about the authors' code:
+
+> Paper B's one-point figures (its Figs. 2 and 4) agree with ours in shape and timing. Their
+> amplitudes are larger than ours by a common factor: 3.92 to 4.05 for the quantities to which many
+> modes contribute (the late inflection-case contrasts and R, the slow-roll delta Pi before the last
+> crossings), 3.5 for the slow-roll end-time widths, which depend on a few low modes and so on the
+> random realisation. This factor equals (2 pi)^{3/4} = 3.97 per order in the amplitude, the ratio
+> between the real-space prefactor printed in the last line of the appendix "Randomness with a power
+> spectrum" of arXiv:2502.06783, to which paper B refers for its draws, and the normalisation that
+> reproduces paper B's own dimensionless spectrum. Paper B's spectra (its Figs. 3 and 5) agree with
+> linear theory and with ours in absolute level, so the factor does not enter them. We compare
+> paper B's real-space amplitudes with ours after dividing them by (2 pi)^{3/4}; whether paper B's
+> runs used that prefactor is not stated in the paper.
+
+and, for the constraint figure:
+
+> The second-order Hamiltonian plateau of paper B's Fig. 8a lies a factor of about 2.4 above ours
+> after the factor (2 pi)^{3/2} expected from the amplitude. Our plateau depends on the evolution
+> system: run at paper B's apparent amplitude, our code gives a plateau 2.5 times below paper B's with
+> the Z4c system and 1.3 times above it with BSSN (Theta frozen), so the remaining factor is of the
+> size of this choice; paper B's text does not settle which of the two its runs correspond to.
+
+Labels: the first paragraph [VERIFIED] for the derivation, the lattice check and our numbers,
+[JUDGEMENT] for "common factor" (readings of a published figure); the second [VERIFIED] for our runs,
+[JUDGEMENT] for the reading of P1's Fig. 8a. What the note should not say: that paper B used the
+printed prefactor, that paper B's figures are wrong, or that the factor is "the" error of a code.
+(Numbers in the second paragraph: CHECK section 4, runs named there.)
+
 
 ## 6. Requests
 
-**SECTION6**
+- To the lead of E-stoch-inf (owner of `tensor/spec/AUDIT.md` and of the reproduction note):
+  1. AUDIT.md section 3 may stand with three changes: (a) the factor is pinned by the many-mode rows
+     at 3.92-4.05 (pixel readings, this package), which excludes sqrt(4 pi) = 3.54 and so supports
+     the identification with (2pi)^{3/4}; (b) "the remaining factor 2.5 in H is A11" can be upgraded
+     from [JUDGEMENT] to "of the size of the Z4c-BSSN difference of our own code at P1's apparent
+     amplitude" (section 4), not to "explained"; (c) the early-USR rows: see section 4 (seed scatter).
+  2. AUDIT.md section 5 item 3 ("C64S with BSSN for the factor 2.5") is done here (B1, B4).
+  3. The work package text and any summary that says the prefactor is printed "in paper B" should
+     say "in arXiv:2502.06783, which paper B cites for its draws (PRD_v2.tex:486)".
+  4. Wording for the note: section 5.
+- To core: none needed for this check. For information: with `use_z4c = false` a homogeneous
+  run (B0) has a background-step residual of H 12 times smaller than the Z4c run (Z3) at 64^3 and
+  Courant 1/4 (runs in section 4); the Z4c residual is 32 per cent of the SR noise plateau at 64^3.
+- To kb: none.
+
