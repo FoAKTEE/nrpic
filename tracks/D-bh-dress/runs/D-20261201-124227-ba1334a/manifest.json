@@ -68,7 +68,7 @@
     "nodes": 1,
     "gpus": 0,
     "cores": 1,
-    "walltime_s": null,
+    "walltime_s": 1584.511,
     "wall_limit": null,
     "segments_max": null,
     "gpu_hours_requested": 0.0,
@@ -79,15 +79,15 @@
   "outputs": {
     "dir": "scratch/D-bh-dress/D-20261201-124227-ba1334a",
     "sha256sums": "sha256sums.txt",
-    "sha256sums_sha256": null,
-    "bytes": null,
-    "files": null
+    "sha256sums_sha256": "218cb42760130152b4019c0c565d9710111c532b63424eaedda0cfae3c6976e7",
+    "bytes": 5471131763,
+    "files": 23
   },
-  "status": "running",
-  "exit_code": null,
+  "status": "completed",
+  "exit_code": 0,
   "registered": "2026-12-01T12:42:27Z",
-  "started": null,
-  "ended": null,
+  "started": "2026-12-01T12:42:27Z",
+  "ended": "2026-12-01T13:08:52Z",
   "parents": [],
   "notes": "",
   "budget_at_submit": {
@@ -99,5 +99,6 @@
     "cores_busy": 0,
     "runs": 358,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md"
-  }
+  },
+  "finished": "2026-12-01T13:09:13Z"
 }
