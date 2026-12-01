@@ -28,3 +28,37 @@ overhead core measures.
 The capability is judged as G2T only after core's branch executables are published with a READY that names an
 example deck per option (request R-T4 of `tensor/spec/README.md`), every row above has a verdict with a run id,
 and a fresh verifier has rerun at least T1, T3 and T10 from the dumps.
+
+## Fresh verifier (batch 52) and what follows from it (lead of E, 2026-12-01)
+
+Verdicts per criterion beside the lead's: `verifier/VERIFIER.md` section 1 (reproduced: T1(a) At and gt, T1(b), T3(i),
+T3(iii), T3(iv), T4 det/trace/TT, T10 (lattice reading), T2-like and T8(c)-like on the RELEASE processor executable,
+T8(a) card, T9(c); reproduced with another number: T3(ii) (same failing dump), T3(v) (scale), T4 divergence at t = 0
+(scale); not recomputed: T0, T5, T6, T7, T8(b), T9(b)). Amendments after it: `tensor/spec/TESTS.md` A8-A10 (batch 52):
+T10's reading fixed (lattice mode functions), the undefined scale of A2/A5/T4 removed, A7's M bound replaced by a
+criterion with the mechanism (A10), A6's s^2 pair queued.
+
+### Claims of G2T (adopted from VERIFIER.md section 4)
+
+May claim: (1) the tensor slice and kick are the specified fields (At, T^h to 3e-15 of rms; gt to 2 ulp);
+(2) transverse-traceless to rounding, odd momentum constraint at an amplitude-independent floor; (3) the Hamiltonian
+diagnostic's first-order stencil term R_lin (factor 1.0000), no first-order tensor violation of the evolution;
+(4) linear tensor power on the mesh (e = 5.9e-5 on 32^3, release executable, both sectors; card 128^3 within 1.6e-4
+per shell for k <= k_max/2; box variance within 4.5e-5 of the lattice sum, 0.84 sd above its expectation);
+(5) r = 0.9828-0.9836 of 16 eps1 at crossing per shell in the quadratic deck (card median 0.9849 is the checker's);
+(6) mode files equal an independent Bunch-Davies integration within 1e-6.
+May not claim: local (level-2) tensor coefficients; several ranks or refined meshes; constraint preservation at
+second order in the tensor amplitude (the momentum residual is second order, relative O(h), mesh-, step- and
+mode-equation-independent) and therefore nothing at second order in the tensor amplitude (scalar-induced tensors,
+tensor-scalar cross-correlations, the TT part of a scalar-only run's nonlinear evolution) without its own test;
+the tensor power per shell during a run; `slice_window = false`, `noise_level2_background = friedmann` with tensors;
+the card build's restart, lattice mode equation and kick-off options; T10 without naming the mode functions.
+
+### State for the gate review
+
+Every row has a verdict with a run id (CHECK_VERDICTS.md) and the fresh verifier has rerun T1, T3 and T10 from the
+dumps (the condition above): the package is complete for an independent gate review, with two open items the
+reviewer should weigh: T9(c) M (failed as written and under A7; A10 holds on processors at 32^3 and 64^3, its card
+members wait in the queue as E-t128-mech) and T9(a), (d) (not read: the inflection deck's Fig. 6 medians need 256^3).
+The verifier's independence is partial (it read CHECK.md and CHECK_VERDICTS.md before predicting; VERIFIER.md
+section 5 item 6).

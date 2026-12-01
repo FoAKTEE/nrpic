@@ -147,3 +147,32 @@ mesh pairs 32^3/64^3; the s = 0 member):
 - A7 (T9(c)): <|M|/[M]> within a factor 3 of the twin; for H, rms(H_T - H_S - R_lin(gt_T - gt_S)) <= 1e-2 rms(H_T - H_S)
   where rms(H_T - H_S) exceeds 10 scalar-only floors. Judged on processors (32^3) only; the card members (q0137) are
   read against the original and the amended wording.
+
+## Dated amendments (2026-12-01, lead of E-stoch-inf, batch 52; after the fresh verifier of G2T)
+
+Source: `stage/G2T/verifier/VERIFIER.md` sections 2-5 (a fresh verifier; its runs E-20261201-211941-e079904,
+-212203-22d634c, -215117-bd76a40, -211309-cf82fa8, -220828-3766d85). The criteria and the amendments A1-A7 above stay
+as written; A7's M part stays on record as failed (card 9.26, processors 2.06 at 32^3 and 3.58 at 64^3). These are
+written AFTER the results and are labelled so; A10 is judged first on runs queued after it (future/round2, entry
+E-t128-mech).
+- A8 (T10, the reading): "the realisation's own sum" is the lattice sum with the LATTICE mode functions (the k^2 of
+  the mesh's second difference, `noise_tensor_mode_eq = lattice` twin); the verdict 4.5e-5 is that reading. With the
+  continuum mode functions of the record the difference is 1.8e-4 (the stencil dispersion of the top shells) and
+  that number is stated beside it, not hidden.
+- A9 (the scale of A2, A5 and the t = 0 clause of T4): rms(qh At) is the rms over the mesh of qh_ij At^ij formed
+  with the code's At_ij at the same dump, qh_ij the unit-normalised TT projector of the stencil vector; the verifier
+  and the checker used different scales (1.3e-11 against 9.6e-13 at t = 0), so the t = 0 clause is restated
+  without a scale: the first-order part of the odd divergence at t = 0 (from the s = 1e-3 pair) below 1e-13 of
+  rms At (measured below 1.6e-14). A5 is a demonstration that the two projectors separate (factor 75 or more at
+  every dump to t = 5.5), not a criterion on the code.
+- A10 (T9(c) M, replaces A7's factor 3 as a criterion with a mechanism, VERIFIER.md section 3): on the inflection
+  deck with both sectors, dM(s) = M(s) - M(scalar only) per cell; (a) the even part (dM(1) + dM(-1))/2 exceeds the
+  odd part by at least 3 at every dump from N* + 0.5 on; (b) rms dM(1/2)/rms dM(1) in [0.22, 0.28] (second order;
+  verifier 0.254-0.271 at 32^3) at those dumps; (c) the tensor-only member's M equals the even part with correlation above 0.99; (d) rms dM of
+  the tensor-only member divided by rms(qh At) stays below 3e-5 (relative O(h)); (e) dM at the next mesh within
+  5 per cent of dM at the same mode set. The ratio "record within a factor X of the scalar-only twin" is withdrawn
+  as a criterion: the twin's record is truncation error and the ratio grows with resolution (2.06, 3.58, 9.26).
+  Processors 32^3 and 64^3 (verifier runs above) hold (a)-(e); the card 128^3 members are queued (E-t128-mech).
+- A6 (T5(b) even part): its s^2 pair is now the USR128Tq member of E-t128-mech (R^NR even part at s = 1/2 over
+  s = 1 in [0.2, 0.3] where it exceeds 10 floors); A6 is not dropped.
+- What G2T may claim and may not: VERIFIER.md section 4, adopted as written (stage/G2T/CRITERIA.md "Claims").

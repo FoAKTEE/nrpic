@@ -1,0 +1,11 @@
+# future/round2 (JOURNAL entry 1, M-items): the inflection deck with both sectors at 128^3 on release core-v0.11
+# (card executable scratch/core/exe/core_nrpic_v11/athena_gpu, sha256 df1e1dae..., the build of the card checks q0136 and
+# q0137), with the constraint records (usr.sf.con.hst every cycle) and five dumps carrying H and M_i per cell: the
+# decomposition of the stage/G2T verifier (VERIFIER.md section 3) at 128^3 on the card. dM(s) = M(s) - M(scalar only);
+# odd part (dM(1) - dM(-1))/2, even part (dM(1) + dM(-1))/2; s = 1/2 member for the s^2 law; tensor-only member.
+# Decks: tensor/check/inputs/usr128_tensor.athinput (128^3, nmax2 = 1024, Track E's mode files; dumps every tlim/4).
+USR128T tracks/E-stoch-inf/tensor/check/inputs/usr128_tensor.athinput
+USR128Tm tracks/E-stoch-inf/tensor/check/inputs/usr128_tensor.athinput scalar_field/noise_tensor_scale=-1.0
+USR128Tq tracks/E-stoch-inf/tensor/check/inputs/usr128_tensor.athinput scalar_field/noise_tensor_scale=0.5
+USR128TO tracks/E-stoch-inf/tensor/check/inputs/usr128_tensor.athinput scalar_field/noise_mode_scale=0.0
+USR128S tracks/E-stoch-inf/tensor/check/inputs/usr128_tensor.athinput scalar_field/noise_tensor=false

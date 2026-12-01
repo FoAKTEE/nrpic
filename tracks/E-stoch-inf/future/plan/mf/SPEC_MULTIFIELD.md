@@ -160,3 +160,55 @@ stated per test, release core-v0.11 (or later) as baseline.
 A curved field-space metric; V_int's physics cases; the multi-field generalisation of noise level
 2 (local coefficients); several MPI ranks; refinement. F7's estimator (bispectrum of zeta with the
 extra field) is a separate item of `../PLAN.md` that starts after M4 holds.
+
+## 8. Amendments after Track E's independent check of `core/multi-field` (2026-12-01, lead of E, batch 52)
+
+Source: `../../mf_check/CHECK.md` section 4 (helper future/mf_check, batch 51a; runs named there). The wording of
+sections 0-7 above is kept as it was; where it and this section differ, this section governs. Each amendment was
+read against the check's runs and its derivation before acceptance; none was written by the lead.
+
+- **A1 accepted (section 4, the slice).** The text of section 4 ("dphi_I and dPi_I of the geodesic slice ... using
+  the adiabatic combination R ... for the metric") is withdrawn. The slice is the one with gt_ij = delta_ij,
+  At_ij = 0 and Psi from the comoving density: Psi = -(4 pi a^2/k^2) sum_I [Pi_I B_I - (Pi_I' + eps1 H Pi_I) A_I],
+  dphi_I = A_I - (Pi_I/H) Psi, dPi_I = B_I - (Pi_I'/H) Psi - (4 pi Pi_I/H) sum_J Pi_J A_J,
+  dK = 12 pi sum_I Pi_I dphi_I, chi = chi_b (1 + 2 Psi), with A_I = W Q_I, B_I = (W Q_I)' (`../../mf_check/
+  DERIVATION.md`). Reason: the single-field form Psi = -eps1 H a^2 (W R)'/k^2 with the adiabatic R leaves a
+  first-order Hamiltonian residual 32 pi W Pi'_perp . Q on a turning trajectory; measured 0.20 of the first-order
+  terms on the turning deck S2 against 1.6e-9 for the code's slice (runs E-20261201-192730-aee6734,
+  E-20261201-192843-69d6fdb; three fields 0.051 against 1.9e-9, E-20261201-194211-9aa91f0) [VERIFIED by those runs].
+  The term is the turn term of the standard multi-field equation for R' (R' sourced by the turn rate times the
+  entropy perturbation) [BACKGROUND; locator in the kb TO VERIFY]. New test M9: odd part of H at t = 0 below 1e-6
+  of the first-order terms on a deck turning at 0.1 H or more, and the slice per mode against the reference within
+  1e-9.
+- **A2 accepted (review B5, PLAN.md section 6 A-B5 (i)-(iii)).** New tests on a coupled, turning deck: M10 kick
+  fields of every field and J at a dump against the synthesis from the code's `.modes` source column and the
+  reference draws, 1e-10; M11 the `.modes` matrices against an independent integration from the mode file, 3e-4 at
+  Courant 0.25 and falling by 16 +- 1 at half the step, with the control "M_IJ diagonal" at least 10 times further
+  off after half an e-fold; M12 the cross power per shell against the expectation by a chi-square over shells
+  (p > 0.01) and against the realisation's own within 1e-3 of sqrt(P_II P_JJ). A-B5 (ii) (the reference with
+  u_I^alpha off-diagonal zeroed) is answered by the M4 sensitivity row of CHECK.md 2b (1.4 to 40 per cent).
+- **A3 accepted (M1).** The M1 bound "rms difference / rms field <= 10 (rms dchi)^2" compared a relative difference
+  with an absolute square and failed as written by a factor of about 7e6 on a code whose spectator acts at exactly
+  second order (ratio 4.0000 on doubling, run E-20261201-200204-66ac14a). It stays on record as failed as written.
+  New M1: (i) J = Pi_b,1 I_1 to rounding; (ii) two fields with the spectator's mode scale 0 against the single-field
+  run within 1e-5 of the perturbation; (iii) with the spectator on, the difference to (ii) scales by 4.00 +- 0.05 on
+  doubling the spectator's mode scale, at every dump from t = 1 on.
+- **A4 accepted (M3).** "|r| < 3/sqrt(count) at 99 per cent of the shells" becomes a chi-square over shells with
+  p > 0.01 (also review B5 (iv)).
+- **A5 accepted (M5).** M5 names its deck (coupled and turning: S2 or M4), splits odd and even parts by the signs of
+  the mode scales, carries the negative control noise_pi_sign = -1 (odd H above 0.1 of the terms) and the
+  per-quantum-mode split by the four sign combinations of noise_mode_scale_1, _2; noise_mode_scale_<alpha> must be
+  in the deck (the command line cannot add it on a fresh start).
+- **A6 accepted (M7).** Against the realisation's own lattice sum within 1e-3 (review B5 (v), as T10 of the tensor
+  sector, with the lattice mode functions named); against the expectation the box-to-box scatter is stated, not
+  3/sqrt(N).
+- **A7 accepted (M4).** The reference is the paired realisation; 64^3 on processors costs about 4 h on one core, so
+  M4's resolution leg is M8 on a card.
+
+First runs once `core-v0.12` exists (lean dump only at 256^3 and above, decision 0063 item 5):
+- F12: M8 on the card (M4's double-quadratic turn deck at 64^3 and 128^3, one seed each, the paired reference;
+  about 0.1 card-h), then M9-M12 on the release processor build (the check ran them on the branch); the 256^3 x 4
+  seeds turn runs (2.8 card-h, lean dump) only after M8's resolution leg holds.
+- F7: nothing on cards first. F7-a (estimator on synthetic maps) and F7-b (G3 maps) need no new release; F7-c
+  (an extra-field f_NL with a known delta-N value) waits for its analytic case and locator (kb request, PLAN.md F7
+  [TO VERIFY]) and for M8; its first run is a 32^3 processor deck with the estimator on it.

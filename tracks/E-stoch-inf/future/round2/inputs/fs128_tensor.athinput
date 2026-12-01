@@ -1,0 +1,118 @@
+# future/round2 (Track E, batch 52): the horizon-crossing lattice run of Florio and Shellard (arXiv:2412.19731, "FS")
+# in the units of the code, for F6 (this deck as written: all tensor modes in the initial slice, no later kicks,
+# scalar field homogeneous) and F10 (command-line overrides in fs128.list: kicks on, window at horizon crossing,
+# tensor amplitude ladder). Numbers from run E-20261201-222015-dac98ab (scripts/make_fs.py, fs_setup.json):
+#   FS: V = m^2 phi^2/2, m = 1e-4 m_pl, phi* = 4 m_pl (sign flipped: the track's convention; V is even),
+#   slow roll at t* (numerical-methods.tex L39-45): H* = 8.19338e-4 m_pl (FS 8.1934e-4), |phidot*| = 1.62733e-5
+#   m_pl^2 (FS 1.6273e-5); here the attractor velocity one e-fold after a slow-roll start, 2.6e-6 above FS's
+#   formula; eps1* = 4.96e-3 (FS write "eps_0 ~ 2e-3", L45: [TO VERIFY], not the eps1 of their own numbers).
+#   Code units (G = 1, time 1/H*): mass = m/H* = 0.12204967, phi0 = -4, pi0 = 0.0198615457, box L H* = 2.45801575
+#   (L = 3000 m_pl^-1, results.tex L150-155).
+#   Window of the slice: FS W = (1 - tanh(Delta_k (k - k*)))/2, k* = 3/4 k_Nyq, Delta_k = L/30 = 100 m_pl^-1; ours
+#   W = (1 + tanh(s ln(sigma a H/k)))/2 with sigma = k*/(a* H*) = 48 dk = 122.6977 and the slope at k* matched,
+#   s = Delta_k k* = 10.0531 (the shapes differ away from k*: log against linear). noise_nmax2 = 4096 (|n| <= 64 =
+#   k_Nyq on the axes; W(64 dk) = 4.2e-3).
+#   tlim = 7.125853 = N* + 7 e-folds (FS show 7 e-folds, results.tex L188-194); dumps at N* + 0, 1.75, 3.5, 5.25, 7
+#   (5 dumps, about 0.45 GB each at 128^3, metric and constraints only).
+# Everything else as tensor/check/inputs/sr64_tensor.athinput: geodesic slicing, zero shift, no damping, no
+# dissipation, periodic, sixth-order stencils, RK4 at Courant 0.25, level-0 backreaction; the scalar sources at
+# noise_mode_scale = 0 (no scalar field perturbation: FS's homogeneous scalar), the scalar mode file only because
+# the code requires one with noise = mukhanov_sasaki. Release core-v0.11 (noise_tensor options: coord/INTERFACES/
+# noise_tensor.md; noise_kick_tensor = false keeps the slice and drops the kicks, section 9).
+
+<comment>
+problem   = tensor modes through horizon crossing, set-up of arXiv:2412.19731 (Track E future/round2, F6 and F10)
+
+<job>
+basename  = fs
+rng_seed  = 20261201
+
+<mesh>
+nghost    = 4
+nx1       = 128
+x1min     = 0.0
+x1max     = 2.4580157490224637
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 128
+x2min     = 0.0
+x2max     = 2.4580157490224637
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 128
+x3min     = 0.0
+x3max     = 2.4580157490224637
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 128
+nx2       = 128
+nx3       = 128
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 7.125852688558227
+ndiag      = 50
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = quadratic
+mass             = 1.220496655154907e-01
+diss             = 0.0
+hist_dcycle      = 1
+con_dcycle       = 1
+con_signed       = true
+dump_dt          = 1.7814631721395568
+dump_metric      = true
+dump_magnitudes  = false
+dump_constraints = true
+dump_noise       = false
+noise            = mukhanov_sasaki
+noise_nmax2      = 4096
+noise_sharpness  = 10.053096491487338
+noise_sigma      = 122.69770641809825
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_pi_sign    = 1.0
+noise_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round2/inputs/modes_fs_n4096.txt
+noise_mode_scale = 0.0
+noise_tensor            = true
+noise_tensor_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round2/inputs/modes_tensor_fs_n4096.txt
+noise_tensor_scale      = 1.0
+noise_kick_tensor       = false
+noise_tensor_mode_eq    = shells
+noise_tensor_modes_dump = true
+dump_tensor             = false
+noise_background_eq     = constraint
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = -4.0
+pi0            = 1.9861545729188072e-02
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected
+
+<output1>
+file_type  = rst
+dt         = 100.0
