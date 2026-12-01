@@ -1,13 +1,15 @@
 # Stage report: A-emd-pbh G2
 
-Date: 2026-11-29 · branch `track/A-emd-pbh` at `38b541222e74` · checklist
+Date: 2026-12-01 · branch `track/A-emd-pbh` at `b446b2d30bae` · checklist
 `tracks/A-emd-pbh/stage/G2/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
 
-**FAIL**. Tag: `stage/A-emd-pbh/G2-fail-20261129` (created and pushed by the orchestrator after review, decision 0003).
+**FAIL**. Tag: `stage/A-emd-pbh/G2-fail-20261201` (created and pushed by the orchestrator after review, decision 0003).
 
 - 2 checklist items not PASS or NA: C1 FAIL, C3 FAIL
+- verify ran on bcdd468; files changed since: coord/BOARD.md, coord/DECISIONS/0058-future-work-of-the-two-papers-in-scope.md, harness/workflows/batch-47.json, harness/workflows/batch-48a.json, tracks/orch/inbox_acks.txt, tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md (run verify again)
+- verify reported FAIL: sync, runs
 
 ## Package documents (decision 0012)
 
@@ -48,13 +50,13 @@ Date: 2026-11-29 · branch `track/A-emd-pbh` at `38b541222e74` · checklist
 
 ## Re-verification on a clean checkout (`nrpic-stage verify`)
 
-`nrpic-stage verify` on 2026-11-29T06:08:09Z, clean export of `38b541222e74`: **PASS**. Details: `VERIFY_RESULTS.md`.
+`nrpic-stage verify` on 2026-12-01T13:10:46Z, clean export of `bcdd4688ca47`: **FAIL**. Details: `VERIFY_RESULTS.md`.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
-| sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 38b541222e74 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-38b5412-20261129T060612Z/tree |
+| sync | FAIL | main has commits not merged: run nrpic-ctx sync |
+| export | PASS | clean export of bcdd4688ca47 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-bcdd468-20261201T130110Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: scope/SCOPE.md; verifier's report VERIFIER.md |
@@ -62,11 +64,11 @@ Date: 2026-11-29 · branch `track/A-emd-pbh` at `38b541222e74` · checklist
 | style | PASS | 3 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py, figstyle.py) |
 | fig-script | PASS | 10 figures, each with its script |
 | min-figs | PASS | 4 schematics and 6 data figures (brief 13.4 asks at least 1 and 5 at G2) |
-| runs | PASS | 374 run manifests finished (102 hand-written, read as decision 0012 allows); failures of 1 runs waived by coord/WAIVERS.md (decision 0019) |
+| runs | FAIL | 4 of 381 runs have problems; 1 waived |
 | runs-waived | WARN | failures of the manifest check waived: 1 runs named in main's coord/WAIVERS.md (decision 0019 item 6): A-20261121-064515-aa13c8f: the gate reviewer's failed first attempt; its scratch script was edited for the rerun A-20261121-064537-2bcf310 |
-| run-notes | WARN | 55 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | output checksums not re-verified (--no-checksums) |
-| status | PASS | STATUS.md has 36 lines |
+| run-notes | WARN | 80 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
+| checksums | WARN | 37090 output files: 15 hashed again (bytes read, 0.5 MB), 37075 taken from the cache (929.18 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
+| status | PASS | STATUS.md has 38 lines |
 | rerun | WARN | re-run skipped (--no-rerun) |
 
 ## Figures
@@ -130,6 +132,7 @@ Date: 2026-11-29 · branch `track/A-emd-pbh` at `38b541222e74` · checklist
 - `A-20261128-011804-365c88b`: failed (exit 1), FR (threshold_ball JOURNAL entry 18): S2c-A on nest16_L16 with the core-v0.6 outer-face set (extrap_order 4, ghost_falloff, sbc_variant nonwave, sbc_speed metric), live gauge, to t = 2, v0.6 threaded build on four threads; remedy test for the outer-face part of the constraint ratio, condition (a) of decision 0047
 - `A-20261128-074045-15a6f1e`: failed (exit -15), RX (periodic_threshold JOURNAL 2026-11-27 23:47 PST): box deck peak_leak with S1L's data, 24 cycles straight against a run continued from the restart file of cycle ~11, processor builds of core-v0.6 and core-v0.8, one core; does a continued run repeat the straight one (cause candidate of S1L's step at t = 50)
 - `A-20261128-081045-1e001cd`: failed (exit 1), threshold_ball RT2a-A (entry 20, predictions R1-R3): bracket member delta_c = 0.42 (top hat, PCS with compensation) on mesh A with outer faces at 32 plus core-v0.6's outer-face set and region norms, release core-v0.9 card build (deposit fixes at level faces), to t = 51; retest of decision 0047 item 2(a)
+- `A-20261201-125540-b9fe3fd`: failed (exit 143), threshold_ball entry 24 FG: RT2a-B's horizon mass repeated offline from rst/ball.00012.rst (t = 48) on the deck grid (ntheta 16, lmax 8) and on ntheta 32, lmax 16, release v0.10 processor build (decision 0057 item 3)
 - `A-emd-pbh-20261115-112500-61acbec`: failed (exit None), G0 scoping: semi-analytic tests T1-T5 of tracks/A-emd-pbh/scope/JOURNAL.md (hoop criterion of 2609.14218, collapse times against top-hat shells, ball geometry, velocity-dispersion axis and particle floor, compute estimate from measured costs)
 - `A-emd-pbh-20261115-115339-044312f`: stopped (exit None), G1 of A-pre-1: FD constraint residuals vs resolution (orders (2, 4), N = [32, 64, 128, 256]) and table interpolation error vs spacing
 - `A-emd-pbh-20261115-115559-c4a583e`: stopped (exit None), A-pre-1: Hamiltonian-constraint noise of CIC-deposited particles vs N (N = [10000, 30000, 100000, 300000, 1000000], mesh 64^3)
@@ -147,7 +150,7 @@ Date: 2026-11-29 · branch `track/A-emd-pbh` at `38b541222e74` · checklist
 ## Open risks
 
 
-State 2026-11-28 (lead, batch 41; rows 55-57 new, row 39 updated; batch 40 rows 52-54; batch 34 rows 48-51; batch 31 rows 45-47, row 31 superseded by 45; earlier: batch 28 rows 32, 39, 43, 44; first written 2026-11-15). Likelihood and effect:
+State 2026-11-28 (lead, batch 44; rows 58-60 new, row 54 realized and listed; batch 41 rows 55-57, row 39 updated; batch 40 rows 52-54; batch 34 rows 48-51; batch 31 rows 45-47, row 31 superseded by 45; earlier: batch 28 rows 32, 39, 43, 44; first written 2026-11-15). Likelihood and effect:
 H high, M medium, L low [JUDGEMENT]. Sources: `scope/SCOPE.md` sections 8 and 10.9,
 `gauge/GAUGE.md`, `stage/REVIEW-wave2.md`, `stage/REVIEW-wave3.md`, `stage/G1/GATE_REVIEW.md`,
 core's messages of 2026-11-20/21, the helpers' journals. "Realized" means a run showed it;
@@ -189,4 +192,4 @@ core's messages of 2026-11-20/21, the helpers' journals. "Realized" means a run 
 
 ## Decision requested from the group
 
-NOT PASSED (decision 0047); second review not yet asked: conditions (a), (c), (d) not met, (b) to be rerun on core-v0.10 (lead of batch 44)
+not passed (decision 0047); second review not yet asked for: (a) not met, (b) rerun queued (RR1 q0124), (c) derivation explains about half of the lag (DERIVATION_C.md), P0X refuted, (d) not met; verify FAIL only because four runs of this batch are still running or queued and main moved
