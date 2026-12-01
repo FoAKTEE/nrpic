@@ -91,7 +91,47 @@ statement; it does not decide the question].
 
 ## 3. The ten rows recomputed with my own reader
 
-**SECTION3**
+Reader: `amp_rows.py` (own NRSFDMP2 parser, contrasts against box means, 68 per cent half-width
+(P84 - P16)/2, R^NR from chi and gt_ij with the trace-free part of the metric: `Psi = (1/2) delta ln chi
++ (1/3) lap E`, lap E tested on a synthetic field to 3.6e-16). Run E-20261201-152111-b18ce53
+(`rows.json`, `fig_rows.png` looked at). Dumps: SR P256v6 (E-20261121-202935-31520bc), USR USF256
+(E-20261123-021204-2f573ec); records: C64S, C128S (E-20261123-020704-2b99463), CL256S
+(E-20261123-090727-4b6e5a5). P1 columns: "eye" = the audit's reading (agrees with my own reading by
+eye, JOURNAL entry 5); "pixel" = my pixel reading of P1's figure files at 400 dpi, run
+E-20261201-152248-5502b82 (`band_read.py`; one pixel row is 0.4 per cent of a tick interval).
+
+| # | Quantity | audit's ours | mine | P1 eye | P1 pixel (N) | P1 pixel / mine |
+|---|---|---|---|---|---|---|
+| 1 | SR dphi/phi_b 68%, end | 2.88e-7 | 2.893e-7 (N 8.10) | 1.0e-6 | 1.001e-6 (7.62) | 3.46 |
+| 2 | SR dPi/Pi_b 68% before entry | 1.5e-5 | 1.587e-5, 1.613e-5, 1.549e-5 (N 0.99, 1.98, 2.95) | 0.6e-4 | 6.22e-5, 6.22e-5, 6.05e-5 | 3.92, 3.86, 3.91 |
+| 3 | SR R^NR 68%, end | 2.28e-5 | 2.294e-5 | 0.8e-4 | 7.96e-5 | 3.47 |
+| - | SR dK/K_b 68%, end (not an audit row) | (2.86e-7, RESULTS) | 2.880e-7 | 1.0e-6 | 1.001e-6 | 3.48 |
+| 4 | USR dphi/phi_b 68% near N = 2 | 8.5e-6 | 8.25e-6, 8.61e-6, 8.10e-6 (N 1.80, 2.05, 2.30) | 2e-5 | 1.88e-5 (1.73), 2.06e-5 (2.0), 1.99e-5 (2.3) | 2.28, 2.39, 2.45 |
+| 5 | USR dK/K_b 68% near N = 1.8 | 4.2e-7 | 4.203e-7, 4.15e-7 (N 1.55, 1.80) | 0.95e-6 | 9.09e-7, 9.44e-7 | 2.16, 2.27 |
+| 6 | USR dPi/Pi_b 68%, end | 1.24e-2 | 1.243e-2 (N 10.0) | 5e-2 | 4.87e-2 (9.55) | 3.92 |
+| 7 | USR R^NR 68%, end | 0.89 | 0.8947 | 3.4 | 3.506 | 3.92 |
+| 8 | USR R^NR 100%, end | 4.57 | 4.568 = max\|R-<R>\| (4.513 = (max-min)/2) | 18 | 18.27 (half extent; -17.76 to +18.78) | 4.00 |
+| 9 | SR <\|M\|/[M]> plateau, N in [0.75, 2.0] | 5e-6 | 5.31e-6 (C64S 5.31e-6, C128S 5.30e-6, CL256S 6.15e-6) | 1.5e-5 (mine by eye 1.5e-5 to 2e-5) | - | 2.8 to 3.8 |
+| 10 | SR <\|H\|/[H]> plateau, same | 5e-13 | 5.34e-13 (5.12e-13, 5.34e-13, 6.65e-13) | 2e-11 | - | 37 to 39 (= 15.75 x 2.4) |
+
+My numbers reproduce the audit's "ours" within 1 per cent for the end-time rows and within 8 per cent
+where the value moves with N (rows 2, 4, 5) or is a rounded "about" (9, 10). P1/(mine x 3.97^n)
+with the audit's P1 readings: 0.871, 0.937, 0.879, 0.585, 0.577, 1.014, 0.958, 1.005, 0.711, 2.378:
+9 of 10 in [0.5, 2] as the audit says (median of the nine 0.879; the audit 0.92 from its own rounding).
+
+The implied factor is not one number across the rows (pixel column):
+- USR at the end (rows 6, 7, 8): 3.92, 3.92, 4.00, i.e. (2pi)^{3/4} = 3.969 within 1.2 per cent. These
+  are the cleanest rows: late USR power sits at the top of the lattice band (Delta of order 1 at
+  k_max), so many modes contribute and the scatter between two random realisations is small
+  [JUDGEMENT]. They exclude sqrt(4 pi) = 3.545 (10 per cent off) and do not separate (2pi)^{3/4} from 4.
+- SR (rows 1, 2, 3 and delta K): 3.46-3.92. The SR one-point width is dominated by the lowest shells
+  (flat Delta over ln 64, the n = 1 shell holds 6 modes), so two realisations differ by several per
+  cent [JUDGEMENT: my estimate is about 7 per cent in the half-width]; rows 1 and 3 (and delta K) move
+  together (same realisation), so they count as one.
+- USR early (rows 4, 5): 2.2-2.5, as the audit found ("1.7 times over" after the correction). Not
+  explained here. The timing differs: P1's delta K/K_b band peaks near N = 1.75-1.8, ours at N = 1.55
+  (RESULTS.md line 115; my 4.203e-7 at 1.55 against 4.15e-7 at 1.80).
+
 
 ## 4. The factor 2.5 in the second-order H plateau
 
