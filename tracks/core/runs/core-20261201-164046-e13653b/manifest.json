@@ -1,0 +1,112 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261201-164046-e13653b",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "noise-tensor B3: analysis of the processor battery core-20261201-133628-edb953a with the corrected criteria of t_runs.py (30590b48) plus the one-line row fix tracks/core/analysis/b48/t_runs_t2_rows.patch (export of origin/core/noise-tensor 701937c0 in scratch/core/tmp/nt-701937c-p1), --analyse-only; the stored flags of record; prediction B3 in JOURNAL.md",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "-c",
+    "ln -s /data/haiyangw/nrpic/scratch/core/core-20261201-133628-edb953a/runs \"$NRPIC_RUN_DIR/runs\" && cd /data/haiyangw/nrpic/scratch/core/tmp/nt-701937c-p1/tracks/core/analysis/noise_tensor && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 t_runs.py \"$NRPIC_RUN_DIR\" --analyse-only --exe /data/haiyangw/nrpic/wt/core-s7/.work/build_cpu_nt/src/athena"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "e13653b8d534c5063a102712a1696e98406b7997",
+    "branch": "core/nrpic",
+    "dirty": false,
+    "merge_base_main": "0628876b1fd710388f7c9f37e00418108cb94f54",
+    "worktree": "wt/core"
+  },
+  "code": {
+    "core_tag": "core-v0.10",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "28905914a2d7a7e551b14d35b42b7ee7354a9c7b3da4df2056b13d1bf558eac7",
+    "machine_file_sha256": "ba5f3406a30104e25995f595f1352dcc813b761a23eba8a9934a02089b489dda",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/nt-701937c-p1/tracks/core/analysis/noise_tensor/t_runs.py",
+      "role": "input",
+      "sha256": "3b71b89fae8913d42819979dd92ca119d6e63e654709a8e19db22fb093b3eae9",
+      "bytes": 33856,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/nt-701937c-p1/tracks/core/analysis/noise_tensor/common.py",
+      "role": "input",
+      "sha256": "0d95cd58fbac767276776e012b53cb6177c580feee60ede37d8f65d1414324d0",
+      "bytes": 3272,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/nt-701937c-p1/python/nrpic/sf_tensor.py",
+      "role": "input",
+      "sha256": "91926437cb20228a59861d5be42646df5855a077cdc62701e3db5d33b5c6dc0a",
+      "bytes": 14212,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/core/analysis/b48/t_runs_t2_rows.patch",
+      "role": "input",
+      "sha256": "01d45070ac22742e9f357a0e29c5d32a4daf8cbf913db97547222e5e5acac077",
+      "bytes": 836,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261201-164046-e13653b",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-01T16:40:48Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.5841,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 1733,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
