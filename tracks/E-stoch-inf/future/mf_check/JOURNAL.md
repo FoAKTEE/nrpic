@@ -128,3 +128,55 @@ Predictions:
 - P5.5 (M7): box variance of the spectator against the expectation of the lattice sum: as written within
   3/sqrt(N_ind); against the realisation's own lattice sum within 1e-3.
 - P5.6 (M6 restart): R1's dumps at t = 1.5, 2, `.modes` and the later history rows byte-identical to R0's.
+
+Outcome of entry 3 (11:45 PST; AthenaK runs E-20261201-193018-b602f35 (list S2; member f1m failed at start, see
+entry 4) and E-20261201-193446-43641ed (f1m rerun); analyses E-20261201-194049-8e0d254 (kicks),
+E-20261201-194104-85dde1e (cross), E-20261201-194122-ae91062 (con); figures fig_kicks_S2, fig_cross_S2, fig_con_S2
+looked at):
+- P3.1 HELD: dumped I_1, I_2, J equal my synthesis from the code's src column and my draws within 4.4e-16 to
+  6.4e-16 rms-relative at all 7 dumps (rounding).
+- P3.2 HELD for the code (u 7.3e-5 to 1.3e-4, u' 9.6e-5 to 1.6e-4 relative to the largest element per shell, max
+  over shells); the control part FAILED AS WRITTEN at the first dump: with M_IJ diagonal my integration deviates
+  from the code by 7.8e-3 (minimum over shells) at t = 0.54, below my 1e-2, then 2.3e-2 to 5.7e-2 from t = 1.03.
+  The control is 50 to 500 times the code's deviation at every dump, so the test discriminates; my threshold was
+  too high for the first half e-fold.
+- P3.3 HELD: I_I from my own integration and window within 1.2e-6 (t = 0.54) to 1.3e-4 (t = 3).
+- P3.4 HELD: Q_I of the mesh against W sum u a of my reference: |n|^2 <= 9 within 3.1e-6 to 3.8e-5, all shells
+  within 1.5e-4, at every dump.
+- P3.5 HELD: cross power at t = 3 against the realisation's own within 6.2e-6 (|n|^2 <= 9) and 2.2e-4 (all) of
+  sqrt(P11 P22); against the expectation chi-square 12.6 for 31 shells (p = 0.9987). The expected correlation is
+  strongly negative (about -0.9 at |n| = 1 to -0.2 at |n| = 6): a per-field draw would miss it.
+- P3.6 HELD: odd parts of H 1.6e-9 (t = 0) to 5.6e-5, of M_i 7.0e-10 to 1.2e-4 of the first-order terms; even parts
+  at scale 1/2 over scale 1: 0.2499982 to 0.2500004 (H - <H>), 0.2499996 to 0.2500014 (M_i).
+- P3.7 HELD: with noise_pi_sign = -1 the odd part of H is 0.60 and of M_i 0.73 of the first-order terms at t = 0.54
+  (15000 times the regular run), decaying to 0.015 and 0.022 at t = 3 as the shells leave the window.
+- P3.8 HELD as written (part odd in quantum mode 1 alone at most 5.7e-5 of the terms) but the measure is not clean:
+  at t = 0 it is 4.6e-6 against 1.6e-9 for the global flip, because flipping one quantum mode keeps the mixed
+  second-order terms a_1 a_2, which are odd in a_1. The clean first-order part of each mode needs the fourth sign
+  combination (list D, f2m).
+
+Outcome of entry 4 so far (analyses E-20261201-194147-4fee0d5, E-20261201-194211-9aa91f0,
+E-20261201-194236-d163067; figures fig_slice_T3, fig_kicks_T3, fig_cross_T3 looked at):
+- P4.2 HELD: S2q at default values: 16 of 16 files byte-identical to p1.
+- P4.4 HELD with a qualification: branch with the options absent against the tensor candidate on Track E's SR deck:
+  22 of 22 files identical. With `nfields = 1` in the deck: 20 of 22 identical; the two restart files differ only
+  in the text of the input deck that heads them (one added line); past the marker <par_end> they are identical.
+- P4.5 HELD: R1 (continued from t = 1.03) against R0: dumps and `.modes` at t = 1.52, 2.01 byte-identical; the 5
+  history and 5 constraint rows after t = 1 identical text.
+- P4.6 HELD: lean dump L (17 named columns) against p1's full dump: 17 of 17 columns byte-identical at t = 0 and 0.54;
+  4.46 MB against 8.39 MB.
+- P4.7 HELD (three fields T3): odd H at t = 0 1.9e-9, odd M 6.6e-10; my linear H 2.0e-11 (stencil), 1.0e-7
+  (continuum); Q_I at t = 0 equal to my reference within 3.4e-11, 9.7e-13, 6.4e-12 (draws dof 0, 3, 4); the
+  spec form would leave 0.051 at turn rate 0.147 H; kick fields 3.9e-16 to 6.5e-16; 3 x 3 mode matrices 5.2e-5 to
+  1.1e-4 (u), control with M_IJ diagonal 8.4e-3 (min, t = 0.54) to 5.9e-2; Q_I of the mesh within 5.5e-6 (|n|^2 <= 9)
+  and 1.0e-4 (all shells); cross power of the pairs 12, 13, 23 against the expectation p = 0.82, 0.26, 0.77 and
+  against the realisation within 6.6e-6 (|n|^2 <= 9) and 1.7e-4 (all).
+
+## Entry 6 (11:46 PST): predictions of list D (`inputs/list_d.list`)
+
+- P6.1 (each quantum mode alone, with f2m): the part of H and M_i linear in quantum mode 1 alone and in quantum mode
+  2 alone (four sign combinations) is at most 1e-4 of the first-order terms at every dump (the size of the global odd
+  part, P3.6); the mixed a_1 a_2 part is of the size of the even part (about 1e-5 of the first-order terms).
+- P6.2 (lockstep step error): at cfl 0.125 the deviation of the `.modes` u from my DOP853 integration at t = 0.54 and
+  1.03 falls by 16 +- 3 against cfl 0.25 (7.3e-5 and 1.3e-4): fourth order in the step, so the 1e-4 of P3.2 is the
+  RK4 step error and not a wrong term. Refuted if it does not fall (a wrong coefficient of order 1e-4 would not).

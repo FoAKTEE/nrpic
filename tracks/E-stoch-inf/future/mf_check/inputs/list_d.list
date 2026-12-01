@@ -1,0 +1,5 @@
+# mf_check list D (JOURNAL entry 6): quantum mode 2 flipped alone (with f1m of list B: first order of each quantum
+# mode alone); S2 at half the step (cfl 0.125) to t = 1.03: the lockstep deviation from my integration falls by 16 if
+# it is the RK4 step error
+f2m  mf tracks/E-stoch-inf/future/mf_check/inputs/S2q.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt scalar_field/noise_mode_scale_2=-1.0
+h125 mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt time/cfl_number=0.125 time/tlim=1.05

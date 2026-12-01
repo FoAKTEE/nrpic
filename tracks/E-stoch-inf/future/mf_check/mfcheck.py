@@ -566,30 +566,44 @@ def cmd_con(a):
         if "f1m" in runs:
             rec["H_odd_mode1"] = rms(odd("p1", "f1m", "H")) / Hscale
             rec["M_odd_mode1"] = rmsv("p1", "f1m", odd) / Mscale
+        if "f1m" in runs and "f2m" in runs:
+            # first order in quantum mode alpha alone: (+,+), (-,+), (+,-), (-,-) = p1, f1m, f2m, m1
+            def lin(key, al):
+                if al == 1:
+                    return 0.25 * (F["p1"][key] - F["f1m"][key] + F["f2m"][key] - F["m1"][key])
+                return 0.25 * (F["p1"][key] + F["f1m"][key] - F["f2m"][key] - F["m1"][key])
+
+            def mix(key):
+                return 0.25 * (F["p1"][key] - F["f1m"][key] - F["f2m"][key] + F["m1"][key])
+            for al in (1, 2):
+                rec[f"H_lin_mode{al}"] = rms(lin("H", al)) / Hscale
+                rec[f"M_lin_mode{al}"] = float(np.sqrt(np.mean(lin("Mx", al) ** 2 + lin("My", al) ** 2 + lin("Mz", al) ** 2))) / Mscale
+            rec["H_mixed_a1a2"] = rms(mix("H")) / Hscale
         recs.append(rec)
         print(json.dumps(rec), flush=True)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, f"con_{a.case}.json"), "w") as fp:
         json.dump(recs, fp, indent=1)
     fs.use_style()
-    cols = fs.series_colors(6)
+    cols = fs.series_colors(7)
     fig, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
     T = [r["t"] for r in recs]
     ax = axs[0]
     for key, lab, col, mk in (("H_odd", "odd $H$, scales $\\pm1$", 0, "o"), ("M_odd", "odd $M_i$", 1, "s"),
                               ("H_odd_negctl", "odd $H$, negative control", 2, "^"), ("M_odd_negctl", "odd $M_i$, negative control", 3, "v"),
-                              ("H_odd_mode1", "$H$ odd in quantum mode 1", 4, "d")):
+                              ("H_odd_mode1", "$H$ odd in quantum mode 1 (with $a_1a_2$ terms)", 4, "d"),
+                              ("H_lin_mode1", "$H$ linear in quantum mode 1 alone", 5, "x"),
+                              ("H_lin_mode2", "$H$ linear in quantum mode 2 alone", 1, "+")):
         if key in recs[0]:
             ax.semilogy(T, [max(r[key], 1e-18) for r in recs], mk + "-", color=cols[col], ms=3, label=lab)
     ax.set_xlabel("$t$"); ax.set_ylabel("rms / rms of first-order terms")
     ax.set_title(f"(a) {a.case}: first-order parts", fontsize=9)
     ax.legend(fontsize=6, frameon=False)
     ax = axs[1]
-    ax.plot(T, [r["H_even_ratio"] for r in recs], "o-", color=cols[0], ms=3, label="even $H-\\langle H\\rangle$: scale 1/2 over 1")
-    ax.plot(T, [r["M_even_ratio"] for r in recs], "s-", color=cols[1], ms=3, label="even $M_i$: scale 1/2 over 1")
-    ax.axhline(0.25, color="0.5", lw=0.7, ls="--")
-    ax.set_ylim(0.2, 0.3)
-    ax.set_xlabel("$t$"); ax.set_ylabel("ratio")
+    ax.semilogy(T, [abs(r["H_even_ratio"] - 0.25) + 1e-12 for r in recs], "o-", color=cols[0], ms=3, label="even $H-\\langle H\\rangle$: |ratio(1/2 over 1) - 1/4|")
+    ax.semilogy(T, [abs(r["M_even_ratio"] - 0.25) + 1e-12 for r in recs], "s-", color=cols[2], ms=3, label="even $M_i$: |ratio - 1/4|")
+    ax.axhline(5e-3, color="0.5", lw=0.7, ls="--")
+    ax.set_xlabel("$t$"); ax.set_ylabel("|ratio - 1/4|")
     ax.set_title("(b) second-order parts", fontsize=9)
     ax.legend(fontsize=6, frameon=False)
     fig.tight_layout()
@@ -956,13 +970,15 @@ def cmd_bytes(a):
                 elif f.endswith(".modes"):
                     if read_modes_record(os.path.join(A, f), 2)[0]["time"] > a.after + 1e-12:
                         keep.append(f)
+                elif f.startswith("rst/"):
+                    keep.append(f)          # restart files both runs wrote (after the restart time)
             common = keep
         same = [f for f in common if sha(os.path.join(A, f)) == sha(os.path.join(B, f))]
         diff = [f for f in common if f not in same]
         # a restart file begins with the text of the input deck (to the marker <par_end>): compare what follows
         tails = {}
         for f in diff:
-            if f.endswith(".rst"):
+            if f.endswith(".rst") or f.endswith(".rst.sf"):
                 ra = open(os.path.join(A, f), "rb").read(); rb = open(os.path.join(B, f), "rb").read()
                 ia, ib = ra.find(b"<par_end>"), rb.find(b"<par_end>")
                 tails[f] = bool(ia >= 0 and ib >= 0 and ra[ia:] == rb[ib:])
