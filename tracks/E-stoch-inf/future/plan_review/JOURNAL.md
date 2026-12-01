@@ -115,3 +115,12 @@ figures; the second is the one cited).
   0.2, F4 2.96 -> 3.0, F5 7.84 -> 8.0, F8 5.36 -> 5.4, F11 2.04 -> 2.1); 51.8 with the reserve. FS
   step count 1458 and 0.084 card-hours per 128^3 member reproduced; (H/(2 pi Mpl))^4 = 6.4e-24.
   Disk, upper bound with 8 metric dumps per run where the plan does not say: about 1.1 TB in all.
+
+## Entry 3 - 2026-12-01 09:45 PST - review written, close-out
+
+REVIEW.md written from the readings of entry 1 and the outcomes of entry 2. Verdict: Round A may not
+be queued as written; it waits for B1 (F1-a amplitude-pair rule instead of the mesh-ratio 64), B2
+(F4-a sampling, F4-c k range) and B3 (F8 well entry). F3, F7-a and the F11 reader may start now. B4
+(F11 noise interval at 128^3) blocks only the Round C entry of F11; B5 (M3, M5, M7 and a direct
+noise-correlation test) blocks slot 8 of core. Done: 2 registered processor runs (0 card-hours),
+figure looked at. Not done: listed in README.md. No run of mine is still writing.
