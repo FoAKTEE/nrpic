@@ -15,8 +15,11 @@ tail -20 /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/b48/verify_full_G3.log
   `scratch/E-stoch-inf/tmp/b48/verify_full_G3.log`. Reads 3.5 TB at about 170 MB/s; expected end about 14:30 PST. It
   writes `stage/G3/VERIFY_RESULTS.md` and `.json` (overwriting the cached verify of batch 48 on the final commit).
   If the files changed after 09:05 and the log ends with PASS: commit them ("full checksum pass"), then
-  `harness/bin/nrpic-stage report E-stoch-inf G3`. If it failed or was stopped: read the failing rows; rerun in a
-  session that can wait. Do not start a second --full while it runs.
+  `harness/bin/nrpic-stage report E-stoch-inf G3`. Expect its `runs` row to FAIL on one run only: q0137's card run
+  E-20261201-153921-9bc2b1f was "submitted" in the export it read (the cached verify of fe8e01e67 fails on that row
+  alone); the `checksums` row is what the full pass is for. After q0137 is closed, a cached verify clears that row.
+  If it failed otherwise or was stopped: read the failing rows; rerun in a session that can wait. Do not start a
+  second --full while it runs.
 - q0137 (label E-tcheck-t8t9, job 6006, run E-20261201-153921-9bc2b1f): SR128T, USR128T, USR128S on the card build of
   `core/noise-tensor`; pending in Slurm at 09:00. Read it only after core's q0136 (core-nt-card) is judged. Reader:
   `tensor/check/tcheck.py lin` (per-mode tensor amplitudes against the lattice reference, T8(a)), the R6 values of
