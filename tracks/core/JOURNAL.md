@@ -3443,3 +3443,30 @@ after the first regrid. Run closed with `nrpic-run finish` as **failed** (exit 1
 C2-OS3; the reader also parses the refused block count of the fatal line). Before the
 reader runs, from the log alone: C2g fails for h7 (exit 1, 1632 blocks against the model's
 624 and the bound 700), and C2f cannot be judged (no horizon record). C2e is read now.
+
+### Outcome C2-OS3 (16:44Z), reader core-20261201-163615-9ff96e4 (figure fig_c2_os.png looked at)
+
+- **C2e HOLDS as predicted ("not particles")**: s(n41eta1) = -6.62e-4/M against s(eta1) =
+  -5.91e-4/M, r_N = 1.12 (predicted >= 0.85). Four times the particles do not reduce the
+  drift of the eta 1 lines; in the figure n41eta1 runs parallel to eta1 and l9eta1, about
+  5e-4 lower. The deck gauge's slope does fall with N (n26 -1.11e-4, n41 -5.3e-5), so the
+  eta1 drift is a property of the eta 1 gauge at this mesh, not of particle noise
+  [VERIFIED for N; the mesh at the horizon is still untested for eta 1].
+- **C2f NOT JUDGED**: h7 has no horizon record (stopped at cycle 20).
+- **C2g REFUTED**: h7 exit 1 at the first regrid (t = 0.98 M), 1632 blocks on the new tree
+  against the model's 624 and the bound 700 (`max_nmb_per_rank = 1000` on the batch line).
+  The block model of `make_c2c.sh` undercounts the radius rule by a factor 2.6; why is
+  not established by a run [TO VERIFY: the model counts blocks whose nearest point lies
+  inside r = 1.35 M at level 7 only; the 2:1 balance shells around that ball and the
+  rule's own test (`z4c_amr` radius rule: block centre or any point?) are not in it].
+  n41eta1 exit 0, horizon from 16.2 M, 0.092 card-hours (job total 0.092 of 0.40 asked).
+- Panel (c) plots n41eta1 on the particle axis labelled "mesh l8": it is the eta 1 gauge,
+  so it is not a member of the N leg of the deck gauge; the label is the reader's
+  shorthand, the summary carries the gauge.
+
+What C2 has after three jobs: N leg of the deck gauge (n26, n33, n41) within 2.4e-4 with no
+rate; the eta 1 drift (-5.9e-4 to -6.6e-4/M) independent of N (C2e) and of the interior
+mesh (C2c'); the mesh at the horizon not yet varied (h7 refused). Next member, not queued in
+this session (card queue full, and the h7 block count must first be reproduced on
+processors): h7 with `max_nmb_per_rank` 2000 after a processor regrid test of the block
+count (one cycle past the first regrid on `.work/build_cpu_v10`, a few minutes).
