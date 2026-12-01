@@ -53,8 +53,8 @@ R3 (0.1 card-h).
   +0.0024, -0.0142 at a = 4, 8, 16, 25 (my reader). After a = 25 nothing measures the shift's share
   in R_rel directly.
 - What makes B2's risk harmless is the change in what is claimed, not the eta leg. A11 claims no
-  relativistic departure, the "cannot claim" paragraph after A2 says plainly why, and section 6
-  below adds indirect evidence. The 0.014 driver band follows a gauge-free Newtonian computation
+  relativistic departure, the "cannot claim" paragraph after A2 says plainly why, and B3 below and
+  section 5 add indirect evidence. The 0.014 driver band follows a gauge-free Newtonian computation
   in absolute amplitude within 1.5 per cent to a = 49. A shift effect that did not follow the stage
   would have to cancel against that agreement by chance. B2 can no longer cause a wrong claim. It is
   still not measured after a = 25, so no bound on a relativistic departure after a ~ 30 can carry a
