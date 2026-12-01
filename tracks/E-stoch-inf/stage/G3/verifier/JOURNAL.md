@@ -81,3 +81,20 @@ sigma_lin = 0.4939873331, the value in the track's b000.json to all ten digits; 
 box relative s.d. of the box variance is 0.00389 (sqrt(2 sum P^2)/sum P). Over 128 pairs whose members share the
 Gaussian part that is 0.00344 as the standard error of the mean variance ratio. This is recomputed per box in the
 registered pass (recompute.py) and is the yardstick for "are the errors of (V) right" (V-P6).
+
+## entry-3 (2026-12-01 15:40 PST): two smoke runs and a finding about the potential's derivative
+
+- E-20261201-231202-9226135 FAILED at once (inventory: logs of restarts carry no "-i"); fixed in vlib.member_cmd.
+- E-20261201-231210-e5a5ee8 STOPPED by me after 10 minutes without a finished seed: the DOP853 spot check took 30 s
+  per cell (2.1e6 right-hand-side evaluations to cross 5 e-folds). Cause, found by timing four cells outside a run:
+  d ln V/d phi written as 2/phi + P'/P - 2Q'/Q (and dV in the expanded form that scalar_field.hpp and the track's
+  reader use) cancels to 1e-7 of its terms at phi = -0.0558, because the inflection point is a double root:
+  2PQ + phi P'Q - 2 phi P Q' = -6 sqrt2 v (phi + sqrt2 v)^2 (phi - sqrt2 v) (my algebra; checked against a complex-step
+  derivative of V at five fields away from the inflection point, 7e-15). The rounding noise of the expanded form,
+  about 5e-10 of V'/V, made the step control of DOP853 crawl. With the factored form DOP853 needs about 500
+  evaluations per cell, and DOP853 (rtol 1e-11 to 1e-13) and my RK4 in N (h = 5e-4 to 1.25e-4) agree on DN within
+  3e-12 at four test states. [JUDGEMENT] The noise of the expanded form is far below anything G3 resolves (it
+  enters the code's force at round-off of V', and any map that steps over many ulps of phi averages it); recorded
+  as a remark, not a defect.
+- Correction of entry 2: the standard error over 128 pairs of the mean variance ratio is 0.00389/sqrt(128) =
+  0.00034, not 0.00344.

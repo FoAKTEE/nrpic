@@ -140,12 +140,22 @@ class Potential:
         Q = 3 * p * p + 2 * v * v
         return self.lam * v ** 4 * p * p * P / (3.0 * Q * Q)
 
-    def lnV_prime(self, p):
-        """d ln V / d phi, from the logarithmic derivative of each factor: 2/p + P'/P - 2 Q'/Q."""
+    def lnV_prime_naive(self, p):
+        """d ln V / d phi as 2/p + P'/P - 2 Q'/Q (cancels to 1e-7 of its terms near the inflection point)."""
         v = self.v
         P = 3 * p * p + 2 * np.sqrt(2.0) * p * v + 6 * v * v
         Q = 3 * p * p + 2 * v * v
         return 2.0 / p + (6 * p + 2 * np.sqrt(2.0) * v) / P - 2.0 * (6 * p) / Q
+
+    def lnV_prime(self, p):
+        """d ln V / d phi in factored form: 2PQ + pP'Q - 2pPQ' = -6 sqrt2 v (p + sqrt2 v)^2 (p - sqrt2 v), so
+        V'/V = -6 sqrt2 v (p + sqrt2 v)^2 (p - sqrt2 v) / (p P Q): no cancellation but that of p + sqrt2 v
+        (the double root: the inflection point at phi = -sqrt2 v)."""
+        v = self.v
+        s2 = np.sqrt(2.0)
+        P = 3 * p * p + 2 * s2 * p * v + 6 * v * v
+        Q = 3 * p * p + 2 * v * v
+        return -6 * s2 * v * (p + s2 * v) ** 2 * (p - s2 * v) / (p * P * Q)
 
     def dV(self, p):
         return self.V(p) * self.lnV_prime(p)
@@ -170,7 +180,7 @@ class Background:
         return dict(t=t, phi=p, Pi=q, H=np.sqrt(8 * PI / 3 * (0.5 * q * q + self.pot.V(p))))
 
 
-def dn_rk4(pot, phi_e, phi, v, pref, h=2.5e-4, nmax=40000):
+def dn_rk4(pot, phi_e, phi, v, pref, h=2.5e-4, nmax=None):
     """e-folds from (phi, v) to phi = phi_e of the homogeneous universe; classical RK4 in N on (u = phi - pref, v),
     all points at once; the crossing by the cubic Hermite polynomial in N between two steps (phi_N = v)."""
     u = np.asarray(phi, float) - pref
@@ -184,7 +194,7 @@ def dn_rk4(pot, phi_e, phi, v, pref, h=2.5e-4, nmax=40000):
     def f(uu, vv):
         eps = 4 * PI * vv * vv
         return vv, -(3.0 - eps) * (vv + pot.lnV_prime(pref + uu) / (8 * PI))
-    for n in range(nmax):
+    for n in range(nmax or int(12.0 / h)):
         k1u, k1v = f(u, v)
         k2u, k2v = f(u + 0.5 * h * k1u, v + 0.5 * h * k1v)
         k3u, k3v = f(u + 0.5 * h * k2u, v + 0.5 * h * k2v)
@@ -234,8 +244,8 @@ def dn_dop853(pot, phi_e, phi, v, pref):
         def ev(t, y):
             return y[0] - (phi_e - pref)
         ev.terminal = True
-        s = solve_ivp(rhs, (0.0, 200.0), [p0 - pref, q0, 0.0], method="DOP853", rtol=1e-13,
-                      atol=[1e-22, 1e-22, 1e-14], events=ev)
+        s = solve_ivp(rhs, (0.0, 200.0), [p0 - pref, q0, 0.0], method="DOP853", rtol=1e-12,
+                      atol=[1e-20, 1e-20, 1e-13], events=ev)
         out.append(s.y_events[0][0][2])
     return np.array(out)
 
