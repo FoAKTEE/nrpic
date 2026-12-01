@@ -330,3 +330,82 @@ queued; T-6u is queued once as the ruling's literal test (entry 11); G-12u is qu
   ...131e-02), a relative 5e-14 to 7e-13; why shift_eta or the particle file reach them at t = 0 is not read.
   Masses and shapes are equal, which is what the legs compare.
 Consequence: G-8-4N is queued (chain, cap 4, production, core-v0.9, priority 2); G-8-e1 waits (two D chains).
+
+## Entry 14 (2026-12-01 04:40 PST, lead of batch 46, before any run named here and before G-12u or G-8-4N is read): state, the gauge leg, the v0.10 identity, the finder's angular grid, the vacuum offsets
+
+Ended since entry 13 (seen: queue state `done`, chain/STATUS DONE of q0111 and q0112, sacct states, the T-6u
+batch status file rc=0 and the first three rows of `t6u/g3g6u.horizon_status_0.txt`; nothing else of G-12u or
+G-8-4N): q0110 T-6u (run D-20261129-010630-a0fa938, job 5785, 28 s), q0111 G-12u (D-20261129-020450-a57f69b),
+q0112 G-8-4N (D-20261129-053913-b1e0fcb, job 5815 and its chain). T-6u's search at t = 0: NOT found, reason 6,
+area mass 1.005330305 (entry 11's prediction "not found, as K2" holds; entry 10's "found" is refuted; Q1 of A6
+fails on the card too). G-6u is not run and the null pair at M/6 is not queued (A6). Outcome of T-6u's other
+items in entry 15.
+
+Rule of decision 0057 item 3 (finder's angular grid). Every G3 deck states the grid explicitly: `<fastflow>
+ntheta = 16, lmax = 8` (lines 137-138 of g3g8, g3g12u, g3g84n, g3g8e1, g3g6u(_t2), g3g16u(_t2)); n6es and n6v
+the same [VERIFIED by grep]. Every horizon mass of G3 is read on that grid ("A16") unless a probe says otherwise.
+
+Note on A6's rule "no output of G-12u is read for a criterion before the processor work of A5 is committed"
+(written now, before the read; also as a dated note under A6 in SCOPE_G3): which reading needs which work.
+- G3-G1 (accuracy, per member, fixed in section 4) and G3-G5 (slope at the finest member, A4 S3) need none of
+  it: read this session.
+- The mesh error |e-bar_8 - e-bar_12| (A6 without G-6u: no order, no criterion) needs A3's vacuum offsets:
+  produced this session by polished probes (below) BEFORE the read, and quoted beside the raw difference.
+- G3-G3 lapses without G-6u (A6 defines it by D_6,8 / D_8,12): D_8,12 is reported as measured; the power
+  computation of A3 decides nothing for this ladder and is not run.
+- G3-L1, the per-particle lead and Claim D (D1*, D2) need A2's reader on G2's snapshots, which is not run: none of
+  them is read from G-12u or G-8-4N this session; the lead is carried only as G-8's bias brackets (M/8, N values
+  of VERIFIER 4.1), an upper bracket for M/12 and 4N.
+- G3-G4 needs 16N: the N - 4N difference is measured, not judged.
+
+### Card entry: G-8-e1 (gauge leg; deck g3g8e1, smoke test S-e1 held in entry 13; chain, cap 3.5, production,
+release core-v0.10 card build, priority 2)
+- Reaches 400 M within the cap; cost in [1.9, 3.0] card-hours (G-8: 2.20).
+- Every dust removal by reason 3 (no reason 2 after the first 2 M of a segment); no reason 5 (core-v0.10's removal
+  of a particle without a finite Lorentz factor) and no `badmetric.txt`; no guard stop.
+- At least 99 per cent of the searches after 2 M found; the search at t = 0 found with G-8's mass 0.9915146861.
+- G3-E1 (A4 S6, the bin-median half): the 50 M window means of e_h (tau_rem from 50 M) within 3e-4 of G-8's in every
+  window [JUDGEMENT: |difference| at most 1.5e-4: shift damping changes the coordinates, not the slicing; the
+  scatter between two card runs of one deck is of the order of the N - 4N difference]. Refuted if any window
+  differs by more than 3e-4. The lead half of G3-E1 waits for A2's reader.
+
+### K4 (build identity of core-v0.10 on the G-8 deck; tools/k4_v10.py, one core, ~20 min)
+The G-8 deck for two cycles with `.work/build_cpu_v10/src/athena` gives all 20 outputs of S-G8 (core-v0.8, run
+D-20261128-020622-50e2cb6; identical to core-v0.9 by K3, entry 12) byte for byte, restart files included.
+Reason: the deck has no `deposit_adaptive`, no particle without a finite Lorentz factor at t = 0-2 cycles, and
+finite sources; tracks/core/CHANGELOG.md core-v0.10 "runs that keep the bytes of core-v0.9". Refuted if any output
+differs after its parameter block; then G-8-e1 (queued on v0.10 now, before K4 ends) carries a build difference
+and is stated so.
+
+### Probes (tools/polish_probe.py; the v0.10 threaded processor build; each restart file continued one cycle,
+the release finder with polishing and diagnostics, grids A16 = 16/8, A32 = 32/16, A48 = 48/24)
+Set P-grid (0057 item 3): G-8 at 400 M (g3g8.00025.rst; A16, A32) and G-12u at 400 M (g3g12u.00026.rst; A16, A32,
+A48). Set P-vac (A3's offsets, A4 S2's reproduction): V-1L4, V-1L, V-1L16 at 200 M (v1l4.00004, v1l.00005,
+v1l16.00006; A16). Known before (FP, runs D-20261124-130935-fdca920 and -140606-286a302, the tight finder on these
+dumps, read now from their probes.json): A16 masses 0.990906907, 1.000993357, 0.999797593; A32 - A16 = +1.80e-4,
++1.85e-4, +1.85e-4 at M/4, M/8, M/16.
+- PR1 (reproduction): every probe exits 0 and is found (the old restart files of V-1L4/V-1L/V-1L16 load in v0.10
+  [JUDGEMENT]); the A16 probes of G-8 and G-12u agree with the run's own polished masses extrapolated to the probe's
+  time (one step after the file) within 5e-6; the vacuum A16 probes agree with FP's tight masses within 1e-6
+  (polished vs tight 6.3e-9, finder_stop.md; the step differs between builds at round-off). Refuted if any exceeds
+  1e-5. If an old file does not load, the vacuum offsets are FP's tight values (stated so).
+- PR2 (grid): (A32 - A16)/M_AH in [+0.5e-4, +3e-4] at G-8 and at G-12u, the two within 5e-5 of each other (the
+  angular error is the surface's, not the mesh's) [JUDGEMENT from FP's +1.8e-4 on the vacuum hole]; |A48 - A32|/M_AH
+  below a third of |A32 - A16|/M_AH (the grid converges). Refuted if |A32 - A16|/M_AH > 1e-3 (then the grid is as
+  large as half of G3-G1's bins and every G3 mass is re-read on A32) or the A48 step is not smaller.
+
+### Read of G-12u and G-8-4N (tools/legs_read.py, written now, one registered processor run, one figure)
+Predictions of entry 10 (G-12u) stand: reaches 400 M within 11 card-hours; every dust removal by reason 3; >= 99
+per cent found; G3-G1 with raw bin medians in [+0.05, +0.25] per cent; e-bar_12 below e-bar_8 in at least four of
+the six 50 M windows after 100 M (refuted for the direction if e-bar_12 exceeds e-bar_8 by three standard errors in
+any). Added now:
+- Mesh error raw max over windows after 100 M of |e-bar_8 - e-bar_12| in [1e-4, 8e-4] [JUDGEMENT: P-A3's [2e-4, 8e-4]
+  for M/8 - M/16 scaled by 2/3 at first order, plus the finder's offsets]; with A3's vacuum offsets subtracted
+  (offset read at M_AH/h cells per M, linear in log cells between 4, 8, 16, held beyond 16) the sign the same in at
+  least four of six windows.
+- Slope (G3-G5 at G-12u): every window within 0.03 of s_LTB (G-8: 0.0027).
+- G-8-4N: G3-G1 holds, raw medians in [+0.05, +0.30] per cent; e-bar_4N below e-bar_N in at least four of six
+  windows after 100 M (the lead at 4N 0.55 M against 0.78 M, VERIFIER 4.1), difference in [0, 4e-4]; the rms of
+  M_AH(N) - M_AH(4N) at common search times in 50 M windows in [1e-5, 3e-4]; cost in [2.6, 4.0] (entry 11).
+- FL16 (refined M/16, unpolished, G2) beside them on t_rem <= 190 M: its bins below G-8's [JUDGEMENT], a
+  cross-check only.
