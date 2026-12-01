@@ -250,3 +250,57 @@ in the step in the tensor path; (b) a fourth-order term of 1.9e-5 on a floor of 
 scale 1e-3 the ratio at the end lies between 12 and 20, e(0.125) falls below 3e-6 and
 e(0.25) stays between 1.3e-5 and 2.3e-5. Refuted, and reading (a) stands, if the ratio
 stays below 6.
+
+## Entry 5 (06:35): outcomes of the run battery, the regression and the floor test
+
+Runs: core-20261201-133628-edb953a (T0b to T10, G, L, B; 27 runs of the processor build
+`.work/build_cpu_nt`, source of commit 01202bb), core-20261201-134705-01202bb (R, 75
+items), core-20261201-135519-fe2061b, core-20261201-140040-f9e5cf1,
+core-20261201-140129-8fa2dbc (R2, scalar-field decks), core-20261201-141852-08d810e (F).
+Figures looked at (copies in `analysis/noise_tensor/fig/`): `fig_t2_linear`,
+`fig_t3_constraints`, `fig_t8_ratio`, `fig_t9_usr`, `fig_t10_variance`, `fig_floor`,
+`fig_unit`. The `held` words of `summary.json` of the battery are those of the script as
+it ran; four of them were wrong for reasons of the script, named below, and the script
+is corrected (commit of this entry).
+
+| Test | Outcome |
+|---|---|
+| R | HELD. 75 of 75 items identical to `core-v0.10`; 180 files of ten scalar-field decks and four continued runs identical. Two driver faults on the way (a second restart block appended to `noise_ms` and `noise_power`, no mode file for `noise_ms`): both executables stopped alike, driver corrected, reruns identical. `flrw_dust_field` not run (needs a particle file) |
+| T0b | HELD: 16 of 16 files identical. (The script said "not held": it asked for more than 20 files.) |
+| T1 | At_ij 3.4e-15 and T^h_ij 2.5e-15 of their rms: HELD. gt_ij: 5.0e-10 of the rms of h: the prediction 1e-11 FAILED as written; the difference is 4.4e-16 absolute, two units of rounding of a number near one, which my prediction ignored |
+| T2 | `shells`: e = 2.9e-4 at the end, 7.6e-6 for |n|^2 <= 16; lockstep against SciPy 1.6e-4 at most, falling by 15.98: HELD. `lattice`: e at most 2.3e-5 (first dump) and 2.5e-6 from t = 2.5 on; **predictions "at most 1e-5" and "falls by 8 to 24 at the end" FAILED**: the end values of the two steps are 2.53e-6 and 6.19e-7, a ratio of 4.09 (14 to 17 while the modes enter, t <= 2). See F |
+| F | Reading (b) of entry 4 HELD, reading (a) refuted: at scale 1e-3 the end values are 2.48e-6 and 1.84e-7, ratio 13.5 (predicted 12 to 20; below 6 would have meant a second-order term of the scheme). At scale 1 the half-step run ends on 6.2e-7: a part of about 5e-7 that does not fall with the step and vanishes with the amplitude, the second-order terms of the tensor field itself. The absolute numbers I wrote into entry 4 (e(0.25) between 1.3e-5 and 2.3e-5 at the end) were the maximum over time, not the end value: FAILED as written (the script says "not held" for that reason). Before F ran, T6 was already a run in which reading (a) could have failed (16.09) |
+| T3 | Read on the eight dumps taken at equal times in all runs (the ninth, t = 4, is taken one step later in the long run than in the runs cut at t = 4; the script compared them and gave 1.6e-7, 3 per cent and 0.011 there: script fault). Odd M_i with the stencil vector: 3.9e-11 at t = 0, then 6e-10 to 1.5e-8 of rms(At)/dx: the prediction "below 1e-9" FAILED as written. With the continuum vector 1.5e-6 rising to 1e-2 at the same times, so the stencil vector removes the first-order residual by 3 to 7 orders; what remains grows while At decays [JUDGEMENT: rounding of the background terms of M_i, of order a^2; not established by a run]. Odd H against the stencil term: 6.3e-4 at t = 1, 1.9e-5 to 1.2e-6 later: HELD from t = 1 on; at t = 0 and 0.5 the odd H is 7e-14 and 1.6e-12 and differs by 3.6e-14, rounding. Even parts at half amplitude: H 0.248 to 0.251, M 0.2500 to 0.2503: HELD |
+| T4 | HELD: 1.3e-15, 6.2e-16, 1.9e-16 |
+| T5 | HELD: t = 0 fields, scalar noise fields at 7 dumps and `.modes` records identical bits; phi moved by 3.7e-7, R^NR by 9.4e-7. Even part of phi 2.5e-8 of the rms of the perturbation: the prediction "below 1e-8" FAILED by a factor 2.5 [JUDGEMENT: the perturbation of phi is itself 3e-7 of phi, so the tensor's second-order effect on the mean field shows] |
+| T6 | HELD: 16.09, order 4.01 |
+| T7 | HELD: 15 of 15 files identical after the restart |
+| T8 | HELD on 32^3 (the 64^3 processor run was dropped: 3 s per cycle at 32^3 on one core): mesh over linear ratio within 1.8e-6 for |n|^2 <= 16, 4e-4 for all shells; r of the lockstep 0.9828 to 0.9836 of 16 eps1 at crossing. The 128^3 member is in the card check |
+| T9 | Ran to t = 10.43 (the script asked for a dump after 10.4; the last is at 10.0); tensor e 2.9e-4; phi moved by 1.4e-6: HELD. The constraint records against the scalar-only twin: <|M|/[M]> up to 2.05 times (t < 1.5), <|H|/[H]> up to 7.8 times (t = 5 to 8, at 1e-12 to 1e-13). Track E's criterion of a factor 1.5 (TESTS T9 c) does NOT hold on this deck. The H part is the first-order term of the diagnostic that T3 measured; the M part is second order (T3: even, quarter at half amplitude) with tensor and scalar amplitudes comparable early (r = 0.18) [JUDGEMENT for the size of the M factor] |
+| T10 | HELD: mesh over realisation 1 - 6e-6 to 1 + 9e-7 (`lattice`), up to 1 + 1.8e-4 (`shells`); z = 0.84; P_t of the recorded shells 1.81e-11 to 1.73e-11 |
+| G | e at most 3.8e-5 with alpha_b up to 1.62: not of the order alpha_b - 1, so the lapse enters as derived; the bound 1e-5 FAILED as in T2 (same first-dump value) |
+| L | HELD: 2.8e-5 at levels 1 and 2 |
+| B | HELD: identical bits, also at t = 2 |
+| K | pending: queue entry q0136 (`core-nt-card`), waiting behind other owners' entries since 05:47 |
+
+What Track E's SPEC and TESTS get from this (posted): (1) SPEC 6.3 [TO VERIFY] confirmed
+by reading and by T2/T3; (2) T9 (c) does not hold as written, with the reason; (3) T2 (a)
+with `shells` gives 2.9e-4 on 32^3 at k dx = pi/2 at the top shell, as its own estimate
+says, so its bound 1e-4 holds only against the lattice reference; (4) the two mode files
+differ by a phase per shell and, in the inflection case, by 3e-5 in h'/h.
+
+Not done in this session: the card check (queued); MPI and refined-mesh stops are not
+exercised by a run; options listed in section 9 of the interface text.
+
+## Handoff (for a session with no memory)
+
+- Branch `core/noise-tensor` in `wt/core-s7`, pushed. Executables:
+  `scratch/core/exe/core_noise-tensor/{athena_gpu,athena_cpu}` with COMMIT, SHA256SUMS,
+  READY, examples.
+- Card check q0136: when `harness/bin/nrpic-queue show q0136` gives a run id, close it
+  (`harness/bin/nrpic-run finish <id>`), then
+  `harness/bin/nrpic-run submit --kind scouting --gate G2 --purpose "noise-tensor K: card check read" --launcher local --cores 2 -- python3 tracks/core/analysis/noise_tensor/t_card.py '$NRPIC_RUN_DIR' --card /data/haiyangw/nrpic/scratch/core/<id> --cpu /data/haiyangw/nrpic/scratch/core/core-20261201-133628-edb953a`
+  and judge K1 to K4 of entry 3 (look at `fig_t8_ratio_128`, `fig_t9_usr_128`). If it was
+  preempted: `harness/bin/nrpic-queue retry q0136`.
+- Merge into `core/nrpic`: the lines touched in shared files are listed in
+  `tracks/core/interfaces/CHANGELOG-v0.11-draft.md`.

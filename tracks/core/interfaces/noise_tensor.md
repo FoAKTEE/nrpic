@@ -23,7 +23,7 @@ and every output has the bytes of `core-v0.10`.
 
 | Option | Default | Meaning |
 |---|---|---|
-| `noise_tensor` | false | the tensor sector; needs `noise = mukhanov_sasaki`, a uniform mesh, one rank (otherwise the run stops with a message that names the option) |
+| `noise_tensor` | false | the tensor sector; needs `noise = mukhanov_sasaki` and a uniform mesh (otherwise the run stops with a message that names the option), and one MPI rank (on several ranks the scalar field itself stops the run, `scalar_field.cpp:68`, before the option is read) |
 | `noise_tensor_mode_file` | required when on | text rows `|n|^2  Re h  Im h  Re dh/dtau  Im dh/dtau` for every shell of the mode set at the start, `#` comments; code units (section 4); written by `python/nrpic/sf_tensor.py` (`code_modes`, `write_mode_file`; driver `tracks/core/analysis/noise_tensor/make_modes.py`) |
 | `noise_tensor_scale` | 1.0 | factor on the tensor mode functions, so on the slice and on the kick (amplitude scans, sign flips). 0: no tensor field is formed, the slice and the right-hand sides are untouched (the lockstep carries zeros) |
 | `noise_kick_tensor` | true | false: the tensor part of the slice without the kick (control; the mode functions are still integrated) |
@@ -168,3 +168,69 @@ keep their layout.
   file; `reference`: SciPy integration of background and mode functions.
 - In-run: `<basename>.sf.tens.hst` (section 5); the power per shell on the mesh is not
   computed in the run.
+
+## 7. What is tested (processors; card check pending, section 9)
+
+Runs of `tracks/core/analysis/noise_tensor/` (32^3 cells, `noise_nmax2 = 64`, 1054 modes,
+quadratic deck unless said); predictions and outcomes with the failed predictions:
+`tracks/core/JOURNAL-noise-tensor.md`, entries 2 to 5. Figures: `analysis/noise_tensor/
+fig/`. "e" = rms over modes and polarisations of the difference between the TT
+coefficients of gt_ij on the mesh and L^(-3/2) W h beta of the run's own record, over
+the rms of the latter.
+
+| Statement | Evidence |
+|---|---|
+| Option absent: the bytes of `core-v0.10` | run core-20261201-134705-01202bb: 75 of 75 items of `analysis/release/regress_v04.py` identical; runs core-20261201-135519-fe2061b, core-20261201-140040-f9e5cf1, core-20261201-140129-8fa2dbc: 180 output files of ten scalar-field decks and four continued runs identical (`flrw_dust_field` not run: it needs a particle file) |
+| `noise_tensor = true` with `noise_tensor_scale = 0`: the scalar outputs of the run without the option | run core-20261201-133628-edb953a (T0b): 16 of 16 files identical (history, constraint record, 7 dumps, 7 mode records); the option adds `.tmodes` and `.sf.tens.hst` |
+| Scalar draws and scalar fields unchanged by the tensor sector | same run (T5): phi, Pi, chi, K at t = 0 and the six scalar noise fields at 7 dumps identical bits, `.modes` records identical; at t = 6 phi differs by 3.7e-7 of the rms of its perturbation (even part 2.5e-8), R^NR per mode by 9.4e-7 |
+| Slice and kick field are the stated ones | same run (T1): At_ij within 3.4e-15 and T^h_ij within 2.5e-15 of their rms against the Python synthesis (own basis rule, own draws, record); gt_ij within 4.4e-16 absolute (5.0e-10 of the rms of h: rounding of a number near one) |
+| Polarisation tensors, extraction | run core-20261201-133623-bba6f13: identities within 2.9e-15 for 548958 modes and four stencils; TT amplitudes of analytic fields recovered to 3.0e-15, a field without TT part has 1.2e-32 of its power in the TT part, sum rules 2.2e-16 |
+| Mode file, normalisation with the Planck mass | runs core-20261201-133130-931d084, core-20261201-133625-7e352d2: exact de Sitter to 2.5e-11; r of the mode functions = 0.9828 to 0.9836 of 16 eps1 at crossing (quadratic); P_t = 0.989 to 0.996 of 2 H^2/pi^2 at crossing (both cases); against Track E's independent files |h| and h'/h within 2.6e-7 and 6.2e-7 (quadratic), 8.2e-6 and 3.3e-5 (inflection; the references start the modes at different times) |
+| Linear regime, tensor only: the mesh follows W h | T2: `lattice` e at most 2.3e-5 during entry and 2.5e-6 from t = 2.5 on at Courant 0.25, falling by 14 to 17 on halving the step while the modes enter; `shells` 2.9e-4 at the end (dispersion of the top shells), 7.6e-6 for |n|^2 <= 16; lockstep h against SciPy 1.6e-4 at Courant 0.25, falling by 16.0. Run core-20261201-141852-08d810e (F): at scale 1e-3 the end value falls by 13.5 on halving (2.48e-6 to 1.84e-7); at scale 1 it ends on 6.2e-7, a floor of second order in the amplitude |
+| Power on the mesh, sampling | T10: mesh <gtTF gtTF> over the realisation's own sum within 6e-6 (`lattice`) and 1.8e-4 (`shells`) after t = 1; realisation 0.84 sampling standard deviations above the expectation; linear P_t of the four recorded shells 1.81e-11 to 1.73e-11 (2 (H*/Mpl)^2/pi^2 = 1.82e-11) |
+| Constraints | T3 (runs at scale 1, -1, 1/2, -1/2, 0; dumps at equal times): odd part of M_i at most 1.5e-8 of rms(At)/dx (3.9e-11 at t = 0), with `noise_projector = continuum` 1.5e-6 rising to 1e-2; odd part of H equals chi_b IFFT[sum_a (kappa_a^2 - qq_a^2) gt_aa] within 6.3e-4 from t = 1 on (within 3.6e-14 absolute before); even parts at half amplitude 0.248 to 0.251 (H) and 0.2500 to 0.2503 (M) of those at full amplitude |
+| Unit determinant, trace-free, transverse | T4: |det gt - 1| <= 1.3e-15, |gt^ij At_ij| <= 6.2e-16 max|At|, non-TT part of the odd part of gt 1.9e-16 of its power |
+| Order in the step | T6 (scalar + tensor, Courant 0.25, 0.125, 0.0625, t = 4): differences of the tensor coefficients fall by 16.09 (order 4.01) |
+| Exact restart | T7: straight run to t = 3 against the run continued from the restart file of cycle 30: 15 of 15 files identical (dumps, `.modes`, `.tmodes`, tails of the three records) |
+| Tensor-to-scalar ratio of the quadratic deck | T8 (32^3, t = 6): mesh Delta[h^TT]/Delta[R^NR] per shell over the realisation's linear ratio within 1.8e-6 for |n|^2 <= 16 and 4e-4 for all 54 shells; lockstep ratio 0.175 to 0.183 = 0.9828 to 0.9836 of 16 eps1 at crossing |
+| Inflection deck with both sectors | T9 (32^3, t = 10.43, against the scalar-only twin): runs to the end; tensor e 2.9e-4 at the end (7.6e-6 for |n|^2 <= 16); phi moved by at most 1.4e-6 of the rms of its perturbation; <|M|/[M]> up to 2.05 times and <|H|/[H]> up to 7.8 times the twin's (section 8) |
+| Lapse that is not geodesic | G (`lapse_harmonic = 0.05`, alpha_b reaches 1.62 at t = 2.6, tensor only, `lattice`): e at most 3.8e-5, as with alpha = 1 |
+| Levels 1 and 2 | L (scalar + tensor, `lattice`, t = 2): both run, e at most 2.8e-5 |
+| MeshBlock division | B: one MeshBlock against eight: gt_ij and At_ij identical bits at t = 0 and t = 2 |
+| Cost on a processor | 32^3, 122 steps: 335.5 s with both sectors against 331.7 s scalar only (one core, with dumps) |
+
+## 8. Properties a user should know
+
+- **The Hamiltonian-constraint diagnostic has a first-order term with tensors.**
+  `Z4c::ADMConstraints` takes mixed second derivatives as products of first differences
+  and diagonal ones as second differences, so a field transverse to the stencil vector
+  leaves R_lin = sum_a (kappa_a^2 - qq_a^2) h_aa (test T3: measured equal to this
+  within 6.3e-4). It is a truncation error of the diagnostic (sixth order at fixed k, 11
+  per cent of k^2 h at k dx = pi/2 on an axis), not of the evolution: Z4c's own Ricci
+  scalar has no such term and Theta is not sourced by it. In `.sf.con.hst` it lifts
+  <|H|/[H]> where the scalar part is at its second-order level (inflection deck: up to
+  7.8 times the scalar-only record, at values of 1e-12 to 1e-13).
+- **Second-order terms.** <|M|/[M]> of a run with both sectors is up to twice the
+  scalar-only one early on (tensor and scalar amplitudes are comparable there, r = 0.18);
+  the tensor-only even parts scale with the square of the amplitude (T3).
+- **With `shells` the mesh field is not W h_q at the top shells**: the mesh evolves with
+  the stencil k^2 (2.9e-4 rms on 32^3 with k_max/dk = 8); `lattice` removes it.
+- A mode file fixes the mode functions up to a constant phase per shell; realisations
+  agree cell by cell only between runs that read the same file.
+
+## 9. Not done, not tested
+
+- Card runs: one queue entry `core-nt-card` (q0136, list `analysis/noise_tensor/
+  card.list`, reader `t_card.py`, prediction K in journal entry 3): card against processor,
+  scale 0 on the card, quadratic and inflection decks at 128^3 with both sectors, cost.
+  Pending at the time of writing.
+- A tensor mode equation with local coefficients (level 2): not implemented.
+- Refined meshes and several MPI ranks: the option stops (uniform-mesh message of this
+  module: not exercised by a run; ranks: the scalar field's own stop).
+- Not exercised by a run: `noise_kick_tensor = false`, `<problem> slice_window = false`
+  with tensors, `noise_background_eq = evolved`, `noise_level2_background = friedmann`,
+  `nghost` 2 and 3 in the code (the Python identities cover them), the tensor sector with
+  `noise_level = 2` beyond t = 2.
+- The scalar-induced tensor power of a scalar-only run: the reader exists
+  (`tt_power`), no run was analysed here (Track E's audit plans it on existing dumps).
+- The power per shell on the mesh inside the run.
