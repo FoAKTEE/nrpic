@@ -108,3 +108,19 @@ measure the real-space variance and the spectrum with the two estimators.
   dk (tested with two box sizes). Refuted if the ratio depends on N or dk beyond scatter.
 - NC3: the round-trip estimator returns `|f_k|^2` (ratio 1 in every bin) for all three draws; the
   fixed estimator returns 1 for A_correct and 15.75 for A_881.
+
+## Entry 2 (2026-12-01T14:45Z): outcome of NC, run E-20261201-144142-7ca0542
+
+- NC1 held: A_correct gives `<f^2>/sigma^2_target` = 1.058 +- 0.068 (N=32), 0.985 +- 0.021
+  (N=64), 1.029 +- 0.045 (N=128), 8 seeds each (sem); the fixed estimator returns 1.02, 1.000,
+  1.006 of the input spectrum (mean over bins).
+- NC2 held: A_881 gives 16.67 +- 1.08, 15.51 +- 0.34, 16.21 +- 0.70 (predicted 15.75); A_880 gives
+  262 +- 17, 244 +- 5, 255 +- 11 (predicted (2pi)^3 = 248). The N = 64 values are the same to all
+  digits for dk = 1e-3 and dk = 0.37 (same seeds): the ratio does not depend on the box size.
+- NC3 FAILED as run, through a defect of my script, not of the physics: the "round-trip"
+  estimator returned N^3 (33468 at N=32, 2.6e5 at 64, 2.1e6 at 128) for all three draws. Cause:
+  `RFFTN{f} = A N^3 f_k s_k`, so the inverse of the generator is `|RFFTN{f}|^2/(N^6 A^2)`, not
+  `/(N^3 A^2)` as I wrote in entry 1 and in the script. The N^3 is the same for the three draws,
+  which already shows the A-independence the prediction was about; corrected the formula
+  (`N ** 6`) and rerun below. The fixed estimator gives 1, 15.7-16.1, 248-253 for the three draws,
+  as predicted.

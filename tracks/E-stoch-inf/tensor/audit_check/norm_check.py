@@ -16,7 +16,7 @@ with IRFFTN unnormalised (RFFTN{IRFFTN} = N^3). Three prefactors:
 Measured: real-space variance against sigma^2 = (dk/2pi)^3 sum_k |f_k|^2 (the lattice form of
 int d^3k/(2pi)^3 |f_k|^2), and the binned spectrum with two estimators:
     'fixed'      |f_k|^2_est = L^3 |N^{-3} RFFTN{f}|^2   (continuum definition, independent of A)
-    'round-trip' |f_k|^2_est = |RFFTN{f}|^2 / (N^3 A^2)   (inverse of the generator with its A)
+    'round-trip' |f_k|^2_est = |RFFTN{f}|^2 / (N^6 A^2)   (inverse of the generator with its A)
 
 Writes results.json and a figure into the output directory. Standard numpy only.
 """
@@ -84,11 +84,11 @@ def run(N, dk, delta0, seeds, kmax_frac=0.25):
             white = rng.standard_normal((N, N, N))
             sk = np.fft.rfftn(white) / N ** 1.5
             # unnormalised IRFFTN = numpy irfftn * N^3
-            f = a * np.fft.irfftn(fk * sk, s=(N, N, N)) * N ** 3
+            f = a * np.fft.irfftn(fk * sk, s=(N, N, N), axes=(0, 1, 2)) * N ** 3
             var.append(float(np.mean(f ** 2) - np.mean(f) ** 2))
             F = np.fft.rfftn(f)
             est_fixed = L ** 3 * np.abs(F / N ** 3) ** 2
-            est_rt = np.abs(F) ** 2 / (N ** 3 * a ** 2)
+            est_rt = np.abs(F) ** 2 / (N ** 6 * a ** 2)
             for b in range(1, nb):
                 sel = mask & (shell == b)
                 ww = np.broadcast_to(w, k.shape)[sel]
