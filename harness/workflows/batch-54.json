@@ -1,0 +1,25 @@
+{
+ "name": "54 (2026-12-01, G3 of Track E)",
+ "what": "Track E's lead corrects its G3 package after the fresh verifier and queues the mesh set; then the independent gate review of G3",
+ "note": "Release core-v0.11 is on main (tensor stochastic sources of inflation). Rulings: coord/DECISIONS/0057 to 0065 (0065 is new: read it first). The addendum G2T of Track E is signed with reservations for the first-order tensor capability only (tag stage/E-stoch-inf/G2T-pass-20261201). The cards give this program about one card-hour per hour and every place in Slurm is held by a chain: an entry may wait half a day; decision 0064 item 6 limits chains per owner. DISK: /data has about 6.5 TB free: state the disk a run writes; delete nothing. Sessions do not publish artifacts. Prediction before every run; figures made by registered scripts and looked at; every number with its run id; at most 6 cores; card runs through nrpic-queue only, at most five jobs of the account in Slurm. For the gate reviewer of G3: the fresh verifier's report is tracks/E-stoch-inf/stage/G3/verifier/VERIFIER.md; decision 0065 item 4 says what is excluded from what the gate signs (any statement on the variance); judge whether what remains (the tail statistics of the curvature perturbation in ultra slow roll against the one-patch reference, on one seed set, one mesh of 128 cells, one box, one window, geodesic slicing) is a science result that gate G3 can sign, with which reservations, and what gate G4 (a paper) would still need.",
+ "stages": [
+  [
+   0
+  ],
+  [
+   1
+  ]
+ ],
+ "items": [
+  {
+   "type": "lead",
+   "owner": "E-stoch-inf",
+   "extra": "Extra for this session (about sixty minutes; the gate review of G3 starts when you end, so commit and push the package corrections FIRST). Decision 0065. (1) G3 package, from the fresh verifier's requests (stage/G3/verifier/VERIFIER.md; a helper: commit what it left, push): state the mesh dependence (the box variance against its own lattice sum falls by 5.5e-4 from 128 to 160 cells at fixed random numbers, run E-20261201-233212-8685893) beside (V) and R39 in EVIDENCE.md, OPEN.md and the note; qualify the note's sentence that the lattice variance lies within the coarse-graining dependence of the reference (it holds only for the composite reference); ledger row 163 names its lattice sum; 'at most one per cent' becomes 1.1; (V) is stated as failed as written with NO statement on agreement, disagreement or cause, and the three steps that must come first (a mesh limit, the reference's limit of vanishing coarse-graining width, an account of each side's deviation from the common lattice sum) listed in OPEN.md; regenerate the stage report; compile the note, read the pages. (2) Queue the paired mesh set ruled in 0065 item 4(b) (four seeds at 128, 160 and 192 cells, both signs; prediction first; priority 2; card-hours and disk in the journal line). (3) G2T is signed: record it (STATUS, stage/G2T: add an OPEN.md with the carried items T9, T8(b), T6's second clause, the six points of decision 0065 item 3 with who owes each); apply the reviewer's refinements of the claim list; bring the note's tensor section up to date (decision 0065 item 5). (4) For decision 0065 item 3: post to core the path of the measured momentum-constraint field the derivation must predict cell by cell (the member U32TO of run E-20261201-211309-cf82fa8) with its reader. Records, commit, push."
+  },
+  {
+   "type": "gate",
+   "owner": "E-stoch-inf",
+   "gate": "G3"
+  }
+ ]
+}
