@@ -255,3 +255,13 @@ E-20261201-153133-f431df9 (to be confirmed inside the registered u3 run).
   (induced tensors, tensor-scalar cross terms, constraint ratios against a scalar twin) are not supported. A record
   ratio against a scalar-only twin is not a property of the tensor sector: it grows as the mesh removes the twin's
   truncation error.
+
+## Entry 11 (14:14 PST): close of the package
+
+VERIFIER.md written (verdicts beside the lead's, amendments, item (3), claim and no-claim lists, what a gate reviewer
+should read first, requests). Not done: T0, T2 (on the checker's runs), T5, T6, T7, T8(b), T9(a, b, d) not
+recomputed; no card time used (task: 0 card-hours). My failed predictions, on record above: P1c second half (my
+S_h with the wrong eps2 sign), W3/T10 with the continuum sum (1.8e-4), entry 5 (card low shells 1.6e-4 > 1e-4; card
+variance 3.7e-3 > 5e-4), P3e second half (the scalar-only M is truncation-dominated on 32^3), P3f (mode set does not
+raise the ratio). Disk written: 4.0 GB in E-20261201-211309-cf82fa8 (could go after acceptance), under 1 MB in each
+analysis run. No local run writes into the worktree.
