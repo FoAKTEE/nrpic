@@ -1690,3 +1690,50 @@ C-20261128-020724-14139b1 and -3fb58bb; 208 s per seed there).
   seed reports a sample whose kinetic and potential sums differ from seed 1's by less than 0.5 per
   cent. Refuted: a table that differs from seed 1's (then the decks of seeds 2, 3 do not run the
   same model), or a sum off by more than 1 per cent.
+
+## 2026-12-01T12:46Z  batch 46: first offline cases on mesh B read; predictions OB.6-OB.7 (follow-up), AD.0-AD.2 (ADM mass in shells), G2.F (one G2 restart file)
+
+Read so far (run C-20261201-123803-2294019, still running): case a at 290 M reproduces the in-run
+row (area mass 0.87141143 against 0.87141122, both reason 6: iteration limit without convergence of
+the mass): OB.1 HOLDS (2e-7, card against processor build). Seen in the in-run status file of q0117
+while checking OB.1 (not predicted): the in-run finder (lmax 4) finds the surface at every search
+from 189 to 271 M (83 in a row; area mass 0.486 -> 0.877), then fails with reason 6 at 317 of the
+remaining 328 searches (found ones scattered to 450 M). So t_H + 100 = 289 M lies in the failing
+stretch on mesh B, and g4, g8, g12 at 290 M also end with reason 6 (area masses 0.873, 0.900, 0.928;
+column 16 0.102, 0.180, 0.142): the flow does not converge at 290 M on any grid read so far.
+
+Follow-up (a second registered run of offline_grid.sh once the first ends; an option OFF_EXTRA for
+parameters added to every case is added to the script after the first run has ended):
+- OB.6 at 270 M (cc.00029, the last restart file inside the found stretch, t_H + 81) case a
+  reproduces the in-run found surface (area mass within 1e-6 of the 270 M row), and every grid lmax
+  4-28 converges (found or reason 7 with the mass rule met); the area mass rises with lmax with
+  lmax 16 minus lmax 4 in [0.04, 0.10]. Refuted: finer grids fail with reason 6 where lmax 4 converges.
+- OB.7 at 290 M with flow_iterations_0 = 2000 the flow converges at lmax 4 and 16 (found or reason
+  7), lmax 4 within 2e-3 of 0.8714. Refuted: reason 6 again (then the flow oscillates on this slice
+  instead of being slow, and mesh B's horizon cannot be read after 272 M with this finder: to core).
+
+ADM mass in shells (new `longruns/scripts/adm_shell.py`, `adm_dump.sh`; core's route): G3A-60
+(mesh A) restart files cc.00000 (t = 0) and cc.00040 (340 M), one cycle each with a double-precision
+dump of the ADM variables; shells at R = 25, 50, 100, 200 M, width +-R/4.
+- AD.0 self-test (synthetic psi = 1 + M/2r, 8 M cells): M_psi = M within 1e-3 at R >= 50;
+  flat-index ADM flux = M (1 + M/2R)^3 within 1.5e-3 at R >= 50 (development run gave 1.0003 for
+  the extrapolated M_inf; the registered run repeats it).
+- AD.1 at t = 0 (conformally flat, time-symmetric table data, table header M_ADM = 1.0): M_psi at
+  R = 50-200 within 1e-2 of 1, and M_inf of the flux within 1e-2 of 1. Refuted: off by more than
+  2e-2 (then the dump route, the reader or the table's M_ADM is wrong; nothing at 340 M is read).
+- AD.2 at 340 M: the shells at 25-100 M give a mass within [0.97, 1.01] and within 0.02 of each
+  other (rest mass escaped 0.2 per cent; gauge pulse of the collapse may still cross R = 200 M at
+  340 M, so 200 M is reported, not judged). Against the area mass of the converged grid (0.977 at
+  lmax 16, about 0.986 extrapolated): M_ADM(340) - m_A in [0.005, 0.03]. Refuted: M_ADM below
+  the area mass (impossible for a horizon inside the shell by the Penrose inequality, so a defect of
+  the route) or above 1.01 (energy gained).
+
+G2 (ruling 0057 item 3): no number of the G2 package is a horizon mass (stage/G2/CHECKLIST.md,
+RERUN.md: every t_c is the lapse marker; no G2 run carried the finder, C-20261125-160207-05b6db1),
+so the ruling touches none of them. One G2 restart file exists for an offline repeat: N6b344
+(C-20261125-224959-d1d4494, 0.344 at N = 1e6, M/8, core-v0.6 card build, t_c 252.31 M).
+- G2.F the finder (deck settings of G3A plus a start scan) on its restart file nearest t_c + 100 M
+  finds a trapped surface at lmax 4 and at lmax 16; area mass at lmax 16 above lmax 4 by 0.03-0.10.
+  Refuted: no trapped surface on either grid (then the G2 "collapse" reading of the marker has no
+  horizon behind it on this slice), or a restart file of core-v0.6 that the v0.10 build cannot read
+  (then recorded, not a failure of G2).
