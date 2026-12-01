@@ -98,3 +98,10 @@ registered pass (recompute.py) and is the yardstick for "are the errors of (V) r
   as a remark, not a defect.
 - Correction of entry 2: the standard error over 128 pairs of the mean variance ratio is 0.00389/sqrt(128) =
   0.00034, not 0.00344.
+- E-20261201-232614-f6fff2d (smoke, seeds 20262000-20262001, eight boxes): completed in 63 s. First readings:
+  inventory 370 member logs, 330 complete, 128 level-0 and 16 level-2 complete pairs, 23 members complete more than
+  once (re-queued jobs); the final dumps of every doubled member have equal sha256 in the runs' own sha256sums.txt
+  (23 of 23), so which copy is read does not matter. DOP853 spot check at most 1.8e-11 (V-P3 bar 1e-9); my zeta
+  against the track's saved float32 zeta of b000, m000, b001, m001: max 1.20e-7, rms 1.26e-8 (V-P4 bar 2e-7). The
+  level-2 boxes found no saved zeta of the track (the reading B writes per card run in subdirectories: the index now
+  reads those too). The full pass follows (all 144 seeds, 5 processes).

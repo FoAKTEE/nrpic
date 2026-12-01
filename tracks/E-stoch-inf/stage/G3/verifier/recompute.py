@@ -78,7 +78,7 @@ def deck_params(member):
 def track_zeta_index():
     """{member dir: path of the track's saved zeta}, from the per-box json of the track's readings."""
     idx = {}
-    for js in glob.glob(f"{SCR}/E-*/*.json"):
+    for js in glob.glob(f"{SCR}/E-*/*.json") + glob.glob(f"{SCR}/E-*/E-*/*.json"):
         base = os.path.basename(js)[:-5]
         npy = os.path.join(os.path.dirname(js), base + "_zeta.npy")
         if not os.path.exists(npy):
@@ -140,7 +140,7 @@ def box(member, par, bgc, nspot, rng, tzidx):
     out["means"] = dict(phi=float(phi.mean()), Pi=float(Pi.mean()), K=float(K.mean()), chi=float(chi.mean()))
     out["corr_zeta_R"] = float(np.corrcoef(z, R)[0, 1])
     out["hist_zeta"] = np.histogram(z / np.sqrt(out["zeta"]["var"]), EDGES)[0].tolist()
-    tz = tzidx.get(os.path.normpath(member["dir"]), [])
+    tz = [p for d in member.get("alt_dirs", [member["dir"]]) for p in tzidx.get(os.path.normpath(d), [])]
     if tz:
         zt = np.load(tz[0]).astype(float).ravel()
         dz = z - (zt - zt.mean())
@@ -245,8 +245,9 @@ def main():
         for lev in (0, 2):
             for sc, sg in ((1.0, "+"), (-1.0, "-")):
                 g = groups.get((s, lev, sc))
-                if g:
-                    mm[f"L{lev}{sg}"] = sorted(g, key=lambda x: x["dir"])[0]
+                if g:   # duplicates have identical dumps (checksums, journal entry 4); the first is read
+                    gs = sorted(g, key=lambda x: x["dir"])
+                    mm[f"L{lev}{sg}"] = dict(gs[0], alt_dirs=[x["dir"] for x in gs])
         nspot = {k: (a.spot_big if big.get(s) == k else a.spot) for k in mm}
         tasks.append((s, mm, bgc, nspot, a.out, tzidx))
     if a.only:
