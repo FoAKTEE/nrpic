@@ -5,7 +5,9 @@ most --workers cores, each case in <outdir>/<group>/<case>/.
   python3 mf_runs.py <outdir> [--exe PATH] [--workers N] group [group ...]
 
 Groups: w (wave, T1), a (de Sitter, T2 and T3), b (spectator, T4), c (two rolling fields,
-T5 and T6), d (step convergence, T7), e (restart and tensor sector, T8 and T9).
+T5 and T6), d (step convergence, T7), e (restart and tensor sector, T8 and T9), f
+(potentials and level 1, T10 and T11), s (stops, T12), g (discriminating runs of journal
+entry 5).
 """
 import concurrent.futures
 import json
@@ -43,6 +45,9 @@ B_COMMON = ["time/tlim=5.0", "scalar_field/dump_dt=0.5", "scalar_field/hist_dcyc
 W2 = ["time/tlim=0.5", "scalar_field/dump_dt=0.5", "scalar_field/hist_dcycle=0"]
 W1 = ["time/tlim=0.5", "scalar_field/dump_dt=0.5", "scalar_field/hist_dcycle=0"]
 
+SR36 = [mf("sr_stochastic_modes.txt"), "time/tlim=4.5", "scalar_field/dump_dt=0.5",
+        "scalar_field/hist_dcycle=4", "scalar_field/con_dcycle=4",
+        "scalar_field/noise_nmax2=36"]
 HOM = mesh(8) + ["time/tlim=2.0", "time/cfl_number=0.05", "scalar_field/dump_dt=2.0",
                  "scalar_field/hist_dcycle=0", "problem/amp=0.0", "problem/amp_2=0.0",
                  "problem/phi0=1.0", "problem/phi0_2=0.5"]
@@ -98,6 +103,17 @@ GROUPS = {
                             "scalar_field/table_file_2=@OUT@/f/table_m3.txt"]),
         ("lev0", DQ, [DQM, "time/tlim=1.0"]),
         ("lev1", DQ, [DQM, "time/tlim=1.0", "scalar_field/noise_level=1"]),
+    ],
+    # discriminating runs of journal entry 5: large spectator scales, the fourth run of
+    # the even parts, the single-field release path with both signs
+    "g": [
+        ("sp100", SP, B_COMMON + [mf("mf_spectator_modes.txt"),
+                                  "scalar_field/noise_mode_scale_2=100.0"]),
+        ("sp200", SP, B_COMMON + [mf("mf_spectator_modes.txt"),
+                                  "scalar_field/noise_mode_scale_2=200.0"]),
+        ("hm", DQ, [DQM, "time/tlim=4.5", "scalar_field/noise_mode_scale=-0.5"]),
+        ("sr_p", SR, SR36),
+        ("sr_m", SR, SR36 + ["scalar_field/noise_mode_scale=-1.0"]),
     ],
     "s": [
         ("bc", KG2, ["mesh/ix1_bc=outflow", "mesh/ox1_bc=outflow", "time/nlim=1"]),

@@ -624,12 +624,83 @@ def t9(runs, out):
     return res
 
 
+# ------------------------------------------- T10 potentials, T11 level 1, T12 stops
+def t10(runs, out):
+    from scipy.integrate import solve_ivp
+    base = os.path.join(runs, "f")
+    specs = dict(quad=(None, 0.0), bil=("bilinear", 4.0), biq=("biquadratic", 3.0),
+                 tab=(None, 0.0))
+    res = {}
+    fig, ax = plt.subplots(figsize=(4.8, 3.4), constrained_layout=True)
+    for case, (vint, g) in specs.items():
+        pot = sm.Potential([("quadratic", dict(mass=5.0)), ("quadratic", dict(mass=3.0))],
+                           vint=vint, g={(1, 2): g})
+        d = sf.read_dump(dumps(os.path.join(base, case), "mfkg")[-1])
+        sol = solve_ivp(lambda t, y: np.concatenate([y[2:], -pot.dv(y[:2])]),
+                        (0.0, d["time"]), [1.0, 0.5, 0.0, 0.0], method="DOP853",
+                        rtol=1e-12, atol=1e-14, dense_output=True)
+        ref = sol.y[:, -1]
+        got = np.array([d["fields"][v].mean() for v in ("phi", "phi2", "Pi", "Pi2")])
+        scale = np.array([1.0, 1.0, 5.0, 5.0])
+        res[case] = dict(time=d["time"], mesh=got.tolist(), scipy=ref.tolist(),
+                         err=float(np.max(np.abs(got - ref)/scale)),
+                         spread=float(max(np.ptp(d["fields"][v])
+                                          for v in ("phi", "phi2", "Pi", "Pi2"))))
+        tt = np.linspace(0.0, d["time"], 400)
+        ln, = ax.plot(tt, sol.sol(tt)[1], "-", lw=0.8, label=case)
+        ax.plot([d["time"]], [got[1]], "o", ms=4, color=ln.get_color())
+    a, b = (sf.read_dump(dumps(os.path.join(base, c), "mfkg")[-1])["fields"]
+            for c in ("tab", "quad"))
+    res["table_vs_closed"] = float(max(np.abs(a[v] - b[v]).max()
+                                       for v in ("phi", "phi2", "Pi", "Pi2")))
+    ax.set_xlabel(r"$t$")
+    ax.set_ylabel(r"$\phi_2$ (line: SciPy, point: mesh mean at the end)")
+    ax.legend(fontsize=6)
+    save(fig, out, "fig_t10_potentials")
+    return res
+
+
+def t11(runs, out):
+    base = os.path.join(runs, "f")
+    f0, f1 = (dumps(os.path.join(base, c), "mfdq") for c in ("lev0", "lev1"))
+    res = dict(times=[], diff={v: [] for v in ("phi", "Pi", "phi2", "Pi2")})
+    for a, b in zip(f0, f1):
+        A, B = sf.read_dump(a), sf.read_dump(b)
+        res["times"].append(A["time"])
+        for v in res["diff"]:
+            res["diff"][v].append(float(np.sqrt(np.mean((A["fields"][v] - B["fields"][v])**2))
+                                        / np.std(A["fields"][v])))
+    res["max"] = {v: float(max(x)) for v, x in res["diff"].items()}
+    fig, ax = plt.subplots(figsize=(4.6, 3.3), constrained_layout=True)
+    for v, x in res["diff"].items():
+        ax.semilogy(res["times"][1:], np.maximum(x[1:], 1e-17), "o-", ms=3, label=v)
+    ax.set_xlabel(r"$t$ [$1/H_0$]")
+    ax.set_ylabel("level 1 vs level 0: rms difference / rms perturbation")
+    ax.legend(fontsize=6)
+    save(fig, out, "fig_t11_level1")
+    return res
+
+
+def t12(runs, out):
+    res = {}
+    info = json.load(open(glob.glob(os.path.join(runs, "runs_*s*.json"))[0]))
+    status = {os.path.basename(r["dir"]): r["status"] for r in info["results"]
+              if os.sep + "s" + os.sep in r["dir"]}
+    for case in ("bc", "level2", "power", "plane"):
+        log = open(os.path.join(runs, "s", case, "athena.log")).read()
+        i = log.find("### FATAL")
+        res[case] = dict(status=status.get(case),
+                         message=" ".join(log[i:].split())[:220] if i >= 0 else None)
+    return res
+
+
 def main():
     out = sys.argv[1]
     runs = sys.argv[sys.argv.index("--runs") + 1]
     tests = [a for a in sys.argv[2:] if a.startswith("t")]
     os.makedirs(out, exist_ok=True)
-    table = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t7=t7, t8=t8, t9=t9)
+    table = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t7=t7, t8=t8, t9=t9, t10=t10,
+                 t11=t11, t12=t12)
     res = {}
     for t in tests:
         res[t] = table[t](runs, out)

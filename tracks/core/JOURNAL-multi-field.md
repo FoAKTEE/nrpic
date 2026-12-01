@@ -355,3 +355,51 @@ the registered reading follows and is the one that counts).
   message that names the reason: a non-periodic face; `noise_level = 2`; `noise = power`;
   `id = plane`. Not exercised by a run: a refined mesh (the message exists), several MPI
   ranks (the constructor of the single field stops there; no MPI build was made here).
+
+## Entry 5 (09:55): what the trial readings showed, and three discriminating runs
+
+The reader was run by hand on the finished cases of T2 to T6 while T7 to T9 still ran
+(unregistered; the registered reading at the end gives the numbers of record). Four of
+my predictions do not hold as written. Before the registered reading, the explanations I
+believe and the runs in which each could fail:
+
+1. T4, second order of the inflaton sector: (D - B)/(C - B) is 4.000 for K and chi but
+   2.0 to 3.9 for phi and Pi. The differences C - B of phi are about 1e-14 absolute, the
+   rounding of a number of order one after a few hundred stages [JUDGEMENT: rounding, not
+   a term linear in the spectator]. Discriminating runs: spectator scales 100 and 200
+   (the differences grow by 1e4 and 4e4 and leave the rounding; the spectator stays at
+   5e-5, perturbative). Prediction: (scale 200 - B)/(scale 100 - B) = 4 within 5 per cent
+   for phi, Pi, K, chi at every dump with t >= 0.5. Refuted (ratio near 2) if a part of
+   the spectator's sources entered the inflaton sector at first order.
+2. T4, M2 at every shell: 7.6e-3 against 5e-3 for the continuum reference on the 32^3
+   deck with nmax2 = 64 (k h = pi/2 at the top shell); 1.6e-4 for |n| <= 4 holds
+   [JUDGEMENT: the dispersion of the mesh stencil, as for the single field and the tensor
+   sector]. Check that could fail: the spectator against my lattice response (k^2 of the
+   mesh operator) must agree to 3e-4 at every dump and shell-by-shell power to 1e-3; if
+   the stencil is not the cause the 7.6e-3 stays.
+3. T6, odd parts during the run: up to 4.6e-5 (H) and 1.3e-4 (M) of the first-order
+   terms, peaking at t = 2.5 to 3 and falling after, against my bound 1e-5; without the
+   kick of Khat they are 0.15 to 0.49, so the derived sources remove the first-order
+   violation by more than three orders. [JUDGEMENT: what remains is the truncation error
+   of the first-order evolution on the mesh at k h up to 1.18, common to every stochastic
+   deck, not a first-order error of the n-field sources or slice.] Discriminating run:
+   the single-field release path on its own deck (`sr_stochastic`, nmax2 = 36, mode scales
+   +1 and -1, same mesh and step): the same measure. Prediction: odd H and odd M of the
+   single field peak between one third and three times the two-field values, at the same
+   time; if the single field stays below 1e-6 the two-field sources have a first-order
+   inconsistency of order 1e-4 and I look for it. Card check: the odd parts at 64^3 with
+   the same modes fall by about 2^6 (entry on the card check).
+   The control `slice_k2 = continuum` gave 1.1e-7 against my "above 1e-5": the slice at
+   t = 0 holds the shells |n| = 1 and 2 only (W = 1e-3 at |n| = 2), where (k h)^6/560 is
+   1e-7. My estimate took the top shell. The stencil value is 6.1e-9 (H) and 2.3e-9 (M).
+4. T6, even parts: rms H at half scale over full scale is 1.00 and rms M 0.27 to 0.50,
+   not 0.25. rms H is the uniform time-integration error of the background, the same in
+   every run (the release separates it with `con_signed`); rms M is dominated by the odd
+   (linear) truncation part of item 3. The test as I wrote it cannot see the second
+   order. Corrected test, with a fourth run at scale -1/2: the even parts
+   (X(s) + X(-s))/2 of H - <H> and of M_i; prediction: rms at scale 1/2 over rms at scale
+   1 = 0.25 within 5 per cent at every dump with t >= 0.5 (for H - <H> where it exceeds
+   1e-3 of the first-order term; at t = 0 both hold already: 0.250).
+
+My expectation that E's number for M1 would exceed one is wrong: it is 2e-4 to 1.4e-3,
+so E's criterion M1 holds as E wrote it.
