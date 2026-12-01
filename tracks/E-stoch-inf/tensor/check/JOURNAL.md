@@ -197,3 +197,22 @@ Predictions (TESTS.md T8, T9 at 128^3 instead of 256^3; the top shell has k dx =
   (core on 32^3: 2.05 and 7.8). (d) needs P1's 256^3 Fig. 6 times and units: not judged by this entry.
 Refuted by: a stop or non-finite field; Delta[h^TT] off the realisation by more than 1e-2 at |n| <= 16; a shell-mean r
 off by more than 5 sigma; the scalar spectrum moved by more than 1e-2; constraint means moved by more than a factor 30.
+
+## entry-6 (2026-12-01 07:18 PST, helper tensor/check): queue entry q0137; run A closed; predictions of lists D and F
+
+- Card entry queued as **q0137** (label E-tcheck-t8t9, priority 2; list `inputs/card_t8t9.list`). It is not chained
+  after core's q0136 (core-nt-card): `nrpic-queue add --after` accepts only labels of the same owner. So q0137 may run
+  before the card build has been checked by core; its outputs are judged only after q0136 is judged.
+- Run A (E-20261201-144230-0d0a8e9) closed as "failed (exit 2)": all four athena entries ended with rc = 0
+  (status.txt: T1 26.7 s, T0r 1373.5 s, T0a 1382.1 s, T0s 1384.2 s), but I edited `scripts/run_list.sh` while bash was
+  executing it, and bash, which reads a script as it runs, hit a syntax error after the last entry. The outputs are
+  complete; the exit status is an artefact of the wrapper. Rule for the rest of the package: no edit of the runner
+  while a list runs.
+- List D (T7r, SB of list C continued from `rst/sr.00001.rst`, t = 2): prediction of entry 4 (T7) stands.
+- List F (inflection deck at 32^3, nmax2 = 64, Track E's mode files, U32T both sectors, U32S scalar only, to
+  t = 10.4375): processor evidence for T9(b), (c) before the card. Predict: both run to the end; T9(b) R^NR shell spectra
+  of the last dump within 1e-3 of the twin (expected 1e-6 to 1e-5); T9(c) <|M|/[M]> ratio up to about 2 and
+  <|H|/[H]> ratio between 3 and 10 after N = 0.5 (core on its 32^3 deck: 2.05 and 7.8), i.e. the factor 1.5 FAILS as
+  written for H, and the cause is the diagnostic: per dump the difference H_T - H_S equals the stencil residual of
+  gt_T - gt_S (`tcheck.py t9`) within 1e-2 of its rms where H_T - H_S is dominated by the tensor (refuted if the
+  residual explains less than half of rms(H_T - H_S) at the times of the largest ratio).
