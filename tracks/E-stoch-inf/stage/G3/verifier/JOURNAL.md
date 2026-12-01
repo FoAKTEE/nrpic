@@ -65,3 +65,19 @@ skewness by less than 1e-3; per pair F_pm(3) by less than 3 per cent.
 
 V-P10 (A5). a_zeta from the even part of each pair regressed on O^2 - <O^2>: about 6.6e-3, the same in every pair
 within 2 per cent.
+
+## entry-2 (2026-12-01 15:20 PST): outcome of V-P1 (run E-20261201-230955-627cf32)
+
+V-P1 HOLDS. Both layouts (NRSFDMP1 with the ten default variables; NRSFDMP2 with phi, Pi, chi, K, alpha and the 12
+metric variables): max |phi - exact| 5.6e-17, max |Pi - exact| 2.9e-15, chi and alpha exactly 1, time 0, eight
+blocks placed by their logical location into a 8 x 12 x 16 array [k, j, i]. The test can fail: the same field with
+the blocks shifted by one block along x differs by 0.020, with y reversed by 0.020 (2 amp). Figure
+`fig_reader_test.png` looked at: the slice shows the oblique (1, 2, 3) pattern, the difference map is round-off
+(+-5e-17), Pi read against Pi exact lies on the diagonal for both layouts.
+
+Before the full pass, one check found outside a run: the lattice sum of the lockstep record of b000 (dump 00001,
+`usr.sf.00001.modes`, |R_n|^2 summed over the 137064 lattice vectors 0 < |n|^2 <= 1024, over L^3 = (2 pi)^3) gives
+sigma_lin = 0.4939873331, the value in the track's b000.json to all ten digits; the Gaussian prediction of the box-to-
+box relative s.d. of the box variance is 0.00389 (sqrt(2 sum P^2)/sum P). Over 128 pairs whose members share the
+Gaussian part that is 0.00344 as the standard error of the mean variance ratio. This is recomputed per box in the
+registered pass (recompute.py) and is the yardstick for "are the errors of (V) right" (V-P6).
