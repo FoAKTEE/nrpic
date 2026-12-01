@@ -1,0 +1,5 @@
+# future/round1 (JOURNAL entry 1): F1 amplitude pair at 128^3, scalar only, release core-v0.10 (.work/build_gpu_v10).
+SR128S tracks/E-stoch-inf/future/round1/inputs/sr128_s.athinput
+SR128Sh tracks/E-stoch-inf/future/round1/inputs/sr128_s.athinput scalar_field/noise_mode_scale=0.5
+USR128S tracks/E-stoch-inf/future/round1/inputs/usr128_s.athinput
+USR128Sh tracks/E-stoch-inf/future/round1/inputs/usr128_s.athinput scalar_field/noise_mode_scale=0.5

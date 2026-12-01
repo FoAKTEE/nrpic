@@ -1,0 +1,5 @@
+# future/round1 (JOURNAL entry 1): F3-c, four USR seeds at 128^3, scalar only, 11 dumps each, release core-v0.10.
+USR128a tracks/E-stoch-inf/future/round1/inputs/usr128_s.athinput job/rng_seed=20261116 scalar_field/dump_dt=1.0437508874065651
+USR128b tracks/E-stoch-inf/future/round1/inputs/usr128_s.athinput job/rng_seed=20261117 scalar_field/dump_dt=1.0437508874065651
+USR128c tracks/E-stoch-inf/future/round1/inputs/usr128_s.athinput job/rng_seed=20261118 scalar_field/dump_dt=1.0437508874065651
+USR128d tracks/E-stoch-inf/future/round1/inputs/usr128_s.athinput job/rng_seed=20261119 scalar_field/dump_dt=1.0437508874065651

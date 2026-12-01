@@ -1,0 +1,40 @@
+# future/round1 journal (Track E): predictions before each run, outcomes after
+
+## entry-1 (2026-12-01 11:00 PST, lead of E, batch 49): predictions of the smoke test and of the four card entries, before any run
+
+Card build of the release: /data/haiyangw/nrpic/.work/build_gpu_v10/src/athena; branch build (scouting):
+scratch/core/exe/core_noise-tensor/athena_gpu (sha256 df1e1dae..., the build of q0137). Cost basis: q0137 (job 6006)
+115 s SR128T, 138 s USR128T, 129 s USR128S; USF256 0.66 card-hours at nmax2 = 4096 (repro/figs/CARD_COSTS.md).
+
+- S0 smoke (processors, release core-v0.10, `smoke.sh`, 32^3, nmax2 = 64, 2 cycles, 1 core, under 1 GB in scratch):
+  both decks and the seed and half-amplitude overrides start and run 2 cycles with rc = 0. Refuted by an unknown or
+  refused parameter.
+- E-f1-amp128 (release, 4 members, expected 0.14 card-hours, requested 0.4; about 11 GB on /data):
+  (a) all four complete with five dumps carrying gt_ij and At_ij;
+  (b) SR128S's R^NR shell spectra at the last dump within 1e-3 of q0137's SR128T (same seed; the tensor sector moves
+      the scalar by about 1e-6 per T9(b); the card builds are not byte-reproducible);
+  (c) F1-a1 (PLAN 6, A-B1): Q = P_TT(s=1)/P_TT(s=1/2) per |n|^2 shell at the last dump. SR: Q in [15, 17] on every
+      shell |n|^2 <= 4 and on the axis and diagonal classes up to |n| = 4 (tensor/check (3b): 16.0,
+      resolution-independent there); Q falls towards 4 (leak) on at least some (n,n,0)/generic shells above |n| = 16.
+      USR: Q in [15, 17] on at least 80 per cent of the shells |n|^2 <= 256 (the scalar power is 1e7 times SR's, so
+      the induced part, which scales as its square, should dominate the leak, which scales as its first power)
+      [JUDGEMENT: the reviewer's static-symbol estimate failed for evolved runs; this is the guess to be refuted].
+  Refuted by: SR Q outside [14, 18] at |n|^2 <= 4; USR with fewer than 50 per cent of those shells in [15, 17].
+- E-f3c-seeds128 (release, 4 USR seeds 20261116-19, 11 dumps, expected 0.15 card-hours, requested 0.4; about
+  24 GB): all complete; with `plan/f3/momsplit.py` the median r_M on super-Hubble shells (k < 0.1 aH) at the dumps
+  nearest N = 4, 5, 6 lies in 0.5-1 for every seed (as at 64^3, run E-20261201-144726-86d8701), and the standard
+  error of that median over the four seeds is below 10 per cent of it (F3-c holds). Refuted by a seed outside
+  [0.3, 1.2] or the standard error above 10 per cent.
+- E-f1-mesh256s (release, USR at 256^3 with the 128^3 member's modes, nmax2 = 1024, s = 1; expected 0.6
+  card-hours, requested 1.0; about 18 GB): completes in one job (under an hour); R^NR shell spectra at the last dump
+  within 1e-2 of USR128S of E-f1-amp128 for |n| <= 16 (same modes and seed; the scalar's 128/256 mesh error at
+  those shells is below 1e-2 in the ladder, repro/figs Fig. 7). Its TT reading waits for its s = 1/2 partner
+  (E-f1-mesh256h, queued when one of these entries has left the queue): F1-a3, induced part at 128^3 and 256^3
+  within 10 per cent where both are "induced".
+- E-f1t-half128 (SCOUTING, branch build, SR128Th and USR128Th, both sectors at noise_mode_scale = 0.5; expected
+  0.08 card-hours, requested 0.3; about 6 GB): T8(a) for the injected tensor amplitudes as in q0137 (lattice
+  reference within 1e-3 for |n|^2 <= 256: the tensor draws do not depend on the scalar scale); per shell,
+  P_TT(T, s=1) - P_TT(T, s=1/2) equals P_TT(S, s=1) - P_TT(S, s=1/2) of E-f1-amp128 within 10 per cent where the
+  latter exceeds 1e-2 of P_TT(T, s=1) (the injected and the scalar-sourced parts add in power at this order; their
+  cross term averages out over a shell). Refuted by a difference above 30 per cent on those shells. Not a gate
+  result (decision 0061 item 1).

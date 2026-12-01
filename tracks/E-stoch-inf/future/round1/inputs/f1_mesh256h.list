@@ -1,0 +1,2 @@
+# future/round1 (JOURNAL entry 1): F1 mesh leg, USR at 256^3, nmax2 = 1024, s = 1/2, release (queued after f1_mesh256s).
+USR256Sh tracks/E-stoch-inf/future/round1/inputs/usr128_s.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=256 meshblock/nx2=256 meshblock/nx3=256 scalar_field/noise_mode_scale=0.5

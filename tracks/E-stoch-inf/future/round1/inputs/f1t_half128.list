@@ -1,0 +1,4 @@
+# future/round1 (JOURNAL entry 1): SCOUTING on the branch build of core/noise-tensor (decision 0061 item 1): both sectors at
+# half scalar amplitude, partners of q0137's SR128T/USR128T (E-20261201-153921-9bc2b1f). Repeat on core-v0.11 for a gate result.
+SR128Th tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=128 meshblock/nx2=128 meshblock/nx3=128 scalar_field/noise_nmax2=1024 scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/ladder/inputs/modes_n1024.txt scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/check/inputs/modes_tensor_sr_n1024.txt scalar_field/dump_dt=2.125 scalar_field/dump_noise=false scalar_field/dump_magnitudes=false output1/dt=100.0 scalar_field/noise_mode_scale=0.5
+USR128Th tracks/E-stoch-inf/tensor/check/inputs/usr128_tensor.athinput scalar_field/noise_mode_scale=0.5
