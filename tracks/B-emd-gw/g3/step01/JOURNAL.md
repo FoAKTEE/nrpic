@@ -111,3 +111,25 @@ h'' + (4/tau) h' + k^2 h = k^2 h_qs(tau) from h = h' = 0 at tau0 = 2.
   time (an error up to one step times h'). Fixed: integration segment by segment so that every
   output time is a step boundary. W0' (prediction for the rerun): below 1e-6. W1-W3 stand as
   written for the rerun.
+
+## 2026-12-01 04:51 PST: outcomes RE-R1', W0', N6 (figures re_r.png of both RE-R runs and n6.png looked at)
+
+(The previous entry is headed 04:50 but was written at 04:47; commit b4fcace9e.)
+- RE-R1' HOLDS (B-20261201-124722-8226f3c, `--amp 1e4`): max |R_rel| = 2.0e-15 (RE-R1) and
+  max |R_rel - 0.1| = 3.0e-15 (RE-R2); RE-R3 unchanged at 9.6e-5. The 7e-12 of the first run was the
+  float64 cancellation in 1 + h of my synthetic fields, a cause tested by a run that could have
+  failed. The reader of step 1 passes A1's test RE-R. (The same cancellation bounds the real dumps
+  at about 1e-11 in R_rel for the smallest early strains; irrelevant beside 1e-2.)
+- W0' HOLDS (B-20261201-124716-b4fcace): integrator against the closed form 7.06e-7 (< 1e-6).
+- N6 (B-20261201-124340-b919c7c, zero-shift pair zs1/s028_zs, 1 ppc, 128^3, eight common dumps at
+  t = 0-1.76): N6a HOLDS: the band power is exactly 0 at t = 0 in both members (conformally flat
+  data). N6b HOLDS: P(0.028)/P(0.014) = 19.50, 17.57, 16.99, 16.71, 16.57, 16.49, 16.45 at
+  t = 0.25-1.76 (a = 1.27-3.53), inside 12-20 and far from the first-order window 3-6: the early TT
+  strain of the GR members is a second-order quantity of the density field, with an excess over 16
+  that falls from 22 to 3 per cent as a grows [JUDGEMENT: the higher-order part of the separate
+  nonlinear constraint solves, N5]. The band power grows from zero as about t^2 at first (7.6e-11,
+  7.5e-10, 2.5e-9 at t = 0.25, 0.5, 0.75 for 0.014) and slower after, the shape of a transient
+  started from h = h' = 0. So the absence of the constant-source transient's +0.158 at a = 16 in the
+  GR band (B3.2) is not a first-order leak of the scalar sector; whether the GR band follows the
+  wave reference is read against R^{N,wave} below. The driver pair (gd1 against S-a) is read when
+  S-a has run.
