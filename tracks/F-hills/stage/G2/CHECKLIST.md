@@ -12,13 +12,13 @@ in VERIFY_RESULTS.md (`nrpic-stage verify`), not here.
   - evidence: 
 - [ ] **C2** Three-way convergence in particle number, mesh spacing, and gauge or boundary
   - status: OPEN
-  - evidence: 
+  - evidence: mesh: two members of P1b (m/12 C + C2, m/16 A + A2) to 200 M give DIFFERENT fates (F-20261201-124822-9949682; decision 0054 item 1(a): difference reported, no order); is m/12 admissible: q0129 (P46). Gauge: held (PLAN 6). Particle number: no particles in the vacuum passage (NA there; clump items 4.4-4.5 not started).
 - [ ] **C3** Constraints behave
   - status: OPEN
-  - evidence: 
+  - evidence: volume rms of H on the 0.5-M schedule: m/16 at most 6.2e-5, m/12 at most 1.445e-4 (134.5 M), one off-schedule row of m/12 at 1.0e-2 (123.281 M, not explained; asked of core) (F-20261201-124822-9949682, fig_b46_two_res.png panel 4)
 - [ ] **C4** A first minimal full-GR kinetic run
   - status: OPEN
-  - evidence: 
+  - evidence: no kinetic run of this track at G2 yet (clump alone, PLAN 4.4, not designed)
 
 ## Main products of G2 (charter 9.2)
 
@@ -32,17 +32,17 @@ in VERIFY_RESULTS.md (`nrpic-stage verify`), not here.
 ## Track-specific criteria of F-hills for G2 (9.9 Track F: Hills mechanism (S12))
 
 - [ ] **C7** At large pericentre distance the vacuum case returns to the results of the Newtonian and geodesic models and converges with resolution
-  - status: OPEN
-  - evidence: 
+  - status: FAIL
+  - evidence: as amended (0054 item 1: the large-D passage moved to G3; G2 keeps one pericentre on two meshes): the passage at D = 1.23 does not converge in its fate between m/12 and m/16; the Newtonian reference from the deck gives a third fate (m1 ejected, m2 bound); Newtonian fate map F-20261201-124414-d5e5447. Request to orch, outbox batch 46
 - [ ] **C8** The numerical relaxation time of an isolated collisionless clump is far longer than the encounter time
   - status: OPEN
-  - evidence: 
+  - evidence: clump alone not designed (PLAN 4.4; 2-4 card-hours)
 
 ## Rulings of the orchestrator on the criteria (coord/DECISIONS; check that they apply to G2)
 
 - [ ] **C9** Track F (amends 0005). Mass ratio four for the convergence study and the first scan line; the passage at mass ratio ten follows when the mesh fits. The first passage of a clump binary comes right after the first black-hole passage. (0013)
   - status: OPEN
-  - evidence: 
+  - evidence: mass ratio four used for the convergence study (P1b); the first clump passage has not followed (needs 4.4)
 
 ## Minimum figures at G2 (brief 13.4)
 
@@ -51,10 +51,10 @@ in VERIFY_RESULTS.md (`nrpic-stage verify`), not here.
   - evidence: 
 - [ ] **C11** Data figure: Convergence figures (one each for particle number, mesh, gauge)
   - status: OPEN
-  - evidence: 
+  - evidence: mesh: fig_b46_two_res.png (F-20261201-124822-9949682); gauge and particle number: none
 - [ ] **C12** Data figure: Constraint norms against time
   - status: OPEN
-  - evidence: 
+  - evidence: fig_b46_two_res.png panel 4 (both meshes to 200 M); not yet in the note
 - [ ] **C13** Data figure: At least one multi-scale slice mosaic with zoom boxes
   - status: OPEN
   - evidence: 
@@ -77,8 +77,8 @@ in VERIFY_RESULTS.md (`nrpic-stage verify`), not here.
   - status: OPEN
   - evidence: 
 - [ ] **C19** Null results and failed runs are on record (manifests and JOURNAL)
-  - status: OPEN
-  - evidence: 
+  - status: PASS
+  - evidence: failed predictions on record: C42-1, C42-2, C42-3, N46-1 (+-15-deg clause), N46-3 (second band), F42-2 (batch 42); runs registered with manifests (JOURNAL batches 42, 46)
 - [ ] **C20** STATUS.md, JOURNAL.md and HANDOFF.md are current
-  - status: OPEN
-  - evidence: 
+  - status: PASS
+  - evidence: rewritten at the end of batch 46 (commit of this session)

@@ -157,8 +157,11 @@ rec = {
     "reason": "continued in place after its segment cap (ruling 0042 item 2; batch 25)"}
 if reopen == "1":
     rec["status_before"] = mstatus
-    rec["reason"] = ("reopened and continued in place to tlim 200 M after a Slurm submission I/O "
-                     "error ended the chain at 186.0 M (decision 0048 item 2(a); batch 35)")
+    # batch 46: the fixed text of A2's continuation (186.0 M, batch 35) was written into C2's
+    # record too; the reason now names the restart file and can be given by CONTINUE_REASON
+    rec["reason"] = os.environ.get("CONTINUE_REASON") or (
+        "reopened (status_before %s) and continued in place from %s (decision 0048 item 2(a))"
+        % (mstatus, os.path.basename(rst)))
 m.setdefault("continuations", []).append(rec)
 with open(p + ".tmp", "w") as f:
     json.dump(m, f, indent=2)

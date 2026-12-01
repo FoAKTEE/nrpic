@@ -71,3 +71,27 @@ dropped or the reserve is spent on it; the lead asks orch before choosing.
 
 Note v3 with the passage to 200 M waits for the second resolution (batch-42 task item 4); only the
 wording "mean expansion" (status column 10 is the surface integral of H) is corrected now.
+
+## 6. State after batch 46 (2026-12-01, lead), written after the runs it reports
+
+Decision 0054 item 1 amended the criteria before the runs: (G2-b) is two meshes of one passage
+(m/12, m/16), their difference reported, no order claimed; (G2-a) at D >= 2 moved to G3. Ruling
+0057 item 3: every horizon mass states the finder's angular grid and is repeated once offline on
+a finer grid. Every horizon number of this track's runs comes from the grid that `puncture_setup`
+sets, `<fastflow> ntheta = 16, lmax = 8` (athenak/src/pgen/nrpic/nrpic_puncture_setup.hpp l.
+167-168); the decks of the signed runs are not edited (their checksums are in the G1 manifests);
+the grid is named in `binary_conv/README.md` and every new deck names it.
+
+| # | item | state | evidence | card-hours left to spend [JUDGEMENT] |
+|---|---|---|---|---|
+| 4.1 | passage at a second mesh past the capture | DONE; the fates DIFFER | C + C2 to 200 M (F-20261126-131751-89eaff8; jobs 5811-5878, 8.10 card-hours); reader F-20261201-124822-9949682: m/12 pair merges with itself at 137.75 M, M captures nothing; m/16 m1 merges with M at 137.5 M | 0 |
+| 4.1b | is m/12 admissible (pair alone to 140 M) | QUEUED q0129 (F-B12-to140, prediction P46) | R12 continued from 21.06 M on the same build as C, R12, B, B2 | 8-11 |
+| 4.2 | finder: polished, finer grid | DONE at 110 M for M, m1, m2 (finer grid +1.7e-4 to +1.9e-4 relative); 200-M files of A2 and C2 in F-20261201-124133-a982379 | prediction G46 | 0 |
+| 4.3 | gauge leg (m/12, shift_eta 1 against 2) | HELD: its criterion ("capture moves by more than the m/12-m/16 difference") lost its object when the fates differed; asked of orch | - | 11 (to 110 M) to 17 (to 150 M) |
+| 4.4 | clump alone (object b) | NOT STARTED: no deck; needs the design with Track C's stability sequence (R9) | - | 2-4 |
+| 4.5 | first clump passage | after 4.4 | - | 2-9 |
+| N | Newtonian phase map of P1b | DONE (processors): fate constant within +-15 deg of the deck's phase; the NR meshes differ in pair phase by 47-94 deg at 80-120 M | F-20261201-124414-d5e5447 | 0 |
+
+G2 card-hours: 26.49 used before this batch by the budget command plus C2's continuation 8.10 =
+34.6 of 60; q0129 would bring it to about 44; the gauge leg and both clump items do not all fit in
+the 16 that remain.

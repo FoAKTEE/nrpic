@@ -6,6 +6,19 @@ resolution does the binary survive the 100 M that the next passage (P1b) needs? 
 predictions and outcomes: `JOURNAL.md` (BC-0 design and cost, BC-1 prediction, BC-2
 references, later entries the card runs).
 
+## State (2026-12-01, lead batch 46)
+
+- C2 (m/12 passage) reached 200 M (q0113, jobs 5811-5878, 8.10 card-hours; closed with
+  `nrpic-run finish`). Reader `stage/review_wave3/b46_two_res.py` (F-20261201-124822-9949682): at
+  m/12 the two members merge with each other at 137.75 M and M captures nothing; at m/16 (A + A2)
+  m1 merges with M at 137.5 M. The pair alone at m/16 (B2, first reading) keeps its orbit to
+  140 M. Queued: q0129 F-B12-to140, the pair alone at m/12 from R12's 21.06 M to 140 M (P46).
+- Finder grid of every run of this package: the decks name no `<fastflow>` grid; `puncture_setup`
+  sets `ntheta = 16, lmax = 8` (athenak/src/pgen/nrpic/nrpic_puncture_setup.hpp l. 167-168). The
+  decks are not edited (their checksums are recorded in the signed G1 manifests); new decks name
+  the grid. At 110 M of A2 the finer grid (32, 16) gives area masses 1.7e-4 to 1.9e-4 (relative)
+  above (16, 8) for M, m1 and m2 (F-20261201-124133-a982379, polished searches).
+
 ## State (2026-11-27, lead batch 34; the sections below are of 2026-11-21 and kept as written)
 
 The chains this package prepared have ended (the lead's JOURNAL.md, batches 11-34; stage/G1/STATUS.md

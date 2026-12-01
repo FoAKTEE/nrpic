@@ -481,3 +481,26 @@ No helper finished since batch 41. Checked from the artefacts, not from reports:
   residual" stands; the residual hrms is now known not to bound the mass error at 1e-4.
 - CONFIRMED (core's open item): a core-v0.5 card restart file is read by core-v0.9 the same way
   (F42-1: identical mass, same iterations).
+
+## Batch 46 (2026-12-01, lead): no helper package; C2 to 200 M read; finder grid; own records checked
+
+No helper package finished since batch 42. Checked from the artefacts, not from reports:
+- q0113 (C2 to 200 M) ended DONE: chain/STATUS DONE, jobs 5811-5878 all COMPLETED in sacct
+  (ElapsedRaw sum 29162 s = 8.10 card-hours), last segment finished at t = 200.000, cycle 76801.
+  Closed with `nrpic-run finish` (background; 608 GB in the run directory, nothing deleted).
+- WRONG in a record of my own wrapper: the continuation record that `continue_chain.sh --reopen`
+  wrote into C2's manifest gives the reason "ended the chain at 186.0 M (decision 0048 item 2(a);
+  batch 35)", the text of A2's continuation; C2 was cut at 106.69 M by the Slurm I/O error of
+  2026-11-27. The manifest is left as written (a record of what ran); the correction is here and in
+  JOURNAL batch 46. The wrapper takes its reason text from a fixed string: to be given a
+  `--reason` argument before its next use (HANDOFF).
+- CONFIRMED by a registered reader (b46_two_res, F-20261201-124822-9949682) and its figure, read:
+  the two meshes give different fates (m/12: the pair merges with itself at 137.75 M; m/16: m1
+  merges with M at 137.5 M). C42-1, -2, -3 refuted; -4, -5 met (bands of -4 missed low).
+- NOT CONFIRMED, open: the history row at 123.281 M of C2 (volume rms of H 1.0e-2, the final
+  output of a segment cut by the wall clock; volume 1.3724e8 against 1.3660e8 elsewhere). The 45
+  other off-schedule rows of A and C are normal. Asked of core.
+- CONFIRMED (G46-3 on the summary mass): core-v0.10's polished search at A2's 110-M file gives the
+  heavy hole 1.004278127108, the value F42 got with core-v0.9 (1.004278127). The status file's
+  area mass column differs from the summary mass by 2.1e-7 after polishing (1.004277919):
+  two quantities, not a build difference; asked of core what each column is.
