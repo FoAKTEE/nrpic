@@ -126,3 +126,24 @@ tens of minutes; T8 and T9 need the card: SR256 and USR256 as the scalar product
 0.4 and 0.5 card-hours (`repro/figs/CARD_COSTS.md` scale) plus the tensor synthesis (two more
 trace-free fields per stage, estimated +10 per cent; to be measured by core). Track E's rerun of
 T1 to T10 uses only its own readers and `ref/`.
+
+## Dated amendments (2026-12-01, lead of E-stoch-inf, batch 48; decision 0060 item 4)
+
+The criteria above stay as written, and every failure as written stays on record (`tensor/check/CHECK.md`, column
+"Verdict"). The amendments below were proposed by the independent check (CHECK.md, A1-A7) AFTER its processor runs,
+so they are not predictions; the lead accepts them for the release judgement because each separates the property
+tested from a cause the check verified by a run that could have shown otherwise (amplitude pairs s = 1, 1/2, 1e-3;
+mesh pairs 32^3/64^3; the s = 0 member):
+- A1 (T1(a), diagonal of gt): |gt_ii(code) - gt_ii(reference)| <= 4 ulp(1) = 8.9e-16 absolute; the other fields keep
+  1e-12 of their rms.
+- A2 (T3(i), T4 divergence): no part proportional to s above the amplitude-independent floor: rms O[M](s = 1) <= 2 rms
+  O[M](s = 1e-3) at every dump, the same for the odd centred divergence after t = 0 (at t = 0: 1e-12 of rms(qh At)).
+- A3 (T3(iii)): rms(O[H] - R_lin) <= 1e-3 rms O[H] + 2 F_H, F_H the same remainder of the s = 1e-3 pair.
+- A4 (T3(ii), (iv)): E after subtracting the s = 0 run, judged at dumps where rms E(1/2) exceeds 10 floors of the
+  s = 1e-3 pair. Accepted with the 10-floor threshold; the 20-floor variant (chosen after seeing E[M] = 0.2797 at one
+  dump of 10.6 floors) is NOT adopted, and that dump stays a failure of A4 as amended.
+- A5 (T3(v)): the control's bound at every dump after t = 0.
+- A6 (T5(b) even part): at most 1e-6 of rms(R_A); its s^2 scaling not yet run (a half-amplitude scalar+tensor pair).
+- A7 (T9(c)): <|M|/[M]> within a factor 3 of the twin; for H, rms(H_T - H_S - R_lin(gt_T - gt_S)) <= 1e-2 rms(H_T - H_S)
+  where rms(H_T - H_S) exceeds 10 scalar-only floors. Judged on processors (32^3) only; the card members (q0137) are
+  read against the original and the amended wording.

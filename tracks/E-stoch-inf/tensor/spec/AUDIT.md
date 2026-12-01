@@ -71,6 +71,21 @@ not our normalisation, which our spectra and the linear one-point variance confi
 This upgrades S10 and the amplitude rows of Figs. 2 and 4 from NOT to "reproduced up to P1's
 normalisation factor"; it does not change any of our numbers.
 
+Dated amendment (2026-12-01, lead of E, batch 48, after the second check `tensor/audit_check/CHECK.md`
+and the lead's own reading of main_V2PRD.tex:879-881 and PRD_v2.tex:486; decision 0060 item 5). The
+earlier text stays above. (a) The rows to which many modes contribute pin the factor at 3.86-4.05
+(pixel readings of P1's figure files, runs E-20261201-152111-b18ce53, E-20261201-152248-5502b82),
+which excludes sqrt(4 pi) = 3.54 and does not separate (2 pi)^(3/4) = 3.97 from 4; the SR end-time
+rows (3.46-3.48) rest on a few long modes. (b) The two early USR rows ("1.7 times over") are of the
+size of the seed scatter of the lowest modes: two other seeds give P1/(ours x 3.97) = 0.78-0.86
+(E-20261201-152621-a6d5ea6, E-20261201-160044-bceeea9). (c) The remaining factor 2.5 in H is of the
+size of our own Z4c-BSSN difference at P1's apparent amplitude (Z4c 2.4 below P1, BSSN 1.4 above;
+E-20261201-152103-fae3aad, E-20261201-155334-cd44000), not explained. (d) The [JUDGEMENT] above is
+narrowed to what the texts support: the prefactor is printed in arXiv:2502.06783 ("P2", the draw
+recipe P1 cites at PRD_v2.tex:486), not in P1, and against P1's spectrum normalisation it gives
+(2 pi)^(3/4) per order; neither paper states which prefactor P1's runs used, and nothing here says
+they did. The reproduction note states it in these terms (repro/note entry 30).
+
 ## 4. What the tensor sector changes in the audit (predictions, before any implementation)
 
 - P1 Fig. 6, middle panel: with the graviton sources on, Delta[Kt] is dominated by the tensor
