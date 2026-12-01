@@ -356,3 +356,31 @@ B0 (BSSN, s = 0): 1.34e-14. So far: S4 and B4 inside their predicted ranges (P1/
 with P1's 2e-11 read); B0 is 12 times below Z3, outside the predicted [0.5, 2] x Z3: the uniform residual
 of the background step is mostly a Z4c (Theta) effect, the prediction FAILED. Registered reading at
 the end of the runs. Seed runs (E-20261201-152621-a6d5ea6) at 32 of 97 cycles.
+
+## Entry 11 (2026-12-01T15:54Z): outcome of S4, B4, B0 (runs E-20261201-152103-fae3aad, reading E-20261201-155334-cd44000)
+
+Plateaus over N in [0.75, 2.0] (`tests.json`, `fig_tests.png` looked at: S4 and B4 start at 4e-11 at N = 0
+and relax, B4 runs along P1's 2e-11 line from above, S4 a factor 2-3 below it; B0 near 1.4e-14):
+
+| run | <\|H\|/[H]> | <\|M\|/[M]> | P1 (read 2e-11; 1.6e-5) / run |
+|---|---|---|---|
+| S4 Z4c, s = 3.97 | 8.41e-12 | 2.064e-5 | H 2.38, M 0.78 |
+| B4 BSSN, s = 3.97 | 2.756e-11 | 2.086e-5 | H 0.73, M 0.77 |
+| B0 BSSN, s = 0 | 1.39e-14 | - | - |
+
+- S4 prediction HELD (P1/S4 = 2.38 in [2, 3.5]; M 2.06e-5 within 10 per cent of 2.0e-5).
+- B4 prediction HELD (P1/B4 = 0.73 in [0.5, 1.0]).
+- B0 prediction FAILED: B0/Z3 = 0.085, not in [0.5, 2]. The uniform residual of the background step
+  in H is 12 times larger with Z4c than with BSSN at 64^3, Courant 1/4.
+- Time-matched: S4/Z1 = 18.3 for H (above 15.75 because Z1's plateau contains the s-independent Z4c
+  residual of opposite sign to the second-order mean), 3.966 for M (first order, 3.969 expected);
+  B4/B1 = 15.86 for H (15.75 expected: BSSN's residual is negligible), 3.955 for M; B4/S4 = 3.14.
+- So our own code, run at P1's apparent amplitude, brackets P1's plateau: Z4c 2.4 below, BSSN 1.4
+  above. The "unexplained 2.5" is of the size of the evolution-system choice. Not identified: P1's
+  text names CCZ4 with the damping switched off (PRD_v2.tex:483) and writes the BSSN equations
+  (477, appendix); a Z4-type system without damping is what our Z4c with kappa = 0 is, which is the
+  one 2.4 below. [JUDGEMENT] The time profile also differs: P1's 128/256 curves start near 4e-12 at
+  N = 0 and rise to the plateau by N about 0.7 (Fig. 8a, read), ours at P1's amplitude start at 4e-11
+  (the second order of our initial slice, 2.6e-12 x 15.75) and relax; the initial slices differ
+  (P1:488 item iii, the procedure of 2502.06783; ours core's slice), so the plateau is not a clean
+  measure of the amplitude in either code.
