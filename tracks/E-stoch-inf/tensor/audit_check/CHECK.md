@@ -110,7 +110,7 @@ E-20261201-152248-5502b82 (`band_read.py`; one pixel row is 0.4 per cent of a ti
 | 5 | USR dK/K_b 68% near N = 1.8 | 4.2e-7 | 4.203e-7, 4.15e-7 (N 1.55, 1.80) | 0.95e-6 | 9.09e-7, 9.44e-7 | 2.16, 2.27 |
 | 6 | USR dPi/Pi_b 68%, end | 1.24e-2 | 1.243e-2 (N 10.0) | 5e-2 | 4.87e-2 (9.55) | 3.92 |
 | 7 | USR R^NR 68%, end | 0.89 | 0.8947 | 3.4 | 3.506 | 3.92 |
-| 8 | USR R^NR 100%, end | 4.57 | 4.568 = max\|R-<R>\| (4.513 = (max-min)/2) | 18 | 18.27 (half extent; -17.76 to +18.78) | 4.00 |
+| 8 | USR R^NR 100%, end | 4.57 | 4.568 = max\|R-<R>\|; 4.513 = (max-min)/2 | 18 | 18.27 = (max-min)/2 (-17.76 to +18.78) | 4.05 (like with like, (max-min)/2) |
 | 9 | SR <\|M\|/[M]> plateau, N in [0.75, 2.0] | 5e-6 | 5.31e-6 (C64S 5.31e-6, C128S 5.30e-6, CL256S 6.15e-6) | 1.5e-5 (mine by eye 1.5e-5 to 2e-5) | - | 2.8 to 3.8 |
 | 10 | SR <\|H\|/[H]> plateau, same | 5e-13 | 5.34e-13 (5.12e-13, 5.34e-13, 6.65e-13) | 2e-11 | - | 37 to 39 (= 15.75 x 2.4) |
 
@@ -120,8 +120,8 @@ with the audit's P1 readings: 0.871, 0.937, 0.879, 0.585, 0.577, 1.014, 0.958, 1
 9 of 10 in [0.5, 2] as the audit says (median of the nine 0.879; the audit 0.92 from its own rounding).
 
 The implied factor is not one number across the rows (pixel column):
-- USR at the end (rows 6, 7, 8): 3.92, 3.92, 4.00, i.e. (2pi)^{3/4} = 3.969 within 1.2 per cent. These
-  are the cleanest rows: late USR power sits at the top of the lattice band (Delta of order 1 at
+- USR at the end (rows 6, 7, 8): 3.92, 3.92, 4.05, i.e. (2pi)^{3/4} = 3.969 within 2 per cent (the
+  extreme of row 8 has the larger realisation scatter). These are the cleanest rows: late USR power sits at the top of the lattice band (Delta of order 1 at
   k_max), so many modes contribute and the scatter between two random realisations is small
   [JUDGEMENT]. They exclude sqrt(4 pi) = 3.545 (10 per cent off) and do not separate (2pi)^{3/4} from 4.
 - SR (rows 1, 2, 3 and delta K): 3.46-3.92. The SR one-point width is dominated by the lowest shells

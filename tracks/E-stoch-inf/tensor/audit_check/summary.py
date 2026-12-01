@@ -70,7 +70,7 @@ def main():
     p, n = band(b, "USR R^NR")
     add("USR R^NR 68% end", "USR late", p, n, rows["usr40"]["R68"], rows["usr40"]["N"])
     p, n = band(b, "USR R^NR", None, "100")
-    add("USR R^NR 100% end", "USR late", p, n, rows["usr40"]["Rmaxdev"], rows["usr40"]["N"])
+    add("USR R^NR 100% end", "USR late", p, n, rows["usr40"]["Rband"], rows["usr40"]["N"])
     out = {"items": items, "two_pi_3_4": (2 * math.pi) ** 0.75, "sqrt_4pi": math.sqrt(4 * math.pi)}
     for g in ("SR", "USR early", "USR late"):
         f = np.array([it["factor"] for it in items if it["group"] == g])
