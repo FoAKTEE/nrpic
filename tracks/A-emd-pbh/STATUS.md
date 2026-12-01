@@ -17,12 +17,13 @@ last-result: batch 46 (04:33-05:30 PST):
                DL (faces at 64) q0130.
              - DL0 smoke test held (A-20261201-123921-551e8f4): the faces-at-64 deck equals mesh B inside |x| < 29.
              - c_sph.py checks held; P0X REFUTED (predicted (50, 60], measured (80, 90] coordinate).
-             - FG first attempt FAILED (wrong restart file, t = 40 not 48; A-20261201-125540-b9fe3fd), rerun running.
+             - FG first attempt FAILED (wrong restart file, t = 40 not 48; A-20261201-125540-b9fe3fd); rerun HOLDS.
 cards:       queued, none started (both cards held by another user's jobs since ~04:24): q0124 (job 5995 pending),
              q0125, q0126, q0130 waiting. Estimates (v0.8/v0.9 measures): 1.1 + 0.5 + 2.0 + 0.72 = ~4.3 card-hours.
 processors:  running in the background, outputs under scratch only: N-q128 A-20261201-124942-504bda2 (1 core,
-             ~3-4 h), N-P0 inside A-20261201-125233-f505653 (1 core, ~1-2 h), FG A-20261201-125919-3034cec (2 cores,
-             minutes). Close each with nrpic-run finish, then judge against the 04:49/04:52 entries and entry 24.
+             ~3-4 h), N-P0 inside A-20261201-125233-f505653 (1 core, ~1-2 h). Close each with nrpic-run finish,
+             then judge against the 04:49/04:52 entries. FG done: ball mass on ntheta 32/lmax 16 larger by 2.3e-4
+             (A-20261201-125919-3034cec, reader A-20261201-131253-0e37274; FG holds).
 next:        1. Judge the runs as they end (FG, N-P0, N-q128 on processors; RR3, RR1, DL, RR2 on cards) against their
                 written predictions; RR1's offline 32/16 finder repeat on its t = 180 restart file.
              2. (c) after P0X: compare reference B's central density with P0L's deposited t = 0 density; P0L's centre

@@ -31,8 +31,8 @@ segments is "incomplete": continue it with threshold_ball/scripts/continue_chain
   judge against periodic_threshold 2026-11-28 22:05 item 3 and 2026-12-01 04:49 ([29.0, 30.6] t_H).
 - P0 pair A-20261201-125233-f505653 (p0_pair.sh): part 1 P0X done and judged (REFUTED); part 2 N-P0 running
   (1 core, ~1-2 h); judge N-P0 and the spherical lag against the 04:52 entry.
-- FG A-20261201-125919-3034cec (fg_offline.sh, 2 cores, minutes): ball mass at t = 48 on 16/8 and 32/16; judge
-  against threshold_ball entry 24. (First attempt A-20261201-125540-b9fe3fd FAILED, wrong file; kept.)
+- FG is DONE (A-20261201-125919-3034cec, reader A-20261201-131253-0e37274): the ball's mass on ntheta 32 / lmax 16 is
+  larger by 2.3e-4 relative at t = 48; first attempt A-20261201-125540-b9fe3fd FAILED (wrong file), kept.
 
 ## Next, in order
 
@@ -50,7 +50,7 @@ segments is "incomplete": continue it with threshold_ball/scripts/continue_chain
 
 | Package | State | What remains |
 |---|---|---|
-| `threshold_ball/` | entries 23 (DL) and 24 (FG) open | DL outcome; FG outcome; smooth pair |
+| `threshold_ball/` | entry 23 (DL) open, entry 24 (FG) judged (holds) | DL outcome; smooth pair |
 | `periodic_threshold/` | RR1-RR3 queued; c_sph done; P0X judged | N-q128, N-P0, RR1-RR3 outcomes; reference-B check |
 | `conv_ball/` | unchanged | turnaround columns and A-R1.35 unchecked by any verifier |
 | `note/`, `szekeres/` | unchanged | new results of the next review |
@@ -68,4 +68,5 @@ segments is "incomplete": continue it with threshold_ball/scripts/continue_chain
 - In make_peak_ic.py zeta enters only through its gradient and Laplacian (lines 119-121): a constant shift is a no-op.
 - Box decks: `flow = shear`; found or not found is ONLY in `<base>.horizon_status_<n>.txt`. Mesh A stops at the guard
   at 48.14. History files of continued chains hold repeated time ranges: later rows win.
-- Every horizon mass so far is on ntheta 16, lmax 8 (decision 0057 item 3): say so beside each one until FG / RR1 (iv).
+- Every horizon mass so far is on ntheta 16, lmax 8 (decision 0057 item 3): the ball's is good to 2.3e-4 (FG); the
+  periodic box's waits for RR1 (iv).

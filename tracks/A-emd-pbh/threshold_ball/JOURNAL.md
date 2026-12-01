@@ -1189,3 +1189,12 @@ The script took rst/ball.00012.rst for t = 48 by counting files every 4; the hea
 30.77; 00014 is t = 48). From t = 40 to tlim 48.02 would have taken ~1000 cycles (~40 h on one core); both processes
 were stopped by process id (SIGTERM, exit 143, restart files written into the run directory only). Kept on record as
 failed; the script now reads 00014 (t = 48) and runs again as a new registered run, prediction FG unchanged.
+
+### Entry 24, outcome FG (run A-20261201-125919-3034cec, completed; reader fg_read.py A-20261201-131253-0e37274; fig_fg.png looked at) - 05:13 PST
+
+FG HOLDS on both clauses. From rst/ball.00014.rst (t = 48), every search found (status column 3 = 1, three searches
+per member): the 16/8 member gives 0.39475150 at t = 48 against the card run's own 0.39475150 (difference 3.9e-9);
+the 32/16 member gives 0.39484105, larger by 2.3e-4 relative (8.96e-5 M), at the three times 48.0-48.016 alike; the
+mean radius moves from 0.16844 to 0.16846. The ball's horizon masses on the deck grid are good to ~2e-4 relative:
+far below the bracket widths of the threshold scan and the m_AH >= 0.390 rule (decision 0057 item 3 met for the
+ball; quote "ntheta 16, lmax 8; 32/16 larger by 2.3e-4 at t = 48 on RT2a-B").

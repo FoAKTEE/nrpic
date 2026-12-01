@@ -21,7 +21,7 @@ Journals: threshold_ball/JOURNAL.md entries 19-24; periodic_threshold/JOURNAL.md
 | c_sph.py, spherical data-map coefficient, (c) | A-20261201-124915-6a23d9b | completed | checks hold |
 | N-q128, Newtonian quarter control, (c) | A-20261201-124942-504bda2 | running (processors, background) | a2_crossing.py inside |
 | P0X + N-P0, spherical pair, (c) | A-20261201-125233-f505653 | P0X done (REFUTED); N-P0 running | p0_pair.sh |
-| FG, ball mass on ntheta 32 / lmax 16 | A-20261201-125540-b9fe3fd | running (processors, background) | fg_offline.sh output |
+| FG, ball mass on ntheta 32 / lmax 16 | A-20261201-125919-3034cec (first attempt -125540-b9fe3fd FAILED) | completed; FG HOLDS (+2.3e-4) | fg_read.py A-20261201-131253-0e37274 |
 Predictions: periodic_threshold JOURNAL 2026-12-01 04:35 (RR1-RR3), 04:49 (c_sph, N-q128), 04:52 (P0X, N-P0);
 threshold_ball JOURNAL entries 23 (DL0-DL3) and 24 (FG).
 
@@ -38,8 +38,10 @@ threshold_ball JOURNAL entries 23 (DL0-DL3) and 24 (FG).
 ## Horizon masses and their angular grid (decision 0057 item 3)
 
 Every horizon mass of this track was found on ntheta 16, lmax 8 (all nest*_fr and peak_leak* decks). Offline repeats
-on ntheta 32, lmax 16: the ball (RT2a-B, t = 48) running (FG); the periodic box (RR1's restart file at t = 180) planned
-as RR1 (iv). Until both are judged, every mass in this package is "ntheta 16, lmax 8, not repeated on a finer grid".
+on ntheta 32, lmax 16: the ball DONE (FG, A-20261201-125919-3034cec read by A-20261201-131253-0e37274: at t = 48 on
+RT2a-B's restart file the 32/16 mass is larger by 2.3e-4 relative, 0.39484 against 0.39475; the 16/8 processor
+member equals the card run to 3.9e-9); the periodic box (RR1's restart file at t = 180) planned as RR1 (iv). Until
+then every periodic-box mass in this package is "ntheta 16, lmax 8, not repeated on a finer grid".
 
 ## Results that rest on chains continued with deposit_adaptive under builds older than core-v0.10
 
