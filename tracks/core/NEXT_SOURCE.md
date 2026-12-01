@@ -181,3 +181,130 @@ review waits for it.
 - Setting for Track A's coarse member: `ah_exc_factor = 1.0` set before the first horizon find
   took the run to t = 49 without a stop (run core-20261128-184550-5ced205, figure
   core-20261128-193939-1cedc20); set at t = 48 it is too late (core-20261128-185419-02805a3).
+
+## Added in batch 46 (2026-12-01): the area of the finder's surface at small ntheta
+
+Run core-20261201-125949-0be431b (`interfaces/finder_stop.md` section 8): on a settled
+vacuum puncture the same converged surface (mean radius equal to 1e-7) has area 49.789 at
+`ntheta` 5 and 50.368 at 17 (mass 0.58 per cent low at the default). Read `integrals[iarea]`
+in `z4c/fastflow.cpp` (near line 1696) and the Gauss-Legendre weights: is the area element
+integrated with the right measure at small ntheta, or is the sum truncated with the
+spectral representation (lmax)? If it is a quadrature defect, a fix with the default grid
+changes every horizon mass of decks without `ntheta`; if it is the expected quadrature error
+of an interpolated metric, change only the defaults (to 17 and 16) and the READY text. A
+check without source: the area of the same surface for (ntheta, lmax) = (5, 16) is not
+allowed (lmax < ntheta is required?) [TO VERIFY]; (17, 4) against (5, 4) separates the two.
+
+## Added in batch 48 (2026-12-01, core lead): decisions 0058, 0059 item 1, 0060 item 7
+
+Base for every item below: `core/nrpic` after the merge of `core/noise-tensor` (release
+core-v0.11 once q0136 is judged; `RELEASE-v0.11.md`), because the multi-field item shares
+`scalar_field_noise.cpp` and the stochastic degrees of freedom of `utils/rng_mesh.hpp` with
+the tensor sector. Line numbers are those of `core/nrpic` at 3d525c7b (core-v0.10 source)
+[VERIFIED by reading]; the merge shifts the scalar-field ones by a few lines. One source
+session at a time (decision 0060 item 7), each with its specification from Track E first.
+
+9. **Start-up warning when a horizon finder runs on the default angular grid** (decision
+   0059 item 1; small; no change of defaults or outputs). Measured reason: on a settled
+   vacuum puncture the default grid (`ntheta` 5, `lmax` 4) gives area mass 0.99526, the grid
+   (17, 16) 1.00103 (run core-20261201-125949-0be431b, `interfaces/finder_stop.md` section 8).
+   - Where: `athenak/src/z4c/fastflow.cpp`, constructor `FastFlow::FastFlow` (line 41), lines
+     58-61 read `num_horizons`, `ntheta` (`GetOrAddInteger(..., 5)`) and `lmax` (`..., 4`).
+     Before those two calls record `grid_default = !pin->DoesParameterExist("fastflow",
+     "ntheta") || !pin->DoesParameterExist("fastflow", "lmax")`; after them, if `nh == 0 &&
+     global_variable::my_rank == 0 && grid_default`, print one line to stdout (the run log),
+     for example `### WARNING fastflow: angular grid ntheta = 5, lmax = 4 (defaults); on this
+     grid the area mass of a round vacuum horizon is 0.58 per cent low at 8 cells per M (run
+     core-20261201-125949-0be431b) and that of a collapsed cluster about 11 per cent low (Track
+     C, run C-20261201-130613-5c0c582); for a horizon mass that enters a result set ntheta and
+     lmax as decision 0059 item 1 says`. (Track C's message of 2026-12-01 13:21Z: on its
+     collapsed core lmax about 32 is needed for 2e-3; the warning names no single grid.) The text must not contain the words `Error`, `norm`,
+     `defect`, `L1`, `Potential` or `Acceleration`: `analysis/release/regress_v04.py` compares
+     the log lines holding them (`LOGKEYS`, line 38). The `FastFlow` objects are built per
+     horizon in `z4c/z4c.cpp` line 287 (`pfastflow.push_back(...)`), hence `nh == 0` for one
+     line per run.
+   - Tests (processors, prediction first): W1 `problems/tests/finder_polish.athinput` as it
+     is: exactly one warning line in `athena.log`; with `fastflow/ntheta=17 fastflow/lmax=16`
+     on the command line: none; with only one of the two set: one; with `num_horizons = 2`:
+     one. W2 the 75 items of `regress_v04.py` against `.work/build_cpu_v11` (or v10 if the
+     tensor merge has not happened): identical, logs compared by `LOGKEYS` only. W3 a run
+     continued with `-r` from a deck without the keys prints the line again (the restart file
+     holds the input). Changelog: one change without an option, to the log only.
+10. **Several scalar fields with their stochastic sources** (decision 0058 item 1(a), F12
+    first part and F7; decision 0060 item 7: next source item after v0.11). Specification and
+    reference by Track E: `track/E-stoch-inf:tracks/E-stoch-inf/future/plan/mf/SPEC_MULTIFIELD.md`
+    (at fc0a56f6 on `origin/track/E-stoch-inf`), reference `mf/twofield_ref.py` with its tests
+    MF1-MF5 (E's runs E-20261201-145608-053a3e5, E-20261201-145630-9e270d5). What the spec asks
+    (its section 0): n canonical fields with momenta, flat field-space metric, `<scalar_field>
+    nfields` (absent = 1) and per-field keys with a suffix `_<I>`; an n x n mode matrix per
+    shell in lockstep; sources per field and per quantum mode; kicks d_t Pi_I += alpha_b I_I,
+    d_t Khat += -(4 pi alpha_b/H) sum_I Pi_b,I I_I, d_t At_ij += (4 pi alpha_b/H) sum_I Pi_b,I
+    (delta_ij I_I/3 - T_I,ij); quantum mode alpha = 1 on degree of freedom 0, alpha >= 2 on
+    1 + alpha (3, 4, ...: clear of the tensor polarisations 1 and 2 of core-v0.11).
+    - Where: `scalar_field/scalar_field.hpp` (`nsf = 2`, `sf_phi`, `sf_Pi`; `nvar_sf` and the
+      layout of `u0` near lines 206-216: 2n field variables, then the mesh-noise variables);
+      `scalar_field.cpp` line 43 (`SF_names`); `scalar_field_rhs.cpp` `CalcRHS` (line 36: V'
+      per field) and `AssembleSourcesT` (line 182: E, S_i, S_ij summed over the fields, with the
+      sign of S_i the release uses, which E's spec confirms from dumps); `scalar_field_noise.cpp`
+      `NoiseInit` (line 115: options, a mode file with the n x n matrix), `NoiseModeRHS` (577:
+      the matrix in lockstep), `NoiseShellFactors` (662) and `NoiseSynthesize` (698: one
+      source field per field I, summed over alpha), `NoiseStage` (769), `Kick` (832: the three
+      kicks summed over I), `NoiseWriteState` (884: records per field); `scalar_field_slice.cpp`
+      `InitialSlice` (line 80: Q_I on the slice, the adiabatic R for the metric);
+      `utils/rng_mesh.hpp` (named degrees of freedom), twin `python/nrpic/rng.py`,
+      `coord/INTERFACES/rng.md` section 6.2 (proposal through core's outbox);
+      `scalar_field_noise_mesh.cpp` (noise level 2): not extended; `nfields > 1` with
+      `noise_level = 2` stops with a fatal message (E's spec section 7 leaves it out).
+      `python/nrpic/scalar_field.py`: potentials per field; a mode-file writer of core's own
+      checked against E's files (as for the tensor mode files, branch journal entry 3).
+    - Core's own derivation of the Khat kick and the slice before reading E's section 3 (as
+      for the tensor sector), stated in the branch journal.
+    - Tests: E's M0-M8 (spec section 6: M0 bytes with `nfields` absent; M1 a massless
+      spectator with zero background leaves the inflaton sector changed at second order only
+      and draws of field 1 identical; M2 spectator power per shell; M3 zero cross-correlation;
+      M4 double-quadratic turn against the paired linear reference within 1e-2; M5 constraint
+      norms scale by 4 when field 2's scale doubles; M6 restart bytes; M7 one-point variance;
+      M8 on a card at 128^3, 0.1 card-hours). Core adds: N0 `nfields = 1` given explicitly
+      equals the option absent, every byte; N1 MeshBlock division (one block of 32^3 against
+      eight of 16^3) identical bits at t = 0 and t = 2; N2 the tensor sector on with two fields
+      leaves the tensor coefficients of a run with field 2 at zero scale identical.
+    - Size [JUDGEMENT]: two source sessions. First: fields, matter, mode matrix, sources,
+      kicks (spec section 0 items 1-4, 6) with M0, M1, M2, M3, M5, M6, N0-N2. Second: the
+      initial slice for n fields (item 5) with M4, M7, M8.
+11. **The stochastic integrator of proper order (F9): not a source item now.** Decision 0060
+    item 7 makes it conditional on Track E's measurement showing a loss of order at the
+    window sharpness the papers use. Track E measured with release core-v0.10 on processors
+    (scan E-20261201-144554-f7a5540, 24 members; reading E-20261201-155005-5e56879,
+    `fig_f9_order.png`; `future/PLAN.md` section F9 and `future/plan/f9/SPEC_F9.md` section 1
+    on `origin/track/E-stoch-inf` at fc0a56f6): step order 4.00 to 4.08 in every field at
+    paper B's sharpness (lambda = s H dt = 0.031 for paper B at 256^3, 0.061 for Track E's G3
+    decks), lost only for lambda >= 1-2 [Track E's runs; not re-run by core]. So no loss of
+    order where the papers work. Trigger to revisit: a deck that enters a result with lambda
+    >= 0.5 (window sharpness s >= 20 at the steps used now). Then the place is
+    `scalar_field_noise.cpp` `NoiseStage` (line 769: the frozen-draw sources evaluated at
+    every stage of the Runge-Kutta step) and `Kick` (832), with Track E's SPEC_F9.md sections
+    3-4 (order conditions C1-C9, the RK4-SRA scheme, tests R1-R4, the scan of its section 1
+    rerun with the code's generator).
+12. **A lean dump for 256^3 scalar-field runs** (Track E's PLAN section 4 request 3: dumps
+    below 3.6 GB; /data at 94 per cent). Small, default off: `<scalar_field> dump_vars` (a
+    list; absent = today's variables). Where: `scalar_field_diag.cpp`, the variable list and
+    `DumpIsExtended` (line 394) / `WriteDumpExtended`, options read near lines 83-99. Tests:
+    absent = bytes of the release; a listed subset equals the corresponding columns of a full
+    dump bit for bit; `python/nrpic/scalar_field.read_dump` reads both.
+
+13. **Minor, from Track E's check** (CHECK.md "Requests", message of 2026-12-01 16:34Z): the
+    window W of the `.tmodes` record and of the slice is computed as (1 + tanh x)/2 and loses
+    up to 2.2e-8 relative where W ~ 1e-9; 1/(1 + e^(-2x)) costs nothing. Harmless for the
+    source (it uses W' and W''), not a release blocker; changes the bytes of the record, so
+    only with the next scalar-field item and stated in its changelog. Also observed by Track
+    E, not investigated: the 32^3 slow-roll deck at about 2.5 s per cycle on one core of the
+    serial build with `hist_dcycle = con_dcycle = 1` (run E-20261201-144554-f7a5540): a
+    profile of one cycle (constraint record against evolution) before any change.
+
+Served without new source (batch 48): Track E's request 1 of PLAN section 4 ("slice only"
+for the tensor sector: the tensor part of the initial slice on, later tensor kicks off) is
+the candidate's `<scalar_field> noise_kick_tensor = false` (`interfaces/noise_tensor.md`
+section 2 on the branch; exercised by Track E's check, CHECK.md item (3c): the t = 0 dump
+byte-identical to the run with the kick, the mesh against E's no-kick reference within
+1.5e-6); the scalar sector has `noise_kick_pi`, `noise_kick_k`, `noise_kick_a`. Available
+to tracks with core-v0.11.
