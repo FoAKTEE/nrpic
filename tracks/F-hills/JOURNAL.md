@@ -1816,3 +1816,21 @@ core-v0.5 card build: one build within the comparison, decision 0057 task rule).
 - (P46-2) The pair's first pericentre after 21 M: minimum separation 2.9-3.3 M (m/16 alone 3.12)
   between 65 and 90 M; separation at 130 M 4.5-5.0 M (m/16 4.85). Refuted outside either band.
 - (P46-3) Cost 8-11 card-hours, at most 12 counted segments. Refuted above 12 card-hours.
+
+### Prediction N46 before the Newtonian phase scan `stage/review_wave3/b46_newton_phase.py` (processors)
+
+Question: is the fate of P1b at D = 1.23 a smooth function of the binary's phase (then two meshes
+that disagree on the fate disagree on something robust) or does it change on small phase shifts
+(then a fate difference between meshes is what a small phase error gives, and a single-phase
+passage cannot verify a fate)? Scan: the deck's binary rotated about its barycentre by delta in
+[-180, 180) every 3 deg and in [-15, 15] every 0.5 deg, Newtonian three-body to 200 M, fates by
+proxies (header of the script). Also the NR pair phase m/12 minus m/16 from the trackers.
+- (N46-1) At least three distinct fates over the full circle, and at least one change of fate
+  within +-15 deg of the deck's phase [JUDGEMENT: D = 1.23 lies near the tidal radius, where
+  exchange and ionisation probabilities change with phase]. Refuted if the fate is one value over
+  +-15 deg.
+- (N46-2) The deck's phase (delta = 0) gives 'm1u m2b' (m1 ejected, m2 bound; the G1 reading).
+  Refuted otherwise (then the reader or the G1 statement is wrong).
+- (N46-3) NR pair phase m/12 - m/16: below 5 deg in magnitude at 20 M, growing to 10-60 deg by
+  100 M [JUDGEMENT: the separations differ by 0.5 M at 75-100 M, figure of b46_two_res]. Refuted
+  outside either band.
