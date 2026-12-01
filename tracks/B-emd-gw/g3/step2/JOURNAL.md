@@ -121,7 +121,7 @@ and q0107, interpolated in a where the partner has no dump at that time) [JUDGEM
   meshes, early and smooth). REFUTED outside 0.97-1.03 (indicative only: G3-2 is judged at
   a = 64, 100, 132).
 
-## 2026-12-01 09:27 PST: outcome of the M8 early reading (B-20261201-172442-cf96c6d); a cause test, prediction first
+## 2026-12-01 09:26 PST (labelled 09:27 before I read the clock): outcome of the M8 early reading (B-20261201-172442-cf96c6d); a cause test, prediction first
 
 Rows (raw exact band; m8_early.png looked at below):
 - t = 1.0 (a = 2.25), every member at a dump of its own: M8/q0060 = 1.0000001 in amplitude,
@@ -138,3 +138,17 @@ Rows (raw exact band; m8_early.png looked at below):
   q0060/q0107 ratio at t = 1, 1.0026). REFUTED outside 1.05-1.11: then the 8 per cent is in M8 or
   q0060, not in the interpolation. Rule from now on (either way): K2 is read only at times where
   both M8 and q0060 have a dump (integer t), never interpolated.
+
+## 2026-12-01 09:28 PST: outcome of the cause test (B-20261201-172707-e07b702; first attempt B-20261201-172638-cce6ad4 failed on my selection of integer-t dumps, header times are 0.25 n + 0.008, on record); Newtonian seed-2 pair started
+
+- q0107 at t = 1.4375 from its neighbouring dumps (1.258, 1.508) against its dumps near integer t
+  (1.008, 2.008): amplitude ratio 1.0773 (m8_coarse.png looked at). Prediction 1.07-1.09 HOLDS:
+  the 1.084 of M8/q0060 at t = 1.4375 is the log-interpolation of q0060 over 1.0 in t at an epoch
+  where the band does not grow as a power of a; with q0107 interpolated the same way its band is
+  9.036e-9 against q0060's 9.008e-9 (0.15 per cent in amplitude). M8 and q0060 agree at their
+  common dump t = 1 to 1.5e-7. Cause named after a run that could have failed. K2 is read at
+  integer t only (rule of the 09:26 entry).
+- NS2a/NS2b started now (one core each, build_cpu_v06, `pop_newton128.athinput`, the seed-1
+  command), particles `particles_newton.nrp` of D2a/D2b (125 829 136 bytes each, written at 09:23,
+  the size of seed 1's). Disk about 50 GB each (seed 1: 50 GB). Predictions NS2-a, NS2-b of the
+  09:20 entry.
