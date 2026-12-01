@@ -21,7 +21,12 @@ harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-
   - q0146 E-f1t-half128: DONE (job 6024, 4 min 14 s, 5.4 GB; run E-20261201-210218-c5e2b57 closed). Ran the file
     df1e1dae... = `scratch/core/exe/core_nrpic_v11/athena_gpu` (release card executable by sha256); ruling requested
     (outbox ruling-q0146-on-release-binary). SR128Th read: see future/round1 JOURNAL entry 2.
-  - q0147 E-f1-amp128, q0148 E-f3c-seeds128, q0149 E-f1-mesh256s: waiting (future/round1 entry 1 predictions).
+  - q0147 E-f1-amp128, q0148 E-f3c-seeds128: waiting (future/round1 entry 1 predictions). q0149 E-f1-mesh256s was
+    REMOVED at 14:35 PST to keep four entries waiting; it returns with its s = 1/2 partner (lists
+    future/round1/inputs/f1_mesh256{s,h}.list) as one entry when disk and queue allow.
+  - q0151 E-fs128-r1: waiting; release card executable; F6 (no kicks) at A = 1, 1000 and F10 (kicks at crossing) at
+    A = 1, 1000 and scale 1 on the 2412.19731 set-up at 128^3 (future/round2 entry 2: predictions Q1-Q6). Readers to
+    write: shell powers from `fs.sf.tens.hst` (columns 9-12, mesh against lockstep) and h_+ skewness from dumps.
   - q0150 E-t128-mech: waiting; release card executable; inflection deck both sectors at 128^3 with s = 1, -1, 1/2,
     tensor only, scalar only (future/round2 entry 1: predictions P1-P7, A10 of tensor/spec/TESTS.md).
   - Readers: q0150 with `stage/G2T/verifier/scripts/u3.py`-like decomposition (write `future/round2/scripts/mech.py`
@@ -34,7 +39,8 @@ harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-
 2. G2T gate review: give the reviewer `stage/G2T/CRITERIA.md`, `CHECK_VERDICTS.md`, `verifier/VERIFIER.md`,
    `tensor/spec/TESTS.md` (A1-A10, dated), `tensor/check/CHECK.md`, and the run ids; the open items are T9(c) M
    (A10 on the card, q0150) and T9(a), (d) (256^3, not run).
-3. Round B F6/F10 on the published lattice set-up: future/round2 entry 2 (deck, amplitude, what is queued or not).
+3. Round B: read q0150 (A10) and q0151 (F6/F10) when they end, against round2 entries 1-2; then the F10 ladder
+   (A = 10, 100, 300, scale 10) and F6's 8 seeds. The published normalisation of sigma_h stays [TO VERIFY] (R54).
 4. Processor work: the F1 pair reader; F3 256^3 reading; F4.1 deck; F8 design note; F11 reader; mf_check Q_1 per
    shell at t = 0 (REVIEW-wave3 P.2).
 

@@ -14,15 +14,15 @@ last-result: Lead batch 52 (2026-12-01 14:11- PST):
                slice test (E-20261201-222616-0bd9323); figures looked at; REVIEW-wave3 part P.
              - TESTS.md A8-A10 (T10 reading, scale, A7-M replaced by A10); CRITERIA.md claims/no-claims adopted.
              - SPEC_MULTIFIELD A1-A7 accepted (section 8, dated), first runs of F7/F12 under core-v0.12 named.
-             - Round B: q0150 E-t128-mech queued (release card executable; predictions future/round2 entry 1);
-               the FS deck of 2412.19731 built (E-20261201-222015-dac98ab); its amplitude: entry 2.
+             - Round B: q0150 E-t128-mech and q0151 E-fs128-r1 queued (release card executable; predictions
+               future/round2 entries 1-2); FS amplitude fixed by sigma_h (E-20261201-223300-a81991d).
              - DISK.md: 3.24 TB; 0.17 TB superseded, 1.09 TB read under signed gates; nothing deleted.
 open:        G3: commit the full pass, then the fresh verifier (stage/G3/VERIFIER_LIST.md); C9/C15 schematics.
              G2T: gate review; A10 on the card (q0150). F6/F10: see future/round2 entry 2 and HANDOFF.
              mf_check: Q_1 per shell at t = 0 (REVIEW P.2). Future work on processors: F3 256^3 reading, F4.1
              deck, F8 design note, F11 reader, the F1 pair reader.
-queue:       q0146 E-f1t-half128 (Slurm job 6024, pending; release binary by sha256), q0147 E-f1-amp128,
-             q0148 E-f3c-seeds128, q0149 E-f1-mesh256s, q0150 E-t128-mech (waiting).
-card-hours:  G3 about 11.2 of 60; tensor q0137 0.11; future work 0 used (2.6 requested in the queue).
+queue:       q0146 done (job 6024; SR128Th T8(a) holds, E-20261201-223206-d97fc46); waiting: q0147 E-f1-amp128,
+             q0148 E-f3c-seeds128, q0150 E-t128-mech, q0151 E-fs128-r1; q0149 removed (returns with its partner).
+card-hours:  G3 about 11.2 of 60; tensor q0137 0.11; future work 0.07 used (q0146), 2.2 requested in the queue.
 risks:       RISKS.md R45 (variance), R49 (checksum time), R51 (T9(c) M: mechanism), R53 (queue wait),
              R54 (FS amplitude normalisation), R55 (disk).
