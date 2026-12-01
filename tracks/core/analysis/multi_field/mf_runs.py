@@ -142,7 +142,7 @@ GROUPS = {
     ],
     # stop on a statically refined mesh (T17): the de Sitter deck with one refined region
     "s3": [
-        ("smr", (DS, "\n<mesh_refinement>\nrefinement = static\n\n<refinement1>\n"
+        ("smr", (DS, "\n<mesh_refinement>\nrefinement = static\n\n<refined_region1>\n"
                      "level = 1\nx1min = 1.0\nx1max = 3.0\nx2min = 1.0\nx2max = 3.0\n"
                      "x3min = 1.0\nx3max = 3.0\n"),
          [mf("mf_desitter_modes.txt"), "meshblock/nx1=16", "meshblock/nx2=16",
