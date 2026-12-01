@@ -1,0 +1,18 @@
+claim_id	label	status	loc_rows	loc_resolved	links	locator
+937	fulltext	checked	1	1		2401.08530v2:Stochastic_Inflation.tex:L758-778
+938	fulltext	checked	2	2		2401.08530v2:Stochastic_Inflation.tex:L737; 2401.08530v2:Stochastic_Inflation.tex:L780
+939	fulltext	checked	2	2		2512.14649v2:PRD_v2.tex:L375; 2512.14649v2:PRD_v2.tex:L693
+940	fulltext	checked	3	3		2512.14649v2:PRD_v2.tex:L559; 2512.14649v2:PRD_v2.tex:L562; 2512.14649v2:PRD_v2.tex:L570-572
+941	fulltext	checked	2	2		2610.32592v1:chap_SINR.tex:L8; 2610.32592v1:chap_SINR.tex:L53
+942	fulltext	checked	2	2		2610.32592v1:chap_SIbeyondGR.tex:L533-534; 2610.32592v1:chap_SIbeyondGR.tex:L563-568
+943	judgement	unlocated	3	3		2610.32592v1:chap_SIGR.tex:L577; 2401.08530v2:Stochastic_Inflation.tex:L774; 2610.32592v1:chap_SIbeyondGR.tex:L534
+944	fulltext	checked	3	3		2412.19731v1:numerical-methods.tex:L18-19; 2412.19731v1:numerical-methods.tex:L44-46; 2412.19731v1:results.tex:L133-137
+945	fulltext	checked	3	3		2412.19731v1:results.tex:L176-195; 2412.19731v1:summary.tex:L9-12; 2412.19731v1:numerical-methods.tex:L96
+946	fulltext	checked	3	3		2412.19731v1:results.tex:L313-316; 2412.19731v1:results.tex:L342-348; 2412.19731v1:results.tex:L391-407
+947	fulltext	checked	2	2		2604.03628v2:main.tex:L120; 2604.03628v2:main.tex:L291-304
+948	fulltext	checked	3	3		2604.03628v2:main.tex:L458; 2604.03628v2:main.tex:L472; 2604.03628v2:main.tex:L598
+949	fulltext	checked	3	3		2604.03628v2:main.tex:L648-656; 2604.03628v2:main.tex:L683-685; 2604.03628v2:main.tex:L711-713
+950	fulltext	checked	2	2		2201.10333v1:quantum-infl-14jan.tex:L1271-1281; 2201.10333v1:quantum-infl-14jan.tex:L1526
+951	fulltext	checked	1	1		gr-qc/9302019v1:main.tex:L427-437
+952	background	unlocated	2	2		2006.16182v2:main_journal.tex:L719-722; 2203.13852v2:main.tex:L748
+953	judgement	unlocated	0	0		

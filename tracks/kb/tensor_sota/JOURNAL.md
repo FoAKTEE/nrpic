@@ -98,3 +98,19 @@ A smoke run of the same script (3 modes) went to scratch/kb/tmp/smoke_l1 before 
 (not used). The claims plan plans/plan_claims.json (17 new claims, 14 verified at their locators,
 2 judgements, 1 background) passed a dry run (scratch/kb/tmp/dry_claims: every locator row resolves,
 including the four sources fetched today and not ingested; other claim rows unchanged).
+
+## Entry 3 (2026-12-01 05:00 PST): claims written; deliverable; outcomes of P1-P5
+
+- Claims 937-953 written to the working database by run kb-20261201-125258-29e241f (14 fulltext
+  checked with every locator row resolved, 2 judgement, 1 background; other rows unchanged).
+- Outcomes of the reading predictions (final): P1 HOLDS (no implementation of the tensor sources in
+  any paper read; Florio-Shellard is initial-data only). P2 HOLDS. P3 PARTLY REFUTED (2604.03628's
+  main SIGW is post-reheating; the inflationary part is an appendix, large-NG only, not converged;
+  the inflationary lattice has no metric perturbations). P4 HOLDS. P5 REFUTED in part: corpus
+  locators exist for the leading-order relations (2006.16182, 2203.13852) and Stewart-Lyth was
+  fetched; the conversion of Stewart-Lyth's amplitude normalisation to paper A's h_ij is not
+  derived here (only the normalisation-independent correction factor is used).
+- New finding, not predicted at entry 0: paper A and the thesis write the tensor draw with different
+  normalisation and opposite-looking signs (claim 943); recorded as a request to E-stoch-inf.
+- SOTA_TENSOR.md and README.md written. Not done: ingest of the four fetched sources, snapshot,
+  second-agent check of the claims, reading of 2408.13673, 2109.01398, 2111.09163 beyond abstracts.
