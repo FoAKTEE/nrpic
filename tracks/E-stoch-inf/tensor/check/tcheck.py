@@ -959,9 +959,50 @@ def cmd_predict(a):
     plt.close(fig)
 
 
+def cmd_amend(a):
+    """The proposed amended T3/T4 criteria evaluated on a `con` output with pairs s1 (s = 1), sh (1/2), m3 (1e-3)."""
+    c = json.load(open(a.con))
+    s1, sh, m3 = c["s1"], c["sh"], c["m3"]
+    er = c.get("even_ratio", [])
+    rows = []
+    for i, (x, y, z) in enumerate(zip(s1, sh, m3)):
+        FM = z["rms_OM"]
+        FH = z["OH_minus_Rlin_over_rmsOH"] * z["rms_OH"]
+        RH = x["OH_minus_Rlin_over_rmsOH"] * x["rms_OH"]
+        FD = z["div_odd_At_over_qhAt"] * z["rms_qhAt_odd"]
+        D1 = x["div_odd_At_over_qhAt"] * x["rms_qhAt_odd"]
+        row = dict(time=x["time"],
+                   A2_OM_over_floor=x["rms_OM"] / FM, A2_div_over_floor=D1 / FD,
+                   A3_H_remainder=RH, A3_bound=1e-3 * x["rms_OH"] + 2 * FH, A3_holds=bool(RH <= 1e-3 * x["rms_OH"] + 2 * FH),
+                   floor_EH=z["rms_EH"], floor_EM=z["rms_EM"])
+        if i < len(er):
+            e = er[i]
+            EHh, EMh = y["rms_EH"], y["rms_EM"]
+            row.update(A4_EH_ratio=e["EH_ratio"], A4_EH_applies=bool(EHh > 10 * z["rms_EH"]),
+                       A4_EM_ratio=e["EM_ratio"], A4_EM_applies=bool(EMh > 10 * z["rms_EM"]))
+            row["A4_EH_holds"] = (not row["A4_EH_applies"]) or (0.24 <= e["EH_ratio"] <= 0.26)
+            row["A4_EM_holds"] = (not row["A4_EM_applies"]) or (0.24 <= e["EM_ratio"] <= 0.26)
+        rows.append(row)
+    summ = dict(A2_OM_max_over_floor=max(r["A2_OM_over_floor"] for r in rows),
+                A2_div_max_over_floor=max(r["A2_div_over_floor"] for r in rows),
+                A3_all_hold=all(r["A3_holds"] for r in rows),
+                A4_EH_all_hold=all(r.get("A4_EH_holds", True) for r in rows),
+                A4_EM_all_hold=all(r.get("A4_EM_holds", True) for r in rows),
+                A4_EH_dumps_applied=sum(1 for r in rows if r.get("A4_EH_applies")),
+                A4_EM_dumps_applied=sum(1 for r in rows if r.get("A4_EM_applies")))
+    os.makedirs(a.out, exist_ok=True)
+    json.dump(dict(summary=summ, rows=rows), open(os.path.join(a.out, "amend.json"), "w"), indent=1)
+    print(json.dumps(summ, indent=1))
+    for r in rows[::3]:
+        print({k: (round(v, 4) if isinstance(v, float) and abs(v) > 1e-3 else v) for k, v in r.items()})
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("amend")
+    p.add_argument("out")
+    p.add_argument("--con", required=True)
     p = sub.add_parser("predict")
     p.add_argument("out")
     p.add_argument("--meshes", nargs="+", type=int, default=[32, 64])
@@ -1011,7 +1052,7 @@ def main():
     p.add_argument("--runs", nargs="+", required=True)
     p.add_argument("--labels", nargs="+", required=True)
     a = ap.parse_args()
-    dict(predict=cmd_predict, t0=cmd_t0, t1=cmd_t1, t7=cmd_t7, t9=cmd_t9, lin=cmd_lin, con=cmd_con, sc=cmd_sc, tt=cmd_tt)[a.cmd](a)
+    dict(amend=cmd_amend, predict=cmd_predict, t0=cmd_t0, t1=cmd_t1, t7=cmd_t7, t9=cmd_t9, lin=cmd_lin, con=cmd_con, sc=cmd_sc, tt=cmd_tt)[a.cmd](a)
 
 
 if __name__ == "__main__":
