@@ -364,6 +364,8 @@ def run_step1(out, npr):
     ax[2].set_ylabel(r"$h_B$ ratio at equal $a$")
     ax[2].legend(fontsize=7)
     ax[2].set_title("L2, L3: lapse leg; eta leg at equal a")
+    for x in ax:                       # members not yet run leave a panel empty: fix the range
+        x.set_xlim(3.0, 150.0)
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(out, f"step1.{ext}"), dpi=130)
