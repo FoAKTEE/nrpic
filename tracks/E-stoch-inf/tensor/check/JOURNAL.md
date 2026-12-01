@@ -399,3 +399,19 @@ predictions entry 5); it was dispatched before core's q0136, so it runs on a car
 judged. Not done: T8, T9(a, d) readings (need q0137; T9(d) needs 256^3); the s^2 scaling of T5's even part (a
 scalar + tensor pair at half amplitude); a comparison of the scalar sector of BE with SB. Card time charged by this
 package so far: 0 (q0137 not started). Processor time: about 7 core-hours (lists A-F) plus analyses.
+
+## entry-13 (2026-12-01 10:51 PST, lead of E, batch 49): reading q0137 (E-20261201-153921-9bc2b1f), before the reader runs
+
+- Job 6006 completed 09:26-09:32 PST (6 min 22 s, 0.11 card-hours; rc = 0 for SR128T, USR128T, USR128S); closed with
+  `nrpic-run finish` (74 files, 8.55 GB on /data). It ran BEFORE core's q0136 (core-nt-card, job 6012 still pending at
+  10:50 PST): the card build of core/noise-tensor is read here without core's own card check; what it shows is Track
+  E's evidence on the card build, not core's release condition (a).
+- Reader: `t8card.py` (new, this entry): `tcheck.py lin` extended to the n1024 mode file and nmax2 = 1024; lattice
+  reference only for |n|^2 <= 256 (k <= k_max/2, grouped by the sorted |n| triple), continuum reference per shell for
+  all 854 shells; ratio r_meas = Delta[h^TT_ij]/Delta[R^NR] = 2 <|c+|^2+|cx|^2>/(L^3 <|R_ll|^2>) per shell at the last
+  dump (SPEC 10; tcheck's coefficients carry L^1.5, ladder_lib's do not), against r_ref = 0.9828 x 16 eps1(N_cross)
+  (R6 range 0.98195-0.98364 replaced by its middle; the band is 1e-3, far inside the per-shell tolerance). T9 with
+  `tcheck.py t9 --nmax2 1024`.
+- Predictions: entry 5 stands unchanged. Added for the normalisation: if the ratio leg comes out near 0.49, 1.97 or
+  (2 pi)^{+-3} times 0.983 the cause is the convention of the reader, not the run; that would be written as a reader
+  defect and fixed, not as a failure of T8(c).
