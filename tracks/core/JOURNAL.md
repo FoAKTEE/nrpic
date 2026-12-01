@@ -3857,3 +3857,10 @@ tab outputs in %.16e; restart output switched off; about 2 min and 10 GB per var
   [JUDGEMENT; the linear cloud's leaf weights add a uniform shift per lattice cell, so a
   residual step of second order is expected.] Refuted by jumps above 1/3 of D1's: then
   the option does not cure the step and the answer to A's question 3 is "not available".
+
+First attempt core-20261201-211353-129d57d FAILED (my script's error, no result taken): all
+four variants stopped in AthenaK's parser, "Parameter 'data_format' in block 'output2' on
+command line not found" (a command-line parameter must exist in its block). The script now
+writes a copy of the deck with `data_format = %23.16e` in output2 and output4 and
+`deposit_fine_shape = false` (its default) in <particles>, and gives only parameters the
+deck holds on the command line. Predictions DS1-DS4 unchanged.

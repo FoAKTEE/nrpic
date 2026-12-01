@@ -34,8 +34,11 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "python"))
 from nrpic import figstyle as fs  # noqa: E402
 
 COMMON = ["time/nlim=0", "fastflow/start_time_0=1000.0", "particles/traj_ntrack=0",
-          "output7/file_type=hst", "output7/dt=1.0e9",
-          "output2/data_format=%23.16e", "output4/data_format=%23.16e"]
+          "output7/file_type=hst", "output7/dt=1.0e9"]
+# lines added to a copy of the deck (a parameter given on the command line must exist in
+# its block): tab outputs of the x line in %.16e, and deposit_fine_shape at its default
+ADD = {"<output2>": "data_format = %23.16e", "<output4>": "data_format = %23.16e",
+       "<particles>": "deposit_fine_shape = false"}
 VARIANTS = {
     "D0": [],
     "D1": ["particles/nfilter=0", "particles/filter_compensate=false"],
@@ -59,10 +62,25 @@ def read_tab(path, col):
     return data[:, names.index("x1v")], data[:, names.index(col)]
 
 
-def run_variant(a, name):
+def make_deck(a):
+    """copy of the deck with the lines of ADD after their block headers"""
+    out = []
+    with open(a.deck) as fp:
+        for line in fp:
+            out.append(line)
+            key = line.split("#")[0].strip()
+            if key in ADD:
+                out.append(ADD[key] + "\n")
+    path = os.path.join(a.out, "deck_prec.athinput")
+    with open(path, "w") as fp:
+        fp.writelines(out)
+    return path
+
+
+def run_variant(a, name, deck):
     d = os.path.join(a.out, name)
     os.makedirs(d, exist_ok=True)
-    cmd = [a.exe, "-i", a.deck, "-d", d, "problem/id_file=" + a.id,
+    cmd = [a.exe, "-i", deck, "-d", d, "problem/id_file=" + a.id,
            "particles/particle_file=" + a.particles] + COMMON + VARIANTS[name]
     t0 = time.time()
     with open(os.path.join(d, "stdout.txt"), "w") as fp:
@@ -127,9 +145,10 @@ def main():
     a = p.parse_args()
     names = a.only.split(",")
     res = {"exe": a.exe, "variants": {}}
+    deck = make_deck(a)
     for n in names:
         if not a.analyse_only:
-            res["variants"][n] = {"run": run_variant(a, n)}
+            res["variants"][n] = {"run": run_variant(a, n, deck)}
             print(n, res["variants"][n]["run"]["rc"], res["variants"][n]["run"]["wall_s"],
                   flush=True)
     lines = {}
