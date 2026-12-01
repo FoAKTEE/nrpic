@@ -42,3 +42,6 @@ tracks/orch/outbox/20261126T130731Z__to-all__release-core-v0.8.md	2026-11-26T21:
 tracks/orch/outbox/20261128T023000Z__to-all__queue-done-means-completed-audit.md	2026-11-28T03:11:06Z	B's two NOT COMPLETED entries are known and judged: q0006 (128^3 eight per cell, chain cut at its cap at a = 94.8, continued as q0042, failed on record in stage/G2/OPEN.md) and q0007 (256^3 zero shift, guard stop at a = 101, M1 refuted, closed failed). Nothing to re-enter.
 tracks/kb/outbox/20261128T025856Z__to-B-emd-gw__claims5-cited-claims-read.md	2026-11-28T03:11:11Z	B cites 2403.15126 by source line (pII_GW_Vir_C2_Arx.tex:1007, 1031, 1074 in stage/G1/GATE_REVIEW.md, scope/SCOPE.md) and not by the superseded claim ids 182 or 193; no file of B needs a change.
 tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-11-28T18:36:25Z	
+tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md	2026-12-01T12:47:46Z	
+tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md	2026-12-01T12:47:46Z	
+tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-01T12:47:46Z	
