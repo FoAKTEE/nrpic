@@ -3255,3 +3255,18 @@ Processor time: two builds (3 jobs each, about 6 min), R10 2 cores 8 min, Q10 1 
 M10 2 cores under 1 min, T10 up to 6 cores 2 min, C2 set-up 1 core 13 min, four analyses
 of 1 core under 1 min each; at most 6 cores at a time (the C2 set-up ended at 09:05:49Z,
 before T10 started at 09:08:51Z; run.log times).
+
+## 2026-12-01, batch 46, session core-lead-46 (round without new source)
+
+Start 12:33Z: merged main (decision 0057 new). q0122 (job 5835) COMPLETED by sacct, 23:34
+elapsed, three lines rc=0; closed with `nrpic-run finish` (d13970df).
+
+### Prediction V10 (12:37Z), before the release-build comparison
+
+The clerk's release build `.work/build_cpu_v10/src/athena` (sha256 f6a6640a..., built
+2026-11-29 01:21 PST) against core's published `scratch/core/exe/core_nrpic_v10/athena_cpu`
+(5be57988...), `analysis/release/regress_v04.py`, twelve set-ups, 3 cores. Tag core-v0.10
+is on 87da91ef; `git diff --stat core-v0.10 main -- athenak/src python problems scripts docs`
+is empty today. Expect: 75 of 75 items identical, classes a, b, a+b, other empty (V10).
+Refuted by any differing item; then the two builds differ in more than their directory
+(flags, compiler, source), and the clerk's build is not the tested one.
