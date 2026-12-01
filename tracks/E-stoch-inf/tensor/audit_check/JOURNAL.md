@@ -285,3 +285,34 @@ above; plateau = median over N in [0.75, 2.0]):
 - B0: <|H|/[H]> between 0.5 and 2 times Z3's (the residual of the background step does not depend
   much on the formulation in a homogeneous box) [weak prediction; a homogeneous Z4c run keeps Theta
   at its own residual].
+
+## Entry 8 (2026-12-01T15:25Z): outcomes of step (3), run E-20261201-152111-b18ce53; C1 stopped
+
+Ten rows with my reader (`rows.json`, `fig_rows.png` looked at: red dots on 1 for all ten rows;
+filled blue squares near 1 except rows 4, 5 near 0.58 and row 10 at 2.4):
+
+| Row | audit's ours | mine | mine/ours | P1(audit's reading)/(mine x 3.97^n) |
+|---|---|---|---|---|
+| 1 SR dphi/phi_b 68% at N_f = 8.10 | 2.88e-7 | 2.893e-7 | 1.005 | 0.871 |
+| 2 SR dPi/Pi_b at N = 1.98 (0.99: 1.587e-5, 2.95: 1.549e-5) | 1.5e-5 | 1.613e-5 | 1.075 | 0.937 |
+| 3 SR R^NR 68% at N_f (without the lap E term: 2.287e-5) | 2.28e-5 | 2.294e-5 | 1.006 | 0.879 |
+| 4 USR dphi/phi_b at N = 2.05 (1.80: 8.25e-6, 2.30: 8.10e-6) | 8.5e-6 | 8.611e-6 | 1.013 | 0.585 |
+| 5 USR dK/K_b at N = 1.80 (1.55: 4.203e-7) | 4.2e-7 | 4.15e-7 | 0.988 | 0.577 |
+| 6 USR dPi/Pi_b at N_f = 10.0 | 1.24e-2 | 1.243e-2 | 1.002 | 1.014 |
+| 7 USR R^NR 68% at N_f | 0.89 | 0.8947 | 1.005 | 0.958 |
+| 8 USR R^NR 100% (max\|R - <R>\| 4.568; (max-min)/2 4.513) | 4.57 | 4.513 | 0.988 | 1.005 |
+| 9 SR <\|M\|/[M]> plateau, median C64S/C128S/CL256S (5.314e-6, 5.296e-6, 6.151e-6) | 5e-6 | 5.314e-6 | 1.063 | 0.711 |
+| 10 SR <\|H\|/[H]> plateau, same (5.124e-13, 5.339e-13, 6.654e-13) | 5e-13 | 5.339e-13 | 1.068 | 2.378 |
+
+- P3a HELD (one-point rows within 3 per cent at the same N; row 2 within 8 per cent over N = 1-3).
+- P3b HELD (R^NR rows within 1 per cent; the 100 per cent band is max|R - <R>| = 4.568 in the
+  audit's definition, 1 per cent below with (max - min)/2).
+- P3c HELD (M and H plateaus within 7 per cent of the rounded "about" values).
+- P3d HELD: 9 of 10 in [0.5, 2] (0.577 to 1.014), the H row at 2.38; median of the nine 0.879.
+- Extra, existing records: half amplitude against full, plateau ratio C128S/FL128h = 3.58,
+  CL256S/FL256h = 2.47: the plateau of our records does not scale as a pure second order (4).
+
+C1 (Courant 1/8) stopped by me at 15:20Z by its PID (exit 143 in exits.txt of
+E-20261201-144630-eb61ebc) after 96 records to N = 1.158: the run held the owner's core allotment
+(16 of 16 busy) so that the analyses could not start. Its record covers N in [0.75, 1.16]; it is
+read time-matched against Z1 over that range only.
