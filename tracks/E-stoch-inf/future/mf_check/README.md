@@ -1,6 +1,7 @@
 # future/mf_check: Track E's independent check of core's several scalar fields
 
-Helper package of E-stoch-inf, batch 51a (2026-12-01; decision 0062 item 1(b) and (c)). It checks core's branch
+Helper package of E-stoch-inf, batch 51a (2026-12-01; decision 0062 item 1(b) and (c)); finished 2026-12-01: verdict
+"blocking for a release: none", core's slice confirmed (CHECK.md sections 1 and 3). It checks core's branch
 `core/multi-field` (executable `scratch/core/exe/core_multi-field/athena_cpu`, COMMIT 1bf92df8, read-only; nothing
 built) with Track E's own decks, mode files, readers and references, processors only (0 card-hours). The verdicts are
 in `CHECK.md`; predictions and outcomes in `JOURNAL.md`; the derivation of item 1 in `DERIVATION.md`. Nothing of
@@ -14,10 +15,10 @@ core's `python/nrpic/` or `tracks/core/analysis/` is imported or run.
 | `mfref.py` | own reference: quadratic-form potentials with bilinear couplings, background in code units, Bunch-Davies mode matrices (imports `../plan/mf/twofield_ref.py`), mode file writer in core's format, independent DOP853 integration after t* (option: M_IJ diagonal, the review's B5 control), window, hemisphere, draws (Track E's Philox re-implementation `noise/ref/philox_ref.py`; dof 0, 3, 4), placement on the mesh, the two candidate slices, the linearised constraints |
 | `make_cases.py` | Track E's decks and mode files: S2 (two fields, bilinear coupling, turn 0.53 H at the slice), M4 (double quadratic, turn 2-4 e-folds after the last crossing), T3 (three rolling fields), SP (inflaton and massless spectator) with its single-field twin SP1 |
 | `make_tensor.py` | tensor mode file of S2 from Track E's tensor solver (`tensor/spec/ref/tensor_ref.py`) on the two-field background |
-| `mfcheck.py` | analyses: `predict`, `slice` (item 1), `kicks`, `cross` (review B5), `con` (M5), `spect` (M1-M3, M7), `m4`, `bytes`, `hist`, `lean` (item 3), `tensor` (item 4) |
+| `mfcheck.py` | analyses: `predict`, `slice` (item 1), `kicks`, `cross` (review B5), `con` (M5), `spect` (M1-M3, M7), `ratio` (order of M1), `m4`, `bytes`, `hist`, `lean` (item 3), `tensor` (item 4) |
 | `figstyle.py` | copy of `harness/style/figstyle.py` |
 | `scripts/run_list.sh` | runs a list of processor runs (one core each, `MAXJ` at a time); executable keys `mf` (branch) and `nt` (tensor candidate) |
-| `inputs/` | decks, mode files, `cases.json`, run lists `smoke`, `list_s2`, `list_b`, `list_c`, `list_d`; deck variants `S2q` (noise_mode_scale_1, _2 in the deck), `S2_lean`, `M4_lean`, `S2_rst`, `S2T` (tensor sources), `sr64_scalar_nf1` (Track E's SR deck with `nfields = 1`) |
+| `inputs/` | decks, mode files, `cases.json`, run lists `smoke`, `list_s2`, `list_b` to `list_h` (JOURNAL entries 2-10); deck variants `S2q` (noise_mode_scale_1, _2 in the deck), `S2_lean`, `M4_lean`, `S2_rst`, `S2T` (tensor sources), `SPq` (spectator deck with the mode-scale keys), `sr64_scalar_nf1` (Track E's SR deck with `nfields = 1`) |
 
 ## How to rerun
 

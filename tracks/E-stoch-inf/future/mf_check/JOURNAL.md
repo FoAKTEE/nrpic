@@ -289,3 +289,14 @@ t = 1.5 on (fourth order in the step); At_ij by 4 to 7 from t = 2.5 on and Pi by
 i.e. a part of the At_ij and Pi difference converges at about second order in the step. Both paths converge to each
 other; which path carries the slower part is not established (cause not named: no run separates it). Size: at most
 7.7e-8 of the perturbation at cfl 0.125, 5.8e-7 at cfl 0.25, against 1e-4 of the lockstep's own step error.
+
+Correction (12:16 PST): entry 5's outcome says "J itself about 1e-7"; that size was not measured (no run printed the rms
+of J on SP). Withdrawn; CHECK.md states the 8.5e-22 as an absolute number only. Entry 9's "a few 1e-15 absolute" for
+the Pi difference at t = 0.54 is likewise an estimate, labelled [JUDGEMENT] in CHECK.md.
+
+## Entry 11 (12:16 PST): close
+
+CHECK.md written: core's slice confirmed (section 1); per test my number beside core's (section 2); "blocking for a
+release: none" (section 3); amendments A1-A7 to SPEC_MULTIFIELD.md (section 4); not done (section 5); requests
+(section 6). Not run: 64^3 (M4 resolution leg), M8 (card), four rolling fields, the 75 regression items, the scale
+test of the tensor sector's effect on the scalars. Disk: about 1.6 GB under scratch/E-stoch-inf/ (on /data).
