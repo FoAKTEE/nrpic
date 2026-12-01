@@ -1,0 +1,102 @@
+{
+  "by": "kb-tensor_sota",
+  "actions": [
+    {"do": "add", "label": "fulltext", "kind": "method", "paper": "2401.08530", "track": "E-stoch-inf",
+     "locator": "2401.08530v2:Stochastic_Inflation.tex:L758-778",
+     "text": "arXiv:2401.08530 (section Stochastic gravitons) adds to the traceless extrinsic-curvature equation a tensor source -(1/2) a^2 sum_{s=+,x} e^s_ij(k) S_h^s + c.c., with S_h^s = (1/sqrt2) S_h(k) alpha^s_k + c.c., S_h = h_k W_ddot + (2 h_k_dot + 3 H h_k) W_dot, the same window for both polarisations, and independent unit Gaussian draws per polarisation and wave vector.",
+     "evidence": "read at the locator, tensor_sota batch 47"},
+    {"do": "verify", "id": "@0", "locator": "2401.08530v2:Stochastic_Inflation.tex:L758-778", "evidence": "read at the locator"},
+
+    {"do": "add", "label": "fulltext", "kind": "result", "paper": "2401.08530", "track": "E-stoch-inf",
+     "locator": "2401.08530v2:Stochastic_Inflation.tex:L737; 2401.08530v2:Stochastic_Inflation.tex:L780",
+     "text": "arXiv:2401.08530 adds the decohered linear gravitons to the stochastic sources following Tasinato (PRD 105, 023521; arXiv:2201.10333), at linear order and independently of the scalar sources (scalar-decoupled limit), and remarks that the competition between scalar and tensor sources seems to favour the tensor ones in slow roll; it leaves the numerical study to the future.",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@2", "locator": "2401.08530v2:Stochastic_Inflation.tex:L737; 2401.08530v2:Stochastic_Inflation.tex:L780", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "limitation", "paper": "2512.14649", "track": "E-stoch-inf",
+     "locator": "2512.14649v2:PRD_v2.tex:L375; 2512.14649v2:PRD_v2.tex:L693",
+     "text": "arXiv:2512.14649 implements only the scalar stochastic sources in its BSSN code (GRTeclyn): it says the graviton coarse-graining of arXiv:2401.08530 would add a source to the traceless extrinsic curvature but that the work focuses on scalar input, and that the tensor sources are not implemented.",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@4", "locator": "2512.14649v2:PRD_v2.tex:L375; 2512.14649v2:PRD_v2.tex:L693", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "result", "paper": "2512.14649", "track": "E-stoch-inf",
+     "locator": "2512.14649v2:PRD_v2.tex:L559; 2512.14649v2:PRD_v2.tex:L562; 2512.14649v2:PRD_v2.tex:L570-572",
+     "text": "arXiv:2512.14649 shows binned spectra of K, of the traceless extrinsic curvature and of sqrt(3 K~_ij K~^ij/2) (256^3, M_Pl = 100 program units); it finds the anisotropic power comparable to the isotropic one at first and decaying after horizon crossing in the quadratic case but not in the ultra-slow-roll case, and leaves the transverse projector and the scalar-induced gravitational-wave power to future work.",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@6", "locator": "2512.14649v2:PRD_v2.tex:L559; 2512.14649v2:PRD_v2.tex:L562; 2512.14649v2:PRD_v2.tex:L570-572", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "limitation", "paper": "2610.32592", "track": "E-stoch-inf",
+     "locator": "2610.32592v1:chap_SINR.tex:L8; 2610.32592v1:chap_SINR.tex:L53",
+     "text": "The thesis arXiv:2610.32592 (stochastic inflation in numerical relativity) states that its numerical scheme solves the stochastic equations for scalar sources only in synchronous gauge with sigma = 1, that the stochastic graviton sources are not included, and that scalar-induced spin-2 perturbations are present through the nonlinear evolution.",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@8", "locator": "2610.32592v1:chap_SINR.tex:L8; 2610.32592v1:chap_SINR.tex:L53", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "definition", "paper": "2610.32592", "track": "E-stoch-inf",
+     "locator": "2610.32592v1:chap_SIbeyondGR.tex:L533-534; 2610.32592v1:chap_SIbeyondGR.tex:L563-568",
+     "text": "The thesis arXiv:2610.32592 gives the two-point function of the spin-2 source in the spatial Einstein equations as (1/4) delta(k1-k2) (P_ik P_jl + P_il P_jk - P_ij P_kl) |S_h|^2 with the transverse projector P, i.e. sum_s e^s_ij e^s_kl equals that combination (polarisation tensors of norm e^s_ij e^s_ij = 2), and says the spin-2 source enters only the transverse-traceless part with a factor a^2/2 summed over both polarisations.",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@10", "locator": "2610.32592v1:chap_SIbeyondGR.tex:L533-534; 2610.32592v1:chap_SIbeyondGR.tex:L563-568", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "judgement", "kind": "open_question", "paper": "2610.32592", "track": "E-stoch-inf",
+     "locator": "2610.32592v1:chap_SIGR.tex:L577; 2401.08530v2:Stochastic_Inflation.tex:L774; 2610.32592v1:chap_SIbeyondGR.tex:L534",
+     "text": "The normalisation and sign of the tensor noise differ between write-ups by the same authors: arXiv:2401.08530 L774 writes the draw as (1/sqrt2) S_h alpha^s + c.c., the thesis arXiv:2610.32592 chap_SIGR L577 as S_h alpha^s without the 1/sqrt2 and c.c.; paper A puts -(1/2) a^2 on the K~_ij equation, the thesis +a^2/2 on the Einstein-equation form E_ij. Whether these agree depends on the reality convention of the draw and on the sign relating K~_ij to E_ij; a specification must fix both (kb judgement, not derived here).",
+     "evidence": "comparison of the three locators; tensor_sota batch 47"},
+
+    {"do": "add", "label": "fulltext", "kind": "number", "paper": "2412.19731", "track": "E-stoch-inf",
+     "locator": "2412.19731v1:numerical-methods.tex:L18-19; 2412.19731v1:numerical-methods.tex:L44-46; 2412.19731v1:results.tex:L133-137",
+     "text": "arXiv:2412.19731 (Florio and Shellard, GRChombo/GRTeclyn) evolves tensor vacuum perturbations in full GR in geodesic gauge (lapse 1, shift 0, all gauge coefficients zero) on quadratic inflation with m = 1e-4 m_pl and phi_0 = 4 m_pl (H_0 ~ 8.1934e-4 m_pl, G = m_pl^-2), N = 128 cells and L = 3000 m_pl^-1 in its horizon-crossing case (k from 3.63e-3 to 0.134 m_pl).",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@13", "locator": "2412.19731v1:numerical-methods.tex:L18-19; 2412.19731v1:numerical-methods.tex:L44-46; 2412.19731v1:results.tex:L133-137", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "result", "paper": "2412.19731", "track": "E-stoch-inf",
+     "locator": "2412.19731v1:results.tex:L176-195; 2412.19731v1:summary.tex:L9-12; 2412.19731v1:numerical-methods.tex:L96",
+     "text": "arXiv:2412.19731 matches the isotropically binned power of h_+ in full GR to the Mukhanov-Sasaki evolution over 7 e-folds through horizon crossing (all bins but the first), with all tensor modes present in the initial data (Gaussian random field with the mode-function spectrum and its phase; no stochastic source while modes cross), and finds that keeping the k-dependent phase of the mode function improves the match.",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@15", "locator": "2412.19731v1:results.tex:L176-195; 2412.19731v1:summary.tex:L9-12; 2412.19731v1:numerical-methods.tex:L96", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "result", "paper": "2412.19731", "track": "E-stoch-inf",
+     "locator": "2412.19731v1:results.tex:L313-316; 2412.19731v1:results.tex:L342-348; 2412.19731v1:results.tex:L391-407",
+     "text": "arXiv:2412.19731 finds the Hamiltonian and momentum constraint violations within an order of magnitude of sigma_h^2 (sigma_h ~ 1e-5) at N = 64, 128, 256 and not growing, second-order convergence of the tensor power at a high bin, and nonlinear changes of skewness and kurtosis of h_+, h_x only above an initial amplitude factor A > 100 (sigma_h ~ 1e-2 at A = 1000).",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@17", "locator": "2412.19731v1:results.tex:L313-316; 2412.19731v1:results.tex:L342-348; 2412.19731v1:results.tex:L391-407", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "method", "paper": "2604.03628", "track": "E-stoch-inf",
+     "locator": "2604.03628v2:main.tex:L120; 2604.03628v2:main.tex:L291-304",
+     "text": "arXiv:2604.03628 (Caravano, Franciolini, Renaux-Petel) computes scalar-induced gravitational waves in two lattice stages, a nonlinear inflaton lattice on a homogeneous Friedmann background (no metric perturbations, decoupling limit) and a post-reheating lattice of the linearly evolved Newtonian potential, evolving the six components of h_ij with source -4 S_ij and applying the transverse-traceless projector only to observables.",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@19", "locator": "2604.03628v2:main.tex:L120; 2604.03628v2:main.tex:L291-304", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "result", "paper": "2604.03628", "track": "E-stoch-inf",
+     "locator": "2604.03628v2:main.tex:L458; 2604.03628v2:main.tex:L472; 2604.03628v2:main.tex:L598",
+     "text": "arXiv:2604.03628 finds the lattice SIGW spectrum (post-reheating part) in agreement with the semi-analytic second-order result at small Omega_GW, deviations up to order one at large amplitude in its mildly non-Gaussian ultra-slow-roll models, and dramatic failures in amplitude and shape for large non-Gaussianity; the part emitted during inflation is below the numerical noise in the mild cases.",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@21", "locator": "2604.03628v2:main.tex:L458; 2604.03628v2:main.tex:L472; 2604.03628v2:main.tex:L598", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "limitation", "paper": "2604.03628", "track": "E-stoch-inf",
+     "locator": "2604.03628v2:main.tex:L648-656; 2604.03628v2:main.tex:L683-685; 2604.03628v2:main.tex:L711-713",
+     "text": "arXiv:2604.03628 sources tensors during inflation by the flat-gauge stress d_i phi d_j phi only (slow-roll suppressed metric terms dropped), notes that the perturbative inflationary contribution diverges for an early emission time and needs renormalisation (it imposes an arbitrary cut-off), and gives the lattice inflationary spectrum only for its large-non-Gaussianity case without analytic comparison or convergence test.",
+     "evidence": "read at the locators"},
+    {"do": "verify", "id": "@23", "locator": "2604.03628v2:main.tex:L648-656; 2604.03628v2:main.tex:L683-685; 2604.03628v2:main.tex:L711-713", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "result", "paper": "2201.10333", "track": "E-stoch-inf",
+     "locator": "2201.10333v1:quantum-infl-14jan.tex:L1271-1281; 2201.10333v1:quantum-infl-14jan.tex:L1526",
+     "text": "arXiv:2201.10333 (Tasinato) derives a Fokker-Planck equation for coarse-grained superhorizon tensor modes; in de Sitter with sigma = 1 its noise tends to H0^2/(M_Pl^2 pi^2) and the tensor spectrum at crossing is P_T = 2 H0^2/(pi^2 M_Pl^2), and in power-law inflation its stochastic tilt is n_T = -2 eps. The work is analytic (no lattice).",
+     "evidence": "read at the locators (source fetched 2026-12-01; paper not yet ingested)"},
+    {"do": "verify", "id": "@25", "locator": "2201.10333v1:quantum-infl-14jan.tex:L1271-1281; 2201.10333v1:quantum-infl-14jan.tex:L1526", "evidence": "read at the locators"},
+
+    {"do": "add", "label": "fulltext", "kind": "result", "paper": "gr-qc/9302019", "track": "E-stoch-inf",
+     "locator": "gr-qc/9302019v1:main.tex:L427-437",
+     "text": "Stewart and Lyth (gr-qc/9302019) give the next-order slow-roll amplitudes P_R^(1/2) = [1 + (2 - ln2 - gamma_E)(2 eps + delta) - eps] H^2/(2 pi |phi_dot|) and, for each tensor amplitude, P_psi^(1/2) = [1 - (ln2 + gamma_E - 1) eps] H/(2 pi), evaluated at aH = k, with delta = d ln phi_dot / d ln a.",
+     "evidence": "read at the locator (source fetched 2026-12-01; paper not yet ingested)"},
+    {"do": "verify", "id": "@27", "locator": "gr-qc/9302019v1:main.tex:L427-437", "evidence": "read at the locator"},
+
+    {"do": "add", "label": "background", "kind": "result", "paper": "2006.16182", "track": "E-stoch-inf",
+     "locator": "2006.16182v2:main_journal.tex:L719-722; 2203.13852v2:main.tex:L748",
+     "text": "Leading-order slow-roll references stated in the corpus: r = P_T/P_zeta ~ 16 eps (arXiv:2006.16182 L719-722) and P_R ~ H^2/(8 pi^2 M_Pl^2 eps_1) (arXiv:2203.13852 L748).",
+     "evidence": "read at the locators"},
+
+    {"do": "add", "label": "judgement", "kind": "number", "track": "E-stoch-inf",
+     "text": "Run kb-20261201-124725-05470c0 (linear mode equations from Bunch-Davies on the quadratic set-up of arXiv:2512.14649, eps1 = 0.01, H0 = 1e-5 M_Pl, 25 modes): the frozen tensor power is 0.62 to 0.68 per cent below 2 H_k^2/(pi^2 M^2) and within 1.6e-4 of the Stewart-Lyth value; r is 1.6 to 1.8 per cent below 16 eps_k and within 4.5e-4 of the Stewart-Lyth ratio; the variance that the tensor source of arXiv:2401.08530 puts into the traceless extrinsic curvature is 480 to 530 times that of its scalar source, close to 6/eps1.",
+     "evidence": "run kb-20261201-124725-05470c0, results.json and figures fig_linear_spectra, fig_noise_ratio (looked at)"}
+  ]
+}

@@ -81,3 +81,20 @@ Predictions before running:
   on super-Hubble scales and ||delta/3 - khat khat||^2 = 2/3). Refuted if the time-integrated ratio is
   below 100 or above 2000.
 - L1d. With paper B's numbers P_T ~ 2.0e-11 and P_R ~ 1.3e-10 near the start (H0 = 1e-5), r ~ 0.16.
+
+## Entry 2 (2026-12-01 04:55 PST): outcome of L1; claims plan
+
+Run kb-20261201-124725-05470c0 (registered, local, 1 core, about 30 s; outputs copied to
+results/ and figures/; both figures looked at):
+- L1a HOLDS: P_T / [2 H_k^2/(pi^2 M^2)] - 1 from -0.68 to -0.62 per cent over the 25 modes (eps_k
+  from 0.0112 to 0.0123 at crossing); against Stewart-Lyth from -1.6e-4 to -1.3e-4 (within 3e-4).
+- L1b HOLDS: r/(16 eps_k) - 1 from -1.8 to -1.6 per cent; r/r_SL - 1 from -4.5e-4 to -3.7e-4.
+  P_R/P_R,SL - 1 from 2.4e-4 to 2.9e-4.
+- L1c HOLDS: tensor/scalar noise variance in K~_ij from 482 to 529, against 6/eps_k from 488 to 536
+  (1 to 1.5 per cent below the estimate). Figure fig_noise_ratio: the scalar source variance has a
+  dip at crossing (two humps), the tensor one a single hump; both vanish one e-fold away.
+- L1d HOLDS: 2.03e-11, 1.27e-10, 0.16 at the start.
+A smoke run of the same script (3 modes) went to scratch/kb/tmp/smoke_l1 before registration
+(not used). The claims plan plans/plan_claims.json (17 new claims, 14 verified at their locators,
+2 judgements, 1 background) passed a dry run (scratch/kb/tmp/dry_claims: every locator row resolves,
+including the four sources fetched today and not ingested; other claim rows unchanged).
