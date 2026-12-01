@@ -3437,14 +3437,14 @@ rank on new tree = 1632 ... exceeds max_nmb_per_rank = 1000` at cycle 20 (t = 0.
 after the first regrid. Run closed with `nrpic-run finish` as **failed** (exit 1;
 431e39fd): one of its two lines failed, which is the truth of this job.
 
-### Reading C2-OS3 (16:40Z), prediction of 12:41Z unchanged
+### Reading C2-OS3 (16:36Z; first written as 16:40Z by estimate, corrected from `date -u`), prediction of 12:41Z unchanged
 
 `c2_read.py` extended for job 3 (lines n41eta1, h7; judgements C2e, C2f, C2g as written in
 C2-OS3; the reader also parses the refused block count of the fatal line). Before the
 reader runs, from the log alone: C2g fails for h7 (exit 1, 1632 blocks against the model's
 624 and the bound 700), and C2f cannot be judged (no horizon record). C2e is read now.
 
-### Outcome C2-OS3 (16:44Z), reader core-20261201-163615-9ff96e4 (figure fig_c2_os.png looked at)
+### Outcome C2-OS3 (16:37Z; first written as 16:44Z by estimate, corrected from the run id and `date -u`), reader core-20261201-163615-9ff96e4 (figure fig_c2_os.png looked at)
 
 - **C2e HOLDS as predicted ("not particles")**: s(n41eta1) = -6.62e-4/M against s(eta1) =
   -5.91e-4/M, r_N = 1.12 (predicted >= 0.85). Four times the particles do not reduce the
