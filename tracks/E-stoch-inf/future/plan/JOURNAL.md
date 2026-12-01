@@ -177,3 +177,12 @@ All 15 tests PASS; `fig_f9_ref.png` looked at.
 - MF4 HELD: final P_R / delta-N - 1 = +0.0075; growth through the turn 2.08 (predicted > 2, from an
   estimate of 2.2).
 - MF5 HELD.
+
+## Entry 5, 2026-12-01 07:05 PST: MF rerun (E-20261201-145608-053a3e5, exit 0)
+
+MF1a HELD (relative 6.3e-10 case S, 4.3e-10 case T); MF1b HELD (7.0e-10, 4.8e-10); MF1 as first
+written still FAILS (kept in the json, marked "failed as written"; the printed count "12 of 12"
+counts it as excluded, so: 11 tests pass, 1 failed as written). MF2-MF5 as in entry 4.
+Figure looked at: panel (c) shows P_R/P^dN at 0.46 from crossing to the turn near N = 34 and 1.0075
+after it, the entropy power decaying by 40 decades after the turn; the log range hid P_R, so the
+next figure run limits the axis to 1e-4..10 (no number changes).
