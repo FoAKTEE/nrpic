@@ -67,3 +67,11 @@ scratch/core/exe/core_noise-tensor/athena_gpu (sha256 df1e1dae..., the build of 
   (0.391675/0.097919) and on the last (0.862128/0.215532) (t8card.json of E-20261201-223206-d97fc46 and
   E-20261201-185141-cfbc687): the quartered scalar power holds shell by shell; the first shell's distance from r_ref
   is its 3-mode sampling, the same in q0137. The open item is withdrawn.
+
+## entry-3 (2026-12-01 14:44 PST, lead of E, batch 52): the F1 pair reader and its analytic test (before q0147 runs)
+
+`scripts/f1pair.py` (PLAN.md section 6 A-B1: Q per shell and direction class, the kind induced/leak/mixed, the solved
+P_ind; built on tensor/check/tt_power.py). Prediction for `f1pair.py selftest` (32^3, synthetic TT fields h(s) = s A
++ s^2 B on disjoint shells and a mixed set with B = i c A, c = 0.7): A1 Q = 4 and A2 Q = 16 on the linear and quadratic
+shells, A3 Q = (1 + c^2)/(1/4 + c^2/16) = 7.69 on the mixed ones, A4 the solved P_ind equal to c^2 P_A, all within
+1e-9; all four direction classes present. Refuted by any deviation above 1e-9.
