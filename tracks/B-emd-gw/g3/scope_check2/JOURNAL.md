@@ -1,0 +1,67 @@
+# g3/scope_check2: independent reading of SCOPE_G3 section 13 (A1-A11) before step 2
+
+Helper of batch 48b (decision 0059 item 5, 0057 item 2). I wrote none of the scope, the review,
+step 0/1 or their scripts. Predictions are written here and committed before each registered run;
+outcomes after, failed ones included. `$S` = `/data/haiyangw/nrpic/scratch/B-emd-gw`.
+
+## 2026-12-01 06:10 PST: what I read, and predictions before any run
+
+Read: `scope/SCOPE_G3.md` (all, section 13 closely), `g3/scope_review/SCOPE_REVIEW.md`,
+`g3/step01/JOURNAL.md` and its two scripts, `stage/G2/gate_review/review_check2.py` (bands),
+`population/scripts/analyze.py` (TTBox.source, cic), decision 0059. Output of
+B-20261201-124716-b4fcace (`newton_wave.json`, figure looked at).
+
+Two readers of my own, both in `scripts/`:
+- `own_wave.py`: the Newtonian wave reference R^{N,wave} rebuilt with a different propagation
+  scheme: the exact Green's function of h'' + (4/tau) h' + k^2 h = f (homogeneous solutions
+  j1(k tau)/(k tau), y1(k tau)/(k tau)), integrated by 8-point Gauss-Legendre per snapshot
+  interval, instead of RK4. The source is the code's near-field source as the scope defines it
+  (analyze.TTBox.source, taken as the definition of the reference), evaluated on two analysis meshes
+  (ng = 64 as the lead, and ng = 128) in one pass. Variants: linear against cubic interpolation of
+  the source in tau, every snapshot against every second one, shells 2-8 only, a fine grid in a,
+  and a jackknife over band modes.
+- `own_band.py`: my own reader of the Z4c dumps (header and block parser, full complex FFT, TT power
+  per mode as |P h P|^2 - |tr(P h)|^2/2, band 1 <= rint(|k|/k_f) <= 8), three-dump quadratic
+  interpolation of ln P in ln a (the lead: two-dump linear). The "corrected" strain is a definition
+  of the lead (gw_diag gauge.tt_strain_from_conformal); I call that function for it and compute the
+  band with my own code. Analytic test first: plane TT wave h_xx = -h_yy = A cos(2 k_f z): band A^2.
+
+Predictions (each can fail):
+
+Newtonian wave reference (A3, A11):
+- W-a [JUDGEMENT]: my Green's-function propagation of the same source (ng = 64, linear in tau)
+  reproduces the lead's R^{N,wave} (-0.208, +0.013, -0.002, -0.035, -0.004, +0.164, +0.050 at
+  a = 4, 8, 16, 25, 32, 49, 66) within 0.002 at every epoch. Refuted above 0.01 at any epoch (then
+  the propagation scheme is itself an error of the reference of the size of the residual).
+- W-b: cubic against linear source interpolation changes R^{N,wave} by at most 0.005 at every epoch;
+  every second snapshot against every snapshot by at most 0.01. Refuted above 0.02 at a = 49 or 66.
+- W-c: analysis mesh ng = 128 against 64 changes R^{N,wave} by at most 0.01 at a >= 16. Refuted
+  above 0.03 at a = 49 or 66 (then the reference's own mesh error is of the size of |Delta R|).
+- W-d: the +0.164 at a = 49 is carried by shell 1: with shells 2-8 only R^{N,wave}(49) is below
+  +0.08. Refuted at +0.12 or more.
+- W-e: the a = 49 value is a feature of a few oscillating horizon-scale modes, not a plateau:
+  on a fine grid R^{N,wave} varies by more than 0.05 over 40 <= a <= 60. Refuted below 0.03.
+- W-f (not about the reference's error but about its meaning) [JUDGEMENT]: the mode jackknife
+  (R^{N,wave} from 20 random halves of the band modes) scatters by at least 0.03 at a = 49; it says
+  how much a reference built from this few-mode band would move with the realisation, which no run
+  of the plan measures for Delta R (no seed-2 Newtonian pair exists at L = 8, 128^3).
+
+GR band (A1, A2, L1'):
+- G-0: my reader gives the band of the analytic plane wave as A^2 within 1e-12, and the files' form
+  over (c_f a) of that wave as A^2 times q = 1 (an axis mode of shell 2) within 1e-12.
+- G-a: R_rel of the eta-1 pair (S-a at a, gd1 at 2a; raw exact band) reproduces the lead's -0.199,
+  +0.021, +0.002, -0.059, -0.038, +0.179, +0.005 within 0.003. Refuted above 0.01 at any epoch.
+- G-b: the eta difference R_rel(S-c/S-b) - R_rel(S-a/gd1) is at most 0.003 in magnitude at every
+  epoch (lead: <= 0.0017). Refuted above 0.01.
+- G-c: R_l (L1'/gd1, same a) reproduces the lead's raw values (1.005, 0.965, 0.980, 1.002, 1.000,
+  1.001, 0.998 at a = 16, 25, 32, 49, 64, 100, 132) within 0.003, and the corrected values (0.979,
+  0.968, 0.982, 0.999, 0.998, 1.000, 1.000) within 0.003. Refuted above 0.01.
+- G-d (A1's q): the shell weight q = (files' form)/(c_f a x exact band) differs between the 0.028
+  member at a and the 0.014 member at 2a by at least 3 per cent at some epoch, and R_rel through
+  (files' form)/(c_f a) differs from the exact one by at least 0.02 at some epoch. Refuted if both
+  stay below (then A1's widening, "the second still carries q", has no consequence here).
+
+Combination (no new run; arithmetic on the outputs) [JUDGEMENT]: Delta R = R_rel(eta 1) -
+R^{N,wave} stays within |Delta R| <= 0.05 at every epoch with my readers (lead: <= 0.045), and the
+reference's own spread (largest of W-a, W-b, W-c changes) is below 0.045 at a = 49 and 66 but not
+below a tenth of it.
