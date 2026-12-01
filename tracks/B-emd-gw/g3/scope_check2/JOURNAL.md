@@ -111,3 +111,34 @@ references of the same particles (quasi-static and wave), per amplitude and gaug
   form alone would have moved R_rel by up to 0.05, the size of the residual it is meant to judge.
 - Residual against the lead's R^{N,wave} with my GR numbers: Delta R = +0.009, +0.009, +0.004,
   -0.024, -0.034, +0.015, -0.045 (the lead: +0.009, +0.008, +0.004, -0.024, -0.034, +0.015, -0.045).
+
+## 2026-12-01 06:40 PST: outcomes W-a to W-f (B-20261201-141229-a17e8db, 340 + 233 snapshots, 1388 band modes on both analysis meshes; own_wave.png looked at)
+
+- W-a HOLDS: my Green's-function propagation (self-test 2.4e-14) of the same source gives
+  R^{N,wave} = -0.2085, +0.0126, -0.0022, -0.0353, -0.0041, +0.1636, +0.0504 at a = 4-66; minus the
+  lead's RK4 values: within 0.0005 at every epoch. The propagation scheme is not an error term.
+- W-b HOLDS: cubic spline against linear interpolation of the source in tau: <= 3e-5; every second
+  snapshot (dt = 0.125) against every one: <= 1e-4. The snapshot cadence is not an error term.
+- W-c FAILED as written, NOT refuted: analysis mesh ng = 128 against 64 changes R^{N,wave} by
+  +0.0001, -0.0005, -0.0003, -0.0064, -0.0081, +0.0068, -0.0218 at a = 4-66; above 0.01 at a = 66
+  (bound 0.03 not reached). At a = 66 the reference's own analysis-mesh change is half the residual
+  it judges: Delta R(66) = -0.045 with ng = 64 becomes -0.024 with ng = 128.
+- W-d HOLDS: the a = 49 excess is shell 1's. Per shell at a = 49: +0.208 (n = 1), +0.053 (2), +0.006
+  (3), -0.025 (4); shells 2-8 alone +0.038. Shell 1 carries 78 per cent of the 0.028 member's band
+  power at a = 49 (72-79 per cent at every epoch from a = 8 on).
+- W-e HOLDS: on a fine grid (140 epochs) R^{N,wave} rises from +0.08 at a = 40 to +0.164 near a = 49
+  and falls to +0.05 at 66: range 0.085 over 40-60. The +0.164 is the crest of one oscillation of
+  shell 1, not a plateau; near a = 49 it is flat (d R/d ln a = 0.05, so a 2 per cent shift of the
+  stage moves it by 0.001), at a = 25-32 and 60-66 it is not.
+- W-f FAILED as written: the half-mode jackknife scatters R^{N,wave} by 0.026 at a = 49 (bound
+  0.03), but by 0.060, 0.052, 0.034, 0.011, 0.023, 0.026, 0.068 at a = 4-66. A band whose power is
+  three-quarters in shell 1 (18 modes) gives a ratio statistic that moves by 0.02-0.07 with the
+  modes it contains [JUDGEMENT: a proxy for the realisation scatter of R_rel; divide by about
+  sqrt 2 for the full band]. This scatter is common to R_rel and R^{N,wave} on one realisation and
+  largely cancels in Delta R; it does not cancel in a seed scatter of R_rel alone.
+- Combination: Delta R = GR(eta 1) - R^{N,wave}: +0.009, +0.008, +0.004, -0.024, -0.034, +0.015,
+  -0.045 (ng = 64); with ng = 128: +0.009, +0.009, +0.004, -0.018, -0.026, +0.009, -0.024. The
+  reference's measured own spread (largest of the three variants) is 0.0001-0.008 at a <= 49 and
+  0.022 at a = 66: below 0.045 everywhere, as predicted, and not below a tenth of it at a = 66.
+  Not measured by any run: the Newtonian member's own particle-mesh resolution (both members ran
+  with the 128^3 Fourier Poisson solver) and a second seed of the Newtonian pair.
