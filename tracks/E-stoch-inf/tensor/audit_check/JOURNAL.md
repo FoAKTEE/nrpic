@@ -384,3 +384,21 @@ and relax, B4 runs along P1's 2e-11 line from above, S4 a factor 2-3 below it; B
   (the second order of our initial slice, 2.6e-12 x 15.75) and relax; the initial slices differ
   (P1:488 item iii, the procedure of 2502.06783; ours core's slice), so the plateau is not a clean
   measure of the amplitude in either code.
+
+## Entry 12 (2026-12-01T16:01Z): seed scatter of the early USR rows (runs E-20261201-152621-a6d5ea6, reading E-20261201-160044-bceeea9)
+
+`seeds.json`, `fig_seeds.png` looked at (U0 lies on USF256 at all four dumps; U1 and U2 about 30 per cent
+lower; P1's pixel values sit 10-20 per cent below U1, U2 times 3.97 for delta phi; P1's delta K stays flat
+to N = 1.8 where ours falls after 1.8).
+- U0 against USF256: delta phi/phi_b 68% 8.606e-6 (N 2.07) against 8.611e-6 (N 2.05); delta K/K_b
+  4.200e-7 against 4.203e-7 (N 1.55). Prediction (within 10 per cent) HELD: the early-USR widths are set
+  by the per-wave-vector draws of the |n| <= 16 modes, which 64^3 and 256^3 share.
+- Seeds: max/min over U0, U1, U2 = 1.42-1.48 (delta phi), 1.44-1.53 (delta K) at the four dumps; U1 and
+  U2 lie 27-35 per cent below U0. Neither branch of my criterion (> 1.7: within scatter; < 1.15: real)
+  holds: the scatter is large but three seeds do not reach 1.7.
+- P1 (pixel) / (seed x 3.97): U0 0.55-0.62 (as USF256), U1 0.83-0.86, U2 0.78-0.83 (delta phi at N
+  about 2.0-2.07 and delta K at 1.55-1.8). With either other seed the early-USR rows sit where the SR
+  end-time rows sit (0.87). Our USF256 realisation is the largest of the three in these rows.
+- Reading [JUDGEMENT]: the early-USR deficit of the audit is mostly the realisation of the lowest modes
+  (USF256's draw is on the high side), not a second discrepancy; what remains (0.78-0.86) is of the
+  size of the SR end-time rows. The timing difference of the delta K peak (P1 later) is not explained.
