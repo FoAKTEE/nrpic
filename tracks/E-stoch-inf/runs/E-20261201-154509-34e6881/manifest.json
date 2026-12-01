@@ -52,7 +52,7 @@
     "nodes": 1,
     "gpus": 0,
     "cores": 1,
-    "walltime_s": null,
+    "walltime_s": 43.224,
     "wall_limit": null,
     "segments_max": null,
     "gpu_hours_requested": 0.0,
@@ -63,15 +63,15 @@
   "outputs": {
     "dir": "scratch/E-stoch-inf/E-20261201-154509-34e6881",
     "sha256sums": "sha256sums.txt",
-    "sha256sums_sha256": null,
-    "bytes": null,
-    "files": null
+    "sha256sums_sha256": "80a01819c020e744a2b6867ec59d0cf012cf35a9a457393d0cb075e816e4b6ed",
+    "bytes": 756543,
+    "files": 20
   },
-  "status": "running",
-  "exit_code": null,
+  "status": "failed",
+  "exit_code": 2,
   "registered": "2026-12-01T15:45:10Z",
-  "started": null,
-  "ended": null,
+  "started": "2026-12-01T15:45:10Z",
+  "ended": "2026-12-01T15:45:53Z",
   "parents": [
     "E-20261201-150553-0707bfd",
     "E-20261201-150610-66f7645"
@@ -86,5 +86,6 @@
     "cores_busy": 15,
     "runs": 434,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
-  }
+  },
+  "finished": "2026-12-01T15:45:53Z"
 }
