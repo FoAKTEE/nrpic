@@ -1,9 +1,9 @@
 {
   "track": "E-stoch-inf",
   "gate": "G3",
-  "commit": "fe8e01e67d9ea9e484b6875d887ca50f3797f249",
-  "verified_utc": "2026-12-01T17:02:02Z",
-  "export": "/data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-fe8e01e-20261201T165533Z",
+  "commit": "d8dd7af8444d9caafd41e09f302ab833efd63129",
+  "verified_utc": "2026-12-01T22:54:35Z",
+  "export": "/data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-d8dd7af-20261201T163516Z",
   "result": "FAIL",
   "checks": [
     {
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of fe8e01e67d9e (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-fe8e01e-20261201T165533Z/tree",
+      "message": "clean export of d8dd7af8444d (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-d8dd7af-20261201T163516Z/tree",
       "detail": null
     },
     {
@@ -38,8 +38,8 @@
     },
     {
       "check": "package",
-      "status": "PASS",
-      "message": "EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016)",
+      "status": "WARN",
+      "message": "stage/G3/ lacks EVIDENCE.md (decision 0012; STAGE_REPORT.md comes from `report`); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016)",
       "detail": null
     },
     {
@@ -69,11 +69,10 @@
     {
       "check": "runs",
       "status": "FAIL",
-      "message": "1 of 445 runs have problems; 7 waived",
+      "message": "1 of 442 runs have problems; 7 waived",
       "detail": {
         "E-20261201-153921-9bc2b1f": [
-          "status is submitted: not finished (nrpic-run finish)",
-          "missing /data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-153921-9bc2b1f/sha256sums.txt"
+          "status is submitted: not finished (nrpic-run finish)"
         ]
       }
     },
@@ -328,14 +327,14 @@
     },
     {
       "check": "checksums",
-      "status": "WARN",
-      "message": "27477 output files: 216 hashed again (bytes read, 0.38 GB), 27261 taken from the cache (3533.07 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
+      "status": "PASS",
+      "message": "27345 output files: 27345 hashed again (bytes read, 3541.96 GB), 0 taken from the cache (0.0 MB) (--full); every byte read again (none taken from the cache, where a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again)",
       "detail": {
-        "rehashed_files": 216,
-        "rehashed_bytes": 377394596,
-        "cached_files": 27261,
-        "cached_bytes": 3533065855818,
-        "full": false,
+        "rehashed_files": 27345,
+        "rehashed_bytes": 3541961591317,
+        "cached_files": 0,
+        "cached_bytes": 0,
+        "full": true,
         "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
         "notes": []
       }
@@ -343,7 +342,7 @@
     {
       "check": "status",
       "status": "PASS",
-      "message": "STATUS.md has 27 lines",
+      "message": "STATUS.md has 34 lines",
       "detail": null
     },
     {

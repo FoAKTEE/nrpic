@@ -1,24 +1,24 @@
 # Re-verification: E-stoch-inf G3
 
-`harness/bin/nrpic-stage verify E-stoch-inf G3` on 2026-12-01T17:02:02Z, clean export of commit `fe8e01e67d9e` in `scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-fe8e01e-20261201T165533Z`. Result: **FAIL**.
+`harness/bin/nrpic-stage verify E-stoch-inf G3` on 2026-12-01T22:54:35Z, clean export of commit `d8dd7af8444d` in `scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-d8dd7af-20261201T163516Z`. Result: **FAIL**.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of fe8e01e67d9e (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-fe8e01e-20261201T165533Z/tree |
+| export | PASS | clean export of d8dd7af8444d (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-d8dd7af-20261201T163516Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
-| package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
+| package | WARN | stage/G3/ lacks EVIDENCE.md (decision 0012; STAGE_REPORT.md comes from `report`); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
 | note-pdf | PASS | note/main.pdf committed after the last .tex change |
 | style | PASS | 2 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py) |
 | fig-script | PASS | 12 figures, each with its script |
 | min-figs | PASS | 3 schematics and 9 data figures (brief 13.4 asks at least 1 and 1 at G3) |
-| runs | FAIL | 1 of 445 runs have problems; 7 waived |
+| runs | FAIL | 1 of 442 runs have problems; 7 waived |
 | runs-waived | WARN | failures of the manifest check waived: 7 runs named in main's coord/WAIVERS.md (decision 0019 item 6): E-20261123-035724-b661081: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-152119-38957ba: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-153146-d965002: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-153347-18e7c21: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-164235-49b0945: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1) |
 | run-notes | WARN | 30 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | 27477 output files: 216 hashed again (bytes read, 0.38 GB), 27261 taken from the cache (3533.07 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
-| status | PASS | STATUS.md has 27 lines |
+| checksums | PASS | 27345 output files: 27345 hashed again (bytes read, 3541.96 GB), 0 taken from the cache (0.0 MB) (--full); every byte read again (none taken from the cache, where a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again) |
+| status | PASS | STATUS.md has 34 lines |
 | rerun | PASS | 12 of 12 scripts and commands ran cleanly in the export |
 | compare | PASS | 24 regenerated files compared with the committed ones; 0 differ beyond tolerance (rtol 1e-06, atol 1e-12, PNG rms 0.005) |
 | regenerate | PASS | all 24 committed figure files regenerated |
@@ -28,8 +28,7 @@
 ```
 {
  "E-20261201-153921-9bc2b1f": [
-  "status is submitted: not finished (nrpic-run finish)",
-  "missing /data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-153921-9bc2b1f/sha256sums.txt"
+  "status is submitted: not finished (nrpic-run finish)"
  ]
 }
 ```
@@ -196,11 +195,11 @@
 
 ```
 {
- "rehashed_files": 216,
- "rehashed_bytes": 377394596,
- "cached_files": 27261,
- "cached_bytes": 3533065855818,
- "full": false,
+ "rehashed_files": 27345,
+ "rehashed_bytes": 3541961591317,
+ "cached_files": 0,
+ "cached_bytes": 0,
+ "full": true,
  "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
  "notes": []
 }
