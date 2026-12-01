@@ -197,6 +197,7 @@ the rms of the latter.
 | Lapse that is not geodesic | G (`lapse_harmonic = 0.05`, alpha_b reaches 1.62 at t = 2.6, tensor only, `lattice`): e at most 3.8e-5, as with alpha = 1 |
 | Levels 1 and 2 | L (scalar + tensor, `lattice`, t = 2): both run, e at most 2.8e-5 |
 | MeshBlock division | B: one MeshBlock against eight: gt_ij and At_ij identical bits at t = 0 and t = 2 |
+| TT reading of a scalar-only run | run core-20261201-143333-24eee53 (dumps of the scalar-only run of the battery): TT share of the power of gt_ij - delta_ij 2.5e-12 (t = 1) to 1.2e-9 (t = 6) with the stencil vector, at most 3 times that with the continuum vector; TT spectrum 5e-25 at the low shells, 4.4e9 or more below the spectrum of the run with tensor sources. Not established whether it is the scalar-induced field or discretisation (amplitude and resolution pairs not run) |
 | Cost on a processor | 32^3, 122 steps: 335.5 s with both sectors against 331.7 s scalar only (one core, with dumps) |
 
 ## 8. Properties a user should know
@@ -231,6 +232,6 @@ the rms of the latter.
   with tensors, `noise_background_eq = evolved`, `noise_level2_background = friedmann`,
   `nghost` 2 and 3 in the code (the Python identities cover them), the tensor sector with
   `noise_level = 2` beyond t = 2.
-- The scalar-induced tensor power of a scalar-only run: the reader exists
-  (`tt_power`), no run was analysed here (Track E's audit plans it on existing dumps).
+- The scalar-induced tensor power: one scalar-only run was read (section 7); its
+  separation from discretisation effects (amplitude pair, resolution pair) is not done.
 - The power per shell on the mesh inside the run.

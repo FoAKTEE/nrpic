@@ -319,3 +319,22 @@ difference between the two vectors); (3) the TT spectrum of the run with tensors
 that of the scalar-only run by more than 1e6 in every shell up to |n| = 8. Refuted by a
 scalar-only TT share above 1e-6 with the stencil vector (a reader that leaks, or a scalar
 source that is not longitudinal).
+
+## Entry 7 (06:40): outcome of test I
+
+Run core-20261201-143333-24eee53 (figure `fig_induced.png` looked at: with tensor
+sources the TT spectrum of gt_ij - delta_ij is flat near 2e-11; the scalar-only total is
+near 1e-13; the scalar-only TT part is 5e-25 at the low shells and rises to 1e-21 at the
+top shells, the two vectors differing only there). (1) HELD: scalar only, stencil vector,
+TT share 2.5e-12 at t = 1 rising to 1.19e-9 at t = 6. (2) FAILED in part: with the
+continuum vector the share is 2.5e-12 to 2.4e-9, above the stencil value by at most a
+factor 3 and below my lower bound 1e-9 before t = 4: the first-order leakage of the
+difference between the vectors is far smaller than I assumed. (3) HELD: the TT spectrum
+with tensor sources exceeds the scalar-only one by at least 4.4e9 in every shell. Also
+measured: the scalar anisotropic power of gt is 1.6e-13 against 4.6e-11 of the tensor
+part (T10), a factor 280; the TT share of At_ij in the scalar-only run reaches 9.4e-6 at
+t = 6, when the first-order scalar part of At has decayed. Whether the scalar-only TT
+part (5e-25 at low shells) is the scalar-induced tensor field of this gauge or a
+discretisation effect is NOT established: it needs the amplitude pair and the resolution
+pair Track E's audit names (the share must scale with the square of the scalar amplitude
+and not with dx).
