@@ -3270,3 +3270,60 @@ is on 87da91ef; `git diff --stat core-v0.10 main -- athenak/src python problems 
 is empty today. Expect: 75 of 75 items identical, classes a, b, a+b, other empty (V10).
 Refuted by any differing item; then the two builds differ in more than their directory
 (flags, compiler, source), and the clerk's build is not the tested one.
+
+### Outcome C2-OS2 (12:58Z), reader core-20261201-123725-1e1c64f (figure looked at)
+
+`c2_read.py` now reads both jobs (q0114 run core-20261129-041101-63301bc, q0122 run
+core-20261129-104950-05a1a89, closed completed at d13970df: three lines rc=0, job 5835,
+23:34). Median of M_AH/M over 18-25 M, slope s of a line fit over the same window:
+n26 1.0000041, s -1.11e-4/M; n33 1.0002437, -1.05e-4; n41 1.0002074, -5.3e-5; l7 0.9999547,
+-1.14e-4; l9 0.9999957, -1.12e-4; eta1 0.9964651, -5.91e-4; l9eta1 0.9964565, -5.88e-4.
+- **C2a' HOLDS as written**: |n26-n33| = 2.40e-4 > |n33-n41| = 3.6e-5; t_first(n33) = 16.2002
+  = t_first(n41), inside [16.2002, 16.3894]. But the contraction factor 6.6 for a ratio of
+  about 2 in N (apparent order 2.7) is not a credible asymptotic order [JUDGEMENT]: n33 and
+  n41 lie 2.1-2.4e-4 above 1 and n26 near 1 because the median of a drifting curve is
+  taken; the N leg shows agreement within 2.4e-4, not a rate. The find times are quantized
+  by the search interval (16 cycles, 0.19 M), so t_first carries no N information here.
+- **C2b' HOLDS as written** (|l9-n26| = 8.4e-6 < |l7-n26| = 4.9e-5), and **C2c' gives the
+  verdict "gauge"** (ratio 0.995), BUT the premise of both is false, found while reading
+  the block counts (history column nmb): level 9 of l9 appears only at 17.76 M (l9eta1:
+  17.23 M) and adds 56 blocks; a block model (4^3 root blocks, a block refined while its
+  nearest point is inside a radius rule or it holds the centre) reproduces 456 and 512
+  exactly, so the finest level of l9 is the cube |x_i| < 0.61 M, inside the horizon (mean
+  coordinate radius 1.27 M with eta 2, 1.04 M with eta 1; `horizon_summary` column 11).
+  The horizon surface lies on the same cells in l9 as in n26 (across the face of the
+  level-7 cube |x_i| < 1.21 M with eta 2; inside it, on level 7, with eta 1). So l9 and
+  l9eta1 refine only the interior: they show that the interior mesh moves M_AH by 8e-6 and
+  leaves the eta1 drift unchanged, NOT that the drift is independent of the resolution of
+  the horizon. C2c' is therefore no conclusion; my prediction's reasoning was wrong in the
+  set-up (I assumed num_levels 9 refines the horizon). Also seen in the figure: the eta1
+  drift starts at the first find (16.2 M, -2.3e-4), before the first excision (19.03 M;
+  all particles excised by 19.74 M in every line, history column np), and has no kink at
+  the excision: excision is not its cause.
+- **C2d' HOLDS**: exit 0 and a horizon before 25 M in all three; card time from the logs
+  0.089 (n33), 0.147 (l9), 0.154 (l9eta1), total 0.39 card-hours; largest block count 512.
+
+What C2 has after two jobs: N leg (n26, n33, n41) agrees within 2.4e-4, no rate; mesh leg
+only partly at the horizon (l7 horizon on level 6, n26 across levels 6/7) and l9 refines only
+the interior; gauge leg: the eta1 drift (-5.9e-4/M) is 5x the deck gauge's and does not
+change with the interior mesh. Next member, below.
+
+### Prediction C2-OS3 (13:00Z), before the third C2 job is queued
+
+Set-up `analysis/c2_os/make_c2c.sh` (registered run follows); list `c2_os3.list`, card
+build `.work/build_gpu_v09` as before. Lines: n41eta1 (4N, deck mesh, eta 1) and h7 (N, deck
+plus `z4c_amr/radius_1_rad = 1.35`, `radius_1_reflevel = 7`: every block within r < 1.35 M
+on level 7 from the first refinement; model 624 blocks).
+- **C2e** (N leg of the eta1 drift): r_N = |s(n41eta1)| / |s(eta1)|. r_N <= 0.6 says the drift
+  is carried by the particles (the deck gauge's slope falls by 0.48 from N to 4N); r_N >=
+  0.85 says it is not. I expect r_N >= 0.85 [JUDGEMENT: it starts before excision and is 5x
+  the deck's at the same N]. In between: no conclusion.
+- **C2f** (the horizon on level 7 everywhere): |m_med(h7) - m_med(n26)| <= 4.9e-5 (= |l7 -
+  n26|) and s(h7) within 30 per cent of s(n26) = -1.11e-4. Refuted if either fails (then the
+  level-6 cells under part of the n26 horizon carry an error that the l7/n26 pair
+  underestimates).
+- **C2g** (cost, health): both lines exit 0 and find a horizon before 25 M; h7 uses at most
+  700 blocks (model 624) and 0.30 card-hours (model: level-7 step 9.46e-3 M, 2643 cycles x 624
+  blocks x 4.78e-4 s per block-cycle from l9 = 0.22 card-hours); the job at most 0.40.
+Then h8 (radius rule to level 8, model 1240 blocks, about 0.87 card-hours to 25 M: a chain or
+two jobs) would make the mesh leg at the horizon l7/h7/h8, ratio 2.
