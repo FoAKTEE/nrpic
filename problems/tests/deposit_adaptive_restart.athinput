@@ -1,0 +1,99 @@
+# Restart of a run with the adaptive level cap of the clouds (<particles> deposit_adaptive;
+# package deposit-restart, tracks/core/interfaces/deposit_restart.md): a Gaussian blob of
+# 4e4 particles (sigma 1.5, momenta of 0.3 per direction) expands across three statically
+# refined levels in flat spacetime; with two particles per cloud cell asked for, the
+# clouds are on level 2 in the core of the blob, on level 1 around it and on the root
+# level outside, and the pattern changes as the blob expands.  Restart files every 1 in
+# t.  The test (tracks/core/analysis/deposit_restart/dr_small.sh) runs it to t = 4 and
+# again continued from the file of t = 2 and compares the history rows byte for byte.
+# Particle file: tracks/core/analysis/deposit_restart/dr_ic.py blob --out blob.nrp
+
+<comment>
+problem   = restart with the adaptive level cap of the clouds
+
+<job>
+basename  = dar
+
+<mesh>
+nghost    = 2
+nx1       = 64
+x1min     = -16.0
+x1max     = 16.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 64
+x2min     = -16.0
+x2max     = 16.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 64
+x3min     = -16.0
+x3max     = 16.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<mesh_refinement>
+refinement       = static
+max_nmb_per_rank = 1024
+
+<refined_region1>
+level = 1
+x1min = -5.0
+x1max = 5.0
+x2min = -5.0
+x2max = 5.0
+x3min = -5.0
+x3max = 5.0
+
+<refined_region2>
+level = 2
+x1min = -2.0
+x1max = 2.0
+x2min = -2.0
+x2max = 2.0
+x3min = -2.0
+x3max = 2.0
+
+<time>
+evolution  = dynamic
+integrator = rk2
+cfl_number = 1.0
+nlim       = -1
+tlim       = 4.0
+ndiag      = 50
+
+<adm>
+dynamic = false
+
+<particles>
+particle_type  = nrpic
+pusher         = midpoint
+metric         = mesh
+bh_mass        = 0.0
+bh_spin        = 0.0
+tolerance      = 1.0e-12
+max_iterations = 50
+dt             = 0.1
+deposit        = true
+nfilter        = 0
+filter_compensate = false  # one extra pass cancelling the widening of the binomial passes
+filter_comp_c  = -1.0          # its coefficient; negative: nfilter/4
+deposit_max_level = 31
+deposit_adaptive  = true
+deposit_min_level = 0
+deposit_ppc       = 2.0
+deposit_max_coarsen = 31   # a cloud is at most this many levels coarser than its particle's block
+hist_dcycle    = 1
+particle_file  = blob.nrp
+
+<problem>
+pgen_name = nrpic_geodesic
+
+<output1>
+file_type = rst
+dt        = 1.0

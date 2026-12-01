@@ -1,9 +1,9 @@
 {
   "track": "core",
   "gate": "G2",
-  "commit": "c4a041dc0dcf24b252cfeaeb89cc46b025282108",
-  "verified_utc": "2026-11-24T14:18:24Z",
-  "export": "/data/haiyangw/nrpic/scratch/core/tmp/stage-verify/core-G2-c4a041d-20261124T135913Z",
+  "commit": "5599e6d600895ecf0f961a201537de5ddf25fa7c",
+  "verified_utc": "2026-11-28T19:08:16Z",
+  "export": "/data/haiyangw/nrpic/scratch/core/tmp/stage-verify/core-G2-5599e6d-20261128T185930Z",
   "result": "FAIL",
   "checks": [
     {
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of c4a041dc0dcf (HEAD) in /data/haiyangw/nrpic/scratch/core/tmp/stage-verify/core-G2-c4a041d-20261124T135913Z/tree",
+      "message": "clean export of 5599e6d60089 (HEAD) in /data/haiyangw/nrpic/scratch/core/tmp/stage-verify/core-G2-5599e6d-20261128T185930Z/tree",
       "detail": null
     },
     {
@@ -39,7 +39,7 @@
     {
       "check": "package",
       "status": "PASS",
-      "message": "EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); verifier's report VERIFIER.md",
+      "message": "EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: stage/G2/SCOPE.md; REVIEW.md present; verifier's report VERIFIER.md",
       "detail": null
     },
     {
@@ -50,8 +50,8 @@
     },
     {
       "check": "style",
-      "status": "PASS",
-      "message": "2 style copies equal harness/style/SHA256SUMS (paperfig.py, figstyle.py)",
+      "status": "FAIL",
+      "message": "copies differ from harness/style/SHA256SUMS: figstyle.py (copy them unchanged from harness/style/)",
       "detail": null
     },
     {
@@ -69,25 +69,31 @@
     {
       "check": "runs",
       "status": "FAIL",
-      "message": "6 of 1457 runs have problems; 9 waived",
+      "message": "8 of 1668 runs have problems; 9 waived",
       "detail": {
-        "core-20261124-130310-597d9ca": [
+        "core-20261121-132629-47ccb97": [
           "status is submitted: not finished (nrpic-run finish)"
         ],
-        "core-20261124-130321-ed96d4d": [
-          "status is submitted: not finished (nrpic-run finish)"
+        "core-20261124-130250-0a4a7cb": [
+          "input /data/haiyangw/nrpic/scratch/core/exe/core_noise-level2/athena_cpu changed since the run (sha256 differs)"
         ],
-        "core-20261124-130340-31cf5e8": [
-          "status is submitted: not finished (nrpic-run finish)"
+        "core-20261124-140133-476fe0c": [
+          "status is running: not finished (nrpic-run finish)"
         ],
-        "core-20261124-130347-7d6a10d": [
-          "status is submitted: not finished (nrpic-run finish)"
+        "core-20261125-001339-5005deb": [
+          "input /data/haiyangw/nrpic/scratch/core/exe/core_step-limit/athena_cpu changed since the run (sha256 differs)"
         ],
-        "core-20261124-130356-d9d09bf": [
-          "status is submitted: not finished (nrpic-run finish)"
+        "core-20261125-001824-536b23f": [
+          "input /data/haiyangw/nrpic/scratch/core/exe/core_step-limit/athena_cpu changed since the run (sha256 differs)"
         ],
-        "core-20261124-130406-09319a0": [
-          "status is submitted: not finished (nrpic-run finish)"
+        "core-20261125-003008-668d147": [
+          "input /data/haiyangw/nrpic/scratch/core/exe/core_step-limit/athena_cpu changed since the run (sha256 differs)"
+        ],
+        "core-20261128-184444-353f6cf": [
+          "status is running: not finished (nrpic-run finish)"
+        ],
+        "core-20261128-184550-5ced205": [
+          "status is running: not finished (nrpic-run finish)"
         ]
       }
     },
@@ -164,7 +170,7 @@
     {
       "check": "run-notes",
       "status": "WARN",
-      "message": "1147 runs read with defaults or not fully re-verifiable (nrpic-run lint)",
+      "message": "1231 runs read with defaults or not fully re-verifiable (nrpic-run lint)",
       "detail": {
         "core-20261115-031705-b7b431d": [
           "status None read as completed from exit code 0",
@@ -453,9 +459,15 @@
       }
     },
     {
+      "check": "checksums",
+      "status": "WARN",
+      "message": "output checksums not re-verified (--no-checksums)",
+      "detail": null
+    },
+    {
       "check": "status",
       "status": "PASS",
-      "message": "STATUS.md has 42 lines",
+      "message": "STATUS.md has 40 lines",
       "detail": null
     },
     {
