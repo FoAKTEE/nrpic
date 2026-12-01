@@ -842,6 +842,38 @@ def cmd_spect(a):
     fs.save(fig, os.path.join(a.out, "fig_spect"))
 
 
+def cmd_ratio(a):
+    """Second-order test of M1: per field and dump, rms(B - Z)/rms(A - Z) (A: spectator scale 1, B: scale 2, Z: off)."""
+    names = ["phi", "Pi", "K", "chi", "gxx", "Axx", "Axy"]
+    out = []
+    for pa, pb, pz in zip(dumps(a.A), dumps(a.B), dumps(a.Z)):
+        ha, fa = read_fields(pa, names); _, fb = read_fields(pb, names); _, fz = read_fields(pz, names)
+        r = {}
+        for nm in names:
+            da = float(np.sqrt(np.mean((fa[nm] - fz[nm]) ** 2))); db = float(np.sqrt(np.mean((fb[nm] - fz[nm]) ** 2)))
+            r[nm] = db / da if da > 0 else None
+        out.append(dict(t=ha["time"], ratio=r))
+        print(f"t={ha['time']:.2f} " + " ".join(f"{k}:{v:.4f}" if v else f"{k}:-" for k, v in r.items()), flush=True)
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "ratio_M1.json"), "w") as fp:
+        json.dump(out, fp, indent=1)
+    import figstyle as fs
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fs.use_style()
+    cols = fs.series_colors(len(names))
+    fig, ax = plt.subplots(figsize=(5.0, 3.4))
+    for i, nm in enumerate(names):
+        ax.plot([x["t"] for x in out[1:]], [x["ratio"][nm] for x in out[1:]], "o-", ms=3, color=cols[i], label=nm)
+    ax.axhline(4.0, color="0.5", ls="--", lw=0.7); ax.axhline(2.0, color="0.5", ls=":", lw=0.7)
+    ax.set_xlabel("$t$"); ax.set_ylabel("(spectator x2 - off)/(x1 - off)")
+    ax.set_title("M1: order of the spectator's effect on the inflaton sector", fontsize=8)
+    ax.legend(fontsize=6, frameon=False, ncol=2)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, "fig_ratio_M1"))
+
+
 # ------------------------------------------------------------------ tensor sector beside two fields (item 4)
 def read_tmodes(path):
     hdr = {}
@@ -1049,9 +1081,10 @@ def main():
     q = sub.add_parser("lean"); q.add_argument("out"); q.add_argument("--full"); q.add_argument("--lean")
     q = sub.add_parser("tensor"); q.add_argument("out"); q.add_argument("--run"); q.add_argument("--twin")
     q = sub.add_parser("spect"); q.add_argument("out"); q.add_argument("--run2"); q.add_argument("--run1")
+    q = sub.add_parser("ratio"); q.add_argument("out"); q.add_argument("--A"); q.add_argument("--B"); q.add_argument("--Z")
     a = p.parse_args()
     {"predict": cmd_predict, "slice": cmd_slice, "kicks": cmd_kicks, "cross": cmd_cross, "con": cmd_con, "m4": cmd_m4,
-     "bytes": cmd_bytes, "hist": cmd_hist, "lean": cmd_lean, "tensor": cmd_tensor, "spect": cmd_spect}[a.cmd](a)
+     "bytes": cmd_bytes, "hist": cmd_hist, "lean": cmd_lean, "tensor": cmd_tensor, "spect": cmd_spect, "ratio": cmd_ratio}[a.cmd](a)
 
 
 if __name__ == "__main__":

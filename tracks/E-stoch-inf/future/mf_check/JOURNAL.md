@@ -240,7 +240,7 @@ shell has crossed at about 2.3):
   sensitive one; my "more than 5 per cent" FAILED AS WRITTEN for some shells (minimum 1.36e-2).
 - 64^3 not run (cost about 16 times the 32^3 run, about 4 h on one core); M4's resolution leg and M8 stay open.
 
-Outcome of entry 8 (11:55 PST; AthenaK run E-20261201-194807-9fad71f (SPoff); analysis E-20261201-195338-*, see
+Outcome of entry 8 (11:55 PST; AthenaK run E-20261201-194807-9fad71f (SPoff); analysis E-20261201-195335-48ad790, see
 CHECK.md): prediction FAILED. SPp against SPoff (one code path, spectator's quantum mode on/off) differs by the
 same amounts as SPp against the single-field twin SP1 (phi 2e-7, Pi 2.5e-6, gxx 2.5e-5, At_ij 3.7e-4 of their
 perturbations, the same numbers to three digits), far above the spec bound 10 (rms dchi)^2 = 5e-11. So the
