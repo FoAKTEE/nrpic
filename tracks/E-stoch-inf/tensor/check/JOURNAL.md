@@ -361,3 +361,29 @@ U32S, inflection deck 32^3, nmax2 = 64, Track E's mode files). Figures looked at
   (4.7e-15). The H ratio is the diagnostic's first-order truncation term on a tensor field, not a violation by the
   evolution (Z4c's own Ricci has no such term; core's section 8). The M ratio of 2 is early (N < 1.5), where the
   tensor's second-order terms are comparable to the scalar's (r = 0.18).
+
+## entry-11 (2026-12-01 08:30 PST, helper tensor/check): the 64^3 mesh pairs of items 3a and 3b (analysis E-20261201-162901-79228c8 of run E-20261201-154454-2897314)
+
+Runs: P1_64, PM_64 (tensor only, +-1) and SA_64 (scalar only) on 64^3 to t = 3 (about 44 min each on one core; 13 dumps
+of 69 MB each, 2.7 GB on /data). Figures looked at: `con64/fig_con.png`, `tt64/fig_tt_scalar.png` (its right panel puts
+SA_32's last dump, t = 8.5, beside SA_64's, t = 3.0; the per-shell ratios below compare equal times).
+
+- **(3a) mesh**: the odd part of M does not fall with resolution, it grows: rms O[M] on 64^3 over 32^3 = 2.0 (t = 0),
+  6.2 (0.5), 6.4 (1.0), 6.2 (1.5), 5.8 (2.0), 4.8 (2.5), 4.7 (3.0); relative to rms(qh At) (which is the same on both
+  meshes to 10 per cent) 1.3e-8 on 64^3 against 3.1e-9 on 32^3 at t = 3. The odd divergence of At behaves alike (6.5
+  times larger on 64^3 at t = 3), and so does the remainder O[H] - R_lin (5.8e-15 against 2.3e-15). A first-order
+  truncation term of the sixth-order stencils would fall by about 2^6 = 64; rounding passed through derivative
+  operators grows as 1/dx to 1/dx^2. Together with the amplitude pair: **the remaining odd part of M_i is rounding, not
+  a first-order term [VERIFIED by amplitude and mesh]**. The prediction of entry 4 ("rounding; within a factor 3 of
+  32^3 on 64^3") holds for the cause and FAILED for the size on the finer mesh (factor 5-6, not < 3).
+- **(3b) mesh**: the TT share of the power of gt - delta in the scalar-only run is the same on 64^3 and 32^3 while the
+  second-order part dominates (1.13e-12 / 1.07e-12 at t = 0.27, 2.94e-12 / 2.99e-12 at t = 1.25) and falls with
+  resolution once the leakage dominates on 32^3 (3.96e-12 / 8.9e-11 at t = 2.26, 4.6e-12 / 1.5e-10 at t = 2.8). Per shell
+  at t = 3 the 64^3/32^3 ratio of Delta[h^TT] is 0.98-1.02 for |n|^2 <= 8 and for the axis and diagonal shells
+  (|n|^2 = 12, 16, 36, 48, 64, where the stencil vector is parallel to k and no direction mismatch exists), and 0.001 to
+  0.7 for the off-axis shells, falling towards the top. **The induced (second-order) part converges with resolution and
+  is the physical scalar-induced TT field in the gauge of the run; the first-order part is the direction mismatch of
+  the stencils (a discretisation leakage) and vanishes on axis and diagonal shells [VERIFIED by amplitude and mesh].**
+- P1_64 against my lattice reference (T2-type on 64^3): e = 3.7e-6 at most (5.9e-5 on 32^3: a factor 16 for a step
+  half as large, fourth order), against the continuum 6.7e-6 (my reference: 5.6e-6 at t = 8.5); box variance over the
+  realisation's lattice sum 2.0e-6; det and trace 1.3e-15, 8.9e-16.
