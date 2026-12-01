@@ -1,0 +1,75 @@
+# g3/step01: steps 0 and 1 of the amended G3 order (scope/SCOPE_G3.md section 13, A10)
+
+Lead of batch 46 (2026-12-01). Predictions are written here before each run; outcomes after,
+failed ones included. `$S` = `/data/haiyangw/nrpic/scratch/B-emd-gw`.
+
+## 2026-12-01 04:47 PST: predictions for step 0 (processors) and for reading step 1 (cards)
+
+State at the start: q0118-q0121 (step 1) waited two days on "worktree not clean" (an analysis
+file of B-20261129-084952-09bf2f4 written into the worktree after the last commit; ruling 0057
+item 4). The file was committed at 04:33 (1957b7ec3); the four entries dispatched at 04:36 as
+runs B-20261201-123634-1957b7e (S-a, job 5991), -123636-e64750e (S-c, 5992), -123637-2834ac3
+(S-b, 5993), -123638-e75338d (L1', 5994); both cards were held by another user's jobs at 04:37.
+Ruling 0057 item 2: decision 0054 item 5 covers the lapse leg; q0121 (L1') is a gauge leg whose
+partner is gd1, B-20261124-210431-6bf48af (0.014, 128^3, 1 ppc, Gamma driver 0.75, eta 1,
+advected, conformal-time lapse; same particles and seed: data B-20261121-211707-d795743 for both).
+
+### J: the 0.028 initial data at 128^3, eight per cell (for A2, step 2)
+
+`population/scripts/run_gr_ic.sh 128 8 "--nc 3.2 --sigma1 0.028 --seed 1 --ppc 2 --outer 36"`, one
+core, detached. Partners: the 0.028 data at one per cell (B-20261123-014850-7b7d986, same command
+with --ppc 1) and the 0.014 data at eight per cell (B-20261124-135029-3fe13f6).
+- J1: mesh_modes_kept 146; sigma1_realized 0.024686041063967625 within 1e-12 relative (same modes).
+- J2: max_hamiltonian_residual below 1e-10; max_momentum_residual 5.60e-6 within 5 per cent (the
+  1 ppc value 5.598e-6; at 0.014 the 1 and 8 ppc values agree, 6.69e-7 and 6.699e-7).
+- J3: N_particles 16777216; meta's mass_min/max_over_mean within 7e-3 of one (1 ppc: 0.9938,
+  1.0046); outer_last_change_of_psi below 1e-7 (the condition the 0.028 data failed once, 3.25e-7,
+  before --outer 36).
+- J4: wall time 4-8 h on one core (0.014 at the same size and ppc: 19820 s); refuted below 2 h or
+  by a memory failure.
+
+### RE-R: the reader test of A1 (before any G3 number)
+
+Script `scripts/read_step1.py --test`: the pipeline that reads step 1 (dumps chosen by header time,
+log-interpolated in a between the two dumps around an epoch, exact per-mode band power of
+review_check2.measure_arrays) fed with synthetic members h(sigma, a) = sigma^2 G(sigma a) X, X the
+raw conformal-metric perturbation of a real dump (gd1 at t = 8), at the header times of the real
+dumps (0.25 n + 0.008). This h obeys h(2 sigma, a) = 4 h(sigma, 2a) exactly. File reading
+(vlib.read_mesh) is not part of the synthetic path; it is the verifier's reader, used unchanged.
+- RE-R1: G a power law (x^1.3): R_rel = 0 within 1e-12 at a = 4, 8, 16, 25, 32, 49, 66.
+- RE-R2: the 0.028 member multiplied by 1.10: R_rel = +0.100 within 1e-12.
+- RE-R3: G(x) = x^1.3 (1 + 50 x), not a power law: |R_rel| below 1e-3 (the interpolation error over
+  0.25 in t) [JUDGEMENT]. Refuted above 1e-2: then the epochs must be read at dump times only.
+
+### N6: the band TT power of the GR members at t = 0 and a <= 4
+
+Members: the zero-shift pair at 1 ppc, 128^3 (zs1 B-20261123-014847-f295ab4, 0.014; s028_zs
+B-20261123-035002-bcc82bd, 0.028), dumps by header time t <= 2 (a <= 4); and the driver pair when
+S-a has run (gd1 against S-a).
+- N6a: at t = 0 the raw band power is zero to round-off (below 1e-24; the data are conformally
+  flat, the conformal metric is delta_ij) in both members. Refuted above 1e-20.
+- N6b [JUDGEMENT]: for 0.25 <= t <= 2 the ratio P(0.028)/P(0.014) at equal t lies within 12-20 (a
+  second-order source: amplitude ratio 4, the realised sigma ratio is 2.0000). A ratio within 3-6
+  would mean a first-order part of the scalar sector leaks into the TT projection (finite
+  differences: the discrete second derivatives are not k_i k_j of one vector), which would be a
+  cause of the GR band missing the +0.158 constant-source transient at a = 16 (review B3.2).
+  Refuted (as a second-order signal) outside 12-20 at any dump.
+
+### What step 1 is read against (written in scope A2 and item 7 on 2026-11-29; restated)
+
+Reader `scripts/read_step1.py` (exact per-mode band, raw and corrected; the model is
+`../scope_check/scripts/exact_rrel.py`). Members: S-a, S-c, S-b, L1' and gd1.
+- A2 survival: S-a and S-c reach a >= 66 (t >= 14.25) without a guard stop; S-b reaches t = 21.916.
+- A2 first part: |R_rel(eta 2) - R_rel(eta 1)| <= 0.05 at a = 16, 25, 32 (R_rel(eta 1) = S-a at a
+  against gd1 at 2a; R_rel(eta 2) = S-c at a against S-b at 2a; raw exact band). REFUTED above
+  0.05 at any a <= 32: then R_rel is a property of the shift gauge at every epoch and no departure
+  is claimed at all.
+- A2 second part: the difference is at least 0.06 at a = 49-66. A departure at a = 49-66 is claimed
+  only if the eta difference is below |Delta R|/3 (A5).
+- L2 (L1' against gd1, same a, corrected exact band): R_l within 0.98-1.02 at a <= 49; REFUTED above
+  5 per cent at any a <= 49.
+- L3: at a = 100 and 132, |R_l - 1| at most half of |R_s - 1| (R_s = 0.768, 0.591, A1); REFUTED if
+  |R_l - 1| >= |R_s - 1| at both.
+- Added now, a side reading with no criterion attached [JUDGEMENT]: the eta leg at 0.014 (S-b
+  against gd1 at the same a, corrected exact band) moves the band by less than R_s did (zero shift
+  against eta 1): |h(eta 2)/h(eta 1) - 1| < |R_s - 1| at a = 64, 100, 132.
