@@ -3345,3 +3345,29 @@ figure looked at (twelve bars, one colour). Line added to RELEASE-v0.10.md. The 
 is queued: **q0131** (label core-c2-os3, priority 2, 0.4 card-hours asked, wall 45 min, list
 of set-up run core-20261201-124749-e2d212e: smoke tests of both lines exit 0); five jobs of
 the account were in Slurm at queueing.
+
+### Finder angular grid (decision 0057 item 3): defaults and prediction FG (13:00Z)
+
+Defaults in the source [VERIFIED by reading `athenak/src/z4c/fastflow.cpp` lines 59-61]:
+`<fastflow> ntheta` 5 (Gauss-Legendre points in theta; the grid is built at line 182) and
+`lmax` 4, global to all horizons of a run. Track C's numbers (outbox 20261129T090511Z, runs
+C-20261129-085915-d16e623, C-20261129-090225-d2723cc): area mass 0.886, 0.942, 0.966, 0.977
+at (5,4), (9,8), (13,12), (17,16) on a collapsed SIDM core at M/8, every case ending with
+reason 7 (no surface passes trapped_tol 0.05).
+
+Test FG (processors, `analysis/finder_grid/grid_probe.py`, threaded build of the release
+`core_nrpic_v10/athena_cpu_omp`, 3 jobs x 2 threads): Track D's settled vacuum puncture V-1L
+(mass 1, cells M/8; tight-rule masses 1.000979 to 1.000997 at ntheta 16, lmax 8, run
+core-20261125-131950-1fb387d), dumps v1l.00002 (t = 100 M) and v1l.00012 (t = 500 M), one
+cycle each with (ntheta, lmax) = (5,4), (9,8), (13,12), (17,16); horizon h0 centred, h1 with
+the finder's centre displaced by 0.25 M; mass_tol 1e-5, polish 100.
+- **FG1** (centred, a coordinate sphere up to the mesh): |m(5,4) - m(17,16)| <= 2e-4 and all
+  four within 2e-3 of 1. Refuted if the default grid moves the mass of a round horizon by
+  more than 2e-4.
+- **FG2** (offset 0.25 M, surface off the finder's centre): |m(5,4) - m(17,16)| >= 1e-3
+  [JUDGEMENT: with offset/radius near 0.3 the Legendre coefficients of the surface fall
+  roughly as 0.3^l, so a truncation at l = 4 leaves a shape error of a few 1e-3], and
+  |m_h1(17,16) - m_h0(17,16)| <= 1e-4. Refuted if the default grid is within 1e-3 off
+  centre, or if the fine grid does not recover the centred mass.
+- **FG3** (cost): wall time of one restart cycle grows with the number of surface points
+  (2 ntheta^2: 50, 162, 338, 578); recorded, no threshold.
