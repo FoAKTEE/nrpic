@@ -7,6 +7,7 @@
 # Track E, 2026-12-01).
 #
 #   scripts/run_list.sh <list> [<out>]      (<out> defaults to $NRPIC_RUN_DIR)
+#   MAXJ=<n> scripts/run_list.sh ...         at most n entries at a time (default: all at once)
 set -uo pipefail
 LIST=$1
 OUT=${2:-${NRPIC_RUN_DIR:-}}
@@ -23,9 +24,11 @@ export OMP_NUM_THREADS=1
 : > "$OUT/status.txt"
 sha256sum "${EXE[v10]}" "${EXE[nt]}" > "$OUT/executables.sha256"
 cp "$ROOT/$LIST" "$OUT/run.list"
+MAXJ=${MAXJ:-1000}
 pids=()
 while read -r name key deck rest; do
   [[ -z ${name:-} || $name == \#* ]] && continue
+  while (( $(jobs -rp | wc -l) >= MAXJ )); do wait -n; done
   exe=${EXE[$key]:-}
   if [[ -z $exe ]]; then echo "$name: unknown executable key $key" >> "$OUT/status.txt"; continue; fi
   mkdir -p "$OUT/$name"
@@ -49,9 +52,7 @@ while read -r name key deck rest; do
   ) &
   pids+=($!)
 done < "$LIST"
-fail=0
-for p in "${pids[@]}"; do
-  wait "$p" || fail=1
-done
+wait
 cat "$OUT/status.txt"
-exit $fail
+if grep -qv ' rc=0 ' "$OUT/status.txt"; then exit 1; fi
+exit 0
