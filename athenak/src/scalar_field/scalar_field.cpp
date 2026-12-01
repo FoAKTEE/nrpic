@@ -376,6 +376,7 @@ TaskStatus ScalarField::Diagnostics(Driver *pdriver, int stage) {
   const int ncycle = pm->ncycle + 1;
   if (opt.hist_dcycle > 0 && ncycle % opt.hist_dcycle == 0) {
     WriteHistory(time, ncycle, false);
+    if (topt.on) { NoiseTensorHistory(time, ncycle, false); }
   }
   if (dopt.con_dcycle > 0 && ncycle % dopt.con_dcycle == 0) {
     WriteConstraintHistory(time, ncycle, false);
