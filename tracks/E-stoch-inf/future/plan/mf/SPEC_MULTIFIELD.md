@@ -26,7 +26,8 @@ beta = 0), time unit 1/H*.
    u_I^alpha) W' with the existing window; fields
    I_I(x) = L^(-3/2) sum_{n in H} 2 Re[ sum_alpha S_I^alpha(q) a_n^alpha e^(i k_n.(x - x0)) ] and the
    projected T_I,ij as now. Amplitudes a_n^alpha: alpha = 1 uses dof 0 (the release's draws), alpha =
-   2..n use dof 2 + alpha (dof 3, 4, ...; unassigned in `coord/INTERFACES/rng.md` section 6.2).
+   2..n use dof 1 + alpha (dof 3, 4, ...; unassigned in `coord/INTERFACES/rng.md` section 6.2; dof 1
+   and 2 are the tensor polarisations).
 4. Kicks (section 3):
        d_t Pi_I  += alpha_b I_I,
        d_t Khat  += -(4 pi alpha_b / H) sum_I Pi_b,I I_I,
