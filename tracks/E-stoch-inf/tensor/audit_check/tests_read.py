@@ -24,6 +24,7 @@ RUNS = {
     "C1": T6 + "/C1/sr.sf.con.hst", "L2": T6 + "/L2/sr.sf.con.hst", "B1": TB + "/B1/sr.sf.con.hst",
     "C64S_card": LADDER + "/C64S/sr.sf.con.hst", "C128S_card": LADDER + "/C128S/sr.sf.con.hst",
     "FL128h_card": None,
+    "S4": None, "B4": None, "B0": None,     # run_scaled.sh (found by search below)
 }
 WIN = (0.75, 2.0)
 
@@ -56,9 +57,16 @@ def find_fl128h():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--scaled-run", default="", help="run id of run_scaled.sh")
+    ap.add_argument("--p1-h", type=float, default=0.0,
+                    help="P1's SR <|H|/[H]> plateau as read off its Fig. 8a (not stored here)")
+    ap.add_argument("--p1-m", type=float, default=0.0, help="the same for <|M|/[M]>")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     RUNS["FL128h_card"] = find_fl128h()
+    if args.scaled_run:
+        for c in ("S4", "B4", "B0"):
+            RUNS[c] = os.path.join(SCR, args.scaled_run, c, "sr.sf.con.hst")
     recs = {}
     for lab, p in RUNS.items():
         if p and os.path.exists(p):
@@ -87,19 +95,29 @@ def main():
         yb = np.interp(grid, rb[:, 2], rb[:, col])
         return float(np.median(ya / yb)), float(n1)
     pairs = [("B1", "Z1"), ("C1", "Z1"), ("L2", "Z1"), ("Z1", "Z2"), ("Z3", "Z1"),
-             ("Z1", "C64S_card"), ("C128S_card", "FL128h_card")]
+             ("Z1", "C64S_card"), ("C128S_card", "FL128h_card"), ("S4", "Z1"), ("B4", "B1"),
+             ("B4", "S4"), ("B0", "Z3")]
     for a, b in pairs:
         if a in recs and b in recs:
             h, n1 = matched(a, b, 3)
             m, _ = matched(a, b, 6)
             out["ratios"]["%s/%s" % (a, b)] = {"H": h, "M": m, "N_to": n1}
             print("%s/%s: H %s  M %s  (N in [0.75, %s])" % (a, b, h, m, n1))
+    if args.p1_h > 0:
+        out["P1_read"] = {"H": args.p1_h, "M": args.p1_m}
+        for c in ("Z1", "S4", "B1", "B4"):
+            if c in out["runs"] and "H_plateau" in out["runs"][c]:
+                r = out["runs"][c]
+                out["P1_over_" + c] = {"H": args.p1_h / r["H_plateau"],
+                                        "M": (args.p1_m / r["M_plateau"]) if args.p1_m else None}
+                print("P1(read)/%s: H %.3g  M %s" % (c, args.p1_h / r["H_plateau"],
+                                                     out["P1_over_" + c]["M"]))
     with open(os.path.join(args.out, "tests.json"), "w") as fh:
         json.dump(out, fh, indent=1)
-    figure(recs, os.path.join(args.out, "fig_tests"))
+    figure(recs, os.path.join(args.out, "fig_tests"), args.p1_h)
 
 
-def figure(recs, path):
+def figure(recs, path, p1h=0.0):
     import matplotlib
     matplotlib.use("Agg")
     from nrpic import figstyle
@@ -108,10 +126,12 @@ def figure(recs, path):
     PAL = figstyle.PAL
     sty = {"Z1": (PAL["blue"], "-"), "Z2": (PAL["blue"], "--"), "Z3": (PAL["blue"], ":"),
            "B1": (PAL["red"], "-"), "C1": (PAL["yellow"], "-"), "L2": ("0.35", "-"),
-           "C64S_card": ("k", "-."), "C128S_card": ("0.6", "-."), "FL128h_card": ("0.6", ":")}
+           "C64S_card": ("k", "-."), "C128S_card": ("0.6", "-."), "FL128h_card": ("0.6", ":"),
+           "S4": (PAL["blue"], "-."), "B4": (PAL["red"], "-."), "B0": (PAL["red"], ":")}
     lab = {"Z1": "Z1 Z4c", "Z2": "Z2 s=1/2", "Z3": "Z3 s=0", "B1": "B1 BSSN",
            "C1": "C1 Courant 1/8", "L2": "L2 level 2", "C64S_card": "C64S card",
-           "C128S_card": "C128S card", "FL128h_card": "FL128h (s=1/2)"}
+           "C128S_card": "C128S card", "FL128h_card": "FL128h (s=1/2)",
+           "S4": "S4 Z4c s=3.97", "B4": "B4 BSSN s=3.97", "B0": "B0 BSSN s=0"}
     fig = plt.figure(figsize=(8, 3.6))
     ax1 = fig.add_axes([0.08, 0.14, 0.40, 0.80])
     ax2 = fig.add_axes([0.58, 0.14, 0.40, 0.80])
@@ -119,12 +139,15 @@ def figure(recs, path):
         c, ls = sty.get(k, ("k", "-"))
         keep = r[:, 2] <= 2.3
         ax1.plot(r[keep, 2], r[keep, 3], color=c, ls=ls, lw=1.2, label=lab.get(k, k))
-        if k in ("B1", "C1", "L2", "Z2", "Z3") and "Z1" in recs:
+        if k in ("B1", "C1", "L2", "Z2", "Z3", "S4", "B4") and "Z1" in recs:
             z = recs["Z1"]
             n = r[keep, 2]
             ok = n <= z[:, 2].max()
             ax2.plot(n[ok], r[keep, 3][ok] / np.interp(n[ok], z[:, 2], z[:, 3]), color=c, ls=ls,
                      lw=1.2, label=lab.get(k, k) + " / Z1")
+    if p1h > 0:
+        ax1.axhline(p1h, color="k", lw=1.0, ls="--")
+        ax1.text(0.05, p1h * 1.15, "P1 Fig. 8a, read", fontsize=7)
     for ax in (ax1, ax2):
         ax.axvspan(WIN[0], WIN[1], color="0.5", alpha=0.1)
         ax.set_yscale("log")
