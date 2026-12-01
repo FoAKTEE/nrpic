@@ -38,7 +38,7 @@ directory holds what supports it. Predictions and outcomes: `JOURNAL.md` (entrie
   Two predictions failed and stay on record (JOURNAL entry 6).
 - F9 reference: the release's way (source at every stage) is fourth order for a smooth window and
   fails (errors of the size of the answer) when lambda = s H dt exceeds about 1; paper B's way (step
-  integral held over the stages) is second order everywhere; the tableau printed in the paper paper B
+  integral held over the stages) is second order everywhere; the tableau printed in the paper that paper B
   cites violates order condition C7 and is strong order 1 for time-dependent noise; RK4-SRA (this
   package) is strong order 1.5-2 with a fourth-order drift.
 - F3 (new, scouting, one realisation at 64^3): in USR the anisotropic term of the momentum constraint

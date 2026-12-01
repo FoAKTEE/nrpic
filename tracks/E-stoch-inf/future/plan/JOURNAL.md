@@ -234,3 +234,15 @@ sharp-window or Markovian model is ever run. Paper B's own step as described (st
 source held over the stages, L494-497, L698-711) is second order for a smooth window in our reference
 (R4); this is a statement about the scheme as described, implemented in `srk_ref.py`, not about the
 authors' code (decision 0060 item 5's caution applies).
+
+## Entry 7, 2026-12-01 07:58 PST: close of the package
+
+Done: `../PLAN.md` (F1-F13), `f9/SPEC_F9.md` (measurement, reference, order conditions, scheme),
+`mf/SPEC_MULTIFIELD.md` (equations, noise correlation, kicks, tests M0-M8), the references with their
+tests (F9: 15/15; two-field: 11 pass + MF1 failed as written and amended), the F3 reading (P1-P4 held).
+Not done (stated in the plan): the linear prediction of r_M for F3 and its 256^3 reading; the
+mapping to Artigas et al.; the sharp-window jump rules in the code's variables (SPEC_F9 4.2, TO
+VERIFY); paper B's own Courant factor (TO VERIFY); the s-dependence at small lambda not explained by
+a run of the code (only by the reference); the control's round-off floor not tested with a larger
+slice amplitude. The independent review of the plan (decision 0058 item 3) is for the next round.
+Cards used: 0. Processor: about 4.3 core-hours (scan) plus a few minutes of analyses.

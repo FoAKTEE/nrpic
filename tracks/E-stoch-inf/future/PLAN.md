@@ -287,7 +287,7 @@ fields A1-A8, run E-20261201-132521-7ac322a); momentum-constraint split with
   item now. Failed predictions on record: the kicks-off control hit a round-off floor (P1), and the
   error did not scale as s^4 at small lambda (P3, part).
 - Specified for later (SPEC_F9.md sections 3-4): order conditions C1-C9 for additive white noise,
-  derived here (the printed tableau of the paper B cites violates C7: strong order 1 for
+  derived here (the tableau printed in the paper that paper B cites violates C7: strong order 1 for
   time-dependent noise), the RK4-SRA scheme (strong order 1.5-2 with a fourth-order drift, tests
   R1-R3), a step limit or event splitting for sharp windows. Criteria for an implementation: R1-R4
   reproduced with the code's generator and the scan of section 1 rerun.
