@@ -316,3 +316,35 @@ C1 (Courant 1/8) stopped by me at 15:20Z by its PID (exit 143 in exits.txt of
 E-20261201-144630-eb61ebc) after 96 records to N = 1.158: the run held the owner's core allotment
 (16 of 16 busy) so that the analyses could not start. Its record covers N in [0.75, 1.16]; it is
 read time-matched against Z1 over that range only.
+
+## Entry 9 (2026-12-01T15:30Z): step-4 tests read (run E-20261201-152411-0ea9d3a); seed-scatter test planned
+
+Registered reading of the finished 64^3 tests (`tests.json`, `fig_tests.png` looked at: B1 sits a
+factor 3-4 above Z1 over the window and does not fall from its initial value as Z4c does; Z2 and Z3
+near a quarter and a third of Z1; C1 and L2 on Z1; P1's 2e-11 line a decade above all of them).
+Plateaus (median over N in [0.75, 2.0]) and time-matched ratios:
+- (e) HELD: Z1/C64S(card) = 1.00001 (H), 1.000003 (M).
+- (d) HELD: Z1/Z2 = 3.42 (in [3.4, 4.2]); Z3/Z1 = 0.32 (<= 0.35); existing records C128S/FL128h =
+  3.95 time-matched (the uniform residual of the step, s-independent, is 16 times smaller at 128).
+  <|M|/[M]>: Z1/Z2 = 1.98 (first order). The H field of Z1 is dominated by its box mean: median
+  |<H>|/<|H|> = 0.82 (Z1), 0.97 (C128S), 0.9998 (B1).
+- (a) BSSN: B1/Z1 = 3.44 for H, 1.04 for M: NOT in [0.8, 1.25]; >= 2: the formulation changes the H
+  plateau by a factor of the size in question. Supported as a candidate, not yet as the cause.
+- (b) Courant 1/8: C1/Z1 = 1.18 over N in [0.75, 1.16] (C1 stopped there): in [0.8, 1.25], refuted
+  as a cause of 2.5.
+- (c) level 2: L2/Z1 = 1.000008: refuted.
+- P1 (2e-11, read)/Z1 = 39; /B1 = 11.5 (15.75 expected from the amplitude factor alone).
+
+Summary of implied factors (run E-20261201-152513-067a4d4, `fig_factor.png` looked at: SR rows at 3.46-3.92,
+USR late at 3.92-4.05 on the (2pi)^{3/4} line, USR early at 2.16-2.45, H square points off).
+
+Next: seed scatter of the early USR rows. Their P1/ours (2.2-2.5 instead of 3.97) is either a
+realisation effect (only the |n| <= 7 shells have entered by N = 2; the lowest shells hold few modes)
+or a real difference in the early USR evolution. Test: `run_seeds.sh`, USR deck at 64^3 (n <= 16, as
+M64U) to t = 2.36, three seeds. Prediction: U0 (same per-wave-vector draws as USF256) gives
+dphi/phi_b 68 per cent at N = 2.05 within 10 per cent of USF256's 8.61e-6 (the 64^3 lattice carries
+the same entered modes); U1 and U2 differ from U0 by 10 to 40 per cent [JUDGEMENT on the size]. If
+max/min over the three seeds exceeds 1.7, a factor 1.7 between P1 and ours in these rows is within
+realisation scatter; if all three are within 15 per cent of each other, it is not, and the early-USR
+difference is real (cause open). Disk: three runs x 10 dumps x 17 fields x 64^3 x 8 B = about 1.1 GB on
+/data (scratch/E-stoch-inf).
