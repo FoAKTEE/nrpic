@@ -211,3 +211,15 @@ V1: release executable, quadratic deck, both sectors, 32^3, nmax2 = 64, ran to t
   median 2.9e-4: my curvature reading and the scalar draws are those of the code.
 - P4c HELD: lockstep r per shell / (16 eps1 at crossing) 0.9828-0.9836 (my own modes: the same within 3.2e-6); mesh
   Delta[h^TT]/Delta[R^NR] over the realisation's linear ratio at |n|^2 <= 16: 0.99984-1.000001.
+
+## Entry 9 (13:51 PST): A5 recomputed (run E-20261201-215117-bd76a40, fig_a5 looked at), and a first look at item (3)
+
+No prediction was written for A5 before this run (I had marked it "not recomputed" in entry 7); I record the outcome
+as a measurement only. Continuum-projector control PC/PCm: rms odd M over my rms(qh At) 2.8e-7 at t = 0, 6.0e-7 at
+t = 0.29, 4.8e-6 at t = 0.54, rising to 1e-2 from t = 2; the stencil pair P1/PM sits 75 times below at t = 0.29 and
+crosses 1e-6 itself at t = 5.8 (its floor grows relative to the decaying At). With my scale A5 fails at t = 0.29
+(6.0e-7 < 1e-6); the checker, with its scale, reports A5 held. The control still separates the projectors by 75 or
+more at every dump to t = 5.5. Same lesson as A2: TESTS.md must define rms(qh At).
+Item (3), records only (members U32S, U32T, U32Tm of run 211309 finished; analysis follows in u3.py): the con.hst
+records of U32S and U32T on the release executable are byte-identical to the branch build's in the checker's run
+E-20261201-153133-f431df9 (to be confirmed inside the registered u3 run).
