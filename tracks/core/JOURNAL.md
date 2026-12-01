@@ -3554,3 +3554,53 @@ Track E posted, messages 47 and 48 acknowledged; Track C's message 43 answered a
 close line was first written (finder_stop.md section 8 with C's converged ladder; card cost
 at (33,32) estimated, not timed; C's item (c) open), acknowledged. Card time used by this session: none ran. Processors: four analyses of one core,
 under two minutes in all. No local run open at close.
+
+## 2026-12-01T19:55Z (11:55 PST), batch 50, session core-lead-50 (round without new source; release core-v0.11)
+
+Start 19:51Z: merged main (2995bcdc; rulings 0061, 0062). Pause flag absent. Worktree clean.
+State read before any analysis (queue record and sacct only):
+- q0136 (`core-nt-card`): run core-20261201-173333-701937c, Slurm job 6012, **COMPLETED 0:0**
+  in 00:06:19 (11:34:02 to 11:40:21 PST), executable
+  `scratch/core/exe/core_noise-tensor/athena_gpu`; `batch.list.status`: rc 0 for all six
+  lines (k1_la32, k2_sc32, k2_s032, k3_sr128, k4_usr128s, k4_usr128). No retry needed.
+- The run is registered on `core/noise-tensor` (f268733d, by the dispatcher in `wt/core-s7`).
+  As in batch 45, its manifest is brought into `core/nrpic` with `git checkout
+  origin/core/noise-tensor -- <manifest>` and closed here; the merge meets it as an add/add
+  conflict resolved to this branch's closed copy. The reader `t_card.py` runs from the
+  export `scratch/core/tmp/nt-701937c-p1/` of batch 48 (701937c0 plus the T2 row patch;
+  `t_card.py` there equals the branch head's, `diff` empty; the head f268733d differs from
+  701937c0 only by the q0136 manifest).
+
+### Prediction KJ (19:55Z), before `t_card.py` runs on q0136
+
+K as written in entry 3 of `JOURNAL-noise-tensor.md` (05:47, before the battery ran) is the
+criterion; it is not reworded. What I expect each clause to give, knowing the processor
+battery (core-20261201-164046-e13653b) and test F (core-20261201-141852-08d810e):
+- **K1** TT coefficients of gt, card against processor `c_la25`: below 1e-9 rms relative at
+  every dump (expected 1e-12 to 1e-10: fused multiply-add and sum order only). Card e (mesh
+  against lockstep, dumps after t = 0): equal to the processor's 2.33e-5 maximum (at t =
+  0.54) to the same 1e-9, so the clause **"e <= 1e-5" FAILS as written**, as the same bound
+  of T2 failed on processors (entry 5; cause established by F: second-order terms of the
+  tensor field, which vanish with the amplitude). Constraint records after t = 0.5 within
+  1e-6 relative: I expect between 1e-9 and 1e-6; the tensor-only record is second order
+  (1e-10 of [H]), so rounding of O(1) terms gives up to about 1e-6 relative [JUDGEMENT];
+  above 1e-6 that clause fails as written.
+- **K2** every `sr.sf.*` file of k2_sc32 byte-identical to k2_s032. The script also asks for
+  more than 20 files; if the deck writes fewer, the script says "not held" for a reason of
+  the script (as T0b, 16 files) and I judge the bytes.
+- **K3** (128^3, nmax2 = 1024): mesh ratio over linear ratio within 1 per cent for |n|^2 <=
+  256; lockstep ratio over 16 eps1 at crossing in [0.975, 0.99] (processors: 0.9828 to
+  0.9836 at 32^3); tensor e at the end below 1e-2, below 2e-4 for |n|^2 <= 256. All held.
+- **K4**: both lines at t = 10.43 (rc 0 seen); tensor e below 1e-2; phi with tensors against
+  without below 1e-3 of rms(delta phi) (processors 1.4e-6 at 32^3); cost factor at most 1.6
+  (expected 1.2 to 1.6). The clause **"constraint records within a factor 1.5 of the twin"
+  FAILS as written**, as T9 failed on processors (M up to 2.05, H up to 7.8 at 32^3); at
+  128^3 I expect M above 1.5 early (t < 1.5) and H above 1.5 at late times.
+Refuted (a card-build defect) by: K1 coefficients above 1e-9; any K2 byte difference; a K3
+ratio off by 5 per cent in the low shells; a K4 stop, phi moved by 1e-2, or e above 1e-2.
+Release judgement fixed now, before the numbers: the card check tests that the card build
+does what the processor build does (decision 0060 item 1(a)); clauses that fail on the card
+by the same amount and for the same established cause as on the processors are recorded as
+failed as written and do not by themselves block the release (precedent: core-v0.8, K3 in
+part refuted, released); any clause in which card and processor differ beyond rounding
+blocks it (NOT RELEASED kept).
