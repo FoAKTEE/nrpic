@@ -7,6 +7,9 @@ tracks/core/JOURNAL.md, entry of 2026-11-28T18:47Z.
 Job 2: queue entry q0122, list c2_os2.list of run core-20261129-085244-b19a692, card run
 core-20261129-104950-05a1a89 (lines n33, l9, l9eta1); prediction C2-OS2 in
 tracks/core/JOURNAL.md, entry of 2026-11-29T09:00Z.
+Job 3: queue entry q0131, list c2_os3.list of run core-20261201-124749-e2d212e, card run
+core-20261201-134102-a16646b (lines n41eta1, h7); prediction C2-OS3 in
+tracks/core/JOURNAL.md, entry of 2026-12-01T12:41Z.
 
 For each line directory it reads os.horizon_summary_0.txt (columns 1:iter 2:time 3:mass
 ...; M_ADM = 1) and takes
@@ -28,6 +31,12 @@ reader also judges C2a'-C2d' of C2-OS2:
   C2c'  r = |s(l9eta1)|/|s(eta1)|: r <= 0.5 resolution effect, r >= 0.8 gauge, else open
   C2d'  the three lines exit 0, find a horizon before 25 M, the job uses <= 0.8
         card-hours, each l9 line <= 0.35, the largest block count of l9 lines < 1000.
+and with job 3 present C2e-C2g of C2-OS3:
+  C2e   r_N = |s(n41eta1)|/|s(eta1)|: r_N <= 0.6 particles, r_N >= 0.85 not particles,
+        else no conclusion
+  C2f   |m_med(h7)-m_med(n26)| <= 4.9e-5 and s(h7) within 30 per cent of s(n26)
+  C2g   both lines exit 0 and find a horizon before 25 M; h7 at most 700 blocks and
+        0.30 card-hours; the job at most 0.40.
 Writes summary.json and fig_c2_os.png/pdf.
 Usage: c2_read.py --run <card run directory> [<card run directory> ...] --out <directory>
 """
@@ -42,7 +51,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "python"))
 
-LINES = ("n16", "n26", "n33", "n41", "l7", "l9", "eta1", "l9eta1")
+LINES = ("n16", "n26", "n33", "n41", "l7", "l9", "eta1", "l9eta1", "n41eta1", "h7")
 T0, T1 = 18.0, 25.0
 
 
@@ -64,7 +73,7 @@ def read_summary(path):
 
 def read_log(path):
     """Wall time on the card, largest block count, exit status of athena.log."""
-    out = {"wall_s": None, "max_blocks": None, "exit": None}
+    out = {"wall_s": None, "max_blocks": None, "exit": None, "refused_blocks": None}
     if not os.path.exists(path):
         return out
     nb = []
@@ -73,6 +82,9 @@ def read_log(path):
             m = re.search(r"(Total|Current) number of MeshBlocks = (\d+)", line)
             if m:
                 nb.append(int(m.group(2)))
+            m = re.search(r"on new tree = (\d+)", line)
+            if m:
+                out["refused_blocks"] = int(m.group(1))
             m = re.search(r"cpu time used\s*=\s*([0-9.eE+-]+)", line)
             if m:
                 out["wall_s"] = float(m.group(1))
@@ -175,6 +187,35 @@ def main():
                      "holds": bool(all(exit_ok.values()) and all(found_ok.values())
                                    and tot <= 0.8 and ch["l9"] <= 0.35
                                    and ch["l9eta1"] <= 0.35 and nb9 < 1000)}
+    # Job 3 judgements (C2-OS3)
+    job3 = [ln for ln in ("n41eta1", "h7") if ln in where]
+    s41e = g("n41eta1", "slope")
+    if None not in (se, s41e):
+        rN = abs(s41e)/abs(se)
+        J["C2e"] = {"s_eta1": se, "s_n41eta1": s41e, "s_n26": g("n26", "slope"),
+                    "s_n41": g("n41", "slope"), "ratio": rN,
+                    "verdict": "particles" if rN <= 0.6 else ("not particles" if rN >= 0.85
+                                                              else "no conclusion")}
+    mh7, sh7, s26 = g("h7", "m_med"), g("h7", "slope"), g("n26", "slope")
+    if None not in (mh7, sh7, m26, s26):
+        J["C2f"] = {"d_h7_n26": abs(mh7 - m26), "s_h7": sh7, "s_n26": s26,
+                    "holds": bool(abs(mh7 - m26) <= 4.9e-5
+                                  and abs(sh7 - s26) <= 0.3*abs(s26))}
+    elif "h7" in where:
+        J["C2f"] = {"verdict": "not judged: h7 has no horizon record over 18-25 M",
+                    "h7_exit": logs["h7"]["exit"], "h7_max_blocks": logs["h7"]["max_blocks"]}
+    if len(job3) == 2:
+        ch = {ln: (logs[ln]["wall_s"] or 0.0)/3600.0 for ln in job3}
+        found_ok = {ln: (res.get(ln) is not None and g(ln, "t_first") is not None
+                         and g(ln, "t_first") < T1) for ln in job3}
+        exit_ok = {ln: logs[ln]["exit"] == 0 for ln in job3}
+        nbh7 = max(logs["h7"]["max_blocks"] or 0, logs["h7"]["refused_blocks"] or 0)
+        tot = sum(ch.values())
+        J["C2g"] = {"card_hours": ch, "card_hours_total": tot, "exit_ok": exit_ok,
+                    "found_before_25": found_ok, "max_blocks_h7": nbh7,
+                    "h7_refused_blocks": logs["h7"]["refused_blocks"],
+                    "holds": bool(all(exit_ok.values()) and all(found_ok.values())
+                                  and tot <= 0.40 and ch["h7"] <= 0.30 and nbh7 <= 700)}
     with open(os.path.join(a.out, "summary.json"), "w") as f:
         json.dump(out, f, indent=1)
 
@@ -209,12 +250,13 @@ def main():
     axs[0].legend(fontsize=7, ncol=2)
     axs[1].legend(fontsize=6.5, loc="lower left")
     # (c) median masses against particle number and mesh
-    npart = {"n16": 2176, "n26": 9328, "n33": 18853, "n41": 36137}  # make_nlat*.log
+    npart = {"n16": 2176, "n26": 9328, "n33": 18853, "n41": 36137,
+             "n41eta1": 36137}  # make_nlat*.log
     for ln, nn in npart.items():
         if g(ln, "m_med") is not None:
             axs[2].plot(nn, abs(g(ln, "m_med") - 1.0) + 1e-7, "o", color=cols[ln],
                         label=f"{ln} (mesh l8)")
-    for ln, mk in (("l7", "s"), ("l9", "D")):
+    for ln, mk in (("l7", "s"), ("l9", "D"), ("h7", "^")):
         if g(ln, "m_med") is not None:
             axs[2].plot(9328, abs(g(ln, "m_med") - 1.0) + 1e-7, mk, mfc="none",
                         color=cols[ln], ms=8, label=f"{ln} (N = 9328)")

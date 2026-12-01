@@ -3424,3 +3424,22 @@ cost; CHECKLIST C2 evidence. Card time used by this session: none ran (q0131 que
 asked). Processors: see STATUS budget line (at most 6 cores at a time). A duplicate FG
 submit started by a background "&" was killed by PID before it registered a run (no
 manifest, no output). No local run open at close.
+
+## 2026-12-01, batch 48, session core-lead-48 (round without new source; candidate core-v0.11)
+
+Start 16:33Z: merged main (decision 0060 new). State read: q0136 (`core-nt-card`, card check
+of branch `core/noise-tensor`) is **waiting** in the shared queue, never dispatched (no
+job id, attempts 0; five jobs of the account in Slurm at 16:33Z: 6002 running, 6005-6008
+pending on priority behind another user's 6004). q0131 (`core-c2-os3`) done by the queue:
+job 6000 COMPLETED by sacct (5:41 elapsed); the batch status file gives n41eta1 rc=0 and
+**h7 rc=1**: `FATAL ERROR ... mesh_refinement.cpp line 495: Number of MeshBlocks in this
+rank on new tree = 1632 ... exceeds max_nmb_per_rank = 1000` at cycle 20 (t = 0.98 M),
+after the first regrid. Run closed with `nrpic-run finish` as **failed** (exit 1;
+431e39fd): one of its two lines failed, which is the truth of this job.
+
+### Reading C2-OS3 (16:40Z), prediction of 12:41Z unchanged
+
+`c2_read.py` extended for job 3 (lines n41eta1, h7; judgements C2e, C2f, C2g as written in
+C2-OS3; the reader also parses the refused block count of the fatal line). Before the
+reader runs, from the log alone: C2g fails for h7 (exit 1, 1632 blocks against the model's
+624 and the bound 700), and C2f cannot be judged (no horizon record). C2e is read now.
