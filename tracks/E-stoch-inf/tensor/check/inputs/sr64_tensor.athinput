@@ -1,5 +1,9 @@
-# tensor/check SR64 deck with the tensor sources (SPEC 9 option names as PROPOSED; to be renamed to core's names
-# when core/noise-tensor publishes its READY). Everything else as sr64_scalar.athinput.
+# tensor/check SR64 deck with the tensor sources. Option names checked against core's READY of
+# scratch/core/exe/core_noise-tensor (commit 30590b48, 2026-12-01): noise_tensor, noise_tensor_mode_file,
+# noise_tensor_scale, noise_kick_tensor equal the names SPEC 9 proposed; added 2026-12-01 by the helper
+# tensor/check: noise_tensor_mode_eq, noise_tensor_modes_dump, dump_tensor (core's new names) and
+# noise_background_eq (existing option, for the run that exercises 'evolved'), each at core's default, so
+# that every variant of the check can set them on the command line. Everything else as sr64_scalar.athinput.
 # Slow-roll (quadratic) case of arXiv:2512.14649 "as in the paper" (PRD_v2.tex:405-424, set-up
 # 480-519, appendices 697-773), package repro/scope of Track E. Copy of
 # tracks/E-stoch-inf/ladder/inputs/sr_base.athinput (the deck of P256, run E-20261115-172618-f948386,
@@ -94,6 +98,10 @@ noise_tensor            = true
 noise_tensor_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/modes/modes_tensor_sr_n64.txt
 noise_tensor_scale      = 1.0
 noise_kick_tensor       = true
+noise_tensor_mode_eq    = shells
+noise_tensor_modes_dump = true
+dump_tensor             = false
+noise_background_eq     = constraint
 
 <problem>
 pgen_name      = scalar_field

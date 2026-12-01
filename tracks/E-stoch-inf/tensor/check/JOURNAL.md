@@ -51,3 +51,46 @@ with the stencil projector and rising with |n| with the continuum one).
   548958 hemisphere modes of nmax2 = 4096, nghost 2, 3, 4 and the continuum vector.
 - A8 HOLDS: FFT normalisation against the direct sum of SPEC 4.3 at 200 cells, 8.3e-15 of the rms.
 The reader is cleared for use on dumps (T1, T4, T8, T9, T10) [VERIFIED on analytic fields only].
+
+## entry-3 (2026-12-01 06:55 PST, helper tensor/check, batch 48): set-up and predictions of T0 and T1 (before any run)
+
+Executables (read-only): branch `scratch/core/exe/core_noise-tensor/athena_cpu` (sha256 4a10d416..., COMMIT
+30590b48, source of athenak/ unchanged since 01202bb7) and release `.work/build_cpu_v10/src/athena` (core-v0.10).
+Option names: the four tensor lines of `inputs/sr64_tensor.athinput` already carry core's names (READY); added
+`noise_tensor_mode_eq = shells`, `noise_tensor_modes_dump = true`, `dump_tensor = false`,
+`noise_background_eq = constraint` (core's defaults), so that every variant sets them on the command line.
+Mesh: T0 and T1 on SR64 as TESTS.md says (64^3, nmax2 = 64); the evolution tests (T2-T7, T10) on 32^3 with the
+same mode set (nmax2 = 64, k dx up to pi/2 at the top shell), core's mesh, because a 64^3 run to t = 8.5 costs
+hours on one core (timing below); one 64^3 member for the mesh pair of item (3). Disk: run outputs under
+scratch/E-stoch-inf/<run_id>/ (/data, 7.0 TB free at 06:40; this package writes a few GB at most).
+
+Background at t* from the deck alone (no integration): H0 = 1.0000000000000002, eps1 = 0.0111071048,
+eps2 = -0.0221331477 (Launay sign), a = 1; window x = 5 ln(H0/|n|), W(|n| = 1) = 1/2.
+
+**T0 (neutrality; SR64, nlim = 64).** T0r = scalar deck on core-v0.10, T0a = scalar deck on the branch,
+T0s = tensor deck with `noise_tensor_scale = 0` on the branch. Predict: (a) T0a against T0r: every output file
+byte-identical (dumps, `.sf.hst`, `.sf.con.hst`, `.modes`, history), restart files identical after their header.
+(b) T0s against T0a: every dump, `.sf.hst`, `.sf.con.hst`, `.modes` byte-identical; T0s has in addition
+`.tmodes` files and `.sf.tens.hst` with zeros in the field columns; restart files differ (input text in the header,
+the lockstep side file longer by four numbers per shell). Refuted by any differing byte of a common data file.
+
+**T1 (slice and kick; SR64 tensor only, one cycle, dumps at t = 0 and after the step, `dump_tensor = true`).**
+My synthesis: hemisphere modes |n|^2 <= 64 (1054 [count from the reader]), beta^s_n from Track E's own Philox
+re-implementation (`noise/ref/philox_ref.mode_alpha`, seed 20261115, dof 1 = +, dof 2 = x, epoch 0), polarisation
+tensors from the stencil vector of nghost 4 by my cross-product rule (`tt_power.eps_tensors`, A7), h and h' from the
+committed mode file, W, W', W'' from the algebraic background above, field placed by inverse FFT with the phase of
+the cell centres x - x0 = (j + 1/2) dx (checked against the direct sum of SPEC 4.3 at random cells), then
+gt = (delta + H) det^(-1/3), At = -(1/2) B with the trace w.r.t. gt removed. Predict:
+- (a) At_ij at t = 0 equal to mine within 1e-13 of rms(At) (criterion 1e-12 holds);
+- (a) gt_ij - delta_ij: NOT within 1e-12 of its rms. rms(h_ij) at t = 0 is about 7e-7 (box variance
+  4 L^-3 sum |W h|^2 dominated by |n| = 1, W = 1/2), and a number 1 + h_ij carries a rounding of 1.1e-16 absolute,
+  so the max difference over cells is 1e-16 to 4e-16 absolute, i.e. 1e-10 to 6e-10 of the rms: the criterion fails as
+  written for a reason of arithmetic and the difference may even pass the refutation bound 1e-10 without any
+  defect. The meaningful bound is absolute: at most a few units of the last place of 1 (<= 1e-15).
+- (b) T^h_ij of the dump equal to the synthesis from the S_h column of the `.tmodes` record next to the same dump
+  within 1e-13 of rms(T^h), and that S_h, W, W' and h at t = 0 equal to my algebraic values (h: the mode file) within
+  1e-12 relative. If the t = 0 dump holds no kick field (written before the first right-hand side), (b) is judged
+  on the dump after the first step against the record next to it, plus the record's S_h at that stage time against my
+  reference mode function and window (then within 1e-8 relative, the lockstep's own time error).
+Refuted by a difference above 1e-10 of the rms in At or T^h (basis, sign, polarisation, phase, key or normalisation
+show at order one), or above 1e-14 absolute in gt.
