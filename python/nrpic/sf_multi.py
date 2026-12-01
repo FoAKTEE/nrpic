@@ -254,6 +254,10 @@ def read_modes(fname):
                 head["phi_b"] = np.array(vals[0::2])
                 head["Pi_b"] = np.array(vals[1::2])
                 continue
+            if tok[:1] == ["time"]:
+                head["time"], head["lockstep"] = float(tok[1]), float(tok[4])
+                head["nfields"] = int(tok[-1])
+                continue
             for a, b in zip(tok[:-1], tok[1:]):
                 try:
                     head[a] = float(b)
