@@ -3494,7 +3494,7 @@ new directory), the venv of `wt/core` (numpy 2.2.6, SciPy 1.15.3, the versions o
 Refuted by any number outside the T3/T4 aggregates that differs (then the reader is not
 the one that ran, or a library differs), or by a flag other than these.
 
-### Outcome B2, part (16:41Z), run core-20261201-163809-2415c21 (62 s, one core)
+### Outcome B2, part (16:40Z), run core-20261201-163809-2415c21 (62 s, one core)
 
 From the run's log, before the comparison: thirteen tests read and judged; **T2 did not run:
 `KeyError(0)`** in the corrected criterion of 30590b48 (`early = [x[1]/y[1] ... x[0]]` on
@@ -3504,7 +3504,7 @@ predicted: T0b, T1, T3, T4, T5, T6, T7, T8, T9, T10, L, B held; G not held (e_ma
 3.84e-5 against its bound 1e-5, kept as written). B2a (numbers unchanged) is judged by
 `analysis/b48/compare_summaries.py` (registered next).
 
-### Prediction B3 (16:41Z), before the patched rerun
+### Prediction B3 (16:40Z), before the patched rerun
 
 Patch `analysis/b48/t_runs_t2_rows.patch` (one line: index the rows by `time` and `e`),
 applied to a second export `scratch/core/tmp/nt-701937c-p1/`; the same command as B2.
