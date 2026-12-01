@@ -1,0 +1,27 @@
+{
+ "name": "48b (2026-12-01, independent checks)",
+ "what": "fresh-context check of Track A's derivation and late-collapse statement; independent reading of Track B's amended G3 scope before step 2",
+ "note": "Release core-v0.10 is on main. Rulings: coord/DECISIONS/0047 to 0059 (0059, after batch 46, is the reason for this round: its items 4 and 5). You did not write what you check: work from the artefacts (run directories, scripts, the texts), with readers and derivations of your own; prediction before every registered run; figures made by registered scripts and looked at; every number with its run id; at most 6 cores; no card runs. Leave no local run that writes into the worktree after your last commit. You are a helper in the owner's worktree: commit your files there (path-limited), do not push, do not touch the lead's files (STATUS, HANDOFF, JOURNAL of the track).",
+ "stages": [
+  [
+   0,
+   1
+  ]
+ ],
+ "items": [
+  {
+   "type": "task",
+   "owner": "A-emd-pbh",
+   "key": "stage/G2/derivation_check",
+   "title": "fresh-context check of the derivation for condition (c) and of the late collapse of the spherical member",
+   "task": "Independent check for decision 0059 item 4 (and 0056 item 1). About ninety minutes. You have no memory of this track: start from tracks/A-emd-pbh/stage/G2/DERIVATION_C.md (its section 8 lists what to redo), stage/G2/OPEN.md and the lead's last journal entries. (1) Redo the derivation on your own before reading its result closely: for dust in an Einstein-de Sitter background, the first-order lag in zeta between the relativistic and the Newtonian collapse of the same initial data in spherical symmetry; compare with the document's c1 = 18/25 + 27/(50 eps_i^2) + 4 eps_i^2/25 - 2/5 and its values 0.67 to 0.93 at the members' amplitudes; say for each step agree, differ (with your expression) or cannot check. Write your predictions first. (2) The new statement: the spherical member P0L crosses at proper time 72 to 76 while the exact (Lemaitre-Tolman-Bondi) evolution of its own initial slice crunches at 56.8 to 61.5, so the code would be 27 to 34 per cent late (run A-20261201-125233-f505653, part 1). Check it from the run's outputs with a reader of your own: which clock is compared with which (coordinate time, proper time of the central dust, the lapse history), how the initial slice is mapped to the exact solution (the areal radius, the mass function, the energy function, the bang time: recompute them from the initial data files, not from the lead's script), and what the crossing criterion measures. Then say: the lateness holds as stated, holds with another number, or does not hold, and why. If it holds, say what distinguishes a physical effect of the periodic box (the image masses, the box-average lapse) from an error of the code, and name the cheapest processor test that could refute each. (3) Write tracks/A-emd-pbh/stage/G2/derivation_check/CHECK.md (verdict per step, your numbers beside the lead's, figures) with README and JOURNAL; registered runs; commit."
+  },
+  {
+   "type": "task",
+   "owner": "B-emd-gw",
+   "key": "g3/scope_check2",
+   "title": "independent reading of section 13 (A1 to A11) of the G3 scope before step 2",
+   "task": "Independent reading for decision 0059 item 5 (and 0057 item 2). About seventy-five minutes. The first independent review of this track's G3 scope (g3/scope_review/SCOPE_REVIEW.md) blocked production on three findings: B1 the strain estimator is biased, B2 no run separates an effect of the shift from a relativistic one, B3 the measure is not shown to vanish in the Newtonian limit. The lead answered with section 13 of tracks/B-emd-gw/scope/SCOPE_G3.md (amendments A1 to A11; A11 is new: the departure Delta R is taken against a Newtonian reference propagated per mode, R^{N,wave}) and with step 0 and step 1 (g3/step01/JOURNAL.md, g3/scope_check/). You wrote none of it. (1) For each of B1 to B3 and each should-change item of the review: does the amendment answer it? Check the numbers that carry the answer from the artefacts with a reader of your own, predictions first: the exact per-mode band power against the files' formula; R^{N,wave} at the seven epochs (-0.208 to +0.164; run B-20261201-124716-b4fcace), in particular that the Newtonian wave reference produces the excess of +0.164 at a = 49 and whether its own error (seed, mesh, the propagation scheme) is below the residual |Delta R| <= 0.045 it is used to judge; the eta legs (change of R_rel at most 0.0017) and the lapse leg. (2) Is the plan of step 2 able to end with a statement that could have come out otherwise: what is the smallest relativistic departure it could detect given the error terms of A5 that are not yet measured, and is 'no relativistic departure is claimed' all that the runs listed can support? (3) What the track may claim about the gauge: the band moves by 5 to 41 per cent with and without a shift (R_s) while it does not move within the Gamma-driver family; say what a reader outside the track would conclude from that. (4) Write tracks/B-emd-gw/g3/scope_check2/CHECK.md: per amendment answered / answered in part / not answered, blocking items first, then should-change, then notes; a clear line 'step 2 may be queued as written' or 'not before ...'. README, JOURNAL, registered runs, commit."
+  }
+ ]
+}
