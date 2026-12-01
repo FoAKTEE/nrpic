@@ -565,7 +565,7 @@ void Particles::NrpicMpiDepositRemote() {
     Kokkos::parallel_scan("nrpic_mpi_cloudranks", Kokkos::RangePolicy<DevExeSpace>(0, np),
     KOKKOS_LAMBDA(const int p, int &upd, const bool final) {
       int n = 0;
-      if (pr(IPM,p) > 0.0) {
+      if (pr(IPM,p) > 0.0 && pi(PGID,p) >= 0) {   // not one flagged by the deposit (-5)
         const int mo = pi(PGID,p) - gids;
         const Real xp[3] = {pr(IPX,p), pr(IPY,p), pr(IPZ,p)};
         Real h[3] = {sz(mo).dx1, sz(mo).dx2, sz(mo).dx3};
@@ -588,7 +588,7 @@ void Particles::NrpicMpiDepositRemote() {
     DvceArray1D<Real> pdat("nrpic_mpi_pdat", static_cast<size_t>(kPacket)*npk);
     par_for("nrpic_mpi_packets", DevExeSpace(), 0, np-1, KOKKOS_LAMBDA(const int p) {
       const Real mp = pr(IPM,p);
-      if (!(mp > 0.0)) return;
+      if (!(mp > 0.0) || pi(PGID,p) < 0) return;   // nor one flagged by the deposit
       const int mo = pi(PGID,p) - gids;
       const Real xp[3] = {pr(IPX,p), pr(IPY,p), pr(IPZ,p)};
       const Real up[3] = {pr(IPVX,p), pr(IPVY,p), pr(IPVZ,p)};
