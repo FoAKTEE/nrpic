@@ -1775,3 +1775,26 @@ criterion of the passage (decision 0054 item 1(a): reported, no order).
   two-body energy with M negative; distance to M stays below 12 M to 200 M). Refuted otherwise.
 - (B46-3) C42-2 to C42-5 are judged as written; C42-2's clauses about m2 alone lose their object
   after m2 merges with m1 (said now: they are judged on the merged pair's tracker of m2).
+
+### Prediction G46 before the finder-grid test (decision 0057 item 3; processors)
+
+Every horizon number of this track's packages comes from the grid that `puncture_setup` sets,
+`<fastflow> ntheta = 16, lmax = 8` (athenak/src/pgen/nrpic/nrpic_puncture_setup.hpp l. 167-168;
+the decks name no grid: said now in the decks' comments and in stage/G2/PLAN.md). Test
+`stage/review_wave3/b46_finder_grid.py` (registered below): one cycle on processors (core-v0.10
+threaded build, 6 threads) from restart files of A2 (110 M: M, m1, m2 before the capture; 200 M:
+the remnant of M + m1, and m2) and of C2 (200 M: the merged pair and M), all three finders
+polished (polish_iterations 100, mass_tol 1e-5), once on the runs' grid G (16, 8) and once on the
+finer grid F (32, 16) of finder_stop.md section 2. Final outputs turned into 2D slices.
+Reference: finder_stop.md section 2 (Track D's runs, not recomputed by core): at (16, 8) the mass of
+a puncture horizon at r about 2.2 M is 1.80e-4 to 1.85e-4 below its value at (32, 16).
+- (G46-1) For each of M, m1, m2 at 110 M: F found; (m_F - m_G)/m_G between +1e-4 and +5e-4
+  [JUDGEMENT: round puncture horizons as Track D's]. Refuted by a negative difference or one
+  outside the band.
+- (G46-2) Remnant of A2 at 200 M (about 62 M after the capture) and C2's merged pair at 200 M
+  (62 M after its merger): same band, +1e-4 to +5e-4. Refuted outside it (above 1e-3 would mean
+  the G1 remnant mass 1.1137 carries an angular error at the 1e-3 level).
+- (G46-3) G at 110 M, finder 2, equals F42's polished P9 (1.004278127, core-v0.9) to 1e-8
+  (core-v0.10 writes core-v0.9's bytes without deposit_adaptive). Refuted by a larger difference.
+- (G46-4) Cost: each case below 10 min on 6 threads; no file above 100 MB written. Refuted
+  otherwise (then the slice overrides did not suppress the final 3D and restart outputs).
