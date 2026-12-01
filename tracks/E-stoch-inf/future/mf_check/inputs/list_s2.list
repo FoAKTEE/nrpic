@@ -1,0 +1,9 @@
+# mf_check list S2 (JOURNAL entry 3): deck S2 to t = 3 with mode scales +-1, +-0.5; negative control noise_pi_sign = -1
+# at +-1; quantum mode 1 flipped alone (noise_mode_scale_1 = -1)
+p1   mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt
+m1   mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt scalar_field/noise_mode_scale=-1.0
+p05  mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt scalar_field/noise_mode_scale=0.5
+m05  mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt scalar_field/noise_mode_scale=-0.5
+ncp  mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt scalar_field/noise_pi_sign=-1.0
+ncm  mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt scalar_field/noise_pi_sign=-1.0 scalar_field/noise_mode_scale=-1.0
+f1m  mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt scalar_field/noise_mode_scale_1=-1.0

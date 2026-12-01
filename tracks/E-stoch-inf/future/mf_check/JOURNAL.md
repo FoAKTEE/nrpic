@@ -4,7 +4,7 @@ Helper mf_check of E-stoch-inf, batch 51a, 2026-12-01. Predictions before each r
 failed predictions kept. Executable under test (read-only): `scratch/core/exe/core_multi-field/athena_cpu`
 (COMMIT 1bf92df8). Tensor candidate for bytes: `scratch/core/exe/core_noise-tensor/athena_cpu`.
 
-## Entry 1 (11:20 PST): set-up and the derivation first
+## Entry 1 (11:15-11:24 PST): set-up and the derivation first
 
 - Read: CLAUDE.md, CHARTER to "Owners", decision 0062, SPEC_MULTIFIELD.md, the review's B5, core's interface
   `multi_field.md` (sections 1 to 9; this states the disagreement and core's formulas) and the release's slice
@@ -18,7 +18,7 @@ failed predictions kept. Executable under test (read-only): `scratch/core/exe/co
 - Tools: `mfref.py` (own reference; imports only Track E's twofield_ref, philox_ref), `make_cases.py` (decks
   S2, M4, T3 with own mode files), `mfcheck.py` (analyses). Nothing of core's python/nrpic is imported.
 
-## Entry 2 (11:30 PST): prediction of item 1 (the slice on a turning trajectory), before the AthenaK run
+## Entry 2 (11:27 PST): prediction of item 1 (the slice on a turning trajectory), before the AthenaK run
 
 Decks (run E-20261201-192454-4384cb9, `inputs/`): S2 = two fields, V = (phi1^2 + 81 phi2^2)/2 + 3 phi1 phi2
 (model units), slice at N* = 35.5 where the trajectory turns at 0.526 H, eps1 = 0.164; Bunch-Davies mode files of
@@ -38,3 +38,45 @@ sixth-order stencil k^2 below 1e-6 and with the continuum k^2 at the level of (k
 about 25 per cent; the odd part of M_i below 1e-6 of 8 pi |sum Pi grad dphi|.
 Refuted if: the code's odd H is above 1e-3 of the largest term (then the slice is not the comoving-density one, or
 my derivation is wrong; the spec form would give 0.19), or the dumped Psi matches the spec form instead.
+
+Outcome of entry 2 (11:29 PST; runs E-20261201-192730-aee6734 (AthenaK, S2 +1/-1), analysis
+E-20261201-192843-69d6fdb, figure `fig_slice_S2.png` looked at): prediction HELD.
+- Code's own H at t = 0, odd part: 1.6e-9 of the largest first-order term; odd M_i: 7.0e-10 of 8 pi |sum Pi grad dphi|.
+- My linear H on the dumped odd fields: 1.8e-11 (sixth-order stencil k^2), 8.4e-8 (continuum k^2; the stencil
+  mismatch, largest at |n| = 1 where W = 1/2); my M1: 9.4e-12.
+- The dumped slice per mode against my reference with core's form (comoving density): Psi 8.0e-13, dK 5.6e-12,
+  dphi1 3.1e-11, dPi1 1.6e-13, dphi2 4.0e-13, dPi2 9.2e-13 (rms-weighted); against the spec form: Psi 0.22,
+  dK 0.095, dPi2 0.19. The gauge-invariant Q_I of the dump equals my W Q_I (my mode file, my draws: Philox
+  re-implementation, dof 0 and 3) within 3.6e-11 and 8.7e-13: the slice and the draws of quantum mode 2 are
+  the specification's.
+- The spec form on this realisation: 0.20 of the largest term (closed form 32 pi W Pi'_perp.Q).
+Verdict: the code's slice satisfies the linearised constraints on a turning trajectory to rounding; the
+specification's section 4 wording ("the adiabatic combination R for the metric") would not (first-order residual
+0.2 of the terms at turn rate 0.53 H). Core is right; SPEC section 4 needs an amendment (CHECK.md).
+
+## Entry 3 (11:32 PST): predictions of item 2 on the coupled deck S2 (list `inputs/list_s2.list`), before the runs
+
+Runs: S2 to t = 3 (about 2.9 e-folds; dumps every 0.5 with the noise fields) at mode scales +1, -1, +0.5, -0.5;
+negative control `noise_pi_sign = -1` at +-1; quantum mode 1 flipped alone (`noise_mode_scale_1 = -1`).
+Predictions:
+- P3.1 (kick fields, contraction): the dumped I_1, I_2 and J = sum Pi_b,I I_I at every dump equal my synthesis
+  L^-1.5 sum_H 2 Re[sum_alpha src_I^alpha a^alpha e^{ik.(x-x0)}] built from the src column of the code's own
+  `.modes` record and my draws within 1e-10 rms-relative. Refuted by anything above 1e-6 (wrong draws, wrong dof
+  of mode 2, a per-field draw, wrong sign or weight in J).
+- P3.2 (mode matrix): the `.modes` u, du of every shell equal my independent DOP853 integration from the same mode
+  file within 3e-4 relative (per shell, max over the matrix, relative to its largest element) at every dump; the
+  same comparison with my M_12 set to zero deviates by more than 1e-2 (the test sees a missing coupling).
+- P3.3 (sources from my integration): I_1, I_2 from my own u(t), window and background within 1e-3 rms.
+- P3.4 (Q per wave vector): Q_I = dphi_I + (Pi_I/H) psi of the mesh (psi from chi and the longitudinal part of
+  gt_ij) against W sum_alpha u_I^alpha a^alpha of my reference within 1e-3 rms at every dump for |n|^2 <= 9, and
+  1e-2 at every shell (stencil dispersion of the top shells).
+- P3.5 (cross power): per shell at t = 3, mesh P_12 against the realisation's own within 1e-3 of sqrt(P_11 P_22)
+  for |n|^2 <= 9; against the ensemble expectation a chi-square over shells with p > 0.01. My reference's
+  correlation coefficient of the two fields is non-zero (|r| > 0.1 at the shells that crossed), so a per-field
+  draw would fail P3.1, P3.4 and P3.5.
+- P3.6 (M5 even/odd): even parts of H - <H> and of M_i at scale 0.5 are 0.250 +- 0.005 of those at scale 1 at every
+  dump t >= 0.5; odd parts at most 1e-3 of the first-order terms (core: 4.6e-5, 1.3e-4 on its deck).
+- P3.7 (negative control): with noise_pi_sign = -1 the odd part of H reaches at least 100 times the P3.6 value
+  by t = 1 (first-order violation): the test is sensitive.
+- P3.8 (each quantum mode alone): the part of H and M_i odd in quantum mode 1 alone ((p1 - f1m)/2) is at most 1e-3 of
+  the first-order terms.
