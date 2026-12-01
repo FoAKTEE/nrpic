@@ -2,3 +2,6 @@
 P1_64 nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 time/tlim=3.0
 PM_64 nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 scalar_field/noise_tensor_scale=-1.0 time/tlim=3.0
 SA_64 nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_tensor=false time/tlim=3.0
+# added 2026-12-01 07:31 PST (JOURNAL entry 8): tensor only at scale 0 on 32^3, the s = 0 member that the even parts of T3 need
+# (the constraint violation of the homogeneous evolution is even in s and is in E[H], E[M] at every s)
+P0 nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 scalar_field/noise_mode_scale=0.0 scalar_field/noise_tensor_scale=0.0
