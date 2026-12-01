@@ -46,7 +46,7 @@ fields, a run of four rolling fields, an MPI build, Track E's M4 and M8 as E wro
 
 | Check | Run | Result |
 |---|---|---|
-| R12 byte regression against release `.work/build_cpu_v11/src/athena`, `regress_v04.py`, twelve set-ups, 2 cores | core-20261201-211748-585fb5d | PENDING at the time of writing (see the journal entry "Outcome R12") |
+| R12 byte regression against release `.work/build_cpu_v11/src/athena`, `regress_v04.py`, twelve set-ups, 2 cores | core-20261201-211748-585fb5d (figure core-20261201-213113-24168d5) | 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS (R12 held). Figure looked at: twelve bars, one colour |
 | T12 scalar-field regression `noise_tensor/t_regress.py` (ten decks of core-v0.10, 12 cycles, four continued from a restart file) against `.work/build_cpu_v11` | core-20261201-212310-* (see the journal) | PENDING at the time of writing |
 | K3P processor counterpart of card case `k3_dq64` to t = 1.5 (branch processor build, same source tree) for the rewritten clause K3c | core-20261201-211817-9a99a7d | running at the time of writing |
 | The branch's battery T1 to T17 on its own processor build of the same source | core-20261201-174305-7cadfe5, core-20261201-175558-5d06426, readings -175955-df49c9e, -180603-fbefb2a, and the runs of entries 11 to 15 | entry 8 of the branch journal: T1, T2, T3, T5, T7, T8, T10, T11 held; T4, T6, T9 held in part with the failed wordings and their discriminating runs on record; T12 three of four stops as predicted; T15, T16 held, T17 stops as written |

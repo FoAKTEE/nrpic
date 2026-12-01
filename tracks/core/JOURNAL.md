@@ -4046,3 +4046,9 @@ the level-1 faces +-0.156 (0.32 per cent) and +-0.469 (0.92), no alternating lat
 first-order step should. Not explained: E at the peak is 1.3 per cent lower with D6 (0.1743
 against 0.1766) [TO VERIFY; not needed for the answer].
 Each variant 61 to 67 s and about 10 GB on one core; outputs under 10 MB.
+
+### Outcome R12 (21:31Z), run core-20261201-211748-585fb5d (figure core-20261201-213113-24168d5 looked at: twelve bars, one colour)
+
+**R12 HOLDS**: the trial-merge build writes the bytes of release core-v0.11 on 75 of 75
+items (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4,
+c5 10), classes a, b, a+b, other empty. Disk: 7.5 GB (superseded once v0.12 is judged).
