@@ -1181,3 +1181,11 @@ the deck.
   by less than 1 per cent (a nearly round surface, r_h 0.168-0.171; Track D measured 1.8e-4 for a puncture, Track C
   0.886 -> 0.977 from lmax 4 to 16 for a distorted surface). Refuted if the difference exceeds 1 per cent: then the
   ball's detection rule (m_AH >= 0.390) and every ball mass are re-read on the finer grid.
+
+### Entry 24, first attempt FAILED (run A-20261201-125540-b9fe3fd, stopped by the lead) - 04:59 PST
+
+The script took rst/ball.00012.rst for t = 48 by counting files every 4; the headers (time at byte 232 after
+"<par_end>\n") say 00012 is t = 40 (the chain wrote two extra files when it was preempted: 00004 at 15.5, 00009 at
+30.77; 00014 is t = 48). From t = 40 to tlim 48.02 would have taken ~1000 cycles (~40 h on one core); both processes
+were stopped by process id (SIGTERM, exit 143, restart files written into the run directory only). Kept on record as
+failed; the script now reads 00014 (t = 48) and runs again as a new registered run, prediction FG unchanged.
