@@ -265,3 +265,17 @@ read anyway as a check that the spectator's effect does not depend on the step).
 against SP1: at most 5.8e-7 of the perturbation, run E-20261201-195450-83cd158) needs SPoff at half the step: list H.
 Prediction: SPoff125 against SP1125 falls to 5.8e-7/16 = 3.6e-8 +- 30 per cent at the dumps t >= 1 (the lockstep step
 error of the R and Q integrators); refuted if it stays near 5.8e-7.
+
+Outcome of entry 9 (12:04 PST; AthenaK run E-20261201-195430-2c7cff7 (SP2x); analysis E-20261201-200204-66ac14a;
+figure fig_ratio_M1 looked at): the spectator's effect on the inflaton sector is SECOND ORDER. (SP2x - SPoff) over
+(SPp - SPoff): K, chi, gxx, Axx, Axy 4.0000 at every dump (K 3.9983 at the last); phi 3.953 (t = 0.54), 3.993,
+then 3.997 to 3.998; Pi 3.839 (t = 0.54), 3.961, then 3.991 to 3.9996. The prediction (4.00 +- 0.05 at every dump
+t >= 0.5) FAILED AS WRITTEN for Pi at the first dump (3.84) and held everywhere else. [JUDGEMENT, not tested:] at
+t = 0.54 the second-order difference of Pi is about 4e-8 of its perturbation, a few 1e-15 absolute, within a decade
+of the rounding that two runs accumulate differently over 11 steps; the ratio settles to 4 as the difference grows.
+Entry 7 (list E) as read in entry 10: SPp125 against SP1125 differs by the same 3.67e-4 (At_ij) as at the full step
+(analysis E-20261201-195818-3d14d53): the spectator's effect does not depend on the step (entry 7's factor 16 failed,
+as entry 10 foresaw).
+Consequence for M1: as written it fails (3.7e-4 against 5e-11) because its bound is mis-scaled; the code passes
+(i) J = Pi_b,1 I_1 to rounding, (ii) the code path alone (spectator off against one field) within 5.8e-7, (iii) the
+spectator's effect exactly second order. Amendment A3 of CHECK.md.
