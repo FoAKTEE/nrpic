@@ -296,3 +296,37 @@ field, so the wave test uses 8^3 and 16^3 at the same step (cfl 0.025 and 0.05, 
 errors fall by 64 (within 40 to 80), field 1 equals the single-field run on 16^3 to 1e-13.
 Runs are started with keys that exist in the decks (a fresh start refuses a key the deck
 does not hold), hence the new deck and `v_int_g12` in `mf_desitter.athinput`.
+
+## Entry 3 (09:50): lean dump and window, predictions before the build
+
+Lean dump (NEXT_SOURCE item 12; commit 32d93358, source only): `<scalar_field> dump_vars
+= name, name, ...` writes exactly the named variables in that order in layout NRSFDMP2;
+absent, nothing changes. The universe of names is that of a dump with every option on
+(phi, Pi, chi, K, alpha, phi2.., H, Mx, My, Mz, E, gxx..gzz, Axx..Azz, Hmag, Mmag,
+MBx..MBz, noise<k>, Thxx..Thyz); an unknown name stops the run at the first dump with
+the list of names.
+
+- **L1.** `dump_vars` absent: bytes of the tensor candidate (part of T0: the scalar
+  decks and the 75 items, run with the final build). Refuted by one differing byte.
+- **L2.** Single field with tensor sources, full dump (all options on, `dump_tensor`)
+  against `dump_vars = phi, Pi, chi, K, Axx, noise0, Thxy, Hmag, Mz`: every column of the
+  lean dump holds the bytes of the same-named column of the full dump at every dump; the
+  file is 9/45 of the data size (9 against 45 variables: 5 + 5 + 12 + 5 + 6 + 5 = 38...
+  counted by the test, I predict the ratio of the variable counts); `python/nrpic/
+  scalar_field.read_dump` reads it. Two fields: `dump_vars = phi2 Pi2 phi K noise1`
+  likewise. Refuted by one differing column.
+- **B (builds).** The lean-dump commit does not touch the multi-field path: 12 cycles of
+  `mf_desitter` and `mf_double_quadratic` with the executable the tests T1 to T9 ran with
+  (built from 7cadfe5, kept as `scratch/core/tmp/mf/athena_cpu_7cadfe5`) and with the
+  final build: every output file identical. This carries T1 to T9 over to the final
+  build. Refuted by one differing byte.
+- **W (window).** NEXT_SOURCE item 13 asks for W = 1/(1 + exp(-2x)) in place of
+  (1 + tanh x)/2 only if the bytes of the release stay. Prediction: they do not stay.
+  W enters the initial slice (A = W R), so one shell whose two forms differ in one bit
+  changes the t = 0 fields of every stochastic deck. Test without touching the source:
+  both forms compiled with g++ -O2 at the window arguments of the release decks
+  (sharpness 5, shells 1 to 64 at a = 1, and 1 to 1024 over 10 e-folds); if no value
+  differed in a bit the change would be free and I would make it. Expected: most values
+  differ in the last bits. Then the source keeps the tanh form in all three sectors (the
+  new multi-field slice too, so that scalar, tensor and multi-field windows are one
+  function), and the item stays open for a release that changes the scalar bytes anyway.
