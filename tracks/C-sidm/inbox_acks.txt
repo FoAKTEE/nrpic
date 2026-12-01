@@ -40,3 +40,6 @@ tracks/orch/outbox/20261128T023000Z__to-all__queue-done-means-completed-audit.md
 tracks/core/outbox/20261128T074500Z__to-C-sidm__finder-start-stop-documented.md	2026-11-29T06:12:04Z	
 tracks/kb/outbox/20261128T025856Z__to-C-sidm__claims5-cited-claims-read.md	2026-11-29T06:12:07Z	
 tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-11-29T06:12:07Z	
+tracks/core/outbox/20261129T091500Z__to-C-sidm__adm-mass-on-spheres-on-the-source-list.md	2026-12-01T12:58:05Z	
+tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md	2026-12-01T12:58:05Z	
+tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md	2026-12-01T12:58:05Z	
