@@ -1129,7 +1129,7 @@ Judgement of (a) under 0051 item 4: NOT MET on either leg. Inside: the part does
 sampling (orders 0-0.6 between M/16 and M/32; C3's earlier mesh leg gave ~0.35 at t = 1 on the smoothed member).
 Outer faces: falls neither with the mesh (expected) nor yet shown with distance. Card-hours: 0.6172.
 
-## Entry 23, 2026-12-01 04:50 PST (lead of batch 46): DL, the domain leg of condition (a) with the outer faces at 64; predictions before the smoke test and before it is queued
+## Entry 23, 2026-12-01 04:39 PST (lead of batch 46): DL, the domain leg of condition (a) with the outer faces at 64; predictions before the smoke test and before it is queued
 
 Why: decision 0056 item 3 approves, on the release with the restart fix, the domain leg with faces at 64 (the bracket
 members all had faces at 32, entry 22 premise) and the bracket pair with a smooth profile. The outer part of the
