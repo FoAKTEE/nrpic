@@ -1647,3 +1647,35 @@ one `--cmd` entry with max_segments 2; q0116 then marked done (harness/RULES.md,
   segment 1: 532.75 M in 50 min, so about 7 min of wall time for 67 M), chain STATUS DONE, history
   rows from 532.75 M on replace nothing earlier. Refuted: a restart error, a second segment
   needed, or rows before 532.75 M rewritten.
+
+## 2026-12-01T12:38Z  batch 46: predictions before the offline angular-grid search on G3M16-60 (q0117) and the lmax 20-28 extension on G3A-60
+
+Correction: the entry above headed 12:42Z was written at 12:35Z (date -u at commit 9424091e5).
+Seen before writing this entry (so not predicted): q0117 (run C-20261129-140759-a5946b3, mesh B,
+chain DONE at 600 M, closing in the background) has its first found search at 189 M (area mass
+0.486, rising to 0.614 at 191 M). Nothing at t_H + 100 has been looked at. M16.1, M16.2 stand as
+written (entry 2026-11-29T08:55Z) and are judged with g3a_read.py after the close.
+
+Offline search (new script `longruns/scripts/offline_grid.sh`, processor build core-v0.10 threaded
+(identical bytes to v0.9 for decks without deposit_adaptive: CHANGELOG core-v0.10), one cycle per
+case, start scan and trapped_tol 0.05 as in batch 45, ntheta = lmax + 1):
+mesh B: restart cc.00031.rst (290 M = t_H + 101; 64 cycles per M), case a (in-run finder) and lmax
+4, 8, 12, 16, 20, 24, 28. Mesh A (G3A-60, C-20261128-155317-6cf328f, cc.00040.rst, 340 M): lmax 16,
+20, 24, 28 (16 repeats batch 45's f340).
+- OB.1 case a reproduces the in-run row at 290 M of the status file (area mass within 1e-6).
+  Refuted: another surface from the same start.
+- OA.0 lmax 16 on A reproduces f340 (0.97730) within 1e-5 with the v0.10 build.
+- OB.2 on B the area mass rises with lmax as on A: lmax 16 minus lmax 4 in [0.04, 0.10] (A: 0.091).
+  Refuted: a rise below 0.02 (the under-reading of the default grid would then belong to mesh A's
+  slice, not to the grid) or a fall.
+- OB.3 the residual (status column 16) at lmax >= 12 on B is below 0.040 (A's floor 0.057; one
+  halving of the cell). Refuted: 0.050 or more (then the floor is not set by the mesh: particle
+  noise or the excised interior).
+- OA.1/OB.4 the area-mass steps keep falling by about 0.45 per step of 4 in lmax: on A lmax 20 in
+  [0.979, 0.986], |m(24) - m(20)| < 0.004, |m(28) - m(24)| < 0.002. The converged grid by the rule of
+  SCOPE_G3 0b (the coarsest lmax whose area mass is within 2e-3 of the next finer) is lmax 24 on
+  both meshes [JUDGEMENT: 0.011 x 0.45^2 = 0.0022 for 20 -> 24]. Refuted: a step that does not fall
+  (no convergence in the grid), or the rule met already at lmax 16 (then batch 45's 0.011 was noise).
+- OB.5 (half of K1b; mesh C waits for q0116) on the converged grid 1 - M_irr/M_ADM at t_H + 100 on B
+  is at most 0.6 of A's at t_H + 107; my number: A about 0.014, B in [0.003, 0.010] [JUDGEMENT].
+  Refuted: B above 0.6 of A (then K1b fails: M_irr enters no G3 number, f_0 carries the scan).
