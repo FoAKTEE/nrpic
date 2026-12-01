@@ -256,7 +256,7 @@ E-20261201-153133-f431df9 (to be confirmed inside the registered u3 run).
   ratio against a scalar-only twin is not a property of the tensor sector: it grows as the mesh removes the twin's
   truncation error.
 
-## Entry 11 (14:14 PST): close of the package
+## Entry 11 (14:10 PST): close of the package
 
 VERIFIER.md written (verdicts beside the lead's, amendments, item (3), claim and no-claim lists, what a gate reviewer
 should read first, requests). Not done: T0, T2 (on the checker's runs), T5, T6, T7, T8(b), T9(a, b, d) not
