@@ -83,6 +83,12 @@ def cell_entity(i, j, k):
 # athenak/src/utils/rng_mesh.hpp)
 MODE_ENTITY_OFFSET = 1 << 20
 STOCHASTIC_MODE_BIT = 1 << 16
+# degrees of freedom of the mode-keyed draws of <scalar_field> noise = mukhanov_sasaki
+# (twin of StochasticModeDof in athenak/src/utils/rng_mesh.hpp): the curvature
+# perturbation and the two polarisations of the tensor sources
+STOCHASTIC_DOF_SCALAR = 0
+STOCHASTIC_DOF_TENSOR_PLUS = 1
+STOCHASTIC_DOF_TENSOR_CROSS = 2
 
 
 def _mode_index(n):

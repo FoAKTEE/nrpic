@@ -1,0 +1,110 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261201-164025-14300f5",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "noise-tensor B2a: compare summary.json of the battery's first pass (core-20261201-133628-edb953a) with the rerun under the corrected criteria (core-20261201-163809-2415c21); JOURNAL prediction B2",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    ".venv/bin/python",
+    "tracks/core/analysis/b48/compare_summaries.py",
+    "--first",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-133628-edb953a/summary.json",
+    "--second",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-163809-2415c21/summary.json",
+    "--out",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "14300f590318626224bf1d581bcb721b09010bc5",
+    "branch": "core/nrpic",
+    "dirty": false,
+    "merge_base_main": "0628876b1fd710388f7c9f37e00418108cb94f54",
+    "worktree": "wt/core"
+  },
+  "code": {
+    "core_tag": "core-v0.10",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "28905914a2d7a7e551b14d35b42b7ee7354a9c7b3da4df2056b13d1bf558eac7",
+    "machine_file_sha256": "ba5f3406a30104e25995f595f1352dcc813b761a23eba8a9934a02089b489dda",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/b48/compare_summaries.py",
+      "role": "argv",
+      "sha256": "815118944ea27382356f8bb51e367a451cc8c04cbf164a8922b86302adde1dbc",
+      "bytes": 4805,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/core-20261201-133628-edb953a/summary.json",
+      "role": "argv",
+      "sha256": "d4b9c360bd45289d39e2e4fc2a84a121cfbe64b3b60fd43c4c2a187e98742c7e",
+      "bytes": 16798,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/core-20261201-163809-2415c21/summary.json",
+      "role": "argv",
+      "sha256": "622ebe2c53b98f7b68e21b2e8df89701fbd602db342ed42b688c2853157af245",
+      "bytes": 10624,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": 1.234,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261201-164025-14300f5",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "73e9db10ba8c93648316c4e0d1039e14cd046954ece5d3bdb4fcc8af81a8b63b",
+    "bytes": 91606,
+    "files": 4
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-01T16:40:27Z",
+  "started": "2026-12-01T16:40:27Z",
+  "ended": "2026-12-01T16:40:29Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.5841,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 1732,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  },
+  "finished": "2026-12-01T16:40:29Z"
+}

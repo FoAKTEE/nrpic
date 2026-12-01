@@ -223,6 +223,9 @@ void ScalarField::InitialSlice(ParameterInput *pin, const Real phib0, const Real
     z0(m,ichi,k+ks,j+js,i+is) *= (1.0 - 0.5*p*psi);
   });
 
+  // tensor part of the slice (scalar_field_noise_tensor.cpp): gt_ij and At_ij
+  if (tens_active) { NoiseTensorSlice(windowed); }
+
   if (global_variable::my_rank == 0) {
     std::printf("ScalarField: initial slice with the perturbations of %d modes (window "
                 "%s, k^2 %s, delta Pi %s): H = %.6e, eps1 = %.6e, eps2 = %.6e, "

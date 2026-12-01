@@ -3255,3 +3255,539 @@ Processor time: two builds (3 jobs each, about 6 min), R10 2 cores 8 min, Q10 1 
 M10 2 cores under 1 min, T10 up to 6 cores 2 min, C2 set-up 1 core 13 min, four analyses
 of 1 core under 1 min each; at most 6 cores at a time (the C2 set-up ended at 09:05:49Z,
 before T10 started at 09:08:51Z; run.log times).
+
+## 2026-12-01, batch 46, session core-lead-46 (round without new source)
+
+Start 12:33Z: merged main (decision 0057 new). q0122 (job 5835) COMPLETED by sacct, 23:34
+elapsed, three lines rc=0; closed with `nrpic-run finish` (d13970df).
+
+### Prediction V10 (12:37Z), before the release-build comparison
+
+The clerk's release build `.work/build_cpu_v10/src/athena` (sha256 f6a6640a..., built
+2026-11-29 01:21 PST) against core's published `scratch/core/exe/core_nrpic_v10/athena_cpu`
+(5be57988...), `analysis/release/regress_v04.py`, twelve set-ups, 3 cores. Tag core-v0.10
+is on 87da91ef; `git diff --stat core-v0.10 main -- athenak/src python problems scripts docs`
+is empty today. Expect: 75 of 75 items identical, classes a, b, a+b, other empty (V10).
+Refuted by any differing item; then the two builds differ in more than their directory
+(flags, compiler, source), and the clerk's build is not the tested one.
+
+### Outcome C2-OS2 (12:40Z; heading first written as 12:58Z by estimate, corrected from the commit time 12:42:40Z), reader core-20261201-123725-1e1c64f (figure looked at)
+
+`c2_read.py` now reads both jobs (q0114 run core-20261129-041101-63301bc, q0122 run
+core-20261129-104950-05a1a89, closed completed at d13970df: three lines rc=0, job 5835,
+23:34). Median of M_AH/M over 18-25 M, slope s of a line fit over the same window:
+n26 1.0000041, s -1.11e-4/M; n33 1.0002437, -1.05e-4; n41 1.0002074, -5.3e-5; l7 0.9999547,
+-1.14e-4; l9 0.9999957, -1.12e-4; eta1 0.9964651, -5.91e-4; l9eta1 0.9964565, -5.88e-4.
+- **C2a' HOLDS as written**: |n26-n33| = 2.40e-4 > |n33-n41| = 3.6e-5; t_first(n33) = 16.2002
+  = t_first(n41), inside [16.2002, 16.3894]. But the contraction factor 6.6 for a ratio of
+  about 2 in N (apparent order 2.7) is not a credible asymptotic order [JUDGEMENT]: n33 and
+  n41 lie 2.1-2.4e-4 above 1 and n26 near 1 because the median of a drifting curve is
+  taken; the N leg shows agreement within 2.4e-4, not a rate. The find times are quantized
+  by the search interval (16 cycles, 0.19 M), so t_first carries no N information here.
+- **C2b' HOLDS as written** (|l9-n26| = 8.4e-6 < |l7-n26| = 4.9e-5), and **C2c' gives the
+  verdict "gauge"** (ratio 0.995), BUT the premise of both is false, found while reading
+  the block counts (history column nmb): level 9 of l9 appears only at 17.76 M (l9eta1:
+  17.23 M) and adds 56 blocks; a block model (4^3 root blocks, a block refined while its
+  nearest point is inside a radius rule or it holds the centre) reproduces 456 and 512
+  exactly, so the finest level of l9 is the cube |x_i| < 0.61 M, inside the horizon (mean
+  coordinate radius 1.27 M with eta 2, 1.04 M with eta 1; `horizon_summary` column 11).
+  The horizon surface lies on the same cells in l9 as in n26 (across the face of the
+  level-7 cube |x_i| < 1.21 M with eta 2; inside it, on level 7, with eta 1). So l9 and
+  l9eta1 refine only the interior: they show that the interior mesh moves M_AH by 8e-6 and
+  leaves the eta1 drift unchanged, NOT that the drift is independent of the resolution of
+  the horizon. C2c' is therefore no conclusion; my prediction's reasoning was wrong in the
+  set-up (I assumed num_levels 9 refines the horizon). Also seen in the figure: the eta1
+  drift starts at the first find (16.2 M, -2.3e-4), before the first excision (19.03 M;
+  all particles excised by 19.74 M in every line, history column np), and has no kink at
+  the excision: excision is not its cause.
+- **C2d' HOLDS**: exit 0 and a horizon before 25 M in all three; card time from the logs
+  0.089 (n33), 0.147 (l9), 0.154 (l9eta1), total 0.39 card-hours; largest block count 512.
+
+What C2 has after two jobs: N leg (n26, n33, n41) agrees within 2.4e-4, no rate; mesh leg
+only partly at the horizon (l7 horizon on level 6, n26 across levels 6/7) and l9 refines only
+the interior; gauge leg: the eta1 drift (-5.9e-4/M) is 5x the deck gauge's and does not
+change with the interior mesh. Next member, below.
+
+### Prediction C2-OS3 (12:41Z; first written as 13:00Z by estimate, corrected), before the third C2 job is queued
+
+Set-up `analysis/c2_os/make_c2c.sh` (registered run follows); list `c2_os3.list`, card
+build `.work/build_gpu_v09` as before. Lines: n41eta1 (4N, deck mesh, eta 1) and h7 (N, deck
+plus `z4c_amr/radius_1_rad = 1.35`, `radius_1_reflevel = 7`: every block within r < 1.35 M
+on level 7 from the first refinement; model 624 blocks).
+- **C2e** (N leg of the eta1 drift): r_N = |s(n41eta1)| / |s(eta1)|. r_N <= 0.6 says the drift
+  is carried by the particles (the deck gauge's slope falls by 0.48 from N to 4N); r_N >=
+  0.85 says it is not. I expect r_N >= 0.85 [JUDGEMENT: it starts before excision and is 5x
+  the deck's at the same N]. In between: no conclusion.
+- **C2f** (the horizon on level 7 everywhere): |m_med(h7) - m_med(n26)| <= 4.9e-5 (= |l7 -
+  n26|) and s(h7) within 30 per cent of s(n26) = -1.11e-4. Refuted if either fails (then the
+  level-6 cells under part of the n26 horizon carry an error that the l7/n26 pair
+  underestimates).
+- **C2g** (cost, health): both lines exit 0 and find a horizon before 25 M; h7 uses at most
+  700 blocks (model 624) and 0.30 card-hours (model: level-7 step 9.46e-3 M, 2643 cycles x 624
+  blocks x 4.78e-4 s per block-cycle from l9 = 0.22 card-hours); the job at most 0.40.
+Then h8 (radius rule to level 8, model 1240 blocks, about 0.87 card-hours to 25 M: a chain or
+two jobs) would make the mesh leg at the horizon l7/h7/h8, ratio 2.
+
+### Set-up of C2-OS3, first try (12:47Z), run core-20261201-124244-6a3f30a
+
+Smoke n41eta1 exit 0; smoke h7 exit 1: "Parameter 'radius_1_rad' in block 'z4c_amr' on
+command line not found" (a fresh start refuses a name its input does not hold, core-v0.9
+changelog). The block model printed n26 456, l9 512 (both as in the history), h7 624, h8
+1240. Fix: the set-up writes a copy of the deck with the two radius lines under
+`radius_0_reflevel` into the run directory and the h7 line reads it. Prediction C2-OS3
+unchanged.
+
+### Outcome V10 (12:57Z), run core-20261201-123540-b455ed1, figure core-20261201-125700-9e390ec
+
+**V10 HOLDS**: 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5,
+binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty, REGRESSION PASS;
+figure looked at (twelve bars, one colour). Line added to RELEASE-v0.10.md. The C2 third job
+is queued: **q0131** (label core-c2-os3, priority 2, 0.4 card-hours asked, wall 45 min, list
+of set-up run core-20261201-124749-e2d212e: smoke tests of both lines exit 0); five jobs of
+the account were in Slurm at queueing.
+
+### Finder angular grid (decision 0057 item 3): defaults and prediction FG (13:00Z)
+
+Defaults in the source [VERIFIED by reading `athenak/src/z4c/fastflow.cpp` lines 59-61]:
+`<fastflow> ntheta` 5 (Gauss-Legendre points in theta; the grid is built at line 182) and
+`lmax` 4, global to all horizons of a run. Track C's numbers (outbox 20261129T090511Z, runs
+C-20261129-085915-d16e623, C-20261129-090225-d2723cc): area mass 0.886, 0.942, 0.966, 0.977
+at (5,4), (9,8), (13,12), (17,16) on a collapsed SIDM core at M/8, every case ending with
+reason 7 (no surface passes trapped_tol 0.05).
+
+Test FG (processors, `analysis/finder_grid/grid_probe.py`, threaded build of the release
+`core_nrpic_v10/athena_cpu_omp`, 3 jobs x 2 threads): Track D's settled vacuum puncture V-1L
+(mass 1, cells M/8; tight-rule masses 1.000979 to 1.000997 at ntheta 16, lmax 8, run
+core-20261125-131950-1fb387d), dumps v1l.00002 (t = 100 M) and v1l.00012 (t = 500 M), one
+cycle each with (ntheta, lmax) = (5,4), (9,8), (13,12), (17,16); horizon h0 centred, h1 with
+the finder's centre displaced by 0.25 M; mass_tol 1e-5, polish 100.
+- **FG1** (centred, a coordinate sphere up to the mesh): |m(5,4) - m(17,16)| <= 2e-4 and all
+  four within 2e-3 of 1. Refuted if the default grid moves the mass of a round horizon by
+  more than 2e-4.
+- **FG2** (offset 0.25 M, surface off the finder's centre): |m(5,4) - m(17,16)| >= 1e-3
+  [JUDGEMENT: with offset/radius near 0.3 the Legendre coefficients of the surface fall
+  roughly as 0.3^l, so a truncation at l = 4 leaves a shape error of a few 1e-3], and
+  |m_h1(17,16) - m_h0(17,16)| <= 1e-4. Refuted if the default grid is within 1e-3 off
+  centre, or if the fine grid does not recover the centred mass.
+- **FG3** (cost): wall time of one restart cycle grows with the number of surface points
+  (2 ntheta^2: 50, 162, 338, 578); recorded, no threshold.
+
+### Outcome FG (13:22Z), run core-20261201-125949-0be431b (figure fig_finder_grid.png looked at)
+
+Area mass of Track D's settled vacuum puncture (mass 1, cells M/8), one search per grid,
+every search found (status reason 0, 103 flow iterations, mean expansion below 1e-8):
+
+| (ntheta, lmax) | t = 100 M centred | offset 0.25 M | t = 500 M centred | offset 0.25 M |
+|---|---|---|---|---|
+| (5, 4) default | 0.995262 | 0.995764 | 0.995253 | 0.995748 |
+| (9, 8) | 1.000079 | 1.000147 | 1.000070 | 1.000138 |
+| (13, 12) | 1.000820 | 1.000838 | 1.000811 | 1.000829 |
+| (17, 16) | 1.001032 | 1.001039 | 1.001023 | 1.001030 |
+
+- **FG1 REFUTED.** The default grid moves the mass of a round, centred horizon by -5.77e-3
+  against (17,16) (prediction: at most 2e-4); (9,8) by -9.5e-4, (13,12) by -2.1e-4: the
+  differences fall by factors 6.1 and 4.5 per step of 4 in lmax. The surface is the same:
+  mean radius 2.178377 at (5,4) and (17,16) (t = 500 M, equal to 1e-7, status columns 8 and
+  9), area 49.789 against 50.368 (status column 6). So the dependence is in the area of a
+  given surface at small ntheta, not in the shape the finder can represent [VERIFIED for
+  this case]; the line of source that makes it is not read yet [TO VERIFY: the area sum
+  `integrals[iarea]` in `z4c/fastflow.cpp` near line 1696 and the Gauss-Legendre weights].
+  My prediction assumed a round surface is integrated exactly at any ntheta: wrong.
+- **FG2 HOLDS as written** (offset: |m(5,4) - m(17,16)| = 5.3e-3 >= 1e-3; offset and centred
+  at (17,16) within 6.7e-6), but the offset is not what makes the dependence: it adds 5e-4
+  at (5,4) and 7e-6 at (17,16).
+- **FG3**: wall time 306 s per case, of which about 195 s is reading the 2.6 GB restart file
+  (log line at cycle 3200/16000); the search itself is not separable here. Card cost from
+  finder_stop.md section 5: 3.3e-3 s per flow iteration at 512 surface points (ntheta 16,
+  nphi 32); surface points 2 ntheta^2 = 50, 162, 338, 578 [JUDGEMENT: cost per iteration
+  proportional to the points, so (17,16) about 3.7e-3 s per iteration, about 0.4 s per
+  polished search on a card].
+- Against the known mass 1: the converged grid is 1.0010 (the M/8 mesh error; the tight
+  rule of T5b at (16,8) gave 1.00098-1.00100), the default grid 0.9953: at M/8 the
+  default-grid error is about five times the mesh error and of the other sign.
+- For Track C's 0.886 to 0.977 (+10 per cent): this vacuum case shows 0.6 per cent from the
+  grid alone at about 17 cells per horizon radius; C's surfaces were not converged (reason 7,
+  rms expansion times mass 0.057) and resolved by about 10 cells, so the vacuum number
+  bounds only the quadrature part of C's change [JUDGEMENT].
+Recommendation (finder_stop.md section 8): ntheta 17 and lmax 16 for every horizon mass
+that enters a result (2.1e-4 between (13,12) and (17,16) here), and one offline repeat on
+a finer grid (21, 20) from a restart file as decision 0057 item 3 asks.
+
+### Session close (13:23Z), batch 46
+
+Done: (1) q0122 closed, c2_read.py extended, C2-OS2 judged (C2a', C2b', C2d' held; C2c' no
+conclusion because level 9 refines only the interior); q0131 queued with prediction C2-OS3.
+(2) V10 held, RELEASE-v0.10.md section. (3) Finder grid: defaults read, FG run (FG1 refuted,
+FG2 held), finder_stop.md section 8 with recommended values, cost and READY text, outbox to
+all and orch, NEXT_SOURCE item. (4) OPEN.md first section: C1, C2, C6, C7 with closure and
+cost; CHECKLIST C2 evidence. Card time used by this session: none ran (q0131 queued, 0.4
+asked). Processors: see STATUS budget line (at most 6 cores at a time). A duplicate FG
+submit started by a background "&" was killed by PID before it registered a run (no
+manifest, no output). No local run open at close.
+
+## 2026-12-01, batch 48, session core-lead-48 (round without new source; candidate core-v0.11)
+
+Start 16:33Z: merged main (decision 0060 new). State read: q0136 (`core-nt-card`, card check
+of branch `core/noise-tensor`) is **waiting** in the shared queue, never dispatched (no
+job id, attempts 0; five jobs of the account in Slurm at 16:33Z: 6002 running, 6005-6008
+pending on priority behind another user's 6004). q0131 (`core-c2-os3`) done by the queue:
+job 6000 COMPLETED by sacct (5:41 elapsed); the batch status file gives n41eta1 rc=0 and
+**h7 rc=1**: `FATAL ERROR ... mesh_refinement.cpp line 495: Number of MeshBlocks in this
+rank on new tree = 1632 ... exceeds max_nmb_per_rank = 1000` at cycle 20 (t = 0.98 M),
+after the first regrid. Run closed with `nrpic-run finish` as **failed** (exit 1;
+431e39fd): one of its two lines failed, which is the truth of this job.
+
+### Reading C2-OS3 (16:36Z; first written as 16:40Z by estimate, corrected from `date -u`), prediction of 12:41Z unchanged
+
+`c2_read.py` extended for job 3 (lines n41eta1, h7; judgements C2e, C2f, C2g as written in
+C2-OS3; the reader also parses the refused block count of the fatal line). Before the
+reader runs, from the log alone: C2g fails for h7 (exit 1, 1632 blocks against the model's
+624 and the bound 700), and C2f cannot be judged (no horizon record). C2e is read now.
+
+### Outcome C2-OS3 (16:36Z; first written as 16:44Z by estimate, corrected from the run id and `date -u`), reader core-20261201-163615-9ff96e4 (figure fig_c2_os.png looked at)
+
+- **C2e HOLDS as predicted ("not particles")**: s(n41eta1) = -6.62e-4/M against s(eta1) =
+  -5.91e-4/M, r_N = 1.12 (predicted >= 0.85). Four times the particles do not reduce the
+  drift of the eta 1 lines; in the figure n41eta1 runs parallel to eta1 and l9eta1, about
+  5e-4 lower. The deck gauge's slope does fall with N (n26 -1.11e-4, n41 -5.3e-5), so the
+  eta1 drift is a property of the eta 1 gauge at this mesh, not of particle noise
+  [VERIFIED for N; the mesh at the horizon is still untested for eta 1].
+- **C2f NOT JUDGED**: h7 has no horizon record (stopped at cycle 20).
+- **C2g REFUTED**: h7 exit 1 at the first regrid (t = 0.98 M), 1632 blocks on the new tree
+  against the model's 624 and the bound 700 (`max_nmb_per_rank = 1000` on the batch line).
+  The block model of `make_c2c.sh` undercounts the radius rule by a factor 2.6; why is
+  not established by a run [TO VERIFY: the model counts blocks whose nearest point lies
+  inside r = 1.35 M at level 7 only; the 2:1 balance shells around that ball and the
+  rule's own test (`z4c_amr` radius rule: block centre or any point?) are not in it].
+  n41eta1 exit 0, horizon from 16.2 M, 0.092 card-hours (job total 0.092 of 0.40 asked).
+- Panel (c) plots n41eta1 on the particle axis labelled "mesh l8": it is the eta 1 gauge,
+  so it is not a member of the N leg of the deck gauge; the label is the reader's
+  shorthand, the summary carries the gauge.
+
+What C2 has after three jobs: N leg of the deck gauge (n26, n33, n41) within 2.4e-4 with no
+rate; the eta 1 drift (-5.9e-4 to -6.6e-4/M) independent of N (C2e) and of the interior
+mesh (C2c'); the mesh at the horizon not yet varied (h7 refused). Next member, not queued in
+this session (card queue full, and the h7 block count must first be reproduced on
+processors): h7 with `max_nmb_per_rank` 2000 after a processor regrid test of the block
+count (one cycle past the first regrid on `.work/build_cpu_v10`, a few minutes).
+
+### Prediction B2 (16:38Z), before the battery's analysis is rerun with the corrected criteria (decision 0060 item 1(c))
+
+The battery core-20261201-133628-edb953a stored the `held` words of the script as it ran
+(T0b, T1, T2, T3, T5, T9 "not held"; entry 5 of `JOURNAL-noise-tensor.md` on the branch
+names four of these as faults of the script). Commit 30590b48 corrected the criteria of
+`t_runs.py` (last change of that file on `origin/core/noise-tensor`, head 701937c0). Rerun:
+the branch's scripts, `python/nrpic` and `problems/scalar` exported with `git archive` at
+701937c0 into `scratch/core/tmp/nt-701937c/` (the branch is not merged before the card
+check), `t_runs.py --analyse-only` on the battery's 29 run directories (a symbolic link
+`runs` in the new run directory; the reader writes only summary.json and figures into the
+new directory), the venv of `wt/core` (numpy 2.2.6, SciPy 1.15.3, the versions of
+`wt/core-s7`), one core. Expect:
+- **B2a** every number of the first summary.json equal to the last digit, except the T3/T4
+  aggregates, which are now taken over the eight equal-time dumps only (the t = 4 dump of
+  the long run is excluded).
+- **B2b** stored flags: T0b, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, L, B held; **G not
+  held**, its bound 1e-5 kept as written (e at most 3.8e-5, entry 5): a failed
+  prediction that stays on record, as do the first wordings of T1 (1e-11), T2 (1e-5, 8-24
+  at the end), T3 (1e-9), T5 (1e-8) and T9 (dump after 10.4), which are in entry 2/5 of the
+  branch journal and are not rewritten.
+Refuted by any number outside the T3/T4 aggregates that differs (then the reader is not
+the one that ran, or a library differs), or by a flag other than these.
+
+### Outcome B2, part (16:40Z), run core-20261201-163809-2415c21 (62 s, one core)
+
+From the run's log, before the comparison: thirteen tests read and judged; **T2 did not run:
+`KeyError(0)`** in the corrected criterion of 30590b48 (`early = [x[1]/y[1] ... x[0]]` on
+rows that are dicts with keys `time`, `e`): the corrected T2 criterion was written after the
+battery and never executed. **B2b REFUTED for T2** (no flag at all); the other flags are as
+predicted: T0b, T1, T3, T4, T5, T6, T7, T8, T9, T10, L, B held; G not held (e_max
+3.84e-5 against its bound 1e-5, kept as written). B2a (numbers unchanged) is judged by
+`analysis/b48/compare_summaries.py` (registered next).
+
+### Prediction B3 (16:40Z), before the patched rerun
+
+Patch `analysis/b48/t_runs_t2_rows.patch` (one line: index the rows by `time` and `e`),
+applied to a second export `scratch/core/tmp/nt-701937c-p1/`; the same command as B2.
+Expect: T2 held with lattice_ratio_early between 8 and 24 (entry 5 of the branch journal:
+14 to 17 while the modes enter), lattice_e_max 2.3e-5 (<= 5e-5), lattice_e_end 2.53e-6 (<=
+5e-6), shells 2.9e-4, low shells 7.6e-6, lockstep 1.6e-4, lockstep ratio 15.98; every other
+leaf of summary.json identical to B2's, and every leaf of both identical to the first pass
+except the T3/T4 aggregates (equal-time dumps) and the new keys of the corrected criteria.
+Refuted by T2 not held, or by any other differing leaf. The patch goes to the branch's
+script at the merge (the release clerk or the next core session), with this run id.
+
+### Outcomes B2a and B3 (16:41Z), runs core-20261201-164025-14300f5 (B2 against the first pass), core-20261201-164046-e13653b (B3), core-20261201-164108-98fedf5 (B3 against the first pass); figures fig_compare, fig_t2_linear, fig_t3_constraints looked at
+
+- **B2a HOLDS**: every numeric leaf of B2's summary.json equals the first pass's to the
+  last digit, except the four T3/T4 aggregates (oddM_max 1.58e-7 -> 1.51e-8, oddH_vs_pred_max
+  0.0296 -> 6.26e-4, evenH_quarter low end 0.0107 -> 0.248, evenM_quarter high end 0.2562 ->
+  0.2503: the first pass included the t = 4 dump taken one step apart in the two runs,
+  entry 5 of the branch journal) and the new keys `gt_max_abs` and `time_minus`.
+- **B3 HOLDS as predicted**: T2 held (lattice_e_max 2.33e-5, lattice_e_end 2.53e-6,
+  lattice_ratio_early 13.98 to 17.31, shells 2.92e-4, low shells 7.57e-6, lockstep max
+  1.60e-4, lockstep ratio 15.98); its 218 leaves equal the first pass, only the three new
+  keys added; every other test byte-equal in summary to B2. In fig_t2_linear the lattice
+  runs fall by about 16 while the modes enter and the 0.25 run sits on 2.5e-6 from t = 2.5
+  (the amplitude floor of test F).
+- **Stored flags of record (B3)**: T0b, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, L, B held;
+  **G not held** (e_max 3.84e-5 against 1e-5 as written). These are judged against the
+  criteria as corrected in 30590b48 **after** the battery had run (entry 5): the first
+  wordings failed and stay failed on record (T1 1e-11 relative; T2 "at most 1e-5" and
+  "8-24 at the end"; T3 odd M below 1e-9, now 1e-7; T5 even part below 1e-8, now 1e-6; T9
+  a dump after t = 10.4; T0b more than 20 files). Core's T3 flag judges the odd-H
+  comparison from t = 0.99 on; Track E's TESTS T3(iii) asks every dump and fails as written
+  at t <= 0.8 (E's CHECK.md): the two are different criteria, both on record.
+- The one-line fix is not in the branch. The release clerk or the next core session
+  applies `analysis/b48/t_runs_t2_rows.patch` at the merge (or commits it on the branch),
+  so that `t_runs.py --analyse-only` reproduces run core-20261201-164046-e13653b.
+
+### Session close (16:46Z), batch 48
+
+Done: (1) q0136 not run (waiting, first in the dispatch order); no retry needed. (2) Track
+E's check read: nothing blocking for processors; the card build unjudged. (3) Battery
+analysis rerun with the corrected criteria, registered (B2, B2a, B3; flags of record from
+run core-20261201-164046-e13653b); the corrected T2 criterion needed a one-line fix, kept as
+a patch for the merge. (4) **core-v0.11 NOT RELEASED**: RELEASE-v0.11.md names the missing
+card check and the release steps; no merge, build or publication. (5) NEXT_SOURCE items
+9-13. (6) q0131 closed failed and judged (C2e held, C2f not judged, C2g refuted). Answer to
+Track E posted, messages 47 and 48 acknowledged; Track C's message 43 answered after the
+close line was first written (finder_stop.md section 8 with C's converged ladder; card cost
+at (33,32) estimated, not timed; C's item (c) open), acknowledged. Card time used by this session: none ran. Processors: four analyses of one core,
+under two minutes in all. No local run open at close.
+
+## 2026-12-01T19:55Z (11:55 PST), batch 50, session core-lead-50 (round without new source; release core-v0.11)
+
+Start 19:51Z: merged main (2995bcdc; rulings 0061, 0062). Pause flag absent. Worktree clean.
+State read before any analysis (queue record and sacct only):
+- q0136 (`core-nt-card`): run core-20261201-173333-701937c, Slurm job 6012, **COMPLETED 0:0**
+  in 00:06:19 (11:34:02 to 11:40:21 PST), executable
+  `scratch/core/exe/core_noise-tensor/athena_gpu`; `batch.list.status`: rc 0 for all six
+  lines (k1_la32, k2_sc32, k2_s032, k3_sr128, k4_usr128s, k4_usr128). No retry needed.
+- The run is registered on `core/noise-tensor` (f268733d, by the dispatcher in `wt/core-s7`).
+  As in batch 45, its manifest is brought into `core/nrpic` with `git checkout
+  origin/core/noise-tensor -- <manifest>` and closed here; the merge meets it as an add/add
+  conflict resolved to this branch's closed copy. The reader `t_card.py` runs from the
+  export `scratch/core/tmp/nt-701937c-p1/` of batch 48 (701937c0 plus the T2 row patch;
+  `t_card.py` there equals the branch head's, `diff` empty; the head f268733d differs from
+  701937c0 only by the q0136 manifest).
+
+### Prediction KJ (19:55Z), before `t_card.py` runs on q0136
+
+K as written in entry 3 of `JOURNAL-noise-tensor.md` (05:47, before the battery ran) is the
+criterion; it is not reworded. What I expect each clause to give, knowing the processor
+battery (core-20261201-164046-e13653b) and test F (core-20261201-141852-08d810e):
+- **K1** TT coefficients of gt, card against processor `c_la25`: below 1e-9 rms relative at
+  every dump (expected 1e-12 to 1e-10: fused multiply-add and sum order only). Card e (mesh
+  against lockstep, dumps after t = 0): equal to the processor's 2.33e-5 maximum (at t =
+  0.54) to the same 1e-9, so the clause **"e <= 1e-5" FAILS as written**, as the same bound
+  of T2 failed on processors (entry 5; cause established by F: second-order terms of the
+  tensor field, which vanish with the amplitude). Constraint records after t = 0.5 within
+  1e-6 relative: I expect between 1e-9 and 1e-6; the tensor-only record is second order
+  (1e-10 of [H]), so rounding of O(1) terms gives up to about 1e-6 relative [JUDGEMENT];
+  above 1e-6 that clause fails as written.
+- **K2** every `sr.sf.*` file of k2_sc32 byte-identical to k2_s032. The script also asks for
+  more than 20 files; if the deck writes fewer, the script says "not held" for a reason of
+  the script (as T0b, 16 files) and I judge the bytes.
+- **K3** (128^3, nmax2 = 1024): mesh ratio over linear ratio within 1 per cent for |n|^2 <=
+  256; lockstep ratio over 16 eps1 at crossing in [0.975, 0.99] (processors: 0.9828 to
+  0.9836 at 32^3); tensor e at the end below 1e-2, below 2e-4 for |n|^2 <= 256. All held.
+- **K4**: both lines at t = 10.43 (rc 0 seen); tensor e below 1e-2; phi with tensors against
+  without below 1e-3 of rms(delta phi) (processors 1.4e-6 at 32^3); cost factor at most 1.6
+  (expected 1.2 to 1.6). The clause **"constraint records within a factor 1.5 of the twin"
+  FAILS as written**, as T9 failed on processors (M up to 2.05, H up to 7.8 at 32^3); at
+  128^3 I expect M above 1.5 early (t < 1.5) and H above 1.5 at late times.
+Refuted (a card-build defect) by: K1 coefficients above 1e-9; any K2 byte difference; a K3
+ratio off by 5 per cent in the low shells; a K4 stop, phi moved by 1e-2, or e above 1e-2.
+Release judgement fixed now, before the numbers: the card check tests that the card build
+does what the processor build does (decision 0060 item 1(a)); clauses that fail on the card
+by the same amount and for the same established cause as on the processors are recorded as
+failed as written and do not by themselves block the release (precedent: core-v0.8, K3 in
+part refuted, released); any clause in which card and processor differ beyond rounding
+blocks it (NOT RELEASED kept).
+
+### Outcome KJ (19:58Z), run core-20261201-195530-2e8ab13 (`t_card.py`, 2 cores, under a minute)
+
+Stored flags of the script: K1 not held, K2 not held, K3 held, K4 held. Clause by clause:
+- **K1**: coefficients card against processor 1.03e-10 rms relative at most (bound 1e-9):
+  HELD. Card e at most 2.3253981e-5 against the processor's 2.3253982e-5: equal to 3e-9;
+  the clause "e <= 1e-5" FAILED as written, as predicted (same value as T2 on processors,
+  cause from F). Constraint records after t = 0.5: <|H|/[H]> 5.5e-6 relative at most (at
+  t = 0.98, where the record is 2.2e-12), <|M|/[M]> **2.5e-3** at most (t = 5.74): both
+  above 1e-6, so the clause FAILED as written, and my prediction "between 1e-9 and 1e-6"
+  FAILED for both (by 5.5 for H, by 2500 for M). Read from the record columns before any
+  cause is named: <|M|/[M]> is 0.28 to 1.0 throughout this tensor-only run (the momentum
+  constraint is as large as the scale built from its own terms), and the card/processor
+  difference rises from 1e-6..5e-5 (t < 4.3) to 3e-4..2.5e-3 (t > 4.5) while At decays.
+  Whether this is rounding or a card defect is tested next (KM) before any judgement.
+- **K2**: 16 files `sr.sf.*` compared, none differs: bytes identical, HELD on the bytes; the
+  script's "more than 20 files" says not held, a fault of the script as in T0b (predicted).
+- **K3** HELD: mesh over realisation 0.999992 to 1.0000096 for |n|^2 <= 256 (all shells
+  0.99952 to 1.00062); r over 16 eps1 at crossing 0.98224 to 0.98363; tensor e at the end
+  2.54e-4 (bound 1e-2), 5.39e-6 for |n|^2 <= 256 (bound 2e-4).
+- **K4**: both lines to t = 10.43; tensor e 2.50e-4; phi with against without tensors
+  6.2e-7 of rms(delta phi) (bound 1e-3); cost factor 1.070 (14.54e6 against 13.60e6
+  zone-cycles per second; bound 1.6): HELD. Constraint records against the scalar-only twin
+  after t = 0.5: H ratio 0.95 to 28.9, M ratio 1.0004 to 9.2: the clause "within a factor
+  1.5" FAILED as written, as predicted (processors at 32^3: 7.8 and 2.05).
+
+### Prediction KM (20:03Z; first written as 19:59Z by estimate, corrected from `date -u`): is the K1 momentum record rounding? (test that can fail)
+
+Track E measured the odd part of M_i in these decks as an amplitude-independent rounding
+floor (CHECK.md runs a2-a7). If the <|M|/[M]> record of k1/c_la25 is rounding, then (i)
+the absolute box mean <|M|> (column 13) of the processor run at noise_tensor_scale = 1e-3
+(`la25s` of test F, core-20261201-141852-08d810e) is within a factor 3 of that at scale 1
+(`c_la25`) at every common record after t = 0.5, not 1e-6 of it (second order) nor 1e-3
+(first order); (ii) <[M]> (column 11) falls with the scale (it carries the first-order
+terms) so that <|M|/[M]> at scale 1e-3 is larger, not equal; (iii) the card/processor
+relative difference of <|M|> is of the size expected when the rounding of 32768 cells
+decorrelates, at most about 1e-2 (cv/sqrt(32768) with cv near 1). The same for <|H|> at t
+< 1.2, where the H record sits at 1e-12 before the second-order part grows. Refuted, and
+the card build NOT cleared, if <|M|> at scale 1e-3 is below 1e-2 of its value at scale 1
+anywhere after t = 0.5 (then M is a field quantity and 2.5e-3 is a card/processor
+difference beyond rounding). Registered script `analysis/b50/k1_con.py`, figure
+`fig_k1_con.png`.
+
+### Outcome KM (20:05Z), run core-20261201-200454-5d71333 (`k1_con.py`, figure `fig_k1_con.png`)
+
+**KM (i) REFUTED as framed.** <|M|> at scale 1e-3 over scale 1 is 1.6e-4 to 0.21 after t =
+0.5, not near 1: at scale 1 the record is a field quantity (4e-12 to 4.5e-11 for t < 2.1,
+about 1e-3 of it at scale 1e-3, so first order in the amplitude), which then decays (At
+decays) to 2.8e-14 at t = 5.9, where the scale-1e-3 run sits on 2e-15 to 5e-15 (the floor
+Track E measured). (ii) <[M]> falls with the scale (3e-4 to 5e-2): as predicted. (iii)
+card against processor in <|M|> at most 1.6e-3 (<= 1e-2): as predicted. By the rule I wrote
+before the run, the card build is NOT cleared on the M clause of K1 by this test. What the
+numbers show without naming a cause: the card/processor difference of <|M|> is 1e-6..5e-5
+while the record is 1e3 times the floor (t < 4.3) and grows to 2e-4..1.6e-3 as the record
+falls to 6 to 20 times the floor (t > 4.7); per record, difference over floor share = 3e-3
+to 3e-2. That is the pattern of a rounding part that decorrelates between two builds, but
+this was seen after the run and is not yet a tested cause.
+
+### Prediction KP (20:06Z; first written as 20:12Z by estimate, corrected from `date -u`): the decisive test of the K1 constraint clause
+
+Run on the processor build of the battery (`scratch/core/exe/core_noise-tensor/athena_cpu`,
+sha256 4a10d416, the executable of c_la25) the K1 deck once more with `time/cfl_number =
+0.25000000000025` (1e-12 relative): every operation gets other inputs at 1e-12, so the
+rounding of every cell decorrelates from c_la25, while every field quantity moves by about
+1e-12. Compare its records with c_la25 (processor against processor) and with the card.
+- If the card/processor difference of the M and H records is rounding: the processor pair
+  differs by the same order as card/processor at late times, 1e-4 to 3e-3 in <|M|/[M]> for
+  t > 4.7 (within a factor 10 of the card's 2.5e-3 maximum), and by 1e-7 to 1e-5 in
+  <|H|/[H]> for t < 1.2.
+- Refuted (the card's 2.5e-3 is beyond rounding; core-v0.11 NOT RELEASED) if the processor
+  pair's <|M|/[M]> maximum after t = 0.5 is below 2.5e-5 (100 times below the card's).
+One core, about 6 min (c_la25 took 334 s of processor time).
+
+### Outcome KP (20:15Z), runs core-20261201-200725-b0bd9df (processor rerun, 1 core, 6 min) and core-20261201-201357-0d36ff3 (reader; figure `fig_k1_con.png` looked at: the green curve of the processor pair lies above the card's red curve from t = 0.3 on and reaches 0.4 at t = 6; the right panel mixes <|M|/[M]> (pair) with <|M|> (card) and its legend overlaps the axis label, the numbers below are per quantity)
+
+The processor run with cfl_number 0.25*(1 + 1e-12) (record times within 1.0e-12 of c_la25)
+against c_la25: <|M|/[M]> differs by up to **0.39** (t = 6.0; 1e-4..2e-3 for t < 4.2, 2e-2
+to 0.21 for t = 4.4..5.9); <|H|/[H]> by up to **2.4e-4** (t < 1.2); <|M|> itself by up to
+8.5e-2 (t = 6.0). The card against c_la25: 2.5e-3, 5.5e-6 and 1.6e-3 for the same three.
+- **Refutation criterion of KP NOT met** (the pair's maximum is 0.39, not below 2.5e-5):
+  the card/processor difference of the constraint records is smaller than the processor
+  build's own response to a 1e-12 change of its step, by 160 (M ratio), 40 (H ratio) and
+  50 (<|M|>) [VERIFIED by these runs].
+- **The magnitude I predicted FAILED**: I expected the pair within a factor 10 of the card
+  (1e-4 to 3e-3); it is 160 times the card's. I underrated how sensitive a box mean of the
+  pointwise ratio |M|/[M] is where [M] itself sits near its rounding floor (t > 4.4), and
+  the card shares most of its rounding with the processor (same IEEE operations), while
+  the pair decorrelates all of it [JUDGEMENT; not tested further].
+
+### Release judgement (20:16Z), by the rule fixed before the numbers (KJ)
+
+Card check q0136: **PASS for what the release changes**, with clauses failed as written:
+- K1: coefficients card against processor 1.03e-10 (HELD). "e <= 1e-5": FAILED as written,
+  card = processor to 3e-9 (2.3254e-5), the cause established on processors by test F.
+  "Constraint records within 1e-6": FAILED as written (H 5.5e-6, M 2.5e-3); by KP the
+  difference lies inside the processor's own spread under a 1e-12 perturbation (0.39 and
+  2.4e-4), so not a card/processor difference beyond rounding.
+- K2: bytes identical, 16 of 16 files (HELD on the bytes; the script's "more than 20 files"
+  is a fault of the script, as in T0b).
+- K3: HELD in every clause.
+- K4: HELD in the run, the tensor field, phi and the cost (1.07); "constraint records within
+  a factor 1.5 of the twin": FAILED as written (H 28.9, M 9.2), as on processors (T9) and in
+  Track E's own card run q0137 (H 29.1, M 9.26).
+Track E's independent card witness q0137 (run E-20261201-153921-9bc2b1f, read by
+E-20261201-185141-cfbc687, `stage/G2T/CHECK_VERDICTS.md` on `track/E-stoch-inf` 9f2030b7):
+T8(a) 7.1e-6, T8(c) 0.9849, T9(b) 1.2e-6 held on the card build; T8(b) count of 3-sigma
+shells (7 against about 2) and T9(c) failed as written; nothing named blocking.
+So the release proceeds (step 2 of the batch). [JUDGEMENT that this suffices, as for
+core-v0.8 (K3 in part refuted, released); the orchestrator may rule otherwise before the
+clerk tags.]
+
+### Merge and builds (20:16Z)
+
+Merged `origin/core/noise-tensor` (f268733d) into `core/nrpic`: 794cf797. One add/add
+conflict, the q0136 manifest, resolved to this branch's closed copy; the T2 row patch
+(`analysis/b48/t_runs_t2_rows.patch`) applied to `analysis/noise_tensor/t_runs.py` in the
+merge commit. `git diff 01202bb7 HEAD -- athenak python problems scripts` is empty
+[VERIFIED]: the merged source is the branch's source commit 01202bb7, from which the
+card-checked `athena_gpu` was built. Builds started 20:15-20:16Z: serial
+`wt/core/.work/build_cpu_v11rc` and MPI `wt/core/.work/build_cpu_mpi_v11rc`, 3 jobs each.
+**A slip, recorded:** the first MPI build command ran from the main checkout's directory
+(my `cd` applied to the first command of the line only), so `scripts/build_cpu.sh` of the
+main checkout started a build of main's source in `/data/haiyangw/nrpic/.work/
+build_cpu_mpi_v11rc`; stopped by process id after about 30 s (Kokkos objects only) and
+that directory, created by this session at 12:15:52 PST, removed by its literal path; the
+MPI build restarted in this worktree with absolute paths at 20:16Z. Nothing else of the
+main checkout was touched.
+
+### Predictions R11, T11, B4, Q11, M11 (20:18Z), before the runs
+
+- **R11** byte regression (`release/regress_v04.py`, 75 items) of `.work/build_cpu_v11rc`
+  against release `.work/build_cpu_v10/src/athena`: 75 of 75 identical, as the branch's own
+  build (core-20261201-134705-01202bb, same source). Refuted by any item not identical.
+- **T11** the branch's scalar-field regression (`noise_tensor/t_regress.py`, eleven decks
+  with continued runs; `flrw_dust_field` needs a particle file and is skipped as on the
+  branch) with the merged build as `--new` against core-v0.10: every compared file
+  identical, as the branch's R2 (core-20261201-140129-8fa2dbc). Refuted by a differing
+  file.
+- **B4** `t_runs.py --analyse-only` from the merged tree (patch applied) on the battery
+  core-20261201-133628-edb953a: summary.json equal leaf by leaf to that of
+  core-20261201-164046-e13653b (same reader bytes, same data, same libraries). Refuted by
+  any differing leaf.
+- **Q11** `restart_finder/restart_test.py` with the merged build against core-v0.10: ALL OK.
+- **M11** `release/mpi_smoke_v08.py` with the MPI build: one rank writes the serial build's
+  files byte for byte; two ranks equal one rank within 1e-6.
+
+### Outcomes R11, T11, B4, Q11, M11 (20:34Z), merged build `.work/build_cpu_v11rc` (sha256 3f168be7), MPI build `.work/build_cpu_mpi_v11rc` (8bd69eac)
+
+- **R11 HOLDS**, run core-20261201-202347-756f17e (2 cores, about 10 min; figure
+  core-20261201-203329-53c7f6a looked at: twelve bars, one colour): 75 of 75 items identical
+  with release core-v0.10 (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5,
+  c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS.
+- **T11 HOLDS**, run core-20261201-202358-b87f621 (2 workers, 6 min; figure `fig_regress.png`
+  looked at: fourteen bars, one colour): 180 files of ten scalar-field decks and four
+  continued runs identical with core-v0.10 (`flrw_dust_field` skipped, as on the branch).
+- **B4 HOLDS**, run core-20261201-202940-19a088c, compared by core-20261201-203130-599a59a:
+  462 numeric leaves equal to core-20261201-164046-e13653b, none differing, the same flags
+  (G not held); the only differing leaf of summary.json is the string `exe` (the path given
+  on the command line, not used by `--analyse-only`).
+- **Q11 HOLDS**, run core-20261201-202403-b4cf7f3: ALL OK (figure looked at; the script still
+  labels the reference "v0.7", here core-v0.10).
+- **M11 HOLDS**, run core-20261201-202817-ba9896a: one rank writes the 17 files of the serial
+  build byte for byte; two ranks equal one rank (0.0). Uniform mesh, no scalar field: the
+  tensor option is not exercised on ranks (it stops there).
+Threaded build `.work/build_omp_v11rc` started 20:33Z (JOBS=4) for publication; not tested
+beyond what the serial and card builds were.
+
+### Session close (20:40Z), batch 50
+
+Done: (1) q0136 closed (job 6012 COMPLETED) and judged: K2, K3 held; K1 coefficients held;
+three clauses failed as written (K1 e bound, K1 constraint records, K4 factor 1.5); the
+constraint clause tested by KM (refuted as framed) and KP (refutation criterion not met;
+my magnitude prediction failed); card check PASS for what the release changes, by the rule
+written before the numbers. Track E's q0137 named as second witness. (2) Merge 794cf797
+(source = 01202bb7), builds serial/MPI/threaded, R11 75/75, T11 180 files, B4, Q11, M11
+held. (3) RELEASE-v0.11.md final (no words NOT RELEASED), CHANGELOG core-v0.11,
+noise_tensor.md (7.1, E's rounding-floor wording, noise_kick_tensor = false), rng.md 6.2;
+`scratch/core/exe/core_nrpic_v11/` with athena_cpu 3f168be7, athena_cpu_mpi 8bd69eac,
+athena_cpu_omp 4b88263c, athena_gpu df1e1dae, COMMIT, SHA256SUMS (`sha256sum -c` 16 OK),
+READY; the branch's READY points there. (4) Posts to E-stoch-inf and orch (outbox
+20261201T203545Z). Slip recorded above (a 30 s build in the main checkout's .work, removed).
+Also: an edit of RELEASE-v0.11.md was sent through the Artifact tool by mistake, which
+published the file as a private page (claude.ai/artifact/9sbojiVntMoiEQRqtc3ewd); not deleted
+(deletion is the user's call), told in the report.
+Card time used by this session: none started (q0136 had been queued in batch 47; 0.11
+card-hours). Processors: at most 6 cores at a time (builds 3+3, then tests 2+2+1, M11 2,
+threaded build 4 with the figure run 1).

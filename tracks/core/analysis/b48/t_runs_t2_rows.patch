@@ -1,0 +1,11 @@
+--- a/tracks/core/analysis/noise_tensor/t_runs.py	2026-12-01 06:34:08.000000000 -0800
++++ b/tracks/core/analysis/noise_tensor/t_runs.py	2026-12-01 08:39:52.106370023 -0800
+@@ -254,7 +254,7 @@
+     s["lockstep_ratio_end"] = float(lock["c_sh25"][1][-1]/lock["c_sh12"][1][-1])
+     # entry 5: at scale 1 the lattice difference ends on a floor of second order in the
+     # amplitude (test F, t_floor.py); the fall with the step is judged before t = 2
+-    early = [x[1]/y[1] for x, y in zip(res["c_la25"], res["c_la12"]) if 0.1 < x[0] < 2.2]
++    early = [x["e"]/y["e"] for x, y in zip(res["c_la25"], res["c_la12"]) if 0.1 < x["time"] < 2.2]
+     s["lattice_ratio_early"] = [float(min(early)), float(max(early))]
+     s["lattice_e_end"] = last["c_la25"]["e"]
+     s["held"] = bool(s["lattice_e_max"] <= 5e-5 and s["lattice_e_end"] <= 5e-6
