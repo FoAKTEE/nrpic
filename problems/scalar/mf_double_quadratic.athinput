@@ -86,6 +86,8 @@ nfields          = 2          # field 2: keys with the suffix _2
 potential_2      = quadratic
 mass_2           = 6.30798018870278199e-01
 noise_mode_scale_2 = 1.0      # factor on quantum mode 2
+noise_tensor     = false      # true: the tensor sources beside the two fields
+noise_tensor_mode_file = mf_double_quadratic_tensor_modes.txt
 
 <problem>
 pgen_name      = scalar_field
