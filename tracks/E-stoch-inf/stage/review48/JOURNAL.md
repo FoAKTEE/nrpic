@@ -1,6 +1,6 @@
 # Lead's checks of batch 48 (E-stoch-inf, 2026-12-01): predictions before each run, outcomes after
 
-## LR48 predictions (08:50 PST, before run; written from the helpers' numbers, which are what is being checked)
+## LR48 predictions (08:43 PST by commit 997e7667f, before the run; written from the helpers' numbers, which are what is being checked)
 
 Checked from the registered outputs of tensor/check with code the lead wrote this session (`lead_check48.py`), not
 with `tcheck.py`, plus one rerun of the helper's own tool:
@@ -15,7 +15,7 @@ with `tcheck.py`, plus one rerun of the helper's own tool:
   e(0.125) = 3.65e-6 at the last dump (ratio 14.9) to three digits (the reader is deterministic). Refuted by any
   other digit.
 
-## LR48 outcomes (08:55 PST; run E-20261201-164343-354fb19, figure `fig_lead_t9c.png` looked at)
+## LR48 outcomes (08:45 PST; run E-20261201-164343-354fb19, figure `fig_lead_t9c.png` looked at)
 
 - LR48-1 HOLDS: 78 of 78 dumps, `.modes`, `.tmodes` of T7r byte-identical to SB's; 133 of 133 lines of each of
   `sr.sf.hst`, `sr.sf.con.hst`, `sr.sf.tens.hst` identical by cycle.
