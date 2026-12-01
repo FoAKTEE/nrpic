@@ -30,18 +30,16 @@ Segment caps: nrpic-run gives floor(gpu-hours / 59 min) segments of 50 min each;
 
 ## Processor runs (outputs under scratch/A-emd-pbh/<run_id>/ only; close each with nrpic-run finish)
 
-- A-20261201-172359-61173d5 (res_id.sh, 2 cores): ID2 (P0's data at n = 128) and P2p data again, then id_slice.py on
-  P0, ID2, P2p -> slice/id_slice.json, slice/fig_id_slice.png. Judge ID2 (i)-(ii) of the 09:22 entry; check that its
-  P2p_mu0.3 files equal those of A-20261201-172832-0d02a5e (sha256).
+- A-20261201-172359-61173d5 (res_id.sh): stopped by me at 10:20 after ID2's data were complete (the duplicate P2p
+  build skipped); closed ("failed (exit -15)" in nrpic-run's words; the ID2 files are complete and checksummed). ID2
+  judged with A-20261201-182037-14dd0ae: (i) and (ii) HOLD.
 - A-20261201-172403-ac06e1b (res_newton.sh NB, 3 threads, several hours): Newton in a box of side 40, 128^3 particles,
   256^3 mesh, to eta 7.0 -> NB/a2/a2.json, fig. Judge NB ([4.80, 5.10] t_H).
 - A-20261201-172832-0d02a5e (p2p_prep.sh): DONE and closed; SM1, SM2 hold, SM3 failed as written; P2p's slice read
   by A-20261201-180611-3441b3f (P2p (i) refuted: 46.57, not 56.8).
-- N2 (NOT started unless the table above says so): `harness/bin/nrpic-run submit --kind scouting --gate G2 --package
-  tracks/A-emd-pbh/periodic_threshold --cores 3 --background --purpose "..." -- env OMP_NUM_THREADS=3 bash
-  tracks/A-emd-pbh/periodic_threshold/scripts/res_newton.sh N2 '$NRPIC_RUN_DIR'
-  /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261201-172359-61173d5/ID2_mu0.3/particles.nrp` once ID2's data exist and
-  three cores are free; judge N2 ([3.85, 4.35] t_H mine; at or after 4.65 refutes "under-resolution").
+- A-20261201-182112-b4bcbab (res_newton.sh N2, 3 threads, started 10:21, several hours): Newton at 128^3 particles
+  (ID2's) and 256^3 mesh, to eta 7.0 -> N2/a2/a2.json, fig. Judge N2 ([3.85, 4.35] t_H mine; at or after 4.65 refutes
+  "under-resolution of the peak" for the evolution part).
 
 ## Next, in order
 

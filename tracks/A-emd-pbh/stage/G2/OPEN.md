@@ -19,9 +19,9 @@ Journals: threshold_ball/JOURNAL.md entries 19-24; periodic_threshold/JOURNAL.md
 | RR2 = S1L-q to t = 360, (c) | registered at dispatch | q0139 waiting (re-queued with 4 segments; was q0126 with 2) | as RR3; RR2 |
 | DL = ball d0.42, mesh B, faces at 64, (a) | registered at dispatch | q0140 waiting (re-queued with 3 segments; was q0130 with 1) | rt2a_judge.py; DL1-DL3 |
 | P2p = P0's spherical peak at twice the particles per direction, (c) | registered at dispatch | q0144 waiting (3 segments, ~1-1.5 card-hours, 10-30 GB); data and smoke A-20261201-172832-0d02a5e (SM1, SM2 hold; SM3 failed as written) | P2p (i) REFUTED by its slice (A-20261201-180611-3441b3f: r0 = 0.30 crunch 46.57); (ii') for the run |
-| ID2 (+ P2p data again) + slice LTB, (c) | A-20261201-172359-61173d5 | running (processors) | id_slice.py inside; ID2 (i)-(ii) |
+| ID2 = GR data at twice the mesh, no evolution, (c) | A-20261201-172359-61173d5 (stopped by me after its data were complete) | DONE | A-20261201-182037-14dd0ae: ID2 (i), (ii) HOLD (deposit 1.4644; r0 = 0.30 crunch 53.28) |
 | NB = Newton in a box of twice the side, (c) | A-20261201-172403-ac06e1b | running (processors, 3 threads, hours) | a2_crossing.py inside; NB |
-| N2 = Newton at twice the particles per direction, (c) | after ID2's data exist | to start (processors, threaded build) | a2_crossing.py inside; N2 |
+| N2 = Newton at twice the particles per direction, (c) | A-20261201-182112-b4bcbab | running (processors, 3 threads, hours) | a2_crossing.py inside; N2 |
 | N-q128, Newtonian quarter control, (c) | A-20261201-124942-504bda2 | finished | (29.28, 29.87] t_H: HOLDS |
 | P0X + N-P0, spherical pair, (c) | A-20261201-125233-f505653 | finished | P0X REFUTED; N-P0 REFUTED (4.863-5.041 t_H) |
 | Fresh-context check of DERIVATION_C.md and P0X | A-20261201-142451-ca57a5d, -142506-b190f2d, -142716-8307a10 | finished (derivation_check/CHECK.md) | applied 2026-12-01 |
