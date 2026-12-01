@@ -4069,7 +4069,7 @@ processor statement); all shells up to 5.6e-3 and 3.4e-3 at |n| = 16 (k h up to 
 rising from |n| ~ 9 as the stencil error does. The processor counterpart for clause K3c of
 q0145 exists now; disk 0.05 GB.
 
-### Session close (21:42Z), batch 52
+### Session close (21:41Z), batch 52
 
 Done: (1) V11 held, RELEASE-v0.11.md section. (2) Candidate v0.12 prepared up to q0145:
 clauses rewritten (0063 item 2), trial merge fdbcaf36 (outside core/nrpic), R12 75/75, T12

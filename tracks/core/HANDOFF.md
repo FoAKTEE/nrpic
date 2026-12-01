@@ -21,7 +21,8 @@ Owner: core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`.
    the branch's, athenak/src tree 6b877f9c), serial build `.work/build_cpu_v12rc` there
    (sha256 36c641be); R12 75/75 identical with core-v0.11 (core-20261201-211748-585fb5d);
    T12 180 scalar files identical (core-20261201-212314-caf3ac2); K3P, the processor run of
-   card case k3_dq64 to t = 1.5 (core-20261201-211817-9a99a7d), for clause K3c.
+   card case k3_dq64 to t = 1.5 (core-20261201-211817-9a99a7d), held: |n| <= 6 at most
+   8.7e-6 (reading core-20261201-214042-386803f), the processor side of clause K3c.
 3. **Track A answered** (outbox `20261201T212817Z__to-A-emd-pbh__deposit-steps-answer.md`):
    the root-face steps are the level cap of `deposit_adaptive` at the root level spread
    order zero over the leaf cells; tests DS1-DS6 (runs -211734-fc546cb, -212149-463cdb6,
@@ -43,9 +44,8 @@ Owner: core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`.
    `scratch/core/exe/core_nrpic_v12/` (the trial build if the diff is empty), changelog
    section from the branch's draft, `interfaces/rng.md` 6.2 row (text in RELEASE-v0.12.md
    item 3), first line RELEASE. If a clause fails: HELD FOR RULING with the numbers, stop.
-2. If K3P was still running at this session's close: `harness/bin/nrpic-run status
-   core-20261201-211817-9a99a7d`; if its manifest is not finished, `nrpic-run finish` it, then
-   run `k3p_read.py` on it alone (prediction K3P in the journal, 21:16Z).
+2. K3P is finished and held (reading core-20261201-214042-386803f): the processor side of
+   K3c exists.
 3. C2: reproduce h7's 1632 blocks on processors before re-queueing it (`analysis/c2_os/`).
 4. Track C's item (c) of message 43 (shear flow ending with reason 6 on mesh B at lmax >= 8).
 

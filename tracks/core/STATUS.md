@@ -13,7 +13,7 @@ headline:    (1) V11 HELD: the clerk's .work/build_cpu_v11 writes the bytes of c
              branch source, athenak/src 6b877f9c), serial build; R12 75/75 identical with
              core-v0.11 (core-20261201-211748-585fb5d); T12 180 scalar files identical
              (core-20261201-212314-caf3ac2); K3P (k3_dq64 on processors to t = 1.5,
-             core-20261201-211817-9a99a7d) for clause K3c. RELEASE-v0.12.md first line:
+             core-20261201-211817-9a99a7d; held, |n|<=6 at most 8.7e-6) for clause K3c. RELEASE-v0.12.md first line:
              NOT RELEASED: CARD CHECK MISSING.
              (3) Track A's root-face steps answered (outbox 20261201T212817Z): the level cap
              of deposit_adaptive at the root level (first set-up deposit at deposit_min_level,
@@ -25,8 +25,7 @@ headline:    (1) V11 HELD: the clerk's .work/build_cpu_v11 writes the bytes of c
              tests of merged branches, 52 GB tmp; 131 GB failed runs after a look; nothing
              deleted (core-20261201-212027-1e81905).
 last-result: DS6 (core-20261201-212509-8033304); T12 (core-20261201-212314-caf3ac2)
-pending:     q0145 (core-mf-card, branch session's entry, waiting); K3P local run may end
-             after this file (see HANDOFF: its manifest is finished by the next session if so)
+pending:     q0145 (core-mf-card, branch session's entry, waiting); no local run open at close
 next:        1. q0145 when it has run: mf_card.py + k3p_read.py --card, judge K1c, K1r, K2,
                 K3c, K4c (RELEASE-v0.12.md "To judge it"); then merge, publish v12, texts
              2. C2: reproduce h7's block count on processors before re-queueing it
