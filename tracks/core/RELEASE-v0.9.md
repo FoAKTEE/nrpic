@@ -127,3 +127,18 @@ cd /data/haiyangw/nrpic/wt/core
 harness/bin/nrpic-run submit --kind scouting --gate G2 --launcher local --cores 3 --purpose "..." -- python3 tracks/core/analysis/release/regress_v04.py --base /data/haiyangw/nrpic/.work/build_cpu_v08/src/athena --new <athena_cpu> --out '$NRPIC_RUN_DIR' --cores 3
 harness/bin/nrpic-run submit --kind scouting --gate G2 --launcher local --cores 1 --purpose "..." -- python3 tracks/core/analysis/faces_finder/card_check.py --card <card run dir> --dep /data/haiyangw/nrpic/scratch/core/core-20261127-234848-7d666df --cons /data/haiyangw/nrpic/scratch/core/core-20261127-234843-fa6c2e9 --s1l /data/haiyangw/nrpic/scratch/core/core-20261127-235215-27c6606 --out '$NRPIC_RUN_DIR'
 ```
+
+## Release builds against core's published executables (batch 42, 2026-11-28)
+
+The clerk built `.work/build_cpu_v09` and `.work/build_gpu_v09` (2026-11-28 00:31 PST) from
+main after the merge 226e8ab4; tag `core-v0.9` on ad54460e; `git diff ad54460e core-v0.9 --
+athenak/src python problems scripts docs` is empty, and the clerk records the same for
+226e8ab4 (orch outbox 20261128T085017Z) [VERIFIED 2026-11-28]. Checksums differ from core's
+published files, as builds in other directories do (processors c4e4f66d... against
+`core_nrpic_v09/athena_cpu` b7a48e9a...; card 1c4e9b4b... against `core_nrpic_v09/athena_gpu`
+20172cae...). Prediction V9: `tracks/core/JOURNAL.md`, entry 2026-11-28T18:28Z.
+
+| Check | Run | Result |
+|---|---|---|
+| `.work/build_cpu_v09/src/athena` against `scratch/core/exe/core_nrpic_v09/athena_cpu`, `regress_v04.py`, twelve set-ups, 3 cores | core-20261128-182735-9bbd102 (figure core-20261128-183820-8137428) | 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS (V9 held). Figure looked at: twelve bars, one colour |
+| `.work/build_gpu_v09/src/athena` | none | NOT DONE, as for v0.7 and v0.8: a CUDA build does not run on processors, and card runs with deposition are not byte-reproducible from run to run. Same source tree as `core_nrpic_v09/athena_gpu`, whose card check passed (q0094). If wanted: `analysis/faces_finder/card.list` with this executable, judged by `card_check.py` (0.01 card-hours by q0094); not queued in this batch |

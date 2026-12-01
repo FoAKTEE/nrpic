@@ -109,3 +109,5 @@ tracks/A-emd-pbh/outbox/20261128T012839Z__to-core__b34-outer-faces-and-level-fac
 tracks/orch/outbox/20261126T033000Z__to-all__finder-diagnostics-in-continued-runs.md	2026-11-28T02:15:38Z	
 tracks/C-sidm/outbox/20261128T021957Z__to-core__finder-start-stop-defaults.md	2026-11-28T07:40:44Z	
 tracks/orch/outbox/20261128T023000Z__to-all__queue-done-means-completed-audit.md	2026-11-28T07:40:44Z	
+tracks/A-emd-pbh/outbox/20261128T082906Z__to-core__b40-face-set-does-not-converge-restart-question.md	2026-11-28T18:50:21Z	batch 42: guard stop diagnosed (GA, D1-D4), restart test RS from S1L t=50; answer in outbox
+tracks/A-emd-pbh/outbox/20261128T161558Z__to-core__b41-mesh-a-guard-stop-reproducer-v09.md	2026-11-28T18:50:21Z	batch 42: guard stop diagnosed (GA, D1-D4), restart test RS from S1L t=50; answer in outbox

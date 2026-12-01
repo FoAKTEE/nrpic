@@ -6,6 +6,69 @@ decision 0019 item 4). Tags that exist: core-v0.1 = 7daed19 (asymptotically flat
 core-v0.2 = 52c44eb (periodic particles and cosmological gauge; source of main a1c2237),
 core-v0.3 = 609a875 (below).
 
+## core-v0.10 (release, 2026-11-29): branch core/deposit-restart (merged into core/nrpic at 37eeb029)
+
+Record: `tracks/core/RELEASE-v0.10.md` (first line: source commit 87da91ef, REGRESSION PASS,
+CARD CHECK PASS). Executables with READY, COMMIT and SHA256SUMS:
+`/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v10/` (`athena_cpu` serial, `athena_gpu`
+one A100, `athena_cpu_omp` threaded, `athena_cpu_mpi` several ranks). Interface document
+for `coord/INTERFACES/`: new `tracks/core/interfaces/deposit_restart.md`. Journals:
+`tracks/core/JOURNAL-deposit-restart.md` (branch, entries 1 to 4), `tracks/core/JOURNAL.md`
+(card check, merge, release; entries of 2026-11-29 from 08:48Z).
+
+In short: two defects corrected without an option (a run with `deposit_adaptive` continued
+from a restart file now repeats the uninterrupted run; a particle at which the reconstructed
+metric gives no finite Lorentz factor is no longer deposited as NaN but removed and
+counted), the guard tests the deposited sources, and two options, read only if present
+(`<particles> badmetric_max`, `interp_lapse_bound`). One format change: the block
+`NRPDEP01` at the end of `<rst>.prt` (only for runs with `deposit_adaptive` or with such a
+removal; readers of core-v0.9 ignore it).
+
+Options (details: `deposit_restart.md` sections 3 and 5):
+
+| Option | Type, when absent | What it does |
+|---|---|---|
+| `<particles> badmetric_max` | integer; 100 | the guard stops the run with status 3 when more particles than this have been removed for want of a finite Lorentz factor (reason 5); negative: no bound; 0: stop at the first |
+| `<particles> interp_lapse_bound` | boolean; false | the lapse at a particle (pusher, lapse excision, removal record) is kept within the eight cell values around it; with `metric = mesh` only. Not a cure for an unresolved collapsing centre: on Track A's RT2a-A it makes the run fail two cycles sooner (run core-20261128-200005-b7e2a18) |
+
+Both are read only if present: a new start needs them in the deck, a continued run takes
+them from the command line (core-v0.9).
+
+Which runs change without an option:
+
+| Change | Runs whose output changes | Runs that keep the bytes of core-v0.9 |
+|---|---|---|
+| 1. restart with the adaptive level cap | runs CONTINUED with `-r` from a restart file written by this release with `<particles> deposit_adaptive = true`: their first deposits are those of the uninterrupted run (before: E_max 22 per cent off at the first row on Track A's S1L, 33 per cent on the small deck); the `.prt` file of every such run grows by 8 bytes per active cell (block `NRPDEP01`; S1L: 2.8 per cent). A file written by an older release has no block and is continued with the old start-up (the defect cannot be repaired afterwards) | runs without `deposit_adaptive` (their continuation was already exact); straight runs with it (same bytes, larger `.prt`) |
+| 2. particles without a finite Lorentz factor | runs in which the metric reconstructed at a particle gives a non-finite or imaginary W = sqrt(1 + gamma^ij u_i u_j): the particle is not deposited and is removed (reason 5 in the removal record, counted with the excised particles, a log line and `<basename>.badmetric.txt` per deposit); above `badmetric_max` (100) the run stops with status 3. Before: NaN in E and S_ij of its cloud and a guard stop one cycle later elsewhere (Track A's RT2a-A: now a stop by the bound at cycle 3080, 288 particles at the centre, instead of the fields at 3081) | runs without such a particle |
+| 3. the guard tests the deposited sources | runs whose deposited sources are not finite while the fields still are: stop in the same cycle (status 3, reason "non-finite values in the deposited matter sources", the cell named) instead of one cycle later on the fields | every run with finite sources |
+
+Not done in this release:
+- **Several MPI ranks**: the block `NRPDEP01` is neither written nor read there; a run with
+  `deposit_adaptive` continued on several ranks keeps the defect of change 1. Two
+  conditions were added to the deposit across ranks; several ranks were not run with the
+  new options (the MPI smoke test of the release, run core-20261129-085809-e7b9aa6, has
+  neither).
+- **A deck with a known lapse profile**: `interp_lapse_bound` and the undershoot it guards
+  against are shown only on Track A's file (the reconstructed lapse 0.086 to 0.0999 at
+  55984 particles while the smallest lapse on the mesh was 0.3265), not against an exact
+  lapse.
+- **The metric's overshoot at the centre**: no bound on the reconstructed gamma_ij (its
+  determinant of -20 at the centre of Track A's member is the same overshoot); the removal
+  of change 2 stands in for it. A particle whose Lorentz factor is finite but below one is
+  still deposited.
+- The cause of the stop of Track A's coarse member (a collapsing centre the mesh does not
+  resolve) is untouched; the setting that avoids it is `ah_exc_factor = 1.0` before the
+  first horizon find (run core-20261128-184550-5ced205).
+
+Card check (q0115): run core-20261129-060923-04b34f2 (job 5818, eight cases in 20 s),
+judged by core-20261129-084920-c430b8c (`analysis/deposit_restart/dr_card_check.py`,
+`JOURNAL.md` 2026-11-29T08:50Z): K1 to K4 held. On the card the continued run equals the
+straight one to 1.6e-14 in E_max and 4.0e-16 in int_E (two straight runs differ by up to
+1.1e-15); the particle with u_x = 1e200 is removed at cycle 0; the bound and the guard on
+the sources stop at cycle 0; Track A's reproducer removes 55984 at cycle 3074 and 288 of
+reason 5 before its stop at 3080, as on processors, and with the bounded lapse none at
+3074-3076 and a stop on the fields at 3078.
+
 ## core-v0.9 (release, 2026-11-28): branch core/faces-finder (merged into core/nrpic at 8139c969)
 
 Record: `tracks/core/RELEASE-v0.9.md` (first line: source commit ad54460e, REGRESSION PASS,
