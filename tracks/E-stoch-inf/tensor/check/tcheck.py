@@ -402,7 +402,9 @@ class LinRef:
         self.cache = {}
 
     def run(self, n2, q2, Nout, nosource=False):
-        key = (int(n2), round(float(q2), 13), bool(nosource))
+        # the output times belong to the key: runs with another step have other dump times (a cache keyed on the
+        # wave vector alone returned the first run's times for the second; found in analysis E-20261201-154509-34e6881)
+        key = (int(n2), round(float(q2), 13), bool(nosource), tuple(np.round(np.asarray(Nout, float), 12)))
         if key in self.cache:
             return self.cache[key]
         k = math.sqrt(n2)
