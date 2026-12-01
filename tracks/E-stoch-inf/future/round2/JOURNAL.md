@@ -111,3 +111,6 @@ Prediction for its test on q0137 (run E-20261201-153921-9bc2b1f, members USR128T
 ratios peak at M 9.26 and H 29.1 (to the digits of the checker's reading E-20261201-185141-cfbc687, which used
 tcheck.py t9, another reader); the field decomposition is skipped (no -1, 1/2 or tensor-only member). Refuted by a
 peak off by more than 1 per cent (a reader or a time-pairing fault).
+- Outcome (14:39 PST, run E-20261201-223848-f41c80b, `fig_mech.png` looked at: one peak of the M ratio at N = 2.5,
+  back to 1 by N = 4; the field panels empty as predicted): HOLDS, M 9.2592 at N = 2.53, H 29.119 at N = 3.67. The
+  reader is ready for q0150.
