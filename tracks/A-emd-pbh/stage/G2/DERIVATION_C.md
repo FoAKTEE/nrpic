@@ -69,6 +69,10 @@ N-q128 (A-20261201-124942-504bda2; first crossing along z, bracket (29.28, 29.87
 from the two brackets, 1.58 from the interpolated pair 34.99/29.35. [arithmetic VERIFIED; periodic_threshold JOURNAL
 2026-12-01 09:22 PST]. The GR brackets of S1L and S1L-q rest on chains continued under v0.6/v0.8 and are being
 repeated on v0.10 (RR3 q0125, RR2 q0139).
+RR3 (2026-12-01 09:57 PST; A-20261201-154523-15ee648 read by A-20261201-175652-9864136, release core-v0.10, never
+continued, snapshots every 2.5): S1L's first crossing is (6.19, 6.45] t_H on the coordinate clock ((5.99, 6.20] on
+the probe's proper time), so S1L's c becomes 1.14-1.32 (1.21-1.30 with 3.62), and against the code's spherical pair
+(0.99-1.07) the triaxial excess is 0.07-0.33. [VERIFIED by the run; arithmetic]
 
 ## 2. Step 1: no lag at linear order; first order in zeta at crossing
 

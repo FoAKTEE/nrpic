@@ -1829,3 +1829,13 @@ x = +-0.3125 and 2.0 per cent at +-0.625).
   1.462] rho_m, and the jumps at x = +-0.3125 fall below 1 per cent (the level cap one level finer, its faces at
   multiples of 0.156). Refuted: E at the peak at or below 1.4442 with the same jumps (then the particle count does not
   move the cap, and P2p does not test what it is meant to test).
+
+### Outcome RR3 (q0125, run A-20261201-154523-15ee648, job 6007, 0.38 card-hours, release core-v0.10, one segment, never continued; reader A-20261201-175652-9864136, a2_invariant.py; RR3_inv/fig_a2x.png looked at) - 09:57 PST
+- (i) HOLDS: the shift-invariant first crossing (forward J <= 0) of S1L comes between the snapshots t = 60.00 (min J
+  +1.1e-3) and 62.50 (min J -8.8e-4), i.e. (6.19, 6.45] t_H on the coordinate clock, (5.99, 6.20] on the probe's
+  proper time; predicted (60, 70]. The finer snapshots narrow the v0.6 bracket (6.19, 7.21] to its first quarter.
+  The crossing is just after 60: the refutation clause "at or before 60" was missed by one snapshot interval.
+- (ii) HOLDS: 56 finder searches from t = 40 to 75, none accepted (horizon_status_0.txt: found = 0 in every row).
+- Consequence (arithmetic, zeta_max 0.29636): S1L's c on a build that was never continued becomes 1.14-1.32 against
+  the Newtonian 3.59-3.73 t_H (1.21-1.30 with 3.62), from 1.14-1.57. Against the code's own spherical pair
+  (0.99-1.07) the triaxial excess is 0.07-0.33 in c. Condition (c) stays NOT JUDGED (decision 0061 item 7).
