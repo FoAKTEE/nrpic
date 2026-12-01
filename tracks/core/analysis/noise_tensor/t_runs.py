@@ -129,9 +129,9 @@ def record(tmfile, n2, lattice):
     return dict(h=nrm*w*h, a=-0.5*nrm*(w1*h + w*dh), src=src, w=w, raw=h)
 
 
-def tensor_error(rundir, base, n, n2, bp, bc, lattice, nroot=N, scale=1.0):
+def tensor_error(rundir, base, n, n2, bp, bc, lattice, low2=16):
     rows = []
-    low = n2 <= 16
+    low = n2 <= low2
     for f in dumps(rundir, base):
         d = sf.read_dump(f)
         g, at = st.dump_tensors(d)
@@ -498,10 +498,10 @@ def t8(R, out, fs, plt, name="eB", nmax2=NMAX2, low2=16, tag=""):
     return s
 
 
-def t9(R, n, n2, out, fs, plt):
+def t9(R, n, n2, out, fs, plt, low2=16, tag=""):
     n_, n2_ = n, n2
     bp, bc = st.amplitudes(common.SEED, n_)
-    err = tensor_error(R["iB"][1], "usrt", n_, n2_, bp, bc, False)
+    err = tensor_error(R["iB"][1], "usrt", n_, n2_, bp, bc, False, low2)
     fa, fb = dumps(R["iA"][1], "usr"), dumps(R["iB"][1], "usrt")
     rows = []
     for x, y in zip(fa, fb):
@@ -540,7 +540,7 @@ def t9(R, n, n2, out, fs, plt):
     ax[1].legend(fontsize=6)
     ax[1].set_xlabel(r"$t\,H_*$")
     fig.tight_layout()
-    fs.save(fig, os.path.join(out, "fig_t9_usr"))
+    fs.save(fig, os.path.join(out, "fig_t9_usr" + tag))
     plt.close(fig)
     return s
 
