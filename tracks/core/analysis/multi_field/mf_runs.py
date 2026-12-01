@@ -125,6 +125,13 @@ GROUPS = {
     "m": [
         ("turn", DQ, [DQM, "time/tlim=13.0"]),
     ],
+    # three mixed fields and four free fields in de Sitter space (T15)
+    "n": [
+        ("ds3", os.path.join(PROB, "mf_desitter3.athinput"),
+         [mf("mf_desitter3_modes.txt"), "time/tlim=4.5"]),
+        ("ds4", os.path.join(PROB, "mf_desitter4.athinput"),
+         [mf("mf_desitter4_modes.txt"), "time/tlim=4.5", "scalar_field/dump_noise=true"]),
+    ],
     "s2": [
         ("plane", KG2, ["problem/id=plane", "problem/pi0=0.1", "time/nlim=1"]),
     ],

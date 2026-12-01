@@ -555,3 +555,21 @@ this line. Everything else of the specification agrees with my derivation.
   paths (the batch launcher's case directories). If preempted: `nrpic-queue retry q0145`.
 - Left for a second session: runs with three and four fields; E's decks M4 and M8;
   the profile of one cycle; anything E's independent check finds.
+
+## Entry 11 (10:30): three and four fields, prediction first (time was left)
+
+Every run so far has two fields; the code claims four. One index written as a 2 would
+pass all tests above.
+
+- **T15.** (a) Three fields in de Sitter space with masses 0.3, 0.6, 0.9 and bilinear
+  couplings between all pairs (g12 = 0.15, g13 = 0.10, g23 = -0.20; eigenvalues of the mass
+  matrix -0.015, 0.387, 0.888: one slowly growing mode), mode matrix U = O V O^T with exact
+  Hankel functions; deck `mf_desitter3.athinput`. (b) Four free fields of masses 0, 0.5,
+  0.8, 1.1; deck `mf_desitter4.athinput`. Final build, 32^3, t = 4.5, read as T2/T3 with
+  the Python twin of the draws on the degrees of freedom 0, 3, 4, 5. Predictions: lockstep
+  against exact at most 1.5e-4; mesh against the lattice response at most 5e-5 for every
+  field of both cases (2.7e-5 to 3.1e-5 with two fields); the mesh cross power of every
+  pair within 5e-4 of the realisation's own, with expected correlations of three
+  different sizes in (a) and zero in (b); J and T^J_ij zero in (b). Refuted by a field
+  whose mesh amplitude differs from the reference at order one (a draw on a wrong degree
+  of freedom, an index of the mode matrix, a field variable overwritten).

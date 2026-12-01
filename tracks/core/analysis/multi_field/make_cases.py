@@ -65,6 +65,87 @@ def case_dsm(n2):
     return AMP*u, AMP*du
 
 
+# three fields with bilinear couplings between all pairs, and four free fields
+M3 = (0.3, 0.6, 0.9)
+G3 = {(1, 2): 0.15, (1, 3): 0.10, (2, 3): -0.20}
+M4 = (0.0, 0.5, 0.8, 1.1)
+
+
+def mass_matrix3():
+    mm = np.diag(np.array(M3)**2)
+    for (i, j), g in G3.items():
+        mm[i-1, j-1] = mm[j-1, i-1] = g
+    return mm
+
+
+def case_ds3(n2):
+    k = np.sqrt(n2.astype(float))
+    w, o = np.linalg.eigh(mass_matrix3())
+    u = np.zeros((len(k), 3, 3), complex)
+    du = np.zeros_like(u)
+    for e in range(3):
+        v, dv = sm.desitter_mode(k, 1.0, 1.0, w[e])
+        u += v[:, None, None]*np.outer(o[:, e], o[:, e])[None]
+        du += dv[:, None, None]*np.outer(o[:, e], o[:, e])[None]
+    return AMP*u, AMP*du, w
+
+
+def case_ds4(n2):
+    k = np.sqrt(n2.astype(float))
+    u = np.zeros((len(k), 4, 4), complex)
+    du = np.zeros_like(u)
+    for f, m in enumerate(M4):
+        u[:, f, f], du[:, f, f] = sm.desitter_mode(k, 1.0, 1.0, m*m)
+    return AMP*u, AMP*du
+
+
+def deck_ds(nf):
+    """mf_desitter.athinput with nf = 3 (mixed) or 4 (free) fields"""
+    out = []
+    masses = M3 if nf == 3 else M4
+    for line in open(os.path.join(PROB, "mf_desitter.athinput")):
+        s = line.rstrip("\n")
+        key = s.split("=")[0].strip() if "=" in s and not s.startswith("#") else None
+        if s.startswith("#"):
+            continue
+        if key == "problem":
+            s = f"problem   = {nf} spectator fields in de Sitter space with their stochastic sources"
+        elif key == "basename":
+            s = f"basename  = mfds{nf}"
+        elif key == "nfields":
+            s = f"nfields          = {nf}"
+        elif key == "mass":
+            s = f"mass             = {masses[0]}"
+        elif key == "mass_2":
+            s = f"mass_2           = {masses[1]}"
+            for f in range(3, nf + 1):
+                s += f"\npotential_{f}      = quadratic\nmass_{f}           = {masses[f-1]}"
+        elif key == "v_int" and nf == 3:
+            s = "v_int            = bilinear   # sum g_IJ phi_I phi_J"
+        elif key == "v_int_g12" and nf == 3:
+            s = (f"v_int_g12        = {G3[(1, 2)]}\nv_int_g13        = {G3[(1, 3)]}\n"
+                 f"v_int_g23        = {G3[(2, 3)]}")
+        elif key == "noise_mode_file":
+            s = f"noise_mode_file  = mf_desitter{nf}_modes.txt"
+        elif key == "noise_mode_scale_2":
+            for f in range(3, nf + 1):
+                s += f"\nnoise_mode_scale_{f} = 1.0      # quantum mode {f} (degree of freedom {f+1})"
+        elif key == "pi0_2":
+            for f in range(3, nf + 1):
+                s += f"\nphi0_{f}         = 0.0          # field {f}\npi0_{f}          = 0.0"
+        out.append(s)
+    head = [f"# {nf} scalar fields with their stochastic sources in de Sitter space (H = 1, zero",
+            "# backgrounds): the deck of mf_desitter.athinput with " +
+            ("three fields of masses 0.3, 0.6, 0.9" if nf == 3 else
+             "four free fields of masses 0, 0.5, 0.8, 1.1"),
+            ("# and bilinear couplings g12 = 0.15, g13 = 0.10, g23 = -0.20: mode matrix U = O V O^T"
+             if nf == 3 else "# (diagonal mode matrix)") +
+            " with exact",
+            "# functions (tracks/core/analysis/multi_field/make_cases.py). Test T15 of",
+            "# tracks/core/JOURNAL-multi-field.md.", ""]
+    return "\n".join(head + out).rstrip("\n") + "\n"
+
+
 SR = dict(mass=1.82877655899024605e-01, phi0=-2.66679478988261254e+00,
           pi0=2.97300406808996935e-02)
 
@@ -203,6 +284,23 @@ def main():
                            "two fields in de Sitter space, H = 1, masses 0.3 and 0.6, "
                            "v_int = bilinear,\ng12 = 0.15: U = O V O^T with the exact "
                            "functions of the eigenvalues (case dsm)")
+
+    u, du, w3 = case_ds3(n2)
+    cases["ds3"] = dict(masses=list(M3), g={f"{i}{j}": g for (i, j), g in G3.items()},
+                        eigen=w3.tolist())
+    cases["ds4"] = dict(masses=list(M4))
+    for d in dirs:
+        sm.write_mode_file(os.path.join(d, "mf_desitter3_modes.txt"), n2, u, du,
+                           "three fields in de Sitter space, H = 1, masses 0.3, 0.6, 0.9, "
+                           "bilinear couplings\ng12 = 0.15, g13 = 0.10, g23 = -0.20: U = O V "
+                           "O^T (case ds3)")
+        open(os.path.join(d, "mf_desitter3.athinput"), "w").write(deck_ds(3))
+    u, du = case_ds4(n2)
+    for d in dirs:
+        sm.write_mode_file(os.path.join(d, "mf_desitter4_modes.txt"), n2, u, du,
+                           "four free fields in de Sitter space, H = 1, masses 0, 0.5, 0.8, "
+                           "1.1 (case ds4)")
+        open(os.path.join(d, "mf_desitter4.athinput"), "w").write(deck_ds(4))
 
     u, du, info = case_spec(n2s)
     cases["spec"] = dict(SR, **info)

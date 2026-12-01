@@ -110,14 +110,18 @@ def t1(runs, out):
 
 
 # ------------------------------------------------------------ T2, T3 de Sitter fields
-def desitter_case(runs, out, case, pot, exact, tag):
-    d = os.path.join(runs, "a", case)
-    files = dumps(d, "mfds")
+def desitter_case(runs, out, case, pot, exact, tag, nf=2, group="a", base="mfds",
+                  mfile=None):
+    d = os.path.join(runs, group, case)
+    files = dumps(d, base)
+    names = ["phi"] + [f"phi{f+1}" for f in range(1, nf)]
+    zero = [0.0]*nf
     n, n2 = sf.mode_set(36)
-    mfile = "mf_desitter_modes.txt" if case == "ds" else "mf_desitter_mix_modes.txt"
+    if mfile is None:
+        mfile = "mf_desitter_modes.txt" if case == "ds" else "mf_desitter_mix_modes.txt"
     n2s, u0, du0 = sm.read_mode_file(os.path.join(PROB, mfile))
     sidx = shell_index(n2, n2s)
-    alpha = sm.amplitudes(20261201, n, 2)
+    alpha = sm.amplitudes(20261201, n, nf)
     nroot = 32
     h = LEN/nroot
     k2lat = second_symbol(2.0*np.pi*n/nroot).sum(axis=1)/h**2
@@ -128,13 +132,13 @@ def desitter_case(runs, out, case, pot, exact, tag):
     # lattice response per distinct k2 of the mesh operator (time 0 is the start value)
     keys = np.round(k2lat, 10)
     uniq, inv = np.unique(keys, return_inverse=True)
-    resp = np.zeros((len(uniq), len(times), 2, 2), complex)
+    resp = np.zeros((len(uniq), len(times), nf, nf), complex)
     wu = np.zeros_like(resp)
     for j in range(len(uniq)):
         q = int(np.where(inv == j)[0][0])
         s = sidx[q]
         te = times[1:] if times[0] == 0.0 else times
-        p, _, w = sm.lattice_response(pot, [0.0, 0.0], [0.0, 0.0], kcont[s], uniq[j],
+        p, _, w = sm.lattice_response(pot, zero, zero, kcont[s], uniq[j],
                                       u0[s], du0[s], te)
         if times[0] == 0.0:
             w0 = sm.window(kcont[s], 1.0, 1.0, 0.0, 0.0)[0]
@@ -143,8 +147,9 @@ def desitter_case(runs, out, case, pot, exact, tag):
             resp[j, 1:], wu[j, 1:] = p, w
         else:
             resp[j], wu[j] = p, w
-    res = dict(times=times.tolist(), lock_err=[], e_lat=[[], []], e_cont=[[], []],
-               r_mesh=[], r_lin=[], rho=[], cross_err=[])
+    res = dict(times=times.tolist(), lock_err=[], e_lat=[[] for _ in range(nf)],
+               e_cont=[[] for _ in range(nf)], r_mesh=[], r_lin=[], rho=[], cross_err=[],
+               rho_pairs_last={})
     ratio_last = None
     for it, (rec, dump) in enumerate(zip(recs, dd)):
         head, _, ul, _, _ = rec
@@ -153,9 +158,9 @@ def desitter_case(runs, out, case, pot, exact, tag):
         res["lock_err"].append(float(np.max(np.sqrt(np.sum(np.abs(ul - ue)**2, axis=(1, 2))
                                                     / np.sum(np.abs(ue)**2, axis=(1, 2))))))
         w = sm.window(kcont, a, head["H"], head["eps1"], head["eps2"])[0]
-        c_mesh = [coef(dump["fields"]["phi"], n), coef(dump["fields"]["phi2"], n)]
+        c_mesh = [coef(dump["fields"][nm], n) for nm in names]
         c_lat, c_cont = [], []
-        for f in range(2):
+        for f in range(nf):
             c_lat.append(NORM*np.einsum("qa,aq->q", resp[inv, it, f, :], alpha))
             c_cont.append(NORM*np.einsum("qa,aq->q", (w[:, None, None]*ul)[sidx, f, :],
                                          alpha))
@@ -169,25 +174,34 @@ def desitter_case(runs, out, case, pot, exact, tag):
         res["r_mesh"].append(rm.tolist())
         res["r_lin"].append(rl.tolist())
         res["rho"].append(rho.tolist())
-        cm = np.array([np.sum(c_mesh[0][sidx == s]*np.conj(c_mesh[1][sidx == s]))
-                       for s in range(len(n2s))])
-        cl = np.array([np.sum(c_lat[0][sidx == s]*np.conj(c_lat[1][sidx == s]))
-                       for s in range(len(n2s))])
-        pn = np.array([np.sqrt(np.sum(np.abs(c_lat[0][sidx == s])**2)
-                               * np.sum(np.abs(c_lat[1][sidx == s])**2))
-                       for s in range(len(n2s))])
-        res["cross_err"].append(float(np.max(np.abs(cm - cl)/pn)))
+        worst = 0.0
+        for fa in range(nf):
+            for fb in range(fa + 1, nf):
+                cm = np.array([np.sum(c_mesh[fa][sidx == s]*np.conj(c_mesh[fb][sidx == s]))
+                               for s in range(len(n2s))])
+                cl = np.array([np.sum(c_lat[fa][sidx == s]*np.conj(c_lat[fb][sidx == s]))
+                               for s in range(len(n2s))])
+                pn = np.array([np.sqrt(np.sum(np.abs(c_lat[fa][sidx == s])**2)
+                                       * np.sum(np.abs(c_lat[fb][sidx == s])**2))
+                               for s in range(len(n2s))])
+                worst = max(worst, float(np.max(np.abs(cm - cl)/pn)))
+                if it == len(recs) - 1:
+                    ga, gb = (w[:, None]*ul[:, fa, :]), (w[:, None]*ul[:, fb, :])
+                    rr = np.real(np.sum(ga*np.conj(gb), axis=1)) / \
+                        np.sqrt(np.sum(np.abs(ga)**2, axis=1)*np.sum(np.abs(gb)**2, axis=1))
+                    res["rho_pairs_last"][f"{fa+1}{fb+1}"] = [float(rr.min()), float(rr.max())]
+        res["cross_err"].append(worst)
         if it == len(recs) - 1:
             pm = [np.array([np.sum(np.abs(c_mesh[f][sidx == s])**2)
-                            for s in range(len(n2s))]) for f in range(2)]
+                            for s in range(len(n2s))]) for f in range(nf)]
             pc = [np.array([np.sum(np.abs(c_cont[f][sidx == s])**2)
-                            for s in range(len(n2s))]) for f in range(2)]
-            ratio_last = [pm[f]/pc[f] - 1.0 for f in range(2)]
+                            for s in range(len(n2s))]) for f in range(nf)]
+            ratio_last = [pm[f]/pc[f] - 1.0 for f in range(nf)]
             late = times[it] >= np.log(kcont) + 2.0
             res["power_ratio_low"] = [float(np.abs(ratio_last[f][(kcont <= 3.0) & late]).max())
-                                      for f in range(2)]
+                                      for f in range(nf)]
             res["power_ratio_all"] = [float(np.abs(ratio_last[f][late]).max())
-                                      for f in range(2)]
+                                      for f in range(nf)]
             res["count"] = cnt.tolist()
             big = cnt >= 12
             res["frac_within_3sigma"] = float(np.mean(np.abs(rm[big]) < 3.0/np.sqrt(cnt[big])))
@@ -196,13 +210,13 @@ def desitter_case(runs, out, case, pot, exact, tag):
             res["massless_power_over_H2pi"] = float(
                 np.abs(ul[0, 0, 0])**2*kcont[0]**3/(2.0*np.pi**2)/(AMP/(2.0*np.pi))**2) \
                 if case == "ds" else None
-            if "noise2" in dump["fields"]:
+            if f"noise{nf}" in dump["fields"]:
                 res["max_abs_J_fields"] = float(max(np.abs(dump["fields"][f"noise{c}"]).max()
-                                                    for c in range(2, 8)))
+                                                    for c in range(nf, nf + 6)))
     fig, ax = plt.subplots(2, 2, figsize=(8.4, 6.4), constrained_layout=True)
     ax[0, 0].semilogy(times, np.maximum(res["lock_err"], 1e-16), "k-o", ms=3,
                       label="lockstep vs exact")
-    for f in range(2):
+    for f in range(nf):
         ax[0, 0].semilogy(times, res["e_lat"][f], "-s", ms=3,
                           label=rf"mesh vs lattice response, $\phi_{f+1}$")
         ax[0, 0].semilogy(times, res["e_cont"][f], "--^", ms=3,
@@ -210,7 +224,7 @@ def desitter_case(runs, out, case, pot, exact, tag):
     ax[0, 0].set_xlabel(r"$t$ [$1/H$]")
     ax[0, 0].set_ylabel("relative difference")
     ax[0, 0].legend(fontsize=6)
-    for f in range(2):
+    for f in range(nf):
         ax[0, 1].plot(kcont, ratio_last[f], "o", ms=3, label=rf"$\phi_{f+1}$")
     ax[0, 1].axhline(0.0, color="k", lw=0.5)
     ax[0, 1].set_xlabel(r"$|n|$")
@@ -899,6 +913,41 @@ def t14(runs, out):
     return res
 
 
+# -------------------------------------------- T15 three mixed fields, four free fields
+def t15(runs, out):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("make_cases",
+                                                  os.path.join(HERE, "make_cases.py"))
+    mc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mc)
+    res = {}
+    g3 = {k: v for k, v in mc.G3.items()}
+    pot3 = sm.Potential([("quadratic", dict(mass=mc.M3[0], v_offset=CASES["v_offset"])),
+                         ("quadratic", dict(mass=mc.M3[1])),
+                         ("quadratic", dict(mass=mc.M3[2]))], vint="bilinear", g=g3)
+    w3, o3 = np.linalg.eigh(mc.mass_matrix3())
+
+    def exact3(k, a):
+        u = np.zeros((len(k), 3, 3), complex)
+        for e in range(3):
+            v = sm.desitter_mode(k, a, 1.0, w3[e])[0]
+            u += AMP*v[:, None, None]*np.outer(o3[:, e], o3[:, e])[None]
+        return u
+    res["ds3"] = desitter_case(runs, out, "ds3", pot3, exact3, "t15_three_fields", nf=3,
+                               group="n", base="mfds3", mfile="mf_desitter3_modes.txt")
+    pot4 = sm.Potential([("quadratic", dict(mass=mc.M4[0], v_offset=CASES["v_offset"]))]
+                        + [("quadratic", dict(mass=m)) for m in mc.M4[1:]])
+
+    def exact4(k, a):
+        u = np.zeros((len(k), 4, 4), complex)
+        for f, m in enumerate(mc.M4):
+            u[:, f, f] = AMP*sm.desitter_mode(k, a, 1.0, m*m)[0]
+        return u
+    res["ds4"] = desitter_case(runs, out, "ds4", pot4, exact4, "t15_four_fields", nf=4,
+                               group="n", base="mfds4", mfile="mf_desitter4_modes.txt")
+    return res
+
+
 runs2 = None
 
 
@@ -909,10 +958,10 @@ def main():
     if "--runs2" in sys.argv:      # run directory of the groups f, s, g
         runs2 = sys.argv[sys.argv.index("--runs2") + 1]
     tests = [a for a in sys.argv[2:] if a in ("t1", "t2", "t3", "t4", "t5", "t6", "t7",
-                                             "t8", "t9", "t10", "t11", "t12", "t13", "t14")]
+                                             "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15")]
     os.makedirs(out, exist_ok=True)
     table = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t7=t7, t8=t8, t9=t9, t10=t10,
-                 t11=t11, t12=t12, t13=t13, t14=t14)
+                 t11=t11, t12=t12, t13=t13, t14=t14, t15=t15)
     res = {}
     for t in tests:
         res[t] = table[t](runs2 if t in ("t10", "t11", "t12") else runs, out)
