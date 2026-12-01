@@ -652,3 +652,21 @@ halves at 128^3 and 256^3, signs unchanged. Three sentences of main.tex changed 
 paragraph, the appendix row of Fig. 7); they state the halving without a new number, so the ledger and
 run_all are unchanged (no rerun). Compiled with the checker: 0 undefined references, 0 overfull boxes; page
 6 read at 75 dpi; PDF 5056005 bytes (below the hook's 5 MiB).
+
+## Entry 30 (2026-12-01 08:49 PST, lead of E, batch 48): the G3 rows on 128 pairs, A4, the amplitude identification; R18
+
+Changes before R18: `ledger.py` and `run_all.py` read the G3 statistics of E-20261201-134431-f4001b0 (128 pairs;
+`pairs/`, `r39/`, `level2/`) instead of the 71-pair reading E-20261128-000627-00ed437; `run_all.py` copies the R39
+figure (it was copied by hand in batch 47); new ledger rows: the R39 paired change, level 2, A4 and A8 (run
+E-20261201-164232-8de7071), and three rows of the second check of the amplitude finding
+(`tensor/audit_check/CHECK.md` lines 18, 29, 37; lattice draw E-20261201-144208-d15fac1). Text: Sec. III one-point
+paragraph (the pixel readings and the printed prefactor of the cited draw recipe, with the sentence that the paper
+does not state its use; decision 0060 item 5 met by the second check and the lead's reading of the two printed lines,
+main_V2PRD.tex:879-881, and PRD_v2.tex:486), the constraint paragraph (the Z4c/BSSN bracket at the raised
+amplitude), the verdict row, and the G3 "not yet covered" paragraph (A4, A8).
+Predictions for R18 (`run_all.py`, 2 cores): the lattice jsons equal the committed ones (checks.json all true); the
+Tail-statistics rows read (V) +3.03e-03 +- 6.0e-04 (5.0 s.e.), skewness 0.019713, A(3) 0.0860 (entry 21 of g3); the R39
+row +0.00315 +- 0.00018; level 2 +2.56e-04 relative; A4 +0.00303 +- 0.00060 and +0.00288 +- 0.00060; A8 2.8e-06 and
+5.0e-05. The figures other than fig_g3_onepoint/tails/pairs/r39 have PNGs equal to the committed run's; those four
+change (128 pairs). The compiled note has one page more at most, every ledger table ends on its page, and the PDF stays
+below 5 MB after ghostscript. Refuted by a checksum stop, a quote not on its line, or a table running off its page.

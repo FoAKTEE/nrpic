@@ -68,6 +68,7 @@ CORE_MSG = "git:core/noise-level2:tracks/core/outbox/20261124T143303Z__to-E-stoc
 
 VERIFIER = "tracks/E-stoch-inf/repro/verify/VERIFIER.md"
 RES = "tracks/E-stoch-inf/repro/figs/RESULTS.md"
+AUD = "tracks/E-stoch-inf/tensor/audit_check/CHECK.md"       # second check of the amplitude finding (batch 48)
 LVR = "tracks/E-stoch-inf/repro/langevin/README.md"
 
 # Definitions behind the rows of each section (verifier, weakest point 2): printed under each table.
@@ -145,7 +146,8 @@ G2JUDGE = "E-20261123-024359-5dc3213"   # judge of the release ladder (judge_g2.
 G2Q = "E-20261125-033450-4c4a31c"       # quarter-amplitude pair (judge_q.json)
 G2FL3 = "E-20261125-023427-6fb6400"     # the verifier's three-amplitude reading (floor3.json)
 SCR = "/data/haiyangw/nrpic/scratch/E-stoch-inf"
-G3PAIRS = "E-20261128-000627-00ed437"                      # pair reading of the G3 baseline (pairs.json)
+G3PAIRS = "E-20261201-134431-f4001b0"                      # statistics on 128 pairs: pairs/, level2/, r39/ (g3/JOURNAL.md entry 21)
+G3A4 = "E-20261201-164232-8de7071"                         # A4 state at N_f and the A8 record (g3/JOURNAL.md entry 22)
 G3C = "E-20261126-115943-32970f2"        # G3-C reading (g3c.json)
 G3R = "E-20261126-120438-9d48377"        # G3-R reading (g3r.json)
 
@@ -206,6 +208,9 @@ ROWS = [
     ("One-point statistics", "Paper II, Fig. 2 read off (SR bands of dphi/phi_b)", "q", (RES, 86, "about 1.0e-6"), None, V("yes", 80, "31 and 34", "own read-off")),
     ("One-point statistics", "SR amplitude factor, Paper II over ours", "q", (RES, 86, "3.5: P1's 68 per cent bands", "about 3.5"), None, V("yes", 58, "my value is about 3.5", "about 3.5")),
     ("One-point statistics", "USR amplitude factor, Paper II over ours", "q", (RES, 122, "by a factor 2.3 to 4"), None, V("yes", 58, "CONFIRMED at its upper end", "upper end")),
+    ("One-point statistics", "Amplitude factor where many modes contribute, pixel readings (second check)", "q", (AUD, 29, "3.92-4.05 (late USR) and 3.86-3.92", "3.86 to 4.05"), None, NONE),
+    ("One-point statistics", "Printed real-space prefactor of the cited draw recipe over the spectrum's normalization", "q", (AUD, 18, "(2pi)^{3/4} = 3.969 per order", "(2 pi)^(3/4) = 3.969 per order"), None, NONE),
+    ("One-point statistics", "Lattice draw with that prefactor (64^3, 8 seeds): amplitude, variance over target", "x", ("E-20261201-144208-d15fac1", "results.json", lambda d: "{:.4f}; {:.2f} +- {:.2f}".format(d["results"][1]["draws"]["881"]["A_over_correct"], d["results"][1]["draws"]["881"]["var_over_target_mean"], d["results"][1]["draws"]["881"]["var_over_target_sem"])), None, NONE),
     ("One-point statistics", "Paper II, Fig. 4 read off: 100 per cent band of R^NR", "q", (RES, 125, "about 18"), None, V("yes", 80, "31 and 34", "own read-off")),
     ("One-point statistics", "Paper II: furthest outliers of R^NR", "p", ("II", 534, r"values of $\sim 10$ for the furthest outliers"), None, V("quote", 93, "from P1's own Fig. 4 (full band about +-18)", "its Fig. 4: about 18")),
     # --- constraints
@@ -219,6 +224,7 @@ ROWS = [
     ("Constraints", "USR: largest record mean of |M|/[M] (256^3)", "q", (RES, 326, "2.519e-2"), None, V("yes", 81, "43 (2.519e-2)")),
     ("Constraints", "Paper II: Hamiltonian violation", "p", ("II", 539, r"($\sim 10^{-10}$)"), None, QP),
     ("Constraints", "Paper II, Fig. 8a read off: SR plateau of <|H|/[H]>", "q", (RES, 219, "about 2e-11"), None, V("rerun", 97, "45, 46")),
+    ("Constraints", "SR plateau at (2 pi)^(3/4) times our amplitude, 64^3: Paper II over Z4c; over BSSN (second check)", "q", (AUD, 37, "Z4c 8.4e-12 (P1 2.4 times above), BSSN 2.8e-11 (P1 1.4 times below)", "2.4; 1/1.4"), None, NONE),
     ("Constraints", "Momentum constraint second order from (cells per shortest wavelength)", "q", ("tracks/E-stoch-inf/a4res/README.md", 85, "at least 12.8 cells"), None, V("rerun", 97, "45, 46")),
     ("Per-cell constraints", "USR, per cell (256^3): largest 99.5th percentile of |H|/[H] over the dumps", "j", ("fig4_usr_contrast.json", "pct_H_p99_max"), "{:.1e}", V("rerun", 96, "42 (my subset of dumps gives 1.98e-11")),
     ("Per-cell constraints", "SR, per cell (256^3): 99.5th percentile of |H|/[H] on the entry plateau, lowest and highest", "jd", ("fig2_sr_contrast.json", lambda d: ", ".join("{:.2e}".format(f(win(d, "pct_H", "p995", 0.75, 3.2))) for f in (min, max))), None, JOINED),
@@ -334,21 +340,26 @@ ROWS = [
     ("Ultra-slow-roll criteria", "Common mode at N_f: lambda = 1/2 and 1/4 (256^3)", "x", (G2Q, "judge_q.json", lambda d: "{:.3e}, {:.3e}".format(d["Q_b"]["common_mode_end_half"], d["Q_b"]["common_mode_end_quarter"])), None, G("yes", 114, "-4.107e-5, -9.87e-6, -2.07e-6", "-9.87e-6, -2.07e-6")),
     ("Ultra-slow-roll criteria", "Slice of Fig. mosaic: rms and largest R^NR over the lattice at N_f (first seed, lambda = 1)", "g", ("fig_g2_mosaic.json", lambda d: "{:.5f}, {:.3f}".format(d["rms_R"], d["max_R"])), None, NONE),
     # G3 package: tail statistics (scope 4d with its amendments); pair reading G3PAIRS, constraint G3C, resolution G3R
-    ("Tail statistics", "Pairs read (mirrored, both boxes healthy) and boxes", "x", (G3PAIRS, "pairs.json", lambda d: "{} pairs, {} boxes".format(d["n_pairs"], 2 * d["n_pairs"])), None, NONE),
-    ("Tail statistics", "Variance of zeta over the reference variance, minus one, with its standard error", "x", (G3PAIRS, "pairs.json", lambda d: "{:.2e} +- {:.1e} ({:.1f} s.e.)".format(d["V"]["ratio_minus_1"], d["V"]["se"], d["V"]["n_se"])), None, NONE),
-    ("Tail statistics", "Variance of zeta over the lattice sum; reference variance over the lattice sum", "x", (G3PAIRS, "pairs.json", lambda d: "{:.5f} +- {:.5f}; {:.5f} +- {:.5f}".format(d["V"]["nr_var_over_lattice"], d["V"]["nr_var_over_lattice_se"], *d["V"]["ref_var_over_lattice"])), None, NONE),
-    ("Tail statistics", "Skewness of zeta: lattice, one patch, difference in combined s.e.", "x", (G3PAIRS, "pairs.json", lambda d: "{:.5f} +- {:.5f}; {:.5f} +- {:.5f}; {:.1f}".format(d["T"]["skew"]["nr"], d["T"]["skew"]["nr_se"], d["T"]["skew"]["ref"], d["T"]["skew"]["ref_se"], d["T"]["skew"]["n_se"])), None, NONE),
-    ("Tail statistics", "Excess kurtosis of zeta: lattice, one patch, difference in combined s.e.", "x", (G3PAIRS, "pairs.json", lambda d: "{:.4f} +- {:.4f}; {:.4f} +- {:.4f}; {:.1f}".format(d["T"]["exkurt"]["nr"], d["T"]["exkurt"]["nr_se"], d["T"]["exkurt"]["ref"], d["T"]["exkurt"]["ref_se"], d["T"]["exkurt"]["n_se"])), None, NONE),
-    ("Tail statistics", "F_+(3) and F_-(3) over the Gaussian Q(3), own width: lattice; one patch", "x", (G3PAIRS, "pairs.json", lambda d: "{:.3f}, {:.3f}; {:.3f}, {:.3f}".format(d["T"]["Fp3"]["nr_Q"], d["T"]["Fm3"]["nr_Q"], d["T"]["Fp3"]["ref_Q"], d["T"]["Fm3"]["ref_Q"])), None, NONE),
-    ("Tail statistics", "F_+(3), F_-(3): lattice over one patch minus one, in combined s.e.", "x", (G3PAIRS, "pairs.json", lambda d: "{:.1f}, {:.1f}".format(d["T"]["Fp3"]["n_se"], d["T"]["Fm3"]["n_se"])), None, NONE),
-    ("Tail statistics", "F_+(4) and F_-(4) over Q(4), own width: lattice; one patch (importance sampled)", "x", (G3PAIRS, "pairs.json", lambda d: "{:.3f}, {:.3f}; {:.3f}, {:.3f}".format(d["T"]["Fp4"]["nr_Q"], d["T"]["Fm4"]["nr_Q"], d["T"]["Fp4"]["ref_Q"], d["T"]["Fm4"]["ref_Q"])), None, NONE),
-    ("Tail statistics", "F_+(4), F_-(4): difference in combined s.e.", "x", (G3PAIRS, "pairs.json", lambda d: "{:.1f}, {:.1f}".format(d["T"]["Fp4"]["n_se"], d["T"]["Fm4"]["n_se"])), None, NONE),
-    ("Tail statistics", "Asymmetry A(3): lattice, one patch, difference in combined s.e.", "x", (G3PAIRS, "pairs.json", lambda d: "{:.4f} +- {:.4f}; {:.4f} +- {:.4f}; {:.1f}".format(d["T"]["A3"]["nr"], d["T"]["A3"]["nr_se"], d["T"]["A3"]["ref"], d["T"]["A3"]["ref_se"], d["T"]["A3"]["n_se"])), None, NONE),
-    ("Tail statistics", "Asymmetry A(4): lattice, one patch, difference in combined s.e.", "x", (G3PAIRS, "pairs.json", lambda d: "{:.3f} +- {:.3f}; {:.4f} +- {:.4f}; {:.1f}".format(d["T"]["A4"]["nr"], d["T"]["A4"]["nr_se"], d["T"]["A4"]["ref"], d["T"]["A4"]["ref_se"], d["T"]["A4"]["n_se"])), None, NONE),
-    ("Tail statistics", "Skewness of R^NR (pair mean) and its s.e.", "x", (G3PAIRS, "pairs.json", lambda d: "{:.5f} +- {:.5f}".format(d["nr"]["R_skew"][0], d["nr"]["R_skew"][1])), None, NONE),
-    ("Tail statistics", "Standard error of the skewness of zeta: single boxes over pairs (mirroring gain)", "x", (G3PAIRS, "pairs.json", lambda d: "{:.1f}".format(d["mirror"]["gain"])), None, NONE),
-    ("Tail statistics", "Even part per pair: quadratic coefficient a of zeta and of R^NR (mean, pair-to-pair sd)", "x", (G3PAIRS, "pairs.json", lambda d: "{:.3e} (sd {:.1e}); {:.2e} (sd {:.1e})".format(d["A5"]["a_zeta"][0], d["A5"]["a_zeta"][2], d["A5"]["a_R"][0], d["A5"]["a_R"][2])), None, NONE),
-    ("Tail statistics", "Even part per pair: F_+(3) of the + box minus F_-(3) of the - box, over Q(3)", "x", (G3PAIRS, "pairs.json", lambda d: "{:.3f} +- {:.3f}".format(*d["A5"]["Fp_plus_minus_Fm_minus_3_Q"][:2])), None, NONE),
+    ("Tail statistics", "Pairs read (mirrored, both boxes healthy) and boxes", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{} pairs, {} boxes".format(d["n_pairs"], 2 * d["n_pairs"])), None, NONE),
+    ("Tail statistics", "Variance of zeta over the reference variance, minus one, with its standard error", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.2e} +- {:.1e} ({:.1f} s.e.)".format(d["V"]["ratio_minus_1"], d["V"]["se"], d["V"]["n_se"])), None, NONE),
+    ("Tail statistics", "Variance of zeta over the lattice sum; reference variance over the lattice sum", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.5f} +- {:.5f}; {:.5f} +- {:.5f}".format(d["V"]["nr_var_over_lattice"], d["V"]["nr_var_over_lattice_se"], *d["V"]["ref_var_over_lattice"])), None, NONE),
+    ("Tail statistics", "Skewness of zeta: lattice, one patch, difference in combined s.e.", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.5f} +- {:.5f}; {:.5f} +- {:.5f}; {:.1f}".format(d["T"]["skew"]["nr"], d["T"]["skew"]["nr_se"], d["T"]["skew"]["ref"], d["T"]["skew"]["ref_se"], d["T"]["skew"]["n_se"])), None, NONE),
+    ("Tail statistics", "Excess kurtosis of zeta: lattice, one patch, difference in combined s.e.", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.4f} +- {:.4f}; {:.4f} +- {:.4f}; {:.1f}".format(d["T"]["exkurt"]["nr"], d["T"]["exkurt"]["nr_se"], d["T"]["exkurt"]["ref"], d["T"]["exkurt"]["ref_se"], d["T"]["exkurt"]["n_se"])), None, NONE),
+    ("Tail statistics", "F_+(3) and F_-(3) over the Gaussian Q(3), own width: lattice; one patch", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.3f}, {:.3f}; {:.3f}, {:.3f}".format(d["T"]["Fp3"]["nr_Q"], d["T"]["Fm3"]["nr_Q"], d["T"]["Fp3"]["ref_Q"], d["T"]["Fm3"]["ref_Q"])), None, NONE),
+    ("Tail statistics", "F_+(3), F_-(3): lattice over one patch minus one, in combined s.e.", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.1f}, {:.1f}".format(d["T"]["Fp3"]["n_se"], d["T"]["Fm3"]["n_se"])), None, NONE),
+    ("Tail statistics", "F_+(4) and F_-(4) over Q(4), own width: lattice; one patch (importance sampled)", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.3f}, {:.3f}; {:.3f}, {:.3f}".format(d["T"]["Fp4"]["nr_Q"], d["T"]["Fm4"]["nr_Q"], d["T"]["Fp4"]["ref_Q"], d["T"]["Fm4"]["ref_Q"])), None, NONE),
+    ("Tail statistics", "F_+(4), F_-(4): difference in combined s.e.", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.1f}, {:.1f}".format(d["T"]["Fp4"]["n_se"], d["T"]["Fm4"]["n_se"])), None, NONE),
+    ("Tail statistics", "Asymmetry A(3): lattice, one patch, difference in combined s.e.", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.4f} +- {:.4f}; {:.4f} +- {:.4f}; {:.1f}".format(d["T"]["A3"]["nr"], d["T"]["A3"]["nr_se"], d["T"]["A3"]["ref"], d["T"]["A3"]["ref_se"], d["T"]["A3"]["n_se"])), None, NONE),
+    ("Tail statistics", "Asymmetry A(4): lattice, one patch, difference in combined s.e.", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.3f} +- {:.3f}; {:.4f} +- {:.4f}; {:.1f}".format(d["T"]["A4"]["nr"], d["T"]["A4"]["nr_se"], d["T"]["A4"]["ref"], d["T"]["A4"]["ref_se"], d["T"]["A4"]["n_se"])), None, NONE),
+    ("Tail statistics", "Skewness of R^NR (pair mean) and its s.e.", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.5f} +- {:.5f}".format(d["nr"]["R_skew"][0], d["nr"]["R_skew"][1])), None, NONE),
+    ("Tail statistics", "Standard error of the skewness of zeta: single boxes over pairs (mirroring gain)", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.1f}".format(d["mirror"]["gain"])), None, NONE),
+    ("Tail statistics", "Even part per pair: quadratic coefficient a of zeta and of R^NR (mean, pair-to-pair sd)", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.3e} (sd {:.1e}); {:.2e} (sd {:.1e})".format(d["A5"]["a_zeta"][0], d["A5"]["a_zeta"][2], d["A5"]["a_R"][0], d["A5"]["a_R"][2])), None, NONE),
+    ("Tail statistics", "Even part per pair: F_+(3) of the + box minus F_-(3) of the - box, over Q(3)", "x", (G3PAIRS, "pairs/pairs.json", lambda d: "{:.3f} +- {:.3f}".format(*d["A5"]["Fp_plus_minus_Fm_minus_3_Q"][:2])), None, NONE),
+    ("Tail statistics", "One patch, same random numbers: variance change from sigma = 0.01 to 0.1 over the lattice sum", "x", (G3PAIRS, "r39/r39.json", lambda d: "{:+.5f} +- {:.5f} ({:.1f} paired s.e.); skewness {:+.5f} +- {:.5f}".format(d["reading"]["D"], d["reading"]["D_se"], d["reading"]["D_nse"], d["variants"]["s0.1_lattice"]["paired_dskew"], d["variants"]["s0.1_lattice"]["paired_dskew_se"])), None, NONE),
+    ("Tail statistics", "Level 2 minus level 0, 16 pairs: relative variance change; skewness change of zeta", "x", (G3PAIRS, "level2/level2.json", lambda d: "{:+.2e}; {:+.2e} +- {:.1e}".format(d["paired"]["var"]["rel_mean_diff"], d["paired"]["zeta_skew"]["mean_diff"], d["paired"]["zeta_skew"]["se_diff"])), None, NONE),
+    ("Tail statistics", "A4: box variance of dphi and of dvarpi at N_f over the one-patch state, minus one", "x", (G3A4, "a4.json", lambda d: "{:+.5f} +- {:.5f}; {:+.5f} +- {:.5f}".format(d["compare"]["phi_var_ratio_m1"][0], d["compare"]["phi_var_ratio_m1"][1], d["compare"]["varpi_var_ratio_m1"][0], d["compare"]["varpi_var_ratio_m1"][1])), None, NONE),
+    ("Tail statistics", "A4: skewness of dphi and dvarpi, box minus one patch, in combined s.e.", "x", (G3A4, "a4.json", lambda d: "{:+.4f} ({:+.1f}); {:+.4f} ({:+.1f})".format(d["compare"]["phi_skew_diff"][0], d["compare"]["phi_skew_diff"][2], d["compare"]["varpi_skew_diff"][0], d["compare"]["varpi_skew_diff"][2])), None, NONE),
+    ("Tail statistics", "A8 (K-driven lapse, two boxes): rms(alpha - 1) at N_f; rms H int(alpha - 1)dt over sigma_lin", "x", (G3A4, "a4.json", lambda d: "; ".join("{:.1e}, {:.1e}".format(k["rms_alpha_m1"], k["rms_HintA_nomean_over_sigma"]) for k in d["a8"])), None, NONE),
     ("Tail statistics", "Constraints, three amplitudes: largest |factor - 4| over the judged records, H and M", "x", (G3C, "g3c.json", lambda d: "{:.1e}, {:.1e}".format(max(d["verdict"]["H"]["f_a"]["max_dev"], d["verdict"]["H"]["f_b"]["max_dev"]), max(d["verdict"]["M"]["f_a"]["max_dev"], d["verdict"]["M"]["f_b"]["max_dev"]))), None, NONE),
     ("Tail statistics", "Resolution 128 to 160: factor of the largest departure of the first-order part; median per-mode ratio", "x", (G3R, "g3r.json", lambda d: "{:.2f}; {:.2f}".format(d["L"]["factor_max"], d["L"]["median_of_ratio"])), None, NONE),
 ]
