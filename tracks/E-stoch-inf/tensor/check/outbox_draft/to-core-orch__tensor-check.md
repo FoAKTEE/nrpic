@@ -30,9 +30,11 @@ even part 5.8e-8 (TESTS assumed 1e-10; h^2/R ~ 2e-7); T9(c) on 32^3: H 7.85, M 2
 excess being the diagnostic's stencil residual within 5.4e-4. Dated amendments A1-A7 are proposed to the lead in
 CHECK.md; TESTS.md is unchanged until the lead accepts them.
 
-Open points core asked about: (a) the remaining odd part of M_i is rounding (amplitude pair; mesh pair in
-CHECK.md); its relative size grows to 1e-4 by t = 8.5 only because At decays, so "1.5e-8 of rms(At)/dx" is better
-stated as an absolute floor (1e-15 to 2e-14). (b) The TT part of scalar-only runs is both: second order (s^4 in
-power) at |n|^2 <= 4 and early, first-order leakage of the scalar part (s^2) at the other shells, which carries
-the box total (share 1.25e-9 at both amplitudes on 32^3). (c) Minor: the record's W (and the slice's W) loses up
+Open points core asked about: (a) the remaining odd part of M_i is rounding: the same absolute rms at s = 1
+and s = 1e-3, and 5-6 times larger on 64^3 than on 32^3 (a truncation term would fall by about 64); its relative
+size grows to 1e-4 by t = 8.5 only because At decays, so "1.5e-8 of rms(At)/dx" is better stated as an absolute
+floor (1e-15 to 2e-14 on 32^3). (b) The TT part of scalar-only runs is both: a second-order, scalar-induced part
+(s^4 in power) that is the same on 32^3 and 64^3 and dominates early, at |n|^2 <= 8 and on the axis and diagonal
+shells; and a first-order leakage (s^2) from the direction mismatch of the stencils at the off-axis shells, which
+carries the box total on 32^3 (share 1.25e-9) and falls by up to 1000 on 64^3. (c) Minor: the record's W (and the slice's W) loses up
 to 2.2e-8 relative where W ~ 1e-9 ((1 + tanh x)/2); harmless, not a blocker.

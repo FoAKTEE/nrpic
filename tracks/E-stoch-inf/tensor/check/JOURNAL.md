@@ -388,3 +388,14 @@ SA_32's last dump, t = 8.5, beside SA_64's, t = 3.0; the per-shell ratios below 
 - P1_64 against my lattice reference (T2-type on 64^3): e = 3.7e-6 at most (5.9e-5 on 32^3: a factor 16 for a step
   half as large, fourth order), against the continuum 6.7e-6 (my reference: 5.6e-6 at t = 8.5); box variance over the
   realisation's lattice sum 2.0e-6; det and trace 1.3e-15, 8.9e-16.
+
+## entry-12 (2026-12-01 08:31 PST, helper tensor/check): close of the package
+
+Done: T0-T7, T10 run and judged on processors (CHECK.md), T9(b, c) on processors with the inflection deck at 32^3,
+items (2) and (3a)-(3c), amendments A1-A7 proposed, stage/G2T/CHECK_VERDICTS.md, the outbox draft to core and orch.
+Verdict: blocking for release core-v0.11: none (processor build).
+Pending: card entry q0137 (run E-20261201-153921-9bc2b1f, job 6006, pending in Slurm at 07:58; SR128T, USR128T, USR128S;
+predictions entry 5); it was dispatched before core's q0136, so it runs on a card build that core has not yet
+judged. Not done: T8, T9(a, d) readings (need q0137; T9(d) needs 256^3); the s^2 scaling of T5's even part (a
+scalar + tensor pair at half amplitude); a comparison of the scalar sector of BE with SB. Card time charged by this
+package so far: 0 (q0137 not started). Processor time: about 7 core-hours (lists A-F) plus analyses.
