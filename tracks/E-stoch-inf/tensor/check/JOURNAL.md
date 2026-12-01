@@ -374,8 +374,9 @@ SA_32's last dump, t = 8.5, beside SA_64's, t = 3.0; the per-shell ratios below 
   times larger on 64^3 at t = 3), and so does the remainder O[H] - R_lin (5.8e-15 against 2.3e-15). A first-order
   truncation term of the sixth-order stencils would fall by about 2^6 = 64; rounding passed through derivative
   operators grows as 1/dx to 1/dx^2. Together with the amplitude pair: **the remaining odd part of M_i is rounding, not
-  a first-order term [VERIFIED by amplitude and mesh]**. The prediction of entry 4 ("rounding; within a factor 3 of
-  32^3 on 64^3") holds for the cause and FAILED for the size on the finer mesh (factor 5-6, not < 3).
+  a first-order term [VERIFIED by amplitude and mesh]**. Entry 4 predicted rounding and wrote that rounding "does not
+  fall"; the cause holds, the picture of a mesh-independent floor FAILED: the floor grows by a factor 5-6 on the finer
+  mesh (written here as found, after the run).
 - **(3b) mesh**: the TT share of the power of gt - delta in the scalar-only run is the same on 64^3 and 32^3 while the
   second-order part dominates (1.13e-12 / 1.07e-12 at t = 0.27, 2.94e-12 / 2.99e-12 at t = 1.25) and falls with
   resolution once the leakage dominates on 32^3 (3.96e-12 / 8.9e-11 at t = 2.26, 4.6e-12 / 1.5e-10 at t = 2.8). Per shell
