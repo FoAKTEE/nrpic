@@ -1,0 +1,3 @@
+# smoke: S2 deck to t = 0.5 (dumps at 0 and 0.5), mode scale +1 and -1
+S2p mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput time/tlim=0.5 scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt
+S2m mf tracks/E-stoch-inf/future/mf_check/inputs/S2.athinput time/tlim=0.5 scalar_field/noise_mode_scale=-1.0 scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/S2_modes.txt
