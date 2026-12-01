@@ -1,0 +1,25 @@
+{
+ "name": "53 (2026-12-01, G3 verifier and G2T gate review)",
+ "what": "fresh verifier of Track E's gate G3; independent gate review of the tensor addendum G2T",
+ "note": "Release core-v0.11 is on main (tensor stochastic sources of inflation). Rulings: coord/DECISIONS/0057 to 0064 (0064 is new: its items 2 and 3 are the reason for this round). Two independent sessions work in Track E's worktree at the same time, each in its own directory: commit your own files path-limited, early and often (if the index is locked, wait and retry), leave no untracked file outside scratch/E-stoch-inf/, do not touch the lead's files (STATUS, HANDOFF, JOURNAL of the track) or the other session's directory. You produced nothing of what you check: work from the artefacts. DISK: /data has about 6.5 TB free; your runs write little; delete nothing. Sessions do not publish artifacts. Prediction before every run; figures made by registered scripts and looked at; every number with its run id; at most 6 cores; no card runs. For the gate reviewer of G2T: this is the ADDENDUM to gate G2 for the tensor stochastic sources (decision 0057 item 5(c)), not a gate of the charter's table: its criteria are tracks/E-stoch-inf/stage/G2T/CRITERIA.md (with the verdicts of the checker and of the fresh verifier), tensor/spec/TESTS.md with its dated amendments A1 to A10, the check tensor/check/CHECK.md, the verifier stage/G2T/verifier/VERIFIER.md, the release file tracks/core/RELEASE-v0.11.md and decisions 0060, 0063, 0064 item 2; there may be no tag pattern for it and nrpic-stage may not know the name G2T: if a tool refuses the name, say so and review from the files. Judge in particular: whether the amendments made after the results were known are marked as such and the earlier wording stands as failed; whether the claim list (first-order statements only; no second-order tensor result; no constraint preservation at second order) is what the evidence supports; what must be true before a non-linear tensor result is stated.",
+ "stages": [
+  [
+   0,
+   1
+  ]
+ ],
+ "items": [
+  {
+   "type": "task",
+   "owner": "E-stoch-inf",
+   "key": "stage/G3/verifier",
+   "title": "fresh verifier of gate G3 of Track E (non-Gaussian statistics of the curvature perturbation in ultra slow roll)",
+   "task": "Fresh verifier of gate G3 of Track E (decisions 0016 and 0061 item 6), before its independent gate review. About two hours, processors only. You are a helper (commit path-limited under stage/G3/verifier/, do not push). Start from tracks/E-stoch-inf/stage/G3/VERIFIER_LIST.md, stage/G3/EVIDENCE.md, CHECKLIST.md, OPEN.md and the scope SCOPE section 4d with its amendments A1 to A14. With a reader of YOUR OWN for the dumps and the saved fields, tested on an analytic field before use (not the track's read_pilot.py, pairs_g3.py or zeta_table.py; compare with them at the end), predictions first: (1) recompute from the saved fields and the reference samples: item (T) (skewness, kurtosis, the tail fractions F_pm(3), F_pm(4), the asymmetries) on the 128 baseline pairs with their errors; item (V), the variance difference (+0.30 +- 0.06 per cent, failed as written) and the test R39 that places it within the reference's own dependence on the coarse-graining (0.315 +- 0.018 per cent): is the pairing right, are the errors right, could R39 have come out otherwise; A4 (the excess is in the lattice state at the final time, in field and momentum alike); level 2 against level 0 on the 16 pairs. (2) Repeat the map from the lattice fields to the curvature perturbation (the table map) on a second member with your own implementation. (3) Read Table XVII of the working note against your numbers: every entry reproduced / reproduced with another number / not reproduced. (4) What the package may claim and what not: which statements rest on one seed set, one mesh, one box; whether 'agrees' statements carry their error; whether the failed criterion is stated as failed. Write stage/G3/verifier/VERIFIER.md with your verdict per item beside the lead's and what the gate reviewer should open first. README, JOURNAL, registered runs, commit."
+  },
+  {
+   "type": "gate",
+   "owner": "E-stoch-inf",
+   "gate": "G2T"
+  }
+ ]
+}
