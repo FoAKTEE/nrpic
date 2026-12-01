@@ -386,3 +386,20 @@ It claims the collisionless bracket of the b = 0.1 family at N = 1e6 with seeds 
 f_BH(Kn) for one model on each side with the errors of section 4. It does not claim real-core
 Knudsen numbers (twelve to twenty orders below, note Sec. I), a located threshold inside the
 bracket, or convergence of a collapse time in the mesh.
+
+## 0c. Amended 2026-12-01 (batch 46): the converged finder grid, K1b in part, the new decks
+
+Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-12-01]
+- Converged grid by the rule of 0b: ntheta 33, lmax 32 (G3A-60, mesh A, 340 M: area mass 0.9982,
+  1.0006, 1.0023 at lmax 28, 32, 36; steps 0.0025, 0.0016; runs C-20261201-125625-4f54979,
+  -130613-5c0c582). The ADM mass of that slice in shells at 100-200 M is 1.0012 (run
+  C-20261201-125719-05de10b; the table's M_ADM = 1 read back at t = 0).
+- K1b, mesh A: 1 - M_irr/M_ADM at t_H + 107 on the converged grid = -0.0006: the step-1a deficit
+  is the finder's grid. Mesh B (q0117): no flow with lmax >= 8 converges (reason 6) at 270 or 290 M
+  (runs C-20261201-125618-d3f9ef5, -123803-2294019); the in-run lmax-4 reading is 0.8722 at t_H +
+  100 (M16.2 refuted). Mesh C: q0123 continues q0116. K1b is open until B is read with a flow that
+  converges (core asked, outbox 20261201T132107Z) and C has ended.
+- trapped_tol: on mesh A the lmax 28-36 surfaces pass 0.05 (residual 0.050, 0.046, 0.041); it stays
+  unset in decks until mesh B is readable (0b).
+- New decks (make_decks_g3d.py): the 0.56 member on mesh B to 800 M and seeds 2, 3 of 0.56 and 0.60
+  on mesh A, finder grid lmax 32 searching every 2 M (a fine-grid search costs host time).

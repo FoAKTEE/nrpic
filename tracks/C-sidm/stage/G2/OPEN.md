@@ -66,3 +66,15 @@ in scope/SCOPE_G3.md section 9 as optional, after the first step.
 | only the pairwise budget closes; count test short by one per cent in two members | section 7: whole-system budget with the measured collisionless drift; count test per member with its window |
 | conductivity runs not re-verifiable | q0092, q0093 above |
 | control collapses shown only as a finite-N effect | section 9 (optional runs) |
+
+## Ruling 0057 item 3 (finder angular grid), checked 2026-12-01 (batch 46)
+
+No number of the signed G2 package is a horizon mass: every collapse time is the alpha_min = 0.3
+lapse marker and no G2 run carried the finder (RERUN.md, C-20261125-160207-05b6db1), so the
+ruling touches none of them. One offline repeat on a G2 restart file (prediction G2.F, JOURNAL
+2026-12-01T12:46Z): N6b344 (C-20261125-224959-d1d4494, y0 0.344, N = 1e6, M/8, core-v0.6 card
+build) at 350 M = t_c + 98, read by the core-v0.10 processor build with the finder added on the
+restart (run C-20261201-130659-3e811b4): a surface meeting the mass rule on every grid, area mass
+0.8797 (ntheta 5, lmax 4), 0.9701 (17, 16), and a trapped surface found at (29, 28): 0.9906 of the
+table's M_ADM, residual 0.049. So the lapse marker of the unstable member has an apparent horizon
+behind it within 100 M [VERIFIED for this member only].

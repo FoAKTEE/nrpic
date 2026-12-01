@@ -570,3 +570,33 @@ What the track does: B1-B3 and S1-S10, N1, N3, N4 answered in SCOPE_G3 section 0
 stays failed as written; K1b, K3b, C1b added before any data they judge; the two members the
 review names are queued (q0116, q0117, priority 2, release core-v0.9 card build); nothing else
 of G3 is queued.
+
+## 22. Batch 46 (2026-12-01 UTC, lead session; no helper package ended): what the lead checked
+
+No helper package of this owner ended since batch 45; this section records what the lead
+checked of its own runs and of the two card chains of batch 45, from their outputs.
+- q0116 (G3M4-60, mesh C, C-20261129-104548-586c485): the chain ended FAILED on its segment cap
+  (MAX_SEGMENTS 1, registered with 0.98 card-hours) at 532.75 M of 600 M; no code failure. Continued
+  in place by a new wrapper (`longruns/scripts/continue_chain.sh`, adapted from Track D's, dry run
+  read) as q0123; q0116 marked done. Not read (not finished).
+- q0117 (G3M16-60, mesh B, C-20261129-140759-a5946b3): closed (3.8783 card-hours, 226 outputs
+  checksummed); g3a_read.py (C-20261201-125629-810b6d6, figure read): collapse, marker 179.96 M,
+  first found 189 M; in-run flow fails (reason 6) from 272 M on.
+- Offline finder (ruling 0057 item 3): mesh A 340 M up to lmax 36 (C-20261201-125625-4f54979,
+  -130613-5c0c582), mesh B 270 and 290 M up to lmax 28 (C-20261201-125618-d3f9ef5,
+  -123803-2294019), G2 restart of N6b344 at 350 M (C-20261201-130659-3e811b4); case a reproduces
+  the in-run rows (2e-7 on B at 290 M, exactly at 270 M; batch 45's f340 to 1e-6 on A). Figure:
+  fig_grid.png of the registered grid_fig.py run (looked at; JOURNAL).
+- ADM mass in shells (C-20261201-125719-05de10b): self-test and t = 0 read back the known masses
+  (psi to 1e-13, flux to 2e-4 after the 1/R extrapolation); fig_adm_shell.png read (its x tick
+  labels at 30 and 40 overlap: cosmetic, to fix with the next use).
+- Not confirmed: the mesh-B horizon on any grid finer than lmax 4 (flow does not converge);
+  whether the area mass at lmax 32-36 over-reads (1.0006, 1.0023 against 1.0012 in shells) by
+  the mesh or by the finder. Wrong in my own predictions: M16.2, OB.3, OA.1 (steps), AD.2 (inner
+  shells, size of the remaining deficit), OB.6 (fine grids fail on B), OA.2 refutation clause met
+  marginally (JOURNAL).
+- Seeds 2 and 3 (C-20261201-124023-f20a6b3, -124029-930d91f): tables byte-identical to seed 1's.
+What the track does: K1 stays failed as written; K1b is read on mesh A only (deficit -0.0006 at
+lmax 32) and stays open for meshes B (no converged flow) and C (q0123 running); in-run grid of
+new decks lmax 32 every 2 M; the mesh-B flow failure and the over-read go to core (outbox
+20261201T132107Z).
