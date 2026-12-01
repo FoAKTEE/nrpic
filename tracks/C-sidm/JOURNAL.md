@@ -1737,3 +1737,26 @@ so the ruling touches none of them. One G2 restart file exists for an offline re
   Refuted: no trapped surface on either grid (then the G2 "collapse" reading of the marker has no
   horizon behind it on this slice), or a restart file of core-v0.6 that the v0.10 build cannot read
   (then recorded, not a failure of G2).
+
+## 2026-12-01T12:58Z  batch 46: outcomes M16.1, M16.2 (q0117 closed), OB.2-OB.3 at 290 M, SD.1, CQ.1 pending
+
+q0117 closed (run C-20261129-140759-a5946b3, 5 jobs, 3.8783 card-hours, 226 outputs checksummed).
+Reader g3a_read.py, run C-20261201-125629-810b6d6 (fig_g3a.png looked at: mesh B's lapse falls
+about 45 M earlier; its in-run M_irr curve rises faster and levels at 0.87, below mesh A's 0.886;
+its residual rises to 0.15 after 300 M):
+- M16.1 HOLDS: G3M16-60 collapses; marker t_c = 179.96 M (A: 224.79), in [170, 224]; first found
+  189.0 M, five in a row (H1); 83 found in a row to 271 M.
+- M16.2 REFUTED (as the review words it, and my weaker number too): in-run (ntheta 5, lmax 4)
+  M_irr/M_ADM at t_H + 100 = 0.8722 (deficit 0.128; A 0.114; required <= 0.6 x 0.114 = 0.068);
+  median residual 0.0764 below A's 0.0835 (that half holds). From 272 M the in-run flow ends
+  with reason 6 (iteration limit, mass rule not met) at 317 of 328 searches: on mesh B the
+  default-grid reading after t_H + 83 is not a converged surface. Consequence named in SCOPE_G3
+  0b ("M_irr is not used for any number of G3; the deficit goes to core"): applies to the in-run
+  default grid; K1b (converged grid) is judged separately.
+- OB.2 HOLDS at 290 M (unconverged flows, reason 6 at every grid): area mass 0.8725 (lmax 4),
+  0.9005 (8), 0.9276 (12), 0.9383 (16), 0.9543 (20), 0.9542 (24), 0.9592 (28); lmax 16 - 4 = 0.066.
+- OB.3 REFUTED: residual (column 16) at lmax >= 12 is 0.142, 0.130, 0.117, ... above 0.050, but on
+  surfaces whose flow did not converge, so it does not measure the slice.
+- SD.1 HOLDS: the tables of seeds 2 and 3 are byte-identical to seed 1's for both tags; sum m
+  identical (1.036236); the table constraint sum differs by 1e-5 relative (runs
+  C-20261201-124023-f20a6b3, C-20261201-124029-930d91f).
