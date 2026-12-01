@@ -133,3 +133,37 @@ h'' + (4/tau) h' + k^2 h = k^2 h_qs(tau) from h = h' = 0 at tau0 = 2.
   GR band (B3.2) is not a first-order leak of the scalar sector; whether the GR band follows the
   wave reference is read against R^{N,wave} below. The driver pair (gd1 against S-a) is read when
   S-a has run.
+
+## 2026-12-01 05:05 PST: outcomes W1-W3 of R^{N,wave} (B-20261201-124716-b4fcace, newton_wave.png looked at); prediction G-early
+
+Rows (a: R^{N,wave}, R^{N,qs}): 4: -0.208, -0.002; 8: +0.013, -0.004; 16: -0.002, -0.010;
+25: -0.035, -0.001; 32: -0.004, +0.005; 49: +0.164, +0.010; 66: +0.050, +0.009. Snapshots 340
+(0.014, t <= 21.19) and 233 (0.028, t <= 14.5).
+- W1 HOLDS: R^{N,qs} reproduces K5b within 0.002 (largest at a = 49, 66: +0.010, +0.009 against
+  +0.012, +0.011).
+- W2 REFUTED: R^{N,wave}(16) = -0.002, not within +0.06 to +0.20 (refutation bound +0.03). The
+  constant-source transient's +0.158 of batch 45 is not in the wave reference built from the
+  code's own source sequence. Candidate cause [JUDGEMENT, from the numbers, no separate run]: the
+  batch-45 model put the whole of shell n at |k| = n k_f (check_b123.hlin_exact(n, tau)), so in
+  shell 1 the twelve off-axis modes at |k| = sqrt(2) k_f were given the phase of the six axis
+  modes; per mode the transients of shell 1 have different phases and their power-weighted ratio
+  is 0.967 (0.028 at a = 16) and 0.954 (0.014 at a = 32), so they cancel in R_rel. The same shell
+  approximation that biased the files' form (A1, q) biased the transient model.
+- W3 REFUTED at a = 49: |R^{N,wave} - R^{N,qs}| = 0.154 (bound 0.05); at a = 66 it is 0.041 (fails
+  0.03, not refuted). The wave part does not decay after shell crossing: when the source changes
+  on the light-crossing time of shell 1 (halo formation of 0.028 near a = 49), the strain lags it;
+  per shell, shell 1 of 0.028 carries wave/qs = 1.269 at a = 49 against 1.061 for 0.014 at a = 98.
+- What this means for the science question [JUDGEMENT, to be confirmed by a second reader]: the
+  GR excess R_rel = +0.179 at a = 49 (batch 45, B-20261129-085800-8eb4cc6, members mixed in the
+  shift) is matched by Newtonian sources propagated by the linear tensor equation, +0.164; the
+  differences Delta R^{wave} = R^GR - R^{N,wave} are -0.001, +0.061, -0.021, +0.015, -0.027 at
+  a = 16, 25, 32, 49, 66 (a = 16 and 25 use the zero-shift 0.028 member, a >= 32 the member in the
+  driver from t = 8). So the candidate departure at a = 49 is a propagation (wave) effect present
+  in Newtonian gravity, not a relativistic correction to the source; A3's reference for Delta R
+  must be R^{N,wave}, not R^{N,qs}.
+- G-early (prediction, before the run `read_step1.py step1`, which now also reads the zero-shift GR
+  pair zs1/s028_zs at a = 4-25): the GR R_rel of the zero-shift pair follows R^{N,wave}: at a = 4
+  within [-0.26, -0.16] (R^{N,wave} = -0.208) and at a = 8, 16 within 0.03 of +0.013, -0.002.
+  REFUTED if |R^GR(4) - R^{N,wave}(4)| > 0.10: then the GR early band does not follow the
+  Newtonian-sourced wave equation from zero data, and R^{N,wave} is not the reference for
+  conformally flat GR data.

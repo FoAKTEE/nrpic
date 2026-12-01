@@ -260,7 +260,8 @@ def run_step1(out, npr):
     avail = {m: bool(index(DIRS[m])) for m in DIRS}
     plan, need = [], []
     # R_rel pairs (raw): (0.028 member at a, 0.014 member at 2a)
-    rpairs = {"eta1": ("Sa", "gd1"), "eta2": ("Sc", "Sb"), "old (zs to 25, driver from t=8)": None}
+    rpairs = {"eta1": ("Sa", "gd1"), "eta2": ("Sc", "Sb"), "zero shift": ("s028_zs", "zs1"),
+              "old (zs to 25, driver from t=8)": None}
     for e in RREL_EPOCHS:
         for name, pr in rpairs.items():
             if pr is None or not (avail[pr[0]] and avail[pr[1]]):
@@ -331,9 +332,12 @@ def run_step1(out, npr):
     ax[0].plot(list(old), list(old.values()), "x", c="0.4", ms=8, label="batch 45 (zs to 25, driver from t = 8)")
     newt = {4.0: -0.002, 8.0: -0.003, 16.0: -0.010, 25.0: -0.001, 32.0: 0.005, 49.0: 0.012, 66.0: 0.011}
     ax[0].plot(list(newt), list(newt.values()), "k:", label=r"$R^N_{\rm rel}$ (quasi-static Newtonian pair)")
-    for name, mk in (("eta1", "o-"), ("eta2", "s--")):
+    for name, mk, lab in (("eta1", "o-", r"$\eta$ = 1"), ("eta2", "s--", r"$\eta$ = 2"),
+                          ("zero shift", "d-.", "zero shift (zs1, s028_zs)")):
         rr = res["R_rel"].get(name, [])
-        ax[0].plot([x["a"] for x in rr], [x["R_rel"] for x in rr], mk, label=rf"$\eta$ = {name[-1]}")
+        ax[0].plot([x["a"] for x in rr], [x["R_rel"] for x in rr], mk, label=lab)
+    wv = {4.0: -0.208, 8.0: 0.013, 16.0: -0.002, 25.0: -0.035, 32.0: -0.004, 49.0: 0.164, 66.0: 0.050}
+    ax[0].plot(list(wv), list(wv.values()), "--", c="0.5", label=r"$R^{N,\rm wave}$ (B-20261201-124716-b4fcace)")
     ax[0].axhline(0, c="k", lw=0.6)
     ax[0].set_xscale("log")
     ax[0].set_xlabel("a (0.028 member; 0.014 at 2a)")
