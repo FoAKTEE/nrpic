@@ -1760,3 +1760,34 @@ its residual rises to 0.15 after 300 M):
 - SD.1 HOLDS: the tables of seeds 2 and 3 are byte-identical to seed 1's for both tags; sum m
   identical (1.036236); the table constraint sum differs by 1e-5 relative (runs
   C-20261201-124023-f20a6b3, C-20261201-124029-930d91f).
+
+## 2026-12-01T13:07Z  batch 46: outcomes OA.0, OA.1, AD.0-AD.2; prediction OA.2 (lmax 32, 36)
+
+Mesh A, G3A-60 restart at 340 M (run C-20261201-125625-4f54979; ntheta = lmax + 1, scan,
+trapped_tol 0.05): area mass lmax 16 0.977298, 20 0.985983, 24 0.993314, 28 0.998190; column 16
+0.0573, 0.0556, 0.0531, 0.0499; lmax 16-24 end with reason 7, lmax 28 is FOUND (passes 0.05 at
+0.04995, 102 iterations). Mean radius 1.362, 1.392, 1.417, 1.433.
+- OA.0 HOLDS: lmax 16 gives 0.977298 against batch 45's f340 0.97730 (core-v0.10 processor build).
+- OA.1 lmax 20 in [0.979, 0.986] HOLDS (0.98598, at the edge); |m(24) - m(20)| = 0.0073 > 0.004 and
+  |m(28) - m(24)| = 0.0049 > 0.002: REFUTED. The steps (0.056, 0.024, 0.011, 0.0087, 0.0073,
+  0.0049) do not fall geometrically after lmax 12; no grid up to lmax 28 meets the rule of SCOPE_G3
+  0b (2e-3 to the next finer grid). The converged grid is not found yet.
+ADM mass in shells (run C-20261201-125719-05de10b; json and fig_adm_shell.png):
+- AD.0 HOLDS: self-test M_psi = 1.0000 at R = 25-200; flux 1.03155, 1.01527, 1.00778 against
+  exact 1.0303, 1.0151, 1.0075 (1.3e-3, 2e-4, 3e-4); M_inf 1.00029.
+- AD.1 HOLDS: one cycle after t = 0 (t = 0.03125), M_psi = 1.00000 at every R (1e-13), flux
+  1.03079, 1.01542, 1.00779 at 50, 100, 200 M, M_inf 1.00016: the table's M_ADM = 1 is read back.
+- AD.2 REFUTED as worded: at 340 M, M_psi = 0.982, 1.0115, 1.0012, 1.0012 and the flux 1.1216,
+  1.0557, 1.0249, 1.0078 at R = 25, 50, 100, 200 M: the inner shells (25-50 M) disagree by more
+  than 0.02 (the slice there is the 1+log trumpet, far from isotropic coordinates); at 100-200 M
+  M_psi = 1.0012 and the flux at 200 M equals its t = 0 value to 4e-5. M_ADM(340) - m_A(lmax 28)
+  = 1.001 - 0.998 = 0.003 [two outer shells], below the predicted [0.005, 0.03]: the deficit left
+  after the grid is smaller than I predicted. Penrose inequality respected at every grid.
+Reading [JUDGEMENT, from the two runs]: the whole 0.114 deficit of step 1a is the finder's angular
+grid; the area mass of the 340 M horizon approaches the total mass (0.998 of the table's M_ADM,
+whose evolved value at 100-200 M is 1.001) as lmax rises, slowly (steps of 5e-3 at lmax 28).
+
+Prediction OA.2 before lmax 32 and 36 (ntheta 33, 37) on the same file: the area mass stays at or
+below 1.0012 (the outer-shell mass), m(32) in [0.999, 1.0012], |m(36) - m(32)| < 2e-3, both found
+(residual below 0.05). Refuted: an area mass above 1.002 (then the finder over-reads at high lmax:
+quadrature or interpolation, a defect for core) or a step above 3e-3 (no convergence by 36).
