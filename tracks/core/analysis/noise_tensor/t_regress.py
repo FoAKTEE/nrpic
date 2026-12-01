@@ -28,7 +28,9 @@ DECKS = {
     "usr": ("usr_stochastic.athinput", ["usr_stochastic_modes.txt"], True),
     "srg": ("sr_stochastic_gauge.athinput", ["sr_stochastic_modes.txt"], True),
     "l2": ("sr_stochastic_l2.athinput", ["sr_stochastic_modes.txt"], True),
-    "noise_ms": ("noise_ms.athinput", [], False),
+    # the deck names a mode file its own test driver writes; any file with its shells
+    # serves a byte comparison
+    "noise_ms": ("noise_ms.athinput", [("sr_stochastic_modes.txt", "modes.txt")], False),
     "noise_power": ("noise_power.athinput", [], False),
     "kg_wave": ("kg_wave.athinput", [], False),
     "kg_wave_smr": ("kg_wave_smr.athinput", [], False),
@@ -69,9 +71,10 @@ def main():
             rd = os.path.join(out, name, lab)
             os.makedirs(rd, exist_ok=True)
             for f in files:
-                d = os.path.join(rd, f)
+                src, dn = f if isinstance(f, tuple) else (f, f)
+                d = os.path.join(rd, dn)
                 if not os.path.lexists(d):
-                    os.symlink(os.path.join(common.PROB, f), d)
+                    os.symlink(os.path.join(common.PROB, src), d)
             args = ["time/nlim=12"]
             if "dump_dcycle" in txt:
                 args.append("scalar_field/dump_dcycle=6")
@@ -103,9 +106,10 @@ def main():
             rd = os.path.join(out, name + "_restart", lab)
             os.makedirs(rd, exist_ok=True)
             for f in files:
-                d = os.path.join(rd, f)
+                src, dn = f if isinstance(f, tuple) else (f, f)
+                d = os.path.join(rd, dn)
                 if not os.path.lexists(d):
-                    os.symlink(os.path.join(common.PROB, f), d)
+                    os.symlink(os.path.join(common.PROB, src), d)
             # the restart file under the same relative name in both run directories (its
             # path goes into the parameter record of the continued run)
             for src, dname in ((rst[0], "start.rst"), (rst[0] + ".sf", "start.rst.sf")):
