@@ -1,0 +1,4 @@
+# tensor/check list E (JOURNAL entry 4): the 64^3 members of the mesh pairs of item (3), to t = 3.0
+P1_64 nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 time/tlim=3.0
+PM_64 nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_mode_scale=0.0 scalar_field/noise_tensor_scale=-1.0 time/tlim=3.0
+SA_64 nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput scalar_field/noise_tensor=false time/tlim=3.0

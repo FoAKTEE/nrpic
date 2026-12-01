@@ -371,8 +371,8 @@ class LinRef:
         self.rtol = rtol
         self.cache = {}
 
-    def run(self, n2, q2, Nout):
-        key = (int(n2), round(float(q2), 13))
+    def run(self, n2, q2, Nout, nosource=False):
+        key = (int(n2), round(float(q2), 13), bool(nosource))
         if key in self.cache:
             return self.cache[key]
         k = math.sqrt(n2)
@@ -394,7 +394,7 @@ class LinRef:
             hNN = -(3 - e1) * hN - k * k / (a2 * H * H) * h
             hd = H * hN
             Wv, Wdv, Wddv = tr.window_fast(k, N, bg)
-            Sh = h * Wddv + (2 * hd + 3 * H * h) * Wdv
+            Sh = 0.0 if nosource else h * Wddv + (2 * hd + 3 * H * h) * Wdv
             gN = -2 * A / H
             AN = (0.5 * q2 / a2 * g - 3 * H * A - 0.5 * Sh) / H
             return [hN.real, hN.imag, hNN.real, hNN.imag, gN.real, gN.imag, AN.real, AN.imag]
@@ -456,8 +456,8 @@ def cmd_lin(a):
         glat = np.zeros((len(nlist), len(times)), complex)
         gcon = np.zeros_like(glat)
         for m in range(len(nlist)):
-            glat[m] = ref.run(n2[m], q2lat[m], Ne)[0]
-            gcon[m] = ref.run(n2[m], float(n2[m]), Ne)[0]
+            glat[m] = ref.run(n2[m], q2lat[m], Ne, a.nosource)[0]
+            gcon[m] = ref.run(n2[m], float(n2[m]), Ne, a.nosource)[0]
         e_lat, e_con, e_lat_low, var_mesh, var_own, var_lat, var_con, var_exp = [], [], [], [], [], [], [], []
         low = n2 <= 16
         for it, ent in enumerate(tt):
@@ -866,6 +866,7 @@ def main():
     p.add_argument("--conv", nargs="+")
     p.add_argument("--tmax", type=float)
     p.add_argument("--nghost", type=int, default=4)
+    p.add_argument("--nosource", action="store_true", help="reference without the kick (noise_kick_tensor = false)")
     p = sub.add_parser("con")
     p.add_argument("out")
     p.add_argument("--runs", nargs="+", required=True)

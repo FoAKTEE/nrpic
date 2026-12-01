@@ -94,3 +94,73 @@ gt = (delta + H) det^(-1/3), At = -(1/2) B with the trace w.r.t. gt removed. Pre
   reference mode function and window (then within 1e-8 relative, the lockstep's own time error).
 Refuted by a difference above 1e-10 of the rms in At or T^h (basis, sign, polarisation, phase, key or normalisation
 show at order one), or above 1e-14 absolute in gt.
+
+## entry-4 (2026-12-01 06:55 PST, helper tensor/check): predictions of T2-T7, T10 and of the open items, before the runs
+
+(Correction of entry 3: its header time "06:55" was written by hand and is wrong; the entry was committed at 06:40 PST,
+before run E-20261201-144230-0d0a8e9 started at 06:42.)
+
+Reference numbers from run E-20261201-144900-4d5ce26 (`tcheck.py predict`, Track E's reference only: background,
+window, mode solver of `tensor/spec/ref/tensor_ref.py`, the first-order (g, A) system per wave vector started from the
+committed mode file, own Philox draws; `fig_predict.png` looked at): on 32^3 the lattice reference (stencil k^2 of
+nghost 4, continuum source) differs from the continuum W h_q by e = 2.92e-4 at t = 8.5 (6.6e-6 for |n|^2 <= 16; frozen
+amplitude moved by at most 3.85e-3, top shells), on 64^3 by 5.6e-6 (1.1e-7); the realisation's box variance
+<h_ij h_ij> at t = 8.5 is 4.575e-11 (lattice sum 1.8e-4 above the continuum sum on 32^3), the expectation 4.223e-11 with
+a sampling sd of 4.17e-12 (9.9 per cent): z = +0.84.
+
+Runs (32^3, nmax2 = 64, to t = 8.5, dumps every 0.25; lists `inputs/list_{b,c,e}.list`):
+B: P1/PM/PH/PMH tensor only at scale 1, -1, 1/2, -1/2; L3/L3m at +-1e-3; L3b at 1e-3 with Courant 0.125; PC/PCm continuum
+projector at +-1. C: SA scalar only, SB scalar + tensor, SC at scale -1, S6b/S6c Courant 0.125/0.0625, SAh scalar only at
+noise_mode_scale 0.5, KF `noise_kick_tensor = false` (tensor only), BE `noise_background_eq = evolved`, NG2/NG3 nghost 2/3
+(tensor only). E (64^3, to t = 3): P1_64, PM_64, SA_64. D: T7r = SB continued from its restart file at t = 2.
+
+- **T2 (L3, L3b; 32^3, not SR64: TESTS's numbers for (c) are 64^3/256^3, mine for 32^3 above).** (a) e against the
+  lattice reference <= 3e-5 at every dump at Courant 0.25 (criterion 1e-4 holds), below 5e-6 from t = 3 on;
+  (b) e(0.25)/e(0.125) at the last dump between 12 and 20 (holds); (c) e against the continuum W h_q at t = 8.5 equal to
+  the reference's own lattice-continuum distance 2.92e-4 within a factor 1.2 (criterion: factor 2), so the code agrees
+  with the lattice reference better than with the continuum one by a factor 10 or more. Refuted by e above 1e-3, a ratio
+  below 8, or e_continuum < e_lattice.
+- **T3 (P1, PM, PH, PMH, PC, PCm).** (i) Momentum: rms O[M]/rms(qh At_odd) below 1e-12 at t = 0; later it need not stay
+  there: core measured up to 1.5e-8 (of rms(At)/dx). I predict the criterion 1e-12 FAILS as written after t = 0, with
+  values 1e-10 to 1e-7. (ii) E[M](1/2)/E[M](1) in [0.24, 0.26] at every dump after the first crossing (t >= 0.5).
+  (iii) O[H] equals chi_b IFFT[sum_a (qh_a^2 - qq_a^2)(gt_aa - 1)] (my stencil residual, sign included) within 1e-3 of
+  rms O[H] at every dump with t >= 0.5; at t = 0 too unless rms O[H] is at its rounding there. (iv) E[H](1/2)/E[H](1) in
+  [0.24, 0.26]. (v) Control: continuum projector O[M]/rms(qh At) >= 1e-6. Refuted by a first-order momentum residual
+  that does not depend on the stencil (control and stencil runs alike), O[H] off the stencil residual by more than 1e-2,
+  or even parts not scaling as s^2 (ratio outside [0.2, 0.3]).
+- **T4 (P1, SB).** |det gt - 1| <= 1e-13 and |gt^ij At_ij| <= 1e-13 max|At| at every dump (expected ~1e-15); the centred
+  divergence (stencil symbol, my spectral form) of the odd part of At below 1e-12 of rms(qh At) at every dump: this is
+  the quantity of (i) without the other terms of M, so it can hold where (i) fails; the TT projection of the odd part of
+  gt - delta holds at least 1 - 1e-10 of its power (expected 1 - 1e-20: rounding of numbers near one squared).
+- **T5 (SA, SB, SC).** (a) phi, Pi, chi, K at t = 0 bit-identical, the six scalar noise fields bit-identical at every
+  dump (holds). (b) rms(R_B - R_A)/rms(R_A) at the last dump between 1e-7 and 1e-5 (criterion 1e-4 holds); the even
+  part (R_B + R_C)/2 - R_A: second order in h (h ~ 3e-6) against R ~ 5e-5, i.e. 1e-9 to 1e-7 of rms(R_A); the
+  criterion 1e-8 may fail as written (TESTS assumed h^2 ~ 1e-10 relative). (c) per shell with > 10 modes
+  |Delta_B/Delta_A - 1| below 1e-5 (criterion 1e-4 holds). R^NR from Track E's reader `ladder_lib.curvature`.
+- **T6 (SB, S6b, S6c).** Successive differences of the per-mode tensor coefficients at t = 8.5 fall by 12 to 21
+  (order 3.6 to 4.4).
+- **T7 (SB, T7r).** Every dump, `.modes`, `.tmodes` written after the restart byte-identical to SB's, and the
+  history lines after t = 2 identical. Refuted by a differing byte.
+- **T10 (P1).** Mesh TT box variance over the realisation's own lattice sum within 1e-4 at every dump after t = 0.25
+  (expected ~1e-5: the time-integration error, squared amplitude), within 3e-4 against the realisation's continuum
+  sum (the 1.8e-4 of the lattice dispersion); against the expectation z = +0.84 (within 3 sd).
+- **(3a) The odd part of M (core: up to 1.5e-8).** Two candidate causes: rounding of terms of M that carry the
+  background (K_ij = (At_ij + gt_ij K/3)/chi with K = -3H of order one, a^2 growing to e^16), an absolute floor
+  independent of the tensor amplitude s; or a first-order truncation term, proportional to s. Discriminating runs:
+  the pair at +-1e-3 (L3, L3m) against +-1 (P1, PM): rounding predicts O[M]/rms(qh At) 1e3 times larger at 1e-3;
+  first order predicts the same ratio; the mesh pair (P1_64/PM_64 against P1/PM to t = 3): first-order truncation of
+  a sixth-order stencil falls by about 2^6 at fixed k, rounding does not fall. My prediction [JUDGEMENT]: rounding.
+  The centred divergence of the odd At (T4) at its rounding at the same time supports it.
+- **(3b) TT part of scalar-only runs (core: share 2.5e-12 to 1.2e-9).** Amplitude pair SA (noise_mode_scale 1) and
+  SAh (1/2): scalar-induced (second order) TT power scales as s^4 (ratio 16), a first-order leakage of the scalar part
+  into the TT projection (mismatch of the stencils the evolution uses, diagonal second differences against products
+  of first differences) as s^2 (ratio 4). Mesh pair SA against SA_64 at t <= 3: the induced part converges (changes
+  little), the leakage falls with the truncation order. Prediction [JUDGEMENT]: a mixture, leakage at the top shells,
+  induced at the low shells; the box TT power ratio SA/SAh between 4 and 16.
+- **(3c) Untested options.** KF: the slice equals P1's at t = 0 bit for bit (same slice, kick off); afterwards the mesh
+  follows the no-source lattice reference (free evolution of the window-cut slice) with e <= 1e-4 and its TT power at
+  the end is far below P1's (only |n|^2 <= 2 carried W(t*) >= 0.03). BE: runs; tensor e against the lattice reference
+  <= 1e-4 (the evolved background differs from the Friedmann one at the fourth order of the step); scalar R^NR moved
+  against SB by about 1e-5 (as level 0 against level 1 at 32^3 in noise_level2.md 6a). NG2, NG3: run; e against the
+  lattice reference built with their own stencil symbols <= 1e-4 (the polarisation rule of the nghost); against the
+  continuum much larger (second-order stencils: qq^2/k^2 = 0.81 at k dx = pi/2).

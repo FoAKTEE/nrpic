@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the entries of a list file (`<name> <exe key> <athinput> [athena args...]`, paths relative to the worktree
 # root) on the processors, all entries at once (one core each), each in OUT/<name>/. A line whose deck is
-# `-r` continues a restart file instead: `<name> <exe key> -r <path relative to OUT> [athena args...]`.
+# `-r` continues a restart file instead: `<name> <exe key> -r <absolute path, or relative to OUT> [athena args...]`.
 # Executables by key (read-only): v10 = release core-v0.10, nt = core's branch executable core_noise-tensor.
 # OUT/status.txt: name, exit status, seconds. Adapted from ../../../usr/scripts/run_list.sh (helper tensor/check,
 # Track E, 2026-12-01).
@@ -38,8 +38,9 @@ while read -r name key deck rest; do
     if [[ $deck == -r ]]; then
       set -- $rest
       rst=$1; shift
+      [[ $rst == /* ]] || rst=$OUT/$rst
       # shellcheck disable=SC2068
-      "$exe" -r "$OUT/$rst" $@ -d . > athena.log 2>&1
+      "$exe" -r "$rst" $@ -d . > athena.log 2>&1
     else
       cp "$ROOT/$deck" .
       # shellcheck disable=SC2086

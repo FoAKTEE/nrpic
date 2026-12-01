@@ -1,0 +1,11 @@
+# tensor/check list C (JOURNAL entry 4): scalar + tensor and the options no run of core exercised, 32^3, to t = 8.5
+S6c nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/cfl_number=0.0625
+S6b nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/cfl_number=0.125
+SB  nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32
+SA  nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 scalar_field/noise_tensor=false
+SC  nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 scalar_field/noise_tensor_scale=-1.0
+SAh nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 scalar_field/noise_tensor=false scalar_field/noise_mode_scale=0.5
+KF  nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 scalar_field/noise_mode_scale=0.0 scalar_field/noise_kick_tensor=false
+BE  nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 scalar_field/noise_background_eq=evolved
+NG2 nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 scalar_field/noise_mode_scale=0.0 mesh/nghost=2
+NG3 nt tracks/E-stoch-inf/tensor/check/inputs/sr64_tensor.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 scalar_field/noise_mode_scale=0.0 mesh/nghost=3
