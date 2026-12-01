@@ -170,3 +170,11 @@ Conclusion for F9 [VERIFIED by run R, a JUDGEMENT about the printed source]: the
 with beta^(2) = (-1, 1, 0) it reaches the expected higher order (>= 1.5, here about 2). Its stated
 E(I_(1)^2) = h_n^2 (L842) is a misprint (the sampling rule L851 has variance h_n). Whether
 Roessler's original table has (-1, 1, 0) is TO VERIFY (SIAM J. Numer. Anal. 2010, not on arXiv).
+
+## Entry 4 (2026-12-01 06:00 PST): locator corrections before the claims
+
+Re-reading the line numbers before writing claims: in entries 1 and 3 I cited Cruces-Germani's
+E(I_(1)^2) = h_n^2 at L842 and the sampling rule at L851; the lines are L845 and L853 (the tableau
+is L822-830, the step L793-801). The Pi-Sasaki value in 2109.01398 is at L985-988, not L981-984
+(SURVEY uses the right lines; the docstring of scripts/future_refs.py keeps L981-984 because the
+script is left as it was at run R's commit). No number changes.
