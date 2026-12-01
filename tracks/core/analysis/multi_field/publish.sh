@@ -33,7 +33,10 @@ put "$P" "$D/athena_cpu"
 for f in mf_desitter.athinput mf_desitter_modes.txt mf_desitter_mix_modes.txt \
          mf_spectator.athinput mf_spectator_modes.txt mf_double_quadratic.athinput \
          mf_double_quadratic_modes.txt mf_double_quadratic_tensor_modes.txt \
-         mf_wave.athinput sr_stochastic.athinput sr_stochastic_modes.txt; do
+         mf_wave.athinput sr_stochastic.athinput sr_stochastic_modes.txt \
+         mf_desitter3.athinput mf_desitter3_modes.txt mf_desitter4.athinput \
+         mf_desitter4_modes.txt mf_triple_quadratic.athinput \
+         mf_triple_quadratic_modes.txt; do
   put "problems/scalar/$f" "$D/examples/$f"
 done
 for f in mf_dq_modes_n256.txt mf_dq_tmodes_n256.txt; do

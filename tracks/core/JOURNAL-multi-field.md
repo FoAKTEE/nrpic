@@ -638,3 +638,22 @@ T17, prediction. The de Sitter deck with a statically refined region (level 1 in
 message "<scalar_field> nfields > 1 needs a uniform mesh ...", with no output file.
 Refuted by a run that starts, or by a stop with another message first (then the stop of
 several fields on a refined mesh is not what protects the user).
+
+## Entry 15 (10:47): outcome of T17; state at the end of the session
+
+T17. HELD: exit status 1, "### FATAL ERROR in scalar_field_multi.cpp <scalar_field>
+nfields > 1 needs a uniform mesh (several fields on a refined mesh are not implemented)"
+after the mesh of 15 blocks on two levels was built, no output file (run
+core-20261201-184349-ac20107). The first attempt (core-20261201-184330-a612efe) stopped
+in AthenaK's input parser on the block name `refinement1` of my test deck (the name is
+`refined_region1`): the script's error, no result taken from it. No figure: a stop has
+none.
+
+After entries 12 to 15 the list of what has no run is: four fields with rolling
+backgrounds; the stop on several MPI ranks (no MPI build); the card build (q0145).
+READY, the examples (the decks of three and four fields added; the two executables
+unchanged, same checksums), the interface text (section 7 rows T15 to T17, section 9) and
+the changelog draft are brought up to this state.
+
+Handoff, amended: as written at the end of entry 10, with "runs with three and four
+fields" replaced by "a run of four rolling fields" in what is left for a second session.

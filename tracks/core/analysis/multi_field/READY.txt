@@ -38,6 +38,9 @@ EXAMPLES (run from examples/ or give the mode files absolutely):
   mixed spectators: ... mf_desitter.athinput scalar_field/noise_mode_file=examples/mf_desitter_mix_modes.txt
      scalar_field/mass=0.3 scalar_field/mass_2=0.6 scalar_field/v_int=bilinear scalar_field/v_int_g12=0.15
   athena_cpu -i examples/mf_wave.athinput                                         two test fields
+  three and four fields: examples/mf_triple_quadratic.athinput (three rolling fields),
+     examples/mf_desitter3.athinput (three mixed spectators), examples/mf_desitter4.athinput
+     (four free spectators), each with scalar_field/noise_mode_file=examples/<deck name>_modes.txt
   lean dump: examples/mf_double_quadratic_lean.athinput (dump_vars = phi, Pi, phi2, Pi2, chi, K,
      gxx..gzz: what the reading of Q_I needs); 64^3 and 128^3: mode file examples/mf_dq_modes_n256.txt
      with mesh/nx1=128 ... scalar_field/noise_nmax2=256 (lines of tracks/core/analysis/multi_field/card.list)
@@ -56,11 +59,16 @@ TESTED (processor build, 32^3 unless said; run ids and numbers: interface text s
   of the curvature power through the turn within 1.1e-4 of the linear one; constraints (odd parts
   6e-9 at t = 0, even parts scale as 0.2500 to 0.2507); fourth order in the step (4.03 to 4.09);
   restart byte-exact with the tensor sector on; tensor sector beside two fields; potentials
-  (bilinear, biquadratic, table) against an independent integration (7e-8); level 1; four stops;
-  lean dump columns byte-identical to the full dump.
-NOT TESTED / NOT DONE: the card build (queued); refined meshes and several ranks (stop);
-  noise_level = 2 and noise_mode_eq = mesh for several fields (stop); three and four fields (the
-  code is written for n <= 4, every run here has n = 2); Track E's own decks M4 and M8;
+  (bilinear, biquadratic, table) against an independent integration (7e-8); level 1; five stops
+  (a refined mesh among them); lean dump columns byte-identical to the full dump; three mixed
+  and four free fields in de Sitter space against the lattice response (3e-5 to 4e-5 per field,
+  draws of quantum modes 2 to 4 as the Python twin's); three rolling fields coupled through
+  gravity: Q_I of the mesh against the lockstep 5e-5 to 7e-5, odd parts of the constraints
+  1e-8 at t = 0.
+NOT TESTED / NOT DONE: the card build (queued); refined meshes and several ranks (stop; the stop
+  on several ranks has no run, no MPI build of this branch exists); noise_level = 2 and
+  noise_mode_eq = mesh for several fields (stop); four ROLLING fields (four fields are tested
+  with V_IJ only, three with the coupling through gravity); Track E's own decks M4 and M8;
   mesh outputs <output> variable = sf hold field 1 only.
 KNOWN, NOT A DEFECT OF THIS BRANCH: on a 32^3 deck with nmax2 = 64 the top shells differ from a
   continuum reference by up to 0.8 per cent in power (stencil; 4e-4 against the lattice

@@ -174,11 +174,13 @@ change only without that.
 
 Processor build, 32^3, nghost = 4, cfl 0.25 unless said. Simulation cases: runs
 core-20261201-174305-7cadfe5 (built from 7cadfe5), core-20261201-175558-5d06426,
-core-20261201-180859-999a768 and core-20261201-181055-3ec7207 (final build). Readings and
-figures (`fig_t*.png` in the run directories, each looked at): core-20261201-175955-df49c9e,
--180603-fbefb2a, -181346-5337ddf, -182321-7f2cfdb, -181426-6e72bf2 (bytes), -181353-fa55d9e.
+core-20261201-180859-999a768, core-20261201-181055-3ec7207, core-20261201-182918-cde81c1
+(T15), core-20261201-183752-cec4046 (T16) and core-20261201-184349-ac20107 (T17), the last
+five with the final build. Readings and figures (`fig_t*.png` in the run directories, each
+looked at): core-20261201-175955-df49c9e, -180603-fbefb2a, -181346-5337ddf, -182321-7f2cfdb,
+-181426-6e72bf2 (bytes), -181353-fa55d9e, -183341-1798b4e (T15), -184214-84f31ba (T16).
 Scripts: `tracks/core/analysis/multi_field/`. Predictions and what failed of them:
-`tracks/core/JOURNAL-multi-field.md`, entries 2 to 10.
+`tracks/core/JOURNAL-multi-field.md`, entries 2 to 15.
 
 | Test | Result |
 |---|---|
@@ -196,7 +198,9 @@ Scripts: `tracks/core/analysis/multi_field/`. Predictions and what failed of the
 | T9 tensor sector beside two fields (core's N2) | tensor only on the two-field background: gtTF variance against the realisation's linear sum 6.7e-5, At_ij variance 7.8e-4 with `shells` and 6.1e-5 (1.3e-6 at the end) with `lattice`; `.tmodes` independent of the scalar scale and scalar `.modes` independent of the tensor: identical bytes; phi_I moves by 3.5e-7 of its perturbation |
 | T10 potentials | homogeneous test fields against an independent integration: 6.8e-8 (none), 7.0e-8 (bilinear), 7.2e-8 (biquadratic), 6.8e-8 (table); table against closed form 6.8e-15 |
 | T11 level 1 | against level 0 at most 4.2e-5 of the rms perturbation |
-| T12 stops | non-periodic face, `noise_level = 2`, `noise = power`, `id = plane`: exit status 1 and a message naming the reason |
+| T12, T17 stops | non-periodic face, `noise_level = 2`, `noise = power`, `id = plane`, a statically refined mesh: exit status 1 and a message naming the reason, no output file |
+| T15 three and four fields, V_IJ only | de Sitter space, zero backgrounds, decks `mf_desitter3` (masses 0.3, 0.6, 0.9, bilinear couplings between all pairs, U = O V O^T) and `mf_desitter4` (four free fields): lockstep against exact 1.13e-4; mesh amplitude of every wave vector against the lattice response contracted with the Python twin of the draws on the degrees of freedom 0, 3, 4, 5: 2.7e-5 to 3.2e-5 (three fields), 2.7e-5 to 4.3e-5 (four), 5e-16 at t = 0; cross power of every pair within 3.5e-4 and 4.2e-4 of the realisation's own; expected correlations -0.55 to -0.35 (pairs 12, 13) and +0.52 to +0.76 (pair 23); J and T^J_ij zero with four free fields |
+| T16 three rolling fields coupled through gravity | deck `mf_triple_quadratic` (m2 = 5 m1, m3 = 3 m1, eps1 = 0.045, off-diagonal elements of M -0.034, -0.014, -0.092 at the slice), mode scales +1 and -1: Q_I of the mesh against the lockstep 5.4e-5, 5.5e-5, 6.8e-5 at every dump to t = 4.5 (9e-11, 2e-11, 3e-11 at t = 0) while the bare dphi_I differ by 2.1, 11 and 6.9 per cent; lockstep against my SciPy integration 1.11e-4, against the same with a diagonal mass matrix 0.9 per cent at t = 0.5 rising to 12.9; odd parts of the constraints 1.1e-8 (H), 3.9e-9 (M) at t = 0 and at most 5.0e-5, 1.3e-4 later |
 | L lean dump | 9 of 38 and 5 of 37 variables: every column byte-identical to the full dump's at 3 dumps each; file 2.36 MB against 9.96 MB; `read_dump` reads it |
 | W window | (1 + tanh x)/2 and 1/(1 + exp(-2x)) differ in bits at 17879 of 41984 arguments of the release decks, at 62 of the 64 shells of a slice at a = 1: the form is not changed |
 | Numbers beside E's reference | massless spectator on the slow-roll background: P/(H_k/2 pi)^2 - 1 = -0.0061 to -0.0064 at eps_k = 0.0112 to 0.0116, slow-roll value 2 eps_k (C - 1) within 7.5e-5 (E's MF3: -0.0054 at eps_k = 0.0096); Wronskian of the two-field mode matrices conserved to 1.2e-9 (E's MF1: 6e-10); mass matrix M_IJ identical in form to E's SPEC section 2 |
@@ -214,12 +218,14 @@ and the line end of the history record; the new code is in
 
 ## 9. Not done
 
-- Three and four fields: written (arrays of `kSfMaxFields = 4`), no run has n > 2.
-  [TO VERIFY]
+- Four fields with rolling backgrounds: T15 has four fields with V_IJ only (no kick of
+  the metric), T16 three rolling fields; the gravitational coupling of a fourth field is
+  the same loops and has no run of its own. [TO VERIFY]
 - Sources and slice with local coefficients (`noise_level = 2`, `noise_mode_eq = mesh`)
   and `noise_background_eq = evolved` for several fields: stop with a message.
-- Refined meshes, several MPI ranks, non-periodic boxes: stop with a message (the refined
-  and MPI stops are not exercised by a run).
+- Refined meshes, several MPI ranks, non-periodic boxes: stop with a message (the stop on
+  several ranks is the module's own, at the top of the constructor, and is not exercised
+  by a run here: no MPI build of this branch was made).
 - A curved field-space metric; more kinds of V_int (one case each in two functions).
 - `<output> variable = sf` mesh outputs of fields 2..n.
 - Track E's decks M4 (turn 2 to 4 e-folds after the last crossing) and M8 (128^3): E's to

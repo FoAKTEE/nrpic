@@ -44,12 +44,15 @@ Bunch-Davies data or from start values, exact de Sitter functions, mode file, re
 the record, amplitudes, lattice response of a realisation).
 
 Example decks: `problems/scalar/mf_desitter.athinput`, `mf_spectator.athinput`,
-`mf_double_quadratic.athinput`, `mf_wave.athinput` with their mode files.
+`mf_double_quadratic.athinput`, `mf_wave.athinput`, and for three and four fields
+`mf_desitter3.athinput`, `mf_desitter4.athinput`, `mf_triple_quadratic.athinput`, with
+their mode files.
 
 Not done (state plainly): the initial slice and the sources at `noise_level = 2` (local
 coefficients) and `noise_mode_eq = mesh` for several fields; `noise_background_eq =
 evolved`; refined meshes; several MPI ranks; a curved field-space metric; mesh outputs
-(`<output> variable = sf`) of fields 2..n; more than four fields (`kSfMaxFields`); E's
+(`<output> variable = sf`) of fields 2..n; more than four fields (`kSfMaxFields`); a run
+of four rolling fields (three are tested; four with V_IJ only); an MPI build; E's
 tests M4 (turn after the last crossing, E's deck) and M8 as E wrote them; the window in
 the form 1/(1 + exp(-2x)) (it changes the bytes of the release).
 
