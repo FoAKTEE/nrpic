@@ -178,3 +178,17 @@ E(I_(1)^2) = h_n^2 at L842 and the sampling rule at L851; the lines are L845 and
 is L822-830, the step L793-801). The Pi-Sasaki value in 2109.01398 is at L985-988, not L981-984
 (SURVEY uses the right lines; the docstring of scripts/future_refs.py keeps L981-984 because the
 script is left as it was at run R's commit). No number changes.
+
+Note on times (written 05:40 PST): the clock times in the headers of entries 1-4 were estimated
+ahead of the clock; the commit times are the record: entry 0 at 05:18 (e47518e6f), entry 1 at
+05:28 (88d46ce70), entry 2 at 05:31 (7d6c2c8c3), run R registered 05:32 and finished 05:33,
+entry 3 at 05:34 (9ecad8b38), entry 4 at 05:38 (f8f11e82e). The order prediction-before-run holds.
+
+## Entry 5 (05:43 PST): claims plan; prediction for the dry run and the claim run C
+
+`plans/plan_claims.json` (made by `scripts/make_plan.py`): 34 claims, 31 fulltext with a verify at
+the same locators, 2 judgements from run R, 1 open-question judgement. Prediction: the dry run and
+the registered run C resolve every locator row (including astro-ph/0210603 and 1811.11158, fetched
+today and not ingested, as for the four fetched sources of tensor_sota), leave all other claim rows
+unchanged (others.json agree), and add 34 claims. Refuted if any row fails to resolve or another
+row changes.
