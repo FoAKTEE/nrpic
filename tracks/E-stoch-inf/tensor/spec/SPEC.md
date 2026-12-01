@@ -79,8 +79,9 @@ H/Mpl enters its normalisation (section 4.3).
   coordinates (the metric is a^2 (delta + h) in x). In Fourier space with comoving k this is
   `(k/a)^2`, not `k^2`. P0:752 drops the a^-2; P0's own scalar mode equation keeps it
   (`k^2/a^2` at P0:570 and `k^2 a^-2` at P0:625). The correct mode equation is
-  `h'' + 3 H h' + (k/a)^2 h = 0`. [VERIFIED by derivation, section 2.4, and by the de Sitter test
-  of `ref/` (the exact solution `(1 + i k eta) e^(-i k eta)` solves only the a^-2 form)]
+  `h'' + 3 H h' + (k/a)^2 h = 0`. [VERIFIED by derivation, section 2.4, and by run
+  E-20261201-130021-13d9216 (test R1): the exact de Sitter solution `(1 + i k eta) e^(-i k eta)`
+  leaves a residual 2.2e-16 in the a^-2 form and 140 (k = 10), 3534 (k = 50) in the printed form]
 - **T2 (P0:766 and P0:774, two c.c.).** P0:774 already makes the source real
   (`(1/sqrt 2) S alpha + c.c.`, the convention of P0:452 for every stochastic variable), and
   P0:766 adds a second "+ c.c.". Read literally the source would be doubled. The scalar source
@@ -135,7 +136,8 @@ gamma_ij = a^2 (delta_ij + h_ij), h traceless and transverse.
    i.e. `S_At = -(1/2) sum_s eps^s S^s_h`, the source of section 2.3, and At^> = -(1/2) (W h)'.
    Conversely, starting from h^>(t*) = W h(t*), At^>(t*) = -(1/2)(W h)'(t*) (section 8), the
    sourced first-order system gives h^> = W h at all times at linear order. [VERIFIED by
-   derivation; checked numerically per mode by `ref/` test R4]
+   derivation; numerically by test R4 of run E-20261201-130021-13d9216: W h reproduced within
+   2.3e-10 for |n| = 1, 8, 64 on both backgrounds]
 5. The constraints. The tensor part enters H only through R = d_i d_j h_ij - Laplacian h_ii = 0 and
    K_ij K^ij at second order, and M_i only through d_j At_ij = 0: both vanish at first order for a
    TT field, so the tensor source, like the scalar ones (P0:675-682, P1:392), keeps the constraints
@@ -189,7 +191,8 @@ k/(aH) = 200 with the first WKB correction of de Sitter,
 the convention of the scalar mode files (S section 5.3; the scalar SR shells above nmax2 = 64 start
 at k/aH = 100, item A3 of `repro/scope/SETUP_AUDIT.md`). In exact de Sitter this is exact.
 Then `h_k = sqrt 2 v_k / (a Mpl)`, `dh/dtau = sqrt 2 (v_eta - aH v)/(a^2 Mpl)`. [JUDGEMENT on the start
-time; the error of the start is below 1e-5 in the amplitude at k/aH = 200, test R2]
+time; starting at k/aH = 100, 200 or 400 moves the frozen |h| by 1.6e-7 on the quadratic
+background, test R2 of run E-20261201-130021-13d9216]
 
 ### 4.3 Normalisation of the realised field
 
@@ -255,7 +258,8 @@ vector kappa (qh or k_n; kappa_d has the sign of n_d), with khat = kappa/|kappa|
   e2 = khat cross e1;
 - eps^+_ij = e1_i e1_j - e2_i e2_j,   eps^x_ij = e1_i e2_j + e2_i e1_j.
 
-Properties (test R3 checks them on every mode of nmax2 = 4096 for nghost 2, 3, 4): symmetric;
+Properties (test R3 of run E-20261201-130021-13d9216: all 548958 modes of nmax2 = 4096, nghost
+2, 3, 4 and continuum, every error below 3.1e-15): symmetric;
 trace zero; `kappa_j eps^s_ij = 0`; `eps^s_ij eps^s'_ij = 2 delta^ss'`; e1, e2, khat right-handed.
 Reality: only n in H is summed, with 2 Re[...]; the coefficient of -n is the conjugate of that of n
 and eps^s(-n) := eps^s(n) (real tensors); no mode of the other half is drawn (`rng.md` 6.2).
@@ -274,11 +278,15 @@ reference regenerates the realisation mode by mode).
   (`finite_diff.hpp:219-237`, nghost 4: (1/90, -3/20, 3/2, -49/18)). This is a first-order
   residual in the tensor amplitude, a pure truncation error of the diagnostic (order 6 at fixed
   k for nghost 4), not of the evolution. `ref/` computes it per mode; TESTS.md T3 subtracts it.
+  Size on 256^3 at the top shell |n| = 64: at most 1.1e-2 of k^2 h, rms 5.8e-3 (run
+  E-20261201-130021-13d9216, R9).
 - Dispersion in the evolution: the conformal Ricci tensor of Z4c acts on TT gt with the second
   difference, so a lattice mode obeys `h'' + 3 H h' + (qq^2(n)/a^2) h = S_h(q)` with
   `qq^2(n) = sum_a qq_a^2`, while S_h comes from the continuum mode function. `ref/` integrates this
   lattice equation per wave vector; the difference to W h_q is the tensor analogue of item A19
-  of the scalar reproduction (largest at the top shells). [TO VERIFY by core against
+  of the scalar reproduction (largest at the top shells): |qq^2/k^2 - 1| up to 1.8e-2 and a
+  frozen amplitude moved by 3.8e-3 (axis), 5.6e-4, 1.8e-4 (diagonals) at |n| = 64 of 256^3, at
+  most 8.0e-5 at |n| = 32 (R9 of the same run). [TO VERIFY by core against
   `z4c_calcrhs.cpp`: that no other operator acts on the TT part at linear order]
 
 ## 7. Random draws
