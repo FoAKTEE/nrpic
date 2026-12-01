@@ -1,0 +1,89 @@
+[
+  {
+    "mode": "dti_rk4_ko",
+    "amr": false,
+    "z_final": 4.980744735412051,
+    "max_abs_dE": 0.0015740826065226976,
+    "final_dE": -0.0015740826065226976,
+    "secular_E_drift": -4.950570339937217e-05,
+    "max_abs_dp": 0.0013800352221918222,
+    "final_dp": -0.0013800352221918222,
+    "secular_p_drift": -2.0260271173466466e-05
+  },
+  {
+    "mode": "itd_rk4",
+    "amr": false,
+    "z_final": 4.99486248144481,
+    "max_abs_dE": 3.3807583076583825e-05,
+    "final_dE": -3.3807583076583825e-05,
+    "secular_E_drift": -1.235940954544273e-06,
+    "max_abs_dp": 0.0005405670118490136,
+    "final_dp": -0.00018374570939250212,
+    "secular_p_drift": 9.54067118334147e-06
+  },
+  {
+    "mode": "itd_symp",
+    "amr": false,
+    "z_final": 4.995243615577729,
+    "max_abs_dE": 2.368128443386297e-05,
+    "final_dE": 2.312270642512715e-05,
+    "secular_E_drift": -7.389215644166694e-09,
+    "max_abs_dp": 0.00047228672460603027,
+    "final_dp": -0.00014567908741697222,
+    "secular_p_drift": 8.7980425731245e-06
+  },
+  {
+    "mode": "puncture_split_symp",
+    "amr": false,
+    "z_final": 5.000012290987798,
+    "max_abs_dp": 0.00018017589677937762,
+    "final_dp": -1.4898943384022978e-06,
+    "max_abs_phiR_at_particle": 0.00031803266516210725
+  },
+  {
+    "mode": "puncture_matched_symp",
+    "amr": false,
+    "z_final": 4.99999970174611,
+    "max_abs_dp": 2.885592692514205e-06,
+    "final_dp": 3.526205599735377e-08,
+    "max_abs_phiR_at_particle": 5.698167263117399e-06
+  },
+  {
+    "mode": "dti_rk4_ko",
+    "amr": true,
+    "z_final": 5.008152237177433,
+    "max_abs_dE": 0.0012592085339919734,
+    "final_dE": 0.0012500062897018438,
+    "secular_E_drift": -6.520056458122342e-07,
+    "max_abs_dp": 0.0021978018019190304,
+    "final_dp": 0.0012600952157187928,
+    "secular_p_drift": -7.728107657847297e-05
+  },
+  {
+    "mode": "itd_symp",
+    "amr": true,
+    "z_final": 4.985343555471004,
+    "max_abs_dE": 8.275577911831533e-06,
+    "final_dE": 8.253193704899076e-06,
+    "secular_E_drift": -1.936090757213227e-08,
+    "max_abs_dp": 0.0011062622088548468,
+    "final_dp": -0.00023201749084211798,
+    "secular_p_drift": 4.106060891388709e-05
+  },
+  {
+    "mode": "puncture_split_symp",
+    "amr": true,
+    "z_final": 5.000098997055197,
+    "max_abs_dp": 0.000259165308681919,
+    "final_dp": 5.091541675900091e-05,
+    "max_abs_phiR_at_particle": 0.0004926690131355209
+  },
+  {
+    "mode": "puncture_matched_symp",
+    "amr": true,
+    "z_final": 4.999999928753498,
+    "max_abs_dp": 7.508428772062814e-07,
+    "final_dp": 8.759532488245014e-09,
+    "max_abs_phiR_at_particle": 1.4715242662821108e-06
+  }
+]

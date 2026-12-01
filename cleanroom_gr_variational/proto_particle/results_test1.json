@@ -1,0 +1,128 @@
+{
+  "test_1a": {
+    "smeared_audit": [
+      {
+        "sigma": 0.2,
+        "formula_3_4_residual": 1.1379786002407855e-14,
+        "var_smeared_integrated_C": 5.212007654520404e-16,
+        "var_smeared_pointwise_L1": 0.0027101086990335807,
+        "var_smeared_pointwise_L2": 0.025336497661462124,
+        "naive_smeared_integrated_C": 1.0980725005665561e-05,
+        "naive_smeared_pointwise_L1": 0.0027098970005102327
+      },
+      {
+        "sigma": 0.4,
+        "formula_3_4_residual": 1.3565537582138631e-15,
+        "var_smeared_integrated_C": 1.5189799509421183e-15,
+        "var_smeared_pointwise_L1": 0.005424311831065228,
+        "var_smeared_pointwise_L2": 0.01794443246473485,
+        "naive_smeared_integrated_C": 4.392082757761818e-05,
+        "naive_smeared_pointwise_L1": 0.005422636657358267
+      },
+      {
+        "sigma": 0.8,
+        "formula_3_4_residual": 2.2811613709095013e-16,
+        "var_smeared_integrated_C": 9.5298123338138e-16,
+        "var_smeared_pointwise_L1": 0.01088159780216423,
+        "var_smeared_pointwise_L2": 0.012771079627298513,
+        "naive_smeared_integrated_C": 0.00017564993033875864,
+        "naive_smeared_pointwise_L1": 0.010868213048408048
+      }
+    ],
+    "pointwise_sigma_exponent": 1.0027338940535677,
+    "naive_int_sigma_exponent": 1.9998288937131472,
+    "congruence_audit": [
+      {
+        "N": 33,
+        "dr": 0.0625,
+        "rel_divT_residual": 1.031882751049699e-06,
+        "max_V_sq_across_horizon": 0.11111111111111094
+      },
+      {
+        "N": 65,
+        "dr": 0.03125,
+        "rel_divT_residual": 6.429695918609075e-08,
+        "max_V_sq_across_horizon": 0.11111111111111094
+      },
+      {
+        "N": 129,
+        "dr": 0.015625,
+        "rel_divT_residual": 4.015484474762823e-09,
+        "max_V_sq_across_horizon": 0.11111111111111094
+      }
+    ],
+    "congruence_convergence_order": 4.002744637487254
+  },
+  "test_1b": [
+    {
+      "alpha_min": 0.1,
+      "smeared_max_j_over_rho": 3.5355330120561055,
+      "smeared_max_S_over_rho": 12.499993679338528,
+      "smeared_spacelike_fraction": 0.4497354497354497,
+      "canonical_max_j_over_rho": 0.5773502691896258,
+      "canonical_max_S_over_rho": 0.33333333333333337
+    },
+    {
+      "alpha_min": 0.01,
+      "smeared_max_j_over_rho": 35.35523358217298,
+      "smeared_max_S_over_rho": 1249.9925416500128,
+      "smeared_spacelike_fraction": 0.455026455026455,
+      "canonical_max_j_over_rho": 0.5773502691896258,
+      "canonical_max_S_over_rho": 0.33333333333333337
+    },
+    {
+      "alpha_min": 0.001,
+      "smeared_max_j_over_rho": 353.5426822728739,
+      "smeared_max_S_over_rho": 124992.4281886983,
+      "smeared_spacelike_fraction": 0.455026455026455,
+      "canonical_max_j_over_rho": 0.5773502691896258,
+      "canonical_max_S_over_rho": 0.33333333333333337
+    },
+    {
+      "alpha_min": 0.0001,
+      "smeared_max_j_over_rho": 3534.4617577072254,
+      "smeared_max_S_over_rho": 12492419.91669485,
+      "smeared_spacelike_fraction": 0.455026455026455,
+      "canonical_max_j_over_rho": 0.5773502691896258,
+      "canonical_max_S_over_rho": 0.33333333333333337
+    }
+  ],
+  "test_1c": {
+    "plunge": {
+      "steps": 875,
+      "r_final": 0.4984614801714801,
+      "crossed_photon_sphere_3M": true,
+      "crossed_horizon_2M": true,
+      "max_abs_dE": 4.372401163355022e-08,
+      "max_abs_dL": 1.3766765505351941e-14,
+      "max_V_sq": 0.9769554885708369,
+      "max_u_norm_err": 8.149037000748649e-14,
+      "min_eigenvalue_Mij": 1.0,
+      "max_det_Mij_ratio_err": 9.992007221626409e-16
+    },
+    "long_orbit": {
+      "RK4": {
+        "max_abs_dE": 2.413505362564017e-06,
+        "final_dE": -2.4135019509596845e-06,
+        "secular_drift_rate": -3.9714727593786795e-10
+      },
+      "GLRK1_Midpoint": {
+        "max_abs_dE": 0.00046130443346348304,
+        "final_dE": 3.5291589877139984e-06,
+        "secular_drift_rate": -2.4791511175022616e-09
+      },
+      "GLRK2_4th": {
+        "max_abs_dE": 1.1198070382079095e-07,
+        "final_dE": 6.72479294472339e-10,
+        "secular_drift_rate": -4.928407422695784e-13
+      }
+    },
+    "s2_pos_check": {
+      "r_test": 1.2,
+      "R_large": 1.5,
+      "min_s2_raw_cubic": 1.2141598027173421,
+      "min_s2_pos_factored": 1.4204685702567186,
+      "cubic_match_order": 3.9999999993686837
+    }
+  }
+}

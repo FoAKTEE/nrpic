@@ -1,0 +1,125 @@
+{
+  "test1_noether_second_theorem": {
+    "sigmas": [
+      0.4,
+      0.2,
+      0.1,
+      0.05
+    ],
+    "naive_L1_div": [
+      0.011795841686310052,
+      0.005842994599687605,
+      0.0029147299036817002,
+      0.0014564917721845035
+    ],
+    "coord_smeared_L1_div": [
+      0.01484242084167236,
+      0.00738733607047419,
+      0.003689252536773596,
+      0.0018439010810744688
+    ],
+    "coord_smeared_integrated_div": [
+      4.6976876717508315e-09,
+      1.4328055604195824e-09,
+      1.4467365734294204e-09,
+      1.4889204524859437e-10
+    ],
+    "worldtube_4D_covariant_L1_div": [
+      5.342904198461482e-09,
+      5.760662262011348e-09,
+      9.51332936789505e-09,
+      2.4248048335492315e-08
+    ]
+  },
+  "test2_horizon_crossing_causality": {
+    "PG_horizon_penetrating": {
+      "final_r_min": 0.4101857398379621,
+      "final_r_max": 1.0340498534928388,
+      "crossed_photon_sphere": true,
+      "crossed_apparent_horizon": true,
+      "max_eulerian_speed_v_n": 0.43415473318185493,
+      "min_DEC_relative_margin": 0.565835888924872,
+      "min_lapse_alpha_reached": 1.0,
+      "max_ADM_density_over_mp": 1.1101119991972666,
+      "acausal_exterior_mass_fraction_worldtube": 0.0,
+      "acausal_exterior_mass_fraction_gaussian": 0.001621726851889453
+    },
+    "collapse_of_lapse_alpha_1e-8": {
+      "final_r_min": 0.4198861924591158,
+      "final_r_max": 0.9933983503896965,
+      "crossed_photon_sphere": true,
+      "crossed_apparent_horizon": true,
+      "max_eulerian_speed_v_n": 0.7397545026709681,
+      "min_DEC_relative_margin": 0.26007786681504075,
+      "min_lapse_alpha_reached": 1.0000704158946328e-08,
+      "max_ADM_density_over_mp": 1.4901188594245198,
+      "acausal_exterior_mass_fraction_worldtube": 0.0,
+      "acausal_exterior_mass_fraction_gaussian": 0.0014544145504827354
+    }
+  },
+  "test3_flat_space_and_amr_reciprocity": {
+    "flat_2D_max_partition_of_unity_err": 1.5543122344752192e-15,
+    "flat_2D_max_grad_partition_of_unity_err": 1.4210854715202004e-14,
+    "flat_2D_active_self_potential_max_norm": 0.009709850095095549,
+    "flat_2D_reciprocal_SBP_max_self_force": 4.1621185479690315e-20,
+    "flat_2D_rel_velocity_drift_200steps": 5.551115123125783e-17,
+    "flat_2D_unsubtracted_ITD_GL2_rel_E_err": 1.4811705627826003e-07,
+    "flat_2D_unsubtracted_ITD_GL2_rel_v_ripple": 0.0005708372177418759,
+    "flat_2D_broken_nonreciprocal_DTI_rel_v_drift": 0.06718501267819894,
+    "amr_prolongation_pou_err": 0.0,
+    "amr_galerkin_dof_count": 63,
+    "amr_variational_flat_force_max": 1.5942802633617248e-13,
+    "amr_variational_mass_conservation_err": 3.9898639947466563e-17,
+    "amr_active_galerkin_unsubtracted_interface_force_max": 5.299752056713083e-06,
+    "amr_active_galerkin_split_subtracted_interface_force_max": 3.148830211913406e-19,
+    "amr_naive_grid_scaled_sigma_kick_O_q_over_sigma": 0.005641895835477563
+  },
+  "test4_weak_field_self_torque_vs_gw": {
+    "q_over_sigma_scan": [
+      0.01,
+      0.02,
+      0.04,
+      0.08
+    ],
+    "spurious_nonvariational_dR_dt": [
+      8.372408765276655e-06,
+      3.348943635854901e-05,
+      0.00013395734802908573,
+      0.0005358285973060991
+    ],
+    "measured_power_law_exponent_vs_q_over_sigma": 1.9999950780435838,
+    "measured_power_law_exponent_fixed_sigma": 2.0000000000000027,
+    "peters_mathews_dR_dt_at_R20_q1e-2": 1.6e-05,
+    "spurious_over_physical_GW_ratio_at_sigma_0p5": 2.0930897724093134,
+    "variational_GL4_conservative_dR_dt_25orbits": 5.439787692702455e-18,
+    "variational_GL4_conservative_rel_Lz_err": 1.5735385869920191e-15,
+    "variational_GL4_conservative_rel_E_err": 1.7770400230975357e-16,
+    "variational_radiative_dR_dt_measured": -1.784857825442677e-05,
+    "variational_radiative_to_Newtonian_PM_ratio": 1.115536140901673
+  },
+  "test5_temporal_reciprocity_and_plunge": {
+    "temporal_80orbits_async_Lie_blew_up": true,
+    "temporal_80orbits_async_Lie_blowup_step": 4811,
+    "temporal_80orbits_async_Lie_last_finite_rel_J_err": 6.504753064805837e+138,
+    "temporal_80orbits_async_Lie_last_finite_rel_E_err": 1.0764016659909667e+140,
+    "temporal_80orbits_explicit_RK4_rel_J_err": 7.730305440726472e-08,
+    "temporal_80orbits_symplectic_GL2_rel_J_err": 8.368779665863029e-15,
+    "temporal_80orbits_explicit_RK4_rel_E_err": 2.0654853030408668e-07,
+    "temporal_80orbits_symplectic_GL2_rel_E_err": 2.050876231704077e-06,
+    "plunge_q_1e-3_peak_Psi22_amp": 0.0010716563186720567,
+    "plunge_q_1e-3_peak_Psi33_amp": 0.00023849865431202724,
+    "plunge_measured_QNM_220_omega_Re": 0.37412486609331513,
+    "plunge_exact_Leaver_QNM_220_omega_Re": 0.373672,
+    "plunge_measured_QNM_220_omega_Im": 0.08006546310014964,
+    "plunge_exact_Leaver_QNM_220_omega_Im": 0.088962,
+    "plunge_measured_QNM_330_omega_Re": 0.5893357605528768,
+    "plunge_exact_Leaver_QNM_330_omega_Re": 0.599443,
+    "plunge_measured_QNM_330_omega_Im": 0.09702778658127754,
+    "plunge_exact_Leaver_QNM_330_omega_Im": 0.092703,
+    "plunge_radiated_energy_over_q2_M": 0.5326158531197877,
+    "plunge_single_mode_parity_recoil": 0.0,
+    "plunge_22x33_BH_recoil_v_kick": 1.1386103240691423e-07,
+    "plunge_22x33_BH_recoil_over_q2": 0.11386103240691424
+  },
+  "elapsed_seconds": 15.569907665252686
+}

@@ -1,0 +1,63 @@
+============================================================================
+AUDIT TEST 01: Noether Diffeomorphism Conservation (\nabla_\mu T^{\mu\nu} = 0)
+============================================================================
+[Case A - Adversarial] Coordinate-smeared rigid trajectory:
+  ||\nabla_\mu T^{\mu\nu}_A|| / ||T_A|| = 5.336782e-03  (expected O(1e-3..1e-1) NON-ZERO)
+[Case B - Adversarial] Dropped metric variation of proper-volume kernel:
+  ||T_exact - T_incomplete|| / ||T_exact|| = 7.138806e-01  (expected O(1e-2..1e-1) NON-ZERO)
+[Case C1 - Valid Covariant] Cohesive relativistic scalar packet on-shell:
+  ||\nabla_\mu T^{\mu\nu}_C1|| / ||T_C1|| = 3.153125e-07  (expected < 1e-6)
+[Case C2 - Valid Covariant] Geodesic micro-ensemble weak diffeomorphism test:
+  |<T^{\mu\nu}, \nabla_\mu \xi_\nu>| / scale = 5.170593e-11  (expected < 1e-9)
+-> AUDIT TEST 01 PASSED.
+
+============================================================================
+AUDIT TEST 02: Self-Force, Weak-Field (q/sigma)^2 Suppression & Reciprocity
+============================================================================
+[Test 2A] Flat-space moving particle (v=0.6c) discrete self-force:
+  Broken reciprocity self-force  = 2.193288e-03  (spurious!)
+  SBP symmetric reciprocity      = 7.171997e-19  (expected < 1e-15)
+[Test 2B] Weak-field orbit (R0=20 M0, q~0.01) self-torque & Nordtvedt check:
+  Physical GW radiation force scale     = 8.944272e-10
+  Broken-reciprocity log-slope in q/sig = 1.9998  (expected ~ 2.0000)
+  Max broken self-torque                = 2.105711e-05  (>> GW scale!)
+  Max covariant symmetric self-torque   = 9.992007e-20  (<< GW scale!)
+  Coordinate-fixed sigma Nordtvedt F_R  = 2.182942e-07  (>> GW scale!)
+  Proper-metric sigma Nordtvedt F_R     = 0.000000e+00  (= 0)
+[Test 2C] Non-separable Kerr-Schild Hamiltonian over 8000 steps:
+  Naive explicit split |dH|             = inf  (non-symplectic drift)
+  Explicit RK4 |dH(T/2)| -> |dH(T)|     = 4.624e-11 -> 1.034e-10  (monotonic secular drift), |dLz| = 8.214e-10
+  Implicit Midpoint |dLz|               = 2.220446e-14  (exact quadratic invariant < 1e-12!), max|dH| = 3.919e-06
+-> AUDIT TEST 02 PASSED.
+
+============================================================================
+AUDIT TEST 03: Relativistic Einstein-Vlasov-Boltzmann & AP H-Theorem
+============================================================================
+[Test 3A - massive] alpha in [1, 1e-14] spread = 0.000e+00, |S^x|/rho_E = 0.213375 (< 1)
+[Test 3A - null   ] alpha in [1, 1e-14] spread = 0.000e+00, |S^x|/rho_E = 0.315509 (< 1)
+[Test 3B - Adversarial] Explicit-frame AP step at v_LRF != 0 (dt/tau=1): |dP0|/P0 = 1.1948e-03, |dP1|/|P1| = 5.7833e-03 (VIOLATES 4-momentum!)
+[Test 3B - Implicit Landau-Lifshitz AP] Sweep across Kn = tau:
+  tau =  1.0e+02 | max_4mom_err = 1.236e-16 | min(f) = 9.958e-09 | dS_H = +4.1075e-03 | ||f-feq||/||feq|| = 6.144e-01
+  tau =  5.0e-01 | max_4mom_err = 1.748e-16 | min(f) = 4.414e-09 | dS_H = +2.8006e-01 | ||f-feq||/||feq|| = 3.486e-01
+  tau =  1.0e-03 | max_4mom_err = 9.385e-15 | min(f) = 1.665e-10 | dS_H = +4.1120e-01 | ||f-feq||/||feq|| = 1.640e-03
+  tau =  1.0e-06 | max_4mom_err = 6.180e-16 | min(f) = 1.543e-10 | dS_H = +4.1120e-01 | ||f-feq||/||feq|| = 1.645e-06
+[Test 3C - Curved AMR] Coarse-fine conservation err = 0.000e+00, restriction err = 0.000e+00, min(rho_E) = 3.432e-01 (> 0)
+-> AUDIT TEST 03 PASSED.
+
+============================================================================
+AUDIT TEST 04: Curved-Space DEC Gauss Law & Near-Extremal EMV (|Q|/M -> 1)
+============================================================================
+[Test 4A] Dynamically warping curved 3+1 mesh (120 steps, 24 relativistic particles):
+  Discrete continuity |d_t varrho + div J| = 4.329870e-14  (expected < 1e-14)
+  Naive non-densitized |D_i E^i - 4pi rho| = 6.423441e+00  (FAILS in dynamic metric!)
+  DEC densitized |D_i E^i - 4pi rho_q|     = 2.575717e-14  (expected < 1e-13)
+  DEC 3D magnetic |D_i B^i|                = 0.000000e+00  (expected < 1e-14)
+[Test 4B] Near-extremal RN throat (Q/M=0.99999, r+=1.00447, kappa=4.432e-03):
+  Sub-critical charge (q/m=0.50): smooth horizon crossing min_r = 0.8497 < r+, |dE| = 1.160e-10
+  Super-critical charge (q/m=1.15): Lorentz repulsion bounce min_r = 3.9515 > r+, |dE| = 5.235e-11
+  Exact extremal (Q/M=1, q/m=1) Majumdar-Papapetrou force cancellation residual = 4.441e-16
+-> AUDIT TEST 04 PASSED.
+
+============================================================================
+ALL 4 INDEPENDENT ADVERSARIAL AUDIT SUITES PASSED: True
+============================================================================

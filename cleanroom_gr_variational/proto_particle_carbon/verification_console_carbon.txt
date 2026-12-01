@@ -1,0 +1,89 @@
+==============================================================================
+PILLAR 1 CLEAN-ROOM VERIFICATION SUITE (CARBON)
+==============================================================================
+
+[TEST 1] Noether's Second Theorem & Pointwise \nabla_\mu T^{\mu\nu}(x) = 0:
+  sigma= 0.40 | Naive L1=1.180e-02 | S_coord pointwise L1=1.484e-02 (integrated=4.698e-09) | 4D Worldtube L1=5.343e-09
+  sigma= 0.20 | Naive L1=5.843e-03 | S_coord pointwise L1=7.387e-03 (integrated=1.433e-09) | 4D Worldtube L1=5.761e-09
+  sigma= 0.10 | Naive L1=2.915e-03 | S_coord pointwise L1=3.689e-03 (integrated=1.447e-09) | 4D Worldtube L1=9.513e-09
+  sigma= 0.05 | Naive L1=1.456e-03 | S_coord pointwise L1=1.844e-03 (integrated=1.489e-10) | 4D Worldtube L1=2.425e-08
+
+[TEST 2] Horizon Crossing & Causality (Photon Sphere -> Apparent Horizon -> Interior):
+  Mode: PG_horizon_penetrating
+    final_r_min: 0.4101857398379621
+    final_r_max: 1.0340498534928388
+    crossed_photon_sphere: True
+    crossed_apparent_horizon: True
+    max_eulerian_speed_v_n: 0.43415473318185493
+    min_DEC_relative_margin: 0.565835888924872
+    min_lapse_alpha_reached: 1.0
+    max_ADM_density_over_mp: 1.1101119991972666
+    acausal_exterior_mass_fraction_worldtube: 0.0
+    acausal_exterior_mass_fraction_gaussian: 0.001621726851889453
+  Mode: collapse_of_lapse_alpha_1e-8
+    final_r_min: 0.4198861924591158
+    final_r_max: 0.9933983503896965
+    crossed_photon_sphere: True
+    crossed_apparent_horizon: True
+    max_eulerian_speed_v_n: 0.7397545026709681
+    min_DEC_relative_margin: 0.26007786681504075
+    min_lapse_alpha_reached: 1.0000704158946328e-08
+    max_ADM_density_over_mp: 1.4901188594245198
+    acausal_exterior_mass_fraction_worldtube: 0.0
+    acausal_exterior_mass_fraction_gaussian: 0.0014544145504827354
+
+[TEST 3] Flat-Space Constant-Velocity & 2:1 AMR Reciprocity:
+  flat_2D_max_partition_of_unity_err: 1.554e-15
+  flat_2D_max_grad_partition_of_unity_err: 1.421e-14
+  flat_2D_active_self_potential_max_norm: 9.710e-03
+  flat_2D_reciprocal_SBP_max_self_force: 4.162e-20
+  flat_2D_rel_velocity_drift_200steps: 5.551e-17
+  flat_2D_unsubtracted_ITD_GL2_rel_E_err: 1.481e-07
+  flat_2D_unsubtracted_ITD_GL2_rel_v_ripple: 5.708e-04
+  flat_2D_broken_nonreciprocal_DTI_rel_v_drift: 6.719e-02
+  amr_prolongation_pou_err: 0.000e+00
+  amr_galerkin_dof_count: 63
+  amr_variational_flat_force_max: 1.594e-13
+  amr_variational_mass_conservation_err: 3.990e-17
+  amr_active_galerkin_unsubtracted_interface_force_max: 5.300e-06
+  amr_active_galerkin_split_subtracted_interface_force_max: 3.149e-19
+  amr_naive_grid_scaled_sigma_kick_O_q_over_sigma: 5.642e-03
+
+[TEST 4] Weak-Field Orbit (R_0=20M, q=1e-2): Spurious O((q/sigma)^2) vs Physical GW Inspiral:
+  q_over_sigma_scan: [0.01, 0.02, 0.04, 0.08]
+  spurious_nonvariational_dR_dt: [8.37e-06, 3.349e-05, 0.00013396, 0.00053583]
+  measured_power_law_exponent_vs_q_over_sigma: 1.999995e+00
+  measured_power_law_exponent_fixed_sigma: 2.000000e+00
+  peters_mathews_dR_dt_at_R20_q1e-2: 1.600000e-05
+  spurious_over_physical_GW_ratio_at_sigma_0p5: 2.093090e+00
+  variational_GL4_conservative_dR_dt_25orbits: 5.439788e-18
+  variational_GL4_conservative_rel_Lz_err: 1.573539e-15
+  variational_GL4_conservative_rel_E_err: 1.777040e-16
+  variational_radiative_dR_dt_measured: -1.784858e-05
+  variational_radiative_to_Newtonian_PM_ratio: 1.115536e+00
+
+[TEST 5] Temporal Reciprocity (80 Orbits) & Strong-Field (2,2)x(3,3) Plunge + Recoil (q=1e-3):
+  temporal_80orbits_async_Lie_blew_up: True
+  temporal_80orbits_async_Lie_blowup_step: 4811
+  temporal_80orbits_async_Lie_last_finite_rel_J_err: 6.504753e+138
+  temporal_80orbits_async_Lie_last_finite_rel_E_err: 1.076402e+140
+  temporal_80orbits_explicit_RK4_rel_J_err: 7.730305e-08
+  temporal_80orbits_symplectic_GL2_rel_J_err: 8.368780e-15
+  temporal_80orbits_explicit_RK4_rel_E_err: 2.065485e-07
+  temporal_80orbits_symplectic_GL2_rel_E_err: 2.050876e-06
+  plunge_q_1e-3_peak_Psi22_amp: 1.071656e-03
+  plunge_q_1e-3_peak_Psi33_amp: 2.384987e-04
+  plunge_measured_QNM_220_omega_Re: 3.741249e-01
+  plunge_exact_Leaver_QNM_220_omega_Re: 3.736720e-01
+  plunge_measured_QNM_220_omega_Im: 8.006546e-02
+  plunge_exact_Leaver_QNM_220_omega_Im: 8.896200e-02
+  plunge_measured_QNM_330_omega_Re: 5.893358e-01
+  plunge_exact_Leaver_QNM_330_omega_Re: 5.994430e-01
+  plunge_measured_QNM_330_omega_Im: 9.702779e-02
+  plunge_exact_Leaver_QNM_330_omega_Im: 9.270300e-02
+  plunge_radiated_energy_over_q2_M: 5.326159e-01
+  plunge_single_mode_parity_recoil: 0.000000e+00
+  plunge_22x33_BH_recoil_v_kick: 1.138610e-07
+  plunge_22x33_BH_recoil_over_q2: 1.138610e-01
+
+ALL 5 PILLAR-1 CARBON VERIFICATION ASSERTIONS PASSED!
