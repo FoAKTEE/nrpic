@@ -6,7 +6,7 @@ card member: `../step01/scripts/read_step1.py` (exact per-mode band, dumps by he
 passed, B-20261201-124722-8226f3c), Newtonian wave reference `../step01/scripts/newton_wave.py`
 read on ng = 128 (A12, R1).
 
-## 2026-12-01 09:22 PST: predictions for the step-2 entries and the processor runs, before any of them
+## 2026-12-01 09:20 PST (labelled 09:22 at first; commit a2dadef13 at 09:21): predictions for the step-2 entries and the processor runs, before any of them
 
 Card budget of this step: 2.3-3.4 card-h (A12 table); disk about 0.43 TB on /data
 (/data at 94 per cent, 6.8 TB free at 09:18). Build `.work/build_gpu_v09` for every card entry.
@@ -95,7 +95,7 @@ below; partners gd1, S-a and the Newtonian seed-2 pair).
   same number of snapshots as seed 1 within 2 per cent (340 and 233). Read by `newton_wave.py`
   (ng 64 and 128) into R^{N,wave}(seed 2) next session; e_seed by A12 R2.
 
-## 2026-12-01 09:27 PST: queued and started; M8 state; prediction for its early reading
+## 2026-12-01 09:24 PST (labelled 09:27 before I read the clock; commit cf96c6dad): queued and started; M8 state; prediction for its early reading
 
 Queued (priority 2, build v0.9, at 09:21): q0141 L1, q0142 L4, q0143 M64a. Waiting: five jobs of
 the account in Slurm at 09:16 (6005-6009), two cards shared first-in first-out with another user.
@@ -120,3 +120,21 @@ and q0107, interpolated in a where the partner has no dump at that time) [JUDGEM
 - M8-e2 (G3-2 early): M8/q0107 within 0.99-1.01 (the band is eight modes per axis on both
   meshes, early and smooth). REFUTED outside 0.97-1.03 (indicative only: G3-2 is judged at
   a = 64, 100, 132).
+
+## 2026-12-01 09:27 PST: outcome of the M8 early reading (B-20261201-172442-cf96c6d); a cause test, prediction first
+
+Rows (raw exact band; m8_early.png looked at below):
+- t = 1.0 (a = 2.25), every member at a dump of its own: M8/q0060 = 1.0000001 in amplitude,
+  M8/q0107 = 1.0026. M8-e1 HOLDS and M8-e2 HOLDS at t = 1.
+- t = 1.4375 (a = 2.95), M8's end-of-segment dump: M8/q0107 = 1.0046 (q0107 interpolated between
+  its dumps at t = 1.25 and 1.5): M8-e2 HOLDS. M8/q0060 = 1.084 with q0060 log-interpolated in a
+  between its dumps at t = 1 and t = 2 (its cadence is 1.0 in t): M8-e1 REFUTED as written
+  (outside 0.98-1.02).
+- Candidate cause [JUDGEMENT, untested]: the interpolation, not the member. The early band grows
+  from zero (about t^2 at first, N6) and is not a power law in a over 1.0 in t; RE-R3 tested the
+  interpolation only over 0.25 in t. Test (can fail), `read_m8.py --coarse`: q0107 at t = 1.4375
+  interpolated from its own dumps at t = 1 and 2 only, against its neighbouring dumps (1.25,
+  1.5). Prediction: fine/coarse amplitude ratio within 1.07-1.09 (= 1.084/1.0046 divided by the
+  q0060/q0107 ratio at t = 1, 1.0026). REFUTED outside 1.05-1.11: then the 8 per cent is in M8 or
+  q0060, not in the interpolation. Rule from now on (either way): K2 is read only at times where
+  both M8 and q0060 have a dump (integer t), never interpolated.

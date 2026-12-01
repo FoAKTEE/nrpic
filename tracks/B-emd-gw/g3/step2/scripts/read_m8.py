@@ -32,7 +32,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--np", type=int, default=2)
+    ap.add_argument("--coarse", action="store_true",
+                    help="cause test: q0107 at the M8 times interpolated from its dumps at integer t only "
+                         "(the cadence of q0060) against its own neighbouring dumps")
     o = ap.parse_args()
+    if o.coarse:
+        return coarse(o)
     times = [th for th, fn in r1.index(M["M8"]) if th > 1e-6]
     plan, sel = [], {}
     for t in times:
@@ -78,6 +83,46 @@ def main():
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(o.out, f"m8_early.{ext}"), dpi=130)
+
+
+def coarse(o):
+    d = M["q0107"]
+    rows_all = r1.index(d)
+    times = [th for th, fn in r1.index(M["M8"]) if th > 1e-6]
+    plan = []
+    sel = {}
+    for t in times:
+        fine = r1.bracket(d, t)
+        ints = [(th, fn) for th, fn in rows_all if abs(th - round(th)) < 1e-6]
+        lo = [x for x in ints if x[0] <= t + 1e-9]
+        hi = [x for x in ints if x[0] > t + 1e-9]
+        crs = [lo[-1]] if abs(lo[-1][0] - t) < 1e-6 else [lo[-1], hi[0]]
+        sel[t] = (fine, crs)
+        plan += [(fn, False) for th, fn in fine + crs]
+    rows = r1.measure(plan, o.np)
+    res = []
+    for t in times:
+        a = float(r1.rc.vlib.scale(t))
+        fine, crs = sel[t]
+        pf = r1.interp([rows[fn] for th, fn in fine], a, "raw_exact")
+        pc = r1.interp([rows[fn] for th, fn in crs], a, "raw_exact")
+        rec = {"t": t, "a": a, "P_fine": pf, "P_coarse": pc, "fine_files": [fn for th, fn in fine],
+               "coarse_files": [fn for th, fn in crs], "amp_ratio_fine_over_coarse": float(np.sqrt(pf/pc))}
+        res.append(rec)
+        print(json.dumps(rec), flush=True)
+    json.dump({"rows": res}, open(os.path.join(o.out, "m8_coarse.json"), "w"), indent=1)
+    r1.fs.use_style()
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.plot([r["a"] for r in res], [r["amp_ratio_fine_over_coarse"] for r in res], "o-",
+            label="q0107: neighbouring dumps / dumps at integer t")
+    ax.axhline(1.0, c="k", lw=0.6)
+    ax.set_xlabel("a")
+    ax.set_ylabel("amplitude ratio")
+    ax.set_title("interpolation over 1.0 in t, early band")
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(o.out, f"m8_coarse.{ext}"), dpi=130)
 
 
 if __name__ == "__main__":
