@@ -59,3 +59,19 @@ Predictions for the reference computations of `ref/` (run after this entry is co
 - R10 (second-order scalar-induced tensor power, order of magnitude only): during inflation the
   induced P_h is of order (H^2/(4 pi^2 Mpl^2))^2 ~ 1e-23, i.e. below 1e-10 of P_t in both decks.
   Refuted if the estimate exceeds 1e-6 of P_t.
+
+## Entry 2 (2026-12-01 05:10 PST): prediction for the audit arithmetic (run E of README)
+
+Hypothesis (AUDIT.md section 3): P1's real-space figures (Figs. 2, 4, 8, S10) carry the factor
+(2 pi)^(3/4) = 3.97 per order in the noise amplitude relative to ours, the factor between P2's
+printed real-space draw prefactor and the correct one (spec/SPEC.md 5.4).
+Prediction for `ref/audit_amp.py` on the ten rows quoted from RESULTS.md: P1(read)/(ours x 3.97^n)
+lies in [0.5, 2] for at least seven of the ten rows and the median over rows lies in [0.7, 1.4];
+P1(read)/ours (without the factor) has a median in [2.5, 6]. Refuted if fewer than five rows fall
+in [0.5, 2] or the median with the factor is outside [0.5, 2]. (Reading precision of P1's figures:
+about 10 per cent at best, a factor 2 on log axes, RESULTS.md line 10-11.)
+
+Reference runs started 05:00 PST: E-20261201-125341-f0a2854 (checks, stopped by me after 8 min:
+the sourced system with atol = 1e-30 crawled; recorded failed, exit -15), its second attempt
+E-20261201-130021-13d9216 (atol scaled by |h0|), and E-20261201-130014-3119a26 (predictions, 5
+processes).
