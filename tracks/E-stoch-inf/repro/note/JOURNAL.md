@@ -683,3 +683,12 @@ undefined references or citations, no overfull boxes; ghostscript /prepress 5.28
 the accepted kinds (dictionary "comoving curvature perturbation" on zeta, 7.5/7.7 in tables and scripts); the 4.3 hit
 on (0.315 +- 0.018) at line 349 is of batch 47. Pages read at 75 dpi: 4 (one-point paragraph), 14 (G3 "not yet
 covered"), 22 (verdict table), 35 (Table XVII ends on its page with the five new rows).
+
+## Entry 32 (2026-12-01 09:06 PST, lead of E, batch 48): the G3 ladder schematic was stale; R19
+
+Fig. 16 (schem_ladder_g3.py) still showed the level-2 runs as "queued" and their outcome as a running leg (slate), from
+the 71-pair state of batch 34. Changed: the run box reads "16 mirrored pairs", the outcome "reported, tails move little"
+(slate now means "reported without a criterion", legend and caption changed to match). Prediction for R19 (run_all,
+2 cores): every output equal to R18's except fig_g3_ladder (its PNG differs only in the three labels); checks.json all
+true; ledger identical to R18's; compile clean; the PDF stays below 5.2 MB after ghostscript. Refuted by any other
+difference.
