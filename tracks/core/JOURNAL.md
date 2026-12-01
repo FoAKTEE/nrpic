@@ -4085,3 +4085,13 @@ prediction (21:24 -> 21:23), T12 outcome (21:33 -> 21:32).
 Card time: none started or queued by this session. Processors: at most 6 cores at a time.
 No local run open at close. The trial clone `scratch/core/tmp/trial_v012` stays (1.3 GB)
 until v0.12 is judged.
+
+### Prediction M12 (21:43Z), the trial-merge build against the branch's build on two-field decks
+
+R12 and T12 run decks without `nfields`; nothing yet runs the new code with the trial-merge
+build. `analysis/b52/mf_twobuild.py`: card cases k1_ds32 and k2_dq32t (32^3, t = 4.5) with
+`scratch/core/exe/core_multi-field/athena_cpu` (built from 1bf92df8, athenak/src tree
+6b877f9c) and with the trial-merge build (same tree), four runs side by side on one core
+each, about 5 min. Expect: exit 0 everywhere and every output file identical (cmp). Refuted
+by any differing file: then the two builds differ in more than their directory, and the
+release's processor executable must be the one the card's twin was checked against.
