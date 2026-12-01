@@ -236,3 +236,17 @@ noise_tensor/card.list`, executables of `scratch/core/exe/core_noise-tensor/`, a
   delta phi; <|H|/[H]> and <|M|/[M]> within a factor 1.5 of the twin after t = 0.5; cost
   of the tensor sector: zone-cycles per second lower by at most a factor 1.6 (five more
   synthesised fields beside six). Refuted by a stop, or a scalar field moved by 1e-2.
+
+## Entry 4 (06:20): prediction of the floor test F (before it runs)
+
+The run battery (core-20261201-133628-edb953a, read in entry 5) gave for the tensor-only
+`lattice` runs e = 2.3e-5 at Courant 0.25 and a ratio of 4.09 to Courant 0.125 at the
+end, where I had predicted a fall by 8 to 24. Two readings: (a) a term of second order
+in the step in the tensor path; (b) a fourth-order term of 1.9e-5 on a floor of about
+4.5e-6 that does not depend on the step, the nonlinear terms of the tensor field (h of
+7e-6 rms at the end), which give e(0.25)/e(0.125) = (C + a)/(C + a/16) = 4.1 for a =
+4.15 C. Test F separates them: the same two runs with `noise_tensor_scale = 1e-3`
+(nonlinear terms a thousand times smaller relative to the field). Prediction for (b): at
+scale 1e-3 the ratio at the end lies between 12 and 20, e(0.125) falls below 3e-6 and
+e(0.25) stays between 1.3e-5 and 2.3e-5. Refuted, and reading (a) stands, if the ratio
+stays below 6.
