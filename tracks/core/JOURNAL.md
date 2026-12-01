@@ -3770,3 +3770,24 @@ main checkout was touched.
   tensor option is not exercised on ranks (it stops there).
 Threaded build `.work/build_omp_v11rc` started 20:33Z (JOBS=4) for publication; not tested
 beyond what the serial and card builds were.
+
+### Session close (20:40Z), batch 50
+
+Done: (1) q0136 closed (job 6012 COMPLETED) and judged: K2, K3 held; K1 coefficients held;
+three clauses failed as written (K1 e bound, K1 constraint records, K4 factor 1.5); the
+constraint clause tested by KM (refuted as framed) and KP (refutation criterion not met;
+my magnitude prediction failed); card check PASS for what the release changes, by the rule
+written before the numbers. Track E's q0137 named as second witness. (2) Merge 794cf797
+(source = 01202bb7), builds serial/MPI/threaded, R11 75/75, T11 180 files, B4, Q11, M11
+held. (3) RELEASE-v0.11.md final (no words NOT RELEASED), CHANGELOG core-v0.11,
+noise_tensor.md (7.1, E's rounding-floor wording, noise_kick_tensor = false), rng.md 6.2;
+`scratch/core/exe/core_nrpic_v11/` with athena_cpu 3f168be7, athena_cpu_mpi 8bd69eac,
+athena_cpu_omp 4b88263c, athena_gpu df1e1dae, COMMIT, SHA256SUMS (`sha256sum -c` 16 OK),
+READY; the branch's READY points there. (4) Posts to E-stoch-inf and orch (outbox
+20261201T203545Z). Slip recorded above (a 30 s build in the main checkout's .work, removed).
+Also: an edit of RELEASE-v0.11.md was sent through the Artifact tool by mistake, which
+published the file as a private page (claude.ai/artifact/9sbojiVntMoiEQRqtc3ewd); not deleted
+(deletion is the user's call), told in the report.
+Card time used by this session: none started (q0136 had been queued in batch 47; 0.11
+card-hours). Processors: at most 6 cores at a time (builds 3+3, then tests 2+2+1, M11 2,
+threaded build 4 with the figure run 1).

@@ -22,8 +22,7 @@ headline:    (1) core-v0.11 MADE FINAL by core: RELEASE-v0.11.md first line "REL
              (3) CHANGELOG core-v0.11; noise_tensor.md (7.1 card build; E's rounding-floor
              wording; noise_kick_tensor = false = tensor slice without kicks); rng.md 6.2.
 last-result: KP (core-20261201-201357-0d36ff3); R11 (core-20261201-202347-756f17e)
-pending:     no queue entry of this owner from this session; no local run open at close
-             except the threaded build if noted in HANDOFF.
+pending:     no queue entry of this owner from this session; no local run open at close.
 next:        1. clerk: tag core-v0.11 on 01202bb7, builds .work/build_{cpu,gpu}_v11, copy
                 noise_tensor.md and rng.md to coord/INTERFACES/, CLAUDE.md row
              2. if orch rules a failed clause blocks: NOT RELEASED back in the first line

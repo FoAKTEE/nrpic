@@ -29,7 +29,7 @@ worktree `/data/haiyangw/nrpic/wt/core`. Another core session works on `core/mul
 3. **Merge** of `origin/core/noise-tensor` (794cf797; manifest add/add resolved to ours; T2
    row patch applied in the merge). Source = 01202bb7 [VERIFIED].
 4. **Builds** `.work/build_cpu_v11rc` (serial), `.work/build_cpu_mpi_v11rc`, `.work/build_omp_v11rc`
-   (threaded; see STATUS for whether it finished and was published). R11 75/75 identical
+   (threaded, 326 s, published as athena_cpu_omp, run in no test). R11 75/75 identical
    (core-20261201-202347-756f17e), T11 180 files identical (core-20261201-202358-b87f621), B4
    (core-20261201-202940-19a088c, compared by -203130-599a59a), Q11 ALL OK
    (core-20261201-202403-b4cf7f3), M11 held (core-20261201-202817-ba9896a). Figures looked at.

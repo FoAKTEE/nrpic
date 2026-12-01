@@ -65,9 +65,9 @@ from dumps).
 Published 2026-12-01 by the lead of core in a new directory,
 `/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v11/` (COMMIT, SHA256SUMS, READY,
 `examples/`): `athena_cpu` (serial; the build of R11, T11, Q11, sha256 3f168be7...),
-`athena_cpu_mpi` (Open MPI; the build of M11, 8bd69eac...) and `athena_gpu` (one A100; copy of
+`athena_cpu_mpi` (Open MPI; the build of M11, 8bd69eac...), `athena_cpu_omp` (below) and `athena_gpu` (one A100; copy of
 `scratch/core/exe/core_noise-tensor/athena_gpu`, df1e1dae..., the executable that q0136 and
-q0137 ran), all of the source tree 01202bb7. A threaded build (`athena_cpu_omp`, Kokkos OpenMP) was compiled from the same tree in `.work/build_omp_v11rc` at the end of the session; it is in the directory only if SHA256SUMS lists it (COMMIT says how it was built), and it was run in no test. The branch's directory
+q0137 ran), all of the source tree 01202bb7. `athena_cpu_omp` (threaded, Kokkos OpenMP, 4b88263c...) was compiled from the same tree in `.work/build_omp_v11rc` at the end of the session and run in no test (not a byte reference). The branch's directory
 `scratch/core/exe/core_noise-tensor/` stays. The release builds `.work/build_{cpu,gpu}_v11` in
 the main checkout are the clerk's.
 
