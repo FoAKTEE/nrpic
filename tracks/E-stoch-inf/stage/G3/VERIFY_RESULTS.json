@@ -1,10 +1,10 @@
 {
   "track": "E-stoch-inf",
   "gate": "G3",
-  "commit": "8753817cbfbb442d0208e436bbc300bd721333f8",
-  "verified_utc": "2026-12-01T14:03:00Z",
-  "export": "/data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-8753817-20261201T140227Z",
-  "result": "PASS",
+  "commit": "fe8e01e67d9ea9e484b6875d887ca50f3797f249",
+  "verified_utc": "2026-12-01T17:02:02Z",
+  "export": "/data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-fe8e01e-20261201T165533Z",
+  "result": "FAIL",
   "checks": [
     {
       "check": "clean",
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of 8753817cbfbb (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-8753817-20261201T140227Z/tree",
+      "message": "clean export of fe8e01e67d9e (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-fe8e01e-20261201T165533Z/tree",
       "detail": null
     },
     {
@@ -38,8 +38,8 @@
     },
     {
       "check": "package",
-      "status": "WARN",
-      "message": "stage/G3/ lacks EVIDENCE.md (decision 0012; STAGE_REPORT.md comes from `report`); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016)",
+      "status": "PASS",
+      "message": "EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016)",
       "detail": null
     },
     {
@@ -68,9 +68,14 @@
     },
     {
       "check": "runs",
-      "status": "PASS",
-      "message": "403 run manifests finished (30 hand-written, read as decision 0012 allows); failures of 7 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded",
-      "detail": null
+      "status": "FAIL",
+      "message": "1 of 445 runs have problems; 7 waived",
+      "detail": {
+        "E-20261201-153921-9bc2b1f": [
+          "status is submitted: not finished (nrpic-run finish)",
+          "missing /data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-153921-9bc2b1f/sha256sums.txt"
+        ]
+      }
     },
     {
       "check": "runs-waived",
@@ -324,12 +329,12 @@
     {
       "check": "checksums",
       "status": "WARN",
-      "message": "23966 output files: 0 hashed again (bytes read, 0.0 MB), 23966 taken from the cache (3516.18 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
+      "message": "27477 output files: 216 hashed again (bytes read, 0.38 GB), 27261 taken from the cache (3533.07 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
       "detail": {
-        "rehashed_files": 0,
-        "rehashed_bytes": 0,
-        "cached_files": 23966,
-        "cached_bytes": 3516183112606,
+        "rehashed_files": 216,
+        "rehashed_bytes": 377394596,
+        "cached_files": 27261,
+        "cached_bytes": 3533065855818,
         "full": false,
         "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
         "notes": []
@@ -338,13 +343,146 @@
     {
       "check": "status",
       "status": "PASS",
-      "message": "STATUS.md has 34 lines",
+      "message": "STATUS.md has 27 lines",
       "detail": null
     },
     {
       "check": "rerun",
-      "status": "WARN",
-      "message": "re-run skipped (--no-rerun)",
+      "status": "PASS",
+      "message": "12 of 12 scripts and commands ran cleanly in the export",
+      "detail": null
+    },
+    {
+      "check": "compare",
+      "status": "PASS",
+      "message": "24 regenerated files compared with the committed ones; 0 differ beyond tolerance (rtol 1e-06, atol 1e-12, PNG rms 0.005)",
+      "detail": [
+        [
+          "note/figures/fig_deltan.pdf",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/fig_noise.pdf",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/fig_background.pdf",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/schem_timeline.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/fig_freezing.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/fig_noise.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/fig_sr_order.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/fig_sr_order.pdf",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/schem_dataflow.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/schem_dataflow.svg",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/fig_cost.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/fig_sr_freezing.pdf",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/fig_cost.pdf",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/fig_sr_freezing.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/fig_deltan.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/fig_background.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/schem_architecture.svg",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/schem_architecture.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/schem_timeline.svg",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/fig_freezing.pdf",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/fig_sr_modes.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/fig_sr_modes.pdf",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ],
+        [
+          "note/figures/fig_sr_constraints.png",
+          "PASS",
+          "identical"
+        ],
+        [
+          "note/figures/fig_sr_constraints.pdf",
+          "PASS",
+          "regenerated (vector files carry dates; the PNG preview is compared)"
+        ]
+      ]
+    },
+    {
+      "check": "regenerate",
+      "status": "PASS",
+      "message": "all 24 committed figure files regenerated",
       "detail": null
     }
   ]

@@ -1,25 +1,38 @@
 # Re-verification: E-stoch-inf G3
 
-`harness/bin/nrpic-stage verify E-stoch-inf G3` on 2026-12-01T14:03:00Z, clean export of commit `8753817cbfbb` in `scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-8753817-20261201T140227Z`. Result: **PASS**.
+`harness/bin/nrpic-stage verify E-stoch-inf G3` on 2026-12-01T17:02:02Z, clean export of commit `fe8e01e67d9e` in `scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-fe8e01e-20261201T165533Z`. Result: **FAIL**.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 8753817cbfbb (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-8753817-20261201T140227Z/tree |
+| export | PASS | clean export of fe8e01e67d9e (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-fe8e01e-20261201T165533Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
-| package | WARN | stage/G3/ lacks EVIDENCE.md (decision 0012; STAGE_REPORT.md comes from `report`); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
+| package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
 | note-pdf | PASS | note/main.pdf committed after the last .tex change |
 | style | PASS | 2 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py) |
 | fig-script | PASS | 12 figures, each with its script |
 | min-figs | PASS | 3 schematics and 9 data figures (brief 13.4 asks at least 1 and 1 at G3) |
-| runs | PASS | 403 run manifests finished (30 hand-written, read as decision 0012 allows); failures of 7 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded |
+| runs | FAIL | 1 of 445 runs have problems; 7 waived |
 | runs-waived | WARN | failures of the manifest check waived: 7 runs named in main's coord/WAIVERS.md (decision 0019 item 6): E-20261123-035724-b661081: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-152119-38957ba: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-153146-d965002: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-153347-18e7c21: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-164235-49b0945: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1) |
 | run-notes | WARN | 30 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | 23966 output files: 0 hashed again (bytes read, 0.0 MB), 23966 taken from the cache (3516.18 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
-| status | PASS | STATUS.md has 34 lines |
-| rerun | WARN | re-run skipped (--no-rerun) |
+| checksums | WARN | 27477 output files: 216 hashed again (bytes read, 0.38 GB), 27261 taken from the cache (3533.07 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
+| status | PASS | STATUS.md has 27 lines |
+| rerun | PASS | 12 of 12 scripts and commands ran cleanly in the export |
+| compare | PASS | 24 regenerated files compared with the committed ones; 0 differ beyond tolerance (rtol 1e-06, atol 1e-12, PNG rms 0.005) |
+| regenerate | PASS | all 24 committed figure files regenerated |
+
+## runs
+
+```
+{
+ "E-20261201-153921-9bc2b1f": [
+  "status is submitted: not finished (nrpic-run finish)",
+  "missing /data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-153921-9bc2b1f/sha256sums.txt"
+ ]
+}
+```
 
 ## runs-waived
 
@@ -183,12 +196,139 @@
 
 ```
 {
- "rehashed_files": 0,
- "rehashed_bytes": 0,
- "cached_files": 23966,
- "cached_bytes": 3516183112606,
+ "rehashed_files": 216,
+ "rehashed_bytes": 377394596,
+ "cached_files": 27261,
+ "cached_bytes": 3533065855818,
  "full": false,
  "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
  "notes": []
 }
+```
+
+## compare
+
+```
+[
+ [
+  "note/figures/fig_deltan.pdf",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/fig_noise.pdf",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/fig_background.pdf",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/schem_timeline.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/fig_freezing.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/fig_noise.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/fig_sr_order.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/fig_sr_order.pdf",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/schem_dataflow.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/schem_dataflow.svg",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/fig_cost.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/fig_sr_freezing.pdf",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/fig_cost.pdf",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/fig_sr_freezing.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/fig_deltan.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/fig_background.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/schem_architecture.svg",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/schem_architecture.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/schem_timeline.svg",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/fig_freezing.pdf",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/fig_sr_modes.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/fig_sr_modes.pdf",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ],
+ [
+  "note/figures/fig_sr_constraints.png",
+  "PASS",
+  "identical"
+ ],
+ [
+  "note/figures/fig_sr_constraints.pdf",
+  "PASS",
+  "regenerated (vector files carry dates; the PNG preview is compared)"
+ ]
+]
 ```
