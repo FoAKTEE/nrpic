@@ -1,35 +1,36 @@
 # STATUS of D-bh-dress
 
 gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with reservations
-             (signed 2026-11-26, coord/GATES.md). G3 (growth law, infalling matter, null-test bound):
-             scope amended A1-A6 (scope/SCOPE_G3.md section 11); A6 (batch 41) carries out decision 0051
-             item 3: mesh leg G-8 and G-12u, G-6u only if it qualifies. 60 card-hours toward G3; 3.72 used
-             (EG8 1.47, timing 0.05, G-8 2.20). No G3 stage package yet (one member read).
-headline:    G-8 (M/8, N, 400 M, run D-20261128-062142-c5666c4): the horizon mass follows the exact LTB
-             growth law to +0.17 to +0.25 per cent in all 45 bins of 10 M from 50 to 492 M of the swallowed
-             dust's proper time (G3-G1 bound 0.5), +0.10 to +0.24 per cent with the shells' lead carried;
-             slope d ln M / d ln a within 3e-3 of the exact one; all 119848 dust removals by the horizon rule;
-             795/795 searches found (reader D-20261128-160553-b500509, g8_read.png).
-             M/6 does not qualify on processors: the search at t = 0 is not found (reason 6) in G-6u's deck
-             and in the null pair at M/6 (run D-20261128-160418-b618bff). core-v0.9 = core-v0.8 byte for byte
-             on the G-8 deck (same run, K3): new members on v0.9.
-last-result: g3/amend/JOURNAL.md entries 8-13; REVIEW-wave3 section 28; outbox g3-mesh-leg-m6-not-qualified.
-failed:      this session: lead-bias size band (shift 1.05e-4 at its low end against 2e-4); K2 "found at
-             t = 0" at M/6 (all three decks); S-4N count (140 tracers left out); S-e1 "identical row"
-             (expansion columns at round-off); the first G-8 reader run D-20261128-160544-089d6f8 (syntax).
-             Not predicted: G-8 minus FK rises with time (6.5e-5 to 1.6e-4). Batch 40: E2 as written, T-12u
-             mass band, T-16u (memory), P-A1. Older: STATUS of batch 35 and stage/G2.
-next:        1. Read G-12u (q0111) when it ends: G3-G1, e-bar_12 against e-bar_8 (no order), lead
-             2. Processor work of A5 before any G-12u criterion is read: Claim D reader on G2's snapshots
-                (D1*), polished re-searches of V-1L4/V-1L/V-1L16, G3-G3 power on measured noise
-             3. G-8-e1 (gauge leg, smoke test held) when a D chain ends; then the 16N data
-blockers:    none for G-12u; G-6u: the ruling's reading (outbox, confirmation asked); later criteria: A5 work
-needs:       orch: g3-mesh-leg-m6-not-qualified (confirm the reading of Q1). core: eg8-read-and-g16u-memory
-             (moot for G3 after 0051 item 3; kept for the record)
-offers:      g3/amend/tools/g8_read.py (growth law against the exact solution, lead brackets, slope);
-             m6_smoke.py (byte identity of two builds on one deck); make_g3_decks.py (all G3 decks)
-budget:      G3: 60 card-hours; used 3.72; queued caps 15.2 (q0110 0.2, q0111 11, q0112 4). Processors this session:
-             one 4-core run (~20 min), one 2-core run (~20 min), two readers on one core.
-card jobs:   q0110 D-T6u (batch), q0111 D-G3-G12u (chain), q0112 D-G3-G8-4N (chain); all waiting, core-v0.9,
-             priority 2.
+             (signed 2026-11-26, coord/GATES.md). G3 (growth law, infalling matter, null-test bound) open:
+             scope/SCOPE_G3.md A1-A6 and the note under A6 of 2026-12-01; what is missing in stage/G3/OPEN.md.
+             60 card-hours toward G3; 15.15 used (EG8 1.47, timing 0.05, G-8 2.20, T-6u 0.01, G-12u 8.55,
+             G-8-4N 2.87). No G3 package is offered.
+headline:    The code reproduces the exact LTB growth law at M/12 to +0.04 to +0.13 per cent in every 10 M bin
+             from 50 to 494 M of the swallowed dust's proper time (G-12u, reader D-20261201-133352-d1a0523),
+             at M/8 to +0.17 to +0.25 (G-8) and at M/8 with 4N to +0.22 to +0.24 (G-8-4N); from M/8 to M/12 the
+             deviation falls 2.1-3.5 times in every 50 M window; the slope d ln M / d ln a agrees to 4.4e-3.
+             Mesh error (no order, ruling 0051 item 3): |e8 - e12| <= 1.7e-3 raw, 9.9e-4 with A3's vacuum
+             offsets - an offset of M_AH set in the first 20 M (growth after 20 M differs by -2.7e-4 +- 2.7e-4).
+             Finder grid (decision 0057 item 3): the deck grid (16,8) lies 2.2e-4 below (48,24) at both meshes,
+             equal to 3e-6 (D-20261201-124242-d313a1c): cancels between members, raises each deviation by 2.2e-4.
+             T-6u: M/6 cannot find the horizon at t = 0 on the card either; G-6u is not run (A6).
+             K4: core-v0.10 = core-v0.8 bytes on the G-8 deck (D-20261201-124227-ba1334a).
+last-result: g3/amend/JOURNAL.md entries 14-17; stage/REVIEW-wave3.md section 29; stage/G3/OPEN.md.
+failed:      this session: the mesh-difference band (entry 14 [1e-4, 8e-4]; measured 1.7e-3 raw); the
+             particle-leg direction (4N lies 2-3e-4 ABOVE N after 200 M) and its rms band; G-12u's bin band
+             [+0.05, +0.25] at its low end (0.040 %); PR1 on G-8 not testable as written (no own search at 400 M);
+             first K4 submission D-20261201-124101-171bc5d cut by my own 60 s timeout (failed, on record).
+             Earlier: STATUS of batch 41 (lead-bias band, K2 at M/6, S-4N count, S-e1 digits).
+next:        1. Read G-8-e1 (q0128) when it ends: G3-E1's window means (legs_read.py with a G-8-e1 member)
+             2. Processor work: A2's per-particle reader (t = 0 map test, D1* from FN4 on G2's snapshots, then
+                G3 members); Claim N probes (ES-1L, V-1L at M/8 and M/16, 100-300 M; polish_probe.py)
+             3. G-8-16N: data (esf_data.py at h/2.52), smoke test with memory, prediction, queue (cap 8)
+blockers:    none for G-8-e1; G3-G4 needs G-8-16N; Claim D and G3-L1 need A2's reader
+needs:       orch: g3-mesh-leg-read-and-a6-reading (confirm the item-by-item reading of A6's rule)
+offers:      g3/amend/tools/legs_read.py (members against the exact LTB law, window means, vacuum offsets,
+             member differences), polish_probe.py (polished re-search of restart files on several grids),
+             probe_fig.py, k4_v10.py (byte identity of a build on the G-8 deck)
+budget:      G3: 60 card-hours; used 15.15; queued cap 3.5 (q0128). Processors this session: K4 1 core
+             (~18 min), grid probes 4 cores (~45 min), vacuum probes 1 core (~25 min), two readers 1 core.
+card jobs:   q0128 D-G3-G8-e1 (chain, core-v0.10, priority 2): waiting (Slurm at the cap of five at 05:00).
 relaxed lapse: no run uses it; G3 states why no other slicing is possible (SCOPE_G3 section 8).

@@ -35,6 +35,9 @@ Updated in the lead session of batch 41 (2026-11-28 08:27 PST). Closed risks are
 
 | R29 The G2 verifier or the gate review may find a defect in readers written by the lead alone (conv3 was changed once after its first reading; np_partial labels a whole reading "partial") | medium | corrections before the gate | VERIFIER.md | answer every finding with a new registered run; keep the post hoc change labelled (entry 27) |
 
+| R30 The particle leg runs the wrong way late: at M/8 the 4N member lies 2-3e-4 above N after 200 M (three 50 M windows beyond three standard errors; g3/amend entry 16). One card run per particle number cannot separate run-to-run noise from a systematic of N | certain (measured) | G3-G4 may fail or need a different reading; the 0.1 per cent agreement of the window means still holds | G-8-16N (and, if needed, a second seed at N) | prediction for 16N written before its run; card runs are not byte-reproducible, so a repeat of G-8 on the card would measure the noise (not in the scope; an amendment if needed) |
+| R31 The mesh leg has two members and no order (rulings 0051 item 3; T-6u and K2 show M/6 cannot find the horizon at t = 0): the mesh error of the growth law is quoted as |e8 - e12| <= 1.7e-3 raw, an offset of the horizon mass fixed in the first 20 M | certain | G3's mesh statement is a bound, not a convergence order | - | stated as such in the note and the package; the grid offset (2.2e-4, equal at both meshes) cancels in it |
+
 Closed:
 - R17 (ES-F's faces at +-192 M and executable): ES-F met every criterion except one early finder sample (g2runs entry 10); ES-FL repeats it at +-768 M.
 - R15 (G1 waited on the ruling d-pre-3-criterion): decision 0021 item 2 ruled; C7 judged on that wording with Q16 (batch 4a).

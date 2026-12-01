@@ -706,3 +706,24 @@ open: the ruling; the three processor items of A5; G-8 at 400 M. Card-hours used
 - Journal times from `date`; three headers first written a minute or two ahead and corrected before push.
 open: G-8-e1 when a D chain ends; the processor work of A5; G-12u's and G-8-4N's reads. Card-hours this session:
   none run (G-8's jobs ran between sessions, 2.20).
+
+## 2026-12-01 04:33-05:50 PST, lead of batch 46 (Opus): the mesh and particle legs read; the finder grid; G-8-e1 queued
+
+- Queued first (prediction in g3/amend entry 14): q0128 D-G3-G8-e1 (chain, cap 3.5, core-v0.10, priority 2). Slurm was
+  at the cap of five (A and B) at 05:00, so it waits.
+- Closed with `nrpic-run finish`: T-6u (q0110), G-12u (q0111, 8.547 card-hours), G-8-4N (q0112, 2.871). G3 total 15.15.
+- K4 (D-20261201-124227-ba1334a): core-v0.10 gives the bytes of core-v0.8 on the G-8 deck. The first K4 submission
+  (D-20261201-124101-171bc5d) was cut by a 60 s timeout I put on the submit call: failed, on record.
+- Note under A6 in SCOPE_G3 (committed before the read): G3-G1 and G3-G5 read now; the mesh error with A3's vacuum
+  offsets re-searched first; G3-G3 lapses; Claim D and G3-L1 wait for A2's reader. Sent to orch for confirmation.
+- Read (legs_read.py, D-20261201-133352-d1a0523, figure looked at): G3-G1 holds at G-12u (+0.04 to +0.13 %) and
+  G-8-4N (+0.22 to +0.24 %); G3-G5 holds (4.4e-3); e8/e12 = 2.1-3.5; mesh error 1.7e-3 raw, 9.9e-4 corrected, an offset
+  of M_AH set in the first 20 M. Failed: the mesh-difference band, the particle-leg direction (4N above N late), the
+  G-12u bin band at its low end; PR1 on G-8 not testable as written.
+- Decision 0057 item 3 (D-20261201-124242-d313a1c, figure D-20261201-133715-bd0780f looked at): the deck grid (16,8)
+  lies 2.2e-4 below (48,24) at both meshes, equal to 3e-6; the vacuum probes reproduce G2's tight values to 7e-9.
+- stage/G3/OPEN.md written (claim by claim, card-hours); REVIEW-wave3 section 29; RISKS R30, R31.
+- Outbox: orch g3-mesh-leg-read-and-a6-reading (request). Acked: release-core-v0.10, rulings-0057, decision-0058,
+  core finder-angular-grid.
+- Not done: the note section of the growth law (handed over; HANDOFF item 3).
+open: G-8-e1 (q0128) read; A2's reader and D1*; Claim N probes; G-8-16N data and smoke test; the note section.
