@@ -60,7 +60,7 @@ Held = the criterion as written holds; failed as written = it does not (the reas
 | M1 spectator: Khat, At kicks of field 2 exactly 0 | J - Pi_b,1 I_1 at most 8.5e-22 (J about 1e-7; header rounding) at all 12 dumps (E-20261201-194635-5f94d4c) | u_1^1, I_1, J identical bits at spectator scales 0, 1, 2 (T4) | held |
 | M1 inflaton sector differs from n = 1 at second order only, rms difference/rms field <= 10 (rms dchi)^2 | against the single-field twin: phi 2e-7, Pi 2.5e-6, gxx 2.5e-5, At_ij 3.7e-4 against the bound 5e-11 (E-20261201-194635-5f94d4c); the code-path part alone (two fields with the spectator off against n = 1): at most 5.8e-7 (E-20261201-195450-83cd158); the spectator's part (on against off): the 3.7e-4 (E-20261201-195335-48ad790); its order: see M1' | 5.6e-7 (phi), 1.7e-6 (Pi) for the path; "1.4e-3 of its bound" (T4) | FAILED AS WRITTEN; the bound is mis-scaled (section 3, A3), not the code, if M1' holds |
 | M1' order of the spectator's effect: (scale 2 - off)/(scale 1 - off) | K, chi, gxx, At_ij 4.0000 at every dump; phi 3.953 then 3.993 to 3.998; Pi 3.839 at t = 0.54, then 3.961 to 3.9996 (AthenaK E-20261201-195430-2c7cff7, analysis E-20261201-200204-66ac14a, `fig_ratio_M1.png`); the same 3.67e-4 at half the step (E-20261201-194720-1f4408c, E-20261201-195818-3d14d53) | ratio 4.0000 for phi, Pi, K, chi at scales 200/100 (T4) | held: second order (Pi at the first dump 3.84, where the difference is a few 1e-15 absolute) |
-| M1'' the code-path part (spectator off against one field) at half the step | PENDING list H (E-20261201-195817-ea02418) | agreement "at the truncation error of the lockstep integrator" (core journal 1.6) | see section 3 |
+| M1'' the code-path part (spectator off against one field) at half the step | at most 7.7e-8 against 5.8e-7 at the full step: phi, K, chi, gxx fall by 14 to 16 (fourth order), At_ij by 4 to 7 and late Pi by 7 to 16 (AthenaK E-20261201-195817-ea02418, E-20261201-194720-1f4408c; analysis E-20261201-201119-c1ab47b) | agreement "at the truncation error of the lockstep integrator" (core journal 1.6) | the two paths converge to each other; a part of the At_ij, Pi difference at about second order in the step, not explained (request to core) |
 | M2 spectator shell power at N_k + 3 against the realisation's own linear field | 1.1e-5 for abs(n) <= 3, 5.9e-4 at all 31 shells (E-20261201-194635-5f94d4c) | 1.6e-4 (abs(n) <= 4, continuum), 3.9e-4 against the lattice response | held (1e-3, 5e-3) |
 | M3 phi-chi correlation, abs(r) < 3/sqrt(count) at 99 per cent of shells | 31 of 31; chi-square 24.4 for 31, p = 0.79 (same run) | 46 of 46 shells | held |
 | M4 (Track E's deck: double quadratic, turn peak 1.45 H about 2.4 e-folds after the last crossing), 32^3 | per-shell P_R after the turn against the paired reference within 7.9e-4 (all 31 shells); growth through the turn (factors 3.3 to 20.6 across shells) within 3.7e-4 (E-20261201-195036-69a78b1, run E-20261201-193446-43641ed, `fig_m4.png`) | T13 on core's deck: 5.3e-4, growth 1.1e-4 | held at 32^3 (1e-2, 2 per cent) |
@@ -92,7 +92,17 @@ Held = the criterion as written holds; failed as written = it does not (the reas
 
 ## 3. Blocking for a release
 
-blocking for a release: none [PROVISIONAL until lists E and G are read, section 2b M1', M1'']
+blocking for a release: none
+
+Every failure above is a failure of a criterion as written (M1's bound is mis-scaled; my own thresholds for the
+decoupled control in the first half e-fold, for per-mode M_i at one dump, for the order of the path difference in
+At_ij), not of the code: the slice satisfies the constraints on a turning trajectory, the noise of every field is
+drawn per quantum mode and contracted with a mode matrix that my independent integration reproduces at the RK4
+step error (fourth order), the cross power and the turn's growth of P_R agree with my paired reference, the
+spectator acts on the inflaton at second order exactly, restart and the lean dump are byte-exact, and the options
+absent leave the tensor candidate's bytes on my deck. Not covered by this check (and therefore not cleared by it):
+the card build (q0145), 64^3 and 128^3 (M4's resolution leg, M8), four rolling fields, the 75 regression items
+(core's run).
 
 ## 4. Amendments proposed to SPEC_MULTIFIELD.md (2026-12-01; the earlier wording stays, struck through by the lead)
 
@@ -142,5 +152,11 @@ noise level 2 for several fields (stops); a comparison with core's analysis scri
 
 - To the lead (E-stoch-inf): accept or reject A1-A7 into `../plan/mf/SPEC_MULTIFIELD.md` (dated, earlier wording
   kept); copy the blocking line to the outbox for core and orch (decision 0062 item 1(b), (c)).
-- To core: one sentence in `multi_field.md` section 2 that `noise_mode_scale_<alpha>` (and every new key) must be in
-  the deck on a fresh start (the command line refuses it; my first f1m stopped, run E-20261201-193018-b602f35).
+- To core: (1) one sentence in `multi_field.md` section 2 that `noise_mode_scale_<alpha>` (and every new key) must be
+  in the deck on a fresh start (the command line refuses it; my first f1m stopped, run E-20261201-193018-b602f35).
+  (2) Not blocking: the difference between the two-field path (spectator off) and the single-field path converges
+  at fourth order in the step for phi, K, chi, gxx but only at about second order for At_ij (and late Pi) (M1'',
+  7.7e-8 of the perturbation at cfl 0.125): say whether either path applies the At_ij kick (or the source in it) with
+  a first-order time interpolation.
+- To orch: decision 0062 item 1(c) is settled without a third reader: core's slice is the one that satisfies the
+  linearised constraints (section 1).

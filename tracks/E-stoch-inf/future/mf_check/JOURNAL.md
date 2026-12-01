@@ -279,3 +279,13 @@ as entry 10 foresaw).
 Consequence for M1: as written it fails (3.7e-4 against 5e-11) because its bound is mis-scaled; the code passes
 (i) J = Pi_b,1 I_1 to rounding, (ii) the code path alone (spectator off against one field) within 5.8e-7, (iii) the
 spectator's effect exactly second order. Amendment A3 of CHECK.md.
+
+Outcome of entry 10 (12:14 PST; AthenaK runs E-20261201-195817-ea02418 (SPoff125) and E-20261201-194720-1f4408c
+(SP1125); analysis E-20261201-201119-c1ab47b, figure fig_spect panel (a) looked at; panels (b), (c) are empty by
+construction for a run without the spectator): prediction FAILED AS WRITTEN. The code-path difference (two fields
+with the spectator off against one field) at half the step is at most 7.7e-8 of the perturbation against 5.8e-7 at
+the full step: a factor 7.5 for the maximum over fields, not 16. Per field: phi, K, chi, gxx fall by 14 to 16 from
+t = 1.5 on (fourth order in the step); At_ij by 4 to 7 from t = 2.5 on and Pi by 16 falling to 6.6 at late times,
+i.e. a part of the At_ij and Pi difference converges at about second order in the step. Both paths converge to each
+other; which path carries the slower part is not established (cause not named: no run separates it). Size: at most
+7.7e-8 of the perturbation at cfl 0.125, 5.8e-7 at cfl 0.25, against 1e-4 of the lockstep's own step error.
