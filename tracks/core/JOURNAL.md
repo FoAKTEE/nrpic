@@ -3953,3 +3953,50 @@ python problems scripts docs` empty) and this build can be the release candidate
 Second attempt core-20261201-211439-dd47e3b FAILED (my script's error again, no result
 taken): "More than one history, event log, or restart output block found" (output7 turned
 into a second history block). The deck copy now leaves the restart block out instead.
+
+### Outcome DS1-DS4 (21:22Z), run core-20261201-211734-fc546cb (third attempt; figure `fig_deposit_step.png` looked at)
+
+Four variants, each about 40 s and 10 GB on one core, exit 0; x line y = z = 0.001.
+- **DS1 HOLDS**: D0 against A's P0v10 tab: max relative difference 4.0e-6 (A's tab has 6
+  digits). Release v0.11 deposits A's t = 0 profile as v0.10 and v0.6 did. Relative jumps of
+  E between the leaf points either side of x = +-0.3125 and +-0.625: 1.12 and 2.04 per cent
+  (A: 1.1 and 2.0).
+- **DS2 HOLDS in its refutation criterion, FAILED in one magnitude**: D1 (no filter): rho_c =
+  E chi^(-3/2) inside every root cell on |x| < 2.5 constant to 5.9e-16 (relative spread;
+  bound 1e-12) [VERIFIED: order-zero spread of root-level clouds]; jumps of rho_c 2.42 per
+  cent at +-0.3125 and 4.73 per cent at +-0.625 - the second above my upper bound of 4 per
+  cent: the unfiltered step is about twice the filtered one (the two binomial passes with
+  compensation halve it), which I did not foresee. The curve of E inside a root cell is
+  chi^(3/2), i.e. 1/sqrt(gamma): figure, left and middle panels.
+- **DS3 location HOLDS, magnitude FAILED**: D2 (deposit_min_level = 1): rho_c constant inside
+  every level-1 cell (6.5e-16), not inside root cells (spread 1.0); new steps at +-0.15625 and
+  +-0.46875 (14 and 40 per cent), at +-0.3125 31 per cent and +-0.625 60 per cent: not 0.25
+  to 0.75 of D1's but 13 times more. The refutation criterion (steps only at root faces, or
+  of D1's size) is not met: the cap sets where the steps are. My magnitude was wrong because a
+  cap at level 1 is finer than the particle spacing (one particle per root cell, an eighth
+  per level-1 cell): the CIC clouds of level-1 size no longer overlap and the deposit shows
+  the particle lattice (alternating cells, figure), which is what the level cap exists to
+  prevent; E at the peak falls from 0.1724 to 0.1559.
+- **DS4 first part HOLDS, second FAILED**: D3 (deposit_fine_shape, CIC): rho_c varies inside
+  root cells (spread 0.071), but the jumps are 2.22 per cent at +-0.3125 (0.92 of D1's) and
+  1.86 per cent at +-0.625 (0.39): not at most 1/3. With the linear cloud the option gives
+  each leaf cell the integral of the tent plus a uniform shift per lattice cell
+  (nrpic.cpp 1085-1112); the shifts of neighbouring lattice cells differ where the particle
+  spacing varies, so a step of first order remains. The option does not remove A's steps
+  with CIC.
+Answer to A forming: (1) yes, the level cap, at the root level for both 1 and 8 particles
+per root cell (the first set-up deposit is always at deposit_min_level, the second takes
+the root level from the density of the first); no prolongation: an order-zero spread over
+the leaf cells, divided by sqrt(gamma) per leaf cell; (2) v0.11 = v0.10 = v0.6 here; (3) no
+continuous spread exists for CIC; tested next for TSC.
+
+### Prediction DS5 (21:22Z), before the TSC variants
+
+Same script and inputs, variants D5 (no filter, `deposit_shape = tsc`) and D4 (D5 with
+`deposit_fine_shape = true`); about 1.5 min on one core. Expect: D5 rho_c constant inside
+every root cell (spread <= 1e-12), jumps at +-0.3125 and +-0.625 within a factor 2 of D1's
+(TSC smooths over three root cells instead of two); D4 jumps at both faces at most 1/3 of
+D5's (inside a lattice cell the quadratic cloud's weight is w + (dw/dx)(x - x_c),
+nrpic.cpp 1077-1084: the sum of a smooth distribution is second order on the leaf cells).
+Refuted by D4 jumps above 1/3 of D5's: then no option of the release removes the step and
+the answer to A's question 3 is "more particles per root cell" only.

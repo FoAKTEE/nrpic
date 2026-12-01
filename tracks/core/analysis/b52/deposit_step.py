@@ -46,6 +46,10 @@ VARIANTS = {
            "particles/deposit_min_level=1"],
     "D3": ["particles/nfilter=0", "particles/filter_compensate=false",
            "particles/deposit_fine_shape=true"],
+    "D4": ["particles/nfilter=0", "particles/filter_compensate=false",
+           "particles/deposit_shape=tsc", "particles/deposit_fine_shape=true"],
+    "D5": ["particles/nfilter=0", "particles/filter_compensate=false",
+           "particles/deposit_shape=tsc"],
 }
 XMIN, H_ROOT = -10.0, 20.0/64.0
 
@@ -177,9 +181,10 @@ def main():
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(1, 3, figsize=(fs.FULL_WIDTH, 2.9))
     col = {"D0": fs.PAL["blue"], "D1": fs.PAL["red"], "D2": fs.PAL["yellow"],
-           "D3": fs.PAL["green"]}
+           "D3": fs.PAL["green"], "D4": fs.PAL["orange"], "D5": "0.45"}
     lab = {"D0": "deck (2 binomial passes, compensation)", "D1": "no filter",
-           "D2": "no filter, deposit_min_level = 1", "D3": "no filter, deposit_fine_shape"}
+           "D2": "no filter, deposit_min_level = 1", "D3": "no filter, deposit_fine_shape",
+           "D4": "no filter, TSC, deposit_fine_shape", "D5": "no filter, TSC"}
     for n in names:
         if lines.get(n) is None:
             continue
@@ -187,8 +192,9 @@ def main():
         m = np.abs(x) < 1.25
         ax[0].plot(x[m], e[m], color=col[n], lw=0.9, label=lab[n])
         ax[1].plot(x[m], rho[m], color=col[n], lw=0.9, label=lab[n])
-        if n in ("D1", "D2", "D3"):
-            ax[2].plot(x[m], rho[m]/lines["D1"][2][m] - 1.0 if lines.get("D1") else rho[m],
+        ref = "D5" if n in ("D4", "D5") else "D1"
+        if n in ("D1", "D2", "D3", "D4") and lines.get(ref) is not None:
+            ax[2].plot(x[m], rho[m]/lines[ref][2][m] - 1.0,
                        color=col[n], lw=0.9, label=lab[n])
     for xx in ax:
         for k in range(-4, 5):
@@ -196,7 +202,7 @@ def main():
         xx.set_xlabel(r"$x$")
     ax[0].set_ylabel(r"$E$ at $t=0$ (code units)")
     ax[1].set_ylabel(r"$\rho_c = E\,\chi^{-3/2}$")
-    ax[2].set_ylabel(r"$\rho_c$ over $\rho_c$ of D1, minus 1")
+    ax[2].set_ylabel(r"$\rho_c$ over $\rho_c$ of D1 (CIC) or D5 (TSC), minus 1")
     ax[0].legend(fontsize=5.5, loc="lower center")
     ax[0].set_title("dotted: root-cell faces", fontsize=7)
     fig.tight_layout()
