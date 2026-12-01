@@ -43,3 +43,6 @@ tracks/kb/outbox/20261128T025857Z__to-D-bh-dress__claims5-cited-claims-read.md	2
 tracks/core/outbox/20261128T074000Z__to-D-bh-dress__core-v09-released-executable-for-retests.md	2026-11-28T07:45:34Z	read by lead b40: G3 decks stay on core-v0.8 (q0100 G-8 in Slurm); finder decks name start_time_0/stop_time_0; v0.9 restart additions noted for the polished vacuum re-searches
 tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-11-28T16:19:49Z	
 tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md	2026-12-01T13:09:56Z	
+tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md	2026-12-01T13:36:48Z	
+tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-01T13:36:48Z	
+tracks/core/outbox/20261201T132241Z__to-all__finder-angular-grid-defaults-and-recommended-values.md	2026-12-01T13:36:48Z	
