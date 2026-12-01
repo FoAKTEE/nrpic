@@ -12,7 +12,35 @@ Verdict words: **reproduced** (my number from my reader agrees with the lead's w
 **reproduced with another number** (the verdict stands, my number differs and I say why), **not reproduced**,
 **not recomputed**.
 
-SECTION_1
+## 1. Per criterion: my verdict beside the lead's (CRITERIA.md "State", which points to CHECK_VERDICTS.md)
+
+Runs of mine: tests E-20261201-211525-7b1cb05; W1-W3 E-20261201-211941-e079904 (from the checker's dumps of
+E-20261201-144230-0d0a8e9 member T1, E-20261201-150553-0707bfd members P1, PM, PH, PMH, L3, L3m and
+E-20261201-154454-2897314 member P0, executable of `core/noise-tensor`, the release source tree); own linear reference
+E-20261201-212203-22d634c; own run on the RELEASE executable E-20261201-211309-cf82fa8 (member V1) read by
+E-20261201-214044-617c436; card SR128T read by E-20261201-212509-7463365. Figures in `fig/`, each looked at.
+
+| Item | Lead's state | My number (run) | My verdict |
+|---|---|---|---|
+| T1(a) At | held (1.2e-15 of rms; core 3.4e-15) | max 2.7e-15 to 3.4e-15 of rms, six components, against my synthesis (own Philox: KAT and numpy agree; own polarisation rule; window from the header) (211941) | **reproduced** |
+| T1(a) gt | diagonal failed as written, held under A1 (4.4e-16 absolute) | off-diagonal 2.3e-15 of rms h; diagonal 4.4e-16 absolute = 2 ulp(1) = 5.3e-10 of rms h (211941) | **reproduced** (failed as written, held under A1) |
+| T1(b) kick T^h | held (1.2e-15) | 2.5e-15 (dump 0) and 3.1e-15 (dump 1) of rms with the record's S_h; T^h_zz = -xx - yy 2.4e-15; my own S_h equals the record's within 9.0e-16 once the header's eps2 is read as -dln eps1/dN (with +dln eps1/dN: 2.2e-4, a reading fault of mine, JOURNAL entry 4) (211941, 212203) | **reproduced** |
+| T3(i) odd M | failed as written (rounding floor); held under A2 (factor 1.76) | odd M absolute 6.9e-16 to 2.2e-14, 1.6e-9 (t = 0) to 1.8e-4 (t = 8.5) of my rms(qh At); s = 1 over s = 1e-3 at most 1.763 (211941) | **reproduced** |
+| T3(ii) E[M] ratio | failed as written; held under A4 at 20 of 21 dumps (one dump fails) | with P0 subtracted, at the 20 dumps after t = 0 above 10 floors: 0.2413-0.2797, t = 5.25 (0.2797) fails; without P0 0.24-1.05 (211941) | **reproduced with another number** (my range starts at 0.2413 at t = 4.76, 14.9 floors, inside [0.24, 0.26]; the count differs by the t = 0 dump; the one failure is the same dump) |
+| T3(iii) odd H = R_lin | failed as written at t <= 0.8 and t >= 6.3; held under A3 at 35/35 | least-squares factor odd H / R_lin 1.0000; remainder below 1e-3 of rms odd H for 1.03 <= t <= 6.04 only; A3 holds at 35 of 35 dumps (211941; R_lin from my own stencil symbols, tested against real-space stencils to 1.9e-13 in 211525) | **reproduced** |
+| T3(iv) E[H] ratio | failed as written (background part); held after subtracting s = 0 (0.2483-0.2554, 16 dumps) | 0.2483-0.2554 at the 15 dumps after t = 0 above 10 floors; without P0 1.00-1.75 (211941) | **reproduced** |
+| T3(v) control | held from t = 0.79 | not recomputed | **not recomputed** |
+| T4 det, trace, TT | held | |det gt - 1| <= 1.3e-15; |gt^ij At_ij| <= 6.5e-16 max|At|; TT fraction of odd gt 1 - 2e-16, no power outside the mode set (211941) | **reproduced** |
+| T4 odd divergence | failed as written after t = 0 (rounding floor), held under A2 (factor 1.05) | after t = 0: s = 1 over s = 1e-3 at most 1.054 (floor); at t = 0: 1.3e-11 of my rms(qh At) (the checker 9.6e-13 with its scale; TESTS.md does not define the scale), of which the first-order part is below 1.6e-14 (s = 1e-3 pair) (211941) | **reproduced with another number** (t = 0 value depends on the undefined scale; not first order either way) |
+| T10 variance | held (4.5e-5; z = 0.84) | against the lattice sum (my own lattice mode functions y_n, my draws) at most 4.5e-5 after t = 0.25; against the continuum sum (record's W h, or mine) 1.8e-4 (2.1e-4 with mine); z = +0.844 (211941, 212203) | **reproduced** with the lattice reading; **fails 1e-4 with the continuum reading** (TESTS.md says "lattice sum"; the difference is the stencil dispersion, not normalisation) |
+| T2-like, own run on the release executable | (T2 held: e 5.9e-5 tensor only at scale 1e-3, 32^3) | both sectors at scale 1, 32^3: e against my lattice reference at most 5.9e-5, against my continuum W h 3.2e-4 at the end; shell power over my linear power x the realisation's draws within 1.6e-5 at |n|^2 <= 16 (V1, 214044) | **reproduced** on the release processor build, with both sectors |
+| T8(c)-like, own run | (card 128^3: median r/(16 eps1) 0.9849) | lockstep r/(16 eps1 at crossing) 0.9828-0.9836 per shell, my own modes the same within 3.2e-6; mesh r over the realisation's linear r at |n|^2 <= 16: 0.99984-1.000001 (V1, 214044) | **reproduced** (32^3; the card's median includes sampling of 854 shells) |
+| T8(a) card | held (7.1e-6 rms at |n|^2 <= 256) | per shell mesh Delta[h^TT] over the realisation's linear spectrum (record W h, my draws): max 1.6e-4, rms 2.4e-5 at |n|^2 <= 256; e per mode 5.4e-6; all shells within 7.7e-3 (212509) | **reproduced** |
+| T8(b) card | 7/854 beyond 3 sigma | not recomputed | **not recomputed** |
+| T9(b) card / processors | held (1.2e-6) | not recomputed (my USR runs are read for M and H only) | **not recomputed** |
+| T9(c) | failed as written (H 29.1, M 9.26 on the card); H held under A7, M failed under A7 | section 3 | see section 3 |
+| T0, T5, T6, T7 | held / held with amendments | not recomputed | **not recomputed** |
+
 
 ## 2. The amendments A1-A7 (TESTS.md, dated 2026-12-01, written after the results)
 
@@ -68,4 +96,33 @@ May not claim:
 6. That the T9(c) M failure is understood beyond what section 3 measured.
 
 
-SECTION_5
+## 5. What an independent gate reviewer should look at first
+
+1. The momentum record of the inflection deck with both sectors (T9(c), section 3): the only criterion that fails
+   as written AND as amended, on processors and on the card. Read section 3's decomposition and decide whether the
+   G2T text states the residual's order and size, and whether A7's factor 3 should be replaced by a criterion with a
+   mechanism (e.g. the even part of dM scaling as s^2 against an s = 1/2 member, at a fixed mode set).
+2. The amendments were all written after the results (TESTS.md says so). A1, A3, A4 are sound; A2's factor 2 has
+   almost no margin (1.763) and its power fades as At decays; A6 is weak and its s^2 pair was never run; A7-M is a
+   number without a mechanism (section 2).
+3. Two criteria depend on undefined readings: T10 ("own lattice sum": lattice or continuum mode functions, 4.5e-5
+   against 1.8e-4) and the t = 0 clause of A2/T4 (the scale rms(qh At)). The wording should fix them.
+4. Evidence on the release itself: the checker's processor runs used the executable of `core/noise-tensor` (COMMIT
+   30590b48 in CHECK.md), the release is 01202bb7. My V1 and USR members ran on the RELEASE processor executable and
+   reproduce the branch numbers (T2/T8-like, section 1); the card evidence (q0136, q0137) is the card build of the
+   release tree.
+5. The .tmodes header's eps2 is -dln eps1/dN; the interface does not say so (JOURNAL entry 4). Harmless for the code,
+   a trap for any reader that rebuilds S_h.
+6. Independence of this verification is partial (I read CHECK.md and CHECK_VERDICTS.md before predicting; JOURNAL
+   entry 0); my readers and references share no code with Track E's or core's.
+
+## Requests
+
+- **lead of E-stoch-inf**: copy my verdict column into `CRITERIA.md` (or point it to this file); adopt the claim and
+  no-claim lists of section 4 for the G2T text; fix the wording of T10 (which mode functions) and of the scale
+  rms(qh At) before a gate review; replace A7's M bound by a criterion with the mechanism of section 3; run the s^2 pair
+  of A6 or drop A6.
+- **core**: one sentence in `noise_tensor.md` section 5 that the `.tmodes` header's eps2 is -dln eps1/dN (the sign
+  convention of the scalar sources' background). Not a blocker.
+- **orch**: none.
+

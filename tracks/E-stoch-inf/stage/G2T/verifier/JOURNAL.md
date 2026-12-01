@@ -193,3 +193,21 @@ failure as written stays on record"), CHECK.md column "Verdict", CRITERIA.md col
 - A7 (M record within 3 x, H with R_lin removed): the H part rests on the predicted R_lin and is sound. The M part's
   factor 3 was set after seeing 2.06 on 32^3, with no cause named, and it fails on the card (9.26). Both wordings are
   on record as failed for M. A bound without a mechanism; item (3) asks for the mechanism.
+
+## Entry 8 (13:42 PST): outcomes of P4b, P4c (own run V1, member of E-20261201-211309-cf82fa8; readings 214003, 214044)
+
+V1: release executable, quadratic deck, both sectors, 32^3, nmax2 = 64, ran to t = 8.5 in 472 s (rc 0).
+- First reading (E-20261201-214003-3fe3ef8): shell powers as below, but e per mode 1.93 and R^NR per mode 0.86 off:
+  my Bunch-Davies phase convention differs from the mode files' by a constant phase per shell (interface 4 says a
+  mode function is fixed only up to it). Not a prediction outcome; a fault of my reader, kept on record. The second
+  reading aligns my phase to the files at t* (E-20261201-214044-617c436); powers do not depend on it.
+- P4b HELD: mesh TT power per shell over my linear power x the realisation's |beta|^2: |n|^2 <= 16 within 1.6e-5
+  (lattice and continuum reference alike); all shells within 3.9e-4 (lattice) and 8.1e-3 (continuum; the stencil
+  dispersion of `shells` at the top shells, as T2(c) and R9 predict). Per mode: e against my lattice reference at most
+  5.9e-5 (5.4e-5 at the end), against my continuum W h 3.2e-4 at the end. These equal the checker's T2(a) 5.9e-5 and
+  T2(c) 3.2e-4, which were measured tensor-only at scale 1e-3; here both sectors at scale 1, so the scalar sector does
+  not move the tensor modes at that level.
+- R^NR per mode (my formula of entry 2) against W R_q alpha_n with my scalar draws (dof 0): 8.8e-5 at |n|^2 <= 16,
+  median 2.9e-4: my curvature reading and the scalar draws are those of the code.
+- P4c HELD: lockstep r per shell / (16 eps1 at crossing) 0.9828-0.9836 (my own modes: the same within 3.2e-6); mesh
+  Delta[h^TT]/Delta[R^NR] over the realisation's linear ratio at |n|^2 <= 16: 0.99984-1.000001.
