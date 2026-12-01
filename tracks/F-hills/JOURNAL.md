@@ -1938,3 +1938,19 @@ exists at m/16 to 140 M, at m/12 and m/8 to about 21 M (R12, R8).
   outside the asymptotic regime; its pair merges by resolution). Refuted otherwise.
 - (PP46-3) The passage's m/12 - m/16 phase at 20 M (+0.28 deg) lies within 0.5 deg of the pair
   alone's (the early phase error is the binary's own, not the tide's). Refuted otherwise.
+
+### Outcome PP46 (F-20261201-130203-a828483; fig_b46_pair_phase.png read)
+
+Pair phase and separation minus m/16 (trackers, coordinate):
+- pair alone m/12 (R12): +0.006, +0.042, +0.146, +0.339 deg at 5, 10, 15, 20 M; separation -0.0011 M
+  at 20 M. PP46-1 MET.
+- pair alone m/8 (R8): -0.35, -1.27, -2.19, -2.94 deg; separation -0.38 M at 20 M (opposite sign,
+  8.7 times the m/12 value). PP46-2 MET.
+- passage m/12 (C + C2): +0.28 deg at 20 M (0.06 deg from the pair alone), +1.35 at 40 M, -4.9 at
+  60 M, -47 at 80 M, -71 at 100 M, -94 at 120 M; separation +0.08 M at 40 M, +0.76 M at 75 M (the
+  pair's first pericentre, 2.3 M at m/16), +0.48 at 100 M. PP46-3 MET.
+Reading [JUDGEMENT]: to 40 M the two meshes agree on the pair's phase to about 1 deg, as the pair
+alone does; the difference grows through the pair's first pericentre in the tidal field (60-80 M),
+not before. A two-mesh comparison of the passage on quantities before about 60 M is meaningful
+(differences of order 1 deg and 0.1 M); after the pair's pericentre it is not. No order is claimed
+(m/8 and m/12 differ from m/16 with opposite signs).
