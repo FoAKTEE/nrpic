@@ -4009,3 +4009,29 @@ build `scratch/core/tmp/trial_v012/.work/build_cpu_v12rc`, 2 workers, about 6 mi
 multi-field branch touches `scalar_field.cpp`, `_noise.cpp`, `_diag.cpp`, `_io.cpp`,
 `_slice.cpp` and `rng_mesh.hpp` and claims the bytes of the release with `nfields` absent.
 Expect: 180 files identical, none in another class (as T11). Refuted by any differing file.
+
+### Outcome DS5 (21:25Z), run core-20261201-212149-463cdb6 (figure looked at below)
+
+- D5 (TSC, no filter): rho_c constant inside root cells (8.2e-16); jumps 2.59 per cent at
+  +-0.3125, 4.86 at +-0.625, within a factor 2 of D1's (2.42, 4.73): **held**.
+- D4 (TSC with deposit_fine_shape): jumps 1.67 per cent at +-0.3125 (0.64 of D5's) and 0.81
+  at +-0.625 (0.17); the steps of 0.33 and 0.25 per cent at +-0.156 and +-0.469 are the
+  linear slope inside a root cell between neighbouring leaf points, not a jump. The clause
+  "at most 1/3 at both faces" **FAILED** at +-0.3125. So no option of the release spreads a
+  capped cloud continuously: TSC with `deposit_fine_shape` comes closest (0.64 and 0.17 of
+  its plain step), CIC with it 0.92 and 0.39. A defect? Not against the documented design
+  (nrpic.cpp 768-772: "spread uniformly over the leaf cells inside each lattice cell"), but
+  a limitation that biases the t = 0 profile by first-order steps of the cap spacing: put on
+  `NEXT_SOURCE.md` with this test.
+
+### Prediction DS6 (21:25Z), the cap one level finer with A's eight-particle data
+
+A's P2p data (8 particles per root cell, A-20261201-172832-0d02a5e/P2p_mu0.3: fields.bin,
+particles_track.nrp), A's deck as it is (D0) and with `deposit_ppc = 1.0` (D6). The cap rule
+gives root + floor(log2(cbrt(8 rho/rho_m / ppc))): with ppc = 2 the root level for rho <
+4 rho_m, with ppc = 1 level 1 where rho >= rho_m. Expect: D0 equal to A's P2p tab (jumps
+1.9 and 2.4 per cent at +-0.3125 and +-0.625); D6 with steps at the level-1 faces inside the
+region rho > rho_m (|x| below about 1) and its jumps at +-0.3125 between 0.3 and 0.7 of D0's,
+no alternating lattice pattern (one particle per level-1 cell). Refuted by jumps at least
+D0's or by a lattice pattern: then a finer cap does not help with eight particles per root
+cell and the answer to A's question 3 is "more particles" only.

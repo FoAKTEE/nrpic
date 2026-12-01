@@ -50,6 +50,9 @@ VARIANTS = {
            "particles/deposit_shape=tsc", "particles/deposit_fine_shape=true"],
     "D5": ["particles/nfilter=0", "particles/filter_compensate=false",
            "particles/deposit_shape=tsc"],
+    # the deck with half the particles per cell in the cap rule (for data with eight
+    # particles per root cell this moves the cap one level finer where rho > rho_m)
+    "D6": ["particles/deposit_ppc=1.0"],
 }
 XMIN, H_ROOT = -10.0, 20.0/64.0
 
@@ -181,10 +184,12 @@ def main():
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(1, 3, figsize=(fs.FULL_WIDTH, 2.9))
     col = {"D0": fs.PAL["blue"], "D1": fs.PAL["red"], "D2": fs.PAL["yellow"],
-           "D3": fs.PAL["green"], "D4": fs.PAL["orange"], "D5": "0.45"}
+           "D3": fs.PAL["green"], "D4": fs.PAL["orange"], "D5": "0.45",
+           "D6": fs.PAL["green"]}
     lab = {"D0": "deck (2 binomial passes, compensation)", "D1": "no filter",
            "D2": "no filter, deposit_min_level = 1", "D3": "no filter, deposit_fine_shape",
-           "D4": "no filter, TSC, deposit_fine_shape", "D5": "no filter, TSC"}
+           "D4": "no filter, TSC, deposit_fine_shape", "D5": "no filter, TSC",
+           "D6": "deck, deposit_ppc = 1"}
     for n in names:
         if lines.get(n) is None:
             continue
