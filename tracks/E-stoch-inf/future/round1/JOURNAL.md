@@ -44,3 +44,21 @@ scratch/core/exe/core_noise-tensor/athena_gpu (sha256 df1e1dae..., the build of 
   0.4, ~11 GB), q0148 E-f3c-seeds128 (release, 0.4, ~24 GB), q0149 E-f1-mesh256s (release, 1.0, ~18 GB); production
   entries preregistered at this entry. Total requested 2.1 card-hours, about 59 GB on /data. Next (not queued: at most
   four at a time): E-f1-mesh256h (`inputs/f1_mesh256h.list`, 1.0, ~18 GB).
+
+## entry-2 (2026-12-01 14:36 PST, lead of E, batch 52): q0146 ended; what of entry 1 can be judged
+
+- q0146 E-f1t-half128: job 6024 COMPLETED (14:17:48-14:22:02 PST, 4 min 14 s, 0.07 card-hours; SR128Th rc 0 at
+  14:19:44, USR128Th rc 0 at 14:22:02), run E-20261201-210218-c5e2b57 closed (55 files, 5.4 GB checksummed). Its
+  executable `scratch/core/exe/core_noise-tensor/athena_gpu` has the sha256 of the release's card executable
+  `scratch/core/exe/core_nrpic_v11/athena_gpu` (df1e1dae...): ruling requested that it counts as a release run.
+- T8(a) of SR128Th (entry 1: "lattice reference within 1e-3 for |n|^2 <= 256"), read with tensor/check/t8card.py,
+  run E-20261201-223206-d97fc46 (`t8/fig_t8card.png` looked at): HOLDS, rms 7.09e-6 at every dump after t = 0 (q0137's
+  SR128T: 7.1e-6): the tensor draws do not depend on the scalar scale, as predicted.
+- Not predicted, read on the way: the reader's ratio r = Delta[h^TT]/Delta[R] has its median over shells with more
+  than ten modes at 3.94 times 16 eps1 (q0137 at s = 1: 0.985), i.e. 4.00 x 0.985 as the quartered scalar power
+  requires; but the first shells give r_meas/r_ref = 0.39/0.175 = 2.2 instead of 4 (panel b). Cause not named
+  [TO VERIFY]: a part of the reader's low-shell Delta[R] that does not scale with the scalar amplitude is the first
+  thing to test (read USR128Th and SR128Th's R^NR against q0137's members at the same seed, shell by shell).
+- The F1 difference prediction (tensor-on minus scalar-only at s = 1 and 1/2) waits for q0147 (E-f1-amp128).
+- q0149 removed from the queue at 14:35 PST (round2 entry 2: four entries waiting at most; it returns with its
+  s = 1/2 partner).
