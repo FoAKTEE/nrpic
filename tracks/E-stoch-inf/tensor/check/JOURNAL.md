@@ -289,3 +289,49 @@ S6b done), list D E-20261201-152201-cdf4de7 (T7r). Figures looked at: `con_t3/fi
   predicted range 1e-9 to 1e-7: second order in h ~ 3e-6 against R ~ 5e-5 is h^2/R ~ 2e-7, not the "h^2 ~ 1e-10"
   TESTS assumed [JUDGEMENT on the order; the scaling with s of the scalar+tensor even part was not run].
   **T5(c) HOLDS**: 44 shells with more than 10 modes, max |Delta_B/Delta_A - 1| = 4.3e-6 (criterion 1e-4).
+
+## entry-9 (2026-12-01 07:49 PST, helper tensor/check): T2, T6, items 3a-3c (analysis E-20261201-154640-665bb5f; E-20261201-154509-34e6881 superseded)
+
+The first analysis 3 (E-20261201-154509-34e6881) is superseded and stays on record as failed: (i) argparse took
+`-1e-3` for an option (exit 2 before the constraint pairs); (ii) a defect of my reader: `LinRef` cached the reference
+per wave vector without the output times, so the second run of one `lin` call (L3b, S6b, S6c) was compared with the
+first run's times; it showed e = 3e-2 to 6e-2 at early dumps of the runs with a smaller step. Fixed in 665bb5f (times in
+the key); the rerun gives the numbers below. Figures looked at: `t2/fig_lin.png`, `tt3b/fig_tt_scalar.png`.
+
+- **T2 HOLDS (a, b, c)** on 32^3 (scale 1e-3): (a) e against my lattice reference at most 5.9e-5 at Courant 0.25
+  (criterion 1e-4), 5.4e-5 at the end; my numeric prediction (<= 3e-5, < 5e-6 from t = 3) FAILED: the step error of
+  the top shells at Courant 0.25 is 5.4e-5, not below 5e-6. (b) e(0.25)/e(0.125) at the last dump = 5.44e-5/3.65e-6 =
+  14.9 (criterion 12-20). (c) against the continuum W h_q e = 3.2e-4 at the end, my reference's lattice-continuum
+  distance being 2.9e-4 (factor 1.1; criterion within 2); the code is 5.9 times closer to the lattice reference at
+  Courant 0.25 and 81 times at 0.125. The scale-1 run P1 has the same e (5.43e-5) as the scale-1e-3 run: no nonlinear
+  floor is visible at this level on 32^3.
+- **T6 HOLDS**: successive differences of the per-mode tensor coefficients of SB, S6b, S6c (Courant 0.25, 0.125,
+  0.0625, scalar + tensor) fall by 16.09 at t = 7.76, 8.00 and 8.50 (order 4.01; criterion 12-21). Against my lattice
+  reference: 5.4e-5, 4.0e-6, 2.2e-6: the last halving gains only 1.8, so the code converges (to fourth order) to a
+  limit 2e-6 away from my linear reference; in a scalar + tensor run the TT coefficients also carry the TT leakage of
+  the scalar part (item 3b) [JUDGEMENT; not separated by a run].
+- **(3c) noise_kick_tensor = false (KF) HOLDS**: its t = 0 dump is byte-identical to P1's (same slice); afterwards
+  the mesh follows my no-kick lattice reference (free evolution of the window-cut slice) within 1.5e-6 (2.0e-7 at the
+  end); realisation 1.05 sd above the no-kick expectation.
+- **(3c) noise_background_eq = evolved (BE) HOLDS** for the tensor sector: runs to the end; e against my lattice
+  reference 3.4e-5 at the end (SB with the Friedmann background: 5.4e-5). The scalar sector of BE was not compared.
+- **(3c) nghost 2 and 3 (NG2, NG3, tensor only) HOLD**: e against the lattice reference built from their own stencil
+  symbols and polarisation vectors 5.5e-5 and 5.4e-5 at the end; against the continuum 8.1e-3 and 1.3e-3 (the larger
+  dispersion of lower-order stencils, as predicted). A wrong polarisation vector or kappa for nghost 2 or 3 would show
+  at order one.
+- **(3a) The odd part of M is rounding [VERIFIED by the amplitude pair]**: rms O[M] is an absolute floor, 2.1e-14 at
+  t = 0.79 and 1.9e-15 to 4.7e-15 for t >= 3 at s = 1e-3, the same as at s = 1 (1.7e-14, 3e-15); relative to
+  rms(qh At) the s = 1e-3 pair is 760 to 1240 times the s = 1 pair at every dump (1000 expected for an
+  amplitude-independent floor, 1 for a first-order residual). The same for the centred divergence of the odd At
+  (absolute 3.8e-17 at t = 8.5 for s = 1, 1/2, 1e-3). At t = 0 that divergence scales as s^3 relative to s (9.6e-13 at
+  s = 1, 1.4e-15 at 1e-3): the third-order part of the slice's det/trace rescaling. Mesh dependence: list E pending.
+- **T3(v) control**: with the continuum projector O[M]/rms(qh At) = 2.1e-8 at t = 0, 9.6e-6 at t = 0.79, 4.3e-3 from
+  t = 2.3 on; criterion "at least 1e-6" holds from t = 0.79, fails at t = 0 (the slice is dominated by the low shells,
+  where the two vectors nearly agree); the odd part of gt of the control has a non-TT power fraction 3.8e-6 (stencil
+  runs 2e-19): the test can fail.
+- **(3b) TT part of scalar-only runs: a mixture, as predicted [VERIFIED by the amplitude pair]**: TT power of
+  gt - delta in SA (noise_mode_scale 1) over SAh (1/2) = 16.0 at t = 0.54 (second order: scalar-induced), 4.65 at
+  t = 2.0, 4.015 at t = 5 and 4.012 at t = 8.5 (first order: a linear leakage of the scalar part into the TT
+  projection), with the total power ratio 4.000. Per shell at the end: 16.0 for |n|^2 <= 4 and the top shell, 4.0 for
+  the others. The TT share of the power, 1.25e-9 at the end (stencil projector; 2.45e-9 with the continuum one), is the
+  first-order leakage, the same at both amplitudes; it is a discretisation property, not physics. Mesh pair: list E.
