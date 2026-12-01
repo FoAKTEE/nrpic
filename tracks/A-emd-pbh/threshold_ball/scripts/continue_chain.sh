@@ -41,6 +41,10 @@ MAN=tracks/A-emd-pbh/runs/$RUN_ID/manifest.json
 if (( ! DRY )) && [[ -z ${NRPIC_QUEUE_DISPATCH:-} ]]; then
   die "card runs reach Slurm only through the shared queue: add this line with nrpic-queue add --cmd (or use --dry-run)"
 fi
+# the marker alone proves nothing (harness/RULES.md, "Shared card queue"): test the dispatch itself
+if (( ! DRY )); then
+  "$WT/harness/bin/nrpic-queue" check-dispatch || die "not inside a valid dispatch (nrpic-queue check-dispatch)"
+fi
 
 # shellcheck source=/dev/null
 source "$C/config.sh"
