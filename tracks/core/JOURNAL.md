@@ -3949,3 +3949,7 @@ python problems scripts docs` empty) and this build can be the release candidate
   `.work/build_cpu_v11/src/athena`, `regress_v04.py`, 2 cores: 75 of 75 items identical
   (the branch claims no change without an option, `nfields` and `dump_vars` absent).
   Refuted by any differing item.
+
+Second attempt core-20261201-211439-dd47e3b FAILED (my script's error again, no result
+taken): "More than one history, event log, or restart output block found" (output7 turned
+into a second history block). The deck copy now leaves the restart block out instead.

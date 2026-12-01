@@ -33,8 +33,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "python"))
 from nrpic import figstyle as fs  # noqa: E402
 
-COMMON = ["time/nlim=0", "fastflow/start_time_0=1000.0", "particles/traj_ntrack=0",
-          "output7/file_type=hst", "output7/dt=1.0e9"]
+COMMON = ["time/nlim=0", "fastflow/start_time_0=1000.0", "particles/traj_ntrack=0"]
+DROP = "<output7>"      # the restart output block (2 GB at the end of a run) is left out
 # lines added to a copy of the deck (a parameter given on the command line must exist in
 # its block): tab outputs of the x line in %.16e, and deposit_fine_shape at its default
 ADD = {"<output2>": "data_format = %23.16e", "<output4>": "data_format = %23.16e",
@@ -65,10 +65,15 @@ def read_tab(path, col):
 def make_deck(a):
     """copy of the deck with the lines of ADD after their block headers"""
     out = []
+    skip = False
     with open(a.deck) as fp:
         for line in fp:
-            out.append(line)
             key = line.split("#")[0].strip()
+            if key.startswith("<"):
+                skip = (key == DROP)
+            if skip:
+                continue
+            out.append(line)
             if key in ADD:
                 out.append(ADD[key] + "\n")
     path = os.path.join(a.out, "deck_prec.athinput")
