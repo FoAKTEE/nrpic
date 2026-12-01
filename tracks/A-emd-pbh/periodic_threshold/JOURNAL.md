@@ -1676,3 +1676,24 @@ Expected effect of the fix on the crossings [JUDGEMENT]: below the bracket width
 largest deposit right after a continuation, 1e-3 in the smallest lapse later; batch 44 entry). A move by a whole
 snapshot interval would mean the continuation defect, not the physics, set the earlier brackets.
 Cost (v0.8 measures): RR1 ~1.1, RR2 ~2.0 (to 360), RR3 ~0.5 card-hours; priority 2.
+
+## 2026-12-01 04:52 PST (lead of batch 46): condition (c) - the spherical data-map coefficient (c_sph.py) and the Newtonian quarter control N-q128, predictions before the registered runs
+
+Record first: scripts/c_sph.py was dry-run once in scratch/A-emd-pbh/tmp/csph_try before this entry (to debug it); its
+numbers are therefore known to the writer and are NOT predictions. They are reported from the registered run below.
+What c_sph.py computes (derivation: stage/G2/DERIVATION_C.md): the proper time from the initial slice to the crunch of
+the central dust shell, which in spherical symmetry obeys the closed Friedmann equation in the dust's proper time in
+GR (LTB) and in Newton alike, so that the GR/Newton lag of the central collapse is a property of the initial data
+only: GR data of make_field.build (rho = rho_m (1 + delta_N - 2 Phi), K = -3H(1 - Phi), alpha = sqrt(1 + 2 Phi),
+Zel'dovich velocity) against the Newtonian control of a2_newton_ic.py (equal masses, rho = rho_m/J).
+Checks fixed before the registered run (these can fail): (i) the first-order coefficient from finite differences at
+mu = 1e-4 equals the analytic (2/3)[(3/2)(18/25 + 27/50 + 4/25) - 3/5] = 1.020 to 1e-3; (ii) lag_a > 1 at every
+amplitude (GR later). Not a test of the triaxial crossing: a proxy whose comparison with the measured c says how much
+of the lag the data map explains.
+N-q128 (scripts/a2_newton_q.sh; S1L-q's particles, Newton, 128^3 Fourier mesh as N-z128, release v0.10 processor
+build, one core, to eta = 15, ~3-4 h in the background; output under scratch only):
+- Prediction 22:05 (written 2026-11-28, stands as written): first crossing in [28.7, 29.8] t_H.
+- Sharpened now [JUDGEMENT; from c_sph.py's dry run, the self-similarity of Zel'dovich initial data fails by
+  -0.018 in ln a at a quarter of the S1L amplitude in the spherical proxy]: along z at the centre, in [29.0, 30.6] t_H.
+  Refuted outside [28.0, 31.5] (then the scaled premise of every c is wrong by more than the spherical transient).
+  If it crosses at 29.8, the quarter lag becomes lag_a = (34.99/29.8)^(2/3) = 1.113, c = 1.45 (from 1.69).
