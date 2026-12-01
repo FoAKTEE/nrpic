@@ -134,7 +134,7 @@ h'' + (4/tau) h' + k^2 h = k^2 h_qs(tau) from h = h' = 0 at tau0 = 2.
   wave reference is read against R^{N,wave} below. The driver pair (gd1 against S-a) is read when
   S-a has run.
 
-## 2026-12-01 05:05 PST: outcomes W1-W3 of R^{N,wave} (B-20261201-124716-b4fcace, newton_wave.png looked at); prediction G-early
+## 2026-12-01 05:02 PST (labelled 05:05 before I read the clock; the run purpose of B-20261201-130237-fcf6527 cites 05:05): outcomes W1-W3 of R^{N,wave} (B-20261201-124716-b4fcace, newton_wave.png looked at); prediction G-early
 
 Rows (a: R^{N,wave}, R^{N,qs}): 4: -0.208, -0.002; 8: +0.013, -0.004; 16: -0.002, -0.010;
 25: -0.035, -0.001; 32: -0.004, +0.005; 49: +0.164, +0.010; 66: +0.050, +0.009. Snapshots 340
