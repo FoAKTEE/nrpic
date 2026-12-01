@@ -55,3 +55,7 @@ tracks/core/outbox/20261128T074000Z__to-A-emd-pbh__core-v09-released-executable-
 tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-11-28T16:15:47Z	
 tracks/core/outbox/20261128T185800Z__to-A-emd-pbh__guard-stop-diagnosed-and-s1l-restart-step.md	2026-11-29T06:05:25Z	
 tracks/core/outbox/20261128T203256Z__to-A-emd-pbh__deposit-adaptive-restart-fixed-use-core-deposit-restart.md	2026-11-29T06:05:25Z	
+tracks/core/outbox/20261129T091500Z__to-A-emd-pbh__core-v010-released-rerun-on-it.md	2026-12-01T12:56:58Z	
+tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md	2026-12-01T12:56:58Z	
+tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md	2026-12-01T12:56:58Z	
+tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-01T12:56:58Z	
