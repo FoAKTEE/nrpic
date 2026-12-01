@@ -1,0 +1,110 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "C-20261201-132541-b74dda5",
+  "track": "C-sidm",
+  "gate": "G3",
+  "kind": "scouting",
+  "purpose": "batch 46: figure of area mass against finder grid (mesh A 340 M, mesh B 270/290 M, G2 N6b344 350 M) from the offline runs of batches 45-46",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "env",
+    "OMP_NUM_THREADS=1",
+    ".venv/bin/python",
+    "-I",
+    "tracks/C-sidm/longruns/scripts/grid_fig.py",
+    "--out",
+    "$NRPIC_RUN_DIR",
+    "--mass",
+    "1.0012",
+    "--set",
+    "A G3A-60 340 M=/data/haiyangw/nrpic/scratch/C-sidm/C-20261129-085915-d16e623,/data/haiyangw/nrpic/scratch/C-sidm/C-20261129-090225-d2723cc,/data/haiyangw/nrpic/scratch/C-sidm/C-20261201-125625-4f54979,/data/haiyangw/nrpic/scratch/C-sidm/C-20261201-130613-5c0c582",
+    "--set",
+    "B G3M16-60 270 M=/data/haiyangw/nrpic/scratch/C-sidm/C-20261201-125618-d3f9ef5",
+    "--set",
+    "B G3M16-60 290 M=/data/haiyangw/nrpic/scratch/C-sidm/C-20261201-123803-2294019",
+    "--set",
+    "A G2 N6b344 350 M=/data/haiyangw/nrpic/scratch/C-sidm/C-20261201-130659-3e811b4"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "b74dda5398ccd21adb6caa1d6d16c30de4b804fd",
+    "branch": "track/C-sidm",
+    "dirty": false,
+    "merge_base_main": "2e99f5e5e671408a151291251a58b315611d5c5d",
+    "worktree": "wt/C-sidm"
+  },
+  "code": {
+    "core_tag": "core-v0.10",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "28905914a2d7a7e551b14d35b42b7ee7354a9c7b3da4df2056b13d1bf558eac7",
+    "machine_file_sha256": "ba5f3406a30104e25995f595f1352dcc813b761a23eba8a9934a02089b489dda",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/C-sidm/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/wt/C-sidm/.venv/bin/python",
+      "role": "argv",
+      "sha256": "d6bca2b84e73c7775a0dd5e6a76899cfe4ee62863d7c8f88513811d1fda23f49",
+      "bytes": 5937704,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/C-sidm/longruns/scripts/grid_fig.py",
+      "role": "argv",
+      "sha256": "2257992c00a0401588d11bfbe42adc5bec173575a90db9db0a089286aa0f0775",
+      "bytes": 4368,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/C-sidm/C-20261201-132541-b74dda5",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-01T13:26:27Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 80.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 14.1453,
+    "gpu_hours_reserved": 0.9833,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 4,
+    "runs": 313,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
