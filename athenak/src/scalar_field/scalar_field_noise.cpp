@@ -381,6 +381,7 @@ void ScalarField::NoiseInit(ParameterInput *pin) {
   y0.assign(ny, 0.0);
   y1.assign(ny, 0.0);
   yrhs.assign(ny, 0.0);
+  NoiseTensorInit(pin);   // tensor sources: more lockstep data (off when absent)
 }
 
 //----------------------------------------------------------------------------------------
@@ -493,6 +494,7 @@ void ScalarField::NoiseSetup(bool res_flag) {
       }
     }
   }
+  if (topt.on) { NoiseTensorSetup(res_flag); }
   noise_ready = true;
   fields_cycle = -1;
   if (global_variable::my_rank == 0) {
@@ -651,6 +653,7 @@ void ScalarField::NoiseModeRHS(const std::vector<Real> &y, std::vector<Real> &f)
   kick_k_fac = -alp*eps1;
   kick_a_fac = alp*eps1;
   stage_eps1 = eps1; stage_eps2 = eps2; stage_hub = hub; stage_a = a;
+  if (topt.on) { NoiseTensorModeRHS(y, f, bg); }
   (void) dv;
 }
 
@@ -790,6 +793,7 @@ void ScalarField::NoiseStage(Driver *pdriver, int stage) {
       NoiseSynthesize();
       syn_per_mode = false;
     }
+    if (tens_active && topt.kick) { NoiseTensorSynthesize(); }
   }
 }
 
@@ -831,6 +835,7 @@ void ScalarField::NoiseUpdate(Driver *pdriver, int stage) {
 
 TaskStatus ScalarField::Kick(Driver *pdriver, int stage) {
   if (!noise_ready || nopt.model != kNoiseMS) return TaskStatus::complete;
+  if (tens_active && topt.kick) { NoiseTensorKick(); }
   if (!nopt.kick_k && !nopt.kick_a) return TaskStatus::complete;
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, ie = indcs.ie;
@@ -874,6 +879,7 @@ void ScalarField::NoiseFieldsOfState() {
   if (nopt.mesh_r) { NoiseMeshCoefficients(); syn_per_mode = true; }
   NoiseSynthesize();
   syn_per_mode = false;
+  if (tens_active) { NoiseTensorSynthesize(); }
 }
 
 //----------------------------------------------------------------------------------------
@@ -910,6 +916,7 @@ void ScalarField::NoiseWriteState(Real time, int number, bool header) {
   }
   std::fclose(fp);
   if (nopt.mesh_r && nopt.rmodes_dump) { NoiseMeshWriteModes(time, number); }
+  if (topt.on && topt.modes_dump) { NoiseTensorWriteState(time, number); }
   (void) header;
 }
 

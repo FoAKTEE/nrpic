@@ -176,6 +176,23 @@ struct SfNoiseOptions {
 };
 
 //----------------------------------------------------------------------------------------
+//! \struct SfTensorOptions
+//! \brief options of the tensor (graviton) stochastic sources (<scalar_field>
+//! noise_tensor*; scalar_field_noise_tensor.cpp).  Read only when present in the input.
+
+struct SfTensorOptions {
+  bool on = false;             // noise_tensor
+  bool kick = true;            // noise_kick_tensor: false keeps the slice, drops the kick
+  bool lattice = false;        // noise_tensor_mode_eq: shells (one mode function per
+                               // shell, continuum k) or lattice (one per wave vector,
+                               // k^2 the symbol of the second difference of the mesh)
+  Real scale = 1.0;            // noise_tensor_scale: factor on the tensor mode functions
+  bool dump = false;           // dump_tensor: T^h_ij in the dumps (layout NRSFDMP2)
+  bool modes_dump = true;      // noise_tensor_modes_dump: record <dump>.tmodes
+  std::string mode_file;       // noise_tensor_mode_file
+};
+
+//----------------------------------------------------------------------------------------
 //! \struct SfDiagOptions
 //! \brief options of the constraint record <basename>.sf.con.hst and of the extended
 //! dumps (scalar_field_diag.cpp).  Read only when present in the input, so that the
@@ -328,6 +345,36 @@ class ScalarField {
   template <int NGHOST>
   void NoiseMeshRHST();
   void NoiseMeshWriteModes(Real time, int number);
+
+  // ---- tensor (graviton) stochastic sources (scalar_field_noise_tensor.cpp)
+  SfTensorOptions topt;
+  bool tens_active = false;               // on and noise_tensor_scale != 0
+  int nt_ent = 0;                         // mode functions: shells or wave vectors
+  int it0 = 0;                            // their first index in the lockstep data
+  std::vector<Real> t_k2, t_kw;           // k^2 of the mode equation and the k of the
+                                          // window, per mode function
+  std::vector<int> t_shell;               // shell of every mode function
+  std::vector<Real> t_beta2;              // |beta^+|^2 + |beta^x|^2 of every mode
+  std::vector<Real> t_win, t_win1;        // W, W' per mode function (last evaluation)
+  DvceArray1D<int> mode_tent;             // mode function of every mode
+  DvceArray2D<Real> tpol_re, tpol_im;     // (5, mode) sum_s eps^s_ij beta^s_n for
+                                          // ij = xx, xy, xz, yy, yz
+  DvceArray1D<Real> tens_re, tens_im;     // complex factor per mode function (stage)
+  DvceArray5D<Real> u_tnoise;             // T^h_xx, xy, xz, yy, yz (active cells)
+  DvceArray3D<Real> t1_re, t1_im;         // work arrays of the synthesis
+  DvceArray4D<Real> t2_re, t2_im;
+  Real kick_t_fac = 0.0;                  // -alpha_b/2 of the stage
+  bool tslice_done = false;               // the slice holds a tensor part
+  void NoiseTensorInit(ParameterInput *pin);
+  void NoiseTensorSetup(bool res_flag);
+  void NoiseTensorModeRHS(const std::vector<Real> &y, std::vector<Real> &f,
+                          const Real bg[8]);
+  void NoiseTensorSynthesize();
+  void NoiseTensorKick();
+  void NoiseTensorSlice(const bool windowed);
+  void NoiseTensorGamma();
+  void NoiseTensorWriteState(Real time, int number);
+  void NoiseTensorHistory(Real time, int ncycle, bool header);
 
   // ---- initial slice of the stochastic-inflation runs (scalar_field_slice.cpp)
   void InitialSlice(ParameterInput *pin, const Real phib0, const Real pib0);
