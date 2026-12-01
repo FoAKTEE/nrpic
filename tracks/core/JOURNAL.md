@@ -4059,3 +4059,29 @@ c5 10), classes a, b, a+b, other empty. Disk: 7.5 GB (superseded once v0.12 is j
 trial-merge build and release core-v0.11 (classes a, b, a+b, other empty; `flrw_dust_field`
 skipped as before). With `nfields` absent the scalar sector writes the bytes of the release.
 Disk 1.7 GB (superseded once v0.12 is judged).
+
+### Outcome K3P (21:41Z), runs core-20261201-211817-9a99a7d (simulation) and core-20261201-214042-386803f (reading; figure `fig_k3p.png` looked at)
+
+**K3P HOLDS**: k3_dq64 on processors (branch build, one core, 1320 s of processor time,
+two dumps t = 0 and 1.5, exit 0) gives Q_I against the lockstep per shell at t = 1.5 at most
+8.5e-6 (Q_1) and 8.7e-6 (Q_2) for |n| <= 6, below the 2e-5 of the earlier K3 (here a
+processor statement); all shells up to 5.6e-3 and 3.4e-3 at |n| = 16 (k h up to 1.57),
+rising from |n| ~ 9 as the stencil error does. The processor counterpart for clause K3c of
+q0145 exists now; disk 0.05 GB.
+
+### Session close (21:42Z), batch 52
+
+Done: (1) V11 held, RELEASE-v0.11.md section. (2) Candidate v0.12 prepared up to q0145:
+clauses rewritten (0063 item 2), trial merge fdbcaf36 (outside core/nrpic), R12 75/75, T12
+180 files, K3P held, RELEASE-v0.12.md NOT RELEASED: CARD CHECK MISSING, k3p_read.py for K3c.
+(3) Track A answered (DS1-DS6; DS2, DS3, DS4, DS5 failed in magnitude clauses, recorded;
+DS1, DS6 held), NEXT_SOURCE item 14. (4) DISK.md (2.08 TB; 612 GB could go, 131 GB after a
+look). Posts: A (deposit-steps-answer), orch (b52-v11-v12-disk).
+Failed attempts of my own scripts, kept on record: DS first and second attempts (deck
+parameters), disk reading -212018-2f0d091 (name clash); the first disk reading
+-211939-59d1d40 is superseded by -212027-1e81905. Headings first written by estimate and
+corrected: DS (21:25 -> 21:12), clause rewrite and K3P (21:18/21:20 -> 21:16), T12
+prediction (21:24 -> 21:23), T12 outcome (21:33 -> 21:32).
+Card time: none started or queued by this session. Processors: at most 6 cores at a time.
+No local run open at close. The trial clone `scratch/core/tmp/trial_v012` stays (1.3 GB)
+until v0.12 is judged.
