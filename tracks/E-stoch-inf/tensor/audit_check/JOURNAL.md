@@ -236,3 +236,17 @@ Fig. 8 line: ratios 0.99-1.17, 1.03-1.12), so it does not depend on dx at fixed 
     rescaling of a second-order field moves the band on a log axis without changing its width: the
     distributions differ in shape, not only in level. [JUDGEMENT, reading by eye; a hint that P1's
     H plateau holds a part that ours does not, e.g. a part with a nonzero box mean]
+
+## Entry 6 (2026-12-01T15:05Z): pixel reading of P1's band figures (band_read.py)
+
+To read P1's 68 per cent bands more precisely than by eye, `band_read.py` renders P1's figure files
+(paper source, PDF) at 400 dpi with pdftoppm into the run directory, finds the axes frames, the y
+ticks (outward, left) and the x ticks (inward, bottom), maps rows to values with the tick labels
+(read by eye from the figure: SR panels -6..6 x1e-6, -4..6 x1e-4, -6..6 x1e-6, -6..6 x1e-4; USR
+-1.2..1.2 x1e-4, -3..4 x1e-1, -4..4 x1e-6, -2.4..2.4 x1e1), and measures the darkest band (68 per
+cent) and the non-white extent (100 per cent) in a column at a given N. Development passes in
+scratch/E-stoch-inf/tmp/audit_check/bandtest (unregistered, three fixes: outward y ticks, inward x
+ticks, right frame dropped) gave e.g. SR R^NR 68 per cent half-width 7.96e-5, USR R^NR 3.51 (100
+per cent 18.3). Prediction for the registered run: the same numbers to all digits (deterministic
+rendering and reading); the pixel precision is one row in 249 per 2 tick units, i.e. 0.5 per cent of
+a band of +-1 tick unit, plus antialiasing of the band edge (one row).
