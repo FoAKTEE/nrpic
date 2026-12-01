@@ -1128,3 +1128,35 @@ What the readings add [VERIFIED as arithmetic on the region columns of the two r
 Judgement of (a) under 0051 item 4: NOT MET on either leg. Inside: the part does not fall with the mesh at fixed
 sampling (orders 0-0.6 between M/16 and M/32; C3's earlier mesh leg gave ~0.35 at t = 1 on the smoothed member).
 Outer faces: falls neither with the mesh (expected) nor yet shown with distance. Card-hours: 0.6172.
+
+## Entry 23, 2026-12-01 04:50 PST (lead of batch 46): DL, the domain leg of condition (a) with the outer faces at 64; predictions before the smoke test and before it is queued
+
+Why: decision 0056 item 3 approves, on the release with the restart fix, the domain leg with faces at 64 (the bracket
+members all had faces at 32, entry 22 premise) and the bracket pair with a smooth profile. The outer part of the
+exterior ratio (13 to the faces) was 0.029-0.035 of the box ||16 pi E|| of t = 0 on both meshes from t = 40 to 51 and
+did not fall with the mesh (entry 22); whether it falls with the distance of the faces at late time is unmeasured.
+Deck: decks/nest64f_L32_fr.athinput = nest32_L32_fr (mesh B) with the root over [-64, 64]^3 in cells of 2 M and one
+more static level, so that inside [-32, 32]^3 the cells are those of mesh B one level up (400 leaf MeshBlocks against
+344). Same data (bracket member d0.42, top hat, PCS with compensation, nestB lattice), same overrides as RT2a-B (q0109),
+release core-v0.10 card build; no deposit_adaptive (restarts exact up to Z4c round-off with outflow faces). Finder grid
+ntheta 16, lmax 8 (deck). Reader: rt2a_judge.py as in entry 22 (region norms are proper-volume L2 integrals, so the
+box ||16 pi E|| is the same integral on both domains: E vanishes outside the matter).
+- DL0 (processor smoke test, scripts/dl_smoke.sh, release v0.10 serial build, 3 cycles) [JUDGEMENT]: the deck parses,
+  400 leaf MeshBlocks, finite first steps, dt equal to mesh B's; con_H, con_M on the x line at t = 0 equal RT2a-B's
+  (card build, faces at 32) inside |x| < 32 to round-off (max |diff| <= 1e-10 of max |ref|). Refuted otherwise (the
+  data or the mesh would differ inside, and DL would not isolate the faces).
+- DL1 (outer part, the leg of 0051 item 4) [JUDGEMENT]: the region part outside r = 13 in units of the box ||16 pi E||
+  of t = 0 is at most 0.016 at every row of t = 40-48 (0.029-0.035 with faces at 32: at least halved when the faces move
+  twice as far, as a violation made at the faces with a 1/r tail would). Refuted if it is above 0.024 at most rows of
+  t = 40-48 (then the outer part is not mainly made at the faces: the outgoing pulse on the coarse levels or the level
+  faces; the next test is then the coarse-level resolution, not the distance).
+- DL2 (the interior is not the faces' business): persistent detection within 0.5 of 45.94 (RT2a-B); area mass at
+  detection within 1 per cent of RT2a-B's on the same finder grid; the part from the horizon to 4.25 within 10 per
+  cent of RT2a-B's at the rows 40-46 in box-E(0) units. Refuted if not (then the faces reach the collapse).
+- DL3 (where the signal comes from, x line, con tab): over 13 < |x| < 32 the rms of con_H at t = 20 and 30 is at least
+  2 times lower than RT2a-B's (with faces at 64 nothing from the faces reaches |x| < 32 before t ~ 32/sqrt(2) ~ 23 at
+  the gauge speed of 1+log, and |x| < 13 before ~36). Refuted if within 1.5 at t = 20 (then the 13-32 violation is
+  made inside, not at the faces).
+- Condition (a) as written: DL is predicted NOT to meet it either (the inner part was 0.972 of the 0.977 at
+  detection on mesh B); DL tests the outer leg only.
+Cost: RT2a-B 0.617 card-hours x 400/344 = ~0.72 (cap 1.2).
