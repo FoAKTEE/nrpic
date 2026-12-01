@@ -409,3 +409,32 @@ any). Added now:
   M_AH(N) - M_AH(4N) at common search times in 50 M windows in [1e-5, 3e-4]; cost in [2.6, 4.0] (entry 11).
 - FL16 (refined M/16, unpolished, G2) beside them on t_rem <= 190 M: its bins below G-8's [JUDGEMENT], a
   cross-check only.
+
+## Entry 15 (2026-12-01 05:12 PST, lead of batch 46): outcomes of T-6u, K4, the costs, and the first probes
+
+- T-6u (q0110, run D-20261129-010630-a0fa938, job 5785, closed by nrpic-run: 28 files): the search at t = 0 NOT
+  found, reason 6 after 400 flow iterations, area mass 1.005330305 (K2 on processors: 1.005330, entry 12). Entry 11's
+  prediction (not found) HOLDS; entry 10's "found" (Q1) is REFUTED on the card as on processors: G-6u is not run, the
+  null pair at M/6 is not queued (A6). Other items of entry 10: 456 blocks (held); peak card memory 18183 MiB =
+  17.8 GiB in [12, 26] (held); 48 cycles to 2 M in 19.7 s of loop time, 9.8 s per M in [6, 14] (held; G-6u would have
+  cost about 1.3 card-hours to 400 M). The searches after t = 0 are found (0.667 M: 1.000133; 1.333 M: 0.994491):
+  at M/6 the horizon is found once the slice has moved, but not on the data.
+- Costs by sacct: G-12u (q0111) 8.547 card-hours over 11 jobs (one preempted) - entry 10's "inside the cap of 11,
+  8.2-9.4" HOLDS; G-8-4N (q0112) 2.871 card-hours over 4 jobs - entry 11's [2.6, 4.0] HOLDS; T-6u 0.008. G3 total
+  15.15 of 60 card-hours.
+- K4 HELD (run D-20261201-124227-ba1334a, `k4_v10.json`): all 20 outputs of the G-8 deck after two cycles with
+  core-v0.10 are byte for byte those of S-G8 (core-v0.8), restart files included; the t = 0 search found after 136
+  iterations at 0.9915146860704984. So core-v0.8, v0.9 and v0.10 are one build on this deck; G-8-e1 (q0128) runs on
+  v0.10 with no build difference to state. (The first submission D-20261201-124101-171bc5d was cut by a 60 s
+  timeout I put on the submit call; it is on record as failed and its orphaned process was stopped by its pid.)
+- PR1, vacuum (run D-20261201-125406-d4a8a2d, first probe): the core-v0.10 build continues V-1L4's restart file of
+  2026-11-23 (exit 0) and the polished A16 search at 200 M gives 0.9909069134, FP's tight value 0.990906907 plus
+  6.4e-9 (prediction: within 1e-6) - HELD for this probe.
+- PR1, G-8 (run D-20261201-124242-d313a1c): the probe searches the slice of the file itself (status time 400.0, not
+  one step later as I wrote), and G-8 has no search of its own at 400 M (its last is 399.5 M). The A16 probe gives
+  1.4921610; G-8's own masses step by 1e-4 to 1.7e-3 per 0.5 M near 400 M (399: 1.4912841, 399.5: 1.4917973), so
+  "within 5e-6 of the extrapolation" was not a test this file can pass or fail: NOT TESTABLE as written (my error:
+  I did not look for the run's search times). G-12u has a search at 400.0 M on the same slice as its file: that
+  probe is the reproduction test.
+- PR2 at G-8 (400 M): A16 1.4921610, A32 1.4924496: (A32 - A16)/M_AH = +1.93e-4, inside [+0.5e-4, +3e-4] (held so
+  far; G-12u and A48 pending).
