@@ -1857,3 +1857,18 @@ x = +-0.3125 and 2.0 per cent at +-0.625).
   central cell's first crossing (offset-1 particles, r0 = 0.15, through the centre) on the probe's proper time at tau in
   [47, 56] (at most 20 per cent late against its own slice's 44.8-46.6). Refuted: at or after 60 (the lateness does
   not fall with the particle count at fixed mesh; then the mesh or the evolution, not the sampling, sets it).
+
+### Outcome SM-P2p (run A-20261201-172832-0d02a5e, closed; smoke/deposit_t0/fig_deposit_t0.png looked at) - 10:11 PST
+- SM1 HOLDS: one cycle each of peak_leak.athinput on the v0.10 threaded processor build (1 thread), exit 0, no guard
+  stop; P2p with 2097152 particles fits the buffers (RSS 10.7 GB against P0's 10.4 GB); one cycle 115 s against 93 s
+  (setup excluded), ratio 1.24.
+- SM2 HOLDS: P0's t = 0 tab of tmunu_E on core-v0.10 equals P0L's (v0.6) exactly (max |dE| = 0): release v0.10 still
+  has the jumps at the root-cell faces (relative jump between neighbouring points 1.1 per cent at +-0.3125, 2.0 at
+  +-0.625). Answers core's question 2 of b49-deposit-steps-at-root-faces on our side.
+- SM3 FAILED as written (both numbers outside; the refutation clause, E at or below 1.4442 with the same jumps, did not
+  happen): P2p's code E at the peak is 1.4795 (predicted [1.446, 1.462]; its own ID deposit 1.4803), and the jumps at
+  the root-cell faces did NOT fall: 1.9 per cent at +-0.3125, 2.4 at +-0.625. The sawtooth keeps the root-cell period at
+  eight particles per root cell. Reading [JUDGEMENT]: the steps come from how the deposit reaches the finer levels
+  (the level of the cap or the prolongation), not from the particle sampling; P2p tests the sampling, not the cap.
+- Queued: P2p as q0144 (priority 2, 3 segments, release core-v0.10 card build, to t = 105, restart every 15, finder
+  off; estimate 1-1.5 card-hours from the CPU ratio and P0L's 46 min to 140; disk 10-30 GB on /data).
