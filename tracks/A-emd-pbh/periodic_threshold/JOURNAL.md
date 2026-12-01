@@ -1697,3 +1697,24 @@ build, one core, to eta = 15, ~3-4 h in the background; output under scratch onl
   -0.018 in ln a at a quarter of the S1L amplitude in the spherical proxy]: along z at the centre, in [29.0, 30.6] t_H.
   Refuted outside [28.0, 31.5] (then the scaled premise of every c is wrong by more than the spherical transient).
   If it crosses at 29.8, the quarter lag becomes lag_a = (34.99/29.8)^(2/3) = 1.113, c = 1.45 (from 1.69).
+
+## 2026-12-01 04:56 PST (lead of batch 46): the spherical pair of condition (c) (P0X, N-P0), predictions before the run
+
+Why: stage/G2/DERIVATION_C.md derives, for SPHERICAL data, that the GR/Newton lag of the central collapse is a property
+of the initial data only, with first-order coefficient c1 = 18/25 + 27/(50 eps_i^2) + 4 eps_i^2/25 - 2/5 = 1.02 at
+eps_i = 1 (c_sph.py, A-20261201-124915-6a23d9b; finite amplitude 0.67 at zeta 0.296). The measured triaxial c is
+1.06-1.57 at the same amplitude. A spherical pair from existing GR outputs and one Newtonian processor run can refute
+the spherical claim. scripts/p0_pair.sh: (1) the shift-invariant crossing of P0L (A-20261122-235305-4ea0aa5, spherical
+mu = 0.3, v0.6, never continued: not touched by the restart defect) from its snapshots (every 10); (2) N-P0, the
+Newtonian control of P0's own particles at 128^3 (as N-z128), release v0.10 processor build, one core, background.
+Predictions [JUDGEMENT]:
+- P0X: P0L's first det(dx/dq) <= 0 is at the centre in the snapshot bracket (50, 60] (the exact LTB of the code's own
+  data, reference B of A-20261121-125808-7366ccd, crunches the innermost shell at dust proper time 56.83 from the
+  slice). Refuted if J <= 0 at or before t = 50, or still > 0 at t = 70.
+- N-P0: first crossing at the centre at t/t_H in [3.4, 4.2] (the spherical model's Zel'dovich data: 3.79). Refuted
+  outside [3.0, 4.6].
+- Spherical lag: c_sph,meas = ln[(t_P0X/t_N-P0)^(2/3)]/0.296, with t_P0X the bracket of P0X, lies in [0.4, 1.1]
+  (the spherical model; GR data smoothed by the deposit cross later than the unsmoothed model, the Newtonian control
+  at 128^3 too). Refuted toward an isotropic remainder if the whole bracket of c_sph,meas lies at or above 1.25: then
+  the spherical derivation does not describe the code's spherical collapse, and the triaxial remainder is not shown
+  to be anisotropic.
