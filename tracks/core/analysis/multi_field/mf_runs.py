@@ -121,6 +121,10 @@ GROUPS = {
         ("tlat", DQ, [DQM, "time/tlim=4.5", "scalar_field/noise_mode_scale=0.0",
                       "scalar_field/noise_tensor_mode_eq=lattice"] + TENS),
     ],
+    # through the turn (journal entry 9)
+    "m": [
+        ("turn", DQ, [DQM, "time/tlim=13.0"]),
+    ],
     "s2": [
         ("plane", KG2, ["problem/id=plane", "problem/pi0=0.1", "time/nlim=1"]),
     ],

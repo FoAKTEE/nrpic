@@ -487,3 +487,24 @@ the slice at t = 0), one test that could not see what it was meant to see (rms o
 M of one run), and two bounds on truncation residuals that the single-field release
 shares. None points at the n-field equations; each explanation above was put to a run
 in which it could have failed, except the At_ij variance (pending).
+
+## Entry 9 (10:12): through the turn (the kind of E's M4 on my deck), prediction first
+
+My SciPy integration of the two-field deck (unregistered exploration of the linear
+theory, no code run): the turn rate rises from 0.02 H at t = 0 to 0.165 H at t = 10.5
+(N = 8.0) while phi_2 runs out, and the curvature power of a mode outside the horizon,
+P_R = sum_alpha |H sum_I Pi_I u_I^alpha/P2|^2, grows from 3.3e-10 (t = 3.5) to 1.6e-9
+(t = 13.5) at |n| = 1: conversion of the entropy mode, a factor 4.9. The tests so far end
+at t = 4.5, before the turn.
+
+- **T13.** `mf_double_quadratic.athinput` to t = 13 (9.6 e-folds; all shells cross before
+  t = 2.5), final build. Reading as T5 at every dump, and R(n) = H sum_I Pi_b,I Q_I(n)/P2
+  of the mesh against the same combination of the lockstep field. Predictions: Q_I
+  against the lockstep at most 5e-4 at every dump (5e-5 up to t = 4.5; I allow a factor
+  ten for 8 more e-folds); per-shell P_R of the mesh over that of the realisation's
+  linear field within 1e-3 at every dump with t >= 3.5 (E's M4 asks 1e-2); the growth
+  factor P_R(t = 13)/P_R(t = 3.5) per shell, mesh against linear, within 1e-3 (E: 2 per
+  cent), its value between 3.5 and 5.5 for every shell; lockstep against my SciPy
+  integration at most 3e-4 to the end. Refuted by a growth factor of the mesh that
+  differs from the linear one by more than 1e-2: then the kicks or M_IJ are wrong where
+  the trajectory turns (T5 could not see that; its turn rate was below 0.07 H).

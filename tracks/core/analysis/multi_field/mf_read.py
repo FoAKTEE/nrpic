@@ -778,6 +778,104 @@ def t12(runs, out):
     return res
 
 
+# ------------------------------------------------------------ T13 through the turn
+def t13(runs, out):
+    d = os.path.join(runs, "m", "turn")
+    files = dumps(d, "mfdq")
+    n, n2 = sf.mode_set(36)
+    n2s, u0, du0 = sm.read_mode_file(os.path.join(PROB, "mf_double_quadratic_modes.txt"))
+    sidx = shell_index(n2, n2s)
+    kk = np.sqrt(n2s.astype(float))
+    ns = len(n2s)
+    alpha = sm.amplitudes(20261115, n, 2)
+    kap = first_symbol(2.0*np.pi*n/32.0)
+    khat = kap/np.linalg.norm(kap, axis=1)[:, None]
+    pot = dq_potential()
+    c = CASES["dq"]
+    pairs = (("gxx", 0, 0), ("gxy", 0, 1), ("gxz", 0, 2), ("gyy", 1, 1), ("gyz", 1, 2),
+             ("gzz", 2, 2))
+    res = dict(times=[], e_q=[[], []], pr_mesh=[], pr_lin=[], pr_exp=[], turn=[],
+               lock_vs_scipy=[])
+    recs = [sm.read_modes(f.replace(".dump", ".modes")) for f in files]
+    times = np.array([r[0]["lockstep"] for r in recs])
+    full = np.zeros((ns, len(times) - 1, 2, 2), complex)
+    for s in range(ns):
+        full[s] = sm.modes(pot, c["phi0"], c["pi0"], kk[s]**2, u0[s], du0[s], times[1:])[0]
+    for it, f in enumerate(files):
+        head, _, ul, _, _ = recs[it]
+        fl = sf.read_dump(f)["fields"]
+        psi = coef(fl["chi"], n)/(2.0*fl["chi"].mean())
+        for name, a, b in pairs:
+            psi += 0.25*(1.0 if a == b else 2.0)*khat[:, a]*khat[:, b]*coef(fl[name], n)
+        w = sm.window(kk, head["a"], head["H"], head["eps1"], head["eps2"])[0]
+        pib, hub = head["Pi_b"], head["H"]
+        p2 = float(np.dot(pib, pib))
+        phib = head["phi_b"]
+        dpi = -3.0*hub*pib - pot.dv(phib)
+        perp = dpi - pib*np.dot(pib, dpi)/p2
+        res["turn"].append(float(np.linalg.norm(perp)/(hub*np.sqrt(p2))))
+        rm = np.zeros(len(n), complex)
+        rl = np.zeros(len(n), complex)
+        for fi, name in enumerate(("phi", "phi2")):
+            q = coef(fl[name], n) + pib[fi]/hub*psi
+            lin = NORM*np.einsum("qa,aq->q", (w[:, None, None]*ul)[sidx, fi, :], alpha)
+            res["e_q"][fi].append(rel(q, lin))
+            rm += hub*pib[fi]*q/p2
+            rl += hub*pib[fi]*lin/p2
+        res["times"].append(float(times[it]))
+        res["pr_mesh"].append([float(np.sum(np.abs(rm[sidx == s])**2)) for s in range(ns)])
+        res["pr_lin"].append([float(np.sum(np.abs(rl[sidx == s])**2)) for s in range(ns)])
+        rexp = hub*np.einsum("i,sia->sa", pib, w[:, None, None]*ul)/p2
+        res["pr_exp"].append(np.sum(np.abs(rexp)**2, axis=1).tolist())
+        if it > 0:
+            nrm = np.sqrt(np.sum(np.abs(full[:, it-1])**2, axis=(1, 2)))
+            res["lock_vs_scipy"].append(float(np.max(np.sqrt(np.sum(
+                np.abs(ul - full[:, it-1])**2, axis=(1, 2)))/nrm)))
+    pm, pl, pe = (np.array(res[k]) for k in ("pr_mesh", "pr_lin", "pr_exp"))
+    t = np.array(res["times"])
+    late = t >= 3.4
+    i0 = int(np.argmax(late))
+    res["pr_ratio_max"] = float(np.max(np.abs(pm[late]/pl[late] - 1.0)))
+    gm, gl = pm[-1]/pm[i0], pl[-1]/pl[i0]
+    res["growth_from"] = float(t[i0])
+    res["growth_mesh"] = gm.tolist()
+    res["growth_lin"] = gl.tolist()
+    res["growth_expectation"] = (pe[-1]/pe[i0]).tolist()
+    res["growth_diff_max"] = float(np.max(np.abs(gm/gl - 1.0)))
+    res["e_q_max"] = [float(max(x)) for x in res["e_q"]]
+    res["lock_vs_scipy_max"] = float(max(res["lock_vs_scipy"]))
+    res["turn_max"] = float(max(res["turn"]))
+    fig, ax = plt.subplots(1, 3, figsize=(11.5, 3.5), constrained_layout=True)
+    for s, col in ((0, "C0"), (ns//2, "C1"), (ns - 1, "C2")):
+        ax[0].semilogy(t[1:], pe[1:, s], "-", color=col, lw=0.8,
+                       label=rf"$|n|^2 = {n2s[s]}$, expectation")
+        ax[0].semilogy(t[1:], pm[1:, s]/np.sum(sidx == s), "o", ms=2.5, color=col,
+                       label="mesh, mean over the shell")
+    ax[0].set_xlabel(r"$t$ [$1/H_0$]")
+    ax[0].set_ylabel(r"$|{\cal R}|^2$ per mode (code units)")
+    ax[0].legend(fontsize=5)
+    ax0b = ax[0].twinx()
+    ax0b.plot(t, res["turn"], "k:", lw=0.8)
+    ax0b.set_ylabel(r"turn rate / $H$ (dotted)")
+    ax[1].semilogy(t[1:], np.max(np.abs(pm[1:]/pl[1:] - 1.0), axis=1), "o-", ms=3,
+                   label=r"shell power of ${\cal R}$, mesh / linear $-$ 1, worst shell")
+    for f in range(2):
+        ax[1].semilogy(t[1:], res["e_q"][f][1:], "s--", ms=3,
+                       label=rf"$Q_{f+1}$, rms over modes")
+    ax[1].semilogy(t[1:], res["lock_vs_scipy"], "k:", label="lockstep vs SciPy")
+    ax[1].set_xlabel(r"$t$ [$1/H_0$]")
+    ax[1].set_ylabel("relative difference")
+    ax[1].legend(fontsize=5)
+    ax[2].plot(kk, gl, "x", ms=5, label="linear field of the realisation")
+    ax[2].plot(kk, gm, "o", ms=3, mfc="none", label="mesh")
+    ax[2].plot(kk, pe[-1]/pe[i0], "k-", lw=0.6, label="expectation")
+    ax[2].set_xlabel(r"$|n|$")
+    ax[2].set_ylabel(rf"growth of the shell power of ${{\cal R}}$, $t = {t[i0]:.1f}$ to {t[-1]:.1f}")
+    ax[2].legend(fontsize=6)
+    save(fig, out, "fig_t13_turn")
+    return res
+
+
 runs2 = None
 
 
@@ -788,10 +886,10 @@ def main():
     if "--runs2" in sys.argv:      # run directory of the groups f, s, g
         runs2 = sys.argv[sys.argv.index("--runs2") + 1]
     tests = [a for a in sys.argv[2:] if a in ("t1", "t2", "t3", "t4", "t5", "t6", "t7",
-                                             "t8", "t9", "t10", "t11", "t12")]
+                                             "t8", "t9", "t10", "t11", "t12", "t13")]
     os.makedirs(out, exist_ok=True)
     table = dict(t1=t1, t2=t2, t3=t3, t4=t4, t5=t5, t6=t6, t7=t7, t8=t8, t9=t9, t10=t10,
-                 t11=t11, t12=t12)
+                 t11=t11, t12=t12, t13=t13)
     res = {}
     for t in tests:
         res[t] = table[t](runs2 if t in ("t10", "t11", "t12") else runs, out)
