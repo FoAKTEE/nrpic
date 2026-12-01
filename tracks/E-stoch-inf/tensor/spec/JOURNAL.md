@@ -75,3 +75,33 @@ Reference runs started 05:00 PST: E-20261201-125341-f0a2854 (checks, stopped by 
 the sourced system with atol = 1e-30 crawled; recorded failed, exit -15), its second attempt
 E-20261201-130021-13d9216 (atol scaled by |h0|), and E-20261201-130014-3119a26 (predictions, 5
 processes).
+
+## Entry 3 (2026-12-01 05:05 PST): outcomes of the checks R1-R5, R9 (run E-20261201-130021-13d9216)
+
+Closed run, `checks.json` and `fig_checks.png` (looked at: R1 error plateau at 1.2e-11 after the
+start, R4 errors at or below 2e-10 for all six cases, R9 curves rising monotonically to the top
+shell with the sampled frozen effects below them). Copies in `fig/`.
+
+- R1 HELD. Numerical h against the exact de Sitter mode: max relative error 1.22e-11 (k = 1, 10,
+  50). P_t/(2H^2/pi^2 Mpl^2) = 1.000001000 at k/aH = 1e-3: my prediction "within 1e-7" was wrong in
+  its bookkeeping, not in the physics: the exact |h|^2 carries (1 + x^2) = 1 + 1e-6 at x = 1e-3, and
+  the measured excess equals that to 4e-12. The printed form of P0:752 (k^2 without a^-2) leaves a
+  residual of the exact solution of 140 (k = 10) and 3534 (k = 50) against 2.2e-16 for (k/a)^2:
+  erratum T1 confirmed by run.
+- R2 HELD: start at k/aH = 100, 200, 400 moves the frozen |h| by 1.6e-7 (prediction < 1e-5).
+- R3 HELD: over 548958 hemisphere modes, for continuum and stencil nghost 2, 3, 4: trace <= 7.8e-16,
+  divergence <= 3.0e-16 |kappa|, eps:eps - 2 delta <= 3.1e-15, symmetric exactly, right-handed
+  to 8.9e-16.
+- R4 HELD: the At-only first-order system reproduces W h within 2.3e-10 (usr, |n| = 8) and 2.1e-11
+  or better elsewhere; final ratios 1 - 2e-12 ... 1 + 2.2e-10 (prediction 1e-8).
+- R5 HELD: from Table I alone, the deck's phi* is reached at N* - N0 = 5.0000000 (SR) and 3.0000000
+  (USR); H* agrees with the mode-file header to 1.6e-12 and 2.2e-16, dphi/dN with the deck's pi0 to
+  3e-16 and 2e-14; lambda = 1.5050167e-12, phi0 = -14.094995 (prediction 1e-4).
+- R9 IN PART. Top shell |n| = 64 of 256^3 (theta = pi/2 on the axis): the Hamiltonian-diagnostic
+  residual |sum_a (qh_a^2 - qq_a^2) eps_aa|/k^2 is 1.1e-2 at most and 5.8e-3 rms, not "about 0.1":
+  the prediction was a factor 9 high, at the edge of its refutation bound (factor 10). Cause found
+  by looking at the formula, not tested separately: the large single-axis mismatch (0.11 of k^2
+  along a lattice axis) multiplies eps_aa of that same axis, which is small for a wave vector close
+  to it. The dispersion part held: |qq^2/k^2 - 1| at most 1.8e-2 at the top shell, frozen amplitude
+  moved by 3.8e-3 (axis), 5.6e-4 (face diagonal), 1.8e-4 (body diagonal) at |n| = 64 and at most
+  8.0e-5 at |n| = 32 (prediction: about 1e-2 at 64, below 1e-4 at 32).
