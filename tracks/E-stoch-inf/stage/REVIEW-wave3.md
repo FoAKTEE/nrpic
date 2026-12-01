@@ -935,3 +935,5 @@ No helper package finished since batch 27; this part reviews the card runs and t
 
 ### N.6 Not confirmed by a second agent
 - A4 and the A8 record (this session's); the R18 ledger rows. They go to the fresh G3 verifier with the rest of A13.
+- Addendum: note Fig. 16 (G3 ladder) showed level 2 as queued; fixed in R20 (E-20261201-170730-6636364). R19
+  (E-20261201-170354-cb45f84) ran unchanged sources after a failed edit and repeats R18 (repro/note entry 33).

@@ -822,3 +822,7 @@ Card-hours this session: 0.
   d varpi skewness bar; the helpers' T2(a) and 3a floor predictions (their journal). Process note: two hand-written
   journal times were too late and corrected from the commits.
 - Card-hours: none run; q0137 requests 0.6.
+- Addendum 09:10: the G3 ladder schematic (note Fig. 16) still showed level 2 as "queued"; fixed and rebuilt as R20
+  (E-20261201-170730-6636364, repro/note entries 32-34). Slip on record: my first edit script failed on an assertion and
+  R19 (E-20261201-170354-cb45f84) ran the unchanged sources; commit cb45f8470 names a fix it does not contain (R19 is a
+  byte-identical repeat of R18's figures; entry 33).
