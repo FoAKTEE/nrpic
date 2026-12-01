@@ -162,8 +162,11 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     jpath = os.path.join(a.out, "b46_finder_grid.json")
     if a.replot:
-        res = json.load(open(jpath))
+        res = json.load(open(a.prior or jpath))  # --prior: read another run's results, write here
+        res["cases"] = {k: v for k, v in res["cases"].items() if any(last(v, n, "status") for n in (0, 1, 2))}
         res["compare"] = compare(res)
+        with open(jpath, "w") as f:
+            json.dump(res, f, indent=1)
         figure(res, a.out)
         print(json.dumps(res["compare"], indent=1))
         return
