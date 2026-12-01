@@ -44,7 +44,9 @@ def main():
     ap.add_argument("--base", default=common.EXE_V10)
     ap.add_argument("--new", default=common.EXE_NEW)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--only", default="")
     a = ap.parse_args()
+    only = [x for x in a.only.split(",") if x]
     out = os.path.abspath(a.out)
     os.makedirs(out, exist_ok=True)
     cases, skipped = [], {}
@@ -52,12 +54,17 @@ def main():
         src = os.path.join(common.PROB, deck)
         with open(src) as fp:
             txt = fp.read()
-        if "<output9>" in txt:
-            skipped[name] = "deck has an <output9> block"
+        if only and name not in only:
+            continue
+        if "particle_file" in txt:
+            skipped[name] = "deck needs a particle file (no scalar noise in it)"
             continue
         dst = os.path.join(out, f"{name}.athinput")
         with open(dst, "w") as fp:
-            fp.write(txt + "\n<output9>\nfile_type = rst\ndcycle    = 6\n")
+            # a deck with an output block of its own is run as it is (AthenaK takes one
+            # history or restart block)
+            fp.write(txt if "<output" in txt
+                     else txt + "\n<output9>\nfile_type = rst\ndcycle    = 6\n")
         for lab, exe in (("base", a.base), ("new", a.new)):
             rd = os.path.join(out, name, lab)
             os.makedirs(rd, exist_ok=True)
