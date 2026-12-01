@@ -38,3 +38,4 @@ scratch/core/exe/core_noise-tensor/athena_gpu (sha256 df1e1dae..., the build of 
   latter exceeds 1e-2 of P_TT(T, s=1) (the injected and the scalar-sourced parts add in power at this order; their
   cross term averages out over a shell). Refuted by a difference above 30 per cent on those shells. Not a gate
   result (decision 0061 item 1).
+- S0 outcome (11:00 PST, run E-20261201-190001-7106d73): HOLDS; sr128_s, usr128_s, the seed and the half-amplitude overrides start on the release processor build and run 2 cycles with rc = 0; no unknown parameter.
