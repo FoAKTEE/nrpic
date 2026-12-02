@@ -39,7 +39,78 @@ each; this package wrote about 6 GB under `scratch/E-stoch-inf/` (README section
 
 ## Results
 
-(Filled from the journal at the end of the session; see below.)
+Run ids: decks and modes E-20261202-091151-a631058 (make; first make E-20261202-090824-d0f51fc); runs list A32
+E-20261202-091438-467508a, list B64 E-20261202-091435-e7305f9, list C32 (see JOURNAL); predict
+E-20261202-094103-9abbe1d; analyses A E-20261202-094237-c2a5f8d; analyses B (64^3, C32): JOURNAL entry 6. Figures named
+are in the run directories `scratch/E-stoch-inf/<run_id>/` and were looked at.
+
+### Part 1: a massless spectator beside paper B's quadratic inflaton (SPQ)
+
+Deck: paper B's quadratic case exactly as Track E runs it (`../plan/inputs/f9_sr32.athinput`: m = 0.18288, phi* =
+-2.6668, Pi* = 0.02973, seed 20261115, nmax2 = 64, window s = 5, sigma = 1) plus a massless field chi at rest. My
+Bunch-Davies integration of the inflaton reproduces the release's mode file in modulus to 5.9e-7, du to 8.3e-7 and
+du/u to 1.4e-6 at all 56 shells (a global phase per shell is a convention), which fixes the code's quantum amplitude
+H*/m_Pl = 1.8924e-6 for the spectator's mode file [VERIFIED, E-20261202-091151-a631058, `fig_make_u11`].
+
+| Test (criterion of SPEC section 8 / JOURNAL entry 2) | 32^3 (E-20261202-094237-c2a5f8d) | 64^3 | Verdict |
+|---|---|---|---|
+| M10 kick fields I_1, I_2, J vs synthesis from the code's src and my draws (1e-10) | 4e-16 to 6.4e-16, every dump | see entry 6 | held |
+| M11 lockstep u, u' vs my integration (3e-4) | 3.96e-4 (u), 4.04e-4 (u') at worst, 3.05e-4 at the end | same mode set | failed as written (RK4 step error; top shell |n| = 8 against 6 on S2) |
+| M11 at half the step (falls by 16 +- 1) | 15.6 to 16.7 at every dump from t = 1.5 | - | held (fourth order) |
+| M11 control "M_IJ diagonal" | identical to the reference (M_12 = 0 on this deck) | - | void |
+| M12 phi-chi cross power vs 0 (chi-square p > 0.01) | 55.6 for 54 shells, p = 0.41 | see entry 6 | held |
+| M12 vs the realisation's own (1e-3 of sqrt(P11 P22)) | 1.3e-6 (abs(n)^2 <= 9), 5.2e-3 (all) | see entry 6 | failed as written at the top shells (kh up to pi/2) |
+| spectator power at N_k + 3 vs own linear field (1e-3 low, 5e-3 all) | 1.8e-4 (k <= k_max/2), 8.1e-3 (all) | see entry 6 | low held, all failed as written at 32^3 |
+| spectator power vs expectation (chi-square p > 0.01) | 71.2 for 54, p = 0.058 | see entry 6 | held |
+| spectator ensemble power at the end over (H_k/2 pi)^2 - 1 | -0.0061 at every shell (predict run; core T4: -0.0061 to -0.0064) | - | [VERIFIED by the reference] |
+| no chi-R cross-correlation at first order (chi-square p > 0.01) | 51.1 for 54, p = 0.59 | see entry 6 | held |
+| amended M1 (ii): spectator off vs the single-field run (1e-5) | 5.6e-7 (phi, K, chi), 2.1e-6 (Pi) | - | held |
+
+Second order (the new question). By the chi -> -chi symmetry of this deck (V_2 even, V_12 = 0, Pi_b2 = 0, no field-2
+term in the metric kicks or in the slice's Psi) the runs at spectator scale +s and -s are bitwise mirror images: the
+odd part of zeta is exactly zero at every dump (32^3, scale 1) [VERIFIED]. The whole spectator effect on the curvature
+perturbation is therefore the even part zeta(s) - zeta(0), quadratic in s. At s = 1 it is 2.0e-8 of rms zeta, near the
+rounding floor of zeta (phi = -2.67 with H/Pi = 34), and its scale-2 test fails (ratio 3.27 for 4): not usable. The
+measurement at s = 100 and 200 (list C32) is in JOURNAL entry 6 and in the table below once read.
+
+(Second-order results: see "Part 1, second order" below, filled from entry 6.)
+
+### Part 2: two fields with a turn (TQ, the double-quadratic deck M4 of mf_check)
+
+V = (phi1^2 + 81 phi2^2)/2 in model units (m2 = 9 m1), slice at N* = 29.5 of the model, last crossing of the box's
+shells (|n| <= 6) at N = 1.8 after t*, turn rate peaking at 1.45 H at N = 4.75, run to N = 7.26 (32^3, both mode scales
++1 and -1; E-20261202-091438-467508a).
+
+| Quantity | Number | Run |
+|---|---|---|
+| T_RS per shell, mesh (least squares over the shell's modes, N1 = 2.67 -> 7.26) vs my own integration in e-folds | 1.4e-6 relative for abs(n)^2 <= 9, at most 2.6e-4 at all 31 shells; fit residual 3.3e-4 | E-20261202-094237-c2a5f8d |
+| T_RS (in units of 1/(field)) | -26.26 at abs(n) = 1 to -20.5 + 2.3i at abs(n)^2 = 36 | same |
+| T_RR | 0.994 to 0.856 | same |
+| entropy share of the final P_R per shell | expectation 0.82 to 0.88 with sampling sd 0.07 to 0.36; this realisation within about one sd at most shells (`fig_turn_TQ` (b)) | same |
+| delta N (separate universe, full background equations, my mode X at N1, numerical gradient of N(phi, Pi) to the surface H = H(N2)) | T_RS = -26.36 at abs(n) = 1 (0.37 per cent from the modes, (k/aH)^2 = 0.005 at N1); -22.9 at the top shell (15 per cent: the mesh and the modes keep the gradient terms that delta N drops) | E-20261202-094103-9abbe1d |
+| slow-roll delta N to the end of inflation (N = 2 pi sum phi_I^2, G = 1) | T_RS = -4 pi phi.e_perp = -26.53: the transfer is complete by N2 | same |
+| delta-N f_NL ((6/5) f_NL = N_I N_J N_IJ / (N_K N_K)^2) | 0.0140 (fields, surface H(N2)); slow roll to the end 5/(12 N_*) = 0.0143 (N_* = 29.2) | same |
+| one-point skewness of R in the 32^3 box from delta N | <R^3>/sigma^3 = 3.4e-6 against a Gaussian sampling sd of 0.157 | same |
+| overall sign pair (scale +1 vs -1): even/odd of R per mode at the end | 3.9e-6 (cells of the zeta map: 3.4e-6); decision 0069 | E-20261202-094237-c2a5f8d |
+
+The published expectation [labels at each item]: the delta-N formalism (Sasaki and Stewart, astro-ph/9507001; Lyth and
+Rodriguez, astro-ph/0504045) is cited by Rigopoulos, Shellard and van Tent, astro-ph/0504508v4 main.tex L653-671 and
+refs L1465-1471 [VERIFIED as citations]; the formula (6/5) f_NL = N_I N_J N_IJ/(N_K N_K)^2 [BACKGROUND, not read at a
+locator in the corpus: TO VERIFY]; for sums of quadratic potentials f_NL = O(1/N) at the end of inflation (Vernizzi and
+Wands, astro-ph/0603799) [TO VERIFY: not in the corpus]; that super-horizon evolution in several fields "can lead to
+potentially observably large non-Gaussianity" (astro-ph/0504508v4 main.tex L938-941, referring to their astro-ph/0506704
+and astro-ph/0511041) [VERIFIED as their statement]; whether astro-ph/0511041 computed this very mass ratio and the
+size of its transient f_NL during the turn [TO VERIFY: not in the corpus]. The kb survey F7 (`origin/kb/main:
+tracks/kb/future_work/SURVEY.md` L231-266) has no multi-field f_NL locator; F12 (L358-390) cites astro-ph/0504508
+without source, but its source is in `kb-data/raw/arxiv/astro-ph_0504508/v4/src/main.tex`.
+
+What a lattice run can add [JUDGEMENT]: (i) the transfer with the gradient terms of shells not far outside the horizon
+when the turn begins (the mesh and my mode integration agree to 2.6e-4 where delta N is off by up to 15 per cent);
+(ii) the paired, sampling-free second-order field of the overall sign pair (C2 of CARDS.md), which delta N predicts as
+(1/2) N_ab dX_a dX_b plus the transfer of the second-order data at N1 - but on this code that field depends on the
+second-order completion of the kicks (decision 0069) and needs a second-order gauge map before it can be compared;
+(iii) not a bispectrum at physical amplitude: the one-point skewness is 5e4 times below the sampling scatter of a
+32^3 box, and a larger box gains only as the square root of the number of its modes.
 
 ## Requests
 
