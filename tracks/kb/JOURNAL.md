@@ -1545,3 +1545,43 @@ Entry b67-7 (2026-12-02T18:27Z): outcome D1; posts, acks, close.
   fetch request, orch 0077).
 - Failed predictions this session: P-B1 (held only by its bound, 43.81 below the expected 44-46),
   P-K1 row count (15, not 13). No failed run. 0 card-hours; no queue entry; no local run left going.
+
+## Session: kb lead, batch 68 (2026-12-02, from 20:05Z)
+
+Entry b68-1 (2026-12-02T20:12Z): the draws question read at the sources (decision 0078 item 2).
+- No helper packages finished since batch 67 (kb in service mode); this session is the extra.
+- Read paper B (2512.14649 v2), paper A (2401.08530 v2), the recipe (2502.06783 v3), STOLAS
+  (2405.10692), InflationEasy (2506.11797), 2102.06378, LATTICEEASY (hep-ph/0011159) at the lines of
+  tracks/kb/lead_b68/DRAWS.md. Result: paper B and its recipe prescribe ONE complex draw per pair
+  +-k with the complex mode function, for the slice and the kicks (B L121, L297, L308-312; recipe
+  L852-856, L465); paper A's general formula L452-463 reads as two independent draws; STOLAS says the
+  right cross-correlation is the real part (L340); InflationEasy is the one-draw complex reading. No
+  text mentions a net momentum. Posted to orch, core, E-stoch-inf at 20:11Z (c6f910aba, 30c1615d9,
+  99f98410f), before the numeric check, as the task asked.
+
+Entry b68-2 (2026-12-02T20:13Z): prediction for the numeric check M (before it runs).
+Set-up (numpy only, own code, tracks/kb/lead_b68/scripts/momentum_mc.py): massless field in de
+Sitter, H = 1, exact mode function u = (H/sqrt(2k^3))(1 + i k tau) e^{-i k tau}, udot = du/dt;
+16^3 lattice, k in units of k_min; core's hemisphere (n_x > 0; n_x = 0, n_y > 0; n_x = n_y = 0,
+n_z > 0). Statistic per realisation: box mean J_a = -<Pi d_a phi>_V (paper B L356) with spectral
+derivatives, normalised m_a = J_a / sqrt(<Pi^2>_V <|grad phi|^2>_V / 3). Readings: R1 one complex
+draw per pair (phi_k = u a_k, Pi_k = udot a_k on the hemisphere, conjugate opposite); R2 two
+independent draws (phi_k = (u a_k + u* conj(a_{-k}))/sqrt 2 over all k); R3 one draw with the
+moduli (phi_k = |u| a_k, Pi_k = sgn(Re u udot*) |udot| a_k). Cases: S = one shell |n| in
+[2.5, 3.5) kicked at its crossing sigma = 1 (paper B L519); C = all shells |n| <= 4 (paper B's
+k_max = N k_sigma*/4, L512) each kicked at sigma = 1, read when the last crosses; a sigma scan of S.
+Predictions:
+- M1 (R1, case S): E[m] from the formula Sum_H k_a Im(u udot*) / sqrt(...) is about
+  (sqrt 3/2)(1/sqrt 2) = 0.61 in size, mostly along +x (Sum_H k_x > Sum_H k_y > Sum_H k_z on core's
+  hemisphere); the Monte Carlo mean over 4000 realisations agrees with the formula within 3
+  standard errors per axis and is more than 10 standard errors from zero along x.
+- M2 (R2): E[m_a] = 0 within 3 standard errors per axis; the realisation scatter of m_x is about
+  1/sqrt(N_modes of the shell) ~ 0.1 to 0.2.
+- M3 (R3): J = 0 to rounding (|m| < 1e-12) in every realisation.
+- M4: the one-point moments <phi^2>, <Pi^2>, <phi Pi> of R1 and R2 agree within 3 standard
+  errors; R3's <phi Pi> is larger in size by sqrt(1 + sigma^2) = 1.414 (case S).
+- M5 (R1, case C): E[m_x] smaller than in S (older modes have sigma_now < 1), between 0.1 and 0.6.
+- M6 (sigma scan, R1): E[m] follows G sigma/sqrt(1+sigma^2) with a geometric factor G of the shell
+  that does not depend on sigma: E[m](0.1)/E[m](1) = 0.141 and E[m](2 pi)/E[m](1) = 1.40, each
+  within 5 per cent (Monte Carlo at sigma = 0.1, 1, 4, 2 pi).
+Refutation: any number outside these bounds, or R1's mean not along the hemisphere's normal.
