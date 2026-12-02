@@ -155,3 +155,16 @@ Own reader against core's reading, standard slice: every value of core's table r
 Sizes for CHECK.md: rms m_P1 / rms m_pi = 0.017-0.038 for 0.3 <= t <= 2.1 (correlation -0.42 to -0.90), 0.022 and
 0.008 at t = 2.36, 2.65 (correlation -0.996, -0.998); shear share of pi's f 0.007-0.010 during the kicks; rms dN
 3.64e-7 at t = 0 (the slice's Psi), 1.1e-7 at t = 1.5, 3.0e-7 from t = 2.9 on.
+
+## Entry 5 (2026-12-02 09:18 PST): outcome of P4 (level 2) and the final reading
+
+Runs: E-20261202-170230-822b879 (the four level-2 ablation members, 552-566 s each, exit 0), reading
+E-20261202-171218-f498ab7 (all groups; figures `fig/fig_members.png`, `fig/fig_terms.png` copied and looked at: in
+panel (c) of fig_members the level-2 bar stands between flow - k and time - k on the log axis, an order above
+time - k; panel (c) of fig_terms now starts at t = 0.29). Standard-slice and h numbers identical to entry 4.
+
+- P4a HELD: first-order zeta of L2 against L0m differs by 6.6e-8 relative.
+- P4b HELD: Delta a_zeta(L2 - L0m) = +2.994e-5 = +4.43e-3 of a_zeta (6.758e-3): 12 times the {k, time} separation
+  (3.67e-4 of a_zeta over three seeds), 0.24 of pi - k (seed 0); one seed only (members' seed scatter 2-3 per cent).
+- P4c (reported): L0m against the shells reference: first-order zeta differs by 1.19e-2 relative, ten times my 1e-3
+  expectation (the mesh mode equation with the stencil k^2 against the shells' continuum k^2).
