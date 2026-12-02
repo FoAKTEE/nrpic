@@ -261,3 +261,24 @@ shells |n| <= 8: a mesh leg at fixed step):
   <|M|/[M]> at t = 3 below 4.1e-3/4 (a mesh term).
 - P13d: per-shell NR power on |n| <= 8 against S32_w02_c025 within 1e-3 except |n|^2 = 64 (within 1e-2).
 Refuted otherwise. Wall time unknown: if the first cycles project beyond 2.5 hours the run is stopped and recorded.
+
+## Entry 10 (2026-12-02 11:45 UTC): P11, P12 outcomes (development read of R32b_w02_c025; registered reading in entry 11)
+
+R32b_w02_c025 (run E-20261202-104948-88f5d6a, exit 0, 3061 s). Conditioning table registered: run
+E-20261202-112012-5b9bf42 (`sens.json`, `fig_f4_sens`; the same numbers as the development check of entry 8).
+- P11 UNDECIDED (between its two branches): paired deviation at |n|^2 = 1, t = 6: +3.5 per cent (cfl 0.05,
+  dt/w = 0.49) and +2.6 per cent (cfl 0.025, dt/w = 0.25), a change by a factor 1.36 (more than 20 per cent, less than
+  2). |n|^2 = 2, 3, 4: 1.3, 0.9, 0.4 per cent -> 0.9, 0.6, 0.4 per cent. The step is part of the cause, not all of it;
+  lockstep against route 3: 1.9e-6 -> 7.8e-8 (order 4.6, as in box S).
+- P12(a) HELD: the ratio of the |n|^2 = 1 and |n|^2 = 4 deviations is 8.7 (c05) and 6.8 (c025); the conditioning
+  table gives 379/65 = 5.8 at 0.2 e-folds before the kink and 34/5.3 = 6.4 at 1 e-fold after. Both members are
+  consistent with one k-independent velocity error near the kink of about 9e-5 R (c05) and 7e-5 R (c025), filtered
+  by the conditioning of Starobinsky's dip [JUDGEMENT on the reading; the numbers are registered].
+- Observed besides: at t = 4 (inside the USR phase after the kink) every shell of box R shows the same paired offset,
+  -0.10 per cent (c05) and -0.09 to -0.11 per cent (c025), independent of the step; box S shows a uniform -1.4e-5 at
+  t = 5 (shells |n|^2 = 5, 6, every member). A uniform offset of the NR power against its own lockstep is a
+  normalisation difference of R^NR (the box-mean background enters it through H_b/Pi_b) or of the injected field,
+  not a gradient term. Not identified here; it is of the size (1e-4 in R) that the conditioning turns into the
+  per-cent deviations of box R's lowest shells. Card consequence (CARDS.md): box R's F4-a1 at k < 0.15 k0 cannot be
+  read as a test of the code without this source identified; the 128^3 member of entry 5 is the mesh leg that
+  separates mesh from step, and should run before entry 4.
