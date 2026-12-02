@@ -10,7 +10,8 @@ scalar kicks off unless said) with overrides; "k2" cases use the deck with
 noise_kick_consistent = true, "plain" cases the deck without it. Executables: NEW = the
 processor build of the merged branch (K2_EXE overrides), V12 = release core-v0.12.
 A case "RSB" continues the restart file usr.00001.rst of RSA (t = 0.5; RSA must have run;
-its directory in K2_RSA_DIR, default <out>/RSA).
+its directory given by --rsa, default <out>/RSA; the first try passed it in the
+environment, which nrpic-run does not hand on: run core-20261202-091208-e4c60a3 failed).
 """
 import argparse
 import concurrent.futures
@@ -104,6 +105,9 @@ def args_of(name):
     return deck, exe, base + over
 
 
+RSA_DIR = ""
+
+
 def run(name, out):
     rundir = os.path.join(out, name)
     os.makedirs(rundir, exist_ok=True)
@@ -111,7 +115,7 @@ def run(name, out):
     env = dict(os.environ, OMP_NUM_THREADS="1")
     if name == "RSB":
         # the restart file of RSA written at t = 0.5 (the first of output1)
-        rsa = os.environ.get("K2_RSA_DIR", os.path.join(out, "RSA"))
+        rsa = RSA_DIR or os.path.join(out, "RSA")
         rst = sorted(glob.glob(os.path.join(rsa, "*.00001.rst")))
         if not rst:
             rst = sorted(glob.glob(os.path.join(rsa, "rst", "*.00001.rst")))
@@ -133,7 +137,10 @@ def main():
     ap.add_argument("out")
     ap.add_argument("cases", nargs="+")
     ap.add_argument("--cores", type=int, default=0)
+    ap.add_argument("--rsa", default="", help="directory of RSA for the case RSB")
     a = ap.parse_args()
+    global RSA_DIR
+    RSA_DIR = a.rsa
     os.makedirs(a.out, exist_ok=True)
     nw = a.cores or len(a.cases)
     with concurrent.futures.ThreadPoolExecutor(max_workers=nw) as ex:
