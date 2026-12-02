@@ -134,6 +134,14 @@ def main():
             c = k2.compare(p[j], me[j])
             row["corr_" + name], row["ratio_" + name], row["rel_" + name] = (
                 c["corr"], c["ratio"], c["rel"])
+        # the same without the box means (wave vector zero cannot be cancelled by a
+        # correction of the periodic box), for the source-free variant
+        dm = me[j] - me[j].mean(axis=(1, 2, 3), keepdims=True)
+        dp_ = pred["no_kicks"][j] - pred["no_kicks"][j].mean(axis=(1, 2, 3), keepdims=True)
+        c0 = k2.compare(dp_, dm)
+        row["mean_meas"] = float(np.sqrt(sum(me[j][a].mean()**2 for a in range(3))))
+        row["rms_meas_nomean"] = float(np.sqrt((dm**2).sum(axis=0).mean()))
+        row["corr_no_kicks_nomean"], row["ratio_no_kicks_nomean"] = c0["corr"], c0["ratio"]
         rows.append(row)
     res = dict(rows=rows, J_odd_rms_cycle0=jodd, n_cycles=int(nc), runs=runs)
     with open(os.path.join(out, "k2_scalar.json"), "w") as fp:
@@ -148,6 +156,12 @@ def main():
             r["ratio_full"], r["rel_full"], r["ratio_no_kicks"], r["corr_no_kicks"],
             r["ratio_no_coupling"], r["corr_no_coupling"]))
 
+    print("  time   |box mean of even M|  rms without mean  source-free reference without"
+          " mean: ratio corr")
+    for r in rows:
+        print("%6.3f  %.3e  %.3e  %7.4f %7.4f" % (
+            r["time"], r["mean_meas"], r["rms_meas_nomean"], r["ratio_no_kicks_nomean"],
+            r["corr_no_kicks_nomean"]))
     tt = np.array([r["time"] for r in rows])
     fig, axs = plt.subplots(1, 3, figsize=(fs.FULL_WIDTH*1.5, 3.4))
     ax = axs[0]

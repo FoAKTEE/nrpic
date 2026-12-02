@@ -72,6 +72,9 @@ def main():
     ap.add_argument("--predict-only", action="store_true",
                     help="no dumps are read: the times of --times, rms of the prediction")
     ap.add_argument("--times", default="")
+    ap.add_argument("--demean", action="store_true",
+                    help="compare without the box mean of M_a (wave vector zero: the part"
+                         " that no correction of a periodic box can cancel)")
     ap.add_argument("--nmax2", type=int, default=DECK["nmax2"])
     ap.add_argument("--no-kicks", action="store_true",
                     help="the run has noise_kick_tensor = false: the main prediction has no"
@@ -157,9 +160,16 @@ def main():
     # ---- P2: every dump
     for row, d in zip(rows, dumps):
         _, _, mm = dump_fields(d)
+        row["mean_meas"] = float(np.sqrt(sum(mm[a].mean()**2 for a in range(3))))
+        if args.demean:
+            mm = mm - mm.mean(axis=(1, 2, 3), keepdims=True)
         row["rms_meas"] = float(np.sqrt((mm**2).sum(axis=0).mean()))
         for name in variants:
-            c = k2.compare(pred[name][d["time"]]["M"], mm)
+            pm_ = pred[name][d["time"]]["M"]
+            if args.demean:
+                pm_ = pm_ - pm_.mean(axis=(1, 2, 3), keepdims=True)
+                row["rms_" + name] = float(np.sqrt((pm_**2).sum(axis=0).mean()))
+            c = k2.compare(pm_, mm)
             row["corr_" + name], row["ratio_" + name], row["rel_" + name] = \
                 c["corr"], c["ratio"], c["rel"]
         row["rms_H_meas"] = float(np.sqrt((d["fields"]["H"]**2).mean()))
