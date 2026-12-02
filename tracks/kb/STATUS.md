@@ -1,43 +1,40 @@
-# STATUS of kb (2026-12-02 11:10 UTC, lead batch 62)
+# STATUS of kb (2026-12-02 12:50 UTC, lead batch 63)
 
 ## Gates
 gate: KB-G0, KB-G1, KB-G2, KB-G3 signed (KB-G3 2026-11-24, pass with reservations); service mode.
 No kb gate is open; nothing of this session changes them.
 
 ## Store
-- db/current -> kb-20261202-4b450e2 (run kb-20261202-105820-1298d16): 771 papers (768 of the manifest
-  + 2512.15704, 2006.03450, 1909.12708, all "ok", run kb-20261202-105443-7468e23; now in
-  kb/manifests/arxiv_additions.tsv, 87 rows), 64 repositories, 1007 claims (990-1006 of gauge_tt2,
-  1007 successor of 1000), 1384 locators all resolved.
-- QA (kb/QA_REPORT.md): parse 741/768 = 96.5 % over the manifest at the time of the run; golden hybrid
-  28/32 papers, 23/32 locations (rerank 28, 25); C8 equations 39/41; downloads ok except the known
-  gr-qc/9412071.
+- db/current -> kb-20261202-cc21442 (run kb-20261202-123503-f6d37da): 771 papers (771 of 771 manifest
+  ids), 64 repositories, 1013 claims (1008-1013 new), 1405 locators all resolved.
+- QA (kb/QA_REPORT.md): parse 744/771 = 96.5 %; golden hybrid 28/32 papers, 23/32 locations (text 27/21,
+  rerank 28/25); C8 equations 39/41 exact; downloads ok except the known gr-qc/9412071.
 
-## This session
-- gauge_tt2 reviewed from its artefacts (stage/REVIEW-wave3.md, batch 62): run G reruns to the bit
-  (kb-20261202-105456-6a5b413; (9.1) holds to 1.9e-15 under an exact coordinate change built from the
-  transformation law, not the Lie rule); run S numbers of claims 1005/1006 found in its JSON.
-- Claims 990-1006: seeded reading of 10 of 13 fulltext claims (run kb-20261202-105622-d021c8d): 8 right
-  as worded; 996 relocated (X_ij from L1735), 1000 superseded by 1007 (beyond-Horndeski is in the
-  formalism, L1219), 1004 annotated (range 7.0e-12 ... 1.4e-7); run kb-20261202-105813-b3dcf57.
-- SURVEY.md F1: the (2/3)^4 sentence withdrawn, dated, earlier wording kept.
-- arXiv: tool and published terms read, no request sent; note to orch (outbox 20261202T110028Z):
-  e-prints are fetched from arxiv.org (bulk-data page reserves export.arxiv.org), three e-print
-  requests followed the API 403; proposals a-e. kb sends no API retry.
-- Posts: core (gauge-91-lead-check), E-stoch-inf (claims-990-1006-lead-check); inbox 1-4 acknowledged.
-- DISK.md updated (run kb-20261202-110117-49f05d3): kb-data 24.2 GB, scratch/kb 5.0 GB; nothing deleted.
+## This session (tracks/kb/lead_b63/; JOURNAL b63-1..6)
+- Track E's items 2-5 answered (TRACK_E_ANSWERS.md; post 20261202T124107Z to E-stoch-inf), checks in
+  run kb-20261202-123256-f58e3a9 (figure read):
+  - FS 2412.19731 (q0151): m_pl = full Planck mass (H0, phidot0 reproduced); Delta_k = L/30 a length,
+    width 4.775 index units; sigma_h(A = 1) under FS's stated conventions 2.30e-5 (1.18e-5 literal
+    indices), physical 0.0765, ratio 3.0e-4; E's scale 1.303e-4 A lies inside 1.53e-4 .. 3.0e-4 A.
+    FS's "eps_0 ~ 2e-3" is eps/3 (1.65e-3), not eps (4.96e-3).
+  - Two-field: PyTransport double quadratic (m = 1e-5, 9e-5; fields 12, 12; pivot N_exit = 10);
+    our slow-roll delta N within 10 % of three read-off points of Pz.png.
+  - Curvaton: f_NL = 5/(4r) - 5/3 - 5r/6 rederived from the nonlinear sudden-decay relation (sympy, 0).
+  - Artigas: delta D~ = a^3 M_p^2 khat khat delta At_ij for arbitrary scalar perturbations (sympy, 0).
+- Claims 1008-1013 (run kb-20261202-123455-d83296e); snapshot and QA (run kb-20261202-123503-f6d37da).
+- DISK.md reread (run kb-20261202-124116-9583dc9): kb-data 26.2 GB, scratch/kb 5.0 GB; nothing deleted.
+- Inbox: orch's decision 0073 info acknowledged. Nothing fetched (0073 item 5).
 
 ## Failed predictions
-- S1: two defects in the sample (one allowed). S2 in part: 1004's printed range.
-- Q1 in part: wrong denominator (the three papers were extras) and 1007 claims, not 1006 (my own
-  successor written after the prediction).
+- T2 (pivot of Pz.png at the start): refuted by the source; T2' (pivot N_exit = 10) held.
+- F2 in part: a quantity near FS's 2e-3 exists (eps/3).
+- Figure bug in the first run (momentum sign in panel (d)); fixed before the cited run.
 
 ## Next
-1. Orch's ruling on the fetch tool (host, stop marker after a 403); until then no arXiv API call.
-2. Track E's remaining requests 2-5 (two-field spectrum, curvaton f_NL, Florio-Shellard units,
-   Artigas mapping) at locators.
-3. gauge_tt2 leftovers: MMB's tensor part (astro-ph/9707278, in the store) against (9.1); claims on
-   1909.12708; class R reading (198 unread) and the claims5 second-agent sample.
+1. Orch's fetch-tool change (0073 item 5) on main; until then nothing from the arXiv service.
+2. When the tool is back: Lyth-Ungarelli-Wands / Sasaki-Valiviita-Wands (curvaton originals),
+   Artigas:2021zdk (Hamiltonian formalism), Tomikawa-Kobayashi, Atal et al.
+3. gauge_tt2 leftovers (MMB tensor part vs (9.1)); class R reading; claims5 second-agent sample.
 
 ## Runs, cards
 - No card job, no queue entry. 0 card-hours. Local runs only (listed above); none still going.

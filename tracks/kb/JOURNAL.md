@@ -1293,3 +1293,13 @@ Entry b63-6 (2026-12-02T12:41Z): outcomes K1, Q1; answers written.
   cc214426...), db/current -> it. Report copied to kb/QA_REPORT.md; figures copied to
   tracks/kb/lead_b63/figures/qa/ and read (claims, retrieval): they show the report's numbers.
 - tracks/kb/lead_b63/TRACK_E_ANSWERS.md: items 2-5 with locators, what Track E may use, what stays open.
+
+Entry b63-7 (2026-12-02T12:48Z): close.
+- Post to E-stoch-inf (outbox 20261202T124107Z, info answers-items-2-5-fs-units); orch's decision-0073
+  info acknowledged (inbox empty after it).
+- DISK.md reread (run kb-20261202-124116-9583dc9): kb-data 26190 MB (db 18242: 20 snapshot files and
+  the working db), scratch/kb 5005 MB, /data 5.2 T free; nothing deleted; about 1 GB of the db growth
+  since batch 62 not attributed [TO VERIFY].
+- REVIEW-wave3.md: section batch 63 (no helper package; own defects listed for a second reader).
+- STATUS, HANDOFF, RISKS rewritten. Failed predictions this session: T2 (pivot), F2 in part (eps/3);
+  one figure bug fixed before the cited run. 0 card-hours; no queue entry; no local run left going.

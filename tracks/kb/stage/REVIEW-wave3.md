@@ -451,3 +451,28 @@ run, the run's numbers are in the annotation). (4) Not fixed: the cosmetic legen
 al. (the origin of the factor 4 stays [TO VERIFY] there; not in the corpus).
 
 **Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
+
+## Batch 63 (2026-12-02, kb lead): no helper package; Track E's items 2-5 answered by the lead
+
+No helper package ran in this batch, so there is nothing to review from someone else's artefacts.
+The lead's own work (tracks/kb/lead_b63/) is listed here so that a second reader can check it from
+the artefacts: the script answers_check.py (four parts, our own calculations; nothing of a paper is
+run), its registered runs kb-20261202-123217-e1aeeeb and kb-20261202-123256-f58e3a9 (the second
+fixes a sign in the figure part only; parts F, T, C byte-identical), the claims plan and its apply
+run kb-20261202-123455-d83296e (claims 1008-1013, 21/21 locator rows resolved), the QA and snapshot
+run kb-20261202-123503-f6d37da (kb-20261202-cc21442), TRACK_E_ANSWERS.md and the post to E.
+
+**Own defects found in this session.** (1) The figure part of the Artigas check used the momentum
+sign the symbolic part had rejected; panel (d) showed disagreement; fixed before the cited run.
+(2) Prediction T2 (pivot of PyTransport's Pz.png at the start of the run) was wrong: the source's
+script screenshot puts the pivot at N_exit = 10; the outcome is judged against T2', written before
+the registered run. (3) F2: FS's "eps_0 ~ 2e-3" matches eps/3 (the kinetic fraction), not eps; I
+had predicted no quantity would match.
+
+**What a second reader should check first.** The FS amplitude (part F of results.json): whether the
+reading "(2 pi/L)^3 on the c2r output of Rayleigh amplitudes with <M^2> = 2P" is the only reading of
+appendices.tex L56-120; the two variants given (1.18e-5 and 2.30e-5) bracket it. Track E's q0151 uses
+1.303e-4 A, inside the bracket. The Artigas identity is gauge-general by construction of the test
+(arbitrary A, B, psi, E); its sign convention rests on L604-606.
+
+**Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
