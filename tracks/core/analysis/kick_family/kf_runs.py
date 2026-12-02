@@ -57,7 +57,8 @@ def case(name):
         return "k2", exe, kb.PAIR + sign + mem
     if kind == "S":
         s = "1.0" if rest[0] == "P" else "-1.0"
-        return "k2", exe, kb.SCAL + ["scalar_field/noise_mode_scale=" + s] + mem
+        return "k2", exe, kb.SCAL + ["scalar_field/noise_mode_scale=" + s,
+                                     "scalar_field/noise_kick_consistent_report=12"] + mem
     if kind == "T":
         s = "1.0" if rest[0] == "P" else "-1.0"
         return "k2", exe, TENS + ["scalar_field/noise_tensor_scale=" + s] + mem
