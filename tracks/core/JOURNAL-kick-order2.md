@@ -346,3 +346,7 @@ last time lies on the diagonal).
   reasons that this run does not separate: the first-order fields are those of the run
   itself, not continuum mode functions, and the window has let in only modes |n| <= 3 by
   t = 1.2.
+
+Correction of locators in entry 0: the sentence of P1 on the first order is on line 392
+of `PRD_v2.tex` (not 389), "linearized noise" on line 394; the assembly of the right-hand
+sides is `z4c_calcrhs.cpp:629-688`.
