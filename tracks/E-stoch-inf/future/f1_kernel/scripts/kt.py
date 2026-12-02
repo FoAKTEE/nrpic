@@ -31,7 +31,8 @@ def x2I2_uv(u, v):
     """x^2 bar I^2 of 1804.08577:L300-301."""
     a = u * u + v * v - 3.0
     pref = 0.5 * (3.0 * a / (4.0 * u ** 3 * v ** 3)) ** 2
-    lg = np.log(np.abs((3.0 - (u + v) ** 2) / (3.0 - (u - v) ** 2)))
+    # 3 - (u+v)^2 = (sqrt3 - u - v)(sqrt3 + u + v): no cancellation next to the singular line u + v = sqrt3
+    lg = np.log(np.abs((SQ3 - u - v) * (SQ3 + u + v) / (3.0 - (u - v) ** 2)))
     return pref * ((-4.0 * u * v + a * lg) ** 2 + np.pi ** 2 * a ** 2 * ((u + v) > SQ3))
 
 
@@ -39,7 +40,8 @@ def x2I2_ts(t, s):
     """x^2 bar I^2 of 1804.08577:L305-306."""
     A = -5.0 + s * s + t * (2.0 + t)
     pref = 288.0 * A ** 2 / ((1.0 - s + t) ** 6 * (1.0 + s + t) ** 6)
-    lg = np.log(np.abs((-2.0 + t * (2.0 + t)) / (3.0 - s * s)))
+    # -2 + t(2 + t) = (t - T0)(t + 1 + sqrt3): no cancellation next to t = T0
+    lg = np.log(np.abs((t - T0) * (t + 1.0 + SQ3) / (3.0 - s * s)))
     return pref * (np.pi ** 2 / 4.0 * A ** 2 * (t > T0) + (-(t - s + 1.0) * (t + s + 1.0) + 0.5 * A * lg) ** 2)
 
 
@@ -86,7 +88,7 @@ def omega_delta_from_kernel(kt):
 class Grid:
     """Gauss-Legendre nodes and weights in t (0 .. tmax) and s (0 .. 1)."""
 
-    def __init__(self, tmin=1e-6, tmax=1e6, dz=0.02, s_panels=64, order=8, grade=45):
+    def __init__(self, tmin=1e-6, tmax=1e6, dz=0.02, s_panels=64, order=8, grade=36):
         x, w = leggauss(order)
         z = np.arange(np.log(tmin), np.log(tmax) + 0.5 * dz, dz)
         edges = np.concatenate([[0.0], np.exp(z)])
@@ -114,8 +116,10 @@ class Grid:
             yield t, s, self.wt[i:i + size, None] * self.ws[None, :]
 
 
-def omega(k, pfun, grid, kernel_cache=None):
-    """Omega_GW(k) for the curvature spectrum pfun(q) (dimensionless Delta_zeta), array k."""
+def omega(k, pfun, grid, kernel_cache=None, support=None):
+    """Omega_GW(k) for the curvature spectrum pfun(q) (dimensionless Delta_zeta), array k.
+    support = (qmin, qmax): pfun vanishes outside; chunks of t where both u, v lie outside are skipped
+    (u, v lie in [t/2, t/2 + 1] for s in [0, 1])."""
     k = np.atleast_1d(np.asarray(k, float))
     out = np.zeros(k.size)
     for ci, (t, s, w) in enumerate(grid.chunks()):
@@ -127,7 +131,10 @@ def omega(k, pfun, grid, kernel_cache=None):
             v = 0.5 * (t - s + 1.0)
             if kernel_cache is not None:
                 kernel_cache[ci] = (K, u, v)
+        tlo, thi = float(t[0, 0]), float(t[-1, 0])
         for j, kk in enumerate(k):
+            if support is not None and (kk * 0.5 * tlo > support[1] or kk * (0.5 * thi + 1.0) < support[0]):
+                continue
             out[j] += np.sum(K * pfun(kk * u) * pfun(kk * v))
     return out / 6.0
 
