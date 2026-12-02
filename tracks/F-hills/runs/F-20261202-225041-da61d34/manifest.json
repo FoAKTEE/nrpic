@@ -1,0 +1,124 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "F-20261202-225041-da61d34",
+  "track": "F-hills",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "F-m16r12-to30: the pair alone at m/16 with the 1.2-m finest region (bin_m16r12), 0 to 30 M, approved by decision 0072 item 5 (partner of q0162); build bc-ak05-gpu (core-v0.5); finder 17/16; chain of 4 segments, 2.6-3.3 card-hours, cap 4; disk below 0.02 TB with keep-rst 3 and hills.00000.rst kept; predictions P61-1..P61-4 (JOURNAL batch 61), start test F-20261202-104037-ef6bdb5",
+  "preregistered_in": null,
+  "launcher": "chain",
+  "command": [
+    "scripts/submit_chain.sh",
+    "/data/haiyangw/nrpic/scratch/F-hills/F-20261202-225041-da61d34",
+    "/data/haiyangw/nrpic/wt/F-hills/tracks/F-hills/binary_conv/inputs/bin_m16r12.athinput"
+  ],
+  "cwd": "scratch/F-hills/F-20261202-225041-da61d34",
+  "git": {
+    "sha": "da61d346132793949d76e51e6538f8f5830ae54b",
+    "branch": "track/F-hills",
+    "dirty": false,
+    "package": [
+      "tracks/F-hills/binary_conv"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "30b62c0ad4bf7c533d17efccd0b0b7c20d8071dc",
+    "worktree": "wt/F-hills"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": "nrpic_cf",
+    "exe": "/data/haiyangw/nrpic/wt/F-hills/tracks/F-hills/binary_conv/scripts/athena_keep_trackers_bc.sh",
+    "exe_sha256": "2f019d8f859ddc239cd2fb07c7bc364b640836b2d25ad6cb969572797e86085a",
+    "cmake_flags": null,
+    "toolchain": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": "NVIDIA A100 80GB (Slurm partition preempt)",
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/F-hills/.venv"
+  },
+  "input": {
+    "file": "tracks/F-hills/binary_conv/inputs/bin_m16r12.athinput",
+    "sha256": "457bd199595824a685eb1fa19a526a523be74bcc07fa0f922bddebe42836330d",
+    "overrides": {}
+  },
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/F-hills/tmp/binary_conv/exe/bc-ak05-gpu",
+      "role": "input",
+      "sha256": "2512c8d59af960093e86eb05add6485ca8ad08e8f6ba8b03b099166507b61ea4",
+      "bytes": 107789152,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/F-hills/binary_conv/scripts/athena_keep_trackers_bc.sh",
+      "role": "exe",
+      "sha256": "2f019d8f859ddc239cd2fb07c7bc364b640836b2d25ad6cb969572797e86085a",
+      "bytes": 1407,
+      "tracked": true
+    },
+    {
+      "path": "tracks/F-hills/binary_conv/inputs/bin_m16r12.athinput",
+      "role": "athinput",
+      "sha256": "457bd199595824a685eb1fa19a526a523be74bcc07fa0f922bddebe42836330d",
+      "bytes": 3319,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 1,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": 4,
+    "keep_rst": 3,
+    "keep_rst_list": "hills.00000.rst",
+    "gpu_hours_requested": 3.9333,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": {
+    "partition": "preempt",
+    "job_name": "F-20261202-225041-da61d34",
+    "job_ids": []
+  },
+  "outputs": {
+    "dir": "scratch/F-hills/F-20261202-225041-da61d34",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "submitted",
+  "exit_code": null,
+  "registered": "2026-12-02T22:50:43Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 60.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 44.1292,
+    "gpu_hours_reserved": 7.8667,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 315,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
