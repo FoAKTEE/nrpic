@@ -133,3 +133,56 @@ Predictions:
 - F-6 sigma = 1 (W1): the exited fraction follows the sigma = 1 reference within +-0.1, but the free-
   field variances of R1 and R2 differ by up to 45 per cent at sigma = 1 (T5), so only R2-type
   references are like-for-like there.
+
+Outcome of entry 2 (run E-20261202-092042-92d134e, 3e5 patches per white case; `results/onepatch_tests.json`,
+`fig/fig_onepatch_tests.png`, looked at). An earlier submission (E-20261202-091758-... not registered:
+refused for cores) never ran.
+- R-T1 held: normalisation 1 - 1.5e-14 (x = 1) and 1 - 1.1e-7 (x = 0.5, from N = 0.01 plus the survival
+  series below it); moments equal the closed forms to 3e-14 (x = 1) and 1e-5 relative (x = 0.5).
+- R-T2: mean 0.50139 +- 0.00075 (exact 0.5; +0.28 per cent) held; variance 0.16855 (+1.1 per cent) held;
+  tail rate 2.499 +- 0.129 against 2.467 (+1.3 per cent) held: the plan's F8-a (5 per cent) is met by
+  the reference. FAILED as written: chi^2 of the binned PDF 151 for 63 bins (2.4 per bin, predicted
+  below 1.5). The figure shows the binned PDF on the exact curve over four decades; the excess is not
+  located; [TO VERIFY] whether it sits in the first bins (the time step's bias at N < 0.1). Not used
+  for any statement below.
+- R-T3 held: tail rate 2.454 +- 0.126 at y_in = 0.5 (-0.6 per cent).
+- R-T4 held: tail rate 2.936 +- 0.151 against 3.005 from tan k0 = -2 D k0/v (-2.3 per cent); mean
+  0.42646 against 0.42612 (+0.08 per cent). (My entry-2 number "1.135" for the closed-form mean was an
+  arithmetic slip; the formula itself gives 0.4261 at v = 0.5, D = 1; the script used the formula.)
+- R-T5 held: R2 at the end over the continuum (2/mu^2) ln 32 = 1.09 (both sigma); R1/R2 = 1.47 at
+  sigma = 1 (1.30 mid-interval), 1.0035 at sigma = 0.1. So at sigma = 1 a gradient-free one-patch
+  reference carries 30-47 per cent more field variance than the lattice: at the papers' sigma = 1 no
+  separate-universe reference is like-for-like with the box even for a free field.
+- R-T6 FAILED (as anticipated in the addendum): median 0.292 against 0.378 (white), survival up to 12
+  times the white one, 4.2 per cent of patches still in the well when the 128^3 noise ends.
+- T7 held: the late decay rate between N = 1.5 and 3 is 0.86 at s = 5 and 3.08 at s = 20; at s = 100
+  every patch had left by N = 2.4 (4000 patches). S(N = 1) = 0.270, 0.089, 0.062 for s = 5, 20, 100
+  against 0.108 white. So with paper B's window the first passage through a mu = 1 well is set by the
+  colour of the noise, not by the Markovian (white) diffusion the exact formulas assume; a window of
+  s >= 20 brings the box-like patch to within a factor 1.5 of the white survival down to S ~ 1e-3.
+
+Outcome of entry 3 (run E-20261202-092234-1e045ef): all three runs FAILED. W01 and L01 ended in a
+segmentation fault at t = 0.75 (exit 139, after the fields had become non-finite), W1 was stopped by
+the guard (exit 3) at t = 0.5. Since the free control L01 (V' = 0 everywhere) fails exactly like the
+well W01, the walls and edges of the table are not the cause. What the histories show
+(`<case>/f8.sf.hst`, columns 8, 9, 19, 20): rms phi and rms Pi follow the expected sizes to t = 0.39
+(rms phi 1e-7 to 1e-6 code units; Delta phi_code = 2.245e-7) and jump by four decades between
+t = 0.39 and 0.43 (rms Pi 4e-5 -> 0.40), then run away; and the lockstep momentum Pi_b of level 0,
+which should decay as -6.73e-10 exp(-3t) in a flat potential, departs from it within 0.06 e-folds
+(-6.01e-10 at t = 0.059 against -5.64e-10), changes sign at t = 0.22 and oscillates about zero
+(+3.6e-10 at 0.27, -3.5e-10 at 0.63) although V' = 0 exactly there. F-1, F-2, F-3, F-6 not testable;
+F-5 REFUTED as written: the release is not regular at Pi_b ~ 1e-9 code units as configured. No cause is
+named yet (entry 4 tests).
+
+## Entry 4 (2026-12-02 01:30 PST): diagnostics of the failure, predictions
+
+`scripts/run32diag.sh`, free control to t = 1.0, release processor build:
+- D1 kicks off (slice kept): prediction: stays finite to t = 1 (the runaway needs the kicks); whether
+  Pi_b still leaves exp(-3t) tells whether the lockstep integration itself is at fault.
+- D2 y* = 0.1 (Pi_b 100 times larger, mode file regenerated): prediction: finite to t = 1 and Pi_b
+  within 1 per cent of exp(-3t) (the failure needs a lockstep momentum near the rounding of phi_b's
+  integration).
+- D3 noise_mode_scale = 0: finite, homogeneous, Pi_b = -6.73e-10 exp(-3t) within 1e-6 relative.
+- D4 noise_level = 1 (box means as the background of the sources): no prediction on stability; it
+  shows whether the failure is tied to the level-0 lockstep.
+Refuted (for my reading "tiny Pi_b in the lockstep is the trigger") if D2 fails like L01 or D3 fails.
