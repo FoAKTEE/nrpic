@@ -1905,7 +1905,7 @@ Added before the run: (17, 16), the grid decision 0059 item 1 names, held to the
 when I write this (coord/INTERFACES/finder_stop.md lines 298-304): on one of core's test horizons lmax 8 under-counts by
 several per cent; if (iv) fails it is that, and every horizon mass of the track is then quoted on the finer grid.
 
-### Predictions NP and NM before their runs (lead of batch 56, 21:46 PST): the two halves of N2 separately
+### Predictions NP and NM before their runs (lead of batch 56, 21:45 PST): the two halves of N2 separately
 N2 halved the particle spacing and the Fourier mesh together. Two processor runs (scripts/res_newton.sh, modes NP and
 NM; release v0.10 threaded processor build, 3 threads each, to eta = 7.0; reader a2_crossing.py inside) separate them:
 - NP: ID2's 128^3 particles on N-P0's 128^3 mesh (particles only; one particle per mesh cell per direction).
