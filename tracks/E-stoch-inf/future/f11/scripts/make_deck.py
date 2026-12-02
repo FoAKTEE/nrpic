@@ -187,6 +187,11 @@ for sig, tag in ((1.0, "s1"), (0.1, "s01"), (0.5, "s05")):
                        phi0=CU.phi0, pi0=CU.pi0)
     with open(os.path.join(OUT, f"pa_{tag}.athinput"), "w") as fp:
         fp.write(deck)
+    if tag == "s1":
+        # the dump settings proposed for the card entries (CARDS.md): cadence 0.2, lean dump (JOURNAL entry 13)
+        with open(os.path.join(OUT, "pa_s1_lean.athinput"), "w") as fp:
+            fp.write(deck.replace("dump_dt          = 0.1", "dump_dt          = 0.2").replace(
+                "dump_vars        = phi Pi chi K alpha gxx gxy gxz gyy gyz gzz", "dump_vars        = phi Pi chi K"))
     if tag == "s01":
         # level-2 noise (local coefficients) needs noise_mode_eq in the deck: a fresh start refuses a
         # command-line key the deck does not hold (member P32N, JOURNAL entry 11)

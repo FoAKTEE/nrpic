@@ -465,3 +465,16 @@ skewness of dN on uniform-field slices in this scenario is fixed by the completi
 long-wavelength approximation. One box and one seed; the per-box spread of such paired differences is 0.005-0.016
 (entry 10, a3 - a3tau), so the level-2 shift of +0.12 is far outside it.
 CARDS.md entry F11-N128 is kept (the shift is large, not absent).
+
+## Entry 13 (2026-12-02 03:30 PST): the dump settings proposed for the cards, on processors, predictions
+
+CARDS.md proposes a dump cadence of 0.2 and lean dumps (`phi Pi chi K`, no metric, no lapse). Member P32lean: deck
+`inputs/pa_s1_lean.athinput` (pa_s1 with those two lines; written by make_deck.py, the other inputs unchanged),
+seed 20261202, so the evolution is P32a's to the bit (dumps do not act on it); read without the metric (psi falls
+back to dN without the scalar-shear term) and compared cell by cell with P32a's read (run
+E-20261202-094750-846a456) by `scripts/cmp_reads.py` (`scripts/lean_check.sh`).
+Predictions: exit 0 and the same cycle count as P32a; rms over cells of dN(lean) - dN(P32a) <= 1.5e-4 at N_b =
+3..6 (the cadence bound (27/384) 0.2^4 = 1.1e-4, plus P32a's own 7e-6); skewness of dN equal within 0.002; alpha - 1
+relative rms difference <= 0.01 at N_b = 4 and <= 0.3 at N_b = 6 (bound (3 x 0.2)^4/384 = 3.4e-4 of alpha against
+a std of alpha - 1 of 0.13 and 1.6e-3); no cell flagged. Refuted: any bound exceeded (then the cards keep
+dump_dt = 0.1, doubling the disk of CARDS.md).
