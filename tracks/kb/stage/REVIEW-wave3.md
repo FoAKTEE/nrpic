@@ -476,3 +476,30 @@ appendices.tex L56-120; the two variants given (1.18e-5 and 2.30e-5) bracket it.
 (arbitrary A, B, psi, E); its sign convention rests on L604-606.
 
 **Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
+
+## Batch 65 (2026-12-02, kb lead): no helper package; first fetch with the changed tool; Track E's f1_kernel, f8, f4 answered
+
+No helper package ran in this batch. The lead's own work (tracks/kb/lead_b65/) for a second reader:
+the fetch record (JOURNAL b65-1 prediction committed as 3a5e748bc before the call; b65-2 outcome: one
+id, stored, then three more, no marker), the ingest run kb-20261202-162531-32128e1 (ok 4 of 4), the
+check script answers_check.py and its run kb-20261202-163351-f69ab0a (the first attempt
+kb-20261202-163336-2c2bc19 failed at a figure label; its numbers were never used), the claims apply
+run kb-20261202-163713-3f07d7f (claims 1014-1022, 25/25 locator rows resolved, others unchanged), the
+QA and snapshot run of this session, TRACK_E_ANSWERS.md and the posts to E-stoch-inf and orch.
+
+**Own defects and failed predictions.** (1) P-A2 as first written put the ratio to Pi-Sasaki's L517
+within 5e-2 of 1 at s >= 6; amended before the script with the 1/s expansion (0.6-0.8 at s = 6),
+which held (0.783). (2) P-A3 near infrared refuted: the erf form is reached (0.9) only for kappa >~ 6
+Delta, not 4 Delta. (3) P-A4 refuted: the broad-peak quadrature is 0.79-0.81 of L539 (band 0.85-1.15)
+and 0.42-0.43 of L759 (band 0.45-0.62); the cause I name (leading-order kernel at s ~ 5-8) rests on
+part A2 of the same run, which measured the kernel alone. (4) Figure label (mathtext) failed the
+first run.
+
+**What a second reader should check first.** (a) That T_uv and T_st in answers_check.py are the
+source's L268-269 and L331-336 (typed by hand; the narrow-peak ratio reaching 0.99 at kappa = 0.6 for
+Delta = 0.05 is a consistency check of both against (Omega4)). (b) The claim that (Omega11) L759 is
+a slip: it rests on the quadrature at one width (Delta = 1.5) and on L522-541 of the same paper.
+(c) The F1 bound on phi0 uses the de Sitter peak location 3.138829 k0; the real-background shift of
+the peak location was not computed (f4 reports the amplitude shift only).
+
+**Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.

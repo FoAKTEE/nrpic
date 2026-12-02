@@ -1414,3 +1414,24 @@ Entry b65-6 (2026-12-02T16:44Z): answers written; claims plan; predictions K1, Q
   claims, every locator resolved; parse >= 95 per cent (748/775 if the four parse ok); golden hybrid
   27-29 of 32 papers and 22-24 of 32 locations; C8 38-41 of 41 (redrawn as the paper list grows);
   verify-downloads exit 1 for gr-qc/9412071 only; db/current moves. Refuted by numbers outside.
+
+Entry b65-7 (2026-12-02T16:41Z): outcome K1; prediction A6 (written before flat_check.py runs).
+- K1 HOLDS: run kb-20261202-163713-3f07d7f wrote claims 1014-1022, each checked, 25 of 25 locator
+  rows resolved, others unchanged (others.json agree), as the dry run gave.
+- P-A6 (tracks/kb/lead_b65/scripts/flat_check.py, the kernel of L268-269 integrated over the whole
+  triangle with P_R = 1): Q = 3 int dv int du T/(u^2 v^2) = 0.82224 +- 2e-5 at all three resolutions
+  (Kohri-Terada's 0.8222435684, 1804.08577 L349 comment; Track E f1_kernel 0.8222435635), i.e. 1.050 x
+  Pi-Sasaki's printed 0.783 (L800). Refuted by a value within 1 per cent of 0.783, or by resolutions
+  differing by more than 1e-5.
+
+Entry b65-8 (2026-12-02T16:44Z): outcome Q1; posts and acks.
+- Q1 HOLDS: run kb-20261202-163724-0b822c1: 775 of 775 manifest ids ingested; parse 748/775 = 96.5 %;
+  1022 claims, 1430 locators all resolved; golden hybrid 28/32 papers, 23/32 locations (text 27/21,
+  rerank 28/25); C8 40/41 exact (redrawn); verify-downloads exit 1 for gr-qc/9412071 only; snapshot
+  kb-20261202-0d96057 (sha256 0d96057c...), db/current -> it. Report copied to kb/QA_REPORT.md; figures
+  copied to tracks/kb/lead_b65/figures/qa/ and read (claims by owner and label; retrieval ranks per
+  question): they show the report's numbers; the claims legend overlaps two bars (cosmetic, tool figure).
+- Posts (not yet committed at writing): to orch first-fetch-stored-four-sources; to E-stoch-inf
+  answers-f1-f8-f4-after-fetch. Inbox: four messages acknowledged (orch 12:47Z fetch tool, E batch-59
+  request, orch decisions 0074 and 0075); E's item 2 (f12 locators in three papers not in the store)
+  not done this session: in HANDOFF.
