@@ -673,7 +673,7 @@ post drafts. The two regression directories hold the outputs of both executables
 items and are the first candidates if space is needed (16.0 GB; their verdict is in
 `summary.json`, their checksums in the manifests).
 
-## Entry 14 (2026-12-02 01:10 PST, second round): merge, plan, predictions before any run
+## Entry 14 (2026-12-02 00:57 to 01:03 PST, second round): merge, plan, predictions before any run
 
 Session of batch 59 (task: continue without new derivation). `git merge --no-edit main`
 (15abbe339): release core-v0.12 is on main; `git diff core-v0.12 -- athenak` shows only
@@ -730,3 +730,61 @@ without the option at the same dump (entry 9's measure).
 
 Predictions for the cases of item (2) and for the card check follow in entry 15 before
 those runs start.
+
+## Entry 15 (2026-12-02 01:12 PST): predictions for the cases of item (2), before their runs
+
+All 32^3 with the merged processor build, the deck of entry 2 (`k2b_runs.py`); runs of
+both sectors set noise_mode_scale = 1. A dump holds one record per MeshBlock, so "the
+same bytes" for two decompositions means: every field of every dump, assembled on the
+mesh, equal value for value (64-bit patterns); the files themselves differ by their
+headers. Reading: `k2b_cases.py`.
+
+- Q7 (several MeshBlocks). MB1 (one MeshBlock of 32^3) against MB8 (eight of 16^3), both
+  sectors with the option, to t = 1.03, dumps every 0.25: every field of every dump
+  identical. The same for MB1N against MB8N (option absent), which I have not seen
+  tested for this deck either: the kicks and the correction are pointwise or read the
+  mesh array through the offsets of the MeshBlocks, the box mean that enters the
+  lockstep at level 0 is that of a lapse equal to one, and sums of ones do not depend on
+  the order. The records (`.sf.hst`, `.sf.con.hst`, `.sf.tens.hst`) hold box sums over
+  MeshBlocks and may differ in the last bits: reported, not judged. Refuted: one field of
+  one dump of MB1/MB8 that differs while MB1N/MB8N agree (a defect of the offsets). If
+  MB1N/MB8N already differ, the option is judged by its largest difference not exceeding
+  ten times theirs.
+- Q8 (restart). RSA (both sectors, option, to t = 1.03, restart files every 0.5) and RSB
+  (continued with `-r` from RSA's restart file of t = 0.5): every dump RSB writes equals
+  RSA's dump of the same number in every field, and the `.modes` and `.tmodes` files of
+  those dumps are identical byte for byte. The option holds no state (its tables are built
+  at the first call). Refuted by one value or one byte that differs.
+- Q9 (`noise_tensor_mode_eq = lattice`). CL (tensor only, option) and NL (without), to
+  t = 2.1: (a) the slice (dump 0) of CL equals that of CKP (round 1, shells, run
+  core-20261202-063108-8c3774b) in every field: the mode equation changes the lockstep
+  after t = 0 only; (b) rms of M without its box mean, CL over NL: at most 0.12 at the dump
+  near t = 0.5 and at most 0.02 near t = 1.0 (shells, round 1: 6.34e-13 against the run
+  without the option, i.e. 0.07 and 0.008); (c) CL's dumps at t > 0 differ from CKP's (the
+  lattice kicks differ from the shell kicks at first order by the stencil's dispersion, up
+  to 1.8 per cent in k^2 at the top shell). Refuted: (a) any difference, (b) a ratio above
+  0.3 at either dump.
+- Q10 (`noise_level = 1`, scalar pair with the option, S1P and S1M, dumps at every cycle to
+  t = 1.26): judged as Q5 without the box mean (`k2_scalar.py S1P S1M`): the even part of
+  M follows the source-free propagation of its own slice residual, correlation >= 0.95
+  and ratio in [0.85, 1.15] at every even cycle with 0.1 <= t <= 1.0. Level 1 changes the
+  kick factors through box means of the mesh (uniform), which the option reads per stage.
+  Refuted: a correlation below 0.9 or a ratio outside [0.8, 1.25] at one such cycle.
+- Q11 (64 cells): R64C of entry 14 (P12).
+- Q12 (both sectors, a pair of signs: BP, BM with the option; BNP, BNM without; both
+  noise_mode_scale and noise_tensor_scale flipped together; to t = 1.26, dumps every
+  0.1): (a) rms of the even part of M without its box mean, with over without: at most
+  0.15 at the dump near t = 0.5 and at most 0.1 at the dumps from t = 1.0 on (the even part
+  holds the scalar x scalar, tensor x tensor and scalar x tensor terms; the correction is
+  built from the whole state, so it removes all three); (b) the odd parts (first order) of
+  phi and gt_xy change by at most 1e-8 relative, the odd part of M by at most 1e-3 (it is
+  the discretisation error of the first-order fields; the correction is even); (c) the
+  even part of K without its box mean changes by more than a factor 2 at t = 0.5 (Q4 and
+  Q6: second-order scalars move by order one). Refuted: (a) a ratio above 0.3 at t >= 1.0,
+  or (b) an odd change above ten times its bound.
+- Rounding realisations for the card check (item 4): BPu, BPd, BMu, BMd (the pair with
+  `cfl_number` 0.25 (1 +- 1e-12)) and C64u, C64d (64 cells, tensor only with the option,
+  to t = 1.55, the base being R64C). Expected: every dump after t = 0 differs from its
+  base in the last bits (the step enters every stage); rms of (M - M_base) over rms M_base
+  between 1e-14 and 1e-2 at every dump (the v0.11 record: 0.39 for M at t = 5.7 where M
+  sits near its rounding floor; here M is far above the floor at t <= 1.55).
