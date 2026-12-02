@@ -215,3 +215,42 @@ f_NL over the combined value for zeta and the state, subsets, the four estimator
   bispectrum is local with f_NL = 0.0111 is therefore completion-dependent at the 0.0005 level (4.5 per cent), and
   the state's shape is not a result of the papers' formalism until kick2/dn_pairs (or the paired set of decision
   0069 item 2(c)) measures it both ways.
+
+## Entry 4 (2026-12-02 05:30 PST): outcomes of reading R2 (run E-20261202-131108-3ef2d53) and prediction for R2b
+
+`tensor_bispec_{sr,usr,usrS}.json`, `fig_f7_tensor_{sr,usr,usrS}.png` (looked at: pulls of every configuration against
+16 phase-randomised surrogates, and the amplitude c of the pattern h = c TT[d zeta d zeta]). Last dumps (t = 8.5 SR,
+10.4375 USR), 128^3, 28 tensor and 55 mixed configurations in 5 bins up to |n| = 32. Stencil projector first
+(continuum in brackets).
+- Tensor-on boxes, as predicted: <hhh> chi^2 29.8 (27.8) SR128T, 21.6 SR128Th, 19.1 (19.8) USR128T, 28.2 USR128Th,
+  against a surrogate distribution 28-30 +- 6-9 for 28 dof; <zeta zeta h> chi^2 55.5, 54.6, 61.3, 58.3 against 54-56 +-
+  7-10 for 55 dof. Amplitudes of the pattern c TT[d zeta d zeta]: USR128T c = (-2.1 +- 16) x 10^-11 (code units, k = n),
+  i.e. a part of h of that form below 0.42 per cent of rms h (3 s.e.; rms h = 8.14e-6); SR128T c = -0.19 +- 0.48, below
+  0.36 per cent of rms h. Consistent with zero at first order: HOLDS. Note: T and Th share the tensor realisation (rms h
+  8.140e-6 in both), so their pulls are nearly the same pattern; they are not independent tests.
+- The difference h_T - h_S (USR128T minus USR128S, same scalar random numbers): chi^2 28.1 and 58.3, c = (-2.1 +- 11) x
+  10^-11: zero, as predicted (i), but trivially so, since the kicked tensor (8.1e-6) dominates both.
+- My hedge that USR128T itself would show a mixed signal FAILED: the kicked tensor field is 2.6 x 10^6 times the
+  induced one, so the induced pattern (below) sits five orders below the noise of a tensor-on box. Prediction (ii)
+  (s^4 scaling between USR128T and USR128Th) is therefore NOT TESTABLE with these runs.
+- NEW, the scalar-only box USR128S: its TT field (rms 3.2e-12 stencil, 2.5e-12 continuum) carries a mixed bispectrum
+  of the pattern TT[d zeta d zeta]: c = (1.107 +- 0.031) x 10^-15 stencil, (1.103 +- 0.030) x 10^-15 continuum, 36
+  standard errors from zero, chi^2 4326 (4401) for 55 dof; and a tensor three-point function, chi^2 834 (859) for 28
+  dof against 28 +- 7. The amplitude is the same with both projectors to 0.4 per cent while the TT rms changes by 20
+  per cent between them: the correlated part is not the projector's leak of the scalar sector (tensor/check (3b)
+  located the leak in the projector's direction mismatch); it is a second-order TT field correlated with d zeta d
+  zeta, which accounts for 2.5 (3.1) per cent of that box's TT rms. Decision 0069 item 2: the consistent kick changes
+  nothing in the TT field within rounding, so this second-order TT statistic is the one of this package least exposed
+  to the completion; it is still read with the first-order kick.
+
+Prediction for R2b (`read_g3_tensor.py`, written next): the G3 boxes are scalar-only USR runs of the same model and
+mode file (deck g2prod usr_prod, nmax2 = 1024) with mirrored pairs and final dumps holding gt_ij. On pairs 0-7:
+- the pair mean of the mixed estimator keeps the part even in the first-order fields, the pair difference the odd part.
+  The even part gives c = (1.10 +- 0.10) x 10^-15 per pair, the same value in every pair within about 3 per cent of
+  pair-to-pair scatter, and the mean over 8 pairs consistent with USR128S's 1.107e-15 within 3 of its errors. Refuted if
+  the pair mean differs from USR128S by more than 10 per cent (then the signal depends on the seed or deck) or if the
+  scatter over pairs exceeds 10 per cent.
+- the odd part (pair difference) is consistent with zero over the 8 pairs (within 3 s.e.). Refuted otherwise (then a
+  first-order leak correlates with zeta zeta).
+- zeta from the delta-N map and -R^NR give the same c within 1 per cent (they differ only at second order, which
+  enters this estimator at third order).
