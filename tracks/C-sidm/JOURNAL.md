@@ -1982,3 +1982,18 @@ scan of batch 45, trapped_tol 0.05, 400 iterations; V-1L16 at lmax 8, 16, 32; V-
 - FV.2 on V-1L at lmax 32 the flow converges (found), area mass within 2e-3 of V-1L16's at lmax 32.
 If FV.1 holds, the stall on mesh B belongs to the collapsed-cluster slice on M/16 (deposit noise of
 the remnant, the surface's distortion), not to the finder on an M/16 level ("mesh/slice").
+
+## 2026-12-02T05:53Z  batch 56: outcomes OC.1, OC.2, FM.4 (run C-20261202-054027-d9e087b, closed: 47 outputs, 5.9 GB)
+
+- OC.1 HOLDS: case a (the in-run finder) at 340 and 600 M on mesh C ends "mean radius negative"
+  (reason 4, 2 iterations) as in the run.
+- OC.2 HOLDS (branch "the marker is never crossed"): the scan at lmax 32 finds no trapped round sphere
+  at 340 or 600 M (reason 8; mean expansion of the 24 spheres from +3.3 at 0.42 M to +0.36 at 4 M,
+  e.g. +1.06 at 1.30 M and +0.90 at 1.53 M at 600 M). Mesh C forms no horizon in 600 M.
+- FM.4 HOLDS: ADM mass in shells on mesh B at 290 M (adm_shell.json; fig_adm_shell.png looked at:
+  flux and psi monopole follow the self-test from R = 100 M out, the 25 M shell departs as on A):
+  M_psi = 0.9726, 1.0023, 1.0010, 1.0008 at R = 25, 50, 100, 200 M; flux at 200 M 1.00779 against
+  the self-test's 1.00778. Against A's 1.0012 at 100-200 M: within 4e-4. Mesh B lost no energy; the
+  mass of its slice equals A's, so a horizon of 0.964 on B leaves 3.6 per cent of M_ADM unaccounted
+  either outside the horizon (rest mass outside: 2.6e-5 at the end of G3M16-60, g3a_read) or in the
+  reading of the horizon.
