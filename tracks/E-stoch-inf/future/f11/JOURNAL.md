@@ -162,3 +162,17 @@ nrpic-run process by number at 09:29:06Z to resubmit the members one core each, 
 162 s of processor time at t of about 2.9 (29-30 dumps each). Recorded as failed (exit -15), outputs kept, not
 used. The members are rerun one per submission (`inputs/one_<member>.list`). Lesson: look at
 `nrpic-run status`, not at the log tail, before stopping a submission.
+
+## Entry 6 (2026-12-02 01:45 PST): predictions for the paired Langevin reference R3 on the three 32^3 boxes
+
+`scripts/lgv32.sh` runs `langevin_box.py` with the decks, seeds, mode files and amplitudes of P32L, P32a, P32b
+(no lattice input: the reference is built from the same modes and draws). Predictions:
+- R3_P32L (linear amplitude): the three variants agree (a3, m1 and the linearised system: std of dN within 1e-3
+  relative); the linearised dN differs from the box's W R field cell by cell by the long-wavelength part D_k:
+  var(lin)/var(WR) - 1 between +0.2 and +0.7 at N_b = 6 (linear_lw: +0.45 summed over the full 32^3 band, but this
+  is one realisation of a few low modes), rms(lin - WR)/rms(WR) between 0.1 and 0.4.
+- R3_P32a (sigma = 1, full amplitude): std(dN) at N_b = 4 in [0.015, 0.08] for a3; skewness of dN at N_b = 5, 6
+  larger for a3 than for m1 (A L875: alpha^3 -> 1 gives left-skewed PDFs); dead cells (|alpha| > 50) below 0.1 %.
+- R3_P32b (sigma = 0.1): var(lin)/var(WR) - 1 below 0.01 at every N_b; nonlinear statistics as for P32a within a
+  factor 2 (same band of injection times, amplitude set by eps1 at injection).
+Refuted: variants differing at linear amplitude, a lin/WR excess outside the ranges, a3 skewness not above m1.
