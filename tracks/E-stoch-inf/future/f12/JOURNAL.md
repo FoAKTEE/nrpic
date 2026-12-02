@@ -37,3 +37,36 @@ release's file starts its modes at another time), so the raw complex comparison 
 nothing about the normalisation, which the moduli fix. Not a cause to change the spectator's mode file: the phase of
 u_22 relative to u_11 only picks which realisation the draws give, not its statistics. The phase-invariant parts
 (|u|, |du|, du/u) are added to the check and the step is rerun (prediction for the rerun: all three within 1e-5).
+
+Outcome of the rerun (run E-20261202-091151-a631058, `fig_make_u11.png` looked at): HELD. Phase-invariant parts of my
+inflaton modes against the release's file: |u| 5.9e-7, |du| 8.3e-7, du/u 1.4e-6 at worst over the 56 shells; the
+raw complex numbers differ by a phase per shell (1.52 as before). The normalisation H*/m_Pl = 1.8924e-6 of the code's
+units is confirmed, so the spectator's u_22 (same machinery) is trusted. Decks, mode files and cases.json of this run
+are copied to `inputs/`; TQ_modes.txt is byte-identical to `../mf_check/inputs/M4_modes.txt`.
+
+## Entry 2 (2026-12-02 01:20 PST): predictions for lists A32 and B64 (release build, processors)
+
+SPQ (32^3: s2 = +1, -1, 0, +2, +1 at cfl 0.125; 64^3: +1, -1, 0), SF32 (single field), TQ32 (both scales +1 and -1).
+Criteria of SPEC_MULTIFIELD section 8 (A2-A6), fixed before these runs:
+- M10: I_1, I_2, J at every dump against my synthesis from the code's `.modes` src column and my draws: <= 1e-10
+  (expected about 6e-16 as on S2).
+- M11: lockstep u, u' against my integration <= 3e-4 at cfl 0.25 (expected about 1e-4), falling by 16 +- 1 at half
+  the step. The control "M_IJ diagonal" is VOID on SPQ: M_12 = 0 identically (Pi_b2 = 0, V_12 = 0), so the control
+  integration equals the reference; it is not counted.
+- M12: phi-chi cross power per shell against the expectation 0: chi-square over shells p > 0.01; mesh against the
+  realisation's own within 1e-3 of sqrt(P11 P22).
+- Spectator spectrum: at N_k + 3 against its own linear field within 1e-3 (k <= k_max/2) and 5e-3 (all shells) at 32^3;
+  at 64^3 the all-shell number smaller by a factor between 4 and 64 (refuted if it does not fall). Against the
+  expectation at the last dump: chi-square p > 0.01.
+- First order, chi against R: per-shell correlation, chi-square p > 0.01 (zero cross-correlation at first order).
+- Amended M1 (ii): SPQ32z (spectator scale 0) against SF32: <= 1e-5 of the perturbation (mf_check: 5.8e-7 on its deck).
+- Second order (SPQ sign pair; delta-N map zeta = -(1/2) ln(chi/<chi>) - (H/Pi)(phi - <phi>)): the even part in s2 is
+  second order: the run at s2 = 2 gives even(2)/even(1) = 4.00 +- 0.05 and the three-term model zeta(2) = zeta(0) +
+  2 odd + 4 even leaves below 1e-2 of 4 even. Its size and its relation to the spectator's energy density: fixed in
+  entry 3 from the predict step, before the pair is read. Decision 0069: these second-order numbers are for the
+  release's first-order kick; they depend on the second-order completion of the kicks.
+- TQ: transfer T_RS per shell from the mesh (least squares over the shell's modes, N1 = 2.75 -> end) against my own
+  integration in e-folds within 1e-3 relative for |n|^2 <= 9 and 1e-2 at all shells (mf_check's M4 on the same deck
+  held P_R within 7.9e-4); fit residual (linearity of the mesh) below 1e-3. Entropy share of the final P_R in this
+  realisation within 3 sampling sd of its expectation at every shell but one or two.
+Refuted (each) if the number is outside the bound; failures stay on record.

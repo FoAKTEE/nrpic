@@ -1,4 +1,4 @@
-# f12 list A32 (JOURNAL entry 2): SPQ at 32^3, spectator mode scale +1, -1, 0, +2; single-field twin; TQ overall sign pair
+# f12 list A32 (JOURNAL entry 2): SPQ at 32^3, spectator mode scale +1, -1, 0, +2, +1 at half the step; single-field twin; TQ overall sign pair
 SPQ32p  v12 tracks/E-stoch-inf/future/f12/inputs/SPQ32p.athinput
 SPQ32m  v12 tracks/E-stoch-inf/future/f12/inputs/SPQ32m.athinput
 SPQ32z  v12 tracks/E-stoch-inf/future/f12/inputs/SPQ32z.athinput
@@ -6,3 +6,4 @@ SPQ32p2 v12 tracks/E-stoch-inf/future/f12/inputs/SPQ32p2.athinput
 SF32    v12 tracks/E-stoch-inf/future/f12/inputs/SF32.athinput
 TQ32p   v12 tracks/E-stoch-inf/future/f12/inputs/TQ32p.athinput
 TQ32m   v12 tracks/E-stoch-inf/future/f12/inputs/TQ32m.athinput
+SPQ32h  v12 tracks/E-stoch-inf/future/f12/inputs/SPQ32p.athinput time/cfl_number=0.125

@@ -1,0 +1,91 @@
+# Track E future/f12 deck SPQ64m: paper B quadratic inflaton with a massless spectator, spectator mode scale -1
+# Written by tracks/E-stoch-inf/future/f12/scripts/f12ref.py make; mode file SPQ_modes.txt. Code units: H(t*) = 1, a(t*) = 1,
+# G = 1. Option names of core (coord/INTERFACES/multi_field.md section 2); every new key is in the deck (section 2).
+
+<comment>
+problem        = paper B quadratic inflaton with a massless spectator, spectator mode scale -1
+
+<job>
+basename       = mfc
+rng_seed       = 20261115
+
+<mesh>
+nghost    = 4
+nx1       = 64
+x1min     = 0.0
+x1max     = 6.283185307179586
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 64
+x2min     = 0.0
+x2max     = 6.283185307179586
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 64
+x3min     = 0.0
+x3max     = 6.283185307179586
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 64
+nx2       = 64
+nx3       = 64
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 5.500000
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = quadratic
+mass             = 1.82877655899024605e-01
+diss             = 0.0
+hist_dcycle      = 4
+con_dcycle       = 4
+dump_dt          = 0.25
+dump_vars        = phi Pi chi K alpha phi2 Pi2 gxx gxy gxz gyy gyz gzz noise0 noise1 noise2 H
+noise            = mukhanov_sasaki
+noise_nmax2      = 64
+noise_sharpness  = 5.0
+noise_sigma      = 1.0
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_pi_sign    = 1.0
+noise_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f12/inputs/SPQ_modes.txt
+noise_mode_scale = 1.0
+nfields          = 2
+potential_2      = quadratic
+mass_2           = 0.0
+noise_mode_scale_1 = 1.0
+noise_mode_scale_2 = -1.0
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = -2.66679478988261254e+00
+pi0            = 2.97300406808996935e-02
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected
+phi0_2         = 0.0
+pi0_2          = 0.0
