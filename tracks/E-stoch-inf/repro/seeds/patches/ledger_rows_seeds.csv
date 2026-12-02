@@ -1,0 +1,9 @@
+section,quantity,value,source,check,check_detail
+One-point statistics,"Early USR, sixty seeds at 64^3: delta phi/phi_b half-width at N = 2.07, mean; standard deviation; range",6.71e-06; 0.76e-06; 5.50e-06 to 8.61e-06,"run E-20261202-200154-f31d3d2 (seeds of E-20261201-152621-a6d5ea6, E-20261202-090231-ad63ace, E-20261202-092220-3f13620, E-20261202-094245-f5cf6c9, E-20261202-145502-9471150)",none,
+One-point statistics,"Early USR, sixty seeds: relative standard deviation of the five early widths (delta phi at N = 1.81, 2.07, 2.31; delta K at 1.55, 1.81)",0.110 to 0.142,run E-20261202-200154-f31d3d2,none,
+One-point statistics,"Early USR, sixty seeds: published width divided by (2 pi)^(3/4) over the median; over the smallest seed (five early rows)",0.74 to 0.81; 0.91 to 0.96,run E-20261202-200154-f31d3d2 with readings of E-20261201-152248-5502b82,none,
+One-point statistics,"Early USR, fifty new seeds: seeds below the published width divided by (2 pi)^(3/4), every row, the joint statistic and the factors 3.89 to 4.06; two-sided rank p",0 of 50; 0.039,run E-20261202-200154-f31d3d2,none,
+One-point statistics,"Early USR, sixty seeds: smallest correlation of ln width between two early rows",0.994,run E-20261202-200154-f31d3d2,none,
+One-point statistics,"Early USR: Gaussian-field probability below the published width, delta phi at N = 2.07; joint statistic (power of sixty seeds; of ten)",0.0009; 0.0011 (0.0028; 0.0030),runs E-20261202-200120-0032b06 and E-20261202-142107-4194f4f,none,
+One-point statistics,"Early USR, sixty seeds: seeds whose delta K maximum falls on the output at N = 1.55; at N = 1.81",29; 31,run E-20261202-200154-f31d3d2,none,
+One-point statistics,"Early USR, sixty seeds: ratio delta phi/delta K at N = 1.81, mean; relative spread (published 19.94)",20.29; 0.012,run E-20261202-200154-f31d3d2,none,

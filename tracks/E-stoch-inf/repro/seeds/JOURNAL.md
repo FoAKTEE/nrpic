@@ -162,3 +162,79 @@ E-20261202-145427-e3bf353, failed writing numpy booleans to JSON and is on recor
   for bit, the reader's half-widths identical; no restart file. 63.4 MB per seed against 500 MB.
 So the fifty run on the lean deck. Started now: `run_seeds.sh lean inputs/seeds50.list 6`, one
 registered run, six cores.
+
+## Entry 4 (2026-12-02 12:30 PST): outcome. Sixty seeds; P1's early widths lie below all of them
+
+Runs: the fifty seeds E-20261202-145502-9471150 (U10-U59, six at a time, 14:55-20:01 UTC, about 30.5
+core-hours, 34-35 core-minutes per seed, every exit 0, 10 dumps each, 3.17 GB); the reading over sixty
+seeds E-20261202-200154-f31d3d2 (the decision-rule run, with the entry-2 test); the Gaussian field
+refitted on sixty seeds E-20261202-200120-0032b06; the final reading with both fields, whose rows and J
+equal the first reading's, E-20261202-201630-d56be7c (`results/seeds60.json`, `fig/fig_seeds60.png`,
+`fig/fig_rows60.png`, both looked at). No restart file was written; nothing was deleted.
+
+The sixty-seed distributions [VERIFIED for our runs]:
+
+| row (N; P1 read at N) | mean | sd | median | min (seed) | P1/(2 pi)^(3/4) | over median | over min | z |
+|---|---|---|---|---|---|---|---|---|
+| delta phi 1.81 (1.73) | 6.38e-6 | 0.76e-6 | 6.22e-6 | 5.19e-6 (U22) | 4.74e-6 | 0.762 | 0.914 | -2.16 |
+| delta phi 2.07 (2.00), primary | 6.71e-6 | 0.76e-6 | 6.55e-6 | 5.50e-6 (U51) | 5.21e-6 | 0.795 | 0.947 | -1.99 |
+| delta phi 2.31 (2.30) | 6.33e-6 | 0.70e-6 | 6.15e-6 | 5.21e-6 (U51) | 5.00e-6 | 0.814 | 0.960 | -1.90 |
+| delta K 1.55 (1.55) | 3.15e-7 | 0.45e-7 | 3.09e-7 | 2.47e-7 (U22) | 2.29e-7 | 0.742 | 0.928 | -1.92 |
+| delta K 1.81 (1.80) | 3.15e-7 | 0.40e-7 | 3.06e-7 | 2.52e-7 (U22) | 2.38e-7 | 0.778 | 0.942 | -1.90 |
+
+Skewness 0.47-0.52 in every row; the old ten and the new fifty agree (two-sample KS p = 0.20-0.25; new
+fifty: primary row mean 6.75e-6, sd 0.72e-6). The joint statistic J over sixty: mean 0.087, sd 0.120,
+min -0.111 (U22); P1's J0 = -0.182 (-0.162 at the factor 3.89, -0.205 at 4.06).
+
+Decision rule of entry 1: r (new seeds below P1) = 0 of 50 for J and for each of the five rows, at the
+factors 3.89, 3.969 and 4.06 alike; two-sided rank p = 0.039; fraction below P1 with Clopper-Pearson 95
+per cent interval [0, 0.071] over the fifty and [0, 0.060] over the sixty (rank p over sixty 0.033).
+VERDICT: **not reproduced within the realisation scatter**: P1's early USR widths, divided by
+(2 pi)^(3/4), lie below every one of sixty realisations in each early row and jointly, 4 to 9 per cent
+below the lowest and a fifth to a quarter below the median. The joint statement is the right one: the
+five rows are one statistic of a realisation (smallest correlation of ln w between two rows over the
+sixty seeds 0.9937), and P1's five values come from one figure of one run, so they are one draw, not
+five; its J lies below all sixty, 0.071 below the lowest (0.051 at the factor 3.89).
+
+Entry 2's Gaussian field: its test held for every row and J (sd of the fifty new seeds inside the
+2.5-97.5 per cent range of fifty emulated draws, e.g. primary 0.72e-6 in [0.48, 0.76]e-6, near the top;
+KS p of the fifty against the emulated sample 0.059-0.091 for the rows, 0.077 for J, all above 0.01), so
+it is quoted: with the ten seeds' power, P(w < P1) = 0.0028 (primary) and 0.0030 (J); refitted on the
+sixty seeds' power (E-20261202-200120-0032b06, KS p against the sixty 0.25-0.37), 0.0009 (primary;
+bootstrap 10-90 per cent 0 to 0.0026) and 0.0011 (J; 0 to 0.0038), 0.0001-0.0023 over the rows. The
+field is somewhat narrower than the seeds (sd 0.67e-6 against 0.76e-6 for the primary row) with the mean
+right to 0.3 per cent [JUDGEMENT: the shell average hides a little power; it makes the model's tail an
+underestimate, not by the factor of 30 between its 0.001 and the rank test's 1/51].
+
+Predictions of entry 1, judged:
+- Sixty-seed primary row: mean predicted 6.4-6.7e-6, observed 6.71e-6: FAILED by a hair as written (the
+  refutation bound 6.2-6.9e-6 held); sd 0.7-1.0e-6: held (0.76e-6); positive skew: held (0.50); minimum
+  5.3-5.8e-6, above P1's 5.21e-6: held (5.50e-6).
+- r = 0 or 1 for J and every row, most likely 0: held (0 everywhere). Not refuted (r >= 3 never seen).
+- Ratio delta phi/delta K at 1.81 with a spread near 1.2 per cent: held (20.29, 1.17 per cent; P1 19.94,
+  1.7 per cent below our mean, 1.5 spreads).
+- delta K maximum on dump 6 or 7 for every seed, the higher seeds on dump 6: held (29 on dump 6, 31 on
+  dump 7; the dump-6 seeds have a mean rank 42.8 of 60 in the primary row). P1's peak near 1.75-1.8 (read)
+  is where 31 of our 60 put it: the peak time is not a discriminator.
+- The gamma law fitted to the ten seeds (3.4-5.2 of fifty expected below P1): refuted, as judged in
+  entry 1: it put 9 per cent of the law below P1 where the fifty put none (P(r = 0) = 0.009 under it).
+- The ten seeds' sd (0.94e-6) was high: the sixty give 0.76e-6; the two high old seeds U0 and U6 are the
+  top of a right tail, not a sign of a wider law.
+
+What the outcome means [JUDGEMENT]: the realisation does not explain the early deficit. After the factor
+P1's early widths are 0.74-0.81 of our median, i.e. P1 (pixel) over our median is 2.95-3.23 at N =
+1.5-2.3 against 3.9-4.06 for the many-mode late USR rows (repro/gaps entry 2). Something in P1's set-up
+changes the first modes to enter by about a fifth in amplitude relative to the later ones. Two candidates,
+neither tested here: P1's initial slice (P1:488 item iii, the procedure of its ref. Launay2025) is not
+ours, and the early widths carry the first modes whose amplitude the slice sets; or the prefactor
+behind the factor differs between P1's initial draw (P1:487 item ii) and its sources. What would decide:
+our deck with the kicks off (`noise_kick_pi/k/a = false`), one 64^3 run of 35 core-minutes, gives the
+share of the early width that our initial slice carries, which says how large a slice difference would
+have to be; a run with P1's slice procedure is core work; the prefactors only the authors can state.
+
+Patches (not applied; this package may not write `../gaps/` or `../note/`): `patches/RESULTS_B4c.patch`
+(row B4c and the B4c bullet of `../gaps/RESULTS.md`, against b6529cafb), `patches/note_B4c.patch`
+(the one-point paragraph, the Discussion sentence and the table row of `../note/manuscript/main.tex`,
+against e58320967; both `git apply --check` clean), `patches/ledger_rows_seeds.csv` (the new numbers with
+their runs). The note with the patch compiled in a scratch copy (`scratch/E-stoch-inf/tmp/seeds_note/`):
+44 pages, no undefined reference, no overfull box; page 25 (Table IV) looked at, the row fits.
