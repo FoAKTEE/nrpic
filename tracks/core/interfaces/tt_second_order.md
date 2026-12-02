@@ -294,7 +294,7 @@ shell power as `sf_tensor.tt_power`), `compare` (rho, ratio, d of section 7),
 keeps one response per term of (2.8)), `read_pair`, `tensor_of`, `pair_tt`,
 `poisson_terms`, `de_sitter_response`. Unit tests `analysis/tt_second_order/t_unit.py`,
 run core-20261202-130602-d1524c6, repeated on the final module with the tensor sector
-(core-20261202-135358-fdb514b), 30 checks, all held (`fig_tt2_unit.png`):
+(core-20261202-135358-fdb514b, core-20261202-140303-e8dfda1), 30 checks, all held (`fig_tt2_unit.png`):
 
 | Test | Closed form | Result |
 |---|---|---|

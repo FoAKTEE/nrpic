@@ -431,7 +431,8 @@ weigh) if d > 0.1 on Q4 at any dump with t >= 1.
 
 Runs: pair UT32 core-20261202-135213-51a76ea (two members, 300 s each, 0.2 GB);
 comparison core-20261202-135726-db2e562 (24 dumps, 0.245 <= t <= 5.890); unit tests on the
-final module core-20261202-135358-fdb514b (30 checks held). The scalar-only comparison is
+final module core-20261202-135358-fdb514b and, after the reference was made to refuse
+every deck setting it does not model, core-20261202-140303-e8dfda1 (30 checks held each). The scalar-only comparison is
 unchanged by the extension (the first four dumps of US32 recomputed: every number of the
 JSON equal). Figure looked at: fig_tt2_ut32_time.png. The reference worked at the first
 try against the dumps; the one defect was in the script (the tensor deck's comment has no
