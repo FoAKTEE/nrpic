@@ -1328,7 +1328,7 @@ Entry b65-2 (2026-12-02T16:25Z): outcome of the first fetch; three more, one cal
   L149 statistics of coarse-grained fields in stochastic inflation; 2012.02031 L62 power spectrum in
   stochastic inflation. Nothing in the store is run or compiled (.sty/.bst files are data).
 
-Entry b65-3 (2026-12-02T16:31Z): manifest; prediction of the ingest.
+Entry b65-3 (2026-12-02T16:25Z): manifest; prediction of the ingest.
 - Four rows added to kb/manifests/arxiv_additions.tsv (group G20, priority 2, decision 0075);
   kb/tests/test_meta_papers.py counts 91 rows, 775 papers; the test passes.
 - P-I1 (ingest of the four ids with --remap-claims, equation tags, vectors, vector check; the command of
@@ -1336,3 +1336,38 @@ Entry b65-3 (2026-12-02T16:31Z): manifest; prediction of the ingest.
   main .tex; 2111.15280 and 2012.02031 \input newcommands.tex, which the parser must follow or ignore
   without failing); no claim row changes (no claim is on these papers yet); vector check clean.
   Refuted by a "review" or "failed" parse, a changed claim row, or a vector check defect.
+
+Entry b65-4 (2026-12-02T16:33Z): outcome I1; reading at locators; predictions of the check run.
+- I1 HOLDS: run kb-20261202-162531-32128e1: {"ok": 4} in 8.9 s; remap.json: 0 claim rows on the four
+  papers (none changed); vectors 218 chunks and 297 equations embedded, 0 orphaned.
+- Read (locators of the stored sources; details in tracks/kb/lead_b65/TRACK_E_ANSWERS.md when written):
+  2005.12306 L364-445 (narrow peak: L369-372 takes t -> 0 in the kernel, L411-413 the erf form, L427-438
+  the far-IR k^3 and near-IR k^2 branches), L494-541 (broad peak: L513-517 the t-integral at large s with
+  the factor 8/(15 sqrt2), L537-541 IR coefficient 8/(5 sqrt pi)), L735-790 (Omega10, Omega11: the IR
+  branch L759 prints 3/sqrt(pi); near peak 0.125 A^2/Delta^2, L763, L776-778, L786-790; flat limit 0.783
+  A^2, L800). Review 2109.01398 L953-961 and L986 transcribe L411-413 and L776-778.
+  2105.01659 L546-553 (F_NL on R itself), L560-568 (one-loop spectrum), L569-689 (seven terms: Gaussian,
+  hybrid, reducible; connected C, Z, planar, nonplanar), L786-791 (C and planar larger in the infrared).
+  2111.15280 L363-425 (zeta_R = N[Phi0 -> Phi*] + <N(Phi*)> - <N(Phi0)>, backward probability), L1002-1010
+  (<N(x)> in the flat well). 2405.10692 L535-547 (lattice stop, zeta_cg = <N(phi,varpi)> minus its grid
+  mean, classical N when every cell is on the attractor), L448-451 (noise shell), L605 (bins),
+  L745 (parameters; phi0 not printed), Fig_JCAP/power_Starobinsky.pdf looked at (points at n = 1, 1.41,
+  1.73, 2, ... are plotted, off the formula below n ~ 4).
+- Predictions of the check (tracks/kb/lead_b65/scripts/answers_check.py, one registered run, 1-4 cores):
+  P-A1 the mean of (1-d^2)^2 over d in [-1,1] is 8/15 exactly (sympy); refuted otherwise.
+  P-A2 with the source's own T(s,t) (L331-336), int_{-xi}^{xi} T dt over 2 xi T(s,0) tends to 8/15
+  (within 1e-2 at s >= 6) and over (8/(15 sqrt2)) s^2 e^{-s/sqrt2} tends to 1 (within 5e-2 at s >= 6,
+  the leading-order kernel L510-511 drops O(1/s) terms). Refuted by a limit other than 8/15 or 1.
+  P-A3 full 2D quadrature of (Omega1) L307-310 for Delta = 0.05 and 0.1: ratio to the narrow-peak erf form
+  (Omega4, L376-382) in [0.50, 0.57] for kappa <= Delta/5 and in [0.9, 1.1] for 4 Delta <= kappa <= 0.6.
+  Refuted outside those bands.
+  P-A4 broad peak, Delta = 1.5, kappa = 1e-4 and 1e-3: full quadrature over (IR) L537-541 in [0.85, 1.15];
+  over the Omega11 IR branch L759 in [0.45, 0.62] (8/15 of the former). Refuted outside.
+  P-A5 the one-loop correction of ALW L560-568 in dimensionless form equals F^2 int dv int du
+  Delta(vk)Delta(uk)/(u^2 v^2) (the package's formula with a = F_NL): two independent quadratures agree to
+  1e-6 for a lognormal Delta_g. Refuted by a factor (2, pi, (2pi)^3) between them.
+  P-F1 the printed STOLAS parameters (L745) with phi0 = 0 give the kink at N0 = 0.354 +- 0.002 and
+  n_* = n_kink x (peak of L748-756) = 4.47 +- 0.01; the printed n_* = 4.47 (L758) bounds |phi0| below
+  1e-4 Mpl. Refuted if phi0 = 0 gives n_* outside [4.46, 4.48].
+  P-F2 linear lattice variance with L748-756 at phi0 = 0: sigma_zeta over 1 <= |n| <= 32 = 0.0954 +- 0.001
+  and over all 64^3 modes = 0.098 +- 0.001 (f4 numbers); refuted by values outside.
