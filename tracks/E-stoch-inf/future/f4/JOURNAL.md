@@ -45,3 +45,48 @@ Predictions (reference code `scripts/f4ref.py`, tests `scripts/test_f4ref.py`):
   otherwise (then phi0 is not 0 or my reading of varpi is wrong).
 - R7: a kink smoothed in V' by a tanh of e-fold width w changes P by at most about (k w / k0)^2:
   below 0.5 per cent for w = 0.01 and k <= 11 k0.
+
+## Entry 2 (2026-12-02 09:25 UTC): deck design, the smoke test, predictions for the 32^3 processor set
+
+Design facts from development checks of `scripts/f4ref.py` (to be re-established by the registered reference run of
+entry 3; numbers here are not cited elsewhere until then): the background from STOLAS's phi_i on the attractor reaches
+the kink 0.354 e-folds later; |dphi/dN| = 0.0545 at the kink; the code cannot hold a discontinuous V' (a table is a
+cubic Hermite interpolant through V and V' at the nodes, C1: between two nodes with the two slopes it gives V' linear in
+phi over one spacing), so every deck tabulates a tanh-smoothed kink, V' = A_- + (A_+ - A_-)(1 + tanh((phi - phi0)/delta))/2,
+delta = w |dphi/dN|, 25 rows per delta over phi0 +- 12 delta, the exact lines beyond (the code's end tangents). The
+smoothing changes P by about -15 w^2 at k <= 3 k0 and up to 4 w^2 x 10 at 22 k0 (dev check); a kink of width w in
+e-folds is crossed in about w code-time units, so the step must satisfy dt < w (RK4 crossing a sharp change of V'
+loses its order: my estimate in the README, section "Kink and step").
+
+Smoke test E-20261202-091317-dddb1e2 (S32_w01_c05 to t = 0.3): the release accepts the table deck, writes the lean
+dump (15 variables, 3.9 MB at 32^3) and `.modes`; 2.7 s per cycle on one thread at 32^3 with nmax2 = 64
+(1.2e4 zone-cycles per second, as mf_check's 32^3 runs: 1.1e4). So 64^3 (8x cells, 2x cycles) costs about 6 hours
+per run on one thread: no 64^3 run in this package; the processor set is 32^3 only (stated in the README).
+
+Processor set `inputs/proc32.list` (release core-v0.12, one thread each; to t = 5, box R to t = 8; dumps every 1.0):
+S32_w02_c10, S32_w02_c05, S32_w02_c025 (box S, w = 0.02, cfl 0.1, 0.05, 0.025: dt/w = 0.98, 0.49, 0.25),
+S32_w01_c025 (box S, w = 0.01, cfl 0.025: dt/w = 0.49), R32_w02_c05 (box R, k0 = 16 fundamentals, w = 0.02, cfl 0.05).
+Box S: kap = k/k0 = 0.70 |n|, |n| <= 8 (kap <= 5.6); box R: kap = |n|/16 (0.0625 to 0.5).
+
+Predictions:
+- P1: all five runs end at tlim with exit 0; no non-finite value; the box mean of phi follows my background (f4ref,
+  same table) within 1e-6 relative at every dump.
+- P2 (paired, sampling-free): per shell, NR power of R over the realisation's own linear power (lockstep `.modes` x the
+  draws) at the last dump within 2 per cent at every shell and 1 per cent for |n| <= 4, for S32_w02_c025 and
+  S32_w01_c025. Refuted otherwise.
+- P3 (lockstep against my reference): the code's lockstep |R_k|^2 at the last dump against f4ref (same table, same
+  background, adaptive integrator) within 1e-3 per shell at cfl 0.025, the difference falling by at least 8 per halving
+  of cfl (order >= 3) from 0.1 to 0.025. Refuted if larger or slower.
+- P4 (step through the kink, NR): the per-shell NR power changes between cfl 0.1 and 0.05 by more than between 0.05
+  and 0.025, by a factor of at least 4; at cfl 0.1 (dt ~ w) the change reaches 1e-3 or more at some shell.
+- P5 (exact-formula leg, one seed): |P_NR/P_ref - 1| <= 0.01 + 3/sqrt(M_n) at every shell, with P_ref the sharp-kink
+  reference (and the slow-roll offset of the exact formula, 0.3 per cent at k0, stated beside it); chi^2 over the
+  shells |n| <= 4 with variance 1/M_n below its 99th percentile. Weak at one seed (M_n = 3 to 30): it tests the
+  realisation, not the code; the paired leg P2 is the test of the code.
+- P6 (smoothing pair, F4-b): the per-shell NR power of S32_w01_c025 over S32_w02_c025 equals my reference's ratio
+  (tanh w = 0.01 over w = 0.02) within 1e-3; the ratio itself is 1.005 +- 0.002 near kap = 2-3 (so F4-b's 0.5 per cent
+  is not met by the pair 0.02/0.01 at kap ~ 3: a property of the potential, not of the code).
+- P7 (constraints): the `.sf.con.hst` Hamiltonian and momentum norms stay within a factor 10 of their values before
+  the kink while it is crossed, and finite to the end.
+- P8 (box R): paired leg within 2 per cent at every shell; NR over the sharp-kink reference within 3/sqrt(M_n); the
+  exact formula differs from the reference by +1 to +5 per cent in this band (slow roll before the kink).

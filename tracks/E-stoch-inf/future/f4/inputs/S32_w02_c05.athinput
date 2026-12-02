@@ -1,8 +1,8 @@
-# F4.1 deck S32_w01_c0125: Starobinsky's linear potential with a kink smoothed over w = 0.01 e-folds (tanh in V',
+# F4.1 deck S32_w02_c05: Starobinsky's linear potential with a kink smoothed over w = 0.02 e-folds (tanh in V',
 # tabulated), box S, 32^3, noise_nmax2 = 64; written by tracks/E-stoch-inf/future/f4/scripts/make_deck.py.
 # Scenario 2405.10692v2:L683-692, L745-756 (H0 = 1e-5 Mpl, A_- = A_+/1700, phi0 = 0 [TO VERIFY]); code units
 # G = c = 1, time unit 1/H*, a* = 1, box 2 pi (sigma = 1). N* - N0(attractor start) = 12.0, kink at
-# N* + 0.354144, k0 = 1.424211 fundamentals. Paper-B design otherwise (repro/scope/inputs/sr_paper.athinput):
+# N* + 0.354326, k0 = 1.424470 fundamentals. Paper-B design otherwise (repro/scope/inputs/sr_paper.athinput):
 # geodesic slicing, zero shift, no damping, no dissipation, sixth-order stencils, RK4, level-0 sources.
 
 <comment>
@@ -38,9 +38,9 @@ nx3       = 32
 <time>
 evolution  = dynamic
 integrator = rk4
-cfl_number = 0.0125
+cfl_number = 0.05
 nlim       = -1
-tlim       = 7.5
+tlim       = 5.0
 ndiag      = 100
 
 <z4c>
@@ -58,7 +58,7 @@ excise_chi      = 0.0
 <scalar_field>
 couple           = true
 potential        = table
-table_file       = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/table_w0p01.txt
+table_file       = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/table_w0p02.txt
 diss             = 0.0
 hist_dcycle      = 8
 con_dcycle       = 8
@@ -74,14 +74,14 @@ noise_kick_pi    = true
 noise_kick_k     = true
 noise_kick_a     = true
 noise_pi_sign    = 1.0
-noise_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/modes_S_w0p01_n64.txt
+noise_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/modes_S_w0p02_n64.txt
 noise_mode_scale = 1.0
 
 <problem>
 pgen_name      = scalar_field
 id             = stochastic
 phi0           = 3.84979300587382596e-03
-pi0            = -1.08668629858883845e-02
+pi0            = -1.08668629858882284e-02
 slice_window   = true
 slice_k2       = stencil
 slice_delta_pi = corrected

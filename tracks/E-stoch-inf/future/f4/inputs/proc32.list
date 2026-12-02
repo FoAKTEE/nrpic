@@ -1,0 +1,7 @@
+# F4.1 processor set at 32^3 (JOURNAL entry 2): box S step ladder at w = 0.02 (cfl 0.1, 0.05, 0.025), smoothing pair
+# w = 0.01 at cfl 0.025, box R (rise, k0 = 16 fundamentals) at w = 0.02, cfl 0.05; release core-v0.12, one thread each
+S32_w02_c10   v12 tracks/E-stoch-inf/future/f4/inputs/S32_w02_c10.athinput
+S32_w02_c05   v12 tracks/E-stoch-inf/future/f4/inputs/S32_w02_c05.athinput
+S32_w02_c025  v12 tracks/E-stoch-inf/future/f4/inputs/S32_w02_c025.athinput
+S32_w01_c025  v12 tracks/E-stoch-inf/future/f4/inputs/S32_w01_c025b.athinput
+R32_w02_c05   v12 tracks/E-stoch-inf/future/f4/inputs/R32_w02_c05.athinput

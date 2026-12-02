@@ -1,0 +1,21 @@
+{
+ "name": "S32_w02_c025",
+ "box": "S",
+ "nx": 32,
+ "nmax2": 64,
+ "w": 0.02,
+ "delta_planck": 0.001090714,
+ "cfl": 0.025,
+ "tlim": 5.0,
+ "seed": 20261202,
+ "phi_star_planck": 0.0193,
+ "dphidn_star": -0.054478372033936975,
+ "h_star": 1.0007741983891679e-05,
+ "eps1_star": 0.001483946509734023,
+ "dn_kink": 0.3543257011177712,
+ "k0_code": 1.4244703573779665,
+ "phi0_code": 0.003849793005873826,
+ "pi0_code": -0.010866862985888228,
+ "table": "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/table_w0p02.txt",
+ "modes": "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/modes_S_w0p02_n64.txt"
+}

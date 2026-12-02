@@ -1,4 +1,0 @@
-# timing probe: cost per cycle of the release processor build (1 thread) and its threaded build (4 threads)
-t32v12 v12 tracks/E-stoch-inf/future/f4/inputs/S32_w01_c05.athinput time/nlim=6 scalar_field/dump_dt=100
-t32omp omp tracks/E-stoch-inf/future/f4/inputs/S32_w01_c05.athinput time/nlim=6 scalar_field/dump_dt=100
-t64omp omp tracks/E-stoch-inf/future/f4/inputs/S64_w02_c05.athinput time/nlim=3 scalar_field/dump_dt=100
