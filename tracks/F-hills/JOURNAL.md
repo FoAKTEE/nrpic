@@ -2218,3 +2218,64 @@ First pass of b60_mesh_variants (F-20261202-092533-5bb61aa) read; before the sec
 script with three variants of 32^3 MeshBlocks added, memory per slot taken as (40/24)^3 = 4.63
 slots of 16^3, a JUDGEMENT): (P60-0e4) m/24 with 32^3 blocks and radius 1.8 m does not fit either
 (the coarser blocks enlarge every refined region); refuted if it fits with the margin.
+
+### Outcome P60-0e (F-20261202-092533-5bb61aa, second pass F-20261202-092828-b92eb14; fig read)
+
+Worst MeshBlocks (start, m/16 track to 80 M, sweep) against 3000 slots with the 8 per cent margin
+(2778): bin_m12 1938, bin_m16 2024 fit; bin_m24 4612, m/24 with root 96^3 and 10 levels 5886, m/20
+(root 80^3) 4304, m/18 (root 48^3, 11 levels, +-170.7) 3828, m/21.3 (root 64^3, +-96) 4320 do not.
+With a smaller finest region: m/24 with puncture_radius 1.2 m 2274 (mean 2037 to 80 M), 0.9 m 2218,
+m/20 with 1.2 m 2750 (at the margin). 32^3 blocks give the same blocks in space as 16^3 blocks on
+twice the root (m/24 root 96 b32 = bin_m12's tree, 1938 blocks of 4.63 slots each): no help.
+- P60-0e1 REFUTED (m/20 needs 4304, above 3400). P60-0e2 MET in substance and stated sharper: with
+  puncture_radius 1.8 m the largest member that fits one card is m/16 itself (m/18 already 3828).
+  P60-0e3 MET (m/24 r1.2: 2274). P60-0e4 MET (m/24 b32: 8972 slot equivalents).
+- So, said first: **the approved entry (the pair alone at m/24 to 80 M, ruling 0069 item 4(a))
+  does not fit one card**, by 1.5 times its memory; the largest mesh of the same family (16^3
+  blocks, finest region 1.8 m about each member) that fits is m/16, the mesh whose error is the
+  question. A finer member fits only with a smaller finest region (1.2 m: m/24, 15-16 card-hours to
+  80 M at the measured rates), which is not the same family and so not a clean third mesh.
+- The initial data of every member are the same closed form (Bowen-York with the approximate
+  correction of Lousto and Zlochower, rescaled by the background; no elliptic solve:
+  `athenak/src/pgen/nrpic/nrpic_bowen_york.hpp` lines 20-47 at core-v0.5) [VERIFIED from source]:
+  the meshes differ in the data only by point sampling.
+- Nothing entered this session: no approved entry fits, and the substitute changes the refined
+  regions; the options go to the orchestrator first (outbox b60-m24-does-not-fit), as PHASE_PLAN
+  section 4 says for anything that does not fit.
+
+### Prediction P60-1, fixed now: the phase bound that makes m/16 admissible (for whichever finer member runs)
+
+Bound (pair alone, trackers, coordinate quantities as in b56_pair_alone): m/16 is admissible to 80 M
+if a finer member (m_fine) and m/16 differ by at most **5 deg in pair phase at every sample to
+80 M**, at most 0.15 M in separation, and at most 2 M in the time and 0.15 M in the depth of the
+first separation minimum. Why 5 deg: the Newtonian map of the passage changes fate 15 deg from the
+deck's phase on the near side (F-20261201-124414-d5e5447); the passage carries 1.25-1.35 times the
+pair-alone split (F-20261202-053757-ad526bd); a difference measured between m/16 and a member 1.5
+times finer understates m/16's own error by up to 1.8 (second order: 1/(1-(2/3)^2)); 5 x 1.8 x 1.35
+= 12 deg < 15 deg. 2 M is 5 deg of an orbit of 120-140 M; 0.15 M is 5 per cent of m/16's 3.12-M
+pericentre [JUDGEMENT].
+Expectation [JUDGEMENT]: m/16 fails the bound. If m/12, m/16 and m_fine were in the asymptotic
+regime at order 2 to 4, m_fine - m/16 would be 0.37-0.72 of m/16 - m/12, i.e. 13-25 deg at 80 M
+(from -34.8 deg); only if m/12 lies outside that regime (the non-monotonic m/8, m/12, m/16 suggest
+it may) can the difference be below 5 deg. Refuted by |m_fine - m/16| <= 5 deg at 80 M with the
+other three clauses held. With m_fine = m/24 at puncture_radius 1.2 m (the only finer member that
+fits), a failure does not separate resolution from region size; a pass is read as admissibility
+only together with m/16 at 1.2 m against bin_m16 within the same bound.
+
+### Prediction P60-2 before `stage/review_wave3/b60_pair_start.py` (processors, one core; task (3))
+
+Question: is the m/12 - m/16 difference of the pair there from the start or does it grow? Data:
+trackers and member finders of the pair alone (R8 m/8 0-21 M; R12 m/12 0-21 M, joined with B12,
+q0129, still running: read to its last row and labelled so; R16n + B + B2 m/16 0-140 M) and, as a
+closed witness to 60 M, the pair inside the passages (C + C2 m/12, A + A2 m/16). Osculating
+Newtonian elements from separation s, ds/dt and dphi/dt (local fits over 4 M), total mass 0.25:
+E = (ds/dt^2 + s^2 dphi/dt^2)/2 - M/s, e = sqrt(1 + 2 E L^2 / M^2), a = -M/(2E). The punctures
+start at rest in the coordinates (zero shift at t = 0) and the gauge settles over 10-20 M, so
+elements before about 15 M are gauge, not orbit; only differences between meshes are read.
+- (P60-2a) The horizon masses at t = 0 of m/8, m/12, m/16 agree to 3e-4 (same closed-form data;
+  the finder grid of puncture_setup in all three). Refuted above.
+- (P60-2b) Between 15 and 30 M the osculating a and e of m/12 and m/16 (pair alone) agree to 2 per
+  cent, and their difference at 50 M is at least three times that at 20 M (the split grows from
+  truncation on the approach to the first pericentre). Refuted if the difference at 15-30 M is
+  already at least half of that at 50 M (then it is set at the start: data sampling, junk, gauge).
+- (P60-2c) The same holds for the pair inside the passages (C against A) to 50 M.
