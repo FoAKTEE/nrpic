@@ -549,3 +549,49 @@ Total 2.3-3.4 card-h, about 0.43 TB on /data. At most four step-2 entries wait a
 (batch 49), priority 2, build `.work/build_gpu_v09` (the build of step 1 and of M8; uniform meshes
 keep the bytes of core-v0.8 to core-v0.10). Predictions are written in `../g3/step2/JOURNAL.md`
 before each entry.
+
+**A13 (R5, the expected size of the leading relativistic correction; written 2026-12-02 01:39 PST by
+the lead of batch 60, before any step-2 card member is read).** Sources: the knowledge base's
+answer (kb outbox 2026-12-02T05:53Z, `g3-r5-matter-era-tensor-correction`, its run
+kb-20261202-055029-7484dd1) and the paper line it cites, read by me at the line.
+
+1. *The term and its size* [VERIFIED at the lines]. In a matter era the second-order source
+   function of the scalar-induced tensor is constant, f_MD = 6/5 (Kohri and Terada,
+   arXiv:1804.08577v2, `2ndOrderGW_rev.tex` L406), and the induced amplitude carries
+   I_MD(x) = 6(x^3 + 3x cos x - 3 sin x)/(5x^3) (L411), which tends to the quasi-static (Newtonian-
+   gauge) value 6/5 for x = k eta -> infinity. The relative horizon-scale correction is
+   delta(x) = 3(x cos x - sin x)/x^3 = -3 j1(x)/x, envelope 3/x^2 [the identity is arithmetic, mine].
+   On this box (L = 8 initial Hubble radii, a = (1 + t/2)^2, eta = t + 2 = 2 sqrt(a) in units of
+   the initial Hubble time, k = n k_f, so x = (pi/2) n sqrt(a)) the envelope of shell n = 1 is
+   0.076, 0.049, 0.038, 0.025, 0.018 at a = 16, 25, 32, 49, 66; of n = 2 a quarter of that, of n = 8
+   below 1.2e-3 [arithmetic; the kb's table gives 7.6e-2 and 1.8e-2 for n = 1 at a = 16 and 66,
+   1.9e-2 and 4.6e-3 for n = 2, 1.2e-3 and 2.9e-4 for n = 8]. Shell 1 carries 53-79 per cent of the
+   band power of the 0.028 member at a = 4-8 (B-20261201-141229-a17e8db, `shell1_power_fraction_028`),
+   so the band's term is close to shell 1's.
+2. *Where this term sits in the comparison* [VERIFIED for the operator; JUDGEMENT for the reading].
+   The Newtonian wave reference propagates the Newtonian source by
+   h'' + (4/tau) h' + k^2 h = k^2 h_qs (A11; `g3/step01/scripts/newton_wave.py`, and the check's
+   exact Green's function `g3/scope_check2/scripts/own_wave.py`), whose solution for a constant
+   source from rest at tau -> 0 is exactly h_qs (1 + delta(x)). So delta(x) is NOT a departure the
+   comparison Delta R = R_rel^GR - R^{N,wave} can show: it is inside R^{N,wave} by construction. Its
+   effect on the statistic is R^{N,wave} - R^{N,qs} (the reference with and without the
+   propagation), which for seed 1 on ng 64 is -0.206, +0.017, +0.008, -0.034, -0.009, +0.154,
+   +0.041 at a = 4, 8, 16, 25, 32, 49, 66 (B-20261201-124716-b4fcace, keys R_wave and R_qs;
+   arithmetic mine). It is larger than the constant-source envelope of item 1 at a = 49 because the
+   source is not constant there (the 0.028 member's band falls by a factor 1.6 between a = 32 and
+   66, P28 in B-20261201-135554-ff56904) [JUDGEMENT].
+3. *What remains for Delta R* [JUDGEMENT, from the kb's item 3]. Beyond item 1, the TT part of the
+   metric on a slice depends on the slicing at second order (arXiv:1912.00785v3 `gw_TT.tex`
+   L266-271; arXiv:2111.09163v2 `prd_v1.tex` L74-76, L187, L516-540, as read by the kb): the
+   Gamma-driver slices of the box and the Newtonian-gauge reference may differ by terms quadratic
+   in the scalars, of the order of the second-order scalar products themselves. No paper in the
+   corpus gives their size for this set-up, and no N-body-versus-GR comparison of the tensor sector
+   was found (kb item 4). The track therefore has NO prediction for a nonzero Delta R; the lapse
+   leg (L4) and the shift leg (A2, eta) are the only measured slicing terms.
+4. *What the bound will mean.* A measured |Delta R| < X(a) says that the full-GR band follows the
+   Newtonian-propagated band, horizon-scale propagation included, to X(a); it is informative about
+   the propagation term because that term moves R by 0.03-0.21 (item 2), and step 1 already gives
+   |R_rel^GR - R^{N,qs}| up to 0.197 (a = 4) and 0.169 (a = 49) against |Delta R| <= 0.045 (ng 64)
+   [arithmetic on B-20261201-135554-ff56904 and B-20261201-124716-b4fcace]. It says nothing about the
+   size of the slicing-dependent second-order terms of item 3 beyond "smaller than X(a) in this
+   gauge family". This is the reading the G3 text will use; nothing is loosened.
