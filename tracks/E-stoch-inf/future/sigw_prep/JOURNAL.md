@@ -274,3 +274,22 @@ large-NG row and is absent in Case I. Two readings fit and were not separated by
 part of the odd field (the row's non-Gaussianity), or the second-order shift of the background during the
 constant-roll stage acting on the first-order modes. Core's second-order reference (step iii) or a delta-N reading of
 the pair (the map of `future/dn_pairs`) could separate them; neither is run here.
+
+## Entry 7 (2026-12-02 14:20 PST, the lead of E, batch 70): the large-NG table from the published package; prediction
+
+Decision 0080 item 3: the large-NG row is rebuilt from the joins and anchor of the published data package as read by
+the knowledge base (origin/kb/main:tracks/kb/lead_b69/PACKAGE.md section 3, run kb-20261202-203720-367fd47): three
+tanh joins of width 0.200, Delta N = 0.5978 (third join one e-fold later; the row formula gives 0.596), anchor phi =
+3.5, dphi/dN = -0.113137 (eps = 0.0064) 7.000 e-folds before N_in, V(3.5) = 3.17675e-9, no width fit and no rescaling
+of V. Code: `scripts/reconstruct.py --package --models largeNG` (EPS_ANCHOR and PKG; nothing else changed: N* = -2,
+L from k_min = 0.22, tables h, h/2, 2h, mode files), decks by `scripts/make_decks.py --suffix _pkg` into
+`inputs/largeNG_pkg/` and `inputs/sigw_largeNG_pkg_*.athinput` (the decks of entry 4 stay as they are). No 64-cell or
+card run (decision 0080 items 3 to 5).
+Prediction, before the run: the tree-level peak equals the package's comparison value 0.99484e-3 at 4.2181 k_ref
+(`Pot_Scan_Case_I_etaIII=-5/-3_spectrum.txt`) to within 2 per cent in amplitude and 0.5 per cent in k [JUDGEMENT: the
+package's template fits its own eta_H to rms 6.4e-4 with levels 8.009 and -5.002 rather than 8 and -5 (about 1 per
+cent through the growth over 0.6 e-folds), the widths are 0.2001/0.1997/0.2001 (d ln P/d ln w about -3: 0.6 per
+cent), the third join sits at 1.5976 not 1.5978]. Refuted beyond 5 per cent in amplitude or 1 per cent in k; a
+failure would say the template or the anchor is not what the package's background holds. Also expected: the table
+background follows the model's eta to the accuracy of entry 4 (P2) and the peak in the table background (P6)
+within 0.5 per cent of the model's.

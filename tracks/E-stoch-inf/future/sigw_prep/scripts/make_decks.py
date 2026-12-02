@@ -128,6 +128,7 @@ def main():
     ap.add_argument("inputs")
     ap.add_argument("--meshes", default="32,64,256")
     ap.add_argument("--run", default="(see README)")
+    ap.add_argument("--suffix", default="", help="directory and deck names <model><suffix> (lead batch 70: _pkg)")
     a = ap.parse_args()
     res = json.load(open(a.results))
     inp = os.path.abspath(a.inputs)
@@ -149,15 +150,15 @@ def main():
                                    D=r["D"], w=r.get("w", 0.5), wnote=r.get("w_note", "2410.23942 L178"),
                                    kref=c["kref"], nmax=nmax, kmax=0.22*nmax, L=c["L"],
                                    tlim=c["tlim"], ddt=c["tlim"]/4.0,
-                                   table=os.path.join(inp, model, f"table_{model}_h.txt"), v0=c["v0"],
+                                   table=os.path.join(inp, model + a.suffix, f"table_{model}_h.txt"), v0=c["v0"],
                                    con=1 if nn <= 64 else 5, nmax2=mf["nmax2"], sharp=sharp, sigma=sigma, kick=kick,
-                                   modes=os.path.join(inp, model, mf["file"]), phi0=c["phi0"], pi0=c["pi0"])
-                fn = os.path.join(inp, f"sigw_{model}_{form}_n{nn}.athinput")
+                                   modes=os.path.join(inp, model + a.suffix, mf["file"]), phi0=c["phi0"], pi0=c["pi0"])
+                fn = os.path.join(inp, f"sigw_{model}{a.suffix}_{form}_n{nn}.athinput")
                 with open(fn, "w") as fp:
                     fp.write(deck)
                 out[os.path.basename(fn)] = dict(sigma=sigma, sharpness=sharp, kicks=kick, nmax2=mf["nmax2"],
                                                  L=c["L"], tlim=c["tlim"])
-    json.dump(out, open(os.path.join(inp, "decks.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(inp, f"decks{a.suffix}.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
 
 

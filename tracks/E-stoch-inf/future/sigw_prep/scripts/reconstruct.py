@@ -29,6 +29,14 @@ TARGET = 1e-3
 KMIN = 0.22            # U:L478
 D_ANCHOR = 2.0         # entry 2: N_CMB = N* = -2
 ROWS_FIT_W = {"largeNG": True}   # entry 3: join width fitted to the row (not printed for large NG)
+EPS_ANCHOR = S.EPS_CMB           # eps at the anchor; --package sets the published package's value
+# --package (lead batch 70, decision 0080 item 3; JOURNAL entry 7): the joins and anchor of the published data package
+# of arXiv:2604.03628 as read by the knowledge base (origin/kb/main:tracks/kb/lead_b69/PACKAGE.md section 3, run
+# kb-20261202-203720-367fd47): three tanh joins of width 0.200, Delta N = 0.5978 (third join one e-fold later),
+# anchor phi = 3.5, dphi/dN = -0.113137 (eps = 0.0064) 7.000 e-folds before N_in, V(3.5) = 3.17675e-9; no width fit,
+# no rescaling of V.
+PKG = {"largeNG": dict(w=0.200, dn=0.5978, D=7.0, eps=0.0064, v=3.17675e-9)}
+USE_PKG = False
 
 
 def shells(nmax2):
@@ -45,7 +53,7 @@ _BG = {}
 def _bg(name, dn, D, w=0.5, v_cmb=S.V_CMB):
     key = (name, dn, D, w, v_cmb)
     if key not in _BG:
-        _BG[key] = S.Background(S.Model(name, dn, w), D, v_cmb=v_cmb)
+        _BG[key] = S.Background(S.Model(name, dn, w), D, v_cmb=v_cmb, eps_cmb=EPS_ANCHOR)
     return _BG[key]
 
 
@@ -133,7 +141,13 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--meshes", default="32,64,128,256")
     ap.add_argument("--figures-only", default="", help="remake the figures from RUNDIR (results.json, npz) into out")
+    ap.add_argument("--package", action="store_true", help="joins and anchor of the published data package (large NG)")
     a = ap.parse_args()
+    global EPS_ANCHOR, USE_PKG
+    if a.package:
+        assert a.models == "largeNG", "--package holds the large-NG row only"
+        USE_PKG = True
+        EPS_ANCHOR = PKG["largeNG"]["eps"]
     os.makedirs(a.out, exist_ok=True)
     if a.figures_only:
         res, src = {}, {}
@@ -152,9 +166,17 @@ def main():
         for name in a.models.split(","):
             r = {}
             dn = float(S.delta_n_row(name, TARGET))
+            pkg = PKG.get(name) if USE_PKG else None
+            if pkg:
+                r["delta_n_row_formula"] = dn
+                dn = pkg["dn"]
+                r["package"] = dict(pkg, source="origin/kb/main:tracks/kb/lead_b69/PACKAGE.md section 3")
             r["delta_n"] = dn
             # ---- join width: U:L178 for the mild rows; fitted to the row's peak for large NG (entry 3)
-            if ROWS_FIT_W.get(name):
+            if pkg:
+                w = pkg["w"]
+                r["w_note"] = "package: joins of width 0.200 (kb lead_b69 PACKAGE.md)"
+            elif ROWS_FIT_W.get(name):
                 w, wrec = solve_w(name, dn, pool)
                 r["solve_w"] = wrec
                 if w is None:
@@ -167,16 +189,24 @@ def main():
                 r["w_note"] = "U:L178"
             r["w"] = float(w)
             # ---- normalisation (P3)
-            Dfit, rec = solve_D(name, dn, pool, w)
-            r["solve_D"] = rec
-            r["D_root"] = Dfit
-            # entry 2: the anchor of U at the start of U's lattice, N_CMB = N* = -2 (D = 2), V rescaled to the target
-            D = D_ANCHOR
-            pk = w_peak((name, dn, D, w, S.V_CMB))
-            v_cmb = S.V_CMB*TARGET/pk[1]
-            r["normalisation"] = (f"D = {D_ANCHOR} (anchor of U:L260-264 at N* = -2, the start of U's lattice, "
-                                  f"U:L480); V_CMB rescaled by {TARGET/pk[1]:.6f} to put the tree-level peak at "
-                                  f"{TARGET:g}")
+            if pkg:
+                r["solve_D"], r["D_root"] = None, None
+                D = pkg["D"]
+                pk = w_peak((name, dn, D, w, pkg["v"]))
+                v_cmb = pkg["v"]
+                r["normalisation"] = (f"package anchor: phi = 3.5, eps = {pkg['eps']}, V = {pkg['v']:.6e} at "
+                                      f"N_in - {D:g}; V not rescaled (tree-level peak {pk[1]:.6e})")
+            else:
+                Dfit, rec = solve_D(name, dn, pool, w)
+                r["solve_D"] = rec
+                r["D_root"] = Dfit
+                # entry 2: the anchor of U at the start of U's lattice, N_CMB = N* = -2 (D = 2), V rescaled to the target
+                D = D_ANCHOR
+                pk = w_peak((name, dn, D, w, S.V_CMB))
+                v_cmb = S.V_CMB*TARGET/pk[1]
+                r["normalisation"] = (f"D = {D_ANCHOR} (anchor of U:L260-264 at N* = -2, the start of U's lattice, "
+                                      f"U:L480); V_CMB rescaled by {TARGET/pk[1]:.6f} to put the tree-level peak at "
+                                      f"{TARGET:g}")
             r["pmax_unrescaled"] = pk[1]
             r["D"], r["v_cmb"] = float(D), float(v_cmb)
             bg = _bg(name, dn, D, w, v_cmb)
@@ -201,9 +231,13 @@ def main():
             # ---- spectrum (P5) and alternative normalisation D = 40
             kap = np.exp(np.linspace(np.log(0.04), np.log(120.0), 140))
             spec = np.array(list(pool.map(w_power, [(name, dn, D, w, v_cmb, k) for k in kap])))
-            pk40 = w_peak((name, dn, 40.0, w, S.V_CMB))
-            v40 = S.V_CMB*TARGET/pk40[1]
-            spec40 = np.array(list(pool.map(w_power, [(name, dn, 40.0, w, v40, k) for k in kap])))
+            if pkg:                  # the alternative normalisation is not part of the package rebuild
+                v40 = float("nan")
+                spec40 = np.full_like(spec, np.nan)
+            else:
+                pk40 = w_peak((name, dn, 40.0, w, S.V_CMB))
+                v40 = S.V_CMB*TARGET/pk40[1]
+                spec40 = np.array(list(pool.map(w_power, [(name, dn, 40.0, w, v40, k) for k in kap])))
             lk, lp = np.log(kap), np.log(spec)
             slope_k = np.gradient(lp, lk)
             r["spectrum"] = dict(kappa=kap.tolist(), P=spec.tolist(), P_D40=spec40.tolist(), slope=slope_k.tolist(),
@@ -242,7 +276,8 @@ def main():
                 p = os.path.join(sub, f"table_{name}_{tag}.txt")
                 hdr = (f"future/sigw_prep: {name} of arXiv:2604.03628 (row P:L398-429), P_tree^max = {TARGET:g}, "
                        f"Delta N = {dn:.6f}, joins tanh width {w:.6f} ({r['w_note']})\n"
-                       f"anchor U:L260-264 at N_CMB = -{D:.6f}; V_CMB = {v_cmb:.10e}; code units from N* = {N_STAR} "
+                       f"anchor {'of the data package (kb lead_b69)' if pkg else 'U:L260-264'} at N_CMB = -{D:.6f}; "
+                       f"eps_CMB = {EPS_ANCHOR}; V_CMB = {v_cmb:.10e}; code units from N* = {N_STAR} "
                        f"(H* = {cu.h_star:.10e} Planck); phi_code = -phi/sqrt(8 pi)")
                 info = S.write_table(p, cu, N_STAR - 0.5, N_STOP + 1.5, hh, header=hdr)
                 tabs[tag] = (p, info)

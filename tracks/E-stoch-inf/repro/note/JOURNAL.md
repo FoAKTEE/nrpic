@@ -842,3 +842,12 @@ Entry 43's predictions hold: run_all completed (exit 0); ledger 238 rows in 15 t
 every quoted line found; no stop); compile 0 undefined
 references, 44 pages; 5.46 MB before ghostscript, 4.89 MB after (committed). Pages 20 and 21 (the changed section)
 read at 75 dpi: the four new paragraphs (c)-(g) are in place, numbers as in review part U.
+
+## entry 45 (2026-12-02 14:35 PST, lead of E, batch 70): predictions before R26
+
+Changes: repro/seeds patches applied (decision 0079 item 4): the one-point paragraph of Sec. III E, the Discussion
+sentence and the Table IV row now say that the early USR widths of the paper lie below all sixty of our realizations
+(not a realization effect); `repro/gaps/note/ledger_rows_gaps.csv`: the two ten-seed width rows replaced by the eight
+sixty-seed rows of `repro/seeds/patches/ledger_rows_seeds.csv` (the ten-seed row on the delta K maximum kept).
+Predictions: run_all completes; ledger.py passes every quoted line; ledger 244 rows (238 - 2 + 8); the PDF compiles
+with 0 undefined references; 44 or 45 pages. Refuted by a ledger stop, an undefined reference or another row count.
