@@ -1,7 +1,7 @@
 """A sign pair of the F6 form of the scalar sector (problems/scalar/f6_scalar.athinput:
 every mode in its vacuum state on the slice, kicks off), release executable core-v0.12.
 
-    python3 f6_runs.py <out> [--cores 2] [override ...]
+    python3 f6_runs.py <out> [--cores 2] [--scale S] [override ...]
 
 Members F6P, F6M (noise_mode_scale = +1, -1) in <out>/<name>/; runs.json has the
 arguments.
@@ -21,13 +21,13 @@ DECK = os.path.join(ROOT, "problems", "scalar", "f6_scalar.athinput")
 MODES = os.path.join(ROOT, "problems", "scalar", "f6_scalar_modes.txt")
 
 
-def run(name, out, extra):
+def run(name, out, extra, amp=1.0):
     rundir = os.path.join(out, name)
     os.makedirs(rundir, exist_ok=True)
     dpath = os.path.join(rundir, name + ".athinput")
     with open(dpath, "w") as fp:
         fp.write(open(DECK).read())
-    scale = 1.0 if name.endswith("P") else -1.0
+    scale = amp if name.endswith("P") else -amp
     args = ["scalar_field/noise_mode_file=" + MODES,
             f"scalar_field/noise_mode_scale={scale}"] + list(extra)
     t0 = time.time()
@@ -44,10 +44,12 @@ def main():
     ap.add_argument("out")
     ap.add_argument("overrides", nargs="*")
     ap.add_argument("--cores", type=int, default=2)
+    ap.add_argument("--scale", type=float, default=1.0,
+                    help="noise_mode_scale = +scale, -scale of the two members")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.cores) as ex:
-        res = list(ex.map(lambda n: run(n, a.out, a.overrides), ["F6P", "F6M"]))
+        res = list(ex.map(lambda n: run(n, a.out, a.overrides, a.scale), ["F6P", "F6M"]))
     with open(os.path.join(a.out, "runs.json"), "w") as fp:
         json.dump(res, fp, indent=1)
     for r in res:

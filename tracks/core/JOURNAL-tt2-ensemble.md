@@ -405,3 +405,21 @@ discrete sum with the conjugate mode function for the modes of the negative hemi
 gives shell-1 28.8 within 15 per cent (24.5 to 33.1) and shells 2, 3, 4 within 20 per
 cent of 30.0, 30.2, 32.8. Refuted if it stays near 10 or leaves these ranges: then the
 diagnosis is wrong and R5 stays unexplained.
+
+## Entry 6 (10:55): the F6 pair against the synthesis FAILED as predicted; amplitude test
+
+Runs: pair core-20261202-184025-dd3007a (F6P, F6M exit 0 with the three kicks off, 260 s
+each: that clause held), reading core-20261202-184807-c66c360 (45 000 pairs, 7 wave
+vectors). d(even TT of the pair, synthesis with the seed's draws): 1.8e-3 at t = 0.40,
+3.1e-2 at 1.21, 5.4e-2 at 1.61, 7.3e-2 at 2.02; correlation 0.999999 falling to 0.9974.
+Predicted d <= 1e-2, refuted above 5e-2: FAILED from t = 1.6. The matter term alone
+gives the same d to three digits: the geometric terms are not what is missing.
+What it could be: (a) the run is not perturbative at this amplitude: the even TT field
+is 1.1e-5 a mode (the kick decks: 1e-14), so the first order is some 3e-3 a mode summed
+over 7000 modes to three quarters of the Nyquist wave number, and the fourth order,
+which the even part of a sign pair keeps, may be several per cent of the second; (b) a
+defect of the kicks-off path of the reference that grows in time. They differ in their
+dependence on the amplitude. TEST (prediction now): the same pair at `noise_mode_scale`
+= +0.1, -0.1. If (a): the fourth order falls by 100 relative to the second, d <= 1e-3 at
+every dump from t = 0.4 to 2.0 (the even field is then 1e-7 a mode, far above rounding).
+If (b): d stays at 3e-2 to 7e-2. Refuted as (a) by any d above 5e-3.
