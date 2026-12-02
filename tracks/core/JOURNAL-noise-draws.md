@@ -283,3 +283,32 @@ Predictions (decks `problems/scalar/sr_stochastic.athinput` = SR and `usr_stocha
   = 9, t = 1.2 as in section 7a item 1: spread of the mean even transverse-traceless power
   within a lattice orbit 6e-3 to 1e-2 with one draw (the predecessor's numbers), below 1e-10
   with two (entry 2.8). A spread above 1e-6 with two draws refutes the isotropy argument.
+
+## Entry 5 (13:12 PST): two failures on the way, both found by the tests written to fail
+
+1. T1 FAILED at the first build (runs core-20261202-205349-6e49824, core-20261202-205353-f079397
+   against the union's bytes of core-20261202-205226-483a350): with the option absent the dumps
+   and histories of SR32, US32 and UT32 differed from the union's from the first kick (US and
+   UT from the slice). Cause, tested by the next build: I had put the two-draw arithmetic as a
+   second branch INSIDE the kernels of the three syntheses (and two stores into the
+   polarisation loop); the compiler then contracts the products of the default branch
+   differently, and the default was no longer the union's bytes. Repair: the three default
+   syntheses are restored to the union's text, each with one line at its top that leaves for
+   the two-draw form in `scalar_field_draws.cpp` (which holds its own copies of the sums; the
+   polarisation tensors are formed there again). T1 (a), (b) then HELD: option absent and
+   `noise_draws = pair` against the union build, SR32 8 of 8, US32 8 of 8, UT32 12 of 12 files
+   identical (runs core-20261202-205600-822f620; comparisons registered after it).
+2. T2 and T3 FAILED on the first eight-seed set (runs core-20261202-205648-1e10d29, reading
+   core-20261202-210933-2735b70): the coefficients of the independent runs differed from the
+   twin by order one (0.6 and 1.1 of the largest) and J_x had the one-draw mean (-23.5 against
+   -23.1 one-draw scatters at t = 1.96, where zero was predicted). A fit of the measured
+   coefficients of one slice to the four products {Re T A, i Im T B, Re T B, i Im T A} gave
+   exactly (0, 1, 1, 0): the run's field was T B, the one-draw form with the second draw. Cause:
+   `Kokkos::realloc` of a view whose extents do not change keeps the allocation, and the
+   second-draw arrays were at that point views of the first: both names pointed at one array,
+   and the second draw overwrote the first. Repair: the second-draw arrays are new views.
+   This is the failure the twin comparison was there for; the derivation stands or falls with
+   the rerun. The independent members of that set, and the control, MeshBlock and tensor runs
+   started with that build (core-20261202-210921-cece19c, -210925-64bd3b9, -210929-11f635b),
+   are closed as failed and are not read. The one-draw members of the set are valid (the
+   default path): they agree with the twin to 4e-9 (slice) and 4e-7 to 4e-6 (t = 0.98, 1.96).

@@ -146,8 +146,10 @@ void ScalarField::DrawsInit(ParameterInput *pin) {
                "draw; the mesh fields themselves would carry two draws: not tested)");
   }
   if (draws_kind == kDrawsIndependent) {
-    Kokkos::realloc(alpha2_re, alpha_re.extent(0), nmode);
-    Kokkos::realloc(alpha2_im, alpha_re.extent(0), nmode);
+    // new arrays (Kokkos::realloc of a view of unchanged extents keeps its allocation,
+    // which here is that of the first draw)
+    alpha2_re = DvceArray2D<Real>("sf_alpha2_re", alpha_re.extent(0), nmode);
+    alpha2_im = DvceArray2D<Real>("sf_alpha2_im", alpha_re.extent(0), nmode);
   }
   if (global_variable::my_rank == 0) {
     std::cout << "ScalarField: noise_draws = " << d << ((draws_kind == kDrawsIndependent)
