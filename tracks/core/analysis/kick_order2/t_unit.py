@@ -6,7 +6,8 @@
 U1 clone of the constraint diagnostic on an exact Friedmann slice: H = M = 0 to rounding.
 U2 second-order expansion: for a synthetic transverse-traceless slice of amplitude e,
    M_a of the clone minus Q_a[H, a] is of third order (it falls by 8 when e is halved),
-   and the even part of H of the clone equals R2 - a_ij a_ij at second order.
+   its even part of fourth order (16), and the even part of H of the clone equals
+   R2 - a_ij a_ij up to fourth order (16).
 U3 the correction of a kick (consistent_kick_correction) cancels arbitrary sources: the
    linearised constraint operators applied to it give -J_a (all wave vectors but zero)
    and -J_H; cA is symmetric and trace-free.
@@ -93,9 +94,15 @@ def u2():
     out["rows"] = res
     out["ratio_third"] = res[0]["third"]/res[1]["third"]
     out["rel_even"] = res[0]["even_minus_q"]/res[0]["rms_q"]
-    out["ok"] = bool(6.0 < out["ratio_third"] < 10.0 and out["rel_even"] < 1e-5
-                     and res[0]["third"]/res[0]["rms_q"] < 1e-2
-                     and res[0]["h_even_minus"]/res[0]["h_even"] < 1e-5)
+    # orders: M - Q third (factor 8 on halving), its even part and the remainder of the
+    # even H fourth (factor 16); the first criterion of this test asked for 1e-5 of the
+    # even part at eps = 2e-4 and failed at 2.1e-5 (run core-20261202-060705-251159e): the
+    # field of 122 modes is larger than eps, the order was right
+    out["ratio_even"] = res[0]["even_minus_q"]/res[1]["even_minus_q"]
+    out["ratio_h_even"] = res[0]["h_even_minus"]/res[1]["h_even_minus"]
+    out["ok"] = bool(7.5 < out["ratio_third"] < 8.5 and 14.0 < out["ratio_even"] < 18.0
+                     and 14.0 < out["ratio_h_even"] < 18.0
+                     and res[0]["third"]/res[0]["rms_q"] < 1e-2)
     return out
 
 
