@@ -35,3 +35,189 @@ run exits 0, 13 dumps each (t = 0 to 2.945), about 160 s a run on one core (the
 predecessor measured 313 s to t = 6.0), 26 runs on 6 cores in about 13 minutes, 1.5 GB.
 Refuted by a non-zero exit, by a dump count other than 13, or if the members of seed
 20261115 written here (none are: they are read from the predecessor) were needed again.
+
+Started: run core-20261202-181603-e396f23 (26 members, 6 cores, background).
+
+## Entry 1 (10:45): derivation, before any code
+
+Notation of `tt_second_order.md` (cited as TSO): symbols q_a, q2_a, M_ab, q2s of TSO
+section 1; first-order fields g, a, u, kap, G, f; X = P[g2] the TT part of the second-order
+part of gt_ij; equations TSO (2.8) (quadratic source S2), (2.9) (the pair X, Y), section 3
+(the linear system), (5.1) = (G.1) (Poisson gauge). N cells a side, box L, h = L/N.
+
+### 1.1 What is random, and what is assumed about the noise
+
+K+ = the hemisphere of `nrpic.scalar_field.mode_set(noise_nmax2)`, K = K+ u (-K+), M =
+|K+|. Per k in K+ and per stochastic degree of freedom mu of the deck, D = {R} (scalar
+sector alone) or D = {R, +, x} (`noise_tensor = true`: the two polarisations), ONE draw
+for the whole run, a^mu_k = (z1 + i z2)/sqrt 2 with z independent standard normals
+(`mode_alpha`, degrees of freedom 0, 1, 2 of stream 3), and a^mu_(-k) := conj(a^mu_k). So
+
+    <a^mu_k conj(a^nu_k')> = delta_mu,nu delta_k,k',   <a^mu_k a^nu_k'> = delta_mu,nu delta_k,-k'   (k, k' in K)   (E.1)
+
+and the a are jointly Gaussian with zero mean; <|a|^4> = 2. ASSUMED, and a deck that
+breaks it is refused: `noise_level = 0` (the kick coefficients and the window are functions
+of the lockstep background alone, so the first order is LINEAR in the draws with
+deterministic coefficients; at level 1 the coefficients are box means of the run and at
+level 2 local fields: the first order is then not linear in the draws and (E.3) below is
+not the expectation); `noise_mode_eq = shells`, `noise_background_eq = constraint`, one
+field, `noise_tensor_mode_eq = shells`; geodesic slicing, zero shift, no damping, no
+dissipation (the refusals of `sf_tt2.model_from_deck`). Kicks: all three scalar kicks on
+(the decks of `problems/scalar`), or all three off with the slice holding the modes
+(`noise_kick_pi = noise_kick_k = noise_kick_a = false`: the form Track E calls F6); a mix
+is refused. Tensor kicks on or off (`noise_kick_tensor`). A scale of zero removes a sector.
+
+### 1.2 First order: transfer functions
+
+The system of TSO section 3 item 4 (with item 6) is complex-linear in the coefficient of
+the wave vector k and its forcing (slice and kicks) is proportional to a^mu_k. So every
+first-order field F of TSO (2.8) has, for k in K,
+
+    F_k(t) = sum_mu a^mu_k T^mu_k(t),   T^mu_(-k) = conj(T^mu_k),                                        (E.2)
+
+T^mu_k the solution of that system for a^mu_k = 1 and the other draws zero, integrated
+with the scheme and step of the code (so the truncation of a run in time is inside T). It
+depends on the vector k, not on its shell alone: the symbols q(k), q2s(k), M(k) are those
+of the mesh. Index i = (k, mu) in I = K x D; i-bar = (-k, mu).
+
+### 1.3 Second order: one deterministic response per pair of modes
+
+S2 of TSO (2.8) is a symmetric bilinear form B(F, F) in which every derivative acts on
+one factor with its symbol, and the products are taken cell by cell. On the mesh
+exp(i k1.x) exp(i k2.x) is the wave q = k1 + k2 mod N. With the cell centres x = (j +
+1/2) h, k1 + k2 = q + N e (e integer) gives the sign sigma = (-1)^(e_x + e_y + e_z)
+relative to the coefficient of exp(i q.(x - x0)). Per wave vector q of the mesh, q != 0
+mod N, and polarisation s (c^s = eps^s_ij t_ij/2, TSO section 1):
+
+    X^s_q(t) = sum over unordered pairs p = {i1, i2}, k1 + k2 = q mod N, of m_p Z^s_p(t),   m_p = a_i1 a_i2,
+    d_t Z_p = -2 W_p,   d_t W_p = K_b W_p + (chi_b/2) q2s(q) Z_p + c_p sigma_p eps^s_ij(q) B_ij(T_i1, T_i2)/2,   (E.3)
+
+Z = W = 0 at t = 0 (the slice has no second-order TT part, TSO section 3 item 6), c_p =
+2 for i1 != i2 (the two orders of the sum), 1 for i1 = i2. (E.3) is TSO (2.9) without its
+last term, written for one monomial of the draws; B(T1, T2) = [Q(T1 + T2) - Q(T1 - T2)]/4
+with Q = `sf_tt2.quadratic_source` evaluated on complex amplitudes (it is a polynomial
+without complex conjugation), so the kernel IS the predecessor's verified expression.
+The sum over p is the double sum over the kicked (or initialised) set. Aliased pairs (e
+!= 0) exist when 2 sqrt(nmax2) + |q| >= N (the F6 form), not for nmax2 = 64 on 32 cells
+at |q|^2 <= 16.
+
+### 1.4 The Wick contraction
+
+<m_p conj(m_p')> = <a_i1 a_i2 conj(a_i1') conj(a_i2')> = <a_i1 a_i2><conj(a_i1') conj(a_i2')>
++ <a_i1 conj(a_i1')><a_i2 conj(a_i2')> + <a_i1 conj(a_i2')><a_i2 conj(a_i1')>. By (E.1) the first
+(disconnected) term needs i2 = i1-bar, i.e. k1 + k2 = 0 as integer vectors, so it lives at
+q = 0 mod N only: FOR q != 0 THE DISCONNECTED PART VANISHES IDENTICALLY, on the mesh as in
+the continuum (no k of K is its own alias while nmax2 <= (N/2 - 1)^2, which the code
+requires). The other two give delta_p,p' w_p with w_p = 1 (i1 != i2) and w_p = <|a|^4> =
+2 (i1 = i2). Different monomials are orthogonal, hence
+
+    <X^s_q conj(X^s'_q)> = sum_p w_p Z^s_p conj(Z^s'_p) =: m^ss'_q,     <X_q> = 0,   <X^s_q X^s'_q'> = 0 unless q' = -q,   (E.4)
+    <Delta_tt>(n2) = k^3 L^3/(2 pi^2) (1/count) sum over |q|^2 = n2 of 2 (m^++_q + m^xx_q),          (E.5)
+
+the expectation of `sf_tt2.Projector.shell_power` of the even part of a sign pair of that
+deck on that mesh, to fourth order in the amplitudes. m^ss'_q is invariant under the 48
+lattice symmetries up to a rotation of the polarisation basis, so tr m_q and ||m_q||_F
+depend on the orbit of q only (the cut that makes large meshes feasible, entry on cost).
+"One pairing dropped" would give half of (E.4) for i1 != i2; "the disconnected pairing
+kept for every pair" (<a_i1 a_i2> = 1 instead of delta) would add |sum_p Z_p|^2, the
+power of the realisation with every draw equal to one: the two controls that must fail.
+
+### 1.5 Variance of one pair's power about the mean
+
+X = sum_ij a_i Zm_ij a_j with the symmetric matrix Zm (Zm_ij = Z_p/2 for i != j, Z_p for
+i = j), a quadratic form in Gaussian variables with <a a^T> = C, C_ij = delta_i,j-bar.
+conj(X) is the form of Zb_ij = conj(Zm_i-bar,j-bar). The joint cumulants of quadratic
+forms a^T M_r a are kappa(1..n) = 2^(n-1) sum over the (n-1)! cyclic orders of tr(M_1 C
+M_s2 C ... M_sn C). With A = Zm C, Ab = Zb C (and primes for a second (q', s')), q and q'
+in one hemisphere:
+
+    Cov(|X|^2, |X'|^2) = delta_q,q' |m^ss'_q|^2 + 16 [tr(A Ab A' Ab') + tr(A Ab Ab' A') + tr(A A' Ab Ab')].      (E.6)
+
+The first term is that of a circular complex Gaussian X; the second is the connected
+eight-point part (the six cyclic orders are three pairs of equal traces), of relative
+size 1/(number of pairs that carry the power). The shell estimator of one sign pair is
+D = (1/n_h) sum over the hemisphere of the shell of 2 (|X^+_q|^2 + |X^x_q|^2) (P_-q = P_q
+exactly), so
+
+    Var D = (4/n_h^2) sum_q,q' sum_s,s' Cov(|X^s_q|^2, |X^s'_q'|^2),   Gaussian part: (4/n_h^2) sum_q ||m_q||_F^2,   (E.7)
+
+and the mean over n_s seeds has the standard error sqrt(Var D/n_s). The A are sparse
+(one entry per row and degree of freedom), so (E.6) is cheap. D is not Gaussian (few
+degrees of freedom on the low shells: n_h = 3 on shell 1): "3 standard errors" is not a
+99.7 per cent bound; the sampler of 1.9 gives the distribution.
+
+### 1.6 Other gauges: one more instantaneous quadratic term per pair
+
+General second-order rule (the one the knowledge base checked in GAUGE.md item 1), in my
+words: under a first-order generator xi = (T, d^i L), with d1g' = d1g + Lie_xi g0 the
+first-order metric in the new gauge, the second-order part without the factor 1/2 changes
+by Lie_xi d1g + (1/2) Lie_xi Lie_xi g0 + Lie_xi2 g0, and the last has no TT part, so
+
+    X(new) - X(old) = (1/(2 a^2)) TT[ Lie_xi (d1g(old) + d1g(new)) ]_ij.                                 (E.8)
+
+For d1g_ij = a^2 c_ij, c = -2 psi delta + 2 d_i d_j E + h, d1g_0i = a^2 d_i b:
+(Lie_xi d1g)_ij/a^2 = T (2 H c_ij + c_ij') + d_k L d_k c_ij + c_kj d_k d_i L + c_ik d_k d_j L +
+d_i T d_j b + d_j T d_i b, and at first order psi -> psi - H T, E -> E + L, b -> b - T/a^2 + L'.
+(i) Poisson from the code's gauge (b = 0): L = -E, T = -a^2 E'. (E.8) then gives, after
+integrations by parts under TT, exactly TSO (9.1)/(5.1): a^2 d_i E' d_j E' - d_i d_k E d_j
+d_k E + 4 psi d_i d_j E and -E' a^2 (2 H h + h') - d_k E d_k h - (h_ki d_j d_k E + h_kj d_i d_k
+E) (worked by hand here: it reproduces the scalar x scalar and scalar x tensor terms of
+the form "91" of `sf_tt2.poisson_terms` term by term, which is a check of (E.8)).
+(ii) FLAT gauge (psi = 0, E = 0): L = -E, T = psi/H. Poisson and flat differ by the time
+shift T_PF = Psi/H, Psi = psi + H a^2 E' the Poisson-gauge curvature potential, with L =
+0; (E.8) with old = Poisson (c = -2 Psi delta + h, b = 0), new = flat (c = h, b = -Psi/(a^2
+H)) gives
+
+    X(flat) = X(Poisson) - TT[d_i Psi d_j Psi]/(a H)^2 + TT[(Psi/H)(2 H h_ij + h_ij')].                 (F.1)
+
+(Composing two first-order generators differs from one by a second-order generator, which
+has no TT part.) Check on an exact case, by hand: FLRW with the time shifted, t = t' +
+eps T(x): g'_ij = a(t' + eps T)^2 delta_ij - eps^2 d_i T d_j T, so X(old) = -eps^2 TT[dT
+dT]/a^2, psi' = -H eps T, b' = -eps T/a^2; the generator back is T_gen = psi'/H, and (E.8)
+gives +eps^2 TT[dT dT]/a^2: X(flat) = 0, as it must. The scalar x scalar part of (F.1) is
+the statement h(Newton) = h + TT[sigma_k sigma_l + ...] of arXiv:2512.15704 quoted by kb
+(GAUGE.md item 3) with sigma = -T [BACKGROUND, not reread here].
+LATTICE FORMS. Every gauge term is a product of two first-order fields; on the mesh it is
+defined as the cell-by-cell product of fields differentiated with the symbol of the first
+difference, projected with the stencil projector. Poisson: form (G.1) (the predecessor's
+definition, `form="G1"`); its band is the difference to form "91". Flat: DEFINED as (G.1)
+plus (F.1) with -TT[D_i Psi D_j Psi] ("F1"); the second form replaces it by +TT[Psi D_i
+D_j Psi] ("F2", equal in the continuum by one integration by parts). The band between
+the forms is quoted with every Poisson- and flat-gauge number. Per pair: Z^G_p = Z_p +
+c_p sigma_p eps^s_ij G_ij(T_i1, T_i2)/2 at the output time, G the bilinear form of the
+gauge terms; (E.4) to (E.7) hold with Z^G. Also the physical metric in the code's gauge,
+X(syn) = P[g2] - P[u g] (TSO section 5, item 1).
+
+### 1.7 The part from the field's gradient stress alone (decoupling limit)
+
+The published calculation (arXiv:2604.03628, flat gauge, L648-653 as read by Track E)
+solves h'' + 3 H h' - lap h/a^2 = 16 pi a^-2 TT[d_i dphi d_j dphi] with dphi the field
+perturbation of the flat gauge and no metric perturbation. Two separate outputs:
+"matter": the response (E.3) to the term -8 pi chi_b D_i f D_j f of (2.8) alone, f the
+field of the CODE's gauge; "dec": the same with Q = f + (Pi_b/H) psi, psi = u/2 + lap E/3,
+the field perturbation of the flat gauge (dphi -> dphi + phi_b' T, T = psi/H), built from
+the first order of the full linear system. Flat-gauge metric terms := X(flat) - X(dec).
+Expected sizes (TSO section 2): matter O(eps1 R^2), every other term O(eps1^2 R^2).
+
+### 1.8 The stencil leak of the second-order conformal factor
+
+Last term of TSO (2.9): d_t W += (chi_b/2) P[DD u2]^s = -(chi_b/2) lam^s_q u2_q, lam^s_q =
+(1/2) sum_a eps^s_aa(q) (q2_a - q_a^2): zero on axes and body diagonals. Its ensemble mean
+needs the kernel of u2 per pair, i.e. the quadratic sources of the chi, Khat, Theta, Gam,
+phi and Pi equations (u2' = (2/3)(kap2 + u kap); kap2' = R2 + 2 K_b kap2 + kap^2 - 8 pi
+chi_b (D f)^2 - 24 pi (V' f2 + V'' f^2/2); R2 needs G2 and f2). That second-order scalar
+sector is NOT derived in this session. What the module gives as the separate column: (a)
+the exact symbol factor lam_q/q2s per shell (rms over the shell), which bounds the leak's
+share of X by lam/q2s times |u2_q|/|X_q| once frozen; (b) the leak's power computed from a
+u2 that the caller supplies (the even part of chi/chi_b of sign pairs, as the second
+agent's route does), integrated with the same Green's function. Measured sizes on record:
+at most 3e-7 of X on |n|^2 <= 16 (CHECK.md section 7 item 2).
+
+### 1.9 What the module returns, and its checks by construction
+
+Per q and time: m_q (2 x 2) for each of: code (P[g2]), syn, Poisson (G1; 91), flat (F1;
+F2), matter, dec, rest = code - matter, flat - dec; per shell (E.5), (E.7) with and
+without the connected part; the leak factor (a). A sampler: X^s_q of a given seed or of
+random draws from the same kernels, X = sum_p m_p Z_p. For the seed of a run this must
+equal `sf_tt2.Reference` (the per-realisation reference) wave vector by wave vector to
+rounding: the strongest test of (E.3), stronger than any average.
