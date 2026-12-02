@@ -97,6 +97,17 @@ def main():
         cmp_h = k2.compare(p["H"], ev["k0"]["h_even"])
         row["H_corr"], row["H_ratio"], row["H_rel"] = cmp_h["corr"], cmp_h["ratio"], cmp_h["rel"]
         row["H_pred_rms"] = float(np.sqrt((p["H"]**2).mean()))
+        # the same with the box means removed (added after the first run, core-20261202-
+        # 061334-e67d32b: the even part of the diagnostic is dominated by the uniform
+        # violation of the homogeneous background, 2e-7, which is not second order in the
+        # tensor amplitude and has no gradient)
+        he = ev["k0"]["h_even"] - ev["k0"]["h_even"].mean()
+        hp_ = p["H"] - p["H"].mean()
+        cmp_h0 = k2.compare(hp_, he)
+        row["H0_corr"], row["H0_ratio"], row["H0_rel"] = (cmp_h0["corr"], cmp_h0["ratio"],
+                                                          cmp_h0["rel"])
+        row["H0_meas_rms"] = float(np.sqrt((he**2).mean()))
+        row["H_even_mean"] = float(ev["k0"]["h_even"].mean())
         cmp_m = k2.compare(p["M"], ev["k0"]["m_even"])
         row["Meven_corr"], row["Meven_ratio"], row["Meven_rel"] = (
             cmp_m["corr"], cmp_m["ratio"], cmp_m["rel"])
@@ -106,6 +117,10 @@ def main():
 
     print("  time  TTeven(k0)  TTodd(k0)  rel TT64   rel TT225  rel AtTT   M k1/k0  rel M   |"
           " H even: meas  pred  corr  ratio | M even vs ref: corr ratio rel")
+    for r in rows:
+        print("   H even without its mean: t %.3f mean %.3e rms %.3e corr %.4f ratio %.4f"
+              " rel %.3f" % (r["time"], r["H_even_mean"], r["H0_meas_rms"], r["H0_corr"],
+                             r["H0_ratio"], r["H0_rel"]))
     for r in rows:
         print("%6.3f  %.3e  %.3e  %.2e  %.2e  %.2e  %7.3f  %.3f | %.3e %.3e %6.3f %6.3f |"
               " %.5f %.4f %.4f" % (
@@ -137,8 +152,10 @@ def main():
     ax.set_ylabel(r"TT amplitude of $\tilde\gamma_{ij} - \delta_{ij}$, $|n|^2 \leq 64$")
     ax.legend(fontsize=7)
     ax = axs[2]
-    ax.semilogy(t, [r["H_even_rms_k0"] for r in rows], "o", color="k",
+    ax.semilogy(t, [r["H_even_rms_k0"] for r in rows], "x", color="grey",
                 label="even part of the diagnostic")
+    ax.semilogy(t, [r["H0_meas_rms"] for r in rows], "o", color="k",
+                label="the same without its box mean")
     ax.semilogy(t, [r["H_pred_rms"] for r in rows], "-", color=fs.PAL["blue"],
                 label="derivation")
     ax.set_xlabel(r"$t$")
