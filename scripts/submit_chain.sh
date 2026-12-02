@@ -57,6 +57,11 @@
 #   PROC_NAME (process name of the run, 1 to 15 of [A-Za-z0-9._-], not containing
 #   "athena"; default nrc-<hash>), MAX_OUTSIDE_KILLS (default 2),
 #   MAX_TERM_IN_A_ROW (default 20),
+#   KEEP_RST (absent: every restart file kept; n >= 2: after each segment that ended
+#   normally keep the newest n restart files of rst/ and those named in KEEP_RST_LIST,
+#   remove the others with their .prt/.prt.nwt/.sf/.amr companions; decision 0067; from
+#   release core-v0.12), KEEP_RST_LIST (file names or numbers, separated by spaces or
+#   commas; only with KEEP_RST),
 #   SLURM_EXTRA (extra sbatch options), CHECK_CMD (optional shell command run after each
 #   segment that ends normally, with the rundir as $1; nonzero exit -> FAILED)
 # State, Slurm output and per-segment logs are in <rundir>/chain/.
