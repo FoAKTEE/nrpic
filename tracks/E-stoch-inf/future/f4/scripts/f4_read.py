@@ -170,7 +170,30 @@ def main():
     with open(os.path.join(a.out, "f4_read.json"), "w") as fp:
         json.dump(res, fp, indent=1, default=float)
     summary(res)
+    ladder(res, a.out)
     figures(res, a.out)
+
+
+def ladder(res, out):
+    """Per-shell changes of the NR power (last dump) between members of the same box and seed:
+    the cfl ladder at w = 0.02 and the smoothing pair at cfl 0.025."""
+    pairs = [("S32_w02_c10", "S32_w02_c05"), ("S32_w02_c05", "S32_w02_c025"),
+             ("S32_w02_c10", "S32_w02_c025"), ("S32_w01_c025", "S32_w02_c025")]
+    lad = {}
+    for a, b in pairs:
+        if a in res and b in res and "error" not in res[a] and "error" not in res[b]:
+            va = np.array(res[a]["last"]["delta_nr"])
+            vb = np.array(res[b]["last"]["delta_nr"])
+            ra = np.array(res[a]["last"]["ref_table"])
+            rb = np.array(res[b]["last"]["ref_table"])
+            lad[f"{a}/{b}"] = dict(max_abs=float(np.abs(va/vb - 1).max()),
+                                   per_shell=(va/vb - 1).tolist(),
+                                   ref_ratio_minus1=(ra/rb - 1).tolist(),
+                                   nr_minus_ref_change_max=float(np.abs(va/vb - ra/rb).max()))
+            print(f"ladder {a}/{b}: max |P_a/P_b - 1| = {lad[f'{a}/{b}']['max_abs']:.3e}; "
+                  f"against the reference's own ratio: {lad[f'{a}/{b}']['nr_minus_ref_change_max']:.3e}")
+    with open(os.path.join(out, "f4_ladder.json"), "w") as fp:
+        json.dump(lad, fp, indent=1)
 
 
 def summary(res):
