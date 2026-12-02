@@ -4590,3 +4590,20 @@ manifests and journal lines).
   "identical".
 All four predictions held. The release is final: RELEASE-v0.12.md first line, CHANGELOG
 section, interface texts, `scratch/core/exe/core_nrpic_v12/`.
+
+### Session close (07:24Z), batch 58
+
+Done: (1) decision 0068 item 3: K3R2 (core-20261202-064958-2a716ac) and its judgement
+(core-20261202-071225-1ac5d04): the four criteria hold for both fields; release proceeds.
+(2) Merge b1947f42 of origin/core/multi-field (f6f5ac11; add/add conflict on q0145's manifest
+resolved to core/nrpic's finished version); R12m, KRm, Q12m, B12m on the merged tree, all held;
+RELEASE-v0.12.md final (first line RELEASE core-v0.12 1bf92df8 ...; earlier first lines in
+section History), CHANGELOG section, interface texts (multi_field.md, noise_tensor.md 5,
+rng.md 6.2), executables scratch/core/exe/core_nrpic_v12/. (3) KEEP_RST usage text in
+submit_chain.sh (1d8d8e41). (4) Posts to E (inbox 52 answered), C (inbox 55 answered,
+NEXT_SOURCE 15), orch (release final). E's inbox 54 not answered (HANDOFF).
+Failed predictions of mine, kept: K3R2's point range for max |dR'| of Q_1 (2.11e-3 against up
+to 2e-3). Headings first written by estimate and corrected: prediction K3R2 (06:52 -> 06:49),
+outcome K3R2 (07:13 -> 07:12); R12m's wall time first written 330 s, it is 322 s.
+Card time: none started or queued. Processors: at most 6 cores at once. No local run open at
+close. Development copies (not evidence): scratch/core/tmp/merge_v012, scratch/core/tmp/b58.
