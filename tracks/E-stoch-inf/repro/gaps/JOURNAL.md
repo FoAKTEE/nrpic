@@ -198,3 +198,41 @@ audit's section 2 (P0's graviton sources, P0:734-781, and the scalar-tensor comp
 paper A's derivations that paper B leaves to future work: they point to the tensor section
 (release core-v0.11, `../../tensor/check/CHECK.md`, gate G2T for the first order only, decision 0065)
 and carry no verdict of this reproduction.
+
+## Entry 6 (2026-12-02 02:30 PST): outcome of G-C, the early ultra-slow-roll rows over ten seeds
+
+Runs: U3-U6 (E-20261202-090231-ad63ace), U7 (E-20261202-092220-3f13620), U8-U9
+(E-20261202-094245-f5cf6c9), core-v0.12 serial, 64^3, |n| <= 16, to t = 2.36, 34-50 core-minutes each
+(the machine's load rose to 90 during the runs), 3.5 GB of dumps; with U0-U2 of the audit check
+(E-20261201-152621-a6d5ea6, core-v0.10). Reading: E-20261202-102406-c8cbd5b (`fig/fig_seeds.png`
+looked at, `fig/seeds.json`); an interim reading over six seeds, E-20261202-100501-2fbc6a1, is
+superseded. Only 10 of the 13 planned seeds ran (the owner's 16 cores were shared with other helpers).
+
+- C1 HELD. delta phi/phi_b 68 per cent half-width at N = 2.07 over ten seeds: mean 6.55e-6, standard
+  deviation 0.94e-6 (14 per cent), median 6.16e-6, range 5.80e-6 to 8.61e-6; U0, USF256's seed, is
+  the largest of the ten (at N = 1.81 and 2.31 as well). delta K/K_b at N = 1.81: mean 3.06e-7,
+  standard deviation 0.50e-7 (16 per cent), median 2.84e-7, range 2.65e-7 to 4.14e-7 (U0 largest);
+  at N = 1.55: mean 3.04e-7, range 2.59e-7 to 4.20e-7. The distribution is skewed: eight seeds lie
+  within 5.8-6.8e-6 (delta phi), two above (U6 7.8e-6, U0 8.6e-6).
+- C2 REFUTED as written. P1 (pixel) / (2 pi)^(3/4) lies below every one of the ten seeds in every
+  early row: delta phi 5.21e-6 at N = 2.0 (0.85 of the median, 0.90 of the smallest seed), 4.74e-6
+  at 1.73 and 5.00e-6 at 2.30 (likewise below all); delta K 2.29e-7 at 1.55 and 2.38e-7 at 1.80
+  (0.81 and 0.84 of the median, 0.89 and 0.90 of the smallest). In standard deviations of the ten
+  seeds it is 1.35-1.58 below the mean (1.6-1.7 without U0; 2.1-2.4 in the robust spread from the
+  median absolute deviation). The prediction said "above the smallest seed"; it is not.
+  What this establishes [VERIFIED for our ensemble; JUDGEMENT for the comparison with P1's reading]:
+  the early USR rows sit at the lower edge of our realisation scatter or just below it; ten
+  realisations make a value below all of them a one-in-eleven event if P1's run were one more
+  draw from the same ensemble, so the rows neither confirm nor exclude "the realisation" as the
+  cause, and the note may no longer say "about the seed-to-seed scatter" without "at its lower
+  edge". The factor itself is pinned by the many-mode rows (3.92-4.05); a factor of 4.05 instead of
+  3.97 would move these rows 2 per cent further down.
+- C3 HELD. The ratio delta phi / delta K at N = 1.81 is 20.35 with a seed-to-seed spread of 1.2 per
+  cent, against 15 and 16 per cent for the two widths: both widths carry the same lowest modes.
+  P1's ratio at the same time (pixel, 1.88e-5 / 9.46e-7 at N = 1.73) is 19.9, inside 2.2 per cent.
+- C4 REFUTED as written. The maximum of delta K/K_b falls on the dump at N = 1.55 for three seeds
+  (U0, U2, U6, the three largest) and at N = 1.81 for seven; the dumps are 0.26 e-folds apart. The
+  peak time is realisation-dependent at that resolution, and P1's peak near N = 1.75-1.8 (read) is
+  what seven of our ten seeds show. The audit check's "not explained: the timing of the delta K
+  peak" is answered by the realisation, at the dump resolution.
+- Decision 0069 does not apply here: these are first-order widths.
