@@ -281,3 +281,75 @@ warning goes to the log, which is compared by LOGKEYS lines only. Expect 75 of 7
 identical, classes a, b, a+b and other empty. Refuted by any item in "other": then the
 added statements changed the code the compiler makes for the old path (or the task-list
 hook or the driver hook acts without the option).
+
+## Entry 3, 2026-12-02 03:25 to 03:50 PST: outcomes of the regression and of the second test run
+
+### Outcome RG (03:31 PST), run core-20261202-112132-473b42e
+
+**RG HOLDS**: 75 of 75 items identical with release core-v0.12 (geo 2, boris 2, dep 1, east 12,
+os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty,
+verdict PASS. (Taken before the finder's warning was reworded below; rerun on the final
+build: RG2.)
+
+### Outcome S, K, A, B4, C, W (03:45 PST), run core-20261202-112116-314c2c7 (figures `fig_acf_trackA.png`, `fig_acf_trackA_deck.png`, `fig_acf_deposit.png`, `fig_acf_adm_mass.png` looked at)
+
+- **S HOLDS** (S1 to S4): conservation identity at most 2.1e-14 with shape (cic 2.1e-14, tsc
+  1.9e-14, pcs 1.4e-14) and 1.0 to 2.4e-13 with uniform; sums per root lattice cell of shape
+  against uniform 2.0e-15, 3.5e-15, 4.8e-15 of the largest cell while the leaf values differ
+  by 34, 24, 20 per cent of the largest; MeshBlocks of 8 against 16 cells: largest
+  difference 3.0 to 3.3e-16 of the largest value (716 thousand cells identical in bits); no
+  negative E. Threaded build (4 threads, pcs, shape) against the serial one: 6.0e-15.
+- **K**: wall time per deposit and particle at 16^3 leaves per lattice cell, one core: cic
+  0.50 ms with shape against 2.64 ms uniform (0.19), tsc 2.9 against 8.3 ms (0.35), pcs 8.5
+  against 15.1 ms (0.57): the three ratios held (bounds 0.5, 0.7, 0.9). pcs with shape is
+  3.2 times cic uniform; my range "5 to 40" FAILED low (it is cheaper than I wrote). The
+  conservation identity in these runs: 2.0e-14 to 1.5e-13 with shape, 0.8 to 1.5e-12 uniform.
+- **A** (Track A's deck, P0 data, t = 0, x line; rho_c = E chi^(-3/2)):
+  A_cic_u: jumps 2.42 and 4.73 per cent at +-0.3125 and +-0.625, constant inside root cells
+  to 5.9e-16: D1 of batch 52 reproduced: held. A_cic_s: 47 per cent above uniform at the
+  planes of the cube faces (leaf-to-leaf jumps up to 48 per cent), E at the peak 0.156
+  against 0.172: held, the option with cic is worse than today's rule, as the model said.
+  A_tsc_s: jumps at the two root faces 2.38 and 1.95 per cent against 2.59 and 4.86 uniform
+  (0.92 and 0.40): my bound 1/2 FAILED at +-0.3125; the largest leaf-to-leaf jump inside
+  |x| < 1.25 is 2.4 per cent (range 1 to 10: held): kinks at the particle planes, no
+  staircase (figure, middle). A_pcs_s: jumps 0.15 and 0.46 per cent against 2.47 and 4.80
+  uniform (0.062 and 0.095; bound 1/5: held); largest leaf-to-leaf jump 1.04 per cent (my
+  bound 1 per cent FAILED by 0.04), median 0.25 per cent; the curve is smooth (figure,
+  right) and lies up to 4.1 per cent off the staircase. Conservation identity: shape 1.2 to
+  2.7e-13; today's rule 7.8e-14 (cic), 2.1e-12 (tsc), 2.7e-12 (pcs): my bound 1e-12 FAILED
+  for the two uniform variants of the release's own rule, not for the option. A_deck_pcs_s
+  (the deck's two passes and compensation): jumps 0.15 and 0.46 per cent against 1.21 and
+  2.30 of the deck (rho_c; the deck's E jumps are batch 52's 1.12 and 2.04), largest
+  leaf-to-leaf step 1.03 per cent: my bound 0.5 FAILED: the filter over leaf cells does not
+  touch a ripple that is several leaf cells wide. What stands for Track A: with pcs and the
+  option the root-face steps fall by a factor 10 to 16 and what remains is a ripple of
+  about 1 per cent of the size the model gives for one particle per root cell (eps^2/k).
+- **B4 HOLDS**: with periodic faces the continued run's file is byte-identical to the
+  straight run's; with outflow faces (B3 again) the four continued records differ by 8.3e-15:
+  the difference is the Z4c state after a restart on outflow faces, not the record.
+- **C HOLDS**: Track C's table cluster (M_ADM = 1 in the table's json, rest mass 1.0364,
+  outermost particle at 19.25): M_psi = 0.99999999 at r = 25, 50, 100, 200 (1e-8, against
+  the 1 to 2e-4 of C's offline shells); M_adm = 1.0612, 1.0303, 1.0151, 1.0075 = (1 +
+  1/2r)^3 to 1e-8; m_out = 0 on the four spheres, as the particle file says. The particle
+  column was therefore tested only at zero: C2 below.
+- **W**: W_a 1, W_b 0, W_c 1, W_d 1, W_e 1, W_f 0 as predicted; W_g 1: a restart with both
+  keys on the command line still warned, with the new values labelled as defaults (the
+  command line changes the value of the stored line and leaves its comment). And the first
+  run's deck (`finder_polish`) showed "ntheta = 16 (default 5)": there the problem
+  generator had set 16 and 8, and my text called them defaults. Rule and text changed: the
+  line is printed when a value is not the deck's AND the grid is below 17 and 16; it says
+  "set by the code", not "default".
+- **R**: not judged: my reader looked for the header of `nrpic.hst`, which a continued run
+  does not write again. Reader corrected; rerun below.
+
+### Predictions of the third run (03:50 PST)
+
+- **R** as in entry 2 (rows after t = 2 identical as text).
+- **W2** (new rule): W_a 1 (5 and 4), W_b 0, W_c 1 (17 from the deck, lmax 4 from the code),
+  W_d 1, W_e 1, W_f 0, W_g 0 (17 and 16 on the command line of the restart).
+- **C2**: a fifth sphere at r = 10 inside the cluster: m_out equals the sum of the particle
+  file outside r = 10 to 1e-12 relative, and is between 0.05 and 0.9 of the rest mass.
+- **P**: the puncture deck for 8 cycles with the step changed by one part in 1e12 either
+  way: the last record differs from the unchanged run's by less than 1e-9 relative (this
+  spread is what the card clause K3 is judged against).
+- **RG2**: the byte regression on the final build: 75 of 75 identical.

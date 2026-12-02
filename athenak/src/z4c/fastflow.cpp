@@ -87,20 +87,25 @@ FastFlow::FastFlow(MeshBlockPack *pmbp, ParameterInput *pin, int n):
 
   lmax = pin->GetOrAddInteger("fastflow", "lmax", 4);
   lmax1 = lmax + 1;
-  // one line in the log per run (first horizon, rank 0) when either value is the
-  // default.  No default is changed.  The text holds none of the words by which the
+  // one line in the log per run (first horizon, rank 0) when a value is not the deck's
+  // and the grid is coarser than decision 0059 item 1 asks (17 and 16): the finder's
+  // defaults, the values a problem generator sets, or values a restart file carries
+  // from them.  No default is changed.  The text holds none of the words by which the
   // byte regression picks log lines (analysis/release/regress_v04.py, LOGKEYS).
-  if (nh == 0 && global_variable::my_rank == 0 && !(ntheta_in_deck && lmax_in_deck)) {
-    std::cout << "### WARNING fastflow: the horizon finder runs on a default angular "
-              << "grid: ntheta = " << ntheta << (ntheta_in_deck ? " (deck)" : " (default 5)")
-              << ", lmax = " << lmax << (lmax_in_deck ? " (deck)" : " (default 4)")
-              << ". On ntheta = 5, lmax = 4 the area mass of a round vacuum horizon is "
-              << "0.58 per cent low at 8 cells per M (run core-20261201-125949-0be431b). "
-              << "Set <fastflow> ntheta = 17, lmax = 16 or finer and state the grid with "
-              << "every horizon mass (decision 0059 item 1); the surface integrals depend "
-              << "on ntheta alone, and a slice of collapsed matter needs ntheta above "
-              << "lmax + 1 (not converged at 33 there: runs core-20261202-100149-059158f, "
-              << "core-20261202-101143-16ad482)." << std::endl;
+  if (nh == 0 && global_variable::my_rank == 0 && !(ntheta_in_deck && lmax_in_deck) &&
+      !(ntheta >= 17 && lmax >= 16)) {
+    std::cout << "### WARNING fastflow: the angular grid of the horizon finder is not "
+              << "the deck's: ntheta = " << ntheta
+              << (ntheta_in_deck ? " (deck)" : " (set by the code)") << ", lmax = " << lmax
+              << (lmax_in_deck ? " (deck)" : " (set by the code)")
+              << "; the finder's own values are 5 and 4. On ntheta = 5, lmax = 4 the "
+              << "area mass of a round vacuum horizon is 0.58 per cent low at 8 cells per "
+              << "M (run core-20261201-125949-0be431b). Set <fastflow> ntheta = 17, lmax = "
+              << "16 or finer and state the grid with every horizon mass (decision 0059 "
+              << "item 1); the surface integrals depend on ntheta alone, and a slice of "
+              << "collapsed matter needs ntheta above lmax + 1 (not converged at 33 "
+              << "there: runs core-20261202-100149-059158f, core-20261202-101143-16ad482)."
+              << std::endl;
   }
 
   // Flow parameters

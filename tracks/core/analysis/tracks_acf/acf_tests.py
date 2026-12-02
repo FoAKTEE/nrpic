@@ -149,6 +149,9 @@ def nrpic_hst(d):
         with open(p) as fp:
             if fp.readline().startswith("# NRPIC history"):
                 return p, np.atleast_2d(np.loadtxt(p, comments="#"))
+    # a continued run appends to a file it does not head again
+    for p in sorted(glob.glob(os.path.join(d, "*.nrpic.hst"))):
+        return p, np.atleast_2d(np.loadtxt(p, comments="#"))
     raise RuntimeError("no NRPIC history in " + d)
 
 
@@ -599,6 +602,14 @@ def group_b(a, out):
         return {"rc": (ra["rc"], rb["rc"]), "wall_s": ra["wall_s"] + rb["wall_s"],
                 "rst": pick[0]}
     jobs.append(("B_rst", pair))
+    # two rounding realisations of the straight run: the step changed by one part in
+    # 1e12 either way (decisions 0063 item 2, 0068); the card check is judged against them
+    for tag, cfl in (("B_cflp", "0.25000000000025"), ("B_cflm", "0.24999999999975")):
+        d = os.path.join(out, tag)
+        os.makedirs(d, exist_ok=True)
+        deck = make_deck(os.path.join(d, "deck.athinput"), base, [
+            ("time/nlim", "8"), ("time/cfl_number", cfl)], drop=("output2",))
+        jobs.append((tag, lambda d=d, deck=deck: run(d, a.exe, ["-i", deck])))
 
     def pair_periodic():
         A, B = os.path.join(out, "B_rstp_A"), os.path.join(out, "B_rstp_B")
@@ -654,6 +665,15 @@ def analyse_b(out):
                           "max_rel_diff": float(np.max(np.abs(ma[:n, 1:] - mb[:n, 1:])
                                                        / np.maximum(np.abs(ma[:n, 1:]),
                                                                     1e-300)))}
+    A = os.path.join(out, "B_rst_A")
+    for tag in ("B_cflp", "B_cflm"):
+        d = os.path.join(out, tag)
+        if os.path.isdir(d) and os.path.isdir(A):
+            ma, mb = adm_file(A)[0], adm_file(d)[0]
+            cols = [2, 3, 5, 6, 8, 9]
+            res[tag] = {"max_rel_diff_last_record": float(np.max(np.abs(
+                ma[-1, cols] - mb[-1, cols])/np.abs(ma[-1, cols]))),
+                "dt_rel": float(mb[-1, 1]/ma[-1, 1] - 1.0)}
     return res
 
 
@@ -669,7 +689,8 @@ def group_c(a, out):
         if re.search(r"file_type\s*=\s*rst", seg):
             rst.append(b)
     deck = make_deck(os.path.join(d, "deck.athinput"), txt, [
-        ("z4c/adm_mass_nrad", "4"), ("z4c/adm_mass_radius_0", "25.0"),
+        ("z4c/adm_mass_nrad", "5"), ("z4c/adm_mass_radius_4", "10.0"),
+        ("z4c/adm_mass_radius_0", "25.0"),
         ("z4c/adm_mass_radius_1", "50.0"), ("z4c/adm_mass_radius_2", "100.0"),
         ("z4c/adm_mass_radius_3", "200.0"), ("z4c/adm_mass_ntheta", "24"),
         ("time/nlim", "0")], drop=tuple(rst))
@@ -691,7 +712,9 @@ def analyse_c(out):
     log = open(os.path.join(d, "athena.log"), errors="replace").read()
     res["log_mass_lines"] = [ln.strip() for ln in log.split("\n")
                              if re.search(r"M_?ADM|ADM mass|adm_mass|M_adm", ln)][:6]
-    for g, r in enumerate((25.0, 50.0, 100.0, 200.0)):
+    for g, r in enumerate((25.0, 50.0, 100.0, 200.0, 10.0)):
+        if 2 + 3*g >= m.shape[1]:
+            continue
         res["r%d" % r] = {"M_adm": m[0, 2 + 3*g], "M_psi": m[0, 3 + 3*g],
                           "m_out": m[0, 4 + 3*g],
                           "m_out_from_file": float(p[rr > r, 6].sum()),
