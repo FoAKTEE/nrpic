@@ -1315,3 +1315,24 @@ Entry b65-1 (2026-12-02T16:23Z): start; prediction of the first fetch.
   marker. Rough odds [JUDGEMENT]: stored 0.7, redirect to another host refused (exit 1, no marker) 0.2,
   404 or other failure 0.05, 403 (marker written, exit 77) 0.05. Refuted by anything but a stored
   source. On any outcome other than stored: no further request to that service in this session.
+
+Entry b65-2 (2026-12-02T16:25Z): outcome of the first fetch; three more, one call each.
+- P-F1 HOLDS: python3 -I .../nrpic-fetch-arxiv 2005.12306 exit 0 at 16:23:58Z; record
+  kb-data/meta/arxiv/2005.12306.json status ok, url https://export.arxiv.org/e-print/2005.12306, v2, tar,
+  609296 bytes, sha256 fab5d390...; src/ holds IGW_JCAP_v2ms.tex and figure PDFs; no marker
+  (--refusal-status exit 0). The export host serves /e-print/<id> (no redirect, no refusal).
+- Then, one call each, 3 s apart by the tool: 2105.01659 (v3, 4596735 bytes, NGSIGW.tex), 2111.15280
+  (v4, 1158612 bytes, FlatWell_arXiv_v4.tex), 2012.02031 (v3, 1576422 bytes, StocPzetak.tex): each exit 0,
+  status ok, tex_source true; no marker after the last (16:24:21Z). Titles at their \title lines:
+  2005.12306 L51 lognormal peak; 2105.01659 L27 non-Gaussianity and induced GW background; 2111.15280
+  L149 statistics of coarse-grained fields in stochastic inflation; 2012.02031 L62 power spectrum in
+  stochastic inflation. Nothing in the store is run or compiled (.sty/.bst files are data).
+
+Entry b65-3 (2026-12-02T16:31Z): manifest; prediction of the ingest.
+- Four rows added to kb/manifests/arxiv_additions.tsv (group G20, priority 2, decision 0075);
+  kb/tests/test_meta_papers.py counts 91 rows, 775 papers; the test passes.
+- P-I1 (ingest of the four ids with --remap-claims, equation tags, vectors, vector check; the command of
+  kb-20261202-105443-7468e23 with tracks/kb/lead_b65/ids/new4.txt): all four parse "ok" (each has one
+  main .tex; 2111.15280 and 2012.02031 \input newcommands.tex, which the parser must follow or ignore
+  without failing); no claim row changes (no claim is on these papers yet); vector check clean.
+  Refuted by a "review" or "failed" parse, a changed claim row, or a vector check defect.
