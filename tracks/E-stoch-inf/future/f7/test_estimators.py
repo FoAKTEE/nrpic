@@ -403,14 +403,157 @@ def figure(out_dir, res):
     fs.save(fig, os.path.join(out_dir, "fig_f7_tests"))
 
 
+# ------------------------------------------------------------------------------------------------ follow-up (entry 2)
+def t2b_null(tab, seed0, nseeds):
+    N = 128
+    sb = bs.ScalarBispectrum(N, EDGES128)
+    g0 = sb.g
+    P = g0.power_from_table(tab)
+    var = float(np.sum(P * g0.wt) / N ** 3)
+    sb.set_power(P / var * SIG_T ** 2)
+    vals, ones = [], []
+    for s_i in range(seed0, seed0 + nseeds):
+        rng = np.random.default_rng(20261202 + s_i)
+        g = SIG_T * bs.gaussian_field(g0, P / var, rng)
+        r = measure_all(sb, g)
+        vals.append(5.0 / 3.0 * r["all"])
+        ones.append(r["fnl_1pt"])
+    return np.array(vals), np.array(ones)
+
+
+def t10b_scan(seeds):
+    N = 64
+    edges = [1.0, 3.0, 5.5, 9.0, 16.0001]
+    te = bs.TensorEstimators(N, edges)
+    g = te.g
+    Pt = np.where((g.k2 > 0) & (g.k2 <= 256), np.where(g.k2 > 0, g.k2, 1.0) ** -1.5, 0.0)
+    cfgs = te.cfg_hhh
+    rng0 = np.random.default_rng(91)
+    h0 = bs.half_to_real(bs.gaussian_tt(g, Pt, rng0), N)
+    q0 = bs.half_to_real(bs.matrix_square_tt(g, h0), N)
+    c1 = 0.3 * math.sqrt(sum(np.mean(h0[c] ** 2) for c in bs.COMP)) / math.sqrt(sum(np.mean(q0[c] ** 2) for c in bs.COMP))
+    cs = [0.25, 0.5, 1.0, 2.0]
+    tmpl, odd = [], {c: [] for c in cs}
+    for s in range(2 * seeds):
+        rng = np.random.default_rng(5000 + s)          # the seeds of T10: set A = template, set B = planted
+        Hh = bs.gaussian_tt(g, Pt, rng)
+        Qh = bs.matrix_square_tt(g, bs.half_to_real(Hh, N))
+        Hf, Qf = te.filt_tensor(Hh), te.filt_tensor(Qh)
+        if s < seeds:
+            r = [te.hhh(Qf, Hf, Hf), te.hhh(Hf, Qf, Hf), te.hhh(Hf, Hf, Qf)]
+            tmpl.append([r[0][c] + r[1][c] + r[2][c] for c in cfgs])
+        else:
+            for cm in cs:
+                cval = cm * c1
+                Fp = [{k: Hf[b][k] + cval * Qf[b][k] for k in bs.COMP} for b in range(len(Hf))]
+                Fm = [{k: Hf[b][k] - cval * Qf[b][k] for k in bs.COMP} for b in range(len(Hf))]
+                mp, mm = te.hhh(Fp), te.hhh(Fm)
+                odd[cm].append([0.5 * (mp[c] - mm[c]) for c in cfgs])
+    T = np.array(tmpl).mean(0)
+    keep = np.abs(T) > 1e-6 * np.abs(T).max()
+    T = T[keep]
+    var = np.array(odd[1.0])[:, keep].var(0, ddof=1)
+    out = dict(c1=c1, cs=cs)
+    for cm in cs:
+        arr = np.array(odd[cm])[:, keep]
+        ch = (arr * T / var).sum(1) / (T * T / var).sum() / (cm * c1)
+        out[str(cm)] = dict(response_over_c=float(ch.mean()), se=float(ch.std(ddof=1) / math.sqrt(seeds)))
+    # one kappa from the four points: response/c = 1 + kappa (c/c1)^2, weighted least squares in two parameters
+    x = np.array([cm ** 2 for cm in cs])
+    y = np.array([out[str(cm)]["response_over_c"] for cm in cs])
+    e = np.array([out[str(cm)]["se"] for cm in cs])
+    A = np.vstack([np.ones_like(x), x]).T
+    W = np.diag(1 / e ** 2)
+    cov = np.linalg.inv(A.T @ W @ A)
+    coef = cov @ A.T @ W @ y
+    out["fit"] = dict(a0=float(coef[0]), kappa=float(coef[1]), a0_se=float(math.sqrt(cov[0, 0])),
+                      kappa_se=float(math.sqrt(cov[1, 1])), chi2=float(np.sum(((A @ coef - y) / e) ** 2)), dof=len(cs) - 2)
+    return out
+
+
+def followup(a):
+    res = {}
+    tab = np.load(os.path.join(a.first_run, "spectrum_table.npy"))
+    first = json.load(open(os.path.join(a.first_run, "tests.json")))
+    log("T2b")
+    v, o = t2b_null(tab, 16, 48)
+    # the 16 first null maps: unpaired combined estimates are in the first run only as means; recompute them here
+    v16, o16 = t2b_null(tab, 0, 16)
+    allv = np.concatenate([v16, v])
+    res["T2b"] = dict(new48=dict(mean=float(v.mean()), se=float(v.std(ddof=1) / math.sqrt(v.size))),
+                      first16_recomputed=dict(mean=float(v16.mean()), se=float(v16.std(ddof=1) / 4.0)),
+                      all64=dict(mean=float(allv.mean()), se=float(allv.std(ddof=1) / 8.0), sd=float(allv.std(ddof=1))),
+                      onepoint_all64=dict(mean=float(np.concatenate([o16, o]).mean()),
+                                          sd=float(np.concatenate([o16, o]).std(ddof=1))),
+                      first_run_unpaired_mean=first["scalar"]["T_f0.0"]["all"]["unpaired_mean"])
+    log("T2b", res["T2b"]["all64"])
+    log("T9b")
+    t9 = t9_mixed(64)
+    d = (np.array(t9["c_c1"]["per_map"]) - np.array(t9["c_0"]["per_map"])) / t9["c1"]
+    c0 = np.array(t9["c_0"]["per_map"]) / t9["c1"]
+    res["T9b"] = dict(n_maps=64, planted_response=dict(mean=float(d.mean()), se=float(d.std(ddof=1) / 8.0)),
+                      null=dict(mean=float(c0.mean()), se=float(c0.std(ddof=1) / 8.0)),
+                      template_vs_mc_median=float(np.median(t9["template_vs_mc_ratio"])),
+                      template_vs_mc=t9["template_vs_mc_ratio"], template_vs_mc_se=t9["template_vs_mc_ratio_se"])
+    log("T9b", res["T9b"]["planted_response"])
+    log("T10b")
+    res["T10b"] = t10b_scan(16)
+    log("T10b", res["T10b"]["fit"])
+    json.dump(res, open(os.path.join(a.out, "followup.json"), "w"), indent=1)
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import figstyle as fs
+    fs.use_style()
+    fig, ax = plt.subplots(1, 3, figsize=(fs.FULL_WIDTH, 2.8))
+    a0 = ax[0]
+    a0.hist(allv, bins=16, color=fs.PAL["blue"], alpha=0.7, label="64 null maps")
+    a0.axvline(0.0, **fs.GUIDE)
+    a0.axvline(allv.mean(), color=fs.PAL["red"], lw=1.2, label=f"mean {allv.mean():.2f} +- {allv.std(ddof=1) / 8:.2f}")
+    a0.set_xlabel(r"$\hat f_{\rm NL}$ (unpaired, Gaussian maps)")
+    a0.set_ylabel("maps")
+    a0.set_title("(a) T2b null", fontsize=9)
+    a0.legend(fontsize=6)
+    a1 = ax[1]
+    r = np.array(res["T9b"]["template_vs_mc"])
+    e = np.array(res["T9b"]["template_vs_mc_se"])
+    a1.errorbar(np.arange(r.size), r, yerr=e, fmt="o", ms=3, color=fs.PAL["green"], capsize=0)
+    a1.axhline(1.0, **fs.GUIDE)
+    a1.set_ylim(0.5, 1.5)
+    a1.set_xlabel("configuration index")
+    a1.set_ylabel("MC mean / Heron template")
+    a1.set_title(f"(b) T9b mixed, response {res['T9b']['planted_response']['mean']:.4f}"
+                 f" +- {res['T9b']['planted_response']['se']:.4f}", fontsize=8)
+    a2 = ax[2]
+    cs = res["T10b"]["cs"]
+    y = [res["T10b"][str(c)]["response_over_c"] for c in cs]
+    e = [res["T10b"][str(c)]["se"] for c in cs]
+    a2.errorbar(cs, y, yerr=e, fmt="o", color=fs.PAL["red"], capsize=2, label="odd part / c")
+    f = res["T10b"]["fit"]
+    xx = np.linspace(0, 2.1, 50)
+    a2.plot(xx, f["a0"] + f["kappa"] * xx ** 2, **fs.GUIDE, label=rf"$1+\kappa c^2$, $\kappa$={f['kappa']:.3f}")
+    a2.set_xlabel(r"$c/c_1$")
+    a2.set_ylabel(r"response / ($c R_1$)")
+    a2.set_title("(c) T10b tensor linearity", fontsize=9)
+    a2.legend(fontsize=6)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, "fig_f7_followup"))
+    log("done")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
-    ap.add_argument("--spec-dir", required=True)
+    ap.add_argument("--spec-dir")
     ap.add_argument("--seeds", type=int, default=16)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--followup", action="store_true", help="T2b, T9b, T10b of journal entry 2")
+    ap.add_argument("--first-run", help="output directory of the first test run (spectrum_table.npy, tests.json)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.followup:
+        followup(a)
+        return
     res = {}
     log("T1")
     res["T1"] = t1_bruteforce()
