@@ -45,12 +45,28 @@ def orbit_from_extrema(t, s, t0=5.0):
                 alt[-1] = e
             continue
         alt.append(e)
+    # maxima at the ends of the record (after the gauge settling, 15 M, and at the last sample)
+    # are taken as the largest separation in the stretch before the first or after the last
+    # minimum; flagged "edge" when that largest value sits at the window's end (a lower bound).
+    t15 = t >= 15.0
+    if alt and alt[0][2] == "min":
+        k = t15 & (t <= alt[0][0])
+        if k.any():
+            j = int(np.argmax(s[k]))
+            alt.insert(0, (float(t[k][j]), float(s[k][j]), "max-edge" if j in (0, k.sum() - 1) else "max"))
+    if alt and alt[-1][2] == "min":
+        k = t >= alt[-1][0]
+        j = int(np.argmax(s[k]))
+        alt.append((float(t[k][j]), float(s[k][j]), "max-edge" if j >= k.sum() - 5 else "max"))
+    alt = [(a, b, "max" if c == "max" else c) for a, b, c in alt]
     rows = []
     for p, q in zip(alt[:-1], alt[1:]):
-        smax = p[1] if p[2] == "max" else q[1]
+        smax = p[1] if p[2] != "min" else q[1]
         smin = p[1] if p[2] == "min" else q[1]
+        edge = "max-edge" in (p[2], q[2])
         rows.append({"t_from": p[0], "t_to": q[0], "s_max": smax, "s_min": smin,
-                     "e_x": (smax - smin) / (smax + smin), "a_x": 0.5 * (smax + smin)})
+                     "e_x": (smax - smin) / (smax + smin), "a_x": 0.5 * (smax + smin),
+                     "max_at_edge_lower_bound": edge})
     return alt, rows
 
 
@@ -159,7 +175,7 @@ def main():
         print(n)
         for r in o["half_orbits"]:
             print(f"  {r['t_from']:7.2f}-{r['t_to']:7.2f}  smax {r['s_max']:.3f} smin {r['s_min']:.3f}"
-                  f"  e_x {r['e_x']:.3f}  a_x {r['a_x']:.3f}")
+                  f"  e_x {r['e_x']:.3f}  a_x {r['a_x']:.3f}  edge {r['max_at_edge_lower_bound']}")
 
     fs.use_style()
     fig, ax = plt.subplots(2, 2, figsize=(11, 7.2), sharex=True)
@@ -168,7 +184,8 @@ def main():
         t, s, _, _ = tr[n]
         ax[0, 0].plot(t, s, color=col[n], lw=1.0, ls="--" if n == "R12x" else "-", label=LAB[n])
         for e in res["orbit_extrema"][n]["extrema"]:
-            ax[0, 0].plot(e[0], e[1], "v" if e[2] == "min" else "^", color=col[n], ms=4)
+            ax[0, 0].plot(e[0], e[1], "v" if e[2] == "min" else ("^" if e[2] == "max" else ">"),
+                          color=col[n], ms=5)
         d = el[n]
         ax[1, 0].plot(d["t"], d["e"], color=col[n], lw=0.9, ls="--" if n == "R12x" else "-")
         for r in res["orbit_extrema"][n]["half_orbits"]:
