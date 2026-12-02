@@ -532,3 +532,24 @@ propagation: correlation >= 0.95 and ratio within [0.85, 1.15] at t = 0.54, 1.03
 2.01 (the reference is 6e-13 to 6e-14 there; later it nears the rounding floor).
 Refuted: a remainder of 5 per cent or more of the run without the option (N16: 8.9e-12
 at t = 1.52, 2.47e-12 at t = 2.01) at t = 1.52 or 2.01.
+
+## Entry 10 (2026-12-01 22:59 PST): the example deck, both sectors at once (prediction)
+
+No test so far has run the option with the scalar and the tensor kicks together, and the
+example deck of READY (`problems/scalar/usr_stochastic_consistent.athinput`) has not been
+run at all. One pair with the final processor build: the example deck and its twin
+without the option (`usr_stochastic_tensor.athinput`), to t = 1.26, a dump every 0.1
+(`k2_example.py`). One run, not a pair of signs: M then holds its first-order part (the
+discretisation error of the first-order kicks; in the scalar pair the odd part of M is
+2.7e-12 to 4.9e-12 with and without the option), the second-order parts and the cross
+terms.
+
+Prediction: both runs end with status 0 and finite fields. rms M with the option over rms
+M without: between 0.2 and 0.6 at t = 0.5 and between 0.1 and 0.45 at t = 1.0 (estimate
+from the separate sectors: about 5e-12 against 1.4e-11 at t = 0.5 and 4.3e-12 against
+2.0e-11 at t = 1.0; the first-order part 4e-12 is what limits the ratio). The first-order
+fields differ by less than 1e-6 of their perturbation (phi and gt_xy); K and chi differ
+by more, as second-order scalars against a first-order perturbation, below 1e-3.
+Refuted: a ratio of 0.8 or more at t = 0.5 or t = 1.0 (the option does nothing when both
+sectors run), a stop, a field that is not finite, or phi or gt_xy changed by 1e-4 or
+more.
