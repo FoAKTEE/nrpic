@@ -337,7 +337,7 @@ injected modes 2e-16 of the variance; skewness 0.035; table twin check 5.6e-11. 
 Open at the end of this package: the source of box R's velocity error near the kink (entries 8, 10, 11), the source of
 the momentum residual (entry 12), phi0 and STOLAS's stop time (kb), the card entries (CARDS.md, not queued).
 
-## Entry 14 (2026-12-02 17:47 UTC, lead of E, batch 66): box R retest on the table-repair build; prediction before the run
+## Entry 14 (2026-12-02 17:38 UTC, lead of E, batch 66): box R retest on the table-repair build; prediction before the run
 
 Decision 0075 items 5 and 7, decision 0076 item 1, and the batch-66 task: is the box-R paired deviation at the lowest
 shell (|n|^2 = 1: 3.485e-2 at cfl 0.05, 2.571e-2 at cfl 0.025, ratio 1.36; reading A, E-20261202-114333-6e20365) caused

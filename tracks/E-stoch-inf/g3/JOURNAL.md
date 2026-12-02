@@ -684,3 +684,33 @@ P24-4 Extrapolated to vanishing spacing with the p of P24-3, the mesh-dependent 
       lies between -0.1e-3 and +0.7e-3. This number is reported, not judged: it is one input of step 3 of OPEN.md.
 What would make the set uninformative: a 192^3 member that stops (guard, memory) or a seed whose 128^3 member here
 differs from the baseline's dump (none is rerun; the pairing rests on equal decks and build).
+
+## entry-25 (2026-12-02 17:42 UTC, lead of E, batch 66): q0152 and q0153 read against entry 24 (two of three meshes complete)
+
+q0152 E-g3-mesh160 (run E-20261202-132526-884d9fe, job 6082 COMPLETED 30 min 26 s, 0.51 card-hours; closed, 83 files,
+19.7 GB) and q0153 E-g3-mesh192a (run E-20261202-133728-43736bf, job 6084 COMPLETED 41 min 43 s, 0.70 card-hours;
+closed, 57 files, 22.4 GB). q0154 E-g3-mesh192b (seeds 2-3 at 192^3, run E-20261202-145133-438f4f2, job 6087) was
+still running at this read. Reader `g3/mesh_read.py` (the fresh verifier's map and lattice sum, unchanged), run
+E-20261202-173732-bd01ef2, figure `fig_mesh_read.png` looked at (E against 1/N^2, four seeds, the 192^3 points of seeds
+0-1). E = pair mean of var(zeta)/own lattice sum - 1:
+| seed | 128^3 | 160^3 | 192^3 |
+|---|---|---|---|
+| 0 | 2.713e-3 | 2.162e-3 | 2.019e-3 |
+| 1 | 4.087e-3 | 3.540e-3 | 3.398e-3 |
+| 2 | 3.997e-3 | 3.454e-3 | (q0154) |
+| 3 | 3.614e-3 | 3.069e-3 | (q0154) |
+- P24-1 HOLDS: the 128 -> 160 change is -5.47e-4, -5.43e-4, -5.45e-4 for seeds 1-3 (seed 0: -5.51e-4, the verifier's
+  value), all inside [-7.2e-4, -3.9e-4]; seed-independent to 1.4 per cent although E itself differs by 1.4e-3 between seeds.
+- P24-2 HOLDS as written (E(192) of seed 0 = 2.019e-3 inside [1.70e-3, 2.10e-3]; same sign, 0.26 of the first step);
+  the point band "1.86e-3 (p = 2) to 2.00e-3 (p = 5)" was missed by 1 per cent because p is 5.5.
+- P24-3 HOLDS on the two seeds that have three meshes: p = 5.540 (seed 0), 5.543 (seed 1), 5.54 for their mean;
+  inside [2, 6]. Not complete (seeds 2-3 at 192^3 pending).
+- P24-4 (reported, not judged): with p = 5.54 the mesh-dependent part of the 128^3 excess is 7.7e-4 (seeds 0-1), 4 per
+  cent below the predicted [0.8e-3, 1.6e-3]; the 128-pair mean excess (1.51e-3, verifier) minus it is 0.74e-3, just
+  above the predicted [-0.1e-3, +0.7e-3]. Two seeds only: not a result.
+- What this does to criterion (V) of G3, stated only from what the third mesh cannot overturn: on all four seeds the
+  excess of the 128^3 box variance over its own lattice sum falls by 5.45e-4 +- 0.02e-4 when the spacing shrinks by
+  1.25 at fixed random numbers, 36 per cent of the 128-pair mean excess. The 128^3 excess of (V) is therefore not a
+  property of the continuum system at that size; (V) stays failed as written and no statement of agreement or
+  disagreement follows. What q0154 decides: the order and the extrapolated remainder (0.74e-3 on seeds 0-1).
+- Card-hours of the two entries: 1.21.

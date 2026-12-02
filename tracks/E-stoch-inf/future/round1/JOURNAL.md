@@ -127,7 +127,7 @@ Read with f1pair.py and f1pair_fig.py at the last dump, the same as entry 4.
 - (c) On the shells below both crossovers, Q at 256^3 equals Q at 128^3 within 0.5 (the induced part is resolved).
 Refuted by |n|_x moving by less than a factor 1.3 (the low Q would then not be the leak) or by (c) failing.
 
-## entry-6 (2026-12-02 17:45 UTC, lead of E, batch 66): the 256^3 pair rewritten as a SIGN PAIR (before entry)
+## entry-6 (2026-12-02 17:23 UTC, lead of E, batch 66): the 256^3 pair rewritten as a SIGN PAIR (before entry)
 
 Decision 0074 items 4(c) and 5(b): the 256^3 members run as a sign pair with the metric and the traceless curvature in
 their dumps; the amplitude pair of entry 5 (s = 1, 1/2) is withdrawn unrun and entry 5 is superseded by this entry.

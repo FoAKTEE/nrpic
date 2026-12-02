@@ -125,7 +125,7 @@ before the run: (Q3a) for F6A1, column 3 against column 5 within 2 per cent at e
 linear per-shell power within 2 per cent for |n|^2 <= 1024. Refuted above 5 per cent before N* + 4. The other
 predictions of entry 2 stand as written.
 
-## entry-5 (2026-12-02 17:50 UTC, lead of E, batch 66): q0150 and q0151 closed and read against entries 1, 2 and 4
+## entry-5 (2026-12-02 17:40 UTC, lead of E, batch 66): q0150 and q0151 closed and read against entries 1, 2 and 4
 
 **q0150 E-t128-mech** (run E-20261202-114518-fbd2538, job 6077 COMPLETED in 11 min 22 s, 0.19 card-hours; closed, 124
 files, 14.2 GB). Read with mech.py (run E-20261202-173212-4c7b890; the first read E-20261202-173050-1357b6d FAILED on
