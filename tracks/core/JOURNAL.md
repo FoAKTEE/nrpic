@@ -4419,3 +4419,31 @@ the two differences (1.73 and 1.22, dominated by the top shells) gives 0.12 and 
 [JUDGEMENT: the model is rough for Q_1; the measured fraction is of the order expected for two
 rounding realisations of one size]. These numbers are not part of the rule of 0067 item 2; the
 outcome stays (b).
+
+### KEEP_RST (decision 0067 item 3(a)) and prediction KR (06:45Z), before the registered tests
+
+`scripts/submit_chain.sh` gets the retention option as 0067 item 3(a) words it, without a change
+of the usage text at the top (not mine; proposed to orch): `KEEP_RST=n` (whole number >= 2, so
+that a broken newest file can fall back to the next-newest), given at start and written to
+`chain/config.sh` only when set; after a segment that ended normally (CONTINUE or DONE; never
+after TERM, an outside kill or a failure) `prune_restarts` keeps the n newest `*.rst` of
+`$RUNDIR/rst` (order of `newest_restart`: modification time, ties by name) and those named in
+`KEEP_RST_LIST` (names `<base>.NNNNN.rst` or file numbers), and removes the others with their
+companions `.prt`, `.prt.nwt`, `.sf`, `.amr` (the suffixes `outputs/restart.cpp` and
+`particles/nrpic_io.cpp` write) by literal names with `rm -f -- "$path"`; regular files only,
+`rst/` only (find -mindepth 1 -maxdepth 1), nothing when `rst` is a link or RUNDIR is empty,
+"/" or relative; `*.rst.bad` kept; one events.log line per pruning. A job unsets both names
+before sourcing `config.sh`, so the environment of a job never switches it on. Start refuses
+KEEP_RST < 2 or not a number, KEEP_RST_LIST without KEEP_RST, list entries outside
+[A-Za-z0-9._-] or with a directory. Developed and tried in `scratch/core/tmp/keep_rst/` (a copy,
+not registered: development); there two deliberate defects (an unquoted `rm`, no unset before
+`config.sh`) made checks E, G and A1 fail, so the test can fail.
+
+Prediction KR: `scripts/tests/test_keep_rst.py --base 7a8da8c8` (the script before the option
+read from git) gives TEST PASS with all 30 checks held (A0 absent: the new script equals the old
+in statuses, jobs, files after every job, config.sh, events.log and --status; A1 environment
+ignored; B newest three; C list; D broken newest falls back to the next-newest, which exists;
+E decoys outside and inside rst/ untouched, '*' and space names removed by literal name; F
+seven refusals; G the functions under set -u with RUNDIR unset/empty/"/"/relative remove
+nothing). `scripts/tests/test_submit_chain.py` on the new script: TEST PASS as before (its 34
+expectations). Refuted by any check failing.
