@@ -2322,3 +2322,10 @@ Decks `binary_conv/inputs/bin_m24r12.athinput` (max_nmb_per_rank 3000) and `bin_
 MeshBlocks for bin_m24r12 (the tree model's start value, F-20261202-092828-b92eb14) and between
 1200 and 1744 for bin_m16r12 (fewer than bin_m16's 1744). Refuted by any other m/24 count or an
 m/16 count outside that range.
+
+### Outcome P60-3 (F-20261202-093606-f5a1485)
+
+`athena -m`: bin_m24r12 1966 MeshBlocks (208 on level 10), bin_m16r12 1674 (160 on level 10).
+P60-3 MET (1966 = the model; 1674 inside 1200-1744). Both fit one card. Cost to 30 M at the
+measured rates [JUDGEMENT on the mean tree]: bin_m24r12 5.6-6.0 card-hours (768 cycles per M, about
+2040 blocks), bin_m16r12 about 3 card-hours (512 cycles per M, about 1650 blocks); together about 9.

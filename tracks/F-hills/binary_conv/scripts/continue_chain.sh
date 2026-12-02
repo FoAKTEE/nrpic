@@ -86,6 +86,7 @@ case $mstatus in
 esac
 [[ -n $deck && -f $deck ]] || die "deck '$deck' of the manifest's command not found"
 
+unset KEEP_RST KEEP_RST_LIST   # retention only as the chain recorded it
 # shellcheck source=/dev/null
 source "$C/config.sh" || die "cannot read $C/config.sh"
 [[ ${JOB_NAME:-} == "$run" ]] || die "JOB_NAME in config.sh is '${JOB_NAME:-}', not the run id"
@@ -128,8 +129,14 @@ echo "  exe $EXE_SRC (sha256 ${exe_sha:0:12}) as $PROC_NAME; deck $deck; extra a
 cmdline=(env "PROC_NAME=$PROC_NAME" "JOB_NAME=$JOB_NAME" "MAX_SEGMENTS=$maxseg" "ATHENA_EXE=$EXE_SRC"
          "ATHENA_WALL=$ATHENA_WALL" "SLURM_TIME=$SLURM_TIME" "CPUS=$CPUS" "PARTITION=$PARTITION"
          "SLURM_EXTRA=$SLURM_EXTRA" "CHECK_CMD=$CHECK_CMD" "MAX_OUTSIDE_KILLS=${MAX_OUTSIDE_KILLS:-2}"
-         "MAX_TERM_IN_A_ROW=${MAX_TERM_IN_A_ROW:-20}"
-         "$chain_script" "$RUNDIR" "$deck" "${args[@]}")
+         "MAX_TERM_IN_A_ROW=${MAX_TERM_IN_A_ROW:-20}")
+# retention of restart files (decision 0070 item 3): the chain script rewrites chain/config.sh from
+# its environment, so KEEP_RST and KEEP_RST_LIST of the chain's own config.sh are passed on; a chain
+# started without retention keeps every file as before
+if [[ -n ${KEEP_RST:-} ]]; then
+  cmdline+=("KEEP_RST=$KEEP_RST" "KEEP_RST_LIST=${KEEP_RST_LIST:-}")
+fi
+cmdline+=("$chain_script" "$RUNDIR" "$deck" "${args[@]}")
 if (( dry )); then
   printf '  dry run, would run:'; printf ' %q' "${cmdline[@]}"; echo
   exit 0

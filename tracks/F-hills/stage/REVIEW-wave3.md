@@ -531,3 +531,25 @@ readers written before their outputs were seen (predictions P56, P56-4, D56 in J
   Newton/EIH references (F-20261202-055400-1b90d16, figure read; a first attempt
   F-20261202-055350-fe02508 failed on a t_eval outside the span and stays on record) do not give
   the runs' own fates; PHASE_PLAN option (c) withdrawn in that form (PHASE_PLAN section 5).
+
+## Batch 60 (2026-12-02, lead): no helper package; the m/24 entry checked before entering
+
+No helper session finished since batch 56. What the lead checked, each reader registered and its
+prediction written first (P60-0, P60-0e, P60-1, P60-2, P60-3 in JOURNAL batch 60); figures read:
+- WRONG (own estimate of batch 56, PHASE_PLAN section 2): the m/24 pair alone was costed at 13-18
+  card-hours with "10-20 per cent more blocks". `athena -m` gives 4248 MeshBlocks at t = 0
+  (F-20261202-092437-2f2e1f5), 2.4 times bin_m12; it does not fit one card and would cost 29-32
+  card-hours. The batch-56 estimate was never tested before it was written into the ruling's
+  request; a start tree would have shown it in a minute. PHASE_PLAN section 6 corrects it.
+- CONFIRMED: the tree model is exact against `athena -m` at t = 0 on three decks (4248, 1966; and
+  BC-0's earlier cases), and within -7.5 to +7.8 per cent of the segment-end counts of the m/16
+  chains (F-20261202-092257-718e8f9; the 3-per-cent bound of P60-0a was too tight).
+- CONFIRMED: card memory is set by max_nmb_per_rank, not by the blocks in use (58589 MiB at 2400
+  slots in all six chains of 2400; 78787-78789 MiB at 3000).
+- CONFIRMED from source: the initial data of every member are the same closed form (no elliptic
+  solve), and the horizon masses at t = 0 agree to 5e-6 between m/12 and m/16
+  (F-20261202-093453-5ee7ea6); m/8 differs by 1.7e-3 (P60-2a refuted for m/8).
+- NOT CONFIRMED (waits): q0129 at 125.12 M (job 6067 pending): P46-1, P46-2's 130-M clause, P46-3,
+  D56-3's 140-M clause. The m/12 rows after 21 M in b60_pair_start come from it while it runs.
+- Defect fixed in this session: b60_pair_start's first pass read no horizon masses (column name);
+  rerun, both runs on record.

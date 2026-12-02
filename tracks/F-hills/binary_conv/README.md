@@ -62,6 +62,8 @@ differs by 0.06-0.38 M (verifier run F-20261125-175931-32701e4). Figures (read):
 | Path | What |
 |---|---|
 | `inputs/bin_m8.athinput`, `bin_m12.athinput`, `bin_m16.athinput` | P1's `<problem>` without the heavy hole (same masses, positions, momenta, gauge); mesh R8 / R12 / R16n on +-128 (JOURNAL BC-0); tlim 100 |
+| `inputs/bin_m24.athinput` | batch 60: bin_m12 with 11 levels (members m/24), finder grid 17/16, tlim 80; NOT runnable on one card: 4248 MeshBlocks at t = 0 (`athena -m`, F-20261202-092437-2f2e1f5) against about 3000 slots; not entered |
+| `inputs/bin_m24r12.athinput`, `bin_m16r12.athinput` | batch 60: m/24 (3000 slots) and m/16 with puncture_radius 1.2 m, tlim 30; start trees 1966 and 1674 (F-20261202-093606-f5a1485); PROPOSED to orch (outbox b60-m24-does-not-fit), not entered |
 | `inputs/p1b_R16n.athinput`, `p1b_R12.athinput` | P1b candidates: P1's input with the members at m/16 (11 levels) or m/12 (root 96^3), 3000 slots; written by `scripts/make_p1b.py`; not submitted |
 | `scripts/athena_keep_trackers_bc.sh` | chain executable: keeps tracker files across restarts, runs `bc-ak05-gpu`, a byte copy of release core-v0.5's card build (`scratch/F-hills/tmp/binary_conv/exe/`, sha256 2512c8d5...61ea4; do not delete it while a chain of this package runs) |
 | `scripts/tree_cost.py`, `scripts/mesh_check.sh`, `scripts/p1b_mesh.sh` | MeshBlock trees (g2mesh `tree3.py`) along the Newtonian tracks, card cost; `athena -m` start trees |

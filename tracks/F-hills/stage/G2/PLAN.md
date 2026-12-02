@@ -158,3 +158,43 @@ PHASE_PLAN.md; about 22 card-hours left after q0129 ends):
    full checksum pass (C6).
 Sum of the card items 1, 3, 4 within the allotment: 17-31 against about 22; the passage's second
 mesh and the gauge leg do not fit without a new allotment.
+
+## 8. State after batch 60 (2026-12-02, lead), written after the readings it reports
+
+Ruling 0069 item 4: (a) the pair alone at m/24 to 80 M first, before the clump items; (b) no gauge
+leg of the pair alone decided before (a) is read; (c) if m/24 does not agree with m/16 to the stated
+phase bound, the track reports that the passage cannot be resolved within its allotment.
+
+- Item 1 of section 7 (option (d)) CANNOT RUN AS APPROVED [VERIFIED]: `bin_m24.athinput` needs 4248
+  MeshBlocks at t = 0 (`athena -m`, F-20261202-092437-2f2e1f5) and 4300-4600 along the measured
+  track and sweep (F-20261202-092257-718e8f9) against about 3000 slots on one card (78787 MiB at
+  3000 slots). With the deck's refined regions (16^3 blocks, finest region 1.8 m about each member)
+  no member finer than m/16 fits (m/18 3828, m/20 4304; F-20261202-092828-b92eb14). Had it fitted:
+  29-32 card-hours to 80 M, not 13-18.
+- So, per 0069 item 4(c): the passage at D = 1.23 cannot be resolved within the allotment on the
+  family it was run on. Nothing was entered. The orchestrator is asked (outbox
+  b60-m24-does-not-fit) between: (a) two short members on a smaller-region family (puncture_radius
+  1.2 m) to 30 M, `bin_m16r12` about 3 and `bin_m24r12` 5.6-6.0 card-hours (decks start-tested:
+  1674 and 1966 MeshBlocks, F-20261202-093606-f5a1485), recommended; (b) bin_m24r12 to 80 M, 15-16;
+  (c) a two-card member, beyond the allotment; (d) end the D = 1.23 passage as a G2 item now.
+- The phase bound is fixed (JOURNAL P60-1): 5 deg in pair phase at every time to 80 M, 0.15 M in
+  separation, 2 M and 0.15 M in the time and depth of the first minimum.
+- The m/12 - m/16 difference is not in the initial data (same closed form; horizon masses equal to
+  5e-6 at t = 0; F-20261202-093453-5ee7ea6); it grows from 5-10 M on as a drift of the pair's
+  osculating energy (da 0.16 M and de 0.05 at 30 M), so a finer member read to 30 M already
+  measures it.
+- 4.1b (q0129, pair alone at m/12 to 140 M): at 125.12 M, job 6067 pending; judged when it ends.
+
+What G2 still lacks, item by item (CHECKLIST ids; card-hours [JUDGEMENT]; about 22 left after q0129):
+1. C2 mesh leg: an admissible second mesh for the pair: waits for the orchestrator's choice among
+   (a)-(d) above; (a) costs about 9, (a) continued to 80 M about 19-21 in all.
+2. C2 gauge leg: nothing decided before item 1 is read (0069 item 4(b)).
+3. C2 particle-number leg, C4, C8 (clump alone, `clump_alone/DESIGN.md`): deck, processor smoke test,
+   2-4 card-hours on core-v0.12 (or the release of the clump decks); after item 1 by the ruling's
+   order unless the orchestrator chooses (d).
+4. C9 (first clump passage): 2-9 card-hours after item 3.
+5. C7 as amended: FAIL as it stands; judged again after item 1.
+6. Finder at 200 M on the finer grid (G46-2): processors, about 85 GB resident per case.
+7. Package items without cards: C10, C11-C13, note v3 (C17), a fresh verifier (C18), EVIDENCE.md,
+   OPEN.md, STAGE_REPORT.md, the full checksum pass (C6).
+Sum of card items 1 (option a), 3, 4: 13-22 against about 22; with (a) continued to 80 M, 23-34.

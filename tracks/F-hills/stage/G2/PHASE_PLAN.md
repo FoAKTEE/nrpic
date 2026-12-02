@@ -148,3 +148,29 @@ needs. So (c) in this form cannot judge NR fates and is withdrawn as the next st
 calibrated map from NR data to point-mass data, which this track does not have [JUDGEMENT]. The
 order of section 4 becomes: (d) first (the m/24 pair alone to 80 M, 13-18 card-hours, after its
 deck smoke test and prediction), then the clump items; (a) only after (d) and a new allotment.
+
+## 6. Amendment, batch 60 (2026-12-02 01:40 PST): option (d) does not fit one card
+
+Ruling 0069 item 4 put (d) first. Measured on processors before any entry (JOURNAL batch 60):
+1. `binary_conv/inputs/bin_m24.athinput` (bin_m12 with 11 levels) has 4248 MeshBlocks at t = 0
+   (`athena -m`, F-20261202-092437-2f2e1f5; 1024 on the members' level, 180-504 on each coarser
+   level) and 4300-4600 along the measured m/16 track and in a sweep of separations
+   (F-20261202-092257-718e8f9). One card holds about 3000 slots (78787 MiB at 3000 slots, ten chains
+   of this owner). Section 2's "10-20 per cent more blocks" was wrong by a factor of about 2: the
+   finest region about each member is 1.8 m at every level, so one more level multiplies the blocks
+   of the levels near the members, it does not add a thin shell.
+2. No member of the same family finer than m/16 fits (m/18 3828, m/20 4304, m/21.3 4320; 32^3 blocks
+   give the same tree in space; F-20261202-092828-b92eb14). With a finest region of 1.2 m, m/24 fits
+   (1966 at t = 0, about 2270 at worst) and m/16 too (1674; F-20261202-093606-f5a1485).
+3. Cost of (d) as approved had it fitted: 29-32 card-hours to 80 M, not 13-18.
+4. The split is not in the initial data and grows from 5-10 M as a drift of the pair's osculating
+   energy (F-20261202-093342-f81a9ba, F-20261202-093453-5ee7ea6): a member read to 30 M already
+   measures the convergence of that drift.
+5. Phase bound for any finer member, fixed before it runs (JOURNAL P60-1): 5 deg at every time to
+   80 M, 0.15 M in separation, 2 M and 0.15 M in time and depth of the first minimum.
+6. Per 0069 item 4(c): the D = 1.23 passage cannot be resolved within the allotment on the family
+   it was run on. What can be done, as asked of the orchestrator (outbox b60-m24-does-not-fit):
+   (d') two members on the 1.2-m family to 30 M, bin_m16r12 and bin_m24r12, about 9 card-hours,
+   then bin_m24r12 to 80 M (about 10 more) only if the 30-M drift converges (m/24r12 - m/16r12 below
+   0.14 of m/12 - m/16 in a); or end the passage as a G2 item and go to the clump items. Nothing is
+   entered before the answer.
