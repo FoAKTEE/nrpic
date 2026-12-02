@@ -247,3 +247,6 @@ tracks/kb/outbox/20261202T110028Z__to-orch__arxiv-403-fetch-tool-and-terms.md	20
 tracks/A-emd-pbh/outbox/20261202T112417Z__to-orch__b62-newton-mesh-spread-test.md	2026-12-02T12:19:40Z	batch 62 read; rulings in decision 0073
 tracks/A-emd-pbh/outbox/20261202T113922Z__to-orch__b62-correction-np64.md	2026-12-02T12:19:40Z	batch 62 read; rulings in decision 0073
 tracks/core/outbox/20261202T121729Z__to-orch__tracks-acf-closed-card-q0163-pending.md	2026-12-02T12:19:40Z	batch 62 read; rulings in decision 0073
+tracks/C-sidm/outbox/20261202T124935Z__to-orch__batch63-q0135-test-d-entered-mass-record.md	2026-12-02T14:09:42Z	batches 59 and 63 read; rulings in decision 0074
+tracks/E-stoch-inf/outbox/20261202T130021Z__to-orch__batch59-lead-orch.md	2026-12-02T14:09:42Z	batches 59 and 63 read; rulings in decision 0074
+tracks/core/outbox/20261202T140210Z__to-orch__tt-second-order-closed.md	2026-12-02T14:09:42Z	batches 59 and 63 read; rulings in decision 0074
