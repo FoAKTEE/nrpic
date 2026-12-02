@@ -631,3 +631,31 @@ Card queue: q0124 (RR1) ended at its segment cap after 50 min (t 0 to 166.56, 26
 found, reason 4 each: no false acceptance; prediction (i) window starts at 168.28, not yet reached); continued in place
 as q0138. q0126 and q0130 re-queued with enough segments (q0139, q0140). continue_chain.sh now tests its dispatch with
 nrpic-queue check-dispatch, as harness/RULES.md asks.
+
+## 20. Batch 56 (2026-12-01 night, lead; RR1, NB and N2 read; core's answer on the deposit steps; DISK.md)
+
+No helper packages finished since batch 49; this section checks the runs that ended against their predictions, from
+the artefacts, with readers run by me.
+
+- RR1 (q0124 + q0138, A-20261201-123639-06316f0, chain DONE, 1.05 card-hours): closed; read by A-20261202-054047-714cd8a
+  (f_read.py; finder_probe_box.py with the new --grid on peak.00007.rst, t = 180.004, header read). CONFIRMED: (i)
+  first find 169.28, (ii) ratio outside the horizon 0.514 at t = 169.59, (iii) mass 5.829, (iv) 16/8, 17/16, 32/16
+  give 6.679, 6.684, 6.682 from two start radii. Figures f_read/fig_s1l_finder.png and grid_32_16/fig_finder_probe_box.png
+  looked at. Not explained: the whole-box ratio jumps to ~1.5 near t = 187 (recorded, not a gate quantity).
+- NB (A-20261201-172403-ac06e1b) and N2 (A-20261201-182112-b4bcbab): closed (92 and 87 files checksummed). Their own
+  reader (a2_crossing.py, run inside the script) gives NB (4.863, 5.041] t_H and N2 (4.036, 4.193] t_H. CONFIRMED for N2
+  with my own reader (crossing_check.py, no shared code: forward neighbour separation and J), A-20261202-053908-7d13e37:
+  same bracket for both measures; NB's check was still reading at 21:51 (outcome in periodic_threshold JOURNAL when it
+  ends). Both figures fig_a2_crossing.png looked at; small figure defect: the y label and the right end of the x label
+  are clipped (figure layout of a2_crossing.py), not fixed this session.
+- Predictions: NB HOLDS, N2 HOLDS (mine), the checker's "below ~10 per cent" NOT MET as written (12.5 interpolated).
+- What the track does with it: "under-resolution of the peak" is VERIFIED for the Newtonian control (N2 could have
+  refuted it); not separated between particles and mesh: NP started (A-20261202-054520-4963fc5) and NM to be started,
+  predictions 21:45 written first. The GR evolution part waits for P2p (q0144); an interpretation clause for P2p after
+  core's answer (cap at the root level at P2p's density) was written before P2p runs.
+- Core's answer (0064 item 5) applied in OPEN.md: cap and particles per cell of every member; which gate results depend
+  on the steps.
+- DISK.md written from two registered readings; nothing deleted.
+- Defects found in my own records this session: three journal headings carried a planned time instead of the time
+  `date` printed; corrected in separate commits. OPEN.md first said (b) "met"; corrected to "partly" (P0L6's files are
+  from a chain continued under v0.6, decision 0055 item 3).
