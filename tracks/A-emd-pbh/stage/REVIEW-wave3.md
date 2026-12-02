@@ -662,3 +662,39 @@ the artefacts, with readers run by me.
 - Addendum 21:57: my NB check ended: the separation measure gives a2_crossing's bracket (CONFIRMED), but J inverts one
   snapshot earlier (my own J clause FAILED). WRONG as a comparison until restated: GR members were read in J, the
   Newtonian controls in the axis separation; the track restates the Newtonian crossings in J before (c) (RISKS 70).
+
+## 21. Batch 62 (2026-12-02 early morning, lead; NP and NM read; every Newtonian control in the J measure; the spread test prepared)
+
+No helper packages finished since batch 56. This section checks what ended against its predictions, with readers run
+by me, and records what the track does with each failure.
+
+- NP (A-20261202-054520-4963fc5) and NM (A-20261202-055650-2153618): closed (87 files checksummed each). Their own
+  reader a2_crossing.py gives NP (4.689, 4.863] and NM (2.445, 2.558] t_H; CONFIRMED with my reader crossing_check.py
+  (A-20261202-105640-a3215a1, which shares no code with it) in the separation measure, and in J. Figures
+  NP/a2/fig_a2_crossing.png, NM/a2/fig_a2_crossing.png, fig_NM_check.png, fig_NP0_check.png looked at.
+  WRONG (my predictions of 2026-12-01 21:45): NP was to fall in [3.95, 4.45] (particles alone cure the lateness): it did
+  not (same J bracket as N-P0). NM was to stay in [4.60, 5.10]: it crossed 32 per cent BEFORE the continuum; the reading
+  attached to its refutation clause ("the mesh alone cures most of it") is withdrawn, because NM overshoots rather than
+  converging. What the track does: both stay on record as failed; the judgement of batch 49 ("under-resolution by the
+  particle lattice and its deposit") is narrowed for Newton to the deposit and force scale (h_m), with the particle
+  spacing a limit (h_p <= 2 h_m); the cause of NM's early crossing (discreteness at h_m = h_p/4) is JUDGEMENT, untested.
+- Risk 70 (measure mismatch) CLOSED: every Newtonian control is now stated in both measures (A-20261202-105640-a3215a1,
+  A-20261202-105929-b9e7a1b; summary A-20261202-110046-9bb3966, fig_newton_measures.png looked at). Only the spherical
+  N-P0/NB move (one snapshot earlier in J, at an off-centre cell); the triaxial references N-z128, N-z, N-q128 do not, so
+  every c of S1L and S1L-q stands. NOT CONFIRMED: c_sph in the global J on both sides (the checker read the central
+  cell's J); left to the fresh reader (OPEN.md list, item 6 (iv)).
+- Found while reading [VERIFIED by reading the two scripts]: a2_invariant.py (GR) takes the minimum of J over the
+  lattice, the checker's p0l_check.py the central cell; they differ by one snapshot on N-P0. Every GR crossing of the
+  track used a2_invariant.py; the checker's c_sph is the one number read the other way.
+- RR2 (q0139, A-20261202-062750-f188241): running (segment 2 of 4, t = 297 at 03:04), not closed, not read. Its
+  in-run finder status file shows 412 searches, none accepted, every one ending at reason 4 (mean radius negative):
+  the no-false-acceptance clause will hold in the weak sense only (no trapped test reached). The crossing prediction
+  ((340, 345], 350 at the latest) is judged when it ends.
+- Two Newtonian twins of the root-capped GR source started with predictions (03:02): N64 (A-20261202-110311-b59d53d)
+  and NP64 (A-20261202-110312-33d57a0). Their outcome is in periodic_threshold/JOURNAL.md if they ended in this session,
+  else for the next lead.
+- Core's continuous spread of capped clouds (0072 item 7): members and predictions written before the executables
+  exist (JOURNAL 03:04): processors first (S0a-S0d), then P0S with its control P0C (about 1.0 card-hours, priority 2),
+  then P2pS, then RR1 with the option for (d). Nothing entered.
+- Messages acknowledged: decisions 0069 (item 5: (b) needs no rerun of P0L6), 0070, 0072; release core-v0.12; core's
+  item-14 answer (the change and its cost).
