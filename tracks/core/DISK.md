@@ -1,4 +1,86 @@
-# Disk of core under `scratch/core/` (batch 52, 2026-12-01; decision 0063 item 5)
+# Disk of core under `scratch/core/` (batch 60, 2026-12-02; batch spec 60, decisions 0064 item 7, 0069 item 6)
+
+Nothing is deleted by core; every deletion waits for the user's word (decision 0071 item 2).
+Registered reading core-20261202-101210-ce3d847 (`analysis/b60/disk_b60.py`: one `ionice -c3 nice
+-n 19 du -x --max-depth=1` over `scratch/core/`, the restart files of every directory with a
+`chain/` subdirectory, the runs since batch 52's listing with their branch from the manifests on
+`core/nrpic` and the slot branch `core/kick-order2`; figure `fig_disk_b60.png` looked at: the
+thirty largest entries, no run of the last day among them). `/data` had 5.4 TB free (95 per cent
+used) at 10:15Z.
+
+## Totals (batch 60)
+
+| What | Size |
+|---|---:|
+| all of `scratch/core/` (1901 entries) | 2.25 TB (2.08 TB at batch 52) |
+| written since batch 52's listing (2026-12-01 21:13Z): 105 run directories | 66.2 GB |
+| of which by this lead's runs (`core/nrpic` only) | 15.7 GB |
+| of which by slot 7 (`core/kick-order2`, `core/kick-order2b`: runs registered on that branch only) | 29.3 GB |
+| of which runs on both branches (merged release work of batches 52 to 58) | 21.3 GB |
+| restart files in the 35 directories with a chain | 0.343 TB |
+| freed by thinning every chain to its first and last restart file | 0.303 TB (ended DONE chains alone: 0.276 TB) |
+| `tmp/` (largest single entry) | 57.5 GB |
+
+Slot 8 (`core/tt-second-order`) has registered no run yet (no manifests on its branch).
+
+## Superseded since batch 52 (could go, the user's word first)
+
+The byte regressions whose verdict is now in a release file or a branch journal, 7.6 GB each
+(both executables' outputs of the 75 items): V12 core-20261202-091951-b9ae5d5 (this batch; line in
+`RELEASE-v0.12.md`), R12 core-20261201-211748-585fb5d and R12m core-20261202-071342-dd86d31
+(release core-v0.12 final), and slot 7's Q0 core-20261202-063803-6da0635, Q0 final
+-065741-454610c and R1 -092303-b6d2e0d (verdicts in `JOURNAL-kick-order2.md` on its branch; slot 7
+decides when its release is made): 45.9 GB together. Also superseded: T12
+core-20261201-212314-caf3ac2 (1.7 GB, scalar-field regression of the trial merge, R12m and B12m
+repeated it on the merged tree). Keep: P-h7 core-20261202-092550-28f41f3 (4.5 GB; the restart
+file `rst/` is not needed, the history is the evidence), FQ core-20261202-100149-059158f (3.2 GB;
+the evidence of the answer to Track C, its `rst/` subdirectories not needed), MF-SC
+core-20261202-093236-9b5bec9 (0.36 GB), the card check of release core-v0.12
+core-20261202-042915-2bbc068 (1.45 GB).
+
+## Thinning of ended chains (first, last and named restart files kept)
+
+No plan of core names an intermediate restart file: the row-4 fates and the C2 readings read the
+histories, horizon summaries and logs, not restart files [VERIFIED by reading
+`verify/row4/row4_fate.py` (opens `st.nrpic.hst`) and `analysis/c2_os/c2_read.py` (the horizon
+summary and `athena.log`)]. So the files to keep are the first
+and the last of each run. Directories with at least 1 GB to free:
+
+| Directory | chain/STATUS | restart files | size GB | thinning frees GB | keep |
+|---|---|---:|---:|---:|---|
+| core-20261125-180320-3dad12c | DONE | 31 | 34.4 | 32.2 | st.00000.rst, st.00030.rst |
+| core-20261124-130310-597d9ca | FAILED | 21 | 23.3 | 21.1 | st.00000.rst, st.00020.rst |
+| core-20261123-020458-dfc38d7 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261123-020454-8fec6b2 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261123-020450-7e42037 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261121-204232-f74c942 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261121-204230-3bcb118 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261121-204234-d010783 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261123-020500-9b192cd | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261123-020456-884f550 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261123-020452-e635a8e | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261121-204235-0b25077 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261121-204237-ae00ca2 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261121-204239-2be5ac2 | DONE | 16 | 17.8 | 15.5 | st.00000.rst, st.00015.rst |
+| core-20261125-225600-d2db1ed | DONE | 15 | 16.6 | 14.4 | st.00016.rst, st.00030.rst |
+| core-20261126-110234-a72e07c | DONE | 15 | 16.6 | 14.4 | st.00016.rst, st.00030.rst |
+| core-20261125-080049-dcc9ea1 | DONE | 15 | 16.6 | 14.4 | st.00016.rst, st.00030.rst |
+| core-20261126-021633-50968b9 | DONE | 15 | 16.6 | 14.4 | st.00016.rst, st.00030.rst |
+| core-20261125-131225-9591922 | - | 84 | 1.3 | 1.3 | rso.00000.rst, rso.00006.rst |
+
+Below 1 GB each (16 directories, mostly the fake-Slurm chain tests of
+`scripts/tests/`, 82 tiny restart files each): 3.9 GB
+together. The FAILED row-4 member core-20261124-130310-597d9ca stays whole until orch says whether
+its failure needs the files (it is named in the journal as the evidence of a failure).
+
+## Not changed since batch 52
+
+The classes and the largest candidates of batch 52 below stand; the open class (1.38 TB) is
+still not judged here.
+
+---
+
+# Earlier reading: batch 52 (2026-12-01; decision 0063 item 5)
 
 Nothing is deleted by core. This file names which directories are superseded and could
 go, with their sizes, for the user's decision. Sizes: `du -s --block-size=1M` of every
