@@ -62,3 +62,11 @@ column names the measurement that decides. Sources: `scope/SCOPE.md` section 8,
 | R39 The reference's own error (new, batch 49): the analysis mesh of R^{N,wave} moves it by 0.022 at a = 66 (half the step-1 residual); seed and Newtonian particle-mesh terms unmeasured | measured in part | e understated, bound X too tight | Newtonian seed-2 pair (running), Newtonian 64^3 leg (not run) | A12 R1, R2: e_ref and e_seed on Delta R |
 | R40 Interpolating a partner over a coarse dump cadence (new, batch 49): log interpolation in a over 1.0 in t gives 8 per cent at a ~ 3 where the band does not grow as a power of a (B-20261201-172707-e07b702) | measured | a false particle-number or mesh difference | compare at common dump times only (M8 with q0060: integer t) | rule in g3/step2/JOURNAL.md 09:26 |
 | R41 Seed 2 at one per cell (new, batch 49, my choice in A12): if G3-1 fails at 0.028 (A2 against S-a), the 1 ppc seed-2 pair does not stand in for 8 ppc | low [JUDGEMENT; 1e-5 at 0.014] | e_seed from the wrong sampling | A2 read before S2b is queued | rerun S2b at 8 ppc if G3-1 fails at 0.028 |
+
+## Batch 60 (2026-12-02)
+- R41 (new): the reference's realisation scatter (0.003-0.054 at a = 16-66, seed 2 against seed 1) is
+  as large as |Delta R|; if it is not common to GR and Newton (S2-b), e_seed dominates the bound.
+  Mitigation: S2a/S2b (q0158) measure it on Delta R.
+- R42 (new): the slicing difference reaches 0.044 at a = 16 (L4-b refuted); the bound at a = 16 is set
+  by the lapse condition, not by numerics.
+- R43 (new): M8 disk about 0.91 TB against 0.64 stated (orch asked); F256 only with --keep-rst 3.

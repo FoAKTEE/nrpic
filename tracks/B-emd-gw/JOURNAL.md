@@ -698,3 +698,15 @@ commits 1957b7ec3..(this entry); runs B-20261201-124121-61d2b30 (running), -1243
 - Outbox: orch (A12 and step 2), kb (R5 locator). Inbox: two acknowledged (core finder grid, orch 0059).
   RISKS: R37 addendum, R39-R41 new. Card-hours this session: none run (step 2 queued, 2.3-3.4).
 - Clock: three journal entries were labelled 1-2 minutes ahead before I read `date`; corrected in place.
+
+## 2026-12-02T09:18Z-10:40Z  lead batch 60  runs B-20261202-093150-8d5e089, -093714-2f21ec1, -093852-1e158f9, -101317-da7f190, -102725-67ee797
+did: closed L1, L4, M64a (0.768, 0.206, 0.038 card-h); judged the step-2 data and the Newtonian
+seed-2 pair; queued A2 (q0157, chain) and M64b+S2b+S2a (q0158, one batch: chain limit); wrote R5
+into the scope (A13) before reading step 2; read L1, L4, M64a; seed-2 Newtonian wave reference;
+error budget of Delta R; DISK.md; G3 OPEN.md; acks of seven messages; outbox to orch.
+found: L1-a..c, M64-a..b, L4-a hold; L4-b refuted at a = 16 (slicing 0.044); J4 failed as written;
+|Delta R| <= e (partial) at every epoch; the reference's seed scatter is as large as |Delta R|;
+the horizon term of 1804.08577 is inside R^{N,wave}; M8 will write about 0.91 TB.
+changed my mind about: the slicing term is the largest at a = 16, not negligible.
+open: e_seed on Delta R, e_M(0.028), e_N(0.028), Newtonian PM leg; F256; M8 end; G3-8; note, ledger,
+verifier. Details: g3/step2/JOURNAL.md.
