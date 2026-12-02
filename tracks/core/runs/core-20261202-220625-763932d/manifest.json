@@ -1,0 +1,292 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-220625-763932d",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "tracks-acf card check K1 to K5 (deposit_cap_spread = shape, ADM mass on spheres, finder warning); judged by acf_card.py against processor twins core-20261202-115215-6906bf3 and rounding realisations of core-20261202-113643-d613eaa",
+  "preregistered_in": null,
+  "launcher": "batch",
+  "command": [
+    "scripts/gpu_batch.sh",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-220625-763932d/batch.list"
+  ],
+  "cwd": "scratch/core/core-20261202-220625-763932d",
+  "git": {
+    "sha": "763932dd0aae6b7c0160f3359a3abaa473796fa3",
+    "branch": "core/tracks-acf",
+    "dirty": false,
+    "merge_base_main": "7e506fca213fd0be37dc853942e9c2f0500b7bf4",
+    "worktree": "wt/core-s6"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": [
+      "nrpic_cf",
+      "nrpic_geodesic"
+    ],
+    "exe": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/athena_gpu",
+    "exe_sha256": "606aa1129ccf38d2071497bfd2658b47f262fb1ebe161081eb0451b7f0841d0b",
+    "cmake_flags": null,
+    "toolchain": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": "NVIDIA A100 80GB (Slurm partition preempt)",
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s6/.venv"
+  },
+  "input": {
+    "file": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/deposit_cap_spread.athinput",
+    "sha256": "f597cb955d5dcc6a4585e32f97c2ae62762a679c3dd68b3c7ea620d777e2ef3b",
+    "overrides": {
+      "particles/particle_file": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/blob.nrp",
+      "time/tlim": "4.0",
+      "output1/dt": "100.0"
+    }
+  },
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/athena_gpu",
+      "role": "exe",
+      "sha256": "606aa1129ccf38d2071497bfd2658b47f262fb1ebe161081eb0451b7f0841d0b",
+      "bytes": 114270944,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/core/analysis/tracks_acf/card.list",
+      "role": "list",
+      "sha256": "59420be34dda493b04956328e7b3dd5d2afeb901bf42428fd16854765d228e9e",
+      "bytes": 2747,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/deposit_cap_spread.athinput",
+      "role": "athinput:k1_dcs",
+      "sha256": "f597cb955d5dcc6a4585e32f97c2ae62762a679c3dd68b3c7ea620d777e2ef3b",
+      "bytes": 2946,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/deposit_cap_spread.athinput",
+      "role": "athinput:k1_dcs_u",
+      "sha256": "f597cb955d5dcc6a4585e32f97c2ae62762a679c3dd68b3c7ea620d777e2ef3b",
+      "bytes": 2946,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_adaptive.athinput",
+      "role": "athinput:k2_adp",
+      "sha256": "39d16249e35db38435245585a91caab5daed172345970bcb5c0bd6daa13def1c",
+      "bytes": 2850,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/R_A_rst/dcs.00001.rst",
+      "role": "athinput:k2_adp_B",
+      "sha256": "57b822e161f31afa26339f0f0325b66036ddab0917b9b5e0a43b2c0e6c6c309c",
+      "bytes": 191499948,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/adm_mass_puncture.athinput",
+      "role": "athinput:k3_adm",
+      "sha256": "68c52eef21a66997d9a6d64e2c8e6434f651566050edb013d78b6f3609c443bb",
+      "bytes": 2413,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/W_a.athinput",
+      "role": "athinput:k4_fw",
+      "sha256": "c9d17ced3e4b75d9d130d46bad8ff491b28e52bab3811057f5cde3601e34e7c8",
+      "bytes": 2442,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "role": "athinput:k5_nodep",
+      "sha256": "32384b3a36efa82c2672b589423b5b43b0c1c49d8564079b5bf9b429264d197a",
+      "bytes": 2895,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "role": "athinput:k5_cic_u",
+      "sha256": "32384b3a36efa82c2672b589423b5b43b0c1c49d8564079b5bf9b429264d197a",
+      "bytes": 2895,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "role": "athinput:k5_cic_s",
+      "sha256": "32384b3a36efa82c2672b589423b5b43b0c1c49d8564079b5bf9b429264d197a",
+      "bytes": 2895,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "role": "athinput:k5_pcs_u",
+      "sha256": "32384b3a36efa82c2672b589423b5b43b0c1c49d8564079b5bf9b429264d197a",
+      "bytes": 2895,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "role": "athinput:k5_pcs_s",
+      "sha256": "32384b3a36efa82c2672b589423b5b43b0c1c49d8564079b5bf9b429264d197a",
+      "bytes": 2895,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": [
+    {
+      "name": "k1_dcs",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/deposit_cap_spread.athinput",
+      "args": [
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/blob.nrp",
+        "time/tlim=4.0",
+        "output1/dt=100.0"
+      ]
+    },
+    {
+      "name": "k1_dcs_u",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/deposit_cap_spread.athinput",
+      "args": [
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/blob.nrp",
+        "time/tlim=4.0",
+        "output1/dt=100.0",
+        "particles/deposit_cap_spread=uniform"
+      ]
+    },
+    {
+      "name": "k2_adp",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_adaptive.athinput",
+      "args": [
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/blob.nrp",
+        "output1/dt=100.0"
+      ]
+    },
+    {
+      "name": "k2_adp_B",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/R_A_rst/dcs.00001.rst",
+      "args": []
+    },
+    {
+      "name": "k3_adm",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/adm_mass_puncture.athinput",
+      "args": []
+    },
+    {
+      "name": "k4_fw",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/W_a.athinput",
+      "args": [
+        "time/nlim=4"
+      ]
+    },
+    {
+      "name": "k5_nodep",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "args": [
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp",
+        "time/nlim=40",
+        "particles/deposit=false"
+      ]
+    },
+    {
+      "name": "k5_cic_u",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "args": [
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp",
+        "time/nlim=40"
+      ]
+    },
+    {
+      "name": "k5_cic_s",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "args": [
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp",
+        "time/nlim=40",
+        "particles/deposit_cap_spread=shape"
+      ]
+    },
+    {
+      "name": "k5_pcs_u",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "args": [
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp",
+        "time/nlim=40",
+        "particles/deposit_shape=pcs"
+      ]
+    },
+    {
+      "name": "k5_pcs_s",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput",
+      "args": [
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp",
+        "time/nlim=40",
+        "particles/deposit_shape=pcs",
+        "particles/deposit_cap_spread=shape"
+      ]
+    }
+  ],
+  "resources": {
+    "nodes": 1,
+    "gpus": 1,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": "00:45:00",
+    "segments_max": null,
+    "gpu_hours_requested": 0.25,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": {
+    "partition": "preempt",
+    "job_name": "core-20261202-220625-763932d",
+    "job_ids": []
+  },
+  "outputs": {
+    "dir": "scratch/core/core-20261202-220625-763932d",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "submitted",
+  "exit_code": null,
+  "registered": "2026-12-02T22:06:30Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 1.05,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 2021,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
