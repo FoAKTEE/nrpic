@@ -1885,3 +1885,14 @@ x = +-0.3125 and 2.0 per cent at +-0.625).
   and its deposit in the ID solve, converging with the lattice spacing; the CHECK.md 2.2 attribution holds. Whether the
   evolution part converges is what N2 (Newton) and P2p (card) decide.
 - N2 started at 10:21 PST: A-20261201-182112-b4bcbab (ID2's 128^3 particles, 256^3 mesh, 3 threads, to eta 7.0).
+
+## 2026-12-01 21:38 PST (lead of batch 56): NB and N2 ended; the lead's independent crossing check, prediction before it runs
+
+NB (A-20261201-172403-ac06e1b) and N2 (A-20261201-182112-b4bcbab) both ended with exit 0 (21:30Z and 21:39Z); their own
+reader a2_crossing.py ran inside the run script. Before I read its numbers as results I recompute the brackets with a
+reader of my own that imports neither a2_crossing.py nor a2_invariant.py (scripts/crossing_check.py: Lagrangian index from
+snapshot 0, forward neighbour separation per axis and J = det of the forward-difference map q -> x on the lattice).
+Prediction [JUDGEMENT]: the first snapshot with min forward separation <= 0 is the upper end of a2_crossing's bracket
+in both runs (N2: eta 5.9, i.e. bracket (5.8, 5.9]; NB: eta 6.4, bracket (6.3, 6.4]); min J first <= 0 at the same
+snapshot or one later (J needs a whole cell to invert). Refuted: the separation measure crosses at another snapshot
+(then one of the two readers is wrong and neither number is used until the cause is found).
