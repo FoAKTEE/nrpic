@@ -93,8 +93,16 @@ def main():
     ap.add_argument("--read", action="append", required=True)
     ap.add_argument("--pairs", default="0-127")
     ap.add_argument("--procs", type=int, default=3)
+    ap.add_argument("--replot", help="directory with g3_bispec.json: redraw the figure only")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.replot:
+        S = json.load(open(os.path.join(a.replot, "g3_bispec.json")))
+        sb = bs.ScalarBispectrum.__new__(bs.ScalarBispectrum)
+        sb.cfg = [tuple(c) for c in S["configs"]]
+        sb.centres = [0.5 * (lo + hi) for lo, hi in zip(EDGES[:-1], EDGES[1:])]
+        figure(a.out, S, sb)
+        return
     lo, hi = (int(x) for x in a.pairs.split("-"))
     mem = members(a.read)
     pairs = [(i, mem[f"p{i:03d}"], mem[f"m{i:03d}"]) for i in range(lo, hi + 1)
@@ -194,24 +202,26 @@ def figure(out, S, sb):
     q = np.array([cen[c[0]] / cen[c[2]] for c in cfg])
     k3 = np.array([cen[c[2]] for c in cfg])
     fig, ax = plt.subplots(2, 2, figsize=(fs.FULL_WIDTH, 6.0))
-    for j, (tag, title) in enumerate((("zeta", r"(a) $\zeta$ at $N_e$ (128 mirrored pairs)"),
-                                      ("R", r"(b) state $-\mathcal{R}^{\rm NR}$ at $N_f$"))):
+    for j, (tag, title) in enumerate((("zeta", r"(a) $\zeta$ at $N_e$: per configuration / combined"),
+                                      ("R", r"(b) state $-\mathcal{R}^{\rm NR}$ at $N_f$: same"))):
         a = ax[0, j]
         m = np.array(S[tag]["per_cfg_fnl"])
         se = np.array(S[tag]["per_cfg_se"])
-        sc = a.scatter(q, m, c=np.log2(k3), s=9, cmap="viridis", zorder=3)
-        a.errorbar(q, m, yerr=se, fmt="none", ecolor="grey", elinewidth=0.6, zorder=2)
-        if tag == "zeta":
-            a.axhline(5 / 3 * REF["a_zeta"], color=fs.PAL["red"], lw=1.2, label=r"$\frac{5}{3}a_\zeta$ (gate, regression)")
-            a.axhline(5 / 3 * REF["a_map"], color=fs.PAL["orange"], lw=1.2, ls="--", label=r"$\frac{5}{3}a_{\rm map}$ (end-surface map)")
-            a.axhline(CAI_SMOOTH, color="k", lw=1.0, ls=":", label=r"smooth end $5\eta_0/12$ (Cai et al.)")
-        else:
-            a.axhline(5 / 3 * REF["a_R"] * (-1), color=fs.PAL["red"], lw=1.0, ls="--", label=r"$-\frac{5}{3}a_{\mathcal{R}}$ (gate)")
-            a.axhline(0.0, **fs.GUIDE)
+        ref = S[tag]["subsets_out"]["all"]["fnl_pairs"]
+        r, re = m / ref, se / abs(ref)
+        good = re < 0.05
+        sc = a.scatter(q[good], r[good], c=np.log2(k3[good]), s=9, cmap="viridis", zorder=3, vmin=0, vmax=5)
+        a.errorbar(q[good], r[good], yerr=re[good], fmt="none", ecolor="grey", elinewidth=0.6, zorder=2)
+        a.axhline(1.0, **fs.GUIDE)
+        lim = 0.03 if tag == "zeta" else 0.4
+        a.set_ylim(1 - lim, 1 + lim)
+        nbad = int((~good).sum())
+        txt = (rf"$\chi^2$/dof = {S[tag]['shape_chi2']:.0f}/{S[tag]['shape_dof']}; combined {ref:.5f}"
+               + "\n" + f"{nbad} configurations with error > 5% not drawn")
+        a.text(0.03, 0.04, txt, transform=a.transAxes, fontsize=6)
         a.set_xlabel(r"$k_1/k_3$ (bin centres)")
-        a.set_ylabel(r"$f_{\rm NL}$ per configuration")
-        a.set_title(title, fontsize=9)
-        a.legend(fontsize=6)
+        a.set_ylabel(r"$f_{\rm NL}$(config) / combined")
+        a.set_title(title, fontsize=8)
         fs.side_colorbar(fig, a, sc, r"$\log_2 k_3$")
     a = ax[1, 0]
     names = ["all", "squeezed", "equilateral", "min>=13", "max<13"]
@@ -223,7 +233,7 @@ def figure(out, S, sb):
     a.axhline(5 / 3 * REF["a_zeta"], color=fs.PAL["red"], lw=1.0)
     a.axhline(0.0, **fs.GUIDE)
     a.set_xticks(np.arange(len(names)))
-    a.set_xticklabels(["all", "squeezed", "equil.", r"USR $|n|\geq13$", r"pre-USR $|n|<13$"], fontsize=7)
+    a.set_xticklabels(["all", "squeezed", "equil.", "USR\n" + r"$|n|\geq13$", "pre-USR\n" + r"$|n|<13$"], fontsize=7)
     a.set_ylabel(r"combined $f_{\rm NL}$")
     a.set_title("(c) subsets (pair means, s.e. over 128 pairs)", fontsize=9)
     a.legend(fontsize=7)
