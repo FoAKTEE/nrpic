@@ -88,3 +88,26 @@ sizes of D6 (gradient terms) and of the terms of (3.3) and (3.5):
   term small). Refuted if outside at any dump with t >= 0.5.
 - P3d: the extra term of the carrier pi = dphi/dN, rms[delta H/H + delta eps1/(3 - eps1)], is between 0.3 eps1 and
   3 eps1 times rms(delta Pi/Pi) at every dump.
+
+## Entry 3 (2026-12-02 08:55 PST): prediction for a level-2 ablation pair (item 3: assumption A3)
+
+Found while checking core's assumptions at their locators: P1 prints three levels of "stochastic backreaction",
+the coefficients of the mode equation of R from the Friedmann background (0), its box means (1) or the local fields
+(2) (PRD_v2.tex 783-788); P1's runs use it ("stochastic backreaction is switched on", 520; level 2, 487); and P1
+says the corrections "would be of second order in perturbation theory and so do not matter if the leading behavior
+is of interest but would be important for e.g. non-gaussianity" (790). Level 2 changes I_R at second order through
+the local coefficients, so it adds to every first-order kick the increment (sPi, sK, sA) dI_R/I_R: a second-order
+completion inside the constraint surface (K slaved), not of the slicing form (no term dtau d_t sPi). Core's (L3)/(A3)
+exclude it; Track E measured level 2 minus level 0 at 128^3 (band to |n| = 32, G3 deck): skewness of zeta
++1.81e-4 +- 0.017e-4 on 1.97e-2, i.e. +0.92 per cent (E-20261201-134431-f4001b0, `level2/level2.json`), but there
+the reference was level 0 on shells (mode equation and coefficients changed together).
+
+Run (L): seed 0, both signs, option absent, the dn deck at 32^3, level 0 and level 2 both on the mesh mode
+equation with `noise_background_eq = evolved` (core's clean ablation, `coord/INTERFACES/noise_level2.md` section 2),
+`inputs/level2.list`, 4 runs.
+- P4a: the first-order (odd) zeta of L2 equals that of L0m to < 1e-6 relative (backreaction is second order).
+  Refuted above 1e-6.
+- P4b: |Delta a_zeta(L2 - L0m)| / a_zeta above 3.6e-4 (the {k, time} separation of 0075), my expectation between
+  1e-3 and 5e-2 [JUDGEMENT: local Z carries 2 dPi/Pi, the same order as member pi's f]. Refuted below 3.6e-4.
+- P4c: L0m against the shells reference (absent pair of E-20261202-124925-ab2a243): first-order zeta differs at
+  the 1e-3 level (stencil k^2 of the mesh mode equation against the continuum k^2 of the shells); reported only.
