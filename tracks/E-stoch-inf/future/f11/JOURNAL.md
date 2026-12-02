@@ -209,3 +209,18 @@ at most 6e-13 (lapse frozen, as assumed).
 - Further readings: the threading term (1/3) Lap E is 1.1e-7 rms on every slice, against std(dN) up to 0.2, so
   dN and psi agree to 1e-6 relative after USR (eps1-suppressed, COMPARE.md 2.3); the tilt correction to alpha is
   below 9e-6; the slice lies within 0.2 code time (std of t_x - t*) of the background time at the end.
+
+Outcome of entry 6 (run E-20261202-094046-5df468c, `R3_P32{L,a,b}.json`, figures looked at; 1054 modes per box,
+no dead cell in any variant):
+- R3_P32L HELD: the three variants agree to 4 digits in std and skewness. var(lin)/var(W R) - 1 = +0.18, +0.28,
+  +0.42, +0.45 at N_b = 3, 4, 5, 6 (range [0.2, 0.7] at 6) and rms(lin - W R)/rms(W R) = 0.09, 0.14, 0.19, 0.21
+  (range [0.1, 0.4]); the realisation's excess equals linear_lw's expectation for the 32^3 band (+0.18, +0.28,
+  +0.41, +0.45, run E-20261202-092017-987f334) to 0.01: the excess is almost proportional to |W R|^2 mode by mode,
+  so it is nearly free of sampling (it is a property of the band, not of the draws).
+- R3_P32a HELD: std(dN) = 0.0028, 0.061, 0.174, 0.191 at N_b = 3..6 for alpha^3 (0.061 in [0.015, 0.08] at 4);
+  skewness alpha^3 above multiplier 1 at N_b = 5 (0.080 vs -0.072) and 6 (-0.055 vs -0.202). This box's own
+  Gaussian field has a sample skewness of -0.16 (the linear variant), so the second-order part of the skewness
+  is +0.52, +0.24, +0.10 (alpha^3) and +0.30, +0.09, -0.04 (m = 1) at N_b = 4, 5, 6: the multiplier of the noise
+  (paper A's undecided completion, A L814) moves the skewness by 0.15-0.2 at N_b = 4-6.
+- R3_P32b HELD: var(lin)/var(W R) - 1 = +0.002, +0.002, +0.003, +0.003; std(dN) 0.049, 0.143, 0.157 at N_b = 4, 5, 6
+  (alpha^3), within a factor 2 of sigma = 1.
