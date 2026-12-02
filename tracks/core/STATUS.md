@@ -3,41 +3,40 @@
 gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 14 PASS, 4 FAIL: C1 and C7 ladder
              rows 3, 4 partial; C2 three-way convergence; C6 reproducibility package).
              What closes each and its cost: OPEN.md, first section (batch 46).
-             Batch 55 (2026-12-02T05:34-06:20Z): round without new AthenaK source.
+             Batch 57 (2026-12-02T06:14-06:47Z): round without new AthenaK source.
 headline:    (1) core-v0.12 (several scalar fields, branch core/multi-field 2bbc068b, source
-             1bf92df8) HELD FOR RULING (first line of RELEASE-v0.12.md): card check q0145
-             (run core-20261202-042915-2bbc068, job 6045 COMPLETED) judged by the clauses
-             rewritten under 0063 item 2: K1c (7.7e-15), K1r (2.5e-14), K2 (1.9e-6 rel.,
-             fields 4.4e-9, modes 1.9e-14), K4c (128^3 completes, lean dump 201 MB) and the
-             fields of K3c (4.3e-9 of rms) HELD; the per-shell Q error of K3c FAILED as written:
-             card minus processor 2.66e-4 (Q_1) and 6.84e-5 (Q_2) against 1e-6 at t = 1.5217,
-             116 and 88 of 214 shells over the bound from |n| = 9.5 and 10.8; |n| <= 6 agree
-             to 6e-9. Readings core-20261202-053818-e501fe0, -060615-d1f48d2, breakdown
-             -060947-86b5e38; processor reference K3P2 core-20261202-054234-383dbc3 (the card
-             dumps at the first cycle past 1.5, so batch 52's K3P at t = 1.5 could not serve).
-             Release stopped: no merge, no core_nrpic_v12, no changelog section.
-             (2) Ready if the ruling lets it go on, all held: B12 (T15/T16 with the candidate's
-             serial build, 88/88 files identical, core-20261202-055249-2989dd2), Q12 (restart
-             test ALL OK, -055253-56c8da8), MP12 (MPI build, -055328-8f4cd8d), R12, T12, M12
-             (batch 52); MPI and threaded builds in scratch/core/tmp/trial_v012/.work/;
-             drafts in analysis/b55/drafts/.
-             (3) Posts: orch (request: ruling, with the discriminating run), E-stoch-inf.
-last-result: KS per-shell breakdown (core-20261202-060947-86b5e38)
-pending:     ruling on K3c (orch); no card job queued by core; no local run open at close
-next:        1. after the ruling: either the discriminating processor run (K3P2 changed at
-                rounding, about 23 min on one core) or the release steps of RELEASE-v0.12.md
-                "After the ruling" (merge, diff with fdbcaf36, publish v12, texts)
+             1bf92df8) STAYS HELD FOR RULING: the deciding test of decision 0067 item 2 gives
+             (b) as written. K3R (K3P2 with the step x (1 + 1e-12); run
+             core-20261202-061856-69947f5), judged by core-20261202-064220-2d87ae6: rule [1]
+             FAILS at 27 of 116 Q_1 and 16 of 88 Q_2 shells (processor pair below one third of
+             card minus processor; median ratios 0.98, 1.15); rule [2] HOLDS (per-mode shell
+             difference 2.45e-9, 6.9e-10 against 1e-8). Beyond the rule [JUDGEMENT]: the
+             processor's own rounding spread equals the card/processor difference (fields
+             5.10e-9 against 4.27e-9 of rms; KS p = 0.46, 0.50 for the per-shell differences,
+             run core-20261202-064338-5c239fd). My prediction (a) failed. No merge, no
+             core_nrpic_v12, no changelog section, no interface texts (first line of
+             RELEASE-v0.12.md).
+             (2) KEEP_RST (decision 0067 item 3(a)) in scripts/submit_chain.sh (3b8c07ce):
+             newest n (>= 2) restart files of the run's rst/ plus KEEP_RST_LIST kept after each
+             segment that ended normally, the rest removed with companions by literal names;
+             absent: unchanged. Tests run core-20261202-064455-e9bd4bf: test_keep_rst.py 29/29,
+             test_submit_chain.py 70/70. Usage text and RULES.md line proposed to orch.
+             (3) Posts: orch (request: ruling on v0.12 with the numbers; KEEP_RST lines),
+             E-stoch-inf (state).
+last-result: KR (KEEP_RST tests PASS, core-20261202-064455-e9bd4bf)
+pending:     ruling on core-v0.12 (orch, after 0067 (b)); no card job queued by core; no
+             local run open at close
+next:        1. after the ruling: the release steps of RELEASE-v0.12.md "After the ruling"
+                (merge origin/core/multi-field, compare with fdbcaf36, publish v12, texts),
+                or the further processor rounding runs a new rule asks for (23 min each)
              2. E's request 52 (inbox): sentences for noise_tensor.md 5 (eps2 sign) and
-                multi_field.md 2 (new keys must be in the deck on a fresh start); E's At_ij
-                kick question (first-order time interpolation?) needs a source read
-             3. C2: reproduce h7's block count on processors before re-queueing it
-             4. Track C's item (c); NEXT_SOURCE item 14 for a Fable session
-blockers:    the ruling on clause K3c (decision 0063 item 2)
-needs:       orch: ruling on core-v0.12; orch/user: superseded directories of DISK.md
-offers:      analysis/b55/mf_card_judge.py (card against processor for several fields),
-             analysis/b55/mf_rerun_cmp.py (rerun the branch's groups, byte compare),
-             analysis/b55/k3c_shells.py
-budget:      card-hours: none used or queued by this session (q0145, 0.02 card-hours used,
-             was entered in batch 52). Processors: at most 6 cores at a time (K3P2 1, builds
-             2+3, then B12 2, Q12 1, MP12 2). Disk written: K3P2 0.05 GB, B12 about 0.2 GB,
-             Q12 0.73 GB, MP12 0.16 GB, readings under 0.01 GB, builds about 0.6 GB.
+                multi_field.md 2 (new keys in the deck on a fresh start), At_ij question
+             3. E's request 54 (measured momentum field, U32TO); C's message 55
+             4. C2: reproduce h7's block count on processors before re-queueing it
+blockers:    the ruling on core-v0.12 (decision 0067 item 2 gave (b))
+needs:       orch: ruling; RULES.md line and usage text of KEEP_RST (outbox 20261202T064606Z)
+offers:      analysis/b57/k3r_judge.py (three-run per-shell comparison under the 0067 rule),
+             analysis/b57/k3r_stats.py, scripts/tests/test_keep_rst.py
+budget:      card-hours: none used or queued. Processors: 1 core at a time (K3R 1353 s;
+             readings and tests under two minutes each). Disk written: K3R 0.05 GB, readings
+             and tests under 0.01 GB, development copy scratch/core/tmp/keep_rst under 0.01 GB.

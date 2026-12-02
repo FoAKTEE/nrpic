@@ -4469,3 +4469,22 @@ expectations). Refuted by any check failing.
 - **Prediction KR held** (outcome; the two counts were wrong). The option is on `core/nrpic` at
   3b8c07ce; the release of item (2) is not final (outcome (b)), so the ordering clause of the
   task (after the release commit) has nothing to order against; the commit is separate.
+
+### Session close (06:47Z), batch 57
+
+Done: (1) the test of decision 0067 item 2 (K3R, run core-20261202-061856-69947f5) and its
+judgement by the rule as written (core-20261202-064220-2d87ae6): outcome (b), rule [1] fails at
+27 + 16 shells, rule [2] holds; core-v0.12 stays HELD FOR RULING (first line of
+`RELEASE-v0.12.md`); nothing of the release was done (no merge, no core_nrpic_v12, no changelog
+section, no interface texts). KD (core-20261202-064338-5c239fd) puts numbers on the
+distribution for the next ruling. (2) KEEP_RST in `scripts/submit_chain.sh` (3b8c07ce) with
+`scripts/tests/test_keep_rst.py`, tests PASS (core-20261202-064455-e9bd4bf). (3) Posts to orch
+and E-stoch-inf.
+Failed predictions of mine, kept: K3R point prediction (a) (outcome (b)); KR's two check counts
+(30 and 34; they are 29 and 70, all held).
+Headings first written by estimate and corrected from `date -u`: K3R outcome (06:45 -> 06:43),
+KD prediction (06:47 -> 06:43), KD outcome (06:46 -> 06:44), KR prediction (06:45 -> 06:44),
+KR outcome (06:46 -> 06:45).
+Card time: none started or queued. Processors: one core at a time. No local run open at close.
+The development copy `scratch/core/tmp/keep_rst/` (dev1, dev_old, mut1, mut2) stays; it is not
+evidence (the registered run is).
