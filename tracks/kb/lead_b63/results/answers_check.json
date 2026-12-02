@@ -1,0 +1,108 @@
+{
+ "F": {
+  "H0": 0.0008193385795191398,
+  "phidot0": -1.6273288804682566e-05,
+  "eps_H": 0.004957168927754428,
+  "eps_V": 0.0049735919716217296,
+  "kinetic_over_rho": 0.001652389642584809,
+  "eps_H_over_3": 0.0016523896425848091,
+  "H0_if_reduced": 0.00016329931618554522,
+  "paper": {
+   "H0": 0.00081934,
+   "phidot0": -1.6273e-05,
+   "eps0": 0.002
+  },
+  "box": {
+   "N": 128,
+   "L": 3000.0,
+   "k_DC_unit": 0.0020943951023931952,
+   "k_DC_sqrt3": 0.0036275987284684354,
+   "k_Nyq": 0.1340412865531645,
+   "k_star": 0.10053096491487337,
+   "Delta_k": 100.0,
+   "window_index_width": 4.77464829275686,
+   "n_star": 48.0,
+   "k_aH_pi_H0": 0.002574028062220026
+  },
+  "sigma": {
+   "fs_conv_window_on_amplitude": 2.30284053337728e-05,
+   "fs_conv_window_on_power": 2.4255534511292958e-05,
+   "fs_conv_literal_indices": 1.1764040012560811e-05,
+   "physical_window_on_amplitude": 0.07647615978511178,
+   "physical_window_on_power": 0.08055139320647997,
+   "ratio_fs_over_physical": 0.00030111874600502524,
+   "ratio_formula": 0.0003011187460050253,
+   "track_E_physical_sigma": 0.0768,
+   "fs_conv_realisation": 2.2918476290845942e-05,
+   "fs_conv_realisation_seed": 12345
+  },
+  "noise_tensor_scale_A1": {
+   "track_E_used": 0.0001302814,
+   "from_fs_conventions": 0.00030111874600502524,
+   "from_fs_conventions_realisation": 0.0002996813170959934
+  }
+ },
+ "T": {
+  "N_end": 71.4999999999487,
+  "sum_phi2_minus_288_plus_4N_max": 2.0520829480119573e-10,
+  "N_heavy_frac_half": 37.50339370881331,
+  "N_heavy_below_1e-3": 40.743475982999875,
+  "N_chi_below_0.1": 40.02997817031372,
+  "P_at_N15": 1.6888934276299541e-07,
+  "fields_at_N15": [
+   11.960924072871471,
+   9.2139050232031
+  ],
+  "ns_at_N15": 0.9357734499589583,
+  "P_ratio_at_lnk28": 0.13794737546163197,
+  "P_ratio_at_lnk37": 0.005262657307317644,
+  "P_ratio_at_lnk20": 0.32251410959531807,
+  "read_off_Pz_png": {
+   "lnk20": 0.17,
+   "lnk28": 0.008,
+   "lnk37": 0.0042
+  },
+  "P_pivot": 3.589201609346174e-07,
+  "pivot10": {
+   "N_pivot": 10.010062386599015,
+   "P_pivot": 2.2533260661247933e-07,
+   "P_ratio_at_lnk20": 0.16299157344130033,
+   "P_ratio_at_lnk28": 0.007656515074844047,
+   "P_ratio_at_lnk37": 0.00386652941941929,
+   "x_of_N50": 37.69825360764396
+  }
+ },
+ "C": {
+  "linear_residual": "0",
+  "fnl_residual": "0",
+  "fnl_series": "5*(Omega**2 + 24*Omega - 16)/(12*Omega*(Omega - 4))",
+  "max_abs_diff_numeric": 1.2115865750672583e-06,
+  "max_rel_diff_numeric": 1.3969609088920308e-05
+ },
+ "A": {
+  "psi_from_dgamma_residual": "0",
+  "E_from_dgamma_residual": "0",
+  "divergence_residuals": [
+   "0",
+   "0",
+   "0"
+  ],
+  "by_sign": {
+   "s=+1": {
+    "flat_gauge_relation_residual": "-2*k1*k2*B(eta)/a(eta)",
+    "aniso_residual_general": "4*M_p**2*(k1**2*B(eta)*a(eta) - 4*k1**2*E(eta)*Derivative(a(eta), eta) - k1**2*a(eta)*Derivative(E(eta), eta) + k2**2*B(eta)*a(eta) - 4*k2**2*E(eta)*Derivative(a(eta), eta) - k2**2*a(eta)*Derivative(E(eta), eta) + k3**2*B(eta)*a(eta) - 4*k3**2*E(eta)*Derivative(a(eta), eta) - k3**2*a(eta)*Derivative(E(eta), eta))*a(eta)/3",
+    "aniso_residual_geodesic": "-4*M_p**2*(4*k1**2*E(eta)*Derivative(a(eta), eta) + k1**2*a(eta)*Derivative(E(eta), eta) + 4*k2**2*E(eta)*Derivative(a(eta), eta) + k2**2*a(eta)*Derivative(E(eta), eta) + 4*k3**2*E(eta)*Derivative(a(eta), eta) + k3**2*a(eta)*Derivative(E(eta), eta))*a(eta)/3",
+    "deltaH_residual_general": "2*(-k1**2*B(eta)*a(eta) + k1**2*E(eta)*Derivative(a(eta), eta) + k1**2*a(eta)*Derivative(E(eta), eta) - k2**2*B(eta)*a(eta) + k2**2*E(eta)*Derivative(a(eta), eta) + k2**2*a(eta)*Derivative(E(eta), eta) - k3**2*B(eta)*a(eta) + k3**2*E(eta)*Derivative(a(eta), eta) + k3**2*a(eta)*Derivative(E(eta), eta) + 3*A(eta)*Derivative(a(eta), eta) + 3*a(eta)*Derivative(psi(eta), eta) + 3*psi(eta)*Derivative(a(eta), eta))/(3*a(eta)**2)",
+    "deltaH_residual_geodesic": "2*(k1**2*E(eta)*Derivative(a(eta), eta) + k1**2*a(eta)*Derivative(E(eta), eta) + k2**2*E(eta)*Derivative(a(eta), eta) + k2**2*a(eta)*Derivative(E(eta), eta) + k3**2*E(eta)*Derivative(a(eta), eta) + k3**2*a(eta)*Derivative(E(eta), eta) + 3*a(eta)*Derivative(psi(eta), eta) + 3*psi(eta)*Derivative(a(eta), eta))/(3*a(eta)**2)"
+   },
+   "s=-1": {
+    "flat_gauge_relation_residual": "0",
+    "aniso_residual_general": "0",
+    "aniso_residual_geodesic": "0",
+    "deltaH_residual_general": "0",
+    "deltaH_residual_geodesic": "0"
+   }
+  },
+  "kAk_geodesic": "2*(k1**2 + k2**2 + k3**2)*Derivative(E(eta), eta)/(3*a(eta))"
+ }
+}

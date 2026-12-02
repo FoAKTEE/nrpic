@@ -1238,3 +1238,48 @@ script, not in the physics: the numerical panel used s = +1 for the momentum whi
 (residual 0 for s = -1, -2 k1 k2 B/a for s = +1). A figure bug; the symbolic verdicts stand. Fixed
 (sgn = -1 in the figure part) and rerun as the next registered run; prediction for it: panel (d) shows
 the two curves on top of each other, max |difference| below 1e-9 of their size.
+
+Entry b63-4 (2026-12-02T12:33Z): outcomes on run kb-20261202-123256-f58e3a9 (the rerun; parts F, T, C
+byte-identical in results.json to kb-20261202-123217-e1aeeeb); figure tracks/kb/lead_b63/figures/
+fig_answers.png read: four panels show what results.json says.
+- F1 HOLDS: H0 = 8.19339e-4, phidot0 = -1.62733e-5 with G = 1/m_pl^2 (paper 8.1934e-4, -1.6273e-5);
+  the reduced reading would give H0 = 1.633e-4. m_pl in 2412.19731 is the full Planck mass.
+- F2 REFUTED IN PART: eps_H = 4.957e-3 and eps_V = 4.974e-3, neither near their "eps_0 ~ 2e-3"; but one
+  quantity of their set-up is: the kinetic fraction phidot^2/(2 rho) = eps_H/3 = 1.652e-3. I predicted no
+  quantity would give it; which one they meant is [TO VERIFY] (not stated).
+- F3 HOLDS: Delta_k = L/30 is a length in 1/m_pl; the tanh argument is (2 pi/30)(n - n*): width 4.775 index
+  units at any L. F4 HOLDS: k_DC = sqrt3 2 pi/L = 3.628e-3 (their 3.63e-3, the (1,1,1) mode), k_Nyq =
+  pi N/L = 0.1340, k* = 0.1005, n* = 48; also their k_aH = 2.57e-3 = pi H0 (2.574e-3).
+- F5 HOLDS: FS's stated conventions give sigma_h = 2.30e-5 (window on amplitude; 2.43e-5 on power;
+  1.18e-5 if the indices 0..N-1 of appendices.tex L22 are taken literally as |k|; one realisation 2.29e-5),
+  inside [0.5e-5, 5e-5]; the physical value 0.0765 (Track E 0.0768); the ratio 3.011e-4 = (2 pi)^3/
+  (L^1.5 sqrt(8 pi)) to all digits. So FS's A = 1 is their convention, 3.0e-4 of the physical vacuum
+  amplitude at this box, dimensionally L-dependent; the scale that reproduces their conventions is
+  noise_tensor_scale = 3.0e-4 A (isotropic reading) or 1.53e-4 A (literal-index reading), against
+  Track E's 1.303e-4 A (sigma_h = 1e-5 A exactly). All three are "sigma_h ~ 1e-5" at A = 1.
+- T1 HOLDS: the heavy field's share of V falls below 1/2 at N = 37.5, |chi| < 0.1 at N = 40.0 (paper
+  "around 40", L500). T3 HOLDS: P_zeta(N = 15) = 1.689e-7 (predicted 1.6e-7 +- 30 %), n_s = 0.936 there.
+  sum phi_i^2 = 288 - 4N to 2e-10 along the slow-roll path (the identity behind N_i = phi_i/2).
+- T2 REFUTED (as written, pivot at N = 0: 0.138 at x = 28 against 0.008); T2' HOLDS with the source's
+  pivot (N_exit = 10): 0.163, 0.0077, 0.0039 against 0.17, 0.008, 0.0042 read off Pz.png (within 10 %).
+- C1 HOLDS: linear and f_NL residuals 0 (f_NL = 5(Om^2 + 24 Om - 16)/(12 Om (Om - 4)) = 5/(4r) - 5/3 -
+  5r/6 with r = 3 Om/(4 - Om)). C2 HOLDS: numerical root solve within 1.2e-6 absolute, 1.4e-5 relative
+  over 40 values of Omega in [0.05, 0.999].
+- A1 HOLDS for the convention pi^ij = -(M_p^2/2) sqrt(gamma)(K^ij - gamma^ij K) with the code's sign of
+  K (the one that satisfies the source's flat-gauge relation; the other sign leaves -2 k1 k2 B/a):
+  delta D~ - a^3 M_p^2 khat khat dAt = 0 for arbitrary A, B, psi, E, hence in geodesic slicing, where
+  khat khat dAt = (2/3) k^2 E'/a; i k_j dA^j_i = i k_i khat khat dA (residual 0). A2 HOLDS: the source's
+  delta H (L362) equals -delta K/3 for arbitrary scalar perturbations. psi and E of app. A (L665-666)
+  reproduced from delta gamma_1,2 (residual 0). Numerical panel: max |difference| 2.0e-12 at values up
+  to 1e3.
+
+Entry b63-5 (2026-12-02T12:40Z): claims and snapshot, predictions.
+- P-K1 (apply of tracks/kb/lead_b63/plans/plan_claims.json, 12 actions; the dry run in
+  scratch/kb/tmp/b63/dry gave this): six new claims 1008-1013 (FS units, FS window, FS amplitude,
+  PyTransport double quadratic, curvaton f_NL, Artigas split), each verified with the run
+  kb-20261202-123256-f58e3a9 as evidence, 21 locator rows all resolved, every other claim unchanged
+  (others.json agree). Refuted by any other id, an unresolved row or a changed other claim.
+- P-Q1 (QA and snapshot, same command as kb-20261202-105820-1298d16): 1013 claims; locators 1405, all
+  resolved; parse, golden retrieval and C8 as in batch 62 (no paper ingested: 771 papers, golden hybrid
+  28/32 papers); verify-downloads exit 1 for gr-qc/9412071 only; db/current moves to the new snapshot.
+  Refuted by other counts or a new download defect.
