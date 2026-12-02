@@ -1523,3 +1523,16 @@ Entry b67-5 (2026-12-02T18:20Z): outcome K1; prediction Q1 (QA and snapshot).
   the four parse ok); golden hybrid 27-29 of 32 papers and 22-24 of 32 locations; C8 38-41 of 41;
   verify-downloads exit 1 for gr-qc/9412071 only; db/current moves to a new snapshot. Refuted by
   numbers outside these.
+
+Entry b67-6 (2026-12-02T18:26Z): outcome Q1; prediction D1 (disk reading).
+- Q1 HOLDS: run kb-20261202-181952-a5ff9f7: 779 of 779 manifest ids ingested; parse 752/779 = 96.5 %;
+  1026 claims on 158 papers, 1445 locators all resolved; golden hybrid 28/32 papers, 23/32 locations
+  (text 27/21, rerank 28/25); C8 40/41 exact (41 within 2 %); verify-downloads exit 1 for
+  gr-qc/9412071 only; snapshot kb-20261202-3a107e1 (sha256 3a107e17...), db/current -> it. Report
+  copied to kb/QA_REPORT.md; figures copied to tracks/kb/lead_b67/figures/qa/ and read (claims by
+  owner and label: kb's bar grew by the four checked claims; retrieval ranks per question): they show
+  the report's numbers. astro-ph/0504045 entered the C4 INSPIRE sample by the random draw and passed.
+- P-D1 (disk reading, the command of kb-20261202-164346-cace008): kb-data grows by about 1.0 GB
+  against batch 65 (one snapshot, 3a107e1, ~1.0 GB; the four sources ~10 MB raw; build a few MB);
+  scratch/kb grows by under 10 MB; /data free about 5 T. Refuted by a kb-data change above 1.5 GB or
+  below 0.8 GB.
