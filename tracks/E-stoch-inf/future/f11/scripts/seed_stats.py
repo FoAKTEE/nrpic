@@ -103,8 +103,8 @@ fig = plt.figure(figsize=(8, 2.8 * len(sigs)))
 for i, sig in enumerate(sigs):
     out = res["sigma"][sig]
     y0 = 1 - (i + 1) / len(sigs)
-    ax1 = fig.add_axes([0.08, y0 + 0.11 / len(sigs) * 1.6, 0.38, 0.62 / len(sigs) * 1.25])
-    ax2 = fig.add_axes([0.58, y0 + 0.11 / len(sigs) * 1.6, 0.38, 0.62 / len(sigs) * 1.25])
+    ax1 = fig.add_axes([0.08, y0 + 0.11 / len(sigs) * 1.6, 0.38, 0.62 / len(sigs) * 1.1])
+    ax2 = fig.add_axes([0.58, y0 + 0.11 / len(sigs) * 1.6, 0.38, 0.62 / len(sigs) * 1.1])
     nb = np.array([int(s) + 2 for s in SL], float)
     for v, col, dx in (("a3", figstyle.PAL["red"], -0.06), ("m1", figstyle.PAL["blue"], 0.06)):
         raw = [out["slices"][s][v]["skew"] for s in SL]

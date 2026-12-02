@@ -409,3 +409,18 @@ first-order field is W R itself (P32L), skew(W R) is the right control variate; 
 Prediction: with `cv_lin` the sigma = 1 means move to within 3 se + 0.01 of R2 (a3: 0.616, 0.273, 0.137) at
 N_b = 4, 5, 6; at sigma = 0.1 `cv_lin` and `cv` differ by less than 0.005. Refuted: an offset above that bound
 remains (then the cause is elsewhere, e.g. the box-mean subtraction or R2's own sampling of the band).
+
+Outcome of entry 12 (run E-20261202-101836-f1ad36d, `seed_stats.json`; `fig_seed_stats.png` looked at, its top
+titles were clipped; the axes are lowered and the figure remade in the run below): REFUTED. skew(variant) -
+skew(lin) equals skew(variant) - skew(W R) to 0.002 in every row (sigma = 1, a3: 0.571, 0.239, 0.106 at N_b = 4,
+5, 6), so the sigma = 1 offset against R2 (-0.045, -0.034, -0.031; 5 to 15 standard errors of the control-variate
+mean) is not the choice of the linear field. Note that any multiple of skew(W R) can be subtracted without bias
+(E skew(W R) = 0 for the Gaussian first-order field), so the control-variate mean and the raw mean (0.600 +- 0.024)
+estimate the same expectation, the one-box skewness; what differs from R2 at sigma = 1 is that expectation.
+Cause NOT established. Candidates, none tested: (i) the bias of the one-box skewness (box mean and box variance
+estimated from the box) depending on the window through the correlation of the nonlinear part with the box
+variance; (ii) R2's time grid (0.01, eigen-sampled) against R3's 0.005, where at sigma = 1 the initial slice holds
+modes with W = 0.5 at t = 0 (at sigma = 0.1 W(k_min, 0) = 1e-10); (iii) a defect in R2 at sigma = 1.
+Consequence for the plan: the control-variate comparison with R2 (F11-c) is fixed only for sigma = 0.1, where it
+holds to 0.006; at sigma = 1 it carries an unexplained -0.03 to -0.045 at 32^3. The paired comparison (lattice
+against R3 of the same box) is not affected.
