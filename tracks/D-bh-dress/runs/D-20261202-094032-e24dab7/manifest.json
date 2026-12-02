@@ -1,0 +1,106 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "D-20261202-094032-e24dab7",
+  "track": "D-bh-dress",
+  "gate": "G3",
+  "kind": "production",
+  "purpose": "G3 G3-E1 read: the gauge leg G-8-e1 (D-20261201-134058-85c7b81) against G-8, beside the mesh leg (G-12u) and the particle leg (G-8-4N); predictions g3/amend entries 14 and 18",
+  "preregistered_in": "tracks/D-bh-dress/scope/SCOPE_G3.md",
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/D-bh-dress/g3/amend/tools/gauge_read.py",
+    "--pvac",
+    "/data/haiyangw/nrpic/scratch/D-bh-dress/D-20261201-125406-d4a8a2d/pvac/probes.json",
+    "--out",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "e24dab714402a3c6fda3050fe5f74b1dc989be28",
+    "branch": "track/D-bh-dress",
+    "dirty": false,
+    "package": [
+      "tracks/D-bh-dress/g3/amend"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "315620dabaf2f7b08b5363b49c2272c9c80b1bbf",
+    "worktree": "wt/D-bh-dress"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/D-bh-dress/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/D-bh-dress/g3/amend/tools/gauge_read.py",
+      "role": "argv",
+      "sha256": "2ffc70457332fd93061bfff837b55f9c8cd0852ebc976fb55714e96218d260e4",
+      "bytes": 9870,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/D-bh-dress/D-20261201-125406-d4a8a2d/pvac/probes.json",
+      "role": "argv",
+      "sha256": "8efb9e693fd3d5863597d2d55b52184b4c6dadc167add971dc5e9aec40643124",
+      "bytes": 3202,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/D-bh-dress/D-20261202-094032-e24dab7",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T09:40:32Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 60.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 17.341,
+    "gpu_hours_reserved": 0.6,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 1,
+    "runs": 367,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
