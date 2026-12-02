@@ -141,3 +141,13 @@ as well; same layout as repro/figs' level-0 figures). Numbers: `fig/compare_l2.j
   deviation): <|H|/[H]> 1.0000046 / 4.8e-4 (SR, RSF256), 1.00000002 / 7.8e-5 (USR, USF256);
   <|M|/[M]> 1.00005 / 5.8e-4, 1.00002 / 1.2e-4; the same against AL0S/AL0U. The level-2 dumps carry
   no constraint fields, so the per-cell bottom panels exist at level 0 only (G-B covers them at 64^3).
+
+## Entry 3 (2026-12-02 01:23 PST): prediction for Fig. 1 at level 2 (before the run)
+
+AUDIT.md section 1 proposed M64S/M64U at level 2 on processors for Fig. 1. The 256^3 level-2 runs
+already carry the box means in their records, so `scripts/fig1_l2.py` compares <phi>, <Pi>, <K>,
+<alpha> of AL2S/AL2U with RSF256/USF256 (and AL0S/AL0U), matched by cycle. Prediction: the box means
+differ at second order in the noise, |ratio - 1| below 1e-8 for <phi>, <K>, <alpha> and below 1e-6
+for <Pi> (whose relative perturbation is largest) over the whole run; then P1's Fig. 1 at level 2 is
+our level-0 Fig. 1 (Friedmann within 1e-11 in SR, 4.6e-5 in eps1 for USR) to those bars. Refuted if
+any box mean differs by more than 1e-6 relative.
