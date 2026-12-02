@@ -202,8 +202,8 @@ The run core-20261202-184537-fa6c1a3 (R4) is this call on two backgrounds.
 
 ## 5. What is tested, by run
 
-Unit tests `t_mean_unit.py`, run core-20261202-183430-99120bb (48 checks; figure
-`fig/fig_tt2mean_unit.png`); runs of AthenaK: members core-20261202-181603-e396f23 (26
+Unit tests `t_mean_unit.py`, run core-20261202-183430-99120bb, repeated on the final
+module, core-20261202-190456-a3aea35 (48 checks; figure `fig/fig_tt2mean_unit.png`); runs of AthenaK: members core-20261202-181603-e396f23 (26
 members, new seeds) with the predecessor's core-20261202-125400-767e4c2 and
 core-20261202-133553-c6c7361; F6 pair core-20261202-184025-dd3007a and its tenth
 core-20261202-185330-0c06855.

@@ -505,7 +505,7 @@ than 5 per cent. If it holds, every run of these decks has a homogeneous momentu
 density 8 pi <S_x> that no solution of the momentum constraint on a torus can carry:
 to be told to Track E (its momentum-constraint residuals) and the orchestrator.
 
-## Entry 9 (11:06): the net momentum of single runs; cost; what is delivered and what is open
+## Entry 9 (11:04): the net momentum of single runs; cost; what is delivered and what is open
 
 Net momentum (run core-20261202-190315-8a0d5fc, `fig/fig_momentum.png`): the box mean of
 Pi D_x phi in single dumps against sum_k |a_k|^2 2 q_x Im[T^P_k conj(T^f_k)] with the
@@ -526,8 +526,8 @@ counts and the table for 128 and 256 cells in the interface text, section 8. A c
 the whole product set is not accurate (|k|^2 <= 16 of 64 keeps 47 to 98.5 per cent of the
 power); the geometric terms alone on a cut cost 4.2e-3 (|k|^2 <= 16) to 6.9e-4 (49).
 
-Unit tests on the final module (docstrings changed after 99120bb): rerun, see the
-commit that follows this entry.
+Unit tests on the final module (docstrings changed after 99120bb): run
+core-20261202-190456-a3aea35, 48 checks, none of the judged ones failed.
 
 DELIVERED: `python/nrpic/sf_tt2_mean.py`; unit tests `t_mean_unit.py` (48 checks);
 interface text `tracks/core/interfaces/tt_second_order_mean.md` (its own file); example
