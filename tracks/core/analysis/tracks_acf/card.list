@@ -1,0 +1,16 @@
+# Card check of branch core/tracks-acf (clauses K1 to K5 of tracks/core/JOURNAL-tracks-acf.md, entry 4).
+# Decks and particle files: /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples (copies of problems/tests/ and of files of runs
+# core-20261202-112116-314c2c7 and core-20261202-113643-d613eaa). Judged by analysis/tracks_acf/acf_card.py judge.
+#   harness/bin/nrpic-queue add --label core-acf-card --priority 2 -- --kind scouting --gate G2 --launcher batch \
+#     --list <this file> --exe /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/athena_gpu --gpu-hours 0.25 --purpose "..."
+k1_dcs /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/deposit_cap_spread.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/blob.nrp time/tlim=4.0 output1/dt=100.0
+k1_dcs_u /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/deposit_cap_spread.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/blob.nrp time/tlim=4.0 output1/dt=100.0 particles/deposit_cap_spread=uniform
+k2_adp /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_adaptive.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/blob.nrp output1/dt=100.0
+k2_adp_B /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/R_A_rst/dcs.00001.rst
+k3_adm /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/adm_mass_puncture.athinput
+k4_fw /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/W_a.athinput time/nlim=4
+k5_nodep /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp time/nlim=40 particles/deposit=false
+k5_cic_u /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp time/nlim=40
+k5_cic_s /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp time/nlim=40 particles/deposit_cap_spread=shape
+k5_pcs_u /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp time/nlim=40 particles/deposit_shape=pcs
+k5_pcs_s /data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/dcs_cost.athinput particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/core2000.nrp time/nlim=40 particles/deposit_shape=pcs particles/deposit_cap_spread=shape

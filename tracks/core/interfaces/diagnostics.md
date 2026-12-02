@@ -248,3 +248,55 @@ core-20261120-220150-b6041db).
    the paper's coordinate-volume RMS.
 3. `docs/FORMATS.md` is brought in line with sections 1, 6, 7 and 9 (request to the
    owner of `docs/`).
+
+## 12. `<base>.adm_mass.txt`: total (ADM) mass on coordinate spheres (package tracks-acf, batch 62; branch `core/tracks-acf`, not in a release)
+
+Options of `<z4c>`, each read only if present (absent: nothing is computed or written, bytes
+of the release): `adm_mass_nrad` (number of spheres), `adm_mass_radius_<k>` (required for k
+= 0 .. nrad-1; the sphere must lie inside the mesh), `adm_mass_dt` (a record at the end of
+every step that crosses a multiple; 0 or absent: every step; a new run also records its
+initial state), `adm_mass_ntheta` (24; Gauss-Legendre points in theta, twice as many in
+phi), `adm_mass_nstencil` (2 nghost, at most 8; even), `adm_mass_center_x1, _x2, _x3` (0).
+Source: `z4c/z4c_adm_mass.cpp`; hooks: one call each in `Z4c::Z4c`, `Z4c::CalcWaveForm`
+(last stage) and `Driver::Initialize`.
+
+Columns: 1 cycle (of the state: 0 for the initial record), 2 time (of the state), then per
+sphere M_adm, M_psi, m_out:
+- M_adm(r) = (1/16 pi) oint (d_j gamma_ij - d_i gamma_jj) n^i r^2 dOmega, Cartesian
+  components, flat normal. This is the ADM integral at FINITE radius: on a conformally flat
+  slice of mass M it is M (1 + M/2r)^3 outside the matter (1.158 M at r = 10 M, 1.030 at 50,
+  1.0075 at 200), not M. (Test T1 of NEXT_SOURCE item 0 expected M; that was wrong.)
+- M_psi(r) = -(1/2 pi) oint n^i d_i psi r^2 dOmega, psi = det(gamma)^(1/12): the conformal
+  part; equal to the total mass at every radius outside the matter of a conformally flat
+  slice. On an evolved slice (1+log, Gamma-driver) neither is gauge invariant; the
+  difference of the two at large r is the term (1/16 pi) oint Gamma~^i dS_i plus O(M^2/r).
+- m_out(r): rest mass of the particles outside the sphere; positions of the START of the
+  step whose end the record labels (the particles are pushed after the last stage).
+The metric is taken from the evolved chi and g~_ij; derivatives are those of the Lagrange
+interpolant on `nstencil` cell centres per direction (no mesh array, no ghost exchange);
+each point belongs to one MeshBlock; sums are added over MPI ranks (several ranks: not run).
+
+Tests (processor build of the branch; figure `fig_acf_adm_mass.png` of run
+core-20261202-112116-314c2c7 looked at):
+- One puncture, psi = 1 + 1/2r (`problems/tests/adm_mass_puncture.athinput`; runs
+  core-20261202-111428-44b5130 and -112116-314c2c7): errors of M_adm against (1 + 1/2r)^3 at
+  r = 10, 20, 40 with the 8-point stencil: cell size 2: -7.0e-5, 6.8e-7, -2.2e-9; size 1:
+  5.9e-7, -2.4e-9, 2.9e-11 (M_psi against 1: 0.86 of these); with the 4-point stencil at
+  size 1: 2.0e-4, 3.3e-6, 2.5e-7. At cell size 4 the 8-point stencil at r = 10 reaches the
+  puncture (error 0.096): keep the sphere 10 cells or more from a puncture.
+- Angular points, centre of the spheres off the puncture by (3, 2, 1), cell size 1: error
+  at r = 10: 3.2e-4 (4 points), 9.5e-6 (6), 2.8e-6 (8), then the mesh floor near 1e-6; at 24
+  points 1.2e-9 at r = 20 and 2.8e-11 at r = 40.
+- Track C's table cluster (b = 0.1, Z = 0.56, 10^6 particles, its G3 deck of mesh A) at t =
+  0: M_psi = 0.99999999 at r = 25, 50, 100, 200 against the table's M_ADM = 1 (C's offline
+  shells: 1 to 2e-4); M_adm = (1 + 1/2r)^3 to 1e-8; m_out: 0 on those four spheres, as the particle file says (outermost particle at 19.25); on a fifth sphere at r = 10 inside the cluster 0.038309783184679 against 0.038309783184684 summed from the file (run core-20261202-113643-d613eaa).
+- Restart: a run continued from the restart file of cycle 4 appends to the file of the
+  earlier segment after removing the records it writes again (one header, cycles 0 to 8);
+  with periodic faces the file is byte-identical to the straight run's; with outflow faces
+  the continued records differ by 8.3e-15 relative (the Z4c state after a restart there is
+  not bit-exact, section 9 and CLAUDE.md). Rounding realisations (step changed by 1e-12
+  either way): the record of cycle 8 moves by 7.7e-14 relative (run core-20261202-113643-d613eaa).
+Not done: the Oppenheimer-Snyder collapse to 25 M (T3 of the list) and any card run (card
+check queued, queue entry q0163); a run on several MPI ranks; a refined mesh that changes during the run
+(the block of each point is looked up at every record, so it should work: not run); the
+term oint Gamma~^i dS_i as a column of its own.
