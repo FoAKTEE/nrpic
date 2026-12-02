@@ -481,6 +481,28 @@ Figures `fig_k2_option.png`, `fig_k2_ckp_nomean_time.png`, `fig_k2_c16_nomean_ti
   constraint preservation at second order without the option; with it, preservation
   holds up to the box mean of M_a, the slice's own residual and the mesh's remainder.
 
+### 8.7 Second round (batch 59): the build on core-v0.12, the cases left untested, the remainder
+
+Build of the merge with release core-v0.12 (`scratch/core/exe/core_kick-order2b/`; source
+of the option unchanged). Predictions in the journal, entries 14 to 16 and 19, outcomes in
+17, 18, 20 to 22; scripts `k2b_runs.py` (runs), `k2b_cases.py` (bytes, pairs, lattice),
+`k2_tensor.py` (now on any mesh: `--nroot`, `--modes`, `--save-fields`), `k2_shells.py`,
+`k2b_card.py` (card check). 32^3 and one MeshBlock unless said; both sectors means
+noise_mode_scale = 1 with the tensor sector.
+
+| Test | Prediction | Outcome (run) | Verdict |
+|---|---|---|---|
+| R1 option absent, regression | 75 of 75 identical with `.work/build_cpu_v12` | REGRESSION PASS, 75 of 75 (core-20261202-092303-b6d2e0d) | held |
+| option absent, scalar-field deck | BNP (both sectors) equal to the same deck on core-v0.12 in every value, mode file and record row | 13 of 13 dumps, 26 of 26 mode files, 27 of 27 rows of each record identical (core-20261202-093747-2deba0b, reading -093909-bfeebdf) | held |
+| Q7 several MeshBlocks | one against eight MeshBlocks of 16^3, both sectors, to t = 1.03: every field of every dump identical, with and without the option; records may differ in the last bits | 5 of 5 dumps identical in every field and 10 of 10 mode files, with and without the option; records 1.1e-14 (`.sf.hst`), 1.3e-14 (`.sf.tens.hst`), 5.3e-3 in the worst column of `.sf.con.hst` (signed box means near zero), the same with and without (core-20261202-090655-8f44089, readings -091213-48985bc, -093347-76f0ab0) | held |
+| Q8 restart | continued with `-r` from the restart file of t = 0.5: every later dump, mode file and record row identical | 2 of 2 dumps, 4 of 4 mode files, 10 of 10 rows of each record identical (core-20261202-092300-06ccb87; first try core-20261202-091208-e4c60a3 failed on an argument passed in the environment) | held |
+| Q9 `noise_tensor_mode_eq = lattice` | tensor only: slice identical to the shells run's; rms M without box mean with over without the option at most 0.12 (t = 0.5) and 0.02 (t = 1.0) | slice 27 of 27 fields identical; 0.0698 and 0.0082, then 0.0095 (1.52), 0.065 (2.01); with the option the lattice run's rms M equals the shells run's to four digits (6.341e-13, 1.362e-13, 3.017e-13, 3.121e-12) (core-20261202-092300-06ccb87) | held |
+| Q10 `noise_level = 1` | scalar pair: even M without box mean follows the source-free propagation of its slice residual, correlation >= 0.95, ratio in [0.85, 1.15], 0.1 <= t <= 1.0 | ratio 0.9989 to 0.9998, correlation 0.9997 to 1.0000; box mean 6.3e-13 to 8.4e-13 (core-20261202-093414-734bd7a, reading -093719-6618e87) | held |
+| Q12 both sectors, a pair of signs | even M without box mean, with over without: at most 0.15 (t = 0.5), 0.1 (t >= 1.0); odd parts of phi, gt_xy within 1e-8, of M within 1e-3; even K changes by more than 2 | 0.995, 0.722, 0.429, 0.316, **0.219** (t = 0.15 to 0.54), 0.151, 0.096, 0.058, 0.040, 0.029 (t = 1.03), 0.019, 0.013; odd phi 1e-10, gt_xy 1e-10 to 3e-10, **odd M 3.9e-3 to 2.1e-2** (1.8e-14 to 4.3e-14 absolute); even K 2.2 to 7 times (core-20261202-092323-2023478, readings -093423-1bc9618, -093454-d53726f). The pair whose step differs by 1e-12 changes the odd M by 3.7e-3 to 2.0e-2 and phi, gt_xy by the same amounts (-093511-3acf28a): the odd change is rounding | M ratio failed as written at t = 0.54 (the slice's residual still decaying), held from t = 1.0; odd M failed as written, a run that could have shown more than rounding did not |
+P10-ROWS
+
+What the remainder is, in one paragraph: P10-SUMMARY
+
 ## 9. (d) Gauge
 
 The runs use geodesic slicing with zero shift: a synchronous gauge whose residual freedom
