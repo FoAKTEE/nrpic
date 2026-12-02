@@ -9,7 +9,7 @@ ff947da12, main merged at 5e5353574, `python/nrpic/sf_tt2.py` and
 read at the locator or measured in the run named; [BACKGROUND]; [JUDGEMENT]; [TO VERIFY].
 TT = transverse-traceless. Times by `date`, PST.
 
-## Entry 0 (10:20): what was read; the members of R2 are started before the derivation
+## Entry 0 (10:16): what was read; the members of R2 are started before the derivation
 
 Read: Track E's specification `future/plan/sigw/SPEC.md` (sections 1 to 4; tests R1 to
 R5), the predecessor's interface text `tt_second_order.md` (equations (2.8), (2.9), (5.1),
