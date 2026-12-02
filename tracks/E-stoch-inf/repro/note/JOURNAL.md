@@ -854,3 +854,11 @@ with 0 undefined references; 44 or 45 pages. Refuted by a ledger stop, an undefi
 Addition before R26 ran (same session, 14:38 PST): one sentence after the patched paragraph on the kicks-off member
 (repro/seeds entry 6) and one ledger row for it: the ledger then has 245 rows, not 244. R26 was already run before this
 addition (E-20261202-222958-620db5a, 244 rows); R27 follows with the addition and is the one compiled.
+
+## entry 46 (2026-12-02 14:40 PST, lead of E, batch 70): outcome of R26, R27 and the compile
+
+R26 (E-20261202-222958-620db5a): exit 0, no ledger stop, 244 rows (predicted 244). R27 (E-20261202-223638-399c887,
+with the kicks-off sentence and row): exit 0, 245 rows. Compile E-20261202-223819-38f7569: 0 undefined references,
+45 pages (predicted 44 or 45), 5.47 MB before ghostscript, 4.89 MB after. Pages 6 (the one-point paragraph with the
+sixty-seed statement and the kicks-off sentence) and 26 (Table IV, the early-amplitudes row) read at 70 dpi: in place.
+Entry 45's predictions hold.
