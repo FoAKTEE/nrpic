@@ -196,7 +196,8 @@ def summary(seeds):
     return S
 
 
-def figure(S, out, seeds):
+def figure(S, out, seeds, cells_dir=None):
+    cells_dir = cells_dir or out
     fs.use_style()
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(1, 3, figsize=(fs.FULL_WIDTH * 1.25, 3.1))
@@ -204,12 +205,13 @@ def figure(S, out, seeds):
     # (a) |Delta a| against the reading time: zeta (full map, conserved once the modes are frozen) and the state R
     for key, lab, c, mk in (("d_zf_da", r"$\Delta a_\zeta$ (full map)", fs.SERIES[0], "o"),
                             ("d_R_da", r"$\Delta a_{\mathcal{R}}$", fs.SERIES[1], "s")):
-        for j, D in enumerate(S["dumps"][1:], start=1):
+        j0 = 1 if key == "d_R_da" else 2          # zeta: the delta-N map is not valid at N* + 2.5 (JOURNAL entry 3)
+        for j, D in enumerate(S["dumps"][j0:], start=j0):
             v = np.array(D[key]["values"])
             ax[0].plot(np.full(v.size, t[j]) + (0.12 if key == "d_R_da" else -0.12), np.abs(v), mk, ms=2.5, color=c,
                        alpha=0.35, mfc=c if np.mean(v) > 0 else "none")
-        m = np.array([D[key]["mean"] for D in S["dumps"][1:]])
-        ax[0].plot(t[1:], np.abs(m), "-", color=c, lw=1.2, label=lab + " (filled: $>0$)")
+        m = np.array([D[key]["mean"] for D in S["dumps"][j0:]])
+        ax[0].plot(t[j0:], np.abs(m), "-", color=c, lw=1.2, label=lab + " (filled: $>0$)")
     ax[0].set_yscale("log")
     ax[0].set_xlabel(r"reading time $t \simeq N - N_*$")
     ax[0].set_ylabel(r"$|$on $-$ off$|$ of the local coefficient")
@@ -223,13 +225,13 @@ def figure(S, out, seeds):
                                  ("map_part_da", 1, r"$\Delta(a_\zeta + a_{\mathcal{R}})$", fs.SERIES[3], "^")):
         y = sgn * np.array(Dl[key]["values"]) / az
         ax[1].plot(x + {"d_z_da": -0.15, "d_R_da": 0.0, "map_part_da": 0.15}[key], y * 1e4, mk, ms=4, color=c,
-                   label=lab + r"$/a_\zeta$: " + f"{sgn * Dl[key]['mean'] / az * 1e4:.2f} $\\pm$ {Dl[key]['se'] / az * 1e4:.2f}")
+                   label=lab + r"$/a_\zeta$: " + f"{sgn * Dl[key]['mean'] / az * 1e4:.4f} $\\pm$ {Dl[key]['se'] / az * 1e4:.4f}")
     ax[1].axhline(0.0, **fs.THIN)
     ax[1].set_xlabel("seed index i (rng seed 20262000 + i)")
     ax[1].set_ylabel(r"on $-$ off at $N_f$ [$10^{-4}\,a_\zeta$]")
     ax[1].legend(fontsize=6, frameon=False)
     # (c) cells of the first seed: change of the even part of zeta against O^2
-    c0 = np.load(os.path.join(out, f"cells_seed{seeds[0]}.npz"))
+    c0 = np.load(os.path.join(cells_dir, f"cells_seed{seeds[0]}.npz"))
     q = c0["O"] ** 2 - np.mean(c0["O"] ** 2)
     ax[2].plot(q, c0["dE"] - c0["dE"].mean(), ".", ms=1.5, color=fs.SERIES[0], alpha=0.5, label=r"cells (4000 of $32^3$)")
     da = Dl["d_z_da"]["values"][0]
@@ -238,8 +240,9 @@ def figure(S, out, seeds):
     ax[2].set_xlabel(r"$O_\zeta^2 - \langle O_\zeta^2 \rangle$ (seed %d, $N_f$)" % seeds[0])
     ax[2].set_ylabel(r"$E_\zeta^{\rm on} - E_\zeta^{\rm off}$")
     ax[2].legend(fontsize=6.5, frameon=False)
+    ax[1].set_ylim(-0.15, 1.6)
     for a_, lab in zip(ax, "abc"):
-        a_.text(0.02, 0.97, f"({lab})", transform=a_.transAxes, va="top", fontsize=8)
+        a_.set_title(f"({lab})", loc="left", fontsize=8)
     fig.tight_layout()
     fs.save(fig, os.path.join(out, "fig_dn_pairs"))
 
@@ -251,8 +254,13 @@ def main():
     ap.add_argument("--seeds", default="0-7")
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--lead-json", default=LEAD)
+    ap.add_argument("--figure-only", default=None, help="redraw the figure from <dir>/dn_pairs.json and its cells files")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.figure_only:
+        S = json.load(open(os.path.join(a.figure_only, "dn_pairs.json")))
+        figure(S, a.out, S["seeds"], cells_dir=a.figure_only)
+        return
     lo, hi = (int(x) for x in a.seeds.split("-"))
     L = json.load(open(a.lead_json))
     deck = dict(lam=RP.deck_value(DECK, "scalar_field", "lambda"), vev=RP.deck_value(DECK, "scalar_field", "vev"))
