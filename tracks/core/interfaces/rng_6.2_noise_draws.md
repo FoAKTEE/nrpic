@@ -35,5 +35,8 @@ slice of a run with `noise_draws = independent` equal Re(T) A + i Im(T) B with A
 `python/nrpic/rng.py` (dof 0 and 256) to the rounding of the synthesis (runs in
 `tracks/core/interfaces/noise_draws.md`, section 6, test T2); a wrong key gives differences of
 order one. The tensor second draws (257, 258) by the same comparison on gt_ij of the slice.
-The second draws of quantum modes 2 to 4 (259 to 261) are compared with no twin (the option
-stops with several fields; see `noise_draws.md` section 7).
+The second draws of quantum modes 2 to 4 (259 to 261) are compared with no twin (no
+reference predicts the coefficients of several fields mode by mode; `noise_draws.md` section
+7). Independence of the second draw from the first: 200000 seeds for each of four modes and
+the pairs (0, 256) to (3, 259), run core-20261202-212350-1ad02f5: second moments, <A conj B>,
+<A B>, variance and tail of Re(A conj B) at their expectations within sampling.

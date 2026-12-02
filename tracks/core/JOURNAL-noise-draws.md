@@ -443,3 +443,39 @@ with the step changed by 1e-12 either way (`nd_card_runs.py`); judged by `nd_car
   independent cases are then judged against the baseline's worst ratio, stated as such.
 - Refuted (for the option) only by: K1 of order one, or a card J_x of an independent case at
   the one-draw value of that seed.
+
+## Entry 9 (13:51 PST): final build, publication, card entry; where the session stops
+
+- Final source: commit b5c14a8cc (the last change of `athenak/src`); both published
+  executables are built from it (`scratch/core/exe/core_noise-draws/`: athena_cpu sha256
+  ce4ca72f..., athena_gpu 4fb54199..., COMMIT, SHA256SUMS, READY, examples/, card.list).
+- T1 (c) HELD: 75 of 75 items of `regress_v04.py` identical to release core-v0.12 with the
+  final processor build (run core-20261202-213914-6f3f4cc; figure core-20261202-214922-47da6c3
+  looked at: twelve bars of one colour).
+- T1 (a), (b) on the published athena_cpu HELD: option absent and `pair`, SR32, US32, UT32:
+  8, 8, 12 files identical to the union build's (run core-20261202-214739-33af1ad, comparisons
+  core-20261202-214904-ee33bb5 and core-20261202-214907-78ca5e3).
+- T5 on SR32 and US32 to t = 2 read after all (core-20261202-214916-a6aa0d7): `equal` writes 9
+  of 9 dumps of the one-draw run to the byte. The one-draw momentum returns exactly.
+- Card check: entry q0171 (`core-nd-card`, priority 2, 0.25 card-hours) is in the shared
+  queue behind ten others; NOT run, not judged. Processor twins and rounding realisations:
+  core-20261202-214547-30ca8ce (twelve runs). The judging script was run with the realisation
+  Pu in the place of the card (core-20261202-214932-a3cd093): it runs; the spread of J_x
+  between two processor realisations is 1e-9 of its scatter, so the rule of entry 8 asks the
+  card for 1e-8. If that proves too tight the baseline case says so (entry 8).
+- Figures looked at in this entry's runs: fig_extra (bars of the kick option, differences at
+  zero), fig_draw_stats (the density of Re(A conj B) on exp(-2|x|) over four decades).
+- Disk: reading core-20261202-214957-efc1765; `tracks/core/DISK.md`, section batch 69.
+- Not done (also in `interfaces/noise_draws.md` section 7): `noise_level = 2` (stopped);
+  several fields against a twin; `sf_tt2_mean` with two draws against seed means of runs;
+  the threaded and MPI builds; the card run itself. The second-agent check of this option has
+  not been made: Track E's pairs (decision 0079 item 2(d)) are the independent reading.
+- Lines of shared source touched (for the merge with neighbouring branches): `scalar_field.hpp`
+  one block of members before "several fields"; `scalar_field_noise.cpp` one line after
+  `MultiNoiseTables()` in `NoiseInit`, one line after the two `deep_copy` of
+  `NoiseDrawAlpha`, five lines after the `MultiSynthesize` return at the top of
+  `NoiseSynthesize`; `scalar_field_multi.cpp` four lines at the top of `MultiSynthesize`;
+  `scalar_field_noise_tensor.cpp` one line after the polarisation table of
+  `NoiseTensorSetup`, four at the top of `NoiseTensorSynthesize`, two before the file name
+  in `NoiseTensorHistory`; `utils/rng_mesh.hpp` one constant and one function before
+  `StochasticModeStream`; `CMakeLists.txt` one line. Everything else is the new file.

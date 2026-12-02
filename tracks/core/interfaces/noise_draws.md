@@ -133,7 +133,7 @@ Predictions in the journal, entry 4, before the runs; two failures on the way in
 | Test | Runs | Result |
 |---|---|---|
 | T1 default bytes: option absent and `pair` against the union build, SR32, US32, UT32 to t = 0.5 | core-20261202-205226-483a350 (union), core-20261202-205600-822f620, comparisons core-20261202-205632-5e0c2f4, core-20261202-205636-2f0ba62 | 8, 8 and 12 files identical in both comparisons. First build FAILED (a branch inside the synthesis kernels changed the rounding of the default): repaired by leaving the three syntheses untouched |
-| T1 regression against core-v0.12, twelve set-ups | core-20261202-213914-6f3f4cc | see section 6a |
+| T1 regression against core-v0.12, twelve set-ups | core-20261202-213914-6f3f4cc | 75 of 75 items identical (section 6a) |
 | T2 code against twin, mode by mode: delta phi and delta Pi of every mode against Re(T) A + i Im(T) B with B from dof 256 | core-20261202-211139-b5c14a8, reading core-20261202-211943-2cbd81b | slice 4.5e-9 (SR), 1.3e-10 (US) of the largest coefficient; t = 0.98: 4.5e-7, 3.3e-7; t = 1.96: 3.5e-7, 3.5e-6; the one-draw runs the same (4.0e-9, 1.6e-10, 4.4e-7, 3.4e-7, 3.3e-7, 3.5e-6). The first eight-seed set FAILED this test at order one (the second-draw arrays shared the allocation of the first): found and repaired |
 | T2 power per shell and box moments, eight seeds | same | both ensembles on the linear spectrum within sampling; var phi, var Pi, cov over linear at t = 0.98: 0.89, 0.95, 0.94 (one draw) and 0.97, 1.02, 1.02 (two), errors 0.03 to 0.09 |
 | T3 box-mean momentum per seed | one draw core-20261202-205648-1e10d29 (members absent), two draws core-20261202-211139-b5c14a8; reading core-20261202-211943-2cbd81b | every run on the sum with its own draws to 1e-5 of the one-draw scatter. Seed mean in that unit: SR 0.98: -4.91 (formula -5.53 +- 0.35) and -0.26 (0 +- 0.25); SR 1.96: -23.14 (-23.77) and +0.06; US 0.98: -4.87 (-5.48) and -0.26; US 1.96: -22.32 (-22.95) and +0.03 |
@@ -154,9 +154,23 @@ crossing at sigma = 1, 16 cells; run core-20261202-203436-2d243d9): one-draw mea
 0.4901 of the local size (the knowledge base's 0.5947, 0.4901); two-draw scatter of formula
 (2) 0.0718 and 0.0372 (its Monte Carlo 0.073, 0.037).
 
-### 6a. Regression of the final build
+### 6a. The final build (published executables, source commit in `COMMIT`)
 
-Filled in at the close of the session: journal, last entry.
+- Regression against release core-v0.12 (`regress_v04.py`, twelve set-ups, run
+  core-20261202-213914-6f3f4cc, figure core-20261202-214922-47da6c3 looked at): 75 of 75 items
+  identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4,
+  c5 10). No regression set-up has a table potential (the one change without an option of
+  the union, from core/defects).
+- T1 on the published `athena_cpu` (run core-20261202-214739-33af1ad; comparisons
+  core-20261202-214904-ee33bb5 and core-20261202-214907-78ca5e3 against the union build's
+  core-20261202-205226-483a350): option absent 8, 8, 12 files identical (SR32, US32, UT32);
+  `noise_draws = pair` the same.
+- T5 on SR32 and US32 to t = 2 (run core-20261202-211849-a03fdf4, reading
+  core-20261202-214916-a6aa0d7): `equal` writes 9 of 9 dumps of the one-draw run to the byte.
+- Card: not run. Queue entry q0171 (`core-nd-card`, priority 2); processor twins and their
+  rounding realisations core-20261202-214547-30ca8ce; the judging script was run with one
+  processor realisation in the place of the card (core-20261202-214932-a3cd093: it runs, and
+  the rounding spread of J_x between two processor realisations is 1e-9 of its scatter).
 
 ## 7. Not done, not tested
 
@@ -189,5 +203,10 @@ freedom when the deck says independent).
 
 ## 9. Card check
 
-One queue entry at priority 2: `tracks/core/analysis/noise_draws/card.list` (prediction and
-judging rule in the journal).
+One queue entry at priority 2, q0171 (`core-nd-card`): `tracks/core/analysis/noise_draws/
+card.list` (a copy in the published directory), four cases at 32 cells to t = 1: the slow-roll
+deck without the option (the baseline of the rule), the slow-roll and inflection decks and
+the deck with both sectors with two draws. Prediction and judging rule: journal entry 8.
+Judge with
+`python3 tracks/core/analysis/noise_draws/nd_card.py <out> --card <directory of the batch>
+--proc /data/haiyangw/nrpic/scratch/core/core-20261202-214547-30ca8ce` (registered).
