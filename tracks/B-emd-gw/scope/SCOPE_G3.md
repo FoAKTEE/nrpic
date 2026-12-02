@@ -578,8 +578,8 @@ kb-20261202-055029-7484dd1) and the paper line it cites, read by me at the line.
    propagation), which for seed 1 on ng 64 is -0.206, +0.017, +0.008, -0.034, -0.009, +0.154,
    +0.041 at a = 4, 8, 16, 25, 32, 49, 66 (B-20261201-124716-b4fcace, keys R_wave and R_qs;
    arithmetic mine). It is larger than the constant-source envelope of item 1 at a = 49 because the
-   source is not constant there (the 0.028 member's band falls by a factor 1.6 between a = 32 and
-   66, P28 in B-20261201-135554-ff56904) [JUDGEMENT].
+   source is not constant there (the band power of the 0.028 member falls by a factor 5.0 between
+   a = 32 and 66, amplitude 2.2, P28 in B-20261201-135554-ff56904) [JUDGEMENT].
 3. *What remains for Delta R* [JUDGEMENT, from the kb's item 3]. Beyond item 1, the TT part of the
    metric on a slice depends on the slicing at second order (arXiv:1912.00785v3 `gw_TT.tex`
    L266-271; arXiv:2111.09163v2 `prd_v1.tex` L74-76, L187, L516-540, as read by the kb): the
