@@ -7,7 +7,8 @@ rules of judgement fixed in prediction KC, batch 55, 05:37Z).
 
 CARD_RUN  run directory of q0145 (cases k1_ds32, k2_dq32t, k3_dq64, k4_dq128, k5_dq64p/m)
 CPU_RUN   run directory of the branch's processor battery (groups a, c, e)
-K3P_CASE  case directory of the processor run of k3_dq64 to t = 1.5
+K3P_CASE  case directory of a processor run of k3_dq64 whose second dump is at the card's
+          cycle (K3P2, tlim = 1.55; K3P to tlim = 1.5 dumps at t = 1.5, not at the card's 1.5217)
 MF_DIR    tracks/core/analysis/multi_field of a checkout holding the branch's readers
 
 First runs the branch's own reader mf_card.py unchanged (into OUT/mf_card; a failure there
@@ -122,18 +123,23 @@ def main():
                                and max(max(r) for r in rel_q) <= 0.2
                                and fmax <= 1e-8 and max(mrel) <= 1e-12))
 
-    # K3c: the card's first two dumps (t = 0, 1.5) read on their own, against K3P
-    k3dir = os.path.join(a.out, "k3_card_t0_t15")
-    os.makedirs(k3dir, exist_ok=True)
-    for i in (0, 1):
-        for ext in ("dump", "modes"):
-            nm = f"mfdq.sf.{i:05d}.{ext}"
-            if not os.path.exists(os.path.join(k3dir, nm)):
-                os.symlink(os.path.join(a.card, "k3_dq64", nm), os.path.join(k3dir, nm))
+    # K3c: the first two dumps of each side (t = 0 and the first cycle past 1.5) read on
+    # their own (a processor run to a later tlim writes a third dump; batch 55, K3P2)
+    def first_two(src, name):
+        dst = os.path.join(a.out, name)
+        os.makedirs(dst, exist_ok=True)
+        for i in (0, 1):
+            for ext in ("dump", "modes"):
+                nm = f"mfdq.sf.{i:05d}.{ext}"
+                if not os.path.exists(os.path.join(dst, nm)):
+                    os.symlink(os.path.join(src, nm), os.path.join(dst, nm))
+        return dst
+    k3dir = first_two(os.path.join(a.card, "k3_dq64"), "k3_card_first_two")
+    k3pdir = first_two(a.k3p, "k3_cpu_first_two")
     m256 = os.path.join(EX, "mf_dq_modes_n256.txt")
     qd = mf_card.q_reading(k3dir, 64, 256, m256)
-    qk = mf_card.q_reading(a.k3p, 64, 256, m256)
-    frows3 = [field_diff(x, y) for x, y in zip(mr.dumps(k3dir, "mfdq"), mr.dumps(a.k3p, "mfdq"))]
+    qk = mf_card.q_reading(k3pdir, 64, 256, m256)
+    frows3 = [field_diff(x, y) for x, y in zip(mr.dumps(k3dir, "mfdq"), mr.dumps(k3pdir, "mfdq"))]
     sdiff = [float(np.max(np.abs(np.array(qd["shell"][f]) - np.array(qk["shell"][f]))))
              for f in range(2)]
     f3 = max(max(r["phi"], r["phi2"]) for r in frows3)
@@ -212,7 +218,7 @@ def main():
                      label=rf"$|$card $-$ processor$|$, $Q_{f+1}$")
     ax[1].axhline(1e-6, color="k", lw=0.8, ls="--")
     ax[1].set_xlabel(r"$|n|$")
-    ax[1].set_ylabel(r"$Q_I$ error per shell, $64^3$, $t=1.5$")
+    ax[1].set_ylabel(rf"$Q_I$ error per shell, $64^3$, $t={qd['times'][-1]:.4f}$ (card)")
     ax[1].legend(fontsize=6)
     mr.save(fig, a.out, "fig_kc")
     print(json.dumps({"verdict": verdict, "all_held": res["all_held"],
