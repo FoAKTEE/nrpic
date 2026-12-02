@@ -4755,3 +4755,24 @@ block, measured 66,043 MiB at 2000 in JOURNAL-cosmo-amr.md), so that a later Loe
 of a few dozen blocks cannot stop the run again; list `analysis/c2_os/c2_os4.list` (committed).
 C2f and C2g' as written at 09:25Z (at most 1700 blocks used, at most 0.75 card-hours, a horizon
 before 25 M, exit 0).
+
+### Outcome FQ (10:12Z), scan run core-20261202-100149-059158f (3 cases, exit 0; C's restart file read in place), readers core-20261202-101123-92be09a and -101143-16ad482 (figure fig_fq_scan.png looked at)
+
+- **FQ-a HOLDS**: ntheta 33 with lmax 16 gives the 48 scan rows of C's g32 (ntheta 33, lmax 32)
+  exactly (area and mean expansion differ by 0): lmax does not enter a round sphere's integrals.
+- **FQ-b HOLDS**: ntheta 17, lmax 16 repeats C's g16 rows exactly.
+- **FQ-c HOLDS**: ntheta 65 (lmax 32) moves the mean expansion from ntheta 33 by at most 9.95e-3
+  (the step 17 -> 33 was 3.32e-2), the area by at most 4.4e-5. The shift is smooth in r (figure:
+  an offset of 0.0075 to 0.010, no noise), so it is a quadrature bias of a field with structure
+  on the cell scale, not scatter.
+- Zero of the round-sphere mean expansion and its area mass (reader 2): ntheta 17: r = 1.3637,
+  0.9771; 33: 1.4415, 1.0005; 65: 1.4627, 1.0070. Steps 0.0234 and 0.0065, ratio 3.6, an order of
+  about 1.85 in ntheta [measured on three grids, so the order is an estimate]. Not converged at
+  ntheta 33 at the 0.6 per cent level on this slice. [JUDGEMENT] The value at 65 exceeds the ADM
+  mass in shells C reported for this slice family (1.0010 at R = 100 M, C-20261202-055316-dc12714),
+  which an apparent horizon cannot (Penrose inequality): the zero of a round sphere's mean
+  expansion is not a horizon-mass estimate at this precision on this slice, or the slice's
+  expansion carries a mesh error above that level; a run with a known horizon decides.
+- Consequence for NEXT_SOURCE item 15: no source change is indicated by this; the deck setting
+  ntheta > lmax + 1 (oversampled quadrature) is the first remedy, and a smoothing would only move
+  the bias.
