@@ -171,9 +171,10 @@ def figures(res, out):
     import figstyle as fs
     fs.use_style()
     # spectrum figure
-    fig = plt.figure(figsize=(fs.FULL_WIDTH, 5.6))
-    ax1 = fig.add_axes([0.10, 0.45, 0.86, 0.52])
-    ax2 = fig.add_axes([0.10, 0.08, 0.86, 0.30])
+    fig = plt.figure(figsize=(fs.FULL_WIDTH, 6.2))
+    ax1 = fig.add_axes([0.10, 0.50, 0.86, 0.47])
+    axb = fig.add_axes([0.10, 0.385, 0.86, 0.10])
+    ax2 = fig.add_axes([0.10, 0.075, 0.86, 0.28])
     k = np.logspace(-2, np.log10(30), 2000)
     ax1.loglog(k, F.P_IR*F.p_paper(k), color=fs.PAL["blue"], label="exact formula (2405.10692 L748-754)")
     r5 = res["R5"]
@@ -184,9 +185,14 @@ def figures(res, out):
              ("box S, 128^3 (STOLAS |n| <= 32): 0.70-22.5 $k_0$", 1/k0n, 32/k0n, fs.PAL["yellow"]),
              ("box S, 32^3: 0.70-5.6 $k_0$", 1/k0n, 8/k0n, fs.PAL["orange"])]
     for i, (lab, a, b, c) in enumerate(bands):
-        y = 1e-12*10**(-0.75*i)
-        ax1.plot([a, b], [y, y], color=c, lw=3, solid_capstyle="butt")
-        ax1.text(a, y*2.2, lab, va="bottom", ha="left", fontsize=8)
+        y = 2.0 - i
+        axb.plot([a, b], [y, y], color=c, lw=3, solid_capstyle="butt")
+        axb.text(a/1.08, y, lab, va="center", ha="right", fontsize=7)
+    axb.set_xscale("log")
+    axb.set_xlim(1e-2, 30)
+    axb.set_ylim(-0.6, 2.6)
+    axb.set_yticks([])
+    axb.set_xticklabels([])
     ax1.axvline(res["R3"]["kmax"], **fs.MASK_LINE)
     ax1.axvline(res["R3"]["kdip"], **fs.MASK_LINE)
     ax1.set_ylabel(r"$\mathcal{P}_\zeta$")
@@ -234,7 +240,7 @@ def figures(res, out):
         ax2.text(nm*0.97, 2.2, lab, rotation=90, ha="right", va="top", fontsize=8)
     ax2.axhline(0.01, **fs.GUIDE)
     ax2.set_ylim(5e-3, 3)
-    ax2.set_xlabel(r"$|n|$ (shells are the same on every mesh; nmax = N/4 marked)")
+    ax2.set_xlabel(r"$|n|$ (same shells on every mesh; nmax = N/4 marked)")
     ax2.set_ylabel("per-shell tolerance of F4-a")
     ax2.legend(loc="lower left", frameon=False, fontsize=8)
     fs.save(fig, os.path.join(out, "fig_f4_design"))
