@@ -714,3 +714,12 @@ E-20261202-173732-bd01ef2, figure `fig_mesh_read.png` looked at (E against 1/N^2
   property of the continuum system at that size; (V) stays failed as written and no statement of agreement or
   disagreement follows. What q0154 decides: the order and the extrapolated remainder (0.74e-3 on seeds 0-1).
 - Card-hours of the two entries: 1.21.
+
+## entry-26 (2026-12-02 14:20 PST, lead of E, batch 70): q0154 closed; what the read of seeds 2-3 at 192^3 is expected to give
+
+q0154 E-g3-mesh192b (run E-20261202-145133-438f4f2, job 6087) closed by `nrpic-run finish` at 22:02 UTC (four members
+x192_p2, x192_m2, x192_p3, x192_m3). The reader is entry 25's `g3/mesh_read.py` unchanged, now with `--q0154`. Entry 24's
+P24-1 to P24-4 stand as written; added before the read, from entry 25: the 160 -> 192 change of seeds 2 and 3 equals
+that of seeds 0 and 1 (-1.43e-4, -1.42e-4) to within 5 per cent, so p of the four-seed pair mean lies in [5.3, 5.8] and
+the extrapolated mesh part of the 128^3 excess is 0.74e-3 to 0.80e-3. Refuted if a seed's 160 -> 192 change lies
+outside [-1.6e-4, -1.25e-4] or the pair-mean p outside [5.0, 6.1].
