@@ -116,3 +116,34 @@ which bounds the lower tail more sharply than a gamma law of the same variance. 
 A Gaussian-field tail estimate (the shell power of delta phi/phi_b at N = 2.07 averaged over the
 seeds, random Gaussian amplitudes, the same half68 reading) is to be written as entry 2 before the
 fifty start, with its own prediction, so that a p-value below 1/51 can be stated if r = 0.
+
+## Entry 2 (2026-12-02 06:45 PST): Gaussian-field tail, a second prediction, before the fifty start
+
+Run E-20261202-142107-4194f4f (`scripts/grf_tail.py`, `results/grf_10.json`; 1 core, 16 min): the shell
+power of each row's contrast field measured on the ten old seeds' dumps, 8000 Gaussian realisations
+drawn with it (the five rows from one white noise, so J too), the run's half68 reading; bootstrap of
+the ten seeds (20 x 800) for the spread of the tail probability. It is a semi-analytic model of the
+ensemble at linear order, not a simulation: shell-averaged power, rows coherent [JUDGEMENT].
+
+What it gives:
+- Primary row (delta phi at 2.07): emulated mean 6.55e-6 (seeds 6.55e-6), sd 0.62e-6, 1st and 5th
+  percentiles 5.38e-6 and 5.65e-6; P(w < P1/(2 pi)^(3/4) = 5.21e-6) = 0.0028 (bootstrap 10-90 per cent:
+  0 to 0.0064); expected minimum of sixty draws 5.39e-6.
+- Other rows: P(w < P1's) = 0.0004 (delta phi 1.81), 0.0039 (2.31), 0.0051 (delta K 1.55), 0.0045
+  (1.81); J: 0.0030 (bootstrap 90th percentile 0.0064). Emulated correlation of ln w between rows
+  0.992-0.999, as the seeds' (>= 0.994).
+- A tension inside the prediction: the emulated sd (0.62e-6) is two thirds of the ten seeds' sd
+  (0.94e-6), which rests on the two high seeds U0 (8.6e-6) and U6 (7.8e-6). Either those two are a
+  fluctuation of the upper tail, or the ensemble has a heavier upper tail than a Gaussian field with
+  the mean shell power has.
+
+Prediction from it (refutable by the fifty):
+- If the emulator holds: r = 0 for the primary row with probability 0.87 and for J with 0.86
+  ((1 - q)^50); expected r over all rows 0.02-0.26. The sixty-seed minimum of the primary row near
+  5.4e-6.
+- Test of the emulator itself, decided before it is used: it is accepted if the sd of the fifty new
+  seeds lies inside the 2.5-97.5 per cent range of the sd of fifty emulated draws (computed in the
+  reading run) and a two-sample KS test of the fifty against the emulated sample gives p > 0.01; else
+  it is refuted and its tail probability is not quoted as a p-value (the rank test stands alone).
+- If accepted and r = 0, the decision rule's rank p-value (0.039) is the verdict's number and the
+  emulated tail probability (with its bootstrap band) is quoted beside it as the model estimate.
