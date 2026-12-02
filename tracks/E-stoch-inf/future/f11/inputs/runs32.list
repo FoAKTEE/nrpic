@@ -1,0 +1,4 @@
+# F11 processor members at 32^3 (JOURNAL entry 3); release core-v0.12 athena_cpu
+P32a pa_s1.athinput
+P32L pa_s1.athinput scalar_field/noise_mode_scale=1.0e-3
+P32b pa_s01.athinput

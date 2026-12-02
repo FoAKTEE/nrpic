@@ -154,7 +154,7 @@ json.dump(res, open(os.path.join(OUT, "linear_lw.json"), "w"), indent=1)
 
 figstyle.use_style()
 fig = plt.figure(figsize=(8, 3.2))
-ax1 = fig.add_axes([0.08, 0.15, 0.4, 0.75])
+ax1 = fig.add_axes([0.11, 0.15, 0.37, 0.75])
 ax2 = fig.add_axes([0.58, 0.15, 0.4, 0.75])
 cols = figstyle.series_colors(4)
 for j, N in enumerate((32, 64, 128, 256)):

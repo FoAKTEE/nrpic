@@ -1,0 +1,3 @@
+# F11 processor members at 64^3 (JOURNAL entry 3); nmax2 = 256
+P64a pa_s1.athinput mesh/nx1=64 mesh/nx2=64 mesh/nx3=64 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 scalar_field/noise_nmax2=256 scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f11/inputs/modes_pa_s1_n256.txt
+P64b pa_s01.athinput mesh/nx1=64 mesh/nx2=64 mesh/nx3=64 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 scalar_field/noise_nmax2=256 scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f11/inputs/modes_pa_s01_n256.txt time/cfl_number=0.025

@@ -58,3 +58,44 @@ Predictions for `scripts/linear_lw.py` (first order, same modes, window and init
   N_b = 6: 32^3 in [2, 6] per cent, 64^3 in [1, 2], 128^3 in [0.3, 1], 256^3 in [0.1, 0.4] (the spectrum rises
   towards the box's highest modes, so the top e-fold of modes dominates). Refuted: outside by more than a
   factor 2.
+
+Outcome of entry 2 (run E-20261202-092017-987f334, `linear_lw.json`, figure `fig_linear_lw.png` looked at;
+its left label is clipped, margin widened in the script for the next run):
+- sigma = 1: var_LW/var_lattice - 1 = +0.18, +0.28, +0.34 to +0.41, +0.37 to +0.45 at N_b = 3, 4, 5, 6 (32 to
+  256 cells). HELD (inside [+0.05, +1.0], positive). Per shell at N_b = 6 the excess is about +0.45 for the
+  modes injected first and falls to +0.04 for the last ones (still in the window at the end).
+- sigma = 0.1: +0.0015, +0.0023, +0.0027 to +0.0031, +0.0028 to +0.0033. HELD (below 0.01); the ratio of the
+  two excesses is 120 to 140, near the sigma^2 = 100 of the argument.
+- Sampling floor: REFUTED, by a factor 3 to 75. Relative sd of the one-point variance of ONE box at N_b = 6:
+  13.5 % (32^3), 8.6 % (128^3), 7.5 % (256^3); at N_b = 3: 24 %. My reasoning assumed a spectrum rising to the
+  box's top modes; in USR every super-Hubble mode grows like 1/sqrt(eps1), so the spectrum over the box's
+  band is nearly flat in ln k and the few lowest modes weigh as much per e-fold as the many highest. This is
+  the "2.2 per cent for a flat spectrum" case of A-B4 (PLAN.md section 6) for 16 boxes (8.6 %/4).
+  Consequence: an UNPAIRED comparison (Langevin paths with their own noise against lattice boxes) cannot see
+  the sigma = 0.1 long-wavelength excess (0.3 %) with 16 x 128^3 + 2 x 256^3 boxes (sampling 2.2 % and 5.3 %);
+  it sees the sigma = 1 excess (+40 %) at many standard deviations. The comparison must be PAIRED: the Langevin
+  equations driven at every cell by the box's own mode amplitudes (COMPARE.md section 5).
+
+## Entry 3 (2026-12-02 01:25 PST): predictions for the processor members at 32^3 (and 64^3)
+
+Members (`inputs/runs32.list`, `inputs/runs64.list`; release core-v0.12 `athena_cpu`, one core each, to
+t = 6 = N_b 8, dumps every 0.1 with phi Pi chi K alpha and the conformal metric): P32a (sigma = 1, full
+amplitude), P32L (sigma = 1, noise_mode_scale 1e-3: linear), P32b (sigma = 0.1, full); P64a, P64b the same at
+64^3 (nmax2 = 256). Disk: 61 dumps x 11 variables: 2.9 MB per dump at 32^3 (0.18 GB per member), 23 MB at 64^3
+(1.4 GB per member); total about 3.4 GB.
+
+Predictions (written before any member ran):
+- All five end at t = 6 with exit 0 (no guard stop); 60 per cent confident for P32a/P64a (sigma = 1 puts
+  R ~ 0.1 modes in at horizon crossing), 85 per cent for the others. A guard stop is reported, not hidden.
+- P32L (linear test of the reader, review S8): on the slices phi = phi_b(t*), t* = 1, 2, 3, 4, the reader's psi
+  (dN minus the trace-free scalar part) equals -R^NR of the dump nearest t* (ladder_lib convention, R^NR =
+  c[chi]/(2<chi>) + (1/4) n n c[gt] + (H_b/Pi_b) c[phi]) to rms(psi + R^NR)/rms(R^NR) < 1e-2; its box variance
+  is within 3 sampling standard deviations (one box: 13-24 per cent, entry 2 outcome) of sum m |W R|^2/L^3 of
+  linear_lw.py. No cell flagged.
+- P32a, P32b: no cell 'backward' or 'recross' at N_b = 3, 4; at N_b = 6 fewer than 1 per cent of cells 'none'
+  (lagging beyond t = 6). std(dN) at N_b = 4 in [0.015, 0.08] for both (paper A's full band 0.042 at N_b = 4 with
+  the printed background, 9-17 per cent less with the tuned one, repro/langevin README L154-159; the box band
+  [2, 4.08] holds the injections up to N_b = 4). Skewness of dN at N_b = 5 and 6 positive (paper A: 0.3-0.6,
+  Ito reading). One box: these are scouting numbers, sampling 13-24 per cent on the variance.
+- P64a/P64b: std(dN) larger than at 32^3 by the e-fold of modes added (band [2, 4.77]), between 1.0 and 2.5
+  times the 32^3 value at N_b = 5 and 6.
