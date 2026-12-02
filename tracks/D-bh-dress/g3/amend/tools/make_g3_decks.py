@@ -168,7 +168,38 @@ def write_16n(data_run):
     return 0
 
 
+def write_12ue1():
+    """G-12u-e1 (g3g12ue1.athinput), written 2026-12-02 (batch 61; g3/amend JOURNAL entry 22; decision 0072 item 4):
+    G-12u's deck (root 144, blocks of 36) with shift_eta = 1.0 instead of 2.0, the one change of G-8-e1; finder grid
+    (16, 8) as G-12u, its partner (decision 0059 item 1); release core-v0.9, G-12u's build (K3, K4: v0.8 = v0.9 =
+    v0.10 bytes on the G-8 deck). Writes only this deck; the other decks are not rewritten."""
+    src = SRC.read_text()
+    body = src[src.index("<comment>"):]
+    body = rep(body, "tlim       = 260.0\n", "tlim       = 400.0\n")
+    body = rep(body, "initial_radius_0  = 0.8\n", "initial_radius_0  = 1.6\n")
+    body = rep(body, "ah_exc_max_growth = 8.0\n", "ah_exc_max_growth = 4.0\n")
+    body = rep(body, "variable  = z4c\nslice_x3  = 0.001\ndt        = 10.0\n",
+               "variable  = z4c\nslice_x3  = 0.001\ndt        = 5.0\n")
+    for ax in ("nx1", "nx2", "nx3"):
+        body = set_key(body, "mesh", ax, 144)
+        body = set_key(body, "meshblock", ax, 36)
+    body = rep(body, "shift_eta       = 2.0\n", "shift_eta       = 1.0\n")
+    body = set_key(body, "job", "basename", "g3g12ue1")
+    head = src[:src.index("<comment>")]
+    hdr = ("# g3g12ue1: G-12u-e1: M/12 everywhere (root 144, blocks of 36) with shift_eta = 1.0 (gauge leg on M/12). Track D,\n"
+           "# G3 (scope/SCOPE_G3.md section 3, A4 S6, A6; g3/amend JOURNAL entry 22; decision 0072 item 4, 2026-12-02).\n"
+           "# Written by tracks/D-bh-dress/g3/amend/tools/make_g3_decks.py --only12ue1 from excguard/inputs/esflg8.athinput:\n"
+           "# G-12u's deck (tlim 400 M, initial_radius_0 1.6, ah_exc_max_growth 4, z4c slices every 5 M) with shift_eta 1.0\n"
+           "# instead of 2.0. Finder grid ntheta 16, lmax 8 as G-12u (decision 0059 item 1).\n"
+           "# Executable: release core-v0.9 (.work/build_gpu_v09/src/athena), G-12u's. EG8's header follows.\n#\n")
+    (OUT / "g3g12ue1.athinput").write_text(hdr + head + body)
+    print(OUT / "g3g12ue1.athinput")
+    return 0
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--only16n":
         sys.exit(write_16n(sys.argv[2]))
+    if len(sys.argv) == 2 and sys.argv[1] == "--only12ue1":
+        sys.exit(write_12ue1())
     sys.exit(main())

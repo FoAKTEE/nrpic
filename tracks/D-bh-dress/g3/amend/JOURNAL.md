@@ -609,3 +609,71 @@ named for keeping - the readers use the finder, removal and snapshot files, and 
 which the rule keeps). Predictions: entry 19 (cost [4.5, 8], about 5.5 in about 7 segments; G3-G1 and G3-G4 as section 4
 with A4). Disk: about 36 GB with the retention (17 snapshots 17 GB, three restart pairs 11 GB, slices and histories
 about 8 GB), about 100 GB without it.
+
+## Entry 22 (2026-12-02 02:42 PST, lead of batch 61, before the run): G-12u-e1, the gauge leg on M/12 (decision 0072 item 4)
+
+Ruling 0072 item 4: G3-E1 stays FAILED as written and is quoted as a systematic of 1.0e-3 at M/8; the member that
+separates mesh error carried by the coordinates from a change of slicing is approved as a chain at priority 5 with
+retention. Deck `decks/g3g12ue1.athinput` (`tools/make_g3_decks.py --only12ue1`): G-12u's deck with shift_eta 1.0
+instead of 2.0, the one change of G-8-e1 (diff read: header, basename, shift_eta; against g3g8e1 only header, basename,
+root 144 and blocks of 36). Finder grid (16, 8) as G-12u (decision 0059 item 1). Executable: release core-v0.9 card
+build, G-12u's own, so the decisive pair G-12u / G-12u-e1 has no build difference (K3, K4: v0.8 = v0.9 = v0.10 bytes on
+the G-8 deck; Delta_8 already pairs v0.8 with v0.10). No processor smoke test: the deck is G-12u's (ran to 400 M,
+8.55 card-hours, D-20261129-020450-a57f69b) with the one-line change whose smoke S-e1 held at M/8 (entry 13) and which
+left the cost unchanged there (G-8-e1 2.19 against G-8 2.20) [JUDGEMENT].
+
+Quantities (reader: a copy of tools/gauge_read.py with a member G-12u-e1, after `nrpic-run finish`): window means e-bar
+of e_h in 50 M windows of tau_rem; Delta_h(w) = e-bar_{h,e1}(w) - e-bar_h(w) (shift_eta 1 minus 2) at h = 8, 12;
+r(w) = Delta_12(w) / Delta_8(w); q(w) = e-bar_12(w) / e-bar_8(w), the factor by which the mesh error itself falls from
+M/8 to M/12. Measured (run D-20261202-094032-e24dab7, gauge_read.json):
+| window (M) | 150 | 200 | 250 | 300 | 350 | 400 | 450 |
+|---|---|---|---|---|---|---|---|
+| Delta_8 | +4.04e-4 | +6.97e-4 | +8.60e-4 | +9.86e-4 | +9.84e-4 | +9.72e-4 | +8.66e-4 |
+| q | 0.298 | 0.360 | 0.324 | 0.327 | 0.387 | 0.425 | 0.469 |
+Decisive windows: the six from 200 to 450 M (|Delta_8| >= 7e-4, at least 4 of its standard errors).
+Resolution: sigma(Delta_12) about 8e-5 (standard errors of G-12u's window means 5.5e-5 to 7.4e-5, 1.4e-4 at 450 M),
+so sigma(r) about 0.1; the run-to-run scatter of two card runs of one deck is not measured [TO VERIFY] and would add
+to it.
+
+- Reading A, mesh error carried by the coordinates (shift_eta 1 halves the horizon's coordinate radius, so the same
+  mesh resolves it with half the cells): Delta_12 falls with the mesh as the error itself, r(w) about q(w), i.e.
+  Delta_12 = +2.5e-4 to +4.1e-4. A HOLDS if the median of r over the six windows is at most 0.60 and r <= 0.75 in at
+  least five of six. (A median below 0.15 is A in a stronger form: the gauge difference converges faster than the
+  error; stated so.)
+- Reading B, a change of slicing (lapse_advect = 1: the shift moves the 1+log slicing, and the horizon on another slice
+  differs by an amount the mesh does not remove): r about 1, Delta_12 = +7.0e-4 to +9.9e-4. B HOLDS if the median of r
+  is at least 0.75 and r >= 0.60 in at least five of six windows.
+- Each reading is REFUTED as the whole cause by the other's condition. Median r in (0.60, 0.75), or neither count met:
+  MIXED; both parts quoted per window, the slicing part S(w) = (Delta_12 - q Delta_8) / (1 - q) and the mesh part
+  Delta_8 - S. Median r above 1.33, or Delta_12 of the opposite sign to Delta_8 in three or more of the six windows:
+  NEITHER reading; candidates then (not named before a run that could fail): card run-to-run scatter, the finder.
+- My expectation [JUDGEMENT]: A, median r in [0.3, 0.6]. For: the sign of Delta_8 is that of a coarser mesh (e1 lies
+  further above the exact law, as G-8 above G-12u), and G-8-e1's horizon spans 17 cells of radius against G-8's 36.
+  Against: the mesh difference is an offset of M_AH set in the first 20 M (entry 16) while Delta_8 is a drift growing
+  from 150 to 300 M; and a plain cells-per-radius scaling would put e-bar_8e1 at 4 to 9 times e-bar_8 (measured: 1.4
+  times). I give B or MIXED about one chance in three.
+Other items, each refuted outside its band:
+- Run: reaches 400 M within the cap (12 card-hours, 12 segments); cost in [7.5, 10.5] card-hours (G-12u 8.55 in 11
+  segments); every dust removal by reason 3, none by 2 after the first 2 M of a segment, none by 5, no badmetric or
+  guard file; >= 99 % of the searches after 2 M found; the t = 0 search found at G-12u's 0.99974773 within 1e-9 (same
+  data; the shift damping acts only in the evolution).
+- Horizon coordinate radius (minimum radius of the last search near 399 M): G-12u-e1 / G-12u in [0.40, 0.60] (M/8:
+  2.183 / 4.528 = 0.48).
+- M_AH(G-12u-e1) - M_AH(G-12u) at 300-400 M of t: A about +0.7e-3 to +0.9e-3 (q times G-8-e1's +2.0e-3), B about +2.0e-3.
+- G3-G1 at G-12u-e1: every 10 M bin within +-0.5 %; bins in [+0.03, +0.25] % (A: about +0.07..+0.13 %, B: +0.14..+0.19 %).
+- G3-G5 at G-12u-e1: |s - s_LTB| <= 0.03 per window.
+Later readings and the restart files they need (the retention keeps the newest three and these):
+- R1 the reader above: horizon summary and status files, removal record, histories; no restart file.
+- R2 polished finder probes (tools/polish_probe.py) on grids (16,8), (32,16), (48,24) of the 400 M slice: the LAST
+  restart file (kept by KEEP_RST), beside the 400 M files of G-12u, G-8, G-8-e1 (all kept; every file of those chains
+  exists): whether the finder's angular truncation differs between the gauges (the e1 surface is half the coordinate
+  size), a third candidate for Delta and the cheapest test of it.
+- R3 the same at a slice in the growth phase of Delta, 200 M. In G-12u's chain 200 M was rst 00013 (27 files; segment
+  ends at 1, 4, 6, 9, 11, 14, 16, 19, 22, 24, from chain/events.log); the numbers move with the segmentation, so
+  KEEP_RST_LIST = 12,13,14 (of three consecutive files at least one is a 25 M output between 175 and 225 M, a time
+  G-12u, G-8 and G-8-e1 also have).
+Card-hours: cap 12, expected about 8.5; G3 then 17.34 used + 8 (q0159 cap) + 12 = 37.3 at most of 60. Chains of this
+owner: q0159 (waiting) and this one = two, the limit. Disk: a restart pair is 6.90 GB (G-12u: 6.84 GB rst + 0.07 GB
+prt); at rest at most six pairs (three newest + three named) = 41 GB, up to three more during a segment before the trim
+= 62 GB, plus 2.2 GB of snapshots, slices and histories (G-12u without rst/): at most about 65 GB, below the 0.3 TB
+bound (without retention it would be about 190 GB, as G-12u).
