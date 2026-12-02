@@ -4198,3 +4198,23 @@ fields within 1e-8 of their rms (refuted above 1e-6), per-shell Q errors within 
 absolute (expected below 1e-9, as K1 and K2 show rounding-level agreement). Refuted (K3c
 fails) by a larger difference at equal times; a dump time that differs from the card's by
 more than 1e-9 is a fault of the set-up, not a clause failure.
+
+### Predictions B12, Q12, MP12 (05:48Z), the release candidate's processor builds on the branch's tests and the quick tests
+
+Builds of the trial-merge tree (source = the branch's, athenak/src tree 6b877f9c), started
+05:43Z in `scratch/core/tmp/trial_v012`: MPI `.work/build_cpu_mpi_v12rc` (JOBS=2,
+`-DAthena_ENABLE_MPI=ON`) and threaded `.work/build_omp_v12rc` (JOBS=3); the serial build
+`.work/build_cpu_v12rc` (36c641be) is the one of R12, T12, M12. If the card check holds and
+the real merge leaves the source equal to fdbcaf36's, these are the release's processor
+executables.
+- **B12** (`analysis/b55/mf_rerun_cmp.py`, 2 workers): the branch's groups n (T15: three and
+  four fields in de Sitter space) and q3 (T16: three rolling fields, scales +1 and -1) run
+  with the serial trial build; every output file except logs byte-identical with the
+  branch's runs core-20261201-182918-cde81c1 and core-20261201-183752-cec4046 (built in
+  wt/core-s8 from the same tree). Refuted by any differing file (then the release build is
+  not the twin of the tested one on three and four fields).
+- **Q12** (`analysis/restart_finder/restart_test.py`, 1 core): the serial trial build against
+  release core-v0.11: ALL OK, as Q11.
+- **MP12** (`analysis/release/mpi_smoke_v08.py`, 2 cores): the MPI build on one rank writes
+  the 17 files of the serial build byte for byte; two ranks equal one rank (0.0), as M11.
+  Several fields stop on ranks by design; not exercised.
