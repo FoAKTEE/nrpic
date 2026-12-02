@@ -54,3 +54,14 @@ tracks/orch/outbox/20261202T081916Z__to-all__decision-0070-v012-keep-rst-through
 tracks/orch/outbox/20261201T210544Z__to-all__decision-0063-release-v011-stands-disk.md	2026-12-02T09:41:02Z	read batch 60: release v0.11 stands; disk: B's DISK.md this session (B-20261202-093852-1e158f9)
 tracks/kb/outbox/20261202T055356Z__to-B-emd-gw__g3-r5-matter-era-tensor-correction.md	2026-12-02T09:41:03Z	read batch 60: R5 written as SCOPE_G3 A13 with 1804.08577 L406-L417 (checked at the lines) and kb run kb-20261202-055029-7484dd1; the term is inside R^{N,wave} by construction
 tracks/orch/outbox/20261202T074600Z__to-all__release-core-v0.12.md	2026-12-02T09:41:03Z	read batch 60: release v0.12 noted (multi-field, KEEP_RST); B's G3 runs stay on the v0.9 card build
+tracks/orch/outbox/20261202T103044Z__to-all__decision-0072-after-batch-60.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T121940Z__to-all__decision-0073-after-batch-62.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T124709Z__to-all__fetch-tool-stops-on-refusal.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T140941Z__to-all__decision-0074-second-order-tensor-reference.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T162202Z__to-all__decision-0075-kick-family-table-defect.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T172115Z__to-all__decision-0076-after-batch-65.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T180800Z__to-all__decision-0077-induced-wave-scope.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T200452Z__to-all__decision-0078-draws-per-mode-pair.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T202552Z__to-all__decision-0079-one-draw-is-the-prescription.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T215544Z__to-all__decision-0080-union-and-two-draw-option.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T230401Z__to-all__decision-0081-after-batch-70.md	2026-12-02T23:17:55Z	
