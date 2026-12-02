@@ -1996,3 +1996,9 @@ Prediction before crossing_check.py runs on N-P0 (A-20261201-125233-f505653/N-P0
   (eta (6.2, 6.3] = (4.690, 4.863] t_H, as NB, which has N-P0's lattice and mesh spacing); NP the same or one earlier;
   NM and N-q128 the same or one earlier. Refuted: J later than the separation in any run, or more than one snapshot
   earlier.
+
+### Added 03:04 PST, before a second reader run: the triaxial Newtonian controls N-z128 and N-z in the J measure
+N-z128 (A-20261125-160633-e38d321/N-z128; S1L's Newtonian control, DERIVATION_C.md line 56, 3.62 t_H) and N-z (the same
+particles on a 64^3 mesh, 4.55 t_H) enter c of S1L. Prediction [JUDGEMENT]: a pancake along z inverts J in the same
+snapshot as the z separation (J is the product of the three stretches, two of them near 1): N-z128 J bracket eta
+(5.5, 5.6] = (3.588, 3.734] t_H, N-z (6.1, 6.2]. Refuted: J at another snapshot.
