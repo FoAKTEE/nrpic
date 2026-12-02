@@ -43,7 +43,14 @@ the spike is set by dt/w (two members with dt/w = 0.49 and dt differing by 2 agr
 | 5 | E-f4-r128 | `cards/R128_w01_c10.athinput` (box R, 128^3, nmax2 1024, w = 0.01, cfl 0.1) | 4 seeds as #1 (mesh partners of #4 on |n| <= 32) | 1735 each | 4 x 0.12 = 0.5 | 4 x 1.3 GB = 5 GB |
 
 Entries 1-3 (1.7 card-h, 13 GB) are F4.1's like-for-like and its legs; 4-5 (4.9 card-h, 45 GB) are the plan's rise box
-(0.0625-4 k0), worth running only after 1-3 have been read. PLAN.md budgets 3.0 card-hours for F4.1: entries 1-3 fit,
+(0.0625-4 k0), worth running only after 1-3 have been read, and entry 5 (the 128^3 mesh leg) before entry 4: in box R
+the shells below about 0.15 k0 sit next to Starobinsky's dip (0.038 k0), where the late power is ill-conditioned with
+respect to the mode's velocity near the kink (d ln P / d(R'/R) = -379 at 0.0625 k0, -65 at 0.125 k0, -4 at 0.5 k0, at
+0.2 e-folds before the kink; O(1) at every shell of box S; run E-20261202-112012-5b9bf42). The 32^3 box R members show
+a paired deviation of +3.5 per cent (dt/w = 0.49) and +2.6 per cent (dt/w = 0.25) at |n|^2 = 1 (t = 6; JOURNAL entries
+8 and 10), consistent with a k-independent velocity error of about 1e-4 R whose source (step in part, mesh not tested)
+is not identified. Box R's tlim 8.5 is late enough (route 3: the power at N* + 8.5 within 2e-4 of N* + 12; at N* + 6
+it is still 16-29 per cent low). PLAN.md budgets 3.0 card-hours for F4.1: entries 1-3 fit,
 4-5 do not without the lead's decision. Lists (gpu_batch.sh format, one line per member, `<name> <deck>
 job/rng_seed=<seed>`): `inputs/cards/s128a.list` (entry 1, seeds 20261211-12), `s128b.list` (entry 1, seeds
 20261213-14), `s128w_s64.list` (entries 2 and 3), `r128.list` (entry 5). Each 128^3 member is about 0.28 card-h, so
@@ -69,7 +76,10 @@ and the same with `s128b.list` (E-f4-s128b), `s128w_s64.list` (E-f4-s128w, 0.65 
 
 - F4-a1 (paired, sampling-free; the test of the code): per shell, NR power of R^NR over the realisation's own
   linear power (lockstep `.modes` x draws) at the last dump within 2 per cent at every shell and 1 per cent for
-  k <= k_max/2 (PLAN A-B2), in every member of #1, #4.
+  k <= k_max/2 (PLAN A-B2), in every member of #1, #4. 32^3 box S: 6.98e-3 at the top shell, 6.4e-4 at |n| <= 4
+  (dt/w = 0.49). For box R the shells with |d ln P/d(R'/R)| > 20 (k < 0.2 k0) are reported with that conditioning
+  number beside them and judged only together with the mesh leg #5 (a deviation that falls with the mesh is
+  discretisation; one that does not is a defect for core).
 - F4-a2 (reference leg): per shell |P_NR/P_ref - 1| <= 0.01 + 3/sqrt(S M_n) with P_ref the Mukhanov-Sasaki
   reference with the deck's own table potential at the dump time (route 3); chi^2 over the shells k <= k_max/2 with
   variance 1/(S M_n) below its 99th percentile; and (added here) the M-weighted mean of P_NR/P_ref - 1 over all
@@ -109,8 +119,12 @@ and the same with `s128b.list` (E-f4-s128b), `s128w_s64.list` (E-f4-s128w, 0.65 
   `repro/figs/RESULTS.md` Fig. 5); F4-a2 holds; the weighted mean within 0.5 per cent; sigma_NR/sigma_lin,own = 1.000
   +- 0.01 per seed; F4-c holds unless the second-order part exceeds 1 per cent.
 - #2: per-shell change below 0.3 per cent (F4-b holds).
-- #4: F4-a1 holds; against the exact formula the low shells sit 1 per cent above it (slow roll), which F4-a2 against
-  P_ref does not count as a failure.
+- #4: F4-a1 holds above 0.2 k0; below it the paired deviation is of order 1 per cent at 0.0625 k0 if the velocity
+  error falls with the mesh as the 32^3 -> 256^3 step and mesh suggest [JUDGEMENT, the weakest prediction here];
+  against the exact formula the low shells sit 1 per cent above it (slow roll), which F4-a2 against P_ref does not
+  count as a failure.
+- #5 against the 32^3 processor members: the paired deviation at 0.0625 k0 falls below 1 per cent (128^3, dt/w =
+  0.49). If it stays at 2-4 per cent, the source is neither mesh nor step and goes to core before #4 runs.
 - What would refute the deck design: F4-a1 failing at the shells that exit during the kink (k ~ 1-3 k0) by more than
   the paired tolerance, with the w-pair (#2) changing them by more than the reference predicts: then the time step
   through the kink (dt/w = 0.49) is not enough on the card build and the entry is rerun at cfl/2 before any reading.
