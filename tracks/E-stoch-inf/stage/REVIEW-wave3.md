@@ -1233,3 +1233,18 @@ cause named. Recorded in the note (one sentence, one ledger row).
 **q0154** (third mesh of the variance set): closed (E-20261202-145133-438f4f2), read with entry 25's reader
 (E-20261202-222926-1bb3c8e); P24-1 to P24-3 hold on four seeds, p = 5.543; entry 26 holds; (V) restated in
 stage/G3/OPEN.md (batch 70 update) with the mesh dependence in numbers and without a cause.
+
+**Draws** (decision 0080 item 2(d); draws/JOURNAL entries 1-2; stage/DRAWS.md): the lead's own package, run on
+processors (17 members, 5 cores, 9 min each; readings E-20261202-223858-697c3bf, E-20261202-225200-f7f7997;
+`draws/fig/fig_draws.png` looked at, panel (d) plots half the variance, recorded). D1 holds (the pair members are
+byte-identical across executables, so the comparison mixes no build), D3, D4, D6 hold; D2 and D5 failed as written
+by 2.45 and 2.85 s.e., not refuted; an isotropic box-mean residual of M at late times in both ensembles was not
+predicted (posted to core). Not checked by a second agent (decision 0009: a second agent should check DRAWS.md before
+the note cites it).
+
+**Package rebuild of the large-NG table** (decision 0080 item 3; sigw_prep entries 7-8): tree-level peak 9.970e-4 at
+4.2181 k_ref against the package's 9.948e-4 at 4.2181 (+0.22 per cent): the package's joins and anchor reproduce its
+spectrum without a fitted width or a rescaled V. Tables and _pkg decks committed; no simulation run.
+
+Gate status after batch 70: G0, G1, G2, G2T (first order), G3 (narrowed) signed (coord/GATES.md); no package is
+offered for a new gate. Card-hours this session: 0.

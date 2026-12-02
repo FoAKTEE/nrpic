@@ -293,3 +293,23 @@ cent), the third join sits at 1.5976 not 1.5978]. Refuted beyond 5 per cent in a
 failure would say the template or the anchor is not what the package's background holds. Also expected: the table
 background follows the model's eta to the accuracy of entry 4 (P2) and the peak in the table background (P6)
 within 0.5 per cent of the model's.
+
+## Entry 8 (2026-12-02 15:04 PST, the lead of E, batch 70): outcome of entry 7
+
+Run E-20261202-223859-223a090 (`reconstruct.py OUT --models largeNG --package --workers 2 --meshes 32,64,256`, 22 min,
+exit 0; `results/reconstruct_pkg.json`; `fig/pkg/fig_spectra.png` looked at: one peak at 1e-3 near 4.2 k_ref, the IR dip
+near 0.09, the UV oscillation, no D = 40 curve (not computed in package mode); the legend's "anchor at N* (D = 2)" is
+a stale label of the script, the title gives D = 7.000).
+- Tree-level peak 9.9701e-4 at 4.2181 k_ref against the package's 9.9484e-4 at 4.2181 k_ref
+  (`Pot_Scan_Case_I_etaIII=-5/-3_spectrum.txt`, comparison value of kb lead_b69): +0.22 per cent in amplitude, 0.00
+  per cent in k. Prediction (within 2 per cent and 0.5 per cent) HELD; without any rescaling of V.
+- P1: the exact background follows eta(N) to 9.2e-11. P2: the table background deviates in eta by 5.9e-5 (h), 7.4e-6
+  (h/2), 4.4e-4 (2h). P6: the peak in the table background 9.9732e-4 at 4.2189 (h), equal to the model's at the same
+  late time (9.9732e-4 at 4.2184) to 1e-6: held.
+- Row check at the package's Delta N (formula, not the package's join): P_max 0.948e-4, 0.951e-3, 0.963e-2, 0.0978,
+  0.992 for the target 1e-4 ... 1 (the row formula is not the package's Delta N; recorded, not judged).
+- Code units: L = 3.9164, k_ref = 7.2925, tlim = 7.1474 (N* = -2 to N = 5), eps* = 6.84e-3, H* = 3.1516e-5 Planck.
+Committed: `inputs/largeNG_pkg/` (table_largeNG_h.txt 1.3 MB and the mode files n225, n961, n16129, 1.4 MB: above the
+1 MB note of the session rules, like the files of entry 4 they replace for the package model; below the hook's 5 MB),
+`inputs/sigw_largeNG_pkg_{f6,kick}_n{32,64,256}.athinput`, `inputs/decks_pkg.json`, `results/reconstruct_pkg.json`,
+`fig/pkg/`. The decks of entry 4 stay. No 64-cell or card run (decision 0080 items 3-5).

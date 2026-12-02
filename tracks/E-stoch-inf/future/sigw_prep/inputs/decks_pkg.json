@@ -1,0 +1,50 @@
+{
+ "sigw_largeNG_pkg_f6_n32.athinput": {
+  "sigma": 19.252115528820152,
+  "sharpness": 10.0,
+  "kicks": "false",
+  "nmax2": 225,
+  "L": 3.9163604422217873,
+  "tlim": 7.14741040177706
+ },
+ "sigw_largeNG_pkg_kick_n32.athinput": {
+  "sigma": 1.0,
+  "sharpness": 5.0,
+  "kicks": "true",
+  "nmax2": 225,
+  "L": 3.9163604422217873,
+  "tlim": 7.14741040177706
+ },
+ "sigw_largeNG_pkg_f6_n64.athinput": {
+  "sigma": 38.504231057640304,
+  "sharpness": 10.0,
+  "kicks": "false",
+  "nmax2": 961,
+  "L": 3.9163604422217873,
+  "tlim": 7.14741040177706
+ },
+ "sigw_largeNG_pkg_kick_n64.athinput": {
+  "sigma": 1.0,
+  "sharpness": 5.0,
+  "kicks": "true",
+  "nmax2": 961,
+  "L": 3.9163604422217873,
+  "tlim": 7.14741040177706
+ },
+ "sigw_largeNG_pkg_f6_n256.athinput": {
+  "sigma": 154.01692423056122,
+  "sharpness": 10.0,
+  "kicks": "false",
+  "nmax2": 16129,
+  "L": 3.9163604422217873,
+  "tlim": 7.14741040177706
+ },
+ "sigw_largeNG_pkg_kick_n256.athinput": {
+  "sigma": 1.0,
+  "sharpness": 5.0,
+  "kicks": "true",
+  "nmax2": 16129,
+  "L": 3.9163604422217873,
+  "tlim": 7.14741040177706
+ }
+}
