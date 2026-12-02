@@ -1904,3 +1904,16 @@ and finder_probe_box.py (new set RR1, new option --grid) on peak.00007.rst (head
 Added before the run: (17, 16), the grid decision 0059 item 1 names, held to the same 1 per cent as (iv). Already known
 when I write this (coord/INTERFACES/finder_stop.md lines 298-304): on one of core's test horizons lmax 8 under-counts by
 several per cent; if (iv) fails it is that, and every horizon mass of the track is then quoted on the finer grid.
+
+### Predictions NP and NM before their runs (lead of batch 56, 21:46 PST): the two halves of N2 separately
+N2 halved the particle spacing and the Fourier mesh together. Two processor runs (scripts/res_newton.sh, modes NP and
+NM; release v0.10 threaded processor build, 3 threads each, to eta = 7.0; reader a2_crossing.py inside) separate them:
+- NP: ID2's 128^3 particles on N-P0's 128^3 mesh (particles only; one particle per mesh cell per direction).
+- NM: P0's 64^3 particles (the N-P0 source, A-20261120-223123-f436c39/P0_mu0.3/particles_track.nrp) on a 256^3 mesh
+  (mesh only; four mesh cells per particle spacing per direction).
+Premise [JUDGEMENT, not tested]: P0L (GR, deposit capped at the root level, h_root = particle spacing 0.3125) and N-P0
+(Newton, CIC on a mesh of half the particle spacing, no cap) are late by the same third, so the deposit scale is not
+what sets most of the lateness; the particle lattice is. Predictions: NP's first crossing in [3.95, 4.45] t_H (near N2,
+(4.036, 4.193]); NM's in [4.60, 5.10] (near N-P0, (4.863, 5.041]). Refuted: NP at or after 4.60 (the particle count
+alone does not cure it) or NM at or before 4.45 (the mesh alone cures most of it). If both are refuted the two halves
+act together and neither is named.
