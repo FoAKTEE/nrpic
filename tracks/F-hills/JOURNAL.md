@@ -2163,3 +2163,26 @@ EIH reading the coordinate velocities as velocities unbinds the pair. Option (c)
 this form cannot judge NR fates; it would need a calibrated map from NR to point-mass data (none
 exists in this track). PHASE_PLAN section 4 amended (dated): (d), the m/24 pair alone, stays the
 first step; (c) is not the next processor step any more.
+
+## Batch 60 lead session (2026-12-02 01:18 PST onward; ruling 0069 item 4)
+
+State at start: q0129 (pair alone at m/12 to 140 M, F-20261201-132855-a0e2e04) at 125.12 M after 10
+segments, job 6067 pending; nothing else of this owner queued. Ruling 0069 item 4: the pair alone at
+m/24 to 80 M comes first; no gauge leg is decided before it is read; if m/24 does not agree with m/16
+to the stated phase bound, the track says the passage cannot be resolved within its allotment.
+
+### Prediction P60-0 before the fit check `stage/review_wave3/b60_m24_fit.py` (processors, one core)
+
+Deck `binary_conv/inputs/bin_m24.athinput` (bin_m12 with 11 levels, members at m/24; finder grid
+17/16, find_every 24; tlim 80). Memory on a card is set by max_nmb_per_rank, not by the blocks in
+use: every chain of this owner at 2400 slots peaked at 58589 MiB, at 3000 slots at 78787-78789 MiB
+(segment logs of R16n, B, B2, R12, B12 and A, C), so one card (81920 MiB) holds at most about 3000
+slots. The tree model (tree3, exact at t = 0 in BC-0) is evaluated along the MEASURED tracks.
+- (P60-0a) The model on each closed run's own deck along its own track matches the MeshBlock count
+  printed at each segment end to within 3 per cent (m/16: R16n + B + B2; m/12: R12). Refuted above.
+- (P60-0b) The m/24 tree along the m/16 track stays between 2200 and 2800 MeshBlocks over 0-80 M
+  [JUDGEMENT: one more level of about 250-400 blocks per member over m/12's 1546-1882], below 3000
+  slots; the sweep over separations 2.5-8 M and orientations stays below 3000. Refuted if any value
+  reaches 2900 (then the deck does not fit with margin and the largest mesh that does is reported).
+- (P60-0c) Cost to 80 M from the measured chain rates: 13-18 card-hours (PHASE_PLAN section 2).
+  Refuted outside 10-22.
