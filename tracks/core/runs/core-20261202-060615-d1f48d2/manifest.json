@@ -1,0 +1,113 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-060615-d1f48d2",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "q0145 judgement, second reading: K3c against K3P2 (processor dump at the card's cycle, t = 1.5217); K1c, K1r, K2, K4c again (prediction KC and K3P2, JOURNAL.md batch 55)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    ".venv/bin/python",
+    "tracks/core/analysis/b55/mf_card_judge.py",
+    "$NRPIC_RUN_DIR",
+    "--card",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-042915-2bbc068",
+    "--cpu",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-174305-7cadfe5",
+    "--k3p",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-054234-383dbc3/k3_dq64",
+    "--mf",
+    "/data/haiyangw/nrpic/scratch/core/tmp/trial_v012/tracks/core/analysis/multi_field"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "d1f48d235025f00bb6272738de3a739e0d59116c",
+    "branch": "core/nrpic",
+    "dirty": false,
+    "merge_base_main": "9b2798c76d89e0f66c7371e618ef76e901befd5b",
+    "worktree": "wt/core"
+  },
+  "code": {
+    "core_tag": "core-v0.11",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "25e6058fd21f1abb9ff587ca6473829a4d249c698519a8a9582186d9c7434dad",
+    "machine_file_sha256": "ba1359c65eab8915748d8d56855e3069bddd186375cbd1c644e507d108bb38e7",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/trial_v012/tracks/core/analysis/multi_field/mf_card.py",
+      "role": "input",
+      "sha256": "ca02892258d9be677ddb1d0f9039080584a554878df3ce5c69c6f751e3279dfc",
+      "bytes": 8257,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/trial_v012/tracks/core/analysis/multi_field/mf_read.py",
+      "role": "input",
+      "sha256": "ea103f48937c407c8e3b65375668e0141f4a94d2897d404a89a56e85d4c5d6ac",
+      "bytes": 53887,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/core/analysis/b55/mf_card_judge.py",
+      "role": "argv",
+      "sha256": "10fa4cf15656477ba6397595c40835f747ed2d0fe5d10a34b1e5189bbd1d6cf1",
+      "bytes": 12227,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": 106.786,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261202-060615-d1f48d2",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "3eba9a508215acd84abbfa5b8b5019c96689f3e9b3e6af28fab6244e8ac44086",
+    "bytes": 716513,
+    "files": 9
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-02T06:06:17Z",
+  "started": "2026-12-02T06:06:17Z",
+  "ended": "2026-12-02T06:08:04Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 5,
+    "runs": 1799,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  },
+  "finished": "2026-12-02T06:08:04Z"
+}
