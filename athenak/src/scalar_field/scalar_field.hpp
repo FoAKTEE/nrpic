@@ -101,21 +101,53 @@ void SfPotentialEval(const SfPotential &p, const TableType &tab, const Real phi,
     } else if (s >= smax) {
       dv = tab(1,p.ntab-1);
       v = tab(0,p.ntab-1) + dv*(phi - (p.tab_min + smax*p.tab_dphi));
-    } else {
+    } else if (s > 0.0) {
       int n = static_cast<int>(s);
+      if (n < 0) { n = 0; }
       if (n > p.ntab - 2) { n = p.ntab - 2; }
       const Real t = s - static_cast<Real>(n);
       const Real h = p.tab_dphi;
-      const Real f0 = tab(0,n), f1 = tab(0,n+1), d0 = h*tab(1,n), d1 = h*tab(1,n+1);
-      // cubic Hermite polynomial and its derivative
-      const Real t2 = t*t, t3 = t2*t;
-      v = (2.0*t3 - 3.0*t2 + 1.0)*f0 + (t3 - 2.0*t2 + t)*d0
-        + (-2.0*t3 + 3.0*t2)*f1 + (t3 - t2)*d1;
-      dv = ((6.0*t2 - 6.0*t)*f0 + (3.0*t2 - 4.0*t + 1.0)*d0
-          + (-6.0*t2 + 6.0*t)*f1 + (3.0*t2 - 2.0*t)*d1)/h;
+      // cubic Hermite polynomial and its derivative in differences of the node values:
+      // df is one subtraction of two table entries (exact for neighbouring nodes of one
+      // sign), m the secant slope, e0 and e1 the node slopes relative to it.  No
+      // product of a node value is formed, so a compiler that contracts products and
+      // sums into multiply-adds cannot spoil the cancellation: a flat table gives
+      // v = f0 and dv = 0 exactly, a sloped one dv with an error of order eps |dv|
+      // (the form (6t^2-6t) f0 + (6t-6t^2) f1 + ... has eps |V|/h; core-v0.12)
+      const Real f0 = tab(0,n);
+      const Real df = tab(0,n+1) - f0;
+      const Real m = df/h;
+      const Real e0 = tab(1,n) - m, e1 = tab(1,n+1) - m;
+      const Real u = 1.0 - t;
+      v = f0 + t*df + h*t*u*(u*e0 - t*e1);
+      dv = m + u*(1.0 - 3.0*t)*e0 + t*(3.0*t - 2.0)*e1;
+    } else {
+      // phi is not a number: no entry of the table is read
+      v = s;
+      dv = s;
     }
   }
   v += p.offset;
+}
+
+//! second derivative of the table potential (the derivative of dv of SfPotentialEval,
+//! kind = kPotTable, in the same differences): zero beyond the end points, where the
+//! potential is its tangent, and exactly zero for a flat table
+template <typename TableType>
+KOKKOS_INLINE_FUNCTION
+Real SfTableD2(const SfPotential &p, const TableType &tab, const Real phi) {
+  const Real s = (phi - p.tab_min)/p.tab_dphi;
+  const Real smax = static_cast<Real>(p.ntab - 1);
+  if (s <= 0.0 || s >= smax) { return 0.0; }
+  if (!(s > 0.0)) { return s; }      // not a number
+  int n = static_cast<int>(s);
+  if (n < 0) { n = 0; }
+  if (n > p.ntab - 2) { n = p.ntab - 2; }
+  const Real t = s - static_cast<Real>(n);
+  const Real h = p.tab_dphi;
+  const Real m = (tab(0,n+1) - tab(0,n))/h;
+  const Real e0 = tab(1,n) - m, e1 = tab(1,n+1) - m;
+  return ((6.0*t - 4.0)*e0 + (6.0*t - 2.0)*e1)/h;
 }
 
 //----------------------------------------------------------------------------------------
@@ -374,6 +406,10 @@ class ScalarField {
   Real kick_pi_fac = 0.0, kick_k_fac = 0.0, kick_a_fac = 0.0;
   Real stage_eps1 = 0.0, stage_eps2 = 0.0, stage_hub = 0.0, stage_a = 1.0;
   bool noise_ready = false;
+  // the lockstep data were found not finite and the guard was told
+  // (scalar_field_lockstep.cpp)
+  bool lockstep_bad = false;
+  bool NoiseLockstepCheck(int stage);
 
   void NoiseInit(ParameterInput *pin);
   void NoiseSetup(bool res_flag);

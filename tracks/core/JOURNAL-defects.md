@@ -1,0 +1,149 @@
+# Journal of the source item "defects" (branch `core/defects`, slot `wt/core-s8`)
+
+Batch 65, 2026-12-02, one Fable session. Task: decision 0075 items 3, 5, 6; `NEXT_SOURCE.md` on
+`origin/core/nrpic`, table "ONE ORDER after batch 64", items 16 and 17; Track E's reproducer
+`track/E-stoch-inf:tracks/E-stoch-inf/future/f8/README.md`; the second agent's requests 1 to 3
+(`track/E-stoch-inf:tracks/E-stoch-inf/tt2/check/README.md`, section Requests). Labels: [VERIFIED]
+read at the locator or measured in the run named, [JUDGEMENT], [TO VERIFY].
+
+## Entry 0 (16:20Z): state
+
+`git switch -c core/defects origin/core/tracks-acf`, then `git merge main` (c7a0e96bf) and
+`git merge origin/core/tt-second-order` (ad5d84f70): clean, no conflict. The branch is release
+core-v0.12 plus `deposit_cap_spread`, `adm_mass_*`, the finder warning (tracks-acf, source d613eaa1)
+plus the Python reference `sf_tt2`. The lead's reproducers of batch 64 (`analysis/flat_defect/`,
+`analysis/filter_faces/`) are copied from `origin/core/nrpic` unchanged (the same blobs, so a later
+merge is silent). No pause flag at 16:20Z.
+
+## Entry 1 (16:35Z): design of item A, the table potential
+
+### 1.1 What the code does now [VERIFIED by reading, `scalar_field/scalar_field.hpp` 96-116]
+
+With s = (phi - phi_min)/h, n = int(s), t = s - n, node values f0, f1 and node slopes D0, D1:
+
+    V   = (2t^3 - 3t^2 + 1) f0 + (t^3 - 2t^2 + t) h D0 + (-2t^3 + 3t^2) f1 + (t^3 - t^2) h D1
+    V'  = ((6t^2 - 6t) f0 + (3t^2 - 4t + 1) h D0 + (-6t^2 + 6t) f1 + (3t^2 - 2t) h D1)/h
+    V'' = ((12t - 6) f0 + (6t - 4) h D0 + (-12t + 6) f1 + (6t - 2) h D1)/h^2     (several fields only,
+                                                              `scalar_field_multi.cpp` 143-152)
+
+V' is a difference of two products of size |a| V0 divided by h: an error eps V0/h whatever V' is, and
+with the products fused into a multiply-add (GCC `-ffp-contract=fast`, nvcc `--fmad=true`) the two
+equal node values of a flat table no longer cancel (the lead's FD-5, run
+core-20261202-141821-e29ec70). V'' has the same weakness with 1/h^2: eps V0/h^2 = 1e-17/2e-19 ~ 50
+for Track E's flat table (h = 4.49e-10), against a true value of zero [JUDGEMENT from the formula;
+the mass matrix of the mode equations of several fields reads it]. V itself has no such weakness (an
+error eps V0, relative eps), but in the old form a flat table gives V0 (1 + O(eps)) that changes
+with t.
+
+### 1.2 The form in differences
+
+Let df = f1 - f0, m = df/h (the secant slope), e0 = D0 - m, e1 = D1 - m. The same cubic is
+
+    V   = f0 + t df + h t (1 - t) ((1 - t) e0 - t e1)
+    V'  = m + (1 - t)(1 - 3t) e0 + t (3t - 2) e1
+    V'' = ((6t - 4) e0 + (6t - 2) e1)/h
+
+Check: t^2(3-2t) + t(1-t)(1-2t) = t, so the m-part of the value is t h m = t df; the coefficients of
+V' sum to 6t(1-t) + (1-t)(1-3t) + t(3t-2) = 1, so the m-part of V' is m; and
+(6-12t) + (6t-4) + (6t-2) = 0, so V'' has no m-part. [VERIFIED by expanding; the Python twin's test
+compares the two forms on a cubic to rounding, entry 3.]
+
+Properties:
+- df = f1 - f0 is one subtraction of two table entries: nothing to contract, and exact (Sterbenz)
+  when f0/2 <= f1 <= 2 f0, which every resolved table of one sign satisfies. m = df/h is a division,
+  e0 = D0 - m a subtraction of a quotient: no product, so no multiply-add can be formed there.
+- A flat table (f0 = f1, D0 = D1 = 0): df = 0, m = 0, e0 = e1 = 0 exactly, so V' = 0 + c0*0 + c1*0 =
+  0 and V'' = 0 exactly, with or without contraction of the remaining products, on processors and on a
+  card; V = f0 + t*0 + (...)*0 = f0 exactly.
+- A table that is not flat: V' = m + corrections of size h V''; the error is eps |V'| + eps h |V''|
+  from the arithmetic, plus what the file itself carries: node values written in decimal are rounded
+  to eps V0, and a difference of two of them divided by h is uncertain by eps V0/h whatever form is
+  used. That part stays (the interface text tells deck writers to tabulate V - V0 with `v_offset`).
+- The lead's proposal (b), subtracting the first node value at load, is NOT done: with df formed
+  first it changes nothing in V' and V'' and would only move the rounding of V; one change fewer.
+
+### 1.3 The index
+
+s = NaN fails both `s <= 0` and `s >= smax`, and `static_cast<int>(NaN)` is INT_MIN on x86 (the
+lead's FD-6). New order of the branches: `s <= 0` (lower tangent), `s >= smax` (upper tangent),
+`s > 0` (inside: n = int(s) clamped to [0, ntab-2]), else (NaN) V = V' = s without reading the
+table. Infinite phi takes a tangent branch. The second derivative returns NaN for NaN in the same
+way. No input can index outside [0, ntab-1].
+
+### 1.4 The lockstep data
+
+The host vector y0 of the lockstep (time, background, mode functions; the tensor block; the mode
+matrices of several fields) is integrated inside the stages; the guard tests mesh fields after the
+cycle and never sees it (FD-6). New: `ScalarField::NoiseLockstepCheck` (own file
+`scalar_field/scalar_field_lockstep.cpp`), called by `NoiseStage` before the right-hand side of the
+lockstep is formed (the state y0 of the stage) and after it (yrhs). When an entry is not finite and
+`<z4c_guard> stop_nonfinite` is on (the default): one message with the stage, the first entry, the
+background; the guard is TOLD (`nrpic::GuardTell`, new, `particles/nrpic_guard.cpp`) and stops the
+run at the end of this cycle in its usual way (report on the screen and in `<basename>.guard.txt`,
+the outputs once more, exit status 3); for the rest of the cycle `NoiseStage` forms nothing new (the
+fields of the kicks keep the values of the last good stage), so no stage evaluates the model at a
+state that is not a number. With `stop_nonfinite = false` nothing is told and the run goes on as
+before (but cannot fault in the table any more). A told stop is honoured at the end of the cycle
+whatever `check_dcycle`.
+Entries that are a record only are not tested: with `noise_level` 1 or 2 the Friedmann background
+y[1 .. 2 nfields + 1] is integrated as a diagnostic beside the box means (a healthy run whose
+diagnostic leaves the domain of the square root must not stop: bytes of analytic runs).
+This acts without an option for every potential: a run with an analytic potential that reaches a
+non-finite lockstep vector now stops at the end of that cycle (before: one cycle later through the
+fields if the kicks were on, never if they were off). Runs that stay finite keep their bytes.
+
+### 1.5 Several fields, Python
+
+`SfMultiPotentialEval` calls `SfPotentialEval` per field (rows 2f, 2f+1): fixed with it.
+`SfPotentialD2` (table branch) is rewritten as in 1.2. `python/nrpic/` holds NO twin of the table
+potential today (`scalar_field.potential` raises for any kind but the four closed forms; grep of
+`python/nrpic` for table, Hermite: nothing) [VERIFIED by reading]. A twin is added in the new form,
+`scalar_field.potential("table", table_file=... | table=(phi, V, dV))` and `potential_d2`, so that
+`sf_multi.Potential` takes a table field too; its test is new, no existing twin test changes.
+
+### 1.6 Predictions (before any build or run of this session)
+
+- A-T0 twin (`analysis/defects/t_twin.py`): flat table: V' == 0.0 and V'' == 0.0 exactly and
+  V == V0 exactly at 10^4 points; the old form (same file, for comparison) gives |V'| up to
+  ~eps V0/h ~ 1e-8 only when its products are fused (numpy does not fuse: there the old form gives 0
+  on a flat table; with `math.fma` (Python 3.13) or a C snippet built with `-ffp-contract=fast` it
+  does not; I use a C snippet with the compiler of the build). A cubic is reproduced by both forms,
+  new form to 4 eps relative in V'. NaN returns NaN. Refuted if the new form gives a non-zero slope
+  on the flat table under contraction.
+- A-T1 flat deck Z0 (`analysis/flat_defect/run_flat.sh`) on the new processor build, contraction on:
+  rms step residual of <Pi> against the free decay below 1e-20 (the lead's zero-table case gave
+  1.46e-22); no sign change; and the history of Z0 equals the history of Z1 (zero table with
+  `v_offset = V0`) byte for byte, because both now evaluate V = V0 and V' = 0 exactly. Refuted if a
+  residual above 1e-20 or a differing byte remains.
+- A-T2 case K0 (kicks on) on the new build: exit status 0 at t = 1, every field finite, step
+  residual of <Pi> ~ 1e-22 (the lead's K1: 2.5e-22).
+- A-T3 a deck driven to a non-finite state (the flat deck with `noise_mode_scale = 1e12`): exit
+  status 3, a guard report, no signal 11. Which test fires first (lockstep or fields) I do not
+  predict; I expect the lockstep (the mean lapse of the mesh enters its right-hand side in the stage
+  after the mesh has overflowed).
+- A-T3c the index alone: the table wave deck of `analysis/scalar/test1_wave.py` with `problem/phi0 =
+  nan`: release core-v0.12 ends with signal 11 at start-up; the new build ends with status 3 (guard
+  at the initial data). Refuted if the new build faults or the release does not (then my reading of
+  the start-up path is wrong, and the test is not one).
+- A-T4 regression: the 75 items of `regress_v04.py` against `.work/build_cpu_v12`: 75 identical (no
+  item holds a scalar field [VERIFIED by reading the case list: geo, boris, dep, east, os, jeans,
+  binary, c1-c5]). The decks of `problems/scalar/` (all analytic potentials, 8 cycles): every file
+  identical. Table decks (the wave test's table case, the multi-field deck with a table field, the
+  flat decks): bytes change.
+- A-T5 size of the change on Track E's table decks (`run_fd9.sh`: f11 pa_s1, f4 R32b, homogeneous):
+  max |Pi_b(new) - Pi_b(v12)|/max|Pi_b| within a factor 3 of the lead's release-against-no-contraction
+  numbers (9.4e-12 and 3.1e-12), i.e. below 3e-11; the two analytic decks of that script 0 exactly.
+- A-T6 card against processor (card list, one queue entry): flat deck Z0 on the card build: <Pi>
+  on the free decay with a step residual below 1e-20 (exact zero slope on the card too); a sloped
+  table deck: card minus processor of Pi_b within the spread of two processor realisations with
+  the step changed by 1e-12 either way, times 10.
+
+## Entry 2 (16:40Z): design of item B
+
+`deposit_cap_spread = shape` with the linear cloud: the shape function is one degree below the
+assignment function, a cube with sharp faces, and the deposit has sheets of +47 per cent (run
+core-20261202-112116-314c2c7, tracks-acf). Decision 0073 item 2(a): stop instead of the note. The
+read of the option in `particles/nrpic.cpp` (lines 322-330 of the branch) becomes a fatal error with
+one line that names pcs and tsc. Prediction B-T1: cic + shape ends at start-up with exit status 1
+and that line; B-T2: pcs + shape on `problems/tests/deposit_cap_spread.athinput` gives the bytes of
+the executable `scratch/core/exe/core_tracks-acf/athena_cpu`; B-T3 is A-T4 (option absent: 75/75).

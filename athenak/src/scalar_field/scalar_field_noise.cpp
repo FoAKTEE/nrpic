@@ -798,6 +798,9 @@ void ScalarField::NoiseSynthesize() {
 
 void ScalarField::NoiseStage(Driver *pdriver, int stage) {
   if (!noise_ready) return;
+  // lockstep data that are not finite: the guard is told and no stage evaluates the
+  // sources at them (scalar_field_lockstep.cpp)
+  if (!NoiseLockstepCheck(stage)) return;
   Mesh *pm = pmy_pack->pmesh;
   if (nopt.model == kNoisePower) {
     NoiseModeRHS(y0, yrhs);
@@ -853,6 +856,7 @@ void ScalarField::NoiseUpdate(Driver *pdriver, int stage) {
   for (std::size_t n=0; n<ny; ++n) {
     y0[n] = gam0*y0[n] + gam1*y1[n] + beta_dt*yrhs[n];
   }
+  (void) NoiseLockstepCheck(stage);   // the state just formed (scalar_field_lockstep.cpp)
 }
 
 //----------------------------------------------------------------------------------------

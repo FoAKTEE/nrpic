@@ -321,14 +321,17 @@ void Particles::NrpicInit(ParameterInput *pin) {
                 << "set one of them" << std::endl;
       std::exit(EXIT_FAILURE);
     }
-    if (nropt.deposit_cap_shape && nropt.deposit_shape == 1 &&
-        global_variable::my_rank == 0) {
-      std::cout << "### NOTE particles: deposit_cap_spread = shape with deposit_shape = "
-                << "cic spreads each capped cloud as a cube with sharp faces (the shape "
-                << "is one degree below the assignment function); with one or two "
-                << "particles per cell of the cap the deposited density then has sheets "
-                << "of relative size one at the faces of the cubes. Use deposit_shape = "
-                << "pcs (or tsc) with it (tracks/core/interfaces/deposit.md)" << std::endl;
+    if (nropt.deposit_cap_shape && nropt.deposit_shape == 1) {
+      // decision 0073 item 2(a): the shape of the linear cloud is one degree below its
+      // assignment function, a cube with sharp faces; with one or two particles per
+      // cell of the cap the deposited density has sheets of relative size one at the
+      // faces of the cubes (tracks/core/interfaces/deposit.md)
+      std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__
+                << std::endl << "<particles> deposit_cap_spread = shape needs "
+                << "deposit_shape = pcs or tsc: with deposit_shape = cic each capped "
+                << "cloud is spread as a cube with sharp faces (sheets in the deposited "
+                << "density)" << std::endl;
+      std::exit(EXIT_FAILURE);
     }
   }
   NrpicRegionInit(pin);
