@@ -1967,7 +1967,7 @@ reservation found for the King family on M/4 ("does not hold the equilibrium wit
 margin"); with about four cells across H_c the deposit smooths the core's gravity. Mesh C is not an
 admissible mesh for the b = 0.1 family; the mesh series is A and B, and no order is claimed from two.
 
-## 2026-12-02T05:50Z  batch 56: prediction FV before the finder on a known horizon at M/16 (finder or mesh, second test)
+## 2026-12-02T05:48Z  batch 56: prediction FV before the finder on a known horizon at M/16 (finder or mesh, second test)
 
 FM compares my slices with each other; FV asks the finder about a horizon whose answer is known, on a
 mesh with an M/16 level, with the settings of my G3 decks. Track D's vacuum unit-mass punctures
