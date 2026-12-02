@@ -151,7 +151,7 @@ def do_pair(runs, res, names=("BP", "BM", "BNP", "BNM")):
     n = pair_series(find(runs, names[2]), find(runs, names[3]))
     rows = []
     for a, b in zip(w, n):
-        assert abs(a["time"] - b["time"]) < 1e-12
+        assert abs(a["time"] - b["time"]) < 1e-9   # step realisations differ by 1e-12 relative
         ew, en = demean(a["M_even"]), demean(b["M_even"])
         r = dict(time=a["time"],
                  M_even_nomean_with=float(np.sqrt((ew**2).sum(axis=0).mean())),
