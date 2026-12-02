@@ -2099,7 +2099,7 @@ does, F1 fails on mesh B as written.
 - card-hours: none started in this session; closed this session 5.33 (0.94 + 1.83 + 2.56); G3 used
   19.48 of 80, reserved 9.83.
 
-## 2026-12-02T09:24Z  batch 60: prediction Q52B before the 0.52 member on mesh B (decision 0069 item 3)
+## 2026-12-02T09:22Z  batch 60: prediction Q52B before the 0.52 member on mesh B (decision 0069 item 3)
 
 Seen before writing this entry (not predicted): G3M16-60 (q0117, mesh B) marker t_c = 179.96 M
 (A: 224.79 M); G3M16-56 (q0132, mesh B, ended at 800 M, being closed now) shows a found horizon from

@@ -25,6 +25,13 @@
 # no segment left under MAX_SEGMENTS; no restart file (nothing to continue: register a new run).
 # Outside a dispatch of the shared queue (harness/bin/nrpic-queue check-dispatch fails) it
 # refuses with exit 3, except with --dry-run.
+# Retention of restart files (decisions 0067 item 3, 0068 item 4, 0070 item 3; batch 60): the
+# chain script writes chain/config.sh anew from its environment when it is started again, so this
+# wrapper passes KEEP_RST and KEEP_RST_LIST on: from chain/config.sh, or, when config.sh has none
+# (a continuation by an older wrapper dropped them), from the manifest's resources.keep_rst and
+# resources.keep_rst_list. A chain started without retention is continued without it.
+# Dry test only: with --dry-run, CC_TEST_SCR and CC_TEST_RUNS replace the scratch directory and the
+# directory of run manifests (longruns/scripts/wrapper_drytest.sh); ignored otherwise.
 # Records, after a submission: a line in <run dir>/chain/continuations.log and an entry in the
 # manifest's "continuations" list, committed path-limited on the branch. Once sbatch has
 # accepted the job the exit status is 0 even if that record fails (a warning is printed), so the
@@ -47,9 +54,14 @@ maxseg=${2:-}
 [[ $run =~ ^C-[0-9]{8}-[0-9]{6}-[0-9a-f]{7}$ ]] || die "run id '$run' is not of the form C-YYYYMMDD-HHMMSS-<commit7>"
 [[ -z $maxseg || $maxseg =~ ^[1-9][0-9]*$ ]] || die "max_segments '$maxseg' is not a positive integer"
 
+RUNS=tracks/$OWNER/runs
+if (( dry )) && [[ -n ${CC_TEST_SCR:-} || -n ${CC_TEST_RUNS:-} ]]; then
+  SCR=${CC_TEST_SCR:-$SCR}; RUNS=${CC_TEST_RUNS:-$RUNS}
+  echo "continue_chain: dry test: scratch $SCR, manifests $RUNS"
+fi
 RUNDIR=$SCR/$run
 C=$RUNDIR/chain
-MAN=tracks/$OWNER/runs/$run/manifest.json
+MAN=$RUNS/$run/manifest.json
 [[ -f $MAN ]] || die "no manifest $MAN on this branch"
 [[ -f $C/config.sh ]] || die "no $C/config.sh (not a chain started by scripts/submit_chain.sh)"
 
@@ -63,9 +75,13 @@ print(m.get("launcher", ""))
 print(m.get("run_id", ""))
 print(cmd[2] if len(cmd) >= 3 else "")
 print(cmd[1] if len(cmd) >= 2 else "")
+r = m.get("resources") or {}
+print("" if r.get("keep_rst") in (None, "") else r.get("keep_rst"))
+print(r.get("keep_rst_list") or "")
 EOF
 )
 mstatus=${mf[0]:-}; mlauncher=${mf[1]:-}; mrun=${mf[2]:-}; deck=${mf[3]:-}; mdir=${mf[4]:-}
+m_keep=${mf[5]:-}; m_keep_list=${mf[6]:-}
 [[ $mrun == "$run" ]] || die "manifest run_id '$mrun' differs from '$run'"
 [[ $mlauncher == chain ]] || die "$run has launcher '$mlauncher', not chain"
 [[ $mdir == "$RUNDIR" ]] || die "manifest run directory '$mdir' is not $RUNDIR"
@@ -73,8 +89,18 @@ case $mstatus in completed|failed|stopped) die "$run is already closed ($mstatus
 [[ -n $deck && -f $deck ]] || die "deck '$deck' of the manifest's command not found"
 
 # the chain's own settings (written by scripts/submit_chain.sh at its first start)
+unset KEEP_RST KEEP_RST_LIST
 # shellcheck source=/dev/null
 source "$C/config.sh" || die "cannot read $C/config.sh"
+keep_from="chain/config.sh"
+if [[ -z ${KEEP_RST:-} && -n $m_keep ]]; then
+  KEEP_RST=$m_keep; KEEP_RST_LIST=$m_keep_list; keep_from="manifest resources"
+fi
+keep_env=()
+if [[ -n ${KEEP_RST:-} ]]; then
+  [[ $KEEP_RST =~ ^[0-9]+$ ]] && (( 10#$KEEP_RST >= 2 )) || die "KEEP_RST '$KEEP_RST' ($keep_from) is not a whole number of at least 2"
+  keep_env=("KEEP_RST=$KEEP_RST" "KEEP_RST_LIST=${KEEP_RST_LIST:-}")
+fi
 [[ ${JOB_NAME:-} == "$run" ]] || die "JOB_NAME in config.sh is '${JOB_NAME:-}', not the run id"
 [[ -n ${PROC_NAME:-} ]] || die "no PROC_NAME in config.sh"
 chain_script=$WT/scripts/submit_chain.sh
@@ -104,10 +130,12 @@ rst=$(ls -1t "$RUNDIR"/rst/*.rst 2>/dev/null | head -n 1)
 
 echo "run $run: chain STATUS $st, segments used $seg of $ms, newest restart: $rst"
 echo "  exe $EXE_SRC (sha256 ${exe_sha:0:12}) as $PROC_NAME; deck $deck; extra args: ${EXTRA_ARGS[*]}"
+if (( ${#keep_env[@]} )); then echo "  retention passed on from $keep_from: ${keep_env[*]}"
+else echo "  retention: none (the chain keeps every restart file)"; fi
 cmdline=(env "PROC_NAME=$PROC_NAME" "JOB_NAME=$JOB_NAME" "MAX_SEGMENTS=$ms" "ATHENA_EXE=$EXE_SRC"
          "ATHENA_WALL=$ATHENA_WALL" "SLURM_TIME=$SLURM_TIME" "CPUS=$CPUS" "PARTITION=$PARTITION"
          "SLURM_EXTRA=$SLURM_EXTRA" "CHECK_CMD=$CHECK_CMD" "MAX_OUTSIDE_KILLS=${MAX_OUTSIDE_KILLS:-2}"
-         "MAX_TERM_IN_A_ROW=${MAX_TERM_IN_A_ROW:-20}"
+         "MAX_TERM_IN_A_ROW=${MAX_TERM_IN_A_ROW:-20}" "${keep_env[@]}"
          "$chain_script" "$RUNDIR" "$deck" "${EXTRA_ARGS[@]}")
 if (( dry )); then
   printf '  dry run, would run:'; printf ' %q' "${cmdline[@]}"; echo

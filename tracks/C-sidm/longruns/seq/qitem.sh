@@ -24,6 +24,14 @@
 # Outside the dispatcher (no NRPIC_QUEUE_DISPATCH) it refuses to submit; --dry-run checks the
 # item and prints what it would do, writing nothing.
 #
+# Retention of restart files (decisions 0067 item 3, 0068 item 4, 0070 item 3; batch 60): a resume
+# starts scripts/submit_chain.sh again, which writes chain/config.sh anew from its environment, so
+# KEEP_RST and KEEP_RST_LIST are passed on from the chain's config.sh (or, when it has none, from the
+# manifest's resources.keep_rst / keep_rst_list). New chains are entered with `nrpic-queue add ...
+# --keep-rst N [--keep-rst-list L]` directly, not through a queue.txt item.
+# Dry test only: with --dry-run, QI_TEST_SCR, QI_TEST_RUNS and QI_TEST_QUEUE replace the scratch
+# directory, the directory of run manifests and queue.txt (longruns/scripts/wrapper_drytest.sh).
+#
 # close <run_id>: when no job of the run is in squeue, `harness/bin/nrpic-run finish <run_id>`,
 # with --status from chain/STATUS (DONE completed, STOPPED stopped, else failed) for a run that
 # was continued in place (its manifest was final before the continuation).
@@ -47,9 +55,22 @@ wait_git() {
   done
   return 0
 }
+RUNS=$WT/tracks/C-sidm/runs
 manifest_status() {
   python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("status"))' \
-    "$WT/tracks/C-sidm/runs/$1/manifest.json" 2>/dev/null
+    "$RUNS/$1/manifest.json" 2>/dev/null
+}
+keep_env_of() {  # KEEP_RST=.. KEEP_RST_LIST=.. of chain $1 (config.sh, else manifest), one per line
+  local cfg=$SCR/$1/chain/config.sh k l
+  k=$(bash -c 'unset KEEP_RST KEEP_RST_LIST; source "$1" >/dev/null 2>&1; printf "%s" "${KEEP_RST:-}"' _ "$cfg")
+  l=$(bash -c 'unset KEEP_RST KEEP_RST_LIST; source "$1" >/dev/null 2>&1; printf "%s" "${KEEP_RST_LIST:-}"' _ "$cfg")
+  if [[ -z $k ]]; then
+    k=$(python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])).get("resources") or {}; v=r.get("keep_rst"); print("" if v in (None,"") else v)' "$RUNS/$1/manifest.json" 2>/dev/null)
+    l=$(python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])).get("resources") or {}; print(r.get("keep_rst_list") or "")' "$RUNS/$1/manifest.json" 2>/dev/null)
+  fi
+  [[ -n $k ]] || return 0
+  [[ $k =~ ^[0-9]+$ ]] && (( 10#$k >= 2 )) || { echo "BAD"; return 0; }
+  printf 'KEEP_RST=%s\nKEEP_RST_LIST=%s\n' "$k" "$l"
 }
 
 # ---------------------------------------------------------------- close <run_id>
@@ -72,6 +93,10 @@ fi
 # ---------------------------------------------------------------- submit one item
 item=${1:-}; [[ -n $item ]] || die "usage: qitem.sh <item> [--dry-run] | qitem.sh close <run_id>"
 DRY=0; [[ ${2:-} == --dry-run ]] && DRY=1
+if (( DRY )) && [[ -n ${QI_TEST_SCR:-}${QI_TEST_RUNS:-}${QI_TEST_QUEUE:-} ]]; then
+  SCR=${QI_TEST_SCR:-$SCR}; RUNS=${QI_TEST_RUNS:-$RUNS}; Q=${QI_TEST_QUEUE:-$Q}
+  echo "qitem.sh: dry test: scratch $SCR, manifests $RUNS, queue $Q"
+fi
 if (( ! DRY )) && [[ -z ${NRPIC_QUEUE_DISPATCH:-} ]]; then
   die "refused: card runs reach Slurm only through the shared queue (decision 0033). Queue it:
   harness/bin/nrpic-queue add --label <label> --cmd 'tracks/C-sidm/longruns/seq/qitem.sh $item'"
@@ -97,9 +122,12 @@ if [[ $la == resume ]]; then
   rst=$(find "$R/rst" -maxdepth 1 -name '*.rst' -printf '%T@ %p\n' 2>/dev/null | sort -k1,1gr | head -1 | cut -d' ' -f2-)
   [[ -n $rst ]] || die "$run has no restart file in $R/rst"
   xa=(); [[ $xarg != - ]] && xa=("$xarg")
+  mapfile -t keep < <(keep_env_of "$run")
+  [[ ${keep[0]:-} != BAD ]] || die "chain $run: KEEP_RST in config.sh or manifest is not a whole number of at least 2"
   if (( DRY )); then
     echo "dry run $item: resume $run (chain $st, manifest $mst) from ${rst##*/}; segments $seg -> at most $max;"
-    echo "  ATHENA_EXE=$EXE MAX_SEGMENTS=$max JOB_NAME=$run PROC_NAME=$pn scripts/submit_chain.sh $R $WT/$deck ${xa[*]}"
+    echo "  retention passed on: ${keep[*]:-none (every restart file kept)}"
+    echo "  ATHENA_EXE=$EXE MAX_SEGMENTS=$max JOB_NAME=$run PROC_NAME=$pn ${keep[*]} scripts/submit_chain.sh $R $WT/$deck ${xa[*]}"
     exit 0
   fi
   wait_git || die "git index busy"
@@ -120,7 +148,7 @@ PY
   git commit -q -m "C(run): continue $run in place from its newest restart (qitem.sh $item)" \
      -m "Resumed through the shared card queue with MAX_SEGMENTS $max${xarg:+, athena arg $xarg}." \
      -- "tracks/C-sidm/runs/$run/manifest.json" || die "manifest commit failed"
-  out=$(ATHENA_EXE=$EXE MAX_SEGMENTS=$max JOB_NAME=$run PROC_NAME=$pn \
+  out=$(env ATHENA_EXE="$EXE" MAX_SEGMENTS="$max" JOB_NAME="$run" PROC_NAME="$pn" "${keep[@]}" \
         scripts/submit_chain.sh "$R" "$WT/$deck" "${xa[@]}" 2>&1); rc=$?
   echo "$out"
   grep -qE 'chain started in .*: job [0-9]+' <<< "$out" || die "submit_chain.sh did not start (exit $rc)"
