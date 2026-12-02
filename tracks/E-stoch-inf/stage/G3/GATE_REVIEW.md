@@ -56,3 +56,15 @@ the reference's own skewness).
 - R6 (A8 record, ledger row 180, not checked by the verifier). k000, k001 against their geodesic twins b000, b001:
   rms(alpha - 1) at N_f 2.8e-6 and 2.5e-6 within 5 per cent; the first-order shift (phi_k - phi_b)/(dphi/dN), box
   mean removed, rms 5.0e-5 and 4.3e-5 sigma_lin within 10 per cent. Refuted outside.
+- R7 (added 16:33 PST after R1 had run; R1's outcome is known and is the reason for R7). R1 found the seed-0 pair's
+  F_pm(4) lower at 160^3 than at 128^3 in four of four cases (-1.4, -5.3 per cent at s = 1; -7.4, -8.7 per cent at
+  s = 1/2), each one pair with 35 to 55 cells beyond 4 sigma per box. If that were a property of the solution and not of
+  where the grid samples it, it would be several combined s.e. of the nu = 4 items of (T). Test
+  (`gate_review_G3/review_g3_r7.py`, tested on an analytic field: resampling error 7e-14): the 160^3 fields evaluated
+  at the 128^3 cell centres by Fourier interpolation (|n_i| < 64), zeta formed there with the same map, compared point
+  by point with the 128^3 zeta. Prediction: at the same points rms(d zeta) below 2e-3 of sigma (per-mode differences of
+  the first-order part 1e-6 to 1e-4 up to |n| = 16, G3-R, larger toward |n| = 32), and the pair's F_pm(4) differ by
+  less than 1 per cent, F_pm(3) by less than 0.2 per cent, skewness by less than 2e-5: the changes of R1 at nu = 4 are
+  the resampling of the grid. Control: the truncation |n_i| < 64 changes phi on its own grid by less than 1e-6
+  relative. Refuted if the same-point F_pm(4) change exceeds 1 per cent (then the nu = 4 items of (T) carry a mesh
+  dependence of the size of their judged error and cannot be signed at one mesh).
