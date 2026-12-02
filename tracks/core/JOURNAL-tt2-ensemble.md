@@ -38,7 +38,7 @@ Refuted by a non-zero exit, by a dump count other than 13, or if the members of 
 
 Started: run core-20261202-181603-e396f23 (26 members, 6 cores, background).
 
-## Entry 1 (10:45): derivation, before any code
+## Entry 1 (10:21): derivation, before any code
 
 Notation of `tt_second_order.md` (cited as TSO): symbols q_a, q2_a, M_ab, q2s of TSO
 section 1; first-order fields g, a, u, kap, G, f; X = P[g2] the TT part of the second-order
@@ -221,3 +221,67 @@ without the connected part; the leak factor (a). A sampler: X^s_q of a given see
 random draws from the same kernels, X = sum_p m_p Z_p. For the seed of a run this must
 equal `sf_tt2.Reference` (the per-realisation reference) wave vector by wave vector to
 rounding: the strongest test of (E.3), stronger than any average.
+
+## Entry 2 (10:35): the module is written; predictions before its tests run
+
+`python/nrpic/sf_tt2_mean.py` (its own file: `sf_tt2.py` stays byte-identical to the
+defects branch, so the merge has nothing to resolve). Seen before this entry, in a smoke
+run while writing (so no prediction can be claimed for it): the synthesis X = sum_p m_p
+Z_p with the draws of the deck's seed equals `sf_tt2.Reference` per wave vector to 1.2e-15
+(slow-roll deck, 16 cells, nmax2 = 9, 12 steps, 1665 pairs, 61 wave vectors); one step of
+the 32-cell configuration of R2 (97698 pairs, 128 wave vectors) costs 4.3 s.
+
+Predictions (unit tests `analysis/tt2_ensemble/t_mean_unit.py`; refutation in brackets):
+- M1 = R1, one pair of plane waves of a frozen field on de Sitter space through the pair
+  integrator, both q = k1 + k2 and k1 - k2, against the closed form of TSO U3: largest
+  relative error to t = 3 at most 1e-7 at step 0.01, expected 4.6e-8 as U3 (the same
+  equation and scheme); error at step 0.02 over error at 0.01 between 14 and 18 [above
+  1e-7; a ratio below 12; a wrong c_p or polarisation convention gives an error of order
+  one].
+- M2, synthesis against `sf_tt2.Reference` per wave vector, not yet run: the matter
+  channel alone against Reference(terms = matter); both sectors (inflection deck with
+  the tensor sources, 16 cells, nmax2 = 9, three degrees of freedom); aliased pairs (8
+  cells, nmax2 = 9: pairs with sigma = -1 exist); kicks off (a Reference whose kick is
+  zeroed): each at most 1e-12 of the largest coefficient [above 1e-10]. Control: sigma
+  set to +1 on the aliased case must differ by more than 1e-3.
+- M3 = R3, gauge maps per wave vector from the same draws: Poisson forms G1 and 91
+  against `sf_tt2.poisson_terms` on the Reference's mesh fields, at most 1e-12 of the
+  total [1e-10]; flat forms F1 and F2 against a mesh evaluation written in the test
+  (transforms, not pairs), 1e-12; with CONTINUUM symbols F1 = F2 = the literal rule (E.8)
+  from the code's gauge (third derivatives of E and all) to 1e-12, which tests my
+  integrations by parts in (F.1); the exact time-shifted FLRW case: X(flat) = 0 to
+  rounding. Band with stencil symbols, both sectors, |n|^2 <= 9: F1 against F2 and G1
+  against 91 differ by 3e-3 to 1 of the gauge term at 16 cells and by 4e-6 to 4e-3 at 32
+  cells (the predecessor's plane-wave row: 9.8e-2 and 1.3e-4) [outside these ranges].
+- M4, Wick contraction and variance by Monte Carlo over 4000 sets of random draws with
+  the kernels of the 16-cell case at 24 steps: sample mean of the shell estimator within 4
+  standard errors of (E.5) on every shell, sample variance over (E.7) (Gaussian plus
+  connected) within [0.75, 1.33] on every shell; the Gaussian part alone is below the
+  sample variance by more than 10 per cent on at least half of the shells [a shell
+  outside; the Gaussian part sufficient]. Controls that must fail: "half" (one pairing
+  dropped) off by a factor 2.00 and more than 10 standard errors on every shell;
+  "coherent" (disconnected pairing kept for every pair) more than 4 standard errors off
+  on at least half of the shells.
+- R2 (runs of entry 0; judged at t = 0.98, 1.96, 2.95, shells |n|^2 <= 16, 14 shells, both
+  decks): the mean over the eight seeds of the measured even-part Delta_tt lies within 3
+  standard errors, sqrt(Var D/8) with the exact (E.7), of (E.5) on at least 13 of 14
+  shells at each time [10 or fewer of 14]. Beyond the specification: (i) per seed and
+  wave vector the measured even TT coefficients agree with the synthesis from the same
+  kernels and the seed's draws as they did with the predecessor's reference: d <= 1e-3 on
+  |n|^2 <= 16 from t = 0.98 [d > 5e-3]; so the seed mean of the synthesised power equals
+  the measured seed mean per shell within 2e-3; (ii) the eight-seed scatter: the sample
+  variance of D over the eight seeds divided by (E.7), averaged over the 14 shells, lies
+  in [0.6, 1.6]; (iii) controls against the runs: with "half" fewer than 7 of 14 shells
+  within 3 standard errors at t = 2.95; "coherent" likewise fewer than 13 of 14 [the
+  controls pass].
+- R4 (two backgrounds of the quadratic potential, the deck's with eps1* = 0.0111 and one
+  with eps1 at N0 chosen so that eps1* is a quarter of it, phi0^2 four times larger; the
+  ratio of the two eps1 drifts from 4.00 at t = 0 to 4.2 at t = 3): r = sqrt(<|X_rest|^2>
+  /<|X_matter|^2>) per shell in the code's gauge and r_F = sqrt(<|X_flat - X_dec|^2>/<|X_dec
+  |^2>) in the flat gauge; r(A)/r(B) and r_F(A)/r_F(B) on the 14 shells at t = 1.96 and
+  2.95 between 3.6 and 4.4, expected 4.0 to 4.25 [a shell outside [3, 5]].
+- R5: prediction in entry 3, from a continuum emission integral, before the reference
+  runs on an F6 deck.
+- Cost: step time proportional to the number of pairs, 4.4e-5 s a pair and step (97698
+  pairs: 4.3 s); independent of N at fixed kick set and shells but for the number of
+  steps.
