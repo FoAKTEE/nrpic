@@ -2523,7 +2523,7 @@ a collapse with a known answer is what core's Oppenheimer-Snyder entry with the 
 - card-hours: none started this session; closed this session 1.8192 (q0135); G3 used 26.65 of 80
   (`nrpic-run budget`), 13 requested by q0155 and q0164.
 
-## 2026-12-02T12:53Z  batch 63: predictions CT2 before the cause test through the evolution (CT at 50, 100, 150 M)
+## 2026-12-02T12:52Z  batch 63: predictions CT2 before the cause test through the evolution (CT at 50, 100, 150 M)
 
 Test CT2 (HANDOFF next 2; candidates (a), (b), (d) of scope 0e): ct_test.sh's one-cycle dumps of tmunu and
 con from the restart files of the 0.56 member on A (G3A-56, C-20261128-140309-671b7ff) and B (G3M16-56,
