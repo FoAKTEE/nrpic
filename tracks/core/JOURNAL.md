@@ -4715,3 +4715,24 @@ The clerk's `.work/build_cpu_v12/src/athena` (c5445df4) writes the bytes of core
 `core_nrpic_v12/athena_cpu` (36c641be). Figure looked at (twelve bars, one colour). Line in
 `RELEASE-v0.12.md` (section "Release builds against core's published executables"). Disk:
 8.0 GB in the run directory (both executables' outputs), superseded with this line.
+
+### Outcome MF-SC (10:04Z), runs core-20261202-093236-9b5bec9 (six members, all exit 0) and reader core-20261202-100055-fea4242 (figure fig_mf_selfconv.png looked at)
+
+- **MF-SC-a HOLDS**: phi, K, chi, gxx self-converge with Q = 15.4 to 16.8 in both paths at all
+  seven dumps (0.49 <= t <= 3.44).
+- **MF-SC-b REFUTED** (my weak judgement was wrong): At_ij and Pi ALSO self-converge at fourth
+  order in both paths: Q(At_ij) = 16.4 to 16.9, Q(Pi) = 16.1 to 17.0, the two paths equal to
+  three digits in Q. Neither path has a lower order; the window's switch-on does not lower it at
+  these decks (as Track E's F9 scan found for lambda below 1).
+- **MF-SC-c REFUTED**: the path difference of At_ij does NOT fall by 3 to 8 from Courant 0.125 to
+  0.0625; D(0.125)/D(0.0625) = 0.71 to 2.49. It falls by 15.4 to 15.9 from 0.25 to 0.125 where it
+  is above a floor (t = 1.47, 1.96) and by 4.3 to 7.3 where it is near it.
+- What the numbers say [VERIFIED for these decks; the reading of the floor is JUDGEMENT]: the
+  difference between the paths is 1e-3 to 1e-2 of either path's own step error (At_ij at t = 1.47:
+  D(0.125) = 4.6e-15 against e2 = 6.3e-13; phi at t = 2.45: 2.9e-14 against 3.5e-12), and at the
+  finest step it sits at an absolute floor of 2e-16 to 2e-14, about the rounding of the
+  background-sized variables, which does not fall with the step. Track E's "about second order"
+  of At_ij and late Pi (factors 4 to 7 between 0.25 and 0.125, 7.7e-8 of the perturbation) is the
+  path difference running into that floor while the perturbation of At_ij decays (rms 2.7e-7 at
+  t = 0.5 to 3.8e-9 at t = 3.4, so a fixed floor of 3e-16 grows to 7e-8 of it). The two paths are
+  the same integrator to rounding; there is no second-order term in either.
