@@ -115,18 +115,24 @@ def deposit(x, m, nb, mode):
     return out*R, lat           # density per unit length, lattice-cell masses
 
 
+WIN = 8        # lattice cells either side of the peak that the measures use (the
+#                displacement is not periodic: the seam at the ends of the line is left out)
+
+
 def measures(rho, exact, lat_u, lat):
-    nl = len(rho)
+    lo, hi = (N_LAT//2 - WIN)*R, (N_LAT//2 + WIN)*R
     jump = np.abs(np.roll(rho, -1) - rho)/(0.5*(np.roll(rho, -1) + rho))
-    face = jump[R - 1::R]                  # between leaf R-1 of a lattice cell and leaf 0
+    face = jump[R - 1::R][N_LAT//2 - WIN:N_LAT//2 + WIN]   # leaf R-1 of a cell against leaf 0
     cells = rho.reshape(N_LAT, R).mean(axis=1)
+    cw = slice(N_LAT//2 - WIN, N_LAT//2 + WIN)
+    dev = rho[lo:hi]/exact[lo:hi] - 1.0
     return {"max_jump_at_lattice_face": float(face.max()),
-            "max_jump_anywhere": float(jump.max()),
-            "max_dev_from_exact": float(np.max(np.abs(rho/exact - 1.0))),
-            "rms_dev_from_exact": float(np.sqrt(np.mean((rho/exact - 1.0)**2))),
-            "max_lattice_sum_minus_uniform": float(np.max(np.abs(cells - lat_u))),
+            "max_jump_anywhere": float(jump[lo:hi].max()),
+            "max_dev_from_exact": float(np.max(np.abs(dev))),
+            "rms_dev_from_exact": float(np.sqrt(np.mean(dev**2))),
+            "max_lattice_sum_minus_uniform": float(np.max(np.abs(cells[cw] - lat_u[cw]))),
             "total_minus_particles": float(rho.sum()/R - N_LAT),
-            "min": float(rho.min())}
+            "min": float(rho[lo:hi].min())}
 
 
 def main():
@@ -142,6 +148,8 @@ def main():
                 rho, _ = deposit(x, m, nb, mode)
                 key = "k%d_%s_%s" % (k, name, mode)
                 res["cases"][key] = measures(rho, exact, lat_u, lat_u)
+                res["cases"][key]["total_minus_particles"] = float(
+                    rho.sum()/R - m.sum())
                 lines[key] = rho
         lines["k%d_exact" % k] = exact
     with open(os.path.join(out, "summary.json"), "w") as fp:
