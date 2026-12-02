@@ -254,3 +254,10 @@ mode file (deck g2prod usr_prod, nmax2 = 1024) with mirrored pairs and final dum
   first-order leak correlates with zeta zeta).
 - zeta from the delta-N map and -R^NR give the same c within 1 per cent (they differ only at second order, which
   enters this estimator at third order).
+
+Amendment to the R2b prediction (05:25 PST, before the registered run; a development pass on pairs 0-2 has been seen:
+c_even 1.125e-15 with 0.2 per cent pair scatter, odd part -0.9e-17, <hhh> chi^2 even 441699 and odd 1294 for 28 dof
+with variances from 3 pairs): the registered run reads pairs 0-15 instead of 0-7. The predictions above stand as
+written; the dev numbers are not used. Added: the odd part of <hhh> need not vanish configuration by configuration in
+a single box, but its mean over 16 pairs is predicted consistent with zero (chi^2/dof below 2 with 15-pair variances);
+refuted above 3.
