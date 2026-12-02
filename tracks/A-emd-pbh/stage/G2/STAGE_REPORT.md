@@ -1,6 +1,6 @@
 # Stage report: A-emd-pbh G2
 
-Date: 2026-12-02 · branch `track/A-emd-pbh` at `68d09a5391a8` · checklist
+Date: 2026-12-02 · branch `track/A-emd-pbh` at `5c8a7b7b0e3f` · checklist
 `tracks/A-emd-pbh/stage/G2/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
@@ -8,7 +8,7 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `68d09a5391a8` · checklist
 **FAIL**. Tag: `stage/A-emd-pbh/G2-fail-20261202` (created and pushed by the orchestrator after review, decision 0003).
 
 - 2 checklist items not PASS or NA: C1 FAIL, C3 FAIL
-- verify ran on 8e99d80; files changed since: CLAUDE.md, athenak/src/CMakeLists.txt, athenak/src/pgen/nrpic/scalar_field_tests.cpp, athenak/src/scalar_field/scalar_field.cpp, athenak/src/scalar_field/scalar_field.hpp, athenak/src/scalar_field/scalar_field_diag.cpp (run verify again)
+- verify ran on 23481ef; files changed since: tracks/A-emd-pbh/HANDOFF.md, tracks/A-emd-pbh/JOURNAL.md, tracks/A-emd-pbh/RISKS.md, tracks/A-emd-pbh/STATUS.md, tracks/A-emd-pbh/outbox/20261202T112417Z__to-orch__b62-newton-mesh-spread-test.md, tracks/A-emd-pbh/outbox/20261202T113922Z__to-orch__b62-correction-np64.md (run verify again)
 - verify reported FAIL: runs
 
 ## Package documents (decision 0012)
@@ -50,13 +50,13 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `68d09a5391a8` · checklist
 
 ## Re-verification on a clean checkout (`nrpic-stage verify`)
 
-`nrpic-stage verify` on 2026-12-02T05:50:47Z, clean export of `8e99d80cc067`: **FAIL**. Details: `VERIFY_RESULTS.md`.
+`nrpic-stage verify` on 2026-12-02T11:11:39Z, clean export of `23481ef7d4a1`: **FAIL**. Details: `VERIFY_RESULTS.md`.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 8e99d80cc067 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-8e99d80-20261202T054850Z/tree |
+| export | PASS | clean export of 23481ef7d4a1 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-23481ef-20261202T111044Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: scope/SCOPE.md; verifier's report VERIFIER.md |
@@ -64,11 +64,11 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `68d09a5391a8` · checklist
 | style | PASS | 3 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py, figstyle.py) |
 | fig-script | PASS | 10 figures, each with its script |
 | min-figs | PASS | 4 schematics and 6 data figures (brief 13.4 asks at least 1 and 5 at G2) |
-| runs | FAIL | 2 of 398 runs have problems; 1 waived |
+| runs | FAIL | 3 of 409 runs have problems; 1 waived |
 | runs-waived | WARN | failures of the manifest check waived: 1 runs named in main's coord/WAIVERS.md (decision 0019 item 6): A-20261121-064515-aa13c8f: the gate reviewer's failed first attempt; its scratch script was edited for the rerun A-20261121-064537-2bcf310 |
 | run-notes | WARN | 55 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
 | checksums | WARN | output checksums not re-verified (--no-checksums) |
-| status | PASS | STATUS.md has 36 lines |
+| status | PASS | STATUS.md has 37 lines |
 | rerun | WARN | re-run skipped (--no-rerun) |
 
 ## Figures
@@ -193,4 +193,4 @@ core's messages of 2026-11-20/21, the helpers' journals. "Realized" means a run 
 
 ## Decision requested from the group
 
-NOT PASSED (decision 0047) stands; second review limited to (a)-(d), not yet to be asked for: (a) NOT met (DL q0140 pending), (b) PARTLY (RR2 q0139 running; 0069 item 5: no rerun of P0L6), (c) NOT JUDGED (P2p q0144 waiting; Newtonian lateness shown to be a matter of the mesh/source scale, batch 62), (d) NOT met (0.514). State: stage/G2/OPEN.md of batch 62.
+NOT PASSED (decision 0047) stands; second review limited to (a)-(d), not yet to be asked for: (a) NOT met (DL q0140 pending), (b) PARTLY (RR2 q0139, segment 3 pending; 0069 item 5: no rerun of P0L6), (c) NOT JUDGED (P2p q0144 waiting; six Newtonian controls: the lateness converges when particles and mesh are refined together), (d) NOT met (0.514). State: stage/G2/OPEN.md of batch 62.

@@ -786,7 +786,7 @@ evidence: NP/a2/fig_a2_crossing.png, NM/a2/fig_a2_crossing.png, fig_NM_check.png
 fig_newton_measures.png (twice, labels fixed), fig_N64_check.png, all looked at.
 open: q0139 RR2 (running), q0140 DL (pending), q0144 P2p (waiting); NP64 (processors); core_tracks-acf executables.
 Card-hours dispatched in this session: 0.
-addendum (03:40 PST): NP64 (A-20261202-110312-33d57a0; reader A-20261202-113647-b9f7be5; summary A-20261202-113803-fdcfd09)
+addendum (03:39 PST): NP64 (A-20261202-110312-33d57a0; reader A-20261202-113647-b9f7be5; summary A-20261202-113803-fdcfd09)
 REFUTED its prediction: particles halved at the root-cap mesh take the lateness from 64.3 to 42.8 per cent. The reading of
 this entry ("set by the mesh, the particle spacing only a limit") is withdrawn and replaced: both act and interact; the
 lateness converges only when both are refined together (64.3 -> 27.6 at h_m = h_p; 29.0 -> 11.2 at h_m = h_p/2). My 03:02
