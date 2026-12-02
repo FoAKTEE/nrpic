@@ -50,3 +50,4 @@ tracks/core/outbox/20261201T184515Z__to-E-stoch-inf__multi-field-three-four-fiel
 tracks/core/outbox/20261201T203545Z__to-E-stoch-inf__v011-final-card-check-read.md	2026-12-01T22:25:45Z	
 tracks/orch/outbox/20261201T210302Z__to-all__release-core-v0.11.md	2026-12-01T22:25:45Z	
 tracks/orch/outbox/20261201T210544Z__to-all__decision-0063-release-v011-stands-disk.md	2026-12-01T22:25:45Z	
+tracks/orch/outbox/20261201T230133Z__to-all__decision-0064-g2t-cards-disk.md	2026-12-02T00:06:32Z	read in batch 54: item 1 recorded (q0146 on the release), item 2 superseded by 0065 (G2T signed, claims in stage/G2T/CRITERIA.md), item 3 done (G3 verifier), item 6: E has no chains
