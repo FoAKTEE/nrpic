@@ -15,7 +15,7 @@ last-result: Lead batch 56 (2026-12-01 21:34-22:10 PST):
                words the claim (F1, F2, F7); C9 parameter-space sketch and C15 architecture/timeline drawn with
                paperfig; three ledger rows (F5 two numbers, the review's R2 decomposition). Note run_all R23
                E-20261202-053925-9f05fd2 (all predictions of repro/note entry 39 held), 41 pages, 4.84 MB, pages 1,
-               2, 14, 41 read. CHECKLIST C9, C15 PASS, C2 line updated; stage report regenerated.
+               2, 14, 41 read. CHECKLIST C9, C15 PASS, C2 line updated; stage report regenerated (FAIL only: verify stale, rerun owed).
              - Cards: nothing of q0147, q0148, q0150-q0154 has ended (q0147 job 6049 pending); nothing closed or read.
              - Release core-v0.12 not on main: no 256-cell deck written. F7 first runs F7-a, F7-b (processors);
                F12 first M0-M7 (processors) on the v0.12 release, then M8 (0.1 card-h), then the turn at 256^3 with

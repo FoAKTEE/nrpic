@@ -27,6 +27,8 @@ harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-
 
 ## Next, in order
 
+0. Rerun `harness/bin/nrpic-stage verify E-stoch-inf G3` (cached; more than 15 min this time) and `report`: the
+   report says FAIL only because the verify predates the merge of main; every checklist item is PASS.
 1. Close and read whatever of q0147-q0154 has ended (nrpic-queue status; nrpic-run finish; readers above; figures
    looked at; outcome against the committed predictions).
 2. Note finding F6 of the G3 review (stage/G3/GATE_REVIEW.md section 5): Check column of ledger rows 180-182 from the

@@ -1073,7 +1073,7 @@ session acts on. Each finding and what the track did:
   number in a new ledger row from review_g3.json of E-20261202-002155-26bd4c4 (read by me, values as quoted).
   Page 14 read. The abstract carries the same narrowed claim in one sentence (no mathematics, checker 2.5).
 - F3 (stale C2 line): CORRECTED in CHECKLIST.md.
-- F4 (stale STAGE_REPORT): regenerated after a cached verify on the committed tip (this batch).
+- F4 (stale STAGE_REPORT): regenerated; every checklist item PASS; the report verdict stays FAIL only because its verify (d368bf1) predates the merge of main. A cached verify started this batch outlasted the session and was stopped without writing; rerun owed (HANDOFF).
 - F5 (two numbers without rows): CORRECTED. Rows: level-2 rms change of zeta per box over the linear width, 0.0484 to
   0.0493 over 32 boxes (level2.json of E-20261201-134431-f4001b0; I recomputed min and max from the file before the
   run: 0.048377, 0.049317); one minus the field-momentum correlation, 2.94e-6 boxes, 2.92e-6 one patch (a4.json of

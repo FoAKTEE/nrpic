@@ -918,7 +918,7 @@ correlation (2.94e-6 boxes, 2.92e-6 one patch, E-20261201-164232-8de7071), the r
 0.0026; 0.128, E-20261202-002155-26bd4c4). Predictions (repro/note entry 39) committed before R23
 E-20261202-053925-9f05fd2; all held (entry 40). Compile 41 pages, 0 undefined; 4.84 MB after ghostscript; pages 1, 2,
 14, 41 read. Checker: two decimals in the new paragraph kept (the review's numbers, each with a row); abstract
-mathematics removed. CHECKLIST C9, C15 PASS; C2 stale line (F3) corrected; stage verify (cached) and report rerun.
+mathematics removed. CHECKLIST C9, C15 PASS; C2 stale line (F3) corrected; stage report regenerated: verdict FAIL only because the last verify (d368bf1) predates the merge of main (no checklist item fails); a cached verify started at 21:46 had not finished after 15 min and was stopped (no output written), so the verify is owed to the next session.
 Not done: F6 (HANDOFF item 2).
 (2) Cards: none of q0147, q0148, q0150-q0154 ended (q0147 job 6049 pending at 21:34); nothing to close; 0065 item
 3(c), (e) wait for q0150/q0151.
@@ -926,4 +926,4 @@ Not done: F6 (HANDOFF item 2).
 on processors with v0.12, then M8, then the 256^3 turn with dump_vars.
 (4) DISK.md updated from E-20261202-054412-565bec7 (24 new directories, 0.30 GB; /data 5.9 TB free); nothing deleted.
 Failed predictions this session: none. Card-hours used: 0. Processor: R23 (2 cores, about 3 min), the du reading,
-a cached stage verify.
+a cached stage verify stopped unfinished.
