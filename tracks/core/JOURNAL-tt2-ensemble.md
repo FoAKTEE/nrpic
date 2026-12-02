@@ -222,7 +222,7 @@ random draws from the same kernels, X = sum_p m_p Z_p. For the seed of a run thi
 equal `sf_tt2.Reference` (the per-realisation reference) wave vector by wave vector to
 rounding: the strongest test of (E.3), stronger than any average.
 
-## Entry 2 (10:35): the module is written; predictions before its tests run
+## Entry 2 (10:28): the module is written; predictions before its tests run
 
 `python/nrpic/sf_tt2_mean.py` (its own file: `sf_tt2.py` stays byte-identical to the
 defects branch, so the merge has nothing to resolve). Seen before this entry, in a smoke
