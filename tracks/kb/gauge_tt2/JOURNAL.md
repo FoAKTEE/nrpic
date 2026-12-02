@@ -99,3 +99,44 @@ Predictions for run S (stolas_kt.py, 1 core):
   81/16 with P_Phi = P_R and 1 with L739; KT x 81/16 / review IR tail in [0.9, 1.1] at k = 1e-3;
   for the UV tail at n_UV = 2 the ratio KT x 81/16 / review UV in [1.1, 1.5] (the fit F is
   below the true integral), not 1/5.
+
+## Entry 2 (2026-12-02 09:25 UTC): outcomes of runs G and S
+
+Smoke runs of both scripts went to `scratch/kb/tmp/gauge_smoke/` first (12 cells; not used).
+Registered: run G kb-20261202-092018-22535c4 (16 cells, 7 s), run S kb-20261202-092032-3a4a920
+(4 s), local, 1 core each. Both figures looked at (fig_gauge_check.png, fig_stolas_kt.png).
+
+Run G, all predictions held:
+- G-A1 held: |g~1_0i| <= 2.2e-16, g~1_00 + 2 Phi = 0, spatial residual <= 8.9e-16 (scale 0.6-0.9).
+- G-A2 held: TT of the second order after the exact coordinate change equals TT[(9.1)] to
+  1.9e-15 (t = 0.4) and 1.5e-15 (t = 1.3) relative. Every term of (9.1) is exercised (sizes
+  relative to the total: E'E' 0.03-0.05, psi-E 0.27-0.35, ddE ddE 0.006-0.08, E'(a^2 h)' 0.32-0.53,
+  dE.dh 0.86-0.94, h ddE 0.24-0.51); the control with the psi-E term halved fails by 0.18 and 0.13.
+- G-A3 held: the three second-order generators agree to 1.0e-15.
+- G-A4 held: exponential form to 8.9e-16; item 1 to 3.5e-16.
+- G-A5 held: E and E' from gt1, At1 to 1.0e-15 and 1.3e-15.
+- G-C1 held: corrected T_sigma to 4.8e-14; the printed L179 fails by 1.4e5 (relative, small
+  eta); psi to 4.7e-13; L307 residual 9e-5 (finite differences) corrected, 61 printed.
+- G-C2 held: E'E' term = I-T L191 to 3.7e-11 ... 1.4e-7 (worst at u = 1, v = 0.01, small x);
+  small-x limit / x^2 = 0.0555556 = 1/18.
+- G-C3 held: with D1 = 0 the E terms reach -163 (x = 10), -1.19e4, -3.17e5, -6.11e6 (x = 1e4) for
+  u = v = 1 against a GW level of 2.27 (equal to -9 x [ln(x/sqrt3) + gamma - 1]^2 of my hand
+  estimate); with E decaying inside, all terms are 1.1e-7, 1.5e-7, 1.4e-10 at x = 1e2, 1e3, 1e4.
+Run S:
+- S-D1 held: N0 = 0.3535, n0 = 1.4241, kpeak = 3.1388 k0, n* = 4.4700 against the published
+  4.47 (so phi0 = 0 and a(0) H L = 2 pi hold for this run); range 0.702 to 22.47 k0 (axes),
+  38.9 k0 (corner); dip 0.0383 k0 outside. Linear lattice sigma: 0.0954 for |n| <= 32, 0.0950
+  at n_max = 31.0, 0.0979 for all modes; continuum from n = 1 to 32: 0.0953.
+- S-D2: kernel ratio 81/64 to 6e-12 held; KT x 81/16 / review IR = 1.097, 1.070, 1.040, 1.022 at
+  k = 1e-3 ... 3e-2 (held, inside [0.9, 1.1]); KT x 81/16 / review UV = 1.29-1.30 (held).
+  But the added tests change the reading: exact F(n_UV) of KT with P_R is 9.68, 10.80, 15.31,
+  24.96 for n_UV = 0.5, 1, 2, 3 (9.87 at n -> 0), and the review's fit F is 4.34, 4.18, 3.89,
+  3.82 (4.16 at 0) times these; the IR coefficient of KT tends to 16/5 = 3.2 (derived; run:
+  2.46, 2.60, 2.71 at k = 1e-2, 1e-3, 1e-4, a logarithmic approach) against 12 in L1012, a factor
+  3.75. So the tails are about 4 times KT, not (3/2)^4 = 5.06 times.
+- P9 (journal entry 0) REFUTED: the factor is not the P_Phi -> P_R conversion. The review's own
+  chain (L527, L679-688, L739) equals KT exactly; the quoted tail formulas (from Atal et al.,
+  L999) are about 4 times KT, which is what a P_h of the (1/2) h_ij convention inserted into the
+  review's Omega of the h_ij convention gives (L213 footnote names that convention difference)
+  [JUDGEMENT; the derivation in Atal et al. is not in the corpus, TO VERIFY there]. The SURVEY
+  sentence "(2/3)^4 = 0.198 would account for the IR ratio" is withdrawn.
