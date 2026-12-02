@@ -1,0 +1,1 @@
+P64b pa_s01.athinput mesh/nx1=64 mesh/nx2=64 mesh/nx3=64 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 scalar_field/noise_nmax2=256 scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f11/inputs/modes_pa_s01_n256.txt time/cfl_number=0.05
