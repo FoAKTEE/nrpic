@@ -655,7 +655,17 @@ def poisson_terms(g1, a1, u1, a, hub, length, nghost=4, deriv="stencil", form="G
     'log' (-(1/2) g g of the matrix logarithm, or -u g of item 1), 'ss' (scalar x
     scalar), 'st' (scalar x tensor), 'tt' (tensor x tensor) and 'total':
     X(Poisson) = TT[g2] + total.  Every derivative has the symbol of the first
-    difference (or k with deriv = "continuum"), as the projector."""
+    difference (or k with deriv = "continuum"), as the projector.
+
+    The Poisson-gauge field on the mesh is DEFINED by form = "G1" with deriv =
+    "stencil" (tt_second_order.md section 5).  The two forms are the same expression
+    only where the product rule holds (continuum symbols: equal to rounding); with
+    the symbols of the first difference they differ by its truncation, and that
+    difference is the lattice uncertainty of a Poisson-gauge number: for plane waves
+    |n| ~ 2 to 3 it is 9.8e-2, 1.3e-4, 2.0e-6 of the total at N = 16, 32, 64, and on
+    32-cell dumps up to 1.7e-4 of X on |n|^2 <= 16 and up to 6.3e-3 of X on
+    16 < |n|^2 <= 64 (Track E's check tt2/check/CHECK.md section 5, runs
+    E-20261202-143406-d7e1991 and E-20261202-145427-a5fbc69)."""
     nn = g1.shape[-1]
     proj = Projector(nn, nghost, "stencil" if deriv == "stencil" else "continuum")
     q, _ = symbols(proj.nvec, nn, length, nghost, deriv)

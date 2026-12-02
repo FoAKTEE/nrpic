@@ -164,7 +164,18 @@ field: P[DD_ij] has the symbol -sum_a e^s_aa (q2_a - q_a^2), zero in the continu
 for wave vectors along an axis or a body diagonal, of relative size (q2_a - q_a^2)/q^2
 (0.25 per cent at q h = pi/4, 11 per cent at pi/2, order one at the Nyquist plane). The
 reference leaves it out, because u2 depends on the second-order completion of the kicks
-(decision 0069). It is the reference's known defect at large q h.
+(decision 0069). It is the reference's known defect at large q h, and it is NAMED as the
+cause of the floor of the run-to-reference comparison on 16 < |n|^2 <= 64 (2.0e-3 for the
+scale-2 pair of the inflection deck, section 7) by a test of the second agent that could
+have failed (Track E, `tt2/check/CHECK.md` sections 2 and 7 item 2, run
+E-20261202-144010-09dd8cd): its route integrates (2.9) from the run's own odd fields and
+takes the last term from the run's own even chi; on that set it agrees with the even TT
+part of the run to 3.2e-4 with the term and to 1.96e-3 without it. So the floor is this
+term and not rounding. Its size in the same runs: 1.1e-3 of X on 16 < |n|^2 <= 64 at
+t = 10.3 (US32), at most 3e-7 of X on |n|^2 <= 16. `sf_tt2.Reference` still leaves the term
+out (it has no u2): a comparison of a run with the reference on |n|^2 > 16 is a comparison
+up to this term, and a comparison that wants it takes u2 from the even part of chi/chi_b
+of the sign pair, as the second agent's route does (not built into the module: section 10).
 
 Sizes [VERIFIED in the runs of section 7]: in geodesic slicing every first-order metric
 quantity carries eps1, so the matter term is O(eps1 R^2) and every other term O(eps1^2
@@ -271,9 +282,36 @@ lap E d_i d_j E]. `sf_tt2.poisson_terms` returns what is added to X(code) = P[g2
 group; every derivative with the symbol of the first difference, as the projector. The
 first-order inputs are the odd parts of a sign pair, or the reference's own fields.
 
+WHICH FORM DEFINES THE FIELD ON THE MESH. The two forms the module offers, (G.1) (that is
+(5.1); `poisson_terms(form="G1")`, the default) and (9.1) with its item 1 (`form="91"`),
+are the same expression only where the product rule holds, i.e. with continuum symbols.
+With the symbols of the first difference the derivative of a product is not the sum of the
+two products, and the forms differ by that truncation. The Poisson-gauge field of this
+interface is DEFINED by (G.1) with `deriv="stencil"`: the matrix logarithm (ln gt)_2 = g2 -
+(1/2) g g and every product of (5.1) formed cell by cell from fields differentiated with
+the symbol of the first difference, then projected with the stencil projector. Reasons:
+it is the form kb checked symbol by symbol, its four groups are what the second agent
+reproduced product by product to 1e-15 of the total on closed forms, and it needs no
+integration by parts on the mesh. The difference to (9.1) is quoted with every
+Poisson-gauge number as its LATTICE UNCERTAINTY (second agent, `tt2/check/CHECK.md`
+section 5; plane waves, run E-20261202-143406-d7e1991; dumps, run E-20261202-145427-a5fbc69;
+not rerun by core):
+
+| where | difference of the two forms |
+|---|---|
+| plane waves |n| ~ 2 to 3, continuum symbols | 2.0e-15 (equal) |
+| plane waves |n| ~ 2 to 3, stencil symbols, N = 16, 32, 64 | 9.8e-2, 1.3e-4, 2.0e-6 |
+| dumps at t = 5.89, |n|^2 <= 16: SR32, US32, UT32 | 1.7e-4, 2.8e-5, 1.0e-5 of X |
+| dumps at t = 5.89, 16 < |n|^2 <= 64: SR32, US32, UT32 | 6.3e-3, 1.5e-3, 1.5e-4 of X (up to 10 per cent of the gauge terms themselves in SR32) |
+
+So a Poisson-gauge power on |n|^2 <= 16 of a 32-cell run is defined to 2e-4 of X or
+better, and on 16 < |n|^2 <= 64 to 0.15 to 0.6 per cent of X; the uncertainty falls with
+the mesh as the plane-wave row shows.
+
 Tests on closed forms (run core-20261202-130602-d1524c6): U6, form (5.1) against (9.1)
 with its item 1 (X(syn) = P[g2] - P[u g], scalar x tensor terms included) on random
-band-limited fields: equal within 1.1e-15; U7, Minkowski space in the coordinates x -> x
+band-limited fields WITH CONTINUUM SYMBOLS (`deriv="continuum"` in `t_unit.py`; the
+algebra of the two forms, not their agreement on the mesh): equal within 1.1e-15; U7, Minkowski space in the coordinates x -> x
 + eps grad L, gamma = (1 + eps ddL)^2, a synchronous metric with E = eps L: X(Poisson) = 0
 within 5.6e-7 of X(code) at eps = 1e-3, the remainder of fourth order.
 
@@ -357,8 +395,15 @@ Readings, in the derivation's terms:
   and predicted fields are constant to the end of the inflection deck, ultra slow roll
   included; perturbation theory at second order holds throughout at these amplitudes
   (fourth order below 1.4e-5 by T6).
-- Without a pair of signs the TT projection of one 32-cell run is the leak: 8.6e-14 a
-  mode at t = 2.9 against an even field of 4.0e-14 (Q4) and 3.1e-15 (Q8).
+- Without a pair of signs the TT projection of one 32-cell run is dominated by the leak
+  on 16 < |n|^2 <= 64 only (Q8): there the leak is 8.6e-14 a mode at t = 2.9 against an
+  even field of 3.1e-15, and the second agent measures 5.8e-14 (SR32) and 1.3e-13 (US32)
+  at t = 2.95 against 4.4e-15, 13 to 43 times the field. On |n|^2 <= 16 (Q4) the leak is
+  4.2e-15 (SR32) and 6.8e-15 (US32) a mode against an even field of 4.1e-14 and 6.4e-14:
+  0.1 of the field, not above it. On 64 cells the leak is 60 times smaller (0.002 of the
+  field on Q4, 0.26 to 0.57 on Q8). (Corrected in batch 65: the sentence had set the
+  8.6e-14 of Q8 against the even fields of both sets; `tt2/check/CHECK.md` section 4,
+  runs E-20261202-144010-09dd8cd and E-20261202-144815-9133092.)
 - The induced power of this coarse-grained set-up is below Track E's order of magnitude
   R10 (one to ten times (H/(2 pi Mpl))^4) on every shell, by 2.3 to 28 for |n|^2 <= 16,
   and falls towards the cut (1.4e-26 at |n| = 8): a wave vector q has only the pairs k1 +
@@ -420,7 +465,8 @@ time, both meshes; the leak),
      against X = 1.2e-13 in the run with both sectors (section 5; the groups "log" and
      "tt" of `poisson_terms`);
    - anything from one run without its sign partner where the odd part is not shown to
-     be small: scalar sector alone, the leak exceeds the signal on 32 cells; with the
+     be small: scalar sector alone, the leak exceeds the signal on 32 cells on
+     16 < |n|^2 <= 64 (13 to 43 times; it is 0.1 of the signal on |n|^2 <= 16); with the
      tensor sources the odd TT part is the first-order tensor field itself, 6e5 times X;
    - the same verification for noise levels 1 and 2, `noise_tensor_mode_eq = lattice`,
      production meshes and mode sets, both sectors on a second mesh, deck or seed: none
@@ -474,7 +520,10 @@ and the seed).
 ## 10. Not done, not tested
 
 - The second-order scalar sector (u2 and the rest): not in the reference; its leak into
-  the TT field through (2.9) is the defect that grows with q h. A reference of all
+  the TT field through (2.9) is the defect that grows with q h, named in section 2 as the
+  cause of the 2.0e-3 floor on 16 < |n|^2 <= 64 by the second agent's test. Taking u2 from
+  the even chi of a sign pair inside `sf_tt2` (a run-to-reference comparison with the
+  term) is not built: the second agent's scripts do it (`tt2/check/scripts`). A reference of all
   second-order fields needs the quadratic source of every equation and a statement of
   which second-order kick is run (decision 0069).
 - With the tensor sources: one pair only (inflection deck, 32 cells, one seed, `shells`
