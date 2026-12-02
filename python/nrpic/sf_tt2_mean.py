@@ -28,6 +28,11 @@ pair of one mode with itself), w_p = 1 (2), sigma_p the sign of an aliased pair.
 gauges add one instantaneous bilinear term per pair (gauge_forms).  X^s_q is the
 coefficient of exp(i q.(x - x0)); the transform of a mesh field divided by N^3, as
 sf_tt2.Projector.coefficients returns it, is exp(i pi sum(q)/N) times it (phase_q).
+
+What a mean of this module is the mean OF: the ensemble the code draws, in which a mode
+of the hemisphere is a_k T_k exp(i k.x) + c.c. with ONE complex draw, a travelling wave
+while T_k rotates.  That ensemble is not isotropic on the lattice and has a net momentum
+(interface text, section 7a); it is not the vacuum state of the quantum field.
 """
 import numpy as np
 
@@ -121,8 +126,12 @@ def shell_vectors(n2max, n2min=1, which="hemisphere"):
     """Wave vectors q with n2min <= |q|^2 <= n2max and their multiplicities in the shell
     sums.  which = "hemisphere": one of each pair +-q (multiplicity 2; needed for the
     exact variance); "orbit": one per orbit of the 48 lattice symmetries, q_x >= q_y >=
-    q_z >= 0 (multiplicity = size of the orbit): tr m_q and ||m_q||_F depend on the orbit
-    alone."""
+    q_z >= 0 (multiplicity = size of the orbit).  AN APPROXIMATION: the ensemble of the
+    code is not invariant under the lattice symmetries (one draw per pair +-k with a
+    complex mode function is a wave travelling into the hemisphere of the mode set; only
+    q -> -q is exact).  Measured error of a shell mean at 32 cells: below 1 per cent in
+    the kick decks from t = 2, up to 5 per cent at t = 0.5; the axes of shell 1 of the F6
+    form differ by 11 per cent (tt_second_order_mean.md section 7a)."""
     n, n2 = sf.mode_set(n2max)
     keep = n2 >= n2min
     n = n[keep]

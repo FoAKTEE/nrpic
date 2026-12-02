@@ -504,3 +504,60 @@ Refuted if the measured mean is consistent with zero or differs from the sum by 
 than 5 per cent. If it holds, every run of these decks has a homogeneous momentum
 density 8 pi <S_x> that no solution of the momentum constraint on a torus can carry:
 to be told to Track E (its momentum-constraint residuals) and the orchestrator.
+
+## Entry 9 (11:06): the net momentum of single runs; cost; what is delivered and what is open
+
+Net momentum (run core-20261202-190315-8a0d5fc, `fig/fig_momentum.png`): the box mean of
+Pi D_x phi in single dumps against sum_k |a_k|^2 2 q_x Im[T^P_k conj(T^f_k)] with the
+seed's draws: six members of R2 (two decks, three seeds, both signs of one) at t = 0.98,
+1.96, 2.95: equal within 6e-9 to 6e-7; F6 pair at scale 0.1: 1.3e-5 to 2.8e-5; at scale 1:
+1.1e-3 to 2.4e-3 (its fourth order). Predicted 1e-3 and 1e-2: HELD by four orders. Not
+zero: ensemble mean of the x component 24 and 27 standard deviations from zero at t =
+1.96 and 2.95 and 63 in the F6 form; at t = 0.98 only 5 to 6: "more than 20" FAILED AS
+WRITTEN at that time. y/x = 0.34, 0.13, 0.105: "below a third" FAILED AS WRITTEN at t =
+0.98 (0.339, 0.342), held later; z/x 0.10 to 0.011. The sign-flipped member has the same
+momentum to nine digits: it is even in the amplitudes. So the travelling-wave reading of
+the ensemble is verified against AthenaK, not only against my own sums.
+
+Cost (run core-20261202-185254-59198bb, `fig/fig_cost.png`): 5.0e-5 s a pair and step
+with all terms at 32 cells and 4.9e-5 at 64 cells (predicted 4.4e-5, independent of N:
+held within 14 per cent), 3.4e-6 for the matter and decoupling channels alone; pair
+counts and the table for 128 and 256 cells in the interface text, section 8. A cut on
+the whole product set is not accurate (|k|^2 <= 16 of 64 keeps 47 to 98.5 per cent of the
+power); the geometric terms alone on a cut cost 4.2e-3 (|k|^2 <= 16) to 6.9e-4 (49).
+
+Unit tests on the final module (docstrings changed after 99120bb): rerun, see the
+commit that follows this entry.
+
+DELIVERED: `python/nrpic/sf_tt2_mean.py`; unit tests `t_mean_unit.py` (48 checks);
+interface text `tracks/core/interfaces/tt_second_order_mean.md` (its own file); example
+`analysis/tt2_ensemble/example.py`; example deck of the F6 form
+`problems/scalar/f6_scalar.athinput` with `f6_scalar_modes.txt`; scripts and ten figures
+under `analysis/tt2_ensemble/`; `scratch/core/exe/core_tt2-ensemble/` (links to the
+release executables, READY, COMMIT, SHA256SUMS); posts to E-stoch-inf and orch.
+Shared files touched: none outside these new files (`sf_tt2.py` and `tt_second_order.md`
+are the copies of `origin/core/defects`, unchanged since).
+
+Tests of the specification: R1 held; R2 held (14 of 14 shells, both decks, three times);
+R3 held (the maps to 6e-15; my predicted BAND failed, the bands are far smaller); R4
+held; R5 FAILED as I predicted it (28.8 against 9.7) and is explained by a test that
+could have failed (29.1): a classical realisation has the difference-frequency kernel.
+Predictions of mine that failed as written, all on record above: the lattice band (M3),
+the 2e-3 of the synthesised seed mean at t = 0.98, R5, the F6 pair at full amplitude,
+the orbit invariance (a wrong claim, not a prediction), two clauses of the momentum test
+at t = 0.98.
+
+OPEN, for whoever continues (no memory assumed):
+1. The ensemble mean of the stencil leak of u2: needs the second-order scalar sector per
+   pair (entry 1, 1.8). The measured leak is at most 1.4e-5 of X on |n|^2 <= 16.
+2. The isotropic (two draws per pair) ensemble as an option of the reference, and the
+   question whether the papers prescribe one draw or two: for kb and Track E; if two,
+   it is a change of `athenak/src/scalar_field/` (slice and kicks) for core to rule on,
+   since every run of these decks has the net momentum of entry 8.
+3. No ensemble of seeds with the tensor sources, no mesh but 32 cells against runs, no
+   production mesh, no table potential, no second-agent check.
+4. `which = "orbit"` should be replaced by the true symmetry classes (q -> -q only is
+   exact) or kept with its measured error; the F6 form needs the hemisphere.
+5. Speed for the F6 form at 128 and 256 cells: skip the amplitudes of the geometric
+   fields outside the cut (interface text, section 8).
+No run of this session is left running; no card entry was made.

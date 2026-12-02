@@ -56,7 +56,17 @@ function does not average away; the same sum with that kernel gives 29.1 (sectio
 This is what a classical lattice of vacuum fluctuations computes, ours and any other;
 it is not the vacuum expectation value of the quantum calculation.
 
-(g) Not delivered: the ensemble mean of the stencil leak of the second-order conformal
+(g) Found on the way, and verified against single runs: the ensemble the code draws is
+not isotropic. One complex draw per pair +-k with a complex mode function is a wave
+travelling into the hemisphere of the mode set (n_x > 0, ...). The mean power of a wave
+vector therefore depends on its direction (0.5 to 1 per cent in the kick decks from t =
+1, 11 per cent between the axes of shell 1 in the F6 form), and EVERY RUN carries a net
+field momentum: the box mean of Pi D_x phi of a single dump equals the travelling-wave
+sum of the transfer functions with the seed's |a_k|^2 to 6e-7 in the kick decks and is
+24 to 27 standard deviations from zero in the ensemble (section 7a). A homogeneous
+momentum density has no solution of the momentum constraint on a torus.
+
+(h) Not delivered: the ensemble mean of the stencil leak of the second-order conformal
 factor (it needs the second-order scalar sector; the column holds the exact symbol
 factor and the leak from a supplied u2, measured at most 1.4e-5 of X); see section 9.
 
@@ -154,7 +164,7 @@ sum_a eps^s_aa(q)(q2_a - q_a^2). `leak_factor`: rms over the shell of |lam_q|/q2
 
 | Name | What |
 |---|---|
-| `from_deck(path, overrides, mode_file, tensor_mode_file, n2max, n2min, which, qvec, mult, rest, rest_n2max)` | a `MeanReference` of a deck for the shells n2min <= abs(q)^2 <= n2max; `which = "hemisphere"` (needed for the exact variance) or `"orbit"` (one wave vector per orbit of the 48 lattice symmetries with its multiplicity: tr m_q and the Frobenius norm of m_q depend on the orbit alone) |
+| `from_deck(path, overrides, mode_file, tensor_mode_file, n2max, n2min, which, qvec, mult, rest, rest_n2max)` | a `MeanReference` of a deck for the shells n2min <= abs(q)^2 <= n2max; `which = "hemisphere"` (the shell mean; needed for the exact variance) or `"orbit"` (one wave vector per orbit of the 48 lattice symmetries with its multiplicity: an APPROXIMATION of the shell mean, section 7a) |
 | `model_from_deck`, `Transfer`, `transfers_of` | the deck's model with the refusals of section 1; the first-order system for a unit draw |
 | `MeanReference.run(times or cycles)` | snapshots: `Z[variant]` (pairs, 2 polarisations) for the variants `code, syn, poisson, poisson91, flat, flat2, matter, rest, dec, flat_metric`, with time, cycle, a, H, eps1 |
 | `.moments(Z)`, `.shell_power(Z, control)` | m^ss'_q; per shell (n2, count, mean Delta_tt, Gaussian standard deviation); `control = "half"` or `"coherent"`: the two wrong contractions |
@@ -177,7 +187,9 @@ scouting --gate G2 --purpose ... --cores 1 -- <command>`, the output directory a
     python3 A/ens_read.py OUT3 --mean OUT2 --tag sr32p --deck SR32 --members OUT1/s20261203,OUT1/s20261204
 
 In Python, the mean power per shell of a deck in every gauge, 40 s (one wave vector per
-orbit, no exact variance):
+orbit: the shell mean within 1 per cent at this time, section 7a; no exact variance).
+`A/example.py` is this call at t = 0.98 with a table (run core-20261202-185813-9aa4a27:
+shell 1 code 2.5430e-26, Poisson 2.5200e-26, flat 2.4853e-26, dec 2.2977e-26):
 
     from nrpic import sf_tt2_mean as tm
     mr = tm.from_deck("problems/scalar/sr_stochastic.athinput",
@@ -211,10 +223,15 @@ core-20261202-185330-0c06855.
 | R5: F6 deck, shell-1 power with the window at abs(n) = 12 over that at 6 | 9.7 from the emission integral (core-20261202-184259-f345b9c), held within 15 per cent, refuted outside 25 (4) | 28.8 (shells 2 to 4: 30.0, 30.2, 32.8), the same in every gauge and part (core-20261202-184455-1c32620, -184458-363ad4e) | FAILED; see section 7 |
 | R5, test of the diagnosis: the emission sum with the mode functions of a classical realisation | shell 1 within 15 per cent of 28.8, shells 2 to 4 within 20 per cent (5) | 29.06, 30.06, 30.09, 32.35 (core-20261202-185046-32c4a8a) | held |
 | F6 against a run: the even TT part of a sign pair of `f6_scalar.athinput` against the synthesis, 7 wave vectors | both members exit 0 with the kicks off; d <= 1e-2 from t = 0.4, refuted above 5e-2 (3) | exit 0; d 1.8e-3 at t = 0.40 rising to 7.3e-2 at t = 2.02 (core-20261202-184807-c66c360) | FAILED from t = 1.6; see the next row |
-| F6 amplitude test: the same pair at `noise_mode_scale` = +-0.1 | if the departure is the fourth order of the run: d <= 1e-3 at every dump; if a defect of the reference: unchanged (6) | F6_AMPLITUDE_OUTCOME | F6_AMPLITUDE_VERDICT |
+| F6 amplitude test: the same pair at `noise_mode_scale` = +-0.1 | if the departure is the fourth order of the run: d <= 1e-3 at every dump; if a defect of the reference: unchanged (6) | d 1.76e-5, 1.1e-4, 3.07e-4, 5.38e-4, 7.31e-4: one hundredth of the full amplitude's at every dump (pair core-20261202-185330-0c06855, reading -185754-5a1cbbb) | held: the kicks-off path agrees with AthenaK to 7e-4; the rest is the run's fourth order |
+| Lattice symmetry of the mean (the claim of journal entry 1 that tr m_q depends on the orbit alone) | - | WRONG: spread within an orbit 0.5 to 1 per cent (16 cells), seen first in the example | corrected; see the next rows |
+| Its cause: the same 16-cell mean with the real parts of the mode functions alone | spread below 1e-9 if the travelling-wave ensemble is the cause, unchanged if my pair sum is asymmetric (7) | complex 5.9e-3 to 1.0e-2; real 0 to 8.2e-16 (core-20261202-190130-3b6cd43) | held |
+| F6 deck, three axes of shell 1 at t = 1 | differ by more than 5 per cent (7) | 0.926, 1.035, 1.039 of their mean; six face diagonals of shell 2: 0.967 to 1.043 | held |
+| Net momentum of single runs: box mean of Pi D_x phi in the dumps against sum_k abs(a_k)^2 2 q_x Im[T^P_k conj(T^f_k)] with the seed's draws | equal within 1e-3 (kick decks), 1e-2 (F6); more than 20 s.d. from zero in the ensemble; y and z below a third of x (8) | six members of R2 at three times: within 6e-9 to 6e-7; F6 pair at scale 0.1: 1.3e-5 to 2.8e-5, at scale 1: 1.1e-3 to 2.4e-3; ensemble mean 24 to 27 s.d. from zero at t = 1.96 and 2.95 and 63 in the F6 form, but 5 to 6 at t = 0.98; y/x 0.34, 0.13, 0.105 (core-20261202-190315-8a0d5fc) | equality held; "20 s.d." and "a third" FAILED AS WRITTEN at t = 0.98 (6 s.d.; 0.339), held later |
 
 Figures (all looked at): `fig_tt2mean_unit.png`, `fig_r2_sr32p.png`, `fig_r2_us32p.png`,
-`fig_r4.png`, `fig_gauges.png`, `fig_cost.png`, `fig_f6.png`, `fig_f6_tenth.png`.
+`fig_r4.png`, `fig_gauges.png`, `fig_cost.png`, `fig_f6.png`, `fig_f6_tenth.png`,
+`fig_aniso.png`, `fig_momentum.png` (axis labels are clipped in some: test figures).
 
 ## 6. Sizes in the kick decks
 
@@ -283,7 +300,55 @@ above]:
 - The kick decks (windowed, horizon-crossing injection) do not have this term at this
   size: there the modes enter frozen.
 
-The run against which the kicks-off path was checked: section 5, the two F6 rows.
+The run against which the kicks-off path was checked: section 5, the two F6 rows. At
+`noise_mode_scale` = 1 this deck (H*/Mpl = 4.1e-3 reduced, modes to three quarters of
+the Nyquist wave number) is NOT perturbative beyond a few per cent: the even TT part of
+the pair departs from the second-order synthesis by 1.8e-3 at t = 0.4 and 7.3e-2 at t =
+2.0, and by exactly one hundredth of that at a tenth of the amplitude. R5's ratios are
+those of the wave vectors (1,0,0), (1,1,0), (1,1,1), (2,0,0), not of shell means (7a).
+
+## 7a. The ensemble the code draws is not isotropic and carries momentum
+
+[VERIFIED in the runs named] The code attaches one complex draw a_k to a pair +-k: the
+coefficient of exp(i k.x) is a_k T_k for k in the hemisphere of
+`scalar_field.mode_set` (n_x > 0, or n_x = 0 and n_y > 0, or n_x = n_y = 0 and n_z > 0)
+and its conjugate for -k, in the slice and in the kicks alike. While the complex mode
+function T_k rotates in phase, a_k T_k(t) exp(i k.x) + c.c. is a wave travelling towards
++k; a mode with a constant phase (frozen, or a real mode function) is a standing wave.
+Consequences, each measured:
+
+1. The mean power of a wave vector depends on its direction on the lattice. Only q ->
+   -q is an exact symmetry of the mean. Spread of tr m_q within an orbit of the 48
+   lattice symmetries: 0.6 to 1.0 per cent (16 cells, kicks, t = 1.2); zero to rounding
+   (8e-16) when the mode functions are made real (core-20261202-190130-3b6cd43). F6 form
+   at t = 1: the x axis of shell 1 is 7 per cent below the mean of the three axes, the
+   other two 3.5 and 3.9 per cent above.
+2. `which = "orbit"` is therefore an approximation. Its error for a shell mean, from the
+   hemisphere runs at 32 cells: -0.8 to -0.1 per cent at t = 1.96 and 2.95 on both decks;
+   -0.5 to +1.0 (slow roll) and -0.2 to +3.1 (inflection) at t = 0.98; up to +2.9 and
+   +5.0 at t = 0.49. R4 and R5 used it; R2 and section 6 did not.
+3. Every run has a net field momentum, at second order and without a sign partner: the
+   box mean of Pi D_a phi is sum over the hemisphere of |a_k|^2 2 q_a(k) Im[T^P_k
+   conj(T^f_k)] (T^f, T^P the transfer functions of the field and its momentum); it does
+   not depend on the phases of the draws, so it does not average out, and q_x >= 0 on the
+   whole hemisphere. Measured in single dumps against that sum with the seed's |a_k|^2
+   (core-20261202-190315-8a0d5fc): equal to 6e-9 to 6e-7 for six members of R2 at t =
+   0.98, 1.96, 2.95, to 1.3e-5 to 2.8e-5 for the F6 pair at a tenth of the amplitude.
+   Ensemble mean of the x component, slow-roll deck: -2.19e-14 +- 3.96e-15 (t = 0.98),
+   -5.53e-14 +- 2.33e-15 (1.96), -7.47e-15 +- 2.74e-16 (2.95); y/x 0.34, 0.13, 0.105; z/x
+   0.10, 0.015, 0.011. F6 deck at scale 1: -3.73e-4 +- 6.0e-6 at t = 0.40, -3.0e-6 at
+   2.02 (measured in the run: -3.82e-4, -3.11e-6).
+4. [JUDGEMENT, TO VERIFY by Track E] 8 pi times this is a HOMOGENEOUS source of the
+   momentum constraint, which on a torus no D_j A^j_i can balance: a floor of the
+   momentum-constraint residual that does not converge with the mesh and scales as the
+   amplitude squared. Whether it is the residual Track E has been reading (its F4) was
+   not checked here.
+5. [TO VERIFY at the sources, by kb or Track E] whether arXiv:2512.14649 and
+   arXiv:2401.08530 prescribe one draw per pair +-k. A vacuum state sampled classically
+   has two (the field and its momentum of a mode are then independent Gaussian
+   variables; equivalently a second, independent draw on the conjugate mode function):
+   that ensemble is isotropic and has no mean momentum. The reference would take it as a
+   second degree of freedom per mode with the conjugate transfer; not built.
 
 ## 8. Cost, and what makes 256 cells feasible
 
@@ -302,8 +367,10 @@ pairs); the exact variance 14 s per time and variant for the 128 wave vectors.
 
 The last two columns for 128 and 256 cells are products of the measured rates, not runs.
 What makes 256 feasible: (i) one wave vector per lattice orbit (15 instead of 128 for
-|q|^2 <= 16; the exact variance needs the hemisphere and is then left to the Gaussian
-part plus a 32-cell estimate of the connected share); (ii) the geometric terms only on a
+|q|^2 <= 16), an approximation good to 1 per cent in the kick decks from t = 2 and to 5
+per cent at t = 0.5 (section 7a), not good for the F6 form (11 per cent between axes: use
+the hemisphere of the low shells there); the exact variance needs the hemisphere and is
+otherwise left to the Gaussian part plus a 32-cell estimate of the connected share; (ii) the geometric terms only on a
 cut of the product set (`rest_n2max`): they are 1e-4 to 3e-3 of the power in the
 scalar-only decks, and with the matter term on all pairs the error of the cut is 4.2e-3
 (|k|^2 <= 16) to 6.9e-4 (|k|^2 <= 49) of the power at 32 cells; (iii) one process per
@@ -345,6 +412,8 @@ Section 4, and for the other tests (A as there):
     python3 A/f6_read.py OUT2 --runs OUT                          # against the synthesis, 4 min
     python3 A/cost.py OUT --mean32 DIR:sr32p                      # counts, timings, the cut
     python3 A/gauge_fig.py OUT DIR:sr32p:SR32 DIR2:us32p:US32     # section 6
+    python3 A/aniso.py OUT --mean DIR:sr32p:SR32 --mean DIR2:us32p:US32   # section 7a
+    python3 A/momentum.py OUT LABEL:MEMBERDIR:SR32P ...           # net momentum of single runs
 
 A second agent should start from the pair responses (`<tag>.npz` of `ens_mean.py`), the
 dumps of the members and the JSON files of the runs named in section 5, not from this

@@ -7,7 +7,9 @@ deviation of one realisation.
 
 Defaults: problems/scalar/sr_stochastic.athinput (beside this file or in the
 repository), t = 0.98 (20 steps, 15 s).  One wave vector per lattice orbit of |q|^2 <=
-16; for the exact variance use which="hemisphere" and shell_variance (5 minutes).
+16: an approximation of the shell mean (here within 1 per cent; interface text section
+7a); for the shell mean itself and the exact variance use which="hemisphere" and
+shell_variance (5 minutes).
 """
 import os
 import sys
