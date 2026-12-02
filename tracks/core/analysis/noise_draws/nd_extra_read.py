@@ -65,15 +65,26 @@ def main():
     ex = json.load(open(os.path.join(a.extra, "runs.json"))) if a.extra else []
     by = {(r["kind"], r["ensemble"], r["sub"]): r for r in ex}
 
-    # ---- T6 restart: every dump and history of the cut run against the straight one
+    # ---- T6 restart: the dumps the continued run writes against those of the
+    # uninterrupted one (bytes), and its history records as lines of the other's
     for ens in sorted({r["ensemble"] for r in ex if r["kind"] == "R"}):
         s, c = by[("R", ens, "straight")]["dir"], by[("R", ens, "cut")]["dir"]
-        names = sorted(os.path.basename(f) for f in glob.glob(os.path.join(s, "*.sf.*")))
-        diff = [n for n in names if not os.path.exists(os.path.join(c, n))
+        names = sorted(os.path.basename(f) for f in glob.glob(os.path.join(c, "*.sf.0*")))
+        diff = [n for n in names if not os.path.exists(os.path.join(s, n))
                 or sha(os.path.join(s, n)) != sha(os.path.join(c, n))]
-        res["restart_" + ens] = dict(files=len(names), different=diff)
-        print(f"T6 restart {ens}: {len(names)} files of the scalar field compared, "
-              f"different: {diff}")
+        lines, missing = 0, 0
+        for h in ("*.sf.hst", "*.sf.con.hst"):
+            ref = set(l for l in open(glob.glob(os.path.join(s, h))[0])
+                      if not l.startswith("#"))
+            for l in open(glob.glob(os.path.join(c, h))[0]):
+                if not l.startswith("#"):
+                    lines += 1
+                    missing += l not in ref
+        res["restart_" + ens] = dict(files=names, different=diff, history_lines=lines,
+                                     history_lines_not_in_straight=missing)
+        print(f"T6 restart {ens}: {len(names)} dump and mode files of the continued run "
+              f"compared, different: {diff}; {lines} history records, {missing} not "
+              f"among those of the uninterrupted run")
 
     # ---- kick option: the momentum-constraint record at the end
     k2 = {}

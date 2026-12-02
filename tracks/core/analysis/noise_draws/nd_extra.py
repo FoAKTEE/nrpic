@@ -6,8 +6,8 @@ several fields), release decks of problems/scalar at 32 cells, processors.
 
 CASE:
   R:<ens>          sr_stochastic (lean dump) with a restart output every 0.5: one run to
-                   t = 1 (<out>/R_<ens>/straight) and one to t = 0.5 continued with -r to
-                   t = 1 (<out>/R_<ens>/cut)
+                   t = 1 (<out>/R_<ens>/straight) and one continued with -r from its
+                   restart file of t = 0.5 (<out>/R_<ens>/cut)
   K2:<ens>:<v>     usr_stochastic_consistent to t = 1.26 with noise_kick_consistent = <v>
                    (true, false, time, ...)
   MF:<ens>         mf_double_quadratic to t = 1
@@ -76,24 +76,25 @@ def one(case, out, exe):
         src = "sr_stochastic.athinput"
         common = files_args(src) + ["scalar_field/dump_dt=0.2454", "scalar_field/hist_dcycle=10",
                                     "scalar_field/con_dcycle=10"]
-        for sub in ("straight", "cut"):
-            rundir = os.path.join(out, f"R_{ens}", sub)
-            os.makedirs(rundir, exist_ok=True)
-            dpath = os.path.join(rundir, "deck.athinput")
-            open(dpath, "w").write(deck_text(src, ens, lean=True, rst=0.5))
-            if sub == "straight":
-                rc, wall = athena(exe, rundir, ["-i", dpath] + common + ["time/tlim=1.0"])
-            else:
-                rc, wall = athena(exe, rundir, ["-i", dpath] + common + ["time/tlim=0.5"])
-                rsts = sorted(glob.glob(os.path.join(rundir, "rst", "*.rst"))
-                              + glob.glob(os.path.join(rundir, "*.rst")))
-                if rc == 0 and rsts:
-                    rc, w2 = athena(exe, rundir, ["-r", rsts[-1], "time/tlim=1.0"])
-                    wall += w2
-                elif rc == 0:
-                    rc = 99
-            res.append(dict(case=case, kind=kind, ensemble=ens, sub=sub, dir=rundir, exit=rc,
-                            wall_s=wall))
+        # the uninterrupted run to t = 1 with restart files every 0.5, then a second run
+        # in its own directory continued from the first run's restart file of t = 0.5 (a
+        # run cut at tlim = 0.5 would shorten its last step and is not comparable)
+        sdir = os.path.join(out, f"R_{ens}", "straight")
+        os.makedirs(sdir, exist_ok=True)
+        dpath = os.path.join(sdir, "deck.athinput")
+        open(dpath, "w").write(deck_text(src, ens, lean=True, rst=0.5))
+        rc, wall = athena(exe, sdir, ["-i", dpath] + common + ["time/tlim=1.0"])
+        res.append(dict(case=case, kind=kind, ensemble=ens, sub="straight", dir=sdir,
+                        exit=rc, wall_s=wall))
+        cdir = os.path.join(out, f"R_{ens}", "cut")
+        os.makedirs(cdir, exist_ok=True)
+        rsts = sorted(glob.glob(os.path.join(sdir, "rst", "*.rst")))
+        if rc == 0 and len(rsts) >= 2:
+            rc, wall = athena(exe, cdir, ["-r", rsts[1], "time/tlim=1.0"])
+        else:
+            rc, wall = 99, 0.0
+        res.append(dict(case=case, kind=kind, ensemble=ens, sub="cut", dir=cdir, exit=rc,
+                        wall_s=wall, restart_file=rsts[1] if len(rsts) >= 2 else None))
     elif kind == "K2":
         v = p[2]
         src = "usr_stochastic_consistent.athinput"
