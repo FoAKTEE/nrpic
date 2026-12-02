@@ -83,8 +83,14 @@ system of both papers selects at leading order in gradients up to one choice, th
 on which the first-order kick is simultaneous: proper time gives `k`, equal e-folds (the
 Langevin systems the papers start from) gives `time`; `pi` and `flow` are selected by no
 slicing. All four remove the same constraint residual to four digits and leave the first
-order and the transverse-traceless second order alone (32^3, processors). What they do to
-the delta-N statistics: the table at the end of section 8.8.
+order and the transverse-traceless second order alone (32^3, processors). On the delta-N
+statistics (Track E's paired set, 32^3, band |n| <= 8) the skewness moves against the run
+without the option by 1.3e-4 (`k`), 4.9e-4 (`time`), +1.89 per cent (`pi`) and -0.96 per
+cent (`flow`) of itself, the variance by at most 6e-8, no tail count by more than one cell
+(runs core-20261202-145049-17903c3, -145428-82d4173, reading -154003-54cead8): the bracket
+of the pair the long-wavelength system allows is 3.6e-4 of the skewness, of the family the
+constraints alone allow 2.9 per cent. The card build of the new members has run in no test
+(check queued, q0167).
 
 (d) The transverse-traceless part of gt_ij in geodesic slicing is gauge dependent at
 second order. The published radiation-era kernel is for the tensor of the Poisson gauge
@@ -814,9 +820,13 @@ State after round 2 (batch 59); what round 1 listed and round 2 tested is in sec
   1e-12 moves it by 6 to 23 per cent) and was not tested with a pair of signs; the excess of both option runs at t = 1.52 (round 1).
 - (9.1) against a source; the transformation as an analysis tool; the second-order TT
   reference of section 9.
-- The effect of the option on Track E's delta N statistics (8.5); any statistic of the
-  curvature perturbation beyond first order depends on the second-order completion of the
-  kicks (decision 0069), and with the option it is that of one member of the family of 8.1.
+- The effect of the option on Track E's delta N statistics is measured at 32^3 and band
+  |n| <= 8 for four members (8.8, last table); at the production band and mesh it is not.
+  Any statistic of the curvature perturbation beyond first order depends on the second-order
+  completion of the kicks (decision 0069), and with the option it is that of one member of
+  the family of 8.8.
+- Batch 64 (the further members): the list "Not done, not tested (batch 64)" at the end of
+  section 8.8.
 - A check by a second agent: Track E's, in progress (`tracks/E-stoch-inf/kick2/check/`).
 
 ## 11. How to redo it
