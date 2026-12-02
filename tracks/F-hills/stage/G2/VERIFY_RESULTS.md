@@ -1,12 +1,12 @@
 # Re-verification: F-hills G2
 
-`harness/bin/nrpic-stage verify F-hills G2` on 2026-12-02T05:50:27Z, clean export of commit `7ab09304ab1d` in `scratch/F-hills/tmp/stage-verify/F-hills-G2-7ab0930-20261202T054909Z`. Result: **FAIL**.
+`harness/bin/nrpic-stage verify F-hills G2` on 2026-12-02T09:41:21Z, clean export of commit `d4a6001f4fba` in `scratch/F-hills/tmp/stage-verify/F-hills-G2-d4a6001-20261202T093853Z`. Result: **FAIL**.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 7ab09304ab1d (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-7ab0930-20261202T054909Z/tree |
+| export | PASS | clean export of d4a6001f4fba (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-d4a6001-20261202T093853Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | WARN | stage/G2/ lacks EVIDENCE.md, OPEN.md (decision 0012; STAGE_REPORT.md comes from `report`); scoping text: novelty/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
@@ -14,10 +14,10 @@
 | style | PASS | 2 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py) |
 | fig-script | PASS | 15 figures, each with its script |
 | min-figs | PASS | 3 schematics and 12 data figures (brief 13.4 asks at least 1 and 5 at G2) |
-| runs | FAIL | 1 of 298 runs have problems |
+| runs | FAIL | 1 of 307 runs have problems |
 | run-notes | WARN | 78 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
 | checksums | WARN | output checksums not re-verified (--no-checksums) |
-| status | PASS | STATUS.md has 45 lines |
+| status | PASS | STATUS.md has 42 lines |
 | rerun | WARN | re-run skipped (--no-rerun) |
 
 ## runs

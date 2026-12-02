@@ -1,9 +1,9 @@
 {
   "track": "F-hills",
   "gate": "G2",
-  "commit": "7ab09304ab1d31eb50f9f2f1b1711c78d47c744e",
-  "verified_utc": "2026-12-02T05:50:27Z",
-  "export": "/data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-7ab0930-20261202T054909Z",
+  "commit": "d4a6001f4fba2faec8851e56d755a3f8093424c2",
+  "verified_utc": "2026-12-02T09:41:21Z",
+  "export": "/data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-d4a6001-20261202T093853Z",
   "result": "FAIL",
   "checks": [
     {
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of 7ab09304ab1d (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-7ab0930-20261202T054909Z/tree",
+      "message": "clean export of d4a6001f4fba (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-d4a6001-20261202T093853Z/tree",
       "detail": null
     },
     {
@@ -69,7 +69,7 @@
     {
       "check": "runs",
       "status": "FAIL",
-      "message": "1 of 298 runs have problems",
+      "message": "1 of 307 runs have problems",
       "detail": {
         "F-20261201-132855-a0e2e04": [
           "status is submitted: not finished (nrpic-run finish)"
@@ -321,7 +321,7 @@
     {
       "check": "status",
       "status": "PASS",
-      "message": "STATUS.md has 45 lines",
+      "message": "STATUS.md has 42 lines",
       "detail": null
     },
     {
