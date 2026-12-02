@@ -2263,3 +2263,24 @@ The threshold falls with each halving of the cell by at least 0.04 in Z(0) betwe
 [VERIFIED for the fates; JUDGEMENT that this is a trend]. The binding-energy maximum of the family,
 0.5404 (F3), lies below A's bracket and is consistent with B's upper bound. No G3 statistic that
 depends on the threshold's location is stated (decision 0069 item 3).
+
+## 2026-12-02T09:49Z  batch 60: outcomes OF56B (refuted as worded) and AD56B (holds)
+
+Offline run C-20261202-094001-9a8f1af (closed, 32 outputs, 5.4 GB), reader C-20261202-094940-d68edb1;
+fig_of56b.png looked at: the in-run area mass (lmax 32) of G3M16-56 rises to about 0.97 by 340 M,
+jumps to 0.98 near 380 M, drifts down to 0.96 by 580 M with most not-found searches between 440 and
+580 M, jumps back to 0.98 near 585 M and drifts to 0.976 at 798 M (seen, not predicted: jumps of
+0.015 between neighbouring searches, the flow landing on different surfaces of a ragged expansion
+field, as FM found on B's 0.60 member).
+- OF56B REFUTED as worded: at lmax 32 the flow ends with reason 6 (iteration limit) in case a and in
+  the scan case, as the in-run search at 370 M did (its found neighbours are at 366 and 368 M); my
+  refutation clause "reason 6 at lmax 32 or 36" is met. Its mass clauses hold: lmax 32 area mass
+  0.963776 offline, equal to the in-run 0.963776 at 370 M to 1e-10 (case a reproduces the run);
+  lmax 36 0.967394 (reason 7: the surface is not trapped within trapped_tol 0.05; residual rms(H) m
+  0.0573 against 0.0594 at lmax 32); |m(36) - m(32)| = 0.0036 < 0.005; both in [0.95, 1.0].
+- AD56B HOLDS: ADM monopole of psi at 370 M 1.00086 (R = 100 M) and 1.00095 (200 M) against A's
+  1.0012 (within 3.5e-4); flux at 200 M 1.00783 against the self-test's 1.00778 (fig_adm_shell.png
+  looked at; tick labels overlap, cosmetic).
+Reading [JUDGEMENT]: as for B's 0.60 member, the horizon on mesh B reads 2-4 per cent below the ADM
+mass of its slice and the flow does not settle; by scope 0b/0d M_irr enters no G3 number. The fate
+(collapse) rests on H1 and the lapse marker, which do not depend on the flow's convergence.
