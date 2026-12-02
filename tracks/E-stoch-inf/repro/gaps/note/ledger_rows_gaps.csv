@@ -23,3 +23,4 @@ One-point statistics,"Early USR: Gaussian-field probability below the published 
 One-point statistics,"Early USR, sixty seeds: seeds whose delta K maximum falls on the output at N = 1.55; at N = 1.81",29; 31,run E-20261202-200154-f31d3d2,none,
 One-point statistics,"Early USR, sixty seeds: ratio delta phi/delta K at N = 1.81, mean; relative spread (published 19.94)",20.29; 0.012,run E-20261202-200154-f31d3d2,none,
 One-point statistics,"Early USR, ten seeds: seeds whose delta K maximum falls on the output at N = 1.55; at N = 1.81",3; 7,run E-20261202-102406-c8cbd5b,none,
+One-point statistics,"Early USR, one realization (U3) with the stochastic sources off: early widths over those with the sources on (delta phi at N = 1.81, 2.07, 2.31; delta K at 1.55, 1.81)",0.720; 0.708; 0.697; 0.778; 0.739,"run E-20261202-223600-c76996d (members E-20261202-220138-4a0a2fc, E-20261202-141924-d80f37f)",none,

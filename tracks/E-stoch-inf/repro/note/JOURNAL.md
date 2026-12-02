@@ -851,3 +851,6 @@ sentence and the Table IV row now say that the early USR widths of the paper lie
 sixty-seed rows of `repro/seeds/patches/ledger_rows_seeds.csv` (the ten-seed row on the delta K maximum kept).
 Predictions: run_all completes; ledger.py passes every quoted line; ledger 244 rows (238 - 2 + 8); the PDF compiles
 with 0 undefined references; 44 or 45 pages. Refuted by a ledger stop, an undefined reference or another row count.
+Addition before R26 ran (same session, 14:38 PST): one sentence after the patched paragraph on the kicks-off member
+(repro/seeds entry 6) and one ledger row for it: the ledger then has 245 rows, not 244. R26 was already run before this
+addition (E-20261202-222958-620db5a, 244 rows); R27 follows with the addition and is the one compiled.
