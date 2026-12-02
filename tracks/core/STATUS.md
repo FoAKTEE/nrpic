@@ -1,43 +1,40 @@
 # STATUS of core
 
-gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 14 PASS, 4 FAIL: C1 ladder rows
-             3, 4 partial; C2 three-way convergence; C6 reproducibility package; C7 = C1).
-             What each missing item costs: OPEN.md, first section (C2 updated in batch 45).
-             Batch 45 (2026-11-29T08:46-09:20Z): round without AthenaK source change.
-headline:    Release core-v0.10 FINAL: RELEASE-v0.10.md first line "RELEASE core-v0.10
-             87da91ef... REGRESSION PASS, CARD CHECK PASS". Card check q0115 (job 5818)
-             judged by core-20261129-084920-c430b8c: K1-K4 held (continued = straight on the
-             card to 1.6e-14; Track A's reproducer as on processors). Branch merged at
-             37eeb029 (source = 87da91ef); merged serial build 75 of 75 identical to
-             core-v0.9 (core-20261129-085622-8097c58); branch tests byte-identical
-             (-090851-ee88c9c / -091042-9a656b9); restart test ALL OK (-090508-c44601d); MPI
-             smoke held (-085809-e7b9aa6). Executables scratch/core/exe/core_nrpic_v10/.
-             C2 first job (q0114, -041101-63301bc, reader -085040-37eeb02): N/4 stopped on
-             the block limit; N, 4N and one level fewer agree within the finder's scatter
-             (few 1e-4); the gauge leg (shift eta 1) drifts -6e-4 per M, 30-70x the mesh
-             leg. C2a not judged, C2b refuted (last find) / held (median), C2c, C2d refuted.
-             Second job q0122 queued (n33, l9, l9eta1), prediction C2-OS2.
-             NEXT_SOURCE.md item 0: ADM mass on spheres in a history (Track C S9, decision
-             0056 item 4), with source place, tests, and the offline route C can use now.
-last-result: K (core-20261129-084920-c430b8c, fig_card.png looked at); R10
-             (-085622-8097c58, figure -090456-f4595f2); C2-OS (-085040-37eeb02, figure
-             looked at)
-pending:     q0122 (core-c2-os2, priority 2, 0.8 card-hours asked, card build v09) waiting
-             for a free slot; no local run open
-next:        1. the clerk tags core-v0.10 (RELEASE-v0.10.md, outbox to orch 20261129T091500Z)
-             2. read q0122 against C2-OS2: extend c2_read.py to n33, l9eta1 and a slope
-                over 18-25 M, judge on both jobs' members together
-             3. a Fable session on NEXT_SOURCE.md item 0 (ADM mass on spheres), or the
-                offline integral script for Track C (analysis, no release)
-             4. C6: nrpic-stage verify with the rerun on a clean export; row 4 (a), (c),
-                (d) without a card; the oblate merge (row 3)
+gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 14 PASS, 4 FAIL: C1 and C7 ladder
+             rows 3, 4 partial; C2 three-way convergence; C6 reproducibility package).
+             What closes each and its cost: OPEN.md, first section (batch 46).
+             Batch 50 (2026-12-01T19:51-20:45Z): round without new AthenaK source.
+headline:    (1) core-v0.11 MADE FINAL by core: RELEASE-v0.11.md first line "RELEASE
+             core-v0.11 01202bb7... REGRESSION PASS, CARD CHECK PASS (three clauses of the
+             prediction failed as written)". Card check q0136 (job 6012, run
+             core-20261201-173333-701937c) read by t_card.py (core-20261201-195530-2e8ab13):
+             K2, K3 held; K1 coefficients 1.03e-10 held; failed as written: K1 e <= 1e-5
+             (card = processor, 2.3254e-5), K1 constraint records within 1e-6 (H 5.5e-6,
+             M 2.5e-3), K4 factor 1.5 (28.9, 9.2; as processors and E's q0137). The K1
+             constraint clause tested: KM refuted as framed; KP (processor rerun with the
+             step changed by 1e-12) moves the records by 0.39 and 2.4e-4, 160 and 40 times
+             the card's (core-20261201-201357-0d36ff3): not a card defect. Release rule fixed
+             before the numbers (precedent core-v0.8). Track E's q0137 (T8(a), T8(c), T9(b)
+             held) named as second card witness.
+             (2) Merge 794cf797 (source = 01202bb7); R11 75/75 identical with core-v0.10
+             (core-20261201-202347-756f17e); T11 180 files identical; B4 = batch-48 record;
+             Q11 ALL OK; M11 held. Executables scratch/core/exe/core_nrpic_v11/.
+             (3) CHANGELOG core-v0.11; noise_tensor.md (7.1 card build; E's rounding-floor
+             wording; noise_kick_tensor = false = tensor slice without kicks); rng.md 6.2.
+last-result: KP (core-20261201-201357-0d36ff3); R11 (core-20261201-202347-756f17e)
+pending:     no queue entry of this owner from this session; no local run open at close.
+next:        1. clerk: tag core-v0.11 on 01202bb7, builds .work/build_{cpu,gpu}_v11, copy
+                noise_tensor.md and rng.md to coord/INTERFACES/, CLAUDE.md row
+             2. if orch rules a failed clause blocks: NOT RELEASED back in the first line
+             3. C2: reproduce h7's block count on processors before re-queueing it
+             4. Track C's item (c) (shear flow, reason 6 at lmax >= 8, mesh B)
 blockers:    none
-needs:       orch: tag core-v0.10; a waiver line or a ruling for the pre-program
-             directories of rows 2 and 4 (C6), and for row 3 (OPEN.md item 1) (asked in
-             outbox 20261128T191100Z)
-offers:      core_nrpic_v10 executables; make_c2b.sh (C2 second job set-up);
-             dr_card_check.py; NEXT_SOURCE item 0 route for Track C
-budget:      G2 card-hours: used 20.72 + 0.34 (q0114) + 0.006 (q0115) = 21.07, left 18.9 of 40
-             before q0122 (0.8 asked); this session processors: two builds 3 jobs each
-             (about 6 min), R10 2 cores 8 min, Q10, M10, T10 (up to 6 cores, 2 min), C2
-             set-up 1 core 13 min, three analyses 1 core each
+needs:       orch: a ruling on the three clauses failed as written (posted); a waiver line
+             for four republished-executable runs (outbox 20261201T132241Z)
+offers:      core_nrpic_v11 executables; analysis/b50/k1_con.py (constraint records card vs
+             processor vs a 1e-12-perturbed processor run)
+budget:      G2 card-hours: 21.58 + 0.11 (q0136, queued in batch 47) used; none started by
+             this session. Processors: builds 3+3 jobs (7 min), then the threaded build with
+             4 jobs; tests R11 2, T11 2, Q11 1, M11 2, analyses 1-2 cores; at most 6 cores at
+             a time. Disk: about 10.6 GB of new scratch (R11 8.0, T11 1.8, Q11 0.7 GB);
+             /data 94 per cent used (6.6 TB free) at 20:36Z.

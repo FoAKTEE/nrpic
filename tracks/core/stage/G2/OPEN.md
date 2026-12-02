@@ -8,6 +8,68 @@ release core-v0.5, the release core-v0.4, and the list written after the wave-1
 integration (2026-11-15, below, with its numbering kept; items that a release changes
 are named in the section of that release).
 
+## State after release core-v0.10 (2026-12-01, batch 46, session core-lead-46): the four failing items, what closes each, what it costs
+
+**Is G2 met? No.** `CHECKLIST.md`: 14 PASS, 4 FAIL (C1, C2, C6, C7; C12 passed in batch 45).
+Card budget of G2: 21.49 used, 18.51 left of 40 card-hours (`nrpic-run budget`, 2026-12-01,
+before q0131). C1 and C7 fail on the same two ladder rows (C7 = "all of C3 passed", C3 being
+the ladder; C1 = the code paths pass their tests of section 10): closing rows 3 and 4 closes
+both. Costs are [JUDGEMENT] unless a run is named.
+
+1. **C1 and C7, ladder row 3 (oblate and prolate collapse).** Closes when: prolate has a
+   deficit estimate from its two resolutions (M/16 and M/8: largest M_AH 0.967, 0.957,
+   horizon at 32.00 and 32.25 M, wave 2) and a ruling that two resolutions with a falling
+   deficit suffice; oblate exists in a release (branch `core/oblate`, tip 4f01a81f, not
+   merged) and has M/4, M/8 and M/16 on that release with a falling horizon-mass deficit.
+   Cost: Richardson reading of prolate, no card, 30 min; merge of the oblate branch (merge
+   main, its tests T1 and T2, byte regression of 75 items, publish), about 1.5 h of
+   processors, no Fable; M/4 and M/8 again on the merged card build, 0.56 card-hours
+   (core-20261119-144923-1a7c274); M/16, about 4 card-hours by the factor 8 from M/8, a
+   chain. Total about 4.6 card-hours and 2.5 h of lead time. Queue: nothing (the merge
+   comes first; `NEXT_SOURCE.md` item 7).
+2. **C1 and C7, ladder row 4 (cluster stability threshold).** Closes when the bracket
+   (0.7175, 0.726875) by the 300-M rule is read by a criterion that does not depend on the
+   window, and the late drift of the central lapse is named as particle noise or scheme.
+   Cost: (a) drift-rate reading of the fates that exist (`windows_50M` of
+   `row4_fate.json`), no card, 1 h; (b) one control at y_c = 0.755 with 4 x 10^4 particles
+   on M/8 to 300 M, about 1 card-hour (0.64 card-hours per 300 M at 10^4 particles, runs
+   core-20261126-021633-50968b9, core-20261126-110234-a72e07c); (c) P14 in `row4_fate.py`,
+   20 min; (d) note section III D, 30 min. Total about 1 card-hour and 2.5 h. Queue:
+   nothing yet; (a) first, since it may change what (b) must show.
+3. **C2, three-way convergence on one coupled set-up (Oppenheimer-Snyder, row 2).** State
+   after two jobs (reader core-20261201-123725-1e1c64f, `JOURNAL.md` outcome C2-OS2):
+   particle leg n26/n33/n41 (9328, 18853, 36137 particles) agrees within 2.4e-4 in the
+   median M_AH/M over 18-25 M, without a rate; mesh leg l7/n26 differs by 4.9e-5, but
+   num_levels 9 refines only the interior (level 9 covers |x_i| < 0.61 M, the horizon has
+   mean coordinate radius 1.27 M), so no mesh member yet halves the cells AT the horizon;
+   gauge leg: shift damping 1 drifts -5.9e-4 per M against -1.1e-4 with the deck's 2, the
+   same with the interior refined, starting before excision. Closes when: (i) a mesh
+   sequence with the horizon on levels 6, 7 and 8 (l7, h7, h8: the radius rule
+   `z4c_amr radius_1_rad = 1.35`) contracts, and (ii) the gauge leg either contracts (the
+   eta1 drift falls with N or with the horizon's cells) or is replaced, by ruling, with a
+   boundary leg whose outer face is in causal contact with the horizon within 25 M (a box
+   of half-width about 20 M). Queued: **q0131** (core-c2-os3, priority 2, 0.4 card-hours:
+   n41eta1, h7; prediction C2-OS3). Then h8 (model 1240 blocks, about 0.87 card-hours to
+   25 M: a chain or tlim 22 M) and, if n41eta1 does not reduce the drift, h8eta1 (the same
+   cost). Total about 2.2 card-hours and 1.5 h of reading; a boundary leg instead of h8eta1
+   about 0.2 card-hours.
+4. **C6, reproducibility package.** Closes when `nrpic-stage verify` with the rerun passes
+   on a clean export, every run is closed, and the pre-program directories of rows 2 and 4
+   are either waived by orch or replaced by registered reruns. Since batch 45 row 2's deck
+   has registered reruns at N on core-v0.9: n26 of core-20261129-041101-63301bc (first
+   horizon 16.39 M, M_AH/M 1.00035 at the first and 0.99969 at the last find before 25 M,
+   both inside the 6.3e-4 of the row's record) [JUDGEMENT: enough to retire row 2's
+   pre-program directory; orch decides]. Open still: four runs whose branch executables were
+   published again after the run (core-20261124-130250-0a4a7cb, core-20261125-001339-5005deb,
+   -001824-536b23f, -003008-668d147: a waiver line as for decision 0023 item 5), and row 4's
+   pre-program directory. Cost: one verify with the rerun, about 1 h of processors, no card;
+   a waiver line from orch (asked again in this batch's outbox).
+
+Order by cost against effect: C6 (no card, 1 h, plus orch's line), row 4 (a) (no card,
+1 h), C2 (q0131 queued; h8 next), row 4 (b) (1 card-hour), row 3 (merge, then about 4.6
+card-hours). All four together: about 7.8 card-hours of the 18.5 left, and about 9 h of
+lead time over two or three batches.
+
 ## State after release core-v0.9 (2026-11-28, batch 42, session core-lead-42): what G2 lacks, item by item, and what each costs
 
 **Is G2 met? No.** `CHECKLIST.md`: 13 PASS, 5 FAIL (C1, C2, C6, C7, C12), unchanged by

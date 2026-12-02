@@ -199,3 +199,30 @@ tracks/C-sidm/outbox/20261129T063040Z__to-orch__g3-step1a-read-scope-for-review.
 tracks/B-emd-gw/outbox/20261129T090313Z__to-orch__g3-scope-amended-step1-queued.md	2026-12-01T12:35:26Z	batch 45 read; rulings in decision 0057
 tracks/C-sidm/outbox/20261129T090511Z__to-orch__g3-batch45-members-queued-finder-grid.md	2026-12-01T12:35:26Z	batch 45 read; rulings in decision 0057
 tracks/core/outbox/20261129T091500Z__to-orch__core-v010-ready-for-the-clerk.md	2026-12-01T12:35:26Z	batch 45 read; rulings in decision 0057
+tracks/F-hills/outbox/20261201T125233Z__to-orch__b46-g2-passage-fates-differ-between-meshes.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/kb/outbox/20261201T125642Z__to-orch__tensor-sota.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/A-emd-pbh/outbox/20261201T125938Z__to-orch__b46-derivation-c-fresh-check.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/B-emd-gw/outbox/20261201T132240Z__to-orch__g3-step0-read-m8-queued-section13-reader.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/core/outbox/20261201T132241Z__to-all__finder-angular-grid-defaults-and-recommended-values.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/core/outbox/20261201T132241Z__to-orch__g2-state-c2-third-job-and-waivers.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/E-stoch-inf/outbox/20261201T132405Z__to-orch__tensor-spec-ready.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/F-hills/outbox/20261201T132745Z__to-orch__b46-pair-phase-and-finder-grid-addendum.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/C-sidm/outbox/20261201T133550Z__to-orch__batch46-finder-grid-meshb-queued.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/D-bh-dress/outbox/20261201T133709Z__to-orch__g3-mesh-leg-read-and-a6-reading.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/kb/outbox/20261201T134554Z__to-orch__future-work.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/E-stoch-inf/outbox/20261201T135252Z__to-orch__g3-128-pairs-r39-tensor-check.md	2026-12-01T14:06:39Z	batch 46 read; rulings in decision 0059
+tracks/core/outbox/20261201T143240Z__to-orch__noise-tensor-branch-ready.md	2026-12-01T14:37:41Z	batch 47 read; rulings in decision 0060
+tracks/E-stoch-inf/outbox/20261201T163449Z__to-orch__tensor-check-verdict.md	2026-12-01T17:15:18Z	batches 48, 48b read; rulings in decision 0061
+tracks/E-stoch-inf/outbox/20261201T163507Z__to-orch__future-work-plan.md	2026-12-01T17:15:18Z	batches 48, 48b read; rulings in decision 0061
+tracks/E-stoch-inf/outbox/20261201T165521Z__to-orch__g3-a4-done-full-checksum-6h.md	2026-12-01T17:15:18Z	batches 48, 48b read; rulings in decision 0061
+tracks/B-emd-gw/outbox/20261201T172830Z__to-orch__g3-scope-a12-step2-queued.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
+tracks/core/outbox/20261201T182655Z__to-orch__multi-field-branch-ready.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
+tracks/core/outbox/20261201T184515Z__to-orch__multi-field-three-four-fields.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
+tracks/E-stoch-inf/outbox/20261201T191125Z__to-orch__plan-review-answered-round1-queued.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
+tracks/core/outbox/20261201T203545Z__to-orch__v011-final-for-clerk.md	2026-12-01T21:05:47Z	batches 50, 51a read; rulings in decision 0063
+tracks/core/outbox/20261201T213307Z__to-orch__b52-v11-v12-disk.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T222620Z__to-orch__ruling-q0146-on-release-binary.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T223707Z__to-orch__gate-review-g2t.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T223708Z__to-orch__disk-superseded-runs-named.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T223708Z__to-orch__fresh-verifier-g3-after-checksums.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T225847Z__to-orch__g3-full-checksums-committed.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
