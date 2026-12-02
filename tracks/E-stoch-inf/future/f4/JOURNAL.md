@@ -247,3 +247,17 @@ scratch/E-stoch-inf/tmp; the registered reading follows in entry 9):
 - P12, written before R32b_w02_c025 is read: (a) its |n|^2 = 1 / |n|^2 = 4 ratio of paired deviations stays within a
   factor 2 of the c05 ratio (8.7), whatever the cause (any velocity error is filtered by the same conditioning);
   (b) P11 decides whether the velocity error is the step's.
+
+## Entry 9 (2026-12-02 11:30 UTC): prediction P13 before the 64^3 member runs
+
+S64_w02_c05 (box S, 64^3, noise_nmax2 = 256, w = 0.02, cfl 0.05: dt = 4.9e-3, the dt of S32_w02_c025, dt/w = 0.25),
+on the release's threaded processor build (`athena_cpu_omp`, 5 threads; core says it ran in no test, so this member
+is scouting and not a byte reference), to t = 5. Against S32_w02_c025 (same dt, same seed, same draws on the common
+shells |n| <= 8: a mesh leg at fixed step):
+- P13a: paired leg at |n|^2 = 64 (5.6 k0) falls from 6.98e-3 to below 5e-4 (sixth-order stencils, kdx halved:
+  2^-4 at least); the new top shell |n|^2 = 256 has about 7e-3 again (same kdx as the 32^3 top).
+- P13b: lockstep against route 3 within 1e-6 at every shell (same dt as S32_w02_c025: 7.8e-8 there).
+- P13c: the Hamiltonian spike at the kink within a factor 2 of S32_w02_c025's 1.0e-11 (it is set by dt/w);
+  <|M|/[M]> at t = 3 below 4.1e-3/4 (a mesh term).
+- P13d: per-shell NR power on |n| <= 8 against S32_w02_c025 within 1e-3 except |n|^2 = 64 (within 1e-2).
+Refuted otherwise. Wall time unknown: if the first cycles project beyond 2.5 hours the run is stopped and recorded.
