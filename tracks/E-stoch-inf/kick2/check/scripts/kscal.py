@@ -82,6 +82,8 @@ def main():
     ap.add_argument("--minus", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--variant", default="full", choices=["full", "nosrc", "nocoup"])
+    ap.add_argument("--cmp-plus", help="nosrc only: compare with the even M of this pair (same slice; any dump cadence)")
+    ap.add_argument("--cmp-minus")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     dp = {K.read_dump(p, want=[])[1]: p for p in sorted(glob.glob(os.path.join(a.plus, "*.sf.*.dump")))}
@@ -170,6 +172,18 @@ def main():
         return {k: Y[k] + c * F[k] for k in Y}
 
     res = dict(variant=a.variant, plus=a.plus, minus=a.minus, dt=dt, rows=[])
+    if a.cmp_plus:
+        assert a.variant == "nosrc"
+        cp = {K.read_dump(p, want=[])[1]: p for p in sorted(glob.glob(os.path.join(a.cmp_plus, "*.sf.*.dump")))}
+        cm = {K.read_dump(p, want=[])[1]: p for p in sorted(glob.glob(os.path.join(a.cmp_minus, "*.sf.*.dump")))}
+        meas = {}
+        for c in sorted(set(cp) & set(cm)):
+            tp, _, fp = K.read_dump(cp[c], want=["Mx", "My", "Mz", "H"])
+            _, _, fm = K.read_dump(cm[c], want=["Mx", "My", "Mz", "H"])
+            meas[c] = (tp, 0.5 * (np.array([fp["Mx"], fp["My"], fp["Mz"]]) + np.array([fm["Mx"], fm["My"], fm["Mz"]])),
+                       0.5 * (fp["H"] + fm["H"]))
+        res["cmp"] = [a.cmp_plus, a.cmp_minus]
+        cyc = list(range(max(meas) + 1))
     for c in cyc:
         if c > 0:
             s = c - 1
@@ -178,6 +192,8 @@ def main():
             k3 = rhs(s + 0.5, add(Y, k2, 0.5 * dt))
             k4 = rhs(s + 1.0, add(Y, k3, dt))
             Y = {k: Y[k] + dt / 6.0 * (k1[k] + 2 * k2[k] + 2 * k3[k] + k4[k]) for k in Y}
+        if c not in meas:
+            continue
         tm, Mm, Hm = meas[c]
         Mp = np.array([np.fft.ifftn(Y["Mk"][i]).real for i in range(3)])
         Mm0 = Mm - Mm.mean(axis=(1, 2, 3), keepdims=True)
@@ -191,7 +207,8 @@ def main():
         print("c=%2d t=%.4f corr=%.5f ratio=%.4f | no mean: corr=%.5f ratio=%.4f err=%.4f" % (
             c, tm, row["corr"], row["rms_ratio"], row["corr_nomean"], row["rms_ratio_nomean"],
             row["rel_err_nomean"]), flush=True)
-    json.dump(res, open(os.path.join(a.out, "kscal_%s.json" % a.variant), "w"), indent=1)
+    tag = a.variant + ("_cmp" if a.cmp_plus else "")
+    json.dump(res, open(os.path.join(a.out, "kscal_%s.json" % tag), "w"), indent=1)
 
 
 if __name__ == "__main__":
