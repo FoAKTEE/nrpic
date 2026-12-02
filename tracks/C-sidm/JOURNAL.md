@@ -1938,3 +1938,12 @@ Mesh C (OC; 16 cycles per M): restart files at 340 M (cc.00034, A's reading time
   r = 1 without a scan. Refuted: no trapped sphere (mesh C forms no horizon on that slice; K1b
   cannot be read on C). If the marker is never crossed: no trapped sphere at either time; refuted by
   a trapped sphere (the in-run finder then missed a horizon).
+
+## 2026-12-02T05:43Z  batch 56: first FM run refused its scan cases (failed run, on record)
+
+Run C-20261202-054027-d9e087b: the five scan cases (A340 g16/g32, B290 g16/g32, B340 g32) stopped at
+start-up with "<fastflow> polish_iterations_0 must be at least 0 and below flow_iterations_0 (1)":
+flow_iterations_0 = 1 is below the decks' polish_iterations_0 = 100. My error in the driver, not a
+code defect. The mesh-C cases (OC) and the ADM dump of the same run go on. The scan part is repeated
+as its own registered run (`fm_scan.sh`: flow_iterations_0 = 2, polish_iterations_0 = 0) once the
+cores are free; FM.1-FM.5 stand as written at 05:40Z.
