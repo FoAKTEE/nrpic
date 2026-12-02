@@ -4153,7 +4153,7 @@ Release rule (21:16Z, unchanged): every judged clause holds, or the first line o
 `RELEASE-v0.12.md` becomes HELD FOR RULING with the numbers and the session stops. A failure
 of my wrapper (a path, a reader fault) is not a clause failure: fixed, rerun, both on record.
 
-### Outcome KC, first reading (05:44Z), run core-20261202-053818-e501fe0 (`mf_card_judge.py`, 1 core, about 4 min; figure `fig_kc.png` below)
+### Outcome KC, first reading (05:42Z; first written as 05:44Z by estimate, corrected from `date -u`), run core-20261202-053818-e501fe0 (`mf_card_judge.py`, 1 core, about 4 min; figure `fig_kc.png` below)
 
 The branch's `mf_card.py` ran unchanged on the card output (no path fix was needed: the
 batch launcher's case directories carry the names the reader expects). Judged:
@@ -4186,7 +4186,7 @@ range 1 to 64); K5 odd parts at 64^3 on the card: H up to 8.6e-7, M up to 2.5e-6
 32^3 (processor) over 64^3 (card) at t = 2.4 to 3.1: 53.9 (H), 54.1 (M) (earlier K5: at
 least 10).
 
-### Prediction K3P2 (05:45Z), processor run of k3_dq64 that writes a dump at the card's cycle
+### Prediction K3P2 (05:42Z; first written as 05:45Z by estimate, corrected from `date -u`; run core-20261202-054234-383dbc3 started 05:42:34Z), processor run of k3_dq64 that writes a dump at the card's cycle
 
 As K3P (branch build `scratch/core/exe/core_multi-field/athena_cpu`, same deck and
 parameters, one core) with `time/tlim=1.55`: the dumps at t = 0 and at the first cycle past
