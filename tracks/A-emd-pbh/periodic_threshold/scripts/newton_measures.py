@@ -35,6 +35,8 @@ RUNS = {
     "N-z128": ("A-20261202-105929-b9e7a1b/Nz128_check.json", False, 20 / 64, 20 / 128, "A-20261125-160633-e38d321"),
     "N-z": ("A-20261202-105929-b9e7a1b/Nz_check.json", False, 20 / 64, 20 / 64, "A-20261125-160633-e38d321"),
     "N-q128": ("A-20261202-105640-a3215a1/Nq128_check.json", False, 20 / 64, 20 / 128, "A-20261201-124942-504bda2"),
+    # batch 62, the Newtonian twins of the root-capped GR source
+    "N64": ("A-20261202-111003-bda1e6d/N64_check.json", True, 20 / 64, 20 / 64, "A-20261202-110311-b59d53d"),
 }
 
 
@@ -51,7 +53,10 @@ def first_zero(tt, vv, transform=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--np64", default="", help="reader JSON of NP64 (path under scratch/A-emd-pbh), if it has run")
     a = ap.parse_args()
+    if a.np64:
+        RUNS["NP64"] = (a.np64, True, 20 / 128, 20 / 64, "A-20261202-110312-33d57a0")
     os.makedirs(a.out, exist_ok=True)
     res = {}
     curves = {}
@@ -81,8 +86,9 @@ def main():
     fs.use_style()
     import matplotlib.pyplot as plt
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.8), constrained_layout=True)
-    cols = dict(zip(["N-P0", "NB", "NP", "N2", "NM"], fs.series_colors(5)))
-    for lab in ["N-P0", "NB", "NP", "N2", "NM"]:
+    sph = [k for k, v in RUNS.items() if v[1]]
+    cols = dict(zip(sph, fs.series_colors(len(sph))))
+    for lab in sph:
         tt, jj, _ = curves[lab]
         y = np.sign(jj) * np.abs(jj) ** (1.0 / 3.0)
         hp, hm = RUNS[lab][2], RUNS[lab][3]
@@ -90,27 +96,27 @@ def main():
     ax1.axhline(0, color="0.5", lw=0.7)
     ax1.axvline(T_CONT, color="0.3", ls="--", lw=0.8)
     ax1.text(T_CONT + 0.03, 0.42, "continuum\ncentral collapse", fontsize=7, color="0.3")
-    ax1.set_xlim(2.0, 5.6)
+    ax1.set_xlim(2.0, 6.6)
     ax1.set_ylim(-0.5, 0.5)
     ax1.set_xlabel(r"$t/t_H$")
     ax1.set_ylabel(r"min $\mathrm{sign}(J)\,|J|^{1/3}$")
     ax1.set_title("(a) spherical peak: first inversion of $J$", fontsize=9)
     ax1.legend(fontsize=6.5, frameon=False, loc="lower left")
-    for lab in ["N-P0", "NB", "NP", "N2", "NM"]:
+    for lab in sph:
         e = res[lab]
         ratio = e["h_mesh"] / e["h_particles"]
         x = e["h_mesh"] * (1.04 if lab == "NB" else 1.0)
         lo, hi = e["lateness_J_pct"]
         ax2.errorbar([x], [e["lateness_J_interp_pct"]], yerr=[[e["lateness_J_interp_pct"] - lo], [hi - e["lateness_J_interp_pct"]]],
                      fmt="o" if e["h_particles"] > 0.2 else "s", color=cols[lab], ms=5, capsize=2)
-        dy = {"N-P0": 8, "NB": -2, "NP": -12}.get(lab, -3)
+        dy = {"N-P0": 8, "NB": -2, "NP": -12, "N64": 6, "NP64": -10}.get(lab, -3)
         ax2.annotate(f"{lab} ($h_m/h_p$={ratio:.2g})", (x, e["lateness_J_interp_pct"]), textcoords="offset points",
-                     xytext=(-95 if lab in ("N-P0", "NB", "NP") else 6, dy), fontsize=7)
+                     xytext=(-95 if lab in ("N-P0", "NB", "NP", "N64", "NP64") else 6, dy), fontsize=7)
     ax2.axhline(0, color="0.5", lw=0.7)
     ax2.set_xscale("log", base=2)
-    ax2.set_xticks([20 / 256, 20 / 128])
-    ax2.set_xticklabels(["0.078", "0.156"])
-    ax2.set_xlim(0.06, 0.22)
+    ax2.set_xticks([20 / 256, 20 / 128, 20 / 64])
+    ax2.set_xticklabels(["0.078", "0.156", "0.3125"])
+    ax2.set_xlim(0.06, 0.42)
     ax2.set_xlabel(r"mesh spacing $h_m$ (circles $h_p$=0.3125, squares 0.156)")
     ax2.set_ylabel(r"lateness of first $J\leq 0$ against 3.716 $t_H$ (%)")
     ax2.set_title("(b) lateness by mesh and particle spacing", fontsize=9)
