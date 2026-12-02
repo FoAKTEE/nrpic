@@ -4707,7 +4707,7 @@ C's executable `core_nrpic_v10/athena_cpu_omp` and scan settings; reader `fq_rea
   If it moves as much or more, the integral is not converged at ntheta 33 either, and the
   answer to C is a finer quadrature (or a smoothing) rather than lmax.
 
-### Outcome V12 (09:33Z), run core-20261202-091951-b9ae5d5, figure core-20261202-093227-c08dcb0
+### Outcome V12 (09:32Z), run core-20261202-091951-b9ae5d5, figure core-20261202-093227-c08dcb0
 
 **V12 HOLDS**: 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5,
 binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS.
