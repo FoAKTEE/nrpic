@@ -29,8 +29,15 @@ def split(m, kap):
     lon = kap*((kap*mh).sum(axis=0)/k2s)[None]
     tra = mh - lon
     n = m[0].size
+    # the box mean (wave vector zero) belongs to neither part: no divergence of a tensor
+    # field of the periodic box has a mean, so no correction can cancel it; and the wave
+    # vectors where the first-difference symbol of every direction vanishes
+    null = ((kap*kap).sum(axis=0) == 0.0)
+    zero = float(np.sqrt((np.abs(tra[:, null])**2).sum()/n**2))
+    tra = np.where(null[None], 0.0, tra)
     return (float(np.sqrt((np.abs(lon)**2).sum()/n**2)),
-            float(np.sqrt((np.abs(tra)**2).sum()/n**2)))
+            float(np.sqrt((np.abs(tra)**2).sum()/n**2)), zero,
+            float(np.sqrt(sum(m[a].mean()**2 for a in range(3)))))
 
 
 def main():
@@ -58,7 +65,8 @@ def main():
             he = 0.5*(dp[c]["fields"]["H"] + dm[c]["fields"]["H"])
             he = he - he.mean()
             left = me - ps[t]["M"]
-            row["lon_" + key], row["tra_" + key] = split(left, kap)
+            (row["lon_" + key], row["tra_" + key], row["null_" + key],
+             row["mean_" + key]) = split(left, kap)
             hs = ps[t]["H"] - ps[t]["H"].mean()
             ch = k2.compare(hs, he)
             row["H_rms_" + key] = float(np.sqrt((he**2).mean()))
@@ -67,6 +75,11 @@ def main():
         rows.append(row)
     with open(os.path.join(out, "k2_left.json"), "w") as fp:
         json.dump(rows, fp, indent=1)
+    print("  time  kick part of M, box mean |<M>| and all wave vectors without gradient:"
+          " off (mean, null)  on (mean, null)")
+    for r in rows:
+        print("%6.3f  %.3e %.3e   %.3e %.3e" % (r["time"], r["mean_off"], r["null_off"],
+                                                r["mean_on"], r["null_on"]))
     print("  time  kick part of M: lon off  tra off | lon on   tra on  | even H: off  on"
           "  slice-only ref | on vs ref: corr ratio")
     for r in rows:
