@@ -232,3 +232,6 @@ tracks/F-hills/outbox/20261202T055058Z__to-orch__b56-disk-thinning-list.md	2026-
 tracks/A-emd-pbh/outbox/20261202T055130Z__to-orch__b56-chains-b-disk.md	2026-12-02T06:14:35Z	batch 55 read; ruling in decision 0067
 tracks/F-hills/outbox/20261202T055512Z__to-orch__b56-phase-plan-option-c-withdrawn.md	2026-12-02T06:14:35Z	batch 55 read; ruling in decision 0067
 tracks/core/outbox/20261202T061123Z__to-orch__v012-held-for-ruling.md	2026-12-02T06:14:35Z	batch 55 read; ruling in decision 0067
+tracks/C-sidm/outbox/20261202T061631Z__to-orch__batch56-fates-finder-or-mesh-chain-limit-disk.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
+tracks/kb/outbox/20261202T061650Z__to-orch__b56-summary-arxiv-403-disk.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
+tracks/core/outbox/20261202T064606Z__to-orch__v012-held-0067b-keep-rst.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
