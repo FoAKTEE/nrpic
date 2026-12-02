@@ -2,36 +2,34 @@
 
 gate:        G0 PASSED 2026-11-19; G1 PASSED with reservations 2026-11-21. G2 NOT PASSED on the independent review
              (coord/GATES.md; decision 0047) and stays not passed. Second review limited to (a)-(d); state in
-             stage/G2/OPEN.md (batch 56): (a) NOT met; (b) PARTLY (triaxial part met on core-v0.10; the periodic
-             chain's part rests on P0L6, continued under v0.6; RR2's quarter clause pending); (c) NOT JUDGED (0061
-             item 7); (d) NOT met (0.514 on v0.10). Second review NOT yet to be asked for.
-headline:    The spherical Newtonian control's lateness is resolution: halving particle spacing and mesh together takes
-             it from 32.4 to 12.5 per cent (N2, A-20261201-182112-b4bcbab; my own reader A-20261202-053908-7d13e37
-             gives the same bracket) and a box of twice the side changes nothing (NB, A-20261201-172403-ac06e1b).
-             RR1 on core-v0.10 repeats S1L-F: horizon from t = 169.28, mass 5.829, ratio outside 0.514; the box mass
-             at t = 180 is the same on 16/8, 17/16 and 32/16 within 0.07 per cent (A-20261202-054047-714cd8a).
-last-result: batch 56 (21:34-~22:10 PST):
-             - RR1 (i)-(iv) HOLD; NB HOLDS; N2 HOLDS (mine), the checker's "< ~10 per cent" not met as written (12.5).
-             - core's answer applied (OPEN.md): the level cap sits at the root level for every periodic GR member at
-               t = 0 (one particle per root cell; P2p eight, still root below 4 rho_m); the Newtonian controls have
-               no cap and are as late, so the steps do not carry most of the lateness [JUDGEMENT; NP and NM test it].
-             - NP (A-20261202-054520-4963fc5) and NM (A-20261202-055650-2153618) started, predictions at 21:45.
-             - DISK.md: 946.7 GB in 399 run directories; 49 GB of whole directories superseded or failed; 600.6 GB
-               of intermediate restart files thinnable by rule; nothing deleted.
-cards:       q0139 RR2, q0140 DL, q0144 P2p: all waiting (three chain entries; 0064 item 6: nothing new until two
-             have ended; first to give up: RR2). RR1 done (1.05 card-hours, jobs 5995 and 6041).
-processors:  NP (A-20261202-054520-4963fc5) and NM (A-20261202-055650-2153618) running, 3 threads each, hours. My NB
-             check closed: separation measure as a2_crossing, but J inverts one snapshot earlier (J clause failed):
-             Newtonian controls (separation) and GR members (J) were read with different measures (journal 21:57).
-next:        1. P2p (q0144) when it runs: (ii') and the cap clause of 21:46; then NP, NM; then name or not the cause of
-                the GR spherical lateness, and only then judge (c).
-             2. (a): DL (q0140) and the smooth-profile bracket pair; (b): RR2 (q0139) and the orchestrator's answer on
-                P0L6; (d): a finer-peak triaxial member if P2p shows resolution.
-             3. Fresh-reader list once P2p has ended (draft in HANDOFF).
-blockers:    G2 not passed; (c) waits for P2p; (d) 0.514 in the matter on v0.10; (a) inner part on the top hat.
-needs:       orch: order q0144 before q0139 or drop q0139; ruling whether P0L6 needs a v0.10 rerun for (b)
-             (outbox b56-chains-b-disk).
-offers:      periodic_threshold/scripts/crossing_check.py (crossing reader independent of a2_crossing.py),
-             finder_probe_box.py --grid, stage/disk/du_runs.sh and thin_list.py (disk lists with a keep rule).
-budget:      card-hours run during this session: none dispatched; RR1's second job (6041) ended before it (RR1 total
-             1.05 over 2 jobs). Processors: rr1_read 3 threads ~5 min, crossing check 2, NP 3 (running).
+             stage/G2/OPEN.md (batch 62): (a) NOT met (DL q0140 pending); (b) PARTLY (only RR2's quarter clause left;
+             0069 item 5: no rerun of P0L6); (c) NOT JUDGED (0061 item 7; P2p q0144 waiting); (d) NOT met (0.514).
+             Second review NOT yet to be asked for.
+headline:    The Newtonian spherical lateness is a matter of the MESH (force and deposit scale), not of the particle
+             spacing: in the J measure N-P0 29.0, NP (particles halved) 27.6, N2 (both halved) 11.2, N64 (mesh at the
+             root-cap scale) 64.3 per cent late against 3.716 t_H; NM (mesh halved twice, particles not) crosses 32 per
+             cent EARLY (A-20261202-110046-9bb3966, A-20261202-111003-bda1e6d). Interpolated to the smoothing of the
+             root-capped GR source the rule gives 54 per cent; P0L is 55 per cent late against the GR continuum
+             [JUDGEMENT: one GR member; the spread test can refute it].
+last-result: batch 62 (02:53-~03:45 PST):
+             - NP REFUTED as predicted at 21:45 ((4.689, 4.863] t_H, as N-P0 in J); NM REFUTED as written ((2.445,
+               2.558], early; the clause's reading "mesh alone cures it" withdrawn). N64 HOLDS ([5.4, 6.7]: 6.104).
+             - Risk 70 closed: every Newtonian control in both measures; every c of S1L/S1L-q stands; c_sph may move
+               up by ~0.08 (checker read the central cell's J; TO VERIFY).
+             - P2p expectation revised BEFORE it runs: (ii') expected to fail, tau in [56, 63].
+             - Spread test of core's option (0072 item 7) written with predictions: P0S/P0C first (~1.0 card-hours,
+               priority 2), then P2pS, then RR1 + option for (d); nothing entered.
+cards:       q0139 RR2 running (A-20261202-062750-f188241, segment 2 of 4, t = 297 at 03:04; 412 searches, none
+             accepted, all reason 4). q0140 DL submitted, job 6072 pending. q0144 P2p waiting (priority 2).
+processors:  NP64 (A-20261202-110312-33d57a0, P2p's Newtonian twin) see HANDOFF for its state at the end. Closed this
+             session: NP, NM, N64 and four reader runs.
+next:        1. P2p (q0144) when it runs, against (ii') and the 03:02 expectation; NP64 against its prediction; then
+                the fresh reader (list in OPEN.md).
+             2. When scratch/core/exe/core_tracks-acf/READY exists: S0 on processors, then enter P0S + P0C (priority 2).
+             3. RR2 (q0139) when it ends: crossing (340, 345] and the no-acceptance clause; DL (q0140) for (a).
+blockers:    G2 not passed; (c) waits for P2p and, for the GR cause, core's spread option; (d) 0.514; (a) inner part.
+needs:       none from the orchestrator this session (0069 item 5 answered the P0L6 question).
+offers:      periodic_threshold/scripts/newton_measures.py (all controls in both crossing measures),
+             crossing_check.py, res_newton.sh modes N64/NP64.
+budget:      card-hours dispatched this session: 0 (RR2's segment 2, job 6066, belongs to q0139 of batch 56).
+             Processors: J readers 4 cores ~1 min; N64 3 threads 7 min; NP64 3 threads (~35 min).

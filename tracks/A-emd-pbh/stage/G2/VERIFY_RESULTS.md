@@ -1,12 +1,12 @@
 # Re-verification: A-emd-pbh G2
 
-`harness/bin/nrpic-stage verify A-emd-pbh G2` on 2026-12-02T05:50:47Z, clean export of commit `8e99d80cc067` in `scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-8e99d80-20261202T054850Z`. Result: **FAIL**.
+`harness/bin/nrpic-stage verify A-emd-pbh G2` on 2026-12-02T11:11:39Z, clean export of commit `23481ef7d4a1` in `scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-23481ef-20261202T111044Z`. Result: **FAIL**.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 8e99d80cc067 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-8e99d80-20261202T054850Z/tree |
+| export | PASS | clean export of 23481ef7d4a1 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-23481ef-20261202T111044Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: scope/SCOPE.md; verifier's report VERIFIER.md |
@@ -14,21 +14,24 @@
 | style | PASS | 3 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py, figstyle.py) |
 | fig-script | PASS | 10 figures, each with its script |
 | min-figs | PASS | 4 schematics and 6 data figures (brief 13.4 asks at least 1 and 5 at G2) |
-| runs | FAIL | 2 of 398 runs have problems; 1 waived |
+| runs | FAIL | 3 of 409 runs have problems; 1 waived |
 | runs-waived | WARN | failures of the manifest check waived: 1 runs named in main's coord/WAIVERS.md (decision 0019 item 6): A-20261121-064515-aa13c8f: the gate reviewer's failed first attempt; its scratch script was edited for the rerun A-20261121-064537-2bcf310 |
 | run-notes | WARN | 55 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
 | checksums | WARN | output checksums not re-verified (--no-checksums) |
-| status | PASS | STATUS.md has 36 lines |
+| status | PASS | STATUS.md has 37 lines |
 | rerun | WARN | re-run skipped (--no-rerun) |
 
 ## runs
 
 ```
 {
- "A-20261202-053908-7d13e37": [
-  "status is running: not finished (nrpic-run finish)"
+ "A-20261202-062750-f188241": [
+  "status is submitted: not finished (nrpic-run finish)"
  ],
- "A-20261202-054520-4963fc5": [
+ "A-20261202-102910-0e8d04c": [
+  "status is submitted: not finished (nrpic-run finish)"
+ ],
+ "A-20261202-110312-33d57a0": [
   "status is running: not finished (nrpic-run finish)"
  ]
 }
