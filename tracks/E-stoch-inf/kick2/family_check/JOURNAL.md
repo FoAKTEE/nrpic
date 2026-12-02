@@ -111,3 +111,8 @@ equation with `noise_background_eq = evolved` (core's clean ablation, `coord/INT
   1e-3 and 5e-2 [JUDGEMENT: local Z carries 2 dPi/Pi, the same order as member pi's f]. Refuted below 3.6e-4.
 - P4c: L0m against the shells reference (absent pair of E-20261202-124925-ab2a243): first-order zeta differs at
   the 1e-3 level (stencil k^2 of the mesh mode equation against the continuum k^2 of the shells); reported only.
+- Failed run, on record: E-20261202-170151-9b435a1 (the four level-2 members) stopped at start-up, exit 1 in 4 ms:
+  "Parameter 'noise_mode_eq' in block 'scalar_field' on command line not found" (a fresh start refuses a key the
+  deck does not hold). Fix: `inputs/usr_prod_l2.athinput`, the G3 deck with the two keys at their defaults (diff:
+  three comment lines and two keys); start-up smoke test of level 2 with it, t = 0.02, exit 0, "R and Pi_R on the
+  mesh (local coefficients, level 2)" (`scratch/E-stoch-inf/tmp/fc_smoke`, not registered). Predictions P4 unchanged.
