@@ -2,6 +2,9 @@
 
 Lead of E, batch 52, 2026-12-01 14:30 PST. Sizes: `du -s --block-size=1M` over `scratch/E-stoch-inf/*/` at 14:24-14:29
 PST (raw list `scratch/E-stoch-inf/tmp/b52/du_runs.txt`, 501 directories, 3.24 TB in all; /data had 6.5 TB free).
+Update of batch 56 (2026-12-01 21:44 PST, registered reading E-20261202-054412-565bec7: `ionice -c3 nice du` of
+the 24 run directories made after the batch-52 list, 0.30 GB in all, the largest 107 MB; /data 5.9 TB free, 95 per
+cent). The batch-52 sizes below stand (no older directory grew: no card run of this owner has started since).
 **Nothing is deleted by Track E.** The user decides; this file only names candidates, with the reason and what would
 be lost. Classes:
 - **A, superseded**: a later run on a later build repeats the same deck and seed and is the one the gate read.
@@ -37,7 +40,9 @@ decides whether signed gates keep their dumps.
 
 ## C. Keep (gate under review, reproduction sources, chain segments)
 
-- G3 (under review): the 128^3 baseline and level-2 pairs, about 0.40 TB (E-20261126-200833-f2f4622 to
+- G3 (signed 2026-12-01, decision 0066; batch-56 note): the 128^3 baseline and level-2 pairs, about 0.40 TB. Keep
+  in any case the members the queued paired mesh set reads against (b000-b003 of the pilot, m000-m003 of base00, and
+  G3-R's r_p1/r_m1, HANDOFF), and the 16 level-2 pairs (G4 needs them per review section 6). Batch-52 text: the 128^3 baseline and level-2 pairs, about 0.40 TB (E-20261126-200833-f2f4622 to
   E-20261129-075142-e69a67b; G3-C E-20261126-030044-6933f21 49 GB). Each member's dumps are at t = 0 and tlim only;
   whether every member's zeta map is saved as a field outside the dumps is [TO VERIFY] (g3 JOURNAL entries 15-23);
   if it is, the tlim dumps become class B after G3 is signed.
@@ -48,7 +53,12 @@ decides whether signed gates keep their dumps.
   Thinning their 21-41 dumps to the ones the figures read is a possible saving of about half, not done by anyone yet.
 - Floor runs FL128h/FL256h (58 GB): read for G2's convergence floor and F1's SR pair (future/round1).
 
-## New disk of this batch
+## New disk of batch 56
+
+None queued by this session. The waiting entries are unchanged: q0147, q0148, q0150 (about 10 GB), q0151, q0152-q0154
+(about 63 GB, g3 entry-24); none is a chain, all below the 0.3 TB limit for a new chain.
+
+## New disk of batch 52
 
 q0150 E-t128-mech about 10 GB; future/round2 processor runs under 1 GB. Round 1 (q0146-q0149) about 59 GB as
 recorded in future/round1/README.md; q0149 was not changed.

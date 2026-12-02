@@ -1059,3 +1059,34 @@ twin ratio, the four steps before a non-linear statement); the field the derivat
 (outbox 20261202T000626Z__to-core__measured-momentum-field-u32to.md).
 Q.5 Defect of mine found and fixed: two journal headers carried a time written ahead of the clock (repro/note entry
 37, g3 entry-24); corrected in follow-up commits to the times of writing (15:56, 16:04 PST).
+
+## R. Batch 56 (2026-12-01 21:34-22:10 PST, lead of E): owed items of decision 0066 item 3
+
+No helper package finished since batch 54; the gate review of G3 (stage/G3/GATE_REVIEW.md) is the artefact this
+session acts on. Each finding and what the track did:
+- F1 (intro states a variance disagreement): CORRECTED. main.tex result (v) now says tail shape within the errors of
+  the reference on one 128^3 mesh, shared end-surface map, a null result of stated precision, variance criterion failed
+  as written and the variance not compared. Page 2 of the R23 PDF read.
+- F2 (Sec. "Tail statistics" says the comparison tests the separate-universe picture): CORRECTED. The opening says
+  both sides take the same separate-universe step after N_f; a new paragraph gives the review's R2 decomposition
+  (map alone 0.0206, the state's share 0.043, reach 0.0026 = 13 per cent) and R3 (one quadratic coefficient), each
+  number in a new ledger row from review_g3.json of E-20261202-002155-26bd4c4 (read by me, values as quoted).
+  Page 14 read. The abstract carries the same narrowed claim in one sentence (no mathematics, checker 2.5).
+- F3 (stale C2 line): CORRECTED in CHECKLIST.md.
+- F4 (stale STAGE_REPORT): regenerated after a cached verify on the committed tip (this batch).
+- F5 (two numbers without rows): CORRECTED. Rows: level-2 rms change of zeta per box over the linear width, 0.0484 to
+  0.0493 over 32 boxes (level2.json of E-20261201-134431-f4001b0; I recomputed min and max from the file before the
+  run: 0.048377, 0.049317); one minus the field-momentum correlation, 2.94e-6 boxes, 2.92e-6 one patch (a4.json of
+  E-20261201-164232-8de7071; the box value is the mean over pairs, g3/a4_state.py line 164). The text's "moves the
+  field in every cell by five per cent" now says what is measured (rms over the cells of the change of zeta).
+- F6 (reviewer's checks in the Check column of rows 180-182; estimator named in rows 162-163): NOT DONE this batch
+  (the caption says the column cites the fresh verifier; mixing sources needs a caption change). Carried in HANDOFF.
+- F7 (summary asks how level 2 changes the tails): CORRECTED (16-pair answer and what remains).
+- C9, C15: DRAWN with paperfig (schem_params.py new; schem_architecture.py, schem_timeline.py redrawn); renders read
+  at full size before the run; Figs. 27-29 of the note.
+Run R23 E-20261202-053925-9f05fd2: every prediction of repro/note entry 39 held (entry 40). Checker: no new kind of
+hit except two decimals in the new paragraph (4.3, kept: they are the review's numbers with rows) and the abstract
+mathematics, removed.
+Card runs: none of q0147, q0148, q0150-q0154 has ended (q0147 job 6049 pending at 21:34; the others waiting), so
+nothing was closed or read; decision 0065 item 3(c) and (e) wait for q0150 (A10) and the q0150/q0151 dumps.
+Release core-v0.12 is not on main (no tag; CLAUDE.md names v0.11), so no 256-cell deck was written.
