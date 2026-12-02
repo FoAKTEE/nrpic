@@ -233,6 +233,7 @@ add_executable(
         scalar_field/scalar_field_diag.cpp
         z4c/z4c.cpp
         z4c/z4c_adm.cpp
+        z4c/z4c_adm_mass.cpp
         z4c/z4c_calcrhs.cpp
         z4c/z4c_newdt.cpp
         z4c/z4c_newdt_gauge.cpp

@@ -1,0 +1,110 @@
+# Capped clouds spread onto finer leaf cells by the integral of the cloud shape
+# (<particles> deposit_cap_spread = shape; package tracks-acf,
+# tracks/core/interfaces/deposit.md): a Gaussian blob of particles on a static flat metric,
+# a mesh with two static refinement levels, the clouds held at the cell size of the root
+# level (deposit_max_level = 0), so that a cloud in the refined region covers 4^3 leaf
+# cells per lattice cell.  The tests (tracks/core/analysis/tracks_acf/acf_tests.py, groups
+# S, U, R, K) check the conservation identity (columns 5 and 9 of dcs.nrpic.hst), the sums
+# per lattice cell against deposit_cap_spread = uniform, one MeshBlock division against
+# another, a uniform lattice, and a restart with deposit_adaptive.
+# Particle file: tracks/core/analysis/deposit_restart/dr_ic.py blob --out blob.nrp
+# Run: athena -i problems/tests/deposit_cap_spread.athinput particles/particle_file=blob.nrp
+
+<comment>
+problem   = capped clouds spread onto finer leaf cells by the integral of their shape (deposit_cap_spread)
+
+<job>
+basename  = dcs
+
+<mesh>
+nghost    = 2
+nx1       = 64
+x1min     = -16.0
+x1max     = 16.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 64
+x2min     = -16.0
+x2max     = 16.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 64
+x3min     = -16.0
+x3max     = 16.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<mesh_refinement>
+refinement       = static
+max_nmb_per_rank = 1024
+
+<refined_region1>
+level = 1
+x1min = -7.9
+x1max = 7.9
+x2min = -7.9
+x2max = 7.9
+x3min = -7.9
+x3max = 7.9
+
+<refined_region2>
+level = 2
+x1min = -3.9
+x1max = 3.9
+x2min = -3.9
+x2max = 3.9
+x3min = -3.9
+x3max = 3.9
+
+<time>
+evolution  = dynamic
+integrator = rk2
+cfl_number = 1.0
+nlim       = -1
+tlim       = 4.0
+ndiag      = 50
+
+<adm>
+dynamic = false
+
+<particles>
+particle_type  = nrpic
+pusher         = midpoint
+metric         = mesh
+bh_mass        = 0.0
+bh_spin        = 0.0
+tolerance      = 1.0e-12
+max_iterations = 50
+dt             = 0.1
+deposit        = true
+nfilter        = 0
+filter_compensate = false  # one extra pass cancelling the widening of the binomial passes
+filter_comp_c  = -1.0          # its coefficient; negative: nfilter/4
+deposit_max_level = 0       # the clouds keep the cell size of the root level
+deposit_adaptive  = false
+deposit_min_level = 0
+deposit_shape     = pcs     # the shape of the spread is one degree below the assignment function: use pcs (or tsc)
+deposit_cap_spread = shape  # uniform (or absent): the same density in every leaf cell of a lattice cell (core-v0.12)
+deposit_fine_shape = false
+deposit_ppc       = 2.0
+deposit_max_coarsen = 31   # a cloud is at most this many levels coarser than its particle's block
+hist_dcycle    = 1
+particle_file  = blob.nrp
+
+<problem>
+pgen_name = nrpic_geodesic
+
+<output1>
+file_type = rst
+dt        = 1.0
+
+<output2>
+file_type = bin
+variable  = tmunu_E
+dt        = 100.0
+double_precision = true

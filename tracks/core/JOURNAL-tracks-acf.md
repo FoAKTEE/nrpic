@@ -104,3 +104,129 @@ and k = 2. (M3) largest deviation from the exact leaf-cell density: shape with p
 1/3 of uniform with pcs. Refuted if shape with cic has no jump above 0.1 (then my ripple
 argument is wrong and the lead's claim stands), or if shape with pcs keeps face jumps above
 half of uniform's (then the design does not serve Track A with any cloud).
+
+### Outcome M (03:03 PST), run core-20261202-110235-bc21433 (figure `fig_spread_model.png` looked at)
+
+First attempt core-20261202-110214-b596d2a: my script's error (the displacement is not
+periodic and the measures took the seam at the ends of the line); no result taken. Second
+attempt, measures on 8 lattice cells either side of the peak:
+- **M1 HOLDS**: lattice-cell sums of "shape" equal those of "uniform" to 2.2e-16 in the six
+  cases; totals equal the particle sum.
+- **M2 HOLDS in its refutation clauses, one range FAILED**: largest jump between leaf cells:
+  cic with shape 0.63 (k = 1) and 0.36 (k = 2) against 0.080 and 0.043 of uniform; largest
+  deviation from the exact density 78 and 35 per cent against 4.5 and 3.3. The figure shows
+  the sheets: density 2 on the overlap of neighbouring top hats, 1 elsewhere. So "continuous
+  across lattice faces" is REFUTED for the cloud of two cells at the particle numbers Track A
+  runs [VERIFIED in the model]. tsc with shape: no jump at lattice faces at k = 1 (3e-15; my
+  range "0.2 to 3 times uniform" FAILED low) and 0.37 of uniform at k = 2, but bumps at the
+  particle planes: largest leaf-to-leaf jump 5.3 and 2.6 per cent (uniform 3.6), largest
+  deviation 5.8 and 3.1 per cent (uniform 2.5). pcs with shape: face jumps 0.50 and 0.23 per
+  cent, 1/7 and 1/16 of uniform's 3.6: held (bound 1/5).
+- **M3 not decided**: pcs with shape deviates from my "exact" curve by 1.6 per cent at most
+  against 2.4 of uniform (0.68, not the 1/3 predicted), but that curve is a histogram of 64
+  samples per leaf cell and carries noise of that size itself (figure: the dashed curve is
+  ragged). The rms deviation is 0.57 against 0.82 per cent.
+Consequence for the design: as decided in entry 1. The option is written for pcs (or tsc);
+with cic it is allowed but the code says at start-up what it does.
+
+## Entry 2, 2026-12-02 03:10 to 03:35 PST: source written; designs of (B) and (C); predictions before any test of the new build
+
+Source (lines of shared files touched; everything else is new functions or files):
+- `particles/particles.hpp`: one field `NrpicOptions::deposit_cap_shape` (after `zero_mass_null`'s
+  block, before `badmetric_max`).
+- `particles/nrpic.cpp`: option read after the read of `deposit_fine_shape` in the
+  constructor; new inline function `NrpicShapeCdf` before `NrpicDepositSources`; in the
+  kernel one captured flag, one array `acl` set in the three weight branches (three lines),
+  and one new branch `if (cap_shape) { ... continue; }` in front of the `fine_shape` branch
+  of the finer-leaf case. `particles/nrpic_mpi.cpp`: one entry in the list of options that
+  stop on several ranks.
+- `z4c/fastflow.cpp`: constructor, around the reads of `ntheta` and `lmax` only.
+- `z4c/z4c.hpp`: one block of members and four functions (before "// CCE"); `z4c/z4c.cpp`:
+  one call `AdmMassInit(pin)`; `z4c/z4c_tasks.cpp`: one call at the top of `CalcWaveForm`;
+  `driver/driver.cpp`: one call in `Driver::Initialize` before step 3; `CMakeLists.txt`: one
+  line. New file `z4c/z4c_adm_mass.cpp`.
+
+### (B) design [my derivation]
+
+M_adm(r) = (1/16 pi) oint (d_j gamma_ij - d_i gamma_jj) n^i r^2 dOmega as the list asks, plus
+the conformal-factor integral M_psi(r) = -(1/2 pi) oint n^i d_i psi r^2 dOmega with psi =
+det(gamma)^(1/12), plus the rest mass of the particles outside r. Why the second integral:
+**test T1 of the list is wrong as written.** For gamma_ij = psi^4 delta_ij the ADM integrand is
+-8 psi^3 d_i psi, so on the puncture psi = 1 + M/2r the surface integral at finite radius is
+M_adm(r) = M (1 + M/2r)^3: 1.1576 M at r = 10 M, 1.0769 at 20, 1.0380 at 40, not M "up to the
+stencil error" (these are the O(M^2/r) terms the list names as BACKGROUND). M_psi(r) = M at
+every radius outside the matter of a conformally flat slice (psi is harmonic there), which is
+what Track C's table mass can be compared with at r = 50; on an evolved slice neither is
+gauge invariant and both are written. [BACKGROUND: M_ADM = M_psi + (1/16 pi) oint
+Gamma~^i dS_i for unit-determinant conformal metric as r grows.]
+- No derivative is stored on the mesh: the list's route (f_i on the mesh, then
+  `InterpolateToSphere`) needs the ghost cells of f_i, i.e. a ghost exchange of its own as
+  the Weyl scalar has. Instead chi and g~_ij (ghost cells valid at the start and after every
+  step) are interpolated with a Lagrange polynomial on `adm_mass_nstencil` cell centres per
+  direction and the derivatives are those of the interpolant (order nstencil - 1; default 2 ng).
+- Spheres of my own, not `SphericalGrid`: Gauss-Legendre in theta, 2 ntheta points in phi
+  (exact for harmonics up to degree 2 ntheta - 1), so that "the number of angular points" is
+  one option; a point belongs to the one MeshBlock that contains it (half-open intervals).
+- Cadence without memory: a record at the end of a step when floor(t/Dt) changes over the
+  step, and one of the initial state of a new run (hook in `Driver::Initialize`); a continued
+  run appends after removing records of cycles it writes again (as the tracker file does).
+- The particle column uses positions of the start of the step (particles are pushed in the
+  task list after the time integrator, the record is taken in the last stage).
+
+### (C) design
+
+As the list says, with one correction: after a restart `DoesParameterExist` is true for both
+keys even when the deck never set them, because `GetOrAddInteger` wrote the defaults into the
+parameter dump of the restart file. A value the code added carries the comment "Default value
+added at run time" in that dump; the constructor scans `ParameterDump` for the two lines of
+`<fastflow>` (the block accessor of `ParameterInput` is private; no change of that header).
+
+### Predictions (acf_tests.py; processor build `.work/build_cpu_acf`, one core per run)
+
+- **S** (flat metric, two levels, cap at the root level, 40000 particles): (S1) conservation
+  identity |int_E/sum_mW - 1| <= 1e-12 in all nine runs; (S2) sums per root lattice cell of
+  shape equal uniform's to 1e-12 of the largest cell, for cic, tsc, pcs, while the leaf
+  values differ by more than 1e-2 of the largest; (S3) MeshBlocks of 8 against 16 cells: the
+  same leaf cells, values equal to 1e-12 relative to the largest (the order of the sums may
+  differ); (S4) no negative E. Refuted by any of them failing: (S2) would mean the
+  telescoping is broken, (S3) that a weight depends on the MeshBlock.
+- **U** (regular lattice of 2 particles per root cell and direction, cap at the root level):
+  E inside |x| < 6 uniform to 1e-12 (max - min over mean) for cic, tsc, pcs with shape, and
+  equal to m/a^3 = 6.4e-5.
+- **R** (deposit_adaptive, pcs, shape; continued from t = 2): every row of `nrpic.hst` after
+  t = 2 identical as text to the straight run's, `NRPDEP01` in the `.prt` file. Refuted by a
+  differing row.
+- **K** (16^3 leaves per lattice cell, 2000 particles): wall time per deposit of shape over
+  uniform: cic below 0.5 (4913 against 32768 leaf cells), tsc below 0.7, pcs below 0.9
+  (117649 against 262144, two evaluations of the cubic per visited cell more); pcs with
+  shape between 5 and 40 times cic uniform. Refuted by shape costing more than uniform for
+  the same cloud.
+- **A** (Track A's deck and P0 data, t = 0, x line y = z = 0.001, no filter unless said):
+  A_cic_u reproduces D1 of batch 52 (jumps of rho_c 2.42 and 4.73 per cent at +-0.3125 and
+  +-0.625, constant inside root cells to 1e-12). A_cic_s: worse than uniform: rho_c differs
+  from A_cic_u by more than 30 per cent somewhere inside |x| < 1.25 (the line lies within
+  0.001 of the planes y = 0 and z = 0 where the cubes of the particles of neighbouring root
+  cells overlap). A_tsc_s: jumps at the two root faces at most 1/2 of A_tsc_u's, largest
+  leaf-to-leaf jump inside |x| < 1.25 between 1 and 10 per cent. A_pcs_s: jumps at both root
+  faces at most 1/5 of A_pcs_u's and largest leaf-to-leaf jump at most 1 per cent; the
+  conservation identity 1e-12 in every variant; A_deck_pcs_s (the deck's filter): largest
+  leaf-to-leaf step at most 0.5 per cent. Refuted for the option's purpose if A_pcs_s keeps
+  jumps above 1/2 of uniform's.
+- **W**: one line "### WARNING fastflow" for the deck as it is (W_a), with only ntheta set
+  (W_c), with two horizons (W_d) and after a restart of W_a (W_e); none with both keys in the
+  deck (W_b) and after a restart of that run (W_f); a restart of W_a with both keys on the
+  command line (W_g): none if the command line replaces the comment of the stored line, else
+  one [TO VERIFY]. No line holds a word of LOGKEYS.
+- **B** (one puncture, psi = 1 + 1/2r): (B1) M_psi = 1 and M_adm = (1 + 1/2r)^3 at r = 10,
+  20, 40; errors with the 8-point stencil below 1e-6 at cell size 2 and falling by more than
+  30 per halving of the cell size (order 7 would give 128; rounding may end it near 1e-12);
+  with the 4-point stencil falling by 6 to 20 per halving (order 3 to 4). (B2) centre moved
+  by (3, 2, 1): error against the quadrature reference falls with ntheta at least by 10 from
+  4 to 8 points at r = 10 and is below 1e-7 at 24 points for r = 20 and 40. (B3) a run
+  continued from the restart file of cycle 4 leaves a file byte-identical to the straight
+  run's (nine records, cycles 0 to 8, one header). Refuted for (B3) by any differing byte:
+  then either the trim or the Z4c state after a restart on this mesh is not exact.
+- **C** (Track C's table cluster, 10^6 particles, t = 0): M_psi at r = 50, 100, 200 equal to
+  one another to 3e-4 and to the table's mass to 5e-4 (C reads 1 to 2e-4 with its shells);
+  M_adm/(1 + M_psi/2r)^3 equal to M_psi to 1e-3; m_out equal to the sum over the particle
+  file outside r to 1e-12 (zero if the cluster ends inside 25).
