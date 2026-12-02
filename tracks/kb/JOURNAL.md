@@ -1764,3 +1764,12 @@ kb-data grows by about 145 MB against batch 68 (the archive 140 MB in kb-data/ra
 extracted members; db unchanged: no snapshot this session); scratch/kb grows by under 5 MB (five small run
 directories, the scratch renderings and the debug pass). Refuted by a kb-data change above 0.3 GB or below
 0.1 GB, or a db change.
+
+Entry b69-5 (2026-12-02T20:50Z): outcome D; close.
+- D HOLDS: run kb-20261202-203954-c43d407: kb-data 29429 MB (+140, all raw: the archive and its members),
+  db 21305 MB unchanged, scratch/kb 5009 MB (+1); /data 4.5 T free (96 per cent). DISK.md updated; nothing
+  deleted.
+- Posted to E-stoch-inf (20:39Z) and orch (20:40Z); decision 0079 acknowledged; REVIEW-wave3 section batch 69;
+  STATUS, HANDOFF, RISKS (two rows: the package's numbers beyond what was checked; the untrusted archive).
+- Failed predictions this session: A4 (inputs present as background tables) and B5 (inflation-era
+  normalisation, off by about 1e7). No failed run. 0 card-hours; no queue entry; no local run left going.

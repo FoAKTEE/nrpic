@@ -1,6 +1,6 @@
 # RISKS of kb
 
-Updated 2026-12-02 (kb lead, wave 3 batch 68; earlier rows from batch 13 on). Likelihood and effect: low / medium / high.
+Updated 2026-12-02 (kb lead, wave 3 batch 69; earlier rows from batch 13 on). Likelihood and effect: low / medium / high.
 
 | Risk | Likelihood | Effect | Watch | Response |
 |---|---|---|---|---|
@@ -35,3 +35,5 @@ Updated 2026-12-02 (kb lead, wave 3 batch 68; earlier rows from batch 13 on). Li
 | A track's request names a wrong arXiv id (batch 67: 2506.11797 asked for as "USR on the lattice II"; it is the InflationEasy code paper, the paper asked for is 2506.11795 and was already in the store), so a fetch is spent and the answer misses its question | medium | medium | the citing paper's bib entry (eprint field) and the store listing before every fetch | check the id against the bib of the citing paper and `kb-data/raw/arxiv/` first; answer from the right paper and tell the track |
 | A reading of a prescription at the sources is taken as settled when one link is a JUDGEMENT (batch 68: paper A's two-draw form is 'as written'; InflationEasy's hermitian completion is not stated) and a source change is ruled on it | medium | high | DRAWS.md labels each statement; section 0 item 2 | a second reader checks DRAWS.md from the artefacts before the ruling; quote the line, not the summary |
 | Downloads outside arXiv (Zenodo record, a data archive) carry metadata of third parties (owner ids) or paper material into a commit | low | medium | the record stays in scratch/kb/kb-20261202-201609-dfa5875; DATA_PACKAGE.md is in our words | never commit a downloaded record or file; one request per ruling |
+| A number from the 2604.03628 data package is used beyond what was checked: the raw inflation-era tensor arrays as an amplitude (their normalisation to the paper's appendix figure is off by about 1e7 with the code paper's formula), or the notebook's k alignment taken for the physical k_ref (1.9-4.2 % apart) | medium | medium | tracks/kb/lead_b69/PACKAGE.md flags both; JOURNAL b69-3 | name the member file with every number; quote the inflation-era arrays only as raw values until the normalisation is read from the code paper (2506.11797v2 L544-800) and checked against the figure |
+| The downloaded archive (untrusted, kb-data/raw/zenodo_19387301) is executed or re-downloaded: the notebook run, a pickle loaded, a second request made | low | high | zenodo_archive.py refuses a non-empty destination and re-checks every member path at extraction | one download allowed (decision 0079 item 5); read text members with python3 -I only; extract by name with the script |

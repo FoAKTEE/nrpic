@@ -563,3 +563,33 @@ momentum_mc.py against an independent mode function. (c) Paper A L452 against L4
 c.c." with alpha over all k was meant as the two-draw form.
 
 **Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
+
+## Batch 69 (2026-12-02, kb lead; decision 0079 item 5)
+
+**No helper package** finished since batch 68; nothing to review from helpers. This session's own work, for a
+second reader: tracks/kb/lead_b69/ (PACKAGE.md, scripts/zenodo_archive.py, scripts/read_package.py), journal
+b69-1..4, runs kb-20261202-202907-264e506 (download), kb-20261202-203242-e1816f2 and
+kb-20261202-203428-736a35b (extractions), kb-20261202-203720-367fd47 (reading, figure looked at),
+kb-20261202-203954-c43d407 (disk).
+
+**Established.** (1) The archive is what the record says (size and md5), CC-BY-4.0, 1119 safe members, stored
+read-only in kb-data/raw/zenodo_19387301/; 49 members extracted and read, nothing executed. (2) It holds the
+background of every row as tables, the box of every run, the tree-level and lattice P_zeta, the semi-analytic
+and lattice Omega_GW after reheating, and raw inflation-era tensor arrays. (3) The large-NG joins are all
+0.200 wide; anchor phi = 3.5, dphi/dN = -0.113137, 7 e-folds before N_in, V(3.5) = 3.17675e-9 in every row;
+512^3, L = 10/m, k_IR = 0.159 k_ref. (4) Track E's reconstruction agrees with the package's tree-level spectra
+to 1.0013-1.0028 (Case I) and 0.978-1.083 (large NG) over [0.3, 3] k_peak; E's fitted width 0.2069 is 3.5
+per cent wider than the paper's and absorbs E's other differences (anchor, eps, V, Delta N).
+
+**Own defects and failed predictions.** A4 (I expected no inputs; the background tables give them). B5 (the
+inflation-era arrays with the code paper's formula sit about 1e7 above the appendix figure: the figure's
+normalisation is not in the package; the raw values passed to E are flagged as unusable for amplitude).
+The eta_H used for the joins comes from finite differences of dphi/dN at 0.01 e-fold spacing (20 points per
+width); the H(N) route was computed but not compared in the fit (JUDGEMENT: both agree by the figure).
+
+**What a second reader should check first.** (a) That `-3` in the file names is log10 of the tree-level
+peak (the notebook's legend loop and the -3 peak at 0.995e-3 say so). (b) The notebook's k alignment (peak
+ratio of the 1e-4 run) against the physical k_ref (1.9 and 4.2 per cent apart) before E compares lattice k.
+(c) The appendix normalisation: the factor between spectraGW.dat and the figure.
+
+**Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
