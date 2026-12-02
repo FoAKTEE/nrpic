@@ -4488,3 +4488,35 @@ KR outcome (06:46 -> 06:45).
 Card time: none started or queued. Processors: one core at a time. No local run open at close.
 The development copy `scratch/core/tmp/keep_rst/` (dev1, dev_old, mut1, mut2) stays; it is not
 evidence (the registered run is).
+
+## Batch 58 (2026-12-02), session core-lead-58: the second test of decision 0068 item 3
+
+### Prediction K3R2 (06:52Z), before the run: the second rounding realisation and the four criteria of decision 0068 item 3
+
+Run K3R2: K3P2's command (core-20261202-054234-383dbc3) with `time/cfl_number=0.24999999999975`
+(0.25 (1 - 1e-12), the other way from K3R), the branch processor build
+`scratch/core/exe/core_multi-field/athena_cpu`, one core, to tlim 1.55 (second dump at the
+first cycle past t = 1.5, which was t = 1.52171 in K3P2 and the card; K3R's fell at
+1.5217089415841). Quantities per field I = 1, 2 and shell s (all 214 shells), as K3R's judge
+builds them: dC = e_C - e_P (card q0145 minus K3P2), dR = e_R - e_P (K3R minus K3P2),
+dR' = e_R' - e_P (K3R2 minus K3P2). The criteria, exactly as 0068 item 3 writes them:
+(i) median |dC| <= 3 median |dR'|; (ii) max |dC| <= 3 max(max |dR|, max |dR'|); (iii) card
+minus processor per mode below 1e-8 of the rms over all shells (I evaluate both readings: the
+shell rms D_s of the earlier rule [2], and the stricter largest single mode |Q_C - Q_P| over
+the rms of Q_P over all modes; it holds only if both are below 1e-8); (iv) in the shells
+|n| <= 6 (31 shells) max |dC| < 1e-7.
+What is already fixed by data in hand (run core-20261202-064220-2d87ae6's k3r.json): median
+|dC| = 1.39e-6 (Q_1), 5.39e-7 (Q_2) over the 214 shells; median |dR| = 1.89e-6, 4.54e-7;
+max |dC| = 2.66e-4, 6.84e-5 against max |dR| = 8.58e-4, 8.62e-5, so (ii) already holds
+whatever K3R2 gives (3 x 8.58e-4 and 3 x 8.62e-5 exceed them); (iii) depends on C and P only,
+D_s max 2.45e-9, 6.9e-10 (the single-mode reading not yet computed; I expect it at most a few
+times larger, below 1e-8); (iv) depends on C and P only: max |dC| at |n| <= 6 is 5.66e-9 and
+4.13e-9, below 1e-7.
+Prediction: all four hold for both fields. Point numbers: median |dR'| within a factor two of
+median |dR| (1.0e-6 to 3.8e-6 for Q_1, 2.3e-7 to 9.1e-7 for Q_2), so the ratio median |dC| /
+median |dR'| between 0.4 and 1.5, far from 3; max |dR'| of the order of max |dR| (1e-4 to 2e-3
+for Q_1). The new realisation's dump time is 1.52171 to within 1e-11.
+Refuted if: (i) fails for either field (median |dR'| below 4.6e-7 for Q_1 or 1.8e-7 for Q_2,
+i.e. the second realisation much quieter than the first); or the single-mode reading of (iii)
+reaches 1e-8; or K3R2 does not reach its second dump, or that dump falls at another cycle
+(then the comparison is not like for like and I record it so before judging).
