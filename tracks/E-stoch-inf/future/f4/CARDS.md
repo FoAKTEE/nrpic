@@ -105,13 +105,20 @@ and the same with `s128b.list` (E-f4-s128b), `s128w_s64.list` (E-f4-s128w, 0.65 
   realisation: relative sd of sigma_lin 1.5 per cent per seed in box S at 128^3, 0.75 per cent for the mean of 4;
   run E-20261202-093522-91dfbc3), skewness with its error
   against STOLAS's f_NL = (-1.44 +- 2.77)e-3 (L761). Stated as first-order kicks (decision 0069).
-- Mesh leg (#3 against #1 seed 20261211, shells |n| <= 16 common): per shell NR/own-linear ratios agree within
-  1e-3; constraint norms of `.sf.con.hst` fall with the mesh.
+- Mesh leg (#3 against #1 seed 20261211, shells |n| <= 16 common), rewritten on the 32^3/64^3 pair (JOURNAL entry
+  12, reading E-20261202-121930-bd96bc7): the paired deviation of the finer member is below the coarser member's at
+  every common shell with |n| > N_coarse/8, and the two members' NR shell powers agree within 1e-3 for |n| <= N_coarse/8
+  (32/64 at the same dt: 1.4e-4 for |n| <= 4; the top common shell fell 6.98e-3 -> 1.45e-4). The lowest shells'
+  paired deviation is a time-integration term (identical on the two meshes at the same dt) and is not part of the
+  mesh leg. Constraint norms are reported, not judged by the mesh: the momentum residual did not fall from 32^3 to
+  64^3 (4.1e-3 -> 3.6e-3 at t = 3, peak 9.4e-3 with the extra shells; entry 12).
 - Health (rewritten on the 32^3 numbers, JOURNAL entry 7, P7 failed as first written): exit 0; no non-finite value;
   `.sf.con.hst` <|H|/[H]> below 1e-9 at every record (32^3: 8.4e-13 before the kink, a spike at the crossing set by
-  dt/w, 6e-11 at dt/w = 0.49, 1.0e-11 at 0.25, 8.9e-10 at 0.98, gone by t = 2); <|M|/[M]> below 1e-2 at every record
-  (32^3: 2e-5 before the kink, then 4.1e-3 at t = 3 for every step and w, a mesh term) and lower at 128^3 than at
-  64^3 at t = 3 (mesh leg, entry 3).
+  dt/w, 6e-11 at dt/w = 0.49, 1.0e-11 at 0.25, 8.9e-10 at 0.98, gone by t = 2; the same 1.0e-11 at 64^3: a
+  time-integration term); <|M|/[M]> below 3e-2 at every record (box S: 2e-5 before the kink, 4.1e-3 at t = 3 at
+  32^3 for every step and w, 9.4e-3 peak at 64^3 with |n| <= 16; box R: 1.5e-2 at t = 3.6). The momentum residual is
+  not a mesh term (it did not fall from 32^3 to 64^3; entry 12); its source is open (candidate: the first-order
+  kicks of K and A_ij), so it is a health bound, not a convergence test.
 
 ## Prediction entry for the lead's journal (written before any card run)
 

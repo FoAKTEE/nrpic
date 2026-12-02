@@ -28,7 +28,8 @@ computed in a named run; [BACKGROUND]; [JUDGEMENT]; [TO VERIFY].
 | `scripts/run_list.sh` | runs a list of decks on the release processor build (key v12) or its threaded build (key omp) |
 | `scripts/f4_read.py` | reading of the runs: R^NR per injected mode (the extraction of repro/figs dumppass.py), paired leg against the realisation's own linear field, lockstep against f4ref, background, constraints, step and smoothing pairs; figures `fig_f4_paired`, `fig_f4_ref`, `fig_f4_step`, `fig_f4_con` |
 | `scripts/f4_zeta.py` | F4-c pipeline: delta-N map of zeta per cell to STOLAS's end surface with a vectorised twin of the code's table potential (checked against f4ref at five phi), sigma against the realisation's own linear sigma (lockstep and frozen), power outside the injected modes, skewness; figure `fig_f4_zeta` |
-| `scripts/run_analysis.sh` | the registered reading: f4_read then f4_zeta over the processor runs |
+| `scripts/run_analysis.sh` | the registered reading: f4_read then f4_zeta over the processor runs (`F4_NAMES=a,b` for a subset) |
+| `scripts/sens.py` | conditioning of the late power with respect to the mode's state near the kink (route 3), boxes R and S; figure `fig_f4_sens` |
 | `scripts/figstyle.py` | copy of `python/nrpic/figstyle.py` |
 | `inputs/` | tables `table_w0p01.txt`, `table_w0p02.txt` (box S; written before tables were named by box), `table_R_w0p02.txt` (box R); mode files `modes_<box>_<w>_n<nmax2>.txt`; decks `S32_*`, `R32_w02_c05` (ran on box S's table: invalid as a test, JOURNAL entry 6), `R32b_*` (box R table), `S64_w02_c05`, with their `.json` (background numbers); lists `smoke.list`, `proc32.list`, `one_<name>.list` |
 | `inputs/cards/` | the card decks of `CARDS.md`, their tables, mode files and batch lists |
@@ -110,8 +111,13 @@ E-20261202-104948-88f5d6a (cfl 0.025), to t = 6; conditioning run E-20261202-112
   k-independent velocity error of about 1e-4 R [JUDGEMENT on the reading]. Its source is not identified.
 - t = 6 is not the frozen state in box R (route 3: the power is still 16-29 per cent below its N* + 12 value; at
   N* + 8.5 within 2e-4): the card decks of box R stop at 8.5.
-- Not done here: 64^3 on processors (2.7 s per cycle at 32^3, so about 6 hours per 64^3 run on one thread); the
-  64^3 member is a card entry (CARDS.md entry 3).
+- 64^3 member S64_w02_c05 (box S, |n| <= 16, dt of S32_w02_c025; threaded processor build, 5 threads, 3447 s; run
+  E-20261202-112149-a4a07f1, reading E-20261202-121930-bd96bc7, JOURNAL entries 9, 12): the paired deviation at the
+  32^3 top shell falls 6.98e-3 -> 1.45e-4 (x48); the new top shell |n|^2 = 256 has 7.6e-3; the three lowest shells
+  carry the same deviation on both meshes (-2.8e-4, -1.0e-4, +2.2e-4: a time-integration term of the shell crossing
+  the window at the kink, dependent on dt and w); lockstep within 1.8e-7; Hamiltonian spike 1.01e-11 on both meshes;
+  momentum residual not reduced (3.6e-3 against 4.1e-3 at t = 3; peak 9.4e-3): not a mesh term, source open.
+  The threaded build is run here as scouting (core: run in no test); 64^3 runs on one thread would take about 6 h.
 
 ## 5. How to rerun
 
@@ -125,6 +131,9 @@ From the worktree root, with the worktree's venv:
     harness/bin/nrpic-run submit ... --cores 5 -- bash -c 'MAXJ=5 bash tracks/E-stoch-inf/future/f4/scripts/run_list.sh \
       tracks/E-stoch-inf/future/f4/inputs/proc32.list'
     harness/bin/nrpic-run submit ... --cores 1 -- bash tracks/E-stoch-inf/future/f4/scripts/run_analysis.sh
+
+    harness/bin/nrpic-run submit ... --cores 1 -- bash -c 'OMP_NUM_THREADS=1 python3 \
+      tracks/E-stoch-inf/future/f4/scripts/sens.py "$NRPIC_RUN_DIR"'
 
 (`run_analysis.sh` names the run directories; `f4_read.py --run DIR1,DIR2,... --names ... --decks
 S32_w01_c025:S32_w01_c025b --out OUT` and `f4_zeta.py` with the same arguments, `--dump-index i` for another dump.)
