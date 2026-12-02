@@ -1,0 +1,126 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "E-20261202-124925-ab2a243",
+  "track": "E-stoch-inf",
+  "gate": "G3",
+  "kind": "scouting",
+  "purpose": "kick2/dn_pairs P32: 32^3 G3 inflection deck (band |n|<=8), 8 seeds x signs +-1 x noise_kick_consistent on/absent on core_kick-order2b/athena_cpu, dumps at N*+0..10 (5); JOURNAL entry 1 D1-D8",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "env",
+    "MAXJ=6",
+    "bash",
+    "tracks/E-stoch-inf/kick2/dn_pairs/scripts/run_list.sh",
+    "tracks/E-stoch-inf/kick2/dn_pairs/inputs/pairs32.list",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "ab2a243462bd45f8c8aa17276d6d91e8bafbbd22",
+    "branch": "track/E-stoch-inf",
+    "dirty": false,
+    "package": [
+      "tracks/E-stoch-inf/kick2/dn_pairs"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "356f8a1dd961d0a695555b73263ae9915941ce67",
+    "worktree": "wt/E-stoch-inf"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/E-stoch-inf/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/E-stoch-inf/kick2/dn_pairs/inputs/pairs32.list",
+      "role": "input",
+      "sha256": "064064acd9e5a28dfc99c4d41cef2ff9d305e94df77058149628fac4d4309fef",
+      "bytes": 14251,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/kick2/dn_pairs/inputs/usr_prod_k2.athinput",
+      "role": "input",
+      "sha256": "138229bb2e4899ab82db2390201245829fd85c0c8d82258271815f61aef96876",
+      "bytes": 3298,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/g2prod/inputs/usr_prod.athinput",
+      "role": "input",
+      "sha256": "ce4a60f2b12a836c4d1be0b6ee4f5b109d73045093ace0303d824583851ebebf",
+      "bytes": 2890,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/usr/inputs/modes_usr_n64.txt",
+      "role": "input",
+      "sha256": "55ebcb786fc231bf196a872e6633c41a4a4c9821b9ceaef286c5c919f7c9b57f",
+      "bytes": 5881,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/kick2/dn_pairs/scripts/run_list.sh",
+      "role": "argv",
+      "sha256": "34780474cf2b4137d6705dba386aa8d927effaae0df95dc68b2b9ebce40a27f7",
+      "bytes": 1145,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 6,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/E-stoch-inf/E-20261202-124925-ab2a243",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T12:49:25Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 120.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 13.1547,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 614,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
