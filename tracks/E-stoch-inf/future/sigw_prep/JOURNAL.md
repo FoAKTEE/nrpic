@@ -158,3 +158,46 @@ Predictions for the processor runs (32^3, release `.work/build_cpu_v12`, Courant
   joins dominate the growth). Refuted: no w in [0.02, 0.5], or a slope off by more than 20 per cent.
 - The second run (both rows, same script, Case I recomputed with the corrected mode files) supersedes the Case I
   numbers of the first; where the two agree to the digits given, the first is not quoted.
+
+## Entry 4 (2026-12-02 11:30 PST): outcomes of the reconstruction (run E-20261202-185017-0407700) and of the Case I members
+
+Reconstruction, both rows at P_tree^max = 1e-3 (run E-20261202-185017-0407700, `results/reconstruct.json`, figures
+`fig/fig_spectra.png`, `fig/fig_background.png`, `fig/fig_row_potential.png`, looked at). The Case I numbers equal those
+of the failed first run E-20261202-183137-1aae4b0 to every digit printed; the first run is not quoted.
+
+| Prediction | Measured | Verdict |
+|---|---|---|
+| P1 exact V(phi) returns eta(N) to 1e-7 | max |d eta| 1.8e-11 (Case I), 6.5e-11 (large NG) | HOLDS |
+| P2 table (20 nodes per narrowest join) within 1e-3 | 7.4e-7 at N = 1.80 (Case I, end-of-USR join; h = 6.76e-6, 8496 nodes); 7.0e-5 at N = 0.61 (large NG, h = 1.25e-5, 16004 nodes); 2h gives 5.9e-6 and 5.3e-4 | HOLDS |
+| P3 a D in (10, 70) gives the peak 1e-3 with U's anchor | no root in [0.5, 80] for Case I: log10(P_max/1e-3) = -0.084 at D = 0.5, -0.0026 at D = 2 (largest), -0.22 at D = 20, -2.9 at D = 80 | FAILS as written. Taken (entry 2): D = 2 and V_CMB x 1.005931 (Case I); large NG: V_CMB as printed, width fitted |
+| P4 row slope within 5 % (Case I 0.29, large NG 0.088) | Case I: fitted 0.2895, intercept 2.598 (row 2.6, 0.29; growth law 0.2878); peaks at the row's Delta N for 1e-4 ... 1: within 0.0037, 0, 0.0027, 0.0083, 0.015 dex. Large NG (width fitted at 1e-3 only): 0.0877, intercept 0.859 (row 0.86, 0.088; growth law 0.0886); within 0.0018 ... 0.017 dex | HOLDS for both |
+| P5 Case I UV slope -1.0 +- 0.15 | mean -0.996 over 2-20 k_peak | HOLDS |
+| P5 large NG -10 +- 1.5 just above the peak, then a plateau | mean -11.1 over 1.5-4 k_peak; slope -0.03 above 60 k_ref (P(100)/P(40) = 0.987) | HOLDS |
+| P5 IR: steepest log-slope after the dip between 3 and 4, at most 4.2 | 4.37 at 0.21 k_ref (Case I), 4.44 at 0.28 k_ref (large NG), both at about 3 k_dip, the low end of the window measured | FAILS as written (above 4.2; B:L111 bounds 4 "once transients have died down"; whether 3 k_dip is still a transient is not tested) |
+| P6 halving h moves the peak < 1e-4 | 1.2e-7 (Case I), 2.9e-7 (large NG); table vs model at the same time 8.8e-8, 2e-7 | HOLDS |
+| P7 halving/doubling the width moves the peak < x2 | Case I: w = 0.25 gives x 5.18, w = 1.0 gives / 8.3 (peak moves to 22 k_ref); large NG (w = 0.207): w/2 x 8.8, 2w / 60 | FAILS (strongly). The width is not a detail: the row's Delta N fixes the peak only together with the width |
+| entry 3, large NG: w_fit in (0.05, 0.25); slope within 10 %; > x10 each way | w = 0.2069; slope 0.0877; x 8.8 and / 60 | first two HOLD; the last FAILS for halving (8.8 < 10) |
+
+Further numbers (same run): Case I peak at 4.252 k_ref, large NG at 4.187 k_ref; code units of both decks: H* =
+3.279e-5 (Case I) and 3.269e-5 (large NG) Planck, eps* = 6.05e-3, k_ref = 7.311 and 7.304 a*H*, L = 3.906 and 3.910,
+tlim = t(N = 5) = 7.067 and 7.131, V0 = 0.119125 (both). An anchor 40 e-folds before N_in (V rescaled to the same
+peak) changes the Case I spectrum by at most 1.4 per cent inside the 256^3 band (0.22-28 k_ref; 19 per cent near the
+dip at 0.07 k_ref, outside every box) but the large-NG spectrum by up to 42 per cent inside the band: for that row
+the anchor distance is a second free choice that matters (stage IV has eps of order 1e-2, not small).
+
+Correction of entry 3: the first run's Case I mode files carried R scaled by c^(3/4) (H* of the rescaled background,
+R of the printed one), so P_max = 0.9941e-3 x 1.005931^(3/2) = 1.0030e-3, not 0.9941e-3; the new files are smaller
+in R by c^(-1/4) = 0.99852 (checked file against file). The Case I processor members (run E-20261202-184742-b4e0032)
+used the old files; no test below depends on the 0.3 per cent.
+
+Case I members at 32^3 (run E-20261202-184742-b4e0032, release v12 and core_defects, 9-10 min each), read by run
+E-20261202-191809-5d19000 (`fig_pairs.png`, `fig_constraints.png`, `fig_bg_runs.png`, looked at):
+
+| Prediction | Measured | Verdict |
+|---|---|---|
+| B1 eta from the homogeneous run within 1e-3 (1e-2 at the end-of-USR join) | max |d eta| 1.74e-5 at N = 1.81 (release and repaired build alike) | HOLDS |
+| B2 release against repaired table build: <Pi> within 1e-8 relative | 3.8e-11 relative in <Pi>, 8.0e-13 in <phi> over 233 records | HOLDS |
+| Q1 paired ratio within 3e-2 for |n| <= 4, 0.15 for |n|^2 <= 56 | F6: within 4.0e-3 on |n|^2 <= 56 at every dump after t = 0 (t = 0: 1.4e-12); kicked: within 1.5e-3 | HOLDS |
+| Q1 top shells (not predicted) | F6: the paired ratio rises to 4.98 at k ~ 22 (code units), just above the slice window at 19.3, where W0 ~ 1e-2 and the slice momentum is W0' R; kicked: within 5.4e-2 on every shell | recorded |
+| Q2 constraints below 5e-2 | <|H|/[H]> <= 5.1e-7 (F6), 4.6e-9 (kicked); <|M|/[M]> peaks at 0.351 (F6) and 0.040 (kicked) at t ~ 3.8 (N ~ 1.8, the end-of-USR join), then falls to 2e-3 and 4e-3 | FAILS as written for F6 (momentum ratio 0.35); holds for the kicked twin. Not diagnosed: [M] contains the field-momentum term, which is smallest at the end of USR |
+| Q3 even TT above 10 x odd TT on the lower half of shells | judged in the final reading (entry 5); the first summary compared maxima over all shells, a different statistic | - |
