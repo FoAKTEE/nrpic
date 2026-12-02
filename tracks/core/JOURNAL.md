@@ -4870,3 +4870,48 @@ filter nfilter = 2 + compensation, 10^4 particles, three cycles, `.work/build_cp
 - FF-U (one level): |int_E_filtered/int_E - 1| below 1e-13 at every cycle.
 - FF-S (two static levels): the same ratio between 1e-7 and 1e-3, at least 1e4 times FF-U.
 Refuted (L not the cause) if FF-S is within a factor 100 of FF-U.
+
+### Outcomes TT2-U, FD-0 to FD-8, FF (14:32Z)
+
+- **TT2-U HELD**: 30 of 30 checks on the merged tree (run core-20261202-141530-f0cdc55, `fig_tt2_unit.png`
+  looked at: closed form and integrator coincide, fourth order, remainder ~ eps^2).
+- Flat-potential defect, reading core-20261202-143102-78ab806 of runs core-20261202-141626-43940a3 (v12:
+  Z0, Z2, Z3, Z4, K0), -142003-a111710 (v12: Z1, K1 with v_offset in the deck; the first Z1/K1 were
+  refused: a fresh start refuses a key the deck lacks), -141821-e29ec70 (no-contraction build: Z0, K0),
+  -141628-d94cfb0 (v11, v10, v07: Z0). Measure: residual of each step against one RK4 step of the free
+  decay with the row's own K and lapse (`flat_read.py`); `fig_flat_defect.png` looked at.
+  - **FD-0 HELD**: v12 Z0 rms step residual of <Pi> 1.11e-10 (max 2.39e-10), sign change at t = 0.2356,
+    Pi(1)/free = -1.18; E's D3 numbers (+7.55e-11 at 0.236) reproduced.
+  - **FD-1 HELD**: zero table + `v_offset = V0`: rms residual 1.46e-22, Pi(1)/free = 1.0000003 (the 3e-7 is
+    my reader's trapezoid of K, the same in every clean case). No sign change.
+  - **FD-5 HELD (deciding)**: the release source built with `-ffp-contract=off` (only flag that differs from
+    `.work/build_cpu_v12`; `scratch/core/build_b64_nofma`) on the Z0 deck: rms residual 1.46e-22, identical
+    to Z1. CAUSE NAMED (both runs could have failed): the compiler contracts the Hermite derivative of
+    `SfPotentialEval` into a fused multiply-add, so the products (6t^2-6t) f0 and (6t-6t^2) f1 of two equal
+    node values 0.119 no longer cancel; dv = (rounding of a f0)/h with h = 4.49e-10 is a few 1e-9, of either
+    sign, a new value at every stage. GCC's default for C++ is `-ffp-contract=fast`, the build is
+    `-march=icelake-server`; [JUDGEMENT] nvcc's default `--fmad=true` does the same on the cards.
+  - **FD-2 HELD** in range: every 10th node: rms 3.95e-12, 28 times smaller (predicted about 10, 3 to 30).
+  - **FD-3 FAILED as written**: half the step gives rms 1.04e-10 per step, 0.93 of Z0 (predicted 0.3 to 0.8):
+    the kick per step does not scale with the step; sign change at t = 0.53, Pi(1)/free = -12.5. Why the
+    per-step size is step-independent is not found [TO VERIFY]; noted because Track E's F4 velocity error
+    also falls only by 1.36 at half the step.
+  - **FD-4 HELD**: Pi0 x 100: rms 1.61e-10 (1.45 of Z0), no sign change, Pi(1)/free = 0.895.
+  - **FD-6 HELD in the function, NOT in the caller**: v12 K0 under gdb: SIGSEGV in
+    `scalarfield::SfPotentialEval` (table branch), `scalar_field.hpp` line 109 `tab(0,n)`, phi = -nan,
+    called from `ScalarField::NoiseBackground` <- `NoiseModeRHS` <- `NoiseStage` (stage 4) <- `CalcRHS_`
+    (`scalar_field.cpp` 312): the HOST lockstep background phi_b became NaN, not a mesh cell (I predicted
+    the mesh kernel or the source assembly). For NaN both `s <= 0` and `s >= smax` are false and
+    `static_cast<int>(NaN)` is INT_MIN on x86. The guard tests Z4c fields and deposited sources after a
+    cycle; it never sees the lockstep vector, which is integrated on the host inside the stage.
+  - **FD-7 HELD**: kicks on with the zero table (v12, K1) and with the no-contraction build (K0): finite to
+    t = 1, residual 2.5e-22; with the release table the box blows up from t = 0.45 and faults at t = 0.75.
+  - **FD-8 HELD**: v11, v10 and v07 give the bytes of v12's Z0 history numbers (identical rms, flip time,
+    end value): every release with the table potential (scalar field since 2026-11-15) has it.
+  - The run wrappers of -141626, -141821 and -141732 report exit 2: I edited their scripts while they ran
+    (bash reads a script as it goes; "syntax error near `}'" after the last case). Every case had ended
+    (rc.txt); kept as a trap in HANDOFF.
+- **FF HELD** (run core-20261202-141944-8243fba, reading -142122-501c734, `fig_filter_faces.png` looked at):
+  one level |int E_filt / int E - 1| <= 1.07e-14 at every cycle; two static levels 6.5e-4, 4.2e-4, 1.6e-4,
+  1.4e-4 at cycles 0 to 3 (flat space: the metric weight cannot act). Candidate L named as a cause: the
+  source filter is not conservative at level faces.

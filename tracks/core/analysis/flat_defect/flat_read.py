@@ -135,7 +135,8 @@ def main():
             continue
         tt, pp, free, r = ser['box']
         lab = k.split('/')[-1]
-        ax[0].plot(tt, pp / abs(free[0]), lw=1.2, label=lab)
+        if np.max(np.abs(pp / abs(free[0]))) < 10:   # blown-up runs (kicks on) only in panel (b)
+            ax[0].plot(tt, pp / abs(free[0]), lw=1.2, label=lab)
         ax[1].semilogy(tt[1:], np.maximum(np.abs(r), 1e-30), lw=1.0, label=lab)
     tt = np.linspace(0, 1, 200)
     ax[0].plot(tt, -np.exp(-3 * tt), 'k:', lw=1.5, label='free decay')
