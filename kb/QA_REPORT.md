@@ -1,6 +1,6 @@
 # Quality report of the knowledge base (brief 12.9)
 
-Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T18:20:10Z from `/data/haiyangw/nrpic/kb-data/db/kb.sqlite` (db/current: `kb-20261202-0d96057.sqlite`). Ids, counts and our own wording only; no paper text.
+Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T20:17:45Z from `/data/haiyangw/nrpic/kb-data/db/kb.sqlite` (db/current: `kb-20261202-3a107e1.sqlite`). Ids, counts and our own wording only; no paper text.
 
 ## C1. Counts against the manifests
 
@@ -211,12 +211,12 @@ Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T18:20:10Z from `/data
 
 ## C9. The claims layer (K8)
 
-- 1026 claims on 158 papers; labels: abstract 10, background 8, fulltext 749, judgement 93, refuted 130, to_verify 36; statuses: checked 529, located 279, partial 12, refuted 35, superseded 88, unlocated 76, withdrawn 7.
-- Locators 1445, resolved 1445; claims with a chunk 698; labels set by a person 750.
-- By track (status counts): A-emd-pbh: checked 96, located 71, superseded 13, unlocated 1; B-emd-gw: checked 42, located 18, partial 1, superseded 13, unlocated 9, withdrawn 2; C-sidm: checked 71, located 35, partial 4, superseded 16, unlocated 1; D-bh-dress: checked 43, located 41, partial 4, superseded 7, unlocated 9; E-stoch-inf: checked 71, located 6, partial 1, superseded 3, unlocated 8; F-hills: checked 76, located 8, partial 1, superseded 9, unlocated 3; brief: checked 49, located 12, partial 1, refuted 11, superseded 9, unlocated 38, withdrawn 3; core: checked 73, located 73, superseded 18, unlocated 6, withdrawn 2; kb: checked 8, located 15, refuted 24, unlocated 1.
+- 1031 claims on 159 papers; labels: abstract 10, background 8, fulltext 754, judgement 93, refuted 130, to_verify 36; statuses: checked 534, located 279, partial 12, refuted 35, superseded 88, unlocated 76, withdrawn 7.
+- Locators 1461, resolved 1461; claims with a chunk 698; labels set by a person 755.
+- By track (status counts): A-emd-pbh: checked 96, located 71, superseded 13, unlocated 1; B-emd-gw: checked 42, located 18, partial 1, superseded 13, unlocated 9, withdrawn 2; C-sidm: checked 71, located 35, partial 4, superseded 16, unlocated 1; D-bh-dress: checked 43, located 41, partial 4, superseded 7, unlocated 9; E-stoch-inf: checked 76, located 6, partial 1, superseded 3, unlocated 8; F-hills: checked 76, located 8, partial 1, superseded 9, unlocated 3; brief: checked 49, located 12, partial 1, refuted 11, superseded 9, unlocated 38, withdrawn 3; core: checked 73, located 73, superseded 18, unlocated 6, withdrawn 2; kb: checked 8, located 15, refuted 24, unlocated 1.
 
 ## C10. References of the verification suite (CHARTER section 10)
 
 - 27 arXiv ids in the section; ingested 27; missing: none.
 
-Run time 229.9 s.
+Run time 232.9 s.
