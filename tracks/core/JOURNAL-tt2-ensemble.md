@@ -353,3 +353,23 @@ seed of the deck), not yet run: both members exit 0 with the three kicks off; th
 TT part at seven wave vectors |q|^2 <= 4 agrees with the synthesis from the pair
 responses, d <= 1e-2 at every dump from t = 0.4 [d > 5e-2; a refusal of the deck by the
 code].
+
+## Entry 4 (10:44): the number R5 is compared with, before the reference runs on an F6 deck
+
+Run core-20261202-184259-f345b9c (`r5_predict.py`; the discrete emission integral of
+entry 3 over the mode set |n|^2 <= 225 of 32 cells, both windows): shell-1 power with
+the window at |n| = 12 over that with the window at 6: **9.74** with the mesh's symbols,
+11.00 with continuum symbols; shells 2, 3, 4 (one wave vector each): 9.24, 2.88, 8.50.
+My expectation of entry 3 ("well below 8") is contradicted by my own calculation before
+any reference ran: the window at 6 with sharpness 1.26 is a soft power law, W = 1/(1 +
+(k/k_w)^2.5), that already removes power below k_w, and most modes at |n| = 12 lie off the
+axes, where the first difference is 0.97 of k, not 0.59. On record as a wrong estimate.
+PREDICTION R5: the ensemble-mean reference on `problems/scalar/f6_scalar.athinput` (32
+cells, kicks off) at t = 4 (shell 1 at q/(aH) = 0.05, frozen) gives a shell-1 power ratio
+between the two windows of 9.7, held within 15 per cent (8.3 to 11.2) for the code's
+gauge, the flat gauge and "dec" alike; refuted outside 25 per cent (7.3 to 12.7). The
+estimate leaves out the metric terms (eps1 = 0.005), the W' part of the slice, the
+departure of the mode functions from massless de Sitter ones and the time stepping.
+Shell 3 at 2.9 against 9.2 and 8.5 on its neighbours is a feature I cannot explain
+before the run: if the reference gives about 9 there, the estimate is wrong for the body
+diagonal; if it gives about 3, it is a property of the lattice sum.
