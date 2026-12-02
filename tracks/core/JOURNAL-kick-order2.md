@@ -1,0 +1,133 @@
+# JOURNAL of the source item kick-order2 (core, batch 56)
+
+Branch `core/kick-order2` (worktree `wt/core-s7`), from main 9b2798c76 merged with
+`origin/core/multi-field` (2bbc068b2). Task: decisions 0064 item 2(d) and 0065 items 2
+and 3: the second-order residual of the constraints left by the first-order stochastic
+kicks and the first-order initial slice. Deliverable: `tracks/core/interfaces/
+kick_second_order.md`, the reference `python/nrpic/sf_kick2.py`, the analysis scripts in
+`tracks/core/analysis/kick_order2/`.
+
+## Entry 0 (2026-12-01 21:34 to 22:10 PST): what was read, the derivation in short, predictions
+
+Read: CLAUDE.md; CHARTER to "Owners"; brief 493-553, 688-706, 834-860; decisions 0010,
+0064, 0065; Track E's post `20261202T000626Z__to-core__measured-momentum-field-u32to.md`,
+`stage/G2T/verifier/VERIFIER.md` and `stage/G2T/GATE_REVIEW.md` (through git);
+`noise_tensor.md`; the source `scalar_field_noise.cpp` (Kick), `scalar_field_noise_tensor.cpp`
+(NoiseTensorKick, NoiseTensorSlice, NoiseTensorGamma), `z4c_calcrhs.cpp:440-700` (the
+right-hand sides), `z4c_adm.cpp:252-528` (ADMConstraints: what Mx, My, Mz of a dump are);
+the papers at `kb-data/raw/arxiv/2512.14649/v2/src/PRD_v2.tex:375-395` and
+`kb-data/raw/arxiv/2401.08530/v2/src/Stochastic_Inflation.tex:575-584, 672-692, 734-782`.
+
+What the papers say [VERIFIED at the lines]: the sources are built from the linearised
+equations, "Our approach for defining these stochastic source terms satisfies the
+constraints at first order in perturbation theory by construction" (PRD_v2.tex:389) and
+the initial-value picture holds "here up to O(S_R^2)" (Stochastic_Inflation.tex:682). So a
+residual of second order is what the formalism leaves; neither paper gives it.
+
+Honest statement of what I had seen before predicting: the verifier's and the review's
+numbers (0.254 to 0.271, no mesh or step dependence, "rises to t ~ 2 and decays", q =
+0.394 at t = 0), and, while finding out which variables a dump holds, the box rms of M of
+each of the 21 dumps of U32TO (4.6e-12 at t = 0, 4.8e-11 at t = 2.01, 1.2e-13 at t = 5.01).
+I had not compared any field cell by cell, and the reference did not exist.
+
+### Derivation in short (every step: `interfaces/kick_second_order.md`)
+
+Code variables: chi = (det gamma)^(-1/3), gt_ij = chi gamma_ij, At_ij = chi (K_ij -
+gamma_ij K/3), K = Khat + 2 Theta, Lam^i = Gam^i - Gamtd^i (Gamtd^i = -D_j gt^ij). The
+decks: alpha = 1, beta = 0, damp_kappa1 = damp_kappa2 = 0, no dissipation. D_a is the
+centred first difference of the mesh (6th order, nghost = 4).
+
+(1) The diagnostic `Z4c::ADMConstraints` computes the covariant M_a = D^c K_ac - D_a K -
+8 pi S_a from the physical metric and K_ab with first differences. Expanded to second
+order for a slice whose first-order part is a tensor field (gt = delta + H + ..., At =
+a + ..., chi, K, phi, Pi uniform at first order; H, a transverse to the stencil vector and
+trace-free):
+
+    M_a = Q_a[H, a] + D_c A2TF_ac - (2/3) D_a K2 - 8 pi S2_a,
+    Q_a[H, a] = -H_cd D_d a_ac + H_bc D_a a_bc + (1/2) a_bc D_a H_bc - (2/3) D_a (H_bc a_bc)
+
+(continuum: -H_cd d_d a_ac - (1/2) a_bc d_a H_bc + (1/3) d_a (H_bc a_bc)); A2TF, K2, S2 the
+second-order parts of At (trace-free), K and the momentum density. The (1/3) delta_ij
+H_kl a_kl in At comes from the algebraic constraint gt^ij At_ij = 0.
+
+(2) Initial slice (tensor part): `NoiseTensorSlice` sets gt = (delta + H) det^(-1/3), At =
+a - (1/3) gt (gt^kl a_kl), nothing else. So A2TF = K2 = S2 = 0 and M_a(t = 0) = Q_a[H(0),
+a(0)], H = field of W h, a = -(1/2) field of (W h)'.
+
+(3) Kick: d_t At_ij += s_ij, s = -(1/2) alpha_b T^h (transverse and trace-free with delta);
+the trace with gt is removed by the algebraic projection of Z4c. Every other term of the
+right-hand sides is Einstein's (Z4c), which propagates the constraints homogeneously. So
+the kick is a source of the constraint subsystem: J_a = Q_a[H, s], J_H = -2 a_ij s_ij.
+
+(4) Constraint subsystem of this Z4c linearised about the Friedmann background (alpha =
+1, beta = 0; K_b = -3 H_b, chi_b = a^-2; derived from the right-hand sides of
+`z4c_calcrhs.cpp`, with momentum and energy conservation of the field):
+
+    d_t H     = -2 chi_b D_a M_a + 2 K_b H + (4/3) K_b chi_b D_a Lam_a - 4 K_b k1 (1 + k2) Theta + J_H
+    d_t M_a   = -(1/2) D_a H + K_b M_a + (chi_b/2)(D.D Lam_a - D_a D_b Lam_b) + 2 k1 (1 + k2) D_a Theta + J_a
+    d_t Theta = (1/2) H + (chi_b/2) D_a Lam_a - k1 (2 + k2) Theta
+    d_t Lam_a = 2 M_a + 2 D_a Theta - 2 k1 Lam_a
+
+(k1, k2 = damp_kappa1, damp_kappa2; zero in the decks). Start: Theta = Lam = 0, M_a of
+(2), H = the second-order (even) part of the Hamiltonian constraint of the slice.
+
+(5) Consequences for (b), with k1 = 0: a transverse mode obeys the damped wave equation
+of a massless field, Lam'' + 3 H_b Lam' + (q/a)^2 Lam = 2 J: M = Lam'/2 falls as a^-3
+(homogeneous part) and then as a^-2 (driven by the frozen Lam). In the longitudinal
+sector H falls as a^-6 by itself, Theta freezes at the time integral of H/2, Lam_L grows
+linearly in time (2 D Theta), and H and M_L are then driven at the rate a^-2 times t.
+So the ADM residuals decay by the expansion (a^-2 to a^-3 per e-fold: rates 1.9 to 2.9 at
+H_b = 0.95), nothing grows exponentially, and what stays is a frozen Theta and a frozen
+or linearly growing Gam^i - Gamtd^i: the violation is stored in the Z4 variables, where
+no damping acts in the decks.
+
+(6) Tensors decouple: (H, M_a, Theta, Lam_a) are scalar and vector quantities at second
+order, so on the homogeneous background they do not source the transverse-traceless part
+of gt_ij or At_ij at second order (only at third). The second-order TT field of a run is
+fixed by the quadratic terms of Einstein's equations and by the convention that the kick
+is transverse and trace-free with respect to delta_ij, not by the constraint residual.
+
+### Predictions (written before the reference was run on any dump)
+
+P1 (slice, dump 0 of U32TO, run E-20261201-211309-cf82fa8). With H, a from my own
+synthesis (mode file, keys, window; no field of the dump): M_a(dump) = Q_a[H, a] cell by
+cell: correlation >= 0.9999 and rms(pred - meas)/rms(meas) <= 3e-3 (limits: rounding of
+the diagnostic, about 1e-15 against 4.6e-12, and third-order terms of relative size 3e-6).
+Refuted: relative difference above 3e-2 or correlation below 0.999. The continuum form of
+Q (product rule applied) is predicted to be worse than the discrete form, by how much I
+do not know (the stencil does not obey the product rule; modes reach |n| = 8 on 32 cells).
+
+P2 (kicks and propagation, the ten dumps 0.54 <= t <= 5.01). M_a(x, t) from system (4)
+with the sources J of (3) built from the linear mode functions (SciPy reference, own
+synthesis) and the start values of (2): at every one of these dumps correlation >= 0.98
+and rms(pred)/rms(meas) within [0.90, 1.10]. Refuted: any correlation below 0.90 or any
+ratio outside [0.80, 1.25]. Limits I expect: the lattice symbols of the propagation (I use
+the first-difference symbol for every gradient; the code mixes first and second
+differences: a few per cent for |n| near 8), the step error of the code's first-order
+field against the SciPy mode functions (1.6e-4, `noise_tensor.md` section 7).
+P2b: the same with the sources switched off after the slice (J = 0) must fail P2 from
+t = 1 on (ratio below 0.5): otherwise the test does not distinguish slice from kicks.
+P2c: with K_b M_a as the only homogeneous term (no coupling to H, Theta, Lam) the ratio
+leaves [0.80, 1.25] at some dump: otherwise the propagation part of the derivation is not
+tested.
+
+P3 (b), a processor run that could refute (5): the deck of U32TO with damp_kappa1 = 1
+(k2 = 0). The reference with k1 = 1 gives rms M at each dump; the run must agree with it
+as in P2 (correlation >= 0.98, ratio within [0.90, 1.10] for 0.54 <= t <= 5.01), and the
+ratio rms M(k1 = 1)/rms M(k1 = 0) of the runs must equal the reference's within 10 per
+cent at each of these dumps. The reference's numbers go into entry 2 before the run.
+
+P4 (c), the second-order TT field is not touched by the residual at second order: even
+part of the TT coefficients of gt_ij (pairs noise_tensor_scale = +1, -1) of the run with
+k1 = 1 against the run with k1 = 0: relative rms difference over the modes |n|^2 <= 64,
+at each dump 0.54 <= t <= 5.01, at most 1e-3 (third order is 3e-6; the bound leaves room
+for rounding of a field of size 1e-11), while rms M differs by the factor of P3 (which
+must differ from one by more than 20 per cent at some dump, or the test is empty).
+Refuted: a relative difference above 1e-2.
+
+P5 (f), scalar kick: the same structure with J_a = -g_jk D_j s_ki - s_ki D_j g_jk -
+(3/2) s_ki D_k chi1/chi_b - (1/2) s_jk D_i g_jk + (1/3) D_i (g_kl s_kl) - (2/3) D_i (0) +
+8 pi sPi D_i phi1 and J_H = (4/3) K1 sK - 2 a_ij s_ij - 16 pi Pi1 sPi (first-order fields
+g, a, chi1, K1, phi1, Pi1; kicks s = alpha_b eps1 (delta I/3 - T), sK = -alpha_b eps1 I,
+sPi = alpha_b (Pi_b/H) I). Size: slow-roll suppressed, of order eps1 R^2. Tested only if
+time allows (it needs the first-order scalar fields at every step).
