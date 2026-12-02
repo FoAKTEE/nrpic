@@ -831,3 +831,26 @@ could fail: K2/K3 if the card's transforms round differently in a way that accum
 multiply-adds that the processor build does not use), K1's absolute bound 1e-8 if the card's
 first-order fields drift more than the v0.11 record. If any clause fails, the release line
 reads HELD FOR RULING and the difference is searched as a defect.
+
+## Entry 17 (2026-12-02 01:37 PST): R1, Q7 outcomes; publication; the card entry queued
+
+- **R1 held.** Regression of `.work/build_cpu_k2b` (option absent) against
+  `.work/build_cpu_v12`: REGRESSION PASS, 75 of 75 items identical (run
+  core-20261202-092303-b6d2e0d, 2 cores, 8.0 GB of outputs of both executables).
+- **Q7 held.** One MeshBlock against eight (both sectors, t <= 1.03, five dumps; run
+  core-20261202-090655-8f44089, read by core-20261202-091213-48985bc, figure
+  `fig_k2b_cases.png` looked at: both comparisons on the line "fraction identical = 1"):
+  with the option every field of every dump identical (5 of 5 dumps, largest difference
+  0), the `.modes` and `.tmodes` files identical (10 of 10); without the option the same.
+  The record files differ in every row (0 of 22 equal in `.sf.hst`, `.sf.con.hst`,
+  `.sf.tens.hst`): box sums over MeshBlocks in another order, as written beforehand; their
+  size is in the second reading (entry 18).
+- Failed run on record: core-20261202-091208-e4c60a3 (RSB, CL, NL): the directory of RSA
+  was handed to `k2b_runs.py` in an environment variable that `nrpic-run` does not pass;
+  RSB stopped at start, CL ran, NL was cancelled. Rerun with `--rsa` as
+  core-20261202-092300-06ccb87 (all three exit 0).
+- Published `scratch/core/exe/core_kick-order2b/` (athena_cpu sha256 7fca989e..., athena_gpu
+  b85c633f..., COMMIT, SHA256SUMS, examples; READY follows with the outcomes).
+- **Card entry queued: q0156** (label core-k2-card, priority 2), list `card.list`, 0.25
+  card-hours requested (a few card-minutes expected), about 0.45 GB of outputs. Eight
+  entries wait ahead of it (seven at priority 2); not waited for.
