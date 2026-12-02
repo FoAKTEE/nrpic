@@ -286,7 +286,7 @@ Predictions (unit tests `analysis/tt2_ensemble/t_mean_unit.py`; refutation in br
   pairs: 4.3 s); independent of N at fixed kick set and shells but for the number of
   steps.
 
-## Entry 3 (10:42): outcomes of M1 to M4 and of R2; what R5 will be compared with
+## Entry 3 (10:39): outcomes of M1 to M4 and of R2; what R5 will be compared with
 
 Runs: unit tests core-20261202-183430-99120bb (48 checks, none of the judged ones
 failed; `fig/fig_tt2mean_unit.png`, looked at); members core-20261202-181603-e396f23 (26
