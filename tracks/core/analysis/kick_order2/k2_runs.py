@@ -62,6 +62,10 @@ CASES = {
             "scalar_field/dump_dt=0.02",
             "scalar_field/dump_noise=true", "scalar_field/dump_magnitudes=false",
             "time/tlim=1.26"],
+    # step test of what the option leaves: tensor only with the option, dumps every
+    # 0.09, at the deck's Courant number and at half of it
+    "CD1": ["scalar_field/dump_dt=0.09", "time/tlim=0.62"],
+    "CD2": ["scalar_field/dump_dt=0.09", "time/tlim=0.62", "time/cfl_number=0.125"],
     "N16": ["scalar_field/noise_nmax2=16",
             "scalar_field/noise_mode_file=" + os.path.join(HERE, "inputs", "modes_usr_n16.txt"),
             "scalar_field/noise_tensor_mode_file="

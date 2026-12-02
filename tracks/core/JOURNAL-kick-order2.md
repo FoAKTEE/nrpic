@@ -405,3 +405,65 @@ Q6 (second-order scalar change, scalar sector). Even part of phi minus its box m
 (SKP, SKM) against (SP, SM), at t = 0.98: relative rms change between 1e-4 and 0.3 (my
 estimate is of order eps1 = 0.02; outside this bracket the estimate of section 8.3 of the
 document is wrong by more than a factor ten).
+
+## Entry 7 (2026-12-01 22:33 to 22:46 PST): first outcomes of the option; a step test before it runs
+
+Build: `scripts/build_cpu.sh .work/build_cpu_nt` (incremental, RECONFIGURE=1, no warning
+from the new file). Runs core-20261202-063108-8c3774b (N0P, CKP, CKM, SKP, SKM; closed),
+analyses core-20261202-063807-e05edb4 (CKP against the source-free reference),
+core-20261202-064107-ae576a1 (`k2_option.py`), core-20261202-064242-c237907 (`k2_scalar.py`
+on SKP, SKM), core-20261202-064402-6f9db1a (`k2_left.py`).
+
+- **Q0 (first half) held**: the 14 dumps of N0P have the bytes of Track E's U32TO.
+- **Q1 failed.** With the option rms M of the tensor-only run is 1.10e-12, 1.14e-12,
+  1.69e-12, 4.11e-12 at t = 0.54 to 2.01: 0.120, 0.069, 0.053, 0.086 of the run without
+  it, not the slice's residual alone (6.4e-13 to 5.8e-14); correlation with the
+  source-free reference 0.68, 0.24, 0.09, 0.02. My bound (rms at t = 2.01 below 5e-13)
+  is missed by a factor 8. Later 0.23 (t = 2.50) and 0.11 to 0.15 (t >= 3.04).
+- What is removed and what is left (`k2_left.py`, kick part = M minus the slice's part of
+  the reference): the even part of H (box mean removed) falls from 6.60e-12 to 1.040e-12
+  at t = 0.54 and equals the source-free reference (1.038e-12; correlation 0.9988), and
+  0.4434e-12 against 0.4434e-12 at t = 1.03: the Hamiltonian source is cancelled. The
+  longitudinal part of the kick part of M falls from 3.82e-12 to 2.6e-14 (t = 0.54) and
+  6.83e-12 to 1.8e-14 (t = 1.03): cancelled within 0.7 per cent. The TRANSVERSE part
+  falls from 8.44e-12 to 8.1e-13 and 1.51e-11 to 1.11e-12: a tenth of it stays. From
+  t = 2.0 both parts stay at 5 to 20 per cent (the modes |n| = 8 are in).
+- **Q2 held**: odd TT coefficients of gt change by 2.7e-11 to 8.1e-11 relative (bound
+  1e-8). **Q3 held**: even TT part of gt changes by 0.9e-4 to 1.9e-4 (bound 1e-3; the
+  rounding level of P4).
+- **Q4 held, and with the opposite sign of what I pictured**: the even part of K (box
+  mean removed) is 1.28e-13 without the option and 1.67e-12 with it at t = 0.54 (relative
+  change 13; 6.8 to 8.5 at t = 1.03 to 2.01, about 1.1 from t = 3): the uncorrected run
+  has almost no second-order K at all, the corrected one has the value the Hamiltonian
+  constraint asks for. chi/<chi>: 4.4e-14 against 4.3e-13 (t = 0.54), 2.9e-13 against
+  1.24e-12 frozen at late times. So a second-order scalar quantity of a tensor-only run
+  changes by a factor 4 to 13 with the option.
+- **Q5 held to t = 0.59, failed after.** Scalar pair with the option against the
+  source-free propagation of its slice residual: correlation 0.999, 0.998, 0.996, 0.992,
+  0.983, 0.962 and ratio 0.997 to 0.954 at t = 0.10 to 0.59; then 0.924, 0.871, 0.800,
+  0.709 (t = 0.69 to 0.98). The even M falls from 1.20e-11 to 0.99e-12 at t = 0.98 (a
+  factor 12), not to the 0.69e-12 of the slice alone. Odd parts: phi 0.7e-10 to 1.2e-10,
+  K 0.4e-8 to 1.3e-8 relative: the K clause of my bound 1e-8 is missed at the first
+  dumps by a factor 1.3 (the odd K is small against the uniform K, and the dump holds
+  K, not its perturbation: rounding of 1e-16 on 3 against an odd part of 1e-8).
+- **Q6: outside my bracket at most times.** Even part of phi (box mean removed) changes
+  by 4.1e-2 at t = 0.10, 0.12 at 0.49, 0.46 at 0.88, 0.26 at 0.98, 0.09 at 1.18: at
+  t = 0.98 it is inside [1e-4, 0.3], but it reaches 0.46: the estimate "order eps1" of
+  section 8.3 of the document is too low by an order of magnitude; the second-order
+  scalar field changes by ten to fifty per cent. Even K changes by a factor 1.5 to 6.7,
+  even chi by 3 to 13.
+- Cost on a processor, 32^3 with dumps: 386 s against 365 s (6 per cent).
+
+Cause of the transverse remainder: not known. Not a wrong sign or factor of the solve
+(the longitudinal part and H cancel within a per cent, through the same transforms). The
+continuum subsystem (4.1) has no term that would regenerate a transverse M once its
+source is cancelled, and the mesh's non-closing term is 4e-4 of the operator at the wave
+numbers present at t = 0.54. Candidates: an effect of the step (the correction is formed
+per stage from the stage's state; the trace of At is removed once per step), or a term
+of the evolution of a vector-type second-order perturbation that I have not derived.
+
+Step test, prediction before the run (members CD1, CD2: tensor only with the option,
+Courant number 0.25 and 0.125, dumps every 0.09 to t = 0.62): leftover = rms of (M minus
+the source-free reference) at the common dump times t = 0.098, 0.196, 0.295. If it is a
+first-order effect of the step the ratio CD2/CD1 is 0.5 (within 0.1); of the scheme's
+order, below 0.1; not a step effect, 1.0 (within 0.1). I do not know which; I guess 1.0.
