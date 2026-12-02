@@ -257,7 +257,7 @@ d = sqrt(sum |c - p|^2/sum |p|^2). Sets: Q4 (|q|^2 <= 16), Q8 (16 < |q|^2 <= 64)
   Refuted above 1 (then the synchronous TT field is not even roughly the Poisson one
   during inflation).
 
-## Entry 3 (05:25 PST): the module, the unit tests, and the outcomes on 32 cells
+## Entry 3 (05:22 PST): the module, the unit tests, and the outcomes on 32 cells
 
 Runs. 32-cell members US32P/M, SR32P/M, US32P2/M2: core-20261202-125400-767e4c2 (six
 members, exit 0, 313 to 538 s each on one core; 0.9 GB). 64-cell members:
@@ -336,7 +336,7 @@ Outcomes against entry 2 (d = relative difference, rho = correlation):
   dumps as well as the code-gauge one (d <= 3.3e-4 on Q4). The dominant groups: scalar x
   scalar (E' E' and ddE ddE) early, the logarithm term -(1/2) g g late.
 
-## Entry 4 (05:37 PST): a second seed, prediction before the run
+## Entry 4 (05:36 PST): a second seed, prediction before the run
 
 One seed is one realisation of 1054 draws. A second one costs five minutes: the pair
 SR32 with `job/rng_seed = 20261202` (the deck has 20261115), to t = 6.0, everything else
@@ -345,7 +345,7 @@ as entry 2. Prediction: as T3 measured on the first seed, on Q4 at every dump fr
 times above the rounding estimate: d <= 2e-2. Refuted (the agreement of entry 3 was a
 property of one draw) if d > 5e-3 on Q4 at any dump.
 
-## Entry 5 (05:55 PST): outcomes on 64 cells, the mesh, the second seed
+## Entry 5 (05:51 PST): outcomes on 64 cells, the mesh, the second seed
 
 Runs: 64-cell members core-20261202-125351-0e785ce (four, 2455 s each, 1.7 GB);
 comparisons US64 core-20261202-133502-3edf3b6, SR64 core-20261202-133505-8ecb798 (800 s
@@ -395,7 +395,7 @@ What was not done is listed in the interface text, section 10. Disk written by t
 item: 2.8 GB under scratch/core/ (three run groups) and under 10 MB of analysis outputs;
 nothing deleted.
 
-## Entry 6 (05:58 PST): both sectors, prediction before the code and the run
+## Entry 6 (05:52 PST): both sectors, prediction before the code and the run
 
 Decision 0065 item 3 asks for the non-linear tensor result of runs WITH the tensor
 sources; entries 2 to 5 cover the scalar sector alone. The derivation of entry 1 does not
@@ -426,3 +426,44 @@ Predictions (T9):
   against a matter source of O(eps1 R^2) gives tensor x tensor of the same order].
 Refuted (the tensor extension, or the terms of (1.8) that the scalar runs could not
 weigh) if d > 0.1 on Q4 at any dump with t >= 1.
+
+## Entry 7 (06:01 PST): both sectors, outcome; close
+
+Runs: pair UT32 core-20261202-135213-51a76ea (two members, 300 s each, 0.2 GB);
+comparison core-20261202-135726-db2e562 (24 dumps, 0.245 <= t <= 5.890); unit tests on the
+final module core-20261202-135358-fdb514b (30 checks held). The scalar-only comparison is
+unchanged by the extension (the first four dumps of US32 recomputed: every number of the
+JSON equal). Figure looked at: fig_tt2_ut32_time.png. The reference worked at the first
+try against the dumps; the one defect was in the script (the tensor deck's comment has no
+H*/Mpl, now read from the mode file's header).
+
+T9 held in every clause:
+- first order: odd TT part of gt (the tensor field, 4.5e-8 to 7.2e-8 a mode) against the
+  reference: rho 1.00000000, ratio 0.9999997 to 1.0000000, d 1.6e-7 to 3.5e-7 at all 24
+  dumps (bounds 0.99999, 1e-4, 1e-3); odd phi 8.0e-7, Pi 2.9e-6, chi 1.3e-5, K 2.3e-5, At
+  2.0e-6.
+- second order: Q4 at every dump from t = 0.25: rho 1.0000000, ratio 1.00000 to 1.00001,
+  d 1.8e-5 to 8.4e-5 (bounds 0.9999, 1e-3, 1e-2); Q8 from t = 0.74: rho >= 0.99997, d
+  9.1e-5 to 7.3e-3 (bound 5e-2); Q16 from t = 1.47: d 6.7e-4 to 1.7e-2.
+- the terms: matter term alone d = 2.7 to 5.7 on Q4 (predicted above 0.1), 8.9 to 94 on
+  Q8; matter term dropped d = 0.18 to 0.37 on Q4, 0.013 to 0.11 on Q8. So this run weighs
+  the "ricci", "chi" and "extrinsic" terms of (1.8), which the scalar runs held at 2 to 6
+  per cent of the field: with a first-order tensor they are most of it, and the reference
+  with them holds to 1.8e-5.
+- not predicted, measured: power at t = 5.89 on the shells |n|^2 <= 16: 2.4e-24 to
+  1.27e-23 (0.49 to 2.6 of 4.93e-24), 2.1 and 4.8 times the scalar-only run on the shells
+  1 and 2; gauge terms over X on Q4 6.4 at the first dump, 0.31 at the end, the groups
+  "log" (-(1/2) g g, 1.42e-13 a mode) and "tt" (+(1/2) h h, 1.41e-13) cancelling to the
+  scalar x tensor part 3.7e-14; X(Poisson) of the reference against the dumps d <= 3.7e-5.
+
+Close. Delivered: `python/nrpic/sf_tt2.py`, `tracks/core/analysis/tt_second_order/`
+(t_unit.py, tt2_runs.py, tt2_compare.py, tt2_mesh.py, tt2_step.py, fig/), the interface
+text `tracks/core/interfaces/tt_second_order.md`, this journal, READY in
+`scratch/core/exe/core_tt-second-order/` (links to the release executables: no source of
+athenak/ changed), posts to E-stoch-inf and orch. Predictions that failed as written and
+stay on record: T5 (the difference falls by 2 with the mesh, not 4: it is rounding), T2 on
+64 cells before t = 1.47 (the leak is under rounding), T7's bracket on ten of fourteen
+shells (the induced power is below R10), the second seed's first dump (bound set in
+relative terms). Not done: interface text section 10. Disk written: 3.0 GB under
+scratch/core/ (four run groups of dumps) and 15 MB of analysis outputs; nothing deleted.
+Cores: at most six at a time (four 64-cell members with two 32-cell members).

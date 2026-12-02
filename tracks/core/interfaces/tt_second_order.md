@@ -3,7 +3,8 @@
 Source item tt-second-order of core (batch 59, 2026-12-02; decisions 0058 items F1 and F6,
 0065 item 3 (b), (c), (d), 0069 item 2(e), 0071 item 3). Branch `core/tt-second-order`.
 Module: `python/nrpic/sf_tt2.py`; scripts: `tracks/core/analysis/tt_second_order/`;
-predictions and outcomes, the failed ones included: `tracks/core/JOURNAL-tt-second-order.md`.
+predictions and outcomes, the failed ones included:
+`tracks/core/JOURNAL-tt-second-order.md`.
 No source of `athenak/` was changed: every run is the release `core-v0.12`
 (`/data/haiyangw/nrpic/.work/build_cpu_v12/src/athena`, processors). Every number below
 carries the id of a registered run; the figures are in `analysis/tt_second_order/fig/` and
@@ -39,7 +40,9 @@ measured one per wave vector: on 32 cells, wave vectors |n|^2 <= 16, correlation
 of both decks (t = 5.9 slow roll, t = 10.3 inflection), relative difference 6e-5 to 6e-4,
 which is the rounding of gt ~ 1 against a field of 1e-14; for 16 < |n|^2 <= 64, 8e-4 to
 1.7e-2; for the products beyond the kick set, 64 < |n|^2 <= 256, 0.6 to 7 per cent; on 64
-cells to t = 2.95 the same or closer; a second seed the same (section 7). Dropping the matter term fails by a factor 18 or more; dropping the 3 to 6
+cells to t = 2.95 the same or closer; a second seed the same in absolute terms (section
+7). Dropping the
+matter term fails by a factor 18 or more; dropping the 3 to 6
 per cent that the geometric terms carry is resolved 80 to 420 times over.
 
 (e) The map to the Poisson gauge is implemented and tested on closed forms (section 5).
@@ -48,14 +51,23 @@ In these runs its terms are 0.75 of the code-gauge field when the modes enter, f
 as well as the code-gauge one. The published radiation-era kernel takes the curvature
 spectrum of the run, not either field.
 
-(f) What follows: section 8.
+(f) With the tensor sources on (both sectors; the first-order tensor field is then part
+of the reference, section 3 item 6) the even TT field of a pair with both scales flipped
+is predicted as well: |n|^2 <= 16, correlation 1.0000000, ratio 1.00000 to 1.00001,
+difference 1.8e-5 to 8.4e-5 at every dump to t = 5.9 (inflection deck, 32 cells). There
+the matter term alone misses by a factor 2.7 to 5.7: tensor x tensor and scalar x tensor
+terms of (2.8) carry most of the field and are verified with it (section 7, T9).
+
+(g) What follows: section 8.
 
 ## 1. Setting
 
 alpha = 1, beta^i = 0, damp_kappa1 = damp_kappa2 = 0, no dissipation, chi_psi_power = -4
 (chi = psi^-4, `oopsi4` = chi), nghost = 4, uniform periodic cubic mesh, `<scalar_field>
-noise = mukhanov_sasaki` at `noise_level = 0`, scalar sector alone, decks
-`problems/scalar/{sr,usr}_stochastic.athinput`. D_a: centred first difference, symbol
+noise = mukhanov_sasaki` at `noise_level = 0`, scalar sector alone (decks
+`problems/scalar/{sr,usr}_stochastic.athinput`) or with the tensor sources at
+`noise_tensor_mode_eq = shells` (`usr_stochastic_tensor.athinput`). D_a: centred first
+difference, symbol
 i q_a, q_a h = 1.5 sin th - 0.3 sin 2th + sin 3th/30, th = 2 pi n_a/N. Dxx: centred second
 difference, symbol -q2_a, q2_a h^2 = 49/18 - 3 cos th + 0.3 cos 2th - cos 3th/45. A mixed
 second derivative is D_a D_b (`z4c_calcrhs.cpp:336-361`). So the code's Hessian DD_ab has
@@ -204,6 +216,17 @@ driven by known functions of time:
    its symbol; the products are taken cell by cell, projected, and (2.9) is advanced in
    the same stages for every wave vector of the mesh.
 
+6. With `<scalar_field> noise_tensor = true` (`scalar_field_noise_tensor.cpp`): per shell
+   h_s'' + 3 H h_s' + (k_s/a)^2 h_s = 0 from the tensor mode file times
+   `noise_tensor_scale`; draws beta^+_n, beta^x_n (`nrpic.sf_tensor.amplitudes`, degrees
+   of freedom 1 and 2) and t_ij(n) = eps^+_ij beta^+ + eps^x_ij beta^x with the
+   polarisation tensors of the first-difference vector; slice g_ij = L^(-3/2) W h_s t_ij,
+   a_ij = -(1/2) L^(-3/2) (W' h_s + W h_s') t_ij; kick a_ij' += -(1/2) L^(-3/2) S_h t_ij,
+   S_h = h W'' + (2 h' + 3 H h) W'. Nothing else of items 1 to 5 changes: (2.8) holds for
+   any first-order fields with tr g = tr a = 0, the tensor kick is transverse and
+   trace-free with delta_ij (no second-order TT part), and the slice's det^(-1/3), trace
+   removal and Gam^i are of second order and trace or longitudinal, so X(0) = Y(0) = 0.
+
 `sf_tt2.Reference` (inputs: `read_deck`, `model_from_deck`). It reads no output of a run.
 Time truncation it carries (run core-20261202-131104-c1295d9, inflection deck, 32
 cells): see section 7, row "step".
@@ -288,9 +311,13 @@ Runs (release executable, processors, one core each): sign pairs `noise_mode_sca
 -1 with the scalar sector alone, noise_nmax2 = 64 (1054 wave vectors), same box and seed:
 US32 (inflection deck, 32 cells, to t = 10.4), SR32 (slow-roll deck, to t = 6.0), US32x2
 (scale +2, -2): run core-20261202-125400-767e4c2; US64, SR64 (64 cells, to t = 2.96): run
-core-20261202-125351-0e785ce. Lean dumps (`dump_vars`: phi Pi chi K, gt_ij, At_ij) every
+core-20261202-125351-0e785ce; UT32 (the inflection deck with the tensor sources, 32 cells,
+`noise_mode_scale` and `noise_tensor_scale` both +1 and both -1, to t = 6.0): run
+core-20261202-135213-51a76ea (0.2 GB). Lean dumps (`dump_vars`: phi Pi chi K, gt_ij,
+At_ij) every
 five steps of the 32-cell mesh, so both meshes dump at t_k = 0.245437 k. Disk: 0.9 GB (32
-cells), 1.7 GB (64 cells), 0.2 GB (the second seed, run core-20261202-133553-c6c7361). Predictions T1 to T8: journal entry 2, committed before the
+cells), 1.7 GB (64 cells), 0.2 GB (the second seed, run core-20261202-133553-c6c7361).
+Predictions T1 to T8: journal entry 2, committed before the
 runs (0e785ce27).
 
 Measures per dump and set Q of wave vectors q of the mesh, c the TT coefficients (two
@@ -314,10 +341,17 @@ where the measured rms coefficient exceeds 30 times the rounding estimate 3e-16/
 | T7 inflection deck, the end | Delta_tt on shells \|n\|^2 <= 16 between 0.1 and 100 times (H*/(2 pi Mpl))^4 = 4.93e-24; reference within d <= 0.1 on Q4 | t = 10.308 (a = 1.95e4, eps1 = 1.0e-12): d = 1.6e-4 (Q4), 2.7e-3 (Q8), 6.7e-2 (Q16); Delta_tt = 1.78e-25 to 2.14e-24, that is 0.036 to 0.43 of 4.93e-24; run over reference per shell 0.9996 to 1.0004 (core-20261202-130624-f1744e3) | reference held; the bracket FAILED AS WRITTEN on ten of fourteen shells (below 0.1) |
 | T8 gauge terms over X | 1e-3 to 1e-1 for 1 <= t <= 3 on Q4; refuted above 1 | Q4: 0.77 (t = 0.25), 0.41, 0.088 (0.98), 0.055, 0.034, 0.029 from t = 2.9 to the end (US32); 0.75 to 0.026 (SR32); Q8: 12.6 (0.98), 1.5 (1.47), 0.32, 0.13 from t = 2.9 (US32); 6.1 to 0.061 (SR32). X(Poisson) of the reference against the one built from the dumps: d <= 4.2e-4 on Q4 | held on Q4 as written; on Q8 the terms exceed the field while its modes enter |
 
+| T9 both sectors (entry 6) | odd TT part (the tensor field): rho >= 0.99999, ratio within 1e-4, d <= 1e-3; even TT part on Q4 from t = 0.49: rho >= 0.9999, ratio within 1e-3, d <= 1e-2; Q8 d <= 5e-2; matter term alone: d > 0.1 on Q4 at t >= 1; refuted at d > 0.1 on Q4 for t >= 1 | UT32, 24 dumps, 0.25 <= t <= 5.89 (core-20261202-135726-db2e562): odd TT rho 1.00000000, ratio 0.9999997 to 1.0000000, d 1.6e-7 to 3.5e-7 (4.5e-8 to 7.2e-8 a mode); odd phi 8.0e-7, chi 1.3e-5, K 2.3e-5; even TT, Q4 every dump: rho 1.0000000, ratio 1.00000 to 1.00001, d 1.8e-5 to 8.4e-5; Q8 from t = 0.74: rho >= 0.99997, d 9.1e-5 to 7.3e-3; Q16 from t = 1.47: d 6.7e-4 to 1.7e-2; matter term alone d = 2.7 to 5.7 (Q4), 8.9 to 94 (Q8); matter term dropped d = 0.18 to 0.37 (Q4), 0.013 to 0.11 (Q8); gauge terms over X on Q4 6.4 (t = 0.25) to 0.31 (end), X(Poisson) d <= 3.7e-5; Delta_tt at t = 5.89 on \|n\|^2 <= 16: 2.4e-24 to 1.27e-23 (scalar-only at the same time: 1.2e-24 and 2.1e-24 on the shells 1 and 2 against 2.4e-24 and 1.02e-23), run over reference per shell 0.99998 to 1.00002 | held |
+
 Readings, in the derivation's terms:
 - The even TT field is, to 94 to 98 per cent, the response to 16 pi a^-2 TT[D_i f D_j f];
   the geometric terms of (2.8) are needed for the rest and are verified at the level of
   1e-3 of themselves.
+- With the tensor sources the order of the terms turns over: the first-order tensor
+  field is 4.5e-8 to 7.2e-8 a mode, and the response to the matter term is 0.18 to 0.37
+  of the response to the other terms ("ricci", "extrinsic", "chi": tensor x tensor and
+  scalar x tensor) on Q4 and 0.013 to 0.11 on Q8. The reference with all terms holds to
+  1.8e-5; this is the test that weighs the geometric terms of (2.8).
 - It grows while the modes enter (to t = ln 8 = 2.1) and freezes: a frozen field outside
   the horizon leaves X = 16 pi TT[D f D f]/q^2 (U3's closed form). From t = 3 the measured
   and predicted fields are constant to the end of the inflection deck, ultra slow roll
@@ -335,45 +369,65 @@ Figures: `fig_tt2_us32_time.png`, `fig_tt2_sr32_time.png`, `fig_tt2_us64_time.pn
 `fig_tt2_sr64_time.png` (six panels: rms, ratio, 1 - rho,
 d with the controls, first order and leak, gauge terms), `fig_tt2_*_scatter.png` (run
 against reference per wave vector at three times), `fig_tt2_*_shells.png` (power per
-shell with R10), `fig_tt2_mesh.png` (d against time, both meshes; the leak),
+shell with R10), `fig_tt2_ut32_time.png` (both sectors), `fig_tt2_mesh.png` (d against
+time, both meshes; the leak),
 `fig_tt2_unit.png`.
 
 ## 8. What follows
 
 1. Verified or not. The second-order TT field of the simulation IS verified against
-   perturbation theory in the code's gauge, for the scalar sector alone at noise level 0,
-   both decks, noise_nmax2 = 64, two seeds for the slow-roll deck and one for the
-   inflection deck: per wave vector, correlation above 0.9999998
-   and amplitude within 5e-5 for |n|^2 <= 16 (the residual 6e-5 to 6e-4 is the rounding of
-   the run), within 1.7 per cent for the rest of the kick set (0.1 to 0.3 per cent once
-   its modes are in), within 1 to 7 per cent for the products beyond the kick set on 32
-   cells; from the first dump to the end of the runs, t = 10.3 for the inflection deck
-   (10.3 e-folds, through ultra slow roll) and t = 5.9 for slow roll; on 64 cells to t =
-   2.95 (the same agreement, limited by rounding at both meshes). The reference knows the deck, the mode file and the seed, nothing of
-   the run.
+   perturbation theory in the code's gauge, at noise level 0 and noise_nmax2 = 64, per
+   wave vector, by a reference that knows the deck, the mode files and the seed and
+   nothing of the run:
+   - scalar sector alone, both decks, 32 cells: for |n|^2 <= 16 correlation above
+     0.9999998 and amplitude within 5e-5 at every dump from t = 0.25 to the end, t = 10.3
+     for the inflection deck (10.3 e-folds, through ultra slow roll) and t = 5.9 for slow
+     roll; the difference of 6e-5 to 6e-4 is the rounding of the run (9e-19 a mode). For
+     the rest of the kick set within 1.7 per cent (0.1 to 0.3 per cent once its modes are
+     in); for the products beyond the kick set within 1 to 7 per cent.
+   - the same on 64 cells to t = 2.95 (differences halved, as rounding does), and for a
+     second seed of the slow-roll deck (same absolute difference on a field 3.8 times
+     smaller at the first dump: 2.6e-3 there, below 9e-4 after).
+   - both sectors, inflection deck, 32 cells, one seed, to t = 5.9: the first-order
+     tensor field to 3.5e-7, the even TT field to 8.4e-5 for |n|^2 <= 16, 7.3e-3 for the
+     rest of the kick set, 1.7 per cent beyond.
+   The time to which it holds is the end of every run made; nothing was seen to degrade
+   but the 32-cell remainder at large q h (section 2, step 7).
 2. What a non-linear tensor result of Track E may claim.
-   - That the even part of the TT projection of gt of a scalar-only sign pair is the
-     second-order response of Einstein's equations to the first-order fields of the
-     papers' formalism, in geodesic slicing with zero shift, with the accuracy above; and
-     that it does not depend on the second-order completion of the kicks (section 2, step
-     6; kick_second_order.md Q3), unlike every second-order scalar quantity (decision
-     0069).
+   - That the even part of the TT projection of gt of a sign pair (every stochastic
+     scale flipped) is the second-order response of Einstein's equations to the
+     first-order fields of the papers' formalism, in geodesic slicing with zero shift,
+     with the accuracy above, with or without the tensor sources; and that it does not
+     depend on the second-order completion of the kicks (section 2, step 6;
+     kick_second_order.md Q3), unlike every second-order scalar quantity (decision 0069).
    - Its power per shell as a number, in the code's gauge and, with `poisson_terms`, in
-     the Poisson gauge (they differ by 2.6 to 2.9 per cent at |n|^2 <= 16 and 6 to 13 per
-     cent over the kick set once frozen, and by order one while the modes enter), stated
-     as the induced field OF THE COARSE-GRAINED MODE SET of the run.
-   - That the standard equation h'' + 3 H h' - lap h/a^2 = 16 pi a^-2 TT[d phi d phi]
-     holds for it to 2 to 6 per cent in this gauge.
+     the Poisson gauge, stated as the induced field OF THE COARSE-GRAINED MODE SET of the
+     run. Scalar sector alone: the two gauges differ by 2.6 to 2.9 per cent at |n|^2 <= 16
+     and 6 to 13 per cent over the kick set once frozen, by order one while the modes
+     enter. Both sectors: by 31 per cent at |n|^2 <= 16 at t = 5.9 (scalar x tensor
+     terms) and by a factor 6 at the first dump.
+   - Scalar sector alone: that the standard equation h'' + 3 H h' - lap h/a^2 = 16 pi a^-2
+     TT[d phi d phi] holds for it to 2 to 6 per cent in this gauge. With the tensor
+     sources it does not: the matter term's response is 0.18 to 0.37 of the rest at |n|^2
+     <= 16 and 0.013 to 0.11 over the kick set, and the second-order power on the shells
+     |n|^2 = 1 and 2 is 2.1 and 4.8 times the scalar-only one at t = 5.9.
    It may not claim:
    - "the scalar-induced gravitational-wave spectrum": no published spectrum is for this
      quantity (inflation era, this gauge, a mode set cut at k_max);
-   - anything from one run without its sign partner where the leak is not shown to be
-     small (on 32 cells it exceeds the signal);
-   - the same verification for runs with the tensor sources on, for noise levels 1 and 2,
-     for production meshes and mode sets, or for more than two seeds: none was run here
-     (section 10). Decision 0065 item 3 (b), (c), (d) is answered for the scalar sector at level 0;
-     the scalar x tensor and tensor x tensor parts of a run with both sectors are not.
-   - an order of magnitude from R10: this set-up gives 0.04 to 0.4 of its lower end.
+   - a second-order tensor power without its definition: X is the TT part of the
+     second-order part of gamma_ij/a^2 (linear in the metric, as the kernel literature's
+     h_ij); with the matrix logarithm of gt it changes by P[h h]/2, 1.4e-13 a mode
+     against X = 1.2e-13 in the run with both sectors (section 5; the groups "log" and
+     "tt" of `poisson_terms`);
+   - anything from one run without its sign partner where the odd part is not shown to
+     be small: scalar sector alone, the leak exceeds the signal on 32 cells; with the
+     tensor sources the odd TT part is the first-order tensor field itself, 6e5 times X;
+   - the same verification for noise levels 1 and 2, `noise_tensor_mode_eq = lattice`,
+     production meshes and mode sets, both sectors on a second mesh, deck or seed: none
+     was run here (section 10). Decision 0065 item 3 (b), (c), (d) is answered at noise
+     level 0 on processor meshes;
+   - an order of magnitude from R10 for the scalar sector alone: this set-up gives 0.04
+     to 0.4 of its lower end (with the tensor sources 0.5 to 2.6).
 3. The further step towards a published spectrum.
    (i) Possible now: the curvature spectrum P_zeta(k) of the run at its end (first order,
    gauge settled by the delta-N reading) into the radiation-era kernel of
@@ -407,6 +461,8 @@ scouting --gate G2 --purpose ... --cores N -- <command>`, the output directory a
     python3 A/tt2_compare.py OUT9 --runs OUT2 --pair SR64 --tag sr64
     python3 A/tt2_runs.py OUT11 --cores 2 --seed 20261202 SR32P SR32M  # second seed (5 min)
     python3 A/tt2_compare.py OUT12 --runs OUT11 --pair SR32 --tag sr32_seed2
+    python3 A/tt2_runs.py OUT13 --cores 2 UT32P UT32M                  # both sectors (5 min)
+    python3 A/tt2_compare.py OUT14 --runs OUT13 --pair UT32 --tag ut32
     python3 A/tt2_mesh.py OUT10 US32=OUT3/us32.json SR32=OUT4/sr32.json US64=OUT8/us64.json \
         SR64=OUT9/sr64.json US32x2=OUT6/us32x2.json SR32seed2=OUT12/sr32_seed2.json
 
@@ -421,15 +477,17 @@ and the seed).
   the TT field through (2.9) is the defect that grows with q h. A reference of all
   second-order fields needs the quadratic source of every equation and a statement of
   which second-order kick is run (decision 0069).
-- Runs with the tensor sources on (`noise_tensor = true`): (2.8) and section 3 hold with a
-  first-order h that is not small, and `poisson_terms` has the scalar x tensor and tensor
-  x tensor terms (tested in U6 only); the reference has no tensor kick and no tensor
-  slice, and no run with both sectors was compared.
+- With the tensor sources: one pair only (inflection deck, 32 cells, one seed, `shells`
+  mode equation, kicks on). Not run: 64 cells, the slow-roll deck, `noise_tensor_mode_eq
+  = lattice` (the reference refuses it), `noise_kick_tensor = false`, a tensor-only run
+  (`noise_mode_scale = 0`), pairs in which only one sector is flipped (they would
+  separate scalar x tensor from the rest).
 - `noise_level = 1` and 2, `noise_mode_eq = mesh`, `noise_background_eq = evolved`, several
   fields, a lapse other than geodesic, a shift, damping, dissipation (the reference
   refuses a deck with them), nghost 2 and 3 (symbols present, not run).
 - Cards: no card run; the reference and the reader are processor tools.
-- More than two seeds (one for the inflection deck); a production mesh (128 or 256 cells with noise_nmax2 = 1024): the
+- More than two seeds (one for the inflection deck); a production mesh (128 or 256 cells
+  with noise_nmax2 = 1024): the
   reference costs 90 transforms of the mesh per stage (0.55 s a step at 32 cells with
   1054 modes) and its mode sums grow with the kick set.
 - A check by a second agent that did not write this.
