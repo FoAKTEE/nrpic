@@ -4856,3 +4856,17 @@ residual of the scalar kicks (Pi, Khat, At_ij) derived on `core/kick-order2` (in
 Refuted (the residual is not the kicks' second-order residual) if the reduction at t = 3 is below a
 factor 2. Not addressed by this run: the paired deviation of box R's lowest shells (falls by 1.36 at
 half the step), which is a first-order quantity in a box the option does not touch at first order.
+
+### Prediction FF, 14:28Z (Track A's note: filtered int_E moves by 9.4e-6 with the new spread)
+
+Reading of the source first (`particles/nrpic.cpp` `NrpicFilterPass`, `NrpicFilterSources`, core-v0.12): every
+pass has weights summing to one, ghost cells are filled by copy at equal level and by restriction/prolongation
+across levels, and the code's own comment says the filtered integrals "differ from the particle sums by a small
+amount" because the filter acts across refinement boundaries and on E (which carries 1/sqrt(gamma)). Candidate
+L: the filter is not conservative at level faces (a fine cell next to a face is filtered with prolonged ghosts,
+the coarse cell under it with restricted values: the two sides do not exchange equal and opposite amounts).
+Test (`analysis/filter_faces/run_ff.sh`, flat space so the metric weight cannot act, periodic faces, Track A's
+filter nfilter = 2 + compensation, 10^4 particles, three cycles, `.work/build_cpu_v12`):
+- FF-U (one level): |int_E_filtered/int_E - 1| below 1e-13 at every cycle.
+- FF-S (two static levels): the same ratio between 1e-7 and 1e-3, at least 1e4 times FF-U.
+Refuted (L not the cause) if FF-S is within a factor 100 of FF-U.
