@@ -56,3 +56,46 @@ core's (9.1). The predictions:
   "A" is the amplitude of P_Phi or of a curvature variable with a factor, and the IR ratio
   is (2/3)^4 = 0.198 within 10 per cent; refuted if the review's A is that of P_R with the
   same h convention as KT (then the factor has another cause).
+
+## Entry 1 (2026-12-02 09:55 UTC): readings so far; predictions for runs G and S
+
+Read (locators in GAUGE.md): 1912.00785 (whole, 425 lines), 1911.09689 L625-656, L760-930,
+L1436-1540, L1675-1800; 2012.14016 L90-180, L190-489; 2512.15704 (fetched today) L109-294,
+L425-445; 2006.03450 (fetched today) abstract, L105-116, L180-190, L506-645, L912-925;
+1804.08577 L120-215; 2109.01398 L210-232, L398-420, L505-530, L670-745, L876-1035, L1980-2000;
+2405.10692 L296-460, L511-547, L600-640, L680-770; 2604.03628 L640-695.
+Hand results before the runs (to be tested): (9.1) agrees term by term with De Luca et al.'s
+general second-order rule (their X_ij, Malik-Wands conventions, h = h1 + h2/2) after the
+factor 2 of their second-order convention; with core's item 1 it agrees with the exponential
+form of Domenech-Sasaki / Domenech-Pi-Wang; the E'E' term alone reproduces Inomata-Terada's
+gauge difference L191, so their synchronous-gauge source has no E terms (Domenech-Sasaki
+L247-248 and Lu et al. L112-115 say exactly that). I-T's printed T_sigma (L179) lacks a factor
+x in its first term [to be tested in C1]. The review's RD kernel is (9/8)^2 times KT's and
+its tail formulas carry P_R in place of P_Phi [to be tested in S].
+
+Predictions for run G (gauge_check.py, processors, 1 core):
+- G-A1 first-order part Poisson: |g~1_0i|, |g~1_00 + 2 Phi|, spatial residual all <= 1e-13
+  of the field scale. Refuted by anything above 1e-10.
+- G-A2 TT of the coordinate-changed second order equals TT[(9.1) rhs] to <= 1e-12 relative at
+  both times; the control with the psi-E term halved fails by >= 1e-2.
+- G-A3 the three second-order generators give the same TT part to <= 1e-12.
+- G-A4 exponential form (ln gt plus E'E' + ddE ddE - 2 psi h - E'(a^2 h)' - dE.dh + hh/2) equals
+  it to <= 1e-12; item 1 residual <= 1e-13.
+- G-A5 E and E' recovered from gt1 and At1 to <= 1e-12.
+- G-C1 corrected T_sigma matches the quadrature of sigma = -(1/a) int a Psi to <= 1e-8; the
+  printed one fails by O(1); psi to <= 1e-8; I-T L307 satisfied by the corrected one (finite-
+  difference residual <= 1e-3), not by the printed one (>= 0.1).
+- G-C2 x (k^2/2) sigma_q sigma_p / zeta^2 = I-T L191 to <= 1e-6 over x in [1e-2, 1e4] (round-off
+  of 1 - sin(y)/y at the smallest x), and its x -> 0 limit / x^2 = 1/18.
+- G-C3 with D1 = 0 the E terms grow (about x ln^2 x) and exceed the late-time GW level of KT
+  before x = 100, by more than 100 times at x = 1e4; with the residual gauge fixed so that
+  E decays inside the horizon, all terms fall below 1e-2 of the GW level by x = 1e3.
+Predictions for run S (stolas_kt.py, 1 core):
+- S-D1 N0 = 0.354 (phi0 = 0), n0 = 1.42, kpeak = 3.14 k0, n* = 4.47 within 1 per cent (a
+  refutation would say phi0 != 0 or a(0) H L != 2 pi for this run); lattice range 0.70 to
+  22.5 k0 along the axes, 38.9 k0 at the corner; the dip (0.038 k0) outside; sigma_lin for
+  |n| <= 32 in [0.085, 0.10], the cut reaching 0.095 at n_max in [28, 40].
+- S-D2 review/KT kernel ratio = 81/64 to 1e-10 on every (u, v) sample; omega integrand ratio
+  81/16 with P_Phi = P_R and 1 with L739; KT x 81/16 / review IR tail in [0.9, 1.1] at k = 1e-3;
+  for the UV tail at n_UV = 2 the ratio KT x 81/16 / review UV in [1.1, 1.5] (the fit F is
+  below the true integral), not 1/5.
