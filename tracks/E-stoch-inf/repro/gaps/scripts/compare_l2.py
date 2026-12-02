@@ -90,15 +90,15 @@ def p1_rows(j2s, j2u):
                             ("USR dK/K_b", j2u, "dK", 9.0), ("USR R^NR", j2u, "R", 9.0)):
         for rd in b[key]["reads"]:
             end = rd["N"] > nmax
-            nn, w = ours(j, q, rd["N"], end)
-            out.append(dict(row=key, p1_N=rd["N"], p1_pixel=rd["half_width"], our_N=nn, ours_l2=w,
+            if rd.get("band", "68") == "100":
+                # 100 per cent band: (max - min)/2 over the lattice, at the end only
+                pr = j[f"pct_{q}"]
+                nn, w = float(pr["N"][-1]), 0.5 * (pr["p100"][-1] - pr["p0"][-1])
+            else:
+                nn, w = ours(j, q, rd["N"], end)
+            out.append(dict(row=key + " " + rd.get("band", "68") + "%", p1_N=rd["N"],
+                            p1_pixel=rd["half_width"], our_N=nn, ours_l2=w,
                             ratio=rd["half_width"] / w, ratio_over_fac=rd["half_width"] / w / FAC))
-    # USR R^NR 100 per cent band at the end, (max - min)/2, against the audit check's P1 pixel 18.27
-    pr = j2u["pct_R"]
-    out.append(dict(row="USR R^NR 100% (max-min)/2", p1_pixel=18.27, our_N=float(pr["N"][-1]),
-                    ours_l2=0.5 * (pr["p100"][-1] - pr["p0"][-1]),
-                    ratio=18.27 / (0.5 * (pr["p100"][-1] - pr["p0"][-1]))))
-    out[-1]["ratio_over_fac"] = out[-1]["ratio"] / FAC
     return out
 
 
@@ -228,7 +228,7 @@ def figure(res, curves, path):
                     ms=3, label=r"$Q/K$ level 2")
         a_.semilogy([x["N0"] for x in m], [max(x["Q_over_K_l0"], 1e-40) for x in m], "x--",
                     color=PAL["red"], ms=4, label="level 0")
-        a_.set_ylim(1e-12, 1e2)
+        a_.set_ylim(1e-12, 1e10)
         a_.set_ylabel("median over injected shells")
         a_.legend(fontsize=6)
     for a_ in ax[1, :]:
