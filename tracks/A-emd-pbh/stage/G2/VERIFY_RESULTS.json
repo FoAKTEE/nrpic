@@ -1,15 +1,15 @@
 {
   "track": "A-emd-pbh",
   "gate": "G2",
-  "commit": "80db9371a4414ab4c5ca7fc50de35661aa5b05e9",
-  "verified_utc": "2026-12-02T20:18:26Z",
-  "export": "/data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-80db937-20261202T201545Z",
-  "result": "FAIL",
+  "commit": "4b76c5fb43bd8b93fca72574516ab8ec62ecd006",
+  "verified_utc": "2026-12-02T20:19:39Z",
+  "export": "/data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-4b76c5f-20261202T201906Z",
+  "result": "PASS",
   "checks": [
     {
       "check": "clean",
-      "status": "FAIL",
-      "message": "5 uncommitted paths: commit them first (tracks/A-emd-pbh/DISK.md, tracks/A-emd-pbh/RISKS.md, tracks/A-emd-pbh/STATUS.md, tracks/A-emd-pbh/periodic_threshold/JOURNAL.md, tracks/A-emd-pbh/stage/REVIEW-wave3.md)",
+      "status": "PASS",
+      "message": "worktree clean (outside the stage directory being assembled)",
       "detail": null
     },
     {
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of 80db9371a441 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-80db937-20261202T201545Z/tree",
+      "message": "clean export of 4b76c5fb43bd (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-4b76c5f-20261202T201906Z/tree",
       "detail": null
     },
     {
@@ -260,12 +260,12 @@
     {
       "check": "checksums",
       "status": "WARN",
-      "message": "42385 output files: 22 hashed again (bytes read, 0.5 MB), 42363 taken from the cache (1073.74 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
+      "message": "42385 output files: 0 hashed again (bytes read, 0.0 MB), 42385 taken from the cache (1073.74 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
       "detail": {
-        "rehashed_files": 22,
-        "rehashed_bytes": 472865,
-        "cached_files": 42363,
-        "cached_bytes": 1073740917141,
+        "rehashed_files": 0,
+        "rehashed_bytes": 0,
+        "cached_files": 42385,
+        "cached_bytes": 1073741390006,
         "full": false,
         "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
         "notes": []
@@ -274,7 +274,7 @@
     {
       "check": "status",
       "status": "PASS",
-      "message": "STATUS.md has 38 lines",
+      "message": "STATUS.md has 37 lines",
       "detail": null
     },
     {
