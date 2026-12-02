@@ -326,3 +326,13 @@ second), 181 MB of output. Figures read: fig_f4_paired, fig_f4_con (reading B).
   and 6.8e-3 at |n|^2 = 64 (inside its 1e-2).
 - Exact-formula leg at 64^3 (one seed, 214 shells): chi^2 39.6 for the 54 shells |n|^2 <= 64, one shell at 1.41 of
   0.01 + 3/sqrt(M_n) (expected about 0.6 such shells among 214 at three sigma).
+
+## Entry 13 (2026-12-02 12:45 UTC): delta-N of the 64^3 member; where this package stops
+
+Reading B (E-20261202-121930-bd96bc7): S64_w02_c05 at t = 5, sigma_zeta (delta N to phi = -1.87e-2) = 0.0854 for the
+modes |n| <= 16 (0.70-11.2 k0), 1.00047 of the realisation's frozen linear sigma (32^3: 1.00026); power outside the
+injected modes 2e-16 of the variance; skewness 0.035; table twin check 5.6e-11. The F4-c ratio is therefore at the
+4e-4 level on processors, well inside STOLAS's rounding band (0.990-1.001 around 0.9956), with first-order kicks
+(decision 0069: any statistic beyond first order rests on the second-order completion of the kicks, absent here).
+Open at the end of this package: the source of box R's velocity error near the kink (entries 8, 10, 11), the source of
+the momentum residual (entry 12), phi0 and STOLAS's stop time (kb), the card entries (CARDS.md, not queued).

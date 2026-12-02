@@ -99,7 +99,7 @@ and the same with `s128b.list` (E-f4-s128b), `s128w_s64.list` (E-f4-s128w, 0.65 
   L545-546; `scripts/f4_zeta.py`), divided by the realisation's own FROZEN linear sigma (the draws times f4ref's mode
   functions of the deck's table potential at N* + 9, summed over the injected modes: `sigma_lin_own_late`); not the
   lockstep sigma at the dump, which is not frozen yet (32^3 at t = 5: ratio 1.0013 against the lockstep, 1.00026
-  against the frozen field, Z1 of JOURNAL entry 7). The mean over 4 seeds of that ratio against STOLAS's
+  against the frozen field, Z1 of JOURNAL entry 7; 64^3: 1.00047, entry 13). The mean over 4 seeds of that ratio against STOLAS's
   0.095/0.09542 = 0.9956, whose rounding of 0.095 allows 0.990-1.001: held if inside that interval widened by 2
   standard errors of our mean (the ratio is nearly sampling-free, so the interval is STOLAS's rounding). Reported also: sigma_NR itself against 0.095 with the seed-to-seed scatter (sampling of the
   realisation: relative sd of sigma_lin 1.5 per cent per seed in box S at 128^3, 0.75 per cent for the mean of 4;

@@ -117,6 +117,7 @@ E-20261202-104948-88f5d6a (cfl 0.025), to t = 6; conditioning run E-20261202-112
   carry the same deviation on both meshes (-2.8e-4, -1.0e-4, +2.2e-4: a time-integration term of the shell crossing
   the window at the kink, dependent on dt and w); lockstep within 1.8e-7; Hamiltonian spike 1.01e-11 on both meshes;
   momentum residual not reduced (3.6e-3 against 4.1e-3 at t = 3; peak 9.4e-3): not a mesh term, source open.
+  Delta-N map: sigma_zeta = 0.0854 for |n| <= 16, 1.00047 of the frozen linear sigma.
   The threaded build is run here as scouting (core: run in no test); 64^3 runs on one thread would take about 6 h.
 
 ## 5. How to rerun
