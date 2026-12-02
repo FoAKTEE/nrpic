@@ -2489,3 +2489,44 @@ m/16 difference at t = 0 on the 1.2-m family is 1e-6 and below (same closed-form
   RISKS R32; STATUS; HANDOFF; decks marked approved; inbox: decision 0072 acknowledged.
 - Card-hours used by this session: 0 (8 reserved by q0162). Processors: 6 cores for about 6 minutes,
   1 core for two readings. No local run writes into the worktree.
+
+## Batch 64 (2026-12-02 14:11 UTC-, short lead session): q0129 ended; bin_m16r12 entered; G2 lacks
+
+Start: `git merge main` (decisions 0073, 0074 new; neither names this track), no pause flag. Queue at
+start: q0129 `done` (chain STATUS DONE at tlim 140, 12 segments, 05:24 PST), q0162 waiting.
+
+### Entered first (14:12 UTC)
+
+- q0166 `F-m16r12-to30`: bin_m16r12, 0 -> 30 M, chain, priority 2 (decision 0072 item 5: "at
+  priority 2 with retention"), cap 4 card-hours, `--keep-rst 3 --keep-rst-list hills.00000.rst`,
+  the command of HANDOFF unchanged; dry run first (G2 budget 60 allotted, 34.59 used, 11.8 reserved
+  before q0129 closes: 13.6 left). Predictions P61-1..P61-4 (batch 61) stand. This owner's two
+  chains are now q0162 and q0166, both waiting.
+
+### Prediction P64 before the closing reading of q0129 (pair alone at m/12, R12 + B12, 0-140 M)
+
+Reader: `stage/review_wave3/b64_pair_close.py` (new; joins R12 + B12, R16n + B + B2 through
+b11_cards as b56/b60 do; phase and separation differences; osculating elements as b60 (quadratic fits
+over +-2 M, M = 0.25); an orbit eccentricity from consecutive separation extremes, e_x = (s_max -
+s_min)/(s_max + s_min), which needs no velocity; member finders; cost from the chain logs; run size).
+Read only as differences between meshes before 15 M is gauge. Bounds applied as decision 0072 item 5
+fixed them (P61-1: 5 deg in pair phase and 0.15 M in separation at every sample; P61-2: da at 30 M,
+here the reference value 0.159 M of the mesh step m/12 -> m/16 itself).
+- (P46-1, written batch 46) No common surface to 140 M: both member finders stay at area mass
+  0.126-0.129. Expectation: MET (no surface above 0.2 to 105 M).
+- (P46-2, second clause) Separation at 130 M 4.5-5.0 M. Expectation [JUDGEMENT]: REFUTED, above 5.0
+  M (the m/12 orbit grew to 5.74 M at 105 M; with a about 4.2 M its period is about 100 M, so 130 M is
+  past apocentre but not yet back at 5 M).
+- (P46-3) 8-11 card-hours, at most 12 counted segments. Expectation: 12 segments (chain log); card
+  hours 10-11 (12 segments of at most 50 min, the last 21 min).
+- (P64-1) The P61-1 bound applied to m/12 against m/16 over 0-140 M first fails in separation
+  between 40 and 45 M (|ds| 0.118 M at 40 M, 0.307 at 50 M; F-20261202-093453-5ee7ea6) and in phase
+  between 50 and 60 M; |dphi| at 140 M between 50 and 120 deg (-59.5 at 105 M). Refuted if |dphi|
+  falls back below 30 deg after 105 M (the split would then be a transient, not a drift).
+- (P64-2) Eccentricity over the common time: e_x of m/16 from its first minimum and the neighbouring
+  maxima 0.20-0.26 (3.12 M against about 4.9 M); e_x of m/12 0.17-0.30; |e_x(m/12) - e_x(m/16)| below
+  0.10 while their semi-major axes (mean of s_max and s_min) differ by more than 0.4 M: the meshes
+  disagree mainly in the orbit's size and period (energy), less in its shape [JUDGEMENT, from P60-2:
+  da grew as t^2, de stayed below 0.11]. Refuted if |de_x| is 0.10 or more.
+- (D56-3, 140-M clause) The run directory 0.35-0.40 TB at 140 M. Expectation: REFUTED, about 0.32 TB
+  (242.6 GiB at 105 M plus about 23 files of 3.9 GB).
