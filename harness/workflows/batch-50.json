@@ -1,0 +1,25 @@
+{
+ "name": "50 (2026-12-01, release core-v0.11)",
+ "what": "core's lead judges the card check of the tensor candidate and makes release core-v0.11 final; then the release clerk",
+ "note": "Rulings: coord/DECISIONS/0057 to 0061. The candidate of release core-v0.11 is branch core/noise-tensor (the tensor stochastic sources of inflation; source commit 01202bb7; published executables scratch/core/exe/core_noise-tensor/). Conditions (b) and (c) of decision 0060 item 1 are met (Track E's independent check names nothing blocking; the battery analysis was rerun with the judged criteria). Condition (a), the card check queue entry q0136 (core-nt-card), has now ended: this round judges it and, if it passed, makes the release. Another session of core works in slot 8 on branch core/multi-field (several scalar fields, on top of the tensor candidate): do not touch that branch or its worktree. Prediction before every run; figures made by registered scripts and looked at; every number with its run id; at most 6 cores.",
+ "stages": [
+  [
+   0
+  ],
+  [
+   1
+  ]
+ ],
+ "items": [
+  {
+   "type": "core-task",
+   "key": "release-v011b",
+   "fable": false,
+   "task": "Round for core's lead without writing new source (about seventy-five minutes). The release clerk follows this session. Your last session left tracks/core/RELEASE-v0.11.md with the words NOT RELEASED: CARD CHECK MISSING and the list of release steps. (1) The card check q0136: check with sacct that its job COMPLETED (nrpic-queue show q0136; if it was preempted or failed for a reason outside the code, retry it, say so first in your report and stop there with NOT RELEASED kept); close the run; judge K1 to K4 with the registered analysis as the handoff section of tracks/core/JOURNAL-noise-tensor.md (branch core/noise-tensor) describes (t_card.py), figure looked at. Track E's own card run of its tests T8 and T9 (queue entry q0137, run E-20261201-153921-9bc2b1f) is a second witness of the card build: read Track E's verdict on it if it is posted, and name it in the release file. (2) If K1 to K4 hold: merge origin/core/noise-tensor into core/nrpic (the touched-lines list in tracks/core/interfaces/CHANGELOG-v0.11-draft.md; apply the one-line fix tracks/core/analysis/b48/t_runs_t2_rows.patch), build, the byte regression of the merged build against .work/build_cpu_v10 (75 items: identical is the prediction), the branch's tests and the quick tests; write tracks/core/RELEASE-v0.11.md final in the form of RELEASE-v0.10.md (first line: release, source commit, REGRESSION PASS, CARD CHECK PASS; a line on Track E's independent check; no words NOT RELEASED), the changelog section core-v0.11 (the options; nothing changes without an option; not done: local coefficients of the tensor sector at noise level 2, several ranks, tensor power per shell during the run, the options no run exercised; the criterion G not held as written), the interface texts ready for the clerk (noise_tensor.md; rng.md section 6.2: the tensor streams are in use), the executables in the NEW directory scratch/core/exe/core_nrpic_v11/ with COMMIT, SHA256SUMS and READY (noise_kick_tensor = false named as the way to a tensor initial slice without later kicks, which Track E's comparison with the published lattice work needs). If a prediction of the card check fails: leave NOT RELEASED, write exactly what failed and what it would take, and say so first in your report. (3) Post the state to E-stoch-inf and orch. Records, commit, push."
+  },
+  {
+   "type": "clerk",
+   "version": "v0.11"
+  }
+ ]
+}

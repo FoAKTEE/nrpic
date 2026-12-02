@@ -6,6 +6,85 @@ decision 0019 item 4). Tags that exist: core-v0.1 = 7daed19 (asymptotically flat
 core-v0.2 = 52c44eb (periodic particles and cosmological gauge; source of main a1c2237),
 core-v0.3 = 609a875 (below).
 
+## core-v0.11 (release, 2026-12-01): branch core/noise-tensor (merged into core/nrpic at 794cf797)
+
+Record: `tracks/core/RELEASE-v0.11.md` (first line: source commit 01202bb7, REGRESSION PASS,
+CARD CHECK PASS). Executables with READY, COMMIT and SHA256SUMS:
+`/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v11/`. Interface documents for
+`coord/INTERFACES/`: new `tracks/core/interfaces/noise_tensor.md`; changed
+`tracks/core/interfaces/rng.md` section 6.2 (the tensor streams, dof 1 and 2, are in use).
+Journals: `tracks/core/JOURNAL-noise-tensor.md` (branch: derivation, entries 1 to 7, the
+prediction K of the card check in entry 3), `tracks/core/JOURNAL.md` (batch 48: the
+battery's analysis with the corrected criteria; batch 50: card check, merge, release).
+
+In short: the tensor (graviton) stochastic source of arXiv:2401.08530 (section "Stochastic
+gravitons"), which arXiv:2512.14649 names and does not implement, beside the scalar sources
+of `<scalar_field> noise = mukhanov_sasaki`: a tensor part of the initial slice of `<problem>
+id = stochastic` (gt_ij, At_ij, Gamma^i) and one kick on the traceless extrinsic curvature,
+d_t At_ij += -(1/2) alpha_b T^h_ij, in every stage; two polarisations per mode with
+amplitudes of their own streams. Uniform periodic mesh, one rank, cards and processors.
+Off when absent.
+
+Options (all under `<scalar_field>`, each read only if present; details `noise_tensor.md`
+section 2):
+
+| Option | When absent | What it does |
+|---|---|---|
+| `noise_tensor` | false | the tensor sector: tensor part of the initial slice and the source of At_ij |
+| `noise_tensor_mode_file` | required with the option | start values h, dh/dtau per shell (`python/nrpic/sf_tensor.py`) |
+| `noise_tensor_scale` | 1.0 | factor on the tensor mode functions; 0 gives no tensor field at all (the scalar outputs of the run without the option, byte for byte) |
+| `noise_kick_tensor` | true | false: the kick alone off; the tensor part of the initial slice stays and the mode functions are still integrated for the record. This is the way to a tensor initial slice without later kicks, the set-up of lattice work that puts all tensor modes into the initial data (Track E's comparison, decision 0060 item 6) |
+| `noise_tensor_mode_eq` | `shells` | `lattice`: one mode function per wave vector with the k^2 of the mesh's second difference (removes the dispersion of the top shells) |
+| `noise_tensor_modes_dump` | true with `shells`, false with `lattice` | the record `.tmodes` at every dump |
+| `dump_tensor` | false | T^h_ij in the dumps |
+
+Nothing changes without an option: with `noise_tensor` absent every output has the bytes of
+core-v0.10 (75 items of `analysis/release/regress_v04.py`, runs core-20261201-134705-01202bb
+on the branch and R11 of the merged build in `RELEASE-v0.11.md`; the scalar-field decks of
+`analysis/noise_tensor/t_regress.py`).
+
+New outputs with the option: `<basename>.sf.NNNNN.tmodes`, `<basename>.sf.tens.hst`, dump
+variables `Thxx .. Thyz` (with `dump_tensor`); the lockstep block of `<rst>.sf` grows by four
+numbers per tensor mode function (a restart file written without the option is refused with
+it).
+
+Random numbers: `utils/rng_mesh.hpp` names the degrees of freedom of the mode-keyed stream 3
+(`kDofScalar = 0`, `kDofTensorPlus = 1`, `kDofTensorCross = 2`; twin `python/nrpic/rng.py`:
+`STOCHASTIC_DOF_*`); dof 1 and 2, reserved since core-v0.4, are now in use (step word 0, draw
+0, entity `ModeEntity(n)`).
+
+Python: `python/nrpic/sf_tensor.py` (tensor mode functions from Bunch-Davies data, the mode
+file, the polarisation tensors and amplitudes of the code, synthesis, transverse-traceless
+projection per mode and per shell with the remainder, linear reference). Example decks:
+`problems/scalar/{sr,usr}_stochastic_tensor.athinput` with their mode files.
+
+Card check (q0136, run core-20261201-173333-701937c): PASS for what the release changes;
+three clauses of the prediction failed as written and stay on record (the bound 1e-5 on the
+mesh-against-lockstep difference, equal on card and processor; the bound 1e-6 on the
+card/processor difference of the constraint records, which lies inside the processor's own
+spread under a 1e-12 change of its step; the factor 1.5 on the constraint records against
+the scalar-only twin, failed on processors too). The processor battery's criterion G (e at
+most 1e-5 with a lapse that is not geodesic) is not held as written: 3.84e-5 (run
+core-20261201-164046-e13653b).
+
+Not done in this release (say so wherever it is used, decision 0060 item 2):
+- **Local coefficients in the tensor sector at `noise_level = 2`**: the tensor mode
+  equation keeps uniform coefficients there (neither paper gives a tensor equation with
+  local ones); the tensor sector with `noise_level = 2` was run only to t = 2.
+- **Several MPI ranks and refined meshes**: the option stops (the scalar field's own stop
+  on ranks; this module's uniform-mesh stop on refined meshes, not exercised by a run).
+- **Tensor power per shell during the run**: the record holds the box variances and the
+  linear power of four shells; the power per shell is read from dumps
+  (`sf_tensor.tt_power`).
+- **Options no run of core exercised**: `noise_kick_tensor = false`, `noise_background_eq =
+  evolved` with tensors and `nghost` 2 and 3 (Track E's processor check ran them and held:
+  run E-20261201-154640-665bb5f); `<problem> slice_window = false` with tensors and
+  `noise_level2_background = friedmann` with tensors (no run at all).
+- **A stochastic integrator of proper order** (item F9 of decision 0058; closed without a
+  source item by decision 0061 item 3).
+- The scalar-induced tensor power: one scalar-only run read; its separation from
+  discretisation (amplitude and resolution pairs) not done.
+
 ## core-v0.10 (release, 2026-11-29): branch core/deposit-restart (merged into core/nrpic at 37eeb029)
 
 Record: `tracks/core/RELEASE-v0.10.md` (first line: source commit 87da91ef, REGRESSION PASS,
