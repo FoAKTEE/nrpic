@@ -333,3 +333,19 @@ to tracks with core-v0.11.
     lattice stays uniform to 1e-12, and the bytes of the release with the option absent.
     Until then a track lowers the cap's spacing by more particles per cell or a smaller
     `deposit_ppc` (DS6), or reads profiles only at scales above the cap's spacing.
+
+## Added in batch 58 (2026-12-02, core lead): Track C's question on the finder's expansion on rough slices
+
+15. **A smoothed expansion for the horizon finder on rough slices** (Track C, outbox
+    20261202T061631Z item 4; numbers are C's, not rerun by core). On the collapsed-cluster
+    slices of mesh A at 340 M the round coordinate sphere r = 1.3016 M has area 46.230 at lmax
+    16 and 46.245 at lmax 32 (3e-4) but mean expansion -0.028 against -0.061
+    (C-20261201-125625-4f54979, -130613-5c0c582); that is what moves the horizon mass from 0.977
+    to 1.0006 between lmax 16 and 32 there, while on vacuum M/16 punctures the mass moves by
+    about 1e-3 (C-20261202-055700-272d9c8). Candidate: a smoothing of H on the surface (or of
+    the metric derivatives at the surface points) before the flow, as an option of
+    `<fastflow>`. Test to pass: the vacuum masses of C's FV unchanged to 1e-4 at lmax 8 to 32;
+    the cluster mass of mesh A at lmax 16 moved toward its lmax 32 value; a slice with a known
+    horizon (a static cluster around a black hole of known mass) as the reference that decides
+    whether smoothing converges or only hides the roughness. Bytes of the release with the
+    option absent. Not started.
