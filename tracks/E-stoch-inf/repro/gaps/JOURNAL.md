@@ -99,3 +99,45 @@ keeps its verdict; the graviton rows of P0 are pointed to the tensor section (co
 Pass: 2 workers, about 60 min wall, 2 cores, outputs about 0.1 GB (npz). G-B: 2 cores x 33 min,
 dumps 2 x 9 x about 55 MB = 1 GB. G-C: 10 runs x 34 core-minutes, 2 at a time in three registered
 runs, dumps 10 x 10 x about 36 MB = 3.6 GB. Nothing is deleted.
+
+## Entry 2 (2026-12-02 01:25 PST): outcome of G-A, paper B's Figs. 2-6 at level 2
+
+Runs: dump pass E-20261202-090222-cd19618 (repro/figs' `dumppass.py` unchanged, all 39 dumps of
+AL2S + continuation and AL2U, 2 cores, 15 min); figure runs E-20261202-091758-00c1ad4 (first) and
+E-20261202-091945-cb0f654 (second: P1's 100 per cent bands read as (max - min)/2, wider y range of
+the medians panel; every other output byte-equal in content). Figures looked at: `fig/fig_l2_compare.png`,
+`fig2_l2_sr_contrast.png`, `fig5_l2_usr_spec_ratio.png`, `fig6b_l2_usr_Kspec.png` (the others opened
+as well; same layout as repro/figs' level-0 figures). Numbers: `fig/compare_l2.json`.
+
+- A1 HELD (by far). 68 per cent half-widths, level 2 over level 0 (RSF256, USF256: release, shells) at
+  the last dump: SR delta phi 1.00007, delta Pi 1.0010, delta K 1.00007, R^NR 1.00012; USR 1.0004 for
+  all four. Largest |ratio - 1| over all common dumps after N = 0.5: SR 1.3e-4 to 1.4e-3 (delta Pi),
+  USR 4.6e-4 to 1.0e-3 (delta Pi). The predicted bound was 1 to 2 per cent. Consequence held: the
+  audit's rows with level-2 widths give P1 (pixel) / ours = 3.89-3.98 (SR delta Pi before entry),
+  3.48-3.50 (SR end, 68 per cent), 3.75-3.76 (SR end, 100 per cent), 3.94, 3.94, 4.06 (USR end: delta Pi,
+  R^NR 68 and 100 per cent), 2.16-2.64 (USR early, interpolated between dumps 0.5 e-folds apart).
+  Level 2 does not touch the amplitude factor.
+- A2 HELD. N95 of delta phi/phi_b 3.912 and of R^NR 3.435 in SR, identical to level 0 (same dumps).
+  USR double feature present (figure); the USR N95 of R^NR is 8.01 against 7.77 at level 0, the
+  dump spacing (0.52 against 0.26 in t), not the run.
+- A3 HELD. Delta[R^NR] at N_f, level 2 over level 0 on the mesh (AL0S, AL0U): largest 7.9e-5 (SR),
+  7.0e-4 (USR), as Fig. 9 of RESULTS; over the release on shells (the level-0 Figs. 3, 5): 1.35e-2
+  and 1.65e-2 at the top shells, 3.5e-4 and 1.9e-4 for k <= k_max/2. NR over the lockstep shell
+  reference: 1.72e-2 and 2.15e-2 at the top shells, 4.6e-4 and 4.0e-4 for k <= k_max/2; NR over MS
+  within 3/sqrt(count) at 99.68 and 99.71 per cent of the shells. Unpredicted, explained by a run
+  that could have failed: the per-mode relative rms against the shell reference is 0.114 (SR) and
+  0.113 (USR) at level 2 and the same at level 0 on the mesh (AL0S 0.114, AL0U 0.113), against
+  7.9e-4 for RSF256 on shells: it belongs to the mesh mode equation (per-wave-vector stencil
+  frequency, phases drift against the shell reference while shell powers agree), not to level 2.
+- A4 HELD. Fig. 6 at level 2 with P1's binning (shells with more than 10 modes): medians over the
+  injected shells of Kt/K, Q/K and Delta[K] equal level 0 within about 1 per cent at every common time
+  (SR N = 1.49, 1.98, 3.44, 8.10: Kt/K 0.703, 1.10, 1.41, 4.38e-8 at both levels; Q/K at N_f 1.516e-9
+  against 1.514e-9; Delta[K] at N_f 9.44e-20 against 9.42e-20 in P1's units; USR N = 2.05, 3.55, 5.53,
+  8.01, 10.0: Kt/K 1.10, 1.17, 3.31, 0.0165, 3.61e-6 at both; Q/K at N_f 9.40e-7 against 9.43e-7). USR
+  Delta[K] falls from its maximum by 5.7e8 (median) against 7.1e8 at level 0; the maximum is sampled
+  by the dumps (every 0.52 against 0.26 in t) [JUDGEMENT]. The USR hierarchy returns after the
+  plateau at level 2 as at level 0 (S26 stays IN PART).
+- A5 HELD. Records over the plateau N in [0.75, 2.0], level 2 over level 0 (median, largest
+  deviation): <|H|/[H]> 1.0000046 / 4.8e-4 (SR, RSF256), 1.00000002 / 7.8e-5 (USR, USF256);
+  <|M|/[M]> 1.00005 / 5.8e-4, 1.00002 / 1.2e-4; the same against AL0S/AL0U. The level-2 dumps carry
+  no constraint fields, so the per-cell bottom panels exist at level 0 only (G-B covers them at 64^3).
