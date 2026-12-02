@@ -1989,3 +1989,42 @@ terminates the largest process]. The script went on to A2@200:F.
 - Failed predictions: C42-1, C42-2, C42-3; N46-1 (+-15-deg clause), N46-3 (second band).
 - Background at the end: `nrpic-run finish F-20261126-131751-89eaff8` (checksums of C2, 608 GB);
   see HANDOFF for what it writes.
+
+## 2026-12-01 batch 56 (lead, about 75 minutes): q0129 partial read; PHASE_PLAN; DISK; G2 lacks
+
+Start 21:34 PST (`date`); main merged (decisions 0058 to 0066; 0059 item 3 names this track; 0063
+item 5 and 0064 items 6-7: chain limit per owner, disk lists); no pause flag; inbox: seven info
+messages (rulings 0057, 0058, core's finder-grid defaults, 0059, release core-v0.11, 0063, 0064).
+q0129 (F-B12-to140, run F-20261201-132855-a0e2e04) is STILL RUNNING: chain/STATUS QUEUED, 8
+segments done (jobs 5998-6043), last stop at 105.18 M (cycle 40390), job 6050 pending; 70 restart
+files of 3.7-4.1 GB in its rst/ (every 1.5 M, as the queue entry asked). P46 cannot be closed in
+this session; the parts it can judge on outputs to 105 M are read below with a run that is NOT
+closed (said so; the reading is repeated when the chain ends).
+
+### Prediction D56 before the disk reading `stage/review_wave3/b56_disk.py` (processors, 1 core)
+
+The two largest directories of the program are this owner's (orch: 796 and 608 GB): A2
+(F-20261124-210400-902c650, m/16, 22-200 M) and C2 (F-20261126-131751-89eaff8, m/12, 20-200 M).
+- (D56-1) Restart files are at least 95 per cent of each of the two (A2: 157 files of about 5 GB;
+  C2: 138 files of about 4.4 GB); the rest (trackers, finder files, 2D slices, history) is below
+  40 GB in each. Refuted if any other output exceeds 5 per cent of either.
+- (D56-2) Keeping the first, the last and the named restart files (A2: 00078 at 110 M, 00166,
+  00180 at 200 M; C2: 00144 at 200 M) would free at least 1.2 TB over A2 and C2 together.
+  Refuted below 1.2 TB.
+- (D56-3) All of scratch/F-hills is between 1.6 and 2.4 TB, and q0129's run (still running)
+  holds about 0.27 TB already and will hold 0.35-0.40 TB at 140 M (93 files of about 3.9 GB).
+  Refuted outside either band.
+
+### Prediction P56 before the partial reading of q0129 (pair alone at m/12, 21 -> 105 M so far)
+
+Reader: a copy of b46_pair_phase.py's pair comparison extended to R12 + B12 (this run), against
+the pair alone at m/16 (R16n + B + B2), on what exists (trackers to about 105 M). The passage's
+m/12 - m/16 pair phase was -4.9 deg at 60 M, -47 at 80 M, -71 at 100 M (PP46/N46 above).
+- (P56-1) Pair alone, m/12 minus m/16: |dphi| below 5 deg at 60 M and below 15 deg at 100 M (the
+  pair alone has no tidal pericentre; its m/12 error stays the size of the R12 trend, +0.34 deg at
+  20 M growing about linearly to about 2 deg by 100 M [JUDGEMENT]). Refuted by |dphi| at 100 M of
+  47 deg or more (then the phase split of the passage is the m/12 pair's own error, and m/12 is
+  not admissible for the pair: 0059 item 3(c)).
+- (P56-2) = P46-2's first clause: the pair's first pericentre after 21 M has a minimum separation
+  of 2.9-3.3 M between 65 and 90 M. Refuted outside the band.
+- (P56-3) = P46-1 to 105 M: no common surface (both member finders at area mass 0.126-0.129).
