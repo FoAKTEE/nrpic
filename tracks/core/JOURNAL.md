@@ -4448,7 +4448,7 @@ seven refusals; G the functions under set -u with RUNDIR unset/empty/"/"/relativ
 nothing). `scripts/tests/test_submit_chain.py` on the new script: TEST PASS as before (its 34
 expectations). Refuted by any check failing.
 
-### Outcome KR (06:46Z), run core-20261202-064455-e9bd4bf (both tests, 1 core, under two minutes; figures `fig_keep_rst.png` and `fig_submit_chain.png` looked at)
+### Outcome KR (06:45Z; first written as 06:46Z), run core-20261202-064455-e9bd4bf (both tests, 1 core, under two minutes; figures `fig_keep_rst.png` and `fig_submit_chain.png` looked at)
 
 - `test_keep_rst.py` against the script of 7a8da8c8: **TEST PASS, 29 of 29 checks held** (my
   "30" was a miscount: A0 5, A1 1, B 4, C 1, D 4, E 4, F 7, G 3). A0: the new script without
