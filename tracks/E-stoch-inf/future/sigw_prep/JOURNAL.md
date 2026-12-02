@@ -238,3 +238,16 @@ the same decks and seed, release v12; the reader scales the linear reference by 
 - H2 [JUDGEMENT, a guess]: the even-part box mean <Pi> departs from the homogeneous member's Pi at the same t by more
   than 3e-3 relative at the last dump in large NG (full amplitude) and by less than 1e-3 in Case I. This says only
   whether the box mean moves with the offset; it names no cause.
+
+## Entry 6 (2026-12-02 12:10 PST): the half-amplitude pairs; a reader mistake found and corrected before judging H1
+
+- Members: run E-20261202-194934-2e3d68e (4 members, +-0.5, release v12, completed, about 10 min each).
+- First reading, run E-20261202-195953-8818e1a (completed; its half-amplitude ratios are WRONG and are not quoted):
+  it gave paired ratio - 1 = 3.00 to 3.02 on every shell of both half pairs. Cause, checked on the files: the
+  lockstep `.modes` of a member already carry `noise_mode_scale` (R and dR of the +0.5 member are 0.5 times those of
+  the +1 member on every shell, and the -0.5 member's are -0.5 times; `coord/INTERFACES/multi_field.md`: "factor on all
+  mode functions"), so the extra factor 0.5 that entry 5 announced for the reader counted the amplitude twice (the
+  linear power came out 1/16 of the full pair's, the odd power 0.249 of it). Entry 5's line "the reader scales the
+  linear reference by 0.5" was wrong; the reader now applies no factor (`scripts/read_pairs.py`, docstring of
+  `read_pair`). The full-amplitude numbers of that run are the same as those of run E-20261202-194634-8c4bd46.
+- The corrected reading is the next registered run; H1 and H2 are judged on it below.

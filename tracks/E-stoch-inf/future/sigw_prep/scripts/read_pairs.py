@@ -62,7 +62,9 @@ def window(k, a, hub, eps1, sigma, s):
     return 0.5*(1.0 + np.tanh(x)), 0.5*s*hub*(1.0 - eps1)/np.cosh(x)**2
 
 
-def read_pair(dp, dm, deck, form, scale=1.0):
+def read_pair(dp, dm, deck, form):
+    """The lockstep .modes of the + member carry noise_mode_scale (R and dR are multiplied by it: JOURNAL entry 6),
+    so the linear reference needs no amplitude factor at any scale."""
     pr = deck_params(deck)
     L = float(pr["mesh/x1max"])
     nmax2 = int(pr["scalar_field/noise_nmax2"])
@@ -100,7 +102,7 @@ def read_pair(dp, dm, deck, form, scale=1.0):
         dR = (md[:, 3] + 1j*md[:, 4])[idx]
         if form == "kick":
             wk, _ = window(kq, hdr["a"], hdr["H"], hdr.get("eps1", 0.0), sigma, sharp)
-            clin = scale*L**-1.5*wk*R*alpha
+            clin = L**-1.5*wk*R*alpha
         else:
             if c12 is None:          # first dump is t = 0: the slice
                 w0, w0p = window(kq, hdr["a"], hdr["H"], hdr.get("eps1", 0.0), sigma, sharp)
@@ -110,7 +112,7 @@ def read_pair(dp, dm, deck, form, scale=1.0):
                 c1 = (A*np.conj(dR) - np.conj(R)*B)/det
                 c2 = (R*B - A*dR)/det
                 c12 = (c1, c2)
-            clin = scale*L**-1.5*(c12[0]*R + c12[1]*np.conj(R))*alpha
+            clin = L**-1.5*(c12[0]*R + c12[1]*np.conj(R))*alpha
         pnr = np.bincount(inv, weights=np.abs(cr)**2)
         plin = np.bincount(inv, weights=np.abs(clin)**2)
         dnr = ks**3*L**3*(pnr/cnt)/(2*np.pi**2)
@@ -136,7 +138,7 @@ def read_pair(dp, dm, deck, form, scale=1.0):
             c = sf.read_con_history(f)
             con[tag] = dict(time=c["time"].tolist(), H_ratio=c["H_ratio"].tolist(), M_ratio=c["M_ratio"].tolist(),
                             H_rms=c["H_rms"].tolist())
-    return dict(L=L, nmax2=nmax2, sigma=sigma, sharpness=sharp, scale=scale, dumps=out, con=con)
+    return dict(L=L, nmax2=nmax2, sigma=sigma, sharpness=sharp, dumps=out, con=con)
 
 
 def read_bg(d, deck, model_res, table_path):
@@ -166,13 +168,11 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--pairs", default="")
     ap.add_argument("--bg", default="")
-    ap.add_argument("--scales", default="", help="pair=amplitude,... (default 1; the linear reference is scaled)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     rec = json.load(open(a.recon))
     res = dict(pairs={}, bg={})
     runs = a.run.split(",")
-    scales = {x.split("=")[0]: float(x.split("=")[1]) for x in a.scales.split(",") if x}
 
     def find(member):
         for r in runs:
@@ -182,7 +182,7 @@ def main():
     for p in [x for x in a.pairs.split(",") if x]:
         model, form = p.split("_")[:2]
         deck = os.path.join(a.inputs, f"sigw_{model}_{form}_n32.athinput")
-        res["pairs"][p] = read_pair(find(p + "_p"), find(p + "_m"), deck, form, scales.get(p, 1.0))
+        res["pairs"][p] = read_pair(find(p + "_p"), find(p + "_m"), deck, form)
         print(p, "read", flush=True)
     for b in [x for x in a.bg.split(",") if x]:
         model = b.split("_")[0]
