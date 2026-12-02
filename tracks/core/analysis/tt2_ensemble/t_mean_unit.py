@@ -9,7 +9,8 @@ matter channel; both sectors; aliased pairs with the control sigma = +1; kicks o
 (= R3) the gauge maps: Poisson forms against sf_tt2.poisson_terms, flat forms against a
 mesh evaluation, the algebra of (F.1) against the literal rule (E.8) with continuum
 symbols, an exact time shift of FLRW, the band between the lattice forms; M4 the Wick
-mean and the exact variance against 4000 random draws, with the two controls.
+mean and the exact variance against 4000 random draws, with the two controls; M5 decks
+outside the assumptions about the noise are refused.
 Writes mean_unit.json and fig_tt2mean_unit.png; exit status 1 if a test fails.
 """
 import json
@@ -399,12 +400,39 @@ def figure(out):
     fig.savefig(os.path.join(out, "fig_tt2mean_unit.png"), dpi=150)
 
 
+def m5():
+    """Decks outside the assumptions about the noise are refused."""
+    path, ov = deck_model("sr_stochastic", 16, 9)
+    cases = {"noise_level = 1": ["scalar_field/noise_level=1"],
+             "noise_level = 2": ["scalar_field/noise_level=2"],
+             "one scalar kick off": ["scalar_field/noise_kick_k=false"],
+             "two fields": ["scalar_field/nfields=2"],
+             "a 1+log lapse": ["z4c/lapse_oplog=2.0"],
+             "noise_mode_eq = mesh": ["scalar_field/noise_mode_eq=mesh"],
+             "nmax2 above (N/2 - 1)^2": ["scalar_field/noise_nmax2=64"]}
+    for lab, extra in cases.items():
+        try:
+            tm.model_from_deck(t2.read_deck(path, ov + extra))
+            refused = 0.0
+        except ValueError:
+            refused = 1.0
+        check(f"M5 refused: {lab}", refused, 1.0, lower=True)
+    try:
+        tm.model_from_deck(t2.read_deck(path, ov + [f"scalar_field/noise_kick_{k}=false"
+                                                    for k in ("pi", "k", "a")]))
+        ok = 1.0
+    except ValueError:
+        ok = 0.0
+    check("M5 accepted: the three scalar kicks off", ok, 1.0, lower=True)
+
+
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     m1()
     c = m2_m3()
     m4(c)
+    m5()
     RES["failed"] = FAIL
     with open(os.path.join(out, "mean_unit.json"), "w") as fp:
         json.dump(RES, fp, indent=1)

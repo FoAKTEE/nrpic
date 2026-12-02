@@ -599,7 +599,7 @@ or of the kicks can balance 8 pi <S_x>; what stands against it is the box mean o
 quadratic geometric terms, of relative order eps1 and not computed here. A correcting
 message goes to both recipients.
 
-## Entry 11 (11:21): both sectors against a run (three degrees of freedom), prediction
+## Entry 11 (11:19): both sectors against a run (three degrees of freedom), prediction
 
 Not asked by the specification, but the module claims both sectors and so far only its
 equality with the per-realisation reference shows it (M2, 2e-15). The predecessor's pair
@@ -610,3 +610,15 @@ degrees of freedom (R, +, x) with the seed's draws, at the dumps t = 0.49, 0.98,
 2.95. Prediction: d <= 1e-3 at every one (the predecessor's reference: 1.8e-5 to 8.4e-5
 on |n|^2 <= 16); the matter term alone misses by more than 1 (tensor x tensor terms
 carry the field). Refuted by d > 1e-2.
+
+Outcome (run core-20261202-191936-12df2ff, 57876 pairs of the degrees of freedom R, +, x,
+`fig/fig_ut32.png`): d = 1.6e-5, 1.4e-5, 7.6e-6, 1.0e-5 at t = 0.49, 0.98, 1.96, 2.95,
+correlation 1.00000000; the matter term alone misses by 3.2, 2.2, 1.8, 1.7. Both
+predictions HELD. So the three-degree-of-freedom pair sum is verified against AthenaK on
+one pair, one seed, seven wave vectors; an ensemble of seeds with tensors is still not
+run. Mean shell-1 power with both sectors at t = 2.95 (three axes): 1.62e-24, fourteen
+times the scalar sector's 1.13e-25 on the slow-roll deck and about six times the 2.8e-25
+of the inflection deck's own scalar sector (79358bb).
+Unit tests: seven refusals and one acceptance added (M5: noise levels 1 and 2, a mixed
+kick, two fields, a lapse, the mesh mode equation, a kick set beyond the mesh; the three
+kicks off accepted); rerun on the final module: see the next commit.
