@@ -5,7 +5,7 @@ feed the runs' curvature spectrum into the radiation-era kernel. Locators: `<arX
 the fetched sources `kb-data/raw/arxiv/<id>/<version>/src/<main tex>` (1804.08577v2 `2ndOrderGW_rev.tex`,
 2109.01398v2 `template_review.tex`, 2604.03628v2 `main.tex`), read by this package at those lines.
 
-## Entry 1 (2026-12-02 14:30 UTC): what is computed, predictions for the kernel tests
+## Entry 1 (2026-12-02 14:24 UTC): what is computed, predictions for the kernel tests
 
 Kernel (my implementation, `scripts/kt.py`, written from the source and not from any other script of the
 program): Kohri-Terada (KT), radiation era, late-time oscillation average, Poisson gauge with h_ij/2 in the
@@ -52,7 +52,7 @@ Tests, each with the number it must reproduce (prediction) and what refutes it:
 - T6 convergence: halving dz (t panels) and doubling the s panels changes Q(1) by < 1e-8 relative and
   the application spectra (entry 2) by < 1e-4 relative at every k.
 
-## Entry 2 (2026-12-02 14:30 UTC): predictions for the applications (written before any of them runs)
+## Entry 2 (2026-12-02 14:24 UTC): predictions for the applications (written before any of them runs)
 
 Inputs: (i) the linear Mukhanov-Sasaki spectrum of paper B's inflection potential (P1:409-413: Lambda =
 1.86e-6, v = 0.198, phi0 = -1.2 M_Pl), from the mode integration of `usr/scripts/usr_reference.py` (its
@@ -100,7 +100,7 @@ the box covers the rise of the peak, not the peak.
   |dOmega/Omega| <= 1e-3 at every k (it is F^2 times P times an order-one integral); the C and Z terms
   (L575-583) are not computed and are taken as the same order [JUDGEMENT].
 
-## Entry 3 (2026-12-02 14:40 UTC): outcomes of entry 1, and predictions for the follow-up tests T7
+## Entry 3 (2026-12-02 14:37 UTC): outcomes of entry 1, and predictions for the follow-up tests T7
 
 Runs: E-20261202-142626-553e0f9 (failed, syntax error in tests.py), E-20261202-142634-09db7a2 (failed writing numpy
 booleans to json), E-20261202-142856-06c30ea (stopped by me: log(0) on the singular line, cancellation in
@@ -145,3 +145,52 @@ Predictions for T7 (`scripts/tests2.py`), written before it runs:
   Refuted if my curve shows structure at 0.8 or base and refined differ there by more than 1e-6.
 - T7d Q(1) on a third grid (dz 0.005, 256 s panels): converges to within 1e-7 of the refined value; which of base and
   refined is nearer is not predicted.
+
+## Entry 4 (2026-12-02 14:45 UTC): outcomes of T7 (entry 3) and of the applications (entry 2)
+
+T7, run E-20261202-143744-b488b63 (`tests2.json`, `fig_tests2.png` looked at):
+- T7a FAILED AS WRITTEN at k~ = 0.9 only, the cause confirmed: the excess at k~ = 0.8 falls from 0.438 (Delta 0.02) to
+  0.109 (Delta 0.01), a factor 4.003, i.e. Delta^2 exactly; at k~ = 0.7 the ratio is 1.0020; at k~ = 0.9 it is 1.032
+  (0.008 at Delta 0.01), still inside the Delta^2 smoothing of the zero at 0.816, which I put too far.
+- T7b HOLDS: the infrared ratio is the s-average of the kernel: measured 0.53996 against 0.53753 (Delta 0.05,
+  k~ = 1e-3; 0.45 per cent), 0.53798 against 0.53753 (Delta 0.02, k~ = 1e-3; 0.08 per cent); R(t) runs from 0.549 (t =
+  10) to 0.536 (t = 1e5) towards 8/15 = 0.533. So the erf form of 2109.01398:L954-961 overstates the infrared tail of a
+  narrow lognormal by 1/0.54 = 1.85 for k << Delta k_p: it carries the kernel's value at u = v across the whole
+  triangle. [VERIFIED in my kernel; whether Pi-Sasaki's own paper has the factor is TO VERIFY: not in the corpus]
+- T7c HOLDS: Q(n_s) on 0.6, 0.65, ..., 1.0 is smooth (quartic fit through the other eight points misses Q(0.8) by
+  4.7e-7; base and refined grids agree to 6e-8); Q(0.8) = 0.795859, so the printed 0.7956 of L379 is 2.6e-4 off the
+  curve through the neighbouring printed entries [JUDGEMENT: a misprint or a rounding slip in KT's table].
+- T7d HOLDS: the third grid gives Q(1) = 0.8222435635; base differs from it by 4e-10, the refined grid by 5.2e-8 (the
+  refined grid is the outlier; the 5e-8 is a grid artefact of one grid choice, far below every use here). KT's
+  comment value differs from the fine grid by 4.9e-9.
+
+Applications, runs E-20261202-142856-7921c7a (linear spectrum), E-20261202-142906-b9fe50c (shell spectra),
+E-20261202-143650-ccf76da (kernel; `apply.json`; figures `fig_spectra`, `fig_omega`, `fig_runs`, `fig_band` looked at):
+- S1 HOLDS: the reference's procedure with my background reproduces `usr_spectrum_Nf.csv` on 3414 shells to 3.9e-8
+  (max) and H* to the last digit. The early-start variant (Bunch-Davies at k/aH = 200) differs from the reference's
+  start (k/aH = 20 at |n| = 1) by up to 1.0e-3 at the lowest shells, 2.1e-5 rms.
+- A1 HOLDS: Delta peaks at kappa_p = 169.7 a*H* with 1.150, then a plateau that falls slowly (1.107 at 1000, 1.009 at
+  2.9e4; slope -0.0275 per e-fold of k): after the USR phase the field sits at the inflection with eps1 ~ 1e-12 and
+  inflation lasts 154.8 e-folds after N* (both backgrounds). There is also a dip to 5e-15 at kappa = 0.059. Omega
+  peaks at k = 207 (1.22 kappa_p) with Omega = 1.069, Omega/Delta_peak^2 = 0.808. The table edge (3e4) changes Omega by
+  1.2e-6, 2.0e-5, 4.4e-4 at k = 100, 300, 1000 (extension by the fitted slope). Grid refinement: 2.9e-8 at most.
+- A2 HOLDS. (a) USF256 run against the same realisation's linear power: Omega ratio - 1 = +5e-4 ... +9e-4 inside the
+  band (+1.9e-3 at most up to k = 64; +2.8e-3 to +4.2e-3 between 64 and 128, where Omega comes from the band edge),
+  against the exact bound 1.51e-2 (per-shell e_max = 7.5e-3 over all 3414 shells) and the forecast 2e-3; the sign is
+  positive at every k (the run's power sits above its linear field by about 4e-4 kernel-weighted). (b) run against MS:
+  -5.6e-3 ... -2e-3, almost all of it the realisation (linear field against MS: -6.1e-3 ... -2.7e-3). (c) G3 ensemble
+  (256 maps) R^NR against MS: +1.4e-3 ... +3.6e-3 (2.8e-3 at most in the band, forecast 3e-3), zeta against R^NR:
+  +3.17e-4 at every k (a k-independent power ratio, per shell at most 2.1e-4 [JUDGEMENT: the zeta map's linear
+  coefficient, not the hybrid term, which would rise towards low k]). Nothing surprising: no bound violated.
+- A3 FAILED AS WRITTEN in the direction of the in-band share: band 1-64 over whole = 0.79 (k = 1), 0.78 (2), 0.75 (4),
+  0.69 (8), 0.55 (16), 0.40 (32), 0.53 (48), 0.24 (64); band 1-32: 0.34, 0.32, 0.28, 0.20, 0.07, 0.11 at 1, 2, 4, 8,
+  16, 32. I predicted <= 0.5 at k <= 16 and <= 0.2 at k <= 8 for the 256 band: the kernel's weight at large u falls
+  as u^-4, so the shells just below 64 (Delta 0.86-1.02) already carry most of it; the 128 band, whose top shell has
+  Delta = 0.53, is the case I described. Omega's own peak (k = 207) lies outside both boxes. Band needed at that peak
+  (scan on a grid of factor 1.36): 10 per cent with [0.40, 3.42] k_pk = [82, 708] (factor 8.6; predicted >= 10 and
+  [kappa_p/3, 3 kappa_p]: roughly right, slightly too wide), 1 per cent with [0.215, 8.6] k_pk = [44, 1780]
+  (factor 40; predicted k_hi >= 6 kappa_p: holds, 10.5 kappa_p).
+- A4 HOLDS at the peak, FAILED AS WRITTEN at its maximum: with f_NL = 0.011074 (a = 3 f_NL/5 = 0.006644) the hybrid term
+  changes Delta by 3.3e-4 at its peak and Omega by 7.9e-4 at Omega's peak, 1.4e-3 at most over 0.3 <= k <= 1000
+  (predicted <= 1e-3 everywhere). For contrast, the sharp-end USR value f_NL = 5/2 gives a^2 Delta ~ 2.6: the expansion
+  is not perturbative there (dOmega/Omega = 471 at the peak) [the review's criterion A F^2 > O(1), 2109.01398:L1112].
