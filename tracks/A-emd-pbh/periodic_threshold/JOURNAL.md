@@ -2366,3 +2366,61 @@ Predictions [JUDGEMENT]:
 Refuted: any found row or a negative sphere integral (a trapped surface at the crossing: then the weak in-run statement
 missed one); G1 not at reason 4 (the offline repeat does not reproduce the run there). If G1-G3 hold, clause (iii)
 holds in the strong form at BOTH restart files after the crossing (343.9 and 360), which are all that exist.
+
+### Outcome P2p (q0144, run A-20261202-125122-f42448f, 0.8394 card-hours; reader A-20261202-200859-69ca8b4 a2_invariant.py --n 128, fig_a2x.png looked at; pair reader A-20261202-201217-df7324a p2p_pair.py, fig_p2p_pair.png looked at) - 12:16 PST
+- Lattice one-to-one (128^3). Global forward min J over the lattice: +1.78e-5 at t = 55.007 (probe proper time tau
+  51.39), -4.57e-6 at t = 60.007 (tau 54.10; 88 cells <= 0, all at the centre, |x| < 0.002); the centred J crosses at
+  the same snapshot pair (+1.29e-4, -2.9e-7). First crossing: tau in (51.39, 54.10], linear in J 53.55; coordinate
+  (55, 60]. P0L on the same reader (P0X, A-20261201-125233-f505653/P0L_inv): tau in (71.95, 76.00], linear 75.77.
+- (ii') HOLDS (tau in [47, 56]; refuted at or after 60): the whole bracket lies inside the band.
+- The expectation of 03:02 ([56, 63], "(ii') fails"; refuted below 55) is REFUTED: the bracket ends at 54.10. It had
+  lost its basis with NP64; it stays on record as a failed expectation.
+- My expectation of 12:08 ([53, 58], from the Newtonian twins) is NOT CONFIRMED as written: the linear-J value 53.55
+  is inside, the bracket (51.39, 54.10] reaches 1.6 below the band's lower edge. Its basis is REFUTED in the measure that
+  matters: against the GR continuum central element (48.3-49.1) P2p is 4.7-12.0 per cent late, against 46.5-57.3 for
+  P0L; its "twin" NP64 is 40.6-45.6 per cent late against the Newtonian continuum. The GR member fell far more than its
+  fixed-mesh Newtonian twin when the particles per root cell went from 1 to 8.
+- Against each slice's own exact crunch: P0L 26.6-33.7 per cent (reference B, 56.83); P2p 14.8-20.8 (offset-1 shell
+  44.78), 10.3-16.2 (r0 = 0.30 shell 46.57), 8.6-14.4 (central element from the ID deposit 47.30).
+- The cap clause of 21:46 ("if (ii') holds, the cap's averaging does not carry most of P0L's lateness") cannot be drawn
+  as written: its premise was that P2p's deposit of the peak is a root-cell average like P0L's. That holds at t = 0
+  (rho < 4 rho_m, core) but not during the collapse: under deposit_adaptive the cap is root + floor(log2(cbrt(N_root
+  rho / rho_m / deposit_ppc))) (OPEN.md, core's outbox 2026-12-01 21:28Z), so with 8 particles per root cell the cap of
+  the peak sits one level finer than P0L's at every density above a few rho_m, which the centre passes long before the
+  crossing (min J 0.04 at t = 30, i.e. a comoving density contrast of order 25) [arithmetic on the formula; the cycle
+  at which each member's cap leaves the root is still TO VERIFY from a run]. P2p therefore changed THREE things at once:
+  the initial-data sampling (slice crunch 56.83 -> 44.8-47.3), the particle spacing, and the source scale of the
+  evolution. Withdrawn: the statement of 21:46 "P2p tests the particle count and the initial data, not the deposit
+  scale".
+- What the GR pair and the six spherical Newtonian controls establish together [VERIFIED for the brackets; the
+  decomposition is JUDGEMENT]: (1) the spherical member's lateness is a resolution effect of the peak in both theories;
+  in GR it falls from about half (P0L) to about a tenth (P2p) against the continuum when the particles per root cell go
+  from 1 to 8; (2) about 16-17 points of P0L's lateness are the 1-ppc sampling of the initial data (reference B against
+  the continuum; P2p's slice is at or below the continuum), the rest is the evolution; (3) the evolution part falls by a
+  factor of about 1.6-3 (26.6-33.7 -> 8.6-20.8 against each own slice), the same size as the Newtonian controls refined
+  TOGETHER (N64 -> NP 2.33, N-P0 -> N2 2.6) and not as the fixed-mesh twin NP64 (0.67): consistent with the cap having
+  moved one level finer with the particles; (4) neither the GR pair nor the controls separate the particle count from
+  the source scale in GR: the spread pair P0S/P0C (q0165) changes only the source scale at 1 ppc. The reading "the GR
+  spherical lateness is what a Newtonian member with the same source smoothing shows" (03:10) fits P0L and is not
+  tested by P2p (no Newtonian member has P2p's adaptive source).
+- Consequence for condition (c): the triaxial members (S1L, S1L-q, S1L-F; RR1-RR3) all run at one particle per root
+  cell, where the spherical counterpart is late by 27-34 per cent against its slice and about half against the
+  continuum (decision 0061 item 7: "a third late"). (c) stays NOT JUDGED; a fresh reader checks this reading first
+  (request to the orchestrator, batch 68).
+
+### Outcome RR2-F2 (run A-20261202-200938-c531c8c, completed, 3 cores, 52 s and 47 s per probe set; grid_16_8 and grid_17_16 fig_finder_probe_box.png looked at) - 12:16 PST
+- G1 HOLDS: on 16/8 the deck rule from 0.16 ends at reason 4 after 2 iterations, expansion integral 6.2918 (in-run
+  row at t = 342.83: 6.2908, 1.6e-4 relative); on 17/16 also reason 4 after 2 iterations (0.564: the finer grid's own
+  surface). The offline repeat reproduces the run at this slice.
+- G2 HOLDS on both grids: start_scan 24 over [0.005, 0.6] with trapped_tol 0.05 ends at reason 8, found 0; from 0.05
+  with trapped_tol: reason 4, found 0.
+- G3 HOLDS in its main clause on both grids: every round sphere r = 0.01-0.3 about the centre has a positive surface
+  integral of the expansion (17.98 to 527.5; 16/8 and 17/16 agree to 1e-4). Its low-confidence clause is REFUTED: every
+  sphere's integral is SMALLER at t = 343.9 than at t = 360 (17.98 against 18.58 at r = 0.01, ... 527.5 against 544.2 at
+  0.3): the round spheres move away from trapped as the run goes on, so "earlier slices are safer" is not a property
+  that can be assumed.
+- So clause (iii) of RR2 now holds in the strong form at BOTH restart files after the first crossing (t = 343.9, inside
+  the bracket (340, 345], and t = 360): no round sphere about the centre is trapped, the scan finds no start, nothing
+  is accepted, on the deck grid and on 17/16. These are all the restart files RR2 has between its crossing and its end
+  (decision 0075 item 8 asked no file before the crossing). Condition (b): MET AS WRITTEN, with the strong form at the
+  two slices that exist.
