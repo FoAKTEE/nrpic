@@ -1,0 +1,7 @@
+# periodic_threshold, batch 63: the spread pair (decision 0073 item 2(b); predictions JOURNAL 2026-12-02 04:25 PST PS1, PS2).
+# Executable: scratch/core/exe/core_tracks-acf/athena_gpu (branch core/tracks-acf on core-v0.12; card check q0163 not run:
+# scouting, no gate result). Deck peak_leak_pcs.athinput (deposit_shape = pcs, deposit_cap_spread = uniform); P0's data
+# (A-20261120-223123-f436c39), finder off, particle snapshots every 2.5, restart every 15, to t = 97.5 or 27 min each.
+# The two members differ in <particles> deposit_cap_spread alone. A member cut by its wall limit writes a restart file.
+P0S /data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 00:27:00 problem/id_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/fields.bin particles/particle_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_cap_spread=shape time/tlim=97.5 particles/snap_dt=2.5 output7/dt=15.0 fastflow/start_time_0=1000.0
+P0C /data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 00:27:00 problem/id_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/fields.bin particles/particle_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_cap_spread=uniform time/tlim=97.5 particles/snap_dt=2.5 output7/dt=15.0 fastflow/start_time_0=1000.0

@@ -71,3 +71,16 @@ horizon-mass repeat on a finer grid needs (decision 0059 item 1; done so far for
 is asked to delete intermediate restart files of a ball member, the lead adds that file per member to the keep list
 (threshold_ball JOURNAL gives each member's detection time; restart_audit.py gives each file's time). Chains cut by
 SIGTERM have extra restart files off the regular interval: their times come from the headers, not the names.
+
+## Update of batch 63 (2026-12-02 ~04:30 PST; reading A-20261202-122849-df10d2c, `du_new.tsv`, `du_total.tsv`)
+
+NOTHING deleted. `scratch/A-emd-pbh` holds **1007.5 GB** (1031653 MiB; the unit of the earlier totals is GiB written GB;
++26.5 GB since batch 62). Grown or new (MiB): RR2 A-20261202-062750-f188241 15394 (chain, segment 3 queued, q0139; S1L-q
+took 33.6 GB to t = 360); DL A-20261202-102910-0e8d04c 8810 (chain running, q0140, segment 1 of 3); N64
+A-20261202-110311-b59d53d 1520 and NP64 A-20261202-110312-33d57a0 12097 (ended, processors; superseded by nothing); the S0
+spread runs A-20261202-122611-49d79c6 2019 (failed, kept on record) and A-20261202-122719-9f59c46 3055 (one cycle each).
+The card pair of this batch (spread_pair.list, P0S and P0C) writes about 0.7 GB of particle snapshots per member plus
+its restart files (every 15 time units): a few GB to 20 GB, far below 0.3 TB. No chain of A is above 0.3 TB.
+The thinning list of batch 56 (600.6 GB in 528 files over 56 runs) is unchanged: no chain of A ended since. Keep rules
+added: for DL (q0140) when it ends, its restart files at the first found row and the last; for the spread pair, every
+restart file (a member cut by its wall limit is continued from its last one).
