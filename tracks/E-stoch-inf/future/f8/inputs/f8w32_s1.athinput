@@ -1,0 +1,88 @@
+# F8 feasibility deck (tracks/E-stoch-inf/future/f8, DESIGN.md section 6; JOURNAL entry 3):
+# flat well mu = 1.0 between C2 edges, slice at x = 1.0, y = 0.001. Release core-v0.12 processor executable. Units: G = c = 1, time 1/H*, a* = 1,
+# box 2 pi/sigma; table potential and mode file made by scripts/make_deck.py (parameters in
+# deck_params.json). Geodesic slicing, zero shift, no damping, no dissipation, periodic,
+# nghost 4, RK4 at Courant 0.0998 (dt = 0.0196 1/H*: resolves the window width 1/s = 0.2 and
+# the edge curvature m = 44.7 H with m dt = 0.88), level-0 lockstep.
+
+<comment>
+problem   = F8 f8w32_s1.athinput
+
+<job>
+basename  = f8
+rng_seed  = 20261202
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = 0.0
+x1max     = 6.283185307179586
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 32
+x2min     = 0.0
+x2max     = 6.283185307179586
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 32
+x3min     = 0.0
+x3max     = 6.283185307179586
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.0998
+nlim       = -1
+tlim       = 5.0
+ndiag      = 50
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = table
+table_file       = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f8/inputs/well_table.txt
+diss             = 0.0
+hist_dcycle      = 1
+con_dcycle       = 1
+con_signed       = true
+dump_dt          = 0.25
+dump_vars        = phi, Pi, chi, K, H
+noise            = mukhanov_sasaki
+noise_nmax2      = 64
+noise_sharpness  = 5.0
+noise_sigma      = 1.0
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_pi_sign    = 1.0
+noise_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f8/inputs/modes_well_s1_n64.txt
+noise_mode_scale = 1.0
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = 2.24483901983007515e-07
+pi0            = -6.73449687617281379e-10
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected

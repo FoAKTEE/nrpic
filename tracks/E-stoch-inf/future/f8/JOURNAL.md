@@ -97,3 +97,39 @@ recorded here as they happened:
 - New test T7 (prediction): the same box-like patches with s = 20 and s = 100 (same draws): the late
   decay rate of S between N = 1.5 and 3 rises towards the white rate 2.47 as s grows: below 1.5 at
   s = 5, above 1.5 at s = 100. Refuted if the rate does not increase with s.
+
+## Entry 3 (2026-12-02 01:25 PST): 32^3 feasibility runs on the release processor build, predictions
+
+Decks `inputs/f8w32_s0.1.athinput` (W01: flat well mu = 1, C2 edges of width Dphi/4, exit slope
+beta = 1e-4, wall gamma = 1e-4 Mpl^-1, slice at x = 1 with y = 1e-3, sigma = 0.1), `f8l32_s0.1`
+(L01: the same with a flat table everywhere: a free massless field, the linear control), `f8w32_s1`
+(W1: W01 with sigma = 1). Release core-v0.12 processor executable, 1 core each, `scripts/run32.sh`;
+tables, mode files and decks from `scripts/make_deck.py` (inputs/deck_params.json: eps1(N*) =
+5.7e-18, eps2(N*) = 6.000, edge curvature m = 44.7 H, dt = 0.0196 so m dt = 0.88). nmax2 = 64,
+noise interval about ln 8 = 2.1 e-folds (+0.3 of window). Reference numbers (onepatch.py, nmax2 = 64,
+6000 patches, computed just now, unregistered; the registered reading recomputes them):
+free-field Var x (R2) 0.242 (N = 0), 2.42 (1), 4.40 (2), 4.76 (3-5) at sigma = 0.1; exited
+fraction (x < 0) of the well 0.71 (N = 1), 0.86 (2), 0.89 (3), 0.90 (5) at sigma = 0.1 (R1 = R2),
+0.80, 0.93, 0.96-0.97, 0.96-0.97 at sigma = 1 (R1 and R2 within 0.01).
+
+Predictions:
+- F-1 Background: every run ends at t = 5 without a guard stop; ln a = t to 1e-6 (H = 1 in the well,
+  eps1 ~ 1e-17); box mean of K equals -3 to 1e-7 relative at every dump. Wall time below 10 min each.
+- F-2 Free control L01: the box variance of phi/Dphi_code over the 32768 cells follows R2 within
+  15 per cent at every dump from N = 0.5 (one realisation; the |n| = 1 shell has 6 vectors), and the
+  ratio box/R2 is constant within 5 per cent after N = 2.5 (no new modes; the free field's IR part is
+  frozen at sigma = 0.1). The cell-value distribution stays Gaussian (|skewness| < 0.3).
+- F-3 Well W01: the fraction of cells with x < 0 is within +-0.1 of the reference at N = 1, 2, 3, 5
+  (one realisation: the scatter of a box fraction is dominated by the few lowest modes); no cell
+  beyond the wall (x > 1.3) after N = 1; exited cells sit on the slope at x of order -(beta/Dphi)(N -
+  N_exit) ~ -90 per e-fold (Dphi_code = 2.245e-7, so phi_code ~ -2e-5 per e-fold).
+- F-4 Metric (decision 0069, design D2): rms over cells of (K - <K>)/<K> stays below 1e-7 at every
+  dump of W01 and W1, and below 1e-10 in L01 (no slope: only gradient and kinetic energy of the
+  fluctuations, of order H^2/(4 pi^2) ~ 1e-11 relative); the record of |H|/[H] stays below 1e-6 and
+  does not grow exponentially. Refuted (the box is not metric-perturbative) if rms dK/K > 1e-6.
+- F-5 Noise factor regular as Pi_b -> 0: no non-finite value in any record or dump although the
+  lockstep eps1 falls from 5.7e-18 to about 5e-31 at t = 5 (USR, e^(-6N)); the free control reproduces
+  the R2 variance (F-2), which it could not if (Pi_b/H) R lost precision.
+- F-6 sigma = 1 (W1): the exited fraction follows the sigma = 1 reference within +-0.1, but the free-
+  field variances of R1 and R2 differ by up to 45 per cent at sigma = 1 (T5), so only R2-type
+  references are like-for-like there.
