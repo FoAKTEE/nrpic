@@ -4152,3 +4152,49 @@ registered. Processor references: core-20261201-174305-7cadfe5 (`a/ds`, `e/tboth
 Release rule (21:16Z, unchanged): every judged clause holds, or the first line of
 `RELEASE-v0.12.md` becomes HELD FOR RULING with the numbers and the session stops. A failure
 of my wrapper (a path, a reader fault) is not a clause failure: fixed, rerun, both on record.
+
+### Outcome KC, first reading (05:44Z), run core-20261202-053818-e501fe0 (`mf_card_judge.py`, 1 core, about 4 min; figure `fig_kc.png` below)
+
+The branch's `mf_card.py` ran unchanged on the card output (no path fix was needed: the
+batch launcher's case directories carry the names the reader expects). Judged:
+- **K1c HOLDS**: std(card - processor)/std at the last dump (t = 4.5, ten dumps on each side)
+  7.7e-15 (phi_2), 6.7e-15 (phi_1); at most 3.2e-14 over all dumps. Expected 1e-9: the card
+  and processor agree to rounding, closer than I expected.
+- **K1r HOLDS**: the T2 reader on card and processor: e_lat max 2.6645799431e-5 and
+  2.9469822894e-5 on the card, the same to 2.3e-14 and 2.5e-14 absolute on the processor;
+  lockstep max 1.1149387334e-4 on both (3.8e-15). (These are the T2 numbers of entry 8 of the
+  branch journal, 2.7e-5, 2.9e-5, 1.11e-4.)
+- **K2 HOLDS**: Q error card against processor at dumps 2 to 10 at most 1.9e-6 relative
+  (bound 0.2); at t = 0 4.4911e-9 on both (Q_1) and 2.13359e-8 on both (Q_2); fields at most
+  4.4e-9 of the rms perturbation (phi_1, t = 4.5; bound 1e-8, my expectation 1e-10 was 40
+  times too small: the difference grows linearly in time from 3.9e-10 at t = 0.54); mode
+  matrices at most 1.9e-14 relative (bound 1e-12). Ten dumps at equal times.
+- **K4c HOLDS**: k4_dq128 rc=0, "Terminating on time limit" at t = 4.5; four dumps (t = 0,
+  1.509, 3.007, 4.5), each 12 variables, every value finite, `.modes` finite; 23 rows each of
+  `mfdq.sf.hst` and `mfdq.sf.con.hst`, finite; file size 201,326,936 bytes = 201,326,592 of
+  data plus a header of 344 bytes.
+- **K3c NOT JUDGED by this reading (a fault of the reference, not a clause failure)**: the
+  card's second dump of k3_dq64 is at t = 1.5217089 (the first cycle past dump_dt = 1.5),
+  K3P's at t = 1.5 exactly (its last step was cut to tlim = 1.5). At t = 0 the fields are
+  identical (0.0 for phi_1 and phi_2); at the second dump the 0.022 difference in time gives
+  1.7e-2 of the rms, which compares two times, not two builds. Neither the clause rewrite
+  (21:16Z) nor prediction K3P foresaw that the card's dump does not fall at t = 1.5. A
+  processor run that writes its dump at the card's cycle is needed: K3P2 below.
+Recorded, not judged (branch reader): K3 e_low at 64^3 and t = 4.5 7.3e-6, 7.8e-6 (earlier
+bound 2e-5); K4 at 128^3 1.4e-6, 6.9e-7, median ratio 64^3/128^3 1.86 and 2.74 (earlier
+range 1 to 64); K5 odd parts at 64^3 on the card: H up to 8.6e-7, M up to 2.5e-6; ratio
+32^3 (processor) over 64^3 (card) at t = 2.4 to 3.1: 53.9 (H), 54.1 (M) (earlier K5: at
+least 10).
+
+### Prediction K3P2 (05:45Z), processor run of k3_dq64 that writes a dump at the card's cycle
+
+As K3P (branch build `scratch/core/exe/core_multi-field/athena_cpu`, same deck and
+parameters, one core) with `time/tlim=1.55`: the dumps at t = 0 and at the first cycle past
+1.5, which should be the card's t = 1.5217089415825 (same initial step and step rule; the
+time step depends only on the mesh and the background, so the cycles coincide), and a last
+dump at 1.55. About 23 min. Expect: exit 0; the second dump's time equal to the card's within
+1e-9; then K3c read by `mf_card_judge.py` restricted to the first two dumps of both sides:
+fields within 1e-8 of their rms (refuted above 1e-6), per-shell Q errors within 1e-6
+absolute (expected below 1e-9, as K1 and K2 show rounding-level agreement). Refuted (K3c
+fails) by a larger difference at equal times; a dump time that differs from the card's by
+more than 1e-9 is a fault of the set-up, not a clause failure.
