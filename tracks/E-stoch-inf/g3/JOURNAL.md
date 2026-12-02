@@ -651,7 +651,7 @@ at N_f, field and momentum alike, is wider than the sigma = 0.01 one-patch state
 the one-patch state itself widens by 0.315 +- 0.018 per cent from sigma = 0.01 to 0.1 (R39). A13's "comparison of A4
 stated with its errors" is met by the lines above; the G3 note section takes them.
 
-## entry-24 (2026-12-01 16:12 PST, lead of E, batch 54): the paired mesh set of decision 0065 item 4(b); predictions before any run
+## entry-24 (2026-12-01 16:04 PST, lead of E, batch 54): the paired mesh set of decision 0065 item 4(b); predictions before any run
 
 Purpose: the mesh dependence of the box variance found by the fresh verifier (seed 20262000: var(zeta)/own lattice sum - 1
 = 2.713e-3 at 128^3, 2.162e-3 at 160^3, both signs paired, s = 1; 2.649e-3, 2.098e-3 at s = 1/2; run
