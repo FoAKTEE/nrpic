@@ -4288,3 +4288,24 @@ not tell: whether two processor runs that differ only at rounding (a step change
 as KP did for v0.11) differ by as much at the top shells. That run (about 23 min on one core,
 K3P2 with `time/dt` perturbed or the cfl changed by 1e-12) is the discriminating test for the
 ruling; not run in this session (decision 0063 item 2: the session stops at a failed clause).
+
+### Session close (06:13Z), batch 55
+
+Done: (1) q0145 closed (job 6045 COMPLETED, no retry) and judged: K1c, K1r, K2, K4c and the
+fields of K3c held; the per-shell Q error of K3c failed as written (2.66e-4 and 6.84e-5 against
+1e-6, from |n| about 9.5; KS breakdown). The first reading compared two times (the card's dump
+is at the first cycle past 1.5): K3P2 was run to put a processor dump at the card's cycle. (2)
+By decision 0063 item 2 the release stopped: `RELEASE-v0.12.md` first line HELD FOR RULING with
+the numbers; no merge, no executables, no changelog section, no interface texts for the clerk.
+B12, Q12, MP12 held on the candidate's builds; drafts committed under `analysis/b55/drafts/`.
+(3) Posts to orch (request for a ruling, with the discriminating processor run) and to
+E-stoch-inf (outbox 20261202T061123Z).
+Failed predictions of mine, kept: KC "per-shell differences below 1e-9" (2.7e-4 at the top
+shells); KC's K2 field expectation 1e-10 (4.4e-9); KS "below 0.1 of the processor's own
+per-shell error at every shell" (0.29, 0.30). Not run, by the rule: the processor spread run
+that would tell rounding from a card difference.
+Headings first written by estimate and corrected from `date -u`: KC first reading (05:44 ->
+05:42), K3P2 prediction (05:45 -> 05:42), B12/Q12/MP12 outcomes (06:05 -> 06:04), K3P2/KC
+second reading (06:10 -> 06:09), KS outcome (06:11 -> 06:10).
+Card time: none started or queued by this session. Processors: at most 6 cores at a time.
+No local run open at close.
