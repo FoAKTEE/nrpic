@@ -121,3 +121,17 @@ Predictions:
   holds for w = 0.01 only up to 18.5 k0 (0.33 per cent there, 0.80 at 22.5 k0) and for w = 0.005 over the whole of
   box S at 128^3 (0.28 per cent at 22.5 k0 against 0.0025 [to be confirmed on the card member]); w = 0.02 fails it
   at 4-22 k0 (up to 1.3 per cent).
+
+## Entry 4 (2026-12-02 09:45 UTC): predictions for the F4-c pipeline on the 32^3 runs (before it runs on a final dump)
+
+`scripts/f4_zeta.py`: per cell zeta = -1/2 ln(chi/<chi>) + Delta N - <Delta N>, Delta N the e-folds of the homogeneous
+universe from (phi, y = -3 Pi/K) to phi = -1.87e-2 Mpl (the construction of g3/zeta_verify, its zv_lib integrator, with a
+vectorised twin of the code's table potential; the twin is checked against f4ref's at five phi). A development read
+of the cfl 0.1 run at t = 3 gave sigma_deltaN = 0.0739 against 0.0468 for the realisation's linear field at t = 3:
+the delta-N map carries every cell to the end surface while the lockstep R at t = 3 is not yet frozen after the USR
+phase, so the comparison must be with the realisation's frozen linear field (f4ref modes at N* + 9 x the draws).
+Predictions on the last dump (t = 5) of each box-S run:
+- Z1: sigma_deltaN / sigma_lin,own,late = 1 within 1 per cent (gradients (k/aH)^2 <= 3e-3 at |n| = 8, second order of
+  the map of order sigma ~ 0.07 times a small coefficient on the phase-2 attractor, where N is nearly linear in phi).
+- Z2: the power of the zeta map outside the injected modes is below 1e-3 of its variance; |skewness| < 0.1.
+- Z3: the same ratio at t = 3 (development read, cfl 0.1) is also 1 within 2 per cent once the frozen field is used.
