@@ -1,6 +1,6 @@
 # Stage report: A-emd-pbh G2
 
-Date: 2026-12-02 · branch `track/A-emd-pbh` at `88e95595826b` · checklist
+Date: 2026-12-02 · branch `track/A-emd-pbh` at `68d09a5391a8` · checklist
 `tracks/A-emd-pbh/stage/G2/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
@@ -8,7 +8,7 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `88e95595826b` · checklist
 **FAIL**. Tag: `stage/A-emd-pbh/G2-fail-20261202` (created and pushed by the orchestrator after review, decision 0003).
 
 - 2 checklist items not PASS or NA: C1 FAIL, C3 FAIL
-- verify ran on 8e99d80; files changed since: tracks/A-emd-pbh/HANDOFF.md, tracks/A-emd-pbh/JOURNAL.md, tracks/A-emd-pbh/RISKS.md, tracks/A-emd-pbh/STATUS.md, tracks/A-emd-pbh/outbox/20261202T055130Z__to-orch__b56-chains-b-disk.md, tracks/A-emd-pbh/periodic_threshold/JOURNAL.md (run verify again)
+- verify ran on 8e99d80; files changed since: CLAUDE.md, athenak/src/CMakeLists.txt, athenak/src/pgen/nrpic/scalar_field_tests.cpp, athenak/src/scalar_field/scalar_field.cpp, athenak/src/scalar_field/scalar_field.hpp, athenak/src/scalar_field/scalar_field_diag.cpp (run verify again)
 - verify reported FAIL: runs
 
 ## Package documents (decision 0012)
@@ -151,7 +151,7 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `88e95595826b` · checklist
 ## Open risks
 
 
-State 2026-12-01 (lead, batch 49; second row 60 renumbered 60b and rewritten after the check, rows 63-65 new; batch 44: rows 58-60 new, row 54 realized and listed; batch 41 rows 55-57, row 39 updated; batch 40 rows 52-54; batch 34 rows 48-51; batch 31 rows 45-47, row 31 superseded by 45; earlier: batch 28 rows 32, 39, 43, 44; first written 2026-11-15). Likelihood and effect:
+State 2026-12-02 (lead, batch 62: row 70 resolved, rows 71-74 new; batch 49; second row 60 renumbered 60b and rewritten after the check, rows 63-65 new; batch 44: rows 58-60 new, row 54 realized and listed; batch 41 rows 55-57, row 39 updated; batch 40 rows 52-54; batch 34 rows 48-51; batch 31 rows 45-47, row 31 superseded by 45; earlier: batch 28 rows 32, 39, 43, 44; first written 2026-11-15). Likelihood and effect:
 H high, M medium, L low [JUDGEMENT]. Sources: `scope/SCOPE.md` sections 8 and 10.9,
 `gauge/GAUGE.md`, `stage/REVIEW-wave2.md`, `stage/REVIEW-wave3.md`, `stage/G1/GATE_REVIEW.md`,
 core's messages of 2026-11-20/21, the helpers' journals. "Realized" means a run showed it;
@@ -193,4 +193,4 @@ core's messages of 2026-11-20/21, the helpers' journals. "Realized" means a run 
 
 ## Decision requested from the group
 
-NOT PASSED (decision 0047); batch 56: RR1 (i)-(iv) hold on core-v0.10, (b) partly met, (c) not judged (Newtonian lateness shown to be resolution by N2; crossing measures to be unified; GR evolution part waits for P2p q0144), (d) not met (0.514), (a) not met
+NOT PASSED (decision 0047) stands; second review limited to (a)-(d), not yet to be asked for: (a) NOT met (DL q0140 pending), (b) PARTLY (RR2 q0139 running; 0069 item 5: no rerun of P0L6), (c) NOT JUDGED (P2p q0144 waiting; Newtonian lateness shown to be a matter of the mesh/source scale, batch 62), (d) NOT met (0.514). State: stage/G2/OPEN.md of batch 62.
