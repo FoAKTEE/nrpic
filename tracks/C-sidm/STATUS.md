@@ -20,8 +20,8 @@ last-result: batch 71 (JOURNAL 2026-12-02 23:07Z predictions, 23:22Z outcomes):
              - filter ratio int E_filtered / int E - 1 (0075 item 6): up to 1.8e-4 (A), 2.3e-4 (B),
                4.6e-4 (A at N/8) before t_c - 10 M; -2e-3 at t_c (FL refuted as worded at the collapse);
                statements carrying it listed in scope 0g (B1(c) of S9 first)
-             - offline horizon at 390 M on 33 and 65 points: C-20261202-232039-2b04c0e (JOURNAL entry
-               OF56N8 outcome, or HANDOFF if still running)
+             - offline horizon at 390 M (C-20261202-232039-2b04c0e, reader -232900-41897ab): 0.99973
+               at ntheta 33 (trapped), 1.0060 at ntheta 65 (not trapped, not quoted); OF56N8 held
              - request A (third seed of 0.56 on A) withdrawn
 in-flight:   q0155 G3M16-52 (0.52 on B, 800 M, priority 5, keep-rst 3 + list; waiting; Q52B). One chain.
              Nothing new entered (decision 0080 item 4).

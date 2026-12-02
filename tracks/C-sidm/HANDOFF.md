@@ -29,12 +29,11 @@ Start with:
 - Nothing else is entered or wanted until the orchestrator rules (0080 item 4: no chain while four are in
   Slurm or waiting). G3A-56-s3 is withdrawn (scope 0g).
 
-## Local run
+## Local runs
 
-- C-20261202-232039-2b04c0e (offline_grid.sh, six cores): the offline horizon of q0164 at 390 M, cases a,
-  g32 (ntheta 33) and g32n65 (ntheta 65). Prediction OF56N8 is in JOURNAL 23:07Z. If its outcome entry is
-  missing from the JOURNAL, read `<run>/{a,g32,g32n65}/cc.horizon_status_0.txt`, last row (column 16 for
-  g32*), against OF56N8. The run was slow to start: the disk was saturated by three closes.
+- None running. The offline horizon of q0164 at 390 M (C-20261202-232039-2b04c0e, reader
+  -232900-41897ab) is read: 0.99973 at ntheta 33 (trapped, 0.046) and 1.0060 at ntheta 65 (not trapped,
+  not quoted; decision 0074 item 9). OF56N8 held (JOURNAL 23:29Z).
 
 ## Key files and runs of this session
 
@@ -45,7 +44,8 @@ Start with:
   blocks against a reference member, and the filter ratio int_E_filtered / int_E - 1 (columns 24 and 9).
 - Runs: q0164 C-20261202-165348-9a5f815 (closed, 69.81 GB, 1.40 card-hours); readers
   C-20261202-232055-43ff178 (g3a_read), -232108-484b281, -232153-c8e80ab, -232218-234ac53 (cd_read);
-  offline C-20261202-232039-2b04c0e.
+  offline C-20261202-232039-2b04c0e with reader -232900-41897ab (of_grid_fig.py, new);
+  -232837-6dd3f49 failed (offline_read.py does not parse these case names).
 
 ## Next, in order
 

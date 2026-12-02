@@ -703,9 +703,10 @@ the card entry that ended (q0164, test (d) of decision 0072 item 3) from its out
   (alpha_probe(0) = alpha_min(0) on every member).
 - Failed predictions: QD (stable to 600 M; refuted, the central result), CD.2 at 100 M (half), FL as
   worded at the collapse (the filter ratio passes 1e-3 within 5 M of t_c; FL.2 refuted).
-- Offline horizon at 390 M on 33 and 65 angular points (OF56N8): run C-20261202-232039-2b04c0e, started
-  23:20Z; its outcome is in the JOURNAL entry of the session if it ended before the commit, otherwise
-  named in HANDOFF.md as running.
+- Offline horizon at 390 M on 33 and 65 angular points (OF56N8): run C-20261202-232039-2b04c0e (452 s),
+  reader C-20261202-232900-41897ab (new of_grid_fig.py; figure read): case a repeats the in-run mass to
+  8.7e-10; ntheta 33 trapped (0.0457), 0.99973; ntheta 65 reason 7, 1.0060, not quoted (0074 item 9).
+  The first reader attempt with offline_read.py failed on the case names (C-20261202-232837-6dd3f49).
 What the track does: candidate (d) is named as carrying the difference of the brackets (0072 item 3 as
 set out); the third seed of 0.56 on A is withdrawn; the filter's size is stated for each statement it
 touches (scope 0g); nothing new is entered (0080 item 4); G3 is not ready for a gate review.
