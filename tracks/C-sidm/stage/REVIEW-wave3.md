@@ -625,3 +625,28 @@ the card chains that ended and of its own processor tests, from their outputs.
 What the track does: mesh C leaves the series; K1b stays failed as written and M_irr enters no G3
 number (scope 0b); F1 on mesh B goes to the review once q0132 is read (outbox to orch,
 20261202T061631Z); nothing new is queued (chain limit, 0064 item 6).
+
+## 24. Batch 60 (2026-12-02 UTC, lead session; no helper package ended): what the lead checked
+
+No helper package of this owner ended since batch 56; this section records what the lead checked of
+the chain that ended (q0132) and of its own scripts, from their outputs.
+- q0132 (G3M16-56, mesh B, C-20261201-175551-8a611f0): events.log shows seven segments and STATUS DONE
+  at tlim 800 M (2026-12-01 22:56). Reader C-20261202-093943-a7d61a7 over the six b = 0.1 members on
+  C, A, B (figure read): collapse on B (t_c 258.89 M, t_H 268.0 M, H1 met). Q56B refuted; F1 fails on B.
+  The figure's panel (d) overlaps A's and B's markers at 0.56 and 0.60 (cosmetic, listed).
+  Not confirmed in time for the reading: the close's checksums (`nrpic-run finish` ran at 25-40 MB/s;
+  the reading came before it ended, recorded in JOURNAL 09:40Z).
+- Builds: the bracket table spans core-v0.8, v0.9 and v0.10 card builds; checked against the changelog
+  that these decks (no deposit_comp_c, deposit_fine_shape, deposit_adaptive) keep v0.8's bytes in v0.9
+  and v0.10 except the removal of non-finite-W particles; seed 2 (v0.10) repeats seed 1 (v0.8).
+- G2's King bracket: checked in stage/G2/EVIDENCE.md and the batch-32 journal: measured on M/8 and
+  M/16 with the mesh-B geometry (deck lines compared). It meets 0069 item 3's condition.
+- Deck of q0155 (G3M16-52): diff against G3M16-56 read (model, table, name only); the generator's
+  --check of the five batch-46 decks gives "same"; dry run of the submission printed KEEP_RST=3 and
+  the list.
+- Wrappers: dry test C-20261202-092457-ef73e7d (six of six, WD held).
+- Disk: C-20261202-094102-2339b69 and -094114-cdcc86a (fig_disk.png read).
+- Offline readings OF56B and AD56B of q0132 at 370 M: C-20261202-094001-9a8f1af (see JOURNAL for the
+  outcome).
+What the track does: F1 on B goes to the orchestrator with the bracket per mesh (outbox
+20261202T094238Z); step 2 waits (scope 0e); the cause tests (a)+(b) run on processors next.
