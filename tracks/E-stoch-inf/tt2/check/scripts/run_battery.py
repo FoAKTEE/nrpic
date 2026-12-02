@@ -18,7 +18,7 @@ JOBS = {
              '--pair2', f'{R32}/US32P2', f'{R32}/US32M2'],
     'sr32': ['--plus', f'{R32}/SR32P', '--minus', f'{R32}/SR32M', '--base', 'sr'],
     'sr32_seed2': ['--plus', f'{RS2}/SR32P', '--minus', f'{RS2}/SR32M', '--base', 'sr'],
-    'ut32': ['--plus', f'{RUT}/UT32P', '--minus', f'{RUT}/UT32M', '--base', 'usr'],
+    'ut32': ['--plus', f'{RUT}/UT32P', '--minus', f'{RUT}/UT32M', '--base', 'usrt'],
     'sr64': ['--plus', f'{R64}/SR64P', '--minus', f'{R64}/SR64M', '--base', 'sr'],
     'us64': ['--plus', f'{R64}/US64P', '--minus', f'{R64}/US64M', '--base', 'usr'],
     'us32x2': ['--plus', f'{R32}/US32P2', '--minus', f'{R32}/US32M2', '--base', 'usr', '--tmax', '6.0'],
