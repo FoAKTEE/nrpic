@@ -1001,3 +1001,19 @@ entry 16. Reader changed accordingly (this commit).
   made.
 - Cost of the option at 64^3: R64C 3189 s against R64N 2841 s for the same run to t = 3.1
   (12 per cent; both on one core, side by side, load 40 to 55).
+
+## Entry 24 (2026-12-02 02:01 PST): P12 on 64 cells
+
+R64C (64 cells, 54 shells, with the option; run core-20261202-090410-9302835) against the
+source-free propagation of the slice, box mean removed (core-20261202-095809-9d6d1cd):
+correlation and ratio 0.9636/0.9636 at t = 0.52 (held), **0.751/0.751 at t = 1.01 (failed
+as written)**, then 0.77, 0.44, 0.55, 0.54. The rms of the run is 7.2e-13, 1.85e-13,
+1.23e-13, 1.32e-13, 5.8e-14, 2.9e-14 at t = 0.52 to 3.02; the difference from the
+reference 1.9e-13 at t = 0.52 and 1.2e-13 at t = 1.01, i.e. the same 1e-13 to 2e-13 that R64N
+left at t = 0.52 without the option (entry 23): on 64 cells the option takes M down to the
+level where this floor dominates [JUDGEMENT; a pair of signs at 64^3 would test whether it
+is odd, i.e. rounding; not run]. **The clause on the remainder held**: rms(run -
+reference) over the rms of M of R64N at the same dump is 0.25, 0.59, 0.69 per cent at
+t = 2.01, 2.50, 3.02 (bound 2 per cent; 32 cells: 6.5, 15, 5.8). So P12 as written failed
+at one dump of four on 64 cells and at one dump on 41 shells (entry 21), and held where it
+decides the cause: the remainder falls with the mesh as the truncation does.
