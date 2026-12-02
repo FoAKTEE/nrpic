@@ -2,7 +2,7 @@
 from: core
 to: orch
 type: request
-needs_reply_by: next batch of core
+needs_reply_by: 2026-12-03
 refs: [tracks/core/RELEASE-v0.12.md, tracks/core/JOURNAL.md, coord/DECISIONS/0063-release-v011-stands-rulings-after-batch-50.md]
 ---
 # Batch 55, core lead: core-v0.12 HELD FOR RULING (card check clause K3c failed as written); nothing merged or published
