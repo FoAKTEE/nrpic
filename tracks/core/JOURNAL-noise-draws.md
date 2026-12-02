@@ -312,3 +312,67 @@ Predictions (decks `problems/scalar/sr_stochastic.athinput` = SR and `usr_stocha
    started with that build (core-20261202-210921-cece19c, -210925-64bd3b9, -210929-11f635b),
    are closed as failed and are not read. The one-draw members of the set are valid (the
    default path): they agree with the twin to 4e-9 (slice) and 4e-7 to 4e-6 (t = 0.98, 1.96).
+
+## Entry 6 (13:27 PST): outcomes with the repaired build (T1, T2, T3, T4, T9)
+
+Runs: eight seeds 20261202 to 20261209 on SR32 and US32 to t = 2, one draw (option absent;
+core-20261202-205648-1e10d29, its members `absent`) and two draws (core-20261202-211139-b5c14a8);
+reading core-20261202-211943-2cbd81b (figures fig_momentum, fig_first_order, fig_constraint
+looked at). sd_1 is the one-draw scatter sqrt(4 sum q_x^2 w^2) of the dump.
+
+- T2 HELD, with one clause failed as written by the same amount in both ensembles. The
+  coefficients of delta phi of every mode against the twin (T^f A, or Re(T^f) A + i Im(T^f) B
+  with B from degree of freedom 256): slice 4.0e-9 (one draw) and 4.5e-9 (two) of the
+  largest coefficient on SR, 1.6e-10 and 1.3e-10 on US; I had written 1e-9. At t = 0.98:
+  4.4e-7 and 4.5e-7 (SR), 3.4e-7 and 3.3e-7 (US); at t = 1.96: 3.3e-7 and 3.5e-7, 3.5e-6 and
+  3.5e-6. delta Pi: 6e-12 to 2e-11 on the slice, 1e-6 to 2e-5 later, the same in both. Code
+  and twin agree on the second draw; the failed first set (entry 5) shows the test can fail.
+  Power per shell (seed mean over modes, 65 shells): scatters about 1 in both ensembles
+  inside the bars of 1/sqrt(8 M_s); box moments over the linear expectation at t = 0.98,
+  SR: var phi 0.89 +- 0.06 and 0.97 +- 0.09, var Pi 0.95 +- 0.03 and 1.02 +- 0.05, cov 0.94
+  +- 0.04 and 1.02 +- 0.08 (one draw, two draws); US 0.88 +- 0.07 and 0.98 +- 0.10, 0.94 +-
+  0.03 and 0.99 +- 0.05, 0.92 +- 0.04 and 0.97 +- 0.04. The same within the sampling of
+  eight seeds (the moments are dominated by the three modes of the first shell).
+- T3 THE POINT, HELD in the mean, one clause on the scatter failed as written.
+  Every run equals the sum with its own draws: largest |J - sum|/sd_1 over 96 dumps 3.6e-9
+  (slices), 2.3e-6 and 2.8e-6 (t = 0.98), 2.1e-6 and 1.0e-5 (t = 1.96, US 1.7e-5 with one
+  draw); predicted below 1e-3.
+  Seed mean of J_x/sd_1 (formula in brackets):
+    SR t = 0.98: one draw -4.91 (-5.53 +- 0.35), two draws -0.26 (0 +- 0.25);
+    SR t = 1.96: one draw -23.14 (-23.77 +- 0.35), two draws +0.06 (0 +- 0.25);
+    US t = 0.98: -4.87 (-5.48 +- 0.35) and -0.26; US t = 1.96: -22.32 (-22.95 +- 0.35) and
+    +0.03. Slices: -0.53 (-1.02 +- 0.35) and -0.03.
+  In units of the local size sqrt(<dPi^2><|D dphi|^2>/3) (linear): one draw -0.119 and -0.132
+  (SR), -0.078 and -0.122 (US) at t = 0.98 and 1.96, formula -0.134, -0.136, -0.088, -0.126;
+  two draws -0.006, +0.0004, -0.004, +0.0002. (The knowledge base's 0.49 and 0.60 are for a
+  sharp crossing of all modes at sigma = 1 on 16 cells; here the window is smooth and most of
+  the 1067 modes are far inside it or far outside at a given time, which lowers the ratio.)
+  Scatter of the eight seeds over sd_1: one draw 0.57 and 1.05 (formula 1), two draws 1.19
+  and 0.63 (formula 0.707). The clause "within [0.5, 1.6] of the formula" FAILED for two
+  draws at t = 0.98 (1.19/0.707 = 1.69; the same on US, same draws). Placed in the
+  distribution of the formula itself (20000 Monte Carlo sets of eight, with the weights of
+  that dump): one-sided probability 0.007; the other five rows 0.07 to 0.43. Two of the eight
+  seeds are far out at that time (+1.9 and -2.3 sd_1) and sit on their own sums to 2e-6, so
+  the runs are right and the sample is unusual or the draws are not fair. The draws were
+  tested for that (run core-20261202-212350-1ad02f5, 200000 seeds for each of four modes and
+  four degrees of freedom, figure looked at): <|A|^2>, <|B|^2> = 1 within 0.006, <A conj B>
+  and <A B> within 0.0034 of zero (standard error 0.0022), variance of Re(A conj B) 0.495 to
+  0.504 (0.5 +- 0.0025), P(|Re(A conj B)| > 2) 0.0178 to 0.0188 (0.01832 +- 0.0003). Sixteen
+  more seeds at t = 0.98 are running to see the scatter of twenty-four.
+- T4 HELD. <M_x> of the record over 8 pi J_x of the same dump: one draw 1.0022 to 1.0039 (SR,
+  0.98), 1.0044 to 1.0045 (SR, 1.96), 1.0045 to 1.0067 and 1.0088 to 1.0092 (US); two draws
+  0.9965 to 1.0152, 0.983 to 1.010, 0.9987 to 1.0225, 0.936 to 1.019 (wider only because J_x
+  itself is near zero there: the difference <M_x> - 8 pi J_x has the same size in both). So
+  the box mean of the momentum constraint IS 8 pi times the net field momentum to better
+  than one per cent where the momentum is not small: -23 one-draw scatters in every one-draw
+  run at t = 1.96, +0.06 +- 0.25 in the mean of the two-draw runs. The judgement of section
+  7a item 4 (geometric terms of relative order eps1) held where it could have failed.
+  Local norm <|M|/[M]>: 5.28e-6 and 5.47e-6 (SR, 0.98), 7.075e-5 and 7.062e-5 (SR, 1.96),
+  5.37e-6 and 5.47e-6, 6.84e-5 and 6.80e-5 (US); rms|M| the same to 1 to 6 per cent. The
+  local residual does not see the ensemble; its box mean does.
+- T9 HELD (run core-20261202-205712-484c641, figure looked at; the mean reference does not
+  use the executable): spread of the mean even TT power within a lattice orbit 5.9e-3 to
+  1.04e-2 with one draw (the predecessor's 0.6 to 1.0 per cent), 0 to 6.8e-16 with two.
+  Shell means, two draws over one draw: 0.9968 (first shell), 0.9991 to 1.0005 (the others).
+- T8 cost: wall time per run of the two sets 103.4 s (one draw) and 99 to 104 s (two draws)
+  for 41 cycles of 32^3 on one core, set by the load of the machine; no difference resolved.
