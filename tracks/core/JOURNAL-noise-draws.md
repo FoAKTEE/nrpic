@@ -376,3 +376,70 @@ looked at). sd_1 is the one-draw scatter sqrt(4 sum q_x^2 w^2) of the dump.
   Shell means, two draws over one draw: 0.9968 (first shell), 0.9991 to 1.0005 (the others).
 - T8 cost: wall time per run of the two sets 103.4 s (one draw) and 99 to 104 s (two draws)
   for 41 cycles of 32^3 on one core, set by the load of the machine; no difference resolved.
+
+## Entry 7 (13:42 PST): outcomes of T3 with twenty-four seeds, T5 to T8, the other sectors
+
+- T3, scatter, with sixteen more seeds (SR32 independent to t = 1, run core-20261202-212415-3b6b9fd;
+  reading of the twenty-four core-20261202-213349-7bad0e4): J_x over the one-draw scatter at t =
+  0.98: mean -0.13 (0 +- 0.14), scatter 0.82 against 0.707 (one-sided probability 0.13 in the
+  distribution of the formula); on the slice -0.008 and 0.69. Every one of the twenty-four on
+  its own sum to 1.8e-6. The eight first seeds were an unusual sample at that time (the sixteen
+  new ones alone scatter by 0.61); the clause failed as written with eight and holds with
+  twenty-four. Nothing in the code is implicated: the per-seed identity is exact.
+- T5 control HELD, more strongly than predicted: `noise_draws = equal` gives the one-draw
+  run to the byte where I compared bytes (UT32, both sectors: 5 of 5 dumps identical; run
+  core-20261202-211856-c3c6ba7) and a largest relative difference of 0 of every dumped field on
+  the kick-option deck and the two-field deck (run core-20261202-212411-b517f05, reading
+  core-20261202-213133-2e85ffe). So the two-draw code path with B := A is the one-draw field:
+  what T3 measures is the second draw and nothing else. (SR32 and US32 with `equal` ran too,
+  core-20261202-211849-a03fdf4; the reader compares them against a one-draw run only when it
+  is given the directory of one, and I gave it the two-draw set: not read.)
+- T6 restart: my first form of the test was wrong (it cut the run with tlim = 0.5, which
+  shortens the last step; run core-20261202-212411-b517f05 case R: six files differ, not a
+  finding). Second form, continued with `-r` from the uninterrupted run's own restart file of
+  t = 0.5 (run core-20261202-213217-3b77aaa, reading core-20261202-213338-4ea7d44): the four dump
+  and mode files the continued run writes are identical to those of the uninterrupted run,
+  and its two history records are lines of the other's, for independent and for one draw.
+  HELD.
+- T7 MeshBlocks HELD: 2^3 MeshBlocks of 16 cells against one MeshBlock, SR32 independent to
+  t = 1 (core-20261202-211852-209ffab against the member of core-20261202-211139-b5c14a8):
+  largest relative difference of the dumped fields 0 in each of the five dumps.
+- T8: 99 to 104 s per run in both ensembles; the difference is below the load noise.
+- Tensor sector (UT32 to t = 1, core-20261202-211856-c3c6ba7): the coefficients of gt_ij of
+  the slice against `sf_tt2.Reference(draws="independent")` (second draws 257, 258): 2.0e-7 of
+  the largest (one draw 2.2e-7: the remainder is the second-order normalisation of gt);
+  mesh <gtTF gtTF> and <At At> over the linear sums of the realisation (columns 3/5 and 4/6
+  of `.sf.tens.hst`, which now use both draws): 1.000000 at t = 0, 1.0026 and 1.0047 at t = 1
+  (one draw 1.0029, 1.0039).
+- Kick option (inflection deck with both sectors to t = 1.26, core-20261202-212411-b517f05):
+  <|M|/[M]> 1.057e-5 without the option and 1.938e-6 with `true` and with `time` under two
+  draws; 1.082e-5 and 2.152e-6 under one. The option does its work in both. It does not
+  touch the box mean: <M_x> = -2.038e-12 with and without it under one draw, +1.975e-13 under
+  two (the statement of section 7a item 4, that no second-order completion of the kicks can
+  balance a homogeneous momentum, in a run where it could have failed).
+- Several fields (`mf_double_quadratic` to t = 1, same run): constraints of the two-draw slice
+  at the level of the one-draw slice (<|H|/[H]> 6.6e-12 against 6.2e-12, <|M|/[M]> 8.8e-6
+  against 8.1e-6); <M_x> at t = 1: -2.6e-14 against -8.9e-13. No twin compares its
+  coefficients (not done).
+- Not tested and therefore stopped: `noise_mode_eq = mesh` / `noise_level = 2`.
+
+## Entry 8 (13:44 PST): the card check, prediction before the entry is queued
+
+List `tracks/core/analysis/noise_draws/card.list` (four cases at 32^3 to t = 1, seed 20261202,
+decks of the published directory): C_SRa (slow roll, option absent: the baseline of the rule),
+C_SRi, C_USi (two draws), C_UTi (both sectors, two draws). Processor twins P_*, and Pu_*, Pd_*
+with the step changed by 1e-12 either way (`nd_card_runs.py`); judged by `nd_card.py`.
+- K1: coefficients of delta phi of the card's slice against the twin with the draws of the
+  ensemble: at most 1e-8 of the largest in all four (processors: 4e-9 on SR, 1e-10 on US).
+  An order-one value in an independent case refutes: it is what the failure of entry 5 looks
+  like, and the card build has its own memory space for the second-draw arrays.
+- K2: for J_x of each of the five dumps (over its one-draw scatter) and every column of the
+  last records of `.sf.hst` and `.sf.con.hst`: |card - P| at most ten times the largest of
+  |Pu - P|, |Pd - P| and 1e-13 |P|. I expect the largest ratios in the columns that are at
+  rounding level (<|H|/[H]>, rms|M_bssn - M_adm|), and J_x equal to 1e-9.
+- The baseline C_SRa must pass by the same rule; if it does not, the factor ten is too
+  tight for a card against a processor (two rounding realisations of one processor do not
+  span the difference of fused arithmetic and of the order of the reductions), and the
+  independent cases are then judged against the baseline's worst ratio, stated as such.
+- Refuted (for the option) only by: K1 of order one, or a card J_x of an independent case at
+  the one-draw value of that seed.
