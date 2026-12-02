@@ -2201,3 +2201,57 @@ pcs uniform lower than pcs shape by 0.002 to 0.015. P2p data: pcs shape within 0
 outside 1.436-1.455 (P0), or pcs uniform at or above pcs shape. S0d: the cic uniform tab of this build equals P0L's
 (v0.6) to 1e-10 (the release rule unchanged, as core's 75-of-75 regression says). Timing: one cycle of each, against P0's
 93 s on v0.10 (SM1), to put a number on the card cost of pcs before the entry.
+
+### Outcome S0 (run A-20261202-122719-9f59c46, closed; first attempt A-20261202-122611-49d79c6 FAILED: a fresh start refuses `deposit_cap_spread` given only on the command line, and my edit of the script while it ran broke its tail; deposit_t0/fig_deposit_t0.png looked at) - 04:37 PST (date printed 04:36:56)
+One cycle each of the deck on core/tracks-acf athena_cpu (serial), finder off; deposit_t0.py on the t = 0 tabs of tmunu_E:
+| member | E at x = -0.0098 (rho_m) | jump at +-0.3125 | jump at +-0.625 | wall of one-cycle run |
+| P0L v0.6 cic uniform | 1.44424 | 1.12 % | 2.00 % | - |
+| P0cic (this build) | 1.44424 | 1.12 | 2.00 | 2:30 |
+| P0U pcs uniform | 1.44357 | 1.14 | 2.03 | 3:01 |
+| P0S pcs shape | 1.46065 | 0.069 | 0.26 | 3:00 |
+| P2pU pcs uniform | 1.43515 | 1.36 | 2.31 | 7:51 |
+| P2pS pcs shape | 1.45821 | 0.082 | 0.26 | 5:57 |
+- S0d HOLDS: the cic uniform tab of this build equals P0L's (v0.6) exactly (max |dE| = 0).
+- S0a' HOLDS: pcs uniform within 2 per cent of cic's jumps; pcs shape below 0.6 per cent at all four faces, 16.6 and 7.8
+  times below pcs uniform (core, rho_c measure: 16.5 and 10.4). [VERIFIED by the run]
+- S0b FAILED as written by a factor of three: the deposited integral int_E (nrpic.hst column 9) of shape against uniform
+  differs by 2.9e-12 relative at cycle 0 (predicted 1e-12); cic against pcs uniform differs by the same 2.8e-12, so this
+  is summation round-off, not a leak. NEW and not predicted: the FILTERED integral (column 24, after the deck's two
+  compensated binomial passes) differs by 9.4e-6 relative between shape and uniform (P2p: 9.7e-6), and by 5.6e-8
+  between cic and pcs uniform. The compensated filter is not exactly conservative on this refined mesh, and the shape
+  spread moves its loss by 1e-5 [VERIFIED as numbers; the cause is not tested; asked of core].
+- S0c' REFUTED (both parts): the shape spread RAISES E near the peak to 1.4607, 0.0164 above cic uniform (predicted
+  within 0.004 of 1.4442; refuted outside 1.436-1.455), and pcs uniform is 0.0171 below shape (predicted 0.002-0.015).
+  P2p: shape 1.4582, not within 0.004 of its cic uniform 1.4795 (SM3); pcs uniform 1.4351. My variance argument was
+  wrong: the figure shows that the uniform spread is a SAWTOOTH inside each root cell (falling towards the centre of the
+  peak and dropping 2-3 per cent at each root face), not a constant per cell, and the shape spread gives a smooth profile
+  with a flat top at 1.46 for |x| < 0.15 that lies above the sawtooth everywhere inside |x| < 0.55 except at its
+  maxima. P0S and P2pS nearly coincide near the peak (1.4607 and 1.4582): with the shape spread, 1 and 8 particles per
+  root cell deposit the same peak; with the uniform spread they do not (1.4436 and 1.4351).
+- Cost: on processors pcs costs the same per cycle as cic within 10 per cent (cpu time 104 s cic, 114 s pcs uniform,
+  116 s pcs shape for setup plus one cycle); the card step of P0L was 0.17 s (job 1).
+
+### Card predictions RESTATED after S0 and BEFORE the entry (04:37 PST; PS1 of 04:25 stays on record as written)
+What S0 changes: the premise of PS1 (P0S has P0L's smoothing and P0C has 5/3 of it) is wrong at the peak. At t = 0,
+P0C's tab differs from P0L's by at most 0.0029 rho_m along the line (same sawtooth, same steps): P0C is P0L redone on
+this build with the cubic cloud. P0S differs from both in two ways that cannot be separated in this pair: the steps are
+gone AND the source near the centre is 1.1 per cent higher (deficit against the continuum 1.4763 halved, 0.032 -> 0.016).
+So the pair tests whether the uniform spread's sawtooth (its steps and its deficit at the peak together) carries part of
+the spherical lateness; it cannot say which of the two.
+- PS1' P0C: tau in [73.4, 78.4] (P0L's 75.87 within one snapshot). Refuted: outside (then the build or the pcs cloud
+  off the peak matters, and P0S is read against P0C only).
+- PS1' P0S, the track's resolution reading (the lateness is resolution of the peak by particles and mesh together, the
+  Newtonian controls; the spread can only remove the sawtooth at fixed particles and cap): P0S EARLIER than P0C by one to
+  five snapshots, tau in [64, 74]. Arithmetic behind the lower end: the exact crunch of the central element moved
+  58.70 -> 48.4 (-17.5 per cent) for +5.6 per cent in the central contrast (P2p (i), 10:06 of 2026-12-01); +3.7 per cent
+  in the code's central contrast (0.444 -> 0.461) would give -11.5 per cent, 75.9 -> 67 [JUDGEMENT: the particles'
+  velocities are the ID's and do not follow the sharper source].
+- Refutes the resolution reading in favour of the sawtooth: P0S at or before tau = 60 (less than 6 per cent late against
+  its own slice's 56.83), i.e. removing the sawtooth removes nearly all the evolution part of the lateness although the
+  particle lattice and the cap are unchanged (against N64 -> NP64, where the particles mattered at the coarse mesh).
+- Refutes that the source at the peak matters at all: P0S within one snapshot of P0C.
+- An overshoot (P0S before 56.83) refutes my statement that no discreteness of the NM kind appears.
+- PS2' the t = 0 tabs on the card: P0S's jumps below 0.3 per cent at all four faces and E at the peak within 0.002 of
+  1.4607; P0C within 0.002 of 1.4436 (card and processor deposits differ only by rounding).
+- Wall: each member is cut at 27 min; if a member is cut before its first J inversion, that is recorded and its
+  continuation is a later entry (restart files every 15 and at the cut).

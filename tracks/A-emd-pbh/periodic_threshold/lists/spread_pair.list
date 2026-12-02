@@ -1,4 +1,4 @@
-# periodic_threshold, batch 63: the spread pair (decision 0073 item 2(b); predictions JOURNAL 2026-12-02 04:25 PST PS1, PS2).
+# periodic_threshold, batch 63: the spread pair (decision 0073 item 2(b); predictions JOURNAL 2026-12-02 04:25 PST PS1, PS2, restated 04:37 PST as PS1prime, PS2prime after S0).
 # Executable: scratch/core/exe/core_tracks-acf/athena_gpu (branch core/tracks-acf on core-v0.12; card check q0163 not run:
 # scouting, no gate result). Deck peak_leak_pcs.athinput (deposit_shape = pcs, deposit_cap_spread = uniform); P0's data
 # (A-20261120-223123-f436c39), finder off, particle snapshots every 2.5, restart every 15, to t = 97.5 or 27 min each.
