@@ -357,3 +357,35 @@ Predictions at the reading time N_f (table map), paired differences against "abs
   skewness is between 1.5 per cent and 7 times the skewness itself. The calculation
   `kf_predict.py` (linear response of the separate-universe flow to pairs of kicked modes;
   registered before the runs are read) sharpens D3 to D5 to a number each.
+
+### Entry 3b (06:54 PST): the prediction as numbers, before any delta-N run is read
+
+`kf_predict.py` (run core-20261202-145333-086be0e; the script was rewritten twice before
+this run: a first version with frozen modes injected a purely adiabatic first-order kick
+and gave Delta a of order +-10, an artefact; the registered version integrates the code's
+mode functions from the mode file). Its first-order zeta has the variance 1.585e-3 (rms
+0.0398) against the measured 4.413e-3 (rms 0.0664, Track E): the model leaves out what the
+initial slice already holds of the lowest shells, so it is trusted to a factor 3.
+
+| member | Delta a_zeta against "no second-order kick of Pi" | of which shells more than 0.5 e-folds apart | Delta skewness (model sigma) |
+|---|---|---|---|
+| pi | +2.95e-4 | +3.4e-5 | +7.0e-5 |
+| flow | -1.01e-4 | -2.0e-5 | -2.4e-5 |
+| time | +2.34e-6 | +1.1e-6 | +5.6e-7 |
+
+Sharpened predictions (they replace the brackets of D3 to D5, which they lie inside):
+- D3': Delta a_zeta(pi - absent) = +3e-4, between +1e-4 and +9e-4 (positive); with the
+  measured sigma the skewness moves by +1.2e-4 (between +4e-5 and +3.6e-4), 1.5 to 13 per
+  cent of the skewness 2.687e-3.
+- D4': Delta a_zeta(time - k) = +2.3e-6, between +0.8e-6 and +7e-6; against absent it adds
+  to member k's +8.7e-7 (which is beyond this leading order).
+- D5': Delta a_zeta(flow - absent) = -1e-4, between -3e-4 and -0.3e-4 (negative, a third of
+  pi's size with the other sign: lambda < 0 where the kicks weigh most).
+- Most of the effect is between shells that enter within half an e-fold of each other (89,
+  80 and 51 per cent for pi, flow, time): it is not of the local shape, so the slope a_zeta
+  catches it only in part and the per-seed scatter of Delta a_zeta is expected larger than
+  member k's 2.5 per cent.
+So the bracket of the family on the skewness is predicted at about 5 per cent (pi), and the
+pair {k, time} that the long-wavelength system allows at 1e-3 of it. A measured |Delta
+a_zeta(pi)| above 3e-3 or below 3e-5 refutes the separate-universe response as the
+leading-order description at this band (kicks at k = a H).
