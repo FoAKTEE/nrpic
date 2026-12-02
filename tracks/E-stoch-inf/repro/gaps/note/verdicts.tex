@@ -1,19 +1,23 @@
+% Proposed replacement for the table of Appendix "Verdicts" (tab:verdicts, now two tables: tab:verdicts
+% and tab:verdictsone) of repro/note/manuscript/main.tex, by package repro/gaps (Track E, batch 59).
+% Numbers new to the note: note/ledger_rows_gaps.csv. The appendix sentence must name both tables (note.patch).
 % Proposed replacement for the table of Appendix "Verdicts" (tab:verdicts) of
 % repro/note/manuscript/main.tex, written by package repro/gaps (Track E, batch 59).
 % Numbers new to the note are listed with their run ids in ../note/ledger_rows_gaps.csv.
 \begin{table*}
-\caption{Verdicts on the figures and statements of \Ptwo{} and on the checks of \Pone{}. Reproduced: agrees by the stated measure. Shape: reproduced in shape and timing, not in the stated amplitude or level. Factor: reproduced in amplitude after the published real-space value is divided by the amplitude factor $(2\pi)^{3/4}$ per order (Sec.~\ref{sec:onepoint}); whether the published runs used the prefactor behind it is not stated. Not reproduced: with the reason. Rows marked (2) concern a second-order quantity of the scalar sector, which the first-order formalism of both papers does not fix; they hold for the first-order kick. Tensor rows belong to the future work of \Ptwo{} and to Sec.~\ref{sec:tensor}. Every row holds at level~0 and at level~2 of the backreaction, which give the same figures to the precision quoted. Check: the verdict of the independent check, as in the earlier version of this table; a dash where the row is new.}
+\caption{Verdicts on the figures and statements of \Ptwo{}. Reproduced: agrees by the stated measure. Shape: reproduced in shape and timing, not in the stated amplitude or level. Factor: reproduced in amplitude after the published real-space value is divided by the amplitude factor $(2\pi)^{3/4}$ per order (Sec.~\ref{sec:onepoint}); whether the published runs used the prefactor behind it is not stated. Not reproduced: with the reason. Rows marked (2) concern a second-order quantity of the scalar sector, which the first-order formalism of both papers does not fix; they hold for the first-order kick. Tensor rows belong to the future work of \Ptwo{} and to Sec.~\ref{sec:tensor}. Every row holds at level~0 and at level~2 of the backreaction, which give the same figures to the precision quoted. Check: the verdict of the independent check, as in the earlier version of this table; a dash where the row is new.}
 \label{tab:verdicts}
-\footnotesize
-\begin{tabular}{p{0.20\textwidth}p{0.12\textwidth}p{0.38\textwidth}p{0.24\textwidth}}
+\scriptsize
+\begin{tabular}{p{0.21\textwidth}p{0.13\textwidth}p{0.40\textwidth}p{0.20\textwidth}}
 \toprule
 Item & Verdict & How close, and what is left & Check \\
 \midrule
 \Ptwo{} Table~I, scenarios & reproduced & parameters, and the derived rate, rolls and their ratio by two integrators; the e-fold spans taken as integers & -- \\
-\Ptwo{} Fig.~1, background & reproduced & Friedmann within the round-off of the records in SR and a few parts in $10^5$ in the USR rolls; at level~2 the box means equal those of level~0 within a few parts in $10^8$ & confirmed; two $\epsilon_2$ maxima beyond its reach \\
+\Ptwo{} Fig.~1, background & reproduced & Friedmann to a part in $10^{12}$ in SR and a few parts in $10^5$ in the USR rolls; at level~2 the box means equal those of level~0 within a few parts in $10^8$ & confirmed; two $\epsilon_2$ maxima beyond its reach \\
 \Ptwo{} Fig.~2, SR spread: shape and timing & reproduced & entry over the span the paper quotes; widths at level~2 equal level~0 within a part in a thousand & confirmed \\
-\Ptwo{} Fig.~2, SR amplitudes & factor & momentum before the last crossings within a few per cent; end-time widths, which rest on a few long modes, lower by about an eighth & confirmed; the factor 3.86--4.05 where many modes contribute \\
-\Ptwo{} Fig.~2, Hamiltonian per cell (2) & \pending{G-B} & \pending{per-cell band at the raised amplitude, two formulations} & -- \\
+\Ptwo{} Fig.~2, SR amplitudes & factor & momentum before the last crossings within a few per cent; the end-time widths, which rest on a few long modes, an eighth below ours after the division & confirmed; the factor 3.86--4.05 where many modes contribute \\
+\Ptwo{} Fig.~2, Hamiltonian per cell (2) & factor, within the formulation & at the raised amplitude the published band, about a decade wide around the box mean, lies between our Z4c band below and our BSSN band above & -- \\
+\Ptwo{} Fig.~2, momentum per cell & factor & at the raised amplitude our band and the published one coincide to the reading & -- \\
 \Ptwo{} Fig.~3, SR spectra & reproduced & per shell against the realization's linear power to a part in $10^4$ in the lower half of the band, a few parts in $10^3$ at the top & confirmed per mode and per shell \\
 \Ptwo{} Fig.~4, USR spread: shape and timing & reproduced & double feature of the field contrast, decay of $K$, freezing of $\mathcal{R}^\mathrm{NR}$ & confirmed \\
 \Ptwo{} Fig.~4, USR late amplitudes & factor & momentum and $\mathcal{R}^\mathrm{NR}$ within a few per cent; the published outliers (about 18 in its figure) within a few per cent & confirmed \\
@@ -36,6 +40,17 @@ Item & Verdict & How close, and what is left & Check \\
 \Ptwo{}: power up to order unity, linear agreement & reproduced & as Fig.~5 & confirmed \\
 \Ptwo{}: start of USR & reproduced as the figure shows it & the text is about one e-fold late & confirmed \\
 \Ptwo{}: graviton sources & future work of \Ptwo{} & Sec.~\ref{sec:tensor} & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}
+\caption{Verdicts on the checks of \Pone{}, with the classes and the Check column of Table~\ref{tab:verdicts}.}
+\label{tab:verdictsone}
+\footnotesize
+\begin{tabular}{p{0.21\textwidth}p{0.13\textwidth}p{0.40\textwidth}p{0.20\textwidth}}
+\toprule
+Item & Verdict & How close, and what is left & Check \\
 \midrule
 \Pone{}: sources, constraints, gauge families & reproduced & computer algebra; seventeen misprints of both papers (Appendix~\ref{app:errata}) & gauge families not redone \\
 \Pone{} Fig.~1, paths & reproduced, It\^o reading & widths to one or two per cent on the Euler background & confirmed (background and widths) \\

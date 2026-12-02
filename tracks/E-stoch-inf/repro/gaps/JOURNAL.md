@@ -188,3 +188,13 @@ bracket of our own code, as the record means were (B8c); our band at P1's amplit
 around the box mean, which is what P1's figure shows (a band about one decade wide). Which formulation
 P1's runs correspond to stays open (P1:483 against P1:477, 645-690). Decision 0069: H/[H] here is of
 second order in the noise; it holds for the first-order kick.
+
+## Entry 5 (2026-12-02 01:50 PST): outcome of G-D, paper A's rows
+
+No run. The rows of `RESULTS.md` A1-A11 restate, with their run ids, the verdicts of
+`../equations/` (E-20261123-022009-a53e7ee) and `../langevin/README.md` (E-20261123-021043-d00a314,
+analysis E-20261123-021843-813759b); prediction HELD: every row keeps its verdict. Two rows of the
+audit's section 2 (P0's graviton sources, P0:734-781, and the scalar-tensor competition, P0:780) are
+paper A's derivations that paper B leaves to future work: they point to the tensor section
+(release core-v0.11, `../../tensor/check/CHECK.md`, gate G2T for the first order only, decision 0065)
+and carry no verdict of this reproduction.
