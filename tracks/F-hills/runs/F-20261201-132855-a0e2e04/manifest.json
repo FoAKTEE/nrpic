@@ -89,30 +89,58 @@
     "nodes": 1,
     "gpus": 1,
     "cores": 1,
-    "walltime_s": null,
+    "walltime_s": 34323.0,
     "wall_limit": null,
     "segments_max": 12,
     "gpu_hours_requested": 11.8,
-    "gpu_hours": null,
-    "particles": null
+    "gpu_hours": 9.5369,
+    "particles": null,
+    "gpu_hours_basis": "sum over 12 jobs of the chain: sacct ElapsedRaw for 12",
+    "gpu_seconds_by_job": {
+      "5998": 3006.0,
+      "6005": 3009.0,
+      "6013": 3012.0,
+      "6022": 3008.0,
+      "6027": 3007.0,
+      "6032": 3008.0,
+      "6038": 3007.0,
+      "6043": 3006.0,
+      "6050": 3008.0,
+      "6060": 3007.0,
+      "6067": 3006.0,
+      "6076": 1249.0
+    }
   },
   "slurm": {
     "partition": "preempt",
     "job_name": "F-20261201-132855-a0e2e04",
-    "job_ids": []
+    "job_ids": [
+      "5998",
+      "6005",
+      "6013",
+      "6022",
+      "6027",
+      "6032",
+      "6038",
+      "6043",
+      "6050",
+      "6060",
+      "6067",
+      "6076"
+    ]
   },
   "outputs": {
     "dir": "scratch/F-hills/F-20261201-132855-a0e2e04",
     "sha256sums": "sha256sums.txt",
-    "sha256sums_sha256": null,
-    "bytes": null,
-    "files": null
+    "sha256sums_sha256": "c9c9c557e73a6be407eac1ec1dd1d75e1ab0aa5aebb2ea9be24028fd03040581",
+    "bytes": 372900490263,
+    "files": 222
   },
-  "status": "submitted",
-  "exit_code": null,
+  "status": "completed",
+  "exit_code": 0,
   "registered": "2026-12-01T13:28:57Z",
-  "started": null,
-  "ended": null,
+  "started": "2026-12-01T06:41:59-08:00",
+  "ended": "2026-12-02T05:24:52-08:00",
   "parents": [
     "F-20261121-153707-1eaa5d4"
   ],
@@ -126,5 +154,6 @@
     "cores_busy": 0,
     "runs": 294,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
-  }
+  },
+  "finished": "2026-12-02T14:59:57Z"
 }
