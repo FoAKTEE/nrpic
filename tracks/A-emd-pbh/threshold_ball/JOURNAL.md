@@ -1210,3 +1210,28 @@ dl_line_rms.py. Condition (a) is stated in every normalisation the track has use
 the exterior ||16 pi E|| at the first region row with a found horizon at or after persistent detection; (2) exterior
 ||H|| over the whole-box ||16 pi E|| at the same time; (3) over the whole-box ||16 pi E|| of t = 0; (4) the parts inner
 (horizon to 4.25), middle (4.25-13), outer (13 to the faces) in each; (5) the x-line ratio outside the finder radius.
+
+### Entry 23, outcomes DL1-DL3 (run A-20261202-102910-0e8d04c, job 6072, 0.7003 card-hours, never continued; readers A-20261202-141538-e0e59ca rt2a_judge.py and A-20261202-141656-539be16 dl_judge.py + dl_line_rms.py; fig_dl_judge.png and fig_dl_line_rms.png looked at) - 06:18 PST
+- DL1 HOLDS: the region part outside r = 13 in units of the box ||16 pi E|| of t = 0 is 0.0084-0.0110 at all 65 rows of
+  t = 40-48 (none above 0.016), against RT2a-B's 0.0289-0.0337 at the same rows: 2.6 to 4.0 times smaller when the
+  faces move from 32 to 64 (3.6 at the detection row). On DL it FALLS with time (0.011 -> 0.008 over 40-51) where on
+  RT2a-B it grows (0.029 -> 0.036). The outer leg of 0051 item 4 is now shown: the outer part falls with the distance
+  of the faces, faster than the factor 2 of a 1/r tail.
+- DL2 HOLDS: first and persistent find at 45.9375 on both (468 searches, 81 finds each); area mass at the first find
+  0.387865 against 0.387859 (1.4e-5); inner part (horizon to 4.25) in box-E(0) units DL/RT2a-B = 1.0000-1.0001 over the
+  49 rows of t = 40-46. The faces do not reach the collapse.
+- DL3 REFUTED as written at t = 20: the x-line rms of con_H over 13 < |x| < 32 is 3.06e-4 on DL against 3.09e-4 on
+  RT2a-B (ratio 1.007; refuted if within 1.5). At t = 30 the ratio is 1.49 (1.37e-4 against 2.03e-4). So on the line,
+  the violation between 13 and 32 is made inside at t <= 20 (the outgoing matter/gauge pulse and the level faces; the
+  figure shows both profiles equal there except within ~5 M of RT2a-B's face) and the faces' share arrives after
+  t ~ 25, as the signal-speed estimate of the prediction said; by t = 40-48 the faces' share dominates the region
+  part (DL1).
+- Condition (a) on DL, every normalisation the track has used (detection row t = 46.0, r_h 0.168):
+  (1) as written (exterior ||H|| / exterior ||16 pi E||): 0.9730 (RT2a-B 0.9765): NOT MET; inner 0.9723 (unchanged),
+  middle 0.0311, outer 0.0232 (RT2a-B 0.0845). (2) over the box ||16 pi E|| at t = 46.0: 0.0681 (0.0684). (3) over the
+  box ||16 pi E|| of t = 0: 0.371 (0.373); outer part 0.0089 (0.0323). (5) x-line ratio outside the finder: 0.679
+  (0.688). After the horizon has excised the matter (rows 46.75-51): as written 0.40-0.55 (0.43-0.58); box-E(t)
+  0.014-0.52; box-E(0) 0.077-0.097 (0.083-0.103), of which inner 0.075-0.095 and outer 0.008-0.009 (0.033-0.036).
+  Judgement under 0051 item 4: the OUTER leg holds (falls with the faces' distance); the INNER leg does not (the part
+  inside 4.25 is identical on DL and RT2a-B and did not fall with the mesh, RB6). (a) as written stays NOT MET; in the
+  box-E(0) normalisation after excision DL sits below 0.1 at every row, a normalisation the scope did not write.

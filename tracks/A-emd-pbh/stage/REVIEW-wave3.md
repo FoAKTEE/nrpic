@@ -722,3 +722,24 @@ segment 3 pending). Checked from the artefacts, by the lead, this session:
 - Wrong in my own work: the 04:25 prediction S0c' (variance argument) is refuted; the first S0 attempt failed because
   the key must be in the deck (now inputs/peak_leak_pcs.athinput); editing a script while a run executes it broke that
   run's tail (do not edit a running script; recorded in HANDOFF traps).
+
+## 23. Batch 64 (2026-12-02 06:11-06:30 PST, lead; RR2 and DL closed and read)
+
+No helper package this round; the lead closed two card chains and read them against predictions written before they
+ran (RR2: periodic_threshold JOURNAL 2026-12-01 04:35, restated 2026-12-02 06:15 with the scope of clause (iii);
+DL: threshold_ball entry 23 of 2026-12-01 04:39). Every number below is from a registered reader run whose figure I
+looked at.
+- RR2 (A-20261202-062750-f188241, 1.7525 card-hours): CONFIRMED (i) crossing (340, 345] = (34.77, 35.28] t_H, the v0.8
+  bracket, on a chain continued only under v0.10 (reader A-20261202-141539-0ec39e9; fig_a2x.png: min J smooth through
+  zero, no step at the restarts 172.7 and 343.9). CONFIRMED (iii) as written, weak sense only: 512 searches, found 0,
+  reason 4 after 2 iterations in all (A-20261202-141735-b0c4680). NOT TESTED: (ii)'s axis (the reader gives the
+  centre, not the axis); the strong form of (iii) (a trapped test). Consequence: S1L-q's c = 1.37-1.68 now rests on a
+  gate-valid run; nothing of (b)-(d) rests on a chain continued with the deposit-restart defect.
+- DL (A-20261202-102910-0e8d04c, 0.7003 card-hours): CONFIRMED DL1 (outer part 0.0084-0.0110 of box E(0) over 40-48,
+  2.6-4.0x below faces at 32) and DL2 (detection, area mass to 1.4e-5, inner part to 1e-4) (A-20261202-141538-e0e59ca,
+  A-20261202-141656-539be16; fig_dl_judge.png, fig_dl_line_rms.png). WRONG (my prediction): DL3 at t = 20, line rms
+  13-32 equal within 0.7 per cent (predicted at least 2x lower): the line violation there is made inside before the
+  faces' signal arrives. Condition (a) as written: 0.973, NOT MET; the outer leg of 0051 item 4 is shown, the inner
+  leg is not (inner part identical on both domains).
+- Small defect fixed: none. Large ones listed: the inner leg of (a) (needs the smooth-profile bracket pair, not
+  approved this round); the strong form of (b)'s quarter clause (offline start_scan search, processors).

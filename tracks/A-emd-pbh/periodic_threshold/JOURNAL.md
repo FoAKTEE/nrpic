@@ -2273,3 +2273,22 @@ was tested and rejected as not trapped (the trapped test is off and the mass rul
 trapped surface existed (a flow that inverts from 0.16 in two steps says nothing about smaller spheres). Reason 4 from a
 sphere with positive expansion is what finder_box.md line 92 shows for a slice with nothing trapped (P0L6 t = 130). A
 claim of the second kind needs an offline search with start_scan (and trapped_tol) on rst/peak.00014.rst (t = 360).
+
+### Outcome RR2 (q0139, run A-20261202-062750-f188241, jobs 6056/6066/6075, 1.7525 card-hours, release core-v0.10, continued twice under v0.10; reader A-20261202-141539-0ec39e9, a2_invariant.py; finder counts A-20261202-141735-b0c4680; fig_a2x.png looked at) - 06:18 PST
+- (i) HOLDS: forward min J over the lattice +8.0e-4 at the snapshot t = 340.008 and -1.1e-3 at t = 345.008 (2 cells <= 0;
+  10 at 350, 27 at 360): first crossing (340, 345] coordinate time = (34.77, 35.28] t_H, the SAME snapshot pair as the
+  v0.8 chain S1L-q (A-20261128-011607-3e2d530, continued 18 times with the deposit-restart defect). The centred J
+  crosses at the same snapshot. Lattice one-to-one; W_max 12.34. The figure shows min J falling smoothly through 0
+  between the two snapshots with no step at the restart points t = 172.7 and 343.9.
+- (ii) the crossing is at the lattice centre (position [0, 0, 0] at 345, [0, 0, 0.01] at 355-360); this reader does
+  not name the axis, so "along z" is not tested here (A2Q's axis reading of batch 41 is not repeated).
+- (iii) HOLDS AS WRITTEN, in the weak sense written at 06:15: 512 searches from t = 40.33 to 359.71, found 0; reason 4
+  (mean radius negative) in 512 of 512, after 2 flow iterations in every one. No surface was accepted; none was
+  tested for being trapped (trapped_tol off in the deck, and the mass rule never reached).
+- What it leaves of the results that rested on a chain continued under an older build: the A2Q crossing and hence
+  S1L-q's c stand unchanged on a run continued only by a build that restores the deposit state (0055 item 3): with the
+  measured quarter control N-q128 (29.283, 29.869] t_H, c = (2/3) ln(t_GR/t_N)/zeta_max = 1.37-1.68 (zeta_max 0.07409)
+  [VERIFIED as arithmetic on the two brackets]. The defect did not set A2Q's bracket (no snapshot moved: the expected
+  effect of 2026-12-01 04:35, "below the bracket width", holds). With RR1 (S1L-F), RR3 (S1L) and now RR2 (S1L-q) on
+  v0.10, no number of (b), (c) or (d) rests on such a chain; P0L6's restart files serve (b) only with their build
+  stated (0069 item 5), and no number of its physics enters a package.
