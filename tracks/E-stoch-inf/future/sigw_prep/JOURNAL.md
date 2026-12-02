@@ -1,0 +1,101 @@
+# future/sigw_prep: journal (predictions before runs, outcomes after; failures kept)
+
+Helper of E-stoch-inf, batch 67 (2026-12-02). Decision 0077 item 1(ii) and the first half of (iv); scope text
+`../plan/sigw/SPEC.md`. Labels: [VERIFIED] read at the locator or computed in a named run; [BACKGROUND];
+[JUDGEMENT]; [TO VERIFY]. Sources read as text through `python3 -I` readers in `kb-data/raw/arxiv/`:
+2604.03628v2 `main.tex` (cited P:L<n>), 2410.23942v3 `main.tex` (USR lattice I = Caravano:2024moy, the paper whose
+models P reuses, P:L359; cited U:L<n>), 1811.11158 `USR_draft_181211.tex` (cited B:L<n>).
+
+## Entry 1 (2026-12-02 10:20 PST): derivation of the reconstruction, before any code
+
+### 1.1 What the sources fix [VERIFIED at the lines]
+
+- P:L351, U:L136-143: eps = -Hdot/H^2 = -dlnH/dN; eta_H = -Hddot/(2 H Hdot) = eps - (1/2) dln eps/dN (Planck units,
+  reduced Planck mass 1, as both papers).
+- Template, U:L148-156 (P:L351 "piecewise-constant profile with smooth interpolations", the procedure of U, P:L354):
+  eta(N) = (1/2)[-eta_II + eta_II tanh((N - N_in)/dN_j)] + (1/2)[eta_II + eta_III + (eta_III - eta_II) tanh((N - N_end)/dN_j)],
+  eta_I = 0 (U:L158), N_in = 0 (U:L159). JOIN WIDTH dN_j = 0.5 (U:L178: "We arbitrarily fix delta N = 0.5"). The
+  SPEC said the width is not printed: it is not printed in P, but it is in U, which is in the corpus (raw store since
+  2026-11-15; the SPEC's "neither is in the corpus" is wrong for U = 2410.23942; 2506.11797 is InflationEasy
+  = Caravano:2025klk by P's own bibliography, not Caravano:2025diq).
+- Table rows (P:L398-429 = U:L196-217 for the mild cases): Case I eta_II = 3.5, eta_III = -0.5, Delta N = 2.6 + 0.29
+  log10 P_max; large NG ("USR-CR-SR") 8, -5, Delta N = 0.86 + 0.088 log10 P_max, CR phase one e-fold (P:L391), then
+  a fourth stage eta_IV ~ 0 (P:L445). Delta N = N_end - N_in (P:L353).
+- Reconstruction, U:L246-257: V(N) = V(N_CMB) exp{-2 int eps(3 - eta)/(3 - eps) dN}, phi(N) = phi(N_CMB) -+ int sqrt(2
+  eps) dN with the minus sign (field decreasing, U:L257). Anchor U:L260-264: phi(N_CMB) = 3.5, dphi/dN(N_CMB) = -0.11,
+  V(N_CMB) = 3.2e-9, from P_zeta = 2.1e-9 at large scales. N_in - N_CMB is NOT printed.
+- Spectrum, U:L312-337: Mukhanov-Sasaki with Bunch-Davies data deep inside, P = k^3 |u/z|^2/(2 pi^2) late; k_ref =
+  a(N_in) H(N_in) (U:L358, P:L385).
+- Box (U:L475-480): 512^3, 0.22 k_ref <= k <= 45 k_ref, start N = -2, end about N = 5. (2506.11797 is being read
+  by kb; its post supersedes nothing here unless it prints other numbers for P's runs.)
+- Slopes stated: U:L183, modes leaving during USR follow k^{2(3 - eta_II)}, after it k^{2 eta_III}: both k^-1 for
+  Case I (Wands dual, a single smooth peak, a broken power law, U:L182). For the large-NG row eta_II = 8 = 3 -
+  eta_III, so both slopes are k^-10, and stage IV gives "the beginning of a plateau in the UV" (P:L526). Infrared:
+  neither P nor U states a slope; B:L111 bounds the steepest growth at n_s - 1 = 4 (k^4).
+
+### 1.2 Derivation (exact Hamilton-Jacobi relations)
+
+With eta(N) given, the definitions give two exact first-order equations,
+
+    dln eps/dN = 2 (eps - eta),        dln H/dN = -eps.                                  (1)
+
+The field speed is eps = phi_N^2/2, phi_N = -sqrt(2 eps) (U:L257). The Friedmann constraint H^2 = V/(3 - eps)
+(U:L291) gives V = H^2 (3 - eps), so
+
+    dln V/dN = -2 eps - eps_N/(3 - eps) = -2 eps (3 - eta)/(3 - eps)                       (2)
+
+(U:L248 reproduced), and V_phi = V_N/phi_N = sqrt(2 eps) (3 - eta) H^2. Check that the trajectory solves the
+Klein-Gordon equation in e-folds, phi_NN + (3 - eps)(phi_N + V_phi/V) = 0 (U:L283): phi_NN = -eps_N/sqrt(2 eps) =
+-sqrt(2 eps)(eps - eta), and (3 - eps)(phi_N + V_phi/V) = sqrt(2 eps)(-(3 - eps) + 3 - eta) = sqrt(2 eps)(eps - eta):
+the sum vanishes identically. So V(phi), read along the trajectory, reproduces eta(N) exactly with the initial data
+(phi, phi_N) of the trajectory; the only approximations of a code are the table and its interpolant. Also, from the
+state, eta = 3 + V_phi/(H phi_N) (U:L295-296 rearranged), which a homogeneous run gives without differencing:
+in code units eta = 3 + V'_code/(H Pi) (sign: Pi > 0 after the flip below, V'_code < 0 while eta < 3).
+
+Generalised template (n phases, eta_1 = 0, joins at N_j, one width):
+
+    eta(N) = sum_j (eta_{j+1} - eta_j)/2 [1 + tanh((N - N_j)/dN_j)].                     (3)
+
+For two joins it equals U's form identically (expanding both gives eta_III/2 + (eta_II/2) tanh_in + ((eta_III -
+eta_II)/2) tanh_end). Large NG: joins at 0 (0 -> 8), Delta N (8 -> -5), Delta N + 1 (-5 -> 0).
+
+### 1.3 Normalisation and what fixes it
+
+- The trajectory in N depends on eta(N) and on ONE initial value of eps; V -> c V (H^2 -> c H^2) leaves phi(N), eps(N)
+  unchanged and multiplies P_R by c. The anchor of U fixes eps_CMB = 0.11^2/2 = 6.05e-3, V_CMB = 3.2e-9, phi_CMB = 3.5
+  (H_CMB^2/(8 pi^2 eps_CMB) = 2.24e-9 with these two-digit numbers, against the 2.1e-9 quoted). What is left free
+  is D = N_in - N_CMB: eps grows in stage I as eps_CMB/(1 - 2 eps_CMB (N - N_CMB)) (eta = 0 exactly far from the
+  joins), H^2 falls by the same factor, so the slow-roll power at N_in is P_CMB (1 - 2 eps_CMB D)^2.
+- D is fixed by the TREE-LEVEL PEAK: P_max(D) = 1e-3 at Delta N(1e-3) of the table's row (Case I 1.73 e-folds, large
+  NG 0.596 e-folds). One fitted number per model. The slope dDelta N/dlog10 P_max (0.29, 0.088) and the peak at the
+  other amplitudes of the row are then predictions, not fits.
+- Units of the code (as sf_inflation.code_case and f11/paperA.py): G = c = 1, time unit 1/H* with H* = H(N*), a(N*)
+  = 1, start N* = -2 (U:L480); phi_code = -phi/sqrt(8 pi) (FLIPPED, so that Pi > 0 as in every tested deck),
+  Pi_code = sqrt(2 eps)(H/H*)/sqrt(8 pi), V_code = V/(8 pi H*^2) = (H/H*)^2 (3 - eps)/(8 pi), dV_code/dphi_code =
+  -sqrt(2 eps)(3 - eta)(H/H*)^2/sqrt(8 pi); k in units of a* H*: k_ref,code = e^{-N*} H(N_in)/H*. Box L_code =
+  2 pi/(0.22 k_ref,code), the IR end of U:L478 at every mesh (so the 256^3 band |n| <= 127 reaches 28 k_ref, half of
+  U's 45 [JUDGEMENT]). The dimensionless amplitude H*^2/eps enters only through the mode file (R_k H*^{3/2}).
+- Table (decision 0075 item 5): V_code - V0 with V0 = V_code(N*) = (3 - eps*)/(8 pi) given as `v_offset`; the
+  difference formed from expm1 of the integrated ln V, not by subtracting two rounded numbers.
+
+### 1.4 Predictions (before any code)
+
+- P1 (exactness): the Klein-Gordon background integrated in the EXACT reconstructed V(phi) (interpolated along the
+  dense trajectory, no table) returns eta(N) to 1e-7 or better. Refuted above 1e-5.
+- P2 (table): with a node spacing that puts at least 20 nodes across the field range of the sharpest join (the end
+  of USR, where the field moves sqrt(2 eps) ~ 3e-4 Planck per e-fold for Case I), the background integrated in the
+  cubic-Hermite table returns eta(N) within 1e-3 everywhere, the largest deviation at the end-of-USR join. Refuted
+  above 1e-2.
+- P3 (normalisation): D exists in (10, 70) e-folds for Case I (estimate 28 from P_max ~ P_CMB (1 - 2 eps D)^2 e^{2(2
+  eta_II - 3) Delta N}); for large NG also inside (5, 80). Refuted if none in (5, 80); then V_CMB is rescaled instead
+  and said so.
+- P4 (slope of the row, the real check): with D fixed at 1e-3, the measured dDelta N/dlog10 P_max over 1e-4 ... 1e-1
+  equals 0.29 (Case I) and 0.088 (large NG) within 5 per cent; the growth law e^{2(2 eta_II - 3) Delta N} gives
+  0.288 and 0.0886. Equivalently the peak at the row's Delta N for 1e-4, 1e-2, 1e-1 is within a factor 1.6 of the
+  amplitude. Refuted if any slope is off by more than 10 per cent or a peak by more than a factor 2.
+- P5 (slopes): Case I ultraviolet log-slope -1.0 +- 0.15 over a decade above the peak; large NG -10 +- 1.5 just above
+  the peak, then a plateau (|slope| < 0.3) for modes leaving in stage IV; infrared: a dip, then a steepest log-slope
+  between 3 and 4 (at most the 4 of B:L111). Refuted: Case I UV outside [-1.3, -0.7]; an IR slope above 4.2.
+- P6 (table spacing): halving the node spacing moves the peak by less than 1e-4 (relative). Refuted above 1e-3.
+- P7 (join width, not in P): halving and doubling dN_j at fixed Delta N and D moves the peak by less than a factor 2
+  each way. Refuted above a factor 3.
