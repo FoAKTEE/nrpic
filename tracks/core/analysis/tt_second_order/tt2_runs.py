@@ -34,6 +34,18 @@ def parse(name):
     return deck, cells, scale
 
 
+def case_args(name):
+    """The command-line overrides of a case."""
+    deck, cells, scale = parse(name)
+    return [f"mesh/nx{d}={cells}" for d in (1, 2, 3)] \
+        + [f"meshblock/nx{d}={cells}" for d in (1, 2, 3)] \
+        + ["scalar_field/noise_mode_file=" + os.path.join(ROOT, "problems", "scalar",
+                                                           DECKS[deck][1]),
+           f"scalar_field/noise_mode_scale={scale}", "scalar_field/dump_dt=0.2454",
+           "scalar_field/hist_dcycle=10", "scalar_field/con_dcycle=10",
+           f"time/tlim={TLIM[(deck, cells)]}"]
+
+
 def run(name, out, exe):
     deck, cells, scale = parse(name)
     rundir = os.path.join(out, name)
@@ -47,13 +59,7 @@ def run(name, out, exe):
     dpath = os.path.join(rundir, name + ".athinput")
     with open(dpath, "w") as fp:
         fp.write(text)
-    args = [f"mesh/nx{d}={cells}" for d in (1, 2, 3)] \
-        + [f"meshblock/nx{d}={cells}" for d in (1, 2, 3)] \
-        + ["scalar_field/noise_mode_file=" + os.path.join(ROOT, "problems", "scalar",
-                                                           DECKS[deck][1]),
-           f"scalar_field/noise_mode_scale={scale}", "scalar_field/dump_dt=0.2454",
-           "scalar_field/hist_dcycle=10", "scalar_field/con_dcycle=10",
-           f"time/tlim={TLIM[(deck, cells)]}"]
+    args = case_args(name)
     t0 = time.time()
     env = dict(os.environ, OMP_NUM_THREADS="1")
     with open(os.path.join(rundir, "athena.log"), "w") as log:
