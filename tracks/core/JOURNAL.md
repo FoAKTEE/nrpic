@@ -4839,3 +4839,20 @@ of the large equal node values divided by the node spacing. Then:
   table` (grep of E's worktree, 14:18Z); G2 and G3 production use analytic kinds and are not touched
   by candidate A. For an f4 and an f11 deck, the homogeneous Pi_b of the release build and of the
   no-contraction build differ by less than 1e-6 of Pi_b (their Pi_b is many orders above 1e-10).
+
+### Prediction F4-K, 14:22Z (before the run)
+
+Track E's F4 box S (`S32_w02_c05`, 32^3, cfl 0.05; E's run E-20261202-092917-e7142a2 on core-v0.12):
+<|M|/[M]> rises to 4.1e-3 at t = 3 and is 3.6e-3 at 64^3 (not a mesh term). If it is the second-order
+residual of the scalar kicks (Pi, Khat, At_ij) derived on `core/kick-order2` (interface text sections 0,
+3, 8: J_a = Q_a[H, s], which the option removes at every wave vector but zero), then with the executable
+`scratch/core/exe/core_kick-order2b/athena_cpu`:
+- F4-K0 (option absent): the constraint history `f4.sf.con.hst` equals E's v12 rows to t = 3 byte for
+  byte (the option absent keeps the bytes of core-v0.12).
+- F4-K1 (option on): <|M|/[M]> at t = 3 falls by a factor 3 or more (below 1.4e-3); what stays is the
+  slice's second-order part, the box mean of M_a (uncancellable on a torus) and the truncation part at
+  the top shells (6 to 16 per cent of the kicks' residual on 32 cells, section 8.7). <|H|/[H]> is not
+  made larger than without the option by more than a factor 2.
+Refuted (the residual is not the kicks' second-order residual) if the reduction at t = 3 is below a
+factor 2. Not addressed by this run: the paired deviation of box R's lowest shells (falls by 1.36 at
+half the step), which is a first-order quantity in a box the option does not touch at first order.
