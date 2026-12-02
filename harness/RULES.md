@@ -293,9 +293,17 @@ run [--poll S] [--cmd-timeout S] [--keeper S] [--keeper-confirm S] · stop [--wa
   `rst/` are removed with their companions (`.prt`, `.prt.nwt`, `.sf`, `.amr`); absent, every file is kept.
   The chain records both values in `chain/config.sh` at its start and its jobs read them only from there, so a
   chain running now keeps every file. Files that exist from before are removed only on the user's word
-  (decision 0048 item 8). Open (2026-12-02): `nrpic-run submit --launcher chain`, the queue's route, builds
-  the chain's environment from files with a fixed set of variables and does not yet pass `KEEP_RST` or
-  `KEEP_RST_LIST`; until it does, a chain entered through the queue keeps every restart file.
+  (decision 0048 item 8). Through the queue (the route of every chain) they are options of `nrpic-run
+  submit`: `harness/bin/nrpic-queue add --label <label> -- --kind ... --launcher chain --gpu-hours H
+  --keep-rst 3 [--keep-rst-list '<names or numbers>'] -- <deck> [athena args]`. nrpic-run checks them as
+  the chain script does (n a whole number of at least 2; a list only with `--keep-rst`, its entries file
+  numbers or names `<name>.rst` without a directory or wildcard) and refuses before anything is registered
+  (so `nrpic-queue add` refuses at once), passes them to the chain's start as `KEEP_RST` and
+  `KEEP_RST_LIST`, and records them in the manifest (`resources.keep_rst`, `resources.keep_rst_list`);
+  `--dry-run` prints the two variables. A wrapper that continues a cut chain starts `scripts/submit_chain.sh`
+  again, which writes `chain/config.sh` anew from its own environment: it passes `KEEP_RST` and
+  `KEEP_RST_LIST` again (from the chain's `chain/config.sh` or the manifest), or the continued chain keeps
+  every file from then on.
 - Order: the lowest effective priority first. `--priority` 0 and 1 are given only by the orchestrator (0 for
   runs a user request waits for); owners give 2 and more (default 5; the orchestrator uses 2 for runs a gate
   package waits for: decision 0033 item 6). A waiting entry improves by one class for every 8 hours it has
