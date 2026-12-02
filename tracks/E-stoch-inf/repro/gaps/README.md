@@ -11,7 +11,7 @@ approximate and are stored as data nowhere.
 | Path | What |
 |---|---|
 | `RESULTS.md` | the table: one row per figure and table of paper B and per check of paper A, verdict (REPRODUCED / SHAPE / FACTOR / NOT / tensor rows to the tensor section), numbers, run ids, what is left. It replaces the verdict table of `../figs/RESULTS.md` section 1 |
-| `JOURNAL.md` | predictions (entries 1, 3, written before the runs) and outcomes (entries 2-6), failed ones included |
+| `JOURNAL.md` | predictions (entries 1, 3, written before the runs) and outcomes (entries 2-7), failed ones included (C2 and C4 of entry 1 refuted, entry 6) |
 | `fig/` | the figures and their json, copied unchanged from the registered runs named below (looked at) |
 | `note/verdicts.tex` | proposed replacement of the verdict table of the working note (`../note/manuscript/main.tex`, Appendix "Verdicts", `tab:verdicts`) |
 | `note/discussion.tex` | proposed replacement of the verdict paragraph of the note's Discussion |

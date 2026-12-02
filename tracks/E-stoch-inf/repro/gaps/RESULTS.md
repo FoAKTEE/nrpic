@@ -4,7 +4,7 @@ Paper B = P1 = arXiv:2512.14649 (`kb-data/raw/arxiv/2512.14649/v2/src/PRD_v2.tex
 paper A = P0 = arXiv:2401.08530 (`kb-data/raw/arxiv/2401.08530/v2/src/Stochastic_Inflation.tex`, cited
 P0:<line>). This table replaces the verdict table of `../figs/RESULTS.md` section 1 (state of
 2026-11-24) with the gaps of `../../tensor/spec/AUDIT.md` closed where processors and existing dumps
-can close them (JOURNAL.md of this package, entries 1-6). Values read off a published figure are
+can close them (JOURNAL.md of this package, entries 1-7). Values read off a published figure are
 approximate (pixel readings: run E-20261201-152248-5502b82 of package tensor/audit_check; readings by
 eye are marked "read") and are stored as data nowhere. Nothing here is a statement about the authors'
 code; where only the authors could settle a question, the row says so.
