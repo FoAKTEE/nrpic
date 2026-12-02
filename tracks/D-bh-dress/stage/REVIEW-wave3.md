@@ -724,3 +724,30 @@ timeout I put on the first K4 submit, which cut that run (D-20261201-124101-171b
 stopped by pid).
 Reading of A6 written before the read (note under A6 in SCOPE_G3) and sent to the orchestrator for confirmation
 (outbox g3-mesh-leg-read-and-a6-reading). Queued: q0128 D-G3-G8-e1 (chain, cap 3.5, core-v0.10, priority 2).
+
+## 30. Lead session of batch 60 (2026-12-02 01:18 PST on, Opus): the gauge leg read; 16N prepared; wrapper, disk, ledger
+
+No helper package ended since batch 46. One card run ended (q0128, G-8-e1); it was closed by `nrpic-run finish` before
+it was read (206 files, 52.9 GB, 2.1936 card-hours), the reader was committed before it ran, and the predictions of
+entries 14 and 18 were written first. Figures looked at: `gauge_read.png`, `fig_disk.png`, the 16N data figure, note
+pages 13 and 27.
+
+| Run | Kind | Verdict against the predictions written before |
+|---|---|---|
+| G-8-e1 D-20261201-134058-85c7b81 (q0128, core-v0.10, jobs 5999, 6008, 6017) | card chain, 2.19 card-h | run items held (cost, reasons, finder, t = 0); G3-G1 holds (+0.19..+0.34 %); G3-E1 bin-median half REFUTED (up to 9.9e-4 against 3e-4); P-E1b, P-E1c, P-E1d refuted; entry 18's G3-G1 band failed at its top |
+| gauge read D-20261202-094032-e24dab7 | processors, 1 core | the reader above; figure looked at |
+| 16N data D-20261202-092427-3136ab0 | processors, 110 s | held (count, table, growth law) |
+| S-16N smoke D-20261202-092657-5d187c5 | processors, 1 core | entry 21 |
+| disk reading D-20261202-092720-6481ed2 | processors, ionice | DISK.md; the figure double-counts the restart files of the one run that was not yet closed (table right) |
+| ledger D-20261202-094238-f278326, D-20261202-094259-acf2af5 | processors | the first had a doubled backslash in one row (eta); fixed and rerun |
+| wrapper dry test (g2long entry 28) | no run (a tool test, 11 checks) | 11 of 11 PASS |
+
+Confirmed from the artefacts: G-8-e1 reproduces the exact growth law within the G3-G1 bound in every bin, but the
+damping of the shift moves the M/8 window means by up to 1.0e-3 after 150 M, a smooth drift of the horizon mass that
+levels off near -2.0e-3 after 300 M; it is below the mesh difference in every window. The horizon's coordinate radius is
+half as large with shift_eta 1 [VERIFIED from both horizon summaries].
+Could not confirm: why (mesh error through the coordinate size, or the slicing through the advected lapse); the lead
+half of G3-E1 (A2's reader not written).
+Wrong and recorded: my G3-E1 expectation (<= 1.5e-4) and its reason ("the slicing unchanged": the deck advects the
+lapse with the shift, entry 18); the times of my first two journal entries of this session (written 10-20 minutes ahead
+of the clock, corrected in the same session).

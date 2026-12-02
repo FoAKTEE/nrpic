@@ -728,3 +728,19 @@ open: G-8-e1 when a D chain ends; the processor work of A5; G-12u's and G-8-4N's
 - Note: section "Growth law on two meshes" written in note/main.tex with the reader's figure; compiles (26 pages, pages
   14-15 looked at); main.pdf not committed (1.34 MB); ledger rows and a note-style figure owed (HANDOFF item 3).
 open: G-8-e1 (q0128) read; A2's reader and D1*; Claim N probes; G-8-16N data and smoke test; the note section.
+
+## 2026-12-02 01:18-02:10 PST, lead of batch 60 (Opus): the gauge leg read; 16N prepared; wrapper, disk, ledger
+
+- Closed q0128 G-8-e1 (D-20261201-134058-85c7b81; 206 files, 52.9 GB, 2.1936 card-hours) and read it with the new
+  gauge_read.py (D-20261202-094032-e24dab7, figure looked at; predictions entries 14 and 18 written before):
+  run items held; G3-G1 holds (+0.19 to +0.34 %); G3-E1 REFUTED (up to 9.9e-4 against 3e-4), P-E1b/c/d refuted; the
+  difference is a smooth drift, below the mesh difference everywhere; the horizon's coordinate radius halves with
+  shift_eta 1. Section 8: the gauge dependence is quoted as a systematic. G-12u-e1 proposed to orch, not entered.
+- 16N data D-20261202-092427-3136ab0 (prediction held: 13613248 dust, table and growth law equal to N's); deck
+  g3g816n; smoke S-16N D-20261202-092657-5d187c5 (entry 21).
+- Wrapper continue_chain.sh: KEEP_RST/KEEP_RST_LIST from chain/config.sh (decision 0070 item 3); dry test 11/11 PASS.
+- DISK.md from D-20261202-092720-6481ed2 (1145 GiB; 624 GiB of intermediate restart files of ended runs).
+- Note: ledger part 12 (D-20261202-094238-f278326 failed in one row by a doubled backslash; D-20261202-094259-acf2af5);
+  gauge paragraph; compiled, pages 13 and 27 looked at; main.pdf 1.35 MB not committed.
+- Failed and recorded: G3-E1 and its reason; G-8-e1's band top; two journal headers written ahead of the clock.
+- Card-hours run this session: none (q0128's 2.19 ran before it). Acked seven messages.
