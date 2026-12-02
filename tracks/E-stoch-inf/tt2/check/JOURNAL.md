@@ -147,3 +147,18 @@ per-interval increments; cadence test every = 2 with hermiteWd on SR32, US32, UT
 - C4: geometric terms of the scalar pairs (2-3 per cent of X) resolved >= 15 times over d.
 - C5: increments where the measured increment is >= 30 times the rounding of one
   coefficient (3e-16 N^1.5 unnormalised): d_inc <= 3e-3 from the second interval on.
+
+## Entry 4, 2026-12-02 07:00 PST: prediction for the leak test (R6), before it runs
+
+Item (4) of the package. The first-order TT leak h1 = P[odd g] of a scalar-only pair obeys,
+by DERIVATION.md section 3 at first order (the scalar kick of At is P-free: its tensor
+is delta/3 - q q/q^2 with the first-difference q, `scalar_field_noise.cpp:900-915`):
+d_t H1 = -2 A1, d_t A1 = (1/2) chi_b q2s H1 + K_b A1 - (1/2) chi_b P[M] u, i.e. core's (4.1).
+R6 integrates it per wave vector from the measured P[odd g], P[odd At] at t = 0 with u
+from the odd part of chi (window-divided Hermite) and compares with P[odd g] at every dump.
+- L1: d <= 1e-2 and rho >= 0.999 on Q4 and Q8 wherever the leak stands above rounding
+  (t >= 1 on 32 cells); refuted if d ~ 1 (wrong sign of the M term, or a TT part of the
+  kick I have not seen).
+- L2 (sizes, already visible in R2 and so not a prediction): leak/even rms on Q4 0.1-0.4
+  and on Q8 20-40 late on 32 cells; 64 cells about 60 times less (R2 at t = 2.45: SR32
+  2.38e-2, SR64 3.93e-4).
