@@ -2158,7 +2158,7 @@ core-v0.10 build as in batches 46 and 56:
   (mesh A's outer value; B for 0.60 read 1.0010 and 1.0008). Refuted: below 0.995 (mesh B lost
   energy in this member).
 
-## 2026-12-02T09:41Z  batch 60: decision 0069 item 3, the question put to the track (G2's King bracket) and the candidates for the mesh dependence
+## 2026-12-02T09:39Z  batch 60: decision 0069 item 3, the question put to the track (G2's King bracket) and the candidates for the mesh dependence
 
 ### Was the bracket signed at G2 for the King family (b = 1) checked on M/16? Yes, on two meshes.
 
