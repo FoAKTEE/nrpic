@@ -624,3 +624,51 @@ every field finite.
   (`k2_neutral.py`): the member `without` of entry 10 (deck usr_stochastic_tensor.athinput,
   both sectors, option absent, final build) has the bytes of the same deck run with the
   release executable, every output file but the log. Refuted by one file that differs.
+
+## Entry 13 (2026-12-01 23:12 PST): close of the item
+
+- **Entry 12's prediction held**: the final build without the option writes 42 of 42
+  output files of `usr_stochastic_tensor.athinput` (both sectors, t = 1.26, 13 dumps) with
+  the bytes of `core_nrpic_v11/athena_cpu` (run core-20261202-070349-9bf5e47).
+- Published: `scratch/core/exe/core_kick-order2/` (`athena_cpu` sha256 ce42dee0...,
+  `athena_gpu` sha256 1c79b176..., COMMIT, SHA256SUMS, READY, `examples/`). The card
+  executable compiled (nvcc, exit 0) and has run on no card: no card time was named for
+  this item and no card run was queued.
+- Posts: to E-stoch-inf and to orch (outbox, slug kick-second-order).
+- Interface text `tracks/core/interfaces/kick_second_order.md` rewritten for the option
+  (sections 0, 8, 10, 11); the version pushed at 22:25 said the option was not written.
+
+Failed as written, in one list: U2's absolute bound (orders right); P7 after t = 3
+(rounding floor); P8 with the box mean of H in; Q1 (the box mean of M, which I had
+forgotten, and the remainder from t = 1.5); Q5 with the box mean in after t = 0.6; the
+estimate "order eps1" of Q6 (too low by ten); C16 at one dump of four (correlation 0.88
+at t = 1.52); the bound on gt_xy of the example pair (2.3e-6 to 3.1e-6 against 1e-6).
+
+Not done: a corrected initial slice; anything about the box mean of M; the option on a
+card, with several MeshBlocks, with noise_level 1 or 2, with lattice mode functions,
+after a restart, on a mesh other than 32^3; the gauge formula (9.1) against a source and
+as an analysis tool; the second-order TT reference; the effect of the option on Track
+E's delta N statistics; a check by a second agent.
+
+Disk (from the run manifests; nothing deleted; `tracks/core/DISK.md` is the lead's file
+and was not touched): 36 run directories of this item under `scratch/core/`, 18.47 GB.
+
+| run directory | size | what |
+|---|---|---|
+| core-20261202-060423-4badb3e | 0.62 GB | K0M K1P K1M NK N16 (dumps) |
+| core-20261202-061933-73ab34b | 0.45 GB | scalar pair SP SM (a dump per cycle) |
+| core-20261202-063108-8c3774b | 0.82 GB | N0P CKP CKM SKP SKM (dumps) |
+| core-20261202-063803-6da0635 | 8.02 GB | regression of the build before the report line (both executables' outputs) |
+| core-20261202-064647-28b2611 | 0.15 GB | CD1 CD2 (step test) |
+| core-20261202-065158-fcc39b6 | 0.04 GB | CR1 (report line) |
+| core-20261202-065503-ed3a6a1 | 0.12 GB | C16 |
+| core-20261202-065741-454610c | 8.02 GB | regression of the final build |
+| core-20261202-065910-c91c748 | 0.15 GB | example deck and its twin |
+| core-20261202-070349-9bf5e47 | 0.08 GB | release executable on the twin deck |
+| 26 analysis and reference runs (JSON, figures) | 9.1 MB together | two of them failed runs kept on record (core-20261202-060705-251159e, -061837-d1bf596) |
+
+Also: `scratch/core/exe/core_kick-order2/` 0.40 GB; build trees `.work/build_cpu_nt` and
+`.work/build_gpu_nt` of the worktree (not in git); `scratch/core/tmp/` three logs and two
+post drafts. The two regression directories hold the outputs of both executables for 75
+items and are the first candidates if space is needed (16.0 GB; their verdict is in
+`summary.json`, their checksums in the manifests).
