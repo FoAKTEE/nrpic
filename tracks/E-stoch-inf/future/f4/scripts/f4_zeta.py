@@ -111,6 +111,8 @@ def main():
     ap.add_argument("--decks", default="")
     ap.add_argument("--out", required=True)
     ap.add_argument("--h", type=float, default=0.01)
+    ap.add_argument("--dump-index", type=int, default=-1,
+                    help="which dump of each run (python index into the sorted list; -1: the last)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     decks = dict(x.split(":") for x in a.decks.split(",")) if a.decks else {}
@@ -125,7 +127,7 @@ def main():
         chk = max(abs(float(pot.dV(np.float64(p/F.SQ8PI)))/(ref.dv(p)/(F.SQ8PI*hs*hs)) - 1)
                   for p in (-0.0187, -1e-4, 0.0, 2e-4, 0.0193))
         dumps = sorted(glob.glob(os.path.join(run_dir(a.run, name), "f4.sf.*.dump")))
-        last = dumps[-1]
+        last = dumps[a.dump_index]
         zeta, f, t = zeta_map(last, pot, phi_e, a.h)
         # realisation's own linear sigma and R^NR sigma at the same dump
         n, n2 = sf.mode_set(case["nmax2"])

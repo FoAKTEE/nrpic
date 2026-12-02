@@ -187,7 +187,8 @@ def ladder(res, out):
     """Per-shell changes of the NR power (last dump) between members of the same box and seed:
     the cfl ladder at w = 0.02 and the smoothing pair at cfl 0.025."""
     pairs = [("S32_w02_c10", "S32_w02_c05"), ("S32_w02_c05", "S32_w02_c025"),
-             ("S32_w02_c10", "S32_w02_c025"), ("S32_w01_c025", "S32_w02_c025")]
+             ("S32_w02_c10", "S32_w02_c025"), ("S32_w01_c025", "S32_w02_c025"),
+             ("R32b_w02_c05", "R32b_w02_c025")]
     lad = {}
     for a, b in pairs:
         if a in res and b in res and "error" not in res[a] and "error" not in res[b]:
@@ -227,25 +228,39 @@ def figures(res, out):
     import matplotlib.pyplot as plt
     import figstyle as fs
     fs.use_style()
-    cols = [fs.PAL["red"], fs.PAL["blue"], fs.PAL["green"], fs.PAL["orange"], fs.PAL["yellow"]]
+    # one style per member: colour by step and smoothing (box S), yellow for box R; the first box R run (on box
+    # S's table, JOURNAL entry 6) in grey
+    sty = {"S32_w02_c10": dict(color=fs.PAL["red"], marker="o", ls="-"),
+           "S32_w02_c05": dict(color=fs.PAL["blue"], marker="o", ls="-"),
+           "S32_w02_c025": dict(color=fs.PAL["green"], marker="o", ls="-"),
+           "S32_w01_c025": dict(color=fs.PAL["orange"], marker="o", ls="-"),
+           "R32_w02_c05": dict(color="0.6", marker="x", ls=":"),
+           "R32b_w02_c05": dict(color=fs.PAL["yellow"], marker="o", ls="-"),
+           "R32b_w02_c025": dict(color=fs.PAL["yellow"], marker="s", ls="--", mfc="none")}
+
+    def st(name):
+        return sty.get(name, dict(color="k", marker="o", ls="-"))
+
+    def lab(name):
+        return name + (" (box S table)" if name == "R32_w02_c05" else "")
+
     # paired leg and lockstep against reference, last dump
-    fig = plt.figure(figsize=(fs.FULL_WIDTH, 5.4))
-    ax1 = fig.add_axes([0.10, 0.56, 0.86, 0.40])
-    ax2 = fig.add_axes([0.10, 0.09, 0.86, 0.38])
-    for c, (name, rr) in zip(cols, res.items()):
+    fig = plt.figure(figsize=(fs.FULL_WIDTH, 5.8))
+    ax1 = fig.add_axes([0.10, 0.50, 0.86, 0.38])
+    ax2 = fig.add_axes([0.10, 0.08, 0.86, 0.34])
+    for name, rr in res.items():
         if "error" in rr:
             continue
         last = rr["dumps"][-1]
         kap = rr["last"]["kap"]
-        ax1.semilogx(kap, np.abs(np.array(last["paired"]) - 1) + 1e-12, "o-", ms=3, color=c, label=name)
-        ax2.semilogx(kap, np.abs(np.array(last["lock_over_ref_minus1"])) + 1e-16, "o-", ms=3, color=c,
-                     label=name)
+        ax1.semilogx(kap, np.abs(np.array(last["paired"]) - 1) + 1e-12, ms=3, label=lab(name), **st(name))
+        ax2.semilogx(kap, np.abs(np.array(last["lock_over_ref_minus1"])) + 1e-16, ms=3, **st(name))
     for ax in (ax1, ax2):
         ax.set_yscale("log")
     ax1.axhline(0.02, **fs.GUIDE)
     ax1.axhline(0.01, **fs.THIN)
     ax1.set_ylabel(r"$|P_{\rm NR}/P_{\rm lin,own} - 1|$")
-    ax1.legend(loc="lower right", frameon=False, ncol=3, fontsize=8)
+    fig.legend(*ax1.get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=7.5)
     ax2.set_ylabel(r"$|\,|R_k^{\rm lock}|^2/|R_k^{\rm ref}|^2 - 1|$")
     ax2.set_xlabel(r"$k/k_0$")
     ax2.axhline(1e-3, **fs.GUIDE)
@@ -257,15 +272,18 @@ def figures(res, out):
     ax2 = fig.add_axes([0.10, 0.09, 0.86, 0.38])
     kk = np.logspace(-2, np.log10(30), 800)
     ax1.loglog(kk, F.P_IR*F.p_paper(kk), color=fs.PAL["blue"], label="exact formula")
-    for c, (name, rr) in zip(cols, res.items()):
+    for name, rr in res.items():
         if "error" in rr:
             continue
         lr = rr["last"]
-        ax1.loglog(lr["kap"], lr["delta_nr"], "o", ms=3, color=c, label=f"{name} (NR, t = {rr['dumps'][-1]['time']:.1f})")
-        ax1.loglog(lr["kap"], lr["ref_sharp"], "x", ms=4, color=c, alpha=0.6)
+        c = st(name)["color"]
+        mk = st(name)["marker"]
+        ax1.loglog(lr["kap"], lr["delta_nr"], mk, ms=3, color=c, mfc=st(name).get("mfc", c),
+                   label=f"{lab(name)} (NR, t = {rr['dumps'][-1]['time']:.1f})")
+        ax1.loglog(lr["kap"], lr["ref_sharp"], "+", ms=4, color=c, alpha=0.6)
         r = np.array(lr["nr_over_ref_sharp"]) - 1
         tol = np.array(lr["tol_exact_leg"])
-        ax2.semilogx(lr["kap"], r, "o", ms=3, color=c)
+        ax2.semilogx(lr["kap"], r, mk, ms=3, color=c, mfc=st(name).get("mfc", c))
         ax2.semilogx(lr["kap"], tol, "-", lw=1, color=c, alpha=0.5)
         ax2.semilogx(lr["kap"], -tol, "-", lw=1, color=c, alpha=0.5)
     ax1.set_ylabel(r"$\Delta_\mathcal{R}$")
@@ -276,40 +294,51 @@ def figures(res, out):
     ax2.set_ylabel(r"$P_{\rm NR}/P_{\rm ref} - 1$ (one seed)")
     fs.save(fig, os.path.join(out, "fig_f4_ref"))
     plt.close(fig)
-    # step ladder: NR power differences between cfl members (box S, w = 0.02)
-    ladder = [n for n in ("S32_w02_c10", "S32_w02_c05", "S32_w02_c025") if n in res and "error" not in res[n]]
-    if len(ladder) >= 2:
-        fig = plt.figure(figsize=(fs.COLUMN_WIDTH*1.5, 3.4))
-        ax = fig.add_axes([0.15, 0.14, 0.82, 0.80])
-        base = np.array(res[ladder[-1]]["last"]["delta_nr"])
-        for c, nm in zip(cols, ladder[:-1]):
-            v = np.array(res[nm]["last"]["delta_nr"])
-            ax.loglog(res[nm]["last"]["kap"], np.abs(v/base - 1) + 1e-16, "o-", ms=3, color=c,
-                      label=f"{nm} / {ladder[-1]} - 1")
-        if "S32_w01_c025" in res and "error" not in res["S32_w01_c025"]:
-            v = np.array(res["S32_w01_c025"]["last"]["delta_nr"])
-            ax.loglog(res["S32_w01_c025"]["last"]["kap"], np.abs(v/base - 1) + 1e-16, "s--", ms=3,
-                      color=fs.PAL["orange"], label="w 0.01 / w 0.02 (cfl 0.025) - 1")
-        ax.set_xlabel(r"$k/k_0$")
-        ax.set_ylabel("relative change of shell power")
-        ax.legend(loc="lower right", frameon=False, fontsize=8)
-        fs.save(fig, os.path.join(out, "fig_f4_step"))
-        plt.close(fig)
+    # step ladder and smoothing pairs: NR power changes between members of one seed, with the reference's own
+    # change (lines without markers) where the members differ in w
+    fig = plt.figure(figsize=(fs.FULL_WIDTH, 3.6))
+    ax = fig.add_axes([0.09, 0.14, 0.88, 0.70])
+    pairs = [("S32_w02_c10", "S32_w02_c025"), ("S32_w02_c05", "S32_w02_c025"), ("S32_w01_c025", "S32_w02_c025"),
+             ("R32b_w02_c05", "R32b_w02_c025")]
+    for a, b in pairs:
+        if a not in res or b not in res or "error" in res[a] or "error" in res[b]:
+            continue
+        va = np.array(res[a]["last"]["delta_nr"])
+        vb = np.array(res[b]["last"]["delta_nr"])
+        kap = res[a]["last"]["kap"]
+        ax.loglog(kap, np.abs(va/vb - 1) + 1e-16, ms=3, label=f"{a} / {b} - 1", **st(a))
+        if res[a]["case"]["w"] != res[b]["case"]["w"]:
+            ra = np.array(res[a]["last"]["ref_table"])
+            rb = np.array(res[b]["last"]["ref_table"])
+            ax.loglog(kap, np.abs(ra/rb - 1) + 1e-16, "-", lw=2.5, color=st(a)["color"], alpha=0.35,
+                      label="reference (route 3): same pair")
+    ax.set_xlabel(r"$k/k_0$")
+    ax.set_ylabel("relative change of shell power")
+    fig.legend(*ax.get_legend_handles_labels(), loc="upper center", ncol=3, frameon=False, fontsize=7.5)
+    fs.save(fig, os.path.join(out, "fig_f4_step"))
+    plt.close(fig)
     # constraints
-    fig = plt.figure(figsize=(fs.FULL_WIDTH, 3.0))
-    ax1 = fig.add_axes([0.08, 0.16, 0.40, 0.78])
-    ax2 = fig.add_axes([0.57, 0.16, 0.40, 0.78])
-    for c, (name, rr) in zip(cols, res.items()):
+    fig = plt.figure(figsize=(fs.FULL_WIDTH, 3.4))
+    ax1 = fig.add_axes([0.08, 0.14, 0.40, 0.68])
+    ax2 = fig.add_axes([0.57, 0.14, 0.40, 0.68])
+    kinks = set()
+    for name, rr in res.items():
         if "con" not in rr:
             continue
-        ax1.semilogy(rr["con"]["time"], rr["con"]["H_rel"], color=c, label=name)
-        ax2.semilogy(rr["con"]["time"], rr["con"]["M_rel"], color=c, label=name)
-        ax1.axvline(rr["case"]["dn_kink"], **fs.MASK_LINE)
+        s_ = dict(st(name))
+        s_.pop("marker", None)
+        s_.pop("mfc", None)
+        ax1.semilogy(rr["con"]["time"], rr["con"]["H_rel"], label=lab(name), **s_)
+        ax2.semilogy(rr["con"]["time"], rr["con"]["M_rel"], **s_)
+        kinks.add(round(rr["case"]["dn_kink"], 3))
+    for kk_ in kinks:
+        ax1.axvline(kk_, **fs.MASK_LINE)
+        ax2.axvline(kk_, **fs.MASK_LINE)
+    fig.legend(*ax1.get_legend_handles_labels(), loc="upper center", ncol=4, frameon=False, fontsize=7.5)
     ax1.set_xlabel("t (code, about N - N*)")
     ax1.set_ylabel(r"$\langle |H|/[H] \rangle$")
     ax2.set_xlabel("t (code, about N - N*)")
     ax2.set_ylabel(r"$\langle |M|/[M] \rangle$")
-    ax1.legend(loc="upper left", frameon=False, fontsize=7)
     fs.save(fig, os.path.join(out, "fig_f4_con"))
     plt.close(fig)
 
