@@ -1513,3 +1513,13 @@ Entry b67-4 (2026-12-02T18:22Z): outcome I1; prediction K1 (claims for Track E's
   RSvT mass ratio 12 and transient f_NL; the mass-ratio discrepancy between the two texts), each
   verified, every locator row resolved (13 rows), all other claims unchanged. Refuted by other ids,
   an unresolved row or a changed other claim.
+
+Entry b67-5 (2026-12-02T18:20Z): outcome K1; prediction Q1 (QA and snapshot).
+- K1 HOLDS in substance: run kb-20261202-181934-7ff60d8 wrote claims 1023-1026, each checked, every
+  locator row resolved, others unchanged (others.json agree). The predicted row count was wrong: 15
+  rows (3 + 4 + 4 + 4), not 13 (miscounted when writing; no effect on the criterion).
+- P-Q1 (QA and snapshot, the command of kb-20261202-163724-0b822c1): 779 papers in the manifest and
+  ingested, 1026 claims, every locator resolved (1430 + 15 = 1445); parse >= 95 per cent (752/779 if
+  the four parse ok); golden hybrid 27-29 of 32 papers and 22-24 of 32 locations; C8 38-41 of 41;
+  verify-downloads exit 1 for gr-qc/9412071 only; db/current moves to a new snapshot. Refuted by
+  numbers outside these.
