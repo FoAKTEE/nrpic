@@ -33,6 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", action="append", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--title", default="Deposit at t = 0: P0L (v0.6), P0 and P2p on core-v0.10")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     res, lines = {}, {}
@@ -67,20 +68,35 @@ def main():
     json.dump(res, open(os.path.join(a.out, "deposit_t0.json"), "w"), indent=1)
 
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(1, 1, figsize=(5.6, 3.8))
-    sty = ["-", "--", ":", "-."]
+    zoom = len(lines) > 4
+    if zoom:  # batch 63: a second panel near the root faces at x = 0.3125, 0.625
+        fig, (ax, az) = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    else:
+        fig, ax = plt.subplots(1, 1, figsize=(5.6, 3.8))
+    sty = ["-", "--", ":", "-.", (0, (5, 1)), (0, (1, 1))]
     for k, lab in enumerate(lines):
         x, e = lines[lab]
-        ax.plot(x, e, sty[k % 4], lw=1.2, label=lab)
+        ax.plot(x, e, linestyle=sty[k % len(sty)], lw=1.2, label=lab)
+        if zoom:
+            az.plot(x, e, linestyle=sty[k % len(sty)], lw=1.0, marker=".", ms=2, label=lab)
     for f in FACES:
         ax.axvline(f, color="0.8", lw=0.6)
+        if zoom:
+            az.axvline(f, color="0.8", lw=0.6)
+    if zoom:
+        az.set_xlim(0.2, 0.75)
+        sel = [e[(x > 0.2) & (x < 0.75)] for x, e in lines.values()]
+        lo = min(float(v.min()) for v in sel if len(v)); hi = max(float(v.max()) for v in sel if len(v))
+        az.set_ylim(lo - 0.01, hi + 0.01)
+        az.set_xlabel(r"$x$ (zoom on the root faces)")
+        az.set_ylabel(r"$E/\rho_m$")
     ax.axhline(1.4763, color="0.5", ls=":", lw=0.8, label="continuum target")
     ax.axhline(1.4512, color="0.6", ls="-.", lw=0.8, label="ID solve's deposit at the peak (P0)")
     ax.set_xlim(-1.0, 1.0)
     ax.set_ylim(1.30, 1.50)
     ax.set_xlabel(r"$x$ (line through the peak, $y = z = 0.001$)")
     ax.set_ylabel(r"code's $E/\rho_m$ at $t = 0$")
-    ax.set_title("Deposit at t = 0: P0L (v0.6), P0 and P2p on core-v0.10", fontsize=9)
+    ax.set_title(a.title, fontsize=9)
     ax.legend(frameon=False, fontsize=7)
     fig.tight_layout()
     for ext in ("pdf", "png"):

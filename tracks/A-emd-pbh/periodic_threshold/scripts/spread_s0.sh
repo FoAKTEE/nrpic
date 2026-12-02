@@ -1,29 +1,47 @@
 #!/usr/bin/env bash
-# Batch 62 (decision 0072 item 7; predictions S0a-S0d, periodic_threshold JOURNAL 2026-12-02 03:04 PST): processor test of
-# core's continuous spread of capped clouds before any card member. NOT RUN before core publishes the executables
-# (scratch/core/exe/core_tracks-acf/READY); the option's name and value are arguments because core fixes them.
-#   spread_s0.sh <outdir> <athena_cpu of core_tracks-acf> <P2p data dir> '<option key=value, e.g. particles/deposit_cap_spread=shape>'
-# Four one-cycle runs of inputs/peak_leak.athinput (finder off): P0 and P2p data, option off and on; then deposit_t0.py on
-# the four t = 0 tabs of tmunu_E (S0a jumps at the root faces, S0c E at the peak). S0b (the E integral, option on against
-# off, 1e-10) is read from each run's history files; which column holds it is to be checked when the runs exist.
+# Processor stage S0 of the spread test (decision 0073 item 2: CUBIC cloud only; predictions S0a'-S0d, periodic_threshold
+# JOURNAL 2026-12-02 04:25 PST). Rewritten in batch 63 from the batch-62 version (cic, option as argument, never run).
+#   spread_s0.sh <outdir> <athena_cpu of core_tracks-acf> <P2p data dir>
+# Five one-cycle runs of inputs/peak_leak.athinput (finder off), in parallel, one thread each:
+#   P0cic  P0's data, deck as is (cic, uniform spread): the build's reference against P0L (v0.6), S0d, and the timing base
+#   P0U    P0's data, deposit_shape = pcs, deposit_cap_spread = uniform   (card control P0C at t = 0)
+#   P0S    P0's data, deposit_shape = pcs, deposit_cap_spread = shape     (card member P0S at t = 0)
+#   P2pU   P2p's data, pcs, uniform
+#   P2pS   P2p's data, pcs, shape
+# then deposit_t0.py on the five t = 0 tabs of tmunu_E (and P0L's v0.6 tab for S0d).
 set -uo pipefail
-OUT=$1; EXE=$2; P2P=$3; OPT=$4
+OUT=$1; EXE=$2; P2P=$3
 mkdir -p "$OUT"
 HERE=$(cd "$(dirname "$0")" && pwd)
 DECK=$HERE/../inputs/peak_leak.athinput
 P0=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3
-export OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} OMP_PROC_BIND=false
+P0L=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261121-131600-02b5d41/P0L
+export OMP_NUM_THREADS=1 OMP_PROC_BIND=false
 common=(time/nlim=1 fastflow/start_time_0=1000.0 particles/traj_ntrack=317 particles/traj_dcycle=1)
-rc=0
-for m in P0off P0on P2poff P2pon; do
-  case $m in P0*) D=$P0 ;; *) D=$P2P ;; esac
-  extra=(); [[ $m == *on ]] && extra=("$OPT")
+declare -A DATA=([P0cic]=$P0 [P0U]=$P0 [P0S]=$P0 [P2pU]=$P2P [P2pS]=$P2P)
+declare -A OPTS=([P0cic]="" [P0U]="particles/deposit_shape=pcs particles/deposit_cap_spread=uniform"
+                 [P0S]="particles/deposit_shape=pcs particles/deposit_cap_spread=shape"
+                 [P2pU]="particles/deposit_shape=pcs particles/deposit_cap_spread=uniform"
+                 [P2pS]="particles/deposit_shape=pcs particles/deposit_cap_spread=shape")
+pids=()
+for m in P0cic P0U P0S P2pU P2pS; do
+  D=${DATA[$m]}
   mkdir -p "$OUT/$m"
-  /usr/bin/time -v "$EXE" -i "$DECK" -d "$OUT/$m" problem/id_file="$D/fields.bin" \
-      particles/particle_file="$D/particles_track.nrp" "${common[@]}" "${extra[@]}" \
-      > "$OUT/$m/athena.log" 2> "$OUT/$m/time.log" || rc=$?
-  echo "== $m exit $rc"; grep -i -E "cycle=|guard|error|warn|Terminat|deposit|spread" "$OUT/$m/athena.log" | tail -n 8
+  # shellcheck disable=SC2086
+  ( /usr/bin/time -v "$EXE" -i "$DECK" -d "$OUT/$m" problem/id_file="$D/fields.bin" \
+      particles/particle_file="$D/particles_track.nrp" "${common[@]}" ${OPTS[$m]} \
+      > "$OUT/$m/athena.log" 2> "$OUT/$m/time.log"; echo $? > "$OUT/$m/exit_code" ) &
+  pids+=($!)
 done
-python "$HERE/deposit_t0.py" --run "P0_off=$OUT/P0off" --run "P0_on=$OUT/P0on" --run "P2p_off=$OUT/P2poff" \
-    --run "P2p_on=$OUT/P2pon" --out "$OUT/deposit_t0" || rc=$?
+for p in "${pids[@]}"; do wait "$p"; done
+rc=0
+for m in P0cic P0U P0S P2pU P2pS; do
+  e=$(cat "$OUT/$m/exit_code"); echo "== $m exit $e"; [[ $e == 0 ]] || rc=1
+  grep -i -E "guard|error|warn|note|Terminat|spread|deposit_shape" "$OUT/$m/athena.log" | tail -n 6
+  grep -E "Elapsed|Maximum resident" "$OUT/$m/time.log"
+done
+runs=(--run "P0L_v06_cic=$P0L")
+for m in P0cic P0U P0S P2pU P2pS; do runs+=(--run "$m=$OUT/$m"); done
+python "$HERE/deposit_t0.py" "${runs[@]}" --out "$OUT/deposit_t0" \
+    --title "Deposit at t = 0 on core/tracks-acf: cic uniform, pcs uniform (U), pcs shape (S)" || rc=$?
 exit $rc

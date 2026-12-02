@@ -2148,3 +2148,56 @@ was tested on; chain limit (two of A's chains in Slurm and queue together); prio
       twins predict that P2p is less late than P0L by about a third.
 - Consequence for the spread test (03:04): its premise (the source smoothing at the cap carries the lateness) is
   untouched by NP64; P0S/P0C stay the first members. P2p is again a test that can move the GR lateness.
+
+## 2026-12-02 04:25 PST (lead of batch 63): the spread test rewritten for the CUBIC cloud BEFORE anything runs (decision 0073 item 2; branch core/tracks-acf, executables scratch/core/exe/core_tracks-acf/, card check q0163 not run: scouting, no gate result)
+
+What changed since 03:04: decision 0073 item 2 refuses the option with the linear cloud (core's run
+core-20261202-112116-314c2c7, group A: sheets of +47 per cent at the faces of the particle cubes) and approves ONE pair,
+both members with `<particles> deposit_shape = pcs`: P0S with `deposit_cap_spread = shape`, P0C with `= uniform`. The
+03:04 members P0S/P0C (cic) and their predictions are WITHDRAWN as written (they stay on record above); P2pS and the
+triaxial member are not entered in this batch.
+
+Smoothing of the source per direction at the root cap (h = 0.3125, leaf h/16) [arithmetic; variance of the B-spline of
+order m is m h^2/12]: P0L (cic, uniform): W_cic + lattice-cell average = h^2/6 + h^2/12 = h^2/4 = 0.0244. P0C (pcs,
+uniform): W_pcs + cell average = h^2/3 + h^2/12 = 5h^2/12 = 0.0407. P0S (pcs, shape): the quadratic shape S (core's
+deposit.md section 8: one degree below the assignment function) + leaf average = h^2/4 + (h/16)^2/12 = 0.0244. So the
+pair separates the two candidate causes better than the 03:04 pair did: P0S has P0L's smoothing variance WITHOUT the
+staircase (core at t = 0: steps 0.15 and 0.46 per cent against 2.47 and 4.80 for pcs uniform, 2.42 and 4.73 for cic
+uniform); P0C has P0L's staircase with 5/3 of its variance. P0L ran on core-v0.6: P0S against P0L is a comparison
+across builds and is read only through each member's lateness against the same continuum central element (48.3-49.1,
+taken as 48.7) [P0's t = 0 tab was byte-equal on v0.6 and v0.10, SM2; S0 below checks it on this build].
+
+What the six Newtonian controls say (J measure, 1 particle per root cell is h_p = 0.3125; N64 64.3 per cent at mesh
+smoothing h_m^2/3 = 0.0326, N-P0 29.0 at 0.0081; exponent ln(64.3/29.0)/ln 4 = 0.57 in the variance) [JUDGEMENT that the
+GR member follows the Newtonian dependence on its source smoothing; one GR point, P0L at 0.0244 is 55.8 per cent late]:
+- CAN change: the smoothing variance. Here the spread lowers it from 0.0407 (P0C) to 0.0244 (P0S): the lateness ratio
+  P0C/P0S expected (5/3)^0.57 = 1.34 (1.23-1.50 for exponents 0.4-0.8).
+- CANNOT change: the particle sampling at one particle per root cell (NP64 against N64: 64.3 -> 42.8 at fixed mesh; the
+  ID deficit of the 1-ppc lattice, P2p (i)), and it cannot take the smoothing below the shape's h^2/4, i.e. below P0L's.
+  So by the resolution reading the spread alone does NOT bring the spherical member closer to the continuum than P0L.
+  No overshoot of the NM kind is expected: the shape's width (equivalent h_m = 0.27) is above h_p/2.
+
+Predictions (tau = first global J inversion on the probe's proper time, a2_invariant.py as for P0L; snapshots every 2.5):
+- PS1 (resolution of the peak, the track's reading): P0S tau in [71, 81] (P0L 75.87 +- two snapshots: same smoothing
+  variance); P0C tau in [80, 92] (lateness 55.8 x 1.23-1.50 = 69-84 per cent against 48.7) and P0C later than P0S by at
+  least two snapshots (5.0).
+- REFUTES the resolution reading in favour of the steps: P0S at or before tau = 68 (more than three snapshots before
+  P0L) while P0C stays within two snapshots of P0L (71-81): the steps then carry the lateness, not the smoothing.
+- REFUTES both readings (something else in the deposit): P0S and P0C within one snapshot of each other AND both within
+  two of P0L (then neither the steps nor the 5/3 in variance move the crossing; the lateness is the sampling and the
+  evolution, as NP64 allows), or P0S later than P0C.
+- An overshoot (P0S before 56.83, its own slice's exact crunch) refutes my statement that no NM-like discreteness
+  appears.
+- PS2 (t = 0 tab of each card member, deposit_t0.py): the root-face steps of P0S below 0.6 per cent at all four faces;
+  of P0C within 20 per cent of the S0 processor values below.
+Processor stage S0 on the same branch (athena_cpu, serial; one cycle, finder off; P0 and P2p data; cic uniform as the
+build's reference): S0a' the largest neighbouring-point jump within 0.03 of x = +-0.3125, +-0.625 (my measure, not
+core's rho_c steps): pcs uniform within 30 per cent of my cic values (1.1, 2.0 per cent; core: pcs/cic = 1.02); pcs
+shape below 0.6 per cent at all four faces and at least 2 times below pcs uniform at each (core: 10 to 16 times; the
+leaf ripple of about 1 per cent, median 0.25, can sit in my measure). Refuted: any shape face above 1.0 per cent.
+S0b: the deposited mass (nrpic.hst) shape against uniform equal to 1e-12 relative (core: 4.8e-15 per lattice cell).
+S0c': E at the point nearest the peak, P0 data: pcs shape within 0.004 of cic uniform's 1.4442 (same variance);
+pcs uniform lower than pcs shape by 0.002 to 0.015. P2p data: pcs shape within 0.004 of cic's 1.4795. Refuted: shape
+outside 1.436-1.455 (P0), or pcs uniform at or above pcs shape. S0d: the cic uniform tab of this build equals P0L's
+(v0.6) to 1e-10 (the release rule unchanged, as core's 75-of-75 regression says). Timing: one cycle of each, against P0's
+93 s on v0.10 (SM1), to put a number on the card cost of pcs before the entry.
