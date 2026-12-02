@@ -1918,7 +1918,7 @@ what sets most of the lateness; the particle lattice is. Predictions: NP's first
 alone does not cure it) or NM at or before 4.45 (the mesh alone cures most of it). If both are refuted the two halves
 act together and neither is named.
 
-### Outcomes NB and N2 (runs A-20261201-172403-ac06e1b and A-20261201-182112-b4bcbab, closed completed; their a2/a2.json and fig_a2_crossing.png looked at; lead's check A-20261202-053908-7d13e37, fig_N2_check.png looked at) - 21:47 PST
+### Outcomes NB and N2 (runs A-20261201-172403-ac06e1b and A-20261201-182112-b4bcbab, closed completed; their a2/a2.json and fig_a2_crossing.png looked at; lead's check A-20261202-053908-7d13e37, fig_N2_check.png looked at) - 21:46 PST
 - NB HOLDS: first crossing of the central cell (4.863, 5.041] t_H, interpolated 4.9186 (predicted [4.80, 5.10]); N-P0
   in the box of side 20 gave the same bracket, interpolated 4.9177. The box images do not move the central crossing
   (2e-4 relative). [VERIFIED by the run]
@@ -1945,7 +1945,7 @@ act together and neither is named.
   is the root-level cap; the test is deposit_ppc = 1 on P2p's data (cap one level finer where rho >= rho_m; core run
   core-20261201-212509-8033304). If (ii') holds, the cap's averaging does not carry most of P0L's lateness.
 
-### Outcome RR1 (q0124 + q0138, run A-20261201-123639-06316f0, closed completed, 1.05 card-hours over 2 jobs, release core-v0.10, continued once in place from peak.00006.rst; reader A-20261202-054047-714cd8a; f_read/fig_s1l_finder.png and grid_32_16/fig_finder_probe_box.png looked at) - 21:47 PST
+### Outcome RR1 (q0124 + q0138, run A-20261201-123639-06316f0, closed completed, 1.05 card-hours over 2 jobs, release core-v0.10, continued once in place from peak.00006.rst; reader A-20261202-054047-714cd8a; f_read/fig_s1l_finder.png and grid_32_16/fig_finder_probe_box.png looked at) - 21:46 PST
 - (i) HOLDS: first found row t = 169.28 (window [168.28, 170.28]; v0.8 run 169.28). No found row before it.
 - (ii) HOLDS: section-3 ratio outside the found horizon at the first region row after detection (t = 169.59) 0.514
   (window [0.46, 0.57]). Inside the horizon 0.169; outside s2 0.331; whole box 0.294.
