@@ -201,7 +201,7 @@ below is per unit s^2 and is the first-order kick's (decision 0069).
   one under a second-order completion. Not converged in the mesh: one mesh only (the 64^3 and 128^3 legs are card
   entry C3).
 
-## Entry 7 (2026-12-02 02:25 PST): prediction for a two-variable fit of the even part (no new run of the code)
+## Entry 7 (2026-12-02 02:22 PST, committed before run E-20261202-102244-8baca5d): prediction for a two-variable fit of the even part (no new run of the code)
 
 Fit even = a E2 + b G (E2 kinetic, G gradient part of the separate-universe estimate) on the s = 100 even part per unit
 s^2 (pair_32s100_last.npz of E-20261202-102117-7896b9e), on all cells and on Fourier bands. Prediction: a < 0 and b > 0
