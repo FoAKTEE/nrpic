@@ -524,3 +524,35 @@ The text above is kept; where it and this section differ, this section governs.
   round). The repeat of q0146 on the release is not queued: its binary is the release's card executable (sha256;
   ruling requested). q0149 (F1-a3 mesh leg at 256^3) removed from the queue to keep four entries waiting; it returns
   with its s = 1/2 partner as one entry when the disk and the queue allow (decision 0063 item 5).
+
+## 8. Amendments of batch 59 (2026-12-02, lead of E; helpers' proposals judged in stage/REVIEW-wave3.md part S)
+
+The text above is kept; where it and this section differ, this section governs. Each item says ACCEPTED or REJECTED.
+- **A-F1 (q0147 read, round1 entry 4).** ACCEPTED: the F1-a1 clause "USR: Q in [15, 17] on 80 per cent of the shells
+  |n|^2 <= 256" failed as written (33 per cent); F1's induced part at 128^3 is read only on |n| <~ 8 and on the axis
+  and body-diagonal classes. The 256^3 pair (F1-a3) is re-entered as E-f1-mesh256s/h with the new deck
+  `future/round1/inputs/usr256_s.athinput` (dump_vars; smoke E-20261202-125132-2e6eadc), release core-v0.12. Its
+  criterion is restated before entry (round1 entry 5): the crossover shell |n|_x (first face/generic shell with Q < 8)
+  moves outward by a factor 2 from 128^3 to 256^3 if it is the stencil leak.
+- **A-F3 (q0148 read).** ACCEPTED: F3-c's standard-error clause is withdrawn (r_M is a ratio of linear responses and is
+  seed independent to 1e-3, run E-20261202-124940-fe973d0); F3's statement is per time, not per seed, and the N = 6
+  value (1.83, above the bound 1.2) stands as a failed prediction.
+- **A-F4 (future/f4).** ACCEPTED: F4.1 is boxes S (128^3, four seeds, step and 64^3 legs; 1.7 card-hours, inside
+  F4.1's 3.0) and R (128^3 mesh partner before 256^3; 4.9 card-hours more, outside the budget and entered only by a
+  later lead decision after S is read). The F4-c reader uses the deck's table potential (f4_zeta.TablePot).
+- **A-F8 (future/f8).** ACCEPTED with a condition: F8's card budget falls from 5.4 to 1.2 card-hours (tilted-well deck,
+  candidate (b)); the precondition P1 (64^3 processor rehearsal) holds before any entry. Candidate (a), the flat well
+  entered at rest, is held until core answers the fault of the flat-well start (outbox to core, this session).
+- **A-F11 (future/f11).** ACCEPTED: entries 1-6 of future/f11/CARDS.md (0.38 card-hours, 76 GB) replace F11's 2.1
+  card-hours; entry 7 only if F11-B128 shows a paired skewness difference above its four-box spread. F11's skewness
+  results carry the decision-0069 qualifier and the completion spread of future/f11/COMPARE.md 7.4.
+- **A-F12 (future/f12).** ACCEPTED: the two amendments of `future/plan/mf/SPEC_MULTIFIELD.md` (M11's bound scales as
+  3e-4 (|n|_max/6)^4 at cfl 0.25, the deviation being the RK4 step error, which fell by 15.6-16.7 at half the step;
+  the "all shells" bounds of M2 and M12 apply to shells with k h <= 1.2). REJECTED for now: any F7 f_NL run of the
+  turn at physical amplitude (delta-N f_NL 0.014, one-point skewness 3.4e-6 against a sampling sd of 0.157 at 32^3).
+- **A-kick (kick2/check).** ACCEPTED: the paired production set of decision 0069 item 2(c) uses each member twice
+  (option absent and present, same seed and deck, dump_vars with at least phi, Pi, chi, K, Mx, My, Mz) after core's card
+  check of the option; members (a) and (b) of kick2/check CHECK.md part 5 (Hamiltonian part into Pi; a local time
+  shift) are requested from core as variants so that the bracket is more than two members.
+- **A-order.** The order of card entries is `future/QUEUE_ORDER.md` (2026-12-02): tensor and published-lattice entries
+  first, then F4, F12, F7, F8, F11.
