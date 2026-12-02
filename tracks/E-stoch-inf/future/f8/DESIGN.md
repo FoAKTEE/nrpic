@@ -165,7 +165,21 @@ core, `scripts/run32.sh`):
 - In all three the lockstep momentum Pi_b of level 0 leaves -6.73e-10 e^{-3t} within 0.06 e-folds
   (-6.01e-10 at t = 0.059 against -5.64e-10) and changes sign at t = 0.22, although V' = 0 exactly at
   the lockstep's position (both tables) [VERIFIED from `<case>/f8.sf.hst` columns 19-20].
-- Diagnostics (run E-20261202-093733-d890ced, `fig/fig_read_diag.png`): DIAG_PLACEHOLDER
+- Diagnostics (run E-20261202-093733-d890ced; reading E-20261202-094701-877c307,
+  `results/read_diag.json`, `fig/fig_read_diag.png`, looked at): D1 (kicks off) finite, D2 (Pi_b 100
+  times larger, y* = 0.1) finite with Pi_b within 0.4 per cent of the free decay for t < 0.1 and 2.6 per
+  cent at t = 0.77, D3 (no noise at all, homogeneous box) finite but its lockstep Pi_b AND its box-mean
+  Pi depart together, D4 (noise_level = 1) fails like L01. In W01, L01, D1, D3 and D4 the departure is
+  the same deterministic zig-zag (largest relative departure 0.23 before t = 0.1, first sign change at
+  t = 0.236); at sigma = 1 (box 2 pi instead of 20 pi) it is larger (0.63). So: (i) the homogeneous
+  momentum of the release departs from Pi_0 e^{-3t} by an absolute few 1e-10 code units within 0.1-0.2
+  e-folds, without noise, in an exactly flat table (V' = 0 there; the code's Hermite formula evaluated
+  on the file gives 0.0); cause not found [TO VERIFY by core]; (ii) the runaway needs the kicks and a
+  background momentum at that floor (D1 and D2 survive; L01 and D4 do not). Any F8 deck must keep
+  |Pi_b| far above a few 1e-10 code units: the flat-well start (6.7e-10 at y* = 1e-3, and e^{-3N} below
+  any starting value after a few e-folds) cannot; the tilted well (6.7e-8, constant while in the well)
+  can if T01 holds (entry 5).
+- Tilted well T01 (candidate b): TILT_PLACEHOLDER
 
 ## 7. Decision 0069: what could and could not be claimed
 
