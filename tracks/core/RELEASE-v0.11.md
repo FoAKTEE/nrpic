@@ -121,3 +121,17 @@ uniform mesh and one rank, no tensor power per shell during the run; executables
 `analysis/release/regress_v04.py` (75 items) as for core-v0.10. Another session of core
 works on `core/multi-field` (several scalar fields, on top of this candidate; decision 0062):
 that branch is not part of this release.
+
+## Release builds against core's published executables (batch 52, 2026-12-01; decision 0057 item 1)
+
+The clerk built `.work/build_cpu_v11` and `.work/build_gpu_v11` (processors 2026-12-01 12:47
+PST) from main after the merge 29187c4d; tag `core-v0.11` on 01202bb7; `git diff --stat
+core-v0.11 main -- athenak/src python problems scripts docs` is empty at 21:07Z [VERIFIED].
+Checksums differ from core's published files, as builds in other directories do (processors
+21b0efa2... against `core_nrpic_v11/athena_cpu` 3f168be7...). Prediction V11:
+`tracks/core/JOURNAL.md`, entry of 2026-12-01T21:08Z.
+
+| Check | Run | Result |
+|---|---|---|
+| `.work/build_cpu_v11/src/athena` against `scratch/core/exe/core_nrpic_v11/athena_cpu`, `regress_v04.py`, twelve set-ups, 2 cores | core-20261201-210758-b673c5a (figure core-20261201-211804-ee49755) | 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS (V11 held). Figure looked at: twelve bars, one colour. The run directory holds 7.5 GB of outputs of both executables (superseded now; `DISK.md`) |
+| `.work/build_gpu_v11/src/athena` | none | NOT DONE, as for v0.7 to v0.10: a CUDA build does not run on processors, and card runs with deposition are not byte-reproducible from run to run. Same source tree as `core_nrpic_v11/athena_gpu`, whose card check passed (q0136, job 6012; decision 0063 item 1) |

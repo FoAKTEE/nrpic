@@ -2,74 +2,62 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-12-01 ~20:45Z, batch 50, session core-lead-50): a round without new AthenaK
-source. **core-v0.11 is made final by core** (`RELEASE-v0.11.md`: source 01202bb7,
-REGRESSION PASS, CARD CHECK PASS with three clauses of the prediction failed as written);
-the tag and the main-checkout builds are the release clerk's, who follows this session.
-Release core-v0.10 is on main (tag on 87da91ef). Gate G2 of core is NOT met (CHECKLIST 14
-PASS, 4 FAIL: C1, C2, C6, C7; `stage/G2/OPEN.md`). Owner: core, branch `core/nrpic`,
-worktree `/data/haiyangw/nrpic/wt/core`. Another core session works on `core/multi-field`
-(slot 8, decision 0062): not this lead's branch; do not touch it or its worktree.
+State (2026-12-02 ~07:26Z, batch 58, session core-lead-58): **release core-v0.12 is final on
+`core/nrpic`** (several scalar fields, branch `core/multi-field`, source commit 1bf92df8).
+First line of `tracks/core/RELEASE-v0.12.md`: RELEASE core-v0.12 1bf92df8 REGRESSION PASS, CARD
+CHECK PASS (clause K3c failed as written and under the first rule of 0067; restated by decision
+0068 item 3, which holds). The release clerk follows this session (merge to main, tag, builds,
+coord/INTERFACES, CLAUDE.md row, RULES.md line on KEEP_RST). Gate G2 of core is NOT met
+(`stage/G2/OPEN.md`). Owner: core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`.
+Another core session works on `core/kick-order2` (slot 7): not touched.
 
-## Done in this session (journal `JOURNAL.md`, entries from 2026-12-01T19:55Z)
+## Done in this session (journal `JOURNAL.md`, batch 58 entries from 06:49Z)
 
-1. **q0136** (`core-nt-card`): job 6012 COMPLETED 0:0 (sacct), six lines rc 0; manifest
-   brought in with `git checkout origin/core/noise-tensor -- <manifest>` and closed
-   (`nrpic-run finish`). Judged by `t_card.py` (core-20261201-195530-2e8ab13; figures looked
-   at): K1 coefficients 1.03e-10 held, K2 bytes held, K3 held, K4 held in run/tensor/phi/cost.
-   Failed as written: K1 e <= 1e-5 (card = processor, 2.3254e-5), K1 constraint records
-   within 1e-6 (H 5.5e-6, M 2.5e-3), K4 factor 1.5 (28.9, 9.2).
-2. **The K1 constraint clause tested** with predictions first: KM (`analysis/b50/k1_con.py`,
-   core-20261201-200454-5d71333) refuted the rounding hypothesis as I framed it (the M record
-   is a field quantity at scale 1 that decays to a few times its floor); KP (processor rerun
-   with cfl 0.25*(1+1e-12), core-20261201-200725-b0bd9df, read by
-   core-20261201-201357-0d36ff3): the processor pair differs by 0.39 (M) and 2.4e-4 (H), 160
-   and 40 times more than the card: the refutation criterion was not met; my magnitude
-   prediction failed. Release judgement written before the numbers: proceed (as core-v0.8).
-3. **Merge** of `origin/core/noise-tensor` (794cf797; manifest add/add resolved to ours; T2
-   row patch applied in the merge). Source = 01202bb7 [VERIFIED].
-4. **Builds** `.work/build_cpu_v11rc` (serial), `.work/build_cpu_mpi_v11rc`, `.work/build_omp_v11rc`
-   (threaded, 326 s, published as athena_cpu_omp, run in no test). R11 75/75 identical
-   (core-20261201-202347-756f17e), T11 180 files identical (core-20261201-202358-b87f621), B4
-   (core-20261201-202940-19a088c, compared by -203130-599a59a), Q11 ALL OK
-   (core-20261201-202403-b4cf7f3), M11 held (core-20261201-202817-ba9896a). Figures looked at.
-5. **Release texts**: `RELEASE-v0.11.md` final; `CHANGELOG.md` section core-v0.11;
-   `interfaces/noise_tensor.md` (section 7 T3 row with Track E's rounding-floor wording and
-   run ids; new 7.1 card build; section 9 updated; `noise_kick_tensor = false` named as the way
-   to a tensor slice without kicks); `interfaces/rng.md` 6.2 (dof 1 and 2 in use).
-6. **Executables** `scratch/core/exe/core_nrpic_v11/` (COMMIT, SHA256SUMS, READY, examples/).
-7. Posts to E-stoch-inf and orch (outbox, this session).
-8. **A slip**: one build command ran in the main checkout's directory for about 30 s and
-   created `/data/haiyangw/nrpic/.work/build_cpu_mpi_v11rc`; stopped by PID, directory removed
-   by its literal path, recorded in the journal and told to orch.
+1. **Decision 0068 item 3**: prediction K3R2 (06:49Z, committed before the run); K3R2
+   core-20261202-064958-2a716ac (K3P2 with `cfl_number = 0.24999999999975`, 1 core, exit 0);
+   judgement core-20261202-071225-1ac5d04 (`analysis/b58/k3r2_judge.py`, `fig_k3r2.png` looked
+   at): (i) 0.70, 0.74 of the allowed 3; (ii) 2.66e-4 vs 3 x 2.11e-3, 6.84e-5 vs 3 x 1.19e-4;
+   (iii) per mode 4.6e-9, 1.1e-9 (shell rms 2.45e-9, 6.9e-10) vs 1e-8; (iv) 5.7e-9, 4.1e-9 vs 1e-7.
+   All four hold for both fields. One failed point number of my prediction (max |dR'| Q_1 2.11e-3
+   above my 2e-3).
+2. **Merge** of origin/core/multi-field (f6f5ac11 = 2bbc068b + the dispatcher's registration of
+   q0145) at b1947f42; the add/add conflict on q0145's manifest resolved to core/nrpic's finished
+   one. athenak/ python/ docs/ problems/ trees equal those of the trial merge fdbcaf36 (so the
+   trial builds are builds of the merged tree); `-- scripts` differs only by KEEP_RST.
+3. **Checks on the merged tree**: R12m core-20261202-071342-dd86d31 (75/75 identical, REGRESSION PASS), KRm
+   core-20261202-071345-8b0dc5e (29/29 and 70/70), Q12m core-20261202-071418-820af7d (ALL OK),
+   B12m core-20261202-071426-e32085a (88/88 identical).
+4. **Release texts**: RELEASE-v0.12.md final (earlier first lines quoted in section History);
+   CHANGELOG section core-v0.12; interface texts multi_field.md (new keys in the deck on a fresh
+   start), noise_tensor.md section 5 (eps2 = -d ln eps1/dN), rng.md section 6.2 (dof 3 to 5).
+5. **Executables** `scratch/core/exe/core_nrpic_v12/` (COMMIT, SHA256SUMS, READY, examples/):
+   athena_cpu 36c641be, athena_cpu_mpi 3b9b6f92, athena_cpu_omp 846d1e4b, athena_gpu b48b7e82.
+6. **KEEP_RST** in the usage text at the top of `scripts/submit_chain.sh` (1d8d8e41; 0068 item 4).
+7. **Posts**: C-sidm (finder-or-mesh closed; question 4 -> NEXT_SOURCE item 15), E-stoch-inf
+   (inbox 52: both sentences, the At_ij kick has no time interpolation in either path), orch
+   (release made final; RULES.md line).
 
 ## Run next
 
-1. If the orchestrator rules that a clause failed as written blocks the release (the batch
-   text said "If a prediction of the card check fails: leave NOT RELEASED"): put NOT RELEASED
-   back into the first line of `RELEASE-v0.11.md` and say what would clear it (a reworded K1
-   constraint clause judged against the processor's own 1e-12 spread, and K1 e / K4 factor
-   as on processors). Otherwise nothing of v0.11 is left to core.
-2. C2: reproduce h7's 1632 blocks on processors before re-queueing it (`analysis/c2_os/`).
-3. Track C's item (c) of message 43 (shear flow ending with reason 6 on mesh B at lmax >= 8):
-   read C's run C-20261201-131455-c5ea121 first; `finder_stop.md` section 8.
-4. The 49 unacknowledged inbox messages listed by `harness/bin/nrpic-ctx inbox` are mostly
-   older than batch 40 and were triaged in earlier sessions without an ack; ack or answer.
+1. E's inbox 54 (measured momentum field, U32TO) - not answered yet.
+2. If E wants it: self-convergence of At_ij in the one-field path and the two-field path with
+   the spectator off at Courant 0.25, 0.125, 0.0625 (outbox to E, batch 58).
+3. C2: reproduce h7's 1632 blocks on processors before re-queueing it (`analysis/c2_os/`).
+4. NEXT_SOURCE items 14, 15.
 
 ## Files to read first
 
-`STATUS.md`; `RELEASE-v0.11.md`; the batch-50 entries of `JOURNAL.md` (KJ, KM, KP, release
-judgement, R11...M11); `CHANGELOG.md` section core-v0.11; `interfaces/noise_tensor.md` 7.1.
+`STATUS.md`; the first line and section "Clause K3c" of `RELEASE-v0.12.md`; batch-58 entries of
+`JOURNAL.md`; decision 0068.
 
 ## Traps
 
-- **`cd` applies to one command of a line**: start every independent command of a multi-line
-  shell call with `cd /data/haiyangw/nrpic/wt/core &&`, or use absolute paths for build dirs
-  (the build scripts resolve a relative build dir against the current directory).
-- **Constraint records of tensor-only runs** sit near their rounding floor at late times;
-  do not compare them between builds at 1e-6 (KP: a 1e-12 change of the step moves
-  <|M|/[M]> by 0.39).
-- **nrpic-run needs a clean tree** (set drafts aside in `scratch/core/tmp/` or commit them).
-- **Core's flags and Track E's verdicts use different criteria**: quote both.
-- **The clock**: write journal times from `date -u`, not by estimate (this session corrected
-  two headings).
+- **origin/core/multi-field moved** after batch 57 (the dispatcher committed q0145's
+  registration there): merging it gives an add/add conflict on that manifest; keep core/nrpic's
+  finished version.
+- **A per-shell rule on two rounding realisations of equal size fails by chance**; compare
+  distributions (medians, maxima) or several realisations.
+- **A card run's dump times are not the deck's dump_dt**: the dump falls at the first cycle past
+  it; a processor reference must run past that cycle.
+- **nrpic-run needs a clean tree** to submit; runs already started survive commits.
+- **The clock**: write journal headings from `date -u` at the moment of writing.

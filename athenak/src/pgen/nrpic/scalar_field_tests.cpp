@@ -91,6 +91,10 @@ void ProblemGenerator::ScalarFieldTests(ParameterInput *pin, const bool restart)
     SfTestFatal("<problem> id = '" + id + "' not recognized (wave, flrw, plane, "
                 "stochastic)");
   }
+  if (kind == 2 && psf->nfields > 1) {
+    SfTestFatal("<problem> id = plane is a solution of the constraints for one field; "
+                "it is not available with <scalar_field> nfields > 1");
+  }
   const Real phi0 = pin->GetOrAddReal("problem", "phi0", 0.0);
   const Real pi0 = pin->GetOrAddReal("problem", "pi0", 0.0);
   const Real amp = pin->GetOrAddReal("problem", "amp", 0.0);
@@ -231,6 +235,9 @@ void ProblemGenerator::ScalarFieldTests(ParameterInput *pin, const bool restart)
     }
     adm.alpha(m,k,j,i) = 1.0;
   });
+
+  // several fields: fields 2..n and the extrinsic curvature of the whole content
+  if (psf->nfields > 1) { psf->MultiHomogeneous(pin, kind); }
 
   // ---- Z4c variables; the constraints are evaluated with the sources of the field
   // when the run starts (ScalarField::Startup)

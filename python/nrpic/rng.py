@@ -120,6 +120,13 @@ def stochastic_mode_stream(dof=0):
     return stream(STREAM_STOCHASTIC, d | np.uint64(STOCHASTIC_MODE_BIT))
 
 
+def stochastic_field_dof(row):
+    """Degree of freedom of quantum mode alpha = row + 1 of several scalar fields: 0 for
+    the first (the draws of the single field), 2 + row for the others, clear of the two
+    tensor polarisations 1 and 2 (twin of StochasticFieldDof, utils/rng_mesh.hpp)."""
+    return 0 if row == 0 else row + 2
+
+
 def mulhi64(a, b):
     """Upper 64 bits of the 128-bit product of unsigned 64-bit integers."""
     a = _u64(a)
