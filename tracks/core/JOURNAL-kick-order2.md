@@ -910,3 +910,17 @@ deck and overrides of BNP (both sectors, option absent, 32^3, to t = 1.26, 13 du
 with `.work/build_cpu_v12`. Prediction: every field of every dump identical to BNP's, the
 `.modes` and `.tmodes` files identical, and every record row identical (same
 decomposition, same executable source but for the option's file). Refuted by one value.
+
+## Entry 20 (2026-12-02 01:39 PST): outcomes of Q10 and of entry 19
+
+- **Q10 held.** Scalar pair with the option at `noise_level = 1` (S1P, S1M, run
+  core-20261202-093414-734bd7a, read by core-20261202-093719-6618e87, `fig_k2_scalar.png`
+  looked at: the even part of M lies on the source-free line until t = 0.7 and then on the
+  plateau of its box mean, 7e-13; the derivation with the kick sources climbs away from
+  it). Without the box mean: ratio 0.9989 to 0.9998 and correlation 0.9997 to 1.0000 at the
+  even cycles 0.1 <= t <= 1.0 (bounds 0.95 and [0.85, 1.15]); 0.9981/0.9981 at t = 1.18 and
+  0.9933/0.9935 at t = 1.26. The box mean of the even M is 6.3e-13 to 8.4e-13, as at level 0.
+- **Entry 19 held.** BNP (merged branch, option absent) against BNPv12 (release core-v0.12,
+  run core-20261202-093747-2deba0b), read by  (k2b_cases bytes): 13 of 13
+  dumps identical in every field (dump 12 identical as a file, `cmp`), 26 of 26 `.modes`
+  and `.tmodes` files identical, 27 of 27 rows of each record file identical.
