@@ -6,8 +6,7 @@ paper B = arXiv:2512.14649 v2 `PRD_v2.tex`; paper A = arXiv:2401.08530 v2
 `main_V2PRD.tex` (paper B's "Launay2025"); STOLAS = arXiv:2405.10692 v2 `draft_JCAP.tex`;
 InflationEasy = arXiv:2506.11797 v2 `main.tex`; its predecessor arXiv:2102.06378 v3
 `InflationSim.tex`; LATTICEEASY = hep-ph/0011159 v1 `lepaper.tex`. Line numbers are lines
-of those files. The numbers of section 6 come from run kb-20261202-20xxxx (filled in below
-when the run is closed).
+of those files. The numbers of section 6 come from run kb-20261202-201348-3b45c32.
 
 ## 0. Answer in five lines
 
