@@ -107,8 +107,13 @@ def main():
     ap.add_argument("--models", default="caseI,largeNG")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--meshes", default="32,64,128,256")
+    ap.add_argument("--figures-only", default="", help="remake the figures from RUNDIR (results.json, npz) into out")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.figures_only:
+        res = json.load(open(os.path.join(a.figures_only, "results.json")))
+        figures(res, a.out, src=a.figures_only)
+        return
     res = {}
     t0 = time.time()
     with ProcessPoolExecutor(a.workers) as pool:
@@ -269,7 +274,8 @@ def main():
                      indent=1, default=float))
 
 
-def figures(res, out):
+def figures(res, out, src=None):
+    src = out if src is None else src
     import figstyle as fs
     import matplotlib.pyplot as plt
     fs.use_style()
@@ -282,7 +288,7 @@ def figures(res, out):
         s = r["spectrum"]
         k = np.array(s["kappa"])
         ax = axs[0, j]
-        ax.loglog(k, s["P"], color=fs.PAL["red"], label="our reconstruction, D fitted")
+        ax.loglog(k, s["P"], color=fs.PAL["red"], label="reconstruction, anchor at N* (D = 2)")
         ax.loglog(k, s["P_D40"], color=fs.PAL["blue"], ls="--", label="D = 40, V rescaled")
         ax.axhline(1e-3, **fs.GUIDE)
         L = r["code"]["L"]
@@ -308,7 +314,7 @@ def figures(res, out):
     fig, axs = plt.subplots(2, len(names), figsize=(8, 5.6), squeeze=False)
     fig.subplots_adjust(left=0.1, right=0.98, bottom=0.09, top=0.95, hspace=0.25, wspace=0.3)
     for j, name in enumerate(names):
-        b = np.load(os.path.join(out, name, "background.npz"))
+        b = np.load(os.path.join(src, name, "background.npz"))
         ax = axs[0, j]
         ax.plot(b["N"], b["eta_in"], color=fs.PAL["blue"], label=r"input $\eta_H(N)$")
         ax.plot(b["N"], b["eta_h"], color=fs.PAL["red"], ls="--", label="table background")
@@ -343,7 +349,7 @@ def figures(res, out):
     ax.legend(fontsize=8)
     ax = axs[1]
     for name, c in zip(names, ("red", "blue")):
-        b = np.load(os.path.join(out, name, "background.npz"))
+        b = np.load(os.path.join(src, name, "background.npz"))
         ax.plot(b["phi_code"] - b["phi_code"][0], b["v_minus_v0"]/res[name]["code"]["v0"], color=fs.PAL[c],
                 label=name)
     ax.set_xlabel(r"$\phi_{\rm code} - \phi_*$")

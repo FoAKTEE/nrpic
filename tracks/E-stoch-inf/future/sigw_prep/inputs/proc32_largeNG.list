@@ -1,0 +1,9 @@
+# future/sigw_prep (JOURNAL entries 2 and 3): 32^3 processor members, run by scripts/run_list.sh (label exe deck args).
+# Sign pairs: noise_mode_scale = +1 / -1 (same seed 20261202), one per model and form, on the release (v12).
+# Homogeneous backgrounds: noise_mode_scale = 0 on the release and on the repaired table build (defects).
+largeNG_f6_p v12 sigw_largeNG_f6_n32.athinput scalar_field/noise_mode_scale=1.0
+largeNG_f6_m v12 sigw_largeNG_f6_n32.athinput scalar_field/noise_mode_scale=-1.0
+largeNG_kick_p v12 sigw_largeNG_kick_n32.athinput scalar_field/noise_mode_scale=1.0
+largeNG_kick_m v12 sigw_largeNG_kick_n32.athinput scalar_field/noise_mode_scale=-1.0
+largeNG_bg_v12 v12 sigw_largeNG_f6_n32.athinput scalar_field/noise_mode_scale=0.0
+largeNG_bg_defects defects sigw_largeNG_f6_n32.athinput scalar_field/noise_mode_scale=0.0

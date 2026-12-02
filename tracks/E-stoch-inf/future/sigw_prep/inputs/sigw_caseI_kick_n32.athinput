@@ -1,0 +1,100 @@
+# future/sigw_prep (Track E helper, batch 67, 2026-12-02): caseI of arXiv:2604.03628 (table row P:L398-429) at
+# P_tree^max = 1e-3, Delta N = 1.730000, form kick (stochastic twin: window and kicks at horizon crossing), 32^3.
+# Written by scripts/make_decks.py from the reconstruction run E-20261202-183137-1aae4b0 (results.json). Potential: the exact
+# Hamilton-Jacobi reconstruction from eta_H(N) (JOURNAL entry 1), tanh joins of width 0.5 (2410.23942 L178), anchor
+# of 2410.23942 L260-264 at N_CMB = N_in - 2.000000; tabulated as V - V0, v_offset = V0 (decision 0075 item 5).
+# Units: G = c = 1, time 1/H(N*), a = 1 at N* = -2 e-folds before N_in (2410.23942 L480), phi_code = -phi/sqrt(8 pi);
+# k_ref = 7.3112672017 a*H*; box 2 pi/L = 0.22 k_ref (2410.23942 L478); band |n| <= 15 (k <= 3.300 k_ref).
+# tlim = t(N = 5) (end of the published runs, 2410.23942 L480); 5 dumps (dump_dt = tlim/4).
+# Sign pairs: scalar_field/noise_mode_scale=1.0 and -1.0. Release processor build: .work/build_cpu_v12/src/athena.
+
+<comment>
+problem   = sigw_prep caseI kick 32^3
+
+<job>
+basename  = sigw
+rng_seed  = 20261202
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = 0.0
+x1max     = 3.906290445503985
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 32
+x2min     = 0.0
+x2max     = 3.906290445503985
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 32
+x3min     = 0.0
+x3max     = 3.906290445503985
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 7.066876819051050
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = table
+table_file       = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/inputs/caseI/table_caseI_h.txt
+v_offset         = 1.19125485467495004e-01
+diss             = 0.0
+hist_dcycle      = 1
+con_dcycle       = 1
+con_signed       = true
+dump_dt          = 1.766719204762762
+dump_metric      = true
+dump_vars        = phi Pi chi K gxx gxy gxz gyy gyz gzz Axx Axy Axz Ayy Ayz Azz
+dump_magnitudes  = false
+dump_constraints = true
+dump_noise       = false
+noise            = mukhanov_sasaki
+noise_nmax2      = 225
+noise_sharpness  = 5.000000000000000
+noise_sigma      = 1.000000000000000
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_pi_sign    = 1.0
+noise_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/sigw_prep/inputs/caseI/modes_caseI_n225.txt
+noise_mode_scale = 1.0
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = -6.98148990702507244e-01
+pi0            = 2.19418254220788006e-02
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected
+
+<output1>
+file_type  = rst
+dt         = 100.0

@@ -1,0 +1,50 @@
+{
+ "sigw_caseI_f6_n32.athinput": {
+  "sigma": 19.301745412437516,
+  "sharpness": 10.0,
+  "kicks": "false",
+  "nmax2": 225,
+  "L": 3.9062904455039846,
+  "tlim": 7.06687681905105
+ },
+ "sigw_caseI_kick_n32.athinput": {
+  "sigma": 1.0,
+  "sharpness": 5.0,
+  "kicks": "true",
+  "nmax2": 225,
+  "L": 3.9062904455039846,
+  "tlim": 7.06687681905105
+ },
+ "sigw_caseI_f6_n64.athinput": {
+  "sigma": 38.60349082487503,
+  "sharpness": 10.0,
+  "kicks": "false",
+  "nmax2": 961,
+  "L": 3.9062904455039846,
+  "tlim": 7.06687681905105
+ },
+ "sigw_caseI_kick_n64.athinput": {
+  "sigma": 1.0,
+  "sharpness": 5.0,
+  "kicks": "true",
+  "nmax2": 961,
+  "L": 3.9062904455039846,
+  "tlim": 7.06687681905105
+ },
+ "sigw_caseI_f6_n256.athinput": {
+  "sigma": 154.41396329950013,
+  "sharpness": 10.0,
+  "kicks": "false",
+  "nmax2": 16129,
+  "L": 3.9062904455039846,
+  "tlim": 7.06687681905105
+ },
+ "sigw_caseI_kick_n256.athinput": {
+  "sigma": 1.0,
+  "sharpness": 5.0,
+  "kicks": "true",
+  "nmax2": 16129,
+  "L": 3.9062904455039846,
+  "tlim": 7.06687681905105
+ }
+}
