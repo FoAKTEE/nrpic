@@ -31,6 +31,10 @@
 //!              mode files are unchanged (their Re and Im columns are the two sets).
 //! equal        control: the code path of independent with B := A.  The fields are those
 //!              of pair to rounding (not a production value).
+//! The three syntheses (NoiseSynthesize, MultiSynthesize, NoiseTensorSynthesize) have
+//! their two-draw forms here, entered by one line at the top of each; their own bodies
+//! are untouched, because a second branch inside their kernels changed the rounding of
+//! the default (the compiler contracts the products differently; journal entry 5).
 //! Derivation: tracks/core/JOURNAL-noise-draws.md, entry 2; interface text:
 //! tracks/core/interfaces/noise_draws.md.  Uniform periodic mesh, one MPI rank.
 
@@ -55,6 +59,54 @@ void DrawsFatal(const std::string &msg) {
   std::cout << "### FATAL ERROR in scalar_field_draws.cpp" << std::endl << msg
             << std::endl;
   std::exit(EXIT_FAILURE);
+}
+
+//! wave number times cell size of the centred first difference with ng ghost cells (the
+//! StencilWaveNumber of scalar_field_noise.cpp)
+Real DrawsFirstSymbol(const Real kh, const int ng) {
+  if (ng == 2) {
+    return std::sin(kh);
+  } else if (ng == 3) {
+    return (4.0/3.0)*std::sin(kh) - (1.0/6.0)*std::sin(2.0*kh);
+  }
+  return 1.5*std::sin(kh) - 0.3*std::sin(2.0*kh) + (1.0/30.0)*std::sin(3.0*kh);
+}
+
+//! the sums over n_y and then n_x of NoiseSynthesize (same tables, same order) for the nf
+//! fields whose sums over n_z are in g1r, g1i; the result on the active cells of
+//! MeshBlock m of noise
+void DrawsSumYX(const int m, const int nf, const int nxv, const int nmx, const int nx1,
+                const int nx2, const int nx3, const int is, const int js, const int ks,
+                const DvceArray1D<int> &xstart_, const DvceArray1D<int> &pny_,
+                const DvceArray1D<int> &xnx_, const DvceArray4D<Real> &tc_,
+                const DvceArray4D<Real> &ts_, const DvceArray3D<Real> &g1r_,
+                const DvceArray3D<Real> &g1i_, const DvceArray4D<Real> &g2r_,
+                const DvceArray4D<Real> &g2i_, const DvceArray5D<Real> &noise_) {
+  auto xstart = xstart_, pny = pny_, xnx = xnx_;
+  auto tc = tc_, ts = ts_;
+  auto g1r = g1r_, g1i = g1i_;
+  auto g2r = g2r_, g2i = g2i_;
+  auto noise = noise_;
+  par_for("sf_dsyn_y", DevExeSpace(), 0, nf-1, 0, nxv-1, 0, nx3-1, 0, nx2-1,
+  KOKKOS_LAMBDA(const int f, const int x, const int k, const int j) {
+    Real re = 0.0, im = 0.0;
+    for (int p=xstart(x); p<xstart(x+1); ++p) {
+      const Real c = tc(m,1,pny(p)+nmx,j), sn = ts(m,1,pny(p)+nmx,j);
+      re += g1r(f,p,k)*c - g1i(f,p,k)*sn;
+      im += g1r(f,p,k)*sn + g1i(f,p,k)*c;
+    }
+    g2r(f,x,k,j) = re;
+    g2i(f,x,k,j) = im;
+  });
+  // the partner modes -n double the real part
+  par_for("sf_dsyn_x", DevExeSpace(), 0, nf-1, 0, nx3-1, 0, nx2-1, 0, nx1-1,
+  KOKKOS_LAMBDA(const int f, const int k, const int j, const int i) {
+    Real re = 0.0;
+    for (int x=0; x<nxv; ++x) {
+      re += g2r(f,x,k,j)*tc(m,0,xnx(x)+nmx,i) - g2i(f,x,k,j)*ts(m,0,xnx(x)+nmx,i);
+    }
+    noise(m,f,k+ks,j+js,i+is) = 2.0*re;
+  });
 }
 } // namespace
 
@@ -135,17 +187,134 @@ void ScalarField::DrawsSecond(const std::uint64_t epoch) {
 }
 
 //----------------------------------------------------------------------------------------
+//! \fn void ScalarField::DrawsSynthesize, DrawsMultiSynthesize, DrawsTensorSynthesize
+//! \brief the syntheses with two draws per mode: the coefficient of a mode is
+//! Re(X) A + i Im(X) B instead of X A, X the complex factor of its shell (one field), of
+//! its shell and quantum mode (several fields: summed over the quantum modes), or of its
+//! tensor mode function (A, B then stand for sum_s eps^s_ij A^s, sum_s eps^s_ij B^s)
+
+void ScalarField::DrawsSynthesize() {
+  auto &indcs = pmy_pack->pmesh->mb_indcs;
+  const int is = indcs.is, js = indcs.js, ks = indcs.ks;
+  const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
+  const int nmb = pmy_pack->nmb_thispack;
+  const int nf = nfld, np = npair, nmx = nmax;
+  auto pstart = pair_start;
+  auto mnz = mode_nz, mshell = mode_shell, fdof = fld_dof;
+  auto are = alpha_re, aim = alpha_im, bre = alpha2_re, bim = alpha2_im, prj = proj;
+  auto shr = shell_re, shi = shell_im;
+  auto tc = trig_c, ts = trig_s;
+  auto g1r = g1_re, g1i = g1_im;
+  for (int mb=0; mb<nmb; ++mb) {
+    const int m = mb;
+    par_for("sf_dsyn_z", DevExeSpace(), 0, nf-1, 0, np-1, 0, nx3-1,
+    KOKKOS_LAMBDA(const int f, const int p, const int k) {
+      Real re = 0.0, im = 0.0;
+      const int dof = fdof(f);
+      for (int q=pstart(p); q<pstart(p+1); ++q) {
+        const int s = mshell(q);
+        const Real cr = (shr(s)*are(dof,q) - shi(s)*bim(dof,q))*prj(f,q);
+        const Real ci = (shr(s)*aim(dof,q) + shi(s)*bre(dof,q))*prj(f,q);
+        const Real c = tc(m,2,mnz(q)+nmx,k), sn = ts(m,2,mnz(q)+nmx,k);
+        re += cr*c - ci*sn;
+        im += cr*sn + ci*c;
+      }
+      g1r(f,p,k) = re;
+      g1i(f,p,k) = im;
+    });
+    DrawsSumYX(m, nf, nxval, nmx, nx1, nx2, nx3, is, js, ks, xval_start, pair_ny, xval_nx,
+               trig_c, trig_s, g1_re, g1_im, g2_re, g2_im, u_noise);
+  }
+}
+
+void ScalarField::DrawsMultiSynthesize() {
+  auto &indcs = pmy_pack->pmesh->mb_indcs;
+  const int is = indcs.is, js = indcs.js, ks = indcs.ks;
+  const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
+  const int nmb = pmy_pack->nmb_thispack;
+  const int nf = msyn_nf, np = npair, nmx = nmax, na = nfields;
+  auto pstart = pair_start;
+  auto mnz = mode_nz, mshell = mode_shell;
+  auto are = alpha_re, aim = alpha_im, bre = alpha2_re, bim = alpha2_im, prj = proj;
+  auto shr = msh_re, shi = msh_im;
+  auto tc = trig_c, ts = trig_s;
+  auto g1r = g1_re, g1i = g1_im;
+  for (int mb=0; mb<nmb; ++mb) {
+    const int m = mb;
+    par_for("sf_dmsyn_z", DevExeSpace(), 0, nf-1, 0, np-1, 0, nx3-1,
+    KOKKOS_LAMBDA(const int f, const int p, const int k) {
+      Real re = 0.0, im = 0.0;
+      for (int q=pstart(p); q<pstart(p+1); ++q) {
+        const int s = mshell(q);
+        Real cr = 0.0, ci = 0.0;
+        for (int al=0; al<na; ++al) {
+          cr += shr(f,al,s)*are(al,q) - shi(f,al,s)*bim(al,q);
+          ci += shr(f,al,s)*aim(al,q) + shi(f,al,s)*bre(al,q);
+        }
+        cr *= prj(f,q);
+        ci *= prj(f,q);
+        const Real c = tc(m,2,mnz(q)+nmx,k), sn = ts(m,2,mnz(q)+nmx,k);
+        re += cr*c - ci*sn;
+        im += cr*sn + ci*c;
+      }
+      g1r(f,p,k) = re;
+      g1i(f,p,k) = im;
+    });
+    DrawsSumYX(m, nf, nxval, nmx, nx1, nx2, nx3, is, js, ks, xval_start, pair_ny, xval_nx,
+               trig_c, trig_s, g1_re, g1_im, g2_re, g2_im, u_noise);
+  }
+}
+
+void ScalarField::DrawsTensorSynthesize() {
+  auto &indcs = pmy_pack->pmesh->mb_indcs;
+  const int is = indcs.is, js = indcs.js, ks = indcs.ks;
+  const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
+  const int nmb = pmy_pack->nmb_thispack;
+  const int np = npair, nmx = nmax;
+  auto pstart = pair_start;
+  auto mnz = mode_nz, ment = mode_tent;
+  auto pr = tpol_re, pi = tpol_im, p2r = tpol2_re, p2i = tpol2_im;
+  auto sr = tens_re, si = tens_im;
+  auto tc = trig_c, ts = trig_s;
+  auto g1r = t1_re, g1i = t1_im;
+  for (int mb=0; mb<nmb; ++mb) {
+    const int m = mb;
+    par_for("sf_dtsyn_z", DevExeSpace(), 0, 4, 0, np-1, 0, nx3-1,
+    KOKKOS_LAMBDA(const int f, const int p, const int k) {
+      Real re = 0.0, im = 0.0;
+      for (int q=pstart(p); q<pstart(p+1); ++q) {
+        const int e = ment(q);
+        const Real cr = sr(e)*pr(f,q) - si(e)*p2i(f,q);
+        const Real ci = sr(e)*pi(f,q) + si(e)*p2r(f,q);
+        const Real c = tc(m,2,mnz(q)+nmx,k), sn = ts(m,2,mnz(q)+nmx,k);
+        re += cr*c - ci*sn;
+        im += cr*sn + ci*c;
+      }
+      g1r(f,p,k) = re;
+      g1i(f,p,k) = im;
+    });
+    DrawsSumYX(m, 5, nxval, nmx, nx1, nx2, nx3, is, js, ks, xval_start, pair_ny, xval_nx,
+               trig_c, trig_s, t1_re, t1_im, t2_re, t2_im, u_tnoise);
+  }
+}
+
+//----------------------------------------------------------------------------------------
 //! \fn void ScalarField::DrawsTensorSecond
 //! \brief tensor sources (end of the polarisation table of NoiseTensorSetup): the factor
-//! sum_s eps^s_ij(n) B^s_n of the second draws with the polarisation tensors kept in
-//! t_eps, and the sums of the two draws that the history record needs
+//! sum_s eps^s_ij(n) B^s_n of the second draws, with the polarisation tensors of
+//! NoiseTensorSetup (formed here again, same formulae), and the sums of the two draws
+//! that the history record needs.  Pair: nothing.
 
 void ScalarField::DrawsTensorSecond() {
-  tpol2_re = tpol_re;   // pair and equal: the same views
+  if (draws_kind == kDrawsPair) return;
+  tpol2_re = tpol_re;   // equal: the same views
   tpol2_im = tpol_im;
   t_beta2b = t_beta2;
   t_betax.assign(nmode, 0.0);
   if (draws_kind != kDrawsIndependent) return;
+  Mesh *pm = pmy_pack->pmesh;
+  const int nroot = pm->mesh_indcs.nx1;
+  const int ng = pm->mb_indcs.ng;
   DvceArray2D<Real> p2r("sf_tpol2_re", 5, nmode), p2i("sf_tpol2_im", 5, nmode);
   auto hr = Kokkos::create_mirror_view(p2r);
   auto hi = Kokkos::create_mirror_view(p2i);
@@ -157,7 +326,25 @@ void ScalarField::DrawsTensorSecond() {
       rng::StochasticSecondDraw(rng::kDofTensorCross));
   const double rt = std::sqrt(0.5);
   for (int q=0; q<nmode; ++q) {
-    const std::uint64_t ent = rng::ModeEntity(mode_n[3*q], mode_n[3*q+1], mode_n[3*q+2]);
+    const int n[3] = {mode_n[3*q], mode_n[3*q+1], mode_n[3*q+2]};
+    Real kap[3];
+    for (int d=0; d<3; ++d) {
+      const Real kh = 2.0*M_PI*static_cast<Real>(n[d])/static_cast<Real>(nroot);
+      kap[d] = (nopt.projector == 0) ? DrawsFirstSymbol(kh, ng) : kh;
+    }
+    const Real kn = std::sqrt(kap[0]*kap[0] + kap[1]*kap[1] + kap[2]*kap[2]);
+    const Real kh3[3] = {kap[0]/kn, kap[1]/kn, kap[2]/kn};
+    Real e1[3], e2[3];
+    if (n[0] == 0 && n[1] == 0) {
+      e1[0] = 1.0; e1[1] = 0.0; e1[2] = 0.0;
+    } else {
+      const Real kp = std::sqrt(kap[0]*kap[0] + kap[1]*kap[1]);
+      e1[0] = -kap[1]/kp; e1[1] = kap[0]/kp; e1[2] = 0.0;
+    }
+    e2[0] = kh3[1]*e1[2] - kh3[2]*e1[1];
+    e2[1] = kh3[2]*e1[0] - kh3[0]*e1[2];
+    e2[2] = kh3[0]*e1[1] - kh3[1]*e1[0];
+    const std::uint64_t ent = rng::ModeEntity(n[0], n[1], n[2]);
     double ap[2], ac[2], zp[2], zc[2];
     rng::Normal2(rng::Key{nopt.seed, st_p, ent, 0}, 0, ap);
     rng::Normal2(rng::Key{nopt.seed, st_c, ent, 0}, 0, ac);
@@ -168,8 +355,11 @@ void ScalarField::DrawsTensorSecond() {
     t_beta2b[q] = bpr*bpr + bpi*bpi + bcr*bcr + bci*bci;
     // sum_s Im(A^s conj(B^s))
     t_betax[q] = (api*bpr - apr*bpi) + (aci*bcr - acr*bci);
+    const int ia[5] = {0, 0, 0, 1, 1}, ib[5] = {0, 1, 2, 1, 2};
     for (int f=0; f<5; ++f) {
-      const Real ep = t_eps[10*q+2*f], ec = t_eps[10*q+2*f+1];
+      const int a = ia[f], b = ib[f];
+      const Real ep = e1[a]*e1[b] - e2[a]*e2[b];
+      const Real ec = e1[a]*e2[b] + e2[a]*e1[b];
       hr(f,q) = ep*bpr + ec*bcr;
       hi(f,q) = ep*bpi + ec*bci;
     }

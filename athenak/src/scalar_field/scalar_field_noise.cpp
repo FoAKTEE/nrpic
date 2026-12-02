@@ -728,6 +728,12 @@ void ScalarField::NoiseSynthesize() {
     MultiSynthesize();
     return;
   }
+  // two draws per mode: the same sums in scalar_field_draws.cpp (this function is left
+  // as it is, so that the default writes the bytes it wrote)
+  if (draws_kind != kDrawsPair && !syn_per_mode) {
+    DrawsSynthesize();
+    return;
+  }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
   const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
@@ -737,10 +743,6 @@ void ScalarField::NoiseSynthesize() {
   auto mnz = mode_nz, mshell = mode_shell, fdof = fld_dof;
   auto are = alpha_re, aim = alpha_im, prj = proj;
   auto shr = shell_re, shi = shell_im;
-  // noise_draws = independent (scalar_field_draws.cpp): the real part of the shell
-  // factor with the draw A = alpha_n, its imaginary part with the second draw B
-  const bool two = (draws_kind != kDrawsPair);
-  auto bre = alpha2_re, bim = alpha2_im;
   // mesh path: the complex coefficient of every mode is given (alpha_n inside it)
   const bool per_mode = syn_per_mode;
   auto mcr = mode_cre, mci = mode_cim;
@@ -761,10 +763,6 @@ void ScalarField::NoiseSynthesize() {
         if (per_mode) {
           cr = mcr(q)*prj(f,q);
           ci = mci(q)*prj(f,q);
-        } else if (two) {
-          const int s = mshell(q);
-          cr = (shr(s)*are(dof,q) - shi(s)*bim(dof,q))*prj(f,q);
-          ci = (shr(s)*aim(dof,q) + shi(s)*bre(dof,q))*prj(f,q);
         } else {
           const int s = mshell(q);
           const Real ar = are(dof,q), ai = aim(dof,q);

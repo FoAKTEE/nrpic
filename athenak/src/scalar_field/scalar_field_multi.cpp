@@ -628,6 +628,10 @@ void ScalarField::MultiModeRHS(const std::vector<Real> &y, std::vector<Real> &f)
 //!   c_n = proj(f,n) sum_alpha msh(f,alpha,shell) a_n^alpha
 
 void ScalarField::MultiSynthesize() {
+  if (draws_kind != kDrawsPair) {   // two draws per mode (scalar_field_draws.cpp)
+    DrawsMultiSynthesize();
+    return;
+  }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
   const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
@@ -637,10 +641,6 @@ void ScalarField::MultiSynthesize() {
   auto mnz = mode_nz, mshell = mode_shell;
   auto are = alpha_re, aim = alpha_im, prj = proj;
   auto shr = msh_re, shi = msh_im;
-  // noise_draws = independent (scalar_field_draws.cpp): Re of the mode matrix with the
-  // draws A^alpha, Im with the second draws B^alpha
-  const bool two = (draws_kind != kDrawsPair);
-  auto bre = alpha2_re, bim = alpha2_im;
   auto tc = trig_c, ts = trig_s;
   auto g1r = g1_re, g1i = g1_im;
   auto g2r = g2_re, g2i = g2_im;
@@ -655,17 +655,10 @@ void ScalarField::MultiSynthesize() {
       for (int q=pstart(p); q<pstart(p+1); ++q) {
         const int s = mshell(q);
         Real cr = 0.0, ci = 0.0;
-        if (two) {
-          for (int al=0; al<na; ++al) {
-            cr += shr(f,al,s)*are(al,q) - shi(f,al,s)*bim(al,q);
-            ci += shr(f,al,s)*aim(al,q) + shi(f,al,s)*bre(al,q);
-          }
-        } else {
         for (int al=0; al<na; ++al) {
           const Real ar = are(al,q), ai = aim(al,q);
           cr += shr(f,al,s)*ar - shi(f,al,s)*ai;
           ci += shr(f,al,s)*ai + shi(f,al,s)*ar;
-        }
         }
         cr *= prj(f,q);
         ci *= prj(f,q);

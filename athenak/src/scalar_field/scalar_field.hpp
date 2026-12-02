@@ -509,11 +509,13 @@ class ScalarField {
   int draws_kind = kDrawsPair;
   DvceArray2D<Real> alpha2_re, alpha2_im;   // (dof, mode) second draw B_n
   DvceArray2D<Real> tpol2_re, tpol2_im;     // (5, mode) sum_s eps^s_ij B^s_n
-  std::vector<Real> t_eps;                  // (mode; ij; +, x) polarisation tensors
   std::vector<Real> t_beta2b, t_betax;      // sum_s |B^s|^2 and sum_s Im(A^s conj B^s)
   void DrawsInit(ParameterInput *pin);
   void DrawsSecond(const std::uint64_t epoch);
+  void DrawsSynthesize();
+  void DrawsMultiSynthesize();
   void DrawsTensorSecond();
+  void DrawsTensorSynthesize();
   Real DrawsTensorWeight(const int q, const Real re, const Real im) const;
   void DrawsTensorRealised(const Real bg[8], Real &rh, Real &ra);
 

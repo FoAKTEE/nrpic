@@ -223,7 +223,6 @@ void ScalarField::NoiseTensorSetup(bool res_flag) {
   Kokkos::realloc(tpol_re, 5, nmode);
   Kokkos::realloc(tpol_im, 5, nmode);
   t_beta2.assign(nmode, 0.0);
-  t_eps.assign(10*nmode, 0.0);   // kept for the second draws (scalar_field_draws.cpp)
   {
     auto hr = Kokkos::create_mirror_view(tpol_re);
     auto hi = Kokkos::create_mirror_view(tpol_im);
@@ -262,14 +261,12 @@ void ScalarField::NoiseTensorSetup(bool res_flag) {
         const Real ec = e1[a]*e2[b] + e2[a]*e1[b];
         hr(f,q) = ep*bpr + ec*bcr;
         hi(f,q) = ep*bpi + ec*bci;
-        t_eps[10*q+2*f] = ep;
-        t_eps[10*q+2*f+1] = ec;
       }
     }
     Kokkos::deep_copy(tpol_re, hr);
     Kokkos::deep_copy(tpol_im, hi);
   }
-  DrawsTensorSecond();   // noise_draws = independent: sum_s eps^s B^s (else views)
+  DrawsTensorSecond();   // noise_draws = independent: sum_s eps^s B^s (else nothing)
   Kokkos::realloc(tens_re, nt_ent);
   Kokkos::realloc(tens_im, nt_ent);
   Kokkos::realloc(t1_re, 5, npair, nx3);
@@ -370,6 +367,10 @@ void ScalarField::NoiseTensorModeRHS(const std::vector<Real> &y, std::vector<Rea
 //! one-dimensional sums of NoiseSynthesize (same tables, same order)
 
 void ScalarField::NoiseTensorSynthesize() {
+  if (draws_kind != kDrawsPair) {   // two draws per mode (scalar_field_draws.cpp)
+    DrawsTensorSynthesize();
+    return;
+  }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
   const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
@@ -379,10 +380,6 @@ void ScalarField::NoiseTensorSynthesize() {
   auto mnz = mode_nz, ment = mode_tent;
   auto pr = tpol_re, pi = tpol_im;
   auto sr = tens_re, si = tens_im;
-  // noise_draws = independent: Re of the mode function with sum_s eps^s A^s, Im with
-  // sum_s eps^s B^s (scalar_field_draws.cpp)
-  const bool two = (draws_kind != kDrawsPair);
-  auto p2r = tpol2_re, p2i = tpol2_im;
   auto tc = trig_c, ts = trig_s;
   auto g1r = t1_re, g1i = t1_im;
   auto g2r = t2_re, g2i = t2_im;
@@ -396,14 +393,8 @@ void ScalarField::NoiseTensorSynthesize() {
       Real re = 0.0, im = 0.0;
       for (int q=pstart(p); q<pstart(p+1); ++q) {
         const int e = ment(q);
-        Real cr, ci;
-        if (two) {
-          cr = sr(e)*pr(f,q) - si(e)*p2i(f,q);
-          ci = sr(e)*pi(f,q) + si(e)*p2r(f,q);
-        } else {
-          cr = sr(e)*pr(f,q) - si(e)*pi(f,q);
-          ci = sr(e)*pi(f,q) + si(e)*pr(f,q);
-        }
+        const Real cr = sr(e)*pr(f,q) - si(e)*pi(f,q);
+        const Real ci = sr(e)*pi(f,q) + si(e)*pr(f,q);
         const Real c = tc(m,2,mnz(q)+nmx,k), sn = ts(m,2,mnz(q)+nmx,k);
         re += cr*c - ci*sn;
         im += cr*sn + ci*c;
@@ -510,10 +501,6 @@ void ScalarField::NoiseTensorSlice(const bool windowed) {
       Kokkos::deep_copy(hte, mode_tent);
       for (int q=0; q<nmode; ++q) {
         const int e = hte(q);
-        if (draws_kind != kDrawsPair) {
-          var += 4.0*DrawsTensorWeight(q, hr(e), hi(e));
-          continue;
-        }
         var += 4.0*(hr(e)*hr(e) + hi(e)*hi(e))*t_beta2[q];
       }
     }
