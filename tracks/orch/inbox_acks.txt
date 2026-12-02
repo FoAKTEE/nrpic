@@ -253,3 +253,5 @@ tracks/core/outbox/20261202T140210Z__to-orch__tt-second-order-closed.md	2026-12-
 tracks/F-hills/outbox/20261202T141701Z__to-orch__b64-allotment-if-p61-2-passes.md	2026-12-02T16:22:02Z	batch 64 read (six of seven sessions); rulings in decision 0075
 tracks/core/outbox/20261202T145923Z__to-orch__core-lead-64-defect-found-no-release.md	2026-12-02T16:22:02Z	batch 64 read (six of seven sessions); rulings in decision 0075
 tracks/core/outbox/20261202T155116Z__to-orch__kick-family-closed.md	2026-12-02T16:22:02Z	batch 64 read (six of seven sessions); rulings in decision 0075
+tracks/kb/outbox/20261202T163956Z__to-orch__first-fetch-stored-four-sources.md	2026-12-02T17:21:15Z	batch 65 read; rulings in decision 0076
+tracks/core/outbox/20261202T170940Z__to-orch__defects-session-state.md	2026-12-02T17:21:15Z	batch 65 read; rulings in decision 0076
