@@ -225,3 +225,25 @@ judged in entry 8 (its first run is invalid as a test, entry 6).
   STOLAS's -1.44e-3 +- 2.77e-3 (L761)"; any statistic beyond first order depends on the second-order completion of
   the kicks (decision 0069), which these first-order runs do not contain.
 - Z3: deferred to the final reading (dump 3 of S32_w02_c10 with `f4_zeta.py --dump-index 3`).
+
+## Entry 8 (2026-12-02 11:25 UTC): P10 outcome (development read of R32b_w02_c05); conditioning of box R's low shells; P12
+
+R32b_w02_c05 (run E-20261202-104928-a55b75d, exit 0, 1530 s), development read with f4_read.py (unregistered, into
+scratch/E-stoch-inf/tmp; the registered reading follows in entry 9):
+- P10, lockstep part HELD: H_rel 2e-14 at every dump (the table defect is gone); lockstep against route 3 at most
+  1.9e-6 at t = 6. Paired part: |n|^2 = 1 deviation +3.5 per cent at t = 6 (+1.3, +0.9, +0.4 per cent at
+  |n|^2 = 2, 3, 4), so BOTH readings of P10 are refuted: it is neither below 1e-2 nor within 5.0-6.2 per cent. The
+  table normalisation changed it (6.0 per cent at t = 6 in R32_w02_c05) but did not remove it. Note: t = 6 is not
+  yet frozen in box R (route 3: the power at N* + 6 is 16-29 per cent below its N* + 12 value, at N* + 7 1-1.7 per
+  cent, at N* + 8.5 2e-4; development check), so t = 6 numbers compare members, not the frozen spectrum.
+- Development check (no prediction was written before it; recorded as such): conditioning of the late power with
+  respect to the mode's state, route 3. An error eps R_k added to dR_k/dN at 0.2 e-folds before the kink changes the
+  late power of box R's |n|^2 = 1 shell (0.0625 k0) by -379 eps, of |n|^2 = 4 by -65 eps, of |n|^2 = 64 by -4 eps;
+  at 1 e-fold after the kink by -34 eps (|n|^2 = 1); for box S's shells the same numbers are O(1) (-2.1 to +0.6).
+  Errors at N* are not amplified (O(1) in both boxes). Reading [JUDGEMENT]: the shells near Starobinsky's dip come
+  out of a cancellation, and a velocity error of about 1e-4 R_k made near the kink (3.5e-2/379 = 9e-5 at |n|^2 = 1,
+  4e-3/65 = 6e-5 at |n|^2 = 4, consistent with one k-independent source) is enough for the observed paired
+  deviation; the same error is below 2e-4 in box S. The registered run of this table is `scripts/sens.py`.
+- P12, written before R32b_w02_c025 is read: (a) its |n|^2 = 1 / |n|^2 = 4 ratio of paired deviations stays within a
+  factor 2 of the c05 ratio (8.7), whatever the cause (any velocity error is filtered by the same conditioning);
+  (b) P11 decides whether the velocity error is the step's.
