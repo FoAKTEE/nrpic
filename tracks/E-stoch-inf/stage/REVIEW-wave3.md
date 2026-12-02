@@ -1024,3 +1024,38 @@ Packages finished since part O: `stage/G2T/verifier` (fresh verifier of G2T, bat
   the relative deviation reaches 3.0e-3 (|n|^2 = 32) and 1.9e-3 (|n|^2 = 36) at t = 0, on shells the slice window
   still suppresses, which is what panel (b) of fig_slice_S2 shows. CONFIRMED with that reading; CHECK.md's sentence is
   ambiguous (it should say "power-weighted over all shells"), not wrong. Nothing for the track to do beyond this note.
+
+## Q. Batch 54 (2026-12-01 15:52-16:20 PST, lead of E): the G3 fresh verifier, the G2T signature (decision 0065)
+
+Helpers whose work is reviewed here: the fresh verifier of G3 (batch 53; `stage/G3/verifier/`, runs
+E-20261201-230955-627cf32, -232801-d2ee631, -234450-f747891, -234650-5dc8b71, -233212-8685893) and the gate review of
+G2T (batch 53; `stage/G2T/GATE_REVIEW.md`, run E-20261201-230809-689017e). Both committed and pushed their own files;
+nothing stranded (git status clean after `git merge main`).
+
+Q.1 Confirmed by me from the artefacts (not from the reports):
+- The sum behind ledger row 163: `g3/pairs_g3.py` divides by `linear.var_lattice_Ne` of the reference (line 172), the
+  reference's linear lattice sum at N_e, as the verifier says; the box's own lockstep sum at N_f gives 1.00151 in its
+  run. Row 163 now names it (note R22).
+- The verifier's objection to "lies within": the paired run's own values in `r39/r39.json` of E-20261201-134431-f4001b0
+  are 0.996836, 0.997205, 0.999982 of the lattice sum at sigma = 0.01, 0.05, 0.1, and the boxes stand at 1.00157 over
+  the same sum (pairs.json): the widest window stays below the lattice. The pre-run rule holds only for the composite
+  reference (pooled 8e6 at 0.01 plus the paired change). Text qualified (note, EVIDENCE, OPEN).
+- The mesh dependence as the verifier's JSON states it: `resolution_amp.json` E = 2.7134e-3 (128, s = 1), 2.1624e-3
+  (160, s = 1), 2.6490e-3 and 2.0980e-3 (s = 1/2): both steps 5.51e-4; fig_resolution_amp.png looked at (two parallel
+  lines in s^2, 0.55e-3 apart). fig_v_variance.png looked at (pair scatter about +0.30 per cent; the reference ladder
+  0.01 / 0.05 / 0.1 and the unpaired 0.1 beside NR).
+Q.2 Not confirmed by me: the mesh dependence itself (I read the verifier's JSON, I did not recompute var/lattice sum
+from the 160^3 dumps); the paired mesh set queued this batch (q0152-q0154, g3/JOURNAL entry-24) measures it on four
+seeds and three meshes. The 1.12 per cent of level 2 (row 177) is the verifier's number; the note now says 1.1.
+Q.3 What the track does with each finding of the verifier: (V) reproduced and failed: stated as failed, no statement of
+agreement, disagreement or cause (0065 item 4(a)); "lies within": qualified; row 163: named; "one per cent": 1.1;
+mesh dependence: stated beside (V) and R39 and measured next (q0152-q0154); rows 180-182 and V4 not checked by it:
+listed as a reservation in CHECKLIST C17 and OPEN.md; the note's sentence on the box correlation of field and
+momentum (3e-6) rests on the lead's A4 run E-20261201-164232-8de7071 only, said so in the note.
+Q.4 G2T (signed with reservations, 0065 item 1): the review's refinements of the claim list are in CRITERIA.md (last
+section); its carried items and the six points of 0065 item 3 with owners in the new `stage/G2T/OPEN.md`; the note's
+tensor section follows the claim list (release, T8(b) failed as written, the momentum residual measured not derived, no
+twin ratio, the four steps before a non-linear statement); the field the derivation must predict posted to core
+(outbox 20261202T000626Z__to-core__measured-momentum-field-u32to.md).
+Q.5 Defect of mine found and fixed: two journal headers carried a time written ahead of the clock (repro/note entry
+37, g3 entry-24); corrected in follow-up commits to the times of writing (15:56, 16:04 PST).

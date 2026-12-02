@@ -886,3 +886,22 @@ Card-hours this session: 0.
   record ratios (E-20261201-223848-f41c80b); f1pair.py (q0147 reader) self-test holds to rounding
   (E-20261201-224044-aa9af83; my predicted number 7.69 for A3 was an arithmetic slip, the formula gives 5.31); round2
   entry 4 restates Q3 on the history's real columns before q0151 runs.
+
+## Lead batch 54 (2026-12-01 15:52-16:20 PST, lead of E; helpers finished before: the G3 fresh verifier, the G2T gate review)
+
+Decision 0065: G2T signed with reservations (first order only); G3 rulings after the fresh verifier. Done in order:
+(1) G3 package corrected FIRST and pushed (commits d467154a0 to ee1d54eb3): note R22 (E-20261201-235704-62008b5,
+predictions repro/note entry 37, outcome entry 38: every prediction held; 39 pages; pages 14, 19, 35, 36 read):
+(V) stated as failed as written with no statement of agreement, disagreement or cause; the mesh dependence (5.5e-4 per
+step 128 -> 160 at fixed random numbers, verifier's run E-20261201-233212-8685893) beside (V) and R39; "lies within"
+qualified (I read r39.json: the paired widest window 0.99998 stays below the boxes' 1.00157); ledger row 163 names the
+reference's sum at N_e; 1.1 per cent; Table XVII Check column from the verifier. EVIDENCE, OPEN (three steps),
+CHECKLIST C3/C6/C7/C17/C19; cached verify PASS; report regenerated (FAIL only for C9, C15: schematics not drawn).
+(2) Paired mesh set of 0065 item 4(b): predictions g3 entry-24 (P24-1..4) committed before queueing; q0152
+E-g3-mesh160, q0153 E-g3-mesh192a, q0154 E-g3-mesh192b at priority 2 on the core-v0.7 card build of the baseline;
+about 1.9 card-hours and 63 GB of disk requested; the 128^3 and seed-0 160^3 members are reused.
+(3) G2T recorded: stage/G2T/OPEN.md (T9, T8(b), T6 second clause, A6 pair; the six points of 0065 item 3 with owners);
+CRITERIA.md claim refinements; note tensor section brought to the claim list (R22).
+(4) Posted to core: the measured momentum field (U32TO of E-20261201-211309-cf82fa8) with its reader (vlib.py,
+u3.py). Acked orch's 0064 message. Failed predictions this session: none. Card-hours used: 0. Processor: R22 (2 cores,
+3 min) and a cached stage verify.

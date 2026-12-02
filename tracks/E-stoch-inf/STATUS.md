@@ -1,28 +1,31 @@
 # STATUS of E-stoch-inf
 
 gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with reservations
-             (2026-11-24; coord/GATES.md). G2T (tensor sources, release core-v0.11): every row has a verdict with a
-             run id and the fresh verifier has reported (stage/G2T/verifier/VERIFIER.md): READY for its gate review,
-             with T9(c) M (A10 queued on the card, q0150) and T9(a), (d) (need 256^3) open. G3: every item of A13 but
-             the fresh verifier; full checksum pass PASS (02526a69b; 3541.96 GB), cached verify PASS: ready for the
-             fresh verifier, not yet for its gate review (C9, C15, C17 open).
-headline:    The tensor sector's one unexplained failure has a mechanism (a momentum residual second order in the
-             tensor amplitude, mesh- and step-independent), now a criterion with a card test queued on the release;
-             the several-fields specification adopts core's slice.
-last-result: Lead batch 52 (2026-12-01 14:11- PST):
-             - Reruns byte-identical: G2T verifier's U3 decomposition (E-20261201-222615-0a66cab) and the mf_check
-               slice test (E-20261201-222616-0bd9323); figures looked at; REVIEW-wave3 part P.
-             - TESTS.md A8-A10 (T10 reading, scale, A7-M replaced by A10); CRITERIA.md claims/no-claims adopted.
-             - SPEC_MULTIFIELD A1-A7 accepted (section 8, dated), first runs of F7/F12 under core-v0.12 named.
-             - Round B: q0150 E-t128-mech and q0151 E-fs128-r1 queued (release card executable; predictions
-               future/round2 entries 1-2); FS amplitude fixed by sigma_h (E-20261201-223300-a81991d).
-             - DISK.md: 3.24 TB; 0.17 TB superseded, 1.09 TB read under signed gates; nothing deleted.
-open:        G3: the fresh verifier (stage/G3/VERIFIER_LIST.md; requested from orch); C9/C15 schematics.
-             G2T: gate review; A10 on the card (q0150). F6/F10: see future/round2 entry 2 and HANDOFF.
-             Future work on processors: F3 256^3 reading, F4.1 deck, F8 design note, F11 reader; the F1
-             pair reader f1pair.py self-tested (E-20261201-224044-aa9af83); mech.py (q0150 reader) tested on q0137 (E-20261201-223848-f41c80b).
-queue:       q0146 done (job 6024; SR128Th T8(a) holds, E-20261201-223206-d97fc46); waiting: q0147 E-f1-amp128,
-             q0148 E-f3c-seeds128, q0150 E-t128-mech, q0151 E-fs128-r1; q0149 removed (returns with its partner).
-card-hours:  G3 about 11.2 of 60; tensor q0137 0.11; future work 0.07 used (q0146), 2.2 requested in the queue.
-risks:       RISKS.md R45 (variance), R51 (T9(c) M: mechanism), R53 (queue wait),
-             R54 (FS amplitude normalisation), R55 (disk).
+             (2026-11-24), G2T (tensor sources of release core-v0.11) PASS with reservations for the first-order
+             capability only (2026-12-01, decision 0065, tag stage/E-stoch-inf/G2T-pass-20261201; coord/GATES.md).
+             G3: package corrected after its fresh verifier (decision 0065 item 4) and ready for its gate review;
+             harness report FAIL only for the schematics C9 and C15 (not drawn); (V) failed as written and stated
+             without any agreement or cause statement; the variance is excluded from what the gate can sign.
+headline:    The tail shape of zeta in ultra slow roll agrees with one-patch delta N of the same band on every judged
+             item at 128^3 (reproduced by a fresh verifier on all 288 boxes); the variance excess of (V) rests on
+             one mesh and moves by 5.5e-4 per mesh step at fixed random numbers, so no variance statement is made.
+last-result: Lead batch 54 (2026-12-01 15:52-16:20 PST):
+             - Note R22 (E-20261201-235704-62008b5): Check column of Table XVII from the G3 verifier (19 rows),
+               row 163 names its lattice sum, the mesh row (2.713e-3 -> 2.162e-3, run E-20261201-233212-8685893),
+               (V) as failed with the three steps first, 1.1 per cent, tensor section on the release; 39 pages,
+               compiled, pages 14, 19, 35, 36 read.
+             - G3 EVIDENCE, OPEN (three steps), CHECKLIST (C3, C6, C7, C17, C19); cached verify PASS; report.
+             - Paired mesh set queued (0065 item 4(b)): q0152 E-g3-mesh160, q0153 E-g3-mesh192a, q0154
+               E-g3-mesh192b (g3/JOURNAL entry-24, P24-1..4; about 1.9 card-hours, about 63 GB).
+             - G2T: OPEN.md (T9, T8(b), T6 second clause, A6 pair; 0065 item 3 points (a)-(f) with owners); claim
+               list refined (CRITERIA.md); the measured momentum field (U32TO of E-20261201-211309-cf82fa8) posted
+               to core with its reader.
+open:        G3: gate review (orch); C9, C15 schematics; the three steps before a variance statement (mesh limit:
+             q0152-q0154; the reference at vanishing coarse-graining width: processors; each side's deviation from
+             the common lattice sum). G2T carried items: stage/G2T/OPEN.md. Future work: HANDOFF.
+queue:       waiting: q0147 E-f1-amp128, q0148 E-f3c-seeds128, q0150 E-t128-mech, q0151 E-fs128-r1,
+             q0152 E-g3-mesh160, q0153 E-g3-mesh192a, q0154 E-g3-mesh192b (all priority 2, no chains).
+card-hours:  this session 0 used, about 1.9 requested (q0152-q0154); G3 about 11.2 of 60 used; tensor q0137
+             0.11; future work 0.07 used (q0146), 2.2 requested.
+risks:       RISKS.md R45 (variance, now with the mesh dependence), R51 (tensor momentum residual: derivation
+             owed by core), R53 (queue wait), R54 (FS amplitude), R55 (disk), R56 (G3 schematics).
