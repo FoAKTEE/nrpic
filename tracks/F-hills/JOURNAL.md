@@ -2350,3 +2350,86 @@ measured rates [JUDGEMENT on the mean tree]: bin_m24r12 5.6-6.0 card-hours (768 
 - Three inbox messages acknowledged (0069, core-v0.12, 0070).
 - Card-hours used by this session: 0. Processors: one core, eight registered runs of 1-2 minutes.
   No local run writes into the worktree.
+
+## Batch 61 (2026-12-02 02:25-, short lead session): enter what decision 0072 item 5 approves
+
+Start: `git merge main` (decision 0072 new), no pause flag. Decision 0072 item 5 answers outbox
+b60-m24-does-not-fit with option (a), first part: the two members with the 1.2-m finest region to
+30 M, bin_m16r12 and bin_m24r12 (about 9 card-hours together), priority 2 with retention, judged
+against the bound fixed in batch 60; the member to 80 M only if the 30-M drift converges between
+the two; if not, the passage ends as an item of this track's gates. Accepted there: the passage at
+D = 1.23 is not resolved on the family it was run on, and the passage item of G2 is not met on it.
+Queue at start (02:31): q0129 (pair alone m/12 to 140 M) at 125.12 M, job 6067 pending
+(Resources), two segments left; it is this owner's one chain.
+
+Order. Neither member fits one job of an hour (bin_m24r12 5.6-6.0 card-hours, bin_m16r12 about 3:
+P60-3), so both are chains, and with q0129 in Slurm only one may enter now (two chains of one owner
+in Slurm and the queue together). bin_m24r12 goes first: (1) it is the longer, so starting it first
+brings the pair's end nearest (bin_m16r12 enters when q0129 ends and, three card-hours long, ends
+about when bin_m24r12 does); (2) it is the member never run on a card (1966-2274 MeshBlocks against
+3000 slots, 78787 MiB): a failure of fit shows on its first segment and not after the m/16 member;
+(3) bin_m16r12 alone answers only the region question, not the decision's.
+
+### Prediction P61-0 before the processor start test of both decks (core-v0.5 threaded build, 6 threads, one cycle)
+
+The card build of the comparison is core-v0.5 (bc-ak05-gpu; R16n, B, B2, R12, B12 ran on it), and
+its finder has never run these decks' grid (17, 16): batch 60 tested the trees only (`athena -m`).
+One cycle of each deck on `scratch/core/exe/core_nrpic_v05/athena_cpu_omp` (output4 turned into a
+history output so that no 5-GB restart file is written; nlim 1): the run ends with status 0, the
+MeshBlocks equal P60-3's (1966 and 1674), both member finders write a row at t = 0 with area mass
+0.1274-0.1277 (bin_m16's t = 0 masses at (16, 8): 0.1274231 and 0.1276614, F-20261202-093453-
+5ee7ea6; the grid moves them by at most 3e-4, finder_stop.md section 2: 1.8e-4 at (16, 8) against
+(32, 16)). Refuted by a stop, another block count, a missing finder row or a mass outside the band.
+
+### Predictions P61-1 to P61-4 before the two card members run (bound restated; drift; region; cost)
+
+Reader for all: `stage/review_wave3/b60_pair_start.py` and `b56_pair_alone.py` (trackers; osculating
+Newtonian elements from s, ds/dt and dphi/dt by local fits over 4 M, total mass 0.25; coordinate
+quantities, read only as differences between members), extended to the two new runs.
+
+- (P61-1) The bound of P60-1, restated for the 1.2-m pair and not changed: m/16 (1.2 m) is
+  admissible against m/24 (1.2 m) to 30 M if they differ by at most 5 deg in pair phase and 0.15 M
+  in separation at every sample to 30 M. The two clauses on the first separation minimum (2 M in
+  time, 0.15 M in depth) cannot be judged at 30 M: the first minimum of the pair alone is at 73.9 M
+  at m/16 and 53.1 M at m/12 (F-20261202-053757-ad526bd); they wait for an 80-M member. Expectation
+  [JUDGEMENT]: both clauses met at 30 M (|dphi| below 2 deg, |ds| below 0.08 M at every sample), as
+  m/12 and m/16 meet them there (0.97 deg, 0.024 M at 30 M; F-20261202-093453-5ee7ea6); so a pass
+  at 30 M is necessary and decides nothing alone. Refuted by either clause failing before 30 M.
+- (P61-2) The drift at 30 M (the decision's test, the criterion of outbox b60-m24-does-not-fit
+  option (a) and PHASE_PLAN section 6 item 6, not changed): the 80-M member is entered only if
+  |a(m/24, 1.2 m) - a(m/16, 1.2 m)| at 30 M is below 0.14 of |a(m/12) - a(m/16)| at 30 M of the
+  deck's family, i.e. below 0.022 M (0.14 x 0.159 M, F-20261202-093453-5ee7ea6; 0.14 = 5 deg / 34.8
+  deg, the m/12 - m/16 phase split at 80 M, F-20261202-053757-ad526bd), and P61-1's clauses hold to
+  30 M, and P61-3's region reading allows carrying the result to the deck's family. de is reported
+  beside it (the 1.8-m split is -0.052 at 30 M), not as a criterion. Expectation [JUDGEMENT, as
+  P60-1]: the test FAILS: da between 0.04 and 0.16 M (0.37-0.72 of 0.159 if the step m/16 -> m/24
+  converges at order 2 to 4 as the step m/12 -> m/16 would; up to 1.0 at order 1). Refuted if da is
+  below 0.022 M (then the 80-M member, about 10 card-hours, goes to the orchestrator for entry) or
+  above 0.16 M (the finer step moves a more than the coarser one: no convergence on this family).
+- (P61-3) The region at fixed cells (separates the region from the mesh): m/16 with 1.2 m against
+  bin_m16 (R16n + B, 1.8 m; same build, same initial data by the same closed form) over 0-30 M.
+  At t = 0 the data at the members are the same point samples on the same finest level (the
+  horizons, mean radius 0.062, lie inside both regions): the member horizon masses differ only by
+  the finder grid, by at most 3e-4 (17/16 against 16/8), and by at most 1e-5 when the offline (16,
+  8) repeat is made on the t = 0 restart file (kept, see below). Over 0-30 M [JUDGEMENT]: |da| at
+  30 M between 0.03 and 0.16 M (0.2-1.0 of the mesh split m/12 - m/16: the shell 1.2-1.8 m about
+  each member moves from m/16 to m/8 cells), |dphi| below 2 deg and |ds| below 0.08 M at every
+  sample; the sign is not predicted (m/8 departs from m/16 with the other sign than m/12 does).
+  Refuted below 0.03 M (the region does not matter: the 1.2-m pair then stands for the deck's
+  family) or above 0.16 M (the region matters more than a mesh step). Reading fixed now: if |da| is
+  at most 0.08 M (half the mesh split) the 1.2-m family stands in for the deck's at m/24; above that,
+  m/24(1.2) - m/16(1.2) says nothing about bin_m16's error and a pass of P61-2 is not carried to the
+  passage's family (P60-1's last sentence).
+- (P61-4) Cost and disk. bin_m24r12: 5.6-6.0 card-hours of AthenaK to 30 M (P60-3), 7 or 8
+  segments of 50 min, chain cap 8 card-hours (8 segments); tree 1966-2300 MeshBlocks, never above
+  3000. bin_m16r12: 2.6-3.3 card-hours, 4 segments, cap 4. Restart files: 2.43 MB per MeshBlock (R16n
+  hills.00000.rst, 4243245190 B at 1744 blocks), so 4.8-5.6 GB (m/24) and 4.1-4.5 GB (m/16) each;
+  with `--keep-rst 3 --keep-rst-list 0` each chain ends with at most four restart files and below
+  0.03 TB in all (without retention about 15 files, 0.08 TB for m/24). Refuted by a chain above its
+  cap before 30 M, a tree above 3000, or a run directory above 0.05 TB.
+- Restart files a later reading needs, named now: hills.00000.rst of each member (t = 0; the only
+  number known in advance, every wall-clock stop writes one more file): the offline finder repeat at
+  puncture_setup's grid (16, 8) for the like-for-like t = 0 masses of P61-3, and at a finer grid for
+  decision 0059 item 1; and the newest file (t = 30 M), kept by the newest-three rule: the start of
+  the 80-M continuation if P61-2 passes and the finer-grid finder repeat at 30 M. No other file is
+  read: the drift, phase and masses come from the trackers and the finder rows.

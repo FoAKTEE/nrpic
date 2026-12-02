@@ -1,4 +1,7 @@
-# binary_conv (F-hills, batch 60, 2026-12-02): PROPOSED, not entered (outbox b60-m24-does-not-fit).
+# binary_conv (F-hills, batch 60, 2026-12-02; proposed in outbox b60-m24-does-not-fit, option (a)).
+# APPROVED by decision 0072 item 5 (2026-12-02): to 30 M at priority 2 with retention; entered in batch 61
+# (predictions P61-0 to P61-4, JOURNAL batch 61). Finder grid stated: <fastflow> ntheta 17, lmax 16
+# (decision 0059 item 1); bin_m16 and bin_m12 ran puncture_setup's (16, 8).
 # The pair alone at m/16 with the finest refined region shrunk from 1.8 m to 1.2 m about each member
 # (<problem> puncture_radius 1.2; nothing else changed against bin_m16.athinput), to 30 M: bin_m24 (radius
 # 1.8 m) needs 4248 MeshBlocks at t = 0 and does not fit one card (runs F-20261202-092437-2f2e1f5,
