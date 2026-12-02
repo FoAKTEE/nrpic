@@ -902,7 +902,7 @@ whose times differ by 1e-12 relative; loosened to 1e-9 and rerun).
   1e-3 was written without knowing that the odd part of M is a field of 2e-12 to 5e-12
   computed as differences of a metric of size 1/chi (rounding 2e-14 to 4e-14).
 
-## Entry 19 (2026-12-02 01:38 PST): prediction for one more neutrality run
+## Entry 19 (2026-12-02 01:36 PST): prediction for one more neutrality run
 
 The regression items hold no scalar-field deck; round 1 compared the option-free path on
 `usr_stochastic_tensor.athinput` against core-v0.11. Now against core-v0.12: BNPv12, the
