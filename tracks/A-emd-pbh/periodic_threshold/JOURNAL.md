@@ -2063,3 +2063,48 @@ res_newton.sh modes N64 (P0's 64^3 particles on a 64^3 mesh: h_m = h_p = h_root 
   6.03). Refuted: below 5.2 (the mesh dependence flattens above h_m = 0.156) or none by 8.5.
 - NP64: within one snapshot of N64 in J (the particle count does not matter at fixed mesh, as N-P0/NP). Refuted: NP64
   earlier than N64 by two snapshots or more (then at the coarse mesh the particles do matter, and P2p may hold).
+
+## 2026-12-02 03:08 PST (lead of batch 62): the test of core's continuous spread of capped clouds, ready before its executables (decision 0072 item 7; branch core/tracks-acf; NOTHING entered before they are published)
+
+The option (name provisional, core's outbox 2026-12-02 10:02Z: `<particles> deposit_cap_spread = shape`) gives each
+leaf cell of a capped cloud the integral of the cloud SHAPE over the leaf, instead of the lattice-cell weight spread
+uniformly. Smoothing of the source per direction at the root cap (h = 0.3125, CIC): today the lattice cloud W (variance
+h^2/6) plus the lattice-cell average (h^2/12), total h^2/4 = 0.0244; with the option the top hat S alone plus the leaf
+average, h^2/12 + h_leaf^2/12 = 0.0082 (r = 16). The Newtonian controls smooth with h_m^2/3 (deposit and force
+interpolation, CIC): 0.0081 for N-P0 and NP, 0.0326 for N64. [Arithmetic; that the lateness follows the smoothing
+variance across GR and Newton is JUDGEMENT.] The rule of the Newtonian controls (lateness against the continuum about
+29 per cent at variance 0.0081, falling as h^1.3) gives for today's GR source (0.0244) 29 x (0.0244/0.0081)^0.65 = 59 per
+cent; P0L is 55 per cent late against the GR continuum central element (75.87 against 48.3-49.1). The rule fits P0L
+without anything else; N64 (running) tests the rule at the cap scale on the Newtonian side.
+
+Order of the members, each judged against the run without the option on the SAME executable (no comparison mixes
+builds):
+0. Processors first, minutes (the executable's athena_cpu, one cycle, finder off, deposit_t0.py as in SM2/SM3): P0's
+   data and P2p's data, option on and off.
+   S0a: the largest relative jump between neighbouring points within 0.03 of x = +-0.3125, +-0.625 falls from 1.1 and
+        2.0 per cent (option off; SM2) to below 0.25 per cent at all four faces. Refuted: any face above 0.5 per cent.
+   S0b: the deposited E integral equals the option-off integral to 1e-10 (conservation per lattice cell).
+   S0c: E at the point nearest the peak rises from 1.4442 to [1.446, 1.460] rho_m for P0's data (the lattice-cell
+        average removed; the 1-ppc sampling deficit stays) and to [1.476, 1.485] for P2p's. Refuted: P0 at or below
+        1.4442, or either above 1.490.
+1. FIRST card member: P0S = P0's data (P0L's spherical member: 64^3 particles, one per root cell, cap at the root) on
+   deck peak_leak.athinput with the option, finder off, to t = 90, snapshots every 2.5 from t = 40; with P0C = the same
+   without the option on the same card executable. About 1.0 card-hours for the pair (P0L: 46 min to t = 140 on v0.6).
+   Priority 2 (condition (c)), as one batch entry, after S0 holds. Readers: a2_invariant.py (global J, probe proper
+   time); deposit_t0.py on their t = 0 tabs; compare_ltb.py against reference B (56.83) and the continuum (48.3-49.1).
+   - P0C reproduces P0L: first J inversion within one snapshot (2.5) of 75.87. Refuted: further (then P0S is read
+     against P0C only, and the build is named).
+   - P0S: tau in [59, 67] (central 62.8 = 1.29 x 48.7, the Newtonian lateness at the same smoothing). Refuted on the
+     side of "the cap's averaging does not carry the lateness": tau at or after 71; on the side of an overshoot (as NM):
+     tau before 56 (earlier than its own slice's exact crunch, 56.83).
+   - The steps at the root faces of P0S's t = 0 tab below 0.25 per cent (S0a on the card).
+2. SECOND: P2pS = P2p's data (8 particles per root cell) with the option against P2p (q0144, v0.10, a different build:
+   compared only through each one's own slice) or against its own control on the new build if P2p has not run. Expected
+   [JUDGEMENT]: the same fall as P0S relative to its control within 5 points of lateness (NP: at fixed source scale the
+   particle count does not matter).
+3. THIRD, for (d): RR1's triaxial member (S1L data, peak_leak_f.athinput, finder from t = 150, to t = 205) with the option,
+   about 1.1 card-hours: the section-3 ratio outside the horizon at detection, 0.514 without it. Expected [JUDGEMENT, low
+   confidence]: below 0.4 (the staircase source makes part of the constraint violation near the peak), not below 0.1.
+   Refuted (the steps are not part of (d)): within 0.46-0.57 again.
+Before entering: git merge main; check the READY of scratch/core/exe/core_tracks-acf/ for the option's name and what it
+was tested on; chain limit (two of A's chains in Slurm and queue together); priority 2; nothing above 0.3 TB.
