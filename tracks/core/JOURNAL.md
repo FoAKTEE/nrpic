@@ -4706,3 +4706,12 @@ C's executable `core_nrpic_v10/athena_cpu_omp` and scan settings; reader `fq_rea
   by less than the step from 17 to 33 did (max over the spheres); the area by less than 1e-4.
   If it moves as much or more, the integral is not converged at ntheta 33 either, and the
   answer to C is a finer quadrature (or a smoothing) rather than lmax.
+
+### Outcome V12 (09:33Z), run core-20261202-091951-b9ae5d5, figure core-20261202-093227-c08dcb0
+
+**V12 HOLDS**: 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5,
+binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS.
+The clerk's `.work/build_cpu_v12/src/athena` (c5445df4) writes the bytes of core's published
+`core_nrpic_v12/athena_cpu` (36c641be). Figure looked at (twelve bars, one colour). Line in
+`RELEASE-v0.12.md` (section "Release builds against core's published executables"). Disk:
+8.0 GB in the run directory (both executables' outputs), superseded with this line.
