@@ -740,3 +740,29 @@ evidence: fig_a2_crossing.png (N-P0, N-q128), RR3_inv/fig_a2x.png, slice/fig_id_
 check's three figures, all looked at.
 open: NB, N2 (processors); P2p q0144, RR1 q0138, RR2 q0139, DL q0140 (cards); core's answer; smooth pair for (a).
 Card-hours run in this session: 0.38 (RR3). Records: OPEN.md, REVIEW-wave3 section 19, STATUS, HANDOFF, RISKS 60b-65.
+
+## 2026-12-01 21:34-~22:05 PST, lead of batch 56 (RR1, NB, N2 read; core's deposit answer; DISK.md)
+- Cards first: q0138 (RR1 continued) DONE (chain STATUS DONE, t = 205, 1.05 card-hours over jobs 5995 and 6041);
+  q0139 (RR2), q0140 (DL), q0144 (P2p) all waiting; Slurm full (5 of 5, none of A). A holds three chain entries
+  (0064 item 6): nothing new entered; the first to give up is RR2 (outbox b56-chains-b-disk asks the orchestrator to
+  let P2p go first or drop RR2).
+- RR1 closed and read (A-20261202-054047-714cd8a): (i)-(iv) HOLD on core-v0.10 - first find 169.28, ratio outside
+  0.514, mass 5.829, t = 180 mass on 16/8, 17/16, 32/16 within 0.07 per cent. (b) partly met; (d) not met.
+- NB and N2 closed; both HOLD; my own reader (crossing_check.py, A-20261202-053908-7d13e37) gives N2's bracket again.
+  The checker's "< ~10 per cent" is not met as written (12.5 interpolated). Newtonian lateness 32.4 -> 12.5 per cent:
+  under-resolution verified for the Newtonian control, its halves not separated. NP started
+  (A-20261202-054520-4963fc5), NM predicted, both predictions at 21:45 before any run.
+- Core's answer (cap at the root level, order-zero spread) applied: OPEN.md lists cap and particles per cell of every
+  member and which results depend on the steps; a P2p interpretation clause written before P2p runs.
+- DISK.md from two registered readings (A-20261202-054122-c85e779, A-20261202-054345-d4496b2): 946.7 GB, 600.6 GB of
+  intermediate restart files thinnable by rule, 49 GB of whole directories superseded or failed; nothing deleted.
+- Inbox: four messages acknowledged (release v0.11, decisions 0063 and 0064, core's deposit answer).
+- Mistakes: three journal headings carried planned times (corrected in separate commits); OPEN.md first said (b)
+  "met" (corrected to "partly").
+changed my mind about: whether the root-face steps matter for the spherical lateness. Before: a candidate cause. Now:
+the Newtonian control, which has no cap and no steps, is as late at the same particle lattice and its lateness falls
+with resolution, so the steps carry at most a part [JUDGEMENT; NP, NM and P2p test it].
+evidence: N2/a2/fig_a2_crossing.png, NB/a2/fig_a2_crossing.png, fig_N2_check.png, f_read/fig_s1l_finder.png,
+grid_32_16/fig_finder_probe_box.png, fig_thin.png, all looked at.
+open: P2p q0144, RR2 q0139, DL q0140 (cards); NP running, NM to start, NB's own-reader check (processors).
+Card-hours run in this session: 0. Records: OPEN.md, DISK.md, REVIEW-wave3 section 20, STATUS, HANDOFF, RISKS 66-69.

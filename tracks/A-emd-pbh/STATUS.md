@@ -1,36 +1,36 @@
 # STATUS of A-emd-pbh
 
 gate:        G0 PASSED 2026-11-19; G1 PASSED with reservations 2026-11-21. G2 NOT PASSED on the independent review
-             (coord/GATES.md; decision 0047). Second review limited to (a)-(d); state in stage/G2/OPEN.md: (a) NOT met,
-             (b) not yet (RR1 continuing), (c) NOT JUDGED (decision 0061 item 7: the spherical members are a third
-             late), (d) NOT met. Second review NOT yet to be asked for.
-headline:    The fresh check of DERIVATION_C.md holds its derivation (c1 = 1.02 exact) and corrected it. Measured c now
-             1.14-1.32 (S1L on v0.10, RR3) / 1.38-1.54 / 1.37-1.68 (S1L-q against the MEASURED N-q128, (29.28, 29.87]
-             t_H); the code's own spherical pair gives 0.99-1.07, so the triaxial excess is 0.07-0.33. New this batch:
-             at 8 particles per root cell on the SAME mesh the ID solve's deposit reaches the continuum at the peak
-             (1.4803 vs 1.4512) and the r0 = 0.30 shell's exact crunch from the slice drops from 56.83 to 46.57
-             (A-20261201-180611-3441b3f): reference B's lateness is a one-particle-per-cell effect of the initial data.
-             The card member P2p (q0144) tests whether the evolution's lateness falls too.
-last-result: batch 49 (09:15-~10:40 PST):
-             - N-q128 HOLDS; N-P0 REFUTED my prediction; RR3 HOLDS both predictions (crossing (6.19, 6.45] t_H; no
-               horizon to 75; A-20261201-154523-15ee648, reader A-20261201-175652-9864136).
-             - DERIVATION_C.md corrected; OPEN.md rewritten ((c) not judged; what (a)-(d) wait for).
-             - SM-P2p (A-20261201-172832-0d02a5e): SM1, SM2 hold (v0.10 = v0.6 at t = 0, root-face steps still there);
-               SM3 failed as written (steps persist at 8 ppc). P2p (i) REFUTED (slice crunch 46.57, not 56.8).
-             - core asked about the root-face steps (b49-deposit-steps-at-root-faces + follow-up).
-cards:       q0144 P2p (new, 3 segments, ~1-1.5 card-hours, 10-30 GB); q0138 RR1 continuation; q0139 RR2 (4 segments);
-             q0140 DL (3 segments). RR3 done (job 6007). Readers in HANDOFF.
-processors:  NB (A-20261201-172403-ac06e1b) and N2 (A-20261201-182112-b4bcbab) running, 3 threads each, hours. ID2
-             done: both predictions hold (deposit 1.4644, r0 = 0.30 crunch 53.28; A-20261201-182037-14dd0ae). Outputs
-             under scratch/A-emd-pbh/<run_id>/ only; close each with nrpic-run finish.
-next:        1. Judge NB, N2 and P2p (ii') against the 09:22/10:06 predictions; then name (or not) the cause of the
-                spherical lateness, split into the initial-data part and the evolution part; only then judge (c).
-             2. RR1, RR2, DL as they end (RR1 (iv): offline finder 32/16 on the t = 180 restart file).
-             3. (a): the smooth-profile bracket pair (prep_bh smooth_tophat, meshes A and B), prediction first.
-blockers:    G2 not passed; (c) not judged until the lateness is explained; (a) inner part does not converge on the top
-             hat; (d) box violation in the matter.
-needs:       core: answer to b49-deposit-steps-at-root-faces (questions 1 and 3; 2 answered by SM2).
-offers:      periodic_threshold/scripts/id_slice.py (LTB crunch per tracked shell from any slice), deposit_t0.py,
-             continue_chain.sh with check-dispatch; make_peak_ic.py --stagger and track_select.py with ppc.
-budget:      card-hours run during this session: 0.38 (RR3, job 6007); since the last session also 0.83 (q0124's first
-             segment, job 5995, 05:39-06:29 PST). Queued: P2p <= 3 segments, RR1 <= 2 more, RR2 <= 4, DL <= 3.
+             (coord/GATES.md; decision 0047) and stays not passed. Second review limited to (a)-(d); state in
+             stage/G2/OPEN.md (batch 56): (a) NOT met; (b) PARTLY (triaxial part met on core-v0.10; the periodic
+             chain's part rests on P0L6, continued under v0.6; RR2's quarter clause pending); (c) NOT JUDGED (0061
+             item 7); (d) NOT met (0.514 on v0.10). Second review NOT yet to be asked for.
+headline:    The spherical Newtonian control's lateness is resolution: halving particle spacing and mesh together takes
+             it from 32.4 to 12.5 per cent (N2, A-20261201-182112-b4bcbab; my own reader A-20261202-053908-7d13e37
+             gives the same bracket) and a box of twice the side changes nothing (NB, A-20261201-172403-ac06e1b).
+             RR1 on core-v0.10 repeats S1L-F: horizon from t = 169.28, mass 5.829, ratio outside 0.514; the box mass
+             at t = 180 is the same on 16/8, 17/16 and 32/16 within 0.07 per cent (A-20261202-054047-714cd8a).
+last-result: batch 56 (21:34-~22:10 PST):
+             - RR1 (i)-(iv) HOLD; NB HOLDS; N2 HOLDS (mine), the checker's "< ~10 per cent" not met as written (12.5).
+             - core's answer applied (OPEN.md): the level cap sits at the root level for every periodic GR member at
+               t = 0 (one particle per root cell; P2p eight, still root below 4 rho_m); the Newtonian controls have
+               no cap and are as late, so the steps do not carry most of the lateness [JUDGEMENT; NP and NM test it].
+             - NP started on processors (A-20261202-054520-4963fc5); NM predicted (21:45), start in HANDOFF.
+             - DISK.md: 946.7 GB in 399 run directories; 49 GB of whole directories superseded or failed; 600.6 GB
+               of intermediate restart files thinnable by rule; nothing deleted.
+cards:       q0139 RR2, q0140 DL, q0144 P2p: all waiting (three chain entries; 0064 item 6: nothing new until two
+             have ended; first to give up: RR2). RR1 done (1.05 card-hours, jobs 5995 and 6041).
+processors:  NP running (3 threads, ~3 h, to eta 7). NM to start when cores are free (HANDOFF). NB's own-reader check
+             still reading at 21:51 (A-20261202-053908-7d13e37; close it with nrpic-run finish).
+next:        1. P2p (q0144) when it runs: (ii') and the cap clause of 21:46; then NP, NM; then name or not the cause of
+                the GR spherical lateness, and only then judge (c).
+             2. (a): DL (q0140) and the smooth-profile bracket pair; (b): RR2 (q0139) and the orchestrator's answer on
+                P0L6; (d): a finer-peak triaxial member if P2p shows resolution.
+             3. Fresh-reader list once P2p has ended (draft in HANDOFF).
+blockers:    G2 not passed; (c) waits for P2p; (d) 0.514 in the matter on v0.10; (a) inner part on the top hat.
+needs:       orch: order q0144 before q0139 or drop q0139; ruling whether P0L6 needs a v0.10 rerun for (b)
+             (outbox b56-chains-b-disk).
+offers:      periodic_threshold/scripts/crossing_check.py (crossing reader independent of a2_crossing.py),
+             finder_probe_box.py --grid, stage/disk/du_runs.sh and thin_list.py (disk lists with a keep rule).
+budget:      card-hours run during this session: none dispatched; RR1's second job (6041) ended before it (RR1 total
+             1.05 over 2 jobs). Processors: rr1_read 3 threads ~5 min, crossing check 2, NP 3 (running).
