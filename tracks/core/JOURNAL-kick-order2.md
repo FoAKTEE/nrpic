@@ -964,3 +964,40 @@ my own clause. Restated now, dated 2026-12-02 01:52 PST, while q0156 is still wa
 rms of the processor's field without its mean at most three times the larger realisation's
 value (floor 1e-12)**; the absolute cap is dropped. The other clauses stand as written in
 entry 16. Reader changed accordingly (this commit).
+
+## Entry 23 (2026-12-02 01:58 PST): P10 held: the remainder is the mesh; per-shell reading
+
+- **P10 held.** R64N (64 cells, the same 54 shells, option absent; run
+  core-20261202-090410-9302835, 2841 s on one core) against the derivation on 64 cells
+  (core-20261202-095150-59d2a8a; precondition held: synthesised slice within 4.4e-16 and
+  6.2e-16, P1 analogue 4.2e-4): rel = 2.5e-3, 7.9e-3, 6.7e-3 at t = 2.01, 2.50, 3.02 (bound
+  3e-2; the refutation, 6e-2, is not met), against 6.4e-2, 0.157, 7.4e-2 on 32 cells: a
+  factor 26, 20, 11 on halving the cell, i.e. an order of 3.5 to 4.7. A term missing in the
+  derivation (X) would have left 6 to 16 per cent on 64 cells; it is refuted for the second
+  time. My estimate under (T) (0.6 to 1.5 per cent, from an order 3.4) was close, a little
+  high at t = 2.01.
+- Not predicted: at t = 0.52 the 64-cell rel is 2.1e-2 (32 cells: 3.8e-3 at t = 0.54),
+  falling to 7.5e-3 and 2.4e-3 at t = 1.01, 1.52; correlation 0.9998. Its size, 1.9e-13
+  absolute, is that of the odd rounding floor of M on 64^3 that Track E measured (4.7 to 6.4
+  times the 32^3 floor of up to 2.3e-14, `noise_tensor.md`, constraints row) [JUDGEMENT; not
+  tested].
+- **Per shell** (`k2_shells.py`, run core-20261202-095738-b6fea6a, `fig_k2_shells.png` looked
+  at): the relative remainder per shell of the second-order field rises steeply with k h
+  (from 1e-2 at k h = 1.2 to 0.3 at k h = 2.6 at t = 2.50; slope about 4) and the three runs,
+  32 cells with 54 and with 41 shells and 64 cells with 54 shells, lie on one curve against
+  k h where they overlap (k h = 1.2 to 1.6); on 64 cells the second-order content ends at
+  k h = 1.6, so its remainder stays small. The share of the difference's power next to the
+  Nyquist plane (a component >= N/2 - 1) is 0.1 to 1.0 per cent on 32 cells. Shells above
+  the second-order content (the run has no power there) read 1 and mean nothing. This
+  reading was not predicted; it agrees with P10 and P11 and is reported, not judged.
+- **Cause, named after P10 and P11 could have failed and did not:** the remainder of 6 to 16
+  per cent is truncation of the mesh's differences acting on the second-order field at
+  k h above 1 (on 32 cells the products of the modes |n| = 6 to 8 reach k h = 2 to 3), not
+  the products at the Nyquist plane and not a missing term. Which differences (the code's
+  second differences against the first-difference symbol of the reference, or the
+  dispersion of the first-order fields) is not separated; with the option the remainder is
+  the same with `lattice` mode functions, which remove the first-order dispersion (entry 18)
+  [JUDGEMENT: so the first-order dispersion is not the main part]. No new derivation was
+  made.
+- Cost of the option at 64^3: R64C 3189 s against R64N 2841 s for the same run to t = 3.1
+  (12 per cent; both on one core, side by side, load 40 to 55).
