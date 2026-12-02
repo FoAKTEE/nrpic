@@ -239,3 +239,31 @@ Patches (not applied; this package may not write `../gaps/` or `../note/`): `pat
 against e58320967; both `git apply --check` clean), `patches/ledger_rows_seeds.csv` (the new numbers with
 their runs). The note with the patch compiled in a scratch copy (`scratch/E-stoch-inf/tmp/seeds_note/`):
 44 pages, no undefined reference, no overfull box; page 25 (Table IV) looked at, the row fits.
+
+## Entry 5 (2026-12-02 14:15 PST, the lead of batch 70): the member with the kicks off, prediction before the run
+
+Decision 0079 item 4 approves one 64^3 run of this deck with the kicks off (35 core-minutes). Seed U3 (777003), the
+lean deck `inputs/usr_lean.athinput` with `scalar_field/noise_kick_pi=false noise_kick_k=false noise_kick_a=false`,
+release core-v0.12 serial build, `scripts/run_kickoff.sh`; read with `scripts/kickoff_read.py` (the package's reader
+`read_case` of seeds60.py: amp_rows half68 of the contrast) against U3 of check B (run E-20261202-141924-d80f37f,
+the same deck and seed with the kicks on). Quantity: the share of the early width our initial slice carries,
+w_off/w_on per row and dump, and its square (the variance share; the slice and the kicks use one draw per mode,
+so on - off is not the kicks' own variance: the first shell adds coherently).
+
+Prediction [JUDGEMENT, from the slice formula of coord/INTERFACES/scalar_field_2.md: W = (1 + tanh[s ln(sigma a H/k)])/2,
+s = 5, sigma a H = 1 at t = 0 and k = |n| in the box 2 pi/sigma, so W = 0.5 on the first shell, 0.03 on |n| = sqrt 2
+and less above; free massless modes with |u|^2 ~ (1 + (k/aH)^2)/k^3; lattice sum over |n| <= 16]: the slice carries
+a variance share of 0.058 at N = 1.55, 0.050 at 1.81, 0.045 at 2.07, 0.041 at 2.31, i.e. w_off/w_on 0.24, 0.22, 0.21,
+0.20 for delta phi/phi_b; for one seed the share moves with that seed's first-shell draws, so I expect 0.12 to 0.35
+for the delta phi rows. For delta K/K_b the share is smaller (delta K follows delta rho, which sits in the modes near
+the window at the time, and the slice's modes have left it): below 0.2 at N = 1.55 and 1.81. Refuted if w_off/w_on
+exceeds 0.5 in a delta phi row (the slice would then carry more than a quarter of the early variance).
+
+What it decides: P1's early widths over our median are 0.74-0.81 (entry 4), a variance deficit of 0.34-0.42 that
+falls with N toward the late many-mode rows. The slice holds the first shell with weight w0 = 0.5 and the kicks add
+the remaining 1 - w0 with the same draw, so the first shell carries s_v/w0^2 = 4 s_v of the early variance. Any change
+of the initial slice alone, its procedure (P1:488 item iii) or a prefactor of its draw (P1:487 item ii), changes only
+that shell's amplitude: an absent slice removes 3 s_v, an independent draw 2 s_v, a slice of opposite sign 4 s_v (the
+whole shell). If s_v is near 0.05, the largest of these is about 0.18-0.2 of the variance at N = 2, short of the deficit
+of 0.37: then neither candidate in that form can produce it alone, and the deficit sits in the early kicks or in the
+content of the early box (the modes and window at the start), which this run cannot separate.
