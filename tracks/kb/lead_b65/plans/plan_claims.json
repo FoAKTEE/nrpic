@@ -1,0 +1,158 @@
+{
+ "by": "kb-lead-b65",
+ "actions": [
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Pi and Sasaki derive the narrow-peak (lognormal, Delta << 1) induced-GW spectrum by taking the kernel at t = 0 across the t-integral; the result is the erf form Omega ~ erf(arcsinh(k/2k_*)/Delta) Omega_delta with a far-infrared k^3 branch for k < 2 Delta e^{-Delta^2} k_* and a near-infrared k^2 branch above it (the form the review 2109.01398 transcribes at its L953-961).",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md)",
+   "paper": "2005.12306",
+   "locator": "2005.12306v2:IGW_JCAP_v2ms.tex:L369-372; 2005.12306v2:IGW_JCAP_v2ms.tex:L411-413; 2005.12306v2:IGW_JCAP_v2ms.tex:L427-438",
+   "origin": "tracks/kb/lead_b65"
+  },
+  {
+   "do": "verify",
+   "id": "@0",
+   "locator": "2005.12306v2:IGW_JCAP_v2ms.tex:L369-372; 2005.12306v2:IGW_JCAP_v2ms.tex:L411-413; 2005.12306v2:IGW_JCAP_v2ms.tex:L427-438",
+   "evidence": "kb lead b65, run kb-20261202-163351-f69ab0a (A1-A3): with the paper's own kernel (L268-269, L331-336) the full quadrature of (Omega1) L307-310 is 0.538-0.540 of (Omega4) for kappa <= Delta/5 (Delta = 0.05, 0.1), tending to 8/15 (the t-average of (1-d^2)^2), and reaches 0.9 only for kappa >~ 6 Delta: the far-infrared formula is high by about 15/8 [VERIFIED in the run]."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "In Pi and Sasaki's broad-peak (Delta >~ 1) section the t-integral of the leading-order kernel at large s gives (8/(15 sqrt2)) s^2 e^{-s/sqrt2}, and the infrared spectrum (IR) has the coefficient 8/(5 sqrt pi); the infrared branch of their summary (Omega11) prints 3/sqrt(pi) instead, larger by 15/8.",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md)",
+   "paper": "2005.12306",
+   "locator": "2005.12306v2:IGW_JCAP_v2ms.tex:L513-517; 2005.12306v2:IGW_JCAP_v2ms.tex:L537-541; 2005.12306v2:IGW_JCAP_v2ms.tex:L755-761",
+   "origin": "tracks/kb/lead_b65"
+  },
+  {
+   "do": "verify",
+   "id": "@2",
+   "locator": "2005.12306v2:IGW_JCAP_v2ms.tex:L513-517; 2005.12306v2:IGW_JCAP_v2ms.tex:L537-541; 2005.12306v2:IGW_JCAP_v2ms.tex:L755-761",
+   "evidence": "kb lead b65, run kb-20261202-163351-f69ab0a (A4): full quadrature at Delta = 1.5, kappa = 1e-4 ... 3e-3 gives 0.79-0.81 of (IR) L539 and 0.42-0.43 of (Omega11) L759; L759 is a slip [JUDGEMENT]; the remaining 20 per cent is the leading-order kernel at s ~ 5-8 (A2: 0.78-0.83 at s = 6-10) [JUDGEMENT]."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Pi and Sasaki's near-peak formula for a broad lognormal peak is Omega_GW,r ~ 0.125 (A_R^2/Delta^2) exp(-ln^2(k/k_*)/Delta^2), a lognormal of width Delta/sqrt2 with maximum 0.125 A_R^2/Delta^2 at k = k_*; its scale-invariant limit is Omega_GW,r = 0.783 A_R^2.",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md)",
+   "paper": "2005.12306",
+   "locator": "2005.12306v2:IGW_JCAP_v2ms.tex:L713-719; 2005.12306v2:IGW_JCAP_v2ms.tex:L775-790; 2005.12306v2:IGW_JCAP_v2ms.tex:L794-802",
+   "origin": "tracks/kb/lead_b65"
+  },
+  {
+   "do": "verify",
+   "id": "@4",
+   "locator": "2005.12306v2:IGW_JCAP_v2ms.tex:L713-719; 2005.12306v2:IGW_JCAP_v2ms.tex:L775-790; 2005.12306v2:IGW_JCAP_v2ms.tex:L794-802",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md a2): 0.125 x 2 pi = 0.785 is the 0.783 limit, 4.8 per cent below Kohri-Terada's 0.8222 (1804.08577 L349), which accounts for Track E f1_kernel's asymptotic ratio 1.047 [VERIFIED arithmetic]; the review 2109.01398 L986 transcribes L776-778 exactly."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Adshead, Lozanov and Weiner define local non-Gaussianity on the curvature perturbation itself, R = R_g + F_NL (R_g^2 - <R_g^2>); the disconnected contributions to the induced GW spectrum are the Gaussian term, an O(F_NL^2) hybrid term and an O(F_NL^4) reducible term, the hybrid term being the Gaussian kernel applied with the one-loop spectrum P_g + 2 F_NL^2 int d^3q/(2pi)^3 P_g P_g.",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md)",
+   "paper": "2105.01659",
+   "locator": "2105.01659v3:NGSIGW.tex:L546-553; 2105.01659v3:NGSIGW.tex:L560-568; 2105.01659v3:NGSIGW.tex:L569-609",
+   "origin": "tracks/kb/lead_b65"
+  },
+  {
+   "do": "verify",
+   "id": "@6",
+   "locator": "2105.01659v3:NGSIGW.tex:L546-553; 2105.01659v3:NGSIGW.tex:L560-568; 2105.01659v3:NGSIGW.tex:L569-609",
+   "evidence": "kb lead b65, run kb-20261202-163351-f69ab0a (A5): the dimensionless one-loop correction equals F_NL^2 int dv int du D(vk) D(uk)/(u^2 v^2) to 1.2e-14 (lognormal, sigma = 0.5) [VERIFIED in the run]; no conversion of F_NL to f_NL is printed (searched)."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Adshead, Lozanov and Weiner find connected trispectrum contributions to the induced GW spectrum, C and Z at O(F_NL^2) and planar and nonplanar at O(F_NL^4), that contribute as significantly as the disconnected ones; C and planar are substantially larger in the infrared and comparable at the peaks, C, Z and nonplanar are negative for some k, and each order's sum is positive (monochromatic source).",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md)",
+   "paper": "2105.01659",
+   "locator": "2105.01659v3:NGSIGW.tex:L610-697; 2105.01659v3:NGSIGW.tex:L786-791",
+   "origin": "tracks/kb/lead_b65"
+  },
+  {
+   "do": "verify",
+   "id": "@8",
+   "locator": "2105.01659v3:NGSIGW.tex:L610-697; 2105.01659v3:NGSIGW.tex:L786-791",
+   "evidence": "read at the locators, kb lead b65 (TRACK_E_ANSWERS.md a4); the macros \\fourvertex = C, \\sunset = Z at L24-25; numbers are only in figures (not read off)."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Tada and Vennin coarse-grain the curvature perturbation at a scale R in stochastic delta N as zeta_R = N[Phi_0 -> Phi_*] + <N(Phi_*)> - <N(Phi_0)>, with Phi_* the field value in the parent sigma-Hubble patch N_bw(R) = ln(sigma H R) e-folds before the end of inflation (backward probability); sub-R fluctuations are replaced by the mean remaining e-folds; in a flat quantum well <N(x)> = (mu^2/2)[1 - (1 - x)^2] for x <= 1.",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md)",
+   "paper": "2111.15280",
+   "locator": "2111.15280v4:FlatWell_arXiv_v4.tex:L363-390; 2111.15280v4:FlatWell_arXiv_v4.tex:L397-413; 2111.15280v4:FlatWell_arXiv_v4.tex:L1002-1010",
+   "origin": "tracks/kb/lead_b65"
+  },
+  {
+   "do": "verify",
+   "id": "@10",
+   "locator": "2111.15280v4:FlatWell_arXiv_v4.tex:L363-390; 2111.15280v4:FlatWell_arXiv_v4.tex:L397-413; 2111.15280v4:FlatWell_arXiv_v4.tex:L1002-1010",
+   "evidence": "read at the locators, kb lead b65 (TRACK_E_ANSWERS.md b)"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Ando and Vennin compute the power spectrum in stochastic delta N from the backward probability of the field value at N_bw = ln(r H_end) e-folds before the end (quasi de Sitter), P_zeta(k) = int dPhi_* dP_bw/dN_bw <delta N^2>(Phi_*) at N_bw = -ln(k/k_end).",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md)",
+   "paper": "2012.02031",
+   "locator": "2012.02031v3:StocPzetak.tex:L345-374",
+   "origin": "tracks/kb/lead_b65"
+  },
+  {
+   "do": "verify",
+   "id": "@12",
+   "locator": "2012.02031v3:StocPzetak.tex:L345-374",
+   "evidence": "read at the locators, kb lead b65 (TRACK_E_ANSWERS.md b)"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "STOLAS runs the lattice on flat slices and stops it, at a time not printed, when every cell is super-Hubble; zeta then follows either from evolving each cell to the end surface with independent noise or as the coarse-grained zeta_cg = <N(phi(x), varpi(x))> minus its grid mean, which reduces to the classical e-folds only when every cell is on the slow-roll attractor; the noise is put on the shell |n - n_sigma(N)| <= 1/2.",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md)",
+   "paper": "2405.10692",
+   "locator": "2405.10692v2:draft_JCAP.tex:L535-547; 2405.10692v2:draft_JCAP.tex:L448-451",
+   "origin": "tracks/kb/lead_b65"
+  },
+  {
+   "do": "verify",
+   "id": "@14",
+   "locator": "2405.10692v2:draft_JCAP.tex:L535-547; 2405.10692v2:draft_JCAP.tex:L448-451",
+   "evidence": "read at the locators, kb lead b65 (TRACK_E_ANSWERS.md b, c); no stop time, Nyquist or end condition elsewhere in the source (searched) [VERIFIED]."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "In STOLAS's Starobinsky linear-potential run the kink position phi0 is not printed (the parameter list gives H0, A_+, A_- = A_+/1700, the initial condition and the end surface); the peak is at n_* ~ 4.47; the power spectrum is binned in Delta ln n = 0.1, and its figure shows the lowest shells (n = 1, 1.41, 1.73, 2, ...) as separate points.",
+   "evidence": "read at the locators, kb lead b65 (tracks/kb/lead_b65/TRACK_E_ANSWERS.md)",
+   "paper": "2405.10692",
+   "locator": "2405.10692v2:draft_JCAP.tex:L683-692; 2405.10692v2:draft_JCAP.tex:L745; 2405.10692v2:draft_JCAP.tex:L758; 2405.10692v2:draft_JCAP.tex:L605; 2405.10692v2:draft_JCAP.tex:L670",
+   "origin": "tracks/kb/lead_b65"
+  },
+  {
+   "do": "verify",
+   "id": "@16",
+   "locator": "2405.10692v2:draft_JCAP.tex:L683-692; 2405.10692v2:draft_JCAP.tex:L745; 2405.10692v2:draft_JCAP.tex:L758; 2405.10692v2:draft_JCAP.tex:L605; 2405.10692v2:draft_JCAP.tex:L670",
+   "evidence": "kb lead b65, run kb-20261202-163351-f69ab0a (F1, F2): with the printed parameters phi0 = 0 gives n_* = 4.4704; n_* rounds to 4.47 only for phi0 in [-5.6e-5, 6.7e-5] Mpl [VERIFIED in the run]; linear lattice sigma_zeta 0.0954 over |n| <= 32 against 0.0979 over all 64^3 modes, printed 0.095 (L760) [JUDGEMENT: favours |n| <= 32; TO VERIFY from the code]; figure Fig_JCAP/power_Starobinsky.pdf (L728) looked at."
+  }
+ ]
+}

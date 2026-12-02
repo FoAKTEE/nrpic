@@ -1376,3 +1376,41 @@ Entry b65-4 (2026-12-02T16:33Z): outcome I1; reading at locators; predictions of
   (y = t/xi), so both limits are approached only as 1/s. Restated: the ratio to 2 xi T(s,0) within
   3e-2 of 8/15 at s = 10 and 1e-2 at s = 40; the ratio to L517 between 0.6 and 0.8 at s = 6, rising
   towards 1 as 1/s (within 0.1 of 1 only for s >= 40). The original wording of P-A2 stays on record.
+
+Entry b65-5 (2026-12-02T16:39Z): outcomes of the check (run kb-20261202-163351-f69ab0a; the first attempt
+kb-20261202-163336-2c2bc19 failed at the figure on a mathtext label, kept on record).
+- Figure tracks/kb/lead_b65/figures/fig_answers.png read: (a) t-average ratio on 8/15, L517 ratio rising
+  0.79 -> 0.95; (b) narrow-peak quadrature over the erf form on 8/15 below kappa ~ Delta/2, rising to ~1
+  near kappa = 0.6; (c) broad-peak quadrature below both IR formulas, nearer L539; (d) n_* against phi0
+  crossing the printed band at phi0 ~ 0. Panel (a) legend touches the curves (cosmetic).
+- P-A1 HOLDS: 8/15 exactly.
+- P-A2 as first written: the 8/15 part HOLDS (0.5400 at s = 6), the L517 part is REFUTED (0.783 at s = 6,
+  not within 5e-2). P-A2 as amended before the script HOLDS: 0.5374 at s = 10, 0.5343 at s = 40; L517
+  ratio 0.787, 0.783, 0.828, 0.898, 0.945 at s = 4, 6, 10, 20, 40.
+- P-A3: far IR HOLDS (num/(Omega4) 0.5377-0.5403 for Delta = 0.05, kappa <= 0.01; 0.5381-0.5407 for
+  Delta = 0.1, kappa <= 0.014); near IR REFUTED in part: 0.811 at kappa = 0.2 = 4 Delta (Delta = 0.05) and
+  0.817 at kappa = 0.39 (Delta = 0.1), inside [0.9, 1.1] only from kappa ~ 0.3 (Delta = 0.05; 0.948 at
+  0.39, 0.994 at 0.6) and at kappa = 0.6 for Delta = 0.1 (0.969). The approach to 1 is slower than I
+  predicted: the erf form needs kappa >~ 6 Delta, not 4 Delta.
+- P-A4 REFUTED: num/(IR L539) = 0.814, 0.799, 0.789, 0.797 at kappa = 1e-4, 3e-4, 1e-3, 3e-3 (band was
+  [0.85, 1.15]); num/(Omega11 L759) = 0.434, 0.426, 0.421, 0.425 (band [0.45, 0.62]); the two printed IR
+  coefficients differ by exactly 8/15. [JUDGEMENT] the 0.8 is the leading-order kernel L510-511 at the
+  relevant s ~ 5-8, the same deficit A2 measured independently (0.78-0.83 at s = 6-10); the left-out
+  region v < 2 is bounded by 1e-14 ... 9e-6 of the result.
+- P-A5 HOLDS: the two quadratures agree to 1.2e-14 (1.0305923787 for sigma = 0.5).
+- P-F1 HOLDS: phi0 = 0 gives N0 = 0.35417, n_kink = 1.42424, k_peak/k0 = 3.138829, n_* = 4.47045; n_*
+  rounds to 4.47 for phi0 in [-5.6e-5, 6.7e-5] Mpl.
+- P-F2 HOLDS: sigma_zeta = 0.095422 over 1 <= |n| <= 32 and 0.097907 over all 64^3 modes (f4: 0.09542,
+  0.0979).
+- Failed predictions this entry: P-A2 (first wording, L517 part), P-A3 (near IR), P-A4.
+
+Entry b65-6 (2026-12-02T16:44Z): answers written; claims plan; predictions K1, Q1.
+- tracks/kb/lead_b65/TRACK_E_ANSWERS.md: (a) a1-a4, (b), (c), what stays open.
+- P-K1 (apply of tracks/kb/lead_b65/plans/plan_claims.json, 18 actions, with tracks/kb/lead_b63/scripts/
+  apply.py; dry run first): nine new claims 1014-1022 on 2005.12306 (3), 2105.01659 (2), 2111.15280,
+  2012.02031, 2405.10692 (2), each verified, every locator row resolved, every other claim unchanged
+  (others.json agree). Refuted by other ids, an unresolved row or a changed other claim.
+- P-Q1 (QA and snapshot, the command of kb-20261202-123503-f6d37da): 775 papers in the manifest, 1022
+  claims, every locator resolved; parse >= 95 per cent (748/775 if the four parse ok); golden hybrid
+  27-29 of 32 papers and 22-24 of 32 locations; C8 38-41 of 41 (redrawn as the paper list grows);
+  verify-downloads exit 1 for gr-qc/9412071 only; db/current moves. Refuted by numbers outside.
