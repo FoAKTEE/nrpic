@@ -58,8 +58,17 @@ def main():
         return kt.omega(k, pf, grid, kernel_cache=cache if grid is g else None, support=sup)
 
     # ---------------- A1: whole range
-    k_out = np.geomspace(0.3, 4.0 * kl[ip], 70 if not a.quick else 20)
+    # the spectrum is a plateau above k ~ 100 that continues past the table (inflation lasts ~155 e-folds after N*):
+    # outputs stop at k = 1000, where the table edge (3e4) is a factor 30 away; checked below against an extension
+    k_out = np.geomspace(0.3, 1000.0, 70 if not a.quick else 20)
     O_full = om(k_out, P_full, sup_full)
+    sl = np.polyfit(np.log(kl[-230:]), np.log(dl[-230:]), 1)[0]
+    kx = np.concatenate([kl, kl[-1] * np.exp(np.arange(0.01, np.log(1e7 / kl[-1]), 0.01))])
+    dx = np.concatenate([dl, dl[-1] * (kx[kl.size:] / kl[-1]) ** sl])
+    kchk = np.array([100.0, 300.0, 1000.0])
+    O_ext = om(kchk, kt.table(kx, dx), (kx[0], kx[-1]))
+    O_chk = om(kchk, P_full, sup_full)
+    res["uv_extension"] = dict(slope_last_decade=sl, k=kchk, rel=O_ext / O_chk - 1.0)
     jp = int(np.argmax(O_full))
     kk_pk = np.geomspace(k_out[max(jp - 1, 0)], k_out[min(jp + 1, k_out.size - 1)], 21)
     O_pk = om(kk_pk, P_full, sup_full)
