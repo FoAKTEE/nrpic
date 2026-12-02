@@ -2108,3 +2108,17 @@ builds):
    Refuted (the steps are not part of (d)): within 0.46-0.57 again.
 Before entering: git merge main; check the READY of scratch/core/exe/core_tracks-acf/ for the option's name and what it
 was tested on; chain limit (two of A's chains in Slurm and queue together); priority 2; nothing above 0.3 TB.
+
+### Outcome N64 (run A-20261202-110311-b59d53d, closed; its a2/fig_a2_crossing.png and my reader A-20261202-111003-bda1e6d fig_N64_check.png looked at) - 03:11 PST
+- N64 HOLDS (predicted J inversion in [5.4, 6.7] t_H): J (5.996, 6.200] t_H, interpolated 6.104 (64.3 per cent late
+  against 3.716; the first negative J again at the off-centre cell (32, 30, 30)); separation (6.200, 6.409], 6.313 (69.9
+  per cent). Not refuted (neither below 5.2 nor missing). [VERIFIED by the run]
+- At the particle spacing 0.3125 the J lateness is now 64.3 (h_m = 0.3125), 29.0 (0.156), -32.2 (0.078): the first
+  halving divides it by 2.2 (apparent order 1.15), the second overshoots. At h_p = 0.156: 27.6 -> 11.2 (order 1.30). The
+  lateness falls about linearly in the mesh spacing while h_m >= h_p/2. [arithmetic on the runs; no asymptotic order]
+- The GR spherical member P0L, whose source is smoothed with variance h_root^2/4 = 0.0244 per direction, lies between
+  N64 (0.0326) and N-P0 (0.0081); the Newtonian lateness interpolated in the smoothing length to 0.0244 is
+  64.3 x (0.0244/0.0326)^0.58 = 54 per cent; P0L is 55 per cent late against the GR continuum (75.87 against 48.3-49.1).
+  The GR spherical lateness is therefore what a Newtonian member with the same source smoothing shows [JUDGEMENT: one
+  GR member, a rule fitted on Newtonian pairs; the spread test (P0S) can refute it].
+- NP64 (P2p's twin) still running at this entry.
