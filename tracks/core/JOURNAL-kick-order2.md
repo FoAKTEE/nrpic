@@ -553,3 +553,74 @@ by more, as second-order scalars against a first-order perturbation, below 1e-3.
 Refuted: a ratio of 0.8 or more at t = 0.5 or t = 1.0 (the option does nothing when both
 sectors run), a stop, a field that is not finite, or phi or gt_xy changed by 1e-4 or
 more.
+
+## Entry 11 (2026-12-01 23:03 PST): outcomes of entries 9 (C16) and 10 (example deck)
+
+**C16** (run core-20261202-065503-ed3a6a1, tensor only, modes |n| <= 4, with the option;
+analysis core-20261202-070121-7af6ac3, box mean removed, against the source-free
+propagation of the slice's residual; `fig_k2_c16_nomean_time.png`, looked at):
+
+| t | rms M of the run | reference | correlation | ratio |
+|---|---|---|---|---|
+| 0.54 | 6.341e-13 | 6.332e-13 | 0.9985 | 0.9986 |
+| 1.03 | 1.362e-13 | 1.342e-13 | 0.9853 | 0.9858 |
+| 1.52 | 1.077e-13 | 9.475e-14 | 0.8797 | 0.8799 |
+| 2.01 | 5.927e-14 | 5.843e-14 | 0.9863 | 0.9858 |
+| 2.50 | 3.292e-14 | 3.179e-14 | 0.9667 | 0.9658 |
+| 3.04 | 1.625e-14 | 1.510e-14 | 0.9288 | 0.9294 |
+
+- The prediction as written (correlation >= 0.95 and ratio in [0.85, 1.15] at the four
+  dumps 0.54 to 2.01) **failed at one dump of four**: t = 1.52, correlation 0.88 (ratio
+  0.88, inside). Held at 0.54, 1.03, 2.01.
+- The refutation I had named (a remainder of 5 per cent or more of the run without the
+  option) is **not met**: the difference from the reference is 5.1e-14 at t = 1.52 and
+  9.8e-15 at t = 2.01, that is 0.6 and 0.4 per cent of the run without the option (N16:
+  8.9e-12, 2.47e-12). With the modes |n|^2 <= 64 the same quantity is 0.9 per cent at
+  t = 1.52 (2.9e-13 of 3.2e-11) and 6.5 per cent at t = 2.01. So what the option leaves
+  from t = 2 on in the 64-shell run belongs to the modes |n| > 4 on 32 cells: this run
+  could have shown the same 6 per cent and did not. Which property of those modes
+  (truncation of the sixth-order differences at four to five cells per wavelength,
+  aliasing of the products) is not separated.
+- From t = 3.5 on the run sits on a floor of 5e-15 (rounding, as in P7) and the reference
+  goes below it; the comparison ends there.
+- At t = 1.52 both runs show an excess over the reference (C16 5.1e-14, CKP 2.9e-13);
+  its cause is not looked into.
+
+**Example deck, both sectors** (run core-20261202-065910-c91c748, `fig_k2_example.png`,
+looked at): both runs exit 0, 73 s and 68 s for 26 cycles with a dump every second cycle,
+every field finite.
+
+| t | rms M with | without | ratio | rms H - <H> with | without | change of phi | gt_xy | K | chi |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.15 | 9.633e-12 | 9.621e-12 | 1.001 | 3.44e-11 | 3.41e-11 | 1.3e-9 | 2.4e-7 | 4.3e-6 | 1.9e-7 |
+| 0.54 | 5.473e-12 | 1.457e-11 | 0.376 | 2.21e-11 | 2.83e-11 | 1.9e-8 | 2.3e-6 | 7.6e-6 | 2.3e-6 |
+| 1.03 | 4.961e-12 | 2.065e-11 | 0.240 | 2.84e-11 | 3.03e-11 | 5.8e-8 | 2.9e-6 | 5.2e-6 | 7.4e-6 |
+| 1.23 | 5.145e-12 | 2.800e-11 | 0.184 | 7.41e-11 | 7.48e-11 | 7.2e-8 | 3.1e-6 | 5.7e-6 | 1.1e-5 |
+
+- Ratio of M: 0.376 at t = 0.54 (predicted 0.2 to 0.6) and 0.240 at t = 1.03 (predicted
+  0.1 to 0.45): **held**. The level 5e-12 that stays is what I had estimated from the
+  first-order part of M (4e-12).
+- phi within 7.2e-8 (below 1e-6): held. K and chi within 1.1e-5 (below 1e-3): held.
+- gt_xy changes by 2.3e-6 to 3.1e-6 from t = 0.5 on, above the 1e-6 I had written and
+  below the 1e-4 that would refute: **failed as written**. The measure was badly chosen:
+  gt_xy of the run holds the longitudinal second-order part that the correction cA_ij
+  feeds, relative to a first-order field that is of the order of the amplitude; the
+  transverse-traceless first-order coefficients are the quantity of Q2 (2.7e-11 to
+  8.1e-11) and were not recomputed for this pair.
+- Not predicted: the Hamiltonian diagnostic of a single run with both sectors hardly
+  changes (0.78 to 1.02 of the run without the option, 0.54 at one dump): it is
+  dominated by a part that is first order in the amplitude (3.8e-11 at t = 0 on the
+  slice, rising to 7.4e-11), the discretisation error of the first-order fields, which
+  the option does not touch. The gain of the option in H is visible only in the even
+  part of a pair (entry 9).
+
+## Entry 12 (2026-12-01 23:05 PST): the final build without the option
+
+- Regression of the final processor build (sha256 ce42dee0..., the source with
+  `noise_kick_consistent_report`) against `core_nrpic_v11/athena_cpu`: REGRESSION PASS,
+  75 of 75 items identical (run core-20261202-065741-454610c). The run of entry 6
+  (core-20261202-063803-6da0635) had tested the build before the report line.
+- The regression items hold no scalar-field deck. Prediction for one more comparison
+  (`k2_neutral.py`): the member `without` of entry 10 (deck usr_stochastic_tensor.athinput,
+  both sectors, option absent, final build) has the bytes of the same deck run with the
+  release executable, every output file but the log. Refuted by one file that differs.
