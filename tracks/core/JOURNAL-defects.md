@@ -206,3 +206,52 @@ if the reason is the fields' (then again the mesh went first and the lockstep te
 unexercised), and for the test as such if the run survives to t = 1.
 
 ### Predictions of the regression and of FD-9 on the new build: entry 1.6 (A-T4, A-T5), unchanged.
+
+## Entry 4 (16:44Z by `date`): J0, the figures, the card clauses
+
+Correction of times: the headings of entries 1 to 3 (16:35Z, 16:40Z, 16:45Z, 16:47Z) were written
+by estimate and are late; by the commits the design (entries 1, 2) was written at 16:27Z, entry 3
+and the prediction J0 at 16:40Z. The order is as written: design before the build, every
+prediction before its run (run ids carry the times).
+
+- **J0 HELD** (run core-20261202-164050-624d354, case new_J0; still running its other cases at
+  16:44Z): with the table whose node values alternate by one unit in the last place and the kicks
+  on, the new build ends with status 3 at t = 0.785 (cycle 40); `f8.guard.txt`: "reason: the
+  lockstep data of the stochastic sources of the scalar field (host) are not finite", "entry 1 of
+  220 (phi_b) is -nan at stage 4 of the cycle that started at time 7.657632093125121e-01, cycle
+  39", with the fields of the mesh non-finite in the same cycle (258651 values). Stage 4 is where
+  the lead's gdb trace of the release had the fault (FD-6). The release on the same table: entry 5.
+  This is also the statement for deck writers: a table with rounding noise of eps V0 in its node
+  values on a spacing of 4.5e-10 is a different potential (slope +-3e-8), which the code now
+  evaluates as given; a flat or nearly flat potential is to be tabulated as V - V0 with `v_offset`.
+- Figures looked at: `fig_twin.png` (run core-20261202-163352-77c969a): left, V' of the old form on
+  flat nodes under contraction scatters between +-3.1e-8 in steps that widen towards t = 1/2, the
+  uncontracted old form and the new form lie on zero; right, on the sloped table the old form's
+  error lies at 1e-9 to 6e-8 under the line eps V0/h, the new form's at 1e-19 or exactly zero
+  (drawn at the floor of the axis). `fig_defects_a.png` (run core-20261202-163915-9b86370): left,
+  <Pi>/<Pi>_0 of the release zig-zags through zero from t = 0.2 while the three new cases lie on one
+  decaying curve; right, step residuals at 1e-11 to 1e-10 (release) against 1e-24 to 1e-21 (new).
+  Both figures have their y-labels cut at the top and a legend over data in the right panel of
+  `fig_twin.png`: cosmetic, not corrected.
+- Item C, unit checks of `sf_tt2` after the docstring change: 30 of 30 hold (run
+  core-20261202-164241-f5301d8, "failed: none").
+
+### Card check, predictions (before the queue entry)
+
+One batch entry, list `analysis/defects/card.list`, executable `scratch/core/exe/core_defects/
+athena_gpu` (source 9a9dbc095, `scripts/build_gpu.sh`, nvcc 12.6, whose default contracts products
+into multiply-adds), processor twin `card_cpu.sh` with `athena_cpu`, judge `card_judge.py`.
+- K1 `k1_flat` (the flat table, homogeneous): on the card the rms step residual of <Pi> against the
+  free decay is below 1e-20, no sign change, t = 1 reached; <Pi> of card and processor agree to
+  1e-12 of its maximum. Refuted if the card shows a residual above 1e-20: then the form is not
+  safe against the card compiler's contraction and the claim "on processors and on a card" falls.
+- K2 `k2_kicks` (kicks on): status 0, finite to t = 1, residual below 1e-20 (the kicks of this deck
+  have no homogeneous part).
+- K3 `k3_wave` (quartic table, 320 cycles) and `k3_mf` (two fields, field 2 a table): card minus
+  processor of <phi>, <Pi> (<phi2>, <Pi2>) within ten times the larger difference of two processor
+  realisations with `cfl_number` changed by 1e-12 either way (floor 1e-13 relative).
+- K4 `k4_jitter` (the J0 deck): the batch records status 3; a guard file with a reason (lockstep
+  or fields: the order of the two inside the cycle may differ on a card); the last history row
+  between t = 0.6 and 0.95; no fault.
+- K5 `k5_cic`: the refusal line of item B, no cycle run.
+Cost asked: 0.2 card-hours (six cases of seconds to a minute each).
