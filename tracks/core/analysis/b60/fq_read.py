@@ -38,8 +38,17 @@ for k, a in d.items():
     res[k] = {"r": a[:, 0].tolist(), "area": a[:, 1].tolist(), "hmean": a[:, 2].tolist(),
               "max_rel_area_vs_g32": float(np.max(np.abs(a[:, 1] / ref[:, 1] - 1))),
               "max_abs_hmean_vs_g32": float(np.max(np.abs(a[:, 2] - ref[:, 2])))}
+    # zero of the mean expansion (first sign change, linear in r) and its area mass
+    r, A, H = a[:, 0], a[:, 1], a[:, 2]
+    z = [i for i in range(len(H) - 1) if H[i] * H[i + 1] <= 0]
+    if z:
+        i = z[0]
+        f = H[i] / (H[i] - H[i + 1])
+        rz, Az = r[i] + f * (r[i + 1] - r[i]), A[i] + f * (A[i + 1] - A[i])
+        res[k]["zero_r"], res[k]["zero_mass"], res[k]["n_zero"] = float(rz), float(np.sqrt(Az / (16 * np.pi))), len(z)
     print(f"{k:28s} max|area/g32-1| {res[k]['max_rel_area_vs_g32']:.3e}  "
-          f"max|H-H_g32| {res[k]['max_abs_hmean_vs_g32']:.3e}")
+          f"max|H-H_g32| {res[k]['max_abs_hmean_vs_g32']:.3e}  zero r {res[k].get('zero_r', float('nan')):.4f} "
+          f"area mass {res[k].get('zero_mass', float('nan')):.4f} sign changes {res[k].get('n_zero', 0)}")
 json.dump(res, open(os.path.join(OUT, "fq_read.json"), "w"), indent=1)
 figstyle.use_style()
 fig, ax = plt.subplots(1, 2, figsize=(9.0, 3.6))
