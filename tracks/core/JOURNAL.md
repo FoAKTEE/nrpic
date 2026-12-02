@@ -4238,3 +4238,30 @@ executables.
   one another, the two-rank difference at the plotted floor; the left panel's tick labels are
   cut at the left edge (the script's layout, not a result). Several fields on ranks: not
   exercised (they stop).
+
+### Outcome K3P2 and KC second reading (06:10Z), runs core-20261202-054234-383dbc3 (K3P2) and core-20261202-060615-d1f48d2 (judgement; figure `fig_kc.png` looked at)
+
+- **K3P2 HOLDS**: exit 0, 64 cycles, 1380 s of processor time; dumps at t = 0 and
+  t = 1.5217089415825, equal to the card's second dump to the last printed digit (the last
+  step to 1.55 wrote no further dump).
+- **K1c, K1r, K2, K4c**: the numbers of the first reading again (same inputs).
+- **K3c FAILS as written.** Fields at equal times: t = 0 0.0 and 0.0; t = 1.5217 4.27e-9
+  (phi_1) and 1.00e-9 (phi_2) of their rms: held (bound 1e-6, expected 1e-8). Per-shell
+  Q errors: card minus processor at most **2.66e-4 (Q_1) and 6.84e-5 (Q_2) absolute**, against
+  the bound 1e-6 (expected below 1e-9): **failed**. The rms over all modes agrees (Q_1
+  6.5479e-7 card, 6.5478e-7 processor; Q_2 5.1148e-7 and 5.1148e-7). Figure, right panel: the
+  per-shell difference rises with |n| from 1e-11 (|n| = 1) through about 1e-9 (|n| = 4) and
+  crosses 1e-6 near |n| = 8 to 10; for |n| <= 6 it stays below about 1e-8; the per-shell errors
+  themselves there are 1e-5 to 5e-3 and look the same on both builds at this scale.
+- My expectation "below 1e-9 at every shell" was wrong by five orders at the top shells.
+  [JUDGEMENT, not tested] A plausible cause: the card and processor fields differ by about
+  4e-9 of the rms perturbation (as in K2, where the difference grows linearly in time), i.e.
+  rounding of the background-sized variables; spread over all wave vectors, such a
+  difference is a large fraction of the weak top shells. No run has tested this; it is not
+  named as the cause.
+
+**Release rule (decision 0063 item 2; written at 21:16Z batch 52 and in KC): a judged clause
+failed, so the first line of `RELEASE-v0.12.md` becomes HELD FOR RULING with the numbers, and
+the release stops here: no merge of `core/multi-field` into `core/nrpic`, no executables
+under `scratch/core/exe/core_nrpic_v12/`, no changelog section, no interface texts.** B12,
+Q12, MP12 (held) and the drafts stay on record for the session after the ruling.
