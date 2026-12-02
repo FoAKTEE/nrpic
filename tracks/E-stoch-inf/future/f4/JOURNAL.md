@@ -302,3 +302,27 @@ E-20261202-103351-2d96586). Figures read: fig_f4_paired, fig_f4_con, fig_f4_step
   a spike at the kink of 6.6e-11 (cfl 0.05) and 1.8e-11 (cfl 0.025, a hump at t = 2.3 before the kink). Whether
   the momentum term is mesh or kicks is open until the 64^3 member (P13c) is read; entry 7 called it a mesh term
   without a mesh test: that was a judgement, now to be tested.
+
+## Entry 12 (2026-12-02 12:45 UTC): P13 outcomes (64^3 member, run E-20261202-112149-a4a07f1; reading B E-20261202-121930-bd96bc7)
+
+S64_w02_c05 on the threaded processor build, 5 threads: exit 0, 3447 s, 3.4 s per cycle (7.8e4 zone-cycles per
+second), 181 MB of output. Figures read: fig_f4_paired, fig_f4_con (reading B).
+- P13a HELD: paired deviation at |n|^2 = 64 falls from 6.98e-3 (32^3) to 1.45e-4 (64^3), a factor 48; the new top
+  shell |n|^2 = 256 has 7.58e-3 (as the 32^3 top). |n|^2 = 9 to 49: 3.6e-6 to 1.8e-3 at 32^3, 9e-7 to 3.4e-5 at 64^3.
+- Found besides: the paired deviation of the three lowest shells is IDENTICAL on the two meshes (-2.83e-4, -9.96e-5,
+  +2.15e-4 at |n|^2 = 1, 2, 3, same dt): it is a time-integration term, not a mesh term, and (entries 6 and 7) it
+  depends on dt and on w with an alternating sign; it is the shell that crosses the window at the kink.
+- P13b HELD: lockstep against route 3 within 1.8e-7 at every shell (S32_w02_c025: 7.8e-8).
+- P13c: Hamiltonian part HELD exactly: the spike at the kink is 1.01e-11 on both meshes (a time-integration term).
+  Momentum part FAILED: <|M|/[M]> at t = 3 is 3.6e-3 against 4.1e-3 (not below a quarter), its peak 9.4e-3 at
+  t = 2.7 is higher than the 32^3 peak (4.1e-3), and at t = 5 it is 5.4e-4 against 2.8e-4. The comparison is not
+  like-for-like (the 64^3 member injects |n| <= 16, the 32^3 one |n| <= 8, so the later-crossing shells add their own
+  momentum residual), but it refutes entry 7's label "a mesh term": the momentum residual of 1e-3 to 1e-2 does not
+  fall with the mesh. Candidate [JUDGEMENT, untested]: the first-order kicks of K and A_ij (they are built at linear
+  order; their residual in the momentum constraint is not discretisation). A clean test is a 64^3 member with
+  noise_nmax2 = 64 (same modes as 32^3), not run here.
+- P13d FAILED as written: per-shell NR power, 64^3 against 32^3 on the common shells, differs by at most 1.4e-4 for
+  |n|^2 <= 16 and 8.4e-4 for |n|^2 <= 36, but 2.9e-3 at |n|^2 = 58 (the 32^3 mesh error there, which I under-predicted)
+  and 6.8e-3 at |n|^2 = 64 (inside its 1e-2).
+- Exact-formula leg at 64^3 (one seed, 214 shells): chi^2 39.6 for the 54 shells |n|^2 <= 64, one shell at 1.41 of
+  0.01 + 3/sqrt(M_n) (expected about 0.6 such shells among 214 at three sigma).
