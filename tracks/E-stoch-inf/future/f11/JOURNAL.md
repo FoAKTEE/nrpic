@@ -155,3 +155,10 @@ Predictions:
   sampling sd of the variance 10-25 per cent (entry 2 outcome), second-order statistics with the 0069 qualifier.
 Refuted: any flag, a late-slice map difference above 1e-2, a late correlation below 0.99, a drift of std above 1
 per cent between t* = 8 and 9.5, or a negative late skewness.
+
+Note (01:40 PST): run E-20261202-092623-b336d43 (the three 32^3 members in one 3-core submission) started at
+09:26:23Z while I believed it was still waiting for cores (its log had not yet shown the start); I killed its
+nrpic-run process by number at 09:29:06Z to resubmit the members one core each, which ended the members after
+162 s of processor time at t of about 2.9 (29-30 dumps each). Recorded as failed (exit -15), outputs kept, not
+used. The members are rerun one per submission (`inputs/one_<member>.list`). Lesson: look at
+`nrpic-run status`, not at the log tail, before stopping a submission.
