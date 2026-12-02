@@ -51,3 +51,49 @@ Predictions of the design calculation (script `scripts/design_numbers.py`, to be
 - D4. Survival of the first passage at the end of the box's noise interval, flat well from x = 1:
   S(DN) ~ (4/pi) exp(-pi^2 DN/(4 mu^2)). For S < 1e-3 at the end of the noise: mu^2 < 0.72 (32^3, DN =
   ln 8), 1.20 (128^3, ln 32), 1.43 (256^3, ln 64). So mu of about 1 fits 128^3 and 256^3.
+
+Outcome of entry 1 (run E-20261202-091135-4c05fc0, `results/design.json`, `fig/fig_design.png`, looked at):
+- D1 held: min over mu_rem of the larger P_zeta is 0.3851 at mu_rem^2 = 0.578 (exact 2/(3 sqrt3) =
+  0.3849 at 1/sqrt3 = 0.5774).
+- D3 held (numbers in design.json, candidates c_*): coasting 3.55 e-folds at eps_in = 1e-2, 0.86 at 1e-9.
+- D4 held within the rounding of my prediction: mu^2 for S < 1e-3 at the end of the noise is 0.717
+  (32^3), 0.956 (64^3), 1.195 (128^3), 1.435 (256^3); S(mu = 1) = 7.5e-3, 1.4e-3, 2.5e-4, 4.4e-5.
+- D2 is tested by the 32^3 run below (entry 3).
+
+## Entry 2 (2026-12-02 01:40 PST): tests of the one-patch reference, predictions
+
+Script `scripts/onepatch_tests.py` (module `scripts/onepatch.py`), 4e5 patches per white-noise case.
+- R-T1: the series PDF of P17 L552-555 integrates to 1 within 1e-4 and its first two moments equal
+  mu^2 x(1 - x/2) and (2 + x(x-2)) mu^2 <N>/3 within 1e-4 relative (x = 1 and 0.5, mu = 1).
+- R-T2: white-noise Monte Carlo, mu = 1, x = 1, dN = 1e-3: mean within 1 per cent of 0.5 (bias of the
+  step about +0.5 dN plus the bridge test's residual), variance within 3 per cent of 1/6, chi^2 of the
+  binned PDF below 1.5 per degree of freedom, tail rate (fit of ln S for 1e-4 < S < 1e-2) within 5 per
+  cent of pi^2/4 = 2.467 (the plan's F8-a). Refuted if any of the four fails.
+- R-T3: y_in = 0.5 (P21 set-up): tail rate within 5 per cent of 2.467 (P21 L641).
+- R-T4: tilt v = 0.5: tail rate within 5 per cent of the root of tan k0 = -2 D k0/v (D k0^2 + v^2/(4D));
+  mean within 1 per cent of 1/v - (D/v^2) e^(-v/D) (e^(v/D) - 1) = 1.135 (my derivation, DESIGN.md 3).
+- R-T5: free field, nmax2 = 1024 (the 128^3 mode set), s = 5: the exact lattice variance R2 at the end
+  equals the continuum (2/mu^2) ln 32 within 10 per cent (shell discreteness, window tails); the
+  gradient-free R1 differs from R2 by more than 10 per cent at sigma = 1 and by less than 2 per cent at
+  sigma = 0.1 (gradients at the coarse-graining scale scale as sigma^2).
+- R-T6: box-like R1 (sigma = 0.1, s = 5, nmax2 = 1024, deck potential beta = gamma = 1e-4 Mpl^-1, C2
+  edges of width Dphi/4) against the exact white-noise survival from x = 1: median within 10 per cent;
+  S within 20 per cent where S > 1e-2 and N < ln 32 - 0.5 (the window's slow start delays exits a
+  little: S_box-like >= S_exact early).
+
+Entry 2, addendum before the registered run (2026-12-02 02:00 PST). An unregistered dry run with 2e4
+patches (scratch/E-stoch-inf/tmp/f8_tests_dry, kept) showed three things before the registered run;
+recorded here as they happened:
+- My reference first lacked the initial slice of the box (the IR field W dphi at N*, 0.24 in Var x
+  from the |n| = 1 shell alone at sigma = 0.1, mu = 1); added to `box_like` and `linear_variances`.
+  With it, R1/R2 of the free field is 1.003 at sigma = 0.1 and 1.36-1.45 at sigma = 1 (R-T5 as
+  predicted in direction; the sigma = 1 gap is larger than I guessed).
+- R-T6 fails as written: the box-like survival is far slower than the white-noise one (S(2) = 0.12
+  against 0.009). Cause, named only as a hypothesis to be tested by T7: the frozen draws with s = 5
+  make the coarse-grained patch a smooth Gaussian process on scales below about 1/s = 0.2 e-folds,
+  and the box's first e-fold is carried by a handful of shells (|n|^2 <= 7), so the patch does not
+  diffuse like Brownian motion on the scale of a mu = 1 well; the variance itself is right
+  (box_like = R1 linear variance to 1 per cent at N = 0.5-3, checked by hand in the dry run).
+- New test T7 (prediction): the same box-like patches with s = 20 and s = 100 (same draws): the late
+  decay rate of S between N = 1.5 and 3 rises towards the white rate 2.47 as s grows: below 1.5 at
+  s = 5, above 1.5 at s = 100. Refuted if the rate does not increase with s.
