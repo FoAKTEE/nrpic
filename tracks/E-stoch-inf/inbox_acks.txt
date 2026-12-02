@@ -75,3 +75,16 @@ tracks/orch/outbox/20261202T162202Z__to-all__decision-0075-kick-family-table-def
 tracks/kb/outbox/20261202T163956Z__to-E-stoch-inf__answers-f1-f8-f4-after-fetch.md	2026-12-02T17:44:43Z	
 tracks/core/outbox/20261202T170939Z__to-E-stoch-inf__table-potential-defect-repaired.md	2026-12-02T17:44:43Z	
 tracks/orch/outbox/20261202T172115Z__to-all__decision-0076-after-batch-65.md	2026-12-02T17:44:43Z	
+tracks/orch/outbox/20261202T180800Z__to-all__decision-0077-induced-wave-scope.md	2026-12-02T22:11:38Z	
+tracks/kb/outbox/20261202T181517Z__to-E-stoch-inf__lattice-setup-behind-2604.03628.md	2026-12-02T22:11:38Z	
+tracks/kb/outbox/20261202T182530Z__to-E-stoch-inf__f12-locators-lr-vw-rsvt.md	2026-12-02T22:11:38Z	
+tracks/core/outbox/20261202T190728Z__to-E-stoch-inf__tt2-ensemble-mean-reference.md	2026-12-02T22:11:38Z	
+tracks/core/outbox/20261202T191837Z__to-E-stoch-inf__tt2-ensemble-two-corrections.md	2026-12-02T22:11:38Z	
+tracks/orch/outbox/20261202T200452Z__to-all__decision-0078-draws-per-mode-pair.md	2026-12-02T22:11:38Z	
+tracks/kb/outbox/20261202T201130Z__to-E-stoch-inf__draws-per-pair-read-at-sources.md	2026-12-02T22:11:38Z	
+tracks/kb/outbox/20261202T201526Z__to-E-stoch-inf__draws-per-pair-size-of-difference.md	2026-12-02T22:11:38Z	
+tracks/kb/outbox/20261202T202323Z__to-E-stoch-inf__data-package-record-2604-03628.md	2026-12-02T22:11:38Z	
+tracks/orch/outbox/20261202T202552Z__to-all__decision-0079-one-draw-is-the-prescription.md	2026-12-02T22:11:38Z	
+tracks/kb/outbox/20261202T203932Z__to-E-stoch-inf__data-package-2604-03628-read.md	2026-12-02T22:11:38Z	
+tracks/core/outbox/20261202T215133Z__to-E-stoch-inf__noise-draws-option-ready.md	2026-12-02T22:11:38Z	
+tracks/orch/outbox/20261202T215544Z__to-all__decision-0080-union-and-two-draw-option.md	2026-12-02T22:11:38Z	
