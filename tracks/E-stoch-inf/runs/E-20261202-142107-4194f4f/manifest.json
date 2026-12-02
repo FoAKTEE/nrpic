@@ -1,0 +1,114 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "E-20261202-142107-4194f4f",
+  "track": "E-stoch-inf",
+  "gate": "G2",
+  "kind": "production",
+  "purpose": "repro/seeds entry 2 prediction: Gaussian-field tail of the early USR widths from the shell power of the ten old seeds' dumps (8000 draws, bootstrap 20x800), before the fifty new seeds run",
+  "preregistered_in": "tracks/E-stoch-inf/repro/seeds/JOURNAL.md#entry-1",
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/E-stoch-inf/repro/seeds/scripts/grf_tail.py",
+    "--out",
+    "$NRPIC_RUN_DIR",
+    "--tag",
+    "10",
+    "--dirs",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-152621-a6d5ea6/U0",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-152621-a6d5ea6/U1",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-152621-a6d5ea6/U2",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-090231-ad63ace/U3",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-090231-ad63ace/U4",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-090231-ad63ace/U5",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-090231-ad63ace/U6",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-092220-3f13620/U7",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-094245-f5cf6c9/U8",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-094245-f5cf6c9/U9"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "4194f4f925386d80da8b88fb75c94cd957d498e5",
+    "branch": "track/E-stoch-inf",
+    "dirty": false,
+    "package": [
+      "tracks/E-stoch-inf/repro/seeds"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "30b62c0ad4bf7c533d17efccd0b0b7c20d8071dc",
+    "worktree": "wt/E-stoch-inf"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/E-stoch-inf/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/E-stoch-inf/repro/seeds/scripts/grf_tail.py",
+      "role": "argv",
+      "sha256": "a453b93248a056cd45949bd31d48d0dfa52186573fdda7d9166f3fdf9a13e586",
+      "bytes": 8276,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/E-stoch-inf/E-20261202-142107-4194f4f",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T14:21:08Z",
+  "started": null,
+  "ended": null,
+  "parents": [
+    "E-20261201-152621-a6d5ea6",
+    "E-20261202-090231-ad63ace",
+    "E-20261202-092220-3f13620",
+    "E-20261202-094245-f5cf6c9"
+  ],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 120.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 20.1792,
+    "gpu_hours_reserved": 0.5,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 2,
+    "runs": 633,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
