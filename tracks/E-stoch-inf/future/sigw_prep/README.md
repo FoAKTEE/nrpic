@@ -49,9 +49,9 @@ with U on the box and the joins and names 2506.11797 as the InflationEasy code p
 | IR slope (bound 4 of B:L111) | steepest after the dip 4.37 (Case I), 4.44 (large NG) at about 3 k_dip: above the bound and above my 4.2 (failed as written) | same |
 | Node spacing: halving h moves the peak | 1.2e-7 (Case I), 2.9e-7 (large NG) relative | same |
 | Release against repaired table build (`core_defects`) on the deck | <Pi> 3.8e-11 relative, <phi> 8.0e-13 (Case I); 2.3e-11 and 9.4e-13 (large NG) | same |
-| First order (odd part) against the realisation's own linear field, per shell | Case I F6 within 4.0e-3 on |n|^2 <= 56, kicked within 1.5e-3; large NG F6 within 1.09e-2, kicked within 2.47e-2 (bound 3e-2 on |n| <= 4); the top shells of F6 (just above the slice window) up to x 4.98 (Case I), x 4.3 (large NG). Large NG only: a k-independent offset of the low shells after the constant-roll stage, +7.5e-3 (F6), +1.8e-2 (kicked); its amplitude scaling: entry 6 | same |
-| Constraints | <|H|/[H]> <= 5.1e-7 in all; <|M|/[M]> peaks at the end-of-USR join: Case I 0.35 (F6), 0.040 (kicked); large NG 0.195 (F6), 0.034 (kicked); then 5e-4 to 4e-3 | same |
-| Even TT part | finite at every dump in all four pairs; above 10 x the odd part's TT leak on every lower-half shell for large NG, on 42 % (F6) and 27 % (kicked) of them for Case I (the leak wins above k ~ 8 code units); max TT power of gt at the last dump 1.2e-16, 1.9e-23 (Case I F6, kicked), 2.2e-14, 2.0e-13 (large NG); sizes not judged (no reference) | E-20261202-194634-8c4bd46 |
+| First order (odd part) against the realisation's own linear field, per shell | Case I F6 within 4.0e-3 on |n|^2 <= 56, kicked within 1.5e-3; large NG F6 within 1.09e-2, kicked within 2.47e-2 (bound 3e-2 on |n| <= 4); the top shells of F6 (just above the slice window) up to x 4.98 (Case I), x 4.3 (large NG). Large NG only: a k-independent offset of the low shells after the constant-roll stage, +7.5e-3 (F6), +1.8e-2 (kicked); at half amplitude 2.3e-3 and 4.7e-3 (full/half 3.2 and 3.8: nonlinear, amplitude squared, above an amplitude-independent 6e-4 and 3e-4); cause not diagnosed (entry 6) | same; half amplitude E-20261202-194934-2e3d68e read by E-20261202-200050-07d2dee |
+| Constraints | <|H|/[H]> <= 5.1e-7 in all; <|M|/[M]> peaks at the end-of-USR join: Case I 0.35 (F6), 0.040 (kicked); large NG 0.195 (F6), 0.034 (kicked); then 5e-4 to 4e-3. At half amplitude the F6 peak is the same 0.195 (a first-order violation), the kicked one halves (second order) | same |
+| Even TT part | finite at every dump in all six pairs; falls by 16.2 and 16.5 from full to half amplitude (second order);  above 10 x the odd part's TT leak on every lower-half shell for large NG, on 42 % (F6) and 27 % (kicked) of them for Case I (the leak wins above k ~ 8 code units); max TT power of gt at the last dump 1.2e-16, 1.9e-23 (Case I F6, kicked), 2.2e-14, 2.0e-13 (large NG); sizes not judged (no reference) | E-20261202-194634-8c4bd46 |
 
 Not done: the 64^3 processor pairs (decks written; about 2.6 h each on one core, 16 x a 32^3 member of 9.7 min);
 any comparison with core's second-order reference (it does not exist yet, decision 0077 step iii); the kicked twins
@@ -67,9 +67,9 @@ at 256^3; the delta-N map of the members (the end surface is proposed in CARDS.m
 | `scripts/run_list.sh` | processor members of a list (`label exe deck args`; exe `v12` release, `defects` repaired table build) |
 | `scripts/read_pairs.py` | sign-pair reader: R per wave vector from the odd part, paired ratio against the lockstep linear field, constraints, even TT part, homogeneous runs against eta(N), release against repaired build |
 | `scripts/figstyle.py` | copy of `python/nrpic/figstyle.py` |
-| `inputs/` | tables, mode files, decks, `decks.json`, member lists `proc32_caseI.list`, `proc32_largeNG.list` |
+| `inputs/` | tables, mode files, decks, `decks.json`, member lists `proc32_caseI.list`, `proc32_largeNG.list`, `proc32_largeNG_half.list` |
 | `results/reconstruct.json` | results of run E-20261202-185017-0407700 (copied) |
-| `results/read_pairs.json` | results of the final reading (entry 5) |
+| `results/read_pairs.json` | results of the corrected final reading, run E-20261202-200050-07d2dee (entries 5, 6) |
 | `fig/` | figures of the registered runs (copied), each looked at |
 | `CARDS.md` | the 256^3 card pairs: entries, cost, memory, disk, dump times, end surface, gate |
 
@@ -92,7 +92,9 @@ at 256^3; the delta-N map of the members (the end surface is proposed in CARDS.m
 | E-20261202-191809-5d19000 | first reading of the Case I members | completed |
 | E-20261202-192634-7ccfca8 | large-NG members at 32^3 (pairs F6 and kicked, backgrounds on release and repaired build) | completed |
 | E-20261202-194634-8c4bd46 | reading of the members of both rows (entry 5) | completed |
-| E-20261202-194934-2e3d68e | half-amplitude large-NG pairs (noise_mode_scale +-0.5; entry 5 H1) | entry 6 |
+| E-20261202-194934-2e3d68e | half-amplitude large-NG pairs (noise_mode_scale +-0.5; entry 5 H1) | completed |
+| E-20261202-195953-8818e1a | first reading with the half pairs: counted the amplitude twice in the linear reference (entry 6) | completed, superseded, not quoted |
+| E-20261202-200050-07d2dee | corrected reading of all six pairs and four backgrounds (`results/read_pairs.json`, `fig/fig_pairs.png`, `fig/fig_constraints.png`, `fig/fig_bg_runs.png`) | completed (the one quoted) |
 
 Debug passes that are not results (unregistered, in `scratch/E-stoch-inf/tmp/`): `sigw_smoke` (script check, entry 2),
 `sigw_deckcheck`, `sigw_deckcheck2` (three-cycle start-up checks of a Case I and a large-NG deck).

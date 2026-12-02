@@ -71,10 +71,13 @@ written but are NOT part of the approved 2.4 card-hours.
   follow eta(N) to 1.7e-5 (Case I) and 1.2e-3 (large NG, at its sharp joins) (runs E-20261202-184742-b4e0032,
   E-20261202-192634-7ccfca8, read by E-20261202-194634-8c4bd46; JOURNAL entries 4, 5).
 - The F6 form's momentum-constraint ratio <|M|/[M]> peaks at 0.35 (Case I) and 0.195 (large NG) at the end-of-USR
-  join, the kicked twins' at 0.04 and 0.03 (entry 2's bound 5e-2 failed for F6, not diagnosed). Whether it falls with
-  the mesh is not known: the 64^3 pairs (decks written) would say before cards are spent on 256^3.
+  join, the kicked twins' at 0.04 and 0.03 (entry 2's bound 5e-2 failed for F6). At half amplitude the F6 peak is
+  unchanged (a first-order violation, so not a nonlinear effect; its term not identified) and the kicked one halves
+  (run E-20261202-194934-2e3d68e, entry 6). Whether the F6 value falls with the mesh is not known: the 64^3 pairs
+  (decks written, about 2.5 h each on one core) would say before cards are spent on 256^3.
 - Large NG only: the first-order part of the low shells sits 0.75 % (F6) and 1.8 % (kicked) above the realisation's
-  linear field after the constant-roll stage; whether this scales with the amplitude squared: JOURNAL entry 6.
+  linear field after the constant-roll stage; it scales as the amplitude squared above an amplitude-independent 6e-4
+  and 3e-4 (entry 6): a nonlinear effect of this row that the 256^3 pairs will carry too; not diagnosed.
 
 ## 6. Gate before entering
 

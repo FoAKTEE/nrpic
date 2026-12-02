@@ -251,3 +251,26 @@ the same decks and seed, release v12; the reader scales the linear reference by 
   linear reference by 0.5" was wrong; the reader now applies no factor (`scripts/read_pairs.py`, docstring of
   `read_pair`). The full-amplitude numbers of that run are the same as those of run E-20261202-194634-8c4bd46.
 - The corrected reading is the next registered run; H1 and H2 are judged on it below.
+
+Outcomes, corrected reading run E-20261202-200050-07d2dee (`results/read_pairs.json`, `fig/fig_pairs.png`,
+`fig/fig_constraints.png`, `fig/fig_bg_runs.png`, looked at; six pairs, four backgrounds):
+
+| Prediction | Measured | Verdict |
+|---|---|---|
+| H1 the low-shell offset (signed mean of ratio - 1 over |n|^2 <= 56, last dump) at +-0.5 is 1/5 to 1/3 of the full value | F6: 7.474e-3 full, 2.332e-3 half, full/half 3.21; kicked: 1.798e-2 and 4.708e-3, full/half 3.82 | HOLDS for both (F6 near the edge). Fitting a + b s^2 to the two amplitudes: a = 6.2e-4, b = 6.9e-3 (F6); a = 2.8e-4, b = 1.77e-2 (kicked). The amplitude-independent part a is of the size of Case I's offset (2.7e-4, 2.8e-4) and of F6's offset at the second dump (7.56e-4 at both amplitudes); the rest is nonlinear (amplitude squared) |
+| H2 <Pi>_even departs from the homogeneous run by > 3e-3 at the last dump (large NG), < 1e-3 (Case I) | large NG: 3.8e-9 (F6), 1.0e-8 (kicked) at N = 5; but -1.35e-3 and -3.0e-3 at N = 1.54 (after the constant-roll stage), -3.4e-4 and -7.5e-4 at half amplitude (x 1/4); Case I: 2.8e-6, 3.1e-6 | FAILS for large NG (the box mean returns to the homogeneous trajectory by N = 3.3 while the offset stays); holds for Case I |
+
+Measured without a prediction (same run): (a) the odd power of the half pairs is 0.249 (F6) and 0.247 (kicked) of the
+full pairs' (median over shells, last dump); (b) the even TT power of gt falls by 16.2 (F6) and 16.5 (kicked) from
+full to half amplitude (fourth power: second order), the odd part's TT leak by 4.06 and 4.07 (second power: a leak of
+first order); (c) the F6 momentum-constraint ratio <|M|/[M]> peaks at 0.195 at both amplitudes (so the F6 violation
+is first order in the amplitude, not a nonlinear effect; which first-order term makes it, the slice's window
+momentum on the top shells or another, is not tested), while the kicked twin's peak halves with the amplitude
+(0.0335 to 0.0167: second order). Q1-Q3 of entry 2 hold for the half pairs as for the full ones (|n| <= 4 within
+3.3e-3 and 6.6e-3; even TT above 10 x odd TT on every lower-half shell).
+
+What the offset is remains undiagnosed: it is nonlinear in the amplitude, grows across the constant-roll stage of the
+large-NG row and is absent in Case I. Two readings fit and were not separated by a run that could fail: a third-order
+part of the odd field (the row's non-Gaussianity), or the second-order shift of the background during the
+constant-roll stage acting on the first-order modes. Core's second-order reference (step iii) or a delta-N reading of
+the pair (the map of `future/dn_pairs`) could separate them; neither is run here.
