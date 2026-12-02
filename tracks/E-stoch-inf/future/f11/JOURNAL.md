@@ -224,3 +224,40 @@ no dead cell in any variant):
   (paper A's undecided completion, A L814) moves the skewness by 0.15-0.2 at N_b = 4-6.
 - R3_P32b HELD: var(lin)/var(W R) - 1 = +0.002, +0.002, +0.003, +0.003; std(dN) 0.049, 0.143, 0.157 at N_b = 4, 5, 6
   (alpha^3), within a factor 2 of sigma = 1.
+
+## Entry 8 (2026-12-02 02:10 PST): the sign of R, the proper-time clock, and predictions for the paired comparison
+
+Outcome of entry 3 for P32L (run E-20261202-094141-276887a, reader with --linear-check; the first attempt
+E-20261202-094110-0b22ec3 failed: no deck in the member directory, now passed with --deck): on slices at the dump
+times (t* = 1.0308, 2.0126, 3.0434, 4.0252) psi = -R^NR cell by cell to rel rms 1.0e-4, 1.4e-4, 2.7e-5, 8.4e-6
+(corr 1.000000): HELD (my bar 1e-2). On the integer slices t* = 1..4 the same comparison gives 0.10, 0.030, 0.0096,
+2.3e-4, because the nearest dump is 0.03, 0.013, 0.043, 0.025 later and R still grows in USR: a time mismatch,
+not a reader error (I chose the integer slices before checking the dump times). No cell flagged; the threading
+term Lap E/3 is 1e-12 (eps1-suppressed). Box variance: std(psi) at N_b = 6 = 1.5836e-4 against the first-order
+sum over this box's own modes 1.5832e-4 (R3_P32L `WR`, 1054 modes): the lattice reproduces W R of its own draws.
+
+Sign (checked by hand on these files, not a registered number; the registered check is entry 8's paired run):
+corr(lattice psi, synthesised sum W R) = -0.99999998 at t* = 1..4. So dN = -R in the code's convention
+(scalar_field.md 7.3: d_t Pi += (Pi_b/H) I_R, i.e. R = +H delta phi/Pi_b in flat gauge). The R3 of run
+E-20261202-094046-5df468c used +R: its per-cell values belong to the mirrored box (all alpha_n -> -alpha_n). Its
+ensemble-type statements in entry 6 stand (the global sign is a symmetry of the Gaussian draws): the linear
+excess and the variances; the sample skewness of this box's linear field is +0.16, not -0.16, and the
+second-order parts quoted in entry 6 (+0.52, +0.24, +0.10 for alpha^3) are those of the mirrored box.
+`langevin_box.py` now multiplies every synthesised field by SIGN = -1 and adds the variant a3tau: the
+separate-universe limit of the lattice in paper A's variables (the lattice kicks a cell at its proper time tau
+with background coefficients at tau; in paper A's lapse equation that is alpha^3 [Pi_b(tau)/Pi_b(T)] xi(tau)/(H(tau)
+H(T)) with d tau/dT = alpha, instead of alpha^3 xi(T)/H(T)^2). Derivation in the script's docstring.
+A debugging execution of the new version on the P32a box (unregistered, `scratch/E-stoch-inf/tmp/f11_dbg_lgv2`)
+ran before this entry; I saw its std and skewness (a3tau skewness 0.20 against a3 0.27 at N_b = 6).
+
+Predictions for R3v2 (`lgv32.sh`, labels R3v2_*) and for `paired.py` on P32L, P32a, P32b (written before both):
+- R3v2_P32L: corr(lattice psi, R3 W R) >= 0.99999 and rel rms <= 1e-3 on t* = 1..4 (same background time on both
+  sides); lattice psi vs R3 lin: rel rms = rms(lin - W R)/rms(W R) of R3 within 0.01 (0.09, 0.14, 0.19, 0.21):
+  per cell, the lattice minus the linearised paper-A system is exactly the long-wavelength part D_k.
+- P32b (sigma = 0.1, full amplitude) against R3v2 a3tau: corr >= 0.999, rel rms <= 0.05 at N_b = 4, 5, 6; std ratio
+  within 2 per cent; |skewness difference| < 0.05. This is the test that the separate-universe limit of the
+  lattice is paper A's system with the proper-time clock where gradients are negligible.
+- P32a (sigma = 1) against R3v2 a3tau: corr >= 0.95 at N_b = 6, rel rms 0.1-0.4 (first order: 0.21), var(R3)/var
+  (lattice) between 1.2 and 1.7 (first order 1.45), |skewness difference| < 0.3 (new; second order, 0069).
+- Censoring: fewer than 1 per cent of cells 'none' at N_b = 6 in P32a and P32b (run to t = 6).
+Refuted: any bound above.

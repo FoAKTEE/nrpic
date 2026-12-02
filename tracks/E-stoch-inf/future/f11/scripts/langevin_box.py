@@ -24,7 +24,20 @@ initial slice, first order).  Variants: m = alpha^3 (paper A), m = 1 (A L875), a
 linearised system.  Time: code time t with dN_b = H dt (H = 1 within 1e-5).  Per cell
 |alpha| > 50 or non-finite stops the cell (counted, as repro/langevin).
 
-With --reader the per-cell lattice values of read_run.py (its .npz) are compared cell by cell.
+Sign: the code's mode R (scalar_field.md 7.3, kick d_t Pi += (Pi_b/H) I_R) is +H delta phi/Pi_b in
+flat gauge, so the uniform-field e-folds are dN = -R at first order; the lattice confirms it cell by
+cell (member P32L: corr(psi, sum W R) = -0.99999999, JOURNAL entry 3).  All synthesised fields are
+therefore multiplied by SIGN = -1 (D, its initial rate and the noise S), so that D is dN of the same
+box, not of its mirror image (the first version, run E-20261202-094046-5df468c, used +1: its per-cell
+values belong to the mirrored box; its ensemble statistics are unaffected by the global sign).
+
+Variant a3tau (the separate-universe limit of the lattice in paper A's variables): in geodesic
+slicing a cell is kicked at its proper time tau with the coefficients of the background at tau,
+d_tau Pi += (Pi_b/H)(tau) I_R(x, tau); mapped to the uniform-field label T (phi = phi_b(T), alpha =
+d tau/dT) this is paper A's lapse equation with alpha^3 and the noise
+    S_tau = [Pi_b(tau)/Pi_b(T)] xi(x, tau)/(H(tau) H(T)),   d tau/dT = alpha,
+instead of xi(x, T)/H(T)^2.  So lattice - a3tau isolates the long-wavelength approximation, and a3tau -
+a3 is the clock of the noise (a second-order completion term).
 Writes OUT/<label>.json, OUT/<label>.npz, OUT/fig_<label>.png (.pdf).
 """
 import argparse
@@ -105,12 +118,15 @@ shift = np.exp(1j * np.pi * nv.sum(1) / N)
 iz, iy, ix = nv[:, 2] % N, nv[:, 1] % N, nv[:, 0] % N
 
 
+SIGN = -1.0
+
+
 def synth(shell_vals):
-    """L^(-3/2) sum_hemi 2 Re[c_q alpha_n e^{ik.x}] on the grid, as a flat array [z, y, x]."""
+    """SIGN L^(-3/2) sum_hemi 2 Re[c_q alpha_n e^{ik.x}] on the grid, as a flat array [z, y, x]."""
     C = np.zeros((N, N, N), complex)
     np.add.at(C, (iz, iy, ix), shell_vals[sidx] * alpha_n * shift)
     f = np.fft.ifftn(C) * N ** 3
-    return (2.0 * np.real(f) / L ** 1.5).ravel()
+    return SIGN * (2.0 * np.real(f) / L ** 1.5).ravel()
 
 
 def bgq(t):
@@ -163,6 +179,8 @@ nst = int(round(a.tend / a.dt))
 t = 0.0
 Rm, dRm = R.copy(), dR.copy()
 xi_now = synth(source(0.0, Rm, dRm))
+XI = np.zeros((2 * nst + 1, X0.size), np.float32)      # noise on the grid t = j dt/2, for a3tau
+XI[0] = xi_now
 
 
 def lgv_rhs(name, D, al, S, e1, e2, H):
@@ -194,6 +212,8 @@ for i in range(nst + 1):
     dRn = dRm + a.dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
     xi_half = synth(source(t + 0.5 * a.dt, 0.5 * (Rm + Rn), 0.5 * (dRm + dRn)))
     xi_next = synth(source(t + a.dt, Rn, dRn))
+    XI[2 * i + 1] = xi_half
+    XI[2 * i + 2] = xi_next
     for k, v in variants.items():
         # RK4 in N_b with dN_b = H dt, S = xi/H^2 (per e-fold)
         def f(tt, D, al, xi):
@@ -215,6 +235,59 @@ for i in range(nst + 1):
     Rm, dRm = Rn, dRn
     xi_now = xi_next
     t += a.dt
+
+
+# ------------------------------------------------------------------ variant a3tau (second pass)
+tgrid = 0.5 * a.dt * np.arange(2 * nst + 1)
+BGG = np.array([bgq(tt) for tt in tgrid])           # H, eps1, eps2, a on the half-step grid
+PIB = np.array([CU.bg_at(tt)[1, 0] for tt in tgrid])
+
+
+def interp_grid(arr, tau):
+    """Linear interpolation of a grid quantity (1-d over time, or 2-d time x cell) at per-cell times."""
+    u = np.clip(tau / (0.5 * a.dt), 0.0, tgrid.size - 1.000001)
+    j = u.astype(int)
+    fr = u - j
+    if arr.ndim == 1:
+        return (1 - fr) * arr[j] + fr * arr[j + 1]
+    cells = np.arange(arr.shape[1])
+    return (1 - fr) * arr[j, cells] + fr * arr[j + 1, cells]
+
+
+D, al, tau = X0.copy(), 1 + X0d / (H0 * (1 - e10 / 3)), np.zeros(X0.size)
+dead_t = np.zeros(X0.size, bool)
+rec_t = {}
+t = 0.0
+for i in range(nst + 1):
+    for ts in tst:
+        if abs(t - ts) < 0.5 * a.dt:
+            rec_t[ts] = dict(D=np.where(dead_t, np.nan, D), al=np.where(dead_t, np.nan, al))
+    if i == nst:
+        break
+
+    def ft(jT, D_, al_, tau_):
+        H, e1, e2 = BGG[jT, 0], BGG[jT, 1], BGG[jT, 2]
+        Ht = interp_grid(BGG[:, 0], tau_)
+        S = interp_grid(PIB, tau_) / PIB[jT] * interp_grid(XI, tau_) / (Ht * H)
+        fa, s_ = drift(al_, e1, e2)
+        return H * s_, H * (fa + al_ ** 3 * S), al_
+    j0 = 2 * i
+    b1 = ft(j0, D, al, tau)
+    b2 = ft(j0 + 1, D + 0.5 * a.dt * b1[0], al + 0.5 * a.dt * b1[1], tau + 0.5 * a.dt * b1[2])
+    b3 = ft(j0 + 1, D + 0.5 * a.dt * b2[0], al + 0.5 * a.dt * b2[1], tau + 0.5 * a.dt * b2[2])
+    b4 = ft(j0 + 2, D + a.dt * b3[0], al + a.dt * b3[1], tau + a.dt * b3[2])
+    D = D + a.dt / 6 * (b1[0] + 2 * b2[0] + 2 * b3[0] + b4[0])
+    al = al + a.dt / 6 * (b1[1] + 2 * b2[1] + 2 * b3[1] + b4[1])
+    tau = tau + a.dt / 6 * (b1[2] + 2 * b2[2] + 2 * b3[2] + b4[2])
+    bad = ~np.isfinite(al) | (np.abs(al) > 50)
+    dead_t |= bad
+    al = np.where(dead_t, 1.0, al)
+    D = np.where(dead_t, 0.0, D)
+    t += a.dt
+rec["a3tau"] = rec_t
+variants["a3tau"] = None
+dead["a3tau"] = dead_t
+del XI
 
 
 def moments(x):
@@ -249,7 +322,7 @@ figstyle.use_style()
 fig = plt.figure(figsize=(8, 3.0))
 ax1 = fig.add_axes([0.08, 0.17, 0.4, 0.7])
 ax2 = fig.add_axes([0.58, 0.17, 0.4, 0.7])
-cols = {"a3": figstyle.PAL["red"], "m1": figstyle.PAL["blue"], "lin": "k"}
+cols = {"a3": figstyle.PAL["red"], "m1": figstyle.PAL["blue"], "lin": "k", "a3tau": figstyle.PAL["orange"] if "orange" in figstyle.PAL else "orange"}
 nb = [2 + ts for ts in tst]
 for k in variants:
     ax1.plot(nb, [res["slices"][f"{ts:g}"][k]["D"]["std"] for ts in tst], "o-", color=cols[k], label=k)
