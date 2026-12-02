@@ -114,3 +114,15 @@ shells, A3 Q = (1 + c^2)/(1/4 + c^2/16) = 7.69 on the mixed ones, A4 the solved 
   momentum split on super-Hubble shells of a USR run at 128^3 is of order one (0.77-1.83) and seed independent to
   1e-3. Decision 0069 does not apply here (first-order quantity).
 - Card-hours of the two entries together: 0.29 (requested 0.8).
+
+## entry-5 (2026-12-02 13:40 UTC, lead of E, batch 59): prediction for the F1-a3 pair at 256^3 (before entry)
+
+E-f1-mesh256s and E-f1-mesh256h (lists f1_mesh256s/h.list, deck usr256_s.athinput with dump_vars, release core-v0.12
+card build, nmax2 = 1024, the 128^3 member's modes and seed; 2 x 1.0 card-hours requested, about 7 GB each).
+Read with f1pair.py and f1pair_fig.py at the last dump, the same as entry 4.
+- (a) Both complete; five lean dumps each with phi, Pi, chi, K, gxx..gzz.
+- (b) Crossover shell |n|_x (the first face/generic shell, in |n|, whose Q falls below 8) moves outward by a factor
+  1.6 to 2.4 from 128^3 (about 11, entry 4 figure) to 256^3 if the low Q is the stencil's first-order leak (its symbol
+  falls with the mesh spacing); axis and diagonal classes stay at 16 within [14, 18] to |n| = 32.
+- (c) On the shells below both crossovers, Q at 256^3 equals Q at 128^3 within 0.5 (the induced part is resolved).
+Refuted by |n|_x moving by less than a factor 1.3 (the low Q would then not be the leak) or by (c) failing.
