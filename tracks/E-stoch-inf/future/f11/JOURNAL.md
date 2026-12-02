@@ -261,3 +261,18 @@ Predictions for R3v2 (`lgv32.sh`, labels R3v2_*) and for `paired.py` on P32L, P3
   (lattice) between 1.2 and 1.7 (first order 1.45), |skewness difference| < 0.3 (new; second order, 0069).
 - Censoring: fewer than 1 per cent of cells 'none' at N_b = 6 in P32a and P32b (run to t = 6).
 Refuted: any bound above.
+
+Outcome of entry 7 (run E-20261202-094013-25df2d9, `langevin_r2.json`, `fig_langevin_r2.png` looked at; 50 000
+paths, dead paths 0-13 of 50 000):
+- (a) HELD: std(dN) at N_b = 4, 5, 6 = 0.0637, 0.226, 0.279 (sigma = 1, N = 256) and 0.0504, 0.179, 0.226 (sigma =
+  0.1, N = 256), within 4 per cent of the 500-path debug values.
+- (b) HELD: var(linear)/var(W R) = 1.175, 1.284, 1.338, 1.378 (sigma = 1, N = 256) against linear_lw's 1.177, 1.281,
+  1.336, 1.372; 1.185, 1.283, 1.412, 1.445 at N = 32 (linear_lw 1.177, 1.282, 1.412, 1.445); sigma = 0.1: 0.997 to
+  1.014 against 1.0015 to 1.0033 (50 000-path sampling 0.6 per cent).
+- (c) HELD: std(R2)/std(R1) at N_b = 6 = 0.226/0.191 = 1.18 for sigma = 0.1, N = 256 (R1: tuned background,
+  Stratonovich Heun, results/langevin.json variant bg_tuned); 1.46 for sigma = 1.
+- Read off the run (new numbers): skewness of dN at N_b = 6, alpha^3: 0.14, 0.47, 0.56, 0.53 (sigma = 1, N = 32..256)
+  and 0.10, 0.31, 0.40, 0.40 (sigma = 0.1); R1 0.32. With the multiplier 1 (A L875): -0.02, -0.60, -1.04, -0.98
+  (sigma = 1) and -0.06, -0.54, -1.01, -0.90 (sigma = 0.1). The multiplier of the noise, which paper A leaves
+  undecided (A L814), moves the skewness of dN at N_b = 6 by about 1.4 in the bands of 128 and 256 cells; band and
+  window move it by 0.1-0.2. Any F11-b statement of skewness carries this bracket (decision 0069).
