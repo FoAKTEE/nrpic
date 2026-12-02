@@ -2390,7 +2390,7 @@ B to 1 per cent while |H| on B is 2.4-3.1 times A's (CT, 10:01Z).
   (restart files 1.11 GB of mesh plus 9.5 MB of particles each, about 67 GB for 60 files, below the
   0.3 TB bound; the cause tests at 50-150 M may read them).
 
-## 2026-12-02T12:38Z  batch 63: G3A-60-s3 (q0135) closed and read: Q60S3 holds; F1's unstable side on mesh A in three seeds
+## 2026-12-02T12:32Z  batch 63: G3A-60-s3 (q0135) closed and read: Q60S3 holds; F1's unstable side on mesh A in three seeds
 
 q0135 (run C-20261202-062548-73b597c) closed at 12:29Z: 216 outputs checksummed (74.0 GB), 1.8192
 card-hours over three jobs (chain DONE at tlim 600 M, events.log). Reader g3a_read.py, run
@@ -2411,7 +2411,7 @@ on ntheta 33, lmax 32 rises to 1.000 and stays flat to 598 M, on top of seed 2's
   stable side in two (0.56 seeds 1, 2; seed 3 of 0.56 not run). The bracket on A stays (0.56, 0.60);
   q0135 does not move it.
 
-## 2026-12-02T12:38Z  batch 63: predictions OF60S3 (offline horizon at 330 M) and MR (core's record of the mass on spheres against my shells)
+## 2026-12-02T12:32Z  batch 63: predictions OF60S3 (offline horizon at 330 M) and MR (core's record of the mass on spheres against my shells)
 
 Script longruns/scripts/mr63.sh (one registered processor run, six cores). Seen before writing:
 the in-run search at 330 M (ntheta 33, lmax 32) gives 1.000315, residual median 0.048; core found
