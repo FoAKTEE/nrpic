@@ -458,6 +458,13 @@ class ScalarField {
   void Kick2Setup();
   void Kick2Lines(const int dir, const bool inverse, const int cs, const int cd);
   void Kick2Apply();
+  // further members of the family (scalar_field_kick2_family.cpp; values k | pi | flow |
+  // time of noise_kick_consistent; true is k, whose arithmetic is untouched)
+  int k2_member = 0;                      // 0 k, 1 pi, 2 flow, 3 time
+  DvceArray5D<Real> k2_dnoise;            // member time: d/dt of the kick fields (as u_noise)
+  bool Kick2Member(ParameterInput *pin);
+  void Kick2FamilyLoad();
+  void Kick2TimeDerivative();
 
   // ---- several fields (scalar_field_multi.cpp); nothing of this is used, and no
   // parameter of it is read, unless <scalar_field> nfields > 1.  Layout of u0: (phi_1,

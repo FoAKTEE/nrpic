@@ -227,3 +227,75 @@ one more synthesis with the differenced shell factors into a second field array,
 noise_level = 0 only (at level 1 the background is the box mean, not part of y). Hooks in
 shared files: `scalar_field_kick2.cpp` (the value parser in `Kick2Init`, the branch around
 kernel (1)), `scalar_field.hpp` (declarations), `CMakeLists.txt` (one line).
+
+## Entry 2 (06:25 to 06:45 PST): source, a first finding of the smoke tests, PREDICTIONS of the member tests
+
+Source: `athenak/src/scalar_field/scalar_field_kick2_family.cpp` (new: `Kick2Member`, the
+value of the option; `Kick2FamilyLoad`, step (1) of `Kick2Apply` for the members pi, flow,
+time; `Kick2TimeDerivative`). Hooks: `scalar_field_kick2.cpp` (the call of `Kick2Member` in
+place of `GetBoolean` in `Kick2Init`; the branch `if (k2_member != 0) { Kick2FamilyLoad(); }
+else { <the existing kernel, untouched> }`), `scalar_field.hpp` (seven lines after the
+declarations of the option), `CMakeLists.txt` (one line). A report line of its own for the
+members (`rms f`, `rms d(sPi)/dt`) before the existing one.
+
+Unregistered smoke tests in `scratch/core/tmp/kf_smoke/` (four cycles, both sectors, each
+member): all run. FINDING, not predicted: with the member `time` as planned in 1.4 (dN of a
+cell against the lockstep background, dN = (2/p) ln chi - ln a_b) the correction cK was 9.3e-11
+in the first stage and 8.1e-8, 3.5e-9 in the next two (member k: 1.1e-10, 3.5e-11, 6.8e-11). A
+diagnostic line showed rms dN = 4.8e-7 in the first stage of every step and 3.7e-3, 1.3e-4,
+1.0e-3 in the others: at an intermediate stage of the low-storage Runge-Kutta scheme ln a of
+the lockstep data (integrated as ln a) and of the mesh (integrated as chi) differ by O((H
+dt)^2) = 2e-3, uniformly, four orders above the first-order dN. Changed before any registered
+run: dN and the expansion rate of a cell are taken against the box means of the SAME stage
+(`MeshMeans`), which differ from the background at second order, so f changes at third; cK of
+`time` is then 9.3e-11, 4.3e-11, 5.2e-11, of the size of member k's in every stage.
+[VERIFIED in the smoke runs; they are not registered and no number of them is used below.]
+
+Predictions (scripts `tracks/core/analysis/kick_family/kf_runs.py`, `kf_read.py`,
+`kf_dsdt.py`; 32^3, the deck and mode files of the kick-order2 tests; "k" is the value
+`true`):
+
+- U1, the time derivative of the kick (run S_time_P, a dump with I_R at every cycle): the rms
+  of d(sPi)/dt that the code reports at t = 2 dt over the rms of the five-point difference
+  of fpi I_R of the dumps of cycles 0 to 4 is within 2e-3 of 1 (truncation of the five-point
+  formula (s H dt)^4/30 = 1e-4 with sharpness s = 5; of the three-point one 1e-2). Refuted
+  (the derivative is wrong) outside [0.98, 1.02].
+- B1, bytes of the existing member: B_true_P has every field of all 13 dumps identical to
+  B_old_P (the executable of core/kick-order2, `core_kick-order2b/athena_cpu`), and B_k_P to
+  B_true_P. If not: the branch changed the compiled arithmetic of the existing kernel and the
+  hook has to be restructured.
+- B2, restart: RB_<m> (continued from the restart file of t = 0.5) writes the dumps of RA_<m>
+  value for value, m = pi, flow, time (no member has a state: the time derivative comes from
+  the lockstep data, which the restart file holds).
+- B3, MeshBlocks: M8_<m> (eight blocks of 16^3) against RA_<m>: every field identical for pi
+  and flow; for time NOT identical, because its box means are sums in another order: largest
+  difference of any field below 1e-11.
+- C1, the constraints: (a) the rms of the even M_a without its box mean of every member is
+  within [0.8, 1.25] of member k's at every dump from t = 0.5, and against the pair without
+  the option at most 0.25 at t = 0.54 and 0.1 from t = 1.0 (Q12: 0.219, 0.029); (b) the box
+  mean of the even M_a is the same in every member and without the option to three digits;
+  (c) the rms of the even H without its mean is within [0.8, 1.25] of member k's from t = 0.5.
+  Refuted: a member with twice member k's even M_a or H at a dump from t = 0.5, or a box mean
+  off by more than 1 per cent. (d) Scalar pairs S_<m> against the source-free propagation of
+  their slice residual (`k2_scalar.py`, as Q5), without box mean: correlation >= 0.95 and rms
+  ratio in [0.85, 1.15] at 0.1 <= t <= 1.0 for pi, flow, time. (e) Tensor sector alone, T_pi_P
+  (`k2_tensor.py --no-kicks --demean`, as Q1): correlation >= 0.95, ratio in [0.85, 1.15] at
+  t = 0.54 and 1.03.
+- C2, first order: the odd parts of phi, Pi and gt_xy of every member equal member k's within
+  1e-8, those of K and chi within 1e-7 (Q5: K at 1.3e-8, the rounding of K = -3).
+- C3, transverse-traceless second order: the TT part of (even gt_ij of the member - even
+  gt_ij of k) is at most 1e-3 of the TT part of the even gt_ij (rounding; Q3: 0.9e-4 to
+  1.9e-4), while the whole difference of the even gt_ij is at least ten times its TT part.
+- C4, second-order scalars against member k, rms(even X_m - even X_k)/rms(even X_k) at
+  t = 0.98: pi: K above 0.5 (k carries all of cK, pi none), phi and Pi above 0.05; time: phi,
+  K and chi between 1e-4 and 1, each below pi's; flow: 0.03 to 0.13 of pi's value for K (lambda
+  = d/(d + 3) = 0.063 at the start of this deck, where the smoke run had cK(flow)/cK(k) =
+  0.937). Tensor sector alone: T_time equals T_true within 1e-9 in even K (the scalar kick is
+  off, so sPi = 0 and f = 0); T_pi has an even K of the size of the run without the option
+  (below 0.3 of member k's at t = 0.54, where Q4 had a factor 13) and an even Pi that member k
+  does not have (more than ten times k's).
+- C5, box means against the pair without the option (reported; loose prediction): the mean
+  of Pi moves in pi by more than ten times what it moves in k; the mean of K moves in k and
+  less than a third of that in pi.
+- R1, regression: 75 of 75 items identical with `.work/build_cpu_v12` (option absent: nothing
+  of the new file runs).

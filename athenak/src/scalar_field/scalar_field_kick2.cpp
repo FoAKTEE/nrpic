@@ -113,7 +113,7 @@ void ScalarField::Kick2Init(ParameterInput *pin) {
   kick2_on = false;
   kick2_ready = false;
   if (!pin->DoesParameterExist("scalar_field", "noise_kick_consistent")) return;
-  if (!pin->GetBoolean("scalar_field", "noise_kick_consistent")) return;
+  if (!Kick2Member(pin)) return;   // true | k | pi | flow | time (.._kick2_family.cpp)
   Mesh *pm = pmy_pack->pmesh;
   if (nopt.model != kNoiseMS) {
     Kick2Fatal("<scalar_field> noise_kick_consistent = true needs noise = "
@@ -336,6 +336,9 @@ void ScalarField::Kick2Apply() {
   const Real psipow = 4.0/pz4c->opt.chi_psi_power;
 
   // (1) physical metric and increment of K_ab of every cell; cK is local
+  if (k2_member != 0) {
+    Kick2FamilyLoad();   // members pi, flow, time (scalar_field_kick2_family.cpp)
+  } else {
   par_for("sf_kick2_load", DevExeSpace(), 0, nmb1, ks, ke, js, je, is, ie,
   KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
     const int gi = off(m,0) + i - is, gj = off(m,1) + j - js, gk = off(m,2) + k - ks;
@@ -415,6 +418,7 @@ void ScalarField::Kick2Apply() {
     w(K2_PHI,gk,gj,gi) = sf0(m,I_SF_PHI,k,j,i);
     w(K2_SPI,gk,gj,gi) = spi;
   });
+  }
 
   // (2) minus the momentum operator of the diagnostic applied to the increment
   Real c1 = 0.5, c2 = 0.0, c3 = 0.0;
