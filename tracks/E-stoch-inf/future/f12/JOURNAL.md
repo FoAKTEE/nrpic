@@ -173,3 +173,30 @@ the even part had the same name (s2) as the kinetic estimate's rate inside the t
 even part was divided by a field and alternated between 1e-11 and 1e6. Fixed in `f12ana.py` (renamed `sc2`); the
 earlier analysis A (E-20261202-094237-c2a5f8d) used the code before the scale option existed and is not affected. The
 run stays on record as superseded; the analysis is repeated with the fixed script (entry 6).
+
+## Entry 6 (2026-12-02 02:27 PST): outcomes of list C32 and analysis C
+
+Runs: SPQ32s100, SPQ32s200 (E-20261202-100956-86439a9, 300.6 s and 303.6 s); analysis E-20261202-102117-7896b9e
+(`fig_pair_32s100`, `fig_pair_32s1`, `fig_cmp_s1_vs_s100` looked at). The mirror runs at -100 were not made: by the
+chi -> -chi symmetry zeta(-s) = zeta(s) bitwise (shown at s = 1), so the even part is zeta(s) - zeta(0). Every number
+below is per unit s^2 and is the first-order kick's (decision 0069).
+- (a) HELD: even(200)/even(100) = 4.0000 at every dump; the three-term model leaves 4e-5 to 4e-4 of 4 even.
+- (b) HELD: the s = 1 even part and even(100)/1e4 differ by 44 per cent rms (correlation 0.896); by band of |n| the
+  correlation is 0.996 (|n| <= 4), 0.976 (4-8), 0.856 (8-12), 0.46 (12-16): the s = 1 number is right on long
+  wavelengths and rounding-dominated near the grid scale, which is why its scale-2 test failed.
+- The spectator's second-order effect on zeta at the last dump (t = 5.5, N = 5.4): rms 3.28e-13 per unit s^2 at
+  scale 1, i.e. 1.8e-8 of rms zeta (1.82e-5). The separate-universe estimate E1 (coherent bound of entry 3: 3.7e-12;
+  the per-cell time integral: rms 1.48e-12) is 4.5 times larger and of the opposite sign.
+- (c) as written (entry 4): negative correlation with the kinetic estimate E2 below -0.5 and slope in [-1, -0.05]:
+  HELD on cells (corr -0.68, slope -0.15) and on the band |n| <= 4 (corr -0.60, slope -0.11).
+- Addendum hypotheses: (c2) corr with E2 below -0.5 on |n| <= 4: HELD (-0.60). (c1) positive with G above +0.5 AND
+  weak with E2: FAILED AS WRITTEN (corr with G +0.55, but with E2 -0.60, not weak). Neither the Z4c-K reading alone
+  nor the Raychaudhuri reading alone accounts for both signs; kinetic and gradient energies of the same field are
+  themselves correlated, so a two-variable fit would be needed to separate them [not done]. Cause not named.
+- What is established [VERIFIED, 32^3 only]: the spectator moves zeta at exactly second order (4.0000 on doubling),
+  by 1.8e-8 of zeta per unit s^2 on paper B's quadratic deck, anticorrelated with its own kinetic energy, and the
+  energy-density (separate-universe) estimate gets neither its size nor its sign. [JUDGEMENT] On this code the
+  first-order kick adds the spectator's energy without a Khat kick, so the second-order Hamiltonian constraint is
+  violated by exactly that energy (decision 0069); the number is the first-order formalism's and may change by order
+  one under a second-order completion. Not converged in the mesh: one mesh only (the 64^3 and 128^3 legs are card
+  entry C3).
