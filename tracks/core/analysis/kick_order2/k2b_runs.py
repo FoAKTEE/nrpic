@@ -9,7 +9,8 @@ Every case is the tensor deck of k2_runs.py (Track E's inflection deck, 32^3, nm
 scalar kicks off unless said) with overrides; "k2" cases use the deck with
 noise_kick_consistent = true, "plain" cases the deck without it. Executables: NEW = the
 processor build of the merged branch (K2_EXE overrides), V12 = release core-v0.12.
-A case "RSB" continues the restart file of RSA at t = 0.5 (RSA must have run).
+A case "RSB" continues the restart file usr.00001.rst of RSA (t = 0.5; RSA must have run;
+its directory in K2_RSA_DIR, default <out>/RSA).
 """
 import argparse
 import concurrent.futures
@@ -110,9 +111,10 @@ def run(name, out):
     env = dict(os.environ, OMP_NUM_THREADS="1")
     if name == "RSB":
         # the restart file of RSA written at t = 0.5 (the first of output1)
-        rst = sorted(glob.glob(os.path.join(out, "RSA", "*.00001.rst")))
+        rsa = os.environ.get("K2_RSA_DIR", os.path.join(out, "RSA"))
+        rst = sorted(glob.glob(os.path.join(rsa, "*.00001.rst")))
         if not rst:
-            rst = sorted(glob.glob(os.path.join(out, "RSA", "rst", "*.00001.rst")))
+            rst = sorted(glob.glob(os.path.join(rsa, "rst", "*.00001.rst")))
         exe = os.path.abspath(NEW)
         cmd = [exe, "-r", rst[0], "-d", rundir]
         argl = cmd[1:]
