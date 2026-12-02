@@ -50,3 +50,7 @@ tracks/core/outbox/20261201T164641Z__to-C-sidm__finder-grid-answer.md	2026-12-02
 tracks/orch/outbox/20261201T210302Z__to-all__release-core-v0.11.md	2026-12-02T05:43:57Z	
 tracks/orch/outbox/20261201T210544Z__to-all__decision-0063-release-v011-stands-disk.md	2026-12-02T05:43:57Z	
 tracks/orch/outbox/20261201T230133Z__to-all__decision-0064-g2t-cards-disk.md	2026-12-02T05:43:57Z	
+tracks/core/outbox/20261202T065602Z__to-C-sidm__finder-or-mesh-closed-smoothing-item.md	2026-12-02T09:26:57Z	
+tracks/orch/outbox/20261202T071248Z__to-all__decision-0069-second-order-c-f-a-disk.md	2026-12-02T09:26:57Z	
+tracks/orch/outbox/20261202T074600Z__to-all__release-core-v0.12.md	2026-12-02T09:26:57Z	
+tracks/orch/outbox/20261202T081916Z__to-all__decision-0070-v012-keep-rst-through-queue.md	2026-12-02T09:26:57Z	
