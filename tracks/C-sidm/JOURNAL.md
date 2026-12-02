@@ -2098,3 +2098,30 @@ does, F1 fails on mesh B as written.
   as written; the review's decision on the bracket per mesh.
 - card-hours: none started in this session; closed this session 5.33 (0.94 + 1.83 + 2.56); G3 used
   19.48 of 80, reserved 9.83.
+
+## 2026-12-02T09:24Z  batch 60: prediction Q52B before the 0.52 member on mesh B (decision 0069 item 3)
+
+Seen before writing this entry (not predicted): G3M16-60 (q0117, mesh B) marker t_c = 179.96 M
+(A: 224.79 M); G3M16-56 (q0132, mesh B, ended at 800 M, being closed now) shows a found horizon from
+268 M in its status file (not yet read with the reader). On mesh A the 0.52 member (G3A-52,
+C-20261127-150913-51d43ec) held 600 M with block means in [-0.0091, +0.0130] (G3A.2).
+Deck `longruns/inputs/G3M16_tmb01_Z0p5200_N1e6_s1_kin.athinput` (make_decks_g3d.py --only-b52 with
+the --why text of the batch-46 decks; --check of the five batch-46 decks: same). It differs from
+G3M16-56 only in the model (particle file, table of tmb01_Z0p5200, seed run C-20261128-020723-f3d27b8)
+and its name (diff read): mesh B (cells of M/16 inside 1.95 M), tlim 800 M, finder ntheta 33, lmax 32
+every 2 M, release card build core-v0.10 (the series' build; a comparison never mixes releases).
+- Q52B (about 60 per cent [JUDGEMENT]): stable to 800 M on mesh B: no found search, alpha_min > 0.3,
+  20 M block means of alpha_c - alpha_c(0) within [-0.04, +0.04]. Reasons: 0.52 lies below the
+  binding-energy maximum 0.5404 of the family (a turning-point argument places the onset there in
+  the continuum); on B the collapse is later at lower Z (0.60: 180 M, 0.56: about 260 M), and
+  t ~ (Z - Z_c)^(-1/2) through those two times gives Z_c near 0.53 [JUDGEMENT, crude: it ignores the
+  kick's own amplitude and the same rule fails on A]. Refuted: a found search or alpha_min below 0.3
+  before 800 M; then the threshold on B lies below 0.52, the bracket on B is not located, and the
+  meshes A (0.56, 0.60) and B (<0.52) do not overlap.
+- Q52B.2 if it collapses: marker t_c later than 300 M (later than 0.56 on B). Refuted: t_c < 300 M.
+Cost: 0.56 on B ran 83 M per 50-min segment before its collapse (events.log of
+C-20261201-175551-8a611f0); a stable member keeps 1e6 particles: about 10 segments, 8.5 card-hours;
+requested 10. Chain longer than four card-hours: priority 5, KEEP_RST 3 with every third restart file
+number 0 to 90 named (about 30 M apart at a 10 M cadence plus one file per wall-clock stop), so that
+offline scans and horizon searches can be made at any time to within 30 M after the run (about 43 GB
+kept instead of about 112 GB).

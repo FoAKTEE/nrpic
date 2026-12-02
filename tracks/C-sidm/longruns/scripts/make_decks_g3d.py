@@ -20,6 +20,11 @@ particle file and table of the registered seed run SEEDRUN (make_ic_seeds.py --m
 and set <job> rng_seed = k.
 
     python3 make_decks_g3d.py --lmax L --seedrun56 RUNID --seedrun60 RUNID [--check]
+    python3 make_decks_g3d.py --lmax 32 --only-b52 [--check]
+
+Batch 60 (decision 0069 item 3, the 0.52 member on mesh B approved): --only-b52 writes only
+G3M16_tmb01_Z0p5200_N1e6_s1_kin, built from G3A_tmb01_Z0p5200_N1e6_s1_kin (step 1a, make_decks_g3a.py)
+exactly as G3M16-56 is built from G3A-56 (refined_region3, cadences doubled, tlim 800 M, finder grid).
 """
 import argparse
 import os
@@ -31,7 +36,8 @@ from make_decks_g3c import CADENCE, REGION2, REGION3, sub1  # noqa: E402
 
 INP = os.path.normpath(os.path.join(HERE, "..", "inputs"))
 SCR = "/data/haiyangw/nrpic/scratch/C-sidm"
-SRC = {"0p5600": "G3A_tmb01_Z0p5600_N1e6_s1_kin.athinput",
+SRC = {"0p5200": "G3A_tmb01_Z0p5200_N1e6_s1_kin.athinput",
+       "0p5600": "G3A_tmb01_Z0p5600_N1e6_s1_kin.athinput",
        "0p6000": "G3A_tmb01_Z0p6000_N1e6_s1_kin.athinput"}
 SEED1 = {"0p5600": "C-20261128-020724-14139b1", "0p6000": "C-20261128-020724-3fb58bb"}
 EVERY = 2.0
@@ -52,9 +58,9 @@ def head(name, what):
             "# Do not edit by hand.\n")
 
 
-def deck_b56(lmax, why):
-    name = "G3M16_tmb01_Z0p5600_N1e6_s1_kin"
-    t = open(os.path.join(INP, SRC["0p5600"])).read()
+def deck_b56(lmax, why, z="0p5600"):
+    name = f"G3M16_tmb01_Z{z}_N1e6_s1_kin"
+    t = open(os.path.join(INP, SRC[z])).read()
     t = sub1(t, REGION2, REGION2 + REGION3)
     for key, val in CADENCE:
         if "find_every" in key:
@@ -63,9 +69,12 @@ def deck_b56(lmax, why):
         t = sub1(t, f"{key}{val}", f"{key}{int(val * 2)}")
     t = t.replace("at dt = M/32", "at dt = M/64")
     t = sub1(t, "tlim             = 600", "tlim             = 800")
-    t = sub1(t, "problem          = F21 b = 0.1 thermal core G3A_tmb01_Z0p5600_N1e6_s1_kin",
+    t = sub1(t, f"problem          = F21 b = 0.1 thermal core G3A_tmb01_Z{z}_N1e6_s1_kin",
              f"problem          = F21 b = 0.1 thermal core {name}")
     t = finder_grid(t, lmax, why, EVERY, 64)
+    if z != "0p5600":  # batch 60 (decision 0069 item 3): the same construction for another member
+        return name, head(name, f"the deck of G3A_tmb01_Z{z}_N1e6_s1_kin on mesh B (cells of M/16 inside 1.95 M), "
+                                f"cadences doubled, tlim 800 M, finder grid lmax {lmax}") + t
     return name, head(name, "the deck of G3A-56 on mesh B (cells of M/16 inside 1.95 M), cadences doubled, "
                             f"tlim 800 M, finder grid lmax {lmax}") + t
 
@@ -89,17 +98,23 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--lmax", type=int, required=True)
     ap.add_argument("--why", default="grid found converged offline, batch 46")
-    ap.add_argument("--seedrun56", required=True)
-    ap.add_argument("--seedrun60", required=True)
+    ap.add_argument("--seedrun56")
+    ap.add_argument("--seedrun60")
+    ap.add_argument("--only-b52", action="store_true", help="write only the 0.52 deck on mesh B (batch 60)")
     ap.add_argument("--find-every-m", type=float, default=2.0, help="finder cadence in M (1 in step 1a)")
     ap.add_argument("--check", action="store_true", help="compare with the committed decks, write nothing")
     a = ap.parse_args()
     global EVERY
     EVERY = a.find_every_m
-    decks = [deck_b56(a.lmax, a.why)]
-    for z, run in (("0p5600", a.seedrun56), ("0p6000", a.seedrun60)):
-        for k in (2, 3):
-            decks.append(deck_seed(z, k, run, a.lmax, a.why))
+    if a.only_b52:
+        decks = [deck_b56(a.lmax, a.why, z="0p5200")]
+    else:
+        if not (a.seedrun56 and a.seedrun60):
+            ap.error("--seedrun56 and --seedrun60 are required without --only-b52")
+        decks = [deck_b56(a.lmax, a.why)]
+        for z, run in (("0p5600", a.seedrun56), ("0p6000", a.seedrun60)):
+            for k in (2, 3):
+                decks.append(deck_seed(z, k, run, a.lmax, a.why))
     bad = 0
     for name, text in decks:
         path = os.path.join(INP, name + ".athinput")
