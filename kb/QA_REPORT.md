@@ -1,16 +1,16 @@
 # Quality report of the knowledge base (brief 12.9)
 
-Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T10:59:19Z from `/data/haiyangw/nrpic/kb-data/db/kb.sqlite` (db/current: `kb-20261202-20e36ad.sqlite`). Ids, counts and our own wording only; no paper text.
+Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T12:35:43Z from `/data/haiyangw/nrpic/kb-data/db/kb.sqlite` (db/current: `kb-20261202-4b450e2.sqlite`). Ids, counts and our own wording only; no paper text.
 
 ## C1. Counts against the manifests
 
-- Manifest: 768 arXiv ids (brief section 17: 684; additions of decision 0016 item 6: 84); downloads by status: ok 767, problem 1.
-- Ingested: 768 of 768 manifest ids; 3 extras; 771 papers in all. Not ingested: none.
+- Manifest: 771 arXiv ids (brief section 17: 684; additions of decision 0016 item 6: 87); downloads by status: ok 770, problem 1.
+- Ingested: 771 of 771 manifest ids; 0 extras; 771 papers in all. Not ingested: none.
 - Priority 3: 47 of 47 ingested, 45 with status ok.
-- Priority 2: 211 of 211 ingested, 202 with status ok.
+- Priority 2: 214 of 214 ingested, 205 with status ok.
 - Priority 1: 510 of 510 ingested, 494 with status ok.
 - Missing or failed downloads: none.
-- Parse success rate: 741 of 768 with status ok, 96.5 %; strict (an ok paper that cites but has no bibliography entry counts as failed): 741, 96.5 %. Bar 95.0 %: met.
+- Parse success rate: 744 of 771 with status ok, 96.5 %; strict (an ok paper that cites but has no bibliography entry counts as failed): 744, 96.5 %. Bar 95.0 %: met.
 - Verdict: counts agree.
 
 ## C2. Abstract and at least one section for every paper
@@ -211,12 +211,12 @@ Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T10:59:19Z from `/data
 
 ## C9. The claims layer (K8)
 
-- 1007 claims on 150 papers; labels: abstract 10, background 8, fulltext 730, judgement 93, refuted 130, to_verify 36; statuses: checked 510, located 279, partial 12, refuted 35, superseded 88, unlocated 76, withdrawn 7.
-- Locators 1384, resolved 1384; claims with a chunk 698; labels set by a person 731.
-- By track (status counts): A-emd-pbh: checked 96, located 71, superseded 13, unlocated 1; B-emd-gw: checked 42, located 18, partial 1, superseded 13, unlocated 9, withdrawn 2; C-sidm: checked 71, located 35, partial 4, superseded 16, unlocated 1; D-bh-dress: checked 43, located 41, partial 4, superseded 7, unlocated 9; E-stoch-inf: checked 52, located 6, partial 1, superseded 3, unlocated 8; F-hills: checked 76, located 8, partial 1, superseded 9, unlocated 3; brief: checked 49, located 12, partial 1, refuted 11, superseded 9, unlocated 38, withdrawn 3; core: checked 73, located 73, superseded 18, unlocated 6, withdrawn 2; kb: checked 8, located 15, refuted 24, unlocated 1.
+- 1013 claims on 151 papers; labels: abstract 10, background 8, fulltext 736, judgement 93, refuted 130, to_verify 36; statuses: checked 516, located 279, partial 12, refuted 35, superseded 88, unlocated 76, withdrawn 7.
+- Locators 1405, resolved 1405; claims with a chunk 698; labels set by a person 737.
+- By track (status counts): A-emd-pbh: checked 96, located 71, superseded 13, unlocated 1; B-emd-gw: checked 42, located 18, partial 1, superseded 13, unlocated 9, withdrawn 2; C-sidm: checked 71, located 35, partial 4, superseded 16, unlocated 1; D-bh-dress: checked 43, located 41, partial 4, superseded 7, unlocated 9; E-stoch-inf: checked 58, located 6, partial 1, superseded 3, unlocated 8; F-hills: checked 76, located 8, partial 1, superseded 9, unlocated 3; brief: checked 49, located 12, partial 1, refuted 11, superseded 9, unlocated 38, withdrawn 3; core: checked 73, located 73, superseded 18, unlocated 6, withdrawn 2; kb: checked 8, located 15, refuted 24, unlocated 1.
 
 ## C10. References of the verification suite (CHARTER section 10)
 
 - 27 arXiv ids in the section; ingested 27; missing: none.
 
-Run time 221.1 s.
+Run time 235.0 s.
