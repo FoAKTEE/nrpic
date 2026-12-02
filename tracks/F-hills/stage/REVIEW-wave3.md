@@ -553,3 +553,12 @@ prediction written first (P60-0, P60-0e, P60-1, P60-2, P60-3 in JOURNAL batch 60
   D56-3's 140-M clause. The m/12 rows after 21 M in b60_pair_start come from it while it runs.
 - Defect fixed in this session: b60_pair_start's first pass read no horizon masses (column name);
   rerun, both runs on record.
+
+## Batch 61 (2026-12-02, short lead session; no helper packages)
+
+No helper package finished since batch 60; nothing to review from helpers. Checked by the lead from
+artefacts: the two 1.2-m decks on the comparison's build (P61-0 MET, F-20261202-104037-ef6bdb5, reader
+F-20261202-104927-54ca2d3, figure read); two failed attempts of the same test recorded as my test
+design (F-20261202-103731-fcc914d, F-20261202-104008-aba9df7). Decision 0072 item 5 recorded in
+`stage/G2/PHASE_PLAN.md` section 7 and CHECKLIST C2/C7. Entered: q0162 (bin_m24r12); bin_m16r12 waits
+for q0129 (chain limit). G0/G1 signed; G2 not complete (the passage item not met on the 1.8-m family).

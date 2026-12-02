@@ -2450,3 +2450,42 @@ on command line not found", parameter_input.cpp line 400): output4 cannot be tur
 from the command line. Third attempt: the run writes a copy of each deck into its own directory with
 the last block (output4, the restart output) replaced by a lapse slice (`file_type = bin, variable =
 z4c_alpha, slice_x3 = 0.001, dt = 10`), everything else byte for byte; prediction unchanged.
+
+### Outcome P61-0 (third attempt F-20261202-104037-ef6bdb5; reading F-20261202-104927-54ca2d3, fig_b61_start_test.png read)
+
+Both decks start and step on the core-v0.5 build with the finder grid 17/16: exit 0, 1966 and 1674
+MeshBlocks (= P60-3), 74 s and about 60 s to the first cycle on 6 threads (cpu 187 s and 168 s).
+Member area masses at t = 0: bin_m24r12 0.1274282 and 0.1276654, bin_m16r12 0.1274273 and 0.1276655,
+against bin_m16 at (16, 8) 0.1274231 and 0.1276614: +4.1e-6 to +5.1e-6. **P61-0 MET.** Noted
+[VERIFIED, these runs]: for these small round horizons (mean radius 0.062) the grid 17/16 moves the
+t = 0 mass by about 4e-6 against (16, 8), not the 1.8e-4 of finder_stop.md section 2 (a horizon of
+radius about 2.2 M); the 3e-4 allowance of P61-3 for the grid is generous by two orders. The m/24 -
+m/16 difference at t = 0 on the 1.2-m family is 1e-6 and below (same closed-form data).
+
+### Entered (02:45 PST)
+
+- q0162 `F-m24r12-to30`: bin_m24r12, 0 -> 30 M, chain, priority 2, cap 8 card-hours (8 segments of
+  50 min; P61-4: 5.6-6.0 card-hours, 7-8 segments), `--keep-rst 3 --keep-rst-list hills.00000.rst`,
+  build bc-ak05-gpu via `binary_conv/scripts/athena_keep_trackers_bc.sh`, `--gate G2`. Disk: at most
+  four restart files of 4.8-5.6 GB plus outputs below 1 GB, below 0.03 TB (P61-4). Waiting at entry.
+- NOT yet entered: bin_m16r12 (2.6-3.3 card-hours, cap 4, the same options with its own label). It
+  goes in when q0129 has ended (chain limit: q0129 and q0162 are this owner's two chains). G2
+  budget at entry: 13.61 card-hours left with 11.8 reserved for q0129 (nrpic-run budget); after
+  q0162's cap of 8, 5.6 left, enough for bin_m16r12's cap of 4 once q0129 closes at or below its 12.
+
+### Close of batch 61 (02:55 PST)
+
+- Established: both 1.2-m decks start and step on the comparison's build with the finder grid 17/16
+  (P61-0 MET; F-20261202-104037-ef6bdb5, read F-20261202-104927-54ca2d3, figure read); the grid
+  moves these horizons' t = 0 masses by about 4e-6. bin_m24r12 entered: q0162 `F-m24r12-to30`,
+  priority 2, cap 8 card-hours, keep-rst 3 + hills.00000.rst, disk below 0.03 TB, waiting.
+- Not entered: bin_m16r12 (cap 4 card-hours, disk below 0.02 TB), held by the chain limit until q0129
+  ends; the command is in HANDOFF. Why this order: above, "Order".
+- Failed: two start-test attempts by my own test design (F-20261202-103731-fcc914d,
+  F-20261202-104008-aba9df7: AthenaK refuses a second history block and an unknown command-line
+  parameter on a fresh start). No prediction failed this session; P61-1..P61-4 wait for the runs.
+- Records: PHASE_PLAN section 7 and CHECKLIST C2/C7 with decision 0072 item 5 (the passage item is not
+  met on the 1.8-m family); DISK.md batch 61 (F-20261202-104553-6ac4f68: 2538 GiB, 1950 thinnable);
+  RISKS R32; STATUS; HANDOFF; decks marked approved; inbox: decision 0072 acknowledged.
+- Card-hours used by this session: 0 (8 reserved by q0162). Processors: 6 cores for about 6 minutes,
+  1 core for two readings. No local run writes into the worktree.
