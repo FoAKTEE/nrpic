@@ -90,3 +90,34 @@ Predictions:
   the kink while it is crossed, and finite to the end.
 - P8 (box R): paired leg within 2 per cent at every shell; NR over the sharp-kink reference within 3/sqrt(M_n); the
   exact formula differs from the reference by +1 to +5 per cent in this band (slow roll before the kink).
+
+## Entry 3 (2026-12-02 09:30 UTC): outcomes R1-R7 (run E-20261202-092356-32d075a: unit tests T1-T8 all PASS, `ref_design.json`)
+
+- R1 FAILED as written, the identity holds: in double precision the two forms differ by up to 2.3e-6 (at k = 1.1e-3 k0;
+  1.2e-9 for k >= 0.05 k0) because both cancel catastrophically at small k (terms of order Lambda that leave 1); at 60
+  digits (mpmath) they agree to 1.6e-52 at ten k from 1e-3 to 1e2. My derivation (matching R, R' at the kink) is the
+  paper's formula L748-754. [VERIFIED]
+- R2 FAILED as written for small k: P/P_IR = 1 - 0.8 (Lambda - 1) k^2 + O(k^4) (my expansion, checked: -1.3594e-3 at
+  k = 1e-3 against -1.3592e-3), not 1 + O(1e-5): the coefficient carries Lambda; that is what sets the dip at 0.038 k0.
+  Large k: -3.6e-2 at 30 k0, -2.5e-2 at 100 k0, inside 3/k. [VERIFIED]
+- R3 HELD: maximum P = 6.4131e-3 at 3.1388 k0; dip 8.68e-13 at 0.03834 k0 (LR49-3 and the kb run reproduced). [VERIFIED]
+- R4: sigma_lin over 0.0625-4 k0 = 0.06851 (held); over STOLAS's n = 1 to 32 (0.70-22.5 k0) 0.0953 (held, inside
+  [0.090, 0.105]); lattice sum over the sphere |n| <= 32 of a 64^3 lattice 0.09542 (held: 0.1 per cent from the
+  continuum); over all 64^3 modes 0.0979, only 2.6 per cent above the sphere (FAILED: I predicted 10-20 per cent; the
+  corners carry the plateau over ln sqrt3 of k with few modes). k_max for 0.095 from n = 1: 21.96 k0 (from 0.0625 k0:
+  21.76, the lead's 21.8). So STOLAS's 0.095 (L760) equals the linear lattice sum over the sphere |n| <= 32 to 0.4 per
+  cent (cube: +3.0 per cent) [VERIFIED arithmetic; that STOLAS's set is the sphere stays JUDGEMENT/TO VERIFY].
+- R5 FAILED marginally as written (1 per cent from 0.1 k0): the real slow-roll background makes the spectrum differ from
+  the de Sitter formula by +4.7 per cent at k < 0.03 k0 (tilt -6 eps1 before the kink), +1.2 per cent at 0.1 k0, +0.8
+  per cent at 0.25 k0, +0.45 per cent at 0.70 k0 (box S's fundamental), +0.17 per cent at 2 k0, within +-0.1 per cent
+  above 4 k0; near the dip the relative difference diverges. Freezing (sharp kink, against N* + 9): at N* + 6.5 the
+  shells up to 5.6 k0 are within 1.1e-4, 11.2 k0 5.4e-4, 22.5 k0 2.3e-3; at N* + 8.5 all within 2.7e-5. [VERIFIED]
+- R6 HELD: N_kink - N* = 0.35408 e-folds, n0 = 1.4249, n_* = 3.1388 x 1.4249 = 4.4724 (paper 4.47, L758); the attractor
+  velocity at phi_i is varpi = -5.4521e-7 (paper -5.45e-7, L745: the attractor to its three digits). phi0 = 0 is
+  consistent [JUDGEMENT; not printed].
+- R7 HELD in part: the tanh kink changes P by -0.15 per cent (w = 0.01) for k <= 3 k0, as w^2 (-0.036, -0.145, -0.595
+  per cent for w = 0.005, 0.01, 0.02 at 0.5 k0); in the oscillating region the change oscillates, up to +-0.43 per cent
+  (w = 0.01) for 4-18 k0 and -1.07 per cent at 22.5 k0. Consequences fixed here: F4-b (w to w/2 below 0.5 per cent)
+  holds for w = 0.01 only up to 18.5 k0 (0.33 per cent there, 0.80 at 22.5 k0) and for w = 0.005 over the whole of
+  box S at 128^3 (0.28 per cent at 22.5 k0 against 0.0025 [to be confirmed on the card member]); w = 0.02 fails it
+  at 4-22 k0 (up to 1.3 per cent).
