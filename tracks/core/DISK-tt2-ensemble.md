@@ -14,7 +14,8 @@ item under `scratch/core/`, `analysis/tt2_ensemble/disk.py`). Nothing was delete
 | core-20261202-185330-0c06855 | 0.100 GB | F6 sign pair at scale 0.1 | no |
 | the 17 others | below 1 MB each | JSON files, figures, logs | core-20261202-185801-635c3d3 failed on an import path and holds a log only; core-20261202-183430-99120bb is repeated by -190456-a3aea35 |
 
-Total 1.883 GB. No chain, no card run. Restart files: four in each F6 pair (the deck's
+Total 1.883 GB (three later runs, core-20261202-190817-6e12701, -191356-f02e7a8,
+-191358-cb9eadb, hold JSON files and logs only, below 1 MB). No chain, no card run. Restart files: four in each F6 pair (the deck's
 `<output1>`, start and end of each member; 8 files, 0.03 GB together): none is needed
 again, a thinning would free 0.03 GB. Temporary files: `scratch/core/tmp/tt2ens/` (0.5
 MB: copies of Track E's specification, deck and mode file read through git, trial

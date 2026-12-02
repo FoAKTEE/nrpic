@@ -48,11 +48,12 @@ the lattice forms of a gauge map is at most 1e-4 of the power (section 6).
 eps1 in the ratio 4.07 to 4.20 give 3.88 to 4.21 on every shell in both gauges (R4).
 
 (f) On a deck whose slice holds every mode in its vacuum state with the kicks off (the
-form F6) the shell-1 power grows by a factor 28.8 when the window wave number is doubled
-(R5). My prediction from the emission integral, 9.7, FAILED. The cause, named after a
-test it could have failed: a run is one CLASSICAL realisation, and for a pair k1 + k2 = q
-with q small the kernel is T_k1 conj(T_-k2), the difference frequency, which the Green's
-function does not average away; the same sum with that kernel gives 29.1 (section 7).
+form F6) the shell-1 power grows by a factor 27.5 when the window wave number is doubled
+(R5; 28.8 for the wave vector (1,0,0) alone). My prediction from the emission integral,
+9.7, FAILED. The cause, named after a test it could have failed: a run is one CLASSICAL
+realisation, and for a pair k1 + k2 = q with q small the kernel is T_k1 conj(T_-k2), the
+difference frequency, which the Green's function does not average away; the same sum
+with that kernel gives 27.7 (29.1 for (1,0,0); section 7).
 This is what a classical lattice of vacuum fluctuations computes, ours and any other;
 it is not the vacuum expectation value of the quantum calculation.
 
@@ -225,6 +226,7 @@ core-20261202-185330-0c06855.
 | R4: metric terms over the gradient-stress term on two backgrounds, eps1 ratio 4.07, 4.13, 4.20 at the three times | ratio 3.6 to 4.4 on the 14 shells; refuted outside [3, 5] (2) | code's gauge 3.88 to 4.15, 3.98 to 4.15, 3.97 to 4.08; flat gauge 3.96 to 4.13, 3.92 to 4.21, 3.89 to 4.05 (core-20261202-184537-fa6c1a3) | held |
 | R5: F6 deck, shell-1 power with the window at abs(n) = 12 over that at 6 | 9.7 from the emission integral (core-20261202-184259-f345b9c), held within 15 per cent, refuted outside 25 (4) | 28.8 (shells 2 to 4: 30.0, 30.2, 32.8), the same in every gauge and part (core-20261202-184455-1c32620, -184458-363ad4e) | FAILED; see section 7 |
 | R5, test of the diagnosis: the emission sum with the mode functions of a classical realisation | shell 1 within 15 per cent of 28.8, shells 2 to 4 within 20 per cent (5) | 29.06, 30.06, 30.09, 32.35 (core-20261202-185046-32c4a8a) | held |
+| R5 for the shell MEAN (the rows above are the wave vectors (1,0,0), (1,1,0), (1,1,1), (2,0,0)): the hemisphere of shell 1, both windows | the classical emission sum over the three axes, 27.66 (core-20261202-190817-6e12701), within 5 per cent; the three axes over their mean within 0.02 (10) | ratio of the shell means 27.46 (27.48 at t = 1); axes 0.9245, 1.0354, 1.0400 against 0.9241, 1.0356, 1.0402 (core-20261202-191356-f02e7a8, -191358-cb9eadb) | held |
 | F6 against a run: the even TT part of a sign pair of `f6_scalar.athinput` against the synthesis, 7 wave vectors | both members exit 0 with the kicks off; d <= 1e-2 from t = 0.4, refuted above 5e-2 (3) | exit 0; d 1.8e-3 at t = 0.40 rising to 7.3e-2 at t = 2.02 (core-20261202-184807-c66c360) | FAILED from t = 1.6; see the next row |
 | F6 amplitude test: the same pair at `noise_mode_scale` = +-0.1 | if the departure is the fourth order of the run: d <= 1e-3 at every dump; if a defect of the reference: unchanged (6) | d 1.76e-5, 1.1e-4, 3.07e-4, 5.38e-4, 7.31e-4: one hundredth of the full amplitude's at every dump (pair core-20261202-185330-0c06855, reading -185754-5a1cbbb) | held: the kicks-off path agrees with AthenaK to 7e-4; the rest is the run's fourth order |
 | Lattice symmetry of the mean (the claim of journal entry 1 that tr m_q depends on the orbit alone) | - | WRONG: spread within an orbit 0.5 to 1 per cent (16 cells), seen first in the example | corrected; see the next rows |
@@ -268,10 +270,14 @@ power quoted without its definition is ambiguous at that level (TSO section 8).
 Deck `problems/scalar/f6_scalar.athinput` (from Track E's `fs128_tensor.athinput`, scalar
 sector, 32 cells, window at |n| = 12 or 6 with the same width in k, kicks off; quadratic
 potential, eps1 = 0.005, H*/Mpl = 4.1e-3 reduced). Mean Delta_tt, shell 1, window at 12:
-2.52e-8, 2.36e-8, 2.21e-8, 2.18e-8 at t = 1, 2, 3, 4 (core-20261202-184455-1c32620): it is
-there after the first e-fold and decays slowly. Window at 6: 7.58e-10 at t = 4. Ratio
-28.8; shells 2, 3, 4: 30.0, 30.2, 32.8; equal within 1e-3 in the code's gauge, the flat
-gauge, "dec" and the matter term (the metric terms are 1e-4 of the power here).
+2.52e-8, 2.36e-8, 2.21e-8, 2.18e-8 at t = 1, 2, 3, 4 for the wave vector (1,0,0)
+(core-20261202-184455-1c32620): it is there after the first e-fold and decays slowly.
+Window at 6: 7.58e-10 at t = 4. Ratio 28.8; (1,1,0), (1,1,1), (2,0,0): 30.0, 30.2, 32.8;
+equal within 1e-3 in the code's gauge, the flat gauge, "dec" and the matter term (the
+metric terms are 1e-4 of the power here). The MEAN over shell 1 (its three axes;
+core-20261202-191356-f02e7a8, -191358-cb9eadb): 2.72e-8, 2.56e-8, 2.39e-8, 2.36e-8 with
+the window at 12, 8.59e-10 at t = 4 with the window at 6: ratio 27.5 (per axis 28.8,
+27.0, 26.8: section 7a).
 
 The emission integral of the quantum calculation (two quanta emitted: the product of two
 positive-frequency mode functions, a source at the SUM frequency, suppressed by 1/(k1 +
@@ -280,8 +286,10 @@ run is one classical realisation, f = sum over the hemisphere of a_k T_k exp(i k
 c.c.: for q small the partner of k1 is near -k1, in the other hemisphere, and the pair's
 kernel is T_k1 conj(T_-k2), a source at the DIFFERENCE frequency. The same discrete sum
 with that kernel gives 29.1, 30.1, 30.1, 32.4 (core-20261202-185046-32c4a8a) against the
-reference's 28.8, 30.0, 30.2, 32.8: the cause is named after a test in which it could
-have failed. The power then grows as the equal-time weight of the stress, roughly k_w^5
+reference's 28.8, 30.0, 30.2, 32.8, and 27.7 against 27.5 for the mean of shell 1, with
+the three axes at 0.9241, 1.0356, 1.0402 of their mean against the reference's 0.9245,
+1.0354, 1.0400 (core-20261202-190817-6e12701): the cause is named after tests in which
+it could have failed. The power then grows as the equal-time weight of the stress, roughly k_w^5
 (2^5 = 32).
 
 What follows for a comparison with the inflation-era figure of arXiv:2604.03628 (its
@@ -307,8 +315,7 @@ The run against which the kicks-off path was checked: section 5, the two F6 rows
 `noise_mode_scale` = 1 this deck (H*/Mpl = 4.1e-3 reduced, modes to three quarters of
 the Nyquist wave number) is NOT perturbative beyond a few per cent: the even TT part of
 the pair departs from the second-order synthesis by 1.8e-3 at t = 0.4 and 7.3e-2 at t =
-2.0, and by exactly one hundredth of that at a tenth of the amplitude. R5's ratios are
-those of the wave vectors (1,0,0), (1,1,0), (1,1,1), (2,0,0), not of shell means (7a).
+2.0, and by exactly one hundredth of that at a tenth of the amplitude.
 
 ## 7a. The ensemble the code draws is not isotropic and carries momentum
 
@@ -331,7 +338,8 @@ Consequences, each measured:
 2. `which = "orbit"` is therefore an approximation. Its error for a shell mean, from the
    hemisphere runs at 32 cells: -0.8 to -0.1 per cent at t = 1.96 and 2.95 on both decks;
    -0.5 to +1.0 (slow roll) and -0.2 to +3.1 (inflection) at t = 0.98; up to +2.9 and
-   +5.0 at t = 0.49. R4 and R5 used it; R2 and section 6 did not.
+   +5.0 at t = 0.49. R4 and the first runs of R5 used it; R2, section 6 and the
+   shell-mean run of R5 did not.
 3. Every run has a net field momentum, at second order and without a sign partner: the
    box mean of Pi D_a phi is sum over the hemisphere of |a_k|^2 2 q_a(k) Im[T^P_k
    conj(T^f_k)] (T^f, T^P the transfer functions of the field and its momentum); it does

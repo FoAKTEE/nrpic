@@ -578,3 +578,23 @@ the hemisphere): ratio of the shell-1 means between the windows **27.66**; the t
 axes over their mean, window at 12: 0.9241, 1.0356, 1.0402. (The reference's axes at t =
 1 are already known from the anisotropy run: 0.926, 1.035, 1.039; its RATIO of shell
 means is not.)
+
+Outcome (runs core-20261202-191356-f02e7a8, window at 12, and -191358-cb9eadb, window at
+6; the hemisphere of shell 1, 20154 pairs each, 224 s): mean Delta_tt of shell 1 at t =
+3.99: 2.3600e-8 against 8.5943e-10, ratio **27.46** (27.48 at t = 1; the same within 2e-4
+for the flat gauge and "dec"). Estimate 27.66: 0.7 per cent apart, predicted within 5:
+HELD. The three axes over their mean, window at 12: 0.9245 (x), 1.0354 (y), 1.0400 (z)
+against the estimate's 0.9241, 1.0356, 1.0402: within 4e-4, predicted within 0.02: HELD.
+Window at 6: 0.882, 1.052, 1.066. Per axis the ratio between the windows is 28.78 (x),
+27.02 (y), 26.80 (z): the 28.8 of entry 5 was the x axis. So R5 in the specification's
+words: doubling the window wave number raises the shell-1 power by 27.5, the emission
+integral of the quantum calculation says 9.7, and the sum over the pairs of one
+classical realisation says 27.7.
+
+Also made precise in the interface text (section 7a item 4) after the posts were sent:
+"a homogeneous momentum density has no solution of the momentum constraint on a torus"
+is too short. At second order the box mean of the momentum constraint holds no
+second-order field (its linear operator is a divergence), so no completion of the slice
+or of the kicks can balance 8 pi <S_x>; what stands against it is the box mean of the
+quadratic geometric terms, of relative order eps1 and not computed here. A correcting
+message goes to both recipients.
