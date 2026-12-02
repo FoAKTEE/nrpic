@@ -299,3 +299,61 @@ Predictions (scripts `tracks/core/analysis/kick_family/kf_runs.py`, `kf_read.py`
   less than a third of that in pi.
 - R1, regression: 75 of 75 items identical with `.work/build_cpu_v12` (option absent: nothing
   of the new file runs).
+
+## Entry 3 (06:50 PST): the delta-N measurement, PREDICTIONS before the runs
+
+Outcome R1 first (it ended while this was written): REGRESSION PASS, 75 of 75 items identical
+with `.work/build_cpu_v12` (run core-20261202-143746-4c5ce3a, 2 cores, 480 s). Held.
+
+Set-up. Track E's list and reader of `kick2/dn_pairs` read through git at 0069a815a
+(origin/track/E-stoch-inf): the G3 inflection deck at 32^3, band |n| <= 8, seeds 20262000 +
+i, mode amplitudes +-1 at identical random numbers. Own copies: `kf_dn_list.py` (the list
+with the member as an override), `kf_dn_run.py` (runner), `kf_dn_read.py` (Track E's reader
+with the module directory from the environment and the fixed axis range dropped; its
+modules g3/, zeta/, repro/figs/figures/, ladder/scripts, noise/ref and python/ of that commit
+are a `git archive` snapshot in `scratch/core/tmp/E_snapshot_0069a815a/`), decks
+`inputs/usr_prod.athinput`, `inputs/usr_prod_k2.athinput` (copies). The members without the
+option are Track E's own runs (E-20261202-124925-ab2a243, fp<i>, fm<i>), linked beside mine;
+its members with the option (op<i>, om<i>) are member k. An unregistered try of the reader
+copy on that run gave Track E's stored values of seed 0 digit for digit; it is repeated
+registered below (D0).
+
+What the measurement can show. zeta of a cell changes between two members by int (f_1 - f_2)
+G dt, G = dN_end/dPi (entry 1, R1). This deck is not in slow roll: an unregistered try of
+`kf_predict.py` gave eps2 = +0.43 at the start, -1.5 at t = 2.2 and -6 from t = 3.7 to 6
+(eps1 falls from 2.4e-2 to 1e-12), and Pi G = dN_end/dln Pi = -15 at t = 0 growing in size to
+-1e4 at t = 2.1: the ultra-slow-roll phase amplifies a momentum perturbation of the band's
+modes by that much. So the first-order zeta is |Pi G| times dPi/Pi, and a second-order kick
+of relative size (dPi/Pi)^2 moves zeta by zeta^2/|Pi G|: every member's change of the local
+coefficient a_zeta is suppressed by 1/|Pi G|, as the intrinsic a_zeta = 6.76e-3 of the run
+without the option already is (Track E). And the e-fold lead dN of a cell on a slice of
+equal proper time is NOT zeta: it is the time integral of dH, of order eps1 dPi/Pi (in de
+Sitter all cells expand alike), so dt_N of the member time is smaller than zeta/H by eps1/|Pi
+G|. (Entry 1 said `time` would move the statistic by O(d) zeta^2 "of the size of the
+intrinsic term"; that used dN = zeta, which holds on the comoving slice, not on the slice of
+equal proper time from a flat start. Corrected here, before any run.)
+
+Predictions at the reading time N_f (table map), paired differences against "absent":
+- D0: the reader copy returns Track E's stored a_zeta(off) = 6.7575e-3 and Delta a_zeta(k) =
+  +8.656e-7 +- 0.075e-7 (8 seeds) from Track E's own run directory.
+- D1: first order: odd parts of zeta, phi, chi of pi, flow, time equal those without the
+  option within 1e-6 of their rms (k: 1.8e-8).
+- D2: with my executable k/op000 has the dumps of Track E's op000 and absent/fp000 those of
+  its fp000, value for value.
+- D3 (pi): |Delta a_zeta| between 1e-4 and 5e-2, that is 100 to 60000 times member k's and
+  0.015 to 7 times a_zeta(off). Refuted below 1e-5 (then 1/|Pi G| is not the scale) or above
+  0.2.
+- D4 (time): |Delta a_zeta| between 1e-7 and 3e-3 and below |Delta a_zeta(pi)|. Refuted if
+  above pi's.
+- D5 (flow): lambda = 1 + 3 H Pi/V' is 0.063, 0.02, -0.34 at t = 0, 1.5, 2.2 while the band
+  enters, so |Delta a_zeta(flow)| <= 0.35 |Delta a_zeta(pi)|; it diverges later (-3.3 at t =
+  3, -1e3 at t = 4.5) where the kicks are over (tails of the window, exp(-10 dN)): no stop
+  for a non-finite correction, no visible effect of the late divergence.
+- D6: variance of zeta: relative change below 1e-3 for every member; excess kurtosis change
+  below 1e-3; tail counts beyond 2 and 3 standard deviations change by at most 5 cells of
+  32768 for pi and by none for time.
+- D7 (the bracket): max over members of |Delta skewness| = 6 sigma |Delta a_zeta| is pi's,
+  between 4e-5 and 2e-2 (skewness without the option 2.687e-3): the family's bracket on the
+  skewness is between 1.5 per cent and 7 times the skewness itself. The calculation
+  `kf_predict.py` (linear response of the separate-universe flow to pairs of kicked modes;
+  registered before the runs are read) sharpens D3 to D5 to a number each.
