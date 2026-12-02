@@ -237,3 +237,22 @@ budget.png looked at.
   GR crosses, Delta R = GR - lin64) into the seed-2 figure; only its own curves, the colored
   differences of panel 2 and the jackknife are seed-2 values. The JSON numbers used above are not
   affected. Fix (an option to drop the overlays) next session.
+
+## 2026-12-02 15:05 PST (lead of batch 71): q0157 (A2) and q0158 (M64b, S2b, S2a) ended; prediction for the budget rerun, before any number is read
+
+Both entries ended (q0157 chain STATUS DONE after two segments, jobs 6095 and 6104; q0158 one batch
+job 6097, three members rc = 0). Closing them now (`nrpic-run finish`). The predictions A2-a..c,
+M64-a (0.028), M64-c, S2-a, S2-b stand as written at 2026-12-01 09:20 and were confirmed at
+2026-12-02 01:37; no new prediction is made for them. Reader: `scripts/read_step2b.py` (new, this
+session; the step-1 reader's band and brackets unchanged; pairs as in the 09:20 entry).
+
+Prediction for `scripts/budget.py` rerun with the three new terms (e_seed on Delta R by A12 R2;
+the 64/128 change of R_rel by A12 R3 in place of the 0.014 half; the 8/1 ppc change of R_rel at
+0.028 as e_N) [JUDGEMENT]:
+- BU-a: e grows at every epoch (no term is removed except the 0.014 half, which the direct mesh
+  change of R_rel contains); e lies within 0.02-0.10 at a = 16-66.
+- BU-b: |Delta R| (ng 128, seed 1) <= e at every epoch (it held with the partial e of batch 60).
+  REFUTED if |Delta R| > e at any epoch: then the bound X(a) is |Delta R| + e there, and the
+  partial budget was not conservative.
+- BU-c: the largest term at a >= 25 is e_seed or the mesh change of R_rel (seed scatter of the
+  Newtonian reference 0.003-0.038 per epoch; mesh 0.014 half up to 0.038), not the particle term.
