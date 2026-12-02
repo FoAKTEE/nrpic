@@ -61,6 +61,8 @@ void ScalarField::Startup(bool res_flag) {
     NoiseMeshInit();
     NoiseMeshExchange();
   }
+  // Gam^i of a slice with a tensor part (scalar_field_noise_tensor.cpp)
+  if (!res_flag && tslice_done) { NoiseTensorGamma(); }
   z4c::Z4c *pz4c = pmy_pack->pz4c;
   pz4c->Z4cToADM(pmy_pack);
   switch (pm->mb_indcs.ng) {
@@ -73,6 +75,7 @@ void ScalarField::Startup(bool res_flag) {
   dump_next_time = pm->time + opt.dump_dt;
   if (opt.hist_dcycle > 0) {
     WriteHistory(pm->time, pm->ncycle, true);
+    if (topt.on) { NoiseTensorHistory(pm->time, pm->ncycle, true); }
   }
   if (dopt.con_dcycle > 0) {
     WriteConstraintHistory(pm->time, pm->ncycle, true);
@@ -223,17 +226,21 @@ void ScalarField::WriteHistory(Real time, int ncycle, bool header) {
     std::fprintf(fp, "# [1]=time [2]=cycle [3]=<phi> [4]=<Pi> [5]=<K> [6]=<chi> "
                  "[7]=<alpha> [8]=rms(phi-<phi>) [9]=rms(Pi-<Pi>) [10]=<E> [11]=<|H|> "
                  "[12]=rms(H) [13]=max|H| [14]=rms|M| [15]=max|M| [16]=rms(Theta) "
-                 "[17]=<[H]> [18]=lockstep_time [19]=phi_b [20]=Pi_b [21]=ln_a\n");
+                 "[17]=<[H]> [18]=lockstep_time [19]=phi_b [20]=Pi_b [21]=ln_a");
+    if (nfields > 1) { MultiHistoryColumns(fp, true); }
+    std::fprintf(fp, "\n");
   }
   const bool ny = (y0.size() >= 4);
   std::fprintf(fp, "%.17e %d %.17e %.17e %.17e %.17e %.17e %.17e %.17e %.17e %.17e %.17e"
-               " %.17e %.17e %.17e %.17e %.17e %.17e %.17e %.17e %.17e\n",
+               " %.17e %.17e %.17e %.17e %.17e %.17e %.17e %.17e %.17e",
                time, ncycle, mean[0], mean[1], mean[2], mean[3], mean[4],
                std::sqrt(sum.the_array[0]/vol), std::sqrt(sum.the_array[1]/vol),
                sum.the_array[2]/vol, sum.the_array[3]/vol,
                std::sqrt(sum.the_array[4]/vol), hmax, std::sqrt(sum.the_array[5]/vol),
                std::sqrt(mmax), std::sqrt(sum.the_array[6]/vol), sum.the_array[7]/vol,
                ny ? y0[0] : 0.0, ny ? y0[1] : 0.0, ny ? y0[2] : 0.0, ny ? y0[3] : 0.0);
+  if (nfields > 1) { MultiHistoryColumns(fp, false); }   // fields 2..n
+  std::fprintf(fp, "\n");
   std::fclose(fp);
 }
 

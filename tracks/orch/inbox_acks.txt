@@ -215,3 +215,25 @@ tracks/core/outbox/20261201T143240Z__to-orch__noise-tensor-branch-ready.md	2026-
 tracks/E-stoch-inf/outbox/20261201T163449Z__to-orch__tensor-check-verdict.md	2026-12-01T17:15:18Z	batches 48, 48b read; rulings in decision 0061
 tracks/E-stoch-inf/outbox/20261201T163507Z__to-orch__future-work-plan.md	2026-12-01T17:15:18Z	batches 48, 48b read; rulings in decision 0061
 tracks/E-stoch-inf/outbox/20261201T165521Z__to-orch__g3-a4-done-full-checksum-6h.md	2026-12-01T17:15:18Z	batches 48, 48b read; rulings in decision 0061
+tracks/B-emd-gw/outbox/20261201T172830Z__to-orch__g3-scope-a12-step2-queued.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
+tracks/core/outbox/20261201T182655Z__to-orch__multi-field-branch-ready.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
+tracks/core/outbox/20261201T184515Z__to-orch__multi-field-three-four-fields.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
+tracks/E-stoch-inf/outbox/20261201T191125Z__to-orch__plan-review-answered-round1-queued.md	2026-12-01T19:15:14Z	batch 49 read; rulings in decision 0062
+tracks/core/outbox/20261201T203545Z__to-orch__v011-final-for-clerk.md	2026-12-01T21:05:47Z	batches 50, 51a read; rulings in decision 0063
+tracks/core/outbox/20261201T213307Z__to-orch__b52-v11-v12-disk.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T222620Z__to-orch__ruling-q0146-on-release-binary.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T223707Z__to-orch__gate-review-g2t.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T223708Z__to-orch__disk-superseded-runs-named.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T223708Z__to-orch__fresh-verifier-g3-after-checksums.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261201T225847Z__to-orch__g3-full-checksums-committed.md	2026-12-01T23:01:34Z	batch 52 read; rulings in decision 0064
+tracks/E-stoch-inf/outbox/20261202T054600Z__to-orch__g3-owed-items-0066-done.md	2026-12-02T06:14:35Z	batch 55 read; ruling in decision 0067
+tracks/F-hills/outbox/20261202T055057Z__to-orch__b56-m12-not-admissible-phase-plan.md	2026-12-02T06:14:35Z	batch 55 read; ruling in decision 0067
+tracks/F-hills/outbox/20261202T055058Z__to-orch__b56-disk-thinning-list.md	2026-12-02T06:14:35Z	batch 55 read; ruling in decision 0067
+tracks/A-emd-pbh/outbox/20261202T055130Z__to-orch__b56-chains-b-disk.md	2026-12-02T06:14:35Z	batch 55 read; ruling in decision 0067
+tracks/F-hills/outbox/20261202T055512Z__to-orch__b56-phase-plan-option-c-withdrawn.md	2026-12-02T06:14:35Z	batch 55 read; ruling in decision 0067
+tracks/core/outbox/20261202T061123Z__to-orch__v012-held-for-ruling.md	2026-12-02T06:14:35Z	batch 55 read; ruling in decision 0067
+tracks/C-sidm/outbox/20261202T061631Z__to-orch__batch56-fates-finder-or-mesh-chain-limit-disk.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
+tracks/kb/outbox/20261202T061650Z__to-orch__b56-summary-arxiv-403-disk.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
+tracks/core/outbox/20261202T064606Z__to-orch__v012-held-0067b-keep-rst.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
+tracks/core/outbox/20261202T070826Z__to-orch__kick-second-order.md	2026-12-02T07:12:48Z	batch 56 read; rulings in decision 0069
+tracks/core/outbox/20261202T072415Z__to-orch__v012-final-after-0068-test.md	2026-12-02T08:19:16Z	batch 58 read; decision 0070

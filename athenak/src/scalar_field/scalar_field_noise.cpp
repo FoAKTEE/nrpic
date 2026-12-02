@@ -127,6 +127,10 @@ void ScalarField::NoiseInit(ParameterInput *pin) {
                "mukhanov_sasaki)");
   }
   nopt.on = true;
+  if (nfields > 1 && nopt.model != kNoiseMS) {
+    NoiseFatal("<scalar_field> nfields > 1: the stochastic sources of several fields are "
+               "those of noise = mukhanov_sasaki (noise = power is for one field)");
+  }
   nopt.seed = rng::RunSeed(pin);
   nopt.nmax2 = pin->GetInteger("scalar_field", "noise_nmax2");
   nopt.sharpness = pin->GetOrAddReal("scalar_field", "noise_sharpness", 5.0);
@@ -244,6 +248,7 @@ void ScalarField::NoiseInit(ParameterInput *pin) {
                  "noise_window = tanh");
     }
     nfld = nopt.kick_a ? 6 : 1;
+    if (nfields > 1) { MultiNoiseOptions(pin); }   // several fields: nfld, mode scales
   }
 
   // ---- the box: periodic and cubic, cubic root mesh
@@ -315,7 +320,8 @@ void ScalarField::NoiseInit(ParameterInput *pin) {
   Kokkos::realloc(pair_ny, npair);
   Kokkos::realloc(xval_start, nxval + 1);
   Kokkos::realloc(xval_nx, nxval);
-  const int ndof = (nopt.model == kNoisePower && nopt.pi_dof == 1) ? 2 : 1;
+  const int ndof = (nfields > 1) ? nfields
+                   : ((nopt.model == kNoisePower && nopt.pi_dof == 1) ? 2 : 1);
   Kokkos::realloc(alpha_re, ndof, nmode);
   Kokkos::realloc(alpha_im, ndof, nmode);
   Kokkos::realloc(proj, nfld, nmode);
@@ -375,12 +381,18 @@ void ScalarField::NoiseInit(ParameterInput *pin) {
     Kokkos::deep_copy(proj, hp);
     Kokkos::deep_copy(fld_dof, hd);
   }
+  if (nfields > 1) { MultiNoiseTables(); }   // factors of the n + 6 fields
 
   // lockstep data: time, background, mode functions
-  const int ny = 4 + ((nopt.model == kNoiseMS) ? 4*nshell : 0) + (nopt.bg_evolved ? 2 : 0);
+  int ny = 4 + ((nopt.model == kNoiseMS) ? 4*nshell : 0) + (nopt.bg_evolved ? 2 : 0);
+  if (nfields > 1) {   // backgrounds of the fields, then a mode matrix per shell
+    iq0 = 2 + 2*nfields;
+    ny = iq0 + 4*nfields*nfields*nshell;
+  }
   y0.assign(ny, 0.0);
   y1.assign(ny, 0.0);
   yrhs.assign(ny, 0.0);
+  NoiseTensorInit(pin);   // tensor sources: more lockstep data (off when absent)
 }
 
 //----------------------------------------------------------------------------------------
@@ -459,7 +471,9 @@ void ScalarField::NoiseSetup(bool res_flag) {
       y0[4+4*nshell] = mean[3];   // chi_b
       y0[5+4*nshell] = mean[2];   // K_b
     }
-    if (nopt.model == kNoiseMS) {
+    if (nfields > 1) {
+      MultiNoiseStart();   // backgrounds of fields 2..n and the mode matrices
+    } else if (nopt.model == kNoiseMS) {
       // mode functions at the start: text file with the rows
       //   |n|^2  Re R  Im R  Re dR/dtau  Im dR/dtau
       // for every shell of the mode set (other rows are ignored; '#' starts a comment),
@@ -493,6 +507,7 @@ void ScalarField::NoiseSetup(bool res_flag) {
       }
     }
   }
+  if (topt.on) { NoiseTensorSetup(res_flag); }
   noise_ready = true;
   fields_cycle = -1;
   if (global_variable::my_rank == 0) {
@@ -512,8 +527,9 @@ void ScalarField::NoiseDrawAlpha(const std::uint64_t epoch) {
   const int ndof = static_cast<int>(alpha_re.extent(0));
   const double rt = std::sqrt(0.5);
   for (int dof=0; dof<ndof; ++dof) {
+    // several fields: row alpha - 1 on degree of freedom 0 (alpha = 1) or 1 + alpha
     const std::uint64_t stream = rng::StochasticModeStream(
-        static_cast<std::uint32_t>(dof));
+        (nfields > 1) ? rng::StochasticFieldDof(dof) : static_cast<std::uint32_t>(dof));
     for (int q=0; q<nmode; ++q) {
       const std::uint64_t ent = rng::ModeEntity(mode_n[3*q], mode_n[3*q+1],
                                                 mode_n[3*q+2]);
@@ -536,6 +552,11 @@ void ScalarField::NoiseDrawAlpha(const std::uint64_t epoch) {
 //! bg = (alpha_b, phi_b, Pi_b, H, a, eps1, eps2, dV/dphi)
 
 void ScalarField::NoiseBackground(const std::vector<Real> &y, Real bg[8]) {
+  if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
+    Real pb[kSfMaxFields], qb[kSfMaxFields], db[kSfMaxFields];
+    MultiBackground(y, bg, pb, qb, db);
+    return;
+  }
   Real mean[8];
   MeshMeans(mean);
   const Real p = pmy_pack->pz4c->opt.chi_psi_power;
@@ -578,6 +599,10 @@ void ScalarField::NoiseModeRHS(const std::vector<Real> &y, std::vector<Real> &f)
   f[0] = 1.0;
   if (nopt.model != kNoiseMS) {
     f[1] = 0.0; f[2] = 0.0; f[3] = 0.0;
+    return;
+  }
+  if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
+    MultiModeRHS(y, f);
     return;
   }
   Real bg[8];
@@ -651,6 +676,7 @@ void ScalarField::NoiseModeRHS(const std::vector<Real> &y, std::vector<Real> &f)
   kick_k_fac = -alp*eps1;
   kick_a_fac = alp*eps1;
   stage_eps1 = eps1; stage_eps2 = eps2; stage_hub = hub; stage_a = a;
+  if (topt.on) { NoiseTensorModeRHS(y, f, bg); }
   (void) dv;
 }
 
@@ -696,6 +722,10 @@ void ScalarField::NoiseShellFactors(const std::vector<Real> &y) {
 //! amplitudes and the projector factors, by three one-dimensional sums
 
 void ScalarField::NoiseSynthesize() {
+  if (nfields > 1) {   // several fields: a sum over the quantum modes per coefficient
+    MultiSynthesize();
+    return;
+  }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
   const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
@@ -790,6 +820,7 @@ void ScalarField::NoiseStage(Driver *pdriver, int stage) {
       NoiseSynthesize();
       syn_per_mode = false;
     }
+    if (tens_active && topt.kick) { NoiseTensorSynthesize(); }
   }
 }
 
@@ -831,7 +862,12 @@ void ScalarField::NoiseUpdate(Driver *pdriver, int stage) {
 
 TaskStatus ScalarField::Kick(Driver *pdriver, int stage) {
   if (!noise_ready || nopt.model != kNoiseMS) return TaskStatus::complete;
+  if (tens_active && topt.kick) { NoiseTensorKick(); }
   if (!nopt.kick_k && !nopt.kick_a) return TaskStatus::complete;
+  if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
+    MultiKick();
+    return TaskStatus::complete;
+  }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, ie = indcs.ie;
   const int js = indcs.js, je = indcs.je;
@@ -874,6 +910,7 @@ void ScalarField::NoiseFieldsOfState() {
   if (nopt.mesh_r) { NoiseMeshCoefficients(); syn_per_mode = true; }
   NoiseSynthesize();
   syn_per_mode = false;
+  if (tens_active) { NoiseTensorSynthesize(); }
 }
 
 //----------------------------------------------------------------------------------------
@@ -883,6 +920,11 @@ void ScalarField::NoiseFieldsOfState() {
 
 void ScalarField::NoiseWriteState(Real time, int number, bool header) {
   if (!noise_ready) return;
+  if (nfields > 1) {   // several fields: the mode matrices (scalar_field_multi.cpp)
+    MultiWriteState(time, number);
+    if (topt.on && topt.modes_dump) { NoiseTensorWriteState(time, number); }
+    return;
+  }
   char fname[512];
   std::snprintf(fname, sizeof(fname), "%s.sf.%05d.modes", basename.c_str(), number);
   std::FILE *fp = std::fopen(fname, "w");
@@ -910,6 +952,7 @@ void ScalarField::NoiseWriteState(Real time, int number, bool header) {
   }
   std::fclose(fp);
   if (nopt.mesh_r && nopt.rmodes_dump) { NoiseMeshWriteModes(time, number); }
+  if (topt.on && topt.modes_dump) { NoiseTensorWriteState(time, number); }
   (void) header;
 }
 
