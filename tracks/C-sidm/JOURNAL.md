@@ -2032,3 +2032,17 @@ which mesh B reads below mesh A at lmax 32 is in the mesh-B slice at t_H + 100 (
 growing, its expansion field rough at the cell scale), not in the finder's flow; K1b as written fails
 on B on that reading. The stalls of the flow on B are a property of the rough field; FV decides
 whether a smooth M/16 field lets the same flow converge.
+
+## 2026-12-02T06:14Z  batch 56: G3A-60-s2 (q0133) closed and read: Q60S2 holds
+
+q0133 (run C-20261201-214830-32ec9c4) closed: 216 outputs checksummed, 1.825 card-hours over three
+jobs. Reader g3a_read.py, run C-20261202-061318-0c96000, beside seed 1; fig_g3a.png looked at
+(seed 2 collapses about 8 M after seed 1; its in-run horizon at lmax 32 rises to 1.000 and stays
+flat to 600 M, seed 1's default-grid reading stays at 0.886).
+- Q60S2 HOLDS in every clause: marker t_c = 232.70 M (seed 1 224.79; difference 7.9 M < 15);
+  first found 242.0 M, H1 met (179 found searches in a row to 598 M, none lost); in-run area mass on
+  lmax 32 at t_H + 100 = 1.0004 (within 0.005 of 1), found, no reason 6; largest relative fall after
+  the maximum 8.4e-4 (below H1's 1e-3 over the whole run); median residual 0.048. Rest mass excised
+  0.9749 at t_H + 50, 0.999997 at the end.
+K1b on mesh A, second seed: deficit 1 - M_irr/M_ADM at t_H + 100 = -0.0004 on the in-run grid
+(seed 1 offline: -0.0006). F1 on mesh A: the unstable side holds in seeds 1 and 2.
