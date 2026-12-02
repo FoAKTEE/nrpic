@@ -477,6 +477,24 @@ class ScalarField {
   void NoiseTensorWriteState(Real time, int number);
   void NoiseTensorHistory(Real time, int ncycle, bool header);
 
+  // ---- kicks consistent at second order (scalar_field_kick2.cpp; <scalar_field>
+  // noise_kick_consistent, off when absent: nothing of this is then used)
+  bool kick2_on = false;
+  bool kick2_ready = false;               // tables and work array exist
+  int k2_report = 0;                      // calls still to be reported in the log
+  int k2_n[3] = {0, 0, 0};                // cells of the mesh
+  int k2_nfac[3] = {0, 0, 0};             // prime factors of each of them (2, 3, 5, 7)
+  int k2_fac[3][32];
+  DvceArray4D<Real> k2_w;                 // work fields of the whole mesh (component; k, j, i)
+  DvceArray1D<int> k2_perm[3];            // source index of each element of a line
+  DvceArray2D<Real> k2_tw[3];             // cos and sin of 2 pi j/n
+  DvceArray1D<Real> k2_kap[3];            // wave number of the first difference
+  DvceArray2D<int> k2_off;                // first cell of each MeshBlock in the mesh
+  void Kick2Init(ParameterInput *pin);
+  void Kick2Setup();
+  void Kick2Lines(const int dir, const bool inverse, const int cs, const int cd);
+  void Kick2Apply();
+
   // ---- several fields (scalar_field_multi.cpp); nothing of this is used, and no
   // parameter of it is read, unless <scalar_field> nfields > 1.  Layout of u0: (phi_1,
   // Pi_1, phi_2, Pi_2, ...).  Lockstep data: (t, phi_b1, Pi_b1, ln a, phi_b2, Pi_b2, ...),
