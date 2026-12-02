@@ -1,0 +1,90 @@
+{
+ "by": "kb-lead-b68",
+ "actions": [
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "The stochastic sources of the NR stochastic-inflation scheme use ONE complex Gaussian draw alpha_k per pair of opposite wave vectors: the statistics are stated for (k, k') in the same Fourier hemisphere (<alpha alpha> = 0, <alpha alpha*> ~ delta), the real-space noise comes from an inverse hermitian Fourier transform, the curvature mode R_k(t) alpha_k uses the complex Mukhanov-Sasaki mode function, the alpha_k are drawn once at an early time and propagated, and the sources of Pi, K and Ktilde_ij share the same draw; the initial slice is drawn with the method of arXiv:2502.06783. No net momentum or preferred direction is discussed.",
+   "evidence": "read at the locators, kb lead b68 (tracks/kb/lead_b68/DRAWS.md)",
+   "paper": "2512.14649",
+   "locator": "2512.14649v2:PRD_v2.tex:L121-128; 2512.14649v2:PRD_v2.tex:L297-310; 2512.14649v2:PRD_v2.tex:L312-320; 2512.14649v2:PRD_v2.tex:L375; 2512.14649v2:PRD_v2.tex:L486",
+   "origin": "tracks/kb/lead_b68"
+  },
+  {
+   "do": "verify",
+   "id": "@0",
+   "locator": "2512.14649v2:PRD_v2.tex:L121-128; 2512.14649v2:PRD_v2.tex:L297-310; 2512.14649v2:PRD_v2.tex:L312-320; 2512.14649v2:PRD_v2.tex:L375; 2512.14649v2:PRD_v2.tex:L486",
+   "evidence": "kb lead b68: the statement read at the locator lines in the stored source [VERIFIED]; the two-draw reading of 2401.08530 is labelled 'as written' (intent JUDGEMENT)."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "The initial-slice recipe draws one random field per pair +-k: a real stochastic Fourier expansion without the hermitian conjugate, with alpha_{-k} = alpha_k^* (while a_{-k} != a_k^dagger), f~_k = f_k on the k_z > 0 hemisphere and f_k^* on k_z < 0, alpha from RFFTN of real white noise; the amplitudes are the complex f_k 'as opposed to |f_k|', and one draw serves every quantity of the slice, so field and momentum noise carry the complex cross-spectrum.",
+   "evidence": "read at the locators, kb lead b68 (tracks/kb/lead_b68/DRAWS.md)",
+   "paper": "2502.06783",
+   "locator": "2502.06783v3:main_V2PRD.tex:L345-359; 2502.06783v3:main_V2PRD.tex:L463-465; 2502.06783v3:main_V2PRD.tex:L852-856; 2502.06783v3:main_V2PRD.tex:L869-873",
+   "origin": "tracks/kb/lead_b68"
+  },
+  {
+   "do": "verify",
+   "id": "@2",
+   "locator": "2502.06783v3:main_V2PRD.tex:L345-359; 2502.06783v3:main_V2PRD.tex:L463-465; 2502.06783v3:main_V2PRD.tex:L852-856; 2502.06783v3:main_V2PRD.tex:L869-873",
+   "evidence": "kb lead b68: the statement read at the locator lines in the stored source [VERIFIED]; the two-draw reading of 2401.08530 is labelled 'as written' (intent JUDGEMENT)."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "As written, the stochastic approximation replaces the operator expansion by dX^> ~= (1/sqrt 2)[F^-1{dX_k alpha_k} + c.c.] with <alpha_k alpha_k'> = 0 and <alpha_k alpha_k'^*> = delta(k - k') for all k, k' (no hemisphere) and alpha_k ~ CN(0,1); read literally this is two independent draws per pair +-k (real, symmetrised field-momentum cross-spectrum). The paper's own simulations are one-patch Langevin paths (50000 paths, Mathematica Stratonovich evolver), not lattice realisations.",
+   "evidence": "read at the locators, kb lead b68 (tracks/kb/lead_b68/DRAWS.md)",
+   "paper": "2401.08530",
+   "locator": "2401.08530v2:Stochastic_Inflation.tex:L452-463; 2401.08530v2:Stochastic_Inflation.tex:L832-842",
+   "origin": "tracks/kb/lead_b68"
+  },
+  {
+   "do": "verify",
+   "id": "@4",
+   "locator": "2401.08530v2:Stochastic_Inflation.tex:L452-463; 2401.08530v2:Stochastic_Inflation.tex:L832-842",
+   "evidence": "kb lead b68: the statement read at the locator lines in the stored source [VERIFIED]; the two-draw reading of 2401.08530 is labelled 'as written' (intent JUDGEMENT)."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "limitation",
+   "track": "E-stoch-inf",
+   "text": "STOLAS notes that xi_phi and xi_pi must be real while the cross power spectrum P_phipi need not be, calls this a limitation of the heuristic derivation, and states that the path-integral approach gives <xi_phi xi_pi> = <xi_pi xi_phi> proportional to Re P_phipi; it then neglects the momentum noise and draws one real-amplitude field noise per pair of opposite wave vectors under the reality condition dW_n = dW_{-n}^*.",
+   "evidence": "read at the locators, kb lead b68 (tracks/kb/lead_b68/DRAWS.md)",
+   "paper": "2405.10692",
+   "locator": "2405.10692v2:draft_JCAP.tex:L340; 2405.10692v2:draft_JCAP.tex:L351-356; 2405.10692v2:draft_JCAP.tex:L412-418; 2405.10692v2:draft_JCAP.tex:L452-460",
+   "origin": "tracks/kb/lead_b68"
+  },
+  {
+   "do": "verify",
+   "id": "@6",
+   "locator": "2405.10692v2:draft_JCAP.tex:L340; 2405.10692v2:draft_JCAP.tex:L351-356; 2405.10692v2:draft_JCAP.tex:L412-418; 2405.10692v2:draft_JCAP.tex:L452-460",
+   "evidence": "kb lead b68: the statement read at the locator lines in the stored source [VERIFIED]; the two-draw reading of 2401.08530 is labelled 'as written' (intent JUDGEMENT)."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "InflationEasy initialises each Fourier mode as exp(i 2 pi Y) sqrt(-ln X) u(kappa) with the complex lattice Bunch-Davies mode function u = L^{3/2} e^{-i omega tau}/(a sqrt(2 omega)), and the field velocity from the time derivative of the mode function with the same random realisations, then an inverse DFT to the real-space field; it states it does not use LATTICEEASY's procedure.",
+   "evidence": "read at the locators, kb lead b68 (tracks/kb/lead_b68/DRAWS.md)",
+   "paper": "2506.11797",
+   "locator": "2506.11797v2:main.tex:L231-242",
+   "origin": "tracks/kb/lead_b68"
+  },
+  {
+   "do": "verify",
+   "id": "@8",
+   "locator": "2506.11797v2:main.tex:L231-242",
+   "evidence": "kb lead b68: the statement read at the locator lines in the stored source [VERIFIED]; the two-draw reading of 2401.08530 is labelled 'as written' (intent JUDGEMENT)."
+  }
+ ]
+}

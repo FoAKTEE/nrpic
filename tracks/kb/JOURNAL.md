@@ -1616,3 +1616,24 @@ tracks/kb/lead_b68/scripts/zenodo_record.py, registered run). Prediction:
   params.txt) or nowhere in the package. Refuted if a top-level file names the parameters or the
   potential of that model explicitly.
 Refutation of the plan: a non-200 status or a redirect (then stop and report; no second request).
+
+Entry b68-5 (2026-12-02T20:20Z): outcome Z; predictions K (claims) and Q (QA, snapshot).
+- Run kb-20261202-201609-dfa5875 (closed; HTTP 200, 4450 bytes, no redirect, generic client string;
+  record kept in scratch only, nothing of it committed). Title matches the bib entry; doi
+  10.5281/zenodo.19387301, published 2026-04-02, CC-BY-4.0, open access.
+- Z1 FAILS in part: one file only, `paper_figures_dataset.zip`, 140,104,139 bytes; no top-level
+  .ipynb (the notebook is inside the archive per the description). Z2 FAILS in its grouping clause
+  (one archive, not files by model or kind); its size clause holds (140 MB). Z3 HOLDS trivially: no
+  top-level parameter file. The record's description says the archive holds the raw simulation
+  outputs, analytical benchmark spectra and a notebook for the mild- and the large-non-Gaussianity
+  scenarios; whether it holds the input parameters (box, joins) is not said. The inner listing is
+  not in the record; a second request (the archive's container listing) was not made (one fetch
+  allowed).
+- P-K: plan tracks/kb/lead_b68/plans/plan_claims.json (10 actions, apply.py of lead_b63; dry run
+  gave new claims 1027-1031, others unchanged): applied, it writes five claims on 2512.14649,
+  2502.06783, 2401.08530, 2405.10692, 2506.11797, each verified, 15 locator rows all resolved, other
+  claims unchanged. Refuted by an unresolved row or a changed other claim.
+- P-Q: QA and snapshot as in run kb-20261202-181952-a5ff9f7: 779 papers, 1031 claims, every locator
+  resolved (1445 + 15 = 1460); parse 752/779; golden hybrid 27-29 of 32 papers, 22-24 of 32
+  locations; C8 38-41 of 41; verify-downloads exit 1 for gr-qc/9412071 only; new snapshot, db/current
+  moves to it. Refuted by numbers outside these.
