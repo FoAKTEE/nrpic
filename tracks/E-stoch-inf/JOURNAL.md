@@ -927,3 +927,23 @@ on processors with v0.12, then M8, then the 256^3 turn with dump_vars.
 (4) DISK.md updated from E-20261202-054412-565bec7 (24 new directories, 0.30 GB; /data 5.9 TB free); nothing deleted.
 Failed predictions this session: none. Card-hours used: 0. Processor: R23 (2 cores, about 3 min), the du reading,
 a cached stage verify stopped unfinished.
+
+## 2026-12-02 (batch 59, lead of E, decision 0071): two card reads, eight helpers, the queue order, the note
+
+Start: worktree clean; 11 local commits of the helpers pushed (af9d3344b). No queue entry of this owner waited on
+"worktree not clean". Queue: q0150 submitted (job 6077 pending), q0151-q0154 waiting; q0147 and q0148 ended.
+(1) Cards. q0147 and q0148 closed (nrpic-run finish; 11.4 GB and 20.2 GB checksummed). Predictions were round1 entry 1
+(batch 49). Read in round1 entry 4: F1-a1 SR holds (Q = 16.00 on |n|^2 <= 4; leak Q = 4.00 above |n| = 16), USR fails
+as written (33 per cent, predicted 80; crossover near |n| ~ 10 as in SR); F3-c fails at N = 6 (1.83 > 1.2; the seed
+clause was not discriminating: r_M is seed independent to 1e-3). The first F1 read failed on a reader defect of mine
+(gt_xx against the release's gxx; E-20261202-124725-7b191e7, kept) and was rerun after the fix. Figures
+fig_f1pair_q0147.png and fig_f3c_seeds.png looked at.
+(2) QUEUE_ORDER.md written; 256^3 USR deck with dump_vars (smoke E-20261202-125132-2e6eadc, rc 0, the ten named
+variables); round1 entry 5 states the 256^3 prediction (crossover moves by 1.6-2.4 if it is the leak). No entry made:
+four of this owner wait.
+(3) Review part S: six helpers confirmed from artefacts with one number each (two recomputed from dumps by my own
+lines); f7 and dn_pairs running. PLAN.md section 8 (amendments accepted/rejected, dated).
+(4) Note R24: repro/gaps patch, section "Beyond the two papers", 31 ledger rows; predictions entry 41 held (entry 42).
+(5) Outbox core, kb, orch; inbox 1-16 acknowledged. No stage package changed (G0-G3 and G2T signed; G4 not started).
+Failed predictions this session: F1-a1 in USR (round1 entry 1 (c)); F3-c at N = 6 (round1 entry 1). Failed run: the
+first F1 read (reader defect). Card-hours: 0.29 (q0147, q0148). Processor: four registered runs, at most 4 cores.

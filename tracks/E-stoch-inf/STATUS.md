@@ -10,27 +10,26 @@ headline:    Signed G3 claim (GATE_REVIEW section 3): on 128 mirrored pairs of 1
              within three combined s.e.; a null result of stated precision, since reading and reference share the
              end-surface map: what the full evolution adds to the state at N_f is below 13 per cent of the delta-N
              skewness (0.0026 at 3 s.e.). The variance is excluded ((V) failed as written).
-last-result: Lead batch 56 (2026-12-01 21:34-22:10 PST):
-             - Owed items of 0066 item 3 done: note intro (v), abstract, Sec. tails and summary worded as the review
-               words the claim (F1, F2, F7); C9 parameter-space sketch and C15 architecture/timeline drawn with
-               paperfig; three ledger rows (F5 two numbers, the review's R2 decomposition). Note run_all R23
-               E-20261202-053925-9f05fd2 (all predictions of repro/note entry 39 held), 41 pages, 4.84 MB, pages 1,
-               2, 14, 41 read. CHECKLIST C9, C15 PASS, C2 line updated; stage report regenerated (FAIL only: verify stale, rerun owed).
-             - Cards: nothing of q0147, q0148, q0150-q0154 has ended (q0147 job 6049 pending); nothing closed or read.
-             - Release core-v0.12 not on main: no 256-cell deck written. F7 first runs F7-a, F7-b (processors);
-               F12 first M0-M7 (processors) on the v0.12 release, then M8 (0.1 card-h), then the turn at 256^3 with
-               dump_vars.
-             - DISK.md updated (E-20261202-054412-565bec7: 24 new directories, 0.30 GB; /data 5.9 TB free).
-open:        G4 list (0066 item 4): variance steps (mesh limit q0152-q0154; reference at vanishing window; account
-             against the common lattice sum) or variance left out; a sharp test of the lattice's own non-Gaussianity;
-             more seeds/meshes; second band and reading time; independent one-patch integrator; slicing; compaction
-             function. Note F6 (reviewer checks in ledger rows 180-182; estimator named in 162-163). G2T carried
-             items: stage/G2T/OPEN.md (0065 item 3 (c), (e) wait for q0150/q0151).
-queue:       waiting: q0148 E-f3c-seeds128, q0150 E-t128-mech, q0151 E-fs128-r1, q0152 E-g3-mesh160, q0153
-             E-g3-mesh192a, q0154 E-g3-mesh192b; submitted, pending: q0147 E-f1-amp128 (job 6049). All priority 2,
-             no chains.
-card-hours:  this session 0; G3 about 11.2 of 60 used; tensor q0137 0.11; future work 0.07 used (q0146), about
-             4.1 requested in the queue (q0147-q0154).
-risks:       RISKS.md R45 (variance), R51 (tensor momentum residual: derivation owed by core, branch
-             core/kick-order2), R53 (queue wait), R54 (FS amplitude), R55 (disk), R57 (variance mesh error), R58
-             (the signed framing must survive later edits). R56 closed.
+last-result: Lead batch 59 (2026-12-02, decision 0071):
+             - q0147 (F1 amplitude pair, 128^3, 0.14 card-h) closed and read (E-20261202-124838-841cc95): SR Q = 16.00
+               on |n|^2 <= 4, the stencil leak Q = 4.00 above |n| = 16 (648 of 648 face/generic shells); USR FAILED as
+               written (33 per cent induced, predicted >= 80): crossover to the leak near |n| ~ 10 as in SR.
+             - q0148 (F3-c four USR seeds, 0.15 card-h) closed and read (E-20261202-124940-fe973d0): median r_M on
+               super-Hubble shells 0.769, 0.883, 1.83 at N = 4, 5, 6; FAILED at N = 6 (> 1.2); seed independent to 1e-3.
+             - Helpers reviewed (REVIEW-wave3 part S): kick2/check, repro/gaps, f4, f8, f11, f12 CONFIRMED from their
+               artefacts, one number each recomputed or read back (even-K ratio 13.09 recomputed from dumps; seed
+               widths U3-U9 recomputed to 2.5e-4). f7 and kick2/dn_pairs still running (not reviewed).
+             - future/QUEUE_ORDER.md: all proposed card entries in order (tensor, published lattice, F4, F12, F7, F8,
+               F11), about 7.0 card-h and 130 GB; 256^3 F1 deck with dump_vars written and smoke-tested
+               (E-20261202-125132-2e6eadc). No entry made (four waiting). PLAN.md section 8 amendments dated.
+             - Note R24 (E-20261202-125600-2fb4d49): repro/gaps verdict table and patch, section "Beyond the two papers"
+               (0065/0066/0069 wording), 31 ledger rows; 44 pages, 4.88 MB; pages 19-20, 25, 41 read.
+             - Outbox: core (f8 flat-well fault, kick2 requests and option variants, f4 kink velocity error), kb
+               (STOLAS stop time, f_NL locators, coarse-graining of zeta), orch (state; q0146 ruling; approval of
+               the 256^3 F1 pair). Inbox 16 acknowledged.
+cards:       q0150 E-t128-mech (Slurm job 6077 pending); q0151 E-fs128-r1, q0152-q0154 E-g3-mesh* waiting (prio 1).
+             Next to enter (QUEUE_ORDER.md B): E-f1-mesh256s, E-f1-mesh256h, E-fs128-r2, F4 S entries.
+open:        f7 and kick2/dn_pairs (running in batch 59, review next lead); F1-a3 256^3 pair; q0150/q0151 reads;
+             variance steps of G3 (decision 0065 item 4(a)); paired set of 0069 item 2(c) after core's card check;
+             G4 list of decision 0066 item 4; full stage verify of G3 owed (cached run >15 min).
+card-hours:  this session 0.29 (q0147 0.14, q0148 0.15). Processor: three analyses and one smoke run, <= 4 cores.
