@@ -159,3 +159,16 @@ no-contraction build `scratch/core/build_b64_nofma` is 1.1 GB and is superseded 
 released (keep it until then: it is the reference build of FD-5). Two directories of other core sessions
 started at 14:37Z (core-20261202-143746-4c5ce3a, 7.8 GB; -143755-7f102e0, 3.3 GB) are not this session's.
 No chain of this session; nothing to thin; nothing deleted.
+
+## Batch 65, session "defects" (slot `wt/core-s8`, branch `core/defects`; reading core-20261202-170817-6e62827)
+
+Largest first (MB, `ionice -c3 nice du -sm`): `core-20261202-164054-2a7f21b` 7864 (byte regression
+of the branch: 75 items and the decks of `problems/scalar`, both executables; superseded as soon as
+the lead's regression of the merged candidate exists: could go then); `core-20261202-163358-96eabec`
+805 (items A and B, dumps of the 32-cell flat decks; the histories are what the journal reads: the
+dumps could go); `exe/core_defects` 378 (keep: published); `core-20261202-164050-624d354` 320 (FD-9
+on the new build and J0); `core-20261202-164505-459c4c1` 20 (processor twin of card entry q0168:
+KEEP until q0168 is judged); eight readings and tests of 1 MB each. In the worktree: `.work/
+build_cpu_defects` 1107 and `.work/build_gpu_defects` 281 (needed until the lead builds the merged
+candidate); the older `.work/build_cpu_fin`, `build_cpu_mf`, `build_gpu_mf` of earlier sessions of
+this slot were not measured. No chain, no restart file to thin. Nothing was deleted.

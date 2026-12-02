@@ -214,7 +214,7 @@ core-20261202-112116-314c2c7, group A, figure `fig_acf_trackA.png`):
 So: use it with `deposit_shape = pcs` (root-face steps down by 10 to 16, a ripple of about
 1 per cent left, which the deck's two binomial passes do not remove: 1.03 per cent). With
 `cic` it is WORSE than the release's rule at one or two particles per cap cell (the code
-prints a note at start-up); with `tsc` the staircase becomes kinks of about the same size.
+printed a note at start-up on `core/tracks-acf`; from branch `core/defects` on it STOPS there with status 1 and a line naming pcs and tsc, decision 0073 item 2(a), run core-20261202-163358-96eabec); with `tsc` the staircase becomes kinks of about the same size.
 The lead's design note (NEXT_SOURCE item 14, "continuous across lattice faces" for A's cic
 deck) does not hold for cic; it holds for pcs.
 
