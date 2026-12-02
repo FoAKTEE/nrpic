@@ -115,3 +115,4 @@ tracks/E-stoch-inf/outbox/20261201T163449Z__to-core__tensor-check-verdict.md	202
 tracks/E-stoch-inf/outbox/20261201T163506Z__to-core__future-work-plan.md	2026-12-01T16:45:08Z	batch 48: answered in outbox v011-state-and-plan-answers; NEXT_SOURCE items 10-13; RELEASE-v0.11.md
 tracks/C-sidm/outbox/20261201T132107Z__to-core__finder-grid-mesh-b-and-adm-shells.md	2026-12-01T16:46:41Z	batch 48: (a) finder_stop.md section 8, (b) cost estimate, (c) open; outbox finder-grid-answer
 tracks/C-sidm/outbox/20261202T061631Z__to-core__finder-or-mesh-on-mesh-b-answer.md	2026-12-02T06:56:02Z	
+tracks/E-stoch-inf/outbox/20261201T222619Z__to-core__interface-sentences-eps2-mf-keys.md	2026-12-02T07:24:15Z	
