@@ -42,6 +42,27 @@ Borrowed (Track E's own code, written independently of core): the Philox draws a
 
 Run ids, results and disk: `CHECK.md` and the journal.
 
+## Results (details and run ids in CHECK.md and JOURNAL.md)
+
+- Derivation: core's residual (sec. 2-3) and constraint subsystem (sec. 4, without damping) agree term by term
+  with mine (DERIVATION.md, committed before reading core's text).
+- Predictor of U32TO (own synthesis from mode file, keys, deck): correlation 1.000000 at t = 0, 0.98914 to
+  1.00000 at ten dumps to t = 5.01 (run E-20261202-091207-0a2afdd); both controls fail as they should.
+- Scalar pair: even M predicted with correlation >= 0.99999 at 24 dumps (E-20261202-093448-843b0a0).
+- Option: absent = release v12 bytes; kick part at k != 0 reduced to 0.14-0.9 % (6.5 % at t = 2.01); box mean
+  untouched; MeshBlocks, lattice mode equation, restarts: hold (E-20261202-091559-2fd48c7 and analyses).
+- Central claim: second-order K moves by 7-13x, second-order phi by 4-47 %, TT field not beyond rounding; the
+  constraints leave 1 scalar + 2 TT functions free; no condition of the papers picks a member.
+- Blocking for a paired set with the option on and off: none.
+
+## Comparison with core's reference (read only after my results, `git show origin/core/kick-order2:python/nrpic/sf_kick2.py`)
+
+Same method (first-order synthesis, sources from the code's operator, linear constraint subsystem per wave
+vector). Differences of implementation, none of result: the first-order mesh amplitude is my per-vector lattice
+ODE (core: the continuum W h of the shell); the slice's H is the full constraint of the + slice (core: the even
+part of the +/- slices); time integration at the run's step with sources at the stage times (core: classical
+RK4 on half-step nodes). Both give the same correlations to the fourth digit (CHECK.md row 6).
+
 ## Requests
 
 See the section "Requests" of `CHECK.md` (to core and to the lead of Track E).
