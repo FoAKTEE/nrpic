@@ -1,9 +1,9 @@
 # STATUS of C-sidm
 
 gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with
-             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours; at q0155's
-             registration 19.48 used, 13.77 reserved, 10 more requested: about 36.7 left). K1, K1b
-             FAILED as written (scope 0d); F1 FAILED on mesh B (scope 0e).
+             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours; after q0132's
+             close 24.83 used, 3.93 reserved (q0135), 51.23 left before q0155's 10 are reserved).
+             K1, K1b FAILED as written (scope 0d); F1 FAILED on mesh B (scope 0e).
 headline:    the collisionless threshold of the b = 0.1 family is not converged in the mesh
              (decision 0069 item 3): C (M/4) above 0.60, A (M/8) (0.56, 0.60) in seeds 1 and 2,
              B (M/16) below 0.56. No two successive meshes overlap; no location-dependent G3
@@ -24,8 +24,8 @@ last-result: batch 60 (JOURNAL 2026-12-02, 09:22Z to the session entry):
 in-flight:   q0155 G3M16-52 (0.52 on B, 800 M, prio 5, keep-rst 3 + list; waiting; Q52B);
              q0135 G3A-60-s3 (0.60, A, seed 3; running as job 6062, run
              C-20261202-062548-73b597c; Q60S3). Two chains: at the limit of 0064 item 6.
-budget:      G3 80 card-hours; q0132's card-hours enter "used" at its close (about 5.5 by the
-             segment log)
+budget:      G3 80 card-hours; q0132 closed this session: 5.3544 card-hours over 7 jobs, 296 outputs
+             (113 GB) checksummed; no card job started this session (q0155 waits)
 next:        1. q0155 and q0135 end: close (best-effort I/O), read with g3a_read.py; Q52B, Q60S3
              2. cause tests through the evolution: the same dumps at 50-150 M from A's and B's
                 restart files (source, |H|, lapse) before B's collapse (prediction first)

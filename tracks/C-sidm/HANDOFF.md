@@ -8,7 +8,7 @@ wrappers pass KEEP_RST on, and rewrote DISK.md.
 
 State in three lines:
 1. G0, G1, G2 signed (coord/GATES.md). G3 open: K1, K1b FAILED as written (scope 0d), F1 FAILED on
-   mesh B (scope 0e). About 36.7 of 80 G3 card-hours left after q0155's request.
+   mesh B (scope 0e). About 41.2 of 80 G3 card-hours left after q0155's request (24.83 used).
 2. Brackets per mesh (b = 0.1): C (M/4) above 0.60; A (M/8) (0.56, 0.60), seeds 1, 2; B (M/16) below
    0.56. No two successive meshes overlap, so (decision 0069 item 3) no G3 statistic that depends on
    the threshold's location is stated, step 2 (Kn scan) waits. Table: JOURNAL 2026-12-02T09:40Z.
@@ -46,7 +46,7 @@ Start with:
 - Runs: dry test C-20261202-092457-ef73e7d; reader C-20261202-093943-a7d61a7; offline 370 M
   C-20261202-094001-9a8f1af with reader -094940-d68edb1 (OF56B refuted as worded: reason 6 at lmax 32;
   AD56B held: ADM 1.0009-1.0010 on B); disk C-20261202-094102-2339b69, -094114-cdcc86a; close of q0132
-  (C-20261201-175551-8a611f0, `nrpic-run finish`, started 09:20Z); test CT C-20261202-095208-d06a14f
+  (C-20261201-175551-8a611f0, closed 10:04Z: 296 outputs, 113 GB, 5.3544 card-hours); test CT C-20261202-095208-d06a14f
   (reader -100050-d832c84; the first start -095135-1ff302f was stopped: load above 110).
 
 ## Next, in order

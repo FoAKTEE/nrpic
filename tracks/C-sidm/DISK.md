@@ -29,7 +29,7 @@ Keep, per run, the first and the last restart file and those a gate record or a 
 remove the rest. `disk_thin.py` over the 31 completed runs with restart files (kept: first, last,
 plus G3A-60's 230, 240 and 340 M files of the offline searches, G3M16-60's 270, 290, 340 M and one
 more, N6b344's 350 M file): **about 1368 GB** freed. Runs not closed at the reading hold another
-158 GB that the same rule would free: G3M16-56 (C-20261201-175551-8a611f0, its close running; keep
+158 GB that the same rule would free: G3M16-56 (C-20261201-175551-8a611f0, closed at 10:04Z after the reading; keep
 also cc.00029.rst at 260 M and cc.00040.rst at 370 M, the files of this session's offline reading):
 about 101 GB; G3A-60-s3 (q0135, running): about 49 GB when it ends.
 

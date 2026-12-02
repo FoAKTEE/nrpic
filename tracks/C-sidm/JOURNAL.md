@@ -2335,3 +2335,29 @@ superseded by the second reading with bins aligned to A's cells (0.125 M), which
   cell [JUDGEMENT]: at t = 0 the constraint residual on B is deposit noise at the cell scale, while
   the cell-averaged source agrees with A. This is consistent with candidate (d) (more noise per
   cell on B) and is not a cause: whether that noise moves the threshold needs the card test (d).
+
+## 2026-12-02T10:05Z  session C-sidm lead (batch 60)  commits c7ee1d607..(this entry's commit)  runs C-20261202-092457-ef73e7d, -093943-a7d61a7, -094001-9a8f1af, -094102-2339b69, -094114-cdcc86a, -094940-d68edb1, -095135-1ff302f (stopped), -095208-d06a14f, -100004-4b11acb (superseded), -100050-d832c84 (closed: C-20261201-175551-8a611f0)
+
+- did: merged main (0069-0071); entered q0155 G3M16-52 first (0.52 on mesh B, prio 5, keep-rst 3 with
+  every third file named; prediction Q52B); closed q0132 (5.3544 card-hours, 296 outputs, 113 GB)
+  and read it with the five other b = 0.1 members; offline finder (lmax 32, 36) and ADM in shells at
+  370 M; answered 0069 item 3 (G2's King bracket on M/8 and M/16; candidates (a)-(d) with tests);
+  first cause test CT on processors; wrappers pass KEEP_RST on (dry test); DISK.md; scope 0e, OPEN,
+  review 24, RISKS 36-38; acks 4; outbox to orch (two requests).
+- found: 0.56 collapses on M/16 (t_c 258.89 M, t_H 268.0 M): brackets C above 0.60, A (0.56, 0.60),
+  B below 0.56, no overlap; the initial deposited source is the same on A and B to 1 per cent, no
+  step at level faces at t = 0, |H| on B about sqrt(8) times A's; B's horizon reads 0.964-0.98 of
+  its ADM mass (1.0009) and the flow does not settle (as for B's 0.60); the King bracket of G2 holds on
+  two meshes.
+- changed my mind about: (a) as a source-level effect at t = 0 (refuted); whether the mesh dependence
+  could threaten G2's signed bracket (it was measured on two meshes and stands).
+- failed predictions: Q56B (0.56 stable on B), OF56B as worded (reason 6 at lmax 32), CT.a (A's source
+  softer by 1-5 per cent). Failed or stopped runs: C-20261202-095135-1ff302f stopped (started above
+  the load limit, my error); C-20261202-100004-4b11acb superseded (bins at half of A's cell, my error).
+  Deviation on record: q0132 was read before its close finished (chain DONE ten hours earlier; the
+  close ended 10:04Z, completed). Journal times were written ahead of `date -u` three times and
+  corrected in the following commits.
+- open: q0155 (waiting), q0135 (running, job 6062); the orchestrator's ruling on what G3 delivers with
+  disjoint brackets and on test (d); cause tests through the evolution.
+- card-hours: none started this session; closed this session 5.3544 (q0132); G3 used 24.83 of 80,
+  reserved 3.93 (q0135), q0155 requests 10 at dispatch.

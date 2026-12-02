@@ -15,8 +15,9 @@ overlap), scope section 0e.
 | closed this session: G3M4-60 (both jobs) 0.94, G3A-60-s2 1.83, G3A-56-s2 2.56 | 5.33 |
 | used in all after these closes (`nrpic-run budget`, 06:16Z) | 19.48 |
 | reserved at batch 56: G3M16-56 (q0132) and G3A-60-s3 (q0135) | 9.83 |
-| batch 60: q0132 ended (DONE 800 M; its card-hours enter "used" at its close, about 5.5 by the segment log); G3M16-52 entered (q0155, 10 requested; budget at registration: used 19.48, reserved 13.77) | 10 |
-| **left of 80 after these (budget at q0155's dry run)** | **about 36.7** |
+| batch 60: q0132 closed (5.3544 over 7 jobs); `nrpic-run budget` after it: used 24.83, reserved 3.93 (q0135) | 24.83 used |
+| batch 60: G3M16-52 entered (q0155, waiting; 10 requested, reserved at dispatch) | 10 |
+| **left of 80 after these** | **about 41.2** |
 
 ## Item by item
 
