@@ -1,71 +1,72 @@
 # HANDOFF of C-sidm
 
-For a reader with no memory of the last session. That session was the batch-56 lead session of
-2026-12-02 (05:34-06:2x UTC): it closed and read three G3 chains (mesh C, two seed-2 members on mesh
-A), ran two processor tests that separate the horizon finder from the mesh on mesh B (FM, FV),
-wrote DISK.md and stage/G3/OPEN.md, and posted to core and the orchestrator.
+For a reader with no memory of the last session. That session was the batch-60 lead session of
+2026-12-02 (09:18-10:4x UTC): it entered the 0.52 member on mesh B (q0155), read q0132 (0.56 on mesh
+B: collapses; F1 fails on B), answered decision 0069 item 3 (G2's King bracket was measured on two
+meshes and stands; candidates for the mesh dependence with their cheapest tests), made both chain
+wrappers pass KEEP_RST on, and rewrote DISK.md.
 
 State in three lines:
-1. G0, G1, G2 signed (coord/GATES.md). G3: 80 card-hours, 19.48 used, 9.83 reserved, 50.69 left.
-   K1 and K1b FAILED as written (scope 0b, 0d): the irreducible mass enters no G3 number.
-2. Bracket (0.56, 0.60) holds on mesh A (M/8) in seeds 1 and 2. M/4 (mesh C) does not collapse 0.60
-   in 600 M and leaves the series. On M/16 (mesh B) 0.60 collapses and 0.56 (q0132, running) shows a
-   found horizon from 268 M: if confirmed at close, F1 fails on mesh B (threshold moves with mesh).
-3. Finder or mesh on B: the mesh. The finder converges on a vacuum M/16 horizon (FV); on the cluster
-   slices the flow lands on the round-sphere zero (FM); B's expansion field is rough at its cell scale.
+1. G0, G1, G2 signed (coord/GATES.md). G3 open: K1, K1b FAILED as written (scope 0d), F1 FAILED on
+   mesh B (scope 0e). About 36.7 of 80 G3 card-hours left after q0155's request.
+2. Brackets per mesh (b = 0.1): C (M/4) above 0.60; A (M/8) (0.56, 0.60), seeds 1, 2; B (M/16) below
+   0.56. No two successive meshes overlap, so (decision 0069 item 3) no G3 statistic that depends on
+   the threshold's location is stated, step 2 (Kn scan) waits. Table: JOURNAL 2026-12-02T09:40Z.
+3. The threshold falls with each halving of the cell toward the binding-energy maximum 0.5404.
+   Causes not named; candidates (a) cells across H_c, (b) level faces in the matter (the root-level
+   cap of 0064 item 5 does NOT act: deposit_adaptive false), (c) gauge, (d) noise per central cell.
 
 Owner: C-sidm. Branch: `track/C-sidm`. Worktree: `/data/haiyangw/nrpic/wt/C-sidm`.
 Start with:
 `cd /data/haiyangw/nrpic/wt/C-sidm && git merge --no-edit main && git status --short && harness/bin/nrpic-ctx inbox && harness/bin/nrpic-queue list --owner C-sidm && test -e /data/haiyangw/nrpic/locks/PAUSE && echo PAUSED`
 
-## Queued or running (shared queue; release card build core-v0.10)
+## Queued or running (shared queue)
 
-- q0132 G3M16-56 (0.56, mesh B, tlim 800 M, finder lmax 32 every 2 M): run C-20261201-175551-8a611f0;
-  six segments done (731.9 M of 800 M, events.log), segment 7 pending as Slurm job 6053 (one
-  more segment, about 0.4 card-hours).
-  When chain/STATUS is DONE: `nrpic-run finish C-20261201-175551-8a611f0` in the background (hashes
-  about 86 GB, 10-15 min), then `g3a_read.py --out ... G3M16-60:0.60:C-20261129-140759-a5946b3
-  G3M16-56:0.56:C-20261201-175551-8a611f0`; judge Q56B (JOURNAL 2026-12-01T13:17Z) and F1 on B.
-  If a Slurm place is needed, this chain is the one to give up first (its fate is decided): touch
-  its chain/STOP so it ends after the running segment.
-- q0135 G3A-60-s3 (0.60, mesh A, seed 3, 600 M): waiting; prediction Q60S3 (JOURNAL 2026-12-01T13:17Z).
-- Not queued (chain limit, 0064 item 6: two chains in Slurm and queue together): G3A-56-s3 (deck
-  `longruns/inputs/G3A_tmb01_Z0p5600_N1e6_s3_kin.athinput`, smoke-tested), and the proposed 0.52 on
-  mesh B (no deck yet; make_decks_g3d.py with the 0.52 table).
+- q0155 G3M16-52 (0.52, mesh B, seed 1, tlim 800 M, release card build core-v0.10, priority 5, about
+  10 segments, 10 card-hours requested, `--keep-rst 3 --keep-rst-list 0,3,...,90`): waiting. Deck
+  `longruns/inputs/G3M16_tmb01_Z0p5200_N1e6_s1_kin.athinput` (make_decks_g3d.py --only-b52).
+  Prediction Q52B (JOURNAL 2026-12-02T09:22Z): stable to 800 M, about 60 per cent; Q52B.2 if it
+  collapses, t_c > 300 M. It reads into scope 0e (B's lower bracket end).
+- q0135 G3A-60-s3 (0.60, mesh A, seed 3, 600 M): running (job 6062 at 09:18Z), run
+  C-20261202-062548-73b597c; prediction Q60S3 (JOURNAL 2026-12-01T13:17Z). Reads into F1 on A.
+- When a chain ends: `ionice -c2 -n7 nice harness/bin/nrpic-run finish <run>` in the background
+  (NOT idle class: under load it hashed at 25 MB/s), then
+  `g3a_read.py --out ... <label>:<Z0>:<run> ...` beside the members of the bracket table.
+- Not queued (chain limit 0064 item 6): G3A-56-s3 (deck ready), the card cause test (d) (request B in
+  outbox 20261202T094238Z).
 
 ## Key files and runs of this session
 
-- `stage/G3/OPEN.md` (lacks item by item, card-hours), `scope/SCOPE_G3.md` section 0d, `DISK.md`,
-  `stage/REVIEW-wave3.md` section 23, outbox 20261202T061631Z (to core, to orch).
-- Scripts: `longruns/scripts/fm_test.sh`, `fm_scan.sh`, `fm_read.py`, `fv_test.sh`, `fv_read.py`;
-  `offline_grid.sh` gained OFF_SCAN (scan parameters) and OFF_PAR (cases at a time);
-  `disk/disk_list.sh`, `disk_join.py`, `disk_thin.py`.
-- Runs: readers C-20261202-054425-1e35f25 (mesh C), -061318-0c96000 (0.60 s2), -061538-07ab5bb (0.56
-  s2); FM C-20261202-054027-d9e087b (mesh C scans, ADM on B; its scan cases failed), -055316-dc12714
-  (scans), -055741-b74fee2 (reader); FV -055700-272d9c8, -061412-8e5f5ae; disk -054413-f023ac3,
-  -054541-6b417a8.
+- JOURNAL 2026-12-02 entries 09:22Z (Q52B), 09:25Z (WD outcome, OF56B/AD56B predictions), 09:39Z (G2's
+  King bracket; cause candidates), 09:40Z (q0132 read, bracket table), and the session entry.
+- `scope/SCOPE_G3.md` section 0e, `stage/G3/OPEN.md`, `stage/REVIEW-wave3.md` section 24, `DISK.md`,
+  `RISKS.md` 36-38, outbox 20261202T094238Z (to orch: two requests).
+- Scripts: `longruns/scripts/make_decks_g3d.py` (--only-b52), `continue_chain.sh` and `seq/qitem.sh`
+  (retention passed on), `wrapper_drytest.sh`, `of56b.sh`.
+- Runs: dry test C-20261202-092457-ef73e7d; reader C-20261202-093943-a7d61a7; offline 370 M
+  C-20261202-094001-9a8f1af; disk C-20261202-094102-2339b69, -094114-cdcc86a; close of q0132
+  (C-20261201-175551-8a611f0, `nrpic-run finish`, started 09:20Z).
 
 ## Next, in order
 
-1. q0132 ends: close, read, Q56B, F1 on mesh B; record in SCOPE_G3 0d and OPEN.md.
-2. The orchestrator's ruling on F1 per mesh (request in outbox to orch): 0.52 on mesh B (about 8.6
-   card-hours) or another route; then G3A-56-s3. Step 2 (Kn scan) only after the review and F1.
-3. Processor work while cards wait: F4 deck generator (monoenergetic family, SCOPE_G3 2b); the
-   remnant's rough expansion field on B (remnant particles, excision or Z4c noise at M/16; e.g. the
-   scan at 340 M on A and B with the remnant particles removed is not possible offline: think first).
+1. q0155 and q0135: close and read (above); record B's bracket and seed 3 in scope 0e and OPEN.md.
+2. Processor cause tests (a)+(b) (no card): continue the 0.56 deck on A and on B for one cycle from
+   t = 0 with a mesh dump of the deposited density and the constraints; compare the central rho_0 with
+   the table's n_c and look for steps at the level faces (1.95 M on B, 3.9 M on A). Prediction first.
+3. The orchestrator's ruling on requests A (what G3 delivers with disjoint brackets) and B (test (d)).
 4. G2 leftovers: bracket-leg constraint histories figure; schem_ladder labels; OPEN.md 'runs'.
 
 ## Traps
 
 - Never edit a shell script while a registered run executes it (bash reads it as it runs).
-- Restart file times: index != t/10; read the time at byte 232 after the `<par_end>` line
-  (`scratch/C-sidm/tmp/rst_times.py`).
-- An offline case with `flow_iterations_0` below the deck's `polish_iterations_0` (100) is refused at
-  start-up: set polish_iterations_0 = 0 with a short flow.
+- Restart file numbers drift from t/10 by one per wall-clock stop; read the time at byte 232 after
+  `<par_end>` (`scratch/C-sidm/tmp/rst_times.py`).
+- An offline case with `flow_iterations_0` below the deck's `polish_iterations_0` (100) is refused.
 - A found search writes `ah_found_a0_0 = true` into later restart files: scans need
-  `fastflow/ah_found_a0_0=false`.
-- Closing a G3 chain hashes 65-90 GB (6-15 min, more under I/O load): run `nrpic-run finish` in the
-  background, one at a time (each commits a manifest).
-- Commit with explicit paths; nrpic-run commits manifests itself and refuses a dirty tree; never kill
-  by pattern; at most 6 cores; temporary files in scratch/C-sidm/tmp/; write journal times from
-  `date -u`, not ahead.
+  `fastflow/ah_found_a0_0=false` (offline_grid.sh sets it).
+- `--package tracks/C-sidm/longruns` entries are refused by the dispatcher if longruns is dirty when
+  they are dispatched: commit longruns edits at once while q0155 waits.
+- Journal times: take them from `date -u` when writing (twice this session they were written ahead
+  and corrected).
+- Commit with explicit paths; nrpic-run commits manifests itself; never kill by pattern; at most 6
+  cores; temporary files in scratch/C-sidm/tmp/.

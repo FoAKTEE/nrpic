@@ -1,35 +1,34 @@
 # STATUS of C-sidm
 
 gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with
-             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours; 19.48
-             used, 9.83 reserved, 50.69 left). K1 FAILED as written; K1b FAILED as written
-             (scope 0d): M_irr enters no G3 number, f_0 carries the scan.
-headline:    on mesh A (M/8) the collisionless b = 0.1 bracket (0.56, 0.60) holds in seeds 1 and 2;
-             the threshold moves with the mesh: M/4 holds 0.60 stable for 600 M, and on M/16 the
-             0.56 member shows a found horizon from 268 M in its running chain (read at close).
-             The 0.036 by which mesh B's horizon reads below A's is in the B slice, not the finder.
-last-result: batch 56 (JOURNAL 2026-12-02, 05:40Z to 06:16Z):
-             - G3M4-60 (mesh C) closed: no collapse, no trapped sphere at 340/600 M (M4.1 refuted;
-               C-20261202-054425-1e35f25, -054027-d9e087b)
-             - G3A-60-s2: collapse t_c 232.70 M, in-run lmax-32 horizon 1.0004 at t_H + 100
-               (Q60S2 held; C-20261202-061318-0c96000); G3A-56-s2 stable to 600 M (Q56S2 held;
-               C-20261202-061538-07ab5bb)
-             - finder or mesh: FV (finder on Track D's vacuum M/16 horizon: 0.99998, residual
-               2e-10; C-20261202-055700-272d9c8) and FM (round-sphere zero equals the flow's
-               surface on A and B; B's expansion field rough at its cell scale; B's horizon still
-               grows; C-20261202-055316-dc12714, -055741-b74fee2); ADM mass in shells on B equals
-               A's to 4e-4
-             - DISK.md: 1926 GB, 1554 GB restart files; thinning frees about 1234 GB (nothing
-               deleted; C-20261202-054413-f023ac3, -054541-6b417a8)
-in-flight:   q0132 G3M16-56 (mesh B, 0.56, 800 M; chain running, segment 7 pending as job 6053;
-             run C-20261201-175551-8a611f0); q0135 G3A-60-s3 (waiting). Two chains: at the limit
-             of 0064 item 6; nothing new entered. No local run left running.
-budget:      G3 80 card-hours; used 19.48 (closed this session 5.33); reserved 9.83
-next:        1. close q0132 when its chain ends; g3a_read with G3M16-60; judge Q56B and F1 on B
-             2. the review's decision on F1 per mesh (outbox 20261202T061631Z to orch); if a
-                place frees: G3A-56-s3 (deck ready) or 0.52 on mesh B (proposed)
-             3. F4 deck generator (monoenergetic family, processors only)
-risks:       RISKS.md 1-37; 33, 34 updated; 36 (threshold moves with the mesh), 37 (disk) new
+             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours; at q0155's
+             registration 19.48 used, 13.77 reserved, 10 more requested: about 36.7 left). K1, K1b
+             FAILED as written (scope 0d); F1 FAILED on mesh B (scope 0e).
+headline:    the collisionless threshold of the b = 0.1 family is not converged in the mesh
+             (decision 0069 item 3): C (M/4) above 0.60, A (M/8) (0.56, 0.60) in seeds 1 and 2,
+             B (M/16) below 0.56. No two successive meshes overlap; no location-dependent G3
+             statistic is stated. G2's King bracket (0.324, 0.344) was measured on M/8 AND M/16 and
+             stands (two meshes, same bracket).
+last-result: batch 60 (JOURNAL 2026-12-02, 09:22Z to the session entry):
+             - G3M16-56 (q0132, C-20261201-175551-8a611f0) read: collapses, t_c 258.89 M, t_H
+               268.0 M, H1 met; in-run M_irr (lmax 32) 0.964 at t_H + 100 (reader
+               C-20261202-093943-a7d61a7). Q56B refuted, F1 fails on B
+             - offline at 370 M: OF56B/AD56B, run C-20261202-094001-9a8f1af (see JOURNAL)
+             - wrappers pass KEEP_RST/KEEP_RST_LIST on (dry test C-20261202-092457-ef73e7d, 6/6)
+             - DISK.md: 2020 GB, 1625 GB restart files; thinning frees about 1368 GB (+158 GB of
+               two chains not closed); nothing deleted (C-20261202-094102-2339b69, -094114-cdcc86a)
+             - cause candidates (a)-(d) with their cheapest tests (JOURNAL 09:39Z, scope 0e)
+in-flight:   q0155 G3M16-52 (0.52 on B, 800 M, prio 5, keep-rst 3 + list; waiting; Q52B);
+             q0135 G3A-60-s3 (0.60, A, seed 3; running as job 6062, run
+             C-20261202-062548-73b597c; Q60S3). Two chains: at the limit of 0064 item 6.
+budget:      G3 80 card-hours; q0132's card-hours enter "used" at its close (about 5.5 by the
+             segment log)
+next:        1. q0155 and q0135 end: close (best-effort I/O), read with g3a_read.py; Q52B, Q60S3
+             2. processor cause tests (a)+(b): one-cycle dumps of the deposited density on A and B
+                at t = 0 (prediction first)
+             3. the orchestrator's ruling on what G3 delivers with disjoint brackets (outbox
+                20261202T094238Z); then (d) on a card if approved
+risks:       RISKS.md 1-38; 36, 37 updated; 38 new (reading before a slow close)
 open G2 owed: bracket-leg constraint histories in a package figure; two labels of
              schem_ladder.png say "turning-point"; OPEN.md 'runs' item can close with
              C-20261129-060708-dd630c3
