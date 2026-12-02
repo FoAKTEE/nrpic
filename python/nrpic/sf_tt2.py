@@ -38,6 +38,7 @@ Tensor components are stored as [3, 3, ...].
 """
 import numpy as np
 
+from . import rng
 from . import scalar_field as sf
 from . import sf_tensor as st
 
@@ -321,6 +322,8 @@ def model_from_deck(deck, mode_file=None, tensor_mode_file=None):
                           ("scalar_field", "noise_mode_eq", (None, "shells")),
                           ("scalar_field", "noise_background_eq", (None, "constraint")),
                           ("scalar_field", "nfields", (None, "1")),
+                          ("scalar_field", "noise_draws", (None, "pair", "independent",
+                                                           "equal")),
                           ("scalar_field", "noise_kick_pi", (None, "true")),
                           ("scalar_field", "noise_kick_k", (None, "true")),
                           ("scalar_field", "noise_kick_a", (None, "true")),
@@ -358,7 +361,8 @@ def model_from_deck(deck, mode_file=None, tensor_mode_file=None):
                 cfl=float(d("time", "cfl_number")), nghost=int(d("mesh", "nghost")),
                 pi_sign=float(d("scalar_field", "noise_pi_sign", "1.0")),
                 projector=d("scalar_field", "noise_projector", "stencil"),
-                slice_window=d("problem", "slice_window", "true") == "true")
+                slice_window=d("problem", "slice_window", "true") == "true",
+                draws=d("scalar_field", "noise_draws", "pair"))
 
 
 # ---------------------------------------------------------------------- the reference
@@ -377,7 +381,7 @@ class Reference:
                  length, sigma=1.0, sharpness=5.0, mode_scale=1.0, cfl=0.25, nghost=4,
                  pi_sign=1.0, projector="stencil", slice_window=True, deriv="stencil",
                  source="formula", terms=TERMS, split=False, second_order=True, dt=None,
-                 chunk=24, tensor=None):
+                 chunk=24, tensor=None, draws="pair"):
         kind, par = potential
         self.v, self.dv = sf.potential(kind, **par)
         self.d2v = sf.potential_d2(kind, **par)
@@ -398,6 +402,13 @@ class Reference:
         self.r0 = np.asarray(mode_r)[idx]*mode_scale
         self.dr0 = np.asarray(mode_dr)[idx]*mode_scale
         self.alpha = sf.mode_alpha(seed, 0, 0, self.n)
+        # <scalar_field> noise_draws (scalar_field_draws.cpp): the coefficient of a mode
+        # is Re(X) A + i Im(X) B for a shell factor X; pair and equal: B = A, X A
+        if draws not in ("pair", "independent", "equal"):
+            raise ValueError("draws must be pair, independent or equal")
+        self.draws = draws
+        self.alpha2 = (sf.mode_alpha(seed, rng.stochastic_second_draw(0), 0, self.n)
+                       if draws == "independent" else self.alpha)
         self.kshell = 2.0*np.pi*np.sqrt(self.shell_n2)/length
         self.norm = length**-1.5
         # symbols of the kick set
@@ -416,6 +427,7 @@ class Reference:
         self.h0 = np.zeros(self.shell_n2.size, dtype=complex)
         self.dh0 = np.zeros(self.shell_n2.size, dtype=complex)
         self.tpol = None
+        self.tpol2 = None
         if tensor is not None:
             trow = {int(a): i for i, a in enumerate(tensor["n2"])}
             tidx = np.array([trow[int(x)] for x in self.shell_n2])
@@ -424,6 +436,11 @@ class Reference:
             ep, ec = st.polarisation(kap)
             bp, bc = st.amplitudes(seed, self.n)
             self.tpol = (ep*bp[:, None, None] + ec*bc[:, None, None]).transpose(1, 2, 0)
+            self.tpol2 = self.tpol
+            if draws == "independent":
+                bp, bc = st.amplitudes(seed, self.n, second=True)
+                self.tpol2 = (ep*bp[:, None, None]
+                              + ec*bc[:, None, None]).transpose(1, 2, 0)
         # placement of the modes in the transform of the mesh
         nn = nroot
         self.ph = np.exp(1j*np.pi*self.n.sum(axis=1)/nn)
@@ -436,6 +453,21 @@ class Reference:
             self.q2s_grid = q2g.sum(axis=1)
         self.state = self.initial(phi0, pi0, slice_window)
         self.time, self.cycle = 0.0, 0
+
+    # ---- the two draws of a mode
+    def _amp(self, x):
+        """Coefficient per mode of the shell factor x (per mode already): x A, or with
+        two draws Re(x) A + i Im(x) B."""
+        if self.draws == "pair":
+            return x*self.alpha
+        return x.real*self.alpha + 1j*x.imag*self.alpha2
+
+    def _tamp(self, x):
+        """The same for the tensor sector, [3, 3, M]: x sum_s eps^s A^s, or
+        Re(x) sum_s eps^s A^s + i Im(x) sum_s eps^s B^s."""
+        if self.draws == "pair":
+            return x*self.tpol
+        return x.real*self.tpol + 1j*x.imag*self.tpol2
 
     # ---- lockstep background and shell factors
     def background(self, bg, r, dr):
@@ -463,7 +495,7 @@ class Reference:
         w, w1 = (b["W"], b["W1"]) if windowed else (1.0, 0.0)
         ash = self.norm*w*self.r0
         bsh = self.norm*(w1*self.r0 + w*self.dr0)
-        am, bm = ash[self.shell]*self.alpha, bsh[self.shell]*self.alpha
+        am, bm = self._amp(ash[self.shell]), self._amp(bsh[self.shell])
         psi = -b["eps1"]*b["H"]*b["a"]**2*bm/self.q2s
         amp = am - psi
         m = self.n.shape[0]
@@ -475,8 +507,8 @@ class Reference:
         z33 = np.zeros((3, 3, m), dtype=complex)
         g0, a0 = z33.copy(), z33.copy()
         if self.tpol is not None:      # tensor part of the slice (NoiseTensorSlice)
-            g0 = (self.norm*w*self.h0)[self.shell]*self.tpol
-            a0 = -0.5*(self.norm*(w1*self.h0 + w*self.dh0))[self.shell]*self.tpol
+            g0 = self._tamp((self.norm*w*self.h0)[self.shell])
+            a0 = -0.5*self._tamp((self.norm*(w1*self.h0 + w*self.dh0))[self.shell])
         st8 = [bg, self.r0.copy(), self.dr0.copy(), sc, g0, a0,
                np.zeros((3, m), dtype=complex)]
         if self.second_order:
@@ -538,7 +570,7 @@ class Reference:
         hub, pib, chib, kb, e1 = b["H"], b["pib"], b["chib"], b["Kb"], b["eps1"]
         dbg = np.array([pib, -3.0*hub*pib - b["dv"], hub])
         ddr = -b["fric"]*dr - (self.kshell/b["a"])**2*r
-        inn = b["src"][self.shell]*self.alpha
+        inn = self._amp(b["src"][self.shell])
         f, p1, u, kh, th = sc
         kap = kh + 2.0*th
         q, q2s = self.q.T, self.q2s
@@ -558,7 +590,7 @@ class Reference:
         if self.tpol is not None and self.tensor["kick"]:
             # d_t At_ij += -(1/2) T^h_ij, S_h = h W'' + (2 h' + 3 H h) W'
             s_h = self.norm*(ht*b["W2"] + (2.0*dht + 3.0*hub*ht)*b["W1"])
-            da = da - 0.5*s_h[self.shell]*self.tpol
+            da = da - 0.5*self._tamp(s_h[self.shell])
         ddht = -3.0*hub*dht - (self.kshell/b["a"])**2*ht
         dgg = 1j*q*(-(4.0/3.0)*kh - (2.0/3.0)*th + 16.0*np.pi*pib*f)
         out = [dbg, dr, ddr, dsc, -2.0*a, da, dgg]

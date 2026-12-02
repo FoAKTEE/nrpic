@@ -36,6 +36,7 @@ while T_k rotates.  That ensemble is not isotropic on the lattice and has a net 
 """
 import numpy as np
 
+from . import rng
 from . import scalar_field as sf
 from . import sf_tensor as st
 from . import sf_tt2 as t2
@@ -49,6 +50,12 @@ GAUGES = ("syn", "poisson", "poisson91", "flat", "flat2")
 VARIANTS = ("code", "syn", "poisson", "poisson91", "flat", "flat2", "matter", "rest",
             "dec", "flat_metric")
 DOF = {"R": 0, "+": st.DOF_TENSOR_PLUS, "x": st.DOF_TENSOR_CROSS}
+# <scalar_field> noise_draws = independent: every degree of freedom splits in two with
+# independent draws, "<dof>:re" (the real part of its mode function, the draw of the
+# degree of freedom itself) and "<dof>:im" (i times the imaginary part, the second draw)
+for _d in ("R", "+", "x"):
+    DOF[_d + ":re"] = DOF[_d]
+    DOF[_d + ":im"] = rng.stochastic_second_draw(DOF[_d])
 
 
 # ------------------------------------------------------------------------------ the deck
@@ -83,10 +90,25 @@ class Transfer(t2.Reference):
 
     def __init__(self, dof, kicks=True, **model):
         self.kicks = kicks
-        model = dict(model, second_order=False)
+        model = dict(model, second_order=False, draws="pair")
+        # "<dof>:re", "<dof>:im": the transfer of one part of the mode function (the
+        # system is real-linear: the two transfers add up to that of the whole)
+        base, _, part = dof.partition(":")
+        if part:
+            if part not in ("re", "im"):
+                raise ValueError("part of a degree of freedom: re or im")
+            cut = ((lambda x: np.asarray(x).real.astype(complex)) if part == "re"
+                   else (lambda x: 1j*np.asarray(x).imag))
+            if base == "R":
+                model = dict(model, mode_r=cut(model["mode_r"]),
+                             mode_dr=cut(model["mode_dr"]))
+            elif model.get("tensor") is not None:
+                model = dict(model, tensor=dict(model["tensor"],
+                                                h=cut(model["tensor"]["h"]),
+                                                dh=cut(model["tensor"]["dh"])))
         super().__init__(**model)
         m = self.n.shape[0]
-        if dof == "R":
+        if base == "R":
             self.alpha = np.ones(m, dtype=complex)
             self.tpol = None
         else:
@@ -96,7 +118,7 @@ class Transfer(t2.Reference):
             kap = st.wave_vector(self.n, model["nroot"], model.get("nghost", 4),
                                  model.get("projector", "stencil"))
             ep, ec = st.polarisation(kap)
-            self.tpol = (ep if dof == "+" else ec).transpose(1, 2, 0).astype(complex)
+            self.tpol = (ep if base == "+" else ec).transpose(1, 2, 0).astype(complex)
         self.dof = dof
         self.state = self.initial(model["phi0"], model["pi0"],
                                   model.get("slice_window", True))
@@ -112,10 +134,12 @@ def transfers_of(model, kicks=True):
     """The Transfer objects of a model: "R" unless the scalar scale is zero, "+" and "x"
     with the tensor sources."""
     out = []
+    # noise_draws = independent: two parts per degree of freedom, each with its own draw
+    parts = (":re", ":im") if model.get("draws", "pair") == "independent" else ("",)
     if model.get("mode_scale", 1.0) != 0.0:
-        out.append(Transfer("R", kicks, **model))
+        out += [Transfer("R" + p, kicks, **model) for p in parts]
     if model.get("tensor") is not None:
-        out += [Transfer("+", kicks, **model), Transfer("x", kicks, **model)]
+        out += [Transfer(d + p, kicks, **model) for d in ("+", "x") for p in parts]
     if not out:
         raise ValueError("no stochastic sector")
     return out

@@ -215,3 +215,71 @@ cent per wave vector. Only the ensemble-mean reference resolves it.
   <phi Pi> agree between the ensembles (1.620 and 1.625 against 1.6253; -1.620 and -1.623
   against -1.6253). The factor 1/2 of (2) could have failed here and did not.
 - Text for the release session: `tracks/core/UNION-v13.md`.
+
+## Entry 4 (12:53 PST): source written; predictions of the tests, before any run of the new build
+
+Source (branch `core/noise-draws` on the union): `athenak/src/scalar_field/scalar_field_draws.cpp`
+(new: option, second draws, tensor second draws and sums), `utils/rng_mesh.hpp`
+(`StochasticSecondDraw`), hooks: one branch each in `NoiseSynthesize`, `MultiSynthesize`,
+`NoiseTensorSynthesize` (pair: the lines that were there, untouched), one call each in
+`NoiseInit`, `NoiseDrawAlpha`, `NoiseTensorSetup`, `NoiseTensorHistory`, two stores of the
+polarisation tensors and one branch of the start-up message in `NoiseTensorSetup`/`Slice`.
+Values `pair` (default when absent), `independent`, and the control `equal` (the code path
+of independent with B := A). Stops: `noise = power`, several ranks, refined mesh,
+`noise_mode_eq = mesh` (so `noise_level = 2`). Python: `rng.stochastic_second_draw`,
+`sf_tensor.amplitudes(second=True)`, `sf_tt2.Reference(draws=...)` (three lines of the scalar
+sector and three of the tensor sector go through `_amp`, `_tamp`), `sf_tt2_mean`: degrees of
+freedom "<dof>:re" and "<dof>:im" (`Transfer` of one part of the mode function; `transfers_of`
+makes both when the deck says independent).
+
+Predictions (decks `problems/scalar/sr_stochastic.athinput` = SR and `usr_stochastic.athinput`
+= US at 32 cells with the lean dump, as R2 of `JOURNAL-tt2-ensemble.md`; seeds 20261202 to
+20261209; processors):
+
+- T1 bytes. (a) Option absent: every output file of SR32, US32 and of the tensor deck UT32
+  (`usr_stochastic_tensor`, both sectors) to t = 0.5 has the bytes the union build writes.
+  (b) `noise_draws = pair` in the deck: the same data bytes (dumps, histories, `.modes`,
+  `.tmodes`; the copy of the deck and the parameter text differ by that line). Where it could
+  fail: the two stores added to the polarisation loop of the tensor set-up, or a different
+  contraction of the synthesis expressions now that a second branch stands beside them. A
+  differing data byte refutes it, and then the default path is not "the union's bytes".
+  (c) The twelve set-ups of `regress_v04.py` against core-v0.12: 75 of 75.
+- T2 first order. With the draws of the Python twin the coefficient of every mode of delta phi
+  in the dump at t = 0 equals T^f A (pair) and Re(T^f) A + i Im(T^f) B (independent) to 1e-9
+  of the largest coefficient (the slice is linear in the draws; rounding of the synthesis),
+  and at t = 0.98 to 1e-3 (second-order terms of the run). A wrong key of the second draw gives
+  order one: this is the test that code and twin agree. Power per shell, mean over the modes
+  of a shell and eight seeds of |c|^2/|T^f|^2: 1 within 3/sqrt(8 M_s) in both ensembles
+  (M_s modes in the shell); box variances <dphi^2>, <dPi^2> and <dphi dPi> of the two
+  ensembles agree within three standard errors of the seed mean and with 2 sum |T^f|^2 etc.
+- T3 THE POINT. J_a = <Pi d_a phi>_V of every dump (t = 0.98, 1.96): pair equals
+  sum 2 q_a w |A|^2 and independent equals sum 2 q_a w Re(A conj B) with the seed's draws, each
+  to 1e-3 of the pair ensemble's scatter sd_1 = sqrt(4 sum q_a^2 w^2) (the remainder is higher
+  order). Over eight seeds, x component: pair mean = 2 sum q_x w within 3 sd_1/sqrt 8 (which is
+  many sd_1 from zero: section 7a gives 5.5 sd_1 at t = 0.98 and 24 at 1.96 on SR), independent
+  mean within 3 sd_2/sqrt 8 of ZERO with sd_2 = sd_1/sqrt 2; sample scatter of the eight seeds
+  within [0.5, 1.6] of sd_1 and of sd_2 (chi-square, 7 degrees of freedom, 95 per cent).
+  Refuted if the independent mean is more than 3 sd_2/sqrt 8 from zero, or if a single
+  independent run sits at the pair value.
+- T4 momentum constraint (record `.sf.con.hst` with `con_signed = true`, which adds columns
+  and changes no field). Box mean: <M_a> = 8 pi J_a (1 + O(eps1)) at second order (M_a = D_j
+  A^j_a - (2/3) D_a K - 8 pi S_a, S_a = -Pi d_a phi; the divergence terms have no box mean at
+  linear order). So <M_x> of a pair run is nonzero in every seed with the sign of 2 sum q_x w,
+  and of an independent run scatters about zero; in both, <M_x>/(8 pi J_x) - 1 is small
+  against one (I expect below 0.1: eps1 is 1e-3 to 1e-1 on these decks; if it is of order one
+  the judgement of section 7a item 4 on the geometric terms is wrong). Local norm (<|M|/[M]>,
+  column 7, and rms|M|, column 15): the same in the two ensembles within the seed scatter
+  (20 per cent), because it is made of the fluctuating second-order residual, not of its mean.
+- T5 control `noise_draws = equal`, one seed per deck: J_x returns to the pair run's value (to
+  1e-10 relative; possibly to the byte). If the control gave the independent value the test T3
+  would not test the second draw.
+- T6 restart: an independent run cut at t = 0.5 and continued with `-r` writes the dumps and
+  histories of the uninterrupted run byte for byte (the draws are functions of the seed).
+- T7 MeshBlocks: an independent run on 2^3 MeshBlocks of 16 cells has the fields of the run
+  on one MeshBlock to rounding (1e-12 relative; the synthesis sums in the same order).
+- T8 cost: wall time per cycle of independent within 2 per cent of pair (two more array reads
+  per mode and term in the synthesis; the draw is made once).
+- T9 ensemble-mean reference (`sf_tt2_mean` with the parts ":re", ":im"), 16 cells, noise_nmax2
+  = 9, t = 1.2 as in section 7a item 1: spread of the mean even transverse-traceless power
+  within a lattice orbit 6e-3 to 1e-2 with one draw (the predecessor's numbers), below 1e-10
+  with two (entry 2.8). A spread above 1e-6 with two draws refutes the isotropy argument.
