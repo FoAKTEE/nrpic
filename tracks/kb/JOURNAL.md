@@ -983,3 +983,40 @@ kb-20261128-fcd969d -> kb-20261128-bd57a33; RISKS row "a tool step rewrites prov
 - failed predictions: none this session (L1, L2, L3 held). claims5's own Q1 (75 %) was refuted
   by its census (87 %), on its record.
 - gate: no kb gate open (KB-G0..KB-G3 signed); service mode. 0 card-hours.
+
+## 2026-12-02T05:45Z session kb lead batch 56 (tensor_sota, future_work; ingest; claims check; open questions)
+
+State at start: worktree clean at 83d430a4b (main merged); db/current -> kb-20261128-bd57a33 (936
+claims); working kb.sqlite holds claims 937-987 written by tensor_sota (run
+kb-20261201-125258-29e241f) and future_work (run kb-20261201-134435-ae382d4), not in a snapshot.
+Six sources fetched by the helpers and not ingested: 2201.10333, 2309.08497, astro-ph/9707278,
+gr-qc/9302019, astro-ph/0210603, 1811.11158 (download records only, no arXiv/INSPIRE metadata).
+Pause flag absent. Package of this session: tracks/kb/lead_b56/.
+
+Predictions, written before any run of this session:
+- M1 (metadata fetch of the six, arXiv API and INSPIRE): a record from both services for all six;
+  titles fit the requests (Tasinato stochastic gravitons; Tanaka et al. separate universe;
+  Matarrese et al. second-order perturbations of Einstein-de Sitter; Stewart-Lyth; Maldacena
+  non-Gaussian features; Byrnes-Cole-Patil steepest growth). Refuted by a missing record or a title
+  that does not fit.
+- I1 (ingest of the six with --remap-claims): all six parse "ok"; 768 papers; parse rate
+  (737 + 6)/768 = 96.7 % (bar 95 %); no claim row outside 937-987 changes (text, status, label,
+  locator); kb suite exit 0 with the new counts (84 additions). Refuted by a parse failure of a
+  TeX source, a rate below 96.5 %, or a changed claim outside 937-987.
+- Q1 (QA report on the working db after embed): golden hybrid paper hits 27-29 of 32 (was 28),
+  locations 22-24 (was 23); C1 counts agree after verify-downloads (download rows recorded for
+  the six); equations 40/41. Refuted outside these ranges.
+- R1 (rerun of tensor_sota's linear_tensor_ref.py from its commit's script): every number of
+  results.json equal to the committed copy to 1e-12 relative (deterministic ODE solves).
+- R2 (rerun of future_work's future_refs.py): Part A numbers equal to 1e-12; Part B strong orders
+  equal to the committed ones to 1e-12 if its random paths are seeded (to be read in the script
+  before the run), else within 0.05.
+- S1 (claims check, a seeded sample of at least 15 of 937-987 read at their locators by me, who
+  did not write them; the strata the tracks rely on first): 13 or more of 15 right as worded
+  (claims5 measured 86 % on cited machine-located claims; these were written and verified at the
+  lines by their authors, so higher); at most 2 need a correction, most likely in a factor or
+  locator line. Refuted below 12 of 15.
+- E1 (factor 4-5 between 2109.01398 tails and Kohri-Terada, future_work R-A4): the review states
+  its kernel or tail formulas with a convention (P_Phi in place of P_zeta, or a per-polarisation
+  or per-ln k definition) that accounts for the factor in at least one tail; refuted if the
+  review's conventions are those of KT at the lines and the factor remains unexplained.

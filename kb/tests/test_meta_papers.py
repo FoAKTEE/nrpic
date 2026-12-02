@@ -70,12 +70,13 @@ def test_additions_file_is_valid():
     groups = {f"G{k:02d}" for k in range(1, 22)}
     # 26 of wave 2b (decision 0024 item 2 accepts them and drops gr-qc/0608095, whose row stays
     # in the file as a comment) + 35 of wave 3 (decision 0027 item 5) + 18 of ingest4 (batch 11,
-    # asked for by A, C, D, F; orch informed): 78 rows read, 762 papers
+    # asked for by A, C, D, F; orch informed) + 6 of kb lead batch 56 (fetched by tensor_sota and
+    # future_work, decisions 0057 item 5 and 0058): 84 rows read, 768 papers
     ids = {r["id"] for r in rows}
-    assert len(rows) == 78 and MM.check_additions(rows, base, groups) == []
+    assert len(rows) == 84 and MM.check_additions(rows, base, groups) == []
     assert "gr-qc/0608095" not in ids
     full = MM.load_full_manifest()
-    assert len(full) == 684 + 78 and len({r["id"] for r in full}) == 762
+    assert len(full) == 684 + 84 and len({r["id"] for r in full}) == 768
 
 
 def test_additions_checks(tmp_path):
