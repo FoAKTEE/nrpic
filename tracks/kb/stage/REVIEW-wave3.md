@@ -392,3 +392,62 @@ tracks/kb/lead_b56/plans/plan_corrections.json): 940 superseded by 988, 604 by 9
 lines), 958 relocated with L202-203; every other claim row unchanged.
 
 **Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
+
+## kb lead batch 62 (2026-12-02): package gauge_tt2; its claims 990-1006; three sources
+
+Reviewed from the artefacts (script, run outputs, figures, sources at the lines), not from the
+package's conclusions. Runs of this session: kb-20261202-105456-6a5b413 (rerun of run G),
+kb-20261202-105443-7468e23 (ingest of the three sources), kb-20261202-105622-d021c8d (claim sample),
+kb-20261202-105813-b3dcf57 (corrections), kb-20261202-105820-1298d16 (QA and snapshot); predictions in
+JOURNAL entry b62-1, outcomes in b62-2 and b62-3.
+
+**The gauge formula (run G, claims 1003, 1004).** Confirmed. I read gauge_check.py before trusting
+it: part A builds the new metric from the transformation law g~_mn(y) = J^a_m J^b_n g_ab(x(y)) with
+x = y + eps xi + eps^2 w and expands g0(t + eps xi0 + ...) and h1(y + eps xi) itself (L171-195); the
+right-hand side of (9.1) is coded apart (L121-132); the Lie-derivative rule is not used on the
+"exact" side, so the 1.9e-15 agreement is a test of (9.1), not of the rule against itself. The
+rerun gives every number of gauge_check.json to the bit (only the wall time differs) and a
+byte-identical figure; figure read: the scatter of panel 1 shows agreement at plotting scale only
+(the 1e-15 residual is in the JSON), panel 2 shows I-T L191 on the E'E' term for u = 1, v = 1 and
+v = 0.01, panel 3 the growth of the E terms with D1 = 0 and their decay with the residual gauge
+fixed; the legend of panel 3 overlaps a curve (cosmetic, not fixed). Claim 1004 prints the
+agreement range as "4e-11 ... 1e-7"; the run gives 7.0e-12 ... 1.4e-7 (annotated in the database).
+Not confirmed by me: P4 of the package (Matarrese-Mollerach-Bruni) was not read by anyone; the
+general rule rests on De Luca et al. (claim 996), which I read at its lines and found right.
+
+**STOLAS and the review's factor (run S, claims 1005, 1006).** The numbers of both claims are in
+stolas_kt.json of kb-20261202-092032-3a4a920 to the printed digits (n0 1.424, n* 4.470 against the
+published 4.47 at L746's set-up, range 0.702-22.47 k0, sigma_lin 0.0954 for |n| <= 32 and 0.095 at
+|n| = 31.03; UV fit over exact KT 4.34, 4.18, 3.89, 3.82; IR 12 against 16/5; kernel ratio 81/64 to
+6e-12). Run S was not rerun (its script imports run R's module, rerun bit-identical in batch 56).
+The package's request to withdraw the SURVEY.md F1 sentence on (2/3)^4 is carried out (dated, the
+earlier wording kept in the text).
+
+**Claims 990-1006, read at their locators (decision 0049 item 6 practice; a reading by the lead,
+who wrote none of them).** Seeded sample, run kb-20261202-105622-d021c8d, seed 6220261202, strata
+fixed by id before reading (G 996 general second-order rule; K 997 gauge of the radiation-era
+kernel; S 992, 995 growth of the E terms in the synchronous gauge; L 998 STOLAS set-up; W 1000,
+1001 well-posed formulations beyond GR) and a seeded draw of three of the other fulltext claims
+(994, 991, 990): 10 of the 13 fulltext claims, plus the four judgement claims against the run
+outputs. Ledger tracks/kb/lead_b62/work/verdicts.tsv. Result: 8/10 right as worded. 996 is right
+but its locator began at L1737 while X_ij is defined from L1735 (relocated; GAUGE.md corrected
+in two places). 1000 was wrong in one clause: beyond-Horndeski theories are "included in the
+formalism" (L1219) and only "not looked at in our examples" (L1217), not "not treated"; and the
+arXiv id it quoted is only in the bibliography (mybiblio.bib L4331): superseded by 1007. My
+prediction S1 (at most one defect) failed. Three locators read in full beyond the printed lines:
+2003.04327 L226 (the degeneracy of the pure-gauge and gauge-violating eigenvalues in standard
+harmonic gauge, the "because" of 1001), 1912.00785 L303-318 (dsigma/deta = -(psi + 2 H sigma) and
+sigma = -int a Psi / a, which vanish linearly at small x, so the printed T_sigma ~ -3 sqrt3/x^2 of
+L179 cannot be the shear: 991 holds), 2606.07467 bibliography L4327-4331.
+
+**Sources.** 2512.15704, 2006.03450, 1909.12708 ingested (run kb-20261202-105443-7468e23: all
+three "ok", 1250 equation tags in the database after it, vectors for 89 chunks and 265 equations,
+check clean); the remap touched only the locator rows of 994 and 995. 1909.12708 carries no claim yet.
+
+**Defects found and what kb does.** (1) 1000 clause and quote: superseded (1007). (2) 996 locator:
+relocated; GAUGE.md fixed. (3) 1004 range printed loosely: annotated, text kept (a judgement on a
+run, the run's numbers are in the annotation). (4) Not fixed: the cosmetic legend of run G's panel
+3. (5) Open in the package and not done by me: MMB's tensor part (P4), Tomikawa-Kobayashi, Atal et
+al. (the origin of the factor 4 stays [TO VERIFY] there; not in the corpus).
+
+**Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.

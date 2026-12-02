@@ -21,7 +21,7 @@ committed).
      to 1e-15 (a second-order generator adds no TT part, as section 9 says); the first-order part
      is the Poisson gauge with Psi = psi + H a^2 E', Phi = -(a^2 E')' to 1e-15.
    - Literature, general rule: De Luca, Franciolini, Kehagias, Riotto (1911.09689:L1675-1797,
-     X_ij of L1737-1754, h-tilde_2ij of L1789; their conventions dg_ij = 2 a^2 C_ij, C_ij =
+     X_ij of L1735-1755 [locator corrected from L1737-1754 by the kb lead, 2026-12-02], h-tilde_2ij of L1789; their conventions dg_ij = 2 a^2 C_ij, C_ij =
      -psi delta + E_,ij + h_ij/2 (L1501-1506), h = h1 + h2/2 (L1533)) specialised to the generator
      alpha = B - E' = -E', beta = -E (L842-844) gives TT[X_ij] = 2 x (9.1)'s bracket, i.e.
      exactly (9.1) after their factor 1/2 at second order (hand reduction, journal entry 1).
@@ -100,7 +100,7 @@ Additional findings:
 ## What core's section 9 can now say (proposals for core; nothing here edits core's text)
 
 - Replace "[TO VERIFY] against arXiv:1912.00785 and the second-order gauge literature" by:
-  verified against 1911.09689 (L1737-1797 with L842-844), 2012.14016 (L254-262) and 2512.15704
+  verified against 1911.09689 (L1735-1797 with L842-844; L1735 corrected by the kb lead, 2026-12-02), 2012.14016 (L254-262) and 2512.15704
   (L236-240) and by an exact coordinate change (kb run kb-20261202-092018-22535c4).
 - Replace "the kernel is for the Poisson-gauge tensor (its h_ij is twice X) [TO VERIFY at the
   source]" by [VERIFIED, 1804.08577:L126-128].
