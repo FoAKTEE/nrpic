@@ -4520,3 +4520,27 @@ Refuted if: (i) fails for either field (median |dR'| below 4.6e-7 for Q_1 or 1.8
 i.e. the second realisation much quieter than the first); or the single-mode reading of (iii)
 reaches 1e-8; or K3R2 does not reach its second dump, or that dump falls at another cycle
 (then the comparison is not like for like and I record it so before judging).
+
+### Outcome K3R2 (07:13Z), runs core-20261202-064958-2a716ac (K3R2, 1 core, 1325 s cpu, exit 0) and core-20261202-071225-1ac5d04 (`k3r2_judge.py`; figure `fig_k3r2.png` looked at)
+
+K3R2 reached its second dump at t = 1.5217089415810 (K3P2 and the card 1.5217089415826, K3R
+1.5217089415841): the same cycle, the time moved by the step change, like for like. Over the 214
+shells, decision 0068 item 3 as written:
+
+| Criterion | Q_1 | Q_2 | |
+|---|---|---|---|
+| (i) median \|dC\| <= 3 median \|dR'\| | 1.39e-6 against 3 x 1.98e-6 (ratio 0.70) | 5.39e-7 against 3 x 7.29e-7 (ratio 0.74) | holds, holds |
+| (ii) max \|dC\| <= 3 max(max \|dR\|, max \|dR'\|) | 2.66e-4 against 3 x 2.11e-3 (dR' max; dR 8.58e-4) | 6.84e-5 against 3 x 1.19e-4 (dR' max; dR 8.62e-5) | holds, holds |
+| (iii) card minus processor per mode below 1e-8 of the rms over all shells: shell rms D_s / single largest mode | 2.45e-9 / 4.62e-9 | 6.9e-10 / 1.13e-9 | holds, holds (both readings) |
+| (iv) max \|dC\| at \|n\| <= 6 (31 shells) below 1e-7 | 5.66e-9 | 4.13e-9 | holds, holds |
+
+**All four hold for both fields. Prediction K3R2 held** in every point: median \|dR'\| 1.98e-6 and
+7.29e-7 (predicted ranges 1.0e-6 to 3.8e-6 and 2.3e-7 to 9.1e-7), ratio (i) 0.70 and 0.74 (0.4
+to 1.5), max \|dR'\| 2.1e-3 for Q_1 (1e-4 to 2e-3: at the top of the range, 2.11e-3, just above
+it; I record that as a near miss of a range I gave loosely, not as a held point). The second
+realisation is, at its top shells, larger than the first (2.1e-3 against 8.6e-4 for Q_1). Figure:
+the three differences lie on one cloud against \|n\| for both fields; the cumulative curves of
+card, K3R and K3R2 lie on one another; D_s of card minus processor at 1e-9 (Q_1) and 3e-10 (Q_2)
+everywhere, an order below 1e-8. By decision 0068 item 3 the release proceeds: clause K3c is
+recorded as failed as written and as failed under the first rule of 0067, restated, dated
+2026-12-02, as (i) to (iv), which hold.
