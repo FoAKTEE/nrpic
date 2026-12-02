@@ -4945,3 +4945,19 @@ the kink; the run was still going at 14:58Z, nlim 800). <Pi> the same order. So 
 move the homogeneous evolution of these decks beyond 1e-11; the G2/G3 production kind (inflection) is
 untouched. What FD-9 does not measure: the effect on the perturbations of a table deck (white noise of
 size eps V0/h per cell), which is Track E's F4 box R question (offered to E as a deck test).
+- FD-9 final (reading core-20261202-151351-1513d07, `fig_fd9.png` looked at; both runs closed completed):
+  f4 R32b to t = 5.97 (nlim 800): max relative difference of Pi_b 3.1e-12, rising at the kink (t ~ 2.6) to
+  about 3e-12 and decaying after it; <Pi> 5.7e-12. The other three as above (6.0e-15, 2.0e-15, 9.4e-12).
+  The figure's f4R line is straight after t = 3.2 because its history is written every 8 cycles and the run
+  stopped at nlim. FD-9 HELD for all four decks (below 1e-6, in fact below 1e-11).
+
+### Session close (15:16Z), batch 64
+
+Done: tt-second-order merged (30/30); the flat-potential defect found and named (contraction of the
+table derivative; host-lockstep NaN -> INT_MIN index; all releases since v0.7; only E's table decks);
+F4-K answered (the option removes the box-S residual while the shells enter, not at t = 3); Track A's
+filter question answered (not conservative at level faces); NEXT_SOURCE one order after batch 64 with
+items 16 and 17; posts to E, A, C, orch; acks 54-59; STATUS, HANDOFF, DISK. Failed predictions kept:
+FD-3, FD-6 (caller), F4-K1. No card run entered; q0156, q0163, q0160 waiting at 15:13Z (nothing judged;
+no release can be announced). Processors: at most 7 at once for about two minutes at 14:20Z (the build's
+4 jobs overlapped the first runs; noted), otherwise at most 6. No local run open at close.
