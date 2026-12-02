@@ -812,3 +812,28 @@ State of runs read this session:
 - 0.028 data at 128^3/8 ppc (B-20261201-124121-61d2b30): not ended at 09:25 (4 h 44 min, outer
   iteration 13 of at most 36, change of psi 2.3e-6 at the last logged one; J4's window is 4-8 h).
   J1-J3 are judged on its meta.json when it ends; J4 holds so far (not below 2 h, no memory failure).
+
+## Batch 60 (lead, 2026-12-02 01:18-02:40 PST): step-2 members, data and Newtonian seed 2 read from the artefacts
+
+No helper packages ran since batch 49; this lead read the runs that ended, each with a registered
+reader and its figure looked at, against the predictions written before them.
+
+| Package / run | Confirmed | Not confirmed / wrong | What the track does |
+|---|---|---|---|
+| 0.028 data at 128^3/8 ppc (B-20261201-124121-61d2b30; judge B-20261202-093150-8d5e089) | J1-J3 | J4 failed as written: 8.9 h against 4-8 h (not refuted) | A2 queued (q0157) |
+| D64, D2a, D2b (64^3 and seed-2 data) | D64-a..c, D2-a..c; seed 2 realises 1.0785 of target (seed 1: 0.882) | - | M64b, S2b, S2a queued in one batch (q0158); e_seed mixes realisation and realised amplitude, stated |
+| NS2a, NS2b (Newtonian seed 2) | NS2-a, NS2-b (351 snapshots at seed 1's times) | - | read by wave_seed.py |
+| R^{N,wave}(seed 2) (B-20261202-093714-2f21ec1) | WS-a..c; seed scatter of the reference 0.005-0.054 at a = 16-66 | its figure carries seed-1 overlays (wrong labels for seed 2) | JSON used; figure option next session |
+| L1 (q0141) | L1-a..c | - | L2's failure does not depend on sampling |
+| L4 (q0142) | L4-a; A5 slicing criterion fails as I expected | L4-b refuted at a = 16 (0.044 > 0.04) | slicing term enters the bound; no claim (A12) |
+| M64a (q0143) | M64-a, M64-b | - | the 0.014 half of e_M measured; M64b in q0158 |
+| M8 (q0127, running) | segment 10 ended at t = 13.90 (a = 63) | disk: about 0.91 TB at its end against 0.64 TB stated | reported to orch (outbox 20261202T095251Z); nothing touched |
+
+R5 of the independent check: written as SCOPE_G3 A13 at 01:39, before any step-2 number was read,
+with the paper line checked by me (arXiv:1804.08577 `2ndOrderGW_rev.tex` L406-L411) and the kb's run.
+The check's finding that the bound means something only beside an expected size is answered: the
+horizon term is inside the reference by construction; the slicing-dependent remainder has no
+prediction (stated, not hidden).
+
+Error budget today (B-20261202-102725-67ee797, budget.png looked at): e = 0.044, 0.021, 0.034, 0.009,
+0.046 at a = 16-66 against |Delta R| <= 0.026; four terms missing (OPEN.md).
