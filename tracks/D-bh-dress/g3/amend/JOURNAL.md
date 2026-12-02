@@ -498,7 +498,7 @@ grids, processors (v0.10 threaded build), every search found, exit 0:
   agree in sign and size.
 - PR1 at G-12u HELD (entry 16: 4.3e-7). PR1 for the vacuum HELD (6.4e-9, 6.1e-9, 6.8e-9 against FP's tight values).
 
-## Entry 18 (2026-12-02 01:30 PST, lead of batch 60, before the read of G-8-e1): q0128 ended; the reader; predictions added for the comparison with the other two legs
+## Entry 18 (2026-12-02 01:20 PST, lead of batch 60, before the read of G-8-e1): q0128 ended; the reader; predictions added for the comparison with the other two legs
 
 State, seen before writing this (no output of G-8-e1 read): q0128 `done`; chain/STATUS DONE; three segments, jobs 5999
 (50:06, to 153.75 M), 6008 (50:07, to 306.31 M), 6017 (31:24, tlim 400 M) by sacct and chain/events.log, so 2.19
@@ -526,3 +526,32 @@ dust removal by reason 3, none by 2 after the first 2 M of a segment, none by 5,
   has |mean| <= 2.7e-4 over 100-400 M. Refuted if larger.
 - G3-G1 holds at G-8-e1 (every 10 M bin within +-0.5 %; bins in [+0.15, +0.30] % as G-8's +0.17..+0.25 %).
 The lead half of G3-E1 is not read (A2's per-particle reader is not run).
+
+## Entry 19 (2026-12-02 01:24 PST, lead of batch 60, before any of these runs): G-8-16N - data, deck, smoke test; predictions
+
+Order of SCOPE_G3 section 3 with A4 S1 and the processor rule of section 3 ("smoke tests ... for G-8-16N the memory of
+the particle file and of the card; cost of each new deck from its smoke test before it is queued").
+- Data D16 (flux_tools/esf_data.py --hp 0.3968503 --rbar_max 1340; h_p = 16^(-1/3) M, as 4N's 0.62996 = 4^(-1/3); one
+  core): exit 0; dust particles 13.6e6 +- 2 per cent (4N: 3402632 dust; x4 = 13.61e6), plus 140 tracers; esf.tab byte
+  for byte equal to the N data's (D-20261121-203042-82deeec) and to 4N's (the table does not depend on h_p);
+  esf_growth.csv equal to N's; wall time below 10 min (4N: 65 s); particle file about 1.1 GB (4N: 283 MB directory).
+  Refuted if the table or the growth file differ, or the count leaves the band.
+- Deck g3g816n (make_g3_decks.py, new option --only16n): G-8's deck with the D16 particle file, nothing else changed;
+  finder grid (16, 8) kept ON PURPOSE (decision 0059 item 1: a member compared with older ones keeps their grid; it is
+  read against G-8 and G-8-4N); release core-v0.10 (K3, K4: v0.8 = v0.9 = v0.10 bytes on this deck; v0.11 and v0.12
+  are not tested on it, so the leg stays on the build of its partners) [JUDGEMENT].
+- Smoke S-16N (legs_smoke.py --decks g3g816n --exe .work/build_cpu_v10/src/athena; two cycles, one core): exit 0, 456
+  MeshBlocks, 13.6e6 + 140 particles read; the t = 0 search found after 136 iterations at 0.9915146860704984 (the
+  particles do not enter the slice at t = 0); peak resident memory below 40 GiB (N 31.0, 4N 31.4 GiB: about 0.16 kB
+  per particle, so about 33 GiB). Refuted if any fails.
+- Card memory (estimate, not a criterion of this test): G-8 peaked at 30381 MiB and G-8-4N at 30905 MiB on the card
+  (chain gpumem records of D-20261128-062142-c5666c4 and D-20261129-053913-b1e0fcb): 215 bytes per added particle,
+  so G-8-16N about 33.1 GiB on an 80 GB card [from the two records].
+- Card run G-8-16N (only after S-16N holds; chain, production, cap 8, priority 5 with --keep-rst 3 under decisions
+  0064 item 6 and 0070: longer than four card-hours): cost in [4.5, 8] card-hours (P-A4; G-8 2.20 and G-8-4N 2.87 give
+  +0.26 per million particles, so about 5.5) in about 7 segments of 50 min; disk about 0.1 TB (G-8-4N: 62 GB with every
+  restart file kept). The readings and their criteria are those of section 4 with A4 (G3-G1 per bin; G3-G4: rms of
+  M_AH(4N) - M_AH(16N) below that of N - 4N in every 50 M window after 50 M, ratio in [1.4, 3], window means of N, 4N,
+  16N within 0.1 per cent). [JUDGEMENT, written now: entry 16 found e-bar_4N above e-bar_N by 2-3e-4 late and the N - 4N
+  rms rising to 6.6e-4; if that is run-to-run scatter, G3-G4's ordering can fail in single windows; I do not change the
+  criterion.]

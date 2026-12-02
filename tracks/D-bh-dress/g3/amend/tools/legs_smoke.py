@@ -5,7 +5,8 @@ parallel, release core-v0.9 processor build. Reports exit status, MeshBlocks, pa
 t = 0 (found, reason, flow iterations, area mass) and the peak resident memory. No figure: integers, flags
 and two masses. Writes legs_smoke.json.
 
-Usage: legs_smoke.py [--out DIR]
+Usage: legs_smoke.py [--out DIR] [--decks NAME ...] [--exe PATH]
+(2026-12-02: --decks and --exe added for G-8-16N, entry 19; the defaults are those of entry 11.)
 """
 import argparse
 import json
@@ -27,18 +28,21 @@ DECKS = HERE.parent / "decks"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.environ.get("NRPIC_RUN_DIR", "."))
+    ap.add_argument("--decks", nargs="+", default=["g3g84n", "g3g8e1"])
+    ap.add_argument("--exe", default=EXE, help="processor executable (default: release core-v0.9)")
     a = ap.parse_args()
+    exe = a.exe
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     env = {"OMP_NUM_THREADS": "1", "PATH": "/usr/bin:/bin", "HOME": os.environ.get("HOME", "/tmp")}
     procs = {}
-    for name in ("g3g84n", "g3g8e1"):
+    for name in a.decks:
         d = out / name
         d.mkdir(exist_ok=True)
         log = open(d / "run.log", "w")
-        cmd = ["/usr/bin/time", "-v", EXE, "-i", str(DECKS / f"{name}.athinput"), "-d", str(d), "time/nlim=2"]
+        cmd = ["/usr/bin/time", "-v", exe, "-i", str(DECKS / f"{name}.athinput"), "-d", str(d), "time/nlim=2"]
         procs[name] = (subprocess.Popen(cmd, cwd=d, stdout=log, stderr=subprocess.STDOUT, env=env), log)
-    J = dict(executable=EXE, exe_sha256=sha(EXE))
+    J = dict(executable=exe, exe_sha256=sha(exe))
     for name, (p, log) in procs.items():
         rc = p.wait()
         log.close()

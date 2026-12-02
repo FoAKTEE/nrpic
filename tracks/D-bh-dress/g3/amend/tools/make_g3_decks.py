@@ -141,5 +141,34 @@ def write_legs(body, src):
         print(OUT / f"{name}.athinput")
 
 
+def write_16n(data_run):
+    """G-8-16N (g3g816n.athinput), written 2026-12-02 (lead of batch 60; g3/amend JOURNAL entry 19): G-8's deck with
+    the 16N data of run <data_run> (dust lattice h_p = 16^(-1/3) M; esf.tab equal to the N data's), nothing else changed:
+    finder grid (16, 8) kept as in G-8 and G-8-4N (decision 0059 item 1), release core-v0.10 (K3, K4). Writes only
+    this deck; the other decks are not rewritten."""
+    src = SRC.read_text()
+    body = src[src.index("<comment>"):]
+    body = rep(body, "tlim       = 260.0\n", "tlim       = 400.0\n")
+    body = rep(body, "initial_radius_0  = 0.8\n", "initial_radius_0  = 1.6\n")
+    body = rep(body, "ah_exc_max_growth = 8.0\n", "ah_exc_max_growth = 4.0\n")
+    body = rep(body, "variable  = z4c\nslice_x3  = 0.001\ndt        = 10.0\n",
+               "variable  = z4c\nslice_x3  = 0.001\ndt        = 5.0\n")
+    head = src[:src.index("<comment>")]
+    n16 = body.replace("/D-20261121-203042-82deeec/esf.nrp", f"/{data_run}/esf.nrp")
+    assert n16.count(f"/{data_run}/esf.nrp") == 1
+    n16 = set_key(n16, "job", "basename", "g3g816n")
+    hdr = ("# g3g816n: G-8-16N: M/8 with the 16N dust (particle leg). Track D, G3 (scope/SCOPE_G3.md section 3, A4 S1, A6;\n"
+           "# g3/amend JOURNAL entry 19, 2026-12-02).\n"
+           "# Written by tracks/D-bh-dress/g3/amend/tools/make_g3_decks.py --only16n from excguard/inputs/esflg8.athinput:\n"
+           "# G-8's deck (tlim 400 M, initial_radius_0 1.6, ah_exc_max_growth 4, z4c slices every 5 M) with the particle file\n"
+           f"# of run {data_run} (16N). Finder grid ntheta 16, lmax 8 as G-8 and G-8-4N (decision 0059 item 1).\n"
+           "# Executable: release core-v0.10 (.work/build_gpu_v10/src/athena). EG8's header follows.\n#\n")
+    (OUT / "g3g816n.athinput").write_text(hdr + head + n16)
+    print(OUT / "g3g816n.athinput")
+    return 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--only16n":
+        sys.exit(write_16n(sys.argv[2]))
     sys.exit(main())
