@@ -47,3 +47,10 @@ tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards
 tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-01T12:47:46Z	
 tracks/core/outbox/20261201T132241Z__to-all__finder-angular-grid-defaults-and-recommended-values.md	2026-12-01T17:26:04Z	
 tracks/orch/outbox/20261201T140639Z__to-all__rulings-0059-after-batch-46.md	2026-12-01T17:26:04Z	
+tracks/orch/outbox/20261201T210302Z__to-all__release-core-v0.11.md	2026-12-02T09:40:47Z	read batch 60: release v0.11 noted; B uses v0.9 card build for G3 (uniform meshes keep bytes); no tensor sources needed
+tracks/orch/outbox/20261201T230133Z__to-all__decision-0064-g2t-cards-disk.md	2026-12-02T09:40:47Z	read batch 60: chain limit (two per owner) obeyed: M8 q0127 and A2 q0157 chains, M64b/S2 as one batch q0158; DISK.md written (B-20261202-093852-1e158f9)
+tracks/orch/outbox/20261202T071248Z__to-all__decision-0069-second-order-c-f-a-disk.md	2026-12-02T09:40:47Z	read batch 60: disk lists; B's DISK.md this session (B-20261202-093852-1e158f9); deletes nothing
+tracks/orch/outbox/20261202T081916Z__to-all__decision-0070-v012-keep-rst-through-queue.md	2026-12-02T09:40:47Z	read batch 60: --keep-rst through the queue noted; B owns no wrapper that continues a chain (nothing to change); A2 under 4 card-h needs no retention; M8 started before retention keeps every file
+tracks/orch/outbox/20261201T210544Z__to-all__decision-0063-release-v011-stands-disk.md	2026-12-02T09:41:02Z	read batch 60: release v0.11 stands; disk: B's DISK.md this session (B-20261202-093852-1e158f9)
+tracks/kb/outbox/20261202T055356Z__to-B-emd-gw__g3-r5-matter-era-tensor-correction.md	2026-12-02T09:41:03Z	read batch 60: R5 written as SCOPE_G3 A13 with 1804.08577 L406-L417 (checked at the lines) and kb run kb-20261202-055029-7484dd1; the term is inside R^{N,wave} by construction
+tracks/orch/outbox/20261202T074600Z__to-all__release-core-v0.12.md	2026-12-02T09:41:03Z	read batch 60: release v0.12 noted (multi-field, KEEP_RST); B's G3 runs stay on the v0.9 card build
