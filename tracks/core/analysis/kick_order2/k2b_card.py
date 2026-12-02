@@ -11,8 +11,8 @@ the processor twin without the option of the pair: BNP, BNM.
 
 Clauses (fixed before the card run; journal entry 16):
  K1 first-order fields (phi, gt_xy; C_64: gt_xy, At_xy): at every common dump
-    rms(card - base)/rms(base - <base>) <= max(3 x the larger realisation's, 1e-12) and
-    <= 1e-8.
+    rms(card - base)/rms(base - <base>) <= max(3 x the larger realisation's, 1e-12) (the
+    absolute cap 1e-8 of entry 16 dropped in entry 22, before any card output existed).
  K2 momentum constraint field M_a (rounding moves it): over the common dumps of all three
     labels, d = rms(M - M_base)/rms(M_base); (i) median of d(card) <= 3 x median of
     max(d(u), d(d)); (ii) max d(card) <= 3 x max over realisations.
@@ -101,8 +101,10 @@ def main():
                 r[q + "_card"] = rel(fc["fields"][q], fb["fields"][q], center=True)
                 r[q + "_real"] = max(rel(fu["fields"][q], fb["fields"][q], center=True),
                                      rel(fd["fields"][q], fb["fields"][q], center=True))
-                bound = min(max(3.0*r[q + "_real"], 1e-12), 1e-8)
-                r[q + "_ok"] = r[q + "_card"] <= max(bound, 1e-12) and r[q + "_card"] <= 1e-8
+                # the absolute cap 1e-8 of entry 16 was dropped before any card output existed
+                # (entry 22): a processor realisation itself moves phi by 4e-8 to 7e-8
+                bound = max(3.0*r[q + "_real"], 1e-12)
+                r[q + "_ok"] = r[q + "_card"] <= bound
                 k1_ok &= r[q + "_ok"]
             mb = vec(fb["fields"], "M")
             r["M_card"] = relv(vec(fc["fields"], "M"), mb)

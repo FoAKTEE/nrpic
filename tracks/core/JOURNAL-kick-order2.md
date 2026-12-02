@@ -950,3 +950,17 @@ held: the synthesised slice equals R32T's within 4.4e-16 (gt) and 5.7e-16 (At); 
   shells, entry 9: 0.9, 6.5, 15, 5.8, 12): inside the (T) bracket, but the clause "within a
   factor 2 of R32T's rel" **fails at t = 3.53** (9.2 against 3.9 per cent; factor 2.4).
 - Whether the remainder is the mesh at all (against a missing term, X) is P10: R64N.
+
+## Entry 22 (2026-12-02 01:52 PST): the card reader tested; clause K1's absolute cap dropped before any card output exists
+
+Test of `k2b_card.py` with processor realisations standing in for the card (C_BP = BPd, C_BM
+= BMd; run core-20261202-095204-1b9f396): K2, K3, K4, K5 hold, as they must; **K1 fails**,
+on its absolute cap: the step change of 1e-12 alone moves phi by 3.9e-8 to 7.2e-8 of its
+perturbation (gt_xy by 2.4e-10 to 4.3e-10), above the cap of 1e-8 that entry 16 wrote "in
+any case". That cap was a guess of mine, not a measured spread, and the realisations show
+it is below the processor's own rounding: the lesson of decisions 0067 and 0068 applied to
+my own clause. Restated now, dated 2026-12-02 01:52 PST, while q0156 is still waiting (state
+"waiting"; no card output exists): **K1 = at every common dump, rms(card - processor) over
+rms of the processor's field without its mean at most three times the larger realisation's
+value (floor 1e-12)**; the absolute cap is dropped. The other clauses stand as written in
+entry 16. Reader changed accordingly (this commit).
