@@ -1,11 +1,11 @@
 # HANDOFF of kb
 
 State (2026-12-02 ~16:50 UTC, end of the kb lead session of batch 65). All four kb gates are signed
-(KB-G0..KB-G3, coord/GATES.md); kb is in service mode. db/current -> the snapshot of run
-kb-20261202-163724-0b822c1 (see STATUS.md for its id and the QA numbers): 775 papers, 1022 claims.
+(KB-G0..KB-G3, coord/GATES.md); kb is in service mode. db/current -> kb-20261202-0d96057 (run
+kb-20261202-163724-0b822c1): 775 papers, 1022 claims, 1430 locators all resolved (QA in kb/QA_REPORT.md).
 No card job, no queue entry, no local run of kb going. Worktree clean and pushed.
 
-## What this session did (details: tracks/kb/lead_b65/TRACK_E_ANSWERS.md; JOURNAL b65-1..8;
+## What this session did (details: tracks/kb/lead_b65/TRACK_E_ANSWERS.md; JOURNAL b65-1..10;
 stage/REVIEW-wave3.md, section batch 65)
 
 - FIRST FETCH WITH THE CHANGED TOOL (decision 0073 item 5): one id, 2005.12306, STORED (exit 0,
@@ -14,7 +14,8 @@ stage/REVIEW-wave3.md, section batch 65)
 - Ingested the four (run kb-20261202-162531-32128e1, ok 4 of 4); additions manifest 91 rows, 775 papers
   (kb/tests/test_meta_papers.py counts changed; test passes).
 - Answers to Track E (f1_kernel, f8, f4) at locators, with checks in run kb-20261202-163351-f69ab0a
-  (figure figures/fig_answers.png, read) and the flat-spectrum check (flat_check.py, run in JOURNAL b65-8):
+  (figure figures/fig_answers.png, read) and the flat-spectrum check (run kb-20261202-164257-d35a315,
+  Q = 0.8222435639 against Pi-Sasaki's printed 0.783):
   the 8/15 factor belongs to Pi-Sasaki's own narrow-peak formula (t -> 0 at L369-372); their summary
   (Omega11) L759 has a slip (3/sqrt pi vs 8/(5 sqrt pi) at L539); ALW's seven terms located, hybrid
   identity checked (1.2e-14), C and planar larger in the IR so the hybrid-only estimate is no bound;
@@ -22,7 +23,7 @@ stage/REVIEW-wave3.md, section batch 65)
   L541-547; F4: STOLAS stop time not printed (|n| <= 32 favoured, [TO VERIFY]), phi0 not printed but
   pinned to [-5.6e-5, 6.7e-5] Mpl by the printed n_*, lowest shells plotted as their own bins.
 - Claims 1014-1022 (run kb-20261202-163713-3f07d7f; 25/25 locator rows resolved); QA and snapshot
-  (run kb-20261202-163724-0b822c1). DISK.md reread (registered).
+  (run kb-20261202-163724-0b822c1). DISK.md reread (run kb-20261202-164346-cace008).
 - Posts: to E-stoch-inf (answers), to orch (fetch outcome). Inbox acknowledged (4 messages).
 
 ## Run next (in this order)
@@ -67,7 +68,7 @@ ps -u $USER -o pid,etime,args | grep kb/bin/kb     # nothing of kb may be runnin
 - A manifest addition needs kb/tests/test_meta_papers.py's counts changed (91 rows, 775 papers now).
 - matplotlib mathtext needs braces: `\sqrt{\pi}`, not `\sqrt\pi` (failed run kb-20261202-163336-2c2bc19).
 - Snapshots to keep: f2fcda5, 621430e, 44b7406, a848a06, a782f1e, bbaafe5, aa0a2ae, 9872d21, 2f97258,
-  56c4b53, fcd969d, bd57a33, 20e36ad, 4b450e2, cc21442 and this session's. DISK.md lists what could go;
+  56c4b53, fcd969d, bd57a33, 20e36ad, 4b450e2, cc21442, 0d96057. DISK.md lists what could go;
   delete nothing without a ruling.
 - figstyle copies in tracks/kb/*/scripts must equal harness/style/figstyle.py.
 - Figures of third-party papers (e.g. STOLAS's power_Starobinsky.pdf) are looked at from kb-data/raw or a

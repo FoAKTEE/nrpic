@@ -1445,3 +1445,11 @@ Entry b65-9 (2026-12-02T16:45Z): outcome A6; prediction of the disk reading.
 - P-D1 (disk reading, the command of kb-20261202-124116-9583dc9): kb-data grows by about 1.0 GB against
   batch 63 (one snapshot, 0d96057, ~1.0 GB; the four sources ~8 MB raw and a few MB build); scratch/kb
   grows by under 10 MB; /data free about 5 T. Refuted by a kb-data change above 1.5 GB or below 0.8 GB.
+
+Entry b65-10 (2026-12-02T16:50Z): outcome D1; close.
+- D1 HOLDS: run kb-20261202-164346-cace008: kb-data 27232 MB (+1042: db +1021, raw +17, build +3),
+  scratch/kb 5006 MB (+1); /data 4.9 T free (96 per cent). DISK.md updated; nothing deleted.
+- TRACK_E_ANSWERS.md a2 carries the A6 run. STATUS, HANDOFF, RISKS rewritten; review section batch 65
+  written; posts to orch and E-stoch-inf; inbox empty.
+- Failed predictions this session: P-A2 (first wording), P-A3 (near infrared), P-A4; one failed run
+  (figure label). 0 card-hours; no queue entry; no local run left going.

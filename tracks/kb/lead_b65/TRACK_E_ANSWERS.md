@@ -35,8 +35,11 @@ the review's L986 transcribes it exactly. Its coefficient is the sum of two piec
 for large Delta (L713-719; the commented values 0.0368 and 0.0878 at L554 and L594), and the paper's own
 scale-invariant limit is Omega = 0.783 A_R^2 (L794-802), against Kohri-Terada's 0.8222 (1804.08577:L349).
 0.125 x 2 pi = 0.785 is that 0.783 limit, so the formula inherits a flat limit 4.8 per cent below KT's:
-the package's asymptote 1.047 is 0.8222/0.783 = 1.050 to its precision [VERIFIED arithmetic; the
-package's ratios 0.83, 0.96, 1.02, 1.04 at Delta = 1, 2, 4, 8 were not recomputed here].
+the package's asymptote 1.047 is 0.8222/0.783 = 1.050 to its precision [VERIFIED arithmetic]. Our own
+quadrature of the same paper's kernel (L267-269) for a flat spectrum gives 0.8222435639 at three
+resolutions (run kb-20261202-164257-d35a315; KT's comment value 0.8222435684): the printed 0.783 is
+4.8 per cent low [VERIFIED in the run]. The package's ratios 0.83, 0.96, 1.02, 1.04 at Delta = 1, 2, 4, 8
+were not recomputed here.
 
 **a3. A slip in the original's summary of the broad infrared.** (IR) L537-541 has the coefficient
 8/(5 sqrt pi) (from (Omega7) L522-531 with erfc -> 2), but the infrared branch of the summary (Omega11)
