@@ -24,8 +24,12 @@ written but are NOT part of the approved 2.4 card-hours.
 
 ## 2. Size of a member [JUDGEMENT on the cost model, the inputs VERIFIED in the named runs]
 
-- Mesh: 256^3, one MeshBlock, nghost 4, box L = 3.906 (Case I; large NG in `results/reconstruct.json`), cfl 0.25, so
-  dt = 0.25 L/256 = 3.81e-3 and tlim = t(N = 5) = 7.067 (Case I): about 1850 steps.
+- Mesh: 256^3, one MeshBlock, nghost 4, box L = 3.906 (Case I) and 3.910 (large NG), cfl 0.25, so dt = 0.25 L/256 =
+  3.81e-3 and tlim = t(N = 5) = 7.067 and 7.131: about 1850 and 1870 steps (`results/reconstruct.json`, run
+  E-20261202-185017-0407700).
+- Band: |n| <= 127, 0.22 to 27.9 k_ref. Case I: the peak (4.25 k_ref) and a decade of its k^-1 side. Large NG: the
+  peak (4.19 k_ref), the steep fall (about k^-11) and the dip and bump at 15-25 k_ref; the stage-IV plateau (above
+  about 40 k_ref, P:L526) lies outside the box (`fig/fig_spectra.png`).
 - Card time: the 256^3 USR member USF256 took 2385 s for 1701 steps (1.40 s per step, `repro/figs/CARD_COSTS.md`
   row USF256, run E-20261123-021204-2f573ec, with kicks and 4096 shells); so about 2600 s = 0.72 card-hours per
   member, 1.45 per pair, 2.9 for both pairs. That is 0.5 card-hours above the 2.4 of decision 0077 (which assumed
@@ -49,10 +53,11 @@ written but are NOT part of the approved 2.4 card-hours.
 
 ## 4. When the dumps are, and the end surface of the delta-N map
 
-- Dumps at t = 0, tlim/4, tlim/2, 3 tlim/4, tlim: e-folds N - N_in = -2, -0.239, 1.512, 3.262, 5.000 for Case I (from
-  the lockstep a of the 32^3 members, run E-20261202-184742-b4e0032, `.modes` headers; the same deck times at every
-  mesh). The USR phase is N in [0, 1.73] (Case I) and [0, 0.60] (large NG): the second dump falls just before its
-  onset, the third inside it (Case I) or after it (large NG).
+- Dumps at t = 0, tlim/4, tlim/2, 3 tlim/4, tlim: e-folds N - N_in = -2, -0.239, 1.512, 3.262, 5.000 for Case I and
+  -2, -0.207, 1.544, 3.310, 5.000 for large NG (from the lockstep a of the 32^3 members, runs E-20261202-184742-b4e0032
+  and E-20261202-192634-7ccfca8, `.modes` headers; the same deck times at every mesh). The USR phase is N in [0, 1.73] (Case I) and [0, 0.60] (large NG, then the constant-roll e-fold to 1.60): the
+  second dump falls just before its onset, the third inside it (Case I) or just after the constant-roll stage (large
+  NG). A sixth dump at N = 0.6-1.0 would catch the large-NG field at the end of USR; it costs 2.15 GB per member.
 - End surface [JUDGEMENT, the published procedure per kb's reading of 2506.11795 L222-237: (phi, phi') at N = 5,
   each cell by the separate-universe equation to a fixed phi_ref on the slow-roll branch]: take the last dump (N = 5)
   and phi_ref = phi_b(N = 6) of the reconstruction (one e-fold later, still inside the table, which ends at N = 6.5);
