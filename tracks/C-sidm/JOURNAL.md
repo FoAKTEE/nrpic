@@ -2285,7 +2285,7 @@ Reading [JUDGEMENT]: as for B's 0.60 member, the horizon on mesh B reads 2-4 per
 mass of its slice and the flow does not settle; by scope 0b/0d M_irr enters no G3 number. The fate
 (collapse) rests on H1 and the lapse marker, which do not depend on the flow's convergence.
 
-## 2026-12-02T09:52Z  batch 60: predictions CT.a and CT.b before the first processor cause test (deposited source at t = 0 on A and B)
+## 2026-12-02T09:51Z  batch 60: predictions CT.a and CT.b before the first processor cause test (deposited source at t = 0 on A and B)
 
 Test CT (candidates (a) and (b) of 09:39Z), no card: continue the t = 0 restart files of the 0.56 member
 on mesh A (G3A-56, C-20261128-140309-671b7ff, cc.00000.rst) and on mesh B (G3M16-56, q0132,
