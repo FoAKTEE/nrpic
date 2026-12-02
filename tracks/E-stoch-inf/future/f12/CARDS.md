@@ -23,7 +23,7 @@ below were fixed before any card run; the processor numbers they lean on carry r
 |---|---|---|---|---|
 | C1 `E-f12-m8` | `m8_tq64`, `m8_tq128` | SPEC M8: M4's turn deck at 64^3 and 128^3, same mode set (nmax2 = 36), against the paired reference; the mesh leg of part (2) (transfer T_RS per shell) | 0.25 (one batch, wall 00:30:00) | 64^3: 17 variables, 36 MB per dump x 17 = 0.6 GB; 128^3: 13 variables, 218 MB per dump x 17 = 3.7 GB |
 | C2 `E-f12-tq128m` | `tq128m` | the overall sign pair of C1's 128^3 member: even part (second order) of R through the turn on a second mesh (32^3 is in this package) | 0.1 (wall 00:20:00) | 3.7 GB |
-| C3 `E-f12-spq` | `spq64z`, `spq64s100`, `spq64s200`, `spq128z`, `spq128s100`, `spq128s200` | the spectator's second-order effect on zeta at spectator scales 100 and 200 (above the rounding floor; JOURNAL entry 4) on 64^3 and 128^3, the mesh legs of the 32^3 processor result (list C32) | 0.3 (wall 00:30:00) | 64^3: 3 x 12 x 27 MB = 1 GB; 128^3: 3 x 12 x 218 MB = 7.9 GB |
+| C3 `E-f12-spq` | `spq64z`, `spq64s100`, `spq64s200`, `spq128z`, `spq128s100`, `spq128s200` | the spectator's second-order effect on zeta at spectator scales 100 and 200 (above the rounding floor; JOURNAL entry 4) on 64^3 and 128^3: the long-wavelength part is already converged 32^3 -> 64^3 to 1 per cent (JOURNAL entry 9); these runs settle the bands abs(n) > 8, where 32^3 and the rounding-limited 64^3 s = 1 pair disagree by 20-80 per cent | 0.3 (wall 00:30:00) | 64^3: 3 x 12 x 27 MB = 1 GB; 128^3: 3 x 12 x 218 MB = 7.9 GB |
 | total | 9 runs | | 0.65 | about 17 GB |
 
 Command for each (the lead's; split `card_f12.list` into `.C1`, `.C2`, `.C3` by its comment lines, or enter the whole
@@ -49,8 +49,9 @@ C2 (second order through the turn; decision 0069: first-order kick, the number d
 C3 (spectator, second order; decision 0069):
 - scale test on each mesh: even(200)/even(100) = 4.00 +- 0.05 (`f12ana.py pair --s 100 --p2 <s200 run>`);
 - mesh legs: the even part per unit s^2 at the last dump agrees between 64^3 and 128^3 within 10 per cent in rms with
-  Fourier-coefficient correlation above 0.95 (`f12ana.py cmp`), and the 32^3 number (list C32) lies within 30 per cent;
-  a larger change is reported as not converged;
+  Fourier-coefficient correlation above 0.95 on every band up to abs(n) = 16 (`f12ana.py cmp`), and on the band abs(n) <= 4
+  both agree with the 32^3 number (list C32, E-20261202-100956-86439a9) within 2 per cent; a larger change is reported
+  as not converged;
 - the sign of the correlation with the gradient-energy estimate G on the band |n| <= 4 is the same on all three meshes.
 
 ## Not proposed
