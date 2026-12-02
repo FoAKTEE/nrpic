@@ -126,6 +126,14 @@ def main():
         wk = R.window(np.sqrt(n2.astype(float)), hdr["a"], hdr["H"])
         clin = R.L**-1.5*wk*mr[idx]*alpha
         sig_lin = float(np.sqrt(np.sum(2*np.abs(clin)**2)))
+        # the same realisation's linear field frozen (f4ref, the deck's table potential, N* + 9):
+        # delta N carries every cell to the end surface, so it is compared with the late R_k
+        refm = F.MSReference(F.Potential("table", delta=case["delta_planck"]),
+                             phi_star=case["phi_star_planck"])
+        sh = np.unique(n2)
+        rl = np.array([refm.mode(np.sqrt(q), [refm.n_star + 9.0])[0][0]*refm.h_star**1.5 for q in sh])
+        clate = R.L**-1.5*rl[np.searchsorted(sh, n2)]*alpha
+        sig_late = float(np.sqrt(np.sum(2*np.abs(clate)**2)))
         cz, _ = sf.analyse(zeta, n)
         # zeta restricted to the injected modes (the band of the linear field) and in full
         sig_z_band = float(np.sqrt(np.sum(2*np.abs(cz)**2)))
@@ -134,6 +142,8 @@ def main():
         res[name] = dict(time=t, dump=os.path.basename(last), table_twin_check=chk,
                          sigma_zeta_deltaN=sig_z, sigma_zeta_deltaN_band=sig_z_band,
                          sigma_lin_own=sig_lin, ratio=sig_z/sig_lin, ratio_band=sig_z_band/sig_lin,
+                         sigma_lin_own_late=sig_late, ratio_late=sig_z/sig_late,
+                         ratio_band_late=sig_z_band/sig_late,
                          skewness=skew, ncell=int(zeta.size))
         print(name, json.dumps(res[name]))
         np.save(os.path.join(a.out, f"zeta_{name}.npy"), zeta.astype(np.float32))
