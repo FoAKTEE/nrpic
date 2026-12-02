@@ -1,0 +1,6 @@
+# future/sigw_prep (JOURNAL entry 5, H1): half-amplitude sign pairs of the large-NG row at 32^3, release v12,
+# noise_mode_scale = +0.5 / -0.5 (same decks and seed as proc32_largeNG.list). Run by scripts/run_list.sh.
+largeNG_f6_h_p v12 sigw_largeNG_f6_n32.athinput scalar_field/noise_mode_scale=0.5
+largeNG_f6_h_m v12 sigw_largeNG_f6_n32.athinput scalar_field/noise_mode_scale=-0.5
+largeNG_kick_h_p v12 sigw_largeNG_kick_n32.athinput scalar_field/noise_mode_scale=0.5
+largeNG_kick_h_m v12 sigw_largeNG_kick_n32.athinput scalar_field/noise_mode_scale=-0.5

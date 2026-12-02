@@ -62,7 +62,7 @@ def window(k, a, hub, eps1, sigma, s):
     return 0.5*(1.0 + np.tanh(x)), 0.5*s*hub*(1.0 - eps1)/np.cosh(x)**2
 
 
-def read_pair(dp, dm, deck, form):
+def read_pair(dp, dm, deck, form, scale=1.0):
     pr = deck_params(deck)
     L = float(pr["mesh/x1max"])
     nmax2 = int(pr["scalar_field/noise_nmax2"])
@@ -100,7 +100,7 @@ def read_pair(dp, dm, deck, form):
         dR = (md[:, 3] + 1j*md[:, 4])[idx]
         if form == "kick":
             wk, _ = window(kq, hdr["a"], hdr["H"], hdr.get("eps1", 0.0), sigma, sharp)
-            clin = L**-1.5*wk*R*alpha
+            clin = scale*L**-1.5*wk*R*alpha
         else:
             if c12 is None:          # first dump is t = 0: the slice
                 w0, w0p = window(kq, hdr["a"], hdr["H"], hdr.get("eps1", 0.0), sigma, sharp)
@@ -110,7 +110,7 @@ def read_pair(dp, dm, deck, form):
                 c1 = (A*np.conj(dR) - np.conj(R)*B)/det
                 c2 = (R*B - A*dR)/det
                 c12 = (c1, c2)
-            clin = L**-1.5*(c12[0]*R + c12[1]*np.conj(R))*alpha
+            clin = scale*L**-1.5*(c12[0]*R + c12[1]*np.conj(R))*alpha
         pnr = np.bincount(inv, weights=np.abs(cr)**2)
         plin = np.bincount(inv, weights=np.abs(clin)**2)
         dnr = ks**3*L**3*(pnr/cnt)/(2*np.pi**2)
@@ -122,7 +122,7 @@ def read_pair(dp, dm, deck, form):
         go = [odd[x] for x in TNAMES]
         tg, ta, tgo = st.tt_power(ge, L), st.tt_power(ae, L), st.tt_power(go, L)
         out.append(dict(time=float(dpf["time"]), cycle=int(dpf["cycle"]), a=float(hdr["a"]), H=float(hdr["H"]),
-                        lnA=float(np.log(hdr["a"])), shells=shells.tolist(), count=cnt.tolist(),
+                        lnA=float(np.log(hdr["a"])), mean_even=m, shells=shells.tolist(), count=cnt.tolist(),
                         k=ks.tolist(), paired=(pnr/plin).tolist(), amp_rel=np.sqrt(dif).tolist(),
                         delta_nr=dnr.tolist(), delta_lin=dlin.tolist(),
                         tt_g_even=tg["tt"].tolist(), tt_A_even=ta["tt"].tolist(), tt_g_odd=tgo["tt"].tolist(),
@@ -136,7 +136,7 @@ def read_pair(dp, dm, deck, form):
             c = sf.read_con_history(f)
             con[tag] = dict(time=c["time"].tolist(), H_ratio=c["H_ratio"].tolist(), M_ratio=c["M_ratio"].tolist(),
                             H_rms=c["H_rms"].tolist())
-    return dict(L=L, nmax2=nmax2, sigma=sigma, sharpness=sharp, dumps=out, con=con)
+    return dict(L=L, nmax2=nmax2, sigma=sigma, sharpness=sharp, scale=scale, dumps=out, con=con)
 
 
 def read_bg(d, deck, model_res, table_path):
@@ -166,11 +166,13 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--pairs", default="")
     ap.add_argument("--bg", default="")
+    ap.add_argument("--scales", default="", help="pair=amplitude,... (default 1; the linear reference is scaled)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     rec = json.load(open(a.recon))
     res = dict(pairs={}, bg={})
     runs = a.run.split(",")
+    scales = {x.split("=")[0]: float(x.split("=")[1]) for x in a.scales.split(",") if x}
 
     def find(member):
         for r in runs:
@@ -178,9 +180,9 @@ def main():
                 return os.path.join(r, member)
         raise FileNotFoundError(member)
     for p in [x for x in a.pairs.split(",") if x]:
-        model, form = p.split("_")
+        model, form = p.split("_")[:2]
         deck = os.path.join(a.inputs, f"sigw_{model}_{form}_n32.athinput")
-        res["pairs"][p] = read_pair(find(p + "_p"), find(p + "_m"), deck, form)
+        res["pairs"][p] = read_pair(find(p + "_p"), find(p + "_m"), deck, form, scales.get(p, 1.0))
         print(p, "read", flush=True)
     for b in [x for x in a.bg.split(",") if x]:
         model = b.split("_")[0]
@@ -199,6 +201,13 @@ def main():
             res["bg"][f"{model}_release_vs_defects"] = dict(
                 max_rel_Pi=float(np.max(np.abs(px[:nmin]/py[:nmin] - 1))),
                 max_abs_phi=float(np.max(np.abs(fx[:nmin] - fy[:nmin]))), n=int(nmin))
+    # even-part box mean of Pi against the homogeneous member of the same row at the dump times
+    for p, r in res["pairs"].items():
+        b = res["bg"].get(p.split("_")[0] + "_bg_v12")
+        if b:
+            for d in r["dumps"]:
+                pib = float(np.interp(d["time"], b["time"], b["Pi"]))
+                d["Pi_even_rel_bg"] = d["mean_even"]["Pi"]/pib - 1.0
     summary(res)
     with open(os.path.join(a.out, "read_pairs.json"), "w") as fp:
         json.dump(res, fp, indent=1, default=float)
@@ -213,10 +222,14 @@ def summary(res):
             pr = np.array(d["paired"])
             ar = np.array(d["amp_rel"])
             q = sh <= r["nmax2"]//4
+            off = float(np.mean(pr[q] - 1))
+            d["offset_q"] = off
             print(f"  t={d['time']:.3f} N={d['lnA'] - 2:.3f} paired-1: max(|n|^2<=nmax2/4) {np.max(np.abs(pr[q]-1)):.3e}"
                   f" all {np.max(np.abs(pr-1)):.3e}; amp rel max {np.max(ar[q]):.3e}/{np.max(ar):.3e};"
                   f" TT even g max {np.max(d['tt_g_even']):.3e} A {np.max(d['tt_A_even']):.3e};"
                   f" TT odd g {np.max(d['tt_g_odd']):.3e}; finite {d['finite']} {d['tt_finite']}")
+            print(f"    signed mean(ratio - 1) over |n|^2<=nmax2/4 {off:.4e}; |n|<=4 max {np.max(np.abs(pr[sh <= 16] - 1)):.3e};"
+                  f" <Pi>_even/Pi_bg - 1 {d.get('Pi_even_rel_bg', float('nan')):.3e}")
         for tag, c in r["con"].items():
             im = int(np.argmax(c['M_ratio']))
             print(f"  con {tag}: max <|H|/[H]> {np.max(c['H_ratio']):.3e} max <|M|/[M]> {np.max(c['M_ratio']):.3e}"
@@ -239,7 +252,7 @@ def figures(res, out):
     fs.use_style()
     pairs = list(res["pairs"])
     if pairs:
-        fig, axs = plt.subplots(3, len(pairs), figsize=(8, 7.5), squeeze=False)
+        fig, axs = plt.subplots(3, len(pairs), figsize=(max(8.0, 2.1*len(pairs)), 7.5), squeeze=False)
         fig.subplots_adjust(left=0.1, right=0.98, bottom=0.07, top=0.96, hspace=0.32, wspace=0.35)
         for j, p in enumerate(pairs):
             r = res["pairs"][p]
