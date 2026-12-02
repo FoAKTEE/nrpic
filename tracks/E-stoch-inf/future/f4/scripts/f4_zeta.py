@@ -137,6 +137,11 @@ def main():
         cz, _ = sf.analyse(zeta, n)
         # zeta restricted to the injected modes (the band of the linear field) and in full
         sig_z_band = float(np.sqrt(np.sum(2*np.abs(cz)**2)))
+        # power outside the injected modes (second order and aliasing), relative to the variance
+        zf = np.fft.fftn(zeta)/zeta.size
+        zf[0, 0, 0] = 0.0
+        var_all = float(np.sum(np.abs(zf)**2))
+        oob = (var_all - sig_z_band**2)/var_all
         sig_z = float(zeta.std())
         skew = float(np.mean((zeta - zeta.mean())**3)/zeta.std()**3)
         res[name] = dict(time=t, dump=os.path.basename(last), table_twin_check=chk,
@@ -144,7 +149,7 @@ def main():
                          sigma_lin_own=sig_lin, ratio=sig_z/sig_lin, ratio_band=sig_z_band/sig_lin,
                          sigma_lin_own_late=sig_late, ratio_late=sig_z/sig_late,
                          ratio_band_late=sig_z_band/sig_late,
-                         skewness=skew, ncell=int(zeta.size))
+                         skewness=skew, ncell=int(zeta.size), out_of_band_fraction=oob)
         print(name, json.dumps(res[name]))
         np.save(os.path.join(a.out, f"zeta_{name}.npy"), zeta.astype(np.float32))
     with open(os.path.join(a.out, "f4_zeta.json"), "w") as fp:
