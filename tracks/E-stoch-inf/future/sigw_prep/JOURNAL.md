@@ -133,3 +133,28 @@ Predictions for the processor runs (32^3, release `.work/build_cpu_v12`, Courant
 - Q3 (even TT part): finite at every dump; above the TT power of the odd part (first order has no TT part but the
   stencil leak) by a factor 10 on the lower half of the shells at the last dump. Its size is not judged (no
   reference yet).
+
+## Entry 3 (2026-12-02 10:55 PST): the first reconstruction run, a failure and two corrections; predictions for the large-NG row
+
+- Run E-20261202-183137-1aae4b0 (registered, 4 cores) completed Case I in full (results.json, tables, mode files 32,
+  64, 256; figures not written) and then FAILED on the large-NG row (closed as failed): the scan of the anchor
+  distance D integrated the large-NG background to N = 14, and for large D epsilon reaches 1 in stage IV (eta_IV = 0
+  lets eps grow as eps^2); the integrator stopped with "step size less than spacing". Fixed: the background stops at
+  eps = 1/2 and a scan point that cannot freeze its modes counts as missing.
+- A bug found on reading the code after that run: the mode files were computed in the background with the PRINTED
+  V_CMB, not the rescaled one (factor 1.005931 for Case I), so the Case I mode files of that run carry P_max =
+  0.9941e-3, not 1e-3 (R scales as the square root of the factor exactly; the background in code units does not
+  change, V_code = V/(8 pi H*^2) is invariant). The Case I processor members already started (run
+  E-20261202-184742-b4e0032) use those files; for them the normalisation is 0.9941e-3, which no test of entry 2
+  depends on. Fixed (w_modes takes v_cmb); the second run rewrites every mode file.
+- A debug check (unregistered, not a result): the large-NG row with joins of width 0.5 and the anchor at N* gives a
+  peak near 4e-6 at the row's Delta N(1e-3) = 0.596, about 2.4 decades below 1e-3. With eta_II = 8 for 0.6 e-folds, a
+  join of width 0.5 never lets eta reach 8; P:L442 says these transitions are "very sharp", and the row's slope 0.088
+  is the instantaneous growth law ln 10/(2(2 eta_II - 3)) = 0.0886. So for the large-NG row the width, not D, is the
+  unknown: I fit ONE width w for all three joins so that the peak at Delta N(1e-3) is 1e-3 with the anchor at N* and
+  V_CMB as printed, and the other amplitudes of the row test it.
+- Predictions (large-NG row, before the second run): w_fit in (0.05, 0.25); the row's slope from the peaks at
+  1e-4 ... 1e-1 within 10 per cent of 0.088; halving and doubling w move the peak by more than a factor 10 (sharp
+  joins dominate the growth). Refuted: no w in [0.02, 0.5], or a slope off by more than 20 per cent.
+- The second run (both rows, same script, Case I recomputed with the corrected mode files) supersedes the Case I
+  numbers of the first; where the two agree to the digits given, the first is not quoted.
