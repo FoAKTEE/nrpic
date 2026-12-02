@@ -1979,3 +1979,20 @@ act together and neither is named.
   of measure mismatch [TO VERIFY: crossing_check.py on N-P0 and N-q128, cheap, next session]. The N2 statement
   (lateness falls 32.4 -> 12.5 per cent) holds in either measure for N2; for the 64-lattice end it moves to 26-31.
 - NM started (A-20261202-055650-2153618, 3 threads, beside NP; six cores of this session in use), prediction 21:45.
+
+## 2026-12-02 02:56 PST (lead of batch 62): NP and NM ended; every Newtonian crossing in the J measure, prediction before the reader runs
+
+NP (A-20261202-054520-4963fc5) and NM (A-20261202-055650-2153618) ended with exit 0 (06:38Z, 08:09Z) and are closed
+(nrpic-run finish, completed). Their own reader a2_crossing.py ran inside (axis-separation measure); fig_a2_crossing.png of
+both looked at. Their outcomes against the 21:45 predictions are written below, after the J reader, so that both measures
+enter one entry.
+
+Prediction before crossing_check.py runs on N-P0 (A-20261201-125233-f505653/N-P0, --box 20 --n 64), N-q128
+(A-20261201-124942-504bda2/N-q128, --box 20 --n 64), NP (--n 128) and NM (--n 64) [JUDGEMENT, from NB and N2 of batch 56]:
+- the separation measure of crossing_check.py reproduces each run's a2_crossing bracket (N-P0 eta (6.3, 6.4], N-q128
+  (13.1, 13.2], NP (6.2, 6.3], NM (4.6, 4.7]); refuted: any other snapshot (then the two readers disagree and no number
+  of that run is used until the cause is found);
+- J = det(dx/dq) <= 0 first at the same snapshot as the separation or ONE earlier, never later: N-P0 one earlier
+  (eta (6.2, 6.3] = (4.690, 4.863] t_H, as NB, which has N-P0's lattice and mesh spacing); NP the same or one earlier;
+  NM and N-q128 the same or one earlier. Refuted: J later than the separation in any run, or more than one snapshot
+  earlier.
