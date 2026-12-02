@@ -1601,3 +1601,18 @@ R2 centred at 0, R3 a spike at 0, sigma curve with the Monte Carlo points on it)
 - M6 HOLDS: formula m_x(0.1)/m_x(1) = 0.0837/0.5947 = 0.1407 (pred 0.141), m_x(2 pi)/m_x(1) = 1.397
   (pred 1.40); Monte Carlo at sigma = 0.1, 1, 4, 2 pi within 2.3 s.e. of the formula.
 - Recorded in DRAWS.md sections 6 and 7.
+
+Entry b68-4 (2026-12-02T20:22Z): prediction Z for the record of the data package (decision 0078 item 3).
+2604.03628 main.tex L614 cites Caravano:2026data = doi 10.5281/zenodo.19387301 (main.bib L912-920);
+L615 says the package holds "the raw simulation outputs, the analytical benchmark files used in the
+comparisons, and a minimal Jupyter notebook". One GET of https://zenodo.org/api/records/19387301 with
+a generic client string, no redirect followed, no file downloaded (script
+tracks/kb/lead_b68/scripts/zenodo_record.py, registered run). Prediction:
+- Z1: HTTP 200, a JSON record whose title matches the bib title, 2 to 20 files, at least one .ipynb.
+- Z2: the files are grouped by model or by kind (raw outputs / benchmarks / notebook), total size
+  between 10 MB and 100 GB.
+- Z3: no top-level file is named as a parameter file of the large-NG model; the box and the joins
+  of that model would sit inside the raw-output file of that model (an archive with InflationEasy's
+  params.txt) or nowhere in the package. Refuted if a top-level file names the parameters or the
+  potential of that model explicitly.
+Refutation of the plan: a non-200 status or a redirect (then stop and report; no second request).
