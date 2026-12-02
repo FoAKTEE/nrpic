@@ -2046,3 +2046,19 @@ flat to 600 M, seed 1's default-grid reading stays at 0.886).
   0.9749 at t_H + 50, 0.999997 at the end.
 K1b on mesh A, second seed: deficit 1 - M_irr/M_ADM at t_H + 100 = -0.0004 on the in-run grid
 (seed 1 offline: -0.0006). F1 on mesh A: the unstable side holds in seeds 1 and 2.
+
+## 2026-12-02T06:15Z  batch 56: outcomes FV.1, FV.2 (run C-20261202-055700-272d9c8, closed; reader C-20261202-061412-8e5f5ae, fig_fv.png looked at)
+
+- FV.1 HOLDS: on Track D's vacuum horizon with an M/16 level (V-1L16, 200 M) the G3 finder settings
+  find the horizon at lmax 8, 16 and 32 in 108 iterations each: area mass 0.99888, 0.99983,
+  0.99998, residual rms(H) m 5e-9, 3e-10, 2e-10; lmax 16 lies 1.3e-3 from core's 1.0010 (within 2e-3).
+- FV.2 HOLDS: V-1L (M/8) at lmax 32 found, 1.00118 (residual 3e-8), 1.2e-3 above V-1L16 at lmax 32.
+Reading, with FM [JUDGEMENT on the mechanism, VERIFIED for the numbers]: the finder and its flow work
+on M/16 data: on a smooth horizon they converge in about 100 iterations at every grid and the mass
+hardly depends on lmax (1.1e-3 from 8 to 32). On the collapsed-cluster slices the residual is
+0.04-0.18, eight orders of magnitude above vacuum, the mass climbs with lmax by 0.03-0.09, and on B
+the flow does not converge below lmax 32. What separates the two is the slice: the expansion field
+of the remnant on the matter slices is rough (FM panel (a)), more so on M/16 at fixed N. So the
+answer to the open question: not the finder; the mesh-B slice (rough at its cell scale, horizon still
+growing at t_H + 100). The roughness's source (2254 remnant particles, excision of matter on M/16,
+or Z4c noise at M/16) is not separated by these runs.
