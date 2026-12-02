@@ -86,3 +86,26 @@ Predictions (each with what refutes it):
 Decision 0069 applies to every number here: any statistic of the curvature perturbation beyond first order depends
 on the second-order completion of the kicks; these runs measure that dependence for two members of the family
 (first-order kick, core's consistent member), a lower bound on the systematic (CHECK.md part 5).
+
+## Entry 2 (2026-12-02 05:15 PST): run P32 under way; smoke test of the reader on seed 0 (not the result)
+
+Run E-20261202-124925-ab2a243 (P32) started 04:49 PST, six members at a time. Members take 593-600 s with the option
+and 552-553 s without (+7.5 per cent, as core's 6-8 per cent). Each member also writes two restart files (t = 0 and
+tlim, 12.3 MB each: output1/dt = 100 does not stop the first and last; G3's lists did the same), so about 46 MB a
+member and 1.5 GB for the 32 members (on /data, under scratch/E-stoch-inf/E-20261202-124925-ab2a243).
+
+Smoke test of `scripts/dn_read.py` on seed 0 (the first four members), output in scratch/E-stoch-inf/tmp/
+dn_pairs_smoke (not registered: a test of the script; the numbers of record come from the registered analysis of
+all seeds). What it showed, and what I changed before the registered run:
+- The G3 table map is not valid at N* + 2.5 (second dump): max |table - full map| = 7.9e2 there (cells are not in a
+  thin band about a line in (phi, v) while the modes are still being kicked); at N*, N* + 5, + 7.5, + 10 it is
+  1.4e-8, 1.4e-8, 7.4e-9, 5.1e-9 (the G3 bar is 1e-8; at N_f it holds). Change: the table is used at N_f only (the G3
+  reading time, as G3 did), the full map (map_rk4, 4000 steps, every cell) at the other dumps and also at N_f as a
+  check (Delta a_zeta and Delta skew from both are recorded).
+- I saw seed 0's numbers at N_f before the other seeds were read (so nothing below is a blind prediction): Delta a_zeta
+  = +8.8e-7 (1.3e-4 of a_zeta = 6.758e-3), Delta a_R = -8.8e-7 (-0.47 per cent of a_R = 1.88e-4), Delta(a_zeta + a_R)
+  = 3e-10, Delta skew(zeta) = +3.5e-7, Delta var/var = 5e-10, odd parts identical to 1.1e-8 (R, phi) and 1.8e-8 (zeta)
+  of their rms, no tail count changed. The even part of chi changes by 29 per cent rms, of phi by 0.48 per cent.
+  If the other seeds agree, D2 is refuted on its lower clause (the state moves by less than 1 per cent of itself),
+  D3 holds by a wide margin, D4, D5 hold, and D7 fails as worded for a_R (a_R itself changes sign between N* + 5 and
+  N* + 7.5) while Delta a_zeta is constant from N* + 5 on.
