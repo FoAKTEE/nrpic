@@ -3,10 +3,11 @@
 Source item kick-order2 of core (batch 56, 2026-12-01; decisions 0064 item 2(d) and 0065
 items 2 and 3). Branch `core/kick-order2`. Reference: `python/nrpic/sf_kick2.py`; scripts
 and inputs: `tracks/core/analysis/kick_order2/`; predictions and outcomes, the failed ones
-included: `tracks/core/JOURNAL-kick-order2.md`, entries 0 to 5. No source of
-`athenak/src/` is changed by this item (section 8.4 says why and what is specified
-instead). Every number below carries the id of a registered run; figures are in
-`analysis/kick_order2/fig/` and were looked at.
+included: `tracks/core/JOURNAL-kick-order2.md`, entries 0 to 10. Source of the option of
+section 8: `athenak/src/scalar_field/scalar_field_kick2.cpp` (new) with three one-line
+hooks; executables and READY: `scratch/core/exe/core_kick-order2/`. Every number below
+carries the id of a registered run; figures are in `analysis/kick_order2/fig/` and were
+looked at.
 
 Papers (read-only, `kb-data/raw/arxiv/`): P0 = arXiv:2401.08530
 (`2401.08530/v2/src/Stochastic_Inflation.tex`), P1 = arXiv:2512.14649
@@ -39,14 +40,20 @@ then LARGER (2.36 times at t = 5, predicted 2.40; run core-20261202-061040-c3a29
 because Theta then decays at the slow rate 0.83 and drags H and M with it.
 
 (c) A kick consistent at second order exists, is not unique, and is cheap on a uniform
-periodic mesh (ten transforms of the mesh per stage): one Khat correction from J_H and a
-longitudinal At correction from J_a (section 8; Python reference
-`consistent_kick_correction`, tested). It is not implemented in the code in this session.
-What it would change: the residual falls to third order; the second-order
-transverse-traceless field does not change (measured: a run whose residual differs by a
-factor 0.62 to 2.4 has the same even TT part within 1.5e-4, which is rounding; run
-core-20261202-061506-51185a7); second-order scalar quantities change by a term of order
-eps1 zeta^2 [JUDGEMENT]. What a non-linear tensor result can claim today: section 8.5.
+periodic mesh; it is implemented as `<scalar_field> noise_kick_consistent = true` (off
+when absent: 75 of 75 regression items and the 14 dumps of the measured member keep the
+bytes of release core-v0.11): in every stage a Khat correction from J_H and a
+longitudinal At_ij correction from J_a (section 8). Measured with it (32^3, processors):
+the Hamiltonian residual of the kicks is gone (the even H equals the slice's propagated
+residual within 0.2 per cent); the momentum residual of the kicks at every wave vector
+but zero falls to 0.1 to 2 per cent while the modes |n| <= 4 enter and to 6 to 15 per
+cent once the modes |n| = 8 are in (the mesh's own remainder); the scalar kicks' residual
+falls to the slice's part within 0.2 per cent. The box mean of M_a cannot be cancelled by
+any correction on a torus and stays, 9 per cent of the rms, falling as a^-3. First-order
+fields change by 1e-10, the second-order transverse-traceless field by 1e-4 (rounding),
+second-order scalar fields by factors of 4 to 13 (tensor-induced K and chi) and by 4 to
+46 per cent (the scalar sector's own second-order phi). Cost 6 per cent on a processor.
+What a non-linear tensor result can claim: section 8.6.
 
 (d) The transverse-traceless part of gt_ij in geodesic slicing is gauge dependent at
 second order. The published radiation-era kernel is for the tensor of the Poisson gauge
@@ -319,7 +326,7 @@ gains terms), a shift.
 
 ## 8. (c) A kick consistent at second order
 
-### 8.1 Existence and what is free
+### 8.1 Existence, what is free, and what cannot be solved
 
 Ask that the increment of a stage change the constraints only at third order. Add to the
 first-order kick a second-order correction (cK on Khat, cA_ij on At_ij) with the linear
@@ -330,9 +337,9 @@ constraint operators of the background:
     in Fourier space: -kap^2 W_i - (1/3) kap_i (kap.W) = FT[-J_i + (2/3) D_i cK]         (8.1)
     kap.W = -(3/4) kap.rhs/kap^2,   W_i = -(rhs_i + kap_i (kap.W)/3)/kap^2
 
-with kap the first-difference wave vector. `sf_kick2.consistent_kick_correction`; unit
-test U3: for arbitrary sources the operators applied to the correction return -J_a (all
-wave vectors where kap is not zero) and -J_H within 4e-16 (run
+with kap the first-difference wave vector and J of (3.3). `sf_kick2.consistent_kick_
+correction`; unit test U3: for arbitrary sources the operators applied to the correction
+return -J_a (all wave vectors where kap is not zero) and -J_H within 4e-16 (run
 core-20261202-060731-9fc10c6). The error of using the background operators on a state
 with first-order perturbations is third order.
 
@@ -341,75 +348,121 @@ correction has more: (i) the Hamiltonian part may be put into Khat (algebraic, a
 into chi (a Poisson solve, and it changes the Ricci scalar) or into Pi; (ii) a
 transverse-traceless second-order part of the kick is left free entirely (two functions);
 (iii) for the scalar kick the split between sA, sK and sPi at second order. Different
-choices are different second-order initial data for each stage, all solving the
-constraints. Which one is the stochastic source at second order would follow from the
-coarse-graining of the second-order equations (mode coupling between the entering mode
-and the long field); neither paper derives it (P1 line 394: "linearized noise" approximation; P0 line 61: sub-Hubble scales by linear theory) [VERIFIED at the lines].
+choices are different second-order data for each stage, all solving the constraints.
+Which one is the stochastic source at second order would follow from the coarse-graining
+of the second-order equations (mode coupling between the entering mode and the long
+field); neither paper derives it (P1 line 394: "linearized noise" approximation; P0 line
+61: sub-Hubble scales by linear theory) [VERIFIED at the lines].
 
-### 8.2 Cost
+The box mean cannot be solved for at all. A divergence of a tensor field of a periodic
+box has no mean, so (8.1) has no solution at the wave vector zero: the integrability
+condition of the momentum constraint on the torus. And J_a has a mean: for a tensor kick
+<J_a> = (1/2) <H_bc D_a s_bc> up to the product rule, the rate at which the realised wave
+field gains momentum (a second-order quantity of one realisation; zero in the ensemble
+mean). The mean of M_a then obeys d_t <M_a> = K_b <M_a> + <J_a> with or without the
+correction. Measured (run core-20261202-065301-b45b446): |<M_a>| = 8.131e-13, 1.114e-12,
+1.659e-12, 2.686e-12 at t = 0.54 to 2.01, equal with and without the option to four
+digits (9, 7, 5, 6 per cent of the rms of M of the run without it), then 1.416e-12,
+3.089e-13, 7.603e-14, 1.872e-14 at t = 2.50 to 4.03: the rate 2.86 = 3 H_b, a^-3. (The
+same holds on the planes of wave vectors where the first-difference symbol of every
+direction vanishes; they carry nothing here.) Only a kick ensemble without net momentum,
+or matter that can carry it, would remove it; a uniform scalar background cannot.
 
-Per stage on a uniform periodic mesh: J_a by (3.3) (the momentum operator on the
-increment: about forty first differences per cell), J_H algebraic, three forward and six
-inverse transforms of the mesh for (8.1), one more for D_i cK if taken spectrally: ten
-transforms and about twenty-five work arrays of the mesh size. The code has line
-transforms written with Kokkos (`particles/nrpic_newton_fft.cpp`, lengths with factors 2,
-3, 5, 7), today members of the particle module. Against one right-hand side of Z4c with
-the synthesis of the noise fields this is a fraction of a stage [JUDGEMENT: not timed].
-One rank and uniform mesh only, as the stochastic sources themselves.
+### 8.2 The option
 
-### 8.3 What it would change in a second-order observable
+`<scalar_field> noise_kick_consistent = true` (read only if present; absent or false:
+nothing of `scalar_field_kick2.cpp` runs and no parameter is added). In every stage, in
+`ScalarField::Kick` after the tensor kick: (1) per cell, the kick increments are formed
+again from the fields and factors of the stage (scalar sA, sK, sPi with the flags
+`noise_kick_a, noise_kick_k, noise_kick_pi`; tensor with `noise_kick_tensor`), the kick on
+At_ij is made trace-free with gt_ij, J_H of (3.3) and cK = -(3/4) J_H/K are computed and
+cK is added to the right-hand side of Khat; the physical metric g_ab, the increment
+dK_ab = psi4 s_ab + (1/3)(sK + cK) g_ab, phi and sPi go into one array of the whole mesh;
+(2) the momentum operator (1.1) is applied to the increment with periodic first
+differences of the mesh's order; (3) three forward transforms, the solve (8.1), six
+inverse transforms; (4) cA_ij is added to the right-hand side of At_ij. The line
+transforms are the mixed-radix kernel of `particles/nrpic_newton_fft.cpp`, copied (lengths
+with the factors 2, 3, 5, 7). No state: nothing is added to a restart file.
 
-- Constraint records: the kick's part of M and H falls to third order (below the
-  rounding floor of the diagnostic at these amplitudes); the slice's part (3.1) remains
-  unless the slice gets the same correction once (sources H, M of (3.1) instead of J).
-- The transverse-traceless field: nothing at second order. The correction is a trace and
-  a longitudinal tensor; (H, M_i, Theta, Lam_i) are scalar and vector quantities and do
-  not source the TT part of gt_ij or At_ij on a homogeneous background except through
-  products with first-order fields (third order). Tested by a run in which the
-  constraint sector changes by order one: the pairs with noise_tensor_scale = +1, -1 at
-  damp_kappa1 = 0 (U32TO, K0M) and 1 (K1P, K1M), prediction P4 written first. Even part
-  of the TT coefficients of gt_ij, 1054 modes: relative rms difference 7.7e-5 to 1.5e-4 at
-  0.54 <= t <= 5.01 (1.6e-4 to 5.8e-4 over all modes to |n|^2 = 225; even TT part of At_ij
-  3.5e-5 to 1.7e-4), while the even M differs by 5 to 6 per cent before t = 2 and by 0.37
-  to 3.2 of its rms after (run core-20261202-061506-51185a7, `fig_k2_pairs.png`). The 1e-4
-  is rounding (gt_ij is stored near one; the even part is 4e-13 to 2e-12). P4 held. This
-  tests that the constraint sector does not feed the second-order TT field; it does not
-  test the correction itself, which does not exist in the code.
-- The curvature perturbation at second order (skewness): it changes, by the size of the
-  residual. cK = J_H/(4 H_b) shifts the local expansion by terms of order eps1 R S_R
-  (scalar) or h S_h (tensor, h^2 = O(eps1 R^2)), so the number of e-folds at second order
-  moves by O(eps1 zeta^2): a change of a non-Gaussianity parameter of order eps1 (0.024 at
-  t = 1.5 in the inflection deck, far smaller in its ultra-slow-roll phase) [JUDGEMENT:
-  an estimate from (3.3), not a run]. The uncorrected run carries the same uncertainty:
-  its second-order scalar field is one solution among those of 8.1.
+`noise_kick_consistent_report = N` (read only if present): a log line for each of the
+first N calls with the rms of J_H, cK, J_a - (2/3) D_a cK and cA_ij.
 
-### 8.4 Why it is not in the code after this session
+The run stops with a message on: several MPI ranks, a refined or non-periodic mesh,
+MeshBlocks in more than one pack, `nfields > 1`, `noise_level = 2`, a noise model other
+than `mukhanov_sasaki`, a cell number with a prime factor above 7. The initial slice is
+not corrected: its own second-order residual (3.1) stays and decays (section 6).
 
-The derivation does not call for it for the transverse-traceless field (8.3), and for
-the scalar sector it would replace one unspecified second-order choice by another (8.1)
-at a cost of new transforms in the scalar-field module, a card check and a regression.
-That choice (Khat or chi; whether to correct the slice) is a specification that Track E
-and the orchestrator should rule on before core writes it. What exists: the equations
-(8.1), the reference and its test, the statement of what it changes. Specification for a
-source session: option `<scalar_field> noise_kick_consistent = true` (off when absent, no
-parameter added); in `ScalarField::Kick` after the first-order kicks, gather gt, chi, the
-increments and phi into mesh arrays, form (3.3) with periodic differences, solve (8.1)
-with the line transforms, add cK and cA to the right-hand side; stop on refined meshes
-and several ranks; tests: even M of a pair at full and half amplitude (third order: a
-factor 8, or the rounding floor), first-order records unchanged to rounding, P4 repeated
-with and without it, the scalar skewness of a slow-roll deck with and without it.
+Lines touched in shared files: `scalar_field.hpp` (one block of 18 lines after the
+declarations of the tensor sector), `scalar_field.cpp` (one line after `NoiseInit(pin)`),
+`scalar_field_noise.cpp` (one line in `Kick`, after the call of `NoiseTensorKick`),
+`CMakeLists.txt` (one line). Example deck: `problems/scalar/usr_stochastic_consistent.
+athinput` (the inflection deck with both sectors and the option).
 
-### 8.5 What a non-linear tensor result can claim now
+### 8.3 Cost
+
+Per stage: about forty first differences per cell for (1.1), nine transforms of the mesh,
+24 work arrays of the mesh size (3.2 GB at 256^3). Measured on one processor core, 32^3
+with dumps: 386 s against 365 s for 135 cycles (members CKP and N0P of run
+core-20261202-063108-8c3774b): 6 per cent. Not timed on a card and not run on a card.
+
+### 8.4 Tests of the option (processors, 32^3; predictions in the journal, entries 6 to 9)
+
+Runs: core-20261202-063108-8c3774b (N0P option absent; CKP, CKM tensor only with the
+option, noise_tensor_scale +1, -1; SKP, SKM scalar pair with the option),
+core-20261202-064647-28b2611 (step test), core-20261202-065158-fcc39b6 (report line),
+core-20261202-065503-ed3a6a1 (modes |n| <= 4); regression core-20261202-063803-6da0635.
+Figure `fig_k2_option.png`.
+
+| Test | Prediction | Outcome (run of the analysis) | Verdict |
+|---|---|---|---|
+| Q0 neutral when absent | the dumps of the tensor-only member have the bytes of Track E's U32TO (release executable); regression of 75 items | 14 of 14 dumps identical (core-20261202-064107-ae576a1); REGRESSION PASS, 75 of 75 identical against `core_nrpic_v11/athena_cpu` (core-20261202-063803-6da0635; the source of commit 8c3774b72, before the report line was added: REGRESSION_FINAL) | held |
+| the code is the reference | the four numbers of the report line at t = 0 within 1e-6 of `sf_kick2.py` | J_H 1.583890691e-10, cK 3.959726726e-11, J_a - (2/3) D_a cK 1.772208534e-11, cA 1.499676520e-11: within 3e-10 (core-20261202-065205-a66d959) | held |
+| Q1 tensor kick's residual gone | M = the slice's residual propagated: correlation >= 0.95, ratio in [0.85, 1.15] at t = 0.54 to 2.01; rms at t = 2.01 below 5e-13 | as written: rms 1.10e-12, 1.14e-12, 1.69e-12, 4.11e-12 (0.12, 0.069, 0.053, 0.086 of the run without), correlation 0.68 to 0.02 (core-20261202-063807-e05edb4). Without the box mean (8.1; reading added after the result, core-20261202-065350-3897a46): 6.341e-13 against 6.332e-13 (correlation 0.9985) and 1.362e-13 against 1.342e-13 (0.985) at t = 0.54, 1.03; 3.0e-13 against 9.5e-14 at t = 1.52; 3.11e-12 against 5.8e-14 at t = 2.01 | failed as written; without the box mean held at t = 0.54, 1.03, failed at 1.52, 2.01 |
+| what is left, by part | (no prediction) | kick part at non-zero wave vectors, without and with the option: transverse 8.40e-12 and 1.07e-14 (t = 0.54), 1.51e-11 and 7.8e-15 (1.03), 2.89e-11 and 6.9e-14 (1.52), 4.28e-11 and 1.08e-12 (2.01); longitudinal 3.82e-12 and 2.6e-14, 6.83e-12 and 1.8e-14, 1.30e-11 and 2.8e-13, 2.16e-11 and 2.92e-12; even H (mean removed) 6.60e-12 without, 1.040e-12 with, 1.038e-12 the slice's reference at t = 0.54 (core-20261202-065301-b45b446) | measured |
+| step test | remainder at Courant 0.125 over 0.25: 0.5 if first order in the step, 1.0 if not a step effect (guess 1.0) | 1.00 (core-20261202-064810-a260536, -064819-6b5a65e) | not a step effect |
+| C16 modes \|n\| <= 4 with the option | inhomogeneous M = the slice's propagation: correlation >= 0.95, ratio in [0.85, 1.15] at t = 0.54 to 2.01 | C16_OUTCOME | C16_VERDICT |
+| Q2 first order unchanged | odd TT coefficients of gt within 1e-8 | 2.7e-11 to 8.1e-11 at 0.54 <= t <= 6.04 (core-20261202-064107-ae576a1) | held |
+| Q3 second-order TT field | even TT part of gt within 1e-3 | 0.9e-4 to 1.9e-4 (same run) | held |
+| Q4 second-order K of a tensor-only run | changes by more than 0.1 | even K (mean removed) 1.28e-13 without, 1.67e-12 with the option at t = 0.54 (change 13 times its size; 6.8 to 8.5 at t = 1.03 to 2.01; 1.1 to 1.3 after); chi/<chi> 4.4e-14 and 4.3e-13 at t = 0.54, 2.9e-13 and 1.24e-12 frozen from t = 4 | held |
+| Q5 scalar kicks | even M of the pair = source-free propagation of its slice residual: correlation >= 0.95, ratio in [0.85, 1.15] at 0.1 <= t <= 1.0 | as written: held to t = 0.59 (correlation 0.962), 0.924 to 0.709 at t = 0.69 to 0.98 (core-20261202-064242-c237907). Without the box mean (reading added after; core-20261202-065409-4fd6d41): ratio 0.9982 to 0.9998, correlation 0.9981 to 1.0000 at all twelve times 0.098 <= t <= 1.178; the box mean is 6.3e-13 to 7.9e-13 | failed as written after t = 0.6; without the box mean held |
+| Q5 odd parts | phi and K of the pair within 1e-8 | phi 0.7e-10 to 1.2e-10; K 0.4e-8 to 1.3e-8 (rounding of K = -3 against an odd part of 1e-8) | phi held; K missed by 1.3 at the first dumps |
+| Q6 second-order phi of the scalar pair | change between 1e-4 and 0.3 at t = 0.98 (estimate eps1) | 0.26 at t = 0.98; 0.041 (t = 0.10), 0.12 (0.49), 0.46 (0.88), 0.089 (1.18); even K changes by a factor 1.5 to 6.7, even chi by 3 to 13 | inside at t = 0.98; the estimate "order eps1" is too low by ten |
+
+### 8.5 What it changes in a second-order observable
+
+- Constraint records: the kicks' part of H and of M at non-zero wave vectors falls to a
+  per cent or less while the entering modes are resolved (|n| <= 4 on 32 cells), and to
+  the mesh's own remainder later; the slice's part (3.1) and the box mean of M stay.
+- The transverse-traceless field: nothing at second order (Q3, and P4 before it: a run
+  whose constraint sector differs by order one has the same even TT part within 1.5e-4,
+  the rounding level; run core-20261202-061506-51185a7). The correction is a trace and a
+  longitudinal tensor; (H, M_i, Theta, Lam_i) are scalar and vector quantities and reach
+  the TT part of gt_ij or At_ij only through products with first-order fields.
+- Second-order scalar quantities: they change by order one. In a tensor-only run the
+  uncorrected evolution has almost no second-order K (1.3e-13) and the corrected one has
+  what the Hamiltonian constraint asks for (1.7e-12): the factor 13 of Q4. In the scalar
+  sector the second-order phi moves by 4 to 46 per cent (Q6). So the skewness of the
+  curvature perturbation, where it is of second order in the stochastic amplitude, is
+  not fixed by the first-order formalism: the uncorrected run and the corrected run are
+  two members of the family of 8.1, and they differ at the order of the effect. Which
+  statistics of Track E's delta N readings move, and by how much, is not measured here
+  (those readings come from the nonlinear super-horizon evolution of first-order kicks;
+  the second-order kick terms enter them at relative order of the kick's second-order
+  part) [JUDGEMENT; a paired run with the option on a production deck would measure it].
+
+### 8.6 What a non-linear tensor result can claim now
 
 - That the second-order TT field of a run is the response of Einstein's equations to the
   first-order fields under the convention "the kick is transverse and trace-free with
-  respect to delta_ij", and that it is insensitive to the constraint residual at second
-  order (P4). It cannot claim that this convention is the second-order stochastic source.
+  respect to delta_ij", and that it is insensitive at second order to the constraint
+  residual and to its removal (P4, Q3). It cannot claim that this convention is the
+  second-order stochastic source.
 - An upper bound or an order of magnitude for scalar-induced or tensor-tensor TT power
   in the gauge of the run, with the lattice leakage separated (Track E's point (c)).
 - Not: a comparison with a published second-order spectrum (section 9), a second-order
-  scalar statement at a precision of order eps1, or constraint preservation at second
-  order.
+  scalar statement that does not say which member of the family of 8.1 was run, or
+  constraint preservation at second order without the option; with it, preservation
+  holds up to the box mean of M_a, the slice's own residual and the mesh's remainder.
 
 ## 9. (d) Gauge
 
@@ -464,38 +517,51 @@ from P_zeta in the radiation era, late-time average, Omega_GW = (1/24)(k/aH)^2 P
 
 ## 10. Not done, not tested
 
-- The option of 8.4 in `athenak/src/`; no executable is published by this item (the
-  release executables were used unchanged: `scratch/core/exe/core_nrpic_v11/athena_cpu`).
-- The run with both sectors (U32T): the odd, scalar x tensor part of M is covered by
-  (3.3) and not evaluated; q = 0.394 at t = 0 is not recomputed.
+- The option on a card: `athena_gpu` is built and not run; no card time was named for
+  this item. Its kernels are those of the processor build.
+- The option with several MeshBlocks (written for it, run with one only), with
+  `nghost` 2 or 3, with `noise_tensor_mode_eq = lattice`, with both sectors at once
+  (each sector alone is tested), with the scalar kicks of level 1; a restart with the
+  option (it holds no state); a production deck (256^3).
+- A corrected initial slice (the slice's residual (3.1) stays), and any removal of the
+  box mean of M_a.
+- The run with both sectors without the option (U32T): the odd, scalar x tensor part of
+  M is covered by (3.3) and not evaluated; q = 0.394 at t = 0 is not recomputed.
 - Sixty-four cells: no tensor-only member exists at 64^3; the mesh independence is the
   verifier's measurement, the derivation's reason for it is section 5.
 - Theta and Gam^i - Gamtd^i of a run (not in a dump): the reference's values are untested
   directly; they are tested through M and H, which they drive after t = 2.5 (P2c, P3).
 - Lapses other than geodesic, a shift, damp_kappa2, level 2 of the noise, refined meshes.
-- The separation of the truncation term of section 4 from the 6 to 16 per cent.
+- The separation of the mesh's remainder (6 to 16 per cent after t = 2) into the
+  truncation term of section 4 and other mesh effects.
 - (9.1) against a source; the transformation as an analysis tool; the second-order TT
   reference of section 9.
-- The size estimate of 8.3 for the skewness by a run.
-- The card build: every run here is on processors (32^3).
+- The effect of the option on Track E's delta N statistics (8.5).
 
 ## 11. How to redo it
 
 From the worktree root, each line a registered run (`harness/bin/nrpic-run submit --kind
 scouting --gate G2 --purpose ... --cores N -- <command>`; the scripts take the output
-directory as `'$NRPIC_RUN_DIR'`):
+directory as `'$NRPIC_RUN_DIR'`). A = `tracks/core/analysis/kick_order2`:
 
-    python3 tracks/core/analysis/kick_order2/t_unit.py OUT                  # U1 to U5
-    python3 tracks/core/analysis/kick_order2/k2_tensor.py <U32TO dir> OUT   # P1, P2, controls
-    python3 tracks/core/analysis/kick_order2/k2_runs.py OUT                 # K0M K1P K1M NK N16 (5 cores, 6 min)
-    python3 tracks/core/analysis/kick_order2/k2_tensor.py OUT/K1P OUT2 --kappa1 1.0 --tmax 6.1 --no-controls
-    python3 tracks/core/analysis/kick_order2/k2_tensor.py OUT/NK OUT3 --no-kicks --tmax 6.1
-    python3 tracks/core/analysis/kick_order2/k2_tensor.py OUT/N16 OUT4 --nmax2 16 --tmax 6.1 --no-controls
-    python3 tracks/core/analysis/kick_order2/k2_pairs.py <U32TO dir> OUT OUT5       # P4, P8
-    python3 tracks/core/analysis/kick_order2/k2_runs.py OUT6 SP SM          # scalar pair (2 cores, 1 min)
-    python3 tracks/core/analysis/kick_order2/k2_scalar.py OUT6 OUT7         # P5'
+    python3 A/t_unit.py OUT                              # U1 to U5
+    python3 A/k2_tensor.py <U32TO dir> OUT               # P1, P2, controls
+    python3 A/k2_runs.py OUT                             # K0M K1P K1M NK N16 (5 cores, 6 min)
+    python3 A/k2_tensor.py OUT/K1P OUT2 --kappa1 1.0 --tmax 6.1 --no-controls
+    python3 A/k2_tensor.py OUT/NK OUT3 --no-kicks --tmax 6.1
+    python3 A/k2_tensor.py OUT/N16 OUT4 --nmax2 16 --tmax 6.1 --no-controls
+    python3 A/k2_pairs.py <U32TO dir> OUT OUT5           # P4, P8
+    python3 A/k2_runs.py OUT6 SP SM                      # scalar pair (2 cores, 1 min)
+    python3 A/k2_scalar.py OUT6 OUT7                     # P5'
+    K2_EXE=<athena_cpu of core_kick-order2> python3 A/k2_runs.py OUT8 N0P CKP CKM SKP SKM   # option
+    python3 A/k2_option.py <U32TO dir> OUT OUT8 OUT6 OUT9    # Q0, Q2 to Q6
+    python3 A/k2_tensor.py OUT8/CKP OUT10 --no-kicks --demean --tmax 6.1   # Q1
+    python3 A/k2_left.py <U32TO dir> OUT OUT8 OUT11      # parts of what the option leaves
+    python3 A/k2_scalar.py OUT8 OUT12 SKP SKM            # Q5
+    K2_EXE=... python3 A/k2_runs.py OUT13 CR1 ; python3 A/k2_report.py OUT13/CR1 OUT14
 
 <U32TO dir> = `/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-211309-cf82fa8/U32TO`.
 Predictions without a dump: `k2_tensor.py none OUT --predict-only --times t1,t2,...
-[--kappa1 K] [--no-kicks] [--nmax2 N]`. A second agent should start from section 5's table
-and the JSON files of the runs named there, not from this text's conclusions.
+[--kappa1 K] [--no-kicks] [--nmax2 N]`. A second agent should start from the tables of
+sections 5 and 8.4 and the JSON files of the runs named there, not from this text's
+conclusions.
