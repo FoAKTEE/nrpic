@@ -216,8 +216,8 @@ def box_like(mu, nmax2, sigma, sharp, n_patch, beta, gamma, wedge, x0=1.0, p0=0.
     grid = np.linspace(0.0, steps*dn, 2*steps + 1)          # RK4 stage grid (half steps)
     tab = lattice_noise(mu, nmax2, sigma, sharp, grid)
     rng = np.random.default_rng(seed)
-    res_x = {t: np.empty(n_patch) for t in n_out}
-    res_p = {t: np.empty(n_patch) for t in n_out}
+    res_x = {t: np.full(n_patch, np.nan) for t in n_out}
+    res_p = {t: np.full(n_patch, np.nan) for t in n_out}
     first = np.full(n_patch, np.inf)
     nsh = tab["k"].size
     for c0 in range(0, n_patch, chunk):
@@ -249,7 +249,7 @@ def box_like(mu, nmax2, sigma, sharp, n_patch, beta, gamma, wedge, x0=1.0, p0=0.
             newly = (x < 0.0) & ~np.isfinite(fst)
             fst[newly] = t
             for to in n_out:
-                if abs(t - to) < 0.5*dn:
+                if abs(t - to) <= 0.5*dn*(1 + 1e-9):   # nearest step (a time half-way gets the later step)
                     res_x[to][c0:c0 + m] = x
                     res_p[to][c0:c0 + m] = p
         first[c0:c0 + m] = fst
