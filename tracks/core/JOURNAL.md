@@ -4105,3 +4105,50 @@ build the card executable q0145 runs was published beside, on the new code path 
 Disk 0.19 GB.
 Addendum to the session close: M12 (prediction 21:41Z, outcome above) ran after the close
 entry; no local run is open now.
+
+## 2026-12-02T05:37Z (21:37 PST 2026-12-01), batch 55, session core-lead-55 (release core-v0.12 once q0145 is judged; no new source)
+
+State at the start: main merged (8ad816ae). q0145 `done`: run core-20261202-042915-2bbc068,
+Slurm job 6045 COMPLETED (exit 0:0, 00:01:12, 2026-12-02 05:21:38Z to 05:22:50Z per sacct);
+`batch.list.status` gives rc=0 for all six cases (k1_ds32, k2_dq32t, k3_dq64, k4_dq128,
+k5_dq64p, k5_dq64m). Its registration (commit f6f5ac11 on the local branch core/multi-field,
+not on origin) brought in with `git checkout f6f5ac11 -- tracks/core/runs/<id>/manifest.json`;
+closed with `nrpic-run finish` (completed, 134 files, 1.52 GB hashed). No retry is needed.
+
+### Prediction KC (05:37Z), before any number of q0145 is read
+
+The clauses of the 21:16Z entry (batch 52), judged by `analysis/b55/mf_card_judge.py` (a
+wrapper around the branch's `mf_card.py` and `mf_read.py`, imported from the trial clone
+`scratch/core/tmp/trial_v012/tracks/core/analysis/multi_field`, whose source is the branch's),
+registered. Processor references: core-20261201-174305-7cadfe5 (`a/ds`, `e/tboth`, `c/p`,
+`c/m`) and K3P core-20261201-211817-9a99a7d (`k3_dq64`, t = 0 and 1.5). Rules fixed now:
+- **K1c**: std(card - processor)/std(processor) of phi_1 and phi_2 at the last dump (same
+  time to 1e-9) at most 1e-9 expected; refuted above 1e-6.
+- **K1r**: the T2 reader (`mf_read.t2`) on the card and on the processor directory: max
+  mesh-against-lattice error per field and max lockstep error; the absolute differences at
+  most 1e-6 (expected about 1e-9 or less; the lockstep is the same code on both, so its
+  error should agree to rounding).
+- **K2**: per dump from the second dump on (as the branch author's reader `mf_card.py` does:
+  at t = 0 both errors are at the rounding of the slice, 9e-11 on processors, where a
+  relative bound of 20 per cent tests nothing; the t = 0 values are recorded),
+  |e_Q,card - e_Q,cpu| <= 0.2 e_Q,cpu for Q_1 and Q_2; fields std(card - cpu)/std(cpu) at
+  most 1e-8 at every common dump; mode matrices of the `.modes` records max |card - cpu| /
+  max |cpu| at most 1e-12 at every dump. Expected: errors equal to about 1e-6 relative,
+  fields about 1e-10, modes equal to rounding (the lockstep runs on the host in both builds:
+  1e-15 or exactly 0).
+- **K3c**: card dumps at t = 0 and 1.5 against K3P: fields within 1e-8 of their rms
+  (refuted above 1e-6); the per-shell Q errors at t = 1.5 (the card's first two dumps read
+  as a directory of their own) within 1e-6 absolute of K3P's at every shell. Expected:
+  fields about 1e-10, per-shell differences below 1e-9.
+- **K4c**: the 128^3 case ends at t = 4.5 with exit 0; every variable of the four dumps and
+  every number of `mfdq.sf.hst` and `mfdq.sf.con.hst` finite; each dump file holds 12
+  variables of 128^3 doubles (201,326,592 bytes) plus a header of less than 64 kB.
+- **K5**: no processor pair of k5 at 64^3 exists (none registered by core since 7cadfe5;
+  K5c not judged); the card's odd parts at 64^3 and their ratio to the processor 32^3 pair
+  (c/p, c/m) at t = 2.4 to 3.1 are recorded, as the branch's reader computes them. The
+  earlier K5 (ratio at least 10) is a scheme statement for the processor battery, recorded.
+- K3, K4 per-shell numbers (|n| <= 6 at 64^3 and 128^3 at t = 4.5, the ratio) recorded, not
+  judged (scheme statements, open on processors).
+Release rule (21:16Z, unchanged): every judged clause holds, or the first line of
+`RELEASE-v0.12.md` becomes HELD FOR RULING with the numbers and the session stops. A failure
+of my wrapper (a path, a reader fault) is not a clause failure: fixed, rerun, both on record.
