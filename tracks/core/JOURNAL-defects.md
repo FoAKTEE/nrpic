@@ -255,3 +255,80 @@ into multiply-adds), processor twin `card_cpu.sh` with `athena_cpu`, judge `card
   between t = 0.6 and 0.95; no fault.
 - K5 `k5_cic`: the refusal line of item B, no cycle run.
 Cost asked: 0.2 card-hours (six cases of seconds to a minute each).
+
+## Entry 5 (16:50Z by `date`): regression, the release on J0, the judge, item C, item D (design only)
+
+- **A-T4 HELD for the 75 items**: `regress_v04.py` against `.work/build_cpu_v12`: REGRESSION PASS
+  (run core-20261202-164054-2a7f21b, still running its second part, the decks of
+  `problems/scalar`: entry 6).
+- **J0, the release half FAILED**: I predicted that release core-v0.12 ends with signal 11 on the
+  jitter table with the kicks on; it ran to t = 1 with status 0 (case old_J0 of run
+  core-20261202-164050-624d354). So the blow-up is not a property of "a slope of 3e-8 of either
+  sign" as such: the release on the exactly flat table faults (its own rounding pattern), the new
+  build on the jitter table blows up at t = 0.77, the release on the jitter table survives one
+  unit of time. Which trajectories cross Pi_b = 0 with an eps2 large enough is not predicted by
+  me; what the test establishes is only the new stop (status 3, reason and entry named, no fault).
+- **Judge of the card check tested** with the processor twin in the card's place (run
+  core-20261202-164804-85456c7; the first attempt -164736-e67a749 failed on the JSON of a numpy
+  bool): the six clauses evaluate; the spread of the two processor realisations of K3 is 1.5e-11
+  and 2.3e-11 (wave: <phi>, <Pi>) and 4.8e-12 and 5.7e-12 (two fields), so the card bounds are
+  1.5e-10, 2.3e-10, 4.8e-11, 5.7e-11. Twin run core-20261202-164505-459c4c1 (statuses 0, 0, 0, 0,
+  3, 1 as predicted for the processor). Card entry: q0168, waiting at 16:47Z; NOT judged here.
+- **Item C** (commit "tt_second_order: ..."): request 1: the u2 stencil leak is NAMED as the cause
+  of the 2.0e-3 floor on 16 < |n|^2 <= 64 with the second agent's test (3.2e-4 with the run's own
+  u2, 1.96e-3 without; its run E-20261202-144010-09dd8cd), not included in `sf_tt2` (section 10 of
+  the interface text says so); request 2: (G.1) with stencil symbols DEFINES the Poisson-gauge
+  field, the difference to (9.1) is quoted as its lattice uncertainty (9.8e-2, 1.3e-4, 2.0e-6 at
+  N = 16, 32, 64 on plane waves; up to 6.3e-3 of X on a dump; the second agent's numbers, not
+  rerun by core); U6 is stated as a test with continuum symbols (read in `t_unit.py` lines
+  303-304); request 3: the leak sentence of section 7 and the matching item of section 8
+  corrected. The 30 unit checks hold (run core-20261202-164241-f5301d8). Its figure
+  `fig_tt2_unit.png` was not looked at in this session (the module's code did not change; the
+  lead looked at the same figure of run core-20261202-141530-f0cdc55).
+
+### Item D: the source filter at level faces. Design and tests; NO source in this session
+
+Why it is not conservative [VERIFIED by reading `particles/nrpic.cpp` 1401-1455 and the header of
+`particles/nrpic_levelface.cpp`; the size by the lead's run core-20261202-141944-8243fba]:
+`NrpicFilterPass` applies the 27-point product (w1, w0, w1)^3 on every MeshBlock in one sweep,
+with ghost cells filled once: by copy on a level, by restriction (the coarse side sees the mean of
+eight fine cells) and by prolongation (the fine side sees interpolated coarse values) across
+levels. With w0 + 2 w1 = 1 each one-dimensional factor is u_i + w1 (u_{i+1} - 2 u_i + u_{i-1}), a
+difference of the fluxes F_{i+1/2} = -w1 (u_{i+1} - u_i). On one level a face has one flux and the
+sum over the mesh is kept to rounding (1.1e-14). At a level face the flux is computed twice, by
+the coarse block from restricted data and by the fine blocks from prolonged data, and the
+smoothing length is the cell of the level, so that the flux per area is four times larger on the
+coarse side: no flux is consistent with both, exactly the situation of the compensation pass
+before core-v0.9. In addition the edge and corner ghosts of the one-sweep product are not the
+intermediate values of three directional sweeps there. The sum of u dV changes by the mismatch
+times the face area: 1.4e-4 to 6.5e-4 of the integral in the lead's flat-space test.
+
+Design: `<particles> filter_level_faces = conservative` (absent or `legacy`: today's pass and
+today's bytes; decision 0075 item 6). With it, on a mesh with more than one level, each pass of
+`NrpicFilterSources` is done in flux form, direction by direction, by the machinery core-v0.9
+built for the compensation: `NrpicCompensateLimited(c, c2, lim)` forms u - c d2 u + (c2/16) d4 u
+per direction and `NrpicCompensateLevelFaces` lets the coarse cell at a level face give back its
+own flux and take one eighth of the sum of the four fine fluxes. A binomial pass is c = -1/4,
+c2 = 0, lim = 0; the filter's compensation pass with the weights (-c, 1 + 2c, -c) is c itself. So
+the change is a branch in `NrpicFilterSources` and the read of the option, no new kernel. The fine
+side's flux is the one kept, as in core-v0.9. On a mesh with one level the option takes the old
+pass (the product of three sweeps equals the one-sweep product only to rounding, and one level
+must keep its bytes).
+[TO VERIFY by reading before coding, not read in this session: that `NrpicCompensateLimited` with
+lim = 0 treats the ten components alike; that it exchanges ghosts between its directional sweeps;
+its sign convention for c; that the face correction covers the faces of `<particles_amr>` meshes
+after a regrid.]
+Not covered by the design: a level face between MPI ranks (as for the compensation); the metric
+weight (the filter acts on E, which carries 1/sqrt(gamma): the proper-volume integral is kept only
+where sqrt(gamma) is uniform over the stencil; filtering E sqrt(gamma) would be a second option);
+cost (three sweeps and three ghost exchanges per pass instead of one and one).
+
+Tests for the session that codes it (each with a prediction written first): (1) the lead's FF-S
+(`analysis/filter_faces/run_ff.sh`: two static levels, flat space, nfilter 2 + compensation):
+|int E_filt/int E - 1| below 1e-13 at every cycle with the option, 1.4e-4 to 6.5e-4 without; (2)
+the same with three static levels; (3) with `<particles_amr>` across a regrid; (4) one level:
+every output byte for byte equal with the option on and off; (5) a run continued with `-r` equal
+to the uninterrupted one (the filter has no state of its own); (6) 75 of 75 with the option
+absent; (7) cost per deposit on a card with the option on and off; (8) Track A's P0 data: filtered
+against unfiltered integral, split into the part the option removes and the part of the metric
+weight. Posts to A, C, D and F follow that session, not this one.
