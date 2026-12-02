@@ -4,7 +4,7 @@ Source item kick-order2 of core (batch 56, 2026-12-01; decisions 0064 item 2(d) 
 items 2 and 3). Branch `core/kick-order2`. Reference: `python/nrpic/sf_kick2.py`; scripts
 and inputs: `tracks/core/analysis/kick_order2/`; predictions and outcomes, the failed ones
 included: `tracks/core/JOURNAL-kick-order2.md`, entries 0 to 13 (round 1, batch 56) and 14
-to 21 (round 2, batch 59: the cases left untested, the remainder of section 8.7, the card
+to 25 (round 2, batch 59: the cases left untested, the remainder of section 8.7, the card
 check). Source of the option of section 8: `athenak/src/scalar_field/scalar_field_kick2.cpp`
 (new) with three one-line hooks; executables and READY: `scratch/core/exe/core_kick-order2b/`
 (round 2, built on release core-v0.12; the round-1 directory `core_kick-order2/` stays).
@@ -493,7 +493,7 @@ Figures `fig_k2_option.png`, `fig_k2_ckp_nomean_time.png`, `fig_k2_c16_nomean_ti
 
 Build of the merge with release core-v0.12 (`scratch/core/exe/core_kick-order2b/`; source
 of the option unchanged). Predictions in the journal, entries 14 to 16 and 19, outcomes in
-17, 18, 20 to 22; scripts `k2b_runs.py` (runs), `k2b_cases.py` (bytes, pairs, lattice),
+17, 18, 20, 21, 23 to 25 (entry 22: the card reader and the restated clause K1); scripts `k2b_runs.py` (runs), `k2b_cases.py` (bytes, pairs, lattice),
 `k2_tensor.py` (now on any mesh: `--nroot`, `--modes`, `--save-fields`), `k2_shells.py`,
 `k2b_card.py` (card check). 32^3 and one MeshBlock unless said; both sectors means
 noise_mode_scale = 1 with the tensor sector.
