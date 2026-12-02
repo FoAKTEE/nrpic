@@ -18,6 +18,26 @@ core-v0.10 (branch `core/deposit-restart`, source 87da91ef, merged into `core/nr
 left open is item 2b. New item 0 (Track C's review, decision 0056 item 4) goes first: a gate
 review waits for it.
 
+## ONE ORDER after batch 64 (2026-12-02, core lead): read this first
+
+Supersedes the order of batch 60 below (kept for its detail). Release core-v0.12 is the newest on main;
+candidates: `core/kick-order2b` (core-v0.13, waits for q0156) and `core/tracks-acf` (waits for q0163). Every
+source item keeps the bytes of the release with its option absent (`analysis/release/regress_v04.py`, 75
+items) unless it says otherwise, and goes onto its own branch with a READY and a new directory under
+`scratch/core/exe/`. Run ids of this batch are in `JOURNAL.md`, batch-64 entries.
+
+| # | Item | Owner that waits | Place | Test that decides | Size |
+|---|---|---|---|---|---|
+| 1 | Corrections asked by the tracks-acf session to items 0 and 14 below (text only; done in this file, batch 64): item 0's T1 was wrong (the surface integral of a puncture at finite r is M(1 + M/2r)^3, so the record holds M_adm, the conformal-factor integral M_psi and the rest mass outside); item 14's design claim "continuous across lattice faces" holds for the cubic cloud only (linear cloud: sheets of +47 per cent, run core-20261202-112116-314c2c7) | nobody (records) | `core/tracks-acf` interface texts | none | done |
+| 2 | Refuse `<particles> deposit_cap_spread = shape` with the linear cloud (decision 0073 item 2(a)): stop with a message instead of the note | Track A (uses pcs meanwhile); the release of `core/tracks-acf` | `core/tracks-acf`, the read of `deposit_cap_spread` in `particles/nrpic.cpp` | cic + shape stops at start-up with exit status 1 and one line naming pcs/tsc; pcs + shape runs as today (bytes of the branch's tests); 75/75 with the option absent; card check q0163 stands (its decks use pcs; else re-enter) | 30 min, before the release of the branch |
+| 3 | THE FLAT-POTENTIAL DEFECT (new, batch 64; item 16 below): the table's derivative loses all digits where V is large and flat; the kicks then blow up; the blow-up ends in a segmentation fault | Track E (F8 flat start blocked; F4 box R and F11 decks touched at the rounding level, item 16) | `scalar_field/scalar_field.hpp` `SfPotentialEval` (table branch); `scalar_field_noise.cpp` eps2 | item 16 | one Fable session, 1 h; a release of its own (it changes the bytes of every table run) |
+| 4 | Further members of the kick family (decision 0074 item 2(a): the Hamiltonian part into Pi, a local time shift; which member the separate-universe system selects) | Track E (the bracket of 0069 on second-order statistics) | branch `core/kick-family` (slot 5, in work now) | as its session states; the paired set of 0074 item 2(b) after q0156 | IN PROGRESS |
+| 5 | The ensemble-mean second-order tensor spectrum mapped to the gauge of a published inflation-era lattice calculation (decision 0074 item 4(d)) | Track E (a number a published calculation can be compared with) | analysis reference in `python/nrpic/sf_tt2.py` (no AthenaK change); NOT before the second agent's check of the reference (0074 item 4(a)) | the mapped spectrum of the sign pairs of 0074 item 4(c) against the published one at equal field width (0074 item 8) | one Fable session (derivation), then an analysis run |
+| 6 | Oppenheimer-Snyder collapse with the mass record (decision 0073 item 3): card entry after q0163 is judged; spheres r = 50, 100, 200 every 1 M; report M_adm(r)/(1 + M/2r)^3 - 1 and M_psi(r) - 1 through the collapse (Track C's message of 12:49Z, item b) | Track C (scope item S9 needs the record checked against a known mass, 0074 item 9) | deck `problems/ball/` OS of the release regression with `<z4c> adm_mass_*`; card build of `core/tracks-acf` | prediction written before entry: M_adm(200)/(1+1/400)^3 - 1 within 1e-3 outside the passage of the gauge front, and the width of that passage | 0.2 card-hours; lead session |
+| 7 | The source filter is not conservative at level faces (new, batch 64; item 17 below; Track A's question) | Track A (filtered integral moves with the spread); every refined run with `nfilter > 0` | `particles/nrpic.cpp` `NrpicFilterPass` (ghosts by restriction/prolongation) | FF of batch 64 as the test: two static levels 1.4e-4 to 6.5e-4 against 1.1e-14 on one level (run core-20261202-141944-8243fba) must fall to 1e-13 | one Fable session, 1.5 h (a face correction like `nrpic_levelface.cpp`); or a sentence in the interface text if the group prefers to keep the filter |
+| 8 | `nrpic.sf_tensor.wave_vector` returns 1.2e-16 instead of 0 for the Nyquist wave (sin(pi) in floating point; found by the tt-second-order session) | Track E readers (a projector divides by |qh|^2) | `python/nrpic/sf_tensor.py` | the Nyquist component set to 0 exactly; `t_unit.py` of tt_second_order (30 checks, run core-20261202-141530-f0cdc55) and the sf_tensor tests unchanged | minutes, Python only |
+| 9 | Then the batch-60 order below from its row 6 on (guard relative to the last radius; finder on rough slices: deck setting; MPI level faces; MPI conservation record; `.tmodes` window; the not-for-two-hours list). Its rows 3 and 4 (mass record, finder warning) are on `core/tracks-acf` and leave with its release | | | | |
+
 ## ONE ORDER after release core-v0.12 (batch 60, 2026-12-02, core lead): read this first
 
 Release core-v0.12 is on main (decision 0070). Items 10 (several scalar fields) and 12 (the lean
@@ -51,6 +71,12 @@ holds; that is a deck question, not a defect.
 ## For the Fable session, in this order
 
 0. **ADM mass on coordinate spheres in a history file** (Track C's G3 scope review S9,
+   CORRECTION (batch 64, from the tracks-acf session, outbox 20261202T121729Z): test T1 below was
+   wrong as written: the surface integral of a puncture at finite radius is M (1 + M/2r)^3, not M.
+   The record as built on `core/tracks-acf` therefore holds M_adm(r), the conformal-factor integral
+   M_psi(r) (equal to M outside the matter of a conformally flat slice; Track C's table cluster reads
+   0.99999999 at r = 25 to 200) and the rest mass outside each sphere. T3 (OS collapse) was not run:
+   it is row 6 of the batch-64 order (decision 0073 item 3). DONE on the branch, not released.
    `track/C-sidm:tracks/C-sidm/g3/scope_review/SCOPE_REVIEW.md` lines 190-195; decision 0056
    item 4; earlier W6 of `interfaces/REQUESTS_WAVE3.md`, deferred). The question behind it:
    C's collapsing member G3A-60 has a horizon of area mass 0.886 of the total while 99.8 per
@@ -342,6 +368,16 @@ to tracks with core-v0.11.
 ## Added in batch 52 (2026-12-01, core lead): Track A's root-face steps of capped clouds
 
 14. **A continuous spread of capped clouds onto finer leaf cells** (Track A, outbox
+    CORRECTION (batch 64, from the tracks-acf session and decision 0073 item 2): "continuous across
+    lattice faces" holds for the cubic cloud only. The spread is one degree below the assignment
+    function; with the linear cloud it makes sheets of +47 per cent at the faces on Track A's data,
+    worse than the release; with the cubic cloud the steps fall from 2.5 and 4.8 to 0.15 and 0.46 per
+    cent (run core-20261202-112116-314c2c7). DONE on `core/tracks-acf` as `deposit_cap_spread =
+    shape`; the linear cloud with it is to be REFUSED (row 2 of the batch-64 order) before release.
+    Batch 64: the filtered integral of a run with it moves by 9.4e-6 against `uniform` (Track A):
+    the unfiltered integral agrees to 2.9e-12, so it is the source filter (not conservative at level
+    faces, FF of batch 64, item 17; the metric weight inside the filter stencil is not excluded on A's
+    slice), not the deposit.
     b49-deposit-steps-at-root-faces and its follow-up; batch 52 runs
     core-20261201-211734-fc546cb, -212149-463cdb6, and DS6). Where the leaf is finer than the
     level cap, `NrpicDepositSources` (nrpic.cpp 1054-1072) gives every leaf cell of a lattice
