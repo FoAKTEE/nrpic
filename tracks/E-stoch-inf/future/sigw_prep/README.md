@@ -26,7 +26,8 @@ with U on the box and the joins and names 2506.11797 as the InflationEasy code p
   a*H*.
 - **Joins.** Case I: width 0.5 (U:L178, kb's reading agrees). Large NG: not printed anywhere (kb); with width 0.5 the
   row's peak is about 2.4 decades too low (JOURNAL entry 3), so one width for all three joins is FITTED to the peak at
-  Delta N(1e-3): w = 0.2069. The row's other amplitudes then test it: slope 0.0877 against the printed 0.088.
+  Delta N(1e-3): w = 0.2069. The row's other amplitudes then test it: slope 0.0877 against the printed 0.088. With
+  that width eta_H peaks at 6.9 and falls to -4.9: the row's eta = 8 and -5 are never reached (`fig/fig_bg_runs.png`).
 - **How much the joins matter (the task's "halved and doubled").** Case I: w = 0.25 gives a peak 5.18 times higher,
   w = 1.0 a peak 8.3 times lower (and moved to 22 k_ref). Large NG around the fit: w/2 x 8.8, 2w / 60. The width is
   as important as Delta N.
@@ -53,7 +54,8 @@ with U on the box and the joins and names 2506.11797 as the InflationEasy code p
 | Constraints | <|H|/[H]> <= 5.1e-7 in all; <|M|/[M]> peaks at the end-of-USR join: Case I 0.35 (F6), 0.040 (kicked); large NG 0.195 (F6), 0.034 (kicked); then 5e-4 to 4e-3. At half amplitude the F6 peak is the same 0.195 (a first-order violation), the kicked one halves (second order) | same |
 | Even TT part | finite at every dump in all six pairs; falls by 16.2 and 16.5 from full to half amplitude (second order);  above 10 x the odd part's TT leak on every lower-half shell for large NG, on 42 % (F6) and 27 % (kicked) of them for Case I (the leak wins above k ~ 8 code units); max TT power of gt at the last dump 1.2e-16, 1.9e-23 (Case I F6, kicked), 2.2e-14, 2.0e-13 (large NG); sizes not judged (no reference) | E-20261202-194634-8c4bd46 |
 
-Not done: the 64^3 processor pairs (decks written; about 2.6 h each on one core, 16 x a 32^3 member of 9.7 min);
+Not done: the 64^3 processor pairs (decks written; about 2.6 h each on one core, 16 x a 32^3 member of 9.7 min); the
+cause of the large-NG offset and of the F6 momentum-constraint violation (both measured, entry 6);
 any comparison with core's second-order reference (it does not exist yet, decision 0077 step iii); the kicked twins
 at 256^3; the delta-N map of the members (the end surface is proposed in CARDS.md section 4).
 
@@ -108,5 +110,9 @@ Debug passes that are not results (unregistered, in `scratch/E-stoch-inf/tmp/`):
   slice (A = W0 R, B = W0' R + W0 R'), not the bare vacuum, on those shells.
 - **kb**: the large-NG row's join widths and its anchor are not printed (kb post item 2); if lattice paper II
   (2506.11795) or the code paper's example inputs print either, a post would replace the fitted width 0.2069.
+- **core** (same step): the large-NG pairs carry a nonlinear offset of the first-order part of the low shells (+0.75 %
+  F6, +1.8 % kicked, amplitude squared; entry 6); a second-order reference that includes the third-order odd part, or
+  states that it does not, would say whether it is physics of the row or of the code. The F6 slice violates the
+  momentum constraint at first order (<|M|/[M]> 0.2-0.35 at the end of USR, the same at half amplitude).
 - **lead**: CARDS.md (2.9 card-hours for the four 256^3 members by the measured step cost, above the 2.4 of decision
   0077; disk 43 GB of dumps plus 51 GB of restart files unless `<output1>` is dropped).
