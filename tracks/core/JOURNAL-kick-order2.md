@@ -788,3 +788,46 @@ headers. Reading: `k2b_cases.py`.
   base in the last bits (the step enters every stage); rms of (M - M_base) over rms M_base
   between 1e-14 and 1e-2 at every dump (the v0.11 record: 0.39 for M at t = 5.7 where M
   sits near its rounding floor; here M is far above the floor at t <= 1.55).
+
+## Entry 16 (2026-12-02 01:25 PST): the card check, its clauses written before the entry is queued
+
+One queue entry (label core-k2-card, priority 2, from this worktree), list
+`analysis/kick_order2/card.list`, executable `scratch/core/exe/core_kick-order2b/athena_gpu`
+(published only if R1 holds), three labels in one job: C_BP and C_BM (both sectors with the
+option, the pair of signs, 32^3, to t = 1.26, a dump every 0.1: the processor members BP, BM
+of entry 15) and C_64 (tensor only with the option, 64^3, to t = 1.55: the processor member
+R64C of entry 14, compared where both have dumps, t near 0.5, 1.0, 1.5). Request 0.25
+card-hours, wall 30 min; expected use a few card-minutes (32^3 cases of 26 cycles, one 64^3
+case of about 63 cycles). Disk: C_BP and C_BM 13 dumps of 7.1 MB each, C_64 four of 57 MB:
+about 0.45 GB. Reader `k2b_card.py` (committed e4c60a3, before any card output exists).
+
+Clauses, card against processor (decision 0063 item 2); every quantity that rounding moves
+is judged against two processor realisations with `cfl_number` 0.25 (1 +- 1e-12), BPu, BPd,
+BMu, BMd (32^3) and C64u, C64d (64^3), which run now on processors (decisions 0067, 0068):
+
+- K1 (first-order fields): phi and gt_xy (C_64: gt_xy and At_xy), rms(card - processor) over
+  the rms of the processor's field without its mean, at every common dump: at most three
+  times the larger of the two realisations' value (floor 1e-12), and at most 1e-8 in any
+  case.
+- K2 (the momentum constraint field, which the option makes small and rounding moves): d =
+  rms(M - M_proc)/rms(M_proc) over all common dumps of the three labels; (i) the median of
+  d(card) at most three times the median of the larger realisation's d; (ii) the largest
+  d(card) at most three times the largest realisation's d.
+- K3 (the records `.sf.con.hst`, columns rms(H) and rms|M|, every common cycle, each label):
+  the same two parts (i) and (ii) for the relative difference from the processor run.
+- K4 (the option does on the card what it does on the processor): q = rms of the even part
+  of M without its box mean of the card pair over that of the processor pair without the
+  option (BNP, BNM); at every common dump after t = 0, |q_card/q_proc - 1| at most three
+  times the larger realisation's deviation, floor 1e-6.
+- K5: every label reaches its tlim with finite fields.
+
+Expectation, written so that it can fail: all five hold. The v0.11 card check had the
+transverse-traceless coefficients within 1e-10 and the constraint records within the
+processor's own spread (`noise_tensor.md`, card row); the option adds a reduction-free
+transform (no atomics, no sums whose order the card changes, except the report line, which
+is off here), so I expect the card's differences to be of the realisations' size. What
+could fail: K2/K3 if the card's transforms round differently in a way that accumulates
+(the mixed-radix kernel on the card is the processor's code under Kokkos CUDA, with fused
+multiply-adds that the processor build does not use), K1's absolute bound 1e-8 if the card's
+first-order fields drift more than the v0.11 record. If any clause fails, the release line
+reads HELD FOR RULING and the difference is searched as a defect.
