@@ -72,6 +72,13 @@ def member(lab, run):
     o["delta_f_pre_min"] = float(df[pre].min())
     o["delta_f_pre_max"] = float(df[pre].max())
     o["delta_f_pre_absmax_t"] = float(t[pre][int(np.argmax(np.abs(df[pre])))])
+    # batch 71, added after the first reading (C-20261202-232108-484b281) put the extreme at t_c:
+    # the extreme up to 10 M before t_c, and the first times |delta_f| exceeds 3e-4 and 1e-3
+    pre10 = t <= ((o["t_c"] - 10.0) if o["t_c"] is not None else t[-1])
+    o["delta_f_absmax_to_tc_minus10"] = float(np.max(np.abs(df[pre10])))
+    for lev in (3e-4, 1e-3):
+        k = np.nonzero(np.abs(df) > lev)[0]
+        o[f"delta_f_first_above_{lev:g}_t"] = float(t[k[0]]) if len(k) else None
     if o["t_c"] is not None and t[-1] > o["t_c"] + 50:
         post = t >= o["t_c"] + 50
         o["delta_f_post50_min"] = float(df[post].min())
