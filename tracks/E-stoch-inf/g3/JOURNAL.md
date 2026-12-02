@@ -650,3 +650,37 @@ What (V)'s failure now rests on [VERIFIED, runs E-20261201-164232-8de7071, E-202
 at N_f, field and momentum alike, is wider than the sigma = 0.01 one-patch state by 0.30 per cent, five combined errors;
 the one-patch state itself widens by 0.315 +- 0.018 per cent from sigma = 0.01 to 0.1 (R39). A13's "comparison of A4
 stated with its errors" is met by the lines above; the G3 note section takes them.
+
+## entry-24 (2026-12-01 16:12 PST, lead of E, batch 54): the paired mesh set of decision 0065 item 4(b); predictions before any run
+
+Purpose: the mesh dependence of the box variance found by the fresh verifier (seed 20262000: var(zeta)/own lattice sum - 1
+= 2.713e-3 at 128^3, 2.162e-3 at 160^3, both signs paired, s = 1; 2.649e-3, 2.098e-3 at s = 1/2; run
+E-20261201-233212-8685893) measured on four seeds and three meshes, the first of the three steps that must precede any
+statement on the variance (stage/G3/OPEN.md, batch 54). No statement of agreement, disagreement or cause follows from
+this set alone.
+Members: seeds 20262000-20262003, s = +1 and -1, decks of g3r.list (nmax2 = 1024, the same mode file and random numbers),
+dumps at t = 0 and tlim, release card build core-v0.7 (.work/build_gpu_v07/src/athena, sha256 2992fe8f..., the build of
+the baseline and of G3-R). 128^3: the baseline's b000-b003 and m000-m003 (no rerun); 160^3: seed 0 from G3-R
+(E-20261126-041110-0a78c93), seeds 1-3 new (inputs/mesh160.list, 6 runs); 192^3: seeds 0-3 new (inputs/mesh192a.list,
+mesh192b.list, 4 runs each). Cost from G3-R's 304 s per 160^3 run: 160^3 6 x 0.085 = 0.51 card-hours; 192^3 at x2.1
+per run, 8 x 0.18 = 1.4 card-hours; total about 1.9 card-hours in three queue entries at priority 2. Disk: 3.2 GB per
+160^3 member (G3-R: 13 GB for four), about 5.5 GB per 192^3 member: 19 + 44 = about 63 GB on /data.
+Reader: per member var(zeta) over its own lockstep lattice sum at N_f, zeta by the track's table map (g3/zeta_table.py)
+or by the verifier's map (stage/G3/verifier/vlib.py, resolution_amp.py), pair means E(seed, mesh). Figure: E against
+1/N^2 per seed with the pair-mean line.
+Predictions (P24-1 to P24-4), written before any run:
+P24-1 The 128^3 -> 160^3 change of E is the same for every seed: seeds 1-3 each within 30 per cent of -5.5e-4 (the
+      verifier calls the mesh change first order in the amplitude and seed-independent to the extent the per-mode error
+      is). Refuted if any seed's change lies outside [-7.2e-4, -3.9e-4].
+P24-2 E converges: the 160 -> 192 change has the sign of the 128 -> 160 change and is smaller. For a power law in the
+      spacing with order p between 2 and 5 its size is between 0.29 and 0.54 of the 128 -> 160 change, i.e. seed 0 at
+      192^3: E between 1.86e-3 (p = 2) and 2.00e-3 (p = 5). Refuted if E(192) of seed 0 lies outside [1.70e-3,
+      2.10e-3] or the change reverses sign.
+P24-3 The order p read from the three meshes (pair means over the four seeds) lies between 2 and 6. Refuted outside
+      [1.5, 7]. [JUDGEMENT: G3-R measured order 5 on the first-order part of R mode by mode; the variance may carry the
+      second-order stencil error of the kick.]
+P24-4 Extrapolated to vanishing spacing with the p of P24-3, the mesh-dependent part of the 128^3 excess is between 0.8e-3
+      and 1.6e-3 (seed-independent); the 128-pair mean excess over the box's own sum (1.51e-3, verifier) minus that part
+      lies between -0.1e-3 and +0.7e-3. This number is reported, not judged: it is one input of step 3 of OPEN.md.
+What would make the set uninformative: a 192^3 member that stops (guard, memory) or a seed whose 128^3 member here
+differs from the baseline's dump (none is rerun; the pairing rests on equal decks and build).
