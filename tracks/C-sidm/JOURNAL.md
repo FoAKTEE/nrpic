@@ -2135,3 +2135,25 @@ chains (run ids of 2099; nothing in Slurm, no real run touched) and runs both wr
   without, manifest 4 and "0,5") passes 4 and "0,5"; K3 (neither) passes nothing. Refuted: any case
   that drops a retention given, or adds one where none was given (the wrapper then either keeps every
   file of a thinned chain or thins a chain that was to keep all).
+
+## 2026-12-02T09:31Z  batch 60: outcome WD; predictions OF56B and AD56B before the offline readings of q0132
+
+- WD HOLDS (run C-20261202-092457-ef73e7d, closed, 28 outputs): six of six. continue_chain.sh passes
+  KEEP_RST=3 with the list from config.sh, KEEP_RST=4 "0,5" from the manifest when config.sh has
+  none, nothing when neither has it; qitem.sh (resume) the same three. Both start
+  scripts/submit_chain.sh with the variables in its environment, so the restarted chain writes them
+  into chain/config.sh again. No figure: the test has no quantity, only command lines (printed in
+  the run's log).
+
+q0132 (G3M16-56, mesh B, run C-20261201-175551-8a611f0) is being closed; its status file showed a
+found horizon from 268 M (seen at batch 56, not read). After the reader (g3a_read.py, Q56B), two
+processor readings of the restart file cc.00040.rst (370.000 M, about t_H + 100), threaded
+core-v0.10 build as in batches 46 and 56:
+- OF56B (offline_grid.sh, scan of batch 45, trapped_tol 0.05, grids lmax 32 and 36): the flow ends
+  found or reason 7 at both grids; area mass at lmax 32 within 0.005 of the in-run lmax-32 mass of
+  the search nearest 370 M; |m(36) - m(32)| < 0.005; the mass lies in [0.95, 1.0] (mesh B reads
+  below mesh A, as for 0.60 on B at t_H + 100: 0.964) [JUDGEMENT]. Refuted: reason 6 at lmax 32 or
+  36, or a mass outside [0.93, 1.01].
+- AD56B (adm_dump.sh + adm_shell.py at 370 M): M_psi at R = 100 and 200 M within 2e-3 of 1.0012
+  (mesh A's outer value; B for 0.60 read 1.0010 and 1.0008). Refuted: below 0.995 (mesh B lost
+  energy in this member).
