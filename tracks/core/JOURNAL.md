@@ -3791,3 +3791,819 @@ published the file as a private page (claude.ai/artifact/9sbojiVntMoiEQRqtc3ewd)
 Card time used by this session: none started (q0136 had been queued in batch 47; 0.11
 card-hours). Processors: at most 6 cores at a time (builds 3+3, then tests 2+2+1, M11 2,
 threaded build 4 with the figure run 1).
+
+## 2026-12-01T21:06Z (13:06 PST), batch 52, session core-lead-52 (round without new source)
+
+Start 21:06Z: worktree clean, merged main (decision 0063 new: release core-v0.11 stands; item
+2 the rule for the next release). q0145 (`core-mf-card`, the card check of the multi-field
+candidate) is `waiting` in the shared queue (attempts 0; five jobs of the account in Slurm at
+21:07Z): it has not run.
+
+### Prediction V11 (21:08Z), before the release-build comparison
+
+The clerk's release build `.work/build_cpu_v11/src/athena` (sha256 21b0efa2..., built
+2026-12-01 12:47 PST) against core's published `scratch/core/exe/core_nrpic_v11/athena_cpu`
+(3f168be7...), `analysis/release/regress_v04.py`, twelve set-ups, 2 cores. Tag core-v0.11 is
+on 01202bb7; `git diff --stat core-v0.11 main -- athenak/src python problems scripts docs` is
+empty at 21:07Z. The two files differ in their sha256 (as v10's did: the build path is in the
+binary). Expect: 75 of 75 items identical, classes a, b, a+b, other empty (V11). Refuted by any
+differing item; then the clerk's build is not the tested one.
+
+### Track A's question (root-cell steps under deposit_adaptive): source read, predictions DS1-DS4 (21:12Z; heading first written as 21:25Z by estimate, corrected from the commit time 21:13:2xZ; the purpose lines of runs core-20261201-211353-129d57d and -211439-dd47e3b quote the wrong 21:25Z)
+
+What the source does (core-v0.11 = core-v0.10 here; `athenak/src/particles/nrpic.cpp`):
+(a) `NrpicDepositSources` 773-776, 911-932: with `deposit_adaptive` the level cap of each
+particle is the finest level, clipped to [deposit_min_level, deposit_max_level], whose
+cells hold at least `deposit_ppc` particles at the coordinate density sqrt(gamma) E of the
+previous deposit; with no previous deposit (first deposit on a new mesh) the cap is
+`deposit_min_level`. (b) The set-up (1679-1691) deposits twice: the first deposit is
+capped at `deposit_min_level` (here the root level), the second takes its caps from the
+density of the first, which is piecewise constant on root cells. For A's deck (1 or 8
+particles per root cell, deposit_ppc = 2) the cap from that density is
+root + floor(log2(cbrt(N_root rho/rho_m / 2))): N_root = 1 at 1.45 rho_m gives -1 (clipped
+to the root level), N_root = 8 gives floor(0.85) = 0: the root level in both. (c) Where the
+leaf is finer than the cap (1054-1058) "the same density in every leaf cell inside the
+lattice cell": there is no prolongation step; each root lattice cell of the CIC cloud is
+spread uniformly (order zero) over its 16^3 leaf cells. (d) 1188-1222: the sum is divided
+by sqrt(gamma) = chi^(-3/2) at each leaf cell: the curved profile inside a root cell is
+1/sqrt(gamma), not a polynomial. (e) The filter (`NrpicFilterSources`, nfilter binomial
+passes and the compensation pass) acts on the leaf cells and smooths a step over a few
+leaf cells only. So the step at a root face is the difference of the CIC deposits of two
+neighbouring root cells, about |d rho/dx| h_root: first order in the root spacing,
+independent of the particle count as long as the cap stays at the root level (A's
+follow-up: it grows from 1.1 to 1.9 per cent at 8 particles per root cell, where the peak
+is better sampled). [JUDGEMENT until the runs below]
+
+Test (one registered processor run, release build `.work/build_cpu_v11/src/athena`, one
+core, zero cycles, A's deck `analysis/b52/peak_leak_A.athinput` = A's file sha256
+335bc3a3 on track/A-emd-pbh 9922d49e, A's P0 data A-20261120-223123-f436c39/P0_mu0.3;
+tab outputs in %.16e; restart output switched off; about 2 min and 10 GB per variant):
+- **DS1** D0 (the deck as it is): E along x equals A's P0v10 tab (v0.10 threaded build)
+  to its printed 6 digits (max relative difference <= 1e-5). Refuted by more: then v0.11
+  deposits differently from v0.10 here.
+- **DS2** D1 (nfilter = 0, no compensation): rho_c = E chi^(-3/2) is constant inside every
+  root cell on the line for |x| < 2.5 (max relative spread <= 1e-12) and jumps at root
+  faces (relative jump at x = +-0.3125 and +-0.625 between 0.5 and 4 per cent). Refuted
+  by a spread above 1e-10 inside a root cell: then something other than the order-zero
+  spread of a root-level cloud makes the profile (for instance a prolongation).
+- **DS3** D2 (D1 with deposit_min_level = 1): rho_c constant inside every level-1 cell
+  (spread <= 1e-12) but not inside root cells (spread >= 1e-3 in some root cell); steps
+  appear at the level-1 faces +-0.15625, +-0.46875 that are not root faces; the jumps at
+  +-0.3125 and +-0.625 are 0.25 to 0.75 of D1's (first order in the cap spacing). Refuted
+  if the steps stay at root faces only or keep D1's size: then the cap is not what sets
+  them.
+- **DS4** D3 (D1 with deposit_fine_shape = true): rho_c is no longer constant inside root
+  cells (spread >= 1e-3) and the jumps at +-0.3125 and +-0.625 are at most 1/3 of D1's.
+  [JUDGEMENT; the linear cloud's leaf weights add a uniform shift per lattice cell, so a
+  residual step of second order is expected.] Refuted by jumps above 1/3 of D1's: then
+  the option does not cure the step and the answer to A's question 3 is "not available".
+
+First attempt core-20261201-211353-129d57d FAILED (my script's error, no result taken): all
+four variants stopped in AthenaK's parser, "Parameter 'data_format' in block 'output2' on
+command line not found" (a command-line parameter must exist in its block). The script now
+writes a copy of the deck with `data_format = %23.16e` in output2 and output4 and
+`deposit_fine_shape = false` (its default) in <particles>, and gives only parameters the
+deck holds on the command line. Predictions DS1-DS4 unchanged.
+
+### Candidate core-v0.12 (several scalar fields): the card check's clauses rewritten under decision 0063 item 2 (21:16Z, before q0145 has run)
+
+q0145 (`core-mf-card`, entered 2026-12-01T18:25Z by the branch session, list
+`tracks/core/analysis/multi_field/card.list` on `core/multi-field`) is `waiting`, attempts 0
+(nrpic-queue show, 21:07Z): no card output exists. Rule of 0063 item 2: a card check
+predicts card against processor; statements about the scheme belong to the processor
+battery. The earlier wording is entry 6 of `JOURNAL-multi-field.md` (branch
+`core/multi-field` 2bbc068b, 09:57 PST), kept there unchanged; quoted in short here. The
+judgement of q0145 uses the rewritten clauses below; the scheme statements are judged on
+processors (entry 8 of that journal, run core-20261201-174305-7cadfe5) or listed as open.
+
+- **K1** (`k1_ds32`). Earlier: "mesh against lattice response at most 5e-5 (processor
+  3e-5), lockstep against exact at most 1.2e-4; card against processor: rms difference of
+  phi_1, phi_2 at the last dump at most 1e-9 of their rms ... refuted by a difference above
+  1e-6." Rewritten: **K1c** card against processor (`a/ds` of 7cadfe5): rms difference of
+  phi_1, phi_2 at the last dump at most 1e-9 of their rms (refuted above 1e-6), as before;
+  **K1r** the T2 reader's numbers on the card (max mesh-against-lattice error per field,
+  max lockstep error) differ from the same reader's numbers on the processor run by at most
+  1e-6 absolute (a field difference of 1e-9 of the rms moves an error of 3e-5 by about 1e-9).
+  The bounds 5e-5 and 1.2e-4 are statements about the scheme: held on processors (entry 8,
+  T2: 2.7e-5, 2.9e-5, 1.11e-4); not a card clause.
+- **K2** (`k2_dq32t`). Already card against processor (Q_I error within 20 per cent of the
+  processor run `e/tboth` at every dump; phi_I within 1e-8 of the rms perturbation; mode
+  matrices within 1e-12 relative): unchanged.
+- **K3, K4** (`k3_dq64`, `k4_dq128`). Earlier: per-shell Q error for |n| <= 6 at most 2e-5 at
+  64^3, the ratio 64^3 over 128^3 between 1 and 64, every shell at 128^3 at most 5e-4: all
+  statements about the scheme, with no processor run of these decks (a 32^3 case takes
+  about 240 s on one core, run list of 7cadfe5; 64^3 to t = 4.5 about 16 times that, 128^3
+  about 256 times). Rewritten: **K3c** card against processor at 64^3 on the first interval:
+  the processor run of `k3_dq64` to t = 1.5 (run K3P below, branch processor build) and the
+  card's dumps at t = 0 and 1.5: phi_1, phi_2 within 1e-8 of their rms (refuted above 1e-6),
+  the per-shell Q error of the card within 1e-6 absolute of the processor's at t = 1.5.
+  **K4c** the 128^3 card run completes with every dump and record finite and its lean dump
+  holds 12 x 128^3 x 8 bytes of data (201 MB) plus its header (a statement about the card
+  build: memory and output on the card). The bounds of the earlier K3/K4 move to the
+  processor battery and are open there (no processor run at 64^3 to t = 4.5 or at 128^3;
+  Track E's M8 is the same kind of test on E's side); the card's per-shell numbers are
+  recorded, not judged.
+- **K5** (`k5_dq64p`, `k5_dq64m`). Earlier: odd parts of H and M_i at 64^3 at least 10 times
+  smaller than at 32^3 (refuted below 3): a statement about the scheme (truncation falls
+  with the mesh), compared card 64^3 against processor 32^3. Rewritten: **K5c** the card's
+  odd parts at 64^3 and t <= 1.5 equal those of a processor run of the same pair to t = 1.5
+  within 1e-6 absolute of the first-order terms - only if such a processor pair exists when
+  q0145 is judged (each about 20 min on one core); otherwise K5 is recorded, not judged, and
+  the fall with the mesh moves to the processor battery (open).
+Release rule for v0.12 (written before any number): every rewritten clause that is judged
+holds, or the release file's first line says HELD FOR RULING and the session stops.
+
+### Prediction K3P (21:16Z), processor counterpart of k3_dq64 to t = 1.5
+
+The branch's processor build `scratch/core/exe/core_multi-field/athena_cpu` (source = the
+trial merge's source, below), the card list's line `k3_dq64` with `time/tlim=1.5`, one core,
+about 20 min, two dumps (t = 0, 1.5; lean, about 12 x 64^3 x 8 = 25 MB each). Expect: runs to
+the end with exit 0; Q_I against the lockstep at t = 1.5 per shell at most 2e-5 for |n| <= 6
+on processors as well (the earlier K3 bound, now a processor statement, at an earlier time
+than the earlier clause's last dump). Refuted by a non-zero exit or by a larger error.
+
+### Outcome V11 (21:17Z), run core-20261201-210758-b673c5a
+
+**V11 HOLDS**: 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5,
+binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS.
+The clerk's `.work/build_cpu_v11/src/athena` (21b0efa2) writes the bytes of core's published
+`core_nrpic_v11/athena_cpu` (3f168be7). Disk: 7.5 GB in the run directory (the outputs of
+both executables), superseded once this line is in the release file (DISK.md). Figure: run
+below.
+
+### Trial merge for candidate core-v0.12 (21:10Z) and prediction R12 (21:17Z)
+
+Done at 21:09Z in a clone of my own under `scratch/core/tmp/trial_v012` (git clone --shared
+of this worktree; nothing written to core/nrpic, which stays without the branch until the
+card check is judged): `git merge --no-ff` of `origin/core/multi-field` (2bbc068b) into
+core/nrpic (c5a4b65b), no conflict; trial merge commit fdbcaf36 (tree 6e1581a7), not
+pushed. `git diff mf HEAD -- athenak/src python problems scripts docs` is empty: the
+source of the trial merge is the branch's source (athenak/src tree 6b877f9c on both). Kokkos
+in the clone: a link to this worktree's `athenak/kokkos` (6739bc62, the same commit).
+Serial processor build `scratch/core/tmp/trial_v012/.work/build_cpu_v12rc` (JOBS=3,
+21:10:08Z to about 21:15Z). When q0145 holds, the real merge into core/nrpic gives the same
+source if core/nrpic's source has not moved (check `git diff fdbcaf36 <merge> -- athenak/src
+python problems scripts docs` empty) and this build can be the release candidate's.
+
+- **R12** (prediction): the trial-merge build against the release build
+  `.work/build_cpu_v11/src/athena`, `regress_v04.py`, 2 cores: 75 of 75 items identical
+  (the branch claims no change without an option, `nfields` and `dump_vars` absent).
+  Refuted by any differing item.
+
+Second attempt core-20261201-211439-dd47e3b FAILED (my script's error again, no result
+taken): "More than one history, event log, or restart output block found" (output7 turned
+into a second history block). The deck copy now leaves the restart block out instead.
+
+### Outcome DS1-DS4 (21:22Z), run core-20261201-211734-fc546cb (third attempt; figure `fig_deposit_step.png` looked at)
+
+Four variants, each about 40 s and 10 GB on one core, exit 0; x line y = z = 0.001.
+- **DS1 HOLDS**: D0 against A's P0v10 tab: max relative difference 4.0e-6 (A's tab has 6
+  digits). Release v0.11 deposits A's t = 0 profile as v0.10 and v0.6 did. Relative jumps of
+  E between the leaf points either side of x = +-0.3125 and +-0.625: 1.12 and 2.04 per cent
+  (A: 1.1 and 2.0).
+- **DS2 HOLDS in its refutation criterion, FAILED in one magnitude**: D1 (no filter): rho_c =
+  E chi^(-3/2) inside every root cell on |x| < 2.5 constant to 5.9e-16 (relative spread;
+  bound 1e-12) [VERIFIED: order-zero spread of root-level clouds]; jumps of rho_c 2.42 per
+  cent at +-0.3125 and 4.73 per cent at +-0.625 - the second above my upper bound of 4 per
+  cent: the unfiltered step is about twice the filtered one (the two binomial passes with
+  compensation halve it), which I did not foresee. The curve of E inside a root cell is
+  chi^(3/2), i.e. 1/sqrt(gamma): figure, left and middle panels.
+- **DS3 location HOLDS, magnitude FAILED**: D2 (deposit_min_level = 1): rho_c constant inside
+  every level-1 cell (6.5e-16), not inside root cells (spread 1.0); new steps at +-0.15625 and
+  +-0.46875 (14 and 40 per cent), at +-0.3125 31 per cent and +-0.625 60 per cent: not 0.25
+  to 0.75 of D1's but 13 times more. The refutation criterion (steps only at root faces, or
+  of D1's size) is not met: the cap sets where the steps are. My magnitude was wrong because a
+  cap at level 1 is finer than the particle spacing (one particle per root cell, an eighth
+  per level-1 cell): the CIC clouds of level-1 size no longer overlap and the deposit shows
+  the particle lattice (alternating cells, figure), which is what the level cap exists to
+  prevent; E at the peak falls from 0.1724 to 0.1559.
+- **DS4 first part HOLDS, second FAILED**: D3 (deposit_fine_shape, CIC): rho_c varies inside
+  root cells (spread 0.071), but the jumps are 2.22 per cent at +-0.3125 (0.92 of D1's) and
+  1.86 per cent at +-0.625 (0.39): not at most 1/3. With the linear cloud the option gives
+  each leaf cell the integral of the tent plus a uniform shift per lattice cell
+  (nrpic.cpp 1085-1112); the shifts of neighbouring lattice cells differ where the particle
+  spacing varies, so a step of first order remains. The option does not remove A's steps
+  with CIC.
+Answer to A forming: (1) yes, the level cap, at the root level for both 1 and 8 particles
+per root cell (the first set-up deposit is always at deposit_min_level, the second takes
+the root level from the density of the first); no prolongation: an order-zero spread over
+the leaf cells, divided by sqrt(gamma) per leaf cell; (2) v0.11 = v0.10 = v0.6 here; (3) no
+continuous spread exists for CIC; tested next for TSC.
+
+### Prediction DS5 (21:22Z), before the TSC variants
+
+Same script and inputs, variants D5 (no filter, `deposit_shape = tsc`) and D4 (D5 with
+`deposit_fine_shape = true`); about 1.5 min on one core. Expect: D5 rho_c constant inside
+every root cell (spread <= 1e-12), jumps at +-0.3125 and +-0.625 within a factor 2 of D1's
+(TSC smooths over three root cells instead of two); D4 jumps at both faces at most 1/3 of
+D5's (inside a lattice cell the quadratic cloud's weight is w + (dw/dx)(x - x_c),
+nrpic.cpp 1077-1084: the sum of a smooth distribution is second order on the leaf cells).
+Refuted by D4 jumps above 1/3 of D5's: then no option of the release removes the step and
+the answer to A's question 3 is "more particles per root cell" only.
+
+### Prediction T12 (21:23Z), scalar-field regression of the trial-merge build
+
+`analysis/noise_tensor/t_regress.py` (ten scalar decks of core-v0.10 for 12 cycles, four
+continued from a restart file), base `.work/build_cpu_v11/src/athena`, new the trial-merge
+build `scratch/core/tmp/trial_v012/.work/build_cpu_v12rc`, 2 workers, about 6 min. The
+multi-field branch touches `scalar_field.cpp`, `_noise.cpp`, `_diag.cpp`, `_io.cpp`,
+`_slice.cpp` and `rng_mesh.hpp` and claims the bytes of the release with `nfields` absent.
+Expect: 180 files identical, none in another class (as T11). Refuted by any differing file.
+
+### Outcome DS5 (21:25Z), run core-20261201-212149-463cdb6 (figure looked at below)
+
+- D5 (TSC, no filter): rho_c constant inside root cells (8.2e-16); jumps 2.59 per cent at
+  +-0.3125, 4.86 at +-0.625, within a factor 2 of D1's (2.42, 4.73): **held**.
+- D4 (TSC with deposit_fine_shape): jumps 1.67 per cent at +-0.3125 (0.64 of D5's) and 0.81
+  at +-0.625 (0.17); the steps of 0.33 and 0.25 per cent at +-0.156 and +-0.469 are the
+  linear slope inside a root cell between neighbouring leaf points, not a jump. The clause
+  "at most 1/3 at both faces" **FAILED** at +-0.3125. So no option of the release spreads a
+  capped cloud continuously: TSC with `deposit_fine_shape` comes closest (0.64 and 0.17 of
+  its plain step), CIC with it 0.92 and 0.39. A defect? Not against the documented design
+  (nrpic.cpp 768-772: "spread uniformly over the leaf cells inside each lattice cell"), but
+  a limitation that biases the t = 0 profile by first-order steps of the cap spacing: put on
+  `NEXT_SOURCE.md` with this test.
+
+### Prediction DS6 (21:25Z), the cap one level finer with A's eight-particle data
+
+A's P2p data (8 particles per root cell, A-20261201-172832-0d02a5e/P2p_mu0.3: fields.bin,
+particles_track.nrp), A's deck as it is (D0) and with `deposit_ppc = 1.0` (D6). The cap rule
+gives root + floor(log2(cbrt(8 rho/rho_m / ppc))): with ppc = 2 the root level for rho <
+4 rho_m, with ppc = 1 level 1 where rho >= rho_m. Expect: D0 equal to A's P2p tab (jumps
+1.9 and 2.4 per cent at +-0.3125 and +-0.625); D6 with steps at the level-1 faces inside the
+region rho > rho_m (|x| below about 1) and its jumps at +-0.3125 between 0.3 and 0.7 of D0's,
+no alternating lattice pattern (one particle per level-1 cell). Refuted by jumps at least
+D0's or by a lattice pattern: then a finer cap does not help with eight particles per root
+cell and the answer to A's question 3 is "more particles" only.
+
+### Outcome DS6 (21:28Z), run core-20261201-212509-8033304 (figure looked at)
+
+**DS6 HOLDS.** D0 on A's P2p data equals A's P2p tab to 4.1e-6 (6 printed digits); jumps of E
+1.93 and 2.43 per cent at +-0.3125 and +-0.625 (A: 1.9, 2.4). D6 (`deposit_ppc = 1`): jumps of
+E 0.63 and 1.02 per cent there (0.33 and 0.42 of D0's; of rho_c 0.37 and 0.49), new steps at
+the level-1 faces +-0.156 (0.32 per cent) and +-0.469 (0.92), no alternating lattice pattern
+(figure: a staircase of half the spacing). The cap one level finer halves the step, as a
+first-order step should. Not explained: E at the peak is 1.3 per cent lower with D6 (0.1743
+against 0.1766) [TO VERIFY; not needed for the answer].
+Each variant 61 to 67 s and about 10 GB on one core; outputs under 10 MB.
+
+### Outcome R12 (21:31Z), run core-20261201-211748-585fb5d (figure core-20261201-213113-24168d5 looked at: twelve bars, one colour)
+
+**R12 HOLDS**: the trial-merge build writes the bytes of release core-v0.11 on 75 of 75
+items (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4,
+c5 10), classes a, b, a+b, other empty. Disk: 7.5 GB (superseded once v0.12 is judged).
+
+### Outcome T12 (21:32Z), run core-20261201-212314-caf3ac2 (figure `fig_regress.png` looked at: fourteen bars, one colour)
+
+**T12 HOLDS**: 180 files of ten scalar decks and four continued runs identical between the
+trial-merge build and release core-v0.11 (classes a, b, a+b, other empty; `flrw_dust_field`
+skipped as before). With `nfields` absent the scalar sector writes the bytes of the release.
+Disk 1.7 GB (superseded once v0.12 is judged).
+
+### Outcome K3P (21:41Z), runs core-20261201-211817-9a99a7d (simulation) and core-20261201-214042-386803f (reading; figure `fig_k3p.png` looked at)
+
+**K3P HOLDS**: k3_dq64 on processors (branch build, one core, 1320 s of processor time,
+two dumps t = 0 and 1.5, exit 0) gives Q_I against the lockstep per shell at t = 1.5 at most
+8.5e-6 (Q_1) and 8.7e-6 (Q_2) for |n| <= 6, below the 2e-5 of the earlier K3 (here a
+processor statement); all shells up to 5.6e-3 and 3.4e-3 at |n| = 16 (k h up to 1.57),
+rising from |n| ~ 9 as the stencil error does. The processor counterpart for clause K3c of
+q0145 exists now; disk 0.05 GB.
+
+### Session close (21:41Z), batch 52
+
+Done: (1) V11 held, RELEASE-v0.11.md section. (2) Candidate v0.12 prepared up to q0145:
+clauses rewritten (0063 item 2), trial merge fdbcaf36 (outside core/nrpic), R12 75/75, T12
+180 files, K3P held, RELEASE-v0.12.md NOT RELEASED: CARD CHECK MISSING, k3p_read.py for K3c.
+(3) Track A answered (DS1-DS6; DS2, DS3, DS4, DS5 failed in magnitude clauses, recorded;
+DS1, DS6 held), NEXT_SOURCE item 14. (4) DISK.md (2.08 TB; 612 GB could go, 131 GB after a
+look). Posts: A (deposit-steps-answer), orch (b52-v11-v12-disk).
+Failed attempts of my own scripts, kept on record: DS first and second attempts (deck
+parameters), disk reading -212018-2f0d091 (name clash); the first disk reading
+-211939-59d1d40 is superseded by -212027-1e81905. Headings first written by estimate and
+corrected: DS (21:25 -> 21:12), clause rewrite and K3P (21:18/21:20 -> 21:16), T12
+prediction (21:24 -> 21:23), T12 outcome (21:33 -> 21:32).
+Card time: none started or queued by this session. Processors: at most 6 cores at a time.
+No local run open at close. The trial clone `scratch/core/tmp/trial_v012` stays (1.3 GB)
+until v0.12 is judged.
+
+### Prediction M12 (21:43Z), the trial-merge build against the branch's build on two-field decks
+
+R12 and T12 run decks without `nfields`; nothing yet runs the new code with the trial-merge
+build. `analysis/b52/mf_twobuild.py`: card cases k1_ds32 and k2_dq32t (32^3, t = 4.5) with
+`scratch/core/exe/core_multi-field/athena_cpu` (built from 1bf92df8, athenak/src tree
+6b877f9c) and with the trial-merge build (same tree), four runs side by side on one core
+each, about 5 min. Expect: exit 0 everywhere and every output file identical (cmp). Refuted
+by any differing file: then the two builds differ in more than their directory, and the
+release's processor executable must be the one the card's twin was checked against.
+
+### Outcome M12 (21:46Z), run core-20261201-214152-3e77461 (figure `fig_twobuild.png` looked at: two bars, one colour)
+
+**M12 HOLDS**: the two-field card decks k1_ds32 (22 files) and k2_dq32t with the tensor
+sector (33 files) give byte-identical outputs with the branch's published processor build
+and the trial-merge build; all four runs exit 0. So the trial build is the twin of the
+build the card executable q0145 runs was published beside, on the new code path as well.
+Disk 0.19 GB.
+Addendum to the session close: M12 (prediction 21:41Z, outcome above) ran after the close
+entry; no local run is open now.
+
+## 2026-12-02T05:37Z (21:37 PST 2026-12-01), batch 55, session core-lead-55 (release core-v0.12 once q0145 is judged; no new source)
+
+State at the start: main merged (8ad816ae). q0145 `done`: run core-20261202-042915-2bbc068,
+Slurm job 6045 COMPLETED (exit 0:0, 00:01:12, 2026-12-02 05:21:38Z to 05:22:50Z per sacct);
+`batch.list.status` gives rc=0 for all six cases (k1_ds32, k2_dq32t, k3_dq64, k4_dq128,
+k5_dq64p, k5_dq64m). Its registration (commit f6f5ac11 on the local branch core/multi-field,
+not on origin) brought in with `git checkout f6f5ac11 -- tracks/core/runs/<id>/manifest.json`;
+closed with `nrpic-run finish` (completed, 134 files, 1.52 GB hashed). No retry is needed.
+
+### Prediction KC (05:37Z), before any number of q0145 is read
+
+The clauses of the 21:16Z entry (batch 52), judged by `analysis/b55/mf_card_judge.py` (a
+wrapper around the branch's `mf_card.py` and `mf_read.py`, imported from the trial clone
+`scratch/core/tmp/trial_v012/tracks/core/analysis/multi_field`, whose source is the branch's),
+registered. Processor references: core-20261201-174305-7cadfe5 (`a/ds`, `e/tboth`, `c/p`,
+`c/m`) and K3P core-20261201-211817-9a99a7d (`k3_dq64`, t = 0 and 1.5). Rules fixed now:
+- **K1c**: std(card - processor)/std(processor) of phi_1 and phi_2 at the last dump (same
+  time to 1e-9) at most 1e-9 expected; refuted above 1e-6.
+- **K1r**: the T2 reader (`mf_read.t2`) on the card and on the processor directory: max
+  mesh-against-lattice error per field and max lockstep error; the absolute differences at
+  most 1e-6 (expected about 1e-9 or less; the lockstep is the same code on both, so its
+  error should agree to rounding).
+- **K2**: per dump from the second dump on (as the branch author's reader `mf_card.py` does:
+  at t = 0 both errors are at the rounding of the slice, 9e-11 on processors, where a
+  relative bound of 20 per cent tests nothing; the t = 0 values are recorded),
+  |e_Q,card - e_Q,cpu| <= 0.2 e_Q,cpu for Q_1 and Q_2; fields std(card - cpu)/std(cpu) at
+  most 1e-8 at every common dump; mode matrices of the `.modes` records max |card - cpu| /
+  max |cpu| at most 1e-12 at every dump. Expected: errors equal to about 1e-6 relative,
+  fields about 1e-10, modes equal to rounding (the lockstep runs on the host in both builds:
+  1e-15 or exactly 0).
+- **K3c**: card dumps at t = 0 and 1.5 against K3P: fields within 1e-8 of their rms
+  (refuted above 1e-6); the per-shell Q errors at t = 1.5 (the card's first two dumps read
+  as a directory of their own) within 1e-6 absolute of K3P's at every shell. Expected:
+  fields about 1e-10, per-shell differences below 1e-9.
+- **K4c**: the 128^3 case ends at t = 4.5 with exit 0; every variable of the four dumps and
+  every number of `mfdq.sf.hst` and `mfdq.sf.con.hst` finite; each dump file holds 12
+  variables of 128^3 doubles (201,326,592 bytes) plus a header of less than 64 kB.
+- **K5**: no processor pair of k5 at 64^3 exists (none registered by core since 7cadfe5;
+  K5c not judged); the card's odd parts at 64^3 and their ratio to the processor 32^3 pair
+  (c/p, c/m) at t = 2.4 to 3.1 are recorded, as the branch's reader computes them. The
+  earlier K5 (ratio at least 10) is a scheme statement for the processor battery, recorded.
+- K3, K4 per-shell numbers (|n| <= 6 at 64^3 and 128^3 at t = 4.5, the ratio) recorded, not
+  judged (scheme statements, open on processors).
+Release rule (21:16Z, unchanged): every judged clause holds, or the first line of
+`RELEASE-v0.12.md` becomes HELD FOR RULING with the numbers and the session stops. A failure
+of my wrapper (a path, a reader fault) is not a clause failure: fixed, rerun, both on record.
+
+### Outcome KC, first reading (05:42Z; first written as 05:44Z by estimate, corrected from `date -u`), run core-20261202-053818-e501fe0 (`mf_card_judge.py`, 1 core, about 4 min; figure `fig_kc.png` below)
+
+The branch's `mf_card.py` ran unchanged on the card output (no path fix was needed: the
+batch launcher's case directories carry the names the reader expects). Judged:
+- **K1c HOLDS**: std(card - processor)/std at the last dump (t = 4.5, ten dumps on each side)
+  7.7e-15 (phi_2), 6.7e-15 (phi_1); at most 3.2e-14 over all dumps. Expected 1e-9: the card
+  and processor agree to rounding, closer than I expected.
+- **K1r HOLDS**: the T2 reader on card and processor: e_lat max 2.6645799431e-5 and
+  2.9469822894e-5 on the card, the same to 2.3e-14 and 2.5e-14 absolute on the processor;
+  lockstep max 1.1149387334e-4 on both (3.8e-15). (These are the T2 numbers of entry 8 of the
+  branch journal, 2.7e-5, 2.9e-5, 1.11e-4.)
+- **K2 HOLDS**: Q error card against processor at dumps 2 to 10 at most 1.9e-6 relative
+  (bound 0.2); at t = 0 4.4911e-9 on both (Q_1) and 2.13359e-8 on both (Q_2); fields at most
+  4.4e-9 of the rms perturbation (phi_1, t = 4.5; bound 1e-8, my expectation 1e-10 was 40
+  times too small: the difference grows linearly in time from 3.9e-10 at t = 0.54); mode
+  matrices at most 1.9e-14 relative (bound 1e-12). Ten dumps at equal times.
+- **K4c HOLDS**: k4_dq128 rc=0, "Terminating on time limit" at t = 4.5; four dumps (t = 0,
+  1.509, 3.007, 4.5), each 12 variables, every value finite, `.modes` finite; 23 rows each of
+  `mfdq.sf.hst` and `mfdq.sf.con.hst`, finite; file size 201,326,936 bytes = 201,326,592 of
+  data plus a header of 344 bytes.
+- **K3c NOT JUDGED by this reading (a fault of the reference, not a clause failure)**: the
+  card's second dump of k3_dq64 is at t = 1.5217089 (the first cycle past dump_dt = 1.5),
+  K3P's at t = 1.5 exactly (its last step was cut to tlim = 1.5). At t = 0 the fields are
+  identical (0.0 for phi_1 and phi_2); at the second dump the 0.022 difference in time gives
+  1.7e-2 of the rms, which compares two times, not two builds. Neither the clause rewrite
+  (21:16Z) nor prediction K3P foresaw that the card's dump does not fall at t = 1.5. A
+  processor run that writes its dump at the card's cycle is needed: K3P2 below.
+Recorded, not judged (branch reader): K3 e_low at 64^3 and t = 4.5 7.3e-6, 7.8e-6 (earlier
+bound 2e-5); K4 at 128^3 1.4e-6, 6.9e-7, median ratio 64^3/128^3 1.86 and 2.74 (earlier
+range 1 to 64); K5 odd parts at 64^3 on the card: H up to 8.6e-7, M up to 2.5e-6; ratio
+32^3 (processor) over 64^3 (card) at t = 2.4 to 3.1: 53.9 (H), 54.1 (M) (earlier K5: at
+least 10).
+
+### Prediction K3P2 (05:42Z; first written as 05:45Z by estimate, corrected from `date -u`; run core-20261202-054234-383dbc3 started 05:42:34Z), processor run of k3_dq64 that writes a dump at the card's cycle
+
+As K3P (branch build `scratch/core/exe/core_multi-field/athena_cpu`, same deck and
+parameters, one core) with `time/tlim=1.55`: the dumps at t = 0 and at the first cycle past
+1.5, which should be the card's t = 1.5217089415825 (same initial step and step rule; the
+time step depends only on the mesh and the background, so the cycles coincide), and a last
+dump at 1.55. About 23 min. Expect: exit 0; the second dump's time equal to the card's within
+1e-9; then K3c read by `mf_card_judge.py` restricted to the first two dumps of both sides:
+fields within 1e-8 of their rms (refuted above 1e-6), per-shell Q errors within 1e-6
+absolute (expected below 1e-9, as K1 and K2 show rounding-level agreement). Refuted (K3c
+fails) by a larger difference at equal times; a dump time that differs from the card's by
+more than 1e-9 is a fault of the set-up, not a clause failure.
+
+### Predictions B12, Q12, MP12 (05:48Z), the release candidate's processor builds on the branch's tests and the quick tests
+
+Builds of the trial-merge tree (source = the branch's, athenak/src tree 6b877f9c), started
+05:43Z in `scratch/core/tmp/trial_v012`: MPI `.work/build_cpu_mpi_v12rc` (JOBS=2,
+`-DAthena_ENABLE_MPI=ON`) and threaded `.work/build_omp_v12rc` (JOBS=3); the serial build
+`.work/build_cpu_v12rc` (36c641be) is the one of R12, T12, M12. If the card check holds and
+the real merge leaves the source equal to fdbcaf36's, these are the release's processor
+executables.
+- **B12** (`analysis/b55/mf_rerun_cmp.py`, 2 workers): the branch's groups n (T15: three and
+  four fields in de Sitter space) and q3 (T16: three rolling fields, scales +1 and -1) run
+  with the serial trial build; every output file except logs byte-identical with the
+  branch's runs core-20261201-182918-cde81c1 and core-20261201-183752-cec4046 (built in
+  wt/core-s8 from the same tree). Refuted by any differing file (then the release build is
+  not the twin of the tested one on three and four fields).
+- **Q12** (`analysis/restart_finder/restart_test.py`, 1 core): the serial trial build against
+  release core-v0.11: ALL OK, as Q11.
+- **MP12** (`analysis/release/mpi_smoke_v08.py`, 2 cores): the MPI build on one rank writes
+  the 17 files of the serial build byte for byte; two ranks equal one rank (0.0), as M11.
+  Several fields stop on ranks by design; not exercised.
+
+### Outcomes B12, Q12, MP12 (06:04Z), the release candidate's processor builds (figures looked at)
+
+- **B12 HOLDS**, run core-20261202-055249-2989dd2 (`mf_rerun_cmp.py`, 2 workers, about 9 min
+  under a load of 30 to 60): the serial trial build reproduces the branch's T15 (n/ds3, n/ds4)
+  and T16 (q3/p, q3/m) outputs: 22 of 22 files identical in each of the four cases (88 in all;
+  logs not compared), `mf_runs.py` exit 0. Figure `fig_rerun_cmp.png`: four bars of 22, all
+  "identical", none "differing". With M12 the release's `athena_cpu` is the twin of the tested
+  build on two, three and four fields.
+- **Q12 HOLDS**, run core-20261202-055253-56c8da8 (`restart_test.py` against release
+  core-v0.11, 1 core): ALL OK; no differing file, no cons record missing. Figure
+  `fig_restart_test.png`: the cut runs follow the uninterrupted one, the records of cons.hst at
+  the same times for both builds, two header lines in every mesh history (the script still
+  labels the reference "v0.7"; here it is core-v0.11).
+- **MP12 HOLDS**, run core-20261202-055328-8f4cd8d (`mpi_smoke_v08.py`, 2 cores): M1 the MPI
+  build on one rank writes the 17 files of the serial build byte for byte; M2 two ranks equal
+  one rank (0.0 in all compared columns). Figure `fig_mpi_smoke.png`: the three curves lie on
+  one another, the two-rank difference at the plotted floor; the left panel's tick labels are
+  cut at the left edge (the script's layout, not a result). Several fields on ranks: not
+  exercised (they stop).
+
+### Outcome K3P2 and KC second reading (06:09Z), runs core-20261202-054234-383dbc3 (K3P2) and core-20261202-060615-d1f48d2 (judgement; figure `fig_kc.png` looked at)
+
+- **K3P2 HOLDS**: exit 0, 64 cycles, 1380 s of processor time; dumps at t = 0 and
+  t = 1.5217089415825, equal to the card's second dump to the last printed digit (the last
+  step to 1.55 wrote no further dump).
+- **K1c, K1r, K2, K4c**: the numbers of the first reading again (same inputs).
+- **K3c FAILS as written.** Fields at equal times: t = 0 0.0 and 0.0; t = 1.5217 4.27e-9
+  (phi_1) and 1.00e-9 (phi_2) of their rms: held (bound 1e-6, expected 1e-8). Per-shell
+  Q errors: card minus processor at most **2.66e-4 (Q_1) and 6.84e-5 (Q_2) absolute**, against
+  the bound 1e-6 (expected below 1e-9): **failed**. The rms over all modes agrees (Q_1
+  6.5479e-7 card, 6.5478e-7 processor; Q_2 5.1148e-7 and 5.1148e-7). Figure, right panel: the
+  per-shell difference rises with |n| from 1e-11 (|n| = 1) through about 1e-9 (|n| = 4) and
+  crosses 1e-6 near |n| = 8 to 10; for |n| <= 6 it stays below about 1e-8; the per-shell errors
+  themselves there are 1e-5 to 5e-3 and look the same on both builds at this scale.
+- My expectation "below 1e-9 at every shell" was wrong by five orders at the top shells.
+  [JUDGEMENT, not tested] A plausible cause: the card and processor fields differ by about
+  4e-9 of the rms perturbation (as in K2, where the difference grows linearly in time), i.e.
+  rounding of the background-sized variables; spread over all wave vectors, such a
+  difference is a large fraction of the weak top shells. No run has tested this; it is not
+  named as the cause.
+
+**Release rule (decision 0063 item 2; written at 21:16Z batch 52 and in KC): a judged clause
+failed, so the first line of `RELEASE-v0.12.md` becomes HELD FOR RULING with the numbers, and
+the release stops here: no merge of `core/multi-field` into `core/nrpic`, no executables
+under `scratch/core/exe/core_nrpic_v12/`, no changelog section, no interface texts.** B12,
+Q12, MP12 (held) and the drafts stay on record for the session after the ruling.
+
+### Prediction KS (06:10Z), per-shell breakdown of the failed clause (numbers for the ruling, not a release step)
+
+`analysis/b55/k3c_shells.py` on the first two dumps of both sides (run d1f48d2's directories).
+Expect, from the figure: the shells over 1e-6 start between |n| = 7 and 10 and include the top
+shell; for |n| <= 6 the largest difference is below 1e-8; the difference over the processor's
+own per-shell error stays below 0.1 at every shell. Refuted (and then the failure reaches the
+shells the earlier K3 judged) if a shell with |n| <= 6 exceeds 1e-6.
+
+### Outcome KS (06:10Z), run core-20261202-060947-86b5e38 (figure `fig_k3c_shells.png` looked at)
+
+At t = 1.5217 (equal on both sides), of 214 shells: **Q_1 116 shells over 1e-6, the first at
+|n| = 9.54; Q_2 88 shells, the first at |n| = 10.82**; largest 2.66e-4 (Q_1, |n| = 16) and
+6.84e-5 (Q_2, |n| = 15.3). For |n| <= 6 at most 5.7e-9 and 4.1e-9 (my "below 1e-8" held: the
+shells the earlier K3 judged agree card against processor to 6e-9); for |n| <= 8 at most
+4.1e-7. The difference over the processor's own per-shell error: 0.055 and 0.032 at the
+largest difference, but up to **0.285 (Q_1) and 0.300 (Q_2)** at some shell: my "below 0.1 at
+every shell" FAILED. Figure: the difference rises about as |n|^8 to |n|^9 from 1e-11 at |n| = 1
+to 1e-4 at |n| = 16, a smooth trend with scatter, not a few outlying shells. What this does
+not tell: whether two processor runs that differ only at rounding (a step changed by 1e-12,
+as KP did for v0.11) differ by as much at the top shells. That run (about 23 min on one core,
+K3P2 with `time/dt` perturbed or the cfl changed by 1e-12) is the discriminating test for the
+ruling; not run in this session (decision 0063 item 2: the session stops at a failed clause).
+
+### Session close (06:12Z), batch 55
+
+Done: (1) q0145 closed (job 6045 COMPLETED, no retry) and judged: K1c, K1r, K2, K4c and the
+fields of K3c held; the per-shell Q error of K3c failed as written (2.66e-4 and 6.84e-5 against
+1e-6, from |n| about 9.5; KS breakdown). The first reading compared two times (the card's dump
+is at the first cycle past 1.5): K3P2 was run to put a processor dump at the card's cycle. (2)
+By decision 0063 item 2 the release stopped: `RELEASE-v0.12.md` first line HELD FOR RULING with
+the numbers; no merge, no executables, no changelog section, no interface texts for the clerk.
+B12, Q12, MP12 held on the candidate's builds; drafts committed under `analysis/b55/drafts/`.
+(3) Posts to orch (request for a ruling, with the discriminating processor run) and to
+E-stoch-inf (outbox 20261202T061123Z).
+Failed predictions of mine, kept: KC "per-shell differences below 1e-9" (2.7e-4 at the top
+shells); KC's K2 field expectation 1e-10 (4.4e-9); KS "below 0.1 of the processor's own
+per-shell error at every shell" (0.29, 0.30). Not run, by the rule: the processor spread run
+that would tell rounding from a card difference.
+Headings first written by estimate and corrected from `date -u`: KC first reading (05:44 ->
+05:42), K3P2 prediction (05:45 -> 05:42), B12/Q12/MP12 outcomes (06:05 -> 06:04), K3P2/KC
+second reading (06:10 -> 06:09), KS outcome (06:11 -> 06:10).
+Card time: none started or queued by this session. Processors: at most 6 cores at a time.
+No local run open at close.
+
+## 2026-12-02T06:18Z (22:18 PST 2026-12-01), batch 57, session core-lead-57 (the test that decides core-v0.12: decision 0067 item 2; then KEEP_RST of 0067 item 3(a))
+
+State at the start: main merged (2c05fa0c, decision 0067 new). core-v0.12 HELD FOR RULING
+(first line of `RELEASE-v0.12.md`); nothing of the release done since batch 55. Pause flag
+absent. Card queue: five jobs of the account in Slurm (B, B, E, F, C), none of core's.
+
+### Prediction K3R (06:18Z), before the run: the rounding spread of the processor build at the top shells
+
+Run K3R: K3P2's command exactly (manifest of core-20261202-054234-383dbc3: branch processor
+build `scratch/core/exe/core_multi-field/athena_cpu`, deck `mf_double_quadratic_lean.athinput`,
+64^3, noise_nmax2 = 256, mode file `mf_dq_modes_n256.txt`, tlim 1.55, dump_dt 1.5, one core)
+with one change, `time/cfl_number=0.25000000000025` (the step 2.454369e-2 is cfl x dx, printed
+by K3P2; changed by 1e-12 relative, as KP did for core-v0.11). The second dump falls at cycle 62
+as before, t = 1.5217089415825 x (1 + 1e-12). About 23 min on one core.
+
+Quantities, fixed now (reader `analysis/b57/k3r_judge.py`, the branch's `mf_card.q_reading`
+for e, and the same Fourier coefficients for the fields; Q_I = coef(phi_I) + Pi_b,I/H psi as
+in that reader), at the second dump, per field I = 1, 2 and per shell s of the 214:
+- e_C, e_P, e_R: the per-shell Q error (rms over the shell's modes of Q - lockstep, over that
+  of the lockstep) of the card (q0145, core-20261202-042915-2bbc068), of K3P2 and of K3R.
+- dC = |e_C - e_P| (the failed clause's number), dR = |e_R - e_P|, dCR = |e_C - e_R|.
+- D_s = rms over the modes of shell s of |Q_C - Q_P| over the rms of |Q_P| over the modes of
+  all 214 shells (per mode both; "the difference of card and processor per shell" over "the
+  rms of the field over all shells" of 0067 item 2(a)). By the triangle inequality
+  dC x rms_s(lockstep)/rms_all(lockstep) is at most about D_s, so this is the stricter reading;
+  the other is recorded.
+Rule of 0067 item 2, applied as written: (a) holds if [1] for every field and every shell
+with dC > 1e-6, dR >= dC/3, and [2] for every field and every shell D_s < 1e-8 (every one of
+the 214, not only the ones over 1e-6; also reported for the over-bound shells alone). Else (b).
+
+Expectations:
+- K3R exits 0; dumps at t = 0 and 1.5217089415825(1 + 1e-12) (within 1e-9 of the card's).
+- Fields: std(R - P)/std(P) at t = 1.5217 between 4e-9 and 1e-7 for phi_1 (the card's
+  4.27e-9) and above the card's 1.00e-9 for phi_2: the pair decorrelates every rounding,
+  the card only where its operations differ (FMA placement, libm, reductions).
+- [2] holds: D_s about 1e-9 at every shell (a white difference of 4.27e-9 of the real-space
+  rms spread over 64^3 modes gives 4.27e-9 x sqrt(17076/262144) = 1.1e-9 per mode of the
+  shells), largest below 5e-9. Refuted by any shell at or above 1e-8.
+- [1]: dR of the same order as dC or larger at the top shells, median dR/dC over the
+  over-bound shells between 3 and 100. [JUDGEMENT] The weak point: the per-shell change of
+  e is a projection of a random difference on the shell's error vector, so even with a pair
+  spread ten times the card's typical difference a few of the 116 + 88 shell instances can
+  fall below one third by chance ((2/pi) arctan(1/(3r)) per shell for two zero-mean Gaussian
+  differences of std ratio r: 0.02 at r = 10, 0.005 at r = 40). My point prediction is (a),
+  as the orchestrator's; it is refuted by one shell with dR < dC/3, or by [2] failing, and
+  the rule is applied as written either way.
+- Also recorded: dCR (expected about dR where dR >> dC), the per-shell ratio dR/dC against
+  |n|, and the pair's own field difference per shell (D_s of R against P).
+
+### Outcome K3R (06:43Z; first written as 06:45Z by estimate, corrected from `date -u`), runs core-20261202-061856-69947f5 (K3R, 1 core, 1353 s) and core-20261202-064220-2d87ae6 (`k3r_judge.py`; figure `fig_k3r.png` looked at)
+
+- K3R exit 0, 64 cycles; second dump at t = 1.5217089415841 (K3P2 and card 1.5217089415826:
+  1.5e-12 apart, as the step change gives).
+- Fields at t = 1.5217, std(X - P)/std(P): card 4.27e-9 (phi_1), 1.00e-9 (phi_2); **K3R
+  5.10e-9 and 1.12e-9**; card against K3R 5.11e-9, 1.12e-9. My range "4e-9 to 1e-7, above the
+  card's" held at its lower end: the processor's own rounding spread is about the size of the
+  card/processor difference (ratio 1.19, 1.12), not ten times it.
+- Rule [2] **holds**: D_s (card minus K3P2, per-mode rms of the shell over that of all shells)
+  at most 2.45e-9 (Q_1, |n| = 1.73) and 6.9e-10 (Q_2), median 1.25e-9 and 3.0e-10, against
+  1e-8; the pair's own D_s at most 3.0e-9 and 8.3e-10. My expectation (about 1e-9, largest
+  below 5e-9) held.
+- Rule [1] **fails**: of the 116 Q_1 shells with dC > 1e-6, **27** have dR < dC/3 (smallest
+  ratio 0.0017 at |n| = 14.2; median dR/dC 0.98); of the 88 Q_2 shells, **16** (smallest 0.0071;
+  median 1.15). dR at most 8.6e-4 (Q_1, |n| = 16) and 8.6e-5 (Q_2), larger than the card's
+  2.66e-4 and 6.84e-5 at the top. The failing shells are spread over |n| = 10.4 to 15.8, not
+  gathered at one place.
+- Figure: in the top panels the three differences (card-K3P2, K3R-K3P2, card-K3R) lie on one
+  band from 1e-11 at |n| = 1 to 1e-4..1e-3 at |n| = 16; no series stands apart. Bottom left:
+  dR/dC scattered over two decades around 1, many points below the 1/3 line. Bottom right: D_s
+  of the card and of the pair at 1e-9 (Q_1) and 3e-10 (Q_2), flat in |n|, a decade below 1e-8.
+- **Prediction K3R: the point prediction (a) FAILED.** The weak point I named failed as I
+  feared: with a pair spread of the card's size (r about 1.2 rather than 10 or more), the
+  fraction of shells below one third expected for two independent zero-mean differences is
+  (2/pi) arctan(1/3.6) = 0.17; measured 27/116 = 0.23 and 16/88 = 0.18 [JUDGEMENT on the
+  model; numbers VERIFIED by run 2d87ae6].
+
+**Decision 0067 item 2 applied as written: outcome (b).** Rule [1] fails at 27 + 16 shell
+instances. The release stays HELD; the first line of `RELEASE-v0.12.md` says so with these
+numbers; by the decision "the difference is a defect to be found before any card run with
+several fields is used". No merge of `core/multi-field`, no `core_nrpic_v12`, no changelog
+section, no interface texts. What the numbers say beyond the rule [JUDGEMENT, for the
+orchestrator's next ruling, not a reason to proceed]: the card/processor difference has the
+size and the |n| dependence of the processor build's own response to a 1e-12 change of its
+step, in the fields (4.27e-9 against 5.10e-9), per mode (D_s) and per shell; rule [1] asks a
+per-shell inequality of two random quantities of equal size at every one of 204 shells, which
+two rounding realisations do not meet. The distribution test below puts a number on that.
+
+### Prediction KD (06:43Z; first written as 06:47Z by estimate, corrected from `date -u`), distribution of the three differences (numbers for the ruling, not the rule)
+
+`analysis/b57/k3r_stats.py` on k3r.json: over the over-bound shells, the medians of dC, dR,
+dCR within a factor 1.5 of one another; two-sample KS test of log dC against log dR with
+p > 0.05 (the card's difference drawn from the processor's own rounding spread); the same for
+dC against dCR. Refuted (the card stands apart from the processor spread) by p < 0.01 in either
+field with dC the larger.
+
+### Outcome KD (06:44Z; first written as 06:46Z by estimate, corrected from `date -u`), run core-20261202-064338-5c239fd (`k3r_stats.py`; figure `fig_k3r_stats.png` looked at)
+
+On the over-bound shells: medians of dC, dR, dCR 1.55e-5, 1.47e-5, 1.61e-5 (Q_1) and 7.08e-6,
+7.54e-6, 6.39e-6 (Q_2), within a factor 1.2; KS test of log dC against log dR p = 0.46 (Q_1),
+0.50 (Q_2), of log dC against log dCR p = 0.78, 0.86. **Prediction KD held**: the card's
+per-shell difference is not distinguishable from the processor build's own response to a
+1e-12 change of its step. Figure: the three cumulative distributions lie on one another above
+1e-6; below it only dR and dCR continue (the shells are selected by dC > 1e-6, so the card's
+curve is cut there by construction; that selection makes dC look larger, not smaller).
+Fraction of shells below one third: 0.23 and 0.18; the Gaussian model with the rms ratio of
+the two differences (1.73 and 1.22, dominated by the top shells) gives 0.12 and 0.17
+[JUDGEMENT: the model is rough for Q_1; the measured fraction is of the order expected for two
+rounding realisations of one size]. These numbers are not part of the rule of 0067 item 2; the
+outcome stays (b).
+
+### KEEP_RST (decision 0067 item 3(a)) and prediction KR (06:44Z; first written as 06:45Z), before the registered tests
+
+`scripts/submit_chain.sh` gets the retention option as 0067 item 3(a) words it, without a change
+of the usage text at the top (not mine; proposed to orch): `KEEP_RST=n` (whole number >= 2, so
+that a broken newest file can fall back to the next-newest), given at start and written to
+`chain/config.sh` only when set; after a segment that ended normally (CONTINUE or DONE; never
+after TERM, an outside kill or a failure) `prune_restarts` keeps the n newest `*.rst` of
+`$RUNDIR/rst` (order of `newest_restart`: modification time, ties by name) and those named in
+`KEEP_RST_LIST` (names `<base>.NNNNN.rst` or file numbers), and removes the others with their
+companions `.prt`, `.prt.nwt`, `.sf`, `.amr` (the suffixes `outputs/restart.cpp` and
+`particles/nrpic_io.cpp` write) by literal names with `rm -f -- "$path"`; regular files only,
+`rst/` only (find -mindepth 1 -maxdepth 1), nothing when `rst` is a link or RUNDIR is empty,
+"/" or relative; `*.rst.bad` kept; one events.log line per pruning. A job unsets both names
+before sourcing `config.sh`, so the environment of a job never switches it on. Start refuses
+KEEP_RST < 2 or not a number, KEEP_RST_LIST without KEEP_RST, list entries outside
+[A-Za-z0-9._-] or with a directory. Developed and tried in `scratch/core/tmp/keep_rst/` (a copy,
+not registered: development); there two deliberate defects (an unquoted `rm`, no unset before
+`config.sh`) made checks E, G and A1 fail, so the test can fail.
+
+Prediction KR: `scripts/tests/test_keep_rst.py --base 7a8da8c8` (the script before the option
+read from git) gives TEST PASS with all 30 checks held (A0 absent: the new script equals the old
+in statuses, jobs, files after every job, config.sh, events.log and --status; A1 environment
+ignored; B newest three; C list; D broken newest falls back to the next-newest, which exists;
+E decoys outside and inside rst/ untouched, '*' and space names removed by literal name; F
+seven refusals; G the functions under set -u with RUNDIR unset/empty/"/"/relative remove
+nothing). `scripts/tests/test_submit_chain.py` on the new script: TEST PASS as before (its 34
+expectations). Refuted by any check failing.
+
+### Outcome KR (06:45Z; first written as 06:46Z), run core-20261202-064455-e9bd4bf (both tests, 1 core, under two minutes; figures `fig_keep_rst.png` and `fig_submit_chain.png` looked at)
+
+- `test_keep_rst.py` against the script of 7a8da8c8: **TEST PASS, 29 of 29 checks held** (my
+  "30" was a miscount: A0 5, A1 1, B 4, C 1, D 4, E 4, F 7, G 3). A0: the new script without
+  the option gives the old script's statuses, jobs, file lists after every job, config.sh,
+  events.log (timestamps and paths normalised) and --status lines; D: no removal after the
+  preempted segment (20, 30 and the broken 40 present), the next segment read 40, renamed it
+  .bad and started from 30, which existed; E: the decoys outside rst/ and in its
+  subdirectories untouched, the link and its target intact, `x*.rst` and `old file.rst`
+  removed while `xkeep.rst` (listed) and `old` stayed; G: nothing removed with RUNDIR unset,
+  empty, "/" or relative.
+- `test_submit_chain.py` on the new script: **TEST PASS, 70 of 70 expectations held** (my "34"
+  was also wrong, the count, not the outcome).
+- Figure `fig_keep_rst.png`: left, restart files after each segment: absent (new and old script)
+  on one line rising to 7; KEEP_RST=3 flat at 3; 2 + 2 listed at 4; the broken-newest scenario
+  rises to 3 after the signal and falls to 2; the decoy scenario at 2 (its blue repeats the
+  colour of the first line, the marker differs). Right: the file numbers present per segment of
+  scenario D, the broken 40 red in segment 4, then a cross (.bad).
+- **Prediction KR held** (outcome; the two counts were wrong). The option is on `core/nrpic` at
+  3b8c07ce; the release of item (2) is not final (outcome (b)), so the ordering clause of the
+  task (after the release commit) has nothing to order against; the commit is separate.
+
+### Session close (06:47Z), batch 57
+
+Done: (1) the test of decision 0067 item 2 (K3R, run core-20261202-061856-69947f5) and its
+judgement by the rule as written (core-20261202-064220-2d87ae6): outcome (b), rule [1] fails at
+27 + 16 shells, rule [2] holds; core-v0.12 stays HELD FOR RULING (first line of
+`RELEASE-v0.12.md`); nothing of the release was done (no merge, no core_nrpic_v12, no changelog
+section, no interface texts). KD (core-20261202-064338-5c239fd) puts numbers on the
+distribution for the next ruling. (2) KEEP_RST in `scripts/submit_chain.sh` (3b8c07ce) with
+`scripts/tests/test_keep_rst.py`, tests PASS (core-20261202-064455-e9bd4bf). (3) Posts to orch
+and E-stoch-inf.
+Failed predictions of mine, kept: K3R point prediction (a) (outcome (b)); KR's two check counts
+(30 and 34; they are 29 and 70, all held).
+Headings first written by estimate and corrected from `date -u`: K3R outcome (06:45 -> 06:43),
+KD prediction (06:47 -> 06:43), KD outcome (06:46 -> 06:44), KR prediction (06:45 -> 06:44),
+KR outcome (06:46 -> 06:45).
+Card time: none started or queued. Processors: one core at a time. No local run open at close.
+The development copy `scratch/core/tmp/keep_rst/` (dev1, dev_old, mut1, mut2) stays; it is not
+evidence (the registered run is).
+
+## Batch 58 (2026-12-02), session core-lead-58: the second test of decision 0068 item 3
+
+### Prediction K3R2 (06:49Z; first written as 06:52Z by estimate, corrected from `date -u`), before the run: the second rounding realisation and the four criteria of decision 0068 item 3
+
+Run K3R2: K3P2's command (core-20261202-054234-383dbc3) with `time/cfl_number=0.24999999999975`
+(0.25 (1 - 1e-12), the other way from K3R), the branch processor build
+`scratch/core/exe/core_multi-field/athena_cpu`, one core, to tlim 1.55 (second dump at the
+first cycle past t = 1.5, which was t = 1.52171 in K3P2 and the card; K3R's fell at
+1.5217089415841). Quantities per field I = 1, 2 and shell s (all 214 shells), as K3R's judge
+builds them: dC = e_C - e_P (card q0145 minus K3P2), dR = e_R - e_P (K3R minus K3P2),
+dR' = e_R' - e_P (K3R2 minus K3P2). The criteria, exactly as 0068 item 3 writes them:
+(i) median |dC| <= 3 median |dR'|; (ii) max |dC| <= 3 max(max |dR|, max |dR'|); (iii) card
+minus processor per mode below 1e-8 of the rms over all shells (I evaluate both readings: the
+shell rms D_s of the earlier rule [2], and the stricter largest single mode |Q_C - Q_P| over
+the rms of Q_P over all modes; it holds only if both are below 1e-8); (iv) in the shells
+|n| <= 6 (31 shells) max |dC| < 1e-7.
+What is already fixed by data in hand (run core-20261202-064220-2d87ae6's k3r.json): median
+|dC| = 1.39e-6 (Q_1), 5.39e-7 (Q_2) over the 214 shells; median |dR| = 1.89e-6, 4.54e-7;
+max |dC| = 2.66e-4, 6.84e-5 against max |dR| = 8.58e-4, 8.62e-5, so (ii) already holds
+whatever K3R2 gives (3 x 8.58e-4 and 3 x 8.62e-5 exceed them); (iii) depends on C and P only,
+D_s max 2.45e-9, 6.9e-10 (the single-mode reading not yet computed; I expect it at most a few
+times larger, below 1e-8); (iv) depends on C and P only: max |dC| at |n| <= 6 is 5.66e-9 and
+4.13e-9, below 1e-7.
+Prediction: all four hold for both fields. Point numbers: median |dR'| within a factor two of
+median |dR| (1.0e-6 to 3.8e-6 for Q_1, 2.3e-7 to 9.1e-7 for Q_2), so the ratio median |dC| /
+median |dR'| between 0.4 and 1.5, far from 3; max |dR'| of the order of max |dR| (1e-4 to 2e-3
+for Q_1). The new realisation's dump time is 1.52171 to within 1e-11.
+Refuted if: (i) fails for either field (median |dR'| below 4.6e-7 for Q_1 or 1.8e-7 for Q_2,
+i.e. the second realisation much quieter than the first); or the single-mode reading of (iii)
+reaches 1e-8; or K3R2 does not reach its second dump, or that dump falls at another cycle
+(then the comparison is not like for like and I record it so before judging).
+
+### Outcome K3R2 (07:12Z), runs core-20261202-064958-2a716ac (K3R2, 1 core, 1325 s cpu, exit 0) and core-20261202-071225-1ac5d04 (`k3r2_judge.py`; figure `fig_k3r2.png` looked at)
+
+K3R2 reached its second dump at t = 1.5217089415810 (K3P2 and the card 1.5217089415826, K3R
+1.5217089415841): the same cycle, the time moved by the step change, like for like. Over the 214
+shells, decision 0068 item 3 as written:
+
+| Criterion | Q_1 | Q_2 | |
+|---|---|---|---|
+| (i) median \|dC\| <= 3 median \|dR'\| | 1.39e-6 against 3 x 1.98e-6 (ratio 0.70) | 5.39e-7 against 3 x 7.29e-7 (ratio 0.74) | holds, holds |
+| (ii) max \|dC\| <= 3 max(max \|dR\|, max \|dR'\|) | 2.66e-4 against 3 x 2.11e-3 (dR' max; dR 8.58e-4) | 6.84e-5 against 3 x 1.19e-4 (dR' max; dR 8.62e-5) | holds, holds |
+| (iii) card minus processor per mode below 1e-8 of the rms over all shells: shell rms D_s / single largest mode | 2.45e-9 / 4.62e-9 | 6.9e-10 / 1.13e-9 | holds, holds (both readings) |
+| (iv) max \|dC\| at \|n\| <= 6 (31 shells) below 1e-7 | 5.66e-9 | 4.13e-9 | holds, holds |
+
+**All four hold for both fields. Prediction K3R2 held** (all four, both fields), and its point
+numbers held but one: median \|dR'\| 1.98e-6 and 7.29e-7 (predicted ranges 1.0e-6 to 3.8e-6 and
+2.3e-7 to 9.1e-7), ratio (i) 0.70 and 0.74 (predicted 0.4 to 1.5); **failed point**: max \|dR'\|
+of Q_1 is 2.11e-3, above my range 1e-4 to 2e-3 by 6 per cent. The second
+realisation is, at its top shells, larger than the first (2.1e-3 against 8.6e-4 for Q_1). Figure:
+the three differences lie on one cloud against \|n\| for both fields; the cumulative curves of
+card, K3R and K3R2 lie on one another; D_s of card minus processor at 1e-9 (Q_1) and 3e-10 (Q_2)
+everywhere, an order below 1e-8. By decision 0068 item 3 the release proceeds: clause K3c is
+recorded as failed as written and as failed under the first rule of 0067, restated, dated
+2026-12-02, as (i) to (iv), which hold.
+
+### Predictions R12m, KRm, Q12m, B12m (07:13Z), the release checks on the merged tree
+
+The merge b1947f42 of `origin/core/multi-field` (now f6f5ac11: 2bbc068b plus the dispatcher's
+registration of q0145, whose add/add conflict I resolved to core/nrpic's finished manifest) into
+core/nrpic: `git diff 1bf92df8 HEAD -- athenak python docs` is empty, `-- problems` holds the
+seven example decks and mode files the branch added after its source commit (three and four
+fields, one line of `mf_double_quadratic.athinput`), and `-- scripts` shows only
+`scripts/submit_chain.sh` and `scripts/tests/test_keep_rst.py` (KEEP_RST, 3b8c07ce, and its
+usage text, 1d8d8e41). The trees of `athenak/` (f526b49f), `python/`, `problems/`, `docs/` of
+the merge equal those of the trial merge fdbcaf36 from which the serial, MPI and threaded
+builds in `scratch/core/tmp/trial_v012/.work/` were compiled [VERIFIED by `git rev-parse
+<commit>:<path>` on both]; so those builds are builds of the merged tree and no rebuild is
+needed. The checks run registered from the merge commit:
+- **R12m** `analysis/release/regress_v04.py`, base `.work/build_cpu_v11/src/athena`, new the
+  serial build (36c641be), 4 cores: 75 of 75 items identical, as R12. Refuted by any
+  differing item.
+- **KRm** `scripts/tests/test_keep_rst.py --base 7a8da8c8a` and
+  `scripts/tests/test_submit_chain.py` on the merged tree's `scripts/submit_chain.sh` (which now
+  carries the usage lines): TEST PASS, 29 of 29 and 70 of 70, as KR. The usage text changed
+  between KR and KRm; A0 compares statuses, jobs, files, config.sh, events.log and --status
+  lines, not the usage text, so it holds. Refuted by any failed check.
+- **Q12m** `analysis/restart_finder/restart_test.py`, the serial build against release
+  core-v0.11, 1 core: ALL OK, as Q12. Refuted by a differing file or a missing record.
+- **B12m** `analysis/b55/mf_rerun_cmp.py`, the serial build against the branch's runs of T15 and
+  T16, 2 workers: 88 of 88 files identical, as B12. Refuted by any differing file.
+
+### Outcomes R12m, KRm, Q12m, B12m (07:23Z), the release checks on the merged tree (figures looked at)
+
+All four registered from the merge b1947f42 (or the commits right after it that added only
+manifests and journal lines).
+- **R12m HOLDS**, run core-20261202-071342-dd86d31 (3 cores, 322 s): 75 of 75 items identical
+  (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10),
+  classes a, b, a+b, other empty: REGRESSION PASS. Figure core-20261202-072316-0b25ee0
+  (`fig_regress_v04.png`): twelve bars, all "identical".
+- **KRm HOLDS**, run core-20261202-071345-8b0dc5e: `test_keep_rst.py` TEST PASS, 29 of 29 checks;
+  `test_submit_chain.py` TEST PASS, 70 of 70. The usage text added since KR changes nothing the
+  tests compare. Figures `fig_keep_rst.png` and `fig_submit_chain.png` as in KR.
+- **Q12m HOLDS**, run core-20261202-071418-820af7d: `restart_test.py` ALL OK against core-v0.11.
+  Figure: the cut runs follow the uninterrupted one, cons.hst records at the same times, two
+  header lines in every mesh history (the script's label "v0.7" is core-v0.11 here).
+- **B12m HOLDS**, run core-20261202-071426-e32085a: 88 of 88 files identical with the branch's
+  runs of T15 and T16 (22 in each of n/ds3, n/ds4, q3/m, q3/p). Figure: four bars of 22,
+  "identical".
+All four predictions held. The release is final: RELEASE-v0.12.md first line, CHANGELOG
+section, interface texts, `scratch/core/exe/core_nrpic_v12/`.
+
+### Session close (07:24Z), batch 58
+
+Done: (1) decision 0068 item 3: K3R2 (core-20261202-064958-2a716ac) and its judgement
+(core-20261202-071225-1ac5d04): the four criteria hold for both fields; release proceeds.
+(2) Merge b1947f42 of origin/core/multi-field (f6f5ac11; add/add conflict on q0145's manifest
+resolved to core/nrpic's finished version); R12m, KRm, Q12m, B12m on the merged tree, all held;
+RELEASE-v0.12.md final (first line RELEASE core-v0.12 1bf92df8 ...; earlier first lines in
+section History), CHANGELOG section, interface texts (multi_field.md, noise_tensor.md 5,
+rng.md 6.2), executables scratch/core/exe/core_nrpic_v12/. (3) KEEP_RST usage text in
+submit_chain.sh (1d8d8e41). (4) Posts to E (inbox 52 answered), C (inbox 55 answered,
+NEXT_SOURCE 15), orch (release final). E's inbox 54 not answered (HANDOFF).
+Failed predictions of mine, kept: K3R2's point range for max |dR'| of Q_1 (2.11e-3 against up
+to 2e-3). Headings first written by estimate and corrected: prediction K3R2 (06:52 -> 06:49),
+outcome K3R2 (07:13 -> 07:12); R12m's wall time first written 330 s, it is 322 s.
+Card time: none started or queued. Processors: at most 6 cores at once. No local run open at
+close. Development copies (not evidence): scratch/core/tmp/merge_v012, scratch/core/tmp/b58.

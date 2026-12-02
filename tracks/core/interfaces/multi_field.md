@@ -43,6 +43,15 @@ Existing keys that act on all fields: `couple`, `diss`, `noise_sigma`, `noise_sh
 `noise_projector`, `noise_kick_pi`, `noise_kick_k`, `noise_kick_a`, `noise_pi_sign`,
 `<problem> slice_window`, `slice_k2`; the tensor keys of `noise_tensor.md`.
 
+**New keys must be in the deck on a fresh start** (added 2026-12-02, release core-v0.12, at
+Track E's request): `noise_mode_scale_<alpha>`, the per-field keys `_<I>`, `v_int_g<I><J>`,
+`dump_vars` and the `<problem>` keys of this table must be written into the input file when a
+run starts fresh. Given only on the command line, a name the deck does not hold is refused as an
+unknown name and the run does not start (Track E's first f1m stopped so, run
+E-20261201-193018-b602f35; `CHECK.md` section 6 request 1). Only a run continued with `-r` takes
+from the command line parameters its restart file does not hold (core-v0.9,
+`restart_parameters.md`).
+
 A run stops with a message for: `nfields` outside 1 to 4; a refined mesh; a non-periodic
 face; `noise = power`; `noise_mode_eq = mesh` or `noise_level = 2`;
 `noise_background_eq = evolved`; `<problem> id = plane`; `slice_delta_pi = printed`; a
