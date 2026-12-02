@@ -152,3 +152,44 @@ Rows (raw exact band; m8_early.png looked at below):
   command), particles `particles_newton.nrp` of D2a/D2b (125 829 136 bytes each, written at 09:23,
   the size of seed 1's). Disk about 50 GB each (seed 1: 50 GB). Predictions NS2-a, NS2-b of the
   09:20 entry.
+
+## 2026-12-02 01:40 PST (lead of batch 60): data and Newtonian seed-2 pair judged; A2 and the M64b/S2 batch queued; prediction for R^{N,wave}(seed 2)
+
+Judged by `scripts/judge_data.py`, run B-20261202-093150-8d5e089 (judge_data.png looked at: every
+residual far below its bound; J the one wall time outside its window):
+- J1 HOLDS (146 modes; sigma1_realized equal to seed 1's 0.024686041063967625 to the last digit).
+  J2 HOLDS (Hamiltonian 2.15e-11; momentum 5.616e-6, 0.33 per cent above the 1 ppc 5.598e-6).
+  J3 HOLDS (16 777 216 particles; mass min/max over mean 0.99378/1.00463; outer change of psi
+  9.1e-10). J4 FAILED AS WRITTEN, NOT REFUTED: 31 989 s = 8.9 h on one core against 4-8 h (refuted
+  only below 2 h or by a memory failure); the 0.014 data at the same size took 19 820 s, so the
+  0.028 data costs 1.6 times as much, which I did not foresee.
+- D64-a HOLDS (146 modes, sigma1 equal to seed 1's to 2e-16); D64-b HOLDS (Hamiltonian 1.97e-12,
+  outer 9.1e-10, 2 097 152 particles); D64-c HOLDS (4030 s).
+- D2-a HOLDS: 146 modes; realised sigma1 0.015099 and 0.030199, ratio 2.0000000000 (within 1e-12);
+  each 1.0785 of its target (seed 1: 0.882). D2-b HOLDS (Hamiltonian 2.1e-11 and 4.9e-11; outer
+  7.5e-10 and 8.8e-10; 2 097 152 particles each). D2-c HOLDS (3088 s, 4198 s).
+  Consequence [JUDGEMENT]: seed 2 carries 22 per cent more band amplitude than seed 1 at the same
+  target; e_seed by A12 R2 therefore mixes realisation and realised amplitude. It is the scatter at
+  fixed target sigma1, which is what the bound X(a) must carry; stated, not corrected.
+- NS2-a HOLDS (exit 0; 13.1 h and 13.2 h on one core). NS2-b HOLDS: 351 snapshots each at the
+  times of seed 1 exactly; 340 and 233 of them at t <= 21.2 and 14.5 (the numbers the 09:20 entry
+  wrote are these counts).
+
+Queued at 01:35 (priority 2, build v0.9): q0157 A2 (chain, --gpu-hours 2, 1-2 segments, about
+85 GB) and q0158 M64b + S2b + S2a in ONE card job with launcher batch (list
+`inputs/b60_m64b_s2.list`, --gpu-hours 0.75, about 101 GB). The batch launcher is a change against
+the 09:20 plan: M8 and A2 hold the two chains decision 0064 item 6 allows this owner; the three
+members need 2, 12 and 12 min on a card (M64a 2 min, L4 12 min). The run inside the job is the
+same athena command with the same deck as the partners. Predictions A2-a..c, M64-a (0.028),
+M64-c, S2-a, S2-b stand as written at 09:20.
+
+Prediction for `scripts/wave_seed.py` on the seed-2 Newtonian pair (the check's own_wave.py,
+unchanged, members replaced), before it runs [JUDGEMENT]:
+- WS-a: self-test as for seed 1 (pure arithmetic, data-free); n_snap 340 and 233.
+- WS-b: R^{N,wave}(seed 2) - R^{N,wave}(seed 1) on ng 128 (variant lin128) is between 0.005 and
+  0.08 in size at a majority of a = 16-66 (the half-mode jackknife std of seed 1, 0.011-0.068,
+  W-f, sets the scale). REFUTED if every difference at a = 16-66 is below 0.003 (then the
+  realisation scatter of the reference is negligible and the jackknife overstated it), or if any
+  exceeds 0.2 (then a defect, not scatter).
+- WS-c: the analysis-mesh term of seed 2, R(ng 128) - R(ng 64), is at most 0.03 in size at every
+  a <= 66 (seed 1: largest 0.022 at a = 66). REFUTED above 0.05.
