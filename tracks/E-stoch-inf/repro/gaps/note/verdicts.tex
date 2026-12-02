@@ -1,0 +1,52 @@
+% Proposed replacement for the table of Appendix "Verdicts" (tab:verdicts) of
+% repro/note/manuscript/main.tex, written by package repro/gaps (Track E, batch 59).
+% Numbers new to the note are listed with their run ids in ../note/ledger_rows_gaps.csv.
+\begin{table*}
+\caption{Verdicts on the figures and statements of \Ptwo{} and on the checks of \Pone{}. Reproduced: agrees by the stated measure. Shape: reproduced in shape and timing, not in the stated amplitude or level. Factor: reproduced in amplitude after the published real-space value is divided by the amplitude factor $(2\pi)^{3/4}$ per order (Sec.~\ref{sec:onepoint}); whether the published runs used the prefactor behind it is not stated. Not reproduced: with the reason. Rows marked (2) concern a second-order quantity of the scalar sector, which the first-order formalism of both papers does not fix; they hold for the first-order kick. Tensor rows belong to the future work of \Ptwo{} and to Sec.~\ref{sec:tensor}. Every row holds at level~0 and at level~2 of the backreaction, which give the same figures to the precision quoted. Check: the verdict of the independent check, as in the earlier version of this table; a dash where the row is new.}
+\label{tab:verdicts}
+\footnotesize
+\begin{tabular}{p{0.20\textwidth}p{0.12\textwidth}p{0.38\textwidth}p{0.24\textwidth}}
+\toprule
+Item & Verdict & How close, and what is left & Check \\
+\midrule
+\Ptwo{} Table~I, scenarios & reproduced & parameters, and the derived rate, rolls and their ratio by two integrators; the e-fold spans taken as integers & -- \\
+\Ptwo{} Fig.~1, background & reproduced & Friedmann within the round-off of the records in SR and a few parts in $10^5$ in the USR rolls; at level~2 the box means equal those of level~0 within a few parts in $10^8$ & confirmed; two $\epsilon_2$ maxima beyond its reach \\
+\Ptwo{} Fig.~2, SR spread: shape and timing & reproduced & entry over the span the paper quotes; widths at level~2 equal level~0 within a part in a thousand & confirmed \\
+\Ptwo{} Fig.~2, SR amplitudes & factor & momentum before the last crossings within a few per cent; end-time widths, which rest on a few long modes, lower by about an eighth & confirmed; the factor 3.86--4.05 where many modes contribute \\
+\Ptwo{} Fig.~2, Hamiltonian per cell (2) & \pending{G-B} & \pending{per-cell band at the raised amplitude, two formulations} & -- \\
+\Ptwo{} Fig.~3, SR spectra & reproduced & per shell against the realization's linear power to a part in $10^4$ in the lower half of the band, a few parts in $10^3$ at the top & confirmed per mode and per shell \\
+\Ptwo{} Fig.~4, USR spread: shape and timing & reproduced & double feature of the field contrast, decay of $K$, freezing of $\mathcal{R}^\mathrm{NR}$ & confirmed \\
+\Ptwo{} Fig.~4, USR late amplitudes & factor & momentum and $\mathcal{R}^\mathrm{NR}$ within a few per cent; the published outliers (about 18 in its figure) within a few per cent & confirmed \\
+\Ptwo{} Fig.~4, USR early amplitudes & \pending{G-C} & \pending{seed scatter} & -- \\
+\Ptwo{}: outliers of order ten & factor & the text says ten, the figure about 18; ours times the factor gives 18 & confirmed; the published figure reaches about 18 \\
+\Ptwo{} Fig.~5, USR spectra & reproduced & per shell within a few parts in $10^3$; the power at the cut-off of order one & confirmed per mode and per shell \\
+\Ptwo{} Fig.~6, $K$, $\tilde K$ and $Q$ spectra ($Q$: 2) & reproduced & levels and decay as published; level~2 within a per cent of level~0 at every common time & not redone \\
+\Ptwo{}: no USR hierarchy of $Q$ below $K$ & shape & true over the span of the published figure; the hierarchy returns after the plateau & not redone \\
+\Ptwo{} Fig.~6 with the transverse projector & future work of \Ptwo{} & Sec.~\ref{sec:tensor} & -- \\
+\Ptwo{} Fig.~7, spectral convergence (floor: 2) & reproduced & four lattices, monotone; a floor at the longest shells of the finest lattice of the size of the second-order terms & confirmed on four lattices; floor second order \\
+\Ptwo{} Fig.~8, constraint convergence: shape & reproduced & plateaus equal on the three finer lattices, decay, late USR rise & confirmed with the stated window \\
+\Ptwo{} Fig.~8, momentum level & factor & our level times the factor, and our run at the raised amplitude, both at the published level & -- \\
+\Ptwo{} Fig.~8, Hamiltonian level (2) & factor, within the formulation & at the raised amplitude the published plateau lies between Z4c below and BSSN above; which one the published runs used the text does not say & -- \\
+\Ptwo{} Fig.~9, level~2 against level~0 (2) & reproduced & USR as the published curve, rising to the top shells; SR at the bound of one part in $10^4$ & review of the code: runs stand; values confirmed \\
+\Ptwo{} Fig.~9, level~1 & not reproduced & ours above the published SR curve by one to two decades at the top shells; a scheme difference of level~1 & review of the code: runs stand \\
+\Ptwo{}: backreaction below one part in ten thousand & shape & holds at large scales, fails at the USR top shells, as the published figure shows & USR above the bound on a quarter of all shells \\
+\Ptwo{}: flipped sign gives first order & shape & first order in both scenarios; our level a hundred times lower than printed, the factor explains four of it & confirmed, including the level \\
+\Ptwo{}: Hamiltonian violation at the next order (2) & reproduced (SR), shape (USR) & SR per-cell tail at the stated order at the last crossings, then damped; USR a few times lower & records confirmed; per-cell tails not recomputed \\
+\Ptwo{}: momentum constraint at the last crossing & reproduced & first-order part below about thirteen cells per wavelength & not redone \\
+\Ptwo{}: power up to order unity, linear agreement & reproduced & as Fig.~5 & confirmed \\
+\Ptwo{}: start of USR & reproduced as the figure shows it & the text is about one e-fold late & confirmed \\
+\Ptwo{}: graviton sources & future work of \Ptwo{} & Sec.~\ref{sec:tensor} & -- \\
+\midrule
+\Pone{}: sources, constraints, gauge families & reproduced & computer algebra; seventeen misprints of both papers (Appendix~\ref{app:errata}) & gauge families not redone \\
+\Pone{} Fig.~1, paths & reproduced, It\^o reading & widths to one or two per cent on the Euler background & confirmed (background and widths) \\
+\Pone{} Fig.~2, skewness and kurtosis & reproduced, It\^o reading; shape, Stratonovich & skewness to about ten per cent & widths confirmed; skewness 1.12 against our 1.04 \\
+\Pone{} Figs.~3 and 4, distributions & reproduced, It\^o reading & peaks and tails & confirmed (widths and means) \\
+\Pone{}: Stratonovich evolver & not reproduced & the figures follow the It\^o reading; the Stratonovich widths are wider by up to a fifth & confirmed \\
+\Pone{}: slope reached near the quoted e-fold & reproduced with Euler at the printed step only & the converged background stops on the plateau & confirmed, with the plateau stop in closed form \\
+\Pone{}: It\^o term $\alpha^3\langle S^2\rangle$ & not reproduced & the term carries $\alpha^5$ & confirmed (derivation and Monte Carlo) \\
+\Pone{}: one amplitude for SR and USR & not reproduced in USR & smaller by $\sigma^2/3$; SR close to one & USR confirmed; SR 1.06 and 1.12 on its backgrounds \\
+\Pone{}: noise off, $\alpha^3$ set to one, tails & reproduced; e-fold tails: shape & lapse tails exponential, e-fold tails between Gaussian and exponential & left skew confirmed (one seed); tails not redone \\
+\Pone{}: graviton sources; scalar against tensor & future work of \Ptwo{} & Sec.~\ref{sec:tensor} & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
