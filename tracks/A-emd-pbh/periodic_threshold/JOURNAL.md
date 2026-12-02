@@ -1964,3 +1964,18 @@ act together and neither is named.
 - Consequence: (b) for the triaxial run is met on a gate-quality build (found, repeated offline on 17/16 and 32/16, no
   false acceptance before detection; RR3 no acceptance in 56 searches to t = 75); its quarter-amplitude clause waits
   for RR2. (d) is NOT MET on v0.10 either: 0.514 outside the horizon at detection against the bound 0.1.
+
+### Outcome of the lead's check on NB (A-20261202-053908-7d13e37, closed; fig_NB_check.png looked at) and NM started - 21:57 PST
+- Separation measure HOLDS: NB's first forward neighbour separation <= 0 at eta 6.4 (bracket (6.3, 6.4] = (4.863,
+  5.041] t_H), as a2_crossing.py.
+- J clause FAILED as written ("at the same snapshot or one later"): min J = det(dx/dq) is already negative at eta 6.3
+  (-9.2e-5 at the off-axis cell (62, 62, 64)), one snapshot EARLIER than the axis separations: J-bracket (4.690, 4.863]
+  t_H. On N2 the two measures agree ((4.036, 4.193]).
+- Consequence, recorded before any use: the Newtonian controls (N-P0, N-q128, NB, N2) were read with the axis-separation
+  measure (a2_crossing.py), the GR members (P0L via P0X, RR3, S1L-h, S1L-q) with the J measure (a2_invariant.py). On NB
+  the two differ by one snapshot (0.17 t_H, 3.6 per cent of t). If N-P0 behaves as NB (same lattice spacing, same
+  bracket), the Newtonian spherical lateness in the J measure is 26-31 per cent instead of 31-36, and every c computed
+  from a GR J-crossing against a Newtonian separation-crossing carries up to (2/3) ln(1.036)/zeta ~ 0.08 (zeta 0.296)
+  of measure mismatch [TO VERIFY: crossing_check.py on N-P0 and N-q128, cheap, next session]. The N2 statement
+  (lateness falls 32.4 -> 12.5 per cent) holds in either measure for N2; for the 64-lattice end it moves to 26-31.
+- NM started (A-20261202-055650-2153618, 3 threads, beside NP; six cores of this session in use), prediction 21:45.
