@@ -1,20 +1,21 @@
-# DISK of kb (decisions 0063 item 5, 0064 item 7)
+# DISK of kb (decisions 0063 item 5, 0064 item 7, 0069 item 6)
 
-Reading: run kb-20261202-055110-2a89bf7 (2026-12-02 05:51 UTC; `ionice -c3 nice du -s`, outputs
-`du_mb.tsv`, `du_totals.tsv`, `df.txt` in scratch/kb/kb-20261202-055110-2a89bf7/), snapshot sizes from
-`ls` of kb-data/db the same minute. /data: 107 T, 97 T used, 5.9 T free (95 per cent). Nothing was
-deleted. kb runs no chains and holds no restart files.
+Reading: run kb-20261202-110117-49f05d3 (2026-12-02 11:01 UTC, kb lead batch 62; `ionice -c3 nice du -s`,
+outputs `du_mb.tsv`, `du_totals.tsv`, `df.txt` in scratch/kb/kb-20261202-110117-49f05d3/). /data: 107 T,
+97 T used, 5.4 T free (95 per cent). Nothing was deleted. kb runs no chains and holds no restart files.
+Change since the reading of batch 56 (run kb-20261202-055110-2a89bf7): kb-data +1012 MB (one snapshot,
+kb-20261202-4b450e2, and three ingested sources), scratch/kb +2 MB.
 
 ## Totals
 
 | Path | MB | What |
 |---|---:|---|
-| kb-data/ | 23148 | the knowledge base (not in git) |
-| kb-data/db | 15203 | working kb.sqlite (1010 MB) and 16 frozen snapshots of 0.8-1.0 GB each |
-| kb-data/raw | 7244 | downloaded arXiv sources and repository clones (read-only inputs; keep) |
-| kb-data/build | 543 | flattened TeX and parse JSON (rebuildable) |
+| kb-data/ | 24160 | the knowledge base (not in git) |
+| kb-data/db | 16211 | working kb.sqlite (about 1 GB) and 18 frozen snapshots of 0.8-1.0 GB each |
+| kb-data/raw | 7246 | downloaded arXiv sources and repository clones (read-only inputs; keep) |
+| kb-data/build | 544 | flattened TeX and parse JSON (rebuildable) |
 | kb-data/meta | 158 | download, arXiv and INSPIRE records (keep) |
-| scratch/kb/ | 5001 | run outputs and temporary files of kb |
+| scratch/kb/ | 5003 | run outputs and temporary files of kb |
 
 ## scratch/kb, largest first
 
@@ -29,8 +30,8 @@ deleted. kb runs no chains and holds no restart files.
 ## Snapshots in kb-data/db (each about 1 GB)
 
 Cited in notes or reviews (keep): f2fcda5, 621430e, 44b7406, a848a06, a782f1e, bbaafe5, aa0a2ae, 9872d21,
-2f97258, 56c4b53, fcd969d, bd57a33 (current). Not cited by any note the HANDOFF lists: 3826a68 (961 MB),
+2f97258, 56c4b53, fcd969d, bd57a33, 20e36ad (batch 56), 4b450e2 (batch 62, current). Not cited by any note the HANDOFF lists: 3826a68 (961 MB),
 5ba1ab3 (772 MB), c8703d7 (772 MB), b715da3 (empty, 1 MB): about 2.5 GB that could go after a grep of
-the tracks for their ids. A new snapshot of this session adds about 1 GB.
+the tracks for their ids. Each new snapshot adds about 1 GB; batch 62 added one.
 
 No intermediate restart files: kb has none.

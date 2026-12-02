@@ -1141,3 +1141,31 @@ Entry b62-2 (2026-12-02T10:58:12Z): outcomes G1, G2, I1, S1, S2; prediction C1.
 - C1 (prediction for the corrections, plan tracks/kb/lead_b62/plans/plan_corrections.json; dry run in
   scratch/kb/tmp/b62/dry_corr gave 1000 -> 1007, 996 with 4/4 rows resolved, others unchanged): the
   registered apply gives the same, others.json agree, 1007 with 2/2 rows resolved, 1004 annotated.
+
+Entry b62-3 (2026-12-02T11:06Z): outcomes C1, Q1; other work; close.
+- C1 HOLDS: run kb-20261202-105813-b3dcf57 gave what the dry run gave: 1000 -> 1007 (2/2 rows
+  resolved), 996 relocated (4/4), 1004 annotated; others.json agree.
+- Q1 (run kb-20261202-105820-1298d16; report copied to kb/QA_REPORT.md, three figures in
+  tracks/kb/lead_b62/figures/, all read): parse 741/768 = 96.5 % over the manifest (the three new
+  papers were counted as extras: they were not yet in the additions manifest; all three "ok"):
+  HOLDS against the bar, the denominator I wrote (771) was wrong. Golden hybrid 28/32 papers, 23/32
+  locations; text 27/21; rerank 28/25: HOLDS. C8 39/41 exact (same as batch 56): HOLDS. Snapshot
+  kb-20261202-4b450e2 (sha256 4b450e27...), db/current -> it; 1007 claims, not 1006 as predicted:
+  the successor 1007 was written after the prediction (REFUTED as written, by my own correction);
+  locators 1384, all resolved. verify-downloads exit 1 for the known gr-qc/9412071 only.
+  Figures: the claims figure's legend overlaps the core bar (cosmetic); retrieval and equation
+  figures show what the report states.
+- Manifest: the three sources entered kb/manifests/arxiv_additions.tsv (87 rows, 771 papers);
+  kb/tests/test_meta_papers.py updated, passes. The next QA counts them in the manifest.
+- SURVEY.md F1 sentence withdrawn (dated, earlier wording kept).
+- arXiv: the fetch tool and the service's three public pages read (api/tou, robots, bulk_data); no
+  request to arXiv was sent; note to orch (outbox 20261202T110028Z): the tool fetches e-prints from
+  arxiv.org, the bulk-data page reserves export.arxiv.org for programmatic access; three e-print
+  requests followed the API 403; proposals a-e. kb sends no API retry (HANDOFF item withdrawn).
+- Posts: orch (request arxiv-403-fetch-tool-and-terms), core (info gauge-91-lead-check), E-stoch-inf
+  (info claims-990-1006-lead-check). Inbox 1-4 (orch infos of decisions 0069, 0070, 0072 and release
+  core-v0.12) acknowledged.
+- DISK.md updated (run kb-20261202-110117-49f05d3: kb-data 24.2 GB, scratch/kb 5.0 GB; /data 5.4 T free);
+  nothing deleted.
+- Failed predictions this session: S1 (two defects, one allowed), S2 in part (1004's range), Q1's
+  denominator and claim count. 0 card-hours; no queue entry; no local run left going.

@@ -1,11 +1,11 @@
 # Quality report of the knowledge base (brief 12.9)
 
-Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T06:11:18Z from `/data/haiyangw/nrpic/kb-data/db/kb.sqlite` (db/current: `kb-20261128-bd57a33.sqlite`). Ids, counts and our own wording only; no paper text.
+Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T10:59:19Z from `/data/haiyangw/nrpic/kb-data/db/kb.sqlite` (db/current: `kb-20261202-20e36ad.sqlite`). Ids, counts and our own wording only; no paper text.
 
 ## C1. Counts against the manifests
 
 - Manifest: 768 arXiv ids (brief section 17: 684; additions of decision 0016 item 6: 84); downloads by status: ok 767, problem 1.
-- Ingested: 768 of 768 manifest ids; 0 extras; 768 papers in all. Not ingested: none.
+- Ingested: 768 of 768 manifest ids; 3 extras; 771 papers in all. Not ingested: none.
 - Priority 3: 47 of 47 ingested, 45 with status ok.
 - Priority 2: 211 of 211 ingested, 202 with status ok.
 - Priority 1: 510 of 510 ingested, 494 with status ok.
@@ -15,7 +15,7 @@ Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T06:11:18Z from `/data
 
 ## C2. Abstract and at least one section for every paper
 
-- 730 of 768 papers have both. Without an abstract (2): 2201.10333, astro-ph/0210603.
+- 733 of 771 papers have both. Without an abstract (2): 2201.10333, astro-ph/0210603.
 - No abstract extracted from the source (no abstract chunk; the metadata abstract may still be there) (27): 1810.03490, 1911.04505, 1911.09689, 2004.10754, 2009.08715, 2012.09255, 2109.01398, 2201.10333, 2211.13659, 2403.15126, 2406.02417, 2501.13046, 2505.00286, 2506.21423, 2509.01320, 2510.13129, 2602.00155, 2610.32592, astro-ph/0210603, astro-ph/0306304, astro-ph/9306009, astro-ph/9510056, gr-qc/0012059, gr-qc/0201056, gr-qc/0703035, gr-qc/9604001, gr-qc/9906015.
 - Without any section (37): 0710.0879, 0710.5073, 1005.4054, 1207.1286, 1304.7791, 1306.1562, 1408.2741, 1505.04756, 1511.01105, 1511.05124, 1611.09781, 1810.03613, 1907.08129, 2006.01172, 2104.12293, 2105.11880, 2210.11426, 2211.15674, 2302.00655, 2309.08497, 2311.17644, 2312.03860, 2504.15978, 2610.01964, astro-ph/0210603, astro-ph/0306304, astro-ph/9306009, astro-ph/9510056, astro-ph/9709072, gr-qc/0312117, gr-qc/0511048, gr-qc/0511103, gr-qc/9402041, gr-qc/9604001, gr-qc/9703066, gr-qc/9906015, hep-ph/9809574.
   - of these, no sectioning command at all in flat.tex (letters, plain TeX): 37; a sectioning command present but no section extracted: 0 (none); no flat.tex: none.
@@ -65,9 +65,9 @@ Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T06:11:18Z from `/data
 
 ## C4. Thirty papers at random against INSPIRE
 
-- Sample (random.Random(20261115), from the ingested papers): 1004.1353, 1109.2484, 1303.1540, 1308.6524, 1602.03520, 1607.00612, 1608.04408, 1612.03753, 1704.03500, 1706.09501, 1811.00904, 2002.12811, 2011.03547, 2102.03774, 2302.12386, 2307.15194, 2312.03860, 2403.03470, 2403.15126, 2409.09597, 2510.13129, 2603.24179, 2608.22735, 2611.13170, astro-ph/0602159, astro-ph/0702575, astro-ph/9306009, gr-qc/0112009, gr-qc/0404056, gr-qc/9906015.
+- Sample (random.Random(20261115), from the ingested papers): 1004.1353, 1109.2484, 1303.1540, 1308.6524, 1602.03520, 1607.00612, 1608.04408, 1612.03753, 1704.03500, 1706.09501, 1811.00904, 2002.12778, 2010.15132, 2101.12149, 2302.07878, 2307.11701, 2311.18156, 2402.17530, 2403.11147, 2409.01937, 2510.11611, 2602.10223, 2607.21308, 2611.03637, astro-ph/0504508, astro-ph/0608159, astro-ph/0608642, astro-ph/9906391, gr-qc/0304002, gr-qc/9805063.
 - 30 of 30 have metadata on disk (kb-data/meta/inspire/<key>.json, else meta/arxiv-api/<key>.json; written by nrpic-fetch-arxiv --meta); by source: inspire 30.
-- Compared: the title and authors the TeX parser stored in `papers` against the metadata record (title similarity of normalised strings; fraction of metadata surnames found in the TeX author list). Below 0.9 or 80.0 %: 2403.15126, 2510.13129, 2608.22735, astro-ph/0602159, astro-ph/9306009, gr-qc/9906015.
+- Compared: the title and authors the TeX parser stored in `papers` against the metadata record (title similarity of normalised strings; fraction of metadata surnames found in the TeX author list). Below 0.9 or 80.0 %: astro-ph/9906391, gr-qc/9805063.
 
 | paper | source | title ratio | authors found |
 |---|---|---|---|
@@ -82,33 +82,33 @@ Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T06:11:18Z from `/data
 | 1704.03500 | inspire | 1.000 | 100.0 % |
 | 1706.09501 | inspire | 0.988 | 100.0 % |
 | 1811.00904 | inspire | 1.000 | 100.0 % |
-| 2002.12811 | inspire | 1.000 | 100.0 % |
-| 2011.03547 | inspire | 1.000 | 100.0 % |
-| 2102.03774 | inspire | 1.000 | 100.0 % |
-| 2302.12386 | inspire | 1.000 | 100.0 % |
-| 2307.15194 | inspire | 1.000 | 100.0 % |
-| 2312.03860 | inspire | 1.000 | 100.0 % |
-| 2403.03470 | inspire | 1.000 | 100.0 % |
-| 2403.15126 | inspire | 0.000 | 0.0 % |
-| 2409.09597 | inspire | 0.996 | 100.0 % |
-| 2510.13129 | inspire | 0.000 | 0.0 % |
-| 2603.24179 | inspire | 1.000 | 100.0 % |
-| 2608.22735 | inspire | 1.000 | 0.0 % |
-| 2611.13170 | inspire | 1.000 | 100.0 % |
-| astro-ph/0602159 | inspire | 0.821 | 100.0 % |
-| astro-ph/0702575 | inspire | 1.000 | 100.0 % |
-| astro-ph/9306009 | inspire | 0.000 | 0.0 % |
-| gr-qc/0112009 | inspire | 0.994 | 100.0 % |
-| gr-qc/0404056 | inspire | 1.000 | 100.0 % |
-| gr-qc/9906015 | inspire | 0.000 | 0.0 % |
+| 2002.12778 | inspire | 1.000 | 100.0 % |
+| 2010.15132 | inspire | 1.000 | 100.0 % |
+| 2101.12149 | inspire | 1.000 | 100.0 % |
+| 2302.07878 | inspire | 1.000 | 100.0 % |
+| 2307.11701 | inspire | 0.980 | 100.0 % |
+| 2311.18156 | inspire | 0.967 | 100.0 % |
+| 2402.17530 | inspire | 1.000 | 100.0 % |
+| 2403.11147 | inspire | 1.000 | 100.0 % |
+| 2409.01937 | inspire | 1.000 | 100.0 % |
+| 2510.11611 | inspire | 1.000 | 100.0 % |
+| 2602.10223 | inspire | 1.000 | 100.0 % |
+| 2607.21308 | inspire | 1.000 | 100.0 % |
+| 2611.03637 | inspire | 1.000 | 100.0 % |
+| astro-ph/0504508 | inspire | 1.000 | 100.0 % |
+| astro-ph/0608159 | inspire | 1.000 | 100.0 % |
+| astro-ph/0608642 | inspire | 1.000 | 100.0 % |
+| astro-ph/9906391 | inspire | 0.639 | 100.0 % |
+| gr-qc/0304002 | inspire | 1.000 | 100.0 % |
+| gr-qc/9805063 | inspire | 0.659 | 100.0 % |
 
 ## C5. Bibliography resolution and the citation graph
 
-- 69236 bibliography entries; with an arXiv id 41468 (59.9 %), with a DOI 22197, with any identifier 49628 (71.7 %).
-- By source: bbl 48770 entries, 37395 with an id; bib 6084 entries, 5600 with an id; heading 101 entries, 1 with an id; pdf-text 111 entries, 5 with an id; thebibliography 14170 entries, 6627 with an id.
-- By resolution step: arxiv-id 40343, doi 8160, doi-corpus 968, none 19608, title-fuzzy-corpus 157.
-- Distinct citation edges (citing paper, cited arXiv id): 41207, inside the corpus 6885 (16.7 %); the definition of the K3 report.
-- Citation rows (one per `\cite` occurrence): 111748; in the corpus 15191 (13.6 %); of the 80886 rows with an identifier, 18.8 % in the corpus.
+- 69453 bibliography entries; with an arXiv id 41628 (59.9 %), with a DOI 22197, with any identifier 49776 (71.7 %).
+- By source: bbl 48873 entries, 37486 with an id; bib 6084 entries, 5600 with an id; heading 101 entries, 1 with an id; pdf-text 111 entries, 5 with an id; thebibliography 14284 entries, 6684 with an id.
+- By resolution step: arxiv-id 40490, doi 8148, doi-corpus 980, none 19677, title-fuzzy-corpus 158.
+- Distinct citation edges (citing paper, cited arXiv id): 41366, inside the corpus 6939 (16.8 %); the definition of the K3 report.
+- Citation rows (one per `\cite` occurrence): 112037; in the corpus 15302 (13.7 %); of the 81096 rows with an identifier, 18.9 % in the corpus.
 
 ## C6. Duplicates
 
@@ -118,7 +118,7 @@ Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T06:11:18Z from `/data
 
 ## C7. Retrieval regression (golden questions)
 
-- 32 questions (kbtool/qa_golden.py; own wording, answers from KB-G1 and checked claims); hit within the top 10 chunks. Vectors stored for 46995 of 46995 chunks.
+- 32 questions (kbtool/qa_golden.py; own wording, answers from KB-G1 and checked claims); hit within the top 10 chunks. Vectors stored for 47084 of 47084 chunks.
 - Mode rerank: `kbtool/search_rerank.py`, variant w2-noexpand: the first 100 chunks of the hybrid list, cut into windows of 2 sentences (stride 1), ordered by reciprocal-rank fusion of window BM25 and window vectors.
 - KB-G2 (decision 0016, item 6): at least 80 % of the golden questions with the right paper in the top ten (gating); the hit at the answer location is reported, not gating.
 - **text**: paper hit rate 27/32 (84.4 %), locator hit rate 21/32 (65.6 %), mean reciprocal rank of the paper 0.691.
@@ -163,7 +163,7 @@ Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T06:11:18Z from `/data
 ## C8. Independent equation count on a sample
 
 - 41 papers (2611.12831 and 40 drawn with random.Random(20261116)): numbered display lines counted by `kbtool/qa_eqcount.py` (a stack scanner written apart from the extractor) against the equation rows with a number in the database.
-- Agree exactly: 39 of 41; within 2 % or 2 lines: 41. Totals: independent 2980, database 2979.
+- Agree exactly: 39 of 41; within 2 % or 2 lines: 40. Totals: independent 2673, database 2805.
 
 | paper | input | independent | database | difference |
 |---|---|---|---|---|
@@ -182,41 +182,41 @@ Written by `kb qa run` (kbtool/qa_report.py) at 2026-12-02T06:11:18Z from `/data
 | 1807.01711 | raw main file | 71 | 71 | +0 |
 | 1901.04498 | raw main file | 0 | 0 | +0 |
 | 1905.07345 | flat.tex | 73 | 73 | +0 |
-| 2009.08968 | flat.tex | 370 | 370 | +0 |
-| 2011.12190 | raw main file | 54 | 54 | +0 |
-| 2103.03867 | raw main file | 29 | 29 | +0 |
-| 2105.11880 | raw main file | 9 | 9 | +0 |
+| 2009.08163 | flat.tex | 37 | 37 | +0 |
+| 2010.15771 | raw main file | 116 | 116 | +0 |
+| 2103.00584 | raw main file | 71 | 71 | +0 |
+| 2105.05208 | raw main file | 14 | 148 | +134 |
+| 2201.03752 | raw main file | 12 | 12 | +0 |
 | 2201.10333 | raw main file | 104 | 104 | +0 |
-| 2202.10798 | raw main file | 106 | 106 | +0 |
+| 2210.17441 | raw main file | 56 | 56 | +0 |
 | 2211.05767 | flat.tex | 292 | 292 | +0 |
-| 2211.10184 | raw main file | 50 | 50 | +0 |
-| 2304.09817 | raw main file | 12 | 12 | +0 |
-| 2306.08199 | raw main file | 45 | 45 | +0 |
+| 2304.01673 | raw main file | 34 | 34 | +0 |
+| 2305.16084 | raw main file | 34 | 34 | +0 |
+| 2401.02908 | raw main file | 97 | 97 | +0 |
 | 2401.08530 | raw main file | 92 | 92 | +0 |
 | 2402.08544 | flat.tex | 168 | 168 | +0 |
-| 2402.09659 | raw main file | 5 | 5 | +0 |
-| 2404.03002 | flat.tex | 22 | 22 | +0 |
-| 2501.00295 | raw main file | 176 | 176 | +0 |
-| 2502.06783 | raw main file | 45 | 45 | +0 |
-| 2504.00075 | raw main file | 20 | 20 | +0 |
+| 2404.01137 | raw main file | 29 | 29 | +0 |
+| 2412.16143 | raw main file | 92 | 92 | +0 |
+| 2501.05371 | raw main file | 52 | 52 | +0 |
+| 2503.04558 | raw main file | 52 | 52 | +0 |
+| 2504.16802 | raw main file | 30 | 30 | +0 |
 | 2505.00286 | raw main file | 103 | 103 | +0 |
-| 2505.03934 | raw main file | 27 | 28 | +1 |
-| 2505.21885 | raw main file | 35 | 35 | +0 |
-| 2603.24179 | raw main file | 167 | 167 | +0 |
-| 2604.27429 | raw main file | 41 | 41 | +0 |
-| 2606.02712 | raw main file | 38 | 38 | +0 |
-| 2606.14853 | raw main file | 48 | 48 | +0 |
-| astro-ph/0210603 | flat.tex | 0 | 0 | +0 |
-| astro-ph/9901292 | raw main file | 8 | 8 | +0 |
+| 2505.15903 | flat.tex | 17 | 17 | +0 |
+| 2602.10223 | raw main file | 109 | 109 | +0 |
+| 2604.14911 | raw main file | 82 | 82 | +0 |
+| 2605.22525 | raw main file | 20 | 20 | +0 |
+| 2606.05479 | raw main file | 5 | 5 | +0 |
+| astro-ph/0101406 | raw main file | 37 | 37 | +0 |
+| astro-ph/9607124 | raw main file | 4 | 4 | +0 |
 
 ## C9. The claims layer (K8)
 
-- 989 claims on 146 papers; labels: abstract 10, background 8, fulltext 717, judgement 89, refuted 129, to_verify 36; statuses: checked 497, located 279, partial 12, refuted 35, superseded 87, unlocated 72, withdrawn 7.
-- Locators 1345, resolved 1345; claims with a chunk 695; labels set by a person 713.
-- By track (status counts): A-emd-pbh: checked 96, located 71, superseded 13, unlocated 1; B-emd-gw: checked 42, located 18, partial 1, superseded 13, unlocated 9, withdrawn 2; C-sidm: checked 71, located 35, partial 4, superseded 16, unlocated 1; D-bh-dress: checked 43, located 41, partial 4, superseded 7, unlocated 9; E-stoch-inf: checked 40, located 6, partial 1, superseded 2, unlocated 5; F-hills: checked 76, located 8, partial 1, superseded 9, unlocated 3; brief: checked 49, located 12, partial 1, refuted 11, superseded 9, unlocated 38, withdrawn 3; core: checked 72, located 73, superseded 18, unlocated 5, withdrawn 2; kb: checked 8, located 15, refuted 24, unlocated 1.
+- 1007 claims on 150 papers; labels: abstract 10, background 8, fulltext 730, judgement 93, refuted 130, to_verify 36; statuses: checked 510, located 279, partial 12, refuted 35, superseded 88, unlocated 76, withdrawn 7.
+- Locators 1384, resolved 1384; claims with a chunk 698; labels set by a person 731.
+- By track (status counts): A-emd-pbh: checked 96, located 71, superseded 13, unlocated 1; B-emd-gw: checked 42, located 18, partial 1, superseded 13, unlocated 9, withdrawn 2; C-sidm: checked 71, located 35, partial 4, superseded 16, unlocated 1; D-bh-dress: checked 43, located 41, partial 4, superseded 7, unlocated 9; E-stoch-inf: checked 52, located 6, partial 1, superseded 3, unlocated 8; F-hills: checked 76, located 8, partial 1, superseded 9, unlocated 3; brief: checked 49, located 12, partial 1, refuted 11, superseded 9, unlocated 38, withdrawn 3; core: checked 73, located 73, superseded 18, unlocated 6, withdrawn 2; kb: checked 8, located 15, refuted 24, unlocated 1.
 
 ## C10. References of the verification suite (CHARTER section 10)
 
 - 27 arXiv ids in the section; ingested 27; missing: none.
 
-Run time 242.5 s.
+Run time 221.1 s.

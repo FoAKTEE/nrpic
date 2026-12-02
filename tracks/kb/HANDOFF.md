@@ -1,30 +1,27 @@
 # HANDOFF of kb
 
-State (2026-12-02 ~06:20 UTC = 2026-12-01 22:20 PST, end of the kb lead session of batch 56). All
-four kb gates are signed (KB-G0..KB-G3, coord/GATES.md); kb is in service mode. db/current ->
-kb-20261202-20e36ad (run kb-20261202-060803-c3d535f): 768 papers, 64 repositories, 989 claims, QA in
-kb/QA_REPORT.md (C1 agree, parse 741/768, golden hybrid 28/32 papers, 23/32 locations, C8 39/41).
+State (2026-12-02 ~11:10 UTC = 03:10 PST, end of the kb lead session of batch 62). All four kb gates
+are signed (KB-G0..KB-G3, coord/GATES.md); kb is in service mode. db/current -> kb-20261202-4b450e2
+(run kb-20261202-105820-1298d16): 771 papers, 64 repositories, 1007 claims, QA in kb/QA_REPORT.md.
 No card job, no queue entry, no local run of kb going. Worktree clean and pushed.
 
-## What this session did (details: stage/REVIEW-wave3.md, section batch 56)
+## What this session did (details: stage/REVIEW-wave3.md, section batch 62; JOURNAL b62-1..3)
 
-- Reviewed tensor_sota and future_work from their artefacts: both reference scripts rerun
-  bit-identically (R1 kb-20261202-054634-929d124, R2 kb-20261202-054940-09a4e3e); figures read; SURVEY.md
-  F9 corrected (AthenaK evaluates mukhanov_sasaki sources every stage; Track E's item 6).
-- Claims 937-987: seeded reading of 16 (run kb-20261202-054331-38b1109; ledger
-  tracks/kb/lead_b56/work/verdicts.tsv): 14 right as worded, 958 locator incomplete, 940 wrong clause;
-  draw-prefactor claims 604/824/825 read (604 names L880 only; L881 differs by (2 pi)^(3/4)).
-- Ingest of 2201.10333, 2309.08497, astro-ph/9707278, gr-qc/9302019, astro-ph/0210603, 1811.11158:
-  parsed and written (run kb-20261202-054129-cde73e1: 4 ok, 2 review; its chained equation tagging was
-  stopped by the 30-minute cap, so the run is recorded failed after the ingest itself finished).
-  Equation tags and vectors: run kb-20261202-060405-7a007ee (1248 tagged, vectors missing 0).
-- Corrections applied (run kb-20261202-060745-dea329a): 940 -> 988, 604 -> 989, 958 relocated.
-- QA and snapshot: run kb-20261202-060803-c3d535f (snapshot kb-20261202-20e36ad).
-- Metadata: INSPIRE ok for the six; arXiv API HTTP 403 (run kb-20261202-053928-a33c161).
-- Answers posted: Track B (20261202T055356Z, matter-era tensor correction, run
-  kb-20261202-055029-7484dd1), Track E (20261202T055416Z: STOLAS set-up, gauge references, the
-  2109.01398 factor, claims), orch (info). Inbox 1-11 acknowledged.
-- DISK.md written (kb-data 23.1 GB; nothing deleted).
+- Reviewed helper package gauge_tt2 (claims 990-1006; GAUGE.md, TRACK_E.md, FORMULATIONS.md) from its
+  artefacts: run G rerun bit-identical (kb-20261202-105456-6a5b413); the check uses the transformation
+  law itself, so it tests (9.1); run S numbers match claims 1005/1006. GAUGE.md: X_ij locator L1735.
+- Ingested 2512.15704, 2006.03450, 1909.12708 (run kb-20261202-105443-7468e23, all ok; tags and
+  vectors in the same run); entered in kb/manifests/arxiv_additions.tsv (87 rows; test updated).
+- Seeded reading of claims (run kb-20261202-105622-d021c8d; ledger tracks/kb/lead_b62/work/verdicts.tsv):
+  8/10 right; corrections (run kb-20261202-105813-b3dcf57): 1000 -> 1007, 996 relocated, 1004 annotated.
+- QA and snapshot kb-20261202-4b450e2 (run kb-20261202-105820-1298d16); figures read (copies in
+  tracks/kb/lead_b62/figures/).
+- SURVEY.md F1: the (2/3)^4 sentence withdrawn (dated; earlier wording kept in the text).
+- arXiv 403 (decision 0069 item 7): read harness/bin/nrpic-fetch-arxiv and info.arxiv.org help pages
+  api/tou, robots, bulk_data; sent nothing to arXiv; note to orch (outbox
+  20261202T110028Z__to-orch__arxiv-403-fetch-tool-and-terms.md, proposals a-e).
+- Posts to core (gauge-91-lead-check) and E-stoch-inf (claims-990-1006-lead-check); inbox 1-4 acked.
+- DISK.md re-read (run kb-20261202-110117-49f05d3); nothing deleted.
 
 ## Run next (in this order)
 
@@ -34,31 +31,36 @@ harness/bin/nrpic-ctx inbox --show
 ps -u $USER -o pid,etime,args | grep kb/bin/kb     # nothing of kb may be running
 ```
 
-1. Track E's open items 2-5 (outbox 20261201T163506Z): a published two-field spectrum with parameters,
+1. Read orch's answer to the arXiv note. Until a ruling: NO `--meta --service arxiv` call (the item
+   "retry the arXiv API" of batch 56 is withdrawn: arXiv reads requests after a denial as hostile);
+   fetch e-prints only when a task needs a paper. If the tool is changed to export.arxiv.org, nothing
+   in kb changes.
+2. Track E's open items 2-5 (outbox 20261201T163506Z): a published two-field spectrum with parameters,
    a curvaton/spectator case with analytic delta-N f_NL, the units of Florio-Shellard's Delta_k = L/30,
    Artigas et al.'s anisotropic momentum-constraint variable mapped to d_j At_ij in geodesic slicing.
-2. Retry arXiv API metadata for the six (`nrpic-fetch-arxiv --meta --service arxiv --ids-from
-   tracks/kb/lead_b56/ids/new6.txt`), then `kb` metadata load.
-3. Older queue (HANDOFF of batch 37): claims5 second-agent sample; class R (198 unread); borderline
+3. gauge_tt2 leftovers: Matarrese-Mollerach-Bruni (astro-ph/9707278, ingested in batch 56) tensor part
+   against (9.1) (the package's P4, never tested); claims on 1909.12708; Tomikawa-Kobayashi and Atal et
+   al. are not in the corpus (the factor-4 cause stays TO VERIFY).
+4. Older queue (HANDOFF of batch 37): claims5 second-agent sample; class R (198 unread); borderline
    rows; VERIFIER2 leftovers; 931 hedge annotation.
 
 ## Read first
 
-`CLAUDE.md`; decisions 0016, 0019, 0049, 0057, 0058, 0063, 0064; brief lines 1218-1461;
-stage/REVIEW-wave3.md (last section); tracks/kb/lead_b56/ (scripts, plans, verdicts).
+`CLAUDE.md`; decisions 0016, 0019, 0049, 0057, 0058, 0063, 0064, 0069 (item 7); brief lines 1218-1461;
+stage/REVIEW-wave3.md (last section); tracks/kb/lead_b62/ (sampler, plan, verdicts).
 
 ## Traps
 
-- /data random reads were very slow on 2026-12-02 (about 150 KB/s; a six-paper ingest held the writer
-  lock 17 minutes; `kb status` hung). Cure that worked: read the database sequentially into the page
-  cache first, `dd if=/data/haiyangw/nrpic/kb-data/db/kb.sqlite of=/dev/null bs=8M` (1 GB in under
-  30 s), then run the kb step. Never wrap kb writes in a short `timeout`; one writer at a time.
+- /data random reads can be slow: read kb.sqlite sequentially into the page cache first
+  (`dd if=/data/haiyangw/nrpic/kb-data/db/kb.sqlite of=/dev/null bs=8M`, 8 s this session); the ingest
+  of three papers then took 7 s. Never wrap kb writes in a short `timeout`; one writer at a time.
+- `nrpic-run submit` refuses a dirty worktree and needs `--gate G0..G4` (G2 used for kb runs).
 - `kb show` reads db/current: pass `--db /data/haiyangw/nrpic/kb-data/db/kb.sqlite` for work after the
-  last snapshot. apply.py takes the writer lock itself; never run two writers.
-- Do not rerun plans of tensor_sota, future_work, claims3-5 (applied; a second add duplicates).
-- Maldacena's astro-ph/0210603 is plain TeX (harvmac): no sections, equations or bibliography in the
-  parse; read it at raw lines (claims 976 locators are raw-line locators and resolve).
+  last snapshot. apply.py (tracks/kb/lead_b56/scripts/apply.py, reused) takes the writer lock itself.
+- Do not rerun plans of gauge_tt2, tensor_sota, future_work, claims3-5, lead_b56, lead_b62 (applied;
+  a second add or supersede duplicates).
+- A manifest addition needs kb/tests/test_meta_papers.py's counts changed (87 rows, 771 papers now).
+- Maldacena's astro-ph/0210603 is plain TeX (harvmac): read it at raw lines.
 - Snapshots to keep: f2fcda5, 621430e, 44b7406, a848a06, a782f1e, bbaafe5, aa0a2ae, 9872d21, 2f97258,
-  56c4b53, fcd969d, bd57a33 (+ this session's, if taken). DISK.md lists what could go; delete nothing
-  without a ruling.
+  56c4b53, fcd969d, bd57a33, 20e36ad, 4b450e2. DISK.md lists what could go; delete nothing without a ruling.
 - figstyle copies in tracks/kb/note/scripts must equal harness/style/figstyle.py.

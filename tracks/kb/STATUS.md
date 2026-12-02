@@ -1,47 +1,43 @@
-# STATUS of kb (2026-12-02 06:10 UTC, lead batch 56)
+# STATUS of kb (2026-12-02 11:10 UTC, lead batch 62)
 
 ## Gates
 gate: KB-G0, KB-G1, KB-G2, KB-G3 signed (KB-G3 2026-11-24, pass with reservations); service mode.
 No kb gate is open; nothing of this session changes them.
 
 ## Store
-- db/current -> kb-20261202-20e36ad (run kb-20261202-060803-c3d535f): 768 papers (684 brief + 84
-  additions; six new this session, run kb-20261202-054129-cde73e1: 2309.08497, astro-ph/9707278,
-  gr-qc/9302019, 1811.11158 ok; 2201.10333 and astro-ph/0210603 "review"), 64 repositories, 989
-  claims (937-987 of tensor_sota/future_work, 988-989 successors of this session), 1345 locators
-  all resolved. Vectors and tags: run kb-20261202-060405-7a007ee (missing 0).
-- QA (kb/QA_REPORT.md): C1 agree; parse 741/768 = 96.5 %; golden hybrid 28/32 papers, 23/32
-  locations (rerank 28, 25); C8 equations 39/41 (sample redrawn as the corpus grew).
-- Metadata: INSPIRE records for the six (titles fit); arXiv API returned HTTP 403 (run
-  kb-20261202-053928-a33c161, failed exit 1), so no arXiv licence/dates for them.
+- db/current -> kb-20261202-4b450e2 (run kb-20261202-105820-1298d16): 771 papers (768 of the manifest
+  + 2512.15704, 2006.03450, 1909.12708, all "ok", run kb-20261202-105443-7468e23; now in
+  kb/manifests/arxiv_additions.tsv, 87 rows), 64 repositories, 1007 claims (990-1006 of gauge_tt2,
+  1007 successor of 1000), 1384 locators all resolved.
+- QA (kb/QA_REPORT.md): parse 741/768 = 96.5 % over the manifest at the time of the run; golden hybrid
+  28/32 papers, 23/32 locations (rerank 28, 25); C8 equations 39/41; downloads ok except the known
+  gr-qc/9412071.
 
 ## This session
-- Reviewed tensor_sota and future_work from artefacts (stage/REVIEW-wave3.md, batch 56): both
-  reference scripts rerun bit-identically (R1 kb-20261202-054634-929d124, R2
-  kb-20261202-054940-09a4e3e); figures read; one defect fixed (SURVEY.md F9: AthenaK's
-  mukhanov_sasaki sources are evaluated every stage; Track E's item 6).
-- Claims 937-987 read by the lead (seeded, 16 of 51, run kb-20261202-054331-38b1109): 14/16 right as
-  worded; 958 locator incomplete; 940 wrong USR clause. Draw-prefactor claims of 2502.06783 (604,
-  824, 825): 604 names L880 only, L881 differs by (2 pi)^(3/4). Corrections applied (run
-  kb-20261202-060745-dea329a): 940 -> 988, 604 -> 989, 958 relocated.
-- Track B answered (outbox 20261202T055356Z): matter-era correction 3(x cos x - sin x)/x^3 from
-  1804.08577 L406/L411; 7.6e-2 (n = 1, a = 16) to 2.9e-4 (n = 8, a = 66), run
-  kb-20261202-055029-7484dd1; gauge caveat 1912.00785 L266-271, 2111.09163 L516-540.
-- Track E answered (outbox 20261202T055416Z): STOLAS 64^3, sigma = 0.1 sharp shell; neither gauge
-  reference treats inflation; review 2109.01398 factor = (9/4)^2 from P_Phi vs P_R times its fit.
-- DISK.md: kb-data 23.1 GB, scratch/kb 5.0 GB; nothing deleted (run kb-20261202-055110-2a89bf7).
-- Inbox 1-11 acknowledged.
+- gauge_tt2 reviewed from its artefacts (stage/REVIEW-wave3.md, batch 62): run G reruns to the bit
+  (kb-20261202-105456-6a5b413; (9.1) holds to 1.9e-15 under an exact coordinate change built from the
+  transformation law, not the Lie rule); run S numbers of claims 1005/1006 found in its JSON.
+- Claims 990-1006: seeded reading of 10 of 13 fulltext claims (run kb-20261202-105622-d021c8d): 8 right
+  as worded; 996 relocated (X_ij from L1735), 1000 superseded by 1007 (beyond-Horndeski is in the
+  formalism, L1219), 1004 annotated (range 7.0e-12 ... 1.4e-7); run kb-20261202-105813-b3dcf57.
+- SURVEY.md F1: the (2/3)^4 sentence withdrawn, dated, earlier wording kept.
+- arXiv: tool and published terms read, no request sent; note to orch (outbox 20261202T110028Z):
+  e-prints are fetched from arxiv.org (bulk-data page reserves export.arxiv.org), three e-print
+  requests followed the API 403; proposals a-e. kb sends no API retry.
+- Posts: core (gauge-91-lead-check), E-stoch-inf (claims-990-1006-lead-check); inbox 1-4 acknowledged.
+- DISK.md updated (run kb-20261202-110117-49f05d3): kb-data 24.2 GB, scratch/kb 5.0 GB; nothing deleted.
 
 ## Failed predictions
-- M1 in part: arXiv API metadata refused (403); INSPIRE held.
-- I1 in part: two of six papers parse "review", not "ok"; rate 741/768 = 96.5 % (bar 95 %).
-- Q1 in part: equation check 39/41, not 40/41 (the C8 sample is redrawn when the corpus grows).
+- S1: two defects in the sample (one allowed). S2 in part: 1004's printed range.
+- Q1 in part: wrong denominator (the three papers were extras) and 1007 claims, not 1006 (my own
+  successor written after the prediction).
 
 ## Next
-1. Track E's remaining requests 2-5 (two-field spectrum, curvaton f_NL, Florio-Shellard units,
+1. Orch's ruling on the fetch tool (host, stop marker after a 403); until then no arXiv API call.
+2. Track E's remaining requests 2-5 (two-field spectrum, curvaton f_NL, Florio-Shellard units,
    Artigas mapping) at locators.
-2. Retry arXiv API metadata for the six papers (403 this session); then the metadata load.
-3. Class R reading (198 unread) and claims5 second-agent sample (HANDOFF of batch 37).
+3. gauge_tt2 leftovers: MMB's tensor part (astro-ph/9707278, in the store) against (9.1); claims on
+   1909.12708; class R reading (198 unread) and the claims5 second-agent sample.
 
 ## Runs, cards
-- No card job, no queue entry. 0 card-hours. Local runs only (listed above).
+- No card job, no queue entry. 0 card-hours. Local runs only (listed above); none still going.

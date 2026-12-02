@@ -23,7 +23,7 @@ Batch 59 (2026-12-02), helper package of owner kb; decisions 0065 item 3(d), 006
 - G kb-20261202-092018-22535c4 (7 s): gauge check. Outputs `scratch/kb/kb-20261202-092018-22535c4/`.
 - S kb-20261202-092032-3a4a920 (4 s): STOLAS and normalisation. Outputs `scratch/kb/kb-20261202-092032-3a4a920/`.
 - C kb-20261202-092511-c4fd35c: claims 990-1006 written to `kb-data/db/kb.sqlite` (13 fulltext with
-  every locator row resolved and verified, 4 judgement; other claim rows unchanged). Not in a snapshot yet.
+  every locator row resolved and verified, 4 judgement; other claim rows unchanged). In snapshot kb-20261202-4b450e2 since kb lead batch 62 (1000 superseded by 1007, 996 relocated, 1004 annotated).
 - Smoke runs of G (12 cells) and S went to `scratch/kb/tmp/gauge_smoke/`, a dry run of the plan to
   `scratch/kb/tmp/gauge_claims_dry/` (not used).
 
