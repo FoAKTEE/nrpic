@@ -659,3 +659,6 @@ the artefacts, with readers run by me.
 - Defects found in my own records this session: three journal headings carried a planned time instead of the time
   `date` printed; corrected in separate commits. OPEN.md first said (b) "met"; corrected to "partly" (P0L6's files are
   from a chain continued under v0.6, decision 0055 item 3).
+- Addendum 21:57: my NB check ended: the separation measure gives a2_crossing's bracket (CONFIRMED), but J inverts one
+  snapshot earlier (my own J clause FAILED). WRONG as a comparison until restated: GR members were read in J, the
+  Newtonian controls in the axis separation; the track restates the Newtonian crossings in J before (c) (RISKS 70).

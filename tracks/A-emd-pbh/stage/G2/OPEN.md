@@ -22,7 +22,7 @@ from "2026-12-01 09:22 PST" to the batch-56 entries (21:38-21:46 PST); threshold
 | NB (Newton, box 40), (c) | A-20261201-172403-ac06e1b | DONE, closed | HOLDS: (4.863, 5.041] t_H, as N-P0; no box effect |
 | N2 (Newton, particles and mesh halved), (c) | A-20261201-182112-b4bcbab | DONE, closed | HOLDS: (4.036, 4.193] t_H; lateness 32.4 -> 12.5 per cent; lead's own reader A-20261202-053908-7d13e37 gives the same bracket |
 | NP (Newton, particles halved only) | A-20261202-054520-4963fc5 | running (processors, 3 threads, ~3 h) | predictions 21:45: [3.95, 4.45] t_H |
-| NM (Newton, mesh halved only) | to be started when cores free (HANDOFF) | not started at 21:50 | predictions 21:45: [4.60, 5.10] t_H |
+| NM (Newton, mesh halved only) | A-20261202-055650-2153618 | running (processors, 3 threads) | predictions 21:45: [4.60, 5.10] t_H |
 
 ## State of the conditions
 
@@ -85,7 +85,12 @@ draft (paths of N2, NB, ID2, P2p's slice, P2p's run, NP, NM, the readers and the
 Not yet: (a) has no leg of 0051 item 4 shown; (b) waits for RR2's quarter clause; (c) is not judged until P2p (and NP,
 NM) have run; (d) is not met on v0.10 (0.514).
 
-Failed criteria and predictions that stay on record: batch 56: the checker's N2 number ("below ~10 per cent";
+Measure mismatch found in batch 56 (periodic_threshold JOURNAL 21:57): the Newtonian controls were read with the axis
+separation (a2_crossing.py), the GR members with J (a2_invariant.py); on NB they differ by one snapshot (3.6 per cent of
+t). Every c of DERIVATION_C.md and the 31-36 per cent of N-P0 are to be restated in the J measure before (c) is judged.
+
+Failed criteria and predictions that stay on record: batch 56: my J clause of the NB check (J crossed one snapshot
+earlier); the checker's N2 number ("below ~10 per cent";
 measured 8.6-12.8, interpolated 12.5); batch 49: N-P0 (predicted [3.4, 4.2] t_H, measured (4.863, 5.041]); P2p (i)
 (56.8 predicted, 46.57 measured); SM3 (both numbers); the P0X addendum's 1.2-1.3 and the lower end 27 of "27-34 per
 cent" withdrawn; the S1L entry 1.06 of DERIVATION_C.md's table; batch 46: P0X; batch 44: R1's first-find clause, R2,

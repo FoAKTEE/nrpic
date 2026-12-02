@@ -20,8 +20,9 @@ last-result: batch 56 (21:34-~22:10 PST):
                of intermediate restart files thinnable by rule; nothing deleted.
 cards:       q0139 RR2, q0140 DL, q0144 P2p: all waiting (three chain entries; 0064 item 6: nothing new until two
              have ended; first to give up: RR2). RR1 done (1.05 card-hours, jobs 5995 and 6041).
-processors:  NP running (3 threads, ~3 h, to eta 7). NM to start when cores are free (HANDOFF). NB's own-reader check
-             still reading at 21:51 (A-20261202-053908-7d13e37; close it with nrpic-run finish).
+processors:  NP (A-20261202-054520-4963fc5) and NM (A-20261202-055650-2153618) running, 3 threads each, hours. My NB
+             check closed: separation measure as a2_crossing, but J inverts one snapshot earlier (J clause failed):
+             Newtonian controls (separation) and GR members (J) were read with different measures (journal 21:57).
 next:        1. P2p (q0144) when it runs: (ii') and the cap clause of 21:46; then NP, NM; then name or not the cause of
                 the GR spherical lateness, and only then judge (c).
              2. (a): DL (q0140) and the smooth-profile bracket pair; (b): RR2 (q0139) and the orchestrator's answer on

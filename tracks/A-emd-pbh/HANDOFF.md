@@ -31,15 +31,12 @@ continue it with `nrpic-queue add --label <x>-cont --cmd 'tracks/A-emd-pbh/thres
 
 - A-20261202-054520-4963fc5: NP (ID2's 128^3 particles on a 128^3 Fourier mesh), 3 threads, ~3 h from 21:45 PST, to
   eta 7.0; its reader a2_crossing.py runs inside -> NP/a2/a2.json, fig. Judge against [3.95, 4.45] t_H (refuted >= 4.60).
-- NM NOT started (cores were taken at the end of the session). Start it (prediction 21:45 already written):
-  `harness/bin/nrpic-run submit --kind scouting --gate G2 --launcher local --cores 3 --background --purpose "NM
-  (periodic_threshold JOURNAL 2026-12-01 21:45 PST): P0's 64^3 particles on a 256^3 Fourier mesh (mesh only)" -- env
-  OMP_NUM_THREADS=3 bash tracks/A-emd-pbh/periodic_threshold/scripts/res_newton.sh NM '$NRPIC_RUN_DIR'
-  /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/particles_track.nrp`.
-  Judge against [4.60, 5.10] t_H (refuted <= 4.45).
-- A-20261202-053908-7d13e37: my own crossing check of N2 (done: same bracket) and NB (was reading at 21:51, I/O-bound):
-  when it has ended, read NB_check.json and fig_NB_check.png against the 21:38 prediction (NB first separation <= 0 at
-  eta 6.4) and close it.
+- A-20261202-055650-2153618: NM (P0's 64^3 particles on a 256^3 Fourier mesh), 3 threads, started 21:57 PST, a few
+  hours; -> NM/a2/a2.json. Judge against [4.60, 5.10] t_H (refuted <= 4.45).
+- Done and closed: my own crossing check A-20261202-053908-7d13e37: N2 both measures (4.036, 4.193]; NB separation
+  (4.863, 5.041] but J one snapshot earlier (4.690, 4.863] (my J clause failed). OWED next (cheap, 1 core, minutes):
+  crossing_check.py on N-P0 (`.../A-20261201-125233-f505653/N-P0`, --box 20 --n 64) and N-q128, and on NP/NM when they
+  end, so that every Newtonian crossing is also stated in the J measure the GR readers use (journal 21:57).
 
 ## For the fresh reader asked for when N2 and P2p have both ended (draft; P2p has not run)
 
@@ -54,7 +51,7 @@ is named for the GR member and which half (particles, mesh/cap) carries it.
 
 ## Next, in order
 
-1. P2p, NP, NM as they end (predictions on record); then name or not the cause of the GR spherical lateness; only
+1. P2p, NP, NM as they end (predictions on record; read each Newtonian run in BOTH measures, sep and J); then name or not the cause of the GR spherical lateness; only
    then judge (c) (0061 item 7). If P2p is refuted, the first candidate is the root-level cap (test: deposit_ppc = 1 on
    P2p's data, after one of A's chains has ended).
 2. The orchestrator's answers (outbox b56-chains-b-disk): order of q0144/q0139; whether P0L6 needs a v0.10 rerun for (b).
