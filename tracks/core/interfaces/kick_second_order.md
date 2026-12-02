@@ -3,9 +3,12 @@
 Source item kick-order2 of core (batch 56, 2026-12-01; decisions 0064 item 2(d) and 0065
 items 2 and 3). Branch `core/kick-order2`. Reference: `python/nrpic/sf_kick2.py`; scripts
 and inputs: `tracks/core/analysis/kick_order2/`; predictions and outcomes, the failed ones
-included: `tracks/core/JOURNAL-kick-order2.md`, entries 0 to 13. Source of the option of
-section 8: `athenak/src/scalar_field/scalar_field_kick2.cpp` (new) with three one-line
-hooks; executables and READY: `scratch/core/exe/core_kick-order2/`. Every number below
+included: `tracks/core/JOURNAL-kick-order2.md`, entries 0 to 13 (round 1, batch 56) and 14
+to 21 (round 2, batch 59: the cases left untested, the remainder of section 8.7, the card
+check). Source of the option of section 8: `athenak/src/scalar_field/scalar_field_kick2.cpp`
+(new) with three one-line hooks; executables and READY: `scratch/core/exe/core_kick-order2b/`
+(round 2, built on release core-v0.12; the round-1 directory `core_kick-order2/` stays).
+Release file of the candidate: `tracks/core/RELEASE-v0.13.md` (not released). Every number below
 carries the id of a registered run; figures are in `analysis/kick_order2/fig/` and were
 looked at.
 
