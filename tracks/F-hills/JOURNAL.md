@@ -2105,3 +2105,19 @@ t_ref, 0 card-hours; (d) the pair alone at m/24 to 80 M, 13-18 card-hours, the p
 every fate claim. Order chosen: (c) on processors, then (d) as the first card entry after a
 processor smoke test of its deck; no passage before (d)'s outcome. Not entered this session (no
 deck yet; the text is for the orchestrator first).
+
+### Close of batch 56 (22:00 PST)
+
+- Established: the pair alone at m/12 departs from m/16 by most of the passage's phase split
+  (F-20261202-053757-ad526bd): m/12 not admissible for the pair past about 50 M (0059 item 3(c));
+  1PN cannot decide between meshes (F-20261202-054247-1cf066a); disk listed
+  (F-20261202-053707-be52f71, DISK.md); PHASE_PLAN.md and PLAN section 7 (what G2 lacks) written.
+- Failed predictions: P56-1, P56-2, P56-4; D56-3 (first clause).
+- Stage: G2 quick verify (no rerun, no checksums) FAIL only because q0129 is still running
+  (VERIFY_RESULTS.md); G0 and G1 signed, not touched.
+- Outbox: b56-m12-not-admissible-phase-plan (request), b56-disk-thinning-list (info); seven inbox
+  messages acknowledged.
+- Card-hours used by this session's new runs: 0 (no entry made). q0129 ran 6.68 card-hours so far
+  (jobs 5998-6043, entered in batch 46).
+- Running at the end: q0129 chain (job 6050 pending), output scratch/F-hills/F-20261201-132855-a0e2e04/.
+  No local run writes into the worktree.

@@ -1,0 +1,334 @@
+{
+  "track": "F-hills",
+  "gate": "G2",
+  "commit": "7ab09304ab1d31eb50f9f2f1b1711c78d47c744e",
+  "verified_utc": "2026-12-02T05:50:27Z",
+  "export": "/data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-7ab0930-20261202T054909Z",
+  "result": "FAIL",
+  "checks": [
+    {
+      "check": "clean",
+      "status": "PASS",
+      "message": "worktree clean (outside the stage directory being assembled)",
+      "detail": null
+    },
+    {
+      "check": "sync",
+      "status": "PASS",
+      "message": "main is merged into the branch",
+      "detail": null
+    },
+    {
+      "check": "export",
+      "status": "PASS",
+      "message": "clean export of 7ab09304ab1d (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-7ab0930-20261202T054909Z/tree",
+      "detail": null
+    },
+    {
+      "check": "size",
+      "status": "PASS",
+      "message": "no committed file of the track above 5 MB",
+      "detail": null
+    },
+    {
+      "check": "note",
+      "status": "PASS",
+      "message": "tracks/<ID>/note/main.tex present",
+      "detail": null
+    },
+    {
+      "check": "package",
+      "status": "WARN",
+      "message": "stage/G2/ lacks EVIDENCE.md, OPEN.md (decision 0012; STAGE_REPORT.md comes from `report`); scoping text: novelty/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016)",
+      "detail": null
+    },
+    {
+      "check": "note-pdf",
+      "status": "PASS",
+      "message": "note/main.pdf committed after the last .tex change",
+      "detail": null
+    },
+    {
+      "check": "style",
+      "status": "PASS",
+      "message": "2 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py)",
+      "detail": null
+    },
+    {
+      "check": "fig-script",
+      "status": "PASS",
+      "message": "15 figures, each with its script",
+      "detail": null
+    },
+    {
+      "check": "min-figs",
+      "status": "PASS",
+      "message": "3 schematics and 12 data figures (brief 13.4 asks at least 1 and 5 at G2)",
+      "detail": null
+    },
+    {
+      "check": "runs",
+      "status": "FAIL",
+      "message": "1 of 298 runs have problems",
+      "detail": {
+        "F-20261201-132855-a0e2e04": [
+          "status is submitted: not finished (nrpic-run finish)"
+        ]
+      }
+    },
+    {
+      "check": "run-notes",
+      "status": "WARN",
+      "message": "78 runs read with defaults or not fully re-verifiable (nrpic-run lint)",
+      "detail": {
+        "F-hills-20261115-045124-ae6bca8": [
+          "output directory read from a field other than outputs.dir",
+          "no gate",
+          "input tracks/F-hills/novelty/scripts/scale_estimate.py changed since the run (sha256 differs)",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-045332-ae6bca8": [
+          "output directory read from a field other than outputs.dir",
+          "no gate",
+          "input tracks/F-hills/novelty/scripts/scale_estimate.py changed since the run (sha256 differs)",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-045407-bf52f4e": [
+          "output directory read from a field other than outputs.dir",
+          "no gate",
+          "input tracks/F-hills/novelty/scripts/scale_estimate.py changed since the run (sha256 differs)",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-045410-bf52f4e": [
+          "output directory read from a field other than outputs.dir",
+          "no gate",
+          "input tracks/F-hills/novelty/scripts/compute_estimate.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-045435-f62d553": [
+          "output directory read from a field other than outputs.dir",
+          "no gate",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-045438-f62d553": [
+          "output directory read from a field other than outputs.dir",
+          "no gate",
+          "input tracks/F-hills/novelty/scripts/compute_estimate.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-045918-e7d0a66": [
+          "output directory read from a field other than outputs.dir",
+          "no gate"
+        ],
+        "F-hills-20261115-125858-0232c4c": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/geodesic_binary/tests/t1_metric_checks.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-125915-9518508": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/geodesic_binary/tests/t1_metric_checks.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-125918-9518508": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130007-80eb1b9": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130058-00c6bf4": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/geodesic_binary/tests/t3_time_dilation.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130124-76059c5": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130237-cbfaf6b": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_coplanar.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_general.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130239-cbfaf6b": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_coplanar.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_general.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130253-6fc800e": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_coplanar.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_general.py changed since the run (sha256 differs)",
+          "input /data/haiyangw/nrpic/wt/F-hills/tracks/F-hills/newton3/tests/test_hills3.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130319-7f2c45b": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/geodesic_binary/scan.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130342-0471114": [
+          "no gate",
+          "input tracks/F-hills/three_punctures/scripts/newton_start.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130405-ce17dcf": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/geodesic_binary/scan.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130630-c1d003c": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_coplanar.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_general.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130724-982aba0": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/geodesic_binary/examples.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130755-982aba0": [
+          "no gate",
+          "input tracks/F-hills/three_punctures/scripts/newton_start.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-130922-634fb86": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/geodesic_binary/scan.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131109-634fb86": [
+          "no gate",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131348-634fb86": [
+          "no gate",
+          "input tracks/F-hills/three_punctures/scripts/mesh_count_b.py changed since the run (sha256 differs)",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131605-634fb86": [
+          "no gate",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131754-907e5fe": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/convergence.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_coplanar.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_general.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131801-907e5fe": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/convergence.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_coplanar.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_general.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131832-907e5fe": [
+          "no gate",
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131851-907e5fe": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/convergence.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_coplanar.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_general.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131853-907e5fe": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/convergence.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_coplanar.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_general.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131933-907e5fe": [
+          "no gate",
+          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-131944-360a12e": [
+          "no gate",
+          "input tracks/F-hills/geodesic_binary/hrna.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/geodesic_binary/scan.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-132019-bfe00a9": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/convergence.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_coplanar.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/scan_general.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-132156-efddfc0": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-132159-efddfc0": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-132220-efddfc0": [
+          "no gate",
+          "input tracks/F-hills/three_punctures/scripts/plan_numbers.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-132240-42345c2": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)"
+        ],
+        "F-hills-20261115-132430-7d0c6dd": [
+          "no gate"
+        ],
+        "F-hills-20261115-132433-7d0c6dd": [
+          "input tracks/F-hills/newton3/hills3/threebody.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/analyze.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/compare_full.py changed since the run (sha256 differs)",
+          "input tracks/F-hills/newton3/scripts/runlib.py changed since the run (sha256 differs)"
+        ]
+      }
+    },
+    {
+      "check": "checksums",
+      "status": "WARN",
+      "message": "output checksums not re-verified (--no-checksums)",
+      "detail": null
+    },
+    {
+      "check": "status",
+      "status": "PASS",
+      "message": "STATUS.md has 45 lines",
+      "detail": null
+    },
+    {
+      "check": "rerun",
+      "status": "WARN",
+      "message": "re-run skipped (--no-rerun)",
+      "detail": null
+    }
+  ]
+}

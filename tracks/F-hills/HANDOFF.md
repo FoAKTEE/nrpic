@@ -1,81 +1,90 @@
 # HANDOFF of F-hills
 
-State in three lines (2026-12-01, end of the batch-46 lead session):
-- G0 and G1 SIGNED. G2 is open and cannot pass with a verified passage at D = 1.23: the m/12
-  member (C + C2) ends in a different fate from the m/16 member (A + A2). Orch is asked what G2's
-  passage item is judged on (outbox `b46-g2-passage-fates-differ-between-meshes`).
-- Queued: q0129 F-B12-to140 (pair alone at m/12 to 140 M, prediction P46): is m/12 admissible?
+State in three lines (2026-12-01 22:00 PST, end of the batch-56 lead session):
+- G0 and G1 SIGNED. G2 open: the m/12 mesh is not admissible for the pair (its pair ALONE splits from
+  m/16 by most of the passage's phase), m/16's own error is unknown, the fate at D = 1.23 is verified
+  on no mesh (ruling 0059 item 3(a)). The plan for the phase error is `stage/G2/PHASE_PLAN.md`.
+- Running: q0129 (pair alone at m/12 to 140 M), read to 105 M; finish and judge it when it ends.
 
 Owner F-hills, branch `track/F-hills`, worktree `/data/haiyangw/nrpic/wt/F-hills`. Start every
 session with `cd /data/haiyangw/nrpic/wt/F-hills && git merge --no-edit main`, then
 `harness/bin/nrpic-ctx inbox`, then `test -e /data/haiyangw/nrpic/locks/PAUSE`.
 
-## Check first: q0129 (card, priority 2)
+## Check first: q0129 (card chain, priority 2)
 
-`harness/bin/nrpic-queue show q0129`. A chain (`--launcher chain --gpu-hours 12`) of R12's deck
-`binary_conv/inputs/bin_m12.athinput time/tlim=140 output4/dt=1.5
-nrpic_resume=scratch/F-hills/F-20261121-153707-1eaa5d4/rst/hills.00006.rst` with the wrapper
-`binary_conv/scripts/athena_resume_bc.sh` (real executable bc-ak05-gpu, the core-v0.5 card build of
-R12, C, C2, B, B2: one build within the comparison). Dispatched at 05:28 PST: run F-20261201-132855-a0e2e04, Slurm job 5998 (pending at 05:40); output in scratch/F-hills/F-20261201-132855-a0e2e04/.
-When it ends: `harness/bin/nrpic-run finish <run id>`; add it to `b11_cards.py` RUNS and CHAIN
-(`"B12": ["R12", "<key>"]`) and read it with a copy of `b46_two_res.py`'s `pair_alone`; judge
-P46-1..3 (JOURNAL batch 46). If P46-1 is refuted (the m/12 pair merges by itself), m/12 is not an
-admissible mesh, as m/8 was not, and G2's two-mesh item has one member.
+`harness/bin/nrpic-queue show q0129`; `bash scripts/submit_chain.sh --status
+/data/haiyangw/nrpic/scratch/F-hills/F-20261201-132855-a0e2e04`. Run F-20261201-132855-a0e2e04
+(label F-B12-to140): R12's deck `binary_conv/inputs/bin_m12.athinput` continued from R12's restart 6
+(21.06 M) to tlim 140 with the core-v0.5 card build bc-ak05-gpu (wrapper
+`binary_conv/scripts/athena_resume_bc.sh`). At 21:30 PST: 8 segments COMPLETED (jobs 5998-6043, 6.68
+card-hours, 10.5-10.7 M each), stopped at 105.18 M, job 6050 pending; about 3-4 more segments.
+When chain/STATUS is DONE:
+1. `harness/bin/nrpic-run finish F-20261201-132855-a0e2e04` (checksums of about 0.29 TiB: run it in
+   the background at low priority).
+2. Rerun `stage/review_wave3/b56_pair_alone.py` registered (it joins R12 + B12 itself; one core).
+3. Judge in JOURNAL: P46-1 (no common surface to 140 M), P46-2's second clause (separation at 130 M
+   4.5-5.0 M; the m/12 orbit was already 5.74 M at 105 M, so it will likely fail), P46-3 (cost 8-11
+   card-hours), D56-3's 140-M clause (0.35-0.40 TB; likely fails low, about 0.32 TB).
+4. Add the run to `binary_conv/README.md`.
 
-## What batch 46 established (JOURNAL batch 46; figures read)
+## What batch 56 established (JOURNAL batch 56; every figure read)
 
-- C2 to 200 M (F-20261126-131751-89eaff8, closed; 8.10 card-hours): at m/12 the members merge with
-  each other at 137.75 M (area mass 0.2445, grid 16/8), M captures nothing, the merged pair is
-  bound to M at 5.9-10.3 M. Reader `stage/review_wave3/b46_two_res.py` (F-20261201-124822-9949682).
-- Newtonian phase map (F-20261201-124414-d5e5447, `b46_newton_phase.py`): fate constant within
-  +-15 deg of the deck's phase; the meshes' pair phases differ by 47-94 deg at 80-120 M.
-- Finder grid (0057 item 3; F-20261201-124133-a982379, figure F-20261201-132708-494b444,
-  `b46_finder_grid.py`): every mass of this track is on puncture_setup's grid ntheta 16, lmax 8;
-  the grid (32, 16) gives +1.7e-4 to +1.9e-4 relative at 110 M (M, m1, m2). NOT DONE: the 200-M
-  cases (A2 remnant, C2 merged pair; prediction G46-2). Rerun F-20261201-130045-178e763 failed:
-  one case got an outside SIGTERM (about 85 GB resident per case on a loaded machine), the next
-  was stopped by the lead at the session's end. Command for the next session (6 threads, about
-  8-12 min per case when the disk is quiet): `harness/bin/nrpic-run submit --kind scouting --gate
-  G2 --launcher local --cores 6 --purpose ... -- python3 tracks/F-hills/stage/review_wave3/
-  b46_finder_grid.py --out '$NRPIC_RUN_DIR' --threads 6 --cases A2@200:G,A2@200:F,C2@200:G,C2@200:F
-  --prior /data/haiyangw/nrpic/scratch/F-hills/F-20261201-124133-a982379/b46_finder_grid.json`
-  (check `free -g` first: at least 100 GB available).
-- Pair phase (F-20261201-130203-a828483, `b46_pair_phase.py`, PP46 met): the meshes agree on
-  the pair to about 1 deg until 40 M; the difference grows through the pair's pericentre near 75 M.
-- Clump alone: design draft `clump_alone/DESIGN.md` (core's y_c = 0.819 cluster, 1600 cluster
-  masses = 200 M_BH, about 0.7 card-hours at M/2) [JUDGEMENT]; no deck yet.
+- P56 (F-20261202-053757-ad526bd): pair alone m/12 minus m/16: +0.34, +1.40, -6.1, -34.8, -56.0
+  deg at 20, 40, 60, 80, 100 M; passage -4.9, -46.8, -71.4 deg at 60, 80, 100 M. m/12 first minimum
+  3.91 M at 53 M (m/16 3.12 M at 74 M). P56-1, P56-2 refuted; m/12 not admissible past about 50 M.
+- P56-4 (F-20261202-054247-1cf066a, `b56_eih_pair.py`): Newton/EIH pair alone from the deck spreads
+  from a 3.79-M minimum to an unbound pair depending on the reading of the momenta: refuted; 1PN
+  cannot decide between the meshes.
+- D56 (F-20261202-053707-be52f71, `b56_disk.py`): `tracks/F-hills/DISK.md`: 2.42 TiB total, 1.90
+  TiB of intermediate restart files of ended chains; named files listed; nothing deleted.
+- `stage/G2/PHASE_PLAN.md`: options (a) later start 41-50 card-hours, (b) wider pair above 120, (c)
+  measured state as the control against Newton/EIH continued from each run, 0 card-hours, (d) pair
+  alone at m/24 to 80 M, 13-18 card-hours. Order: (c), then (d), no passage before (d).
+- `stage/G2/PLAN.md` section 7: what G2 lacks, item by item, with card-hours.
+- Outbox: `b56-m12-not-admissible-phase-plan` (request to orch: (i) m/24 pair alone before the clump
+  items? (ii) a gauge leg of the pair alone in place of C2's?), `b56-disk-thinning-list` (info).
+
+## Next, in order
+
+1. q0129 as above.
+2. PHASE_PLAN (c) on processors: write the prediction first; a new reader that takes the three
+   trackers' positions and coordinate velocities of A + A2 (m/16) and C + C2 (m/12) at t_ref = 40,
+   60, 80 M, continues Newton (`newton3`) and EIH (`eih/eih.py`, readings velocity and canonical)
+   to 200 M and classifies (proxies of `b46_newton_phase.py`); compare with each run's fate.
+3. PHASE_PLAN (d) after orch's answer: deck `binary_conv/inputs/bin_m24.athinput` (= bin_m12 with
+   one more refinement level, members at m/24, restart files every 5 M), processor smoke test at
+   t = 0 (MeshBlocks below 3000, memory), prediction, then `nrpic-queue add` at priority 5 (a chain
+   above four card-hours, 0064 item 6; at most two chains of this owner) with the build bc-ak05-gpu.
+4. Clump alone (PLAN 4.4; `clump_alone/DESIGN.md`): deck, smoke test, prediction, 2-4 card-hours.
+5. Finder grid at 200 M (G46-2): `b46_finder_grid.py --cases A2@200:G,A2@200:F,C2@200:G,C2@200:F
+   --prior .../F-20261201-124133-a982379/b46_finder_grid.json`, 6 threads, on a quiet machine
+   (check `free -g`: at least 100 GB available; 85 GB resident per case).
 
 ## Runs of this owner
 
 | | run id | state | read by |
 |---|---|---|---|
-| A + A2 (P1b m/16, 0-200 M) | F-20261121-203144-b2cf16b + F-20261124-210400-902c650 | closed, G1 | b46_two_res, b34_horizons, b11_passage |
-| C + C2 (P1b m/12, 0-200 M) | F-20261121-203247-961801d + F-20261126-131751-89eaff8 | closed `completed` in batch 46 (502 files, 17.47 card-hours over 37 jobs) | b46_two_res |
-| B2 (pair alone m/16 to 140 M) | F-20261126-052133-10f9a5f | closed; read first in batch 46 | b46_two_res |
-| pair alone m/12 to 140 M | q0129 = F-20261201-132855-a0e2e04 (job 5998) | submitted, pending | P46 |
-
-## Restart files (decisions 0048 item 8, 0053 item 3: nothing deleted)
-
-A2 (0.8 TB), C2 (608 GB, 138 files, newest hills.00144.rst at 200 M). The one-cycle finder tests
-now write 6 MB per case (outputs 2-6 turned into 2D slices on the command line).
+| A + A2 (P1b m/16, 0-200 M) | F-20261121-203144-b2cf16b + F-20261124-210400-902c650 | closed, G1 | b46_two_res, b56_pair_alone |
+| C + C2 (P1b m/12, 0-200 M) | F-20261121-203247-961801d + F-20261126-131751-89eaff8 | closed | b46_two_res, b56_pair_alone |
+| R16n + B + B2 (pair alone m/16, 0-140 M) | F-20261121-130351-04074e1, -203156-03efdd3, F-20261126-052133-10f9a5f | closed | b56_pair_alone, b56_eih_pair |
+| R12 + B12 (pair alone m/12) | F-20261121-153707-1eaa5d4 + F-20261201-132855-a0e2e04 (q0129) | B12 RUNNING | b56_pair_alone |
 
 ## Packages and their state
 
 | package | state | what remains |
 |---|---|---|
 | stage/G1 | SIGNED (0053) | nothing; do not regenerate STAGE_REPORT |
-| stage/G2 | PLAN.md (section 6 = batch 46), CHECKLIST.md collected and partly filled | orch's ruling; q0129; gauge leg; clump alone and first clump passage (no deck yet); note v3; verifier; EVIDENCE/OPEN/STAGE_REPORT |
-| note | v2.1 | v3 with the two meshes of the passage |
-| binary_conv | README state of batch 46 | add q0129's run when it ends |
+| stage/G2 | PLAN.md (section 7), PHASE_PLAN.md, CHECKLIST.md (C2 updated, C7 FAIL), VERIFY_RESULTS (quick: FAIL only for q0129 still running) | items of PLAN section 7; EVIDENCE/OPEN/STAGE_REPORT; verifier |
+| note | v2.1 | v3 after the mesh question is settled |
+| DISK.md | written batch 56 | update when q0129 ends |
 
 ## Traps
 
-- `continue_chain.sh --reopen` wrote A2's reason text into C2's record ("ended at 186.0 M"); fixed
-  in batch 46 (reason names the restart file; `CONTINUE_REASON=...` overrides). C2's record stays.
-- A 20-M running mean of the pair's separation is not an orbit average: the pair's period is 140 M.
-- The finder's status column 7 (area mass) and the summary's column 3 (mass) differ by 2.1e-7
-  after polishing; F42 quoted the summary column. Asked of core.
-- History rows off the 0.5-M schedule are final outputs of segments cut by the wall clock.
-- `fastflow/<new parameter>` on the command line of a core-v0.5 restart is FATAL; `-i <file>` works.
+- The b56 pair-phase figure's top panel shows the passage after the members merge (137.75 M): a
+  meaningless phase there; use the JSON numbers before 130 M.
+- du's MiB vs decimal bytes: DISK.md states GiB (2^30); the orchestrator's 796 and 608 GB are GiB.
+- `continue_chain.sh --reopen` writes a reason text; `CONTINUE_REASON=...` overrides (batch 46).
+- A 20-M running mean of the pair's separation is not an orbit average (period about 120-140 M).
 - Status files hold repeated rows after restarts; readers keep the last row per time.
+- `fastflow/<new parameter>` on the command line of a core-v0.5 restart is FATAL; `-i <file>` works.
 - Never kill by pattern; `scancel`, `scripts/submit_chain.sh --stop <rundir>`, numeric PIDs.
