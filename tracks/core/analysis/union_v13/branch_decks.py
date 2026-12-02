@@ -23,7 +23,7 @@ import time
 EXE = "/data/haiyangw/nrpic/scratch/core/exe"
 CASES = {
     "a": ("core_tracks-acf", "deposit_cap_spread.athinput",
-          ["particles/particle_file=blob.nrp"]),
+          ["particles/particle_file=" + EXE + "/core_tracks-acf/examples/blob.nrp"]),
     "b": ("core_defects", "f8l32_s0.1.athinput",
           ["time/tlim=1.0", "scalar_field/noise_mode_file=modes_flat_s0.1_n64.txt",
            "scalar_field/table_file=flat_table.txt"]),
