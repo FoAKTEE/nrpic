@@ -19,9 +19,8 @@ A12 (R1-R4), A13; `DISK.md` (batch 71 section).
 | What | How it is read |
 |---|---|
 | q0127 M8 (chain, v0.9, run B-20261201-143118-79d4c7a): segment 16 (job 6108) running at t = 20.5 of 21.916; MAX_SEGMENTS 20; every restart file kept (started before v0.12); 803 GiB, about 860 GiB at its end | when chain/STATUS is DONE: `harness/bin/nrpic-run finish B-20261201-143118-79d4c7a` (start it first: hashing 0.86 TB takes long); K1-K3 (population/JOURNAL.md 2026-11-27 19:02; K2 at integer t only), G3-2 (2026-12-01 04:39), G3-5 with `g3/step2/scripts/mr_members.py` (add M8) |
-| `nrpic-run finish B-20261202-173156-90320c8` (A2) | started in the background by this session; if its manifest still says submitted, run it again from the worktree (it is idempotent through the checksum cache) |
 
-No local run of this owner is left writing into the worktree.
+A2 (q0157) and q0158 are closed (0.8403 and 0.4286 card-h). No local run of this owner is left writing into the worktree.
 
 ## Decisions pending (outbox 20261202T232823Z to orch)
 
