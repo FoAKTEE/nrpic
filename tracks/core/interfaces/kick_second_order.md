@@ -52,10 +52,12 @@ but zero falls to 0.1 to 2 per cent while the modes |n| <= 4 enter and to 6 to 1
 cent once the modes |n| = 8 are in (with the modes |n| <= 4 alone 0.4 to 0.6 per cent stay:
 the remainder belongs to the modes above four per box on 32 cells); the scalar kicks' residual
 falls to the slice's part within 0.2 per cent. The box mean of M_a cannot be cancelled by
-any correction on a torus and stays, 9 per cent of the rms, falling as a^-3. First-order
+any correction on a torus and stays, 5 to 9 per cent of the uncorrected rms while the
+modes enter, falling as a^-3 afterwards. First-order
 fields change by 1e-10, the second-order transverse-traceless field by 1e-4 (rounding),
 second-order scalar fields by factors of 4 to 13 (tensor-induced K and chi) and by 4 to
-46 per cent (the scalar sector's own second-order phi). Cost 6 per cent on a processor.
+46 per cent (the scalar sector's own second-order phi). Cost 6 to 8 per cent on a
+processor; the card build is compiled and not run.
 What a non-linear tensor result can claim: section 8.6.
 
 (d) The transverse-traceless part of gt_ij in geodesic slicing is gauge dependent at
