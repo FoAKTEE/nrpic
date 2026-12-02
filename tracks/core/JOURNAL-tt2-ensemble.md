@@ -423,3 +423,41 @@ dependence on the amplitude. TEST (prediction now): the same pair at `noise_mode
 = +0.1, -0.1. If (a): the fourth order falls by 100 relative to the second, d <= 1e-3 at
 every dump from t = 0.4 to 2.0 (the even field is then 1e-7 a mode, far above rounding).
 If (b): d stays at 3e-2 to 7e-2. Refuted as (a) by any d above 5e-3.
+
+## Entry 7 (11:06): R5's diagnosis held; a claim of entry 1 is WRONG (orbit invariance)
+
+R5 diagnosis (run core-20261202-185046-32c4a8a): the emission sum with the mode
+functions of one classical realisation gives 29.06 (shell 1), 30.06, 30.09, 32.35 against
+the reference's 28.78, 29.96, 30.22, 32.77: within 1.3 per cent, predicted within 15 and
+20. HELD: the difference-frequency kernel of a classical realisation is named as the
+cause of the factor 3 between R5 and the quantum emission integral.
+
+A WRONG CLAIM OF MINE, found by the example (run core-20261202-185813-9aa4a27; a first
+run of it, -185801-635c3d3, failed on its import path): with one wave vector per lattice
+orbit the shell-1 mean at t = 0.98 is 2.5430e-26, with the hemisphere 2.5501e-26
+(cf58ab3). Entry 1 (1.4) says tr m_q depends on the orbit alone. It does not: in the
+stored hemisphere run the three axes of shell 1 give 2.0237e-27, 2.0298e-27, 2.0344e-27
+per wave vector, and the spread within an orbit is 0.5 to 0.7 per cent on every shell.
+What I think breaks the lattice symmetry [JUDGEMENT, to be tested]: the code attaches ONE
+complex draw to a pair +-k, with the complex mode function T_k on the wave vector of the
+hemisphere (n_x > 0, ...) and its conjugate on the other, f = a T_k(t) exp(i k.x) + c.c.
+While T_k rotates in phase (before the mode freezes) this is a wave TRAVELLING towards
++k: every mode of a realisation travels into the same hemisphere. Parity leaves each
+|X_q|^2 unchanged (X_-q = conj X_q), but a permutation of the axes maps half of the
+hemisphere into the other one, and the image is not a member of the ensemble. Frozen
+modes (constant phase) are symmetric, so the kick decks, which inject at horizon
+crossing, break it at the half per cent level; a deck with sub-horizon modes on its
+slice (F6) should break it strongly.
+TEST (prediction now): the 16-cell case of the unit tests (nmax2 = 9, 12 steps) with the
+mode functions of the mode file made REAL (imaginary parts of R and dR/dtau dropped: the
+phase of every mode function is then constant up to the real linear system's own
+evolution, a standing wave). If the diagnosis is right the spread of tr m_q within every
+orbit falls from 6e-3 to below 1e-9. If it stays at 1e-3 or more, the asymmetry is in my
+pair sum (a bug) and every mean of this session is in doubt by that much. Second
+prediction: on the F6 deck (32 cells, window at 12) the three axes of shell 1 differ by
+more than 5 per cent at t = 1 (the reading of the pair gave a three-axis mean of
+2.55e-8 at t = 2.02 against 2.37e-8 for (1,0,0) alone at t = 2.00).
+Consequences if it holds: `which = "orbit"` is an approximation (its error to be measured
+from the stored hemisphere runs), R4 and R5 are statements about the orbit
+representatives, and the F6 form as the code initialises it is not the isotropic vacuum:
+to be told to Track E and the orchestrator.
