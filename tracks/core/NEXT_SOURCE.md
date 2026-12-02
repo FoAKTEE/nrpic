@@ -308,3 +308,44 @@ section 2 on the branch; exercised by Track E's check, CHECK.md item (3c): the t
 byte-identical to the run with the kick, the mesh against E's no-kick reference within
 1.5e-6); the scalar sector has `noise_kick_pi`, `noise_kick_k`, `noise_kick_a`. Available
 to tracks with core-v0.11.
+
+## Added in batch 52 (2026-12-01, core lead): Track A's root-face steps of capped clouds
+
+14. **A continuous spread of capped clouds onto finer leaf cells** (Track A, outbox
+    b49-deposit-steps-at-root-faces and its follow-up; batch 52 runs
+    core-20261201-211734-fc546cb, -212149-463cdb6, and DS6). Where the leaf is finer than the
+    level cap, `NrpicDepositSources` (nrpic.cpp 1054-1072) gives every leaf cell of a lattice
+    cell the same density (order zero), so the deposited density has steps of the size
+    |d rho/dx| h_cap at every lattice face of the cap: 2.4 and 4.7 per cent at A's root faces
+    unfiltered, 1.1 and 2.0 after two binomial passes with compensation. With
+    `deposit_fine_shape` the step falls to 0.92 and 0.39 of it (CIC) or 0.64 and 0.17 (TSC):
+    the per-lattice-cell shift of the linear cloud and the linear-in-cell weight of the
+    quadratic one keep a jump at lattice faces. Not a defect against the documented design
+    (nrpic.cpp 768-772), but a first-order bias of the cap spacing in every capped deposit.
+    Wanted: a spread that is conservative per lattice cell (the leaf cells of a lattice cell
+    sum to its weight, as now) and continuous across lattice faces for a smooth particle
+    distribution, e.g. the leaf-cell integrals of the cloud's assignment function of the
+    cap's spacing evaluated on the leaf lattice (the B-spline of degree nb-1 integrated over
+    each leaf cell), with the lattice-cell sums restored by a correction that vanishes for a
+    smooth distribution to second order. Test: `analysis/b52/deposit_step.py` on A's deck
+    and P0 data: unfiltered rho_c jumps at +-0.3125 and +-0.625 at most 1/10 of D1's (0.24 and
+    0.47 per cent), sums of E sqrt(gamma) dV equal to the particle sums to 1e-12, a uniform
+    lattice stays uniform to 1e-12, and the bytes of the release with the option absent.
+    Until then a track lowers the cap's spacing by more particles per cell or a smaller
+    `deposit_ppc` (DS6), or reads profiles only at scales above the cap's spacing.
+
+## Added in batch 58 (2026-12-02, core lead): Track C's question on the finder's expansion on rough slices
+
+15. **A smoothed expansion for the horizon finder on rough slices** (Track C, outbox
+    20261202T061631Z item 4; numbers are C's, not rerun by core). On the collapsed-cluster
+    slices of mesh A at 340 M the round coordinate sphere r = 1.3016 M has area 46.230 at lmax
+    16 and 46.245 at lmax 32 (3e-4) but mean expansion -0.028 against -0.061
+    (C-20261201-125625-4f54979, -130613-5c0c582); that is what moves the horizon mass from 0.977
+    to 1.0006 between lmax 16 and 32 there, while on vacuum M/16 punctures the mass moves by
+    about 1e-3 (C-20261202-055700-272d9c8). Candidate: a smoothing of H on the surface (or of
+    the metric derivatives at the surface points) before the flow, as an option of
+    `<fastflow>`. Test to pass: the vacuum masses of C's FV unchanged to 1e-4 at lmax 8 to 32;
+    the cluster mass of mesh A at lmax 16 moved toward its lmax 32 value; a slice with a known
+    horizon (a static cluster around a black hole of known mass) as the reference that decides
+    whether smoothing converges or only hides the roughness. Bytes of the release with the
+    option absent. Not started.

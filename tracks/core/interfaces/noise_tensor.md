@@ -152,6 +152,15 @@ A mode function is defined up to a constant phase per shell; two mode files agre
 The scalar records (`.sf.hst`, `.sf.con.hst`, `.modes`, dumps without `dump_tensor`)
 keep their layout.
 
+The sign of `eps2` in the `.tmodes` header (added 2026-12-02 at Track E's request, inbox 52):
+it is eps2 = -d ln eps1/dN, the convention of the scalar sources' background
+(`ScalarField::NoiseBackground` in `scalar_field_noise.cpp`: eps2 = 6 + 2 V'/(H Pi_b) -
+2 eps1; with several fields, core-v0.12, the same with sum_I V_I' Pi_I and sum_I Pi_I^2 in
+`scalar_field_multi.cpp`), printed from the background of the stage, not +d ln eps1/dN. A reader who rebuilds S_h from the header with the
+other sign gets a wrong source (Track E's G2T verifier did: 2.2e-4 instead of 9.0e-16
+against the record; run E-20261201-212203-22d634c). Harmless for the code, a trap for a
+reader.
+
 ## 6. Extraction (`python/nrpic/sf_tensor.py`)
 
 - `dump_tensors(dump)`: (gt_ij - delta_ij, At_ij) of a dump with `dump_metric = true`.

@@ -1,0 +1,25 @@
+{
+ "name": "57 (2026-12-02, the test that decides core-v0.12)",
+ "what": "core's lead runs the test that decides the held release core-v0.12 and releases it if the rule allows, then adds a retention option for the restart files of chains; then the release clerk",
+ "note": "Rulings: coord/DECISIONS/0063 to 0067 (0067 is new: read it first). Release core-v0.12 (several scalar fields, the lean dump; candidate branch core/multi-field, source commit 1bf92df8) is HELD FOR RULING on clause K3c of its card check; decision 0067 item 2 says what decides it and by which rule, fixed before the run. Another session of core works in slot 7 on branch core/kick-order2: do not touch it. Sessions do not publish artifacts. Disk: /data has 6.0 TB free; delete nothing that exists. Prediction before every run; figures made by registered scripts and looked at; every number with its run id; at most 6 cores.",
+ "stages": [
+  [
+   0
+  ],
+  [
+   1
+  ]
+ ],
+ "items": [
+  {
+   "type": "core-task",
+   "key": "release-v012b",
+   "fable": false,
+   "task": "Round for core's lead (about ninety minutes). The release clerk follows this session. (1) The deciding test of decision 0067 item 2: write your prediction first (the orchestrator's is in the decision); one processor run of the card case of clause K3c changed only at rounding (the step changed by one part in 1e12, as test KP did for core-v0.11), to the card's dump time, registered; compare per shell with your processor run core-20261202-054234-383dbc3 and with the card run, registered, figure looked at (the three differences against |n| on one plot). Judge by the rule of the decision, items (a) and (b), exactly as written. (2) If (a): record clause K3c as failed as written and restate it, dated, the earlier wording kept; then the release steps you held: the merge of origin/core/multi-field into core/nrpic, the build, the byte regression against .work/build_cpu_v11 (75 items), the branch's tests and the quick tests; RELEASE-v0.12.md final in the form of RELEASE-v0.11.md (first line: release, source commit, REGRESSION PASS, CARD CHECK PASS with the clause that failed as written named; no words NOT RELEASED or HELD FOR RULING); the changelog section core-v0.12; the interface texts for the clerk (multi_field.md with the sentence that a new key must be in the deck on a fresh start; noise_tensor.md with the sentence on the sign of eps2 in the .tmodes header; rng.md section 6.2); the executables in the NEW directory scratch/core/exe/core_nrpic_v12/ with COMMIT, SHA256SUMS and READY. If (b): keep HELD FOR RULING with the numbers, say so first in your report, and stop the release there. (3) Then, in either case, decision 0067 item 3(a): the retention option KEEP_RST (and KEEP_RST_LIST) of scripts/submit_chain.sh as the decision words it, with fake-Slurm tests (absent: every file kept, the script's behaviour unchanged; with it: the newest n kept, the listed ones kept, a broken newest file falls back to the next-newest which must still exist, nothing outside the run's own restart directory is removed, removal by literal file names only and never through a path built from an unset variable); the usage text at the top of the script and harness/RULES.md are NOT yours to change (propose the RULES.md line to orch in your outbox). It is a change of scripts/ on your branch and reaches main with the next merge: if the release of (2) is final, commit it AFTER the release commit and say so, so that the tag's source is unchanged. Records, commit, push."
+  },
+  {
+   "type": "clerk",
+   "version": "v0.12"
+  }
+ ]
+}
