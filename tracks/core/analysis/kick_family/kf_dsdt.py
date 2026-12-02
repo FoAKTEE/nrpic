@@ -35,7 +35,7 @@ def main():
         x = sf.read_dump(d)
         fac = ks.kick_factors(d[:-len(".dump")] + ".modes")
         t.append(x["time"])
-        s.append(fac[0]*x["fields"]["noise0"])
+        s.append(fac["pi"]*x["fields"]["noise0"])
     t = np.array(t)
     dt = np.diff(t)
     assert np.allclose(dt, dt[0], rtol=1e-9), dt
