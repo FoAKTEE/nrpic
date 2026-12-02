@@ -2284,3 +2284,24 @@ field, as FM found on B's 0.60 member).
 Reading [JUDGEMENT]: as for B's 0.60 member, the horizon on mesh B reads 2-4 per cent below the ADM
 mass of its slice and the flow does not settle; by scope 0b/0d M_irr enters no G3 number. The fate
 (collapse) rests on H1 and the lapse marker, which do not depend on the flow's convergence.
+
+## 2026-12-02T09:52Z  batch 60: predictions CT.a and CT.b before the first processor cause test (deposited source at t = 0 on A and B)
+
+Test CT (candidates (a) and (b) of 09:39Z), no card: continue the t = 0 restart files of the 0.56 member
+on mesh A (G3A-56, C-20261128-140309-671b7ff, cc.00000.rst) and on mesh B (G3M16-56, q0132,
+C-20261201-175551-8a611f0, cc.00000.rst) for one cycle with a double-precision dump of tmunu and the
+constraints (threaded core-v0.10 processor build). Both decks read the same particle file
+(C-20261128-020724-14139b1, seed 1), so the particle noise is common and the ratio B/A isolates the
+deposit kernel, the filter and the level faces. Reader `ct_read.py`: E = tmunu_E averaged over cube
+shells |x|_inf in [s, s + 0.0625] and over balls r < R; ratio A/B; figure.
+- CT.a (candidate (a)): the deposited energy density in r < 1 M on A is lower than on B by 1 to 5 per
+  cent (8.7 against 17.4 cells across H_c; the compensated binomial filter removes the widening to
+  second order only) [JUDGEMENT, about 60 per cent]. Refuted: |E_A/E_B - 1| < 1 per cent in r < 1 M
+  (then the source on A is not softer at t = 0 and (a) must act through the evolution, if at all).
+- CT.b (candidate (b)): no step above 1 per cent in E_B/E_A across the cube face |x|_inf = 1.95 M,
+  nor in E_A/E_B across 3.9 M (difference of the means over 0.25 M on each side) [JUDGEMENT, about 50
+  per cent]. Refuted: a step of 1 per cent or more at a face (then the level face deposits a
+  discontinuous source inside the matter).
+- CT.c (reading): the Hamiltonian constraint con_H at t = 0 in r < 1 M is larger on B than on A
+  (deposit noise rises with refinement at fixed N; G2 B20.1 saw 6.4 times in the H floor). Either
+  ratio is recorded.
