@@ -7,7 +7,12 @@ of the TT equation at late time, the window of each mode; with the symbols of th
 (first difference in the source, the second-difference frequency in the phases) or with
 continuum symbols.  No Runge-Kutta, no metric terms, no stencil in time.
 
-    python3 r5_predict.py <out>
+    python3 r5_predict.py <out> [--statistics quantum|classical]
+
+quantum (the default, the prediction of entry 4): the product of two positive-frequency
+mode functions for every pair, as in the vacuum expectation value (emission of two
+quanta).  classical: the conjugate mode function for the modes of the negative
+hemisphere, as one classical realisation of the lattice has it.
 """
 import json
 import os
@@ -27,7 +32,8 @@ WINDOWS = {12: (30.674426604524562, 2.5132741228718345),
            6: (15.337213302262281, 1.2566370614359172)}
 
 
-def shell_power(qvec, nw, nroot=32, nmax2=225, deriv="stencil", neta=8000, chunk=2000):
+def shell_power(qvec, nw, nroot=32, nmax2=225, deriv="stencil", neta=8000, chunk=2000,
+                statistics="quantum"):
     """Sum over ordered pairs of W1^2 W2^2 sum_s (eps^s : v1 v2)^2 |I|^2 (arbitrary
     units, the same for every window)."""
     sigma, sharp = WINDOWS[nw]
@@ -60,8 +66,13 @@ def shell_power(qvec, nw, nroot=32, nmax2=225, deriv="stencil", neta=8000, chunk
         after."""
         a0 = (1.0 + 1j*kc[m]*eta0)*np.exp(-1j*kc[m]*eta0)/kc[m]**1.5
         w = om[m][:, None]
-        return (a0/(1.0 + 1j*om[m]*eta0))[:, None]*(1.0 + 1j*w*eta[None, :]) \
+        out = (a0/(1.0 + 1j*om[m]*eta0))[:, None]*(1.0 + 1j*w*eta[None, :]) \
             * np.exp(-1j*w*(eta[None, :] - eta0))
+        if statistics == "classical":
+            # one classical realisation: the coefficient of exp(i k.x) for k in the
+            # negative hemisphere is the conjugate of that of -k
+            out = np.where((m >= n.shape[0])[:, None], np.conj(out), out)
+        return out
     tot = 0.0
     for s0 in range(0, i.size, chunk):
         sl = slice(s0, s0 + chunk)
@@ -72,17 +83,21 @@ def shell_power(qvec, nw, nroot=32, nmax2=225, deriv="stencil", neta=8000, chunk
 
 def main():
     out = sys.argv[1]
+    stat = "quantum"
+    if "--statistics" in sys.argv:
+        stat = sys.argv[sys.argv.index("--statistics") + 1]
     os.makedirs(out, exist_ok=True)
-    res = {}
+    res = dict(statistics=stat)
     for deriv in ("stencil", "continuum"):
-        p = {nw: shell_power([1, 0, 0], nw, deriv=deriv)[0] for nw in (6, 12)}
+        p = {nw: shell_power([1, 0, 0], nw, deriv=deriv, statistics=stat)[0] for nw in (6, 12)}
         res[deriv] = dict(p6=p[6], p12=p[12], ratio=p[12]/p[6])
-        print(f"{deriv}: shell-1 power, window at 12 over window at 6: {p[12]/p[6]:.3f}")
+        print(f"{stat}, {deriv}: shell-1 power, window at 12 over window at 6: "
+              f"{p[12]/p[6]:.3f}")
     for qv, lab in (([1, 1, 0], "shell2"), ([1, 1, 1], "shell3"), ([2, 0, 0], "shell4")):
-        p = {nw: shell_power(qv, nw)[0] for nw in (6, 12)}
-        res[lab] = dict(ratio=p[12]/p[6])
-        print(f"stencil, {lab}: {p[12]/p[6]:.3f}")
-    with open(os.path.join(out, "r5_predict.json"), "w") as fp:
+        p = {nw: shell_power(qv, nw, statistics=stat)[0] for nw in (6, 12)}
+        res[lab] = dict(p6=p[6], p12=p[12], ratio=p[12]/p[6])
+        print(f"{stat}, stencil, {lab}: {p[12]/p[6]:.3f}")
+    with open(os.path.join(out, f"r5_predict_{stat}.json"), "w") as fp:
         json.dump(res, fp, indent=1)
 
 

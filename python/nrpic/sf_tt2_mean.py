@@ -213,7 +213,7 @@ class MeanReference:
     D Q D Q, Q the field perturbation of the flat gauge)."""
 
     def __init__(self, transfers, nroot, length, qvec, mult=None, nghost=4,
-                 deriv="stencil", rest=True, chunk=20000):
+                 deriv="stencil", rest=True, rest_n2max=None, chunk=20000):
         self.tr = list(transfers)
         self.nd = len(self.tr)
         self.dofs = [getattr(t, "dof", "R") for t in self.tr]
@@ -239,6 +239,13 @@ class MeanReference:
         self.phase_q = np.exp(1j*np.pi*self.qvec.sum(axis=1)/nroot)
         self._build_pairs()
         npair = self.i1.size
+        # the geometric terms ("rest") on a cut of the product set: pairs with both
+        # |k|^2 <= rest_n2max (None: every pair)
+        self.rest_idx = None
+        if rest and rest_n2max is not None:
+            k2 = np.tile((np.concatenate([self.n, -self.n])**2).sum(axis=1), self.nd)
+            self.rest_idx = np.nonzero(np.maximum(k2[self.i1], k2[self.i2])
+                                       <= rest_n2max)[0]
         self.z = np.zeros((3, npair, 2), dtype=complex)
         self.w = np.zeros((3, npair, 2), dtype=complex)
         self.ns = len(self.tr[0].state)
@@ -338,12 +345,15 @@ class MeanReference:
                 d1, d2 = fl[key][:, i1], fl[key][:, i2]
                 src[c, sl] = self._project(sl, -4.0*np.pi*chib*(d1[:, None]*d2[None, :]
                                                                 + d2[:, None]*d1[None, :]))
-            if self.rest:
-                f1 = {k: fl[k][..., i1] for k in SOURCE_KEYS}
-                f2 = {k: fl[k][..., i2] for k in SOURCE_KEYS}
+        if self.rest:
+            sel = np.arange(self.i1.size) if self.rest_idx is None else self.rest_idx
+            for s0 in range(0, sel.size, self.chunk):
+                ix = sel[s0:s0 + self.chunk]
+                f1 = {k: fl[k][..., self.i1[ix]] for k in SOURCE_KEYS}
+                f2 = {k: fl[k][..., self.i2[ix]] for k in SOURCE_KEYS}
                 sp = t2.quadratic_source({k: f1[k] + f2[k] for k in SOURCE_KEYS}, chib, REST)
                 sm = t2.quadratic_source({k: f1[k] - f2[k] for k in SOURCE_KEYS}, chib, REST)
-                src[1, sl] = self._project(sl, 0.25*(sp - sm))
+                src[1, ix] = self._project(ix, 0.25*(sp - sm))
         return src
 
     def _rhs(self, state):
@@ -585,6 +595,23 @@ class MeanReference:
             dz1, dw1 = f(i + 1, z + dt*dz0, w + dt*dw0)
             z, w = z + 0.5*dt*(dz0 + dz1), w + 0.5*dt*(dw0 + dw1)
         return np.array(out)
+
+
+def pair_count(nroot, nmax2, qvec):
+    """Number of unordered pairs {k1, k2} of the full kick set with k1 + k2 = q mod N,
+    per wave vector q of qvec, for one stochastic degree of freedom (with nd of them:
+    about nd^2 times as many), and the number of modes of the full set."""
+    n, _ = sf.mode_set(nmax2)
+    full = np.concatenate([n, -n])
+    lut = -np.ones((nroot,)*3, dtype=np.int64)
+    lut[full[:, 0] % nroot, full[:, 1] % nroot, full[:, 2] % nroot] = np.arange(full.shape[0])
+    idx = np.arange(full.shape[0])
+    out = []
+    for q in np.atleast_2d(qvec):
+        k2 = q[None, :] - full
+        j = lut[k2[:, 0] % nroot, k2[:, 1] % nroot, k2[:, 2] % nroot]
+        out.append(int(((j >= 0) & (idx <= j)).sum()))
+    return np.array(out), full.shape[0]
 
 
 def background_history(transfer, ncyc):

@@ -373,3 +373,35 @@ departure of the mode functions from massless de Sitter ones and the time steppi
 Shell 3 at 2.9 against 9.2 and 8.5 on its neighbours is a feature I cannot explain
 before the run: if the reference gives about 9 there, the estimate is wrong for the body
 diagonal; if it gives about 3, it is a property of the lattice sum.
+
+## Entry 5 (10:51): R4 holds; R5 FAILED as predicted, and a diagnosis to be tested
+
+R4 (run core-20261202-184537-fa6c1a3, `fig/fig_r4.png`): backgrounds A (the deck, eps1* =
+0.011107) and B (eps1* = 0.0027768, mode file made in the run), 11793 pairs each. Ratio of
+eps1: 4.07, 4.13, 4.20 at t = 0.98, 1.96, 2.95. r(A)/r(B) over the 14 shells: 3.88 to
+4.15, 3.98 to 4.15, 3.97 to 4.08 (code's gauge); 3.96 to 4.13, 3.92 to 4.21, 3.89 to 4.05
+(flat gauge). Every shell inside 3.6 to 4.4: HELD (my narrower "4.0 to 4.25" missed by
+up to 0.11 at the low end). Sizes: metric terms over the gradient-stress term, rms, at t
+= 2.95: 0.011 to 0.028 (A, code's gauge), 0.016 to 0.034 (A, flat gauge); at t = 0.98 up
+to 0.41 and 0.53.
+
+R5 (runs core-20261202-184455-1c32620, window at 12, and -184458-363ad4e, window at 6;
+26119 pairs each, one aliased; 271 s): shell-1 power at t = 3.99: 2.1819e-8 against
+7.5815e-10, a ratio of **28.8** (shells 2, 3, 4: 30.0, 30.2, 32.8; the same within 1e-3
+for the code's gauge, the flat gauge, "dec" and the matter term). Predicted 9.74, refuted
+outside 7.3 to 12.7: THE PREDICTION FAILED by a factor 3. Shell 3 is like its neighbours:
+the 2.9 of the estimate was the estimate's.
+What I think is wrong with the estimate, to be tested before it is named a cause
+[JUDGEMENT]: a run is one CLASSICAL realisation, f = sum over the hemisphere of a_k T_k
+exp(i k.x) + c.c.; a pair k1 + k2 = q with q small has k2 near -k1, in the other
+hemisphere, so its kernel is T_k1 conj(T_-k2): the DIFFERENCE frequency, a slowly
+varying source that the Green's function does not average away. My estimate took the
+product of two positive-frequency mode functions for every pair, as the vacuum
+expectation value of the quantum calculation does (the emission of two quanta; the sum
+frequency, suppressed by 1/(k1 + k2)^2). With the equal-time weight k^4 |Q|^4 ~ k^2 per
+mode the classical sum grows as k_w^5: 2^5 = 32.
+TEST (prediction now, run next): `r5_predict.py --statistics classical`, the same
+discrete sum with the conjugate mode function for the modes of the negative hemisphere,
+gives shell-1 28.8 within 15 per cent (24.5 to 33.1) and shells 2, 3, 4 within 20 per
+cent of 30.0, 30.2, 32.8. Refuted if it stays near 10 or leaves these ranges: then the
+diagnosis is wrong and R5 stays unexplained.
