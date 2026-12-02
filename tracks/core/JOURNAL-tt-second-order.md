@@ -394,3 +394,35 @@ at: fig_tt2_mesh.png, fig_tt2_us64_time.png.
 What was not done is listed in the interface text, section 10. Disk written by this
 item: 2.8 GB under scratch/core/ (three run groups) and under 10 MB of analysis outputs;
 nothing deleted.
+
+## Entry 6 (05:58 PST): both sectors, prediction before the code and the run
+
+Decision 0065 item 3 asks for the non-linear tensor result of runs WITH the tensor
+sources; entries 2 to 5 cover the scalar sector alone. The derivation of entry 1 does not
+care: (1.8) holds for any first-order fields with tr g = tr a = 0, a first-order tensor h
+included (then the "ricci" and "extrinsic" terms are not small), and the tensor kick,
+transverse and trace-free with delta_ij, has no second-order TT part either. What the
+reference lacks is the first-order tensor sector: per shell h'' + 3 H h' + (k/a)^2 h = 0
+from the tensor mode file (`NoiseTensorModeRHS`), the draws beta^+, beta^x (degrees of
+freedom 1 and 2), the slice g_ij = L^(-3/2) W h (eps^+ beta^+ + eps^x beta^x), a_ij =
+-(1/2) L^(-3/2) (W' h + W h') (...), and the kick a_ij' += -(1/2) L^(-3/2) S_h (...), S_h =
+h W'' + (2 h' + 3 H h) W'. The slice's det^(-1/3) and trace removal and its Gam^i are of
+second order and multiples of delta_ij or longitudinal: X(0) = Y(0) = 0 stays.
+
+Run: the pair of `problems/scalar/usr_stochastic_tensor.athinput` (32 cells) with
+`noise_mode_scale` AND `noise_tensor_scale` both +1 and both -1, to t = 6.0, dumps as
+before. With both flipped every first-order field changes sign, so the even part holds
+scalar x scalar, scalar x tensor and tensor x tensor.
+
+Predictions (T9):
+- first order: the odd TT part of gt over the kick set is now the tensor field itself:
+  against the reference rho >= 0.99999, ratio within 1e-4 of one, d <= 1e-3 at every dump
+  from t = 0.25; odd phi, chi, K as in T1 (d <= 5e-3).
+- second order: even TT part on Q4 at every dump from t = 0.49: rho >= 0.9999, ratio
+  within 1e-3 of one, d <= 1e-2; Q8 from the first dump 30 times above the rounding
+  estimate: d <= 5e-2.
+- the terms: the response to the matter term alone is no longer close (d of "matter
+  only" above 0.1 on Q4 at t >= 1) [JUDGEMENT: h ~ sqrt(eps1) R-size metric perturbation
+  against a matter source of O(eps1 R^2) gives tensor x tensor of the same order].
+Refuted (the tensor extension, or the terms of (1.8) that the scalar runs could not
+weigh) if d > 0.1 on Q4 at any dump with t >= 1.

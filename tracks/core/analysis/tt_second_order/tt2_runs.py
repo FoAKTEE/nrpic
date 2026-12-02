@@ -3,8 +3,10 @@ decks with the scalar sector alone, release executable core-v0.12.
 
     python3 tt2_runs.py <out directory> [--cores N] [--exe PATH] case ...
 
-Cases: <deck><cells><sign>[2], deck SR (problems/scalar/sr_stochastic.athinput) or US
-(usr_stochastic.athinput, the inflection deck), cells 32 or 64, sign P or M
+Cases: <deck><cells><sign>[2], deck SR (problems/scalar/sr_stochastic.athinput), US
+(usr_stochastic.athinput, the inflection deck) or UT (usr_stochastic_tensor.athinput: the
+tensor sources on, `noise_tensor_scale` flipped with the scalar scale), cells 32 or 64,
+sign P or M
 (noise_mode_scale = +1, -1), a trailing 2 for the amplitude control (scale +2, -2).  The
 deck of a case is the release deck with the lean dump (`dump_vars`, which a fresh start
 takes only from the deck) written into <scalar_field>; it is saved in the run directory.
@@ -23,8 +25,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 EXE = "/data/haiyangw/nrpic/.work/build_cpu_v12/src/athena"
 DECKS = {"SR": ("sr_stochastic.athinput", "sr_stochastic_modes.txt"),
-         "US": ("usr_stochastic.athinput", "usr_stochastic_modes.txt")}
-TLIM = {("SR", 32): 6.0, ("US", 32): 10.4, ("SR", 64): 2.96, ("US", 64): 2.96}
+         "US": ("usr_stochastic.athinput", "usr_stochastic_modes.txt"),
+         # both sectors: the tensor sources on, both scales flipped together
+         "UT": ("usr_stochastic_tensor.athinput", "usr_stochastic_modes.txt",
+                "usr_stochastic_tensor_modes.txt")}
+TLIM = {("SR", 32): 6.0, ("US", 32): 10.4, ("SR", 64): 2.96, ("US", 64): 2.96,
+        ("UT", 32): 6.0}
 DUMP_VARS = "phi Pi chi K gxx gxy gxz gyy gyz gzz Axx Axy Axz Ayy Ayz Azz"
 
 
@@ -37,7 +43,12 @@ def parse(name):
 def case_args(name):
     """The command-line overrides of a case."""
     deck, cells, scale = parse(name)
-    return [f"mesh/nx{d}={cells}" for d in (1, 2, 3)] \
+    extra = []
+    if len(DECKS[deck]) == 3:
+        extra = ["scalar_field/noise_tensor_mode_file="
+                 + os.path.join(ROOT, "problems", "scalar", DECKS[deck][2]),
+                 f"scalar_field/noise_tensor_scale={scale}"]
+    return extra + [f"mesh/nx{d}={cells}" for d in (1, 2, 3)] \
         + [f"meshblock/nx{d}={cells}" for d in (1, 2, 3)] \
         + ["scalar_field/noise_mode_file=" + os.path.join(ROOT, "problems", "scalar",
                                                            DECKS[deck][1]),
