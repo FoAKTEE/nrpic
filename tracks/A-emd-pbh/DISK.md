@@ -1,0 +1,63 @@
+# Disk use of Track A (decisions 0063 item 5, 0064 item 7) - lead of batch 56, 2026-12-01 21:50 PST
+
+NOTHING has been deleted. This is a list for the orchestrator and the user; a deletion happens only on the user's
+word, by the literal paths of a list (0064 item 7).
+
+Readings (registered, read-only, at low priority):
+- A-20261202-054122-c85e779 (`stage/disk/du_runs.sh`: `ionice -c3 nice -n 19 du -s` per run directory, restart files
+  per run): `scratch/A-emd-pbh/A-20261202-054122-c85e779/du_runs.tsv`.
+- A-20261202-054345-d4496b2 (`stage/disk/thin_list.py`): `thin_list.tsv` (one row per candidate file),
+  `thin_summary.tsv` (per run), `fig_thin.png` (looked at).
+
+## Totals
+
+- `/data/haiyangw/nrpic/scratch/A-emd-pbh`: **946.7 GB in 399 run directories** (21:41 PST), of which 537.5 GB are
+  `*.rst` files (their `*.rst.prt` particle files come on top; with them the restart files of the 56 finished runs with three
+  or more restart files hold 738.4 GB: 137.8 kept by the rule, 600.6 could go). 323 directories are below 1 GB (10.6 GB together).
+- Restart files of finished runs that could be thinned to the first, the last and those a committed record names
+  (rule of thin_list.py): **600.6 GB in 528 files over 56 runs**.
+- New runs of this session: NP (A-20261202-054520-4963fc5, ~11 GB expected, like N2 at 10.7 GB); NM (not started,
+  ~11 GB). Queued card chains: RR2 (q0139; S1L-q took 33.6 GB to t = 360), DL (q0140; like RT2a-B, ~20 GB), P2p
+  (q0144; 10-30 GB). None is above 0.3 TB.
+
+## The largest run directories
+
+| GB | run id | what | restart files (n / GB, rst only) | could go |
+|---|---|---|---|---|
+| 143.6 | A-20261122-173202-f98c79f | threshold_ball C-d0.42, mesh C, v0.6 (bracket, third mesh; G2 evidence) | 25 / 90.2 | 23 intermediate restart files, 128.3 GB with .prt, after the check below |
+| 66.1 | A-20261125-231808-0784bc9 | Szekeres N = 256 to tau 40 (G2 evidence) | 10 / 33.0 | 7 files, 41.9 GB |
+| 59.5 | A-20261119-144419-13d5601 | runs3 (wave 2b): SR-1L and BH-1 (G1 evidence, G1 signed) | 12 / 29.1 | 10 files, 36.0 GB |
+| 33.6 | A-20261128-011607-3e2d530 | S1L-q (A2Q), continued under v0.8 | 33 / 21.5 | whole directory once RR2 (q0139) has run and been read; not before |
+| 30.3 | A-20261122-141100-f00cfc2 | conv_ball C-R1.25 | 6 / 18.1 | 4 files, 19.2 GB |
+| 29.5 | A-20261121-083336-6a82131 | conv_ball member C | 6 / 18.1 | 4 files, 18.7 GB |
+| 27.6 | A-20261121-075916-0b98e86 | conv_ball smoke test, 2 cycles per deck (recorded in conv_ball JOURNAL entry 3) | 14 / 17.4 | **superseded: whole directory** (the card runs replaced it) |
+| 24.8 | A-20261125-044641-7d5bd16 | P0L6 (six static levels), continued under v0.6; DR rests on it; no v0.10 rerun | 18 / 16.3 | 16 files, 21.4 GB; keep also rst 16 (t = 130), which FP read and the rule misses (the journal writes "rst 16", not the file name) |
+| 23.4 | A-20261122-132959-dfba903 | threshold_ball B-d0.20 (bracket) | 19 / 14.8 | 17 files, 20.0 GB |
+| 20.9 | A-20261122-101357-9a73701 | threshold_ball B-d0.35 | 17 / 13.3 | 15 files, 17.6 GB |
+| 19.9 | A-20261123-025907-97bab8d | S1L (v0.6, continued); replaced by RR3 and RR1 on v0.10 | 20 / 13.1 | **superseded** except its history files (f_read.py's reference): restart files and snapshots, ~19 GB |
+| 19.5 | A-20261128-164121-9ce7b8a | threshold_ball RT2a-B (entry 20) | 16 / 12.5 | 13 files, 15.3 GB |
+| 18.4 | A-20261121-204250-0bf45c7 | threshold_ball B-d0.40 | 15 / 11.7 | 13 files, 15.3 GB |
+| 18.4 | A-20261119-164634-f1fe887 | BH-1R (wave 2b, G1) | 2 / 11.9 | none (first and last only) |
+| 17.2 | A-20261121-204149-c48bd33 | threshold_ball B-d0.42 | 14 / 10.9 | 12 files, 14.1 GB |
+| 16.7, 15.6, 13.7, 13.7 | A-emd-pbh-20261115-153845-7172b66, -153843-7172b66, -164541-0b18e84, -164539-0b18e84 | wave-1 SR-1/SR-2 (G1 signed) | 2 each | none |
+| 16.6 | A-20261121-110017-471b0ae | conv_ball B-R1.25, B-R1.35 | 15 / 10.4 | 13 files, 13.6 GB |
+| 16.0 | A-20261128-012211-c9cedc1 | S1L-F (v0.8, continued); replaced by RR1 on v0.10 | 16 / 10.4 | **superseded** except its history and status files: ~15 GB |
+| 16.0 | A-20261122-003952-552f805 | threshold_ball B-d0.45 | 13 / 10.1 | 11 files, 12.9 GB |
+| 11.7 | A-20261128-074500-daf8285 | RX (restart exactness on processors; outcome recorded, batch 40) | 12 / 7.8 | **superseded: whole directory** after its rx_compare output is kept (small) |
+| 11.0 / 10.7 | A-20261201-172403-ac06e1b / -182112-b4bcbab | NB / N2 (this batch; 71 snapshots of 150 MB each) | 0 | keep until (c) is judged; afterwards the snapshots between 0 and the crossing could be thinned |
+| 9.7 | A-20261121-235851-d2200d7 | threshold_ball A-d0.42 / A-d0.40, FAILED (entry 1) | 27 / 6.2 | **failed run: whole directory** (the manifest and the journal entry stay) |
+| 9.5 | A-20261201-123639-06316f0 | RR1 (v0.10; gate evidence for (b), (d)) | 9 / 5.9 | keep t = 166.56 (continuation) and t = 180 (offline grid repeat) as well as first and last |
+
+Superseded whole directories (orchestrator's list): A-20261121-075916-0b98e86 (27.6 GB), A-20261128-074500-daf8285
+(11.7 GB), A-20261121-235851-d2200d7 (9.7 GB, failed) - 49.0 GB; and, keeping their history files, the restart files
+and snapshots of A-20261123-025907-97bab8d and A-20261128-012211-c9cedc1 (~34 GB). A-20261128-011607-3e2d530 (33.6 GB)
+joins the list once RR2 has been read.
+
+## Before any restart file is thinned (check owed, not done)
+
+thin_list.py keeps the first, the last and every file whose name stands on a line of a committed record together with
+the run id. It does NOT yet keep the restart file at or just after each ball member's detection time, which the offline
+horizon-mass repeat on a finer grid needs (decision 0059 item 1; done so far for one ball member, FG). Before the user
+is asked to delete intermediate restart files of a ball member, the lead adds that file per member to the keep list
+(threshold_ball JOURNAL gives each member's detection time; restart_audit.py gives each file's time). Chains cut by
+SIGTERM have extra restart files off the regular interval: their times come from the headers, not the names.
