@@ -1,0 +1,23 @@
+{
+ "name": "61 (2026-12-02, two short sessions: F and D enter what decision 0072 approves)",
+ "what": "the leads of Tracks F and D enter the runs decision 0072 approves",
+ "note": "STATE 2026-12-02. Releases on main: core-v0.10, core-v0.11 and core-v0.12 (CLAUDE.md names the executables; .work/build_gpu_v12 and .work/build_cpu_v12 are the newest; a comparison never mixes releases). Rulings: coord/DECISIONS/0057 to 0072 (0072 is new and rules on your requests of the last hour: read it first); read the ones that name you (0059 item 1 finder grid 17/16 or finer, stated; 0064 item 6 chains; 0067 item 3, 0068 item 4 and 0070 retention of restart files; 0069 items 3 to 6). CARDS: two cards shared first-in first-out with another user give this program about one card-hour per hour; an entry may wait half a day: enter what is approved FIRST, then read. Chains: at most two chains of one owner in Slurm and the queue together; a chain longer than four card-hours is entered at priority 5, says its segments, and sets `--keep-rst 3` (or more) with `--keep-rst-list` for the restart files its plan names (harness/RULES.md, section on chains; after `git merge main`); a wrapper of yours that continues a cut chain must pass KEEP_RST and KEEP_RST_LIST on from the chain's chain/config.sh (decision 0070 item 3): change it in this session if you own one. DISK: /data has 5.5 TB free and the program writes more than a terabyte a day: no new chain above 0.3 TB; write or update tracks/<ID>/DISK.md in THIS session (a registered reading at low priority: ionice -c3 nice du; the largest first; which directories are superseded; which intermediate restart files of ended chains a thinning to the first, the last and the named ones would free, with the names to keep); delete NOTHING that exists, in ended or in running chains. Leave no local run that writes into your worktree after your last commit. Sessions do not publish artifacts. Close a finished run before you analyse it; prediction before every run; figures made by registered scripts and looked at; every number with its run id; at most 6 cores; card runs through nrpic-queue only, at most five jobs of the account in Slurm.",
+ "stages": [
+  [
+   0,
+   1
+  ]
+ ],
+ "items": [
+  {
+   "type": "lead",
+   "owner": "F-hills",
+   "extra": "A SHORT session (about thirty minutes): decision 0072 item 5 answers your request b60-m24-does-not-fit with your option (a), first part. (1) Enter the two members with the smaller finest region to 30 M, bin_m16r12 and bin_m24r12 (your decks are written and start-tested): the prediction of each written first (your bound P60-1 is fixed: restate it for the r12 pair; add what the m/16 member with the smaller region is expected to give against the m/16 member of the deck's family over the same 30 M, since that separates the effect of the region from the effect of the mesh), priority 2, --keep-rst 3 with the restart files a later reading needs in --keep-rst-list, finder grid 17/16, the card-hours and disk in the journal line; mind the limit of two chains of yours in Slurm and the queue together (q0129 is one and is near its end: enter the first now and the second as soon as q0129 has ended, or enter both as one batch entry of two lines if each fits a job of one hour... it does not: then say which goes first and why). (2) Record in PHASE_PLAN.md and in the G2 checklist what decision 0072 item 5 says of the passage item. Records, commit, push. Do not start other work."
+  },
+  {
+   "type": "lead",
+   "owner": "D-bh-dress",
+   "extra": "A SHORT session (about thirty minutes): decision 0072 item 4 answers your request g3-gauge-leg-refuted-16n. (1) Enter the gauge leg on M/12 (shift damping as in G-8-e1, the finder grid of its partner G-12u): prediction first (what distinguishes mesh error carried by the coordinates from a change of slicing: the difference to G-12u against the difference G-8-e1 to G-8, window by window, with the number that would refute each reading), a chain at priority 5 with --keep-rst 3 and the restart files of your later readings in --keep-rst-list, card-hours and disk in the journal line; within the limit of two chains (q0159 is one). (2) Record in stage/G3/OPEN.md that G3-E1 stays failed as written and is quoted as a systematic, and commit the note's PDF (the commit hook's limit applies, not one megabyte). Records, commit, push. Do not start other work."
+  }
+ ]
+}
