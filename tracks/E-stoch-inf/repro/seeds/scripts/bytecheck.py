@@ -104,8 +104,8 @@ def main():
             xo, xb = do.read(v), db.read(v)
             bits[v] = bool(np.array_equal(xo.view(np.int64), xb.view(np.int64)))
             wo, wb = half68(contrast(xo)), half68(contrast(xb))
-            widths[v] = [wo, wb, wo == wb]
-        good = same_head and names_ok and all(bits.values()) and all(w[2] for w in widths.values())
+            widths[v] = [float(wo), float(wb), bool(wo == wb)]
+        good = bool(same_head) and names_ok and all(bits.values()) and all(w[2] for w in widths.values())
         ok = ok and good
         dres.append(dict(file=f, header_equal=same_head, names=db.names, bits_equal=bits, widths=widths,
                          bytes_orig=os.path.getsize(os.path.join(a.orig, f)),
