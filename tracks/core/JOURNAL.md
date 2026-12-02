@@ -4685,7 +4685,7 @@ path and field, and the ratio of the path difference between steps.
 - **MF-SC-c**: the path difference of At_ij falls between 0.125 and 0.0625 by 3 to 8, as E saw
   between 0.25 and 0.125. Refuted outside.
 
-### Prediction FQ (09:36Z): Track C's question 4, the round-sphere mean expansion against the finder's grid
+### Prediction FQ (09:30Z; first written as 09:36Z by estimate, corrected from `date -u`): Track C's question 4, the round-sphere mean expansion against the finder's grid
 
 Reading of `athenak/src/z4c/fastflow.cpp` [VERIFIED by reading]: the surface integrals (area,
 mean expansion, hrms; lines 1690-1702) are quadrature sums over the Gauss-Legendre grid built
