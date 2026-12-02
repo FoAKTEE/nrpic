@@ -38,6 +38,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <iostream>
 #include <string>
@@ -159,6 +160,12 @@ void ScalarField::Kick2Init(ParameterInput *pin) {
     k2_nfac[d] = nf;
   }
   kick2_on = true;
+  // noise_kick_consistent_report = N: one log line for each of the first N calls with
+  // the rms of the sources and of the corrections (read only if present)
+  k2_report = 0;
+  if (pin->DoesParameterExist("scalar_field", "noise_kick_consistent_report")) {
+    k2_report = pin->GetInteger("scalar_field", "noise_kick_consistent_report");
+  }
   if (global_variable::my_rank == 0) {
     std::cout << "ScalarField: kicks consistent at second order (noise_kick_consistent):"
               << " Khat and longitudinal At_ij corrections in every stage, " << k2_n[0]
@@ -397,6 +404,8 @@ void ScalarField::Kick2Apply() {
     const Real jh = (4.0/3.0)*trk*sk - 2.0*as - 16.0*M_PI*pif*spi;
     const Real ck = -0.75*jh/trk;
     zrhs(m,ikh,k,j,i) += ck;
+    w(K2_A,gk,gj,gi) = ck;        // for the report; the slot is overwritten below
+    w(K2_A+1,gk,gj,gi) = jh;
     const Real psi4 = pow(z0(m,ichi,k,j,i), psipow);
     for (int n=0; n<6; ++n) {
       const Real g = psi4*gt[n];
@@ -489,6 +498,20 @@ void ScalarField::Kick2Apply() {
     }
   });
 
+  const bool report = (k2_report > 0);
+  Real rep[4] = {0.0, 0.0, 0.0, 0.0};   // sums of J_H^2, cK^2, J_a J_a, cA_ab cA_ab
+  if (report) {
+    Real s0 = 0.0, s1 = 0.0, s2 = 0.0;
+    Kokkos::parallel_reduce("sf_kick2_rep", Kokkos::MDRangePolicy<Kokkos::Rank<3>>(
+        DevExeSpace(), {0, 0, 0}, {n3, n2, n1}),
+    KOKKOS_LAMBDA(const int k, const int j, const int i, Real &a0, Real &a1, Real &a2) {
+      a0 += SQR(w(K2_A+1,k,j,i));
+      a1 += SQR(w(K2_A,k,j,i));
+      a2 += SQR(w(K2_W,k,j,i)) + SQR(w(K2_W+2,k,j,i)) + SQR(w(K2_W+4,k,j,i));
+    }, s0, s1, s2);
+    rep[0] = s0; rep[1] = s1; rep[2] = s2;
+  }
+
   // (3) transforms of the three components (back into their own slots)
   for (int a=0; a<3; ++a) {
     Kick2Lines(0, false, K2_W + 2*a, K2_A);
@@ -557,6 +580,24 @@ void ScalarField::Kick2Apply() {
       const int gi = off(m,0) + i - is, gj = off(m,1) + j - js, gk = off(m,2) + k - ks;
       zrhs(m,iaxx+n,k,j,i) += w(K2_B,gk,gj,gi);
     });
+    if (report) {
+      Real s3 = 0.0;
+      Kokkos::parallel_reduce("sf_kick2_rep2", Kokkos::MDRangePolicy<Kokkos::Rank<3>>(
+          DevExeSpace(), {0, 0, 0}, {n3, n2, n1}),
+      KOKKOS_LAMBDA(const int k, const int j, const int i, Real &a3) {
+        a3 += SQR(w(K2_B,k,j,i));
+      }, s3);
+      rep[3] += ((a == b) ? 1.0 : 2.0)*s3;
+    }
+  }
+  if (report) {
+    --k2_report;
+    const Real nc = static_cast<Real>(n1)*static_cast<Real>(n2)*static_cast<Real>(n3);
+    if (global_variable::my_rank == 0) {
+      std::printf("ScalarField: noise_kick_consistent  time %.12e  rms J_H %.9e  cK %.9e"
+                  "  J_a - (2/3) D_a cK %.9e  cA %.9e\n", pm->time, std::sqrt(rep[0]/nc),
+                  std::sqrt(rep[1]/nc), std::sqrt(rep[2]/nc), std::sqrt(rep[3]/nc));
+    }
   }
 }
 

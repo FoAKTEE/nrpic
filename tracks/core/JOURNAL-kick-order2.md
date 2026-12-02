@@ -467,3 +467,24 @@ Courant number 0.25 and 0.125, dumps every 0.09 to t = 0.62): leftover = rms of 
 the source-free reference) at the common dump times t = 0.098, 0.196, 0.295. If it is a
 first-order effect of the step the ratio CD2/CD1 is 0.5 (within 0.1); of the scheme's
 order, below 0.1; not a step effect, 1.0 (within 0.1). I do not know which; I guess 1.0.
+
+Outcome of the step test (runs core-20261202-064647-28b2611, analyses
+core-20261202-064810-a260536, core-20261202-064819-6b5a65e): rms M 3.270e-12, 2.393e-12,
+1.784e-12 at Courant 0.25 and 3.269e-12, 2.393e-12, 1.784e-12 at 0.125 (t = 0.098, 0.196,
+0.295); the remainder over the reference 0.1163, 0.2340, 0.3551 against 0.1165, 0.2343,
+0.3555: ratio 1.00. Not a step effect (my guess held). Pattern (run
+core-20261202-064944-875ef37): the remainder is transverse (3.8e-13 against 3.2e-14
+longitudinal at t = 0.098; 8.2e-13 at t = 0.59) and its correlation with the transverse
+parts of J[H, s], of Q[H, a], of the uncorrected kick part, of the slice part and of
+Gam - Gamtd of the references is 0.05 to 0.30: a field of its own.
+
+## Entry 8 (2026-12-01 22:52 PST): is the code's correction the reference's? prediction
+
+Added `<scalar_field> noise_kick_consistent_report = N` (a log line with the rms of J_H,
+cK, J_a - (2/3) D_a cK and cA_ij for the first N calls). Test: one cycle of the
+tensor-only deck with the option (member CR1) and `k2_report.py`, which recomputes the
+four numbers of the first call (t = 0) with `sf_kick2.py` from the t = 0 dump and the
+reference's kick field. Prediction: all four agree within 1e-6 relative (the kick field
+of the code equals the reference's synthesis to 1e-15, the operators are the same); if
+one differs by a per cent or more, `scalar_field_kick2.cpp` has an error in that
+quantity and the transverse remainder is probably that error.

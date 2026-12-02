@@ -445,6 +445,7 @@ class ScalarField {
   // noise_kick_consistent, off when absent: nothing of this is then used)
   bool kick2_on = false;
   bool kick2_ready = false;               // tables and work array exist
+  int k2_report = 0;                      // calls still to be reported in the log
   int k2_n[3] = {0, 0, 0};                // cells of the mesh
   int k2_nfac[3] = {0, 0, 0};             // prime factors of each of them (2, 3, 5, 7)
   int k2_fac[3][32];
