@@ -2243,8 +2243,13 @@ but A's and B's markers at 0.56 and 0.60 overlap (cosmetic: the mesh is not sepa
   and 2) and collapses on mesh B (seed 1). Decision 0069 item 3 already reads it so.
 
 The bracket per mesh (b = 0.1, kicked 1 per cent inward, N = 1e6, seed 1 unless named; "stable" =
-no found search and no lapse-marker crossing to tlim; release card build core-v0.10 except mesh C's
-first job and A's step-1a members on core-v0.9/v0.8 builds as their manifests say):
+no found search and no lapse-marker crossing to tlim). Card builds as the manifests record them:
+core-v0.8 (A seed 1: 0.52, 0.56, 0.60), core-v0.9 (C 0.60; B 0.60), core-v0.10 (A seed 2; B 0.56;
+q0155). The table therefore spans three releases. For these decks (refined mesh, no deposit_comp_c,
+no deposit_fine_shape, no deposit_adaptive) the changelog says v0.9 keeps the bytes of v0.8 and
+v0.10 those of v0.9, except that v0.10 removes a particle whose Lorentz factor is not finite (inside
+a collapsed centre) [VERIFIED for the text: tracks/core/CHANGELOG.md lines 224-230, 289-296, 366-367;
+card runs are not byte-reproducible in any case]. Seed 2 on A (v0.10) repeats seed 1's fates (v0.8).
 
 | Mesh (cells across H_c of 0.56) | 0.52 | 0.56 | 0.60 | Bracket |
 |---|---|---|---|---|
