@@ -387,7 +387,8 @@ The draw recipe of arXiv:2502.06783 that Track E's audit rests on is in none of 
 604, 824, 825 were read at main_V2PRD.tex L876-884: L880 reduces to dk^(3/2) = (2 pi)^(3/2) L^(-3/2),
 L881 to (dk/sqrt(2 pi))^(3/2) = (2 pi)^(3/4) L^(-3/2); the two printed lines differ by (2 pi)^(3/4)
 and the audit's factor is that of L881. 604 is right for L880 only and needs a successor naming both
-lines; 824 (refuted) and 825 stand. Corrections not applied this session (the writer lock was held by
-the ingest for most of it): successors for 940 and 604 and a relocation of 958, listed in HANDOFF.
+lines; 824 (refuted) and 825 stand. Corrections applied (run kb-20261202-060745-dea329a, plan
+tracks/kb/lead_b56/plans/plan_corrections.json): 940 superseded by 988, 604 by 989 (naming both printed
+lines), 958 relocated with L202-203; every other claim row unchanged.
 
 **Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.

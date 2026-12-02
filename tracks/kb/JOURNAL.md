@@ -1056,3 +1056,19 @@ Entry b56-3 (2026-12-02T06:00Z), before the correction plan runs:
 - E1 outcome: HOLDS. The review's kernel is in P_Phi (L722) with P_Phi = (4/9) P_R in radiation
   (L737-739) while its tails print A_R (L1012, L1018); read with A_Phi the run-R ratios become
   1.04-1.07 (IR) and 1.30 (UV, the fit L1026 that L1028 calls an order-of-magnitude estimate).
+
+Entry b56-4 (2026-12-02T06:10Z): writes and records.
+- I2 (run kb-20261202-060405-7a007ee): equation tags (1248 tagged) and vectors for the six papers;
+  vector check missing 0. The first chain (kb-20261202-054129-cde73e1) was stopped by me (SIGTERM to
+  its nrpic-run; recorded failed, exit -15) during equation tagging, after its ingest had finished
+  (1031 s): /data gave about 150 KB/s of random page reads. A sequential read of kb.sqlite into the
+  page cache (dd to /dev/null, 1 GB in 27 s) made the tagging finish in under a minute: a cure worth
+  keeping (HANDOFF traps).
+- C1 HOLDS (dry run in scratch/kb/tmp/b56/dry_corr, then run kb-20261202-060745-dea329a): three
+  actions, successors 988 (for 940) and 989 (for 604), 958 relocated with L202-203 (6 rows resolve),
+  others.json agree. My first dry run hung on the writer lock held by the ingest and was stopped by
+  its timeout (no write).
+- Q1 started (run kb-20261202-060803-c3d535f: verify-downloads, QA report, QA figures, snapshot).
+- Posts: B-emd-gw (g3-r5-matter-era-tensor-correction), E-stoch-inf (future-work-answers-b56);
+  inbox 1-11 acknowledged.
+- Card-hours: 0. No queue entry.
