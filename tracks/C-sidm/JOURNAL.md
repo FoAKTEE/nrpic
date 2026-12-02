@@ -1893,3 +1893,48 @@ lmax 32 were not tried). The OB.7 outcome above ("refuted") stands for lmax 4 an
 - open: q0123 and q0132-q0135 in the queue; G3A-56-s3 not queued; K1b on meshes B and C; core's
   answer on the mesh-B flow.
 - card-hours: none run in this session (q0117's 3.88 closed); about 18-22 queued.
+
+## 2026-12-02T05:40Z  batch 56: predictions before the offline searches of this session (finder or mesh on B; mesh C)
+
+Seen before writing this entry (not predicted): (i) the in-run finder of G3M4-60 (mesh C, run
+C-20261129-104548-586c485, default grid, no scan) reports 600 searches to 599 M, none found, every
+one "mean radius negative" (status file only; the reader has not run, the run is being closed).
+(ii) In the existing offline runs the start scan (24 round coordinate spheres, 0.1-4 M, log spaced)
+prints area and mean expansion per sphere (`cc.horizon_verbose_0.txt`). Interpolated linearly to
+zero mean expansion, the round spheres give an area mass of about 1.003 on A at 340 M and 0.978 on
+B at 290 M at lmax 32 (C-20261201-130613-5c0c582/g32, C-20261201-131455-c5ea121/g32); at fixed
+coordinate radius the round-sphere areas of A and B agree within 0.3 per cent; the mean expansion
+of one round sphere moves with lmax (A, r = 1.3016: -0.028 at lmax 16, -0.061 at lmax 32).
+
+Test FM (finder or mesh, the open question of HANDOFF item 3). The scan reads the slice without the
+flow: the same quadrature grid, no iteration, no convergence test. If the slices of A and B differ,
+the zero of the round-sphere expansion moves between meshes by about what the flow's surface moves
+(0.036); if they agree, the 0.036 belongs to the flow on B. Finder-free second reading: the ADM mass
+in shells on B at 290 M. Third: B at 340 M (t_H + 151). One registered processor run
+(`longruns/scripts/fm_test.sh`, threaded core-v0.10 build, one thread per case, six cases at a
+time): fine scan of 48 round spheres, log spaced from 1.1 to 1.8 M (1 per cent in r), at lmax 16 and
+32, flow_iterations 1 (the scan is the measurement; the flows of OA.2 and OB.7 are the flow
+readings), on A 340 M, B 290 M, B 340 M; ADM in shells on B at 290 M; and mesh C (OC) below.
+- FM.1 (the test) at lmax 32 the area mass m0 at zero round-sphere mean expansion is lower on B
+  (290 M) than on A (340 M) by 0.015 to 0.035, and the lmax-16 difference lies within 0.01 of the
+  lmax-32 one. Refuted: |m0(B) - m0(A)| < 0.008 at lmax 32: the slices agree in the flow-free
+  reading and the 0.036 belongs to the flow on B ("finder"). A difference of 0.015 or more puts it
+  in the slice of B ("mesh", or the gauge state at equal t - t_H), not in the flow.
+- FM.2 at fixed coordinate radius in [1.2, 1.6] M the round-sphere areas of A and B agree within
+  0.5 per cent. Refuted: more than 1 per cent.
+- FM.3 (judged on the existing flows OA.2, OB.7 at lmax 32) the flow ends within 0.015 of m0 on each
+  mesh. Refuted: on B more than 0.015 below m0 while on A within 0.005 (the flow leaves the round
+  zero on B only: a property of the flow on a distorted surface).
+- FM.4 ADM mass in shells on B at 290 M, R = 100 and 200 M: within 2e-3 of A's 1.0012. Refuted:
+  below 0.995 (mesh B lost energy).
+- FM.5 (reading, about 50 per cent [JUDGEMENT]) m0(B, 340) - m0(B, 290) > +0.005 (B's slice still
+  evolving). Either sign is recorded.
+Mesh C (OC; 16 cycles per M): restart files at 340 M (cc.00034, A's reading time) and 600 M
+(cc.00061), case a (in-run finder) and lmax 32 with the scan of batch 45 (0.1-4 M), 400 iterations.
+- OC.1 case a reproduces the in-run "mean radius negative" at both times.
+- OC.2 M4.1 (written 2026-11-29T08:55Z) is judged by the reader; if the lapse marker 0.3 is crossed
+  before 600 M, the scan at lmax 32 finds trapped round spheres at 600 M and the flow converges
+  (found or reason 7) to an area mass in [0.95, 1.01]: the in-run failure is the default flow from
+  r = 1 without a scan. Refuted: no trapped sphere (mesh C forms no horizon on that slice; K1b
+  cannot be read on C). If the marker is never crossed: no trapped sphere at either time; refuted by
+  a trapped sphere (the in-run finder then missed a horizon).

@@ -21,7 +21,8 @@ set -euo pipefail
 OUT=$1; RUN=$2; RST=$3; T=$4; CPM=$5; GRIDS=${6:-"4 8 12 16 20 24"}
 EXE=${OFF_EXE:-/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v10/athena_cpu_omp}
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-3} OMP_PROC_BIND=false
-SCAN="fastflow/ah_found_a0_0=false fastflow/start_scan_0=24 fastflow/start_scan_rmin_0=0.1 fastflow/start_scan_rmax_0=4.0 fastflow/verbose=true"
+# OFF_SCAN (batch 56): replaces the scan parameters of the g<lmax> cases (e.g. a finer scan).
+SCAN=${OFF_SCAN:-"fastflow/ah_found_a0_0=false fastflow/start_scan_0=24 fastflow/start_scan_rmin_0=0.1 fastflow/start_scan_rmax_0=4.0 fastflow/verbose=true"}
 CASES=()
 [[ ${OFF_NOA:-0} == 1 ]] || CASES+=("a")
 # shellcheck disable=SC2206
@@ -41,11 +42,12 @@ run_case() {
       output2/dt=1e9 fastflow/find_every=1 "${BASE[@]}" "${extra[@]}" > athena.log 2>&1; echo "$name rc=$?" )
 }
 # two cases at a time, three threads each (six cores)
+# OFF_PAR (batch 56): cases at a time (default 2)
 i=0
 for c in "${CASES[@]}"; do
   run_case "$c" &
   i=$((i + 1))
-  if (( i % 2 == 0 )); then wait; fi
+  if (( i % ${OFF_PAR:-2} == 0 )); then wait; fi
 done
 wait
 for c in "${CASES[@]}"; do
