@@ -121,30 +121,38 @@
     "nodes": 1,
     "gpus": 1,
     "cores": 1,
-    "walltime_s": null,
+    "walltime_s": 3021.0,
     "wall_limit": null,
     "segments_max": 3,
     "gpu_hours_requested": 2.95,
-    "gpu_hours": null,
-    "particles": null
+    "gpu_hours": 0.8394,
+    "particles": null,
+    "gpu_hours_basis": "sum over 2 jobs of the chain: sacct ElapsedRaw for 2",
+    "gpu_seconds_by_job": {
+      "6080": 3003.0,
+      "6088": 19.0
+    }
   },
   "slurm": {
     "partition": "preempt",
     "job_name": "A-20261202-125122-f42448f",
-    "job_ids": []
+    "job_ids": [
+      "6080",
+      "6088"
+    ]
   },
   "outputs": {
     "dir": "scratch/A-emd-pbh/A-20261202-125122-f42448f",
     "sha256sums": "sha256sums.txt",
-    "sha256sums_sha256": null,
-    "bytes": null,
-    "files": null
+    "sha256sums_sha256": "cb2885c34bfac1b473a56e56c50c104b37cbdc52712b4a0ddd590bf4aa0afd0f",
+    "bytes": 14295147425,
+    "files": 450
   },
-  "status": "submitted",
-  "exit_code": null,
+  "status": "completed",
+  "exit_code": 0,
   "registered": "2026-12-02T12:51:23Z",
-  "started": null,
-  "ended": null,
+  "started": "2026-12-02T06:16:47-08:00",
+  "ended": "2026-12-02T08:53:15-08:00",
   "parents": [
     "A-20261201-172832-0d02a5e",
     "A-20261122-235305-4ea0aa5"
@@ -159,5 +167,6 @@
     "cores_busy": 0,
     "runs": 414,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
-  }
+  },
+  "finished": "2026-12-02T20:07:44Z"
 }
