@@ -281,7 +281,135 @@ run core-20261202-130602-d1524c6, 30 checks, all held (`fig_tt2_unit.png`):
 | U6, U7 gauge map | section 5 | 1.1e-15; 5.6e-7 with ratio 4.000 |
 | U8 integrator | order 4 on y' = -y | 4.06 |
 
-## 9. Not done, not tested
+## 7. Tests against runs
+
+Runs (release executable, processors, one core each): sign pairs `noise_mode_scale` = +1,
+-1 with the scalar sector alone, noise_nmax2 = 64 (1054 wave vectors), same box and seed:
+US32 (inflection deck, 32 cells, to t = 10.4), SR32 (slow-roll deck, to t = 6.0), US32x2
+(scale +2, -2): run core-20261202-125400-767e4c2; US64, SR64 (64 cells, to t = 2.96): run
+core-20261202-125351-0e785ce. Lean dumps (`dump_vars`: phi Pi chi K, gt_ij, At_ij) every
+five steps of the 32-cell mesh, so both meshes dump at t_k = 0.245437 k. Disk: 0.9 GB (32
+cells), 1.7 GB (64 cells). Predictions T1 to T8: journal entry 2, committed before the
+runs (0e785ce27).
+
+Measures per dump and set Q of wave vectors q of the mesh, c the TT coefficients (two
+polarisations) of the even part of gt, p the reference's: rho = Re sum conj(p) c/sqrt(sum
+|p|^2 sum |c|^2), ratio = sqrt(sum |c|^2/sum |p|^2), d = sqrt(sum |c - p|^2/sum |p|^2).
+Sets: Q4 (|q|^2 <= 16), Q8 (16 < |q|^2 <= 64), Q16 (64 < |q|^2 <= 256). A dump is judged
+where the measured rms coefficient exceeds 30 times the rounding estimate 3e-16/N^(3/2).
+
+| Test | Prediction (entry 2) | Outcome (run of the analysis) | Verdict |
+|---|---|---|---|
+| T1 first order, odd parts per mode | d <= 5e-3 for 0.2 <= t <= 3, both meshes and decks | 32 cells, largest d: phi 3.7e-7, Pi 2.1e-6, chi 1.3e-5, K 9.5e-6, gt 8.7e-6, At 5.5e-6 (US32 core-20261202-130624-f1744e3, SR32 -130918-a4d4476); 64 cells: @T1-64@ | held |
+| T2 the leak (odd TT part) | rho >= 0.99, ratio in [0.9, 1.1] for 0.5 <= t <= 3; rms falls by more than 16 from 32 to 64 cells | 32 cells: rho 0.9960 (SR32) and 0.9972 (US32) at t = 0.49, where the leak is 1.1e-17 to 1.3e-17 a mode, >= 0.9998 from t = 0.98; ratio 0.9968 to 1.0000; 64 cells: @T2-64@ | @T2-V@ |
+| T3 even TT part, 32 cells | Q4 rho >= 0.98, ratio in [0.95, 1.05]; Q8 rho >= 0.9, ratio in [0.8, 1.25]; Q16 nothing claimed | Q4, every dump from t = 0.25 to the end: rho >= 0.9999998, ratio 0.99999 to 1.00005, d 6.4e-5 to 6.2e-4; Q8 from t = 1.23: rho >= 0.99985, ratio 0.9996 to 1.0004, d 7.8e-4 to 1.7e-2; Q16 from t = 2.21: rho >= 0.9978, ratio 0.9999 to 1.0043, d 5.6e-3 to 6.7e-2 (same runs) | held; Q16 follows to 1 to 7 per cent |
+| T3 even TT part, 64 cells | Q4 rho >= 0.99, ratio in [0.97, 1.03]; Q8 rho >= 0.98, ratio in [0.95, 1.05]; Q16 rho >= 0.9 | @T3-64@ | @T3-V@ |
+| T4 controls | (i) even field 100 times the rounding estimate from t = 1; (ii) matter term dropped: d >= 0.8 on Q4; (iii) matter term alone: d changes by 1e-3 to 1e-1 | (i) 1e4 times; (ii) d >= 17.8; (iii) d = 2.3e-2 to 5.6e-2 on Q4, against 6e-5 to 6e-4 of the full reference (32 cells); 64 cells: @T4-64@ | held: both controls fail, the second by 80 to 420 times the full reference's difference |
+| T5 mesh | d on Q4, Q8 falls by at least 4 from 32 to 64 cells where it is not rounding | @T5@ | @T5-V@ |
+| T6 amplitude | even TT at scale 2 over scale 1 on Q4: 4.00 within 1e-3 | 3.999969 to 4.000055 at eleven times, 0.25 <= t <= 10.1; odd part 2.000000; Q8 from t = 1.2: 4.0000 to 4.0022 (core-20261202-131719-eae3436) | held |
+| rounding (not predicted) | | reference at scale 2 against the scale-2 pair: d on Q4 1.6e-5 to 3.7e-5, a factor 4.0 to 4.2 below scale 1: the Q4 difference is the rounding of the run; on Q8 it stays at 2.0e-3 (core-20261202-131919-175d5ea) | |
+| step (no run read) | | reference at the code's step against half the step, inflection deck, 32 cells: d of X on Q4 1.0e-4 (t = 0.25) to 8.1e-6 (t = 2.95), Q8 5.9e-4 to 6.3e-5, Q16 1.9e-3 to 1.5e-4 (core-20261202-131104-c1295d9) | the run's time truncation is inside the reference |
+| T7 inflection deck, the end | Delta_tt on shells \|n\|^2 <= 16 between 0.1 and 100 times (H*/(2 pi Mpl))^4 = 4.93e-24; reference within d <= 0.1 on Q4 | t = 10.308 (a = 1.95e4, eps1 = 1.0e-12): d = 1.6e-4 (Q4), 2.7e-3 (Q8), 6.7e-2 (Q16); Delta_tt = 1.78e-25 to 2.14e-24, that is 0.036 to 0.43 of 4.93e-24; run over reference per shell 0.9996 to 1.0004 (core-20261202-130624-f1744e3) | reference held; the bracket FAILED AS WRITTEN on ten of fourteen shells (below 0.1) |
+| T8 gauge terms over X | 1e-3 to 1e-1 for 1 <= t <= 3 on Q4; refuted above 1 | Q4: 0.77 (t = 0.25), 0.41, 0.088 (0.98), 0.055, 0.034, 0.029 from t = 2.9 to the end (US32); 0.75 to 0.026 (SR32); Q8: 12.6 (0.98), 1.5 (1.47), 0.32, 0.13 from t = 2.9 (US32); 6.1 to 0.061 (SR32). X(Poisson) of the reference against the one built from the dumps: d <= 4.2e-4 on Q4 | held on Q4 as written; on Q8 the terms exceed the field while its modes enter |
+
+Readings, in the derivation's terms:
+- The even TT field is, to 94 to 98 per cent, the response to 16 pi a^-2 TT[D_i f D_j f];
+  the geometric terms of (2.8) are needed for the rest and are verified at the level of
+  1e-3 of themselves.
+- It grows while the modes enter (to t = ln 8 = 2.1) and freezes: a frozen field outside
+  the horizon leaves X = 16 pi TT[D f D f]/q^2 (U3's closed form). From t = 3 the measured
+  and predicted fields are constant to the end of the inflection deck, ultra slow roll
+  included; perturbation theory at second order holds throughout at these amplitudes
+  (fourth order below 1.4e-5 by T6).
+- Without a pair of signs the TT projection of one 32-cell run is the leak: 8.6e-14 a
+  mode at t = 2.9 against an even field of 4.0e-14 (Q4) and 3.1e-15 (Q8).
+- The induced power of this coarse-grained set-up is below Track E's order of magnitude
+  R10 (one to ten times (H/(2 pi Mpl))^4) on every shell, by 2.3 to 28 for |n|^2 <= 16,
+  and falls towards the cut (1.4e-26 at |n| = 8): a wave vector q has only the pairs k1 +
+  k2 = q inside the kick set. It is a property of the mode set, not a continuum spectrum
+  [JUDGEMENT on the cause; the numbers are measured].
+
+Figures: `fig_tt2_us32_time.png`, `fig_tt2_sr32_time.png` (six panels: rms, ratio, 1 - rho,
+d with the controls, first order and leak, gauge terms), `fig_tt2_*_scatter.png` (run
+against reference per wave vector at three times), `fig_tt2_*_shells.png` (power per
+shell with R10), `fig_tt2_mesh.png` (d against time, both meshes; the leak),
+`fig_tt2_unit.png`.
+
+## 8. What follows
+
+1. Verified or not. The second-order TT field of the simulation IS verified against
+   perturbation theory in the code's gauge, for the scalar sector alone at noise level 0,
+   both decks, one seed, noise_nmax2 = 64: per wave vector, correlation above 0.9999998
+   and amplitude within 5e-5 for |n|^2 <= 16 (the residual 6e-5 to 6e-4 is the rounding of
+   the run), within 1.7 per cent for the rest of the kick set (0.1 to 0.3 per cent once
+   its modes are in), within 1 to 7 per cent for the products beyond the kick set on 32
+   cells; from the first dump to the end of the runs, t = 10.3 for the inflection deck
+   (10.3 e-folds, through ultra slow roll) and t = 5.9 for slow roll; on 64 cells to t =
+   2.95 (@S8-64@). The reference knows the deck, the mode file and the seed, nothing of
+   the run.
+2. What a non-linear tensor result of Track E may claim.
+   - That the even part of the TT projection of gt of a scalar-only sign pair is the
+     second-order response of Einstein's equations to the first-order fields of the
+     papers' formalism, in geodesic slicing with zero shift, with the accuracy above; and
+     that it does not depend on the second-order completion of the kicks (section 2, step
+     6; kick_second_order.md Q3), unlike every second-order scalar quantity (decision
+     0069).
+   - Its power per shell as a number, in the code's gauge and, with `poisson_terms`, in
+     the Poisson gauge (they differ by 2.6 to 2.9 per cent at |n|^2 <= 16 and 6 to 13 per
+     cent over the kick set once frozen, and by order one while the modes enter), stated
+     as the induced field OF THE COARSE-GRAINED MODE SET of the run.
+   - That the standard equation h'' + 3 H h' - lap h/a^2 = 16 pi a^-2 TT[d phi d phi]
+     holds for it to 2 to 6 per cent in this gauge.
+   It may not claim:
+   - "the scalar-induced gravitational-wave spectrum": no published spectrum is for this
+     quantity (inflation era, this gauge, a mode set cut at k_max);
+   - anything from one run without its sign partner where the leak is not shown to be
+     small (on 32 cells it exceeds the signal);
+   - the same verification for runs with the tensor sources on, for noise levels 1 and 2,
+     for production meshes and mode sets, or for other seeds: none was run here (section
+     10). Decision 0065 item 3 (b), (c), (d) is answered for the scalar sector at level 0;
+     the scalar x tensor and tensor x tensor parts of a run with both sectors are not.
+   - an order of magnitude from R10: this set-up gives 0.04 to 0.4 of its lower end.
+3. The further step towards a published spectrum.
+   (i) Possible now: the curvature spectrum P_zeta(k) of the run at its end (first order,
+   gauge settled by the delta-N reading) into the radiation-era kernel of
+   arXiv:1804.08577; the TT field of the run does not enter.
+   (ii) For the TT field itself there are two routes, neither run: (A) a second-order
+   calculation during inflation for the same quantity: the ensemble mean of |X_q|^2 over
+   the draws follows from section 3 and (2.9) as a double sum over shells (no realisation
+   needed); with the map of section 5 to the gauge of a published inflation-era lattice
+   (arXiv:2604.03628 works in the flat gauge in the decoupling limit; the generator to
+   that gauge is another first-order xi in the same rule) it would be a like-for-like
+   comparison [JUDGEMENT; that paper's set-up is in the knowledge base as claims 947 to
+   949, not checked here]; (B) evolving past the end of inflation into a radiation era
+   until the modes re-enter, then (5.1): 2 X(Poisson) is the kernel's h_ij. (B) needs a
+   capability the code does not have (a reheating history); (A) needs no run.
+
+## 9. How to redo it
+
+From the worktree root, each line a registered run (`harness/bin/nrpic-run submit --kind
+scouting --gate G2 --purpose ... --cores N -- <command>`, the output directory as
+`'$NRPIC_RUN_DIR'`). A = `tracks/core/analysis/tt_second_order`:
+
+    python3 A/t_unit.py OUT                                            # U1 to U8 (10 s)
+    python3 A/tt2_runs.py OUT1 --cores 2 US32P US32M SR32P SR32M US32P2 US32M2   # 23 min
+    python3 A/tt2_runs.py OUT2 --cores 4 SR64P SR64M US64P US64M       # 41 min
+    python3 A/tt2_compare.py OUT3 --runs OUT1 --pair US32 --tag us32   # 2 min
+    python3 A/tt2_compare.py OUT4 --runs OUT1 --pair SR32 --tag sr32
+    python3 A/tt2_compare.py OUT5 --runs OUT1 --pair US32 --pair2 OUT1:US32 --every 4 --tag us32_amp
+    python3 A/tt2_compare.py OUT6 --runs OUT1 --pair US32 --suffix 2 --every 4 --tag us32x2
+    python3 A/tt2_step.py OUT7 --deck usr --cells 32 --tmax 3.0
+    python3 A/tt2_compare.py OUT8 --runs OUT2 --pair US64 --tag us64   # 20 min
+    python3 A/tt2_compare.py OUT9 --runs OUT2 --pair SR64 --tag sr64
+    python3 A/tt2_mesh.py OUT10 US32=OUT3/us32.json SR32=OUT4/sr32.json US64=OUT8/us64.json \
+        SR64=OUT9/sr64.json US32x2=OUT6/us32x2.json
+
+A second agent should start from the JSON files of the runs named in section 7 and from
+the dumps of the two run groups, not from this text's conclusions; the reader and the
+reference can be replaced independently (the reference needs only the deck, the mode file
+and the seed).
+
+## 10. Not done, not tested
 
 - The second-order scalar sector (u2 and the rest): not in the reference; its leak into
   the TT field through (2.9) is the defect that grows with q h. A reference of all
