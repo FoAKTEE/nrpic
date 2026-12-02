@@ -166,3 +166,52 @@ Predictions for the follow-up run Tb (`test_estimators.py --followup`), written 
   kappa c1^2 = -0.017 +- 0.01 from the 2 c1 point; the c1/4 and c1/2 responses within 1 per cent (1.5 s.e.) of
   linear. Refuted if the c1/4 or c1/2 response departs from linear by more than 3 s.e. (then the estimator, not the
   cubic term, is non-linear).
+
+## Entry 3 (2026-12-02 05:15 PST): outcomes of the follow-up tests (run E-20261202-130501-2637420) and of reading R1 (runs E-20261202-130356-ab71a7a, figure redrawn in E-20261202-131136-d7ed58a)
+
+Follow-up, `followup.json`, `fig_f7_followup.png` (looked at):
+- T2b HOLDS: 64 unpaired null maps give -0.30 +- 0.15 (-1.95 s.e.; the 48 new maps alone -0.21 +- 0.18). The one-point
+  estimator on the same maps gives -0.155 +- 0.079 (-1.96 s.e.): the two are correlated on the same maps. No bias at
+  3 s.e.; the per-map sd 1.21 equals the Gaussian 1.18.
+- T9b HOLDS: planted mixed response 0.9962 +- 0.0031 of the Heron template over 64 maps (-1.2 s.e.); null -0.0003 +-
+  0.0019 c1; template / Monte-Carlo median ratio 0.9986 over 33 configurations (fig. (b)). The exact mixed template is
+  verified to 0.3 per cent.
+- T10b: the linear coefficient of the tensor estimator, from the part odd in c, is 0.9935 +- 0.0042 of the
+  Monte-Carlo template (-1.5 s.e.); the cubic term is kappa = -0.0275 +- 0.0016 per c1^2 (my prediction -0.017 +- 0.01:
+  missed by 0.0005 beyond its bar). The responses at c1/4 and c1/2 are 0.9918 +- 0.0068 and 0.9866 +- 0.0066 of c R1,
+  i.e. within 0.2 and 0.7 per cent of the linear coefficient (prediction held). Caution: the odd part is exactly
+  c R1 + c^3 R3 map by map, so a two-parameter fit to four points has chi^2 = 0 by algebra; what this run tests is the
+  normalisation (a0 = 1) and that the 2 c1 departure of T10 is the cubic term (it is, at 17 s.e.). The tensor
+  estimator is therefore verified for linear response and null to about half a per cent with a Monte-Carlo template;
+  an analytic tensor template is not written.
+
+R1, the G3 maps (128 mirrored pairs; `g3_bispec.json`, `fig_f7_g3.png` of the redraw, looked at: per-configuration
+f_NL over the combined value for zeta and the state, subsets, the four estimators of zeta):
+- P-R1a HOLDS. Combined bispectrum f_NL of zeta from the pair means: **0.011074 +- 0.000009** (129 configurations;
+  s.e. over 128 pairs). Pair regression in the same run (5/3) a = 0.0110778 (the gate's a_zeta = 6.647e-3 reproduced:
+  6.6467e-3); one-point (5/18) S_3 = 0.011077 (pair mean, +- 0.000004). The bispectrum agrees with the gate's
+  quadratic coefficient to -0.4 s.e. (0.04 per cent). The USR subset (all legs |n| >= 13, 10 configurations):
+  0.011067 +- 0.000010, the same. Sharp-end USR's 5/2 is 226 times larger; the smooth-end estimate 5 eta_0/12 = 0.0098
+  (my eps2 at N_f) is 12 per cent low; the delta-N formula of 1712.09998v2 L689-690 is what the end-surface map
+  computes, and (5/3) a_map = 0.01158 minus the state's part 0.000505 gives 0.011075, the measured value.
+- P-R1b, zeta: squeezed (32 configurations) 0.011098 +- 0.000032, equilateral (10) 0.011069 +- 0.000012, pre-USR
+  subset (63, all legs |n| < 13) 0.011212 +- 0.000060 (+2.3 s.e. from all; not judged, one of five subsets); slope in
+  k1/k3 -4.4e-5 +- 2.1e-5 (2.1 s.e.). Chi^2 of one constant over all configurations 120.3 for 128 dof: zeta's
+  bispectrum is consistent with a single local coefficient at a per-configuration precision of 0.44 per cent rms.
+  My hedge (chi^2 may exceed its dof through the state) did not happen: FAILED as a hedge, the simpler prediction
+  (local) holds.
+- P-R1b, state: HOLDS. -R^NR's pair-even bispectrum is strongly non-local: combined -0.000505 +- 0.0000004 (regression
+  -0.0005015; the gate's -(5/3) a_R = -0.00050), chi^2 12964 for 128 dof, per-configuration spread 4.5 per cent rms
+  of itself, squeezed -0.000455 (0.90 of the combined), equilateral -0.000508; the most squeezed configurations
+  (k1/k3 ~ 0.1, high k3) sit at 0.6-0.9 of the combined value (fig. (b)). A 10 per cent shape effect on a 4.5 per cent
+  component is about 0.4 per cent of zeta's bispectrum, the size of zeta's per-configuration errors, which is why
+  zeta's chi^2 does not see it.
+- P-R1c HOLDS: one-point 0.011077, single-box s.e. 0.00017; the unpaired bispectrum per box has s.e. 0.00045 (Gaussian
+  0.00047): on these maps the one-point statistic is 2.7 times more precise for the amplitude (as in T6).
+- Decision 0069: the bispectrum f_NL of zeta is the sum of the end-surface map's 0.01158 (set by the background
+  delta-N map, not by the kick's second-order completion) and the state's -0.000505 (second order in the lattice
+  field at N_f, read with the first-order kick). The second part is the one the completion can change, by order one
+  according to decision 0069 item 2 (second-order phi changed by 4 to 46 per cent); the statement that zeta's
+  bispectrum is local with f_NL = 0.0111 is therefore completion-dependent at the 0.0005 level (4.5 per cent), and
+  the state's shape is not a result of the papers' formalism until kick2/dn_pairs (or the paired set of decision
+  0069 item 2(c)) measures it both ways.
