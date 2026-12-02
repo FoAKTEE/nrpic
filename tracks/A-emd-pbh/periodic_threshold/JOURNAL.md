@@ -1917,3 +1917,50 @@ what sets most of the lateness; the particle lattice is. Predictions: NP's first
 (4.036, 4.193]); NM's in [4.60, 5.10] (near N-P0, (4.863, 5.041]). Refuted: NP at or after 4.60 (the particle count
 alone does not cure it) or NM at or before 4.45 (the mesh alone cures most of it). If both are refuted the two halves
 act together and neither is named.
+
+### Outcomes NB and N2 (runs A-20261201-172403-ac06e1b and A-20261201-182112-b4bcbab, closed completed; their a2/a2.json and fig_a2_crossing.png looked at; lead's check A-20261202-053908-7d13e37, fig_N2_check.png looked at) - 21:47 PST
+- NB HOLDS: first crossing of the central cell (4.863, 5.041] t_H, interpolated 4.9186 (predicted [4.80, 5.10]); N-P0
+  in the box of side 20 gave the same bracket, interpolated 4.9177. The box images do not move the central crossing
+  (2e-4 relative). [VERIFIED by the run]
+- N2 HOLDS (my band [3.85, 4.35]): (4.036, 4.193] t_H, interpolated 4.180, on all three axes. Lateness against the
+  continuum central collapse 3.716 t_H: 8.6-12.8 per cent (interpolated 12.5), from 31-36 (interpolated 32.4) in
+  N-P0. The self-similar alternative (>= 25 per cent) is refuted; the refutation clause (>= 4.65) did not happen. The
+  checker's number ("below ~10 per cent") holds at the bracket's lower end only and not for the interpolated 12.5:
+  recorded as NOT MET as written. [VERIFIED by the run]
+- Lead's independent check (crossing_check.py, no code shared with a2_crossing.py): N2's first forward neighbour
+  separation <= 0 and first J = det(dx/dq) <= 0 both in eta (5.8, 5.9] = (4.036, 4.193] t_H: the prediction of 21:38
+  HOLDS for N2 (NB's check still running at this entry; outcome below when it ends).
+- Arithmetic on two points: halving the particle spacing and the mesh together divides the lateness by 2.6 (32.4 ->
+  12.5 per cent), an apparent order 1.4. Two points do not make an order; NP and NM (predictions 21:45) separate the
+  halves.
+- What it does to the judgement "the spherical member is late because the peak is under-resolved by the particle
+  lattice and its deposit": for the Newtonian control it is no longer a judgement. The lateness falls with the
+  resolution in a run that could have refuted it [VERIFIED by N2; NB removes the box as an alternative]. N2 does not say
+  which half acts (particles or mesh). For the GR member the initial-data part is shown (ID2, P2p's slice); the
+  evolution part is P2p (q0144, not yet dispatched). The cause of the GR member's lateness is therefore still not named.
+- Added BEFORE P2p runs, after core's answer (0064 item 5; core outbox 2026-12-01 21:28Z): with 8 particles per root
+  cell and deposit_ppc = 2 the level cap of the peak stays at the root level for rho < 4 rho_m, so P2p's evolution
+  deposit of the peak is a root-cell average like P0L's until the centre passes 4 rho_m. P2p therefore tests the
+  particle count and the initial data, not the deposit scale. If P2p (ii') is refuted (tau >= 60), the first candidate
+  is the root-level cap; the test is deposit_ppc = 1 on P2p's data (cap one level finer where rho >= rho_m; core run
+  core-20261201-212509-8033304). If (ii') holds, the cap's averaging does not carry most of P0L's lateness.
+
+### Outcome RR1 (q0124 + q0138, run A-20261201-123639-06316f0, closed completed, 1.05 card-hours over 2 jobs, release core-v0.10, continued once in place from peak.00006.rst; reader A-20261202-054047-714cd8a; f_read/fig_s1l_finder.png and grid_32_16/fig_finder_probe_box.png looked at) - 21:47 PST
+- (i) HOLDS: first found row t = 169.28 (window [168.28, 170.28]; v0.8 run 169.28). No found row before it.
+- (ii) HOLDS: section-3 ratio outside the found horizon at the first region row after detection (t = 169.59) 0.514
+  (window [0.46, 0.57]). Inside the horizon 0.169; outside s2 0.331; whole box 0.294.
+- (iii) HOLDS: area mass at the first find 5.8287 (5.828 +- 5 per cent).
+- (iv) HOLDS: the deck rule on peak.00007.rst (t = 180.004) finds the same surface from 0.16 and from 0.1 on every grid:
+  area mass 6.679 (16, 8), 6.684 (17, 16), 6.682 (32, 16), mean radius 0.078; (32, 16) is +0.04 per cent and (17, 16)
+  +0.07 per cent from (16, 8) (bound 1 per cent). The in-run search at t = 179.91 gave 6.667 (16, 8), consistent with
+  the growth of the mass. Every periodic-box mass of RR1 is now quoted "16/8 in run, repeated on 17/16 and 32/16 at
+  t = 180 within 0.07 per cent" [VERIFIED by A-20261202-054047-714cd8a].
+- Also read: 52 of the 57 searches after the first find found the horizon, 5 ended at the iteration limit (reason 6);
+  found masses non-decreasing within 1e-3 (5.83 at 169.3 to 9.11 at 204.9). RR1's region ratio outside s2 equals the
+  v0.8 S1L's to 1e-3 at t = 170-200 and alpha_min agrees with it to round-off until t = 50 (where the v0.8 chain was
+  continued) and to 0.8 per cent after: the continuation defect of the old chain moved the lapse by at most 0.8 per
+  cent and none of (i)-(iii). Not explained, recorded: the whole-box ratio (dotted, panel b) jumps from ~0.3 to ~1.5
+  near t = 187.
+- Consequence: (b) for the triaxial run is met on a gate-quality build (found, repeated offline on 17/16 and 32/16, no
+  false acceptance before detection; RR3 no acceptance in 56 searches to t = 75); its quarter-amplitude clause waits
+  for RR2. (d) is NOT MET on v0.10 either: 0.514 outside the horizon at detection against the bound 0.1.
