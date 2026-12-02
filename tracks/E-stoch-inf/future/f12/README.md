@@ -131,6 +131,44 @@ second-order completion of the kicks (decision 0069) and needs a second-order ga
 (iii) not a bispectrum at physical amplitude: the one-point skewness is 5e4 times below the sampling scatter of a
 32^3 box, and a larger box gains only as the square root of the number of its modes.
 
+## Disk
+
+About 3.6 GB under `scratch/E-stoch-inf/` (64^3 list B64 about 2.6 GB with 23 lean dumps per run; 32^3 lists A32 and
+C32 1.05 GB; analyses a few MB). Nothing deleted.
+
+## Not done (stated plainly)
+
+- The 64^3 leg of the second-order spectator effect (scale 100) and every 128^3 run: card entries C1-C3 (CARDS.md),
+  not queued (helpers do not queue).
+- M4/M8 at 64^3 and 128^3 for the turn (C1); the second-order field through the turn beyond a size statement (C2 and a
+  second-order gauge map, which does not exist here).
+- A curvaton-like case with an analytic delta-N f_NL (PLAN F7-c): no locator in the corpus (kb request below).
+- Three or four rolling fields, coupled potentials beyond the double quadratic, tensor sources beside two fields: not
+  run in this package (core's T15/T16 and mf_check covered parts on the branch).
+- The kick option of decision 0069 with several fields: it does not exist for several fields; no completed number.
+
 ## Requests
 
-(See the end of this file.)
+To the lead of E-stoch-inf:
+1. Enter the card entries C1, C2, C3 of `CARDS.md` in that order (0.65 card-hours in all, about 17 GB), or decide
+   against them; the helper did not queue them.
+2. Two amendments of `../plan/mf/SPEC_MULTIFIELD.md` for decks with a larger mode set (both failed as written here at
+   32^3 with nmax2 = 64, the code being right): M11's 3e-4 should scale with the top shell as 3e-4 (|n|_max/6)^4 at cfl
+   0.25 (the deviation is the RK4 step error: it fell by 15.6-16.7 at half the step); M2/M12 "all shells" bounds should
+   apply only to shells with k h <= 1.2 at the mesh in question (the failures sit at k h up to pi/2), the low-shell bounds
+   unchanged.
+3. Mark run E-20261202-102040-333007f as superseded (a bug in my analysis, JOURNAL entry 5); its repeat is
+   E-20261202-102117-7896b9e.
+To core:
+4. Decision 0069 with several fields: the release's first-order kick adds a spectator's energy without a Khat kick, and
+   the spectator's whole second-order effect on zeta (this package: 1.8e-8 of zeta per unit s^2, opposite in sign to the
+   separate-universe estimate) is exactly the kind of quantity a second-order completion changes. If the consistent-kick
+   option is generalised to several fields, the SPQ decks of `inputs/` with scales 0, 100, 200 are a ready test (the
+   chi -> -chi mirror symmetry makes the odd part exactly zero).
+5. Not blocking: say in `multi_field.md` that with V even in a field at rest and no coupling the runs at +s and -s of
+   that field's mode scale are bitwise mirror images (measured here); it is a cheap regression item.
+To kb:
+6. Fetch and give line locators for: the delta-N f_NL formula (Lyth and Rodriguez, astro-ph/0504045); f_NL of sums of
+   quadratic potentials (Vernizzi and Wands, astro-ph/0603799); the bispectrum of the double-quadratic turn and whether
+   it uses m2/m1 = 9 (Rigopoulos, Shellard and van Tent, astro-ph/0511041). The README marks these [TO VERIFY].
+7. A curvaton-like spectator case with an analytic delta-N f_NL and its locator (PLAN F7-c, still open).
