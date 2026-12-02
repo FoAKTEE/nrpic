@@ -766,3 +766,23 @@ evidence: N2/a2/fig_a2_crossing.png, NB/a2/fig_a2_crossing.png, fig_N2_check.png
 grid_32_16/fig_finder_probe_box.png, fig_thin.png, all looked at.
 open: P2p q0144, RR2 q0139, DL q0140 (cards); NP running, NM to start, NB's own-reader check (processors).
 Card-hours run in this session: 0. Records: OPEN.md, DISK.md, REVIEW-wave3 section 20, STATUS, HANDOFF, RISKS 66-69.
+
+## 2026-12-02 02:53-~03:45 PST, lead of batch 62 (NP, NM read; every Newtonian control in J; N64; spread test prepared)
+
+done: merged main; NP and NM (processors, started batch 56) closed and judged against 21:45: both REFUTED as written
+(NP (4.689, 4.863] t_H, the same J bracket as N-P0; NM (2.445, 2.558], 32 per cent EARLY). J reader on N-P0, N-q128,
+NP, NM, N-z128, N-z (A-20261202-105640-a3215a1, A-20261202-105929-b9e7a1b): predictions of 02:56 and ~03:00 HOLD;
+summary A-20261202-110046-9bb3966 (newton_measures.py). N64 (A-20261202-110311-b59d53d; reader A-20261202-111003-bda1e6d)
+HOLDS: J (5.996, 6.200], 64.3 per cent late. NP64 started (A-20261202-110312-33d57a0). RR2 (q0139) running, not read.
+Spread test of core's option written with predictions (periodic_threshold JOURNAL 03:04). OPEN.md, review section 21,
+RISKS 70 resolved and 71-74, DISK.md (981 GB), STATUS, HANDOFF; G2 stage report regenerated and verified (--no-rerun:
+the runs check fails only on running runs); five inbox messages acknowledged.
+established: in the Newtonian controls the spherical lateness is set by the mesh (force and deposit scale), about
+first order in h_m (64.3 -> 29.0 at h_p 0.3125, 27.6 -> 11.2 at h_p 0.156), the particle spacing only a limit (h_p <=
+2 h_m; NM overshoots). The GR member P0L's 55 per cent matches the Newtonian rule at its root-capped source smoothing
+(54 per cent) [JUDGEMENT].
+failed: NP and NM predictions (21:45); the times of four journal headings (planned instead of printed; corrected).
+evidence: NP/a2/fig_a2_crossing.png, NM/a2/fig_a2_crossing.png, fig_NM_check.png, fig_NP0_check.png,
+fig_newton_measures.png (twice, labels fixed), fig_N64_check.png, all looked at.
+open: q0139 RR2 (running), q0140 DL (pending), q0144 P2p (waiting); NP64 (processors); core_tracks-acf executables.
+Card-hours dispatched in this session: 0.
