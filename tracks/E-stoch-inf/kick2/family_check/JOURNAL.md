@@ -116,3 +116,42 @@ equation with `noise_background_eq = evolved` (core's clean ablation, `coord/INT
   deck does not hold). Fix: `inputs/usr_prod_l2.athinput`, the G3 deck with the two keys at their defaults (diff:
   three comment lines and two keys); start-up smoke test of level 2 with it, t = 0.02, exit 0, "R and Pi_R on the
   mesh (local coefficients, level 2)" (`scratch/E-stoch-inf/tmp/fc_smoke`, not registered). Predictions P4 unchanged.
+
+## Entry 4 (2026-12-02 09:12 PST): outcomes of P1 (seed 2), P2 (test h) and P3 (dense pair)
+
+Reading E-20261202-170244-db7c776 (`scripts/fc_read.sh`, 2 cores; level 2 not yet included). Figures
+`fig_members.png`, `fig_terms.png` of that run looked at (panel (c) of fig_terms had a zero plotted on a log axis at
+t = 0, the initial slice has At_ij = 0: masked in the script for the final reading).
+
+Own reader against core's reading, standard slice: every value of core's table reproduced to the printed digits
+(k s0 +8.8142e-7, pi s0 +1.2390e-4, flow s0 -6.3551e-5, time s0 +3.3317e-6; seeds 1-3 likewise).
+
+- P1a HELD: flow seed 2 = -6.6753e-5, ratio to pi seed 2 (+1.2989e-4) -0.514.
+- P1b FAILED: time seed 2 = +3.4421e-6 (band [3.21, 3.41]e-6), time - k = +2.5622e-6 (band [2.33, 2.53]e-6): outside
+  by 1 per cent. My band from two seeds was too narrow; over three seeds time - k = +2.4766e-6 +- 0.044e-6 (s.e.;
+  sd 3.1 per cent), flow = -6.536e-5 +- 0.095e-5.
+- P1c HELD: odd parts against absent 2.98e-8 (flow), 1.65e-8 (time).
+- P1d HELD: 596-604 s, exit 0, no stop.
+- P2a FAILED: first-order variance with the homogeneous slice 4.4706e-3, against the model's 1.585e-3 (x 2.82) and
+  the standard slice's 4.4793e-3 (seed 0): removing the initial slice changes the first-order variance by -0.19 %.
+- P2b FAILED (pi - k = +1.1712e-4 against [2.2, 3.7]e-4; my own expectation [1.0, 2.2]e-4 held); P2c FAILED (flow - k
+  = -6.156e-5 against [-1.27, -0.76]e-4); P2d HELD (time - k = +2.112e-6). Model over measured with the homogeneous
+  slice: 2.52 (pi), 1.64 (flow), 1.11 (time); with the standard slice (seed 0): 2.40, 1.57, 0.95.
+  By the rule written before the run, P2a failing means the test does not decide what the factor is. What the run
+  does show, by comparison with the standard-slice run of the same seed (not with the model): removing the initial
+  slice moves the first-order variance by 0.2 per cent and Delta a by -4.8 % (pi - k), -4.5 % (flow - k), -14 %
+  (time - k). Core's named cause, "the model leaves out what the initial slice already holds", therefore explains
+  neither the model's variance deficit (x 2.8) nor the factor 2.4 on pi: REFUTED as the explanation. The cause is in
+  the model's first order (its variance is 2.8 times low with or without the slice) [JUDGEMENT: gradients at
+  sigma = 1, item P3].
+- P3a FAILED as written: Laplacian/friction 0.114-0.160 for 0.3 <= t <= 2.1 (first clause held), but the fall from
+  t = 1.08 (0.1167) to t = 5.22 (0.0118) is a factor 9.9, not 10 (minimum 2.1e-3 at t = 3.44, then it rises as Pi
+  falls).
+- P3b HELD: dR/(16 pi Pi dPi) = 0.95 (t = 0), 0.90, 0.48, 0.23, 0.13, 0.11, 0.14, 0.16 for t <= 1.87.
+- P3c FAILED: (dK/K)/(dPi/Pi) is 3.0-3.9 times eps1/3 for 0.3 <= t <= 2.1 (the phi and curvature terms are not
+  small), and far above after t = 3.9 (eps1 -> 1e-8).
+- P3d FAILED as written: m_P1/(eps1 dPi/Pi) in [0.46, 1.9] for t <= 3.93 (held there), 3.6 to 176 for t >= 4.22,
+  after the band's kicks, where eps1 falls to 1e-8 and the dH/H part does not scale with eps1.
+Sizes for CHECK.md: rms m_P1 / rms m_pi = 0.017-0.038 for 0.3 <= t <= 2.1 (correlation -0.42 to -0.90), 0.022 and
+0.008 at t = 2.36, 2.65 (correlation -0.996, -0.998); shear share of pi's f 0.007-0.010 during the kicks; rms dN
+3.64e-7 at t = 0 (the slice's Psi), 1.1e-7 at t = 1.5, 3.0e-7 from t = 2.9 on.

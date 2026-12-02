@@ -156,8 +156,9 @@ def figure(recs, out):
     ax[2].semilogy(t, [r["ratio_P1_pi"] for r in recs], "o-", color=fs.SERIES[0], ms=3,
                    label=r"rms $m_{P1}$ / rms $m_\pi$")
     ax[2].semilogy(t, [r["eps1"] for r in recs], **fs.GUIDE, label=r"$\epsilon_1$")
-    ax[2].semilogy(t, [r["shear"] for r in recs], "s-", color=fs.SERIES[1], ms=3,
-                   label="shear share of pi's $f$ (estimate)")
+    sh = np.array([r["shear"] for r in recs])
+    ok = sh > 0                                    # zero at t = 0: the initial slice has At_ij = 0
+    ax[2].semilogy(t[ok], sh[ok], "s-", color=fs.SERIES[1], ms=3, label="shear share of pi's $f$ (estimate)")
     ax[2].set_xlabel(r"$t$ (code)")
     ax[2].set_title("(c) carrier and shear against member pi", fontsize=9)
     ax[2].legend(fontsize=7)
