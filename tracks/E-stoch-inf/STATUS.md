@@ -9,7 +9,7 @@ gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PA
 headline:    The tail shape of zeta in ultra slow roll agrees with one-patch delta N of the same band on every judged
              item at 128^3 (reproduced by a fresh verifier on all 288 boxes); the variance excess of (V) rests on
              one mesh and moves by 5.5e-4 per mesh step at fixed random numbers, so no variance statement is made.
-last-result: Lead batch 54 (2026-12-01 15:52-16:20 PST):
+last-result: Lead batch 54 (2026-12-01 15:52-16:09 PST):
              - Note R22 (E-20261201-235704-62008b5): Check column of Table XVII from the G3 verifier (19 rows),
                row 163 names its lattice sum, the mesh row (2.713e-3 -> 2.162e-3, run E-20261201-233212-8685893),
                (V) as failed with the three steps first, 1.1 per cent, tensor section on the release; 39 pages,

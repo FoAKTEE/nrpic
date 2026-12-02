@@ -1025,7 +1025,7 @@ Packages finished since part O: `stage/G2T/verifier` (fresh verifier of G2T, bat
   still suppresses, which is what panel (b) of fig_slice_S2 shows. CONFIRMED with that reading; CHECK.md's sentence is
   ambiguous (it should say "power-weighted over all shells"), not wrong. Nothing for the track to do beyond this note.
 
-## Q. Batch 54 (2026-12-01 15:52-16:20 PST, lead of E): the G3 fresh verifier, the G2T signature (decision 0065)
+## Q. Batch 54 (2026-12-01 15:52-16:09 PST, lead of E): the G3 fresh verifier, the G2T signature (decision 0065)
 
 Helpers whose work is reviewed here: the fresh verifier of G3 (batch 53; `stage/G3/verifier/`, runs
 E-20261201-230955-627cf32, -232801-d2ee631, -234450-f747891, -234650-5dc8b71, -233212-8685893) and the gate review of

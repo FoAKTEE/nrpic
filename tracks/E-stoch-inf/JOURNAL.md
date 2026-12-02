@@ -887,7 +887,7 @@ Card-hours this session: 0.
   (E-20261201-224044-aa9af83; my predicted number 7.69 for A3 was an arithmetic slip, the formula gives 5.31); round2
   entry 4 restates Q3 on the history's real columns before q0151 runs.
 
-## Lead batch 54 (2026-12-01 15:52-16:20 PST, lead of E; helpers finished before: the G3 fresh verifier, the G2T gate review)
+## Lead batch 54 (2026-12-01 15:52-16:09 PST, lead of E; helpers finished before: the G3 fresh verifier, the G2T gate review)
 
 Decision 0065: G2T signed with reservations (first order only); G3 rulings after the fresh verifier. Done in order:
 (1) G3 package corrected FIRST and pushed (commits d467154a0 to ee1d54eb3): note R22 (E-20261201-235704-62008b5,

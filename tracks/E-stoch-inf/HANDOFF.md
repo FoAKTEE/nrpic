@@ -10,7 +10,7 @@ harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-
 ## Processes and card jobs of this owner
 
 - No process of this owner runs. No chain (decision 0064 item 6 is not touched).
-- Queue (shared, all priority 2, all batches, none started at 16:20 PST):
+- Queue (shared, all priority 2, all batches, none started at 16:08 PST):
   - q0152 E-g3-mesh160, q0153 E-g3-mesh192a, q0154 E-g3-mesh192b: the paired mesh set of decision 0065 item 4(b)
     (lists g3/inputs/mesh160.list, mesh192a.list, mesh192b.list; build .work/build_gpu_v07, the baseline's).
     Predictions g3/JOURNAL.md entry-24 (P24-1..4). Reader to write: per member var(zeta) over its own lockstep lattice
