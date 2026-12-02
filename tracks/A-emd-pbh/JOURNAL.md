@@ -791,3 +791,22 @@ REFUTED its prediction: particles halved at the root-cap mesh take the lateness 
 this entry ("set by the mesh, the particle spacing only a limit") is withdrawn and replaced: both act and interact; the
 lateness converges only when both are refined together (64.3 -> 27.6 at h_m = h_p; 29.0 -> 11.2 at h_m = h_p/2). My 03:02
 expectation that P2p fails (ii') lost its basis. Records corrected (OPEN, STATUS, HANDOFF, RISKS 72, review 21, outbox).
+
+## 2026-12-02 04:22-04:38 PST (date printed 04:38:33), lead of batch 63 (the spread test of core's option with the cubic cloud: S0 and one card entry)
+
+done: merged main (decision 0073); read core's READY and deposit.md section 8 on core/tracks-acf; rewrote the spread
+predictions for the cubic cloud before any run (periodic_threshold JOURNAL 04:25); made inputs/peak_leak_pcs.athinput
+(pcs, key deposit_cap_spread in the deck); ran S0 on processors (A-20261202-122719-9f59c46; the first attempt
+A-20261202-122611-49d79c6 FAILED because a fresh start refuses the key on the command line only); read it with its
+figure; restated the card predictions after S0 and before the entry (04:37); entered ONE batch entry q0165 (P0S shape +
+P0C uniform, both pcs, priority 2, 1.0 card-hours); posted the S0 findings to core; DISK.md (A-20261202-122849-df10d2c,
+1007.5 GB, nothing deleted); acknowledged core's and orch's messages; OPEN.md, review section 22, RISKS 75-76.
+established: with the cubic cloud the shape spread cuts the root-face steps 16.6 and 7.8 times on our data (core's
+numbers reproduced in our measure); the uniform spread is a sawtooth inside each root cell, and the shape spread's
+smooth profile puts 1.1 per cent more source at the peak (1.4607 against 1.4436); with the shape spread 1 and 8 particles
+per root cell deposit nearly the same peak (1.4607, 1.4582). [VERIFIED by the run and its figure]
+failed: S0c' (the variance argument: the peak was to stay within 0.004 of 1.4442; it rose by 0.016); S0b as written
+(2.9e-12 against 1e-12; round-off); the first S0 attempt (key not in the deck; my script edit during that run).
+evidence: deposit_t0/fig_deposit_t0.png of A-20261202-122719-9f59c46, looked at.
+open: q0165 (waiting), q0144 P2p (waiting), q0140 DL (running), q0139 RR2 (segment 3 pending). Nothing ended on the
+cards since batch 62. Card-hours dispatched in this session: 0.

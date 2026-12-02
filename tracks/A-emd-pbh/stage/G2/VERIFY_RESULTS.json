@@ -1,15 +1,15 @@
 {
   "track": "A-emd-pbh",
   "gate": "G2",
-  "commit": "23481ef7d4a11fa87be33819f688115888a337cc",
-  "verified_utc": "2026-12-02T11:11:39Z",
-  "export": "/data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-23481ef-20261202T111044Z",
+  "commit": "c6eb229c0fd40a909f0b0c190c84b875a24abe42",
+  "verified_utc": "2026-12-02T12:40:20Z",
+  "export": "/data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-c6eb229-20261202T123919Z",
   "result": "FAIL",
   "checks": [
     {
       "check": "clean",
-      "status": "PASS",
-      "message": "worktree clean (outside the stage directory being assembled)",
+      "status": "FAIL",
+      "message": "5 uncommitted paths: commit them first (tracks/A-emd-pbh/HANDOFF.md, tracks/A-emd-pbh/JOURNAL.md, tracks/A-emd-pbh/RISKS.md, tracks/A-emd-pbh/STATUS.md, tracks/A-emd-pbh/stage/REVIEW-wave3.md)",
       "detail": null
     },
     {
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of 23481ef7d4a1 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-23481ef-20261202T111044Z/tree",
+      "message": "clean export of c6eb229c0fd4 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-c6eb229-20261202T123919Z/tree",
       "detail": null
     },
     {
@@ -69,16 +69,15 @@
     {
       "check": "runs",
       "status": "FAIL",
-      "message": "3 of 409 runs have problems; 1 waived",
+      "message": "2 of 414 runs have problems; 1 waived",
       "detail": {
         "A-20261202-062750-f188241": [
-          "status is submitted: not finished (nrpic-run finish)"
+          "status is submitted: not finished (nrpic-run finish)",
+          "missing /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261202-062750-f188241/sha256sums.txt"
         ],
         "A-20261202-102910-0e8d04c": [
-          "status is submitted: not finished (nrpic-run finish)"
-        ],
-        "A-20261202-110312-33d57a0": [
-          "status is running: not finished (nrpic-run finish)"
+          "status is submitted: not finished (nrpic-run finish)",
+          "missing /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261202-102910-0e8d04c/sha256sums.txt"
         ]
       }
     },
@@ -99,172 +98,192 @@
     {
       "check": "run-notes",
       "status": "WARN",
-      "message": "55 runs read with defaults or not fully re-verifiable (nrpic-run lint)",
+      "message": "80 runs read with defaults or not fully re-verifiable (nrpic-run lint)",
       "detail": {
         "A-20261115-161947-09324e1": [
           "input tracks/A-emd-pbh/note/scripts/run_all.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-112500-61acbec": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-112500-61acbec/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/scope/scope_calc.py changed since the run (sha256 differs)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-112505-61acbec": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-112505-61acbec/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/scope/scope_calc.py changed since the run (sha256 differs)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-112625-e854f12": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-112625-e854f12/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113103-9832afd": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113103-9832afd/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113108-9832afd": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113108-9832afd/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/newton/scan_refs.py changed since the run (sha256 differs)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113152-cd9539e": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113152-cd9539e/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113223-5581665": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113223-5581665/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/check_criteria.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113244-8e0363b": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113244-8e0363b/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/check_criteria.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113446-024989f": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113446-024989f/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/check_criteria.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113608-374a41a": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113608-374a41a/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/gauge/scripts/vonneumann.py changed since the run (sha256 differs)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)",
           "input athenak/src/z4c/z4c_calcrhs.cpp changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113614-374a41a": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113614-374a41a/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113755-cac3c4b": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113755-cac3c4b/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)",
           "input athenak/src/z4c/z4c_calcrhs.cpp changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113807-43300e5": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113807-43300e5/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/gauge/scripts/bh2_onset.py changed since the run (sha256 differs)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113807-e02c969": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113807-e02c969/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/newton/compare_snapshots.py changed since the run (sha256 differs)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113810-e02c969": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113810-e02c969/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113822-87cba08": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113822-87cba08/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-113921-ca3786e": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-113921-ca3786e/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-114638-35ca5e4": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-114638-35ca5e4/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/predict.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/scan_disagreement.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-115120-2eb3117": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-115120-2eb3117/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/check_criteria.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-115122-2eb3117": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-115122-2eb3117/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/predict.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/scan_disagreement.py changed since the run (sha256 differs)"
         ],
         "A-emd-pbh-20261115-115232-bee5b2e": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-115232-bee5b2e/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/predict.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/scan_disagreement.py changed since the run (sha256 differs)"
         ],
+        "A-emd-pbh-20261115-115339-044312f": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-115339-044312f/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-115552-c4a583e": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-115552-c4a583e/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-115559-c4a583e": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-115559-c4a583e/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-115659-c4a583e": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-115659-c4a583e/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
         "A-emd-pbh-20261115-120425-80492f8": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-120425-80492f8/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
           "input tracks/A-emd-pbh/criteria/predict.py changed since the run (sha256 differs)"
+        ],
+        "A-emd-pbh-20261115-121643-6bfb707": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-121643-6bfb707/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-121654-6bfb707": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-121654-6bfb707/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-121659-6bfb707": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-121659-6bfb707/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-121707-6bfb707": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-121707-6bfb707/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-121710-6bfb707": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-121710-6bfb707/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-121749-90764e1": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-121749-90764e1/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-121753-90764e1": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-121753-90764e1/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-121859-ac2eb52": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-121859-ac2eb52/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-121905-ac2eb52": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-121905-ac2eb52/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-122117-aa1c84d": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-122117-aa1c84d/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-122121-aa1c84d": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-122121-aa1c84d/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
+        ],
+        "A-emd-pbh-20261115-122325-aa1c84d": [
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-122325-aa1c84d/sha256sums.txt (hand-written manifest; outputs not re-verifiable)"
         ],
         "A-emd-pbh-20261115-125932-574c747": [
           "status 'failed (exit 1)' read as failed",
           "status 'failed (exit 1)' read as failed",
+          "no scratch/A-emd-pbh/A-emd-pbh-20261115-125932-574c747/sha256sums.txt (hand-written manifest; outputs not re-verifiable)",
           "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-125932-779f753": [
-          "status 'failed (exit 1)' read as failed",
-          "status 'failed (exit 1)' read as failed",
-          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-130252-4290486": [
-          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-130256-a7374a4": [
-          "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
-          "input tracks/A-emd-pbh/criteria/check_criteria.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-130300-efc25b0": [
-          "input python/nrpic/figstyle.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-153409-dc27b98": [
-          "no gate"
-        ],
-        "A-emd-pbh-20261115-153415-dc27b98": [
-          "no gate"
-        ],
-        "A-emd-pbh-20261115-153424-dc27b98": [
-          "no gate"
-        ],
-        "A-emd-pbh-20261115-153437-dc27b98": [
-          "no gate"
-        ],
-        "A-emd-pbh-20261115-153719-91b03d1": [
-          "input tracks/A-emd-pbh/runs_ball/prep.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-154250-527a6d1": [
-          "input /data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/periodic_threshold/inputs/peak_smr.athinput changed since the run (sha256 differs)",
-          "input /data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/periodic_threshold/inputs/peak_amr.athinput changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-154740-69e8f8b": [
-          "input /data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/periodic_threshold/inputs/peak_smr.athinput changed since the run (sha256 differs)",
-          "input /data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/periodic_threshold/inputs/peak_amr.athinput changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-161253-b8c1dc9": [
-          "no gate",
-          "input tracks/A-emd-pbh/newton/analyze_newton.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-161309-9d3703a": [
-          "no gate",
-          "input tracks/A-emd-pbh/newton/analyze_newton.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-161537-aa788d9": [
-          "no gate",
-          "input tracks/A-emd-pbh/newton/analyze_newton.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-161542-36e461d": [
-          "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)",
-          "input tracks/A-emd-pbh/criteria/check_criteria.py changed since the run (sha256 differs)"
-        ],
-        "A-emd-pbh-20261115-161543-36e461d": [
-          "input tracks/A-emd-pbh/criteria/check_criteria2.py changed since the run (sha256 differs)",
-          "input tracks/A-emd-pbh/criteria/predict.py changed since the run (sha256 differs)",
-          "input tracks/A-emd-pbh/criteria/emd_criteria.py changed since the run (sha256 differs)"
         ]
       }
     },
     {
       "check": "checksums",
       "status": "WARN",
-      "message": "output checksums not re-verified (--no-checksums)",
-      "detail": null
+      "message": "39510 output files: 77 hashed again (bytes read, 1.05 GB), 39433 taken from the cache (1019.67 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
+      "detail": {
+        "rehashed_files": 77,
+        "rehashed_bytes": 1052412225,
+        "cached_files": 39433,
+        "cached_bytes": 1019666071860,
+        "full": false,
+        "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
+        "notes": []
+      }
     },
     {
       "check": "status",
       "status": "PASS",
-      "message": "STATUS.md has 37 lines",
+      "message": "STATUS.md has 33 lines",
       "detail": null
     },
     {

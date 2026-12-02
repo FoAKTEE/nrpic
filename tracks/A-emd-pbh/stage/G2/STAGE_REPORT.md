@@ -1,6 +1,6 @@
 # Stage report: A-emd-pbh G2
 
-Date: 2026-12-02 · branch `track/A-emd-pbh` at `5c8a7b7b0e3f` · checklist
+Date: 2026-12-02 · branch `track/A-emd-pbh` at `c6eb229c0fd4` · checklist
 `tracks/A-emd-pbh/stage/G2/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
@@ -8,8 +8,7 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `5c8a7b7b0e3f` · checklist
 **FAIL**. Tag: `stage/A-emd-pbh/G2-fail-20261202` (created and pushed by the orchestrator after review, decision 0003).
 
 - 2 checklist items not PASS or NA: C1 FAIL, C3 FAIL
-- verify ran on 23481ef; files changed since: tracks/A-emd-pbh/HANDOFF.md, tracks/A-emd-pbh/JOURNAL.md, tracks/A-emd-pbh/RISKS.md, tracks/A-emd-pbh/STATUS.md, tracks/A-emd-pbh/outbox/20261202T112417Z__to-orch__b62-newton-mesh-spread-test.md, tracks/A-emd-pbh/outbox/20261202T113922Z__to-orch__b62-correction-np64.md (run verify again)
-- verify reported FAIL: runs
+- verify reported FAIL: clean, runs
 
 ## Package documents (decision 0012)
 
@@ -50,13 +49,13 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `5c8a7b7b0e3f` · checklist
 
 ## Re-verification on a clean checkout (`nrpic-stage verify`)
 
-`nrpic-stage verify` on 2026-12-02T11:11:39Z, clean export of `23481ef7d4a1`: **FAIL**. Details: `VERIFY_RESULTS.md`.
+`nrpic-stage verify` on 2026-12-02T12:40:20Z, clean export of `c6eb229c0fd4`: **FAIL**. Details: `VERIFY_RESULTS.md`.
 
 | Check | Result | Message |
 |---|---|---|
-| clean | PASS | worktree clean (outside the stage directory being assembled) |
+| clean | FAIL | 5 uncommitted paths: commit them first (tracks/A-emd-pbh/HANDOFF.md, tracks/A-emd-pbh/JOURNAL.md, tracks/A-emd-pbh/RISKS.md, tracks/A-emd-pbh/STATUS.md, tracks/A-emd-pbh/stage/REVIEW-wave3.md) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 23481ef7d4a1 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-23481ef-20261202T111044Z/tree |
+| export | PASS | clean export of c6eb229c0fd4 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-c6eb229-20261202T123919Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: scope/SCOPE.md; verifier's report VERIFIER.md |
@@ -64,11 +63,11 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `5c8a7b7b0e3f` · checklist
 | style | PASS | 3 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py, figstyle.py) |
 | fig-script | PASS | 10 figures, each with its script |
 | min-figs | PASS | 4 schematics and 6 data figures (brief 13.4 asks at least 1 and 5 at G2) |
-| runs | FAIL | 3 of 409 runs have problems; 1 waived |
+| runs | FAIL | 2 of 414 runs have problems; 1 waived |
 | runs-waived | WARN | failures of the manifest check waived: 1 runs named in main's coord/WAIVERS.md (decision 0019 item 6): A-20261121-064515-aa13c8f: the gate reviewer's failed first attempt; its scratch script was edited for the rerun A-20261121-064537-2bcf310 |
-| run-notes | WARN | 55 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | output checksums not re-verified (--no-checksums) |
-| status | PASS | STATUS.md has 37 lines |
+| run-notes | WARN | 80 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
+| checksums | WARN | 39510 output files: 77 hashed again (bytes read, 1.05 GB), 39433 taken from the cache (1019.67 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
+| status | PASS | STATUS.md has 33 lines |
 | rerun | WARN | re-run skipped (--no-rerun) |
 
 ## Figures
@@ -134,6 +133,7 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `5c8a7b7b0e3f` · checklist
 - `A-20261128-081045-1e001cd`: failed (exit 1), threshold_ball RT2a-A (entry 20, predictions R1-R3): bracket member delta_c = 0.42 (top hat, PCS with compensation) on mesh A with outer faces at 32 plus core-v0.6's outer-face set and region norms, release core-v0.9 card build (deposit fixes at level faces), to t = 51; retest of decision 0047 item 2(a)
 - `A-20261201-125540-b9fe3fd`: failed (exit 143), threshold_ball entry 24 FG: RT2a-B's horizon mass repeated offline from rst/ball.00012.rst (t = 48) on the deck grid (ntheta 16, lmax 8) and on ntheta 32, lmax 16, release v0.10 processor build (decision 0057 item 3)
 - `A-20261201-172359-61173d5`: failed (exit -15), CHECK.md 2.6 test (ii) and the data of the card member P2p (decision 0061 item 7): P0's spherical peak rebuilt at twice the mesh (ID2, n = 128) and at twice the particles per direction on the 64^3 mesh (P2p, ppc 2 staggered), tracked ordering, exact LTB crunch of every tracked shell from the slice (id_slice.py) for P0, ID2, P2p; predictions periodic_threshold JOURNAL 2026-12-01 09:22 PST
+- `A-20261202-122611-49d79c6`: failed (exit 2), periodic_threshold S0 of the spread test (decision 0073 item 2, cubic cloud): one cycle of peak_leak.athinput on core/tracks-acf athena_cpu, P0 data cic uniform (build reference, timing), pcs uniform, pcs shape; P2p data pcs uniform, pcs shape; deposit_t0.py on the t = 0 tabs; predictions JOURNAL 2026-12-02 04:25 PST S0a'-S0d
 - `A-emd-pbh-20261115-112500-61acbec`: failed (exit None), G0 scoping: semi-analytic tests T1-T5 of tracks/A-emd-pbh/scope/JOURNAL.md (hoop criterion of 2609.14218, collapse times against top-hat shells, ball geometry, velocity-dispersion axis and particle floor, compute estimate from measured costs)
 - `A-emd-pbh-20261115-115339-044312f`: stopped (exit None), G1 of A-pre-1: FD constraint residuals vs resolution (orders (2, 4), N = [32, 64, 128, 256]) and table interpolation error vs spacing
 - `A-emd-pbh-20261115-115559-c4a583e`: stopped (exit None), A-pre-1: Hamiltonian-constraint noise of CIC-deposited particles vs N (N = [10000, 30000, 100000, 300000, 1000000], mesh 64^3)

@@ -704,3 +704,21 @@ by me, and records what the track does with each failure.
   not of the particles") and my 03:02 P2p expectation are withdrawn: the six Newtonian controls show a resolution effect
   that converges when particles and mesh are refined together; neither alone cures it. What the track does: OPEN.md,
   STATUS, HANDOFF, RISKS 72 and the request to the orchestrator corrected in this session; P2p (ii') stands as written.
+
+## 22. Batch 63 (2026-12-02 04:22-04:39 PST, lead; the spread test of core's option with the cubic cloud)
+
+No helper package finished since batch 62; nothing ended on the cards (q0140 DL running its first segment, q0139 RR2
+segment 3 pending). Checked from the artefacts, by the lead, this session:
+- Core's claim (deposit.md section 8 on core/tracks-acf; run core-20261202-112116-314c2c7): steps 2.47 and 4.80 per cent
+  with pcs uniform, 0.15 and 0.46 with pcs shape, on P0's data at t = 0. CONFIRMED in our own measure on our own deck
+  (A-20261202-122719-9f59c46): 1.14 -> 0.069 and 2.03 -> 0.26 per cent, ratios 16.6 and 7.8 (core 16.5 and 10.4).
+  CONFIRMED: the cic uniform tab of this build equals release v0.6's (byte for byte), so the option absent changes
+  nothing on our deck; the unfiltered deposited integral agrees to 2.9e-12.
+- NOT in core's text and found here: (i) the shape spread raises the source at the peak by 1.1 per cent (1.4436 ->
+  1.4607 rho_m), because the uniform spread is a sawtooth inside each root cell, not a constant (fig_deposit_t0.png);
+  (ii) the filtered integral (column 24) moves by 9.4e-6 relative with the spread. Both posted to core
+  (outbox 2026-12-02T12:37Z). What the track does: the spread pair (q0165) is read as a test of the uniform spread's
+  sawtooth as a whole (steps and peak deficit together), not of "the steps" (RISKS 75).
+- Wrong in my own work: the 04:25 prediction S0c' (variance argument) is refuted; the first S0 attempt failed because
+  the key must be in the deck (now inputs/peak_leak_pcs.athinput); editing a script while a run executes it broke that
+  run's tail (do not edit a running script; recorded in HANDOFF traps).
