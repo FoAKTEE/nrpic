@@ -136,7 +136,7 @@ E-20261202-094050-a1ba8ae, slice comparison E-20261202-094052-15d9bf8.
 - B8 HELD: lattice mode equation, kick part with/without 0.0038, 0.0014, 0.0091, 0.065 (same as shells).
 - S1 HELD: scalar pair, even M without mean predicted by my propagator with sources from the dumps: correlation
   >= 0.99999, ratio 0.9989 to 1.0002, relative error <= 0.0042 at all 24 dumps 0.049 <= t <= 1.18. Control
-  without sources: ratio 0.86 (0.29), 0.31 (0.49), 0.057 (0.98), 0.025 (1.18): fails as it should. Without the
+  without sources: ratio 0.86 (0.25), 0.66 (0.29; first written 0.86 by a misreading, corrected 01:47), 0.31 (0.49), 0.057 (0.98), 0.025 (1.18): fails as it should. Without the
   Z/Theta coupling: ratio 1.01 to 1.02 (2 per cent, as for the tensor kick).
 - S2 first order HELD: odd phi with/without the option within 1.2e-10. Shell power of odd phi: max relative change
   5.9e-4 FAILED as written (1e-6): the maximum sits in shells whose window is still closed (power 1e-9 of the
