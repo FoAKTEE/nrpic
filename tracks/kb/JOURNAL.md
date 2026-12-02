@@ -1303,3 +1303,15 @@ Entry b63-7 (2026-12-02T12:42Z): close.
 - REVIEW-wave3.md: section batch 63 (no helper package; own defects listed for a second reader).
 - STATUS, HANDOFF, RISKS rewritten. Failed predictions this session: T2 (pivot), F2 in part (eps/3);
   one figure bug fixed before the cited run. 0 card-hours; no queue entry; no local run left going.
+
+## Session 2026-12-02, kb lead of batch 65 (first fetch with the changed tool; answers to Track E)
+
+Entry b65-1 (2026-12-02T16:23Z): start; prediction of the first fetch.
+- Merged main (c7a0e96bf). No pause flag. --refusal-status: arxiv and inspire not stopped (no markers).
+  Raw store: 2405.10692 present; 2005.12306, 2105.01659, 2111.15280, 2012.02031 absent.
+- P-F1 (one call, one id: python3 -I /data/haiyangw/nrpic/harness/bin/nrpic-fetch-arxiv 2005.12306):
+  I expect the export host to serve /e-print/2005.12306 as a gzipped tar of TeX: exit 0, a record
+  meta/arxiv/2005.12306.json with status ok, raw/arxiv/2005.12306/v<N>/src/ holding .tex files, no
+  marker. Rough odds [JUDGEMENT]: stored 0.7, redirect to another host refused (exit 1, no marker) 0.2,
+  404 or other failure 0.05, 403 (marker written, exit 77) 0.05. Refuted by anything but a stored
+  source. On any outcome other than stored: no further request to that service in this session.
