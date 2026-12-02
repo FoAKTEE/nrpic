@@ -4404,3 +4404,18 @@ dCR within a factor 1.5 of one another; two-sample KS test of log dC against log
 p > 0.05 (the card's difference drawn from the processor's own rounding spread); the same for
 dC against dCR. Refuted (the card stands apart from the processor spread) by p < 0.01 in either
 field with dC the larger.
+
+### Outcome KD (06:46Z), run core-20261202-064338-5c239fd (`k3r_stats.py`; figure `fig_k3r_stats.png` looked at)
+
+On the over-bound shells: medians of dC, dR, dCR 1.55e-5, 1.47e-5, 1.61e-5 (Q_1) and 7.08e-6,
+7.54e-6, 6.39e-6 (Q_2), within a factor 1.2; KS test of log dC against log dR p = 0.46 (Q_1),
+0.50 (Q_2), of log dC against log dCR p = 0.78, 0.86. **Prediction KD held**: the card's
+per-shell difference is not distinguishable from the processor build's own response to a
+1e-12 change of its step. Figure: the three cumulative distributions lie on one another above
+1e-6; below it only dR and dCR continue (the shells are selected by dC > 1e-6, so the card's
+curve is cut there by construction; that selection makes dC look larger, not smaller).
+Fraction of shells below one third: 0.23 and 0.18; the Gaussian model with the rms ratio of
+the two differences (1.73 and 1.22, dominated by the top shells) gives 0.12 and 0.17
+[JUDGEMENT: the model is rough for Q_1; the measured fraction is of the order expected for two
+rounding realisations of one size]. These numbers are not part of the rule of 0067 item 2; the
+outcome stays (b).
