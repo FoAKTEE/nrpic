@@ -117,6 +117,7 @@ def main():
     ap.add_argument("--diff", action="append", default=[])
     ap.add_argument("--surrogates", type=int, default=12)
     ap.add_argument("--projector", default="both")
+    ap.add_argument("--tag", default="", help="suffix of the output files (several readers in one run directory)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     te = bs.TensorEstimators(128, EDGES)
@@ -143,12 +144,12 @@ def main():
             log(f"{lab} {pj}: rms_h {r['rms_h']:.3e} hhh chi2 {r['hhh']['chi2']:.1f}/{r['hhh']['dof']} "
                 f"zzh chi2 {r['zzh']['chi2']:.1f}/{r['zzh']['dof']} c_hat {r['zzh']['c_hat']:.3e} +- {r['zzh']['c_sd']:.1e}"
                 f" ({time.time() - t0:.0f} s)")
-        json.dump(res, open(os.path.join(a.out, "tensor_bispec.json"), "w"), indent=1)
-    figure(a.out, res, projs)
+        json.dump(res, open(os.path.join(a.out, f"tensor_bispec{a.tag}.json"), "w"), indent=1)
+    figure(a.out, res, projs, a.tag)
     log("done")
 
 
-def figure(out, res, projs):
+def figure(out, res, projs, tag=""):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -186,7 +187,7 @@ def figure(out, res, projs):
     a.set_ylabel(r"$\hat c/\sigma_c$ of $h = c\,{\rm TT}[\partial\zeta\partial\zeta]$")
     a.set_title(f"(c) mixed amplitude (o {projs[0]}" + (f", s {projs[1]})" if len(projs) > 1 else ")"), fontsize=8)
     fig.tight_layout()
-    fs.save(fig, os.path.join(out, "fig_f7_tensor"))
+    fs.save(fig, os.path.join(out, f"fig_f7_tensor{tag}"))
 
 
 if __name__ == "__main__":
