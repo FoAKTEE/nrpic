@@ -131,3 +131,101 @@ P5 (f), scalar kick: the same structure with J_a = -g_jk D_j s_ki - s_ki D_j g_j
 g, a, chi1, K1, phi1, Pi1; kicks s = alpha_b eps1 (delta I/3 - T), sK = -alpha_b eps1 I,
 sPi = alpha_b (Pi_b/H) I). Size: slow-roll suppressed, of order eps1 R^2. Tested only if
 time allows (it needs the first-order scalar fields at every step).
+
+Correction of the heading of entry 0: it was written between 21:34 and 21:47 PST (commit
+e50f6f922 at 21:47), not until 22:10.
+
+## Entry 1 (2026-12-01 21:47 to 22:03 PST): outcome of P1, P2, P2b, P2c
+
+Reference `python/nrpic/sf_kick2.py` and script `analysis/kick_order2/k2_tensor.py`
+committed (1fc89ba6a) before their first run. Run core-20261202-055055-1fc89ba (one core,
+about 1.5 min) on the dumps of member U32TO of E-20261201-211309-cf82fa8; result
+`k2_u32to.json`, figures `fig_k2_u32to_time.png` and `fig_k2_u32to_maps.png` in the run
+directory, both looked at (the derivation's curve passes through the run's points, the
+two controls leave it; the maps of M_x at t = 0 and t = 2.01 show the same pattern cell
+by cell and the scatter lies on the diagonal).
+
+- **P1 held.** Slice, t = 0: correlation 0.99999998, rms ratio 1.0000003, rms(pred -
+  meas)/rms(meas) = 2.1e-4 (predicted <= 3e-3). The continuum form of Q gives 2.1e-4 too:
+  my expectation that the product rule of the stencil would show failed (at t = 0 only
+  the low modes are inside the window; the two forms differ by less than the rounding of
+  the diagnostic). The synthesised slice equals the dump's: gt within 4.4e-16, At within
+  6.2e-16 of its rms.
+- **P2 held.** Ten dumps 0.54 <= t <= 5.01: correlation 0.98915 (t = 2.50) to 0.99999,
+  rms ratio 0.9678 to 1.0456, rms difference over rms 1.4e-3 to 9.2e-3 for t <= 1.52,
+  6.4e-2 at t = 2.01, 0.157 at t = 2.50, 7.4e-2 to 8.3e-2 for 3.04 <= t <= 5.01. Bounds
+  were correlation >= 0.98 and ratio within [0.90, 1.10]. Beyond the window: t = 5.55
+  0.994/0.973, t = 6.04 0.985/0.920, t = 6.53 0.913/0.878, where the dump's own field is
+  no longer reproduced by the clone of the diagnostic from the dump's state variables
+  (2.6e-2, 5.0e-2, 0.12: rounding of a field of 1e-14 formed from a physical metric of
+  size 1/chi = 4e4 to 3e5).
+- **P2b held**: without the kick source the ratio is 0.070 at t = 0.54 and below 0.01
+  from t = 1.03 on. The slice's own residual decays; what is measured after t = 0.5 is
+  the kicks (without the slice term the ratio is 1.015 at t = 0.54 and 1.000 from 1.03).
+- **P2c held**: with K_b M_a as the only homogeneous term the ratio is 1.02 to 1.03 up to
+  t = 2.01 and then 0.772, 0.471, 0.289, 0.165, 0.091, 0.049 (t = 2.50 to 5.01), with
+  correlations falling to 0.42. So the rise is the accumulated source (insensitive to
+  the couplings), the decay after t = 2 is the coupled system: without the coupling to
+  H, Theta and Gam^i - Gamtd^i the residual would fall as a^-3, it falls more slowly.
+- Clone of the diagnostic against the dump's own H and M (not a prediction, a check of
+  my reading of `z4c_adm.cpp`): M within 2.7e-5 to 9e-4 for t <= 3.5, H within 4e-8 from
+  t = 0.5 on (6.7e-4 at t = 0, where H is 3e-11).
+- The reference's Theta freezes: rms 1.280e-11 at t = 2.01, 1.357e-11 at 2.50, 1.358e-11
+  from 3.04 on; rms of Gam^i - Gamtd^i grows linearly, 6.09e-11 (3.04) to 1.24e-10
+  (6.53). Neither is in a dump; untested directly.
+- Not explained: the 6 to 16 per cent of rms difference from t = 2.0 on. Candidates: the
+  lattice symbols of the propagation (the modes that enter at t = 2 have |n| = 8, a
+  quarter of the mesh; the code's operators do not close on the constraints there: the
+  term (chi_b/2)(D.D - Dxx-sum) D_j gt_ij is left), or a term missing in the derivation.
+  Entry 2 tests it (N16).
+
+## Entry 2 (2026-12-01 22:04 PST): predictions for five processor runs, before they start
+
+Runs: `analysis/kick_order2/k2_runs.py` (the deck of U32TO, release executable
+`scratch/core/exe/core_nrpic_v11/athena_cpu`, 32^3, to t = 6.6, one core each): K0M
+(noise_tensor_scale = -1), K1P and K1M (damp_kappa1 = 1, scale +1 and -1), NK
+(noise_kick_tensor = false), N16 (noise_nmax2 = 16 with the first 14 shells of both mode
+files). Reference numbers written before: core-20261202-055747-6938015 (k1 = 1),
+core-20261202-055852-367cbf7 (no kick), core-20261202-055908-d4883af (nmax2 = 16),
+core-20261202-060002-50fd61e (the member itself).
+
+P3 (damping, K1P). The reference with k1 = 1 gives rms M = 9.130e-12, 1.656e-11,
+3.180e-11, 4.793e-11, 6.941e-12, 1.964e-12, 8.228e-13, 5.702e-13, 4.084e-13, 2.829e-13,
+1.846e-13, 1.239e-13 at the dumps t = 0.54 to 6.04, that is 0.811, 0.598, 0.629, 1.012,
+1.600, 2.399, 3.656, 5.359 times the reference without damping at t = 2.50, 3.04, 3.53,
+4.03, 4.52, 5.01, 5.55, 6.04 (equal within 1 per cent before). So the damping makes the
+ADM residual smaller for a while and LARGER later: Theta no longer freezes, it decays at
+the slow rate of the pair (H, Theta), d_t H = -6 H_b H + 12 H_b k1 Theta, d_t Theta = H/2 -
+2 k1 Theta, eigenvalue -0.83 at k1 = 1, H_b = 0.95 (for small k1: -k1; never the 2 k1 of
+Theta alone), and drags H and M with it. Prediction: K1P against the reference with
+k1 = 1: correlation >= 0.98 and ratio within [0.90, 1.10] at the ten dumps 0.54 <= t <=
+5.01; rms M(K1P)/rms M(U32TO) within 10 per cent of the eight factors above at t = 2.50
+to 5.01 (six dumps), and above 1.5 at t = 5.01. Refuted: the run's ratio at t = 5.01
+below 1.5 (the damping would then simply damp), or a correlation below 0.90.
+
+P4 (second-order TT field). Even part of gt_ij - delta_ij from the pairs (K1P, K1M) and
+(U32TO, K0M), TT coefficients of the 1054 modes |n|^2 <= 64: relative rms difference
+between k1 = 1 and k1 = 0 at most 1e-3 at each dump 0.54 <= t <= 5.01, while rms M
+differs by the factors of P3. Refuted: above 1e-2. Also stated before the run: the even
+TT part is not small against rounding (expected size: h^2 = 6e-12 against 1e-16).
+
+P6 (slice alone, NK). With noise_kick_tensor = false the residual is the slice's,
+propagated: the reference without source gives rms M = 6.40e-13, 1.36e-13, 9.49e-14,
+5.84e-14, 3.18e-14, 1.51e-14 at t = 0.54 to 3.04. Prediction: correlation >= 0.95 and
+ratio within [0.85, 1.15] at t = 0.54, 1.03, 1.52, 2.01 (later dumps are within a factor
+ten of the rounding floor of the diagnostic, about 3e-15, and are not judged). This is
+the test of the homogeneous system alone, from start values that are not small at the
+high wave numbers. Refuted: a ratio outside [0.7, 1.4] or a correlation below 0.8 at one
+of the four dumps.
+
+P7 (cause of the 6 to 16 per cent, N16). If the lattice symbols are the cause, the run
+with modes |n| <= 4 only must agree better: rms difference over rms at most 2e-2 at
+every dump 0.54 <= t <= 4.03 (reference rms 9.13e-12, 1.65e-11, 8.92e-12, 2.47e-12,
+1.01e-12, 4.19e-13, 2.02e-13, 9.9e-14). If it stays at 6 per cent or more after the modes
+have entered (t >= 1.52), the cause is not the lattice and a term is missing.
+
+P8 (even part of H, pairs). The even part of the Hamiltonian diagnostic, (H(+) + H(-))/2
+of (U32TO, K0M), against the reference's H: correlation >= 0.95 and ratio within [0.85,
+1.15] at 0.54 <= t <= 3.04 (reference rms 1.305e-11, 1.094e-11, 1.350e-11, 1.114e-11,
+1.326e-12, 5.38e-13). Less sure than P2: the even part of the diagnostic also holds the
+second-order part of its own stencil mismatch.

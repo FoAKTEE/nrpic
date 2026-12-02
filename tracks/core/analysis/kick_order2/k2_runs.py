@@ -1,0 +1,67 @@
+"""Processor runs of entry 2 of JOURNAL-kick-order2.md: variants of the tensor-only member
+U32TO of Track E's run E-20261201-211309-cf82fa8 (inflection deck, 32^3, noise_nmax2 = 64,
+scalar kicks off), executed in parallel with the release executable.
+
+    python3 k2_runs.py <out directory> [case ...]
+
+Cases: K0M (noise_tensor_scale = -1), K1P and K1M (damp_kappa1 = 1, scale +1 and -1),
+NK (noise_kick_tensor = false), N16 (noise_nmax2 = 16), K0P (the member itself, for a
+byte comparison with Track E's dumps).
+"""
+import concurrent.futures
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+EXE = "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v11/athena_cpu"
+DECK = os.path.join(HERE, "inputs", "usr_tensor.athinput")
+BASE = ["mesh/nx1=32", "mesh/nx2=32", "mesh/nx3=32", "meshblock/nx1=32", "meshblock/nx2=32",
+        "meshblock/nx3=32", "scalar_field/noise_nmax2=64",
+        "scalar_field/noise_mode_file=" + os.path.join(HERE, "inputs", "modes_usr_n64.txt"),
+        "scalar_field/noise_tensor_mode_file="
+        + os.path.join(HERE, "inputs", "modes_tensor_usr_n64.txt"),
+        "scalar_field/dump_dt=0.5", "scalar_field/dump_magnitudes=true",
+        "scalar_field/noise_mode_scale=0.0", "time/tlim=6.6"]
+CASES = {
+    "K0P": [],
+    "K0M": ["scalar_field/noise_tensor_scale=-1.0"],
+    "K1P": ["z4c/damp_kappa1=1.0"],
+    "K1M": ["z4c/damp_kappa1=1.0", "scalar_field/noise_tensor_scale=-1.0"],
+    "NK": ["scalar_field/noise_kick_tensor=false"],
+    "N16": ["scalar_field/noise_nmax2=16",
+            "scalar_field/noise_mode_file=" + os.path.join(HERE, "inputs", "modes_usr_n16.txt"),
+            "scalar_field/noise_tensor_mode_file="
+            + os.path.join(HERE, "inputs", "modes_tensor_usr_n16.txt")],
+}
+
+
+def run(name, out):
+    rundir = os.path.join(out, name)
+    os.makedirs(rundir, exist_ok=True)
+    t0 = time.time()
+    env = dict(os.environ, OMP_NUM_THREADS="1")
+    with open(os.path.join(rundir, "athena.log"), "w") as log:
+        proc = subprocess.run([EXE, "-i", DECK] + BASE + CASES[name] + ["-d", rundir],
+                              cwd=rundir, stdout=log, stderr=subprocess.STDOUT, env=env)
+    return name, proc.returncode, round(time.time() - t0, 1)
+
+
+def main():
+    out = sys.argv[1]
+    names = sys.argv[2:] or ["K0M", "K1P", "K1M", "NK", "N16"]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(names)) as ex:
+        res = list(ex.map(lambda n: run(n, out), names))
+    with open(os.path.join(out, "runs.json"), "w") as fp:
+        json.dump([dict(name=n, exit=rc, wall_s=w, args=BASE + CASES[n]) for n, rc, w in res],
+                  fp, indent=1)
+    for n, rc, w in res:
+        print(n, "exit", rc, "wall", w, "s")
+    if any(rc != 0 for _, rc, _ in res):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
