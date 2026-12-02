@@ -290,8 +290,8 @@ def figure(res, path):
     rows = res["A4"]["rows"]
     kk = [r["kappa"] for r in rows]
     ax.loglog(kk, [r["num"] for r in rows], "o", color=P["blue"], label="quadrature, $\\Delta=1.5$")
-    ax.loglog(kk, [r["IR_L539"] for r in rows], "-", color=P["red"], label="(IR) L537-541, $8/(5\\sqrt\\pi)$")
-    ax.loglog(kk, [r["Omega11_L759"] for r in rows], "--", color=P["yellow"], label="(Omega11) L759, $3/\\sqrt\\pi$")
+    ax.loglog(kk, [r["IR_L539"] for r in rows], "-", color=P["red"], label="(IR) L537-541, $8/(5\\sqrt{\\pi})$")
+    ax.loglog(kk, [r["Omega11_L759"] for r in rows], "--", color=P["yellow"], label="(Omega11) L759, $3/\\sqrt{\\pi}$")
     ax.set_xlabel("$\\kappa$"); ax.set_ylabel("$\\Omega_{\\rm GW,r}/\\mathcal{A}^2$")
     ax.set_title("(c) broad peak, infrared", fontsize=9); ax.legend(fontsize=7)
     ax = axs[1, 1]
