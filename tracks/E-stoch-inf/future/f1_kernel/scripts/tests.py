@@ -128,7 +128,7 @@ def main():
     os_ = kt.omega(ks, kt.lognormal(d4), g4)
     slope = float(np.log(os_[1] / os_[0]) / np.log(ks[1] / ks[0]))
     res["T4a"] = dict(delta=d4, k=k4.tolist(), omega=o4.tolist(), formula=r4.tolist(), ratio=(o4 / r4).tolist(),
-                      slope_at_2e-3=slope)
+                      slope_at_k2e3=slope)
     res["T4a"]["pass"] = bool(np.all(np.abs(o4 / r4 - 1.0) <= 0.02) and 2.85 <= slope <= 3.15)
     nir, nuv = 4.0, 2.0
     g4b = kt.Grid(tmin=1e-4, tmax=1e9, dz=0.01, s_panels=128)
