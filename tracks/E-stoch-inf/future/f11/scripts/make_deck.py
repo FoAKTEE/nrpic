@@ -187,6 +187,11 @@ for sig, tag in ((1.0, "s1"), (0.1, "s01"), (0.5, "s05")):
                        phi0=CU.phi0, pi0=CU.pi0)
     with open(os.path.join(OUT, f"pa_{tag}.athinput"), "w") as fp:
         fp.write(deck)
+    if tag == "s01":
+        # level-2 noise (local coefficients) needs noise_mode_eq in the deck: a fresh start refuses a
+        # command-line key the deck does not hold (member P32N, JOURNAL entry 11)
+        with open(os.path.join(OUT, "pa_s01_l2.athinput"), "w") as fp:
+            fp.write(deck.replace("noise_level      = 0", "noise_level      = 2\nnoise_mode_eq    = mesh"))
 info["mode_files"] = {os.path.basename(k): v for k, v in files.items()}
 # background landmarks in code time (for the readers): t of N_b = 3, 4, 5, 6 is t = N_b - 2 within 1e-5
 tl = np.linspace(0, 8, 801)

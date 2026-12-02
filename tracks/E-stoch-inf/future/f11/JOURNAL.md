@@ -378,3 +378,11 @@ Predictions:
   one-point skewness of dN here (then F11-N128 is withdrawn); above 0.1 would make the completion term larger
   than the whole a3 - m1 bracket at N_b = 6 (0.16) halves.
 Refuted: a guard stop, a corr below 0.999, or a variance change above 2 per cent.
+
+Failure of entry 11's first attempt (run E-20261202-095935-2f15a8f): the member P32N stopped at start-up, exit 1,
+"Parameter 'noise_mode_eq' in block 'scalar_field' on command line not found": a fresh start refuses a
+command-line key that the deck does not hold (CLAUDE.md, core-v0.12 paragraph). The run is registered as
+completed because `run_list.sh` returns 0 whatever its members do; the member's `EXIT` file is the status (said so
+in the README). Fix: `make_deck.py` also writes `inputs/pa_s01_l2.athinput` (pa_s01 with `noise_level = 2` and
+`noise_mode_eq = mesh` in the deck; the other inputs are written again unchanged); `one_P32N.list` uses it.
+Predictions of entry 11 unchanged.
