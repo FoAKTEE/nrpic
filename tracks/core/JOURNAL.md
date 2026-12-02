@@ -4491,7 +4491,7 @@ evidence (the registered run is).
 
 ## Batch 58 (2026-12-02), session core-lead-58: the second test of decision 0068 item 3
 
-### Prediction K3R2 (06:52Z), before the run: the second rounding realisation and the four criteria of decision 0068 item 3
+### Prediction K3R2 (06:49Z; first written as 06:52Z by estimate, corrected from `date -u`), before the run: the second rounding realisation and the four criteria of decision 0068 item 3
 
 Run K3R2: K3P2's command (core-20261202-054234-383dbc3) with `time/cfl_number=0.24999999999975`
 (0.25 (1 - 1e-12), the other way from K3R), the branch processor build
