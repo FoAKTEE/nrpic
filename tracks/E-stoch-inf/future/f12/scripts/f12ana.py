@@ -266,7 +266,7 @@ def cmd_pair(a):
     Dp, Dz = MC.dumps(a.p), MC.dumps(a.z)
     Dm = MC.dumps(a.m) if a.m else Dp
     Dp2 = MC.dumps(a.p2) if a.p2 else None
-    s2 = a.s * a.s
+    sc2 = a.s * a.s          # scale squared (s2 below is the kinetic estimate's rate)
     rows = []
     estE1 = estE2 = None
     tprev = None
@@ -277,12 +277,12 @@ def cmd_pair(a):
         _, fz = MC.read_fields(pz, names)
         t = hp["time"]
         zp, zm, zz = zeta_map(fp_), zeta_map(fm), zeta_map(fz)
-        ze = (0.5 * (zp + zm) - zz) / s2
+        ze = (0.5 * (zp + zm) - zz) / sc2
         zo = 0.5 * (zp - zm) / a.s
         N = fp_["phi"].shape[0]
         # energy density of the spectator in the run at scale s, divided by s^2: Pi_chi^2/2 + chi |grad chi|^2/2 (gt ~ delta)
-        kin = 0.5 * fp_["Pi2"] ** 2 / s2
-        grd = 0.5 * fp_["chi"] * grad2(fp_["phi2"], N) / s2
+        kin = 0.5 * fp_["Pi2"] ** 2 / sc2
+        grd = 0.5 * fp_["chi"] * grad2(fp_["phi2"], N) / sc2
         Hb = -float(np.mean(fz["K"])) / 3.0
         rho_b = 3 * Hb ** 2 / (8 * math.pi)
         s1 = (kin + grd - np.mean(kin + grd)) / rho_b * Hb       # d zeta/dt of the estimate (dN = H dt)
@@ -307,7 +307,7 @@ def cmd_pair(a):
         if Dp2 is not None:
             _, f2 = MC.read_fields(Dp2[j], names)
             z2 = zeta_map(f2)
-            eraw = s2 * ze
+            eraw = sc2 * ze
             pred = zz + 2 * a.s * zo + 4 * eraw
             rec["scale2_residual_over_even"] = float(np.sqrt(np.mean((z2 - pred) ** 2)) / max(np.sqrt(np.mean((4 * eraw) ** 2)), 1e-300))
             rec["even_ratio_2_over_1"] = float(np.sum((z2 - zz - 2 * a.s * zo) * eraw) / max(np.sum(eraw * eraw), 1e-300))

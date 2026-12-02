@@ -165,3 +165,11 @@ the BSSN-like Raychaudhuri form (4 pi (E + S) = 8 pi Pi_chi^2), which this code 
 (c2) Raychaudhuri form (my entry-4 (c)): corr with E2 below -0.5 on that band.
 The s2 = 100 pair decides between them (or refutes both). The analysis now also reports corr and slope against G
 and per |n| band. The entry-4 prediction (c) stays on record as written.
+
+## Entry 5 (2026-12-02 02:24 PST): a bug in my analysis, not a result
+
+Analysis run E-20261202-102040-333007f (pair at scale 100, and scale 1 again) is VOID: the scale-squared divisor of
+the even part had the same name (s2) as the kinetic estimate's rate inside the time loop, so from the second dump on the
+even part was divided by a field and alternated between 1e-11 and 1e6. Fixed in `f12ana.py` (renamed `sc2`); the
+earlier analysis A (E-20261202-094237-c2a5f8d) used the code before the scale option existed and is not affected. The
+run stays on record as superseded; the analysis is repeated with the fixed script (entry 6).
