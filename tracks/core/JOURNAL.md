@@ -4358,3 +4358,49 @@ Expectations:
   the rule is applied as written either way.
 - Also recorded: dCR (expected about dR where dR >> dC), the per-shell ratio dR/dC against
   |n|, and the pair's own field difference per shell (D_s of R against P).
+
+### Outcome K3R (06:45Z), runs core-20261202-061856-69947f5 (K3R, 1 core, 1353 s) and core-20261202-064220-2d87ae6 (`k3r_judge.py`; figure `fig_k3r.png` looked at)
+
+- K3R exit 0, 64 cycles; second dump at t = 1.5217089415841 (K3P2 and card 1.5217089415826:
+  1.5e-12 apart, as the step change gives).
+- Fields at t = 1.5217, std(X - P)/std(P): card 4.27e-9 (phi_1), 1.00e-9 (phi_2); **K3R
+  5.10e-9 and 1.12e-9**; card against K3R 5.11e-9, 1.12e-9. My range "4e-9 to 1e-7, above the
+  card's" held at its lower end: the processor's own rounding spread is about the size of the
+  card/processor difference (ratio 1.19, 1.12), not ten times it.
+- Rule [2] **holds**: D_s (card minus K3P2, per-mode rms of the shell over that of all shells)
+  at most 2.45e-9 (Q_1, |n| = 1.73) and 6.9e-10 (Q_2), median 1.25e-9 and 3.0e-10, against
+  1e-8; the pair's own D_s at most 3.0e-9 and 8.3e-10. My expectation (about 1e-9, largest
+  below 5e-9) held.
+- Rule [1] **fails**: of the 116 Q_1 shells with dC > 1e-6, **27** have dR < dC/3 (smallest
+  ratio 0.0017 at |n| = 14.2; median dR/dC 0.98); of the 88 Q_2 shells, **16** (smallest 0.0071;
+  median 1.15). dR at most 8.6e-4 (Q_1, |n| = 16) and 8.6e-5 (Q_2), larger than the card's
+  2.66e-4 and 6.84e-5 at the top. The failing shells are spread over |n| = 10.4 to 15.8, not
+  gathered at one place.
+- Figure: in the top panels the three differences (card-K3P2, K3R-K3P2, card-K3R) lie on one
+  band from 1e-11 at |n| = 1 to 1e-4..1e-3 at |n| = 16; no series stands apart. Bottom left:
+  dR/dC scattered over two decades around 1, many points below the 1/3 line. Bottom right: D_s
+  of the card and of the pair at 1e-9 (Q_1) and 3e-10 (Q_2), flat in |n|, a decade below 1e-8.
+- **Prediction K3R: the point prediction (a) FAILED.** The weak point I named failed as I
+  feared: with a pair spread of the card's size (r about 1.2 rather than 10 or more), the
+  fraction of shells below one third expected for two independent zero-mean differences is
+  (2/pi) arctan(1/3.6) = 0.17; measured 27/116 = 0.23 and 16/88 = 0.18 [JUDGEMENT on the
+  model; numbers VERIFIED by run 2d87ae6].
+
+**Decision 0067 item 2 applied as written: outcome (b).** Rule [1] fails at 27 + 16 shell
+instances. The release stays HELD; the first line of `RELEASE-v0.12.md` says so with these
+numbers; by the decision "the difference is a defect to be found before any card run with
+several fields is used". No merge of `core/multi-field`, no `core_nrpic_v12`, no changelog
+section, no interface texts. What the numbers say beyond the rule [JUDGEMENT, for the
+orchestrator's next ruling, not a reason to proceed]: the card/processor difference has the
+size and the |n| dependence of the processor build's own response to a 1e-12 change of its
+step, in the fields (4.27e-9 against 5.10e-9), per mode (D_s) and per shell; rule [1] asks a
+per-shell inequality of two random quantities of equal size at every one of 204 shells, which
+two rounding realisations do not meet. The distribution test below puts a number on that.
+
+### Prediction KD (06:47Z), distribution of the three differences (numbers for the ruling, not the rule)
+
+`analysis/b57/k3r_stats.py` on k3r.json: over the over-bound shells, the medians of dC, dR,
+dCR within a factor 1.5 of one another; two-sample KS test of log dC against log dR with
+p > 0.05 (the card's difference drawn from the processor's own rounding spread); the same for
+dC against dCR. Refuted (the card stands apart from the processor spread) by p < 0.01 in either
+field with dC the larger.
