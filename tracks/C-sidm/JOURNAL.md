@@ -2566,3 +2566,46 @@ Reading [JUDGEMENT]: the source at t = 0 is the same on A and B, and by 50 M B's
 cent denser; the departure starts at once and grows, rather than appearing at an instability. A level
 face does not act on the matter (CT2.b). Both candidates that remain, (a) the finer field and (d) the
 noise per cell, predict this; test (d) (q0164) separates them. No cause is named.
+
+## 2026-12-02T23:07Z  batch 71: q0164 ended; seen before writing; predictions OF56N8, CD, FL
+
+q0164 (G3A-56-N8, run C-20261202-165348-9a5f815, test (d) of decision 0072 item 3) ended: chain DONE
+at tlim 600 M, last job 6103 COMPLETED (queue history 22:08:31Z); being closed now. Seen before
+writing (finder status file only, read with awk): 300 searches, the first found at t = 288 M (area
+mass 0.694, reason 0), found in every search from 288 M to 598 M (156 found, none lost after the
+first), the 144 earlier ones "mean radius negative"; the in-run area mass at 390 M (ntheta 33,
+lmax 32) 0.999728. So QD (stable to 600 M) is REFUTED by H1; the outcome entry follows the reader.
+History columns seen: int_E and int_E_filtered at t = 0 (1.130118, 1.130278: the filtered integral
+1.4e-4 above). Nothing else seen (lapse, probe, other members' histories not read this session).
+- QD.2 (written 12:25Z, before the run): t_c (alpha_min = 0.3) later than B's 258.89 M.
+- OF56N8 (offline horizon at t_H + 102 = 390 M, the nearest restart file cc.00040.rst; offline_grid.sh
+  "32 32n65", threaded core-v0.10 processor build, six cores):
+  OF56N8.1: case a reproduces the in-run row at 390 M (0.9997278188) to 1e-8. Refuted: a larger
+  difference.
+  OF56N8.2: g32 (ntheta 33, lmax 32, scan, trapped_tol 0.05) found, reason 0, column 16 below 0.05,
+  area mass within 1e-3 of case a [JUDGEMENT, 70 per cent: as q0135's g32]. Refuted: reason 6/7/8 or
+  a mass more than 1e-3 away.
+  OF56N8.3: g32n65 (ntheta 65) not trapped to 0.05 (reason 7) with area mass 4e-3 to 8e-3 above g32,
+  as on q0135 (6.3e-3) [JUDGEMENT, 65 per cent]. Refuted: found and trapped with |m(65) - m(33)| <
+  2e-3 (then the quadrature does not move this member's surface as it moved q0135's, and the
+  difference is a property of the N = 1e6 slice).
+- CD (central density history, new reader cd_read.py: 20 M block means of E_probe, the energy density
+  at the probe at the centre, history column 14, of q0164 beside the full-particle 0.56 members G3A-56
+  (A, seed 1) and G3M16-56 (B); the probe gives a point value, CT2 gave cube means, so the levels
+  differ and only the ratios are compared):
+  CD.1: B/A(full) block means above 1 from 40-60 M on and rising (CT2 read 0.969^-1, 0.951^-1,
+  0.882^-1 in the 0.25 M cube at 50, 100, 150 M) [JUDGEMENT, 70 per cent]. Refuted: B/A within 1 per
+  cent of 1 up to 150 M (then the probe does not show what the cubes showed).
+  CD.2: q0164/A(full) above 1 by at least half of B's excess at 100 and 150 M, i.e. the N/8 member on
+  A follows B before either collapses [JUDGEMENT, 55 per cent: (d) acting from the start, as CT2 read
+  for B]. Refuted: q0164/A(full) within 1 per cent of 1 at 50-150 M (then the N/8 member departs
+  late, at an instability, not from the start).
+  CD.3: the scatter of single samples about the 20 M block mean of q0164 is 2 to 4 times that of
+  A(full) (noise per cell sqrt(8)) [JUDGEMENT, 60 per cent]. Refuted: a ratio below 1.5.
+- FL (decision 0075 item 6, the source filter at level faces; read from the histories:
+  delta_f = int_E_filtered / int_E - 1, columns 24 and 9 of cc.nrpic.hst, over the run, for q0164,
+  G3A-56, G3M16-56 and G3A-60 seed 1): FL.1: |delta_f| on every member between 5e-5 and 1e-3 before
+  collapse (core's two-level flat-space test read 1.4e-4 to 6.5e-4) [JUDGEMENT, 65 per cent]. FL.2:
+  after collapse, with the matter inside the innermost level (no face in the matter), |delta_f| falls
+  below 5e-5 [JUDGEMENT, 50 per cent]. Refuted: |delta_f| above 1e-3 at any time (then the filter's
+  loss exceeds every bound of section 7 that it enters, and B1(c) needs it subtracted first).
