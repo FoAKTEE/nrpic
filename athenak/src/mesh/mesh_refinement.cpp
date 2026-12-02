@@ -31,6 +31,7 @@
 #include "radiation/radiation.hpp"
 #include "coordinates/adm.hpp"
 #include "z4c/z4c.hpp"
+#include "maxwell/maxwell.hpp"
 #include "particles/particles.hpp"
 #include "z4c/z4c_amr.hpp"
 #include "prolongation.hpp"
@@ -116,6 +117,9 @@ MeshRefinement::MeshRefinement(Mesh *pm, ParameterInput *pin) :
   if (pm->pmb_pack->pz4c != nullptr) {
     ncc_tosend += (pm->pmb_pack->pz4c->nz4c);
   }
+  if (pm->pmb_pack->pmaxwell != nullptr) {
+    ncc_tosend += (pm->pmb_pack->pmaxwell->nmaxwell);
+  }
   int nmb = std::max((pm->pmb_pack->nmb_thispack), (pm->nmb_maxperrank));
   // number of cells per MB, including ghost zones
   int ncells = (pm->mb_indcs.nx1 + 2*pm->mb_indcs.ng);
@@ -182,6 +186,12 @@ void MeshRefinement::AdaptiveMeshRefinement(Driver *pdriver, ParameterInput *pin
     }
     if (pmbp->pz4c != nullptr) {
       (void) pmbp->pz4c->NewTimeStep(pdriver, pdriver->nexp_stages);
+    }
+    if (pmbp->pz4c != nullptr && pmbp->pmaxwell != nullptr) {
+      pmbp->pz4c->Z4cToADM(pmbp);
+    }
+    if (pmbp->pmaxwell != nullptr) {
+      (void) pmbp->pmaxwell->NewTimeStep(pdriver, pdriver->nexp_stages);
     }
     // NRPIC particles keep their records; ownership, metric arrays and deposited
     // sources are rebuilt on the new hierarchy
@@ -523,6 +533,7 @@ void MeshRefinement::RedistAndRefineMeshBlocks(ParameterInput *pin, int nnew, in
   mhd::MHD* pmhd = pm->pmb_pack->pmhd;
   radiation::Radiation* prad = pm->pmb_pack->prad;
   z4c::Z4c* pz4c = pm->pmb_pack->pz4c;
+  maxwell::Maxwell* pmaxwell = pm->pmb_pack->pmaxwell;
   adm::ADM* padm = pm->pmb_pack->padm;
   if ((ndel > 0) && (pmhd != nullptr)) {
     RestrictFC(pmhd->b0, pmhd->coarse_b0);
@@ -556,6 +567,9 @@ void MeshRefinement::RedistAndRefineMeshBlocks(ParameterInput *pin, int nnew, in
     if (pz4c != nullptr) {
       DerefineCCSameRank(pz4c->u0, pz4c->coarse_u0);
     }
+    if (pmaxwell != nullptr) {
+      DerefineCCSameRank(pmaxwell->u0, pmaxwell->coarse_u0);
+    }
   }
 
   // Step 6.
@@ -576,6 +590,9 @@ void MeshRefinement::RedistAndRefineMeshBlocks(ParameterInput *pin, int nnew, in
   } else if (padm != nullptr) {
     CopyCC(padm->u_adm);
   }
+  if (pmaxwell != nullptr) {
+    CopyCC(pmaxwell->u0);
+  }
   // Step 7.
   // Copy evolved physics variables for MBs flagged for refinement from source fine array
   // to target coarse array, when both are on same rank.
@@ -592,6 +609,9 @@ void MeshRefinement::RedistAndRefineMeshBlocks(ParameterInput *pin, int nnew, in
     }
     if (pz4c != nullptr) {
       CopyForRefinementCC(pz4c->u0, pz4c->coarse_u0);
+    }
+    if (pmaxwell != nullptr) {
+      CopyForRefinementCC(pmaxwell->u0, pmaxwell->coarse_u0);
     }
   }
 
@@ -627,6 +647,11 @@ void MeshRefinement::RedistAndRefineMeshBlocks(ParameterInput *pin, int nnew, in
     }
     if (pz4c != nullptr) {
       RefineCC(new_to_old, pz4c->u0, pz4c->coarse_u0, true);
+    }
+    if (pmaxwell != nullptr) {
+      const bool use_z4c_bval =
+          pm->three_d && (pm->mb_indcs.ng == 2 || pm->mb_indcs.ng == 4);
+      RefineCC(new_to_old, pmaxwell->u0, pmaxwell->coarse_u0, use_z4c_bval);
     }
   }
 

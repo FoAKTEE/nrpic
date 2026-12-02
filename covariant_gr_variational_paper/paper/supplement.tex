@@ -1,0 +1,186 @@
+\documentclass[aps,prx,onecolumn,10pt,superscriptaddress,notitlepage,floatfix]{revtex4-2}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\order}{\mathcal{O}}
+\newcommand{\Lie}{\mathcal{L}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\begin{document}
+
+\title{Supplemental Material: Quantitative Verification Ledger for Covariant Variational Coupling in General Relativity}
+
+\author{Haiyang Wang}
+\noaffiliation
+
+\date{\today}
+
+\maketitle
+
+This Supplemental Material provides the complete quantitative numerical ledger supporting the main text. All results use geometrized units ($G = c = 1$) and metric signature $(-,+,+,+)$, following the notation of the main paper.
+
+\section{Compact-Body Conservation, Horizon Regularity, and Self-Torque Ledger}
+
+Table~\ref{tab:s_noether} compiles the pointwise and integrated covariant conservation audits verifying Noether's first and second theorems, freezing-lapse Dominant Energy Condition (DEC) bounds, and strong-field horizon crossing for both the nonlinear Detweiler--Whiting puncture split and the 4D hyperelastic worldtube.
+
+\begin{table*}[htbp]
+\centering
+\caption{Quantitative covariant conservation and horizon-crossing ledger for compact bodies.}
+\label{tab:s_noether}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{0.21\textwidth}L{0.23\textwidth}L{0.29\textwidth}L{0.22\textwidth}@{}}
+\toprule
+Benchmark & Quantity measured & Measured value & Reference / target \\
+\midrule
+Variational $S_{\rm coord}$ (Noether 1st) & Integrated $|\int \mathcal{C}_k \dd^3 x|$ & $5.21 \times 10^{-16}$ & $0$ (exact) \\
+Variational $S_{\rm coord}$ identity & Analytic residual discrepancy & $2.28 \times 10^{-16}$ to $1.14 \times 10^{-14}$ & $0$ (identity) \\
+Variational $S_{\rm coord}$ width sweep & Pointwise $\|\mathcal{C}\|_{L^1}$ exponent in $\sigma$ & $1.003$ & $1.000$ ($\order(\sigma)$) \\
+Naive smeared integrated residual & Scaling exponent in $\sigma$ & $2.000$ & $2.000$ ($\order(\sigma^2)$) \\
+Dynamical BH+GW ($\sigma = 0.40 \to 0.05$) & Naive $\bar{\Gamma}$ pointwise $\|\sqrt{-g}\nabla_\mu T^{\mu\nu}\|_{L^1}$ & $1.18 \times 10^{-2}$ $\to$ $1.46 \times 10^{-3}$ & $\order(\sigma)$ failure \\
+Dynamical BH+GW ($\sigma = 0.40 \to 0.05$) & $S_{\rm coord}$ pointwise (integrated) & $1.48 \times 10^{-2}$ $\to$ $1.84 \times 10^{-3}$ ($\le 4.7 \times 10^{-9}$) & $\order(\sigma)$ pointwise \\
+Dropped $\delta\mathcal{W}/\delta g_{\mu\nu}$ audit & Proper-distance kernel Hilbert error & $7.14 \times 10^{-1}$ & $\order(1)$ failure \\
+4D hyperelastic worldtube & Pointwise $\|\sqrt{-g}\nabla_\mu T^{\mu\nu}\|_{L^1}$ & $5.34 \times 10^{-9}$ & Pointwise $0$ \\
+Covariant geodesic congruence & Across $r = 2M_0$ ($L^1$ err, order, $\max v_n^2$) & $1.03 \times 10^{-6}$ $\to$ $4.02 \times 10^{-9}$, $4.00$, $0.111$ & $\order(h^4)$, DEC $< 1$ \\
+Independent Noether cross-check & Smeared vs scalar wavepacket vs dust cloud & $5.34 \times 10^{-3}$ vs $3.15 \times 10^{-7}$ vs $5.17 \times 10^{-11}$ & Covariant convergence \\
+Freezing lapse ($\alpha_{\min}=10^{-1}\to 10^{-4}$) & Smeared $\|S_i\|_\gamma/\rho_H$ and $S/\rho_H$ & $3.54$ $\to$ $3.53 \times 10^3$; $12.5$ $\to$ $1.25 \times 10^7$ & $\alpha_{\min}^{-1}, \alpha_{\min}^{-2}$ blowup \\
+Freezing lapse ($\alpha_{\min} = 10^{-4}$) & Smeared spacelike fraction vs Darboux ratios & $0.455$ vs $\|S_i\|_\gamma/\rho_H=0.5774$, $S/\rho_H=0.3333$ & Strictly $< 1$ \\
+Kerr--Schild plunge ($r = 6 \to 0.498 M_0$) & GL2 $\max|\Delta E|$, $\max|\Delta L_z|$, $\max v_n^2$ & $4.37 \times 10^{-8}$, $1.38 \times 10^{-14}$, $0.9770$ & Causal, $\det M$ err $9.99 \times 10^{-16}$ \\
+Factored distance ($r=1.2M_0, R=1.5M_0$) & $\min s_{\rm pos}^2$ and residual order vs raw Synge & $+1.420 \ge 0$, $\order(\Delta x^{4.00})$ & Globally $\ge 0$ \\
+Worldtube plunge ($\alpha_{\min}=1.00\times 10^{-8}$) & $\max|v_n|$, DEC margin, $\max(\rho_H/m_p)$ & $0.740$, $0.260$, $1.49$ & Causal, $1/\alpha$-free \\
+Exterior horizon leakage ($r > 2M_0$) & Compact Wendland vs Gaussian kernel & $0.0$ vs $1.62 \times 10^{-3}$ & Exact zero leakage \\
+Long stationary orbit ($T = 6000 M_0$) & Secular $\dd E/\dd t$: RK4 vs GL2 & $-3.97 \times 10^{-10}/M_0$ vs $-4.93 \times 10^{-13}/M_0$ & $800\times$ reduction \\
+Kerr--Schild $8000$-step GL1 orbit & Angular-momentum drift $|\Delta L_z|$ & $2.22 \times 10^{-14}$ & Bounded symplectic \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:s_selftorque} compiles all weak-field circular-orbit self-torque measurements, flat-space and $2:1$ adaptive mesh refinement (AMR) reciprocity checks, long-orbit temporal coupling comparisons, and strong-field plunge quasinormal ringdown and recoil extractions.
+
+\begin{table*}[htbp]
+\centering
+\caption{Quantitative ledger for all five spurious self-torque mechanisms, $2:1$ AMR reciprocity, and strong-field plunges.}
+\label{tab:s_selftorque}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{0.21\textwidth}L{0.23\textwidth}L{0.29\textwidth}L{0.22\textwidth}@{}}
+\toprule
+Benchmark & Scheme / quantity & Measured value & Baseline / analytic target \\
+\midrule
+Nordtvedt width check & Coordinate-fixed $\sigma_{\rm coord}$ vs proper scaling & $2.18 \times 10^{-7}$ vs $0.0$ & Exact SEP cancellation \\
+$1+1$D flat wave ($v=0.4$) & DTI+RK4+KO self-drag ($\Delta p_{\rm final}, \dd E/\dd t$) & $-1.380 \times 10^{-3}$, $-4.95 \times 10^{-5}$ & Nonzero KO drag \\
+$1+1$D flat wave ($v=0.4$) & ITD+Symplectic Strang ($\max|\Delta E|, \dd E/\dd t$) & $2.37 \times 10^{-5}$, $-7.39 \times 10^{-9}$ & $170\times$ below ITD+RK4 \\
+$1+1$D $2:1$ AMR crossing & $\max|\Delta p|$: DTI vs ITD vs Puncture-Matched & $2.20 \times 10^{-3}$ vs $1.11 \times 10^{-3}$ vs $7.51 \times 10^{-7}$ & $3000\times$ AMR suppression \\
+2D active self-field ($|\bm{v}|=0.6$) & SBP+Split $\max\|\bm{F}\|$, $\|\Delta\bm{v}\|$ ($\|\Phi\|_\infty=9.71\times 10^{-3}$) & $4.16 \times 10^{-20}$, $5.55 \times 10^{-17}$ & Broken DTI $6.72 \times 10^{-2}$ \\
+2D active unsubtracted ITD+GL2 & Energy drift $|\Delta E|/E$, Peierls ripple & $1.48 \times 10^{-7}$, $5.71 \times 10^{-4}$ & Independent SBP $7.17 \times 10^{-19}$ \\
+$63$-DOF $2:1$ AMR Galerkin & PoU err, mass err, reflection force (raw $\to$ split) & $0.0$, $3.99 \times 10^{-17}$, $5.30 \times 10^{-6}$ $\to$ $3.15 \times 10^{-19}$ & Exact AMR cliff removal \\
+Orbit ($R_0=20M_0, q=10^{-2}$) & Lagged torque scaling \& ratio to $2.5\mathrm{PN}$ ($\sigma=1.5$) & $q^{2.000}\sigma^{-2.023}$, $\|a_{\rm lag}\|/a_{\rm N} = 4.10 \times 10^{-2}$ & $1147\times$ Peters--Mathews \\
+Orbit ($R_0=20M_0, q=10^{-2}$) & KO torque scaling vs Puncture-Split under lag & $q^{2.000}\sigma^{-3.999}$ vs $\|a_{\rm punc,lag}\|/a_{\rm N} = 0.000$ & Exact suppression at $s=0$ \\
+Orbit $\partial_r\beta^r$ shear torque & Non-variational $\bar{\Gamma}$ $\dot{R}$ scaling ($\sigma=0.5M_0$) & $(q/\sigma)^{1.999995}$ ($2.09\times$ Peters--Mathews) & Exponent $2.000000$ \\
+Orbit variational GL4 + split & Conservative $\dot{R}_{\rm gc}$, $|\Delta L_z|/L_z$, $|\Delta E|/E$ & $5.44 \times 10^{-18}$, $1.57 \times 10^{-15}$, $1.78 \times 10^{-16}$ & $2.5\mathrm{PN}$ forced $\dot{R}=-1.785\times 10^{-5}$ \\
+Scalar-wave $3+1$ proxy ($R_0=20M_0$) & Relative flux err at $R_W=3M_0$ and $R_W=6M_0$ & $2.92 \times 10^{-3}$ and $2.6 \times 10^{-4}$ & $L_{\rm exact} = 2.30395 \times 10^{-10}$ \\
+Strong-field $80$-orbit ($R_0=8M_0$) & Async Lie vs RK4 vs Symplectic GL2 ($|\Delta J|/J$) & Blowup step $4811$ vs $7.73 \times 10^{-8}$ vs $8.37 \times 10^{-15}$ & Bounded symplectic \\
+Puncture plunge ($q=10^{-3}$) & $\omega_{220} M_0$ and $\omega_{330} M_0$ & $0.37195 - 0.08900\ii$; $0.59641 - 0.09088\ii$ & Leaver $0.37367 - 0.08896\ii$; $0.59944 - 0.09270\ii$ \\
+Puncture plunge budget & $\Delta M_{\rm AH}/M_0$, $\Delta J_{\rm AH}/M_0^2$, $E_{\rm rad}$, $P_{\rm recoil}$ & $9.47\times 10^{-4}$, $3.20\times 10^{-3}$, $2.25\times 10^{-10}$, $1.75\times 10^{-11}$ & $E_{\rm H,wave} = 7.87 \times 10^{-9}$ \\
+Worldtube plunge ($q=10^{-3}$) & $\omega_{220} M_0$, $\omega_{330} M_0$, $|\bm{v}_{\rm kick}|$, $E_{\rm rad}/(q^2 M_0)$ & $0.37412 - 0.08007\ii$; $0.58934 - 0.09703\ii$; $0.1139 q^2$; $0.533$ & Single-mode recoil $= 0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Massive and Null Einstein--Vlasov--Boltzmann Ledger}
+
+Table~\ref{tab:s_vlasov} summarizes the symplectic Kerr--Schild transport, quadratic THB-spline $2:1$ AMR conservation, exponential-convex-dual Anderson--Witting relaxation, FCT-limited UGKS diffusion, and coupled spherical Einstein--Vlasov verification benchmarks across both massive ($\varepsilon = 1$) and null ($\varepsilon = 0$) sectors.
+
+\begin{table*}[htbp]
+\centering
+\caption{Quantitative ledger for massive ($\varepsilon = 1$) and null ($\varepsilon = 0$) Einstein--Vlasov--Boltzmann verification.}
+\label{tab:s_vlasov}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{0.21\textwidth}L{0.23\textwidth}L{0.29\textwidth}L{0.22\textwidth}@{}}
+\toprule
+Benchmark & Metric verified & Measured value & Baseline / reference \\
+\midrule
+KS bound orbit ($85.5$ orbits, $\Delta t=2M$) & GL1 $\|J^\top\Omega J - \Omega\|_\infty$, $|\det J - 1|$ & $7.60 \times 10^{-15}$, $4.44 \times 10^{-16}$ & RK4 $7.68 \times 10^{-7}$, $3.62 \times 10^{-8}$ \\
+KS bound orbit ($85.5$ orbits) & GL2 $\max|\Delta E|$, mass-shell residual & $3.27 \times 10^{-11}$, $8.88 \times 10^{-16}$ & RK4 secular drift $2.05 \times 10^{-9}$ \\
+KS plunge ($r = 6 \to 0.59 M$, $\varepsilon = 1$) & Rel $|\Delta E|$, mass-shell, $v_n$ range & $8.20 \times 10^{-11}$, $5.33 \times 10^{-15}$, $[0.480, 0.958]$ & Strictly subluminal across $r=2M$ \\
+KS plunge ($r = 6 \to 0.59 M$, $\varepsilon = 0$) & Rel $|\Delta E|$, mass-shell, $v_n$ & $1.08 \times 10^{-10}$, $3.55 \times 10^{-15}$, $1.000000000000$ & Exact luminal; $b$ err $0.0$ at $r=3M$ \\
+Dynamical $3+1$ metric ($\varepsilon=1, 0$) & Liouville $|\det J - 1|$; GL1/GL2 orders & $6.66\times 10^{-16}$, $2.22\times 10^{-16}$; $2.00$, $4.00$ & Non-autonomous symplectic \\
+2D $2:1$ AMR THB ($N_{\rm act}=119$) & PoU, $\nabla$PoU, $\min\phi$, $\min\lambda(\gamma_h^{-1})$ & $8.88\times 10^{-16}$, $1.83\times 10^{-15}$, $0.0$, $0.678$ & $C^1$ jump at $10^{-8}$: $2.96\times 10^{-8}$ \\
+2D AMR deposition ($\varepsilon=1, 0$) & Integral err $(E, P, \alpha S)$, Cauchy--Schwarz & $\le 1.25 \times 10^{-15}$, $0.0$ & Flat self-force $3.05 \times 10^{-19}$ \\
+Uniform AMR kick \& regridding & $\max|\dot{P}|$, refine $|\Delta H|/H$, coarsen err & $7.77\times 10^{-16}$, $3.32\times 10^{-16}$, $1.64\times 10^{-15}$ & Width-jump kick $1.25 \times 10^{-2}$ \\
+Coupled 1D AMR symplectic EV & Power reciprocity err, $|\Delta H_{\rm tot}|/H_0$ & $2.47 \times 10^{-17}$, $6.24 \times 10^{-7}$ & Active $|\Delta H_{\rm mat}| = 5.14 \times 10^{-3}$ \\
+3D Landau--Lifshitz ($v \le 0.99$) & Max eigenvalue residual ($480$ modes) & $8.67 \times 10^{-16}$ & Monotone; null beam $e^* = 0$ \\
+Homogeneous AW ($\Delta t/\tau_R \in [10^{-4}, 10^6]$) & $|\Delta T^{0\nu}|/T^{00}$, $\Delta\mathcal{S}_H - D_{\rm KL}$ & $\le 1.35 \times 10^{-15}$ ($\le 9.39\times 10^{-15}$), $\ge -6.0\times 10^{-14}$ & Linearized AW $5.6\times 10^{-3}$ to $7.0\times 10^{-3}$ \\
+$1+1$D AP Boltzmann ($\mathrm{Kn} = 10^{-6}$) & $|\Delta E|/E$, $\|f-f_{\rm eq}\|_1$, vs KFVS Euler & $\le 5.7\times 10^{-15}$, $0.0$, $1.11\times 10^{-14}$ & Causal edge $\le 10^{-15}$; $|P/e-1/3|=2.22\times 10^{-16}$ \\
+Thick diffusion ($\kappa_{\rm cell}=20, e_{\rm bg}=1$) & FCT-UGKS $L^2$ err, $\min\theta^{\rm FCT}$, $|\Delta E|/E$ & $5.74 \times 10^{-3}$, $1.000$, $1.01 \times 10^{-14}$ & Naive IMEX $1.85 \times 10^{-1}$ ($32.2\times$ worse) \\
+Vacuum front ($\kappa_{\rm cell}=20, e_{\rm bg}=0$) & FCT-UGKS $\min f$, $|\Delta E|/E$, $L^2$ err & $0.0$, $7.14 \times 10^{-15}$, $9.27 \times 10^{-2}$ & Iface-only $\min f = -0.1585$; IMEX $3.04 \times 10^{-1}$ \\
+Spherical EV ($[0, R_{\max}]$ folded) & PoU, $\nabla$PoU, $|\phi_0'(0)|$, Ham order & $3.33\times 10^{-16}$, $3.55\times 10^{-15}$, $0.0$, $1.94$ & $\nabla_\mu T^{\mu\nu}$ convergence order $2.00$ \\
+Spherical implosion ($\varepsilon=1$ / $\varepsilon=0$) & $\max(2m/r)$, $\min\alpha$, $|\Delta M_{\rm ADM}|/M$ & $0.394$, $0.724$, $5.86\times 10^{-4}$ / $0.301$, $0.803$, $4.48\times 10^{-4}$ & Refined $|\Delta M_{\rm ADM}|/M = 2.09\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Charged Einstein--Maxwell--Vlasov and Extremal Collapse Ledger}
+
+Tables~\ref{tab:s_dec} and~\ref{tab:s_extremal} record all three-dimensional warped DEC cochain tests, $2:1$ AMR refluxing residuals, Maxwell--Z4c divergence cleaning, stationary $1+\log$ extremal trumpet asymptotics, Well-Balanced Majumdar--Papapetrou static throat tests, spherical GPG covariant conservation convergence, and near-extremal critical collapse bisections.
+
+\begin{table*}[htbp]
+\centering
+\caption{Quantitative ledger for curved-space DEC cochains, AMR refluxing, Maxwell--Z4c cleaning, and near-extremal RN crossing.}
+\label{tab:s_dec}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{0.21\textwidth}L{0.23\textwidth}L{0.29\textwidth}L{0.22\textwidth}@{}}
+\toprule
+Benchmark & Metric verified & Measured value & Baseline / reference \\
+\midrule
+3D curved DEC ($12^3$, $80$ steps) & Continuity, $\|D_i E^i - 4\pi\rho_q\|_\infty$, $\|D_i B^i\|_\infty$ & $2.52 \times 10^{-14}$, $1.23 \times 10^{-14}$, $1.20 \times 10^{-15}$ & 6D Liouville $2.67 \times 10^{-11}$ \\
+3D curved DEC ($200$ steps) & Gauss, $\mathrm{div}_h\mathcal{B}$, continuity & $8.22 \times 10^{-15}$, $9.31 \times 10^{-16}$, $1.59 \times 10^{-15}$ & Naive midpoint $7.34 \times 10^{-4}$ ($9\times 10^{10}\times$) \\
+Independent warped 3D DEC audit & Curved Gauss residual vs non-densitized & $2.58 \times 10^{-14}$ vs $6.42$ & $D_i B^i = 0.0$ \\
+$2$-level $2:1$ AMR DEC refluxing & Continuity and Gauss residual ($120$ particles) & $2.66 \times 10^{-15}$, $1.77 \times 10^{-14}$ & Exact transpose restriction \\
+Maxwell--Z4c cleaning ($\kappa_\Psi=1.5$) & $\|\mathcal{C}_E(T=10)\|_{L^2}/\|\mathcal{C}_E(0)\|_{L^2}$ & $4.67 \times 10^{-3}$ ($214\times$ damping) & Initial $\|\mathcal{C}_E(0)\|_{L^2} = 0.2008$ \\
+Near-extremal RN plunge ($|Q|/M=0.999$) & $r_{\min}/M < R_+/M$, $|\Delta\mathcal{E}_\infty|/|\mathcal{E}_\infty|$, mass-shell & $0.7185 < 1.04471$, $5.84\times 10^{-11}$, $4.44\times 10^{-16}$ & Smooth GPG horizon crossing \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Quantitative ledger for extremal $1+\log$ degeneracy, Well-Balanced Majumdar--Papapetrou throats, GPG conservation, and critical collapse.}
+\label{tab:s_extremal}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{0.21\textwidth}L{0.23\textwidth}L{0.29\textwidth}L{0.22\textwidth}@{}}
+\toprule
+Benchmark & Parameters / regime & Measured value & Analytic / baseline comparison \\
+\midrule
+$1+\log$ trumpet ($|Q|/M = 0.9999$) & $\epsilon_{\rm ext} = 0.014142$ & $\alpha_c/\epsilon_{\rm ext}^2 = 0.49973$, $C_{\rm tr}/(M^2\epsilon_{\rm ext}) = 1.00007$ & Exact $1/2$, $1$; $R_c/M = 1.0001999$ \\
+$1+\log$ trumpet ($\epsilon_{\rm ext}=10^{-3}$) & Extreme near-extremal check & $\alpha_c/\epsilon_{\rm ext}^2 = 0.5021$, $C_{\rm tr}/(M^2\epsilon_{\rm ext}) = 1.0020$ & Exact $1/2$, $1$ \\
+Majumdar--Papapetrou ($\chi_{\rm th} = 0.80$) & $a_{\max} = 5.00$, $\alpha_{\min} = 3.65 \times 10^{-3}$ & Well-Balanced $\max|\dot{p}_r| = 5.43 \times 10^{-16}$ & Naive FD $2.60 \times 10^{-4}$ \\
+Majumdar--Papapetrou ($\chi_{\rm th} = 0.95$) & $a_{\max} = 19.96$, $\alpha_{\min} = 4.35 \times 10^{-7}$ & Well-Balanced $\max|\dot{p}_r| = 1.67 \times 10^{-15}$ & Naive FD $1.14 \times 10^{-3}$ \\
+Majumdar--Papapetrou ($\chi_{\rm th} = 0.99$) & $a_{\max} = 98.04$, $\alpha_{\min} = 1.93 \times 10^{-16}$ & Well-Balanced $\max|\dot{p}_r| = 3.90 \times 10^{-15}$ & Naive FD $2.32 \times 10^{-3}$ \\
+Spherical GPG convergence ($N_r = 200$) & $M_{\rm ADM} = 0.8620$, $|Q|/M_{\rm ADM} = 0.7959$ & $\|m_{\rm MS}^{\rm evol} - m_{\rm MS}^{\rm Ham}\|_\infty = 8.224 \times 10^{-4}$ & Origin PoU \& $Q$ err $1.11 \times 10^{-16}$ \\
+Spherical GPG convergence ($N_r = 400$) & Same shell configuration & $\|m_{\rm MS}^{\rm evol} - m_{\rm MS}^{\rm Ham}\|_\infty = 2.118 \times 10^{-4}$ & Observed order $1.957$ \\
+Spherical GPG convergence ($N_r = 800$) & $|\Delta M_{\rm ADM}|/M_{\rm ADM} = 5.44 \times 10^{-7}$ & $\|m_{\rm MS}^{\rm evol} - m_{\rm MS}^{\rm Ham}\|_\infty = 5.317 \times 10^{-5}$ & Order $1.994$; $|\Delta Q_{\rm tot}|=2.22\times 10^{-16}$ \\
+Type I bisection ($L_{\rm ang}=1.25$) & $q_s/m_s = 0.30$ ($|Q|/M = 0.2675$) & $p_* = 0.238822$, log scaling $R^2 = 0.9970$ & Holding time $\tau_{\rm hold} = 2.19 \to 9.76$ \\
+Type I bisection ($L_{\rm ang}=1.25$) & $q_s/m_s = 0.92$ ($|Q|/M = 0.7278$) & $p_* = 0.425308$, log scaling $R^2 = 0.9970$ & Upward threshold shift by repulsion \\
+Over-charged core fission ($L_{\rm ang}=0$) & $q_s/m_s = 1.05$, $|Q_{\rm tot}|/M_{\rm ADM} = 1.0408$ & $p_* = -0.218248$: bounce vs capture & $\max\sigma_{\rm PG} = 0.3878$ vs $1.00075$ \\
+Near-extremal slowing down & $|Q|/M = 0.98$ $\to$ $0.999$ $\to$ $0.99999$ & $r_b/M = 1.4370$ $\to$ $1.0784$ $\to$ $1.00749$ & $\lambda_1 M = 0.09637$ $\to$ $0.03845$ $\to$ $0.004406$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\end{document}

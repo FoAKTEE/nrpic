@@ -80,6 +80,8 @@ class ProblemGenerator {
   void NrpicConformallyFlat(ParameterInput *pin, const bool restart);
   void NrpicCosmology(ParameterInput *pin, const bool restart);
   void ScalarFieldTests(ParameterInput *pin, const bool restart);
+  void EmvTests(ParameterInput *pin, const bool restart);
+  void EmvExtremal(ParameterInput *pin, const bool restart);
 
   // predefined problem generator functions for unit tests
   void EOSCompose(ParameterInput *pin, const bool restart);

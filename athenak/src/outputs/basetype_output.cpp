@@ -27,6 +27,7 @@
 #include "z4c/tmunu.hpp"
 #include "z4c/z4c.hpp"
 #include "scalar_field/scalar_field.hpp"
+#include "maxwell/maxwell.hpp"
 #include "srcterms/srcterms.hpp"
 #include "srcterms/turb_driver.hpp"
 #include "gravity/gravity.hpp"
@@ -725,6 +726,51 @@ BaseTypeOutput::BaseTypeOutput(ParameterInput *pin, Mesh *pm, OutputParameters o
           out_params.variable.compare(scalarfield::ScalarField::SF_names[v]) == 0) {
         outvars.emplace_back(scalarfield::ScalarField::SF_names[v], v,
                              &(pm->pmb_pack->pscalar->u0));
+      }
+    }
+  }
+
+  // curved-space Maxwell
+  if (out_params.variable.compare(0, 7, "maxwell") == 0) {
+    if (pm->pmb_pack->pmaxwell == nullptr) {
+      std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__
+         << std::endl << "Output of Maxwell variables requested in <output> block '"
+         << out_params.block_name << "' but there is no <maxwell> block"
+         << std::endl;
+      exit(EXIT_FAILURE);
+    }
+    maxwell::Maxwell *pem = pm->pmb_pack->pmaxwell;
+    if (out_params.variable.compare("maxwell_E") == 0) {
+      for (int v = maxwell::Maxwell::I_EM_EX; v <= maxwell::Maxwell::I_EM_EZ; ++v) {
+        outvars.emplace_back(maxwell::Maxwell::EM_names[v], v, &(pem->u0));
+      }
+    } else if (out_params.variable.compare("maxwell_B") == 0) {
+      for (int v = maxwell::Maxwell::I_EM_BX; v <= maxwell::Maxwell::I_EM_BZ; ++v) {
+        outvars.emplace_back(maxwell::Maxwell::EM_names[v], v, &(pem->u0));
+      }
+    } else if (out_params.variable.compare("maxwell_j") == 0) {
+      for (int v = 0; v < maxwell::Maxwell::nemj; ++v) {
+        outvars.emplace_back(maxwell::Maxwell::EMJ_names[v], v, &(pem->u_j));
+      }
+    } else if (out_params.variable.compare("maxwell_divE") == 0) {
+      out_params.contains_derived = true;
+      out_params.n_derived += 1;
+      outvars.emplace_back("maxwell_divE", 0, &(derived_var));
+    } else if (out_params.variable.compare("maxwell_divB") == 0) {
+      out_params.contains_derived = true;
+      out_params.n_derived += 1;
+      outvars.emplace_back("maxwell_divB", 0, &(derived_var));
+    } else if (out_params.variable.compare("maxwell_div") == 0) {
+      out_params.contains_derived = true;
+      out_params.n_derived += 2;
+      outvars.emplace_back("maxwell_divE", 0, &(derived_var));
+      outvars.emplace_back("maxwell_divB", 1, &(derived_var));
+    } else {
+      for (int v = 0; v < maxwell::Maxwell::nmaxwell; ++v) {
+        if (out_params.variable.compare("maxwell") == 0 ||
+            out_params.variable.compare(maxwell::Maxwell::EM_names[v]) == 0) {
+          outvars.emplace_back(maxwell::Maxwell::EM_names[v], v, &(pem->u0));
+        }
       }
     }
   }

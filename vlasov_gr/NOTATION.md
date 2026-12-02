@@ -33,10 +33,12 @@ Units: geometrized $G = c = 1$, signature $(-,+,+,+)$. Greek indices $\mu, \nu, 
 | $B_1, B_2, B_3, \omega_{Cp}, \ell_p, \ell_{\rm cap}$ | `\lcap` | B-spline shape functions, AMR leaf weights, representation level, and cap | method (deposition) |
 | $\sigma_{c+1/2}, F_{c+1/2}, \kappa, w_1$ | | harmonic face metric conductance, intercell flux, and filter coupling | method (filter) |
 | $d_0, d_1, \theta_{\rm lim}, s_{\rm m}, \nu_{\rm CFL}$ | | causal stage base, rate/increment, causality limiter, multi-rate stride, Courant factor | method (coupling) |
+| $\sigma_{\rm c}, K_p, H_{\rm cov}, w_h, J_p^i, \mathcal{I}_\alpha$ | | variational Gaussian cloud width, normalization kernel, regularized Lorentz scalar, horizon-blend weight, cell-metric Jacobian, regularized action integrand | method (variational) |
 | $\psi, \psi_s, u, W_i, \bar{A}_{ij}$ | | York--Lichnerowicz conformal factor, analytical puncture piece, potential, and vector potential | method (ID & AMR) |
 | $q_{\rm AMR}, \varepsilon_i$ | | L\"ohner refinement monitor $\alpha\chi^{-7/4}$ and normalized second-difference indicator | method (ID & AMR) |
-| $\alpha_{\rm exc}, M_{\rm AH}, \chi_{\rm AH}, M_{\rm MS}, I$ | `\aexc` | lapse excision threshold, horizon mass, horizon dimensionless spin, Misner--Sharp mass, Kretschmann scalar | method (diagnostics) |
+| $\alpha_{\rm exc}, r_{\rm exc}/r_{\rm AH}, M_{\rm AH}, \chi_{\rm AH}, M_{\rm MS}, I$ | `\aexc` | lapse excision threshold, horizon excision ratio, horizon mass, horizon dimensionless spin, Misner--Sharp mass, Kretschmann scalar | method (diagnostics) |
 | $N_{\rm ppc}, \bar{r}, y_c, q = m_p / M_0$ | `\Nppc`, `\rbar` | mean particle count per cell, isotropic radius, cluster central redshift, mass ratio | results & appendices |
+| $R_{\rm geom}, R_\Omega, e_R, e_{d\Omega}, r\Psi_4^{\ell m}, \omega_{220}, \tau_{220}, E_{\rm rad}, J_{\rm rad}$ | | Schwarzschild areal separation, Keplerian frequency radius, radial epicyclic and frequency-derivative eccentricities, Weyl waveform modes, fundamental quasinormal frequency and damping time, radiated energy and angular momentum | results (EMRI) & appendices |
 
 ## Named equations and results
 
@@ -57,6 +59,9 @@ Units: geometrized $G = c = 1$, signature $(-,+,+,+)$. Greek indices $\mu, \nu, 
 | the harmonic face conductance | $\sigma_{c+1/2} = 2\sqrt{\gamma}_c\sqrt{\gamma}_{c+1}/(\sqrt{\gamma}_c+\sqrt{\gamma}_{c+1})$ | Sec.~\ref{sec:method_filter} |
 | the harmonic conservative filter | directional and unsplit seven-point self-adjoint flux filters | Sec.~\ref{sec:method_filter} |
 | the causal stage limiter | local positivity and subluminality limiter $\theta_{\rm lim} \in [0, 1]$ | Sec.~\ref{sec:method_coupling} |
+| the variational cloud action | spherical-Gaussian worldline action $S_p$ with regularized metric coupling | Sec.~\ref{sec:method_varpic} |
+| the variational geodesic force | sixth-order volume-integrated conjugate momentum force matching stress-energy variation | Sec.~\ref{sec:method_varpic} |
+| the horizon-regularized Lorentz scalar | $C^2$ lapse-blended contraction $H_{\rm cov}$ capping strong-field velocity amplification | Sec.~\ref{sec:method_varpic} |
 | the one-sided kinetic flux | MFM boosted normal-observer Riemann moment flux | Sec.~\ref{sec:method_closures} |
 | the Maxwell--J\"uttner majorant | globally dominating three-component Gamma-mixture envelope | Sec.~\ref{sec:method_closures} |
 | the convex momentum projection | exact four-momentum restoration for unequal packet weights | Sec.~\ref{sec:method_closures} |

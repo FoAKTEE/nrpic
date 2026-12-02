@@ -220,14 +220,25 @@ def spec_eccentricity_control(t, R_arr, om_arr, R0, dr_dt_ref, t_junk=45.0):
         R_eq, slp, Ac, As, wr = p
         return (R_eq + slp * tf + Ac * np.cos(wr * tf) + As * np.sin(wr * tf)) - Rf
 
-    p0_R = [float(np.mean(Rf)), dr_dt_ref, float(Rf[0] - np.mean(Rf)), 0.0, w_r_schw]
+    R_mid = float(np.mean(Rf))
+    R_amp = max(1.0, float(np.max(np.abs(Rf - R0))) + 0.5)
+    R_lo = min(R0, R_mid) - R_amp
+    R_hi = max(R0, R_mid) + R_amp
     slp_lo = min(-5.0e-3, 4.0 * dr_dt_ref) if not short_span else 2.5 * dr_dt_ref
-    slp_hi = max(+5.0e-3, -4.0 * dr_dt_ref) if not short_span else 0.0
+    slp_hi = max(+5.0e-3, -4.0 * dr_dt_ref) if not short_span else max(0.0, abs(float(Rf[-1] - Rf[0])) / max(tf[-1] - tf[0], 1.0) * 2.0)
     if slp_lo >= slp_hi:
-        slp_lo, slp_hi = -3.0e-3, 1.0e-4
+        slp_lo, slp_hi = -3.0e-3, 1.0e-3
+    amp_b = max(2.0, 2.0 * R_amp)
+    p0_R = [
+        float(np.clip(R_mid, R_lo + 1e-6, R_hi - 1e-6)),
+        float(np.clip(dr_dt_ref, slp_lo + 1e-9, slp_hi - 1e-9)),
+        float(np.clip(Rf[0] - R_mid, -amp_b + 1e-6, amp_b - 1e-6)),
+        0.0,
+        float(np.clip(w_r_schw, wr_lo + 1e-9, wr_hi - 1e-9)),
+    ]
     r_res = least_squares(
         res_R, p0_R,
-        bounds=([R0 - 1.0, slp_lo, -1.0, -1.0, wr_lo], [R0 + 1.0, slp_hi, +1.0, +1.0, wr_hi]),
+        bounds=([R_lo, slp_lo, -amp_b, -amp_b, wr_lo], [R_hi, slp_hi, +amp_b, +amp_b, wr_hi]),
     )
     R_eq, slp_R, Ac, As, wr_R = [float(v) for v in r_res.x]
     e_R = math.hypot(Ac, As) / R_eq
@@ -239,8 +250,14 @@ def spec_eccentricity_control(t, R_arr, om_arr, R0, dr_dt_ref, t_junk=45.0):
         return (c0 + c1 * t_dom + Com * np.cos(wr * t_dom) + Som * np.sin(wr * t_dom)) - dom_dt
 
     c0_guess = -1.5 * om0 * dr_dt_ref / R0
-    p0_om = [c0_guess, 0.0, 0.0, 0.0, w_r_schw]
     c1_b = 1.0e-9 if short_span else 1.0e-6
+    p0_om = [
+        float(np.clip(c0_guess, -4.9e-4, 4.9e-4)),
+        0.0,
+        0.0,
+        0.0,
+        float(np.clip(w_r_schw, wr_lo + 1e-9, wr_hi - 1e-9)),
+    ]
     om_res = least_squares(
         res_dom, p0_om,
         bounds=([-5e-4, -c1_b, -5e-3, -5e-3, wr_lo], [+5e-4, +c1_b, +5e-3, +5e-3, wr_hi]),

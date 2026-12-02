@@ -29,6 +29,7 @@
 #include "srcterms/turb_driver.hpp"
 #include "particles/particles.hpp"
 #include "scalar_field/scalar_field.hpp"
+#include "maxwell/maxwell.hpp"
 #include "pgen.hpp"
 
 
@@ -641,6 +642,9 @@ ProblemGenerator::ProblemGenerator(ParameterInput *pin, Mesh *pm, IOWrapper resf
   if (pm->pmb_pack->pscalar != nullptr) {
     pm->pmb_pack->pscalar->ReadRestart(pin->GetString("job","restart_file") + ".sf");
   }
+  if (pm->pmb_pack->pmaxwell != nullptr) {
+    pm->pmb_pack->pmaxwell->ReadRestart(pin->GetString("job","restart_file") + ".em");
+  }
 
   // Read cyclic zoom restart data if enabled
   if (pm->pzoom != nullptr && pm->pzoom->read_rst) {
@@ -984,6 +988,11 @@ void ProblemGenerator::CallProblemGenerator(ParameterInput *pin, bool is_restart
     NrpicCosmology(pin, is_restart);
   } else if (pgen_fun_name.compare("scalar_field") == 0) {
     ScalarFieldTests(pin, is_restart);
+  } else if (pgen_fun_name.compare("emv_tests") == 0 ||
+             pgen_fun_name.compare("emv") == 0) {
+    EmvTests(pin, is_restart);
+  } else if (pgen_fun_name.compare("emv_extremal") == 0) {
+    EmvExtremal(pin, is_restart);
 
   // pre-defined unit tests
   } else if (pgen_fun_name.compare("eos_compose") == 0) {

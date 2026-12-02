@@ -29,6 +29,7 @@
 #include "radiation/radiation.hpp"
 #include "radiation/radiation_tetrad.hpp"
 #include "particles/particles.hpp"
+#include "maxwell/maxwell.hpp"
 #include "outputs.hpp"
 #include "utils/current.hpp"
 
@@ -1278,6 +1279,38 @@ void BaseTypeOutput::ComputeDerivedVariable(std::string name, Mesh *pm) {
       }
       pdens(m,0,kp,jp,ip) += 1.0;
     });
+  }
+
+  // Curved-space Maxwell divergence constraints (divE - 4 pi rho_Q, divB)
+  if (name.compare("maxwell_divE") == 0 ||
+      name.compare("maxwell_divB") == 0 ||
+      name.compare("maxwell_div") == 0) {
+    if (derived_var.extent(4) <= 1) {
+      Kokkos::realloc(derived_var, nmb_alloc, n_dv, n3, n2, n1);
+      Kokkos::deep_copy(DevExeSpace(), derived_var, 0.0);
+    }
+    maxwell::Maxwell *pem = pm->pmb_pack->pmaxwell;
+    pem->ComputeDivergences();
+    auto &u_div_ = pem->u_div;
+    auto dv = derived_var;
+    const int idx0 = i_dv;
+    if (name.compare("maxwell_div") == 0) {
+      par_for("maxwell_div_out", DevExeSpace(), 0, nmb - 1, ks, ke, js, je, is, ie,
+      KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+        dv(m, idx0,     k, j, i) = u_div_(m, maxwell::Maxwell::I_EMDIV_E, k, j, i);
+        dv(m, idx0 + 1, k, j, i) = u_div_(m, maxwell::Maxwell::I_EMDIV_B, k, j, i);
+      });
+      i_dv += 2;
+    } else {
+      const int comp = (name.compare("maxwell_divE") == 0)
+                         ? maxwell::Maxwell::I_EMDIV_E
+                         : maxwell::Maxwell::I_EMDIV_B;
+      par_for("maxwell_div1_out", DevExeSpace(), 0, nmb - 1, ks, ke, js, je, is, ie,
+      KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+        dv(m, idx0, k, j, i) = u_div_(m, comp, k, j, i);
+      });
+      i_dv += 1;
+    }
   }
   i_dv = i_dv % n_dv; // reset derived variable index
 }

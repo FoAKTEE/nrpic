@@ -21,7 +21,7 @@
     #error NHISTORY > NREDUCTION in outputs.hpp
 #endif
 
-#define NOUTPUT_CHOICES 157
+#define NOUTPUT_CHOICES 172
 // choices for output variables used in <ouput> blocks in input file
 // TO ADD MORE CHOICES:
 //   - add more strings to array below, change NOUTPUT_CHOICES above appropriately
@@ -102,7 +102,14 @@ static const char *var_choice[NOUTPUT_CHOICES] = {
   // Gravity (153)
   "grav_phi",
   // Scalar field (154-156)
-  "sf_phi", "sf_Pi", "sf"
+  "sf_phi", "sf_Pi", "sf",
+  // Curved-space Maxwell (157-171)
+  "maxwell_Ex", "maxwell_Ey", "maxwell_Ez",
+  "maxwell_Bx", "maxwell_By", "maxwell_Bz",
+  "maxwell_Psi", "maxwell_Phi",
+  "maxwell_E", "maxwell_B", "maxwell",
+  "maxwell_j",
+  "maxwell_divE", "maxwell_divB", "maxwell_div"
 };
 
 

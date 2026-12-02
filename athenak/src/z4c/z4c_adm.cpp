@@ -21,6 +21,7 @@
 #include "z4c/z4c.hpp"
 #include "z4c/tmunu.hpp"
 #include "scalar_field/scalar_field.hpp"
+#include "maxwell/maxwell.hpp"
 #include "coordinates/cell_locations.hpp"
 
 namespace z4c {
@@ -268,9 +269,14 @@ void Z4c::ADMConstraints(MeshBlockPack *pmbp) {
   bool is_vacuum = (pmy_pack->ptmunu == nullptr) ? true : false;
   Tmunu::Tmunu_vars tmunu;
   if (!is_vacuum) tmunu = pmy_pack->ptmunu->tmunu;
-  // sources of all matter modules at the time of this state (scalar field present)
+  // sources of all matter modules at the time of this state (scalar field / Maxwell)
   if (!is_vacuum && pmy_pack->ptmunu->use_total) {
-    pmy_pack->pscalar->AssembleSources(false);
+    if (pmy_pack->pscalar != nullptr && pmy_pack->pscalar->opt.couple) {
+      pmy_pack->pscalar->AssembleSources(false);
+    }
+    if (pmy_pack->pmaxwell != nullptr && pmy_pack->pmaxwell->opt.couple) {
+      pmy_pack->pmaxwell->AssembleSources(false);
+    }
     tmunu = pmy_pack->ptmunu->tmunu_tot;
   }
 

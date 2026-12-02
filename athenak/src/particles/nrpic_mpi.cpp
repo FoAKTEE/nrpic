@@ -188,6 +188,7 @@ void Particles::NrpicMpiInit(ParameterInput *pin) {
   }
   if (pert.on) { what = "perturb_gamma"; }
   if (ids.on) { what = "id_solve (initial-data solver)"; }
+  if (xcts.on) { what = "id_xcts (XCTS initial-data solver)"; }
   if (region.dcycle > 0) { what = "region_dcycle (region norms)"; }
   if (nropt.deposit_fine) {
     what = "deposit_fine_shape (the part of a cloud on another rank has no fine shape)";

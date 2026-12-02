@@ -1,0 +1,24 @@
+\section{Rotating Kerr--Newman and Prolate Three-Dimensional Collapse}\label{sec:kerr_newman}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_kerr_newman_prolate.pdf}
+  \caption{Three-dimensional initially unmagnetized rotating and prolate collapse evolutions. Top left: combined Kerr--Newman extremality $\chi_{\mathrm{KN}}$ (solid), charge $\chi_Q$ (dashed), and spin $\chi_S$ (dotted) on the apparent horizon. Top right: trajectories in the $(\chi_Q, \chi_S)$ plane ending strictly inside the unit extremal circle. Bottom left: quadrupolar gravitational waveform $r\,\mathrm{Re}(\Psi_4^{2,0})$ extracted at $r_{\mathrm{ext}} = 20\,M_0$ vs retarded time $u = t - r_{\mathrm{ext}}$. Bottom right: magnetic field energy $E_B(t)$ amplified from initially unmagnetized conditions ($E_B/M_0 < 10^{-7}$).}
+  \label{fig:kerr_newman_prolate}
+\end{figure*}
+
+Real astrophysical collapse lacks spherical symmetry and combines net electric charge with rotation or quadrupole deformation. We evolve three full three-dimensional initially unmagnetized clouds ($E_B / M_0 < 10^{-7}$ at initialization) spanning moderate and near-extremal rotating Kerr--Newman collapse as well as non-rotating prolate collapse (Fig.~\ref{fig:kerr_newman_prolate}).
+
+\subsection{Spin-charge saturation inside the Kerr--Newman extremal circle}\label{subsec:kn_plane}
+
+Two rotating clouds carry specific charges $q/m = 0.66$ and $q/m = 0.84$ alongside nonzero initial angular momenta $J_{\rm ADM} = 0.36\,M_0^2$ and $0.46\,M_0^2$ ($M_{\rm ADM} = 0.94\,M_0$ and $1.00\,M_0$). In the moderate-charge rotating run ($q/m = 0.66$), an apparent horizon forms at $t_{\rm AH} = 13.8\,M_0$ and captures nearly all mass and charge ($M_{\rm CR} = 0.90\,M_0$, $Q_{\rm AH} = 0.66\,M_0$, $S_{\rm AH} = 0.27\,M_0^2$), settling at $(\chi_Q, \chi_S) = (0.73, 0.34)$ and combined extremality parameter $\chi_{\rm KN} = 0.81$ ($\epsilon_{\rm ext} = 0.59$).
+
+Raising both charge and rotation to $q/m = 0.84$ and $J_{\rm ADM} = 0.46\,M_0^2$ delays horizon formation until $t_{\rm AH} = 28.9\,M_0$. During the extended infall, centrifugal and electrostatic support holds part of the outer envelope back so the settled black hole retains $M_{\rm CR} = 0.81\,M_0$, $Q_{\rm AH} = 0.73\,M_0$, and $S_{\rm AH} = 0.17\,M_0^2$. Partial angular-momentum and charge shedding places this remnant deep in the near-extremal corner of the Kerr--Newman parameter plane at $(\chi_Q, \chi_S) = (0.90, 0.26)$ and $\chi_{\rm KN} = 0.94$ ($\epsilon_{\rm ext} = 0.34$), safely inside the $\chi_{\rm KN} = 1$ extremal unit circle (top-right panel of Fig.~\ref{fig:kerr_newman_prolate}).
+
+To test whether elongated non-rotating charged matter develops an unshielded spindle singularity~\cite{Shapiro1991}, we evolve an axisymmetric prolate cloud with $q/m = 0.90$ and zero angular momentum ($M_{\rm ADM} = 0.98\,M_0$). Adaptive refinement tracks inner contraction through $t_{\rm AH} = 36.0\,M_0$, when a smooth horizon forms with spin indistinguishable from floating-point zero ($\chi_S < 10^{-14}$) and charge ratio $\chi_Q = \chi_{\rm KN} = 0.96$ ($\epsilon_{\rm ext} = 0.29$). Across both rotating and prolate three-dimensional channels, weak cosmic censorship holds without singularity exposure.
+
+\subsection{Self-generated magnetic fields and quadrupolar gravitational waves}\label{subsec:eb_gw}
+
+Each three-dimensional initial cloud starts unmagnetized ($E_B/M_0 < 10^{-7}$), yet moving charges amplify self-consistent magnetic fields through two distinct dynamical mechanisms (bottom-right panel of Fig.~\ref{fig:kerr_newman_prolate}). In both rotating clouds, orbital shear drives toroidal currents $J_\phi$ that amplify dipole-quadrupole magnetic energy $E_B$ smoothly before trapping up to $0.05\,M_0$ at $q/m = 0.66$ and $0.07\,M_0$ at $q/m = 0.84$. In the non-rotating prolate run, net azimuthal current vanishes initially and $E_B$ stays weak until late axisymmetric throat compression near $t \approx 36\,M_0$ lifts integrated magnetic energy to $E_B = 0.03\,M_0$ (within a factor of two to three of the rotating evolutions, with peak field amplitude $|\bm{B}|_{\max} \approx 0.85\,M_0^{-1}$).
+
+Axisymmetric collapse also radiates quadrupolar gravitational waves. The bottom-left panel of Fig.~\ref{fig:kerr_newman_prolate} displays the dominant $l = 2, m = 0$ Weyl scalar component $r\,\mathrm{Re}(\Psi_4^{2,0})$ extracted on a coordinate sphere of radius $r_{\rm ext} = 20\,M_0$ vs retarded time $u = t - r_{\rm ext}$. All three runs show a primary collapse burst followed by the onset of horizon ringdown. Stronger electrostatic repulsion cushions inward quadrupole acceleration and reduces peak wave amplitude as $q/m$ climbs from $0.66$ to $0.90$.

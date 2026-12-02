@@ -15,6 +15,7 @@
 #include "z4c/z4c.hpp"
 #include "dyn_grmhd/dyn_grmhd.hpp"
 #include "scalar_field/scalar_field.hpp"
+#include "maxwell/maxwell.hpp"
 
 namespace numrel {
 
@@ -45,6 +46,8 @@ PhysicsDependency NumericalRelativity::NeedsPhysics(TaskName task) {
     return Phys_Z4c;
   } else if (task < SF_NTASKS) {
     return Phys_SF;
+  } else if (task < Max_NTASKS) {
+    return Phys_Max;
   } else {
     return Phys_None;
   }
@@ -60,6 +63,8 @@ bool NumericalRelativity::DependencyAvailable(PhysicsDependency dep) {
       return pmy_pack->pz4c != nullptr;
     case Phys_SF:
       return pmy_pack->pscalar != nullptr;
+    case Phys_Max:
+      return pmy_pack->pmaxwell != nullptr;
     default:
       std::cout << "NumericalRelativity: Unknown dependency\n";
   }
@@ -168,6 +173,9 @@ void NumericalRelativity::AssembleNumericalRelativityTasks(
   }
   if (pmy_pack->pscalar != nullptr) {
     pmy_pack->pscalar->QueueTasks();
+  }
+  if (pmy_pack->pmaxwell != nullptr) {
+    pmy_pack->pmaxwell->QueueTasks();
   }
 
   bool success = AssembleNumericalRelativityTasks(tl["before_stagen"], start_queue);

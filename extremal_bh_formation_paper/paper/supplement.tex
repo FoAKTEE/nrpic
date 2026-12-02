@@ -1,0 +1,136 @@
+\documentclass[aps,prx,twocolumn,10pt,superscriptaddress,floatfix]{revtex4-2}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\begin{document}
+
+\title{Supplemental Material: Dynamical Extremal Black Hole Formation, Coulomb-Barrier Criticality, and Weak Cosmic Censorship in 3+1 Einstein--Maxwell--Vlasov Evolutions}
+
+\author{Haiyang Wang}
+\noaffiliation
+
+\maketitle
+
+\section{Extended Simulation Diagnostics}\label{sec:supp_tables}
+
+Tables~\ref{tab:supp_setup} and~\ref{tab:supp_horizon} report the extended machine-precision initial parameters, mesh-block and macroparticle counts, constraint residuals, and apparent-horizon surface diagnostics across all twenty-seven production evolutions summarized in Appendix~A of the main text~\cite{Hilditch2013,Gundlach1998}. All mass, length, and time quantities are quoted in units of total rest mass $M_0 = 1$. In Table~\ref{tab:supp_setup}, $N_{\rm MB}$ denotes the final number of adaptive mesh blocks, $N_p$ is the initial macroparticle count, and $N_{\rm fz}$ counts interior trajectories frozen below the threshold deep inside the apparent horizon at final time $t_{\rm end}$. Neutral and spherical evolutions with vanishing initial angular momentum ($J_{\rm ADM} = 0$) or vanishing initial charge ($Q_0 = 0$) are indicated by dashes where relative ratios vanish identically or spin stays below $10^{-13}$.
+
+\begin{table*}[tbp]
+  \caption{Initial setup, adaptive mesh-block count $N_{\rm MB}$, macroparticle count $N_p$, final frozen-interior particle count $N_{\rm fz}$, constraint residuals, and global charge conservation across all twenty-seven simulations. Baseline run $A_4$ corresponds simultaneously to $R_2$ in the resolution audit.}
+  \label{tab:supp_setup}
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \renewcommand{\arraystretch}{1.06}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+    \toprule
+    Run & $t_{\rm end}/M_0$ & $N_{\rm MB}$ & $N_p$ & $N_{\rm fz}$ & $M_{\rm ADM}/M_0$ & $Q_0/M_0$ & $J_{\rm ADM}/M_0^2$ & $\mathrm{RMS}(\mathcal{H})_0$ & $\mathrm{RMS}(\mathcal{H})_{\rm late}$ & $|\Delta Q_{\rm em}|/Q_0$ \\
+    \midrule
+    $R_1$ & 42.0 & 344 & 17\,256 & 0 & 0.989336 & 0.950000 & -- & $3.817\times10^{-4}$ & $2.216\times10^{-4}$ & $8.18\times10^{-15}$ \\
+    $R_3$ & 42.0 & 1\,224 & 136\,344 & 0 & 0.989336 & 0.950000 & -- & $6.650\times10^{-4}$ & $1.279\times10^{-4}$ & $1.99\times10^{-14}$ \\
+    $R_4$ & 42.0 & 400 & 163\,432 & 0 & 0.989336 & 0.950000 & -- & $1.826\times10^{-4}$ & $1.097\times10^{-4}$ & $2.22\times10^{-14}$ \\
+    $G_1$ & 42.0 & 400 & 57\,592 & 0 & 0.989336 & 0.950000 & -- & $8.094\times10^{-4}$ & $1.267\times10^{-4}$ & $1.09\times10^{-14}$ \\
+    \midrule
+    $A_0$ & 34.0 & 400 & 44\,216 & 0 & 0.814716 & 0.000000 & -- & $1.086\times10^{-3}$ & $3.947\times10^{-5}$ & -- \\
+    $A_1$ & 35.0 & 400 & 44\,216 & 44\,216 & 0.864300 & 0.500000 & -- & $1.055\times10^{-3}$ & $3.424\times10^{-5}$ & $4.44\times10^{-16}$ \\
+    $A_2$ & 36.0 & 400 & 44\,216 & 44\,216 & 0.924939 & 0.750000 & -- & $1.018\times10^{-3}$ & $4.835\times10^{-5}$ & $2.96\times10^{-16}$ \\
+    $A_3$ & 38.0 & 400 & 44\,216 & 44\,216 & 0.971973 & 0.900000 & -- & $9.909\times10^{-4}$ & $9.325\times10^{-5}$ & $2.71\times10^{-15}$ \\
+    $A_4$ & 42.0 & 400 & 57\,592 & 0 & 0.989336 & 0.950000 & -- & $8.094\times10^{-4}$ & $1.169\times10^{-4}$ & $1.17\times10^{-14}$ \\
+    $A_5$ & 44.0 & 400 & 57\,592 & 0 & 1.000150 & 0.980000 & -- & $8.044\times10^{-4}$ & $2.926\times10^{-4}$ & $5.44\times10^{-15}$ \\
+    $A_6$ & 48.0 & 456 & 57\,592 & 0 & 1.005660 & 0.995000 & -- & $1.372\times10^{-3}$ & $3.223\times10^{-4}$ & $8.93\times10^{-16}$ \\
+    $A_7$ & 38.0 & 400 & 44\,216 & 0 & 0.999886 & 1.000000 & -- & $9.758\times10^{-4}$ & $1.528\times10^{-4}$ & $0.00\times10^{0}$ \\
+    $A_8$ & 46.0 & 456 & 57\,592 & 0 & 1.014690 & 1.000000 & -- & $1.361\times10^{-3}$ & $1.798\times10^{-4}$ & $4.00\times10^{-15}$ \\
+    \midrule
+    $B_{1\mathrm{a}}$ & 42.0 & 400 & 59\,400 & 8\,840 & 0.903382 & 0.900000 & -- & $5.257\times10^{-4}$ & $7.381\times10^{-5}$ & $2.47\times10^{-16}$ \\
+    $B_{1\mathrm{b}}$ & 42.0 & 400 & 59\,400 & 11\,080 & 0.906648 & 0.900000 & -- & $5.251\times10^{-4}$ & $9.419\times10^{-5}$ & $1.23\times10^{-16}$ \\
+    $B_{1\mathrm{c}}$ & 42.0 & 400 & 59\,400 & 12\,784 & 0.920493 & 0.900000 & -- & $5.230\times10^{-4}$ & $7.402\times10^{-5}$ & $2.47\times10^{-16}$ \\
+    $B_{1\mathrm{d}}$ & 42.0 & 400 & 59\,400 & 14\,512 & 0.943928 & 0.900000 & -- & $5.193\times10^{-4}$ & $7.472\times10^{-5}$ & $2.47\times10^{-16}$ \\
+    $B_{1\mathrm{e}}$ & 42.0 & 400 & 59\,400 & 17\,088 & 0.983912 & 0.900000 & -- & $5.131\times10^{-4}$ & $8.874\times10^{-5}$ & $2.47\times10^{-16}$ \\
+    $B_{1\mathrm{f}}$ & 42.0 & 400 & 59\,400 & 35\,152 & 1.053640 & 0.900000 & -- & $5.027\times10^{-4}$ & $5.216\times10^{-5}$ & $3.70\times10^{-16}$ \\
+    $B_{1\mathrm{g}}$ & 42.0 & 400 & 59\,400 & 35\,152 & 1.156650 & 0.900000 & -- & $4.879\times10^{-4}$ & $4.656\times10^{-5}$ & $4.93\times10^{-16}$ \\
+    \midrule
+    $B_{2\mathrm{a}}$ & 40.0 & 400 & 44\,216 & 7\,400 & 1.002470 & 1.034582 & -- & $1.113\times10^{-3}$ & $9.821\times10^{-5}$ & $8.58\times10^{-16}$ \\
+    $B_{2\mathrm{b}}$ & 40.0 & 400 & 44\,216 & 6\,752 & 1.042640 & 1.166025 & -- & $1.097\times10^{-3}$ & $1.062\times10^{-4}$ & $0.00\times10^{0}$ \\
+    $B_{2\mathrm{c}}$ & 40.0 & 400 & 44\,216 & 4\,272 & 1.114450 & 1.348095 & -- & $1.063\times10^{-3}$ & $1.315\times10^{-4}$ & $6.59\times10^{-16}$ \\
+    $B_{2\mathrm{d}}$ & 40.0 & 400 & 44\,216 & 0 & 1.165030 & 1.400000 & -- & $1.010\times10^{-3}$ & $2.409\times10^{-4}$ & $0.00\times10^{0}$ \\
+    \midrule
+    $C_1$ & 42.0 & 400 & 44\,216 & 33\,992 & 0.936689 & 0.660000 & 0.359333 & $1.018\times10^{-3}$ & $6.807\times10^{-5}$ & $1.01\times10^{-15}$ \\
+    $C_2$ & 45.0 & 456 & 57\,592 & 0 & 0.995673 & 0.840000 & 0.457333 & $1.382\times10^{-3}$ & $1.988\times10^{-4}$ & $1.85\times10^{-15}$ \\
+    $C_3$ & 42.0 & 1\,184 & 32\,400 & 15\,064 & 0.984995 & 0.900000 & 0.000000 & $1.308\times10^{-3}$ & $3.278\times10^{-4}$ & $2.47\times10^{-16}$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\begin{table*}[tbp]
+  \caption{High-precision settled apparent-horizon geometry, mass, charge, angular momentum, and extremality parameters across all black-hole-forming runs. Runs $A_7$ and $B_{2\mathrm{d}}$ do not form trapped surfaces.}
+  \label{tab:supp_horizon}
+  \scriptsize
+  \setlength{\tabcolsep}{3.4pt}
+  \renewcommand{\arraystretch}{1.06}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+    \toprule
+    Run & $t_{\rm AH}/M_0$ & $M_{\rm irr}/M_0$ & $R_{\rm areal}/M_0$ & $\langle r\rangle_{\rm AH}/M_0$ & $\langle\alpha\rangle_{\rm AH}$ & $M_{\rm CR}/M_0$ & $Q_{\rm AH}/M_0$ & $\chi_Q$ & $\chi_S$ & $\chi_{\rm KN}$ & $\epsilon_{\rm ext}$ \\
+    \midrule
+    $R_1$ & 23.0000 & 0.602927 & 1.205854 & -- & 0.272577 & 0.885172 & 0.825026 & 0.932044 & -- & 0.932044 & 0.362345 \\
+    $R_3$ & 23.9167 & 0.626888 & 1.253775 & 0.270660 & 0.189054 & 0.986661 & 0.949816 & 0.962657 & -- & 0.962657 & 0.270725 \\
+    $R_4$ & 23.7500 & 0.623577 & 1.247154 & 0.265922 & 0.191374 & 0.984166 & 0.948377 & 0.963636 & -- & 0.963636 & 0.267220 \\
+    $G_1$ & 24.1250 & 0.623703 & 1.247406 & 0.278270 & 0.198700 & 0.988325 & 0.953762 & 0.965029 & -- & 0.965029 & 0.262142 \\
+    \midrule
+    $A_0$ & 7.6250 & 0.812296 & 1.624592 & 0.974454 & 0.375684 & 0.812296 & 0.000000 & 0.000000 & -- & 0.000000 & 1.000000 \\
+    $A_1$ & 9.1250 & 0.781868 & 1.563735 & 0.803220 & 0.346854 & 0.861491 & 0.499018 & 0.579249 & -- & 0.579249 & 0.815150 \\
+    $A_2$ & 12.3750 & 0.730185 & 1.460370 & 0.580795 & 0.298052 & 0.921743 & 0.747992 & 0.811497 & -- & 0.811497 & 0.584357 \\
+    $A_3$ & 18.2500 & 0.663541 & 1.327083 & 0.368849 & 0.231515 & 0.968101 & 0.899084 & 0.928709 & -- & 0.928709 & 0.370810 \\
+    $A_4$ & 24.0000 & 0.621996 & 1.243993 & 0.263160 & 0.189914 & 0.982047 & 0.946467 & 0.963770 & -- & 0.963770 & 0.266735 \\
+    $A_5$ & 32.2500 & 0.576326 & 1.152651 & 0.158926 & 0.127241 & 0.947279 & 0.924744 & 0.976209 & -- & 0.976209 & 0.216809 \\
+    $A_6$ & 38.6250 & 0.569240 & 1.138480 & 0.136791 & 0.112537 & 0.997116 & 0.987045 & 0.989899 & -- & 0.989899 & 0.141773 \\
+    $A_8$ & 29.5625 & 0.587163 & 1.174326 & 0.162473 & 0.127697 & 1.015138 & 1.002579 & 0.987628 & -- & 0.987628 & 0.156814 \\
+    \midrule
+    $B_{1\mathrm{a}}$ & 6.0000 & 0.535275 & 1.070549 & 0.503549 & 0.346465 & 0.544265 & 0.138731 & 0.254893 & -- & 0.254893 & 0.966965 \\
+    $B_{1\mathrm{b}}$ & 6.0000 & 0.571800 & 1.143600 & 0.523295 & 0.336850 & 0.601181 & 0.259231 & 0.431203 & -- & 0.431203 & 0.902255 \\
+    $B_{1\mathrm{c}}$ & 6.0000 & 0.595249 & 1.190497 & 0.518610 & 0.326585 & 0.657947 & 0.386374 & 0.587241 & -- & 0.587241 & 0.809412 \\
+    $B_{1\mathrm{d}}$ & 6.0000 & 0.624694 & 1.249387 & 0.513351 & 0.313430 & 0.725805 & 0.502648 & 0.692539 & -- & 0.692539 & 0.721380 \\
+    $B_{1\mathrm{e}}$ & 6.0000 & 0.673710 & 1.347421 & 0.514117 & 0.293631 & 0.835506 & 0.660313 & 0.790315 & -- & 0.790315 & 0.612701 \\
+    $B_{1\mathrm{f}}$ & 6.0000 & 0.782127 & 1.564255 & 0.575493 & 0.275498 & 1.042551 & 0.902628 & 0.865788 & -- & 0.865788 & 0.500411 \\
+    $B_{1\mathrm{g}}$ & 6.0000 & 0.925278 & 1.850556 & 0.832853 & 0.306539 & 1.144554 & 0.900870 & 0.787093 & -- & 0.787093 & 0.616835 \\
+    \midrule
+    $B_{2\mathrm{a}}$ & 12.6250 & 0.583599 & 1.167197 & 0.412577 & 0.289009 & 0.734213 & 0.592953 & 0.807603 & -- & 0.807603 & 0.589727 \\
+    $B_{2\mathrm{b}}$ & 13.0000 & 0.565446 & 1.130892 & 0.394595 & 0.289226 & 0.711993 & 0.575724 & 0.808609 & -- & 0.808609 & 0.588347 \\
+    $B_{2\mathrm{c}}$ & 13.7500 & 0.447762 & 0.895525 & 0.287104 & 0.281335 & 0.561562 & 0.451466 & 0.803946 & -- & 0.803946 & 0.594702 \\
+    \midrule
+    $C_1$ & 13.7500 & 0.728479 & 1.456957 & 0.536069 & 0.269384 & 0.897374 & 0.659539 & 0.734966 & 0.337603 & 0.808796 & 0.588090 \\
+    $C_2$ & 28.9375 & 0.554010 & 1.108019 & 0.187956 & 0.142318 & 0.810191 & 0.732264 & 0.903816 & 0.255050 & 0.939113 & 0.343608 \\
+    $C_3$ & 36.0000 & 0.538594 & 1.077188 & 0.195466 & 0.154205 & 0.834204 & 0.798023 & 0.956624 & -- & 0.956624 & 0.291289 \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\section{Richardson Convergence and Gauge-Invariance Summary}\label{sec:supp_conv}
+
+Comparing the spatial resolution triad ($R_1$ at $N_0 = 32$, baseline $A_4$ at $N_0 = 64$, and $R_3$ at $N_0 = 96$) yields monotonic fourth-order convergence of horizon invariants. For dimensionless charge load $\chi_Q$, consecutive grid differences drop from $|\chi_Q(64) - \chi_Q(32)| = 0.031726$ to $|\chi_Q(96) - \chi_Q(64)| = 0.001113$, giving observed Richardson convergence order $p(\chi_Q) = 4.654$. For the Christodoulou--Ruffini mass, the corresponding convergence order across the same three base resolutions is $p(M_{\rm CR}) = 4.181$.
+
+Comparing baseline slicing ($A_4$, $\langle\alpha\rangle_{\rm AH} = 0.189914$) against the modified $1+\log$ slicing run ($G_1$, $\langle\alpha\rangle_{\rm AH} = 0.198700$) confirms coordinate independence of physical horizon invariants:
+\begin{align}
+  |\langle\alpha\rangle_{\rm AH}(G_1) - \langle\alpha\rangle_{\rm AH}(A_4)| &= 0.008787, \\
+  |\chi_Q(G_1) - \chi_Q(A_4)| &= 0.001259, \\
+  \frac{|M_{\rm CR}(G_1) - M_{\rm CR}(A_4)|}{M_{\rm CR}(A_4)} &= 0.006393, \\
+  \frac{|Q_{\rm AH}(G_1) - Q_{\rm AH}(A_4)|}{Q_{\rm AH}(A_4)} &= 0.007708.
+\end{align}
+
+\bibliography{references}
+
+\end{document}

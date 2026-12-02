@@ -1086,6 +1086,8 @@ void Particles::NrpicLoadParticleFile(const std::string &fname) {
     rh(IPX,p) = buf[7*p+0];  rh(IPY,p) = buf[7*p+1];  rh(IPZ,p) = buf[7*p+2];
     rh(IPVX,p) = buf[7*p+3]; rh(IPVY,p) = buf[7*p+4]; rh(IPVZ,p) = buf[7*p+5];
     rh(IPM,p) = buf[7*p+6];
+    rh(IPTAU,p) = 0.0;
+    rh(IPQ,p) = (rh(IPM,p) > 0.0) ? (emv.q_over_m * rh(IPM,p)) : 0.0;
     ih(PGID,p) = gids;
     ih(PTAG,p) = p;
     ih(PSP,p) = sp[p];
@@ -1127,6 +1129,10 @@ void Particles::NrpicCreateParticles() {
     rh(IPVX,p) = nr_inline[7*p+3]; rh(IPVY,p) = nr_inline[7*p+4];
     rh(IPVZ,p) = nr_inline[7*p+5];
     rh(IPM,p) = nr_inline[7*p+6];
+    rh(IPTAU,p) = 0.0;
+    rh(IPQ,p) = (p < static_cast<int>(nr_inline_has_q.size()) && nr_inline_has_q[p])
+        ? nr_inline_q[p]
+        : ((rh(IPM,p) > 0.0) ? (emv.q_over_m * rh(IPM,p)) : 0.0);
     ih(PGID,p) = gids;
     ih(PTAG,p) = p;
     ih(PSP,p) = 0;
@@ -1216,6 +1222,7 @@ void Particles::NrpicWriteRestart(const std::string &fname) {
   NrpicMpiGatherEnd();
   if (nropt.newton) { NrpicNewtonWriteRestart(fname + ".nwt"); }
   if (pusher == ParticlesPusher::nrpic_vlasov) { NrpicVlasovWriteRestart(fname + ".vlv"); }
+  if (emv.on) { NrpicEmvWriteRestart(fname + ".emv"); }
 }
 
 //----------------------------------------------------------------------------------------
@@ -1303,6 +1310,7 @@ void Particles::NrpicReadRestart(const std::string &fname) {
     rh(IPVX,p) = buf[7*p+3]; rh(IPVY,p) = buf[7*p+4]; rh(IPVZ,p) = buf[7*p+5];
     rh(IPM,p) = buf[7*p+6];
     rh(IPTAU,p) = tau[p];
+    rh(IPQ,p) = (rh(IPM,p) > 0.0) ? (emv.q_over_m * rh(IPM,p)) : 0.0;
     ih(PGID,p) = ibuf[3*p+0];
     ih(PTAG,p) = ibuf[3*p+1];
     ih(PSP,p) = ibuf[3*p+2];
@@ -1313,6 +1321,7 @@ void Particles::NrpicReadRestart(const std::string &fname) {
   std::fclose(fp);
   Kokkos::deep_copy(prtcl_rdata, rh);
   Kokkos::deep_copy(prtcl_idata, ih);
+  if (emv.on) { NrpicEmvReadRestart(fname + ".emv"); }
   if (global_variable::my_rank == 0) {
     std::cout << "NRPIC: restarted " << np << " particles from " << fname << std::endl;
   }
@@ -1360,6 +1369,7 @@ void Particles::NrpicStartup(bool res_flag) {
   if (!res_flag) {
     NrpicCreateParticles();
     NrpicSolveInitialData();    // <particles> id_solve (nrpic_idsolve.cpp)
+    NrpicSolveXcts();           // <particles> id_xcts (nrpic_xcts.cpp)
     NrpicAccStartRecord();
   }
   NrpicInitializeSources();
@@ -1380,6 +1390,9 @@ void Particles::NrpicStartup(bool res_flag) {
     }
   }
   NrpicAccWriteHistory(pm->time, pm->ncycle, true);
+  if (emv.on && emv.hist_dcycle > 0) {
+    NrpicEmvWriteHistory(pm->time, pm->ncycle, true);
+  }
   if (nropt.traj_dcycle > 0 && nropt.traj_ntrack > 0) {
     NrpicWriteTrajectories(pm->time, true);
   }
@@ -1431,6 +1444,9 @@ TaskStatus Particles::NrpicDiagnostics(Driver *pdriver, int stage) {
   {
     const int dc = (acc.dcycle > 0) ? acc.dcycle : nropt.hist_dcycle;
     if (dc > 0 && (ncyc % dc == 0)) { NrpicAccWriteHistory(tnew, ncyc, false); }
+  }
+  if (emv.on && emv.hist_dcycle > 0 && (ncyc % emv.hist_dcycle == 0)) {
+    NrpicEmvWriteHistory(tnew, ncyc, false);
   }
   if (nropt.traj_dcycle > 0 && nropt.traj_ntrack > 0 &&
       (ncyc % nropt.traj_dcycle == 0)) {

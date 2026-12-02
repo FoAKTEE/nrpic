@@ -1,0 +1,90 @@
+# Suite 3: Charged particle / ring cloud around a static near-extremal Reissner-Nordstrom
+# black hole (|Q|/M = 0.999, R_+ = 1.04471 M) in horizon-penetrating Generalized
+# Painleve-Gullstrand (GPG) coordinates.
+# CLI variants via problem/rn_case = hover | orbit | plunge.
+
+<comment>
+problem   = Charged particle/cloud around near-extremal Reissner-Nordstrom BH (|Q|/M=0.999)
+
+<job>
+basename  = emv_rn
+
+<mesh>
+nghost    = 4
+nx1       = 64
+x1min     = -8.0
+x1max     = 8.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 64
+x2min     = -8.0
+x2max     = 8.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 64
+x3min     = -8.0
+x3max     = 8.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 25.0
+ndiag      = 50
+
+<adm>
+dynamic    = false
+
+<maxwell>
+couple           = false
+evolve           = false
+fd_order         = 6
+diss             = 0.0
+clean_e          = false
+clean_b          = false
+sommerfeld       = true
+sommerfeld_power = 2.0
+dt_lightspeed    = false
+hist_dcycle      = 25
+
+<particles>
+particle_type       = nrpic
+pusher              = midpoint
+emv_pusher          = gl4
+emv_interp          = quintic
+interp              = quintic
+metric              = mesh
+tolerance           = 1.0e-13
+max_iterations      = 100
+dt                  = 0.05
+deposit             = false
+emv_deposit_current = false
+alpha_exc           = -1.0
+hist_dcycle         = 25
+traj_dcycle         = 5
+traj_ntrack         = 1
+
+<problem>
+pgen_name     = emv_tests
+mode          = rn
+rn_gauge      = gpg
+rn_case       = orbit
+bh_mass       = 1.0
+bh_charge     = 0.999
+r_core        = 0.65
+r0            = 4.5
+r_eval_min    = 2.0
+p_mass        = 1.0e-6
+q_over_m      = 0.5
+n_ring        = 8
+plunge_vr     = -0.35
+plunge_L      = 0.0
+

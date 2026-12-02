@@ -30,6 +30,7 @@
 #include "particles/particles.hpp"
 #include "particles/nrpic_cosmo_ext.hpp"   // nrpic::CosmoRefineWriteRestart
 #include "scalar_field/scalar_field.hpp"
+#include "maxwell/maxwell.hpp"
 #include "radiation/radiation.hpp"
 #include "srcterms/turb_driver.hpp"
 //#include "outputs.hpp"
@@ -645,6 +646,10 @@ void RestartOutput::WriteOutputFile(Mesh *pm, ParameterInput *pin) {
   // so is the scalar field
   if (pm->pmb_pack->pscalar != nullptr) {
     pm->pmb_pack->pscalar->WriteRestart(fname + ".sf");
+  }
+  // and the curved-space Maxwell field
+  if (pm->pmb_pack->pmaxwell != nullptr) {
+    pm->pmb_pack->pmaxwell->WriteRestart(fname + ".em");
   }
 
   return;

@@ -1,0 +1,50 @@
+\documentclass[aps,prx,twocolumn,10pt,superscriptaddress,floatfix]{revtex4-2}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Lie}{\mathcal{L}}
+\newcommand{\order}{\mathcal{O}}
+
+\begin{document}
+
+\title{Dynamical Extremal Black Hole Formation, Coulomb-Barrier Criticality, and Weak Cosmic Censorship in 3+1 Einstein--Maxwell--Vlasov Evolutions}
+
+\author{Haiyang Wang}
+\noaffiliation
+
+\begin{abstract}
+Extremal and near-extremal black holes stand at the boundary between regular event horizons and naked singularities. Analytic proofs establish that spherical collisionless charged matter can form exactly extremal black holes or shed excess charge outside a trapping horizon. Full three-dimensional evolutions linking weak initial data to dynamical near-extremal horizons have remained absent. We formulate a covariant three-plus-one Einstein--Maxwell--Vlasov particle-in-cell solver on block-structured adaptive mesh refinement and evolve a five-suite campaign of gravitational collapse. Pairing conformal Z4c metric evolution in moving-puncture coordinates with hyperbolic divergence-cleaned Maxwell fields, cell-split Esirkepov current deposition across implicit fourth-order Gauss--Legendre trajectories, and causal horizon-interior freezing conserves global electric charge to fourteen significant digits. Across a radial charge-to-mass sequence, settled apparent horizons converge at fourth spatial order, approach within one part in a hundred of the extremal bound, and drive the ratio of irreducible mass to Christodoulou--Ruffini mass toward one half. Equilibrium Majumdar--Papapetrou clouds remain near static balance throughout the evolved window. Injecting an inward momentum boost drives a charge-balanced cloud directly across the trapping threshold to form a near-extremal black hole. When an overcharged outer shell surrounds a neutral collapsing core, electrostatic self-repulsion creates a sharp transmission barrier that blocks slow infall, saturates capture above a threshold momentum, and lowers final charge loading as relativistic kinetic energy grows. Globally overcharged configurations obey weak cosmic censorship through two pathways: uniformly overcharged clouds disperse before trapping, whereas radially stratified clouds trap their sub-extremal cores and expel their overcharged mantles to infinity. Three-dimensional rotating and prolate clouds initialized without magnetic fields drive toroidal collapse currents that amplify dipole-quadrupole magnetic energy, remain bounded inside the extremal Kerr--Newman unit circle, and emit quadrupolar gravitational wave bursts.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_formulation_methods}
+\input{sections/03_verification_convergence}
+\input{sections/04_extremal_ladder}
+\input{sections/05_barrier_censorship}
+\input{sections/06_kerr_newman_prolate}
+\input{sections/07_conclusions}
+
+\appendix
+\input{sections/08_appendices}
+
+\bibliography{references}
+
+\end{document}

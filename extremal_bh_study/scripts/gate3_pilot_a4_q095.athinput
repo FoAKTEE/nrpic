@@ -1,0 +1,177 @@
+<comment>
+problem = Gate 3 pilot A4_q095 near-extremal collapse with charged FastFlow and freeze
+
+<job>
+basename = gate3_pilot_a4
+
+<mesh>
+nghost = 4
+nx1    = 64
+x1min  = -64.0
+x1max  = 64.0
+ix1_bc = outflow
+ox1_bc = outflow
+
+nx2    = 64
+x2min  = -64.0
+x2max  = 64.0
+ix2_bc = outflow
+ox2_bc = outflow
+
+nx3    = 64
+x3min  = -64.0
+x3max  = 64.0
+ix3_bc = outflow
+ox3_bc = outflow
+
+<meshblock>
+nx1 = 16
+nx2 = 16
+nx3 = 16
+
+<mesh_refinement>
+refinement          = adaptive
+num_levels          = 7
+max_nmb_per_rank    = 1536
+ncycle_check        = 16
+refinement_interval = 16
+
+<amr_criterion0>
+method = user
+
+<z4c_amr>
+method          = lohner
+lohner_refine   = 0.20
+lohner_derefine = 0.02
+lohner_eps      = 0.02
+radius_0_rad      = 3.5
+radius_0_reflevel = 4
+
+<refined_region1>
+level = 5
+x1min = -2.0
+x1max = 2.0
+x2min = -2.0
+x2max = 2.0
+x3min = -2.0
+x3max = 2.0
+
+<refined_region2>
+level = 6
+x1min = -1.0
+x1max = 1.0
+x2min = -1.0
+x2max = 1.0
+x3min = -1.0
+x3max = 1.0
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 40.0
+ndiag      = 50
+
+<z4c>
+lapse_oplog     = 2.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.0
+lapse_advect    = 1.0
+shift_Gamma     = 0.75
+shift_eta       = 2.0
+shift_advect    = 1.0
+diss            = 0.4
+chi_div_floor   = 1.0e-5
+excise_chi      = 0.01
+damp_kappa1     = 0.02
+damp_kappa2     = 0.0
+
+<maxwell>
+couple           = true
+evolve           = true
+fd_order         = 4
+diss             = 0.15
+clean_e          = true
+clean_b          = true
+kappa_e          = 1.0
+kappa_b          = 1.0
+ch_speed         = 1.0
+use_lie_shift    = true
+sommerfeld       = true
+sommerfeld_power = 2.0
+dt_lightspeed    = true
+excise_chi       = 0.01
+hist_dcycle      = 100
+
+<fastflow>
+find_every              = 16
+metric_drvts            = interpolant
+num_horizons            = 1
+npunct                  = 0
+ntheta                  = 24
+lmax                    = 8
+use_puncture_0          = -1
+center_x_0              = 0.0
+center_y_0              = 0.0
+center_z_0              = 0.0
+initial_radius_0        = 0.6
+flow_iterations_0       = 1200
+flow_alpha_beta_const_0 = 0.10
+hmean_tol_0             = 500.0
+mass_tol_0              = 1.0e-5
+start_time_0            = 10.0
+stop_time_0             = 1000.0
+diagnostics             = true
+verbose                 = false
+
+<particles>
+particle_type        = nrpic
+pusher               = midpoint
+emv                  = true
+emv_pusher           = gl4
+emv_interp           = hermite
+interp               = hermite
+emv_deposit          = esirkepov
+emv_deposit_current  = true
+emv_stage_deposit    = true
+emv_well_balanced_mp = false
+emv_tol              = 1.0e-11
+emv_maxit            = 40
+emv_max_subcycles    = 8
+emv_freeze_alpha     = 0.005
+emv_freeze_chi       = 0.0
+metric               = mesh
+tolerance            = 1.0e-11
+max_iterations       = 80
+deposit              = true
+deposit_shape        = pcs
+deposit_comp_c       = 0.16666666666666666
+deposit_adaptive     = false
+deposit_min_level    = 3
+deposit_max_level    = 31
+nfilter              = 2
+filter_compensate    = false
+source_density       = true
+alpha_exc            = 0.0
+hist_dcycle          = 100
+
+<problem>
+pgen_name     = emv_extremal
+init_mode     = single_cloud
+lapse_init    = precollapse
+M0            = 1.0
+R_cloud       = 3.5
+q_over_m      = 0.95
+p_in          = 0.25
+vel_rscale    = 0.875
+u_tang        = 0.0
+nlat          = 44
+sphere_radii  = 0.15,0.25,0.35,0.5,0.75,1.0,1.5,2.0,3.0,5.0,8.0,16.0
+sphere_ntheta = 24
+user_hist     = true
+
+<output1>
+file_type      = hst
+dt             = 0.25
+user_hist_only = true

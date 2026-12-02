@@ -4,6 +4,8 @@
 \usepackage{booktabs}
 \usepackage{hyperref}
 
+\newcommand{\dd}{\mathrm{d}}
+
 \begin{document}
 
 \title{Supplemental Material: High-order symplectic, metric-conservative, and asymptotic-preserving formulation of general-relativistic kinetic theory}
@@ -88,6 +90,75 @@ $14$ & $1472$ & $0.205$ & $20608$ & $0.006$ & $0.007$ & $34.2\times$ \\
 $18$ & $3112$ & $0.330$ & $43568$ & $0.006$ & $0.008$ & $55.0\times$ \\
 $24$ & $7208$ & $0.422$ & $100912$ & $0.008$ & $0.009$ & $52.8\times$ \\
 $30$ & $14328$ & $0.825$ & $200592$ & $0.012$ & $0.013$ & $68.8\times$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Extreme-mass-ratio ablation, continuum ladder, excision scan, and weak-field audit}
+
+Tables~\ref{tab:supp_emri_continuum}--\ref{tab:supp_emri_wf_modes} compile full numerical measurements from the extreme-mass-ratio validation suites across decoupled versus variational particle-mesh coupling ($R_0 = 6.25\,M$, $q = 10^{-3}$), the five-point Gaussian cloud-width convergence ladder ($\sigma_{\rm c} \in [0.0645, 0.223]\,M$), the five-point horizon excision-depth scan ($r_{\rm exc}/r_{\rm AH} \in [0.20, 0.85]$), $20\times$ mass-ratio scaling ($q \in [10^{-4}, 2\times 10^{-3}]$), spinning Kerr ($\chi_{\rm AH} = +0.6$) plunges, and the weak-field multi-orbit tests ($R_0 = 20\,M$, $q = 10^{-2}$). \textbf{TODO: Remaining multi-orbit discrepancies.} At $R_0 = 20\,M$, matched-vacuum multipole amplitudes reproduce the linear Regge--Wheeler--Zerilli hierarchy for $(2,2)$ through $(4,4)$ within factors of $0.53\text{--}1.10$, while dipolar recoil motion elevates $(2,1)$ to $2.89\text{--}3.50\times$ and finite-width conservative self-torque drives outward radial excursions proportional to $(q/\sigma_{\rm c})^2$.
+
+\begin{table*}[t]
+\caption{\label{tab:supp_emri_continuum}%
+Schwarzschild $R_0 = 6.25\,M$ variational ablation, $\sigma_{\rm c} \to 0$ continuum convergence, excision-depth scan, and $20\times$ mass-ratio scaling metrics.}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+Run / Subset & $\Delta x_{\min},\,\sigma_{\rm c}$ & $L_z(t_{\rm exc})$ & $\Delta M_{\rm AH}/q$ & $a_f/(q M_f)$ & $v_{\rm BH}/c$ & $M\omega_{220}$ & Extra metric \\
+\colrule
+Rigid Z4c ($q=10^{-3}$) & $M/8, M/16$ & --- & --- & --- & --- & --- & $\dot{L}_z/\dot{L}_z^{\rm 1SF}=+0.09, -0.13$ \\
+Rigid BSSN ($q=10^{-3}$) & $M/8, M/16$ & --- & --- & --- & --- & --- & $\dot{L}_z/\dot{L}_z^{\rm 1SF}=+1.21, +2.46$ \\
+Bianchi Z4c / BSSN & $M/8, M/16$ & --- & --- & --- & --- & --- & $\dot{L}_z/\dot{L}_z^{\rm 1SF}=4.22\text{--}7.82$ \\
+Var-PIC Z4c ($q=10^{-3}$) & $M/8, M/16$ & --- & --- & --- & --- & --- & $\dot{L}_z/\dot{L}_z^{\rm 1SF}=+0.87, +0.87$ \\
+Var-PIC BSSN ($q=10^{-3}$) & $M/8, M/16$ & --- & --- & --- & --- & --- & $\dot{L}_z/\dot{L}_z^{\rm 1SF}=+0.92, +1.02$ \\
+\colrule
+BSSN Ecc2 ($481.76M$) & $M/16, 0.129M$ & $3.445$ & $+0.940$ & $+3.836$ & $4.96\times 10^{-4}$ & $0.3795$ & $M/\tau=0.0895$, $|A_-/A_+|=0.045$ \\
+Z4c Ecc2 ($512.21M$) & $M/16, 0.129M$ & --- & $+1.013$ & $+3.831$ & --- & $0.3766$ & $H_{\rm rms}=6.90\times 10^{-10}$, $|A_-/A_+|=0.039$ \\
+BSSN Ecc1 ($712.42M$) & $M/16, 0.129M$ & --- & $+0.932$ & $+3.836$ & --- & $0.3698$ & $M/\tau=0.0897$, pk $=0.1537$ \\
+Z4c Ecc1 ($778.22M$) & $M/16, 0.129M$ & --- & $+1.003$ & $+3.831$ & --- & $0.3773$ & $M/\tau=0.0885$, pk $=0.1568$ \\
+BSSN $\sigma_{\rm c}=0.105M$ & $M/16, 0.105M$ & $3.412$ & $+0.963$ & $+3.664$ & $3.09\times 10^{-4}$ & $0.3773$ & $a_f/q - L_z = +0.252$ \\
+BSSN $\sigma_{\rm c}=0.085M$ & $M/16, 0.085M$ & $3.409$ & $+0.972$ & $+3.577$ & $1.92\times 10^{-4}$ & $0.3746$ & $a_f/q - L_z = +0.168$ \\
+BSSN $M/32$-loc & $M/32, 0.085M$ & --- & --- & $+3.600$ & $2.17\times 10^{-4}$ & $0.3766$ & $|A_-/A_+|=0.024$ \\
+Z4c $\sigma_{\rm c}=0.085M$ & $M/16, 0.085M$ & $3.420$ & $+0.996$ & $+3.581$ & $1.49\times 10^{-4}$ & $0.3753$ & $J_{\rm rad}/q^2=3.29$, $|A_-/A_+|=0.021$ \\
+BSSN Full $M/32$ & $M/32, 0.0645M$ & $3.401$ & $+0.965$ & $+3.509$ & $1.04\times 10^{-4}$ & $0.3746$ & $+0.108$, $J_{\rm rad}/q^2=3.29$ \\
+\colrule
+Exc.\ $0.20, 0.30, 0.50$ & $M/16, 0.129M$ & $3.445$ & $0.937\text{--}0.942$ & $3.827\text{--}3.836$ & --- & --- & $|A_-/A_+|=0.045\text{--}0.047$ \\
+Exc.\ $0.65, 0.85$ & $M/16, 0.129M$ & $3.445$ & $0.943, 0.936$ & $3.682, 1.984$ & --- & --- & $|A_-/A_+|=0.085, 0.695$ \\
+\colrule
+$q$-ladder ($2\times 10^{-3}\text{--}10^{-4}$) & $M/16, 0.129M$ & $3.445$ & --- & $3.812\text{--}3.836$ & $0.49 q\,c$ & $0.377\text{--}0.380$ & $E_{\rm rad}/q^2\in[0.427, 0.474]$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{\label{tab:supp_emri_weak}%
+Weak-field $R_0 = 20\,M$, $q = 10^{-2}$ multi-orbit orbital, horizon, and constraint metrics ($M_{\rm AH} = 1.000308$, $1.000293$, $0.999972$, and $1.000035\,M$ across $M/16$, $M/4p$, $M/8$, and $q=0$ ghost runs).}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{ruledtabular}
+\begin{tabular}{lcccccccc}
+Run ($\Delta x_{\min}, \sigma_{\rm c}$) & $t_{\rm end}$ ($N_{\rm orb}$) & $R_{\rm geom}$ (end/max) & $R_{\Omega,\rm end}$ & $|x_{\rm BH}|$ & $\dot{L}_z|_{40,\rm end}$ & $\|\mathcal{H}\|_2$ & $H_{\rm rms}$ & $e_R$ \\
+\colrule
+$M/16$ ($0.129M$) & $784.62$ ($1.20$) & $21.564/23.759$ & $21.097$ & $0.205$ & $+1.779\times 10^{-4}$ & $1.56\times 10^{-4}$ & $1.23\times 10^{-7}$ & $7.04\times 10^{-2}$ \\
+$M/4p$ ($0.75M$) & $616.12$ ($1.07$) & $20.245/20.701$ & $20.069$ & $0.187$ & $+6.553\times 10^{-6}$ & $1.17\times 10^{-4}$ & $1.24\times 10^{-7}$ & $1.40\times 10^{-2}$ \\
+$M/8$ ($0.223M$) & $2012.25$ ($3.19$) & $22.842/23.320$ & $22.886$ & $0.290$ & $+6.972\times 10^{-5}$ & $2.27\times 10^{-1}$ & $2.22\times 10^{-7}$ & $4.27\times 10^{-2}$ \\
+$q=0$ Vac.\ ($M/16$) & $833.00$ ($1.48$) & $20.148/20.154$ & $19.985$ & $0.166$ & $-1.662\times 10^{-6}$ & $9.86\times 10^{-5}$ & $1.51\times 10^{-10}$ & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{\label{tab:supp_emri_wf_modes}%
+Low-passed ($f_{\rm cut}=0.025$, $r=120\,M$, $u\ge 60\,M$) vacuum-subtracted multipole RMS comparison at $R_0 = 20\,M$, $q = 10^{-2}$ against exact first-order RWZ predictions ($|(2,2)|=1.4830\times 10^{-6}$, $|(3,3)|=5.5528\times 10^{-7}$, $|(4,4)|=2.0536\times 10^{-7}$, $|(2,1)|=2.9673\times 10^{-8}$).}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Subtracted $r=120\,M$ run & $|r\Psi_4^{22}|$ (ratio) & $|r\Psi_4^{33}|$ (ratio) & $|r\Psi_4^{44}|$ (ratio) & $|r\Psi_4^{21}|$ (ratio) & Note \\
+\colrule
+$M/4p$ ($0.75M$) $-$ vac & $1.177\times 10^{-6}$ ($0.79\times$) & $4.661\times 10^{-7}$ ($0.84\times$) & $2.030\times 10^{-7}$ ($0.99\times$) & $8.583\times 10^{-8}$ ($2.89\times$) & Matched-AMR vac.\ sub. \\
+$M/16$ ($0.129M$) $-$ vac & $7.869\times 10^{-7}$ ($0.53\times$) & $3.454\times 10^{-7}$ ($0.62\times$) & $2.261\times 10^{-7}$ ($1.10\times$) & $1.040\times 10^{-7}$ ($3.50\times$) & Outer orbit ($R_{\max}$) \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}

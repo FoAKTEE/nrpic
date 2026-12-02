@@ -9,6 +9,7 @@
 #ifndef Z4C_FASTFLOW_HPP_
 #define Z4C_FASTFLOW_HPP_
 
+#include <cmath>
 #include <cstdio>
 
 #include <string>
@@ -54,6 +55,7 @@ class FastFlow {
   void RadiiFromSphericalHarmonics();
   void UpdateFlowSpectralComponents();
   void SurfaceIntegrals();
+  void ComputeHorizonEM();
 
   // Some of the main parameters in the fast-flow algorithm
   bool ah_found; // Horizon found
@@ -91,6 +93,11 @@ class FastFlow {
 
   // Mean coordinate radius of the horizon of the last successful search (NaN before)
   Real MeanRadius() const { return ah_prop[hmeanradius]; }
+
+  // Charged Kerr-Newman electromagnetic & lapse horizon observables (when Maxwell active)
+  Real ah_Q = NAN, ah_P = NAN, ah_M_irr = NAN, ah_M_cr = NAN;
+  Real ah_chi_q = NAN, ah_chi_s = NAN, ah_chi_kn = NAN, ah_eps_ext = NAN;
+  Real ah_alpha_mean = NAN, ah_alpha_min = NAN;
 
  private:
   // ---- periodic meshes, output directory and diagnostics of a failed search ----
@@ -174,7 +181,7 @@ class FastFlow {
   DvceArray5D<Real> dg;
 
   // Vectors to hold the DvceArray1D interpolated values of GaussLegendreGrid
-  DvceArray2D<Real> g_interp, K_interp, dg_interp;
+  DvceArray2D<Real> g_interp, K_interp, dg_interp, em_interp;
 
   // Flag points
   DualArray1D<int> havepoint;
@@ -195,11 +202,13 @@ class FastFlow {
   std::string ofname_verbose;
   std::string ofname_ylm;
   std::string ofname_grid;
+  std::string ofname_em;
   FILE *pofile_summary;
   FILE *pofile_shape;
   FILE *pofile_verbose;
   FILE *pofile_ylm;
   FILE *pofile_grid;
+  FILE *pofile_em = nullptr;
 
   // Functions to interface with puncture tracker
   Real PuncMaxDistance();

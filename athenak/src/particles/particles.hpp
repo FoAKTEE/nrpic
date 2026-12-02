@@ -39,7 +39,7 @@ enum class ParticleType {cosmic_ray, nrpic};
 // particle on a timelike geodesic without sources (a null particle only with
 // <particles> zero_mass = null); m = -t_e < 0: null particle (light ray) emitted at the
 // time t_e, whose proper-time slot holds the affine parameter
-enum NrpicRealIndex {IPM=6, IPTAU=7, NRPIC_NRDATA=8};
+enum NrpicRealIndex {IPM=6, IPTAU=7, IPQ=8, NRPIC_NRDATA=9};
 // species; state of the pericentre counter (2 x number of passages + 1 while the
 // particle approaches the centre; nrpic_accretion.cpp)
 enum NrpicIntIndex  {PSP=2, PPERI=3, NRPIC_NIDATA=4};
@@ -242,6 +242,52 @@ struct NrpicIdSolveOptions {
 };
 
 //----------------------------------------------------------------------------------------
+//! \struct NrpicXctsOptions
+//! \brief options of the GPU-accelerated XCTS initial-data solver (nrpic_xcts.cpp)
+
+struct NrpicXctsOptions {
+  bool on = false;           // <particles> id_xcts
+  int solver = 1;            // 0: legacy Cartesian FD/MG, 1: GPU multi-domain Spectral/DG (SpECTRE-grade)
+  int bg = 0;                // 0: superposed Kerr-Schild (sks), 1: conformally flat (flat)
+  int residual = 1;          // 0: code (Z4c ADMConstraints H,M), 1: compact FD stencil
+  int fd_order = 6;          // spatial FD order (4 or 6, capped by 2*ng)
+  int ah_bc = 0;             // 0: cook_pfeiffer, 1: ks_dirichlet
+  Real rexc_fac = 1.0;       // default excision radius factor r_exc = rexc_fac * r_+
+  Real rstuff_fac = 0.50;    // default Turducken stuffing radius factor r_stuff = fac * r_+
+  bool keep_gauge = true;    // pass solved XCTS (alpha, beta_inert) to Z4c
+  Real omega[3] = {0.0, 0.0, 0.0};  // helical co-rotation vector Omega_0
+  Real adot = 0.0;           // radial expansion/inspiral rate a_dot_0
+  Real cm[3] = {0.0, 0.0, 0.0};     // center of co-rotation / radial velocity
+  Real tol = 1.0e-8;         // outer Newton relative tolerance
+  int maxit = 25;            // max outer Newton iterations
+  Real lin_tol = 1.0e-2;     // base inner FGMRES relative tolerance
+  int gmres_restart = 15;    // FGMRES Krylov restart size m
+  int gmres_maxit = 30;      // max inner FGMRES iterations per Newton step
+  Real mg_tol = 1.0e-2;      // multigrid Poisson preconditioner tolerance
+  int far = 1;               // outer faces: 1 multipole far field, 0 plain 1/r
+  int far_lmax = 4;          // highest multipole order (0..4)
+  Real far_radius = 0.90;    // sphere fraction for multipole moments
+  bool dump = false;         // reserved binary diagnostic flag
+  bool skip_solve = false;   // skip Newton solve (use background + stuffing only)
+  // Spectral / SIP-DG options (xcts_solver = spectral)
+  int spec_n = 10;           // LGL polynomial nodes per element dimension (4..16)
+  int spec_nshells = 2;      // radial spectral shells around each excised BH / compact object
+  int spec_href = 0;         // uniform h-refinement levels (0..1)
+  Real spec_rout = 1.0e9;    // outer compactified boundary radius (Dirichlet = background)
+  Real spec_pen = 4.0;       // SIP-DG penalty factor C_pen
+  int spec_smoother_it = 3;  // overlapping Schwarz pre/post smoothing sweeps per MG level
+  int spec_sub_gmres = 6;    // inner subdomain GMRES iterations for fine/mid Schwarz smoother
+  bool check_jac = false;    // finite-difference verification of exact Dual1 Jacobian
+  bool tune_params = false;  // SpECTRE-style outer Broyden mass/spin control loop
+  int tune_maxit = 8;        // max outer parameter-control iterations
+  Real tune_tol = 1.0e-7;    // target horizon mass/spin tolerance
+  bool tune_virial = false;  // also tune xcts_omega for M_ADM == M_Komar virial balance
+  int nbh = 0;               // number of Kerr-Schild BHs
+  std::vector<Real> bh_data; // 13 Reals/BH: x(3), mass, a(3), v(3), w, rexc_f, rstuff_f
+  std::vector<Real> bh_targets; // 4 Reals/BH: target_mass, target_chi1, target_chi2, target_chi3
+};
+
+//----------------------------------------------------------------------------------------
 //! \struct NrpicAccOptions
 //! \brief options of the accretion diagnostics (nrpic_accretion.cpp): record of removed
 //! particles, particle flux through coordinate spheres, pericentre counter
@@ -270,6 +316,43 @@ struct NrpicExternalOptions {
   bool pm_soft_physical = false;           // newton_pm_soft_frame = physical: s/a
   Real bg_t0 = 0.0;          // newton_bg_t0 > 0: acceleration -(2/9) x/(t0 + t)^2 of
                              // a matter-era background (no expansion of the coordinates)
+};
+
+//----------------------------------------------------------------------------------------
+//! \brief EMV pusher, interpolation, deposition, and well-balanced mode enums
+
+namespace nrpic {
+enum class EmvPusher  : int { midpoint = 0, gl4 = 1 };
+enum class EmvInterp  : int { linear = 0, hermite = 1, bspline = 2, quintic = 3 };
+enum class EmvDeposit : int { esirkepov = 0, bspline = 1 };
+enum class EmvMpMode  : int { equilibrium = 0, spherical = 1 };
+} // namespace nrpic
+
+//----------------------------------------------------------------------------------------
+//! \struct NrpicEmvOptions
+//! \brief Run-time options for relativistic charged kinetic particles & EMV coupling
+//! (particles/nrpic_emv.{hpp,cpp}). Inactive (on == false) for neutral NRPIC runs.
+
+struct NrpicEmvOptions {
+  bool on = false;                   // master EMV switch (false for pure neutral NRPIC)
+  bool deposit_current = false;      // deposit (rho_Q, calJ^i) into pmaxwell->u_j
+  bool stage_deposit = false;        // deposit stage-accurate current in before_stagen
+  bool well_balanced_mp = false;     // Well-Balanced Majumdar-Papapetrou extremal split
+  nrpic::EmvPusher  pusher  = nrpic::EmvPusher::gl4;
+  nrpic::EmvInterp  interp  = nrpic::EmvInterp::quintic;
+  nrpic::EmvDeposit deposit = nrpic::EmvDeposit::esirkepov;
+  nrpic::EmvMpMode  mp_mode = nrpic::EmvMpMode::equilibrium;
+  Real q_over_m = 0.0;               // default uniform charge-to-mass ratio q/m
+  Real tol = 1.0e-12;                // implicit EMV pusher convergence tolerance
+  int maxit = 60;                    // max implicit iterations per substep
+  int max_subcycles = 64;            // symplectic subcycling cap for stiff omega_c * dt
+  Real mp_center[3] = {0.0, 0.0, 0.0}; // center for spherical MP mode
+  Real mp_sign = 0.0;                // equilibrium charge sign (+1, -1, or 0=auto)
+  int nfilter_j = 0;                 // optional binomial smoothing passes on u_j (default 0)
+  int hist_dcycle = 0;               // cycles between <basename>.emv.hst records (0=off)
+  Real freeze_alpha = 0.0;           // freeze particle push when alpha < freeze_alpha (conserves Q)
+  Real freeze_chi = 0.0;             // freeze particle push when chi < freeze_chi (conserves Q)
+  bool requested_gl4 = false;        // set by Particles ctor if <particles> pusher = gl4
 };
 
 //----------------------------------------------------------------------------------------
@@ -352,6 +435,8 @@ class Particles {
   std::string nr_basename;         // basename of the output files
   std::string nr_particle_file;    // particle input file of a new run (may be empty)
   std::vector<Real> nr_inline;     // particles listed in the input file (7 per particle)
+  std::vector<Real> nr_inline_q;   // optional inline per-particle electric charge pN_q
+  std::vector<bool> nr_inline_has_q;
   DvceArray5D<Real> met0;          // alpha, beta^i, gamma_ij at t^n
   DvceArray5D<Real> met1;          // alpha, beta^i, gamma_ij at t^{n+1}
   DvceArray5D<Real> met_prev, met_prevs; // optional t^{n-1} metric for quadratic time interp
@@ -606,11 +691,49 @@ class Particles {
   // Solves the Hamiltonian constraint for the conformal factor on the mesh, with the
   // sources deposited by this module, before the first deposit of a new run.
   NrpicIdSolveOptions ids;
+  NrpicXctsOptions xcts;
   MeshBoundaryValuesCC *pbval_ids = nullptr;   // ghost cells of psi and of corrections
   DvceArray5D<Real> ids_coarse;                // coarse array of that exchange
   std::vector<Real> ids_punc;                  // punctures: x(3), m, p(3), s(3) each
   void NrpicIdSolveInit(ParameterInput *pin);
   void NrpicSolveInitialData();
+  void NrpicXctsInit(ParameterInput *pin);
+  void NrpicSolveXcts();
+  void NrpicSolveXctsSpectral();
+  // ---- relativistic charged particles & EMV coupling (particles/nrpic_emv.{hpp,cpp}) ----
+  NrpicEmvOptions emv;
+  bool emv_initialized = false;
+  bool emv_mp_eq_valid = false;
+  bool emv_esirkepov_ready = false;
+  Real emv_sum_q = 0.0;
+  Real emv_last_cont_err = 0.0;
+  Real emv_max_cont_err = 0.0;
+  Real emv_last_gauss_err = 0.0;
+  Real emv_max_gauss_err = 0.0;
+  long emv_nfrozen = 0;
+  std::unique_ptr<DvceFaceFld4D<Real>> emv_jface;
+  DvceArray4D<Real> emv_rho0, emv_rho1;
+  DvceArray5D<Real> emv_jwork, emv_em0s, emv_em1s, emv_em_work, emv_met_eq, emv_em_eq;
+  DvceArray2D<Real> emv_seg_x0, emv_seg_x1;
+  DvceArray1D<Real> emv_seg_q;
+  DvceArray1D<int>  emv_seg_gid;
+  void NrpicEmvInit(ParameterInput *pin);
+  void NrpicEmvEnsureBuffers();
+  void NrpicEmvSharpenField(const DvceArray5D<Real> &src, const int var_idx[6],
+                            DvceArray5D<Real> &dst);
+  void NrpicEmvSaveFields();
+  void NrpicEmvInitialize();
+  void NrpicEmvPush(Real dt, bool update_state_diag, bool stage_predict);
+  void NrpicEmvComputeEsirkepov(Real dt);
+  void NrpicEmvDepositInstantaneous(DvceArray5D<Real> &uj, bool force_cic);
+  void NrpicEmvFilterCurrent(DvceArray5D<Real> &uj);
+  void NrpicEmvFinalizeCurrent();
+  TaskStatus NrpicEmvStageDeposit(Driver *pdriver, int stage);
+  void NrpicEmvUpdateDiagnostics();
+  void NrpicEmvWriteHistory(Real time, int ncycle, bool header);
+  void NrpicEmvWriteRestart(const std::string &fname);
+  void NrpicEmvReadRestart(const std::string &fname);
+
   // ---- more than one MPI rank (particles/nrpic_mpi.cpp, interfaces/mpi.md) ----
   bool nr_multirank = false;        // the run has more than one rank
   DvceArray2D<Real> gb_ext;         // extent of every MeshBlock of the mesh (g, 0..5)

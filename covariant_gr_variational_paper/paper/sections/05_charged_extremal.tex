@@ -1,0 +1,91 @@
+\section{Charged Plasmas and Extremal Gravitational Collapse}\label{sec:emv}
+
+Coupling charged relativistic plasmas to dynamical Einstein gravity introduces two tight constraints beyond neutral kinetics: any discrete violation of curved-space Gauss's law directly corrupts $\nabla_\mu T^{\mu\nu}_{\rm tot} = 0$ via the Gauss-law momentum anomaly, and approaching extremal collapse ($|Q|/M \to 1$) drives standard moving-puncture coordinates and naive radial force differences to singular degeneracy.
+
+\subsection{Twisted discrete exterior calculus on dynamically curved meshes}\label{sec:dec}
+
+Expressing Maxwell's equations in densitized flux vector densities $\mathcal{E}^i = \sqrt{\gamma}E^i$ and $\mathcal{B}^i = \sqrt{\gamma}B^i$ turns the $3+1$ curved-spacetime system into the metric-free curved Maxwell system,
+\begin{align}
+  \partial_t\mathcal{B}^i + \tilde{\epsilon}^{ijk}\partial_j\mathfrak{E}_k &= 0, & \partial_i\mathcal{B}^i &= 0, \\
+  \partial_t\mathcal{E}^i - \tilde{\epsilon}^{ijk}\partial_j H_k &= -4\pi\mathcal{J}^i, & \partial_i\mathcal{E}^i &= 4\pi\rho_{\mathcal{Q}},
+\end{align}
+where all curved-space metric and shift couplings live strictly inside the constitutive Hodge relations,
+\begin{align}
+  \mathfrak{E}_k &= \frac{\alpha}{\sqrt{\gamma}}\gamma_{kl}\mathcal{E}^l + \tilde{\epsilon}_{klm}\beta^l\mathcal{B}^m, \\
+  H_k &= \frac{\alpha}{\sqrt{\gamma}}\gamma_{kl}\mathcal{B}^l - \tilde{\epsilon}_{klm}\beta^l\mathcal{E}^m.
+\end{align}
+The constraint $\partial_i\mathcal{E}^i = 4\pi\rho_{\mathcal{Q}}$ is algebraically identical to curved-space Gauss's law $D_i E^i = 4\pi\rho_q$, and $\partial_i\mathcal{B}^i = 0$ is identical to $D_i B^i = 0$, yet neither constraint contains metric derivatives.
+
+To preserve these identities to roundoff on dynamically warping and adaptive meshes, we discretize the spatial de Rham complex and its twisted dual using compatible discrete exterior calculus (DEC) and finite-element exterior calculus cochains~\cite{Arnold2006,Kraus2017}. On each mesh cell, magnetic flux lives on primal faces ($\mathcal{B}_f$), electric one-form circulation lives on primal edges ($\mathfrak{E}_e$), integrated charge lives in dual cell volumes ($Q_I$), and twisted electric flux ($\mathcal{E}_{f^*}$) and current ($\overline{\mathcal{J}}_e$) live on dual faces (with magnetizing circulation $H_{e^*}$ on dual edges). Because the primal and dual coboundary matrices $d_0, d_1, d_2$ and $\tilde{d}_1 = d_1^\top, \tilde{d}_2 = -d_0^\top$ contain only topological incidence integers $\{0, \pm 1\}$, the exact cochain identities $d_2 d_1 = 0$ and $\tilde{d}_2\tilde{d}_1 = 0$ hold independently of coordinate curvature or time-dependent metric warping.
+
+Charge continuity is closed with compatible nodal Whitney zero-forms $\lambda_I(\bm{x})$ and edge one-forms $w_e^{(1)}(\bm{x})$ obeying $\nabla\lambda_I = -\sum_e (\tilde{d}_2)_{I,e} w_e^{(1)}$. For each charged particle moving from $\bm{X}_p^n$ to $\bm{X}_p^{n+1}$, setting $Q_I^n = \sum_p q_p \lambda_I(\bm{X}_p^n)$ and defining the ray-integral current deposition law,
+\begin{equation}
+  \overline{\mathcal{J}}_e^{n+1/2} \equiv \frac{1}{\Delta t}\sum_p q_p \int_{t^n}^{t^{n+1}}\!\dot{X}_p^i(t)\bigl(w_e^{(1)}(\bm{X}_p(t))\bigr)_i\dd t,
+\end{equation}
+satisfies $(Q_I^{n+1} - Q_I^n)/\Delta t + (\tilde{d}_2\overline{\mathcal{J}}^{n+1/2})_I = 0$ identically by the fundamental theorem of line integrals~\cite{Villasenor1992,Esirkepov2001}. Splitting each particle segment at cell-wall crossings renders the trilinear/bilinear integrand quadratic on every sub-segment, so Simpson quadrature evaluates the line integral with zero quadrature error. Advancing $\mathcal{E}^{n+1} = \mathcal{E}^n + \Delta t(\tilde{d}_1 H^{n+1/2} - 4\pi\overline{\mathcal{J}}^{n+1/2})$ and $\mathcal{B}^{n+1/2} = \mathcal{B}^{n-1/2} - \Delta t\,d_1\mathfrak{E}^n$ preserves both curved-space Gauss's law and zero magnetic divergence to floating-point roundoff. Across $2:1$ AMR interfaces, restricting fine dual charges and dual-face currents with the exact transpose $\mathcal{R}_{\rm AMR} = \mathcal{P}_{\rm AMR}^\top$ preserves $\tilde{d}_2^{\rm AMR} = -(d_0^{\rm AMR})^\top$ and maintains roundoff Gauss conservation as particles cross refinement boundaries.
+
+When Maxwell fields are instead collocated with hyperbolic BSSN or Z4c nodes, covariant hyperbolic divergence cleaning~\cite{Dedner2002,Palenzuela2010} evolves an auxiliary scalar $\Psi$ through the exact vector-density Lie derivative $\Lie_\beta\mathcal{E}^i = \partial_j(\beta^j\mathcal{E}^i - \beta^i\mathcal{E}^j) + \beta^i\partial_j\mathcal{E}^j$,
+\begin{align}
+  \partial_t\mathcal{E}^i - \Lie_\beta\mathcal{E}^i &= \tilde{\epsilon}^{ijk}\partial_j(\alpha B_k) - \alpha\sqrt{\gamma}\gamma^{ij}\partial_j\Psi \nonumber \\
+  &\quad - 4\pi\alpha\sqrt{\gamma}J_\perp^i, \\
+  \partial_t\Psi - \beta^i\partial_i\Psi &= -\alpha\!\left(\frac{1}{\sqrt{\gamma}}\partial_i\mathcal{E}^i - 4\pi\rho_q\right) - \alpha\kappa_\Psi\Psi,
+\end{align}
+with Eulerian normal current $J_\perp^i = \gamma^i{}_\mu J^\mu$, damping injected constraint violations exponentially via the covariant telegraph wave equation $\square_g\Psi - \kappa_\Psi n^\mu\partial_\mu\Psi = 0$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_dec_curved_emv.pdf}
+  \caption{Curved-space electromagnetic constraint preservation (Appendix~\ref{app:scenarios}). Left: Warping three-dimensional metric constraint residuals for non-densitized $E^i$ (blue) and unsplit midpoint current (orange) versus twisted DEC Gauss's law (red) and magnetic divergence $|D_i B^i|$ (black dotted). Center: Two-level $2:1$ AMR refluxing residuals for unsplit current (blue) versus ray-split DEC Gauss (red) and continuity (green dashed). Right: Curved-space $\|D_i E^i\|_{L^2}$ under Maxwell--Z4c damping for $\kappa_\Psi = 0$ (blue), $0.5$ (orange), and $1.5$ (red) with analytic decay envelope (black dotted).}
+  \label{fig:dec_emv}
+\end{figure*}
+
+Figure~\ref{fig:dec_emv} shows the performance of these curved-space electromagnetic discretizations. On a strongly warping, non-diagonal three-dimensional metric, twisted DEC cochains hold curved-space Gauss's law, charge continuity, and magnetic divergence at roundoff while naive midpoint or non-densitized schemes accumulate errors eleven to fifteen orders of magnitude larger. Two-level AMR refluxing preserves roundoff continuity and Gauss's law across refinement boundaries, and covariant Maxwell--Z4c divergence cleaning damps injected collocated violations by more than two orders of magnitude over ten light-crossing times (Supplemental Material).
+
+\subsection{Extremal throat degeneracy, horizon-penetrating gauge, and critical collapse}\label{sec:extremal}
+
+Outside a spherically symmetric charged matter distribution of ADM mass $M$ and total charge $Q$ ($|Q| \le M$), the exterior metric is Reissner--Nordstr\"om with $f_{\rm RN}(R) = 1 - 2M/R + Q^2/R^2$, horizons $R_\pm = M(1 \pm \epsilon_{\rm ext})$, extremality parameter $\epsilon_{\rm ext} \equiv \sqrt{1 - Q^2/M^2}$, and outer surface gravity $\kappa_+ = \epsilon_{\rm ext}/[M(1 + \epsilon_{\rm ext})^2]$. As $|Q|/M \to 1^-$ ($\epsilon_{\rm ext} \to 0^+$), the outer and inner horizons merge into a degenerate zero-temperature horizon surrounded by an elongating $\mathrm{AdS}_2 \times S^2$ throat.
+
+Standard moving-puncture $1+\log$ slicing~\cite{Bona1995,Hannam2008} breaks down in this limit. On stationary spherical Reissner--Nordstr\"om slices obeying $\beta^R\partial_R\alpha = 2\alpha K$, direct integration yields the exact closed-form first integral
+\begin{equation}
+  R^4\bigl[\alpha(R)^2 - f_{\rm RN}(R)\bigr] = C_{\rm tr}^2 \ee^{\alpha(R)},
+\end{equation}
+with $\beta^R = \alpha\sqrt{\alpha^2 - f_{\rm RN}}$. Smooth horizon-penetrating trumpet slices must cross a critical point $(R_c, \alpha_c)$ satisfying $\alpha_c = \frac{1}{8}R_c f'_{\rm RN}(R_c)$ and $f_{\rm RN}(R_c) = \alpha_c^2 - 2\alpha_c \le 0$. Because $f_{\rm RN}(R) = (1 - M/R)^2 \ge 0$ at $|Q| = M$, the critical point collapses onto the degenerate horizon according to the extremal trumpet degeneracy law (Appendix~\ref{app:extremal}),
+\begin{align}
+  \frac{R_c}{M} &= 1 + 2\epsilon_{\rm ext}^2 + \order(\epsilon_{\rm ext}^4), & \alpha_c &= \frac{1}{2}\epsilon_{\rm ext}^2 + \order(\epsilon_{\rm ext}^4), \\
+  \frac{C_{\rm tr}}{M^2} &= \epsilon_{\rm ext} + \order(\epsilon_{\rm ext}^3).
+\end{align}
+Standard $1+\log$ trumpets lose extrinsic curvature ($K \propto \epsilon_{\rm ext} \to 0$) and freeze onto the static non-penetrating slice $\alpha = |1 - M/R|$ as $|Q|/M \to 1$. At extremality, the outgoing null expansion also develops a non-negative double root $\Theta_{\rm out} \propto (R - M)^2$, so horizon detection must track local minima of $1 - 2m_{\rm MS}/R \to 0^+$ alongside $\Theta_{\rm out} \to 0^+$.
+
+We overcome near-extremal freeze-out and throat stiffness through three coupled geometric constructions:
+
+First, in spherical areal coordinates $\dd s^2 = -\alpha^2\dd t^2 + a^2(\dd r + \beta^r\dd t)^2 + r^2\dd\Omega^2$ with Misner--Sharp mass $m_{\rm MS}(t,r)$ and compactness $\mu_{\rm c} \equiv 2m_{\rm MS}/r$, the Generalized Painlev\'e--Gullstrand (GPG) extremal gauge sets $a = 1$ and shift velocity $\sigma_{\rm PG} \equiv \beta^r/\alpha = \sqrt{\mu_{\rm c}}$, simplifying the ADM constraints to the GPG constraint system,
+\begin{align}
+  \sigma_{\rm PG}\frac{\partial_r\alpha}{\alpha} &= 4\pi r S_r^{\rm tot}, \\
+  \partial_r m_{\rm MS} &= 4\pi r^2\bigl(\rho_H^{\rm tot} - \sigma_{\rm PG} S_r^{\rm tot}\bigr).
+\end{align}
+At an extremal horizon ($|Q| = M$, $r = M$), $\mu_{\rm c}(M) = 1$, keeping $\alpha(M) = 1$, $\beta^r(M) = 1$, and $K(M) = 2/M$ completely smooth and horizon-penetrating. To handle repulsive over-charged bounce cores where $\mu_{\rm c} < 0$, the regularized shift velocity $v_{\rm shift}^2 = \frac{1}{2}(\mu_{\rm c} + \sqrt{\mu_{\rm c}^2 + \delta_v^2})$ interpolates smoothly between GPG across horizons and polar-areal slicing inside repulsive cores. In non-symmetric $3+1$ evolutions, Kerr--Schild-anchored damped slicing plays the same role.
+
+Second, in deep near-extremal throats where $a \gg 1$, covariant radial momentum stretches as $p_r = a\,\hat{p}_{\hat{r}} \propto \epsilon_{\rm ext}^{-1}$. Parameterizing momentum fibers by orthonormal spatial tetrad components $\hat{p}_{\hat{a}} = \mathfrak{e}_{\hat{a}}{}^i p_i$ keeps $|\hat{p}_{\hat{a}}| \le W_s$ uniformly bounded across arbitrarily deep throats while preserving angular momentum $L^2$ identically.
+
+Third, static extremal dust ($q_s = m_s$) with arbitrary radial charge profile $Q_{\rm enc}(r)$ ($Q_{\rm enc}/r < 1$) forms exact nonlinear Majumdar--Papapetrou--Bonnor equilibria~\cite{Majumdar1947,Papapetrou1947,Bonnor1965} with $a = (1 - Q_{\rm enc}/r)^{-1}$ and $\partial_r\ln\alpha = a Q_{\rm enc}/r^2 = E_r$. Directly differencing $-m_s\partial_r\alpha_h + q_s\alpha_h E_{r,h}$ subtracts two large $\order(a_{\max})$ terms and suffers catastrophic $\order(a_{\max}^3\Delta r^2)$ truncation error. Substituting the exact polar lapse constraint yields the Well-Balanced Majumdar--Papapetrou split (Appendix~\ref{app:extremal}),
+\begin{align}
+  -m_s\partial_r\alpha + q_s\alpha E_r &= \alpha(q_s - m_s) a\frac{Q_{\rm enc}}{r^2} \nonumber \\
+  &\quad - 4\pi r\alpha a^2 m_s S^r{}_{r,{\rm kin}} \nonumber \\
+  &\quad - \alpha m_s\frac{a^2}{2r}\left[1 - \left(\frac{1}{a} + \frac{Q_{\rm enc}}{r}\right)^2\right].
+\end{align}
+The bracketed geometric factor vanishes identically on the Majumdar--Papapetrou manifold, preserving extremal static throats to roundoff even inside deeply stretched throats where the lapse collapses to machine-epsilon scales.
+
+Near the threshold of black hole formation $p \to p_*$ in spherical Einstein--Maxwell--Vlasov collapse~\cite{Choptuik1993,Olabarrieta2002,Gundlach2007,Kehle2024}, mass, angular momentum, and electric charge break scale invariance and select Type I criticality governed by an unstable stationary equilibrium with a single growing radial mode $\ee^{\lambda_1 t}$ and logarithmic holding time $\tau_{\rm hold}(p) = -\lambda_1^{-1}\ln|p - p_*| + C_0$. Near an extremal throat, effective potential barriers obey $f_{\rm RN}(r_b)^{3/2} \propto \epsilon_{\rm ext}^3$ and $-E_{\rm eff}''(r_b) \propto \epsilon_{\rm ext}^{-1}$, yielding the extremal critical slowing-down law,
+\begin{equation}
+  \lambda_1 \propto \epsilon_{\rm ext} = \sqrt{1 - \frac{Q^2}{M^2}} \propto \kappa_+ \longrightarrow 0^+,
+\end{equation}
+connecting smoothly to the neutrally stable Majumdar--Papapetrou continuum at $|q_s| = m_s$. In contrast, ultrarelativistic kinetic-dominated radial collapse enters the scale-free Type II limit where charge-to-energy ratios blue-shift toward zero during echoing; forming an extremal black hole at threshold therefore selects the finite-gap Type I transition. For globally over-charged clouds ($q_s/m_s > 1$, $|Q_{\rm tot}|/M > 1$), where a single thin shell is barred by cosmic censorship from collapsing, multi-streaming Vlasov phase space allows kinetic charge-shedding core fission: outer plasma layers experience full Coulomb repulsion and escape to infinity carrying away excess charge while inward momentum drives the less-charged inner core across a sub-extremal apparent horizon.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_extremal_collapse.pdf}
+  \caption{Extremal throat degeneracy, equilibria, and critical collapse (Appendix~\ref{app:scenarios}). Top left: Horizon lapse in GPG (red solid) and Kerr--Schild (red dashed) versus $1+\log$ trumpet $C_{\rm tr}/M^2$ (orange) and $\alpha_c$ (blue) along $\frac{1}{2}\epsilon_{\rm ext}^2$ (dotted). Top right: Spherical GPG convergence of $\|m_{\rm MS}^{\rm evol} - m_{\rm MS}^{\rm Ham}\|_\infty$ (red) along $N_r^{-2}$ (dashed), $|\Delta M|/M$ (blue), and $|\Delta Q|$ (green). Bottom left: Static Majumdar--Papapetrou force residual versus $\chi_{\rm th}$ for centered differences (blue) versus Well-Balanced splitting (red). Bottom right: Barrier offset $(r_b - R_+)/M$ (blue) and Lyapunov rate $\lambda_1 M$ (red) scaling as $\epsilon_{\rm ext}$ (dashed).}
+  \label{fig:extremal_collapse}
+\end{figure*}
+
+Figure~\ref{fig:extremal_collapse} verifies all four extremal-collapse results. Numerical solutions of the $1+\log$ trumpet critical equations confirm the exact $\alpha_c \simeq \frac{1}{2}\epsilon_{\rm ext}^2$ and $C_{\rm tr}/M^2 \simeq \epsilon_{\rm ext}$ asymptotics down to near-extremal charge ratios close to unity (Appendix~\ref{app:scenarios}), while GPG gauge smoothly carries a charged particle across the outer horizon of a near-extremal Reissner--Nordstr\"om black hole. Self-consistent spherical GPG evolutions of strongly charged Vlasov shells confirm second-order agreement between $G_{0r}$-evolved and constraint-integrated Misner--Sharp masses alongside roundoff $U(1)$ charge conservation. Inside deeply stretched extremal throats, Well-Balanced Majumdar--Papapetrou splitting holds static acceleration to roundoff where naive differencing errs by twelve orders of magnitude. Finally, threshold bisections verify clean Type I logarithmic lifetime scaling, monotonic critical slowing down $\lambda_1 M \propto \epsilon_{\rm ext}$ toward extremality, and sharp kinetic charge-shedding core fission above $|Q_{\rm tot}|/M = 1$ (Supplemental Material).

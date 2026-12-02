@@ -39,6 +39,7 @@
 #include "coordinates/adm.hpp"
 #include "z4c/z4c.hpp"
 #include "z4c/tmunu.hpp"
+#include "maxwell/maxwell.hpp"
 #include "particles/particles.hpp"
 #include "particles/nrpic_kernels.hpp"
 #include "particles/nrpic_metrics.hpp"
@@ -267,6 +268,8 @@ void Particles::NrpicInit(ParameterInput *pin) {
   {
     const int ninl = pin->GetOrAddInteger("particles", "nparticles", 0);
     nr_inline.clear();
+    nr_inline_q.clear();
+    nr_inline_has_q.clear();
     for (int n=0; n<ninl; ++n) {
       const std::string pre = "p" + std::to_string(n) + "_";
       nr_inline.push_back(pin->GetReal("particles", pre + "x1"));
@@ -276,6 +279,13 @@ void Particles::NrpicInit(ParameterInput *pin) {
       nr_inline.push_back(pin->GetReal("particles", pre + "u2"));
       nr_inline.push_back(pin->GetReal("particles", pre + "u3"));
       nr_inline.push_back(pin->GetOrAddReal("particles", pre + "m", 0.0));
+      if (pin->DoesParameterExist("particles", pre + "q")) {
+        nr_inline_q.push_back(pin->GetReal("particles", pre + "q"));
+        nr_inline_has_q.push_back(true);
+      } else {
+        nr_inline_q.push_back(0.0);
+        nr_inline_has_q.push_back(false);
+      }
     }
   }
 
@@ -355,7 +365,9 @@ void Particles::NrpicInit(ParameterInput *pin) {
   NrpicPerturbInit(pin);    // radial force during an interval (nrpic_perturb.cpp)
   if (nropt.newton) { NrpicNewtonInit(pin); }
   NrpicIdSolveInit(pin);    // initial-data solver
+  NrpicXctsInit(pin);       // SpECTRE-style XCTS initial-data solver
   if (pusher == ParticlesPusher::nrpic_vlasov) { NrpicVlasovInit(pin); }
+  NrpicEmvInit(pin);
 }
 
 //----------------------------------------------------------------------------------------
@@ -524,6 +536,7 @@ TaskStatus Particles::NrpicSaveMetric(Driver *pdriver, int stage) {
     std::swap(met0, met1);
     if (nropt.interp_bspline) { std::swap(met0s, met1s); }
   }
+  if (emv.on) { NrpicEmvSaveFields(); }
   return TaskStatus::complete;
 }
 
@@ -548,6 +561,16 @@ TaskStatus Particles::NrpicPush(Driver *pdriver, int stage) {
   push_maxit = 0;
   push_unconverged = 0;
   const int np = nprtcl_thispack;
+  if (emv.on && !nropt.newton && !nropt.variational_pic) {
+    const Real dt = MatterStepDt();
+    const Real tnow = MatterStepStartTime();
+    if (pert.on && np > 0) { NrpicPerturbKick(tnow, tnow + 0.5*dt); }
+    NrpicEmvPush(dt, true, false);
+    if (pert.on && np > 0) { NrpicPerturbKick(tnow + 0.5*dt, tnow + dt); }
+    if (kick.on && np > 0) { NrpicTestKick(); }
+    NrpicAccAfterPush();
+    return TaskStatus::complete;
+  }
   if (np == 0) return TaskStatus::complete;
   const Real dt = MatterStepDt();
   const Real tnow = MatterStepStartTime();
@@ -1860,6 +1883,9 @@ void Particles::NrpicDepositSources() {
   const bool fine_lin = fine_shape && (nb == 2);
   const int nx = fine_lin ? 1 : 0;
   const int ns = nb + 2*nx;
+  const bool emv_on = emv.on;
+  const Real emv_freeze_alpha = emv_on ? emv.freeze_alpha : 0.0;
+  const Real emv_freeze_chi   = emv_on ? emv.freeze_chi   : 0.0;
   // several ranks (nrpic_mpi.cpp): table of all MeshBlocks, and the Lorentz factor and
   // level of each cloud, kept for the part of the deposit that crosses rank boundaries
   const bool mrank = nr_multirank;
@@ -1899,6 +1925,16 @@ void Particles::NrpicDepositSources() {
       met.idx[2] = 1.0/sz(mo).dx3;
       nrpic::AdmPoint ap;
       met(1, xp, ap);
+      if (emv_on && (emv_freeze_alpha > 0.0 || emv_freeze_chi > 0.0)) {
+        bool frozen = (emv_freeze_alpha > 0.0 && ap.alp < emv_freeze_alpha);
+        if (!frozen && emv_freeze_chi > 0.0) {
+          const Real det_g = adm::SpatialDet(ap.g[0][0], ap.g[0][1], ap.g[0][2],
+                                             ap.g[1][1], ap.g[1][2], ap.g[2][2]);
+          const Real chi_p = (det_g > 0.0) ? pow(det_g, -1.0 / 3.0) : 0.0;
+          if (chi_p < emv_freeze_chi) { frozen = true; }
+        }
+        if (frozen) return;
+      }
       Real gi[3][3], uup[3];
       nrpic::Inv3Sym(ap.g, gi);
       const Real wrel = nrpic::LorentzFactor(gi, up, uup);
@@ -3194,6 +3230,7 @@ void Particles::NrpicStepSources() {
 //! (Eulerian linear stage-extrapolation O(dt^3/sigma^5) skewness self-force).
 
 TaskStatus Particles::NrpicStageDeposit(Driver *pdriver, int stage) {
+  if (emv.on) { return NrpicEmvStageDeposit(pdriver, stage); }
   if (!nropt.source_stage_lagrangian || !nropt.deposit || nropt.newton ||
       nropt.metric != NrpicMetric::mesh || metric_is_static) {
     return TaskStatus::complete;
@@ -3404,7 +3441,10 @@ TaskStatus Particles::NrpicDeposit(Driver *pdriver, int stage) {
   if (nropt.matter_stride > 1 && !nropt.newton && !matter_step_active) {
     return TaskStatus::complete;
   }
-  if (!nropt.deposit) return TaskStatus::complete;
+  if (!nropt.deposit) {
+    if (emv.on) { NrpicEmvFinalizeCurrent(); }
+    return TaskStatus::complete;
+  }
   NrpicDepositSources();
   NrpicFilterSources();
   if (nropt.newton) {
@@ -3415,6 +3455,7 @@ TaskStatus Particles::NrpicDeposit(Driver *pdriver, int stage) {
   NrpicUpdateTimeStep();
   NrpicStepSources();
   NrpicAddLambda();
+  if (emv.on) { NrpicEmvFinalizeCurrent(); }
   z4c::Z4c *pz4c = pmy_pack->pz4c;
   if (pz4c != nullptr) {
     switch (pmy_pack->pmesh->mb_indcs.ng) {
@@ -3442,6 +3483,7 @@ void Particles::NrpicInitializeSources() {
   NrpicResetMatterCycleState();
   if (nropt.metric != NrpicMetric::mesh) {
     if (pusher == ParticlesPusher::nrpic_vlasov) { NrpicVlasovInitializeOnMesh(); }
+    if (emv.on) { NrpicEmvInitialize(); }
     return;
   }
   if (nropt.newton) {
@@ -3460,6 +3502,7 @@ void Particles::NrpicInitializeSources() {
     NrpicAssignBlocks();
     NrpicRemoveFlagged();
   }
+  if (emv.on) { NrpicEmvInitialize(); }
   if (nropt.deposit) {
     // the mesh may have changed: the sources of the previous deposit are not usable.
     // Two deposits give the adaptive level cap a density estimate on the new mesh.
@@ -3473,6 +3516,9 @@ void Particles::NrpicInitializeSources() {
     NrpicUpdateTimeStep();
     NrpicStepSources();
     NrpicAddLambda();
+    if (pmy_pack->pmaxwell != nullptr && pmy_pack->pmaxwell->opt.couple) {
+      pmy_pack->pmaxwell->AssembleSources(false);
+    }
     if (pz4c != nullptr) {
       switch (pmy_pack->pmesh->mb_indcs.ng) {
         case 2: pz4c->ADMConstraints<2>(pmy_pack); break;

@@ -1,0 +1,97 @@
+# Suite 2B: Relativistic counter-streaming charged plasma on a warped non-diagonal 3D
+# curved metric with exact cell-split ray-integral Esirkepov current deposition.
+# Verifies machine-precision discrete charge continuity d_t rho_Q + div J = 0 and
+# curved-space Gauss's law D_i E^i - 4 pi rho_q = 0 without divergence cleaning masking.
+
+<comment>
+problem   = 3D curved-space Esirkepov discrete charge continuity and Gauss's law
+
+<job>
+basename  = emv_cont
+
+<mesh>
+nghost    = 4
+nx1       = 16
+x1min     = 0.0
+x1max     = 2.0
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 16
+x2min     = 0.0
+x2max     = 2.0
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 16
+x3min     = 0.0
+x3max     = 2.0
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.20
+nlim       = 40
+tlim       = 2.0
+ndiag      = 10
+
+<adm>
+dynamic    = false
+
+<maxwell>
+couple        = false
+evolve        = true
+fd_order      = 2
+diss          = 0.0
+clean_e       = false
+clean_b       = false
+use_lie_shift = true
+dt_lightspeed = true
+hist_dcycle   = 5
+
+<particles>
+particle_type       = nrpic
+pusher              = midpoint
+emv_pusher          = gl4
+emv_interp          = quintic
+interp              = quintic
+emv_deposit         = esirkepov
+emv_deposit_current = true
+metric              = mesh
+tolerance           = 1.0e-13
+max_iterations      = 100
+dt                  = 0.02
+deposit             = false
+hist_dcycle         = 5
+
+<problem>
+pgen_name     = emv_tests
+mode          = continuity
+metric_kind   = curved_general
+q1            = 1
+q2            = 1
+q3            = 1
+alpha0        = 1.0
+alpha_amp     = 0.18
+psi0          = 1.0
+psi_amp       = 0.15
+shift_amp     = 0.12
+beta1         = 0.05
+beta2         = -0.04
+beta3         = 0.03
+mxx           = 1.12
+mxy           = 0.08
+mxz           = -0.05
+myy           = 0.95
+myz           = 0.04
+mzz           = 1.06
+npairs        = 80
+q_pair        = 0.05
+p_mass        = 0.05
+u_scale       = 1.6
+

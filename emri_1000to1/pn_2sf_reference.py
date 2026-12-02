@@ -446,7 +446,8 @@ def build_or_load_cache(cache_path=CACHE_PATH, force=False):
 
     r_grid = np.array([
         6.0005, 6.005, 6.02, 6.05, 6.10, 6.18, 6.28, 6.40, 6.50, 6.65,
-        6.85, 7.10, 7.40, 7.80, 8.30, 8.90, 9.60, 10.5, 11.5, 12.8, 14.0, 15.0
+        6.85, 7.10, 7.40, 7.80, 8.30, 8.90, 9.60, 10.5, 11.5, 12.8, 14.0, 15.0,
+        16.0, 18.0, 20.0, 22.0, 25.0
     ], dtype=np.float64)
     n = len(r_grid)
     f_inf_arr = np.zeros(n)
@@ -541,16 +542,16 @@ class EMRIReferenceModel:
         y_arr = np.atleast_1d(y)
         fN = (32.0 / 5.0) * (nu**2) * (y_arr ** 5)
         out = np.empty_like(y_arr, dtype=np.float64)
-        in_rng = y_arr >= (1.0 / 15.0)
+        in_rng = y_arr >= (1.0 / 25.0)
         if np.any(in_rng):
-            out[in_rng] = fN[in_rng] * self._cs_F_ratio(np.clip(y_arr[in_rng], 1.0 / 15.0, 1.0 / 6.0005))
+            out[in_rng] = fN[in_rng] * self._cs_F_ratio(np.clip(y_arr[in_rng], 1.0 / 25.0, 1.0 / 6.0005))
         if np.any(~in_rng):
             out[~in_rng] = (nu**2) * pn_flux_35pn_nu0(y_arr[~in_rng])
         return float(out[0]) if np.ndim(y) == 0 else out
 
     def mode_amps_1sf(self, R, q=1.0e-3):
         """Return dict of |r Psi4^{(l,m)}| for (2,2), (2,1), (3,3), (4,4) at areal radius R."""
-        y = np.clip(1.0 / np.asarray(R, dtype=np.float64), 1.0 / 15.0, 1.0 / 6.0005)
+        y = np.clip(1.0 / np.asarray(R, dtype=np.float64), 1.0 / 25.0, 1.0 / 6.0005)
         return {
             (2, 2): q * (y ** 4.0) * self._cs_p22(y),
             (2, 1): q * (y ** 4.5) * self._cs_p21(y),
@@ -573,9 +574,18 @@ class EMRIReferenceModel:
         """2SF (1PA: RWZ + Pound2020 E_SF + 3.5PN O(nu) flux) at y = (M_0 * Omega)^(2/3)."""
         nu = q / ((1.0 + q) ** 2)
         x = ((1.0 + q) ** (2.0 / 3.0)) * np.asarray(y, dtype=np.float64)
-        f1 = (nu**2) * (32.0 / 5.0) * (x**5) * self._cs_F_ratio(np.clip(x, 1.0/15.0, 1.0/6.0005))
+        x_arr = np.atleast_1d(x)
+        f1 = np.empty_like(x_arr, dtype=np.float64)
+        in_rng = x_arr >= (1.0 / 25.0)
+        if np.any(in_rng):
+            f1[in_rng] = (nu**2) * (32.0 / 5.0) * (x_arr[in_rng] ** 5) * self._cs_F_ratio(
+                np.clip(x_arr[in_rng], 1.0 / 25.0, 1.0 / 6.0005)
+            )
+        if np.any(~in_rng):
+            f1[~in_rng] = (nu**2) * pn_flux_35pn_nu0(x_arr[~in_rng])
+        f1_out = float(f1[0]) if np.ndim(x) == 0 else f1
         f2 = (nu**3) * pn_flux_nu1_piece(x)
-        return f1 + f2
+        return f1_out + f2
 
     def initial_dr_dt(self, R0=6.5, q=1.0e-3, model="1SF"):
         """Compute initial adiabatic radial inspiral rate dR/dt at areal radius R0."""
@@ -688,7 +698,7 @@ class EMRIReferenceModel:
 
         R_arr = 1.0 / y_arr
         Om_arr = y_arr ** 1.5
-        amps = self.mode_amps_1sf(np.clip(R_arr, 6.0005, 15.0), q=q)
+        amps = self.mode_amps_1sf(np.clip(R_arr, 6.0005, 25.0), q=q)
         # If past light ring / QNM ringdown region (if reached), damp smoothly with Schwarzschild l=m=2 n=0 QNM (w=0.37367 - 0.08896 i)
         if reached_isco:
             t_lr = t_out[n_ins - 1] + 100.0

@@ -1,0 +1,115 @@
+\section{Benchmark Scenarios and Physical Parameters}\label{app:scenarios}
+
+Table~\ref{tab:scenarios} lists the physical configurations and defining parameters of the verification scenarios presented in Figs.~\ref{fig:noether_horizon}--\ref{fig:extremal_collapse}. Complete numerical residuals, convergence tables, and scaling fits appear in the Supplemental Material.
+
+\begin{table*}[t]
+\centering
+\caption{Physical and simulation parameters for the verification scenarios displayed in Figs.~\ref{fig:noether_horizon}--\ref{fig:extremal_collapse}. All quantities are in geometrized units ($G = c = 1$).}
+\label{tab:scenarios}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Figure & Physical scenario & Spacetime and gauge & Defining physical parameters \\
+\midrule
+Fig.~\ref{fig:noether_horizon} & Compact-body Noether conservation & Dynamical curved BH + GW & Width sweep $\sigma/M_0 \in [0.05, 0.40]$ \\
+Fig.~\ref{fig:noether_horizon} & Freezing-lapse DEC \& plunge & Kerr--Schild \& PG ($r_{\rm AH}=2M_0$) & $\alpha_{\min} \in [10^{-8}, 10^{-1}]$, $r = 6M_0 \to 0.42M_0$ \\
+Fig.~\ref{fig:selftorque_plunge} & Weak-field circular self-torque & Shifted curved \& $2+1$ wave & $R_0 = 20 M_0$, $q = 10^{-2}$, $\sigma/M_0 \in [0.5, 1.5]$ \\
+Fig.~\ref{fig:selftorque_plunge} & Flat boost \& $2:1$ AMR crossing & Minkowski \& $2:1$ AMR lattice & $|\bm{v}| = 0.4, 0.6$; $80$-orbit $R_0 = 8M_0$ \\
+Fig.~\ref{fig:selftorque_plunge} & Strong-field plunge QNMs \& recoil & Schwarzschild Zerilli--Moncrief & $q = 10^{-3}$, $(\ell,m) = (2,2), (3,3)$ \\
+Fig.~\ref{fig:vlasov_boltzmann} & Massive \& null horizon crossing & Kerr--Schild Schwarzschild & $\varepsilon \in \{1,0\}$, $r = 6M \to 0.59M$, $b = 3\sqrt{3}M$ \\
+Fig.~\ref{fig:vlasov_boltzmann} & Adaptive mesh THB-spline coupling & Warped 2D $2:1$ AMR \& spherical & Quadratic ($p=2$, $C^1$) THB-splines, $\varepsilon \in \{1,0\}$ \\
+Fig.~\ref{fig:vlasov_boltzmann} & Relativistic AP Boltzmann \& UGKS & Curved ADM \& $1+1$ slab & $\Delta t/\tau_R \in [10^{-4}, 10^6]$, $\mathrm{Kn} \in [10^{-6}, 10^4]$, $\kappa_{\rm cell} = 20$ \\
+Fig.~\ref{fig:dec_emv} & Warped 3D DEC \& $2:1$ AMR & Non-diagonal dynamical $3+1$ & $12^3$ staggered cochain grid, $2:1$ refinement \\
+Fig.~\ref{fig:dec_emv} & Collocated Maxwell--Z4c cleaning & Curved $1+1$ metric & Damping $\kappa_\Psi \in \{0, 0.5, 1.5\}$, duration $T = 10$ \\
+Fig.~\ref{fig:extremal_collapse} & Stationary $1+\log$ trumpet scaling & Reissner--Nordstr\"om ($|Q|/M \to 1$) & $|Q|/M \in [0, 0.9999]$, $\epsilon_{\rm ext} \ge 10^{-3}$ \\
+Fig.~\ref{fig:extremal_collapse} & Spherical GPG EMV convergence & Self-consistent $1+1$ GPG & $M_{\rm ADM} = 0.8620$, $|Q|/M_{\rm ADM} = 0.7959$, $N_r \le 800$ \\
+Fig.~\ref{fig:extremal_collapse} & Majumdar--Papapetrou static throat & Extremal static EMV ($q_s = m_s$) & Compactness $\chi_{\rm th} \in [0.50, 0.99]$ ($a_{\max} \le 98.04$) \\
+Fig.~\ref{fig:extremal_collapse} & Near-extremal critical collapse & Spherical GPG \& RN throat & $|Q|/M \in [0.98, 0.99999]$, over-charged $1.0408$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\section{Nonlinear Puncture Order Reduction and Hyperelastic Worldtube Variations}\label{app:compact}
+
+\subsection{Gauss--Codazzi Weyl order reduction and $C^4$ puncture source}
+
+In local Fermi normal coordinates $(T, X^a)$ adapted to the regular metric $g^{\mathcal{R}}_{\mu\nu}$ along $z^\mu(\tau)$, the nonlinearly matched puncture combines the exact isotropic Schwarzschild metric,
+\begin{align}
+  g^{\rm Schw}_{TT} &= -\left(\frac{1 - m_p/(2s)}{1 + m_p/(2s)}\right)^2, \\
+  g^{\rm Schw}_{ab} &= \left(1 + \frac{m_p}{2s}\right)^4\delta_{ab},
+\end{align}
+with local electric and magnetic Weyl tidal perturbations of order $\order(m_p\mathcal{E}^{\rm tidal} s)$ and $\order(m_p\mathcal{B}^{\rm tidal} s)$~\cite{Poisson2011,Pound2010}. To prevent fourth time derivatives $\partial_t^4 g^{\mathcal{R}}$ from entering $G_{\mu\nu}[g^{\mathcal{R}} + \chi_W h^{\mathcal{S},\mathrm{NL}}]$, the Eulerian electric and magnetic Weyl tensors are constructed algebraically from Cauchy data $(\gamma^{\mathcal{R}}_{ij}, K^{\mathcal{R}}_{ij})$ via vacuum Gauss--Codazzi projections,
+\begin{align}
+  E^{\rm W}_{ij} &= {}^{(3)}R^{\mathcal{R}}_{ij} + K^{\mathcal{R}} K^{\mathcal{R}}_{ij} - K^{\mathcal{R}}_{ik} K^{\mathcal{R}k}{}_j, \\
+  B^{\rm W}_{ij} &= \varepsilon_{(i}{}^{kl} D^{\mathcal{R}}_{|k|} K^{\mathcal{R}}_{j)l},
+\end{align}
+and Lorentz-boosted by $u^\mu$ into the Fermi frame. Time derivatives of $(z^i, p_i, \mathcal{E}^{\rm tidal}_{ab}, \mathcal{B}^{\rm tidal}_{ab})$ inside the effective source are eliminated strictly on shell using the canonical geodesic equations, $\partial_t\gamma^{\mathcal{R}}_{ij} = -2\alpha K^{\mathcal{R}}_{ij} + \Lie_\beta\gamma^{\mathcal{R}}_{ij}$, and the first-order symmetric-hyperbolic vacuum Bianchi evolution equations. Using a $C^4$ transition polynomial $\chi_W(\xi) = 1 - \xi^5(126 - 420\xi + 540\xi^2 - 315\xi^3 + 70\xi^4)$ for $\xi = (s_{\rm pos} - R_{\rm in})/(R_{\rm out} - R_{\rm in}) \in [0, 1]$, the globally $C^4$-smooth effective source is
+\begin{align}
+  8\pi T^{\rm eff,NL}_{\mu\nu} &= -\Bigl(G_{\mu\nu}\bigl[g^{\mathcal{R}} + \chi_W h^{\mathcal{S},\mathrm{NL}}\bigr] \nonumber \\
+  &\quad - G_{\mu\nu}[g^{\mathcal{R}}]\Bigr)_{\rm pole\text{-}cancelled},
+\end{align}
+where all singular $s^{-4}, s^{-3}, s^{-2}, s^{-1}, s^0$ terms cancel algebraically for $s_{\rm pos} < R_{\rm in}$ while retaining the smooth $\order(m_p\mathcal{R} s_{\rm pos})$ interior remainder across $s_{\rm pos} = R_{\rm in}$.
+
+\subsection{Hyperelastic constitutive law and Piola conservation proof}
+
+For the 4D hyperelastic worldtube on $\mathcal{B}_3 = \{\boldsymbol{\xi} : |\boldsymbol{\xi}| \le 1\}$, the normalized $C^4$ Wendland weight is $w(\boldsymbol{\xi}) = \frac{495}{32\pi}(1 - |\boldsymbol{\xi}|)_+^6(35|\boldsymbol{\xi}|^2 + 18|\boldsymbol{\xi}| + 3)$, and the unimodular causal stored-energy potential with smooth boundary taper $\tilde{w}(\boldsymbol{\xi}) = (1 - |\boldsymbol{\xi}|^2)_+^2$ is
+\begin{align}
+  \mathcal{U}(J_\perp, I_1, \boldsymbol{\xi}) &= \tilde{w}(\boldsymbol{\xi})\biggl[\kappa_S\left(\frac{J_\perp^{-2/3} I_1}{3} - 1\right) \nonumber \\
+  &\quad + \kappa_B\left(J_\perp^{-1/3} + \frac{1}{3}J_\perp - \frac{4}{3}\right)\biggr],
+\end{align}
+with $\kappa_B \in [1/5, 1/2]$ and $0 < \kappa_S \le \kappa_B/5$. Because $J_\perp^{-2/3} I_1 / 3 = 1$ under pure isotropic scaling $C_{AB} = J_\perp^{2/3}\delta_{AB}$, shear contributes zero isotropic rest stress, equilibrium Cauchy pressure vanishes identically at $J_\perp = 1$, and bulk sound speed obeys $c_B^2(1) = \frac{4}{9}\kappa_B$ with $\sup_{J_\perp > 0} c_B^2 \le 1/3 < 1$.
+
+Writing the Lagrangian density $L_{\rm dens} = -m_0 w\sqrt{-G_{00}}(1 + \mathcal{U})$, canonical momentum $\Pi_k \equiv \partial L_{\rm dens}/\partial\dot{X}^k$, first Piola stress $\mathcal{P}_k{}^A \equiv -\partial L_{\rm dens}/\partial(\partial_A X^k)$, spatial Jacobian $J_3 = \det(\partial_A X^i)$, and fiber tensor $\mathcal{T}^{\mu\nu} = w\sqrt{-G_{00}}[m_0(1+\mathcal{U}) U^\mu U^\nu + \Sigma^{AB} P^\mu_A P^\nu_B]$ with $P^\mu_A = (\delta^\mu{}_\alpha + U^\mu U_\alpha)\partial_A X^\alpha$, direct differentiation yields $\Pi_k = g_{k\nu}\mathcal{T}^{0\nu}$ and $\dot{X}^i\Pi_k - (\partial_A X^i)\mathcal{P}_k{}^A = g_{k\nu}\mathcal{T}^{i\nu}$. Applying the Piola identity $\partial_A(J_3(F^{-1})^A{}_i) = 0$ to $\sqrt{-g} T^\mu{}_k = J_3^{-1} g_{k\nu}\mathcal{T}^{\mu\nu}$ yields pointwise everywhere inside the worldtube
+\begin{align}
+  \sqrt{-g}\,\nabla_\mu T^\mu{}_k &= J_3^{-1}\Bigl(\partial_t\Pi_k - \partial_A\mathcal{P}_k{}^A \nonumber \\
+  &\quad - \frac{1}{2}\mathcal{T}^{\alpha\beta}\partial_k g_{\alpha\beta}\Bigr) = 0
+\end{align}
+on shell, while degree-1 homogeneity in $\partial_\lambda X^\mu$ enforces $\sqrt{-g}\,\nabla_\mu T^\mu{}_0 = -\dot{X}^k\sqrt{-g}\,\nabla_\mu T^\mu{}_k = 0$. Using $\Gamma_n = \alpha U^0 = \sqrt{1 + \gamma^{ij} p_i p_j}$ eliminates every lapse denominator from the $3+1$ ADM projections $(\sqrt{\gamma}\rho_H, \sqrt{\gamma}S_i, \sqrt{\gamma}S_{ij})$.
+
+\section{Discrete Geometric Operators and Collisional Proofs}\label{app:discrete}
+
+\subsection{Quadratic THB-spline conservation and reciprocity}
+
+On nested grids $\Omega^0 \supseteq \dots \supseteq \Omega^L$, tensor-product quadratic B-splines satisfy $B_{\bm{i}}^\ell(\bm{x}) = \sum_{\bm{j}} c_{\bm{i},\bm{j}} B_{\bm{j}}^{\ell+1}(\bm{x})$ with non-negative weights $c_{\bm{i},\bm{j}} \ge 0$ summing to unity over coarse parents. Recursive truncation removes only active children $b \in \mathcal{A}^{\ell+1}$ while keeping all deactivated children $b \notin \mathcal{A}^{\ell+1}$. Consequently, every active fine spline receives weight $1$ directly while every coarse parent transfers its missing support strictly onto active fine basis functions, proving $\phi_a^{\rm THB}(\bm{x}) \ge 0$ and $\sum_{a\in\mathcal{V}_{\rm THB}} \phi_a^{\rm THB}(\bm{x}) = 1$ everywhere across hanging corners. Differentiating $H_{h,{\rm mat}}$ along Hamiltonian trajectories yields exact discrete energy-power reciprocity,
+\begin{align}
+  \frac{\dd H_{h,{\rm mat}}}{\dd t} &= \sum_{a\in\mathcal{V}_{\rm THB}} V_a\Bigl(\dot{\alpha}_a\tilde{\rho}_{H,a} - \dot{\beta}_a^i\tilde{S}_{a,i} \nonumber \\
+  &\quad + \frac{1}{2}\dot{\gamma}_a^{ij}\mathfrak{S}_{a,ij}\Bigr).
+\end{align}
+
+\subsection{Monotone Landau--Lifshitz proof and discrete $H$-theorem}
+
+In an Eulerian orthonormal tetrad, the secular function $\Phi(\rho) = \rho - E + \sum_{r=1}^3 f_r^2/(\rho + \lambda_r)$ (with $\lambda_r \ge 0$ eigenvalues of $\bm{P}$) satisfies $\Phi'(\rho) = 1 - |\bm{v}(\rho)|^2$ and $\Phi''(\rho) = 2\sum_r f_r^2/(\rho + \lambda_r)^3 \ge 0$. At the unique critical point $\rho_{\rm crit}$ where $|\bm{v}(\rho_{\rm crit})| = 1$ along unit vector $\bm{w}$, forming the future null vector $k^{\hat{a}} = (1, \bm{w})$ gives
+\begin{align}
+  \Phi(\rho_{\rm crit}) &= -\bigl(E - 2\bm{F}^\top\bm{w} + \bm{w}^\top\bm{P}\bm{w}\bigr) \nonumber \\
+  &= -\int f(p_{\hat{a}} k^{\hat{a}})^2 \dd\Pi \le 0,
+\end{align}
+strictly negative for every non-collimated non-negative distribution while $\Phi(E) \ge 0$ and $\Phi'(E) > 0$. Convexity guarantees monotone quadratic convergence of Newton's method from $\rho^{(0)} = E$ with $|\bm{v}(\rho^{(m)})| < 1$ at every step.
+
+For the exponential-convex-dual step $f_k^{n+1} = (1 - \lambda_k) f_k^n + \lambda_k f_{{\rm eq},k}^*$ with $\lambda_k = 1 - \ee^{-\Delta t\,\nu_{{\rm eff},k}} \in (0, 1)$, convexity of $h(f) = f(\ln f - 1)$ yields
+\begin{equation}
+  \mathcal{S}_H[f^{n+1}] - \mathcal{S}_H[f^n] \ge \sum_k W_k^{\rm exp}\bigl[h(f_k^n) - h(f_{{\rm eq},k}^*)\bigr].
+\end{equation}
+Because $\ln f_{{\rm eq},k}^* = \bm{\Lambda}^*\cdot\psi_k$ and $\nabla\mathcal{J}_{\Delta t}(\bm{\Lambda}^*) = \bm{0}$ implies $\sum_k W_k^{\rm exp}\psi_k(f_k^n - f_{{\rm eq},k}^*) = \bm{0}$, the linear term $(f_k^n - f_{{\rm eq},k}^*)\ln f_{{\rm eq},k}^*$ vanishes identically, leaving
+\begin{align}
+  \mathcal{S}_H[f^{n+1}] - \mathcal{S}_H[f^n] &\ge \sum_k W_k^{\rm exp} f_{{\rm eq},k}^*\biggl(\frac{f_k^n}{f_{{\rm eq},k}^*}\ln\frac{f_k^n}{f_{{\rm eq},k}^*} \nonumber \\
+  &\quad - \frac{f_k^n}{f_{{\rm eq},k}^*} + 1\biggr) \ge 0.
+\end{align}
+
+\section{Extremal $1+\log$ Degeneracy and Well-Balanced Force Splitting}\label{app:extremal}
+
+\subsection{Proof of stationary $1+\log$ trumpet degeneracy}
+
+Defining $U(R) \equiv R^2\sqrt{\alpha^2 - f_{\rm RN}(R)}$, the stationary spherical $1+\log$ condition $\beta^R\partial_R\alpha = 2\alpha K$ with $\beta^R = \alpha U/R^2$ and $K = R^{-2}\partial_R U$ reads $\frac{1}{2}\dd\alpha = \dd\ln U$, integrating directly to $U(R) = C_{\rm tr}\ee^{\alpha/2}$ and $R^4(\alpha^2 - f_{\rm RN}) = C_{\rm tr}^2\ee^\alpha$. At the trumpet critical point $(R_c, \alpha_c)$ where both partial derivatives of $\alpha^2 - f_{\rm RN}(R) - C_{\rm tr}^2 R^{-4}\ee^\alpha = 0$ vanish, we obtain $C_{\rm tr}^2 R_c^{-4}\ee^{\alpha_c} = 2\alpha_c$, $f_{\rm RN}(R_c) = \alpha_c^2 - 2\alpha_c$, and $\alpha_c = \frac{1}{8} R_c f'_{\rm RN}(R_c)$. Expanding $R_c = M(1 + c_1\epsilon_{\rm ext}^2 + \dots)$ in $f_{\rm RN}(R) = (1 - M/R)^2 - \epsilon_{\rm ext}^2 M^2/R^2$ gives $f'_{\rm RN}(R_c) = (2 c_1/M)\epsilon_{\rm ext}^2 + \order(\epsilon_{\rm ext}^4)$ and $\alpha_c = (c_1/4)\epsilon_{\rm ext}^2 + \order(\epsilon_{\rm ext}^4)$. Matching $f_{\rm RN}(R_c) = -\epsilon_{\rm ext}^2 + \order(\epsilon_{\rm ext}^4) = -2\alpha_c = -(c_1/2)\epsilon_{\rm ext}^2$ uniquely fixes $c_1 = 2$, yielding $R_c/M = 1 + 2\epsilon_{\rm ext}^2$, $\alpha_c = \frac{1}{2}\epsilon_{\rm ext}^2$, and $C_{\rm tr}/M^2 = \sqrt{2\alpha_c} = \epsilon_{\rm ext}$ to leading order as $\epsilon_{\rm ext} \to 0^+$.
+
+\subsection{Derivation of the Well-Balanced Majumdar--Papapetrou split}
+
+In spherical polar-areal slicing ($\beta^r = 0$, $a = (1 - 2m_{\rm MS}/r)^{-1/2}$), the polar lapse equation reads
+\begin{equation}
+  \frac{\partial_r\alpha}{\alpha} = \frac{a^2}{2r}\left(1 - \frac{1}{a^2} + 8\pi r^2 S^r{}_{r,{\rm tot}}\right).
+\end{equation}
+Splitting total radial pressure into kinetic stress and electrostatic energy density $S^r{}_{r,{\rm tot}} = S^r{}_{r,{\rm kin}} - Q_{\rm enc}^2/(8\pi r^4)$ and using the radial electric field $E_r = a Q_{\rm enc}/r^2$ gives the algebraic identity
+\begin{align}
+  \frac{\partial_r\alpha}{\alpha} - E_r &= \frac{a^2}{2r}\left[1 - \left(\frac{1}{a} + \frac{Q_{\rm enc}}{r}\right)^2\right] \nonumber \\
+  &\quad + 4\pi r a^2 S^r{}_{r,{\rm kin}}.
+\end{align}
+Substituting this identity into the radial geodesic--Lorentz force $-m_s\partial_r\alpha + q_s\alpha E_r = \alpha[(q_s - m_s) E_r - m_s(\partial_r\ln\alpha - E_r)]$ yields the Well-Balanced Majumdar--Papapetrou split of Sec.~\ref{sec:extremal}, whose residual vanishes identically on any static extremal equilibrium $1/a + Q_{\rm enc}/r = 1$, $q_s = m_s$, $S^r{}_{r,{\rm kin}} = 0$.

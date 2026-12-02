@@ -1,0 +1,107 @@
+# Suite 4: Fully coupled dynamical 3+1 Z4c + Maxwell + charged Vlasov spherical collapse
+# of a compact C^4 cloud solved with exact nonlinear radial ADM Hamiltonian constraint
+# matched to exterior isotropic Reissner-Nordstrom.
+# CLI variants:
+#   problem/q_over_m = 1.35  -> over-charged subcritical electrostatic dispersal (dR_rms > 0)
+#   problem/q_over_m = 1.00  -> extremal |Q|/M_ADM = 1.0 Majumdar-Papapetrou critical balance
+#   problem/q_over_m = 0.25  -> sub-extremal gravitational collapse (dR_rms < 0, alpha drops)
+#   mesh/nx1 = 24, 32, 48    -> coupled T^{kin} + T^{EM} ADM Hamiltonian/momentum convergence
+
+<comment>
+problem   = Fully coupled 3+1 Z4c + Maxwell + charged Vlasov spherical collapse
+
+<job>
+basename  = emv_collapse
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = -8.0
+x1max     = 8.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 32
+x2min     = -8.0
+x2max     = 8.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 32
+x3min     = -8.0
+x3max     = 8.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 4.0
+ndiag      = 10
+
+<z4c>
+lapse_oplog     = 2.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.0
+lapse_advect    = 1.0
+shift_Gamma     = 0.75
+shift_eta       = 2.0
+shift_advect    = 1.0
+diss            = 0.2
+chi_div_floor   = 1.0e-5
+damp_kappa1     = 0.02
+damp_kappa2     = 0.0
+
+<maxwell>
+couple           = true
+evolve           = true
+fd_order         = 4
+diss             = 0.1
+clean_e          = true
+clean_b          = true
+kappa_e          = 1.0
+kappa_b          = 1.0
+ch_speed         = 1.0
+use_lie_shift    = true
+sommerfeld       = true
+sommerfeld_power = 2.0
+dt_lightspeed    = true
+hist_dcycle      = 5
+
+<particles>
+particle_type        = nrpic
+pusher               = midpoint
+emv_pusher           = gl4
+emv_interp           = hermite
+interp               = hermite
+emv_deposit          = esirkepov
+emv_deposit_current  = true
+emv_stage_deposit    = true
+emv_well_balanced_mp = false
+metric               = mesh
+tolerance            = 1.0e-11
+max_iterations       = 80
+deposit              = true
+deposit_shape        = pcs
+deposit_comp_c       = 0.16666666666666666
+nfilter              = 0
+filter_compensate    = false
+source_density       = true
+alpha_exc            = 0.02
+hist_dcycle          = 5
+
+<problem>
+pgen_name     = emv_tests
+mode          = collapse
+cloud_mass    = 0.35
+cloud_radius  = 3.0
+q_over_m      = 1.0
+u_radial      = 0.0
+lapse_mode    = mp
+lattice_nsub  = 2
+

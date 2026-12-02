@@ -29,6 +29,7 @@
 #include "particles/particles.hpp"
 #include "particles/nrpic_cosmo_ext.hpp"
 #include "scalar_field/scalar_field.hpp"
+#include "maxwell/maxwell.hpp"
 #include "gravity/gravity.hpp"
 #include "utils/utils.hpp"
 
@@ -489,6 +490,10 @@ void Driver::Initialize(Mesh *pmesh, ParameterInput *pin, Outputs *pout, bool re
   if (pmesh->pmb_pack->pscalar != nullptr) {
     pmesh->pmb_pack->pscalar->Startup(res_flag);
   }
+  // curved-space Maxwell: t^n snapshot, initial Tmunu/ADM constraints, first diagnostics
+  if (pmesh->pmb_pack->pmaxwell != nullptr) {
+    pmesh->pmb_pack->pmaxwell->Startup(res_flag);
+  }
   // nrpic_cosmo on an adaptive mesh, restarted from a file written before the regrid of
   // its cycle: that regrid now (particles/nrpic_refine.cpp)
   if (res_flag && pmesh->adaptive && nrpic::CosmoRefineTakePending()) {
@@ -513,8 +518,22 @@ void Driver::Initialize(Mesh *pmesh, ParameterInput *pin, Outputs *pout, bool re
     if (pz4c != nullptr) {
       (void) pmesh->pmb_pack->pz4c->NewTimeStep(this, nexp_stages);
     }
+    maxwell::Maxwell *pmaxwell = pmesh->pmb_pack->pmaxwell;
+    if (pmaxwell != nullptr) {
+      (void) pmaxwell->NewTimeStep(this, nexp_stages);
+    }
 
     pmesh->NewTimeStep(tlim);
+    if (pmaxwell != nullptr) {
+      Real dt_em = (pmesh->cfl_no) * (pmaxwell->dtnew);
+#if MPI_PARALLEL_ENABLED
+      MPI_Allreduce(MPI_IN_PLACE, &dt_em, 1, MPI_ATHENA_REAL, MPI_MIN, MPI_COMM_WORLD);
+#endif
+      pmesh->dt = std::min(pmesh->dt, dt_em);
+      if ((pmesh->time < tlim) && ((pmesh->time + pmesh->dt) > tlim)) {
+        pmesh->dt = tlim - pmesh->time;
+      }
+    }
     RefreshSTSCycleState(pmesh);
   }
 
@@ -663,6 +682,19 @@ void Driver::Execute(Mesh *pmesh, ParameterInput *pin, Outputs *pout, bool wdfla
       if (pmesh->adaptive) {nrpic::CosmoRefineNoteCall(pmesh);}   // for restart files
       // compute new timestep AFTER all Meshblocks refined/derefined
       pmesh->NewTimeStep(tlim);
+      if (pmesh->pmb_pack->pmaxwell != nullptr) {
+        if (pmesh->adaptive) {
+          (void) pmesh->pmb_pack->pmaxwell->NewTimeStep(this, nexp_stages);
+        }
+        Real dt_em = (pmesh->cfl_no) * (pmesh->pmb_pack->pmaxwell->dtnew);
+#if MPI_PARALLEL_ENABLED
+        MPI_Allreduce(MPI_IN_PLACE, &dt_em, 1, MPI_ATHENA_REAL, MPI_MIN, MPI_COMM_WORLD);
+#endif
+        pmesh->dt = std::min(pmesh->dt, dt_em);
+        if ((pmesh->time < tlim) && ((pmesh->time + pmesh->dt) > tlim)) {
+          pmesh->dt = tlim - pmesh->time;
+        }
+      }
       RefreshSTSCycleState(pmesh);
 
       // Update wall clock time if needed.
@@ -827,6 +859,13 @@ void Driver::InitBoundaryValuesAndPrimitives(Mesh *pm) {
     (void) pscalar->RecvU(this, 0);
     (void) pscalar->Prolongate(this, 0);
     (void) pscalar->ApplyPhysicalBCs(this, 0);
+  }
+
+  // Initialize curved-space Maxwell: ghost zones and saved t^n state
+  maxwell::Maxwell *pmaxwell = pm->pmb_pack->pmaxwell;
+  if (pmaxwell != nullptr) {
+    pmaxwell->ExchangeFieldGhosts();
+    pmaxwell->SaveOldState();
   }
 
   // Initialize HYDRO: ghost zones and primitive variables (everywhere)

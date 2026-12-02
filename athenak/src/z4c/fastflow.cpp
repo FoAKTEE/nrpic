@@ -31,6 +31,7 @@
 #include "utils/spherical_harm.hpp"
 #include "utils/lagrange_interpolator.hpp"
 #include "z4c.hpp"
+#include "maxwell/maxwell.hpp"
 #include "coordinates/cell_locations.hpp"
 #include "utils/inline_interpolator.hpp"
 #include "particles/nrpic_cosmo_ext.hpp"   // nrpic::PeriodicMap
@@ -50,6 +51,7 @@ FastFlow::FastFlow(MeshBlockPack *pmbp, ParameterInput *pin, int n):
   rr("rr",1), rr_dth("rr_dth",1), rr_dph("rr_dph",1),
   rho("rho",1), dg("dg",1,1,1,1,1), g_interp("g_interp",1,1),
   K_interp("K_interp",1,1), dg_interp("dg_interp",1,1),
+  em_interp("em_interp",1,1),
   pmbp(pmbp), pin(pin) {
   nh = n; // The n-th horizon
   std::string n_str = std::to_string(nh);
@@ -207,6 +209,8 @@ FastFlow::FastFlow(MeshBlockPack *pmbp, ParameterInput *pin, int n):
   Kokkos::realloc(g_interp, (NSPMETRIC), nangles);
   Kokkos::realloc(K_interp, (NEXCURV), nangles);
   Kokkos::realloc(dg_interp, (NDRVSSPMETRIC), nangles);
+  // Allocate unconditionally: FastFlow is constructed in AddZ4c before AddMaxwell sets pmaxwell.
+  Kokkos::realloc(em_interp, 7, nangles);
 
   // The number of meshblocks on this rank (nmb_thispack) can change at runtime
   // with adaptive mesh refinement and load balancing (e.g. a boosted puncture
@@ -240,6 +244,13 @@ FastFlow::FastFlow(MeshBlockPack *pmbp, ParameterInput *pin, int n):
   ofname_shape += pin->GetOrAddString("fastflow", "horizon_file_shape_" + n_str,
                                                             "horizon_shape_" + n_str);
   ofname_shape += ".txt";
+
+  if (pmbp->pmaxwell != nullptr || pin->DoesBlockExist("maxwell")) {
+    ofname_em = pin->GetString("job", "basename") + ".";
+    ofname_em += pin->GetOrAddString("fastflow", "horizon_file_em_" + n_str,
+                                     "horizon_em_" + n_str);
+    ofname_em += ".txt";
+  }
 
   if (verbose) {
     ofname_verbose = pin->GetString("job", "basename") + ".";
@@ -314,6 +325,23 @@ void FastFlow::OpenOutput() {
       fprintf(pofile_summary, "# 1:iter 2:time 3:mass 4:Sx 5:Sy 6:Sz 7:S 8:area "
                                "9:hrms 10:hmean 11:meanradius 12:minradius\n");
       fflush(pofile_summary);
+    }
+
+    if (pmbp->pmaxwell != nullptr && !ofname_em.empty()) {
+      bool new_em = (access(ofname_em.c_str(), F_OK) != 0);
+      pofile_em = fopen(ofname_em.c_str(), "a");
+      if (NULL == pofile_em) {
+        std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__
+                  << std::endl
+                  << "Could not open file '" << ofname_em << "' for writing!" << std::endl;
+        exit(EXIT_FAILURE);
+      }
+      if (new_em) {
+        fprintf(pofile_em, "# 1:iter 2:time 3:area 4:R_areal 5:M_irr 6:Q_AH 7:P_AH "
+                           "8:S_AH 9:M_CR 10:chi_Q 11:chi_S 12:chi_KN 13:eps_ext "
+                           "14:alpha_mean 15:alpha_min 16:meanradius 17:hrms 18:a20\n");
+        fflush(pofile_em);
+      }
     }
 
     if (output_grid) {
@@ -416,6 +444,10 @@ FastFlow::~FastFlow() {
   OpenOutput();
   if (ioproc) {
     fclose(pofile_summary);
+    if (pofile_em != nullptr) {
+      fclose(pofile_em);
+      pofile_em = nullptr;
+    }
     if (verbose) {
       fclose(pofile_verbose);
     }
@@ -496,6 +528,19 @@ void FastFlow::Write(int iter, Real time) {
       }
       fprintf(pofile_shape,"\n");
       fclose(pofile_shape);
+
+      if (pofile_em != nullptr) {
+        const Real r_areal = std::sqrt(ah_prop[harea] / (4.0 * M_PI));
+        const Real a20 = (lmax >= 2) ? a0.h_view(2) : 0.0;
+        fprintf(pofile_em,
+                "%d %.15e %.15e %.15e %.15e %.15e %.15e %.15e %.15e "
+                "%.15e %.15e %.15e %.15e %.15e %.15e %.15e %.15e %.15e\n",
+                pmbp->pmesh->ncycle, time, ah_prop[harea], r_areal, ah_M_irr,
+                ah_Q, ah_P, ah_prop[hS], ah_M_cr, ah_chi_q, ah_chi_s, ah_chi_kn,
+                ah_eps_ext, ah_alpha_mean, ah_alpha_min, ah_prop[hmeanradius],
+                ah_prop[hhrms], a20);
+        fflush(pofile_em);
+      }
     }
   }
 
@@ -667,6 +712,14 @@ void FastFlow::MetricInterp() {
   Kokkos::deep_copy(g_interp, 0.0);
   Kokkos::deep_copy(K_interp, 0.0);
   Kokkos::deep_copy(dg_interp, 0.0);
+  const bool has_em = (pmbp->pmaxwell != nullptr);
+  if (has_em) {
+    if (static_cast<int>(em_interp.extent(0)) < 7 ||
+        static_cast<int>(em_interp.extent(1)) < nangles) {
+      Kokkos::realloc(em_interp, 7, nangles);
+    }
+    Kokkos::deep_copy(em_interp, 0.0);
+  }
 
   // Set some necessary variables used
   // for the interpolation.
@@ -684,8 +737,27 @@ void FastFlow::MetricInterp() {
   auto &gi_ = g_interp;
   auto &Ki_ = K_interp;
   auto &dgi_ = dg_interp;
+  auto &ei_ = em_interp;
   auto &havepoint_ = havepoint;
   auto &rr_ = rr;
+
+  DvceArray5D<Real> u_em;
+  if (has_em) {
+    u_em = pmbp->pmaxwell->u0;
+  }
+  const bool has_z4c_alp = (pmbp->pz4c != nullptr);
+  DvceArray5D<Real> u_z4c;
+  if (has_z4c_alp) {
+    u_z4c = pmbp->pz4c->u0;
+  }
+  const int ialp_adm = adm::ADM::I_ADM_ALPHA;
+  const int ialp_z4c = z4c::Z4c::I_Z4C_ALPHA;
+  const int iex = maxwell::Maxwell::I_EM_EX;
+  const int iey = maxwell::Maxwell::I_EM_EY;
+  const int iez = maxwell::Maxwell::I_EM_EZ;
+  const int ibx = maxwell::Maxwell::I_EM_BX;
+  const int iby = maxwell::Maxwell::I_EM_BY;
+  const int ibz = maxwell::Maxwell::I_EM_BZ;
 
   // Resolve the host pointers on the
   // ADM indices.
@@ -759,6 +831,18 @@ void FastFlow::MetricInterp() {
           dgi_(c,p) = InterpolateLagrange<NGHOST>(dg_, c, indcs, ind_and_wghts);
         }
       }
+
+      if (has_em) {
+        ei_(0,p) = InterpolateLagrange<NGHOST>(u_em, iex, indcs, ind_and_wghts);
+        ei_(1,p) = InterpolateLagrange<NGHOST>(u_em, iey, indcs, ind_and_wghts);
+        ei_(2,p) = InterpolateLagrange<NGHOST>(u_em, iez, indcs, ind_and_wghts);
+        ei_(3,p) = InterpolateLagrange<NGHOST>(u_em, ibx, indcs, ind_and_wghts);
+        ei_(4,p) = InterpolateLagrange<NGHOST>(u_em, iby, indcs, ind_and_wghts);
+        ei_(5,p) = InterpolateLagrange<NGHOST>(u_em, ibz, indcs, ind_and_wghts);
+        ei_(6,p) = has_z4c_alp
+            ? InterpolateLagrange<NGHOST>(u_z4c, ialp_z4c, indcs, ind_and_wghts)
+            : InterpolateLagrange<NGHOST>(u_adm, ialp_adm, indcs, ind_and_wghts);
+      }
     }
   });
 
@@ -779,6 +863,9 @@ void FastFlow::FastFlowLoop() {
   iter_done = 0;
   n_outside = 0;
   min_abs_hmean = std::numeric_limits<Real>::max();
+  ah_Q = ah_P = ah_M_irr = ah_M_cr = NAN;
+  ah_chi_q = ah_chi_s = ah_chi_kn = ah_eps_ext = NAN;
+  ah_alpha_mean = ah_alpha_min = NAN;
 
   Real meanradius = a0.h_view(0) / Kokkos::sqrt(4.0*M_PI);
   Real mass = 0;
@@ -935,6 +1022,9 @@ void FastFlow::FastFlowLoop() {
     ah_prop[hSz] = Sz;
     ah_prop[hS]  = S;
     ah_prop[hmass] = Kokkos::sqrt( SQR(mass) + 0.25*SQR(S/mass) ); // Christodoulu mass
+    if (pmbp->pmaxwell != nullptr) {
+      ComputeHorizonEM();
+    }
   }
 
   if (verbose && ioproc) {
@@ -1078,7 +1168,7 @@ void FastFlow::RadiiFromSphericalHarmonics() {
   // Step 2: Compute the global minimum.
   rr_min = std::numeric_limits<Real>::infinity();
   Kokkos::parallel_reduce("FastFlow_sphradii",
-  Kokkos::RangePolicy<>(DevExeSpace(), 0, nangles-1),
+  Kokkos::RangePolicy<>(DevExeSpace(), 0, nangles),
   KOKKOS_LAMBDA(const int &p, Real &lmin) {
     lmin = Kokkos::min(lmin, rr_(p));
   }, Kokkos::Min<Real>(rr_min));
@@ -1177,7 +1267,7 @@ void FastFlow::SurfaceIntegrals() {
 
   // Loop over surface points
   Kokkos::parallel_reduce("FastFlow_surfintegrals",
-  Kokkos::RangePolicy<>(DevExeSpace(), 0, nangles-1),
+  Kokkos::RangePolicy<>(DevExeSpace(), 0, nangles),
   KOKKOS_LAMBDA(const int &p,
                 Real& area,
                 Real& coarea,
@@ -1741,4 +1831,184 @@ bool FastFlow::PuncAreClose() {
   Real const mass = PuncSumMasses();
   Real const maxdist = PuncMaxDistance();
   return (maxdist < merger_distance * mass);
+}
+
+//----------------------------------------------------------------------------------------
+//! \fn void FastFlow::ComputeHorizonEM()
+//! \brief Integrate Gauss-law electric & magnetic fluxes, lapse statistics, and
+//! Christodoulou-Ruffini Kerr-Newman extremality observables over the found horizon.
+void FastFlow::ComputeHorizonEM() {
+  if (pmbp->pmaxwell == nullptr || !ah_found) return;
+  const Real min_rp = 1.0e-10;
+
+  auto &polar_pos = gl_grid->polar_pos;
+  auto &int_weights = gl_grid->int_weights;
+  auto &havepoint_ = havepoint;
+  auto &lmax_ = lmax;
+  auto &gi_ = g_interp;
+  auto &ei_ = em_interp;
+  auto &rr_ = rr;
+  auto &rr_dth_ = rr_dth;
+  auto &rr_dph_ = rr_dph;
+  auto &a0_ = a0;
+  auto &ac_ = ac;
+  auto &as_ = as;
+  auto &dY0dth_ = dY0dth;
+  auto &dYcdth_ = dYcdth;
+  auto &dYsdth_ = dYsdth;
+  auto &dYcdph_ = dYcdph;
+  auto &dYsdph_ = dYsdph;
+
+  int gmap[3][3] = {
+    {S11, S12, S13},
+    {S12, S22, S23},
+    {S13, S23, S33}
+  };
+
+  Real area_loc = 0.0, q_flux = 0.0, p_flux = 0.0, alp_sum = 0.0;
+  Real alp_min = 1.0e100;
+
+  Kokkos::parallel_reduce("FastFlow_em_integrals",
+  Kokkos::RangePolicy<>(DevExeSpace(), 0, nangles),
+  KOKKOS_LAMBDA(const int &p, Real &larea, Real &lq, Real &lp,
+                Real &lalp_sum, Real &lalp_min) {
+    if (!havepoint_.d_view(p)) return;
+
+    const Real theta = polar_pos.d_view(p, 0);
+    const Real sinth = Kokkos::sin(theta);
+    const Real costh = Kokkos::cos(theta);
+    const Real phi   = polar_pos.d_view(p, 1);
+    const Real sinph = Kokkos::sin(phi);
+    const Real cosph = Kokkos::cos(phi);
+
+    const Real detg = adm::SpatialDet(
+      gi_(gmap[0][0],p), gi_(gmap[0][1],p), gi_(gmap[0][2],p),
+      gi_(gmap[1][1],p), gi_(gmap[1][2],p), gi_(gmap[2][2],p)
+    );
+    if (!(detg > 0.0) || !(sinth > 0.0)) return;
+
+    AthenaPointTensor<Real, TensorSymm::SYM2, NDIM, 2> ginv;
+    adm::SpatialInv(
+      1.0/detg,
+      gi_(gmap[0][0],p), gi_(gmap[0][1],p), gi_(gmap[0][2],p),
+      gi_(gmap[1][1],p), gi_(gmap[1][2],p), gi_(gmap[2][2],p),
+      &ginv(0,0), &ginv(0,1), &ginv(0,2),
+      &ginv(1,1), &ginv(1,2), &ginv(2,2)
+    );
+
+    const Real rp_r = rr_(p);
+    const Real xp = rp_r * sinth * cosph;
+    const Real yp = rp_r * sinth * sinph;
+    const Real zp = rp_r * costh;
+    const Real rp   = Kokkos::sqrt(xp*xp + yp*yp + zp*zp);
+    const Real rhop = Kokkos::sqrt(xp*xp + yp*yp);
+    if (rp < min_rp || rhop < 1.0e-12 * rp) return;
+
+    const Real _divrp = 1.0 / rp;
+    const Real _divrhop = 1.0 / rhop;
+
+    AthenaPointTensor<Real, TensorSymm::NONE, NDIM, 1> drdi;
+    AthenaPointTensor<Real, TensorSymm::NONE, NDIM, 1> dthetadi;
+    AthenaPointTensor<Real, TensorSymm::NONE, NDIM, 1> dphidi;
+    drdi(0) = xp * _divrp;
+    drdi(1) = yp * _divrp;
+    drdi(2) = zp * _divrp;
+
+    dthetadi(0) = zp * xp * (SQR(_divrp) * _divrhop);
+    dthetadi(1) = zp * yp * (SQR(_divrp) * _divrhop);
+    dthetadi(2) = -rhop * SQR(_divrp);
+
+    dphidi(0) = -yp * SQR(_divrhop);
+    dphidi(1) = xp * SQR(_divrhop);
+    dphidi(2) = 0.0;
+
+    AthenaPointTensor<Real, TensorSymm::NONE, NDIM, 1> dFdi;
+    for (int a = 0; a < NDIM; ++a) {
+      dFdi(a) = drdi(a);
+      for (int l = 0; l <= lmax_; ++l) {
+        dFdi(a) -= a0_.d_view(l) * dthetadi(a) * dY0dth_.d_view(p, l);
+        for (int m = 1; m <= l; ++m) {
+          const int l1 = lmindex(l, m, lmax_);
+          dFdi(a) -=
+            ac_.d_view(l1) * (dthetadi(a) * dYcdth_.d_view(p, l1) +
+                              dphidi(a) * dYcdph_.d_view(p, l1)) +
+            as_.d_view(l1) * (dthetadi(a) * dYsdth_.d_view(p, l1) +
+                              dphidi(a) * dYsdph_.d_view(p, l1));
+        }
+      }
+    }
+
+    Real norm = 0.0;
+    for (int a = 0; a < NDIM; ++a) {
+      for (int b = 0; b < NDIM; ++b) {
+        norm += ginv(a, b) * dFdi(a) * dFdi(b);
+      }
+    }
+    if (!(norm > 0.0)) return;
+    const Real u = Kokkos::sqrt(norm);
+    const Real sqrt_g = Kokkos::sqrt(detg);
+
+    AthenaPointTensor<Real, TensorSymm::NONE, NDIM, 1> dXdth;
+    AthenaPointTensor<Real, TensorSymm::NONE, NDIM, 1> dXdph;
+    const Real drdt = rr_dth_(p);
+    const Real drdp = rr_dph_(p);
+    dXdth(0) = (drdt * sinth + rp_r * costh) * cosph;
+    dXdth(1) = (drdt * sinth + rp_r * costh) * sinph;
+    dXdth(2) = drdt * costh - rp_r * sinth;
+    dXdph(0) = (drdp * cosph - rp_r * sinph) * sinth;
+    dXdph(1) = (drdp * sinph + rp_r * cosph) * sinth;
+    dXdph(2) = drdp * costh;
+
+    Real h11 = 0.0, h12 = 0.0, h22 = 0.0;
+    for (int a = 0; a < NDIM; ++a) {
+      for (int b = 0; b < NDIM; ++b) {
+        h11 += dXdth(a) * dXdth(b) * gi_(gmap[a][b], p);
+        h12 += dXdth(a) * dXdph(b) * gi_(gmap[a][b], p);
+        h22 += dXdph(a) * dXdph(b) * gi_(gmap[a][b], p);
+      }
+    }
+    Real deth = h11 * h22 - h12 * h12;
+    if (deth <= 0.0) return;
+
+    const Real da = int_weights.d_view(p) * Kokkos::sqrt(deth) / sinth;
+    const Real inv_sgu = 1.0 / (sqrt_g * u);
+    const Real edot = (ei_(0,p)*dFdi(0) + ei_(1,p)*dFdi(1) + ei_(2,p)*dFdi(2)) * inv_sgu;
+    const Real bdot = (ei_(3,p)*dFdi(0) + ei_(4,p)*dFdi(1) + ei_(5,p)*dFdi(2)) * inv_sgu;
+    const Real alp = ei_(6, p);
+
+    larea += da;
+    lq += da * edot;
+    lp += da * bdot;
+    lalp_sum += da * alp;
+    lalp_min = Kokkos::fmin(lalp_min, alp);
+  }, Kokkos::Sum<Real>(area_loc), Kokkos::Sum<Real>(q_flux),
+     Kokkos::Sum<Real>(p_flux), Kokkos::Sum<Real>(alp_sum),
+     Kokkos::Min<Real>(alp_min));
+
+#if MPI_PARALLEL_ENABLED
+  Real sums[4] = {area_loc, q_flux, p_flux, alp_sum};
+  MPI_Allreduce(MPI_IN_PLACE, sums, 4, MPI_ATHENA_REAL, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(MPI_IN_PLACE, &alp_min, 1, MPI_ATHENA_REAL, MPI_MIN, MPI_COMM_WORLD);
+  area_loc = sums[0];
+  q_flux = sums[1];
+  p_flux = sums[2];
+  alp_sum = sums[3];
+#endif
+
+  ah_Q = q_flux / (4.0 * M_PI);
+  ah_P = p_flux / (4.0 * M_PI);
+  ah_M_irr = std::sqrt(ah_prop[harea] / (16.0 * M_PI));
+  const Real m2q2 = (ah_M_irr > 0.0)
+      ? (ah_M_irr + (SQR(ah_Q) + SQR(ah_P)) / (4.0 * ah_M_irr)) : 0.0;
+  ah_M_cr = (ah_M_irr > 0.0)
+      ? std::sqrt(SQR(m2q2) + SQR(ah_prop[hS]) / (4.0 * SQR(ah_M_irr)))
+      : 0.0;
+  ah_chi_q = (ah_M_cr > 0.0) ? (std::fabs(ah_Q) / ah_M_cr) : 0.0;
+  ah_chi_s = (ah_M_cr > 0.0) ? (ah_prop[hS] / SQR(ah_M_cr)) : 0.0;
+  ah_chi_kn = (ah_M_cr > 0.0)
+      ? std::sqrt((SQR(ah_Q) + SQR(ah_P)) / SQR(ah_M_cr) + SQR(ah_chi_s))
+      : 0.0;
+  ah_eps_ext = std::sqrt(std::max(static_cast<Real>(0.0), 1.0 - SQR(ah_chi_kn)));
+  ah_alpha_mean = (area_loc > 0.0) ? (alp_sum / area_loc) : NAN;
+  ah_alpha_min = (alp_min < 1.0e50) ? alp_min : NAN;
 }

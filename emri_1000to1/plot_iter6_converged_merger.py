@@ -41,7 +41,7 @@ from analyze_emri_gw import (
 from pn_2sf_reference import EMRIReferenceModel
 
 ROOT = "/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/runs/emri_1000to1/phaseA_it5"
-OUT = "/home/schmidt/ssci-haiyangw/.gemini/antigravity/brain/3d042f0d-783f-49ae-b143-9b8687f98c94/fig_iter6_converged_merger_physics.png"
+OUT = "/home/schmidt/ssci-haiyangw/.gemini/antigravity/brain/4711f0ad-d16f-4545-9162-7447383807b1/fig_iter6_converged_merger_physics.png"
 
 
 def stitch_tables(tables, tcol):
@@ -225,7 +225,7 @@ def main():
     # --- (0,2) Remnant BH Mass Jump & Final Kerr Spin Across Merger (Aligned to t - t_exc) ---
     ax = axes[0, 2]
     ax.axhline(0.9428, color=cz.PAL["red"], lw=1.0, ls="--", alpha=0.65, label=r"GR $E_{\rm ISCO}=0.943$")
-    ax.axhline(3.15,   color=cz.PAL["blue"], lw=1.0, ls=":", alpha=0.70, label=r"GR $L_{\rm ISCO}-\Delta J_{\rm plg}$")
+    ax.axhline(3.44,   color=cz.PAL["blue"], lw=1.0, ls=":", alpha=0.70, label=r"GR $L_{\rm ISCO}-\Delta J_{\rm plg}\approx 3.44$")
     ax.axvline(0.0, color="k", lw=0.8, ls="-.", alpha=0.45)
     for run, col_m, col_s, ls, tag in [
         (p8, cz.PAL["red"],    cz.PAL["blue"],  "-",  "P8 BSSN"),

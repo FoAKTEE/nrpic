@@ -65,6 +65,9 @@ Particles::Particles(MeshBlockPack *ppack, ParameterInput *pin) :
       pusher = ParticlesPusher::drift;
     } else if (is_nrpic && ppush.compare("midpoint") == 0) {
       pusher = ParticlesPusher::nrpic_midpoint;
+    } else if (is_nrpic && ppush.compare("gl4") == 0) {
+      pusher = ParticlesPusher::nrpic_midpoint;
+      emv.requested_gl4 = true;
     } else if (is_nrpic && ppush.compare("boris") == 0) {
       pusher = ParticlesPusher::nrpic_boris;
     } else if (is_nrpic && ppush.compare("newton") == 0) {

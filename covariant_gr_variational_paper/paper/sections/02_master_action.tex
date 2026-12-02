@@ -1,0 +1,123 @@
+\section{Master Action and Cotangent Phase-Space Geometry}\label{sec:master}
+
+Every matter coupling studied in this paper obeys two continuum symmetries: local four-dimensional diffeomorphism invariance and local $U(1)$ electromagnetic gauge invariance. Both laws descend from a single four-dimensional action, whose $3+1$ reduction in covariant spatial momentum variables eliminates metric determinants and lapse denominators simultaneously.
+
+\subsection{Unified four-dimensional action and Noether identities}\label{sec:master_action}
+
+Let $(\mathcal{M}, g_{\mu\nu})$ be a globally hyperbolic four-dimensional Lorentzian spacetime in geometrized units ($G = c = 1$) with signature $(-,+,+,+)$. Foliating $\mathcal{M}$ into spacelike Cauchy slices $\Sigma_t$ defines the $3+1$ Arnowitt--Deser--Misner (ADM) line element~\cite{Arnowitt2008},
+\begin{equation}
+  \dd s^2 = -\alpha^2 \dd t^2 + \gamma_{ij}\bigl(\dd x^i + \beta^i \dd t\bigr)\bigl(\dd x^j + \beta^j \dd t\bigr),
+\end{equation}
+where the lapse $\alpha > 0$ sets the ratio of proper time to coordinate time along normal curves, the shift vector $\beta^i$ sets the spatial coordinate drift between slices, and $\gamma_{ij}$ is the positive-definite spatial metric with determinant $\gamma \equiv \det(\gamma_{ij})$ and inverse $\gamma^{ij}$, giving $\sqrt{-g} = \alpha\sqrt{\gamma}$. The future-directed unit normal to $\Sigma_t$ is $n_\mu = (-\alpha, 0, 0, 0)$ and $n^\mu = (\alpha^{-1}, -\beta^i/\alpha)$, and the extrinsic curvature is
+\begin{equation}
+  K_{ij} = \frac{1}{2\alpha}\bigl(D_i\beta_j + D_j\beta_i - \partial_t\gamma_{ij}\bigr),
+\end{equation}
+with $D_i$ the Levi-Civita derivative of $\gamma_{ij}$. To separate topology from geometry in exterior calculus, we distinguish the metric-independent permutation symbol $\tilde{\epsilon}_{ijk} = \tilde{\epsilon}^{ijk} \in \{0,\pm 1\}$ ($\tilde{\epsilon}_{123} = +1$) from the spatial Levi-Civita tensor $\varepsilon_{ijk} = \sqrt{\gamma}\,\tilde{\epsilon}_{ijk}$ and $\varepsilon^{ijk} = \gamma^{-1/2}\tilde{\epsilon}^{ijk}$.
+
+Let $A_\mu$ be the electromagnetic $U(1)$ connection one-form with Faraday two-form $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$. All regimes descend from the master four-dimensional action,
+\begin{equation}
+  S_{\rm master}[g, A, \Psi] = S_{\rm EH}[g] + S_{\rm Max}[g, A] + S_{\rm matter}[g, A, \Psi],
+\end{equation}
+where $R$ is the Ricci scalar of $g_{\mu\nu}$ and the Einstein--Hilbert action (with Gibbons--Hawking--York boundary term $S_{\rm GHY}$) and the Maxwell action read
+\begin{align}
+  S_{\rm EH}[g] &= \frac{1}{16\pi}\int_{\mathcal{M}}\!\dd^4 x\,\sqrt{-g}\,R + S_{\rm GHY}, \\
+  S_{\rm Max}[g, A] &= -\frac{1}{16\pi}\int_{\mathcal{M}}\!\dd^4 x\,\sqrt{-g}\,g^{\mu\alpha}g^{\nu\beta}F_{\mu\nu}F_{\alpha\beta}.
+\end{align}
+For point particles and relativistic kinetic distributions of species $s$ with rest mass $m_s \ge 0$ and charge $q_s$, we write $S_{\rm matter}$ in first-order Hamilton--Pontryagin form using an auxiliary worldline einbein $e_s(\lambda) > 0$, a one-dimensional metric multiplier along each trajectory that enforces worldline reparametrization invariance and removes rest-mass denominators. Defining the gauge-invariant kinetic four-momentum $p_{s,\mu} \equiv P_{s,\mu} - q_s A_\mu(Z_s)$ from the canonical covector $P_{s,\mu}$ and introducing the sector indicator $\varepsilon \in \{0, 1\}$ (massive $\varepsilon = 1$, massless null $\varepsilon = 0$), the kinetic matter action is
+\begin{align}
+  S_{\rm kin}[g, A, Z, P, e] &= \sum_s \int\!\dd\mu_{0,s} \int\!\dd\lambda \Bigl[ P_{s,\mu}\dot{Z}_s^\mu \nonumber \\
+  &\quad - \frac{e_s}{2}\bigl(g^{\mu\nu}(Z_s) p_{s,\mu} p_{s,\nu} + \varepsilon m_s^2\bigr) \Bigr],
+\end{align}
+with reference phase-space measure $\dd\mu_{0,s}$ and $\dot{Z}_s^\mu \equiv \dd Z_s^\mu / \dd\lambda$. A single compact worldline corresponds to collapsing $\dd\mu_{0,s}$ to a single trajectory $z^\mu(\lambda)$ (Sec.~\ref{sec:compact}), while resolved deformable compact bodies replace $S_{\rm kin}$ by the 4D hyperelastic worldtube action of Sec.~\ref{sec:compact_reg}.
+
+Varying $e_s$, $P_{s,\mu}$, and $Z_s^\mu$ yields the exact mass-shell condition $g^{\mu\nu} p_{s,\mu} p_{s,\nu} + \varepsilon m_s^2 = 0$, the velocity relation $\dot{Z}_s^\mu = e_s p_s^\mu$, and the geodesic--Lorentz equation $p_s^\nu \nabla_\nu p_{s,\mu} = q_s F_{\mu\nu} p_s^\nu$. Varying $A_\mu$ yields $\nabla_\nu F^{\mu\nu} = 4\pi J^\mu$ with electric four-current $J^\mu \equiv (\sqrt{-g})^{-1}\delta S_{\rm matter}/\delta A_\mu$. Varying $g_{\mu\nu}$ gives Einstein's equations $G^{\mu\nu} = 8\pi(T^{\mu\nu}_{\rm matter} + T^{\mu\nu}_{\rm EM})$, where
+\begin{align}
+  T^{\mu\nu}_{\rm matter} &\equiv \frac{2}{\sqrt{-g}}\frac{\delta S_{\rm matter}}{\delta g_{\mu\nu}}, \\
+  T^{\mu\nu}_{\rm EM} &= \frac{1}{4\pi}\left(F^{\mu\alpha}F^\nu{}_\alpha - \frac{1}{4}g^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\right).
+\end{align}
+
+Consider any compactly supported infinitesimal diffeomorphism $\xi^\mu(x)$ and $U(1)$ gauge shift $\Lambda(x)$,
+\begin{align}
+  \delta_\xi g_{\mu\nu} &= \nabla_\mu\xi_\nu + \nabla_\nu\xi_\mu, \\
+  \delta_{\xi,\Lambda} A_\mu &= \xi^\lambda F_{\lambda\mu} + \partial_\mu\bigl(\xi^\lambda A_\lambda + \Lambda\bigr).
+\end{align}
+Because the master four-dimensional action contains no fixed background fields, Noether's second theorem~\cite{Noether1918} enforces exact local conservation identities. Setting $\xi^\mu = 0$ gives pointwise electric charge continuity $\nabla_\mu J^\mu = 0$, or in densitized coordinates $\partial_t\mathcal{J}^0 + \partial_i\mathcal{J}^i = 0$ with $\mathcal{J}^\mu \equiv \sqrt{-g}J^\mu$. Setting $\Lambda = 0$ when matter trajectories satisfy their Euler--Lagrange equations yields the off-shell identity
+\begin{align}
+  \sqrt{-g}\,\nabla_\mu T^{\mu\nu}_{\rm tot} &= F^\nu{}_\mu\frac{\delta(S_{\rm Max}+S_{\rm matter})}{\delta A_\mu} \nonumber \\
+  &\quad - A^\nu\partial_\mu\!\left(\frac{\delta S_{\rm matter}}{\delta A_\mu}\right).
+\end{align}
+When Maxwell's equations hold, the right-hand side vanishes and yields the Lorentz--Bianchi balance,
+\begin{align}
+  \nabla_\mu T^{\mu\nu}_{\rm matter} &= F^{\nu\lambda} J_\lambda = -\nabla_\mu T^{\mu\nu}_{\rm EM}, \\
+  \nabla_\mu T^{\mu\nu}_{\rm tot} &= 0,
+\end{align}
+matching the contracted Bianchi identity $\nabla_\mu G^{\mu\nu} \equiv 0$ pointwise everywhere in $\mathcal{M}$.
+
+In $3+1$ discrete evolutions, electromagnetic constraints can accumulate numerical error even when evolution equations run smoothly. Evaluating the time derivative of the total densitized canonical momentum $\tilde{S}_i^{\rm tot} = \tilde{S}_i^{\rm matter} + \tilde{S}_i^{\rm EM}$ without assuming Gauss's law or vanishing magnetic divergence reveals the Gauss-law momentum anomaly,
+\begin{align}
+  \partial_t \tilde{S}_i^{\rm tot} + \partial_j \tilde{\Pi}_i{}^j &= \sqrt{\gamma}\Bigl(-\rho_H^{\rm tot}\partial_i\alpha + S_j^{\rm tot}\partial_i\beta^j \nonumber \\
+  &\quad + \frac{1}{2}\alpha S^{jk}_{\rm tot}\partial_i\gamma_{jk}\Bigr) \nonumber \\
+  &\quad + \mathfrak{E}_i\!\left(\mathcal{J}^0 - \frac{1}{4\pi}\partial_j\mathcal{E}^j\right) - \frac{1}{4\pi} H_i\bigl(\partial_k\mathcal{B}^k\bigr),
+\end{align}
+where $\tilde{\Pi}_i{}^j \equiv \sqrt{\gamma}(\alpha S_i{}^{j}_{\rm tot} - \beta^j S_i^{\rm tot})$ is the momentum flux density, $\mathcal{E}^i \equiv \sqrt{\gamma} E^i$ and $\mathcal{B}^i \equiv \sqrt{\gamma} B^i$ are densitized Eulerian electric and magnetic fluxes, and $\mathfrak{E}_k \equiv F_{k0}$ and $H_k$ are the shift-covariant electric and magnetizing one-forms defined below. Any discrete failure of curved-space Gauss's law injects an uncompensated electrostatic force directly into $\nabla_\mu T^{\mu\nu}_{\rm tot}$ and corrupts the Einstein momentum constraint. Near extremal collapse, where gravitational attraction and electric repulsion nearly cancel, that spurious force shifts or destroys the collapse threshold.
+
+\subsection{Metric-free Darboux cotangent space and horizon regularity}\label{sec:darboux}
+
+Reducing $S_{\rm kin}$ to $3+1$ slices ($Z_s^0 = t$) requires choosing a spatial momentum parameterization. Choosing covariant spatial covectors $p_i = g_{i\mu}p^\mu$ on the cotangent bundle $T^*\Sigma_t$ establishes five structural invariants simultaneously.
+
+Solving the future-directed mass-shell constraint $-\alpha^{-2}(p_0 - \beta^i p_i)^2 + \gamma^{ij}p_i p_j + \varepsilon m_s^2 = 0$ yields the Darboux dispersion law,
+\begin{align}
+  W_s(x, p_i) &\equiv -n^\mu p_\mu = \alpha p^0 = \sqrt{\varepsilon m_s^2 + \gamma^{ij}(x) p_i p_j}, \\
+  H_s(x, p_i) &\equiv -p_0 = \alpha(x) W_s(x, p_i) - \beta^i(x) p_i,
+\end{align}
+where $W_s$ is the Eulerian particle energy measured by normal observers and $H_s$ is the single-particle ADM Hamiltonian. The Eulerian kinetic three-velocity is $v_n^i \equiv \gamma^{ij}p_j / W_s$, and coordinate trajectories obey
+\begin{align}
+  \dot{x}^i &= \frac{\partial H_s}{\partial p_i} = \alpha\frac{\gamma^{ij} p_j}{W_s} - \beta^i, \\
+  \dot{p}_i &= -\frac{\partial H_s}{\partial x^i} + q_s\bigl(\mathfrak{E}_i + \tilde{\epsilon}_{ijk}\dot{x}^j B^k\bigr),
+\end{align}
+where $\mathfrak{E}_i \equiv \alpha E_i + \varepsilon_{ijk}\beta^j B^k = F_{i0}$ combines electric and shift-induced motional forces. Five exact properties follow directly:
+
+First, the Lorentz-invariant mass-shell measure $\dd\Pi_s = \dd^3 p / (\sqrt{\gamma}\, W_s)$ cancels every metric determinant against the hypersurface flux factor $n_\mu p^\mu \sqrt{\gamma}\,\dd^3 x = W_s\sqrt{\gamma}\,\dd^3 x$. The reduced six-dimensional phase-space volume on $T^*\Sigma_t$ is the flat metric-free Darboux volume $\dd^3 x\,\dd^3 p$.
+
+Second, because $\dot{x}^i = \partial H_s / \partial p_i$ and the magnetic force contraction $\tilde{\epsilon}_{ijk}(\partial v_n^j / \partial p_i) B^k$ vanishes identically by symmetry of $\gamma^{ij}$ and antisymmetry of $\tilde{\epsilon}_{ijk}$, the six-dimensional phase-space flow is exactly incompressible, $\partial_{x^i}\dot{x}^i + \partial_{p_i}\dot{p}_i = 0$. The scalar distribution $f_s(t, x^i, p_j)$ therefore satisfies the conservative Darboux Vlasov equation without Christoffel symbols,
+\begin{equation}
+  \partial_t f_s + \partial_{x^i}\bigl(\dot{x}^i f_s\bigr) + \partial_{p_i}\bigl(\dot{p}_i f_s\bigr) = C[f]_s,
+\end{equation}
+where $C[f]_s$ is the collisional operator (zero in collisionless flows).
+
+Third, every division by the lapse cancels identically out of both the characteristic equations and the $3+1$ ADM matter projections $\rho_H \equiv n_\mu n_\nu T^{\mu\nu}$, $S_i \equiv -\gamma_{i\mu}n_\nu T^{\mu\nu}$, and $S_{ij} \equiv \gamma_{i\mu}\gamma_{j\nu} T^{\mu\nu}$. Varying the reduced action with respect to $(\alpha, \beta^i, \gamma^{ij}, A_\mu)$ yields the lapse-free ADM source relations,
+\begin{align}
+  \tilde{\rho}_H^{\rm kin} &= \sum_s \int W_s f_s \dd^3 p, \qquad \tilde{S}_i^{\rm kin} = \sum_s \int p_i f_s \dd^3 p, \\
+  \mathfrak{S}_{ij}^{\rm kin} &= \sum_s \int \frac{\alpha\, p_i p_j}{W_s} f_s \dd^3 p, \\
+  \rho_{\mathcal{Q}} &= \sum_s q_s \int f_s \dd^3 p, \qquad \mathcal{J}^i = \sum_s q_s \int \dot{x}^i f_s \dd^3 p,
+\end{align}
+where $\tilde{\rho}_H = \sqrt{\gamma}\rho_H$, $\tilde{S}_i = \sqrt{\gamma}S_i$, $\mathfrak{S}_{ij} = \alpha\sqrt{\gamma}S_{ij}$, and $\rho_{\mathcal{Q}} = \sqrt{\gamma}\rho_q = \mathcal{J}^0$. Inside BSSN and Z4c evolution equations~\cite{Shibata1995,Baumgarte1999,Bernuzzi2010}, spatial stress enters exclusively in the lapse-weighted combination $\alpha S_{ij}$, so every source remains finite and smooth as $\alpha \to 0^+$ across collapsing horizons.
+
+Fourth, evolving unbounded real covectors $p_i \in \mathbb{R}^3$ enforces causality algebraically: the Eulerian speed norm satisfies
+\begin{equation}
+  \gamma_{ij} v_n^i v_n^j = \frac{\gamma^{ij} p_i p_j}{\varepsilon m_s^2 + \gamma^{ij} p_i p_j} \le 1,
+\end{equation}
+strictly subluminal for massive particles ($\varepsilon = 1$) and luminal for null rays ($\varepsilon = 0$). Numerical discretization errors can never push a particle outside its local light cone, and for $f_s \ge 0$, Cauchy--Schwarz guarantees the Dominant Energy Condition pointwise: $\sqrt{\gamma^{ij} S_i^{\rm kin} S_j^{\rm kin}} \le \rho_H^{\rm kin}$ and $\gamma^{ij} S_{ij}^{\rm kin} \le \rho_H^{\rm kin}$.
+
+Fifth, the reduced Hamiltonian geometry closes cleanly across gravity and electromagnetism. Pairing the canonical ADM gravitational variables $(\gamma_{ij}, \pi^{ij})$, where $\pi^{ij} = -(\sqrt{\gamma}/16\pi)(K^{ij} - \gamma^{ij}K)$, with the Darboux kinetic Lie--Poisson bracket closes the exact first-class Dirac hypersurface deformation algebra for both $\varepsilon = 1$ and $\varepsilon = 0$, because $W_s$ cancels identically in $\{N W_s, M W_s\}_{x,p} = -\gamma^{ij}(N\partial_j M - M\partial_j N) p_i$. In the electromagnetic sector, coupling $f_s$ directly to the densitized fluxes $(\mathcal{E}^i, \mathcal{B}^i)$ via the Lorentz force removes the vector potential $A_\mu$ and yields the curved Morrison--Marsden--Weinstein bracket~\cite{Morrison1980,Marsden1982},
+\begin{align}
+  \{\mathcal{F}, \mathcal{G}\}_{\rm GR\text{-}VM} &= \sum_s \int\!\dd^3 x\,\dd^3 p\, f_s \Bigl[\Bigl\{\frac{\delta\mathcal{F}}{\delta f_s}, \frac{\delta\mathcal{G}}{\delta f_s}\Bigr\}_{xp} \nonumber \\
+  &\quad + q_s \tilde{\epsilon}_{ijk}\mathcal{B}^k \partial_{p_i}\frac{\delta\mathcal{F}}{\delta f_s}\,\partial_{p_j}\frac{\delta\mathcal{G}}{\delta f_s}\Bigr] \nonumber \\
+  &\quad + 4\pi \sum_s q_s \int\!\dd^3 x\,\dd^3 p\, f_s \Bigl(\partial_{p_i}\frac{\delta\mathcal{F}}{\delta f_s}\frac{\delta\mathcal{G}}{\delta\mathcal{E}^i} \nonumber \\
+  &\qquad - \partial_{p_i}\frac{\delta\mathcal{G}}{\delta f_s}\frac{\delta\mathcal{F}}{\delta\mathcal{E}^i}\Bigr) \nonumber \\
+  &\quad + 4\pi \int\!\dd^3 x \Bigl(\frac{\delta\mathcal{F}}{\delta\mathcal{E}^i}\tilde{\epsilon}^{ijk}\partial_j\frac{\delta\mathcal{G}}{\delta\mathcal{B}^k} \nonumber \\
+  &\qquad - \frac{\delta\mathcal{G}}{\delta\mathcal{E}^i}\tilde{\epsilon}^{ijk}\partial_j\frac{\delta\mathcal{F}}{\delta\mathcal{B}^k}\Bigr).
+\end{align}
+No metric component appears inside this bracket. Every factor of $(\alpha, \beta^i, \gamma_{ij})$ resides inside the matter-plus-electromagnetic Hamiltonian
+\begin{align}
+  H_{\rm VM} &= \sum_s \int\!\dd^3 x\,\dd^3 p\, H_s f_s \nonumber \\
+  &\quad + \int\!\dd^3 x\,\frac{\alpha\gamma_{ij}}{8\pi\sqrt{\gamma}}\bigl(\mathcal{E}^i\mathcal{E}^j + \mathcal{B}^i\mathcal{B}^j\bigr) \nonumber \\
+  &\quad - \frac{1}{4\pi}\int\!\dd^3 x\,\tilde{\epsilon}_{ijk}\beta^i\mathcal{E}^j\mathcal{B}^k,
+\end{align}
+whose functional derivatives recover the curved constitutive one-forms $\mathfrak{E}_k = 4\pi\,\delta H_{\rm VM}/\delta\mathcal{E}^k$ and $H_k = 4\pi\,\delta H_{\rm VM}/\delta\mathcal{B}^k$. On $\partial_k\mathcal{B}^k = 0$, the Jacobi identity holds for arbitrary dynamical metrics, and the curved-space Gauss functional $\mathcal{C}_{\rm Gauss}[\Lambda] = \int \Lambda(\frac{1}{4\pi}\partial_i\mathcal{E}^i - \rho_{\mathcal{Q}})\dd^3 x$ is an exact Casimir invariant ($\{\mathcal{C}_{\rm Gauss}[\Lambda], \mathcal{G}\}_{\rm GR\text{-}VM} = 0$ for all $\mathcal{G}$).
+
+\subsection{Numerical methods}\label{sec:num_methods}
+
+We test every continuum theorem and discrete construction across a suite of controlled numerical experiments spanning single compact bodies, massive and null kinetic gases, and charged spherical and three-dimensional plasmas. Spatial metric fields are reconstructed using smooth cardinal B-splines or quadratic truncated hierarchical B-splines (THB-splines) on uniform and $2:1$ adaptive meshes, with analytical basis differentiation and algebraic transpose restriction ($R_{\rm AMR} = P_{\rm AMR}^\top$) enforcing variational reciprocity. Electromagnetic fields on staggered curved meshes use twisted discrete exterior calculus cochains with cell-split Whitney ray-integral current deposition, while collocated grid comparisons use hyperbolic Maxwell--Z4c divergence cleaning. Non-separable curved-space Hamiltonians are advanced using one- and two-stage implicit Gauss--Legendre symplectic Runge--Kutta integrators (GL1 implicit midpoint and fourth-order GL2), paired with symmetric implicit-explicit (IMEX) wrappers for stiff Z4c damping or relativistic Boltzmann collisions.
+
+Appendix~\ref{app:scenarios} compiles the physical configurations and simulation parameters for all verification scenarios shown in Figs.~\ref{fig:noether_horizon}--\ref{fig:extremal_collapse}. Appendices~\ref{app:compact}--\ref{app:extremal} collect the supporting algebraic derivations, and the Supplemental Material records the complete quantitative verification ledger of residuals, convergence rates, and scaling exponents.

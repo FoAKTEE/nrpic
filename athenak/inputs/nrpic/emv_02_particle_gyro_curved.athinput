@@ -1,0 +1,99 @@
+# Suite 2A: Relativistic charged particle in uniform EM or static curved 3+1 background
+# with stationary electromagnetic fields, integrated with the 4th-order symplectic
+# Gauss-Legendre (GL4) pusher in canonical Darboux coordinates (x^i, p_i).
+# Verifies Killing energy, canonical momentum P_y = u_y + q A_y(x) / P_phi, and
+# exact relativistic cyclotron trajectory accuracy.
+
+<comment>
+problem   = Relativistic charged particle GL4 symplectic invariance in curved/uniform EM
+
+<job>
+basename  = emv_gyro
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = -4.0
+x1max     = 4.0
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 32
+x2min     = -4.0
+x2max     = 4.0
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 32
+x3min     = -4.0
+x3max     = 4.0
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 20.0
+ndiag      = 100
+
+<adm>
+dynamic    = false
+
+<maxwell>
+couple        = false
+evolve        = false
+fd_order      = 6
+diss          = 0.0
+clean_e       = false
+clean_b       = false
+dt_lightspeed = false
+hist_dcycle   = 50
+
+<particles>
+particle_type       = nrpic
+pusher              = midpoint
+emv_pusher          = gl4
+emv_interp          = quintic
+interp              = quintic
+metric              = mesh
+tolerance           = 1.0e-13
+max_iterations      = 100
+dt                  = 0.05
+deposit             = false
+emv_deposit_current = false
+hist_dcycle         = 20
+traj_dcycle         = 5
+traj_ntrack         = 1
+
+<problem>
+pgen_name     = emv_tests
+mode          = gyro
+metric_kind   = minkowski
+q1            = 1
+alpha0        = 1.0
+alpha_amp     = 0.15
+psi0          = 1.0
+psi_amp       = 0.12
+shift_amp     = 0.10
+Ex0           = 0.0
+Ey0           = 0.0
+Ez0           = 0.0
+Bx0           = 0.0
+By0           = 0.0
+Bz0           = 1.2
+phi_e_amp     = 0.20
+ay_amp        = 0.35
+p_mass        = 1.0
+q_over_m      = 1.0
+px1           = -0.5
+px2           = 0.0
+px3           = 0.0
+pu1           = 0.0
+pu2           = 1.2
+pu3           = 0.3
+

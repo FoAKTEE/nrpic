@@ -38,6 +38,7 @@ namespace particles {class Particles;}
 namespace units {class Units;}
 namespace gravity {class Gravity;}
 namespace scalarfield {class ScalarField;}
+namespace maxwell {class Maxwell;}
 
 //----------------------------------------------------------------------------------------
 //! \class MeshBlockPack
@@ -79,6 +80,7 @@ class MeshBlockPack {
   particles::Particles *ppart=nullptr;
   gravity::Gravity *pgrav=nullptr;
   scalarfield::ScalarField *pscalar=nullptr;
+  maxwell::Maxwell *pmaxwell=nullptr;
 
 
   // units (needed to convert code units to cgs for, e.g., cooling or radiation)

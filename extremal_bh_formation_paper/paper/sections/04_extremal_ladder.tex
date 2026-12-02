@@ -1,0 +1,26 @@
+\section{Dynamical Approach to the Extremal Ladder}\label{sec:extremal}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_extremal_ladder.pdf}
+  \caption{Dynamical approach to extremality across specific charges $q/m \in [0, 1]$ ($p_{\mathrm{in}} = 0.25$ for sub-extremal clouds, $p_{\mathrm{in}} = 0$ for static Majumdar--Papapetrou balance, and $p_{\mathrm{in}} = 0.35$ for boosted $q/m = 1$). Top left: horizon charge ratio $\chi_Q(t)$ approaching extremality. Top right: extremality gap $\epsilon_{\mathrm{ext}}$ and horizon mean lapse $\langle\alpha\rangle_{\mathrm{AH}}$ vs specific charge; star marks boosted $q/m=1$. Bottom left: minimum coordinate lapse $\alpha_{\min}(t)$ of collapse and static runs. Bottom right: Christodoulou--Ruffini mass $M_{\mathrm{CR}}$, irreducible mass $M_{\mathrm{irr}}$, and charge $Q_{\mathrm{AH}}$, with dotted line at the $0.5$ extremal Reissner--Nordstr\"om bound.}
+  \label{fig:extremal_ladder}
+\end{figure*}
+
+To map how relativistic electrostatic repulsion slows collapse and pushes horizons toward extremality, we evolve a spherical family of collisionless charged clouds of initial rest mass $M_0 = 1$ and radius $R_{\rm cloud} = 3.5\,M_0$ spanning neutral dust ($q/m = 0$) to unit specific charge ($q/m = 1$). Seven sub-extremal models with $q/m \in \{0, 0.50, 0.75, 0.90, 0.95, 0.98\}$ and $1 - q/m = 5 \times 10^{-3}$ initialize with identical radial inward momentum $p_{\rm in} = 0.25$. Seven adaptive refinement levels resolve models through $q/m = 0.98$ and static balance at $q/m = 1$; an eighth level sharpens the inner throat for $1 - q/m = 5 \times 10^{-3}$ and boosted $q/m = 1$ collapse.
+
+\subsection{Sub-extremal collapse sequence and extremal thermodynamic limits}\label{subsec:ladder}
+
+As specific charge increases, stronger Coulomb self-repulsion lowers inward gravitational acceleration and delays apparent horizon formation progressively, moving $t_{\rm AH}$ from $7.6\,M_0$ at $q/m = 0$ to $18.3\,M_0$ at $q/m = 0.90$, $32.3\,M_0$ at $q/m = 0.98$, and $38.6\,M_0$ at $1 - q/m = 5 \times 10^{-3}$. Figure~\ref{fig:extremal_ladder} compiles the settled horizon states. In the top-left panel, $\chi_Q(t)$ levels off after horizon formation and marches upward from zero to $0.99$ at $1 - q/m = 5 \times 10^{-3}$. Correspondingly, the extremality gap $\epsilon_{\rm ext} = (1 - \chi_Q^2)^{1/2}$ narrows from unity down to $0.14$ (top-right panel).
+
+Near-extremal geometry drives clear structural signatures in horizon area and gauge variables. In spherical Reissner--Nordstr\"om equilibrium, Eq.~(\ref{eq:mcr_def}) with $S_{\rm AH} = 0$ yields the exact irreducible-to-Christodoulou mass ratio
+\begin{equation}\label{eq:mirr_rn}
+  \frac{M_{\rm irr}}{M_{\rm CR}} = \frac{1 + \sqrt{1 - \chi_Q^2}}{2},
+\end{equation}
+which equals unity in the neutral Schwarzschild limit and falls to one half at exact extremality. As plotted in the bottom-right panel of Fig.~\ref{fig:extremal_ladder}, $M_{\rm CR}/M_0$ grows slightly above unity alongside the electrostatic field energy of the initial cloud while $Q_{\rm AH}$ tracks the conserved total charge almost completely. Simultaneously, $M_{\rm irr}/M_0$ drops from $0.81$ at $q/m = 0$ to $0.57$ at $1 - q/m = 5 \times 10^{-3}$ toward the extremal $0.5$ asymptote. Over the same span, coordinate horizon radius contracts from $0.97\,M_0$ to $0.14\,M_0$ and mean surface lapse $\langle\alpha\rangle_{\rm AH}$ falls from $0.38$ to $0.11$ (top-right panel).
+
+\subsection{Static Majumdar--Papapetrou balance vs boosted collapse at $q/m=1$}\label{subsec:mp_boost}
+
+At exact charge-to-mass parity ($q/m = 1$), two companion evolutions isolate the dynamical role of initial kinetic energy. Setting initial momentum to zero with exact static balance produces a Majumdar--Papapetrou dust configuration ($M_{\rm ADM} \approx 1.00\,M_0$, $Q_0 = 1.00\,M_0$). Across $38\,M_0$ of dynamical evolution, gravitational attraction and electrostatic repulsion remain balanced to high accuracy: the minimum coordinate lapse stays flat near $\alpha_{\min} \approx 0.64$ (green solid curve in the bottom-left panel of Fig.~\ref{fig:extremal_ladder}) and no trapped surface forms.
+
+Injecting an inward radial momentum boost $p_{\rm in} = 0.35$ into an otherwise identical $q/m = 1$ cloud breaches that static equilibrium directly. As shown by the dashed black curves in Fig.~\ref{fig:extremal_ladder}, $\alpha_{\min}$ plunges toward trumpet collapse and an apparent horizon forms at $t_{\rm AH} = 29.6\,M_0$, trapping practically all initial charge ($Q_{\rm AH} = 1.00\,M_0$) inside a black hole of Christodoulou--Ruffini mass $M_{\rm CR} = 1.02\,M_0$. The settled horizon reaches $\chi_Q = 0.99$ ($\epsilon_{\rm ext} = 0.16$). This value sits slightly below the sub-extremal $1 - q/m = 5 \times 10^{-3}$ run ($p_{\rm in} = 0.25$) because stronger inward boost adds kinetic energy to $M_{\rm ADM}$ and $M_{\rm CR}$ at fixed electric charge. Even modest dynamical compression thus bridges static electrovacuum balance into the near-extremal black hole regime.

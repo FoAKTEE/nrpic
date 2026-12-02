@@ -23,6 +23,7 @@
 namespace z4c {class Z4c;}
 namespace dyngr {class DynGRMHD;}
 namespace scalarfield {class ScalarField;}
+namespace maxwell {class Maxwell;}
 class ADM;
 class Tmunu;
 class MeshBlockPack;
@@ -105,14 +106,32 @@ enum TaskName {
   SF_BCS,
   SF_ClearS,
   SF_ClearR,
-  SF_NTASKS
+  SF_NTASKS,
+
+  // curved-space Maxwell (maxwell/maxwell.cpp)
+  Max_Recv,
+  Max_CopyU,
+  Max_CalcRHS,
+  Max_SomBC,
+  Max_SetTmunu,
+  Max_ExplRK,
+  Max_RestU,
+  Max_SendU,
+  Max_RecvU,
+  Max_Prolong,
+  Max_BCS,
+  Max_Newdt,
+  Max_ClearS,
+  Max_ClearR,
+  Max_NTASKS
 };
 
 enum PhysicsDependency {
   Phys_None,
   Phys_MHD,
   Phys_Z4c,
-  Phys_SF
+  Phys_SF,
+  Phys_Max
 };
 
 enum TaskLocation {

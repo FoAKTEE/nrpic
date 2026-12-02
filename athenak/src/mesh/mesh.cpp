@@ -23,6 +23,7 @@
 #include "hydro/hydro.hpp"
 #include "mhd/mhd.hpp"
 #include "z4c/z4c.hpp"
+#include "maxwell/maxwell.hpp"
 #include "diffusion/viscosity.hpp"
 #include "diffusion/resistivity.hpp"
 #include "diffusion/conduction.hpp"
@@ -658,6 +659,11 @@ void Mesh::NewTimeStep(const Real tlim) {
   // z4c timestep
   if (pmb_pack->pz4c != nullptr) {
     dt_cycle = std::min(dt_cycle, (cfl_no)*(pmb_pack->pz4c->dtnew) );
+  }
+  // curved-space Maxwell timestep
+  if (pmb_pack->pmaxwell != nullptr && pmb_pack->pmaxwell->opt.evolve &&
+      pmb_pack->pmaxwell->dtnew > 0.0) {
+    dt_cycle = std::min(dt_cycle, (cfl_no)*(pmb_pack->pmaxwell->dtnew) );
   }
   // Radiation timestep
   if (pmb_pack->prad != nullptr) {

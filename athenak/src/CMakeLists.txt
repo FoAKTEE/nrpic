@@ -150,10 +150,13 @@ add_executable(
         particles/vlasov/vlasov_io.cpp
         particles/vlasov/vlasov_tasks.cpp
         particles/nrpic_idsolve.cpp
+        particles/nrpic_xcts.cpp
+        particles/nrpic_xcts_spec.cpp
         particles/nrpic_accretion.cpp
         particles/nrpic_refine.cpp
         particles/nrpic_guard.cpp
         particles/nrpic_region.cpp
+        particles/nrpic_emv.cpp
         outputs/pdf.cpp
 
         pgen/pgen.cpp
@@ -181,6 +184,8 @@ add_executable(
         pgen/nrpic/nrpic_cf.cpp
         pgen/nrpic/nrpic_cosmo.cpp
         pgen/nrpic/scalar_field_tests.cpp
+        pgen/nrpic/emv_tests.cpp
+        pgen/nrpic/emv_extremal.cpp
 
         pgen/unit_tests/eos_compose.cpp
         pgen/unit_tests/gauss_legendre.cpp
@@ -232,6 +237,12 @@ add_executable(
         scalar_field/scalar_field_io.cpp
         scalar_field/scalar_field_slice.cpp
         scalar_field/scalar_field_diag.cpp
+        maxwell/maxwell.cpp
+        maxwell/maxwell_rhs.cpp
+        maxwell/maxwell_bcs.cpp
+        maxwell/maxwell_tmunu.cpp
+        maxwell/maxwell_diag.cpp
+        maxwell/maxwell_io.cpp
         z4c/z4c.cpp
         z4c/z4c_adm.cpp
         z4c/z4c_calcrhs.cpp

@@ -1,0 +1,88 @@
+# Suite 1B: 3D oblique vacuum EM wave on an inhomogeneous non-diagonal curved static
+# 3+1 metric: gamma_ij(x) = psi(x)^4 m_ij, alpha(x) = alpha0 psi(x)^2, non-zero shift,
+# with psi(x) = 1 + 0.20 cos(2 pi (x + y + z)) and non-diagonal SPD metric m_ij.
+# Tests 4th- and 6th-order curved-spacetime convergence, div E & div B conservation,
+# and covariant hyperbolic divergence-cleaning decay (via problem/div_clean_amp > 0).
+
+<comment>
+problem   = 3D oblique vacuum EM wave in inhomogeneous non-diagonal curved static metric
+
+<job>
+basename  = emv_wave_curved
+
+<mesh>
+nghost    = 4
+nx1       = 16
+x1min     = 0.0
+x1max     = 1.0
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 16
+x2min     = 0.0
+x2max     = 1.0
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 16
+x3min     = 0.0
+x3max     = 1.0
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.04
+nlim       = -1
+tlim       = 0.4
+ndiag      = 50
+
+<adm>
+dynamic    = false
+
+<maxwell>
+couple        = false
+evolve        = true
+fd_order      = 6
+diss          = 0.0
+clean_e       = true
+clean_b       = true
+kappa_e       = 2.0
+kappa_b       = 2.0
+ch_speed      = 1.0
+use_lie_shift = true
+dt_lightspeed = true
+hist_dcycle   = 10
+
+<problem>
+pgen_name     = emv_tests
+mode          = wave
+metric_kind   = curved_weyl
+amp           = 0.1
+circular      = true
+div_clean_amp = 0.0
+n1            = 1
+n2            = 1
+n3            = 1
+q1            = 1
+q2            = 1
+q3            = 1
+alpha0        = 1.0
+beta1         = 0.10
+beta2         = -0.06
+beta3         = 0.04
+psi0          = 1.0
+psi_amp       = 0.20
+alpha_amp     = 0.0
+shift_amp     = 0.0
+mxx           = 1.15
+mxy           = 0.10
+mxz           = -0.06
+myy           = 0.96
+myz           = 0.05
+mzz           = 1.08
+

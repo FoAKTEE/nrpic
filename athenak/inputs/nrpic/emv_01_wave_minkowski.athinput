@@ -1,0 +1,83 @@
+# Suite 1A: 3D oblique circularly polarized vacuum EM wave in Minkowski spacetime
+# with non-zero coordinate shift beta^i = (0.12, -0.08, 0.05).
+# Supports 4th-order (maxwell/fd_order=4) and 6th-order (maxwell/fd_order=6) convergence
+# across mesh/nx1 = 16, 32, 64 with exact analytical solution in EmvTestsFinalize.
+
+<comment>
+problem   = 3D oblique vacuum EM wave in shifted Minkowski spacetime
+
+<job>
+basename  = emv_wave_mink
+
+<mesh>
+nghost    = 4
+nx1       = 16
+x1min     = 0.0
+x1max     = 1.0
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 16
+x2min     = 0.0
+x2max     = 1.0
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 16
+x3min     = 0.0
+x3max     = 1.0
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.05
+nlim       = -1
+tlim       = 0.5
+ndiag      = 50
+
+<adm>
+dynamic    = false
+
+<maxwell>
+couple        = false
+evolve        = true
+fd_order      = 4
+diss          = 0.0
+clean_e       = true
+clean_b       = true
+kappa_e       = 1.0
+kappa_b       = 1.0
+ch_speed      = 1.0
+use_lie_shift = true
+dt_lightspeed = true
+hist_dcycle   = 10
+
+<problem>
+pgen_name     = emv_tests
+mode          = wave
+metric_kind   = minkowski
+amp           = 0.1
+circular      = true
+div_clean_amp = 0.0
+n1            = 1
+n2            = 1
+n3            = 1
+alpha0        = 1.0
+beta1         = 0.12
+beta2         = -0.08
+beta3         = 0.05
+psi_amp       = 0.0
+alpha_amp     = 0.0
+shift_amp     = 0.0
+mxx           = 1.0
+mxy           = 0.0
+mxz           = 0.0
+myy           = 1.0
+myz           = 0.0
+mzz           = 1.0
+

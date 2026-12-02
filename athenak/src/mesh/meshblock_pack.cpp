@@ -33,6 +33,7 @@
 #include "meshblock_pack.hpp"
 #include "gravity/gravity.hpp"
 #include "scalar_field/scalar_field.hpp"
+#include "maxwell/maxwell.hpp"
 
 //----------------------------------------------------------------------------------------
 // MeshBlockPack constructor:
@@ -58,6 +59,7 @@ MeshBlockPack::MeshBlockPack(Mesh *pm, int igids, int igide) :
 
 MeshBlockPack::~MeshBlockPack() {
   if (ppart  != nullptr) {delete ppart;}
+  if (pmaxwell != nullptr) {delete pmaxwell;}
   if (pscalar != nullptr) {delete pscalar;}
   if (pnr    != nullptr) {delete pnr;}
   if (pdyngr != nullptr) {delete pdyngr;}
@@ -241,7 +243,17 @@ void MeshBlockPack::AddPhysics(ParameterInput *pin) {
     nphysics++;
   }
 
-  if (pz4c != nullptr || padm != nullptr) {
+  // (8c) Curved-space Maxwell module. Joins Z4c/ADM (or standalone) in the NR task list.
+  if (pin->DoesBlockExist("maxwell")) {
+    pmaxwell = new maxwell::Maxwell(this, pin);
+    if (pmaxwell->opt.couple) {
+      if (ptmunu == nullptr) { ptmunu = new Tmunu(this, pin); }
+      ptmunu->AllocateTotalSources();
+    }
+    nphysics++;
+  }
+
+  if (pz4c != nullptr || padm != nullptr || pmaxwell != nullptr) {
     pnr = new numrel::NumericalRelativity(this, pin);
     pnr->AssembleNumericalRelativityTasks(tl_map);
   }
@@ -265,6 +277,13 @@ void MeshBlockPack::AddPhysics(ParameterInput *pin) {
     TaskID dep = (ppart != nullptr && ppart->is_nrpic) ? ppart->id.diag : none;
     tl_map["after_timeintegrator"]->AddTask(&scalarfield::ScalarField::Diagnostics,
                                             pscalar, dep);
+  }
+
+  // diagnostics of the Maxwell module after the step, behind those of the particles
+  if (pmaxwell != nullptr) {
+    TaskID dep = (ppart != nullptr && ppart->is_nrpic) ? ppart->id.diag : none;
+    tl_map["after_timeintegrator"]->AddTask(&maxwell::Maxwell::Diagnostics,
+                                            pmaxwell, dep);
   }
 
   // (9) GRAVITY

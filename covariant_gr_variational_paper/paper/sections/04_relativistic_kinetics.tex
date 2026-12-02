@@ -1,0 +1,74 @@
+\section{Relativistic Kinetics: Massive and Null Einstein--Vlasov--Boltzmann Systems}\label{sec:kinetics}
+
+Continuous distributions of collisionless dark matter, relativistic pair plasmas, or radiating neutrinos obey the Einstein--Vlasov--Boltzmann system~\cite{Andreasson2011,Cercignani2002}. Two difficulties separate this regime from flat-space kinetic theory: curved-space particle Hamiltonians are non-separable across arbitrary adaptive meshes, and relativistic collisions couple spatial motion to momentum-dependent relaxation rates across optical depths spanning ten orders of magnitude.
+
+\subsection{Symplectic horizon-penetrating transport and adaptive mesh conservation}\label{sec:kinetics_thb}
+
+Because the single-particle Hamiltonian in the Darboux dispersion law mixes spatial metric components $\gamma^{ij}(t,\bm{x})$ and momenta $p_i$ inside the square root $W_s = \sqrt{\varepsilon m_s^2 + \gamma^{ij} p_i p_j}$, explicit St\"ormer--Verlet leapfrog breaks symplecticity in curved spacetime. Advancing Lagrangian phase-space elements $(X_p^i, P_{p,j})$ with implicit Gauss--Legendre Runge--Kutta pushers (one-stage GL1 implicit midpoint or fourth-order two-stage GL2) preserves the reduced symplectic form $\Omega_6 = \dd p_i\wedge\dd x^i$ and the exact six-dimensional Liouville Jacobian $\det J = 1$ to floating-point roundoff even on explicitly time-dependent $3+1$ metrics~\cite{Hairer2006}. Reconstructing $P_{p,0} = -H_s(t, X_p, P_p)$ analytically holds the mass-shell invariant $g^{\mu\nu} P_\mu P_\nu + \varepsilon m_s^2 = 0$ identically at every step.
+
+Both massive particles ($\varepsilon = 1$) and the massless null limit ($\varepsilon = 0$) share this exact integrator without rest-mass denominators. Along any null ray, $\dd\ln W_s / \dd t = -\alpha K^{ij}\hat{p}_i\hat{p}_j - \hat{p}^i D_i\alpha$ with unit covector $\hat{p}_i = p_i / W_s$, so $W_s(t) > 0$ remains bounded away from zero in finite coordinate time. In horizon-penetrating Kerr--Schild charts, massive and null trajectories cross both the photon sphere ($r = 3M$) and the apparent horizon ($r = 2M$) smoothly with zero secular Killing-energy drift and exact preservation of the photon-sphere impact parameter $b = 3\sqrt{3}M$.
+
+Coupling kinetic elements to dynamically refined $3+1$ meshes exposes four mesh hazards: non-adjoint gather and scatter operators break action-reaction reciprocity, omitting $\sqrt{\gamma}$ density weights breaks global stress-energy integrals in curved metrics, jumping kernel widths across $2:1$ refinement interfaces creates artificial boundary impulses, and negative high-order interpolation weights can violate positive-definiteness of $\gamma_h^{ij}(\bm{x})$ or produce negative energy densities.
+
+Quadratic ($p = 2$, $C^1$) truncated hierarchical B-splines (THB-splines)~\cite{Giannelli2012} eliminate all four hazards. On a nested hierarchy $\Omega^0 \supseteq \Omega^1 \supseteq \dots \supseteq \Omega^L$ with $2:1$ spacing $h_\ell = h_0 / 2^\ell$, the cardinal quadratic B-spline $N_2(u)$ obeys a strictly positive two-scale refinement identity with weights $\{\tfrac{1}{4}, \tfrac{3}{4}, \tfrac{3}{4}, \tfrac{1}{4}\}$. Unlike standard ghost-zone prolongation, each active coarse tensor-product spline $B_a^\ell \in \mathcal{A}^\ell$ overlapping $\Omega^{\ell+1}$ is modified by the THB-spline truncation rule,
+\begin{align}
+  \phi_a^{\rm THB}(\bm{x}) &\equiv B_a^\ell(\bm{x}) - \sum_{b\in\mathcal{A}^{\ell+1}} c_{a,b}\, B_b^{\ell+1}(\bm{x}) \nonumber \\
+  &= \sum_{b\notin\mathcal{A}^{\ell+1}} c_{a,b}\, B_b^{\ell+1}(\bm{x}),
+\end{align}
+with $c_{a,b} \ge 0$ (Appendix~\ref{app:discrete}). Mirror folding ($B_{-1} \mapsto B_0 + B_{-1}$) preserves partition of unity at $r = 0$. Across arbitrary three-dimensional hanging corners, every active basis function stays $C^1$-smooth, non-negative, and sums identically to unity ($\sum_a \phi_a^{\rm THB} = 1$, $\sum_a \partial_i\phi_a^{\rm THB} = 0$). Convexity guarantees $\alpha_h(\bm{x}) > 0$ and $\gamma_h^{ij}(\bm{x}) \succ 0$ everywhere without slope limiters.
+
+Discretizing the reduced matter Hamiltonian $H_{h,{\rm mat}} = \sum_p w_p[\alpha_h(X_p) W_p - \beta_h^i(X_p) P_{p,i}]$ with invariant weights $w_p \ge 0$ and dual nodal volumes $V_a = \int \phi_a^{\rm THB}\dd^3 x$ yields analytical basis-gradient forces $\dot{P}_{p,i} = -\partial H_{h,{\rm mat}}/\partial(w_p X_p^i)$ and the adjoint THB deposition law,
+\begin{align}
+  \tilde{\rho}_{H,a} &= \frac{1}{V_a}\sum_p w_p \phi_a^{\rm THB}(X_p)\, W_p, \\
+  \tilde{S}_{a,i} &= \frac{1}{V_a}\sum_p w_p \phi_a^{\rm THB}(X_p)\, P_{p,i}, \\
+  \mathfrak{S}_{a,ij} &= \frac{1}{V_a}\sum_p w_p \phi_a^{\rm THB}(X_p)\,\frac{\alpha_h(X_p) P_{p,i} P_{p,j}}{W_p}.
+\end{align}
+By partition of unity, summing $V_a(\tilde{\rho}_{H,a}, \tilde{S}_{a,i}, \mathfrak{S}_{a,ij})$ over all active nodes reproduces the exact discrete particle totals to floating-point roundoff across every $2:1$ refinement boundary. Spatially uniform metrics exert identically zero force across hanging interfaces, nested prolongation preserves $H_{h,{\rm mat}}$ pointwise upon dynamic refinement, and exact transpose coarsening ($Q^{\rm coarse} = P_{\rm AMR}^\top Q^{\rm fine}$) conserves global moments and positivity. In the mean-field Vlasov continuum limit with $N_{\rm ppc} \gg 1$ elements per cell ($w_p \propto N_{\rm ppc}^{-1}$), the discrete Galerkin pairing satisfies exact weak-form covariant conservation while any isolated-element AMR self-energy step vanishes quadratically as $N_{\rm ppc}^{-2}$.
+
+\subsection{Asymptotic-preserving relativistic Boltzmann kinetics}\label{sec:boltzmann}
+
+To unify collisionless streaming (large Knudsen number $\mathrm{Kn} \gg 1$) with dense relativistic hydrodynamics ($\mathrm{Kn} \ll 1$, where the mean free path shrinks far below the grid spacing) across both massive and massless species, we adopt the covariant Anderson--Witting relaxation operator~\cite{Anderson1974},
+\begin{equation}
+  p^\mu\nabla_\mu f = C_{\rm AW}[f] \equiv -\frac{(-u_{{\rm LRF},\mu} p^\mu)}{\tau_R(x)}\Bigl(f - f_{\rm eq}[f]\Bigr),
+\end{equation}
+where $\tau_R > 0$ is the rest-frame relaxation time, $u_{\rm LRF}^\mu$ is the Landau--Lifshitz energy-frame four-velocity ($T^\mu{}_\nu u_{\rm LRF}^\nu = -\rho_{\rm LRF} u_{\rm LRF}^\mu$), and $f_{\rm eq} = \exp(\alpha_{\rm th} + \tilde{\beta}_\mu p^\mu)$ is the relativistic Maxwell--J\"uttner equilibrium (reducing to four parameters $\tilde{\beta}_\mu = u_{{\rm LRF},\mu}/T$ with $\alpha_{\rm th} = 0$ for number-non-conserving radiation). In Darboux coordinates, the effective coordinate collision rate is $\nu_{\rm eff}(x,p) = \alpha(-u_{{\rm LRF},\mu} p^\mu)/(W_s\tau_R) > 0$.
+
+Three discrete steps guarantee exact conservation, positivity, causality, and asymptotic accuracy across all optical depths (Appendix~\ref{app:discrete}).
+
+First, we locate the unique local rest frame with zero energy flux. Projecting $T^{\mu\nu}[f]$ into an Eulerian orthonormal triad $\{n^\mu, \mathfrak{e}_{\hat{a}}{}^\mu\}$ separates the energy density $E = \rho_H$, energy flux $\bm{F}$, and symmetric positive semi-definite pressure tensor $\bm{P}$. Writing $u_{\rm LRF}^{\hat{a}} = \Gamma(1, \bm{v})$ gives $\bm{v}(\rho_{\rm LRF}) = (\rho_{\rm LRF}\bm{I} + \bm{P})^{-1}\bm{F}$ and the Landau--Lifshitz secular equation,
+\begin{equation}
+  \Phi(\rho_{\rm LRF}) \equiv \rho_{\rm LRF} - E + \bm{F}^\top(\rho_{\rm LRF}\bm{I} + \bm{P})^{-1}\bm{F} = 0.
+\end{equation}
+Because $\Phi''(\rho_{\rm LRF}) \ge 0$ and $\Phi(\rho_{\rm crit}) = -T_{\hat{a}\hat{b}} k^{\hat{a}} k^{\hat{b}} < 0$ at the sonic unit-speed point $|\bm{v}(\rho_{\rm crit})| = 1$ for any non-collimated non-negative distribution, Newton iteration starting from $\rho_{\rm LRF}^{(0)} = E$ converges monotonically from above while maintaining strict subluminality $|\bm{v}| < 1$ at every iterate. Collinear single-ray null beams have vanishing center-of-mass invariant energy ($\rho_{\rm LRF}^* = 0$, $C_{\rm AW}[f] = 0$) and are flagged cleanly before roundoff.
+
+Second, we eliminate the relativistic implicit-BGK conservation failure. Whenever the fluid moves relative to the Eulerian grid ($u_{\rm LRF}^i \neq 0$), $\nu_{\rm eff}(x,p)$ depends explicitly on momentum $p$. A standard linearized implicit update weights different momentum bins unevenly and breaks discrete four-momentum conservation by $\order(|\bm{v}|)$. Instead, on any positive mass-shell quadrature $\{(p_{k,\mu}, \dd^3 p_k)\}$ with conserved moment basis $\psi_k = (1, p_k^\mu)$ (or $\psi_k = p_k^\mu$ when $\alpha_{\rm th} = 0$), we advance collisions by the exponential-convex-dual relaxation step,
+\begin{align}
+  f_k^{n+1} &= \ee^{-\Delta t\,\nu_{{\rm eff},k}} f_k^n \nonumber \\
+  &\quad + \bigl(1 - \ee^{-\Delta t\,\nu_{{\rm eff},k}}\bigr)\exp\!\bigl(\bm{\Lambda}^*\cdot\psi_k\bigr),
+\end{align}
+where $\bm{\Lambda}^* = (\alpha_{\rm th}^*, \tilde{\beta}_\mu^*)$ uniquely minimizes the strictly convex dual potential weighted by $W_k^{\rm exp}(\Delta t) \equiv \dd^3 p_k(1 - \ee^{-\Delta t\,\nu_{{\rm eff},k}}) > 0$,
+\begin{equation}
+  \mathcal{J}_{\Delta t}(\bm{\Lambda}) = \sum_k W_k^{\rm exp}(\Delta t)\Bigl[\exp(\bm{\Lambda}\cdot\psi_k) - (\bm{\Lambda}\cdot\psi_k) f_k^n\Bigr].
+\end{equation}
+Stationarity $\nabla\mathcal{J}_{\Delta t}(\bm{\Lambda}^*) = \bm{0}$ enforces exact discrete number and four-momentum conservation to roundoff for every $\Delta t/\tau_R \in [0,\infty)$ and every boost speed $|\bm{v}| < 1$. Because $1 - \ee^{-\Delta t\,\nu_{{\rm eff},k}} \in (0, 1)$, $f_k^{n+1}$ stays strictly positive unconditionally. By convexity of $h(f) = f(\ln f - 1)$ and the zero-multiplier identity, the slice entropy $\mathcal{S}_H[f] = -\sum_k \dd^3 p_k\, h(f_k)$ obeys an exact discrete relativistic $H$-theorem, $\mathcal{S}_H[f^{n+1}] - \mathcal{S}_H[f^n] \ge D_{\rm KL}(f^n \| f_{\rm eq}^*; W^{\rm exp}) \ge 0$. At fixed light-crossing time step $\Delta t \sim \Delta x$ as $\tau_R \to 0$, $f^{n+1}$ relaxes in a single step to the exact discrete Maxwell--J\"uttner equilibrium matching conserved $3+1$ densities, recovering causal relativistic Euler dynamics with sound speed $1/\sqrt{3}$ in the massless limit.
+
+Third, in optically thick diffusive media where cell optical thickness $\kappa_{\rm cell} \equiv \Delta x/\tau_R \gg 1$, naive first-order upwind IMEX transport adds $\order(\Delta x)$ numerical viscosity that swamps physical relativistic diffusion $D = \tau_R / 3$. Integrating the kinetic equation analytically across each cell face over $[0, \Delta t]$ produces the unified gas-kinetic scheme (UGKS) interface state~\cite{Xu2010},
+\begin{align}
+  \bar{f}_{k,i+1/2} &= c_{\rm free}(z_k) f_{k,i+1/2}^{\rm up} + c_{\rm eq}(z_k) f_{{\rm eq},k,i+1/2} \nonumber \\
+  &\quad - c_{\rm grad}(z_k) v_k (\partial_x f_{{\rm eq},k})_{i+1/2},
+\end{align}
+with $z_k = \nu_k \Delta t$ and closed-form weights $c_{\rm free}(z) = (1 - \ee^{-z})/z$, $c_{\rm eq} = 1 - c_{\rm free}$, and $c_{\rm grad}(z) = \Delta t[z - 2 + (2+z)\ee^{-z}]/z^2 \ge 0$. Enforcing positivity only at the interface still allows negative cell averages at sharp vacuum fronts ($f_{k,i}^n = 0$ beside an occupied neighbor). Blending the UGKS flux $\mathcal{F}^{\rm UGKS}$ with the guaranteed-positive upwind flux $\mathcal{F}^{\rm low}$ via a conservative Zalesak and Zhang--Shu flux-corrected transport (FCT) cell-outflow budget limiter~\cite{Zalesak1979,Zhang2010,Hu2013} defines the FCT-limited UGKS interface flux,
+\begin{align}
+  \mathcal{F}_{k,i+1/2}^{\rm lim} &= \mathcal{F}_{k,i+1/2}^{\rm low} \nonumber \\
+  &\quad + \theta_{k,i+1/2}^{\rm FCT}\bigl(\mathcal{F}_{k,i+1/2}^{\rm UGKS} - \mathcal{F}_{k,i+1/2}^{\rm low}\bigr).
+\end{align}
+This unique interface flux conserves total energy to roundoff, enforces strict cell-average non-negativity $f_{k,i}^* \ge 0$ even at pure vacuum fronts, and stays identically unlimited ($\theta^{\rm FCT} = 1$) across smooth diffusive interiors.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_vlasov_thb_boltzmann.pdf}
+  \caption{Massive and null kinetics (Appendix~\ref{app:scenarios}). Top left: Kerr--Schild $|v_n|_\gamma$ (solid) and $-\dd r/\dd t$ (dashed) across $3M_0$ and $2M_0$ for null ($\varepsilon = 0$, blue) and massive ($\varepsilon = 1$, red) plunges. Top right: $2:1$ AMR THB-spline energy residual (red) and reciprocity (green) during exchange (blue) versus width jumping (orange). Bottom left: Linearized AW error (blue) versus exponential-convex-dual ($\varepsilon = 1$ red, $\varepsilon = 0$ orange) and $\Delta\mathcal{S}_H$ (green). Bottom right: Vacuum diffusion ($\kappa_{\rm cell} = 20$) for exact (dashed), FCT-UGKS (red), IMEX (orange), and interface-only UGKS (blue).}
+  \label{fig:vlasov_boltzmann}
+\end{figure*}
+
+Figure~\ref{fig:vlasov_boltzmann} confirms every component of the kinetic framework. On Kerr--Schild bound orbits and horizon plunges, GL1 and GL2 hold Liouville volume and mass-shell constraints to roundoff for both massive and null trajectories while eliminating the secular drift of RK4. On two-dimensional adaptive grids with hanging corners and on coupled spherical Einstein--Vlasov implosions with origin folding, quadratic THB-splines conserve global stress-energy integrals to roundoff, maintain strictly positive-definite metrics, and exhibit second-order Hamiltonian constraint convergence. Across ten decades of $\Delta t/\tau_R$, the exponential-convex-dual collision step eliminates the velocity-dependent four-momentum failure of linearized implicit relaxation, obeys $\Delta\mathcal{S}_H \ge D_{\rm KL} \ge 0$ for both massive and pure-radiation sectors, and converges at small $\mathrm{Kn}$ to relativistic Euler flow. At $\kappa_{\rm cell} = 20$, FCT-limited UGKS suppresses upwind diffusion error by over an order of magnitude while eliminating negative undershoots at pure vacuum fronts (Supplemental Material).
