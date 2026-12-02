@@ -73,10 +73,12 @@ def main():
     ap.add_argument("--tmax", type=float, default=1e9)
     ap.add_argument("--every", type=int, default=1)
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--suffix", default="", help="2: the members <pair>P2, <pair>M2 "
+                    "(noise_mode_scale = +2, -2) as the pair")
     a = ap.parse_args()
     tag = a.tag or a.pair.lower()
     os.makedirs(a.out, exist_ok=True)
-    model, hstar = model_of(a.runs, a.pair + "P")
+    model, hstar = model_of(a.runs, a.pair + "P" + a.suffix)
     scale = abs(model["mode_scale"])
     model["mode_scale"] = scale
     ref = t2.Reference(split=True, **model)
@@ -84,13 +86,13 @@ def main():
     pr = ref.proj
     masks = {k: (pr.n2 >= lo) & (pr.n2 <= hi) for k, (lo, hi) in SETS.items()}
     floor = ROUND/np.sqrt(nn**3)
-    dp, dm = members(a.runs, a.pair)
+    dp, dm = members(a.runs, a.pair, a.suffix)
     nd = min(len(dp), len(dm))
     d2p = d2m = None
     if a.pair2:
         dir2, name2 = a.pair2.split(":")
         d2p, d2m = members(dir2, name2, "2")
-    res = dict(pair=a.pair, cells=nn, length=length, dt=ref.dt, modes=int(ref.n.shape[0]),
+    res = dict(pair=a.pair + a.suffix, scale=scale, cells=nn, length=length, dt=ref.dt, modes=int(ref.n.shape[0]),
                hstar_planck=hstar, r10=(hstar/(2.0*np.pi))**4, floor_per_mode=floor,
                dumps=[])
     keep = {}
