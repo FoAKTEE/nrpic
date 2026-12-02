@@ -1997,3 +1997,38 @@ the remnant, the surface's distortion), not to the finder on an M/16 level ("mes
   mass of its slice equals A's, so a horizon of 0.964 on B leaves 3.6 per cent of M_ADM unaccounted
   either outside the horizon (rest mass outside: 2.6e-5 at the end of G3M16-60, g3a_read) or in the
   reading of the horizon.
+
+## 2026-12-02T05:59Z  batch 56: outcomes FM.1-FM.3, FM.5 (scan run C-20261202-055316-dc12714, closed; reader C-20261202-055741-b74fee2, fig_fm.png looked at)
+
+Fine scan (48 round spheres, 1.1-1.8 M), area mass m0 where the round-sphere mean expansion crosses
+zero: A 340 M 0.9771 (lmax 16), 1.0005 (32); B 290 M 0.9429 (16), 0.9643 (32); B 340 M 0.9767 (32).
+- FM.1 the sign and the conclusion hold, the band is missed by 1.2e-3: m0(B290) - m0(A340) = -0.0362
+  at lmax 32 (predicted -0.015 to -0.035), -0.0342 at lmax 16 (within 0.01 of the lmax-32 value:
+  holds). The refutation clause (|difference| < 0.008, "finder") is far from met: the round-sphere
+  reading, which uses no flow, puts mesh B's zero-expansion sphere 0.036 below mesh A's. As worded
+  FM.1 is REFUTED (outside the band); the reading it was to decide goes to "the slice".
+- FM.2 REFUTED as worded, its refutation clause not met: round-sphere areas at equal coordinate
+  radius differ between B and A by -0.49 per cent on average over 1.2-1.6 M, at most 0.79 per cent
+  (predicted within 0.5; refuted above 1). The 3.6 per cent in m0 is not in the areas at fixed r but
+  in where the expansion vanishes: r0 = 1.329 on B against 1.4415 on A (lmax 32).
+- FM.3 HOLDS, more closely than predicted: the converged flows end on the round zero on both meshes,
+  A 1.000644 (OA.2) against m0 1.0005, B 0.964212 (OB.7) against 0.9643: the flow is not what puts B
+  below A.
+- FM.5 HOLDS: m0(B, 340) - m0(B, 290) = +0.0124 > 0.005: B's horizon still grows from t_H + 101 to
+  t_H + 151 (A at t_H + 107 already reads 1.0005).
+Seen in panel (a), not predicted: mesh A's round-sphere expansion against area mass is a smooth
+straight line; mesh B's (290 and 340 M, both grids) is ragged on the scale of one M/16 cell, with
+wiggles of 0.02-0.05 in the mean expansion and, at lmax 16, several zero crossings. A flow cannot
+meet a 1e-5 mass rule on such an expansion field; that is the likely mechanism of the reason-6 stalls
+at lmax 8-28 on B [JUDGEMENT; FV tests the finder on a smooth M/16 horizon]. Rest mass not yet
+excised at t_H + 100: A 1254 particles (1.3e-3), B 2254 (2.3e-3) (cc.nrpic.hst); whether these, the
+excision, or noise of the field at M/16 make the roughness is not decided.
+Panel (b): m0 rises with lmax on both meshes as the flow masses did (the lmax dependence sits in
+the mean expansion of a round sphere, not in its area: A, r = 1.30 M, area 46.23 vs 46.24, mean
+expansion -0.028 vs -0.061 at lmax 16 vs 32), so the grid dependence of the horizon mass is in how
+the finder integrates the expansion; for core.
+Answer to the open question of HANDOFF item 3, as far as these runs go [JUDGEMENT]: the 0.036 by
+which mesh B reads below mesh A at lmax 32 is in the mesh-B slice at t_H + 100 (its horizon still
+growing, its expansion field rough at the cell scale), not in the finder's flow; K1b as written fails
+on B on that reading. The stalls of the flow on B are a property of the rough field; FV decides
+whether a smooth M/16 field lets the same flow converge.
