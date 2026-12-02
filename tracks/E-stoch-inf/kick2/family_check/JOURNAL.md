@@ -168,3 +168,13 @@ time - k; panel (c) of fig_terms now starts at t = 0.29). Standard-slice and h n
   (3.67e-4 of a_zeta over three seeds), 0.24 of pi - k (seed 0); one seed only (members' seed scatter 2-3 per cent).
 - P4c (reported): L0m against the shells reference: first-order zeta differs by 1.19e-2 relative, ten times my 1e-3
   expectation (the mesh mode equation with the stencil k^2 against the shells' continuum k^2).
+
+## Entry 6 (2026-12-02 09:25 PST): close of the package
+
+Deliverables: DERIVATION.md (cf95490a8, before 8.8), CHECK.md (verdicts, assumptions, gradients, level 2, carrier,
+numbers, predictor test, sentence for a note, requests), README.md, scripts/, fig/ (looked at). Failed predictions on
+record: P1b (time's seed band too narrow), P2a-P2c (the model's first order is 2.8 times low with or without the
+initial slice), P3a (factor 9.9 instead of 10), P3c, P3d (late times), P4c (expectation 1e-3, measured 1.2e-2), and the
+first level-2 run (start-up failure). Not done: the members with carrier dphi/dN and with local kick factors (not built:
+estimates only); no rerun or reimplementation of core's kf_predict.py (its JSON and docstring only); claim 18 of 8.8
+(change made while the band enters; Delta a_R = -Delta a_zeta) not read. No process of this package is running.

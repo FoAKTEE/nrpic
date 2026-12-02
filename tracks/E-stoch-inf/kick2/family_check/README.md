@@ -21,7 +21,7 @@ and the leading-order calculation `kf_predict.py` (its outputs, run core-2026120
 | `scripts/fc_read.sh` | the registered reading: fc_dn, fc_terms, fc_fig |
 | `inputs/seed2.list` | item 5: seed 2 of the members flow and time (4 runs) |
 | `inputs/test2.list` | item 4: test (h), homogeneous initial slice, absent/k/pi/flow/time (10 runs); (d) dense-dump absent pair (2 runs) |
-| `inputs/level2.list` | item 3: P1's level-2 backreaction against level 0 on the mesh mode equation (4 runs) |
+| `inputs/level2.list`, `inputs/usr_prod_l2.athinput` | item 3: P1's level-2 backreaction against level 0 on the mesh mode equation (4 runs); the deck is the G3 deck with the two keys the command line must find (`noise_mode_eq`, `noise_background_eq`) |
 | `fig/` | figures copied from the registered runs (looked at) |
 
 Borrowed (Track E's own code, written independently of core): `kick2/check/scripts/k2lib.py` (dump reader,
@@ -37,8 +37,35 @@ stencils, Ricci scalar of the code), `g3/read_pilot.py` and `g3/zeta_table.py` (
     ... --cores 4 -- env MAXJ=4 bash .../scripts/run_list.sh .../inputs/level2.list '$NRPIC_RUN_DIR'   # 12 min
     ... --cores 4 -- env PROCS=4 bash .../scripts/fc_read.sh '$NRPIC_RUN_DIR' <test2 run dir> <level2 run dir>
 
-Run ids, results and disk: `CHECK.md` and `JOURNAL.md`.
+## Runs (all registered; processors only, 0 card-hours)
+
+| run | what | wall | disk |
+|---|---|---|---|
+| E-20261202-163121-0369441 | seed 2 of flow and time, both signs (4 members, 4 cores) | 10 min | 181 MB |
+| E-20261202-164143-d7bf136 | test (h): homogeneous initial slice, absent/k/pi/flow/time pairs; (d): dense-dump absent pair (12 members, 6 cores) | 20 min | 678 MB |
+| E-20261202-170151-9b435a1 | level-2 pair, FAILED at start-up (a key the deck did not hold), on record | 0 s | 84 kB |
+| E-20261202-170230-822b879 | level-2 ablation pair: level 2 and level 0 on the mesh mode equation (4 members, 4 cores) | 10 min | 189 MB |
+| E-20261202-170244-db7c776 | first reading (without level 2), 2 cores | 5 min | 0.4 MB |
+| E-20261202-171218-f498ab7 | final reading: Delta a per member, terms, figures (4 cores) | 4 min | 0.4 MB |
+
+Total 1.05 GB under `scratch/E-stoch-inf/`; nothing superseded but the first reading (same numbers as the final one).
+
+## Results (details, verdicts and locators in CHECK.md)
+
+- The algebra of section 8.8 holds term by term (8.2-8.5, member table, flow = k + lambda (pi - k)).
+- The selection "up to the slicing" holds only once the noise carrier (Pi) and background noise coefficients (level
+  0) are also fixed; P1 prints another carrier and runs with local coefficients (level 2), which moves a_zeta by
+  +4.43e-3 of itself on the 32^3 deck, 12 times the {k, time} separation (3.67e-4).
+- pi and flow come from no slicing (no d_t I_R term); pi is "the noise carried by K".
+- Own reader reproduces core's delta-N table to every digit; a third seed gives flow -6.536e-5 +- 0.095e-5,
+  time - k +2.477e-6 +- 0.044e-6.
+- The predictor's factor 2.3-2.5 (pi), 1.6 (flow) is not the initial slice: without it the first-order variance and
+  Delta a move by 0.2 and 5 per cent.
+- At sigma = 1 the dropped gradient terms are 11-16 per cent (Laplacian) and 11-90 per cent (3-curvature) of the kept
+  ones while the band is kicked.
+- Blocking for stating the selection argument in a note: the wording only (CHECK.md section 0 and 8).
 
 ## Requests
 
-See `CHECK.md`, section 9.
+See `CHECK.md`, section 9 (to core through Track E's lead: five text corrections of 8.8, two optional members; to
+Track E's lead: the sentence of section 8 with its conditions; to the orchestrator: none).
