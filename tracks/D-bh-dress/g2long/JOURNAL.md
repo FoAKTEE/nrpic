@@ -1018,3 +1018,19 @@ outside the regime; mesh of the null test, two members and no order (ruling 0041
 face distances (boundary_gauge D-20261124-131657-89cd963); gauge, plain 1+log only (the relaxed lapse
 cannot serve, OPEN.md section 2). Every horizon number made without the diagnostics, rechecked by the
 signature (entries 24, 26).
+
+## Entry 28 (2026-12-02 01:40 PST, lead of batch 60, before the test): continue_chain.sh passes the retention of restart files on (decision 0070 item 3)
+
+Change: `tools/continue_chain.sh` drops KEEP_RST, KEEP_RST_LIST and MAX_TERM_IN_A_ROW of the caller's environment,
+sources chain/config.sh, and passes KEEP_RST and KEEP_RST_LIST to scripts/submit_chain.sh only when config.sh holds
+them (and MAX_TERM_IN_A_ROW always, from config.sh or 20); the script is started under `env -u KEEP_RST -u
+KEEP_RST_LIST` so that nothing of the caller reaches it. Without this, a chain started with retention and continued by
+the wrapper would have its config.sh rewritten without KEEP_RST and keep every file from then on (0070 item 3).
+Test `tools/test_continue_keep.sh` (dry run, two fake chains of the year 2099, fixtures removed by literal paths,
+submits nothing). Prediction: all eleven checks PASS (A: KEEP_RST=3 and config.sh's list passed, the caller's 7 and
+list dropped, env -u present, MAX_TERM_IN_A_ROW passed; B: no KEEP_RST value passed, env -u present, "retention:
+none"). Refuted by any FAIL.
+Outcome (01:43 PST): ALL PASS, 11 of 11; both dry runs exit 0; the would-run line of A ends `... MAX_TERM_IN_A_ROW=20
+KEEP_RST=3 KEEP_RST_LIST=g3x.00004.rst\ g3x.00009.rst scripts/submit_chain.sh ...`, that of B carries no KEEP_RST value;
+fixtures removed. Prediction held. Not tested here: a real submission (no chain of this owner is cut now); GNU env
+applies `-u` before the assignments that follow it [BACKGROUND: coreutils env].

@@ -10,7 +10,9 @@
 # It submits AT MOST ONE Slurm job: scripts/submit_chain.sh <run dir> <deck> <EXTRA_ARGS> on
 # the run's own directory scratch/D-bh-dress/<run_id>/, with the settings of its
 # chain/config.sh: JOB_NAME = run id (so the queue knows the chain's jobs), PROC_NAME,
-# MAX_SEGMENTS, EXTRA_ARGS (restart cadence output2/dt), ATHENA_WALL, SLURM_TIME and the
+# MAX_SEGMENTS, EXTRA_ARGS (restart cadence output2/dt), ATHENA_WALL, SLURM_TIME,
+# MAX_TERM_IN_A_ROW, the retention of restart files KEEP_RST and KEEP_RST_LIST when config.sh
+# holds them (decision 0070 item 3; values in the caller's environment are ignored), and the
 # same executable (EXE_SRC, byte-compared with chain/athena). The chain resumes from the
 # newest restart file in <run dir>/rst/, or starts at t = 0 when it has none (a run that
 # was cancelled before its first segment). The run id, manifest, predictions and card-hour
@@ -69,9 +71,19 @@ mstatus=${mf[0]:-}; mlauncher=${mf[1]:-}; mrun=${mf[2]:-}; deck=${mf[3]:-}
 case $mstatus in completed|failed|stopped) die "$run is already closed ($mstatus) in the run tool";; esac
 [[ -n $deck && -f $deck ]] || die "deck '$deck' of the manifest's command not found"
 
-# the chain's own settings (written by scripts/submit_chain.sh at its first start)
+# the chain's own settings (written by scripts/submit_chain.sh at its first start).
+# Retention of restart files (decisions 0067 item 3, 0070 item 3): scripts/submit_chain.sh rewrites
+# config.sh from its environment, so KEEP_RST and KEEP_RST_LIST are passed on from config.sh, and only
+# from there: values in the caller's environment are dropped first (a chain started without retention
+# stays without it; one started with it keeps it).
+unset KEEP_RST KEEP_RST_LIST MAX_TERM_IN_A_ROW
 # shellcheck source=/dev/null
 source "$C/config.sh" || die "cannot read $C/config.sh"
+keep=()
+if [[ -n ${KEEP_RST:-} ]]; then
+  [[ $KEEP_RST =~ ^[0-9]+$ ]] || die "KEEP_RST='$KEEP_RST' in config.sh is not a whole number"
+  keep=("KEEP_RST=$KEEP_RST" "KEEP_RST_LIST=${KEEP_RST_LIST:-}")
+fi
 [[ ${JOB_NAME:-} == "$run" ]] || die "JOB_NAME in config.sh is '${JOB_NAME:-}', not the run id"
 [[ -n ${PROC_NAME:-} ]] || die "no PROC_NAME in config.sh"
 chain_script=$WT/scripts/submit_chain.sh
@@ -100,9 +112,15 @@ from=${rst:-none (starts from t = 0 with the deck)}
 
 echo "run $run: chain STATUS $st, segments used $seg of $ms, newest restart: $from"
 echo "  exe $EXE_SRC (sha256 ${exe_sha:0:12}) as $PROC_NAME; deck $deck; extra args: ${EXTRA_ARGS[*]}"
-cmdline=(env "PROC_NAME=$PROC_NAME" "JOB_NAME=$JOB_NAME" "MAX_SEGMENTS=$ms" "ATHENA_EXE=$EXE_SRC"
-         "ATHENA_WALL=$ATHENA_WALL" "SLURM_TIME=$SLURM_TIME" "CPUS=$CPUS" "PARTITION=$PARTITION"
-         "SLURM_EXTRA=$SLURM_EXTRA" "CHECK_CMD=$CHECK_CMD" "MAX_OUTSIDE_KILLS=${MAX_OUTSIDE_KILLS:-2}"
+if (( ${#keep[@]} )); then
+  echo "  retention from config.sh: KEEP_RST=$KEEP_RST KEEP_RST_LIST='${KEEP_RST_LIST:-}'"
+else
+  echo "  retention: none in config.sh (every restart file kept)"
+fi
+cmdline=(env -u KEEP_RST -u KEEP_RST_LIST "PROC_NAME=$PROC_NAME" "JOB_NAME=$JOB_NAME" "MAX_SEGMENTS=$ms"
+         "ATHENA_EXE=$EXE_SRC" "ATHENA_WALL=$ATHENA_WALL" "SLURM_TIME=$SLURM_TIME" "CPUS=$CPUS"
+         "PARTITION=$PARTITION" "SLURM_EXTRA=$SLURM_EXTRA" "CHECK_CMD=$CHECK_CMD"
+         "MAX_OUTSIDE_KILLS=${MAX_OUTSIDE_KILLS:-2}" "MAX_TERM_IN_A_ROW=${MAX_TERM_IN_A_ROW:-20}" "${keep[@]}"
          "$chain_script" "$RUNDIR" "$deck" "${EXTRA_ARGS[@]}")
 if (( dry )); then
   printf '  dry run, would run:'; printf ' %q' "${cmdline[@]}"; echo

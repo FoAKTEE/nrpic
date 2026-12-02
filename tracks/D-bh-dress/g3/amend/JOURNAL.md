@@ -497,3 +497,32 @@ grids, processors (v0.10 threaded build), every search found, exit 0:
   bins themselves were not re-searched]. Core's numbers on V-1L (outbox 2026-12-01 13:22Z, run core-20261201-125949-0be431b)
   agree in sign and size.
 - PR1 at G-12u HELD (entry 16: 4.3e-7). PR1 for the vacuum HELD (6.4e-9, 6.1e-9, 6.8e-9 against FP's tight values).
+
+## Entry 18 (2026-12-02 01:30 PST, lead of batch 60, before the read of G-8-e1): q0128 ended; the reader; predictions added for the comparison with the other two legs
+
+State, seen before writing this (no output of G-8-e1 read): q0128 `done`; chain/STATUS DONE; three segments, jobs 5999
+(50:06, to 153.75 M), 6008 (50:07, to 306.31 M), 6017 (31:24, tlim 400 M) by sacct and chain/events.log, so 2.19
+card-hours [VERIFIED from sacct elapsed]; run D-20261201-134058-85c7b81 (50 GB) is being closed by `nrpic-run finish`.
+Two corrections to entry 14 before the read: (a) the deck's header line says "core-v0.9"; the run used
+`.work/build_gpu_v10/src/athena` (manifest `code.exe`, `core_tag` core-v0.10); K4 (entry 15) makes v0.8 = v0.10 on this
+deck, so nothing changes, but the header is stale and stays (the deck is an input with a checksum). (b) entry 14's
+reason "shift damping changes the coordinates, not the slicing" is not exact: the deck has `lapse_advect = 1.0`, so
+the 1+log lapse is advected by the shift and a different shift changes the slicing too. The prediction is kept as
+written; only its stated reason was too strong.
+
+Reader: `g3/amend/tools/gauge_read.py` (written now; legs_read.py's `read_member` and `pair` per member, members G-8,
+G-8-e1, G-12u, G-8-4N, the same vacuum-offset probes D-20261201-125406-d4a8a2d), one registered processor run, one
+figure `gauge_read.png`. Entry 14's predictions stand unchanged (400 M within the cap 3.5; cost in [1.9, 3.0]; every
+dust removal by reason 3, none by 2 after the first 2 M of a segment, none by 5, no badmetric.txt, no guard stop;
+>= 99 % found after 2 M; t = 0 found at 0.9915146861; G3-E1 bin-median half: |e-bar_8 - e-bar_8e1| <= 3e-4 in every
+50 M window of tau_rem from 50 M, expected <= 1.5e-4). Added now, the comparison with the legs measured in entry 16:
+- P-E1b: in every window after 100 M the gauge difference |e-bar_8 - e-bar_8e1| is below a third of the mesh difference
+  |e-bar_8 - e-bar_12| of the same window (1.1e-3 to 1.7e-3, so below 3.7e-4 to 5.6e-4). Refuted if any window is not.
+- P-E1c: the rms of M_AH(G-8) - M_AH(G-8-e1) at common search times in 50 M windows of t lies at or below the particle
+  leg's rms (G-8 minus G-8-4N, 1.6e-4 rising to 6.6e-4) in at least six of the eight windows [JUDGEMENT: both contain
+  the scatter of one card run against another; the particle leg adds a systematic of N]. Refuted if it lies above in
+  three or more.
+- P-E1d: the growth difference after the 20-40 M mean (the form of G3-G3, as D_8,12 = -2.7e-4 +- 2.7e-4 in entry 16)
+  has |mean| <= 2.7e-4 over 100-400 M. Refuted if larger.
+- G3-G1 holds at G-8-e1 (every 10 M bin within +-0.5 %; bins in [+0.15, +0.30] % as G-8's +0.17..+0.25 %).
+The lead half of G3-E1 is not read (A2's per-particle reader is not run).
