@@ -405,3 +405,74 @@ three-point and five-point differences then agree within 2e-3 of their rms (they
 1.7e-2 now; a factor 16 for the three-point error), and the code's rms is within 2e-3 of
 the five-point one. Refuted (the derivative of the code is off by a per cent) if the ratio
 stays outside 1 +- 5e-3 while the two differences agree to 2e-3.
+
+## Entry 5 (07:00 PST): OUTCOMES of the member tests; U1b; the card check written before it runs
+
+Runs: members core-20261202-143755-7f102e0 (35 cases, 3 cores, 16 min), reading
+core-20261202-145435-eda3476 (figure `analysis/kick_family/fig/fig_kf_members.png`, looked
+at: the four members lie on one curve in even M_a and even H, the run without the option
+stays an order above; the changes of the second-order scalars against k are lines well
+apart; first-order changes at 1e-8, the transverse-traceless change is one curve for all
+three members), constraints and U1 core-20261202-145549-d16bdbc, U1b
+core-20261202-145707-d49ebac.
+
+| Prediction | Outcome | Verdict |
+|---|---|---|
+| R1 regression | 75 of 75 identical with `.work/build_cpu_v12` (core-20261202-143746-4c5ce3a) | held |
+| B1 bytes of the existing member | B_true_P against B_old_P (executable of core/kick-order2): 13 of 13 dumps with every field identical, 26 of 26 mode files; B_k_P against B_true_P the same | held |
+| B2 restart | RB against RA: 2 of 2 dumps and 4 of 4 mode files identical for pi, flow, time | held |
+| B3 MeshBlocks | M8 against RA: pi, flow 5 of 5 dumps identical; time 1 of 5 identical, largest difference of any field 2.1e-13 (bound 1e-11) | held (the box means of `time` are sums in another order, as predicted) |
+| C1(a) even M_a without box mean | the four members agree to four digits at every dump (t = 0.54: 2.992e-12, 2.991e-12, 2.992e-12, 2.992e-12 for k, pi, flow, time; 1.03: 5.988e-13, 5.987e-13, 5.988e-13, 5.988e-13); against the pair without the option 0.219 at t = 0.54, 0.029 at t = 1.03 | held |
+| C1(b) box mean of the even M_a | the same to five digits in the four members and without the option (-1.3135e-12 at t = 0.54, -1.9781e-12 at t = 1.23) | held |
+| C1(c) even H without mean | the four members agree to four digits (1.455e-12 at t = 0.54, 5.59e-13 at 1.03; without the option 1.67e-11, 1.20e-11) | held |
+| C1(d) scalar pairs against the source-free propagation of the slice residual | pi, flow, time: rms ratio 0.9934 to 1.0000 and correlation 0.9935 to 1.0000 at the fourteen times 0 <= t <= 1.26 | held |
+| C1(e) tensor sector, pi | t = 0.54: correlation 0.9985, ratio 0.9986; t = 1.03: 0.9849, 0.9854 (later the known excess of the mesh: 0.31 at 1.52) | held |
+| C2 first order | odd parts against k at 0.15 <= t <= 1.23: gt_xy at most 2.8e-10, phi 4.3e-9 (pi), 8.3e-10 (flow), 1.2e-10 (time); K at most 1.0e-8, chi 2.3e-9; **Pi of member pi 1.3e-8 to 2.2e-8** (flow 2.1e-9, time 7.7e-10; the pair without the option against k: 7.5e-10) | held for phi, gt_xy, K, chi; failed as written for Pi of pi (bound 1e-8): the odd part of Pi changes at third order, a second-order kick of Pi times a first-order field, largest in the member that puts everything into Pi |
+| C3 transverse-traceless second order | TT part of the difference of the even gt_ij over the TT part of the even gt_ij: 1.6e-3 at t = 0.15, 9.5e-4 at 0.25, falling to 2.4e-4 at 1.23, the same three digits for pi, flow, time and for the pair without the option; in absolute terms 2.9e-16 to 5.6e-16 (rounding of gt_ij = 1); the whole difference is 100 to 13600 times its TT part | failed as written at the first dump (1.6e-3 against 1e-3, on a TT part of 1.8e-13); held from t = 0.25; the refutation (a TT change beyond rounding) not met |
+| C4 pi | even K 0.73 to 3.96 of k's (2.85 at t = 0.93); even phi 29 to 91 times k's; even Pi 6 to 104 times | held (the size of phi and Pi far above the bound: member k has almost no second-order phi) |
+| C4 time | even K 0.04 to 0.31, chi 0.05 to 0.37, below pi's at every dump; **even phi 31 falling to 1.8 times k's** (5.8 at t = 0.93) | K, chi held; phi failed as written (bound 1): k's even phi is 1e-14 to 4e-13, any kick of Pi dwarfs it |
+| C4 flow | even K 0.064 of pi's change at every dump (0.0581/0.9095 to 0.2529/3.955), phi 0.063 to 0.065, Pi 0.055 to 0.065 | held: the value is lambda = d/(d + 3) = 0.063 of this deck, so flow = k + lambda (pi - k) at second order while lambda is constant |
+| C4 tensor sector | T_time equals T_true in every printed digit; T_pi: even K 1.10 times k's at t = 0.54, 3.3 at 1.03, 4.4 at 2.01; even Pi 5.7e-12 against 1.3e-14 | time held; **pi's even K failed** (predicted below 0.3 of k's): with the constraint kept, K follows the changed momentum through the evolution; it is small only when the constraint is violated (option absent) |
+| C5 box means against the pair without the option | mean Pi: k -6e-14, pi -2.1e-11 (330 times), flow -1.3e-12, time -2.1e-12 at t = 0.15 falling to -1.4e-13 (the total time derivative); mean K: k -5.0e-12 from t = 0.34 on, **pi -0.9e-12 at t = 0.34 growing to -2.5e-11 at 1.23** | mean Pi held; mean K failed as written (pi's is smaller only before t = 0.6: the changed mean momentum then drives the mean expansion rate) |
+| U1b | at a quarter of the step the code's rms of d(sPi)/dt over the five-point difference is 1.000046; three-point 1.0043 (the two differences differ by 4.3e-3) | the deciding clause held (bound 2e-3); the clause on the two differences (2e-3) failed as written (4.3e-3) |
+
+Failed as written, in one list: U1 (step of the dumps too coarse; U1b decides); C2 for the
+odd Pi of member pi (2.2e-8 against 1e-8; third order); C3 at the first dump; C4 for the
+even phi of time (above 1); C4 for the even K of pi in the tensor sector; C5 for the mean
+K of pi; U1b's clause on the two differences.
+
+Not predicted and worth keeping: (i) flow is lambda of the way from k to pi, lambda = 0.063
+to three digits in three fields; (ii) the second-order K of a member that kicks only Pi is
+not small: the Hamiltonian constraint slaves K to the matter during the evolution exactly
+as (S1) of entry 1 says it does at the kick. What distinguishes the members is therefore
+the second-order field momentum alone, f; every other second-order scalar follows from it.
+
+During this entry I found that the card build I believed stopped at 06:29 (kill of the
+script and of `cmake --build` by process id) had gone on with six compile jobs and ended at
+06:38 with the final source (object of the new file 06:37, source 06:32). From 06:37:46 to
+06:38 it overlapped the regression's two cores: the session was above its six cores for
+under a minute. The executable is the final source's; nothing was rebuilt.
+
+Executables copied to `scratch/core/exe/core_kick-family/` (athena_cpu sha256 9c39109e...,
+the one every run above used; athena_gpu 1604471c..., run in no test yet; COMMIT fc7b10ea8).
+
+### Card check (ONE queue entry, priority 2), written before it is entered
+
+Why: Track E's 128-cell paired set (decision 0074 item 2(b)) can only bracket the family on
+cards if the members run there. List `analysis/kick_family/card.list`: C_<m>_P, C_<m>_M for
+m = pi, flow, time (the processor pairs B_<m>_P, B_<m>_M: 32^3, both sectors, t = 1.26, 13
+dumps each), 0.25 card-hours requested, a few card-minutes expected, about 0.55 GB. Reader
+`kf_card.py`: the clauses K1 to K5 of the card check of the existing member exactly as
+restated in entry 22 of JOURNAL-kick-order2.md (K1 first-order fields phi, gt_xy within
+three times the larger of two processor rounding realisations; K2 the M_a field, median and
+largest; K3 the records; K4 the option's effect on the even M_a without box mean; K5 finite
+to tlim), member by member, with the realisations B_<m>_{P,M}{u,d} (step times 1 +- 1e-12,
+run core-20261202-145912-f78b2e5, running now) and N_P, N_M of core-20261202-143755-7f102e0.
+Prediction: all five clauses hold for pi and flow. For time I expect K2 and K4 to be the
+ones at risk: its box means (`MeshMeans`, a reduction whose order the card changes) enter
+dN, so the card's f differs from the processor's at rounding (2e-13 between one and eight
+MeshBlocks, B3), which is the size the step realisations also produce; if the card's
+difference of M_a exceeds three times the realisations', clause K2 fails as written and the
+member time is held, not the others. The second-order kick of Pi is added to the right-hand
+side of Pi inside a reduction kernel on the card (a parallel_reduce that also writes): if
+that were unsafe, K5 or K1 would fail grossly (not at rounding).
