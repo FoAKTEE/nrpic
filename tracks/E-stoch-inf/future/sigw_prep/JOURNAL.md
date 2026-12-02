@@ -99,3 +99,37 @@ eta_II)/2) tanh_end). Large NG: joins at 0 (0 -> 8), Delta N (8 -> -5), Delta N 
 - P6 (table spacing): halving the node spacing moves the peak by less than 1e-4 (relative). Refuted above 1e-3.
 - P7 (join width, not in P): halving and doubling dN_j at fixed Delta N and D moves the peak by less than a factor 2
   each way. Refuted above a factor 3.
+
+## Entry 2 (2026-12-02 10:35 PST): a change of the normalisation before the registered run; predictions for the code runs
+
+- A debugging pass of `scripts/reconstruct.py` (Case I only, unregistered, `scratch/E-stoch-inf/tmp/sigw_smoke/`;
+  NOT a result, nothing below quotes it as one) found no root of P_max(D) = 1e-3 in [0.5, 80]: the peak at the row's
+  Delta N rises as D falls and turns over at D ~ 2, about one per cent below 1e-3. P3 as written is judged on the
+  registered run. Reading [JUDGEMENT]: U's anchor values are the initial data of its lattice, which starts at N = -2
+  (U:L480, "the background inflaton value and its velocity are initialized to the homogeneous solution before the USR
+  phase", U:L455); so I put the anchor at N_CMB = N* = -2 (D = 2) and rescale V by the per-cent factor that puts the
+  tree-level peak at exactly 1e-3. The deck's phi0, pi0 are then the published anchor (3.5, -0.11) in code units.
+  The large-NG model (no anchor printed, kb post 20261202T181517Z item 2) takes the same anchor and rule.
+- The kb post (origin/kb/main tracks/kb/outbox/20261202T181517Z) arrived at 10:15: joins dN = 0.5 for both joins of
+  the mild models (U:L178, as adopted in entry 1), the large-NG widths NOT printed; box 512^3, 0.22-45 k_ref, N = -2
+  to 5; delta N to a fixed phi_ref on the SR branch from (phi, phi') at N = 5; all modes up to the cube corner in
+  the initial state, no window. Nothing in it changes entry 1.
+- P7 is re-stated more usefully for the large-NG model, where the width is not printed: the peak at w = 0.25 and 1.0
+  is reported with the factor, and P7's "factor 2" judged as written.
+
+Predictions for the processor runs (32^3, release `.work/build_cpu_v12`, Courant 0.25, before they run):
+- B1 (homogeneous runs, noise_mode_scale = 0): eta = 3 + V'(phi)/(H Pi) from the run's box means (sf.hst) follows the
+  input eta(N) within 1e-3 outside the joins and within 1e-2 at the end-of-USR join (RK4 at dt ~ 0.03 e-folds across a
+  join of width 0.5). Refuted above 3e-2 anywhere.
+- B2 (same deck, release against `scratch/core/exe/core_defects/athena_cpu`): with V - V0 tabulated the release's
+  rounding of V' is eps |V - V0|/h ~ 1e-18/7e-6 ~ 1e-13, so <Pi> agrees to 1e-8 relative or better (USR lowers Pi
+  by 1e-3 to 1e-4, raising the relative size). Refuted above 1e-5.
+- Q1 (sign pairs, first order against the realisation's own linear field, `read_pairs.py`): paired ratio within 3e-2
+  of 1 for |n| <= 4 (kh <= 0.79) at every dump after t = 0, both models and both forms; within 0.15 for |n|^2 <=
+  nmax2/4; the top shells (kh up to 2.9) not predicted (sixth-order stencil error of k^2 is per cent there and the
+  spectrum is steep, k^4 to k^-10). Refuted: |n| <= 4 off by more than 5e-2.
+- Q2 (constraints): <|H|/[H]> and <|M|/[M]> stay below 5e-2 in every member, no guard stop. Refuted: a ratio above 0.1
+  or a stop.
+- Q3 (even TT part): finite at every dump; above the TT power of the odd part (first order has no TT part but the
+  stencil leak) by a factor 10 on the lower half of the shells at the last dump. Its size is not judged (no
+  reference yet).
