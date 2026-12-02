@@ -4736,3 +4736,22 @@ The clerk's `.work/build_cpu_v12/src/athena` (c5445df4) writes the bytes of core
   path difference running into that floor while the perturbation of At_ij decays (rms 2.7e-7 at
   t = 0.5 to 3.8e-9 at t = 3.4, so a fixed floor of 3e-16 grows to 7e-8 of it). The two paths are
   the same integrator to rounding; there is no second-order term in either.
+
+### Outcome P-h7 (10:02Z), run core-20261202-092550-28f41f3 (still running its last cycles at this entry)
+
+**P-h7 HOLDS for the count, FAILS as written for the cycle.** The column nmb of
+`os.nrpic.hst`: 288 at t = 0, 344 at cycle 9 (t = 0.643), 400 at cycle 17 (t = 0.927), **1632 at
+cycle 25** (t = 1.069), and 1632 to cycle 33 (the last row read): the corrected model's sequence
+exactly (`blocks_model2.json` in the same run). The cycle I predicted (20, t = 0.98) was wrong:
+regrids fall every 8 cycles from cycle 9 (refinement_interval 8), and the card log's "cycle=20"
+was its last progress line before the fatal regrid, not the regrid's cycle. The first model's
+624 is refuted by the processor as by the card. Cost on processors: about 25 s per cycle at
+1632 blocks on 4 threads of the v0.9 threaded build at a load near 90.
+
+### Prediction C2-OS4 amended before queueing (10:02Z)
+
+The block limit of the card line is raised from 1800 to 2000 (about 66 GB at 33 MiB per allowed
+block, measured 66,043 MiB at 2000 in JOURNAL-cosmo-amr.md), so that a later Loehner refinement
+of a few dozen blocks cannot stop the run again; list `analysis/c2_os/c2_os4.list` (committed).
+C2f and C2g' as written at 09:25Z (at most 1700 blocks used, at most 0.75 card-hours, a horizon
+before 25 M, exit 0).
