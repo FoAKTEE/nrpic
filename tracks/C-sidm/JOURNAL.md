@@ -2445,3 +2445,56 @@ on G3A-60 seed 1 at 340 M (core-20261202-100149-059158f) that the round-sphere z
   toward 0 as the matter falls in, m_out(10) likewise, both 0 at 330 M (one particle left).
   Refuted: M_psi(100) or M_psi(200) departing from 1 by more than 2e-3 at any sample (then the record
   cannot stand in for the ADM mass at those radii on these slices), or m_out not monotone.
+
+## 2026-12-02T12:50Z  batch 63: outcomes OF60S3 (two hold, one refuted) and MR (MR.0 holds, MR.1 and MR.2 refuted as worded)
+
+Run C-20261202-123238-6ec5877 (mr63.sh, six cores, closed: 86 outputs, 14.5 GB, of which 12 restart
+files written at the cases' ends), reader C-20261202-124746-a7801f4 (mr_read.py); fig_mr.png looked at
+((a) record and shells on top of each other at t = 0 and apart at 330 M; (b) the gauge pulse crossing
+r = 25 near 240 M and r = 50 near 260 M; (c) m_out falling monotonically; (d) ntheta 65 alone, 6e-3
+above the others). Core's record (branch core/tracks-acf, serial build) continues the core-v0.10 card
+restart files of q0135 without complaint (the new keys "added on restart", one line each).
+- OF60S3.1 HOLDS: case a at 330 M: area mass 1.000315245309 against the in-run 1.000315246184
+  (8.8e-10).
+- OF60S3.2 HOLDS: g32 (ntheta 33, lmax 32, scan, trapped_tol 0.05): found, reason 0, 107 iterations,
+  the same area mass as case a (1.0003152453), column 16 (rms(H) m) = 0.0455, 14 trapped round
+  spheres in the scan, start radius 1.432.
+- OF60S3.3 REFUTED: g32n65 (ntheta 65, lmax 32): not found, reason 7 ("mass rule met, surface not
+  trapped to trapped_tol"), 400 iterations, column 16 = 0.0734, area mass 1.006594, mean radius 1.451
+  against 1.431: |m(65) - m(33)| = 6.28e-3 (bound 2e-3); it lies 5.8e-3 above my shell M_psi(200) at
+  330 M (1.00083) and 6.6e-3 above the record's M_adm(200)/(1 + 1/400)^3 = 1.00004. Core's round-sphere
+  numbers on seed 1 (1.0005 to 1.0070 from 33 to 65 points) are reproduced on seed 3 by the flow's
+  surface. My refutation clause said "every G3 mass is then quoted at ntheta 65"; I do not apply it as
+  written [JUDGEMENT]: the ntheta-65 surface is not trapped to 0.05 and its area mass exceeds the ADM
+  mass of the slice, which an apparent horizon cannot (Penrose inequality), so it is not a horizon
+  mass. What the track does instead: a horizon mass of this family is quoted as "1.0003 (ntheta 33,
+  lmax 32, trapped to 0.046) and 1.0066 (ntheta 65, not trapped to 0.05)" beside the ADM mass of the
+  slice, as decision 0072 item 3 asks, and enters no G3 number (scope 0b, 0d).
+- MR.0 HOLDS (t = M/32, the table's slice): record M_psi = 1 - 1.4e-8 at r = 25, 50, 100, 200 (bound
+  1e-6); M_adm = (1 + 1/2r)^3 within 1.5e-8; m_out = 0 at r >= 25, 0.0398 at r = 10, 0.248 at r = 5.
+  My shells: M_psi 1 within 1e-11 (so record minus shells -1.4e-8 to -1.5e-8, bound 3e-4); my flux
+  shells read 2.7e-4 (r = 200) to 7.8e-4 (r = 25) above the record, the bias of the shell average of
+  the 1/r^3 tail that the self-test shows; it is that estimator, through its M_inf of 1.00016, that
+  read "1 to 2e-4 off" in batch 46 (AD.1), not the conformal-factor one.
+- MR.1 REFUTED as worded: at 330 M record minus shells in M_psi is +2.07e-3 at r = 100 and +3.76e-3
+  at r = 200 (bound 2e-3); -0.127 at 25 and +9.1e-3 at 50 (gauge, as predicted for 25). The two are
+  different integrals of psi (flux against monopole), equal only for psi = 1 + M/2r; on this slice
+  psi is not of that form even at 200 M. The record's M_adm(200) = 1.00756 (predicted 1.0075 +- 0.002:
+  holds), within 4e-5 of (1 + 1/400)^3; my flux shell 1.00783 (the same 2.7e-4 bias as at t = 0).
+- MR.2 REFUTED as worded: record M_psi at r = 100: 1.00078, 1.0012, 1.0012, 1.0017, 1.0032, 1.0025 at
+  200, 220, 230, 240, 260, 330 M; at r = 200: 0.99863, 1.0009, 0.99996, 1.0004, 1.0003, 1.0046: both
+  leave the 2e-3 band (by 260 M at 100, by 330 M at 200). The timing part held: the pulse crosses
+  r = 25 near 240 M (+1.1e-2) and r = 50 near 260 M (+4.5e-2), within "up to 5e-2". m_out falls
+  monotonically: r = 5: 0.248, 0.163, 0.117, 0.088, 0.062, 0.027, 4.7e-4; r = 10: 0.040 to 0 by 330 M.
+  The record's M_adm(200) over the same samples: 1.00752 (t = 0), 1.00622, 1.00816, 1.00731, 1.00746,
+  1.00747, 1.00756: it departs from (1 + 1/400)^3 by -1.3e-3 at 200 M and +6.4e-4 at 220 M (a pulse
+  passing r = 200; the Gamma-driver shift mode moves at about 1, so its front from t = 0 reaches 200 M
+  near t = 200 [JUDGEMENT, not tested]) and stays within 1.1e-4 of it from 230 to 330 M.
+Reading for scope review item S9 (B1(c), the drift of the system's energy) [JUDGEMENT]: at finite
+radius on these slices M_psi is not a usable energy (it drifts by 5e-3 at 200 M with no physical
+cause: no radiation of that size in a spherical collapse), while M_adm(200) / (1 + M/400)^3 holds to
+1e-4 outside the passage of a gauge front. B1(c) can therefore be evaluated from the record as the
+difference, collisional minus collisionless twin, of M_adm at r = 200 sampled every 1 M, with the
+windows of a gauge front's passage (near t = r) left out; whether M_adm at 200 M holds the mass through
+a collapse with a known answer is what core's Oppenheimer-Snyder entry with the record (decision
+0073 item 3) must show first. Request to core in outbox (this session).
