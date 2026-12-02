@@ -70,10 +70,29 @@ Second order (the new question). By the chi -> -chi symmetry of this deck (V_2 e
 term in the metric kicks or in the slice's Psi) the runs at spectator scale +s and -s are bitwise mirror images: the
 odd part of zeta is exactly zero at every dump (32^3, scale 1) [VERIFIED]. The whole spectator effect on the curvature
 perturbation is therefore the even part zeta(s) - zeta(0), quadratic in s. At s = 1 it is 2.0e-8 of rms zeta, near the
-rounding floor of zeta (phi = -2.67 with H/Pi = 34), and its scale-2 test fails (ratio 3.27 for 4): not usable. The
-measurement at s = 100 and 200 (list C32) is in JOURNAL entry 6 and in the table below once read.
+rounding floor of zeta (phi = -2.67 with H/Pi = 34), and its scale-2 test fails (ratio 3.27 for 4). The measurement
+is therefore made at spectator scales 100 and 200 (list C32, E-20261202-100956-86439a9; analysis
+E-20261202-102117-7896b9e, `fig_pair_32s100`; fit E-20261202-102244-8baca5d), every number per unit s^2:
 
-(Second-order results: see "Part 1, second order" below, filled from entry 6.)
+| Quantity (32^3, t = 5.5, N = 5.4; first-order kick, decision 0069) | Number |
+|---|---|
+| scale test even(200)/even(100) | 4.0000 at every dump (three-term model leaves 4e-5 to 4e-4) |
+| rms of the spectator's even part of zeta at scale 1 | 3.28e-13, i.e. 1.8e-8 of rms zeta (1.82e-5) |
+| the s = 1 sign pair against it | correlation 0.996 on |n| <= 4, 0.46 on 12-16: right on long wavelengths, rounding near the grid scale |
+| separate-universe estimate int dN delta rho_chi / rho_b (E1), per cell | rms 1.48e-12 (4.5 times larger) and anticorrelated: corr -0.55 (cells) |
+| correlation with the kinetic part E2 / the gradient part G = E1 - E2, band |n| <= 4 | -0.60 / +0.55 |
+| two-variable fit even = a E2 + b G, band |n| <= 4 (all cells) | a = -0.107 (-0.139), b = +0.425 (+0.440), R^2 = 0.65 (0.67) |
+| odd part in s (mixed phi-chi terms) | exactly zero (bitwise mirror runs at s = +-1): the chi -> -chi symmetry |
+| mesh leg | not on processors (the 64^3 scale-100 run costs 82 min of a core); card entry C3 (64^3 and 128^3) |
+
+Reading [JUDGEMENT]: the spectator moves the curvature perturbation at exactly second order, by about 2e-8 of it at
+paper B's amplitude, i.e. far below anything observable; the energy-density (separate-universe, slow-roll delta N)
+estimate is wrong in sign and 4.5 times too large. The code's Z4c form makes d_t K = alpha [R + K^2 + 4 pi (S - 3E)]
+(`athenak/src/z4c/z4c_calcrhs.cpp` L629-655), in which a massless field's kinetic energy cancels and its gradient
+energy adds expansion; the fitted +0.42 on the gradient part is of that sign and size, the -0.11 on the kinetic part has
+no account here. The first-order kick adds the spectator's energy without a Khat kick, so the second-order Hamiltonian
+constraint is violated by that energy; a kick completed at second order (decision 0069) would act on exactly this
+number, so it is the first-order formalism's answer, not the physical one.
 
 ### Part 2: two fields with a turn (TQ, the double-quadratic deck M4 of mf_check)
 
