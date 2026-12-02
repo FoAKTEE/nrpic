@@ -44,7 +44,8 @@ Start with:
 - Scripts: `longruns/scripts/make_decks_g3d.py` (--only-b52), `continue_chain.sh` and `seq/qitem.sh`
   (retention passed on), `wrapper_drytest.sh`, `of56b.sh`.
 - Runs: dry test C-20261202-092457-ef73e7d; reader C-20261202-093943-a7d61a7; offline 370 M
-  C-20261202-094001-9a8f1af; disk C-20261202-094102-2339b69, -094114-cdcc86a; close of q0132
+  C-20261202-094001-9a8f1af with reader -094940-d68edb1 (OF56B refuted as worded: reason 6 at lmax 32;
+  AD56B held: ADM 1.0009-1.0010 on B); disk C-20261202-094102-2339b69, -094114-cdcc86a; close of q0132
   (C-20261201-175551-8a611f0, `nrpic-run finish`, started 09:20Z).
 
 ## Next, in order

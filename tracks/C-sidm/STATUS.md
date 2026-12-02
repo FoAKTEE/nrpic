@@ -13,7 +13,8 @@ last-result: batch 60 (JOURNAL 2026-12-02, 09:22Z to the session entry):
              - G3M16-56 (q0132, C-20261201-175551-8a611f0) read: collapses, t_c 258.89 M, t_H
                268.0 M, H1 met; in-run M_irr (lmax 32) 0.964 at t_H + 100 (reader
                C-20261202-093943-a7d61a7). Q56B refuted, F1 fails on B
-             - offline at 370 M: OF56B/AD56B, run C-20261202-094001-9a8f1af (see JOURNAL)
+             - offline at 370 M (C-20261202-094001-9a8f1af, -094940-d68edb1): finder lmax 32 reason 6,
+               0.9638 (= in-run), lmax 36 0.9674 (OF56B refuted as worded); ADM 1.0009-1.0010 (AD56B)
              - wrappers pass KEEP_RST/KEEP_RST_LIST on (dry test C-20261202-092457-ef73e7d, 6/6)
              - DISK.md: 2020 GB, 1625 GB restart files; thinning frees about 1368 GB (+158 GB of
                two chains not closed); nothing deleted (C-20261202-094102-2339b69, -094114-cdcc86a)
