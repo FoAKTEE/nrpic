@@ -117,3 +117,52 @@ E-20261201-153921-9bc2b1f; SR128Th, USR128Th (scalar amplitude 1/2) of E-2026120
 - Expected in single-field slow roll (Maldacena): <gamma gamma gamma>/P_T^2 and <gamma zeta zeta>/(P_T P_zeta)
   of order one, so S/N per box ~ sqrt(P_T) x sqrt(N_triangles) << 1 [kb survey F7, JUDGEMENT there]: no
   first-order tensor bispectrum is measurable in a box; these readings bound what the lattice adds.
+
+## Entry 2 (2026-12-02 05:25 PST): outcomes of the tests, run E-20261202-125756-0cd295d (16 seeds, 128^3 and 64^3, 4 cores, 5 min)
+
+`tests.json`, `fig_f7_tests.png` (looked at: (a) bias against boxes, (b) per-configuration estimate of the local and
+gradient maps, (c) null scatter over the Gaussian error, (d) mixed and tensor amplitudes). Test spectrum: shell
+power of the ten G3 maps b000-b009 (sigma 0.4948), 129 bin triples in 10 bins of |n| up to 32.
+
+- T1 HOLDS: FFT binned sum = brute-force triangle sum to 1.3e-14 (and the same triangle counts).
+- T2 (null, 16 maps): error model HOLDS, scatter / analytic Gaussian error median 0.959 (10-90 per cent 0.74-1.24 over
+  129 configurations); combined f_NL of the unpaired null maps -0.54 +- 0.27 = -2.04 s.e.: FAILS the 2-s.e. bar as
+  written by 0.04 s.e. The estimator is exactly unbiased for a Gaussian field (g -> -g changes the sign of B), so this
+  is sampling, but that is an argument, not a run: T2b below adds 48 maps. The maps of T3 share these g, so every
+  unpaired T3 leg carries the same -0.54 (unpaired 1.957 +- 0.26 at 2.5, 9.448 +- 0.26 at 10, 49.49 +- 0.28 at 50).
+- T3 (F7-a as written, 16 maps): unpaired fails at 2.5 (-2.06 s.e.) and 10 (-2.1 s.e.) by the shared null offset, holds
+  at 50 (-1.8 s.e.). Mirrored pairs hold at every amplitude: 2.497 +- 0.0069, 9.989 +- 0.028, 50.05 +- 0.14; s.e.
+  against boxes falls as 1/sqrt(n) (fig. (a)). PREDICTION FAILED (my bias): at f_NL = 50 (eps = 0.066) I expected a
+  resolved 0.4-4 per cent bias of the tree template; measured +0.1 +- 0.28 per cent, none resolved. The one-point
+  estimator does show its O(eps^2) bias there: 49.40 +- 0.034 (-1.2 per cent), and the leading-order algebra of
+  S_3 = (6b + 8 b^3 sigma^2)/(1 + 2 b^2 sigma^2)^2 gives -(8/3) eps^2 = -1.16 per cent [derived here; checked by this run].
+- T4 HOLDS: pairing gain in the standard error 38 at f_NL = 2.5 (0.26 -> 0.0069); only 2 at 50, where the scatter is
+  that of the g g e term itself.
+- T5 HOLDS: G3 regime 0.011065 +- 0.000031 against 0.011078 planted (-0.4 s.e.), relative s.e. 0.28 per cent with
+  16 pairs.
+- T6 FAILED as predicted: the one-point f_NL^(1pt) is MORE precise than the binned bispectrum on these maps (unpaired
+  sd 0.55 against 1.1; paired 0.0068 against 0.028 per map at f_NL = 2.5). With 10 bins in |n| the inverse-variance
+  combination of bin triples loses information on this steep spectrum (power rises to the band edge, so the
+  template varies strongly inside the top bins). For the amplitude of a local term the skewness and the pair
+  regression are the better estimators; the binned bispectrum is for the shape. Not tried: finer bins at high k.
+- T7 HOLDS: local maps chi^2/dof = 130/128 at every amplitude (and the G3 regime); the gradient term 56874/128.
+- T8 HOLDS: scalar part left 1.5e-16, idempotence 2.5e-16, trace 1.1e-16, divergence 8.8e-17.
+- T9 (mixed, 16 maps 64^3): c = 0 gives -0.0071 +- 0.0045 c1 (-1.6 s.e., holds); c = c1 gives 0.9834 +- 0.0076
+  (-2.2 s.e., FAILS the bar as written by 0.2 s.e.). Subtracting each map's own c = 0 estimate (same z and h_G), the
+  planted response is 0.9905 +- 0.0066 (-1.4 s.e.); the Heron template equals the Monte-Carlo mean of the planted
+  part per configuration with median ratio 1.002 over 33 configurations (one pull -3.2). The template is verified
+  to about 1 per cent, not better; T9b adds 48 maps.
+- T10 (tensor, MC template): null 0.0057 +- 0.0027 c1 (chi^2 22.9 for 17 dof); c1 recovered 0.998 +- 0.018;
+  LINEARITY FAILED: the response at 2 c1 is 1.862 +- 0.032 (ratio 1.877 instead of 2, -4 s.e.). My choice of planted
+  amplitude (rms of c1 TT[hh] = 0.3 rms h) makes the c^3 term (TT[hh] in all three legs) visible. That is a
+  hypothesis; T10b tests it.
+
+Predictions for the follow-up run Tb (`test_estimators.py --followup`), written before it runs:
+- T2b: 48 further null maps (seeds 16-63): combined f_NL of all 64 unpaired null maps within 2 s.e. of 0 (s.e. about
+  0.15). Refuted if beyond 3 s.e. (then a bias of the unpaired estimator exists after all).
+- T9b: 48 further maps: planted response (c1 - c0)/c1 = 1 within 2 s.e. (s.e. about 0.0033 over 64 maps). Refuted if
+  it stays 1 per cent low at more than 3 s.e. (then the Heron template or the planted field has a 1 per cent defect).
+- T10b: the odd part [S(c) - S(-c)]/2 at c in {c1/4, c1/2, c1, 2c1} follows c R1 (1 + kappa c^2) with one kappa:
+  kappa c1^2 = -0.017 +- 0.01 from the 2 c1 point; the c1/4 and c1/2 responses within 1 per cent (1.5 s.e.) of
+  linear. Refuted if the c1/4 or c1/2 response departs from linear by more than 3 s.e. (then the estimator, not the
+  cubic term, is non-linear).
