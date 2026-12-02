@@ -188,15 +188,19 @@ def ladder(res, out):
     the cfl ladder at w = 0.02 and the smoothing pair at cfl 0.025."""
     pairs = [("S32_w02_c10", "S32_w02_c05"), ("S32_w02_c05", "S32_w02_c025"),
              ("S32_w02_c10", "S32_w02_c025"), ("S32_w01_c025", "S32_w02_c025"),
-             ("R32b_w02_c05", "R32b_w02_c025")]
+             ("R32b_w02_c05", "R32b_w02_c025"), ("S64_w02_c05", "S32_w02_c025")]
     lad = {}
     for a, b in pairs:
         if a in res and b in res and "error" not in res[a] and "error" not in res[b]:
-            va = np.array(res[a]["last"]["delta_nr"])
-            vb = np.array(res[b]["last"]["delta_nr"])
-            ra = np.array(res[a]["last"]["ref_table"])
-            rb = np.array(res[b]["last"]["ref_table"])
-            lad[f"{a}/{b}"] = dict(max_abs=float(np.abs(va/vb - 1).max()),
+            # common shells (a mesh pair has more shells on the finer mesh)
+            sa, sb = np.array(res[a]["last"]["shells"]), np.array(res[b]["last"]["shells"])
+            sh = np.intersect1d(sa, sb)
+            ia, ib = np.searchsorted(sa, sh), np.searchsorted(sb, sh)
+            va = np.array(res[a]["last"]["delta_nr"])[ia]
+            vb = np.array(res[b]["last"]["delta_nr"])[ib]
+            ra = np.array(res[a]["last"]["ref_table"])[ia]
+            rb = np.array(res[b]["last"]["ref_table"])[ib]
+            lad[f"{a}/{b}"] = dict(shells=sh.tolist(), max_abs=float(np.abs(va/vb - 1).max()),
                                    per_shell=(va/vb - 1).tolist(),
                                    ref_ratio_minus1=(ra/rb - 1).tolist(),
                                    nr_minus_ref_change_max=float(np.abs(va/vb - ra/rb).max()))
@@ -236,7 +240,8 @@ def figures(res, out):
            "S32_w01_c025": dict(color=fs.PAL["orange"], marker="o", ls="-"),
            "R32_w02_c05": dict(color="0.6", marker="x", ls=":"),
            "R32b_w02_c05": dict(color=fs.PAL["yellow"], marker="o", ls="-"),
-           "R32b_w02_c025": dict(color=fs.PAL["yellow"], marker="s", ls="--", mfc="none")}
+           "R32b_w02_c025": dict(color=fs.PAL["yellow"], marker="s", ls="--", mfc="none"),
+           "S64_w02_c05": dict(color="k", marker="d", ls="-")}
 
     def st(name):
         return sty.get(name, dict(color="k", marker="o", ls="-"))
@@ -299,17 +304,20 @@ def figures(res, out):
     fig = plt.figure(figsize=(fs.FULL_WIDTH, 3.6))
     ax = fig.add_axes([0.09, 0.14, 0.88, 0.70])
     pairs = [("S32_w02_c10", "S32_w02_c025"), ("S32_w02_c05", "S32_w02_c025"), ("S32_w01_c025", "S32_w02_c025"),
-             ("R32b_w02_c05", "R32b_w02_c025")]
+             ("R32b_w02_c05", "R32b_w02_c025"), ("S64_w02_c05", "S32_w02_c025")]
     for a, b in pairs:
         if a not in res or b not in res or "error" in res[a] or "error" in res[b]:
             continue
-        va = np.array(res[a]["last"]["delta_nr"])
-        vb = np.array(res[b]["last"]["delta_nr"])
-        kap = res[a]["last"]["kap"]
+        sa, sb = np.array(res[a]["last"]["shells"]), np.array(res[b]["last"]["shells"])
+        sh = np.intersect1d(sa, sb)
+        ia, ib = np.searchsorted(sa, sh), np.searchsorted(sb, sh)
+        va = np.array(res[a]["last"]["delta_nr"])[ia]
+        vb = np.array(res[b]["last"]["delta_nr"])[ib]
+        kap = np.array(res[a]["last"]["kap"])[ia]
         ax.loglog(kap, np.abs(va/vb - 1) + 1e-16, ms=3, label=f"{a} / {b} - 1", **st(a))
         if res[a]["case"]["w"] != res[b]["case"]["w"]:
-            ra = np.array(res[a]["last"]["ref_table"])
-            rb = np.array(res[b]["last"]["ref_table"])
+            ra = np.array(res[a]["last"]["ref_table"])[ia]
+            rb = np.array(res[b]["last"]["ref_table"])[ib]
             ax.loglog(kap, np.abs(ra/rb - 1) + 1e-16, "-", lw=2.5, color=st(a)["color"], alpha=0.35,
                       label="reference (route 3): same pair")
     ax.set_xlabel(r"$k/k_0$")
