@@ -624,7 +624,7 @@ kick, two fields, a lapse, the mesh mode equation, a kick set beyond the mesh; t
 kicks off accepted); rerun on the final module: run core-20261202-192234-f5157f9, 56
 checks, none of the judged ones failed.
 
-## Entry 12 (11:24): state at the end of the session, for a reader with no memory
+## Entry 12 (11:23): state at the end of the session, for a reader with no memory
 
 Branch `core/tt2-ensemble` (worktree `wt/core-s4`), pushed. Everything of entry 9
 ("DELIVERED", "OPEN") stands, with these additions since: R5 for the shell mean (entry
