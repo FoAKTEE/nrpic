@@ -2121,3 +2121,23 @@ deck yet; the text is for the orchestrator first).
   (jobs 5998-6043, entered in batch 46).
 - Running at the end: q0129 chain (job 6050 pending), output scratch/F-hills/F-20261201-132855-a0e2e04/.
   No local run writes into the worktree.
+
+### Prediction P56-5 before PHASE_PLAN option (c), first pass `stage/review_wave3/b56_state_continue.py`
+
+Processors, one core, minutes (started at 21:57 PST, after the session's records were pushed).
+For A + A2 (m/16) and C + C2 (m/12): the three trackers' coordinate positions and velocities at
+t_ref = 40, 60, 80, 100, 120 M; Newton (lead_checks rhs) and EIH (eih.accel, the tracker velocities
+taken as velocities) continued to 200 M, masses bare (0.125, 0.125, 1) or horizon (0.1278, 0.1278,
+1.0043); fates by b46_newton_phase's proxies ('pair<1', 'm1->M', 'm2->M', energies). NR fates under
+the same proxies: A 'm1->M' (common horizon 137.5 M), C 'pair<1' (members merge 137.75 M).
+Caveat said before: tracker velocities are coordinate velocities of the moving-puncture gauge (R6:
+biased low at early times); the separations over the first 10 M after t_ref are compared with NR
+to show how far the mapping is trusted.
+- (P56-5a) At t_ref = 100 and 120 M every continuation of C gives 'pair<1' and every EIH
+  continuation of A gives 'm1->M' (the fate is carried by the state 20-40 M before the event).
+  Refuted by any other fate there.
+- (P56-5b) At t_ref = 40 M the continuations of A and C give the same fate as each other for each
+  law and mass (the states agree to 1.4 deg and 0.08 M). Refuted otherwise.
+- (P56-5c) Over the first 10 M after t_ref, the continued member-member separation stays within
+  0.2 M of NR's for t_ref >= 60 M [JUDGEMENT]. Refuted by more (then the coordinate state is not a
+  three-body state at this precision and (c) needs another mapping).
