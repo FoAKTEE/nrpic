@@ -353,3 +353,38 @@ build: RG2.)
   way: the last record differs from the unchanged run's by less than 1e-9 relative (this
   spread is what the card clause K3 is judged against).
 - **RG2**: the byte regression on the final build: 75 of 75 identical.
+
+## Entry 4, 2026-12-02 03:50 to 04:10 PST: third run, final regression, card check entered
+
+### Outcome R, W2, C2, P (03:50 PST), run core-20261202-113643-d613eaa (figure `fig_acf_adm_mass.png` of the second run stands; no new figure needed for these four)
+
+- **R HOLDS**: `deposit_adaptive`, pcs, shape: the 20 rows of `nrpic.hst` after the restart of
+  t = 2 are identical as text to the straight run's; `NRPDEP01` is in the `.prt` file;
+  conservation identity 2.7e-14.
+- **W2 HOLDS**: W_a 1, W_b 0, W_c 1 ("ntheta = 17 (deck), lmax = 4 (set by the code)"), W_d 1,
+  W_e 1, W_f 0, W_g 0; no line holds a word of LOGKEYS.
+- **C2**: m_out at r = 10 inside Track C's cluster: 0.038309783184679 against 0.038309783184684
+  from the particle file (1.4e-13 relative: held); my range for its size FAILED (3.7 per cent
+  of the rest mass, not 5 to 90: the cluster is more concentrated than I assumed).
+- **P HOLDS**: the puncture run with the step changed by 1e-12 either way: last record (cycle
+  8) differs by 7.7e-14 and 7.6e-14 relative. B3 and B4 repeat (8.3e-15; byte-identical).
+
+### Outcome RG2: run 
+
+### Prediction K (card check, one queue entry, list `analysis/tracks_acf/card.list`, about 0.1 card-hours; card against processor, the processor twins by `acf_card.py run`)
+
+- **K1** `k1_dcs`, `k1_dcs_u` (flat metric, cap at the root level, pcs, 40 steps): on the card
+  |int_E/sum_mW - 1| <= 1e-12 in every row; np, sum_m, sum_mW equal the processor rows to
+  1e-12 relative. Refuted by an identity above 1e-10: then the atomic adds of the new
+  branch lose or double weight.
+- **K2** `k2_adp` (deposit_adaptive, pcs, shape): identity <= 1e-12; `k2_adp_B`, the card
+  continuing the PROCESSOR's restart file of t = 2: np, sum_m, sum_mW, int_E equal the
+  processor's straight rows to 1e-10 relative.
+- **K3** `k3_adm` (puncture, 8 cycles): the record of cycle 0 equals the processor's to 1e-12
+  relative; the record of cycle 8 differs by at most 10 times the spread of the two
+  processor rounding realisations (7.7e-14 relative, run core-20261202-113643-d613eaa),
+  decisions 0063 item 2 and 0068.
+- **K4** `k4_fw`: one line "### WARNING fastflow" in the card log.
+- **K5** `k5_*` (16^3 leaves per lattice cell, 2000 particles, 40 cycles): time of the deposit
+  (run minus `k5_nodep`) with shape below uniform, for cic and for pcs. No bound on the
+  ratio: reported.
