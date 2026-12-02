@@ -1230,3 +1230,11 @@ showed P-T2's pivot assumption wrong; the source states the pivot. Recorded befo
   (x = 28), 0.0042 (x = 37); refuted beyond a factor 3. [My estimate: P(10)/P(0) about 0.63 and
   ln k shift about 9.8, which moves the dev curve onto the read-off points.]
 - The other parts of the dev run are not judged here; they are judged on the registered run.
+
+Entry b63-3 (2026-12-02T12:36Z): run kb-20261202-123217-e1aeeeb, figure read: panels (a)-(c) show what
+results.json says; panel (d) shows the two sides of A1 disagreeing in sign and shape. Cause found in the
+script, not in the physics: the numerical panel used s = +1 for the momentum while the symbolic part
+(same run) shows that s = -1 is the convention that satisfies the source's flat-gauge relation
+(residual 0 for s = -1, -2 k1 k2 B/a for s = +1). A figure bug; the symbolic verdicts stand. Fixed
+(sgn = -1 in the figure part) and rerun as the next registered run; prediction for it: panel (d) shows
+the two curves on top of each other, max |difference| below 1e-9 of their size.

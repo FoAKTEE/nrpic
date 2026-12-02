@@ -257,7 +257,8 @@ def part_a():
     dA = Amix.applyfunc(lambda e: sp.expand(e).coeff(eps, 1))
     khat = kv / sp.sqrt(ksq)
     kAk = sp.simplify((khat.T * dA * khat)[0, 0])
-    # ADM momentum, code-sign K: pi^ij = s (Mp^2/2) sqrt(gamma) (K^ij - gamma^ij K)
+    # ADM momentum, code-sign K: pi^ij = s (Mp^2/2) sqrt(gamma) (K^ij - gamma^ij K); both signs tried, the
+    # flat-gauge relation of the source (L604-606) selects one
     sqrtg = lin(a ** 3 * (1 - 3 * eps * psi - eps * ksq * E))   # det: a^6 (1 - 6 psi - 2 k^2 E)
     Kup = (Kmix * gin).applyfunc(lin)
     M1 = I3 / sp.sqrt(3)
@@ -301,7 +302,7 @@ def part_a():
     aa = -1 / (Hn * eta)
     psi_s = sp.cos(kn * eta) * sp.exp(eta / 4)
     E_s = sp.sin(kn * eta) / kn ** 2
-    sgn = +1
+    sgn = -1                                             # the convention the symbolic check selects (s=-1)
     piup = (sgn * Mp ** 2 / 2 * sqrtg * (Kup - gin * trK)).applyfunc(lin)
     dpi = piup.applyfunc(lambda e: sp.expand(e).coeff(eps, 1))
     dp2 = sum(M2[i, j] * dpi[i, j] for i in range(3) for j in range(3))
@@ -363,8 +364,8 @@ def figure(res, path):
     ax.plot(eta, va, color=P["blue"], label="$\\widetilde{\\delta\\mathcal{D}}$ (2504.05937 eq. momtilde)")
     ax.plot(eta, vc, "--", color=P["red"], label="$a^3M_p^2\\hat k^i\\hat k^j\\delta\\tilde A_{ij}$ (code)")
     ax.plot(eta, (va - vc) * 1e12, color="grey", lw=1, label="difference $\\times 10^{12}$")
-    ax.set_xlabel("$\\eta$ (de Sitter, $H=1$, $k=3$)"); ax.set_ylabel("geodesic slicing")
-    ax.set_title("(d) anisotropic momentum constraint", fontsize=9)
+    ax.set_xlabel("$\\eta$ (de Sitter, $H=1$, $k=3$)"); ax.set_ylabel("geodesic slicing, $M_p=1$")
+    ax.set_title("(d) anisotropic momentum constraint, max|diff| = %.1e" % np.max(np.abs(va - vc)), fontsize=9)
     ax.set_yscale("symlog", linthresh=1.0); ax.legend(fontsize=6.5)
     fig.tight_layout()
     figstyle.save(fig, path)
