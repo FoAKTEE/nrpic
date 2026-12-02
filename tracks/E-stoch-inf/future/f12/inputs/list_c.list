@@ -1,0 +1,4 @@
+# f12 list C (JOURNAL entry 4): spectator scale above the rounding floor (even part = zeta(s) - zeta(0) by the chi -> -chi symmetry)
+SPQ32s100 v12 tracks/E-stoch-inf/future/f12/inputs/SPQ32p.athinput scalar_field/noise_mode_scale_2=100.0
+SPQ32s200 v12 tracks/E-stoch-inf/future/f12/inputs/SPQ32p.athinput scalar_field/noise_mode_scale_2=200.0
+SPQ64s100 v12 tracks/E-stoch-inf/future/f12/inputs/SPQ64p.athinput scalar_field/noise_mode_scale_2=100.0

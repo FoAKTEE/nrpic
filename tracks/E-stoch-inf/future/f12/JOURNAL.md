@@ -108,3 +108,48 @@ Predictions for the analyses (registered after this entry is committed):
 - TQ overall sign pair: the even part of R per mode over the odd part at the last dump of order f_NL sigma_R ~ 0.014 x
   5e-5 ~ 1e-6 if delta N governs it, but the 32^3 mesh's truncation of a quadratic field may dominate [JUDGEMENT]: no
   criterion, a size statement only (decision 0069).
+
+## Entry 4 (2026-12-02 01:55 PST): first outcomes of analyses A (run E-20261202-094237-c2a5f8d), and a new run
+
+Outcomes (figures `fig_kicks_SPQ`, `fig_cross_SPQ`, `fig_step_SPQ`, `fig_spect_SPQ`, `fig_twin`, `fig_pair_32`,
+`fig_turn_TQ` in the run directory; looked at below, entry 5):
+- M10 HELD: I_1, I_2, J against my synthesis from the code's src column and my draws 4e-16 to 6.4e-16 at every dump.
+- M11 FAILED AS WRITTEN by a little: lockstep u, u' against my integration up to 3.96e-4 (u, t = 0.79) and 4.04e-4
+  (u', t = 1.28), 3.05e-4 at the end, against 3e-4 asked. At half the step the deviations fall by 15.6 to 16.7 at
+  every dump from t = 1.5 (16 +- 1: HELD), so the excess is the RK4 step error of the lockstep, larger than on S2
+  (1.3e-4 with nmax2 = 36) because this deck's top shell has |n| = 8, not 6 [JUDGEMENT: (8/6)^4 = 3.2 against a ratio
+  2.3 measured]. The control "M_IJ diagonal" is void here, as predicted (identical integration).
+- M12: chi-square of the phi-chi cross power against 0: 55.6 for 54 shells, p = 0.41: HELD. Against the realisation's
+  own: 1.3e-6 of sqrt(P11 P22) for |n|^2 <= 9 but 5.2e-3 at all shells: FAILED AS WRITTEN at the top shells (kh up to
+  pi/2 on 32^3 with nmax2 = 64; mf_check had 2.2e-4 with nmax2 = 36). The 64^3 runs decide whether it is the mesh.
+- Spectator spectrum at N_k + 3 (54 shells): against its own linear field 1.8e-4 for k <= k_max/2 (HELD, 1e-3) and
+  8.1e-3 at all shells (FAILED AS WRITTEN, 5e-3; the top shells, as M12). Against the expectation at the last dump:
+  chi-square 71.2 for 54, p = 0.058: HELD. First order, chi against R: chi-square 51.1 for 54, p = 0.59: HELD (no
+  cross-correlation at first order).
+- Amended M1 (ii): two fields with the spectator off against the single-field run: at most 2.1e-6 (Pi), 5.6e-7 (phi,
+  K, chi) of the perturbation: HELD (1e-5).
+- TQ transfer: T_RS of the mesh (fit over the shell) against my own integration in e-folds: 1.4e-6 at |n|^2 <= 9 and
+  at most 2.6e-4 at all shells; fit residual 3.3e-4: HELD (1e-3, 1e-2; residual 1e-3). Entropy share of the final P_R:
+  within the sampling sd of its expectation (to be read from the figure).
+- SPQ sign pair: the odd part in s2 of zeta is EXACTLY zero at every dump (bitwise mirror runs): HELD. The even part:
+  rms 3.7e-13 at the end, 2.0e-8 of rms zeta: below the predicted band (3e-8 to 3e-7): FAILED. It ANTI-correlates with
+  the energy-density estimates (correlation -0.49 with E1, -0.60 with E2; slopes -0.12, -0.15): the predicted positive
+  relation FAILED. The scale-2 test FAILED: even(2)/even(1) = 3.27 at the end (3.0 to 3.56 on the way), and the
+  three-term model leaves 0.42 of 4 even. A quartic term of 6 per cent at s2 = 1 is not physical with delta chi =
+  4.6e-7, so I suspect rounding: the even part is 2e-8 of zeta, near the rounding floor of zeta from phi = -2.67 with
+  H/Pi = 34 (a rounding of phi of 1e-14 gives 3e-13 in zeta). Core met the same at scales 2/1 and used 200/100 (T4).
+  This is a cause I name only after a run in which it could fail:
+
+Prediction for list C (32^3, s2 = 100 and 200; 64^3, s2 = 100; release build): by the chi -> -chi symmetry the even
+part at scale s is zeta(s) - zeta(0) exactly (zeta(-s) = zeta(s) bitwise), so no mirror run is needed.
+(a) even(200)/even(100) = 4.00 +- 0.05 (second order once above rounding); refuted if outside.
+(b) even(100)/1e4 differs from the s2 = 1 even part by more than 30 per cent rms (the s2 = 1 number is rounding-
+    dominated); refuted (my rounding reading) if they agree within 10 per cent.
+(c) at s2 = 100 the correlation with the kinetic estimate E2 is negative and below -0.5, slope between -1 and -0.05:
+    the first-order kick adds the spectator's energy without a Khat kick, so the Hamiltonian constraint is violated at
+    second order and the local expansion feels the extra matter only through the Raychaudhuri equation (deceleration,
+    d_t K gains 4 pi (E + S) = 8 pi Pi_chi^2), whose quasi-static response is -E2 [JUDGEMENT; derivation in README].
+    Refuted if the correlation is positive.
+(d) 64^3 at s2 = 100: even part within 20 per cent (rms) of 32^3's, cell-by-cell correlation above 0.9 (converged in
+    the mesh); else stated as not converged.
+Decision 0069 applies to all of (a)-(d).
