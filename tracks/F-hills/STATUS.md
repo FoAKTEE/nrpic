@@ -20,16 +20,16 @@ last-result: - pair alone m/12 minus m/16: +0.34, +1.40, -6.1, -34.8, -56.0 deg 
              - disk (F-20261202-053707-be52f71): scratch/F-hills 2.42 TiB, restart files 2.25 TiB;
                intermediate restart files of ended chains 1.90 TiB (A2 + C2: 1.32 TiB); DISK.md;
                nothing deleted (D56-1, -2 met; D56-3 refuted: the whole is larger than predicted)
-decision:    no further member on m/12; the gauge leg on m/12 withdrawn; first next steps (PHASE_PLAN
-             section 4): (c) state-continued Newton/EIH fates on processors, then (d) the pair alone
-             at m/24 to 80 M (13-18 card-hours) after a deck smoke test; no passage before (d)
+decision:    no further member on m/12; the gauge leg on m/12 withdrawn; PHASE_PLAN option (c) tried
+             at once and withdrawn (tracker states continued in Newton/EIH do not give the runs' own
+             fates, F-20261202-055400-1b90d16, P56-5 refuted); next: (d) the pair alone at m/24 to
+             80 M (13-18 card-hours) after a deck smoke test; no passage before (d)
 card jobs:   q0129 F-B12-to140 = F-20261201-132855-a0e2e04: chain RUNNING (8 segments done, jobs
              5998-6043, 6.68 card-hours, at 105.18 M; job 6050 pending); output in
              scratch/F-hills/F-20261201-132855-a0e2e04/; read by stage/review_wave3/b56_pair_alone.py
 next:        1. when q0129 ends: `nrpic-run finish`, rerun b56_pair_alone.py, judge P46-1 (no common
                 surface to 140 M), P46-2's 130-M clause, P46-3 (cost) and D56-3's 140-M clause
-             2. PHASE_PLAN (c): prediction, then registered Newton/EIH continuations from A + A2 and
-                C + C2 tracker states at 40, 60, 80 M (processors)
+             2. clump alone (PLAN 4.4): deck, smoke test, prediction (2-4 card-hours)
              3. PHASE_PLAN (d): bin_m24 deck (R12's deck + one level), processor smoke test at t = 0
                 (MeshBlocks, memory), prediction, queue at priority 5 if orch agrees (request posted)
 readers:     stage/review_wave3/b56_pair_alone.py, b56_eih_pair.py, b56_disk.py, b46_two_res.py,

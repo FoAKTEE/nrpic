@@ -150,8 +150,9 @@ PHASE_PLAN.md; about 22 card-hours left after q0129 ends):
    two meshes: FAIL as it stands (fates differ; m/12 not admissible); judged again after item 1.
 6. Finder: the 200-M cases of G46-2 (A2 remnant, C2 merged pair) on finer grid 32/16: processors,
    about 85 GB resident per case on a quiet machine; 0 card-hours.
-7. Option (c) of PHASE_PLAN (state-continued Newtonian and EIH fates for A + A2 and C + C2):
-   processors, 0 card-hours, prediction first.
+7. Option (c) of PHASE_PLAN (state-continued Newtonian and EIH fates for A + A2 and C + C2): TRIED
+   in this session and WITHDRAWN (F-20261202-055400-1b90d16, P56-5 refuted; PHASE_PLAN section 5):
+   tracker states are not three-body states at the precision a fate needs.
 8. Package items without cards: C10 verification-ladder schematic, C11-C13 figures in the note, note
    v3 (C17), a fresh verifier (C18), EVIDENCE.md, OPEN.md, STAGE_REPORT.md (nrpic-stage report), the
    full checksum pass (C6).

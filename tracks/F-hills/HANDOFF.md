@@ -39,7 +39,8 @@ When chain/STATUS is DONE:
   TiB of intermediate restart files of ended chains; named files listed; nothing deleted.
 - `stage/G2/PHASE_PLAN.md`: options (a) later start 41-50 card-hours, (b) wider pair above 120, (c)
   measured state as the control against Newton/EIH continued from each run, 0 card-hours, (d) pair
-  alone at m/24 to 80 M, 13-18 card-hours. Order: (c), then (d), no passage before (d).
+  alone at m/24 to 80 M, 13-18 card-hours. (c) tried at once and withdrawn (section 5, P56-5
+  refuted); order now (d) first, no passage before (d).
 - `stage/G2/PLAN.md` section 7: what G2 lacks, item by item, with card-hours.
 - Outbox: `b56-m12-not-admissible-phase-plan` (request to orch: (i) m/24 pair alone before the clump
   items? (ii) a gauge leg of the pair alone in place of C2's?), `b56-disk-thinning-list` (info).
@@ -47,10 +48,10 @@ When chain/STATUS is DONE:
 ## Next, in order
 
 1. q0129 as above.
-2. PHASE_PLAN (c) on processors: write the prediction first; a new reader that takes the three
-   trackers' positions and coordinate velocities of A + A2 (m/16) and C + C2 (m/12) at t_ref = 40,
-   60, 80 M, continues Newton (`newton3`) and EIH (`eih/eih.py`, readings velocity and canonical)
-   to 200 M and classifies (proxies of `b46_newton_phase.py`); compare with each run's fate.
+2. PHASE_PLAN (c) was tried in this session and withdrawn (F-20261202-055400-1b90d16,
+   `b56_state_continue.py`, P56-5 refuted: tracker states continued in Newton/EIH do not reproduce
+   the runs' own fates; EIH unbinds the pair). Do not repeat it without a calibrated NR-to-point-mass
+   map (PHASE_PLAN section 5).
 3. PHASE_PLAN (d) after orch's answer: deck `binary_conv/inputs/bin_m24.athinput` (= bin_m12 with
    one more refinement level, members at m/24, restart files every 5 M), processor smoke test at
    t = 0 (MeshBlocks below 3000, memory), prediction, then `nrpic-queue add` at priority 5 (a chain

@@ -527,3 +527,7 @@ readers written before their outputs were seen (predictions P56, P56-4, D56 in J
   given (no map from puncture to harmonic coordinates); its spread over readings is the result, not
   an error of the script: `eih.velocities_from_momenta` was checked on the deck's state by a smoke
   call before the run (velocities 0.120-0.250, ordered as the momenta).
+- WRONG (own prediction P56-5a, P56-5c; P56-5b in one of four variants): the state-continued
+  Newton/EIH references (F-20261202-055400-1b90d16, figure read; a first attempt
+  F-20261202-055350-fe02508 failed on a t_eval outside the span and stays on record) do not give
+  the runs' own fates; PHASE_PLAN option (c) withdrawn in that form (PHASE_PLAN section 5).

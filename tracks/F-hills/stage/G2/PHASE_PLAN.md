@@ -135,3 +135,16 @@ depend on the pair's phase. With (d) they make 17-31 card-hours against about 22
 fits beside (d) in every case, the first clump passage only if (d) costs near its low end; the
 order is (c), (d), clump alone, first clump passage, and what does not fit is said to the
 orchestrator before it is entered.
+
+## 5. Amendment, same session (2026-12-01 22:05 PST), after option (c)'s first pass
+
+Option (c) was tried on processors at once (prediction P56-5 in the journal first; run
+F-20261202-055400-1b90d16, figure read): the three trackers' coordinate positions and velocities
+of A + A2 and C + C2 at t_ref = 40-120 M, continued in Newton and EIH to 200 M. No continuation of
+A gives its NR fate (m1 joins M); EIH continuations unbind the pair from 60 M on; the continued
+member separation leaves NR's by 0.23-1.42 M within 10 M of t_ref (P56-5a and P56-5c refuted).
+The tracker state of the moving-puncture gauge is not a three-body state at the precision a fate
+needs. So (c) in this form cannot judge NR fates and is withdrawn as the next step; it would need a
+calibrated map from NR data to point-mass data, which this track does not have [JUDGEMENT]. The
+order of section 4 becomes: (d) first (the m/24 pair alone to 80 M, 13-18 card-hours, after its
+deck smoke test and prediction), then the clump items; (a) only after (d) and a new allotment.

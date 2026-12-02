@@ -2141,3 +2141,25 @@ to show how far the mapping is trusted.
 - (P56-5c) Over the first 10 M after t_ref, the continued member-member separation stays within
   0.2 M of NR's for t_ref >= 60 M [JUDGEMENT]. Refuted by more (then the coordinate state is not a
   three-body state at this precision and (c) needs another mapping).
+
+### Outcome P56-5 (F-20261202-055400-1b90d16; first attempt F-20261202-055350-fe02508 FAILED on a
+### t_eval outside the span, fixed and rerun; fig_b56_state_continue.png read)
+
+Fates of the continuations (Newton / EIH; bare and horizon masses gave the same fate except one):
+- A (m/16, NR 'm1->M'): 40 M 'm1b m2b' / 'm1u m2b'; 60 M 'm1b m2u' / 'm1b m2b'; 80 M 'pair<1' /
+  'm1u m2b'; 100 M 'pair<1' / 'm1u m2u'; 120 M 'm1b m2b' / 'm1u m2u'. Never 'm1->M'.
+- C (m/12, NR 'pair<1'): 40 M 'm1b m2b' / 'm1u m2b' (EIH horizon: 'm1b m2b'); 60 M 'pair<1' /
+  'm1b m2u'; 80 M 'm1u m2b' / 'm1u m2b'; 100 M 'pair<1' / 'm1u m2b'; 120 M 'pair<1' / 'm1u m2b'.
+- Largest departure of the continued member separation from NR within 10 M of t_ref: 0.06-0.09 M
+  (EIH from 40 M), 0.23-1.42 M from 60 M on; every EIH continuation from 60 M on unbinds the pair.
+- P56-5a REFUTED: no continuation of A gives 'm1->M'; EIH continuations of C give 'm1u m2b'
+  (Newton from 100 and 120 M does give C's 'pair<1').
+- P56-5b MET in three of four variants, REFUTED in one (EIH, horizon masses: A 'm1u m2b', C 'm1b
+  m2b').
+- P56-5c REFUTED: departures 0.23-1.42 M within 10 M for t_ref >= 60 M (bound 0.2 M).
+Reading [JUDGEMENT]: the trackers' coordinate positions and velocities in the moving-puncture gauge
+are not a three-body state at the precision a fate needs (R6: tracker speeds are gauge-biased);
+EIH reading the coordinate velocities as velocities unbinds the pair. Option (c) of PHASE_PLAN in
+this form cannot judge NR fates; it would need a calibrated map from NR to point-mass data (none
+exists in this track). PHASE_PLAN section 4 amended (dated): (d), the m/24 pair alone, stays the
+first step; (c) is not the next processor step any more.
