@@ -2653,3 +2653,41 @@ to t_c + 5 M; fig_cd.png looked at; the numbers of the three are the same).
   by up to 1 (FL.2 refuted). FL.1 holds before t_c - 10 M (5e-5 < |delta_f| < 1e-3 on every member).
   No cause is named for the excursion at t_c: the matter is then inside the finest level, away from the
   level faces at 3.9 and 7.9 M that decision 0075 item 6 names [JUDGEMENT].
+
+## 2026-12-02T23:29Z  batch 71: outcome OF56N8 (all three hold): the 0.56 N/8 horizon at 390 M, 33 and 65 angular points
+
+Run C-20261202-232039-2b04c0e (offline_grid.sh "32 32n65", threaded core-v0.10 processor build, 3 cases x 2
+threads, 452 s, closed by nrpic-run), reader C-20261202-232900-41897ab (of_grid_fig.py, new; offline_read.py
+did not fit these case names: C-20261202-232837-6dd3f49 failed, on record); fig_of_grid.png looked at
+(panel b: g32 below the 0.05 line, g32n65 above it).
+- OF56N8.1 HOLDS: case a 0.9997278179 against the in-run 0.9997278188 at 390 M (8.7e-10).
+- OF56N8.2 HOLDS: g32 (ntheta 33, lmax 32, scan, trapped_tol 0.05): found, reason 0, 106 iterations,
+  the same area mass as case a, column 16 = 0.0457, scan start radius 1.438, 14 trapped round spheres.
+- OF56N8.3 HOLDS: g32n65 (ntheta 65): not found, reason 7 ("mass rule met, surface not trapped to
+  trapped_tol"), 400 iterations, column 16 = 0.0737, area mass 1.006039: m(65) - m(33) = +6.31e-3
+  (predicted 4e-3 to 8e-3; q0135 at 330 M: 6.28e-3). By decision 0074 item 9 the ntheta-65 surface (not
+  trapped, above the slice's mass 1) is not quoted as a horizon. The horizon of the N/8 member at
+  t_H + 102 is quoted as 0.99973 (ntheta 33, lmax 32, trapped to 0.046) beside 1.0060 (ntheta 65, not
+  trapped); it enters no G3 number (scope 0b, 0d).
+
+## 2026-12-02T23:30Z  session C-sidm lead (batch 71)  commits 188a2b5d7..(this entry's commit)  runs C-20261202-232039-2b04c0e, -232055-43ff178, -232108-484b281, -232153-c8e80ab, -232218-234ac53, -232837-6dd3f49 (failed), -232900-41897ab (closed: C-20261202-165348-9a5f815)
+
+- did: merged main (0076-0081); closed q0164 (1.40 card-hours, 69.81 GB) and read it (QD, QD.2) with the
+  finder status columns, the central density beside A and B (new cd_read.py), the filter ratio (0075
+  item 6) and the offline horizon on 33 and 65 points; scope 0g, OPEN.md, review 26, RISKS 36/41, DISK.md;
+  ten acks; outbox to orch 20261202T232432Z (report; requests A' and B; request A withdrawn).
+- found: the 0.56 member on A at N/8 collapses (t_c 278.61 M, t_H 288.0 M): candidate (d) carries the
+  difference of the brackets of A and B (0072 item 3 as set out); a share of (a) is not excluded (A
+  19.7 M after B at equal particles per cell, one seed each). Its horizon reads 0.99973 at ntheta 33
+  (trapped) and 1.0060 at ntheta 65 (not trapped). The filter ratio stays below 4.6e-4 to t_c - 10 M and
+  reaches -2e-3 at t_c on every collapsing member.
+- changed my mind about: the reading of the brackets as a location that might converge in the mesh. They
+  look like the growth time of an unstable mode seeded by deposit noise [JUDGEMENT].
+- failed predictions: QD (stable to 600 M, 55 per cent), CD.2 at 100 M (half), FL as worded at the
+  collapse (FL.2 refuted). Failed runs: C-20261202-232837-6dd3f49 (offline_read.py does not parse these
+  case names; replaced by of_grid_fig.py). Deviation on record: the readers read q0164's history and
+  status files before its close ended (the close then hashed every file).
+- open: the orchestrator's ruling on what G3 delivers (A'); q0155 waits; B1(c) waits for the record's
+  release, its OS calibration and a conservative filter.
+- card-hours: none started this session; closed this session 1.40 (q0164); G3 used 28.05 of 80
+  (`nrpic-run budget`), 10 requested by q0155.
