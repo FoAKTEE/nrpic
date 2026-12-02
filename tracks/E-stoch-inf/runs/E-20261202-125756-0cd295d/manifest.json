@@ -1,0 +1,170 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "E-20261202-125756-0cd295d",
+  "track": "E-stoch-inf",
+  "gate": "G3",
+  "kind": "scouting",
+  "purpose": "F7 estimator tests T1-T10 of future/f7/JOURNAL.md entry 1 (binned bispectrum with local template on planted local, Gaussian, G3-regime and gradient maps at 128^3; TT projector; mixed zeta-zeta-h against the Heron template; tensor tr(hhh) linear response); test spectrum from G3 maps b000-b009",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "-c",
+    "export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 F7_WORKERS=4 MPLBACKEND=Agg; python3 tracks/E-stoch-inf/future/f7/test_estimators.py \"$NRPIC_RUN_DIR\" --spec-dir /data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357 --seeds 16 > \"$NRPIC_RUN_DIR/tests.log\" 2>&1"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "0cd295d06fe60fa729a0f2511d227b1d3ae90152",
+    "branch": "track/E-stoch-inf",
+    "dirty": false,
+    "package": [
+      "tracks/E-stoch-inf/future/f7"
+    ],
+    "outside_package": {
+      "count": 1,
+      "first": [
+        "?? tracks/E-stoch-inf/kick2/dn_pairs/scripts/dn_read.py"
+      ]
+    },
+    "merge_base_main": "356f8a1dd961d0a695555b73263ae9915941ce67",
+    "worktree": "wt/E-stoch-inf"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/E-stoch-inf/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b000_zeta.npy",
+      "role": "input",
+      "sha256": "21147a7dce9a6d238a1be60c956a5531d395f4887d109186e917018cc2e8ab0d",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b001_zeta.npy",
+      "role": "input",
+      "sha256": "e16bdb6b8dbeda779b8eccedb6dd2a68f7ccf5629160c06a5a7f64c27bad56a9",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b002_zeta.npy",
+      "role": "input",
+      "sha256": "d1593b7fd461118479ca0fe379a7580a0337d772811965fcf20e766c7d12e73a",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b003_zeta.npy",
+      "role": "input",
+      "sha256": "3e91f86adf4e78a94694669b46da3e07115dec3235c9b7efa27cca24e692ed3c",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b004_zeta.npy",
+      "role": "input",
+      "sha256": "c31666774e2f8192ff7e266275436286948d76d4d11b8051cf694d59f1c46f69",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b005_zeta.npy",
+      "role": "input",
+      "sha256": "691b0f6f0c95864facd615eb71a5e21b7e85d54048a9ccd0d03d016a67423b1b",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b006_zeta.npy",
+      "role": "input",
+      "sha256": "7e8c20c478fd64def157f10719bebf52759f8265d456a1578a194232c66d13e1",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b007_zeta.npy",
+      "role": "input",
+      "sha256": "0a560262e612904f9a61a69dac5e5cc91adefcfa83ceceba061c7629b46d6f66",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b008_zeta.npy",
+      "role": "input",
+      "sha256": "e99b8714001fae2c9cb3f577cba81ca93442d3b1f1db50e3fdca3842305ffa12",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261127-232843-3bf1357/b009_zeta.npy",
+      "role": "input",
+      "sha256": "49fdddd02fc9be22e42998e5d48dd7c291f555bb71eacdf0fd02dc78356d86c0",
+      "bytes": 8388736,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 4,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/E-stoch-inf/E-20261202-125756-0cd295d",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T12:57:56Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 120.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 13.1547,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 8,
+    "runs": 618,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
