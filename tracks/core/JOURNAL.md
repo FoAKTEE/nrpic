@@ -4359,7 +4359,7 @@ Expectations:
 - Also recorded: dCR (expected about dR where dR >> dC), the per-shell ratio dR/dC against
   |n|, and the pair's own field difference per shell (D_s of R against P).
 
-### Outcome K3R (06:45Z), runs core-20261202-061856-69947f5 (K3R, 1 core, 1353 s) and core-20261202-064220-2d87ae6 (`k3r_judge.py`; figure `fig_k3r.png` looked at)
+### Outcome K3R (06:43Z; first written as 06:45Z by estimate, corrected from `date -u`), runs core-20261202-061856-69947f5 (K3R, 1 core, 1353 s) and core-20261202-064220-2d87ae6 (`k3r_judge.py`; figure `fig_k3r.png` looked at)
 
 - K3R exit 0, 64 cycles; second dump at t = 1.5217089415841 (K3P2 and card 1.5217089415826:
   1.5e-12 apart, as the step change gives).
@@ -4397,7 +4397,7 @@ step, in the fields (4.27e-9 against 5.10e-9), per mode (D_s) and per shell; rul
 per-shell inequality of two random quantities of equal size at every one of 204 shells, which
 two rounding realisations do not meet. The distribution test below puts a number on that.
 
-### Prediction KD (06:47Z), distribution of the three differences (numbers for the ruling, not the rule)
+### Prediction KD (06:43Z; first written as 06:47Z by estimate, corrected from `date -u`), distribution of the three differences (numbers for the ruling, not the rule)
 
 `analysis/b57/k3r_stats.py` on k3r.json: over the over-bound shells, the medians of dC, dR,
 dCR within a factor 1.5 of one another; two-sample KS test of log dC against log dR with
