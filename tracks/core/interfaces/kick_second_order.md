@@ -561,7 +561,7 @@ the constraints are
     dM_i/dt = J_i + d_j cA_ij - (2/3) d_i cK + 8 pi Pi d_i cphi                           (8.2)
 
 (a second-order cPi enters M at third order only; cchi and cg_ij do not enter M). Kicks of
-the momenta alone, as both papers write them (P0 lines 652 to 668 and 690): seven functions,
+the momenta alone, as both papers write them (P0 lines 650 to 674 and 690): seven functions,
 four equations, and the general solution with ONE free scalar function f(x, t) of second
 order and a free transverse-traceless tensor (set to zero in every member here):
 
@@ -584,7 +584,7 @@ dtau, is neutral (the residual time reparametrisation of the synchronous gauge a
 order in gradients).
 
 **Does the long-wavelength system select a member?** The system both papers start from
-[VERIFIED at the lines]: P1 (SIeq), lines 103 to 109, "formulated in the uniform efolds
+[VERIFIED at the lines]: P1 (SIeq), lines 102 to 110, "formulated in the uniform efolds
 gauge": d phi/dN_b - pi = Sigma_phi; d pi/dN_b + (3 - eps1) pi + V'/H^2 = Sigma_pi; H^2 = V/(1
 - pi^2/(6 M_Pl^2)), every quantity that of the cell. P0 (SImine), lines 704 to 713, the same
 limit of its own equations: d_t Pi = -3 Pi - V'/H^> + (1/H) S_Pi with t = N_b, Pi = H^> d_t phi
@@ -623,9 +623,9 @@ gradient energy of a cell neglected (P0 line 506); (A3) amplitudes of the global
 Answer. (i) The long-wavelength system does select: K is slaved, chi is not kicked, and f is
 fixed by the slicing of simultaneity. (ii) It selects `k` (f = 0) if the kick is
 simultaneous in proper time, which is how both papers write their full equations (P0
-(CoarseGrainedADM), lines 652 to 668; P1 line 503), and `time` (f = f_N) if the process is
+(CoarseGrainedADM), lines 650 to 674; P1 line 503), and `time` (f = f_N) if the process is
 that of (SIeq)/(SImine), kicked at equal e-folds. The papers hold both readings and relate
-them at first order only (P0 lines 693 to 695: "evidence of small-gauge invariance of our
+them at first order only (P0 lines 694 and 695: "evidence of small-gauge invariance of our
 equations at first order", "the gauge-invariance of the fully non-linear equations is less
 obvious"). (iii) `pi` and `flow` are selected by no slicing: f = sPi (K1/K - Pi1/Pi) is not
 d(sPi dt_T)/dt for a dt_T that is a function of the state. They solve the constraints by

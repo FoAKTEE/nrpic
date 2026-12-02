@@ -41,7 +41,7 @@ equations.
 
 Kicks of the momenta only (cphi = cchi = cg_ij = 0, the structure of both papers: P0 writes
 sources into the equations of K, K~_ij and Pi and none into the definitions of the momenta,
-lines 652 to 668; "numerous null RHS in equations that encode either field definitions or
+lines 650 to 674; "numerous null RHS in equations that encode either field definitions or
 constraints", line 690 [VERIFIED]). Seven functions (cPi, cK, five of cA_ij), four equations.
 General solution, with f(x, t) an arbitrary second-order scalar function:
 
@@ -88,7 +88,7 @@ dtau of the coordinates with the momenta left alone.
 
 The system the two papers start from [VERIFIED at the lines]:
 
-- P1 (SIeq), lines 103 to 109, "formulated in the uniform efolds gauge ... patches of the
+- P1 (SIeq), lines 102 to 110, "formulated in the uniform efolds gauge ... patches of the
   universe are then evolving independently": d phi/dN_b - pi = Sigma_phi; d pi/dN_b + (3 -
   eps1) pi + V'/H^2 = Sigma_pi; H^2 = V/(1 - pi^2/(6 M_Pl^2)); all quantities of the cell
   ("^>"), the Sigma from the linear modes with dW/dN_b.
@@ -148,9 +148,9 @@ ANSWER. (i) The long-wavelength system does select: K is slaved (S1), chi is not
 and the second-order kick of the momentum is fixed by the slicing of simultaneity. (ii) It
 selects `k` (f = 0) if the kick is simultaneous in proper time, which is how both papers
 write their full equations (sources as functions of t on the slices of the run: P0
-(CoarseGrainedADM), lines 652 to 668; P1 line 503, k_sigma(t)), and it selects `time` (f =
+(CoarseGrainedADM), lines 650 to 674; P1 line 503, k_sigma(t)), and it selects `time` (f =
 f_N) if the process is the one of (SIeq)/(SImine), kicked at equal e-folds. Both readings
-are in the papers; they agree at first order (P0 lines 693 to 695: "evidence of small-gauge
+are in the papers; they agree at first order (P0 lines 694 and 695: "evidence of small-gauge
 invariance of our equations at first order"; "the gauge-invariance of the fully non-linear
 equations is less obvious") and differ at second by the total derivative (N). (iii) `pi`
 and `flow` are selected by no slicing: f = J_H^0/(16 pi Pi) = sPi (K1/K - Pi1/Pi) is not d(sPi
@@ -476,3 +476,8 @@ difference of M_a exceeds three times the realisations', clause K2 fails as writ
 member time is held, not the others. The second-order kick of Pi is added to the right-hand
 side of Pi inside a reduction kernel on the card (a parallel_reduce that also writes): if
 that were unsafe, K5 or K1 would fail grossly (not at rounding).
+
+(Correction of locators, 07:04 PST: the line ranges of the papers quoted in entry 1 were
+re-read with grep and corrected in place: P0 (CoarseGrainedADM) with its sources is lines
+650 to 674, the two sentences on gauge invariance lines 694 and 695, P1 (SIeq) lines 102 to
+110. The quoted words did not change.)
