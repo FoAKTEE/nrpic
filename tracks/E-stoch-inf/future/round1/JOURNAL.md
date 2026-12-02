@@ -126,3 +126,32 @@ Read with f1pair.py and f1pair_fig.py at the last dump, the same as entry 4.
   falls with the mesh spacing); axis and diagonal classes stay at 16 within [14, 18] to |n| = 32.
 - (c) On the shells below both crossovers, Q at 256^3 equals Q at 128^3 within 0.5 (the induced part is resolved).
 Refuted by |n|_x moving by less than a factor 1.3 (the low Q would then not be the leak) or by (c) failing.
+
+## entry-6 (2026-12-02 17:45 UTC, lead of E, batch 66): the 256^3 pair rewritten as a SIGN PAIR (before entry)
+
+Decision 0074 items 4(c) and 5(b): the 256^3 members run as a sign pair with the metric and the traceless curvature in
+their dumps; the amplitude pair of entry 5 (s = 1, 1/2) is withdrawn unrun and entry 5 is superseded by this entry.
+Entries E-f1-pair256p and E-f1-pair256m (lists f1_pair256p/m.list, deck usr256_pair.athinput: usr256_s with
+Axx..Azz added to dump_vars; release core-v0.12 card build; noise_mode_scale = +1 and -1, the 128^3 member's mode file
+nmax2 = 1024 and seed; priority 2; 1.0 card-hours requested each, about 0.6 expected each from q0147; disk 10.7 GB
+each, 21.5 GB the pair, 7.5 GB above the 14 GB of the approval because of the six curvature components 4(c) names).
+Comparison set: the s = 1 USR member of q0147 (run E-20261202-052337-ff9c6f1, 128^3, same modes and seed), read at
+the same last dump time. E = (h(+) + h(-))/2 and O = (h(+) - h(-))/2 of the TT part of the conformal metric per wave
+vector; shell power per |n| class as in f1pair.py.
+- Smoke (processors, 32^3, 2 cycles, both signs, run before entry): rc 0 for both, a t = 0 lean dump whose names are
+  the sixteen of dump_vars in order. Refuted by an unknown-name stop or other names.
+- (a) Both members complete; five lean dumps each with the sixteen variables.
+- (b) First order is the stencil leak alone (scalar sector only): the O power on face/generic shells with
+  16 < |n| <= 32 at the last dump lies below the 128^3 s = 1 member's TT power on the same shells (which is the leak
+  there: Q = 4.00 in entry 4) by a factor of at least 30 (core's U5: the leak symbol falls by 55.8 in amplitude from
+  32 to 64 cells; at k dx near 1 the factor per halving is smaller) [JUDGEMENT]. Refuted below a factor 10.
+- (c) The E power on the shells |n|^2 <= 4 at the last dump equals the 128^3 s = 1 member's TT power there (induced:
+  Q = 16.00 in entry 4) within 10 per cent: same draws, the second-order source of low q is fed by first-order modes
+  to |n| = 32 whose 128^3 stencil error is a few per cent [JUDGEMENT]. Refuted above 25 per cent.
+- (d) On face/generic shells E exceeds O out to |n| >= 18 (the 128^3 crossover of Q below 8 was near 11: a move by
+  at least 1.6). Refuted if the first face/generic shell with O > E lies below |n| = 14 (a move by less than 1.3).
+- What is claimed after the read, by decision 0074 item 4(b) only: E is the second-order response of the field
+  equations to the first-order fields of the coarse-grained mode set in geodesic slicing, independent of the kicks'
+  completion, with its power per shell in the code's gauge; it is not called the scalar-induced GW spectrum. The
+  per-vector comparison with sf_tt2 at 256^3 is not promised (the reference costs about 90 mesh transforms a stage;
+  core's tt_second_order.md section 10).
