@@ -1758,3 +1758,9 @@ seven decades above the paper's appendix figure).
   2.168e-4 (large NG); the notebook's alignment uses 2.261e-4 and 2.210e-4 (4.2 and 1.9 per cent larger).
   k_IR = 0.159 k_ref, first bin 0.22 k_ref, per-axis Nyquist 40.6 k_ref, last bin 44.8 k_ref (physical k_ref).
 - Failed predictions so far this session: A4 (inputs absent: they are present as background tables), B5.
+
+Entry b69-4 (2026-12-02T20:42Z): prediction D (disk), the command of run kb-20261202-202237-d00cfea.
+kb-data grows by about 145 MB against batch 68 (the archive 140 MB in kb-data/raw/zenodo_19387301 and 1 MB of
+extracted members; db unchanged: no snapshot this session); scratch/kb grows by under 5 MB (five small run
+directories, the scratch renderings and the debug pass). Refuted by a kb-data change above 0.3 GB or below
+0.1 GB, or a db change.
