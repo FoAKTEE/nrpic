@@ -285,3 +285,71 @@ Predictions (unit tests `analysis/tt2_ensemble/t_mean_unit.py`; refutation in br
 - Cost: step time proportional to the number of pairs, 4.4e-5 s a pair and step (97698
   pairs: 4.3 s); independent of N at fixed kick set and shells but for the number of
   steps.
+
+## Entry 3 (10:42): outcomes of M1 to M4 and of R2; what R5 will be compared with
+
+Runs: unit tests core-20261202-183430-99120bb (48 checks, none of the judged ones
+failed; `fig/fig_tt2mean_unit.png`, looked at); members core-20261202-181603-e396f23 (26
+of 26 exit 0, 13 dumps each, 155 s a run, 1.42 GB: the prediction of entry 0 held); mean
+references core-20261202-182933-cf58ab3 (slow roll) and core-20261202-182936-79358bb
+(inflection): 97698 pairs, 128 wave vectors, 4.55 and 4.62 s a step, 273 and 277 s to
+cycle 60, the exact variance 14 s a cycle and variant; readings core-20261202-183635-733d3a0
+(SR32) and core-20261202-183700-9cbd5ff (US32), `fig/fig_r2_{sr32p,us32p}.png`, looked at.
+A first trial of the unit tests outside a registered run showed two errors OF THE TEST,
+both mine and both corrected before the registered run: the aliased case at |q|^2 <= 9 had
+only collinear aliased pairs (kernel zero, so the control could not fail: now |q|^2 <= 14,
+60 live aliased pairs); the continuum comparison used a random g with a vector part, for
+which neither gauge formula is written (0.42 off: now g = 2 (dd - delta lap/3) E + h).
+
+| Test | Prediction (entry 2) | Outcome | Verdict |
+|---|---|---|---|
+| M1 = R1 | error <= 1e-7 at step 0.01 (expected 4.6e-8); ratio 14 to 18 | 4.56e-8; 16.93; largest at the first sample t = 0.25, 1e-10 at t = 3 | held |
+| M2 synthesis against `sf_tt2.Reference` | <= 1e-12 each | scalar 1.2e-15 (seen before the prediction), matter channel 1.6e-15, both sectors 16 and 32 cells (14958 pairs, three degrees of freedom) 2.0e-15 and 1.7e-15, aliased (8 cells, 2671 pairs, 66 aliased, 60 with a kernel) 8.8e-16, kicks off 9.3e-16; control sigma = +1: 3.6e-2 | held |
+| M3 = R3 gauge maps per wave vector | Poisson G1, 91 against `poisson_terms` <= 1e-12; flat F1, F2 against the mesh evaluation <= 1e-12; continuum: G1 + (F.1) = literal (E.8), F1 = F2 <= 1e-12; exact time shift: 0 | 2.6e-15 to 4.2e-15; 2.9e-15 to 6.3e-15; 2.2e-15, 2.9e-15 (and G1 = 91: 2.1e-15); 4.8e-16; -P[u g] 1.1e-15 to 3.4e-15 | held |
+| M3 band between the lattice forms, both sectors | 3e-3 to 1 of the gauge term at 16 cells, 4e-6 to 4e-3 at 32 cells | Poisson (G1 against 91) 3.2e-6 and 9.0e-8; flat (F1 against F2) 3.3e-7 and 3.8e-12; scalar sector, 16 cells: 1.9e-4 and 4.5e-5 | FAILED AS WRITTEN, by three to six orders: with both sectors the gauge terms are scalar x tensor and tensor x tensor products in which no derivative moves between the forms; my range was the predecessor's row for two scalar plane waves |
+| M4 Wick mean, 4000 draws | largest abs z <= 4 | 1.90 | held |
+| M4 exact variance (E.7) | sample/formula in [0.75, 1.33] every shell | 0.940 to 1.020 | held |
+| M4 Gaussian part alone | short by > 10 per cent on at least half of the shells | on all eight: the Gaussian share of the variance is 0.18 to 0.49 | held |
+| M4 controls | half: factor 2.00, abs z > 10; coherent: abs z > 4 on at least half | 1.98, smallest abs z 83; all eight shells (coherent over mean 1.34 to 3.60) | both fail, as they must |
+| R2, seed mean within 3 s.e. | at least 13 of 14 shells at t = 0.98, 1.96, 2.95, both decks | 14 of 14 at every time, both decks; largest abs z 1.44, 1.88, 1.48 (SR32) and 1.47, 1.71, 1.67 (US32) | held (the specification's 90 per cent: 100) |
+| R2 (i) per seed and wave vector | d <= 1e-3; synthesised seed mean within 2e-3 of the measured per shell | d 1.0e-4 to 4.3e-4 (SR32), 6.4e-5 to 2.9e-4 (US32); seed-mean ratio 0.99971 to 1.00004 at t >= 1.96, but 0.99356 to 1.00028 (SR32) and 0.99873 to 1.00022 (US32) at t = 0.98 | d held; the 2e-3 FAILED AS WRITTEN at t = 0.98 (6.4e-3 on the shell with the least power, 1.8e-29: [JUDGEMENT] rounding of the run), held from t = 1.96 |
+| R2 (ii) eight-seed scatter | seed variance over (E.7), mean over the shells, in [0.6, 1.6] | 1.13, 0.99, 1.13 (SR32); 1.20, 0.98, 1.06 (US32); over the Gaussian part alone 5.4, 2.9, 2.6 and 5.9, 3.2, 2.9 | held; the connected part is most of the variance |
+| R2 (iii) controls against the runs | half: fewer than 7 of 14 within 3 s.e. at t = 2.95; coherent: fewer than 13 | half: 1, 0, 0 (SR32) and 1, 0, 0 (US32) of 14; coherent: 8, 3, 2 and 9, 4, 3 | both fail, as they must |
+
+So R1, R2, R3 hold. One member's shell power scatters about the mean by 0.20 (48 wave
+vectors) to 0.71 (shell 1) of it at t = 2.95, of which the Gaussian estimate gives 0.14
+to 0.45: eight seeds fix the mean to 7 to 25 per cent a shell. Sizes at t = 2.95, 32 cells,
+|n|^2 <= 16 (mean power over the code's P[g2]; runs cf58ab3, 79358bb): matter term alone
+0.963 to 1.023 (SR32), 0.955 to 1.047 (US32); "dec" 0.954 to 1.048, 0.955 to 1.096;
+Poisson 0.991 to 1.075, 0.993 to 1.150; flat within 2e-3 of Poisson; the physical metric
+in the code's gauge (syn) 1.03 down to 0.74 (SR32) and 0.66 (US32); power of the geometric
+terms alone ("rest") 1e-4 to 8e-4 and 2e-4 to 2.8e-3 of the code's. Band between the
+lattice forms in the MEAN POWER: Poisson at most 1.0e-4 (SR32) and 6.9e-5 (US32), flat at
+most 3.5e-8. Leak: symbol factor per shell 0 (axes, diagonals) to 5.8e-5 (|n|^2 = 14);
+with the u2 measured in the eight pairs (even chi) the leak's response is at most 2.7e-6
+(SR32) and 1.4e-5 (US32) of X in rms per shell.
+
+R5, what the reference is compared with (the calculation is run and its number written
+here, entry 4, BEFORE the reference runs on an F6 deck). Deck: Track E's
+`future/round2/inputs/fs128_tensor.athinput` turned to the scalar sector at 32 cells
+(`noise_mode_scale = 1`, `noise_tensor = false`, the three scalar kicks false, `noise_nmax2`
+= 225, mode file `modes_fs_n4096.txt`), window at |n| = 12 (Track E's F6 values for 32
+cells, sigma = 30.674, sharpness 2.5133) and at |n| = 6 (sigma = 15.337, sharpness
+1.2566: the same width in k). Emission integral: for every pair k1 + k2 = q of the mode
+set, the de Sitter response at late time of a massless field in its Bunch-Davies state at
+t = 0, I = int_{eta*}^{0} d eta G_q(0, eta) Q_k1 Q_k2, G_q = -u2(q eta)/(q^3 eta^2), times
+the window of each mode and the TT projection of q(k1) q(k2). For sub-horizon pairs the
+integrand oscillates and I is its boundary term at eta*: every such pair adds the same
+power in the continuum, so the continuum's shell power grows as the NUMBER of modes
+below the cut (k_w^3: a factor near 8 for a doubled window, the divergence the paper
+names at its L689 [as read by Track E]); on the mesh the source carries the
+first-difference symbol, which is 0.59 of k at three quarters of the Nyquist wave number,
+so a mode there adds about 0.59^4/0.87 = 0.14 of a continuum mode: I expect a factor well
+below 8. The number: from the script `r5_predict.py` (discrete sum over the mode set,
+analytic mode functions with the mesh's frequencies and symbols, no Runge-Kutta, no
+metric terms).
+Prediction for an AthenaK sign pair of that deck (window at 12, 32 cells, to t = 2,
+seed of the deck), not yet run: both members exit 0 with the three kicks off; the even
+TT part at seven wave vectors |q|^2 <= 4 agrees with the synthesis from the pair
+responses, d <= 1e-2 at every dump from t = 0.4 [d > 5e-2; a refusal of the deck by the
+code].
