@@ -53,14 +53,20 @@ entry's reading states it beside every value.
   the modes of 128^3), so 4 pairs give 0.2 per cent; the USR-squeezed subset alone about 1-2 per cent. Refuted if the
   USR-squeezed subset exceeds the combined value by more than 3 s.e. (a USR remnant survives the end).
 
-### E-f7-tens128 (F7-d, mixed bispectrum, mirrored in both sectors; enter only if reading R2 of journal entry 4 finds a
-significant zeta-zeta-h signal in the USR boxes)
+### E-f7-tens128 (F7-d): NOT proposed now
 
-- Deck: `tensor/check/inputs/usr128_tensor.athinput` with mirrored members (`noise_mode_scale = -1` and
-  `noise_tensor_scale = -1` for the m member), seeds as G3 pairs 0-3. The pair mean removes every three-point term odd
-  in the first-order fields and keeps the second-order (induced) part.
-- 8 runs x 0.05 = 0.4 card-hours (request 0.5); dumps at tlim only with the 11 variables above: 8 x 0.18 GB = 1.5 GB.
-- Prediction entry: written after R2 is read (journal entry 4 states whether this entry is needed at all).
+Reading R2 (journal entry 4) found the tensor-on boxes consistent with zero and the induced mixed signal 2.6 x 10^6
+times below the kicked tensor field; R2b (entry 5) measured that induced signal on 16 existing scalar-only G3 pairs to
+0.2 per cent at no card cost. A mirrored tensor-on pair set (`noise_mode_scale = -1` and `noise_tensor_scale = -1` for the m
+member; pair means cancel every term odd in the first-order fields) would only be needed for statistics that need the
+tensor sources, e.g. <zeta h h> (the modulation of the kicked tensors by zeta), which this package has no estimator for
+yet. Cost if wanted later: 8 runs x 0.05 = 0.4 card-hours, 1.5 GB with lean dumps.
+
+### F7-0c (no card time): the remaining G3 pairs
+
+`read_g3_tensor.py --pairs 16-127` on the existing final dumps (about 15 minutes on 4 cores) gives the induced mixed
+amplitude to about 0.08 per cent and a per-configuration shape of the induced <zeta zeta h> (the reader would first save
+the per-configuration even part, which it does not yet).
 
 ## Not proposed
 

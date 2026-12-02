@@ -17,6 +17,7 @@ kick2/dn_pairs of this round measures by how much. Where this matters it is said
 | `test_estimators.py` | tests T1-T10 (journal entry 1) and, with `--followup`, T2b, T9b, T10b (entry 2) |
 | `read_g3.py` | reading R1: the saved zeta and R^NR maps of the 128 mirrored G3 pairs (`--replot` redraws from the json) |
 | `read_tensor.py` | reading R2: tensor and mixed bispectra of the 128^3 tensor runs against zero, with surrogates |
+| `read_g3_tensor.py` | reading R2b: the induced TT field of the mirrored scalar-only G3 boxes (even and odd parts) |
 | `CARDS.md` | what a production measurement needs, entries proposed to the lead (none entered) |
 
 ## Results (each with its run; figures looked at)
@@ -36,7 +37,13 @@ kick2/dn_pairs of this round measures by how much. Where this matters it is said
 | R1 shape | chi^2 of one constant 120/128 (per-configuration precision 0.44 per cent): local; squeezed 0.011098 +- 0.000032, equilateral 0.011069 +- 0.000012, USR legs (|n| >= 13) 0.011067 +- 0.000010 | 130356-ab71a7a, figure 131136-d7ed58a |
 | R1 the state at N_f (-R^NR) | -0.000505 (= -(5/3) a_R), non-local: chi^2 12964/128, squeezed 0.90 and the most squeezed 0.6-0.9 of the combined value; the end-surface map gives 0.01158, map + state = 0.011075 | 130356-ab71a7a |
 | R1 against the exact expectations | sharp-end USR f_NL = 5/2 (2604.00978v3 main.tex L1074-1078; 1712.09998v2 nonattr7.tex L224-225, L615): measured value 226 times smaller; smooth end (1712.09998v2 L124-125, L689-697): f_NL ~ 5 eta_0/12, 0.0098 with eta_0 = eps2 at N_f [JUDGEMENT], 12 per cent below; the delta-N formula of L689-690 is what the end-surface map evaluates | - |
-| R2 tensor and mixed bispectra | journal entry 4 | see there |
+| R2 tensor-on boxes (SR128T, SR128Th, USR128T, USR128Th) | <hhh> and <zeta zeta h> consistent with zero against 16 phase-randomised surrogates (e.g. USR128T chi^2 19.1/28 and 61.3/55); a part of h of the form c TT[d zeta d zeta] below 0.4 per cent of rms h (3 s.e.) | E-20261202-131108-3ef2d53 |
+| R2 scalar-only USR128S | TT field rms 3.2e-12 with a mixed bispectrum of the pattern TT[d zeta d zeta], c = (1.107 +- 0.031)e-15 (36 s.e.), the same with both projectors; <hhh> chi^2 834/28 | E-20261202-131108-3ef2d53 |
+| R2b 16 mirrored scalar-only G3 pairs | even part c = (1.0916 +- 0.0023)e-15 (zeta), (1.0907 +- 0.0023)e-15 (-R), pair scatter 0.85 per cent; odd part (-0.9 +- 1.7)e-18; <hhh> even chi^2 159835/28, odd 31.7/28; shape departs from the template by about 10 per cent (weighting test) | E-20261202-132436-e4f97f4 |
+
+Decision 0069 for R2/R2b: the consistent kick leaves the TT field unchanged within rounding (0069 item 2), so the
+induced TT statistics are the least completion-exposed numbers here; they are still read with the first-order kick,
+and the TT gauge (geodesic slicing) is not mapped to a published convention (0069 item 2(e)).
 
 Decision 0069 for R1: the map's part (0.01158) does not depend on the kick's second-order completion; the state's part
 (-0.000505, 4.5 per cent of zeta's) does, and its non-local shape is a statement about the first-order kick only.
@@ -52,6 +59,7 @@ harness/bin/nrpic-run submit --kind scouting --gate G3 --launcher local --packag
 # follow-up: ... test_estimators.py "$NRPIC_RUN_DIR" --followup --first-run <dir of the first test run>
 # R1: ... read_g3.py "$NRPIC_RUN_DIR" --read <each G3 reading dir, as in run E-20261202-130356-ab71a7a's manifest> --procs 2
 # R2: ... read_tensor.py "$NRPIC_RUN_DIR" --case LABEL=<dump> [--diff LABEL=<dumpT>,<dumpS>] --surrogates 16
+# R2b: ... read_g3_tensor.py "$NRPIC_RUN_DIR" --read <G3 reading dirs> --pairs 0-15 --procs 2
 ```
 
 The exact commands are in the manifests `tracks/E-stoch-inf/runs/<run id>/manifest.json`. Cost: tests 5 min on 4 cores;

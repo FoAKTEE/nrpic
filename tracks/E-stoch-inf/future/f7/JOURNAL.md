@@ -261,3 +261,27 @@ with variances from 3 pairs): the registered run reads pairs 0-15 instead of 0-7
 written; the dev numbers are not used. Added: the odd part of <hhh> need not vanish configuration by configuration in
 a single box, but its mean over 16 pairs is predicted consistent with zero (chi^2/dof below 2 with 15-pair variances);
 refuted above 3.
+
+## Entry 5 (2026-12-02 05:30 PST): outcome of R2b (run E-20261202-132436-e4f97f4, 16 mirrored G3 pairs)
+
+`g3_tensor.json`, `fig_f7_g3_tensor.png` (looked at: per-pair even and odd amplitudes, chi^2 of <hhh>).
+- HOLDS: the even part (pair mean) of the mixed bispectrum projects onto TT[d zeta d zeta] with c = (1.0916 +- 0.0023)
+  x 10^-15 for the delta-N zeta and (1.0907 +- 0.0023) x 10^-15 for -R^NR (ratio 1.0009, within the predicted 1 per
+  cent); pair-to-pair scatter 0.85 per cent; against USR128S's single box 1.107 +- 0.031: -0.5 of its errors.
+  The 16 G3 boxes (deck g2prod usr_prod, seeds 20262000-15) and USR128S (deck usr_paper with tensor sources off) carry
+  the same induced TT pattern: it is a property of the model and the code at 128^3, not of one seed.
+- HOLDS: the odd part (half difference) is (-0.9 +- 1.7) x 10^-18, chi^2 58.6 for 55 dof (zeta), 45.1 (-R): zero.
+- <hhh>: even part chi^2 159835 for 28 dof (the induced TT field has a large three-point function); odd part 31.7 for
+  28 dof: zero, as predicted.
+- A caution I did not predict: weighting the single members (variance of even plus odd parts) gives c = 1.197 and
+  1.212 x 10^-15 for the + and - members, 10 per cent above the even-part weighting. A pure template signal would give
+  the same c under any weights, so the measured mixed bispectrum departs in shape from TT[d zeta d zeta] by about 10
+  per cent; c is a projection onto that template, not a fit of it. The per-configuration ratio to the template was
+  not saved and is not judged here.
+- Scale: the induced TT field of these boxes has rms 2.9-3.1 x 10^-12 (code units), the kicked tensor field of the
+  tensor-on boxes 8.1 x 10^-6; the pattern c TT[d zeta d zeta] is 2.5 per cent of the induced rms (USR128S).
+- Decision 0069: the consistent kick changes nothing in the TT field within rounding (0069 item 2), so this second-order
+  TT statistic is the one of the package least exposed to the completion; zeta enters at first order here (its
+  second-order part enters at third order, confirmed by the zeta/-R ratio 1.0009). It is still read with the
+  first-order kick, and the gauge of the TT field (geodesic slicing, zero shift) is not mapped to a published
+  convention (decision 0069 item 2(e)): no comparison with a published induced-tensor formula is made.
