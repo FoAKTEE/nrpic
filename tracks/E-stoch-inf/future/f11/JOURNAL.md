@@ -36,3 +36,25 @@ Predictions:
   c none; d recross), t_x(a) = 2 to 1e-10.
 - TD: the SU map from a dump to phi* equals the exact dN to <= 1e-5.
 - TE: the scalar part (1/4) Lap^-1 d_i d_j (gt_ij - delta_ij) of an analytic E equals Lap E/3 to <= 1e-12.
+
+## Entry 2 (2026-12-02 01:25 PST): decks, and predictions for the first-order lattice - Langevin difference
+
+Inputs written by `scripts/make_deck.py inputs` (deterministic, no run): table `inputs/paperA_table.txt`
+(4001 rows, phi_c a node, so the code's cubic Hermite reproduces the piecewise cubic exactly), mode files
+`inputs/modes_pa_{s1,s01}_n{64,256,1024}.txt` (exact USR mode function at N_b = 2 with the background's H
+and eps1 = 3.7786e-5 there; a [JUDGEMENT], paper A gives no state before N_b = 0), decks `inputs/pa_s1.athinput`
+(sigma = 1, box 2 pi) and `inputs/pa_s01.athinput` (sigma = 0.1, box 20 pi, cfl 0.025 for the same step
+0.049 at 32 cells). Background check: crossing of phi_c at N_b = 3.04496 (repro/langevin: 3.045, rk4 with
+step 0.001), eps1 = 3.7786e-5, 9.3666e-8, 4.169e-10 at N_b = 2, 3, 4 as the 'tuned' summary of run
+E-20261123-021043-d00a314 (3.7786e-5, 9.3664e-8, 4.169e-10); H(t = 0) = 1.
+
+Predictions for `scripts/linear_lw.py` (first order, same modes, window and initial slice on both sides):
+- sigma = 1: the long-wavelength part D_k raises the Langevin variance: var_LW/var_lattice - 1 between +0.05
+  and +1.0 at every N_b in 3..6 and every box (k^2/a^2 W R acts at injection, k = sigma a H, and USR (eps2 = 6)
+  carries it into the growing mode). Refuted: below +0.05, above +1, or negative.
+- sigma = 0.1: |var_LW/var_lattice - 1| < 0.01 everywhere (suppression sigma^2 = 0.01 times an O(1) factor).
+  Refuted: 0.01 or more.
+- Sampling: relative standard deviation of the one-point variance of one box (Gaussian field, these modes) at
+  N_b = 6: 32^3 in [2, 6] per cent, 64^3 in [1, 2], 128^3 in [0.3, 1], 256^3 in [0.1, 0.4] (the spectrum rises
+  towards the box's highest modes, so the top e-fold of modes dominates). Refuted: outside by more than a
+  factor 2.
