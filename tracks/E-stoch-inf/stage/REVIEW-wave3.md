@@ -1201,3 +1201,35 @@ that of the hybrid term is stated." Replaces "of the same order, a^2 times Delta
 **Findings on record**: q0151's F6A1000 starts on a slice whose background ignores the tensor energy (rho_gw/rho_b =
 0.23): a request to core (outbox). mech.py and fs_read.py are the lead's readers; the first q0150 read failed on a reader
 defect (kept). No helper package is rejected.
+
+## V. Batch 70 (2026-12-02 13:56- PST, lead of E alone): repro/seeds, the kicks-off member, q0154, the draws, the package rebuild
+
+**repro/seeds** (helper package of batch 64; README, JOURNAL entries 1-4, results, figures). One number recomputed with the
+lead's own lines from the registered dumps (run E-20261202-222931-afb3a48, `stage/review_b70.py`, reader
+ladder_lib.read_dump and a hand-written type-7 quantile, not the package's amp_rows/np.percentile;
+`stage/review70/fig_review_b70.png` looked at):
+
+| Claimed (seeds60.json) | Recomputed | Verdict |
+|---|---|---|
+| fifty new seeds, delta phi/phi_b half-width at dump 8 (N = 2.07): mean 6.746e-6, sd 0.724e-6, min 5.50e-6 (U51) | mean 6.7464e-6, sd 7.2325e-7, min 5.4962e-6 (U51); every seed equal to the package's value to 6.7e-16 | CONFIRMED |
+| r = 0 of 50 below P1's value over (2 pi)^(3/4) (5.207e-6) | 0 of 50 below 5.2067e-6 | CONFIRMED |
+
+Also looked at: `fig/fig_seeds60.png` (P1's value left of every seed in the ECDFs of the primary row and of J; the
+Gaussian field's tail), the byte checks of entry 3 (A and B hold), the decision rule of entry 1 written before the runs.
+Not recomputed: the Gaussian-field tail probabilities (grf_tail.py; quoted as the package's, the rank test is the
+verdict's number). Applied: `patches/RESULTS_B4c.patch` (repro/gaps RESULTS.md row B4c and its bullet),
+`patches/note_B4c.patch` (Sec. III E paragraph, Discussion sentence, Table IV row), the eight ledger rows (the two
+ten-seed width rows they supersede removed from `repro/gaps/note/ledger_rows_gaps.csv`; the delta K peak row kept).
+R26 E-20261202-222958-620db5a (244 rows), R27 E-20261202-223638-399c887 (245 rows with the kicks-off row), compile
+E-20261202-223819-38f7569 (45 pages, 0 undefined; pages 6 and 26 read). Verdict on the package: its result stands as
+decision 0079 item 4 records it. Nothing WRONG found.
+
+**The kicks-off member** (decision 0079 item 4; repro/seeds entries 5-6): run E-20261202-220138-4a0a2fc, reading
+E-20261202-223600-c76996d. The lead's prediction (w_off/w_on about 0.2) is REFUTED: 0.70-0.78 in the five early rows;
+the initial slice carries 49-60 per cent of the early variance, more than P1's deficit (34-45 per cent), and both fall
+with N. Both candidate causes act through the slice and are of sufficient size; the run cannot separate them; no
+cause named. Recorded in the note (one sentence, one ledger row).
+
+**q0154** (third mesh of the variance set): closed (E-20261202-145133-438f4f2), read with entry 25's reader
+(E-20261202-222926-1bb3c8e); P24-1 to P24-3 hold on four seeds, p = 5.543; entry 26 holds; (V) restated in
+stage/G3/OPEN.md (batch 70 update) with the mesh dependence in numbers and without a cause.

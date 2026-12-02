@@ -53,3 +53,42 @@ Predictions (D1-D6), judged on the eight seeds at the G3 reading time N_f (dump 
 
 What would change the track's statements: a failure of D2 or D3 (a one-point or delta-N statistic of G3 that moves
 with the ensemble); a failure of D5 (the F4 residual and the constraint norms of G2 would then depend on it).
+
+## Entry 2 (2026-12-02 14:55 PST): outcomes of D1-D6
+
+Runs: members E-20261202-220215-015ea59 (17 members, 9 min each on one core, all rc = 0); reading
+E-20261202-223858-697c3bf (`results/draws.json`, `fig/fig_draws.png`, looked at; panel (d) plots HALF the variance, a
+slip of the plotting line, the ratios of panels (b) and (c) are unaffected); paired coefficients and tails
+E-20261202-225200-f7f7997 (`results/draws_extra.json`). Times: dumps at t = 0, 2.65, 5.25, 7.85, 10.44 (N_f).
+
+- D1 HOLDS: cp000 (noise_draws = pair on core_noise-draws) equals fp000 (core_kick-order2b, option absent) byte for byte
+  in all 12 output files (5 dumps, 5 mode files, two histories). The pair members of dn_pairs are therefore this
+  executable's pair members: no build is mixed.
+- D2 FAILED AS WRITTEN, not refuted: var(zeta) at N_f, pair mean of signs, independent/pair - 1 = -2.97 +- 1.21 per
+  cent (2.45 s.e.; t with 7 dof p = 0.04); var(phi) and var(Pi) give the same number at t >= 7.85 (one statistic of
+  the frozen modes); at t = 2.65 var(phi) +5.1 +- 8.4 per cent, var(Pi) +3.9 +- 7.2 per cent. Ensemble means: pair
+  4.413e-3 +- 0.064e-3, independent 4.278e-3 +- 0.048e-3. The realisations are correlated only partly (odd parts
+  differ by 1.2 of their rms), so the test resolves a few per cent; the (V) excess (0.30 per cent) is 10 times below
+  it. Whether the -3 per cent is a sampling fluctuation or not is open at eight seeds (24 more seeds, about 3.6
+  core-hours at 32^3, would halve the error).
+- D3 HOLDS: a_zeta independent - pair = +1.0e-6 +- 4.1e-6 (0.25 s.e., 1.5e-4 relative); a_R -1.0e-6 +- 4.1e-6 (0.25
+  s.e., -0.55 per cent of a_R); the map's part a_zeta + a_R unchanged to 1.4e-9 (2e-7 relative); skewness -5.8e-5 +-
+  3.3e-5 (1.7 s.e.; -2.1 per cent, what the -1.5 per cent in sigma gives through skew = 6 a sigma); excess kurtosis
+  -0.013 +- 0.023; tail counts beyond +-2 and +-3 own sd: differences +9.4 +- 8.5, +9.9 +- 8.5, -1.4 +- 2.9, -1.8 +-
+  3.0 of 735, 735, 44, 43 (all within 1.2 s.e.).
+- D4 HOLDS where the momentum is present, with a finding: pair, t = 2.65: <M_x> = -4.67e-13 +- 0.09e-13 (51 s.e.),
+  <M_y> 6.8 s.e., <M_z> 0.9 s.e.; every seed has the same sign; t = 0: 3.8 s.e. Independent, t = 0 and 2.65: every
+  component within 2.1 s.e. of zero. NOT predicted: from t = 5.25 on BOTH ensembles carry a box mean of M that is equal
+  in x, y and z (about -3e-17 at t = 5.25, +2.5e-18 to +3.8e-18 at t >= 7.85; 12-15 s.e. in the independent ensemble)
+  and is not the field momentum (8 pi <Pi D_x phi> is 1e-21 there): a second homogeneous residual of the constraint
+  record, present with one draw and two, 1e-3 of rms|M| at N_f. No cause named.
+- D5 HOLDS within 3 s.e. but not everywhere within 2: paired relative difference of rms|M| -2.8 +- 1.7, -2.6 +- 2.0,
+  -0.7 +- 1.6, -0.28 +- 0.14 per cent at t = 2.65 ... 10.44; of <|M|/[M]> -2.4 +- 1.3, -1.3 +- 1.4, +0.9 +- 1.1, +1.9
+  +- 0.7 per cent (2.85 s.e. at N_f; below the 2 per cent of the refutation bound). At t = 0 (slice, few modes) +42 +-
+  40 and +11 +- 14 per cent. The box mean is at most 6 per cent of rms|M| at t = 0 and 5e-4 at t = 2.65 in the pair
+  ensemble: the local norm is not carried by it.
+- D6 HOLDS: pair <Pi D_x phi> = -1.85e-14 +- 0.04e-14 at t = 2.65 (51 s.e., all eight seeds -1.66e-14 to -2.02e-14),
+  8 pi times it equals <M_x> to 0.3 per cent (1.0034; 1.0000 at t = 0); independent -1.5e-18 +- 1.4e-16 (0.01 s.e.).
+Summary of the predictions: D1, D3, D4 (as stated), D6 hold; D2 failed as written by a 2.45-s.e. deviation (not
+refuted); D5 failed as written at one dump of one norm by 2.85 s.e. (not refuted); the isotropic box-mean residual at
+t >= 5.25 was not predicted.
