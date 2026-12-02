@@ -99,3 +99,49 @@ the box covers the rise of the peak, not the peak.
   (L586); I compute it exactly for the linear spectrum with my own derivation of its normalisation; prediction:
   |dOmega/Omega| <= 1e-3 at every k (it is F^2 times P times an order-one integral); the C and Z terms
   (L575-583) are not computed and are taken as the same order [JUDGEMENT].
+
+## Entry 3 (2026-12-02 14:40 UTC): outcomes of entry 1, and predictions for the follow-up tests T7
+
+Runs: E-20261202-142626-553e0f9 (failed, syntax error in tests.py), E-20261202-142634-09db7a2 (failed writing numpy
+booleans to json), E-20261202-142856-06c30ea (stopped by me: log(0) on the singular line, cancellation in
+-2 + t(2+t) for t within 1e-16 of sqrt3 - 1 with 45 grading levels; fixed by the factorisation (t - T0)(t + 1 + sqrt3)
+and 36 levels), E-20261202-143122-191faa9 (completed; `tests.json`, `fig_tests.png` looked at: the delta curve with its
+zero at k~ = 0.816 and resonance at 1.155, the lognormal filling the zero, the infrared tail parallel to the erf form
+with a constant offset, the broad lognormal on L986).
+- T0 FAILED AS WRITTEN by rounding: kernels agree to 7.2e-14 (L300-301 vs L305-306) and 2.2e-13 (vs 2604.03628), the
+  geometric factor to 1.6e-12 against the bound 1e-12 (cancellation in 4v^2 - (1 + v^2 - u^2)^2 near the triangle edges).
+- T1a HOLDS: closed form L322-323 against the kernel, 5.6e-13 over 3996 points.
+- T1b FAILED AS WRITTEN: ratios to erf x L322 are 0.566, 0.680, 0.867, 0.985, 0.995, 1.438, 1.011 at k~ = 0.02, 0.05,
+  0.1, 0.3, 0.5, 0.8, 1.6. Two things my prediction missed. (i) k~ = 0.8 sits next to the zero of the delta result
+  at k~ = sqrt(2/3) = 0.816 (the factor (3k~^2 - 2)^2 of L322, u^2 + v^2 = 3): there any width fills the zero, so the
+  ratio is not near 1. (ii) For k~ <~ Delta the ratio falls to about 0.54, not to 1: the erf form treats the kernel
+  as constant across the triangle |u - v| <= 1, but at large u, v the integrand carries the geometric factor
+  (1 - s^2)^2, whose average over s is 8/15 = 0.533 [JUDGEMENT until T7b].
+- T2 HOLDS: Q(1) = 0.82224356 (base grid), 5.5e-9 below the comment's 0.8222435684; P_h coefficient 19.7338 (L348).
+- T3 FAILED AS WRITTEN at one entry: all printed digits reproduced for n_s = 0.4, 0.6, 1.0, ..., 2.0, 2.2 and 0.9655
+  (0.814915 against 0.8149), except n_s = 0.8: 0.795859 against the printed 0.7956 (3.3e-4); n_s = 2.4: 708.31
+  against 708.2 (1.6e-4, inside the 0.5 per cent allowed; its analytic tail beyond t = 1e12 is 72.8 of it).
+- T4a FAILED AS WRITTEN: ratio 0.540-0.552 for k~ = 1e-3 ... 3e-2 (0.639 at 0.1, 0.909 at 0.3), the same 0.54 as in
+  T1b; local slope 2.657 at k~ = 2e-3 against [2.85, 3.15]: my window forgot that Omega_delta carries
+  ln^2(4/(3 k~^2)), whose logarithmic derivative is -4/ln(4/(3k~^2)) = -0.31 there; 3 - 0.31 = 2.69.
+- T4b HOLDS: C(k) = 2.708, 2.661, 2.600, 2.536, 2.464 at k/k_p = 1e-4, 3e-4, 1e-3, 3e-3, 1e-2, falling
+  monotonically, inside [2.2, 3.2]; kb's independent run kb-20261202-092032-3a4a920 has 2.709, 2.601, 2.464 at
+  1e-4, 1e-3, 1e-2 (agreement to 3e-4). The review's 12 (L1012) is 4.4-4.9 times these: kb's finding stands.
+- T5 FAILED AS WRITTEN at small Delta: mine / (0.125 A^2/Delta^2) = 0.825, 0.962, 1.022, 1.040 at Delta = 1, 2, 4, 8,
+  approaching the predicted limit 1.047 = Q(1)/(2 pi 0.125) from below. My windows for Delta = 1 (0.85-1.15) and 2
+  (0.98-1.10) were too narrow. What the test was for holds: L986 carries KT's normalisation, not the review's factor 4.
+- T6 FAILED AS WRITTEN: the refined grid (dz 0.01, 128 s panels) moves Q(1) by -6.3e-8 (bound 1e-8), and away from
+  the source comment (base 5.5e-9 below it, refined 6.8e-8 below).
+
+Predictions for T7 (`scripts/tests2.py`), written before it runs:
+- T7a the zero at k~ = sqrt(2/3): at k~ = 0.8 the excess Omega_Delta/Omega_delta - 1 is a smoothing of the zero, so it
+  scales as Delta^2: from Delta = 0.02 to 0.01 it falls by a factor 3-5. At k~ = 0.7 and 0.9 (away from the zero)
+  the ratio is within 1 per cent of 1 at Delta = 0.02. Refuted if the excess at 0.8 does not fall by at least 3.
+- T7b the infrared ratio: for k~ << Delta the ratio equals R(t) = int_0^1 ds G x^2 bar I^2 (t, s)/(G x^2 bar I^2)(t, 0)
+  at t = 2/k~ - 1 (the s density is flat over [-1, 1] when sqrt2 Delta/k~ >> 1). Prediction: R(1999) is within
+  2 per cent of the measured 0.540 (Delta = 0.05, k~ = 1e-3) and slightly above 8/15. Refuted if not within 2 per cent.
+- T7c Q(n_s) on a fine n_s grid 0.6-1.0 (step 0.05), base and refined grids: a smooth curve through 0.7984 (0.6) and
+  0.8222 (1.0) that passes 0.7959 at 0.8, i.e. the printed 0.7956 is not on the curve of the other printed entries.
+  Refuted if my curve shows structure at 0.8 or base and refined differ there by more than 1e-6.
+- T7d Q(1) on a third grid (dz 0.005, 256 s panels): converges to within 1e-7 of the refined value; which of base and
+  refined is nearer is not predicted.
