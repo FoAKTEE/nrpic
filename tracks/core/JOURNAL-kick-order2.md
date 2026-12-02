@@ -854,3 +854,50 @@ reads HELD FOR RULING and the difference is searched as a defect.
 - **Card entry queued: q0156** (label core-k2-card, priority 2), list `card.list`, 0.25
   card-hours requested (a few card-minutes expected), about 0.45 GB of outputs. Eight
   entries wait ahead of it (seven at priority 2); not waited for.
+
+## Entry 18 (2026-12-02 01:36 PST): outcomes of Q8, Q9, Q12
+
+Readings: core-20261202-093347-76f0ab0 (bytes and lattice; figure `fig_k2b_cases.png`
+looked at: MeshBlocks and restart on the line "all identical", the lattice run with the
+option falls to 6.3e-13 and 1.4e-13 and rises again at t = 2 while the run without rises
+steadily), core-20261202-093423-1bc9618 and core-20261202-093526 (pair; see below), the failed reading
+core-20261202-093501-2a11deb (time tolerance 1e-12 too tight for the step realisations,
+whose times differ by 1e-12 relative; loosened to 1e-9 and rerun).
+
+- **Q7 records.** One against eight MeshBlocks: `.sf.hst` and `.sf.tens.hst` rows differ by
+  at most 1.1e-14 and 1.3e-14 relative, `.sf.con.hst` by 5.3e-3 relative in its worst
+  column, with and without the option alike (5.32103582830635e-3 both): the signed box
+  means of H and M_a, sums of terms of both signs near zero. Not judged (as written).
+- **Q8 held.** RSB, continued with `-r` from RSA's restart file of t = 0.5 (run
+  core-20261202-092300-06ccb87): its two dumps (t = 0.785, 1.03) equal RSA's in every field,
+  their `.modes` and `.tmodes` files are identical (4 of 4), and the 10 record rows after
+  the restart are identical in all three record files.
+- **Q9 held.** (a) the slice of CL equals CKP's in 27 of 27 fields; (b) rms M without box
+  mean, CL over NL: 0.0698 at t = 0.54 (bound 0.12) and 0.0082 at t = 1.03 (bound 0.02),
+  then 0.0095 (1.52) and 0.065 (2.01); (c) CL's later dumps differ from CKP's (largest
+  field difference 4.3e-12 at t = 0.54 growing to 8.1e-8 at t = 2.01). Not predicted:
+  CL's rms M without box mean equals CKP's (shells) to four digits at t = 0.54, 1.03, 1.52,
+  2.01 (6.341e-13, 1.362e-13, 3.017e-13, 3.121e-12 against 6.341e-13, 1.362e-13, 3.0e-13,
+  3.11e-12): the remainder at t = 2 does not come from the dispersion of the shell mode
+  functions (which `lattice` removes) [measured; what it says about item (3) waits for
+  P10, P11].
+- **Q12: (a) failed as written at t = 0.54, held from t = 1.0; (b) failed as written for the
+  odd part of M, held for phi and gt_xy; (c) held.** Both sectors, pairs of signs (run
+  core-20261202-092323-2023478): rms of the even part of M without box mean, with over
+  without the option: 0.995 (t = 0.15), 0.722, 0.429, 0.316, **0.219 at t = 0.54 (bound
+  0.15)**, 0.151, 0.096, 0.058, 0.040, 0.029 (t = 1.03; bound 0.1), 0.019, 0.013 (t = 1.23).
+  The fall is slower than I assumed at t = 0.5: the even part at t = 0.54 is 3.0e-12
+  against the 1.4e-11 without, i.e. what is left is the slice's residual (1.05e-11 at
+  t = 0) still decaying, not the kicks. The odd parts: phi 9.4e-11 to 1.2e-10, gt_xy 1.0e-10
+  to 3.3e-10 relative (bound 1e-8: held); **M 3.9e-3 to 2.1e-2 relative (bound 1e-3; above
+  the refuting ten times at t = 0.15 to 0.34)**, i.e. 1.8e-14 to 4.3e-14 absolute against an
+  odd M of 1.8e-12 to 5.1e-12. Even K without box mean: 3.2e-12 to 6.2e-12 with against
+  4.6e-13 to 1.7e-12 without (factor 2.2 to 7 at t <= 0.54; (c) asked for more than 2 at
+  t = 0.5: held).
+- **The odd change of M is rounding, tested.** The pair whose step differs by 1e-12
+  (BPu, BMu against BP, BM, run core-20261202-093526) changes the odd part of M by 3.7e-3
+  to 2.0e-2 relative (1.7e-14 to 4.1e-14 absolute), phi by 1.0e-10 to 1.2e-10 and gt_xy by
+  3.9e-11 to 3.0e-10: the same sizes as the option's changes at every dump. This run
+  could have shown an option-made change above the rounding spread and did not. My bound
+  1e-3 was written without knowing that the odd part of M is a field of 2e-12 to 5e-12
+  computed as differences of a metric of size 1/chi (rounding 2e-14 to 4e-14).
