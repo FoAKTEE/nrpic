@@ -21,6 +21,7 @@ Units G = c = 1 throughout; lengths and times in units of the initial black-hole
 | K^r_r, K^theta_theta | mixed components of the extrinsic curvature (KL, KT in the files) | Sec. III A |
 | rho, rho_0 | rest-mass density of the dust; its plateau value | Sec. III A |
 | f | slicing function of the vacuum transition, K^theta_theta = -f (2M/R^3)^(1/2) | Sec. III A |
+| eta | damping parameter of the Gamma-driver shift (`<z4c> shift_eta`; 2 in every run, 1 in the gauge leg G-8-e1) | section "Growth law on two meshes" |
 | R_w, R_in, R_out | Schuecking radius, wall (innermost dust), outer dust edge | Sec. III A |
 | tau | proper time of a dust particle or tracer | Sec. III A |
 | E | specific energy of a shell or tracer (LTB energy function) | Sec. IV A |

@@ -675,7 +675,9 @@ def main():
                f"{fnum(GJ['G3_E1']['max_abs'], 2)}; {fnum(GJ['mesh']['max_abs_late'], 2)}", ["g3_gauge"]),
               (g3, r"gauge leg: growth difference after the $20$--$40M$ mean, $100$--$400M$: mean; standard deviation",
                f"{fnum(GJ['growth_diff_100_400']['G-8-e1']['mean'], 2)}; {fnum(GJ['growth_diff_100_400']['G-8-e1']['sd'], 2)}",
-               ["g3_gauge"])]
+               ["g3_gauge"]),
+              (g3, r"horizon coordinate radius (smallest) at the last search: $M/8$, $\\eta=2$; $\\eta=1$ ($M$)",
+               f"{GJ['G-8']['minradius_last']:.2f}; {GJ['G-8-e1']['minradius_last']:.2f}", ["g3_gauge"])]
 
     # ---- write ----
     rows = ["% generated from registered run outputs; do not edit"]

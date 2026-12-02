@@ -114,6 +114,7 @@ RUNS = {
     "g3_legs": "D-20261201-133352-d1a0523",  # G-8, G-12u, G-8-4N, FL16 read with g3/amend/tools/legs_read.py
     "g3_probe_fig": "D-20261201-133715-bd0780f",  # finder-grid and vacuum probes (probe_fig.py)
     "g3_t6u": "D-20261129-010630-a0fa938",   # T-6u: M/6 on the card to 2 M (the search at t = 0)
+    "g3_gauge": "D-20261202-094032-e24dab7",  # G-8-e1 (shift_eta 1) against G-8, G-12u, G-8-4N (gauge_read.py)
 }
 
 CHECKED = []   # (run_id, relative path, "sha256 ok" | "no sha256sums.txt (wave-1 run)")

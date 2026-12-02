@@ -555,3 +555,42 @@ the particle file and of the card; cost of each new deck from its smoke test bef
   16N within 0.1 per cent). [JUDGEMENT, written now: entry 16 found e-bar_4N above e-bar_N by 2-3e-4 late and the N - 4N
   rms rising to 6.6e-4; if that is run-to-run scatter, G3-G4's ordering can fail in single windows; I do not change the
   criterion.]
+
+## Entry 20 (2026-12-02 01:45 PST, lead of batch 60): outcome of G-8-e1 (q0128) and of the 16N data
+
+G-8-e1 closed by `nrpic-run finish` (D-20261201-134058-85c7b81: 206 files, 52.9 GB, 2.1936 card-hours by sacct over
+jobs 5999, 6008, 6017). Read with `tools/gauge_read.py`, run D-20261202-094032-e24dab7 (`gauge_read.json`,
+`gauge_read.png` looked at). Against entries 14 and 18:
+- Run items HELD: 400 M within the cap (3 segments); cost 2.19 in [1.9, 3.0]; every dust removal by reason 3 (120088),
+  none by 2 or 5; no badmetric or guard file; 795 of 795 searches after 2 M found; t = 0 found at 0.991514686070499
+  (G-8: ...0989).
+- G3-G1 holds at G-8-e1: 45 bins, +0.186 to +0.342 per cent (entry 18's band [+0.15, +0.30]: FAILED at the top, 0.342).
+- G3-E1 (A4 S6, bin-median half): REFUTED. |e-bar_8 - e-bar_8e1| is 4.2e-4 (50 M), 0.4e-4 (100 M), then 4.0e-4,
+  7.0e-4, 8.6e-4, 9.9e-4, 9.8e-4, 9.7e-4, 8.7e-4 in the windows from 150 to 450 M, each beyond three standard errors;
+  bound 3e-4, expected <= 1.5e-4. The shift-damping member lies ABOVE G-8 (further from the exact law) from 150 M on.
+  The vacuum-offset correction and the tracer lead change these by less than 2e-6.
+- P-E1b REFUTED: the gauge difference is below a third of the mesh difference only at 100 and 150 M; from 200 M it is
+  53 to 80 per cent of |e-bar_8 - e-bar_12| (largest ratio 0.80 at 400 M). It stays below the mesh difference in every
+  window: section 8's original form of G3-E1 ("G-8-e1 differs from G-8 by less than G-8 from the finer member") HOLDS
+  with G-12u as the finer member (A6), ratios 0.02-0.80. A4 S6's bar governs: G3-E1 is refuted, and by section 8 the
+  gauge dependence is quoted as a systematic at its size, at most 1.0e-3 of the window means at M/8.
+- P-E1c REFUTED: the rms of M_AH(G-8) - M_AH(G-8-e1) lies above the particle leg's in 7 of 8 windows of t. It is not
+  scatter: the difference is a smooth drift (panel c) from +3e-4 at 20-50 M through 0 at 60 M to -1.6e-3 at 200 M and
+  -2.0e-3 at 300-400 M, where it levels off (window sd 1e-4).
+- P-E1d REFUTED: growth difference after the 20-40 M mean -1.90e-3 +- 0.47e-3 over 100-400 M (mesh leg -2.7e-4, particle
+  leg -2.4e-4).
+What the files show beside it [VERIFIED from the two horizon summaries]: with shift_eta = 1 the horizon's coordinate
+radius is about half of G-8's - 1.26 against 2.11 M at 50 M, 1.62 against 3.07 M at 200 M, 2.18 against 4.52 M at 399 M
+- so at M/8 it spans 17 cells of radius instead of 36 at the end. The masses at 399 M: 1.493368 (e1) and 1.491284 (G-8).
+[JUDGEMENT, not a named cause: the gauge leg changes the coordinate size of the horizon and with it the cells across it,
+so part or all of the difference may be mesh error carried by the gauge; entry 18's note that `lapse_advect = 1` lets
+the shift change the slicing is the other candidate. A run that could tell them apart: G-12u-e1 (shift_eta 1 at M/12,
+about 8.5 card-hours) - if the difference is mesh error through the coordinate size, |e-bar_12 - e-bar_12e1| falls by
+the factor 2-3.5 seen from M/8 to M/12; if it is the slicing, it does not. Not entered: section 8 asks only that the
+systematic be quoted; the run is proposed to the orchestrator.]
+
+16N data D-20261202-092427-3136ab0 (entry 19, D16): exit 0 in 110 s; 13613248 dust particles and 140 tracers (band
+13.6e6 +- 2 per cent: HELD); esf.tab byte for byte equal to N's and 4N's, esf_growth.csv equal to N's (HELD); the
+particle file 817 MB and the directory 1.22 GB (my "about 1.1 GB" was for the directory: held in substance); the data
+figure looked at (profiles as N's). Deck g3g816n written (`make_g3_decks.py --only16n`), differing from g3g84n only in
+its header, basename and particle file (diff read). Smoke S-16N running (D-20261202-092657-5d187c5).
