@@ -45,3 +45,56 @@ wave vector between dumps -> even part), written before any run:
   and dominant at the top of the kick set.
 - P7. The even part of a pair has no first-order leak: P[even(g)] of the amplitude-2 pair
   equals 4 x that of the amplitude-1 pair to rounding (a leak would scale as 2).
+
+## Entry 2, 2026-12-02 07:05 PST: term-by-term comparison with core's (2.8); tools; predictions of the battery
+
+Core's section 2 read AFTER commit a2065a199. Term by term (my Q-numbers of DERIVATION.md
+section 4 against core's (2.8)):
+- Q3 = (1/2) g_cd DD_cd g_ij; Q1 = g_c(i D_j) G_c (evolved Gamma); Q2 = (1/2)(D_a g_ad) D_d
+  g_ij (mine keeps -(1/2) D_c tr g in Gamma^c; core sets tr g = 0, which section 1 of
+  DERIVATION shows the code keeps); Q4 = core's GammaGamma_ij, same three products in the
+  same index order; Q5, Q7, Q11, Q12, Q13 identical.
+- Core cancels -(1/2) u DD u (my Q6) against +(1/2) u DD u inside my Q9: same sum.
+- Core's -(1/6) g lap u = my Q8 (+1/2) + the lap u part of Q10 (-2/3); core's -(1/3) g D.G
+  = the rest of Q10; core's u(-(1/2) lap g + D_(i G_j)) = the rest of Q9. Same.
+- Linear part (2.9): identical, including the stencil leak of u2: core's
+  +(chi_b/2) P[DD u2] is my -(1/2) chi_b P[M] u2 (DD has symbol -M). Core LEAVES IT OUT
+  of its reference (u2 depends on the kick completion); I include it, taken from the
+  even part of chi, and report its size. P1 held; P2: core does not carry the leak.
+No term differs. [VERIFIED, read against my committed text.]
+
+Tool tests (run registered below as R1, t_unit.py), seen in a scratch trial first:
+reader box means against the .hst 6.3e-13 (a common factor in all four columns, the
+hst's volume normalisation; rms of phi 7e-12), symbols against the stencil coefficients
+6e-16, projector identities <= 2e-15, planted TT wave 5e-16; algebra test: my Q against
+the even part of my port of the full At right-hand side, 1.67e-7 at eps = 1e-3, ratio
+4.00 when eps halves (fourth order remainder), so no second-order term is missing from Q;
+control with Q4 flipped 0.22.
+
+A scratch trial (not registered; SR32 pair to t = 1.47, nsub = 4) was seen before these
+predictions: Q4 d = 2.8e-2 at t = 0.25 falling to 4.4e-3 at t = 1.47, rho 0.99999,
+ratio 1.002; matter term dropped d = 22-36; geometric share 3-4.5 per cent.
+
+Predictions of the battery (R2: every pair of core's runs with my route; sensitivity
+runs on SR32), before it runs:
+- B1 (global mode, Q4): d falls from ~3e-2 at the first dump to <= 5e-3 by t = 1.5 and
+  stays below 5e-3 to the end (the kick-period error is carried, then frozen); rho >=
+  0.9999; ratio within 5e-3. Q8: d <= 5e-2 once its modes are in (t >= 2).
+- B2 (cadence): with every second dump only (every = 2) d grows by 8 to 16 where it is
+  interpolation-limited; if it does not grow, the residual is not interpolation and core's
+  claim would be in question.
+- B3 (integration step): nsub 4 -> 8 changes d by < 1e-4.
+- B4 (scheme): four-point Lagrange for f, u, g instead of Hermite: d larger by >= 2.
+- B5 (controls): matter term dropped d >= 10; matter alone d = the geometric share
+  (3-6 per cent), resolved by >= 5 times my d after t = 1.5; a single geometric term
+  flipped is resolved where 2 x its share > 3 x my d.
+- B6 (u2 leak): its effect on Q4 below 1e-4 (axis and body-diagonal vectors zero); on
+  Q8 up to 1e-3.
+- B7 (single run): + run alone against the reference: d >= 1 on Q8 from t ~ 1, of order 1
+  on Q4 late (leak comparable with the field).
+- B8 (amplitude pair US32x2): even part 4.000 x within 1e-4 on Q4, odd 2.000.
+- B9 (64 cells): d of the same size as 32 cells (same physical mode set and dump times).
+- B10 (both sectors UT32): Q4 d <= 1e-2 after t = 1.5; matter alone misses by > 1.
+Refutation of core's claim by this route: Q4 d after t = 2 above 2e-2 and not reduced
+by the cadence test (B2), or a residual concentrated on off-axis vectors at the size of
+the u2 leak.
