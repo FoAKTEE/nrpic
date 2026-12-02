@@ -135,3 +135,23 @@ sd(skewness) about 0.1 to 0.3 at 32^3 and still 0.03 to 0.1 at 256^3 (the effect
 patches grows only like the number of low modes); sd(excess kurtosis) about twice sd(skewness). Refuted: a
 mean skewness or kurtosis away from 0 by more than 4 standard errors (a bug in the synthesis), or sd(var)/var
 off the analytic value by more than 30 per cent.
+
+## Entry 5 (2026-12-02 01:35 PST): predictions for the scouting read of an existing inflection run (item 4)
+
+Member M64U of run E-20261123-020704-2b99463 (paper B's USR inflection deck `repro/scope/inputs/usr_paper.athinput`
+at 64^3, nmax2 = 256, sigma = 1, core-v0.6 card build; 41 dumps every 0.261 code time = about 0.25 e-fold to
+N* + 10, with the conformal metric). Reader on the slices t* = 1, 2, 3, 4, 6, 8, 9.5 of the deck's own background.
+Error budget from TA: dump step 0.25 e-fold gives dN <= 2.7e-4, alpha <= 8e-4 relative in the USR stage.
+Predictions:
+- No cell flagged backward, recross or none on any slice (the inflection field keeps Pi > 0: the G3 table map
+  asserts v > 0 at N_f on every member, zeta/zeta_reader.py).
+- The separate-universe map from the dump before the slice agrees with the interpolated dN to rel rms < 1e-2 on
+  the slices after the USR stage (t* >= 6), and worse (1e-2 to 0.3) on the slices during injection (t* <= 2.8,
+  modes at horizon crossing with sigma = 1, gradients matter over the 0.25 e-fold the map spans).
+- The gradient form on the nearest dump correlates with psi at > 0.99 for t* >= 6 (adiabatic again after USR), less
+  for t* <= 3.
+- std(dN) grows through the USR stage and is frozen after it: std at t* = 8 and 9.5 equal within 1 per cent;
+  skewness of dN positive (local USR non-Gaussianity) on the late slices, between 0.02 and 1. Scouting: one box,
+  sampling sd of the variance 10-25 per cent (entry 2 outcome), second-order statistics with the 0069 qualifier.
+Refuted: any flag, a late-slice map difference above 1e-2, a late correlation below 0.99, a drift of std above 1
+per cent between t* = 8 and 9.5, or a negative late skewness.
