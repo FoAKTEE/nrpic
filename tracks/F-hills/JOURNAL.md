@@ -2279,3 +2279,6 @@ elements before about 15 M are gauge, not orbit; only differences between meshes
   truncation on the approach to the first pericentre). Refuted if the difference at 15-30 M is
   already at least half of that at 50 M (then it is set at the start: data sampling, junk, gauge).
 - (P60-2c) The same holds for the pair inside the passages (C against A) to 50 M.
+
+First pass of b60_pair_start (F-20261202-093342-f81a9ba) wrote no horizon masses (the reader's time
+column is "t", not "time"); fixed, rerun for P60-2a; the element numbers of the first pass stand.

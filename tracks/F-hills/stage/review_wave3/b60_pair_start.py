@@ -86,9 +86,9 @@ def main():
         hz = bc.horizons(n)
         hm = {}
         for i, (h, _) in hz.items():
-            if len(h.get("time", [])):
-                hm[str(i)] = {str(t): (float(np.interp(t, h["time"], h["mass"]))
-                                       if h["time"][0] <= t <= h["time"][-1] else None)
+            if len(h.get("t", [])):
+                hm[str(i)] = {str(t): (float(np.interp(t, h["t"], h["mass"]))
+                                       if h["t"][0] <= t <= h["t"][-1] else None)
                               for t in (0.0, 5.0, 10.0, 20.0)}
         res["horizon_mass"][n] = hm
     # differences m/12 - m/16, alone and passage
