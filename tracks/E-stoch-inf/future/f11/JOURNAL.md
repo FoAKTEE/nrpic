@@ -424,3 +424,26 @@ modes with W = 0.5 at t = 0 (at sigma = 0.1 W(k_min, 0) = 1e-10); (iii) a defect
 Consequence for the plan: the control-variate comparison with R2 (F11-c) is fixed only for sigma = 0.1, where it
 holds to 0.006; at sigma = 1 it carries an unexplained -0.03 to -0.045 at 32^3. The paired comparison (lattice
 against R3 of the same box) is not affected.
+
+Outcome of entry 9 for the 32^3 members (members E-20261202-094952-487f155 P32a2, -095709-4103e48 P32a3,
+-095503-ccb958f P32h, all exit 0, no guard stop; analyses E-20261202-095901-61eb69e, -101832-cfd2258,
+-100425-635ade4; summary over windows E-20261202-102004-0145499, `attribution.json`; figures `fig_P32a2.png`,
+`fig_pair_P32h.png`, `fig_attribution.png` looked at; no cell censored on any slice):
+- P32h (sigma = 0.5) HELD: var(a3tau)/var(lattice) - 1 = 0.092 at N_b = 6 (bar 0.07-0.15); skewness lattice -
+  a3tau -0.019, -0.011, -0.003 at N_b = 4, 5, 6 (bar 0.03).
+- P32a2, P32a3 HELD: var ratio 1.454, 1.443 at N_b = 6; skewness lattice - a3tau at N_b = 4 -0.081, -0.061 (bar
+  -0.15 to -0.03); at N_b = 6 -0.008, -0.014.
+- Over the three sigma = 1 seeds (20261202-4) the paired skewness difference lattice - a3tau is -0.076 +- 0.013,
+  -0.0485 +- 0.0005, -0.011 +- 0.003 (sd over seeds) at N_b = 4, 5, 6, while the raw one-box skewness of the
+  lattice moves by 0.1-0.4 between the seeds (0.546, 0.431, 0.501 at N_b = 4). The paired floor is 10 to 200
+  times below the unpaired one (entry 4: 0.11-0.15 at 32^3).
+- Scaling with the window (attribution.json): the variance excess goes as sigma^2.1-2.3 (0.448, 0.092, 0.0030 at
+  N_b = 6 for sigma = 1, 0.5, 0.1; first order 0.445 and 0.0033 where linear_lw has the window); the skewness
+  difference lattice - a3tau as sigma^2.0 between 1 and 0.5 (-0.076 to -0.019 at N_b = 4) and is 2e-4 at 0.1;
+  a3tau - a3 (clock of the noise) is -0.061, -0.073, -0.108 at N_b = 4 but -0.060, -0.059, -0.066 at N_b = 6,
+  almost independent of sigma; a3 - m1 is 0.16-0.27. By the rule of COMPARE.md 5: the gradient expansion lowers the
+  skewness by 0.076 at N_b = 4 for sigma = 1 and by sigma^2 times that elsewhere; the clock and the multiplier of
+  the noise are completions (decision 0069) of 0.06 and 0.16-0.27 at every sigma.
+- Note on the P64a bar of entry 9: linear_lw's 64^3 ratio at N_b = 6 is 1.437 (run E-20261202-092017-987f334),
+  not the 1.458 I wrote; the bar is judged against 1.437 +- 0.05 when P64a is read.
+P64a (E-20261202-095945-76795f6) and P64b (E-20261202-100219-ba625e5) are still running at this entry.
