@@ -439,3 +439,58 @@ to tracks with core-v0.11.
     the zero-expansion area mass from 1.0005 to 1.0070 on C's mesh-A slice (FQ, runs
     core-20261202-100149-059158f and -101143-16ad482). Remedy first: oversampled quadrature in
     the deck; this item stays parked.
+
+16. **The flat-potential defect of the table potential** (new, batch 64; Track E's F8 helper, runs
+    E-20261202-092234-1e045ef, -093733-d890ced; core runs in `JOURNAL.md` batch 64, FD-0 to FD-9).
+    - Cause [VERIFIED by runs that could have failed]: `SfPotentialEval` (`scalar_field/scalar_field.hpp`
+      lines 100-110 at core-v0.12) forms dV/dphi as ((6t^2-6t) f0 + ... + (6t-6t^2) f1 + ...)/h from the node
+      VALUES f0, f1 ~ V0 = 0.119. GCC (C++ default `-ffp-contract=fast`, `-march=icelake-server`) fuses it into
+      multiply-adds, so equal node values no longer cancel: dV/dphi = (rounding of a f0)/h, a few 1e-9 at
+      h = 4.49e-10, a new value of either sign at every stage. Built with `-ffp-contract=off` the same source
+      gives a step residual of 1.5e-22 instead of 1.1e-10 (runs core-20261202-141821-e29ec70 against
+      -141626-43940a3); the same with the table stored as V - V0 and `v_offset = V0` (-142003-a111710). Every
+      release since the scalar field has it (v07, v10, v11, v12 identical, -141628-d94cfb0). In a table that
+      is not flat the same cancellation loses digits even without contraction (a f0 - a f1 rounds twice):
+      the error of dV/dphi is of order eps V0 / h whatever V' is; and a table file written as V (not V - V0)
+      carries node values rounded to 17 digits, a jitter eps V0 that the derivative turns into the same
+      eps V0 / h.
+    - Why it ends in a segmentation fault [VERIFIED, gdb on the release build, run -141626-43940a3 case K0]:
+      with the kicks on, the lockstep's eps2 = 6 + 2 V'/(H Pi_b) - 2 eps1 takes this rounding over a Pi_b of
+      1e-10; the mode functions' friction (3 - eps2) H and the sources blow up, the host vector of the
+      lockstep becomes NaN, and the next `NoiseBackground` calls `SfPotentialEval` with phi_b = NaN: both
+      range tests are false for NaN, `static_cast<int>(NaN)` is INT_MIN, `tab(0,n)` faults (line 109). The
+      guard tests Z4c fields and deposited sources after a cycle and never sees the lockstep vector.
+    - Change: (a) evaluate the Hermite polynomial in DIFFERENCES: df = f1 - f0 (exact by Sterbenz for
+      neighbouring nodes), dv = 6t(1-t) df/h + (3t^2-4t+1) D0 + (3t^2-2t) D1 with D the tabulated slopes (no
+      h D/h round trip), v = f0 + t^2(3-2t) df + h t(1-t)((1-t) D0 - t D1); a flat table then gives dv = 0
+      exactly with or without contraction, and a sloped one an error of order eps |dv|; (b) at load,
+      subtract the first node value from every node and add it to `offset` (arithmetic only; the file's own
+      decimal jitter stays: the interface text tells deck writers to tabulate V - V0 with `v_offset`); (c) a
+      NaN phi in the table branch returns NaN without indexing; (d) `NoiseStage` tests the lockstep vector
+      after every stage and stops with a message and status 3 (the guard's status) when it is not finite.
+      Not in this item: kicks regular as Pi_b -> 0 (Track E's request 1(b), delta phi from u/a): a design
+      change of the sources; with (a) a flat well's Pi_b decays as e^{-3t} and never crosses zero (FD-7).
+    - Deciding tests: T1 E's Z0 deck (`analysis/flat_defect/run_flat.sh` case Z0) on the new release build
+      (contraction left on): rms step residual below 1e-20; T2 case K0 finite to t = 1; T3 a deck whose
+      lockstep is driven to NaN (noise_mode_scale 1e12) stops with status 3 and a message, no fault;
+      T4 Track E's F4 box R and F11 decks: lockstep against E's route-3 reference no worse than before
+      (7.8e-8 at cfl 0.025); T5 regression 75/75 (the items hold no table potential [TO VERIFY by grep of
+      `regress_v04.py`]; if one does, its bytes change and the changelog says so). Every table run changes
+      bytes: a release of its own, changelog "changes without an option: runs with potential = table".
+    - Size: one Fable session, 1 h. Owner that waits: Track E (F8 flat start; F4 box R reading, item 4 of
+      its batch-59 message: the k-independent velocity error near the kink is a candidate of this defect,
+      not tested).
+
+17. **The source filter is not conservative at level faces** (new, batch 64; Track A's message of 12:37Z).
+    `NrpicFilterPass` fills ghosts by restriction and prolongation; a fine cell next to a level face and the
+    coarse cell beside it exchange unequal amounts. FF (run core-20261202-141944-8243fba, flat space, the
+    `deposit_smr` deck with nfilter 2 + compensation, periodic): |int E_filt / int E - 1| = 1.1e-14 on one
+    level, 1.4e-4 to 6.5e-4 with two static levels. Track A's 9.4e-6 between the two spreads (unfiltered
+    integrals equal to 2.9e-12) is this filter acting on different profiles near its faces; the metric
+    weight inside the stencil (the filter acts on E, which carries 1/sqrt(gamma)) is a second route not
+    excluded on A's slice. Change: a face correction of each pass in the manner of `nrpic_levelface.cpp`
+    (the amount the fine side moved across the face returned to the coarse cells beside it), or filtering
+    E sqrt(gamma) instead of E. Test: FF's S case below 1e-13 at every cycle; A's P0 data filtered and
+    unfiltered integrals equal to 1e-12; bytes 75/75 for runs without refinement or without the filter.
+    Size: one Fable session, 1.5 h. Until then the interface text says it and the history keeps both
+    integrals (columns 9 and 24 of `nrpic.hst`).
