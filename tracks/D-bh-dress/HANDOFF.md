@@ -18,7 +18,14 @@ this session); `DISK.md`; the orchestrator's answer to `outbox/<this session>__t
 
 ## Card entries in the shared queue
 
-(being entered at 01:58 PST; see the next commit)
+- q0159 D-G3-G8-16N (chain, cap 8, production, release core-v0.10 card build, priority 5, `--keep-rst 3`; entered
+  01:56 PST, waiting): deck `g3/amend/decks/g3g816n.athinput` (G-8's deck with the 16N dust of
+  D-20261202-092427-3136ab0; finder grid (16,8) ON PURPOSE, as G-8 and G-8-4N). Predictions g3/amend entries 19 and 21:
+  cost [4.5, 8] (about 5.5 in about 7 segments), G3-G1 per bin, G3-G4 (rms(4N - 16N) below rms(N - 4N) in every 50 M
+  window after 50 M, ratio [1.4, 3]; window means of N, 4N, 16N within 0.1 %). Read when chain/STATUS is DONE, after
+  `nrpic-run finish <run_id>` (the run id appears in `nrpic-queue list` once dispatched). It is this owner's only
+  chain (limit two, decision 0064 item 6). If it is cut between segments, continue it with
+  `--cmd 'tracks/D-bh-dress/g2long/tools/continue_chain.sh <run_id>'` (the wrapper now carries KEEP_RST on).
 
 ## What waits, in order
 

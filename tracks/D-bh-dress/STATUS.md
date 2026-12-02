@@ -14,12 +14,12 @@ headline:    The code reproduces the exact LTB growth law at M/12 to +0.04 to +0
              horizon's coordinate radius is half (2.18 against 4.53 M at 400 M): cause not named.
              Mesh error (no order): |e8 - e12| <= 1.7e-3 raw, 9.9e-4 with vacuum offsets, an offset set in the
              first 20 M. Finder grid: (16,8) lies 2.2e-4 below (48,24) at both meshes.
-last-result: g3/amend/JOURNAL.md entries 18-20; stage/REVIEW-wave3.md section 30; stage/G3/OPEN.md; DISK.md.
+last-result: g3/amend/JOURNAL.md entries 18-21; stage/REVIEW-wave3.md section 30; stage/G3/OPEN.md; DISK.md.
 failed:      this session: G3-E1 (gauge leg; expected <= 1.5e-4, measured 9.9e-4) and P-E1b/c/d; entry 18's
              G-8-e1 band at its top (0.342 against 0.30); my stated reason "slicing unchanged" (the deck
              advects the lapse); two journal headers written ahead of the clock (corrected); the first ledger
              run had a doubled backslash (rerun). Earlier: STATUS of batch 46.
-next:        1. G-8-16N: S-16N smoke outcome (entry 21), then the card chain (cap 8, priority 5, --keep-rst 3)
+next:        1. G-8-16N (q0159) read when it ends: G3-G4 (S-16N held, entry 21)
              2. A2's per-particle reader (t = 0 map test, D1* from G2's snapshots), then Claim D and G3-L1;
                 Claim N probes (ES-1L, V-1L at M/8 and M/16, 100-300 M)
              3. Note: figures in the note's style (Fig. 14, a gauge panel), run_all, a PDF under 1 MB
@@ -30,8 +30,8 @@ offers:      g3/amend/tools/gauge_read.py (a member against G-8 beside the mesh 
              legs_read.py, polish_probe.py, stage/disk/disk_read.py (registered disk reading with named
              restart files), g2long/tools/continue_chain.sh (passes KEEP_RST/KEEP_RST_LIST on; test 11/11)
 budget:      G3: 60 card-hours; used 17.34. Processors this session: 1 core each for the 16N data (110 s),
-             the smoke test (S-16N, ~35 GiB resident), the disk reading, two readers, two ledger runs.
-card jobs:   none of this owner in Slurm or the queue at 01:50 PST except what HANDOFF names.
+             the smoke test (S-16N, 33 GiB resident, 28 min), the disk reading, two readers, two ledger runs.
+card jobs:   q0159 D-G3-G8-16N (chain, cap 8, priority 5, keep-rst 3) waiting since 01:56 PST.
 relaxed lapse: no run uses it; G3 states why no other slicing is possible (SCOPE_G3 section 8).
 disk:        1145 GiB under scratch/D-bh-dress; 624 GiB of intermediate restart files of ended runs could be
              thinned on the user's word (DISK.md); nothing deleted.

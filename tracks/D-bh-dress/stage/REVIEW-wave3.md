@@ -737,7 +737,7 @@ pages 13 and 27.
 | G-8-e1 D-20261201-134058-85c7b81 (q0128, core-v0.10, jobs 5999, 6008, 6017) | card chain, 2.19 card-h | run items held (cost, reasons, finder, t = 0); G3-G1 holds (+0.19..+0.34 %); G3-E1 bin-median half REFUTED (up to 9.9e-4 against 3e-4); P-E1b, P-E1c, P-E1d refuted; entry 18's G3-G1 band failed at its top |
 | gauge read D-20261202-094032-e24dab7 | processors, 1 core | the reader above; figure looked at |
 | 16N data D-20261202-092427-3136ab0 | processors, 110 s | held (count, table, growth law) |
-| S-16N smoke D-20261202-092657-5d187c5 | processors, 1 core | entry 21 |
+| S-16N smoke D-20261202-092657-5d187c5 | processors, 1 core, 28 min | every item of entry 19 held (456 blocks, 13613388 particles, t = 0 mass of G-8, 33 GiB); G-8-16N queued as q0159 |
 | disk reading D-20261202-092720-6481ed2 | processors, ionice | DISK.md; the figure double-counts the restart files of the one run that was not yet closed (table right) |
 | ledger D-20261202-094238-f278326, D-20261202-094259-acf2af5 | processors | the first had a doubled backslash in one row (eta); fixed and rerun |
 | wrapper dry test (g2long entry 28) | no run (a tool test, 11 checks) | 11 of 11 PASS |

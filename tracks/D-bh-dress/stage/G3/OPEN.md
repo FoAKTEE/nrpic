@@ -14,7 +14,7 @@ keep that grid (decision 0059 item 1); the grid offset against (48,24) is 2.2e-4
 | Claim G, accuracy | G3-G1: every 10 M bin within +-0.5 % | HOLDS at G-8 (+0.17..+0.25 %), G-12u (+0.04..+0.13 %), G-8-4N (+0.22..+0.24 %) (reader D-20261201-133352-d1a0523) and G-8-e1 (+0.19..+0.34 %, D-20261202-094032-e24dab7) | G-8-16N | in the G3-G4 row |
 | Claim G, mesh | G3-G2 as A6 without G-6u: mesh error, no order | measured: max |e8 - e12| after 100 M 1.7e-3 raw, 9.9e-4 with A3's vacuum offsets; e8/e12 = 2.1-3.5; an offset of M_AH set in the first 20 M (entry 16) | nothing runnable under ruling 0051 item 3 | 0 |
 | Claim G, mesh, exact-free | G3-G3 | lapses (no G-6u); D_8,12 = -2.7e-4 +- 2.7e-4 reported | - | 0 |
-| Claim G, particles | G3-G4: rms(4N - 16N) < rms(N - 4N) per window, ratio [1.4, 3]; window means of N, 4N, 16N within 0.1 % | N - 4N measured (4N above N by 1.8-3.2e-4 after 200 M). 16N data made: D-20261202-092427-3136ab0 (13613248 dust, table and growth law equal to N's); deck `g3/amend/decks/g3g816n.athinput` (grid 16/8, core-v0.10); smoke S-16N D-20261202-092657-5d187c5 (entry 19 predictions) | the smoke outcome, then the card run (chain, cap 8, priority 5 with --keep-rst 3: longer than four card-hours, decision 0064 item 6) | cap 8 (prediction 4.5-8, about 5.5) |
+| Claim G, particles | G3-G4: rms(4N - 16N) < rms(N - 4N) per window, ratio [1.4, 3]; window means of N, 4N, 16N within 0.1 % | N - 4N measured (4N above N by 1.8-3.2e-4 after 200 M). 16N data made: D-20261202-092427-3136ab0 (13613248 dust, table and growth law equal to N's); deck `g3/amend/decks/g3g816n.athinput` (grid 16/8, core-v0.10); smoke S-16N D-20261202-092657-5d187c5 (entry 19 predictions) | S-16N HELD (entry 21); the card run is queued: q0159 (chain, cap 8, priority 5, --keep-rst 3: longer than four card-hours, decision 0064 item 6), waiting; then its read | cap 8 (prediction 4.5-8, about 5.5) |
 | Slope | G3-G5: finest member within 0.03 per window | HOLDS at G-12u (max 0.0044); G-8-e1 0.0051 | - | 0 |
 | Gauge leg | G3-E1 (A4 S6): window means within 3e-4 of G-8's; lead within two standard errors | bin-median half REFUTED (entry 20): up to 9.9e-4 after 150 M, a smooth drift of the horizon mass (-2.0e-3 at 300-400 M), not scatter; below the mesh difference in every window (ratio 0.02-0.80; section 8's original form holds). By section 8 the gauge dependence is quoted as a systematic of up to 1.0e-3 at M/8. With shift_eta 1 the horizon's coordinate radius is half of G-8's (2.18 against 4.53 M at 400 M) | the lead half needs A2's reader; whether the difference is mesh error through the coordinate size or a slicing change (lapse_advect = 1) is not known: G-12u-e1 would tell (proposed to the orchestrator, not entered) | 0 (G-12u-e1 would be about 8.5) |
 | Lead of the shells | G3-L1 with A4 S4 | carried as G-8's tracer brackets (shift 1.3e-4 to 6.2e-4 of the window means) | A2's per-particle reader (dtau_p = tau_p - tau_LTB(R_p; R0_p) on snapshots, areal radius from the z4c slice): t = 0 map test, then G2 snapshots (D1*), then G-8, G-12u, G-8-4N, G-8-e1 | 0 (processors, several hours) |
@@ -26,12 +26,12 @@ keep that grid (decision 0059 item 1); the grid offset against (48,24) is 2.2e-4
 
 ## 2. Card-hours
 
-Used 17.34. Next: G-8-16N (cap 8) once S-16N holds. Reserve: 60 - 17.34 - 8 = 34.7 for preemption repeats, one rerun,
+Used 17.34. Queued: G-8-16N q0159 (cap 8). Reserve: 60 - 17.34 - 8 = 34.7 for preemption repeats, one rerun,
 and G-12u-e1 if the orchestrator wants the cause of the gauge difference (about 8.5).
 
 ## 3. Order
 
-1. S-16N outcome (entry 21), then queue G-8-16N (chain, cap 8, priority 5, --keep-rst 3).
+1. Read G-8-16N when q0159 ends (S-16N held, entry 21).
 2. Processor work: A2's per-particle reader (map test, D1* from G2's snapshots, committed), then Claim D and G3-L1 on
    the G3 members; Claim N probes.
 3. Note figures in the note's style (Fig. 14 and a gauge panel), run_all, a PDF under the size limit.
