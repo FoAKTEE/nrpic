@@ -4661,7 +4661,7 @@ fit on one 80 GB card.
   (model: 2643 level-7 cycles x 1632 blocks x 4.78e-4 s per block-cycle from l9 = 0.57).
   Refuted by a non-zero exit, no horizon, or more blocks or card time.
 
-### Prediction MF-SC (09:37Z): Track E's request 2 of mf_check, the order of each path in the step
+### Prediction MF-SC (09:28Z; first written as 09:37Z by estimate, corrected from `date -u`): Track E's request 2 of mf_check, the order of each path in the step
 
 E's row M1'' (CHECK.md 2b): the one-field path (deck SP1) and the two-field path with the
 spectator off (SPq, noise_mode_scale_2 = 0) approach each other at fourth order in the step
