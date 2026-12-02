@@ -4447,3 +4447,25 @@ E decoys outside and inside rst/ untouched, '*' and space names removed by liter
 seven refusals; G the functions under set -u with RUNDIR unset/empty/"/"/relative remove
 nothing). `scripts/tests/test_submit_chain.py` on the new script: TEST PASS as before (its 34
 expectations). Refuted by any check failing.
+
+### Outcome KR (06:46Z), run core-20261202-064455-e9bd4bf (both tests, 1 core, under two minutes; figures `fig_keep_rst.png` and `fig_submit_chain.png` looked at)
+
+- `test_keep_rst.py` against the script of 7a8da8c8: **TEST PASS, 29 of 29 checks held** (my
+  "30" was a miscount: A0 5, A1 1, B 4, C 1, D 4, E 4, F 7, G 3). A0: the new script without
+  the option gives the old script's statuses, jobs, file lists after every job, config.sh,
+  events.log (timestamps and paths normalised) and --status lines; D: no removal after the
+  preempted segment (20, 30 and the broken 40 present), the next segment read 40, renamed it
+  .bad and started from 30, which existed; E: the decoys outside rst/ and in its
+  subdirectories untouched, the link and its target intact, `x*.rst` and `old file.rst`
+  removed while `xkeep.rst` (listed) and `old` stayed; G: nothing removed with RUNDIR unset,
+  empty, "/" or relative.
+- `test_submit_chain.py` on the new script: **TEST PASS, 70 of 70 expectations held** (my "34"
+  was also wrong, the count, not the outcome).
+- Figure `fig_keep_rst.png`: left, restart files after each segment: absent (new and old script)
+  on one line rising to 7; KEEP_RST=3 flat at 3; 2 + 2 listed at 4; the broken-newest scenario
+  rises to 3 after the signal and falls to 2; the decoy scenario at 2 (its blue repeats the
+  colour of the first line, the marker differs). Right: the file numbers present per segment of
+  scenario D, the broken 40 red in segment 4, then a cross (.bad).
+- **Prediction KR held** (outcome; the two counts were wrong). The option is on `core/nrpic` at
+  3b8c07ce; the release of item (2) is not final (outcome (b)), so the ordering clause of the
+  task (after the release commit) has nothing to order against; the commit is separate.
