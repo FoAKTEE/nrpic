@@ -40,7 +40,7 @@ dump. Two defects of my own code found and fixed before any number was recorded 
 entry 3). Not done: noise levels 1 and 2, lattice tensor modes, production meshes, cards,
 a second agent's check (asked of Track E).
 
-Runs: sixteen registered (members core-20261202-125400-767e4c2, -125351-0e785ce,
+Runs: seventeen registered (members core-20261202-125400-767e4c2, -125351-0e785ce,
 -133553-c6c7361, -135213-51a76ea; comparisons and unit tests in the interface text).
 Processors only, at most six cores, 0 card-hours. Disk: 3.0 GB of dumps under
 scratch/core/, nothing deleted. For the core lead: `nrpic.sf_tensor.wave_vector` returns
