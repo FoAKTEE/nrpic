@@ -1090,3 +1090,40 @@ mathematics, removed.
 Card runs: none of q0147, q0148, q0150-q0154 has ended (q0147 job 6049 pending at 21:34; the others waiting), so
 nothing was closed or read; decision 0065 item 3(c) and (e) wait for q0150 (A10) and the q0150/q0151 dumps.
 Release core-v0.12 is not on main (no tag; CLAUDE.md names v0.11), so no 256-cell deck was written.
+
+## S. Batch 59 (2026-12-02, lead of E): eight helpers, q0147 and q0148, the queue order, the note
+
+Six helpers of the first stage finished and are reviewed here from their artefacts; two (future/f7, kick2/dn_pairs) run
+beside this session in the second stage and are not reviewed (their directories hold only their first entries; the
+next lead reviews them). Method per package: (1) was each prediction committed before its run: the first JOURNAL
+commit against the first `register` commit of the package (git log times); (2) does each claim carry a run id; (3) one
+number recomputed or read back from the registered output by the lead, and one figure looked at.
+
+| Package | (1) prediction first | (2) run ids | (3) lead's own check | Verdict |
+|---|---|---|---|---|
+| kick2/check | yes: derivation and predictions 3eb43ab1e (01:07:32 PST) before its first run E-20261202-091207-0a2afdd (registered 01:12:08) | every row of CHECK.md | recomputed with my own lines from the dumps of E-20261202-091559-2fd48c7: rms of the even part of K, option on over off, 13.09, 8.02, 8.51, 6.79 at t = 0.54, 1.03, 1.52, 2.01 (CHECK.md row 15: 13.1, 8.0, 8.5, 6.8) | CONFIRMED (that row); the rest read, not recomputed |
+| repro/gaps | yes: cd1961868 (01:02:19) before E-20261202-090222-cd19618 (01:02:23) | every row of RESULTS.md and ledger_rows_gaps.csv | recomputed the 68 per cent half-width of delta phi/phi_b at N = 2.072 for seeds U3-U9 from their dumps with my own code: 5.804, 6.002, 6.395, 7.813, 5.989, 6.821, 5.797 e-6 against the helper's 5.806, 6.003, 6.397, 7.814, 5.990, 6.822, 5.798 e-6 (2.5e-4 relative, the background definition) | CONFIRMED; C2 and C4 refuted as written and kept on record |
+| future/f4 | yes: 3f91cfa00 (01:05:58) before its runs | yes | read back ratio_late 1.000468 (64^3) and 1.000257 (32^3) from f4_zeta.json of E-20261202-121930-bd96bc7 (journal: 1.00047, 1.00026); `fig_f4_paired.png` looked at: paired leg below 1e-2 at every shell, falling with the mesh | CONFIRMED |
+| future/f8 | yes: 4c05fc062 (01:11:32) before E-20261202-091135-4c05fc0 (01:11:35) | yes | `fig_read_tilt.png` looked at: box exits follow both one-patch references; the mean momentum-constraint ratio <|M|/[M]> starts near 0.8 and falls to 1e-2 (the helper names it in its core request item 4) | CONFIRMED as a design; the flat-well fault and the initial momentum residual go to core (outbox) |
+| future/f11 | yes: 4fc4af702 (01:16:16) before E-20261202-091726-4fc4af7 (01:17:26) | yes | read back P32L.json of E-20261202-094141-276887a: psi = -R^NR per cell to rel 1.04e-4 at the slice matched to a dump (1.0308); at unmatched slices 0.10, 0.03, 0.01 (different times, as COMPARE.md says "at the dump times") | CONFIRMED as worded; 13 refuted predictions kept |
+| future/f12 | yes: d0f51fc8b (01:08:24) before E-20261202-091151-a631058 (01:11:51) | yes | `fig_turn_TQ.png` of E-20261202-094237-c2a5f8d looked at: the mesh's T_RS per shell on the own integration (dev_T_RS of order 1e-6 in turn_TQ.json) | CONFIRMED |
+| future/f7 | running in this stage | - | - | not reviewed |
+| kick2/dn_pairs | running in this stage | - | - | not reviewed |
+
+Findings and what the track does:
+- S1 (lead's reader defect, fixed): `future/round1/scripts/f1pair.py` asked for gt_xx; the release dumps name the
+  conformal metric gxx (failed read E-20261202-124725-7b191e7, kept on record). Fixed to read either name; the read
+  E-20261202-124838-841cc95 used the fixed reader.
+- S2 (failed prediction, lead's): F1-a1 in USR (round1 entry 4): induced part does not dominate at 128^3 beyond |n| ~ 8.
+  Recorded; PLAN.md A-F1; the 256^3 pair with a prediction written first (round1 entry 5).
+- S3 (failed prediction, lead's): F3-c at N = 6 (1.83 > 1.2) and its non-discriminating seed clause. PLAN.md A-F3.
+- S4 (f8 request to core, forwarded): the homogeneous momentum leaves its free decay in an exactly flat table potential
+  with no noise, and with kicks the fields become non-finite and the processor run faults (minimal deck
+  `future/f8/inputs/f8l32_s0.1.athinput`); the tilted deck's slice starts with <|M|/[M]> = 0.8.
+- S5 (f12 amendments of SPEC_MULTIFIELD): accepted (PLAN.md section 8). (f4, f11, f8 card budgets): accepted with the
+  conditions of PLAN.md section 8.
+- S6 (repro/gaps' requests): RESULTS.md adopted as the verdict table; `note/note.patch` applied, its ledger rows added
+  through ledger.py (note R24, E-20261202-125600-2fb4d49, repro/note JOURNAL entries 41-42); the AUDIT.md section 1
+  rows are closed by repro/gaps entries 2-4 and 6 (not edited in AUDIT.md this session: the next lead).
+- S7 (card entries): none entered (four of this owner waiting: q0151-q0154; q0150 pending in Slurm). The order is
+  `future/QUEUE_ORDER.md`.
