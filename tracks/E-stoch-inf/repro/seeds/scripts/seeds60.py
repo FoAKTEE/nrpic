@@ -78,7 +78,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--new", nargs="+", required=True)
-    ap.add_argument("--grf", default=None)
+    ap.add_argument("--grf", default=None, help="Gaussian-field json of the prediction (ten old seeds)")
+    ap.add_argument("--grf60", default=None, help="Gaussian-field json refitted on the sixty seeds")
     ap.add_argument("--predict", default=os.path.join(HERE, "..", "results", "predict.json"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -189,14 +190,30 @@ def main():
                     frac_above_max_old=float((g > W[nm][:len(old)].max()).mean()))
             Jn = J[len(old):]
             res["grf"]["joint_ks_new_p"] = float(stats.ks_2samp(Jn, smp["J"]).pvalue)
+    if a.grf60:
+        g6 = json.load(open(a.grf60))
+        res["grf60"] = {"file": a.grf60, "joint": {k: g6["joint"][k] for k in ("q", "q_count", "mean", "sd")},
+                        "joint_q_boot": {k: g6["joint"]["q_boot"][k] for k in ("p10", "p50", "p90")},
+                        "rows": {nm: dict({k: g6["rows"][nm][k] for k in ("q", "q_count", "mean", "sd", "min", "p01", "p05",
+                                                                           "expected_min60")},
+                                          q_boot={k: g6["rows"][nm]["q_boot"][k] for k in ("p10", "p50", "p90")})
+                                 for nm in names}}
+        npz6 = a.grf60.replace(".json", "_samples.npz")
+        if os.path.exists(npz6):
+            smp6 = np.load(npz6)
+            gn6 = list(smp6["names"])
+            for nm in names:
+                g = smp6["w"][:, gn6.index(nm)]
+                res["grf60"]["rows"][nm]["ks_all_p"] = float(stats.ks_2samp(W[nm], g).pvalue)
+            res["grf60"]["joint"]["ks_all_p"] = float(stats.ks_2samp(J, smp6["J"]).pvalue)
     with open(os.path.join(a.out, "seeds60.json"), "w") as fh:
         json.dump(res, fh, indent=1)
     print("J", json.dumps({k: res["joint"][k] for k in ("mean", "sd", "min", "argmin")}), json.dumps(jres))
     print("corr min", res["corr"]["min_pearson"], "ratio", res["ratio_dphi_dK_d7"], "peaks", res["dK_peak_counts"])
-    figures(res, full, allc, old, new, W, T, J, names, a.out, a.grf)
+    figures(res, full, allc, old, new, W, T, J, names, a.out, a.grf, a.grf60)
 
 
-def figures(res, full, allc, old, new, W, T, J, names, out, grf_path):
+def figures(res, full, allc, old, new, W, T, J, names, out, grf_path, grf60_path=None):
     import matplotlib
     matplotlib.use("Agg")
     import figstyle
@@ -204,6 +221,9 @@ def figures(res, full, allc, old, new, W, T, J, names, out, grf_path):
     import matplotlib.pyplot as plt
     PAL = figstyle.PAL
     samples = None
+    samples60 = None
+    if grf60_path and os.path.exists(grf60_path.replace(".json", "_samples.npz")):
+        samples60 = np.load(grf60_path.replace(".json", "_samples.npz"))
     if grf_path:
         npz = os.path.join(os.path.dirname(grf_path), os.path.basename(grf_path).replace(".json", "_samples.npz"))
         if os.path.exists(npz):
@@ -222,16 +242,21 @@ def figures(res, full, allc, old, new, W, T, J, names, out, grf_path):
         srt = np.argsort(vals)
         y = np.arange(1, vals.size + 1) / vals.size
         a_.step(vals[srt], y, where="post", color="0.3", lw=1.0, label=f"{vals.size} seeds")
-        a_.plot(vals[srt][isold[srt]], y[isold[srt]], "o", color=PAL["blue"], ms=3.5, label="ten old seeds")
-        a_.plot(vals[srt][~isold[srt]], y[~isold[srt]], "o", mfc="none", color="0.45", ms=3.0, mew=0.7,
+        a_.plot(vals[srt][isold[srt]], y[isold[srt]], "o", color=PAL["red"], ms=3.5, label="ten old seeds")
+        a_.plot(vals[srt][~isold[srt]], y[~isold[srt]], "o", mfc="none", color=PAL["red"], ms=3.0, mew=0.7,
                 label="fifty new seeds")
-        a_.axvspan(min(xlo, xhi), max(xlo, xhi), color=PAL["yellow"], alpha=0.25, lw=0)
-        a_.axvline(x0, color=PAL["yellow"], lw=1.6, label=r"P1 / $(2\pi)^{3/4}$ (band: 3.89-4.06)")
+        a_.axvspan(min(xlo, xhi), max(xlo, xhi), color=PAL["blue"], alpha=0.25, lw=0)
+        a_.axvline(x0, color=PAL["blue"], lw=1.6, label=r"P1 / $(2\pi)^{3/4}$ (band: 3.89-4.06)")
         if samples is not None:
             g = samples["w"][:, list(samples["names"]).index(PRIMARY)] / U6 if gkey else samples["J"]
             gs = np.sort(g)
-            a_.plot(gs, np.arange(1, gs.size + 1) / gs.size, "-", color=PAL["red"], lw=1.0,
-                    label="Gaussian field (shell power)")
+            a_.plot(gs, np.arange(1, gs.size + 1) / gs.size, "-", color=PAL["green"], lw=1.0,
+                    label="Gaussian field, power of ten seeds")
+        if samples60 is not None:
+            g = samples60["w"][:, list(samples60["names"]).index(PRIMARY)] / U6 if gkey else samples60["J"]
+            gs = np.sort(g)
+            a_.plot(gs, np.arange(1, gs.size + 1) / gs.size, "--", color=PAL["green"], lw=1.0,
+                    label="Gaussian field, power of sixty")
         a_.set_xlabel(lab)
         a_.set_ylabel("fraction of seeds below")
         a_.legend(loc="lower right", fontsize=6.5)
@@ -242,15 +267,15 @@ def figures(res, full, allc, old, new, W, T, J, names, out, grf_path):
     if samples is not None:
         g = samples["w"][:, list(samples["names"]).index(PRIMARY)] / U6
         h, e = np.histogram(g, bins=bins)
-        ax[2].plot(0.5 * (e[1:] + e[:-1]), h * vals.size / g.size, "-", color=PAL["red"], lw=1.0,
+        ax[2].plot(0.5 * (e[1:] + e[:-1]), h * vals.size / g.size, "-", color=PAL["green"], lw=1.0,
                    label="Gaussian field, scaled to 60")
-    ax[2].axvline(T[PRIMARY] / FAC / U6, color=PAL["yellow"], lw=1.6, label="P1 / $(2\\pi)^{3/4}$")
+    ax[2].axvline(T[PRIMARY] / FAC / U6, color=PAL["blue"], lw=1.6, label="P1 / $(2\\pi)^{3/4}$")
     ax[2].set_xlabel(r"$\delta\phi/\phi_b$ 68% half-width at $N=2.07$ [$10^{-6}$]")
     ax[2].set_ylabel("seeds per bin")
     ax[2].legend(loc="upper right", fontsize=6.5)
     # (d) correlation between two rows
-    ax[3].plot(W["dphi68_d8"] / U6, W["dK68_d7"] / U7, "o", color="0.45", ms=3, mfc="none", mew=0.7, label="seeds")
-    ax[3].plot([T["dphi68_d8"] / FAC / U6], [T["dK68_d7"] / FAC / U7], "s", color=PAL["yellow"], ms=6,
+    ax[3].plot(W["dphi68_d8"] / U6, W["dK68_d7"] / U7, "o", color=PAL["red"], ms=3, mfc="none", mew=0.7, label="seeds")
+    ax[3].plot([T["dphi68_d8"] / FAC / U6], [T["dK68_d7"] / FAC / U7], "s", color=PAL["blue"], ms=6,
                mec="k", mew=0.5, label="P1 / $(2\\pi)^{3/4}$")
     ax[3].set_xlabel(r"$\delta\phi/\phi_b$ at $N=2.07$ [$10^{-6}$]")
     ax[3].set_ylabel(r"$\delta K/K_b$ at $N=1.81$ [$10^{-7}$]")
@@ -264,11 +289,11 @@ def figures(res, full, allc, old, new, W, T, J, names, out, grf_path):
     for j, nm in enumerate(names):
         v = W[nm] / np.median(W[nm])
         xj = j + 0.12 * (np.random.default_rng(j).random(v.size) - 0.5)
-        ax[0].plot(xj, v, "o", color="0.5", ms=2.5, mfc="none", mew=0.6)
+        ax[0].plot(xj, v, "o", color=PAL["red"], ms=2.5, mfc="none", mew=0.6)
         t = T[nm] / FAC / np.median(W[nm])
-        ax[0].plot([j], [t], "s", color=PAL["yellow"], ms=6, mec="k", mew=0.5)
+        ax[0].plot([j], [t], "s", color=PAL["blue"], ms=6, mec="k", mew=0.5)
         ax[0].plot([j, j], [T[nm] / FAC_HI / np.median(W[nm]), T[nm] / FAC_LO / np.median(W[nm])], "-",
-                   color=PAL["yellow"], lw=2)
+                   color=PAL["blue"], lw=2)
         ax[0].text(j, 0.68, "r = %d of %d" % (res["rows"][nm]["fac"]["r_new"], len(new)), ha="center", fontsize=6.5)
     ax[0].set_xticks(range(len(names)))
     ax[0].set_xticklabels([r"$\delta\phi$ 1.81", r"$\delta\phi$ 2.07", r"$\delta\phi$ 2.31",
@@ -283,7 +308,7 @@ def figures(res, full, allc, old, new, W, T, J, names, out, grf_path):
     ax[1].plot(NN, np.median(allv, 0), "-", color=PAL["red"], lw=1.3, label="median of seeds")
     ax[1].plot(NN, allv.min(0), "--", color=PAL["red"], lw=0.9, label="smallest seed")
     p = np.array(res["p1_pixel"]["dphi"])
-    ax[1].plot(p[:, 0], p[:, 1] / FAC / U6, "s", color=PAL["yellow"], ms=5, mec="k", mew=0.4,
+    ax[1].plot(p[:, 0], p[:, 1] / FAC / U6, "s", color=PAL["blue"], ms=5, mec="k", mew=0.4,
                label=r"P1 (pixel) / $(2\pi)^{3/4}$")
     ax[1].set_xlim(0.9, 2.4)
     ax[1].set_ylim(0, None)
