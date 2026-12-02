@@ -389,3 +389,19 @@ So the bracket of the family on the skewness is predicted at about 5 per cent (p
 pair {k, time} that the long-wavelength system allows at 1e-3 of it. A measured |Delta
 a_zeta(pi)| above 3e-3 or below 3e-5 refutes the separate-universe response as the
 leading-order description at this band (kicks at k = a H).
+
+## Entry 4 (06:57 PST): U1 failed as written; prediction U1b
+
+U1 (run core-20261202-145549-d16bdbc; a first registered try, core-20261202-145537-c81f8b8,
+failed on a key of my reader): the code's rms of d(sPi)/dt at t = 2 dt is 3.38222e-5, the
+five-point difference of the dumps gives 3.41445e-5 (ratio 0.9906), the three-point one
+3.38702e-5 (ratio 0.9986); the two differences differ from each other by 1.7 per cent of
+their rms. Failed as written (0.9906 is outside 1 +- 2e-3), not refuted (inside [0.98,
+1.02]). My error estimate of the five-point formula was too small: the kick holds W'' of a
+tanh window of sharpness 5, which varies over 1/(2 s H) = 0.1, two steps of dt = 0.049, so
+the test cannot resolve one per cent at this step. U1b, before it runs: the same deck at a
+quarter of the step (cfl 0.0625, dt = 0.0123, a dump at every cycle to t = 0.08): the
+three-point and five-point differences then agree within 2e-3 of their rms (they differ by
+1.7e-2 now; a factor 16 for the three-point error), and the code's rms is within 2e-3 of
+the five-point one. Refuted (the derivative of the code is off by a per cent) if the ratio
+stays outside 1 +- 5e-3 while the two differences agree to 2e-3.

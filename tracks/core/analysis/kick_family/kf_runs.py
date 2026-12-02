@@ -18,6 +18,7 @@ Cases, <m> in true, k, pi, flow, time:
   RA_<m>             both sectors to t = 1.03 with restart files every 0.5
   RB_<m>             RA_<m> continued from its restart file of t = 0.5 (--rsa: where RA is)
   M8_<m>             RA_<m> on eight MeshBlocks of 16^3
+  U_<m>              S_<m>_P at a quarter of the step to t = 0.08 (test U1b of d(sPi)/dt)
 """
 import argparse
 import concurrent.futures
@@ -59,6 +60,12 @@ def case(name):
         s = "1.0" if rest[0] == "P" else "-1.0"
         return "k2", exe, kb.SCAL + ["scalar_field/noise_mode_scale=" + s,
                                      "scalar_field/noise_kick_consistent_report=12"] + mem
+    if kind == "U":
+        # U1b: the scalar deck at a quarter of the step, a dump at every cycle
+        return "k2", exe, kb.SCAL + ["scalar_field/noise_mode_scale=1.0",
+                                     "scalar_field/noise_kick_consistent_report=40",
+                                     "time/cfl_number=0.0625", "time/tlim=0.08",
+                                     "scalar_field/dump_dt=0.001"] + mem
     if kind == "T":
         s = "1.0" if rest[0] == "P" else "-1.0"
         return "k2", exe, TENS + ["scalar_field/noise_tensor_scale=" + s] + mem
