@@ -1172,7 +1172,7 @@ Entry b62-3 (2026-12-02T11:06Z): outcomes C1, Q1; other work; close.
 
 ## Lead session of batch 63 (2026-12-02, kb answers Track E's items 2-5; package tracks/kb/lead_b63/)
 
-Entry b63-1 (2026-12-02T12:50Z): what was read, and the predictions of the four checks (one script,
+Entry b63-1 (2026-12-02T12:28Z): what was read, and the predictions of the four checks (one script,
 tracks/kb/lead_b63/scripts/answers_check.py, run once under nrpic-run; nothing fetched, decision 0073
 item 5). Sources read in the raw store (read as text, nothing executed): 2412.19731v1 cosmo-theory.tex,
 numerical-methods.tex, appendices.tex, results.tex L1-160 and L240-410; 1609.00381v2 UserGuide2.tex
@@ -1218,3 +1218,15 @@ main_journal.tex L805-846; 2504.05937v2 main.tex L183-400, L600-703.
   not zero; i.e. delta D~_i = a^3 M_p^2 (d_j At_ji)^longitudinal; (A2) the isotropic part
   delta D-bar = a^3 (phidot delta phi + 2 M_p^2 delta H) with delta H = -delta K/3 (their L362-381).
   Refuted by any nonzero symbolic residual.
+
+Entry b63-2 (2026-12-02T12:44Z): a development run of the script (scratch/kb/tmp/b63dev, not cited)
+showed P-T2's pivot assumption wrong; the source states the pivot. Recorded before the registered run:
+- shot6b.png lines 59-63 and 70 (1609.00381): the spectrum of Pz.png is sampled at modes leaving at
+  N_exit = 10 + 0.08 i (i < 500), x = ln(kOut/kOut[0]), y = Pz/Pz[0] kOut^3/kOut[0]^3: the pivot is the mode
+  leaving at N = 10, not at the start. P-T2 as written (pivot at N = 0) is therefore REFUTED by the
+  source itself (dev run: 0.14 at x = 28 against 0.008 read off).
+- New prediction T2' (written before the registered run computes it): with the pivot at N_exit = 10,
+  the slow-roll delta N curve is within a factor 2 of the three read-off values 0.17 (x = 20), 0.008
+  (x = 28), 0.0042 (x = 37); refuted beyond a factor 3. [My estimate: P(10)/P(0) about 0.63 and
+  ln k shift about 9.8, which moves the dev curve onto the read-off points.]
+- The other parts of the dev run are not judged here; they are judged on the registered run.
