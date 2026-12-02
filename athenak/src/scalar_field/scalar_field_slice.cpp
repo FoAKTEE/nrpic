@@ -103,6 +103,14 @@ void ScalarField::InitialSlice(ParameterInput *pin, const Real phib0, const Real
     }
   }
 
+  if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
+    if (printed) {
+      SliceFatal("<problem> slice_delta_pi = printed is a control of the single field");
+    }
+    MultiInitialSlice(pin, windowed, stencil);
+    return;
+  }
+
   // tables, amplitudes of epoch 0 and mode functions; Startup does not repeat this.
   // The background of the lockstep data is that of the problem generator itself: the
   // box means that NoiseSetup takes carry the rounding of a sum over all cells.

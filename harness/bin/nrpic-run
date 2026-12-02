@@ -31,6 +31,14 @@ Launchers (one registered run each):
   chain   one AthenaK run longer than an hour: wraps scripts/submit_chain.sh.
               nrpic-run submit --launcher chain --gpu-hours 6 ... -- problems/x.athinput time/tlim=200
           The chain is capped at floor(gpu-hours / 59 min) segments, at least one (MAX_SEGMENTS).
+          Retention of restart files (decisions 0067 item 3, 0068 item 4; the chain script of core-v0.12 on):
+          --keep-rst N keeps, after each segment that ended normally, the newest N restart files of the run's
+          rst/ and removes the older ones with their companions; --keep-rst-list L keeps also those it names
+          (<base>.NNNNN.rst or file numbers, separated by spaces or commas). They become KEEP_RST and
+          KEEP_RST_LIST of scripts/submit_chain.sh, are checked here as that script checks them (N a whole
+          number of at least 2; L only with --keep-rst, its entries numbers or names <...>.rst of
+          [A-Za-z0-9._-] without a directory or wildcard) before anything is registered, and are recorded
+          in the manifest as resources.keep_rst and resources.keep_rst_list. Absent: every file is kept.
   Card runs are submitted only by `nrpic-queue add` (decision 0033, one route): `nrpic-run submit` with
   launcher batch or chain is for the dispatcher of the shared queue, which marks its calls
   (NRPIC_QUEUE_DISPATCH, the one variable of the caller nrpic-run reads; a job nrpic-run submits gets an
@@ -92,7 +100,8 @@ changes in tracks/<ID>/ are recorded in manifest.git.outside_package), --input P
 PATH[#anchor], --notes TEXT, --particles N, --dry-run. local: --cores N (default 1), --wall
 hh:mm:ss (kill after), --background, --wait SECONDS (when the owner's live local runs leave fewer
 than --cores of the allotment free, wait for them instead of refusing, at most SECONDS). batch/chain: --exe PATH (default: NRPIC_GPU_EXE of the machine
-file), --gpu-hours H. chain: --check-cmd CMD, --athena-wall hh:mm:ss (default 00:50:00).
+file), --gpu-hours H. chain: --check-cmd CMD, --athena-wall hh:mm:ss (default 00:50:00), --keep-rst N,
+--keep-rst-list L (above; --dry-run prints the two variables after the manifest).
 """
 import datetime as dt
 import fcntl
@@ -459,7 +468,8 @@ def parse_submit(args):
     o = {"kind": None, "gate": None, "purpose": None, "launcher": "local", "inputs": [], "parents": [], "package": [],
          "preregistered": None, "notes": "", "particles": None, "cores": 1, "wall": None,
          "background": False, "exe": None, "gpu_hours": None, "list": None, "check_cmd": None,
-         "athena_wall": "00:50:00", "dry_run": False, "command": [], "wait": None}
+         "athena_wall": "00:50:00", "dry_run": False, "command": [], "wait": None, "keep_rst": None,
+         "keep_rst_list": None}
     if "--" in args:
         k = args.index("--")
         args, o["command"] = args[:k], args[k + 1:]
@@ -467,7 +477,8 @@ def parse_submit(args):
     single = {"--kind": "kind", "--gate": "gate", "--purpose": "purpose", "--launcher": "launcher",
               "--preregistered": "preregistered", "--notes": "notes", "--particles": "particles",
               "--cores": "cores", "--wall": "wall", "--exe": "exe", "--gpu-hours": "gpu_hours",
-              "--list": "list", "--check-cmd": "check_cmd", "--athena-wall": "athena_wall", "--wait": "wait"}
+              "--list": "list", "--check-cmd": "check_cmd", "--athena-wall": "athena_wall", "--wait": "wait",
+              "--keep-rst": "keep_rst", "--keep-rst-list": "keep_rst_list"}
     i = 0
     while i < len(args):
         a = args[i]
@@ -507,7 +518,89 @@ def parse_submit(args):
         o["gpu_hours"] = float(o["gpu_hours"])
     if o["particles"] is not None:
         o["particles"] = float(o["particles"])
+    check_keep_rst(o)
     return o
+
+
+# Retention of restart files of a chain (decisions 0067 item 3, 0068 item 4): --keep-rst N and --keep-rst-list L
+# become KEEP_RST and KEEP_RST_LIST of scripts/submit_chain.sh (release core-v0.12 on), which records them in the
+# chain's chain/config.sh at its start. They are checked here as check_keep_rst of that script checks them, so that
+# a value it would refuse at the start is refused before anything is registered or submitted.
+KEEP_RST_NUMBER = re.compile(r"[0-9]+")
+KEEP_RST_NAME = re.compile(r"[A-Za-z0-9._-]+\.rst")
+BASH_INT_MAX = 2 ** 63 - 1             # the script normalises N with $((10#N)); beyond this bash wraps it
+
+
+def keep_rst_entries(text):
+    """The entries of a KEEP_RST_LIST as scripts/submit_chain.sh splits it (`IFS=', ' read -r -a`): blanks at either
+    end dropped; a comma with the blanks around it, or a run of blanks, ends an entry, so two commas in a row (or
+    one at the start) give an empty entry, which no rule accepts. Only the blank is a separator: a tab or a newline
+    stays inside its entry (the script would read the first line only), and the entry is then refused."""
+    s, out, i = text.strip(" "), [], 0
+    while i < len(s):
+        j = i
+        while j < len(s) and s[j] not in ", ":
+            j += 1
+        out.append(s[i:j])
+        while j < len(s) and s[j] == " ":
+            j += 1
+        if j < len(s) and s[j] == ",":
+            j += 1
+            while j < len(s) and s[j] == " ":
+                j += 1
+        i = j
+    return out
+
+
+def check_keep_rst(o):
+    """--keep-rst N, --keep-rst-list L: only with --launcher chain; N a whole number of at least 2 (the newest
+    restart file and the one it falls back to), made an int; L only with N, each entry a file number or a restart
+    file name <name>.rst of [A-Za-z0-9._-] (no directory, no wildcard). Raises HarnessError otherwise."""
+    n, lst = o["keep_rst"], o["keep_rst_list"]
+    if n is None and lst is None:
+        return
+    if o["launcher"] != "chain":
+        raise H.HarnessError(f"--keep-rst and --keep-rst-list are for --launcher chain only (the retention of restart "
+                             f"files of scripts/submit_chain.sh), not for launcher {o['launcher']}")
+    if n is None:
+        raise H.HarnessError("--keep-rst-list is given without --keep-rst N (without KEEP_RST every restart file is "
+                             "kept, so a list alone means nothing); add --keep-rst N")
+    if not KEEP_RST_NUMBER.fullmatch(n) or int(n) < 2:
+        raise H.HarnessError(f"--keep-rst {n!r} must be a whole number of at least 2 (the newest restart file and "
+                             "the one it falls back to)")
+    if int(n) > BASH_INT_MAX:
+        raise H.HarnessError(f"--keep-rst {n!r} is too large for the arithmetic of scripts/submit_chain.sh")
+    o["keep_rst"] = int(n)
+    if lst is None:
+        return
+    ents = keep_rst_entries(lst)
+    if not ents:
+        raise H.HarnessError("--keep-rst-list names nothing: give restart file names (<base>.NNNNN.rst) or file "
+                             "numbers, separated by spaces or commas, or leave the option out")
+    for e in ents:
+        if not (KEEP_RST_NUMBER.fullmatch(e) or KEEP_RST_NAME.fullmatch(e)):
+            raise H.HarnessError(f"--keep-rst-list entry {e!r} is neither a file number nor a restart file name "
+                                 "(<name>.rst of letters, digits, '.', '_' and '-': no directory, no wildcard)")
+
+
+def keep_rst_env(o):
+    """The variables of the chain's start that --keep-rst / --keep-rst-list add ({} when they are absent)."""
+    if o.get("keep_rst") is None:
+        return {}
+    out = {"KEEP_RST": str(o["keep_rst"])}
+    if o.get("keep_rst_list") is not None:
+        out["KEEP_RST_LIST"] = o["keep_rst_list"]
+    return out
+
+
+def keep_rst_record(o):
+    """The fields of manifest["resources"] that record them ({} when absent, so that the manifest is as before)."""
+    if o.get("keep_rst") is None:
+        return {}
+    out = {"keep_rst": o["keep_rst"]}
+    if o.get("keep_rst_list") is not None:
+        out["keep_rst_list"] = o["keep_rst_list"]
+    return out
 
 
 def new_run_id(wt, reserve=True):
@@ -808,7 +901,8 @@ def submit(wt, args):
                            if wt.inside(e["input"]) else e["input"], "args": e["args"]} for e in entries] or None,
         "resources": {"nodes": 1, "gpus": 1 if card else 0, "cores": 1 if card else o["cores"],
                       "walltime_s": None, "wall_limit": o["wall"] if o["launcher"] != "chain" else None,
-                      "segments_max": o.get("segments"), "gpu_hours_requested": round(req_h, 4) if card else 0.0,
+                      "segments_max": o.get("segments"), **keep_rst_record(o),
+                      "gpu_hours_requested": round(req_h, 4) if card else 0.0,
                       "gpu_hours": None, "particles": o["particles"]},
         "slurm": ({"partition": env.get("NRPIC_PARTITION", "preempt"), "job_name": run_id, "job_ids": []}
                   if card else None),
@@ -825,6 +919,9 @@ def submit(wt, args):
     }
     if o["dry_run"]:
         print(json.dumps(manifest, indent=2))
+        keep = keep_rst_env(o)
+        if keep:                       # absent: the output is as before
+            print("chain start environment adds: " + " ".join(f"{k}={shlex.quote(v)}" for k, v in keep.items()))
         print("(dry run: nothing written, nothing started)")
         return 0
 
@@ -873,6 +970,7 @@ def submit(wt, args):
                      "ATHENA_WALL": o["athena_wall"]})
         if o["check_cmd"]:
             sets["CHECK_CMD"] = o["check_cmd"]
+        sets.update(keep_rst_env(o))   # --keep-rst / --keep-rst-list; nothing when absent
         argv = [os.path.join(wt.root, "scripts", "submit_chain.sh"), outdir, deck] + o["command"][1:]
     jenv = H.build_env(wt, extra=sets)
     jenv["NRPIC_RUN_ID"], jenv["NRPIC_RUN_DIR"] = run_id, outdir

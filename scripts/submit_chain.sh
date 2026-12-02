@@ -57,6 +57,11 @@
 #   PROC_NAME (process name of the run, 1 to 15 of [A-Za-z0-9._-], not containing
 #   "athena"; default nrc-<hash>), MAX_OUTSIDE_KILLS (default 2),
 #   MAX_TERM_IN_A_ROW (default 20),
+#   KEEP_RST (absent: every restart file kept; n >= 2: after each segment that ended
+#   normally keep the newest n restart files of rst/ and those named in KEEP_RST_LIST,
+#   remove the others with their .prt/.prt.nwt/.sf/.amr companions; decision 0067; from
+#   release core-v0.12), KEEP_RST_LIST (file names or numbers, separated by spaces or
+#   commas; only with KEEP_RST),
 #   SLURM_EXTRA (extra sbatch options), CHECK_CMD (optional shell command run after each
 #   segment that ends normally, with the rundir as $1; nonzero exit -> FAILED)
 # State, Slurm output and per-segment logs are in <rundir>/chain/.
@@ -111,6 +116,85 @@ job_active() {  # is the chain's last submitted job pending or running?
   [[ -n $jid && -n $(squeue -h -j "$jid" -o %T 2>/dev/null) ]]
 }
 
+# Retention of restart files (decision 0067 item 3(a)). KEEP_RST=n (a whole number, at
+# least 2, so that a broken newest file can still fall back to the next-newest), given at
+# start and kept in chain/config.sh: after a segment that ended normally (wall-clock stop
+# or the end of the run; never after a signal, a kill or a failure) the chain keeps the n
+# newest restart files of rst/ (newest as the next segment picks them: modification time,
+# ties by name) and those named in KEEP_RST_LIST (names such as pop.00012.rst, or file
+# numbers such as 12; separated by spaces or commas), and removes the others with their
+# companion files <name>.prt, .prt.nwt, .sf and .amr, by their literal names, from rst/
+# only (not its subdirectories; regular files only, no symbolic link; nothing when rst is
+# itself a link). *.rst.bad files are kept. Absent: every file is kept, as before.
+# KEEP_RST and KEEP_RST_LIST are read from chain/config.sh only, never from the
+# environment of a job.
+RST_COMPANIONS=(prt prt.nwt sf amr)
+
+check_keep_rst() {  # at start: refuse values the job could not apply as meant
+  local e ents=()
+  if [[ -n ${KEEP_RST:-} ]]; then
+    if ! [[ $KEEP_RST =~ ^[0-9]+$ ]] || (( 10#$KEEP_RST < 2 )); then
+      echo "ERROR: KEEP_RST='$KEEP_RST' must be a whole number of at least 2 (the newest restart file and the one it falls back to)." >&2
+      return 1
+    fi
+  fi
+  if [[ -n ${KEEP_RST_LIST:-} ]]; then
+    [[ -n ${KEEP_RST:-} ]] || { echo "ERROR: KEEP_RST_LIST is set without KEEP_RST (without KEEP_RST every file is kept)." >&2; return 1; }
+    IFS=', ' read -r -a ents <<< "$KEEP_RST_LIST"
+    for e in "${ents[@]}"; do
+      if ! [[ $e =~ ^[0-9]+$ || $e =~ ^[A-Za-z0-9._-]+\.rst$ ]]; then
+        echo "ERROR: KEEP_RST_LIST entry '$e' is neither a file number nor a restart file name (<name>.rst, no directory)." >&2
+        return 1
+      fi
+    done
+  fi
+}
+
+rst_listed() {  # is restart file name $1 named in KEEP_RST_LIST?
+  local e ents=()
+  [[ -n ${KEEP_RST_LIST:-} ]] || return 1
+  IFS=', ' read -r -a ents <<< "$KEEP_RST_LIST"
+  for e in "${ents[@]}"; do
+    if [[ $e =~ ^[0-9]+$ ]]; then
+      [[ $1 == *."$(printf '%05d' "$((10#$e))")".rst ]] && return 0
+    else
+      [[ $1 == "$e" ]] && return 0
+    fi
+  done
+  return 1
+}
+
+prune_restarts() {  # after a segment that ended normally; see the block above
+  [[ -n ${KEEP_RST:-} ]] || return 0
+  if [[ -z ${RUNDIR:-} || $RUNDIR != /* || $RUNDIR == / ]]; then
+    log_event "retention skipped: run directory '${RUNDIR:-}' not usable"; return 0
+  fi
+  local dir=$RUNDIR/rst rec name path comp s rank=0 recs=() removed=()
+  if [[ -L $dir || ! -d $dir ]]; then
+    log_event "retention skipped: $dir is not a directory of the run (missing or a link)"; return 0
+  fi
+  mapfile -d '' recs < <(find "$dir" -mindepth 1 -maxdepth 1 -name '*.rst' -printf '%T@ %f\0' 2>/dev/null |
+                         sort -z -k1,1gr -k2,2r)
+  for rec in "${recs[@]}"; do
+    name=${rec#* }
+    rank=$((rank + 1))
+    (( rank <= 10#$KEEP_RST )) && continue
+    rst_listed "$name" && continue
+    [[ -n $name && $name != */* ]] || continue
+    path=$dir/$name
+    [[ -f $path && ! -L $path ]] || continue
+    rm -f -- "$path" && removed+=("$name")
+    for s in "${RST_COMPANIONS[@]}"; do
+      comp=$path.$s
+      if [[ -f $comp && ! -L $comp ]]; then rm -f -- "$comp" && removed+=("$name.$s"); fi
+    done
+  done
+  if (( ${#removed[@]} )); then
+    log_event "retention KEEP_RST=$KEEP_RST${KEEP_RST_LIST:+ KEEP_RST_LIST='$KEEP_RST_LIST'}: ${#recs[@]} restart files, removed ${#removed[@]} files: ${removed[*]}"
+  fi
+  return 0
+}
+
 #---------------------------------------------------------------------------------------
 mode=start
 case ${1:-} in
@@ -130,6 +214,7 @@ if [[ $mode == status ]]; then
   echo "STATUS: $(cat "$C/STATUS" 2>/dev/null || echo none)   job: $(cat "$C/jobid" 2>/dev/null)"
   echo "attempts: $(cat "$C/segment" 2>/dev/null || echo 0), of which not counted as segments (cut by a signal): $(cat "$C/uncounted" 2>/dev/null || echo 0); cap: $(sed -n 's/^MAX_SEGMENTS=//p' "$C/config.sh" 2>/dev/null)"
   job_active && squeue -j "$(cat "$C/jobid")"
+  grep -E '^KEEP_RST(_LIST)?=' "$C/config.sh" 2>/dev/null | tr '\n' ' ' | sed 's/^./retention: &/; s/ $/\n/'
   tail -n 15 "$C/events.log" 2>/dev/null
   ls -lt "$RUNDIR"/rst/*.rst 2>/dev/null | head -3
   exit 0
@@ -152,6 +237,7 @@ if [[ $mode == start ]]; then
   EXE=${ATHENA_EXE:-$(dirname "$SCRIPTS")/build_gpu/src/athena}
   [[ -x $EXE ]] || { echo "ERROR: executable not found: $EXE" >&2; exit 1; }
   EXE=$(cd "$(dirname "$EXE")" && pwd)/$(basename "$EXE")
+  check_keep_rst || exit 1
   if ! grep -qE '^[[:space:]]*file_type[[:space:]]*=[[:space:]]*rst([[:space:]#]|$)' "$input"; then
     echo "ERROR: $input has no restart output (an <outputN> block with file_type = rst)." >&2
     echo "       Chaining needs periodic restart files; add one with dt or dcycle." >&2
@@ -195,6 +281,9 @@ if [[ $mode == start ]]; then
       "${JOB_NAME:-chain-$(basename "$RUNDIR")}" "${SLURM_EXTRA:-}" "${CHECK_CMD:-}"
     printf 'PROC_NAME=%q\nMAX_OUTSIDE_KILLS=%q\n' "$PROC_NAME" "${MAX_OUTSIDE_KILLS:-2}"
     printf 'MAX_TERM_IN_A_ROW=%q\n' "${MAX_TERM_IN_A_ROW:-20}"
+    if [[ -n ${KEEP_RST:-} ]]; then
+      printf 'KEEP_RST=%q\nKEEP_RST_LIST=%q\n' "$((10#$KEEP_RST))" "${KEEP_RST_LIST:-}"
+    fi
     printf 'EXTRA_ARGS=('; for a in "$@"; do printf ' %q' "$a"; done; printf ' )\n'
   } > "$C/config.sh"
   # shellcheck source=/dev/null
@@ -211,6 +300,8 @@ fi
 
 #---------------------------------------------------------------------------------------
 # job mode: runs inside the Slurm allocation
+# retention only as recorded at start (a job inherits the submitter's environment)
+unset KEEP_RST KEEP_RST_LIST
 # shellcheck source=/dev/null
 source "$C/config.sh"
 seg=$(cat "$C/segment" 2>/dev/null || echo 0)
@@ -393,9 +484,10 @@ case $outcome in
             resubmit "resubmitted after an outside kill ($nk of at most $MAX_OUTSIDE_KILLS)" cut ;;
   CONTINUE) echo 0 > "$C/outside_kills"; echo 0 > "$C/term_row"
             log_event "wall-clock limit reached at '$final'"
+            prune_restarts
             resubmit "resubmitted after wall-clock stop" ;;
   DONE:*)   echo 0 > "$C/outside_kills"; echo 0 > "$C/term_row"
-            log_event "finished: $final"; set_status DONE "${outcome#DONE:}" ;;
+            log_event "finished: $final"; prune_restarts; set_status DONE "${outcome#DONE:}" ;;
   FAILED:*) set_status FAILED "${outcome#FAILED:}"; exit 1 ;;
 esac
 exit 0

@@ -1,0 +1,101 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261201-212018-2f0d091",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "DISK (second reading, replaces core-20261201-211939-59d1d40 whose class merged-test held core/nrpic's own runs): sizes under scratch/core and superseded classes by registering branch; runs cited in stage/ or note/ kept open; deletes nothing",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    ".venv/bin/python",
+    "tracks/core/analysis/b52/disk_list.py",
+    "$NRPIC_RUN_DIR",
+    "--du",
+    "/data/haiyangw/nrpic/scratch/core/tmp/du_b52.txt",
+    "--repo",
+    "/data/haiyangw/nrpic/wt/core"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "7fb2992a3ca4e3203b9bb3d760362c14ad25c364",
+    "branch": "core/nrpic",
+    "dirty": false,
+    "merge_base_main": "84122a02603a243048f63f4c8fd7f454eae6bbc2",
+    "worktree": "wt/core"
+  },
+  "code": {
+    "core_tag": "core-v0.11",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "25e6058fd21f1abb9ff587ca6473829a4d249c698519a8a9582186d9c7434dad",
+    "machine_file_sha256": "ba1359c65eab8915748d8d56855e3069bddd186375cbd1c644e507d108bb38e7",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/b52/disk_list.py",
+      "role": "argv",
+      "sha256": "454de18915e5c84a2841c0f888f19d03ab5bf17ac1355ee307fcbe41e4e56f37",
+      "bytes": 7360,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/du_b52.txt",
+      "role": "argv",
+      "sha256": "37b800c4e62e959518abf9dc079b66568bb269b092d15fcd9b65cb770792be6a",
+      "bytes": 118505,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": 1.169,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261201-212018-2f0d091",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "711f1a0a077e0ce6e72bb73798d430601b4cc6adb38970256845cef3fd72fdb1",
+    "bytes": 1099,
+    "files": 1
+  },
+  "status": "failed",
+  "exit_code": 1,
+  "registered": "2026-12-01T21:20:20Z",
+  "started": "2026-12-01T21:20:20Z",
+  "ended": "2026-12-01T21:20:21Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.6894,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 3,
+    "runs": 1779,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  },
+  "finished": "2026-12-01T21:20:21Z"
+}

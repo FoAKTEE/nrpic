@@ -1,0 +1,537 @@
+MB	directory	class	branch of the manifest	purpose
+38840	core-20261119-150317-a1e8ee7	merged-test	core/clump-table	core/scalar-3: U card: inflection (USR) case to t = 10.5 at N = 64 and 128; ladder at nmax2 = 64 (L64, L1
+30611	core-20261121-125455-bf583c8	merged-test	core/clump-table	core/clump-table: clump2 TF: the moving cluster of TC (v = 0.3, 50 M) with shift_eta = 0.3, 0.1, 0.03, with 
+28901	core-20261119-155057-57325bc	failed	core/build-openmp	omp P2-P5, P9-P11: the threaded build O3 at 4 and 16 threads (two runs each) against one t
+22388	core-20261124-130310-597d9ca	failed	core/deposit-restart	ladder row 4 on M/8, bisection level 3: st_yc0p727_kick, member (one-per-cent inward kick)
+17091	core-20261119-160021-b153852	merged-test	core/clump-table	core/clump-table: clump2 G: the card inputs of TC and TE started on a processor with time/nlim=0 (records at
+15995	core-20261119-145433-8c4083d	merged-test	core/clump-table	core/clump-table: clump2 TC: the stable cluster y_c = 0.819 at rest and moving at v = 0.1, 0.3 (zero and com
+12014	core-20261121-130253-260f4e3	merged-test	core/clump-table	core/clump-table: clump2 M1, R5: processor build of the merged source (main with core-v0.5 plus clump2): sta
+11474	core-20261119-151457-7a855d8	failed	core/clump-table	clump2 processor tests on one core: R (release against this branch, byte comparison), TB (
+11326	core-20261120-220756-0eaaf74	merged-test	core/build-openmp	core/build-openmp: omp P14: strong scaling at one thread (four cases side by side) and six threads (one after
+10883	core-20261119-143706-92efe0f	failed	core/build-openmp	omp T0/T1a: serial build of this branch against release core-v0.3 (P0), and the OpenMP bui
+10044	core-20261119-155219-32602d2	merged-test	core/clump-table	core/clump-table: clump2 TE: two equilibrium clusters y_c = 0.819 on a 1PN quasi-circular orbit (separation 
+9679	core-20261115-174439-7359389	merged-test	core/clump-curvature	core/clump-curvature: Test R of JOURNAL-clump (rerun of the jeans case cut off in core-20261115-154622-e1a4d0c):
+9313	core-20261115-154622-e1a4d0c	failed	core/clump-curvature	Test R of JOURNAL-clump (first attempt): old set-ups of nrpic_cf with the release processo
+8155	core-20261119-152944-b2f41d3	merged-test	core/deposit-restart	core/newton-2: newton2 T10: regression, existing set-ups with the executables of this branch, of the bran
+7656	core-20261129-041101-63301bc	failed	core/noise-tensor	C2 three-way convergence on the Oppenheimer-Snyder collapse (ladder row 2), first job: N/4
+7649	core-20261201-134705-01202bb	regression	core/noise-tensor	noise-tensor R: byte regression of the branch processor build against release core-v0.10, 
+7649	core-20261201-123540-b455ed1	regression	core/nrpic	V10: byte regression of the release build .work/build_cpu_v10 against core's published cor
+7649	core-20261129-085622-8097c58	regression	core/noise-tensor	R10: byte regression of the merged tree (candidate core-v0.10, source 87da91ef) against re
+7649	core-20261128-200641-0de5456	regression	core/deposit-restart	deposit-restart B: byte regression of the new processor build (.work/build_cpu_dr2, source
+7649	core-20261128-182735-9bbd102	regression	core/deposit-restart	V9: byte regression of the release build .work/build_cpu_v09 against core's published core
+7649	core-20261128-020855-e27868f	regression	core/deposit-restart	V8 (clerk's request, orch outbox 20261126T130731Z): byte regression (12 set-ups, 75 items)
+7649	core-20261128-020122-3a1a3dd	regression	core/deposit-restart	R9: byte regression (12 set-ups, 75 items) of the merged tree core/nrpic 8139c969 (source 
+7649	core-20261128-000404-015d78b	regression	core/deposit-restart	Byte regression (12 set-ups, 75 items) of core/faces-finder (source ad54460e) against rele
+7649	core-20261126-024438-1fa17dd	regression	core/deposit-restart	R8: byte regression of the merged build (core/nrpic b755cdcf = source 01d4aeeb of core/res
+7649	core-20261125-142602-33f4005	regression	core/deposit-restart	restart-finder T4 final: byte regression of the final serial build of core/restart-finder 
+7649	core-20261125-134356-4a92c73	regression	core/deposit-restart	restart-finder T4: byte regression of the serial processor build of core/restart-finder ag
+7649	core-20261125-115428-3670218	regression	core/deposit-restart	R7: release processor build core-v0.7 (.work/build_cpu_v07) against the candidate athena_c
+7649	core-20261125-025505-10f6611	regression	core/deposit-restart	Ro: threaded build of release candidate core-v0.7 at one thread against release core-v0.6 
+7649	core-20261125-023646-eca713c	regression	core/deposit-restart	Rm: MPI build of release candidate core-v0.7 started without mpirun against release core-v
+7649	core-20261125-023046-30aba6c	regression	core/deposit-restart	R: byte regression of release candidate core-v0.7 (serial build of 5f75e5b9) against relea
+7649	core-20261125-000250-6dc7307	regression	core/deposit-restart	preempted runs, PS4: byte regression of the serial processor executable of core/step-limit
+7649	core-20261124-142032-79291d0	regression	core/deposit-restart	noise-level2 review R10b, final source: byte regression of the twelve set-ups of the relea
+7649	core-20261124-140705-57ba7ce	regression	core/deposit-restart	step-limit T6a: byte regression of the serial processor executable of core/step-limit (cor
+7649	core-20261124-134937-cb4bb65	regression	core/deposit-restart	noise-level2 review R10b: byte regression of the twelve set-ups of the release driver regr
+7649	core-20261123-025738-35c2552	regression	core/deposit-restart	noise-level2 T4b: byte regression of the twelve wave-1 set-ups (release driver regress_v04
+7649	core-20261121-190715-f702a98	regression	core/deposit-restart	gauge-2 byte regression on processors of the cleaned source (984110c3) against release cor
+7649	core-20261121-175311-bc4afdd	regression	core/deposit-restart	gauge-2 byte regression on processors against release core-v0.6 with the options absent: t
+7649	core-20261121-154737-dc1e4c1	regression	core/deposit-restart	R6: byte regression of the release processor build .work/build_cpu_v06 against the candida
+7649	core-20261121-133243-74c17ff	regression	core/deposit-restart	Ro: threaded build of release candidate core-v0.6 at one thread against release core-v0.5,
+7649	core-20261121-132245-c02f6b7	regression	core/deposit-restart	Rm: MPI build of release candidate core-v0.6 started without mpirun against release core-v
+7649	core-20261121-130202-7cf7db8	regression	core/deposit-restart	byte regression R of release candidate core-v0.6 (athena_cpu of 984bde68) against release 
+7649	core-20261121-080231-a98a070	regression	core/deposit-restart	newton2 T11a: byte regression of the merged processor build (core-v0.5 plus newton-2, new 
+7649	core-20261121-075456-a505400	regression	core/deposit-restart	release core-v0.5: byte regression of the release processor build .work/build_cpu_v05 (sha
+7649	core-20261121-071842-f5a8b56	regression	core/clump-table	core-v0.5 candidate, test R3: threaded build with the flags of the serial build (OMP_OPT=d
+7649	core-20261121-070623-077b056	regression	core/clump-table	core-v0.5 candidate: byte regression of the threaded processor build at one thread against
+7649	core-20261121-065743-1202666	regression	core/clump-table	core-v0.5 candidate: byte regression of the MPI processor build started without mpirun aga
+7649	core-20261121-063859-e410ee3	regression	core/clump-table	core-v0.5 candidate: byte regression of the serial processor executable (source c3eb42e0) 
+7649	core-20261120-221607-4985804	regression	core/clump-table	byte regression of release candidate core-v0.4 (merge f9323185, processor build .work/buil
+7649	core-20261120-220849-cea5881	regression	core/clump-table	byte regression of release candidate core-v0.4 (merge f9323185, processor build .work/buil
+7649	core-20261119-144437-6718c76	merged-test	core/build-openmp	core/build-openmp: omp P7: the four scaling cases and the Z4c benchmark on one A100 (release card executable 
+6757	core-20261115-181437-8d252cb	merged-test	core/clump-table	core/requests-b: T8 new: Z4c benchmark (P10a), oblique-wave amplitude scan N=64,128 A=1e-7,1e-5 (P10b), 256
+6604	core-20261119-161758-47f52ad	failed	core/clump-table	clump2 TC-early: the inputs of card job TC (v0, v0.3, v0.3s) evolved 10 M on one processor
+6487	core-20261119-155547-b22024e	merged-test	core/deposit-restart	core/z4c-faces: faces D-ghost: Track D's vacuum puncture drift input (dx = M/8, faces at 128 M) to 345 M w
+6487	core-20261119-155540-6c84b8a	merged-test	core/deposit-restart	core/z4c-faces: faces D-full: Track D's vacuum puncture drift input (dx = M/8, faces at 128 M) to 345 M wi
+6128	core-20261126-080805-3a9a349	merged-test	core/deposit-restart	core/step-limit: step-limit T4 on a card and smoke run of the card build: Track A's refined periodic deck a
+6095	core-20261119-154940-1c3e906	failed	core/build-openmp	omp P0: the serial build S of this branch (source with the deposit target of nrpic_threads
+6036	core-20261121-031231-75fa120	merged-test	core/clump-table	core/cosmo-amr: T0c of cosmo-amr: regression of the processor build of source 1548d49 against release core
+5678	core-20261119-141042-70c2f5d	merged-test	core/clump-table	core/collisions-2: Ct of coll2-close: step time on one A100 of the P11 cluster (Kn = 3, cells of 2 M) for off
+5634	core-20261121-031150-04a2d5b	merged-test	core/build-openmp	core/build-openmp: omp P19: the cluster case (1e5 particles, Z4c, refined mesh) alone at one thread (3 cycles
+5417	core-20261121-080113-2230974	merged-test	core/deposit-restart	core/id-solver-2: M0 of idsolve2 (journal entry 15): without id_solve the processor build of the merge with 
+5417	core-20261119-154842-de22625	merged-test	core/deposit-restart	core/id-solver-2: test R0 of idsolve2 (journal entry 5): byte regression of the processor build of 76add0c a
+5399	core-20261124-134447-65c29bc	regression	core/deposit-restart	step-limit T6a: byte regression of the serial processor executable of core/step-limit agai
+5001	core-20261128-200003-a46f266	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart R3: Track A's S1L from its restart file of t=50, straight against continue
+4902	core-20261127-234458-4baaaa4	merged-test	core/deposit-restart	core/faces-finder: R: parameters added on restart from the command line (diag_restart.py, new expectation)
+4790	core-20261121-030310-46d891c	merged-test	core/build-openmp	core/build-openmp: omp P18: the puncture case alone at one thread (3 cycles), then at six threads (4 cycles, 
+4709	core-20261119-145346-2f89b86	merged-test	core/deposit-restart	core/newton-2: newton2 card job: Fourier solver and group history on a card against the processor runs (T
+4065	core-20261121-025527-eb8e6b7	failed	core/clump-table	T10c of cosmo-amr: T10b restarted at t = 10 with four finder surfaces that can flow (hmean
+3452	core-20261201-173333-701937c	merged-test	core/noise-tensor	core/noise-tensor: noise-tensor K: card check of the tensor stochastic sources (card against processor, scale
+3268	core-20261125-142953-bf5a228	regression	core/deposit-restart	restart-finder T3: tracker files of problems/puncture/by_binary.athinput (three levels, 8 
+3200	core-20261121-065009-29b855c	failed	core/clump-table	core-v0.5 candidate: quick tests on processors (one example per merged branch against the 
+3138	core-20261115-205317-6817f49	failed	core/clump-table	G4 on one A100: equilibrium in the potential well with streaming and collisions, both mode
+3063	core-20261128-201626-f6c0fa7	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart F1: the small-deck tests R, M1, M2, G1 again on the final processor build 
+2995	core-20261128-195730-c5b29ef	failed	core/deposit-restart	deposit-restart small decks: restart with the adaptive cap (v0.9 and new build, adaptive a
+2905	core-20261119-153416-3d26b50	merged-test	core/deposit-restart	core/id-solver-2: test B of idsolve2 (journal entry 2): Zel'dovich ball, constraints before and after the so
+2683	core-20261121-175300-77c17ae	merged-test	core/deposit-restart	core/gauge-2: gauge-2 card job B, second version: both candidate corrections on the Einstein-Straus data
+2633	core-20261119-155750-c923762	merged-test	core/deposit-restart	core/id-solver-2: test W1 of idsolve2 at 32, 64, 128 cells (journal entries 1 and 5): moving Gaussian, far f
+2559	core-20261201-134102-a16646b	failed	core/nrpic	C2 third job on the Oppenheimer-Snyder collapse (ladder row 2): n41eta1 (4N, shift eta 1: 
+2197	core-20261119-160404-beddeac	failed	core/build-openmp	omp strong scaling, phase t4: O3 at four threads, the four scaling cases side by side, two
+2188	core-20261129-060923-04b34f2	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart K: card check of the branch build (restart with the adaptive cap, particle
+2054	core-20261119-153230-3e858c9	merged-test	core/clump-table	core/clump-table: clump2 R (rerun after the path fix eedc4cb8): release core-v0.3 processor executable again
+2054	core-20261115-174445-36616db	merged-test	core/clump-curvature	core/clump-curvature: Test R of JOURNAL-clump (registered rerun of the three short cases of the unregistered cor
+1796	core-20261119-154414-2506b80	merged-test	core/deposit-restart	core/id-solver-2: card check K of idsolve2 (journal entry 5): card build of 76add0c on one A100, vacuum Bowe
+1580	core-20261115-161528-ff00411	failed	core/clump-table	Card checks of work package dfix: T1 static tracer, T3 accretion, T4 Kepler, T5 pair horiz
+1561	core-20261201-135519-fe2061b	regression	core/noise-tensor	noise-tensor R2: byte regression of the scalar-field decks (option absent) against release
+1510	core-20261125-131225-9591922	regression	core/deposit-restart	restart-finder T1: outputs of continued runs against the uninterrupted run (tracker file, 
+1472	core-20261126-040704-5c98bee	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R5: published card executable of 64f150ec; (i) sr64_l2, usr64_l2 again
+1322	core-20261201-133628-edb953a	merged-test	core/noise-tensor	core/noise-tensor: noise-tensor T0b-T10, G, L, B: processor runs of the tensor decks (32^3, nmax2 64) and the
+1305	core-20261119-161034-a936833	merged-test	core/clump-table	core/clump-table: clump2 lattice test: TB for v = 0.3 at 64 and 128 cells with the quiet lattice h = 0.125 (
+1230	core-20261119-143745-78506dd	failed	core/deposit-restart	faces a1: evolution with the present outflow faces at 16 against a reference with faces at
+1184	core-20261120-221659-da814e5	merged-test	core/deposit-restart	core/newton-2: newton2 second card job, preparation: particle files, decks and batch list of T6c (balls o
+1171	core-20261121-030904-1548d49	merged-test	core/clump-table	core/cosmo-amr: T10f of cosmo-amr: case a5 of T10e (S1 data, lapse ladder, fine-shape deposit, to t = 3.5)
+1160	core-20261121-075459-5872c31	merged-test	core/deposit-restart	core/newton-2: newton2 third card job, preparation: particle files, decks and batch list of the card twin
+1154	core-20261121-081010-968d6d6	merged-test	core/deposit-restart	core/id-solver-2: M2b of idsolve2 (journal entry 15): w1_far_n128 of run core-20261119-155750-c923762 replay
+1134	core-20261119-144337-5c02abf	failed	core/oblate	T2 of JOURNAL-oblate.md: byte regression of existing nrpic_cf set-ups (regress_cf, cf_tabl
+1101	core-20261119-145332-1ac049d	merged-test	core/deposit-restart	core/id-solver-2: id solver second pass, tests A at 32 and 64 cells: R1 first pass recovered, W1 far field a
+1066	core-20261124-142019-4e1c3a5	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R10a, final source: byte regression of the scalar-field cases (ten wav
+1066	core-20261124-134935-c86b2a4	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R10a: byte regression of the scalar-field cases (ten wave-1 cases, thr
+1066	core-20261123-024646-553eefa	merged-test	core/deposit-restart	core/noise-level2: noise-level2 T4: byte regression of the scalar-field cases (ten wave-1 cases, three stocha
+1066	core-20261119-165411-a48c7e0	merged-test	core/clump-table	core/scalar-3: R2 a, b: final source 5cc2821; ten scalar-field cases of wave 1 byte by byte against relea
+1026	core-20261115-181436-bd93f3e	merged-test	core/clump-table	core/requests-b: T8 base: Z4c benchmark with outputs on the release card executable, for the byte compariso
+1011	core-20261124-140133-476fe0c	failed	core/deposit-restart	step-limit T4 on processors (corrected kernel): Track A's refined periodic deck at cfl_num
+1010	core-20261124-134427-7d49d39	failed	core/deposit-restart	step-limit T4 on processors: Track A's refined periodic deck at cfl_number 1.0 with dt_gau
+978	core-20261121-125657-ab10302	merged-test	core/clump-table	core/clump-table: clump2 EN, FX2, D: added mass of the correction against M V^2/2 for four cluster models; f
+921	core-20261119-161842-b92b298	merged-test	core/deposit-restart	core/id-solver-2: tests p2 of idsolve2 (journal entry 5): punctures in the solve; processor build of 76add0c
+822	core-20261119-165458-ecdaa7c	merged-test	core/deposit-restart	core/id-solver-2: tests p1 of idsolve2 (journal entry 5): punctures in the solve; processor build of 76add0c
+790	core-20261121-082948-264c21a	merged-test	core/deposit-restart	core/id-solver-2: T128 of idsolve2 (journal entry 18): the solved Zel'dovich ball at 128 cells with its evol
+757	core-20261119-165257-61d4b78	merged-test	core/deposit-restart	core/newton-2: newton2 T5: secondary infall of Track D (eps 0.03, 1e5 dust particles, isolated 64^3) onto
+710	core-20261128-200005-b7e2a18	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart GA, L1, L2: Track A's RT2a-A reproducer from t=48 on the new processor bui
+709	core-20261121-172451-79e29b3	merged-test	core/deposit-restart	core/gauge-2: gauge-2 processor tests T1 (vacuum identity on a coarse mesh), T2 (homogeneous universe), 
+694	core-20261129-090508-c44601d	regression	core/noise-tensor	Q10: restart_test.py of the merged tree (candidate core-v0.10) against release core-v0.9: 
+694	core-20261128-020910-9292e5d	regression	core/deposit-restart	Q9: restart_test.py (restart outputs across cuts at every residue and a chain) with the me
+694	core-20261126-024518-e1e16dc	regression	core/deposit-restart	Q8: restart_test.py (T1, outputs across a continuation) with the merged build of core/nrpi
+693	core-20261125-142556-a424739	regression	core/deposit-restart	restart-finder T1 final: outputs of continued runs against the uninterrupted run with the 
+693	core-20261125-133539-961dcbd	regression	core/deposit-restart	restart-finder T1: outputs of continued runs against the uninterrupted run (tracker file, 
+654	core-20261120-221417-415acfd	merged-test	core/deposit-restart	core/id-solver-2: tests P6 (vacuum Bowen-York puncture with the faces at 32 and 64: the error left by the r^
+616	core-20261119-170050-f228951	merged-test	core/deposit-restart	core/id-solver-2: tests p3,p4 of idsolve2 (journal entry 5): punctures in the solve; processor build of 76ad
+606	core-20261124-143147-2ff64b9	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R1f: the fifteen runs of cpu_tests.py with the executable of the final
+606	core-20261123-025040-384fbdd	merged-test	core/deposit-restart	core/noise-level2: noise-level2 T1 T2 T3 T6 and restart on processors: level 2 and the mesh R of levels 0, 1 
+603	core-20261125-134353-9f7fdc3	merged-test	core/deposit-restart	core/restart-finder: restart-finder T2: S2 and S1 of term_test.py with the new build and with release core-v0.7
+603	core-20261120-222933-0a01a56	failed	core/clump-table	clump2 FX and EN: check of the generator fix baa6f99e (TB at 32, 64, 128 cells with the co
+540	core-20261124-211548-60896c5	merged-test	core/deposit-restart	core/noise-level2: R6: threaded executable of the final source 64f150ec against the threaded executable of 6c
+540	core-20261124-133135-2cbebd5	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R2 R3 R4: readings of the Laplacian, background of the window at level
+527	core-20261121-025720-29ecba0	merged-test	core/build-openmp	core/build-openmp: omp P17: one-thread runs alone (cosmo, newton) against side by side; the isolated Newtonia
+512	core-20261120-220735-a7966ff	merged-test	core/deposit-restart	core/z4c-faces: faces c4: damping of the Gamma constraint and of Theta in the boundary cells on top of the
+511	core-20261119-150818-615d921	failed	core/clump-table	R a, b: ten scalar-field cases of wave 1 byte by byte against release core-v0.3; the three
+511	core-20261115-160549-a36abe3	failed	core/clump-table	T6 existing behaviour (rerun with the corrected comparison of restart files): scalar-field
+511	core-20261115-155841-bc78aa8	failed	core/clump-table	T6 existing behaviour: scalar-field inputs of wave 1 (flrw, plane, wave, refined mesh, pow
+507	core-20261119-140652-fd7e8d0	merged-test	core/clump-table	core/gauge: test L3 retest: bound ball R_b = 5 M through turnaround and collapse on a static mesh, lap
+444	core-20261124-141250-48042a3	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R11: noise_background_eq = evolved against level 1 on the mesh (homoge
+412	core-20261119-162245-b68f4a9	merged-test	core/deposit-restart	core/z4c-faces: faces c3 punc_full_h: horizon proxy (faces at 16 M, finder) to t=40 with the full set
+412	core-20261119-161449-d22d256	merged-test	core/deposit-restart	core/z4c-faces: faces b2 punc_sf_e2_h: horizon proxy (faces at 16 M, finder) to t=40 with the stock condit
+409	core-20261128-001433-ddd0f14	merged-test	core/deposit-restart	core/faces-finder: R2: a block that the stored input does not hold, added on the command line of a continued 
+399	core-20261120-221835-4870ae5	failed	core/deposit-restart	newton2 card job 2a: T6c (balls on a lattice of the fine cell size on uniform 64^3, unifor
+377	core-20261128-201225-dd976ee	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart C1: core-v0.9 continues from the new build's restart file (block NRPDEP01)
+377	core-20261119-143036-185800a	merged-test	core/clump-table	core/requests-adf: dfix-3 card cases: T7 sphere on a moving tracker complete (24 cycles) and the three-hole m
+376	core-20261119-140644-074f8e3	merged-test	core/clump-table	core/requests-adf: dfix-3 timing job on one card: T5 pair horizon complete (2 cycles), T7 tracker sphere to c
+364	core-20261119-160329-ab0aa92	merged-test	core/deposit-restart	core/id-solver-2: test G of idsolve2 (journal entry 6): Track A's curvature peak on the CMC slice (gradient-
+355	core-20261128-202420-76a97bc	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart O1: Track A's RT2a-A reproducer on the threaded processor build of the bra
+355	core-20261128-201152-a8fccec	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart GA3: Track A's RT2a-A reproducer from t=48 on the final processor build (.
+320	core-20261120-222543-9a83982	merged-test	core/deposit-restart	core/z4c-faces: faces a1r2: boosted puncture reference with the faces at 32 to t=8, stock conditions (refe
+320	core-20261119-144214-5e4bb5a	merged-test	core/deposit-restart	core/z4c-faces: faces a1r: vacuum puncture reference with the faces at 32 to t=8 (the two reference cases 
+320	core-20261115-154650-cf9f921	failed	core/clump-table	T2 output schedule across a restart: release core-v0.3 against the corrected Driver::Final
+298	core-20261120-220612-431e9b8	merged-test	core/clump-table	core/mpi: mpi card test, second attempt: cluster on one card twice and on two cards (C1a, C1b, C2); 
+295	core-20261124-233904-ae2f120	failed	core/deposit-restart	preempted runs, tests S1, S2, S1d, S0: SIGTERM part-way, continuation from the restart fil
+279	core-20261201-180905-7acb765	failed	core/multi-field	multi-field T0, L, B, W: 75 regression items and 13 scalar decks against the tensor candid
+261	core-20261119-143732-41f7cce	merged-test	core/deposit-restart	core/z4c-faces: faces a0: constraint monitor at t=0 at outflow faces for extrapolation orders 2,3,4 (ball,
+251	core-20261119-164115-3f3c592	merged-test	core/deposit-restart	core/z4c-faces: faces c1a: expanding ball to t=16, fall-off ghost fill with orders 2 and 4, with and witho
+248	core-20261119-145326-d509829	merged-test	core/deposit-restart	core/newton-2: newton2 card preparation: decks, particle files and batch list (checks of the Fourier solv
+242	core-20261121-030132-89a7c84	merged-test	core/build-openmp	core/build-openmp: omp P16 (four threads): restarts under threads: continued against uninterrupted run (east 
+229	core-20261121-175314-27d9c53	merged-test	core/deposit-restart	core/gauge-2: gauge-2 processor test T4: lapse_leak_hole without a tracker writes the bytes of the first
+228	core-20261119-162746-a02d334	merged-test	core/deposit-restart	core/newton-2: newton2 T4b: ellipsoid of Track B embedded in background particles, periodic expanding box
+228	core-20261119-162455-e05ffa1	merged-test	core/deposit-restart	core/newton-2: newton2 T4c (second attempt, deck fixed): the embedded ellipsoid of T4b with the multigrid
+227	core-20261119-160239-0b1b4ae	merged-test	core/clump-table	core/scalar-3: G5 cap: quadratic case at 32^3 with the stochastic sources, conformal-time lapse capped at
+221	core-20261115-175447-764390e	failed	core/clump-table	T12: Track E's A4 in its own form (record ratios <|H|/[H]>, <|M|/[M]> when the amplitude i
+220	core-20261121-080215-df3af65	merged-test	core/deposit-restart	core/newton-2: newton2 third card job, merged card build (releases core-v0.4, core-v0.5 plus newton-2): c
+219	core-20261121-080713-8a8fa28	merged-test	core/deposit-restart	core/z4c-faces: faces m1: the full set (fall-off ghosts, order 4, nonwave, metric speed) with the executab
+217	core-20261125-003452-288cbda	merged-test	core/deposit-restart	core/step-limit: final builds, check F2: tests S1 and S2 of the stop on SIGTERM with the final threaded bui
+215	core-20261121-080135-890689a	merged-test	core/deposit-restart	core/id-solver-2: M2 of idsolve2 (journal entry 15): the eight cases of run core-20261120-222207-4266c2d rep
+215	core-20261120-222207-4266c2d	merged-test	core/deposit-restart	core/id-solver-2: R2 and P5b of idsolve2 (journal entry 12): earlier cases replayed with the processor build
+214	core-20261119-152217-73dccb9	failed	core/deposit-restart	faces b1: ball with the non-wave radiative condition (orders 2 and 4, powers 3 and 2.5, Th
+207	core-20261121-190709-8b205e5	merged-test	core/deposit-restart	core/gauge-2: gauge-2 card job F: vacuum set-up at M/8 with faces at 256 M for 200 M with lapse_leak_hol
+199	core-20261120-220512-a86765b	merged-test	core/clump-table	core/mpi: mpi card pre-test: two ranks sharing one card (cluster C1a, C2; Track F m/8 mesh F8b); jou
+194	core-20261123-032120-3d5b69f	merged-test	core/deposit-restart	core/noise-level2: noise-level2 entry 5: level 2 and level 1 on the mesh through the ultra-slow-roll phase (u
+189	core-20261121-081422-0e46ba2	merged-test	core/deposit-restart	core/z4c-faces: faces s1: ball to t=16 with the executable of f6f9a0d: the full set (to compare with ball_
+189	core-20261119-164338-2dc0ab0	merged-test	core/deposit-restart	core/z4c-faces: faces c1b: expanding ball to t=16, full set variants (power 1.5, metric speed, cpbc Theta)
+179	core-20261121-081048-0c563b2	merged-test	core/deposit-restart	core/id-solver-2: T of idsolve2 (journal entry 15): four second-pass cases replayed with the threaded proces
+171	core-20261115-161513-e09c0b1	failed	core/clump-table	T8 at N = 64: curvature perturbation R^NR from the dumps against W R alpha of the lockstep
+167	core-20261121-171151-90f52f4	failed	core/deposit-restart	gauge-2 card job A, test V8: reduced vacuum control of Track D's V-1GB at M/8 for 200 M, l
+153	core-20261129-085809-e7b9aa6	regression	core/noise-tensor	M10: MPI build of the merged tree (candidate core-v0.10) on one rank against the serial bu
+153	core-20261128-022409-4720043	regression	core/deposit-restart	M9: MPI build of the merged tree of candidate core-v0.9 (one rank = serial build byte for 
+153	core-20261126-115451-893a30e	regression	core/deposit-restart	smoke test of the MPI build of core-v0.8: one rank against the serial build, two ranks aga
+151	core-20261201-141852-08d810e	merged-test	core/noise-tensor	core/noise-tensor: noise-tensor F: tensor-only lattice runs at scale 1e-3, Courant 0.25 and 0.125 (floor of t
+143	core-20261119-165619-a6cb9fd	merged-test	core/clump-table	core/scalar-3: S: option con_signed (signed means of H, M_i and the spread of H in the constraint record)
+141	core-20261120-222724-75e323c	failed	core/clump-table	quick tests of release candidate core-v0.4 on processors: READY example of each of the sev
+140	core-20261121-182235-6083050	merged-test	core/deposit-restart	core/gauge-2: gauge-2 processor test T5: lapse_leak_hole without a tracker writes the bytes of the first
+138	core-20261119-144414-c629377	merged-test	core/deposit-restart	core/newton-2: newton2 T1: Fourier Poisson solver against the multigrid solver (seven-point symbol), spec
+133	core-20261119-153609-754c44d	failed	core/oblate	T4 of JOURNAL-oblate.md (entry 7): Newtonian reference of the oblate collapse in AthenaK (
+131	core-20261120-222537-1011ec4	merged-test	core/deposit-restart	core/z4c-faces: faces c2 punc_g4nw: vacuum puncture to t=12, fall-off ghosts, order 4, nonwave, unit speed
+131	core-20261119-161446-1c038a9	merged-test	core/deposit-restart	core/z4c-faces: faces c2 boost_g4nw_met: boosted puncture to t=12, full set (fall-off ghosts, order 4, non
+131	core-20261119-161443-f206ffa	merged-test	core/deposit-restart	core/z4c-faces: faces c2 punc_g4nw_met: vacuum puncture to t=12, full set (fall-off ghosts, order 4, nonwa
+131	core-20261119-161135-6bcc75b	merged-test	core/deposit-restart	core/z4c-faces: faces c2 punc_g2: vacuum puncture to t=12, fall-off ghost fill, order 2, stock right-hand 
+128	core-20261121-080229-0095e95	merged-test	core/deposit-restart	core/newton-2: newton2 T11a/T11b: processor build of the merged source (core-v0.5 plus newton-2): Newtoni
+123	core-20261121-131751-1e1879d	merged-test	core/clump-table	core/clump-table: clump2 TS4: mesh solve against the radial correction with Robin faces at 16 M and 32 M (dx
+122	core-20261121-081316-b153b46	merged-test	core/deposit-restart	core/newton-2: newton2 T12 (second attempt, comparison script corrected): the example command lines of RE
+122	core-20261121-081152-5fc1ea4	failed	core/deposit-restart	newton2 T12: the example command lines of READY (periodic_fft with both symbols, embedded_
+122	core-20261119-152757-a0dc5ef	merged-test	core/clump-table	core/scalar-3: U c0125: inflection (USR) case at 32^3, nmax2 64, to t = 10.5 (control to 3.2): mode scale
+122	core-20261119-152745-0ee5e58	merged-test	core/clump-table	core/scalar-3: U z0c0125: inflection (USR) case at 32^3, nmax2 64, to t = 10.5 (control to 3.2): mode sca
+122	core-20261119-152235-7a1ce3f	merged-test	core/clump-table	core/scalar-3: U m1: inflection (USR) case at 32^3, nmax2 64, to t = 10.5 (control to 3.2): mode scale -1
+122	core-20261119-152234-32898c7	merged-test	core/clump-table	core/scalar-3: U z0: inflection (USR) case at 32^3, nmax2 64, to t = 10.5 (control to 3.2): mode scale 0 
+122	core-20261119-152208-cc247d6	merged-test	core/clump-table	core/scalar-3: U p1: inflection (USR) case at 32^3, nmax2 64, to t = 10.5 (control to 3.2): mode scale +1
+122	core-20261119-151755-d455a15	merged-test	core/clump-table	core/scalar-3: U m01: inflection (USR) case at 32^3, nmax2 64, to t = 10.5 (control to 3.2): mode scale -
+122	core-20261119-151036-d3d1f78	merged-test	core/clump-table	core/scalar-3: U p01: inflection (USR) case at 32^3, nmax2 64, to t = 10.5 (control to 3.2): mode scale +
+116	core-20261119-155551-9096ee7	merged-test	core/clump-table	core/scalar-3: C2 (second submission; the first, core-20261119-155522-8480419, named no --exe and would h
+114	core-20261121-080151-4db2e1d	merged-test	core/deposit-restart	core/id-solver-2: M1 of idsolve2 (journal entry 15): the four example inputs of the first pass at 32 cells, 
+107	core-20261128-002929-335815e	failed	core/deposit-restart	Card check of core/faces-finder: deposit across level faces (K1, K2), finder options on Tr
+106	core-20261124-130321-ed96d4d	failed	core/deposit-restart	ladder row 4 on M/8, level 3: y_c = 0.73625 CONTROL continued from its 300-M restart (run 
+105	core-20261124-130340-31cf5e8	failed	core/deposit-restart	ladder row 4 on M/8, bisection level 3: st_yc0p727_ctrl, control (no kick), y_c = 0.726875
+105	core-20261121-185335-bb724e6	failed	core/deposit-restart	gauge-2 card job D: first pass (relaxation everywhere) on the Einstein-Straus mesh of job 
+105	core-20261121-181250-67dd811	failed	core/deposit-restart	gauge-2 card job C, test V4: vacuum set-up at finest cells M/4 with faces at 128 M, 100 M:
+105	core-20261121-173538-c8c2aec	failed	core/deposit-restart	gauge-2 card job B: corrected condition (lapse_leak_rho) on the Einstein-Straus data for 1
+105	core-20261119-155830-248f393	failed	core/build-openmp	omp P12: OpenMP build with Kokkos debug mode and View bounds checking at 4 threads, atomic
+103	core-20261121-132104-4377815	failed	core/clump-table	clump2 M2: the run v0.3 of TC (50 M) again with the card build of the merged source (main 
+102	core-20261119-161748-75c2405	merged-test	core/clump-table	core/cosmo-amr: T14 of cosmo-amr: card check of the card executable to be published (source 3c44b74, build
+100	core-20261201-140040-f9e5cf1	regression	core/noise-tensor	noise-tensor R2b: byte regression of noise_ms and noise_power (option absent) against rele
+100	core-20261120-223022-2f5bbc0	failed	core/deposit-restart	card check Kb of idsolve2 (journal entry 13): card build of 4266c2d on one A100, the chang
+100	core-20261119-164717-b187f36	merged-test	core/build-openmp	core/build-openmp: omp P13: card build of core/build-openmp on the deposit cases dep and east, against the pr
+100	core-20261119-141940-2e6368f	merged-test	core/clump-table	core/collisions-2: X of coll2-close: the crashed incremental card build of 819d588 (.work/build_gpu) with onl
+99	core-20261121-032510-c83f904	failed	core/clump-table	T14b of cosmo-amr: card check of the card executable of source 1548d49 (build_gpu_b) on th
+99	core-20261120-221728-59d6e64	failed	core/deposit-restart	newton2 second card job: T6c (balls on a lattice of the fine cell size on uniform 64^3, un
+99	core-20261119-150507-8224d72	failed	core/clump-table	T10 of cosmo-amr: Track A's above-threshold case S1 (mu = 0.3) with adaptive refinement to
+98	core-20261120-222225-7827fa2	failed	core/oblate	T3 of JOURNAL-oblate.md, continuation of oblate_m4 (finest cells M/4) from its restart fil
+98	core-20261119-155522-8480419	failed	core/clump-table	C2: card executable of the final source 5cc2821 on the gauge example with con_signed (32^3
+98	core-20261119-152207-d4e656c	merged-test	core/deposit-restart	core/newton-2: newton2 T8: self-force of one particle against its position in the cell (isolated multigri
+93	core-20261121-081236-84b1a29	merged-test	core/deposit-restart	core/z4c-faces: faces t1b: vacuum puncture with a refined region touching the +x outflow face, 8 steps, st
+93	core-20261121-030052-6acdca9	failed	core/build-openmp	omp P15 (threads 1, 2, 4, 6): cause of the thread dependence of the gas multigrid: Jeans d
+93	core-20261120-220734-23cb66f	merged-test	core/deposit-restart	core/z4c-faces: faces t1: vacuum puncture with a refined region touching the +x outflow face, 8 steps, sto
+91	core-20261121-130601-6df5a3d	merged-test	core/clump-table	core/clump-table: clump2 TS: elliptic initial-data solve of the code (id_solve) on the cluster at rest and m
+81	core-20261121-083038-5f7ea42	merged-test	core/deposit-restart	core/z4c-faces: faces e1: the example input problems/tests/z4c_faces.athinput against the package inputs w
+81	core-20261119-170028-77f7173	merged-test	core/deposit-restart	core/id-solver-2: tests p5 of idsolve2 (journal entry 5): punctures in the solve; processor build of 76add0c
+81	core-20261119-155943-13bb466	merged-test	core/deposit-restart	core/z4c-faces: faces c0: monitor after one step with the fall-off ghost fill (vacuum and boosted puncture
+80	core-20261124-134414-1db640d	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R8: level 1 against level 0 on the mesh, homogeneous slice, kicks off,
+80	core-20261119-165447-0b9cb1e	merged-test	core/deposit-restart	core/newton-2: newton2 T6b: the ball of T6 inside the refined MeshBlocks (uniform 64^3, uniform 128^3, on
+77	core-20261121-190712-c3e50b6	merged-test	core/deposit-restart	core/gauge-2: gauge-2 processor test T7: cleaned source (lapse_leak_hole only, 984110c3) against the bui
+77	core-20261119-153710-13876fa	merged-test	core/deposit-restart	core/newton-2: newton2 T7: plane wave N = 32 at half the step (multigrid, spectral): energy drift against
+76	core-20261115-182109-0b69dbe	merged-test	core/clump-table	core/collisions-2: G2(e) replay with the executable built from f46f159: one collision step of 13 cases (wave-
+76	core-20261115-182101-3a6e046	merged-test	core/clump-table	core/collisions-2: T12 of track C and G3: homogeneous static metric (alpha0 = 0.8, psi0 = 1.1), coll_energy c
+75	core-20261125-131950-1fb387d	merged-test	core/deposit-restart	core/restart-finder: restart-finder T5b: re-search of Track D's V-1L dumps (M/8, 100 to 500 M) with the new sto
+72	core-20261128-195949-e985048	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart small decks, group M2 again (the bound in the deck) and G1 with exit statu
+70	core-20261121-135236-c82a082	merged-test	core/clump-table	core/clump-table: clump2: check of the published directory scratch/core/exe/core_clump-table (checksums; gen
+67	core-20261119-163800-fe87748	merged-test	core/clump-table	core/scalar-3: G5 geoc: quadratic case at 32^3 with the stochastic sources, geodesic slicing at Courant 1
+67	core-20261119-152657-ea8a240	merged-test	core/clump-table	core/scalar-3: G kdrv: quadratic case at 32^3 with the stochastic sources, lapse_kdriver = 2 on a geodesi
+67	core-20261119-152244-bc4976d	merged-test	core/clump-table	core/scalar-3: G geo: quadratic case at 32^3 with the stochastic sources, geodesic slicing (reference of 
+61	core-20261119-161322-59d2fbb	merged-test	core/deposit-restart	core/z4c-faces: faces c0b: boosted puncture after one step with the non-wave condition (stock and fall-off
+57	core-20261120-223248-8a370f3	failed	core/build-openmp	omp P15 (threads 1 and 2): cause of the thread dependence of the gas multigrid: Jeans deck
+56	core-20261128-195919-f73127a	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart small decks, groups M2 (bound on particles without a finite Lorentz factor
+54	core-20261121-082059-478b448	merged-test	core/deposit-restart	core/newton-2: newton2 T4d at 96^3 on a processor (merged build): embedded ellipsoid, linear cloud, Fouri
+53	core-20261120-223428-587c09a	failed	core/build-openmp	omp P16 (two threads): restarts under threads: continued against uninterrupted run (east w
+50	core-20261119-152522-845c524	merged-test	core/clump-table	core/scalar-3: G harm: quadratic case at 32^3 with the stochastic sources, lapse_harmonic = 0.05; process
+46	core-20261119-150559-c1ff7ca	merged-test	core/deposit-restart	core/newton-2: newton2 T2: Track B's plane-wave pancake (east particles, delta 0.05, cubic cloud with com
+45	core-20261115-181830-ddc8128	merged-test	core/clump-table	core/requests-b: T9: oblique wave k=(1,1,1) one period at N=32, A=1e-9,1e-8,1e-7,1e-5 on processors: second
+43	core-20261119-160027-2c0c171	merged-test	core/deposit-restart	core/newton-2: newton2 T6: moving rotating ball on the uniform 64^3 mesh and on the mesh with one static 
+39	core-20261119-152743-c122f5a	merged-test	core/clump-table	core/scalar-3: U ctl: inflection (USR) case at 32^3, nmax2 64, to t = 10.5 (control to 3.2): negative con
+38	core-20261124-233103-faf1f5b	merged-test	core/deposit-restart	core/step-limit: step-limit T3 U0, U0g (second session): Track A's uniform-mesh deck with the relaxed lapse
+38	core-20261124-233050-ae129ee	merged-test	core/deposit-restart	core/step-limit: step-limit T3 G0, G0g (second session): Track A's uniform-mesh reproducer at cfl_number 1.
+38	core-20261115-161129-f905e98	failed	core/clump-table	T6 byte regression of existing set-ups: release core-v0.3 against the changed source (7 re
+37	core-20261124-143230-8e3ac3d	failed	core/deposit-restart	step-limit T3 U0g: Track A's uniform-mesh deck with the relaxed lapse (lapse_leak 20) and 
+33	core-20261201-140129-8fa2dbc	regression	core/noise-tensor	noise-tensor R2c: byte regression of noise_ms (option absent) against release core-v0.10
+28	core-20261125-144142-5858c3d	merged-test	core/deposit-restart	core/restart-finder: restart-finder T5b final: re-search of four of Track D's V-1L dumps (100, 250, 400, 500 M)
+27	core-20261119-141114-851f288	merged-test	core/clump-table	core/gauge: test H repeated for its figure (axis label was cut): lapse_leak 0, 20, 5 in the homogeneou
+27	core-20261115-193831-7598fd6	merged-test	core/clump-table	core/gauge: test H: lapse relaxation in a homogeneous dust universe against the exact ODE (lapse_leak 
+23	core-20261124-142347-bd744f6	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review: the example input sr_stochastic_l2.athinput against sr_stochastic.ath
+22	core-20261121-172332-7167b70	failed	core/deposit-restart	gauge-2 processor tests T1 (vacuum identity on a coarse mesh), T2 (homogeneous universe), 
+20	core-20261115-181951-0d85b96	merged-test	core/clump-curvature	core/clump-curvature: Check P of JOURNAL-clump: the published package scratch/core/exe/core_clump-curvature used
+19	core-20261128-020214-a173064	failed	core/deposit-restart	T9: dep_compare.py (16 deposit cases across a level face) with the merged build of candida
+19	core-20261127-234848-7d666df	failed	core/deposit-restart	D, C0 rerun on the second form of the source (dep_compare.py with the corrected check)
+19	core-20261127-234417-485a3df	failed	core/deposit-restart	D, C0: deposit across a level face, core-v0.8 against core/faces-finder (cic_fs inert, pcs
+19	core-20261124-142735-0dbdf83	failed	core/deposit-restart	step-limit T3 G0: Track A's uniform-mesh reproducer at cfl_number 1.0 without dt_gauge (la
+17	core-20261120-220950-9e19164	merged-test	core/clump-table	core/scalar-3: C2: card executable 5cc2821 (card run core-20261119-155551-9096ee7) against the processor 
+16	core-20261119-162128-1cd17b2	failed	core/deposit-restart	newton2 T4c: the embedded ellipsoid of T4b with the multigrid solver
+14	core-20261121-082710-5866399	merged-test	core/deposit-restart	core/id-solver-2: N of idsolve2 (journal entry 17): the region norms of core-v0.5 on the solved Zel'dovich b
+14	core-20261121-031701-cff3117	merged-test	core/clump-table	core/cosmo-amr: T9b of cosmo-amr: refinement criteria on Track A's 32^3 peak with the corrected fine shape
+13	core-20261115-191549-80c2be7	merged-test	core/clump-table	core/collisions-2: Example of READY: problems/tests/coll_box_static.athinput with the particle file of make_s
+12	core-20261120-223538-742c0b7	failed	core/clump-table	clump2 D: spatial metric at the particles of the moving cluster of TC from its restart fil
+11	core-20261119-152228-0ad3c0e	merged-test	core/deposit-restart	core/newton-2: newton2 T4a: deformed-ball options of problems/newton/make_ic.py against Track A's make_de
+10	core-20261126-022953-21b8455	failed	core/deposit-restart	deposit across a static refinement boundary (Track A's question): fourth run, same checks 
+10	core-20261126-022813-2d6c617	failed	core/deposit-restart	Track A's question (outbox pcs-deposit-refinement-boundary, 0041 item 2): deposit of a uni
+10	core-20261121-031920-494ac64	merged-test	core/clump-table	core/cosmo-amr: T2b of cosmo-amr: homogeneous universe with refined patches, tracker, guard, step limit, r
+10	core-20261120-221737-74eed8b	merged-test	core/deposit-restart	core/newton-2: newton2 T6c coarse: the ball of T6b on a lattice of two cells (0.125) on the uniform 64^3 
+9	core-20261119-141928-69cb509	merged-test	core/clump-table	core/gauge: test H step check repeated for its figure (axis label was cut): lapse_leak 20 at cfl 0.062
+9	core-20261115-194634-6d1e401	merged-test	core/clump-table	core/gauge: test H, step check: lapse_leak 20 with a four times smaller step (cfl 0.0625)
+8	core-20261124-140144-47691db	merged-test	core/deposit-restart	core/step-limit: step-limit T1/T2 (corrected kernel): bounds of the kernel against the Python twin, and eac
+7	core-20261121-180109-bcbd0d2	merged-test	core/deposit-restart	core/gauge-2: gauge-2: Einstein-Straus data of the first pass regenerated with the exact reference curve
+6	core-20261126-022724-382f943	failed	core/deposit-restart	Track A's question (outbox pcs-deposit-refinement-boundary, 0041 item 2): deposit of a uni
+5	core-20261128-002502-76a25c3	merged-test	core/deposit-restart	core/faces-finder: CM: linear cloud with deposit_fine_shape and a level cap between the coarsest and the fine
+4	core-20261121-033310-2092dfe	merged-test	core/clump-table	core/cosmo-amr: T17b of cosmo-amr again for its figure (labels corrected): continuity of the deposit in th
+4	core-20261121-030910-0c046a7	merged-test	core/clump-table	core/cosmo-amr: T17b of cosmo-amr: continuity of the deposit in the particle position with the corrected f
+4	core-20261120-222418-ecb29ff	merged-test	core/deposit-restart	core/z4c-faces: faces analysis: t1 (refined region at the +x face), c3 (horizon proxy), D (card drift runs
+3	core-20261124-134052-fd8eb46	failed	core/deposit-restart	step-limit T1/T2: bounds of the kernel against the Python twin, and the bound bracketed by
+3	core-20261121-082550-fe84ced	merged-test	core/deposit-restart	core/z4c-faces: faces analysis: r2 re-evaluated (pair without output reported), t1b with the junction loca
+3	core-20261121-082023-f8e7dab	merged-test	core/deposit-restart	core/z4c-faces: faces analysis: o1 (object files of the new build against the release build), m1 (arrays, 
+3	core-20261115-113857-c89b6e3	failed	core/build-openmp	Test 1a (v): P = 0.3, tabulated full correction
+3	core-20261115-113856-c89b6e3	failed	core/build-openmp	Test 1a (v): P = 0.3, tabulated full correction
+3	core-20261115-113853-c89b6e3	failed	core/build-openmp	Test 1a (v): P = 0.3, tabulated full correction
+3	core-20261115-113849-c89b6e3	failed	core/build-openmp	Test 1a: P = 0.3, tabulated second-order correction (must agree with approx)
+2	core-20261125-141832-01d4aee	failed	core/deposit-restart	restart-finder T5a/T6 second run: finder with the corrected polishing rule against the tig
+2	core-20261125-135110-7966158	failed	core/deposit-restart	restart-finder T5a/T6: finder with polishing iterations against the tight rule on a vacuum
+2	core-20261125-000640-5c4b644	merged-test	core/deposit-restart	core/step-limit: preempted runs, test PC (second call): scripts/submit_chain.sh with fake sbatch and fake e
+2	core-20261125-000615-01747be	failed	core/deposit-restart	preempted runs, test PC: scripts/submit_chain.sh with fake sbatch and fake executable: the
+2	core-20261121-184901-d62073f	merged-test	core/deposit-restart	core/gauge-2: gauge-2 analysis of card job B: Einstein-Straus runs es-rho (relaxation only in the dust) 
+2	core-20261121-132124-ce58645	merged-test	core/clump-table	core/clump-table: clump2 analysis of TF (gauge test, card run core-20261121-125455-bf583c8) against TC and T
+2	core-20261121-031032-614792a	merged-test	core/clump-table	core/cosmo-amr: T1b of cosmo-amr: deposition identity on a refined periodic mesh with the corrected fine s
+2	core-20261120-223202-120e973	merged-test	core/deposit-restart	core/z4c-faces: faces analysis: c4 for the ball (damping in the boundary cells) and the residual history o
+2	core-20261120-221445-24a62c5	merged-test	core/clump-table	core/clump-table: clump2 outcomes of the card jobs: TC (core-20261119-145433-8c4083d), TE (core-20261119-155
+2	core-20261119-161035-2bea9be	merged-test	core/deposit-restart	core/z4c-faces: faces analysis: c0 against a0b (monitor after one step), a1 and b1 of the ball against its
+2	core-20261119-141027-b3b90d0	merged-test	core/clump-table	core/collisions-2: Preparation of the card cluster runs of coll2-close (P11, y_c = 0.819, 1e4 particles, Kn =
+2	core-20261119-141025-7bdde00	merged-test	core/clump-table	core/collisions-2: Preparation of the card cluster runs of coll2-close (P11, y_c = 0.819, 1e4 particles, Kn =
+2	core-20261115-180817-4a0566d	merged-test	core/clump-table	core/requests-b: T4b: z dependence per variable of the 256x256x16 thin box of T4 (P9)
+1	core-20261201-143333-24eee53	merged-test	core/noise-tensor	core/noise-tensor: noise-tensor I: transverse-traceless reading of the scalar-only run a0 and its twin with t
+1	core-20261201-133931-879c4e5	merged-test	core/noise-tensor	core/noise-tensor: noise-tensor: scalar and tensor mode files for nmax2 = 1024 (card check at 128^3), quadrat
+1	core-20261201-133625-7e352d2	merged-test	core/noise-tensor	core/noise-tensor: noise-tensor M2: mode files again with the phase-invariant comparison to Track E's files a
+1	core-20261201-133623-bba6f13	merged-test	core/noise-tensor	core/noise-tensor: noise-tensor U: sf_tensor on analytic fields (polarisation identities, TT extraction, sum 
+1	core-20261201-133130-931d084	merged-test	core/noise-tensor	core/noise-tensor: noise-tensor M: tensor mode files of the quadratic and inflection decks (nmax2 64), de Sit
+1	core-20261201-125700-9e390ec	regression	core/nrpic	Figure of V10 (release build .work/build_cpu_v10 against core_nrpic_v10/athena_cpu, run co
+1	core-20261129-091042-9a656b9	regression	core/noise-tensor	T10 judge: byte comparison of the merged build's small-deck tests (core-20261129-090851-ee
+1	core-20261129-090456-f4595f2	regression	core/noise-tensor	R10 figure: per-set-up bars of the byte regression core-20261129-085622-8097c58
+1	core-20261128-201834-9c460e3	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart F1: comparison and figure of the small-deck run on the final build core-20
+1	core-20261128-201305-11d4333	regression	core/deposit-restart	deposit-restart B: figure and table of the byte regression core-20261128-200641-0de5456
+1	core-20261128-201135-0de7f64	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart R3: comparison and figure of the S1L pair core-20261128-200003-a46f266 aga
+1	core-20261128-200341-3003933	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart: reader and figure of run core-20261128-200005-b7e2a18 (GA1, L2: removal r
+1	core-20261128-200012-4160af9	merged-test	core/deposit-restart	core/deposit-restart: deposit-restart: comparison and figure of the small-deck runs core-20261128-195730-c5b29ef
+1	core-20261128-183820-8137428	regression	core/deposit-restart	V9 figure: per-setup bars of the byte regression core-20261128-182735-9bbd102
+1	core-20261128-021505-7852e7f	regression	core/deposit-restart	Figure and table of V8 (release build .work/build_cpu_v08 against core_nrpic_v08/athena_cp
+1	core-20261128-021251-d4575ac	regression	core/deposit-restart	T9 (second pass, AthenaK outputs only, verdict lines compared): branch tests with the merg
+1	core-20261128-021119-fb199ef	regression	core/deposit-restart	T9: outputs of the branch tests run with the merged build of candidate core-v0.9 against t
+1	core-20261128-020936-0826227	regression	core/deposit-restart	Figure and table of R9 (byte regression of candidate core-v0.9 against core-v0.8)
+1	core-20261128-002140-cf20022	failed	core/deposit-restart	T: threaded build of core/faces-finder, 3 threads: conservation of the compensated deposit
+1	core-20261128-001900-aefdc7b	merged-test	core/deposit-restart	core/faces-finder: T: threaded build of core/faces-finder, 3 threads: finder options with the weighted flow o
+1	core-20261128-000846-a3722c7	merged-test	core/deposit-restart	core/faces-finder: Figure and table of the finder tests on Track A's restart files, second form of the figure
+1	core-20261128-000822-500bc84	merged-test	core/deposit-restart	core/faces-finder: Figure and table of the finder tests on Track A's restart files (reads the eight finder ru
+1	core-20261128-000807-e413b5e	merged-test	core/deposit-restart	core/faces-finder: S4 rerun: finder outputs without the new options byte for byte against core-v0.8 (by_horiz
+1	core-20261128-000242-6d6117a	failed	core/deposit-restart	S4: finder outputs without the new options byte for byte against core-v0.8 (by_horizon_coa
+1	core-20261128-000217-460058c	merged-test	core/deposit-restart	core/faces-finder: S: finder start scan with the standard flow on Track A's P0L6 t=140 restart file, processo
+1	core-20261127-235657-57b524a	merged-test	core/deposit-restart	core/faces-finder: S: finder start scan and trapped check on Track A's P0L6 restart file peak.00017.rst (case
+1	core-20261127-235652-ac88116	merged-test	core/deposit-restart	core/faces-finder: S: finder start scan and trapped check on Track A's P0L6 restart file peak.00016.rst (case
+1	core-20261127-235631-a5e5818	merged-test	core/deposit-restart	core/faces-finder: S: finder start scan and trapped check on Track A's P0L6 restart file peak.00016.rst (case
+1	core-20261127-235215-27c6606	merged-test	core/deposit-restart	core/faces-finder: S: finder start scan and trapped check on Track A's S1L t=220 restart file (s1l_shear), pr
+1	core-20261127-235152-d46d2d2	merged-test	core/deposit-restart	core/faces-finder: S: finder start scan and trapped check on Track A's S1L t=220 restart file (s1l_std), proc
+1	core-20261127-234843-fa6c2e9	merged-test	core/deposit-restart	core/faces-finder: C1 (second form: exchange per direction, periodic box): conservation of the compensated de
+1	core-20261127-234454-3c39b48	failed	core/deposit-restart	C1: conservation of the compensated deposit on a refined mesh in 3D, core-v0.8 against cor
+1	core-20261127-233531-d12e417	merged-test	core/deposit-restart	core/faces-finder: F1: weighted flow (flow=shear) on Track A's P0L6 t=140 restart file, release core-v0.8
+1	core-20261127-233526-05eba1f	merged-test	core/deposit-restart	core/faces-finder: F1: weighted flow (flow=shear) on Track A's S1L t=220 restart file, release core-v0.8
+1	core-20261127-233027-4fdb05d	merged-test	core/deposit-restart	core/faces-finder: F0: verbose finder history on Track A's S1L t=220 restart file with release core-v0.8 (wha
+1	core-20261126-114747-a6f2385	failed	core/deposit-restart	card check of core/restart-finder judged, K1-K5 (q0049), second pass with the corrected re
+1	core-20261126-114526-2b1f001	failed	core/deposit-restart	card check of core/restart-finder judged, K1-K5 (q0049)
+1	core-20261126-031446-af637b5	regression	core/deposit-restart	figure of R8 (byte regression of the merged core-v0.8 candidate against core-v0.7, run cor
+1	core-20261126-022652-fa293a1	failed	core/deposit-restart	Track A's question (outbox pcs-deposit-refinement-boundary, 0041 item 2): deposit of a uni
+1	core-20261125-145908-fbd5598	merged-test	core/deposit-restart	core/restart-finder: restart-finder T3 figure: tracker positions of run core-20261125-142953-bf5a228 (uninterru
+1	core-20261125-144217-15cea77	failed	core/deposit-restart	restart-finder: judgement and figure of the second finder test again (run core-20261125-14
+1	core-20261125-135435-e82c50d	merged-test	core/deposit-restart	core/restart-finder: restart-finder T7: figstyle.save writes byte-identical PDF files from run to run (no creat
+1	core-20261125-134013-54a77d6	failed	core/deposit-restart	restart-finder T5a/T6: finder with polishing iterations against the tight rule on a vacuum
+1	core-20261125-120456-07a671a	regression	core/deposit-restart	R7 figure: release processor build core-v0.7 against the candidate (run core-20261125-1154
+1	core-20261125-030148-94dcc0b	regression	core/deposit-restart	figure and table of the byte regression R of core-v0.7
+1	core-20261125-020445-10806d1	merged-test	core/deposit-restart	core/step-limit: step-limit T4 analysis (second call): Track A's refined periodic deck at cfl_number 1.0 wi
+1	core-20261125-020434-e142595	failed	core/deposit-restart	step-limit T4 analysis: Track A's refined periodic deck at cfl_number 1.0 with dt_gauge = 
+1	core-20261125-003154-965cb92	merged-test	core/deposit-restart	core/step-limit: final builds, check F1: z4c_step_limit deck (dt_gauge 0.9) with the serial build of source
+1	core-20261125-003000-0ad24cb	merged-test	core/deposit-restart	core/step-limit: step-limit T3 analysis: Track A's uniform-mesh reproducer G0, G0g, U0, U0g (runs core-2026
+1	core-20261124-235925-5ee2c95	merged-test	core/deposit-restart	core/step-limit: preempted runs, test PS3: time to write the restart file of 256^3 cells of Z4c on SIGTERM 
+1	core-20261124-211620-c6e5735	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review: fig_pi_range.png redrawn with the legend off the data, from the json 
+1	core-20261124-211517-b90ce89	merged-test	core/deposit-restart	core/noise-level2: R1f: byte comparison of the fifteen processor tests of the final source 64f150ec (core-202
+1	core-20261124-142629-8516adb	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review: analysis of run core-20261124-133135-2cbebd5 again (figures with the 
+1	core-20261124-140153-9024b06	merged-test	core/deposit-restart	core/step-limit: step-limit T0d: von Neumann bound with the second derivatives as the code takes them (shif
+1	core-20261124-135441-64f150e	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R9b: shell power of the mesh R in Track E's slow-roll ablation runs at
+1	core-20261124-135223-d55b3d8	failed	core/deposit-restart	step-limit T1/T2 (complete): bounds of the kernel against the Python twin, and the bound b
+1	core-20261124-134904-30f2df3	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R9: per-mode records of Track E's slow-roll ablation runs AL0S, AL1S, 
+1	core-20261124-134349-3543b27	merged-test	core/deposit-restart	core/step-limit: step-limit T4 on processors: Track A's refined periodic deck at cfl_number 1.0 with dt_gau
+1	core-20261124-134017-8c4e50c	failed	core/deposit-restart	step-limit T1/T2: bounds of the kernel against the Python twin, and the bound bracketed by
+1	core-20261124-133522-10f8c7a	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R7: range of Pi and of Z = 9 Pi^2/K^2 over the cells in Track E's leve
+1	core-20261124-133348-9d8c01f	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R1: byte comparison of the runs of the executable of 746869ef (core-20
+1	core-20261124-133245-4c89e4f	merged-test	core/deposit-restart	core/step-limit: step-limit T0c: von Neumann bound, third version of the reduced model (phase rate of the a
+1	core-20261124-133150-a891a9d	failed	core/deposit-restart	noise-level2 review R1: byte comparison of the runs of the executable of 746869ef (core-20
+1	core-20261124-132639-eb9be13	merged-test	core/deposit-restart	core/step-limit: step-limit T0b: von Neumann bound with the corrected advection term of the reduced model, 
+1	core-20261124-131414-c50780b	merged-test	core/deposit-restart	core/noise-level2: noise-level2 review R0: byte comparison of the rerun (core-20261124-130250-0a4a7cb) with t
+1	core-20261124-130414-c77ee7e	merged-test	core/deposit-restart	core/step-limit: step-limit T0: von Neumann bound of the gauge sectors, full scan against Track A's thresho
+1	core-20261124-130406-09319a0	failed	core/deposit-restart	ladder row 4 on M/8, level 3: y_c = 0.755 MEMBER continued from its 300-M restart (run cor
+1	core-20261124-130356-d9d09bf	failed	core/deposit-restart	ladder row 4 on M/8, level 3: y_c = 0.755 CONTROL continued from its 300-M restart (run co
+1	core-20261124-130347-7d6a10d	failed	core/deposit-restart	ladder row 4 on M/8, level 3: y_c = 0.73625 MEMBER continued from its 300-M restart (run c
+1	core-20261123-030705-6b6a4bd	merged-test	core/deposit-restart	core/noise-level2: noise-level2 T5 on processors: 64^3 slow-roll and inflection inputs, levels 0 and 2, 30 cy
+1	core-20261123-030623-7676c1f	merged-test	core/deposit-restart	core/noise-level2: noise-level2 analysis of run core-20261123-025040-384fbdd, figures with the legends off th
+1	core-20261123-030526-a863f3a	merged-test	core/deposit-restart	core/noise-level2: noise-level2 analysis of run core-20261123-025040-384fbdd (T1, T2, T3, T6, restart) with t
+1	core-20261121-201340-af2287a	merged-test	core/deposit-restart	core/gauge-2: gauge-2 analysis of card job F, test V4 (finest cells M/4, faces at 128 M, 100 M): plain 1
+1	core-20261121-200532-b95d775	merged-test	core/deposit-restart	core/gauge-2: gauge-2 analysis of card job F, run v8far-hole16 (vacuum, M/8, faces at 256 M, 200 M, laps
+1	core-20261121-185408-5ecd05b	merged-test	core/deposit-restart	core/gauge-2: gauge-2 test V8-c on a card: histories of v8-rho (relaxed lapse restricted to the matter, 
+1	core-20261121-185349-b7f87a8	merged-test	core/deposit-restart	core/gauge-2: gauge-2 analysis of the V8 runs of card jobs A and B: plain 1+log, first pass, switch-off 
+1	core-20261121-184940-09e7911	merged-test	core/deposit-restart	core/gauge-2: gauge-2 analysis of card job B: expanding balls L1 (cells M/2, T = 1 M) and L2 (cells M/4,
+1	core-20261121-181206-ddc687e	merged-test	core/deposit-restart	core/gauge-2: gauge-2 analysis of card job A (test V8: relaxed lapse to 200 M, plain 1+log to 62 M) agai
+1	core-20261121-170829-197d265	failed	core/deposit-restart	gauge-2 test V4-a (leak): reduced vacuum control of Track D's V-1GB at M/4 on processors, 
+1	core-20261121-170823-ee64248	failed	core/deposit-restart	gauge-2 test V4-a (ctl): reduced vacuum control of Track D's V-1GB at M/4 on processors, l
+1	core-20261121-155317-1ee04bf	regression	core/deposit-restart	R6 figure: release processor build of core-v0.6 against the candidate
+1	core-20261121-134059-e3ab6f3	failed	core/deposit-restart	faces card check k1 judged: card run core-20261121-083511-2cff9df (Slurm 4782) of the bran
+1	core-20261121-133938-efeb8b4	failed	core/deposit-restart	Ro judged: histories of the threaded build of core-v0.6 at one thread against release core
+1	core-20261121-133153-89d375b	regression	core/deposit-restart	figures of the release tests of core-v0.6: regression R and Rm (twelve set-ups each), quic
+1	core-20261121-085215-2053aa4	merged-test	core/deposit-restart	core/newton-2: newton2 T4d twin, second comparison (tensors scaled by their largest component): the embed
+1	core-20261121-085145-9c8963d	merged-test	core/deposit-restart	core/newton-2: newton2 T4d twin: the embedded ellipsoid at 96^3 on a processor (merged build) against the
+1	core-20261121-084820-a252870	merged-test	core/deposit-restart	core/newton-2: newton2 T4d analysis: embedded ellipsoid against the cell size (64^3, 96^3, 128^3, 256^3; 
+1	core-20261121-084805-29f8e02	merged-test	core/deposit-restart	core/newton-2: newton2 T11 judgement with the card part: merged processor build (a, b) and card twins of 
+1	core-20261121-083909-267d8c8	merged-test	core/deposit-restart	core/id-solver-2: combined analysis of tests P of idsolve2 again (P1 to P7, the run directories of core-2026
+1	core-20261121-083244-7bf063a	failed	core/deposit-restart	faces analysis e1: example input against the package inputs, arrays exact and files byte f
+1	core-20261121-082457-ab56e8f	failed	core/deposit-restart	faces analysis r1: byte comparison of the regression run core-20261120-220733-ea71a73 (exe
+1	core-20261121-082203-67b37a4	merged-test	core/deposit-restart	core/id-solver-2: figure of T of idsolve2 drawn again from the numbers of run core-20261121-081048-0c563b2 (
+1	core-20261121-082154-74071af	failed	core/deposit-restart	faces analysis r2: byte comparison of the regression run core-20261121-080705-f6f9a0d (new
+1	core-20261121-081511-37acd23	merged-test	core/deposit-restart	core/newton-2: newton2 T4d analysis at 64^3, rerun for the corrected tick labels and legends (numbers unc
+1	core-20261121-081505-3fa1046	merged-test	core/deposit-restart	core/newton-2: newton2 T6c x analysis, rerun for the corrected figure margins (numbers unchanged)
+1	core-20261121-081457-ac86529	merged-test	core/deposit-restart	core/newton-2: newton2 T6c in analysis, rerun for the corrected figure margins (numbers unchanged)
+1	core-20261121-080954-30dec42	merged-test	core/deposit-restart	core/newton-2: newton2 T11 judgement (processor parts a and b), rerun for the corrected figure layout (nu
+1	core-20261121-080946-f294477	merged-test	core/deposit-restart	core/id-solver-2: figure of M1 of idsolve2 drawn again from the numbers of run core-20261121-080151-4db2e1d 
+1	core-20261121-080921-42e8213	merged-test	core/deposit-restart	core/id-solver-2: figures of M0 and M1 of idsolve2 drawn again from the numbers of runs core-20261121-080113
+1	core-20261121-080905-9b3a151	merged-test	core/deposit-restart	core/newton-2: newton2 T11 judgement (processor parts a and b): merged processor build against release co
+1	core-20261121-080555-9730e2a	failed	core/deposit-restart	test of scripts/submit_chain.sh (decision 0021 item 6): outside kills faked by a fake exec
+1	core-20261121-080001-5da4067	regression	core/deposit-restart	figure and table of the release regression core-20261121-075456-a505400 (release processor
+1	core-20261121-075319-f61af19	merged-test	core/deposit-restart	core/newton-2: newton2 T4d analysis at 64^3: embedded ellipsoid with the kernels of T2 (card job 2a) besi
+1	core-20261121-075106-6968fd7	merged-test	core/deposit-restart	core/newton-2: newton2 T6c x analysis: conservation of the ball of T6 (across the level boundary) on a la
+1	core-20261121-075046-7bfe4b9	merged-test	core/deposit-restart	core/newton-2: newton2 T6c in analysis: conservation of the ball of T6b on a lattice of the fine cell siz
+1	core-20261121-071123-2b012d4	regression	core/clump-table	core-v0.5 candidate: table and figure of the byte regression core-20261121-063859-e410ee3 
+1	core-20261121-035043-d2a3257	merged-test	core/clump-table	core/cosmo-amr: analysis of T10f of cosmo-amr (run core-20261121-030904-1548d49) against the cases of T10e
+1	core-20261121-032946-d860245	merged-test	core/clump-table	core/cosmo-amr: T18c of cosmo-amr: bytes of T2b (source 1548d49) against T2 (source 901d8b3), case by case
+1	core-20261121-032345-839e721	merged-test	core/clump-table	core/cosmo-amr: analysis of T10c of cosmo-amr (run core-20261121-025527-eb8e6b7), figure redrawn: the find
+1	core-20261121-032308-89ac400	merged-test	core/clump-table	core/cosmo-amr: analysis of T10c of cosmo-amr (run core-20261121-025527-eb8e6b7), second attempt: the find
+1	core-20261121-032250-db52a52	failed	core/clump-table	analysis of T10c of cosmo-amr (run core-20261121-025527-eb8e6b7): the finder searches of t
+1	core-20261121-032240-21947be	merged-test	core/build-openmp	core/build-openmp: omp: figure and table of the strong scaling with the second series (one and six threads of
+1	core-20261121-032213-1d17e30	merged-test	core/clump-table	core/cosmo-amr: T18b of cosmo-amr: bytes of T9b (source 1548d49) against T9 (source 901d8b3), case by case
+1	core-20261121-032122-0f3369f	merged-test	core/clump-table	core/cosmo-amr: T18a of cosmo-amr: bytes of T1b (source 1548d49) against T1 (source 901d8b3), case by case
+1	core-20261121-030235-cc329f5	regression	core/clump-table	figure and table of the byte regression of release candidate core-v0.4 (run core-20261120-
+1	core-20261121-030223-bd2eddc	regression	core/clump-table	figure and table of the byte regression of release candidate core-v0.4 (run core-20261120-
+1	core-20261120-223200-e3b90d8	merged-test	core/deposit-restart	core/id-solver-2: combined analysis of tests P of idsolve2 (P1 to P7, six run directories): numbers and figu
+1	core-20261120-222443-f0bc314	merged-test	core/deposit-restart	core/newton-2: newton2 T2 analysis with n = 64, rerun for the corrected figure legend (numbers unchanged)
+1	core-20261120-222437-191d56a	merged-test	core/deposit-restart	core/newton-2: newton2 T6 analysis, rerun for the corrected figure layout (numbers unchanged)
+1	core-20261120-222429-8971bdb	merged-test	core/deposit-restart	core/newton-2: newton2 T6b analysis, rerun for the corrected figure layout (numbers unchanged)
+1	core-20261120-222425-078bcc0	merged-test	core/deposit-restart	core/newton-2: newton2 T4b and T4c analysis, rerun for the corrected figure legend (numbers unchanged)
+1	core-20261120-222422-4ef2e80	merged-test	core/deposit-restart	core/newton-2: newton2 T3 analysis, rerun for the corrected figure layout (numbers unchanged)
+1	core-20261120-222419-a1850d2	merged-test	core/clump-table	core/cosmo-amr: analysis of T10b of cosmo-amr, script corrected (sane records only, E_max over the mean, l
+1	core-20261120-222417-4ca3f76	merged-test	core/deposit-restart	core/newton-2: newton2 T5 analysis, rerun with the per-snapshot values in the result file and the correct
+1	core-20261120-222151-512227c	merged-test	core/deposit-restart	core/newton-2: newton2 T6c coarse analysis: conservation of the ball of T6b on a lattice of two cells on 
+1	core-20261120-221332-687a1dc	merged-test	core/clump-table	core/scalar-3: C2b: card executable 5cc2821 against the processor executable in absolute units (card run 
+1	core-20261120-221222-eb99a13	merged-test	core/clump-table	core/scalar-3: U card analysis K128: inflection case at 128^3, nmax2 = 1024, 68532 modes (card run core-2
+1	core-20261120-221200-82f631a	merged-test	core/clump-table	core/scalar-3: U card analysis L128: inflection case at 128^3, nmax2 = 64 (card run core-20261119-150317-
+1	core-20261120-221056-2c86192	merged-test	core/clump-table	core/scalar-3: U card analysis K64: inflection case at 64^3, nmax2 = 256 (card run core-20261119-150317-a
+1	core-20261120-221013-e198ebf	merged-test	core/clump-table	core/scalar-3: U card analysis L64: inflection case at 64^3, nmax2 = 64 (card run core-20261119-150317-a1
+1	core-20261120-220949-4406ca1	merged-test	core/clump-table	core/scalar-3: PSd: the columns of con_signed against running sums of the dumps of run core-20261119-1656
+1	core-20261120-220647-94e6931	merged-test	core/deposit-restart	core/newton-2: newton2 T6b analysis: conservation of the moving rotating ball kept inside the refined Mes
+1	core-20261120-220634-d26a0b6	merged-test	core/clump-table	core/cosmo-amr: analysis of T14 of cosmo-amr, script corrected (the first analysis core-20261120-220549-e5
+1	core-20261120-220605-0f26eb4	merged-test	core/deposit-restart	core/newton-2: newton2 T5 analysis: turnaround mass of the secondary infall onto the fixed point mass (ve
+1	core-20261120-220549-e50fff9	merged-test	core/clump-table	core/cosmo-amr: analysis of T14 of cosmo-amr: the card run core-20261119-161748-75c2405 against the proces
+1	core-20261120-220527-e2690ef	merged-test	core/deposit-restart	core/id-solver-2: analysis of card check K of idsolve2 (journal entry 5): card run core-20261119-154414-2506
+1	core-20261120-220518-bb511e5	merged-test	core/deposit-restart	core/newton-2: newton2 T4b and T4c analysis: the ellipsoid of Track B embedded in background particles (F
+1	core-20261120-220500-c759cdc	merged-test	core/build-openmp	core/build-openmp: omp P13 and P7: card executable of core/build-openmp on dep and east against one processor
+1	core-20261120-220459-262b7a5	merged-test	core/deposit-restart	core/newton-2: newton2 T2 analysis with n = 64: Track B's analyser on the Fourier runs of its pancake (n 
+1	core-20261120-220427-5d8547f	merged-test	core/deposit-restart	core/newton-2: newton2 card job 4648 judgement: card twins of T1 (chk_mg, chk_fft7, chk_fftsp) against th
+1	core-20261120-220420-63419ab	merged-test	core/clump-table	core/collisions-2: C and R150 of coll2-close (figure redrawn, legend of panel b moved; supersedes the figure 
+1	core-20261120-220354-5ffde97	merged-test	core/clump-table	core/collisions-2: C and R150 of coll2-close: figure of the 150 M card cluster runs core-20261119-143232-4d1e
+1	core-20261120-220350-1aa20ac	merged-test	core/deposit-restart	core/newton-2: newton2 T3 analysis: group history on Track B's exact pancake (parallel-axis shift, physic
+1	core-20261120-220150-b6041db	merged-test	core/clump-table	core/requests-adf: dfix-3 judgement of the card cases T5, T7 and mem2700 (Slurm jobs 4631, 4638) against the 
+1	core-20261119-170729-b99adc7	merged-test	core/clump-table	core/scalar-3: G5 analysis: capped conformal-time lapse (cap, core-20261119-160239-0b1b4ae) against geode
+1	core-20261119-163901-9b7e6e6	merged-test	core/clump-table	core/scalar-3: R2 c: final source 5cc2821; relativistic and gravity set-ups (geo, boris, dep, east, os, j
+1	core-20261119-163754-1a47df0	merged-test	core/clump-table	core/clump-table: clump2 surface layer of the correction of psi: flux balance of the l = 0 equation across r
+1	core-20261119-162148-593a647	merged-test	core/deposit-restart	core/z4c-faces: faces analysis: c0b (boosted puncture, nonwave after one step), a1 of the vacuum puncture 
+1	core-20261119-162137-9fb3dbf	merged-test	core/deposit-restart	core/newton-2: newton2 T6 analysis: conservation of the moving rotating ball on the uniform and the refin
+1	core-20261119-161350-929b6b3	merged-test	core/clump-table	core/gauge: analysis of test L3 retest (card job core-20261119-140652-fd7e8d0), extended: shell errors
+1	core-20261119-161309-b04b4dd	merged-test	core/deposit-restart	core/id-solver-2: analysis of test C of idsolve2 (run core-20261119-153510-d1eaa30) with the corrected reade
+1	core-20261119-161122-a46833e	merged-test	core/clump-table	core/scalar-3: U analysis: inflection (USR) case at 32^3, runs p1, m1, p01, m01, z0, ctl, z0c0125, c0125 
+1	core-20261119-161111-9d05d14	merged-test	core/clump-table	core/scalar-3: A3: crossings of the resolution scan recomputed from the rows of the summary of A2 (core-2
+1	core-20261119-160915-40df1d6	merged-test	core/deposit-restart	core/newton-2: newton2 T10 judgement: byte regression against the branch start and the release, differing
+1	core-20261119-160409-50a58d9	merged-test	core/clump-table	core/scalar-3: A-usr: linear twin (continuous and with the time integration of the code) against the pair
+1	core-20261119-160318-b9d749c	merged-test	core/clump-table	core/clump-table: clump2 TB3 diagnostic: where the Hamiltonian residual left by the correction of psi sits (
+1	core-20261119-160130-77e0e21	merged-test	core/clump-table	core/gauge: analysis of test L3 retest (card job core-20261119-140652-fd7e8d0): bound ball through col
+1	core-20261119-160023-99dc253	merged-test	core/deposit-restart	core/newton-2: newton2 T7 analysis: Layzer-Irvine drift against the step (mg and spectral, dt and dt/2)
+1	core-20261119-160004-63c808c	merged-test	core/clump-table	core/scalar-3: G1/G2 analysis: runs geo, harm, kdrv (quadratic case at 32^3 with the stochastic sources u
+1	core-20261119-155956-9f19b6a	merged-test	core/clump-table	core/collisions-2: Ct and X of coll2-close: card step time of the cluster deck per mode (40 steps) against wa
+1	core-20261119-155912-1fda7e0	merged-test	core/clump-table	core/clump-table: clump2 TB and TD outcomes (second attempt; the first gave the TB script the run directory 
+1	core-20261119-153545-8898621	failed	core/clump-table	clump2 TB and TD outcomes: analysis of the static cases of core-20261119-151457-7a855d8 (o
+1	core-20261119-153046-039c454	merged-test	core/deposit-restart	core/newton-2: newton2 T2 analysis: Track B's analyser on the Fourier runs of its pancake (n = 16, 32 spe
+1	core-20261119-152928-6be4984	merged-test	core/deposit-restart	core/newton-2: newton2 T4a figure: deformed ball of problems/newton/make_ic.py next to Track A's make_def
+1	core-20261119-152742-a6810bd	merged-test	core/deposit-restart	core/newton-2: newton2 T8 analysis: map of the self-force of one particle against its position in the cel
+1	core-20261119-152243-1754ebc	merged-test	core/clump-table	core/scalar-3: A2: linear twin with the time integration of the code (CodeTwin) against the ladder N = 32
+1	core-20261119-152209-ca85372	merged-test	core/clump-table	core/scalar-3: R c (second attempt, absolute paths): relativistic and gravity set-ups (geo, boris, dep, e
+1	core-20261119-151758-51d9a71	merged-test	core/clump-table	core/scalar-3: A: linear twin of the mesh against the dumps of the ladder N = 32, 64, 128, of T8 and of T
+1	core-20261119-150838-0251a5e	merged-test	core/clump-table	core/scalar-3: G4: homogeneous slow roll with a conformal-time lapse capped at 8 by the relaxation term o
+1	core-20261119-150832-64460a8	failed	core/clump-table	R c: relativistic and gravity set-ups (geo, boris, dep, east, os, jeans, binary) byte by b
+1	core-20261119-150816-a8f9558	merged-test	core/clump-table	core/scalar-3: G3r: homogeneous slow roll under four lapse conditions, analysis repeated on the files of 
+1	core-20261119-145129-e89a132	merged-test	core/deposit-restart	core/newton-2: newton2 T1 analysis (third attempt; the second wrote outside its run directory): Fourier s
+1	core-20261119-144933-515de0f	merged-test	core/deposit-restart	core/newton-2: newton2 T1 analysis: Fourier solver against multigrid, numpy scheme and mixed radix (repea
+1	core-20261119-144906-69c60cc	merged-test	core/clump-table	core/scalar-3: G3: homogeneous slow roll under geodesic, conformal-time, 1+log and relaxed 1+log lapse (t
+1	core-20261119-144905-cea3a49	merged-test	core/clump-table	core/scalar-3: T0: mode entity and mode stream against cell_entity and Track E's philox_ref.py
+1	core-20261119-144855-2a2ef23	failed	core/deposit-restart	newton2 T1 analysis: Fourier solver against multigrid, numpy scheme and mixed radix
+1	core-20261119-144026-3d7d4e7	merged-test	core/clump-table	core/clump-table: clump2 PA1-PA6: Python reference of the boosted equilibrium cluster against its prediction
+1	core-20261119-143744-e7e1c6e	failed	core/oblate	T1 of JOURNAL-oblate.md: oblate spheroid component of nrpic_cf against the reference poten
+1	core-20261119-143254-cc36aec	merged-test	core/build-openmp	core/build-openmp: omp: initial data of the thread tests (plane wave, collision box, 1e5-particle cluster, 64
+1	core-20261119-143246-812bebf	failed	core/build-openmp	omp: initial data of the thread tests (plane wave, collision box, 1e5-particle cluster, 64
+1	core-20261119-141059-f3ccf56	failed	core/clump-table	D of coll2-close: size of the byte differences between the card runs of the new executable
+1	core-20261119-141051-b309a9f	merged-test	core/clump-table	core/collisions-2: G4c of coll2-close: analysis of the card G4 run core-20261115-205317-6817f49 (cut by the t
+1	core-20261119-141047-b42eb4e	merged-test	core/clump-table	core/gauge: analysis of P, E1, E2 (prefix gc), figure with the legend off the curves
+1	core-20261119-141043-49275d1	merged-test	core/clump-table	core/gauge: analysis of P, E1, E2 (prefix g), figure with the legend off the curves
+1	core-20261119-141015-586d2cd	merged-test	core/clump-table	core/gauge: analysis of P, E1, E2 on processors with the runs of E1 at shift_eta_width 4 and 8 (core-2
+1	core-20261119-140950-7aacfe6	merged-test	core/clump-table	core/collisions-2: Check A of coll2-close: the analysis mode of run_cluster.py (--analyse, --ic) applied to t
+1	core-20261119-140943-8b9c2aa	merged-test	core/clump-table	core/gauge: analysis of the card versions of P, E1, E2 (job 4478, runs core-20261115-203210 ... -20494
+1	core-20261119-140932-2241a73	merged-test	core/clump-table	core/gauge: analysis of test ES (run core-20261115-202901-b4430da), with the lapse of each tracer grou
+1	core-20261119-140835-00b3754	merged-test	core/clump-table	core/gauge: analysis of test ES (run core-20261115-202901-b4430da): horizon mass, tracer radii against
+1	core-20261119-140545-b16cd96	merged-test	core/clump-table	core/requests-b: T8 analysis (P10), rerun after the directory-name fix: byte regression of the Z4c benchmar
+1	core-20261119-140543-8a3077f	merged-test	core/clump-table	core/id-solver: initial-data solver, test V4: card runs of job 4487 against the processor runs (iteration 
+1	core-20261119-140406-8707fc4	failed	core/clump-table	T8 analysis (P10): byte regression of the Z4c benchmark, oblique-wave amplitude scan N=64,
+1	core-20261115-193519-5437872	merged-test	core/clump-table	core/gauge: analysis of tests P, E1, E2 on processors (puncture with and without lapse_leak; shift dam
+1	core-20261115-190224-2bd57ac	merged-test	core/clump-table	core/gauge: analysis of tests L1 and L2 on processors (ball against the exact solution, lapse against 
+1	core-20261115-185018-5fed4ea	merged-test	core/clump-table	core/scalar-2: T12 figure repeat (legend placement only; numbers as core-20261115-184939-657c2e4), files 
+1	core-20261115-184939-657c2e4	merged-test	core/clump-table	core/scalar-2: T12 analysis repeat and T12b: record factors in narrower windows, mean of the second-order
+1	core-20261115-184925-71663b2	failed	core/clump-table	T12 analysis repeat and T12b: record factors in narrower windows, mean of the second-order
+1	core-20261115-182405-22bafeb	merged-test	core/clump-table	core/requests-b: T10: history of the mesh-scale z noise in the thin boxes of T3 (processors) and T4 (card) 
+1	core-20261115-182216-576283c	merged-test	core/clump-table	core/collisions-2: Figure and numbers of the fluid smoke run core-20261115-161726-0656925 (TOV star of dyn_gr
+1	core-20261115-182037-e24d0d0	failed	core/clump-table	G1 G2 regraded: code numbers of run core-20261115-160707-6537687 against the pair-model re
+1	core-20261115-181702-c93920b	merged-test	core/clump-table	core/collisions-2: Reference of the pair model with the collision cell drawn in proportion to alpha_c/psi_c^6
+1	core-20261115-181700-726905c	merged-test	core/clump-table	core/collisions-2: Reference of the pair model with the collision cell drawn in proportion to alpha_c/psi_c^6
+1	core-20261115-181657-426b4a8	merged-test	core/clump-table	core/collisions-2: Reference of the pair model with the collision cell drawn in proportion to alpha_c/psi_c^6
+1	core-20261115-181655-b4b8e33	merged-test	core/clump-table	core/collisions-2: Reference of the pair model with the collision cell drawn in proportion to alpha_c/psi_c^6
+1	core-20261115-180814-4652cf3	merged-test	core/clump-table	core/requests-adf: Byte comparison of T1, T2, T3 repeats, second pass with the run directory masked in the pa
+1	core-20261115-180556-eb25f13	merged-test	core/clump-table	core/requests-adf: Byte comparison of T1, T2, T3 repeated with the published executables against their first 
+1	core-20261115-180353-7d7116d	merged-test	core/clump-table	core/requests-adf: Judgement of the card checks (t1_circ, t3_acc, t4_kepler to t = 18) against exact referenc
+1	core-20261115-180144-83abe17	merged-test	core/clump-table	core/requests-adf: T4 follow-up judgement: expanding cases at dt 0.002 (core-20261115-160805-5d1663f) against
+1	core-20261115-180101-6d165b4	merged-test	core/clump-table	core/requests-adf: T7 re-judgement of run core-20261115-163129-a200caf with the centre check aligned to the t
+1	core-20261115-175931-fcfdfa7	merged-test	core/clump-table	core/scalar-2: T4 figure: card against processors redrawn (legend above the axes, exact zeros on a floor 
+1	core-20261115-175320-3de5b3d	merged-test	core/clump-curvature	core/clump-curvature: Re-check of the derivation of the smeared Bowen-York curvature (sympy, 50 digits at two ra
+1	core-20261115-175038-c703977	merged-test	core/clump-curvature	core/clump-curvature: Figure of the prediction for the prepared rerun of the two-overdensity case (second versio
+1	core-20261115-175006-5fc5a1d	merged-test	core/clump-curvature	core/clump-curvature: Figure of the prediction for the prepared rerun of the two-overdensity case, on the horizo
+1	core-20261115-174714-25dc565	merged-test	core/clump-curvature	core/clump-curvature: Check I of JOURNAL-clump: prepared rerun input problems/jeans/jeans_mc.athinput against th
+1	core-20261115-163855-7be94e4	failed	core/clump-table	T5 U9: Track E's validation of U1-U8 on processors (run core-20261115-155122-eb68eaa) with
+1	core-20261115-160746-19e3afe	failed	core/clump-table	T4 external gravity of the Newtonian mode: Kepler orbits, softened circular orbits, backgr
+1	core-20261115-154749-1b20b0f	failed	core/clump-table	T1 initial slice at N*: twin, order of the constraints in the amplitude, odd part against 
+1	core-20261115-115342-7a60df2	failed	core/build-openmp	Test 1b reference: stock generator z4c_boosted_puncture, rest mass 1.0112, velocity 0.2844
+1	core-20261115-115339-7a60df2	failed	core/build-openmp	Test 1b: Bowen-York puncture m = 1, P = 0.3 along x, closed-form correction, finest cells 
+1	core-20261115-113912-c89b6e3	failed	core/build-openmp	Test 1a (vii): two punctures with momenta and a spin, no correction
+1	core-20261115-113911-c89b6e3	failed	core/build-openmp	Test 1a (vii): two punctures, closed-form corrections
+1	core-20261115-113910-c89b6e3	failed	core/build-openmp	Test 1a (vii): two punctures with momenta and a spin, no correction
+1	core-20261115-113909-c89b6e3	failed	core/build-openmp	Test 1a (vi): spin 0.4 along z, no correction
+1	core-20261115-113908-c89b6e3	failed	core/build-openmp	Test 1a (vi): momentum and spin not parallel, closed-form correction with cross term
+1	core-20261115-113907-c89b6e3	failed	core/build-openmp	Test 1a (vii): two punctures, closed-form corrections
+1	core-20261115-113906-c89b6e3	failed	core/build-openmp	Test 1a (vi): momentum and spin not parallel, no correction
+1	core-20261115-113905-c89b6e3	failed	core/build-openmp	Test 1a (vi): spin 0.4 along z, closed-form correction
+1	core-20261115-113904-c89b6e3	failed	core/build-openmp	Test 1a (vi): spin 0.4 along z, no correction
+1	core-20261115-113903-c89b6e3	failed	core/build-openmp	Test 1a (vi): momentum and spin not parallel, closed-form correction with cross term
+1	core-20261115-113901-c89b6e3	failed	core/build-openmp	Test 1a (iv): scaling with momentum, closed-form correction
+1	core-20261115-113900-c89b6e3	failed	core/build-openmp	Test 1a (vi): momentum and spin not parallel, no correction
+1	core-20261115-113859-c89b6e3	failed	core/build-openmp	Test 1a (vi): spin 0.4 along z, closed-form correction
+1	core-20261115-113858-c89b6e3	failed	core/build-openmp	Test 1a (iv): scaling with momentum, closed-form correction
+1	core-20261115-113855-c89b6e3	failed	core/build-openmp	Test 1a (iv): P = 0.3, closed-form correction
+1	core-20261115-113850-c89b6e3	failed	core/build-openmp	Test 1a (iv): scaling with momentum, closed-form correction
+1	core-20261115-113848-c89b6e3	failed	core/build-openmp	Test 1a (iv): P = 0.3, closed-form correction
+1	core-20261115-113844-c89b6e3	failed	core/build-openmp	Test 1a (iv): P = 0.3, closed-form correction
+1	core-20261115-113513-a5197ba	failed	core/build-openmp	Regression R on a card: same input, executable of this branch
+1	core-20261115-113512-a5197ba	failed	core/build-openmp	Regression R on a card: two punctures at rest with adaptive mesh, trackers, horizon finder
