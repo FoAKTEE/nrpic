@@ -156,13 +156,22 @@ def main():
         phis = brentq(gap, 0.9*phis, 1.1*phis, xtol=1e-12)
         ref = F.MSReference(pot, phi_star=phis)
     wtag = f"w{a.w:g}".replace(".", "p")
-    table = os.path.abspath(os.path.join(a.out, f"table_{wtag}.txt"))
+    # The table is in code units, V/(8 pi H*^2): it depends on the box through H*. Before 2026-12-02 11 UTC the
+    # name carried w only, and R32_w02_c05 reused box S's table (H* 0.36 per cent off; JOURNAL entry 6). The name
+    # now carries the box, and an existing table is reused only if its header holds this deck's H*.
+    table = os.path.abspath(os.path.join(a.out, f"table_{a.box}_{wtag}.txt"))
     modes = os.path.abspath(os.path.join(a.out, f"modes_{a.box}_{wtag}_n{a.nmax2}.txt"))
     hdr = (f"F4.1 potential table, tanh-smoothed kink, w = {a.w} e-folds, delta = {delta:.10e} Mpl, "
            f"H* = {ref.h_star:.12e} Mpl (box {a.box}); rows phi_code V_code dV_code/dphi_code; "
            f"scripts/make_deck.py")
     if not os.path.exists(table):
         F.write_table(table, pot, ref.h_star, header=hdr)
+    else:
+        with open(table) as fp:
+            line = fp.readline()
+        hs = float(line.split("H* = ")[1].split()[0])
+        if abs(hs/ref.h_star - 1) > 1e-9:
+            raise SystemExit(f"{table}: header H* = {hs:.12e}, this deck needs {ref.h_star:.12e}")
     n2 = F.shells(a.nmax2)
     if not os.path.exists(modes):
         rr, dd = [], []

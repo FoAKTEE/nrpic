@@ -145,3 +145,40 @@ kink) falling as 1.5e-3, 6.4e-4, 2.8e-4 for cfl 0.1, 0.05, 0.025 (about first or
 on dt alone (the initial slice of the first shell, W = 1/2 at N*). P9, written before S32_w01_c025 (w = 0.01, cfl 0.025,
 dt/w = 0.49) is read: if the kink sets it, its |n|^2 = 1 paired deviation is about 6e-4 (as w02_c05, same dt/w); if dt
 alone sets it, about 3e-4 (as w02_c025, same dt). A value outside 2e-4 to 9e-4 refutes both readings.
+
+## Entry 6 (2026-12-02 10:55 UTC): box R ran on box S's table; P9 undecided; predictions P10, P11 before the rerun
+
+Registered reading E-20261202-103351-2d96586 (`f4_read.json`, still running its delta-N part when this was written).
+
+- P9 (entry 5): S32_w01_c025 has paired |r - 1| = 4.23e-4 at |n|^2 = 1, between the two readings (3e-4 if dt alone
+  sets it, 6e-4 if dt/w does; it is their geometric mean). Inside 2e-4 to 9e-4, so neither reading is refuted and
+  neither is chosen. The w = 0.02 ladder at |n|^2 = 1 alternates in sign: -1.50e-3, +6.43e-4, -2.83e-4 for cfl 0.1,
+  0.05, 0.025 (ratios 2.33, 2.27): the error falls a little faster than first order and is not a smooth truncation
+  term of one sign. Recorded as undecided.
+- R32_w02_c05 (run E-20261202-094531-a9f15a6) failed as a test: H_rel = 3.58e-3 at every dump, paired max 5.6e-2
+  (|n|^2 = 1), lockstep against the reference -2.7e-2. Cause found in the inputs, not in the code: make_deck.py named
+  the table by w only, so the box R deck reused `inputs/table_w0p02.txt`, written in code units of box S
+  (H* = 1.000774198e-5 Mpl in its header) while box R's H* is 1.004352419e-5. Its potential is therefore 0.992887 of
+  the intended one and the code's H is low by the square root: H_ref/H_code - 1 = 1/sqrt(0.992887) - 1 = 3.576e-3,
+  measured 3.58e-3 at every dump (a number that could have disagreed). Every other deck checked: the box S decks and
+  the card decks carry tables of their own box (cards/table_w0p01.txt is box R, used by R128 and R256 only).
+  make_deck.py now names the table by box and refuses a table whose header holds another H*.
+- That cause explains H_rel and the lockstep-reference offset; it does not obviously explain the PAIRED offset
+  (NR against the code's own lockstep in the same background). The paired deviation is 1e-8 up to t = 2, grows
+  through the kink (t = 2.78), swings to -15 per cent at t = 5 (|n|^2 = 1) and is constant from t = 6:
+  +5.6, +2.0, +1.2, +1.1 per cent at |n|^2 = 1, 2, 3, 4. The exact power there is 2.74, 18.6, 48.5, 92.4 times P_IR
+  (f4ref.p_paper); 0.056/sqrt(1/2.74)/2 = 0.046 and 0.011/sqrt(1/92.4)/2 = 0.053: the paired error is about a
+  constant 5 per cent of the pre-kink amplitude in R, k-independent, showing up in relative terms only where the
+  final power is small (the shells near the dip at 0.038 k0). In box S every shell has P/P_IR > 1e4 and the same
+  absolute error would be invisible.
+
+Predictions, written before R32b_w02_c05 and R32b_w02_c025 are run (box R table, tlim 6, otherwise as R32_w02_c05,
+same seed 20261202):
+- P10 (R32b_w02_c05): H_rel below 1e-11 at every dump; lockstep against the reference (route 3, table potential)
+  within 1e-3 at every shell at t = 6. Paired at |n|^2 = 1: if the 5.6 per cent came from the table normalisation, it
+  falls below 1e-2; if it does not, it stays within 5.0 to 6.2 per cent (my expectation: it stays, because the
+  normalisation acts on NR and lockstep alike).
+- P11 (R32b_w02_c025 against R32b_w02_c05): if the paired error is a step error through the kink, |n|^2 = 1 changes
+  by at least a factor 2; if it changes by less than 20 per cent, the step is not its cause and the cause is left
+  open (candidates: the R^NR estimator's terms near the dip, where its chi and phi parts cancel; the lockstep's
+  background).
