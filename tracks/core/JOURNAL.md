@@ -4915,3 +4915,22 @@ Refuted (L not the cause) if FF-S is within a factor 100 of FF-U.
   one level |int E_filt / int E - 1| <= 1.07e-14 at every cycle; two static levels 6.5e-4, 4.2e-4, 1.6e-4,
   1.4e-4 at cycles 0 to 3 (flat space: the metric weight cannot act). Candidate L named as a cause: the
   source filter is not conservative at level faces.
+
+### Outcome F4-K (14:38Z): runs core-20261202-141732-c044711 (off), -142222-7d4b361 (on; the first "on",
+-141735-d275004, was refused: the option must be in the deck on a fresh start), reading -143702-a7112a8,
+`fig_f4k.png` looked at
+
+- **F4-K0 HELD**: with the option absent the 39 rows of `f4.sf.con.hst` to t = 3 equal E's core-v0.12 rows
+  (E-20261202-092917-e7142a2) byte for byte (max difference 0).
+- **F4-K1 FAILED as written (the reduction at t = 3 is 1.06, predicted 3 or more)**: <|M|/[M]> off/on =
+  6.29e-5/1.84e-5 (3.4) at t = 1.02, 1.35e-3/3.80e-4 (3.6) at t = 1.96, 4.09e-3/3.85e-3 (1.06) at t = 2.98;
+  the figure shows the option ahead by up to a factor 10 near t = 1.4 and the curves joining from t = 2.5.
+  So while the shells enter, most of the momentum residual is the kicks' second-order residual (it is
+  removed); at t = 3, where E quotes 4.1e-3 and its non-falling with the mesh, it is NOT: by my criterion
+  the t = 3 residual is something else. What is measured beside it: the absolute rms|M| falls from 2.36e-11
+  (t = 1.96) to 4.12e-12 (t = 2.98) without the option (3.85e-12 with it), so the rise of the relative
+  measure after the kink is the fall of its normaliser [M] (the matter momentum density Pi d phi falls with
+  Pi in the USR phase after the kink) [JUDGEMENT on the reading; [M] itself not printed by my reader].
+  Not identified: what the remaining 3.85e-12 is (candidates: the slice's own second-order part, the kink's
+  time sampling dt/w, the table's rounding of item 16); no run of mine tests them. <|H|/[H]>: the spike at
+  t = 0.4 (7e-11) is the same with and without the option; the option lowers H by up to 6x near t = 1.5.
