@@ -77,7 +77,8 @@ Reference (run E-20261202-092356-32d075a, unit tests T1-T8 PASS; JOURNAL entry 3
   noise reached the shells 1 to 32 [JUDGEMENT of kb and mine, TO VERIFY: the end time is not printed].
 
 Processor set at 32^3, release core-v0.12 (runs E-20261202-092814-8ccf310, -092917-e7142a2, -092921-c84f9f6,
--094138-7070f1c; reading E-20261202-103351-2d96586; JOURNAL entries 5-7):
+-094138-7070f1c; readings E-20261202-103351-2d96586 and E-20261202-114333-6e20365 (reading A, the same numbers plus
+box R and t = 3); JOURNAL entries 5-7, 11):
 - Paired leg (NR power of R per shell over the realisation's own linear power, sampling-free): max 6.98e-3 at the
   top shell (|n|^2 = 64, 5.6 k0; the same at every step: a mesh term), at most 2.8e-4 (cfl 0.025) to 1.5e-3
   (cfl 0.1) for |n| <= 4, the largest at |n|^2 = 1 with alternating sign over the step ladder.
@@ -89,8 +90,8 @@ Processor set at 32^3, release core-v0.12 (runs E-20261202-092814-8ccf310, -0929
 - Constraints: <|H|/[H]> 8.4e-13 before the kink, a spike at the crossing set by dt/w (6e-11 at dt/w = 0.49,
   1.0e-11 at 0.25, 8.9e-10 at 0.98), gone by t = 2; <|M|/[M]> up to 4.1e-3 at t = 3 for every step (a mesh term).
 - Delta-N map on STOLAS's end surface (t = 5): sigma_zeta = 0.0733 (the k range of a 32^3 box: |n| <= 8), 1.00026 of
-  the realisation's frozen linear sigma; no power outside the injected modes (6e-16 of the variance), skewness
-  0.033. Statistics beyond first order rest on the second-order completion of the kicks (decision 0069), not in
+  the realisation's frozen linear sigma (1.0082 already at t = 3); no power outside the injected modes (6e-16 of the
+  variance), skewness 0.033. Statistics beyond first order rest on the second-order completion of the kicks (decision 0069), not in
   these runs.
 - Box R: the first run (R32_w02_c05) used box S's table (H off by 0.358 per cent, JOURNAL entry 6); box R results
   from the reruns R32b in section 4b.
