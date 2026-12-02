@@ -1493,3 +1493,13 @@ Entry b67-2 (2026-12-02T18:16Z): outcome B1/B2 (run kb-20261202-181259-56bceba, 
 - Figure read: left panel the shell mean of k_eff bends below the continuum line and crosses the
   45 line next to |m| = N/2; right panel the box mode crosses aH near N = -1.5, the top shell near
   N = 3.8-4.1. Nothing in it contradicts the numbers.
+
+Entry b67-3 (2026-12-02T18:20Z): three F12 fetches; prediction I1 (ingest of four).
+- Fetches, one call each with --refusal-status after each: astro-ph/0504045 (18:15:3xZ, v4, main.tex
+  892 lines), astro-ph/0603799 (v3, vw06b.tex 2151 lines), astro-ph/0511041 (v4, RSvTimpr-final.tex
+  1046 lines); all exit 0, no marker. With 2506.11797: four new sources this session.
+- Manifest: four rows added to kb/manifests/arxiv_additions.tsv (95 rows, 779 papers); the counts in
+  kb/tests/test_meta_papers.py changed; the test passes.
+- P-I1 (ingest of tracks/kb/lead_b67/ids/new4.txt, the command of kb-20261202-162531-32128e1): ok 4 of
+  4 (all LaTeX, parse ok), papers 775 -> 779 in kb.sqlite, chunks and equations added, embeddings
+  checked; claims unchanged (1022). Refuted by a parse failure or any count other than 779.
