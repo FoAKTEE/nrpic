@@ -423,3 +423,26 @@ Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-1
 - F1 on mesh B waits for q0132 (0.56 on B, running; a found horizon from 268 M in its status file).
   If it collapses, F1 fails on B as written and the review decides (section 5); proposal in
   stage/G3/OPEN.md: 0.52 on mesh B before any third seed or step 2.
+
+## 0e. Amended 2026-12-02 (batch 60): F1 failed on mesh B; a bracket per mesh (decision 0069 item 3)
+
+Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-12-02T09:40Z]
+- G3M16-56 (0.56 on mesh B, q0132, C-20261201-175551-8a611f0) collapses: lapse marker 258.89 M, first
+  found search 268.0 M, H1 met (reader C-20261202-093943-a7d61a7). The same member holds 600 M on mesh
+  A in seeds 1 and 2. **F1 fails on mesh B as written** (section 5).
+- Per decision 0069 item 3 the track states a bracket per mesh and claims no converged location:
+  C (M/4): above 0.60 (0.60 stable to 600 M); A (M/8): (0.56, 0.60) in seeds 1 and 2; B (M/16): below
+  0.56 (0.56 and 0.60 collapse), its lower end waits for the 0.52 member (q0155, G3M16-52, prediction
+  Q52B, approved by 0069 item 3). No two successive meshes overlap. Until two successive meshes give
+  overlapping brackets, no G3 statistic that depends on the threshold's location is stated; that
+  includes the choice of "U" and "S" members for step 2 (section 4), which therefore waits.
+- G2's King bracket (b = 1) was measured on M/8 and M/16 and is the same on both (JOURNAL
+  2026-12-02T09:39Z): it meets the condition above and is not reopened by this finding [JUDGEMENT];
+  "holds 600 M" there, as here, is stability to 600 M.
+- Candidates for the mesh dependence (none named a cause; JOURNAL 2026-12-02T09:39Z with the cheapest
+  refuting test of each): (a) cells across the core scale H_c (4.3, 8.7, 17.4 on C, A, B for 0.56);
+  (b) the root-level cap of decision 0064 item 5 does not act (deposit_adaptive = false, cap at the
+  leaf); level faces inside the matter remain; (c) the gauge; (d) the constraint residual and
+  particles per central cell (about 100, 13, 1.6 on C, A, B). Processor tests (a)+(b) first.
+- The chains of this track now keep only the restart files their plan names (`--keep-rst 3` with a
+  list; DISK.md); the continuation wrappers pass the retention on.

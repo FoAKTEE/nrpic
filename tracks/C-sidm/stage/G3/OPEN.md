@@ -1,9 +1,11 @@
-# G3 of C-sidm: what is still lacking, item by item (batch 56, 2026-12-02)
+# G3 of C-sidm: what is still lacking, item by item (batch 60, 2026-12-02)
 
 Scope: `scope/SCOPE_G3.md` (sections 0, 0b, 0c, 5) after the independent review
 (`g3/scope_review/SCOPE_REVIEW.md`) and rulings 0048, 0056, 0057, 0059, 0064. Allotment: 80
 card-hours toward G3 (decision 0048). Numbers: JOURNAL entries of 2026-12-02 with their run ids;
-card-hours from the manifests (`nrpic-run finish`, sacct ElapsedRaw).
+card-hours from the manifests (`nrpic-run finish`, sacct ElapsedRaw). Batch 60: decision 0069 item 3
+(a bracket per mesh; no statistic that depends on the threshold's location until two successive meshes
+overlap), scope section 0e.
 
 ## Card-hours
 
@@ -12,14 +14,15 @@ card-hours from the manifests (`nrpic-run finish`, sacct ElapsedRaw).
 | used before this session (heat reruns 0.54, step 1a 9.73, q0116 first job, q0117 3.88) | 14.15 |
 | closed this session: G3M4-60 (both jobs) 0.94, G3A-60-s2 1.83, G3A-56-s2 2.56 | 5.33 |
 | used in all after these closes (`nrpic-run budget`, 06:16Z) | 19.48 |
-| reserved: G3M16-56 (q0132, running, segment 7 pending, about 1-2 to go) and G3A-60-s3 (q0135, waiting) | 9.83 |
-| **left of 80 after these** | **50.69** |
+| reserved at batch 56: G3M16-56 (q0132) and G3A-60-s3 (q0135) | 9.83 |
+| batch 60: q0132 ended (DONE 800 M; its card-hours enter "used" at its close, about 5.5 by the segment log); G3M16-52 entered (q0155, 10 requested; budget at registration: used 19.48, reserved 13.77) | 10 |
+| **left of 80 after these (budget at q0155's dry run)** | **about 36.7** |
 
 ## Item by item
 
 | Item | State | What is lacking | Card-hours |
 |---|---|---|---:|
-| F1 (bracket in 3 seeds on A, seed 1 on B) | A, seed 1: 0.56 stable, 0.60 collapses (step 1a). A, seed 2: 0.56 stable to 600 M (no found search in 300, lapse block means -0.013 to +0.023), 0.60 collapses (t_c 232.70 M, horizon 1.0004 at t_H + 100 on lmax 32) (C-20261202-061538-07ab5bb, -061318-0c96000). A, seed 3: 0.60 waiting (q0135), 0.56 not queued (deck ready). B, seed 1: 0.60 collapses (q0117); 0.56 shows a found horizon from 268 M in its running chain's status file (q0132; read at close). If that stands, **F1 fails on mesh B**: the 0.56 member has opposite fates on A and B | the review's choice (scope 5, F1 refuted: "a member in between, more particles or a wider bracket"); my proposal: the stable side on B (0.52 on B, 800 M) before any third seed | 0.52 on B: about 8.6 |
+| F1 (bracket in 3 seeds on A, seed 1 on B) | **FAILED on mesh B** (batch 60). A, seeds 1 and 2: 0.56 stable, 0.60 collapses. B, seed 1: 0.60 collapses (t_c 179.96 M), 0.56 collapses (t_c 258.89 M, t_H 268.0 M; C-20261201-175551-8a611f0, reader C-20261202-093943-a7d61a7). C: 0.60 stable. Brackets per mesh: C above 0.60, A (0.56, 0.60), B below 0.56: no two successive meshes overlap | 0.52 on B (q0155, waiting, Q52B); then the cause tests of scope 0e (processors first); seed 3 on A (q0135 running; G3A-56-s3 deck ready) | q0155: 10 requested |
 | mesh C (M/4) | the 0.60 member does not collapse in 600 M; no trapped sphere at 340 or 600 M (runs C-20261202-054425-1e35f25, -054027-d9e087b) | nothing more: M/4 does not hold this core (as G1 found for King on M/4); mesh C leaves the series | 0 |
 | F2 | held (step 1a) | - | 0 |
 | F3 | read (0.5404 on the stable side) | - | 0 |
@@ -37,15 +40,16 @@ card-hours from the manifests (`nrpic-run finish`, sacct ElapsedRaw).
 
 - Can: at N = 1e6 on M/8 the collisionless b = 0.1 threshold lies in (0.56, 0.60) for seeds 1 and 2; the horizon of the collapsed 0.60 member converges in the finder's angular grid to
   the ADM mass of its slice (lmax 32: 1.0006 against 1.0012 in shells).
-- Cannot: a mesh-converged location. M/4 holds 0.60 stable, M/8 collapses 0.60 but not 0.56, M/16
-  collapses both 0.60 and (in its running chain) 0.56: the threshold moves down by more than the
-  bracket width with each halving of the cell [JUDGEMENT on the 0.56 member until its chain is
-  read]. Whether it approaches the binding-energy maximum 0.5404 at finer cells is the open question.
-- Step 2 (Kn scan) cannot start: scope section 10 item 5 puts it after the review and F1.
+- Cannot: a mesh-converged location, nor any statistic that depends on it (decision 0069 item 3).
+  M/4 holds 0.60 stable, M/8 collapses 0.60 but not 0.56, M/16 collapses both: the threshold moves
+  down by at least the bracket width with each halving of the cell [VERIFIED for the fates]. Whether
+  it approaches the binding-energy maximum 0.5404 at finer cells is the open question; q0155 (0.52 on
+  B) is the first test.
+- Step 2 (Kn scan) cannot start: its members are chosen relative to the threshold (scope 0e).
 
 ## Total wanted against what is left
 
-Step 1 to finish as scoped: q0135 2-3.5, G3A-56-s3 2.7, 0.52 on B 8.6 (new), F4 12: about 26.
+Step 1 to finish as scoped: q0135 2-3.5, G3A-56-s3 2.7, 0.52 on B 10 (q0155, entered), F4 12: about 28.
 Step 2 as scoped: about 36.7 (sections 4, 6, 8; with Kn 30 for S). Together about 63 against
 50.7 left: step 2 does not fit whole; the scope's order of dropping applies (Kn 10 of S,
 then the domain leg), and F4 is the first candidate to defer if the review keeps F1 on B.
