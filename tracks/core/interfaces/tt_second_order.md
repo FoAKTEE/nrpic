@@ -29,17 +29,18 @@ seed alone (section 3). Against the odd parts of the runs they hold to 3e-7 (fie
 
 (c) The first order leaks into the TT projection through the Hessian of the conformal
 factor, whose diagonal uses second differences; the leak is odd in the amplitudes, is
-predicted mode by mode (correlation 0.997 to 1.000000 once it is above rounding) and is
+predicted mode by mode (correlation 0.996 where it is ten times the rounding estimate,
+0.9998 to 1.00000 above) and is
 absent from the even part of a sign pair (section 4).
 
 (d) The reference of the even TT field, which owes nothing to the run, agrees with the
 measured one per wave vector: on 32 cells, wave vectors |n|^2 <= 16, correlation above
-0.9999998 and amplitude ratio 1.00000 to 1.00005 at every dump from t = 0.25 to the end
+0.9999998 and amplitude ratio 0.99999 to 1.00005 at every dump from t = 0.25 to the end
 of both decks (t = 5.9 slow roll, t = 10.3 inflection), relative difference 6e-5 to 6e-4,
 which is the rounding of gt ~ 1 against a field of 1e-14; for 16 < |n|^2 <= 64, 8e-4 to
-1.7e-2; for the products beyond the kick set, 64 < |n|^2 <= 256, 0.6 to 7 per cent
-(section 7). Dropping the matter term fails by a factor 18 or more; dropping the 3 to 6
-per cent that the geometric terms carry is resolved 100 to 400 times over.
+1.7e-2; for the products beyond the kick set, 64 < |n|^2 <= 256, 0.6 to 7 per cent; on 64
+cells to t = 2.95 the same or closer; a second seed the same (section 7). Dropping the matter term fails by a factor 18 or more; dropping the 3 to 6
+per cent that the geometric terms carry is resolved 80 to 420 times over.
 
 (e) The map to the Poisson gauge is implemented and tested on closed forms (section 5).
 In these runs its terms are 0.75 of the code-gauge field when the modes enter, fall to
@@ -289,7 +290,7 @@ US32 (inflection deck, 32 cells, to t = 10.4), SR32 (slow-roll deck, to t = 6.0)
 (scale +2, -2): run core-20261202-125400-767e4c2; US64, SR64 (64 cells, to t = 2.96): run
 core-20261202-125351-0e785ce. Lean dumps (`dump_vars`: phi Pi chi K, gt_ij, At_ij) every
 five steps of the 32-cell mesh, so both meshes dump at t_k = 0.245437 k. Disk: 0.9 GB (32
-cells), 1.7 GB (64 cells). Predictions T1 to T8: journal entry 2, committed before the
+cells), 1.7 GB (64 cells), 0.2 GB (the second seed, run core-20261202-133553-c6c7361). Predictions T1 to T8: journal entry 2, committed before the
 runs (0e785ce27).
 
 Measures per dump and set Q of wave vectors q of the mesh, c the TT coefficients (two
@@ -300,13 +301,14 @@ where the measured rms coefficient exceeds 30 times the rounding estimate 3e-16/
 
 | Test | Prediction (entry 2) | Outcome (run of the analysis) | Verdict |
 |---|---|---|---|
-| T1 first order, odd parts per mode | d <= 5e-3 for 0.2 <= t <= 3, both meshes and decks | 32 cells, largest d: phi 3.7e-7, Pi 2.1e-6, chi 1.3e-5, K 9.5e-6, gt 8.7e-6, At 5.5e-6 (US32 core-20261202-130624-f1744e3, SR32 -130918-a4d4476); 64 cells: @T1-64@ | held |
-| T2 the leak (odd TT part) | rho >= 0.99, ratio in [0.9, 1.1] for 0.5 <= t <= 3; rms falls by more than 16 from 32 to 64 cells | 32 cells: rho 0.9960 (SR32) and 0.9972 (US32) at t = 0.49, where the leak is 1.1e-17 to 1.3e-17 a mode, >= 0.9998 from t = 0.98; ratio 0.9968 to 1.0000; 64 cells: @T2-64@ | @T2-V@ |
-| T3 even TT part, 32 cells | Q4 rho >= 0.98, ratio in [0.95, 1.05]; Q8 rho >= 0.9, ratio in [0.8, 1.25]; Q16 nothing claimed | Q4, every dump from t = 0.25 to the end: rho >= 0.9999998, ratio 0.99999 to 1.00005, d 6.4e-5 to 6.2e-4; Q8 from t = 1.23: rho >= 0.99985, ratio 0.9996 to 1.0004, d 7.8e-4 to 1.7e-2; Q16 from t = 2.21: rho >= 0.9978, ratio 0.9999 to 1.0043, d 5.6e-3 to 6.7e-2 (same runs) | held; Q16 follows to 1 to 7 per cent |
-| T3 even TT part, 64 cells | Q4 rho >= 0.99, ratio in [0.97, 1.03]; Q8 rho >= 0.98, ratio in [0.95, 1.05]; Q16 rho >= 0.9 | @T3-64@ | @T3-V@ |
-| T4 controls | (i) even field 100 times the rounding estimate from t = 1; (ii) matter term dropped: d >= 0.8 on Q4; (iii) matter term alone: d changes by 1e-3 to 1e-1 | (i) 1e4 times; (ii) d >= 17.8; (iii) d = 2.3e-2 to 5.6e-2 on Q4, against 6e-5 to 6e-4 of the full reference (32 cells); 64 cells: @T4-64@ | held: both controls fail, the second by 80 to 420 times the full reference's difference |
-| T5 mesh | d on Q4, Q8 falls by at least 4 from 32 to 64 cells where it is not rounding | @T5@ | @T5-V@ |
+| T1 first order, odd parts per mode | d <= 5e-3 for 0.2 <= t <= 3, both meshes and decks | 32 cells, largest d: phi 3.7e-7, Pi 2.1e-6, chi 1.3e-5, K 9.5e-6, gt 8.7e-6, At 5.5e-6 (US32 core-20261202-130624-f1744e3, SR32 -130918-a4d4476); 64 cells: phi 2.3e-8, Pi 1.2e-7, chi 7.5e-7, K 4.6e-7, gt 1.5e-7, At 3.2e-7 from t = 0.49 (gt 5.2e-7 at the first dump; US64 core-20261202-133502-3edf3b6, SR64 -133505-8ecb798): 16 times below 32 cells, the fourth-order difference between the lockstep background and the mesh's own | held |
+| T2 the leak (odd TT part) | rho >= 0.99, ratio in [0.9, 1.1] for 0.5 <= t <= 3; rms falls by more than 16 from 32 to 64 cells | 32 cells: rho 0.9960 (SR32) and 0.9972 (US32) at t = 0.49, where the leak is 1.1e-17 to 1.3e-17 a mode, >= 0.9998 from t = 0.98; ratio 0.9968 to 1.0000; 64 cells: from t = 0.98 the leak is 51 to 59 times smaller than on 32 cells (core-20261202-134854-35d0a90; U5: 56 at a fixed wave vector); there it is 6e-18 a mode at t = 1.23, ten times the rounding estimate, with rho 0.983 and 0.989, then 0.9987 (t = 1.47), 0.9999, 1.0000 from t = 1.96, ratio 0.9998 to 1.0017; before t = 1.2 it is not measurable (rho -0.13 to 0.85) | held on 32 cells and for the mesh clause; FAILED AS WRITTEN on 64 cells before t = 1.47, where the leak is within ten times the rounding estimate |
+| T3 even TT part, 32 cells | Q4 rho >= 0.98, ratio in [0.95, 1.05]; Q8 rho >= 0.9, ratio in [0.8, 1.25]; Q16 nothing claimed | Q4, every dump from t = 0.25 to the end: rho >= 0.9999998, ratio 0.99999 to 1.00005, d 6.4e-5 to 6.2e-4; Q8 from t = 1.23: rho >= 0.99985, ratio 0.9996 to 1.0004, d 7.8e-4 to 1.7e-2; Q16 from t = 2.21: rho >= 0.9977, ratio 0.9999 to 1.0043, d 5.6e-3 to 6.7e-2 (same runs) | held; Q16 follows to 1 to 7 per cent |
+| T3 even TT part, 64 cells | Q4 rho >= 0.99, ratio in [0.97, 1.03]; Q8 rho >= 0.98, ratio in [0.95, 1.05]; Q16 rho >= 0.9 | Q4, every dump of 0.49 <= t <= 2.95: rho 1.0000000, ratio 1.00000, d 3.3e-5 to 1.4e-4; Q8 from t = 1.23: rho >= 0.99996, ratio 0.9998 to 1.0000, d 3.9e-4 to 8.5e-3; Q16 from t = 1.96: rho >= 0.9996, ratio 1.0000 to 1.0002, d 2.7e-3 to 2.8e-2 (US64 core-20261202-133502-3edf3b6, SR64 -133505-8ecb798) | held |
+| T4 controls | (i) even field 100 times the rounding estimate from t = 1; (ii) matter term dropped: d >= 0.8 on Q4; (iii) matter term alone: d changes by 1e-3 to 1e-1 | (i) 1e4 times; (ii) d >= 17.8; (iii) d = 2.3e-2 to 5.6e-2 on Q4, against 6e-5 to 6e-4 of the full reference (32 cells); 64 cells: the same (d >= 23.5; 2.4e-2 to 4.3e-2 against 3.3e-5 to 1.4e-4) | held: both controls fail, the second by 80 to 420 times the full reference's difference |
+| T5 mesh | d on Q4, Q8 falls by at least 4 from 32 to 64 cells where it is not rounding | d(32 cells)/d(64 cells) at the twelve common times: Q4 1.7 to 2.0; Q8 1.9 to 2.0, in the inflection deck rising to 3.1 at t = 2.95; Q16 2.0 to 2.1, rising to 6.2 (core-20261202-134854-35d0a90). The factor 2.0 is the rounding of the run (a mode's share of it falls as N^(-3/2), the number of steps doubles). The even field itself on the two meshes: rms ratio 0.9999 to 1.0002 on Q4, 0.995 to 1.000 on Q8 and 0.986 to 0.996 on Q16 once above rounding, each predicted with its own symbols | FAILED AS WRITTEN (2, not 4): what the meshes share on Q4 and Q8 is rounding, not truncation; a truncation part is seen only where the 32-cell remainder stands above rounding (Q8, Q16 of the inflection deck from t = 2.5) |
 | T6 amplitude | even TT at scale 2 over scale 1 on Q4: 4.00 within 1e-3 | 3.999969 to 4.000055 at eleven times, 0.25 <= t <= 10.1; odd part 2.000000; Q8 from t = 1.2: 4.0000 to 4.0022 (core-20261202-131719-eae3436) | held |
+| second seed (entry 4) | Q4 at every dump from t = 0.25: rho >= 0.999999, ratio within 1e-4, d <= 1e-3; Q8 d <= 2e-2; refuted at d > 5e-3 on Q4 | slow-roll deck, 32 cells, rng_seed 20261202 (runs core-20261202-133553-c6c7361, analysis -134116-3677705): Q4 rho >= 0.9999966, ratio 0.99996 to 1.00001, d 2.6e-3 (t = 0.25), 8.7e-4 (0.49), 1.7e-4 to 4.3e-4 after; Q8 from t = 1.23: d 8.2e-4 to 1.8e-2; Q16 5.6e-3 to 1.5e-2 | failed as written at the first dump, held from t = 0.49; not refuted. This draw's even field is 3.8 times smaller at t = 0.25 and the absolute difference is the same 9e-19 a mode (half the rounding estimate) |
 | rounding (not predicted) | | reference at scale 2 against the scale-2 pair: d on Q4 1.6e-5 to 3.7e-5, a factor 4.0 to 4.2 below scale 1: the Q4 difference is the rounding of the run; on Q8 it stays at 2.0e-3 (core-20261202-131919-175d5ea) | |
 | step (no run read) | | reference at the code's step against half the step, inflection deck, 32 cells: d of X on Q4 1.0e-4 (t = 0.25) to 8.1e-6 (t = 2.95), Q8 5.9e-4 to 6.3e-5, Q16 1.9e-3 to 1.5e-4 (core-20261202-131104-c1295d9) | the run's time truncation is inside the reference |
 | T7 inflection deck, the end | Delta_tt on shells \|n\|^2 <= 16 between 0.1 and 100 times (H*/(2 pi Mpl))^4 = 4.93e-24; reference within d <= 0.1 on Q4 | t = 10.308 (a = 1.95e4, eps1 = 1.0e-12): d = 1.6e-4 (Q4), 2.7e-3 (Q8), 6.7e-2 (Q16); Delta_tt = 1.78e-25 to 2.14e-24, that is 0.036 to 0.43 of 4.93e-24; run over reference per shell 0.9996 to 1.0004 (core-20261202-130624-f1744e3) | reference held; the bracket FAILED AS WRITTEN on ten of fourteen shells (below 0.1) |
@@ -329,7 +331,8 @@ Readings, in the derivation's terms:
   k2 = q inside the kick set. It is a property of the mode set, not a continuum spectrum
   [JUDGEMENT on the cause; the numbers are measured].
 
-Figures: `fig_tt2_us32_time.png`, `fig_tt2_sr32_time.png` (six panels: rms, ratio, 1 - rho,
+Figures: `fig_tt2_us32_time.png`, `fig_tt2_sr32_time.png`, `fig_tt2_us64_time.png`,
+`fig_tt2_sr64_time.png` (six panels: rms, ratio, 1 - rho,
 d with the controls, first order and leak, gauge terms), `fig_tt2_*_scatter.png` (run
 against reference per wave vector at three times), `fig_tt2_*_shells.png` (power per
 shell with R10), `fig_tt2_mesh.png` (d against time, both meshes; the leak),
@@ -339,13 +342,14 @@ shell with R10), `fig_tt2_mesh.png` (d against time, both meshes; the leak),
 
 1. Verified or not. The second-order TT field of the simulation IS verified against
    perturbation theory in the code's gauge, for the scalar sector alone at noise level 0,
-   both decks, one seed, noise_nmax2 = 64: per wave vector, correlation above 0.9999998
+   both decks, noise_nmax2 = 64, two seeds for the slow-roll deck and one for the
+   inflection deck: per wave vector, correlation above 0.9999998
    and amplitude within 5e-5 for |n|^2 <= 16 (the residual 6e-5 to 6e-4 is the rounding of
    the run), within 1.7 per cent for the rest of the kick set (0.1 to 0.3 per cent once
    its modes are in), within 1 to 7 per cent for the products beyond the kick set on 32
    cells; from the first dump to the end of the runs, t = 10.3 for the inflection deck
    (10.3 e-folds, through ultra slow roll) and t = 5.9 for slow roll; on 64 cells to t =
-   2.95 (@S8-64@). The reference knows the deck, the mode file and the seed, nothing of
+   2.95 (the same agreement, limited by rounding at both meshes). The reference knows the deck, the mode file and the seed, nothing of
    the run.
 2. What a non-linear tensor result of Track E may claim.
    - That the even part of the TT projection of gt of a scalar-only sign pair is the
@@ -366,8 +370,8 @@ shell with R10), `fig_tt2_mesh.png` (d against time, both meshes; the leak),
    - anything from one run without its sign partner where the leak is not shown to be
      small (on 32 cells it exceeds the signal);
    - the same verification for runs with the tensor sources on, for noise levels 1 and 2,
-     for production meshes and mode sets, or for other seeds: none was run here (section
-     10). Decision 0065 item 3 (b), (c), (d) is answered for the scalar sector at level 0;
+     for production meshes and mode sets, or for more than two seeds: none was run here
+     (section 10). Decision 0065 item 3 (b), (c), (d) is answered for the scalar sector at level 0;
      the scalar x tensor and tensor x tensor parts of a run with both sectors are not.
    - an order of magnitude from R10: this set-up gives 0.04 to 0.4 of its lower end.
 3. The further step towards a published spectrum.
@@ -401,8 +405,10 @@ scouting --gate G2 --purpose ... --cores N -- <command>`, the output directory a
     python3 A/tt2_step.py OUT7 --deck usr --cells 32 --tmax 3.0
     python3 A/tt2_compare.py OUT8 --runs OUT2 --pair US64 --tag us64   # 20 min
     python3 A/tt2_compare.py OUT9 --runs OUT2 --pair SR64 --tag sr64
+    python3 A/tt2_runs.py OUT11 --cores 2 --seed 20261202 SR32P SR32M  # second seed (5 min)
+    python3 A/tt2_compare.py OUT12 --runs OUT11 --pair SR32 --tag sr32_seed2
     python3 A/tt2_mesh.py OUT10 US32=OUT3/us32.json SR32=OUT4/sr32.json US64=OUT8/us64.json \
-        SR64=OUT9/sr64.json US32x2=OUT6/us32x2.json
+        SR64=OUT9/sr64.json US32x2=OUT6/us32x2.json SR32seed2=OUT12/sr32_seed2.json
 
 A second agent should start from the JSON files of the runs named in section 7 and from
 the dumps of the two run groups, not from this text's conclusions; the reader and the
@@ -423,7 +429,7 @@ and the seed).
   fields, a lapse other than geodesic, a shift, damping, dissipation (the reference
   refuses a deck with them), nghost 2 and 3 (symbols present, not run).
 - Cards: no card run; the reference and the reader are processor tools.
-- More than one seed; a production mesh (128 or 256 cells with noise_nmax2 = 1024): the
+- More than two seeds (one for the inflection deck); a production mesh (128 or 256 cells with noise_nmax2 = 1024): the
   reference costs 90 transforms of the mesh per stage (0.55 s a step at 32 cells with
   1054 modes) and its mode sums grow with the kick set.
 - A check by a second agent that did not write this.

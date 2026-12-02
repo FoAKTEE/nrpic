@@ -344,3 +344,53 @@ as entry 2. Prediction: as T3 measured on the first seed, on Q4 at every dump fr
 0.25: rho >= 0.999999, ratio within 1e-4 of one, d <= 1e-3; Q8 from the first dump 30
 times above the rounding estimate: d <= 2e-2. Refuted (the agreement of entry 3 was a
 property of one draw) if d > 5e-3 on Q4 at any dump.
+
+## Entry 5 (05:55 PST): outcomes on 64 cells, the mesh, the second seed
+
+Runs: 64-cell members core-20261202-125351-0e785ce (four, 2455 s each, 1.7 GB);
+comparisons US64 core-20261202-133502-3edf3b6, SR64 core-20261202-133505-8ecb798 (800 s
+each, 7 s a reference step); mesh summary core-20261202-134854-35d0a90; second seed, runs
+core-20261202-133553-c6c7361 and comparison core-20261202-134116-3677705. Figures looked
+at: fig_tt2_mesh.png, fig_tt2_us64_time.png.
+
+- T1 held on 64 cells: largest d from t = 0.49: phi 2.3e-8, Pi 1.2e-7, chi 7.5e-7, K
+  4.6e-7, gt 1.5e-7, At 3.2e-7; sixteen times below 32 cells. [JUDGEMENT on what is left:
+  the reference takes the lockstep background, the mesh evolves its own with other
+  variables, a difference of fourth order in the step; the source comments of
+  scalar_field_noise.cpp say so for levels 0 and 1. Not separated by a run.]
+- T2, mesh clause held: the leak on 32 cells over the leak on 64 cells is 51 to 59 at the
+  nine common times from t = 0.98 (predicted more than 16; 56 at a fixed wave vector by
+  U5). T2 on 64 cells FAILED AS WRITTEN before t = 1.47: the leak is then within ten times
+  the rounding estimate (6e-18 a mode at t = 1.23, rho 0.983 and 0.989; rho -0.13 to 0.85
+  before); from t = 1.47 rho >= 0.9987 and 1.0000 from t = 1.96. My prediction did not
+  count that a leak 56 times smaller is below rounding for the first e-fold.
+- T3 held on 64 cells: Q4 at every dump of 0.49 <= t <= 2.95 rho 1.0000000, ratio
+  1.00000, d 3.3e-5 to 1.4e-4; Q8 from t = 1.23 rho >= 0.99996, d 3.9e-4 to 8.5e-3; Q16
+  from t = 1.96 rho >= 0.9996, d 2.7e-3 to 2.8e-2. Controls as on 32 cells (matter term
+  dropped d >= 23.5; matter term alone 2.4e-2 to 4.3e-2).
+- T5 FAILED AS WRITTEN. d(32)/d(64) is 1.7 to 2.0 on Q4 at all twelve common times and
+  1.9 to 2.0 on Q8 and Q16 until t = 2.2, not 4 or more. Reading, consistent with the
+  scale-2 test of entry 3: on both meshes d is the rounding of the run (per mode it falls
+  as N^(-3/2) = 2.83, the 64-cell run takes twice the steps: 2.0), so there is no
+  truncation error of the comparison to converge. Only where the 32-cell remainder is
+  above rounding does the ratio grow: Q8 3.1 and Q16 6.2 at t = 2.95 in the inflection
+  deck. The even field itself agrees between the meshes: rms ratio 0.9999 to 1.0002 (Q4),
+  0.995 to 1.000 (Q8), 0.986 to 0.996 (Q16), each predicted by the reference with that
+  mesh's symbols.
+- The late remainder on 32 cells (Q8 0.2 to 0.3 per cent, Q16 4 to 7 per cent of the
+  inflection deck from t = 3) is not rounding (it does not fall at scale 2) and is smaller
+  on 64 cells at t = 2.95 (Q16 4.5e-3 against 2.8e-2). The candidate named in entry 1, the
+  second-order scalar sector entering through the Hessian's diagonal, fits its place (large
+  q h) and its sign of mesh dependence; no run here could have refuted it against another
+  truncation effect at the same wave vectors, so it stays a candidate [JUDGEMENT].
+- Second seed (entry 4): failed as written at the first dump, held from the second. Q4 d
+  2.6e-3 at t = 0.25 (rho 0.9999966), 8.7e-4 at 0.49, 1.7e-4 to 4.3e-4 after, ratio
+  0.99996 to 1.00001; Q8 from t = 1.23 d 8.2e-4 to 1.8e-2; Q16 5.6e-3 to 1.5e-2. The even
+  field of this draw is 3.7e-16 a mode at t = 0.25 against 1.4e-15 for the first seed, and
+  d times the field is 9.7e-19 against 8.7e-19: the same absolute difference, half the
+  rounding estimate. Not refuted (bound 5e-3). I had set the bound by the first seed's
+  relative numbers, which was the wrong scale: the rounding is absolute.
+
+What was not done is listed in the interface text, section 10. Disk written by this
+item: 2.8 GB under scratch/core/ (three run groups) and under 10 MB of analysis outputs;
+nothing deleted.
