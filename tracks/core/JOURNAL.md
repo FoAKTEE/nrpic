@@ -4544,3 +4544,29 @@ card, K3R and K3R2 lie on one another; D_s of card minus processor at 1e-9 (Q_1)
 everywhere, an order below 1e-8. By decision 0068 item 3 the release proceeds: clause K3c is
 recorded as failed as written and as failed under the first rule of 0067, restated, dated
 2026-12-02, as (i) to (iv), which hold.
+
+### Predictions R12m, KRm, Q12m, B12m (07:13Z), the release checks on the merged tree
+
+The merge b1947f42 of `origin/core/multi-field` (now f6f5ac11: 2bbc068b plus the dispatcher's
+registration of q0145, whose add/add conflict I resolved to core/nrpic's finished manifest) into
+core/nrpic: `git diff 1bf92df8 HEAD -- athenak python docs` is empty, `-- problems` holds the
+seven example decks and mode files the branch added after its source commit (three and four
+fields, one line of `mf_double_quadratic.athinput`), and `-- scripts` shows only
+`scripts/submit_chain.sh` and `scripts/tests/test_keep_rst.py` (KEEP_RST, 3b8c07ce, and its
+usage text, 1d8d8e41). The trees of `athenak/` (f526b49f), `python/`, `problems/`, `docs/` of
+the merge equal those of the trial merge fdbcaf36 from which the serial, MPI and threaded
+builds in `scratch/core/tmp/trial_v012/.work/` were compiled [VERIFIED by `git rev-parse
+<commit>:<path>` on both]; so those builds are builds of the merged tree and no rebuild is
+needed. The checks run registered from the merge commit:
+- **R12m** `analysis/release/regress_v04.py`, base `.work/build_cpu_v11/src/athena`, new the
+  serial build (36c641be), 4 cores: 75 of 75 items identical, as R12. Refuted by any
+  differing item.
+- **KRm** `scripts/tests/test_keep_rst.py --base 7a8da8c8a` and
+  `scripts/tests/test_submit_chain.py` on the merged tree's `scripts/submit_chain.sh` (which now
+  carries the usage lines): TEST PASS, 29 of 29 and 70 of 70, as KR. The usage text changed
+  between KR and KRm; A0 compares statuses, jobs, files, config.sh, events.log and --status
+  lines, not the usage text, so it holds. Refuted by any failed check.
+- **Q12m** `analysis/restart_finder/restart_test.py`, the serial build against release
+  core-v0.11, 1 core: ALL OK, as Q12. Refuted by a differing file or a missing record.
+- **B12m** `analysis/b55/mf_rerun_cmp.py`, the serial build against the branch's runs of T15 and
+  T16, 2 workers: 88 of 88 files identical, as B12. Refuted by any differing file.
