@@ -300,7 +300,7 @@ def cmd_pair(a):
         rec = dict(t=t, rms_zeta=rz, rms_even=float(np.sqrt(np.mean(ze ** 2))), rms_odd=float(np.sqrt(np.mean(zo ** 2))),
                    rms_estE1=float(np.sqrt(np.mean(estE1 ** 2))), rms_estE2=float(np.sqrt(np.mean(estE2 ** 2))),
                    mean_rho_kin=float(np.mean(kin)) / rho_b, mean_rho_grad=float(np.mean(grd)) / rho_b)
-        for nm, est in (("E1", estE1), ("E2", estE2)):
+        for nm, est in (("E1", estE1), ("E2", estE2), ("G", estE1 - estE2)):
             if np.any(est != 0):
                 rec[f"corr_{nm}"] = float(np.corrcoef(ze.ravel(), est.ravel())[0, 1])
                 rec[f"slope_{nm}"] = float(np.sum(ze * est) / np.sum(est * est))
@@ -317,7 +317,30 @@ def cmd_pair(a):
               f"corrE1 {rec.get('corr_E1', float('nan')):.3f} slopeE1 {rec.get('slope_E1', float('nan')):.3f} "
               f"corrE2 {rec.get('corr_E2', float('nan')):.3f} slopeE2 {rec.get('slope_E2', float('nan')):.3f} "
               + (f"scale2 res {rec['scale2_residual_over_even']:.2e} ratio {rec['even_ratio_2_over_1']:.4f}" if Dp2 else ""), flush=True)
+    # band-limited relation at the last dump (Fourier coefficients, |n| bands): separate-universe estimates apply to
+    # the long-wavelength part of the even field; E2 kinetic, G = E1 - E2 gradient part
+    bands = []
+    m = 15
+    r_ = np.arange(-m, m + 1)
+    g_ = np.stack(np.meshgrid(r_, r_, r_, indexing="ij"), -1).reshape(-1, 3)
+    n2_ = (g_ * g_).sum(1)
+    hemi = (g_[:, 0] > 0) | ((g_[:, 0] == 0) & (g_[:, 1] > 0)) | ((g_[:, 0] == 0) & (g_[:, 1] == 0) & (g_[:, 2] > 0))
+    nl = g_[hemi & (n2_ > 0)]
+    nn = np.sqrt((nl * nl).sum(1))
+    ce = R.coeffs(last[0], nl)
+    for nm, est in (("E1", last[3]), ("E2", last[4]), ("G", last[3] - last[4])):
+        cx = R.coeffs(est, nl)
+        for lo, hi in ((0, 4), (4, 8), (8, 16)):
+            sel = (nn > lo) & (nn <= hi)
+            x, y = cx[sel], ce[sel]
+            bands.append(dict(est=nm, band=[lo, hi], count=int(sel.sum()),
+                              corr=float(np.real(np.vdot(x, y)) / math.sqrt(np.real(np.vdot(x, x)) * np.real(np.vdot(y, y)))),
+                              slope=float(np.real(np.vdot(x, y)) / np.real(np.vdot(x, x)))))
+    for b in bands:
+        print(f"band {b['band']} {b['est']}: corr {b['corr']:+.3f} slope {b['slope']:+.3f} ({b['count']} modes)", flush=True)
     os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, f"pair_{a.label}_bands.json"), "w") as fp:
+        json.dump(bands, fp, indent=1)
     np.savez(os.path.join(a.out, f"pair_{a.label}_last.npz"), even=last[0], zeta=last[2], estE1=last[3], estE2=last[4],
              t=rows[-1]["t"], s=a.s)
     with open(os.path.join(a.out, f"pair_{a.label}.json"), "w") as fp:

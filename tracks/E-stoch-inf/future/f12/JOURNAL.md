@@ -153,3 +153,15 @@ part at scale s is zeta(s) - zeta(0) exactly (zeta(-s) = zeta(s) bitwise), so no
 (d) 64^3 at s2 = 100: even part within 20 per cent (rms) of 32^3's, cell-by-cell correlation above 0.9 (converged in
     the mesh); else stated as not converged.
 Decision 0069 applies to all of (a)-(d).
+
+Addendum to entry 4 (01:48 PST, before list C has started; it waits for free cores): I read the Z4c right-hand sides
+of the release (`athenak/src/z4c/z4c_calcrhs.cpp` L629-655; `use_z4c` true by default, `z4c.cpp` L171): d_t Khat =
+alpha (A.A + K^2/3) + 4 pi alpha (S + E) and d_t Theta = alpha Ht/2 - 8 pi alpha E (kappa1 = 0 in these decks), with
+K = Khat + 2 Theta driving chi. So d_t K = alpha [R + K^2 + 4 pi (S - 3E)] (Ht = R - A.A + 2K^2/3): for a massless
+spectator S - 3E = -2 |grad chi|^2 and its kinetic energy drops out of the local expansion. My mechanism (c) assumed
+the BSSN-like Raychaudhuri form (4 pi (E + S) = 8 pi Pi_chi^2), which this code does not use. Two hypotheses, fixed now:
+(c1) Z4c form: on the long-wavelength band (|n| <= 4 of the even field) the even part correlates POSITIVELY with the
+     gradient-energy estimate G = E1 - E2 (corr > +0.5), and weakly (|corr| < 0.3) with the kinetic one E2;
+(c2) Raychaudhuri form (my entry-4 (c)): corr with E2 below -0.5 on that band.
+The s2 = 100 pair decides between them (or refutes both). The analysis now also reports corr and slope against G
+and per |n| band. The entry-4 prediction (c) stays on record as written.
