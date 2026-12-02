@@ -1,0 +1,20 @@
+claim_id	stratum	label	verdict	note
+937	T	fulltext	right	2401.08530 L760, L766, L774-776 as worded
+942	T	fulltext	right	2610.32592 chap_SIbeyondGR L534, L565-568; reservation: the thesis drops the a^4 of L566 in L568, the claim quotes L568
+945	T	fulltext	right	2412.19731 results L176-195 (7 e-folds, all but the first bin), summary L9-12, numerical-methods L96
+950	T	fulltext	right	2201.10333 L1272, L1278, L1526; sigma = 1 at L1267/L1419, power law L1351
+951	T	fulltext	right	gr-qc/9302019 L429-437 verbatim (b = Euler-Mascheroni, 0.7296, 0.2704)
+952	T	background	right	2006.16182 L721, 2203.13852 L748
+956	S	fulltext	right	2107.12735 L793-801, L822-830 (every tableau entry), L845-855, L857
+958	K	fulltext	right_locator	text right; the prefactor 4 of P_h is at 2ndOrderGW_rev.tex L202-203 (eq P_h), not among its locators (L207-209 is the definition of I)
+960	K	fulltext	right	2109.01398 L722, L986, L1012, L1018, L1026
+967	E	fulltext	right	2405.10692 L745, L756-760
+940	R	fulltext	not_right	L570: in USR "perturbations in K decay as well", so the anisotropic part is not negligible; the claim says it does not decay. 256^3 and M_Pl = 100 are not at its locators (M_Pl = 100 in captions L440ff)
+981	R	fulltext	right	2606.07467 L64-66
+976	R	fulltext	right	astro-ph/0210603 L534-547, L1934-1954, L2005-2030, L2058-2071
+986	R	fulltext	right	2411.12465 L518
+949	R	fulltext	right	2604.03628 L648-656, L683-685, L711-713
+971	R	fulltext	right	1707.00537 L164, L574, L630, L784
+604	D	judgement	incomplete	2502.06783 L880 reduces to dk^(3/2) = (2 pi)^(3/2) L^(-3/2) ((2 pi)^3 in power, as worded), but the last printed line L881 reduces to (dk/sqrt(2 pi))^(3/2) = (2 pi)^(3/4) L^(-3/2); the two printed lines differ by (2 pi)^(3/4) and Track E's audit rests on L881
+824	D	refuted	right_as_record	its parenthesis (first line reduces to dk^(3/2)) is right; status refuted stands
+825	D	judgement	right	L^(-3/2) = (dk/2 pi)^(3/2), consistent with the unnormalised inverse transform reading

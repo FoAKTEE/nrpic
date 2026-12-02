@@ -344,3 +344,50 @@ kb-20261128-bd57a33 and QA, and wrote one note per citing owner. Checked by me f
 
 Verdict: claims5 accepted. Its notes are posted (six outbox files of 2026-11-28T02:58Z); OPEN.md
 O7 carries the census and what remains.
+
+## kb lead batch 56 (2026-12-02): packages tensor_sota and future_work; their claims 937-987
+
+Reviewed from the artefacts (plans, results, run outputs, sources at the lines), not from the
+packages' conclusions. Runs of this session: kb-20261202-054634-929d124 (R1), kb-20261202-054940-09a4e3e
+(R2), kb-20261202-054331-38b1109 (claim sample), kb-20261202-055029-7484dd1 (Track B answer),
+kb-20261202-054129-cde73e1 (ingest of the six sources), kb-20261202-053928-a33c161 (metadata).
+
+**tensor_sota (claims 937-953).** Confirmed: the reference script reruns to the bit (R1: 29 numbers of
+results.json with relative difference 0, modes.csv byte-identical); both figures read and they show what
+journal entry 2 states (P_T/(2H^2/pi^2) - 1 between -0.62 and -0.68 per cent, on the Stewart-Lyth
+correction to about 1.5e-4; r/(16 eps) - 1 about -1.7 per cent; tensor/scalar variance in K~_ij 482-529
+just below 6/eps1). Predictions L1a-L1d were written before the run (journal entry 1) and judged as
+written. Claims 937, 942, 945, 950, 951, 952 read at their lines: right as worded (942 with a
+reservation: the thesis loses the a^4 between L566 and L568). Not confirmed: nothing I read contradicts
+P1 (no published implementation of the tensor sources), but that is a negative over the papers read,
+labelled so. Request of the package for E (claim 943, normalisation and sign of the tensor draw) stands;
+Track E's G2T (signed 2026-12-01) fixed its own convention.
+
+**future_work (claims 954-987).** Confirmed: run R reruns to the bit (R2: 139 numbers equal, both CSV
+files identical); figure read (four panels as journal entry 3 says). The kernel check holds at the
+source: 1804.08577 L322 closed form, L327-328 resonance and cutoff, L349 0.8222. The SRK finding holds
+at the source and by my own expansion: with c1 = (1,0,0), beta1 = (1,0,0) and the printed
+beta2 = (1,-1,0) (L827) the noise part of a step for additive b(t) is b I1 + b'(h I1 + I10) + O(h^2),
+the exact integral is b I1 + b'(h I1 - I10) (I10 with E(I10 I1) = h^2/2, L846), so the printed sign
+loses the order for time-dependent b and (-1,1,0) restores it [JUDGEMENT by derivation, VERIFIED by
+run R]; E(I1^2) = h_n^2 at L845 against the sampling rule L853 is a misprint. Wrong and fixed here:
+SURVEY.md F9 said AthenaK holds the source over the stages; that holds only for `noise = power`,
+`mukhanov_sasaki` evaluates it at every stage (scalar_field_noise.cpp L66-68, L769-794; Track E's
+request item 6); corrected in SURVEY.md with a dated note. Open item R-A4 (factor 4-5 against the
+review's tails) settled below.
+
+**Claims check (decision 0049 item 6 practice; a reading by the lead, who wrote none of 937-987).**
+Seeded sample (run kb-20261202-054331-38b1109, seed 5620261202): strata fixed by id before reading
+(linear tensors 937, 942, 945, 950, 951, 952; induced-wave kernel 958, 960; printed SRK 956; STOLAS set-up
+967) and a seeded draw of six from the other fulltext claims (940, 981, 976, 986, 949, 971); 16 of the
+51. Ledger `tracks/kb/lead_b56/work/verdicts.tsv`. Result: 14/16 right as worded (87.5 %), 958 right
+with an incomplete locator (the prefactor 4 of P_h is at L202-203), 940 not right as worded (the USR
+clause misreads L570; two numbers not at its locators). Prediction S1 (13 or more of 15) holds.
+The draw recipe of arXiv:2502.06783 that Track E's audit rests on is in none of the 51; its claims
+604, 824, 825 were read at main_V2PRD.tex L876-884: L880 reduces to dk^(3/2) = (2 pi)^(3/2) L^(-3/2),
+L881 to (dk/sqrt(2 pi))^(3/2) = (2 pi)^(3/4) L^(-3/2); the two printed lines differ by (2 pi)^(3/4)
+and the audit's factor is that of L881. 604 is right for L880 only and needs a successor naming both
+lines; 824 (refuted) and 825 stand. Corrections not applied this session (the writer lock was held by
+the ingest for most of it): successors for 940 and 604 and a relocation of 958, listed in HANDOFF.
+
+**Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
