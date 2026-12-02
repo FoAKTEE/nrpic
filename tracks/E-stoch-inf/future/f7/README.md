@@ -48,6 +48,18 @@ and the TT gauge (geodesic slicing) is not mapped to a published convention (006
 Decision 0069 for R1: the map's part (0.01158) does not depend on the kick's second-order completion; the state's part
 (-0.000505, 4.5 per cent of zeta's) does, and its non-local shape is a statement about the first-order kick only.
 
+## F7-a as written, and the locators
+
+- F7-a (PLAN.md F7: "recovers f_NL of a local map ... for f_NL in {2.5, 10, 50} within 2 standard errors over 16 maps"):
+  HOLDS with mirrored pairs at all three amplitudes; with single (unpaired) maps it fails narrowly at 2.5 and 10 (-2.06,
+  -2.1 s.e.) because the 16 Gaussian maps shared by all amplitudes carry a -0.54 +- 0.27 null fluctuation; 64 null maps
+  give -0.30 +- 0.15 (-1.95 s.e.), and for a Gaussian field the estimator's mean is zero by symmetry.
+- Read at the lines by this package: 2604.00978v3 main.tex L728-762 (one-point f_NL, "diagnostic") and L1062-1090 (5/2
+  for modes exiting in USR); 1712.09998v2 nonattr7.tex L124-126, L224-225, L600-618, L680-697 (fetched with
+  nrpic-fetch-arxiv this session; kb-data/raw/arxiv/1712.09998/v2/src). NOT read at the lines by this package (taken from
+  the kb survey F7, its [VERIFIED] labels): Maldacena astro-ph/0210603v5 L534-547, L1934-1954, L2005-2071; 2412.19731v1
+  results.tex L364-367, L401, L409 and summary.tex L19-22; 2502.06783v3 L598.
+
 ## How to rerun
 
 From the worktree, with the track's venv (`harness/bin/nrpic-env create --no-kokkos` if `.venv` is missing):
