@@ -2062,3 +2062,39 @@ of the remnant on the matter slices is rough (FM panel (a)), more so on M/16 at 
 answer to the open question: not the finder; the mesh-B slice (rough at its cell scale, horizon still
 growing at t_H + 100). The roughness's source (2254 remnant particles, excision of matter on M/16,
 or Z4c noise at M/16) is not separated by these runs.
+
+## 2026-12-02T06:16Z  batch 56: G3A-56-s2 (q0134) closed and read: Q56S2 holds; F1 on mesh A for seeds 1 and 2
+
+q0134 (run C-20261201-222241-029f6b3) closed: 220 outputs checksummed, 2.5644 card-hours over four
+jobs. Reader g3a_read.py, run C-20261202-061538-07ab5bb, beside seed 1 (G3A-56) and the control
+G3A-C; fig_g3a.png looked at (seed 2 follows seed 1: a dip of the central lapse to -0.013 near
+170 M, a rise to +0.023 at 490 M and back to +0.013 at 590 M; lapse minimum never below 0.628).
+- Q56S2 HOLDS: no found search in 300 (every one "mean radius negative"), no marker crossing
+  (alpha_min >= 0.628), 20 M block means of alpha_c - alpha_c(0) in [-0.0127, +0.0227], inside the
+  predicted [-0.02, +0.03]; nothing excised.
+F1 on mesh A: seeds 1 and 2 both give 0.56 stable and 0.60 collapsed. Seed 3 of 0.60 waits (q0135);
+seed 3 of 0.56 is not queued (chain limit). Mesh B: G3M16-56 (q0132) is still running; its status
+file shows a found horizon from 268 M (seen for the chain-limit statement, not read with the reader;
+judged at its close). Prediction Q56B (stable to 800 M on B) is therefore expected to fail; if it
+does, F1 fails on mesh B as written.
+
+## 2026-12-02T06:16Z  session C-sidm lead (batch 56)  commits 31643bd3a..(this entry's commit)  runs C-20261202-054027-d9e087b, -054413-f023ac3, -054425-1e35f25, -054541-6b417a8, -055316-dc12714, -055700-272d9c8, -055741-b74fee2, -061318-0c96000, -061412-8e5f5ae, -061538-07ab5bb (closed: C-20261129-104548-586c485, C-20261201-214830-32ec9c4, C-20261201-222241-029f6b3)
+
+- did: merged main (0059-0066); closed q0123 (G3M4-60), q0133 (G3A-60-s2), q0134 (G3A-56-s2) and read
+  them; tests FM (round-sphere scans, ADM in shells on B) and FV (finder on Track D's vacuum
+  horizons at M/16 and M/8) with predictions first; mesh-C offline scans; DISK.md with a registered
+  disk reading; stage/G3/OPEN.md (lacks with card-hours); acks 5; outbox to core and orch.
+- found: M/4 does not collapse the 0.60 member (no horizon, no trapped sphere in 600 M); seed 2 on
+  mesh A repeats seed 1's fates (0.56 stable, 0.60 collapsed; horizon 1.0004 on the in-run lmax-32
+  grid); the 0.036 by which mesh B reads below A is in the B slice (round-sphere zero equal to the
+  flow's surface on both meshes; B's expansion field rough at its cell scale; B's horizon still
+  growing), not in the finder, which converges on a vacuum M/16 horizon in 108 iterations.
+- changed my mind about: the finder as the likely culprit on mesh B; M/4 as a usable third mesh.
+- failed predictions: M4.1 (mesh C collapses), M4.2 (nothing to read), FM.1 (band missed by 1.2e-3;
+  its conclusion holds), FM.2 (areas differ by up to 0.79 per cent, not 0.5); Q56B expected to fail
+  (q0132 not yet closed). Failed runs: C-20261202-054027-d9e087b's five scan cases refused at
+  start-up (flow_iterations below polish_iterations; my error), repeated as C-20261202-055316-dc12714.
+- open: q0132 (running, segment 7 pending, job 6053) and q0135 (waiting); F1 on mesh B; K1b failed
+  as written; the review's decision on the bracket per mesh.
+- card-hours: none started in this session; closed this session 5.33 (0.94 + 1.83 + 2.56); G3 used
+  19.48 of 80, reserved 9.83.
