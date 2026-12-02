@@ -1,4 +1,6 @@
-HELD FOR RULING: CARD CHECK CLAUSE K3c FAILED AS WRITTEN (q0145, run core-20261202-042915-2bbc068, job 6045 COMPLETED; per-shell Q error card minus processor at t = 1.5217 at most 2.66e-4 (Q_1) and 6.84e-5 (Q_2) against the bound 1e-6, 116 and 88 of 214 shells over the bound, from |n| = 9.54 and 10.82 (|n| <= 6 agree to 6e-9; breakdown core-20261202-060947-86b5e38); fields 4.3e-9 and 1.0e-9 of rms (held); K1c 7.7e-15, K1r 2.5e-14, K2 1.9e-6 relative, K4c held; readings core-20261202-053818-e501fe0, core-20261202-060615-d1f48d2; candidate core-v0.12 = branch core/multi-field 2bbc068b, source 1bf92df8, not merged)
+HELD FOR RULING: CARD CHECK CLAUSE K3c FAILED AS WRITTEN, AND THE DECIDING TEST OF DECISION 0067 ITEM 2 GIVES (b) (rounding run K3R core-20261202-061856-69947f5, step x (1 + 1e-12), judged by core-20261202-064220-2d87ae6: rule [1] fails, the two processor runs differ by less than one third of card minus processor at 27 of the 116 Q_1 shells and 16 of the 88 Q_2 shells over 1e-6 (smallest ratios 0.0017 and 0.0071, median ratios 0.98 and 1.15); rule [2] holds, per-mode shell difference card minus processor at most 2.45e-9 and 6.9e-10 of the rms over all shells against 1e-8; per-shell Q error card minus processor 2.66e-4 (Q_1) and 6.84e-5 (Q_2) at most, K3R minus processor 8.6e-4 and 8.6e-5; fields K3R minus processor 5.10e-9 and 1.12e-9 of rms, card minus processor 4.27e-9 and 1.00e-9; candidate core-v0.12 = branch core/multi-field 2bbc068b, source 1bf92df8, not merged)
+
+Earlier first line (batch 55, 2026-12-02T06:12Z): HELD FOR RULING: CARD CHECK CLAUSE K3c FAILED AS WRITTEN (q0145, run core-20261202-042915-2bbc068, job 6045 COMPLETED; per-shell Q error card minus processor at t = 1.5217 at most 2.66e-4 (Q_1) and 6.84e-5 (Q_2) against the bound 1e-6, 116 and 88 of 214 shells over the bound, from |n| = 9.54 and 10.82 (|n| <= 6 agree to 6e-9; breakdown core-20261202-060947-86b5e38); fields 4.3e-9 and 1.0e-9 of rms (held); K1c 7.7e-15, K1r 2.5e-14, K2 1.9e-6 relative, K4c held; readings core-20261202-053818-e501fe0, core-20261202-060615-d1f48d2; candidate core-v0.12 = branch core/multi-field 2bbc068b, source 1bf92df8, not merged)
 
 Earlier first line (batch 52): NOT RELEASED: CARD CHECK MISSING (q0145 has not run; candidate core-v0.12 = branch core/multi-field 2bbc068b on top of core-v0.11)
 
@@ -55,6 +57,42 @@ fields, a run of four rolling fields, an MPI build, Track E's M4 and M8 as E wro
 | The branch's battery T1 to T17 on its own processor build of the same source | core-20261201-174305-7cadfe5, core-20261201-175558-5d06426, readings -175955-df49c9e, -180603-fbefb2a, and the runs of entries 11 to 15 | entry 8 of the branch journal: T1, T2, T3, T5, T7, T8, T10, T11 held; T4, T6, T9 held in part with the failed wordings and their discriminating runs on record; T12 three of four stops as predicted; T15, T16 held, T17 stops as written |
 | Track E's independent check (own derivation of the linearised constraints, own decks, direct test of the noise correlation with a negative control) | `tracks/E-stoch-inf/future/mf_check/CHECK.md` on track/E-stoch-inf (14e7ed1d) | "blocking for a release: none" (section 3); decision 0063 item 4: no third reader needed |
 | MPI smoke test | none | NOT DONE: no MPI build of the branch; several fields stop on several ranks by design |
+
+## The deciding test of decision 0067 item 2 (batch 57, 2026-12-02): outcome (b), the release stays held
+
+Decision 0067 item 2 fixed, before the run, the test and the rule: one processor run of the
+card case changed only at rounding, compared per shell with K3P2; (a) if [1] in every shell
+where card and processor differ by more than 1e-6 the two processor runs differ by at least
+one third of that difference, and [2] the card/processor difference per shell is below 1e-8 of
+the rms of the field over all shells, the clause is recorded as failed as written, restated,
+and the release proceeds; (b) otherwise the release stays held and "the difference is a defect
+to be found before any card run with several fields is used". Quantities and reading of [2]
+fixed in prediction K3R (`JOURNAL.md`, batch 57, 06:18Z) before the run.
+
+| Item | Run | Number | Rule |
+|---|---|---|---|
+| K3R: K3P2's command with `time/cfl_number=0.25000000000025` (branch processor build, 1 core, 1353 s) | core-20261202-061856-69947f5 | exit 0; second dump at t = 1.5217089415841 (card and K3P2 1.5217089415826) | - |
+| Fields at t = 1.5217, std(X - K3P2)/std(K3P2), phi_1 and phi_2 | core-20261202-064220-2d87ae6 | card 4.27e-9, 1.00e-9; K3R 5.10e-9, 1.12e-9; card - K3R 5.11e-9, 1.12e-9 | - |
+| [1] dR = \|e_K3R - e_K3P2\| >= dC/3 at every shell with dC = \|e_card - e_K3P2\| > 1e-6 | same | Q_1: fails at 27 of 116 shells (\|n\| 10.4 to 15.8; smallest ratio 0.0017, median 0.98); Q_2: fails at 16 of 88 (smallest 0.0071, median 1.15) | **fails** |
+| [2] D_s = shell rms (per mode) of Q_card - Q_K3P2 over the rms (per mode) of Q_K3P2 over all 214 shells, below 1e-8 at every shell | same | at most 2.45e-9 (Q_1) and 6.9e-10 (Q_2); the pair's own D_s at most 3.0e-9 and 8.3e-10 | holds |
+| Per-shell Q error differences at the top shells | same | card - K3P2 at most 2.66e-4, 6.84e-5; K3R - K3P2 8.6e-4, 8.6e-5; card - K3R 5.9e-4, 1.0e-4 | - |
+| Not part of the rule: the three differences over the over-bound shells | core-20261202-064338-5c239fd | medians 1.55e-5, 1.47e-5, 1.61e-5 (Q_1) and 7.1e-6, 7.5e-6, 6.4e-6 (Q_2); KS test log dC against log dR p = 0.46, 0.50 | - |
+
+Outcome by the rule as written: **(b)**. Clause K3c is not restated; the release stays HELD
+FOR RULING; nothing of "After the ruling" below was done (no merge of `core/multi-field`, no
+`scratch/core/exe/core_nrpic_v12/`, no changelog section, no interface texts). Figures
+`fig_k3r.png` (the three differences against \|n\|, the ratio, D_s) and `fig_k3r_stats.png`
+looked at. My point prediction (a) failed (`JOURNAL.md`, outcome K3R).
+
+What the numbers show beyond the rule [JUDGEMENT; for the next ruling, not a reason to
+proceed]: the processor build's own response to a 1e-12 change of its step is as large as
+the card/processor difference, in the fields, per mode and per shell, and the per-shell
+differences of the three pairs have one distribution (KS p about 0.5); rule [1] compares, shell
+by shell, two random quantities of equal size and fails where one of them happens to be small
+(0.17 to 0.23 of the shells). A rule that would separate a card defect from rounding with
+these data compares distributions (for example the median of dC over the processor pair's, or
+a KS test), or takes several processor rounding realisations and asks dC to lie inside their
+spread shell by shell. That choice is the orchestrator's.
 
 ## Card check (q0145): judged in batch 55, clause K3c failed as written: HELD FOR RULING
 
