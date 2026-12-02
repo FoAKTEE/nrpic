@@ -208,3 +208,32 @@ unchanged, members replaced), before it runs [JUDGEMENT]:
   a <= 66 (seed 1: 0.022 at a = 66), so the reference's mesh term of seed 1 at a = 66 is not
   generic [JUDGEMENT].
 - Figure own_wave.png of the run looked at (below, in the review file).
+
+## 2026-12-02 02:29 PST: outcomes of L1, L4, M64a (read_step2.py, B-20261202-101317-da7f190; runs closed first: L1 0.768, L4 0.206, M64a 0.038 card-h) and the error budget (B-20261202-102725-67ee797)
+
+R5 was written into the scope (A13) at 01:39, before this reading. Figures step2.png and
+budget.png looked at.
+- L1-a HOLDS: last dump a = 143.0, no guard file. L1-b HOLDS: R_l(8 ppc) - R_l(1 ppc) at most 4.5e-6
+  in size at a = 16-132 (R_l = 0.979, 0.968, 0.982, 0.999, 0.998, 1.000, 1.000 in both). L1-c HOLDS:
+  Mr(a = 132) = 0.054 (0.04-0.10). So L2 (failed, not refuted) does not depend on the sampling.
+- L4-a HOLDS: last dump a = 143.0, no guard. L4-b REFUTED at a = 16, failed as written: the slicing
+  difference R_rel(volume) - R_rel(conformal) = +0.044, -0.014, +0.001, +0.006, +0.011 at a = 16, 25,
+  32, 49, 66; bound 0.015 everywhere, refutation above 0.04 at any epoch; 0.044 at a = 16 is outside
+  both pictures I wrote (coordinate-time bracket 0.026 there). Cause not named; no run of this
+  session could have failed on a cause. At a = 4 the difference is -0.263 (outside the read range).
+  A5's slicing criterion (difference below |Delta R|/3) FAILS at a = 16, 25, 49, 66 and holds at 32:
+  my expectation that it fails at a = 16-32 at least once HOLDS. Consequence by the scope: no claim
+  is made (A12), and the slicing term enters the bound; at a = 16 it is the largest term (0.044).
+- M64-a HOLDS (t = 21.916, no guard). M64-b HOLDS: h_B(64^3, 8 ppc)/h_B(128^3, 1 ppc) at 0.014 =
+  1.000 at a <= 32, 0.987 (49), 0.967 (64), 1.000 (100), 0.963 (132): inside 0.90-1.10.
+- Error budget (budget.json; terms measured today, quadrature): e = 0.044, 0.021, 0.034, 0.009, 0.046
+  at a = 16, 25, 32, 49, 66 against |Delta R| (ng 128, seed 1, 1 ppc) = 0.004, 0.017, 0.026, 0.009,
+  0.023: |Delta R| <= e at every epoch (at a = 49 equal within rounding). Largest terms: slicing
+  (0.044 at a = 16), the 0.014 half of the mesh change (0.033 at 32, 0.038 at 66), the reference's
+  analysis mesh (0.022 at 66, seed 1). With the Newtonian seed scatter added as an indicative term,
+  0.058, 0.021, 0.036, 0.019, 0.053. Missing: e_seed on Delta R (q0158), e_M(0.028) (q0158), e_N at
+  0.028 (q0157), the Newtonian particle-mesh term (processors).
+- Defect of my wave_seed.py figure: own_wave.py draws seed-1 overlays (the lead's RK4 squares, the
+  GR crosses, Delta R = GR - lin64) into the seed-2 figure; only its own curves, the colored
+  differences of panel 2 and the jackknife are seed-2 values. The JSON numbers used above are not
+  affected. Fix (an option to drop the overlays) next session.
