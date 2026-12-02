@@ -293,13 +293,14 @@ shell power as `sf_tensor.tt_power`), `compare` (rho, ratio, d of section 7),
 `model_from_deck`, `Reference` (`run`, `snapshot`, `mesh_fields`, `leak`; `split = True`
 keeps one response per term of (2.8)), `read_pair`, `tensor_of`, `pair_tt`,
 `poisson_terms`, `de_sitter_response`. Unit tests `analysis/tt_second_order/t_unit.py`,
-run core-20261202-130602-d1524c6, 30 checks, all held (`fig_tt2_unit.png`):
+run core-20261202-130602-d1524c6, repeated on the final module with the tensor sector
+(core-20261202-135358-fdb514b), 30 checks, all held (`fig_tt2_unit.png`):
 
 | Test | Closed form | Result |
 |---|---|---|
 | U1 projector | idempotent, trace-free, transverse to the first difference, P[delta f] = 0, P[D_i V_j + D_j V_i] = 0, shell power equal to `sf_tensor.tt_power` | 8e-16, 3e-16, 8e-16, 7e-18, 2e-18, 0 |
 | U2 sign pair | section 4 | planted field within 4.2e-7, leak within 4.4e-11, even At exactly zero |
-| U3 one pair of plane waves of a frozen field on de Sitter space | X = (s0/q^2)[1 + (cos(q eta0) u2(eta) - sin(q eta0) u1(eta))/(q eta0)], u1 = cos q eta + q eta sin q eta, u2 = sin q eta - q eta cos q eta, s0 = 16 pi P[k1 k2] amplitudes, at q = k1 + k2 and k1 - k2 | 4.6e-8 at step 0.01 to t = 3; 16.9 times that at step 0.02 |
+| U3 one pair of plane waves of a frozen field on de Sitter space | X = (s0/q^2)[1 + (cos(q eta0) u2(eta) - sin(q eta0) u1(eta))/(q eta0)], u1 = cos q eta + q eta sin q eta, u2 = sin q eta - q eta cos q eta, s0 = 16 pi times the TT part of -+(1/2) A1 A2 (k1 k2 + k2 k1), at q = k1 + k2 and k1 - k2 | 4.6e-8 at step 0.01 to t = 3; 16.9 times that at step 0.02 |
 | U4 formula (2.8) against the port | section 2 | 1.08e-7, ratio 16.00; odd part 7.5e-7 |
 | U5 leak symbol | zero on an axis and a body diagonal; face diagonal 1.3e-3; 32 over 64 cells | 0, 4e-17, 1.3e-3, 55.8 |
 | U6, U7 gauge map | section 5 | 1.1e-15; 5.6e-7 with ratio 4.000 |
@@ -317,8 +318,8 @@ core-20261202-135213-51a76ea (0.2 GB). Lean dumps (`dump_vars`: phi Pi chi K, gt
 At_ij) every
 five steps of the 32-cell mesh, so both meshes dump at t_k = 0.245437 k. Disk: 0.9 GB (32
 cells), 1.7 GB (64 cells), 0.2 GB (the second seed, run core-20261202-133553-c6c7361).
-Predictions T1 to T8: journal entry 2, committed before the
-runs (0e785ce27).
+Predictions T1 to T8: journal entry 2, committed before the runs (0e785ce27); the second
+seed: entry 4; T9: entry 6, before the tensor sector of the reference was written.
 
 Measures per dump and set Q of wave vectors q of the mesh, c the TT coefficients (two
 polarisations) of the even part of gt, p the reference's: rho = Re sum conj(p) c/sqrt(sum
@@ -328,7 +329,7 @@ where the measured rms coefficient exceeds 30 times the rounding estimate 3e-16/
 
 | Test | Prediction (entry 2) | Outcome (run of the analysis) | Verdict |
 |---|---|---|---|
-| T1 first order, odd parts per mode | d <= 5e-3 for 0.2 <= t <= 3, both meshes and decks | 32 cells, largest d: phi 3.7e-7, Pi 2.1e-6, chi 1.3e-5, K 9.5e-6, gt 8.7e-6, At 5.5e-6 (US32 core-20261202-130624-f1744e3, SR32 -130918-a4d4476); 64 cells: phi 2.3e-8, Pi 1.2e-7, chi 7.5e-7, K 4.6e-7, gt 1.5e-7, At 3.2e-7 from t = 0.49 (gt 5.2e-7 at the first dump; US64 core-20261202-133502-3edf3b6, SR64 -133505-8ecb798): 16 times below 32 cells, the fourth-order difference between the lockstep background and the mesh's own | held |
+| T1 first order, odd parts per mode | d <= 5e-3 for 0.2 <= t <= 3, both meshes and decks | 32 cells, largest d: phi 3.7e-7, Pi 2.1e-6, chi 1.3e-5, K 9.5e-6, gt 8.7e-6, At 5.5e-6 (US32 core-20261202-130624-f1744e3, SR32 -130918-a4d4476); 64 cells: phi 2.3e-8, Pi 1.2e-7, chi 7.5e-7, K 4.6e-7, gt 1.5e-7, At 3.2e-7 from t = 0.49 (gt 5.2e-7 at the first dump; US64 core-20261202-133502-3edf3b6, SR64 -133505-8ecb798): 16 times below 32 cells ([JUDGEMENT] the fourth-order difference between the lockstep background and the mesh's own; not separated by a run) | held |
 | T2 the leak (odd TT part) | rho >= 0.99, ratio in [0.9, 1.1] for 0.5 <= t <= 3; rms falls by more than 16 from 32 to 64 cells | 32 cells: rho 0.9960 (SR32) and 0.9972 (US32) at t = 0.49, where the leak is 1.1e-17 to 1.3e-17 a mode, >= 0.9998 from t = 0.98; ratio 0.9968 to 1.0000; 64 cells: from t = 0.98 the leak is 51 to 59 times smaller than on 32 cells (core-20261202-134854-35d0a90; U5: 56 at a fixed wave vector); there it is 6e-18 a mode at t = 1.23, ten times the rounding estimate, with rho 0.983 and 0.989, then 0.9987 (t = 1.47), 0.9999, 1.0000 from t = 1.96, ratio 0.9998 to 1.0017; before t = 1.2 it is not measurable (rho -0.13 to 0.85) | held on 32 cells and for the mesh clause; FAILED AS WRITTEN on 64 cells before t = 1.47, where the leak is within ten times the rounding estimate |
 | T3 even TT part, 32 cells | Q4 rho >= 0.98, ratio in [0.95, 1.05]; Q8 rho >= 0.9, ratio in [0.8, 1.25]; Q16 nothing claimed | Q4, every dump from t = 0.25 to the end: rho >= 0.9999998, ratio 0.99999 to 1.00005, d 6.4e-5 to 6.2e-4; Q8 from t = 1.23: rho >= 0.99985, ratio 0.9996 to 1.0004, d 7.8e-4 to 1.7e-2; Q16 from t = 2.21: rho >= 0.9977, ratio 0.9999 to 1.0043, d 5.6e-3 to 6.7e-2 (same runs) | held; Q16 follows to 1 to 7 per cent |
 | T3 even TT part, 64 cells | Q4 rho >= 0.99, ratio in [0.97, 1.03]; Q8 rho >= 0.98, ratio in [0.95, 1.05]; Q16 rho >= 0.9 | Q4, every dump of 0.49 <= t <= 2.95: rho 1.0000000, ratio 1.00000, d 3.3e-5 to 1.4e-4; Q8 from t = 1.23: rho >= 0.99996, ratio 0.9998 to 1.0000, d 3.9e-4 to 8.5e-3; Q16 from t = 1.96: rho >= 0.9996, ratio 1.0000 to 1.0002, d 2.7e-3 to 2.8e-2 (US64 core-20261202-133502-3edf3b6, SR64 -133505-8ecb798) | held |
@@ -340,13 +341,12 @@ where the measured rms coefficient exceeds 30 times the rounding estimate 3e-16/
 | step (no run read) | | reference at the code's step against half the step, inflection deck, 32 cells: d of X on Q4 1.0e-4 (t = 0.25) to 8.1e-6 (t = 2.95), Q8 5.9e-4 to 6.3e-5, Q16 1.9e-3 to 1.5e-4 (core-20261202-131104-c1295d9) | the run's time truncation is inside the reference |
 | T7 inflection deck, the end | Delta_tt on shells \|n\|^2 <= 16 between 0.1 and 100 times (H*/(2 pi Mpl))^4 = 4.93e-24; reference within d <= 0.1 on Q4 | t = 10.308 (a = 1.95e4, eps1 = 1.0e-12): d = 1.6e-4 (Q4), 2.7e-3 (Q8), 6.7e-2 (Q16); Delta_tt = 1.78e-25 to 2.14e-24, that is 0.036 to 0.43 of 4.93e-24; run over reference per shell 0.9996 to 1.0004 (core-20261202-130624-f1744e3) | reference held; the bracket FAILED AS WRITTEN on ten of fourteen shells (below 0.1) |
 | T8 gauge terms over X | 1e-3 to 1e-1 for 1 <= t <= 3 on Q4; refuted above 1 | Q4: 0.77 (t = 0.25), 0.41, 0.088 (0.98), 0.055, 0.034, 0.029 from t = 2.9 to the end (US32); 0.75 to 0.026 (SR32); Q8: 12.6 (0.98), 1.5 (1.47), 0.32, 0.13 from t = 2.9 (US32); 6.1 to 0.061 (SR32). X(Poisson) of the reference against the one built from the dumps: d <= 4.2e-4 on Q4 | held on Q4 as written; on Q8 the terms exceed the field while its modes enter |
-
 | T9 both sectors (entry 6) | odd TT part (the tensor field): rho >= 0.99999, ratio within 1e-4, d <= 1e-3; even TT part on Q4 from t = 0.49: rho >= 0.9999, ratio within 1e-3, d <= 1e-2; Q8 d <= 5e-2; matter term alone: d > 0.1 on Q4 at t >= 1; refuted at d > 0.1 on Q4 for t >= 1 | UT32, 24 dumps, 0.25 <= t <= 5.89 (core-20261202-135726-db2e562): odd TT rho 1.00000000, ratio 0.9999997 to 1.0000000, d 1.6e-7 to 3.5e-7 (4.5e-8 to 7.2e-8 a mode); odd phi 8.0e-7, chi 1.3e-5, K 2.3e-5; even TT, Q4 every dump: rho 1.0000000, ratio 1.00000 to 1.00001, d 1.8e-5 to 8.4e-5; Q8 from t = 0.74: rho >= 0.99997, d 9.1e-5 to 7.3e-3; Q16 from t = 1.47: d 6.7e-4 to 1.7e-2; matter term alone d = 2.7 to 5.7 (Q4), 8.9 to 94 (Q8); matter term dropped d = 0.18 to 0.37 (Q4), 0.013 to 0.11 (Q8); gauge terms over X on Q4 6.4 (t = 0.25) to 0.31 (end), X(Poisson) d <= 3.7e-5; Delta_tt at t = 5.89 on \|n\|^2 <= 16: 2.4e-24 to 1.27e-23 (scalar-only at the same time: 1.2e-24 and 2.1e-24 on the shells 1 and 2 against 2.4e-24 and 1.02e-23), run over reference per shell 0.99998 to 1.00002 | held |
 
 Readings, in the derivation's terms:
 - The even TT field is, to 94 to 98 per cent, the response to 16 pi a^-2 TT[D_i f D_j f];
-  the geometric terms of (2.8) are needed for the rest and are verified at the level of
-  1e-3 of themselves.
+  the geometric terms of (2.8) are needed for the rest and, with the scalar sector alone,
+  are verified to between 0.2 and 1.3 per cent of themselves (limited by rounding).
 - With the tensor sources the order of the terms turns over: the first-order tensor
   field is 4.5e-8 to 7.2e-8 a mode, and the response to the matter term is 0.18 to 0.37
   of the response to the other terms ("ricci", "extrinsic", "chi": tensor x tensor and
@@ -467,7 +467,7 @@ scouting --gate G2 --purpose ... --cores N -- <command>`, the output directory a
         SR64=OUT9/sr64.json US32x2=OUT6/us32x2.json SR32seed2=OUT12/sr32_seed2.json
 
 A second agent should start from the JSON files of the runs named in section 7 and from
-the dumps of the two run groups, not from this text's conclusions; the reader and the
+the dumps of the run groups named there, not from this text's conclusions; the reader and the
 reference can be replaced independently (the reference needs only the deck, the mode file
 and the seed).
 

@@ -316,6 +316,22 @@ def model_from_deck(deck, mode_file=None, tensor_mode_file=None):
         if float(d("z4c", k, "0")) != 0.0:
             raise ValueError(f"<z4c> {k} must be zero (geodesic slicing, zero shift, no "
                              "damping, no dissipation)")
+    # everything else the reference does not model is refused
+    for b, k, allowed in (("scalar_field", "noise", ("mukhanov_sasaki",)),
+                          ("scalar_field", "noise_mode_eq", (None, "shells")),
+                          ("scalar_field", "noise_background_eq", (None, "constraint")),
+                          ("scalar_field", "nfields", (None, "1")),
+                          ("scalar_field", "noise_kick_pi", (None, "true")),
+                          ("scalar_field", "noise_kick_k", (None, "true")),
+                          ("scalar_field", "noise_kick_a", (None, "true")),
+                          ("scalar_field", "couple", (None, "true")),
+                          ("problem", "id", ("stochastic",)),
+                          ("problem", "slice_k2", (None, "stencil")),
+                          ("problem", "slice_delta_pi", (None, "corrected"))):
+        if d(b, k) not in allowed:
+            raise ValueError(f"<{b}> {k} = {d(b, k)}: not a case of the reference")
+    if float(d("scalar_field", "diss", "0")) != 0.0:
+        raise ValueError("<scalar_field> diss must be zero")
     mf = mode_file or d("scalar_field", "noise_mode_file")
     rows = np.atleast_2d(np.loadtxt(mf))
     tensor = None
