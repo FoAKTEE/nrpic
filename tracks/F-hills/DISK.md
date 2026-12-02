@@ -72,3 +72,27 @@ set only where named; a branch at another time would need a file that a thinning
 - New card runs of this owner write restart files every 5 M or more and keep the 1.5-M cadence only
   where a branch time is planned (q0129 writes every 1.5 M, about 4 GB each, as entered on
   2026-12-01 05:28 PST before decision 0063 item 5).
+
+## Batch 61 update (2026-12-02 02:46 PST; reading F-20261202-104553-6ac4f68, the same script, figure looked at)
+
+Nothing deleted. Units as above (du MiB; GiB = 2^30 B).
+
+| | batch 56 | batch 61 |
+|---|---:|---:|
+| all of `scratch/F-hills/` | 2475 GiB | 2538 GiB (2598782 MiB) |
+| restart files, all runs | 2304 GiB | 2366 GiB (2540478531190 B) |
+| intermediate restart files of ENDED chains (thinnable to first, last, named) | 1951 GiB | 1950 GiB (2094251568928 B); same runs and same names to keep as the tables above |
+| q0129 (F-20261201-132855-a0e2e04, still running, 125 -> 140 M) | 242.5 GiB, 64 files | 305 GiB (312263 MiB), 80 files; at its end about 330 GiB, about 90 files |
+
+When q0129 ends, a thinning to its first, last and named files would keep: hills.00006 of its parent R12
+(F-20261121-153707-1eaa5d4, the resume point, in R12's own `rst/`), q0129's first and last files, and
+none in between (no reading of this owner names one; P46 and D56 read trackers and finder rows only).
+That would free about 320 GiB; it is the user's decision (decision 0064 item 7).
+
+New chains of batch 61 (retention set at entry, decision 0067/0068/0070):
+| entry | run | restart files kept | disk at the end |
+|---|---|---|---|
+| q0162 F-m24r12-to30 (bin_m24r12, 0-30 M) | registered at dispatch | newest 3 + hills.00000.rst (t = 0) | below 0.03 TB (4.8-5.6 GB per file, P61-4) |
+| bin_m16r12 (0-30 M), enters when q0129 ends | - | newest 3 + hills.00000.rst | below 0.02 TB (4.1-4.5 GB per file) |
+Both far below the 0.3-TB limit for a new chain (batch 61 rule). Without retention the m/24 member
+would hold about 15 files (0.08 TB).
