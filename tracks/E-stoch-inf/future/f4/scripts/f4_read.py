@@ -34,6 +34,15 @@ GP = (("gxx", 0, 0, 1.0), ("gyy", 1, 1, 1.0), ("gzz", 2, 2, 1.0),
       ("gxy", 0, 1, 2.0), ("gxz", 0, 2, 2.0), ("gyz", 1, 2, 2.0))
 
 
+
+def run_dir(runs, name):
+    """The directory <run>/<name> among the comma-separated run directories."""
+    for r in runs.split(","):
+        d = os.path.join(r, name)
+        if os.path.isdir(d):
+            return d
+    raise FileNotFoundError(name)
+
 def read_modes(path):
     hdr = {}
     with open(path) as fp:
@@ -127,7 +136,7 @@ def main():
     res = {}
     for name in names:
         case = json.load(open(os.path.join(a.inputs, decks.get(name, name) + ".json")))
-        dumps, con = read_run(os.path.join(a.run, name), case, case["seed"])
+        dumps, con = read_run(run_dir(a.run, name), case, case["seed"])
         if not dumps:
             res[name] = dict(error="no dumps")
             continue

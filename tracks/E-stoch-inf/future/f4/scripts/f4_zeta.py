@@ -84,6 +84,15 @@ class TablePot:
         return L0, L1, L2
 
 
+
+def run_dir(runs, name):
+    """The directory <run>/<name> among the comma-separated run directories."""
+    for r in runs.split(","):
+        d = os.path.join(r, name)
+        if os.path.isdir(d):
+            return d
+    raise FileNotFoundError(name)
+
 def zeta_map(dump, pot, phi_e, h=0.01):
     d = sf.read_dump(dump)
     f = d["fields"]
@@ -115,7 +124,7 @@ def main():
         hs = case["h_star"]
         chk = max(abs(float(pot.dV(np.float64(p/F.SQ8PI)))/(ref.dv(p)/(F.SQ8PI*hs*hs)) - 1)
                   for p in (-0.0187, -1e-4, 0.0, 2e-4, 0.0193))
-        dumps = sorted(glob.glob(os.path.join(a.run, name, "f4.sf.*.dump")))
+        dumps = sorted(glob.glob(os.path.join(run_dir(a.run, name), "f4.sf.*.dump")))
         last = dumps[-1]
         zeta, f, t = zeta_map(last, pot, phi_e, a.h)
         # realisation's own linear sigma and R^NR sigma at the same dump
