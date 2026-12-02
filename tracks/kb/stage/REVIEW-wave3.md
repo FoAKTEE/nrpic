@@ -503,3 +503,33 @@ a slip: it rests on the quadrature at one width (Delta = 1.5) and on L522-541 of
 the peak location was not computed (f4 reports the amplitude shift only).
 
 **Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
+
+## Batch 67 (2026-12-02, kb lead): no helper package; decision 0077 item 1(i) and Track E's f12 request 6
+
+No helper package ran in this batch. The lead's own work (tracks/kb/lead_b67/) for a second reader:
+the fetch record (JOURNAL b67-1, b67-3: four calls, one id each, all stored, no marker), the band
+check script band_check.py and its run kb-20261202-181259-56bceba (figure fig_band.png, read), the
+ingest run kb-20261202-181708-9e6173d (ok 4 of 4), the claims apply run kb-20261202-181934-7ff60d8
+(claims 1023-1026, 15/15 locator rows resolved, others unchanged), the QA and snapshot run of this
+session, TRACK_E_ANSWERS.md, F12_ANSWERS.md and the posts to E-stoch-inf and orch.
+
+**What the session found that changes another owner's text.** (1) The id in Track E's SPEC and
+request was wrong: 2506.11797 is the InflationEasy code paper; "USR on the lattice II" is 2506.11795,
+and it and paper I (2410.23942) were already in the store, so SPEC section 1's "neither is in the
+corpus" is wrong. (2) Track E's f12 README writes (6/5) f_NL = +N_I N_J N_IJ/(N_K N_K)^2; Lyth-Rodriguez
+and Vernizzi-Wands use the opposite sign convention. (3) astro-ph/0511041v4 shows mass ratio 12, not
+9; Vernizzi-Wands attribute 1/9 to it.
+
+**Own defects and failed predictions.** (1) P-B1 held only by its refutation bound: the |m| = N/2
+shell mean is 43.81, below the expected 44-46; the reading "45 = the spherical Nyquist shell" is
+therefore a JUDGEMENT within 3 per cent, not an identity. (2) P-K1 miscounted the locator rows (13
+predicted, 15 written). (3) The first locators of the answers file for SG's Zenodo, divergence and
+convergence lines were off by 2-6 lines and were corrected before the post.
+
+**What a second reader should check first.** (a) The binning assumption of band_check.py (unit-width
+shells in |m| with the binned mean of k_eff, from InflationEasy L313): the code itself was not read.
+(b) The sign statement against README L119 (Lyth-Rodriguez L445-450, L469-475). (c) That the large-NG
+model's box and joins are really printed nowhere: SG, P1, P2 and IE were searched for 512, box, tanh,
+N_pts and the CR phase; the Zenodo data package was not read.
+
+**Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.

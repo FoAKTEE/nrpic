@@ -1536,3 +1536,12 @@ Entry b67-6 (2026-12-02T18:26Z): outcome Q1; prediction D1 (disk reading).
   against batch 65 (one snapshot, 3a107e1, ~1.0 GB; the four sources ~10 MB raw; build a few MB);
   scratch/kb grows by under 10 MB; /data free about 5 T. Refuted by a kb-data change above 1.5 GB or
   below 0.8 GB.
+
+Entry b67-7 (2026-12-02T18:27Z): outcome D1; posts, acks, close.
+- D1 HOLDS: run kb-20261202-182459-05831ec: kb-data 28268 MB (+1036: db +1022, raw +14, build +1),
+  scratch/kb 5007 MB (+1); /data 4.8 T free (96 per cent). DISK.md updated; nothing deleted.
+- Posts: E-stoch-inf lattice set-up (18:15Z, d67d008e5, before the rest of the session as asked);
+  E-stoch-inf f12 locators; orch fetch record. Inbox: three messages acknowledged (orch 0076, E's
+  fetch request, orch 0077).
+- Failed predictions this session: P-B1 (held only by its bound, 43.81 below the expected 44-46),
+  P-K1 row count (15, not 13). No failed run. 0 card-hours; no queue entry; no local run left going.

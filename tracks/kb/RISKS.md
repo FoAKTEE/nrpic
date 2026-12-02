@@ -1,6 +1,6 @@
 # RISKS of kb
 
-Updated 2026-12-02 (kb lead, wave 3 batch 65; earlier rows from batch 13 on). Likelihood and effect: low / medium / high.
+Updated 2026-12-02 (kb lead, wave 3 batch 67; earlier rows from batch 13 on). Likelihood and effect: low / medium / high.
 
 | Risk | Likelihood | Effect | Watch | Response |
 |---|---|---|---|---|
@@ -32,3 +32,4 @@ Updated 2026-12-02 (kb lead, wave 3 batch 65; earlier rows from batch 13 on). Li
 | A claim quotes a detail found elsewhere in the source than at its locator (1000: an arXiv id only in the bibliography) or overstates a negative ("not treated" for "not in the examples") | medium | medium | lead reading at the locators, the whole cited line and its neighbours (batch 62) | supersede with the detail at its own locator or dropped; relocate when the content is right and the lines are short (996) |
 | An answer to a track rests on parameters that the source gives only in an image (PyTransport's double-quadratic masses and pivot in screenshots of 1609.00381) or on a reading of a convention the source does not state (FS's lattice normalisation, index range), so the track takes a reading for a quoted number | medium | medium | TRACK_E_ANSWERS.md marks image-only numbers and readings; claims carry them in the evidence, not in the located text | give brackets (FS: 1.18e-5 to 2.30e-5) and our own check, never one number; say which part is [JUDGEMENT] |
 | A source's summary equation contradicts its own derivation (2005.12306: the IR branch of (Omega11) L759 prints 3/sqrt(pi), the derivation L537-541 gives 8/(5 sqrt pi)) and a track cites the summary | medium | medium | for formulas a track uses, read the derivation lines as well as the summary, and check by quadrature (run kb-20261202-163351-f69ab0a) | claim names both lines (1015); answers say which line to use |
+| A track's request names a wrong arXiv id (batch 67: 2506.11797 asked for as "USR on the lattice II"; it is the InflationEasy code paper, the paper asked for is 2506.11795 and was already in the store), so a fetch is spent and the answer misses its question | medium | medium | the citing paper's bib entry (eprint field) and the store listing before every fetch | check the id against the bib of the citing paper and `kb-data/raw/arxiv/` first; answer from the right paper and tell the track |
