@@ -18,6 +18,36 @@ core-v0.10 (branch `core/deposit-restart`, source 87da91ef, merged into `core/nr
 left open is item 2b. New item 0 (Track C's review, decision 0056 item 4) goes first: a gate
 review waits for it.
 
+## ONE ORDER after release core-v0.12 (batch 60, 2026-12-02, core lead): read this first
+
+Release core-v0.12 is on main (decision 0070). Items 10 (several scalar fields) and 12 (the lean
+dump `dump_vars`) below are DONE in it; items 1 and 2 were done in core-v0.10. What remains,
+in one order: what a gate or a ruling waits for first, then small default-off items before large
+ones, defects of options on several ranks last because no owner runs them now. Every item keeps
+the bytes of the release with its option absent (`analysis/release/regress_v04.py`, 75 items,
+against `.work/build_cpu_v12`) and goes onto its own branch from `core/nrpic` with a READY and a
+new directory under `scratch/core/exe/`. Line numbers were read at the source of core-v0.12
+(1bf92df8) unless the detailed entry below says otherwise [VERIFIED by reading].
+
+| # | Item (detail below) | Owner that waits | Place in the source | Test that decides | Size |
+|---|---|---|---|---|---|
+| 1 | The option of the consistent kick, `<scalar_field> noise_kick_consistent` (decision 0069 item 2) | Track E (paired set on and off, 0069 item 2(c)); the release after core-v0.12 (0069 item 2(f)) | `scalar_field/scalar_field_kick2.cpp` with three one-line hooks (branch `core/kick-order2`; `tracks/core/interfaces/kick_second_order.md` section 8) | the second agent's check (Track E's package `kick2/check`), its own card check with two processor rounding realisations, byte regression 75/75 | IN PROGRESS in slot 7 (branch `core/kick-order2b`): no Fable session; the lead merges after the check |
+| 2 | The second-order transverse-traceless field as a reference in the code's variables (decision 0071 item 3; 0065 item 3 (b)-(d)) | Track E (G3 statements at second order) | analysis reference in `python/nrpic/` first (no AthenaK change named yet) | the separation from the first-order leakage on U32TO-type members | IN PROGRESS in slot 8 (branch `core/tt-second-order`) |
+| 3 | Surface integral of the total (ADM) mass in a history file (item 0 below) | Track C (G3 scope review S9; decision 0056 item 4; its mass in shells is computed offline today) | new `z4c/z4c_adm_mass.cpp`; spheres as `z4c/z4c.cpp` builds `spherical_grids`; one task-list call at the waveform cadence; a separate output file | T1 puncture M(r) = M at r = 10, 20, 40 on two meshes at the stencil's order; T2 C's b = 0.1 table at t = 0 against the initial-data ADM mass; T3 OS collapse M(20) within 1e-3 of 1 after the gauge pulse; T4 bytes 75/75 | one Fable session, about 1.5 h; a card run of T1 and T3, about 0.2 card-hours |
+| 4 | Start-up warning when a finder runs on the default angular grid (item 9 below; decision 0059 item 1) | every track with a horizon finder (A, C, D, F); orch's rule of 0059 | `z4c/fastflow.cpp` constructor `FastFlow::FastFlow` (the reads of `ntheta` and `lmax`, lines 58-61) | W1 one warning line with the defaults, none with both keys set, one with one key set; W2 bytes 75/75 (log keys only); W3 a run continued with `-r` warns again | small: 30 min of the same Fable session as item 3 |
+| 5 | A continuous spread of capped clouds onto finer leaf cells (item 14 below; revised in batch 60) | Track A (root-face steps of 1.1 and 2.0 per cent in every capped deposit of its periodic members) | `particles/nrpic.cpp`, `NrpicDepositSources`, the spread of a lattice cell onto its leaf cells (lines 1054-1072 at core-v0.11; the same in core-v0.12) | `analysis/b52/deposit_step.py` on A's deck and P0 data: unfiltered jumps at +-0.3125 and +-0.625 below 1/10 of D1's; lattice-cell sums of E sqrt(gamma) dV equal to today's to 1e-12; a uniform lattice uniform to 1e-12; bytes 75/75 with the option absent | one Fable session, 1.5 to 2 h; no extra card cost per run (below) |
+| 6 | Guard relative to the last accepted radius (item 5 below) | Track D (ES-FL deck); any run with `ah_exc_max_growth` | `particles/` excision guard where `ah_exc_max_growth` compares with the search's start radius | D's ES-FL deck and a processor case with a horizon grown in steps | small, 45 min |
+| 7 | Finder on rough slices (item 15 below): FIRST the deck setting `ntheta` above `lmax + 1`, a smoothing only if that does not converge | Track C (collapsed-cluster slices) | none for the deck setting; a smoothing would sit in `z4c/fastflow.cpp` before the flow | prediction FQ of batch 60 (`JOURNAL.md`): the round-sphere integrals depend on `ntheta` only; whether ntheta 65 moves them less than 17 to 33 did | none, or a Fable hour if FQ-c fails |
+| 8 | Level faces between MPI ranks (item 3 below) | nobody runs a refined deposit with `deposit_comp_c > 0` or `deposit_fine_shape` on several ranks now [JUDGEMENT from the queue and the tracks' decks]; Track F's two-card members would | `particles/nrpic_levelface.cpp` (the correction acts only when both blocks of a level face are on one rank) | `analysis/faces_finder/comp_cons.py` on 1, 2, 4 ranks of the MPI build: E integral against the particle sum to 1e-13 on each | one Fable session, about 2 h (the exchange of the face shares between ranks) |
+| 9 | The conservation record on several ranks (item 4 below) | the same: chains on several ranks; none runs now | the `NRPCNS01` block of `<rst>.prt` (written and read on rank 0 only; core-v0.8) | `restart_test.py` with the MPI build on 2 ranks: every `cons.hst` record of the uninterrupted run present | small, 45 min, with item 8 |
+| 10 | Window of the `.tmodes` record (item 13 below) | Track E (a reader's precision only) | `scalar_field_noise_tensor.cpp`, (1 + tanh x)/2 to 1/(1 + e^(-2x)) | bytes of the record change: only with the next scalar-field item, stated in its changelog | minutes |
+| 11 | Not for a two-hour session: the lapse inside a collapsed region (item 6), core/oblate into a release (item 7, lead work), the cost of the compensated deposit on a card (item 8, a timing run), the stochastic integrator of proper order (item 11, only on Track E's trigger), W18, W25, W22, W1 (item 9 of the old list) | D and A (lapse); core's G2 row 3 (oblate) | as written below | as written below | larger than two hours or not source |
+
+Not source items, recorded here so that nobody looks for them: the C2 member h7 of core's G2
+asks for 1632 MeshBlocks because of the 2:1 rule of `MeshBlockTree::Refine` (batch 60,
+`analysis/c2_os/blocks_model2.py`); its h8 would ask for about 3816, more than one 80 GB card
+holds; that is a deck question, not a defect.
+
 ## For the Fable session, in this order
 
 0. **ADM mass on coordinate spheres in a history file** (Track C's G3 scope review S9,
@@ -333,6 +363,25 @@ to tracks with core-v0.11.
     lattice stays uniform to 1e-12, and the bytes of the release with the option absent.
     Until then a track lowers the cap's spacing by more particles per cell or a smaller
     `deposit_ppc` (DS6), or reads profiles only at scales above the cap's spacing.
+    Revised in batch 60 (core lead) [JUDGEMENT on the design; the identities are standard
+    B-spline algebra, BACKGROUND]: the integrand above should be the cloud's SHAPE, not its
+    assignment function. With nb cells per direction the assignment function of the cap's
+    spacing h is W = S * Pi_h, the cloud shape S being the B-spline of degree nb - 2 (CIC: a
+    top hat of width h; TSC: a triangle of half-width h; PCS: the quadratic of width 3h), and
+    today's lattice weight is W(x_i - x_p) = (1/h) int_{cell i} S(x - x_p) dx per direction. So
+    the leaf weight w_leaf = (1/h^3) int_{leaf} S(x - x_p) d^3x sums over the leaf cells of a
+    lattice cell to exactly today's lattice weight (no correction pass needed), the deposit is
+    the leaf-cell average of rho * S, which has no step at lattice faces for a smooth rho, and
+    the same integral serves a cell of any level (a cloud reaching a coarser or finer block
+    across a level face needs no separate share rule). Cost per particle: with r = h/h_leaf leaf
+    cells per lattice cell the cloud touches ((nb - 1) r + 1)^3 leaf cells against nb^3 r^3
+    now: for A's deck (CIC capped at the root level, r = 16) 4913 atomic adds against 32768, for
+    TSC 35937 against 110592, plus 3 ((nb - 1) r + 1) one-dimensional integrals; so a run's
+    deposit would cost less, not more, and no extra card time is needed beyond the card check
+    of the option (about 0.1 card-hours). What it costs Track A: rerunning the members whose
+    statements rest on capped profiles at scales near the cap's spacing (A's list), on the
+    release that carries the option. Option, off when absent: `<particles> deposit_cap_spread
+    = shape` (name to be fixed by the session).
 
 ## Added in batch 58 (2026-12-02, core lead): Track C's question on the finder's expansion on rough slices
 
