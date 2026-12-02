@@ -1897,7 +1897,7 @@ in both runs (N2: eta 5.9, i.e. bracket (5.8, 5.9]; NB: eta 6.4, bracket (6.3, 6
 snapshot or one later (J needs a whole cell to invert). Refuted: the separation measure crosses at another snapshot
 (then one of the two readers is wrong and neither number is used until the cause is found).
 
-### RR1 ended (q0138 done, chain STATUS DONE, t = 205.0 reached; closed with nrpic-run finish) - its reader, before it runs (21:50 PST)
+### RR1 ended (q0138 done, chain STATUS DONE, t = 205.0 reached; closed with nrpic-run finish) - its reader, before it runs (21:40 PST)
 Predictions are those of 2026-12-01 04:35 PST, RR1 (i)-(iv), unchanged. Reader scripts/rr1_read.sh: f_read.py for (i)-(iii)
 and finder_probe_box.py (new set RR1, new option --grid) on peak.00007.rst (header t = 180.004, cycle 18698) on the grids
 (16, 8), (17, 16) and (32, 16), deck rule (flow shear, 4000 iterations, polish 100, mass_tol 1e-5) from 0.16 and 0.1.
