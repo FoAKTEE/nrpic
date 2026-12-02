@@ -18,7 +18,7 @@ case $MODE in
   # batch 56 (periodic_threshold JOURNAL 2026-12-01, lead of batch 56): the two halves of N2 separately.
   NP) SRC=$3; BOX=20; MESH=128; BAND="3.95 4.45" ;;   # ID2's 128^3 particles on N-P0's 128^3 mesh (particles only)
   NM) SRC=$3; BOX=20; NPART=64; BAND="4.60 5.10" ;;   # P0's 64^3 particles on a 256^3 mesh (mesh only)
-  # batch 62 (periodic_threshold JOURNAL 2026-12-02 03:05 PST): the Newtonian twins of the root-capped GR deposit.
+  # batch 62 (periodic_threshold JOURNAL 2026-12-02 03:02 PST): the Newtonian twins of the root-capped GR deposit.
   N64) SRC=$3; BOX=20; NPART=64; MESH=64; TLIM=8.0; BAND="5.40 6.70" ;;    # P0's 64^3 particles on a 64^3 mesh (h_m = h_p = h_root)
   NP64) SRC=$3; BOX=20; MESH=64; TLIM=8.0; BAND="5.40 6.70" ;;             # ID2's 128^3 particles on a 64^3 mesh (P2p's twin)
   NB) BOX=40; BAND="4.80 5.10"

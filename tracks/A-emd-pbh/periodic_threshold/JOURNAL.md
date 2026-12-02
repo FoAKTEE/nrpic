@@ -1997,16 +1997,16 @@ Prediction before crossing_check.py runs on N-P0 (A-20261201-125233-f505653/N-P0
   NM and N-q128 the same or one earlier. Refuted: J later than the separation in any run, or more than one snapshot
   earlier.
 
-### Added 03:04 PST, before a second reader run: the triaxial Newtonian controls N-z128 and N-z in the J measure
+### Added about 03:00 PST (heading first written as 03:04, a planned time; corrected), before a second reader run: the triaxial Newtonian controls N-z128 and N-z in the J measure
 N-z128 (A-20261125-160633-e38d321/N-z128; S1L's Newtonian control, DERIVATION_C.md line 56, 3.62 t_H) and N-z (the same
 particles on a 64^3 mesh, 4.55 t_H) enter c of S1L. Prediction [JUDGEMENT]: a pancake along z inverts J in the same
 snapshot as the z separation (J is the product of the three stretches, two of them near 1): N-z128 J bracket eta
 (5.5, 5.6] = (3.588, 3.734] t_H, N-z (6.1, 6.2]. Refuted: J at another snapshot.
 
-### Outcomes: J reader (runs A-20261202-105640-a3215a1, A-20261202-105929-b9e7a1b, closed; fig_NM_check.png and fig_NP0_check.png looked at), NP and NM against 21:45, summary A-20261202-110046-9bb3966 (newton_measures.py; fig_newton_measures.png looked at) - 03:05 PST
+### Outcomes: J reader (runs A-20261202-105640-a3215a1, A-20261202-105929-b9e7a1b, closed; fig_NM_check.png and fig_NP0_check.png looked at), NP and NM against 21:45, summary A-20261202-110046-9bb3966 (newton_measures.py; fig_newton_measures.png looked at) - 03:02 PST (first written as 03:05; date printed 03:02:55)
 - J reader prediction of 02:56 HOLDS in all four runs: the separation measure reproduces each a2_crossing bracket; J
   inverts one snapshot earlier in N-P0 (eta (6.2, 6.3], at the off-centre cell (32, 30, 30), J = -5.0e-5, while the
-  central cell still has J = +2e-6), at the same snapshot in N-q128, NP and NM. Prediction of 03:04 HOLDS: N-z128 and
+  central cell still has J = +2e-6), at the same snapshot in N-q128, NP and NM. Prediction of about 03:00 HOLDS: N-z128 and
   N-z invert J at the snapshot of their z separation. The J measure here is the one a2_invariant.py uses for the GR
   members (min over the lattice of the forward-difference J; a2_invariant.py line 117), not the central-cell J of the
   checker's p0l_check (CHECK.md 2.5): the two differ by one snapshot on N-P0 and NB.
@@ -2049,13 +2049,13 @@ snapshot as the z separation (J is the product of the three stretches, two of th
   central-cell J, both sides need the global J; with the GR bracket unchanged c_sph rises by about 0.08 to 1.07-1.15
   [TO VERIFY: the checker's GR bracket in the global J; for the fresh reader].
 
-### Expectation for P2p written BEFORE it runs (03:05 PST; the 10:06 prediction (ii') stays on record as written)
+### Expectation for P2p written BEFORE it runs (03:02 PST; the 10:06 prediction (ii') stays on record as written)
 By (1), at fixed source scale the particle count does not move the Newtonian crossing. P2p keeps P0L's source scale
 (the cap stays at the root level below 4 rho_m; core's answer), so I now expect P2p (ii') [tau in 47-56] to FAIL:
 P2p's first crossing on the probe's proper time at tau in [56, 63] (lateness against its own slice's 44.8-46.6 near
 P0L's 33.5 per cent). Refuted (the particle count does shorten the GR lateness, unlike Newton): tau below 55.
 
-### Predictions N64 and NP64 before their runs (03:05 PST): the Newtonian twins of the root-capped source
+### Predictions N64 and NP64 before their runs (03:02 PST): the Newtonian twins of the root-capped source
 res_newton.sh modes N64 (P0's 64^3 particles on a 64^3 mesh: h_m = h_p = h_root = 0.3125, P0L's source scale) and NP64
 (ID2's 128^3 particles on a 64^3 mesh: P2p's twin), v0.10 threaded processor build, 3 threads each, to eta = 8.0
 (8.5 t_H); readers a2_crossing.py inside and crossing_check.py after.
