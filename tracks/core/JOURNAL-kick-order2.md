@@ -921,6 +921,6 @@ decomposition, same executable source but for the option's file). Refuted by one
   even cycles 0.1 <= t <= 1.0 (bounds 0.95 and [0.85, 1.15]); 0.9981/0.9981 at t = 1.18 and
   0.9933/0.9935 at t = 1.26. The box mean of the even M is 6.3e-13 to 8.4e-13, as at level 0.
 - **Entry 19 held.** BNP (merged branch, option absent) against BNPv12 (release core-v0.12,
-  run core-20261202-093747-2deba0b), read by  (k2b_cases bytes): 13 of 13
+  run core-20261202-093747-2deba0b), read by core-20261202-093909-bfeebdf (k2b_cases bytes): 13 of 13
   dumps identical in every field (dump 12 identical as a file, `cmp`), 26 of 26 `.modes`
   and `.tmodes` files identical, 27 of 27 rows of each record file identical.
