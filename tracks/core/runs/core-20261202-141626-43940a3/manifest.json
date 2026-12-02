@@ -1,0 +1,126 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-141626-43940a3",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "FD-0..FD-4, FD-6, FD-7: flat-potential defect of core-v0.12 on its release processor build (Track E F8 reproducer, 32^3, t=1): Z0 reproducer, Z1 zero table + v_offset, Z2 spacing x10, Z3 step/2, Z4 Pi0 x100, K1 kicks on with zero table, K0 kicks on under gdb",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "tracks/core/analysis/flat_defect/run_flat.sh",
+    "$NRPIC_RUN_DIR",
+    "v12",
+    "/data/haiyangw/nrpic/.work/build_cpu_v12/src/athena",
+    "Z0",
+    "Z1",
+    "Z2",
+    "Z3",
+    "Z4",
+    "K1",
+    "K0"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "43940a3ed19140d5c9db8c94847d34c69c0ab4d9",
+    "branch": "core/nrpic",
+    "dirty": false,
+    "merge_base_main": "30b62c0ad4bf7c533d17efccd0b0b7c20d8071dc",
+    "worktree": "wt/core"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/flat_defect/inputs/f8l32_s0.1.athinput",
+      "role": "input",
+      "sha256": "f35b9c2e8475d9ab2fd7c3b4a96e17d5ac86692e99054bf97bdf51f5bd88a310",
+      "bytes": 2316,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/flat_defect/inputs/flat_table.txt",
+      "role": "input",
+      "sha256": "eda54c70defb58c095b0a6646a0efba248256017ee67d71b89e925229fd08925",
+      "bytes": 72443,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/flat_defect/inputs/modes_flat_s0.1_n64.txt",
+      "role": "input",
+      "sha256": "aabf2697de01ecaf8f1df2b7994cb354dce873f66e8b06c851d0a733c43576a9",
+      "bytes": 5583,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/flat_defect/run_flat.sh",
+      "role": "argv",
+      "sha256": "9e05405729f6d14e8e6ae6b9ffb5c3bba955ad3608539a0bfa3b3f860cd7c51c",
+      "bytes": 2512,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/.work/build_cpu_v12/src/athena",
+      "role": "argv",
+      "sha256": "c5445df4301bbf2c1bfd08dd80a1ff5dc6c92a5ca8d893e3de59d05f4f033776",
+      "bytes": 278988664,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261202-141626-43940a3",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T14:16:28Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 1904,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
