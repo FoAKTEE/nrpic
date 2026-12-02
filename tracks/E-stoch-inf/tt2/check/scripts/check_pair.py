@@ -39,6 +39,8 @@ ap.add_argument('--every', type=int, default=1, help='use every n-th dump (caden
 ap.add_argument('--sharp', type=float, default=5.0, help='window sharpness s (scheme hermiteW)')
 ap.add_argument('--sigma', type=float, default=1.0, help='window sigma (scheme hermiteW)')
 ap.add_argument('--save', default='', help='npz of the global prediction per dump (Q4+Q8)')
+ap.add_argument('--leak1', action='store_true',
+                help='also integrate the first-order leak equation (4.1) from the odd u and compare with P[odd g]')
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
 t0wall = _time.time()
@@ -80,6 +82,7 @@ def read_pair(fp, fm):
     rec['A'] = tt([ev[n] for n in AN])
     rec['Hsingle'] = tt([dp[n] for n in GN])
     rec['leak'] = tt([od[n] for n in GN])
+    rec['leakA'] = tt([od[n] for n in AN])
     rec['odd_rms'] = {k: float(np.std(od[k])) for k in ('phi', 'chi', 'K', 'gxy', 'Axy')}
     return rec
 
@@ -204,6 +207,10 @@ def sources(tq, j):
     for n, k in enumerate(T.GROUPS):
         S[n] = tt([Q[k][a, b] for (a, b) in T.COMPS])
     S[-1] = -0.5 * chib * P.apply(P.Mm * u2m[None, None, :])
+    if args.leak1:
+        u1m = F['u'][mask]
+        S1 = -0.5 * chib * P.apply(P.Mm * u1m[None, None, :])
+        return chib, Kb, S, S1
     return chib, Kb, S
 
 
@@ -228,6 +235,8 @@ def step_interval(j, states, cache):
         out = []
         for (H_, A_, withS) in states:
             def f(H0, A0, c):
+                if withS == 'leak1':
+                    return rhs(H0, A0, c[0], c[1], c[3])
                 return rhs(H0, A0, c[0], c[1], c[2] if withS else 0.0)
             k1 = f(H_, A_, c0)
             k2 = f(H_ + 0.5 * hs * k1[0], A_ + 0.5 * hs * k1[1], c1)
@@ -254,6 +263,7 @@ zero = lambda: np.zeros((NG, 3, 3, nk), complex)
 Hs, As = zero(), zero()
 Hh, Ah = D[0]['H'].copy(), D[0]['A'].copy()
 Hs1, As1 = zero(), zero()
+HL, AL = D[0]['leak'].copy(), D[0]['leakA'].copy()
 Hh1, Ah1 = D[1]['H'].copy(), D[1]['A'].copy()
 ROUND = 3e-16 * N**1.5          # rounding of one Fourier coefficient (unnormalised rfft)
 rows = []
@@ -266,12 +276,17 @@ for j in range(nd - 1):
     Hr, Ar = zero(), zero()
     Hrh, Arh = D[j]['H'].copy(), D[j]['A'].copy()
     st = [(Hs, As, True), (Hh, Ah, False), (Hr, Ar, True), (Hrh, Arh, False)]
+    if args.leak1:
+        st += [(HL, AL, 'leak1')]
     if j >= 1:
         st += [(Hs1, As1, True), (Hh1, Ah1, False)]
     res_ = step_interval(j, st, cache)
     (Hs, As), (Hh, Ah), (Hr, Ar), (Hrh, Arh) = res_[:4]
+    res_ = res_[4:]
+    if args.leak1:
+        (HL, AL) = res_[0]; res_ = res_[1:]
     if j >= 1:
-        (Hs1, As1), (Hh1, Ah1) = res_[4:]
+        (Hs1, As1), (Hh1, Ah1) = res_
     r = D[j + 1]
     full = Hh + Hs.sum(axis=0)
     row = dict(t=r['t'])
@@ -307,6 +322,8 @@ for j in range(nd - 1):
                                     for n, k in enumerate(GROUPS)}
         row[sname]['leak_rms'] = float(np.sqrt(np.mean(np.abs(r['leak'][:, :, sel])**2)))
         row[sname]['even_rms'] = float(np.sqrt(np.mean(np.abs(r['H'][:, :, sel])**2)))
+        if args.leak1:
+            row[sname]['leak1_pred'] = measures(HL, r['leak'], sel)
     # per shell, global mode
     shells = {}
     for s2 in sorted(set(P.nsq.astype(int))):

@@ -30,9 +30,13 @@ JOBS = {
     'us32_every2': ['--plus', f'{R32}/US32P', '--minus', f'{R32}/US32M', '--base', 'usr', '--every', '2',
                     '--tmax', '6.0'],
     'ut32_every2': ['--plus', f'{RUT}/UT32P', '--minus', f'{RUT}/UT32M', '--base', 'usrt', '--every', '2'],
+    'sr32_leak': ['--plus', f'{R32}/SR32P', '--minus', f'{R32}/SR32M', '--base', 'sr', '--leak1'],
+    'us32_leak': ['--plus', f'{R32}/US32P', '--minus', f'{R32}/US32M', '--base', 'usr', '--leak1', '--tmax', '6.0'],
+    'sr64_leak': ['--plus', f'{R64}/SR64P', '--minus', f'{R64}/SR64M', '--base', 'sr', '--leak1'],
 }
 ORDER = ['sr64', 'us64', 'us32', 'ut32', 'sr32', 'sr32_seed2', 'us32x2', 'sr32_nsub4', 'sr32_lagr',
-         'sr32_herm', 'ut32_herm', 'sr32_every2', 'us32_every2', 'ut32_every2']
+         'sr32_herm', 'ut32_herm', 'sr32_every2', 'us32_every2', 'ut32_every2',
+         'sr32_leak', 'us32_leak', 'sr64_leak']
 
 ap = argparse.ArgumentParser()
 ap.add_argument('out')
@@ -40,7 +44,7 @@ ap.add_argument('--jobs', type=int, default=5)
 ap.add_argument('--only', default='')
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
-todo = [t for t in ORDER if not a.only or t in a.only.split(',')]
+todo = [t for t in ORDER if (not a.only and not t.endswith('_leak')) or t in a.only.split(',')]
 env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
 running = {}
 t0 = time.time()
