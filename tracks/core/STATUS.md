@@ -2,38 +2,43 @@
 
 gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 14 PASS, 4 FAIL: C1 and C7 ladder
              rows 3, 4 partial; C2 three-way convergence; C6 reproducibility package).
-             What closes each and its cost: OPEN.md, first section (batch 46).
-             Batch 58 (2026-12-02T06:49-07:27Z): round without new AthenaK source.
-headline:    (1) RELEASE core-v0.12 FINAL on core/nrpic (several scalar fields; source 1bf92df8;
-             merge b1947f42). Decision 0068 item 3: K3R2 (K3P2 with the step x (1 - 1e-12),
-             run core-20261202-064958-2a716ac), judged by core-20261202-071225-1ac5d04: all four
-             criteria hold for both fields ((i) 0.70, 0.74 of 3 allowed; (ii) 2.66e-4 vs
-             3 x 2.11e-3, 6.84e-5 vs 3 x 1.19e-4; (iii) per mode 4.6e-9, 1.1e-9 vs 1e-8; (iv)
-             5.7e-9, 4.1e-9 vs 1e-7). Clause K3c recorded as failed as written and under 0067's
-             first rule, restated (dated) as (i)-(iv).
-             (2) Checks on the merged tree: R12m 75/75 (core-20261202-071342-dd86d31), KRm
-             29/29 + 70/70 (-071345-8b0dc5e), Q12m ALL OK (-071418-820af7d), B12m 88/88
-             (-071426-e32085a). RELEASE-v0.12.md first line RELEASE ...; earlier first lines
-             in its section History. CHANGELOG core-v0.12; interface texts multi_field.md (new
-             keys in the deck on a fresh start), noise_tensor.md 5 (eps2 sign), rng.md 6.2.
-             Executables scratch/core/exe/core_nrpic_v12/ (COMMIT, SHA256SUMS, READY).
-             (3) KEEP_RST in the usage text of scripts/submit_chain.sh (1d8d8e41).
-             (4) Posts: E (inbox 52: both sentences; the At_ij kick is a stage term in both
-             paths, no time interpolation), C (finder-or-mesh closed; NEXT_SOURCE item 15),
-             orch (release final; RULES.md line).
-last-result: release core-v0.12 final (RELEASE-v0.12.md, commit 221d6f51)
-pending:     clerk: merge core/nrpic to main, tag core-v0.12, release builds, INTERFACES,
-             CLAUDE.md row, RULES.md KEEP_RST line. No card job queued by core; no local run
-             open at close.
-next:        1. E's inbox 54 (measured momentum field, U32TO)
-             2. if E asks: At_ij self-convergence of the two paths (Courant 0.25/0.125/0.0625)
-             3. C2: reproduce h7's block count on processors before re-queueing it
-             4. NEXT_SOURCE items 14, 15
+             What closes each and its cost: OPEN.md, first section (batch 60). Not ready for a
+             gate review after one more card job (OPEN.md says what is).
+             Batch 60 (2026-12-02T09:18Z-10:45Z): round without new AthenaK source.
+headline:    (1) V12: the release processor build .work/build_cpu_v12 writes the bytes of the
+             published core_nrpic_v12/athena_cpu, 75/75 (core-20261202-091951-b9ae5d5, figure
+             -093227-c08dcb0); line in RELEASE-v0.12.md (decision 0070 item 1 done).
+             (2) C2: h7's refused 1632 MeshBlocks explained by the 2:1 rule of
+             MeshBlockTree::Refine (blocks_model2.py) and reproduced on processors (P-h7,
+             core-20261202-092550-28f41f3: 288, 344, 400, 1632 at cycles 0, 9, 17, 25); h7
+             re-entered as q0160 (priority 2, block limit 2000, ~0.6 card-hours); h8 needs
+             ~3816 blocks (~125 GB): does not fit one card; a ruling is proposed (OPEN.md).
+             (3) Track E request 2 (MF-SC, core-20261202-093236-9b5bec9, reader
+             -100055-fea4242): both multi-field paths self-converge at fourth order in every
+             field incl. At_ij and Pi (Q 15.4-17.0); their difference sits at a rounding floor;
+             E's "second order" is that floor. Two of my three clauses refuted.
+             (4) Track C question 4 (FQ, core-20261202-100149-059158f, readers -101123-92be09a,
+             -101143-16ad482): round-sphere integrals depend on ntheta only (lmax 16 = 32 at ntheta
+             33 exactly); ntheta 65 moves the zero-expansion area mass 1.0005 -> 1.0070: oversample
+             the quadrature, no source change; smoothing parked.
+             (5) NEXT_SOURCE: one order after core-v0.12 (table at the top); item 14 (A's
+             capped clouds) revised: leaf weights = integrals of the cloud shape, cheaper than
+             today per particle.
+             (6) Posts: E (inbox 53 + request 2), A (item 14 change and cost), C (question 4).
+             DISK.md: 66 GB written since batch 52; 47.6 GB superseded regressions; thinning
+             ended chains to first+last frees 0.30 TB (nothing deleted).
+last-result: MF-SC and P-h7 (JOURNAL batch 60)
+pending:     q0160 core-c2-os4 (h7, waiting in the shared queue, priority 2).
+next:        1. read q0160 with c2_read.py (C2f, C2g'); then propose the two-member mesh-leg
+                ruling to orch (OPEN.md item 1)
+             2. row 4 (a) drift-rate reading (no card, 1 h); C6 verify with rerun (1 h)
+             3. oblate merge (row 3), 1.5 h of processors
 blockers:    none
-needs:       orch: RULES.md line on KEEP_RST (outbox 20261202T064606Z (a))
-offers:      analysis/b58/k3r2_judge.py (four criteria of 0068 on three runs)
-budget:      card-hours: none used or queued. Processors: at most 6 cores at once (K3R2 1 core
-             1325 s; R12m 3 cores 322 s; Q12m 1; B12m 2; readings under a minute). Disk
-             written: K3R2 0.05 GB, R12m about 7.5 GB (outputs of both executables),
-             B12m 0.23 GB, Q12m 0.69 GB, core_nrpic_v12 0.97 GB, merge clone
-             scratch/core/tmp/merge_v012 0.18 GB (development, not evidence).
+needs:       orch: ruling on C2's mesh leg at the horizon (two members l7/h7 plus n26, l9, or h8
+             on two cards); C6 waiver line (asked in batch 46)
+offers:      analysis/c2_os/blocks_model2.py (block counts of radius rules under the 2:1 rule);
+             analysis/b60/mf_selfconv.py (self-convergence of two scalar-field paths at matched
+             dump times); analysis/b60/fq_scan.sh + fq_read.py (round-sphere scans per grid)
+budget:      card-hours: q0160 asks 0.8 (not yet run). Processors: at most 6 cores (V12 2,
+             P-h7 4 threads, MF-SC 2, FQ 2, readers 1). Disk written: about 16 GB (V12 7.6, P-h7 4.5, FQ 3.2, MF-SC 0.36, readings < 1 MB);
+             DISK.md reading core-20261202-101210-ce3d847 (scratch/core 2.25 TB).

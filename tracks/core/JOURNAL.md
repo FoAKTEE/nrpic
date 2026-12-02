@@ -4776,3 +4776,18 @@ before 25 M, exit 0).
 - Consequence for NEXT_SOURCE item 15: no source change is indicated by this; the deck setting
   ntheta > lmax + 1 (oversampled quadrature) is the first remedy, and a smoothing would only move
   the bias.
+
+### Session close (10:17Z), batch 60
+
+P-h7 ended at cycle 36 with 1632 blocks from cycle 25 on (its last clause, "stays at 1632 to
+cycle 36", HOLDS; run closed completed). Done: V12 (75/75, RELEASE-v0.12 line); C2 block count
+explained and reproduced, h7 re-entered as q0160 (priority 2), h8 shown not to fit one card;
+MF-SC answered Track E's request 2 (both paths fourth order, difference at a rounding floor; two
+of my three clauses refuted); FQ answered Track C's question 4 (ntheta, not lmax; all three
+clauses held); Track A's item 14 change and cost; posts to E, A, C; acks 46, 47, 53-56;
+NEXT_SOURCE one order; OPEN.md batch-60 section; DISK.md batch-60 reading. Failed predictions of
+mine, kept: P-h7's cycle (20 predicted, 25 measured), MF-SC-b and MF-SC-c. Headings first written
+by estimate and corrected: C2 predictions (09:43 -> 09:25), MF-SC prediction (09:37 -> 09:28),
+FQ prediction (09:36 -> 09:30), V12 outcome (09:33 -> 09:32), MF-SC outcome (10:04 -> 10:01).
+Card time: none run; q0160 waiting (0.8 card-hours asked). Processors: at most 6 cores at once.
+No local run open at close.
