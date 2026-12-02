@@ -1503,3 +1503,13 @@ Entry b67-3 (2026-12-02T18:20Z): three F12 fetches; prediction I1 (ingest of fou
 - P-I1 (ingest of tracks/kb/lead_b67/ids/new4.txt, the command of kb-20261202-162531-32128e1): ok 4 of
   4 (all LaTeX, parse ok), papers 775 -> 779 in kb.sqlite, chunks and equations added, embeddings
   checked; claims unchanged (1022). Refuted by a parse failure or any count other than 779.
+
+Entry b67-4 (2026-12-02T18:22Z): outcome I1; prediction K1 (claims for Track E's f12 request 6).
+- I1 HOLDS: run kb-20261202-181708-9e6173d: ok 4 of 4 (2506.11797 score 0.9925, 40 sections, 44 eq;
+  astro-ph/0504045 0.8482, 0 sections (letter without sections), 17 eq; astro-ph/0603799 0.9989;
+  astro-ph/0511041 0.9993); 779 papers, 1022 claims; embeddings 0 missing, 0 stale.
+- P-K1 (tracks/kb/lead_b67/plans/plan_claims.json, 8 actions, apply.py of lead_b63; dry run first):
+  four new claims 1023-1026 (Lyth-Rodriguez formula and sign; Vernizzi-Wands double-quadratic f_NL;
+  RSvT mass ratio 12 and transient f_NL; the mass-ratio discrepancy between the two texts), each
+  verified, every locator row resolved (13 rows), all other claims unchanged. Refuted by other ids,
+  an unresolved row or a changed other claim.

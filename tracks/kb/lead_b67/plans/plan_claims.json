@@ -1,0 +1,73 @@
+{
+ "by": "kb-lead-b67",
+ "actions": [
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Lyth and Rodriguez define f_NL by B_zeta = -(6/5) f_NL (P_zeta(k) P_zeta(k') + cyclic) and give the delta-N formula -(3/5) f_NL = sum_ij N_i N_j N_ij / (2 [sum_i N_i^2]^2) + ln(kL) (P_zeta/2) sum N_ij N_jk N_ki/[sum N_i^2]^3, i.e. -(6/5) f_NL = N_I N_J N_IJ/(N_K N_K)^2 at leading order; with one field zeta = zeta_g - (3/5) f_NL zeta_g^2. In this convention the formula carries a minus sign relative to the form (6/5) f_NL = N_I N_J N_IJ/(N_K N_K)^2.",
+   "evidence": "read at the locators, kb lead b67 (tracks/kb/lead_b67/F12_ANSWERS.md)",
+   "paper": "astro-ph/0504045",
+   "locator": "astro-ph/0504045v4:main.tex:L445-457; astro-ph/0504045v4:main.tex:L469-475; astro-ph/0504045v4:main.tex:L496-503",
+   "origin": "tracks/kb/lead_b67"
+  },
+  {
+   "do": "verify",
+   "id": "@0",
+   "locator": "astro-ph/0504045v4:main.tex:L445-457; astro-ph/0504045v4:main.tex:L469-475; astro-ph/0504045v4:main.tex:L496-503",
+   "evidence": "kb lead b67: the statement and its sign convention read at the locator lines in the stored source [VERIFIED]."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Vernizzi and Wands (same convention, -(6/5) f_NL defined from the bispectrum) find for double quadratic inflation, once both fields have settled at their minima, -(6/5) f_NL = [2 + f(k1,k2,k3)]/(2 N), N the e-folds from Hubble exit, so double inflation cannot produce large non-Gaussianity (|f_NL| << 1); for the case R = m_chi/m_phi = 1/9, phi = chi = 13 Mpl, Hubble exit 60 e-folds before the end, the numerical and analytic results give -(6/5) f_NL = 0.016 (about 1/60) at the end of inflation, while -f_NL^(4) grows sharply in 0.55 < H/m_phi < 0.8 (the heavy field leaving slow roll) and then decreases.",
+   "evidence": "read at the locators, kb lead b67 (tracks/kb/lead_b67/F12_ANSWERS.md)",
+   "paper": "astro-ph/0603799",
+   "locator": "astro-ph/0603799v3:vw06b.tex:L428-433; astro-ph/0603799v3:vw06b.tex:L1376-1396; astro-ph/0603799v3:vw06b.tex:L1508-1514; astro-ph/0603799v3:vw06b.tex:L1557-1571",
+   "origin": "tracks/kb/lead_b67"
+  },
+  {
+   "do": "verify",
+   "id": "@2",
+   "locator": "astro-ph/0603799v3:vw06b.tex:L428-433; astro-ph/0603799v3:vw06b.tex:L1376-1396; astro-ph/0603799v3:vw06b.tex:L1508-1514; astro-ph/0603799v3:vw06b.tex:L1557-1571",
+   "evidence": "kb lead b67: the statement and its sign convention read at the locator lines in the stored source [VERIFIED]."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Rigopoulos, Shellard and van Tent (v4) compute the bispectrum of V = m1^2 phi1^2/2 + m2^2 phi2^2/2 with m1 = 1e-5, phi1 = phi2 = 13 (about 85 e-folds) and show it for mass ratio m2/m1 = 12, not 9: their tilde f_NL (bispectrum over the symmetrised product of spectra, without the 6/5) is large while the trajectory turns but is completely erased by the first zero of eta_perp; mass ratio 9 is the case of their earlier astro-ph/0506704, whose leading-order slow-roll estimate overestimates the non-Gaussianity; tilde f_NL of order unity needs mass ratios above about 10.",
+   "evidence": "read at the locators, kb lead b67 (tracks/kb/lead_b67/F12_ANSWERS.md)",
+   "paper": "astro-ph/0511041",
+   "locator": "astro-ph/0511041v4:RSvTimpr-final.tex:L830-852; astro-ph/0511041v4:RSvTimpr-final.tex:L855-883; astro-ph/0511041v4:RSvTimpr-final.tex:L924-935; astro-ph/0511041v4:RSvTimpr-final.tex:L979-980",
+   "origin": "tracks/kb/lead_b67"
+  },
+  {
+   "do": "verify",
+   "id": "@4",
+   "locator": "astro-ph/0511041v4:RSvTimpr-final.tex:L830-852; astro-ph/0511041v4:RSvTimpr-final.tex:L855-883; astro-ph/0511041v4:RSvTimpr-final.tex:L924-935; astro-ph/0511041v4:RSvTimpr-final.tex:L979-980",
+   "evidence": "kb lead b67: the statement and its sign convention read at the locator lines in the stored source [VERIFIED]."
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "The mass ratio attributed to astro-ph/0511041 differs between texts: Vernizzi and Wands (astro-ph/0603799v3) study 'the specific case considered by Rigopoulos et al.' with R = 1/9 and phi = chi = 13 Mpl, while astro-ph/0511041v4 shows its numerical bispectrum for m2/m1 = 12 and names 9 as the case of astro-ph/0506704; which version of astro-ph/0511041 Vernizzi and Wands read is not stated.",
+   "evidence": "read at the locators, kb lead b67 (tracks/kb/lead_b67/F12_ANSWERS.md)",
+   "paper": "astro-ph/0603799",
+   "locator": "astro-ph/0603799v3:vw06b.tex:L1508-1511; astro-ph/0511041v4:RSvTimpr-final.tex:L851; astro-ph/0511041v4:RSvTimpr-final.tex:L868; astro-ph/0511041v4:RSvTimpr-final.tex:L880-881",
+   "origin": "tracks/kb/lead_b67"
+  },
+  {
+   "do": "verify",
+   "id": "@6",
+   "locator": "astro-ph/0603799v3:vw06b.tex:L1508-1511; astro-ph/0511041v4:RSvTimpr-final.tex:L851; astro-ph/0511041v4:RSvTimpr-final.tex:L868; astro-ph/0511041v4:RSvTimpr-final.tex:L880-881",
+   "evidence": "kb lead b67: the statement and its sign convention read at the locator lines in the stored source [VERIFIED]."
+  }
+ ]
+}
