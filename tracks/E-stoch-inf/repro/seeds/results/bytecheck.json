@@ -1,0 +1,363 @@
+{
+ "orig": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-090231-ad63ace/U3",
+ "A": {
+  "files_orig": 27,
+  "missing": [],
+  "extra": [],
+  "byte_different": [],
+  "log_equal_without_clock": true,
+  "compared": 27,
+  "holds": true
+ },
+ "B": {
+  "records_compared": 12,
+  "records_different": [],
+  "dumps": [
+   {
+    "file": "usr.sf.00000.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      8.814911140856255e-07,
+      8.814911140856255e-07,
+      true
+     ],
+     "Pi": [
+      1.973997344654796e-05,
+      1.973997344654796e-05,
+      true
+     ],
+     "K": [
+      5.891516416462696e-08,
+      5.891516416462696e-08,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   },
+   {
+    "file": "usr.sf.00001.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      1.6475921922127604e-06,
+      1.6475921922127604e-06,
+      true
+     ],
+     "Pi": [
+      1.280995121673308e-05,
+      1.280995121673308e-05,
+      true
+     ],
+     "K": [
+      1.4332280865443405e-07,
+      1.4332280865443405e-07,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   },
+   {
+    "file": "usr.sf.00002.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      2.1202140760209186e-06,
+      2.1202140760209186e-06,
+      true
+     ],
+     "Pi": [
+      1.0731361366836949e-05,
+      1.0731361366836949e-05,
+      true
+     ],
+     "K": [
+      1.549888468786108e-07,
+      1.549888468786108e-07,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   },
+   {
+    "file": "usr.sf.00003.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      2.693281005311679e-06,
+      2.693281005311679e-06,
+      true
+     ],
+     "Pi": [
+      1.7538328715964988e-05,
+      1.7538328715964988e-05,
+      true
+     ],
+     "K": [
+      1.721183159617603e-07,
+      1.721183159617603e-07,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   },
+   {
+    "file": "usr.sf.00004.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      3.4442076458248158e-06,
+      3.4442076458248158e-06,
+      true
+     ],
+     "Pi": [
+      1.2016253467954638e-05,
+      1.2016253467954638e-05,
+      true
+     ],
+     "K": [
+      2.1169652123499754e-07,
+      2.1169652123499754e-07,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   },
+   {
+    "file": "usr.sf.00005.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      4.179870128227428e-06,
+      4.179870128227428e-06,
+      true
+     ],
+     "Pi": [
+      1.2287404816525256e-05,
+      1.2287404816525256e-05,
+      true
+     ],
+     "K": [
+      2.486190178059581e-07,
+      2.486190178059581e-07,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   },
+   {
+    "file": "usr.sf.00006.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      4.860107518800638e-06,
+      4.860107518800638e-06,
+      true
+     ],
+     "Pi": [
+      1.1696970003061988e-05,
+      1.1696970003061988e-05,
+      true
+     ],
+     "K": [
+      2.709867491611143e-07,
+      2.709867491611143e-07,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   },
+   {
+    "file": "usr.sf.00007.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      5.540392954146733e-06,
+      5.540392954146733e-06,
+      true
+     ],
+     "Pi": [
+      1.0945002531530311e-05,
+      1.0945002531530311e-05,
+      true
+     ],
+     "K": [
+      2.743094426687425e-07,
+      2.743094426687425e-07,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   },
+   {
+    "file": "usr.sf.00008.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      5.805489496753572e-06,
+      5.805489496753572e-06,
+      true
+     ],
+     "Pi": [
+      1.1474015570988732e-05,
+      1.1474015570988732e-05,
+      true
+     ],
+     "K": [
+      2.3580931937855073e-07,
+      2.3580931937855073e-07,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   },
+   {
+    "file": "usr.sf.00009.dump",
+    "header_equal": true,
+    "names": [
+     "phi",
+     "Pi",
+     "K"
+    ],
+    "bits_equal": {
+     "phi": true,
+     "Pi": true,
+     "K": true
+    },
+    "widths": {
+     "phi": [
+      5.504082597977557e-06,
+      5.504082597977557e-06,
+      true
+     ],
+     "Pi": [
+      1.558243282552868e-05,
+      1.558243282552868e-05,
+      true
+     ],
+     "K": [
+      1.6584575359384547e-07,
+      1.6584575359384547e-07,
+      true
+     ]
+    },
+    "bytes_orig": 35652008,
+    "bytes_lean": 6291656,
+    "holds": true
+   }
+  ],
+  "restart_files": [],
+  "bytes_dir": 63354347,
+  "bytes_orig_dir": 500320501,
+  "holds": true
+ },
+ "holds": true
+}

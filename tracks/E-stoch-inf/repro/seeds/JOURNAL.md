@@ -147,3 +147,18 @@ Prediction from it (refutable by the fifty):
   it is refuted and its tail probability is not quoted as a p-value (the rank test stands alone).
 - If accepted and r = 0, the decision rule's rank p-value (0.039) is the verdict's number and the
   emulated tail probability (with its bootstrap band) is quoted beside it as the model estimate.
+
+## Entry 3 (2026-12-02 06:56 PST): outcome of the byte checks A and B; the fifty start
+
+Runs: A E-20261202-141901-ee9437a (orig), B E-20261202-141924-d80f37f (lean), one core each, 35 min
+each; judged by E-20261202-145446-a2ff8e4 (`results/bytecheck.json`; the first judging run,
+E-20261202-145427-e3bf353, failed writing numpy booleans to JSON and is on record as failed).
+- A HELD: all 27 files of the original U3 directory (E-20261202-090231-ad63ace/U3: 10 dumps, 10 `.modes`,
+  both records, two restart files and their `.sf` companions) are byte-identical; `athena.out` is
+  identical without its wall-clock fields. Release core-v0.12 on this machine reproduces seed U3 of
+  repro/gaps byte for byte.
+- B HELD: `usr.sf.hst`, `usr.sf.con.hst` and the ten `.modes` files byte-identical; each of the ten
+  dumps has the original's time and cycle, exactly the variables phi, Pi, K, every array equal bit
+  for bit, the reader's half-widths identical; no restart file. 63.4 MB per seed against 500 MB.
+So the fifty run on the lean deck. Started now: `run_seeds.sh lean inputs/seeds50.list 6`, one
+registered run, six cores.
