@@ -335,3 +335,12 @@ Outcomes against entry 2 (d = relative difference, rho = correlation):
   The Poisson-gauge field predicted by the reference agrees with the one built from the
   dumps as well as the code-gauge one (d <= 3.3e-4 on Q4). The dominant groups: scalar x
   scalar (E' E' and ddE ddE) early, the logarithm term -(1/2) g g late.
+
+## Entry 4 (05:37 PST): a second seed, prediction before the run
+
+One seed is one realisation of 1054 draws. A second one costs five minutes: the pair
+SR32 with `job/rng_seed = 20261202` (the deck has 20261115), to t = 6.0, everything else
+as entry 2. Prediction: as T3 measured on the first seed, on Q4 at every dump from t =
+0.25: rho >= 0.999999, ratio within 1e-4 of one, d <= 1e-3; Q8 from the first dump 30
+times above the rounding estimate: d <= 2e-2. Refuted (the agreement of entry 3 was a
+property of one draw) if d > 5e-3 on Q4 at any dump.

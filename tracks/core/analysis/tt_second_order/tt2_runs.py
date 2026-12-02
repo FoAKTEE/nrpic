@@ -46,7 +46,7 @@ def case_args(name):
            f"time/tlim={TLIM[(deck, cells)]}"]
 
 
-def run(name, out, exe):
+def run(name, out, exe, extra=()):
     deck, cells, scale = parse(name)
     rundir = os.path.join(out, name)
     os.makedirs(rundir, exist_ok=True)
@@ -59,7 +59,7 @@ def run(name, out, exe):
     dpath = os.path.join(rundir, name + ".athinput")
     with open(dpath, "w") as fp:
         fp.write(text)
-    args = case_args(name)
+    args = case_args(name) + list(extra)
     t0 = time.time()
     env = dict(os.environ, OMP_NUM_THREADS="1")
     with open(os.path.join(rundir, "athena.log"), "w") as log:
@@ -75,10 +75,13 @@ def main():
     ap.add_argument("cases", nargs="+")
     ap.add_argument("--cores", type=int, default=2)
     ap.add_argument("--exe", default=EXE)
+    ap.add_argument("--seed", type=int, default=None, help="job/rng_seed of every case "
+                    "(absent: the seed of the deck)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.cores) as ex:
-        res = list(ex.map(lambda n: run(n, a.out, a.exe), a.cases))
+        extra = [] if a.seed is None else [f"job/rng_seed={a.seed}"]
+        res = list(ex.map(lambda n: run(n, a.out, a.exe, extra), a.cases))
     with open(os.path.join(a.out, "runs.json"), "w") as fp:
         json.dump(res, fp, indent=1)
     for r in res:
