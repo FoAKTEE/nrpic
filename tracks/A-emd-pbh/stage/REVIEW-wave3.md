@@ -746,3 +746,28 @@ looked at.
   positive expansion integral (fig_finder_probe_box.png). (b)'s quarter clause holds in the strong form at t = 360.
 - Small defect fixed: none. Large one listed: the inner leg of (a) (the smooth-profile bracket pair, approved by 0056
   item 3 and not yet built).
+
+## 24. Batch 68 (2026-12-02 12:05-~12:25 PST, lead; P2p closed and read; RR2-F2; the fresh reader requested)
+
+No helper package finished in this batch; I checked the card member P2p and two processor runs against predictions
+written before them (periodic_threshold JOURNAL 2026-12-01 10:06 (ii'), 21:46 cap clause, 2026-12-02 03:02, 12:08, 12:09).
+Every number below is from a registered run whose figure I looked at.
+- P2p (q0144, A-20261202-125122-f42448f, 0.8394 card-hours, release v0.10; its one continuation at t = 104.47 is after
+  every snapshot used): CONFIRMED (ii'): first J <= 0 on the probe proper time in (51.39, 54.10] (band [47, 56]; reader
+  A-20261202-200859-69ca8b4, fig_a2x.png; lattice one-to-one, crossing at the centre, centred J the same snapshot).
+  Against the GR continuum 4.7-12.0 per cent late (P0L 46.5-57.3), against its own slice 8.6-20.8 (P0L 26.6-33.7)
+  (A-20261202-201217-df7324a, fig_p2p_pair.png; tick labels of panel b crowd, the numbers are in p2p_pair.json).
+- WRONG (mine): the 03:02 expectation [56, 63]; the basis of the 12:08 expectation (P2p follows the fixed-mesh twin
+  NP64; NP64 is 40.6-45.6 per cent late, P2p 4.7-12.0); the premise of the 21:46 cap clause ("P2p does not test the
+  deposit scale"): under deposit_adaptive the cap with 8 particles per root cell is one level finer at every density
+  above a few rho_m. Withdrawn in the journal; the conclusion the clause would have drawn is not drawn.
+- NOT CONFIRMED (cannot be, from these runs): which of the three things P2p changed (initial-data sampling, particle
+  spacing, source scale) carries the fall. The decomposition (about 16-17 points initial data, the evolution part
+  falling 1.6-3x as the Newtonian controls refined together) is JUDGEMENT; the fresh reader is asked to test it (R3-R5).
+- RR2-F2 (A-20261202-200938-c531c8c, processors, grids 16/8 and 17/16; figures looked at): CONFIRMED G1-G3 at t = 343.9:
+  the offline repeat reproduces the run (6.2918 against 6.2908 in-run), start_scan + trapped_tol ends at reason 8,
+  every round sphere positive. WRONG (low confidence, stated to be tested): the sphere integrals are smaller at 343.9 than
+  at 360. (b) now has the strong form at both restart files after the crossing (0075 item 8).
+- Condition (c) NOT JUDGED (0061 item 7): request to the orchestrator for a fresh reader, with artefacts, six things to
+  compute and R1-R6 with what refutes each (outbox 20261202T201343Z). Nothing entered on the cards (batch rule).
+- Small defects fixed: journal heading times corrected to what date printed (12:09, 12:13). Large ones listed: none new.

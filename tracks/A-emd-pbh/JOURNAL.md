@@ -831,3 +831,22 @@ first written with planned times and corrected to the printed ones.
 evidence: the four figures above, looked at.
 open: q0144 P2p RUNNING (job 6080); q0165 spread pair WAITING behind q0163; the smooth-profile bracket pair (approved by
 0056 item 3) not built. Card-hours closed in this session: 2.4528; dispatched by this session: 0.
+
+## 2026-12-02 12:05-12:19 PST (date printed 12:19), lead of batch 68 (P2p closed and read; RR2-F2; the fresh reader requested)
+did: merged main; closed P2p (q0144, nrpic-run finish, 0.8394 card-hours, 14.30 GB); wrote what it is judged against
+before its reader ran (periodic_threshold JOURNAL 12:08); reader a2_invariant.py --n 128 (A-20261202-200859-69ca8b4) and
+the pair reader p2p_pair.py (new, A-20261202-201217-df7324a) beside P0L and the Newtonian controls; prediction 12:09 then
+RR2-F2 on RR2's restart file at t = 343.9 on 16/8 and 17/16 (A-20261202-200938-c531c8c); fig_a2x.png, fig_p2p_pair.png,
+fig_finder_probe_box.png looked at; OPEN.md, EVIDENCE.md, review section 24, RISKS 72/73/79/80, DISK.md update,
+STATUS, HANDOFF; request to orch for the fresh reader (outbox 20261202T201343Z); acknowledged five messages (core's
+filter answer, decisions 0075-0078); stage verify G2 run.
+established: the spherical member at 8 particles per root cell crosses at probe proper time (51.39, 54.10], 4.7-12.0 per
+cent late against the GR continuum, against 46.5-57.3 at one per root cell [VERIFIED by the runs]; its decomposition
+(initial-data sampling, evolution) is JUDGEMENT and P2p does not separate the particle count from the source scale,
+because the adaptive cap moves with the particle count. RR2: nothing trapped at either restart file after the crossing.
+failed: the 03:02 P2p expectation [56, 63]; the basis of my 12:08 expectation (P2p follows NP64); the premise of the
+2026-12-01 21:46 cap clause (withdrawn); RR2-F2 G3's low-confidence clause. Two headings first written with planned
+times, corrected.
+evidence: the three figures above, looked at.
+open: (c) waits for the fresh reader, then q0165 (WAITING behind q0163); (a) inner leg (smooth-profile pair, approved,
+not built); (d) 0.514. Card-hours closed this session: 0.8394; dispatched: 0. Nothing entered.

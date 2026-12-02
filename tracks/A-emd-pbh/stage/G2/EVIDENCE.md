@@ -53,3 +53,12 @@ A-20261202-141656-539be16 (dl_judge.py, dl_line_rms.py). Figures looked at by th
 fig_dl_judge.png and fig_dl_line_rms.png. RR2-F (offline finder on RR2's t = 360 restart file,
 processors) A-20261202-142005-3900379, fig_finder_probe_box.png looked at. Outcomes: periodic_threshold JOURNAL
 2026-12-02 06:18 and 06:21, threshold_ball JOURNAL entry 23 outcomes.
+
+Batch 68 (2026-12-02 12:05-~12:25 PST; second review limited to (a)-(d), OPEN.md). Runs: P2p A-20261202-125122-f42448f
+(q0144, 0.8394 card-h, two jobs, release core-v0.10, continued once at t = 104.47 after every snapshot used) with
+readers A-20261202-200859-69ca8b4 (a2_invariant.py --n 128: first J <= 0 at probe proper time (51.39, 54.10]) and
+A-20261202-201217-df7324a (p2p_pair.py: P2p and P0L beside the Newtonian spherical controls); RR2-F2
+A-20261202-200938-c531c8c (offline finder on RR2's t = 343.9 restart file, grids 16/8 and 17/16, processors). Figures
+looked at by the lead: fig_a2x.png (P2p), fig_p2p_pair.png, fig_finder_probe_box.png (17/16). Outcomes:
+periodic_threshold JOURNAL 2026-12-02 12:13 (predictions 12:08 and 12:09). Fresh-reader request for (c):
+outbox 20261202T201343Z__to-orch__b68-fresh-reader-spherical-lateness.md.

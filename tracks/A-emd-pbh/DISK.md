@@ -84,3 +84,13 @@ its restart files (every 15 time units): a few GB to 20 GB, far below 0.3 TB. No
 The thinning list of batch 56 (600.6 GB in 528 files over 56 runs) is unchanged: no chain of A ended since. Keep rules
 added: for DL (q0140) when it ends, its restart files at the first found row and the last; for the spread pair, every
 restart file (a member cut by its wall limit is continued from its last one).
+
+## Update of batch 68 (2026-12-02 ~12:20 PST; no new du reading: the sizes below are the bytes nrpic-run finish hashed)
+Changed since batch 63: P2p A-20261202-125122-f42448f ended (14.30 GB in 450 files, hashed at its finish; 22 snapshots of
+2.1e6 particles and 9 restart pairs rst/peak.00000-00008, the chain's two segments). Readers of this batch (a2x.json, p2p_pair,
+RR2-F2 probe logs) are under 0.2 GB together. RR2 (17.38 GB) and DL (21.35 GB) ended in batch 64 (their finish hashes).
+No chain of A is running; q0165 (spread pair, one batch job) will write a few GB. NOTHING deleted. Thinning list: P2p's
+intermediate restart files peak.00001-00006 (t = 15-90) are candidates; keep peak.00000, peak.00007 (the wall-clock cut
+at t = 104.47 that the second segment continued from) and peak.00008 (t = 105). RR2: keep peak.00012 (t = 330, before
+the crossing), peak.00013 (t = 343.9, probed by RR2-F2) and peak.00014 (t = 360, probed by RR2-F); peak.00001-00011
+are candidates.

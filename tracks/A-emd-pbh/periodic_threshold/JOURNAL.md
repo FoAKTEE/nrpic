@@ -2346,7 +2346,7 @@ Judged against, as written before the run (nothing new is added here):
 - Beside the reader, from the same snapshots: the central cell's J (the checker's p0l_check.py measure) as a second
   measure; if the two measures differ by more than one snapshot interval (5) I say so and quote both.
 
-## 2026-12-02 12:10 PST (lead of batch 68): RR2-F2, the finder offline on RR2's restart file inside the crossing bracket (decision 0075 item 8); prediction before the run
+## 2026-12-02 12:09 PST (first written as 12:10; date printed 12:09:18) (lead of batch 68): RR2-F2, the finder offline on RR2's restart file inside the crossing bracket (decision 0075 item 8); prediction before the run
 Decision 0075 item 8: the finder is probed offline on the restart files of RR2 that exist between the crossing and
 t = 360; none before the crossing is needed. RR2's restart files (headers read 12:09 PST): peak.00012.rst t = 330.008
 (before the crossing bracket (340, 345]), peak.00013.rst t = 343.915 (cycle 35567, the wall-clock cut of segment 2,
@@ -2367,7 +2367,7 @@ Refuted: any found row or a negative sphere integral (a trapped surface at the c
 missed one); G1 not at reason 4 (the offline repeat does not reproduce the run there). If G1-G3 hold, clause (iii)
 holds in the strong form at BOTH restart files after the crossing (343.9 and 360), which are all that exist.
 
-### Outcome P2p (q0144, run A-20261202-125122-f42448f, 0.8394 card-hours; reader A-20261202-200859-69ca8b4 a2_invariant.py --n 128, fig_a2x.png looked at; pair reader A-20261202-201217-df7324a p2p_pair.py, fig_p2p_pair.png looked at) - 12:16 PST
+### Outcome P2p (q0144, run A-20261202-125122-f42448f, 0.8394 card-hours; reader A-20261202-200859-69ca8b4 a2_invariant.py --n 128, fig_a2x.png looked at; pair reader A-20261202-201217-df7324a p2p_pair.py, fig_p2p_pair.png looked at) - 12:13 PST (date printed 12:13:05; first written as 12:16, a planned time)
 - Lattice one-to-one (128^3). Global forward min J over the lattice: +1.78e-5 at t = 55.007 (probe proper time tau
   51.39), -4.57e-6 at t = 60.007 (tau 54.10; 88 cells <= 0, all at the centre, |x| < 0.002); the centred J crosses at
   the same snapshot pair (+1.29e-4, -2.9e-7). First crossing: tau in (51.39, 54.10], linear in J 53.55; coordinate
@@ -2408,7 +2408,7 @@ holds in the strong form at BOTH restart files after the crossing (343.9 and 360
   continuum (decision 0061 item 7: "a third late"). (c) stays NOT JUDGED; a fresh reader checks this reading first
   (request to the orchestrator, batch 68).
 
-### Outcome RR2-F2 (run A-20261202-200938-c531c8c, completed, 3 cores, 52 s and 47 s per probe set; grid_16_8 and grid_17_16 fig_finder_probe_box.png looked at) - 12:16 PST
+### Outcome RR2-F2 (run A-20261202-200938-c531c8c, completed, 3 cores, 52 s and 47 s per probe set; grid_16_8 and grid_17_16 fig_finder_probe_box.png looked at) - 12:13 PST (first written as 12:16)
 - G1 HOLDS: on 16/8 the deck rule from 0.16 ends at reason 4 after 2 iterations, expansion integral 6.2918 (in-run
   row at t = 342.83: 6.2908, 1.6e-4 relative); on 17/16 also reason 4 after 2 iterations (0.564: the finer grid's own
   surface). The offline repeat reproduces the run at this slice.
