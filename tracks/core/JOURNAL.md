@@ -4660,3 +4660,27 @@ fit on one 80 GB card.
   health): exit 0, a horizon before 25 M, at most 1700 blocks, at most 0.75 card-hours
   (model: 2643 level-7 cycles x 1632 blocks x 4.78e-4 s per block-cycle from l9 = 0.57).
   Refuted by a non-zero exit, no horizon, or more blocks or card time.
+
+### Prediction MF-SC (09:37Z): Track E's request 2 of mf_check, the order of each path in the step
+
+E's row M1'' (CHECK.md 2b): the one-field path (deck SP1) and the two-field path with the
+spectator off (SPq, noise_mode_scale_2 = 0) approach each other at fourth order in the step
+for phi, K, chi, gxx but at about second order for At_ij (factor 4 to 7) and late Pi. My batch-58
+reading: both paths add the kicks as stage terms of the same RK4, no time interpolation. Test
+(`analysis/b60/mf_selfconv.sh`, release core-v0.12 `athena_cpu`, E's decks and mode files read
+in place): each path at Courant 0.25, 0.125, 0.0625 to t = 3.5 with dump_dt = 10 coarse steps
+less 1e-6, so the dumps fall at the same times in all six runs (E's runs at 0.25 and 0.125
+dump at 0.540 and 0.515: not comparable across steps). Reader `mf_selfconv.py`: Q = e1/e2 per
+path and field, and the ratio of the path difference between steps.
+- **MF-SC-a**: phi, K, chi, gxx self-converge in both paths with 10 <= Q <= 20 at every dump
+  from t = 0.98. Refuted by Q < 10 at two dumps in either path.
+- **MF-SC-b** [JUDGEMENT, weak]: At_ij and Pi, the variables the kicks act on directly,
+  self-converge at a lower order in BOTH paths (Q < 10 at most dumps), because the kick's
+  source switches on as each shell crosses the window, a time profile RK4 does not integrate
+  at fourth order (Track E's F9 measurement found the step order set by the window's
+  sharpness). If so the difference of the paths shows that order too, and no path has a
+  defect of its own. Refuted if both paths give Q >= 12 for At_ij at all dumps (then the
+  second order of M1'' is not the step error of either path) or if only one path gives Q < 10
+  (then that path is the one to open).
+- **MF-SC-c**: the path difference of At_ij falls between 0.125 and 0.0625 by 3 to 8, as E saw
+  between 0.25 and 0.125. Refuted outside.
