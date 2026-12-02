@@ -100,6 +100,7 @@ def main():
                 deck=key, ensemble=run["ensemble"], seed=seed, k=k, cycle=int(cyc),
                 time=float(time), measured=meas.tolist(), sum_seed=pred.tolist(),
                 pair_mean=mean1.tolist(), sd1=sd1.tolist(), local=float(den),
+                qwx=qw[:, 0].tolist(),
                 coef_err=float(np.abs(cm - cp).max()/np.abs(cp).max()),
                 coef_err_pi=float(np.abs(pm - pp).max()/np.abs(pp).max()),
                 shell_n2=tr.shell_n2.tolist(),
@@ -142,8 +143,25 @@ def main():
                         f"{m[:, 0].mean()/sd1[0]:+.3f} (expected {exp/sd1[0]:+.3f} +- "
                         f"{sdx/sd1[0]/np.sqrt(ns):.3f})")
                 if ns > 1:
-                    line += (f" scatter {m[:, 0].std(ddof=1)/sd1[0]:.3f} (formula "
-                             f"{sdx/sd1[0]:.3f})")
+                    # the sum has few large terms: where the sample scatter and mean of ns
+                    # seeds fall in the distribution of the formula itself (Monte Carlo
+                    # with the weights q_x w of this dump)
+                    g = np.random.default_rng(1)
+                    qwx = np.array(rr[0]["qwx"])
+                    sh = (20000, ns, qwx.size)
+                    za = (g.standard_normal(sh) + 1j*g.standard_normal(sh))/np.sqrt(2.0)
+                    if e == "independent":
+                        zb = (g.standard_normal(sh) + 1j*g.standard_normal(sh))/np.sqrt(2.0)
+                        jj = (np.real(za*np.conj(zb))*qwx).sum(axis=2)
+                    else:
+                        jj = ((np.abs(za)**2)*qwx).sum(axis=2)
+                    sds, mns = jj.std(axis=1, ddof=1), jj.mean(axis=1)
+                    obs_sd, obs_mn = m[:, 0].std(ddof=1), m[:, 0].mean()
+                    p_sd = float(min((sds >= obs_sd).mean(), (sds <= obs_sd).mean()))
+                    p_mn = float(min((mns >= obs_mn).mean(), (mns <= obs_mn).mean()))
+                    line += (f" scatter {obs_sd/sd1[0]:.3f} (formula {sdx/sd1[0]:.3f}; "
+                             f"one-sided p of the scatter {p_sd:.3f}, of the mean "
+                             f"{p_mn:.3f})")
                 line += (f"; max |J - sum|/sd1 {np.abs(m - s).max()/sd1[0]:.1e}; J_x/local "
                          f"mean {m[:, 0].mean()/rr[0]['local']:+.4f} (pair formula "
                          f"{mean1[0]/rr[0]['local']:+.4f}); coefficient error phi "
