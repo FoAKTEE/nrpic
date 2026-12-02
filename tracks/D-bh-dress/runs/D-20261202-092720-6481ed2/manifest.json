@@ -1,0 +1,96 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "D-20261202-092720-6481ed2",
+  "track": "D-bh-dress",
+  "gate": "G3",
+  "kind": "scouting",
+  "purpose": "DISK.md of D-bh-dress (batch 60; decisions 0063 item 5, 0064 item 7, 0069 item 6): low-priority du of every entry of scratch/D-bh-dress, restart files per run, the ones named by records, what thinning ended runs to first, last and named restart files would free; nothing deleted",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/D-bh-dress/stage/disk/disk_read.py",
+    "--out",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "6481ed2aece4493c47fc5207fe21b12e897c8fa4",
+    "branch": "track/D-bh-dress",
+    "dirty": false,
+    "package": [
+      "tracks/D-bh-dress/stage/disk"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "315620dabaf2f7b08b5363b49c2272c9c80b1bbf",
+    "worktree": "wt/D-bh-dress"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/D-bh-dress/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/D-bh-dress/stage/disk/disk_read.py",
+      "role": "argv",
+      "sha256": "cd37f2dad065c03444b7844591483360f2213132d3819977b9a57cd416b977bb",
+      "bytes": 8170,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/D-bh-dress/D-20261202-092720-6481ed2",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T09:27:20Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 60.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 15.1474,
+    "gpu_hours_reserved": 3.55,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 1,
+    "runs": 366,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
