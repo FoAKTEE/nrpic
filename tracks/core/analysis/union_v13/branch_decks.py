@@ -104,7 +104,7 @@ def main():
     import matplotlib.pyplot as plt
     try:
         from nrpic import figstyle
-        figstyle.use()
+        figstyle.use_style()
     except Exception:
         pass
     fig, ax = plt.subplots(figsize=(5.0, 2.8))
