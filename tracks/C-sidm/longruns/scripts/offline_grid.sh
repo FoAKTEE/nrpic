@@ -33,9 +33,12 @@ echo "offline_grid: extra ${OFF_EXTRA:-none}; exe $EXE ($(sha256sum "$EXE" | cut
 run_case() {
   local name=$1 extra=()
   if [[ $name == g* ]]; then
-    local l=${name#g}
+    # batch 63 (core's outbox 20261202T101635Z: the quadrature is set by ntheta, not lmax): a token
+    # "<lmax>n<ntheta>" in GRIDS (e.g. 32n65) sets ntheta apart from lmax; "<lmax>" keeps lmax + 1.
+    local l=${name#g} nt
+    if [[ $l == *n* ]]; then nt=${l#*n}; l=${l%%n*}; else nt=$(( l + 1 )); fi
     # shellcheck disable=SC2206
-    extra=($SCAN fastflow/trapped_tol_0=0.05 fastflow/ntheta=$(( l + 1 )) fastflow/lmax=$l)
+    extra=($SCAN fastflow/trapped_tol_0=0.05 fastflow/ntheta=$nt fastflow/lmax=$l)
   fi
   mkdir -p "$OUT/$name"
   ( cd "$OUT/$name" && "$EXE" -r "$RUN/rst/$RST" -d "$OUT/$name" time/nlim=$n time/tlim=$((T + 1)) \

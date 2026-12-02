@@ -2389,3 +2389,59 @@ B to 1 per cent while |H| on B is 2.4-3.1 times A's (CT, 10:01Z).
   does not), so under four card-hours: priority 2 as decision 0072 item 3 says, no retention
   (restart files 1.11 GB of mesh plus 9.5 MB of particles each, about 67 GB for 60 files, below the
   0.3 TB bound; the cause tests at 50-150 M may read them).
+
+## 2026-12-02T12:38Z  batch 63: G3A-60-s3 (q0135) closed and read: Q60S3 holds; F1's unstable side on mesh A in three seeds
+
+q0135 (run C-20261202-062548-73b597c) closed at 12:29Z: 216 outputs checksummed (74.0 GB), 1.8192
+card-hours over three jobs (chain DONE at tlim 600 M, events.log). Reader g3a_read.py, run
+C-20261202-123031-9ed870f, beside seeds 1 and 2 of 0.60 and the 0.56 members on A (seeds 1, 2) and B;
+fig_g3a.png looked at (seed 3 falls through the marker first, 3.5 M before seed 1; its in-run horizon
+on ntheta 33, lmax 32 rises to 1.000 and stays flat to 598 M, on top of seed 2's curve).
+- Q60S3 HOLDS in every clause: lapse marker t_c = 221.31 M (seed 1 224.79; |difference| 3.48 M < 15);
+  first found search t_H = 230.0 M (t_H - t_c = 8.69 M), H1 met: 185 found searches in a row to 598 M,
+  none lost; finder status columns 3 and 4: found = 1, reason 0 from 230 M on, every earlier search
+  "mean radius negative" (115); in-run area mass at t_H + 100 (330 M) 1.00032 (within 0.005 of 1),
+  found, not reason 6; largest relative fall after the maximum 7.7e-4 (maximum 1.00126 at 372 M);
+  residual rms(H) m median 0.048 (16 per cent of searches above 0.05; the deck sets no trapped_tol, so
+  the status file has 15 columns and no column 16); rest mass excised 0.9736 at t_H + 50, 0.999999 at
+  the end (one particle left).
+- Three seeds of 0.60 on A: t_c = 221.31, 224.79, 232.70 M (spread 11.4 M), t_H = 230, 233, 242 M;
+  in-run horizon at t_H + 100: seeds 2 and 3 on lmax 32: 1.0004, 1.0003 (seed 1 ran the default grid,
+  0.886; offline lmax 32: JOURNAL 2026-12-01). F1's unstable side on mesh A holds in three seeds; its
+  stable side in two (0.56 seeds 1, 2; seed 3 of 0.56 not run). The bracket on A stays (0.56, 0.60);
+  q0135 does not move it.
+
+## 2026-12-02T12:38Z  batch 63: predictions OF60S3 (offline horizon at 330 M) and MR (core's record of the mass on spheres against my shells)
+
+Script longruns/scripts/mr63.sh (one registered processor run, six cores). Seen before writing:
+the in-run search at 330 M (ntheta 33, lmax 32) gives 1.000315, residual median 0.048; core found
+on G3A-60 seed 1 at 340 M (core-20261202-100149-059158f) that the round-sphere zero moves from 1.0005
+(ntheta 33) to 1.0070 (ntheta 65); my ADM shells on A (0.60 seed 1, 340 M) read 1.0012, on B 1.0009.
+- OF60S3.1: case a reproduces the in-run status row at 330 M (1.000315) to 1e-8. Refuted: a larger
+  difference (then the offline route does not repeat the run).
+- OF60S3.2: g32 (ntheta 33, lmax 32, start scan, trapped_tol 0.05) is found and trapped (column 16
+  below 0.05 or reason 0) with area mass within 1e-3 of case a [JUDGEMENT, 70 per cent]. Refuted:
+  reason 6 or 7, or a mass more than 1e-3 from case a.
+- OF60S3.3: g32n65 (ntheta 65, lmax 32): the flow's surface is a horizon, not a round sphere, so the
+  quadrature moves its area mass by less than the 6.5e-3 core saw for the round sphere: |m(65) -
+  m(33)| < 2e-3, and m(65) does not exceed the ADM mass in shells at the same time by more than 1e-3
+  [JUDGEMENT, 60 per cent]. Refuted: |m(65) - m(33)| >= 2e-3 (then the horizon mass of this family
+  carries the quadrature error decision 0072 names, and every G3 mass is quoted at ntheta 65).
+- MR.0 (t = 0, the table's initial slice, conformally flat): core's M_psi = 1 within 1e-6 at r = 25,
+  50, 100, 200 (outside the matter; core read 0.99999999 on the 0.56 deck); M_adm = (1 + 1/2r)^3
+  within 1e-5; m_out = 0 at r >= 25. My shells: M_psi within 2e-4 of 1, M_ADM within 2e-3 of the
+  record (the shell average of a 1/r^3 tail; the self-test shows 1.0774 against 1.0612 at R = 25).
+  Refuted: core's M_psi off 1 by more than 1e-5 at r >= 25, or the record and my shells' M_psi
+  differing by more than 3e-4.
+- MR.1 (t = 330 M, after the collapse, 1+log and Gamma-driver slice): record and shells differ in
+  definition (flux of psi against the monopole of psi), equal for psi = 1 + M/2r only; prediction:
+  their M_psi agree within 2e-3 at r = 100 and 200, and both lie within 2e-3 of the t = 0 value 1;
+  M_adm(200) = 1.0075 +- 0.002. At r = 25 a gauge term of up to 3 per cent (my B shell at 370 M read
+  0.9706 at R = 25). Refuted: |M_psi(record) - M_psi(shell)| > 2e-3 at r = 100 or 200.
+- MR.2 (through the collapse, 0 to 330 M): M_psi at r = 100 and 200 stays within 2e-3 of 1 at every
+  sample (the gauge pulse of the collapse, which leaves the centre near t_c and moves outward at
+  about sqrt(2), passes r = 25 near 240 M and r = 50 near 260 M: there M_psi may depart by up to 5e-2
+  during the passage) [JUDGEMENT, 50 per cent on the timing]; m_out(5) falls from its t = 0 value
+  toward 0 as the matter falls in, m_out(10) likewise, both 0 at 330 M (one particle left).
+  Refuted: M_psi(100) or M_psi(200) departing from 1 by more than 2e-3 at any sample (then the record
+  cannot stand in for the ADM mass at those radii on these slices), or m_out not monotone.
