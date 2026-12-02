@@ -1017,3 +1017,16 @@ reference) over the rms of M of R64N at the same dump is 0.25, 0.59, 0.69 per ce
 t = 2.01, 2.50, 3.02 (bound 2 per cent; 32 cells: 6.5, 15, 5.8). So P12 as written failed
 at one dump of four on 64 cells and at one dump on 41 shells (entry 21), and held where it
 decides the cause: the remainder falls with the mesh as the truncation does.
+
+## Entry 25 (2026-12-02 02:02 PST): the 64^3 rounding spread; the floor of entry 24 is rounding
+
+C64u, C64d (R64C's deck to t = 1.55 with the step x (1 +- 1e-12); run
+core-20261202-093249-a65b0c2, 1681 s and 1713 s) read with `k2b_card.py`, C64d standing in
+for the card (run core-20261202-100206-00b3c13; all five clauses hold on all three labels,
+as they must): the step change of one part in 1e12 moves M of the 64^3 run with the option
+by **23, 15 and 6.5 per cent** of its rms at t = 0.52, 1.01, 1.52 (gt_xy by 3e-10 to 8e-10,
+At_xy by 1.4e-9 to 1.9e-9). So the M that the option leaves on 64^3 before t = 1.5 is
+dominated by rounding (1e-13 to 2e-13 of a field computed from a metric of size 1/chi); the
+failed first clause of P12 at t = 1.01 (entry 24) sits on it. This run could have shown a
+stable M and did not; the judgement of entry 24 is now measured. It also means the card's
+M on 64^3 can only be compared through the spread (K2), as entry 16 does.
