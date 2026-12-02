@@ -2,61 +2,52 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-12-01 05:45 PST, lead of batch 46): G0, G1 and G2 SIGNED (G1 and G2 with reservations;
-coord/GATES.md). G3 open (60 card-hours, 15.15 used). The scope is `scope/SCOPE_G3.md` with amendments A1-A6 and
-the note under A6 of 2026-12-01: the mesh leg is G-8 and G-12u with NO order (T-6u, the card test of M/6, did not
-find the horizon at t = 0; ruling 0051 item 3). G-8, G-12u and G-8-4N are read (G3-G1 holds in every bin of every
-member; G3-G5 holds). What is missing, claim by claim with card-hours: `stage/G3/OPEN.md`.
+State (2026-12-02 01:55 PST, lead of batch 60): G0, G1 and G2 SIGNED (G1 and G2 with reservations;
+coord/GATES.md). G3 open (60 card-hours, 17.34 used). Scope: `scope/SCOPE_G3.md` with amendments A1-A6 and the note
+under A6 (confirmed by ruling 0059 item 2). Read: G-8, G-12u, G-8-4N (G3-G1 holds in every bin; G3-G5 holds) and now
+G-8-e1, the gauge leg: G3-G1 holds there too, but G3-E1 is REFUTED (shift_eta 1 moves the M/8 window means by up to
+9.9e-4 against the bound 3e-4; it is below the mesh difference in every window; quoted as a systematic by section 8).
+What is missing, claim by claim with card-hours: `stage/G3/OPEN.md`.
 Owner D-bh-dress, branch `track/D-bh-dress`, worktree `wt/D-bh-dress`.
 
 Run next: `cd /data/haiyangw/nrpic/wt/D-bh-dress && git merge --no-edit main && harness/bin/nrpic-ctx inbox &&
   git status --short && harness/bin/nrpic-queue list --owner D-bh-dress && squeue -u $USER`
 
-Files to read first: `STATUS.md`; `stage/G3/OPEN.md`; `g3/amend/JOURNAL.md` entries 14-17 (predictions and outcomes of
-this session); `scope/SCOPE_G3.md` section 11 (A6 and the note under it); the orchestrator's answer to
-`outbox/20261201T133709Z__to-orch__g3-mesh-leg-read-and-a6-reading.md` (inbox).
+Files to read first: `STATUS.md`; `stage/G3/OPEN.md`; `g3/amend/JOURNAL.md` entries 18-21 (predictions and outcomes of
+this session); `DISK.md`; the orchestrator's answer to `outbox/<this session>__to-orch__g3-gauge-leg-refuted-16n.md`.
 
 ## Card entries in the shared queue
 
-- q0128 D-G3-G8-e1 (chain, cap 3.5, production, release core-v0.10 card build, priority 2): deck
-  `g3/amend/decks/g3g8e1.athinput` (G-8 with shift_eta 1.0; finder grid (16,8) ON PURPOSE, equal to G-8's, so the gauge
-  leg compares like with like; core recommends (17,16) for new decks). Waiting at 05:00 (Slurm held five jobs of A
-  and B). Read when chain/STATUS is DONE, after `nrpic-run finish <run_id>`: add a member "G-8-e1" to
-  `g3/amend/tools/legs_read.py` MEMBERS (base g3g8e1, data D-20261121-203042-82deeec, h 1/8) or a copy of it, and judge
-  G3-E1 (A4 S6) against g3/amend entry 14: window means of e_h within 3e-4 of G-8's in every 50 M window; cost
-  [1.9, 3.0]; no reason 5. The lead half of G3-E1 waits for A2's reader.
+(being entered at 01:58 PST; see the next commit)
 
 ## What waits, in order
 
-1. G-8-e1 read (above).
-2. Processor work (at most 6 cores; nothing of it needs a card):
+1. G-8-16N (the card entry above) when it ends: close with `nrpic-run finish`, then read with a copy of
+   `g3/amend/tools/gauge_read.py` or legs_read.py with a member "G-8-16N" (base g3g816n, data
+   D-20261202-092427-3136ab0, h 1/8) and judge G3-G4 (entry 19 and SCOPE_G3 section 4: rms(4N - 16N) below rms(N - 4N)
+   in every 50 M window after 50 M, ratio in [1.4, 3]; window means of N, 4N, 16N within 0.1 per cent; cost [4.5, 8]).
+2. Processor work (at most 6 cores; none of it needs a card):
    (i) A2's per-particle reader: dtau_p = tau_p - tau_LTB(R_p; R0_p) per particle of a snapshot, areal radius from the
-   z4c slice at the same time (SCOPE_G3 A2, A4 S4); the map test on t = 0 data first; then D1* = twice FN4's largest
+   z4c slice at the same time (SCOPE_G3 A2, A4 S4); map test on t = 0 data first; then D1* = twice FN4's largest
    |median dtau| on G2's snapshots (FK, FN4, FNQ, FL16 to 190 M; prediction P-A2, g3/amend entry 4), committed before
-   any G3 snapshot is read; then G-8, G-12u, G-8-4N (G3-L1, D1, D2) - the lead correction then replaces G-8's tracer
-   brackets in legs_read.py.
+   any G3 snapshot is read; then G-8, G-12u, G-8-4N, G-8-e1 (G3-L1, Claim D, the lead half of G3-E1).
    (ii) Claim N (A4 S2): polished re-searches (tools/polish_probe.py, A16) of the restart files of ES-1L and V-1L at
-   M/8 and M/16 over 100-300 M; k_max(h) at both meshes; prediction first. The three vacuum probes at 200 M of this
-   session reproduce FP's tight values to 7e-9 (D-20261201-125406-d4a8a2d).
-   (iii) G-8-16N: data by flux_tools/esf_data.py at lattice h/2.52 (about 1.36e7 particles), processor smoke test
-   with host memory (4N took 31.4 GiB) and a card-memory estimate, deck by make_g3_decks.py, prediction (P-A4: cost
-   [4.5, 8]), queue (chain, cap 8, priority 2).
-3. The note: section "Growth law on two meshes" (sec:g3) is WRITTEN in note/main.tex with Fig. fig_g3legs (a copy of
-   D-20261201-133352-d1a0523/legs_read.png); it compiles (26 pages, pages 14-15 looked at). Owed: a note script that
-   remakes the figure in the note's style (titles without criterion labels), ledger rows for every number of the
-   section (runs D-20261201-133352-d1a0523, D-20261201-124242-d313a1c, D-20261201-133715-bd0780f), a registered
-   run_all, and main.pdf: the rebuilt PDF is 1.34 MB, above this session's 1 MB commit limit, so the committed
-   main.pdf is the old build (the new one is in scratch/D-bh-dress/tmp/note_main_b46.pdf).
-4. Then Claim D at G-12u, the G3 package (CHECKLIST, EVIDENCE, nrpic-stage collect/verify/report) and its verifier.
+   M/8 and M/16 over 100-300 M; k_max(h) at both meshes; prediction first. Those restart files are named in DISK.md.
+3. The note: a note-style script for Fig. 14 (now the reader's figure) and a gauge-leg panel; registered run_all;
+   a PDF under 1 MB (or an orchestrator ruling on the size). Ledger part 12 is in (runs D-20261202-094238-f278326 and
+   D-20261202-094259-acf2af5); section text has the gauge paragraph; pages 13 and 27 looked at.
+4. Then the G3 package (CHECKLIST, EVIDENCE, nrpic-stage collect/verify/report) and its independent verifier.
 
-## What this session did (batch 46)
+## What this session did (batch 60)
 
-- Queued q0128 (G-8-e1) first; K4 (v0.10 = v0.8 bytes on the G-8 deck); closed T-6u, G-12u, G-8-4N.
-- Note under A6 (before the read): which reading needs which part of A5's processor work.
-- Polished probes: vacuum offsets at 4, 8, 16 cells per M (A3); the finder grid on one slice per mesh (0057 item 3).
-- Read G-12u and G-8-4N with legs_read.py (entry 16); grid outcome (entry 17); stage/G3/OPEN.md; REVIEW section 29.
-- Outbox: g3-mesh-leg-read-and-a6-reading (request). Acked: release-core-v0.10, rulings-0057, decision-0058,
-  core's finder-angular-grid message.
+- Closed q0128 (G-8-e1: 206 files, 52.9 GB, 2.19 card-hours) and read it (gauge_read.py, D-20261202-094032-e24dab7,
+  figure looked at): G3-E1 refuted (entry 20); the horizon's coordinate radius halves with shift_eta 1.
+- 16N: data D-20261202-092427-3136ab0 (13613248 dust), deck g3g816n, smoke S-16N D-20261202-092657-5d187c5 (entry 21).
+- continue_chain.sh passes KEEP_RST/KEEP_RST_LIST (and MAX_TERM_IN_A_ROW) from chain/config.sh; dry test 11/11
+  (g2long entry 28; tools/test_continue_keep.sh).
+- DISK.md from a registered reading (D-20261202-092720-6481ed2): 1145 GiB, 624 GiB thinnable, G-12u first (160.7 GiB).
+- Note: ledger part 12 for the section "Growth law on two meshes" plus the gauge leg; the gauge paragraph; notation eta.
+- Acked seven orchestrator messages (rulings 0059, releases v0.11 and v0.12, decisions 0063, 0064, 0069, 0070).
 
 ## Traps (kept; new ones marked)
 
@@ -78,9 +69,9 @@ two cycles. (30) count blocks with `athena -m`; t = 0 horizon mass of these data
 M/12 -2.5e-4. (33) card memory of the uniform family is about 6.1 GiB + 1696 bytes per cell. (34) a production
 `nrpic-run submit` needs `--preregistered <path>`. (35) at M/6 the finder does not settle at t = 0 (reason 6), on
 processors and on the card. (36) G-8's finder minus FK's grows from 6.5e-5 to 1.6e-4: compare polished with polished.
-(37) NEW: `nrpic-run submit` with the local launcher runs the command in the FOREGROUND and is killed with its shell:
+(37) `nrpic-run submit` with the local launcher runs the command in the FOREGROUND and is killed with its shell:
 start it with the Bash tool's background mode, never under `timeout`. A submit checksums every file on its command
-line (restart files of 7 GB take minutes). (38) NEW: a polished probe (polish_probe.py) searches the slice of the
+line (restart files of 7 GB take minutes). (38) a polished probe (polish_probe.py) searches the slice of the
 restart file itself (status time = file time), so compare it with the run's own search at that time only if one
-exists. (39) NEW: the deck grid (16,8) lies 2.2e-4 below (48,24); core recommends (17,16) for new decks; keep (16,8)
-in any deck compared with G-8 or G-12u.
+exists. (39) the deck grid (16,8) lies 2.2e-4 below (48,24); core recommends (17,16) for new decks; keep (16,8)
+in any deck compared with G-8 or G-12u. (40) NEW: shift_eta changes the horizon's coordinate radius (eta 1: half of eta 2); compare members at equal eta, or state the gauge systematic (up to 1e-3 at M/8). (41) NEW: a serial processor smoke test of the 16N deck holds about 33 GiB and is slow (setup 221 s, then several minutes per cycle); give it 40 min. (42) NEW: main.pdf of the note is above 1 MB (1.35 MB); the committed one is the build of 2026-12-01, the current build is in scratch/D-bh-dress/tmp/note_main_b60.pdf. (43) NEW: decks of G3 say 'core-v0.9' in their header but G-8-e1 ran on v0.10 (manifest code.exe is the authority; K3/K4 make them one build on the G-8 deck).
