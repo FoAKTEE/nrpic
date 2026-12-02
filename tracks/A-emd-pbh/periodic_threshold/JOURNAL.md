@@ -2255,3 +2255,21 @@ the spherical lateness; it cannot say which of the two.
   1.4607; P0C within 0.002 of 1.4436 (card and processor deposits differ only by rounding).
 - Wall: each member is cut at 27 min; if a member is cut before its first J inversion, that is recorded and its
   continuation is a later entry (restart files every 15 and at the cut).
+
+## 2026-12-02 06:15 PST (lead of batch 64): RR2 ended; what is read, and against what, before any number of it is computed
+
+State: q0139 (RR2 = S1L-q on release core-v0.10, run A-20261202-062750-f188241) chain/STATUS DONE: segment 1 (job
+6056) to t = 172.7 and segment 2 (job 6066) to t = 343.9 cut at the wall clock, segment 3 (job 6075) from
+rst/peak.00013.rst to t = 360.0 (cycle 37215, tlim); closed with nrpic-run finish (1.7525 card-hours, 1411 files). Every
+continuation is under v0.10, which writes and reads the deposit state (NRPDEP01): the chain is a gate run under 0055 item 3.
+Predictions read against (2026-12-01 04:35, unchanged): (i) first min J <= 0 at t = 345 (bracket (340, 345]) or 350 at
+the latest; refuted at or before 340 or after 350; (ii) along z at the centre; (iii) no found row to t = 360.
+Reader: a2_invariant.py with RR3's arguments for S1L-q (A-20261128-160444-e6c646e: --reference 34.8 --band 32.0 35.5).
+What clause (iii) can claim, written BEFORE counting the rows of segment 3 (RISKS 73): the deck (peak_leak_f) has
+neither trapped_tol_0 nor start_scan_0 (both off when absent, finder_box.md lines 120-123), and to t = 343.5 every
+search ended at reason 4 (mean radius negative) after 2 flow iterations from initial_radius 0.16. So (iii) can claim
+only that the finder as configured accepted no surface (no false horizon was produced). It cannot claim that a candidate
+was tested and rejected as not trapped (the trapped test is off and the mass rule was never reached), nor that no
+trapped surface existed (a flow that inverts from 0.16 in two steps says nothing about smaller spheres). Reason 4 from a
+sphere with positive expansion is what finder_box.md line 92 shows for a slice with nothing trapped (P0L6 t = 130). A
+claim of the second kind needs an offline search with start_scan (and trapped_tol) on rst/peak.00014.rst (t = 360).

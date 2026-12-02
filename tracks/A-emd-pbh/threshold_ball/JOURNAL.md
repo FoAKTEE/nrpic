@@ -1198,3 +1198,15 @@ the 32/16 member gives 0.39484105, larger by 2.3e-4 relative (8.96e-5 M), at the
 mean radius moves from 0.16844 to 0.16846. The ball's horizon masses on the deck grid are good to ~2e-4 relative:
 far below the bracket widths of the threshold scan and the m_AH >= 0.390 rule (decision 0057 item 3 met for the
 ball; quote "ntheta 16, lmax 8; 32/16 larger by 2.3e-4 at t = 48 on RT2a-B").
+
+## Entry 23, 2026-12-02 06:15 PST (lead of batch 64): DL ended; state before any number of it is read
+
+q0140 (DL = A-20261202-102910-0e8d04c, ball d0.42, mesh B one level up inside |x| < 32, outer faces at 64, release
+core-v0.10 card build) chain/STATUS DONE in ONE segment (job 6072, 04:09-04:51 PST, t = 51.0 at cycle 6528, the cycle
+count of RT2a-B; never continued). Read against DL1-DL3 and the condition-(a) clause of entry 23 as written (04:39 PST
+2026-12-01). Reader: rt2a_judge.py with members B-F (RT2a-B, A-20261128-164121-9ce7b8a) and DL; DL3 (line rms of
+con_H over 13 < |x| < 32 at t = 20 and 30) is not in that reader and is computed by a new registered script
+dl_line_rms.py. Condition (a) is stated in every normalisation the track has used: (1) as written, exterior ||H|| over
+the exterior ||16 pi E|| at the first region row with a found horizon at or after persistent detection; (2) exterior
+||H|| over the whole-box ||16 pi E|| at the same time; (3) over the whole-box ||16 pi E|| of t = 0; (4) the parts inner
+(horizon to 4.25), middle (4.25-13), outer (13 to the faces) in each; (5) the x-line ratio outside the finder radius.
