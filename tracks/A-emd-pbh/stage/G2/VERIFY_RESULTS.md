@@ -1,12 +1,12 @@
 # Re-verification: A-emd-pbh G2
 
-`harness/bin/nrpic-stage verify A-emd-pbh G2` on 2026-12-02T14:24:34Z, clean export of commit `705f5d174698` in `scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-705f5d1-20261202T142231Z`. Result: **FAIL**.
+`harness/bin/nrpic-stage verify A-emd-pbh G2` on 2026-12-02T14:25:43Z, clean export of commit `c87213b10848` in `scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-c87213b-20261202T142444Z`. Result: **FAIL**.
 
 | Check | Result | Message |
 |---|---|---|
-| clean | FAIL | 6 uncommitted paths: commit them first (tracks/A-emd-pbh/HANDOFF.md, tracks/A-emd-pbh/JOURNAL.md, tracks/A-emd-pbh/RISKS.md, tracks/A-emd-pbh/STATUS.md, tracks/A-emd-pbh/periodic_threshold/JOURNAL.md) |
+| clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 705f5d174698 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-705f5d1-20261202T142231Z/tree |
+| export | PASS | clean export of c87213b10848 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-c87213b-20261202T142444Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: scope/SCOPE.md; verifier's report VERIFIER.md |
@@ -17,7 +17,7 @@
 | runs | FAIL | 1 of 420 runs have problems; 1 waived |
 | runs-waived | WARN | failures of the manifest check waived: 1 runs named in main's coord/WAIVERS.md (decision 0019 item 6): A-20261121-064515-aa13c8f: the gate reviewer's failed first attempt; its scratch script was edited for the rerun A-20261121-064537-2bcf310 |
 | run-notes | WARN | 80 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | 41858 output files: 17 hashed again (bytes read, 0.7 MB), 41841 taken from the cache (1059.44 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
+| checksums | WARN | 41858 output files: 0 hashed again (bytes read, 0.0 MB), 41858 taken from the cache (1059.45 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
 | status | PASS | STATUS.md has 38 lines |
 | rerun | PASS | 11 of 11 scripts and commands ran cleanly in the export |
 | compare | PASS | 21 regenerated files compared with the committed ones; 0 differ beyond tolerance (rtol 1e-06, atol 1e-12, PNG rms 0.005) |
@@ -149,10 +149,10 @@
 
 ```
 {
- "rehashed_files": 17,
- "rehashed_bytes": 680133,
- "cached_files": 41841,
- "cached_bytes": 1059444827710,
+ "rehashed_files": 0,
+ "rehashed_bytes": 0,
+ "cached_files": 41858,
+ "cached_bytes": 1059445507843,
  "full": false,
  "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
  "notes": []

@@ -1,15 +1,15 @@
 {
   "track": "A-emd-pbh",
   "gate": "G2",
-  "commit": "705f5d174698bdfb3d1c86d3ce8544b7aefd4181",
-  "verified_utc": "2026-12-02T14:24:34Z",
-  "export": "/data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-705f5d1-20261202T142231Z",
+  "commit": "c87213b10848d622b1b0e2056e77324fc7bbbcb0",
+  "verified_utc": "2026-12-02T14:25:43Z",
+  "export": "/data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-c87213b-20261202T142444Z",
   "result": "FAIL",
   "checks": [
     {
       "check": "clean",
-      "status": "FAIL",
-      "message": "6 uncommitted paths: commit them first (tracks/A-emd-pbh/HANDOFF.md, tracks/A-emd-pbh/JOURNAL.md, tracks/A-emd-pbh/RISKS.md, tracks/A-emd-pbh/STATUS.md, tracks/A-emd-pbh/periodic_threshold/JOURNAL.md)",
+      "status": "PASS",
+      "message": "worktree clean (outside the stage directory being assembled)",
       "detail": null
     },
     {
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of 705f5d174698 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-705f5d1-20261202T142231Z/tree",
+      "message": "clean export of c87213b10848 (HEAD) in /data/haiyangw/nrpic/scratch/A-emd-pbh/tmp/stage-verify/A-emd-pbh-G2-c87213b-20261202T142444Z/tree",
       "detail": null
     },
     {
@@ -265,12 +265,12 @@
     {
       "check": "checksums",
       "status": "WARN",
-      "message": "41858 output files: 17 hashed again (bytes read, 0.7 MB), 41841 taken from the cache (1059.44 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
+      "message": "41858 output files: 0 hashed again (bytes read, 0.0 MB), 41858 taken from the cache (1059.45 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
       "detail": {
-        "rehashed_files": 17,
-        "rehashed_bytes": 680133,
-        "cached_files": 41841,
-        "cached_bytes": 1059444827710,
+        "rehashed_files": 0,
+        "rehashed_bytes": 0,
+        "cached_files": 41858,
+        "cached_bytes": 1059445507843,
         "full": false,
         "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
         "notes": []
