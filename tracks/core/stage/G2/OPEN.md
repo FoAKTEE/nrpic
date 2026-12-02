@@ -25,7 +25,7 @@ q0131 (0.092 card-hours, job 6000). Costs are [JUDGEMENT] unless a run is named.
    corrected model (`analysis/c2_os/blocks_model2.py`) gives 288 -> 344 -> 400 -> 1632 and the
    processor run gives the same counts at the regrids of cycles 9, 17 and 25. h7 is re-entered
    with `max_nmb_per_rank = 1800` (about 59 GB on the card) on the same card build as its
-   partners (`.work/build_gpu_v09`): queue entry QID_H7 (priority 2, prediction C2-OS4 in
+   partners (`.work/build_gpu_v09`): queue entry q0160 (priority 2, prediction C2-OS4 in
    `JOURNAL.md`), about 0.6 card-hours (model 0.57). **h8 does not fit on one card**: the model
    gives 3816 blocks (about 125 GB at 32 to 33 MiB per allowed block of 16^3), and a half-size
    root box still 3368. So the mesh leg at the horizon on one card is l7 (horizon on level 6)
@@ -52,7 +52,7 @@ q0131 (0.092 card-hours, job 6000). Costs are [JUDGEMENT] unless a run is named.
    export (about 1 h of processors, no card) and orch's waiver line for the four runs whose
    branch executables were republished after the run, and for row 4's pre-program directory.
 
-**Can the package go to its gate review after one more card job?** No. After h7 (QID_H7) the
+**Can the package go to its gate review after one more card job?** No. After h7 (q0160) the
 package still lacks: the ruling on C2's mesh leg (or h8 on two cards), row 3 (about 4.6
 card-hours and the oblate merge), row 4 (b) (about 1 card-hour), and C6 (orch's waiver). The
 nearest point at which a gate review makes sense is after h7, the row-4 control and the oblate
