@@ -24,7 +24,7 @@ All runs on processors, 0 card-hours.
 | 10 | Option absent: bytes of the release (core: of v11, 75/75 and 42/42) | 26 of 26 output files of the tensor-only deck identical to release v12 athena_cpu, restart files included (E-20261202-091559-2fd48c7, -093449-093d5ad) | reproduced (against v12) |
 | 11 | Kick part of M at k != 0 falls to 0.1-2 % for t <= 1.5, 6-15 % from t = 2 (Q1/parts) | 0.38, 0.14, 0.90 % at 0.54, 1.03, 1.52; 6.5 % at 2.01 | reproduced |
 | 12 | Box mean of M unchanged (sec. 8.1) | equal to 8e-6 relative; it cannot be reached by any divergence (DERIVATION 3, k = 0) | reproduced |
-| 13 | First order unchanged: odd TT of gt within 8e-11 (Q2); phi within 1.2e-10 | odd TT 0.9-1.0e-10 relative; odd phi 0.7-1.2e-10 | reproduced with another number (same order) |
+| 13 | First order unchanged: odd TT of gt within 8e-11 (Q2); phi within 1.2e-10 | odd TT 0.9-1.0e-10 relative; odd phi 0.7-1.2e-10; shell power of odd phi over open shells within 1.8e-10, total power within 1.4e-11 (a first reading over all shells, 5.9e-4, was dominated by shells whose window is closed) | reproduced with another number (same order) |
 | 14 | Second-order TT field unchanged within 1e-4 (rounding) (Q3) | even TT of the pairs 2.6-5.5e-4 relative; TT part of gt(on) - gt(off) 3.7-7.8e-4 of the even TT part, while the full difference is 1e4 times its TT part | reproduced with another number (rounding level of gt ~ 1 against an even TT part ~ 3e-13 is ~3e-4) |
 | 15 | Even K of a tensor-only run: factor 13 at t = 0.54, 6.8-8.5 at 1.03-2.01 (Q4) | 13.1, 8.0, 8.5, 6.8 | reproduced |
 | 16 | Scalar pair: second-order phi moves by 4 to 46 %, K by 1.5-6.7, chi by 3-13 (Q6) | 4.1 % (0.10), 12 % (0.49), 46.5 % (0.88), 26 % (0.98), 8.9 % (1.18); K 1.5-6.7; chi 3.3-12.7 | reproduced (same numbers) |
@@ -32,7 +32,7 @@ All runs on processors, 0 card-hours.
 | 18 | NOT TESTED by core: several MeshBlocks | 8 MeshBlocks of 16^3: every dumped field identical in value to one MeshBlock | new: holds |
 | 19 | NOT TESTED by core: restart with the option | restart from t = 0 (12/12 files) and from t = 1.03 (6/6) byte-identical (E-20261202-094050-a1ba8ae) | new: holds |
 | 20 | NOT TESTED by core: noise_tensor_mode_eq = lattice | kick part with/without 0.38, 0.14, 0.91, 6.5 % (as shells) | new: holds |
-| 21 | NOT TESTED by core: 64^3 | see part 5 | (below) |
+| 21 | NOT TESTED by core: 64^3 | tensor-only even-K ratio 13.2 (t = 0.52), 8.5 (1.01) against 13.1, 8.0 at 32^3; scalar pair even phi change 12.1 % (0.49), 26.4 % (0.98), even K 3.56, 1.62, even chi 12.7, 4.39: the 32^3 values to three digits (E-20261202-094829-c91e484, analysis E-20261202-104436-9222dcc) | new: holds, mesh-independent |
 | 22 | Central claim (0069 item 2): second-order scalar quantities differ by order one, TT does not; the constraints do not narrow the family | rows 14-16 and part 5 | reproduced; argument below |
 
 ## Part 5: the central claim of decision 0069 item 2
@@ -87,7 +87,20 @@ the constraints fix 4 of 7 functions and leave second-order scalar quantities fr
   bounded by running two or more members (core's option and the first-order kick, as ruled in 0069 item 2(c);
   members (a) or (b) would widen the bracket), not removed by a code change.
 
-**64^3.** (to be completed)
+**64^3** (run E-20261202-094829-c91e484, same 1054 modes, analysis E-20261202-104436-9222dcc). The tensor-only
+ratio of rms(K - <K>) with/without the option is 13.2 at t = 0.52 and 8.5 at 1.01 (32^3: 13.1 at 0.54, 8.0 at
+1.03); the scalar pair's second-order phi changes by 12.1 % (t = 0.49) and 26.4 % (0.98), K by factors 3.56 and
+1.62, chi by 12.7 and 4.39, which are the 32^3 numbers to three digits. "Order one" is a property of the
+completion, not of the mesh: the fields involved are band-limited (|n| <= 8, products to 16) and resolved at
+32^3 to the third digit.
+
+**A scale for what it does to non-Gaussianity [scouting; not the delta N reading].** On the slice, with
+zeta ~ -(1/2) delta ln chi, the rms of the second-order (even) part over the square of the rms of the
+first-order (odd) part is 1.35 without and 3.22 with the option at t = 0.49, 2.99 and 13.1 at 0.98, 7.1 and 21.9
+at 1.18 (scalar pair, 32^3; the same at 64^3). A local f_NL-like quantity of the box therefore moves by a factor
+2 to 4 between the two members at these early times. Whether this survives to the end-of-run delta N statistics
+is what the paired set of decision 0069 item 2(c) measures; decision 0069 already rules that such statistics
+carry the dependence on the completion.
 
 
 ## Blocking
@@ -110,7 +123,7 @@ coarse-graining of an exact solution does not single one out because the window 
 constraint operators at second order. The member we implement leaves the first-order fields and the
 second-order tensor field unchanged to rounding but changes second-order scalar quantities at order one (the
 second-order part of K by a factor 7 to 13, the second-order field perturbation by 4 to 47 per cent on 32^3
-cells; [64^3 numbers]). Every statistic of the curvature perturbation beyond first order that we quote is
+cells, the same to three digits on 64^3 cells). Every statistic of the curvature perturbation beyond first order that we quote is
 therefore given for the first-order kick (the papers' formalism) and for the consistent member, and the
 difference is stated as a systematic of the formalism at second order, not as an error of either run."
 
@@ -124,7 +137,7 @@ difference is stated as a systematic of the formalism at second order, not as an
   member of the family (commutator of the window with the constraint operators) and that a time-shift member
   exists; (2) the "NOT TESTED" list of the READY file can now cite this check for several MeshBlocks (identical
   values), restart (byte-identical from t = 0 and from t = 1.03), the lattice mode equation (same reduction) and
-  64^3 [result]; (3) nothing else.
+  64^3 (the 32^3 numbers to three digits); (3) nothing else.
 - To the orchestrator: none.
 
 ## Not done (and why)

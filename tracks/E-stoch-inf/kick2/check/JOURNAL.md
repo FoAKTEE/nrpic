@@ -148,3 +148,23 @@ E-20261202-094050-a1ba8ae, slice comparison E-20261202-094052-15d9bf8.
   correlation falls to 0.46 at 1.18 because the box mean stays.
 
 Prediction for C64 stands as written in entry 3 (runs not yet started: cores of Track E all busy until 01:45).
+
+## Entry 5 (2026-12-02 02:50 PST): outcomes of C64 and of the final analysis; close of the package
+
+Runs: 64^3 members E-20261202-094829-c91e484 (6 members, 1.6 GB, 2 cores, ~55 min wall; the first submission
+waited for cores and was withdrawn, the second waited 1 min), final analysis E-20261202-104436-9222dcc (kopt.json,
+fig_opt_tensor.png and fig_opt_scalar.png with the 64^3 points, both looked at), figures of parts 2-3
+E-20261202-094938-b84cd80 (fig_pred_tensor.png, fig_pred_scalar.png, looked at).
+- C64 HELD, more tightly than predicted: even-K ratio 13.2 (t = 0.52) and 8.5 (1.01) at 64^3 against 13.1 and
+  8.0 at 32^3; scalar pair even phi 12.1 % and 26.4 %, K 3.56 and 1.62, chi 12.7 and 4.39 at t = 0.49, 0.98,
+  equal to the 32^3 values to three digits. The order-one dependence is not a mesh effect.
+- S2 shell power, measured over open shells (power above 1e-3 of the largest): within 1.8e-10 (HELD as predicted,
+  1e-6); total power within 1.4e-11. The earlier 5.9e-4 (entry 4) was the closed shells.
+- New reading (no prediction was written for it; scouting): rms(second-order ln chi)/(rms first-order ln chi)^2
+  (with zeta ~ -delta ln chi/2) rises from 1.35 to 3.22 (t = 0.49), 2.99 to 13.1 (0.98), 7.1 to 21.9 (1.18) with the
+  option, at 32^3 and 64^3 alike: a slice-level scale of local non-Gaussianity that moves by a factor 2 to 4.
+- Comparison with core's reference sf_kick2.py, read only now: same method; implementation differences in
+  README.md; no difference of result.
+- Package closed: CHECK.md (verdicts, part 5, blocking line none, wording, requests), CARDS.md (no entry),
+  README.md. Not done: CHECK.md "Not done". Disk written by this package: 1.38 GB + 1.6 GB + 36 MB + small
+  analyses under scratch/E-stoch-inf/ (nothing deleted). Card time: 0.
