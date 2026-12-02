@@ -1728,3 +1728,33 @@ Entry b69-2 (2026-12-02T20:37Z): outcome A; prediction B for the reading (before
      to the inflation-era files (last time, a and H of sf.dat), k aligned as the notebook does, gives the
      -3 curve of the paper's appendix figure (rendered in scratch: peak about 1e-22 near 5 k_ref) within a
      factor 3. Refuted: a factor above 3, or a peak outside 3-7 k_ref.
+
+Entry b69-3 (2026-12-02T20:45Z): outcome B (run kb-20261202-203720-367fd47, closed; figure fig_package.png
+looked at: E's tree-level curves lie on the package's from 0.1 to 100 k_ref except at the infrared dip; the
+package's eta_H(N) and E's w = 0.2069 template are indistinguishable by eye; the inflation-era panel sits
+seven decades above the paper's appendix figure).
+- B1 HOLDS: tree-level peaks 0.99746e-3 at 4.2528 k_ref (Case I, Pot_Scan_Case_I/-3._spectrum.txt) and
+  0.99484e-3 at 4.2181 k_ref (large NG, Pot_Scan_Case_I_etaIII=-5/-3_spectrum.txt); E 4.2516 and 4.1870
+  (ratios 0.9997, 0.9926).
+- B2 HOLDS: the package's large-NG eta_H(N) (from -3_PhiP.txt) is the four-stage tanh template with ALL
+  THREE widths 0.200 (fixed levels 0, 8, -5, 0: 0.2001, 0.1997, 0.2001, rms 6.4e-4; free levels 8.009,
+  -5.002: 0.2004, 0.2000, 0.2003), joins at N_in, N_in + 0.5978, N_in + 1.5976; eta_H peaks at 7.03. Case I:
+  widths 0.4999, 0.4998, joins at N_in and N_in + 1.7558 (the table's formula gives 1.73).
+- B3 HOLDS: the anchor is phi = 3.5, phi_N = -0.113137 (eps = 0.0064) exactly 7.000 e-folds before N_in in
+  both rows (Phi.txt, PhiP.txt start at N - N_in = -7); V(3.5) = 3.17675e-9 in both rows (potential.txt;
+  0.73 per cent below the printed 3.2e-9), so the rows differ only in Delta N. H(N).txt is the same
+  background on a clock that starts at the anchor (H(0) = sqrt(V/(3 - eps)) to 6e-16 relative).
+- B4 HOLDS: E over package, tree level, over [0.3, 3] k_peak: Case I 1.0013-1.0028, large NG 0.978-1.083;
+  outside that band the ratio departs near the infrared dip (0.06-0.1 k_ref, below the box) and around the
+  zero at 15 k_ref (large NG 0.56-2.39 over E's whole range, Case I 0.40-3.91).
+- B5 FAILS: the code paper's formula (2506.11797v2 L791-794, the notebook's post-reheating recipe) applied to
+  the inflation-era spectraGW.dat/spectraGWdot.dat at the last time (a = 1024.05, H = 2.993e-5) gives a peak
+  of 1.25e-15 at 7.6 k_ref, about 1e7 above the appendix figure's -3 curve (about 1e-22 near 5 k_ref). The
+  normalisation of that figure is not in the package (no notebook cell makes it): [TO VERIFY]; only the raw
+  arrays are given to Track E.
+- Units read: modes.dat is the mean effective |k| per bin in reduced Planck units, comoving with a = 1 at the
+  lattice start (first bin = 1.4164 k_IR, k_IR = 2 pi rescale_B / L = 3.4414e-5); the lattice starts at
+  phi = f0 = 2.918124, 1.94 e-folds before N_in; physical k_ref = e^{1.94} H(N_in) = 2.170e-4 (Case I),
+  2.168e-4 (large NG); the notebook's alignment uses 2.261e-4 and 2.210e-4 (4.2 and 1.9 per cent larger).
+  k_IR = 0.159 k_ref, first bin 0.22 k_ref, per-axis Nyquist 40.6 k_ref, last bin 44.8 k_ref (physical k_ref).
+- Failed predictions so far this session: A4 (inputs absent: they are present as background tables), B5.
