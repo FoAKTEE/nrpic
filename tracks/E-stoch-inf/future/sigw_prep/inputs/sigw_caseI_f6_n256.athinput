@@ -1,7 +1,7 @@
 # future/sigw_prep (Track E helper, batch 67, 2026-12-02): caseI of arXiv:2604.03628 (table row P:L398-429) at
 # P_tree^max = 1e-3, Delta N = 1.730000, form f6 (every mode in its vacuum state on the slice, window at 3/4 k_Nyq, kicks off), 256^3.
-# Written by scripts/make_decks.py from the reconstruction run E-20261202-183137-1aae4b0 (results.json). Potential: the exact
-# Hamilton-Jacobi reconstruction from eta_H(N) (JOURNAL entry 1), tanh joins of width 0.5 (2410.23942 L178), anchor
+# Written by scripts/make_decks.py from the reconstruction run E-20261202-185017-0407700 (results.json). Potential: the exact
+# Hamilton-Jacobi reconstruction from eta_H(N) (JOURNAL entry 1), tanh joins of width 0.500000 (U:L178), anchor
 # of 2410.23942 L260-264 at N_CMB = N_in - 2.000000; tabulated as V - V0, v_offset = V0 (decision 0075 item 5).
 # Units: G = c = 1, time 1/H(N*), a = 1 at N* = -2 e-folds before N_in (2410.23942 L480), phi_code = -phi/sqrt(8 pi);
 # k_ref = 7.3112672017 a*H*; box 2 pi/L = 0.22 k_ref (2410.23942 L478); band |n| <= 127 (k <= 27.940 k_ref).

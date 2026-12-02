@@ -1,4 +1,4 @@
-# future/sigw_prep: caseI of arXiv:2604.03628 (row P:L398-429), P_tree^max = 0.001, Delta N = 1.730000, joins tanh width 0.5 (U:L178)
+# future/sigw_prep: caseI of arXiv:2604.03628 (row P:L398-429), P_tree^max = 0.001, Delta N = 1.730000, joins tanh width 0.500000 (U:L178)
 # anchor U:L260-264 at N_CMB = -2.000000; V_CMB = 3.2189801219e-09; code units from N* = -2.0 (H* = 3.2789657159e-05 Planck); phi_code = -phi/sqrt(8 pi)
 # V - V0 tabulated; v_offset = V0 = 1.19125485467495004e-01 (decision 0075 item 5); node 1620 is N*
 # phi  V-V0  dV/dphi

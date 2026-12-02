@@ -192,9 +192,9 @@ def main():
             res["bg"][f"{model}_release_vs_defects"] = dict(
                 max_rel_Pi=float(np.max(np.abs(px[:nmin]/py[:nmin] - 1))),
                 max_abs_phi=float(np.max(np.abs(fx[:nmin] - fy[:nmin]))), n=int(nmin))
+    summary(res)
     with open(os.path.join(a.out, "read_pairs.json"), "w") as fp:
         json.dump(res, fp, indent=1, default=float)
-    summary(res)
     figures(res, a.out)
 
 
@@ -211,7 +211,17 @@ def summary(res):
                   f" TT even g max {np.max(d['tt_g_even']):.3e} A {np.max(d['tt_A_even']):.3e};"
                   f" TT odd g {np.max(d['tt_g_odd']):.3e}; finite {d['finite']} {d['tt_finite']}")
         for tag, c in r["con"].items():
-            print(f"  con {tag}: max <|H|/[H]> {np.max(c['H_ratio']):.3e} max <|M|/[M]> {np.max(c['M_ratio']):.3e}")
+            im = int(np.argmax(c['M_ratio']))
+            print(f"  con {tag}: max <|H|/[H]> {np.max(c['H_ratio']):.3e} max <|M|/[M]> {np.max(c['M_ratio']):.3e}"
+                  f" at t = {c['time'][im]:.3f}; last {c['M_ratio'][-1]:.3e}")
+        d = r["dumps"][-1]
+        n2 = np.array(d["tt_n2"])
+        lo = n2 <= n2.max()/4
+        ev, od = np.array(d["tt_g_even"])[lo], np.array(d["tt_g_odd"])[lo]
+        print(f"  Q3 last dump: even TT of gt above 10 x odd TT on {np.mean(ev > 10*od):.3f} of the lower-half shells"
+              f" (median even/odd {np.median(ev/np.maximum(od, 1e-300)):.3e}); even finite {d['tt_finite']}")
+        r["Q3_last"] = dict(frac_even_gt_10odd=float(np.mean(ev > 10*od)),
+                            median_ratio=float(np.median(ev/np.maximum(od, 1e-300))))
     for b, r in res["bg"].items():
         print(b, {k: v for k, v in r.items() if not isinstance(v, list)})
 
