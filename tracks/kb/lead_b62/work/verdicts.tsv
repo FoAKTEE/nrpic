@@ -1,0 +1,11 @@
+claim_id	stratum	verdict	where
+992	S	right	L247-250 E terms absent in Gong's formulas used by De Luca and I-T; L461 residual T0(k); L466 properly fixed synchronous = Newton; L472 superhorizon-regular choice differs
+995	S	right	L111-112 E omitted; L624 T_beta has -ln(x/sqrt3); L632 ln ln growing mode is a gauge mode; L634-637 I_Syn = I_N after dropping it; L642 not a good gauge
+996	G	right; locator incomplete	content at L1502, L1506, L1533, L1789, L842-844; X_ij definition starts at L1735 (locator began L1737); relocated
+997	K	right	L126-128 longitudinal gauge, spatial metric (1-2Psi) delta + h/2
+998	L	right	L300 sharp window; L310-311 H fixed at start; L370 N_L = 64; L445-451 shell width 1; L518 sigma = 0.1, a(0) H L = 2 pi; L545-547 classical delta N; L746 same lattice set-up
+1000	W	wording wrong in one clause	L1217 beyond-Horndeski not in the examples, L1219 included in the formalism ('not treated' wrong); arXiv id 2407.08775 only in mybiblio.bib L4331; superseded
+1001	W	right	L90 modified harmonic gauges, strongly hyperbolic at weak coupling; L122 harmonic gauge not well posed even at weak coupling; L226 the degeneracy of pure-gauge and gauge-violating eigenvalues
+994	R	right	L236-245 h^N = h + P(sigma sigma + E E), any gauge; L248 detector measures h^N; L291 scalar squared only; L294 energy density keeps a gauge ambiguity
+991	R	right	L172-179 source in T_psi, T_sigma only; printed T_sigma ~ -3 sqrt3/x^2 diverges at x -> 0 while L313-314 give sigma ~ -Psi0 eta/2 (linear); run G C1 (kb-20261202-105456-6a5b413) reproduces the corrected form to 4.8e-14
+990	R	right	L78 abstract; L191 difference formula as quoted, ~1/x; L197 asymptotes coincide; L300 TT gauge phi = B = 0

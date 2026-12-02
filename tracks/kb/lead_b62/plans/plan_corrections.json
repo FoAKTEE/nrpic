@@ -1,0 +1,28 @@
+{
+ "by": "kb-lead-b62",
+ "actions": [
+  {
+   "do": "supersede",
+   "id": 1000,
+   "origin": "tracks/kb/lead_b62",
+   "evidence": "lead b62 reading (run kb-20261202-105622-d021c8d): L1217 says beyond-Horndeski theories were not looked at in the examples, L1219 that alpha_H != 0 is included in the formalism, so 'are not treated' was wrong; the arXiv id 2407.08775 is not at the locators (only in mybiblio.bib L4331), replaced by the citation as printed (figueras_well-posed_2024, a preprint, L1208); the source rule is stated for the Horndeski case (L1223)",
+   "text": "Launay et al. (stochastic scalar-tensor inflation): the first fully nonlinear NR simulations of inhomogeneous inflation beyond GR used GRFolres and rest on well-posedness results for classes of Horndeski theories in suitable gauges and variables, guaranteed at weak coupling for scalar-tensor theories, with a preprint (Figueras et al. 2024) extending it to all polynomial vacuum EFTs beyond weak coupling; in the Horndeski case the stochastic sources need only the prefactors of the scalar and graviton Mukhanov-Sasaki actions; beyond-Horndeski theories (alpha_H != 0, higher time derivatives in the equations of motion) are included in the formalism but not worked out in the paper's examples.",
+   "label": "fulltext",
+   "kind": "result",
+   "paper": "2606.07467",
+   "track": "E-stoch-inf",
+   "locator": "2606.07467v2:draft.tex:L1201-1209; 2606.07467v2:draft.tex:L1216-1223"
+  },
+  {
+   "do": "relocate",
+   "id": 996,
+   "evidence": "lead b62 reading: the definition of X_ij starts at L1735 (its delta_ij term at L1735-1736); the locator started at L1737",
+   "locator": "1911.09689v3:Draft-v3.tex:L1501-1506; 1911.09689v3:Draft-v3.tex:L1533; 1911.09689v3:Draft-v3.tex:L1735-1797; 1911.09689v3:Draft-v3.tex:L842-844"
+  },
+  {
+   "do": "annotate",
+   "id": 1004,
+   "evidence": "lead b62 check against run G (kb-20261202-092018-22535c4, rerun bit-identical as kb-20261202-105456-6a5b413, part_C.C2_EdEd_vs_IT_L191): the E'E' term agrees with I-T L191 to between 7.0e-12 (u=2.5, v=2) and 1.4e-7 (u=1, v=0.01) over the five (u, v) pairs; the claim's range '4e-11 ... 1e-7' is printed loosely (both ends); the growth figures (-1.63e2 ... -6.11e6, GW level 2.27, 1.4e-10 with the fixed gauge) agree"
+  }
+ ]
+}

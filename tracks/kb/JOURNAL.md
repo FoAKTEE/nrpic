@@ -1118,3 +1118,26 @@ Entry b62-1 (2026-12-02T10:55Z): predictions, written before any rerun, ingest, 
   golden hybrid 28/32 papers (27-29) and 23/32 locations (22-24); C8 equation sample is redrawn because
   the paper list grows (it did last time), so its exact count may move: 38-41 of 41; snapshot holds
   1006 claims, every locator row resolved. Refuted by any figure outside these ranges.
+
+Entry b62-2 (2026-12-02T10:58:12Z): outcomes G1, G2, I1, S1, S2; prediction C1.
+- G1 HOLDS: run kb-20261202-105456-6a5b413 (gauge_check.py --n 16, 9 s) gives gauge_check.json equal
+  to the helper's kb-20261202-092018-22535c4 in every number (only wall_s differs) and a byte-identical
+  figure; A2 residual 1.9e-15 (t = 0.4) and 1.5e-15 (t = 1.3), halved-term control 0.18 and 0.13.
+  Figure read (three panels: scatter on the equality line, I-T L191 against the E'E' term, growth of
+  the E terms with D1 = 0); the left panel shows agreement only at plotting scale, the residual is in
+  the JSON; the legend of the right panel overlaps a curve (cosmetic).
+- G2 HOLDS: part A builds g~_mn(y) = J^a_m J^b_n g_ab(x(y)) with x = y + eps xi + eps^2 w and Taylor-
+  expands g0(t + eps xi0 + ...) and h1(y + eps xi) itself (gauge_check.py L171-195); the right-hand side
+  of (9.1) is coded separately (L121-132); the Lie-derivative rule is not used on the "exact" side.
+- I1 HOLDS: run kb-20261202-105443-7468e23 (ingest 7.0 s, {"ok": 3}; equation tags 1250; vectors 89
+  chunks and 265 equations, check clean); remap touched only 994 (3 rows) and 995 (2 rows).
+- S1 REFUTED (two defects where I allowed one): sample run kb-20261202-105622-d021c8d (seed 6220261202;
+  strata G 996, K 997, S 992 995, L 998, W 1000 1001; drawn 994, 991, 990). 8/10 right as worded; 996
+  right but its locator begins at L1737 while X_ij is defined from L1735; 1000 wrong in one clause
+  (beyond-Horndeski "not treated": L1219 says it is in the formalism, L1217 only not in the examples)
+  and it quotes an arXiv id found only in the bibliography. Ledger tracks/kb/lead_b62/work/verdicts.tsv.
+- S2 HOLDS for 1003, 1005, 1006 (numbers in the run outputs to the printed digits) and in part for 1004:
+  the agreement range is printed "4e-11 ... 1e-7" while run G gives 7.0e-12 ... 1.4e-7.
+- C1 (prediction for the corrections, plan tracks/kb/lead_b62/plans/plan_corrections.json; dry run in
+  scratch/kb/tmp/b62/dry_corr gave 1000 -> 1007, 996 with 4/4 rows resolved, others unchanged): the
+  registered apply gives the same, others.json agree, 1007 with 2/2 rows resolved, 1004 annotated.
