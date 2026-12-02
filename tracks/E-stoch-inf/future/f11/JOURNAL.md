@@ -176,3 +176,18 @@ used. The members are rerun one per submission (`inputs/one_<member>.list`). Les
 - R3_P32b (sigma = 0.1): var(lin)/var(WR) - 1 below 0.01 at every N_b; nonlinear statistics as for P32a within a
   factor 2 (same band of injection times, amplitude set by eps1 at injection).
 Refuted: variants differing at linear amplitude, a lin/WR excess outside the ranges, a3 skewness not above m1.
+
+## Entry 7 (2026-12-02 01:55 PST): R2, the box band without the box's sampling (langevin_r2.py)
+
+`scripts/langevin_r2.py`: paper A's equations driven at one point by the Gaussian noise process of a box's band
+and window (covariance summed over shells, eigen-decomposition on the time grid, 50 000 independent paths),
+variants alpha^3, 1, linear; bands N = 32..256, sigma = 1, 0.1. Disclosure: a debugging execution with 500
+paths (unregistered, `scratch/E-stoch-inf/tmp/f11_dbg_r2`, not cited) preceded this entry; I saw std(dN) at
+N_b = 4, 5, 6 of about 0.064, 0.22, 0.27 (sigma = 1, N = 256) and 0.049, 0.18, 0.23 (sigma = 0.1, N = 256),
+against R1 (repro/langevin, tuned background, Stratonovich Heun, results/langevin.json variant bg_tuned) 0.041,
+0.152, 0.191. Predictions for the registered 50 000-path run: (a) its std(dN) equal the debug values within 10
+per cent (500-path sampling); (b) the linear variant's variance equals the first-order lattice sum W R + D_k of
+linear_lw.py for the same band (var_LW) within 3 per cent (50 000 paths: 0.6 per cent sd on a variance); (c) for
+sigma = 0.1 the ratio std(R2)/std(R1) at N_b = 6 exceeds 1.1 (window, colour and the USR mode function at N_b = 2
+against paper A's (3/2pi) H/sqrt(2 eps1) on the background); refuted if (b) fails (R2's covariance or the linear
+reference is wrong) or (a) is off by more than 20 per cent.
