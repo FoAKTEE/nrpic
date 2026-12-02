@@ -26,9 +26,12 @@ computed in a named run; [BACKGROUND]; [JUDGEMENT]; [TO VERIFY].
 | `scripts/ref_design.py` | registered reference run: R1-R7 of journal entry 1, freezing, smoothing, one-point variances for STOLAS's range and the boxes, per-shell sampling errors; figures `fig_f4_spectrum`, `fig_f4_design` |
 | `scripts/make_deck.py` | writes a deck: table (tanh-smoothed kink, 25 rows per delta over phi0 +- 12 delta), mode file (f4ref, Bunch-Davies at k/aH = 100), input file with `dump_vars` |
 | `scripts/run_list.sh` | runs a list of decks on the release processor build (key v12) or its threaded build (key omp) |
-| `scripts/f4_read.py` | reading of the runs: R^NR per injected mode (the extraction of repro/figs dumppass.py), paired leg against the realisation's own linear field, lockstep against f4ref, background, constraints; figures `fig_f4_paired`, `fig_f4_ref`, `fig_f4_step`, `fig_f4_con` |
+| `scripts/f4_read.py` | reading of the runs: R^NR per injected mode (the extraction of repro/figs dumppass.py), paired leg against the realisation's own linear field, lockstep against f4ref, background, constraints, step and smoothing pairs; figures `fig_f4_paired`, `fig_f4_ref`, `fig_f4_step`, `fig_f4_con` |
+| `scripts/f4_zeta.py` | F4-c pipeline: delta-N map of zeta per cell to STOLAS's end surface with a vectorised twin of the code's table potential (checked against f4ref at five phi), sigma against the realisation's own linear sigma (lockstep and frozen), power outside the injected modes, skewness; figure `fig_f4_zeta` |
+| `scripts/run_analysis.sh` | the registered reading: f4_read then f4_zeta over the processor runs |
 | `scripts/figstyle.py` | copy of `python/nrpic/figstyle.py` |
-| `inputs/` | tables `table_w0p01.txt`, `table_w0p02.txt`; mode files `modes_<box>_<w>_n<nmax2>.txt`; decks `S32_*`, `R32_*`, `S64_w02_c05` with their `.json` (background numbers); lists `smoke.list`, `proc32.list` |
+| `inputs/` | tables `table_w0p01.txt`, `table_w0p02.txt` (box S; written before tables were named by box), `table_R_w0p02.txt` (box R); mode files `modes_<box>_<w>_n<nmax2>.txt`; decks `S32_*`, `R32_w02_c05` (ran on box S's table: invalid as a test, JOURNAL entry 6), `R32b_*` (box R table), `S64_w02_c05`, with their `.json` (background numbers); lists `smoke.list`, `proc32.list`, `one_<name>.list` |
+| `inputs/cards/` | the card decks of `CARDS.md`, their tables, mode files and batch lists |
 | `CARDS.md` | the card entries proposed for the lead |
 
 Boxes: **S** puts N* at STOLAS's initial condition, so the fundamental of the 2 pi box is STOLAS's n = 1 and the
@@ -60,7 +63,39 @@ of PLAN.md F4.1 (0.0625 to 4 k0 at 256^3).
 
 ## 4. Results
 
-(filled from the registered runs: journal entries 3 and 4)
+Reference (run E-20261202-092356-32d075a, unit tests T1-T8 PASS; JOURNAL entry 3) [VERIFIED]:
+- My matching derivation is the paper's formula L748-754 (identity to 1.6e-52 at 60 digits; in double precision both
+  forms cancel catastrophically below 0.05 k0). Small-k limit P/P_IR = 1 - 0.8 (Lambda - 1) k^2: the dip at 0.03834
+  k0 (8.68e-13 P_IR); peak 6.4131e-3 at 3.1388 k0, i.e. n_* = 4.4724 with phi0 = 0 (paper 4.47, L758).
+- The real slow-roll background shifts the spectrum from the de Sitter formula by +0.45 per cent at 0.70 k0 (box S's
+  fundamental), +1.2 per cent at 0.1 k0, +4.7 per cent below 0.03 k0: box S may be judged against the formula with
+  that offset stated, box R only against route 3.
+- A tanh-smoothed kink of width w e-folds changes P by -15 w^2 for k <= 3 k0 and oscillates up to +-0.43 per cent
+  (w = 0.01) at 4-18 k0, -1.07 per cent at 22.5 k0: w = 0.005 is the card value.
+- STOLAS's sigma_zeta = 0.095 (L760) equals the linear lattice sum over the sphere |n| <= 32 of box S (0.09542) to
+  0.4 per cent; all 64^3 modes give 0.0979. Box S at 128^3 with noise_nmax2 = 1024 is STOLAS's mode set if its
+  noise reached the shells 1 to 32 [JUDGEMENT of kb and mine, TO VERIFY: the end time is not printed].
+
+Processor set at 32^3, release core-v0.12 (runs E-20261202-092814-8ccf310, -092917-e7142a2, -092921-c84f9f6,
+-094138-7070f1c; reading E-20261202-103351-2d96586; JOURNAL entries 5-7):
+- Paired leg (NR power of R per shell over the realisation's own linear power, sampling-free): max 6.98e-3 at the
+  top shell (|n|^2 = 64, 5.6 k0; the same at every step: a mesh term), at most 2.8e-4 (cfl 0.025) to 1.5e-3
+  (cfl 0.1) for |n| <= 4, the largest at |n|^2 = 1 with alternating sign over the step ladder.
+- Lockstep against my route-3 reference with the deck's table: 4.65e-5, 1.93e-6, 7.83e-8 for cfl 0.1, 0.05, 0.025
+  (order 4.6). Box mean of phi against my background within 3.1e-7.
+- Exact-formula leg (one seed): every shell inside 0.01 + 3/sqrt(M_n); chi^2 = 9.37 for 14 shells.
+- Smoothing pair (w = 0.01 against 0.02 at cfl 0.025): the code's change of the shell power (+0.52 per cent at 2-3
+  k0) equals the reference's to 1.9e-4 (7.1e-4 at |n|^2 = 1).
+- Constraints: <|H|/[H]> 8.4e-13 before the kink, a spike at the crossing set by dt/w (6e-11 at dt/w = 0.49,
+  1.0e-11 at 0.25, 8.9e-10 at 0.98), gone by t = 2; <|M|/[M]> up to 4.1e-3 at t = 3 for every step (a mesh term).
+- Delta-N map on STOLAS's end surface (t = 5): sigma_zeta = 0.0733 (the k range of a 32^3 box: |n| <= 8), 1.00026 of
+  the realisation's frozen linear sigma; no power outside the injected modes (6e-16 of the variance), skewness
+  0.033. Statistics beyond first order rest on the second-order completion of the kicks (decision 0069), not in
+  these runs.
+- Box R: the first run (R32_w02_c05) used box S's table (H off by 0.358 per cent, JOURNAL entry 6); box R results
+  from the reruns R32b in section 4b.
+- Not done here: 64^3 on processors (2.7 s per cycle at 32^3, so about 6 hours per 64^3 run on one thread); the
+  64^3 member is a card entry (CARDS.md entry 3).
 
 ## 5. How to rerun
 
@@ -73,9 +108,10 @@ From the worktree root, with the worktree's venv:
       --tlim 5.0 --name S32_w02_c05 --out tracks/E-stoch-inf/future/f4/inputs
     harness/bin/nrpic-run submit ... --cores 5 -- bash -c 'MAXJ=5 bash tracks/E-stoch-inf/future/f4/scripts/run_list.sh \
       tracks/E-stoch-inf/future/f4/inputs/proc32.list'
-    harness/bin/nrpic-run submit ... --cores 1 -- bash -c 'python3 tracks/E-stoch-inf/future/f4/scripts/f4_read.py \
-      --run <proc run dir> --names S32_w02_c10,S32_w02_c05,S32_w02_c025,S32_w01_c025,R32_w02_c05 \
-      --decks S32_w01_c025:S32_w01_c025b --out "$NRPIC_RUN_DIR"'
+    harness/bin/nrpic-run submit ... --cores 1 -- bash tracks/E-stoch-inf/future/f4/scripts/run_analysis.sh
+
+(`run_analysis.sh` names the run directories; `f4_read.py --run DIR1,DIR2,... --names ... --decks
+S32_w01_c025:S32_w01_c025b --out OUT` and `f4_zeta.py` with the same arguments, `--dump-index i` for another dump.)
 
 ## 6. Requests
 
