@@ -1585,3 +1585,19 @@ Predictions:
   that does not depend on sigma: E[m](0.1)/E[m](1) = 0.141 and E[m](2 pi)/E[m](1) = 1.40, each
   within 5 per cent (Monte Carlo at sigma = 0.1, 1, 4, 2 pi).
 Refutation: any number outside these bounds, or R1's mean not along the hemisphere's normal.
+
+Entry b68-3 (2026-12-02T20:18Z): outcome of M1-M6, run kb-20261202-201348-3b45c32 (closed, exit 0,
+4 files checksummed; figure fig_momentum.png read: R1 histograms centred at 0.60 (S) and 0.49 (C),
+R2 centred at 0, R3 a spike at 0, sigma curve with the Monte Carlo points on it).
+- M1 HOLDS: case S formula m = (0.5947, 0.1312, 0.0269), Monte Carlo R1 (0.5955, 0.1317, 0.0266),
+  s.e. 0.0016 (within 0.5 s.e. per axis); 370 s.e. from zero along x; along +x (J = -Pi d phi).
+- M2 HOLDS for the mean (R2: 0.0009, 0.0003, -0.0008, s.e. 0.0011) and FAILS for the scatter bound:
+  sd of m_x = 0.073 (S), below the predicted 0.1-0.2 (1/sqrt(98) = 0.10 was the wrong estimate;
+  the k_x-weighted sum has fewer effective terms of one sign... not analysed further).
+- M3 HOLDS: R3 |m| <= 2.9e-16 in all 8000 realisations.
+- M4 HOLDS: S, <phi Pi> R1 -1.6247 +- 0.0037, R2 -1.6263 +- 0.0045 (formula -1.6253); R3 -2.2979,
+  ratio 1.4143 (predicted 1.414); <phi^2>, <Pi^2> agree likewise.
+- M5 HOLDS: case C R1 m_x = 0.4897 (formula 0.4901), inside 0.1-0.6 and below case S.
+- M6 HOLDS: formula m_x(0.1)/m_x(1) = 0.0837/0.5947 = 0.1407 (pred 0.141), m_x(2 pi)/m_x(1) = 1.397
+  (pred 1.40); Monte Carlo at sigma = 0.1, 1, 4, 2 pi within 2.3 s.e. of the formula.
+- Recorded in DRAWS.md sections 6 and 7.

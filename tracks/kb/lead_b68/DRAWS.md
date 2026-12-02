@@ -174,4 +174,59 @@ Paper A (arXiv:2401.08530):
 
 ## 6. Registered check: mean momentum of a realisation under the three readings
 
-(Filled in from run kb-20261202-..., see JOURNAL b68-2 for the prediction.)
+Run kb-20261202-201348-3b45c32 (local, 2 cores, under a minute; script
+`scripts/momentum_mc.py`, numpy only; outputs `scratch/kb/kb-20261202-201348-3b45c32/`, copies
+`momentum_mc.json` and `figures/fig_momentum.png` here; prediction JOURNAL b68-2, outcome b68-3).
+
+Formula. phi(x) = sum_k phi_k e^{ikx}, Pi = d phi/dt. The box mean of the momentum density of
+paper B (L356, J_i = -Pi d_i phi) is J_a = 2 sum_{k in hemisphere} k_a Im(phi_k Pi_k^*). With one
+draw per pair, phi_k = u a_k, Pi_k = udot a_k: J_a = 2 sum_H k_a |a_k|^2 Im(u udot^*), and the
+Wronskian makes Im(u udot^*) = 1/(2 a^3) the same for every wave vector, so
+E[J_a] = (1/a^3) sum_H k_a, which does not average out (it has no phase). For the massless de Sitter
+mode at crossing k = sigma a H: u udot^* = -(H^3 sigma^2 / 2k^3)(1 - i sigma), so
+Im / (|u||udot|) = sigma / sqrt(1 + sigma^2) (0.707 at sigma = 1) and Im / Re = -sigma.
+With two independent draws E[Im(phi_k Pi_k^*)] = (Im(u udot^*) + Im(u^* udot))/2 = 0; with the
+moduli Im(phi_k Pi_k^*) = 0 in every realisation.
+
+Numbers (16^3 cells, k in units of 2 pi / L, core's hemisphere n_x > 0 first; 4000 realisations
+per reading; m_a = J_a / sqrt(<Pi^2><|grad phi|^2>/3), the size of the box-mean momentum against
+the typical local one; R1 = one complex draw per pair, R2 = two draws, R3 = one draw with |u|):
+
+| case | modes | formula R1 (x, y, z) | R1 Monte Carlo | R2 Monte Carlo | R3 |
+|---|---|---|---|---|---|
+| S: shell 2.5 <= abs(n) < 3.5 at its crossing, sigma = 1 | 98 | 0.5947, 0.1312, 0.0269 | 0.5955, 0.1317, 0.0266 (s.e. 0.0016) | 0.0009, 0.0003, -0.0008 (s.e. 0.0011) | 0 (max 2.9e-16) |
+| C: all 0 < abs(n) <= 4, each crossed at sigma = 1, read when the last crosses | 256 | 0.4901, 0.1054, 0.0263 | 0.4897, 0.1051, 0.0266 (s.e. 0.0008) | 0.0011, 0.0004, 0.0002 (s.e. 0.0006) | 0 |
+
+- The one-draw mean is 370 (S) and 610 (C) standard errors from zero; a SINGLE realisation of R1
+  sits 8.2 (S) and 13 (C) times the realisation scatter of R2 (0.073, 0.037) away from zero. The
+  direction is the normal of the hemisphere (x), with y/x = 0.22 and z/x = 0.045 from the
+  lattice's tie-breaking rule.
+- One-point moments at a point: <phi^2>, <Pi^2>, <phi Pi> of R1 and R2 agree (S: <phi Pi> =
+  -1.6247 +- 0.0037 and -1.6263 +- 0.0045; formula -1.6253): spectra and one-point statistics do
+  not see the reading (decision 0078 item 2 says the same). R3 changes <phi Pi> by sqrt 2
+  (-2.2979 against -1.6253): the modulus reading is NOT a neutral alternative; it makes the field
+  and its momentum perfectly correlated per mode.
+- sigma dependence (case S, R1, x): 0.0837 (sigma = 0.1), 0.5947 (1), 0.8159 (4), 0.8306 (2 pi);
+  Monte Carlo 0.0838, 0.5873, 0.8176, 0.8358 (s.e. 0.0005 to 0.0045). At the recipe's sigma = 4
+  and 4.5 (recipe L590, L691) and at InflationEasy's start (sigma >= 2 pi) the effect is at its
+  ceiling; it is small only for sigma << 1, where Im / Re = sigma.
+
+So the difference between the readings is a number: at the papers' sigma = 1 the mean box
+momentum of a realisation is 0.49 to 0.60 of the typical local momentum density under the
+reading paper B and its recipe prescribe (and core implements), and zero (scatter 0.04 to 0.07)
+under the two-draw reading of paper A's general formula. [VERIFIED by run
+kb-20261202-201348-3b45c32 for this model problem: massless field, exact de Sitter mode
+functions, sharp crossing, 16^3. How large the resulting momentum-constraint residual of a GR run
+is, is not computed here; core's section 7a and Track E's F4 are the places.]
+
+## 7. What this means for the ruling (JUDGEMENT)
+
+- Core's implementation follows paper B and its recipe at the lines above: a run made with it
+  is a like-for-like reproduction of paper B's prescription, including its net momentum.
+- The quantum vacuum (and paper A's general formula read literally) has no mean momentum and a
+  real symmetrised cross-spectrum; STOLAS states the real part is the correct one (L340). An
+  option with a second draw per pair (decision 0078 item 2) gives that ensemble; the moduli
+  reading (R3) removes the momentum but changes the one-point cross-correlation by
+  sqrt(1 + sigma^2) and should not be used as the fix.
+- A statement of Track E on the momentum constraint, on isotropy or on the second-order mean
+  should say which reading a run used; the spectra and one-point statistics need no caveat.
