@@ -2064,7 +2064,7 @@ res_newton.sh modes N64 (P0's 64^3 particles on a 64^3 mesh: h_m = h_p = h_root 
 - NP64: within one snapshot of N64 in J (the particle count does not matter at fixed mesh, as N-P0/NP). Refuted: NP64
   earlier than N64 by two snapshots or more (then at the coarse mesh the particles do matter, and P2p may hold).
 
-## 2026-12-02 03:08 PST (lead of batch 62): the test of core's continuous spread of capped clouds, ready before its executables (decision 0072 item 7; branch core/tracks-acf; NOTHING entered before they are published)
+## 2026-12-02 03:04 PST (lead of batch 62): the test of core's continuous spread of capped clouds, ready before its executables (decision 0072 item 7; branch core/tracks-acf; NOTHING entered before they are published)
 
 The option (name provisional, core's outbox 2026-12-02 10:02Z: `<particles> deposit_cap_spread = shape`) gives each
 leaf cell of a capped cloud the integral of the cloud SHAPE over the leaf, instead of the lattice-cell weight spread
