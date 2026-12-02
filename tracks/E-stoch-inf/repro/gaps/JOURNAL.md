@@ -159,3 +159,32 @@ Outcome (run E-20261202-092210-b19359b, `fig/fig1_l2.png` looked at): HELD. Over
 the level), the difference growing through the USR phase. P1's Fig. 1 at level 2 is our level-0
 Fig. 1 at these bars, on the 256^3 lattice (P1's file name says 64^3; the level-0 64^3 comparison
 with the Friedmann integration stands as before).
+
+## Entry 4 (2026-12-02 01:45 PST): outcome of G-B, the per-cell Hamiltonian band of P1's Fig. 2
+
+Runs: S4d, B4d (E-20261202-090228-7f3456d, 2 cores, 33 min, 1.3 GB of dumps); reading
+E-20261202-094043-618bf10 (`fig/fig_hband.png` looked at, `fig/hband.json`).
+
+- B1 HELD: the records `sr.sf.con.hst` and `sr.sf.hst` of S4d and B4d (core-v0.12) equal those of the
+  audit check's S4 and B4 (core-v0.10, E-20261201-152103-fae3aad) byte for byte.
+- B2 HELD: per-cell means of |H|/[H] equal the record within 3.2e-12 relative at every dump.
+- B3 HELD. Plateau N in [0.75, 2.0], per-cell 68 per cent band of |H|/[H] at P1's apparent amplitude:
+  Z4c (S4d) 1.03e-12 to 1.55e-11 (median 4.5e-12), BSSN (B4d) 8.7e-12 to 4.6e-11 (median 2.1e-11).
+  The level-0 256^3 band of RSF256 times (2 pi)^(3/2) is 1.76e-12 to 1.81e-11, i.e. the 64^3 Z4c band
+  stands for the 256^3 one within a factor 1.7 at the lower edge and 1.2 at the upper. P1's band,
+  read by eye from its figure file (this package): about 4e-12 to 3e-11 (geometric middle 1.1e-11);
+  the audit check's eye reading (CHECK.md section 4): about 8e-12 to 4e-11. With my reading P1's band
+  lies between the two formulations (its middle 2.7 times Z4c's, 0.55 times BSSN's); with the audit
+  check's reading it nearly coincides with BSSN's. Neither reading lies outside the pair. The 95, 99
+  and 100 per cent edges follow the same order (fig_hband). The first-order per-cell |M|/[M] band at
+  P1's amplitude is 5.0e-6 to 3.6e-5 (Z4c) and 7.7e-6 to 3.4e-5 (BSSN), against P1's band read by
+  eye at about 6e-6 to 3e-5 on the same span.
+- B4 HELD in part: the box mean of H dominates both (|<H>|/<|H|> 0.976 for Z4c, 0.9999 for BSSN over
+  the plateau); I predicted "less in S4d", and it is less, but still dominant.
+
+What this establishes [VERIFIED for our runs; JUDGEMENT for P1's band, read by eye]: the per-cell
+band of P1's Fig. 2 bottom panel is reproduced after the factor (2 pi)^(3/2) within the Z4c-BSSN
+bracket of our own code, as the record means were (B8c); our band at P1's amplitude is a narrow band
+around the box mean, which is what P1's figure shows (a band about one decade wide). Which formulation
+P1's runs correspond to stays open (P1:483 against P1:477, 645-690). Decision 0069: H/[H] here is of
+second order in the noise; it holds for the first-order kick.
