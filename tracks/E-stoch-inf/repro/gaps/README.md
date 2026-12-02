@@ -16,7 +16,7 @@ approximate and are stored as data nowhere.
 | `note/verdicts.tex` | proposed replacement of the verdict table of the working note (`../note/manuscript/main.tex`, Appendix "Verdicts", `tab:verdicts`) |
 | `note/discussion.tex` | proposed replacement of the verdict paragraph of the note's Discussion |
 | `note/ledger_rows_gaps.csv` | the numbers new to the note, in the format of `../note/manuscript/tables/ledger.csv`, each with its run id |
-| `note/note.patch` | the two replacements as a patch against `../note/manuscript/main.tex` (state of commit d5acdbc71), compiled in a scratch copy (41 pages before, see JOURNAL entry 6) |
+| `note/note.patch` | the two replacements as a patch against `../note/manuscript/main.tex` (state of commit d5acdbc71); it also adds two sentences (level 2 in Sec. III E, the per-cell band in Sec. III G) and replaces the three-seed sentence of Sec. III E. Compiled in a scratch copy: 41 pages, JOURNAL entry 7 |
 | `scripts/pass_l2.sh` | G-A: repro/figs' `dumppass.py` (unchanged) over the 39 dumps of the level-2 256^3 runs AL2S, AL2U |
 | `scripts/make_l2_figs.sh` | G-A: repro/figs' figure scripts (unchanged) on that pass, then `compare_l2.py` |
 | `scripts/compare_l2.py` | G-A: level 2 against level 0 (widths, timing, spectra, Fig. 6 medians, records) and the audit's amplitude rows with level-2 widths |
@@ -35,7 +35,11 @@ approximate and are stored as data nowhere.
 | E-20261202-092210-b19359b | G-A Fig. 1 at level 2 (`fig1_l2`) | 1, 1 min |
 | E-20261202-090228-7f3456d | G-B S4d, B4d with dumps (core-v0.12 serial), 1.3 GB | 2, 33 min |
 | E-20261202-094043-618bf10 | G-B reading (`fig_hband`, `hband.json`) | 1, 1 min |
-| SEEDRUNS | G-C seeds | |
+| E-20261202-090231-ad63ace | G-C seeds U3-U6 (64^3, core-v0.12 serial), 2.0 GB | 2, 84 min |
+| E-20261202-092220-3f13620 | G-C seed U7, 0.5 GB | 1, 40 min |
+| E-20261202-094245-f5cf6c9 | G-C seeds U8, U9, 1.0 GB | 2, 41 min |
+| E-20261202-100501-2fbc6a1 | G-C interim reading over six seeds (superseded) | 1, 1 min |
+| E-20261202-102406-c8cbd5b | G-C reading over ten seeds (`fig_seeds`, `seeds.json`) | 1, 1 min |
 
 ## How to rerun
 

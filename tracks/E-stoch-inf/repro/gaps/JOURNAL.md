@@ -100,7 +100,7 @@ Pass: 2 workers, about 60 min wall, 2 cores, outputs about 0.1 GB (npz). G-B: 2 
 dumps 2 x 9 x about 55 MB = 1 GB. G-C: 10 runs x 34 core-minutes, 2 at a time in three registered
 runs, dumps 10 x 10 x about 36 MB = 3.6 GB. Nothing is deleted.
 
-## Entry 2 (2026-12-02 01:25 PST): outcome of G-A, paper B's Figs. 2-6 at level 2
+## Entry 2 (2026-12-02 01:20 PST): outcome of G-A, paper B's Figs. 2-6 at level 2
 
 Runs: dump pass E-20261202-090222-cd19618 (repro/figs' `dumppass.py` unchanged, all 39 dumps of
 AL2S + continuation and AL2U, 2 cores, 15 min); figure runs E-20261202-091758-00c1ad4 (first) and
@@ -236,3 +236,17 @@ superseded. Only 10 of the 13 planned seeds ran (the owner's 16 cores were share
   what seven of our ten seeds show. The audit check's "not explained: the timing of the delta K
   peak" is answered by the realisation, at the dump resolution.
 - Decision 0069 does not apply here: these are first-order widths.
+
+## Entry 7 (2026-12-02 02:35 PST): the note's verdict table, compiled in a scratch copy
+
+`note/note.patch` (against `../note/manuscript/main.tex` at d5acdbc71; applies cleanly, `patch
+--dry-run`) replaces the verdict table by two tables (Paper II, Paper I) with the four classes,
+rewrites the verdict paragraph of the Discussion, names both tables in the appendix sentence,
+replaces the three-seed sentence of Sec. III E and adds one sentence there (level 2) and one in Sec.
+III G (per-cell band). Compiled in `scratch/E-stoch-inf/tmp/note_gaps/` (a copy, not the
+package's note; inlined version `main_inlined.tex`): 41 pages as before, no undefined reference; pages
+6, 20, 24 and 25 looked at (the one-point paragraph, the Discussion, both tables, each table on one
+page after splitting; the first version of the single table ran off its page). The numbers new to
+the note are in `note/ledger_rows_gaps.csv` with their runs; the note's ledger script was not run
+(the ledger belongs to the note's owner). This package may not write `../note/` nor
+`../figs/RESULTS.md`; both changes are requests in README.md.

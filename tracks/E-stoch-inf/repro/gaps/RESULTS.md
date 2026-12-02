@@ -45,7 +45,7 @@ both levels unless it says otherwise.
 | B3 | Fig. 3, SR spectra (P1:451-456) | REPRODUCED | level 0: NR over the realisation's linear power within 1.0e-4 for k <= k_max/2, 5.2e-3 at every shell; NR/MS within 3/sqrt(count) on 99.6 per cent of 3395 shells. Level 2: within 3.5e-4 of level 0 for k <= k_max/2, 1.35e-2 at the top shells (mesh against shell mode equation); 99.7 per cent within 3/sqrt(count) | RSF256 (as B2a); level 2 as B2a | top shells 1e-3 to 2e-2: continuum k^2 against stencil (A19); closes only with a per-wave-vector stencil reference |
 | B4a | Fig. 4, USR contrasts: shape and timing (P1:458-463, 532-534) | REPRODUCED | double feature of delta phi (8.0e-6 at N = 2.3, 2.9e-6 at 3.05, 4.7e-6 at 4.5), delta K decays by 5e5, R^NR frozen after N = 9 (width constant to 5e-4); level 2 / level 0 widths 1.0004 at N_f (largest 1.0e-3) | USF256 E-20261124-130628-6790851; level 2 as B2a | none |
 | B4b | Fig. 4, USR late amplitudes | FACTOR | P1 (pixel) / ours at the end, level 2: delta Pi/Pi_b 3.94, R^NR 68 per cent 3.94, R^NR 100 per cent ((max-min)/2) 4.06 | as B4a | none |
-| B4c | Fig. 4, USR early amplitudes (N = 1.5-2.3) | see G-C below (filled after the runs) | | | |
+| B4c | Fig. 4, USR early amplitudes (N = 1.5-2.3) | SHAPE (after the factor: at the lower edge of ten realisations) | ten seeds at 64^3 (\|n\| <= 16, which repeats USF256's widths for its own seed): delta phi/phi_b at N = 2.07 mean 6.55e-6, sd 0.94e-6, median 6.16e-6, range 5.80-8.61e-6 (USF256's seed the largest); delta K/K_b at N = 1.81 mean 3.06e-7, sd 0.50e-7, range 2.65-4.14e-7. P1 (pixel) / (2 pi)^(3/4): 5.21e-6 and 2.38e-7, 0.85 and 0.84 of the median, 0.90 of the smallest seed, 1.4 sd below the mean; below all ten seeds in every early row. Ratio delta phi / delta K 20.35 +- 1.2 per cent (P1 19.9). The delta K peak falls at N = 1.55 for 3 seeds and 1.81 for 7 (P1 near 1.75-1.8, read) | seeds E-20261201-152621-a6d5ea6 (U0-U2), E-20261202-090231-ad63ace, E-20261202-092220-3f13620, E-20261202-094245-f5cf6c9; reading E-20261202-102406-c8cbd5b | a value below ten of ten realisations is a one-in-eleven event if P1's run were one more draw: neither confirms nor excludes the realisation; more seeds (about 50 at 64^3, 30 core-hours) would place it in the tail or outside |
 | B4d | P1:534 "R^NR ~ 10 for the furthest outliers" | FACTOR (text and figure differ) | ours max \|R^NR\| 4.57 (4.51 as (max-min)/2) at N_f; x 3.97 = 18.1 against P1's own Fig. 4, 18.27 (pixel); P1's text says ~10 | USF256; P1 reading as B2b | P1's text and its figure differ by a factor two; only the authors can say which is meant |
 | B5 | Fig. 5, USR spectra (P1:465-470, 536) | REPRODUCED | NR/linear within 5.0e-3 at every shell (3.6e-4 for k <= k_max/2); Delta(k_max) = 1.0 (MS 1.016); second-order shelf near 1e-8 above k_max as P1's; level 2 within 1.9e-4 of level 0 for k <= k_max/2 | USF256; level 2 as B2a | top shells as B3 |
 | B6 | Fig. 6, appendix: binned Delta[K], Delta[Kt], Delta[Q], Q = sqrt(3 Kt_ij Kt^ij/2), shells with more than 10 modes (P1:549-561) | REPRODUCED (Q: 2nd) | SR: Delta[K] flat at 9.4e-20 in P1's units at N_f (P1 read: 1e-19), frozen (0.998 of its N = 5.3 value); Kt/K median 0.70 (N = 1.49), 1.10 (1.98), 1.41 (3.44), 1.1e-4 (5.34), 4.4e-8 (8.10); Q/K 1.5e-9 at N_f. USR: Delta[K] falls from its maximum by 5.7e8-7.1e8 (dump sampling); Kt/K 1.10, 1.17, 3.31, 0.0165, 3.6e-6 at N = 2.05, 3.55, 5.53, 8.01, 10.0; median Delta[Kt] 6.5e-32 at N = 8.01 (P1 read: about 3e-32 at 7.95). Level 2 equals level 0 within about 1 per cent at every common time | RSF256, USF256 Kt passes E-20261124-141807-8352509, E-20261124-172949-8b2255b; level 2 E-20261202-091945-cb0f654 | none for the figure |
@@ -81,3 +81,23 @@ both levels unless it says otherwise.
 | A9 | P0:871-875, noise off at 6, alpha^3 set to 1, exponential tails | REPRODUCED (tails of the e-folds: SHAPE) | noise off: median \|alpha - 1\| 2.8e-7 at N_b = 10; alpha^3 -> 1: skewness of alpha -0.78, -0.96 at 5, 6; lapse tails exponential (CV 0.97-1.12), e-fold tails between Gaussian and exponential (CV 0.88-0.96) | as A2 | none |
 | A10 | P0:734-781, stochastic gravitons | not in paper B (its future work); see the tensor section | | | |
 | A11 | P0:780, competition of scalar and tensor sources "in favor of the latter in slow-roll regimes" | not in paper B (its future work); see the tensor section | | | |
+
+## Summary of the classes
+
+Paper B, 29 rows: REPRODUCED 15 (B0, B1, B2a, B3, B4a, B5, B6, B7, B8a, B9a, B9b, B11 for SR, B12,
+B13, B14); FACTOR 7 (B2b, B2c, B2d, B4b, B4d, B8b, B8c; B2c and B8c within the Z4c-BSSN bracket);
+SHAPE 5 (B4c, B6s, B9d, B10, B11 for USR); NOT 1 (B9c, level 1 in SR); tensor rows 2 (B6t, B15).
+Paper A, 11 rows: REPRODUCED 6 (A1-A4, A6 with the Euler background, A9; A3 and A9 in part); NOT as
+printed 3 (A5, A7, A8: printed statements that P0's own figures and equations do not support); tensor
+rows 2 (A10, A11). Every paper-B row holds at backreaction level 0 and level 2 (P1's setting) alike.
+
+What would close the rest (none needs a card):
+- B4c: about 50 more seeds of the 64^3 USR deck (about 30 core-hours) would place P1's early width in
+  the tail of our ensemble or outside it; an SR seed ensemble would do the same for the SR end-time
+  rows (B2b), which share USF256's draws of the lowest modes [JUDGEMENT: untested].
+- B2c, B8c: which formulation P1's runs correspond to, and P1's initial slice (P1:488 item iii, core
+  work not asked); only the authors can settle the first.
+- B9c: core's answer to the level-1 request of `../figs/RESULTS.md` section 6.
+- B10, B4d: what P1 flipped and where it reads 1e-5; P1's text against its own figure (only the
+  authors).
+- B3, B5 top shells: a per-wave-vector stencil reference (`.rmodes`) instead of the shell reference.
