@@ -318,3 +318,31 @@ ratio outside [0.80, 1.25] at an even cycle in 0.2 <= t <= 1.0. What I do not kn
 advance: the size of the scalar residual against the tensor one (the estimate is eps1 R^2
 against h^2, of the same order since h^2 = 2 eps1 R^2 per polarisation pair), and how
 much of the even part is slice and how much kick.
+
+## Entry 5 (2026-12-01 22:18 to 22:23 PST): outcome of P5' (scalar kick)
+
+Runs: core-20261202-061837-d1bf596 (failed at start: the deck has no `dump_dcycle` to
+override on the command line; kept), core-20261202-061933-73ab34b (SP, SM with dump_dt =
+0.02, 66 s each, 27 dumps each, closed), analysis core-20261202-062047-27c0b2b
+(`k2_scalar.json`, `fig_k2_scalar.png`, looked at: the derivation's line passes through
+the fourteen points, the slice-only control falls away from t = 0.3, the scatter at the
+last time lies on the diagonal).
+
+- **P5' held.** Even part of M of the pair against the constraint subsystem driven by the
+  scalar kicks, twelve even cycles 0.098 <= t <= 1.178: correlation 0.99999 to 1.00000,
+  rms ratio 0.9995 to 1.0005, rms difference over rms 1.3e-3 to 4.3e-3 (bounds 0.98 and
+  [0.90, 1.10]). The last point (t = 1.260, a shortened last step that my uniform-step
+  integrator does not allow for) has 1.6e-2 and is not judged.
+- Control without sources: ratio 0.94 at t = 0.10, 0.66 at 0.29, 0.31 at 0.49, 0.057 at
+  0.98 (correlation below 0.1 from t = 0.39): what is measured after t = 0.3 is the kick,
+  not the slice. Without the couplings: ratio 0.72 to 0.94, correlation 0.93 to 0.997.
+- Sizes (32^3, nmax2 = 64, inflection deck): even part of M 8.1e-12 at t = 0 (the scalar
+  slice's own second-order residual; the tensor slice has 4.6e-12) and 1.0e-11 to 1.5e-11
+  for 0.4 <= t <= 1.2; the odd part of M of one run is 2e-12 to 5e-12 (the first-order
+  truncation of the evolution, zero at t = 0: 1.3e-15). The source J_a of the scalar kick
+  is 2.3e-11 to 8.6e-11 per unit time; its first-order (odd) part at t = 0 is 6.7e-19:
+  the scalar kick is consistent at first order to rounding and not at second.
+- The better agreement than in the tensor test (1e-3 against 6e-2 at t = 2) has two
+  reasons that this run does not separate: the first-order fields are those of the run
+  itself, not continuum mode functions, and the window has let in only modes |n| <= 3 by
+  t = 1.2.
