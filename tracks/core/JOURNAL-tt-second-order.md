@@ -256,3 +256,82 @@ d = sqrt(sum |c - p|^2/sum |p|^2). Sets: Q4 (|q|^2 <= 16), Q8 (16 < |q|^2 <= 64)
   on Q4, both decks: between 1e-3 and 1e-1 for 1 <= t <= 3 [JUDGEMENT: O(eps1)].
   Refuted above 1 (then the synchronous TT field is not even roughly the Poisson one
   during inflation).
+
+## Entry 3 (05:25 PST): the module, the unit tests, and the outcomes on 32 cells
+
+Runs. 32-cell members US32P/M, SR32P/M, US32P2/M2: core-20261202-125400-767e4c2 (six
+members, exit 0, 313 to 538 s each on one core; 0.9 GB). 64-cell members:
+core-20261202-125351-0e785ce (running). Unit tests: core-20261202-130602-d1524c6 (30
+checks, all held; figure looked at). Comparisons: US32 core-20261202-130624-f1744e3
+(42 dumps, t = 0.245 to 10.308), SR32 core-20261202-130918-a4d4476 (24 dumps to t =
+5.890), amplitude pair core-20261202-131719-eae3436, reference at scale 2 against the
+scale-2 pair core-20261202-131919-175d5ea, step control core-20261202-131104-c1295d9.
+Figures looked at: fig_tt2_unit.png, fig_tt2_us32_{time,scatter,shells}.png,
+fig_tt2_sr32_time.png.
+
+Two defects of my own code found on the way, before any number was recorded: (1) unit
+test amplitudes: the first version of U4 compared the port with the formula at field
+amplitudes of 0.1, where the fourth-order remainder is 1e-3; the scaling 17 with the
+amplitude showed it was the remainder, the test now runs at 1e-5 (1.08e-7, ratio 16.00);
+(2) the first trial of the gauge map on a dump gave terms 1e10 times too large: the
+first difference of the Nyquist wave is sin(pi) = 1.2e-16 in floating point, not zero,
+and 1/q^4 of it amplified the rounding of the dump. `sf_tt2.symbols` and the projector
+now take it as exactly zero. The reference's own fields never showed it (they have
+nothing at the Nyquist plane).
+
+Outcomes against entry 2 (d = relative difference, rho = correlation):
+
+- T1 held. Largest d over the dumps of 0.2 <= t <= 3, US32: phi 3.3e-7, Pi 1.0e-6, chi
+  1.3e-5, K 9.1e-6, gt 8.7e-6, At 3.0e-6; SR32: 3.7e-7, 2.1e-6, 1.0e-5, 9.5e-6, 7.8e-6,
+  5.5e-6 (bound 5e-3). Later the odd K and At of the inflection deck fall to rounding
+  (d 1.4e-3 and 3e-4 at t > 9, where eps1 = 1e-12).
+- T2 held for rho and ratio at 32 cells; the mesh clause waits for the 64-cell members.
+  US32, 0.49 <= t <= 2.95: rho 0.9972 (t = 0.49, where the leak is 1.3e-17 rms per mode,
+  eight times the rounding estimate) to 1.00000, ratio 0.9986 to 1.0000; from t = 0.98,
+  rho >= 0.99991. SR32: rho 0.9960 to 1.00000, ratio 0.9968 to 1.0000. The leak grows to
+  8.6e-14 rms per mode at t = 2.9 (US32), twice the even TT field on Q4 (4.0e-14): without
+  the pair of signs the TT projection of a run is dominated by the leak.
+- T3 held on 32 cells, far inside the brackets. Q4, every dump from t = 0.25: US32 rho >=
+  0.9999999, ratio 0.99999 to 1.00004, d 6.4e-5 to 4.7e-4; SR32 rho >= 0.9999998, ratio
+  1.00000 to 1.00005, d 9.8e-5 to 6.2e-4. Q8, judged from t = 1.23 (30 times the rounding
+  estimate): US32 rho >= 0.99990, ratio 0.9996 to 1.0000, d 8.6e-4 to 1.4e-2; SR32 d
+  7.8e-4 to 1.7e-2. Q16 (no agreement was claimed): judged from t = 2.21, US32 rho >=
+  0.9978, ratio 1.0003 to 1.0043, d 1.4e-2 to 6.7e-2; SR32 d 5.6e-3 to 1.5e-2. My
+  expectation of a failure towards the Nyquist plane was too pessimistic: the products
+  beyond the kick set are followed to 1 to 7 per cent.
+- T4 held. (i) the even field on Q4 is 1e4 times the rounding estimate from t = 1; (ii)
+  matter term dropped: d >= 17.8 (US32), 20.6 (SR32) on Q4; (iii) matter term alone: d =
+  2.7e-2 to 5.6e-2 (US32), 2.3e-2 to 4.9e-2 (SR32) on Q4: the geometric terms carry 2 to 6
+  per cent of the field and the full reference is 80 to 420 times closer than the
+  reference without them. The test sees them.
+- T6 held. Even TT part at scale 2 over scale 1 on Q4: 3.999969 to 4.000055 at the eleven
+  times read (bound 1e-3 of 4); odd part 2.000000 from t = 1.2. Q8 from t = 1.2: 4.0000 to
+  4.0022; Q16 from t = 2.2: 3.9990 to 4.0001.
+- What limits d on Q4 is the rounding of the run: the reference at scale 2 against the
+  scale-2 pair has d = 1.6e-5 to 3.7e-5 where scale 1 has 6.4e-5 to 1.5e-4 (a factor 4.0
+  to 4.2, the signal's factor). On Q8 the late difference does not fall (2.0e-3 against
+  2.6e-3): a real remainder of 0.2 per cent, to be read against the mesh.
+- Step control (no run read): the reference at the step of the code against half the
+  step, inflection deck, 32 cells: d of X on Q4 1.0e-4 at t = 0.25, 8.1e-6 at t = 2.95;
+  Q8 5.9e-4 and 6.3e-5; Q16 1.9e-3 and 1.5e-4; first-order phi 3e-5. So the time
+  truncation of the run is inside the reference and is not what d measures. The port of
+  the code's right-hand side as the source gives the same X within 4e-13 (Q4) to 3e-7.
+- T7. The reference follows the run to the end: at t = 10.308 (a = 1.95e4, eps1 =
+  1.0e-12) d = 1.6e-4 on Q4, 2.7e-3 on Q8, 6.7e-2 on Q16 (held: bound 0.1 on Q4). The
+  even field freezes from t = 3. Power per shell at the end, Delta_tt, shells |n|^2 <=
+  16: 1.78e-25 (|n|^2 = 12) to 2.14e-24 (|n|^2 = 2), that is 0.036 to 0.43 of (H*/(2 pi
+  Mpl))^4 = 4.93e-24; run over reference per shell 0.9996 to 1.0004. Against my bracket
+  (0.1 to 100 times that number): inside on the shells 1, 2, 3, 5 (0.24, 0.43, 0.17,
+  0.15), below on the ten others (0.036 to 0.090). FAILED AS WRITTEN on ten of fourteen
+  shells: the induced power of this set-up is below Track E's range R10 (one to ten times
+  4.9e-24) on every shell, by 2.3 to 28. [JUDGEMENT on why: the kick set ends at |n| = 8,
+  so a wave vector q has only the pairs k1 + k2 = q inside a ball of radius 8, and the
+  frozen response is 16 pi TT[d f d f]/q^2; R10 is a dimensional estimate without the mode
+  count.] Slow-roll deck at t = 5.89: 9.7e-26 to 7.0e-25 on the same shells.
+- T8 held on Q4 as written; on Q8 the terms exceed the field while the modes enter. TT
+  part of the gauge terms of (1.10) over X, US32: Q4 0.77 (t = 0.25), 0.41 (0.49), 0.088
+  (0.98), 0.055 (1.47), 0.034 (1.96), 0.029 from t = 2.9 to the end; Q8 12.6 (0.98), 1.5
+  (1.47), 0.32 (1.96), 0.13 from t = 2.9. SR32: Q4 0.75 to 0.026, Q8 6.1 (0.98) to 0.061.
+  The Poisson-gauge field predicted by the reference agrees with the one built from the
+  dumps as well as the code-gauge one (d <= 3.3e-4 on Q4). The dominant groups: scalar x
+  scalar (E' E' and ddE ddE) early, the logarithm term -(1/2) g g late.
