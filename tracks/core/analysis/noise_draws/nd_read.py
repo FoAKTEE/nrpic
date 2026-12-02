@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reading of the runs of nd_runs.py (JOURNAL-noise-draws.md entry 4, tests T2 to T5).
 
-    nd_read.py <out> <runs directory> [<runs directory> ...] [--k 0,4,8]
+    nd_read.py <out> <runs directory>[@<ensemble>] [...] [--k 0,4,8]
 
 Per run and dump: the box mean J_a of Pi D_a phi (momentum.py's `measured`), the sum of the
 first-order transfer functions with the seed's draws of the Python twin (pair: sum 2 q_a
@@ -53,7 +53,10 @@ def main():
     ks = [int(k) for k in a.k.split(",")]
     runs = []
     for d in a.runs:
-        runs += json.load(open(os.path.join(d, "runs.json")))
+        # "<directory>@<ensemble>": the members of one ensemble only
+        d, _, only = d.partition("@")
+        runs += [r for r in json.load(open(os.path.join(d, "runs.json")))
+                 if not only or r["ensemble"] == only]
     rows, cache = [], {}
     for run in runs:
         dumps = sorted(glob.glob(os.path.join(run["dir"], "*.sf.*.dump")))
