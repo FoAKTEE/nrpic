@@ -36,7 +36,7 @@ def log_has(d, name, words):
     txt = open(p, errors="replace").read() if os.path.exists(p) else ""
     for g in glob.glob(os.path.join(d, name, "*.log")) + glob.glob(os.path.join(d, name, "*.out")):
         txt += open(g, errors="replace").read()
-    return {w: (w in txt) for w in words}
+    return {w: bool(w in txt) for w in words}
 
 
 def reldiff(a, b, key):
@@ -104,13 +104,14 @@ def main():
     ok["K4"] = bool(g) and res["K4"]["Terminating on the NRPIC guard"] \
         and not res["K4"]["Segmentation"] and res["K4"]["last_time"] is not None \
         and 0.6 <= res["K4"]["last_time"] <= 0.95
-    res["K5"] = log_has(card, "k5_cic", ("deposit_cap_spread = shape needs deposit_shape",
-                                         "Terminating"))
+    res["K5"] = dict(**log_has(card, "k5_cic", ("deposit_cap_spread = shape needs deposit_shape",
+                                         "Terminating")))
     ok["K5"] = res["K5"]["deposit_cap_spread = shape needs deposit_shape"] \
         and not res["K5"]["Terminating"]
     fig.tight_layout()
     fig.savefig(out / "fig_defects_card.png", dpi=200)
     fig.savefig(out / "fig_defects_card.pdf")
+    ok = {k: bool(v) for k, v in ok.items()}
     res["ok"] = ok
     res["all"] = all(ok.values())
     (out / "card_judge.json").write_text(json.dumps(res, indent=1))
