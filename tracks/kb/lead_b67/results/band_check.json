@@ -1,0 +1,33 @@
+{
+ "N_pts": 512,
+ "L_kref": 28.559933214452666,
+ "first_shell_keff_kref": 0.2199986195189916,
+ "axis_nyquist_2N_over_L": 35.854425579742184,
+ "corner_2sqrt3N_over_L": 62.10168678031065,
+ "shell_half_N": {
+  "m": 256,
+  "count": 825011,
+  "mean_keff": 43.80850983644061,
+  "min_keff": 35.854425579742184,
+  "max_keff": 48.95764292284435,
+  "mean_continuum": 56.320016435199726
+ },
+ "shell_closest_to_quoted": {
+  "m": 263,
+  "mean_keff": 44.981951480916166
+ },
+ "top_shell": {
+  "m": 443,
+  "mean_keff": 62.10135276906268
+ },
+ "ratio_kUV_kIR_InflationEasy": 282.28039445595755,
+ "ratio_quoted": 204.54545454545453,
+ "box_mode_over_aH_at_N=-2": 1.6255821413131284,
+ "half_shell_over_aH_at_N=5": 0.29517941738685116,
+ "corner_over_aH_at_N=5": 0.4184378740795398,
+ "dx_times_aH_at_N=5": 8.278652172100635,
+ "N_where_dx_equals_1_over_aH": 2.886319826000387,
+ "ln_2N_pts": 6.931471805599453,
+ "P_B1_holds": true,
+ "P_B2_holds": true
+}

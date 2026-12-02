@@ -1481,3 +1481,15 @@ Entry b67-1 (2026-12-02T18:16Z): fetch outcome; what the fetched paper is; predi
   a factor ~1.6), k(|m|=256)/(aH) at N = 5 is 0.25-0.35, and ln(2 N_pts) = 6.93 matches the 7
   e-folds of N = -2..5 (InflationEasy default a_f = 2 N_pts, L384, L494). Refuted by a sub-Hubble
   box mode below 1 or a top shell above 0.5 at N = 5.
+
+Entry b67-2 (2026-12-02T18:16Z): outcome B1/B2 (run kb-20261202-181259-56bceba, figure fig_band.png read).
+- P-B1 HOLDS by its refutation bound, but below the expected 44-46: with L k_ref = 2 pi/0.22 = 28.56 on
+  512^3 the first shell is k_eff = 0.2200 k_ref; the shell |m| = N/2 = 256 has mean k_eff 43.81 k_ref
+  (range 35.85-48.96, 825011 modes); the quoted 45 is reached at |m| = 263 (44.98). Not the cube
+  corner (62.10) nor the axis Nyquist (35.85). So "0.22-45" = first shell to about the spherical
+  Nyquist shell, within 3 per cent [JUDGEMENT: the 0.22 and 45 are rounded; L k_ref ~ 28.6].
+- P-B2 HOLDS: box mode k/(aH) = 1.63 at N = -2; shell N/2 0.295 and corner 0.418 at N = 5;
+  Delta x = 1/(aH) at N = 2.89; ln(2 N_pts) = 6.93 against the 7 e-folds of N = -2..5.
+- Figure read: left panel the shell mean of k_eff bends below the continuum line and crosses the
+  45 line next to |m| = N/2; right panel the box mode crosses aH near N = -1.5, the top shell near
+  N = 3.8-4.1. Nothing in it contradicts the numbers.
