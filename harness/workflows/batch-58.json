@@ -1,0 +1,25 @@
+{
+ "name": "58 (2026-12-02, second test for core-v0.12)",
+ "what": "core's lead runs the second rounding realisation that decides the held release core-v0.12 by the four criteria of decision 0068 and releases it if they hold; then the release clerk",
+ "note": "Rulings: coord/DECISIONS/0063 to 0068 (0068 is new: read it first). Release core-v0.12 (several scalar fields, the lean dump; candidate branch core/multi-field, source commit 1bf92df8) is HELD FOR RULING; decision 0068 item 3 fixes the second test and its four criteria before the run. Another session of core works in slot 7 on branch core/kick-order2: do not touch it. Sessions do not publish artifacts. Disk: /data has about 6 TB free; delete nothing that exists. Prediction before every run; figures made by registered scripts and looked at; every number with its run id; at most 6 cores. For the release clerk: the precondition is about the FIRST LINE of tracks/core/RELEASE-v0.12.md on core/nrpic (it must begin with RELEASE core-v0.12 and must not contain NOT RELEASED or HELD FOR RULING); a section headed History further down may quote earlier first lines. scripts/submit_chain.sh gains the option KEEP_RST in this release: name it in the CLAUDE.md row and add one line on it to harness/RULES.md where chains are described (the text is proposed in core's outbox 20261202T064606Z).",
+ "stages": [
+  [
+   0
+  ],
+  [
+   1
+  ]
+ ],
+ "items": [
+  {
+   "type": "core-task",
+   "key": "release-v012c",
+   "fable": false,
+   "task": "Round for core's lead (about seventy-five minutes). The release clerk follows this session. (1) Decision 0068 item 3: write your prediction first; one more processor run of the card case of clause K3c with the step changed by one part in 1e12 the OTHER way (cfl_number = 0.25*(1 - 1e-12)), to the card's dump time, registered; compute dR' (it minus your processor run core-20261202-054234-383dbc3), dC (card minus that processor run) and dR (the first realisation core-20261202-061856-69947f5 minus it) per shell for both field variables; judge the four criteria (i) to (iv) of the decision exactly as written, registered, figure looked at. (2) If all four hold for both variables: record clause K3c as failed as written and as failed under the first rule of decision 0067, restate it dated as (i) to (iv) with the earlier wordings kept; then the release steps you held: the merge of origin/core/multi-field into core/nrpic, the build, the byte regression against .work/build_cpu_v11 (75 items), the branch's tests and the quick tests; RELEASE-v0.12.md final in the form of RELEASE-v0.11.md (first line: release, source commit, REGRESSION PASS, CARD CHECK PASS with the clause that failed as written named; the words NOT RELEASED and HELD FOR RULING must not occur ANYWHERE in the file's first line, and where earlier first lines are quoted further down, quote them as 'earlier first line: ...' inside a section headed History so that the clerk's check of the first line is unambiguous); the changelog section core-v0.12; the interface texts for the clerk (multi_field.md with the sentence that a new key must be in the deck on a fresh start; noise_tensor.md with the sentence on the sign of eps2 in the .tmodes header; rng.md section 6.2); the executables in the NEW directory scratch/core/exe/core_nrpic_v12/ with COMMIT, SHA256SUMS and READY. The retention option of the chain script (commit 3b8c07ce) is on your branch before the release commit: say in the release file that scripts/submit_chain.sh carries KEEP_RST from this release on, add its entry to the usage text at the top of the script yourself (decision 0068 item 4), and make sure the byte regression and the chain tests run on the merged tree. If any criterion fails: keep HELD FOR RULING with the numbers, say so first in your report, and stop. (3) Answer Track E's two open requests (the two interface sentences; its question on the At_ij kick) and Track C's message if time allows. Records, commit, push."
+  },
+  {
+   "type": "clerk",
+   "version": "v0.12"
+  }
+ ]
+}
