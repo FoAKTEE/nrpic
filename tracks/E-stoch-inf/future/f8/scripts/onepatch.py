@@ -186,7 +186,7 @@ def s5_int(u):
     return val + np.maximum(u - 1.0, 0.0)
 
 
-def potential_x(x, beta_over_dphi, gamma_over_dphi, wedge):
+def potential_x(x, beta_over_dphi, gamma_over_dphi, wedge, tilt_over_dphi=0.0):
     """V'/V0 and V/V0 - 1 as functions of x (Planck units, V0 = 3 H^2), slopes in units of Dphi:
     exit side x < 0: V'/V0 = beta s5(-x/wedge); wall x > 1: V'/V0 = gamma s5((x-1)/wedge).
     Returns (dv_over_v0_per_dphi, v_over_v0_minus_1): dV/dx / V0 and V/V0 - 1."""
@@ -194,11 +194,14 @@ def potential_x(x, beta_over_dphi, gamma_over_dphi, wedge):
     uw = (x - 1.0)/wedge
     dv = beta_over_dphi*s5(ue) + gamma_over_dphi*s5(uw)          # dV/dx / V0 (both > 0)
     v = -beta_over_dphi*wedge*s5_int(ue) + gamma_over_dphi*wedge*s5_int(uw)
+    # optional constant tilt everywhere (candidate b): dV/dx / V0 += tilt, V/V0 += tilt x
+    dv = dv + tilt_over_dphi
+    v = v + tilt_over_dphi*x
     return dv, v
 
 
 def box_like(mu, nmax2, sigma, sharp, n_patch, beta, gamma, wedge, x0=1.0, p0=0.0,
-             n_end=5.0, dn=2e-3, seed=7, variant="R1", chunk=20000, n_out=None):
+             n_end=5.0, dn=2e-3, seed=7, variant="R1", chunk=20000, n_out=None, tilt=0.0):
     """Patches driven by the box's lattice noise on the deck's potential (H constant).
     beta, gamma: slopes V'/V0 in Mpl^-1; Dphi = mu H/(2 sqrt2 pi), H = 1e-5 Mpl.
     Equations in e-folds: x' = p + kx-noise, p' = -3 p - 3 (dV/dx)/V0 + kp-noise (+ gr for R2).
@@ -207,7 +210,7 @@ def box_like(mu, nmax2, sigma, sharp, n_patch, beta, gamma, wedge, x0=1.0, p0=0.
     hub = 1.0e-5
     dphi = mu*hub/(2*np.sqrt(2)*np.pi)
     # in the x equation the force is (V'/H^2)/Dphi = 3 (V'/V0)/Dphi (V0 = 3 H^2, Mpl = 1)
-    fb, fg = 3*beta/dphi, 3*gamma/dphi
+    fb, fg, ft = 3*beta/dphi, 3*gamma/dphi, 3*tilt/dphi   # tilt: V'/V0 in Mpl^-1 everywhere
     n_out = [n_end] if n_out is None else list(n_out)
     steps = int(round(n_end/dn))
     grid = np.linspace(0.0, steps*dn, 2*steps + 1)          # RK4 stage grid (half steps)
@@ -230,7 +233,7 @@ def box_like(mu, nmax2, sigma, sharp, n_patch, beta, gamma, wedge, x0=1.0, p0=0.
         fst = np.full(m, np.inf)
 
         def force(xx):
-            return fb*s5(-xx/wedge) + fg*s5((xx - 1.0)/wedge)
+            return fb*s5(-xx/wedge) + fg*s5((xx - 1.0)/wedge) + ft
 
         for i in range(steps):
             j = 2*i

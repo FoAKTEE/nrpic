@@ -1,0 +1,32 @@
+{
+ "out": "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f8/inputs/tilt",
+ "mu": 1.0,
+ "beta": 0.0001,
+ "gamma": 0.0001,
+ "wedge": 0.25,
+ "x0": 1.0,
+ "y0": 0.1,
+ "n": 32,
+ "tilt": 3.376e-07,
+ "H_planck": 1e-05,
+ "nmax2": 64,
+ "dphi_planck": 1.1253953951963827e-06,
+ "v0_planck": 3.0000000000000005e-10,
+ "v_offset_code": 0.11936620731892152,
+ "edge_m_over_H": 44.71350268287271,
+ "decks": [
+  {
+   "deck": "f8t32_s0.1.athinput",
+   "sigma": 0.1,
+   "flat": false,
+   "cfl": 0.01,
+   "dt": 0.019634954084936207,
+   "box": 62.83185307179586,
+   "eps1_star": 5.699316577995714e-14,
+   "eps2_star": 0.0003308793206397169,
+   "H_star": 1.0000000000001996e-05,
+   "phi0_code": 2.2448383531128746e-07,
+   "pi0_code": -6.73451707857959e-08
+  }
+ ]
+}

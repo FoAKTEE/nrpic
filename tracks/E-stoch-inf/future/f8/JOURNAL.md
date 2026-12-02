@@ -186,3 +186,31 @@ named yet (entry 4 tests).
 - D4 noise_level = 1 (box means as the background of the sources): no prediction on stability; it
   shows whether the failure is tied to the level-0 lockstep.
 Refuted (for my reading "tiny Pi_b in the lockstep is the trigger") if D2 fails like L01 or D3 fails.
+
+Partial outcome of entry 4 (run E-20261202-093733-d890ced, still running D3, D4 at the time of
+writing; read in entry 6): D1 (kicks off) stayed finite to t = 1 (rms phi grows smoothly from 0.43 to
+1.07 Dphi_code) and its lockstep Pi_b follows exactly the same wrong curve as L01 (-4.809e-10 at
+t = 0.079, +7.55e-11 at 0.236 in both): the departure of Pi_b is in the lockstep and does not need the
+kicks; the runaway needs the kicks. D2 (y* = 0.1, Pi_b(0) = -6.73e-8) stayed finite to t = 1 with
+Pi_b within 2.6 per cent of -6.73e-8 exp(-3t) (-6.56e-9 at t = 0.77 against -6.75e-9): an absolute
+error of the lockstep momentum of a few 1e-10 code units, harmless at 6.7e-8, fatal at 6.7e-10.
+Found while preparing entry 5: with V itself in the table, the Hermite slope between two rows is
+quantised by one ulp of V0 = 0.119 (1.4e-17 over a spacing of 4.5e-10, i.e. 2e-8 code units in V'),
+12 per cent of a tilt with v = 0.3; the decks now store V - V0 and add V0 with `v_offset` (no change
+for the flat tables of entry 3, whose V' was exactly zero).
+
+## Entry 5 (2026-12-02 01:55 PST): candidate (b), a tilted well, at 32^3, predictions
+
+Deck `inputs/tilt/f8t32_s0.1.athinput` (make_deck.py --tilt 3.376e-7 --y0 0.1): the well of W01 with
+a constant tilt V'/V0 = 3.376e-7 Mpl^-1 (drift v = 0.3 x per e-fold, Peclet v mu^2 = 0.3: diffusion
+dominated), the background on the tilt's slow-roll attractor (y* = 0.1, Pi_b = -6.73e-8 code units,
+constant while the background is in the well), sigma = 0.1, s = 5, nmax2 = 64. Script
+`scripts/run32tilt.sh`. Predictions:
+- T-1: finite to t = 5 (no guard stop, no fault).
+- T-2: lockstep Pi_b within 2 per cent of -6.73e-8 until the background reaches the exit (x = 0 at
+  t ~ 1/v = 3.3), then it grows to the slope's attractor (beta: about -2e-5 code units).
+- T-3: fraction of cells past x = 0 within +-0.1 of the tilted box-like reference R1 (same noise,
+  potential, slice; read in entry 6) at N = 1, 2, 3; at N = 5 above 0.97 (the tilt finishes the exits
+  after the noise ends).
+- T-4: rms (K - <K>)/<K> below 1e-7 at every dump; mean |H|/[H] below 1e-6.
+Refuted (for "candidate (b) is feasible on the release") by any of T-1, T-2 or T-4 failing.

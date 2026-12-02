@@ -35,7 +35,7 @@ import onepatch as op  # noqa: E402
 SQ8PI = np.sqrt(8*np.pi)
 
 
-def table_rows(hub, mu, beta, gamma, wedge, flat=False, xlo=-0.5, xhi=1.5, nrow=1001):
+def table_rows(hub, mu, beta, gamma, wedge, flat=False, xlo=-0.5, xhi=1.5, nrow=1001, tilt=0.0):
     dphi = mu*hub/(2*np.sqrt(2)*np.pi)
     v0 = 3.0*hub**2
     x = xlo + (xhi - xlo)*np.arange(nrow)/(nrow - 1)
@@ -43,7 +43,7 @@ def table_rows(hub, mu, beta, gamma, wedge, flat=False, xlo=-0.5, xhi=1.5, nrow=
         dvx = np.zeros_like(x)
         vx = np.zeros_like(x)
     else:
-        dvx, vx = op.potential_x(x, beta*dphi, gamma*dphi, wedge)   # dV/dx/V0, V/V0 - 1
+        dvx, vx = op.potential_x(x, beta*dphi, gamma*dphi, wedge, tilt*dphi)   # dV/dx/V0, V/V0 - 1
     phi = x*dphi
     v = v0*(1.0 + vx)
     dv = v0*dvx/dphi
@@ -51,9 +51,14 @@ def table_rows(hub, mu, beta, gamma, wedge, flat=False, xlo=-0.5, xhi=1.5, nrow=
     pc0 = phi[0]/SQ8PI
     dpc = (phi[-1] - phi[0])/SQ8PI/(nrow - 1)
     pc = pc0 + dpc*np.arange(nrow)
-    vc = v/(8*np.pi*hub**2)
+    # the table holds V - V0 and the deck adds V0 with <scalar_field> v_offset: a tilt of
+    # relative size 1e-15 per table interval is then not lost to the rounding of V0 ~ 0.12
+    # (with V itself in the table, f1 - f0 is quantised to one ulp of V0 = 1.4e-17 and the
+    # Hermite slope carries an error of up to 2e-8 code units, 12 per cent of a v = 0.3 tilt)
+    voff = v0/(8*np.pi*hub**2)
+    vc = (v - v0)/(8*np.pi*hub**2)
     dvc = dv*SQ8PI/(8*np.pi*hub**2)
-    return pc, vc, dvc, dict(dphi_planck=dphi, v0_planck=v0)
+    return pc, vc, dvc, dict(dphi_planck=dphi, v0_planck=v0, v_offset_code=voff)
 
 
 def write_table(fname, pc, vc, dvc, header):
@@ -64,19 +69,19 @@ def write_table(fname, pc, vc, dvc, header):
             fp.write(f"{a:.17e} {b:.17e} {c:.17e}\n")
 
 
-def model_dict(hub, mu, beta, gamma, wedge, x0, y0, flat=False):
+def model_dict(hub, mu, beta, gamma, wedge, x0, y0, flat=False, tilt=0.0):
     dphi = mu*hub/(2*np.sqrt(2)*np.pi)
     v0 = 3.0*hub**2
 
     def v(phi):
         if flat:
             return v0 + 0*phi
-        return v0*(1.0 + op.potential_x(phi/dphi, beta*dphi, gamma*dphi, wedge)[1])
+        return v0*(1.0 + op.potential_x(phi/dphi, beta*dphi, gamma*dphi, wedge, tilt*dphi)[1])
 
     def dv(phi):
         if flat:
             return 0*phi
-        return v0*op.potential_x(phi/dphi, beta*dphi, gamma*dphi, wedge)[0]/dphi
+        return v0*op.potential_x(phi/dphi, beta*dphi, gamma*dphi, wedge, tilt*dphi)[0]/dphi
 
     return dict(name="f8_flat" if flat else "f8_well", kind="table", v=v, dv=dv,
                 phi0=x0*dphi, dphidn0=-3.0*y0*dphi, dn_star=1e-6, dn_sim=6.0)
@@ -143,6 +148,7 @@ excise_chi      = 0.0
 couple           = true
 potential        = table
 table_file       = {table}
+v_offset         = {voff:.17e}
 diss             = 0.0
 hist_dcycle      = 1
 con_dcycle       = 1
@@ -183,16 +189,23 @@ def main():
     ap.add_argument("--x0", type=float, default=1.0)
     ap.add_argument("--y0", type=float, default=1e-3)
     ap.add_argument("--n", type=int, default=32)
+    ap.add_argument("--tilt", type=float, default=0.0,
+                    help="constant V'/V0 (Mpl^-1) across the well (candidate b); with it the deck "
+                         "set is the tilted well only, background on the slow-roll attractor")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     hub = 1.0e-5
     nmax2 = (args.n//4)**2
     params = dict(vars(args), H_planck=hub, nmax2=nmax2)
 
-    for flat, name in ((False, "well_table.txt"), (True, "flat_table.txt")):
-        pc, vc, dvc, info = table_rows(hub, args.mu, args.beta, args.gamma, args.wedge, flat=flat)
+    tables = ((False, "well_table.txt"), (True, "flat_table.txt"))
+    if args.tilt:
+        tables = ((False, "tilt_table.txt"),)
+    for flat, name in tables:
+        pc, vc, dvc, info = table_rows(hub, args.mu, args.beta, args.gamma, args.wedge, flat=flat,
+                                       tilt=args.tilt)
         write_table(os.path.join(args.out, name), pc, vc, dvc,
-                    f"F8 {'flat (free control)' if flat else 'well'} table, code units: phi V dV/dphi\n"
+                    f"F8 {'flat (free control)' if flat else 'well'} table, code units: phi V-V0 dV/dphi (V0 via v_offset)\n"
                     f"mu = {args.mu}, beta = gamma = {args.beta}, {args.gamma} Mpl^-1, wedge = {args.wedge}")
         params.update(info)
 
@@ -202,8 +215,12 @@ def main():
     params["edge_m_over_H"] = float(np.sqrt(m2))
 
     decks = []
-    for sigma, flat, tag in ((0.1, False, "w"), (0.1, True, "l"), (1.0, False, "w")):
-        model = model_dict(hub, args.mu, args.beta, args.gamma, args.wedge, args.x0, args.y0, flat=flat)
+    cases = ((0.1, False, "w"), (0.1, True, "l"), (1.0, False, "w"))
+    if args.tilt:
+        cases = ((0.1, False, "t"),)
+    for sigma, flat, tag in cases:
+        model = model_dict(hub, args.mu, args.beta, args.gamma, args.wedge, args.x0, args.y0, flat=flat,
+                           tilt=args.tilt)
         bg = sfi.Background(model)
         st = bg.state(bg.n_star)
         hs = st["H"]
@@ -211,7 +228,7 @@ def main():
         length = 2*np.pi/sigma
         kcode = 2*np.pi*np.sqrt(n2)/length
         r, d = sfi.mode_functions(bg, kcode*hs, [bg.n_star])
-        mfile = f"modes_{'flat' if flat else 'well'}_s{sigma:g}_n{nmax2}.txt"
+        mfile = f"modes_{'flat' if flat else ('tilt' if args.tilt else 'well')}_s{sigma:g}_n{nmax2}.txt"
         sfi.write_mode_file(os.path.join(args.out, mfile), n2, r[0]*hs**1.5, d[0]*hs**1.5,
                             header=f"F8 {'flat' if flat else 'well'}, sigma = {sigma}, H* = {hs:.12e} Mpl, "
                                    f"eps1 = {st['eps1']:.6e}, eps2 = {st['eps2']:.6f} at N*")
@@ -224,8 +241,11 @@ def main():
         txt = DECK.format(what=("free-field control: the table is flat everywhere" if flat else
                                 f"flat well mu = {args.mu} between C2 edges, slice at x = {args.x0}, y = {args.y0}"),
                           cfl=cfl, dt=dt, m=np.sqrt(m2), mdt=np.sqrt(m2)*dt, tag=deckname, seed=20261202,
-                          n=args.n, box=box, tlim=5.0, table=os.path.join(args.out, "flat_table.txt" if flat else "well_table.txt"),
+                          n=args.n, box=box, tlim=5.0,
+                          table=os.path.join(args.out, "flat_table.txt" if flat else
+                                             ("tilt_table.txt" if args.tilt else "well_table.txt")),
                           dump_dt=0.25, nmax2=nmax2, sigma=sigma, modes=os.path.join(args.out, mfile),
+                          voff=params["v_offset_code"],
                           phi0=st["phi"]/SQ8PI, pi0=st["dphidn"]*(hs/hub)/SQ8PI)
         with open(os.path.join(args.out, deckname), "w") as fp:
             fp.write(txt)
