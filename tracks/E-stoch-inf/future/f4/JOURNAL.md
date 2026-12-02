@@ -282,3 +282,23 @@ E-20261202-112012-5b9bf42 (`sens.json`, `fig_f4_sens`; the same numbers as the d
   per-cent deviations of box R's lowest shells. Card consequence (CARDS.md): box R's F4-a1 at k < 0.15 k0 cannot be
   read as a test of the code without this source identified; the 128^3 member of entry 5 is the mesh leg that
   separates mesh from step, and should run before entry 4.
+
+## Entry 11 (2026-12-02 12:10 UTC): registered reading A (E-20261202-114333-6e20365): P8, Z3, box R delta-N
+
+Reading A covers the seven 32^3 members (f4_read, f4_zeta at the last dump, f4_zeta at dump 3 of S32_w02_c10). It
+reproduces every development number of entries 7, 8 and 10 (same code; the box S rows are identical to reading
+E-20261202-103351-2d96586). Figures read: fig_f4_paired, fig_f4_con, fig_f4_step, fig_f4_ref.
+- P8 (box R, judged on the R32b pair): paired leg within 2 per cent at every shell FAILED (|n|^2 = 1: 3.49e-2 at
+  cfl 0.05, 2.57e-2 at cfl 0.025; every other shell within 1.3e-2; t = 6); NR over the sharp-kink reference within
+  0.01 + 3/sqrt(M_n) HELD (worst 0.75 of the tolerance, chi^2 9.40 and 9.39 for 14 shells); exact formula against
+  route 3 (frozen, N* + 9): the formula lies 1.1-1.3 per cent below the reference at 0.0625-0.2 k0 and 0.6 per cent
+  at 0.5 k0 (my "+1 to +5 per cent" held in sign and size below 0.2 k0, not at 0.5 k0, where it is 0.6).
+- Z3 HELD: at t = 3 (S32_w02_c10) sigma_deltaN / sigma_lin,own,late = 1.0082 (within 2 per cent), against the
+  unfrozen lockstep at t = 3 the ratio is 1.58 (the lockstep is mid-USR there).
+- Box R delta-N (R32b, t = 6): sigma_zeta = 0.00237, 0.9987 of the realisation's frozen linear sigma for both steps;
+  power outside the injected modes 1e-8 and 3e-9 of the variance; skewness 0.004. R32_w02_c05 (box S table):
+  0.9893, and the table twin check flags it (7.2e-3 against 1e-10 for every correct deck).
+- Constraints in box R: <|M|/[M]> reaches 1.5e-2 at t = 3.6 for both steps (box S: 4.1e-3 at t = 3); <|H|/[H]> has
+  a spike at the kink of 6.6e-11 (cfl 0.05) and 1.8e-11 (cfl 0.025, a hump at t = 2.3 before the kink). Whether
+  the momentum term is mesh or kicks is open until the 64^3 member (P13c) is read; entry 7 called it a mesh term
+  without a mesh test: that was a judgement, now to be tested.

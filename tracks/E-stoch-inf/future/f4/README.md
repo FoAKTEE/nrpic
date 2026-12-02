@@ -94,6 +94,21 @@ Processor set at 32^3, release core-v0.12 (runs E-20261202-092814-8ccf310, -0929
   these runs.
 - Box R: the first run (R32_w02_c05) used box S's table (H off by 0.358 per cent, JOURNAL entry 6); box R results
   from the reruns R32b in section 4b.
+
+### 4b. Box R (k0 = 16 fundamentals; 0.0625-0.5 k0 at 32^3), runs E-20261202-104928-a55b75d (cfl 0.05) and
+E-20261202-104948-88f5d6a (cfl 0.025), to t = 6; conditioning run E-20261202-112012-5b9bf42; JOURNAL entries 8, 10
+
+- Lockstep against route 3: 1.9e-6 (cfl 0.05), 7.8e-8 (cfl 0.025); background H within 2e-14.
+- Paired leg: +3.5 per cent at |n|^2 = 1 (0.0625 k0), +1.3, +0.9, +0.4 per cent at |n|^2 = 2, 3, 4 (cfl 0.05);
+  +2.6, +0.9, +0.6, +0.4 per cent at cfl 0.025. Falls by 1.36 when the step is halved: the step is part of the cause,
+  not all of it; the mesh was not varied in box R. Every shell carries the same -0.1 per cent offset at t = 4 (inside
+  the USR phase), for both steps.
+- Why only these shells: the late power of the shells near Starobinsky's dip (0.038 k0) is ill-conditioned with
+  respect to the mode's velocity near the kink: d ln P / d(R'/R) = -379 (0.0625 k0), -65 (0.125 k0), -4 (0.5 k0) at
+  0.2 e-folds before the kink, against O(1) for every shell of box S. The observed deviations correspond to one
+  k-independent velocity error of about 1e-4 R [JUDGEMENT on the reading]. Its source is not identified.
+- t = 6 is not the frozen state in box R (route 3: the power is still 16-29 per cent below its N* + 12 value; at
+  N* + 8.5 within 2e-4): the card decks of box R stop at 8.5.
 - Not done here: 64^3 on processors (2.7 s per cycle at 32^3, so about 6 hours per 64^3 run on one thread); the
   64^3 member is a card entry (CARDS.md entry 3).
 
@@ -119,7 +134,16 @@ S32_w01_c025:S32_w01_c025b --out OUT` and `f4_zeta.py` with the same arguments, 
   sphere |n| <= 32, or all 64^3 modes) and the value of phi0, at lines of 2405.10692v2 or its code paper; the
   card comparison F4-c depends on it (CARDS.md, sigma over the two sets); (b) whether STOLAS's figure L728 bins
   include n < 4 (their "consistent for n >~ 4", L757). I did not fetch anything.
-- core: none blocking. Note for core [JUDGEMENT]: the processor build costs 2.7 s per cycle at 32^3 with 64
-  shells (1.2e4 zone-cycles per second, run E-20261202-091317-dddb1e2), so 64^3 decks are card-only in practice.
-- lead: CARDS.md (order, card-hours, disk, criteria); the delta-N reader for F4-c must use the deck's table
-  potential (f4ref.Potential twin), not a closed-form potential.
+- core: none blocking for box S. For box R (not blocking now, before CARDS entry 4): the NR power of the shells
+  near the dip departs from the code's own lockstep by a few per cent (section 4b), consistent with a velocity error of
+  about 1e-4 R near the kink that falls only by 1.36 when the step is halved, and a uniform -0.1 per cent offset of
+  every shell during the USR phase. Where could a k-independent difference between the mesh field and the lockstep
+  mode enter near a jump of V' (the kick's background coefficients, the friction eps2 of the lockstep against the
+  mesh's box mean, the R^NR combination)? The 128^3 card member (CARDS entry 5) is the mesh leg that would separate
+  mesh from step. Cost note [VERIFIED in runs]: the release processor build takes 2.7 s per cycle at 32^3 with 64
+  shells on one thread (run E-20261202-091317-dddb1e2); its threaded build 3.5 s per cycle at 64^3 with 256 shells on
+  5 threads (run E-20261202-112149-a4a07f1).
+- lead: CARDS.md (order, card-hours, disk, criteria; box R entry 5 before entry 4); the delta-N reader for F4-c
+  must use the deck's table potential (`f4_zeta.TablePot`, the twin of the code's Hermite table), not a closed-form
+  potential, and divide by the realisation's frozen linear sigma. A deck generator must take the table's code units
+  from its own box (the R32_w02_c05 defect, JOURNAL entry 6; make_deck.py now refuses a mismatch).
