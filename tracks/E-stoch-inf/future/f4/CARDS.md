@@ -60,22 +60,25 @@ give each member its own entry (the lead's choice under the queue's rules).
   k <= k_max/2 (PLAN A-B2), in every member of #1, #4.
 - F4-a2 (reference leg): per shell |P_NR/P_ref - 1| <= 0.01 + 3/sqrt(S M_n) with P_ref the Mukhanov-Sasaki
   reference with the deck's own table potential at the dump time (route 3); chi^2 over the shells k <= k_max/2 with
-  variance 1/(S M_n) below its 99th percentile; and (added here) the M-weighted mean of P_NR/P_ref - 1 over those
-  shells within 0.5 per cent + 3 standard errors, the standard error 1/sqrt(sum S M_n) (box S, 4 seeds, |n| <= 16:
-  2.0e-3 [JUDGEMENT arithmetic from the hemisphere counts in `ref_design.json` "sampling"]). Against the exact
+  variance 1/(S M_n) below its 99th percentile; and (added here) the M-weighted mean of P_NR/P_ref - 1 over all
+  injected shells within 0.5 per cent + 3 standard errors, the standard error 1/sqrt(sum S M_n): 1.9e-3 for box S
+  at 128^3 with 4 seeds (68 300 modes per seed; 5.4e-3 if only |n| <= 16 is used), 1.9e-3 for box R at 256^3 over
+  |n| <= 32 (run E-20261202-093522-91dfbc3, `ref_design.json` R4 boxes). Against the exact
   formula L748-754: in box S the formula is within 0.45 per cent of P_ref for k >= 0.70 k0 (slow roll, R5), so the
   same tolerance applies; in box R it is not (+1.2 per cent at 0.1 k0, +4.7 below 0.03 k0): there the leg is
   judged against P_ref only and the formula's offset is stated beside it.
 - F4-b (smoothing, paired at the same seed, sampling-free): #2 against #1 seed 20261211, per shell change of NR power
   below 0.5 per cent at every shell. Reference expectation: the w^2 law gives about 0.2 per cent at 22.5 k0 and
   below 0.1 per cent for k <= 18 k0 (R7: w = 0.005 changes P by -0.28 per cent at 22.5 k0, -0.04 per cent at k0).
-  For box R (w = 0.01, k <= 4 k0) the reference change from w = 0.01 to 0.005 is <= 0.13 per cent [R7].
+  For box R (w = 0.01, k <= 4 k0) the reference change from w = 0.01 to 0.005 is <= 0.18 per cent (0.17 at
+  0.0625 k0) [R7].
 - F4-c (STOLAS, like-for-like in the k set): sigma_zeta of the delta-N map (each cell's (phi, Pi) of the last dump
   carried by the classical background equations of the deck's table potential to phi = -1.87e-2, as STOLAS's N_cl,
   L545-546), divided by the realisation's own linear sigma (lattice sum of |c_lin|^2 over the injected modes); the
   mean over 4 seeds of that ratio within 2 standard errors of STOLAS's 0.095/0.09542 = 0.9956 (its rounding of 0.095
-  allows 0.990-1.001). Reported also: sigma_NR itself against 0.095 with the seed-to-seed scatter (cosmic variance
-  of a 128^3 box, 2.2 per cent for a sigma over 3.5 e-folds [JUDGEMENT, PLAN A-B4 value]), skewness with its error
+  allows 0.990-1.001). Reported also: sigma_NR itself against 0.095 with the seed-to-seed scatter (sampling of the
+  realisation: relative sd of sigma_lin 1.5 per cent per seed in box S at 128^3, 0.75 per cent for the mean of 4;
+  run E-20261202-093522-91dfbc3), skewness with its error
   against STOLAS's f_NL = (-1.44 +- 2.77)e-3 (L761). Stated as first-order kicks (decision 0069).
 - Mesh leg (#3 against #1 seed 20261211, shells |n| <= 16 common): per shell NR/own-linear ratios agree within
   1e-3; constraint norms of `.sf.con.hst` fall with the mesh.
