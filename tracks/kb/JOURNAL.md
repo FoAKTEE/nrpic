@@ -1091,3 +1091,30 @@ Entry b56-5 (2026-12-02T06:20Z): QA, snapshot, close.
   on the new papers: 950, 951, 976, 961 and their locator rows, through the new source maps).
 - Failed predictions this session: M1 (arXiv API 403), I1 in part (two "review"), Q1's C8 line.
 - did / found: see entries b56-1 to b56-4 and stage/REVIEW-wave3.md batch 56. 0 card-hours.
+
+## kb lead batch 62 (2026-12-02, about sixty minutes): package gauge_tt2, its claims 990-1006, three sources
+
+Entry b62-1 (2026-12-02T10:55Z): predictions, written before any rerun, ingest, sample or QA.
+- G1 (rerun of run G, gauge_check.py --n 16, same command as kb-20261202-092018-22535c4): every number
+  of gauge_check.json equal to the helper's to the bit (sympy and numpy on the same machine and
+  inputs); the TT residual of (9.1) after the exact coordinate change <= 1e-12 relative at both
+  times and the halved-term control >= 1e-2. Refuted by any number that differs, or by a residual
+  above 1e-12.
+- G2 (my reading of the script, before trusting G1): the check performs the coordinate change on the
+  metric itself (substitution x -> x + xi, Taylor to second order) rather than applying the Lie
+  derivative rule it is meant to test. Refuted if the "exact" side is built from the same rule as (9.1).
+- I1 (ingest of 2512.15704, 2006.03450, 1909.12708 with claim remap): all three parse "ok" (plain
+  LaTeX, one .tex each); the locator rows of claims 994 and 995 (the only ones on these papers)
+  still resolve after the remap; no other claim row changes. Refuted by a "review" or "failed"
+  parse, an unresolved row, or a changed row outside 994/995.
+- S1 (seeded sample of the 13 fulltext claims, strata fixed by id before reading: 996 general
+  second-order rule; 997 gauge of the radiation-era kernel; 992, 995 growth of the E terms in the
+  synchronous gauge; 998 STOLAS set-up; 1000, 1001 well-posed formulations beyond GR; plus a seeded
+  draw of three from 990, 991, 993, 994, 999, 1002): at least 9 of 10 right as worded, at most one with
+  a locator or wording defect. Refuted by two or more defects.
+- S2 (judgement claims 1003-1006): their numbers equal the run outputs of G (my rerun) and S
+  (results/stolas_kt.json and the run directory) to the printed digits. Refuted by any number not there.
+- Q1 (QA and snapshot after the ingest): parse rate stays >= 95 per cent (743/771 or better);
+  golden hybrid 28/32 papers (27-29) and 23/32 locations (22-24); C8 equation sample is redrawn because
+  the paper list grows (it did last time), so its exact count may move: 38-41 of 41; snapshot holds
+  1006 claims, every locator row resolved. Refuted by any figure outside these ranges.
