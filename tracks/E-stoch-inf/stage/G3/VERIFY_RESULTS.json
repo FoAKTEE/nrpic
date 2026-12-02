@@ -1,9 +1,9 @@
 {
   "track": "E-stoch-inf",
   "gate": "G3",
-  "commit": "02526a69b21233b37582b2a132c914aea055ad83",
-  "verified_utc": "2026-12-01T22:58:07Z",
-  "export": "/data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-02526a6-20261201T225458Z",
+  "commit": "d368bf1be12250ebffdff2455d13a2ccde1f0c38",
+  "verified_utc": "2026-12-02T00:02:50Z",
+  "export": "/data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-d368bf1-20261202T000056Z",
   "result": "PASS",
   "checks": [
     {
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of 02526a69b212 (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-02526a6-20261201T225458Z/tree",
+      "message": "clean export of d368bf1be122 (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-d368bf1-20261202T000056Z/tree",
       "detail": null
     },
     {
@@ -69,7 +69,7 @@
     {
       "check": "runs",
       "status": "PASS",
-      "message": "502 run manifests finished (30 hand-written, read as decision 0012 allows); failures of 7 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded",
+      "message": "512 run manifests finished (30 hand-written, read as decision 0012 allows); failures of 7 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded",
       "detail": null
     },
     {
@@ -324,12 +324,12 @@
     {
       "check": "checksums",
       "status": "WARN",
-      "message": "29811 output files: 393 hashed again (bytes read, 92.4 MB), 29418 taken from the cache (3554.00 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
+      "message": "30181 output files: 117 hashed again (bytes read, 15.7 MB), 30064 taken from the cache (3554.11 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
       "detail": {
-        "rehashed_files": 393,
-        "rehashed_bytes": 92445618,
-        "cached_files": 29418,
-        "cached_bytes": 3553996396807,
+        "rehashed_files": 117,
+        "rehashed_bytes": 15685776,
+        "cached_files": 30064,
+        "cached_bytes": 3554112326282,
         "full": false,
         "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
         "notes": []

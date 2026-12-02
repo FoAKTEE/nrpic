@@ -1,13 +1,13 @@
 # Stage report: E-stoch-inf G3
 
-Date: 2026-12-01 · branch `track/E-stoch-inf` at `4bfd83deae6b` · checklist
+Date: 2026-12-02 · branch `track/E-stoch-inf` at `d368bf1be122` · checklist
 `tracks/E-stoch-inf/stage/G3/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
 
-**FAIL**. Tag: `stage/E-stoch-inf/G3-fail-20261201` (created and pushed by the orchestrator after review, decision 0003).
+**FAIL**. Tag: `stage/E-stoch-inf/G3-fail-20261202` (created and pushed by the orchestrator after review, decision 0003).
 
-- 3 checklist items not PASS or NA: C9 OPEN, C15 OPEN, C17 OPEN
+- 2 checklist items not PASS or NA: C9 OPEN, C15 OPEN
 - no VERIFIER.md (step 7: verifier subagent; decision 0016 item 1, VERIFIER_REPORT.md accepted too)
 
 ## Package documents (decision 0012)
@@ -28,11 +28,11 @@ Date: 2026-12-01 · branch `track/E-stoch-inf` at `4bfd83deae6b` · checklist
 |---|---|---|---|
 | C1 | The pre-registered scan is complete | complete (batch 47): 128 of 128 mirrored baseline pairs (256 boxes) and 16 of 16 level-2 pairs read; readings E-20261127-232843-3bf1357 ... E-20261128-000310-cd9ad64 (pairs 0-70, entry 17), E-20261201-131800-0dc17a7 and E-20261201-132556-0445852 (the rest, entry 21); statistics E-20261201-134431-f4001b0; no member dropped | PASS |
 | C2 | Robustness checks | G3-C PASSES (E-20261126-115943-32970f2); G3-R PASSES (E-20261126-120438-9d48377); level 2 reported on 16 pairs (E-20261201-134431-f4001b0 level2/: F_pm(3) moved by at most 1.1 per cent per pair, skewness by 1.8e-4); coarse-graining of the reference (R39, E-20261201-131547-dad2014): variance +0.315 +- 0.018 per cent from sigma 0.01 to 0.1, skewness -0.00016 +- 0.00045 (A10 bound met); gauge leg withdrawn, slicing limitation stated (A8); mirroring gain 40. Open beside it: the A8 record of k000/k001 (rms(alpha - 1)) not read | PASS |
-| C3 | Comparison with the literature | against one-patch stochastic delta N of the same band (the E-pre-3 reference, 8e6 paths) on 128 pairs (E-20261201-134431-f4001b0): (T) agrees on every item; (V) FAILED as written, +0.30 +- 0.06 per cent (5.0 s.e.), stated beside the reference's own coarse-graining dependence +0.315 +- 0.018 per cent (R39, ruling 0060 item 3); A4 (E-20261201-164232-8de7071): the excess sits in the state at N_f (+0.303 +- 0.060 per cent), not in the map; comparison with published stochastic delta-N tails (arXiv:2312.12911, 2510.09303) is in the note's discussion only [JUDGEMENT: PASS means stated with errors, not agreement] | PASS |
+| C3 | Comparison with the literature | against one-patch stochastic delta N of the same band (8e6 paths) on 128 pairs (E-20261201-134431-f4001b0): (T) agrees on every item; (V) FAILED as written, +0.30 +- 0.06 per cent (5.0 s.e.; 5.4 by the fresh verifier), stated as failed with NO statement of agreement, disagreement or cause in the variance (decision 0065 item 4(a)); beside it R39 (reference moves +0.315 +- 0.018 per cent from sigma 0.01 to 0.1) and the mesh dependence (box variance falls by 5.5e-4 from 128^3 to 160^3 at fixed random numbers, E-20261201-233212-8685893); the three steps before a variance statement in OPEN.md (batch 54); A4 (E-20261201-164232-8de7071): the excess sits in the state at N_f | PASS |
 | C4 | Null results and failed runs are on record | on record: batch 19-27 items as before; batch 34: preemption of G3B06 (17 of 22 members) and G3L00 (none), six re-queued jobs preempted within seconds and G3L01/G3L02 after 68 s (g3 entries 14, 16, 18; runs closed as stopped); (V) of entry 4 FAILED as written (entry 17); P5-3 would fail again on every box (round-off, entry 17) | PASS |
 | C5 | Result figures and tables | fig_g3_onepoint, fig_g3_tails, fig_g3_pairs, fig_g3_level2, fig_g3_r39 (E-20261201-134431-f4001b0); fig_g3_mosaic; fig_a4_state (E-20261201-164232-8de7071), all looked at; note R18 (E-20261201-164829-b4a0d53) carries them | PASS |
-| C6 | The numerical ledger in the Supplemental Material | ledger table "Tail statistics" (22 rows) from R18 E-20261201-164829-b4a0d53 (repro/note/manuscript/tables/ledger.tex): 128-pair statistics, R39, level 2, A4, A8, G3-C, G3-R; check column "none" until the fresh verifier | PASS |
-| C7 | Tail statistics, compared with E-pre-3 | SCOPE 4d + 4d.9 on 128 pairs: (T) agrees; (V) failed as written and stated with its error beside R39; A4 stated with errors (entry 23); level 2 reported; A8 limitation stated; G3-C and G3-R pass (EVIDENCE.md) [the gate reviewer judges whether the (V) statement suffices, ruling 0060 item 3] | PASS |
+| C6 | The numerical ledger in the Supplemental Material | ledger table "Tail statistics" (23 rows) of note R22 E-20261201-235704-62008b5 (repro/note/manuscript/tables/ledger.tex): 128-pair statistics, R39, the mesh row, level 2, A4, A8, G3-C, G3-R; Check column from the fresh verifier (19 rows yes or differs with its value and line; the mesh row its own run; 3 rows none: A8, G3-C, G3-R not checked by it) | PASS |
+| C7 | Tail statistics, compared with E-pre-3 | SCOPE 4d + 4d.9 on 128 pairs: (T) agrees; (V) failed as written and stated as failed, variance excluded from what is claimed (decision 0065 item 4); A4 stated with errors (entry 23); level 2 reported; A8 limitation stated; G3-C and G3-R pass (EVIDENCE.md); the gate reviewer judges what remains (0065 item 4(d)) | PASS |
 | C8 | Track E. Decision of the feasibility gate, pending the group: continue to G1 and G2 (about two card-hours); the scope of G3 is decided at G2. The lead's choices of `spec/scope/SCOPE.md` section 4 are accepted. (0013) | decision 0013 concerned G0-G2; the scope of G3 was decided by decisions 0038 item 2 and 0040 item 1 and is written in SCOPE 4d with 4d.9 | NA |
 | C9 | Schematic: Sketch of the parameter space | schematic of the verification ladder at G3 (schem_ladder_g3.py; Fig. 16 of the note); parameter-space sketch not drawn (one scenario, one band) | OPEN |
 | C10 | Data figure: Main results | fig_g3_onepoint and fig_g3_tails (128 pairs) in the note (R18), looked at | PASS |
@@ -42,19 +42,19 @@ Date: 2026-12-01 · branch `track/E-stoch-inf` at `4bfd83deae6b` · checklist
 | C14 | Data figures drawn with /zoom-figure-style from registered run outputs, one script per figure, every PNG looked at | every G3 data figure from a registered script (g3/pairs_g3.py, note scripts fig_g3_mosaic.py) in the figstyle library, each PNG looked at (REVIEW-wave3 L.2) | PASS |
 | C15 | Schematics drawn with /sleep-paper-figure-style: track architecture (exists / to be ported / new) and the gate timeline | ladder schematic at G3 drawn (paperfig); architecture and timeline schematics of the note not updated for G3 | OPEN |
 | C16 | Working note written with /paper-writing; its manuscript checker passed with --compile | repro/note R18: checker with --compile, 0 undefined references or citations, 0 overfull boxes, only accepted hit kinds; pages 4, 14, 22, 35 read (repro/note entry 31) | PASS |
-| C17 | Verifier subagent (fresh context) wrote VERIFIER.md (decision 0016; VERIFIER_REPORT.md accepted too); every number of the Supplemental Material recomputed from the manifests | fresh verifier not yet sent; everything of A13 except the verifier now exists (EVIDENCE.md); to send next round with the artefacts, not the conclusions | OPEN |
+| C17 | Verifier subagent (fresh context) wrote VERIFIER.md (decision 0016; VERIFIER_REPORT.md accepted too); every number of the Supplemental Material recomputed from the manifests | fresh verifier (batch 53): stage/G3/verifier/VERIFIER.md with runs E-20261201-230955-627cf32, -232801-d2ee631, -234450-f747891, -234650-5dc8b71, -233212-8685893; zeta of all 288 boxes recomputed with its own reader and map; ledger rows 161-179 recomputed (reproduced; four with another last digit; row 166 one-patch 1.106 against 1.104); NOT recomputed: rows 180-182 (A8 record, G3-C, G3-R factors) and its own one-patch integrator (V4): a reservation for the reviewer | PASS |
 | C18 | Null results and failed runs are on record (manifests and JOURNAL) | manifests of every run above (status stopped where preempted) and journal entries g3 5-18, zeta 8-9 | PASS |
-| C19 | STATUS.md, JOURNAL.md and HANDOFF.md are current | STATUS.md, JOURNAL.md, HANDOFF.md rewritten at the end of batch 47 | PASS |
+| C19 | STATUS.md, JOURNAL.md and HANDOFF.md are current | STATUS.md, JOURNAL.md, HANDOFF.md rewritten at the end of batch 54 | PASS |
 
 ## Re-verification on a clean checkout (`nrpic-stage verify`)
 
-`nrpic-stage verify` on 2026-12-01T22:58:07Z, clean export of `02526a69b212`: **PASS**. Details: `VERIFY_RESULTS.md`.
+`nrpic-stage verify` on 2026-12-02T00:02:50Z, clean export of `d368bf1be122`: **PASS**. Details: `VERIFY_RESULTS.md`.
 
 | Check | Result | Message |
 |---|---|---|
 | clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 02526a69b212 (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-02526a6-20261201T225458Z/tree |
+| export | PASS | clean export of d368bf1be122 (HEAD) in /data/haiyangw/nrpic/scratch/E-stoch-inf/tmp/stage-verify/E-stoch-inf-G3-d368bf1-20261202T000056Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: spec/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
@@ -62,10 +62,10 @@ Date: 2026-12-01 · branch `track/E-stoch-inf` at `4bfd83deae6b` · checklist
 | style | PASS | 2 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py) |
 | fig-script | PASS | 12 figures, each with its script |
 | min-figs | PASS | 3 schematics and 9 data figures (brief 13.4 asks at least 1 and 1 at G3) |
-| runs | PASS | 502 run manifests finished (30 hand-written, read as decision 0012 allows); failures of 7 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded |
+| runs | PASS | 512 run manifests finished (30 hand-written, read as decision 0012 allows); failures of 7 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded |
 | runs-waived | WARN | failures of the manifest check waived: 7 runs named in main's coord/WAIVERS.md (decision 0019 item 6): E-20261123-035724-b661081: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-152119-38957ba: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-153146-d965002: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-153347-18e7c21: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1); E-20261123-164235-49b0945: records scratch/core/exe/core_noise-level2/athena_gpu (sha256 468109496c82...), replaced in place on 2026-11-24; the file that ran is kept unchanged as scratch/core/exe/core_noise-level2_6ca93cba/athena_gpu (tracks/core/EXE_PROVENANCE.md on core/nrpic); outputs unaffected (decision 0039 item 1) |
 | run-notes | WARN | 30 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | 29811 output files: 393 hashed again (bytes read, 92.4 MB), 29418 taken from the cache (3554.00 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
+| checksums | WARN | 30181 output files: 117 hashed again (bytes read, 15.7 MB), 30064 taken from the cache (3554.11 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
 | status | PASS | STATUS.md has 28 lines |
 | rerun | PASS | 12 of 12 scripts and commands ran cleanly in the export |
 | compare | PASS | 24 regenerated files compared with the committed ones; 0 differ beyond tolerance (rtol 1e-06, atol 1e-12, PNG rms 0.005) |
@@ -170,6 +170,8 @@ MISSING: the verifier subagent has not reported (`stage/G3/VERIFIER.md`, decisio
 - `E-20261201-145534-0ee1eea`: failed (exit 1), future/plan F12/F7: two-field linear reference tests MF1-MF5 (Wronskian, single-field limit, massless spectator, double quadratic turn vs delta-N, kick factors) and figure; JOURNAL entry 3
 - `E-20261201-154509-34e6881`: failed (exit 2), G2T tensor/check analysis 3: T2 (L3, L3b against the lattice reference), T6 (SB, S6b, S6c), item 3a (+-1e-3 and continuum pairs), item 3b (TT of SA, SAh), item 3c (KF against the no-kick reference, BE, NG2, NG3 with their own stencils) (JOURNAL entry 4)
 - `E-20261201-193018-b602f35`: failed (exit 1), mf_check item 2: deck S2 to t = 3, mode scales +-1, +-0.5, negative control noise_pi_sign = -1, quantum mode 1 flipped (core_multi-field athena_cpu, 32^3)
+- `E-20261201-231202-9226135`: failed (exit 1), G3 fresh verifier: smoke test of recompute.py (inventory, own map, spot check, comparison with the track's zeta) on the first two seeds; predictions stage/G3/verifier/JOURNAL.md entry 1 (V-P2, V-P3, V-P4)
+- `E-20261201-231210-e5a5ee8`: stopped (exit -15), G3 fresh verifier: smoke test of recompute.py on the first two seeds (second try after the inventory failed on restart logs, E-20261201-231202-9226135); predictions JOURNAL.md entry 1 (V-P2, V-P3, V-P4)
 - `E-stoch-inf-20261115-125316-dafadc4`: failed (exit 1), V2: quadratic inflation m = M_Pl, phi_in = phi_UV = sqrt42 (2206.11234 Fig. 2): Monte Carlo (direct and importance sampling) vs closed-form characteristic function, BDF2 survival solver, moment recursion; pole structure
 - `E-stoch-inf-20261115-131526-629fed8`: failed (exit 1), T-N6 of noise/JOURNAL.md: calibration of the A3 decisions (KS of |w|^2 and arg w, fourth moment) on correct amplitudes, 2000 seeds of the base case; single-decision calibration and family-wise false-alarm rate per validation
 

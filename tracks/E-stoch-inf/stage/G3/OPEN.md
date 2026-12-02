@@ -36,3 +36,32 @@ checksums PASS (commit 02526a69b, `VERIFY_RESULTS` of the export of d8dd7af84; i
 submitted in that export). A cached verify on 02526a69b then PASSED with 0 failed checks (502 manifests finished;
 committed after it). Open now: item 2 (the fresh verifier; requested from orch, outbox
 fresh-verifier-g3-after-checksums) and item 3 (C9, C15 schematics); C17 waits for the verifier.
+
+## Update (batch 54, 2026-12-01 16:05 PST, lead of E; decision 0065 item 4)
+
+Item 2 CLOSED: the fresh verifier reported (`verifier/VERIFIER.md`, runs in EVIDENCE.md). It reproduced zeta of all
+288 boxes with its own reader and map (within 1.23e-7), the tail statistics (T), A4, A5, level 2 and R39, and (V) as
+failed (5.4 combined s.e. with its errors; 5.0 with ours). Its corrections are applied (note R22
+E-20261201-235704-62008b5): ledger row 163 names its lattice sum, "at most one per cent" reads 1.1, the sentence that
+the lattice variance "lies within" the reference's coarse-graining dependence is qualified (it holds only for the
+composite reference; the paired run's widest window, 0.99998 of the lattice sum, stays below the boxes' 1.00157).
+
+(V) stands FAILED AS WRITTEN. The track states neither agreement nor disagreement between the lattice and one-patch
+delta N in the variance, and no cause of the excess (decision 0065 item 4(a)). New and carried beside (V) and R39: at
+fixed random numbers the box variance over its own lattice sum falls by 5.5e-4 from 128^3 to 160^3 cells, at s = 1 and
+1/2 alike (seed 20262000, run E-20261201-233212-8685893), about one combined s.e. of (V) per mesh step; the excess rests
+on one mesh. Three steps come before any variance statement, in this order of cost:
+1. A mesh limit of the box variance: the paired mesh set of decision 0065 item 4(b), four seeds at 128^3, 160^3 and
+   192^3, both signs, the same random numbers (queued at priority 2 this batch; JOURNAL.md batch 54 prediction; its
+   queue id in HANDOFF.md).
+2. The reference's limit of vanishing coarse-graining width: one-patch paths with the same random numbers at sigma =
+   0.01, 0.005, 0.0025 (and the step dN halved), on processors.
+3. An account of each side's deviation from the common linear lattice sum (+0.15 per cent lattice, -0.14 per cent one
+   patch at sigma = 0.01): each explained or bounded, the lattice side by step 1, the reference side by step 2 and its
+   density of states.
+
+Open for the gate after this batch: C9 (parameter-space sketch) and C15 (architecture and timeline schematics updated
+for G3) are not drawn; the verifier did not check ledger rows 180-182 (A8 record, G3-C and G3-R factors) or run its own
+one-patch integrator (V4). What the gate can sign is the reviewer's question (decision 0065 item 4(d)): the tail shape
+(T) against the one-patch reference on one seed set, one 128^3 mesh, one box and band, one window, geodesic slicing;
+the variance is excluded.
