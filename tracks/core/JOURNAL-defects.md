@@ -147,3 +147,62 @@ read of the option in `particles/nrpic.cpp` (lines 322-330 of the branch) become
 one line that names pcs and tsc. Prediction B-T1: cic + shape ends at start-up with exit status 1
 and that line; B-T2: pcs + shape on `problems/tests/deposit_cap_spread.athinput` gives the bytes of
 the executable `scratch/core/exe/core_tracks-acf/athena_cpu`; B-T3 is A-T4 (option absent: 75/75).
+
+## Entry 3 (16:45Z): outcomes of A-T0 to A-T3c and of B; one more prediction
+
+Processor build `.work/build_cpu_defects` (source 9a9dbc095; g++ 11.4, `-O2 -g`, Kokkos Serial, the
+flags of the release builds, contraction on). Figures looked at: `fig_twin.png`, `fig_defects_a.png`
+(entry 4 says what they show).
+
+- **A-T0**, run core-20261202-163352-77c969a (the first attempt core-20261202-163332-9a9dbc0 ended
+  FAILED on check 3 only: my criterion expected -inf at phi = -inf, but the lower tangent of the
+  test cubic has slope -1.55, so +inf is right; the criterion was corrected, nothing else).
+  **HELD**, 7 of 7 checks: twin on Track E's flat table (h = 4.49e-10, V0 = 0.11937): V' = 0, V'' = 0,
+  V = V0 exactly at 10^4 points; compiled with `g++ -O2 -march=icelake-server -ffp-contract=fast`
+  on flat nodes: the form of core-v0.12 gives V' != 0 at 20000 of 20000 points, up to 3.09e-8, and
+  V'' up to 275 (true value 0); with `-ffp-contract=off` it gives 0; the form in differences gives
+  0 at every point under both. Sloped table with the same h (exact rational reference): error of V'
+  3.1e-8 (old, contracted), 8.4e-8 (old, not contracted) against 1.1e-19 (new, both), with
+  |V'| = 4.1e-4; error of V'' 275 and 787 (old) against 3.5e-10 (new), with |V''| = 4.5e3.
+  So the old form is wrong at the level eps V0/h = 5.9e-8 with or without contraction (as the lead
+  wrote), and the new one at eps |V'|.
+- **A-T1 HELD**, run core-20261202-163358-96eabec, reading core-20261202-163915-9b86370: new build,
+  Z0: rms step residual of <Pi> 1.46e-22 (max 5.6e-22), no sign change, 52 rows to t = 1; the 12
+  output files of Z0 equal those of Z1 (zero table with `v_offset`) byte for byte. Release
+  core-v0.12 on Z0 in the same run: rms 1.11e-10, five sign changes (the lead's FD-0 numbers).
+- **A-T2 HELD**: new build, K0 (kicks on): exit status 0 at t = 1, finite, residual 2.52e-22 (the
+  numbers of K1). Release on K0: signal 11 (status 139) after t = 0.746, <Pi> = 1.9e82 in its last row.
+- **A-T3 HELD for the status, the lockstep test NOT exercised**: N0 (`noise_mode_scale = 1e12`)
+  ends with status 3 at cycle 2 on the new build AND on the release, both by the guard's own test
+  ("non-finite values in the evolved fields"): the mesh overflowed in a cycle whose lockstep data
+  were still finite. My expectation that the lockstep test fires first was wrong; the deck does not
+  test the new stop. A deck that does is J0 below.
+- **A-T3c HELD in its first half, FAILED in its second**: table wave deck with `problem/phi0 =
+  nan`: release: signal 11 at start-up (status 139); new build: no fault. But the new build does
+  not stop either: it runs to t = 10 with <phi> = nan and status 0, because the deck is a test
+  field in flat space and the guard tests the fields of the spacetime solver only, not the scalar
+  field's own. That gap of the guard is older than this session and is not closed here (named in
+  the changelog draft under "not done").
+- **A-T4 (table decks)**: closed-form quartic wave deck: the release's bytes (1 file). Table wave
+  deck (quartic table, 2001 nodes, t = 10, 320 cycles): `kg.sf.hst` changes; <phi> and <Pi> move by
+  3.0e-14 and 3.1e-14 of their maximum (the table against the closed form: 9.1e-10 and 1.7e-9, the
+  interpolation error, on both builds). Two fields with field 2 a table: history and dump change;
+  <phi2>, <Pi2> move by 1.0e-14 and 2.5e-14.
+- **B-T1 HELD**: cic + shape ends at start-up with status 1 and the line "<particles>
+  deposit_cap_spread = shape needs deposit_shape = pcs or tsc: ..." (`nrpic.cpp` line 329).
+  **B-T2 HELD**: pcs + shape, 4 cycles of `problems/tests/deposit_cap_spread.athinput` with the
+  blob of the tracks-acf tests: 7 files identical to `scratch/core/exe/core_tracks-acf/athena_cpu`.
+
+### Prediction J0 (16:47Z, before the run)
+
+Flat deck of Track E, kicks on, with a table whose node values alternate by one unit in the last
+place (1.39e-17): the secant slope between the nodes is +-3.1e-8, of the size the contraction gave
+core-v0.12 on the flat table (up to 3.1e-8, A-T0), but now a property of the data, which no form of
+the arithmetic removes. Expected: the run blows up as the release did on the flat table (FD-7), the
+host lockstep vector becomes not a number (the lead's gdb trace of FD-6), and the new build ends
+with status 3 with the reason "the lockstep data of the stochastic sources of the scalar field
+(host) are not finite" in `f8.guard.txt`; the release ends with signal 11. Refuted for the new stop
+if the reason is the fields' (then again the mesh went first and the lockstep test stays
+unexercised), and for the test as such if the run survives to t = 1.
+
+### Predictions of the regression and of FD-9 on the new build: entry 1.6 (A-T4, A-T5), unchanged.
