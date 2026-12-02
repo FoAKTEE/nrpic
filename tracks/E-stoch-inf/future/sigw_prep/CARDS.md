@@ -65,7 +65,18 @@ written but are NOT part of the approved 2.4 card-hours.
   At N = 5 the band's top shell of 256^3 (k = 27.9 k_ref, crossing at N = 3.33) has (k/aH)^2 = 0.035: the map holds
   to that size there and much better below.
 
-## 5. Gate before entering
+## 5. What the 32^3 processor members say about these entries [VERIFIED in the runs named]
+
+- Both rows run to N = 5 on the release without a stop, 9.7-9.9 min per member on one core; the homogeneous runs
+  follow eta(N) to 1.7e-5 (Case I) and 1.2e-3 (large NG, at its sharp joins) (runs E-20261202-184742-b4e0032,
+  E-20261202-192634-7ccfca8, read by E-20261202-194634-8c4bd46; JOURNAL entries 4, 5).
+- The F6 form's momentum-constraint ratio <|M|/[M]> peaks at 0.35 (Case I) and 0.195 (large NG) at the end-of-USR
+  join, the kicked twins' at 0.04 and 0.03 (entry 2's bound 5e-2 failed for F6, not diagnosed). Whether it falls with
+  the mesh is not known: the 64^3 pairs (decks written) would say before cards are spent on 256^3.
+- Large NG only: the first-order part of the low shells sits 0.75 % (F6) and 1.8 % (kicked) above the realisation's
+  linear field after the constant-roll stage; whether this scales with the amplitude squared: JOURNAL entry 6.
+
+## 6. Gate before entering
 
 1. core's reference of step (iii) exists and its tests R1-R5 hold;
 2. the 32^3 processor pairs of this package read against it (step iv), and the 64^3 pairs if the lead wants a second

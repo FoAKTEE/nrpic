@@ -43,15 +43,15 @@ with U on the box and the joins and names 2506.11797 as the InflationEasy code p
 |---|---|---|
 | Background in the exact V(phi) reproduces eta(N) | 1.8e-11 (Case I), 6.5e-11 (large NG) | E-20261202-185017-0407700 |
 | Background in OUR table reproduces eta(N) (tolerance 1e-3 stated; the joins limit it) | 7.4e-7 at N = 1.80 (Case I), 7.0e-5 at N = 0.61 (large NG): both at the end-of-USR join; 2h: 5.9e-6, 5.3e-4 | same |
-| Same, the code's homogeneous run (release) | 1.74e-5 at N = 1.81 (Case I); large NG: entry 5 | E-20261202-184742-b4e0032 read by E-20261202-191809-5d19000 |
+| Same, the code's homogeneous run (release) | 1.74e-5 at N = 1.81 (Case I); 1.18e-3 at N = 0.58 (large NG, the end-of-USR join of width 0.207; below 1e-4 outside N in [0, 2.2]) | E-20261202-184742-b4e0032, E-20261202-192634-7ccfca8, read by E-20261202-194634-8c4bd46 |
 | Peak height and the row's Delta N | 1e-3 by construction; row check at 1e-4 ... 1: peaks within 0.004 dex (Case I) and 0.002 dex (large NG) of the row up to 1e-2, 0.015 and 0.017 dex at 1; fitted slopes 0.2895 and 0.0877 against 0.29 and 0.088 | E-20261202-185017-0407700 |
 | UV slope stated by U:L183 (k^{2 eta_III}) | Case I -0.996 (k^-1); large NG -11.1 just above the peak (k^-10), then a plateau (slope -0.03 above 60 k_ref, the "beginning of a plateau" of P:L526; outside every box) | same |
 | IR slope (bound 4 of B:L111) | steepest after the dip 4.37 (Case I), 4.44 (large NG) at about 3 k_dip: above the bound and above my 4.2 (failed as written) | same |
 | Node spacing: halving h moves the peak | 1.2e-7 (Case I), 2.9e-7 (large NG) relative | same |
-| Release against repaired table build (`core_defects`) on the deck | <Pi> 3.8e-11 relative, <phi> 8.0e-13 (Case I); large NG: entry 5 | E-20261202-184742-b4e0032 / -191809-5d19000 |
-| First order (odd part) against the realisation's own linear field, per shell | Case I F6 within 4.0e-3 on |n|^2 <= 56, kicked within 1.5e-3; the top shells of F6 (just above the slice window) up to x 4.98; large NG: entry 5 | same |
-| Constraints | <|H|/[H]> <= 5e-7; <|M|/[M]> peaks at 0.35 (F6) and 0.04 (kicked) at the end-of-USR join | same |
-| Even TT part | finite at every dump; sizes recorded, not judged (no reference yet): entry 5 | final reading |
+| Release against repaired table build (`core_defects`) on the deck | <Pi> 3.8e-11 relative, <phi> 8.0e-13 (Case I); 2.3e-11 and 9.4e-13 (large NG) | same |
+| First order (odd part) against the realisation's own linear field, per shell | Case I F6 within 4.0e-3 on |n|^2 <= 56, kicked within 1.5e-3; large NG F6 within 1.09e-2, kicked within 2.47e-2 (bound 3e-2 on |n| <= 4); the top shells of F6 (just above the slice window) up to x 4.98 (Case I), x 4.3 (large NG). Large NG only: a k-independent offset of the low shells after the constant-roll stage, +7.5e-3 (F6), +1.8e-2 (kicked); its amplitude scaling: entry 6 | same |
+| Constraints | <|H|/[H]> <= 5.1e-7 in all; <|M|/[M]> peaks at the end-of-USR join: Case I 0.35 (F6), 0.040 (kicked); large NG 0.195 (F6), 0.034 (kicked); then 5e-4 to 4e-3 | same |
+| Even TT part | finite at every dump in all four pairs; above 10 x the odd part's TT leak on every lower-half shell for large NG, on 42 % (F6) and 27 % (kicked) of them for Case I (the leak wins above k ~ 8 code units); max TT power of gt at the last dump 1.2e-16, 1.9e-23 (Case I F6, kicked), 2.2e-14, 2.0e-13 (large NG); sizes not judged (no reference) | E-20261202-194634-8c4bd46 |
 
 Not done: the 64^3 processor pairs (decks written; about 2.6 h each on one core, 16 x a 32^3 member of 9.7 min);
 any comparison with core's second-order reference (it does not exist yet, decision 0077 step iii); the kicked twins
@@ -90,7 +90,9 @@ at 256^3; the delta-N map of the members (the end surface is proposed in CARDS.m
 | E-20261202-185017-0407700 | reconstruction of both rows (the one quoted) | completed |
 | E-20261202-184742-b4e0032 | Case I members at 32^3 (pairs F6 and kicked, backgrounds on release and repaired build) | completed |
 | E-20261202-191809-5d19000 | first reading of the Case I members | completed |
-| E-20261202-192634-7ccfca8 | large-NG members at 32^3 | see entry 5 |
+| E-20261202-192634-7ccfca8 | large-NG members at 32^3 (pairs F6 and kicked, backgrounds on release and repaired build) | completed |
+| E-20261202-194634-8c4bd46 | reading of the members of both rows (entry 5) | completed |
+| E-20261202-194934-2e3d68e | half-amplitude large-NG pairs (noise_mode_scale +-0.5; entry 5 H1) | entry 6 |
 
 Debug passes that are not results (unregistered, in `scratch/E-stoch-inf/tmp/`): `sigw_smoke` (script check, entry 2),
 `sigw_deckcheck`, `sigw_deckcheck2` (three-cycle start-up checks of a Case I and a large-NG deck).
