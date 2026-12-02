@@ -2,11 +2,11 @@
 # Test CT (batch 60; predictions CT.a-CT.c, JOURNAL 2026-12-02T09:52Z): the deposited source and the
 # constraints at t = 0 of the 0.56 member on mesh A and mesh B, from their t = 0 restart files,
 # one cycle on the threaded core-v0.10 processor build with a double-precision dump of tmunu and con.
-#   ct_test.sh OUTDIR
+#   ct_test.sh OUTDIR [THREADS]   (threads per case, 3 when absent; 1 when the load is above 110)
 set -euo pipefail
-OUT=$1
+OUT=$1; TH=${2:-3}
 EXE=${CT_EXE:-/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v10/athena_cpu_omp}
-export OMP_NUM_THREADS=3 OMP_PROC_BIND=false
+export OMP_NUM_THREADS=$TH OMP_PROC_BIND=false
 S=/data/haiyangw/nrpic/scratch/C-sidm
 echo "ct_test start $(date -u); exe $EXE ($(sha256sum "$EXE" | cut -c1-12))"
 run() {  # name rundir cycles_per_M
