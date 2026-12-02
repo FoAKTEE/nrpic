@@ -7,7 +7,8 @@ the lockstep data.  Derivation: tracks/core/interfaces/tt_second_order.md (secti
 5; journal tracks/core/JOURNAL-tt-second-order.md, entry 1).
 
 Setting: geodesic slicing, zero shift, no damping, chi = psi^-4, periodic cubic mesh,
-<scalar_field> noise = mukhanov_sasaki at noise_level = 0, scalar sector alone.
+<scalar_field> noise = mukhanov_sasaki at noise_level = 0, scalar sector alone or with
+the tensor sources (noise_tensor = true, noise_tensor_mode_eq = shells).
 
     gt_ij = delta_ij + g_ij + g2_ij,  At_ij = a_ij + a2_ij,  chi = chi_b (1 + u + u2),
     K = K_b + kap + kap2,  Gam^i = G_i + G2_i,  phi = phi_b + f + f2.
@@ -15,7 +16,8 @@ Setting: geodesic slicing, zero shift, no damping, chi = psi^-4, periodic cubic 
 First order (class Reference, per wave vector of the kick set): the linearised equations
 of Z4c and of the field with the symbols of the mesh's differences, the slice of
 scalar_field_slice.cpp, the kicks of scalar_field_noise.cpp from the lockstep mode
-functions, the draws of nrpic.rng and the window; integrated with the low-storage RK4 of
+functions, the draws of nrpic.rng and the window, and with the tensor sources on the
+tensor slice and kicks of scalar_field_noise_tensor.cpp; integrated with the low-storage RK4 of
 the driver at the step of the code.  Second order: X = TT[g2], Y = TT[a2] per wave vector
 of the mesh,
 
@@ -296,9 +298,10 @@ def read_deck(path, overrides=()):
     return out
 
 
-def model_from_deck(deck, mode_file=None):
+def model_from_deck(deck, mode_file=None, tensor_mode_file=None):
     """Keyword arguments of Reference from a deck dict of read_deck (a stochastic deck of
-    problems/scalar with one field)."""
+    problems/scalar with one field; with <scalar_field> noise_tensor = true the tensor
+    sector of the first order is included)."""
     d = lambda b, k, default=None: deck.get((b, k), default)
     kind = d("scalar_field", "potential")
     par = {}
@@ -315,7 +318,19 @@ def model_from_deck(deck, mode_file=None):
                              "damping, no dissipation)")
     mf = mode_file or d("scalar_field", "noise_mode_file")
     rows = np.atleast_2d(np.loadtxt(mf))
-    return dict(potential=(kind, par), phi0=float(d("problem", "phi0")),
+    tensor = None
+    if d("scalar_field", "noise_tensor", "false") == "true" \
+            and float(d("scalar_field", "noise_tensor_scale", "1.0")) != 0.0:
+        if d("scalar_field", "noise_tensor_mode_eq", "shells") != "shells":
+            raise ValueError("the reference has the tensor mode functions per shell "
+                             "(noise_tensor_mode_eq = shells)")
+        tr = np.atleast_2d(np.loadtxt(tensor_mode_file
+                                      or d("scalar_field", "noise_tensor_mode_file")))
+        tensor = dict(n2=tr[:, 0].astype(int), h=tr[:, 1] + 1j*tr[:, 2],
+                      dh=tr[:, 3] + 1j*tr[:, 4],
+                      scale=float(d("scalar_field", "noise_tensor_scale", "1.0")),
+                      kick=d("scalar_field", "noise_kick_tensor", "true") == "true")
+    return dict(tensor=tensor, potential=(kind, par), phi0=float(d("problem", "phi0")),
                 pi0=float(d("problem", "pi0")), mode_n2=rows[:, 0].astype(int),
                 mode_r=rows[:, 1] + 1j*rows[:, 2], mode_dr=rows[:, 3] + 1j*rows[:, 4],
                 seed=int(d("job", "rng_seed")), nmax2=int(d("scalar_field", "noise_nmax2")),
@@ -335,7 +350,10 @@ class Reference:
     """First-order fields of one realisation and the second-order TT field they source.
 
     state: [bg (phi_b, Pi_b, ln a), R, dR (per shell), sc (5, M) = (f, P1, u, Khat1,
-    Theta1), g (3, 3, M), a (3, 3, M), G (3, M), X (channels, 2, N^3), Y (the same)].
+    Theta1), g (3, 3, M), a (3, 3, M), G (3, M), X (channels, 2, N^3), Y (the same), and
+    last the tensor mode functions h, dh per shell (zero without tensor sources)].
+    tensor: None, or dict(n2, h, dh, scale, kick) of the tensor mode file: then the
+    first-order tensor field of the realisation (slice and kicks) is part of g and a.
     split = True: one channel per term of the source (snapshot: Xch, Ych per term).
     """
 
@@ -343,7 +361,7 @@ class Reference:
                  length, sigma=1.0, sharpness=5.0, mode_scale=1.0, cfl=0.25, nghost=4,
                  pi_sign=1.0, projector="stencil", slice_window=True, deriv="stencil",
                  source="formula", terms=TERMS, split=False, second_order=True, dt=None,
-                 chunk=24):
+                 chunk=24, tensor=None):
         kind, par = potential
         self.v, self.dv = sf.potential(kind, **par)
         self.d2v = sf.potential_d2(kind, **par)
@@ -376,6 +394,20 @@ class Reference:
                      - kap.T[:, None, :]*kap.T[None, :, :]/k2)        # [3, 3, M]
         self.ep_m, self.ec_m = st.polarisation(st.wave_vector(self.n, nroot, nghost,
                                                               "stencil"))
+        # tensor sector of the first order (scalar_field_noise_tensor.cpp): mode functions
+        # per shell, polarisation factor sum_s eps^s_ij beta^s_n per mode [3, 3, M]
+        self.tensor = tensor
+        self.h0 = np.zeros(self.shell_n2.size, dtype=complex)
+        self.dh0 = np.zeros(self.shell_n2.size, dtype=complex)
+        self.tpol = None
+        if tensor is not None:
+            trow = {int(a): i for i, a in enumerate(tensor["n2"])}
+            tidx = np.array([trow[int(x)] for x in self.shell_n2])
+            self.h0 = np.asarray(tensor["h"])[tidx]*tensor["scale"]
+            self.dh0 = np.asarray(tensor["dh"])[tidx]*tensor["scale"]
+            ep, ec = st.polarisation(kap)
+            bp, bc = st.amplitudes(seed, self.n)
+            self.tpol = (ep*bp[:, None, None] + ec*bc[:, None, None]).transpose(1, 2, 0)
         # placement of the modes in the transform of the mesh
         nn = nroot
         self.ph = np.exp(1j*np.pi*self.n.sum(axis=1)/nn)
@@ -406,7 +438,7 @@ class Reference:
         fric = (3.0 - e2)*hub
         src = self.norm*(r*w2 + (2.0*dr + fric*r)*w1)
         return dict(phib=phib, pib=pib, a=a, H=hub, eps1=e1, eps2=e2, dv=dv,
-                    d2v=self.d2v(phib), W=w, W1=w1, fric=fric, src=src,
+                    d2v=self.d2v(phib), W=w, W1=w1, W2=w2, fric=fric, src=src,
                     chib=1.0/(a*a), Kb=-3.0*hub)
 
     def initial(self, phi0, pi0, windowed=True):
@@ -425,13 +457,19 @@ class Reference:
         sc[2] = 2.0*psi
         sc[3] = 3.0*b["eps1"]*b["H"]*amp
         z33 = np.zeros((3, 3, m), dtype=complex)
-        st8 = [bg, self.r0.copy(), self.dr0.copy(), sc, z33.copy(), z33.copy(),
+        g0, a0 = z33.copy(), z33.copy()
+        if self.tpol is not None:      # tensor part of the slice (NoiseTensorSlice)
+            g0 = (self.norm*w*self.h0)[self.shell]*self.tpol
+            a0 = -0.5*(self.norm*(w1*self.h0 + w*self.dh0))[self.shell]*self.tpol
+        st8 = [bg, self.r0.copy(), self.dr0.copy(), sc, g0, a0,
                np.zeros((3, m), dtype=complex)]
         if self.second_order:
             nn3 = self.nroot**3
             nch = len(self.channels)
             st8 += [np.zeros((nch, 2, nn3), dtype=complex),
                     np.zeros((nch, 2, nn3), dtype=complex)]
+        # the tensor lockstep data are the last two entries of the state
+        st8 += [self.h0.copy(), self.dh0.copy()]
         return st8
 
     # ---- mesh fields of the first order
@@ -500,6 +538,12 @@ class Reference:
               - 0.5*self.mh*u)
         tr = m1[0, 0] + m1[1, 1] + m1[2, 2]
         da = chib*(m1 - np.eye(3)[:, :, None]*tr/3.0) + kb*a + e1*inn*self.kick
+        ht, dht = state[-2], state[-1]
+        if self.tpol is not None and self.tensor["kick"]:
+            # d_t At_ij += -(1/2) T^h_ij, S_h = h W'' + (2 h' + 3 H h) W'
+            s_h = self.norm*(ht*b["W2"] + (2.0*dht + 3.0*hub*ht)*b["W1"])
+            da = da - 0.5*s_h[self.shell]*self.tpol
+        ddht = -3.0*hub*dht - (self.kshell/b["a"])**2*ht
         dgg = 1j*q*(-(4.0/3.0)*kh - (2.0/3.0)*th + 16.0*np.pi*pib*f)
         out = [dbg, dr, ddr, dsc, -2.0*a, da, dgg]
         if self.second_order:
@@ -511,6 +555,7 @@ class Reference:
                 elif ch:
                     src[c] = self.proj.coefficients(quadratic_source(fl, chib, ch))
             out += list(tt_rhs(state[7], state[8], src, chib, kb, self.q2s_grid))
+        out += [dht, ddht]
         return out
 
     def step(self):

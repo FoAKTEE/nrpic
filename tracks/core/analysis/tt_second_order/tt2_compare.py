@@ -56,6 +56,10 @@ def model_of(rundir, name):
     deck = t2.read_deck(deck_path, args)
     m = t2.model_from_deck(deck)
     txt = open(deck_path).read()
+    # H*/Mpl (for the estimate R10): from the deck's comment, else from a mode file's header
+    for key in ("noise_tensor_mode_file", "noise_mode_file"):
+        if ("scalar_field", key) in deck and os.path.exists(deck[("scalar_field", key)]):
+            txt += open(deck[("scalar_field", key)]).readline()
     hstar = float(re.search(r"H\*/Mpl = ([0-9.eE+-]+)", txt).group(1))
     return m, hstar
 
@@ -81,6 +85,8 @@ def main():
     model, hstar = model_of(a.runs, a.pair + "P" + a.suffix)
     scale = abs(model["mode_scale"])
     model["mode_scale"] = scale
+    if model.get("tensor"):      # both sectors: the member P has both scales positive
+        model["tensor"]["scale"] = abs(model["tensor"]["scale"])
     ref = t2.Reference(split=True, **model)
     nn, length = ref.nroot, ref.length
     pr = ref.proj
