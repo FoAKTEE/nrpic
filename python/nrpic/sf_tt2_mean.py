@@ -245,6 +245,33 @@ class MeanReference:
         self.cycle, self.time = 0, 0.0
         self.history = [self._bg_row()]
 
+    @classmethod
+    def from_tables(cls, d, nroot, length, dofs, nghost=4, deriv="stencil", history=None):
+        """A reference without transfers, from the pair tables of a saved one (d: qvec,
+        mult, i1, i2, iq, sig, cp, wp, n): moments, variances and realisations of stored
+        pair responses Z.  history: rows (t, a, H, eps1, chi_b) for leak_response
+        (background_history)."""
+        o = cls.__new__(cls)
+        o.nroot, o.length, o.nghost = int(nroot), float(length), nghost
+        o.dofs, o.nd = list(dofs), len(dofs)
+        o.n = np.asarray(d["n"])
+        o.m = o.n.shape[0]
+        o.qvec, o.mult = np.asarray(d["qvec"]), np.asarray(d["mult"])
+        o.n2 = (o.qvec*o.qvec).sum(axis=1)
+        for k in ("i1", "i2", "iq", "sig", "cp", "wp"):
+            setattr(o, k, np.asarray(d[k]))
+        qs, q2 = t2.symbols(o.qvec, o.nroot, o.length, nghost, deriv)
+        o.q2s = q2.sum(axis=1)
+        kap = st.wave_vector(o.qvec, o.nroot, nghost,
+                             "stencil" if deriv == "stencil" else "continuum")
+        ep, ec = st.polarisation(kap)
+        o.pol = np.stack([ep, ec], axis=1)
+        o.lam = 0.5*np.einsum("qsaa,qa->qs", o.pol, q2 - qs*qs)
+        o.phase_q = np.exp(1j*np.pi*o.qvec.sum(axis=1)/o.nroot)
+        o.aliased = int((o.sig < 0).sum())
+        o.history = [] if history is None else [tuple(r) for r in history]
+        return o
+
     # ---- pairs
     def _build_pairs(self):
         nn, m, nd = self.nroot, self.m, self.nd
@@ -558,6 +585,19 @@ class MeanReference:
             dz1, dw1 = f(i + 1, z + dt*dz0, w + dt*dw0)
             z, w = z + 0.5*dt*(dz0 + dz1), w + 0.5*dt*(dw0 + dw1)
         return np.array(out)
+
+
+def background_history(transfer, ncyc):
+    """Rows (t, a, H, eps1, chi_b) of the lockstep background at the cycles 0 .. ncyc
+    of a Transfer (it is stepped): the history leak_response integrates over."""
+    rows = []
+    for c in range(ncyc + 1):
+        s = transfer.state
+        b = transfer.background(s[0], s[1], s[2])
+        rows.append((c*transfer.dt, b["a"], b["H"], b["eps1"], b["chib"]))
+        if c < ncyc:
+            transfer.step()
+    return np.array(rows)
 
 
 def from_deck(path, overrides=(), mode_file=None, tensor_mode_file=None, n2max=16,
