@@ -2306,7 +2306,7 @@ shells |x|_inf in [s, s + 0.0625] and over balls r < R; ratio A/B; figure.
   (deposit noise rises with refinement at fixed N; G2 B20.1 saw 6.4 times in the H floor). Either
   ratio is recorded.
 
-## 2026-12-02T09:53Z  batch 60: CT first start stopped (failed run, on record): started above the load limit
+## 2026-12-02T09:52Z  batch 60: CT first start stopped (failed run, on record): started above the load limit
 
 Run C-20261202-095135-1ff302f (ct_test.sh, two cases of three threads) was started at a one-minute
 load of 137 without looking at `uptime` first (CLAUDE.md: above 110 use 2 cores). Stopped after 13 s
