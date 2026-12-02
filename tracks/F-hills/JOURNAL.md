@@ -2028,3 +2028,44 @@ m/12 - m/16 pair phase was -4.9 deg at 60 M, -47 at 80 M, -71 at 100 M (PP46/N46
 - (P56-2) = P46-2's first clause: the pair's first pericentre after 21 M has a minimum separation
   of 2.9-3.3 M between 65 and 90 M. Refuted outside the band.
 - (P56-3) = P46-1 to 105 M: no common surface (both member finders at area mass 0.126-0.129).
+
+### Outcome P56 (partial: q0129 read to 105.18 M while it runs; F-20261202-053757-ad526bd;
+### fig_b56_pair_alone.png read)
+
+Pair alone, m/12 (R12 + B12) minus m/16 (R16n + B + B2), trackers (coordinate):
+dphi +0.34 deg at 20 M, +1.40 at 40, -6.06 at 60, -18.0 at 70, -34.8 at 80, -48.0 at 90, -56.0 at
+100, -59.5 at 105 M; dsep -0.001 M at 20, +0.12 at 40, +0.58 at 60, +1.04 at 80, +1.08 at 100,
++1.25 at 105 M. The passage (C + C2 minus A + A2) at the same times: -4.9, -19.9, -46.8, -61.2,
+-71.4, -77.7 deg (60-105 M). Separation of the m/12 pair alone: first minimum 3.907 M at 53.05 M
+(m/16: 3.120 M at 73.9 M), then 5.74 M at 105 M, above its start (4.95 M): the m/12 pair's orbit
+does not return to its initial apocentre as m/16's does (4.85 M at 130 M).
+Member finders of the m/12 pair alone (2525 searches each to 105.17 M, none failed): area masses
+0.12644-0.12767, none above 0.2.
+- P56-1 REFUTED: |dphi| = 56 deg at 100 M (bound 15; refutation threshold 47). The pair alone at
+  m/12 departs from m/16 by 74-79 per cent of the passage's split at 80-105 M (-34.8/-46.8,
+  -56.0/-71.4, -59.5/-77.7), starting at the same time (after 40 M). So most of the phase split of
+  the passage is the m/12 pair's own error, not the tide's.
+- P56-2 (= P46-2, first clause) REFUTED: the m/12 minimum is 3.91 M at 53 M (band 2.9-3.3 M at
+  65-90 M). P46-2's second clause (separation at 130 M) waits for the chain.
+- P56-3 (= P46-1 to 105 M) MET so far: no common surface; P46-1 is judged at 140 M.
+Reading under decision 0059 item 3(c) [VERIFIED for the numbers, JUDGEMENT for the rule's
+application]: the pair alone at m/12 departs from m/16 by most of the phase seen in the passage, so
+m/12 is NOT an admissible mesh for the pair beyond about 50 M; no further member is run on it, and
+the gauge leg planned on m/12 (PLAN 4.3) is withdrawn in that form. What this does not establish:
+that m/16 is admissible. The sequence m/8 (the pair merges by itself), m/12 (shallow pericentre
+3.91 M at 53 M, orbit growing), m/16 (3.12 M at 74 M, orbit closing) is not monotonic, so no
+convergence order and no error of m/16 can be read from it.
+
+### Prediction P56-4 before the 1PN pair-alone reference `stage/review_wave3/b56_eih_pair.py`
+
+Processors, seconds. The pair alone from the deck's data (bin_m16 = bin_m12 <problem>: bare masses
+0.125, positions, Bowen-York momenta), integrated in Newtonian gravity and with EIH (eih/eih.py
+accel), two readings of the momenta (v = p/m; EIH canonical momenta inverted) and two masses
+(bare 0.125; the horizon mass 0.1278 at t = 0, JOURNAL l. 213), to 140 M; separation and phase of
+the relative vector against the NR pair alone at m/16 and m/12.
+- (P56-4) Every EIH variant has its first separation minimum within 0.4 M and 12 M of m/16's
+  (3.12 M at 73.9 M) and further from m/12's (3.91 M at 53 M) [JUDGEMENT: the m/16 orbit is a
+  closed quasi-Keplerian ellipse with e about 0.23 that returns to its apocentre]. Refuted if an EIH
+  variant is closer to m/12's minimum, or if the EIH variants spread by more than the m/12 - m/16
+  difference (then 1PN cannot judge between the meshes and the coordinate map from Bowen-York data
+  to EIH data dominates).
