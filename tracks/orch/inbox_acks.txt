@@ -265,3 +265,4 @@ tracks/kb/outbox/20261202T201525Z__to-orch__draws-per-pair-size-of-difference.md
 tracks/kb/outbox/20261202T202323Z__to-orch__data-package-record-2604-03628.md	2026-12-02T20:25:52Z	batch 68 and the seeds package read; rulings in decision 0079
 tracks/kb/outbox/20261202T203940Z__to-orch__data-package-2604-03628-read.md	2026-12-02T21:55:44Z	batch 69 read; rulings in decision 0080
 tracks/core/outbox/20261202T215152Z__to-orch__union-v13-tested-noise-draws-ready.md	2026-12-02T21:55:44Z	batch 69 read; rulings in decision 0080
+tracks/E-stoch-inf/outbox/20261202T225440Z__to-orch__batch70-seeds-mesh-draws-package.md	2026-12-02T23:04:01Z	batch 70 read; rulings in decision 0081
