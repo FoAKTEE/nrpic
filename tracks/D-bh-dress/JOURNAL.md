@@ -744,3 +744,24 @@ open: G-8-e1 (q0128) read; A2's reader and D1*; Claim N probes; G-8-16N data and
   gauge paragraph; compiled, pages 13 and 27 looked at; main.pdf 1.35 MB not committed.
 - Failed and recorded: G3-E1 and its reason; G-8-e1's band top; two journal headers written ahead of the clock.
 - Card-hours run this session: none (q0128's 2.19 ran before it). Acked seven messages.
+
+## 2026-12-02 02:28-02:45 PST, lead of batch 61 (Opus, short session): decision 0072 item 4 entered
+
+- Ruling 0072 item 4 read and acked: G3-E1 failed as written, stays recorded as failed, quoted as a systematic of
+  1.0e-3 at M/8; the M/12 gauge leg approved as a chain at priority 5 with retention. Recorded in stage/G3/OPEN.md.
+- Prediction first (g3/amend entry 22, committed dd33d23 before the queue entry): r = Delta_12/Delta_8 over the six
+  windows 200-450 M; reading A (mesh error carried by the coordinates) r about q = e-bar_12/e-bar_8 = 0.32-0.47, holds
+  if median r <= 0.60 and r <= 0.75 in five of six; reading B (slicing change) r about 1, holds if median r >= 0.75 and
+  r >= 0.60 in five of six; between: mixed, split per window; median above 1.33 or opposite sign in three windows:
+  neither. sigma(r) about 0.1. My expectation: A (about two chances in three). Plus run items, radius ratio [0.40,
+  0.60], G3-G1 band, later readings R1-R3 and the restart files they need.
+- Deck g3g12ue1 (make_g3_decks.py --only12ue1; G-12u's deck with shift_eta 1; grid 16/8; core-v0.9 card build as
+  G-12u). Dry run of nrpic-run held (KEEP_RST=3 KEEP_RST_LIST=12,13,14). Entered q0161 (chain, cap 12, priority 5).
+  Card-hours: cap 12, expected about 8.5 (G3 then at most 37.3 of 60). Disk: at most about 65 GB (bound 0.3 TB).
+  Chains of this owner: q0159 and q0161, the limit of two.
+- Note PDF: rebuilt from the current source (latexmk -g; 27 pages, 1347901 bytes; text identical to batch 60's build,
+  pages 13 and 27 looked at then) and committed under 0072 item 4 (hook limit 5 MB).
+- DISK.md: R2/R3 partner restart files named (g3g8e1.00018, .00009; g3g12u.00013; g3g8.00016, the 200 M numbers
+  deduced from each chain's restart sequence, to be confirmed before R3); the two queued chains' disk.
+- Card-hours run this session: none. No local run left running.
+open: q0159 and q0161 waiting; A2's reader; Claim N probes; note figures in the note's style.

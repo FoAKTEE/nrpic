@@ -610,7 +610,7 @@ which the rule keeps). Predictions: entry 19 (cost [4.5, 8], about 5.5 in about 
 with A4). Disk: about 36 GB with the retention (17 snapshots 17 GB, three restart pairs 11 GB, slices and histories
 about 8 GB), about 100 GB without it.
 
-## Entry 22 (2026-12-02 02:42 PST, lead of batch 61, before the run): G-12u-e1, the gauge leg on M/12 (decision 0072 item 4)
+## Entry 22 (2026-12-02 02:35 PST, lead of batch 61, before the run): G-12u-e1, the gauge leg on M/12 (decision 0072 item 4)
 
 Ruling 0072 item 4: G3-E1 stays FAILED as written and is quoted as a systematic of 1.0e-3 at M/8; the member that
 separates mesh error carried by the coordinates from a change of slicing is approved as a chain at priority 5 with

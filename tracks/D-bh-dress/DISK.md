@@ -68,3 +68,15 @@ D-20261121-125900-ea4c442 (11.6 GiB, ES-1GB, failed). Every failed run stays on 
 - G-8 g3g8.00000.rst and g3g8.00001.rst (K3/K4 build-identity tests).
 - ES-1L, V-1L, ES-1L16, V-1L16, V-1L4: every file from 100 M to 300 M (Claim N, A4 S2) - in effect, keep these five runs whole.
 - Restart files of chains that may be continued: none (every chain of this owner has ended DONE).
+- Added 2026-12-02 02:40 PST (batch 61, g3/amend entry 22; no new reading: nothing of this owner ended since
+  D-20261202-092720-6481ed2): the partners of the later finder probes R2 and R3 of G-12u-e1 at 400 M and 200 M -
+  g3g8e1.00018 (400 M, last) and g3g8e1.00009 (200 M); g3g12u.00013 (200 M); g3g8.00016 (200 M). The 200 M numbers
+  are read from each chain's sequence of restart starts in chain/events.log (regular outputs every 25 M between
+  the segment-end files) [JUDGEMENT: to be confirmed from the file's own time before R3 reads it].
+
+## Chains running or queued (batch 61)
+
+- q0159 G-8-16N (cap 8, KEEP_RST 3): about 36 GB with the retention (entry 21).
+- q0161 G-12u-e1 (cap 12, KEEP_RST 3, KEEP_RST_LIST 12,13,14): restart pair 6.90 GB; at rest at most six pairs
+  (41 GB), up to three more within a segment before the trim (62 GB), plus about 2.2 GB of other outputs: at most
+  about 65 GB, below the 0.3 TB bound for a new chain (without retention about 190 GB, as G-12u).
