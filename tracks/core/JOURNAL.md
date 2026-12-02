@@ -4289,7 +4289,7 @@ as KP did for v0.11) differ by as much at the top shells. That run (about 23 min
 K3P2 with `time/dt` perturbed or the cfl changed by 1e-12) is the discriminating test for the
 ruling; not run in this session (decision 0063 item 2: the session stops at a failed clause).
 
-### Session close (06:13Z), batch 55
+### Session close (06:12Z), batch 55
 
 Done: (1) q0145 closed (job 6045 COMPLETED, no retry) and judged: K1c, K1r, K2, K4c and the
 fields of K3c held; the per-shell Q error of K3c failed as written (2.66e-4 and 6.84e-5 against
