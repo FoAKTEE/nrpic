@@ -62,3 +62,24 @@ reviewer should weigh: T9(c) M (failed as written and under A7; A10 holds on pro
 members wait in the queue as E-t128-mech) and T9(a), (d) (not read: the inflection deck's Fig. 6 medians need 256^3).
 The verifier's independence is partial (it read CHECK.md and CHECK_VERDICTS.md before predicting; VERIFIER.md
 section 5 item 6).
+
+### Claims after the gate review (batch 54, 2026-12-01; decision 0065 items 1 and 3; GATE_REVIEW.md section 3)
+
+G2T is signed PASS WITH RESERVATIONS for the first-order tensor capability only (tag
+`stage/E-stoch-inf/G2T-pass-20261201`; coord/GATES.md). The claim list above stands with the reviewer's refinements:
+- Item (4), linear tensor power: Track E's independent evidence is the QUADRATIC (slow-roll) deck (V1 at 32^3, SR128T
+  on the card). On the inflection deck Track E has read the scalar spectrum and the constraint records with tensors
+  on, not the tensor spectrum (T9(a) not run); the only number there is core's K4 (e = 2.5e-4). Every statement of
+  item (4) names the deck.
+- Item (5), the ratio: 0.9828-0.9836 of 16 eps1 is the lockstep (mode-function) ratio, the EXPECTED r of the deck; the
+  mesh measures the realisation's r (core's K3: within 6.2e-4 of it on every shell); the card median 0.9849 is
+  sampling around the expected value. Every quotation says which of the two it is.
+- Item (3): "no first-order tensor violation of the evolution" rests on odd M at an amplitude-independent floor and on
+  odd H equal to R_lin, the diagnostic's residual predicted in SPEC 6.3; that Z4c's own Ricci carries no such term is
+  core's statement (interface section 8), taken over and not tested separately.
+May not claim, added: any ratio of constraint records with tensors to a scalar-only twin (decision 0064 item 2(a));
+the H record of a run with tensors as a measure of constraint violation (it carries R_lin); the inflection deck's
+tensor spectrum and the anisotropic panel of Paper II's Fig. 6 (T9(a), (d) not run); that the scalar statistics are
+unchanged at second order in the tensor amplitude (T5(b) only bounded by A6, whose s^2 pair has not run); anything on
+the production decks with tensors (256^3, nmax2 = 4096: no tensor run exists); that the 7 upward excursions of T8(b)
+are explained. Nothing at second order in the tensor amplitude before the six points of decision 0065 item 3 (OPEN.md).
