@@ -860,7 +860,7 @@ reads HELD FOR RULING and the difference is searched as a defect.
 Readings: core-20261202-093347-76f0ab0 (bytes and lattice; figure `fig_k2b_cases.png`
 looked at: MeshBlocks and restart on the line "all identical", the lattice run with the
 option falls to 6.3e-13 and 1.4e-13 and rises again at t = 2 while the run without rises
-steadily), core-20261202-093423-1bc9618 and core-20261202-093511-3acf28a (pair; see below), the failed reading
+steadily), core-20261202-093423-1bc9618, core-20261202-093454-d53726f (pair, with the absolute changes) and core-20261202-093511-3acf28a (pair; see below), the failed reading
 core-20261202-093501-2a11deb (time tolerance 1e-12 too tight for the step realisations,
 whose times differ by 1e-12 relative; loosened to 1e-9 and rerun).
 
