@@ -2312,3 +2312,26 @@ Run C-20261202-095135-1ff302f (ct_test.sh, two cases of three threads) was start
 load of 137 without looking at `uptime` first (CLAUDE.md: above 110 use 2 cores). Stopped after 13 s
 (`nrpic-run stop`, the two athena processes killed by their numeric ids), closed as stopped; no output
 read. My error. CT is repeated with one thread per case (two cores); predictions CT.a-CT.c stand.
+
+## 2026-12-02T10:01Z  batch 60: outcomes CT.a (refuted), CT.b (holds), CT.c (read): the source at t = 0 is the same on A and B; |H| is not
+
+Run C-20261202-095208-d06a14f (two cores; closed, 21 outputs, 3.6 GB, including the restart file each
+case writes at its end), reader C-20261202-100050-d832c84; fig_ct.png looked at. A first reading
+(C-20261202-100004-4b11acb) binned cube shells of 0.0625 M, half of A's cell: it compared A cells and
+B cells at different |x|_inf and showed a spurious E_B/E_A of 0.96-0.98 inside 2 M with a "step" of
+1.7 per cent at the face (my binning, seen in its figure: A's curve broken into isolated points);
+superseded by the second reading with bins aligned to A's cells (0.125 M), which is the one judged.
+- CT.a REFUTED: E_A/E_B in cubes |x|_inf < 0.25, 0.5, 1, 2, 4 M = 0.9923, 1.0002, 0.9987, 1.0002,
+  1.0001; within 1 per cent everywhere (shell ratios within +-0.5 per cent inside 2 M, +1 per cent in
+  the innermost shell, exactly 1 outside 2 M; fig panel b). The deposited source of the initial
+  slice is the same on A and B: candidate (a) does not act through the initial deposited density;
+  if it acts, it acts through the evolution (field resolution of the metric, later deposits).
+- CT.b HOLDS: across the face near 2 M the shell ratio moves by +0.23 per cent; across 3.9 M by
+  -0.002 per cent. No step of 1 per cent at either face at t = 0. Candidate (b) is weakened for the
+  initial slice; a face effect that grows with time is not tested.
+- CT.c (reading): mean |con_H| in cubes |x|_inf < 0.25, 0.5, 1, 2 M is 2.38, 2.51, 3.06, 2.78 times
+  larger on B than on A (1.49 inside 4 M), and equal outside the M/16 region (panel c). The ratio is
+  close to sqrt(8) = 2.83, the factor in shot noise per cell for eight times fewer particles per
+  cell [JUDGEMENT]: at t = 0 the constraint residual on B is deposit noise at the cell scale, while
+  the cell-averaged source agrees with A. This is consistent with candidate (d) (more noise per
+  cell on B) and is not a cause: whether that noise moves the threshold needs the card test (d).

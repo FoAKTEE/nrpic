@@ -443,6 +443,10 @@ Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-1
   refuting test of each): (a) cells across the core scale H_c (4.3, 8.7, 17.4 on C, A, B for 0.56);
   (b) the root-level cap of decision 0064 item 5 does not act (deposit_adaptive = false, cap at the
   leaf); level faces inside the matter remain; (c) the gauge; (d) the constraint residual and
-  particles per central cell (about 100, 13, 1.6 on C, A, B). Processor tests (a)+(b) first.
+  particles per central cell (about 100, 13, 1.6 on C, A, B). First processor test CT (JOURNAL
+  2026-12-02T10:01Z; C-20261202-095208-d06a14f, reader -100050-d832c84): the deposited source at t = 0
+  is the same on A and B to 1 per cent (CT.a refuted: (a) does not act through the initial source), no
+  step at the level faces (CT.b holds), and |H| on B is about sqrt(8) times A's inside the M/16 region
+  (deposit noise per cell; consistent with (d), not a cause).
 - The chains of this track now keep only the restart files their plan names (`--keep-rst 3` with a
   list; DISK.md); the continuation wrappers pass the retention on.
