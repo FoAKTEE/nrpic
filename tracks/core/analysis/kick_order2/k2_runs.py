@@ -32,13 +32,15 @@ CASES = {
     "K1P": ["z4c/damp_kappa1=1.0"],
     "K1M": ["z4c/damp_kappa1=1.0", "scalar_field/noise_tensor_scale=-1.0"],
     "NK": ["scalar_field/noise_kick_tensor=false"],
-    # scalar sector alone, a dump with the kick fields at every cycle (prediction P5')
+    # scalar sector alone, a dump with the kick fields at every cycle (prediction P5');
+    # dump_dt below the step: the deck has no dump_dcycle to override (first try,
+    # run core-20261202-061837-d1bf596, stopped on that)
     "SP": ["scalar_field/noise_tensor=false", "scalar_field/noise_mode_scale=1.0",
-           "scalar_field/dump_dt=-1.0", "scalar_field/dump_dcycle=1",
+           "scalar_field/dump_dt=0.02",
            "scalar_field/dump_noise=true", "scalar_field/dump_magnitudes=false",
            "time/tlim=1.26"],
     "SM": ["scalar_field/noise_tensor=false", "scalar_field/noise_mode_scale=-1.0",
-           "scalar_field/dump_dt=-1.0", "scalar_field/dump_dcycle=1",
+           "scalar_field/dump_dt=0.02",
            "scalar_field/dump_noise=true", "scalar_field/dump_magnitudes=false",
            "time/tlim=1.26"],
     "N16": ["scalar_field/noise_nmax2=16",
