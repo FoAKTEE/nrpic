@@ -60,7 +60,13 @@ modes enter, falling as a^-3 afterwards. First-order
 fields change by 1e-10, the second-order transverse-traceless field by 1e-4 (rounding),
 second-order scalar fields by factors of 4 to 13 (tensor-induced K and chi) and by 4 to
 46 per cent (the scalar sector's own second-order phi). Cost 6 to 8 per cent on a
-processor; the card build is compiled and not run.
+processor (12 per cent at 64^3); the card build's check is queued (q0156) and has not run.
+Round 2 on the build of release core-v0.12 (section 8.7): option absent, 75 of 75 regression
+items and a scalar-field deck with both sectors keep the bytes of core-v0.12; with the option,
+eight MeshBlocks give the fields of one bit for bit, a restart continues exactly, the
+lattice mode functions, `noise_level = 1` and both sectors as a pair of signs work as the
+32^3 tests of round 1 said; the 6 to 16 per cent left from t = 2 is truncation of the mesh's
+differences at k h above 1 (0.25 to 0.8 per cent on 64 cells with the same modes).
 What a non-linear tensor result can claim: section 8.6.
 
 (d) The transverse-traceless part of gt_ij in geodesic slicing is gauge dependent at
@@ -400,7 +406,9 @@ MeshBlocks in more than one pack, `nfields > 1`, `noise_level = 2`, a noise mode
 than `mukhanov_sasaki`, a cell number with a prime factor above 7. The initial slice is
 not corrected: its own second-order residual (3.1) stays and decays (section 6).
 
-Lines touched in shared files: `scalar_field.hpp` (one block of 18 lines after the
+Several MeshBlocks in one pack are supported and tested (section 8.7, Q7: one against
+eight, every field identical). Lines touched in shared files, the same against release
+core-v0.12 (`git diff core-v0.12 -- athenak`, batch 59): `scalar_field.hpp` (one block of 18 lines after the
 declarations of the tensor sector), `scalar_field.cpp` (one line after `NoiseInit(pin)`),
 `scalar_field_noise.cpp` (one line in `Kick`, after the call of `NoiseTensorKick`),
 `CMakeLists.txt` (one line). Example deck: `problems/scalar/usr_stochastic_consistent.
@@ -499,9 +507,25 @@ noise_mode_scale = 1 with the tensor sector.
 | Q9 `noise_tensor_mode_eq = lattice` | tensor only: slice identical to the shells run's; rms M without box mean with over without the option at most 0.12 (t = 0.5) and 0.02 (t = 1.0) | slice 27 of 27 fields identical; 0.0698 and 0.0082, then 0.0095 (1.52), 0.065 (2.01); with the option the lattice run's rms M equals the shells run's to four digits (6.341e-13, 1.362e-13, 3.017e-13, 3.121e-12) (core-20261202-092300-06ccb87) | held |
 | Q10 `noise_level = 1` | scalar pair: even M without box mean follows the source-free propagation of its slice residual, correlation >= 0.95, ratio in [0.85, 1.15], 0.1 <= t <= 1.0 | ratio 0.9989 to 0.9998, correlation 0.9997 to 1.0000; box mean 6.3e-13 to 8.4e-13 (core-20261202-093414-734bd7a, reading -093719-6618e87) | held |
 | Q12 both sectors, a pair of signs | even M without box mean, with over without: at most 0.15 (t = 0.5), 0.1 (t >= 1.0); odd parts of phi, gt_xy within 1e-8, of M within 1e-3; even K changes by more than 2 | 0.995, 0.722, 0.429, 0.316, **0.219** (t = 0.15 to 0.54), 0.151, 0.096, 0.058, 0.040, 0.029 (t = 1.03), 0.019, 0.013; odd phi 1e-10, gt_xy 1e-10 to 3e-10, **odd M 3.9e-3 to 2.1e-2** (1.8e-14 to 4.3e-14 absolute); even K 2.2 to 7 times (core-20261202-092323-2023478, readings -093423-1bc9618, -093454-d53726f). The pair whose step differs by 1e-12 changes the odd M by 3.7e-3 to 2.0e-2 and phi, gt_xy by the same amounts (-093511-3acf28a): the odd change is rounding | M ratio failed as written at t = 0.54 (the slice's residual still decaying), held from t = 1.0; odd M failed as written, a run that could have shown more than rounding did not |
-P10-ROWS
+| P10 the remainder: mesh or a missing term | the same 54 shells on 64 cells, option absent: rel = rms(derivation - run)/rms(run) at most 3e-2 for 2.0 <= t <= 3.1 (32 cells: 6.4e-2, 0.157, 7.4e-2); refuted (a missing term) at 6e-2 | 2.5e-3, 7.9e-3, 6.7e-3 at t = 2.01, 2.50, 3.02: a factor 26, 20, 11 below 32 cells (order 3.5 to 4.7); not predicted: 2.1e-2 at t = 0.52 (1.9e-13 absolute, the size of the 64^3 rounding floor of M) (R64N, core-20261202-090410-9302835; reading -095150-59d2a8a) | held |
+| P11 truncation against the products at the Nyquist plane | 32 cells, the 41 shells n2 <= 48 (no second-order component above 12): largest rel over 1.5 <= t <= 3.6 in [2.5e-2, 1.2e-1] for truncation, at most 1.5e-2 for the Nyquist products | 6.26e-2, 6.79e-2, 3.94e-2, 3.88e-2 at t = 2.01 to 3.53 (54 shells: 6.4e-2, 0.157, 7.4e-2, 7.85e-2) (R32T, core-20261202-093414-734bd7a; reading -094420-5fa6f85; baseline -093600-4272be1) | truncation; the Nyquist products refuted as the cause |
+| P12 the option's remainder on the same meshes | first two dumps: correlation >= 0.95, ratio in [0.85, 1.15] against the slice's source-free propagation (box mean removed); from t = 2: what is left at most 2e-2 of the uncorrected M on 64 cells, in P11's bracket within a factor 2 on 41 shells | 64 cells: 0.964/0.964 (t = 0.52), **0.751/0.751 (t = 1.01)**, left 0.25, 0.59, 0.69 per cent at t = 2.01, 2.50, 3.02 (core-20261202-095809-9d6d1cd); 41 shells: 0.998/0.999, 0.985/0.986, left 0.95, 6.2, 4.4, 5.9, **9.2** per cent at t = 1.52 to 3.53 (core-20261202-094534-8a7f779) | remainder clauses held on 64 cells; failed as written at t = 1.01 on 64 cells (a 1e-13 floor) and at t = 3.53 on 41 shells (factor 2.4) |
+| per shell (not predicted) | reported, not judged | the relative remainder per shell rises with k h (1e-2 at k h = 1.2 to 0.3 at 2.6, t = 2.50); 32 cells with 54 and 41 shells and 64 cells lie on one curve against k h; 0.1 to 1 per cent of the difference's power next to the Nyquist plane (core-20261202-095738-b6fea6a, `fig_k2_shells.png`) | agrees with P10, P11 |
+| card check | clauses K1 to K5 of journal entry 16 (K1 restated in entry 22 before any card output) against the rounding spread of two processor realisations | queued, q0156; realisations BPu, BPd, BMu, BMd (core-20261202-092323-2023478), C64u, C64d (core-20261202-093249-a65b0c2); reader tested with a realisation as card (core-20261202-095301-af9191a) | pending |
 
-What the remainder is, in one paragraph: P10-SUMMARY
+What the remainder is, in one paragraph: the 6 to 16 per cent of the kicks' momentum
+residual that the derivation misses from t = 2 on (and that the option leaves) is
+truncation of the mesh's differences acting on the second-order field at k h above 1.
+With the same modes on 64 cells it falls to 0.25 to 0.8 per cent (P10; a missing term would
+have left 6 to 16), with the 13 top shells removed on 32 cells it stays at 4 to 7 per cent
+although no product reaches the Nyquist plane (P11; the Nyquist products would have left at
+most 1.5), and per shell the relative remainder is one function of k h on all three meshes.
+Which differences (the second differences of the evolution against the first-difference
+symbol of the reference, or the dispersion of the first-order fields) is not separated; the
+lattice mode functions, which remove the latter, leave the option's remainder unchanged
+(Q9) [JUDGEMENT]. Practical reading: the option's remainder at non-zero wave vectors is a
+mesh error of the second-order field, at most 1 per cent where the entering modes have
+eight or more cells per wavelength.
 
 ## 9. (d) Gauge
 
@@ -556,28 +580,29 @@ from P_zeta in the radiation era, late-time average, Omega_GW = (1/24)(k/aH)^2 P
 
 ## 10. Not done, not tested
 
-- The option on a card: `athena_gpu` is built and not run; no card time was named for
-  this item. Its kernels are those of the processor build.
-- The option with several MeshBlocks (written for it, run with one only), with
-  `nghost` 2 or 3, with `noise_tensor_mode_eq = lattice`, with `noise_level = 1`; both
-  sectors at once only as the one pair of the example deck (M of single runs; no pair of
-  signs, no reference); a restart with the option (it holds no state); a production deck
-  (256^3).
+State after round 2 (batch 59); what round 1 listed and round 2 tested is in section 8.7.
+
+- The option on a card: the card check is queued (q0156, clauses in journal entries 16 and
+  22) and has not run; until it has, `athena_gpu` is untested.
+- `nghost` 2 or 3; a production deck (256^3); several MPI ranks, refined meshes, MeshBlocks
+  in more than one pack, `nfields > 1`, `noise_level = 2` (the run stops on each).
 - A corrected initial slice (the slice's residual (3.1) stays), and any removal of the
   box mean of M_a.
-- The run with both sectors without the option (U32T): the odd, scalar x tensor part of
-  M is covered by (3.3) and not evaluated; q = 0.394 at t = 0 is not recomputed.
-- Sixty-four cells: no tensor-only member exists at 64^3; the mesh independence is the
-  verifier's measurement, the derivation's reason for it is section 5.
-- Theta and Gam^i - Gamtd^i of a run (not in a dump): the reference's values are untested
-  directly; they are tested through M and H, which they drive after t = 2.5 (P2c, P3).
-- Lapses other than geodesic, a shift, damp_kappa2, level 2 of the noise, refined meshes.
-- The separation of the remainder of the modes |n| > 4 (6 to 16 per cent after t = 2,
-  with and without the option) into the truncation term of section 4, aliasing of the
-  products and other mesh effects; the excess of both option runs at t = 1.52.
+- The run with both sectors without the option (U32T) against a reference: the odd,
+  scalar x tensor part of M is covered by (3.3) and not evaluated; both sectors were tested
+  with the option as a pair of signs only against the run without it (Q12).
+- Theta and Gam^i - Gamtd^i of a run (not in a dump): tested only through M and H.
+- Lapses other than geodesic, a shift, damp_kappa2.
+- Within the truncation found in section 8.7: which differences (the evolution's second
+  differences against the reference's first-difference symbol, or the first-order
+  dispersion) carry it; the 1e-13 to 2e-13 floor of M on 64^3 (odd rounding, not tested
+  with a pair of signs); the excess of both option runs at t = 1.52 (round 1).
 - (9.1) against a source; the transformation as an analysis tool; the second-order TT
   reference of section 9.
-- The effect of the option on Track E's delta N statistics (8.5).
+- The effect of the option on Track E's delta N statistics (8.5); any statistic of the
+  curvature perturbation beyond first order depends on the second-order completion of the
+  kicks (decision 0069), and with the option it is that of one member of the family of 8.1.
+- A check by a second agent: Track E's, in progress (`tracks/E-stoch-inf/kick2/check/`).
 
 ## 11. How to redo it
 
@@ -606,6 +631,31 @@ directory as `'$NRPIC_RUN_DIR'`). A = `tracks/core/analysis/kick_order2`:
     python3 A/k2_neutral.py OUT17 OUT18                  # option absent against the release
     python3 tracks/core/analysis/release/regress_v04.py --base <core_nrpic_v11/athena_cpu> \
         --new <athena_cpu of core_kick-order2> --out OUT19 --cores 3
+
+Round 2 (batch 59; executable of `core_kick-order2b`, the default of `k2b_runs.py`):
+
+    python3 tracks/core/analysis/release/regress_v04.py --base .work/build_cpu_v12/src/athena \
+        --new <athena_cpu of core_kick-order2b> --out OUT20 --cores 2          # R1
+    python3 A/k2b_runs.py OUT21 --cores 1 MB1 MB8 MB1N MB8N RSA            # Q7, Q8 (5 min)
+    python3 A/k2b_runs.py OUT22 --cores 1 --rsa OUT21/RSA RSB CL NL         # Q8, Q9
+    python3 A/k2b_runs.py OUT23 --cores 1 BP BM BNP BNM BPu BPd BMu BMd     # Q12, card side
+    python3 A/k2b_runs.py OUT24 --cores 1 S1P S1M R32T R32TC                # Q10, P11, P12
+    python3 A/k2b_runs.py OUT25 --cores 2 R64N R64C                         # P10, P12 (55 min)
+    python3 A/k2b_runs.py OUT26 --cores 2 C64u C64d                         # card side (30 min)
+    python3 A/k2b_runs.py OUT27 BNPv12                                      # option-free path
+    python3 A/k2b_cases.py OUT28 --runs OUT21 OUT22 OUT23 OUT27 --ckp OUT8/CKP
+    python3 A/k2b_cases.py OUT29 --runs OUT23 --only pair --pair-names BPu,BMu,BP,BM
+    python3 A/k2_scalar.py OUT24 OUT30 S1P S1M                              # Q10
+    python3 A/k2_tensor.py OUT24/R32T OUT31 --no-controls --tmax 3.6 --nmax2 48 \
+        --modes A/inputs/modes_tensor_usr_n48.txt --tag r32t --save-fields   # P11
+    python3 A/k2_tensor.py OUT24/R32TC OUT32 --no-kicks --demean --tmax 3.6 --nmax2 48 \
+        --modes A/inputs/modes_tensor_usr_n48.txt --tag r32tc               # P12
+    python3 A/k2_tensor.py OUT25/R64N OUT33 --no-controls --tmax 3.1 --nroot 64 --tag r64n --save-fields
+    python3 A/k2_tensor.py OUT25/R64C OUT34 --no-kicks --demean --tmax 3.1 --nroot 64 --tag r64c
+    python3 A/k2_tensor.py <U32TO dir> OUT35 --no-controls --tmax 3.6 --tag u32to_b --save-fields
+    python3 A/k2_shells.py OUT36 N32s54=OUT35/fields_u32to_b.npz N32s41=OUT31/fields_r32t.npz \
+        N64s54=OUT33/fields_r64n.npz
+    python3 A/k2b_card.py OUT37 --card <card run> --proc OUT23 OUT25 OUT26   # card check
 
 <U32TO dir> = `/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-211309-cf82fa8/U32TO`.
 Predictions without a dump: `k2_tensor.py none OUT --predict-only --times t1,t2,...
