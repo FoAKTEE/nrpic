@@ -203,8 +203,9 @@ it is quoted: with the ten seeds' power, P(w < P1) = 0.0028 (primary) and 0.0030
 sixty seeds' power (E-20261202-200120-0032b06, KS p against the sixty 0.25-0.37), 0.0009 (primary;
 bootstrap 10-90 per cent 0 to 0.0026) and 0.0011 (J; 0 to 0.0038), 0.0001-0.0023 over the rows. The
 field is somewhat narrower than the seeds (sd 0.67e-6 against 0.76e-6 for the primary row) with the mean
-right to 0.3 per cent [JUDGEMENT: the shell average hides a little power; it makes the model's tail an
-underestimate, not by the factor of 30 between its 0.001 and the rank test's 1/51].
+right to 0.3 per cent [JUDGEMENT: a narrower law puts less weight in its tails, so the model's tail
+probability is if anything too small; the rank test, which assumes nothing about the law, gives 0.039
+and is the verdict's number; the model only says the value is far into the tail, not at its edge].
 
 Predictions of entry 1, judged:
 - Sixty-seed primary row: mean predicted 6.4-6.7e-6, observed 6.71e-6: FAILED by a hair as written (the
