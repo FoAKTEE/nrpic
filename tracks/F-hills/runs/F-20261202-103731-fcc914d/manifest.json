@@ -1,0 +1,102 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "F-20261202-103731-fcc914d",
+  "track": "F-hills",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "b61 P61-0: start test of the two decks approved by 0072 item 5 (one cycle, core-v0.5 threaded processor build, 6 threads; output4 as history so no restart file): exit status, MeshBlocks, both member finders at t = 0 on the grid 17/16",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "-c",
+    "cd \"$NRPIC_RUN_DIR\" && export OMP_NUM_THREADS=6 OMP_PROC_BIND=spread OMP_PLACES=threads && for d in bin_m24r12 bin_m16r12; do mkdir -p $d; (cd $d && /data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v05/athena_cpu_omp -i /data/haiyangw/nrpic/wt/F-hills/tracks/F-hills/binary_conv/inputs/$d.athinput time/nlim=1 output4/file_type=hst > athena.log 2>&1; echo \"athena exit $?\" >> athena.log); echo == $d; grep -E \"Total number of MeshBlocks|athena exit|cpu time used\" $d/athena.log; for f in $d/hills.horizon_summary_*.txt; do echo $f; grep -v \"^#\" $f | head -2 | cut -c1-60; done; done"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "fcc914d63bf0b5f17786e7de04a6c7449d938743",
+    "branch": "track/F-hills",
+    "dirty": false,
+    "package": [
+      "tracks/F-hills/binary_conv"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "dbebe08b7f513b674ef8281318e0c16c952890bc",
+    "worktree": "wt/F-hills"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/F-hills/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/F-hills/binary_conv/inputs/bin_m24r12.athinput",
+      "role": "input",
+      "sha256": "9e8153c06452c917b0f6d71703d2572cbe847ee5a7f898ac6107c11ab82cb72d",
+      "bytes": 3319,
+      "tracked": true
+    },
+    {
+      "path": "tracks/F-hills/binary_conv/inputs/bin_m16r12.athinput",
+      "role": "input",
+      "sha256": "457bd199595824a685eb1fa19a526a523be74bcc07fa0f922bddebe42836330d",
+      "bytes": 3319,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 6,
+    "walltime_s": null,
+    "wall_limit": "00:25:00",
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/F-hills/F-20261202-103731-fcc914d",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T10:37:31Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 60.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 34.5923,
+    "gpu_hours_reserved": 11.8,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 307,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
