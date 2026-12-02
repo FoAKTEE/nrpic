@@ -36,4 +36,4 @@ q0163 core-acf-card (tracks-acf card check): waiting. q0160 core-c2-os4: waiting
 
 ## Disk
 This session wrote about 1.9 GB (1.1 GB build `scratch/core/build_b64_nofma`, runs small);
-reading core-20261202-144643-* in `DISK.md` batch-64 section. Nothing deleted.
+reading  in `DISK.md` batch-64 section. Nothing deleted.
