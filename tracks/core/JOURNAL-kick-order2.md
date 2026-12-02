@@ -789,7 +789,7 @@ headers. Reading: `k2b_cases.py`.
   between 1e-14 and 1e-2 at every dump (the v0.11 record: 0.39 for M at t = 5.7 where M
   sits near its rounding floor; here M is far above the floor at t <= 1.55).
 
-## Entry 16 (2026-12-02 01:25 PST): the card check, its clauses written before the entry is queued
+## Entry 16 (2026-12-02 01:20 to 01:23 PST): the card check, its clauses written before the entry is queued
 
 One queue entry (label core-k2-card, priority 2, from this worktree), list
 `analysis/kick_order2/card.list`, executable `scratch/core/exe/core_kick-order2b/athena_gpu`
