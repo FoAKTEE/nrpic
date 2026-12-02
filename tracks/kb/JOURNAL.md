@@ -1020,3 +1020,21 @@ Predictions, written before any run of this session:
   its kernel or tail formulas with a convention (P_Phi in place of P_zeta, or a per-polarisation
   or per-ln k definition) that accounts for the factor in at least one tail; refuted if the
   review's conventions are those of KT at the lines and the factor remains unexplained.
+
+Entry b56-2 (2026-12-02T05:50Z), before the registered run B1 (a dry run of the script went to
+scratch/kb/tmp/mdc_dry and is not used; it fixed the figure-style call):
+- B1 (Track B's request R5; kernel of 1804.08577 L406/L411 in a matter era, x = k eta = 2k/(aH)):
+  the relative correction of the induced tensor amplitude to its quasi-static value is
+  3(x cos x - sin x)/x^3, envelope 3/x^2; on B's box (L = 8 initial Hubble radii, a = 16-66) about
+  8 per cent for the fundamental mode at a = 16, 2 per cent at a = 66, and below 0.2 per cent for
+  n = 8. Refuted if the registered run gives an envelope outside 0.05-0.10 (n = 1, a = 16).
+- R1 outcome (run kb-20261202-054634-929d124): HOLDS. 29 numbers of results.json equal to the
+  committed copy (max relative difference 0), modes.csv byte-identical; both figures read (they
+  show what tensor_sota's journal entry 2 says: P_T/(2H^2/pi^2) - 1 at -0.62 to -0.68 per cent
+  against the Stewart-Lyth line, r/(16 eps) - 1 about -1.7 per cent, variance ratio 482-529 below
+  6/eps1).
+- I1 outcome (ingest part, run kb-20261202-054129-cde73e1, still writing vectors): REFUTED in part.
+  Four of six parse "ok"; 2201.10333 "review" (score 0.70) and astro-ph/0210603 "review" (score
+  0.27: plain-TeX harvmac, no sections, equations or bibliography found). Recorded rate 741/768 =
+  96.5 % (bar 95 %), at my lower bound. Claim remaps: 937-987 rows on four papers changed only
+  through the new source maps (the tool's lines).
