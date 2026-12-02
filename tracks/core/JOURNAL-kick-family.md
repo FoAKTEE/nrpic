@@ -557,3 +557,38 @@ What this is not: a statement at 128^3 or for the band |n| 9 to 32, which is kic
 deeper in the ultra-slow-roll phase, where lambda of `flow` runs away (to -3.3 at t = 3,
 -1e3 at t = 4.5: `kf_predict.py`) and Pi falls by six orders: there `flow` and `pi` may do
 far more, or stop on a non-finite correction. Not run.
+
+## Entry 7 (07:55 PST): close
+
+Done. (1) The derivation, before any code (entry 1): the family (8.3 of the interface
+text), the selection by the long-wavelength system (the slicing of simultaneity: `k` or
+`time`; `pi` and `flow` by no slicing), what each member does. (2) Source: the members `pi`,
+`flow`, `time` as values of `noise_kick_consistent`, `true`/`k` untouched; new file
+`scalar_field_kick2_family.cpp`, hooks of 13 lines in three shared files. (3) Tests on
+processors with predictions first: R1 (75 of 75), B1 to B3, C1 to C5, U1/U1b; figures looked
+at. (4) The measurement that decides how much it matters: Track E's delta-N set with each
+member, predicted first by a separate-universe calculation; the bracket (entry 6). (5)
+Interface text section 8.8 with answer (e), sections 10 and 11; example deck; executables,
+COMMIT, SHA256SUMS, READY in `scratch/core/exe/core_kick-family/`; one card queue entry;
+posts to E-stoch-inf and orch; `tracks/core/DISK-kick-family.md`.
+
+Failed as written (entries 4 to 6): U1 at the full step; U1b's clause on the two difference
+formulas; C2 for the odd Pi of `pi`; C3 at the first dump; C4 for the even phi of `time`
+and for the even K of `pi` in the tensor sector; C5 for the mean K of `pi`; the guess that
+the per-seed scatter of the delta-N change would grow. Corrected before any run: the
+estimate of entry 1 that `time` would act at the size of the intrinsic second-order term
+(entry 3), and the reference of dN in the code (entry 2).
+
+Not done: the card check (q0167, waiting at close; nothing of the card build has run); 64
+cells and the production band; `pi` and `flow` at noise_level 1 and with lattice mode
+functions (untested), `time` at level 1 (stops); a member with a transverse-traceless
+second-order part or with sA_ij shifted in time; an independent check of section 8.8 and of
+`kf_predict.py` (asked of Track E); the release text (RELEASE-v0.13.md and the changelog
+are the lead's, with the ruling on which values are released).
+
+Pending for whoever reads q0167: `python3 tracks/core/analysis/kick_family/kf_card.py
+'$NRPIC_RUN_DIR' --card <card run> --proc scratch/core/core-20261202-143755-7f102e0
+scratch/core/core-20261202-145912-f78b2e5`, registered; judge K1 to K5 as written in entry
+5; a failed clause for `time` alone holds `time`, not the others.
+
+No run of this session is left running; the worktree is clean after the last commit.
