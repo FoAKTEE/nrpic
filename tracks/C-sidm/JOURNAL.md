@@ -2522,3 +2522,22 @@ a collapse with a known answer is what core's Oppenheimer-Snyder entry with the 
   M_adm(200)) to the orchestrator; cause tests through the evolution on processors.
 - card-hours: none started this session; closed this session 1.8192 (q0135); G3 used 26.65 of 80
   (`nrpic-run budget`), 13 requested by q0155 and q0164.
+
+## 2026-12-02T12:53Z  batch 63: predictions CT2 before the cause test through the evolution (CT at 50, 100, 150 M)
+
+Test CT2 (HANDOFF next 2; candidates (a), (b), (d) of scope 0e): ct_test.sh's one-cycle dumps of tmunu and
+con from the restart files of the 0.56 member on A (G3A-56, C-20261128-140309-671b7ff) and B (G3M16-56,
+C-20261201-175551-8a611f0) at 50, 100 and 150 M (B collapses at t_c 258.89 M; A holds 600 M), read
+with ct_read.py (bins of A's cell). Seen before writing: at t = 0 the source agrees to 1 per cent (CT.a
+refuted) and |H| on B is 2.4-3.1 times A's; the histories (fig_g3a.png, C-20261202-123031-9ed870f
+panel b) show B's central-lapse block means falling below A's from the first 20 M blocks on (by
+about 0.01 at 100 M, 0.02 at 150 M).
+- CT2.a: the central energy density of B grows away from A's: E_A/E_B in |x|_inf < 0.25 M is 0.97-1.01
+  at 50 M, 0.92-0.99 at 100 M and 0.80-0.95 at 150 M (B more concentrated as its lapse falls)
+  [JUDGEMENT, about 60 per cent]. Refuted: |E_A/E_B - 1| < 1 per cent in |x|_inf < 0.5 M at all three
+  times (then the matter on B does not concentrate before 150 M, and the lapse departs first: the
+  metric, not the source, leads).
+- CT2.b: no step of 1 per cent or more in the shell ratio across the faces at 1.95 M and 3.9 M at any of
+  the three times [JUDGEMENT, 60 per cent]. Refuted: a step of 1 per cent or more (then a level face
+  acts on the matter during the evolution, candidate (b)).
+- CT2.c (reading): |con_H| on B against A inside 2 M at each time (2.4-3.1 at t = 0).
