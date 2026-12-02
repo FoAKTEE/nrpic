@@ -33,3 +33,166 @@ because core/kick-family rewrote the entry of the kick option (`Kick2Member`, "t
 arithmetic is untouched") after `core_kick-order2b` was published, and (b)/(c)/(d) through the
 lockstep check that core/defects added to `NoiseStage` and `NoiseUpdate`. A difference in any
 data byte refutes U2 for that branch and is reported, not repaired here.
+
+## Entry 2 (12:40 PST): derivation of the two-draw ensemble, before code
+
+Sources read first: the knowledge base's reading `origin/kb/main:tracks/kb/lead_b68/DRAWS.md`
+(paper B = arXiv:2512.14649 `PRD_v2.tex` L121-127, L297, L308-312, L375, L486 and its recipe
+arXiv:2502.06783 `main_V2PRD.tex` L463-465, L852-856, L869-873: ONE complex draw per pair of
+opposite wave vectors with the complex mode function, which is what the code does; paper A =
+arXiv:2401.08530 `Stochastic_Inflation.tex` L452-463 as written: two independent draws,
+(1/sqrt 2)[F^-1{dX_k alpha_k} + c.c.], <alpha_k alpha_k'> = 0 for all k, k'; the published
+lattice run arXiv:2405.10692 `draft_JCAP.tex` L340: the real part of the cross-correlation
+only), and `tracks/core/interfaces/tt_second_order_mean.md` section 7a (the net momentum).
+Nothing below says anything about any authors' code. [VERIFIED that the texts read so: kb]
+
+### 2.1 The two ensembles
+
+Notation of `scalar_field_noise.cpp`: a real field is xi(x) = sum_{k in H} 2 Re[c_k e^{ik.x}],
+H the hemisphere of the mode set, and every first-order quantity X (R^>, its derivative, the
+kick sources S_R, T_ij) has a complex shell factor X_k(t) that is REAL-LINEAR in the lockstep
+mode function (u_k, u_k') = (R, dR/dtau) of its shell.
+
+- `pair` (the code so far): c^X_k = X_k a_k, one a_k ~ CN(0,1) per pair (k, -k).
+- `independent`, operator form with a -> alpha (paper A L452): the coefficient of e^{ik.x} is
+  c^X_k = (X_k a_k + conj(X_k) conj(b_k))/sqrt 2, with a_k the draw of +k and b_k = a_{-k} the
+  draw of -k, independent, both CN(0,1). (conj(X_k) is the factor of the conjugate mode
+  function because X is real-linear in u; X_{-k} = X_k: the factors depend on the shell.)
+- The same ensemble in the basis the code uses. Put A = (a + conj b)/sqrt 2 and
+  B = (a - conj b)/sqrt 2. (a, conj b) -> (A, B) is unitary, so A and B are again independent
+  CN(0,1) (<A conj B> = (<|a|^2> - <|b|^2>)/2 = 0, <A B> = 0), and
+      c^X_k = Re(X_k) A_k + i Im(X_k) B_k.                                        (1)
+  The real part of the mode function carries one draw and its imaginary part the other. With
+  B = A, (1) is X_k A_k: the pair ensemble. So the code keeps the draw it has (A = the alpha_n of
+  degree of freedom 0, same key) and adds one new draw B per mode; `pair` is (1) with B := A,
+  arithmetic unchanged; a run of each ensemble with one seed shares A (common random numbers:
+  the two runs differ in the part of the field that multiplies Im u alone).
+- Normalisation. <|c^X|^2> = Re(X)^2 + Im(X)^2 = |X|^2 in both: the power per mode is the same,
+  no factor is needed beyond the 1/sqrt 2 of the operator form (which (1) has absorbed).
+- Cross-spectrum of two quantities X, Y of one mode (field and momentum):
+  pair <c^X conj c^Y> = X conj(Y) (complex); independent Re(X)Re(Y) + Im(X)Im(Y) = Re[X conj Y]
+  (real: the symmetrised spectrum; the lattice paper's "real part only").
+- One-point moments. At a point <xi_X xi_Y> = sum_H 2 Re<c^X conj c^Y> = sum_H 2 Re[X conj Y]
+  in both ensembles, and the fields are Gaussian: every one-point moment of any set of
+  first-order fields is the same. What differs is the odd part of the two-point functions,
+  <xi_X(x) xi_Y(y)> - <xi_Y(x) xi_X(y)> = sum_H 4 Im[X conj Y] sin(k.(x - y)) (pair), 0
+  (independent).
+
+### 2.2 The box-mean momentum density
+
+Pi = sum_H (c^P e^{ik.x} + c.c.), d_a phi = sum_H (i k_a c^f e^{ik.x} + c.c.), so the box mean is
+<Pi d_a phi>_V = sum_H 2 k_a Im[c^P conj(c^f)]  (S_a = -Pi d_a phi; section 7a's formula).
+With w_k = Im[T^P_k conj(T^f_k)] (T^f, T^P the first-order transfer functions of the field and
+its momentum; a Wronskian: for a free mode 1/(2 a^3) whatever k):
+
+- pair: Im[c^P conj c^f] = w_k |a_k|^2, so J_a := <Pi d_a phi>_V = sum_H 2 k_a w_k |a_k|^2,
+  E[J_a] = 2 sum_H k_a w_k (no phase: it does not average out, and k_x >= 0 on H),
+  Var[J_a] = 4 sum_H k_a^2 w_k^2 (|a|^2 is exponential: variance 1).
+- independent, from (1): c^P conj c^f = P_r F_r |A|^2 + P_i F_i |B|^2 - i P_r F_i A conj B
+  + i P_i F_r B conj A, imaginary part (P_i F_r - P_r F_i) Re(A conj B) = w_k Re(A_k conj B_k):
+      J_a = sum_H 2 k_a w_k Re(A_k conj B_k),   E[J_a] = 0,   Var[J_a] = 2 sum_H k_a^2 w_k^2  (2)
+  (Var Re(A conj B) = 1/2). In the operator basis Re(A conj B) = (|a_k|^2 - |a_{-k}|^2)/2: the
+  momentum is sum over ALL wave vectors of k_a w_k |a_k|^2/... the occupation of +k minus that
+  of -k. The pair ensemble puts every quantum on H; the independent one puts them on both
+  sides with equal mean. Zero mean, and a scatter 1/sqrt 2 of the pair scatter about its mean.
+- Control: B := A in (2) gives back sum_H 2 k_a w_k |A_k|^2, the pair value, exactly.
+- Against the knowledge base's numbers (massless field in de Sitter, sharp crossing at sigma =
+  1, 16 cells; DRAWS.md section 6: one-draw 0.5947 and 0.4901 of the local size, two-draw
+  Monte Carlo scatter 0.073 and 0.037): for one shell w/(|u||udot|) = sigma/sqrt(1 + sigma^2) =
+  0.707, mean = 0.707 sqrt 3 <k_x/k>_H = 0.61 for a continuous hemisphere (lattice shell:
+  0.5947), and (2) gives the two-draw scatter 0.707 sqrt 3 sqrt(2/3)/(2 sqrt N_H) = 0.5/sqrt N_H
+  = 0.071 for the 49 pairs of that shell. Prediction F1 (a registered script with the lattice
+  sums, before any run of the code): my sums give 0.5947 and 0.4901 (x; kb's formula, same
+  definition) and the independent scatter within 5 per cent of kb's Monte Carlo 0.073 and 0.037
+  (4000 realisations: 1.1 per cent sampling error of a standard deviation); a scatter off by
+  sqrt 2 (0.103 or 0.052) refutes the factor 1/2 of (2).
+
+### 2.3 Time evolution: what the kicks become
+
+The lockstep mode equation and every map from (u, u') to a shell factor (S_R = u W'' + [2u' +
+(3 - eps2) H u] W', the slice's A = W u and B = W'u + W u', the tensor S_h) are linear with
+REAL coefficients that depend on time alone. Hence Re u and Im u are each a solution, the
+factor of Re u is Re X and that of Im u is Im X, and (1) at every stage is "the same linear map
+applied to each of the two parts": the part with draw A evolves with (Re u, Re u'), the part
+with draw B with (Im u, Im u'). The slice and every kick use the same A and B (one
+realisation). No second set of lockstep data is needed: the complex mode function already is
+the two real sets.
+- noise_level = 0 (Friedmann lockstep) and 1 (box means): the coefficients are uniform and
+  real in both; at level 1 they depend on the realisation through the box means (second
+  order), which changes nothing in the argument. Exact.
+- noise_level = 2 and noise_mode_eq = mesh: R and Pi_R are real mesh fields started from the
+  synthesis ((1) applies there) and evolved with LOCAL real coefficients; the kick of a mode is
+  S_R with the projections of the mesh fields, which contain the draws. A real field stays
+  real and no step refers to a draw again, so the mesh path carries two draws through
+  unchanged. What does not carry over is the record `.rmodes` (projection divided by alpha_n:
+  the "effective mode function" has no meaning with two draws). [JUDGEMENT until run: the
+  option is stopped at `noise_mode_eq = mesh` unless a test of this session covers it.]
+- Linearised constraints of the kicks (kick sources of Pi, Khat, At_ij from one S_R per mode
+  with real factors): they hold per complex coefficient, for any coefficient; (1) is one.
+
+### 2.4 The initial slice
+
+`scalar_field_slice.cpp` synthesises R^> = W u and dR^>/dtau = W'u + W u' and derives Psi,
+delta phi, delta K, delta Pi, chi from the two coefficients (A_k, B_k of that file) with real
+factors; its header shows the linearised Hamiltonian and momentum constraints vanish "for any
+pair (A, B)". With (1) the pair is (Re(Wu) A + i Im(Wu) B, ...): another pair. The slice of the
+independent ensemble satisfies the linearised constraints as the pair slice does, to rounding
+with `slice_k2 = stencil`. Nothing to change beyond the synthesis.
+At second order the slice does not satisfy the momentum constraint in either ensemble; what
+changes is its box mean: 8 pi J_a is homogeneous and nonzero in every pair run, zero in the
+mean with scatter (2) in an independent run.
+
+### 2.5 Tensor sector, several fields
+
+- Tensors: h_ij(k) = sum_s eps^s_ij(k) h_k beta^s_k (pair). Operator form: sum_s [eps^s(k) h
+  a^s_k + conj(eps^s(-k)) conj(h) conj(a^s_{-k})]/sqrt 2. The eps^s are real; eps^s(-k) spans
+  the same transverse trace-free plane as eps^s(k), related by a real rotation of the index s,
+  and a rotation of two independent CN(0,1) draws is again two such draws. So in the basis of
+  (1): h_ij(k) = sum_s eps^s_ij(k) [Re(h) A^s_k + i Im(h) B^s_k], two polarisations with two
+  draws each; A^s = the beta^s of degrees of freedom 1, 2 (unchanged), B^s new.
+- Several fields: the mode matrix u_I^alpha per shell, c^I_k = sum_alpha u_I^alpha a^alpha_k
+  (pair); independent: sum_alpha [Re(u_I^alpha) A^alpha + i Im(u_I^alpha) B^alpha]; the
+  matrix equation is real-linear, the argument of 2.3 holds per quantum mode alpha.
+
+### 2.6 Random streams
+
+Stream 3, mode-keyed sub-streams 2^16 + dof (rng.md section 6.2: dof 0 scalar and quantum mode
+1, 1 and 2 the tensor polarisations, 3 to 5 quantum modes 2 to 4, 6 to 65535 unassigned).
+Second draw B of the degree of freedom d: dof d + 256 (bit 8; `StochasticSecondDraw(d)`), same
+entity, step 0, draw 0. Dof 256 to 261 are assigned by this, 6 to 255 and 262 on stay free.
+With the option absent nothing new is drawn and every existing key is untouched.
+`noise = power` (the generator's unit test) has no mode function: not built there (stop).
+
+### 2.7 Mode files, sign pairs, second-order kick options, restart
+
+- Mode files: the rows |n|^2, Re u, Im u, Re u', Im u' ARE the two real coefficient sets; the
+  format does not change. Under `independent` columns 2 and 4 go with draw A, columns 3 and 5
+  with draw B. A constant phase of the mode function, irrelevant under `pair` (it rotates a_k),
+  now mixes the two sets: (1) is invariant only under u -> -u and u -> conj u... precisely,
+  under a phase e^{i theta} the ensemble (not the realisation) is unchanged, because the
+  operator form is invariant under a -> e^{-i theta} a, b -> e^{-i theta} b. So the phase
+  convention of a mode file changes which realisation a seed gives, not the statistics.
+- Sign pairs (Track E's `noise_mode_scale = -1`): u -> -u flips Re u and Im u together, (1)
+  changes sign for every quantity: the first-order field of the partner is exactly minus, as
+  before. The even/odd split of a sign pair stays exact.
+- `noise_kick_consistent` (k, pi, flow, time): the second-order corrections are built from the
+  synthesised kick fields and mesh fields (`Kick2Apply`), and member `time` from a difference
+  of shell factors synthesised by `NoiseSynthesize`: real-linear in the shell factors, so (1)
+  passes through. Compatible by construction. [TO VERIFY by a run, else stop.]
+- Restart: the draws are functions of (seed, stream, mode, 0); `NoiseSetup` redraws them, the
+  restart file holds the parameter. Nothing is stored.
+
+### 2.8 Second-order transverse-traceless power within a lattice orbit
+
+Pair: only q -> -q is a symmetry of the ensemble; the mean power of a wave vector depends on
+its direction (0.6 to 1.0 per cent within an orbit at 16 cells, section 7a item 1). Independent:
+the first-order field is Gaussian with covariances that depend on the wave vector through
+lattice-symmetric functions alone (|T|^2 and Re[T conj T'] of shells and stencil symbols), so
+the ensemble is invariant under all 48 lattice symmetries and the mean second-order power is
+the same on a whole orbit: spread zero (rounding in a mean reference). In runs it cannot be
+seen with seeds: the power of one wave vector in one realisation scatters by order one (the
+variance is 2.6 to 5.9 times the Gaussian value, decision 0078 item 1), so the mean of N seeds
+has a relative error sqrt(V/N) with V = 3 to 6 per wave vector; to resolve a spread of 6e-3 at
+three standard errors needs N ~ V (3/6e-3)^2 ~ 1e6 seeds per orbit member (1e5 with the 12 to
+24 independent members of an orbit pooled against each other). Eight seeds give 60 to 90 per
+cent per wave vector. Only the ensemble-mean reference resolves it.
