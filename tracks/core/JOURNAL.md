@@ -4218,3 +4218,23 @@ executables.
 - **MP12** (`analysis/release/mpi_smoke_v08.py`, 2 cores): the MPI build on one rank writes
   the 17 files of the serial build byte for byte; two ranks equal one rank (0.0), as M11.
   Several fields stop on ranks by design; not exercised.
+
+### Outcomes B12, Q12, MP12 (06:05Z), the release candidate's processor builds (figures looked at)
+
+- **B12 HOLDS**, run core-20261202-055249-2989dd2 (`mf_rerun_cmp.py`, 2 workers, about 9 min
+  under a load of 30 to 60): the serial trial build reproduces the branch's T15 (n/ds3, n/ds4)
+  and T16 (q3/p, q3/m) outputs: 22 of 22 files identical in each of the four cases (88 in all;
+  logs not compared), `mf_runs.py` exit 0. Figure `fig_rerun_cmp.png`: four bars of 22, all
+  "identical", none "differing". With M12 the release's `athena_cpu` is the twin of the tested
+  build on two, three and four fields.
+- **Q12 HOLDS**, run core-20261202-055253-56c8da8 (`restart_test.py` against release
+  core-v0.11, 1 core): ALL OK; no differing file, no cons record missing. Figure
+  `fig_restart_test.png`: the cut runs follow the uninterrupted one, the records of cons.hst at
+  the same times for both builds, two header lines in every mesh history (the script still
+  labels the reference "v0.7"; here it is core-v0.11).
+- **MP12 HOLDS**, run core-20261202-055328-8f4cd8d (`mpi_smoke_v08.py`, 2 cores): M1 the MPI
+  build on one rank writes the 17 files of the serial build byte for byte; M2 two ranks equal
+  one rank (0.0 in all compared columns). Figure `fig_mpi_smoke.png`: the three curves lie on
+  one another, the two-rank difference at the plotted floor; the left panel's tick labels are
+  cut at the left edge (the script's layout, not a result). Several fields on ranks: not
+  exercised (they stop).
