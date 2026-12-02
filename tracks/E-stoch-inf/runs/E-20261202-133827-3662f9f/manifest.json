@@ -1,0 +1,102 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "E-20261202-133827-3662f9f",
+  "track": "E-stoch-inf",
+  "gate": "G3",
+  "kind": "scouting",
+  "purpose": "kick2/dn_pairs: smoke test of the PROPOSED lean 128^3 card decks card128_on/off at 32^3 for 3 cycles on core_kick-order2b/athena_cpu (deck parses, dump_vars gives the 11 fields, no restart output, option line only in on)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "-c",
+    "E=/data/haiyangw/nrpic/scratch/core/exe/core_kick-order2b/athena_cpu; R=$(pwd); for o in on off; do mkdir -p \"$NRPIC_RUN_DIR/$o\"; (cd \"$NRPIC_RUN_DIR/$o\" && OMP_NUM_THREADS=1 $E -i $R/tracks/E-stoch-inf/kick2/dn_pairs/inputs/card128_$o.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 scalar_field/noise_nmax2=64 scalar_field/noise_mode_file=$R/tracks/E-stoch-inf/usr/inputs/modes_usr_n64.txt scalar_field/dump_dt=10.437508874065651 scalar_field/dump_constraints=false scalar_field/noise_mode_scale=1.0 job/rng_seed=20262000 time/nlim=3 > athena.log 2>&1; echo \"$o rc=$?\" >> \"$NRPIC_RUN_DIR/status.txt\") & done; wait; cat \"$NRPIC_RUN_DIR/status.txt\"; ls -R \"$NRPIC_RUN_DIR\" | head -30"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "3662f9f7f63393e706cfc34347242f6df92207c6",
+    "branch": "track/E-stoch-inf",
+    "dirty": false,
+    "package": [
+      "tracks/E-stoch-inf/kick2/dn_pairs"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "356f8a1dd961d0a695555b73263ae9915941ce67",
+    "worktree": "wt/E-stoch-inf"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/E-stoch-inf/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/E-stoch-inf/kick2/dn_pairs/inputs/card128_on.athinput",
+      "role": "input",
+      "sha256": "4452ce0dcccf8f202c92b189df48c6e2be670ff036288cbcb27360ae80d34967",
+      "bytes": 3422,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/kick2/dn_pairs/inputs/card128_off.athinput",
+      "role": "input",
+      "sha256": "1d17a3127ecc436350821f2a89020f4dd7dfea1dcea0b9c1771018c72c420fbc",
+      "bytes": 3354,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 2,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/E-stoch-inf/E-20261202-133827-3662f9f",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T13:38:27Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 120.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 13.1547,
+    "gpu_hours_reserved": 2.5,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 6,
+    "runs": 627,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
