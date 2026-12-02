@@ -124,3 +124,55 @@ before the run: (Q3a) for F6A1, column 3 against column 5 within 2 per cent at e
 (Q3b) at the five dumps, the per-shell TT power of gt (tensor/check/tt_power.py dump) against the realisation's
 linear per-shell power within 2 per cent for |n|^2 <= 1024. Refuted above 5 per cent before N* + 4. The other
 predictions of entry 2 stand as written.
+
+## entry-5 (2026-12-02 17:50 UTC, lead of E, batch 66): q0150 and q0151 closed and read against entries 1, 2 and 4
+
+**q0150 E-t128-mech** (run E-20261202-114518-fbd2538, job 6077 COMPLETED in 11 min 22 s, 0.19 card-hours; closed, 124
+files, 14.2 GB). Read with mech.py (run E-20261202-173212-4c7b890; the first read E-20261202-173050-1357b6d FAILED on
+a reader defect: the 128^3 decks dump no magnitudes and mech.py required Mmag; fixed, kept on record). Figure
+`fig_mech.png` looked at (its middle and right panel titles still say "32^3", inherited from the verifier's script:
+they are the 128^3 members).
+- P1 HOLDS: five members complete, five dumps each.
+- P2 HOLDS: record ratios M 9.2592 at N = 2.53, H 29.119 at N = 3.67, equal to q0137's to the printed digits.
+- P3 (A10(a), even/odd of dM >= 3 from t = 2.6): HOLDS at t = 2.61 (10.5) and 5.23 (15.1); FAILED at t = 7.83 (2.84)
+  and 10.44 (1.78).
+- P4 (A10(b), dM(1/2)/dM(1) in [0.22, 0.28]): HOLDS at 2.61 (0.2533) and 5.23 (0.2519); FAILED at 7.83 (0.692) and
+  10.44 (1.002).
+- P5 (A10(c), corr(TO, even) > 0.99): HOLDS at 0, 2.61 (1.0000), 5.23 (0.9999); FAILED at 7.83 (0.677), 10.44 (0.0002).
+- P6 (A10(d), rms M(TO)/rms(qh At) < 3e-5): HOLDS at every dump to t = 7.83 (1.1e-5, 5.8e-6, 7.7e-6, 1.7e-5); FAILED at
+  10.44 (9.1e-4).
+- P7 (A6 even part of dR^NR): NOT READ (mech.py does not compute it). Open.
+- What the failures share: at t = 7.83 and 10.44 every dM is 2e-14 to 7e-14 absolute, against a scalar-only M of
+  7.6e-13 and 6.1e-14; the half-amplitude ratio 1.00 at the end means dM no longer scales with the tensor amplitude.
+  [JUDGEMENT, no cause named: no run in which a card rounding floor could have been shown absent; a processor twin of
+  the late dumps would test it.] What A10 shows on the card while the signal is above that level (t <= 5.2): the
+  tensor-squared even part dominates the momentum record and is the tensor-only member's field (corr 0.9999).
+  A10(e) (mesh) not tested. Decision 0065 item 3(e): the mechanism run is judged; T9's anisotropic remainder is not run.
+
+**q0151 E-fs128-r1** (run E-20261202-130524-c0e16eb, job 6081 COMPLETED in 22 min 06 s, 0.37 card-hours; closed, 130
+files, 14.2 GB). Read with `scripts/fs_read.py` (run E-20261202-173412-f536a79, figure `fig_fs_read.png` looked at),
+at equal field width as the knowledge base asks (tracks/kb/lead_b63/TRACK_E_ANSWERS.md item 4 on origin/kb/main).
+- Q1 HOLDS: five members exit 0 at t = 7.1259 (N* + 7.000), five dumps each.
+- Q2 HOLDS: F6A1 <gtTF gtTF> at t = 0 = 3.9908e-10 (predicted 4.0e-10 within 5 per cent).
+- Q3a (entry 4) FAILED: column 3 against column 5 of F6A1 departs by 9 per cent at N* + 0.05 and 45 per cent by
+  N* + 0.5 (refutation above 5 per cent before N* + 4). Q3b (per shell, |n|^2 <= 1024) HOLDS: P(t)/[P(0)
+  |h(t)|^2/|h(0)|^2] within 2 per cent on 854 of 854 shells at N* + 1.78 and 3.54 (max 1.9e-2, 8.1e-3; median 2.4e-4,
+  5.2e-4); after N* + 4 two of 854 shells reach 3.4-3.7 per cent. So the box-level departure of Q3a sits in the
+  shells 32 < |n| <= 63 that Q3b does not test [JUDGEMENT: the window edge at 3/4 k_Nyq, where the stencil's
+  dispersion departs from the lockstep's; not tested by a run].
+- Q4: F6A1000 <|H|/[H]> at t = 0 = 0.192 (in [0.02, 1]) HOLDS, rising to 0.36; the clause "F6A1's is 1e6 times
+  smaller" FAILED: F6A1's is 2.46e-4, 780 times smaller (a floor that does not scale with the tensor amplitude; not named).
+- Q5 (F10 against F6 at the same scale, |n|^2 <= 1024 crossed > 2 e-folds before the end): A = 1 HOLDS (854 of 854
+  within 10 per cent, median 0.9991, max 2.8 per cent); A = 1000 FAILED: 0 of 854 within 10 per cent, median 0.571
+  (F6A1000 holds 1.75 times the linear super-horizon power; F10A1000/F10A1 is linear to the digits). F6A1000 starts
+  with rho_gw/rho_b = 0.23 that the slice's background ignores, and its Hamiltonian residual is 0.19-0.36 of [H]: the
+  excess is not attributed to physics.
+- Q6 (skew of h_+, A = 1000 minus A = 1, same seed, > 1e-4): F6 HOLDS (-0.0320 at the end; h_+ = (h^TT_xx - h^TT_yy)/2
+  in a fixed basis); F10: 2.6e-7 (the kicked members stay linear). Same caveat as Q5: the F6A1000 run violates the
+  Hamiltonian constraint at 20-36 per cent, so its skewness is not a statement about the physics FS report.
+- Equal width (kb): our sigma_+ (the code's, sqrt(<gtTF gtTF>/4)) is 1.0e-5 A at t*, so F6A1000 is FS's A = 435 (their
+  isotropic reading, 2.30e-5 per unit A) to 847 (literal-index reading, 1.18e-5). FS's "A = 1000" is sigma_h 1.2e-2
+  to 2.3e-2: our member is 0.43-0.85 of it in width. E-fs128-r2 (QUEUE_ORDER #3, scale 0.30 x 1000, sigma_h = 2.3e-2)
+  is the member at FS's best reading; it inherits the constraint problem of F6A1000 and is NOT entered until the
+  initial slice includes the tensor energy (a request to core, outbox).
+- Card-hours of the two entries: 0.56.
