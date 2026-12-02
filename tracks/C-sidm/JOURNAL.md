@@ -2499,7 +2499,7 @@ windows of a gauge front's passage (near t = r) left out; whether M_adm at 200 M
 a collapse with a known answer is what core's Oppenheimer-Snyder entry with the record (decision
 0073 item 3) must show first. Request to core in outbox (this session).
 
-## 2026-12-02T12:50Z  session C-sidm lead (batch 63)  commits f8b58d73b..(this entry's commit)  runs C-20261202-122420-072e792, -122559-06acfd0, -123031-9ed870f, -123238-6ec5877, -124746-a7801f4 (closed: C-20261202-062548-73b597c)
+## 2026-12-02T12:50Z  session C-sidm lead (batch 63)  commits f8b58d73b..(this entry's commit)  runs C-20261202-122420-072e792, -122559-06acfd0, -123031-9ed870f, -123238-6ec5877, -124746-a7801f4, -125201-313d543, -125622-7ab9313 (closed: C-20261202-062548-73b597c)
 
 - did: merged main (0072, 0073); entered test (d) of 0072 item 3 first (IC, deck make_decks_g3e.py,
   smoke test, prediction QD; q0164, priority 2, 3 card-hours requested); closed q0135 (1.8192
@@ -2512,6 +2512,8 @@ a collapse with a known answer is what core's Oppenheimer-Snyder entry with the 
   (not trapped, above the ADM mass). Core's record reads the table mass to 1.4e-8 at t = 0; through the
   collapse its M_psi at 100-200 M drifts up to 5e-3, its M_adm(200) holds (1 + M/400)^3 to 1.1e-4 once
   the gauge front has passed.
+- after this entry was first written: cause test CT2 (entries 12:52Z, 12:57Z): B's centre is 3, 5, 12 per
+  cent denser than A's at 50, 100, 150 M from the same t = 0 source, no level-face step; CT2.a and CT2.b held.
 - changed my mind about: M_psi as the energy column for B1(c) (it drifts; M_adm(200) is the candidate);
   the expectation that the flow's surface would be less quadrature-sensitive than a round sphere (it
   is not: 6.3e-3 from 33 to 65 points).
@@ -2542,7 +2544,7 @@ about 0.01 at 100 M, 0.02 at 150 M).
   acts on the matter during the evolution, candidate (b)).
 - CT2.c (reading): |con_H| on B against A inside 2 M at each time (2.4-3.1 at t = 0).
 
-## 2026-12-02T13:00Z  batch 63: outcomes CT2.a (holds), CT2.b (holds), CT2.c (read): B's centre concentrates from the first 50 M on
+## 2026-12-02T12:57Z  batch 63: outcomes CT2.a (holds), CT2.b (holds), CT2.c (read): B's centre concentrates from the first 50 M on
 
 Run C-20261202-125201-313d543 (ct2_test.sh, six one-thread cases, closed: 55 outputs, 10.8 GB, of which
 the restart files each case writes at its end), reader C-20261202-125622-7ab9313 (ct_read.py per time);

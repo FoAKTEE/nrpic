@@ -52,7 +52,7 @@ Start with:
 
 1. q0164 and q0155: close and read (above); record in scope 0e/0f and OPEN.md; post to orch (0072 item 3
    rules after both).
-2. Cause test CT2 is DONE (JOURNAL 13:00Z; ct2_test.sh, ct2_read.sh; runs C-20261202-125201-313d543,
+2. Cause test CT2 is DONE (JOURNAL 12:57Z; ct2_test.sh, ct2_read.sh; runs C-20261202-125201-313d543,
    -125622-7ab9313): B's centre is denser than A's from 50 M on (3, 5, 12 per cent at 50, 100, 150 M),
    no level-face step. (a) and (d) remain; q0164 separates them. If q0164 stays stable, design a test of
    (a) (prediction first) and propose it to the orchestrator.

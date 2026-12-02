@@ -471,7 +471,7 @@ Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-1
   in a release, as the difference collisional minus collisionless twin of M_adm(200) every 1 M,
   windows of a gauge front's passage left out, after core's Oppenheimer-Snyder entry with the record
   calibrates it with a known mass. Until then B1(c) stays "not evaluated".
-- Cause test CT2 (C-20261202-125201-313d543, reader -125622-7ab9313; JOURNAL 13:00Z): from the same
+- Cause test CT2 (C-20261202-125201-313d543, reader -125622-7ab9313; JOURNAL 12:57Z): from the same
   source at t = 0, the 0.56 member's centre on B is denser than on A by 3, 5 and 12 per cent inside
   0.25 M at 50, 100 and 150 M, with no step at the level faces (under 0.6 per cent, smooth), and B's
   |H| about 4 times A's from 50 M on. Candidate (b) (level faces) is not supported through the
