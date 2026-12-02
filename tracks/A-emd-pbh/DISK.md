@@ -1,4 +1,4 @@
-# Disk use of Track A (decisions 0063 item 5, 0064 item 7) - lead of batch 56, 2026-12-01 21:50 PST
+# Disk use of Track A (decisions 0063 item 5, 0064 item 7) - lead of batch 56, 2026-12-01 21:50 PST; updated batch 62
 
 NOTHING has been deleted. This is a list for the orchestrator and the user; a deletion happens only on the user's
 word, by the literal paths of a list (0064 item 7).
@@ -8,6 +8,16 @@ Readings (registered, read-only, at low priority):
   per run): `scratch/A-emd-pbh/A-20261202-054122-c85e779/du_runs.tsv`.
 - A-20261202-054345-d4496b2 (`stage/disk/thin_list.py`): `thin_list.tsv` (one row per candidate file),
   `thin_summary.tsv` (per run), `fig_thin.png` (looked at).
+
+## Update of batch 62 (2026-12-02 ~03:06 PST; reading A-20261202-110558-2e4e2e2, `du_new.tsv`, `du_total.tsv`)
+
+NOTHING deleted. `scratch/A-emd-pbh` holds **981.0 GB** (1004552 MiB, the unit of the batch-56 total; +34.3 GB since
+21:41 PST). Added or grown: NP A-20261202-054520-4963fc5 10.4 GB (ended; superseded by nothing); NM
+A-20261202-055650-2153618 1.6 GB (ended); RR2 A-20261202-062750-f188241 12.9 GB at t = 297 (running chain, q0139; S1L-q took
+33.6 GB to t = 360); DL A-20261202-102910-0e8d04c 0.1 GB (job pending); N64 and NP64 (running, processors) 0.6 and 1.3 GB
+so far (a few GB at the end). No new chain of A is above 0.3 TB. The thinning list of batch 56 (600.6 GB) is unchanged:
+none of the runs above is an ended chain with intermediate restart files. Keep rule added for when RR2 ends: its
+restart files at the first found row or, with none, at the first crossing (t = 340-350) and the last.
 
 ## Totals
 
