@@ -2,9 +2,11 @@
 of the ensemble-mean reference with the draws of the pair's seed, wave vector by wave
 vector: the kicks-off path of python/nrpic/sf_tt2_mean.py against a run of AthenaK.
 
-    python3 f6_read.py <out> --runs DIR
+    python3 f6_read.py <out> --runs DIR [--plus F6P --minus F6M] [--tag f6] [--dumps 2,4,8,12]
 
-Seven wave vectors of |q|^2 <= 4.  Writes f6.json and fig_f6.png.
+Seven wave vectors of |q|^2 <= 4.  Writes <tag>.json and fig_<tag>.png.  With --plus
+UT32P --minus UT32M it reads a pair of ../tt_second_order/tt2_runs.py with the tensor
+sources (three stochastic degrees of freedom per wave vector).
 """
 import argparse
 import glob
@@ -30,13 +32,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--runs", required=True)
+    ap.add_argument("--plus", default="F6P")
+    ap.add_argument("--minus", default="F6M")
+    ap.add_argument("--tag", default="f6")
+    ap.add_argument("--dumps", default=None, help="dump indices (default: all but the first)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    rec = [r for r in json.load(open(os.path.join(a.runs, "runs.json"))) if r["name"] == "F6P"][0]
-    path = os.path.join(a.runs, "F6P", "F6P.athinput")
+    rec = [r for r in json.load(open(os.path.join(a.runs, "runs.json")))
+           if r["name"] == a.plus][0]
+    path = os.path.join(a.runs, a.plus, a.plus + ".athinput")
     mr = tm.from_deck(path, rec["args"], qvec=QVEC, mult=2.0*np.ones(len(QVEC)))
     seed, nn = mr.model["seed"], mr.model["nroot"]
-    dumps = [sorted(glob.glob(os.path.join(a.runs, n, "*.sf.*.dump"))) for n in ("F6P", "F6M")]
+    dumps = [sorted(glob.glob(os.path.join(a.runs, n, "*.sf.*.dump")))
+             for n in (a.plus, a.minus)]
+    if a.dumps is not None:
+        keep = [int(k) for k in a.dumps.split(",")]
+        dumps = [[d[k] for k in keep] for d in dumps]
     proj = t2.Projector(nn, mr.model["nghost"], "stencil")
     idx = np.ravel_multi_index((QVEC % nn).T, (nn, nn, nn))
     draws = mr.draws(seed)
@@ -69,8 +80,9 @@ def main():
               f", odd {row['rms_odd']:.3e}; shell 1: pair {row['pair_shell1']:.3e}, mean "
               f"{row['mean_shell1']:.3e}", flush=True)
     res = dict(deck=path, args=rec["args"], seed=seed, pairs=int(mr.i1.size),
-               aliased=mr.aliased, kicks=mr.kicks, qvec=QVEC.tolist(), rows=rows)
-    with open(os.path.join(a.out, "f6.json"), "w") as fp:
+               aliased=mr.aliased, kicks=mr.kicks, dofs=mr.dofs, qvec=QVEC.tolist(),
+               rows=rows)
+    with open(os.path.join(a.out, a.tag + ".json"), "w") as fp:
         json.dump(res, fp, indent=1)
     import matplotlib
     matplotlib.use("Agg")
@@ -89,9 +101,10 @@ def main():
     ax[1].set_xlabel("$t$")
     ax[1].set_ylabel("rms TT coefficient")
     ax[1].legend(fontsize=7)
-    ax[0].set_title("F6 form, 32 cells, kicks off", fontsize=9)
+    ax[0].set_title(f"{a.plus}/{a.minus}: degrees of freedom {''.join(mr.dofs)}, kicks "
+                    f"{'on' if mr.kicks else 'off'}", fontsize=9)
     fig.tight_layout()
-    fig.savefig(os.path.join(a.out, "fig_f6.png"), dpi=150)
+    fig.savefig(os.path.join(a.out, f"fig_{a.tag}.png"), dpi=150)
 
 
 if __name__ == "__main__":

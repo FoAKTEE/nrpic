@@ -598,3 +598,15 @@ second-order field (its linear operator is a divergence), so no completion of th
 or of the kicks can balance 8 pi <S_x>; what stands against it is the box mean of the
 quadratic geometric terms, of relative order eps1 and not computed here. A correcting
 message goes to both recipients.
+
+## Entry 11 (11:21): both sectors against a run (three degrees of freedom), prediction
+
+Not asked by the specification, but the module claims both sectors and so far only its
+equality with the per-realisation reference shows it (M2, 2e-15). The predecessor's pair
+with the tensor sources exists (run core-20261202-135213-51a76ea: UT32P, UT32M, the
+inflection deck, 32 cells, both scales flipped). Test: the even TT part of that pair at
+seven wave vectors |q|^2 <= 4 against the synthesis from the pair responses of the three
+degrees of freedom (R, +, x) with the seed's draws, at the dumps t = 0.49, 0.98, 1.96,
+2.95. Prediction: d <= 1e-3 at every one (the predecessor's reference: 1.8e-5 to 8.4e-5
+on |n|^2 <= 16); the matter term alone misses by more than 1 (tensor x tensor terms
+carry the field). Refuted by d > 1e-2.
