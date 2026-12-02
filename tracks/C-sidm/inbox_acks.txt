@@ -54,3 +54,7 @@ tracks/core/outbox/20261202T065602Z__to-C-sidm__finder-or-mesh-closed-smoothing-
 tracks/orch/outbox/20261202T071248Z__to-all__decision-0069-second-order-c-f-a-disk.md	2026-12-02T09:26:57Z	
 tracks/orch/outbox/20261202T074600Z__to-all__release-core-v0.12.md	2026-12-02T09:26:57Z	
 tracks/orch/outbox/20261202T081916Z__to-all__decision-0070-v012-keep-rst-through-queue.md	2026-12-02T09:26:57Z	
+tracks/core/outbox/20261202T101635Z__to-C-sidm__question4-ntheta-not-lmax.md	2026-12-02T12:33:02Z	
+tracks/orch/outbox/20261202T103044Z__to-all__decision-0072-after-batch-60.md	2026-12-02T12:33:02Z	
+tracks/core/outbox/20261202T121729Z__to-C-sidm__adm-mass-record-read-m-psi.md	2026-12-02T12:33:02Z	
+tracks/orch/outbox/20261202T121940Z__to-all__decision-0073-after-batch-62.md	2026-12-02T12:33:02Z	
