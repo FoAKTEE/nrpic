@@ -13,7 +13,8 @@ gradient form R_zeta at the dump nearest t* with its curl fraction and its corre
 psi; the separate-universe map from the last dump before t* (ufslice.su_map) and its
 difference from the interpolated dN.  With --linear-check also -R^NR of the dump nearest t*
 (c[chi]/(2<chi>) + (1/4) n n c[gt] + (H_b/Pi_b) c[phi], ladder/scripts/ladder_lib.py) against
-psi, cell by cell.  Writes OUT/<label>.json and OUT/fig_<label>.png (.pdf).
+psi, cell by cell.  Writes OUT/<label>.json, OUT/<label>.npz (per-cell dN, psi, alpha, t_x,
+flags on every slice, for paired.py) and OUT/fig_<label>.png (.pdf).
 """
 import argparse
 import glob
@@ -174,6 +175,18 @@ for ts in [float(x) for x in a.tstar.split(",")]:
     res["slices"][str(ts)] = row
     store[ts] = sl
 json.dump(res, open(os.path.join(a.out, f"{a.label}.json"), "w"), indent=1)
+npz = {}
+for ts in [float(x) for x in a.tstar.split(",")]:
+    sl = store[ts]
+    for key in ("dN", "alpha", "t_x"):
+        npz[f"{key}_{ts:g}"] = sl[key]
+    if "psi" in sl:
+        npz[f"psi_{ts:g}"] = sl["psi"]
+    npz[f"none_{ts:g}"] = sl["none"]
+    npz[f"backward_{ts:g}"] = sl["backward"]
+    if ("rnr", ts) in store:
+        npz[f"rnr_{ts:g}"] = store[("rnr", ts)]
+np.savez_compressed(os.path.join(a.out, f"{a.label}.npz"), **npz)
 
 figstyle.use_style()
 fig = plt.figure(figsize=(8, 3.3))
