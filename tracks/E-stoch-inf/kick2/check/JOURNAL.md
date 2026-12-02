@@ -112,3 +112,39 @@ noise fields) and SOp/SOm (option); 64^3: T64Rp, T64Op, S64Rp/m, S64Op/m (same 1
 - C64 (central claim at 64^3): the even-K ratio of T64Op/T64Rp at t = 0.54, 1.03 within a factor 2 of the
   32^3 ratio of B4; the even-phi change of the S64 pairs at t ~ 0.49, 0.98 within a factor 2 of S2's.
   Refuted if either is outside a factor 3 or below 0.01.
+
+## Entry 4 (2026-12-02 01:45 PST): outcomes of parts (3) and (4) at 32^3
+
+Runs: simulations E-20261202-091559-2fd48c7 (13 members, 1.38 GB), analyses E-20261202-093448-843b0a0 (kscal),
+E-20261202-093449-093d5ad (kopt, figures fig_opt_tensor.png, fig_opt_scalar.png looked at), restart
+E-20261202-094050-a1ba8ae, slice comparison E-20261202-094052-15d9bf8.
+- B0 HELD: TKp (core_kick-order2 athena_cpu, option absent) writes all 26 output files of TRp (release v12
+  athena_cpu) byte for byte, restart files included.
+- B1 HELD: kick part of M at k != 0 with/without the option 0.0038, 0.0014, 0.0090 (t = 0.54, 1.03, 1.52) and
+  0.065 (2.01).
+- B2 HELD: box means with and without the option equal to 8e-6 relative (the box mean is not touched).
+- B3 HELD (near the bound): TT[gt(on) - gt(off)] is 3.7e-4 to 7.8e-4 of the even TT part (predicted < 1e-3);
+  the full difference is 0.8e4 to 1.7e4 times its TT part (longitudinal). Even TT part of the pairs with/without:
+  2.6e-4 to 5.5e-4 relative; odd (first-order) TT part 0.9e-10 to 1.0e-10 relative.
+- B4 HELD: rms(K - <K>) with/without 13.1, 8.0, 8.5, 6.8 at t = 0.54, 1.03, 1.52, 2.01.
+- B5 FAILED as written: odd/even of M with the option 0.019 (0.54), 0.012 (1.03) against <= 1e-2 predicted. The odd
+  part has the same absolute size with and without the option (ratio without 0.0023 of an even part 8 times
+  larger): the denominator shrank, not a new odd part. My criterion was badly posed.
+- B6 HELD and more: 8 MeshBlocks of 16^3 give every dumped field value identical to one MeshBlock (0 difference).
+- B7 HELD: restart from the t = 0 file (TOpR, 12 of 12 files) and from the t = 1.03 file (TOpR1, 6 of 6 files
+  after it) byte-identical to the straight run.
+- B8 HELD: lattice mode equation, kick part with/without 0.0038, 0.0014, 0.0091, 0.065 (same as shells).
+- S1 HELD: scalar pair, even M without mean predicted by my propagator with sources from the dumps: correlation
+  >= 0.99999, ratio 0.9989 to 1.0002, relative error <= 0.0042 at all 24 dumps 0.049 <= t <= 1.18. Control
+  without sources: ratio 0.86 (0.29), 0.31 (0.49), 0.057 (0.98), 0.025 (1.18): fails as it should. Without the
+  Z/Theta coupling: ratio 1.01 to 1.02 (2 per cent, as for the tensor kick).
+- S2 first order HELD: odd phi with/without the option within 1.2e-10. Shell power of odd phi: max relative change
+  5.9e-4 FAILED as written (1e-6): the maximum sits in shells whose window is still closed (power 1e-9 of the
+  open ones, third-order content); measured again over open shells in the final kopt run.
+- S2 second order: even phi changes by 0.041 (t = 0.10), 0.121 (0.49), 0.465 (0.88), 0.264 (0.98), 0.089 (1.18);
+  even K by factors 1.5 to 6.7, even chi by 3.3 to 12.7. Inside the predicted 0.04 to 0.5 at t ~ 1.
+- S2' the option pair's even M without its mean equals the source-free propagation of the slice residual:
+  correlation 0.9981 to 1.0000, ratio 0.998 to 1.0001 (12 dumps to t = 1.18); with the mean included the
+  correlation falls to 0.46 at 1.18 because the box mean stays.
+
+Prediction for C64 stands as written in entry 3 (runs not yet started: cores of Track E all busy until 01:45).
