@@ -648,5 +648,8 @@ the chain that ended (q0132) and of its own scripts, from their outputs.
 - Disk: C-20261202-094102-2339b69 and -094114-cdcc86a (fig_disk.png read).
 - Offline readings OF56B and AD56B of q0132 at 370 M: C-20261202-094001-9a8f1af (see JOURNAL for the
   outcome).
+- Test CT (C-20261202-095208-d06a14f): the lead's own first reading binned at half of A's cell and
+  showed a spurious 2-4 per cent ratio; caught in its figure, redone with aligned bins
+  (-100050-d832c84). The first start of CT ran above the load limit for 13 s and was stopped.
 What the track does: F1 on B goes to the orchestrator with the bracket per mesh (outbox
-20261202T094238Z); step 2 waits (scope 0e); the cause tests (a)+(b) run on processors next.
+20261202T094238Z); step 2 waits (scope 0e); the cause tests continue through the evolution.

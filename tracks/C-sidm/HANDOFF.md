@@ -42,18 +42,22 @@ Start with:
 - `scope/SCOPE_G3.md` section 0e, `stage/G3/OPEN.md`, `stage/REVIEW-wave3.md` section 24, `DISK.md`,
   `RISKS.md` 36-38, outbox 20261202T094238Z (to orch: two requests).
 - Scripts: `longruns/scripts/make_decks_g3d.py` (--only-b52), `continue_chain.sh` and `seq/qitem.sh`
-  (retention passed on), `wrapper_drytest.sh`, `of56b.sh`.
+  (retention passed on), `wrapper_drytest.sh`, `of56b.sh`, `of56b_read.py`, `ct_test.sh`, `ct_read.py`.
 - Runs: dry test C-20261202-092457-ef73e7d; reader C-20261202-093943-a7d61a7; offline 370 M
   C-20261202-094001-9a8f1af with reader -094940-d68edb1 (OF56B refuted as worded: reason 6 at lmax 32;
   AD56B held: ADM 1.0009-1.0010 on B); disk C-20261202-094102-2339b69, -094114-cdcc86a; close of q0132
-  (C-20261201-175551-8a611f0, `nrpic-run finish`, started 09:20Z).
+  (C-20261201-175551-8a611f0, `nrpic-run finish`, started 09:20Z); test CT C-20261202-095208-d06a14f
+  (reader -100050-d832c84; the first start -095135-1ff302f was stopped: load above 110).
 
 ## Next, in order
 
 1. q0155 and q0135: close and read (above); record B's bracket and seed 3 in scope 0e and OPEN.md.
-2. Processor cause tests (a)+(b) (no card): continue the 0.56 deck on A and on B for one cycle from
-   t = 0 with a mesh dump of the deposited density and the constraints; compare the central rho_0 with
-   the table's n_c and look for steps at the level faces (1.95 M on B, 3.9 M on A). Prediction first.
+2. Test CT at t = 0 is done (JOURNAL 10:01Z): the deposited source is the same on A and B to 1 per
+   cent, no face step, |H| on B about sqrt(8) times A's (noise per cell). Next on processors: the same
+   one-cycle dumps (`longruns/scripts/ct_test.sh` pattern, `ct_read.py` with bins of A's cell) from
+   A's and B's restart files at 50, 100, 150 M (before B's collapse at 259 M): does the central E or
+   the lapse depart between the meshes, and when? Prediction first; two cores when the load is above
+   110 (check `uptime` BEFORE starting).
 3. The orchestrator's ruling on requests A (what G3 delivers with disjoint brackets) and B (test (d)).
 4. G2 leftovers: bracket-leg constraint histories figure; schem_ladder labels; OPEN.md 'runs'.
 
