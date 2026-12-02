@@ -140,3 +140,19 @@ Run S:
   review's Omega of the h_ij convention gives (L213 footnote names that convention difference)
   [JUDGEMENT; the derivation in Atal et al. is not in the corpus, TO VERIFY there]. The SURVEY
   sentence "(2/3)^4 = 0.198 would account for the IR ratio" is withdrawn.
+
+## Entry 3 (2026-12-02 09:35 UTC): claims, deliverables, close
+
+- Run C kb-20261202-092511-c4fd35c wrote claims 990-1006: 13 fulltext (each verified, all locator
+  rows resolved, including 2512.15704 and 2006.03450 fetched today) and 4 judgement (runs G, S);
+  "others_unchanged": true. A dry run to scratch/kb/tmp/gauge_claims_dry first.
+- Deliverables: GAUGE.md (verdict: (9.1) is right), TRACK_E.md, FORMULATIONS.md, README.md.
+- Predictions: P1-P3 held (run G); P4 (MMB) not tested - Matarrese-Mollerach-Bruni not read, the
+  general rule was checked against De Luca et al. instead; P5 held (1804.08577 L126-128); P6 held in
+  part: the sources do not split - they agree that the synchronous late-time spectrum equals the
+  Newtonian one only after the E terms are dropped or the residual gauge is fixed inside the
+  horizon (Domenech-Sasaki, Lu et al.), and Inomata-Terada/De Luca dropped them; P7 held (nothing
+  for inflation in the corpus); P8 held (sharp window, sigma = 0.1, N_L = 64; the box and range
+  derived); P9 refuted (entry 2).
+- Not done: no dump transformed; E terms during inflation not estimated; Tomikawa-Kobayashi and
+  MMB not read; Atal et al. (origin of the factor 4) not in the corpus.

@@ -1,0 +1,18 @@
+claim_id	label	status	loc_rows	loc_resolved	links	locator
+990	fulltext	checked	3	3		1912.00785v3:gw_TT.tex:L78; 1912.00785v3:gw_TT.tex:L191-203; 1912.00785v3:gw_TT.tex:L300
+991	fulltext	checked	1	1		1912.00785v3:gw_TT.tex:L172-181
+992	fulltext	checked	2	2		2012.14016v2:almostgaugeindependentarxiv_revised_2.tex:L247-250; 2012.14016v2:almostgaugeindependentarxiv_revised_2.tex:L456-472
+993	fulltext	checked	3	3		2012.14016v2:almostgaugeindependentarxiv_revised_2.tex:L202-210; 2012.14016v2:almostgaugeindependentarxiv_revised_2.tex:L254-262; 2012.14016v2:almostgaugeindependentarxiv_revised_2.tex:L360-362
+994	fulltext	checked	3	3		2512.15704v3:main.tex:L109; 2512.15704v3:main.tex:L236-248; 2512.15704v3:main.tex:L291-294
+995	fulltext	checked	2	2		2006.03450v2:gauge_inv.tex:L112-115; 2006.03450v2:gauge_inv.tex:L611-642
+996	fulltext	checked	4	4		1911.09689v3:Draft-v3.tex:L1501-1506; 1911.09689v3:Draft-v3.tex:L1533; 1911.09689v3:Draft-v3.tex:L1737-1797; 1911.09689v3:Draft-v3.tex:L842-844
+997	fulltext	checked	1	1		1804.08577v2:2ndOrderGW_rev.tex:L126-128
+998	fulltext	checked	7	7		2405.10692v2:draft_JCAP.tex:L300; 2405.10692v2:draft_JCAP.tex:L310-311; 2405.10692v2:draft_JCAP.tex:L370; 2405.10692v2:draft_JCAP.tex:L445-451; 2405.10692v2:draft_JCAP.tex:L518; 2405.10692v2:draft_JCAP.tex:L538-547; 2405.10692v2:draft_JCAP.tex:L746
+999	fulltext	checked	5	5		2109.01398v2:template_review.tex:L527; 2109.01398v2:template_review.tex:L679-688; 2109.01398v2:template_review.tex:L739; 2109.01398v2:template_review.tex:L999; 2109.01398v2:template_review.tex:L1011-1028
+1000	fulltext	checked	2	2		2606.07467v2:draft.tex:L1201-1209; 2606.07467v2:draft.tex:L1216-1223
+1001	fulltext	checked	3	3		2003.04327v2:scalar_tensor_letter.tex:L90; 2003.04327v2:scalar_tensor_letter.tex:L120-124; 2003.04327v2:scalar_tensor_letter.tex:L221-226
+1002	fulltext	checked	1	1		2401.08530v2:Stochastic_Inflation.tex:L895-896
+1003	judgement	unlocated	0	0		
+1004	judgement	unlocated	0	0		
+1005	judgement	unlocated	0	0		
+1006	judgement	unlocated	0	0		
