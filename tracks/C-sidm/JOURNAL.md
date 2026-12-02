@@ -2609,3 +2609,47 @@ History columns seen: int_E and int_E_filtered at t = 0 (1.130118, 1.130278: the
   after collapse, with the matter inside the innermost level (no face in the matter), |delta_f| falls
   below 5e-5 [JUDGEMENT, 50 per cent]. Refuted: |delta_f| above 1e-3 at any time (then the filter's
   loss exceeds every bound of section 7 that it enters, and B1(c) needs it subtracted first).
+
+## 2026-12-02T23:24Z  batch 71: outcomes QD (REFUTED), QD.2 (holds), CD (CD.1 and CD.3 hold, CD.2 half), FL (refuted as worded at the collapse)
+
+q0164 = run C-20261202-165348-9a5f815 (G3A-56-N8): chain DONE at 600 M in two jobs, 6094 (50:04) and 6103
+(33:56), 1.40 card-hours (predicted 1.2-2.5). Its close (`nrpic-run finish`) was still hashing at
+23:20Z, slowed by two closes of Track B on the same disk; the readers below read its history and
+status files, which the chain had finished writing at 22:08Z (deviation from "close first", noted).
+Reader g3a_read.py: run C-20261202-232055-43ff178 (fig_g3a.png looked at: the N/8 member's lapse falls
+through the marker 19.7 M after B's and 54 M after 0.60 seed 1 on A; its central-lapse block means
+follow the full-particle members on A to about 110 M and then fall away beside B's; its in-run horizon
+rises to 1.000 and stays flat). Reader cd_read.py: runs C-20261202-232108-484b281 (first),
+-232153-c8e80ab (with the filter extremes to t_c - 10 M), -232218-234ac53 (figure with the filter panel
+to t_c + 5 M; fig_cd.png looked at; the numbers of the three are the same).
+- QD REFUTED (H1): the 0.56 member on mesh A with N = 125000 collapses. Finder status columns 3 and 4:
+  found = 1, reason 0 at every search from t_H = 288.0 M to 598 M (156 in a row, none lost); the 144
+  earlier searches "mean radius negative", no candidate surface before t_H. Lapse marker t_c = 278.61 M
+  (alpha_min = 0.3), t_H - t_c = 9.39 M. Central-lapse 20 M block means fall monotonically from -0.002
+  to -0.106 (block at 250 M), never turned back. In-run area mass (ntheta 33, lmax 32): 0.694 at t_H,
+  0.9861 at t_H + 50, 0.99967 at t_H + 100 (388 M), maximum 0.99992 at 406 M, largest relative fall
+  after it 7.5e-4 (at the end; S8 bound 1e-2); residual rms(H) m median 0.047, maximum 0.0498. Rest mass
+  excised 0.9813 at t_H + 50, all at the end. By decision 0072 item 3 as written before the run: the
+  movement of the threshold is a matter of particle number per cell.
+- QD.2 HOLDS: t_c = 278.61 M, later than B's 258.89 M by 19.72 M.
+- CD.1 HOLDS: B/A(seed 1) block means of the central energy density 1.015, 1.020, 1.044, 1.036, 1.053,
+  1.085, 1.104, 1.150 at 10 to 150 M, rising (the cube ratios of CT2 read 1.032, 1.052, 1.134 at 50,
+  100, 150 M); seed 2 of A against seed 1: 0.987 to 1.003 to 150 M, falling to 0.935 at 290 M.
+- CD.2 HALF: N8/A(seed 1) 0.994, 0.986, 1.001, 1.035, 1.029, 0.994, 1.064, 1.093, 1.111, 1.203,
+  1.294, 1.482, 1.998 at 10 to 250 M. At 150 M its excess 0.093 exceeds half of B's (0.075): holds. At
+  100 M (blocks 90, 110) its mean excess 0.011 is below half of B's (0.035): fails. The refutation
+  (within 1 per cent of 1 at 50-150 M) is not met (1.035 at 70 M, 1.093 at 150 M). Reading: the N/8
+  member stays with the full-particle members on A to about 110 M and then follows B's course, about
+  20 M behind it.
+- CD.3 HOLDS: the scatter of single probe samples about their block mean, median before 200 M, is 2.42
+  times A(seed 1)'s on N8 and 2.54 times on B (sqrt(8) = 2.83; seed 2 of A 0.81, 0.60 seed 1 1.13): the
+  N/8 member on A has the noise per central cell of B at N = 1e6, as designed.
+- FL REFUTED as worded, at the collapse: delta_f = int E_filtered / int E - 1 up to t_c - 10 M:
+  |delta_f| at most 1.74e-4 and 1.79e-4 (A seeds 1, 2, no collapse, 0-600 M), 2.34e-4 (B), 2.44e-4
+  (0.60 seed 1 on A), 4.56e-4 (N8; above 3e-4 first at 19 M); it fluctuates about zero with both signs
+  (panel c), it is not a steady loss. Within about 5 M of t_c every collapsing member passes |delta_f| =
+  1e-3 (N8 at 276.75 M, 0.60 s1 at 222.75 M, B at 262.5 M) and reaches -1.8e-3 to -2.1e-3 at t_c;
+  after the collapse, with a few per cent of the particles left outside the excised region, it swings
+  by up to 1 (FL.2 refuted). FL.1 holds before t_c - 10 M (5e-5 < |delta_f| < 1e-3 on every member).
+  No cause is named for the excursion at t_c: the matter is then inside the finest level, away from the
+  level faces at 3.9 and 7.9 M that decision 0075 item 6 names [JUDGEMENT].
