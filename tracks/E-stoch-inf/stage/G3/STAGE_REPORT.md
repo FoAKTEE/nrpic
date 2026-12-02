@@ -1,6 +1,6 @@
 # Stage report: E-stoch-inf G3
 
-Date: 2026-12-02 · branch `track/E-stoch-inf` at `d368bf1be122` · checklist
+Date: 2026-12-02 · branch `track/E-stoch-inf` at `c826460da598` · checklist
 `tracks/E-stoch-inf/stage/G3/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
@@ -8,7 +8,6 @@ Date: 2026-12-02 · branch `track/E-stoch-inf` at `d368bf1be122` · checklist
 **FAIL**. Tag: `stage/E-stoch-inf/G3-fail-20261202` (created and pushed by the orchestrator after review, decision 0003).
 
 - 2 checklist items not PASS or NA: C9 OPEN, C15 OPEN
-- no VERIFIER.md (step 7: verifier subagent; decision 0016 item 1, VERIFIER_REPORT.md accepted too)
 
 ## Package documents (decision 0012)
 
@@ -18,7 +17,7 @@ Date: 2026-12-02 · branch `track/E-stoch-inf` at `d368bf1be122` · checklist
 | `stage/G3/EVIDENCE.md` | present |
 | `stage/G3/OPEN.md` | present |
 | `stage/G3/CHECKLIST.md` | present |
-| `stage/G3/VERIFIER.md` (verifier's report) | MISSING (VERIFIER.md, decision 0016; VERIFIER_REPORT.md accepted too) |
+| `stage/G3/VERIFIER.md` (verifier's report) | present |
 | `stage/G3/REVIEW.md` | none (needed where the lead rechecked helpers) |
 | scoping text | `spec/scope/SCOPE.md` |
 
@@ -90,7 +89,20 @@ Date: 2026-12-02 · branch `track/E-stoch-inf` at `d368bf1be122` · checklist
 
 ## Verifier report
 
-MISSING: the verifier subagent has not reported (`stage/G3/VERIFIER.md`, decision 0016).
+`tracks/E-stoch-inf/stage/G3/VERIFIER.md` present; its first lines:
+
+> # Fresh verifier of G3, Track E: verdict (batch 53, 2026-12-01)
+> 
+> Decisions 0016, 0061 item 6, 0064 item 3. The verifier produced nothing of what it checks and worked from the
+> artefacts: the member dumps and logs, the per-mode lockstep records, the reference sample arrays, the importance-
+> sampling JSON, the note's ledger. Own reader and own map (`vlib.py`), tested on an analytic field before use.
+> Predictions and outcomes in order: `JOURNAL.md` entries 1-6. Every number below carries its run id.
+> 
+> ## 1. Verdict in brief
+> 
+> - The statistic is reproduced from the dumps with an independent reader and an independent map. Zeta of all 288
+>   boxes (256 baseline, 32 level 2) agrees cell by cell with the track's saved zeta to the float32 rounding of the
+>   saved files (max 1.23e-7, rms <= 1.26e-8 in every box; E-20261201-232801-d2ee631). The pairing is right.
 
 ## Null results and failed runs
 
