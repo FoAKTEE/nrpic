@@ -2186,3 +2186,30 @@ slots. The tree model (tree3, exact at t = 0 in BC-0) is evaluated along the MEA
   reaches 2900 (then the deck does not fit with margin and the largest mesh that does is reported).
 - (P60-0c) Cost to 80 M from the measured chain rates: 13-18 card-hours (PHASE_PLAN section 2).
   Refuted outside 10-22.
+
+### Outcome P60-0 (F-20261202-092257-718e8f9; start tree F-20261202-092437-2f2e1f5)
+
+- `athena -m` (core-v0.5 processor build) on bin_m24: **4248 MeshBlocks at t = 0** (1024 on the
+  members' level 10, 180-504 on each of levels 1-9), equal to the tree model (4248).
+- Along the measured m/16 track the m/24 tree holds 3977 on average and 4318 at most over 0-80 M;
+  the sweep reaches 4612. Memory is set by the slots: 2400 slots 58589 MiB, 3000 slots 78787-78789
+  MiB (ten chains; fit 31.8 MiB per slot, card full at about 3110 slots).
+- **The m/24 pair alone does NOT fit one card**: it needs about 4250-4600 slots against at most
+  about 3000. Cost had it fitted: 29-32 card-hours to 80 M (rates of the m/16 and m/12 chains,
+  2181-2324 MeshBlock-cycles/s), not 13-18: PHASE_PLAN section 2 assumed 10-20 per cent more
+  blocks for the extra level; the measured start tree has 2.4 times bin_m12's.
+- P60-0a REFUTED as written (model against segment-end counts within -7.5 to +7.8 per cent on the
+  m/16 chains, bound 3 per cent; at t = 0 exact). P60-0b REFUTED (4248-4612, bound 2900).
+  P60-0c REFUTED (29-32 card-hours, bound 10-22).
+
+### Prediction P60-0e before `stage/review_wave3/b60_mesh_variants.py` (processors, one core)
+
+Which meshes of the pair alone fit one card, with the model's 8 per cent margin (worst of start,
+m/16 track 0-80 M and sweep, times 1.08, at most 3000)? Variants of bin_m12 changing only the root
+cells, the domain, the levels and puncture_radius.
+- (P60-0e1) m/20 (root 80^3, 10 levels, +-128, radius 1.8 m) needs 2600-3400 MeshBlocks at worst
+  [JUDGEMENT, between bin_m16's 2024 and bin_m24's 4612]; it does not fit with the margin.
+- (P60-0e2) The largest member resolution that fits with puncture_radius 1.8 m is between m/16 and
+  m/20. Refuted if m/20 fits.
+- (P60-0e3) m/24 with puncture_radius 1.2 m fits (finest level holds (1.2/1.8)^3 of the volume).
+  Refuted if not. Such a member changes the refined regions and is not a pure resolution step.
