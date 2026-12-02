@@ -2069,3 +2069,39 @@ the relative vector against the NR pair alone at m/16 and m/12.
   variant is closer to m/12's minimum, or if the EIH variants spread by more than the m/12 - m/16
   difference (then 1PN cannot judge between the meshes and the coordinate map from Bowen-York data
   to EIH data dominates).
+
+### Outcome P56-4 (F-20261202-054247-1cf066a; fig_b56_eih_pair.png read)
+
+First separation minimum after 5 M, pair alone from the deck's data (coordinate):
+NR m/16 3.120 M at 73.9 M; NR m/12 3.907 M at 53.1 M; Newton (bare masses, v = p/m) no minimum
+(nearly circular, 4.94-5.27 M); Newton (horizon masses) 4.61 M at 58.8 M; EIH v = p/m (both
+masses) no minimum: the pair unbinds (9.2-11.0 M at 140 M); EIH canonical, bare masses 4.38 M at
+73.5 M; EIH canonical, horizon masses 3.79 M at 70.0 M.
+- P56-4 REFUTED on both clauses: no EIH variant is within 0.4 M of m/16's minimum (the nearest,
+  3.79 M, is 0.12 M from m/12's depth and 3.9 M from m/16's time), and the variants spread from
+  3.79 M to unbound, far more than the m/12 - m/16 difference.
+Reading [JUDGEMENT]: with the pair at 0.22c, the map from Bowen-York data to 1PN data decides the
+orbit; 1PN with the deck's numbers cannot say which mesh is closer to the continuum. Only a finer
+mesh can (PHASE_PLAN option (d)).
+
+### Outcome D56 (F-20261202-053707-be52f71; fig_b56_disk.png read)
+
+scratch/F-hills: 300 entries, 2,534,430 MiB = 2475 GiB (2.42 TiB, 2.66 TB); restart files 2.25
+TiB (93 per cent); intermediate restart files of ended chains 1.90 TiB.
+- D56-1 MET: restart files are 99.4 per cent of A2 (790.9 of 795.8 GiB) and 99.3 per cent of C2
+  (603.4 of 607.9 GiB); other outputs about 5 GiB each.
+- D56-2 MET: thinning A2 and C2 to first, last and named files frees 1355.7 GiB (1.46 TB).
+- D56-3 REFUTED in its first clause: the whole is 2.66 TB (2.42 TiB), above the 1.6-2.4 TB band
+  (P1 164 GiB, B2 149 GiB, A 137 GiB and B 102 GiB of restart files were not in my estimate). Its
+  q0129 clause: 242.6 GiB at 105 M (predicted about 0.27 TB: met); the 140-M size is judged at
+  the end (expected now about 0.29 TiB = 0.32 TB, so the 0.35-0.40 TB band will likely fail).
+Written into tracks/F-hills/DISK.md; nothing deleted.
+
+### PHASE_PLAN (0059 item 3(e)) written: stage/G2/PHASE_PLAN.md
+
+Options with costs: (a) later start 41-50 card-hours at m/16 + m/24; (b) wider pair above 120;
+(c) phase (state) as the control against Newton/EIH continued from each run's measured state at
+t_ref, 0 card-hours; (d) the pair alone at m/24 to 80 M, 13-18 card-hours, the precondition of
+every fate claim. Order chosen: (c) on processors, then (d) as the first card entry after a
+processor smoke test of its deck; no passage before (d)'s outcome. Not entered this session (no
+deck yet; the text is for the orchestrator first).

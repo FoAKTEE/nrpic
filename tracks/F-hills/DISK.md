@@ -1,0 +1,74 @@
+# Disk of F-hills under `scratch/F-hills/` (batch 56, 2026-12-01; decisions 0063 item 5, 0064 item 7)
+
+Nothing is deleted by this owner. This file names what could go, with sizes, for the user's
+decision (decision 0064 item 7: a deletion happens only on the user's word, by the literal paths of
+a list). Sizes: registered reading F-20261202-053707-be52f71 (`stage/review_wave3/b56_disk.py`:
+`ionice -c3 nice -n 19 du -s --block-size=1M` of every entry of `scratch/F-hills/`, run manifests,
+restart files counted per run, the restart files named by a record of this owner found by a scan
+of every text file under `tracks/F-hills/`); table `b56_disk.tsv` and figure `fig_b56_disk.png`
+(looked at) in that run's directory. Units: GiB = 2^30 bytes (the orchestrator's 796 and 608 GB
+are these GiB: du gives 814940 and 622498 MiB). Taken 21:37-21:41 PST, while q0129 still writes.
+
+## Totals
+
+| | entries | size |
+|---|---:|---:|
+| all of `scratch/F-hills/` | 300 | 2475 GiB (2.42 TiB) |
+| restart files (`rst/hills.NNNNN.rst`), all runs | 11 runs | 2304 GiB (2.25 TiB), 93 per cent |
+| of these: intermediate restart files of chains that have ENDED (not first, not last, not named) | 10 runs | **1951 GiB (1.90 TiB)** |
+| restart files of q0129, still running (F-20261201-132855-a0e2e04) | 64 files to 105 M | 242.5 GiB, growing about 4 GB per 1.5 M to 140 M |
+| failed runs (manifest status failed), all wave 1-3 | 30 | 14.7 GiB |
+| `tmp/` | 1 | 3.7 GiB |
+
+## The two largest directories (decision 0064 item 7 asked for these)
+
+| run | what | size | restart files | intermediate (could go) | kept by a thinning |
+|---|---|---:|---|---:|---|
+| F-20261124-210400-902c650 (A2) | passage P1b at m/16, 61.8-200 M; G1 signed (0053) | 795.8 GiB | 157 files, 790.9 GiB, every 1 M | **765.1 GiB** | 00024 (61.8 M, first), 00078 (110 M: finder-grid check of 0057 item 3, F-20261201-124133-a982379), 00105 and 00166 (continuations in place, named in A2's manifest; 00166 also `stage/G1/OPEN.md` l. 22), 00180 (200 M, last; the 200-M finder-grid case still owed, G46-2): 5 files, 25.8 GiB |
+| F-20261126-131751-89eaff8 (C2) | passage P1b at m/12, 20-200 M; G2 (m/12 now not admissible for the pair, JOURNAL batch 56) | 607.9 GiB | 138 files, 603.4 GiB, every 1.5 M | **590.6 GiB** | 00007 (21.5 M, first), 00072 (continuation in place, named in C2's manifest), 00144 (200 M, last; the 200-M finder-grid case still owed): 3 files, 12.8 GiB |
+
+Restart files are 99.4 and 99.3 per cent of the two directories; the rest (trackers, finder files,
+2D slices, history, chain logs) is about 5 GiB each and stays. Thinning both to the files named
+above frees 1355.7 GiB (1.32 TiB).
+
+## The other run directories with restart files (all chains ended unless said)
+
+| run | what | size | intermediate (could go) | kept |
+|---|---|---:|---:|---|
+| F-20261201-132855-a0e2e04 (q0129, B12) | pair alone m/12, 21 -> 140 M, RUNNING | 242.6 GiB | none while it runs; at its end about 0.29 TiB of which all but first, last and any named would be intermediate | - |
+| F-20261119-150017-b45ec5f (P1) | first passage, m/8, 0-280 M; G1 record (its pair merges by resolution) | 164.1 GiB | 154.8 GiB | 00000, 00056 |
+| F-20261126-052133-10f9a5f (B2) | pair alone m/16, 107.85-140 M; the m/16 reference of P56 | 149.2 GiB | 141.9 GiB | 00035, 00073 |
+| F-20261121-203144-b2cf16b (A) | passage P1b m/16, 0-61.8 M; G1 | 137.4 GiB | 122.7 GiB | 00000, 00023 (parent of A2) |
+| F-20261121-203156-03efdd3 (B) | pair alone m/16, 23.3-107.85 M | 102.4 GiB | 94.9 GiB | 00008, 00034 (parent of B2) |
+| F-20261121-203247-961801d (C) | passage P1b m/12, 0-20 M | 37.7 GiB | 26.5 GiB | 00000, 00006 (parent of C2) |
+| F-20261121-130351-04074e1 (R16n) | pair alone m/16, 0-23.3 M; G1 | 30.9 GiB | 23.1 GiB | 00000, 00007 (parent of B) |
+| F-20261121-153707-1eaa5d4 (R12) | pair alone m/12, 0-21 M; G1 | 27.6 GiB | 19.5 GiB | 00000, 00006 (parent of q0129) |
+| F-20261121-130358-6cf186a (R8) | pair alone m/8, 0-21 M; G1 | 16.9 GiB | 11.4 GiB | 00000, 00005 |
+| F-20261115-182223-17ca48a (E8) | one cycle on P1's data, verbose finders; G1 | 8.2 GiB | 0 (two files) | both |
+
+Whether a cited run's full outputs must stay, or only the files its readers use, is for the
+orchestrator and the user (as core's DISK.md says for its own runs); the readers of this owner read
+trackers, finder files and histories, never an intermediate restart file, except the offline finder
+checks, which read the files named above. The restart file a later continuation would need (for
+example C2 or A2 continued past 200 M, or a gauge leg branching at 110 M from A2) is in the kept
+set only where named; a branch at another time would need a file that a thinning removes.
+
+## Superseded entries without restart files (could go after a look)
+
+| run | what | size | why superseded |
+|---|---|---:|---|
+| F-20261115-173547-a02af7d | nr_first E2 (C0): Hamiltonian residual of the q = 4 data at t = 0 | 59.4 GiB | G1 record (signed); the 3D residual fields are large, the numbers are in the G1 ledger; could be reduced to its tables [JUDGEMENT] |
+| F-20261128-183230-662ac2d | F42: finder on A2's restart files, one cycle each | 42.6 GiB | its verdict is in JOURNAL batch 42 and G2 PLAN 4.2; the 3D outputs of the final step are not read (later finder runs write 2D slices only, 6 MB per case) |
+| F-20261115-173601-2fae2dc | nr_first E3, failed (single Bowen-York puncture at m/8) | 12.6 GiB | failed; repeated in wave 1 (E3 runs that completed) |
+| F-20261115-173112-a9e18a3, -173930-deef41a, -173106-57c4b4c, -173543-29e87e8 | wave-1 E1, E2, E5 runs stopped or failed | 7.9 GiB together | stopped or failed; the completed runs of the same items are the record |
+| the other 26 failed runs | readers and scripts of waves 1-3 | under 0.1 GiB together | failed; nothing large |
+
+## Requests
+
+- To the orchestrator (outbox `b56-disk-thinning-list`): the thinning of the ten ended chains to
+  their first, last and named restart files would free 1.90 TiB; A2 and C2 alone 1.32 TiB. The
+  literal path list is `b56_disk.tsv` (columns first, last, named) of run
+  F-20261202-053707-be52f71; nothing is deleted before the user's word.
+- New card runs of this owner write restart files every 5 M or more and keep the 1.5-M cadence only
+  where a branch time is planned (q0129 writes every 1.5 M, about 4 GB each, as entered on
+  2026-12-01 05:28 PST before decision 0063 item 5).
