@@ -1,4 +1,4 @@
-# Disk of C-sidm under `scratch/C-sidm/` (batch 60, 2026-12-02; decisions 0063 item 5, 0064 item 7, 0069 item 6)
+# Disk of C-sidm under `scratch/C-sidm/` (batch 60, 2026-12-02, with the batch-63 additions; decisions 0063 item 5, 0064 item 7, 0069 item 6)
 
 Nothing is deleted by this track. This file names what is superseded and could go, and what could
 be thinned, with sizes, for the user's decision through the orchestrator. Sizes: registered reading
@@ -23,6 +23,14 @@ Growth since batch 56 (05:44Z): +94 GB, all G3: q0132 (G3M16-56) grew to 105 GB 
 running) holds 52 GB. The 20 largest directories (each a 600-800 M chain at N = 1e6 with a restart
 file every 10 M, about 1.1-1.25 GB each) hold about 1.5 TB; about 95 per cent of each is restart files.
 
+Batch 63 (12:40Z), sizes from the close of each run (`nrpic-run finish`, bytes hashed; no new du
+reading): q0135 G3A-60-s3 (C-20261202-062548-73b597c) ended at 74.0 GB (216 outputs; 63 restart
+files of about 1.1 GB), not the 49 GB estimated while it ran; test (d) G3A-56-N8 (q0164, waiting) will
+write about 67 GB (63 restart files of 1.11 GB mesh plus 9.5 MB particles; no retention: under four
+card-hours, and the cause tests may read its 50-150 M files); this session's processor readings
+(C-20261202-123238-6ec5877) leave one restart file of about 1.1 GB at the end of each of its 12 cases
+(about 13 GB, superseded as soon as the run is read, like the offline runs in B).
+
 ## A. Thinning: intermediate restart files of finished chains (the large item)
 
 Keep, per run, the first and the last restart file and those a gate record or a journal entry names;
@@ -31,7 +39,9 @@ plus G3A-60's 230, 240 and 340 M files of the offline searches, G3M16-60's 270, 
 more, N6b344's 350 M file): **about 1368 GB** freed. Runs not closed at the reading hold another
 158 GB that the same rule would free: G3M16-56 (C-20261201-175551-8a611f0, closed at 10:04Z after the reading; keep
 also cc.00029.rst at 260 M and cc.00040.rst at 370 M, the files of this session's offline reading):
-about 101 GB; G3A-60-s3 (q0135, running): about 49 GB when it ends.
+about 101 GB; G3A-60-s3 (q0135, ended 2026-12-02 11:43Z, closed 12:29Z): about 66 GB, keeping
+cc.00000, cc.00020 (200 M), cc.00023 (220 M), cc.00024 (230 M), cc.00025 (240 M), cc.00027 (260 M),
+cc.00034 (330 M, the offline horizon and the mass record of batch 63) and cc.00062 (600 M).
 
 Caveat for the user [VERIFIED by `stage/G2/GATE_REVIEW.md` and `coord/GATES.md`]: gate G2 was signed
 on "all 9199 outputs (1185 GB) pass their checksums"; after thinning, `nrpic-stage verify` of G2
@@ -77,7 +87,7 @@ they go with the thinning of A if the user wants.
 
 ## C. Must stay
 
-- The running chain G3A-60-s3 (q0135, C-20261202-062548-73b597c) and the queued G3M16-52 (q0155).
+- The queued chains G3M16-52 (q0155) and G3A-56-N8 (q0164, test (d)); G3A-60-s3's files named in A.
 - Every G3 run's last restart file and those named in A (offline searches, ADM mass in shells),
   among them G3M16-56's cc.00029.rst (260 M) and cc.00040.rst (370 M).
 - The G1 box tests and heat runs (reduced snapshots are their evidence; 41 GB).
