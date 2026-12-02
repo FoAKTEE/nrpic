@@ -306,8 +306,12 @@ exp[-pi^2 zeta/(4 mu^2)]. [JUDGEMENT]
   the amplitude time-dependent), and the printed E(I_(1)^2) = h_n^2 (L845) is a misprint for h_n (their sampling rule L853 has variance h_n).
   [the reading as misprints is a JUDGEMENT; Roessler's original table TO VERIFY]
 - Paper B's own scheme integrates the source S_k(t) alpha_k over the step and adds it to every RK4
-  stage (PRD_v2.tex:L489-497, L698-711); AthenaK does the same (frozen alpha_n, mode functions per
-  shell, source held over the stages; athenak/src/scalar_field/scalar_field_noise.cpp header). With a
+  stage (PRD_v2.tex:L489-497, L698-711); AthenaK draws alpha_n once (frozen) and integrates the mode
+  functions per shell; with `noise = mukhanov_sasaki` it evaluates the sources at every stage with the
+  data of that stage's time, and only the `power` model forms the increment once per step and holds it
+  over the stages (athenak/src/scalar_field/scalar_field_noise.cpp L66-68 and L769-794 on main;
+  corrected by the kb lead on 2026-12-02 after Track E's request, outbox 20261201T163506Z item 6;
+  the earlier text said "source held over the stages" for both). With a
   smooth window and once-drawn alpha the forcing is a smooth random function of time, the problem is
   an ODE with random coefficients, and white-noise order theory applies only in the sharp-window
   limit; Tomberg shows Ito and Stratonovich coincide in the full non-Markovian setup
