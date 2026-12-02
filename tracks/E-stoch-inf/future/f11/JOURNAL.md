@@ -362,3 +362,19 @@ Predictions:
   in [1.000, 1.02].
 Refuted: a control-variate mean off R2 beyond the bound, or its sd not at least 2 times below the raw sd at
 N_b = 5, 6 (then the estimator is no better than the raw skewness and the planned sets need the unpaired floor).
+
+## Entry 11 (2026-12-02 02:45 PST): the lattice side of the noise completion at 32^3 (member P32N), predictions
+
+CARDS.md entry F11-N128 asks for the level-2 noise (local coefficients, `noise_level = 2`, `noise_mode_eq =
+mesh`; coord/INTERFACES/noise_level2.md) on paper A's scenario; its gate is a processor member first. P32N: deck
+pa_s01 (sigma = 0.1), seed 20261202 (the draws of P32b), level 2, otherwise P32b. Read and compared with R3v2 of
+P32b's box (run E-20261202-094650-749997d), and with P32b's numbers of entry 8.
+Predictions:
+- Exit 0 (Pi stays positive; no guard stop).
+- Against a3tau: corr >= 0.999 at N_b = 4..6; var(dN) within 2 per cent of P32b's at N_b = 4, 5, 6 (the
+  coefficients differ at second order).
+- Skewness of dN differs from P32b's (0.552, 0.296, 0.198 at N_b = 4, 5, 6) by 0.005 to 0.1 in magnitude at
+  N_b = 5, 6; sign not predicted. Below 0.005 at every slice would mean the level-2 coefficients do not reach the
+  one-point skewness of dN here (then F11-N128 is withdrawn); above 0.1 would make the completion term larger
+  than the whole a3 - m1 bracket at N_b = 6 (0.16) halves.
+Refuted: a guard stop, a corr below 0.999, or a variance change above 2 per cent.
