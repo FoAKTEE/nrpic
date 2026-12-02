@@ -1,6 +1,6 @@
 # Stage report: A-emd-pbh G2
 
-Date: 2026-12-02 · branch `track/A-emd-pbh` at `8e99d80cc067` · checklist
+Date: 2026-12-02 · branch `track/A-emd-pbh` at `88e95595826b` · checklist
 `tracks/A-emd-pbh/stage/G2/CHECKLIST.md` (from `nrpic-stage collect`)
 
 ## Verdict
@@ -8,6 +8,7 @@ Date: 2026-12-02 · branch `track/A-emd-pbh` at `8e99d80cc067` · checklist
 **FAIL**. Tag: `stage/A-emd-pbh/G2-fail-20261202` (created and pushed by the orchestrator after review, decision 0003).
 
 - 2 checklist items not PASS or NA: C1 FAIL, C3 FAIL
+- verify ran on 8e99d80; files changed since: tracks/A-emd-pbh/HANDOFF.md, tracks/A-emd-pbh/JOURNAL.md, tracks/A-emd-pbh/RISKS.md, tracks/A-emd-pbh/STATUS.md, tracks/A-emd-pbh/outbox/20261202T055130Z__to-orch__b56-chains-b-disk.md, tracks/A-emd-pbh/periodic_threshold/JOURNAL.md (run verify again)
 - verify reported FAIL: runs
 
 ## Package documents (decision 0012)
@@ -192,4 +193,4 @@ core's messages of 2026-11-20/21, the helpers' journals. "Realized" means a run 
 
 ## Decision requested from the group
 
-NOT PASSED (decision 0047); batch 56: RR1 (i)-(iv) hold on core-v0.10, (b) partly met, (c) not judged (Newtonian lateness shown to be resolution by N2; GR evolution part waits for P2p q0144), (d) not met (0.514), (a) not met
+NOT PASSED (decision 0047); batch 56: RR1 (i)-(iv) hold on core-v0.10, (b) partly met, (c) not judged (Newtonian lateness shown to be resolution by N2; crossing measures to be unified; GR evolution part waits for P2p q0144), (d) not met (0.514), (a) not met

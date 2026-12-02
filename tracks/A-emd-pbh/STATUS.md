@@ -15,7 +15,7 @@ last-result: batch 56 (21:34-~22:10 PST):
              - core's answer applied (OPEN.md): the level cap sits at the root level for every periodic GR member at
                t = 0 (one particle per root cell; P2p eight, still root below 4 rho_m); the Newtonian controls have
                no cap and are as late, so the steps do not carry most of the lateness [JUDGEMENT; NP and NM test it].
-             - NP started on processors (A-20261202-054520-4963fc5); NM predicted (21:45), start in HANDOFF.
+             - NP (A-20261202-054520-4963fc5) and NM (A-20261202-055650-2153618) started, predictions at 21:45.
              - DISK.md: 946.7 GB in 399 run directories; 49 GB of whole directories superseded or failed; 600.6 GB
                of intermediate restart files thinnable by rule; nothing deleted.
 cards:       q0139 RR2, q0140 DL, q0144 P2p: all waiting (three chain entries; 0064 item 6: nothing new until two
