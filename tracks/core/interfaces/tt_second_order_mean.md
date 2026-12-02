@@ -185,7 +185,7 @@ From the worktree root (each line as a registered run, `harness/bin/nrpic-run su
 scouting --gate G2 --purpose ... --cores 1 -- <command>`, the output directory as
 `'$NRPIC_RUN_DIR'`); A = `tracks/core/analysis/tt2_ensemble`:
 
-    python3 A/t_mean_unit.py OUT                                   # 48 checks, 40 s
+    python3 A/t_mean_unit.py OUT                                   # 56 checks, 45 s
     python3 A/ens_runs.py OUT1 --cores 6 --tlim 2.96 --seeds 20261203,20261204 SR32   # members
     python3 A/ens_mean.py OUT2 --member OUT1/s20261203 --name SR32P       # the mean reference, 5 min
     python3 A/ens_read.py OUT3 --mean OUT2 --tag sr32p --deck SR32 --members OUT1/s20261203,OUT1/s20261204
@@ -206,8 +206,9 @@ The run core-20261202-184537-fa6c1a3 (R4) is this call on two backgrounds.
 
 ## 5. What is tested, by run
 
-Unit tests `t_mean_unit.py`, run core-20261202-183430-99120bb, repeated on the final
-module, core-20261202-190456-a3aea35 (48 checks; figure `fig/fig_tt2mean_unit.png`); runs of AthenaK: members core-20261202-181603-e396f23 (26
+Unit tests `t_mean_unit.py`, run core-20261202-183430-99120bb (48 checks), repeated on
+the final module with the refusals M5, core-20261202-192234-f5157f9 (56 checks; figure
+`fig/fig_tt2mean_unit.png`); runs of AthenaK: members core-20261202-181603-e396f23 (26
 members, new seeds) with the predecessor's core-20261202-125400-767e4c2 and
 core-20261202-133553-c6c7361; F6 pair core-20261202-184025-dd3007a and its tenth
 core-20261202-185330-0c06855.
@@ -229,6 +230,8 @@ core-20261202-185330-0c06855.
 | R5 for the shell MEAN (the rows above are the wave vectors (1,0,0), (1,1,0), (1,1,1), (2,0,0)): the hemisphere of shell 1, both windows | the classical emission sum over the three axes, 27.66 (core-20261202-190817-6e12701), within 5 per cent; the three axes over their mean within 0.02 (10) | ratio of the shell means 27.46 (27.48 at t = 1); axes 0.9245, 1.0354, 1.0400 against 0.9241, 1.0356, 1.0402 (core-20261202-191356-f02e7a8, -191358-cb9eadb) | held |
 | F6 against a run: the even TT part of a sign pair of `f6_scalar.athinput` against the synthesis, 7 wave vectors | both members exit 0 with the kicks off; d <= 1e-2 from t = 0.4, refuted above 5e-2 (3) | exit 0; d 1.8e-3 at t = 0.40 rising to 7.3e-2 at t = 2.02 (core-20261202-184807-c66c360) | FAILED from t = 1.6; see the next row |
 | F6 amplitude test: the same pair at `noise_mode_scale` = +-0.1 | if the departure is the fourth order of the run: d <= 1e-3 at every dump; if a defect of the reference: unchanged (6) | d 1.76e-5, 1.1e-4, 3.07e-4, 5.38e-4, 7.31e-4: one hundredth of the full amplitude's at every dump (pair core-20261202-185330-0c06855, reading -185754-5a1cbbb) | held: the kicks-off path agrees with AthenaK to 7e-4; the rest is the run's fourth order |
+| Both sectors against a run: the even TT part of the predecessor's pair UT32P/UT32M (core-20261202-135213-51a76ea) against the synthesis from the pair responses of the three degrees of freedom R, +, x, seven wave vectors | d <= 1e-3 at t = 0.49, 0.98, 1.96, 2.95; the matter term alone misses by more than 1 (11) | d 1.6e-5, 1.4e-5, 7.6e-6, 1.0e-5; matter alone 3.2, 2.2, 1.8, 1.7 (core-20261202-191936-12df2ff, 57876 pairs) | held |
+| M5: decks outside section 1 are refused (noise levels 1 and 2, one kick off, two fields, a lapse, `noise_mode_eq = mesh`, a kick set beyond the mesh); the three kicks off accepted | - | 8 of 8 (f5157f9) | held |
 | Lattice symmetry of the mean (the claim of journal entry 1 that tr m_q depends on the orbit alone) | - | WRONG: spread within an orbit 0.5 to 1 per cent (16 cells), seen first in the example | corrected; see the next rows |
 | Its cause: the same 16-cell mean with the real parts of the mode functions alone | spread below 1e-9 if the travelling-wave ensemble is the cause, unchanged if my pair sum is asymmetric (7) | complex 5.9e-3 to 1.0e-2; real 0 to 8.2e-16 (core-20261202-190130-3b6cd43) | held |
 | F6 deck, three axes of shell 1 at t = 1 | differ by more than 5 per cent (7) | 0.926, 1.035, 1.039 of their mean; six face diagonals of shell 2: 0.967 to 1.043 | held |
@@ -236,7 +239,8 @@ core-20261202-185330-0c06855.
 
 Figures (all looked at): `fig_tt2mean_unit.png`, `fig_r2_sr32p.png`, `fig_r2_us32p.png`,
 `fig_r4.png`, `fig_gauges.png`, `fig_cost.png`, `fig_f6.png`, `fig_f6_tenth.png`,
-`fig_aniso.png`, `fig_momentum.png` (axis labels are clipped in some: test figures).
+`fig_aniso.png`, `fig_momentum.png`, `fig_ut32.png` (axis labels are clipped in some:
+test figures).
 
 ## 6. Sizes in the kick decks
 
@@ -406,9 +410,10 @@ whole cost of the F6 form at 64 cells).
   and Pi equations (journal entry 1, 1.8). Delivered instead: the symbol factor and the
   response to a supplied u2. Measured with the u2 of the eight pairs: at most 2.7e-6
   (slow roll) and 1.4e-5 (inflection) of X in rms per shell on |n|^2 <= 16.
-- Both sectors against RUNS: the synthesis equals the per-realisation reference to 2e-15
-  with the tensor sources (M2), and that reference was tested against one pair by the
-  predecessor (TSO T9); no ensemble of seeds with tensors was run here.
+- Both sectors against an ENSEMBLE of runs: the three-degree-of-freedom pair sum equals
+  the per-realisation reference to 2e-15 (M2) and the even TT part of one pair of runs
+  to 1.6e-5 (section 5); no set of seeds with the tensor sources was run, so the mean
+  and the variance with tensors are tested by random draws only (M4 is scalar).
 - The flat-gauge map against a run: (F.1) is tested against the literal rule (E.8), an
   exact time shift and a mesh evaluation, not against dumps mapped to the flat gauge
   (no reader of dumps for it: `sf_tt2.poisson_terms` has the Poisson map only).

@@ -621,4 +621,20 @@ times the scalar sector's 1.13e-25 on the slow-roll deck and about six times the
 of the inflection deck's own scalar sector (79358bb).
 Unit tests: seven refusals and one acceptance added (M5: noise levels 1 and 2, a mixed
 kick, two fields, a lapse, the mesh mode equation, a kick set beyond the mesh; the three
-kicks off accepted); rerun on the final module: see the next commit.
+kicks off accepted); rerun on the final module: run core-20261202-192234-f5157f9, 56
+checks, none of the judged ones failed.
+
+## Entry 12 (11:24): state at the end of the session, for a reader with no memory
+
+Branch `core/tt2-ensemble` (worktree `wt/core-s4`), pushed. Everything of entry 9
+("DELIVERED", "OPEN") stands, with these additions since: R5 for the shell mean (entry
+10: 27.5; classical emission sum 27.7), both sectors against one pair of runs (entry 11:
+1.6e-5), refusal checks in the unit tests, two correcting messages to E-stoch-inf and
+orch (the R5 number; the momentum-constraint sentence). Messages posted:
+`tracks/core/outbox/20261202T190728Z__to-E-stoch-inf__tt2-ensemble-mean-reference.md`,
+`...__to-orch__tt2-ensemble-closed-three-findings.md`, and the two
+`...tt2-ensemble-two-corrections.md`. Published: `scratch/core/exe/core_tt2-ensemble/`.
+No run is left running; no card entry; nothing deleted. Disk: `tracks/core/DISK-tt2-ensemble.md`.
+Run next (whoever takes the open items): `python3
+tracks/core/analysis/tt2_ensemble/t_mean_unit.py OUT` (56 checks, 45 s), then entry 9's
+list; the first decision is not core's alone: one draw or two per pair +-k (entry 8).
