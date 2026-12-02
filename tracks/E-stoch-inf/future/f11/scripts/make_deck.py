@@ -7,8 +7,9 @@ Scenario: paperA.py (tuned background, code units from N_b = 2, field flipped).
 Box: L = 2 pi/sigma (code units, a H = 1 at t = 0), so that the fundamental mode crosses the
 window centre k = sigma a H at t = 0 (as paper B's decks, B L503-519), and k_max = N k_min/4:
 a box of N cells holds ln(N/4) e-folds of modes, the same rule as A-B4 of PLAN.md section 6.
-Two windows: sigma = 1 (paper B's choice) and sigma = 0.1 (paper A's noise is derived for
-sigma << 1, A L1040-1065); sharpness s = 5 both (B L509-512).
+Windows: sigma = 1 (paper B's choice), sigma = 0.1 (paper A's noise is derived for sigma << 1,
+A L1040-1065) and sigma = 0.5 (the sigma^2 scaling of the gradient part, JOURNAL entry 9); sharpness s = 5
+(B L509-512).
 
 Mode functions at t = 0 [JUDGEMENT]: paper A gives no state before N_b = 0 and its background is
 kinetic-dominated there (eps1 = 2.0), so a Bunch-Davies start deep inside the horizon on its
@@ -174,14 +175,14 @@ info = dict(H_u=CU.H_u, phi0=CU.phi0, pi0=CU.pi0, phic=CU.phic, H0=H0, eps1_0=EP
 tab = os.path.join(OUT, "paperA_table.txt")
 info["table"] = CU.write_table(tab)
 files = {}
-for sig, tag in ((1.0, "s1"), (0.1, "s01")):
+for sig, tag in ((1.0, "s1"), (0.1, "s01"), (0.5, "s05")):
     for nmax2 in (64, 256, 1024):
         fn = os.path.join(OUT, f"modes_pa_{tag}_n{nmax2}.txt")
         files[fn] = write_modes(fn, sig, nmax2)
     L = 2 * np.pi / sig
     # time step about 0.049 (32 cells) for sigma = 1 at cfl 0.25; for sigma = 0.1 the same
     # step (window resolution, F9: lambda = s H dt <= 0.25) needs cfl 0.025
-    cfl = 0.25 if sig == 1.0 else 0.025
+    cfl = {1.0: 0.25, 0.1: 0.025, 0.5: 0.25}[sig]
     deck = DECK.format(sigma=sig, L=L, cfl=cfl, table=tab, modes=os.path.join(OUT, f"modes_pa_{tag}_n64.txt"),
                        phi0=CU.phi0, pi0=CU.pi0)
     with open(os.path.join(OUT, f"pa_{tag}.athinput"), "w") as fp:

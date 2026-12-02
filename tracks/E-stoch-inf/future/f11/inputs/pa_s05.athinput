@@ -1,0 +1,92 @@
+# F11 (Track E, future/f11): paper A's plateau + cubic (arXiv:2401.08530 L842, L847) on the release
+# executable as a table potential, geodesic slicing, the sources of paper B (mukhanov_sasaki, level 0).
+# Written by scripts/make_deck.py; COMPARE.md section 4 says what is compared. Units: G = c = 1, time unit
+# 1/H(N_b = 2), a = 1 at t = 0 (N_b = 2), field flipped (phi_code = -phi_A/sqrt(8 pi)), box 2 pi/sigma.
+# Variants on the command line: mesh and meshblock nx (32, 64), noise_nmax2 (64, 256) with its mode file,
+# noise_mode_scale (linear test), time/cfl_number.
+
+<comment>
+problem   = F11 paper A scenario (plateau + cubic), sigma = 0.5
+
+<job>
+basename  = pa
+rng_seed  = 20261202
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = 0.0
+x1max     = 12.566370614359172
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 32
+x2min     = 0.0
+x2max     = 12.566370614359172
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 32
+x3min     = 0.0
+x3max     = 12.566370614359172
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 6.0
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = table
+table_file       = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f11/inputs/paperA_table.txt
+diss             = 0.0
+hist_dcycle      = 1
+con_dcycle       = 5
+con_signed       = true
+dump_dt          = 0.1
+dump_vars        = phi Pi chi K alpha gxx gxy gxz gyy gyz gzz
+noise            = mukhanov_sasaki
+noise_nmax2      = 64
+noise_sharpness  = 5.0
+noise_sigma      = 0.5
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_pi_sign    = 1.0
+noise_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f11/inputs/modes_pa_s05_n64.txt
+noise_mode_scale = 1.0
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = -1.80696351748014350e+00
+pi0            = 1.73404779941373080e-03
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected
+
+<output1>
+file_type  = rst
+dt         = 3.0

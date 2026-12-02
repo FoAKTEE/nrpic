@@ -276,3 +276,43 @@ paths, dead paths 0-13 of 50 000):
   (sigma = 1) and -0.06, -0.54, -1.01, -0.90 (sigma = 0.1). The multiplier of the noise, which paper A leaves
   undecided (A L814), moves the skewness of dN at N_b = 6 by about 1.4 in the bands of 128 and 256 cells; band and
   window move it by 0.1-0.2. Any F11-b statement of skewness carries this bracket (decision 0069).
+
+Outcome of entry 8 (R3v2 run E-20261202-094650-749997d; paired run E-20261202-094824-87ce5fd, `pair_P32{L,a,b}.json`,
+figures `fig_pair_P32a.png`, `fig_pair_P32b.png`, `fig_P32a.png` looked at; readers E-20261202-094750-846a456 (P32a),
+-094752-7be38d0 (P32b); members E-20261202-094136-cfa6244 (P32a), -094040-14cf5b7 (P32b), both exit 0, no guard
+stop):
+- R3v2_P32L HELD: lattice dN vs the synthesised first-order field of the same draws: corr 1.0000, rel rms 2e-4 to
+  4e-4 at N_b = 3..6. Lattice vs the linearised paper-A system (lin): rel 0.085, 0.127, 0.161, 0.171. As written
+  ("within 0.01 of 0.09, 0.14, 0.19, 0.21") REFUTED at N_b = 5, 6, but only by normalisation: paired.py divides by
+  rms(lin), my numbers were rms(lin - W R)/rms(W R); 0.205/1.204 = 0.170 and 0.192/1.19 = 0.161, as measured.
+  Per cell the lattice minus the linearised paper-A system is the long-wavelength part D_k.
+- P32b (sigma = 0.1, nonlinear) HELD, and much better than the bars: against a3tau corr 1.00000 and rel rms 7e-4,
+  1.0e-3, 1.4e-3, 1.5e-3 at N_b = 3..6; std 0.1566 (lattice) vs 0.1568; skewness 0.552/0.552, 0.296/0.296,
+  0.198/0.198 at N_b = 4, 5, 6. Against paper A's literal clock (a3): rel 2.5-2.8 per cent, skewness 0.613, 0.362,
+  0.257; against multiplier 1 (m1): rel 4.3-6.2 per cent, skewness 0.431, 0.197, 0.095. The full lattice at
+  sigma = 0.1 IS paper A's Langevin system with the proper-time clock of the noise, cell by cell, at amplitudes
+  where dN has std 0.16 and skewness 0.55; the long-wavelength approximation costs 0.15 per cent per cell there.
+- P32a (sigma = 1) HELD: against a3tau corr 0.9997, rel 0.170 at N_b = 6 (the first-order D_k: 0.171 on P32L),
+  var(R3)/var(lattice) = (0.1907/0.1585)^2 = 1.447 (first order 1.45); skewness lattice 0.546, 0.271, 0.193 against
+  a3tau 0.631, 0.319, 0.204 at N_b = 4, 5, 6: differences -0.085, -0.048, -0.011 (bar 0.3). One box, one seed.
+- Censoring HELD: no cell 'none' or 'backward' on any slice of P32a and P32b.
+Reading: in this one box the gradients (sigma = 1) lower the variance of dN by the first-order factor 1/1.45 and
+the skewness by up to 0.085 (at N_b = 4); the clock of the noise moves the skewness by 0.06 and the multiplier by
+0.16 (sigma = 0.1, N_b = 6). Second order: decision 0069 applies (the lattice uses the first-order kick).
+
+## Entry 9 (2026-12-02 02:20 PST): more members on processors, and predictions
+
+Members (release core-v0.12 `athena_cpu`, one core each): P32a2, P32a3 (sigma = 1, seeds 20261203, 20261204);
+P32h (sigma = 0.5, new deck `inputs/pa_s05.athinput`, box 4 pi, cfl 0.25; mode files written by make_deck.py,
+the existing inputs unchanged); P64a, P64b (64^3, nmax2 = 256, as entry 3). Each is read, given its R3v2 and
+compared cell by cell by `scripts/analyse_member.sh` (one registered analysis per member).
+Predictions:
+- All exit 0.
+- P32h (sigma = 0.5) against a3tau: var(R3)/var(lattice) - 1 in [0.07, 0.15] at N_b = 6 (the first-order excess,
+  scaling between sigma^2 and sigma^2.2 from the sigma = 1 and 0.1 values 0.45 and 0.003); |skewness difference|
+  < 0.03 at every N_b.
+- P32a2, P32a3 (sigma = 1): var ratio in [1.40, 1.50] at N_b = 6; skewness difference (lattice - a3tau) at N_b = 4
+  negative in both, between -0.15 and -0.03; at N_b = 6 |difference| < 0.05.
+- P64a: var ratio at N_b = 6 within 0.05 of linear_lw's 1.458 (64^3); skewness difference at N_b = 4 negative.
+  P64b: against a3tau corr >= 0.9999, rel rms <= 3e-3, |skewness difference| < 0.01 at N_b = 4..6.
+Refuted: a guard stop, or any bound above.

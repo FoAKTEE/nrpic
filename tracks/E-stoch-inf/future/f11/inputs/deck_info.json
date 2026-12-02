@@ -19,7 +19,10 @@
   "modes_pa_s1_n1024.txt": 854,
   "modes_pa_s01_n64.txt": 54,
   "modes_pa_s01_n256.txt": 214,
-  "modes_pa_s01_n1024.txt": 854
+  "modes_pa_s01_n1024.txt": 854,
+  "modes_pa_s05_n64.txt": 54,
+  "modes_pa_s05_n256.txt": 214,
+  "modes_pa_s05_n1024.txt": 854
  },
  "landmarks": {
   "t_cross_phic": 1.0450055349942713,
