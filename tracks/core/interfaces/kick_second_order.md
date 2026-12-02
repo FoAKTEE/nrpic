@@ -3,7 +3,7 @@
 Source item kick-order2 of core (batch 56, 2026-12-01; decisions 0064 item 2(d) and 0065
 items 2 and 3). Branch `core/kick-order2`. Reference: `python/nrpic/sf_kick2.py`; scripts
 and inputs: `tracks/core/analysis/kick_order2/`; predictions and outcomes, the failed ones
-included: `tracks/core/JOURNAL-kick-order2.md`, entries 0 to 10. Source of the option of
+included: `tracks/core/JOURNAL-kick-order2.md`, entries 0 to 12. Source of the option of
 section 8: `athenak/src/scalar_field/scalar_field_kick2.cpp` (new) with three one-line
 hooks; executables and READY: `scratch/core/exe/core_kick-order2/`. Every number below
 carries the id of a registered run; figures are in `analysis/kick_order2/fig/` and were
@@ -44,10 +44,13 @@ periodic mesh; it is implemented as `<scalar_field> noise_kick_consistent = true
 when absent: 75 of 75 regression items and the 14 dumps of the measured member keep the
 bytes of release core-v0.11): in every stage a Khat correction from J_H and a
 longitudinal At_ij correction from J_a (section 8). Measured with it (32^3, processors):
-the Hamiltonian residual of the kicks is gone (the even H equals the slice's propagated
-residual within 0.2 per cent); the momentum residual of the kicks at every wave vector
+the Hamiltonian residual of the kicks is gone while the modes |n| <= 4 enter (the even H
+equals the slice's propagated residual within 0.2, 0.01 and 1.3 per cent at t = 0.54,
+1.03, 1.52) and is 2.6 to 4 times the slice's from t = 2 (5 to 19 per cent of the run
+without the option); the momentum residual of the kicks at every wave vector
 but zero falls to 0.1 to 2 per cent while the modes |n| <= 4 enter and to 6 to 15 per
-cent once the modes |n| = 8 are in (the mesh's own remainder); the scalar kicks' residual
+cent once the modes |n| = 8 are in (with the modes |n| <= 4 alone 0.4 to 0.6 per cent stay:
+the remainder belongs to the modes above four per box on 32 cells); the scalar kicks' residual
 falls to the slice's part within 0.2 per cent. The box mean of M_a cannot be cancelled by
 any correction on a torus and stays, 9 per cent of the rms, falling as a^-3. First-order
 fields change by 1e-10, the second-order transverse-traceless field by 1e-4 (rounding),
@@ -403,36 +406,45 @@ athinput` (the inflection deck with both sectors and the option).
 Per stage: about forty first differences per cell for (1.1), nine transforms of the mesh,
 24 work arrays of the mesh size (3.2 GB at 256^3). Measured on one processor core, 32^3
 with dumps: 386 s against 365 s for 135 cycles (members CKP and N0P of run
-core-20261202-063108-8c3774b): 6 per cent. Not timed on a card and not run on a card.
+core-20261202-063108-8c3774b): 6 per cent; both sectors, 26 cycles with 13 dumps: 73.3 s
+against 68.1 s (run core-20261202-065910-c91c748): 8 per cent. Not timed on a card and not
+run on a card.
 
-### 8.4 Tests of the option (processors, 32^3; predictions in the journal, entries 6 to 9)
+### 8.4 Tests of the option (processors, 32^3; predictions in the journal, entries 6 to 12)
 
 Runs: core-20261202-063108-8c3774b (N0P option absent; CKP, CKM tensor only with the
 option, noise_tensor_scale +1, -1; SKP, SKM scalar pair with the option),
 core-20261202-064647-28b2611 (step test), core-20261202-065158-fcc39b6 (report line),
-core-20261202-065503-ed3a6a1 (modes |n| <= 4); regression core-20261202-063803-6da0635.
-Figure `fig_k2_option.png`.
+core-20261202-065503-ed3a6a1 (modes |n| <= 4), core-20261202-065910-c91c748 (example deck
+and its twin); regressions core-20261202-063803-6da0635 and core-20261202-065741-454610c.
+Figures `fig_k2_option.png`, `fig_k2_ckp_nomean_time.png`, `fig_k2_c16_nomean_time.png`,
+`fig_k2_example.png`. Predictions in the journal, entries 6 to 12.
 
 | Test | Prediction | Outcome (run of the analysis) | Verdict |
 |---|---|---|---|
-| Q0 neutral when absent | the dumps of the tensor-only member have the bytes of Track E's U32TO (release executable); regression of 75 items | 14 of 14 dumps identical (core-20261202-064107-ae576a1); REGRESSION PASS, 75 of 75 identical against `core_nrpic_v11/athena_cpu` (core-20261202-063803-6da0635; the source of commit 8c3774b72, before the report line was added: REGRESSION_FINAL) | held |
+| Q0 neutral when absent | the dumps of the tensor-only member have the bytes of Track E's U32TO (release executable); regression of 75 items | 14 of 14 dumps identical (core-20261202-064107-ae576a1); REGRESSION PASS, 75 of 75 identical against `core_nrpic_v11/athena_cpu` (core-20261202-063803-6da0635, the source before the report line was added; the final build, the published `athena_cpu`: REGRESSION PASS, 75 of 75, core-20261202-065741-454610c). The regression items hold no scalar-field deck: the final build without the option on `usr_stochastic_tensor.athinput` (both sectors) writes 42 of 42 output files with the bytes of the release executable (core-20261202-070349-9bf5e47) | held |
 | the code is the reference | the four numbers of the report line at t = 0 within 1e-6 of `sf_kick2.py` | J_H 1.583890691e-10, cK 3.959726726e-11, J_a - (2/3) D_a cK 1.772208534e-11, cA 1.499676520e-11: within 3e-10 (core-20261202-065205-a66d959) | held |
 | Q1 tensor kick's residual gone | M = the slice's residual propagated: correlation >= 0.95, ratio in [0.85, 1.15] at t = 0.54 to 2.01; rms at t = 2.01 below 5e-13 | as written: rms 1.10e-12, 1.14e-12, 1.69e-12, 4.11e-12 (0.12, 0.069, 0.053, 0.086 of the run without), correlation 0.68 to 0.02 (core-20261202-063807-e05edb4). Without the box mean (8.1; reading added after the result, core-20261202-065350-3897a46): 6.341e-13 against 6.332e-13 (correlation 0.9985) and 1.362e-13 against 1.342e-13 (0.985) at t = 0.54, 1.03; 3.0e-13 against 9.5e-14 at t = 1.52; 3.11e-12 against 5.8e-14 at t = 2.01 | failed as written; without the box mean held at t = 0.54, 1.03, failed at 1.52, 2.01 |
-| what is left, by part | (no prediction) | kick part at non-zero wave vectors, without and with the option: transverse 8.40e-12 and 1.07e-14 (t = 0.54), 1.51e-11 and 7.8e-15 (1.03), 2.89e-11 and 6.9e-14 (1.52), 4.28e-11 and 1.08e-12 (2.01); longitudinal 3.82e-12 and 2.6e-14, 6.83e-12 and 1.8e-14, 1.30e-11 and 2.8e-13, 2.16e-11 and 2.92e-12; even H (mean removed) 6.60e-12 without, 1.040e-12 with, 1.038e-12 the slice's reference at t = 0.54 (core-20261202-065301-b45b446) | measured |
+| what is left, by part | (no prediction) | kick part at non-zero wave vectors, without and with the option: transverse 8.40e-12 and 1.07e-14 (t = 0.54), 1.51e-11 and 7.8e-15 (1.03), 2.89e-11 and 6.9e-14 (1.52), 4.28e-11 and 1.08e-12 (2.01); longitudinal 3.82e-12 and 2.6e-14, 6.83e-12 and 1.8e-14, 1.30e-11 and 2.8e-13, 2.16e-11 and 2.92e-12; even H (mean removed) without, with, and the slice's reference: 6.60e-12, 1.040e-12, 1.038e-12 (t = 0.54); 5.68e-12, 4.434e-13, 4.434e-13 (1.03); 7.07e-12, 2.345e-13, 2.316e-13 (1.52); 6.03e-12, 3.10e-13, 1.18e-13 (2.01); 1.31e-12, 2.30e-13, 5.8e-14 (2.50) (core-20261202-065301-b45b446) | measured |
 | step test | remainder at Courant 0.125 over 0.25: 0.5 if first order in the step, 1.0 if not a step effect (guess 1.0) | 1.00 (core-20261202-064810-a260536, -064819-6b5a65e) | not a step effect |
-| C16 modes \|n\| <= 4 with the option | inhomogeneous M = the slice's propagation: correlation >= 0.95, ratio in [0.85, 1.15] at t = 0.54 to 2.01 | C16_OUTCOME | C16_VERDICT |
+| C16 modes \|n\| <= 4 with the option | inhomogeneous M = the slice's propagation: correlation >= 0.95, ratio in [0.85, 1.15] at t = 0.54 to 2.01 | correlation 0.9985, 0.9853, 0.8797, 0.9863 and ratio 0.9986, 0.9858, 0.8799, 0.9858 at t = 0.54, 1.03, 1.52, 2.01 (rms 6.341e-13, 1.362e-13, 1.077e-13, 5.927e-14 against 6.332e-13, 1.342e-13, 9.475e-14, 5.843e-14); what differs from the reference is 0.6 and 0.4 per cent of the run without the option at t = 1.52 and 2.01, against 0.9 and 6.5 per cent with the modes \|n\|^2 <= 64; rounding floor 5e-15 from t = 3.5 (run core-20261202-065503-ed3a6a1, analysis core-20261202-070121-7af6ac3, `fig_k2_c16_nomean_time.png`) | failed as written at one dump of four (t = 1.52, correlation 0.88); the refutation named beforehand (5 per cent of the run without the option) not met: the remainder of the 64-shell run from t = 2 belongs to the modes \|n\| > 4 |
 | Q2 first order unchanged | odd TT coefficients of gt within 1e-8 | 2.7e-11 to 8.1e-11 at 0.54 <= t <= 6.04 (core-20261202-064107-ae576a1) | held |
 | Q3 second-order TT field | even TT part of gt within 1e-3 | 0.9e-4 to 1.9e-4 (same run) | held |
 | Q4 second-order K of a tensor-only run | changes by more than 0.1 | even K (mean removed) 1.28e-13 without, 1.67e-12 with the option at t = 0.54 (change 13 times its size; 6.8 to 8.5 at t = 1.03 to 2.01; 1.1 to 1.3 after); chi/<chi> 4.4e-14 and 4.3e-13 at t = 0.54, 2.9e-13 and 1.24e-12 frozen from t = 4 | held |
 | Q5 scalar kicks | even M of the pair = source-free propagation of its slice residual: correlation >= 0.95, ratio in [0.85, 1.15] at 0.1 <= t <= 1.0 | as written: held to t = 0.59 (correlation 0.962), 0.924 to 0.709 at t = 0.69 to 0.98 (core-20261202-064242-c237907). Without the box mean (reading added after; core-20261202-065409-4fd6d41): ratio 0.9982 to 0.9998, correlation 0.9981 to 1.0000 at all twelve times 0.098 <= t <= 1.178; the box mean is 6.3e-13 to 7.9e-13 | failed as written after t = 0.6; without the box mean held |
 | Q5 odd parts | phi and K of the pair within 1e-8 | phi 0.7e-10 to 1.2e-10; K 0.4e-8 to 1.3e-8 (rounding of K = -3 against an odd part of 1e-8) | phi held; K missed by 1.3 at the first dumps |
 | Q6 second-order phi of the scalar pair | change between 1e-4 and 0.3 at t = 0.98 (estimate eps1) | 0.26 at t = 0.98; 0.041 (t = 0.10), 0.12 (0.49), 0.46 (0.88), 0.089 (1.18); even K changes by a factor 1.5 to 6.7, even chi by 3 to 13 | inside at t = 0.98; the estimate "order eps1" is too low by ten |
+| example deck, both sectors at once (one run, not a pair) | rms M with the option over without: 0.2 to 0.6 at t = 0.5, 0.1 to 0.45 at t = 1.0; phi and gt_xy within 1e-6, K and chi within 1e-3; no stop, fields finite | 0.376 at t = 0.54 (5.47e-12 against 1.457e-11), 0.240 at t = 1.03 (4.96e-12 against 2.065e-11), 0.184 at t = 1.23; phi within 7.2e-8, K and chi within 1.1e-5; gt_xy changes by 2.3e-6 to 3.1e-6 (it holds the longitudinal second-order part the correction feeds; the TT coefficients were not recomputed for this pair); both runs exit 0, fields finite; rms H - <H> of one run changes little (0.78 to 1.02 of the run without, 0.54 at one dump): it is dominated by a part of first order in the amplitude, 3.8e-11 on the slice (run core-20261202-065910-c91c748, `fig_k2_example.png`) | M held; phi, K, chi held; gt_xy failed as written (above 1e-6, below the refuting 1e-4) |
 
 ### 8.5 What it changes in a second-order observable
 
 - Constraint records: the kicks' part of H and of M at non-zero wave vectors falls to a
   per cent or less while the entering modes are resolved (|n| <= 4 on 32 cells), and to
-  the mesh's own remainder later; the slice's part (3.1) and the box mean of M stay.
+  6 to 15 per cent once the modes up to |n| = 8 are in; the slice's part (3.1) and the
+  box mean of M stay. In the record of ONE run with both sectors (not the even part of a
+  pair) M falls to 0.2 to 0.4 of its value without the option and stops at the part of
+  first order in the amplitude, the discretisation error of the first-order fields
+  (5e-12 here); H of one run is dominated by that part and hardly changes.
 - The transverse-traceless field: nothing at second order (Q3, and P4 before it: a run
   whose constraint sector differs by order one has the same even TT part within 1.5e-4,
   the rounding level; run core-20261202-061506-51185a7). The correction is a trace and a
@@ -520,9 +532,10 @@ from P_zeta in the radiation era, late-time average, Omega_GW = (1/24)(k/aH)^2 P
 - The option on a card: `athena_gpu` is built and not run; no card time was named for
   this item. Its kernels are those of the processor build.
 - The option with several MeshBlocks (written for it, run with one only), with
-  `nghost` 2 or 3, with `noise_tensor_mode_eq = lattice`, with both sectors at once
-  (each sector alone is tested), with the scalar kicks of level 1; a restart with the
-  option (it holds no state); a production deck (256^3).
+  `nghost` 2 or 3, with `noise_tensor_mode_eq = lattice`, with `noise_level = 1`; both
+  sectors at once only as the one pair of the example deck (M of single runs; no pair of
+  signs, no reference); a restart with the option (it holds no state); a production deck
+  (256^3).
 - A corrected initial slice (the slice's residual (3.1) stays), and any removal of the
   box mean of M_a.
 - The run with both sectors without the option (U32T): the odd, scalar x tensor part of
@@ -532,8 +545,9 @@ from P_zeta in the radiation era, late-time average, Omega_GW = (1/24)(k/aH)^2 P
 - Theta and Gam^i - Gamtd^i of a run (not in a dump): the reference's values are untested
   directly; they are tested through M and H, which they drive after t = 2.5 (P2c, P3).
 - Lapses other than geodesic, a shift, damp_kappa2, level 2 of the noise, refined meshes.
-- The separation of the mesh's remainder (6 to 16 per cent after t = 2) into the
-  truncation term of section 4 and other mesh effects.
+- The separation of the remainder of the modes |n| > 4 (6 to 16 per cent after t = 2,
+  with and without the option) into the truncation term of section 4, aliasing of the
+  products and other mesh effects; the excess of both option runs at t = 1.52.
 - (9.1) against a source; the transformation as an analysis tool; the second-order TT
   reference of section 9.
 - The effect of the option on Track E's delta N statistics (8.5).
@@ -559,6 +573,12 @@ directory as `'$NRPIC_RUN_DIR'`). A = `tracks/core/analysis/kick_order2`:
     python3 A/k2_left.py <U32TO dir> OUT OUT8 OUT11      # parts of what the option leaves
     python3 A/k2_scalar.py OUT8 OUT12 SKP SKM            # Q5
     K2_EXE=... python3 A/k2_runs.py OUT13 CR1 ; python3 A/k2_report.py OUT13/CR1 OUT14
+    K2_EXE=... python3 A/k2_runs.py OUT15 C16
+    python3 A/k2_tensor.py OUT15/C16 OUT16 --no-kicks --demean --nmax2 16 --tmax 6.1
+    python3 A/k2_example.py OUT17 <athena_cpu of core_kick-order2>    # example deck, twin
+    python3 A/k2_neutral.py OUT17 OUT18                  # option absent against the release
+    python3 tracks/core/analysis/release/regress_v04.py --base <core_nrpic_v11/athena_cpu> \
+        --new <athena_cpu of core_kick-order2> --out OUT19 --cores 3
 
 <U32TO dir> = `/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-211309-cf82fa8/U32TO`.
 Predictions without a dump: `k2_tensor.py none OUT --predict-only --times t1,t2,...
