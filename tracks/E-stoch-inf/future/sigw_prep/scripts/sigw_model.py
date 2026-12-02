@@ -72,12 +72,16 @@ class Background:
         h2 = v_cmb/(3.0 - eps_cmb)
         y0 = [np.log(eps_cmb), 0.5*np.log(h2), PHI_CMB, np.log(v_cmb)]
         kw = dict(method="DOP853", rtol=rtol, atol=atol, dense_output=True, max_step=0.01)
-        self.fwd = solve_ivp(self._rhs, (self.n_cmb, n_max), y0, **kw)
+
+        def end(n, y):          # stop before inflation ends (eps -> 1): only N <~ 8 is ever used
+            return y[0] - np.log(0.5)
+        end.terminal = True
+        self.fwd = solve_ivp(self._rhs, (self.n_cmb, n_max), y0, events=end, **kw)
         self.bwd = solve_ivp(self._rhs, (self.n_cmb, min(n_min, self.n_cmb - 1.0)), y0, **kw)
         for s in (self.fwd, self.bwd):
-            if s.status != 0:
+            if s.status not in (0, 1):
                 raise RuntimeError(s.message)
-        self.n_max, self.n_min = n_max, min(n_min, self.n_cmb - 1.0)
+        self.n_max, self.n_min = float(self.fwd.t[-1]), min(n_min, self.n_cmb - 1.0)
         self.h_in = float(self.H(0.0))
 
     def _y(self, n):

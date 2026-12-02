@@ -22,7 +22,7 @@ import numpy as np
 DECK = """# future/sigw_prep (Track E helper, batch 67, 2026-12-02): {model} of arXiv:2604.03628 (table row P:L398-429) at
 # P_tree^max = 1e-3, Delta N = {dn:.6f}, form {form} ({form_text}), {nn}^3.
 # Written by scripts/make_decks.py from the reconstruction run {run} (results.json). Potential: the exact
-# Hamilton-Jacobi reconstruction from eta_H(N) (JOURNAL entry 1), tanh joins of width 0.5 (2410.23942 L178), anchor
+# Hamilton-Jacobi reconstruction from eta_H(N) (JOURNAL entry 1), tanh joins of width {w:.6f} ({wnote}), anchor
 # of 2410.23942 L260-264 at N_CMB = N_in - {D:.6f}; tabulated as V - V0, v_offset = V0 (decision 0075 item 5).
 # Units: G = c = 1, time 1/H(N*), a = 1 at N* = -2 e-folds before N_in (2410.23942 L480), phi_code = -phi/sqrt(8 pi);
 # k_ref = {kref:.10f} a*H*; box 2 pi/L = 0.22 k_ref (2410.23942 L478); band |n| <= {nmax} (k <= {kmax:.3f} k_ref).
@@ -146,7 +146,8 @@ def main():
                     sigma, sharp, kick = 1.0, 5.0, "true"
                     txt = "stochastic twin: window and kicks at horizon crossing"
                 deck = DECK.format(model=model, dn=r["delta_n"], form=form, form_text=txt, nn=nn, run=a.run,
-                                   D=r["D"], kref=c["kref"], nmax=nmax, kmax=0.22*nmax, L=c["L"],
+                                   D=r["D"], w=r.get("w", 0.5), wnote=r.get("w_note", "2410.23942 L178"),
+                                   kref=c["kref"], nmax=nmax, kmax=0.22*nmax, L=c["L"],
                                    tlim=c["tlim"], ddt=c["tlim"]/4.0,
                                    table=os.path.join(inp, model, f"table_{model}_h.txt"), v0=c["v0"],
                                    con=1 if nn <= 64 else 5, nmax2=mf["nmax2"], sharp=sharp, sigma=sigma, kick=kick,

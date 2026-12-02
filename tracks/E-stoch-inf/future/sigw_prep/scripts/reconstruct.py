@@ -28,6 +28,7 @@ N_STOP = 5.0           # U:L480 "end around N = 5"
 TARGET = 1e-3
 KMIN = 0.22            # U:L478
 D_ANCHOR = 2.0         # entry 2: N_CMB = N* = -2
+ROWS_FIT_W = {"largeNG": True}   # entry 3: join width fitted to the row (not printed for large NG)
 
 
 def shells(nmax2):
@@ -50,7 +51,13 @@ def _bg(name, dn, D, w=0.5, v_cmb=S.V_CMB):
 
 def w_peak(args):
     name, dn, D, w, v_cmb = args
-    return S.peak(_bg(name, dn, D, w, v_cmb))
+    try:
+        bg = _bg(name, dn, D, w, v_cmb)
+        if bg.n_max < S.late_n(bg.model):
+            return (float("nan"), float("nan"))     # inflation ends before the modes freeze (large D)
+        return S.peak(bg)
+    except RuntimeError:
+        return (float("nan"), float("nan"))
 
 
 def w_power(args):
@@ -60,8 +67,8 @@ def w_power(args):
 
 
 def w_modes(args):
-    name, dn, D, kaps, fac = args
-    bg = _bg(name, dn, D)
+    name, dn, D, w, v_cmb, kaps, fac = args
+    bg = _bg(name, dn, D, w, v_cmb)
     out = []
     for kap in kaps:
         r, d = S.ms_mode(bg, kap, [N_STAR])
@@ -69,19 +76,37 @@ def w_modes(args):
     return out
 
 
-def solve_D(name, dn, pool):
+def solve_w(name, dn, pool):
+    """Join width w (all joins) such that the tree-level peak at the row's Delta N equals TARGET with the anchor at
+    N* (D = D_ANCHOR, V_CMB as printed): the large-NG row (entry 3), whose widths are not printed."""
+    from scipy.optimize import brentq
+    grid = [0.02, 0.04, 0.06, 0.09, 0.13, 0.18, 0.25, 0.35, 0.5]
+    pk = list(pool.map(w_peak, [(name, dn, D_ANCHOR, w, S.V_CMB) for w in grid]))
+    f = np.log10(np.array([p[1] for p in pk])/TARGET)
+    rec = dict(grid=grid, log10_pmax_over_target=f.tolist(), kpeak=[p[0] for p in pk])
+    fin = np.isfinite(f)
+    idx = np.nonzero((np.sign(f[:-1]) != np.sign(f[1:])) & fin[:-1] & fin[1:])[0]
+    if idx.size == 0:
+        return None, rec
+    a, b = grid[idx[0]], grid[idx[0] + 1]
+    w = brentq(lambda x: np.log10(w_peak((name, dn, D_ANCHOR, x, S.V_CMB))[1]/TARGET), a, b, xtol=1e-7)
+    return w, rec
+
+
+def solve_D(name, dn, pool, w=0.5):
     """Bisection on D in [0.5, 80] of log10 P_max(D) = log10 TARGET, peaks evaluated in parallel on a bracket grid
     first."""
     grid = [0.5, 1, 2, 3, 5, 8, 12, 20, 30, 45, 60, 80]
-    pk = list(pool.map(w_peak, [(name, dn, float(d), 0.5, S.V_CMB) for d in grid]))
+    pk = list(pool.map(w_peak, [(name, dn, float(d), w, S.V_CMB) for d in grid]))
     f = np.log10(np.array([p[1] for p in pk])/TARGET)
     rec = dict(grid=grid, log10_pmax_over_target=f.tolist(), kpeak=[p[0] for p in pk])
-    idx = np.nonzero(np.sign(f[:-1]) != np.sign(f[1:]))[0]
+    fin = np.isfinite(f)
+    idx = np.nonzero((np.sign(f[:-1]) != np.sign(f[1:])) & fin[:-1] & fin[1:])[0]
     if idx.size == 0:
         return None, rec
     from scipy.optimize import brentq
     a, b = grid[idx[0]], grid[idx[0] + 1]
-    d = brentq(lambda m: np.log10(w_peak((name, dn, m, 0.5, S.V_CMB))[1]/TARGET), a, b, xtol=1e-6)
+    d = brentq(lambda m: np.log10(w_peak((name, dn, m, w, S.V_CMB))[1]/TARGET), a, b, xtol=1e-6)
     return d, rec
 
 
@@ -111,8 +136,15 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     if a.figures_only:
-        res = json.load(open(os.path.join(a.figures_only, "results.json")))
-        figures(res, a.out, src=a.figures_only)
+        res, src = {}, {}
+        for d in a.figures_only.split(","):
+            rr = json.load(open(os.path.join(d, "results.json")))
+            for k, v in rr.items():
+                if k in a.models.split(","):
+                    res[k], src[k] = v, d
+        figures(res, a.out, src=src)
+        with open(os.path.join(a.out, "results_merged.json"), "w") as fp:
+            json.dump(res, fp, indent=1, default=float)
         return
     res = {}
     t0 = time.time()
@@ -121,20 +153,33 @@ def main():
             r = {}
             dn = float(S.delta_n_row(name, TARGET))
             r["delta_n"] = dn
+            # ---- join width: U:L178 for the mild rows; fitted to the row's peak for large NG (entry 3)
+            if ROWS_FIT_W.get(name):
+                w, wrec = solve_w(name, dn, pool)
+                r["solve_w"] = wrec
+                if w is None:
+                    w = 0.5
+                    r["w_note"] = "no width in [0.02, 0.5] gives the row's peak; 0.5 kept"
+                else:
+                    r["w_note"] = "fitted: peak at the row's Delta N(1e-3) = 1e-3 with the anchor at N*, V_CMB printed"
+            else:
+                w = 0.5
+                r["w_note"] = "U:L178"
+            r["w"] = float(w)
             # ---- normalisation (P3)
-            Dfit, rec = solve_D(name, dn, pool)
+            Dfit, rec = solve_D(name, dn, pool, w)
             r["solve_D"] = rec
             r["D_root"] = Dfit
             # entry 2: the anchor of U at the start of U's lattice, N_CMB = N* = -2 (D = 2), V rescaled to the target
             D = D_ANCHOR
-            pk = w_peak((name, dn, D, 0.5, S.V_CMB))
+            pk = w_peak((name, dn, D, w, S.V_CMB))
             v_cmb = S.V_CMB*TARGET/pk[1]
             r["normalisation"] = (f"D = {D_ANCHOR} (anchor of U:L260-264 at N* = -2, the start of U's lattice, "
                                   f"U:L480); V_CMB rescaled by {TARGET/pk[1]:.6f} to put the tree-level peak at "
                                   f"{TARGET:g}")
             r["pmax_unrescaled"] = pk[1]
             r["D"], r["v_cmb"] = float(D), float(v_cmb)
-            bg = _bg(name, dn, D, 0.5, v_cmb)
+            bg = _bg(name, dn, D, w, v_cmb)
             kp, pmax = S.peak(bg)
             r["peak"] = dict(k_over_kref=kp, pmax=pmax)
             print(f"[{time.time()-t0:7.1f}s] {name}: dN = {dn:.4f} D = {D:.5f} peak {pmax:.6e} at {kp:.4f}",
@@ -142,7 +187,7 @@ def main():
             # ---- row check at the other amplitudes (P4)
             amps = [1e-4, 1e-3, 1e-2, 1e-1, 1.0]
             dns = [float(S.delta_n_row(name, p)) for p in amps]
-            pk = list(pool.map(w_peak, [(name, x, D, 0.5, v_cmb) for x in dns]))
+            pk = list(pool.map(w_peak, [(name, x, D, w, v_cmb) for x in dns]))
             pm = np.array([p[1] for p in pk])
             slope = np.polyfit(np.log10(pm[:4]), dns[:4], 1)
             r["row_check"] = dict(amps=amps, delta_n=dns, pmax=pm.tolist(), kpeak=[p[0] for p in pk],
@@ -150,15 +195,15 @@ def main():
                                   fitted_slope_1e4_1e1=float(slope[0]), fitted_intercept=float(slope[1]),
                                   growth_law_slope=float(np.log(10.0)/(2.0*(2.0*S.ROWS[name]["etas"][1] - 3.0))))
             # ---- join width (P7)
-            pw = list(pool.map(w_peak, [(name, dn, D, w, v_cmb) for w in (0.25, 1.0)]))
-            r["join_width"] = dict(w=[0.25, 0.5, 1.0], pmax=[pw[0][1], pmax, pw[1][1]],
+            pw = list(pool.map(w_peak, [(name, dn, D, ww, v_cmb) for ww in (0.5*w, 2.0*w)]))
+            r["join_width"] = dict(w=[0.5*w, w, 2.0*w], pmax=[pw[0][1], pmax, pw[1][1]],
                                    kpeak=[pw[0][0], kp, pw[1][0]])
             # ---- spectrum (P5) and alternative normalisation D = 40
             kap = np.exp(np.linspace(np.log(0.04), np.log(120.0), 140))
-            spec = np.array(list(pool.map(w_power, [(name, dn, D, 0.5, v_cmb, k) for k in kap])))
-            pk40 = w_peak((name, dn, 40.0, 0.5, S.V_CMB))
+            spec = np.array(list(pool.map(w_power, [(name, dn, D, w, v_cmb, k) for k in kap])))
+            pk40 = w_peak((name, dn, 40.0, w, S.V_CMB))
             v40 = S.V_CMB*TARGET/pk40[1]
-            spec40 = np.array(list(pool.map(w_power, [(name, dn, 40.0, 0.5, v40, k) for k in kap])))
+            spec40 = np.array(list(pool.map(w_power, [(name, dn, 40.0, w, v40, k) for k in kap])))
             lk, lp = np.log(kap), np.log(spec)
             slope_k = np.gradient(lp, lk)
             r["spectrum"] = dict(kappa=kap.tolist(), P=spec.tolist(), P_D40=spec40.tolist(), slope=slope_k.tolist(),
@@ -196,7 +241,7 @@ def main():
             for tag, hh in (("h", h), ("h2", h/2), ("2h", 2*h)):
                 p = os.path.join(sub, f"table_{name}_{tag}.txt")
                 hdr = (f"future/sigw_prep: {name} of arXiv:2604.03628 (row P:L398-429), P_tree^max = {TARGET:g}, "
-                       f"Delta N = {dn:.6f}, joins tanh width 0.5 (U:L178)\n"
+                       f"Delta N = {dn:.6f}, joins tanh width {w:.6f} ({r['w_note']})\n"
                        f"anchor U:L260-264 at N_CMB = -{D:.6f}; V_CMB = {v_cmb:.10e}; code units from N* = {N_STAR} "
                        f"(H* = {cu.h_star:.10e} Planck); phi_code = -phi/sqrt(8 pi)")
                 info = S.write_table(p, cu, N_STAR - 0.5, N_STOP + 1.5, hh, header=hdr)
@@ -249,7 +294,7 @@ def main():
                 sh = shells(nmax2)
                 kaps = KMIN*np.sqrt(sh.astype(float))
                 chunks = np.array_split(kaps, max(1, min(len(kaps)//8, 4*a.workers)))
-                res_ = list(pool.map(w_modes, [(name, dn, D, c, fac) for c in chunks]))
+                res_ = list(pool.map(w_modes, [(name, dn, D, w, v_cmb, c, fac) for c in chunks]))
                 rr = np.array([x[0] for c in res_ for x in c])
                 dd = np.array([x[1] for c in res_ for x in c])
                 fn = os.path.join(sub, f"modes_{name}_n{nmax2}.txt")
@@ -275,7 +320,7 @@ def main():
 
 
 def figures(res, out, src=None):
-    src = out if src is None else src
+    src = {k: out for k in res} if src is None else src
     import figstyle as fs
     import matplotlib.pyplot as plt
     fs.use_style()
@@ -314,7 +359,7 @@ def figures(res, out, src=None):
     fig, axs = plt.subplots(2, len(names), figsize=(8, 5.6), squeeze=False)
     fig.subplots_adjust(left=0.1, right=0.98, bottom=0.09, top=0.95, hspace=0.25, wspace=0.3)
     for j, name in enumerate(names):
-        b = np.load(os.path.join(src, name, "background.npz"))
+        b = np.load(os.path.join(src[name], name, "background.npz"))
         ax = axs[0, j]
         ax.plot(b["N"], b["eta_in"], color=fs.PAL["blue"], label=r"input $\eta_H(N)$")
         ax.plot(b["N"], b["eta_h"], color=fs.PAL["red"], ls="--", label="table background")
@@ -349,7 +394,7 @@ def figures(res, out, src=None):
     ax.legend(fontsize=8)
     ax = axs[1]
     for name, c in zip(names, ("red", "blue")):
-        b = np.load(os.path.join(src, name, "background.npz"))
+        b = np.load(os.path.join(src[name], name, "background.npz"))
         ax.plot(b["phi_code"] - b["phi_code"][0], b["v_minus_v0"]/res[name]["code"]["v0"], color=fs.PAL[c],
                 label=name)
     ax.set_xlabel(r"$\phi_{\rm code} - \phi_*$")
