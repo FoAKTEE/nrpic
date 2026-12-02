@@ -316,3 +316,24 @@ Predictions:
 - P64a: var ratio at N_b = 6 within 0.05 of linear_lw's 1.458 (64^3); skewness difference at N_b = 4 negative.
   P64b: against a3tau corr >= 0.9999, rel rms <= 3e-3, |skewness difference| < 0.01 at N_b = 4..6.
 Refuted: a guard stop, or any bound above.
+
+Outcome of entry 4 (run E-20261202-092429-2dc065f, `detect.json`, `fig_detect.png` looked at: its x tick labels
+overlapped; `detect.py --replot` remakes the figure from the json, registered below):
+- Mean variance HELD: Monte Carlo over analytic 1.002, 1.004, 1.006 (sigma = 1; 32, 128, 256 cells) at N_b = 6.
+- Mean skewness HELD: -0.004 +- 0.006, -0.001 +- 0.005, 0.003 +- 0.011 (sigma = 1), -0.005 +- 0.007 (sigma = 0.1,
+  128); none beyond 2 standard errors.
+- Mean excess kurtosis REFUTED as written: -0.053 +- 0.007 (sigma = 1, 32^3; 7.6 standard errors), -0.033
+  (64^3), -0.022 +- 0.007 (128^3), -0.005 (256^3). Not a synthesis bug in my reading, but the bias of the sample
+  kurtosis with an estimated variance, -6/n_eff with n_eff = 2/(sd(var)/var)^2: n_eff = 2/0.141^2 = 100 gives
+  -0.060, 2/0.087^2 = 264 gives -0.023, as measured. Checked against numbers this run produced, so the check could
+  have failed. Consequence: a kurtosis compared between one lattice box and an unpaired reference carries a bias
+  of the same size; paired (same box) both sides carry it.
+- sd(var)/var against linear_lw's analytic one-box value HELD for sigma = 1 (0.141/0.135, 0.087/0.086,
+  0.079/0.075 at 32, 128, 256 cells) and for sigma = 0.1 at 32-128 (0.144/0.137, 0.101/0.106, 0.088/0.086);
+  REFUTED at sigma = 0.1, 256^3: 0.116 against 0.077 (+51 per cent, 24 realisations; cause not established). The
+  planned-set errors below use the analytic variance values where the two differ.
+- One-box sd(skewness) HELD: 0.113 at 32^3 (bar 0.1-0.3), 0.055 (sigma = 1) and 0.030 (sigma = 0.1) at 256^3
+  (bar 0.03-0.1). sd(excess kurtosis) "about twice sd(skewness)" REFUTED: ratio 1.3 (32^3), 1.3 (128^3), 0.8
+  (256^3).
+Unpaired detectability at N_b = 6 (sigma = 1): 16 x 128^3 gives standard errors 2.2 per cent (variance), 0.013
+(skewness), 0.017 (excess kurtosis); 2 x 256^3 gives 5.3 per cent (analytic variance), 0.039, 0.031.

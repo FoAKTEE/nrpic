@@ -11,6 +11,8 @@ the one-point variance, skewness and excess kurtosis of R^> = dN (first order), 
 the planned sets (16 x 128^3, 2 x 256^3) the standard errors follow by 1/sqrt(boxes).  A
 skewness or kurtosis difference between lattice and an unpaired Langevin reference below three
 of these standard errors is not detectable.  Writes OUT/detect.json, OUT/fig_detect.png (.pdf).
+
+    detect.py OUT --replot DETECT_JSON   (only the figure, from the json of an earlier run)
 """
 import json
 import os
@@ -31,6 +33,32 @@ import matplotlib.pyplot as plt  # noqa: E402
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time()
+
+
+def plot(res, out):
+    from matplotlib.ticker import NullFormatter, ScalarFormatter
+    figstyle.use_style()
+    fig = plt.figure(figsize=(8, 3.0))
+    axs = [fig.add_axes([0.08 + 0.32 * i, 0.17, 0.24, 0.72]) for i in range(3)]
+    Ns = (32, 64, 128, 256)
+    for sigma, ls in ((1.0, "-"), (0.1, "--")):
+        for j, (key, lab) in enumerate((("sd_rel_var", "sd(var)/var"), ("sd_skew", "sd(skewness)"),
+                                        ("sd_exkurt", "sd(excess kurtosis)"))):
+            y = [res[f"sigma{sigma:g}_N{N}"]["6.0"][key] for N in Ns]
+            axs[j].loglog(Ns, y, ls + "o", ms=3, color=figstyle.PAL["red"] if sigma == 1.0 else figstyle.PAL["blue"],
+                          label=f"$\\sigma$={sigma:g}")
+            axs[j].set_xlabel("cells per side")
+            axs[j].set_title(lab + r", $N_b=6$, one box", fontsize=9)
+            axs[j].set_xticks(Ns)
+            axs[j].xaxis.set_major_formatter(ScalarFormatter())
+            axs[j].xaxis.set_minor_formatter(NullFormatter())
+    axs[0].legend(fontsize=8)
+    figstyle.save(fig, os.path.join(out, "fig_detect"))
+
+
+if len(sys.argv) > 3 and sys.argv[2] == "--replot":
+    plot(json.load(open(sys.argv[3])), OUT)
+    sys.exit(0)
 CU = P.CodeUnits()
 CU.background(6.0)
 S = 5.0
@@ -129,17 +157,5 @@ res["planned_sets"] = plan
 res["wall_s"] = time.time() - T0
 json.dump(res, open(os.path.join(OUT, "detect.json"), "w"), indent=1)
 
-figstyle.use_style()
-fig = plt.figure(figsize=(8, 3.0))
-axs = [fig.add_axes([0.08 + 0.32 * i, 0.17, 0.24, 0.72]) for i in range(3)]
-for sigma, ls in ((1.0, "-"), (0.1, "--")):
-    Ns = (32, 64, 128, 256)
-    for j, (key, lab) in enumerate((("sd_rel_var", "sd(var)/var"), ("sd_skew", "sd(skewness)"), ("sd_exkurt", "sd(excess kurtosis)"))):
-        y = [res[f"sigma{sigma:g}_N{N}"]["6.0"][key] for N in Ns]
-        axs[j].loglog(Ns, y, ls + "o", ms=3, color=figstyle.PAL["red"] if sigma == 1.0 else figstyle.PAL["blue"],
-                      label=f"$\\sigma$={sigma:g}")
-        axs[j].set_xlabel("cells per side")
-        axs[j].set_title(lab + r", $N_b=6$, one box", fontsize=9)
-axs[0].legend(fontsize=8)
-figstyle.save(fig, os.path.join(OUT, "fig_detect"))
+plot(res, OUT)
 print("wall", res["wall_s"])
