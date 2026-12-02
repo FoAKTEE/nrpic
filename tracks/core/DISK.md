@@ -153,7 +153,7 @@ script that names the files it reads would let the rest go); core does not decid
 
 ## Batch 64 (2026-12-02 ~14:50Z, session core-lead-64)
 
-Registered low-priority reading (ionice -c3 nice du; run , `du_b64.txt` in its output):
+Registered low-priority reading (ionice -c3 nice du; run core-20261202-144801-c9bf07f, `du_b64.txt` in its output):
 this session's run directories are each below 0.3 GB (largest: the two FD-9 runs, 0.29 GB each); the
 no-contraction build `scratch/core/build_b64_nofma` is 1.1 GB and is superseded once NEXT_SOURCE item 16 is
 released (keep it until then: it is the reference build of FD-5). Two directories of other core sessions
