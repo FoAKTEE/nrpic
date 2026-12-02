@@ -337,3 +337,28 @@ overlapped; `detect.py --replot` remakes the figure from the json, registered be
   (256^3).
 Unpaired detectability at N_b = 6 (sigma = 1): 16 x 128^3 gives standard errors 2.2 per cent (variance), 0.013
 (skewness), 0.017 (excess kurtosis); 2 x 256^3 gives 5.3 per cent (analytic variance), 0.039, 0.031.
+
+## Entry 10 (2026-12-02 02:35 PST): the box-to-box scatter of paired and control-variate statistics (seeds_r3.sh)
+
+Observation behind it (numbers of entries 7 and 8, no new run): in the one sigma = 0.1 box (P32b's draws) the
+skewness of R3 minus the skewness of the first-order field W R of the same draws equals R2's ensemble skewness of
+the same equations: a3 0.613 - 0.169 = 0.444 (R2 0.444) at N_b = 4, 0.362 - 0.160 = 0.202 (0.209) at N_b = 5,
+0.257 - 0.160 = 0.097 (0.097) at N_b = 6; m1 0.262, 0.037, -0.065 against R2 0.278, 0.050, -0.063. The
+realisation's Gaussian sample skewness (0.16 here; one-box sd 0.11 at 32^3, entry 4) adds to the nonlinear part.
+If that holds box by box, "skew(dN) - skew(W R)" of one lattice box is an estimator of the ensemble skewness with a
+far smaller sampling floor than the raw skewness, and W R is known exactly for every lattice box (the linear member
+of the same seed, or its synthesis). Test: R3 on 40 boxes (seeds 20261300-20261339), sigma = 1 and 0.1, 32^3
+(`scripts/seeds_r3.sh`, `scripts/seed_stats.py`; json only, about 25 min on one core).
+Predictions:
+- No dead cells.
+- Mean over 40 boxes of skew(a3) - skew(W R) equals R2's ensemble a3 skewness (sigma = 0.1: 0.444, 0.209, 0.097;
+  sigma = 1: 0.616, 0.273, 0.137 at N_b = 4, 5, 6) within 3 standard errors plus 0.03; the same for m1 (R2
+  sigma = 0.1: 0.278, 0.050, -0.063; sigma = 1: 0.358, 0.110, -0.019).
+- sd over boxes of the raw skew(a3): 0.08-0.16 at N_b = 5, 6. sd of skew(a3) - skew(W R): at least 2 times
+  smaller at N_b = 5, 6 (0.01-0.05); at N_b = 4, where the nonlinear part is 0.4-0.6 and scales with the box's
+  own amplitude (one-box sd(var)/var 0.13), 0.03-0.10.
+- Same box a3 - a3tau (the clock of the noise): sigma = 0.1, N_b = 6, mean 0.06 +- 0.02 and sd over boxes < 0.02.
+- var(a3)/var(W R): sigma = 1, N_b = 6, mean in [1.40, 1.50] (first order 1.445) and sd < 0.05; sigma = 0.1 mean
+  in [1.000, 1.02].
+Refuted: a control-variate mean off R2 beyond the bound, or its sd not at least 2 times below the raw sd at
+N_b = 5, 6 (then the estimator is no better than the raw skewness and the planned sets need the unpaired floor).

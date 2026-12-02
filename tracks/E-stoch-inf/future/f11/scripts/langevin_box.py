@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Paper A's Langevin equations driven, at every cell of a box, by that box's own noise (F11).
 
-    langevin_box.py OUT --member DIR --deck DECK --nmax2 Q [--scale S] [--label NAME]
-                    [--reader JSONDIR] [--tstar 1,2,3,4]
+    langevin_box.py OUT --deck DECK --nmesh N --nmax2 Q --modefile F [--scale S] [--seed SEED]
+                    [--label NAME] [--tstar 1,2,3,4] [--tend 4] [--dt 0.005] [--no-npz]
+
+--no-npz writes only OUT/<label>.json (moments; for the seed ensembles of JOURNAL entry 10).
 
 The paired separate-universe reference of COMPARE.md section 5 (reference code outside the
 source tree, decision 0058 F11 "Needs"; no gradients, no constraints but paper A's
@@ -72,6 +74,7 @@ ap.add_argument("--label", default="lgv")
 ap.add_argument("--tend", type=float, default=4.0)
 ap.add_argument("--dt", type=float, default=0.005)
 ap.add_argument("--tstar", default="1,2,3,4")
+ap.add_argument("--no-npz", action="store_true")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 T0 = time.time()
@@ -316,6 +319,9 @@ for ts in tst:
     res["slices"][f"{ts:g}"] = row_
 res["wall_s"] = time.time() - T0
 json.dump(res, open(os.path.join(a.out, f"{a.label}.json"), "w"), indent=1)
+if a.no_npz:
+    print(a.label, "dead", res["dead"], "wall", res["wall_s"], flush=True)
+    sys.exit(0)
 np.savez_compressed(os.path.join(a.out, f"{a.label}.npz"), **npz)
 
 figstyle.use_style()
