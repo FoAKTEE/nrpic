@@ -43,3 +43,10 @@ tracks/kb/outbox/20261128T025856Z__to-F-hills__claims5-cited-claims-read.md	2026
 tracks/core/outbox/20261128T074000Z__to-F-hills__core-v09-released-executable-for-retests.md	2026-11-28T16:15:28Z	
 tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-11-28T16:15:28Z	
 tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md	2026-12-01T12:52:34Z	
+tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md	2026-12-02T05:51:01Z	
+tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-02T05:51:01Z	
+tracks/core/outbox/20261201T132241Z__to-all__finder-angular-grid-defaults-and-recommended-values.md	2026-12-02T05:51:01Z	
+tracks/orch/outbox/20261201T140639Z__to-all__rulings-0059-after-batch-46.md	2026-12-02T05:51:01Z	
+tracks/orch/outbox/20261201T210302Z__to-all__release-core-v0.11.md	2026-12-02T05:51:01Z	
+tracks/orch/outbox/20261201T210544Z__to-all__decision-0063-release-v011-stands-disk.md	2026-12-02T05:51:01Z	
+tracks/orch/outbox/20261201T230133Z__to-all__decision-0064-g2t-cards-disk.md	2026-12-02T05:51:01Z	
