@@ -80,3 +80,37 @@ shells, A3 Q = (1 + c^2)/(1/4 + c^2/16) = 7.69 on the mixed ones, A4 the solved 
   classes axis 4, diagonal 2, face 3, generic 14 shells. One slip of mine in the prediction: the number 7.69 written
   for A3 is wrong arithmetic; the formula (1 + c^2)/(1/4 + c^2/16) gives 5.31 at c = 0.7, which is what the test
   checks. The reader is ready for q0147 (`f1pair.py pair OUT --one SR128S/sr.sf.NNNNN.dump --half SR128Sh/...`).
+
+## entry-4 (2026-12-02 13:05 UTC, lead of E, batch 59): q0147 and q0148 ended; read against entry 1
+
+- q0147 E-f1-amp128: job 6049 COMPLETED (8 min 07 s, 0.14 card-hours), run E-20261202-052337-ff9c6f1 closed (81 files,
+  11.4 GB). (a) HOLDS: four members, five dumps each with gxx..gzz and Axx..Azz (the release names the conformal
+  metric gxx, not gt_xx: the first read, E-20261202-124725-7b191e7, failed on that name; f1pair.py now reads either).
+  (b) NOT READ this session (R^NR shell spectra against q0137's SR128T): open.
+  (c) read with f1pair.py and f1pair_fig.py, run E-20261202-124838-841cc95, `fig_f1pair_q0147.png` looked at.
+  SR: HOLDS. Q = 15.9999, 15.9994, 16.0008, 15.9940 on the four shells |n|^2 <= 4; axis and body-diagonal shells
+  to |n| = 4 all in [15, 17] (6 of 6); every face/generic shell above |n| = 16 has Q in [3, 6] (648 of 648, median
+  4.002): the scalar-only TT power is induced (quadratic) below |n| ~ 10 and the stencil's first-order leak above
+  |n| ~ 13, with the axis and diagonal classes induced to |n| = 32, where the static leak vanishes.
+  USR: FAILED (refuted as written). Only 33 per cent of the class-shells with |n|^2 <= 256 have Q in [15, 17] (31
+  per cent with the classes summed; refutation threshold 50 per cent); median 8.5, range 3.9-19.7. The figure shows
+  the same shape as SR: Q = 16 to |n| ~ 8, a fall to the leak value 4 on face/generic shells from |n| ~ 12, the
+  axis and diagonal classes near 16 with scatter. My judgement that the 1e7 larger scalar power would make the
+  induced part dominate the leak at every resolved shell was wrong: the crossover moved by only ~20 per cent in |n|.
+  No cause is named (the ratio induced/leak per shell was not measured, only Q); what it means for decision 0065
+  item 3(c): the scalar-induced TT power of a 128^3 USR run is separable from the leak only on |n| <~ 8 and on the
+  axis and diagonal classes; the 256^3 member (E-f1-mesh256s/h) is the test of whether the crossover moves with
+  the mesh as a leak should.
+- q0148 E-f3c-seeds128: job 6065 COMPLETED (8 min 51 s, 0.15 card-hours), run E-20261202-081408-4d2e534 closed (129
+  files, 20.2 GB); read with f3c_seeds.py, run E-20261202-124940-fe973d0, `fig_f3c_seeds.png` looked at.
+  Median r_M over injected shells with k < 0.1 aH, four seeds: N = 4.05: 0.76940-0.76956; N = 5.04:
+  0.88317-0.88322; N = 6.03: 1.8267-1.8306. Standard error of the seed mean 4e-5, 1.4e-5 and about 1e-3 of the mean.
+  F3-c as written FAILED: at N = 6 every seed is above 1.2 (refutation bound) although N = 4 and 5 lie in
+  [0.5, 1]. The standard-error clause holds trivially and was not a discriminating clause: r_M per shell is a ratio
+  of two linear responses of the same modes (the linear identity F3-P1), so it does not depend on the seed at this
+  order; the seed scatter measures nothing but the second-order part. Panel (a) shows the cause of the N = 6
+  median: a branch of shells at 0.03 < k/aH < 0.1 with r_M of 1-2.3, rising with k, which the 64^3 one-seed reading
+  did not hold (its super-Hubble set at N = 6 had fewer shells). Not a cause named; the reading for F3 is that the
+  momentum split on super-Hubble shells of a USR run at 128^3 is of order one (0.77-1.83) and seed independent to
+  1e-3. Decision 0069 does not apply here (first-order quantity).
+- Card-hours of the two entries together: 0.29 (requested 0.8).
