@@ -205,18 +205,26 @@ def cmd_make(out):
         du11 = -(pi0[0] * e2 / 2.0) * Rq + f * dRq
         u, du = mine[q]
         my11, mydu11 = u[0, 0] * HS_CODE, du[0, 0] * HS_CODE
+        # a global phase per shell is a convention (the origin of conformal time in exp(-i k tau)): compare the
+        # phase-invariant parts |u|, |du| and du/u as well as the raw complex numbers
         cmp_rows.append(dict(n2=q, rel_u11=abs(my11 / u11 - 1), rel_du11=abs(mydu11 / du11 - 1),
-                             rel_mod_u11=abs(abs(my11) / abs(u11) - 1), offdiag=float(np.max(np.abs([u[0, 1], u[1, 0]])))))
+                             rel_mod_u11=abs(abs(my11) / abs(u11) - 1), rel_mod_du11=abs(abs(mydu11) / abs(du11) - 1),
+                             rel_ratio=abs((mydu11 / my11) / (du11 / u11) - 1),
+                             phase=float(np.angle(my11 / u11)), offdiag=float(np.max(np.abs([u[0, 1], u[1, 0]])))))
         U = np.zeros((2, 2), complex); D = np.zeros((2, 2), complex)
         U[0, 0], D[0, 0] = u11, du11
         U[1, 1], D[1, 1] = u[1, 1] * HS_CODE, du[1, 1] * HS_CODE
         modes[q] = (U, D)
     res["SPQ_check_u11"] = dict(max_rel_u11=max(r["rel_u11"] for r in cmp_rows), max_rel_du11=max(r["rel_du11"] for r in cmp_rows),
                                 max_rel_mod_u11=max(r["rel_mod_u11"] for r in cmp_rows),
+                                max_rel_mod_du11=max(r["rel_mod_du11"] for r in cmp_rows),
+                                max_rel_du_over_u=max(r["rel_ratio"] for r in cmp_rows),
                                 max_offdiag_hbar1=max(r["offdiag"] for r in cmp_rows), rows=cmp_rows, HS_CODE=HS_CODE,
                                 eps1=b["e1"], eps2=e2, H=H)
-    print("SPQ: my BD inflaton modes vs the release's file: max |u/u_rel - 1| = %.2e, |du/du_rel - 1| = %.2e, modulus %.2e"
-          % (res["SPQ_check_u11"]["max_rel_u11"], res["SPQ_check_u11"]["max_rel_du11"], res["SPQ_check_u11"]["max_rel_mod_u11"]), flush=True)
+    ck = res["SPQ_check_u11"]
+    print("SPQ: my BD inflaton modes vs the release's file: max |u/u_rel - 1| = %.2e, |du/du_rel - 1| = %.2e; phase-invariant:"
+          " | |u|/|u_rel| - 1 | = %.2e, | |du|/|du_rel| - 1 | = %.2e, |(du/u)/(du/u)_rel - 1| = %.2e"
+          % (ck["max_rel_u11"], ck["max_rel_du11"], ck["max_rel_mod_u11"], ck["max_rel_mod_du11"], ck["max_rel_du_over_u"]), flush=True)
     mf = os.path.join(out, "SPQ_modes.txt")
     R.write_mode_file(mf, modes, ["case SPQ: paper B quadratic (m = %.17e, phi* = %.17e, Pi* = %.17e) + massless spectator" % (MASS, PHI0, PI0),
                                   "u_11 = (Pi/H) R of ladder/inputs/modes_n64.txt (release format converted, multi_field.md s.4);"
@@ -271,8 +279,10 @@ def cmd_make(out):
     cols = fs.series_colors(3)
     fig, ax = plt.subplots(1, 1, figsize=(4.6, 3.3))
     x = np.sqrt([r["n2"] for r in cmp_rows])
-    ax.semilogy(x, [max(r["rel_u11"], 1e-17) for r in cmp_rows], "o", color=cols[0], ms=3, label=r"$|u_{11}/u_{11}^{\rm rel}-1|$")
-    ax.semilogy(x, [max(r["rel_du11"], 1e-17) for r in cmp_rows], "s", color=cols[1], ms=3, mfc="none", label=r"$|\dot u_{11}/\dot u_{11}^{\rm rel}-1|$")
+    ax.semilogy(x, [max(r["rel_u11"], 1e-17) for r in cmp_rows], "o", color=cols[0], ms=3, label=r"$|u_{11}/u_{11}^{\rm rel}-1|$ (raw: phase convention)")
+    ax.semilogy(x, [max(r["rel_mod_u11"], 1e-17) for r in cmp_rows], "s", color=cols[1], ms=3, mfc="none", label=r"$||u_{11}|/|u_{11}^{\rm rel}|-1|$")
+    ax.semilogy(x, [max(r["rel_mod_du11"], 1e-17) for r in cmp_rows], "^", color=cols[2], ms=3, mfc="none", label=r"$||\dot u_{11}|/|\dot u_{11}^{\rm rel}|-1|$")
+    ax.semilogy(x, [max(r["rel_ratio"], 1e-17) for r in cmp_rows], "x", color="k", ms=3, label=r"$|(\dot u/u)/(\dot u/u)^{\rm rel}-1|$")
     ax.set_xlabel("$|n|$"); ax.set_ylabel("relative difference at $t_*$")
     ax.set_title("SPQ: my Bunch-Davies inflaton modes vs the release's file", fontsize=8)
     ax.legend(fontsize=7, frameon=False)

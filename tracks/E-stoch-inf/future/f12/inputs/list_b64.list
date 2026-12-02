@@ -1,0 +1,4 @@
+# f12 list B64 (JOURNAL entry 2): SPQ at 64^3 (same mode set nmax2 = 64), spectator mode scale +1, -1, 0
+SPQ64p  v12 tracks/E-stoch-inf/future/f12/inputs/SPQ64p.athinput
+SPQ64m  v12 tracks/E-stoch-inf/future/f12/inputs/SPQ64m.athinput
+SPQ64z  v12 tracks/E-stoch-inf/future/f12/inputs/SPQ64z.athinput
