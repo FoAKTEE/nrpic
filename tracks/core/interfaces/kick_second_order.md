@@ -696,7 +696,51 @@ So: every member removes the same residual to four digits, leaves the first orde
 transverse-traceless second order alone, and the members differ in the second-order field
 momentum f, from which the second-order K, chi and phi follow.
 
-DN_TABLE_PLACEHOLDER
+**What the members do to the delta-N statistics** (the measurement of Track E's
+`kick2/dn_pairs`, its list and reader read through git at 0069a815a; 32^3, band |n| <= 8,
+mode amplitudes +-1 at identical random numbers; member minus "option absent" at the
+reading time N* + 10; predictions journal entries 3 and 3b, outcome entry 6). Runs: members
+core-20261202-145049-17903c3 and core-20261202-145428-82d4173; "absent" and `k` are Track
+E's run E-20261202-124925-ab2a243 (with my executable one member of each has its dumps
+value for value); reading core-20261202-154003-54cead8 (`analysis/kick_family/fig/fig_kf_dn.png`);
+leading-order calculation `kf_predict.py`, core-20261202-145333-086be0e (run before the
+members were read).
+
+| | `k` (4 seeds) | `pi` (4) | `flow` (2) | `time` (2) |
+|---|---|---|---|---|
+| Delta a_zeta (local coefficient; a_zeta = 6.7579e-3) | +8.752e-7 +- 0.051e-7 | +1.2763e-4 +- 0.016e-4 | -6.466e-5 +- 0.11e-5 | +3.3045e-6 +- 0.027e-6 |
+| Delta skewness (skewness 2.7162e-3) | +3.517e-7 | +5.128e-5 | -2.587e-5 | +1.3245e-6 |
+| relative change of the skewness | 1.29e-4 | 1.89e-2 | -9.56e-3 | 4.90e-4 |
+| relative change of the variance | 6.4e-10 | 5.83e-8 | -3.62e-8 | 1.33e-9 |
+| Delta excess kurtosis | 4.0e-9 | 5.7e-7 | -2.7e-7 | 1.6e-8 |
+| largest change of a tail count (2, 3 sd; 32768 cells) | 0 | 1 | 0 | 0 |
+| first order (odd zeta) against absent | 1.8e-8 | 4.1e-8 | 2.8e-8 | 1.8e-8 |
+| leading order of Delta a_zeta (separate universe) | zero | +2.95e-4 | -1.01e-4 | +2.34e-6 above `k` (measured +2.43e-6) |
+
+The change is made while the band enters and is conserved afterwards (the same at N* + 5,
+N* + 7.5, N* + 10 at seed 0, run core-20261202-151411-5736358); all of it is in the state
+(Delta a_R = -Delta a_zeta to four digits), none in the end-surface map. The bracket: the
+pair the long-wavelength system allows, {`k`, `time`}, moves the skewness by 1.3e-4 and
+4.9e-4 of itself; the family that the constraints alone allow by -0.96 per cent (`flow`) to
++1.89 per cent (`pi`); variance and tails do not move. The leading-order response int f G
+dt (G = dN_end/dPi of the cell's Friedmann flow, the kick and the first-order fields from
+the code's own mode functions) gives the signs, the order and `time` to 4 per cent, `pi`
+and `flow` to a factor 2: the members differ by their second-order kick of the field
+momentum and by nothing else. Limits: one deck, one band, one mesh; the band |n| 9 to 32 of
+the production runs enters deeper in the ultra-slow-roll phase, where Pi falls by six
+orders and lambda of `flow` runs to -1e3: not run; `pi` and `flow` may stop there on a
+non-finite correction.
+
+**Not done, not tested (batch 64).** The card build with the new members: its check is
+queued (q0167, list `analysis/kick_family/card.list`, reader `kf_card.py`, clauses in
+journal entry 5; the processor realisations exist, run core-20261202-145912-f78b2e5, and
+the reader holds with a realisation as card, run core-20261202-152426-45b41e7). `time` at
+noise_level 1 (the run stops) and with a lapse that is not uniform (the formula assumes
+it); `pi`, `flow`, `time` at 64 cells, with `noise_tensor_mode_eq = lattice`, at
+`noise_level = 1` (pi and flow run there; no test); a transverse-traceless second-order
+member and a member that also shifts sA_ij in time (not written); the members on a
+production deck (band to |n| = 32, 128 cells); a check by a second agent of the derivation
+of (8.4), (8.5) and of `kf_predict.py`.
 
 ## 9. (d) Gauge
 
@@ -827,6 +871,27 @@ Round 2 (batch 59; executable of `core_kick-order2b`, the default of `k2b_runs.p
     python3 A/k2_shells.py OUT36 N32s54=OUT35/fields_u32to_b.npz N32s41=OUT31/fields_r32t.npz \
         N64s54=OUT33/fields_r64n.npz
     python3 A/k2b_card.py OUT37 --card <card run> --proc OUT23 OUT25 OUT26   # card check
+
+Batch 64, the family (section 8.8; F = `tracks/core/analysis/kick_family`, executable
+`.work/build_cpu_kf/src/athena` or `scratch/core/exe/core_kick-family/athena_cpu` as KF_EXE):
+
+    python3 tracks/core/analysis/release/regress_v04.py --base .work/build_cpu_v12/src/athena \
+        --new <athena_cpu> --out OUT40 --cores 2                               # R1
+    python3 F/kf_runs.py OUT41 --cores 3 B_true_P B_true_M B_pi_P B_pi_M B_time_P B_time_M \
+        B_flow_P B_flow_M N_P N_M B_k_P B_old_P RA_pi RA_time RA_flow M8_pi M8_time M8_flow \
+        S_time_P S_time_M S_pi_P S_pi_M S_flow_P S_flow_M T_true_P T_true_M T_pi_P T_pi_M \
+        T_time_P T_time_M T_flow_P T_flow_M RB_pi RB_time RB_flow              # 16 min
+    python3 F/kf_read.py OUT42 --runs OUT41                                    # B1 to B3, C1 to C5
+    python3 A/k2_scalar.py OUT41 OUT43 S_pi_P S_pi_M                           # C1(d); also flow, time
+    python3 A/k2_tensor.py OUT41/T_pi_P OUT44 --no-kicks --demean --tmax 2.1   # C1(e)
+    python3 F/kf_runs.py OUT45 --cores 1 U_time ; python3 F/kf_dsdt.py OUT46 OUT45/U_time   # U1b
+    python3 F/kf_predict.py OUT47                                              # leading order
+    python3 F/kf_dn_list.py pi,time,flow 0-1 > LIST ; python3 F/kf_dn_run.py LIST OUT48 --cores 3
+    KF_E_TRK=<snapshot of tracks/E-stoch-inf at 0069a815a> python3 F/kf_dn_all.py OUT49 \
+        --eoff <E-20261202-124925-ab2a243> --member k=<the same>:0-3 pi=OUT48/pi:0-3 \
+        flow=OUT48/flow:0-1 time=OUT48/time:0-1 --dumps 4 --procs 4 --predict OUT47/kf_predict.json
+    python3 F/kf_runs.py OUT50 --cores 1 B_pi_Pu B_pi_Pd B_pi_Mu B_pi_Md ...   # card side
+    python3 F/kf_card.py OUT51 --card <card run of F/card.list> --proc OUT41 OUT50          # card check
 
 <U32TO dir> = `/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-211309-cf82fa8/U32TO`.
 Predictions without a dump: `k2_tensor.py none OUT --predict-only --times t1,t2,...

@@ -481,3 +481,79 @@ that were unsafe, K5 or K1 would fail grossly (not at rounding).
 re-read with grep and corrected in place: P0 (CoarseGrainedADM) with its sources is lines
 650 to 674, the two sentences on gauge invariance lines 694 and 695, P1 (SIeq) lines 102 to
 110. The quoted words did not change.)
+
+## Entry 6 (07:50 PST): OUTCOME of the delta-N measurement: the bracket of the family
+
+Runs: members core-20261202-145049-17903c3 (list A: pi, time, flow seeds 0 and 1, both
+signs; k/op000, absent/fp000; 14 members, 3 cores, 49 min) and core-20261202-145428-82d4173
+(list B: pi seeds 2 and 3); the members without the option and member k are Track E's run
+E-20261202-124925-ab2a243; first reading of seed 0 at three dumps
+core-20261202-151411-5736358; the reading at N_f of all seeds core-20261202-154003-54cead8
+(figure `analysis/kick_family/fig/fig_kf_dn.png`, looked at: per seed the four members sit
+on four separate levels, pi and time above zero, flow below; the bars of the leading-order
+calculation lie a factor 2.3 above pi, 1.6 above flow and 0.7 of time, whose points are
+time minus absent while its bar is time minus k); the rounding spread of the card reader
+test core-20261202-152426-45b41e7 (all clauses hold with a processor realisation standing
+in for the card, as they must; two realisations differ by 0.67 per cent (median) and 0.97
+per cent (largest) in M_a for each of pi, flow, time).
+
+At the reading time N_f = N* + 10 (t = 10.438, table map; its largest deviation from the
+full map 5e-9), 32^3 cells, band |n| <= 8, paired differences member minus "option absent"
+at identical random numbers, mean +- standard error over the seeds:
+
+| | k (4 seeds; Track E's runs) | pi (4) | flow (2) | time (2) |
+|---|---|---|---|---|
+| Delta a_zeta | +8.752e-7 +- 0.051e-7 | +1.2763e-4 +- 0.016e-4 | -6.466e-5 +- 0.11e-5 | +3.3045e-6 +- 0.027e-6 |
+| relative to a_zeta = 6.7579e-3 | 1.30e-4 | 1.89e-2 | -9.57e-3 | 4.89e-4 |
+| Delta skewness | +3.517e-7 +- 0.046e-7 | +5.128e-5 +- 0.085e-5 | -2.587e-5 +- 0.031e-5 | +1.3245e-6 +- 0.017e-6 |
+| relative to the skewness 2.7162e-3 | 1.29e-4 | 1.89e-2 | -9.56e-3 | 4.90e-4 |
+| Delta variance, relative | +6.4e-10 | +5.83e-8 | -3.62e-8 | +1.33e-9 |
+| Delta excess kurtosis | +4.0e-9 | +5.7e-7 | -2.7e-7 | +1.6e-8 |
+| largest change of a tail count (2, 3 sd) | 0 | 1 | 0 | 0 |
+| Delta a_R (the state) | -8.753e-7 | -1.2764e-4 | +6.467e-5 | -3.303e-6 |
+| Delta (a_zeta + a_R) (the end-surface map) | -7e-11 | -4.1e-9 | +4.6e-9 | +1.5e-9 |
+| rms change of the even zeta over its rms | 1.9e-4 | 3.2e-2 | 1.7e-2 | 1.0e-3 |
+| share of that change that is a_zeta (O^2 - <O^2>) | 0.45 | 0.35 | 0.32 | 0.24 |
+| odd zeta, phi, chi against absent | 1.8e-8, 1.1e-8, 4.6e-9 | 4.1e-8, 2.0e-8, 8.0e-9 | 2.8e-8, 1.3e-8, 5.0e-9 | 1.8e-8, 1.1e-8, 4.9e-9 |
+| leading order (`kf_predict.py`) of Delta a_zeta | none (zero) | +2.95e-4 | -1.01e-4 | +2.34e-6 above k |
+
+At seed 0 the change of a_zeta is the same at N* + 5, N* + 7.5 and N* + 10 (pi: +1.239e-4
+at all three; flow -6.355e-5; time +3.328e-6 to +3.332e-6; k +8.80e-7 to +8.84e-7): it is
+made while the band enters and is conserved afterwards.
+
+Verdicts:
+- D0: seed 0 of member k read from Track E's directory gives Track E's stored values digit
+  for digit (a_zeta(off) 0.006758148967357697, Delta a_zeta 8.814240585566938e-07). Held for
+  the seeds read; I read seeds 0 to 3, so the eight-seed mean +8.656e-7 was not recomputed
+  (four seeds: +8.752e-7).
+- D1 held (odd parts within 4.1e-8). D2 held: k/op000 and absent/fp000 run with my
+  executable have 5 of 5 dumps identical in every field with Track E's op000 and fp000.
+- D3' held: pi +1.276e-4 (bracket +1e-4 to +9e-4), near its lower edge: the leading-order
+  calculation is 2.3 times too large. The refutation (above 3e-3 or below 3e-5) not met.
+- D4' held: time - k = +2.43e-6 (predicted +2.34e-6, bracket 0.8e-6 to 7e-6).
+- D5' held: flow -6.47e-5 (bracket -3e-4 to -0.3e-4), -0.51 of pi's (predicted "a third").
+- D6 held: variance within 6e-8, excess kurtosis within 6e-7; one tail count changed by one
+  cell in one member of pi, none elsewhere.
+- D7 held: the largest change of the skewness in the family is pi's, 1.9 per cent.
+- The prediction of 3b that the per-seed scatter would be larger than member k's 2.5 per
+  cent: failed. Standard deviation over seeds 2.5 per cent of the difference for pi, 2.4 for
+  flow, 1.2 for time, 1.2 for k on these four seeds.
+
+THE BRACKET. On the statistic Track E quotes (32^3, band |n| <= 8, this deck):
+- the pair the long-wavelength system allows, {k, time}: the skewness moves by +1.3e-4 (k)
+  and +4.9e-4 (time) of itself; between the two 3.6e-4;
+- the whole family tested, what the constraints alone allow: from -0.96 per cent (flow) to
+  +1.89 per cent (pi) of the skewness; the variance and the tails do not move (6e-8, one
+  cell);
+- every change is in the state (Delta a_R = -Delta a_zeta to four digits in each member);
+  the end-surface map's part is unchanged at 5e-9, as Track E found for k.
+So Track E's two-member number was a lower bound by a factor 150 for the family and by a
+factor 3.8 for the pair {k, time}. The leading-order (separate-universe) response gave the
+signs, the order pi > flow > time > k and time to 4 per cent; pi and flow to a factor 2.
+That it works at all with kicks at k = a H says the gradient terms it drops are a factor of
+order one here, not more.
+
+What this is not: a statement at 128^3 or for the band |n| 9 to 32, which is kicked later,
+deeper in the ultra-slow-roll phase, where lambda of `flow` runs away (to -3.3 at t = 3,
+-1e3 at t = 4.5: `kf_predict.py`) and Pi falls by six orders: there `flow` and `pi` may do
+far more, or stop on a non-finite correction. Not run.
