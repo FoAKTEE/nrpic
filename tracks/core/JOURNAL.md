@@ -4219,7 +4219,7 @@ executables.
   the 17 files of the serial build byte for byte; two ranks equal one rank (0.0), as M11.
   Several fields stop on ranks by design; not exercised.
 
-### Outcomes B12, Q12, MP12 (06:05Z), the release candidate's processor builds (figures looked at)
+### Outcomes B12, Q12, MP12 (06:04Z), the release candidate's processor builds (figures looked at)
 
 - **B12 HOLDS**, run core-20261202-055249-2989dd2 (`mf_rerun_cmp.py`, 2 workers, about 9 min
   under a load of 30 to 60): the serial trial build reproduces the branch's T15 (n/ds3, n/ds4)
