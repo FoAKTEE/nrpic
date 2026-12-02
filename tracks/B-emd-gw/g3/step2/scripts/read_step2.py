@@ -68,8 +68,11 @@ def main():
     # same-a ratios, corrected and raw: L1/gd8 (R_l at 8 ppc), L1'/gd1 (R_l at 1 ppc, again), M64a/gd1
     spairs = {"R_l 8ppc (L1/gd8)": ("L1", "gd8"), "R_l 1ppc (L1p/gd1)": ("L1p", "gd1"),
               "mesh 64/128 (M64a/gd1)": ("M64a", "gd1")}
-    for e in SAME:
+    mesh_epochs = sorted(set(SAME) | {2*e for e in RREL if 2*e <= 132.0})   # the 0.014 member at 2a
+    for e in sorted(set(SAME) | set(mesh_epochs)):
         for name, (m1, m0) in spairs.items():
+            if e not in SAME and not name.startswith("mesh"):
+                continue
             b1, b0 = rs.bracket(D[m1], rs.t_of(e)), rs.bracket(D[m0], rs.t_of(e))
             if b1 and b0:
                 need.append(("same", name, e, b1, b0))
