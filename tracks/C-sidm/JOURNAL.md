@@ -2157,3 +2157,64 @@ core-v0.10 build as in batches 46 and 56:
 - AD56B (adm_dump.sh + adm_shell.py at 370 M): M_psi at R = 100 and 200 M within 2e-3 of 1.0012
   (mesh A's outer value; B for 0.60 read 1.0010 and 1.0008). Refuted: below 0.995 (mesh B lost
   energy in this member).
+
+## 2026-12-02T09:41Z  batch 60: decision 0069 item 3, the question put to the track (G2's King bracket) and the candidates for the mesh dependence
+
+### Was the bracket signed at G2 for the King family (b = 1) checked on M/16? Yes, on two meshes.
+
+[VERIFIED from stage/G2/EVIDENCE.md lines 20-27 and JOURNAL 2026-11-27 (nseries.py runs
+C-20261127-084538-8e98060, -084417-79c0e4d)] The bracket (0.324, 0.344) was measured on M/8 (N = 1e5:
+A344s1i C-20261122-220118-ab099ac collapses 229.79 M, A324s1i C-20261123-221955-a773578 holds 600 M;
+N = 1e6: N6b344 C-20261125-224959-d1d4494 collapses 252.31 M, N6b324 C-20261126-020831-fabf2d7 holds;
+shift_eta 1: N6b344e1 252.41 M, N6b324e1 holds) AND on M/16 (N = 1e6: A16b344
+C-20261126-043714-8ea1c35 collapses 217.97 M, A16b324 C-20261126-121449-1d37e77 holds 600 M, smallest
+lapse 0.651, block means in [-0.0171, +0.0107]). The M/16 decks have the geometry of mesh B (level 8,
+|x| < 1.95 M; deck A16N_y0p32400_N1e6_s1_kin lines 62-65 against G3M16 lines 64-67). Two successive
+meshes give the same bracket, which is the condition decision 0069 item 3 sets for b = 0.1.
+What the b = 0.1 finding does to it [JUDGEMENT]: it does not refute it, and no new run is owed by the
+rule. It sharpens two reservations G2 already carries: (i) "holds 600 M" is stability to 600 M, not
+stability: on M/16 the unstable King member collapses 13.6 per cent earlier than on M/8, the same
+direction as b = 0.1 (0.60: 179.96 M on B against 224.79 M on A); (ii) a converged location inside
+(0.324, 0.344) is not claimed (G2 GATE_REVIEW already says "the note's 'converged location'
+overstates"). Why the King bracket can hold where b = 0.1's moves: the core scale H_c =
+(v1^2/(4 pi rho_0))^(1/2) from the tables (p_c/n_c, n_c; models' json files) is 1.456 M (King 0.324)
+and 1.418 M (0.344) against 1.144 (b = 0.1, 0.52), 1.087 (0.56), 1.035 (0.60): cells across H_c on
+M/4, M/8, M/16 are 5.8, 11.6, 23.3 for King 0.324 and 4.3, 8.7, 17.4 for b = 0.1 0.56. King's M/8 lies
+between b = 0.1's M/8 and M/16. Both King brackets contain King's turning point (0.334); b = 0.1's
+bracket moves toward its turning point (0.5404) from above as the cell halves (M/4: above 0.60; M/8:
+(0.56, 0.60); M/16: below 0.56 if q0132 confirms) [JUDGEMENT; a pattern, not a cause]. The cheapest
+run that would test King on a finer mesh is M/32 (the 0.324 member to 600 M; at about four times the
+6.38 card-hours of A16b324, about 25 card-hours): not entered (not owed by the rule, beyond this
+batch's chain limit, and the G3 allotment is for b = 0.1).
+
+### Why the threshold moves with the mesh: candidates, none named a cause, and the cheapest refuting test of each
+
+(a) Central resolution of the core against its scale: 4.3, 8.7, 17.4 cells across H_c (0.56) on C, A,
+    B. A coarse deposit plus the binomial filter (nfilter 4, compensated) softens the core's gravity,
+    which stabilises; the threshold then falls toward the continuum value as cells shrink. Cheapest
+    test (processors, minutes): one cycle of the 0.56 deck on A and on B from t = 0 with a dump of the
+    deposited density and the Hamiltonian constraint; compare the central deposited rho_0 with the
+    table's n_c. Refuted if A and B agree with each other within 0.5 per cent in the central 1 M (then
+    the initial core is not under-resolved on A in its source). A card test that could refute it as
+    the cause of the fate: 0.56 on mesh A with the filter passes halved (nfilter 2), 600 M, about 2.6
+    card-hours: refuted if it stays stable.
+(b) The deposit of capped clouds on the root level (decision 0064 item 5): it does not act in these
+    decks [VERIFIED, deck lines 106-110 of G3M16_tmb01_Z0p5200_N1e6_s1_kin: deposit_adaptive = false,
+    deposit_max_level = 31, deposit_min_level = 6: every cloud is deposited on its own leaf level, never
+    capped to the root]. What remains of it is the level faces inside the matter: |x| = 1.95 M on B
+    (about 1.8 H_c) and 3.9 M on A, crossed by particles with clouds of two sizes and no deposit_comp_c.
+    Cheapest test: the same one-cycle dumps as (a); refuted if the deposited density shows no step at
+    the faces above 0.5 per cent of its local value against the table's smooth profile.
+(c) The gauge (1+log, Gamma driver with shift_eta 2): the same on every mesh; the King gauge leg
+    changed the central lapse by 1.4e-5 (C-20261127-084417-79c0e4d). Cheapest test: 0.56 on mesh B with
+    shift_eta 1.0 to 320 M (about 3 card-hours; the 0.56 member found its horizon at 268 M): refuted if
+    the first found search lies within 10 M of the base run's.
+(d) The constraint residual and the particle noise per cell: at N = 1e6 the 0.56 core holds about
+    6.6e3 particles per M^3 at the centre (N n_c / M0), i.e. about 100, 13 and 1.6 particles per central
+    cell on C, A, B; the H floor on M/16 is 6.4 times that on M/8 at fixed N (G2, B20.1). More noise
+    per cell is an extra perturbation that can push a marginal member over. Cheapest test: 0.56 on
+    mesh A at N = 1.25e5 (B's particles per central cell on A's mesh), 600 M, about 1.5 card-hours
+    [estimate]: if it collapses, noise per cell suffices; refuted as sufficient if it holds 600 M.
+    Against it already: King on M/16 has about 1 particle per central cell and kept its bracket.
+None of these runs is entered in this batch (two chains of this owner in Slurm and the queue:
+q0135, q0155). Order I propose: (a)+(b) on processors first (no card), then (d), then (c).
