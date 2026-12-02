@@ -1,0 +1,110 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-141735-d275004",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "F4-K1: Track E F4 box S 32^3 to t=3 with core_kick-order2b athena_cpu, noise_kick_consistent = true",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "tracks/core/analysis/f4_residual/run_f4.sh",
+    "$NRPIC_RUN_DIR",
+    "ON"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "d2750049f6117d927bbcc61d6eacbd2c28361566",
+    "branch": "core/nrpic",
+    "dirty": false,
+    "merge_base_main": "30b62c0ad4bf7c533d17efccd0b0b7c20d8071dc",
+    "worktree": "wt/core"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/f4_residual/inputs/S32_w02_c05.athinput",
+      "role": "input",
+      "sha256": "6e17a3fbacdb71249699639699d0fb87e28f7f307250f93a7ff0761353fb63b2",
+      "bytes": 2476,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/f4_residual/inputs/table_w0p02.txt",
+      "role": "input",
+      "sha256": "5c16a205a47bfbdc25685890a1c6732e267ae33dfbc92737644e9ecf34a41b30",
+      "bytes": 43800,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/f4_residual/inputs/modes_S_w0p02_n64.txt",
+      "role": "input",
+      "sha256": "3cc96cc293a1ac1bc59584dd54a0f309f548e4b4e27bb9320b3b52f5285a7dfd",
+      "bytes": 5623,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/f4_residual/run_f4.sh",
+      "role": "argv",
+      "sha256": "c71ad8af5fb7dedff243cf6aaa48452a4d5eb4c248bf53ce261c14c8206619d9",
+      "bytes": 1059,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261202-141735-d275004",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T14:17:38Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 3,
+    "runs": 1907,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
