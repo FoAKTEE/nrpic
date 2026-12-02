@@ -387,7 +387,13 @@ def cmd_turn(a):
         p2, pi2, H2, U2 = ev[Ns[1]]
         r1, s1 = F.RS_of(U1[q][0], p1, pi1, H1)
         r2, _ = F.RS_of(U2[q][0], p2, pi2, H2)
-        Tref = F.transfer(r1, s1, r2)
+        # the mesh carries W(N) times the modes: the fitted ratio is T W(N2)/W(N1) (W(N1) = 1 - 2e-4 at the top shell)
+        kq = math.sqrt(q)
+        b1 = R.bg_quantities(M2, p1, pi1); b2 = R.bg_quantities(M2, p2, pi2)
+        W1 = float(R.window(np.array([kq]), H1, math.exp(Ns[0]), b1["e1"], b1["e2"])[0][0])
+        W2 = float(R.window(np.array([kq]), H2, math.exp(Ns[1]), b2["e1"], b2["e2"])[0][0])
+        Tref = F.transfer(r1, s1, r2) * (W2 / W1)
+        r1, s1, r2 = r1 * W1, s1 * W1, r2 * W2
         # entropy share of the shell's final power: realisation (mesh) and expectation with its sampling error
         f_mesh = float(np.mean(np.abs(sol[1] * S1[m]) ** 2) / np.mean(np.abs(R2[m]) ** 2))
         f_exp = float(abs(Tref[1]) ** 2 * np.sum(np.abs(s1) ** 2) / np.sum(np.abs(r2) ** 2))
