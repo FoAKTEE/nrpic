@@ -1661,3 +1661,37 @@ Entry b68-7 (2026-12-02T20:26Z): outcome D; posts; close.
 - Failed predictions this session: M2 scatter bound (0.073, predicted 0.1-0.2); Z1 (one file, no
   top-level notebook) and Z2's grouping clause; K and Q row counts (16 rows, 1461 locators; predicted
   15 and 1460). No failed run. 0 card-hours; no queue entry; no local run left going.
+
+## Session kb lead batch 69 (2026-12-02, from 20:26Z)
+
+Entry b69-1 (2026-12-02T20:45Z): prediction A for the data archive of 2604.03628 (decision 0079 item 5),
+before any request. Record (run kb-20261202-201609-dfa5875): one file `paper_figures_dataset.zip`,
+140,104,139 bytes, md5 bd5f1512792f69222df290116392ac3a, CC-BY-4.0; the description names raw simulation
+outputs, analytical prediction files and a notebook for the mild- and large-NG scenarios. Plan: ONE GET of
+the record's file link (https://zenodo.org/api/records/19387301/files/paper_figures_dataset.zip/content),
+client string `generic-client/1.0`, a redirect to another host refused, into the new empty directory
+kb-data/raw/zenodo_19387301/ (script tracks/kb/lead_b69/scripts/zenodo_archive.py, outside it, python3 -I;
+nothing executed, the notebook read as JSON text at most; no pickle loaded; .npy only with
+allow_pickle=False). Prediction:
+- A1 (integrity): HTTP 200, exactly 140,104,139 bytes, md5 as the record says, a valid zip; every member
+  path relative, without '..', no symbolic link; total uncompressed between 0.14 and 2 GB. Refuted: any of
+  these fails (then stop and report; no second request).
+- A2 (layout): one notebook (.ipynb); members grouped by scenario (mild / large NG, the mild part by case
+  I/II/III and amplitude); data as text tables (.txt/.dat/.csv) or numpy (.npy/.npz), 20 to 500 members;
+  no 3D field cubes of 512^3 (140 MB cannot hold them for 20 runs). Refuted: a 3D field per run, or fewer
+  than 10 data members.
+- A3 (what Track E asks): the spectra are there as numbers: lattice P_zeta(k), linear (tree-level)
+  P_zeta(k) for each amplitude, post-reheating Omega_GW (or P_h) lattice and semi-analytical, and the
+  inflation-era tensor power of the large-NG runs (appendix figure). k in units of k_ref (paper L385).
+  Refuted: no tensor power of the inflation era, or no linear P_zeta.
+- A4 (inputs): the box (L or k_IR), the number of points, the join widths and the anchor of the large-NG
+  model are NOT stated in any member as parameters [JUDGEMENT: outputs, not inputs]; at most the k grid
+  of the spectra fixes k_IR (= 2 pi/L) and N (k_max), as for the mild cases 0.22-45 k_ref, 512^3 (U:L475-480).
+  Refuted: a member states a join width, a smoothing parameter or the anchor (phi, phi_N, V) of the large-NG
+  model.
+- A5 (Track E's fitted width, checked only if A3 holds): E's tree-level large-NG spectrum at P_max = 1e-3
+  (run E-20261202-185017-0407700, w = 0.2069, peak 4.187 k_ref) and the package's linear spectrum of the
+  same amplitude agree in peak position within 10 per cent and in shape within a factor 1.5 over
+  [0.3, 3] k_peak; Case I (w = 0.5 printed) agrees within 5 per cent in position and 20 per cent in shape.
+  Refuted: a position off by more than 20 per cent or a shape off by more than a factor 2 for large NG
+  (then the width, the anchor or the normalisation of E differ from the paper's).
