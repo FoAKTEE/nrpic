@@ -396,7 +396,7 @@ void ScalarField::ConstraintSignedMeans(Real out[7]) {
 
 bool ScalarField::DumpIsExtended() const {
   return dopt.dump_metric || dopt.dump_magnitudes || !dopt.dump_constraints
-         || !dopt.dump_noise;
+         || !dopt.dump_noise || (tens_active && topt.dump);
 }
 
 //----------------------------------------------------------------------------------------
@@ -450,6 +450,12 @@ void ScalarField::WriteDumpExtended(Real time) {
     const std::string nm = "noise" + std::to_string(n);
     add(nm.c_str(), 6, n);
   }
+  // tensor sources (<scalar_field> dump_tensor): the five components of T^h_ij
+  const bool dump_t = noise_ready && tens_active && topt.dump;
+  if (dump_t) {
+    const char *tn[5] = {"Thxx", "Thxy", "Thxz", "Thyy", "Thyz"};
+    for (int n=0; n<5; ++n) { add(tn[n], 7, n); }
+  }
   const int nvar = static_cast<int>(names.size());
 
   auto hu = Kokkos::create_mirror_view(u0);
@@ -468,6 +474,8 @@ void ScalarField::WriteDumpExtended(Real time) {
   if (nnoise > 0) { Kokkos::deep_copy(hn, u_noise); }
   auto hm = Kokkos::create_mirror_view(u_mag);
   if (dopt.dump_magnitudes) { Kokkos::deep_copy(hm, u_mag); }
+  auto htn = Kokkos::create_mirror_view(u_tnoise);
+  if (dump_t) { Kokkos::deep_copy(htn, u_tnoise); }
   auto &size = pmy_pack->pmb->mb_size;
 
   char fname[512];
@@ -510,6 +518,7 @@ void ScalarField::WriteDumpExtended(Real time) {
               case 3: val = hc(m,n,k,j,i); break;
               case 4: val = has_e ? ht(m,Tmunu::I_Tmunu_E,k,j,i) : 0.0; break;
               case 5: val = hm(m,n,k,j,i); break;
+              case 7: val = htn(m,n,k,j,i); break;
               default: val = hn(m,n,k,j,i); break;
             }
             buf[c++] = val;
