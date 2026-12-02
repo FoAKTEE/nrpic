@@ -170,16 +170,23 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     rec = json.load(open(a.recon))
     res = dict(pairs={}, bg={})
+    runs = a.run.split(",")
+
+    def find(member):
+        for r in runs:
+            if os.path.isdir(os.path.join(r, member)):
+                return os.path.join(r, member)
+        raise FileNotFoundError(member)
     for p in [x for x in a.pairs.split(",") if x]:
         model, form = p.split("_")
         deck = os.path.join(a.inputs, f"sigw_{model}_{form}_n32.athinput")
-        res["pairs"][p] = read_pair(os.path.join(a.run, p + "_p"), os.path.join(a.run, p + "_m"), deck, form)
+        res["pairs"][p] = read_pair(find(p + "_p"), find(p + "_m"), deck, form)
         print(p, "read", flush=True)
     for b in [x for x in a.bg.split(",") if x]:
         model = b.split("_")[0]
         mr = dict(rec[model], name=model)
         deck = os.path.join(a.inputs, f"sigw_{model}_f6_n32.athinput")
-        res["bg"][b] = read_bg(os.path.join(a.run, b), deck, mr,
+        res["bg"][b] = read_bg(find(b), deck, mr,
                                os.path.join(a.inputs, model, f"table_{model}_h.txt"))
         print(b, "max |d eta|", res["bg"][b]["max_abs_deta"], "at N", res["bg"][b]["at_N"], flush=True)
     # release against repaired executable on the same deck
