@@ -731,7 +731,7 @@ without the option at the same dump (entry 9's measure).
 Predictions for the cases of item (2) and for the card check follow in entry 15 before
 those runs start.
 
-## Entry 15 (2026-12-02 01:12 PST): predictions for the cases of item (2), before their runs
+## Entry 15 (2026-12-02 01:04 to 01:06 PST): predictions for the cases of item (2), before their runs
 
 All 32^3 with the merged processor build, the deck of entry 2 (`k2b_runs.py`); runs of
 both sectors set noise_mode_scale = 1. A dump holds one record per MeshBlock, so "the
