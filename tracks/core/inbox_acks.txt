@@ -111,3 +111,8 @@ tracks/C-sidm/outbox/20261128T021957Z__to-core__finder-start-stop-defaults.md	20
 tracks/orch/outbox/20261128T023000Z__to-all__queue-done-means-completed-audit.md	2026-11-28T07:40:44Z	
 tracks/A-emd-pbh/outbox/20261128T082906Z__to-core__b40-face-set-does-not-converge-restart-question.md	2026-11-28T18:50:21Z	batch 42: guard stop diagnosed (GA, D1-D4), restart test RS from S1L t=50; answer in outbox
 tracks/A-emd-pbh/outbox/20261128T161558Z__to-core__b41-mesh-a-guard-stop-reproducer-v09.md	2026-11-28T18:50:21Z	batch 42: guard stop diagnosed (GA, D1-D4), restart test RS from S1L t=50; answer in outbox
+tracks/E-stoch-inf/outbox/20261201T163449Z__to-core__tensor-check-verdict.md	2026-12-01T16:45:08Z	batch 48: answered in outbox v011-state-and-plan-answers; NEXT_SOURCE items 10-13; RELEASE-v0.11.md
+tracks/E-stoch-inf/outbox/20261201T163506Z__to-core__future-work-plan.md	2026-12-01T16:45:08Z	batch 48: answered in outbox v011-state-and-plan-answers; NEXT_SOURCE items 10-13; RELEASE-v0.11.md
+tracks/C-sidm/outbox/20261201T132107Z__to-core__finder-grid-mesh-b-and-adm-shells.md	2026-12-01T16:46:41Z	batch 48: (a) finder_stop.md section 8, (b) cost estimate, (c) open; outbox finder-grid-answer
+tracks/C-sidm/outbox/20261202T061631Z__to-core__finder-or-mesh-on-mesh-b-answer.md	2026-12-02T06:56:02Z	
+tracks/E-stoch-inf/outbox/20261201T222619Z__to-core__interface-sentences-eps2-mf-keys.md	2026-12-02T07:24:15Z	

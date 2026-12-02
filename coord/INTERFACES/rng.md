@@ -244,16 +244,25 @@ RNG_REQUIREMENTS.md`):
 | Model (`<scalar_field> noise`) | dof | What it draws | Step word |
 |---|---|---|---|
 | `mukhanov_sasaki` | 0 | the amplitudes alpha_n of the curvature perturbation: one draw for the initial slice (`<problem> id = stochastic`) and for the sources of Pi, Khat and At_ij | 0 |
-| `mukhanov_sasaki` | 1, 2 | reserved for the two tensor polarisations (the graviton sources are not implemented) | |
+| `mukhanov_sasaki` with `noise_tensor = true` | 1, 2 | the amplitudes beta^+_n (dof 1, `kDofTensorPlus`) and beta^x_n (dof 2, `kDofTensorCross`) of the two tensor polarisations: one draw each for the initial slice and for the source of At_ij (`noise_tensor.md`; release core-v0.11); without the option they are not drawn | 0 |
+| `mukhanov_sasaki` with `nfields > 1` | 3, 4, 5 | the amplitudes a_n^alpha of quantum modes alpha = 2, 3, 4 (`StochasticFieldDof(row)` in `utils/rng_mesh.hpp`: quantum mode 1 on dof 0, alpha >= 2 on 1 + alpha; twin `python/nrpic/rng.py: stochastic_field_dof`; `multi_field.md`; release core-v0.12); with `nfields` absent or 1 they are not drawn | 0 |
 | `power` (test of the generator) | 0 | noise of phi | 0 with `noise_scheme = frozen`, `ncycle + 1` with `markov` |
 | `power` | 1 | noise of Pi (`noise_pi_dof = 1`; with 0 it reuses the amplitudes of dof 0) | as dof 0 |
-| any | 3 to 65535 | unassigned: further fields | |
+| any | 6 to 65535 | unassigned | |
 
 The two models never run together, so the meaning of dof 1 differs between them without a
-clash; a model that adds tensor sources to `mukhanov_sasaki` takes dof 1 and 2. The hemisphere
+clash; the tensor sources of `mukhanov_sasaki` (`noise_tensor`, core-v0.11) take dof 1 and 2
+(`utils/rng_mesh.hpp`: enum `StochasticModeDof`, `kDofScalar = 0`, `kDofTensorPlus = 1`,
+`kDofTensorCross = 2`; twin `python/nrpic/rng.py`: `STOCHASTIC_DOF_*`). The hemisphere
 that carries the independent amplitudes (n_x > 0, or n_x = 0 and n_y > 0, or n_x = n_y = 0
 and n_z > 0) and the reality condition for the other half are part of the model
 (`scalar_field.md` section 7.1), not of the key: the entity of -n is never drawn.
+
+With several fields (`<scalar_field> nfields` = 2 to 4, core-v0.12) dof 0 is quantum mode 1
+of every field set, dof 1 and 2 stay the tensor polarisations and dof 3 to 5 carry the further
+quantum modes 2 to 4, so the tensor and the several-field draws never share a dof; with
+`nfields` absent or 1 the draws of dof 0 are those of core-v0.11, bit for bit (R12, T12 in
+`tracks/core/RELEASE-v0.12.md`).
 
 ## 7. What is verified
 

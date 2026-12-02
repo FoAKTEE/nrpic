@@ -6,6 +6,191 @@ decision 0019 item 4). Tags that exist: core-v0.1 = 7daed19 (asymptotically flat
 core-v0.2 = 52c44eb (periodic particles and cosmological gauge; source of main a1c2237),
 core-v0.3 = 609a875 (below).
 
+## core-v0.12 (release, 2026-12-02): branch core/multi-field (merged into core/nrpic at b1947f42)
+
+Record: `tracks/core/RELEASE-v0.12.md` (first line: source commit 1bf92df8, REGRESSION PASS,
+CARD CHECK PASS with clause K3c failed as written and restated under decision 0068 item 3). Executables with READY, COMMIT and SHA256SUMS:
+`/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v12/`. Interface documents for
+`coord/INTERFACES/`: new `tracks/core/interfaces/multi_field.md`; changed
+`tracks/core/interfaces/rng.md` section 6.2 (dof 3, 4, 5 of stream 3 are in use with
+`nfields > 1`) and `tracks/core/interfaces/noise_tensor.md` section 5 (a sentence for readers:
+eps2 of the `.tmodes` header is -d ln eps1/dN; no change of the code). Journals: `tracks/core/JOURNAL-multi-field.md` (branch: derivation, entries
+1 to 15, the prediction K of the card check in entry 6), `tracks/core/JOURNAL.md` (batch 52:
+the clauses rewritten as card-against-processor statements, trial merge, R12, T12, K3P,
+M12; batch 55: card check, K3P2, B12, Q12, MP12; batch 57: the rounding test K3R of
+decision 0067; batch 58: the second realisation K3R2 of decision 0068, merge, R12m, KRm,
+Q12m, B12m, release). Specification: Track E's
+`tracks/E-stoch-inf/future/plan/mf/SPEC_MULTIFIELD.md`; Track E's independent check
+`tracks/E-stoch-inf/future/mf_check/CHECK.md` ("blocking for a release: none").
+
+In short: n = 2 to 4 minimally coupled scalar fields with a common potential, evolved with
+Z4c and sourcing it, and the stochastic sources of `<scalar_field> noise = mukhanov_sasaki`
+for all of them (one n x n complex mode matrix per shell in lockstep with the fields, one
+draw per wave vector and quantum mode, kicks of Pi_I, Khat and At_ij), the initial slice of
+`<problem> id = stochastic` for n fields; the tensor sources of core-v0.11 run beside them.
+A lean dump (`dump_vars`) for one or several fields. Uniform periodic mesh, one rank, cards
+and processors. Off when absent. Decision 0058 items F7 and F12 (first part), decision 0061
+item 4.
+
+Options (all under `<scalar_field>` unless a block is named; field I >= 2 has the keys of
+field 1 with the suffix `_<I>`; each read only with `nfields > 1`, `dump_vars` only if
+present; on a fresh start every new key must be in the deck, the command line refuses an
+unknown name there; details `multi_field.md` section 2):
+
+| Option | When absent | What it does |
+|---|---|---|
+| `nfields` | 1 | number of fields, 1 to 4; 1 or absent: the code path and the bytes of core-v0.11 |
+| `potential_<I>`, `mass_<I>`, `lambda_<I>`, `v0_<I>`, `mu_<I>`, `vev_<I>`, `v_offset_<I>`, `table_file_<I>` | field 1's defaults | V_I(phi_I) of field I >= 2 (`quadratic`, `quartic`, `plateau`, `inflection`, `table`) |
+| `v_int`, `v_int_g<I><J>` | `none`, 0 | interaction: `bilinear` sum_{I<J} g_IJ phi_I phi_J; `biquadratic` sum_{I<J} (g_IJ/2) phi_I^2 phi_J^2 |
+| `noise_mode_scale_<alpha>` | 1 | factor on quantum mode alpha (column alpha of the mode matrix); 0 removes what its draws carry |
+| `<problem> phi0_<I>`, `pi0_<I>` | 0, 0 | homogeneous values of field I (`id = flrw`, `stochastic`, `wave`) |
+| `<problem> amp_<I>`, `omega_<I>` | 0, sqrt(k^2 + V_II) | `id = wave`: plane wave of field I with the wave vector of field 1 |
+| `dump_vars` | absent | lean dump: exactly the named variables in that order, layout NRSFDMP2 (one or several fields) |
+
+A run stops with a message for: `nfields` outside 1 to 4; a refined mesh; a non-periodic
+face; `noise = power`; `noise_mode_eq = mesh` or `noise_level = 2`; `noise_background_eq =
+evolved`; `<problem> id = plane`; `slice_delta_pi = printed`; a missing row of the mode file;
+several MPI ranks (the single field's stop).
+
+Nothing changes without an option: with `nfields` and `dump_vars` absent every output has the
+bytes of core-v0.11 (75 items of `analysis/release/regress_v04.py`, R12 run
+core-20261201-211748-585fb5d with the trial-merge build and R12m core-20261202-071342-dd86d31 from the merge
+commit; the scalar-field decks of `analysis/noise_tensor/t_regress.py`, T12 run
+core-20261201-212314-caf3ac2, 180 files).
+
+Formats with `nfields > 1`: the mode file has rows `n2 I alpha Re_u Im_u Re_du Im_du`; the
+record `.modes` has rows per shell, field and quantum mode; dumps are NRSFDMP2 with `phi2,
+Pi2, ...` and n + 6 stochastic fields; `.sf.hst` has six more columns per further field;
+`<rst>.sf` has 2n field components and a longer lockstep block (a file written with another
+`nfields` is refused).
+
+Random numbers: `utils/rng_mesh.hpp` gains `StochasticFieldDof(row)` (twin
+`python/nrpic/rng.py: stochastic_field_dof`): quantum mode 1 on degree of freedom 0, quantum
+mode alpha >= 2 on 1 + alpha (dof 3, 4, 5 of stream 3); dof 1 and 2 stay the tensor
+polarisations, so tensor and several-field draws never share a dof.
+
+Python: `python/nrpic/sf_multi.py` (potential of n fields, background, mode matrices from
+Bunch-Davies data or start values, exact de Sitter functions, mode file, reader of the
+record, amplitudes, lattice response of a realisation). Example decks
+(`problems/scalar/`): `mf_desitter`, `mf_spectator`, `mf_double_quadratic`, `mf_wave`,
+`mf_desitter3`, `mf_desitter4`, `mf_triple_quadratic` (`.athinput`) with their mode files.
+
+Card check (q0145, run core-20261202-042915-2bbc068, Slurm job 6045): PASS with one clause
+failed as written. K1c, K1r, K2, K4c and the fields of K3c held. The per-shell Q error of K3c,
+card against processor at t = 1.5217, reached 2.66e-4 (Q_1) and 6.84e-5 (Q_2) against the
+bound 1e-6 (116 and 88 of 214 shells over it, from |n| = 9.5 and 10.8): failed as written. It
+also failed under the first rule of decision 0067 (run K3R core-20261202-061856-69947f5, step
+x (1 + 1e-12): the processor pair below a third of card minus processor at 27 and 16 shells),
+a rule decision 0068 item 2 found ill-posed. Restated on 2026-12-02 by decision 0068 item 3
+as four criteria against two processor rounding realisations (K3R and K3R2,
+run core-20261202-064958-2a716ac, step x (1 - 1e-12)), all of which hold for both fields
+(judged by core-20261202-071225-1ac5d04): (i) median |dC| over median |dR'| 0.70 and 0.74 (at most 3); (ii) max |dC| 2.66e-4 and 6.84e-5 against 3 x 2.11e-3 and 3 x 1.19e-4; (iii) per mode at most 4.6e-9 and 1.1e-9 of the rms (bound 1e-8); (iv) at |n| <= 6 at most 5.7e-9 and 4.1e-9 (bound 1e-7). The card build differs
+from the processor build at the top shells by what the processor build differs from itself
+when its step changes by one part in 1e12.
+
+Run scripts: `scripts/submit_chain.sh` gains the retention of restart files `KEEP_RST` (n >= 2:
+after each segment that ended normally keep the newest n restart files of `rst/` and those
+named in `KEEP_RST_LIST`, remove the others with their `.prt`, `.prt.nwt`, `.sf`, `.amr`
+companions; absent: every file kept, the script behaves as before) (decision 0067 item 3(a),
+accepted by decision 0068 item 4; commits 3b8c07ce and 1d8d8e41, usage text at the top of the
+script; tests `scripts/tests/test_keep_rst.py` 29 of 29 and `test_submit_chain.py` 70 of 70,
+runs core-20261202-064455-e9bd4bf and, on the merged tree, core-20261202-071345-8b0dc5e).
+
+Not done in this release (say so wherever it is used):
+- **Local coefficients and the evolved background for several fields**: `noise_level = 2`,
+  `noise_mode_eq = mesh` and `noise_background_eq = evolved` stop with a message.
+- **Refined meshes and several MPI ranks**: stop with a message (the stop on ranks is not
+  exercised by a run: several fields were not run on an MPI build).
+- **A curved field-space metric**; more kinds of V_int.
+- **More than four fields** (`kSfMaxFields = 4`); four fields are tested with V_IJ only (T15),
+  three rolling fields coupled through gravity (T16), not four.
+- Mesh outputs (`<output> variable = sf`) of fields 2..n; Track E's decks M4 and M8 as E
+  wrote them (E's to run; T13 and card cases K3, K4 are the same kind on core's deck); the
+  window as 1/(1 + exp(-2x)) (it changes the bytes of the release).
+- Scheme statements of the card prediction's earlier wording (K3: |n| <= 6 at most 2e-5 at
+  64^3 and t = 4.5; K4: the ratio 64^3/128^3 and every shell at 128^3; K5: the fall of the
+  odd parts with the mesh) have no processor run at those meshes and times; the card's
+  numbers are recorded in `RELEASE-v0.12.md`, not judged.
+
+## core-v0.11 (release, 2026-12-01): branch core/noise-tensor (merged into core/nrpic at 794cf797)
+
+Record: `tracks/core/RELEASE-v0.11.md` (first line: source commit 01202bb7, REGRESSION PASS,
+CARD CHECK PASS). Executables with READY, COMMIT and SHA256SUMS:
+`/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v11/`. Interface documents for
+`coord/INTERFACES/`: new `tracks/core/interfaces/noise_tensor.md`; changed
+`tracks/core/interfaces/rng.md` section 6.2 (the tensor streams, dof 1 and 2, are in use).
+Journals: `tracks/core/JOURNAL-noise-tensor.md` (branch: derivation, entries 1 to 7, the
+prediction K of the card check in entry 3), `tracks/core/JOURNAL.md` (batch 48: the
+battery's analysis with the corrected criteria; batch 50: card check, merge, release).
+
+In short: the tensor (graviton) stochastic source of arXiv:2401.08530 (section "Stochastic
+gravitons"), which arXiv:2512.14649 names and does not implement, beside the scalar sources
+of `<scalar_field> noise = mukhanov_sasaki`: a tensor part of the initial slice of `<problem>
+id = stochastic` (gt_ij, At_ij, Gamma^i) and one kick on the traceless extrinsic curvature,
+d_t At_ij += -(1/2) alpha_b T^h_ij, in every stage; two polarisations per mode with
+amplitudes of their own streams. Uniform periodic mesh, one rank, cards and processors.
+Off when absent.
+
+Options (all under `<scalar_field>`, each read only if present; details `noise_tensor.md`
+section 2):
+
+| Option | When absent | What it does |
+|---|---|---|
+| `noise_tensor` | false | the tensor sector: tensor part of the initial slice and the source of At_ij |
+| `noise_tensor_mode_file` | required with the option | start values h, dh/dtau per shell (`python/nrpic/sf_tensor.py`) |
+| `noise_tensor_scale` | 1.0 | factor on the tensor mode functions; 0 gives no tensor field at all (the scalar outputs of the run without the option, byte for byte) |
+| `noise_kick_tensor` | true | false: the kick alone off; the tensor part of the initial slice stays and the mode functions are still integrated for the record. This is the way to a tensor initial slice without later kicks, the set-up of lattice work that puts all tensor modes into the initial data (Track E's comparison, decision 0060 item 6) |
+| `noise_tensor_mode_eq` | `shells` | `lattice`: one mode function per wave vector with the k^2 of the mesh's second difference (removes the dispersion of the top shells) |
+| `noise_tensor_modes_dump` | true with `shells`, false with `lattice` | the record `.tmodes` at every dump |
+| `dump_tensor` | false | T^h_ij in the dumps |
+
+Nothing changes without an option: with `noise_tensor` absent every output has the bytes of
+core-v0.10 (75 items of `analysis/release/regress_v04.py`, runs core-20261201-134705-01202bb
+on the branch and R11 of the merged build in `RELEASE-v0.11.md`; the scalar-field decks of
+`analysis/noise_tensor/t_regress.py`).
+
+New outputs with the option: `<basename>.sf.NNNNN.tmodes`, `<basename>.sf.tens.hst`, dump
+variables `Thxx .. Thyz` (with `dump_tensor`); the lockstep block of `<rst>.sf` grows by four
+numbers per tensor mode function (a restart file written without the option is refused with
+it).
+
+Random numbers: `utils/rng_mesh.hpp` names the degrees of freedom of the mode-keyed stream 3
+(`kDofScalar = 0`, `kDofTensorPlus = 1`, `kDofTensorCross = 2`; twin `python/nrpic/rng.py`:
+`STOCHASTIC_DOF_*`); dof 1 and 2, reserved since core-v0.4, are now in use (step word 0, draw
+0, entity `ModeEntity(n)`).
+
+Python: `python/nrpic/sf_tensor.py` (tensor mode functions from Bunch-Davies data, the mode
+file, the polarisation tensors and amplitudes of the code, synthesis, transverse-traceless
+projection per mode and per shell with the remainder, linear reference). Example decks:
+`problems/scalar/{sr,usr}_stochastic_tensor.athinput` with their mode files.
+
+Card check (q0136, run core-20261201-173333-701937c): PASS for what the release changes;
+three clauses of the prediction failed as written and stay on record (the bound 1e-5 on the
+mesh-against-lockstep difference, equal on card and processor; the bound 1e-6 on the
+card/processor difference of the constraint records, which lies inside the processor's own
+spread under a 1e-12 change of its step; the factor 1.5 on the constraint records against
+the scalar-only twin, failed on processors too). The processor battery's criterion G (e at
+most 1e-5 with a lapse that is not geodesic) is not held as written: 3.84e-5 (run
+core-20261201-164046-e13653b).
+
+Not done in this release (say so wherever it is used, decision 0060 item 2):
+- **Local coefficients in the tensor sector at `noise_level = 2`**: the tensor mode
+  equation keeps uniform coefficients there (neither paper gives a tensor equation with
+  local ones); the tensor sector with `noise_level = 2` was run only to t = 2.
+- **Several MPI ranks and refined meshes**: the option stops (the scalar field's own stop
+  on ranks; this module's uniform-mesh stop on refined meshes, not exercised by a run).
+- **Tensor power per shell during the run**: the record holds the box variances and the
+  linear power of four shells; the power per shell is read from dumps
+  (`sf_tensor.tt_power`).
+- **Options no run of core exercised**: `noise_kick_tensor = false`, `noise_background_eq =
+  evolved` with tensors and `nghost` 2 and 3 (Track E's processor check ran them and held:
+  run E-20261201-154640-665bb5f); `<problem> slice_window = false` with tensors and
+  `noise_level2_background = friedmann` with tensors (no run at all).
+- **A stochastic integrator of proper order** (item F9 of decision 0058; closed without a
+  source item by decision 0061 item 3).
+- The scalar-induced tensor power: one scalar-only run read; its separation from
+  discretisation (amplitude and resolution pairs) not done.
+
 ## core-v0.10 (release, 2026-11-29): branch core/deposit-restart (merged into core/nrpic at 37eeb029)
 
 Record: `tracks/core/RELEASE-v0.10.md` (first line: source commit 87da91ef, REGRESSION PASS,

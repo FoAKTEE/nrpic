@@ -1,0 +1,19 @@
+{
+ "name": "48a (2026-12-01, future work: survey)",
+ "what": "the knowledge base surveys, per future-work item of the two stochastic-inflation papers (decision 0058), what is published and what a simulation can be compared with",
+ "note": "Rulings: coord/DECISIONS/0047 to 0058. Decision 0058 (user, 2026-12-01: the future work has to be done as well) puts everything the two stochastic-inflation papers leave to future work into scope: items F1 to F13 of its table, with locators in the read-only sources kb-data/raw/arxiv/2512.14649/v2/src/PRD_v2.tex (paper B) and kb-data/raw/arxiv/2401.08530/v2/src/Stochastic_Inflation.tex (paper A). Decision 0057 item 5 started the tensor sources (core, branch core/noise-tensor) and your survey tracks/kb/tensor_sota/SOTA_TENSOR.md. Nothing of a paper's text or figures is committed; arXiv only through harness/bin/nrpic-fetch-arxiv; requests to outside services carry no name, address or project detail. Every statement with a locator; prediction before every registered run; at most 6 cores.",
+ "stages": [
+  [
+   0
+  ]
+ ],
+ "items": [
+  {
+   "type": "task",
+   "owner": "kb",
+   "key": "future_work",
+   "title": "survey per future-work item of the two stochastic-inflation papers: what is published, what can be compared with",
+   "task": "Survey for decision 0058, item by item (F1 to F13 of its table): what has been published, before or since the two papers, that does the item or gives a result a simulation can be compared with? About ninety minutes; build on your tensor survey (tracks/kb/tensor_sota/), do not repeat it. Deliver tracks/kb/future_work/SURVEY.md with one section per item: (a) the reference results, each as a formula or number with paper, figure or equation and locator, labelled [VERIFIED] at the locator or [TO VERIFY]: for F1 and F6 the second-order formulas for scalar-induced gravitational waves and what they give for a peaked spectrum of the ultra-slow-roll kind; for F3 what is known on anisotropic expansion and the momentum constraint in ultra slow roll (the work paper B cites there); for F4 a short list of inflationary histories with published parameters and a published spectrum or statistic to compare with (potentials written out with their parameters and locators: features, bumps, steps, transient ultra slow roll, constant roll), ordered by how cheaply they run on a 256-cell box; for F5 and F8 the published results on primordial-black-hole abundance and the tail of the curvature perturbation with quantum diffusion, stochastic delta-N and lattice results included, and the points on which the literature disagrees; for F7 estimators and published values of tensor and mixed bispectra; for F9 the stochastic Runge-Kutta schemes paper B names, with their order conditions; for F11 what paper A's section does and any numerical follow-up; for F12 and F13 what a well-posed formulation would be, in a paragraph each, as open. (b) per item a line 'reference exists: exact limit / published simulation / none (new result)'. (c) one table at the end: item, best reference, what a like-for-like run needs. Enter the claims in the knowledge base with machine locators. Post to E-stoch-inf, core and orch. Records, commit, push."
+  }
+ ]
+}

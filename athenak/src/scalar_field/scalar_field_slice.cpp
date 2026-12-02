@@ -103,6 +103,14 @@ void ScalarField::InitialSlice(ParameterInput *pin, const Real phib0, const Real
     }
   }
 
+  if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
+    if (printed) {
+      SliceFatal("<problem> slice_delta_pi = printed is a control of the single field");
+    }
+    MultiInitialSlice(pin, windowed, stencil);
+    return;
+  }
+
   // tables, amplitudes of epoch 0 and mode functions; Startup does not repeat this.
   // The background of the lockstep data is that of the problem generator itself: the
   // box means that NoiseSetup takes carry the rounding of a sum over all cells.
@@ -222,6 +230,9 @@ void ScalarField::InitialSlice(ParameterInput *pin, const Real phib0, const Real
     z0(m,ikh,k+ks,j+js,i+is) += c_k*amp;
     z0(m,ichi,k+ks,j+js,i+is) *= (1.0 - 0.5*p*psi);
   });
+
+  // tensor part of the slice (scalar_field_noise_tensor.cpp): gt_ij and At_ij
+  if (tens_active) { NoiseTensorSlice(windowed); }
 
   if (global_variable::my_rank == 0) {
     std::printf("ScalarField: initial slice with the perturbations of %d modes (window "

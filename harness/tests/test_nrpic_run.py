@@ -18,7 +18,10 @@ rc_fixture.fake_dispatch, as the dispatcher would run them. Decision 0039 item 5
 --status, card-hours summed over its jobs; D's chain with a record while still submitted; malformed lists
 refused with what is wrong) and the checksum cache (.nrpic/sha256cache.json: unchanged tree hashed no
 more, a touched file alone, a byte changed with size and time kept missed by the cached pass and caught by
---full, a new file hashed by finish; racy entries; four threads at most).
+--full, a new file hashed by finish; racy entries; four threads at most). Decisions 0067 item 3 and 0068
+item 4: --keep-rst N and --keep-rst-list L of a chain (checked as the chain script checks them, refusals before
+anything is registered, the dry run and manifest unchanged without them, KEEP_RST and KEEP_RST_LIST reaching the
+chain's config.sh and the manifest with them, and what a resume in place without them does).
 """
 import json
 import os
@@ -254,6 +257,12 @@ def main():
          f"chain finished after two segments (jobs {cm['slurm']['job_ids']})", json.dumps(cm, indent=1)[:2000])
     c.ok(cm["resources"]["segments_max"] == 2 and "MAX_SEGMENTS=2" in cfg,
          "chain capped at floor(2 h / 59 min) = 2 segments (MAX_SEGMENTS)")
+    cset = json.load(open(os.path.join(cod, ".nrpic", "launch.json")))["set"]
+    c.ok(cset == {"ATHENA_EXE": os.path.join(fx["fakebin"], "athena"), "JOB_NAME": crid, "PARTITION": "preempt",
+                  "MAX_SEGMENTS": "2", "SLURM_TIME": "00:59:00", "ATHENA_WALL": "00:50:00"}
+         and "KEEP_RST" not in cfg and not any(k.startswith("keep_rst") for k in cm["resources"]),
+         "without --keep-rst the chain's start gets the six variables it got before, its config.sh has no KEEP_RST, "
+         "the manifest no keep_rst", json.dumps(cset) + "\n" + cfg)
     c.ok(os.path.isfile(os.path.join(cod, "out2.txt")) and run_cmd(A, ["verify", crid]).returncode == 0,
          "restart segment ran; chain outputs re-verified")
 
@@ -295,6 +304,8 @@ def main():
     # 15. the checksum cache of finish and verify (decision 0039 item 5)
     checksum_cache(c, fx, A)
     hasher_unit(c, fx)
+    # 16. retention of restart files of a chain: --keep-rst, --keep-rst-list (decisions 0067 item 3, 0068 item 4)
+    keep_rst(c, fx, A)
     return c.done()
 
 
@@ -575,6 +586,228 @@ def hasher_unit(c, fx):
     h6.digests(rels)
     c.ok(h6.stats["rehashed"] == 12 and any("unreadable" in n for n in h6.stats["notes"]),
          "hasher: an unreadable cache is ignored with a note, every file hashed", json.dumps(h6.stats["notes"]))
+
+
+def load_nrpic_run(wt):
+    """The worktree's harness/bin/nrpic-run as a module (its main() is not run)."""
+    import importlib.machinery
+    import importlib.util
+    loader = importlib.machinery.SourceFileLoader("nrpic_run_under_test", os.path.join(wt, "harness", "bin", "nrpic-run"))
+    mod = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    loader.exec_module(mod)
+    return mod
+
+
+def chain_job_ids_of(od):
+    """The job ids chain/events.log of a chain names (`submitted job N`)."""
+    p = os.path.join(od, "chain", "events.log")
+    return re.findall(r"submitted job (\d+)", open(p).read()) if os.path.isfile(p) else []
+
+
+def chain_config(od):
+    """KEEP_RST and KEEP_RST_LIST as the chain's jobs read them: chain/config.sh sourced by bash (None: not set)."""
+    r = F.sh(["bash", "-c", 'unset KEEP_RST KEEP_RST_LIST; source "$1/chain/config.sh" || exit 1; '
+              'printf "%s\\0%s\\0%s\\0" "${KEEP_RST-<unset>}" "${KEEP_RST_LIST-<unset>}" "$MAX_SEGMENTS"', "_", od],
+             check=False)
+    vals = r.stdout.split("\0")[:3] if r.returncode == 0 else ["<unreadable>"] * 3
+    return {k: (None if v == "<unset>" else v) for k, v in zip(("KEEP_RST", "KEEP_RST_LIST", "MAX_SEGMENTS"), vals)}
+
+
+def keep_rst(c, fx, A):
+    """Decisions 0067 item 3 and 0068 item 4: --keep-rst N and --keep-rst-list L of `nrpic-run submit --launcher chain`
+    become KEEP_RST and KEEP_RST_LIST of scripts/submit_chain.sh. The check agrees with the script's own
+    check_keep_rst (run by bash from the fixture's copy) over a table of cases; where nrpic-run is stricter (an empty
+    N or list, a newline in the list, N beyond bash's integers) it refuses. Refused through the command line inside a
+    dispatch, so that a missing check would register and submit: N = 1, N = abc, a list without N, an entry with a
+    slash, with a star, the options with launcher batch and with a local run; nothing registered or committed. The dry
+    run without them prints what it printed before (no variable, no field), with them the same manifest plus
+    resources.keep_rst (and keep_rst_list) and the line of the two variables. Submitted: KEEP_RST=3 (and a list)
+    reach the chain's start (chain/config.sh, launch.json) and the manifest, also after finish. A chain resumed in
+    place by submit_chain.sh without KEEP_RST in its environment loses the setting (config.sh is written anew at
+    every start): a wrapper that continues a chain passes it again."""
+    adeck = "tracks/A-emd-pbh/inputs/chain.athinput"
+    runs = os.path.join(A, "tracks", "A-emd-pbh", "runs")
+    scr = os.path.join(fx["repo"], "scratch", "A-emd-pbh")
+    wt = F.H.Worktree(A)
+
+    def chain(purpose, extra, gh="2", dry=False):
+        return (["submit", "--kind", "scouting", "--gate", "G3", "--purpose", purpose] + (["--dry-run"] if dry else [])
+                + ["--launcher", "chain", "--gpu-hours", gh] + extra + ["--", adeck, "time/tlim=1"])
+
+    def snap():
+        return (sorted(os.listdir(runs)), sorted(os.listdir(scr)), F.sh(["git", "-C", A, "rev-parse", "HEAD"]).stdout,
+                F.sh(["git", "-C", A, "status", "--porcelain"]).stdout)
+
+    def dry_manifest(out):
+        """(the manifest of a dry run with its run id and time replaced, the lines after it)"""
+        k = out.rindex("}") + 1
+        m = json.loads(out[:k])
+        text = out[:k].replace(m["run_id"], "<RID>").replace(m["registered"], "<T>")
+        return json.loads(text), out[k:].strip().splitlines()
+
+    # the check of nrpic-run against the check of the chain script, case by case
+    R = load_nrpic_run(A)
+    src = open(os.path.join(A, "scripts", "submit_chain.sh")).read()
+    fn = re.search(r"^check_keep_rst\(\) \{.*?^\}$", src, re.S | re.M)
+    if not c.ok(fn, "keep-rst: the fixture's scripts/submit_chain.sh has check_keep_rst (release core-v0.12 on)"):
+        return
+
+    def script_accepts(n, lst):
+        env = F.H.boot_env()
+        env.pop("KEEP_RST", None)
+        env.pop("KEEP_RST_LIST", None)
+        env.update({k: v for k, v in (("KEEP_RST", n), ("KEEP_RST_LIST", lst)) if v is not None})
+        return F.sh(["bash", "-c", fn.group(0) + "\ncheck_keep_rst"], env=env, check=False).returncode == 0
+
+    def harness_accepts(n, lst):
+        try:
+            R.check_keep_rst({"launcher": "chain", "keep_rst": n, "keep_rst_list": lst})
+            return True
+        except R.H.HarnessError:
+            return False
+    same = [("3", None), ("2", None), ("03", None), ("1", None), ("0", None), ("abc", None), ("-3", None),
+            ("2.5", None), (" 3", None), (None, "10"), ("1", "7"), ("3", "fake.00001.rst, 7"),
+            ("3", "pop.00012.rst 12,13"), ("3", "x.rst,"), ("3", " 7 , 8 "), ("3", "../x.rst"), ("3", "rst/x.rst"),
+            ("3", "*.rst"), ("3", "x?.rst"), ("3", "[ab].rst"), ("3", "x.RST"), ("3", "7,,8"), ("3", ",7"),
+            ("3", "x.rst\t7"), ("3", "~/x.rst")]
+    got = [(n, lst, script_accepts(n, lst), harness_accepts(n, lst)) for n, lst in same]
+    differ = [g for g in got if g[2] != g[3]]
+    c.ok(not differ and sum(g[2] for g in got) == 7,
+         f"keep-rst: nrpic-run accepts and refuses as check_keep_rst of the chain script does, in {len(same)} cases "
+         f"({sum(g[2] for g in got)} accepted by both)", repr(differ or got))
+    stricter = [("", None), ("3", ""), ("3", "   "), ("3", "7\n../x.rst"), ("99999999999999999999", None)]
+    got = [(n, lst, script_accepts(n, lst), harness_accepts(n, lst)) for n, lst in stricter]
+    c.ok(all(g[2] and not g[3] for g in got),
+         "keep-rst: nrpic-run refuses what the script would take as absent or read in part (an empty N, an empty or "
+         "blank list, a list over two lines, N beyond bash's integers)", repr(got))
+
+    # refusals through the command line, inside a dispatch: nothing registered, submitted or committed
+    refusals = [("N = 1", chain("keep 1", ["--keep-rst", "1"]), "--keep-rst '1' must be a whole number of at least 2"),
+                ("N = abc", chain("keep abc", ["--keep-rst", "abc"]), "--keep-rst 'abc' must be a whole number"),
+                ("a list without --keep-rst", chain("list alone", ["--keep-rst-list", "10"]),
+                 "--keep-rst-list is given without --keep-rst N"),
+                ("a list entry with a slash", chain("slash", ["--keep-rst", "3", "--keep-rst-list", "7,../x.rst"]),
+                 "entry '../x.rst' is neither a file number nor a restart file name"),
+                ("a list entry with a star", chain("star", ["--keep-rst", "3", "--keep-rst-list=*.rst"]),
+                 "entry '*.rst' is neither a file number nor a restart file name"),
+                ("launcher batch", ["submit", "--kind", "scouting", "--gate", "G3", "--purpose", "batch keep",
+                                    "--launcher", "batch", "--list", "tracks/A-emd-pbh/inputs/batch.txt", "--wall",
+                                    "00:10:00", "--keep-rst", "3"], "for --launcher chain only"),
+                ("a local run", ["submit", "--kind", "scouting", "--gate", "G1", "--purpose", "local keep",
+                                 "--keep-rst-list", "7", "--allow-no-venv", "--", "true"], "for --launcher chain only")]
+    for what, args, key in refusals:
+        before = snap()
+        with F.fake_dispatch(fx["repo"], A, "A-emd-pbh") as denv:
+            r = run_cmd(A, args, env=denv)
+        c.ok(r.returncode == 1 and key in r.stderr and snap() == before,
+             f"keep-rst: {what} is refused with a clear message before anything is registered or submitted", r.stderr)
+
+    # dry runs: absent as before; given, the same manifest plus the fields, and the line of the variables
+    r0 = run_cmd(A, chain("keep none", [], dry=True))
+    r1 = run_cmd(A, chain("keep none", ["--keep-rst", "3"], dry=True))
+    r2 = run_cmd(A, chain("keep none", ["--keep-rst", "03", "--keep-rst-list", "fake.00001.rst, 7"], dry=True))
+    if not c.ok(r0.returncode == r1.returncode == r2.returncode == 0, "keep-rst: three dry runs of a chain",
+                r0.stderr + r1.stderr + r2.stderr):
+        return
+    (m0, t0), (m1, t1), (m2, t2) = dry_manifest(r0.stdout), dry_manifest(r1.stdout), dry_manifest(r2.stdout)
+    c.ok("KEEP_RST" not in r0.stdout and "keep_rst" not in r0.stdout
+         and t0 == ["(dry run: nothing written, nothing started)"]
+         and list(m0["resources"]) == ["nodes", "gpus", "cores", "walltime_s", "wall_limit", "segments_max",
+                                       "gpu_hours_requested", "gpu_hours", "particles"],
+         "keep-rst: the dry run without the options shows no variable and no field (resources as before)", r0.stdout)
+    res1, res2 = m1["resources"], m2["resources"]
+    c.ok(res1.get("keep_rst") == 3 and "keep_rst_list" not in res1 and res2.get("keep_rst") == 3
+         and res2.get("keep_rst_list") == "fake.00001.rst, 7"
+         and list(res2)[list(res2).index("segments_max") + 1:][:2] == ["keep_rst", "keep_rst_list"],
+         "keep-rst: the manifest records resources.keep_rst (an int, '03' read as 3) and keep_rst_list as given, after "
+         "segments_max", json.dumps(res1) + "\n" + json.dumps(res2))
+    for m in (m1, m2):
+        m["resources"].pop("keep_rst", None)
+        m["resources"].pop("keep_rst_list", None)
+    c.ok(json.dumps(m1, indent=2) == json.dumps(m0, indent=2) == json.dumps(m2, indent=2),
+         "keep-rst: apart from those fields the manifests with and without the options are the same, byte for byte")
+    c.ok(t1[0] == "chain start environment adds: KEEP_RST=3" and len(t1) == 2
+         and t2[0] == "chain start environment adds: KEEP_RST=3 KEEP_RST_LIST='fake.00001.rst, 7'" and len(t2) == 2,
+         "keep-rst: the dry run prints the variables the chain's start gets", "\n".join(t1 + t2))
+
+    # submitted: KEEP_RST=3 reaches the chain's start and the manifest; a resume in place without it drops it
+    with F.fake_dispatch(fx["repo"], A, "A-emd-pbh") as denv:
+        r = run_cmd(A, chain("chain keeping three restart files", ["--keep-rst", "3"], gh="1"), env=denv)
+    rid = run_id_from(r.stdout)
+    if not c.ok(r.returncode == 0 and rid, "keep-rst: a chain of one segment with --keep-rst 3 submitted",
+                r.stdout + r.stderr):
+        return
+    od = os.path.join(scr, rid)
+    cfg = chain_config(od)
+    lset = json.load(open(os.path.join(od, ".nrpic", "launch.json")))["set"]
+    st = F.sh([os.path.join(A, "scripts", "submit_chain.sh"), "--status", od], cwd=A, env=F.H.build_env(wt), check=False)
+    c.ok(cfg["KEEP_RST"] == "3" and cfg["KEEP_RST_LIST"] == "" and lset.get("KEEP_RST") == "3"
+         and "KEEP_RST_LIST" not in lset and manifest(A, "A-emd-pbh", rid)["resources"].get("keep_rst") == 3
+         and "retention: KEEP_RST=3" in st.stdout,
+         "keep-rst: KEEP_RST=3 reaches the chain's start (chain/config.sh, launch.json, --status) and the manifest",
+         json.dumps(cfg) + json.dumps(lset) + st.stdout[-600:])
+    wait_until(lambda: chain_status(od) in ("DONE", "FAILED"), 180)
+    jids = chain_job_ids_of(od)            # the resume finds no job of the chain still in the (fake) queue
+    wait_until(lambda: all(os.path.isfile(os.path.join(fx["state"], j, "end")) for j in jids), 60)
+    sets = {"ATHENA_EXE": lset["ATHENA_EXE"], "PARTITION": "preempt", "MAX_SEGMENTS": "2", "SLURM_TIME": "00:59:00",
+            "ATHENA_WALL": "00:50:00", "JOB_NAME": rid}
+    r = F.sh(["scripts/submit_chain.sh", od, os.path.join(A, adeck), "time/tlim=1"], cwd=A,
+             env=F.H.build_env(wt, extra=sets), check=False)
+    cfg2 = chain_config(od)
+    c.ok(chain_status(od) in ("QUEUED", "RUNNING", "DONE") and "chain started" in r.stdout
+         and cfg2["KEEP_RST"] is None and cfg2["MAX_SEGMENTS"] == "2",
+         "keep-rst: submit_chain.sh resumed in place without KEEP_RST in its environment writes config.sh anew without "
+         "it (a wrapper that continues a chain passes KEEP_RST and KEEP_RST_LIST again)",
+         r.stdout + r.stderr + json.dumps(cfg2))
+    wait_until(lambda: chain_status(od) == "DONE", 180)
+    wait_until(lambda: run_cmd(A, ["finish", rid]).returncode == 0, 60, 1.0)
+    mf = manifest(A, "A-emd-pbh", rid)
+    c.ok(mf["status"] == "completed" and mf["resources"].get("keep_rst") == 3,
+         "keep-rst: finish keeps resources.keep_rst", json.dumps(mf["resources"]))
+
+    # submitted with a list: both variables reach the chain; nothing named or among the newest two is removed. The
+    # manifest is committed at register and at finish through the pre-commit hook (harness/hooks/pre-commit of the
+    # fixture, installed for this case only), as on the live checkout
+    hooks = ["git", "-C", fx["repo"], "config"]
+    F.sh(hooks + ["core.hooksPath", os.path.join(fx["repo"], "harness", "hooks")])
+    try:
+        lid = keep_rst_list_chain(c, fx, A, chain, scr)
+    finally:
+        F.sh(hooks + ["--unset", "core.hooksPath"])
+    if lid:
+        log = F.sh(["git", "-C", A, "log", "--format=%s", "-2"]).stdout
+        c.ok(f"A(run): register {lid}" in log and f"A(run): finish {lid} (completed)" in log,
+             "keep-rst: the manifest with resources.keep_rst and keep_rst_list passed the pre-commit hook at register "
+             "and at finish", log)
+
+
+def keep_rst_list_chain(c, fx, A, chain, scr):
+    """A chain of two segments with --keep-rst 2 --keep-rst-list 'fake.00001.rst, 7' (the run id, or None)."""
+    with F.fake_dispatch(fx["repo"], A, "A-emd-pbh") as denv:
+        r = run_cmd(A, chain("chain with a list", ["--keep-rst", "2", "--keep-rst-list", "fake.00001.rst, 7"]),
+                    env=denv)
+    lid = run_id_from(r.stdout)
+    if not c.ok(r.returncode == 0 and lid, "keep-rst: a chain of two segments with --keep-rst 2 and a list submitted",
+                r.stdout + r.stderr):
+        return None
+    lod = os.path.join(scr, lid)
+    cfg = chain_config(lod)
+    lset = json.load(open(os.path.join(lod, ".nrpic", "launch.json")))["set"]
+    res = manifest(A, "A-emd-pbh", lid)["resources"]
+    c.ok(cfg["KEEP_RST"] == "2" and cfg["KEEP_RST_LIST"] == "fake.00001.rst, 7" and lset.get("KEEP_RST") == "2"
+         and lset.get("KEEP_RST_LIST") == "fake.00001.rst, 7" and res.get("keep_rst") == 2
+         and res.get("keep_rst_list") == "fake.00001.rst, 7",
+         "keep-rst: KEEP_RST=2 and KEEP_RST_LIST='fake.00001.rst, 7' reach the chain's start and the manifest",
+         json.dumps(cfg) + json.dumps(lset) + json.dumps(res))
+    wait_until(lambda: chain_status(lod) in ("DONE", "FAILED"), 180)
+    wait_until(lambda: run_cmd(A, ["finish", lid]).returncode == 0, 60, 1.0)
+    rst = sorted(os.listdir(os.path.join(lod, "rst")))
+    c.ok(chain_status(lod) == "DONE" and rst == ["fake.00001.rst", "fake.00002.rst"]
+         and manifest(A, "A-emd-pbh", lid)["status"] == "completed"
+         and F.sh(["git", "-C", A, "status", "--porcelain"]).stdout.strip() == "",
+         "keep-rst: the chain ran its two segments and kept both restart files; closed completed, the tree clean",
+         repr(rst) + chain_status(lod))
+    return lid
 
 
 HOLD = r'''#!/bin/bash

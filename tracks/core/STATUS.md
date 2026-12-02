@@ -1,43 +1,39 @@
 # STATUS of core
 
-gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 14 PASS, 4 FAIL: C1 ladder rows
-             3, 4 partial; C2 three-way convergence; C6 reproducibility package; C7 = C1).
-             What each missing item costs: OPEN.md, first section (C2 updated in batch 45).
-             Batch 45 (2026-11-29T08:46-09:20Z): round without AthenaK source change.
-headline:    Release core-v0.10 FINAL: RELEASE-v0.10.md first line "RELEASE core-v0.10
-             87da91ef... REGRESSION PASS, CARD CHECK PASS". Card check q0115 (job 5818)
-             judged by core-20261129-084920-c430b8c: K1-K4 held (continued = straight on the
-             card to 1.6e-14; Track A's reproducer as on processors). Branch merged at
-             37eeb029 (source = 87da91ef); merged serial build 75 of 75 identical to
-             core-v0.9 (core-20261129-085622-8097c58); branch tests byte-identical
-             (-090851-ee88c9c / -091042-9a656b9); restart test ALL OK (-090508-c44601d); MPI
-             smoke held (-085809-e7b9aa6). Executables scratch/core/exe/core_nrpic_v10/.
-             C2 first job (q0114, -041101-63301bc, reader -085040-37eeb02): N/4 stopped on
-             the block limit; N, 4N and one level fewer agree within the finder's scatter
-             (few 1e-4); the gauge leg (shift eta 1) drifts -6e-4 per M, 30-70x the mesh
-             leg. C2a not judged, C2b refuted (last find) / held (median), C2c, C2d refuted.
-             Second job q0122 queued (n33, l9, l9eta1), prediction C2-OS2.
-             NEXT_SOURCE.md item 0: ADM mass on spheres in a history (Track C S9, decision
-             0056 item 4), with source place, tests, and the offline route C can use now.
-last-result: K (core-20261129-084920-c430b8c, fig_card.png looked at); R10
-             (-085622-8097c58, figure -090456-f4595f2); C2-OS (-085040-37eeb02, figure
-             looked at)
-pending:     q0122 (core-c2-os2, priority 2, 0.8 card-hours asked, card build v09) waiting
-             for a free slot; no local run open
-next:        1. the clerk tags core-v0.10 (RELEASE-v0.10.md, outbox to orch 20261129T091500Z)
-             2. read q0122 against C2-OS2: extend c2_read.py to n33, l9eta1 and a slope
-                over 18-25 M, judge on both jobs' members together
-             3. a Fable session on NEXT_SOURCE.md item 0 (ADM mass on spheres), or the
-                offline integral script for Track C (analysis, no release)
-             4. C6: nrpic-stage verify with the rerun on a clean export; row 4 (a), (c),
-                (d) without a card; the oblate merge (row 3)
+gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 14 PASS, 4 FAIL: C1 and C7 ladder
+             rows 3, 4 partial; C2 three-way convergence; C6 reproducibility package).
+             What closes each and its cost: OPEN.md, first section (batch 46).
+             Batch 58 (2026-12-02T06:49-07:27Z): round without new AthenaK source.
+headline:    (1) RELEASE core-v0.12 FINAL on core/nrpic (several scalar fields; source 1bf92df8;
+             merge b1947f42). Decision 0068 item 3: K3R2 (K3P2 with the step x (1 - 1e-12),
+             run core-20261202-064958-2a716ac), judged by core-20261202-071225-1ac5d04: all four
+             criteria hold for both fields ((i) 0.70, 0.74 of 3 allowed; (ii) 2.66e-4 vs
+             3 x 2.11e-3, 6.84e-5 vs 3 x 1.19e-4; (iii) per mode 4.6e-9, 1.1e-9 vs 1e-8; (iv)
+             5.7e-9, 4.1e-9 vs 1e-7). Clause K3c recorded as failed as written and under 0067's
+             first rule, restated (dated) as (i)-(iv).
+             (2) Checks on the merged tree: R12m 75/75 (core-20261202-071342-dd86d31), KRm
+             29/29 + 70/70 (-071345-8b0dc5e), Q12m ALL OK (-071418-820af7d), B12m 88/88
+             (-071426-e32085a). RELEASE-v0.12.md first line RELEASE ...; earlier first lines
+             in its section History. CHANGELOG core-v0.12; interface texts multi_field.md (new
+             keys in the deck on a fresh start), noise_tensor.md 5 (eps2 sign), rng.md 6.2.
+             Executables scratch/core/exe/core_nrpic_v12/ (COMMIT, SHA256SUMS, READY).
+             (3) KEEP_RST in the usage text of scripts/submit_chain.sh (1d8d8e41).
+             (4) Posts: E (inbox 52: both sentences; the At_ij kick is a stage term in both
+             paths, no time interpolation), C (finder-or-mesh closed; NEXT_SOURCE item 15),
+             orch (release final; RULES.md line).
+last-result: release core-v0.12 final (RELEASE-v0.12.md, commit 221d6f51)
+pending:     clerk: merge core/nrpic to main, tag core-v0.12, release builds, INTERFACES,
+             CLAUDE.md row, RULES.md KEEP_RST line. No card job queued by core; no local run
+             open at close.
+next:        1. E's inbox 54 (measured momentum field, U32TO)
+             2. if E asks: At_ij self-convergence of the two paths (Courant 0.25/0.125/0.0625)
+             3. C2: reproduce h7's block count on processors before re-queueing it
+             4. NEXT_SOURCE items 14, 15
 blockers:    none
-needs:       orch: tag core-v0.10; a waiver line or a ruling for the pre-program
-             directories of rows 2 and 4 (C6), and for row 3 (OPEN.md item 1) (asked in
-             outbox 20261128T191100Z)
-offers:      core_nrpic_v10 executables; make_c2b.sh (C2 second job set-up);
-             dr_card_check.py; NEXT_SOURCE item 0 route for Track C
-budget:      G2 card-hours: used 20.72 + 0.34 (q0114) + 0.006 (q0115) = 21.07, left 18.9 of 40
-             before q0122 (0.8 asked); this session processors: two builds 3 jobs each
-             (about 6 min), R10 2 cores 8 min, Q10, M10, T10 (up to 6 cores, 2 min), C2
-             set-up 1 core 13 min, three analyses 1 core each
+needs:       orch: RULES.md line on KEEP_RST (outbox 20261202T064606Z (a))
+offers:      analysis/b58/k3r2_judge.py (four criteria of 0068 on three runs)
+budget:      card-hours: none used or queued. Processors: at most 6 cores at once (K3R2 1 core
+             1325 s; R12m 3 cores 322 s; Q12m 1; B12m 2; readings under a minute). Disk
+             written: K3R2 0.05 GB, R12m about 7.5 GB (outputs of both executables),
+             B12m 0.23 GB, Q12m 0.69 GB, core_nrpic_v12 0.97 GB, merge clone
+             scratch/core/tmp/merge_v012 0.18 GB (development, not evidence).

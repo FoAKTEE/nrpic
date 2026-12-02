@@ -83,6 +83,12 @@ def cell_entity(i, j, k):
 # athenak/src/utils/rng_mesh.hpp)
 MODE_ENTITY_OFFSET = 1 << 20
 STOCHASTIC_MODE_BIT = 1 << 16
+# degrees of freedom of the mode-keyed draws of <scalar_field> noise = mukhanov_sasaki
+# (twin of StochasticModeDof in athenak/src/utils/rng_mesh.hpp): the curvature
+# perturbation and the two polarisations of the tensor sources
+STOCHASTIC_DOF_SCALAR = 0
+STOCHASTIC_DOF_TENSOR_PLUS = 1
+STOCHASTIC_DOF_TENSOR_CROSS = 2
 
 
 def _mode_index(n):
@@ -112,6 +118,13 @@ def stochastic_mode_stream(dof=0):
     if d.size and int(d.max()) >= STOCHASTIC_MODE_BIT:
         raise ValueError("the degree of freedom of a mode stream must be below 2**16")
     return stream(STREAM_STOCHASTIC, d | np.uint64(STOCHASTIC_MODE_BIT))
+
+
+def stochastic_field_dof(row):
+    """Degree of freedom of quantum mode alpha = row + 1 of several scalar fields: 0 for
+    the first (the draws of the single field), 2 + row for the others, clear of the two
+    tensor polarisations 1 and 2 (twin of StochasticFieldDof, utils/rng_mesh.hpp)."""
+    return 0 if row == 0 else row + 2
 
 
 def mulhi64(a, b):
