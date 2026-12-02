@@ -157,7 +157,7 @@ def main():
 
     res["wall_s"] = time.time() - t_start
     with open(os.path.join(out, "tests.json"), "w") as fp:
-        json.dump(res, fp, indent=1)
+        json.dump(res, fp, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
 
     # ---------------- figure
     fs.use_style()
@@ -202,7 +202,7 @@ def main():
     ax.set_ylabel(r"$\Delta^2\,\Omega_{\rm GW}/A^2$")
     ax.legend(loc="lower center")
     fs.save(fig, os.path.join(out, "fig_tests"))
-    print(json.dumps({k: (v.get("pass", v.get("pass_")) if isinstance(v, dict) else v) for k, v in res.items()}))
+    print(json.dumps({k: (v.get("pass", v.get("pass_")) if isinstance(v, dict) else v) for k, v in res.items()}, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
 
 if __name__ == "__main__":
