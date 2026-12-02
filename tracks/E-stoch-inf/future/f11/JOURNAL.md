@@ -490,3 +490,19 @@ E-20261202-103103-d14ebee, `cmp_lean_P32a.json`):
 Consequence for CARDS.md: dN may be dumped at 0.2 (lean); the lapse on slices N_b <= 4 needs 0.1. The sigma = 0.1
 entries (where the paired lapse agrees to 1 per cent) and the linear entry keep 0.1; sigma = 1 and 0.5 entries and
 the 256^3 entries use 0.2 and state the 3 per cent lapse error at N_b <= 4.
+
+Outcome of entry 9 for P64b (member E-20261202-100219-ba625e5, 64^3, sigma = 0.1, band [2, 4.77], exit 0, 123
+cycles, 46 min on one core, 1.6 GB; analysis E-20261202-104900-58222bd, `pair_P64b.json`, `fig_R3v2_P64b.png`
+looked at; no cell censored): HELD. Against a3tau corr 1.00000 at every slice, rel rms 7e-4, 1.0e-3, 1.3e-3,
+1.5e-3 at N_b = 3..6 (bar 3e-3), skewness 0.569/0.569, 0.306/0.307, 0.151/0.151 at N_b = 4, 5, 6 (bar 0.01); the
+lapse on the slice to rel rms 1.5-2.4 per cent. So at 64^3 too the full lattice at sigma = 0.1 is paper A's system
+with the proper-time clock, cell by cell.
+New, and larger than at 32^3: with the band reaching N_b = 4.77 the completions of the noise separate strongly.
+Skewness of dN at N_b = 5, 6: a3 (paper A as printed) 0.593, 0.446; a3tau (= lattice) 0.307, 0.151; m1 -0.110,
+-0.440; var(a3)/var(lattice) 1.10, 1.07 at N_b = 5, 6 (32^3: 1.005). The clock term a3 - a3tau grows from 0.06
+(band to 4.08) to 0.29-0.30 (band to 4.77), the multiplier term a3 - m1 from 0.16 to 0.70-0.89. Reading
+[JUDGEMENT, not tested]: modes that cross the window after the end of ultra-slow roll (N_b > 3.05) meet cells
+whose lapse alpha - 1 is of order 0.1, so evaluating the noise at proper time or at the uniform-field label, and
+multiplying it by alpha^3 or by 1, differ at first order in alpha - 1 times the noise. P64a (sigma = 1, 64^3,
+E-20261202-095945-76795f6) is still running at this entry (about half way); it is read with
+`scripts/analyse_member.sh` as in the README.
