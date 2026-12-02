@@ -216,3 +216,11 @@ about +0.42 times the gradient-energy part of the separate-universe estimate min
 [JUDGEMENT, not a cause] The Z4c form read in the addendum (kinetic energy absent from d_t K, gradient energy adding
 expansion with quasi-static weight 1/3 in the metric alone) is consistent with the sign and size of b; the negative a
 has no account here.
+
+## Entry 8 (2026-12-02 02:24 PST): predictions for analysis B (64^3, list B64 still running)
+
+Beside entry 2's 64^3 criteria (M10, M12, spectator power falling by 4-64 against 32^3, chi-square p > 0.01, chi-R p >
+0.01): the 64^3 sign pair at s = 1 against the 32^3 even part at s = 100 (per unit s^2, Fourier coefficients |n_i| <=
+15, `cmp`): on the band |n| <= 4 correlation above 0.9 and rms ratio within [0.8, 1.25] (the long-wavelength
+second-order field is converged in the mesh); on 8-16 no prediction (rounding at s = 1 and resolution both act).
+Refuted (mesh convergence of the long-wavelength part) if the band-0-4 correlation is below 0.8.
