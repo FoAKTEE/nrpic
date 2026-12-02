@@ -4,7 +4,7 @@ Helper package of E-stoch-inf, batch 59, 2026-12-02 (decision 0058 items F12 and
 release processor build `/data/haiyangw/nrpic/.work/build_cpu_v12/src/athena` (core-v0.12, read-only); 0 card-hours.
 Specification `../plan/mf/SPEC_MULTIFIELD.md` with its accepted amendments (section 8), Track E's independent check
 `../mf_check/CHECK.md`, interface `coord/INTERFACES/multi_field.md`. Predictions and outcomes, failed ones included:
-`JOURNAL.md` (entries 0-6). Labels as CLAUDE.md; every number carries a run id.
+`JOURNAL.md` (entries 0-9). Labels as CLAUDE.md; every number carries a run id.
 
 **Decision 0069, said once for every second-order number below:** the release's kicks are first order; the kick
 option completed at second order (`noise_kick_consistent`, branch `core/kick-order2`) is not in core-v0.12 and does not
@@ -16,7 +16,7 @@ second-order completion.
 
 | Path | What |
 |---|---|
-| `JOURNAL.md` | predictions before each run, outcomes after (entries 0-6) |
+| `JOURNAL.md` | predictions before each run, outcomes after (entries 0-9) |
 | `CARDS.md`, `inputs/card_f12.list` | the 128^3 card entries proposed to the lead (C1 = SPEC M8, C2, C3), criteria fixed before any card run, card-hours, disk |
 | `scripts/f12ref.py` | references: `make` (decks and mode files; my Bunch-Davies modes on paper B's background), `predict` (spectator power and energy, second-order estimate, transfer T_RS by my own integration in e-folds, separate-universe delta N, f_NL, one-point detectability); extends `../plan/mf/twofield_ref.py` (imported) |
 | `scripts/f12ana.py` | analyses: `kicks` (M10, M11), `cross` (M12), `step` (M11 at half the step), `spect` (spectator spectrum, chi-R correlation), `twin` (amended M1 (ii)), `pair` (second order by the spectator's sign and scale), `cmp` (even parts across meshes), `turn` (transfer through the turn, overall sign pair); uses Track E's `../mf_check/mfcheck.py`, `mfref.py` (imported, with this directory's inputs) |
@@ -41,7 +41,9 @@ each; this package wrote about 6 GB under `scratch/E-stoch-inf/` (README section
 
 Run ids: decks and modes E-20261202-091151-a631058 (make; first make E-20261202-090824-d0f51fc); runs list A32
 E-20261202-091438-467508a, list B64 E-20261202-091435-e7305f9, list C32 (see JOURNAL); predict
-E-20261202-094103-9abbe1d; analyses A E-20261202-094237-c2a5f8d; analyses B (64^3, C32): JOURNAL entry 6. Figures named
+E-20261202-094103-9abbe1d; analyses A E-20261202-094237-c2a5f8d; C32 runs E-20261202-100956-86439a9; analysis C E-20261202-102117-7896b9e (void
+first attempt E-20261202-102040-333007f, JOURNAL entry 5); fit E-20261202-102244-8baca5d; analysis B (64^3)
+E-20261202-104253-2709683. Figures named
 are in the run directories `scratch/E-stoch-inf/<run_id>/` and were looked at.
 
 ### Part 1: a massless spectator beside paper B's quadratic inflaton (SPQ)
@@ -52,18 +54,18 @@ Bunch-Davies integration of the inflaton reproduces the release's mode file in m
 du/u to 1.4e-6 at all 56 shells (a global phase per shell is a convention), which fixes the code's quantum amplitude
 H*/m_Pl = 1.8924e-6 for the spectator's mode file [VERIFIED, E-20261202-091151-a631058, `fig_make_u11`].
 
-| Test (criterion of SPEC section 8 / JOURNAL entry 2) | 32^3 (E-20261202-094237-c2a5f8d) | 64^3 | Verdict |
+| Test (criterion of SPEC section 8 / JOURNAL entry 2) | 32^3 (E-20261202-094237-c2a5f8d) | 64^3 (E-20261202-104253-2709683) | Verdict |
 |---|---|---|---|
-| M10 kick fields I_1, I_2, J vs synthesis from the code's src and my draws (1e-10) | 4e-16 to 6.4e-16, every dump | see entry 6 | held |
-| M11 lockstep u, u' vs my integration (3e-4) | 3.96e-4 (u), 4.04e-4 (u') at worst, 3.05e-4 at the end | same mode set | failed as written (RK4 step error; top shell |n| = 8 against 6 on S2) |
+| M10 kick fields I_1, I_2, J vs synthesis from the code's src and my draws (1e-10) | 4e-16 to 6.4e-16, every dump | 6.0e-16, 6.1e-16 (J) | held |
+| M11 lockstep u, u' vs my integration (3e-4) | 3.96e-4 (u), 4.04e-4 (u') at worst, 3.05e-4 at the end | 2.4e-5, 2.5e-5 | 32^3 failed as written (RK4 step error; top shell abs(n) = 8 against 6 on S2); 64^3 held |
 | M11 at half the step (falls by 16 +- 1) | 15.6 to 16.7 at every dump from t = 1.5 | - | held (fourth order) |
 | M11 control "M_IJ diagonal" | identical to the reference (M_12 = 0 on this deck) | - | void |
-| M12 phi-chi cross power vs 0 (chi-square p > 0.01) | 55.6 for 54 shells, p = 0.41 | see entry 6 | held |
-| M12 vs the realisation's own (1e-3 of sqrt(P11 P22)) | 1.3e-6 (abs(n)^2 <= 9), 5.2e-3 (all) | see entry 6 | failed as written at the top shells (kh up to pi/2) |
-| spectator power at N_k + 3 vs own linear field (1e-3 low, 5e-3 all) | 1.8e-4 (k <= k_max/2), 8.1e-3 (all) | see entry 6 | low held, all failed as written at 32^3 |
-| spectator power vs expectation (chi-square p > 0.01) | 71.2 for 54, p = 0.058 | see entry 6 | held |
+| M12 phi-chi cross power vs 0 (chi-square p > 0.01) | 55.6 for 54 shells, p = 0.41 | 55.5, p = 0.42 | held |
+| M12 vs the realisation's own (1e-3 of sqrt(P11 P22)) | 1.3e-6 (abs(n)^2 <= 9), 5.2e-3 (all) | 1.6e-7, 1.2e-4 | 32^3 failed as written at the top shells (kh up to pi/2); 64^3 held |
+| spectator power at N_k + 3 vs own linear field (1e-3 low, 5e-3 all) | 1.8e-4 (k <= k_max/2), 8.1e-3 (all) | 3.9e-6, 1.9e-4 (falls by 45, 43) | 32^3 low held, all failed as written; 64^3 held; the fall (4-64 predicted) held |
+| spectator power vs expectation (chi-square p > 0.01) | 71.2 for 54, p = 0.058 | 71.0, p = 0.060 | held |
 | spectator ensemble power at the end over (H_k/2 pi)^2 - 1 | -0.0061 at every shell (predict run; core T4: -0.0061 to -0.0064) | - | [VERIFIED by the reference] |
-| no chi-R cross-correlation at first order (chi-square p > 0.01) | 51.1 for 54, p = 0.59 | see entry 6 | held |
+| no chi-R cross-correlation at first order (chi-square p > 0.01) | 51.1 for 54, p = 0.59 | 51.1, p = 0.59 | held |
 | amended M1 (ii): spectator off vs the single-field run (1e-5) | 5.6e-7 (phi, K, chi), 2.1e-6 (Pi) | - | held |
 
 Second order (the new question). By the chi -> -chi symmetry of this deck (V_2 even, V_12 = 0, Pi_b2 = 0, no field-2
@@ -83,7 +85,7 @@ E-20261202-102117-7896b9e, `fig_pair_32s100`; fit E-20261202-102244-8baca5d), ev
 | correlation with the kinetic part E2 / the gradient part G = E1 - E2, band |n| <= 4 | -0.60 / +0.55 |
 | two-variable fit even = a E2 + b G, band |n| <= 4 (all cells) | a = -0.107 (-0.139), b = +0.425 (+0.440), R^2 = 0.65 (0.67) |
 | odd part in s (mixed phi-chi terms) | exactly zero (bitwise mirror runs at s = +-1): the chi -> -chi symmetry |
-| mesh leg | not on processors (the 64^3 scale-100 run costs 82 min of a core); card entry C3 (64^3 and 128^3) |
+| mesh leg 32^3 (s = 100) vs 64^3 (s = 1 pair, E-20261202-104253-2709683) | band abs(n) <= 4: correlation 0.9991, rms ratio 1.004; 4-8: 0.994, 1.015; 8-12: 0.96, 1.19; 12-16: 0.83, 1.77 (rounding and the 32^3 mesh): the long-wavelength part is converged to about 1 per cent; 128^3 is card entry C3 |
 
 Reading [JUDGEMENT]: the spectator moves the curvature perturbation at exactly second order, by about 2e-8 of it at
 paper B's amplitude, i.e. far below anything observable; the energy-density (separate-universe, slow-roll delta N)
@@ -138,8 +140,8 @@ C32 1.05 GB; analyses a few MB). Nothing deleted.
 
 ## Not done (stated plainly)
 
-- The 64^3 leg of the second-order spectator effect (scale 100) and every 128^3 run: card entries C1-C3 (CARDS.md),
-  not queued (helpers do not queue).
+- The 64^3 run at spectator scale 100 (the 64^3 leg used the s = 1 pair, rounding-limited near the grid scale) and
+  every 128^3 run: card entries C1-C3 (CARDS.md), not queued (helpers do not queue).
 - M4/M8 at 64^3 and 128^3 for the turn (C1); the second-order field through the turn beyond a size statement (C2 and a
   second-order gauge map, which does not exist here).
 - A curvaton-like case with an analytic delta-N f_NL (PLAN F7-c): no locator in the corpus (kb request below).

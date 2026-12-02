@@ -225,7 +225,7 @@ Beside entry 2's 64^3 criteria (M10, M12, spectator power falling by 4-64 agains
 second-order field is converged in the mesh); on 8-16 no prediction (rounding at s = 1 and resolution both act).
 Refuted (mesh convergence of the long-wavelength part) if the band-0-4 correlation is below 0.8.
 
-## Entry 9 (2026-12-02 02:48 PST): outcomes of list B64 and analysis B (entries 2 and 8)
+## Entry 9 (2026-12-02 02:43 PST): outcomes of list B64 and analysis B (entries 2 and 8)
 
 Runs SPQ64p, SPQ64m, SPQ64z (E-20261202-091435-e7305f9: 5176, 5259, 5134 s on one core each); analysis
 E-20261202-104253-2709683 (`fig_kicks_SPQ`, `fig_spect_SPQ` (32 and 64), `fig_cmp_32s100_vs_64s1` looked at;
