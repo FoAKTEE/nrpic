@@ -289,14 +289,14 @@ core-20261202-112116-314c2c7 looked at):
   points 1.2e-9 at r = 20 and 2.8e-11 at r = 40.
 - Track C's table cluster (b = 0.1, Z = 0.56, 10^6 particles, its G3 deck of mesh A) at t =
   0: M_psi = 0.99999999 at r = 25, 50, 100, 200 against the table's M_ADM = 1 (C's offline
-  shells: 1 to 2e-4); M_adm = (1 + 1/2r)^3 to 1e-8; m_out: @@C2@@.
+  shells: 1 to 2e-4); M_adm = (1 + 1/2r)^3 to 1e-8; m_out: 0 on those four spheres, as the particle file says (outermost particle at 19.25); on a fifth sphere at r = 10 inside the cluster 0.038309783184679 against 0.038309783184684 summed from the file (run core-20261202-113643-d613eaa).
 - Restart: a run continued from the restart file of cycle 4 appends to the file of the
   earlier segment after removing the records it writes again (one header, cycles 0 to 8);
   with periodic faces the file is byte-identical to the straight run's; with outflow faces
   the continued records differ by 8.3e-15 relative (the Z4c state after a restart there is
   not bit-exact, section 9 and CLAUDE.md). Rounding realisations (step changed by 1e-12
-  either way): @@P@@.
+  either way): the record of cycle 8 moves by 7.7e-14 relative (run core-20261202-113643-d613eaa).
 Not done: the Oppenheimer-Snyder collapse to 25 M (T3 of the list) and any card run (card
-check queued, @@Q@@); a run on several MPI ranks; a refined mesh that changes during the run
+check queued, queue entry q0163); a run on several MPI ranks; a refined mesh that changes during the run
 (the block of each point is looked up at every record, so it should work: not run); the
 term oint Gamma~^i dS_i as a column of its own.

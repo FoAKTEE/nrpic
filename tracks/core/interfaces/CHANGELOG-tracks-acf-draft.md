@@ -3,7 +3,7 @@
 ## core-v0.13 or later (proposed): spread of capped clouds by the cloud shape; ADM mass on spheres; finder grid warning
 
 Source: branch `core/tracks-acf` on release core-v0.12. With the two options absent every
-output has the bytes of core-v0.12 (regression @@RG2@@); one line of the log is new.
+output has the bytes of core-v0.12 (regression run core-20261202-121135-156e029 on the final build, 75 of 75 items identical with release core-v0.12 (before the rewording of the warning: core-20261202-112132-473b42e, the same)); one line of the log is new.
 
 Options (each read only if present):
 - `<particles> deposit_cap_spread = uniform | shape` (absent: uniform). `shape`: a cloud
@@ -30,4 +30,4 @@ flag, one array, one branch), `particles/nrpic_mpi.cpp` (one stop), `z4c/fastflo
 (constructor), `z4c/z4c.hpp` (one block of members), `z4c/z4c.cpp`, `z4c/z4c_tasks.cpp`,
 `driver/driver.cpp` (one call each), `CMakeLists.txt` (one line).
 
-Not done: see the three interface sections; the card check (@@Q@@) has not run.
+Not done: see the three interface sections; the card check (queue entry q0163) has not run.

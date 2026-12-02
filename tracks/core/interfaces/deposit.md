@@ -169,7 +169,7 @@ the filter across refinement levels (section 4); cells with a non-positive deter
 
 `<particles> deposit_cap_spread = uniform | shape`, read only if present; absent or
 `uniform`: the rule of section 3 (every leaf cell of a lattice cell of the cloud gets the
-same density), byte for byte the release (regression @@RG2@@).
+same density), byte for byte the release (regression run core-20261202-121135-156e029 on the final build, 75 of 75 items identical with release core-v0.12 (before the rewording of the warning: core-20261202-112132-473b42e, the same)).
 
 With `shape`, a leaf cell finer than the lattice of the cloud gets the integral of the cloud
 SHAPE over it: per direction F(x_hi) - F(x_lo), F the integral of the centred B-spline of
@@ -190,7 +190,7 @@ by the leaf volume (`nrpic.cpp`: `NrpicShapeCdf`, branch `if (cap_shape)` of
   (same run). A regular lattice deposits a uniform density: (max - min)/mean 0 to 1.7e-15
   (run core-20261202-111428-44b5130, group U).
 - `deposit_adaptive`: the restart block `NRPDEP01` holds the density the caps are read from
-  and knows nothing of the spread; a continued run: @@R@@.
+  and knows nothing of the spread; a continued run: the 20 rows of `nrpic.hst` after the restart are identical as text to the straight run's (pcs, shape; run core-20261202-113643-d613eaa, group R).
 - Cost: only the leaf cells under the shape are visited, ((nb-1) r + 1)^3 against nb^3 r^3
   for r leaf cells per lattice cell and direction. Measured at r = 16 on one core, per
   particle and deposit: cic 0.50 ms against 2.64 ms uniform, tsc 2.9 against 8.3, pcs 8.5
@@ -220,7 +220,7 @@ deck) does not hold for cic; it holds for pcs.
 
 Stops: with `deposit_fine_shape = true` (two rules for the same cells); on several MPI
 ranks (the part of a cloud on another rank is spread by `nrpic_mpi.cpp`, not extended).
-Not done, not tested: a card run (queued, @@Q@@); a coupled run to a later time with the
+Not done, not tested: a card run (queued, queue entry q0163); a coupled run to a later time with the
 option (only t = 0 of Track A's member and flat-space runs of 2 to 40 steps); eight
 particles per root cell (A's P2p data); more than 16 leaf cells per lattice cell; the
 Newtonian mode; refinement that changes during the run. Example:

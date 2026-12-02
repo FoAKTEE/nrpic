@@ -369,7 +369,11 @@ build: RG2.)
 - **P HOLDS**: the puncture run with the step changed by 1e-12 either way: last record (cycle
   8) differs by 7.7e-14 and 7.6e-14 relative. B3 and B4 repeat (8.3e-15; byte-identical).
 
-### Outcome RG2: run 
+### Outcome RG2 (04:22 PST), run core-20261202-121135-156e029
+
+**RG2 HOLDS**: the final processor build (the one published) against release core-v0.12: 75 of
+75 items identical, classes a, b, a+b, other empty, verdict PASS. (The first attempt of this
+run was refused by `nrpic-run` because the worktree held uncommitted files; nothing ran.)
 
 ### Prediction K (card check, one queue entry, list `analysis/tracks_acf/card.list`, about 0.1 card-hours; card against processor, the processor twins by `acf_card.py run`)
 
@@ -388,3 +392,35 @@ build: RG2.)
 - **K5** `k5_*` (16^3 leaves per lattice cell, 2000 particles, 40 cycles): time of the deposit
   (run minus `k5_nodep`) with shape below uniform, for cic and for pcs. No bound on the
   ratio: reported.
+
+### Entered and published (04:10 to 04:25 PST)
+
+- Processor twins of the card list: run core-20261202-115215-6906bf3 (k1_dcs, k1_dcs_u, k2_adp,
+  k2_adp_B, k3_adm, k4_fw: exit 0 each).
+- Card check: queue entry **q0163** (`core-acf-card`, priority 2, batch, 0.25 card-hours asked),
+  NOT RUN when this session ended. Judge it with
+  `python3 tracks/core/analysis/tracks_acf/acf_card.py judge <card run dir>
+  scratch/core/core-20261202-115215-6906bf3 --base scratch/core/core-20261202-113643-d613eaa/B_rst_A
+  --plus .../B_cflp --minus .../B_cflm` (the judge was not run on a card directory: the names of
+  the card logs are taken by glob; check K4 and K5 by hand if they come back empty).
+- Executables: `scratch/core/exe/core_tracks-acf/` (athena_cpu, athena_gpu, COMMIT, SHA256SUMS,
+  READY, examples/ with the decks and files of the card list).
+- Disk: `tracks/core/disk/DISK-tracks-acf.md` (a file of its own so that the lead's `DISK.md` on
+  `core/nrpic` merges without a conflict).
+
+## Handoff (for a reader with no memory)
+
+Done and tested on processors: (A) `<particles> deposit_cap_spread = shape`, (B) `<z4c>
+adm_mass_*` with the file `<basename>.adm_mass.txt`, (C) the start-up warning of the finder.
+Interface texts: `interfaces/deposit.md` section 8, `diagnostics.md` section 12,
+`finder_stop.md` section 9; draft changelog `interfaces/CHANGELOG-tracks-acf-draft.md`.
+Two findings against the source list: the spread by the shape is NOT continuous for the
+cloud of two cells at Track A's particle numbers (sheets of 47 per cent; use pcs), and the
+ADM surface integral of a puncture at finite radius is M (1 + M/2r)^3, not M (the second
+column M_psi is what equals M).
+Not done: the card check (q0163 pending); the Oppenheimer-Snyder run with the mass record
+(T3 of the list); a coupled run with the spread beyond t = 0; eight particles per root cell;
+several MPI ranks; the threaded executable is not published; no release file or merge into
+`core/nrpic` (the lead's). Failed predictions are recorded in entries 1 to 4 (M2 one range, M3
+undecided, B1 two bounds, B3, A three bounds, K one range, C2 one range, W first rule).
+Cost of the session: processors only, at most 6 cores; no card time used.

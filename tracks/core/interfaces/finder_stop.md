@@ -350,5 +350,5 @@ but the log changes; the line holds none of the words by which the byte regressi
 log lines. How "not the deck's" is known: a value the code added carries the comment
 "Default value added at run time" in the parameter dump, also after a restart; the
 constructor reads the dump.
-Tests (puncture deck with a `<fastflow>` block; run @@W2RUN@@): @@W2@@. Byte
-regression @@RG2@@. Not tested on a card (K4 of the card check).
+Tests (puncture deck with a `<fastflow>` block; run core-20261202-113643-d613eaa): deck without the keys: one line; both keys in the deck: none; only `ntheta = 17` in the deck: one; two horizons: one; a restart of the first: one; a restart of the second: none; a restart of the first with 17 and 16 on the command line: none. Byte
+regression run core-20261202-121135-156e029 on the final build, 75 of 75 items identical with release core-v0.12 (before the rewording of the warning: core-20261202-112132-473b42e, the same). Not tested on a card (K4 of the card check).
