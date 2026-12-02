@@ -224,3 +224,22 @@ Beside entry 2's 64^3 criteria (M10, M12, spectator power falling by 4-64 agains
 15, `cmp`): on the band |n| <= 4 correlation above 0.9 and rms ratio within [0.8, 1.25] (the long-wavelength
 second-order field is converged in the mesh); on 8-16 no prediction (rounding at s = 1 and resolution both act).
 Refuted (mesh convergence of the long-wavelength part) if the band-0-4 correlation is below 0.8.
+
+## Entry 9 (2026-12-02 02:48 PST): outcomes of list B64 and analysis B (entries 2 and 8)
+
+Runs SPQ64p, SPQ64m, SPQ64z (E-20261202-091435-e7305f9: 5176, 5259, 5134 s on one core each); analysis
+E-20261202-104253-2709683 (`fig_kicks_SPQ`, `fig_spect_SPQ` (32 and 64), `fig_cmp_32s100_vs_64s1` looked at;
+`fig_cross_SPQ`, `fig_pair_64s1` written).
+- M10 at 64^3 HELD: 6.0e-16 (I_1, I_2), 6.1e-16 (J).
+- M11 at 64^3 HELD: lockstep u, u' against my integration 2.4e-5, 2.5e-5 at worst (dt halved: 32^3's 3.05e-4 / 16 =
+  1.9e-5 expected for the RK4 step error).
+- M12 at 64^3 HELD: chi-square 55.5 for 54, p = 0.42; against the realisation's own 1.6e-7 (|n|^2 <= 9) and 1.2e-4 at all
+  shells (the 32^3 failure at the top shells is the mesh: it falls by 43).
+- Spectator power against its own linear field: 3.9e-6 (k <= k_max/2), 1.9e-4 (all) at N_k + 3: HELD at 64^3 (1e-3,
+  5e-3), falling from 32^3 by 45 and 43 (prediction: between 4 and 64, HELD; sixth-order space and fourth-order time
+  together); expectation chi-square p = 0.060, chi-R p = 0.59 (same realisation as 32^3): HELD.
+- Entry 8 HELD: the 64^3 even part at s = 1 against the 32^3 even part at s = 100 (per unit s^2): band |n| <= 4
+  correlation 0.9991, rms ratio 1.004; 4-8: 0.994, 1.015; 8-12: 0.961, 1.19; 12-16: 0.83, 1.77 (rounding at s = 1 and
+  the 32^3 mesh). The long-wavelength second-order effect of the spectator is converged between 32^3 and 64^3 to
+  about 1 per cent; the grid-scale part is not, and is not used.
+- The 64^3 s = 1 even part relates to the estimates as on 32^3 (|n| <= 4: corr -0.59 with E2, +0.56 with G).
