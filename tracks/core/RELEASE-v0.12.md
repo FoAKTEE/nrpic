@@ -120,7 +120,24 @@ against K3P (fields at the dumps of t = 0 and 1.5; Q per shell with `q_reading` 
 mf_card.py on both directories). Figures `fig_k1_desitter`, `fig_k_card`, `fig_k5_odd`
 looked at.
 
-## Left for the release session (after the card check holds)
+## After the ruling (batch 55 state; nothing below was done, by decision 0063 item 2)
+
+If the ruling lets the release go on, these are ready and need no new run:
+- Processor evidence of the release candidate's builds of the trial-merge tree (source = the
+  branch's 1bf92df8, athenak/src tree 6b877f9c), all held: R12, T12, M12 (batch 52); **B12**
+  core-20261202-055249-2989dd2 (T15 and T16 rerun with the serial build: 88 of 88 files
+  identical with the branch's runs); **Q12** core-20261202-055253-56c8da8 (`restart_test.py`
+  against core-v0.11: ALL OK); **MP12** core-20261202-055328-8f4cd8d (MPI build, one rank =
+  serial byte for byte, two ranks = one rank).
+- Builds in `scratch/core/tmp/trial_v012/.work/`: `build_cpu_v12rc` (serial, sha256
+  36c641be...), `build_cpu_mpi_v12rc` (3b9b6f92...), `build_omp_v12rc` (threaded, 846d1e4b...,
+  run in no test).
+- Drafts (not in force): `tracks/core/analysis/b55/drafts/` (`changelog_v012.md`, `READY_v12`,
+  `RELEASE-v0.12.draft.md` with placeholders for the card table, `rng.md.v012` with the
+  section 6.2 row for dof 3, 4, 5).
+- The steps below, unchanged.
+
+## Left for the release session (after the card check holds; state of batch 52)
 
 1. Real merge into core/nrpic and the source comparison with fdbcaf36 (above).
 2. CHANGELOG.md section core-v0.12 from the branch's draft (seven option groups, no change

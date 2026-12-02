@@ -4274,7 +4274,7 @@ shell; for |n| <= 6 the largest difference is below 1e-8; the difference over th
 own per-shell error stays below 0.1 at every shell. Refuted (and then the failure reaches the
 shells the earlier K3 judged) if a shell with |n| <= 6 exceeds 1e-6.
 
-### Outcome KS (06:11Z), run core-20261202-060947-86b5e38 (figure `fig_k3c_shells.png` looked at)
+### Outcome KS (06:10Z), run core-20261202-060947-86b5e38 (figure `fig_k3c_shells.png` looked at)
 
 At t = 1.5217 (equal on both sides), of 214 shells: **Q_1 116 shells over 1e-6, the first at
 |n| = 9.54; Q_2 88 shells, the first at |n| = 10.82**; largest 2.66e-4 (Q_1, |n| = 16) and
