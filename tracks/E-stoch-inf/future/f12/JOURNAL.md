@@ -208,3 +208,11 @@ s^2 (pair_32s100_last.npz of E-20261202-102117-7896b9e), on all cells and on Fou
 on the band |n| <= 4 with R^2 above 0.5 there (the two single correlations were -0.60 and +0.55 with E2 and G
 themselves positively correlated); refuted if either sign differs or R^2 < 0.3. Whatever the fit gives, it describes
 the first-order kick's second-order field on one mesh and names no mechanism (decision 0069).
+
+Outcome of entry 7 (run E-20261202-102244-8baca5d; numbers only, no figure of its own: the scatter is panel (b) of
+`fig_pair_32s100`): HELD. Band |n| <= 4: a = -0.107, b = +0.425, R^2 = 0.65; band 4-8: -0.216, +0.424, R^2 0.75;
+band 8-16: -0.238, +0.160, R^2 0.86; all cells: -0.139, +0.440, R^2 0.67. The long-wavelength even part of zeta is
+about +0.42 times the gradient-energy part of the separate-universe estimate minus 0.11 times its kinetic part.
+[JUDGEMENT, not a cause] The Z4c form read in the addendum (kinetic energy absent from d_t K, gradient energy adding
+expansion with quasi-static weight 1/3 in the metric alone) is consistent with the sign and size of b; the negative a
+has no account here.
