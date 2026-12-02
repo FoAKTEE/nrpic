@@ -813,3 +813,14 @@ Predictions for R24 (run_all, 2 cores): no stop (every quoted string on its line
 to R23's; ledger.csv equal to R23's up to the run id except 31 new rows (13 + 18); a new table "beyond the two papers".
 Compile: no undefined references or citations; 42 to 44 pages; PDF under 5 MB after ghostscript. Refuted by a stop, a
 changed data figure, or a ledger difference outside the new rows.
+
+## Entry 42 (2026-12-02 13:35 UTC, lead of E, batch 59): outcome of R24 (E-20261202-125600-2fb4d49)
+
+Entry 41's predictions hold: no stop; every data-figure PNG byte-identical to R23's (cmp over all PNGs, 0 differ);
+ledger.csv 233 lines against 202 (31 new rows: the 13 of the new section and the 18 of repro/gaps; no other row
+changed by section, quantity and value); 15 tables (the new one, Table XX, "beyond the two papers"). Compile: 0
+undefined references or citations, 0 overfull boxes, 44 pages; PDF 5.46 MB, ghostscript /default with duplicate-image
+detection 4.88 MB (committed). Checker: hits as before (long decimals of Sec. V, the comoving-curvature naming, figure
+legends of the scripts); the new section adds one (f_NL = 0.014), kept. Pages 19-20 (new section), 25 (verdict table of
+repro/gaps) and 41 (new ledger table) read at 75 dpi. One wording change after reading (statistics "beyond first order",
+not "beyond its variance", decision 0069), recompiled, 44 pages.
