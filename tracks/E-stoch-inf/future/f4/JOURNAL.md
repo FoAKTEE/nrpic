@@ -218,8 +218,9 @@ judged in entry 8 (its first run is invalid as a test, entry 6).
   1.0013.
 - Z2 HELD: power of the zeta map outside the injected modes 6e-16 of its variance (zero to rounding; the measure
   finds 3.7e-2 for zeta + 5 zeta^2, development check); skewness 0.033 for every box-S member (the same draws). The
-  map is linear to rounding here because on the lower slope N(phi) has d2N/dphi2 = V''-free slow roll: the
-  quadratic term is (V'/2V) delta phi ~ 1e-8 of the linear one; and phi, Pi themselves carry no power outside the
+  map is linear to rounding here because the cells are on the lower slope's attractor at t = 5, where (slow roll,
+  V'' = 0) N(phi) = int V/V' dphi has d2N/dphi2 = 1: the quadratic term is (V'/2V) delta phi ~ 3e-5 x 2e-6 ~ 4e-11
+  of the linear one [JUDGEMENT, order of magnitude]; and phi, Pi themselves carry no power outside the
   injected modes (0 and 4e-16), chi 5e-12, K 1e-8. So the 32^3 runs say nothing about f_NL beyond "consistent with
   STOLAS's -1.44e-3 +- 2.77e-3 (L761)"; any statistic beyond first order depends on the second-order completion of
   the kicks (decision 0069), which these first-order runs do not contain.
