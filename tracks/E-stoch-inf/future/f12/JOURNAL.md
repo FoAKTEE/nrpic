@@ -3,7 +3,7 @@
 Helper of E-stoch-inf, batch 59, 2026-12-02. Labels as CLAUDE.md. Predictions are written here before each run;
 outcomes after it, failed ones included. Every number carries a run id.
 
-## Entry 0 (2026-12-02 01:10 PST): plan
+## Entry 0 (2026-12-02 01:05 PST): plan
 
 Executable under test: the release processor build `/data/haiyangw/nrpic/.work/build_cpu_v12/src/athena`
 (core-v0.12, read-only); 0 card-hours. Decks:
@@ -20,7 +20,7 @@ the expectation with the sampling error; first-order cross-correlation of chi wi
 of the delta-N map against an estimate from the spectator's energy density; TQ: transfer T_RS per shell, mesh against
 my own integration in e-folds and against delta N. Decision 0069 caveat on every second-order number.
 
-## Entry 1 (2026-12-02 01:12 PST): prediction for the make step
+## Entry 1 (2026-12-02 01:07 PST; committed 01:08 before the run): prediction for the make step
 
 My Bunch-Davies integration of the inflaton (start at k = 1000 aH, background integrated backward from (phi*, Pi*),
 amplitude H*/m_Pl = (H*/Mpl)/sqrt(8 pi) with H*/Mpl = 9.4869151038149e-06 of `ladder/scripts/ladder_lib.py` L35)
@@ -44,7 +44,7 @@ raw complex numbers differ by a phase per shell (1.52 as before). The normalisat
 units is confirmed, so the spectator's u_22 (same machinery) is trusted. Decks, mode files and cases.json of this run
 are copied to `inputs/`; TQ_modes.txt is byte-identical to `../mf_check/inputs/M4_modes.txt`.
 
-## Entry 2 (2026-12-02 01:20 PST): predictions for lists A32 and B64 (release build, processors)
+## Entry 2 (2026-12-02 01:14 PST; time corrected from the commit): predictions for lists A32 and B64 (release build, processors)
 
 SPQ (32^3: s2 = +1, -1, 0, +2, +1 at cfl 0.125; 64^3: +1, -1, 0), SF32 (single field), TQ32 (both scales +1 and -1).
 Criteria of SPEC_MULTIFIELD section 8 (A2-A6), fixed before these runs:
@@ -71,7 +71,7 @@ Criteria of SPEC_MULTIFIELD section 8 (A2-A6), fixed before these runs:
   realisation within 3 sampling sd of its expectation at every shell but one or two.
 Refuted (each) if the number is outside the bound; failures stay on record.
 
-## Entry 3 (2026-12-02 01:45 PST): numbers of the predict step, and predictions fixed before the pair and turn analyses
+## Entry 3 (2026-12-02 01:42 PST; time corrected from the commit): numbers of the predict step, and predictions fixed before the pair and turn analyses
 
 Predict step: run E-20261202-094103-9abbe1d (`fig_predict.png` looked at). Its numbers:
 - SPQ: box sigma_R at the end (lattice sum) 1.54e-5; sigma_chi 4.58e-7; the spectator's per-shell ensemble power at
@@ -109,7 +109,7 @@ Predictions for the analyses (registered after this entry is committed):
   5e-5 ~ 1e-6 if delta N governs it, but the 32^3 mesh's truncation of a quadratic field may dominate [JUDGEMENT]: no
   criterion, a size statement only (decision 0069).
 
-## Entry 4 (2026-12-02 01:55 PST): first outcomes of analyses A (run E-20261202-094237-c2a5f8d), and a new run
+## Entry 4 (2026-12-02 01:44 PST; time corrected from the commit): first outcomes of analyses A (run E-20261202-094237-c2a5f8d), and a new run
 
 Outcomes (figures `fig_kicks_SPQ`, `fig_cross_SPQ`, `fig_step_SPQ`, `fig_spect_SPQ`, `fig_twin`, `fig_pair_32`,
 `fig_turn_TQ` in the run directory; looked at below, entry 5):

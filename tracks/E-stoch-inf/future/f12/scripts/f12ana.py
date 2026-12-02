@@ -259,9 +259,14 @@ def grad2(f, N):
 
 
 def cmd_pair(a):
+    """Even part of the delta-N map in the spectator's mode scale. --p is the run at scale s (--s), --m its mirror
+    (-s; when absent, the chi -> -chi symmetry of the deck is used: zeta(-s) = zeta(s), odd part 0), --z scale 0,
+    --p2 scale 2 s. Every even-part number is divided by s^2 (the value at s = 1 if the part is quadratic)."""
     names = ["phi", "Pi", "chi", "K", "phi2", "Pi2"]
-    Dp, Dm, Dz = MC.dumps(a.p), MC.dumps(a.m), MC.dumps(a.z)
+    Dp, Dz = MC.dumps(a.p), MC.dumps(a.z)
+    Dm = MC.dumps(a.m) if a.m else Dp
     Dp2 = MC.dumps(a.p2) if a.p2 else None
+    s2 = a.s * a.s
     rows = []
     estE1 = estE2 = None
     tprev = None
@@ -272,12 +277,12 @@ def cmd_pair(a):
         _, fz = MC.read_fields(pz, names)
         t = hp["time"]
         zp, zm, zz = zeta_map(fp_), zeta_map(fm), zeta_map(fz)
-        ze = 0.5 * (zp + zm) - zz
-        zo = 0.5 * (zp - zm)
+        ze = (0.5 * (zp + zm) - zz) / s2
+        zo = 0.5 * (zp - zm) / a.s
         N = fp_["phi"].shape[0]
-        # energy density of the spectator in the run with scale +1: Pi_chi^2/2 + chi |grad chi_field|^2/2 (gt ~ delta)
-        kin = 0.5 * fp_["Pi2"] ** 2
-        grd = 0.5 * fp_["chi"] * grad2(fp_["phi2"], N)
+        # energy density of the spectator in the run at scale s, divided by s^2: Pi_chi^2/2 + chi |grad chi|^2/2 (gt ~ delta)
+        kin = 0.5 * fp_["Pi2"] ** 2 / s2
+        grd = 0.5 * fp_["chi"] * grad2(fp_["phi2"], N) / s2
         Hb = -float(np.mean(fz["K"])) / 3.0
         rho_b = 3 * Hb ** 2 / (8 * math.pi)
         s1 = (kin + grd - np.mean(kin + grd)) / rho_b * Hb       # d zeta/dt of the estimate (dN = H dt)
@@ -302,9 +307,10 @@ def cmd_pair(a):
         if Dp2 is not None:
             _, f2 = MC.read_fields(Dp2[j], names)
             z2 = zeta_map(f2)
-            pred = zz + 2 * zo + 4 * ze
-            rec["scale2_residual_over_even"] = float(np.sqrt(np.mean((z2 - pred) ** 2)) / max(np.sqrt(np.mean((4 * ze) ** 2)), 1e-300))
-            rec["even_ratio_2_over_1"] = float(np.sum((z2 - zz - 2 * zo) * ze) / np.sum(ze * ze))
+            eraw = s2 * ze
+            pred = zz + 2 * a.s * zo + 4 * eraw
+            rec["scale2_residual_over_even"] = float(np.sqrt(np.mean((z2 - pred) ** 2)) / max(np.sqrt(np.mean((4 * eraw) ** 2)), 1e-300))
+            rec["even_ratio_2_over_1"] = float(np.sum((z2 - zz - 2 * a.s * zo) * eraw) / max(np.sum(eraw * eraw), 1e-300))
         rows.append(rec)
         last = (ze, zo, zz, estE1, estE2)
         print(f"t={t:.2f} rms zeta {rz:.3e} even {rec['rms_even']:.3e} odd {rec['rms_odd']:.3e} estE1 {rec['rms_estE1']:.3e} "
@@ -312,8 +318,10 @@ def cmd_pair(a):
               f"corrE2 {rec.get('corr_E2', float('nan')):.3f} slopeE2 {rec.get('slope_E2', float('nan')):.3f} "
               + (f"scale2 res {rec['scale2_residual_over_even']:.2e} ratio {rec['even_ratio_2_over_1']:.4f}" if Dp2 else ""), flush=True)
     os.makedirs(a.out, exist_ok=True)
+    np.savez(os.path.join(a.out, f"pair_{a.label}_last.npz"), even=last[0], zeta=last[2], estE1=last[3], estE2=last[4],
+             t=rows[-1]["t"], s=a.s)
     with open(os.path.join(a.out, f"pair_{a.label}.json"), "w") as fp:
-        json.dump(dict(label=a.label, rows=rows, caveat="decision 0069: first-order kick (release, option absent); second-order "
+        json.dump(dict(label=a.label, scale=a.s, rows=rows, caveat="decision 0069: first-order kick (release, option absent); second-order "
                        "scalar quantities depend on the second-order completion of the kicks"), fp, indent=1)
     fs, plt = figs()
     cols = fs.series_colors(5)
@@ -344,6 +352,50 @@ def cmd_pair(a):
     ax.set_xticks([]); ax.set_yticks([])
     fig.tight_layout()
     fs.save(fig, os.path.join(a.out, f"fig_pair_{a.label}"))
+
+
+def cmd_cmp(a):
+    """Compare the even parts (per unit s^2) of two pair analyses (`pair_<label>_last.npz`), possibly on different
+    meshes, through their Fourier coefficients at the wave vectors |n_i| <= 15 (cell-centred phases): rms ratio and
+    correlation over the coefficients, also per band of |n|."""
+    A = np.load(a.a); B = np.load(a.b)
+    m = 15
+    r = np.arange(-m, m + 1)
+    g = np.stack(np.meshgrid(r, r, r, indexing="ij"), -1).reshape(-1, 3)
+    n2 = (g * g).sum(1)
+    hemi = (g[:, 0] > 0) | ((g[:, 0] == 0) & (g[:, 1] > 0)) | ((g[:, 0] == 0) & (g[:, 1] == 0) & (g[:, 2] > 0))
+    nl = g[hemi & (n2 > 0)]
+    nn = np.sqrt((nl * nl).sum(1))
+    out = {"a": a.a, "b": a.b, "t_a": float(A["t"]), "t_b": float(B["t"]), "bands": []}
+    for key in ("even", "estE2"):
+        ca = R.coeffs(A[key], nl); cb = R.coeffs(B[key], nl)
+        corr = float(np.real(np.vdot(ca, cb)) / math.sqrt(np.real(np.vdot(ca, ca)) * np.real(np.vdot(cb, cb))))
+        out[key] = dict(corr=corr, rms_ratio_b_over_a=float(math.sqrt(np.real(np.vdot(cb, cb)) / np.real(np.vdot(ca, ca)))),
+                        rel_diff=float(math.sqrt(np.real(np.vdot(cb - ca, cb - ca)) / np.real(np.vdot(ca, ca)))))
+        for lo, hi in ((0, 4), (4, 8), (8, 12), (12, 16)):
+            sel = (nn > lo) & (nn <= hi)
+            if sel.sum() == 0:
+                continue
+            x, y = ca[sel], cb[sel]
+            out["bands"].append(dict(field=key, band=[lo, hi], count=int(sel.sum()),
+                                     corr=float(np.real(np.vdot(x, y)) / math.sqrt(np.real(np.vdot(x, x)) * np.real(np.vdot(y, y)))),
+                                     rms_ratio_b_over_a=float(math.sqrt(np.real(np.vdot(y, y)) / np.real(np.vdot(x, x))))))
+    print(json.dumps(out, indent=1))
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, f"cmp_{a.label}.json"), "w") as fp:
+        json.dump(out, fp, indent=1)
+    fs, plt = figs()
+    cols = fs.series_colors(3)
+    fig, ax = plt.subplots(1, 1, figsize=(4.6, 3.3))
+    ca = R.coeffs(A["even"], nl); cb = R.coeffs(B["even"], nl)
+    ax.loglog(np.abs(ca) + 1e-40, np.abs(cb) + 1e-40, ".", color=cols[0], ms=1.5, alpha=0.5)
+    lim = [max(1e-40, float(np.min(np.abs(ca)[np.abs(ca) > 0]))), float(np.max(np.abs(ca)))]
+    ax.plot(lim, lim, "-", color="0.5", lw=0.7)
+    ax.set_xlabel(f"|even coefficient| ({os.path.basename(os.path.dirname(a.a))})")
+    ax.set_ylabel("|even coefficient| (b)")
+    ax.set_title(f"{a.label}: even part per unit $s^2$, corr {out['even']['corr']:.3f}", fontsize=8)
+    fig.tight_layout()
+    fs.save(fig, os.path.join(a.out, f"fig_cmp_{a.label}"))
 
 
 # ------------------------------------------------------------------ the turn: transfer per shell
@@ -480,10 +532,12 @@ def main():
     ap.add_argument("--two"); ap.add_argument("--one")
     ap.add_argument("--p"); ap.add_argument("--m"); ap.add_argument("--z"); ap.add_argument("--p2")
     ap.add_argument("--label", default="32")
+    ap.add_argument("--s", type=float, default=1.0)
+    ap.add_argument("--a"); ap.add_argument("--b")
     ap.add_argument("--N1", type=float, default=2.75)
     a = ap.parse_args()
     {"kicks": cmd_kicks, "cross": cmd_cross, "step": cmd_step, "spect": cmd_spect, "twin": cmd_twin, "pair": cmd_pair,
-     "turn": cmd_turn}[a.cmd](a)
+     "turn": cmd_turn, "cmp": cmd_cmp}[a.cmd](a)
 
 
 if __name__ == "__main__":
