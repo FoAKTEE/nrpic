@@ -14,7 +14,7 @@ Run next: `cd /data/haiyangw/nrpic/wt/D-bh-dress && git merge --no-edit main && 
   git status --short && harness/bin/nrpic-queue list --owner D-bh-dress && squeue -u $USER`
 
 Files to read first: `STATUS.md`; `stage/G3/OPEN.md`; `g3/amend/JOURNAL.md` entries 18-21 (predictions and outcomes of
-this session); `DISK.md`; the orchestrator's answer to `outbox/<this session>__to-orch__g3-gauge-leg-refuted-16n.md`.
+this session); `DISK.md`; the orchestrator's answer to `outbox/20261202T095624Z__to-orch__g3-gauge-leg-refuted-16n.md`.
 
 ## Card entries in the shared queue
 
