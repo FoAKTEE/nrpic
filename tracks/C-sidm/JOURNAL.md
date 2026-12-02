@@ -2541,3 +2541,26 @@ about 0.01 at 100 M, 0.02 at 150 M).
   the three times [JUDGEMENT, 60 per cent]. Refuted: a step of 1 per cent or more (then a level face
   acts on the matter during the evolution, candidate (b)).
 - CT2.c (reading): |con_H| on B against A inside 2 M at each time (2.4-3.1 at t = 0).
+
+## 2026-12-02T13:00Z  batch 63: outcomes CT2.a (holds), CT2.b (holds), CT2.c (read): B's centre concentrates from the first 50 M on
+
+Run C-20261202-125201-313d543 (ct2_test.sh, six one-thread cases, closed: 55 outputs, 10.8 GB, of which
+the restart files each case writes at its end), reader C-20261202-125622-7ab9313 (ct_read.py per time);
+fig_ct.png of 50 and 150 M looked at (100 M read from its numbers): the panels' titles say "at t = 0"
+(written for test CT; cosmetic, the times are those of the directories).
+- CT2.a HOLDS: E_A/E_B in |x|_inf < 0.25 M = 0.969 (50 M), 0.951 (100 M), 0.882 (150 M), each inside its
+  predicted band (0.97-1.01, 0.92-0.99, 0.80-0.95); inside 0.5 M 0.983, 0.952, 0.894 (the refutation,
+  agreement within 1 per cent inside 0.5 M at all times, is not met). In shells (fig, panel b) B's
+  energy density rises above A's toward the centre (+5 per cent in the innermost shell at 50 M, more
+  than +10 per cent inside 0.5 M at 150 M) and falls below it outside about 1.8 M (0.994 at 2-6 M at
+  50 M; 0.96 at 3-4 M and 0.94 at 4-6 M at 150 M).
+- CT2.b HOLDS: the shell ratio moves across the faces at 1.95 and 3.9 M by -0.02 and -0.02 per cent
+  (50 M), -0.26 and -0.25 (100 M), -0.31 and -0.56 (150 M): no step of 1 per cent; the curve is smooth
+  through both faces (panel b), the small values are its slope over the 0.5 M window.
+- CT2.c (read): |con_H| B/A in cubes |x|_inf < 0.25, 0.5, 1, 2 M: 3.1, 3.5, 3.7, 3.9 (50 M), 4.1, 4.1,
+  4.0, 4.0 (100 M), 3.5, 4.0, 4.0, 3.9 (150 M), against 2.4-3.1 at t = 0: B's constraint residual grows
+  relative to A's in the first 50 M and then stays at about 4.
+Reading [JUDGEMENT]: the source at t = 0 is the same on A and B, and by 50 M B's centre is already 3 per
+cent denser; the departure starts at once and grows, rather than appearing at an instability. A level
+face does not act on the matter (CT2.b). Both candidates that remain, (a) the finer field and (d) the
+noise per cell, predict this; test (d) (q0164) separates them. No cause is named.

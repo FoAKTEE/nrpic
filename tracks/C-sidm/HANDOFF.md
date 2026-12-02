@@ -43,7 +43,7 @@ Start with:
   record through a collapse, needs a-c) and 20261202T124935Z (to orch: report, requests A and B).
 - Scripts: `longruns/scripts/make_decks_g3e.py`, `mr63.sh` (finder + shells + core's record, six
   cores), `mr_read.py`; `offline_grid.sh` takes "<lmax>n<ntheta>" grid tokens (e.g. 32n65).
-- Runs: IC C-20261202-122420-072e792; smoke C-20261202-122559-06acfd0; close of q0135
+- Runs: CT2 C-20261202-125201-313d543 with reader -125622-7ab9313; IC C-20261202-122420-072e792; smoke C-20261202-122559-06acfd0; close of q0135
   (C-20261202-062548-73b597c, 1.8192 card-hours); reader C-20261202-123031-9ed870f; processor readings
   C-20261202-123238-6ec5877 (12 cases; each wrote a 1.1 GB restart file at its end, superseded);
   reader C-20261202-124746-a7801f4.
@@ -52,10 +52,10 @@ Start with:
 
 1. q0164 and q0155: close and read (above); record in scope 0e/0f and OPEN.md; post to orch (0072 item 3
    rules after both).
-2. Cause tests through the evolution on processors: one-cycle dumps (`longruns/scripts/ct_test.sh`
-   pattern, `ct_read.py` with bins of A's cell) from A's and B's restart files at 50, 100, 150 M (before
-   B's collapse at 259 M): does the central E or the lapse depart between the meshes, and when?
-   Prediction first; check `uptime` before (two cores above a load of 110).
+2. Cause test CT2 is DONE (JOURNAL 13:00Z; ct2_test.sh, ct2_read.sh; runs C-20261202-125201-313d543,
+   -125622-7ab9313): B's centre is denser than A's from 50 M on (3, 5, 12 per cent at 50, 100, 150 M),
+   no level-face step. (a) and (d) remain; q0164 separates them. If q0164 stays stable, design a test of
+   (a) (prediction first) and propose it to the orchestrator.
 3. The orchestrator's rulings on requests A and B; core's OS entry with the record (0073 item 3) and the
    record's release (card check q0163).
 4. G2 leftovers: bracket-leg constraint histories figure; schem_ladder labels; OPEN.md 'runs'.

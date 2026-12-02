@@ -18,6 +18,9 @@ last-result: batch 63 (JOURNAL 2026-12-02, 12:25Z to the session entry):
              - core's mass record through the collapse (same run): t = 0 to 1.4e-8 (MR.0 held); M_psi
                at 100-200 M drifts up to 5e-3; M_adm(200) holds to 1.1e-4 after the gauge front
                (MR.1, MR.2 refuted as worded)
+             - cause test CT2 (C-20261202-125201-313d543, reader -125622-7ab9313): B's centre 3, 5, 12
+               per cent denser than A's at 50, 100, 150 M from the same t = 0 source; no level-face
+               step (CT2.a, CT2.b held); (a) and (d) remain
              - test (d) deck, particle file C-20261202-122420-072e792, smoke test
                C-20261202-122559-06acfd0 (SM3 held); entered as q0164 (priority 2, prediction QD)
 in-flight:   q0164 G3A-56-N8 (test (d), 0.56 on A at N = 125000, 600 M, priority 2, waiting; QD);
@@ -26,8 +29,8 @@ in-flight:   q0164 G3A-56-N8 (test (d), 0.56 on A at N = 125000, 600 M, priority
 budget:      G3 80 card-hours: used 26.65 (`nrpic-run budget`), requested 13 for the two waiting
              entries; no card job started this session
 next:        1. q0164 and q0155 end: close first, read with g3a_read.py; QD, Q52B; scope 0e/0f table
-             2. cause tests through the evolution on processors (one-cycle dumps from A's and B's
-                restart files at 50-150 M; ct_test.sh pattern; prediction first)
+             2. after q0164: if it collapses, (d) per 0072 item 3; if not, a processor test of (a)
+                (the field: B's metric with A's deposit, or a mesh-B member at 8 N) proposed to orch
              3. the orchestrator's rulings on requests A (G3A-56-s3) and B (B1(c) on M_adm(200))
 risks:       RISKS.md 1-40; 36 updated; 39 (horizon quadrature), 40 (M_psi drift) new
 open G2 owed: bracket-leg constraint histories in a package figure; two labels of
