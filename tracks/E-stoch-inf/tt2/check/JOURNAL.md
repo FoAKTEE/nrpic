@@ -162,3 +162,38 @@ from the odd part of chi (window-divided Hermite) and compares with P[odd g] at 
 - L2 (sizes, already visible in R2 and so not a prediction): leak/even rms on Q4 0.1-0.4
   and on Q8 20-40 late on 32 cells; 64 cells about 60 times less (R2 at t = 2.45: SR32
   2.38e-2, SR64 3.93e-4).
+
+## Entry 5, 2026-12-02 07:05 PST: outcomes of R5-R8 against C1-C5 and L1
+
+R5 (E-20261202-144010-09dd8cd), global from dump 1, max over t >= 2:
+- C1 HELD: scalar pairs Q4 6.4e-5 (US32x2) to 3.0e-4 (SR32 second seed); SR32 2.0e-4, US32
+  1.5e-4, SR64 1.1e-4, US64 8.0e-5. Q8 6.8e-4 to 2.1e-3 (predicted <= 2e-3: SR32 seed 2 at
+  2.1e-3 is just above, so C1 FAILED AS WRITTEN on Q8 for that pair by 7 per cent).
+- C2 HELD for t >= 1 except the first interval: UT32 Q4 <= 1.14e-3 (prediction <= 2e-3), matter
+  alone 2.0-2.8 (prediction >= 1), matter dropped 0.37-0.45 (prediction 0.3-0.5), Q3, Q4, Q11,
+  Q12 flipped 0.6-1.1 (prediction >= 0.5).
+- C3 FAILED AS WRITTEN: every second dump made d larger by only 2.0-2.2, not 4-16. Reading: my
+  residual is no longer interpolation-dominated; the scale-2 pair (Q4 6.4e-5 against 1.5e-4 at
+  scale 1, Q8 3.2e-4 against 1.3e-3) shows the rest is the run's rounding plus a route floor
+  of ~6e-5 from the kick period [JUDGEMENT from those two runs; not separated further]. It
+  does not put core's claim in question: nothing above rounding-plus-floor was left.
+- C4 HELD: geometric terms (1.7-2.5 per cent of X) resolved 50-200 times by matter-alone, and
+  each single geometric term flipped 6-30 times over my d.
+- C5 HELD in part: increments agree to 1e-3 - 3e-3 while the modes enter; after t ~ 2.5 the
+  increments shrink towards the integration error and the comparison loses meaning (not a
+  failure of the field; fig_increments).
+- Found on the way: the u2 stencil leak that core's reference omits is 1.1e-3 of X on Q8 in the
+  inflection deck at the end (US32), and at scale 2 it is the whole Q8 difference (3.2e-4 with
+  it, 1.96e-3 without, against core's reported 2.0e-3 floor). On Q4 it is <= 3e-7 of X.
+
+R6 (E-20261202-144815-9133092): L1 HELD on 32 cells (Q4 and Q8 d 5e-4 - 2.5e-3, rho >= 0.999998
+from t = 1.7) and on Q8 of 64 cells (1e-3); FAILED AS WRITTEN on Q4 of 64 cells (5e-2 - 0.1),
+where the leak is only ~30 times the rounding of one coefficient.
+
+R4/R8 (gauge): closed form of (G.1) on plane waves equals core's tool to 1e-15 (no prediction
+was written before R4 beyond "agrees"; outcome recorded). Unexpected: (G.1) and (9.1)+item 1
+differ on the mesh (9.8e-2 at N = 16, 1.3e-4 at 32, 2.0e-6 at 64; on the SR32 dump Q8 6.3e-3 of
+X), equal in the continuum (2e-15). Sizes on the dumps reproduce core's 2.6/2.9/6-13/31 per cent
+and the both-sectors shell ratios 2.07/4.80.
+
+Package closed: CHECK.md, README.md, figures in fig/ (looked at), scripts, manifests of R1-R8.
