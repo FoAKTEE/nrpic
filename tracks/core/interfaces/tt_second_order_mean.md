@@ -59,12 +59,15 @@ it is not the vacuum expectation value of the quantum calculation.
 (g) Found on the way, and verified against single runs: the ensemble the code draws is
 not isotropic. One complex draw per pair +-k with a complex mode function is a wave
 travelling into the hemisphere of the mode set (n_x > 0, ...). The mean power of a wave
-vector therefore depends on its direction (0.5 to 1 per cent in the kick decks from t =
-1, 11 per cent between the axes of shell 1 in the F6 form), and EVERY RUN carries a net
-field momentum: the box mean of Pi D_x phi of a single dump equals the travelling-wave
-sum of the transfer functions with the seed's |a_k|^2 to 6e-7 in the kick decks and is
-24 to 27 standard deviations from zero in the ensemble (section 7a). A homogeneous
-momentum density has no solution of the momentum constraint on a torus.
+vector therefore depends on its direction (within an orbit of the lattice symmetries
+0.5 to 1.4 per cent in the kick decks from t = 2, up to 6 per cent at t = 1; 11 per cent
+between the axes of shell 1 in the F6 form), and EVERY RUN carries a net field momentum:
+the box mean of Pi D_x phi of a single dump equals the travelling-wave sum of the
+transfer functions with the seed's |a_k|^2 to 6e-7 in the kick decks and is 24 to 27
+standard deviations from zero in the ensemble (section 7a). The box mean of the
+momentum constraint at second order holds no second-order field (its linear operator
+is a divergence): nothing but quadratic geometric terms of relative order eps1 can
+balance a homogeneous momentum density on a torus.
 
 (h) Not delivered: the ensemble mean of the stencil leak of the second-order conformal
 factor (it needs the second-order scalar sector; the column holds the exact symbol
@@ -320,7 +323,9 @@ Consequences, each measured:
 1. The mean power of a wave vector depends on its direction on the lattice. Only q ->
    -q is an exact symmetry of the mean. Spread of tr m_q within an orbit of the 48
    lattice symmetries: 0.6 to 1.0 per cent (16 cells, kicks, t = 1.2); zero to rounding
-   (8e-16) when the mode functions are made real (core-20261202-190130-3b6cd43). F6 form
+   (8e-16) when the mode functions are made real (core-20261202-190130-3b6cd43). At 32
+   cells, largest over the shells |n|^2 <= 16: 0.5 to 1.4 per cent at t = 1.96 and 2.95,
+   1.8 (slow roll) and 5.6 (inflection) at t = 0.98, 6.7 and 9.9 at t = 0.49. F6 form
    at t = 1: the x axis of shell 1 is 7 per cent below the mean of the three axes, the
    other two 3.5 and 3.9 per cent above.
 2. `which = "orbit"` is therefore an approximation. Its error for a shell mean, from the
@@ -339,10 +344,16 @@ Consequences, each measured:
    0.10, 0.015, 0.011. F6 deck at scale 1: -3.73e-4 +- 6.0e-6 at t = 0.40, -3.0e-6 at
    2.02 (measured in the run: -3.82e-4, -3.11e-6).
 4. [JUDGEMENT, TO VERIFY by Track E] 8 pi times this is a HOMOGENEOUS source of the
-   momentum constraint, which on a torus no D_j A^j_i can balance: a floor of the
-   momentum-constraint residual that does not converge with the mesh and scales as the
-   amplitude squared. Whether it is the residual Track E has been reading (its F4) was
-   not checked here.
+   momentum constraint. The box mean of that constraint at second order contains no
+   second-order field (D_j A^j_i - (2/3) D_i K is a divergence at linear order), so no
+   second-order completion of the slice or of the kicks can balance it; what stands
+   against it is the box mean of the quadratic geometric terms, of relative order eps1
+   (the total momentum of the first-order perturbation must vanish on a closed space
+   with translation symmetry: its linearisation-stability condition). Expected
+   signature: a momentum-constraint residual with a box mean along x that does not
+   converge with the mesh and scales as the amplitude squared. Whether it is the
+   residual Track E has been reading (its F4) was not checked here; the quadratic
+   geometric terms were not computed.
 5. [TO VERIFY at the sources, by kb or Track E] whether arXiv:2512.14649 and
    arXiv:2401.08530 prescribe one draw per pair +-k. A vacuum state sampled classically
    has two (the field and its momentum of a mode are then independent Gaussian

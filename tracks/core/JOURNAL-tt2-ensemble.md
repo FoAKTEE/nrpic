@@ -573,3 +573,8 @@ here before the reference runs) and the reference with the hemisphere of shell 1
 on the ratio of the shell means between the two windows within 5 per cent, and on the
 three axes over their mean within 0.02 each (the estimate has no metric terms and
 analytic mode functions). Refuted outside 15 per cent or 0.05.
+The estimate's number (run core-20261202-190817-6e12701, before the reference runs with
+the hemisphere): ratio of the shell-1 means between the windows **27.66**; the three
+axes over their mean, window at 12: 0.9241, 1.0356, 1.0402. (The reference's axes at t =
+1 are already known from the anisotropy run: 0.926, 1.035, 1.039; its RATIO of shell
+means is not.)
