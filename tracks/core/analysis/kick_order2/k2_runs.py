@@ -6,7 +6,8 @@ scalar kicks off), executed in parallel with the release executable.
 
 Cases: K0M (noise_tensor_scale = -1), K1P and K1M (damp_kappa1 = 1, scale +1 and -1),
 NK (noise_kick_tensor = false), N16 (noise_nmax2 = 16), K0P (the member itself, for a
-byte comparison with Track E's dumps).
+byte comparison with Track E's dumps), SP and SM (scalar sector alone, noise_mode_scale =
++1 and -1, a dump with the kick fields at every cycle, to t = 1.26).
 """
 import concurrent.futures
 import json
@@ -31,6 +32,15 @@ CASES = {
     "K1P": ["z4c/damp_kappa1=1.0"],
     "K1M": ["z4c/damp_kappa1=1.0", "scalar_field/noise_tensor_scale=-1.0"],
     "NK": ["scalar_field/noise_kick_tensor=false"],
+    # scalar sector alone, a dump with the kick fields at every cycle (prediction P5')
+    "SP": ["scalar_field/noise_tensor=false", "scalar_field/noise_mode_scale=1.0",
+           "scalar_field/dump_dt=-1.0", "scalar_field/dump_dcycle=1",
+           "scalar_field/dump_noise=true", "scalar_field/dump_magnitudes=false",
+           "time/tlim=1.26"],
+    "SM": ["scalar_field/noise_tensor=false", "scalar_field/noise_mode_scale=-1.0",
+           "scalar_field/dump_dt=-1.0", "scalar_field/dump_dcycle=1",
+           "scalar_field/dump_noise=true", "scalar_field/dump_magnitudes=false",
+           "time/tlim=1.26"],
     "N16": ["scalar_field/noise_nmax2=16",
             "scalar_field/noise_mode_file=" + os.path.join(HERE, "inputs", "modes_usr_n16.txt"),
             "scalar_field/noise_tensor_mode_file="
@@ -44,7 +54,10 @@ def run(name, out):
     t0 = time.time()
     env = dict(os.environ, OMP_NUM_THREADS="1")
     with open(os.path.join(rundir, "athena.log"), "w") as log:
-        proc = subprocess.run([EXE, "-i", DECK] + BASE + CASES[name] + ["-d", rundir],
+        # an override of the case replaces the one of the base list
+        keys = {a.split("=")[0] for a in CASES[name]}
+        base = [a for a in BASE if a.split("=")[0] not in keys]
+        proc = subprocess.run([EXE, "-i", DECK] + base + CASES[name] + ["-d", rundir],
                               cwd=rundir, stdout=log, stderr=subprocess.STDOUT, env=env)
     return name, proc.returncode, round(time.time() - t0, 1)
 

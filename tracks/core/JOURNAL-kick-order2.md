@@ -294,3 +294,27 @@ cut, shortened in the script afterwards).
   the Hamiltonian residual is predicted as well as the momentum residual. Its mean at
   t = 0 is -3.2e-11: the energy of the tensor field that the slice leaves out of the
   Friedmann constraint.
+
+## Entry 4 (2026-12-01 22:20 PST): prediction P5' for the scalar kick, before its runs
+
+P5 of entry 0 needed the first-order scalar fields at every step. They are taken from the
+run itself: two scalar-only runs SP, SM (`k2_runs.py`: the deck of U32S, noise_mode_scale =
++1 and -1, no tensor sector, dump_dcycle = 1 with dump_noise = true, to t = 1.26: 26
+cycles), release executable. Analysis `k2_scalar.py` (to be written before the dumps are
+read): at every cycle the kick increments sA_ij = fa (delta_ij I/3 - T_ij), sK = fk I,
+sPi = fpi I from the dumped fields I_R, T_ij and the factors of the `.modes` header;
+J_a = the momentum operator of the diagnostic applied to the increment (clone, with sA
+made trace-free with gt and the momentum density -sPi D_a phi), J_H = (4/3) K sK -
+2 At^ab sA_ab - 16 pi Pi sPi; even parts over the pair (the first-order parts are odd and
+cancel); the constraint subsystem with K_b, chi_b the box means, started from the even
+parts of M and of H (mean removed) of dump 0, Theta = Lam = 0 (the scalar slice has gt =
+delta and Gam = 0), Runge-Kutta steps of two cycles.
+
+Prediction: the even part of M of the pair, at every even cycle with 0.2 <= t <= 1.0,
+agrees with this: correlation >= 0.98 and rms ratio within [0.90, 1.10]. The control
+without sources leaves [0.80, 1.25] by t = 1.0 (otherwise the scalar kick is not tested,
+only the propagation of the slice's residual). Refuted: a correlation below 0.90 or a
+ratio outside [0.80, 1.25] at an even cycle in 0.2 <= t <= 1.0. What I do not know in
+advance: the size of the scalar residual against the tensor one (the estimate is eps1 R^2
+against h^2, of the same order since h^2 = 2 eps1 R^2 per polarisation pair), and how
+much of the even part is slice and how much kick.
