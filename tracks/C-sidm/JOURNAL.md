@@ -2446,7 +2446,7 @@ on G3A-60 seed 1 at 340 M (core-20261202-100149-059158f) that the round-sphere z
   Refuted: M_psi(100) or M_psi(200) departing from 1 by more than 2e-3 at any sample (then the record
   cannot stand in for the ADM mass at those radii on these slices), or m_out not monotone.
 
-## 2026-12-02T12:50Z  batch 63: outcomes OF60S3 (two hold, one refuted) and MR (MR.0 holds, MR.1 and MR.2 refuted as worded)
+## 2026-12-02T12:48Z  batch 63: outcomes OF60S3 (two hold, one refuted) and MR (MR.0 holds, MR.1 and MR.2 refuted as worded)
 
 Run C-20261202-123238-6ec5877 (mr63.sh, six cores, closed: 86 outputs, 14.5 GB, of which 12 restart
 files written at the cases' ends), reader C-20261202-124746-a7801f4 (mr_read.py); fig_mr.png looked at
@@ -2498,3 +2498,27 @@ difference, collisional minus collisionless twin, of M_adm at r = 200 sampled ev
 windows of a gauge front's passage (near t = r) left out; whether M_adm at 200 M holds the mass through
 a collapse with a known answer is what core's Oppenheimer-Snyder entry with the record (decision
 0073 item 3) must show first. Request to core in outbox (this session).
+
+## 2026-12-02T12:50Z  session C-sidm lead (batch 63)  commits f8b58d73b..(this entry's commit)  runs C-20261202-122420-072e792, -122559-06acfd0, -123031-9ed870f, -123238-6ec5877, -124746-a7801f4 (closed: C-20261202-062548-73b597c)
+
+- did: merged main (0072, 0073); entered test (d) of 0072 item 3 first (IC, deck make_decks_g3e.py,
+  smoke test, prediction QD; q0164, priority 2, 3 card-hours requested); closed q0135 (1.8192
+  card-hours, 74.0 GB) and read it (Q60S3); offline horizon at t_H + 100 on ntheta 33 and 65 and ADM
+  shells at 0 and 330 M; core's mass record (branch core/tracks-acf) on processors from q0135's
+  restart files at seven times through the collapse; acks 4; outbox to core (record, needs a-c) and
+  to orch (report, requests A and B); scope 0f, OPEN.md, review 25, RISKS 36/39/40, DISK.md.
+- found: 0.60 on mesh A collapses in three seeds (t_c 221.31, 224.79, 232.70 M); A's bracket stays
+  (0.56, 0.60). The horizon at t_H + 100 reads 1.0003 at ntheta 33 (trapped) and 1.0066 at ntheta 65
+  (not trapped, above the ADM mass). Core's record reads the table mass to 1.4e-8 at t = 0; through the
+  collapse its M_psi at 100-200 M drifts up to 5e-3, its M_adm(200) holds (1 + M/400)^3 to 1.1e-4 once
+  the gauge front has passed.
+- changed my mind about: M_psi as the energy column for B1(c) (it drifts; M_adm(200) is the candidate);
+  the expectation that the flow's surface would be less quadrature-sensitive than a round sphere (it
+  is not: 6.3e-3 from 33 to 65 points).
+- failed predictions: OF60S3.3 (|m(65) - m(33)| = 6.3e-3 against 2e-3), MR.1 and MR.2 as worded (record
+  vs shells 2.1e-3 and 3.8e-3; M_psi leaves the 2e-3 band). Failed runs: none. Deviation on record: the
+  refutation clause of OF60S3.3 is not applied as written (reason in the 12:48Z entry).
+- open: q0164 and q0155 waiting (two chains, at the limit); requests A (G3A-56-s3) and B (B1(c) on
+  M_adm(200)) to the orchestrator; cause tests through the evolution on processors.
+- card-hours: none started this session; closed this session 1.8192 (q0135); G3 used 26.65 of 80
+  (`nrpic-run budget`), 13 requested by q0155 and q0164.

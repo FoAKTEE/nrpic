@@ -1,37 +1,35 @@
 # STATUS of C-sidm
 
 gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with
-             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours; after q0132's
-             close 24.83 used, 3.93 reserved (q0135), 51.23 left before q0155's 10 are reserved).
-             K1, K1b FAILED as written (scope 0d); F1 FAILED on mesh B (scope 0e).
+             reservations (2026-11-27; coord/GATES.md). Working toward G3 (80 card-hours; 26.65 used
+             after q0135's close; q0155 10 and q0164 3 requested, so about 40.4 left).
+             K1, K1b FAILED as written (scope 0d); F1 FAILED on mesh B (scope 0e). G3 not ready for review.
 headline:    the collisionless threshold of the b = 0.1 family is not converged in the mesh
-             (decision 0069 item 3): C (M/4) above 0.60, A (M/8) (0.56, 0.60) in seeds 1 and 2,
-             B (M/16) below 0.56. No two successive meshes overlap; no location-dependent G3
-             statistic is stated. G2's King bracket (0.324, 0.344) was measured on M/8 AND M/16 and
-             stands (two meshes, same bracket).
-last-result: batch 60 (JOURNAL 2026-12-02, 09:22Z to the session entry):
-             - G3M16-56 (q0132, C-20261201-175551-8a611f0) read: collapses, t_c 258.89 M, t_H
-               268.0 M, H1 met; in-run M_irr (lmax 32) 0.964 at t_H + 100 (reader
-               C-20261202-093943-a7d61a7). Q56B refuted, F1 fails on B
-             - offline at 370 M (C-20261202-094001-9a8f1af, -094940-d68edb1): finder lmax 32 reason 6,
-               0.9638 (= in-run), lmax 36 0.9674 (OF56B refuted as worded); ADM 1.0009-1.0010 (AD56B)
-             - wrappers pass KEEP_RST/KEEP_RST_LIST on (dry test C-20261202-092457-ef73e7d, 6/6)
-             - DISK.md: 2020 GB, 1625 GB restart files; thinning frees about 1368 GB (+158 GB of
-               two chains not closed); nothing deleted (C-20261202-094102-2339b69, -094114-cdcc86a)
-             - cause candidates (a)-(d) with their cheapest tests (JOURNAL 09:39Z, scope 0e); test CT
-               (C-20261202-095208-d06a14f, -100050-d832c84): source at t = 0 equal on A and B to 1%
-               (CT.a refuted), no face step (CT.b), |H| on B about sqrt(8) x A's (deposit noise)
-in-flight:   q0155 G3M16-52 (0.52 on B, 800 M, prio 5, keep-rst 3 + list; waiting; Q52B);
-             q0135 G3A-60-s3 (0.60, A, seed 3; running as job 6062, run
-             C-20261202-062548-73b597c; Q60S3). Two chains: at the limit of 0064 item 6.
-budget:      G3 80 card-hours; q0132 closed this session: 5.3544 card-hours over 7 jobs, 296 outputs
-             (113 GB) checksummed; no card job started this session (q0155 waits)
-next:        1. q0155 and q0135 end: close (best-effort I/O), read with g3a_read.py; Q52B, Q60S3
-             2. cause tests through the evolution: the same dumps at 50-150 M from A's and B's
-                restart files (source, |H|, lapse) before B's collapse (prediction first)
-             3. the orchestrator's ruling on what G3 delivers with disjoint brackets (outbox
-                20261202T094238Z); then (d) on a card if approved
-risks:       RISKS.md 1-38; 36, 37 updated; 38 new (reading before a slow close)
+             (decision 0069 item 3): C (M/4) above 0.60, A (M/8) (0.56, 0.60) (0.56 stable in seeds
+             1, 2; 0.60 collapses in seeds 1, 2, 3), B (M/16) below 0.56. No two successive meshes
+             overlap; no location-dependent G3 statistic is stated. Test (d) (0.56 on A at N/8) is
+             entered: it tells particles per cell from mesh.
+last-result: batch 63 (JOURNAL 2026-12-02, 12:25Z to the session entry):
+             - q0135 G3A-60-s3 read (C-20261202-062548-73b597c, 1.8192 card-hours; reader
+               C-20261202-123031-9ed870f): t_c 221.31 M, t_H 230.0 M, H1 met, in-run horizon 1.0003 at
+               t_H + 100 (ntheta 33, lmax 32). Q60S3 held
+             - offline at 330 M (C-20261202-123238-6ec5877, reader -124746-a7801f4): in-run repeated to
+               8.8e-10; ntheta 65 gives 1.0066, not trapped, above the ADM mass (OF60S3.3 refuted)
+             - core's mass record through the collapse (same run): t = 0 to 1.4e-8 (MR.0 held); M_psi
+               at 100-200 M drifts up to 5e-3; M_adm(200) holds to 1.1e-4 after the gauge front
+               (MR.1, MR.2 refuted as worded)
+             - test (d) deck, particle file C-20261202-122420-072e792, smoke test
+               C-20261202-122559-06acfd0 (SM3 held); entered as q0164 (priority 2, prediction QD)
+in-flight:   q0164 G3A-56-N8 (test (d), 0.56 on A at N = 125000, 600 M, priority 2, waiting; QD);
+             q0155 G3M16-52 (0.52 on B, 800 M, priority 5, keep-rst 3 + list; waiting; Q52B).
+             Two chains: at the limit of 0064 item 6.
+budget:      G3 80 card-hours: used 26.65 (`nrpic-run budget`), requested 13 for the two waiting
+             entries; no card job started this session
+next:        1. q0164 and q0155 end: close first, read with g3a_read.py; QD, Q52B; scope 0e/0f table
+             2. cause tests through the evolution on processors (one-cycle dumps from A's and B's
+                restart files at 50-150 M; ct_test.sh pattern; prediction first)
+             3. the orchestrator's rulings on requests A (G3A-56-s3) and B (B1(c) on M_adm(200))
+risks:       RISKS.md 1-40; 36 updated; 39 (horizon quadrature), 40 (M_psi drift) new
 open G2 owed: bracket-leg constraint histories in a package figure; two labels of
              schem_ladder.png say "turning-point"; OPEN.md 'runs' item can close with
              C-20261129-060708-dd630c3

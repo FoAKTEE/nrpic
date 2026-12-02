@@ -450,3 +450,24 @@ Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-1
   (deposit noise per cell; consistent with (d), not a cause).
 - The chains of this track now keep only the restart files their plan names (`--keep-rst 3` with a
   list; DISK.md); the continuation wrappers pass the retention on.
+
+## 0f. Amended 2026-12-02 (batch 63): seed 3 of 0.60 on A; test (d) entered; horizon mass with its quadrature; the mass record
+
+Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-12-02T12:32Z and 12:48Z]
+- G3A-60-s3 (q0135, C-20261202-062548-73b597c; reader C-20261202-123031-9ed870f) collapses: t_c 221.31
+  M, t_H 230.0 M, H1 met. On mesh A the 0.60 member collapses in three seeds (t_c 221.31, 224.79,
+  232.70 M); the 0.56 member holds 600 M in two (seed 3 not run). A's bracket stays (0.56, 0.60).
+- Test (d) of decision 0072 item 3 is entered (q0164, G3A-56-N8: the 0.56 member on A at N = 125000,
+  prediction QD). Its fate decides, with q0155, what the orchestrator rules G3 delivers (0072 item 3).
+- Horizon masses of this family are quoted with the finder's quadrature (decision 0072 item 3): at
+  t_H + 100 on A (C-20261202-123238-6ec5877) 1.0003 at ntheta 33, lmax 32 (trapped, rms(H) m 0.046) and
+  1.0066 at ntheta 65, lmax 32 (not trapped to 0.05; above the slice's ADM mass, so not a horizon
+  mass). Section 0b stands: M_irr enters no G3 number.
+- S9 (B1(c)): core's record of the mass on coordinate spheres (branch core/tracks-acf, not released)
+  read on processors through the collapse of q0135 (C-20261202-123238-6ec5877, reader -124746-a7801f4):
+  M_psi at 100-200 M drifts by up to 5e-3 and is not an energy on these slices; M_adm(200)/(1 + M/400)^3
+  stays within 1.1e-4 of 1 from 230 to 330 M (off by up to 1.3e-3 while a gauge front passes). Proposed
+  (outbox 20261202T124935Z, request B; not in force until ruled): B1(c) evaluated, once the record is
+  in a release, as the difference collisional minus collisionless twin of M_adm(200) every 1 M,
+  windows of a gauge front's passage left out, after core's Oppenheimer-Snyder entry with the record
+  calibrates it with a known mass. Until then B1(c) stays "not evaluated".

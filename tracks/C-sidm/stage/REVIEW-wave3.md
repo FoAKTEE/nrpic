@@ -653,3 +653,31 @@ the chain that ended (q0132) and of its own scripts, from their outputs.
   (-100050-d832c84). The first start of CT ran above the load limit for 13 s and was stopped.
 What the track does: F1 on B goes to the orchestrator with the bracket per mesh (outbox
 20261202T094238Z); step 2 waits (scope 0e); the cause tests continue through the evolution.
+
+## 25. Batch 63 (2026-12-02 UTC, lead session; no helper package ended): what the lead checked
+
+No helper package of this owner ended since batch 60; this section records what the lead checked of
+the chain that ended (q0135), of the new deck, and of core's record, from their outputs.
+- q0135 (G3A-60-s3, C-20261202-062548-73b597c): events.log shows three segments and STATUS DONE at tlim
+  600 M (2026-12-02 11:43Z); closed before reading this time (12:29Z, 216 outputs, 74.0 GB, 1.8192
+  card-hours). Reader C-20261202-123031-9ed870f (figure read): collapse, t_c 221.31 M, t_H 230.0 M, H1
+  met; finder status columns 3 and 4 read row by row near t_H and at 330, 598 M; the deck sets no
+  trapped_tol, so the in-run status has 15 columns (columns 16-18 come from the offline g32 case).
+  Restart-file times read from the binary headers (two wall-clock stops: 203.06 and 537.53 M), so
+  cc.00034.rst is 330 M.
+- Offline at 330 M (C-20261202-123238-6ec5877, reader -124746-a7801f4, figure read): case a repeats the
+  in-run mass to 8.8e-10; ntheta 65 gives 1.0066, not trapped, above the ADM mass. offline_grid.sh
+  gained a "<lmax>n<ntheta>" grid token (batch 63) for this; the earlier tokens are unchanged.
+- Core's record: read through a collapse for the first time (decision 0073 item 3, review item S9):
+  t = 0 to 1.4e-8; M_psi drifts 5e-3 at 200 M through the collapse; M_adm(200) holds to 1.1e-4 after
+  the gauge front. Outbox to core 20261202T124919Z.
+- Test (d) deck: diff against G3A-56 seed 2 read (particle file, table, rng_seed, problem line only);
+  particle file C-20261202-122420-072e792 (42.2 per M/4 cell, as the sampler prints); smoke test
+  C-20261202-122559-06acfd0 (125000 particles read, three searches "mean radius negative").
+- Failed predictions of this session: OF60S3.3, MR.1, MR.2 (as worded); outcomes in JOURNAL 12:48Z.
+  The refutation clause of OF60S3.3 ("then every G3 mass is quoted at ntheta 65") is not applied as
+  written, with the reason recorded there (the ntheta-65 surface is not trapped and exceeds the ADM
+  mass).
+What the track does: q0164 and q0155 decide, with the orchestrator, what G3 delivers (0072 item 3);
+B1(c) waits for the record in a release and the OS calibration (request B); G3 is not ready for a
+gate review (stage/G3 holds OPEN.md only).
