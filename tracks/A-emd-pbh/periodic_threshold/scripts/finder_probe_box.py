@@ -68,6 +68,12 @@ SETS = {
         ("new deck rule from 0.6", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.6),
         ("new deck rule from 0.1", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.1),
     ], spheres=[0.12, 0.16, 0.2]),
+    # RR1 (iv) (JOURNAL 2026-12-01 04:35 PST, read in batch 56): the deck rule of peak_leak_f on RR1's restart file at
+    # t = 180 on the deck grid (16, 8) and on finer grids given with --grid (decision 0059 item 1).
+    "RR1": dict(rst_output=7, searches=[
+        ("deck rule from 0.16", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.16),
+        ("deck rule from 0.1", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.1),
+    ], spheres=[0.08, 0.12]),
     "FD_P0L6": dict(rst_output=7, searches=[
         ("new deck rule from 0.103", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.103),
         ("new deck rule from 0.15", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.15),
@@ -75,6 +81,7 @@ SETS = {
     ], spheres=[0.09, 0.103, 0.12]),
 }
 FLOW = None  # --flow: the global <fastflow> flow function (standard when absent)
+GRID = None  # --grid NTHETA:LMAX: the global <fastflow> angular grid (the restart file's when absent; batch 56)
 SCOLS = ["cycle", "time", "found", "reason", "flow_iterations", "area", "area_mass", "meanradius",
          "minradius", "mean_expansion", "min_abs_mean_expansion", "points_outside_mesh"]
 
@@ -108,6 +115,8 @@ def probe_input(setname):
     p = {"find_every": "1", "num_horizons": str(len(hz)), "verbose": "false", "diagnostics": "true"}
     if FLOW:
         p["flow"] = FLOW
+    if GRID:
+        p["ntheta"], p["lmax"] = GRID.split(":")
     for n, h in enumerate(hz):
         q = dict(h["rule"])
         q.update({"initial_radius": "%.6g" % h["r0"], "ah_found_a0": "false", "last_a0": "-1.0",
@@ -206,12 +215,14 @@ def main():
     ap.add_argument("--set", action="append", default=[],
                     help="one per rst, in order, or one for all")
     ap.add_argument("--flow", default=None, help="global <fastflow> flow (e.g. shear); standard when absent")
+    ap.add_argument("--grid", default=None, help="NTHETA:LMAX of <fastflow> (batch 56); the restart file's when absent")
     ap.add_argument("--threads", type=int, default=3)
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--replot", help="redraw the figure from an existing probes.json (no runs)")
     a = ap.parse_args()
-    global FLOW
+    global FLOW, GRID
     FLOW = a.flow
+    GRID = a.grid
     if a.replot:
         os.makedirs(a.out, exist_ok=True)
         recs = json.load(open(a.replot))
