@@ -2,23 +2,29 @@
 
 gate:        G0, G1, G2, G2T (first order), G3 (narrowed claim) signed (coord/GATES.md; decisions 0065, 0066). G4 (paper)
              not started: stage/G4/PLAN.md lists the eight items of decision 0066 item 4 with costs (batch 66).
-headline:    Signed G3 claim unchanged (GATE_REVIEW section 3). New this batch: the second-order TT field of sign pairs is
-             verified (tt2/check + core, decision 0075 item 3; record of 0065 item 3 in review part U: (a), (b), (d),
-             (f) met, (c) met by sign pairs on 32/64 cells, (e) q0150 judged); the bracket of the second-order kick is
-             1.3e-4 / 5.0e-4 (3.7e-4 apart), 2.9 per cent family, 4.4e-3 level 2 (32^3, |n| <= 8; decision 0076 item 2).
-last-result: Lead batch 66 (2026-12-02, alone; decision 0076 item 5):
-             - Cards closed and read: q0150 (A10 holds to t = 5.2, fails at the last two dumps at ~1e-14 absolute;
-               E-20261202-173212-4c7b890), q0151 (equal width: F6A1000 = FS A 435-847; Q3b holds, Q3a, Q4 1e6-clause,
-               Q5 at A = 1000 fail; F6A1000 slice violates H at 19-36 per cent; E-20261202-173412-f536a79), q0152+q0153
-               (P24-1, P24-2 hold, p = 5.54 on two seeds; 128->160 excess change -5.45e-4 seed-independent;
-               E-20261202-173732-bd01ef2). 1.77 card-hours.
-             - Entered q0169/q0170: 256^3 SIGN PAIR, lean dump with Axx..Azz (round1 entry 6; smoke E-20261202-172426-d99d4e8).
-             - Review part U: f7, dn_pairs, tt2/check, f1_kernel, family_check, kb b63/b65 confirmed, one number each
-               (E-20261202-173722-bc6682d; own Kohri-Terada quadrature Q(1) = 0.8222435622).
-             - future/plan/sigw/SPEC.md (scope of 2604.03628; ruling asked). F4 box-R retest on core_defects: 3.484e-2
-               against 3.485e-2 (f4 entry 15, E-20261202-180456-7623e31): table rounding NOT the cause (prediction held).
-             - Note R25 (Beyond the two papers per 0074-0076, six ledger rows). Outbox core, orch, kb; inbox 1-8 acked.
-cards:       q0154 E-g3-mesh192b (job 6087, running at 17:21 UTC); q0169 E-f1-pair256p, q0170 E-f1-pair256m waiting (prio 2).
-open:        q0154 read (P24-3/4 complete); 256^3 pair read (entry 6); A6 of q0150 (P7) not read; SIGW scope ruling;
-             128-cell on/off set after q0156; E-fs128-r2 after core's slice fix; G4 minimum set (stage/G4/PLAN.md).
-card-hours:  this session 1.77 (q0150 0.19, q0151 0.37, q0152 0.51, q0153 0.70). Processor: eleven registered runs, <= 4 cores.
+headline:    Signed G3 claim unchanged. Batch 70: (1) the early USR widths of paper B are not reproduced within sixty
+             realisations (decision 0079 item 4, applied to the note); our initial slice carries 49-60 per cent of the
+             early variance, so a different slice in paper B is a sufficient candidate (no cause named). (2) Variance
+             set on three meshes: p = 5.54, mesh part 7.7e-4 of the 128^3 value; (V) failed as written, no cause.
+             (3) Draws: one draw leaves a box-mean momentum-constraint residual (51 s.e.), two draws none; local norm and
+             delta-N statistics within 3 s.e.; stage/DRAWS.md. (4) Large-NG table rebuilt from the published package.
+last-result: Lead batch 70 (2026-12-02 13:56-15:2x PST, alone; decisions 0078-0080):
+             - repro/seeds reviewed (primary row recomputed from 50 dumps, own quantile, equal to 6.7e-16; 0 of 50
+               below P1; E-20261202-222931-afb3a48); patches applied; note R26/R27 + compile (45 pages, 0 undefined;
+               E-20261202-222958-620db5a, E-20261202-223638-399c887, E-20261202-223819-38f7569); pages 6, 26 read.
+             - Kicks-off member (E-20261202-220138-4a0a2fc, 33 core-min): w_off/w_on 0.70-0.78 in the early rows
+               (reading E-20261202-223600-c76996d); prediction (0.2) REFUTED by a factor ten in variance share.
+             - q0154 closed; mesh read E-20261202-222926-1bb3c8e: P24-1..3 hold on four seeds, entry 26 holds,
+               P24-4 reported (mesh part 7.70e-4, remainder 0.74e-3); stage/G3/OPEN.md batch-70 update.
+             - Draws (32^3, 8 seeds x 2 signs per ensemble; E-20261202-220215-015ea59, -223858-697c3bf,
+               -225200-f7f7997): D1 bytes equal; D3, D4, D6 hold; D2 -2.97 +- 1.21 per cent (2.45 s.e., failed as
+               written, not refuted); D5 one norm at N_f 2.85 s.e.; NEW: an isotropic box-mean residual of M from
+               t = 5.25 in both ensembles (1e-3 of rms|M|), not the momentum.
+             - sigw_prep entry 7: package joins (0.200) and anchor (eps 0.0064, 7 e-folds, V 3.17675e-9): tree-level
+               peak 9.970e-4 at 4.2181 k_ref against the package's 9.948e-4 at 4.2181 (+0.22 per cent; held).
+cards:       none of this owner in Slurm. q0169 E-f1-pair256p, q0170 E-f1-pair256m waiting (prio 2; decision 0080
+             items 4-5: nothing new entered). q0154 (0.69 card-hours, run before this session) closed and read.
+open:        256^3 pair read when q0169/q0170 end (round1 entry 6; reader pair256.py not written); what makes our
+             slice carry half the early variance (slice_window = false member); 24 more draws seeds; isotropic M
+             residual (core); (V) steps 2-3; G4 minimum set.
+card-hours:  this session 0. Processor: 12 registered runs, at most 6 cores at a time (about 4.3 core-hours).

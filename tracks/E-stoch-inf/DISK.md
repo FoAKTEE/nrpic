@@ -71,3 +71,14 @@ GB). Queued: q0169/q0170 (21.5 GB). No chain of this owner exists, so no restart
 above write one restart file at the end (output1 dt = 100) or none. Candidates (class B, read and recorded, after G4
 decides): q0147, q0148 (round1 entry 4), q0150, q0151 (round2 entry 5) dumps, 57.1 GB; the mesh set stays until q0154
 is read (G3 variance steps). **Nothing deleted.**
+
+## Update of batch 70 (2026-12-02 14:55 PST, registered reading E-20261202-225310-cb22b5f)
+
+`ionice -c3 nice du` of the 178 run directories made since 06:00 UTC today: 133 GB in all; /data 4.4 TB free (96 per
+cent used). Largest first: q0154 E-20261202-145133-438f4f2 21.3 GB and q0153 E-20261202-133728-43736bf 21.3 GB (192^3
+members of the variance set), q0148 E-20261202-081408-4d2e534 19.3 GB, q0152 E-20261202-132526-884d9fe 18.8 GB, q0151
+E-20261202-130524-c0e16eb 13.5 GB, q0150 E-20261202-114518-fbd2538 13.5 GB, the fifty seeds E-20261202-145502-9471150
+3.0 GB; everything else below 2.4 GB (this session's runs together below 0.4 GB). Classes: q0152-q0154 are the
+evidence of G3 step 1 (stage/G3/OPEN.md batch 70): class C (keep) until that statement is reviewed, then class B (the
+dumps could go, `g3/mesh/mesh_read.json` holds the numbers). None of today's card runs is a chain: no intermediate
+restart files to thin. Nothing deleted.

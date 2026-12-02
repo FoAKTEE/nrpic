@@ -978,3 +978,32 @@ E-20261202-180456-7623e31): 3.484e-2 against 3.485e-2: table rounding not the ca
 Failed predictions this session: A10(a)-(c) at the last two dumps and P6 at the end (q0150); Q3a, Q4 (1e6 clause), Q5 at
 A = 1000 (q0151); P24-2's point band missed by 1 per cent (held as written). Failed run: the first q0150 read (reader).
 Card-hours: 1.77 (q0150 0.19, q0151 0.37, q0152 0.51, q0153 0.70). Processor: eleven registered runs, at most 4 cores.
+
+## 2026-12-02 13:56-15:2x PST, lead of E, batch 70 (alone; decisions 0078-0080; 0 card-hours)
+
+(1) repro/seeds reviewed from its artefacts: primary row recomputed from the fifty new dumps with ladder_lib and a
+hand-written quantile (E-20261202-222931-afb3a48): every seed equal to the package to 6.7e-16, 0 of 50 below P1;
+patches applied (RESULTS B4c, note paragraph, Discussion sentence, Table IV row; eight ledger rows replacing two); R26
+E-20261202-222958-620db5a (244 rows as predicted), R27 E-20261202-223638-399c887 (245 with the kicks-off row), compile
+E-20261202-223819-38f7569 (45 pages, 0 undefined); pages 6 and 26 read. Kicks-off member E-20261202-220138-4a0a2fc
+(prediction repro/seeds entry 5, written before): w_off/w_on 0.70-0.78 in the early rows, predicted about 0.2:
+REFUTED by a factor ten in the variance share; the slice carries 49-60 per cent of the early variance, more than P1's
+34-45 per cent deficit (entry 6; reading E-20261202-223600-c76996d). Both candidate causes act through the slice and
+are of sufficient size; not separated; no cause named.
+(2) q0154 closed (E-20261202-145133-438f4f2, 0.69 card-hours, run before this session); read with entry 25's reader
+(E-20261202-222926-1bb3c8e; prediction g3 entry 26 written before): P24-1..3 hold on four seeds (p = 5.543), entry 26
+holds, P24-4 reported (mesh part 7.70e-4, remainder 0.74e-3); (V) restated in stage/G3/OPEN.md.
+(3) Draws (prediction draws entry 1 before the runs): 17 members E-20261202-220215-015ea59 on core_noise-draws (5
+cores), readings E-20261202-223858-697c3bf and E-20261202-225200-f7f7997. D1, D3, D4, D6 hold; D2 failed as written
+(var zeta -2.97 +- 1.21 per cent, 2.45 s.e., not refuted); D5 failed as written at one dump (2.85 s.e., not refuted);
+an isotropic box-mean M residual from t = 5.25 in both ensembles was not predicted. stage/DRAWS.md written.
+(4) sigw_prep entry 7 (prediction before): reconstruct.py --package (joins 0.200, Delta N 0.5978, anchor eps 0.0064 at
+N_in - 7, V 3.17675e-9) run E-20261202-223859-223a090: tree-level peak 9.970e-4 at 4.2181 k_ref against the package's
+9.948e-4 at 4.2181: HELD (+0.22 per cent, 0.00 per cent in k). Tables and _pkg decks committed.
+(5) Records: review part V, DISK.md (E-20261202-225310-cb22b5f: 133 GB since 06:00 UTC, /data 4.4 TB free), RISKS R57,
+R64 updated, R65, R66 new; inbox 1-13 acknowledged; outbox core (draws, isotropic M residual), orch (state, two
+requests). Nothing entered in the queue (decision 0080 items 4-5).
+Failed predictions this session: repro/seeds entry 5 (slice share, refuted); draws D2 and D5 (failed as written, not
+refuted); the isotropic M residual (not predicted). Failed runs: none (one submit refused for a missing
+--preregistered, one for an uncommitted reader; both resubmitted).
+Card-hours: 0. Processor: about 4.3 core-hours, at most 6 cores at a time.

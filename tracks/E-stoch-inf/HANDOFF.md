@@ -1,57 +1,63 @@
 # HANDOFF of E-stoch-inf
 
 State in three lines: Track E (stochastic inflation in NR, S11) has passed G0, G1, G2, G2T (first order only) and G3 (a
-narrowed claim; decisions 0065, 0066; coord/GATES.md). Next gate: G4 (paper), not started: stage/G4/PLAN.md. The
-second-order TT field of sign pairs is verified (decisions 0074, 0075); the second-order kick is bracketed (0076 item 2).
+narrowed claim; decisions 0065, 0066; coord/GATES.md). Next gate: G4 (paper), not started: stage/G4/PLAN.md. Batch 70
+(2026-12-02) closed the seeds verdict, the variance set on three meshes, the draws pairs and the package rebuild.
 
 Run next: cd /data/haiyangw/nrpic/wt/E-stoch-inf && git merge --no-edit main && git status --short &&
 harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-stoch"
 
-## Processes and card jobs of this owner (state 2026-12-02 ~18:05 UTC, end of batch 66 lead session)
+## What the next lead reads first
 
-- No local process of the lead runs. The helper package repro/seeds (fifty USR seeds at 64^3 on 6 cores, registered by
-  its own session, `nrpic-run submit ... --wait 3600`) may still run beside this worktree: its directory is its own;
-  review it from its artefacts (README, JOURNAL entry 1 predictions) when it has finished.
-- Queue: q0154 E-g3-mesh192b (job 6087, running at 17:21 UTC; run E-20261202-145133-438f4f2): close it with
-  `harness/bin/nrpic-run finish E-20261202-145133-438f4f2`, then rerun `g3/mesh_read.py OUT --q0154 <rundir>` (registered,
-  preregistered g3/JOURNAL.md#entry-24) and judge P24-3, P24-4 on four seeds (g3 entry 25 has two).
-- Queue: q0169 E-f1-pair256p, q0170 E-f1-pair256m (waiting, priority 2): the 256^3 SIGN PAIR (round1 entry 6
-  predictions (a)-(d)); read with the even/odd TT shell power against the 128^3 s = 1 member of q0147
-  (E-20261202-052337-ff9c6f1) at the last dump; no reader written yet (f1pair.py computes Q, not even/odd: write
-  pair256.py from sf_tensor.tt_power on E = (h+ + h-)/2 and O = (h+ - h-)/2).
+1. stage/DRAWS.md (which statements could depend on the ensemble of the draws) and draws/JOURNAL.md entry 2: the one
+   open item is the var(zeta) difference of -2.97 +- 1.21 per cent (2.45 s.e.) between ensembles at eight seeds; the
+   derivation says zero. 24 more seeds per ensemble (32^3, 9 core-min each, the same list format, inputs/draws32.list
+   with seeds 20262008+ and the dn_pairs f-members would need to be made for them too) would halve the error. Also new:
+   an isotropic box-mean residual of M from t = 5.25 in both ensembles (posted to core).
+2. repro/seeds JOURNAL entries 5-6: the initial slice carries 49-60 per cent of the early USR variance (kicks-off member
+   E-20261202-220138-4a0a2fc); prediction refuted. Next test of what makes the slice carry half: the same member with
+   slice_window = false and one with noise_sigma halved (35 core-min each; prediction first).
+3. stage/G3/OPEN.md update batch 70: (V) with the mesh dependence in numbers (p = 5.54, mesh part 7.7e-4 of the 128^3
+   value); steps 2-3 remain.
+4. future/sigw_prep JOURNAL entry 7: the large-NG table and decks rebuilt from the package (inputs/largeNG_pkg/,
+   inputs/sigw_largeNG_pkg_*.athinput); no 64-cell or card run made (decision 0080 items 3-5).
+
+## Processes and card jobs of this owner (state 2026-12-02 ~15:20 PST)
+
+- No local process of this owner runs after the last commit (all registered runs of batch 70 finished and closed).
+- Queue: q0169 E-f1-pair256p, q0170 E-f1-pair256m waiting (priority 2; nothing new entered, decision 0080 items 4-5).
+  Read with the even/odd TT shell power against the 128^3 s = 1 member of q0147 (E-20261202-052337-ff9c6f1) at the
+  last dump; reader not written (pair256.py from sf_tensor.tt_power on E = (h+ + h-)/2, O = (h+ - h-)/2); predictions
+  future/round1 entry 6.
 
 ## Next, in order
 
-1. Close and read q0154 (above); then the 256^3 pair when it ends.
-2. Orchestrator's ruling on future/plan/sigw/SPEC.md (asked in the outbox); kb fetch of arXiv:2506.11797 (asked).
-3. After core's card check q0156 is judged: the 128-cell paired on/off set (kick2/dn_pairs/CARDS.md, 0.75 card-h, prio 5).
-4. E-fs128-r2 only after core answers the slice-energy request (outbox 2026-12-02 to core, item 1).
-5. q0150's P7 (A6, even part of dR^NR) is not read: a reader on the five members' R^NR (g3/read_seed.r_nr).
-6. G4 minimum set (stage/G4/PLAN.md): variance steps 2-3, independent one-patch integrator, slicing statement.
-7. F4: box-R retest done (f4 entry 15): table rounding is not the cause of the 3.5 per cent lowest-shell deviation;
-   the time integration across the kink is the untested candidate (dt factor 1.36).
+1. The 256^3 pair when it ends (above).
+2. Draws: 24 more seeds per ensemble if the variance deviation is to be settled; the isotropic M residual with core.
+3. The slice question of repro/seeds entry 6 (two members, prediction first).
+4. (V) steps 2-3 (stage/G3/OPEN.md); G4 minimum set (stage/G4/PLAN.md).
+5. A6 of q0150 (P7, even part of dR^NR) not read; E-fs128-r2 after core's slice-energy answer; 128-cell on/off set
+   (kick2/dn_pairs/CARDS.md) after q0156 is judged.
 
 ## Where things are
 
-- Card readings this session: future/round2 JOURNAL entry 5 (q0150, q0151; readers scripts/mech.py, scripts/fs_read.py),
-  g3/JOURNAL entry 25 (q0152, q0153; reader g3/mesh_read.py), round1 entry 6 (256^3 sign-pair prediction).
-- Review: stage/REVIEW-wave3.md part U (five helpers, kb b63/b65, record of 0065 item 3, bracket, amended f1_kernel
-  sentence); one-number recompute stage/review_b66.py (run E-20261202-173722-bc6682d).
-- Scope: future/plan/sigw/SPEC.md. Plan amendments: future/PLAN.md section 9. G4: stage/G4/PLAN.md.
-- Note: repro/note/manuscript (main.pdf 44 pages, R25 E-20261202-174330-e583209 + compile E-20261202-174558-701fd79);
-  journal repro/note/JOURNAL.md entries 43-44; section "Beyond the two papers" carries 0074-0076.
+- Review: stage/REVIEW-wave3.md part V (batch 70). One-number recompute stage/review_b70.py (E-20261202-222931-afb3a48).
+- Note: repro/note/manuscript/main.pdf (45 pages; R27 E-20261202-223638-399c887, compile E-20261202-223819-38f7569);
+  repro/note/JOURNAL.md entries 45-46.
+- Draws: tracks/E-stoch-inf/draws/ (JOURNAL, inputs, scripts/draws_read.py, draws_extra.py, results, fig).
+- Mesh set: g3/JOURNAL.md entries 24-27, g3/mesh/ (json, figure).
 
 ## Traps
 
 - Release dumps name the conformal metric gxx..gzz and the curvature Axx..Azz; dump_vars decks hold only the named variables.
-- 128^3 decks dump no magnitudes (mech.py made Mmag optional).
-- fs_read's h_+ is the fixed-basis (h^TT_xx - h^TT_yy)/2; the code's sigma_+ is sqrt(<gtTF gtTF>/4) (tens.hst column 3).
-- The note PDF compiles to 5.46 MB: ghostscript /default with -dDetectDuplicateImages=true (4.89 MB).
+- The draws figure panel (d) plots half the variance (plotting slip, recorded in draws entry 2); panels (a)-(c) are right.
+- noise_draws must be in the deck on a fresh start (draws/inputs/usr_prod_draws.athinput holds `independent`; pair by
+  command line). The dn_pairs f-members are byte-identical to the option's pair members (D1).
+- dn_read's diff "da" between ensembles is not meaningful (different realisations); use draws_extra.py's paired a's.
 - ledger.py stops when a quoted line moves: do not edit the quoted lines (stage/G3/verifier/VERIFIER.md, stage/G2T/*,
   tensor/check/CHECK.md, kick2/check/CHECK.md 19, 20, 29, 30, 44, kick2/family_check/CHECK.md 29, 197,
   tt2/check/CHECK.md 137, future/f1_kernel/README.md 45, 96, 127, future/round1/JOURNAL.md 91-107,
   future/f4/JOURNAL.md 333, future/f12/JOURNAL.md 89, 131).
-- Two nrpic-run processes at once can race on the git index; run registered jobs one after another when possible.
-- A production entry needs --preregistered <path>#entry-N; nrpic-queue add checks with a dry run.
+- A production entry needs --preregistered <path>#entry-N (also for local production runs).
 - Never read the brief whole; line ranges: S11 445-465, track sheet 785-802, gates 674-686, verification suite
   834-860, context protocol 957-1004.
