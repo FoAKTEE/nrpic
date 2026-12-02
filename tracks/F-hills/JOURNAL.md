@@ -2600,3 +2600,8 @@ the da of a mesh step is set in the first 30 M and grows roughly as t^2 after.
   0074; none names this track).
 - Card-hours used by this session: 0 (12 held by the caps of q0162 and q0166). Processors: 1 core
   for two readings of about one minute and the checksum pass of q0129 (373 GB, ionice idle).
+- q0129 closed at 15:00 UTC (`nrpic-run finish`: 222 output files hashed, 372.90 GB; card-hours
+  9.5369 by sacct ElapsedRaw over 12 jobs, the chain-event count 9.53 agrees). G2 budget after the
+  close: 44.13 used, 15.87 left before q0162 (cap 8) and q0166 (cap 4) dispatch: 3.87 free after
+  both caps. The reading above was made on the ended chain's final outputs before the checksum pass
+  completed (the run had ended at 05:24 PST; no file changed after).
