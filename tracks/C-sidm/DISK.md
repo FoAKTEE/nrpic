@@ -1,32 +1,37 @@
-# Disk of C-sidm under `scratch/C-sidm/` (batch 56, 2026-12-02; decisions 0063 item 5, 0064 item 7)
+# Disk of C-sidm under `scratch/C-sidm/` (batch 60, 2026-12-02; decisions 0063 item 5, 0064 item 7, 0069 item 6)
 
 Nothing is deleted by this track. This file names what is superseded and could go, and what could
 be thinned, with sizes, for the user's decision through the orchestrator. Sizes: registered reading
-C-20261202-054413-f023ac3 (`disk/disk_list.sh`: `ionice -c3 nice du -s --block-size=1M` of every
+C-20261202-094102-2339b69 (`disk/disk_list.sh`: `ionice -c3 nice du -s --block-size=1M` of every
 entry and of its `rst/`, joined with the manifests by `disk/disk_join.py`; table `disk_table.tsv`,
-figure `fig_disk.png` looked at). Thinning estimate: run C-20261202-054541-6b417a8
-(`disk/disk_thin.py`, `thin.tsv`). `/data` had 6012 GB free (95 per cent used) at 05:44Z.
+figure `fig_disk.png` looked at: the largest directory is G3M16-56 at 105 GB, then the 600 M chains
+at 65-87 GB each). Thinning estimate: run C-20261202-094114-cdcc86a (`disk/disk_thin.py`, `thin.tsv`).
+`/data` had 5510 GB free (95 per cent used) at 09:41Z. The batch-56 reading (C-20261202-054413-f023ac3,
+-054541-6b417a8) is superseded by these two.
 
 ## Totals
 
 | What | Directories | Size |
 |---|---:|---:|
-| all of `scratch/C-sidm/` | 321 | 1926 GB |
-| of it in restart files (`rst/`) | 38 with restart files | 1554 GB |
+| all of `scratch/C-sidm/` | 334 | 2020 GB |
+| of it in restart files (`rst/`) | about 40 with restart files | 1625 GB |
 | gate G2 (signed 2026-11-27) | 155 | 1060 GB (883 GB restart files) |
-| gate G3 (open) | 47 | 821 GB (670 GB restart files) |
-| G1 (signed), G0, none, `tmp/` | 120 | 46 GB |
+| gate G3 (open) | 60 | 915 GB (741 GB restart files) |
+| G1 (signed), G0, none, `tmp/` | 119 | 46 GB |
 
-The 20 largest directories (each a 600-800 M chain at N = 1e6 with a restart file every 10 M, about
-1.2 GB each) hold 1.45 TB; about 95 per cent of each is restart files.
+Growth since batch 56 (05:44Z): +94 GB, all G3: q0132 (G3M16-56) grew to 105 GB and q0135 (G3A-60-s3,
+running) holds 52 GB. The 20 largest directories (each a 600-800 M chain at N = 1e6 with a restart
+file every 10 M, about 1.1-1.25 GB each) hold about 1.5 TB; about 95 per cent of each is restart files.
 
 ## A. Thinning: intermediate restart files of finished chains (the large item)
 
 Keep, per run, the first and the last restart file and those a gate record or a journal entry names;
-remove the rest. `disk_thin.py` over the 29 completed runs with restart files (kept: first, last,
+remove the rest. `disk_thin.py` over the 31 completed runs with restart files (kept: first, last,
 plus G3A-60's 230, 240 and 340 M files of the offline searches, G3M16-60's 270, 290, 340 M and one
-more, N6b344's 350 M file): **about 1234 GB** freed. Runs not yet closed at the reading (G3A-56-s2,
-G3A-60-s2 closed in this session; G3M16-56 still running) hold another 225 GB, not counted.
+more, N6b344's 350 M file): **about 1368 GB** freed. Runs not closed at the reading hold another
+158 GB that the same rule would free: G3M16-56 (C-20261201-175551-8a611f0, its close running; keep
+also cc.00029.rst at 260 M and cc.00040.rst at 370 M, the files of this session's offline reading):
+about 101 GB; G3A-60-s3 (q0135, running): about 49 GB when it ends.
 
 Caveat for the user [VERIFIED by `stage/G2/GATE_REVIEW.md` and `coord/GATES.md`]: gate G2 was signed
 on "all 9199 outputs (1185 GB) pass their checksums"; after thinning, `nrpic-stage verify` of G2
@@ -38,6 +43,8 @@ Largest thinning candidates (GB freed, all completed):
 
 | Run | Label | Gate | Freed |
 |---|---|---|---:|
+| C-20261201-175551-8a611f0 | G3M16-56 (0.56, mesh B), once closed | G3 | 101 |
+| C-20261201-222241-029f6b3, -214830-32ec9c4 | G3A-56-s2, G3A-60-s2 | G3 | 68, 65 |
 | C-20261126-121449-1d37e77 | A16b324 (0.324, M/16) | G2 | 80 |
 | C-20261128-140309-671b7ff | G3A-56 (0.56, mesh A) | G3 | 77 |
 | C-20261128-150913-51d43ec | G3A-52 (0.52, mesh A) | G3 | 77 |
@@ -51,7 +58,7 @@ Largest thinning candidates (GB freed, all completed):
 | C-20261124-082221-7f03a8e, C-20261123-032324-938ecbd, C-20261125-132112-edf3fbc | A334s3c, A324s1c, N4c | G2 | 62-64 each |
 | C-20261129-104548-586c485 | G3M4-60 (0.60, mesh C) | G3 | 60 |
 
-The whole list with the files kept per run: `thin.tsv` of run C-20261202-054541-6b417a8.
+The whole list with the files kept per run: `thin.tsv` of run C-20261202-094114-cdcc86a.
 
 ## B. Superseded, could go whole (about 0.1 TB)
 
@@ -70,14 +77,17 @@ they go with the thinning of A if the user wants.
 
 ## C. Must stay
 
-- The running chain G3M16-56 (C-20261201-175551-8a611f0) and the queued G3A-60-s3 (q0135).
-- Every G3 run's last restart file and those named in A (offline searches, ADM mass in shells).
+- The running chain G3A-60-s3 (q0135, C-20261202-062548-73b597c) and the queued G3M16-52 (q0155).
+- Every G3 run's last restart file and those named in A (offline searches, ADM mass in shells),
+  among them G3M16-56's cc.00029.rst (260 M) and cc.00040.rst (370 M).
 - The G1 box tests and heat runs (reduced snapshots are their evidence; 41 GB).
 
 ## Growth
 
-No new chain above 0.3 TB is entered (0063 item 5). Each G3 member at N = 1e6 writes 65-85 GB (600-800
-M, restart every 10 M); new decks could write restart files every 30 M (about 8 minutes of card
-wall time on mesh A, inside the ten minutes CLAUDE.md asks; a cut costs at most 30 M), about a third
-of the size, and the thinning of A after each chain is read. Proposed for the next decks, not yet
-applied.
+No new chain above 0.3 TB is entered (0063 item 5). Each G3 member at N = 1e6 without retention writes
+65-105 GB (600-800 M, restart every 10 M). The one chain entered this session, G3M16-52 (q0155, 800 M on
+mesh B), runs with `--keep-rst 3 --keep-rst-list 0,3,...,90` (every third file number, about 30 M
+apart; the newest three): about 43 GB of restart files instead of about 110 GB. The chain wrappers
+(`longruns/scripts/continue_chain.sh`, `longruns/seq/qitem.sh`) now pass that retention on when they
+continue a cut chain (dry test C-20261202-092457-ef73e7d). Proposed, not applied: decks writing a
+restart file every 30 M.
