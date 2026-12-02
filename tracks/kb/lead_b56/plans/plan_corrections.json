@@ -1,0 +1,35 @@
+{
+ "by": "kb-lead-b56",
+ "actions": [
+  {
+   "do": "supersede",
+   "id": 940,
+   "origin": "tracks/kb/lead_b56",
+   "evidence": "lead b56 reading (run kb-20261202-054331-38b1109): L570 says that in the USR case the K perturbations decay as well, so all terms of K_ij are comparable; the old text said the anisotropic power does not decay in USR; 256^3 not at its locators, M_Pl = 100 in the captions (L440)",
+   "text": "arXiv:2512.14649 shows binned spectra of K, of the traceless extrinsic curvature and of sqrt(3 K~_ij K~^ij/2) for its quadratic and inflection (ultra-slow-roll) cases (Fig. specAK; program units with M_Pl = 100): anisotropic and isotropic powers can be comparable at first; the anisotropic part decays quickly after horizon crossing and is negligible in the quadratic case, while in the ultra-slow-roll case the K perturbations decay as well, so all terms of K_ij are of similar magnitude and the separate-universe truncation of the momentum constraint could be violated; the transverse projector and the scalar-induced gravitational-wave power are left to future work.",
+   "label": "fulltext",
+   "kind": "result",
+   "paper": "2512.14649",
+   "track": "E-stoch-inf",
+   "locator": "2512.14649v2:PRD_v2.tex:L559; 2512.14649v2:PRD_v2.tex:L562; 2512.14649v2:PRD_v2.tex:L570-572; 2512.14649v2:PRD_v2.tex:L440"
+  },
+  {
+   "do": "relocate",
+   "id": 958,
+   "evidence": "lead b56 reading: the prefactor 4 of P_h is at L202-203 (eq. P_h); added to the locators",
+   "locator": "1804.08577v2:2ndOrderGW_rev.tex:L154; 1804.08577v2:2ndOrderGW_rev.tex:L202-203; 1804.08577v2:2ndOrderGW_rev.tex:L207-209; 1804.08577v2:2ndOrderGW_rev.tex:L300-301; 1804.08577v2:2ndOrderGW_rev.tex:L320-327; 1804.08577v2:2ndOrderGW_rev.tex:L349"
+  },
+  {
+   "do": "supersede",
+   "id": 604,
+   "origin": "tracks/kb/lead_b56",
+   "evidence": "lead b56 reading at L876-884: L880 reduces to dk^(3/2), L881 to (dk/sqrt(2 pi))^(3/2); the two printed lines differ by (2 pi)^(3/4); the old text named L880 only; Track E's audit (tensor/audit_check/CHECK.md) rests on L881",
+   "text": "Erratum: arXiv:2502.06783 prints the prefactor of its noise draws in two lines that disagree: main_V2PRD.tex L880 reduces to dk^(3/2) = (2 pi)^(3/2) L^(-3/2), which gives (2 pi)^3 too much power, and the last line L881 to (dk/sqrt(2 pi))^(3/2) = (2 pi)^(3/4) L^(-3/2), which gives (2 pi)^(3/2) too much power; with the inverse transform of the recipe the normalisation that reproduces the paper's own spectrum is L^(-3/2) (box side L).",
+   "label": "judgement",
+   "kind": "result",
+   "paper": "2502.06783",
+   "track": "E-stoch-inf",
+   "locator": "2502.06783v3:main_V2PRD.tex:L876-884"
+  }
+ ]
+}

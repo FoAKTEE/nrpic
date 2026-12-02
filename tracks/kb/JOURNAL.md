@@ -1038,3 +1038,21 @@ scratch/kb/tmp/mdc_dry and is not used; it fixed the figure-style call):
   0.27: plain-TeX harvmac, no sections, equations or bibliography found). Recorded rate 741/768 =
   96.5 % (bar 95 %), at my lower bound. Claim remaps: 937-987 rows on four papers changed only
   through the new source maps (the tool's lines).
+
+Entry b56-3 (2026-12-02T06:00Z), before the correction plan runs:
+- C1 (plan tracks/kb/lead_b56/plans/plan_corrections.json: supersede 940 and 604, relocate 958):
+  the dry run and the registered run resolve every locator row (2512.14649 L559, L562, L570-572,
+  L440; 1804.08577 six ranges; 2502.06783 L876-884), create two successors (988, 989 if the ingest
+  adds no claim), leave every other claim row unchanged (others.json agree). Refuted by an
+  unresolved row, other ids, or a changed other row.
+- B1 outcome (run kb-20261202-055029-7484dd1): HOLDS; envelope 3/x^2 = 0.076 for n = 1 at a = 16
+  (inside 0.05-0.10), 0.018 at a = 66, 1.2e-3 for n = 8 at a = 16; figure read (delta oscillates
+  through zero under the envelope).
+- R2 outcome (run kb-20261202-054940-09a4e3e): HOLDS; 139 numbers equal to the committed
+  results.json (relative difference 0), sigw_curves.csv and sigw_starobinsky.csv byte-identical;
+  figure read (four panels as future_work's entry 3).
+- S1 outcome (run kb-20261202-054331-38b1109 read by me): HOLDS; 14/16 right as worded (ledger
+  tracks/kb/lead_b56/work/verdicts.tsv).
+- E1 outcome: HOLDS. The review's kernel is in P_Phi (L722) with P_Phi = (4/9) P_R in radiation
+  (L737-739) while its tails print A_R (L1012, L1018); read with A_Phi the run-R ratios become
+  1.04-1.07 (IR) and 1.30 (UV, the fit L1026 that L1028 calls an order-of-magnitude estimate).
