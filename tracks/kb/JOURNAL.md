@@ -1284,7 +1284,7 @@ Entry b63-5 (2026-12-02T12:40Z): claims and snapshot, predictions.
   28/32 papers); verify-downloads exit 1 for gr-qc/9412071 only; db/current moves to the new snapshot.
   Refuted by other counts or a new download defect.
 
-Entry b63-6 (2026-12-02T12:46Z): outcomes K1, Q1; answers written.
+Entry b63-6 (2026-12-02T12:41Z): outcomes K1, Q1; answers written.
 - K1 HOLDS: run kb-20261202-123455-d83296e wrote claims 1008-1013 (each checked, 21 of 21 locator rows
   resolved), others unchanged (others.json agree), as the dry run gave.
 - Q1 HOLDS: run kb-20261202-123503-f6d37da: 1013 claims, 1405 locators all resolved; 771 of 771 manifest
