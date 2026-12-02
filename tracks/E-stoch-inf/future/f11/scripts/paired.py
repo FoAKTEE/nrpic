@@ -67,7 +67,7 @@ for i, ts in enumerate(ts_list):
     row["dN_vs_WR"] = cmp(dN[ok], wr[ok])
     if f"psi_{k}" in L.files:
         row["psi_vs_WR"] = cmp(L[f"psi_{k}"][ok], wr[ok])
-    for v in ("a3", "m1", "lin"):
+    for v in [x for x in ("a3tau", "a3", "m1", "lin") if f"{x}_D_{k}" in R.files]:
         D = R[f"{v}_D_{k}"]
         alv = R[f"{v}_al_{k}"]
         good = ok & np.isfinite(D)
@@ -76,7 +76,8 @@ for i, ts in enumerate(ts_list):
         row[f"dead_{v}"] = int((~np.isfinite(D)).sum())
     res["slices"][k] = row
     ax = axs[i]
-    D = R[f"a3_D_{k}"]
+    vplot = "a3tau" if f"a3tau_D_{k}" in R.files else "a3"
+    D = R[f"{vplot}_D_{k}"]
     good = ok & np.isfinite(D)
     x = D[good] - D[good].mean()
     y = dN[good] - dN[good].mean()
@@ -86,7 +87,7 @@ for i, ts in enumerate(ts_list):
     ax.set_xlim(-lim, lim)
     ax.set_ylim(-lim, lim)
     ax.set_title(f"$N_b$={2 + ts:g}", fontsize=9)
-    ax.set_xlabel(r"$\Delta N$ Langevin R3 ($\alpha^3$)", fontsize=8)
+    ax.set_xlabel(r"$\Delta N$ Langevin R3 (" + vplot + ")", fontsize=8)
     if i == 0:
         ax.set_ylabel(r"$\Delta N$ lattice", fontsize=8)
     ax.tick_params(labelsize=7)
@@ -96,7 +97,7 @@ json.dump(res, open(os.path.join(a.out, f"{a.label}.json"), "w"), indent=1)
 for k, row in res["slices"].items():
     print(k, "cells", row["cells"], "censored", row["censored"],
           "dN~WR corr %.4f rel %.4f" % (row["dN_vs_WR"]["corr"], row["dN_vs_WR"]["rel_rms"]),
-          "| a3 corr %.4f rel %.4f std L %.4g R %.4g skew L %.3f R %.3f m1 %.3f" % (
-              row["dN_vs_a3"]["corr"], row["dN_vs_a3"]["rel_rms"], row["dN_vs_a3"]["lattice"]["std"],
-              row["dN_vs_a3"]["reference"]["std"], row["dN_vs_a3"]["lattice"]["skew"],
-              row["dN_vs_a3"]["reference"]["skew"], row["dN_vs_m1"]["reference"]["skew"]))
+          "| " + " ".join("%s corr %.5f rel %.4f std R %.4g skew R %.3f" % (
+              v, row[f"dN_vs_{v}"]["corr"], row[f"dN_vs_{v}"]["rel_rms"], row[f"dN_vs_{v}"]["reference"]["std"],
+              row[f"dN_vs_{v}"]["reference"]["skew"]) for v in ("a3tau", "a3", "m1", "lin") if f"dN_vs_{v}" in row),
+          "| lattice std %.4g skew %.3f" % (row["dN_vs_WR"]["lattice"]["std"], row["dN_vs_WR"]["lattice"]["skew"]))
