@@ -130,8 +130,18 @@ def main():
     r4["boxes"] = {}
     for name, (k0b, nm) in boxes.items():
         q = F.lattice_modes(2*nm + 2, "sphere", nmax=nm)
-        r4["boxes"][name] = dict(sigma_lin_lattice=float(np.sqrt(F.sigma2_lattice(q, k0b))),
-                                 kap_min=1.0/k0b, kap_max=nm/k0b)
+        s2 = F.sigma2_lattice(q, k0b)
+        # one realisation: sigma^2 = sum over hemisphere modes of 2 c_n |alpha_n|^2 with c_n = P/(4 pi |n|^3)
+        # per lattice vector; Var |alpha|^2 = 1, so Var sigma^2 = sum_hemi 4 c_n^2 = 2 sum_all c_n^2
+        cn = F.P_IR*F.p_paper(q/k0b)/(4.0*np.pi*q**3)
+        sd_rel_sigma = 0.5*np.sqrt(2.0*np.sum(cn**2))/s2
+        u, c = F.hemisphere_count(nm*nm)
+        half = u <= (nm*nm)//4
+        r4["boxes"][name] = dict(sigma_lin_lattice=float(np.sqrt(s2)), kap_min=1.0/k0b, kap_max=nm/k0b,
+                                 sampling_sd_rel_sigma_one_seed=float(sd_rel_sigma),
+                                 wmean_se_kmaxhalf_S1=float(1/np.sqrt(c[half].sum())),
+                                 wmean_se_kmaxhalf_S4=float(1/np.sqrt(4*c[half].sum())),
+                                 modes_kmaxhalf=int(c[half].sum()))
     res["R4"] = r4
     # sampling per shell: hemisphere counts M_n
     samp = {}
@@ -174,9 +184,9 @@ def figures(res, out):
              ("box S, 128^3 (STOLAS |n| <= 32): 0.70-22.5 $k_0$", 1/k0n, 32/k0n, fs.PAL["yellow"]),
              ("box S, 32^3: 0.70-5.6 $k_0$", 1/k0n, 8/k0n, fs.PAL["orange"])]
     for i, (lab, a, b, c) in enumerate(bands):
-        y = 2e-12*10**(-0.6*i)
+        y = 1e-12*10**(-0.75*i)
         ax1.plot([a, b], [y, y], color=c, lw=3, solid_capstyle="butt")
-        ax1.text(b*1.15, y, lab, va="center", fontsize=8)
+        ax1.text(a, y*2.2, lab, va="bottom", ha="left", fontsize=8)
     ax1.axvline(res["R3"]["kmax"], **fs.MASK_LINE)
     ax1.axvline(res["R3"]["kdip"], **fs.MASK_LINE)
     ax1.set_ylabel(r"$\mathcal{P}_\zeta$")
@@ -213,17 +223,20 @@ def figures(res, out):
     ax1.set_xlabel(r"$k_{\max}/k_0$")
     ax1.set_ylabel(r"$\sigma_\zeta$ (linear)")
     ax1.legend(loc="lower right", frameon=False, fontsize=8)
-    for i, (nx, c) in enumerate((("32", fs.PAL["orange"]), ("64", fs.PAL["yellow"]),
-                                 ("128", fs.PAL["green"]), ("256", fs.PAL["blue"]))):
-        s = res["sampling"][nx]
-        q = np.sqrt(np.array(s["n2"], float))
-        m = np.array(s["M"], float)
-        ax2.loglog(q, 3/np.sqrt(m), ".", ms=2, color=c, label=f"{nx}^3, one seed")
-        ax2.loglog(q, 3/np.sqrt(4*m), ".", ms=1, color=c, alpha=0.4)
+    s = res["sampling"]["256"]
+    q = np.sqrt(np.array(s["n2"], float))
+    m = np.array(s["M"], float)
+    for S, c in ((1, fs.PAL["red"]), (4, fs.PAL["blue"])):
+        ax2.loglog(q, 0.01 + 3/np.sqrt(S*m), ".", ms=1.5, color=c,
+                   label=f"0.01 + 3/sqrt(S M_n), S = {S}")
+    for nm, lab in ((8, "32^3"), (16, "64^3"), (32, "128^3"), (64, "256^3")):
+        ax2.axvline(nm, **fs.MASK_LINE)
+        ax2.text(nm*0.97, 2.2, lab, rotation=90, ha="right", va="top", fontsize=8)
     ax2.axhline(0.01, **fs.GUIDE)
-    ax2.set_xlabel(r"$|n|$")
-    ax2.set_ylabel(r"$3/\sqrt{S M_n}$")
-    ax2.legend(loc="upper right", frameon=False, fontsize=8)
+    ax2.set_ylim(5e-3, 3)
+    ax2.set_xlabel(r"$|n|$ (shells are the same on every mesh; nmax = N/4 marked)")
+    ax2.set_ylabel("per-shell tolerance of F4-a")
+    ax2.legend(loc="lower left", frameon=False, fontsize=8)
     fs.save(fig, os.path.join(out, "fig_f4_design"))
     plt.close(fig)
 
