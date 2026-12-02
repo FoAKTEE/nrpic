@@ -153,7 +153,7 @@ Rows (raw exact band; m8_early.png looked at below):
   the size of seed 1's). Disk about 50 GB each (seed 1: 50 GB). Predictions NS2-a, NS2-b of the
   09:20 entry.
 
-## 2026-12-02 01:40 PST (lead of batch 60): data and Newtonian seed-2 pair judged; A2 and the M64b/S2 batch queued; prediction for R^{N,wave}(seed 2)
+## 2026-12-02 01:37 PST (lead of batch 60): data and Newtonian seed-2 pair judged; A2 and the M64b/S2 batch queued; prediction for R^{N,wave}(seed 2)
 
 Judged by `scripts/judge_data.py`, run B-20261202-093150-8d5e089 (judge_data.png looked at: every
 residual far below its bound; J the one wall time outside its window):
