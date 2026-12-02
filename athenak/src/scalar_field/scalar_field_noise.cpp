@@ -863,6 +863,7 @@ void ScalarField::NoiseUpdate(Driver *pdriver, int stage) {
 TaskStatus ScalarField::Kick(Driver *pdriver, int stage) {
   if (!noise_ready || nopt.model != kNoiseMS) return TaskStatus::complete;
   if (tens_active && topt.kick) { NoiseTensorKick(); }
+  if (kick2_on) { Kick2Apply(); }   // second-order corrections (scalar_field_kick2.cpp)
   if (!nopt.kick_k && !nopt.kick_a) return TaskStatus::complete;
   if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
     MultiKick();

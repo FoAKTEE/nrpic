@@ -350,3 +350,58 @@ last time lies on the diagonal).
 Correction of locators in entry 0: the sentence of P1 on the first order is on line 392
 of `PRD_v2.tex` (not 389), "linearized noise" on line 394; the assembly of the right-hand
 sides is `z4c_calcrhs.cpp:629-688`.
+
+## Entry 6 (2026-12-01 22:26 to 22:33 PST): the option is written after all; predictions before its first run
+
+The document as pushed at 22:25 (commit before this entry) said the option of its section
+8.4 was left to a ruling. Re-reading the task: it names the very choice (longitudinal
+At_ij from the momentum constraint, Khat from the Hamiltonian constraint) and asks for
+the option if it exists and is cheap; the non-uniqueness is a caveat to document, not a
+reason to wait. So it is written: `athenak/src/scalar_field/scalar_field_kick2.cpp` (new
+file: option `<scalar_field> noise_kick_consistent`, read only when present; work array
+of the whole mesh, the momentum operator of the diagnostic applied to the increment,
+line transforms copied from `particles/nrpic_newton_fft.cpp`, corrections cK and cA_ij
+added in `ScalarField::Kick`). Hooks: `scalar_field.hpp` (one block of members after the
+tensor block), `scalar_field.cpp` (one line after `NoiseInit(pin)`),
+`scalar_field_noise.cpp` (one line in `Kick`), `CMakeLists.txt` (one line). No state, so
+nothing in a restart file.
+
+Predictions for the processor tests (32^3, the decks of entries 2 and 4 with the line
+`noise_kick_consistent = true`; new executable; written before the build has finished):
+
+Q0 (neutral). Option absent, new executable: the dumps of the tensor-only member (K0P,
+t <= 6.6) have the bytes of Track E's U32TO dumps (release core-v0.11 executable), all
+fourteen; and the regression of 75 items against the release processor build passes.
+
+Q1 (the kick's residual is gone, tensor). Tensor-only run with the option (CKP): M of
+the dumps is the slice's residual propagated without source: against the reference
+without kick source (run core-20261202-055852-367cbf7: rms 6.40e-13, 1.36e-13, 9.49e-14,
+5.84e-14 at t = 0.54 to 2.01) correlation >= 0.95 and ratio within [0.85, 1.15] at these
+four dumps, that is rms M 14 to 800 times below the run without the option (9.13e-12,
+1.66e-11, 3.17e-11, 4.80e-11). Refuted: rms M at t = 2.01 above 5e-13 (the correction
+would then remove less than 99 per cent of the kick's part), or a correlation below 0.8.
+
+Q2 (first order unchanged). Odd parts over the pairs (CKP, CKM) and (U32TO, K0M): TT
+coefficients of gt_ij (1054 modes) equal within 1e-8 relative at every dump to t = 5.01
+(the correction is second order and even; it reaches an odd part at third order, 1e-10).
+
+Q3 (second-order TT field with and without). Even TT part of gt_ij of (CKP, CKM)
+against (U32TO, K0M): relative rms difference at most 1e-3 at 0.54 <= t <= 5.01, as in
+P4 (rounding 1e-4). Refuted: above 1e-2.
+
+Q4 (a second-order scalar quantity does change). Even part of K minus its box mean, same
+pairs: relative rms difference above 0.1 at one dump at least in 0.54 <= t <= 2.50. If
+it is below 1e-2 everywhere, my statement that the correction moves second-order scalar
+quantities by order one of the tensor-induced part is wrong.
+
+Q5 (scalar kicks). Scalar-only pair with the option (SKP, SKM; dumps with the kick
+fields at every cycle as SP, SM): the even part of M follows the source-free propagation
+of its own slice residual: correlation >= 0.95 and ratio within [0.85, 1.15] at the even
+cycles 0.1 <= t <= 1.0 (the column "no kicks" of `k2_scalar.py`, which for SP, SM gave
+0.057 at t = 0.98). And the odd parts of phi and K of (SKP, SKM) equal those of (SP, SM)
+within 1e-8.
+
+Q6 (second-order scalar change, scalar sector). Even part of phi minus its box mean,
+(SKP, SKM) against (SP, SM), at t = 0.98: relative rms change between 1e-4 and 0.3 (my
+estimate is of order eps1 = 0.02; outside this bracket the estimate of section 8.3 of the
+document is wrong by more than a factor ten).

@@ -173,6 +173,7 @@ ScalarField::ScalarField(MeshBlockPack *ppack, ParameterInput *pin) :
   pbval_u->InitializeBuffers((nvar_sf));
 
   NoiseInit(pin);
+  Kick2Init(pin);   // kicks consistent at second order (off when absent)
   DiagInit(pin);
 }
 

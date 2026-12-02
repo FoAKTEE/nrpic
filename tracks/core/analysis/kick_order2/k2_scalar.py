@@ -2,7 +2,9 @@
 At_ij), prediction P5' of JOURNAL-kick-order2.md: a pair of scalar-only runs with
 noise_mode_scale = +1 and -1 and a dump with the kick fields at every cycle.
 
-    python3 k2_scalar.py <directory of k2_runs.py with SP and SM> <out directory>
+    python3 k2_scalar.py <directory of k2_runs.py with SP and SM> <out directory> [P M]
+
+(P, M: the names of the two members; SKP SKM for the pair with noise_kick_consistent.)
 
 From the dumps: the state (gt, At, chi, K, phi, Pi) and the kick fields I_R, T_ij (noise0
 to noise5) of every cycle, the kick factors of the .modes headers; the sources of the
@@ -66,16 +68,18 @@ def sources(d, fac, h, ng):
 
 def main():
     runs, out = sys.argv[1:3]
+    names = tuple(sys.argv[3:5]) if len(sys.argv) >= 5 else ("SP", "SM")
     os.makedirs(out, exist_ok=True)
     fs.use_style()
     import matplotlib.pyplot as plt
     ng = kt.DECK["nghost"]
     h = kt.DECK["length"]/kt.DECK["nroot"]
     data = {}
-    for name in ("SP", "SM"):
+    for name in names:
         files = sorted(glob.glob(os.path.join(runs, name, "*.sf.?????.dump")))
         data[name] = [(sf.read_dump(f), kick_factors(f.replace(".dump", ".modes")))
                       for f in files]
+    data = {"SP": data[names[0]], "SM": data[names[1]]}
     nc = min(len(data["SP"]), len(data["SM"]))
     if nc % 2 == 0:
         nc -= 1

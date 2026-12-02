@@ -18,7 +18,12 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXE = "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v11/athena_cpu"
+# executable of branch core/kick-order2 (the option noise_kick_consistent); the cases
+# whose name starts with C, SK or N0 use it
+EXE_NEW = os.environ.get("K2_EXE", os.path.join(HERE, "..", "..", "..", "..", ".work",
+                                                "build_cpu_nt", "src", "athena"))
 DECK = os.path.join(HERE, "inputs", "usr_tensor.athinput")
+DECK_K2 = os.path.join(HERE, "inputs", "usr_tensor_k2.athinput")   # with the option
 BASE = ["mesh/nx1=32", "mesh/nx2=32", "mesh/nx3=32", "meshblock/nx1=32", "meshblock/nx2=32",
         "meshblock/nx3=32", "scalar_field/noise_nmax2=64",
         "scalar_field/noise_mode_file=" + os.path.join(HERE, "inputs", "modes_usr_n64.txt"),
@@ -43,6 +48,20 @@ CASES = {
            "scalar_field/dump_dt=0.02",
            "scalar_field/dump_noise=true", "scalar_field/dump_magnitudes=false",
            "time/tlim=1.26"],
+    # new executable: N0P the member itself without the option (byte comparison with
+    # Track E's dumps); CKP, CKM tensor only with the option; SKP, SKM the scalar pair
+    # with the option
+    "N0P": [],
+    "CKP": [],
+    "CKM": ["scalar_field/noise_tensor_scale=-1.0"],
+    "SKP": ["scalar_field/noise_tensor=false", "scalar_field/noise_mode_scale=1.0",
+            "scalar_field/dump_dt=0.02",
+            "scalar_field/dump_noise=true", "scalar_field/dump_magnitudes=false",
+            "time/tlim=1.26"],
+    "SKM": ["scalar_field/noise_tensor=false", "scalar_field/noise_mode_scale=-1.0",
+            "scalar_field/dump_dt=0.02",
+            "scalar_field/dump_noise=true", "scalar_field/dump_magnitudes=false",
+            "time/tlim=1.26"],
     "N16": ["scalar_field/noise_nmax2=16",
             "scalar_field/noise_mode_file=" + os.path.join(HERE, "inputs", "modes_usr_n16.txt"),
             "scalar_field/noise_tensor_mode_file="
@@ -59,7 +78,10 @@ def run(name, out):
         # an override of the case replaces the one of the base list
         keys = {a.split("=")[0] for a in CASES[name]}
         base = [a for a in BASE if a.split("=")[0] not in keys]
-        proc = subprocess.run([EXE, "-i", DECK] + base + CASES[name] + ["-d", rundir],
+        new = name.startswith(("C", "SK", "N0"))
+        exe = os.path.abspath(EXE_NEW) if new else EXE
+        deck = DECK_K2 if name.startswith(("C", "SK")) else DECK
+        proc = subprocess.run([exe, "-i", deck] + base + CASES[name] + ["-d", rundir],
                               cwd=rundir, stdout=log, stderr=subprocess.STDOUT, env=env)
     return name, proc.returncode, round(time.time() - t0, 1)
 
