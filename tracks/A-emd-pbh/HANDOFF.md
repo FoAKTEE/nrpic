@@ -17,14 +17,15 @@ NM, J reader, N64, the revised P2p expectation, N64/NP64 predictions, the spread
 
 ## What batch 62 established (all on processors; runs closed)
 
-- The Newtonian spherical lateness is set by the MESH, not the particle spacing (J measure, against 3.716 t_H): N-P0
-  (h_p 0.3125, h_m 0.156) 29.0; NP (0.156, 0.156) 27.6; N2 (0.156, 0.078) 11.2; N64 (0.3125, 0.3125) 64.3; NM (0.3125,
-  0.078) -32.2 (early: mesh finer than half the particle spacing overshoots). Runs: NP A-20261202-054520-4963fc5, NM
-  A-20261202-055650-2153618, N64 A-20261202-110311-b59d53d; readers A-20261202-105640-a3215a1, A-20261202-105929-b9e7a1b,
-  A-20261202-111003-bda1e6d; summary A-20261202-110046-9bb3966 (newton_measures.py, fig_newton_measures.png).
-- At the smoothing of the root-capped GR source the Newtonian rule gives 54 per cent; P0L is 55 per cent late against
-  the GR continuum [JUDGEMENT]. So P2p (8 particles per root cell, cap still at the root) is expected NOT to cure the
-  lateness: expectation written before it runs (journal 03:02): tau in [56, 63], (ii') fails.
+- The Newtonian spherical lateness (J measure, against 3.716 t_H; h_p, h_m): N64 (0.3125, 0.3125) 64.3; NP64 (0.156,
+  0.3125) 42.8; N-P0 (0.3125, 0.156) 29.0; NP (0.156, 0.156) 27.6; N2 (0.156, 0.078) 11.2; NM (0.3125, 0.078) -32.2
+  (early). It converges (about first order) when particles and mesh are refined TOGETHER; neither alone cures it.
+  Runs: NP A-20261202-054520-4963fc5, NM A-20261202-055650-2153618, N64 A-20261202-110311-b59d53d, NP64
+  A-20261202-110312-33d57a0; readers A-20261202-105640-a3215a1, -105929-b9e7a1b, -111003-bda1e6d, -113647-b9f7be5;
+  summary A-20261202-113803-fdcfd09 (newton_measures.py --np64, fig_newton_measures.png).
+- P0L (55 per cent against the GR continuum) fits its Newtonian twin N64 [JUDGEMENT]; P2p's twin NP64 is a third less
+  late, so P2p (ii') [47, 56] may hold at its upper edge (twin scaling: tau about 55-57). My 03:02 expectation that
+  (ii') fails lost its basis with NP64 (journal 03:38); it stays on record.
 
 ## Card runs of A (shared queue; A has two chains in Slurm/queue: do not add a third)
 
@@ -38,13 +39,9 @@ continue it with `nrpic-queue add --label <x>-cont --cmd 'tracks/A-emd-pbh/thres
 <run_id> <MAX_SEGMENTS>'` then `nrpic-queue mark-done <id>`; the wrapper must pass KEEP_RST and KEEP_RST_LIST on from
 the chain's chain/config.sh (0070 item 3; none of A's three entries sets them).
 
-## Processor run that may still be going
+## Processor runs
 
-- NP64 (A-20261202-110312-33d57a0): ID2's 128^3 particles on a 64^3 Fourier mesh (P2p's Newtonian twin), 3 threads,
-  started 03:03, ~35 min, output `scratch/A-emd-pbh/A-20261202-110312-33d57a0/NP64/` (a2/a2.json inside). If the
-  journal has no "Outcome NP64" entry: close it (`nrpic-run finish`), run crossing_check.py on it (--box 20 --n 128
-  --tmin 5.5), judge against 03:02 (within one snapshot of N64's J (5.996, 6.200]; refuted if two or more snapshots
-  earlier), add it to newton_measures.py's RUNS table and rerun that script registered.
+None running. NP64 ended, closed and read in this session (journal 03:38).
 
 ## Next, in order
 
@@ -60,7 +57,7 @@ the chain's chain/config.sh (0070 item 3; none of A's three entries sets them).
 
 | Package | State | What remains |
 |---|---|---|
-| `periodic_threshold/` | NP, NM, N64 read; J reader of every Newtonian control; spread test planned | NP64 (if not read), P2p, RR2, spread test |
+| `periodic_threshold/` | NP, NM, N64, NP64 read; J reader of every Newtonian control; spread test planned | P2p, RR2, spread test |
 | `threshold_ball/` | entry 23 (DL) submitted (q0140), entry 24 (FG) holds | DL outcome; smooth pair |
 | `stage/G2/derivation_check/` | finished; its c_sph read with the central-cell J (RISKS 74) | restate c_sph in the global J |
 | `stage/disk/` | du_runs.sh, thin_list.py; DISK.md updated (981 GB) | keep rule for detection-time files; RR2's keep rule |
@@ -72,6 +69,8 @@ the chain's chain/config.sh (0070 item 3; none of A's three entries sets them).
 - The J measure of every reader of the track (a2_invariant.py, crossing_check.py) is the minimum over the lattice; the
   checker's p0l_check.py used the central cell. On N-P0 they differ by one snapshot.
 - A Newtonian control with the mesh finer than half the particle spacing crosses EARLY (NM): do not read it as a cure.
+- The particle count matters at the coarse (root-cap) mesh and not at h_m = 0.156: compare GR members with their own
+  Newtonian twin (P0L with N64, P2p with NP64), not with N-P0.
 - Restart files of preempted chains are not every restart dt: read the time from the header before using one.
 - deposit_adaptive puts the peak's cap at the root level for one particle per root cell AND for eight below 4 rho_m.
 - Box decks: `flow = shear`; found or not found is ONLY in `<base>.horizon_status_<n>.txt`; a mass that enters a result

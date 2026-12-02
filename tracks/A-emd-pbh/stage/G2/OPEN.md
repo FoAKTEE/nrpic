@@ -18,14 +18,14 @@ continuous spread of capped clouds, one source session this round). Journals: pe
 | RR3 = S1L to t = 75, (c) | A-20261201-154523-15ee648 | DONE (0.38 card-hours) | crossing (6.19, 6.45] t_H; 0 of 56 searches accepted |
 | RR2 = S1L-q to t = 360, (b) quarter clause, (c) | A-20261202-062750-f188241 | q0139: segment 2 of 4 (job 6066) ended at the wall clock at t = 343.9 (03:18); segment 3 queued as job 6075 (pending at 03:24); snapshots to t = 340; in-run searches to t = 343.5 none accepted (every one reason 4, mean radius negative: the flow never reached a trapped test) | predictions 2026-12-01 04:35 (crossing (340, 345] or 350 at the latest; no found row); reader a2_invariant.py as RR3 |
 | DL = ball d0.42, mesh B, faces at 64, (a) | A-20261202-102910-0e8d04c | q0140 submitted, job 6072 PENDING (Priority) | threshold_ball entry 23 DL1-DL3; reader rt2a_judge.py |
-| P2p = P0's peak at 8 particles per root cell, (c) | registered at dispatch | q0144 WAITING (priority 2, 3 segments) | P2p (ii') of 2026-12-01 10:06 and the cap clause of 21:46; NEW expectation of 2026-12-02 03:02 (written before it runs): (ii') fails, tau in [56, 63] |
+| P2p = P0's peak at 8 particles per root cell, (c) | registered at dispatch | q0144 WAITING (priority 2, 3 segments) | P2p (ii') of 2026-12-01 10:06 and the cap clause of 21:46; the expectation of 2026-12-02 03:02 ((ii') fails) lost its basis with NP64 (03:38); its Newtonian twin NP64 is a third less late than P0L's twin N64 |
 | ID2 (GR data at mesh and lattice 128) | A-20261201-172359-61173d5 | DONE | (i), (ii) HOLD |
 | NB, N2, N-P0, N-q128 (Newton) | A-20261201-172403-ac06e1b, -182112-b4bcbab, -125233-f505653, -124942-504bda2 | DONE | both measures: table below |
 | NP (Newton, particles halved) | A-20261202-054520-4963fc5 | DONE, closed | REFUTED as predicted at 21:45: (4.689, 4.863] t_H, the same J bracket as N-P0 |
 | NM (Newton, mesh halved twice) | A-20261202-055650-2153618 | DONE, closed | REFUTED as written: (2.445, 2.558] t_H, 32 per cent EARLY against the continuum |
 | J reader of every Newtonian control | A-20261202-105640-a3215a1, A-20261202-105929-b9e7a1b, summary A-20261202-110046-9bb3966 | DONE, closed | predictions of 02:56 and 03:00 HOLD; fig_newton_measures.png |
-| N64 (Newton, P0's particles on a 64^3 mesh: the root-cap scale) | A-20261202-110311-b59d53d | RUNNING (processors, 3 threads, from 03:03) | prediction 03:02: J inversion in [5.4, 6.7] t_H |
-| NP64 (Newton, ID2's 128^3 particles on a 64^3 mesh: P2p's twin) | A-20261202-110312-33d57a0 | RUNNING (processors, 3 threads, from 03:03) | prediction 03:02: within one snapshot of N64 |
+| N64 (Newton, P0's particles on a 64^3 mesh: the root-cap scale) | A-20261202-110311-b59d53d | DONE, closed | HOLDS: J (5.996, 6.200] t_H, 64.3 per cent late (reader A-20261202-111003-bda1e6d) |
+| NP64 (Newton, ID2's 128^3 particles on a 64^3 mesh: P2p's twin) | A-20261202-110312-33d57a0 | DONE, closed | REFUTED: J (5.223, 5.410] t_H, 42.8 per cent, four snapshots before N64 (reader A-20261202-113647-b9f7be5; summary A-20261202-113803-fdcfd09) |
 
 ## State of the conditions, and what each waits for today
 
@@ -33,7 +33,7 @@ continuous spread of capped clouds, one source session this round). Journals: pe
 |---|---|---|---|
 | (a) section-3 ratio < 0.1 at detection, whole exterior, every normalisation, both meshes | unchanged since batch 46 (B 0.977, A 0.907 as written; the inner part does not fall with the mesh) | **NOT MET** | DL (q0140, job 6072 pending); the smooth-profile bracket pair (0056 item 3; not built: needs a chain slot of A, and both of A's slots are taken by q0139 and q0140) |
 | (b) finder finds the trapped surface on the restart files, no false acceptance | triaxial part met on v0.10 by RR1 (found from 169.28, repeated offline on 16/8, 17/16, 32/16); periodic chain's part: decision 0069 item 5 rules that RR1 plus the reading of P0L6's restart files, each labelled with its build, suffices (no rerun) | **PARTLY**: only the quarter-amplitude no-false-acceptance clause remains | RR2 (q0139, running): no found row to t = 360. To t = 297 none, but every search ended at reason 4 before any trapped test, so the clause will be stated as "no acceptance; the flow never converged", not as "rejected after a test" |
-| (c) cause of the lag of the triaxial crossing named within the class | Newtonian controls: the spherical lateness is a matter of the MESH (force and deposit scale), not of the particle spacing (NP = N-P0 in J; N2 11.2 per cent; NM early); apparent order 1.3 in h_m from two points. GR: P0L's 55 per cent against the continuum fits the Newtonian rule at the smoothing of the root-capped source (59 per cent predicted) [JUDGEMENT]. Not yet run in GR: the source scale alone. | **NOT JUDGED** (0061 item 7) | P2p (q0144) as required by 0061 item 7 (now expected to fail (ii')); N64 and NP64 (running, processors); then the first member of the spread test, P0S with its control P0C (enter when scratch/core/exe/core_tracks-acf/READY exists; journal 2026-12-02 03:04) |
+| (c) cause of the lag of the triaxial crossing named within the class | Newtonian controls (six spherical): the lateness is a resolution effect that converges at about first order when particles and mesh are refined TOGETHER (64.3 -> 27.6 at h_m = h_p; 29.0 -> 11.2 at h_m = h_p/2); neither alone cures it (particles alone help only at the coarse mesh, 64.3 -> 42.8; the mesh alone overshoots at h_p/4, NM). GR: P0L's 55 per cent against the continuum fits its Newtonian twin at the root-capped source (N64; rule 54 per cent) [JUDGEMENT]. Not yet run in GR: the particle count (P2p) and the source scale (spread test). | **NOT JUDGED** (0061 item 7) | P2p (q0144) as required by 0061 item 7 (twin NP64: a third less late than P0L's twin); then the spread test P0S with its control P0C (enter when scratch/core/exe/core_tracks-acf/READY exists; journal 2026-12-02 03:04) |
 | (d) one triaxial phase-1 run to a found horizon with the bound met | RR1 on v0.10: horizon from 169.28; ratio outside the horizon at detection 0.514 (bound 0.1) | **NOT MET** | a member with a finer source: RR1 with the spread option (third member of the spread test, about 1.1 card-hours), or deposit_ppc = 1 on 8-ppc data; neither is queued |
 | (e) corrections | done in batch 31 | MET | |
 
@@ -50,6 +50,8 @@ Newtonian readers used the axis separations. Restated in both (t/t_H; lateness a
 | NP | 0.156 | 0.156 | (4.689, 4.863] | (4.689, 4.863] | +27.6 (26.2-30.9) |
 | N2 | 0.156 | 0.078 | (4.036, 4.193] | (4.036, 4.193] | +11.2 (8.6-12.8) |
 | NM | 0.3125 | 0.078 | (2.445, 2.558] | (2.445, 2.558] | -32.2: early |
+| N64 | 0.3125 | 0.3125 | (6.200, 6.409] | (5.996, 6.200] | +64.3 (61.4-66.9) |
+| NP64 | 0.156 | 0.3125 | (5.223, 5.410] | (5.223, 5.410] | +42.8 (40.6-45.6) |
 | N-z128 (S1L) | 0.3125 | 0.156 | (3.588, 3.734] | (3.588, 3.734] | triaxial |
 | N-z (S1L) | 0.3125 | 0.3125 | (4.520, 4.689] | (4.520, 4.689] | triaxial |
 | N-q128 (S1L-q) | 0.3125 | 0.156 | (29.283, 29.869] | (29.283, 29.869] | triaxial |
@@ -57,8 +59,9 @@ Newtonian readers used the axis separations. Restated in both (t/t_H; lateness a
 Consequences: every c of S1L and S1L-q stands (their Newtonian references have one bracket in both measures). The
 spherical reference moves one snapshot earlier in J (N-P0, NB); the code's c_sph (CHECK.md 2.5: 0.985-1.067, read
 with the central cell's J) rises by about 0.08 if its GR bracket is unchanged in the global J [TO VERIFY by the fresh
-reader]. The batch-49 judgement "under-resolution of the peak by the particle lattice and its deposit" is narrowed
-for Newton to "by the deposit and force scale; the particle spacing is a limit (h_p <= 2 h_m), not the cause".
+reader]. The batch-49 judgement "under-resolution of the peak by the particle lattice and its deposit" holds for Newton
+in this form: a resolution effect of the peak, converging when particle spacing and mesh are refined together; neither
+half alone is the cause (NP64 refuted the intermediate reading of 03:02 that the mesh alone carries it).
 
 ## Level cap and particles per cell of every member (0064 item 5; core outbox 2026-12-01 21:28Z)
 
@@ -76,8 +79,8 @@ spread uniformly over its leaf cells (order zero), which makes the 1-2 per cent 
 - Ball members (threshold_ball, conv_ball; nested static meshes): no deposit_adaptive, PCS with compensation, one
   particle per cell of the local level (B-N8 eight). The root-face steps do not exist there.
 Which gate results depend on the steps: (a) no. (b) RR1's found/not-found: no [JUDGEMENT: found on three grids, two
-start radii]. (c) yes: by the Newtonian rule the root-capped source carries the GR spherical lateness; the spread test
-decides it. (d) possibly: 0.514 is measured on a staircase source; the third spread member tests it.
+start radii]. (c) yes: by the Newtonian twins the root-capped source scale and the particle count both carry the GR
+spherical lateness; P2p and the spread test decide it. (d) possibly: 0.514 is measured on a staircase source; the third spread member tests it.
 
 ## Horizon masses and their angular grid (0057 item 3, 0059 item 1)
 
@@ -120,7 +123,8 @@ cause in GR is not named before the spread test (or deposit_ppc = 1) has run; (d
 ## Failed criteria and predictions that stay on record
 
 Batch 62: NP (predicted [3.95, 4.45], measured (4.689, 4.863]); NM (predicted [4.60, 5.10], measured (2.445, 2.558];
-its clause's reading "the mesh alone cures most of it" withdrawn: NM overshoots). Batch 56: my J clause of the NB check
+its clause's reading "the mesh alone cures most of it" withdrawn: NM overshoots); NP64 (predicted within one snapshot
+of N64, measured four earlier); the 03:02 reading "a matter of the mesh, not of the particles" withdrawn. Batch 56: my J clause of the NB check
 (J crossed one snapshot earlier); the checker's N2 number ("below ~10 per cent"; 8.6-12.8, interpolated 12.5); batch 49:
 N-P0 (predicted [3.4, 4.2] t_H, measured (4.863, 5.041]); P2p (i) (56.8 predicted, 46.57 measured); SM3 (both numbers);
 the P0X addendum's 1.2-1.3 and the lower end 27 of "27-34 per cent" withdrawn; the S1L entry 1.06 of DERIVATION_C.md's

@@ -698,3 +698,9 @@ by me, and records what the track does with each failure.
   then P2pS, then RR1 with the option for (d). Nothing entered.
 - Messages acknowledged: decisions 0069 (item 5: (b) needs no rerun of P0L6), 0070, 0072; release core-v0.12; core's
   item-14 answer (the change and its cost).
+- Addendum 03:40 PST, NP64 read (A-20261202-110312-33d57a0, reader A-20261202-113647-b9f7be5, summary
+  A-20261202-113803-fdcfd09; figures looked at): WRONG (my prediction of 03:02, "within one snapshot of N64"): NP64 is
+  four snapshots earlier (42.8 against 64.3 per cent). The intermediate reading of this section ("a matter of the mesh,
+  not of the particles") and my 03:02 P2p expectation are withdrawn: the six Newtonian controls show a resolution effect
+  that converges when particles and mesh are refined together; neither alone cures it. What the track does: OPEN.md,
+  STATUS, HANDOFF, RISKS 72 and the request to the orchestrator corrected in this session; P2p (ii') stands as written.
