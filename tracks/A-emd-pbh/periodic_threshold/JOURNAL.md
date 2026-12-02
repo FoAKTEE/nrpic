@@ -2109,7 +2109,7 @@ builds):
 Before entering: git merge main; check the READY of scratch/core/exe/core_tracks-acf/ for the option's name and what it
 was tested on; chain limit (two of A's chains in Slurm and queue together); priority 2; nothing above 0.3 TB.
 
-### Outcome N64 (run A-20261202-110311-b59d53d, closed; its a2/fig_a2_crossing.png and my reader A-20261202-111003-bda1e6d fig_N64_check.png looked at) - 03:11 PST
+### Outcome N64 (run A-20261202-110311-b59d53d, closed; its a2/fig_a2_crossing.png and my reader A-20261202-111003-bda1e6d fig_N64_check.png looked at) - 03:10 PST
 - N64 HOLDS (predicted J inversion in [5.4, 6.7] t_H): J (5.996, 6.200] t_H, interpolated 6.104 (64.3 per cent late
   against 3.716; the first negative J again at the off-centre cell (32, 30, 30)); separation (6.200, 6.409], 6.313 (69.9
   per cent). Not refuted (neither below 5.2 nor missing). [VERIFIED by the run]
