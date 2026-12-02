@@ -2345,3 +2345,24 @@ Judged against, as written before the run (nothing new is added here):
   cent, tau about 55-57 [arithmetic + JUDGEMENT]. I hold to that number as the one I expect: tau in [53, 58].
 - Beside the reader, from the same snapshots: the central cell's J (the checker's p0l_check.py measure) as a second
   measure; if the two measures differ by more than one snapshot interval (5) I say so and quote both.
+
+## 2026-12-02 12:10 PST (lead of batch 68): RR2-F2, the finder offline on RR2's restart file inside the crossing bracket (decision 0075 item 8); prediction before the run
+Decision 0075 item 8: the finder is probed offline on the restart files of RR2 that exist between the crossing and
+t = 360; none before the crossing is needed. RR2's restart files (headers read 12:09 PST): peak.00012.rst t = 330.008
+(before the crossing bracket (340, 345]), peak.00013.rst t = 343.915 (cycle 35567, the wall-clock cut of segment 2,
+INSIDE the bracket: min J is between +8.0e-4 at 340 and -1.1e-3 at 345, so this slice is at or just before the first
+crossing), peak.00014.rst t = 360 (probed by RR2-F, A-20261202-142005-3900379). So there is ONE new file to probe:
+peak.00013.rst. Same set RR2 of finder_probe_box.py and the same build (release core-v0.10 threaded processor build,
+3 threads, flow = shear), on the deck grid 16/8 and on 17/16 (0059 item 1).
+In-run rows next to it (horizon_status_0.txt): t = 342.83, reason 4 after 2 iterations, mean radius -0.003445,
+expansion integral 6.2908 (at t = 360: 6.2939; the integral of the flow's last surface barely changes over 340-360).
+Predictions [JUDGEMENT]:
+- G1: the deck rule from 0.16 ends at reason 4 after 2 iterations, expansion integral within 1e-3 relative of the in-run
+  row's 6.291 (the offline repeat reproduces the run at this slice too).
+- G2: with start_scan 24 over [0.005, 0.6] and trapped_tol 0.05: reason 8, found 0, on both grids.
+- G3: every round sphere r = 0.01, 0.02, 0.05, 0.1, 0.16, 0.3 about the centre has a positive surface integral of the
+  expansion, on both grids. Low confidence, stated only to be tested: each is at least its value at t = 360 (monotone
+  collapse between the two slices).
+Refuted: any found row or a negative sphere integral (a trapped surface at the crossing: then the weak in-run statement
+missed one); G1 not at reason 4 (the offline repeat does not reproduce the run there). If G1-G3 hold, clause (iii)
+holds in the strong form at BOTH restart files after the crossing (343.9 and 360), which are all that exist.
