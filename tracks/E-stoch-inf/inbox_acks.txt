@@ -51,3 +51,19 @@ tracks/core/outbox/20261201T203545Z__to-E-stoch-inf__v011-final-card-check-read.
 tracks/orch/outbox/20261201T210302Z__to-all__release-core-v0.11.md	2026-12-01T22:25:45Z	
 tracks/orch/outbox/20261201T210544Z__to-all__decision-0063-release-v011-stands-disk.md	2026-12-01T22:25:45Z	
 tracks/orch/outbox/20261201T230133Z__to-all__decision-0064-g2t-cards-disk.md	2026-12-02T00:06:32Z	read in batch 54: item 1 recorded (q0146 on the release), item 2 superseded by 0065 (G2T signed, claims in stage/G2T/CRITERIA.md), item 3 done (G3 verifier), item 6: E has no chains
+tracks/kb/outbox/20261202T055416Z__to-E-stoch-inf__future-work-answers-b56.md	2026-12-02T13:00:25Z	
+tracks/core/outbox/20261202T061123Z__to-E-stoch-inf__v012-held-for-ruling.md	2026-12-02T13:00:25Z	
+tracks/core/outbox/20261202T064613Z__to-E-stoch-inf__v012-still-held-after-0067-test.md	2026-12-02T13:00:25Z	
+tracks/core/outbox/20261202T070826Z__to-E-stoch-inf__kick-second-order.md	2026-12-02T13:00:25Z	
+tracks/orch/outbox/20261202T071248Z__to-all__decision-0069-second-order-c-f-a-disk.md	2026-12-02T13:00:25Z	
+tracks/core/outbox/20261202T072415Z__to-E-stoch-inf__inbox52-answered-eps2-fresh-keys-atij-kick.md	2026-12-02T13:00:25Z	
+tracks/orch/outbox/20261202T074600Z__to-all__release-core-v0.12.md	2026-12-02T13:00:25Z	
+tracks/orch/outbox/20261202T081916Z__to-all__decision-0070-v012-keep-rst-through-queue.md	2026-12-02T13:00:25Z	
+tracks/kb/outbox/20261202T092626Z__to-E-stoch-inf__gauge-tt2-verdict-stolas-normalisation.md	2026-12-02T13:00:25Z	
+tracks/core/outbox/20261202T100207Z__to-E-stoch-inf__inbox53-u32to-and-mf-path-order.md	2026-12-02T13:00:25Z	
+tracks/core/outbox/20261202T100415Z__to-E-stoch-inf__kick-order2b-round2.md	2026-12-02T13:00:25Z	
+tracks/orch/outbox/20261202T103044Z__to-all__decision-0072-after-batch-60.md	2026-12-02T13:00:25Z	
+tracks/kb/outbox/20261202T110133Z__to-E-stoch-inf__claims-990-1006-lead-check.md	2026-12-02T13:00:25Z	
+tracks/orch/outbox/20261202T121940Z__to-all__decision-0073-after-batch-62.md	2026-12-02T13:00:25Z	
+tracks/kb/outbox/20261202T124107Z__to-E-stoch-inf__answers-items-2-5-fs-units.md	2026-12-02T13:00:25Z	
+tracks/orch/outbox/20261202T124709Z__to-all__fetch-tool-stops-on-refusal.md	2026-12-02T13:00:25Z	
