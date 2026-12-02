@@ -260,3 +260,80 @@ Compare finder results between builds only with polishing on.
 - A stop on the residual (rejected, section 2); a guard relative to the last accepted
   radius (not implemented).
 - The angular offset of section 2 is Track D's measurement, not repeated.
+
+## 8. The angular grid of the finder: defaults, what they cost in mass, recommended values (batch 46, 2026-12-01; decision 0057 item 3)
+
+**Defaults** [VERIFIED by reading `z4c/fastflow.cpp` lines 59-61]: `<fastflow> ntheta = 5`
+(Gauss-Legendre points in theta; nphi = 2 ntheta, so 50 surface points) and `lmax = 4`. Both
+are global to every horizon of a run, not per horizon. Many decks of the program set them
+(the Oppenheimer-Snyder deck ntheta 16, lmax 8; Track D's V-1L the same); a deck without
+them gets 5 and 4.
+
+**Test FG** (run core-20261201-125949-0be431b, `tracks/core/analysis/finder_grid/grid_probe.py`,
+release threaded build `core_nrpic_v10/athena_cpu_omp`; prediction and outcome in
+`tracks/core/JOURNAL.md`, 2026-12-01): Track D's settled vacuum puncture V-1L (mass 1, cells
+M/8, dumps at 100 and 500 M), one polished search per grid (mass_tol 1e-5, 100 polishing
+iterations), centred and with the finder's centre 0.25 M off the puncture:
+
+| (ntheta, lmax) | surface points | area mass, centred (100 M / 500 M) | minus (17,16) |
+|---|---|---|---|
+| (5, 4) default | 50 | 0.995262 / 0.995253 | -5.8e-3 |
+| (9, 8) | 162 | 1.000079 / 1.000070 | -9.5e-4 |
+| (13, 12) | 338 | 1.000820 / 1.000811 | -2.1e-4 |
+| (17, 16) | 578 | 1.001032 / 1.001023 | 0 |
+
+The surface is the same at every grid (mean radius 2.178377 at 500 M, equal to 1e-7); its
+area is not (49.789 at (5,4), 50.368 at (17,16)): the default grid under-counts the area of a
+round, converged, centred horizon by 1.15 per cent, i.e. the mass by 0.58 per cent
+[VERIFIED for this case]. Where in the source that happens is not yet read [TO VERIFY:
+`integrals[iarea]`, near line 1696]. Moving the finder's centre by 0.25 M adds 5e-4 at the
+default grid and 7e-6 at (17,16). At M/8 the default-grid error is about five times the mesh
+error (the converged-grid mass is 1.0010) and of the other sign. Track C's case (0.886 to
+0.977 from (5,4) to (17,16), runs C-20261129-085915-d16e623, C-20261129-090225-d2723cc) is
+larger because its surfaces did not converge (reason 7) and are resolved by fewer cells
+[JUDGEMENT]; the vacuum number is a lower bound on the grid part.
+
+**Track C's collapsed core, converged surfaces** (added in batch 48, 2026-12-01, from Track
+C's message of 13:21Z; Track C's runs, not re-run by core): G3A-60 at 340 M on mesh A (M/8),
+`flow = shear`, mass_tol 1e-5, polishing, start scan, trapped_tol 0.05, ntheta = lmax + 1
+(runs C-20261129-085915-d16e623, -090225-d2723cc, C-20261201-125625-4f54979,
+-130613-5c0c582): area mass 0.8859 (lmax 4), 0.9417 (8), 0.9662 (12), 0.9773 (16), 0.9860
+(20), 0.9933 (24), 0.9982 (28, found), 1.0006 (32, found), 1.0023 (36, found), against an
+ADM mass of the same slice in shells at 100-200 M of 1.0012 (run C-20261201-125719-05de10b).
+So on a horizon of mean coordinate radius 1.0 to 1.4 M at M/8 **the default grid under-reads
+by about 11 per cent**, (17,16) by about 2 per cent, and **lmax about 32 is needed for 2e-3**.
+The vacuum recommendation (17,16) is therefore a floor, not a rule: decision 0059 item 1
+gives a collapsed cluster the grid its track finds converged (Track C: 33 and 32). Cost on a
+card at (33,32), scaled from section 5 by the number of points (2 x 33^2 = 2178 against 512)
+[JUDGEMENT, not timed]: about 1.4e-2 s per flow iteration, about 1.4 s for a search of 100
+iterations; a search every 2 M is a small part of a run whose cycle costs 0.1 s or more and
+whose step is 1e-2 M or less (one search per 200 cycles or more). Open (Track C's item 2,
+not investigated by core): on mesh B (M/16 inside 1.95 M) the shear flow ends with reason 6
+at every lmax >= 8 where lmax 4 converges.
+
+**Recommended values** for every horizon mass that enters a result:
+```
+<fastflow>
+ntheta = 17
+lmax   = 16
+```
+and, as decision 0057 item 3 asks, one offline repeat from a restart file on a finer grid
+(ntheta 21, lmax 20): continue the restart file for one cycle with `fastflow/ntheta=21
+fastflow/lmax=20 fastflow/find_every=1` on the command line (`grid_probe.py` does this for
+four grids). State the grid with every mass. With (13,12) the mass is 2.1e-4 below (17,16)
+on this case; with (9,8) 9.5e-4; with the default 5.8e-3.
+
+**Cost.** On a card, 3.3e-3 s per flow iteration at 512 points (section 5); scaling with the
+number of points [JUDGEMENT], (17,16) costs about 3.7e-3 s per iteration, about 0.4 s for a
+polished search of about 100 iterations, 11.6 times the points of the default. On processors
+the search was not separable from reading the restart file in FG (306 s per case, 195 s of
+it reading 2.6 GB). In a run with `find_every` 16 or more the finder stays a small part of
+the step; a run that searches every cycle should be timed first.
+
+**For the README of the next release** (text for `scratch/core/exe/core_nrpic_v11/READY`):
+"Horizon finder grid: the defaults `<fastflow> ntheta = 5, lmax = 4` under-count the area
+mass of a converged, centred Schwarzschild horizon by 0.58 per cent at cells M/8 (run
+core-20261201-125949-0be431b; (9,8): 0.095 per cent, (13,12): 0.021 per cent, against (17,16)).
+Set `ntheta = 17, lmax = 16` in every deck whose horizon mass enters a result, state the grid
+with the mass, and repeat the mass once offline from a restart file on (21,20).
+`interfaces/finder_stop.md` section 8."

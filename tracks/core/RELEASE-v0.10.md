@@ -101,3 +101,18 @@ options `badmetric_max` and `interp_lapse_bound`, executables
 `scratch/core/exe/core_nrpic_v10/`. Compare a release build with core's `athena_cpu` by
 `analysis/release/regress_v04.py` (75 items) as for core-v0.9. Track A reruns what its gate
 rests on with this release (decision 0054 item 2; decision 0056 items 2 and 3).
+
+## Release builds against core's published executables (batch 46, 2026-12-01; decision 0057 item 1)
+
+The clerk built `.work/build_cpu_v10` and `.work/build_gpu_v10` (2026-11-29 01:21 PST) from
+main after the merge 8e2380066; tag `core-v0.10` on 87da91ef; `git diff --stat core-v0.10
+main -- athenak/src python problems scripts docs` is empty on 2026-12-01 [VERIFIED]. Checksums
+differ from core's published files, as builds in other directories do (processors f6a6640a...
+against `core_nrpic_v10/athena_cpu` 5be57988...; card a26c3377... against
+`core_nrpic_v10/athena_gpu` 4bf54986...). Prediction V10: `tracks/core/JOURNAL.md`, entry
+2026-12-01T12:37Z.
+
+| Check | Run | Result |
+|---|---|---|
+| `.work/build_cpu_v10/src/athena` against `scratch/core/exe/core_nrpic_v10/athena_cpu`, `regress_v04.py`, twelve set-ups, 3 cores | core-20261201-123540-b455ed1 (figure core-20261201-125700-9e390ec) | 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS (V10 held). Figure looked at: twelve bars, one colour |
+| `.work/build_gpu_v10/src/athena` | none | NOT DONE, as for v0.7 to v0.9: a CUDA build does not run on processors, and card runs with deposition are not byte-reproducible from run to run. Same source tree as `core_nrpic_v10/athena_gpu`, whose card check passed (q0115, job 5818) |

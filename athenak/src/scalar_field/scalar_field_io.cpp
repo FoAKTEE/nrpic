@@ -61,6 +61,8 @@ void ScalarField::Startup(bool res_flag) {
     NoiseMeshInit();
     NoiseMeshExchange();
   }
+  // Gam^i of a slice with a tensor part (scalar_field_noise_tensor.cpp)
+  if (!res_flag && tslice_done) { NoiseTensorGamma(); }
   z4c::Z4c *pz4c = pmy_pack->pz4c;
   pz4c->Z4cToADM(pmy_pack);
   switch (pm->mb_indcs.ng) {
@@ -73,6 +75,7 @@ void ScalarField::Startup(bool res_flag) {
   dump_next_time = pm->time + opt.dump_dt;
   if (opt.hist_dcycle > 0) {
     WriteHistory(pm->time, pm->ncycle, true);
+    if (topt.on) { NoiseTensorHistory(pm->time, pm->ncycle, true); }
   }
   if (dopt.con_dcycle > 0) {
     WriteConstraintHistory(pm->time, pm->ncycle, true);

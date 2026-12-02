@@ -1,0 +1,25 @@
+{
+ "name": "55 (release core-v0.12)",
+ "what": "core's lead judges the card check of the several-fields candidate and makes release core-v0.12 final; then the release clerk",
+ "note": "Release core-v0.11 is on main. Rulings: coord/DECISIONS/0057 to 0066. The candidate of release core-v0.12 is branch core/multi-field (two to four scalar fields with their stochastic sources, the lean dump; source commit 1bf92df8; executables scratch/core/exe/core_multi-field/). Track E's independent check names nothing blocking and confirmed core's initial slice (tracks/E-stoch-inf/future/mf_check/CHECK.md). The release is prepared as far as it does not depend on the card (tracks/core/RELEASE-v0.12.md: NOT RELEASED: CARD CHECK MISSING, with a section 'To judge it'; the clauses K1c, K1r, K2, K3c, K4c rewritten as card-against-processor statements). Its card check, queue entry q0145, has now ended. RULE (decision 0063 item 2): if a clause fails, write HELD FOR RULING with the numbers in the first line of the release file and stop; the clerk refuses that line. Sessions do not publish artifacts. Disk: /data has about 6.5 TB free; delete nothing. Prediction before every run; figures made by registered scripts and looked at; every number with its run id; at most 6 cores.",
+ "stages": [
+  [
+   0
+  ],
+  [
+   1
+  ]
+ ],
+ "items": [
+  {
+   "type": "core-task",
+   "key": "release-v012",
+   "fable": false,
+   "task": "Round for core's lead without writing new source (about seventy-five minutes). The release clerk follows this session. (1) The card check q0145 (core-mf-card): check with sacct that its job COMPLETED (nrpic-queue show q0145; if it was preempted or failed for a reason outside the code, retry it, say so first in your report and stop with NOT RELEASED kept); close the run; judge the clauses as tracks/core/RELEASE-v0.12.md 'To judge it' says (mf_card.py, never yet run on card output: fix paths if needed, registered; k3p_read.py --card), figures looked at. (2) If every clause holds: the real merge of origin/core/multi-field into core/nrpic, the build, the byte regression against .work/build_cpu_v11 (75 items), the branch's tests and the quick tests; RELEASE-v0.12.md final in the form of RELEASE-v0.11.md (first line: release, source commit, REGRESSION PASS, CARD CHECK PASS; a line on Track E's independent check and on the slice; no words NOT RELEASED or HELD FOR RULING); the changelog section core-v0.12 (the options; nothing changes without an option; not done: local coefficients and the evolved background for several fields, refined meshes, several ranks, a curved field-space metric, more than four fields); the interface texts ready for the clerk (multi_field.md; rng.md section 6.2 row for the degrees of freedom 3, 4, 5); the executables in the NEW directory scratch/core/exe/core_nrpic_v12/ with COMMIT, SHA256SUMS and READY. If a clause fails: HELD FOR RULING with the numbers, and stop. (3) Post the state to E-stoch-inf and orch. Records, commit, push."
+  },
+  {
+   "type": "clerk",
+   "version": "v0.12"
+  }
+ ]
+}
