@@ -1637,3 +1637,18 @@ Entry b68-5 (2026-12-02T20:20Z): outcome Z; predictions K (claims) and Q (QA, sn
   resolved (1445 + 15 = 1460); parse 752/779; golden hybrid 27-29 of 32 papers, 22-24 of 32
   locations; C8 38-41 of 41; verify-downloads exit 1 for gr-qc/9412071 only; new snapshot, db/current
   moves to it. Refuted by numbers outside these.
+
+Entry b68-6 (2026-12-02T20:24Z): outcomes K and Q; prediction D (disk).
+- K HOLDS in substance: run kb-20261202-201713-846abfc wrote claims 1027-1031 (2512.14649,
+  2502.06783, 2401.08530, 2405.10692, 2506.11797), each verified, every locator row resolved, the
+  other 1026 claims unchanged (others.json agree). Row count 16 (5+4+2+4+1), not the predicted 15
+  (miscounted the locators of 2512.14649).
+- Q HOLDS: run kb-20261202-201725-089c87d: 779/779 ingested; parse 752/779 = 96.5 %; 1031 claims
+  on 159 papers; locators 1461 of 1461 resolved (predicted 1460, off by the same row); golden hybrid
+  28/32 papers, 23/32 locations (text 27/21, rerank 28/25); C8 40/41 exact (41 within 2 %);
+  verify-downloads exit 1 for gr-qc/9412071 only; snapshot kb-20261202-89ac8f9 (sha256 89ac8f93...),
+  db/current -> it. Report in kb/QA_REPORT.md; figures in tracks/kb/lead_b68/figures/qa/; the claims
+  figure read: E-stoch-inf's checked bar grew by the five claims; nothing else moved.
+- P-D (disk reading, the command of kb-20261202-182459-05831ec): kb-data grows by about 1.0 GB
+  against batch 67 (one snapshot ~1.0 GB); scratch/kb grows by under 5 MB; /data free about 4.8 T.
+  Refuted by a kb-data change above 1.5 GB or below 0.8 GB.
