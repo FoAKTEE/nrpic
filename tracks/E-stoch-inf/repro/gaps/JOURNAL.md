@@ -151,3 +151,11 @@ differ at second order in the noise, |ratio - 1| below 1e-8 for <phi>, <K>, <alp
 for <Pi> (whose relative perturbation is largest) over the whole run; then P1's Fig. 1 at level 2 is
 our level-0 Fig. 1 (Friedmann within 1e-11 in SR, 4.6e-5 in eps1 for USR) to those bars. Refuted if
 any box mean differs by more than 1e-6 relative.
+
+Outcome (run E-20261202-092210-b19359b, `fig/fig1_l2.png` looked at): HELD. Over all 1387 (SR) and
+1703 (USR) common cycles the box means of the level-2 runs equal level 0: SR <phi>, <Pi>, <K> within
+6.7e-16 of RSF256 (round-off; <alpha> identical); USR <phi> within 1.1e-12, <K> within 3.3e-16 and
+<Pi> within 4.2e-8 of USF256 (1.7e-10 of AL0U, so most of the 4.2e-8 is the mesh mode equation, not
+the level), the difference growing through the USR phase. P1's Fig. 1 at level 2 is our level-0
+Fig. 1 at these bars, on the 256^3 lattice (P1's file name says 64^3; the level-0 64^3 comparison
+with the Friedmann integration stands as before).
