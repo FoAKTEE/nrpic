@@ -4420,7 +4420,7 @@ the two differences (1.73 and 1.22, dominated by the top shells) gives 0.12 and 
 rounding realisations of one size]. These numbers are not part of the rule of 0067 item 2; the
 outcome stays (b).
 
-### KEEP_RST (decision 0067 item 3(a)) and prediction KR (06:45Z), before the registered tests
+### KEEP_RST (decision 0067 item 3(a)) and prediction KR (06:44Z; first written as 06:45Z), before the registered tests
 
 `scripts/submit_chain.sh` gets the retention option as 0067 item 3(a) words it, without a change
 of the usage text at the top (not mine; proposed to orch): `KEEP_RST=n` (whole number >= 2, so
