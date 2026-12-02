@@ -99,7 +99,8 @@ def main():
     hi = pc(2.0) + pc.deriv()(2.0)*3.0
     res["3"] = dict(v=[repr(float(a)) for a in v], dv=[repr(float(a)) for a in dv])
     ok["3"] = bool(np.isnan(v[0]) and np.isnan(dv[0]) and np.isnan(d2[0])
-                   and v[1] == np.inf and v[2] == -np.inf and dv[1] == pc.deriv()(2.0)
+                   and v[1] == np.inf and v[2] == np.inf and dv[1] == pc.deriv()(2.0)
+                   and dv[2] == pc.deriv()(-1.0)   # the lower tangent has slope -1.55: +inf
                    and abs(v[3] - lo) < 1e-14 and abs(v[4] - hi) < 1e-13
                    and d2[3] == 0.0 and d2[4] == 0.0)
 
