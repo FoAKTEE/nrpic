@@ -53,3 +53,4 @@ tracks/orch/outbox/20261201T230133Z__to-all__decision-0064-g2t-cards-disk.md	202
 tracks/orch/outbox/20261202T071248Z__to-all__decision-0069-second-order-c-f-a-disk.md	2026-12-02T09:27:29Z	
 tracks/orch/outbox/20261202T074600Z__to-all__release-core-v0.12.md	2026-12-02T09:27:29Z	
 tracks/orch/outbox/20261202T081916Z__to-all__decision-0070-v012-keep-rst-through-queue.md	2026-12-02T09:27:29Z	
+tracks/orch/outbox/20261202T103044Z__to-all__decision-0072-after-batch-60.md	2026-12-02T10:37:01Z	
