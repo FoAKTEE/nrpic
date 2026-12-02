@@ -40,7 +40,7 @@ each; this package wrote about 6 GB under `scratch/E-stoch-inf/` (README section
 ## Results
 
 Run ids: decks and modes E-20261202-091151-a631058 (make; first make E-20261202-090824-d0f51fc); runs list A32
-E-20261202-091438-467508a, list B64 E-20261202-091435-e7305f9, list C32 (see JOURNAL); predict
+E-20261202-091438-467508a, list B64 E-20261202-091435-e7305f9; predict
 E-20261202-094103-9abbe1d; analyses A E-20261202-094237-c2a5f8d; C32 runs E-20261202-100956-86439a9; analysis C E-20261202-102117-7896b9e (void
 first attempt E-20261202-102040-333007f, JOURNAL entry 5); fit E-20261202-102244-8baca5d; analysis B (64^3)
 E-20261202-104253-2709683. Figures named
@@ -80,10 +80,10 @@ E-20261202-102117-7896b9e, `fig_pair_32s100`; fit E-20261202-102244-8baca5d), ev
 |---|---|
 | scale test even(200)/even(100) | 4.0000 at every dump (three-term model leaves 4e-5 to 4e-4) |
 | rms of the spectator's even part of zeta at scale 1 | 3.28e-13, i.e. 1.8e-8 of rms zeta (1.82e-5) |
-| the s = 1 sign pair against it | correlation 0.996 on |n| <= 4, 0.46 on 12-16: right on long wavelengths, rounding near the grid scale |
+| the s = 1 sign pair against it | correlation 0.996 on abs(n) <= 4, 0.46 on 12-16: right on long wavelengths, rounding near the grid scale |
 | separate-universe estimate int dN delta rho_chi / rho_b (E1), per cell | rms 1.48e-12 (4.5 times larger) and anticorrelated: corr -0.55 (cells) |
-| correlation with the kinetic part E2 / the gradient part G = E1 - E2, band |n| <= 4 | -0.60 / +0.55 |
-| two-variable fit even = a E2 + b G, band |n| <= 4 (all cells) | a = -0.107 (-0.139), b = +0.425 (+0.440), R^2 = 0.65 (0.67) |
+| correlation with the kinetic part E2 / the gradient part G = E1 - E2, band abs(n) <= 4 | -0.60 / +0.55 |
+| two-variable fit even = a E2 + b G, band abs(n) <= 4 (all cells) | a = -0.107 (-0.139), b = +0.425 (+0.440), R^2 = 0.65 (0.67) |
 | odd part in s (mixed phi-chi terms) | exactly zero (bitwise mirror runs at s = +-1): the chi -> -chi symmetry |
 | mesh leg 32^3 (s = 100) vs 64^3 (s = 1 pair, E-20261202-104253-2709683) | band abs(n) <= 4: correlation 0.9991, rms ratio 1.004; 4-8: 0.994, 1.015; 8-12: 0.96, 1.19; 12-16: 0.83, 1.77 (rounding and the 32^3 mesh): the long-wavelength part is converged to about 1 per cent; 128^3 is card entry C3 |
 
