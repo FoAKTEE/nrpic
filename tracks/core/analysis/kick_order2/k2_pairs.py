@@ -139,7 +139,7 @@ def main():
     ax.semilogy(t, [r["M_rel_k1_k0"] for r in rows], "^-", color=fs.PAL["red"],
                 label=r"$M_a$ (even part)")
     ax.set_xlabel(r"$t$")
-    ax.set_ylabel(r"rms difference, $\kappa_1 = 1$ against $\kappa_1 = 0$, over rms")
+    ax.set_ylabel(r"rel. rms difference, $\kappa_1 = 1$ vs $0$")
     ax.legend(fontsize=7)
     ax = axs[1]
     ax.semilogy(t, [r["tt_odd_rms_k0"] for r in rows], "-", color="k",

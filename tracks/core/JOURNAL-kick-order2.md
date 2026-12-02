@@ -229,3 +229,68 @@ of (U32TO, K0M), against the reference's H: correlation >= 0.95 and ratio within
 1.15] at 0.54 <= t <= 3.04 (reference rms 1.305e-11, 1.094e-11, 1.350e-11, 1.114e-11,
 1.326e-12, 5.38e-13). Less sure than P2: the even part of the diagnostic also holds the
 second-order part of its own stencil mismatch.
+
+## Entry 3 (2026-12-01 22:04 to 22:17 PST): outcomes of P3, P4, P6, P7, P8 and of the unit tests
+
+Runs: simulations core-20261202-060423-4badb3e (five members, 364 s each on one core,
+closed and checksummed before any reading); analyses core-20261202-061040-c3a29dd (K1P),
+core-20261202-061145-f018a5f (NK), core-20261202-061207-69adb7a (N16),
+core-20261202-061334-e67d32b and core-20261202-061506-51185a7 (pairs); unit tests
+core-20261202-060705-251159e (failed on a bound of mine) and core-20261202-060731-9fc10c6.
+Figures looked at: `fig_k2_k1p_time.png` (the derivation with k1 = 1 passes through the
+thirteen points of the run, the bend at t = 4 included), `fig_k2_pairs.png` (left: the TT
+difference stays at 1e-4 while the difference of M rises from 6e-2 to 6; middle: the even
+TT part of both runs on one curve, 2e-12 against 3e-6 of the first order; right: the even
+H without its mean on the derivation's line; defect: the y label of the left panel was
+cut, shortened in the script afterwards).
+
+- **Unit tests.** U4: the four equations of the constraint subsystem follow symbolically
+  (sympy, one Fourier mode, damping included) from the linearised right-hand sides of Z4c
+  and energy-momentum conservation: all eight residuals are identically zero. U1 clone on
+  a Friedmann slice 6e-15; U3 the kick correction cancels arbitrary sources to 4e-16; U5
+  integrator against the wave solution 1e-10. U2 failed as first written: I had asked
+  that the even part of M of the clone equal Q within 1e-5 at amplitude 2e-4 and it is
+  2.1e-5; the orders are right (M - Q falls by 8.0005 on halving, its even part and the
+  remainder of the even H by 16.000), and the test now judges the orders. In U2 the
+  continuum form of Q differs from the mesh form by 8.5 per cent (16 cells, modes to
+  |n| = 3): the product rule of the stencil matters once the modes are not low.
+- **P3 held.** K1P against the reference with k1 = 1: correlation 0.98385 to 1.00000 and
+  rms ratio 0.9494 to 1.0435 at the ten dumps 0.54 <= t <= 5.01 (bounds 0.98 and [0.90,
+  1.10]); at t = 5.55 and 6.04 0.9988/0.9999 and 0.9985/0.9968. rms M(K1P)/rms M(U32TO) =
+  0.813, 0.618, 0.632, 0.980, 1.554, 2.356 at t = 2.50 to 5.01 against the predicted
+  0.811, 0.598, 0.629, 1.012, 1.600, 2.399 (largest deviation 3.4 per cent; bound 10),
+  and 3.56, 4.95 at t = 5.55, 6.04 against 3.66, 5.36. So with damp_kappa1 = 1 the
+  momentum residual is 2.4 times LARGER at t = 5 than without damping, as derived.
+- **P4 held.** Even TT part of gt, 1054 modes: relative rms difference between k1 = 1 and
+  k1 = 0 of 7.7e-5 to 1.5e-4 at 0.54 <= t <= 5.01 (bound 1e-3), 1.6e-4 to 5.8e-4 for all
+  modes to |n|^2 = 225, 3.5e-5 to 1.7e-4 for the even TT part of At; the even part of M
+  of the same pairs differs by 5 to 6 per cent before t = 2 and by 0.37 to 3.2 of its rms
+  after (ratio 0.618 to 2.36). The difference of 1e-4 is rounding (gt is stored near
+  one: 2e-16 against an even part of 2e-12), not a third-order effect, which would be
+  3e-6. Size of the second-order TT part: 4.2e-13 at t = 0.54 rising to 2.0e-12, frozen
+  from t = 4, against 3.3e-6 of the first order.
+- **P6 held.** NK (slice alone): correlation 0.9985, 0.9891, 0.9904, 0.9887 and ratio
+  0.9985, 0.9892, 0.9905, 0.9891 at t = 0.54 to 2.01 (bounds 0.95 and [0.85, 1.15]); the
+  rms difference is 5 to 15 per cent, and the clone of the diagnostic from the dump's own
+  variables already differs from the dump by 0.2 to 2.2 per cent there (rounding of a
+  field of 1e-13).
+- **P7 failed as written, held for t <= 3.04.** N16: rms difference over rms 3.8e-3,
+  1.4e-3, 6.2e-3, 5.8e-3, 7.1e-3, 1.3e-2 at t = 0.54 to 3.04, then 2.5e-2 and 4.9e-2 at
+  t = 3.53 and 4.03, above my bound 2e-2. I had not counted that the low-mode run's
+  residual falls 30 times lower: from t = 3.5 the difference doubles each time the field
+  halves (2.5e-2, 4.9e-2, 0.10, 0.19, 0.42), and the clone from the dump's own variables
+  misses the dump by 6.0e-3, 1.4e-2, 2.8e-2, 5.2e-2, 0.13 at the same dumps: a floor of
+  the measured field. What the run decides: with modes |n| <= 4 the difference is 0.6 to
+  1.3 per cent after the modes have entered (1.52 <= t <= 3.04), against 6 to 16 per cent
+  with |n| <= 8. The alternative "a term is missing" (6 per cent or more at t >= 1.52) is
+  refuted; that the remainder is the lattice symbols of the propagation is consistent
+  with it and not separated further [JUDGEMENT].
+- **P8 failed as written; holds once the box mean is removed.** The even part of the
+  Hamiltonian diagnostic is 2e-7 to 1e-6, uniform in space: the homogeneous background's
+  own violation (the s = 0 part that Track E's amendment A4 subtracts), which I had not
+  thought of. Without the box mean (reading added after the result, run
+  core-20261202-061506-51185a7): correlation 0.9967 to 1.0000, ratio 0.9933 to 1.0016,
+  rms difference 0.5 to 1.6 per cent to t = 2.01 and 4.6 to 8.1 per cent to t = 5.01. So
+  the Hamiltonian residual is predicted as well as the momentum residual. Its mean at
+  t = 0 is -3.2e-11: the energy of the tensor field that the slice leaves out of the
+  Friedmann constraint.
