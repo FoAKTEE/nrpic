@@ -98,7 +98,14 @@ def hst_tail_equal(fa, fb):
         return r
     ra, rb = rows(fa), rows(fb)
     common = sorted(set(ra) & set(rb), key=float)
-    return dict(common=len(common), equal=sum(ra[k] == rb[k] for k in common))
+    mx = 0.0
+    for k in common:
+        xa = np.array([float(v) for v in ra[k].split()])
+        xb = np.array([float(v) for v in rb[k].split()])
+        den = np.maximum(np.abs(xa), 1e-300)
+        mx = max(mx, float((np.abs(xa - xb)/den).max()))
+    return dict(common=len(common), equal=sum(ra[k] == rb[k] for k in common),
+                max_rel_diff=mx)
 
 
 def do_bytes(runs, res):
