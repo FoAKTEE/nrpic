@@ -502,6 +502,21 @@ class ScalarField {
   void Kick2FamilyLoad();
   void Kick2TimeDerivative();
 
+  // ---- two independent draws per pair of opposite wave vectors (scalar_field_draws.cpp;
+  // <scalar_field> noise_draws = pair | independent, read only when present; pair: the
+  // second-draw arrays are views of the first and no line of arithmetic changes)
+  enum {kDrawsPair = 0, kDrawsIndependent = 1, kDrawsEqual = 2};
+  int draws_kind = kDrawsPair;
+  DvceArray2D<Real> alpha2_re, alpha2_im;   // (dof, mode) second draw B_n
+  DvceArray2D<Real> tpol2_re, tpol2_im;     // (5, mode) sum_s eps^s_ij B^s_n
+  std::vector<Real> t_eps;                  // (mode; ij; +, x) polarisation tensors
+  std::vector<Real> t_beta2b, t_betax;      // sum_s |B^s|^2 and sum_s Im(A^s conj B^s)
+  void DrawsInit(ParameterInput *pin);
+  void DrawsSecond(const std::uint64_t epoch);
+  void DrawsTensorSecond();
+  Real DrawsTensorWeight(const int q, const Real re, const Real im) const;
+  void DrawsTensorRealised(const Real bg[8], Real &rh, Real &ra);
+
   // ---- several fields (scalar_field_multi.cpp); nothing of this is used, and no
   // parameter of it is read, unless <scalar_field> nfields > 1.  Layout of u0: (phi_1,
   // Pi_1, phi_2, Pi_2, ...).  Lockstep data: (t, phi_b1, Pi_b1, ln a, phi_b2, Pi_b2, ...),

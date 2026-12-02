@@ -382,6 +382,7 @@ void ScalarField::NoiseInit(ParameterInput *pin) {
     Kokkos::deep_copy(fld_dof, hd);
   }
   if (nfields > 1) { MultiNoiseTables(); }   // factors of the n + 6 fields
+  DrawsInit(pin);   // second draw per mode (scalar_field_draws.cpp; off when absent)
 
   // lockstep data: time, background, mode functions
   int ny = 4 + ((nopt.model == kNoiseMS) ? 4*nshell : 0) + (nopt.bg_evolved ? 2 : 0);
@@ -542,6 +543,7 @@ void ScalarField::NoiseDrawAlpha(const std::uint64_t epoch) {
   }
   Kokkos::deep_copy(alpha_re, hr);
   Kokkos::deep_copy(alpha_im, hi);
+  DrawsSecond(epoch);   // noise_draws = independent: the second draw of every mode
   alpha_epoch = epoch;
   alpha_valid = true;
 }
@@ -735,6 +737,10 @@ void ScalarField::NoiseSynthesize() {
   auto mnz = mode_nz, mshell = mode_shell, fdof = fld_dof;
   auto are = alpha_re, aim = alpha_im, prj = proj;
   auto shr = shell_re, shi = shell_im;
+  // noise_draws = independent (scalar_field_draws.cpp): the real part of the shell
+  // factor with the draw A = alpha_n, its imaginary part with the second draw B
+  const bool two = (draws_kind != kDrawsPair);
+  auto bre = alpha2_re, bim = alpha2_im;
   // mesh path: the complex coefficient of every mode is given (alpha_n inside it)
   const bool per_mode = syn_per_mode;
   auto mcr = mode_cre, mci = mode_cim;
@@ -755,6 +761,10 @@ void ScalarField::NoiseSynthesize() {
         if (per_mode) {
           cr = mcr(q)*prj(f,q);
           ci = mci(q)*prj(f,q);
+        } else if (two) {
+          const int s = mshell(q);
+          cr = (shr(s)*are(dof,q) - shi(s)*bim(dof,q))*prj(f,q);
+          ci = (shr(s)*aim(dof,q) + shi(s)*bre(dof,q))*prj(f,q);
         } else {
           const int s = mshell(q);
           const Real ar = are(dof,q), ai = aim(dof,q);

@@ -106,6 +106,18 @@ std::uint32_t StochasticFieldDof(const int row) {
                     : static_cast<std::uint32_t>(row + 2);
 }
 
+//! second draw of the degree of freedom dof (<scalar_field> noise_draws = independent,
+//! scalar_field_draws.cpp: two independent draws per pair of opposite wave vectors): dof
+//! + 2^8, so 256 (scalar, quantum mode 1), 257 and 258 (tensor polarisations), 259 to 261
+//! (quantum modes 2 to 4).  Without the option no key of these is drawn and the draws of
+//! the degrees of freedom below 2^8 are untouched.
+constexpr std::uint32_t kStochasticSecondDrawBit = static_cast<std::uint32_t>(1) << 8;
+
+KOKKOS_INLINE_FUNCTION
+std::uint32_t StochasticSecondDraw(const std::uint32_t dof) {
+  return dof | kStochasticSecondDrawBit;
+}
+
 //! stream word of the amplitudes of degree of freedom dof (below 2^16) keyed by modes:
 //! Stream(kStreamStochastic, 2^16 + dof)
 KOKKOS_INLINE_FUNCTION

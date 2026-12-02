@@ -231,6 +231,7 @@ add_executable(
         scalar_field/scalar_field_kick2_family.cpp
         scalar_field/scalar_field_multi.cpp
         scalar_field/scalar_field_lockstep.cpp
+        scalar_field/scalar_field_draws.cpp
         scalar_field/scalar_field_io.cpp
         scalar_field/scalar_field_slice.cpp
         scalar_field/scalar_field_diag.cpp
