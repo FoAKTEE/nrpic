@@ -447,3 +447,21 @@ Outcome of entry 9 for the 32^3 members (members E-20261202-094952-487f155 P32a2
 - Note on the P64a bar of entry 9: linear_lw's 64^3 ratio at N_b = 6 is 1.437 (run E-20261202-092017-987f334),
   not the 1.458 I wrote; the bar is judged against 1.437 +- 0.05 when P64a is read.
 P64a (E-20261202-095945-76795f6) and P64b (E-20261202-100219-ba625e5) are still running at this entry.
+
+Outcome of entry 11 (member E-20261202-101753-a19aa17, deck pa_s01_l2, exit 0, no guard stop, log line "R and Pi_R
+on the mesh (local coefficients, level 2)"; analysis E-20261202-102339-64b934b, `pair_P32N.json`,
+`fig_pair_P32N.png` looked at: lattice above a3tau on both tails, a convex curve):
+- Exit 0 HELD.
+- corr >= 0.999 against a3tau REFUTED at N_b = 5, 6 (0.99945, 0.99896, 0.99896 at N_b = 4, 5, 6); against a3 the
+  level-2 lattice is closer (corr 0.9997, 0.9995, 0.9994; rel rms 0.025-0.033 against 0.035-0.046 for a3tau).
+- var within 2 per cent of P32b: HELD at N_b = 5, 6 (+1.5, +1.2 per cent), REFUTED at N_b = 4 (+2.2 per cent).
+- Skewness change against P32b (level 0, same draws) REFUTED on the upper side: +0.103, +0.117, +0.117 at N_b = 4,
+  5, 6 (0.655, 0.413, 0.315 against 0.552, 0.296, 0.198); above a3's 0.613, 0.362, 0.257 as well. Excess kurtosis
+  0.785, 0.217, 0.121 against 0.471, 0.028, -0.022.
+Reading: on one box (sigma = 0.1, where the gradient part is 2e-4) the completions of the noise at second order span
+skew(dN) = 0.095 (m1), 0.198 (level-0 lattice = a3tau), 0.257 (a3, paper A as printed), 0.315 (level-2 lattice)
+at N_b = 6: a range of 0.22, twenty times the gradient part at sigma = 1 (-0.011). Decision 0069 in numbers: the
+skewness of dN on uniform-field slices in this scenario is fixed by the completion of the noise, not by the
+long-wavelength approximation. One box and one seed; the per-box spread of such paired differences is 0.005-0.016
+(entry 10, a3 - a3tau), so the level-2 shift of +0.12 is far outside it.
+CARDS.md entry F11-N128 is kept (the shift is large, not absent).
