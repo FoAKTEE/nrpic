@@ -4791,3 +4791,51 @@ by estimate and corrected: C2 predictions (09:43 -> 09:25), MF-SC prediction (09
 FQ prediction (09:36 -> 09:30), V12 outcome (09:33 -> 09:32), MF-SC outcome (10:04 -> 10:01).
 Card time: none run; q0160 waiting (0.8 card-hours asked). Processors: at most 6 cores at once.
 No local run open at close.
+
+## Batch 64, core lead (Opus), session core-lead-64 (from 14:10Z)
+
+Merged main and `origin/core/tt-second-order` (no line of `athenak/src/`; source still that of
+core-v0.12, `git diff core-v0.12 HEAD -- athenak/src` empty). q0156 and q0163 waiting at 14:10Z.
+
+### Predictions, 14:20Z (before any run of this session)
+
+**TT2-U** (unit tests of `python/nrpic/sf_tt2.py` on the merged tree, `t_unit.py`): the 30 checks
+hold as on the branch (runs core-20261202-135358-fdb514b, -140303-e8dfda1). Refuted if any fails.
+
+**Flat-potential defect** (Track E's F8 helper, runs E-20261202-092234-1e045ef, -093733-d890ced).
+Reading of the source before any run: in `SfPotentialEval` (`scalar_field.hpp`) the derivative of the
+cubic Hermite polynomial is `((6t^2-6t) f0 + (3t^2-4t+1) d0 + (-6t^2+6t) f1 + (3t^2-2t) d1)/h`. On
+the F8 flat table every node holds V = V0 = 0.1194 (not V - V0) and dV = 0. Without contraction the
+two products are exact negatives and dv = 0 exactly (E's hand evaluation). The processor build is
+`-march=icelake-server` (Kokkos_ARCH_ICX) with GCC, whose C++ default is `-ffp-contract=fast`: if the
+sum is contracted to fma(b, f1, a f0), dv = (rounding error of a f0)/h, up to 0.5 ulp(0.18)/4.49e-10
+= 3e-8 and of either sign, changing with t from stage to stage. Candidate cause A: this rounding,
+of the large equal node values divided by the node spacing. Then:
+- FD-0: E's D3 deck (noise_mode_scale = 0, tlim = 1) on `.work/build_cpu_v12` reproduces E's history
+  byte for byte (processor runs repeat); <Pi> and Pi_b leave -6.734e-10 exp(-3t) at the first step.
+- FD-1: the same table with V - V0 = 0 at every node and `v_offset = V0` (same V to rounding, dv = 0
+  exactly whatever the contraction): <Pi> follows the free decay; the per-step residual against
+  one step of the free decay below 1e-14 absolute (vs ~1e-11 to 1e-10 in FD-0); no sign change.
+  Refuted (candidate A not the cause) if the zig-zag stays above 1e-12.
+- FD-2: every 10th node (h x 10, same values): the rms per-step residual falls by about 10 (3 to 30).
+- FD-3: the step halved (cfl 0.005): the rms per-step residual halves (0.3 to 0.8 of FD-0).
+- FD-4: Pi0 x 100: the absolute per-step residual the same as FD-0 within a factor 3 (E's D2 shape).
+- FD-5 (deciding for the contraction): the release source built with `-ffp-contract=off`
+  (`scratch/core/build_b64_nofma`, own build) on the FD-0 deck: residual below 1e-14, no zig-zag.
+  Refuted if the zig-zag stays: then the cause is another term and A is withdrawn.
+- FD-6 (the segmentation fault): E's L01 deck (kicks on) to t = 1 under gdb on the release build
+  (RelWithDebInfo, -g): the fault is in the table branch of `SfPotentialEval` with phi = NaN: both
+  tests `s <= 0` and `s >= smax` are false for NaN, `static_cast<int>(NaN)` gives INT_MIN on x86, and
+  `tab(0,n)` reads far outside the table. The guard does not stop first because it tests after the
+  cycle, while a NaN phi made in one stage is read by the next stage's right-hand side (and by the
+  source assembly) inside the cycle. Refuted if the backtrace points elsewhere.
+- FD-7 (why kicks blow up): the lockstep's eps2 = 6 + 2 V'/(H Pi_b) - 2 eps1 sets the friction
+  (3 - eps2) H of every mode function and the source S_R; with V' a rounding of ~1e-9 and Pi_b ~
+  1e-10 eps2 jumps by tens from stage to stage and diverges where Pi_b crosses zero. With the zeroed
+  table + v_offset, kicks on, the run is finite to t = 1 (and so with the no-contraction build).
+- FD-8 (older releases): the Hermite code is unchanged since the scalar field module (2026-11-15,
+  ba3761938): the v0.11 and v0.10 processor builds reproduce FD-0's zig-zag.
+- FD-9 (Track E's results): only `future/f4`, `future/f11` and `future/f8` decks use `potential =
+  table` (grep of E's worktree, 14:18Z); G2 and G3 production use analytic kinds and are not touched
+  by candidate A. For an f4 and an f11 deck, the homogeneous Pi_b of the release build and of the
+  no-contraction build differ by less than 1e-6 of Pi_b (their Pi_b is many orders above 1e-10).
