@@ -4309,3 +4309,52 @@ Headings first written by estimate and corrected from `date -u`: KC first readin
 second reading (06:10 -> 06:09), KS outcome (06:11 -> 06:10).
 Card time: none started or queued by this session. Processors: at most 6 cores at a time.
 No local run open at close.
+
+## 2026-12-02T06:18Z (22:18 PST 2026-12-01), batch 57, session core-lead-57 (the test that decides core-v0.12: decision 0067 item 2; then KEEP_RST of 0067 item 3(a))
+
+State at the start: main merged (2c05fa0c, decision 0067 new). core-v0.12 HELD FOR RULING
+(first line of `RELEASE-v0.12.md`); nothing of the release done since batch 55. Pause flag
+absent. Card queue: five jobs of the account in Slurm (B, B, E, F, C), none of core's.
+
+### Prediction K3R (06:18Z), before the run: the rounding spread of the processor build at the top shells
+
+Run K3R: K3P2's command exactly (manifest of core-20261202-054234-383dbc3: branch processor
+build `scratch/core/exe/core_multi-field/athena_cpu`, deck `mf_double_quadratic_lean.athinput`,
+64^3, noise_nmax2 = 256, mode file `mf_dq_modes_n256.txt`, tlim 1.55, dump_dt 1.5, one core)
+with one change, `time/cfl_number=0.25000000000025` (the step 2.454369e-2 is cfl x dx, printed
+by K3P2; changed by 1e-12 relative, as KP did for core-v0.11). The second dump falls at cycle 62
+as before, t = 1.5217089415825 x (1 + 1e-12). About 23 min on one core.
+
+Quantities, fixed now (reader `analysis/b57/k3r_judge.py`, the branch's `mf_card.q_reading`
+for e, and the same Fourier coefficients for the fields; Q_I = coef(phi_I) + Pi_b,I/H psi as
+in that reader), at the second dump, per field I = 1, 2 and per shell s of the 214:
+- e_C, e_P, e_R: the per-shell Q error (rms over the shell's modes of Q - lockstep, over that
+  of the lockstep) of the card (q0145, core-20261202-042915-2bbc068), of K3P2 and of K3R.
+- dC = |e_C - e_P| (the failed clause's number), dR = |e_R - e_P|, dCR = |e_C - e_R|.
+- D_s = rms over the modes of shell s of |Q_C - Q_P| over the rms of |Q_P| over the modes of
+  all 214 shells (per mode both; "the difference of card and processor per shell" over "the
+  rms of the field over all shells" of 0067 item 2(a)). By the triangle inequality
+  dC x rms_s(lockstep)/rms_all(lockstep) is at most about D_s, so this is the stricter reading;
+  the other is recorded.
+Rule of 0067 item 2, applied as written: (a) holds if [1] for every field and every shell
+with dC > 1e-6, dR >= dC/3, and [2] for every field and every shell D_s < 1e-8 (every one of
+the 214, not only the ones over 1e-6; also reported for the over-bound shells alone). Else (b).
+
+Expectations:
+- K3R exits 0; dumps at t = 0 and 1.5217089415825(1 + 1e-12) (within 1e-9 of the card's).
+- Fields: std(R - P)/std(P) at t = 1.5217 between 4e-9 and 1e-7 for phi_1 (the card's
+  4.27e-9) and above the card's 1.00e-9 for phi_2: the pair decorrelates every rounding,
+  the card only where its operations differ (FMA placement, libm, reductions).
+- [2] holds: D_s about 1e-9 at every shell (a white difference of 4.27e-9 of the real-space
+  rms spread over 64^3 modes gives 4.27e-9 x sqrt(17076/262144) = 1.1e-9 per mode of the
+  shells), largest below 5e-9. Refuted by any shell at or above 1e-8.
+- [1]: dR of the same order as dC or larger at the top shells, median dR/dC over the
+  over-bound shells between 3 and 100. [JUDGEMENT] The weak point: the per-shell change of
+  e is a projection of a random difference on the shell's error vector, so even with a pair
+  spread ten times the card's typical difference a few of the 116 + 88 shell instances can
+  fall below one third by chance ((2/pi) arctan(1/(3r)) per shell for two zero-mean Gaussian
+  differences of std ratio r: 0.02 at r = 10, 0.005 at r = 40). My point prediction is (a),
+  as the orchestrator's; it is refuted by one shell with dR < dC/3, or by [2] failing, and
+  the rule is applied as written either way.
+- Also recorded: dCR (expected about dR where dR >> dC), the per-shell ratio dR/dC against
+  |n|, and the pair's own field difference per shell (D_s of R against P).
