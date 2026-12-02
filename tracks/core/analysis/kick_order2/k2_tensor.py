@@ -79,12 +79,19 @@ def main():
     ap.add_argument("--no-kicks", action="store_true",
                     help="the run has noise_kick_tensor = false: the main prediction has no"
                          " kick source")
+    # kick-order2b (2026-12-02): other meshes and mode files, and the fields for k2_shells.py
+    ap.add_argument("--nroot", type=int, default=DECK["nroot"],
+                    help="cells per direction of the run (the reference is synthesised on it)")
+    ap.add_argument("--modes", default=MODES, help="tensor mode file of the run")
+    ap.add_argument("--save-fields", action="store_true",
+                    help="write M of the run and of the main prediction at every dump to"
+                         " fields_<tag>.npz")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     fs.use_style()
     import matplotlib.pyplot as plt
 
-    h = DECK["length"]/DECK["nroot"]
+    h = DECK["length"]/args.nroot
     v, dv = sf.potential("inflection", lam=DECK["lam"], vev=DECK["vev"])
     if args.predict_only:
         t_out = [float(x) for x in args.times.split(",")]
@@ -95,13 +102,14 @@ def main():
         dumps = [d for d in dumps if d["time"] <= args.tmax]
         t_out = [d["time"] for d in dumps]
     t_nodes, _ = nodes(t_out, args.dt)
-    tf = k2.TensorField(v, dv, DECK["phi0"], DECK["pi0"], MODES, DECK["seed"],
-                        DECK["nroot"], DECK["length"], args.nmax2, t_nodes,
+    tf = k2.TensorField(v, dv, DECK["phi0"], DECK["pi0"], args.modes, DECK["seed"],
+                        args.nroot, DECK["length"], args.nmax2, t_nodes,
                         sigma=DECK["sigma"], sharpness=DECK["sharpness"], scale=args.scale,
                         nghost=DECK["nghost"])
     res = dict(deck=DECK, kappa1=args.kappa1, kappa2=args.kappa2, scale=args.scale,
                dt=args.dt, rundir=args.rundir, n_nodes=int(len(t_nodes)),
-               nmax2=args.nmax2, no_kicks=bool(args.no_kicks))
+               nmax2=args.nmax2, no_kicks=bool(args.no_kicks), nroot=args.nroot,
+               modes=args.modes)
 
     # ---- prediction with the full system, and the controls
     variants = {"full": dict(kicks=not args.no_kicks)}
@@ -176,6 +184,11 @@ def main():
     res["rows"] = rows
     with open(os.path.join(args.out, f"k2_{args.tag}.json"), "w") as fp:
         json.dump(res, fp, indent=1)
+    if args.save_fields:
+        np.savez_compressed(os.path.join(args.out, f"fields_{args.tag}.npz"),
+                            times=np.array(t_out),
+                            run=np.stack([dump_fields(d)[2] for d in dumps]),
+                            pred=np.stack([pred["full"][t]["M"] for t in t_out]))
 
     print("P1 mesh form     :", res["P1_mesh"])
     print("P1 continuum form:", res["P1_continuum"])

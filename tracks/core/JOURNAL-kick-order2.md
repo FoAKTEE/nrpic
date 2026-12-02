@@ -672,3 +672,61 @@ Also: `scratch/core/exe/core_kick-order2/` 0.40 GB; build trees `.work/build_cpu
 post drafts. The two regression directories hold the outputs of both executables for 75
 items and are the first candidates if space is needed (16.0 GB; their verdict is in
 `summary.json`, their checksums in the manifests).
+
+## Entry 14 (2026-12-02 01:10 PST, second round): merge, plan, predictions before any run
+
+Session of batch 59 (task: continue without new derivation). `git merge --no-edit main`
+(15abbe339): release core-v0.12 is on main; `git diff core-v0.12 -- athenak` shows only
+`scalar_field/scalar_field_kick2.cpp` (new, 604 lines) and the hook lines of entry 6:
+`CMakeLists.txt` (+1), `scalar_field.cpp` (+1), `scalar_field.hpp` (+18),
+`scalar_field_noise.cpp` (+1). Fresh builds from the merged tree: `.work/build_cpu_k2b`
+(done, no warning from the new file) and `.work/build_gpu_k2b` (running). New scripts:
+`analysis/kick_order2/k2b_runs.py` (cases below); `k2_tensor.py` takes `--nroot`, `--modes`,
+`--save-fields`; trimmed mode files `inputs/modes_{,tensor_}usr_n48.txt` (the 41 shells
+n2 <= 48 of the n64 files, rows unchanged).
+
+R1 (regression). `regress_v04.py --base .work/build_cpu_v12/src/athena --new
+.work/build_cpu_k2b/src/athena`: REGRESSION PASS, 75 of 75 identical. Refuted by one item
+that differs (the merge would then have changed what the option-free path computes).
+
+Item (3), the remainder of 6 to 16 per cent (entries 1, 9, 11). Two causes are on the
+table, both properties of the modes |n| > 4 on 32 cells: (T) truncation of the differences
+(the code's first and second differences against the first-difference symbol that the
+reference uses everywhere, and the code's own dispersion of the first-order modes at
+k h up to pi/2), smooth in k h; (N) the products at the Nyquist plane: two first-order
+modes with a component 8 (only the shell n2 = 64 has one; n2 = 49 to 63 reach 7) give
+second-order content with a component 15 or 16, where the first difference vanishes and
+the second does not. A third, (X) a term missing in the derivation, was refuted for the
+run without the option by N16 (entry 3) and is tested again here. Runs (one core each,
+release-merged processor build): R64N (64 cells, the same 54 shells n2 <= 64, option
+absent, to t = 3.1), R64C (the same with the option), R32T (32 cells, the 41 shells
+n2 <= 48, option absent, to t = 3.6), R32TC (the same with the option). Quantity: rel =
+rms(prediction - run)/rms(run) of M_a, against `k2_tensor.py` (full prediction, box mean
+in) for the runs without the option; against the source-free propagation of the slice
+(`--no-kicks --demean`) for the runs with it, as a fraction of the rms of M of the run
+without the option at the same dump (entry 9's measure).
+
+- P10 (R64N, mesh against a missing term): the largest rel over the dumps 2.0 <= t <= 3.1
+  is at most 3e-2 (32 cells: 6.4e-2, 0.157, 7.4e-2 at t = 2.01, 2.50, 3.04). Both (T) and
+  (N) predict this; my estimate under (T): a factor 2^-3.4 = 0.1 from the exponent that
+  C16 against the full run suggests (0.6 against 6.5 per cent with the top wave number
+  halved), so 0.6 to 1.5 per cent. Refuted, and (X) back on the table: rel >= 6e-2 at any
+  of these dumps.
+- P11 (R32T, truncation against the Nyquist products): no second-order content reaches a
+  component above 12, so (N) predicts the low-mode level of N16 and C16: largest rel over
+  1.5 <= t <= 3.6 at most 1.5e-2. (T) predicts a reduction by the ratio of top wave
+  numbers to the power 3.4, (48/64)^1.7 = 0.61: largest rel between 2.5e-2 and 1.2e-1.
+  Decision: in [2.5e-2, 1.2e-1] -> (T), (N) not needed; at most 1.5e-2 -> (N); between
+  -> not separated; above 1.2e-1 -> neither as stated.
+- P12 (R64C, R32TC: the same with the option): the inhomogeneous M follows the
+  slice's source-free propagation, correlation >= 0.95 and ratio in [0.85, 1.15], at the
+  first two dumps (t near 0.5 and 1.0) of both runs; the fraction of what is left (run
+  minus reference, over the rms of M of the twin without the option) at 2.0 <= t <= 3.1
+  is at most 2e-2 on 64 cells (32 cells, 54 shells: 6.5, 15, 5.8 per cent) and for R32TC
+  follows P11's verdict (the same bracket as R32T's rel, within a factor 2).
+- What I do not know: whether the reference's own synthesis on 64 cells keeps its 1e-4
+  agreement with the slice (P1 analogue; it will be printed and is a precondition: if the
+  synthesised slice misses the dump by more than 1e-3, P10 to P12 are not judged).
+
+Predictions for the cases of item (2) and for the card check follow in entry 15 before
+those runs start.
