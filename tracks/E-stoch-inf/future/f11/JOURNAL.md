@@ -99,3 +99,39 @@ Predictions (written before any member ran):
   Ito reading). One box: these are scouting numbers, sampling 13-24 per cent on the variance.
 - P64a/P64b: std(dN) larger than at 32^3 by the e-fold of modes added (band [2, 4.77]), between 1.0 and 2.5
   times the 32^3 value at N_b = 5 and 6.
+
+Outcome of entry 1 (run E-20261202-091726-4fc4af7, `test_reader.json`, `fig_test_reader.png` looked at; its
+lower-left tick labels overlap, cosmetic):
+- TA HELD: max |dN_reader - dN_exact| = 1.87e-3, 1.14e-4, 7.05e-6 at dt = 0.4, 0.2, 0.1 against the bound
+  (27/384) dt^4 = 1.80e-3, 1.125e-4, 7.03e-6 (at most 1.04x); order 4.04, 4.01 (0.4 -> 0.1), all three slices.
+  The 'none' flag equals the set of cells whose exact crossing comes after the last dump in every case (0, 782
+  to 799, 1273 to 1315 of 4096 cells at slices t* = 1, 2, 3: cells that lose 1-2 per cent of their speed at
+  N_b = 2 arrive near phi_c almost stopped and leave it at the rate 0.072 per unit time; this sensitivity is
+  paper A's tuning, A L842 footnote).
+- Exact-solver floor REFUTED: 2.4e-6 (exact vs DOP853, crossing times of the slowest cells included), not
+  below 1e-7; it is the floor of the dt = 0.05 points at slices 2 and 3 (2.3e-6). No consequence for dt >= 0.1.
+- Lapse with field-equation tangents REFUTED as written: 3.9e-4 / 1.6e-3 / 1.6e-3 at dt = 0.4 (slices 1, 2, 3),
+  above my 1e-3; 3.0e-5 / 6.8e-6 / 6.6e-6 at 0.1, above my 5e-6. My bound was arithmetic, not derivation: the
+  Hermite error of Pi ~ e^{-3t} is (3 dt)^4/384 relative = 5.3e-3 at 0.4 and 2.1e-5 at 0.1; against that the
+  measured values hold except slice 1 at 0.1 (3.0e-5, 1.4x), where the kink of V'' at phi_c lies inside the
+  interval (Pi'' jumps there). Catmull-Rom tangents: 6.2e-2 at 0.4 (above my 5e-2, REFUTED by 25 per cent),
+  5.2e-4 at 0.1 (below 2e-3, held). The reader uses the field-equation tangents (pi_dot) on runs.
+- TB(i) HELD: 3.6e-6 (max over 12 dump/slice pairs), curl 4.6e-6; the reader's dN on the same field 3.3e-5,
+  4.1e-6, 9.0e-7 at slices 0.5, 1.5, 2.0 after a dump step of 0.1. TB(ii) HELD: rel 0.93 to 0.999 when the slice
+  is 1 to 3 e-folds after the dump, 0.16 and 0.28 when the dump is at the slice: the gradient form on a geodesic
+  slice is not the later uniform-field dN in USR.
+- TC HELD (flags and t_x(a) = 2.0). TD REFUTED: 2.1e-5 (my bound 1e-5); the map's 2000 RK4 steps across the kink
+  set it; the map is a diagnostic in read_run.py, not the reader. TE HELD: 2.2e-15.
+Verdict: the reader is fit for use at dump steps <= 0.1 e-fold (error <= 7e-6 in dN, <= 3e-5 in alpha), with the
+first-passage and censoring flags exact.
+
+## Entry 4 (2026-12-02 01:30 PST): predictions for the one-box sampling floor of skewness and kurtosis (detect.py)
+
+Gaussian fields with the first-order modes of the box (no physics beyond first order): the mean skewness and
+excess kurtosis are 0 within their standard errors (sd/sqrt(n_real)); sd(var)/var reproduces linear_lw.py's
+analytic values (13.5, 8.6, 7.5 per cent at N_b = 6 for 32, 128, 256 cells, sigma = 1) within 20 per cent (the
+Monte Carlo has 24 to 400 realisations). For a flat spectrum dominated by the lowest modes I expect one-box
+sd(skewness) about 0.1 to 0.3 at 32^3 and still 0.03 to 0.1 at 256^3 (the effective number of independent
+patches grows only like the number of low modes); sd(excess kurtosis) about twice sd(skewness). Refuted: a
+mean skewness or kurtosis away from 0 by more than 4 standard errors (a bug in the synthesis), or sd(var)/var
+off the analytic value by more than 30 per cent.
