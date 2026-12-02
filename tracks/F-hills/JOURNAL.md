@@ -2282,3 +2282,43 @@ elements before about 15 M are gauge, not orbit; only differences between meshes
 
 First pass of b60_pair_start (F-20261202-093342-f81a9ba) wrote no horizon masses (the reader's time
 column is "t", not "time"); fixed, rerun for P60-2a; the element numbers of the first pass stand.
+
+### Outcome P60-2 (F-20261202-093342-f81a9ba elements; F-20261202-093453-5ee7ea6 with horizon masses; fig_b60_pair_start.png read)
+
+m/12 minus m/16, pair alone (B12 read while running, to 123 M); osculating elements with M = 0.25:
+| t [M] | ds [M] | dphi [deg] | de | da [M] |
+|---:|---:|---:|---:|---:|
+| 0 | -0.0003 | -0.002 | +0.0007 | -0.001 |
+| 10 | -0.0004 | +0.04 | -0.0077 | +0.020 |
+| 20 | -0.0011 | +0.34 | -0.0273 | +0.078 |
+| 30 | +0.024 | +0.97 | -0.052 | +0.159 |
+| 40 | +0.118 | +1.39 | -0.080 | +0.277 |
+| 50 | +0.307 | -0.18 | -0.104 | +0.466 |
+| 60 | +0.580 | -6.06 | -0.067 | +0.705 |
+m/16 itself: e 0.435 at 5 M, 0.339 at 20 M, 0.138 at 50 M; a 3.45, 3.62, 3.36 M. The passage pair
+(C - A) shows the same pattern at about 60-70 per cent (de -0.020 at 20 M, -0.060 at 50 M).
+Horizon masses at t = 0: m/12 0.1274177 and 0.1276579, m/16 0.1274231 and 0.1276614 (differences
+5e-6 and 3e-6); m/8 0.1257457 (1.7e-3 lower; member 1 not found at t = 0).
+- P60-2a MET for m/12 and m/16 (5e-6 against 3e-4), REFUTED for m/8 (1.7e-3).
+- P60-2b: first clause REFUTED (at 20-30 M e differs by 8-18 per cent, a by 2.2-4.4 per cent;
+  bound 2 per cent); second clause MET (de at 50 M is 3.8 times, da 6.0 times the value at 20 M);
+  the refutation clause holds only at its edge (de at 30 M is 0.50 of de at 50 M; da 0.34).
+- P60-2c: the same within 60-70 per cent in the passage.
+- m/8 departs from m/16 at once and with the other sign (de +0.10 at 5 M, +0.18 at 15 M).
+Reading [JUDGEMENT; the cause is not named, no run could have refuted one]: the m/12 - m/16
+difference is not in the initial data (closed-form data, horizon masses equal to 5e-6, separations
+to 3e-4 M to 20 M, elements to 1e-3 at t = 0); it starts within the first 5-10 M and grows steadily
+as a secular drift of the pair's osculating energy (da roughly as t^2: m/12's a grows, m/16's
+falls), before any phase difference is visible (1 deg at 30 M). So a finer member run only to about
+30 M would already measure the drift (da and de are 0.16 M and 0.05 at 30 M between m/12 and m/16,
+far above the agreement at t = 0): a cheaper first test than 80 M. The Newtonian osculating
+elements are not conserved even at m/16 (a falls 12 per cent by 60 M; gravitational-wave loss
+would be well below 1 per cent [BACKGROUND, Peters]): only differences between meshes are read.
+
+### Prediction P60-3 before the start trees of the two proposed decks (`athena -m`, processors)
+
+Decks `binary_conv/inputs/bin_m24r12.athinput` (max_nmb_per_rank 3000) and `bin_m16r12.athinput`
+(2400): puncture_radius 1.2 m, tlim 30, nothing else changed. Prediction: `athena -m` gives 1966
+MeshBlocks for bin_m24r12 (the tree model's start value, F-20261202-092828-b92eb14) and between
+1200 and 1744 for bin_m16r12 (fewer than bin_m16's 1744). Refuted by any other m/24 count or an
+m/16 count outside that range.
