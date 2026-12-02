@@ -710,3 +710,19 @@ the horizon term of 1804.08577 is inside R^{N,wave}; M8 will write about 0.91 TB
 changed my mind about: the slicing term is the largest at a = 16, not negligible.
 open: e_seed on Delta R, e_M(0.028), e_N(0.028), Newtonian PM leg; F256; M8 end; G3-8; note, ledger,
 verifier. Details: g3/step2/JOURNAL.md.
+
+## 2026-12-02T23:04Z-23:45Z  lead batch 71  runs B-20261202-230725-1760ffc, -231739-4a85015, -232541-75df202, -232544-8eea4ec
+did: closed q0158 (B-20261202-174402-1199833, 0.43 card-h) and started the close of q0157
+(B-20261202-173156-90320c8, 0.84 card-h); wrote the budget prediction BU-a..c before reading; read
+A2, M64b, S2a/S2b against A2-a..c, M64-a/c, S2-a/b (new reader read_step2b.py); reran the budget
+with e_seed, the 64/128 change of R_rel and e_N(0.028); constraint levels side by side
+(mr_members.py); DISK.md; G3 OPEN.md; review entry; eleven acks; outbox to orch.
+found: G3-1 holds at 0.028 (1e-5); mesh change of R_rel 0.057 at a = 66; e_seed <= 0.010;
+|Delta R| > e at a = 25 (1.03 e) and 32 (2.4 e), same sign and size in both seeds; M64a Mr 0.103.
+failed: BU-a, BU-b (refuted at a = 25, 32), BU-c; M64-c and S2-b as written (not refuted).
+changed my mind about: the 0.014 half overstated the mesh term at a = 25-32 by 2.6-4.7 times; the
+mesh changes of the pair are common at equal stage, so the direct term is the right one, and with
+it the budget no longer covers |Delta R| at a = 32.
+departure: q0157 was read while its checksums were being taken (ended at 12:05, nothing writes).
+open: Newtonian 64^3 PM leg (R1); ruling on M64a; M8 end; F256; G3-8; note, ledger, verifier.
+Card-hours this session: none run. Details: g3/step2/JOURNAL.md 15:05, 15:27.

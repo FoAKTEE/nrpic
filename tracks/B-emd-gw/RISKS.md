@@ -70,3 +70,15 @@ column names the measurement that decides. Sources: `scope/SCOPE.md` section 8,
 - R42 (new): the slicing difference reaches 0.044 at a = 16 (L4-b refuted); the bound at a = 16 is set
   by the lapse condition, not by numerics.
 - R43 (new): M8 disk about 0.91 TB against 0.64 stated (orch asked); F256 only with --keep-rst 3.
+
+## Batch 71 (2026-12-02)
+- R41 (seed scatter) and the earlier R41 (seed 2 at 1 ppc): RETIRED. A2 holds G3-1 at 0.028 (1e-5),
+  so the 1 ppc seed-2 pair stands in for 8 ppc; the seed scatter is common to GR and Newton at 3 of
+  5 epochs and e_seed on Delta R is 0.0001-0.010 (B-20261202-230725-1760ffc).
+- R44 (new): |Delta R| exceeds the measured e at a = 25 (1.03 e) and 32 (2.4 e), with the same sign and
+  size in both seeds (-0.02 to -0.03). If the Newtonian particle-mesh term of the reference does not
+  cover it, the bound X(a) at a = 25-32 is set by an unexplained offset, and a review may read 2.4 e
+  as a departure. Mitigation: the 64^3 PM leg on processors (asked of orch); no claim in any case (A12).
+- R45 (new): M64a's Mr = 0.103 at a = 132 trips the section-5 trigger whose remedy does not fit a 64^3
+  member; the a = 66 mesh term (0.057, the largest term there) rests on it. Ruling asked.
+- R43 update: M8 at 803 GiB (t = 20.5), about 860 GiB at its end; within decision 0072 item 2.

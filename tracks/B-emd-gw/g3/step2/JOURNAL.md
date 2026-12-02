@@ -256,3 +256,44 @@ the 64/128 change of R_rel by A12 R3 in place of the 0.014 half; the 8/1 ppc cha
   partial budget was not conservative.
 - BU-c: the largest term at a >= 25 is e_seed or the mesh change of R_rel (seed scatter of the
   Newtonian reference 0.003-0.038 per epoch; mesh 0.014 half up to 0.038), not the particle term.
+
+## 2026-12-02 15:27 PST: outcomes of A2, M64b, S2a/S2b (read_step2b.py, B-20261202-230725-1760ffc), the budget (B-20261202-232541-75df202) and G3-5 (B-20261202-232544-8eea4ec)
+
+Figures step2b.png, budget.png, mr.png looked at; they show the numbers below. q0158 closed
+(B-20261202-174402-1199833, 431 files, 105.6 GB hashed); q0157 (B-20261202-173156-90320c8) was being
+closed while it was read (its chain STATUS DONE since 12:05; nothing writes into it); the reading
+began before the checksums were taken, which I record as a departure from "close before analyse".
+- A2-a HOLDS (last dump a = 143.0, no guard). A2-b HOLDS: h_B(A2, 8 ppc)/h_B(S-a, 1 ppc) =
+  1.000001, 0.999996, 0.999990, 0.999989, 0.999996, 0.999883, 0.999412 at a = 16, 25, 32, 49, 64,
+  100, 132 (G3-1 at 0.028 holds). A2-c HOLDS: R_rel(8 ppc) - R_rel(1 ppc) = -8.9e-6, -5.2e-6,
+  +7e-7, +1.3e-5, -1.4e-5 at a = 16-66. e_N at 0.028 is 1e-5, as at 0.014 (RE1).
+- M64-a (0.028) HOLDS (t = 21.916, no guard). M64-c FAILED AS WRITTEN at a = 66, NOT REFUTED: the
+  64/128 change of R_rel = +0.0002, +0.0054, +0.0070, -0.0163, +0.0565 at a = 16, 25, 32, 49, 66;
+  within 0.02 at a <= 49 as predicted, 0.0565 against 0.04 at a = 66 (refutation only above 0.06 at
+  a <= 49). At a = 25 and 32 the direct change is 2.6 and 4.7 times smaller than the 0.014 half
+  of batch 60 (0.014, 0.033): the two members' mesh changes are common at equal stage, as the
+  JUDGEMENT of 09:20 said.
+- S2-a HOLDS (both reach t = 21.916, no guard). S2-b FAILED AS WRITTEN, NOT REFUTED: R_rel(seed 2) -
+  R_rel(seed 1) = +0.042, -0.0007, -0.022, +0.009, -0.039 (in 0.01-0.07 at 16, 32, 66 only);
+  Delta R(seed 2) - Delta R(seed 1) = -0.012, -0.005, -0.004, -0.015, +0.0001: smaller than the
+  R_rel difference at a = 16, 32, 66 (a majority: not refuted), but not by a factor two at a = 25
+  and 49, where the R_rel difference itself is small. e_seed = 0.0084, 0.0037, 0.0026, 0.0104,
+  0.0001. Delta R(seed 2) = -0.008, -0.023, -0.030, -0.006, -0.023 against seed 1's +0.004, -0.017,
+  -0.026, +0.009, -0.023: the same sign and size at a = 25, 32, 66 in both seeds.
+- Budget: e (measured terms, the direct mesh change in place of the 0.014 half) = 0.045, 0.017,
+  0.011, 0.021, 0.062 at a = 16-66; e_conservative (the 0.014 half added as well) = 0.045, 0.022,
+  0.035, 0.021, 0.073. BU-a FAILED: e fell at a = 25 and 32 (0.021 -> 0.017, 0.034 -> 0.011)
+  because the direct mesh term is smaller than the half-estimate. BU-b REFUTED at a = 25 and 32:
+  |Delta R| = 0.0175 and 0.0263 against e = 0.0170 and 0.0111 (1.03 e and 2.4 e); it holds at
+  16, 49, 66, and against e_conservative at every epoch. BU-c FAILED at a = 25 (largest term the
+  slicing, 0.014) and 32 (the reference's analysis mesh, 0.008); holds at 49 and 66 (mesh change).
+  Consequence by A12: no claim; the statement becomes |Delta R| < X(a) with X(a) = |Delta R| + e
+  where |Delta R| > e. [JUDGEMENT] The offset of -0.02 to -0.03 at a = 25-32, in both seeds and
+  at 2.4 e at a = 32, is the one number the gate must now explain or bound; the term not yet
+  measured is the Newtonian particle-mesh error of the reference (R1, 64^3 PM leg on processors),
+  and the slicing term at a = 32 is 0.001 only. No cause is named: no run could have failed on one.
+- G3-5 (mr.png): 8-per-cell members at a = 132: q0107 0.057, A2 0.058, M64b 0.077, M64a 0.103.
+  M64a exceeds 0.10 by 0.003 at the end of its science window (its 0.014 member at 2a = 132 enters
+  the a = 66 mesh term). One-per-cell members (outside the trigger of section 5, stated there):
+  gd1 0.198, S2a 0.186, S-a 0.080, S2b 0.098 at a = 132; S2b 0.142 and S-a 0.160 at a = 66. The
+  trigger's remedy (a 27-per-cell member at 128^3) does not address a 64^3 member: ruling asked.

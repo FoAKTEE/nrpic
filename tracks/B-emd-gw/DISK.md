@@ -65,3 +65,21 @@ No new chain above 0.3 TB is planned: A2 (q0157) writes about 85 GB, the batch q
 F256 (6-9 card-h, step 6 of the scope; 256^3, 1 ppc) would write about 0.26 TiB with every restart
 file kept, like gd256 (B-20261126-105021-6343c13: 261 GiB, 27 restart files of 6 GiB); it is entered
 only with `--keep-rst 3`, which leaves about 0.12 TiB [arithmetic on that run].
+
+## Update of batch 71 (2026-12-02 15:18-15:24 PST; registered reading B-20261202-231739-4a85015, same reader)
+
+| | batch 60 (01:40) | batch 71 (15:20) |
+|---|---:|---:|
+| all of `scratch/B-emd-gw/` | 2153 GiB | 2600 GiB (2.54 TiB), 484 entries |
+| restart files, all runs | 812 GiB | 1008 GiB |
+| intermediate restart files of ENDED chains (not first, last or named) | 414 GiB | 435 GiB (A2 added 20.9 GiB: keep 00000, 00012) |
+| failed runs | 365 GiB | 365 GiB |
+| M8 (q0127, running) | 535 GiB, t = 13.9 | **803 GiB, t = 20.5**, 36 restart files of 514.7 GiB |
+
+New since batch 60: A2 (q0157, B-20261202-173156-90320c8) 80.5 GiB, 13 restart files (24.7 GiB;
+20.9 GiB intermediate, keep 00000 and 00012); q0158 (B-20261202-174402-1199833) 98.3 GiB, no
+restart files kept by the batch members. M8 writes about 40.6 GiB per unit of t since t = 13.9;
+to t = 21.916 that is about 57 GiB more, about **860 GiB (0.92 TB) at its end**, as decision 0072
+item 2 allowed (0.91 TB). At its end a thinning to 00000, the last file and the files a G3
+reading names would free about 0.48 TiB of its 0.50 TiB of restart files [arithmetic]; nothing of
+M8 is touched while it runs, and nothing is deleted by this owner.

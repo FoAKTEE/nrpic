@@ -837,3 +837,21 @@ prediction (stated, not hidden).
 
 Error budget today (B-20261202-102725-67ee797, budget.png looked at): e = 0.044, 0.021, 0.034, 0.009,
 0.046 at a = 16-66 against |Delta R| <= 0.026; four terms missing (OPEN.md).
+
+## Batch 71 (lead, 2026-12-02 15:04-15:45 PST): q0157 (A2) and q0158 (M64b, S2b, S2a) read from the artefacts
+
+No helper packages ran since batch 60. The two entries that ended were read with a registered
+reader (`g3/step2/scripts/read_step2b.py`, B-20261202-230725-1760ffc), the budget rerun with the
+three new terms (B-20261202-232541-75df202) and the constraint levels side by side
+(B-20261202-232544-8eea4ec); step2b.png, budget.png and mr.png looked at.
+
+| Package / run | Confirmed | Not confirmed / wrong | What the track does |
+|---|---|---|---|
+| A2 (q0157, B-20261202-173156-90320c8; 0.84 card-h) | A2-a, A2-b (G3-1 at 0.028: 0.99941-1.000001), A2-c (1e-5) | - | G3-1 closed at both amplitudes |
+| M64b (q0158) | M64-a (0.028); M64-c at a <= 49 | M64-c failed as written at a = 66 (0.0565 > 0.04), not refuted | mesh term of e at a = 66 is 0.057, the largest |
+| S2b, S2a (q0158) | S2-a; Delta R scatter smaller than R_rel scatter at 3 of 5 epochs | S2-b failed as written (no factor two at a = 25, 49), not refuted | e_seed measured (0.0001-0.010) |
+| Budget (BU-a..c, written 15:05) | |Delta R| <= e at a = 16, 49, 66; <= e_conservative everywhere | BU-a failed; BU-b REFUTED at a = 25 (1.03 e) and 32 (2.4 e); BU-c failed at 25, 32 | no claim (A12); X(a) = |Delta R| + e there; the Newtonian PM term of the reference is the next measurement |
+| G3-5 | 8-ppc members at 128^3 0.057-0.058 | M64a 0.103 > 0.10 at a = 132 (64^3) | ruling asked of orch (outbox) |
+
+Departure on record: q0157 was read while `nrpic-run finish` hashed it (its chain ended at 12:05;
+nothing wrote into it); q0158 was closed before the budget ran.
