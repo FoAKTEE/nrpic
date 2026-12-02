@@ -48,3 +48,43 @@ Predictions for seed 2 (read with my own reader, item 4):
   (third-order effects only). Refuted above 1e-7.
 - P1d: every run ends at t = 10.4375 with exit 0 in 550-650 s on one core; no non-finite stop (flow needs V' != 0:
   seeds 0-1 ran).
+
+## Entry 2 (2026-12-02 08:45 PST): predictions for the initial-slice test and the dense-dump pair (items 3, 4)
+
+Read after DERIVATION.md was committed (cf95490a8): core's section 8.8, `kf_predict.py` docstring and journal
+entries 3b and 6 of `JOURNAL-kick-family.md`. Core's leading-order model leaves out "the part of the modes that the
+initial slice already holds (W(0) > 0 for the lowest shells)"; its first-order variance of zeta is 1.585e-3 against
+the measured 4.413e-3 (core journal entry 3b); its Delta a_zeta: pi +2.95e-4, flow -1.01e-4, time +2.34e-6 (each
+against "no second-order kick of Pi", i.e. member k), measured with the standard slice +1.276e-4, -6.47e-5,
++2.43e-6 (time minus k).
+
+Test (h), a run in which the initial-slice explanation can fail: the same deck, seed 0, both signs, with a
+homogeneous initial slice (`problem/id = flrw`), so that the first-order field is made by the kicks alone, which is
+what the model contains (W(t) - W(0) of every mode; nothing at t = 0). Members absent, k, pi, flow, time (10 runs,
+`inputs/test2.list`, group h). Smoke test of the override: `scratch/E-stoch-inf/tmp/fc_smoke` (t = 0.05, exit 0,
+"initial data, id = flrw"; not registered, a start-up check only).
+
+If the initial slice is the cause, the model must hold for (h):
+- P2a: first-order variance of zeta (pair, odd part) at N_f in [1.27e-3, 1.90e-3] (model 1.585e-3 +- 20 %).
+- P2b: Delta a_zeta(pi) - Delta a_zeta(k) in [+2.2e-4, +3.7e-4] (model +-25 %).
+- P2c: Delta a_zeta(flow) - Delta a_zeta(k) in [-1.27e-4, -0.76e-4].
+- P2d: Delta a_zeta(time) - Delta a_zeta(k) in [+1.75e-6, +2.9e-6].
+The initial-slice explanation is REFUTED for pi (flow) if P2a holds and P2b (P2c) fails; if P2a fails the test is
+not clean (the model's first order is then wrong too) and nothing is concluded about the factor.
+My own expectation, written before the runs [JUDGEMENT]: the factor is set mainly by the gradient terms that the
+model drops when it propagates the second-order kick (f has wave numbers up to 2 k_max, kicked at k = aH), not by
+the slice; I expect P2a to hold and P2b to fail with Delta a_zeta(pi) - k in [+1.0e-4, +2.2e-4]. The shear term of
+J_H that the model also drops is of relative size about eps1/2 ~ 0.5 per cent of pi's f (estimate in CHECK.md)
+and cannot make a factor 2.
+
+Run (d): option absent, seed 0, both signs, standard slice, dumps every 0.261 to t = 5.22 (21 dumps), for the
+sizes of D6 (gradient terms) and of the terms of (3.3) and (3.5):
+- P3a: rms(chi_b lap(delta phi)) / rms(K_b delta Pi) (the Laplacian against the friction term of the field
+  equation, first-order odd parts) above 0.1 at t <= 2 (sigma = 1: modes kicked at k = aH) and smaller by at least
+  10 at t = 5.2 than at t = 1. Refuted if below 0.1 at all t <= 2, or if it does not fall by 10.
+- P3b: rms(delta R) / rms(16 pi Pi_b delta Pi) (3-curvature against the matter term of the first-order Hamiltonian
+  constraint) above 0.1 at t <= 2. Refuted if below 0.1 throughout.
+- P3c: rms(delta K/K_b) / rms(delta Pi/Pi_b) within a factor 2 of eps1/3 at every dump (Friedmann with the phi
+  term small). Refuted if outside at any dump with t >= 0.5.
+- P3d: the extra term of the carrier pi = dphi/dN, rms[delta H/H + delta eps1/(3 - eps1)], is between 0.3 eps1 and
+  3 eps1 times rms(delta Pi/Pi) at every dump.
