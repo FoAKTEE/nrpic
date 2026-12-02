@@ -10,7 +10,12 @@ check). Source of the option of section 8: `athenak/src/scalar_field/scalar_fiel
 (round 2, built on release core-v0.12; the round-1 directory `core_kick-order2/` stays).
 Release file of the candidate: `tracks/core/RELEASE-v0.13.md` (not released). Every number below
 carries the id of a registered run; figures are in `analysis/kick_order2/fig/` and were
-looked at.
+looked at. Source item kick-family (batch 64, 2026-12-02; decision 0074 item 2(a)), branch
+`core/kick-family`: further members of the family as values of the option, what the
+long-wavelength system selects, and the bracket of the family on the delta-N statistics:
+section 8.8; journal `tracks/core/JOURNAL-kick-family.md`; source
+`scalar_field_kick2_family.cpp`; scripts `tracks/core/analysis/kick_family/`; executables
+`scratch/core/exe/core_kick-family/`.
 
 Papers (read-only, `kb-data/raw/arxiv/`): P0 = arXiv:2401.08530
 (`2401.08530/v2/src/Stochastic_Inflation.tex`), P1 = arXiv:2512.14649
@@ -68,6 +73,18 @@ lattice mode functions, `noise_level = 1` and both sectors as a pair of signs wo
 32^3 tests of round 1 said; the 6 to 16 per cent left from t = 2 is truncation of the mesh's
 differences at k h above 1 (0.25 to 0.8 per cent on 64 cells with the same modes).
 What a non-linear tensor result can claim: section 8.6.
+
+(e) The family (batch 64, section 8.8). The constraints leave one scalar function free,
+the second-order kick of the field momentum f; K is slaved to it, the longitudinal part
+follows. Members as values of the option: `true`/`k` (f = 0), `pi` (all of the Hamiltonian
+part into Pi), `flow` (the momenta moved along the cell's Friedmann flow), `time` (the kick
+of Pi applied at the cell's own number of e-folds, f = d(sPi dt_N)/dt). The long-wavelength
+system of both papers selects at leading order in gradients up to one choice, the slicing
+on which the first-order kick is simultaneous: proper time gives `k`, equal e-folds (the
+Langevin systems the papers start from) gives `time`; `pi` and `flow` are selected by no
+slicing. All four remove the same constraint residual to four digits and leave the first
+order and the transverse-traceless second order alone (32^3, processors). What they do to
+the delta-N statistics: the table at the end of section 8.8.
 
 (d) The transverse-traceless part of gt_ij in geodesic slicing is gauge dependent at
 second order. The published radiation-era kernel is for the tensor of the Poisson gauge
@@ -357,7 +374,8 @@ return -J_a (all wave vectors where kap is not zero) and -J_H within 4e-16 (run
 core-20261202-060731-9fc10c6). The error of using the background operators on a state
 with first-order perturbations is third order.
 
-It is not unique, and the constraints cannot make it so. They fix four functions; the
+It is not unique, and the constraints cannot make it so (the family written out, further
+members and what the long-wavelength system selects: section 8.8). They fix four functions; the
 correction has more: (i) the Hamiltonian part may be put into Khat (algebraic, as above),
 into chi (a Poisson solve, and it changes the Ricci scalar) or into Pi; (ii) a
 transverse-traceless second-order part of the kick is left free entirely (two functions);
@@ -526,6 +544,159 @@ lattice mode functions, which remove the latter, leave the option's remainder un
 (Q9) [JUDGEMENT]. Practical reading: the option's remainder at non-zero wave vectors is a
 mesh error of the second-order field, at most 1 per cent where the entering modes have
 eight or more cells per wavelength.
+
+### 8.8 The family (batch 64): members, what the long-wavelength system selects, tests
+
+Source item kick-family of core (decision 0074 item 2(a)), branch `core/kick-family`.
+Derivation, predictions and outcomes, the failed ones included: `tracks/core/JOURNAL-kick-family.md`
+(entry 1 was written before any code). Source: `athenak/src/scalar_field/scalar_field_kick2_family.cpp`
+(new). Scripts: `tracks/core/analysis/kick_family/`. Executables and READY:
+`scratch/core/exe/core_kick-family/`.
+
+**The family.** Let c = (cphi, cPi, cchi, cK, cA_ij, cg_ij) be second-order additions to
+the kick. With the operators of the background (section 4; error third order) the rates of
+the constraints are
+
+    dH/dt   = J_H + (4/3) K cK - 16 pi (Pi cPi + V' cphi) + 2 lap cchi + chi_b d_i d_j cg_ij
+    dM_i/dt = J_i + d_j cA_ij - (2/3) d_i cK + 8 pi Pi d_i cphi                           (8.2)
+
+(a second-order cPi enters M at third order only; cchi and cg_ij do not enter M). Kicks of
+the momenta alone, as both papers write them (P0 lines 652 to 668 and 690): seven functions,
+four equations, and the general solution with ONE free scalar function f(x, t) of second
+order and a free transverse-traceless tensor (set to zero in every member here):
+
+    cPi = f,     cK = -(3/(4 K)) (J_H - 16 pi Pi f),
+    cA_ij longitudinal, D_j cA_ij = -J_i[sPi + f, sK + cK]      (the solve (8.1), unchanged)   (8.3)
+
+| value | f | cK | what it is |
+|---|---|---|---|
+| `true`, `k` | 0 | -(3/4) J_H/K | all of J_H into the expansion rate (sections 8.1 to 8.7) |
+| `pi` | J_H/(16 pi Pi) | 0 | all of J_H into the field momentum |
+| `flow` | -J_H (K Pi - V')/(16 pi Pi V') | -(3/4) J_H Pi/V' | (cK, cPi) = (dK/dt, dPi/dt) of the cell's own Friedmann flow times dtau = -J_H/(16 pi Pi V'): member (b) of Track E's CHECK.md part 5. It is `k` + lambda (`pi` - `k`) with lambda = 1 + 3 H Pi/V' = d/(d + 3), d = (dPi/dt)/(H Pi): `k` in slow roll, singular where V' = 0 |
+| `time` | d(sPi dt_N)/dt, dt_N = dN/(alpha_b H_b) | from (8.3) | the first-order kick of Pi applied at the cell's own number of e-folds, dN = N_cell - <N> (equation (8.5)) |
+
+If kicks of the coordinates are allowed as well, cchi enters (8.2) only through its
+Laplacian: at leading order in gradients a second-order kick of the conformal factor is
+unconstrained, and it is a second-order curvature perturbation. The constraints alone
+therefore do not fix the second-order zeta at all; what forbids cchi is (L2) below. The
+shift of a whole cell along its own flow, (cphi, cPi, cchi, cK) = d/dt (phi, Pi, chi, K)
+dtau, is neutral (the residual time reparametrisation of the synchronous gauge at leading
+order in gradients).
+
+**Does the long-wavelength system select a member?** The system both papers start from
+[VERIFIED at the lines]: P1 (SIeq), lines 103 to 109, "formulated in the uniform efolds
+gauge": d phi/dN_b - pi = Sigma_phi; d pi/dN_b + (3 - eps1) pi + V'/H^2 = Sigma_pi; H^2 = V/(1
+- pi^2/(6 M_Pl^2)), every quantity that of the cell. P0 (SImine), lines 704 to 713, the same
+limit of its own equations: d_t Pi = -3 Pi - V'/H^> + (1/H) S_Pi with t = N_b, Pi = H^> d_t phi
+without a source, the same Friedmann relation; the source carries the background H. Three
+properties: (L1) the expansion rate of a cell is a function of its (phi, Pi) and has no kick
+of its own; (L2) the clock is the number of e-folds, all cells are kicked at equal N, and N
+(the conformal factor) is not kicked; (L3) the kicks act on the field and its momentum with
+amplitudes that are functions of N_b alone and linear in the Gaussian amplitudes.
+Assumptions: (A1) leading order in gradients at the time of the kick; (A2) At_ij and the
+gradient energy of a cell neglected (P0 line 506); (A3) amplitudes of the global background
+(levels 0 and 1); (A4) zero shift in both slicings.
+
+- From (L1): the cell's Friedmann constraint is the Hamiltonian constraint without its
+  gradient and At terms, so a kick (sPi + cPi) of the momentum of a cell in the state (K_b +
+  K1, Pi_b + Pi1) forces
+
+      cK = -(3/(4 K)) (J_H^0 - 16 pi Pi cPi),    J_H^0 = (4/3) K1 sK - 16 pi Pi1 sPi           (8.4)
+
+  which is (8.3) without the term -2 At^ab sA_ab of J_H (the papers' sK = 12 pi Pi_b sPi/K_b
+  is this relation linearised). Every member obeys it. (L1) alone selects nothing; it says
+  that the free function is the second-order kick of the field momentum, and that K never
+  carries a kick of its own. Measured (8.8 tests, C4): in a member that kicks only Pi the
+  second-order K is not small, it follows the momentum through the evolution.
+- From (L2): cchi = 0; the wider family is excluded at leading order.
+- From (L3) with (L2): the cell receives the kick (S_Pi/H_b)(N) dN when its own scale factor
+  is e^N. On the code's slices of equal proper time (geodesic slicing, P1 line 503) the cell
+  x has N_cell = N_b(t) + dN(x, t); per unit coordinate time its long-wavelength kick is
+  (dN_cell/dt) (S_Pi/H_b)(N_cell), the code applies sPi(t). To second order
+
+      f_N = sPi(t + dt_N) (1 + d(dt_N)/dt) - sPi(t) = d/dt [ sPi dt_N ],   dt_N = dN/(alpha_b H_b)   (8.5)
+
+  and for any slicing displaced by a first-order dt_T from the code's, f_T = d(sPi dt_T)/dt:
+  at leading order in gradients the free scalar function of the family is the choice of the
+  slicing on which the papers' first-order kick is simultaneous.
+
+Answer. (i) The long-wavelength system does select: K is slaved, chi is not kicked, and f is
+fixed by the slicing of simultaneity. (ii) It selects `k` (f = 0) if the kick is
+simultaneous in proper time, which is how both papers write their full equations (P0
+(CoarseGrainedADM), lines 652 to 668; P1 line 503), and `time` (f = f_N) if the process is
+that of (SIeq)/(SImine), kicked at equal e-folds. The papers hold both readings and relate
+them at first order only (P0 lines 693 to 695: "evidence of small-gauge invariance of our
+equations at first order", "the gauge-invariance of the fully non-linear equations is less
+obvious"). (iii) `pi` and `flow` are selected by no slicing: f = sPi (K1/K - Pi1/Pi) is not
+d(sPi dt_T)/dt for a dt_T that is a function of the state. They solve the constraints by
+slaving the matter to the kick of K, the reverse of (L1). (iv) The pair {`k`, `time`}
+brackets what the long-wavelength system allows; `pi` and `flow` bracket what the
+constraints alone allow.
+
+What stays free beyond leading order: the share of the shear term -2 At^ab sA_ab of J_H
+between K and Pi; the two transverse-traceless functions; terms with d_i dt_N. And (A1) is
+not small in the runs: the decks kick at noise_sigma = 1, k = a H, where the dropped terms
+are of relative order sigma^2 = 1. The selection is exact only in the limit sigma -> 0 that
+the long-wavelength system assumes. Track E's point (CHECK.md part 5) stands beside it: the
+coarse-graining of an exact solution is no member of the family at all, because the window
+does not commute with the constraint operators at second order.
+
+On a slice of equal proper time that started flat, dN is not the curvature perturbation:
+it is the time integral of the perturbation of the expansion rate, of order eps1 dPi/Pi. So
+`time` differs from `k` by little while eps1 is small (the delta-N table below).
+
+**The option.** `<scalar_field> noise_kick_consistent = true | k | pi | flow | time`
+(`false` or absent: off, nothing of either file runs). `true` and `k` are the member of
+sections 8.1 to 8.7 with its arithmetic untouched (the existing kernel stands in an else
+branch). For the others step (1) of 8.2 is `Kick2FamilyLoad`: J_H as before, f and cK of
+the member, f added to the right-hand side of Pi (the task SF_Kick runs after SF_CalcRHS and
+before SF_ExplRK), sPi + f and sK + cK into the momentum operator; steps (2) to (4) are
+shared. `time` forms d(sPi)/dt in every stage without a new state: shell factors and kick
+factor are functions of the lockstep data y, so their time derivative is the directional
+derivative along dy/dt, a central difference of `NoiseModeRHS` at y +- h dy/dt (h = 1e-4/H_b),
+one more synthesis with the differenced shell factors, then `NoiseModeRHS(y)` again. dN and
+the expansion rate of a cell are taken against the box means of the SAME stage: at an
+intermediate stage of the low-storage integrator ln a of the lockstep data and of the mesh
+differ by (H dt)^2 = 2e-3, four orders above a first-order dN (journal entry 2). Stops, beside
+those of 8.2: `time` with `noise_level` other than 0; a correction that is not finite in any
+cell (`pi` needs Pi != 0, `flow` also V' != 0), with the count of cells and the time.
+`noise_kick_consistent_report = N` prints for these members one more line per call (rms f,
+rms d(sPi)/dt). Lines touched in shared files (against `origin/core/kick-order2`):
+`scalar_field_kick2.cpp` (one line in `Kick2Init`: `Kick2Member(pin)` for `GetBoolean`; four
+lines around the kernel of step (1): the branch), `scalar_field.hpp` (seven lines after the
+declarations of the option), `CMakeLists.txt` (one line). Example deck
+`problems/scalar/usr_stochastic_consistent_time.athinput` (runs: core-20261202-150027-2f83ef2).
+Cost: `time` about 12 per cent above `k` on a processor at 32^3 (79.5 to 82.8 s against 71.2
+to 71.3 s for 26 cycles with 13 dumps, three runs at a time on shared cores: not a timing
+run; run core-20261202-143755-7f102e0); `pi` and `flow` as `k`.
+
+**Tests** (processors, 32^3, the deck and mode files of 8.4; predictions in the journal,
+entries 2 to 4, before the runs; outcomes entry 5). Runs: members
+core-20261202-143755-7f102e0, reading core-20261202-145435-eda3476
+(`analysis/kick_family/fig/fig_kf_members.png`), constraints and U1
+core-20261202-145549-d16bdbc, U1b core-20261202-145707-d49ebac, regression
+core-20261202-143746-4c5ce3a.
+
+| Test | Prediction | Outcome | Verdict |
+|---|---|---|---|
+| R1 option absent | 75 of 75 regression items identical with `.work/build_cpu_v12` | REGRESSION PASS, 75 of 75 | held |
+| B1 existing member | every field of 13 dumps of the pair member with both sectors identical to the executable of core/kick-order2 (`core_kick-order2b/athena_cpu`); `k` identical to `true` | 13 of 13 dumps, 26 of 26 mode files identical, both | held |
+| B2 restart | continued from the restart file of t = 0.5: later dumps identical, pi, flow, time | 2 of 2 dumps, 4 of 4 mode files identical, each | held |
+| B3 eight MeshBlocks of 16^3 | identical for pi, flow; time at rounding (below 1e-11) | pi, flow 5 of 5 dumps identical; time 1 of 5, largest difference 2.1e-13 | held |
+| C1 constraints, pair of signs with both sectors | even M_a without box mean and even H without mean within [0.8, 1.25] of member k's; the box mean of the even M_a the same to three digits | the four members agree to four digits in both (even M_a 2.992e-12, 2.991e-12, 2.992e-12, 2.992e-12 at t = 0.54 for k, pi, flow, time; without the option 1.368e-11); box mean equal to five digits, also without the option | held |
+| C1(d) scalar pairs | even M_a without box mean = source-free propagation of the slice residual: correlation >= 0.95, ratio in [0.85, 1.15] | ratio 0.9934 to 1.0000, correlation 0.9935 to 1.0000 for pi, flow, time at fourteen times to t = 1.26 | held |
+| C1(e) tensor sector, pi | as Q1 at t = 0.54, 1.03 | correlation 0.9985, 0.9849; ratio 0.9986, 0.9854 | held |
+| C2 first order | odd parts against k: phi, Pi, gt_xy within 1e-8, K, chi within 1e-7 | gt_xy 2.8e-10, phi at most 4.3e-9, K 1.0e-8, chi 2.3e-9; Pi of `pi` 1.3e-8 to 2.2e-8 (flow 2.1e-9, time 7.7e-10) | held but for Pi of `pi` (third order: a second-order kick of Pi times a first-order field) |
+| C3 transverse-traceless second order | TT part of the change of the even gt_ij at most 1e-3 of the TT part of the even gt_ij | 1.6e-3 at the first dump (t = 0.15), 9.5e-4 falling to 2.4e-4 after, the same for the three members and for the pair without the option; absolute 3e-16 to 6e-16, the rounding of gt_ij; the whole change of gt_ij is 100 to 13600 times its TT part | failed as written at one dump; no TT change beyond rounding |
+| C4 second-order scalars against k | pi: K above 0.5, phi and Pi above 0.05; time between 1e-4 and 1 and below pi's; flow 0.03 to 0.13 of pi's | pi: K 0.73 to 3.96, phi 29 to 91, Pi 6 to 104 times k's; time: K 0.04 to 0.31, chi 0.05 to 0.37, phi 31 falling to 1.8; flow 0.064 of pi's change in K at every dump (lambda = 0.063) | held but for the phi of time (above 1: member k has almost no second-order phi) |
+| C4 tensor sector alone | time = k; pi: even K below 0.3 of k's | time equal to k in every digit; pi: even K 1.1 to 4.4 times k's | time held; pi failed: K follows the kicked momentum (8.4) |
+| U1b time derivative of the kick | the code's rms d(sPi)/dt within 2e-3 of the five-point difference of dumps at a quarter of the step | ratio 1.000046 (at the full step the dumps cannot resolve it: 0.9906) | held |
+
+So: every member removes the same residual to four digits, leaves the first order and the
+transverse-traceless second order alone, and the members differ in the second-order field
+momentum f, from which the second-order K, chi and phi follow.
+
+DN_TABLE_PLACEHOLDER
 
 ## 9. (d) Gauge
 
