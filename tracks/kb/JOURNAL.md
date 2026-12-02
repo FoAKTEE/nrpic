@@ -1695,3 +1695,36 @@ allow_pickle=False). Prediction:
   [0.3, 3] k_peak; Case I (w = 0.5 printed) agrees within 5 per cent in position and 20 per cent in shape.
   Refuted: a position off by more than 20 per cent or a shape off by more than a factor 2 for large NG
   (then the width, the anchor or the normalisation of E differ from the paper's).
+
+Entry b69-2 (2026-12-02T20:37Z): outcome A; prediction B for the reading (before the reader runs).
+- Run kb-20261202-202907-264e506 (closed): HTTP 200 from zenodo.org, no redirect, 140,104,139 bytes, md5
+  bd5f1512...ac3a = the record, sha256 674bf392...a42f; a valid zip of 1119 members (1031 files: 668 .dat,
+  359 .txt, 3 .pdf, 1 .ipynb), 420,236,898 bytes uncompressed, no member with an absolute path, '..',
+  symbolic link or ratio above 1000. A1 HOLDS (0.42 GB, inside 0.14-2). A2 HOLDS in part: one notebook,
+  grouped by scenario (data/caseI, caseII, caseIII, caseI_etaIII=-5 = the large-NG model, its _noGWs twin;
+  Pot_Scan_* = the analytical side), no 3D cubes; text tables only (no numpy files). A3 HOLDS on its face
+  (Pot_Scan_*/<log10 Pmax>_spectrum.txt, _Omega_GW.txt, data/*/results/spectraN.dat, spectraGW.dat).
+  A4 FAILS: the package holds the BACKGROUND of every row as numbers (Pot_Scan_*/<..>_Phi.txt,
+  _PhiP.txt, _H(N).txt, _potential.txt), from which the joins and the anchor can be read, and the box
+  (info.dat: Grid size=512^3, L=10, f0=2.918124, fd0=-0.067277, rescale_B=5.477226e-05) of each run.
+  Members read are extracted one by one (runs kb-20261202-203242-e1816f2, kb-20261202-203428-736a35b)
+  into kb-data/raw/zenodo_19387301/members/; the notebook read as JSON text only (it aligns the lattice k
+  axis to k/k_ref by the ratio of the peaks of the P = 1e-4 run, lattice over tree level; Omega_GW today =
+  2.4e-5 x the file's value). Seen while choosing members, before any computation: Phi.txt starts at
+  N = -7 with phi = 3.5, PhiP = -0.113137 (eps = 0.0064); potential.txt is log10(phi), log10(V).
+- Prediction B (script tracks/kb/lead_b69/scripts/read_package.py, registered, figure):
+  B1 tree-level peaks (spectrum.txt, log-parabola): P_max = 1.00e-3 within 2 per cent for both -3 rows;
+     Case I at 4.25 k_ref within 5 per cent of Track E's 4.252, large NG within 10 per cent of E's 4.187.
+     Refuted outside these.
+  B2 joins of the large-NG row (eta_H = eps - phi_NN/phi_N from PhiP.txt, fitted with E's four-stage tanh
+     template, levels 0, 8, -5, 0 and one width per join): widths between 0.1 and 0.3 and eta_H peaking
+     below 8 (as E's 6.9 with w = 0.2069). Refuted: a width below 0.1 or above 0.3, or eta_H reaching 7.9.
+  B3 anchor: N_in (the eta_H = 4 crossing of the first join) lies 5 to 9 e-folds after the anchor point
+     (phi = 3.5); V(3.5) within 2 per cent of 3.2e-9. Refuted outside these.
+  B4 Track E's tree-level spectra (run E-20261202-185017-0407700) against the package's spectrum.txt
+     (prediction A5 of entry b69-1, restated): Case I within 20 per cent over [0.3, 3] k_peak; large NG
+     within a factor 1.5. Refuted: large NG off by more than a factor 2 somewhere in that range.
+  B5 appendix figure: the notebook's post-reheating formula Omega = [(k/a)^2 P_h + P_h'] / (12 H^2) applied
+     to the inflation-era files (last time, a and H of sf.dat), k aligned as the notebook does, gives the
+     -3 curve of the paper's appendix figure (rendered in scratch: peak about 1e-22 near 5 k_ref) within a
+     factor 3. Refuted: a factor above 3, or a peak outside 3-7 k_ref.
