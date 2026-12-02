@@ -200,14 +200,22 @@ def main():
             big = pR > 1e-3 * pR.max()      # shells whose window is open (power above 1e-3 of the largest)
             r["odd_phi_shell_power_maxrel_open"] = float(np.max(np.abs(pO[big] / pR[big] - 1)))
             r["odd_phi_power_total_rel"] = float(abs(pO.sum() / pR.sum() - 1))
+            # zeta ~ -(1/2) (ln chi - <ln chi>) on the slice (geodesic slicing, a scale only, not the delta N reading):
+            # rms of the second-order part over the square of the rms of the first-order part, with and without
+            for tag, (p_, m_) in [("without", (rp, rm)), ("with", (op, om))]:
+                lp, lm = np.log(p_["chi"]), np.log(m_["chi"])
+                z2 = 0.5 * K.rms(nomean(0.5 * (lp + lm)))
+                z1 = 0.5 * K.rms(0.5 * (lp - lm))
+                r["zeta2_over_zeta1sq_%s" % tag] = z2 / z1 ** 2
             r["even_M_nomean_rms_without"] = K.rms(nomean(M(rp, rm)))
             r["even_M_nomean_rms_with"] = K.rms(nomean(M(op, om)))
             r["even_M_mean_without"] = M(rp, rm).mean(axis=(1, 2, 3)).tolist()
             r["even_M_mean_with"] = M(op, om).mean(axis=(1, 2, 3)).tolist()
             out.append(r)
-            print("%s t=%.3f even phi change %.3g K %.3g chi %.3g | odd phi %.2g shellP %.2g | even M nomean %.3g -> %.3g" % (
+            print("%s t=%.3f even phi change %.3g K %.3g chi %.3g | odd phi %.2g shellP %.2g open %.2g | even M nomean %.3g -> %.3g | z2/z1^2 %.3g -> %.3g" % (
                 label, t, r["even_phi_change"], r["even_K_change"], r["even_chi_change"], r["odd_phi_change"],
-                r["odd_phi_shell_power_maxrel"], r["even_M_nomean_rms_without"], r["even_M_nomean_rms_with"]),
+                r["odd_phi_shell_power_maxrel"], r["odd_phi_shell_power_maxrel_open"], r["even_M_nomean_rms_without"],
+                r["even_M_nomean_rms_with"], r["zeta2_over_zeta1sq_without"], r["zeta2_over_zeta1sq_with"]),
                 flush=True)
         return out
 
