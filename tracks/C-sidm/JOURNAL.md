@@ -1947,3 +1947,22 @@ flow_iterations_0 = 1 is below the decks' polish_iterations_0 = 100. My error in
 code defect. The mesh-C cases (OC) and the ADM dump of the same run go on. The scan part is repeated
 as its own registered run (`fm_scan.sh`: flow_iterations_0 = 2, polish_iterations_0 = 0) once the
 cores are free; FM.1-FM.5 stand as written at 05:40Z.
+
+## 2026-12-02T05:45Z  batch 56: G3M4-60 (mesh C) closed and read: CQ.1 holds, M4.1 refuted, M4.2 has nothing to read
+
+q0116 + q0123 (run C-20261129-104548-586c485) closed: 211 outputs checksummed (70.2 GB), 0.9433
+card-hours over its two jobs. Reader g3a_read.py, run C-20261202-054425-1e35f25, beside G3A-60 (A)
+and G3M16-60 (B); fig_g3a.png looked at: mesh C's lapse minimum never falls below its t = 0 value
+(0.627) and rises to about 0.69; the central lapse block means rise to +0.067 at 230 M and swing back
+to +0.009 at 450 M (an oscillation of period about 450 M), outside the +-0.03 band from 130 M on.
+- CQ.1 HOLDS: the continuation read cc.00054 (532.75 M) and reached tlim 600 M in its one segment
+  (events.log: job 6001, cycle 9600, STATUS DONE); the reader's series ends at 600 M without a gap.
+- M4.1 REFUTED: no found search in 600 (all "mean radius negative"), no marker crossing, nothing
+  excised (1e6 particles at 600 M). On M/4 the 0.60 member does not collapse in 600 M.
+- M4.2 cannot be read (no horizon on C). K1b's first clause ("the deficit falls from C to A to B")
+  cannot be read either; section 6's mesh leg ("f_BH of U on the three meshes converges or each
+  difference is at most 0.03") fails: C has no collapse.
+Reading [JUDGEMENT]: the M/4 mesh does not hold this core: its lapse rises from the start, as the G1
+reservation found for the King family on M/4 ("does not hold the equilibrium within the stability
+margin"); with about four cells across H_c the deposit smooths the core's gravity. Mesh C is not an
+admissible mesh for the b = 0.1 family; the mesh series is A and B, and no order is claimed from two.
