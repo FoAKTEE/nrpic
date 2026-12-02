@@ -924,3 +924,29 @@ decomposition, same executable source but for the option's file). Refuted by one
   run core-20261202-093747-2deba0b), read by core-20261202-093909-bfeebdf (k2b_cases bytes): 13 of 13
   dumps identical in every field (dump 12 identical as a file, `cmp`), 26 of 26 `.modes`
   and `.tmodes` files identical, 27 of 27 rows of each record file identical.
+
+## Entry 21 (2026-12-02 01:46 PST): P11 and the 41-shell part of P12
+
+Runs: R32T, R32TC (core-20261202-093414-734bd7a, 32 cells, the 41 shells n2 <= 48, 207 s
+and 226 s on one core); readings core-20261202-094420-5fa6f85 (R32T against the full
+derivation, `--nmax2 48 --modes ...n48`, fields saved) and core-20261202-094534-8a7f779
+(R32TC against the source-free propagation, box mean removed). The baseline of the 54
+shells was read again with the same script (core-20261202-093600-4272be1, U32TO): rel
+6.4e-2, 0.157, 7.4e-2, 7.85e-2 at t = 2.01, 2.50, 3.04, 3.53, as in entry 1. Precondition
+held: the synthesised slice equals R32T's within 4.4e-16 (gt) and 5.7e-16 (At); P1 analogue
+2.1e-4.
+
+- **P11: (T), not (N).** R32T against the derivation, rel = rms(pred - run)/rms(run):
+  3.8e-3, 1.4e-3, 9.1e-3 at t = 0.54, 1.03, 1.52; **6.26e-2, 6.79e-2, 3.94e-2, 3.88e-2 at t =
+  2.01, 2.50, 3.04, 3.53**; correlation >= 0.9978, ratio 0.987 to 1.012. Largest rel over
+  1.5 <= t <= 3.6: 6.79e-2, inside the bracket [2.5e-2, 1.2e-1] I gave to (T); (N) had
+  predicted at most 1.5e-2 and is refuted as the cause of the remainder: with no
+  second-order content above a component of 12 (Nyquist 16) the remainder stays at 4 to 7
+  per cent. Removing the 13 top shells halves the peak (0.157 -> 0.068 at t = 2.50) and
+  leaves t = 2.01 unchanged (6.4e-2 -> 6.3e-2).
+- **P12, R32TC:** the first clause held (correlation 0.9984, 0.9850 and ratio 0.9985, 0.9855
+  at t = 0.54, 1.03); what is left from t = 1.5 on, rms(run - reference) over the rms of
+  M of R32T: 0.95, 6.2, 4.4, 5.9, 9.2 per cent at t = 1.52, 2.01, 2.50, 3.04, 3.53 (54
+  shells, entry 9: 0.9, 6.5, 15, 5.8, 12): inside the (T) bracket, but the clause "within a
+  factor 2 of R32T's rel" **fails at t = 3.53** (9.2 against 3.9 per cent; factor 2.4).
+- Whether the remainder is the mesh at all (against a missing term, X) is P10: R64N.
