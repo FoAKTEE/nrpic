@@ -622,6 +622,61 @@ def main():
               f"{sum(hz['FL16'][k][0] for k in ('failed_20_100', 'failed_100_300', 'failed_300_500'))} of {sum(hz['FL16'][k][1] for k in ('failed_20_100', 'failed_100_300', 'failed_300_500'))}",
               ["hz25"]))
 
+    # ---- third gate: growth law on two meshes (sec:g3) ----
+    g3 = "Growth law on two meshes"
+    LG = C.load_json("g3_legs", "legs_read.json")
+    PF = C.load_json("g3_probe_fig", "probe_fig.json")
+    t6 = open(C.run_file("g3_t6u", "t6u/g3g6u.horizon_status_0.txt")).read().splitlines()
+    t6r = [x for x in t6 if not x.startswith("#")][0].split()
+    mem = ("G-8", "G-12u", "G-8-4N")
+    gg = {k: LG[k]["G3_G1"] for k in mem}
+    ratio = []
+    w8 = {w["lo"]: w["e"] for w in LG["G-8"]["windows"]}
+    for w in LG["G-12u"]["windows"]:
+        if w["lo"] >= 100 and w["lo"] in w8:
+            ratio.append(w8[w["lo"]] / w["e"])
+    late = [w for w in LG["particle"]["windows"] if w["lo"] >= 200]
+    E += [(g3, r"searches after $2M$ found: $M/8$; $M/12$; $M/8$ with $4N$",
+           "; ".join(f"{LG[k]['finder']['found']} of {LG[k]['finder']['n_after_2M']}" for k in mem), ["g3_legs"]),
+          (g3, r"dust removals by the horizon rule (reason 3); by any other reason: $M/8$; $M/12$; $4N$",
+           "; ".join(f"{LG[k]['excision']['3']}, {sum(v for r_, v in LG[k]['excision'].items() if r_ != '3')}"
+                     for k in mem), ["g3_legs"]),
+          (g3, r"bins of $10M$ from $50M$ (counted); median deviation, smallest to largest (per cent): $M/12$",
+           f"{gg['G-12u']['n_bins']}; {100 * gg['G-12u']['min']:+.3f} to {100 * gg['G-12u']['max']:+.3f}", ["g3_legs"]),
+          (g3, r"the same at $M/8$; at $M/8$ with $4N$ (per cent)",
+           f"{100 * gg['G-8']['min']:+.3f} to {100 * gg['G-8']['max']:+.3f}; "
+           f"{100 * gg['G-8-4N']['min']:+.3f} to {100 * gg['G-8-4N']['max']:+.3f}", ["g3_legs"]),
+          (g3, r"last proper time of a counted removal at $M/12$ ($M$)", f"{LG['G-12u']['tau_end']:.0f}", ["g3_legs"]),
+          (g3, r"window means $\bar e_8/\bar e_{12}$ in the windows of $50M$ after $100M$: smallest; largest",
+           f"{min(ratio):.1f}; {max(ratio):.1f}", ["g3_legs"]),
+          (g3, r"largest $|s_{\rm run}-s_{\rm LTB}|$ of the logarithmic slope: $M/12$; $M/8$; $4N$",
+           "; ".join(fnum(LG[k]["slope"]["max_abs_diff"], 2) for k in ("G-12u", "G-8", "G-8-4N")), ["g3_legs"]),
+          (g3, r"$M/6$: search at $t=0$ found (1/0); reason; flow iterations; area mass",
+           f"{t6r[2]}; {t6r[3]}; {t6r[4]}; {float(t6r[6]):.6f}", ["g3_t6u"]),
+          (g3, r"mesh difference $\max|\bar e_8-\bar e_{12}|$ after $100M$: raw; with the vacuum offsets subtracted",
+           f"{fnum(LG['mesh']['max_abs_late'], 2)}; {fnum(LG['mesh']['max_abs_corr_late'], 2)}", ["g3_legs"]),
+          (g3, r"growth difference $D_{8,12}$ after the $20$--$40M$ mean, $100$--$400M$: mean; standard deviation",
+           f"{fnum(LG['G3_G3_measured']['D_8_12_mean_100_400'], 2)}; {fnum(LG['G3_G3_measured']['D_8_12_sd'], 2)}",
+           ["g3_legs"]),
+          (g3, r"finder grid at $400M$: mass on (16,8) relative to (48,24), $M/8$; $M/12$",
+           f"{fnum(PF['grid']['g3g8']['A16']['rel_to_finest'], 3)}; {fnum(PF['grid']['g3g12u']['A16']['rel_to_finest'], 3)}",
+           ["g3_probe_fig"]),
+          (g3, r"difference of the two grid offsets; next grid step (48,24) minus (32,16), $M/8$",
+           f"{fnum(abs(PF['grid']['g3g8']['A16']['rel_to_finest'] - PF['grid']['g3g12u']['A16']['rel_to_finest']), 2)}; "
+           f"{fnum(PF['grid']['g3g8']['rel_A48_minus_A32'], 2)}", ["g3_probe_fig"]),
+          (g3, r"$\bar e_{4N}-\bar e_{N}$ in the windows of $50M$ from $200M$: smallest; largest",
+           f"{fnum(min(-w['d'] for w in late), 2)}; {fnum(max(-w['d'] for w in late), 2)}", ["g3_legs"])]
+    if "g3_gauge" in R:
+        GJ = C.load_json("g3_gauge", "gauge_read.json")
+        E += [(g3, r"gauge leg ($\eta=1$ against $2$, $M/8$): bins within the bound; median deviation range (per cent)",
+               f"{GJ['G-8-e1']['G3_G1']['n_bins']}; {100 * GJ['G-8-e1']['G3_G1']['min']:+.3f} to "
+               f"{100 * GJ['G-8-e1']['G3_G1']['max']:+.3f}", ["g3_gauge"]),
+              (g3, r"gauge leg: largest $|\bar e_8-\bar e_{8,\eta=1}|$ over the windows of $50M$; the same for the mesh leg after $100M$",
+               f"{fnum(GJ['G3_E1']['max_abs'], 2)}; {fnum(GJ['mesh']['max_abs_late'], 2)}", ["g3_gauge"]),
+              (g3, r"gauge leg: growth difference after the $20$--$40M$ mean, $100$--$400M$: mean; standard deviation",
+               f"{fnum(GJ['growth_diff_100_400']['G-8-e1']['mean'], 2)}; {fnum(GJ['growth_diff_100_400']['G-8-e1']['sd'], 2)}",
+               ["g3_gauge"])]
+
     # ---- write ----
     rows = ["% generated from registered run outputs; do not edit"]
     cur = None

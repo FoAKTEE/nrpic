@@ -109,6 +109,11 @@ RUNS = {
     "hz25": "D-20261126-055208-4e0fd0e",     # failed-search signature, FNQ and FL16 (hz_check.py)
     "conv3": "D-20261126-055249-505b079",    # three-way convergence of item C2 (conv3.py)
     "hz20": "D-20261125-160142-b1c51b5",     # failed-search signature, 13 summaries (hz_check.py)
+    # note v4 (batch 60): the G3 growth-law members (release core-v0.8 to v0.10 card builds, polished finder with
+    # its status record, grid ntheta 16 / lmax 8) and their registered readings
+    "g3_legs": "D-20261201-133352-d1a0523",  # G-8, G-12u, G-8-4N, FL16 read with g3/amend/tools/legs_read.py
+    "g3_probe_fig": "D-20261201-133715-bd0780f",  # finder-grid and vacuum probes (probe_fig.py)
+    "g3_t6u": "D-20261129-010630-a0fa938",   # T-6u: M/6 on the card to 2 M (the search at t = 0)
 }
 
 CHECKED = []   # (run_id, relative path, "sha256 ok" | "no sha256sums.txt (wave-1 run)")
