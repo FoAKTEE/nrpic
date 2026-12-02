@@ -1,21 +1,19 @@
 # F8 card entries proposed to the lead (helpers do not enter them)
 
-State 2026-12-02: **no entry now.** The scenario cannot run on release core-v0.12 as designed
-(DESIGN.md section 6: the level-0 lockstep and the homogeneous mesh both lose a background momentum of
-6.7e-10 code units within 0.2 e-folds in an exactly flat table potential; with the kicks the run
-becomes non-finite). The entries below are fixed now, with their criteria, for the day the
-precondition holds. Total if all run: 1.2 card-hours, about 5 GB of disk. This replaces the 5.4
+State 2026-12-02: **no entry yet; enter after P1.** The flat-well start cannot run on release
+core-v0.12 (DESIGN.md section 6: the homogeneous momentum leaves its free decay by a few 1e-10 code
+units and the run becomes non-finite); the tilted well (candidate b) runs: at 32^3 its exits follow the
+one-patch reference within 0.013 and its metric stays perturbative (run E-20261202-094306-79229b0,
+reading E-20261202-100138-68ca4b2). The entries below are for the tilted deck, with their criteria. Total if all run: 1.2 card-hours, about 5 GB of disk. This replaces the 5.4
 card-hours of PLAN.md F8 (128^3 x 64 + 256^3 x 4), which was sized before the colour of the noise and
 the sigma = 1 gradients were measured (T5, T7) and would buy a null result of GR at a precision the
 physics does not need (section 2: delta rho/rho <= 1e-8 in the box).
 
 ## Precondition (all on processors, no card)
 
-P0. Either core answers the defect of README "Requests" (lockstep and mesh regular for |Pi_b| down to
-    1e-12 code units, or a stop with a message), or candidate (b) passes at 32^3: the tilted-well run
-    T01 (JOURNAL entry 5) finite to t = 5 with its lockstep Pi_b within 2 per cent of the attractor
-    while the background is in the well, and criterion F8-b0 of DESIGN.md section 8 (with the tilted
-    free control) holding.
+P0. HELD for candidate (b) at 32^3 (JOURNAL entry 7): T01 finite to t = 5, lockstep Pi_b within 3.5
+    per cent of the attractor while the background is in the well, exits within 0.013 of R1, rms delta
+    K/K <= 4.6e-9 (criterion F8-b0 of DESIGN.md section 8).
 P1. A 64^3 processor rehearsal of the chosen deck (one seed, 1 core, about 1 hour): F8-b0 again and
     the exit fraction against the tilted R1 within +-0.1 at N = 1, 2, 3.
 

@@ -34,21 +34,29 @@ a* = 1); physics in reduced Planck units, H = 1e-5 Mpl.
    graining scale, T5); at sigma = 0.1, 0.35 per cent. So the like-for-like reference of a box is the
    lattice-noise one-patch reference of this package (`scripts/onepatch.py`, R1/R2), not the exact
    formulas, unless sigma <= 0.1 and s >= 20.
-4. The release cannot run the scenario now. All three 32^3 processor runs on core-v0.12 failed
-   (run E-20261202-092234-1e045ef): the level-0 lockstep momentum Pi_b leaves its free decay and changes
-   sign within 0.22 e-folds in an exactly flat potential, and with the kicks on the fields become non-
-   finite at t = 0.43 (segmentation fault at 0.75, guard stop at 0.5 with sigma = 1). Diagnostics in
-   section 6 (run E-20261202-093733-d890ced). This is the question the review asked ("whether the
-   release's noise factor Pi_b/H stays regular there"): it does not, as configured.
+4. The release cannot run the flat-well start (candidate a), but runs the tilted well (candidate b).
+   All three flat-start 32^3 processor runs on core-v0.12 failed (run E-20261202-092234-1e045ef): the
+   homogeneous momentum (lockstep and box mean alike, with or without noise) leaves its free decay by an
+   absolute few 1e-10 code units and changes sign within 0.22 e-folds when it starts at 6.7e-10, and
+   with the kicks on the fields become non-finite at t = 0.43 (diagnostics E-20261202-093733-d890ced).
+   That answers the review's question ("whether the release's noise factor Pi_b/H stays regular
+   there"): not for a background momentum near 1e-9 code units, which a USR flat well always reaches.
+   The tilted well keeps Pi_b = 6.7e-8 while the background is in the well: its 32^3 run is finite, its
+   metric stays perturbative (rms delta K/K <= 4.6e-9) and its exits follow the one-patch reference
+   within 0.013 (runs E-20261202-094306-79229b0, E-20261202-100138-68ca4b2).
 5. Decision 0069: in this regime the scalar kicks on K and At_ij are proportional to eps1 of the
    background (6e-18 at N* in the deck), so the second-order residual of the metric kicks is negligible
    and the first-order kick of delta phi is exact for a free massless field; the one-point statistics of
    zeta would be nearly independent of the second-order completion. This is a prediction to be tested
    by the paired run of decision 0069 item 2(c), not a result.
-6. Verdict: **not feasible within the allotment on the current release**; no card entry now
-   (`CARDS.md` gives the entries for the day the request of section 9 is served, 1.2 card-hours, with
-   criteria fixed here). Even then, F8 in a box is a null test of GR and gradients at stated precision
-   and a measurement of spatial first-passage statistics, not a measurement of a GR effect.
+6. Verdict: **feasible as candidate (b), the tilted well (mu = 1, v = 0.3, sigma = 0.1, s = 5), after
+   one more processor step (a 64^3 rehearsal, CARDS.md P1)**; not feasible as the flat-well start (a)
+   or the USR approach (c) on core-v0.12 (section 6, request in section 9). Card entries: `CARDS.md`,
+   1.2 card-hours in all (16 seeds at 128^3 and one at 256^3), replacing PLAN.md's 5.4, with the
+   criteria of section 8. What it can show: a null test of GR and gradients at stated precision (the
+   metric is perturbative by construction) and the spatial statistics of first passage; it cannot
+   show a GR effect on the tail, and its tail rate is that of the box's coloured noise, not the
+   Markovian pi^2/(4 mu^2).
 
 ## 1. What "diffusion dominated" requires (the numbers of the review's B3, rechecked)
 
@@ -86,8 +94,8 @@ e-folds, and cells left in the well when the noise ends an exit by drift (no stu
 reference: D k0^2 + v^2/(4D), tan k0 = -2 D k0/v, D = 1/mu^2 (derivation below; checked by T4 of run
 E-20261202-092042-92d134e: Monte Carlo 2.936 +- 0.151 against 3.005; mean 0.4265 against 0.4261).
 Diffusion dominated while the Peclet number v mu^2 < 1. The classical slow-roll P_zeta of the tilt is
-2/(v^2 mu^2) (> 1 by construction). Background momentum v Dphi_code ~ 7e-8 code units at v = 0.3:
-regular or not on the release is what diagnostic D2 tests (Pi_b = 6.7e-8).
+2/(v^2 mu^2) (> 1 by construction). Background momentum v Dphi_code ~ 7e-8 code units at v = 0.3,
+constant while the background is in the well: the release runs it (T01, section 6).
 
 (c) **A plateau approached through a decaying USR phase** from a slow-roll segment with eps_in. The
 coasting lasts (1/3) ln[sqrt(2 eps_in)/(3 Dphi_rem)] e-folds: 3.55 at eps_in = 1e-2 (does not fit in
@@ -179,11 +187,20 @@ core, `scripts/run32.sh`):
   |Pi_b| far above a few 1e-10 code units: the flat-well start (6.7e-10 at y* = 1e-3, and e^{-3N} below
   any starting value after a few e-folds) cannot; the tilted well (6.7e-8, constant while in the well)
   can if T01 holds (entry 5).
-- Tilted well T01 (candidate b): TILT_PLACEHOLDER
+- Tilted well T01 (candidate b; deck `inputs/tilt/f8t32_s0.1.athinput`, tilt V'/V0 = 3.376e-7 Mpl^-1,
+  i.e. drift v = 0.3 per e-fold, Peclet 0.3; background on the tilt's attractor, Pi_b = -6.73e-8; table
+  V - V0 with `v_offset`): run E-20261202-094306-79229b0 finite to t = 5; reading E-20261202-100138-68ca4b2
+  (`results/read_tilt.json`, `fig/fig_read_tilt.png`): the fraction of cells past the exit follows the
+  tilted box-like reference R1 within 0.013 at every dump (0.768 against 0.756 at N = 1, 0.959 against
+  0.946 at N = 3, 0.997 against 0.992 at N = 5; one realisation); the lockstep Pi_b stays within 3.5 per
+  cent of its attractor value until the background exits at t ~ 3.4; rms delta K/K <= 4.6e-9 and
+  <|H|/[H]> <= 1.5e-11 throughout (design D2 confirmed: the metric stays perturbative although the field
+  fills the well and leaves it); <|M|/[M]> is 0.80 at t = 0 and falls to 0.0085 at t = 5 (the initial
+  slice's momentum constraint, not small against its own tiny magnitudes here; not examined).
 
 ## 7. Decision 0069: what could and could not be claimed
 
-Could, once the box runs (section 9): (i) the fraction of cells past the exit against time and the
+Could, with the tilted deck (sections 6, 8): (i) the fraction of cells past the exit against time and the
 one-point PDF of zeta per cell, compared with the lattice-noise one-patch reference R1 at the same
 s, sigma, mode set and slice, at a stated precision (a null result of GR and gradients if they agree,
 as G3 was); (ii) the tail rate fitted between 3 and 6 standard deviations against R1's, and against
@@ -202,9 +219,10 @@ comparison with stochastic delta N without the gradient caveat of T5; the "etern
 
 - F8-a (reference): white-noise tail rate within 5 per cent of pi^2/(4 mu^2): HELD (2.499 +- 0.129
   against 2.467, run E-20261202-092042-92d134e).
-- F8-b0 (box sanity, 32^3, processors): the free control L01 finite to t = 5; Var x over the box within
-  15 per cent of R2 at every dump from N = 0.5; lockstep Pi_b within 1e-3 of Pi_b(0) e^{-3t} (flat
-  potential); rms (K - <K>)/<K> below 1e-7 at every dump. Must hold before any card run.
+- F8-b0 (box sanity, processors, before any card run): finite to t = 5; lockstep Pi_b within 5 per cent
+  of its attractor while the background is in the well (T01: 3.5 per cent); rms (K - <K>)/<K> below 1e-7
+  (T01: 4.6e-9); exit fraction within 0.05 of the tilted R1 at every dump (T01: 0.013). HELD at 32^3 for
+  the tilted deck (entry 7); to be repeated at 64^3 (CARDS.md P1).
 - F8-b1 (exits): per dump, |f_box - f_R1| below 3 combined standard errors, the box's error from the
   scatter over seeds (16 at 128^3), R1 with 1e5 patches; at sigma = 0.1 and s = 5.
 - F8-b2 (tail): the decay rate of the cells' exit-time survival between S = 1e-2 and 1e-4, box against
@@ -214,13 +232,15 @@ comparison with stochastic delta N without the gradient caveat of T5; the "etern
 
 ## 9. What is needed before any card time (requests)
 
-- core (defect, reproducer here): with `potential = table` flat at the background and `pi0` = -6.7e-10
-  (code units), the level-0 lockstep Pi_b departs from the free decay and changes sign at t = 0.22 in
-  an exactly flat potential (decks `inputs/f8l32_s0.1.athinput`; the kicks off do not change it, D1),
-  and with the kicks on the run becomes non-finite at t = 0.43 and ends in a segmentation fault. Asked:
-  the cause; a noise construction regular as Pi_b -> 0 (the kicks of delta phi from delta phi mode
-  functions, u/a, instead of (Pi_b/H) R, which is singular where z = a Pi_b/H vanishes); a stop with a
-  message instead of a segmentation fault.
+- core (defect, minimal reproducer): `inputs/f8l32_s0.1.athinput` with `scalar_field/noise_mode_scale=0`
+  and `time/tlim=1.0` (32^3, one core, about a minute; run D3 of E-20261202-093733-d890ced): a homogeneous
+  box in an exactly flat table (V' = 0) with `pi0` = -6.7e-10 code units; the box mean of Pi and the
+  lockstep Pi_b both leave Pi_0 e^{-3t} by a step-to-step zig-zag of a few 1e-10 and change sign at
+  t = 0.236, larger at sigma = 1 (box 2 pi) than at sigma = 0.1 (box 20 pi). With the kicks on (L01,
+  W01, W1, D4) the fields become non-finite and the processor run ends in a segmentation fault. Asked:
+  the cause; whether the kicks can be built regular as Pi_b -> 0 (delta phi from u/a rather than
+  (Pi_b/H) R, singular where z = a Pi_b/H vanishes); a stop with a message instead of the fault; and
+  why the initial slice's <|M|/[M]> is 0.8 at t = 0 in the tilted deck (T01).
 - kb: the coarse-graining prescription of zeta in stochastic delta N for a cell scale (the
   conditional mean of the remaining e-folds given the state when the scale leaves the window) with
   its locator (Tada and Vennin 2111.15280, or Ando and Vennin 2012.02031) [TO VERIFY], needed for

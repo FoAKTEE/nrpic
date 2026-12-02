@@ -235,3 +235,28 @@ Refuted (for "candidate (b) is feasible on the release") by any of T-1, T-2 or T
   5.8e-3 at t = 0.63, segmentation fault, exit 139): the failure is not tied to the level-0 lockstep.
 My reading "tiny Pi_b is the trigger" stands for the runaway (D2 survives, L01/D4 do not); the
 departure of the homogeneous momentum is a separate defect present without any noise (D3).
+
+## Entry 7 (2026-12-02 02:05 PST): outcome of entry 5, the tilted well T01
+
+Run E-20261202-094306-79229b0 (core-v0.12 processor build, 1 core, 797 s); reading
+E-20261202-100138-68ca4b2 (`results/read_tilt.json`, `fig/fig_read_tilt.png`, looked at). A first
+reading, E-20261202-095643-d12b387, compared three dumps (t = 0.26, 0.51, 4.26) with uninitialised
+reference arrays: `box_like` recorded an output time only when a step fell strictly within half a step
+of it; fixed (nearest step, NaN otherwise) and read again; the first reading is superseded, kept.
+- T-1 HELD: finite to t = 5, exit 0.
+- T-2 FAILED as written (2 per cent): the lockstep Pi_b stays within 3.5 per cent of -6.73e-8 until
+  the background reaches the exit at t ~ 3.4 (the same absolute floor of a few 1e-10 code units as in
+  entry 6, here at most 3.5 per cent of Pi_b), then rises to the slope's attractor
+  (factor 280), as predicted in form.
+- T-3 HELD: the fraction of cells past x = 0 follows the tilted box-like reference within 0.013 at
+  every dump from t = 0.26 to 5 (0.487/0.492 at 0.26, 0.768/0.756 at 1.0, 0.915/0.907 at 2.0,
+  0.959/0.946 at 3.0, 0.997/0.992 at 5.0, box/R1; R1 and R2 agree to 0.001 at sigma = 0.1). One
+  realisation of the box against 2e4 reference patches; the box runs about 0.01 ahead from t = 1 on
+  (not significant with one seed: the scatter of a 32^3 box fraction is set by the few lowest modes).
+- T-4 HELD for K and H: rms (K - <K>)/<K> <= 4.6e-9 (design D2 said 2 eps_after zeta ~ 1e-8), mean
+  |H|/[H] <= 1.5e-11. NOT PREDICTED: the mean |M|/[M] of the momentum constraint is 0.80 at t = 0 and
+  falls to 0.27 (t = 1), 0.06 (t = 3), 0.0085 (t = 5): the initial slice's momentum constraint is not
+  small relative to its own (tiny) magnitudes in this regime; cause not examined [TO VERIFY with core;
+  the slice is first order in R with Pi_b ~ 1e-8 relative to the field's own momentum fluctuations].
+So candidate (b) runs on the release at 32^3 and its exits follow the one-patch reference; the
+flat-start candidate (a) does not run (entries 3-4).

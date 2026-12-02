@@ -10,7 +10,7 @@ Helper package of Track E (batch 59, 2026-12-02), item F8 of `../PLAN.md` as ame
 |---|---|
 | `DESIGN.md` | the design note: candidates (a) start inside a flat well, (b) tilted well, (c) plateau after USR, with numbers; references; what a lattice adds; the 32^3 runs; decision 0069; criteria; verdict; requests |
 | `CARDS.md` | card entries for the lead, conditional, with decks, commands, card-hours, disk, predictions |
-| `JOURNAL.md` | entries 1-6: predictions before each test, outcomes after, failures kept |
+| `JOURNAL.md` | entries 1-7: predictions before each test, outcomes after, failures kept |
 | `scripts/design_numbers.py` | closed-form design numbers (D1-D4) and `fig_design` |
 | `scripts/onepatch.py` | one-patch references: exact flat/tilted well (P17, P21), white-noise Langevin, box-like patches with the box's lattice noise (R1 separate universe, R2 linear-exact), the deck's potential |
 | `scripts/onepatch_tests.py` | tests T1-T7 of the references (exact formulas, entry velocity, tilt, lattice variance, window sharpness) |
@@ -29,7 +29,10 @@ Helper package of Track E (batch 59, 2026-12-02), item F8 of `../PLAN.md` as ame
 | E-20261202-092042-92d134e | reference tests T1-T7 |
 | E-20261202-092234-1e045ef | 32^3 W01, L01, W1 on core-v0.12 (all failed: entry 3) |
 | E-20261202-093733-d890ced | diagnostics D1-D4 (entry 4) |
-| see JOURNAL entry 5/6 | tilted well T01 and the readings |
+| E-20261202-094701-877c307 | reading of the failures and diagnostics (`fig/fig_read_diag.png`) |
+| E-20261202-094306-79229b0 | tilted well T01 at 32^3 (candidate b): finite, exits follow the reference (entry 7) |
+| E-20261202-095643-d12b387 | first reading of T01 (superseded: three reference times uninitialised) |
+| E-20261202-100138-68ca4b2 | reading of T01 (`fig/fig_read_tilt.png`) |
 
 ## How to rerun (worktree root, committed code, `.venv`)
 
@@ -50,14 +53,16 @@ run directory). Disk written: about 100 MB in all (32^3 dumps of five variables,
 
 ## Requests
 
-- **core** (blocking for any F8 box run with a slowly moving background): the level-0 lockstep momentum
-  Pi_b departs from its free decay by an absolute amount of a few 1e-10 code units within 0.1 e-folds and
-  changes sign at t = 0.22 when Pi_b(0) = -6.7e-10, in an exactly flat table potential, with or without
-  the kicks (runs E-20261202-092234-1e045ef L01 and E-20261202-093733-d890ced D1); with the kicks on, the
-  fields then become non-finite at t = 0.43 and the processor run ends in a segmentation fault at 0.75
-  (W01, L01) or a guard stop (W1). Reproducer: `inputs/f8l32_s0.1.athinput`, 32^3, one core, 100 s.
-  Asked: (1) the cause of the lockstep departure; (2) a construction of the kicks regular as Pi_b -> 0
-  (delta phi from u/a rather than (Pi_b/H) R); (3) a stop with a message instead of the fault.
+- **core** (blocks the flat-well start; not the tilted deck): the homogeneous momentum (lockstep Pi_b
+  and the box mean of Pi alike) departs from its free decay by an absolute few 1e-10 code units within
+  0.1 e-folds and changes sign at t = 0.236 when Pi_b(0) = -6.7e-10, in an exactly flat table
+  potential, with no noise at all (run E-20261202-093733-d890ced D3); with the kicks on, the fields
+  become non-finite at t = 0.43 and the processor run ends in a segmentation fault (W01, L01, D4) or a
+  guard stop (W1). Minimal reproducer: `inputs/f8l32_s0.1.athinput` with `scalar_field/noise_mode_scale=0
+  time/tlim=1.0`, 32^3, one core, about a minute. Asked: (1) the cause; (2) kicks regular as Pi_b -> 0
+  (delta phi from u/a rather than (Pi_b/H) R); (3) a stop with a message instead of the fault; (4) why
+  the initial slice's <|M|/[M]> is 0.8 at t = 0 in the tilted deck (T01). This is a request to post;
+  the lead of E forwards it (helpers do not write outboxes).
 - **kb**: the coarse-graining prescription of zeta for a cell scale in stochastic delta N (conditional
   mean of the remaining e-folds) with its locator, for cells still inside the well when a box's noise
   ends (Tada-Vennin 2111.15280 or Ando-Vennin 2012.02031, [TO VERIFY]).
