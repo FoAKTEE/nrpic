@@ -766,3 +766,25 @@ the T3 row plus four tensor rows. Compile with the checker: 0 undefined referenc
 pages; checker hits only in the kinds accepted before (script legends). PDF 5.36 MB, ghostscript /default with
 duplicate-image detection 4.81 MB (committed). Pages 14 (Secs. VI C-D), 19 (Sec. VII end), 35 and 36 (Tables XVI, XVII)
 read at 75 dpi: text and tables as intended.
+
+## Entry 39 (2026-12-01 21:40 PST, lead of E, batch 56): R23 predictions (owed items of decision 0066 item 3)
+
+Changes: main.tex: intro result (v) worded as the gate review asks (finding F1: tail shape within the errors of the
+reference on one 128^3 mesh; reading and reference share the end-surface map; a null result of stated precision; the
+variance criterion failed as written and the variance not compared); Sec. "Tail statistics" first paragraph (F2: the
+comparison tests the evolution up to N_f, both sides take the same separate-universe step after it); a paragraph after
+the tail result with the review's decomposition (map alone 0.0206, the state's share about four per cent, reach 0.0026 at
+three s.e., 13 per cent, the eight items one quadratic coefficient); "five per cent of its width" now says what is
+measured (rms over the cells of the change of zeta); summary question on level 2 answered for 16 pairs (F7); one abstract
+sentence with the narrowed claim; the parameter-space sketch (checklist C9) as Fig. params in the appendix; architecture
+and timeline schematics redrawn for G3 (C15). ledger.py: three rows (F5: level-2 rms change of zeta per box from
+level2.json of E-20261201-134431-f4001b0; one minus the field-momentum correlation from a4.json of
+E-20261201-164232-8de7071; the review's R2 decomposition from review_g3.json of E-20261202-002155-26bd4c4), all with
+Check "none". run_all.py: schem_params.py added. Not done: F6 (reviewer's checks in the Check column of rows 180-182 and
+the estimator named in rows 162-163), F3 is a checklist line.
+Predictions for R23 (run_all, 2 cores, about 2 min): checks.json all true; no stop; every data-figure PNG
+byte-identical to R22's; the schematics fig_architecture and fig_timeline differ from R22's, fig_params is new; ledger.csv
+equal to R22's up to the run's own id except three new rows: level 2 "0.0484, 0.0493 (32 boxes)", correlation
+"2.94e-06; 2.92e-06", review "0.0206; 0.043; 0.0026; 0.128". Compile: no undefined references or citations, 40 or 41
+pages, PDF under 5 MB after ghostscript. Refuted by a stopped script, a changed data figure, or a ledger difference
+outside the rows named.

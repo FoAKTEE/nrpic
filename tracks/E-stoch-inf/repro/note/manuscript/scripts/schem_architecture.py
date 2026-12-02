@@ -1,5 +1,6 @@
 """Schematic: architecture of Track E's calculation (stochastic inflation in numerical
-relativity), state of gate G2 (2026-11-24, after release core-v0.7).
+relativity), state of gate G3 (2026-12-01, after release core-v0.11; G3 and the tensor addendum
+G2T signed, decisions 0065 and 0066).
 
 Four states (CLAUDE.md "What exists"; tracks/core/CHANGELOG.md):
 - first releases (REL1) = core-v0.3 (coord/INTERFACES/scalar_field.md): Z4c with the scalar
@@ -9,9 +10,11 @@ Four states (CLAUDE.md "What exists"; tracks/core/CHANGELOG.md):
   noise_mode_scale (the amplitude lambda), inflection case, signed means, linear twin
   (scalar_field_2.md, scalar_field_3.md), level 2 of the backreaction and the noise on the mesh
   (core-v0.7, noise_level2.md); the USR ladder ran on the release card build of core-v0.6
-  (g2prod/queue.txt);
+  (g2prod/queue.txt); the 128 mirrored pairs of G3 on the release card build of core-v0.7
+  (stage/G3/EVIDENCE.md); the tensor sources of core-v0.11 (noise_tensor.md; G2T, first order);
 - track = references and analysis outside the code (spec/ref, langevin/, noise/, usr/, window/,
-  g2prod/, stage/G2/verifier/);
+  g2prod/, zeta/ and g3/ (delta-N map, one-patch reference with importance sampling, pair
+  statistics), tensor/check, stage/G2/verifier/, stage/G3/verifier/);
 - ahead = a slice beyond first order, compaction statistics, the hand-over to Track A
   (spec/scope/SCOPE.md 10).
 No data are read.
@@ -24,10 +27,10 @@ import paperfig as pf  # noqa: E402
 
 STEM = "schem_architecture"
 REL, BRANCH, TRACK, NEW = pf.GREEN_DARK, pf.SLATE, pf.OLIVE, pf.RED   # BRANCH: later releases
-W, H = 30.0, 17.2
+W, H = 30.0, 19.3
 
 
-def column(ax, x, title, sub, items, w=9.4, top=16.7, bottom=3.6):
+def column(ax, x, title, sub, items, w=9.4, top=18.8, bottom=3.6):
     pf.panel(ax, x, bottom, w, top - bottom, radius=0.9)
     pf.text(ax, x + w / 2, top - 0.62, title, size=9.5, bold=True)
     pf.text(ax, x + w / 2, top - 1.30, sub, size=7.5, italic=True)
@@ -53,6 +56,7 @@ def main():
         ("slice and mode table of the inflection case", BRANCH),
         (r"common amplitude $\lambda$ of sources and slice", BRANCH),
         ("box-mean and local coefficients (levels 1, 2)", BRANCH),
+        ("tensor modes, two polarisations (release 0.11)", BRANCH),
         ("slice beyond first order in the constraints", NEW),
         ])
     column(ax, 10.3, "Evolution", "AthenaK", [
@@ -66,23 +70,27 @@ def main():
         ("dumps of fields and metric in double precision", BRANCH),
         ("ultra-slow-roll runs, $256^3$ and $320^3$, on cards", BRANCH),
         ("noise on the mesh, level 2 of the backreaction", BRANCH),
+        (r"128 mirrored pairs of $128^3$ boxes (release 0.7)", BRANCH),
+        ("tensor kicks, first order (release 0.11)", BRANCH),
     ])
     column(ax, 20.4, "Analysis", "references and analysis outside the code", [
         ("full and deformed Mukhanov-Sasaki modes", TRACK),
         ("stochastic delta N, both potentials", TRACK),
         ("noise validator, tests A0-A15", TRACK),
         (r"dump reader, curvature perturbation $\mathcal{R}^\mathrm{NR}$", TRACK),
-        ("per-mode amplitudes, freezing check", TRACK),
+        ("per-mode amplitudes, freezing, window scan", TRACK),
         ("odd and even constraint parts, three amplitudes", TRACK),
         ("linear twin of the mesh (constraint defect)", BRANCH),
-        ("window sensitivity, resolution pair", TRACK),
-        ("independent reader of the fresh check", TRACK),
+        ("delta-N map to the end surface, tabulated", TRACK),
+        (r"one-patch delta N, importance sampling to $\nu = 4$", TRACK),
+        ("pair statistics, tails at the own width", TRACK),
+        ("independent readers of the fresh checks", TRACK),
         ("compaction statistics, hand-over to Track A", NEW),
     ])
     for x0, x1 in ((9.6, 10.3), (19.7, 20.4)):
-        pf.arrow(ax, (x0, 10.2), (x1, 10.2), lw=1.2, head=8)
+        pf.arrow(ax, (x0, 11.2), (x1, 11.2), lw=1.2, head=8)
     labels = ["slow roll reproduced (G1)", "ultra-slow roll (G2)",
-              "tail statistics against delta N (G3)", "initial conditions to Track A"]
+              "tail shape against delta N (G3)", "initial conditions to Track A"]
     widths = [6.6, 6.6, 8.0, 7.0]
     x = 0.6
     for lab, w in zip(labels, widths):
