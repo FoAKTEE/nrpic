@@ -1,4 +1,4 @@
-# STATUS of kb (2026-12-02 12:50 UTC, lead batch 63)
+# STATUS of kb (2026-12-02 12:43 UTC, lead batch 63)
 
 ## Gates
 gate: KB-G0, KB-G1, KB-G2, KB-G3 signed (KB-G3 2026-11-24, pass with reservations); service mode.

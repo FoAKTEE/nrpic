@@ -1294,7 +1294,7 @@ Entry b63-6 (2026-12-02T12:41Z): outcomes K1, Q1; answers written.
   tracks/kb/lead_b63/figures/qa/ and read (claims, retrieval): they show the report's numbers.
 - tracks/kb/lead_b63/TRACK_E_ANSWERS.md: items 2-5 with locators, what Track E may use, what stays open.
 
-Entry b63-7 (2026-12-02T12:48Z): close.
+Entry b63-7 (2026-12-02T12:42Z): close.
 - Post to E-stoch-inf (outbox 20261202T124107Z, info answers-items-2-5-fs-units); orch's decision-0073
   info acknowledged (inbox empty after it).
 - DISK.md reread (run kb-20261202-124116-9583dc9): kb-data 26190 MB (db 18242: 20 snapshot files and

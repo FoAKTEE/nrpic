@@ -1,6 +1,6 @@
 # HANDOFF of kb
 
-State (2026-12-02 ~12:50 UTC = 04:50 PST, end of the kb lead session of batch 63). All four kb gates
+State (2026-12-02 ~12:43 UTC = 04:43 PST, end of the kb lead session of batch 63). All four kb gates
 are signed (KB-G0..KB-G3, coord/GATES.md); kb is in service mode. db/current -> kb-20261202-cc21442
 (run kb-20261202-123503-f6d37da): 771 papers, 64 repositories, 1013 claims, 1405 locators all resolved,
 QA in kb/QA_REPORT.md. No card job, no queue entry, no local run of kb going. Worktree clean and pushed.
