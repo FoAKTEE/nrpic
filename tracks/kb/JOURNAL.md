@@ -1453,3 +1453,31 @@ Entry b65-10 (2026-12-02T16:50Z): outcome D1; close.
   written; posts to orch and E-stoch-inf; inbox empty.
 - Failed predictions this session: P-A2 (first wording), P-A3 (near infrared), P-A4; one failed run
   (figure label). 0 card-hours; no queue entry; no local run left going.
+
+## Batch 67 (kb lead, 2026-12-02, decision 0077 item 1(i))
+
+Entry b67-1 (2026-12-02T18:16Z): fetch outcome; what the fetched paper is; prediction P-B1/P-B2.
+- Fetch: `nrpic-fetch-arxiv 2506.11797`, one call 18:09Z, exit 0, stored v2 at
+  kb-data/raw/arxiv/2506.11797/v2/src (main.tex 835 lines); --refusal-status before and after: no
+  marker. The paper is NOT "USR on the lattice II": it is Caravano's InflationEasy code paper
+  (main.tex L40-41; 2604.03628 main.bib L465-473 key Caravano:2025klk = eprint 2506.11797).
+  "USR on the lattice II" is Caravano:2025diq = 2506.11795 (2506.11797 main.bib L603-614) and
+  paper I is Caravano:2024moy = 2410.23942 (L588-599); both ARE in the store and the manifest
+  (kb/manifests/arxiv.tsv L629-630, group G20). Track E's SPEC section 1 ("neither is in the
+  corpus") is therefore wrong; no second fetch is needed.
+- Read: paper I 2410.23942v3 L147-178 (tanh joins, delta N = 0.5), L245-264 (reconstruction),
+  L455-480 (initial slice, 512^3, 0.22 <= k/k_ref <= 45, N = -2 to 5); paper II 2506.11795v2
+  L218-233 (separate-universe delta N, constant-field end surface), L352-357 (same box, start of
+  delta N at N = 5); InflationEasy L205-266 (vacuum, Rayleigh amplitudes, end surface rule),
+  L475-496 (k_IR = 2 pi/L, k_UV = 2 sqrt3 N/L, a_f = 2 N_pts).
+- P-B1 (band_check.py, registered): taking L k_ref = 2 pi/0.22 (the 0.22 is the first shell) on
+  N_pts = 512, the binned mean of k_eff (InflationEasy eq. eff) over the shell |m| = N/2 = 256 is
+  44-46 k_ref (so "45" is the spherical Nyquist shell, not the cube corner 2 sqrt3 N/L = 62.1 and
+  not the axis Nyquist 2N/L = 35.8); first shell k_eff = 0.220 k_ref. Refuted if the |m| = 256
+  shell mean is outside [43.5, 46.5] (then the 45 comes from another binning and the box is
+  TO VERIFY).
+- P-B2 (same run): with H constant to the 4 per cent that epsilon <= 0.006 allows over 7 e-folds,
+  k_IR/(aH) at N = -2 is 1.5-1.8 (all modes sub-Hubble, as L480 says, but the box mode only by
+  a factor ~1.6), k(|m|=256)/(aH) at N = 5 is 0.25-0.35, and ln(2 N_pts) = 6.93 matches the 7
+  e-folds of N = -2..5 (InflationEasy default a_f = 2 N_pts, L384, L494). Refuted by a sub-Hubble
+  box mode below 1 or a top shell above 0.5 at N = 5.
