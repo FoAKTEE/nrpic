@@ -1030,3 +1030,41 @@ dominated by rounding (1e-13 to 2e-13 of a field computed from a metric of size 
 failed first clause of P12 at t = 1.01 (entry 24) sits on it. This run could have shown a
 stable M and did not; the judgement of entry 24 is now measured. It also means the card's
 M on 64^3 can only be compared through the spread (K2), as entry 16 does.
+
+## Entry 26 (2026-12-02 02:04 PST): close of round 2
+
+Done: (1) merge of core-v0.12, fresh builds, R1 PASS 75 of 75, the option-free path equal to
+core-v0.12 on a scalar-field deck, executables published in `scratch/core/exe/core_kick-order2b/`
+(COMMIT, SHA256SUMS checked, READY with every option, the example deck, what is and is not
+tested); (2) the untested cases on processors: MeshBlocks (Q7), restart (Q8), lattice (Q9),
+level 1 (Q10), 64 cells (P12), both sectors as a pair (Q12); (3) the remainder named as
+truncation of the differences after two runs that could have refuted it (P10, P11) and a
+per-shell reading; (4) one card queue entry, q0156 (state "waiting" at close), clauses
+written first (entry 16, K1 restated in entry 22 before any card output), rounding
+realisations run, reader tested; (5) `tracks/core/RELEASE-v0.13.md` (first line NOT
+RELEASED: CARD CHECK MISSING; TRACK E CHECK PENDING) with the draft of the changelog
+section, the interface text (sections 0, 8.2, 8.7, 10, 11), posts to E-stoch-inf and orch.
+
+Failed as written in round 2, in one list: Q12 (a) at t = 0.54 (0.219 against 0.15); Q12 (b)
+for the odd part of M (rounding, tested); P12's early-dump clause on 64 cells at t = 1.01
+(rounding floor, tested in entry 25); P12's factor-2 clause on 41 shells at t = 3.53 (2.4);
+the card clause K1's absolute cap (fails for a processor realisation; dropped before any
+card output); the first RSB run (an argument in the environment that nrpic-run does not
+pass) and the first yardstick reading (a time tolerance too tight).
+
+Not done: the card check (q0156 waits behind eight entries); Track E's check (theirs); which
+differences carry the truncation; nghost 2 or 3; a production deck; a pair of signs on 64^3;
+the effect on delta N statistics. No source was changed in this round.
+
+Pending for whoever reads q0156: `k2b_card.py '$NRPIC_RUN_DIR' --card <card run> --proc
+scratch/core/core-20261202-092323-2023478 scratch/core/core-20261202-090410-9302835
+scratch/core/core-20261202-093249-a65b0c2`; judge K1 to K5 as written in entries 16 and 22;
+a failed clause: HELD FOR RULING in the release file's first line.
+
+Disk of this round (nothing deleted): run directories under `scratch/core/` about 11.6 GB
+(core-20261202-092303-b6d2e0d regression 7.5 GB; -090410-9302835 R64N/R64C 1.1 GB;
+-092323-2023478 pairs and realisations 0.89 GB; -093249-a65b0c2 C64u/C64d 0.71 GB;
+-093414-734bd7a 0.58 GB; -090655-8f44089 0.33 GB; -092300-06ccb87 0.14 GB; -093747-2deba0b
+0.11 GB; -091208-e4c60a3 (failed) 0.06 GB; analyses about 0.2 GB); executables 0.38 GB; build
+trees `.work/build_cpu_k2b` 1.1 GB and `.work/build_gpu_k2b` 0.28 GB (not in git). The card
+entry will write about 0.45 GB.
