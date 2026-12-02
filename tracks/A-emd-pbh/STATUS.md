@@ -19,8 +19,8 @@ last-result: batch 62 (02:53-~03:45 PST):
              - P2p expectation revised BEFORE it runs: (ii') expected to fail, tau in [56, 63].
              - Spread test of core's option (0072 item 7) written with predictions: P0S/P0C first (~1.0 card-hours,
                priority 2), then P2pS, then RR1 + option for (d); nothing entered.
-cards:       q0139 RR2 running (A-20261202-062750-f188241, segment 2 of 4, t = 297 at 03:04; 412 searches, none
-             accepted, all reason 4). q0140 DL submitted, job 6072 pending. q0144 P2p waiting (priority 2).
+cards:       q0139 RR2 (A-20261202-062750-f188241): t = 343.9 after segment 2; segment 3 job 6075 pending; no
+             search accepted, all reason 4. q0140 DL submitted, job 6072 pending. q0144 P2p waiting (priority 2).
 processors:  NP64 (A-20261202-110312-33d57a0, P2p's Newtonian twin) see HANDOFF for its state at the end. Closed this
              session: NP, NM, N64 and four reader runs.
 next:        1. P2p (q0144) when it runs, against (ii') and the 03:02 expectation; NP64 against its prediction; then

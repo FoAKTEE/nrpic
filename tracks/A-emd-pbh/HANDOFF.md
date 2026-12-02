@@ -30,7 +30,7 @@ NM, J reader, N64, the revised P2p expectation, N64/NP64 predictions, the spread
 
 | queue | label | run id | what | predictions | reader |
 |---|---|---|---|---|---|
-| q0139 | a-rr2-s1lq-4seg | A-20261202-062750-f188241 | RR2 = S1L-q to t = 360, running segment 2 of 4 (job 6066), t = 297 at 03:04 | periodic_threshold 2026-12-01 04:35 RR2 (crossing (340, 345], or 350 at the latest; no found row) | a2_invariant.py as RR3 (A-20261201-175652-9864136); horizon_status_0.txt (412 searches to 297, all reason 4) |
+| q0139 | a-rr2-s1lq-4seg | A-20261202-062750-f188241 | RR2 = S1L-q to t = 360; segment 2 ended at t = 343.9 (03:18), segment 3 queued as job 6075 (pending at 03:24); snapshots to t = 340 | periodic_threshold 2026-12-01 04:35 RR2 (crossing (340, 345], or 350 at the latest; no found row) | a2_invariant.py as RR3 (A-20261201-175652-9864136); horizon_status_0.txt (none accepted to t = 343.5, all reason 4) |
 | q0140 | a-dl-faces64-3seg | A-20261202-102910-0e8d04c | DL: ball d0.42, mesh B, faces at 64, to 51, 3 segments; job 6072 PENDING | threshold_ball entry 23 DL1-DL3 | rt2a_judge.py (adapt the member list) |
 | q0144 | a-p2p-sph2x | registered at dispatch | P2p: P0's peak at 2x2x2 particles per root cell (data A-20261201-172832-0d02a5e/P2p_mu0.3), 64^3 mesh, peak_leak.athinput, v0.10, finder off, to t = 105, 3 segments; WAITING | 2026-12-01 10:06 (ii'), 21:46 cap clause, 2026-12-02 03:02 expectation | a2_invariant.py --n 128; shell passages as in derivation_check/scripts/p0l_check.py; compare with A-20261201-180611-3441b3f |
 Close each finished run with `harness/bin/nrpic-run finish <run_id>`. A chain cut between segments is "incomplete":
