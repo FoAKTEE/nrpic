@@ -38,8 +38,7 @@ import figlib as fl  # noqa: E402
 from nrpic import figstyle as fs  # noqa: E402
 
 TLIM = 10.437508874065651
-NDUMP = 5
-TABLE_DUMPS = (4,)                   # the G3 reading time N_f = N* + 10 (tlim)
+DUMPS = "0,1,2,3,4"                  # P32: t = k tlim / 4; the last one is the G3 reading time N_f = N* + 10 (tlim)
 LEAD = "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261125-161456-8d3f43c/zeta_tests.json"
 DECK = os.path.join(TRK, "g2prod", "inputs", "usr_prod.athinput")
 
@@ -64,6 +63,7 @@ def slope(e, o):
 
 
 def read_member(run, k, cfg):
+    table_dumps = (max(cfg["dumps"]),)     # the G3 table at the reading time only
     path = os.path.join(run, f"usr.sf.{k:05d}.dump")
     R, h, N = RS.r_nr(path, 1)
     _, f = fl.ll.read_dump(path, ["phi", "Pi", "chi", "K"])
@@ -79,7 +79,7 @@ def read_member(run, k, cfg):
     sig_lin, _ = RS.sigma_lin_of(path[:-len(".dump")] + ".modes", N)
     rec = dict(t=float(h["time"]), N=int(N), R=R.ravel().copy(), zf=zf, phi=phi.copy(), chi=f["chi"].ravel().copy(),
                v_min=float(vv.min()), sigma_lin=sig_lin, table_dev=float("nan"), table_corr=float("nan"))
-    if k in TABLE_DUMPS:          # the G3 table (validated at N_f only; smoke test: it fails at N* + 2.5, JOURNAL entry 2)
+    if k in table_dumps:          # the G3 table (validated at N_f only; smoke test: it fails at N* + 2.5, JOURNAL entry 2)
         dnt, tinfo = ZT.table_map(ns["map_rk4"], phi, vv)
         z = lnchi.ravel() + dnt
         rec.update(z=z - z.mean(), table_dev=float(np.max(np.abs(dnt - full))), table_corr=tinfo["corr"])
@@ -99,9 +99,9 @@ def seed_job(job):
         h = RP.health(d)
         log = open(os.path.join(d, "athena.log")).read()
         out["members"][nm] = dict(health=h, option_line=("noise_kick_consistent" in log))
-    for k in range(NDUMP):
+    for k in cfg["dumps"]:
         M = {key: read_member(os.path.join(run, nm), k, cfg) for key, nm in names.items()}
-        rec = dict(k=k, t=M[("o", "p")]["t"], sigma_lin=M[("o", "p")]["sigma_lin"], reading="table" if k in TABLE_DUMPS else "full",
+        rec = dict(k=k, t=M[("o", "p")]["t"], sigma_lin=M[("o", "p")]["sigma_lin"], reading="table" if k == max(cfg["dumps"]) else "full",
                    table_dev_max=max(m["table_dev"] for m in M.values()),
                    v_min=min(m["v_min"] for m in M.values()), per_option={})
         P = {}
@@ -148,7 +148,7 @@ def seed_job(job):
         diff["z"]["dtail_counts"] = dt
         diff["z"]["dtail_max_abs"] = int(max(max(abs(a), abs(b)) for a, b in dt.values()))
         rec["diff"] = diff
-        if k == NDUMP - 1:                                    # cell scatter for the figure (one seed suffices)
+        if k == max(cfg["dumps"]):                            # cell scatter for the figure (one seed suffices)
             Of = P[("f", "z")][0]
             dE = P[("o", "z")][1] - P[("f", "z")][1]
             sel = np.random.default_rng(i).choice(Of.size, 4000, replace=False)
@@ -172,9 +172,9 @@ def agg(vals):
 
 def summary(seeds):
     S = dict(n_seeds=len(seeds), seeds=[s["seed"] for s in seeds], dumps=[])
-    for k in range(NDUMP):
-        rows = [s["dumps"][k] for s in seeds]
-        D = dict(k=k, t=rows[0]["t"], sigma_lin=agg([r["sigma_lin"] for r in rows]),
+    for idx in range(len(seeds[0]["dumps"])):
+        rows = [s["dumps"][idx] for s in seeds]
+        D = dict(k=rows[0]["k"], t=rows[0]["t"], sigma_lin=agg([r["sigma_lin"] for r in rows]),
                  table_dev_max=max(r["table_dev_max"] for r in rows), reading=rows[0]["reading"])
         D["d_zf_da"] = agg([r["diff"]["zf"]["da"] for r in rows])
         D["d_zf_dskew"] = agg([r["diff"]["zf"]["dskew"] for r in rows])
@@ -205,13 +205,15 @@ def figure(S, out, seeds, cells_dir=None):
     # (a) |Delta a| against the reading time: zeta (full map, conserved once the modes are frozen) and the state R
     for key, lab, c, mk in (("d_zf_da", r"$\Delta a_\zeta$ (full map)", fs.SERIES[0], "o"),
                             ("d_R_da", r"$\Delta a_{\mathcal{R}}$", fs.SERIES[1], "s")):
-        j0 = 1 if key == "d_R_da" else 2          # zeta: the delta-N map is not valid at N* + 2.5 (JOURNAL entry 3)
-        for j, D in enumerate(S["dumps"][j0:], start=j0):
+        tmin = 0.5 if key == "d_R_da" else 4.0    # zeta: the delta-N map is not valid at N* + 2.5 (JOURNAL entry 3)
+        sel = [j for j, D in enumerate(S["dumps"]) if D["t"] > tmin]
+        for j in sel:
+            D = S["dumps"][j]
             v = np.array(D[key]["values"])
             ax[0].plot(np.full(v.size, t[j]) + (0.12 if key == "d_R_da" else -0.12), np.abs(v), mk, ms=2.5, color=c,
                        alpha=0.35, mfc=c if np.mean(v) > 0 else "none")
-        m = np.array([D[key]["mean"] for D in S["dumps"][j0:]])
-        ax[0].plot(t[j0:], np.abs(m), "-", color=c, lw=1.2, label=lab + " (filled: $>0$)")
+        m = np.array([S["dumps"][j][key]["mean"] for j in sel])
+        ax[0].plot(t[sel], np.abs(m), "-", color=c, lw=1.2, label=lab + " (filled: $>0$)")
     ax[0].set_yscale("log")
     ax[0].set_xlabel(r"reading time $t \simeq N - N_*$")
     ax[0].set_ylabel(r"$|$on $-$ off$|$ of the local coefficient")
@@ -254,6 +256,7 @@ def main():
     ap.add_argument("--seeds", default="0-7")
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--lead-json", default=LEAD)
+    ap.add_argument("--dumps", default=DUMPS, help="dump indices to read (comma list); the G3 table map at the largest")
     ap.add_argument("--figure-only", default=None, help="redraw the figure from <dir>/dn_pairs.json and its cells files")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -267,7 +270,7 @@ def main():
     for key in deck:
         assert deck[key] == L["deck"][key], key
     cfg = dict(src=os.path.join(TRK, "zeta", "zeta_reader.py"), lam=deck["lam"], vev=deck["vev"], phi_e=L["phi_e"],
-               out=a.out)
+               out=a.out, dumps=[int(x) for x in a.dumps.split(",")])
     jobs = [(i, a.run, cfg) for i in range(lo, hi + 1)]
     with Pool(a.procs) as pool:
         seeds = pool.map(seed_job, jobs)
