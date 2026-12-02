@@ -2136,7 +2136,7 @@ chains (run ids of 2099; nothing in Slurm, no real run touched) and runs both wr
   that drops a retention given, or adds one where none was given (the wrapper then either keeps every
   file of a thinned chain or thins a chain that was to keep all).
 
-## 2026-12-02T09:31Z  batch 60: outcome WD; predictions OF56B and AD56B before the offline readings of q0132
+## 2026-12-02T09:25Z  batch 60: outcome WD; predictions OF56B and AD56B before the offline readings of q0132
 
 - WD HOLDS (run C-20261202-092457-ef73e7d, closed, 28 outputs): six of six. continue_chain.sh passes
   KEEP_RST=3 with the list from config.sh, KEEP_RST=4 "0,5" from the manifest when config.sh has
