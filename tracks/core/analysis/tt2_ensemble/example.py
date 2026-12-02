@@ -16,8 +16,10 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for root in (os.path.join(HERE, "..", "..", "..", ".."), "/data/haiyangw/nrpic"):
-    if os.path.isdir(os.path.join(root, "python", "nrpic")) and "nrpic" not in sys.modules:
+    # the repository this file lies in; a copy outside one needs PYTHONPATH (or main)
+    if os.path.exists(os.path.join(root, "python", "nrpic", "sf_tt2_mean.py")):
         sys.path.insert(0, os.path.join(os.path.abspath(root), "python"))
+        break
 from nrpic import sf_tt2_mean as tm       # noqa: E402
 
 
