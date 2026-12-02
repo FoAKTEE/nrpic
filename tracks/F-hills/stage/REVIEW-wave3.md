@@ -508,3 +508,22 @@ No helper package finished since batch 42. Checked from the artefacts, not from 
   0.34 deg at 20 M; the passage's phase difference grows only after 40 M.
 - NOT DONE: the finder grid at 200 M (two attempts failed: an outside SIGTERM on a loaded machine,
   then a stop at the session's end); the 110-M results stand (G46-1 met, figure read).
+
+## Batch 56 (2026-12-01, lead): no helper package; q0129 read while it runs; phase plan; disk
+
+No helper session finished since batch 46. What the lead checked from artefacts, with registered
+readers written before their outputs were seen (predictions P56, P56-4, D56 in JOURNAL batch 56):
+- CONFIRMED (F-20261202-053757-ad526bd, fig_b56_pair_alone.png read): the q0129 outputs to 105.18 M
+  join R12 without a gap (R12 to 21.06 M, B12 from its restart 6); 2525 member searches each, none
+  failed; the pair alone at m/12 departs from m/16 by -56 deg at 100 M. The b46 pair-phase numbers
+  of the passage (+0.28, +1.35, -4.9 deg at 20, 40, 60 M) are reproduced by this second reader to
+  0.01 deg. The figure's top panel shows the passage's post-merger phase (meaningless after the
+  members merge at 137.75 M); it is not used.
+- CONFIRMED: q0129's chain record (chain/events.log; sacct of jobs 5998-6043: eight COMPLETED
+  segments, 6.68 card-hours, 10.5-10.7 M per segment); job 6050 pending at 21:30 PST.
+- WRONG (own prediction): P56-1, P56-2, P56-4 refuted; D56-3 refuted in its first clause.
+- NOT CONFIRMED: P46-1 and P46-2's 130-M clause wait for the chain's end.
+- The EIH pair-alone reference (F-20261202-054247-1cf066a, figure read) uses the deck's numbers as
+  given (no map from puncture to harmonic coordinates); its spread over readings is the result, not
+  an error of the script: `eih.velocities_from_momenta` was checked on the deck's state by a smoke
+  call before the run (velocities 0.120-0.250, ordered as the momenta).

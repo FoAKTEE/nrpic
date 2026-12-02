@@ -12,7 +12,7 @@ in VERIFY_RESULTS.md (`nrpic-stage verify`), not here.
   - evidence: 
 - [ ] **C2** Three-way convergence in particle number, mesh spacing, and gauge or boundary
   - status: OPEN
-  - evidence: mesh: two members of P1b (m/12 C + C2, m/16 A + A2) to 200 M give DIFFERENT fates (F-20261201-124822-9949682; decision 0054 item 1(a): difference reported, no order); is m/12 admissible: q0129 (P46). Pair phase (F-20261201-130203-a828483): the meshes agree to 1 deg until 40 M, then diverge through the pair's pericentre. Gauge: held (PLAN 6). Particle number: no particles in the vacuum passage (NA there; clump items 4.4-4.5 not started).
+  - evidence: mesh: two members of P1b (m/12 C + C2, m/16 A + A2) to 200 M give DIFFERENT fates (F-20261201-124822-9949682; decision 0054 item 1(a): difference reported, no order); is m/12 admissible: q0129 (P46). Pair phase (F-20261201-130203-a828483): the meshes agree to 1 deg until 40 M, then diverge through the pair's pericentre. Gauge: held (PLAN 6). Particle number: no particles in the vacuum passage (NA there; clump items 4.4-4.5 not started). | batch 56: the pair alone at m/12 departs from m/16 by 74-79 per cent of the passage's split at 80-105 M (F-20261202-053757-ad526bd, q0129 read to 105 M): m/12 NOT admissible for the pair past about 50 M (0059 item 3(c)); 1PN cannot decide the meshes (F-20261202-054247-1cf066a); next: m/24 pair alone (stage/G2/PHASE_PLAN.md option (d))
 - [ ] **C3** Constraints behave
   - status: OPEN
   - evidence: volume rms of H on the 0.5-M schedule: m/16 at most 6.2e-5, m/12 at most 1.445e-4 (134.5 M), one off-schedule row of m/12 at 1.0e-2 (123.281 M, not explained; asked of core) (F-20261201-124822-9949682, fig_b46_two_res.png panel 4)

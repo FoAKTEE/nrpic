@@ -110,3 +110,50 @@ What G2 still lacks, item by item (card-hours [JUDGEMENT] from the costs of C, C
    report), the full checksum pass.
 Sum of card items 2-5: 23-41 card-hours against the 25 left; with the D >= 2 passage (about 54) it
 does not fit without a new allotment.
+
+## 7. State after batch 56 (2026-12-01, lead), written after the readings it reports
+
+Ruling 0059 item 3: (a) the fate at D = 1.23 is verified on neither mesh; (b) the passage item is
+judged on what the meshes agree on, with the time up to which that holds; (c) if the pair alone at
+m/12 departs from m/16 by the passage's phase, m/12 is not admissible; (e) the phase plan first.
+
+- 4.1b judged in part (q0129 read to 105.18 M while it runs, F-20261202-053757-ad526bd): the pair
+  alone at m/12 departs from m/16 by -56 deg at 100 M, 74-79 per cent of the passage's split, from
+  the same time. m/12 is NOT admissible for the pair beyond about 50 M; no further member on m/12.
+  P46-1 (no common surface to 140 M) and P46-2's 130-M clause are judged when the chain ends.
+- A 1PN reference cannot decide which mesh holds the pair (F-20261202-054247-1cf066a, P56-4
+  refuted). Whether m/16 is admissible is unknown.
+- What the two meshes agree on (0059 item 3(b)), the passage: pair phase within 1.4 deg and
+  separation within 0.08 M to 40 M, within 5 deg and 0.45 M to 60 M (b46 and b56 readers);
+  the members' early area masses within 5e-5, the heavy hole's within 3e-6 (b46). After 60 M the
+  m/12 member is outside its admissible range, so the passage item has one admissible member past
+  60 M.
+- PHASE_PLAN.md written (0059 item 3(e)); the order chosen there: (c) on processors, (d) the pair
+  alone at m/24 to 80 M (13-18 card-hours) as the first card entry, no passage before (d)'s outcome.
+- 4.3 gauge leg: withdrawn on m/12 (0059 item 3(c)); on m/16 it costs 19 (to 110 M) to 26 (to
+  150 M) card-hours [JUDGEMENT: 0.171 per M, A + A2], which does not fit beside (d).
+
+What G2 still lacks, item by item (CHECKLIST ids; card-hours [JUDGEMENT] from section 2 of
+PHASE_PLAN.md; about 22 card-hours left after q0129 ends):
+1. C2 mesh leg: an admissible second mesh for the pair. Option (d), m/24 pair alone to 80 M:
+   13-18 card-hours, deck and processor smoke test first. Then, for the passage itself, a second
+   admissible mesh (m/24 passage, 25-33 card-hours per 100 M, may not fit one card): beyond the
+   allotment; the orchestrator is asked before.
+2. C2 gauge leg: none admissible yet (m/12 withdrawn; m/16 19-26 card-hours): beyond the allotment
+   beside item 1. Asked of the orchestrator whether a gauge leg of the pair alone (cheaper: 0.109
+   per M at m/16) can stand for it.
+3. C2 particle-number leg and C4 (first kinetic run), C8 (clump alone): the clump alone, design
+   draft `clump_alone/DESIGN.md`; a deck, a processor smoke test, then 2-4 card-hours on
+   core-v0.11.
+4. C9 (first clump passage, decision 0013): 2-9 card-hours after item 3.
+5. C7 as amended: "returns to the references and converges with resolution" at one pericentre on
+   two meshes: FAIL as it stands (fates differ; m/12 not admissible); judged again after item 1.
+6. Finder: the 200-M cases of G46-2 (A2 remnant, C2 merged pair) on finer grid 32/16: processors,
+   about 85 GB resident per case on a quiet machine; 0 card-hours.
+7. Option (c) of PHASE_PLAN (state-continued Newtonian and EIH fates for A + A2 and C + C2):
+   processors, 0 card-hours, prediction first.
+8. Package items without cards: C10 verification-ladder schematic, C11-C13 figures in the note, note
+   v3 (C17), a fresh verifier (C18), EVIDENCE.md, OPEN.md, STAGE_REPORT.md (nrpic-stage report), the
+   full checksum pass (C6).
+Sum of the card items 1, 3, 4 within the allotment: 17-31 against about 22; the passage's second
+mesh and the gauge leg do not fit without a new allotment.
