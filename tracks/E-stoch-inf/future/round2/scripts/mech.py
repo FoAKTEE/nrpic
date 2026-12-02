@@ -113,7 +113,7 @@ def main(rundir, out):
             t = d["USR128S"]["time"]
             assert max(abs(x["time"] - t) for x in d.values()) < 1e-9
             M = {m: mvec(d[m]) for m in d}
-            Mmag = d["USR128T"]["f"]["Mmag"]
+            Mmag = d["USR128T"]["f"].get("Mmag")  # absent in the 128^3 decks (dump_magnitudes = false)
             dM1, dMm, dMh = M["USR128T"] - M["USR128S"], M["USR128Tm"] - M["USR128S"], M["USR128Tq"] - M["USR128S"]
             even = (dM1 + dMm) / 2
             odd = (dM1 - dMm) / 2
@@ -126,7 +126,7 @@ def main(rundir, out):
             row = dict(t=t, rms_MS=rmsv(M["USR128S"]), rms_dM1=rmsv(dM1), rms_dMm=rmsv(dMm), rms_dMh=rmsv(dMh),
                        rms_even=rmsv(even), rms_odd=rmsv(odd), rms_MTO=rmsv(M["USR128TO"]),
                        half_over_one=rmsv(dMh) / max(rmsv(dM1), 1e-300),
-                       even_half_pred=rmsv(even / 4 + odd / 2), mean_Mmag=float(np.mean(Mmag)), qhA_TO=qhA,
+                       even_half_pred=rmsv(even / 4 + odd / 2), mean_Mmag=(float(np.mean(Mmag)) if Mmag is not None else None), qhA_TO=qhA,
                        corr_even_TO=float(np.sum(even * M["USR128TO"]) / np.sqrt(np.sum(even ** 2) * np.sum(M["USR128TO"] ** 2))))
             if "U32TL" in M:
                 row["rms_dML"] = rmsv(M["U32TL"] - M["USR128S"])
