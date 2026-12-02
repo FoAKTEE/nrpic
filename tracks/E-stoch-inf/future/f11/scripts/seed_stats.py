@@ -9,7 +9,8 @@ lin) over the seeds:
   - the raw one-box moments (std, skewness, excess kurtosis of dN), mean and sd over boxes;
   - the control-variate statistics: skew(variant) - skew(W R) and exkurt(variant) - exkurt(W R),
     with W R the first-order field of the same draws (what a lattice box gives at first order:
-    the linear member P32L, JOURNAL entry 3), and var(variant)/var(W R);
+    the linear member P32L, JOURNAL entry 3), and var(variant)/var(W R); also skew(variant) -
+    skew(lin), with the box's own linearised Langevin field (cv_lin; JOURNAL entry 12);
   - against R2 (langevin_r2.py: the same equations with independent paths of the box's band) the
     mean over boxes of the control-variate skewness, which is an estimate of R2's ensemble skewness
     if the box average of the nonlinear part equals the ensemble's.
@@ -69,6 +70,7 @@ for sig, lst in sorted(boxes.items()):
                           exkurt=ms([x["exkurt"] for x in m]),
                           cv_skew=ms([x["skew"] - w["skew"] for x, w in zip(m, wr)]),
                           cv_exkurt=ms([x["exkurt"] - w["exkurt"] for x, w in zip(m, wr)]),
+                          cv_lin_skew=ms([x["skew"] - r["slices"][s]["lin"]["D"]["skew"] for x, r in zip(m, lst)]),
                           var_ratio=ms([(x["std"] / w["std"]) ** 2 for x, w in zip(m, wr)]))
             key = f"sigma{sig}_{a.band}"
             nb = str(int(s) + 2)
@@ -90,6 +92,7 @@ for sig, out in res["sigma"].items():
             x = row[v]
             e = x.get("r2_ensemble", {}).get("skew", float("nan"))
             line.append(f"{v}: skew {x['skew']['mean']:.3f}+-{x['skew']['sd']:.3f} cv {x['cv_skew']['mean']:.3f}+-{x['cv_skew']['sd']:.3f}"
+                        f" cv_lin {x['cv_lin_skew']['mean']:.3f}+-{x['cv_lin_skew']['sd']:.3f}"
                         f" (se {x['cv_skew']['se']:.3f}; R2 {e:.3f}) var/WR {x['var_ratio']['mean']:.3f}+-{x['var_ratio']['sd']:.3f}")
         line.append(f"a3-a3tau {row['a3-a3tau_skew']['mean']:.3f}+-{row['a3-a3tau_skew']['sd']:.3f}")
         print(" | ".join(line))

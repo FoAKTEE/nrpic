@@ -386,3 +386,26 @@ completed because `run_list.sh` returns 0 whatever its members do; the member's 
 in the README). Fix: `make_deck.py` also writes `inputs/pa_s01_l2.athinput` (pa_s01 with `noise_level = 2` and
 `noise_mode_eq = mesh` in the deck; the other inputs are written again unchanged); `one_P32N.list` uses it.
 Predictions of entry 11 unchanged.
+
+Outcome of entry 10 (run E-20261202-095654-b761307, `seed_stats.json`; 40 boxes per window, no dead cell):
+- Control-variate mean against R2 HELD in every row. sigma = 0.1: a3 0.438 +- 0.007, 0.207 +- 0.002, 0.097 +-
+  0.001 against R2 0.444, 0.209, 0.097 (N_b = 4, 5, 6); m1 0.264, 0.044, -0.065 against 0.278, 0.050, -0.063.
+  sigma = 1: a3 0.572 +- 0.009, 0.239 +- 0.003, 0.106 +- 0.002 against 0.616, 0.273, 0.137, inside the bound (3 se +
+  0.03) by 0.013, 0.005, 0.005 only: a systematic offset of -0.03 to -0.04 at sigma = 1 that sigma = 0.1 does not
+  show; m1 likewise (-0.026, -0.028, -0.026).
+- Floors HELD: raw one-box sd of skew(a3) 0.146, 0.114, 0.113 (sigma = 0.1) and 0.149, 0.111, 0.111 (sigma = 1) at
+  N_b = 4, 5, 6; control-variate sd 0.041, 0.014, 0.006 and 0.060, 0.018, 0.010: 3.5 to 19 times smaller.
+- Same-box a3 - a3tau HELD: 0.058 +- 0.005 (sigma = 0.1, N_b = 6); 0.053, 0.063 at N_b = 4, 5.
+- var(a3)/var(W R) HELD: 1.453 +- 0.008 (sigma = 1, N_b = 6), 1.008 +- 0.002 (sigma = 0.1).
+Figure `fig_seed_stats.png` looked at.
+
+## Entry 12 (2026-12-02 03:20 PST): the sigma = 1 offset of the control variate, prediction
+
+Reading (not yet a cause): at sigma = 1 R3's own first-order field is `lin` = W R + D_k (variance 1.45 times W R's,
+the excess concentrated in the first modes), so subtracting skew(W R) removes a different realisation skewness than
+the one R3 carries; at sigma = 0.1 lin = W R to 0.3 per cent and no offset appears. For the lattice, whose
+first-order field is W R itself (P32L), skew(W R) is the right control variate; for R3 it is skew(lin).
+`seed_stats.py` now also reports skew(variant) - skew(lin) (`cv_lin`); rerun on the same 40 boxes (registered).
+Prediction: with `cv_lin` the sigma = 1 means move to within 3 se + 0.01 of R2 (a3: 0.616, 0.273, 0.137) at
+N_b = 4, 5, 6; at sigma = 0.1 `cv_lin` and `cv` differ by less than 0.005. Refuted: an offset above that bound
+remains (then the cause is elsewhere, e.g. the box-mean subtraction or R2's own sampling of the band).
