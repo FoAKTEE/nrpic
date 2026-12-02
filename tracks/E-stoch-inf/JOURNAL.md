@@ -947,3 +947,33 @@ lines); f7 and dn_pairs running. PLAN.md section 8 (amendments accepted/rejected
 (5) Outbox core, kb, orch; inbox 1-16 acknowledged. No stage package changed (G0-G3 and G2T signed; G4 not started).
 Failed predictions this session: F1-a1 in USR (round1 entry 1 (c)); F3-c at N = 6 (round1 entry 1). Failed run: the
 first F1 read (reader defect). Card-hours: 0.29 (q0147, q0148). Processor: four registered runs, at most 4 cores.
+
+## 2026-12-02 (batch 66, lead of E alone, decision 0076 item 5): four cards, five helpers, the record, the SIGW scope
+
+Start 17:21 UTC: main merged (0074-0076, batch 66 spec); worktree clean; repro/seeds helper running beside (left alone).
+(1) Queue first: the 256^3 SIGN PAIR (0074 item 5(b), 4(c)): deck usr256_pair.athinput with Axx..Azz in dump_vars,
+prediction round1 entry 6 committed, smoke E-20261202-172426-d99d4e8 held, entered q0169 and q0170 (priority 2, 1.0
+card-h each, 21.5 GB). No other entry: E-fs128-r2 waits for a slice fix (asked of core); the 128-cell on/off set for
+q0156; F4 and table decks for the repair release.
+(2) Cards closed (nrpic-run finish) and read: q0150 (round2 entry 5; mech.py first read FAILED on a reader defect,
+E-20261202-173050-1357b6d, kept; rerun E-20261202-173212-4c7b890): P1, P2 hold; A10(a)-(c) hold to t = 5.2 and FAIL at
+t = 7.8, 10.4 (dM 2e-14-7e-14 absolute; not named); P6 fails at the end; P7 not read. q0151 (fs_read.py,
+E-20261202-173412-f536a79): Q1, Q2, Q3b hold; Q3a FAILED (45 per cent box-level, the shells above |n| = 32); Q4's 1e6
+clause FAILED (780); Q5 holds at A = 1 and FAILS at A = 1000 (0.571); Q6 holds for F6 (-0.032) but F6A1000 violates H at
+19-36 per cent, so nothing physical is claimed; equal width: our A = 1000 is FS A = 435-847. q0152 + q0153 (mesh_read.py,
+E-20261202-173732-bd01ef2): P24-1, P24-2 hold; p = 5.54 on seeds 0-1; the 128 -> 160 change -5.45e-4 is seed-independent
+(36 per cent of the 128-pair excess); (V) stays failed as written. Figures fig_mech, fig_fs_read, fig_mesh_read looked at.
+(3) Review part U: f7, dn_pairs, tt2/check, f1_kernel, family_check confirmed, one number each recomputed by my own
+lines (E-20261202-173722-bc6682d; my own Kohri-Terada quadrature gives Q(1) = 0.8222435622); kb b63/b65 used. The record
+of 0065 item 3, the bracket sentence and the amended f1_kernel sentence are in part U; PLAN section 9 dated.
+(4) future/plan/sigw/SPEC.md: 2604.03628 read at its lines; its box and resolution are not in the source (deferred to
+2506.11797, not in the corpus); targets, needs, cost, what cannot be matched, the reference spec for core (R1-R5), the
+box on the peak (against for paper B's model, for at Case I P = 1e-3). Nothing entered; ruling asked.
+(5) F4 box-R retest on core_defects (prediction f4 entry 14, run E-20261202-173834-d890fdc, one core, ~26 min).
+(6) Note R25 (entry 43 predictions, entry 44 outcome): Beyond the two papers per 0074-0076, six ledger rows, 44 pages,
+0 undefined, 4.89 MB; pages 20-21 read. stage/G4/PLAN.md written (not started). DISK.md updated (E-20261202-174514-3078b13).
+(7) Outbox core (slice energy, SIGW reference spec, q0150 late dumps), orch (state, ruling on SPEC), kb (fetch
+2506.11797); inbox 1-8 acknowledged.
+Failed predictions this session: A10(a)-(c) at the last two dumps and P6 at the end (q0150); Q3a, Q4 (1e6 clause), Q5 at
+A = 1000 (q0151); P24-2's point band missed by 1 per cent (held as written). Failed run: the first q0150 read (reader).
+Card-hours: 1.77 (q0150 0.19, q0151 0.37, q0152 0.51, q0153 0.70). Processor: eleven registered runs, at most 4 cores.

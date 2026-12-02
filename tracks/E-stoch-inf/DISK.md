@@ -62,3 +62,12 @@ None queued by this session. The waiting entries are unchanged: q0147, q0148, q0
 
 q0150 E-t128-mech about 10 GB; future/round2 processor runs under 1 GB. Round 1 (q0146-q0149) about 59 GB as
 recorded in future/round1/README.md; q0149 was not changed.
+
+**Update of batch 66** (2026-12-02 17:45 UTC, registered reading E-20261202-174514-3078b13: `ionice -c3 nice du` of the
+175 run directories made after the batch-52 list, 137.7 GB in all; /data 4.9 TB free, 96 per cent). Largest: the
+paired mesh set q0154 (E-20261202-145133-438f4f2, 21.3 GB, still writing at the reading) and q0153
+(E-20261202-133728-43736bf, 21.3 GB), q0148 (19.3 GB), q0152 (18.8 GB), q0151 (13.5 GB), q0150 (13.5 GB), q0147 (10.8
+GB). Queued: q0169/q0170 (21.5 GB). No chain of this owner exists, so no restart-file thinning applies; the card runs
+above write one restart file at the end (output1 dt = 100) or none. Candidates (class B, read and recorded, after G4
+decides): q0147, q0148 (round1 entry 4), q0150, q0151 (round2 entry 5) dumps, 57.1 GB; the mesh set stays until q0154
+is read (G3 variance steps). **Nothing deleted.**

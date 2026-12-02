@@ -838,7 +838,7 @@ ledger stop or an undefined reference.
 
 ## entry 44 (2026-12-02 17:47 UTC, lead of E, batch 66): outcome of R25 (E-20261202-174330-e583209, compile E-20261202-174558-701fd79)
 
-Entry 43's predictions hold: run_all completed (exit 0); ledger 238 rows in 15 tables (233 + 6 new - 1? no: 233 lines
-of ledger.csv in R24 counted the header; the six new rows are present, every quoted line found); compile 0 undefined
+Entry 43's predictions hold: run_all completed (exit 0); ledger 238 rows in 15 tables (the six new rows present,
+every quoted line found; no stop); compile 0 undefined
 references, 44 pages; 5.46 MB before ghostscript, 4.89 MB after (committed). Pages 20 and 21 (the changed section)
 read at 75 dpi: the four new paragraphs (c)-(g) are in place, numbers as in review part U.
