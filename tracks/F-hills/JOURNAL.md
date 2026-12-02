@@ -2213,3 +2213,8 @@ cells, the domain, the levels and puncture_radius.
   m/20. Refuted if m/20 fits.
 - (P60-0e3) m/24 with puncture_radius 1.2 m fits (finest level holds (1.2/1.8)^3 of the volume).
   Refuted if not. Such a member changes the refined regions and is not a pure resolution step.
+
+First pass of b60_mesh_variants (F-20261202-092533-5bb61aa) read; before the second pass (the same
+script with three variants of 32^3 MeshBlocks added, memory per slot taken as (40/24)^3 = 4.63
+slots of 16^3, a JUDGEMENT): (P60-0e4) m/24 with 32^3 blocks and radius 1.8 m does not fit either
+(the coarser blocks enlarge every refined region); refuted if it fits with the margin.
