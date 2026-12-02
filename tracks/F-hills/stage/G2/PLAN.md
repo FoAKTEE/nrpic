@@ -198,3 +198,42 @@ What G2 still lacks, item by item (CHECKLIST ids; card-hours [JUDGEMENT]; about 
 7. Package items without cards: C10, C11-C13, note v3 (C17), a fresh verifier (C18), EVIDENCE.md,
    OPEN.md, STAGE_REPORT.md, the full checksum pass (C6).
 Sum of card items 1 (option a), 3, 4: 13-22 against about 22; with (a) continued to 80 M, 23-34.
+
+## 9. State after batch 64 (2026-12-02 14:20 UTC, lead), written after the reading it reports
+
+- 4.1b (q0129, the pair alone at m/12 to 140 M) ENDED and read (F-20261202-141448-22e24f6,
+  fig_b64_pair_close.png): over the common 140 M the m/12 pair departs from m/16 by 95.6 deg in phase
+  and 3.4 M in separation; the P61-1 bound (5 deg, 0.15 M) is crossed in separation at 42.1 M and in
+  phase at 58.7 M; the m/12 orbit does not close (e_x 0.109 before its pericentre, at least 0.359
+  after; separation 8.29 M at 140 M and rising) while m/16 closes its orbit (e_x 0.219 on both
+  halves, back to 4.87 M at 140 M). No common surface. 9.53 card-hours in 12 segments. This settles
+  that m/12 is not a second mesh for the pair (batch 56 said so to 105 M) and adds nothing about
+  m/16's own error.
+- The test of decision 0072 item 5 is now fully entered: q0162 (bin_m24r12, cap 8) and q0166
+  (bin_m16r12, cap 4), both priority 2, retention 3 + hills.00000.rst, both waiting.
+
+What G2 still lacks, item by item (CHECKLIST ids; card-hours from P61-4 and PLAN section 4
+[JUDGEMENT]; the allotment: 60 card-hours to G2, used about 44 once q0129 is counted, about 16 left,
+12 of them held by the caps of q0162 and q0166, so about 4 free after them):
+1. C2 mesh leg and C7 (the passage item): the 1.2-m pair to 30 M, entered (expected 8.2-9.3
+   card-hours, capped 12). If P61-2 passes (|da| < 0.022 M at 30 M) with P61-1 and P61-3: the 80-M
+   member, about 10 card-hours, which the allotment does not hold after the pair (about 4 free):
+   it needs the orchestrator's allotment. If P61-2 fails: by decision 0072 item 5 the passage ends as
+   an item of this track's gates (C7 stays FAIL with the reason recorded) and the track proposes what
+   the allotment delivers.
+2. C2 gauge leg: not decided before item 1 is read (0069 item 4(b)); about 3 card-hours for one
+   member of the 1.2-m family to 30 M at m/16 with another lapse or shift parameter [JUDGEMENT].
+3. C2 particle-number leg, C4, C8 (clump alone, `clump_alone/DESIGN.md`): deck, processor smoke
+   test, 2-4 card-hours on the newest release; fits the about 4 free card-hours.
+4. C9 (first clump passage): 2-9 card-hours after item 3; beyond the free allotment unless item 1's
+   80-M member is not run.
+5. C3: met on the record as measured (volume rms of H to 200 M on both meshes); one off-schedule row
+   of m/12 (1.0e-2 at 123.281 M) still unexplained (asked of core in batch 46).
+6. Finder at 200 M on the finer grid (G46-2): processors only, about 85 GB resident per case.
+7. Package items without cards: C10 (ladder schematic), C11-C13 (convergence, constraint and mosaic
+   figures in the note), C17 note v3, C18 a fresh verifier, EVIDENCE.md, OPEN.md, STAGE_REPORT.md,
+   the full checksum pass (C6): 0 card-hours, about two sessions.
+Sum of card items after the entered pair: 2-4 (item 3) within the allotment; items 1 (80 M), 2 and 4
+together 15-22 beyond it. G2 cannot pass on the passage within the allotment unless P61-2 passes and
+the orchestrator adds about 10 card-hours; on the clump items alone (with the passage ended under
+0072 item 5) it needs items 3, 7 and a decision on what replaces C7.

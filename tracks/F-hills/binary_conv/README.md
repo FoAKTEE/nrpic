@@ -6,6 +6,17 @@ resolution does the binary survive the 100 M that the next passage (P1b) needs? 
 predictions and outcomes: `JOURNAL.md` (BC-0 design and cost, BC-1 prediction, BC-2
 references, later entries the card runs).
 
+## State (2026-12-02, lead batch 64)
+
+- q0129 (B12, F-20261201-132855-a0e2e04: the pair alone at m/12 continued from R12's 21.06 M to 140
+  M) ENDED (chain DONE at tlim, 12 segments, 9.53 card-hours) and is read by
+  `stage/review_wave3/b64_pair_close.py` (F-20261202-141448-22e24f6; first pass
+  F-20261202-141355-94d7541): against m/16 (R16n + B + B2) the pair phase differs by 95.6 deg and
+  the separation by 3.4 M at 140 M; the m/12 orbit does not close (separation 8.29 M at 140 M and
+  rising), m/16's does (e_x 0.219 both halves). m/12 is not a second mesh for the pair.
+- The 1.2-m members approved by decision 0072 item 5 are both entered: q0162 (bin_m24r12, cap 8) and
+  q0166 (bin_m16r12, cap 4), priority 2, `--keep-rst 3 --keep-rst-list hills.00000.rst`, waiting.
+
 ## State (2026-12-01, lead batch 46)
 
 - C2 (m/12 passage) reached 200 M (q0113, jobs 5811-5878, 8.10 card-hours; closed with
@@ -63,7 +74,7 @@ differs by 0.06-0.38 M (verifier run F-20261125-175931-32701e4). Figures (read):
 |---|---|
 | `inputs/bin_m8.athinput`, `bin_m12.athinput`, `bin_m16.athinput` | P1's `<problem>` without the heavy hole (same masses, positions, momenta, gauge); mesh R8 / R12 / R16n on +-128 (JOURNAL BC-0); tlim 100 |
 | `inputs/bin_m24.athinput` | batch 60: bin_m12 with 11 levels (members m/24), finder grid 17/16, tlim 80; NOT runnable on one card: 4248 MeshBlocks at t = 0 (`athena -m`, F-20261202-092437-2f2e1f5) against about 3000 slots; not entered |
-| `inputs/bin_m24r12.athinput`, `bin_m16r12.athinput` | batch 60: m/24 (3000 slots) and m/16 with puncture_radius 1.2 m, tlim 30; start trees 1966 and 1674 (F-20261202-093606-f5a1485); PROPOSED to orch (outbox b60-m24-does-not-fit), not entered |
+| `inputs/bin_m24r12.athinput`, `bin_m16r12.athinput` | batch 60: m/24 (3000 slots) and m/16 with puncture_radius 1.2 m, tlim 30; start trees 1966 and 1674 (F-20261202-093606-f5a1485); approved by decision 0072 item 5; entered as q0162 (bin_m24r12, batch 61) and q0166 (bin_m16r12, batch 64) |
 | `inputs/p1b_R16n.athinput`, `p1b_R12.athinput` | P1b candidates: P1's input with the members at m/16 (11 levels) or m/12 (root 96^3), 3000 slots; written by `scripts/make_p1b.py`; not submitted |
 | `scripts/athena_keep_trackers_bc.sh` | chain executable: keeps tracker files across restarts, runs `bc-ak05-gpu`, a byte copy of release core-v0.5's card build (`scratch/F-hills/tmp/binary_conv/exe/`, sha256 2512c8d5...61ea4; do not delete it while a chain of this package runs) |
 | `scripts/tree_cost.py`, `scripts/mesh_check.sh`, `scripts/p1b_mesh.sh` | MeshBlock trees (g2mesh `tree3.py`) along the Newtonian tracks, card cost; `athena -m` start trees |
@@ -84,6 +95,8 @@ differs by 0.06-0.38 M (verifier run F-20261125-175931-32701e4). Figures (read):
 | F-20261121-130358-6cf186a | R8 card chain, 1 segment | completed (0-20.94 M, Slurm 4797; stray resubmission 4808 cancelled) |
 | F-20261121-153759-af77173, F-20261121-153844-fbc75ac, F-20261121-154046-c99ccb9 | intermediate analysis, three passes (the third is the reference) | completed |
 | F-20261121-153707-1eaa5d4 | R12 card chain, 2 segments (about 16 M), submitted 07:37 PST | queued (Slurm 4809) |
+| F-20261201-132855-a0e2e04 | B12 (q0129): R12 continued from its restart 6 (21.06 M) to 140 M, restart files every 1.5 M | completed (12 segments, jobs 5998-6076, 9.53 card-hours by the chain events; closed batch 64) |
+| F-20261202-141355-94d7541, F-20261202-141448-22e24f6 | b64_pair_close reading of R12 + B12 against R16n + B + B2 (first pass, then the reference) | completed |
 
 ## How to rerun (from `/data/haiyangw/nrpic/wt/F-hills`)
 

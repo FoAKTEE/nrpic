@@ -562,3 +562,18 @@ F-20261202-104927-54ca2d3, figure read); two failed attempts of the same test re
 design (F-20261202-103731-fcc914d, F-20261202-104008-aba9df7). Decision 0072 item 5 recorded in
 `stage/G2/PHASE_PLAN.md` section 7 and CHECKLIST C2/C7. Entered: q0162 (bin_m24r12); bin_m16r12 waits
 for q0129 (chain limit). G0/G1 signed; G2 not complete (the passage item not met on the 1.8-m family).
+
+## Batch 64 (2026-12-02, short lead session; no helper packages)
+
+No helper package finished since batch 61. Checked by the lead from artefacts: q0129's chain log
+(STATUS DONE at tlim 140, 12 segments) and its outputs read by a new registered reader
+`stage/review_wave3/b64_pair_close.py`, written and committed with the predictions (P64) before it
+ran. Its first pass (F-20261202-141355-94d7541) had a defect of mine: the orbit-from-extrema
+section found one interior extremum per mesh and wrote no half-orbit (each orbit has a single
+pericentre inside 15-136 M); fixed by taking the record's end maxima (flagged as lower bounds) and
+rerun (F-20261202-141448-22e24f6); every number common to the two passes agrees. Cross-checks: the
+diff table at 20-105 M repeats batch 56's and batch 60's readings to the printed digits (dphi +0.34,
+-6.06, -34.8, -56.0, -59.5 deg; da 0.078, 0.159, 0.705 M); m/16's separation at 130 M (4.855 M)
+equals the 4.85 M of batch 46. Figure fig_b64_pair_close.png read. Verdicts in JOURNAL "Outcome P64":
+P46-1 MET, P46-2 (second clause) REFUTED, P46-3 MET, P64-1 MET, P64-2 REFUTED, D56-3 140-M clause MET.
+Entered: q0166 (bin_m16r12). G0/G1 signed; G2 not complete: PLAN section 9 lists what it lacks.

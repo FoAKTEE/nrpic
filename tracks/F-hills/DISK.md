@@ -96,3 +96,26 @@ New chains of batch 61 (retention set at entry, decision 0067/0068/0070):
 | bin_m16r12 (0-30 M), enters when q0129 ends | - | newest 3 + hills.00000.rst | below 0.02 TB (4.1-4.5 GB per file) |
 Both far below the 0.3-TB limit for a new chain (batch 61 rule). Without retention the m/24 member
 would hold about 15 files (0.08 TB).
+
+## Batch 64 update (2026-12-02 14:20 UTC; q0129 ended; sizes from the registered reading F-20261202-141448-22e24f6)
+
+Nothing deleted. Only q0129 changed size since batch 61 (and four new run directories below 1 MB);
+no new full `du` was taken, so the whole is an estimate from batch 61 plus q0129's growth.
+
+| | batch 61 | batch 64 |
+|---|---:|---:|
+| q0129 (F-20261201-132855-a0e2e04), ENDED at 140 M, 12 segments | 305 GiB, 80 files, running | 347.3 GiB (372900491033 B), 91 restart files hills.00007-00097 (372850906337 B) |
+| all of `scratch/F-hills/` | 2538 GiB (measured) | about 2580 GiB (2538 + 42; estimate, not measured) |
+| intermediate restart files of ENDED chains, thinnable | 1950 GiB | about 2290 GiB: 1950 + 339.7 GiB of q0129 |
+
+q0129's thinning (the user's decision, decision 0064 item 7): keep hills.00007.rst (4136191411 B, its
+first) and hills.00097.rst (3965878331 B, t = 140 M, its last), and its parent's resume point
+hills.00006.rst in R12 (F-20261121-153707-1eaa5d4); the 89 files hills.00008-00096 (364748836595 B,
+339.7 GiB) are named by no reading: P46 and P64 read trackers and finder rows only, and m/12 is not
+admissible for the pair past about 50 M (batch 56), so no continuation or branch from them is planned.
+
+Chains now in the queue, both with retention set at entry (decisions 0067, 0068, 0070):
+| entry | run | restart files kept | disk at the end |
+|---|---|---|---|
+| q0162 F-m24r12-to30 (bin_m24r12, 0-30 M) | at dispatch | newest 3 + hills.00000.rst | below 0.03 TB |
+| q0166 F-m16r12-to30 (bin_m16r12, 0-30 M), entered 14:12 UTC | at dispatch | newest 3 + hills.00000.rst | below 0.02 TB |

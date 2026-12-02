@@ -2530,3 +2530,55 @@ here the reference value 0.159 M of the mesh step m/12 -> m/16 itself).
   da grew as t^2, de stayed below 0.11]. Refuted if |de_x| is 0.10 or more.
 - (D56-3, 140-M clause) The run directory 0.35-0.40 TB at 140 M. Expectation: REFUTED, about 0.32 TB
   (242.6 GiB at 105 M plus about 23 files of 3.9 GB).
+
+### Outcome P64 (q0129 closed: F-20261201-132855-a0e2e04; reading F-20261202-141448-22e24f6, fig_b64_pair_close.png read)
+
+First pass F-20261202-141355-94d7541 found one interior separation extremum per mesh (each orbit has
+only one pericentre in 15-136 M); the second pass takes the largest separation before the first and
+after the last minimum as the end maxima (flagged as lower bounds when they sit at the window's
+end). Every other number of the first pass is repeated unchanged by the second.
+
+Pair alone, m/12 (R12 + B12) minus m/16 (R16n + B + B2), coordinate, 0-140 M:
+| t [M] | dphi [deg] | ds [M] | de (osc.) | da [M] (osc.) |
+|---:|---:|---:|---:|---:|
+| 30 | +0.97 | +0.024 | -0.052 | +0.159 |
+| 60 | -6.06 | +0.580 | -0.067 | +0.705 |
+| 80 | -34.8 | +1.035 | +0.011 | +1.163 |
+| 100 | -56.0 | +1.076 | +0.085 | +1.860 |
+| 120 | -72.0 | +2.124 | +0.187 | +2.796 |
+| 130 | -83.0 | +2.803 | +0.189 | +3.032 |
+| 140 | -95.6 | +3.42 | (fits end at 138) | |
+Separation: m/16 4.95 M at 0, minimum 3.120 M at 73.9 M, 4.855 M at 130 M, 4.873 M at 140 M (back
+at its start: one radial period of about 140 M in coordinate time); m/12 minimum 3.907 M at 53.1 M,
+then 5.74, 6.93, 7.66, 8.29 M at 105, 120, 130, 140 M, still rising at the end.
+Orbit from separation extrema: m/16 e_x = 0.219 on both halves (s_max 4.865 and 4.873, s_min 3.120;
+a_x 3.99 M both), a closed orbit; m/12 e_x = 0.109 before its minimum (s_max 4.864, a_x 4.39 M) and
+at least 0.359 after it (s_max at least 8.29, a_x at least 6.10 M). Osculating e means: m/16 0.268,
+0.140, 0.228 over 15-50, 50-100, 100-138 M; m/12 0.209, 0.126, 0.396.
+Member finders: m/12 3360 searches each, none failed, area masses 0.12604-0.12767, none above 0.2;
+m/16 4480 each, 0.12681-0.12768.
+Cost of B12 from the chain events: 12 segments, 9.53 card-hours. Run directory 372.9 GB (0.373 TB,
+0.339 TiB), 91 restart files.
+
+- P46-1 MET: no common surface to 140 M; both m/12 member finders stay at 0.1260-0.1277.
+- P46-2 second clause REFUTED: the m/12 separation at 130 M is 7.66 M (band 4.5-5.0; m/16 4.86).
+  (Its first clause was refuted in batch 56: minimum 3.91 M at 53 M.)
+- P46-3 MET: 12 counted segments, 9.53 card-hours (band 8-11).
+- P64-1 MET: the P61-1 bound applied to m/12 - m/16 fails first in separation at 42.1 M (predicted
+  40-45) and in phase at 58.7 M (predicted 50-60); |dphi| at 140 M is 95.6 deg (band 50-120) and
+  never returns below 59 deg after 105 M: a drift, not a transient.
+- P64-2 REFUTED: e_x of m/16 0.219 is inside 0.20-0.26, but e_x of m/12 is 0.109 before its
+  pericentre and at least 0.359 after it (band 0.17-0.30), |de_x| 0.11 and at least 0.14 against the
+  bound 0.10. The meshes do not only disagree in the orbit's size and period: the m/12 pair does not
+  return to its apocentre at all but widens after a shallow pericentre (a_x from 4.39 to at least
+  6.10 M; osculating a 3.1 M above m/16's at 135 M) while m/16 closes its orbit with the same
+  eccentricity on both halves.
+- D56-3, 140-M clause, MET (0.373 TB in 0.35-0.40); my batch-64 expectation of about 0.32 TB failed
+  (the files after 105 M were 4.0-4.2 GB, not 3.9, and there are 91 of them).
+Reading [VERIFIED for the numbers; JUDGEMENT for the reading]: over the common 140 M the m/12 pair
+alone gains orbital energy steadily after about 20 M (da about 0.08 M at 20 M, 0.16 at 30, 1.2 at 80,
+3.0 at 130) and the phase drifts by about 1 deg per M after 60 M. The m/16 pair keeps a closed orbit
+of e_x 0.22 whose two halves agree to 0.008 M in s_max. Nothing here measures m/16's own error: a
+closed orbit at m/16 is necessary, not sufficient. The 1.2-m members (q0162, q0166) remain the one
+test; their 30-M drift is compared against 0.159 M (P61-2 threshold 0.022 M), and m/12's history says
+the da of a mesh step is set in the first 30 M and grows roughly as t^2 after.
