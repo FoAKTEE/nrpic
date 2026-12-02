@@ -285,6 +285,25 @@ run [--poll S] [--cmd-timeout S] [--keeper S] [--keeper-confirm S] · stop [--wa
   later segments by the run-id name, which is why `JOB_NAME=<run_id>` matters). It must not leave anything
   running: what is left of its process group when it ends is ended. A wrapper that submits two jobs trips the
   ALERT below.
+- Restart files of chains (decision 0067 item 3, accepted as built by 0068 item 4; `scripts/submit_chain.sh`
+  of release `core-v0.12` on): a chain longer than four card-hours is started with `KEEP_RST=3` (or more) in
+  the environment of `scripts/submit_chain.sh`, unless its plan needs intermediate restart files, which it
+  then names in `KEEP_RST_LIST` (names `<base>.NNNNN.rst` or file numbers, spaces or commas). After each
+  segment that ended normally the newest n and the named ones are kept and the older ones of that run's
+  `rst/` are removed with their companions (`.prt`, `.prt.nwt`, `.sf`, `.amr`); absent, every file is kept.
+  The chain records both values in `chain/config.sh` at its start and its jobs read them only from there, so a
+  chain running now keeps every file. Files that exist from before are removed only on the user's word
+  (decision 0048 item 8). Through the queue (the route of every chain) they are options of `nrpic-run
+  submit`: `harness/bin/nrpic-queue add --label <label> -- --kind ... --launcher chain --gpu-hours H
+  --keep-rst 3 [--keep-rst-list '<names or numbers>'] -- <deck> [athena args]`. nrpic-run checks them as
+  the chain script does (n a whole number of at least 2; a list only with `--keep-rst`, its entries file
+  numbers or names `<name>.rst` without a directory or wildcard) and refuses before anything is registered
+  (so `nrpic-queue add` refuses at once), passes them to the chain's start as `KEEP_RST` and
+  `KEEP_RST_LIST`, and records them in the manifest (`resources.keep_rst`, `resources.keep_rst_list`);
+  `--dry-run` prints the two variables. A wrapper that continues a cut chain starts `scripts/submit_chain.sh`
+  again, which writes `chain/config.sh` anew from its own environment: it passes `KEEP_RST` and
+  `KEEP_RST_LIST` again (from the chain's `chain/config.sh` or the manifest), or the continued chain keeps
+  every file from then on.
 - Order: the lowest effective priority first. `--priority` 0 and 1 are given only by the orchestrator (0 for
   runs a user request waits for); owners give 2 and more (default 5; the orchestrator uses 2 for runs a gate
   package waits for: decision 0033 item 6). A waiting entry improves by one class for every 8 hours it has

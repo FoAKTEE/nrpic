@@ -1,0 +1,104 @@
+# 3 scalar fields with their stochastic sources in de Sitter space (H = 1, zero
+# backgrounds): the deck of mf_desitter.athinput with three fields of masses 0.3, 0.6, 0.9
+# and bilinear couplings g12 = 0.15, g13 = 0.10, g23 = -0.20: mode matrix U = O V O^T with exact
+# functions (tracks/core/analysis/multi_field/make_cases.py). Test T15 of
+# tracks/core/JOURNAL-multi-field.md.
+
+
+<comment>
+problem   = 3 spectator fields in de Sitter space with their stochastic sources
+
+<job>
+basename  = mfds3
+rng_seed  = 20261201
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = 0.0
+x1max     = 6.283185307179586
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 32
+x2min     = 0.0
+x2max     = 6.283185307179586
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 32
+x3min     = 0.0
+x3max     = 6.283185307179586
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 5.0
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 0.0     # geodesic slicing
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0     # zero shift
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+nfields          = 3
+couple           = true
+potential        = quadratic  # field 1: the unsuffixed keys
+mass             = 0.3
+v_offset         = 1.19366207318921502e-01   # 3/(8 pi): H = 1
+potential_2      = quadratic  # field 2: keys with the suffix _2
+mass_2           = 0.6
+potential_3      = quadratic
+mass_3           = 0.9
+v_int            = bilinear   # sum g_IJ phi_I phi_J
+v_int_g12        = 0.15
+v_int_g13        = 0.1
+v_int_g23        = -0.2
+diss             = 0.0
+hist_dcycle      = 4
+con_dcycle       = 4
+dump_dt          = 0.5
+dump_metric      = false
+dump_constraints = true
+dump_noise       = false
+noise            = mukhanov_sasaki
+noise_nmax2      = 36
+noise_sharpness  = 5.0
+noise_sigma      = 1.0
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_mode_file  = mf_desitter3_modes.txt
+noise_mode_scale = 1.0        # factor on all mode functions
+noise_mode_scale_1 = 1.0      # factor on quantum mode 1 (draws of degree of freedom 0)
+noise_mode_scale_2 = 1.0      # factor on quantum mode 2 (draws of degree of freedom 3)
+noise_mode_scale_3 = 1.0      # quantum mode 3 (degree of freedom 4)
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = 0.0          # field 1
+pi0            = 0.0
+phi0_2         = 0.0          # field 2
+pi0_2          = 0.0
+phi0_3         = 0.0          # field 3
+pi0_3          = 0.0
+slice_window   = true
+slice_k2       = stencil
