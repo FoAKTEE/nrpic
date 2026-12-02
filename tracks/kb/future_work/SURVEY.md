@@ -48,9 +48,19 @@ run needs. The table at the end collects (c).
     (L985-988, from Pi-Sasaki). Run R confirms the tail SHAPES (k^3 ln^2 k; k^-4 for n_UV = 2) but
     finds my KT-normalised Omega at 0.21 (IR) and 0.26 (UV) of these formulas and 0.83 of the
     log-normal value; with n_UV -> 0 the review's UV formula gives 3.42 A^2 against KT's 0.8222 A^2.
-    So the review's tail amplitudes are not usable as written with P_R; the review writes its kernel
-    integral with P_Phi (L721-722) and (2/3)^4 = 0.198 would account for the IR ratio. [VERIFIED
-    numbers of run R; the normalisation cause is TO VERIFY]. Use KT (and run R) for amplitudes.
+    So the review's tail amplitudes are not usable as written with P_R. Use KT (and run R) for
+    amplitudes. [VERIFIED numbers of run R]
+    WITHDRAWN on 2026-12-02 by the kb lead (batch 62), at the request of kb/gauge_tt2 (README
+    "Requests", JOURNAL entry 2, prediction P9 refuted): the earlier wording continued "the review
+    writes its kernel integral with P_Phi (L721-722) and (2/3)^4 = 0.198 would account for the IR
+    ratio. [VERIFIED numbers of run R; the normalisation cause is TO VERIFY]". That sentence no
+    longer stands. Run S of gauge_tt2 (kb-20261202-092032-3a4a920) finds the review's own chain
+    (L527, L679-688 with the conversion L739) equal to KT, and the quoted tail formulas (taken from
+    Atal et al., L999) about 4 times KT, not (3/2)^4 = 5.06 times: UV fit over exact KT 4.34, 4.18,
+    3.89, 3.82 for n_UV = 0.5, 1, 2, 3; leading IR coefficient 12 (L1012) against 16/5 (claim 1006).
+    The cause of the factor 4 is a [JUDGEMENT] of gauge_tt2 (a P_h of the h_ij/2 convention inserted
+    into an Omega of the h_ij convention, L213) and stays [TO VERIFY] in Atal et al., which is not in
+    the corpus.
   - Exact USR-type example, Starobinsky's linear potential (Lambda = A_+/A_- = 1700,
     P_IR = 8.5e-10; analytic linear spectrum 2405.10692v2:draft_JCAP.tex:L748-754): run R gives a
     dip at k = 0.038 k_0 (P = 1.0e-3 P_IR), growth up to k^4.5 locally, maximum P = 6.40e-3 at
