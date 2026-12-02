@@ -270,3 +270,14 @@ added at run time" in that dump; the constructor scans `ParameterDump` for the t
 - **W** as in entry 2, on the puncture deck: W_a 1, W_b 0, W_c 1, W_d (two horizons) 1,
   W_e (restart of W_a) 1, W_f (restart of W_b) 0, W_g (restart of W_a, both keys on the
   command line) 0 or 1 [TO VERIFY].
+
+### Prediction RG (03:25 PST), byte regression
+
+`analysis/release/regress_v04.py`, base `/data/haiyangw/nrpic/.work/build_cpu_v12/src/athena`
+(release core-v0.12), new `.work/build_cpu_acf/src/athena`, 2 workers. No regression deck
+names `deposit_cap_spread` or `adm_mass_nrad`; the kernel of the deposit has one more
+captured flag and three assignments to an array that the option alone reads; the finder's
+warning goes to the log, which is compared by LOGKEYS lines only. Expect 75 of 75 items
+identical, classes a, b, a+b and other empty. Refuted by any item in "other": then the
+added statements changed the code the compiler makes for the old path (or the task-list
+hook or the driver hook acts without the option).
