@@ -65,3 +65,22 @@ for G3) are not drawn; the verifier did not check ledger rows 180-182 (A8 record
 one-patch integrator (V4). What the gate can sign is the reviewer's question (decision 0065 item 4(d)): the tail shape
 (T) against the one-patch reference on one seed set, one 128^3 mesh, one box and band, one window, geodesic slicing;
 the variance is excluded.
+
+## Update (batch 70, 2026-12-02 14:42 PST, lead of E): step 1 done; criterion (V) as it now stands
+
+Step 1 (the mesh limit of the box variance) is DONE: four seeds x two signs at 128^3, 160^3, 192^3 with the same random
+numbers (q0152, q0153, q0154; reading E-20261202-222926-1bb3c8e, g3 entries 25-27). Criterion (V) as it now stands:
+- (V) at 128^3, as written: sigma^2_NR/var_ref - 1 = +0.00303 +- 0.00060 over 128 pairs (5.0 combined s.e.): FAILED
+  AS WRITTEN (unchanged).
+- Mesh dependence, measured: the box variance over its own lattice sum, E, falls with the spacing at fixed random
+  numbers, by -5.47e-4 (spread 0.03e-4 over four seeds) from 128^3 to 160^3 and by -1.42e-4 (spread 0.01e-4) from
+  160^3 to 192^3, seed-independent to 1.4 per cent while E itself differs by 1.4e-3 between seeds. The three meshes
+  give a power law in the spacing of order p = 5.54 (5.540-5.545 per seed). Extrapolated with it, the mesh-dependent
+  part of the 128^3 value is 7.70e-4, about half of the 128-pair mean excess over the own lattice sum (1.51e-3) and a
+  quarter of the (V) excess (3.03e-3) [the subtraction carries the four seeds' mesh part over to the 128 pairs; the
+  four seeds support seed independence to 1.4 per cent].
+- What remains open, in the order of OPEN.md: step 2 (the reference's limit of vanishing coarse-graining width) and
+  step 3 (each side's deviation from the common lattice sum). No cause of the excess is named, and the track states
+  neither agreement nor disagreement between the lattice and one-patch delta N in the variance (decision 0065 item
+  4(a)). The draws of the noise (batch 70, `stage/DRAWS.md`): the first-order part of the variance does not depend on
+  the ensemble (derivation, and within 2 s.e. at 32^3); the mesh part above is a first-order lattice effect.

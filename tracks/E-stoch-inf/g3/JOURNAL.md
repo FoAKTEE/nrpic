@@ -723,3 +723,24 @@ P24-1 to P24-4 stand as written; added before the read, from entry 25: the 160 -
 that of seeds 0 and 1 (-1.43e-4, -1.42e-4) to within 5 per cent, so p of the four-seed pair mean lies in [5.3, 5.8] and
 the extrapolated mesh part of the 128^3 excess is 0.74e-3 to 0.80e-3. Refuted if a seed's 160 -> 192 change lies
 outside [-1.6e-4, -1.25e-4] or the pair-mean p outside [5.0, 6.1].
+
+## entry-27 (2026-12-02 14:42 PST, lead of E, batch 70): the paired mesh set on three meshes, read against entries 24 and 26
+
+Run E-20261202-222926-1bb3c8e (`g3/mesh_read.py --q0154`, 2 cores, 4 min; `g3/mesh/mesh_read.json`,
+`g3/mesh/fig_mesh_read.png`, looked at: four parallel lines in 1/N^2, curving toward the finest mesh). E = pair mean of
+var(zeta)/own lattice sum - 1:
+| seed | 128^3 | 160^3 | 192^3 | 128->160 | 160->192 | p |
+|---|---|---|---|---|---|---|
+| 0 | 2.713e-3 | 2.162e-3 | 2.019e-3 | -5.51e-4 | -1.434e-4 | 5.540 |
+| 1 | 4.087e-3 | 3.540e-3 | 3.398e-3 | -5.47e-4 | -1.422e-4 | 5.543 |
+| 2 | 3.997e-3 | 3.454e-3 | 3.312e-3 | -5.43e-4 | -1.413e-4 | 5.545 |
+| 3 | 3.614e-3 | 3.069e-3 | 2.927e-3 | -5.45e-4 | -1.417e-4 | 5.544 |
+| mean of four | 3.603e-3 | 3.056e-3 | 2.914e-3 | | | 5.543 |
+- P24-1 HOLDS (four seeds; done in entry 25). P24-2 HOLDS. P24-3 HOLDS, now complete: p = 5.543 for the four-seed mean,
+  5.540-5.545 per seed, inside [2, 6]. P24-4 (reported): with p = 5.543 the extrapolation removes 7.70e-4 from the
+  four-seed 128^3 value (E0 = 2.833e-3); 4 per cent below the predicted [0.8e-3, 1.6e-3]; the 128-pair mean excess over
+  the own sum (1.51e-3, verifier) minus it is 0.74e-3, just above the predicted [-0.1e-3, +0.7e-3].
+- Entry 26: the 160 -> 192 change of seeds 2 and 3 (-1.413e-4, -1.417e-4) inside [-1.6e-4, -1.25e-4]: HOLDS; p in
+  [5.0, 6.1]: HOLDS; mesh part 0.74-0.80e-3: HOLDS (0.770e-3).
+- (V) as it now stands (stage/G3/OPEN.md update batch 70): FAILED AS WRITTEN at 128^3; the mesh dependence in numbers
+  is above; no cause named and no statement of agreement or disagreement (decision 0065 item 4(a)).
