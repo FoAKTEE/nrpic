@@ -2218,3 +2218,43 @@ batch's chain limit, and the G3 allotment is for b = 0.1).
     Against it already: King on M/16 has about 1 particle per central cell and kept its bracket.
 None of these runs is entered in this batch (two chains of this owner in Slurm and the queue:
 q0135, q0155). Order I propose: (a)+(b) on processors first (no card), then (d), then (c).
+
+## 2026-12-02T09:40Z  batch 60: G3M16-56 (q0132) read: Q56B REFUTED, F1 fails on mesh B; the bracket per mesh
+
+Run C-20261201-175551-8a611f0: the chain ended DONE at tlim 800 M (2026-12-01 22:56, events.log, seven
+segments). Its close (`nrpic-run finish`, checksums of about 106 GB) was started at 09:20Z and runs at
+about 25-40 MB/s under the machine's I/O load; I read the run with the registered reader before the
+close ended (deviation from "close before you analyse", taken because the chain's outputs have been
+final for ten hours; the close is checked at the end of this session). Reader C-20261202-093943-a7d61a7
+(g3a_read.py over G3M4-60, G3A-52, G3A-56, G3A-60, G3M16-60, G3M16-56); fig_g3a.png looked at: on B the
+0.56 member's lapse minimum falls through 0.3 near 259 M, 79 M after B's 0.60 and 34 M after A's 0.60;
+its central-lapse block means fall from the first blocks on, as B's 0.60 does (panel b); its in-run
+horizon (lmax 32) rises to 0.96-0.98 (panel c). Panel (d) draws the fates on the binding-energy curve
+but A's and B's markers at 0.56 and 0.60 overlap (cosmetic: the mesh is not separable there).
+- Q56B REFUTED: the 0.56 member collapses on mesh B: lapse marker t_c = 258.89 M, first found search
+  t_H = 268.0 M (t_H - t_c = 9.1 M, as 9.0 for B's 0.60 and 8.2 for A's 0.60), H1 met (five found in a
+  row from t_H; 224 found of 400 searches, the longest run 98; 42 later searches end on the iteration
+  limit, as on B's 0.60); smallest lapse minimum 0.008; rest mass excised 0.9798 at t_H + 50,
+  0.99999 at the end. In-run area mass (lmax 32): 0.6460 at t_H, 0.9561 at t_H + 50, 0.9642 at
+  t_H + 100, largest 0.9804 at 610 M, 0.9756 at the last search (798 M); residual rms(H) m median 0.061.
+  My refutation clause is met: "H1 before 800 M ... then F1 fails on mesh B: the bracket is not
+  located on B".
+- F1 (SCOPE_G3 section 5) FAILS on mesh B as written: the 0.56 member holds 600 M on mesh A (seeds 1
+  and 2) and collapses on mesh B (seed 1). Decision 0069 item 3 already reads it so.
+
+The bracket per mesh (b = 0.1, kicked 1 per cent inward, N = 1e6, seed 1 unless named; "stable" =
+no found search and no lapse-marker crossing to tlim; release card build core-v0.10 except mesh C's
+first job and A's step-1a members on core-v0.9/v0.8 builds as their manifests say):
+
+| Mesh (cells across H_c of 0.56) | 0.52 | 0.56 | 0.60 | Bracket |
+|---|---|---|---|---|
+| C, M/4 (4.3) | - | - | stable to 600 M (C-20261129-104548-586c485) | threshold above 0.60 (one member: a lower bound only) |
+| A, M/8 (8.7) | stable to 600 M (C-20261128-150913-51d43ec) | stable to 600 M, seeds 1, 2 (C-20261128-140309-671b7ff, C-20261201-222241-029f6b3) | collapses, t_c 224.79 / 232.70 M, seeds 1, 2 (C-20261128-155317-6cf328f, C-20261201-214830-32ec9c4) | (0.56, 0.60) |
+| B, M/16 (17.4) | waiting (q0155, prediction Q52B) | collapses, t_c 258.89 M (C-20261201-175551-8a611f0) | collapses, t_c 179.96 M (C-20261129-140759-a5946b3) | below 0.56 (upper bound only until q0155) |
+
+Readers: C-20261202-093943-a7d61a7 (this session, all six members), -061538-07ab5bb and -061318-0c96000
+(seed 2). No two successive meshes overlap: C says above 0.60, A says (0.56, 0.60), B says below 0.56.
+The threshold falls with each halving of the cell by at least 0.04 in Z(0) between A and B
+[VERIFIED for the fates; JUDGEMENT that this is a trend]. The binding-energy maximum of the family,
+0.5404 (F3), lies below A's bracket and is consistent with B's upper bound. No G3 statistic that
+depends on the threshold's location is stated (decision 0069 item 3).
