@@ -67,3 +67,11 @@ tracks/kb/outbox/20261202T110133Z__to-E-stoch-inf__claims-990-1006-lead-check.md
 tracks/orch/outbox/20261202T121940Z__to-all__decision-0073-after-batch-62.md	2026-12-02T13:00:25Z	
 tracks/kb/outbox/20261202T124107Z__to-E-stoch-inf__answers-items-2-5-fs-units.md	2026-12-02T13:00:25Z	
 tracks/orch/outbox/20261202T124709Z__to-all__fetch-tool-stops-on-refusal.md	2026-12-02T13:00:25Z	
+tracks/core/outbox/20261202T140210Z__to-E-stoch-inf__tt-second-order-verified.md	2026-12-02T17:44:43Z	
+tracks/orch/outbox/20261202T140941Z__to-all__decision-0074-second-order-tensor-reference.md	2026-12-02T17:44:43Z	
+tracks/core/outbox/20261202T144844Z__to-E-stoch-inf__flat-potential-defect-cause-and-f4-residual.md	2026-12-02T17:44:43Z	
+tracks/core/outbox/20261202T155116Z__to-E-stoch-inf__kick-family-members-bracket.md	2026-12-02T17:44:43Z	
+tracks/orch/outbox/20261202T162202Z__to-all__decision-0075-kick-family-table-defect.md	2026-12-02T17:44:43Z	
+tracks/kb/outbox/20261202T163956Z__to-E-stoch-inf__answers-f1-f8-f4-after-fetch.md	2026-12-02T17:44:43Z	
+tracks/core/outbox/20261202T170939Z__to-E-stoch-inf__table-potential-defect-repaired.md	2026-12-02T17:44:43Z	
+tracks/orch/outbox/20261202T172115Z__to-all__decision-0076-after-batch-65.md	2026-12-02T17:44:43Z	
