@@ -75,6 +75,15 @@ def main():
              "on": (load(os.path.join(kdir, "CKP")), load(os.path.join(kdir, "CKM")))}
     cycles = sorted(set.intersection(*[set(d) for p in pairs.values() for d in p]))
     n64, _ = sf.mode_set(64)
+    # the slice's residual propagated without source (reference), to split what the
+    # option leaves into the slice's part and a remainder of the kicks
+    from nrpic import sf_kick2 as k2
+    t_out = [pairs["off"][0][c]["time"] for c in cycles]
+    t_nodes, _ = kt.nodes(t_out, 0.01)
+    v, dv = sf.potential("inflection", lam=kt.DECK["lam"], vev=kt.DECK["vev"])
+    tf = k2.TensorField(v, dv, kt.DECK["phi0"], kt.DECK["pi0"], kt.MODES, kt.DECK["seed"],
+                        kt.DECK["nroot"], kt.DECK["length"], kt.DECK["nmax2"], t_nodes)
+    pslice = k2.predict_momentum(tf, t_out, kicks=False)
     rows = []
     for c in cycles:
         row = dict(cycle=int(c), time=pairs["off"][0][c]["time"])
@@ -94,6 +103,12 @@ def main():
                            ke=demean(0.5*(fp_["K"] + fm_["K"])),
                            ce=demean(0.5*(fp_["chi"] + fm_["chi"]))/fp_["chi"].mean(),
                            me=0.5*(mp + mm))
+        # kick part with and without the option: (M - slice part); their correlation and
+        # ratio say how much of the kick's residual the option leaves
+        ms = pslice[row["time"]]["M"]
+        kon, koff = ev["on"]["me"] - ms, ev["off"]["me"] - ms
+        cmpk = k2.compare(kon, koff)
+        row["kick_left_corr"], row["kick_left_ratio"] = cmpk["corr"], cmpk["ratio"]
         row["rel_tt_odd"] = rel(ev["on"]["tto"], ev["off"]["tto"])
         row["rel_tt_even"] = rel(ev["on"]["tte"], ev["off"]["tte"])
         row["rel_K_even"] = rel(ev["on"]["ke"], ev["off"]["ke"])
@@ -107,6 +122,9 @@ def main():
     res["tensor"] = rows
     print("  time   M off      M on       ratio    TT odd rel  TT even rel  K even rel"
           "  chi even rel  rms K even off/on        rms chi even off/on")
+    for r in rows:
+        print("   kick part left by the option: t %.3f ratio %.4f correlation %+.4f" % (
+            r["time"], r["kick_left_ratio"], r["kick_left_corr"]))
     for r in rows:
         print("%6.3f  %.3e  %.3e  %.2e  %.2e    %.2e     %.3f       %.3f      "
               "%.2e %.2e  %.2e %.2e" % (
