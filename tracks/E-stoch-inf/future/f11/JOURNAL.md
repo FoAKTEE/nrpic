@@ -478,3 +478,15 @@ Predictions: exit 0 and the same cycle count as P32a; rms over cells of dN(lean)
 relative rms difference <= 0.01 at N_b = 4 and <= 0.3 at N_b = 6 (bound (3 x 0.2)^4/384 = 3.4e-4 of alpha against
 a std of alpha - 1 of 0.13 and 1.6e-3); no cell flagged. Refuted: any bound exceeded (then the cards keep
 dump_dt = 0.1, doubling the disk of CARDS.md).
+
+Outcome of entry 13 (member E-20261202-102525-2617ad5, exit 0, 123 cycles like P32a; check
+E-20261202-103103-d14ebee, `cmp_lean_P32a.json`):
+- dN HELD: rms over cells of dN(lean) - dN(P32a) 4.0e-6, 4.8e-5, 9.6e-6, 2.2e-7 at N_b = 3, 4, 5, 6 (bound 1.5e-4);
+  skewness 0.3594/0.3594, 0.5444/0.5459, 0.2705/0.2706, 0.1925/0.1925; no cell flagged.
+- alpha REFUTED at N_b = 4: relative rms difference of alpha - 1 0.030 (bar 0.01; the smooth-function bound 3.4e-4
+  of alpha is 0.0026 of std(alpha - 1) = 0.13 there); N_b = 3 0.028 (bound 0.04), N_b = 5, 6 8e-4, 4e-4 (bar 0.3).
+  Candidate, not tested: the kink of V'' at phi_c (crossed by the cells at N_b near 3.05) inside a 0.2 interval,
+  where the Hermite of Pi loses an order (error table, COMPARE.md section 3).
+Consequence for CARDS.md: dN may be dumped at 0.2 (lean); the lapse on slices N_b <= 4 needs 0.1. The sigma = 0.1
+entries (where the paired lapse agrees to 1 per cent) and the linear entry keep 0.1; sigma = 1 and 0.5 entries and
+the 256^3 entries use 0.2 and state the 3 per cent lapse error at N_b <= 4.
