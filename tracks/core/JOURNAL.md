@@ -4607,3 +4607,23 @@ to 2e-3). Headings first written by estimate and corrected: prediction K3R2 (06:
 outcome K3R2 (07:13 -> 07:12); R12m's wall time first written 330 s, it is 322 s.
 Card time: none started or queued. Processors: at most 6 cores at once. No local run open at
 close. Development copies (not evidence): scratch/core/tmp/merge_v012, scratch/core/tmp/b58.
+
+## 2026-12-02, batch 60 (session core-lead-60): round without new AthenaK source
+
+Start 09:20Z. `git merge --no-edit main` (315620db: decisions 0069 to 0071, batch specs 59 and
+60). Worktree clean at start; nothing stranded. Pause flag absent. Tasks: (1) byte comparison
+of the release processor build of core-v0.12 against core's published `athena_cpu` (decision
+0070 item 1); (2) inbox: E (measured momentum field; the order of the agreement between the
+one-field and two-field paths; the At_ij kick), C (finder on mesh B, question 4), A (deposit
+steps, NEXT_SOURCE item 14); (3) G2 item C2: h7's block count; rows 3 and 4 and C6; (4)
+NEXT_SOURCE in one order; (5) DISK.md.
+
+### Prediction V12 (09:20Z)
+
+- **V12** `analysis/release/regress_v04.py`, base `scratch/core/exe/core_nrpic_v12/athena_cpu`
+  (sha256 36c641be), new the clerk's `.work/build_cpu_v12/src/athena` (sha256 c5445df4, built
+  2026-12-01 23:32 PST from main after the merge e63c81f8 of release core-v0.12), 2 cores: 75
+  of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3,
+  c3 14, c4 4, c5 10), classes a, b, a+b, other empty. The two files differ as files (another
+  build directory and time, debug paths in -g), which says nothing about their outputs.
+  Refuted by any differing item.
