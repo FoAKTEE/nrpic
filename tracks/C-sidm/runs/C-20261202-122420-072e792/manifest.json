@@ -1,0 +1,99 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "C-20261202-122420-072e792",
+  "track": "C-sidm",
+  "gate": "G3",
+  "kind": "scouting",
+  "purpose": "G3 test (d) of decision 0072 item 3: particle file of the b = 0.1 member 0.56 (tmb01_Z0p5600), kicked 1 per cent inward, N = 125000 (an eighth of 1e6: mesh A then has the particles per fine cell of mesh B), stratified sampler seed 1 (prediction QD, JOURNAL 2026-12-02 batch 63)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "env",
+    "OMP_NUM_THREADS=1",
+    "python3",
+    "tracks/C-sidm/longruns/scripts/make_ic_seeds.py",
+    "--maker",
+    "models",
+    "--out",
+    "$NRPIC_RUN_DIR",
+    "--seeds",
+    "1",
+    "--N",
+    "125000",
+    "--tag",
+    "tmb01_Z0p5600"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "072e7922080649024924679dbd1fa50974dac6c8",
+    "branch": "track/C-sidm",
+    "dirty": false,
+    "merge_base_main": "356f8a1dd961d0a695555b73263ae9915941ce67",
+    "worktree": "wt/C-sidm"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/C-sidm/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/C-sidm/longruns/scripts/make_ic_seeds.py",
+      "role": "argv",
+      "sha256": "91771e7692c096c8b9a6feca57f6803f1d3ad6b6b751731d607f0cb6e4d1922e",
+      "bytes": 3548,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/C-sidm/C-20261202-122420-072e792",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T12:24:20Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 80.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 24.8324,
+    "gpu_hours_reserved": 3.9333,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 338,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
