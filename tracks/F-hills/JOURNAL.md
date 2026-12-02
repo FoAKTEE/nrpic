@@ -2433,3 +2433,20 @@ quantities, read only as differences between members), extended to the two new r
   decision 0059 item 1; and the newest file (t = 30 M), kept by the newest-three rule: the start of
   the 80-M continuation if P61-2 passes and the finer-grid finder repeat at 30 M. No other file is
   read: the drift, phase and masses come from the trackers and the finder rows.
+
+### P61-0, first attempt (F-20261202-103731-fcc914d): the TEST failed, not the decks
+
+AthenaK refused the override `output4/file_type=hst` at once: "More than one history, event log, or
+restart output block found in input file" (outputs.cpp line 309, core-v0.5), exit 1 for both decks,
+after the tree (1966 and 1674 MeshBlocks, as P60-3) and the initial data; no cycle, no finder row.
+A defect of my test design (one history block per deck is allowed). P61-0 is not judged on it.
+Rerun with output4 turned into a binary slice of the lapse (`output4/file_type=bin
+output4/variable=z4c_alpha output4/slice_x3=0.001 output4/dt=10`), the prediction unchanged.
+
+### P61-0, second attempt (F-20261202-104008-aba9df7): the TEST failed again, not the decks
+
+A fresh start refuses a parameter the deck does not hold ("Parameter 'variable' in block 'output4'
+on command line not found", parameter_input.cpp line 400): output4 cannot be turned into a slice
+from the command line. Third attempt: the run writes a copy of each deck into its own directory with
+the last block (output4, the restart output) replaced by a lapse slice (`file_type = bin, variable =
+z4c_alpha, slice_x3 = 0.001, dt = 10`), everything else byte for byte; prediction unchanged.
