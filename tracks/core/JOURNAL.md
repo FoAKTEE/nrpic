@@ -4684,3 +4684,25 @@ path and field, and the ratio of the path difference between steps.
   (then that path is the one to open).
 - **MF-SC-c**: the path difference of At_ij falls between 0.125 and 0.0625 by 3 to 8, as E saw
   between 0.25 and 0.125. Refuted outside.
+
+### Prediction FQ (09:36Z): Track C's question 4, the round-sphere mean expansion against the finder's grid
+
+Reading of `athenak/src/z4c/fastflow.cpp` [VERIFIED by reading]: the surface integrals (area,
+mean expansion, hrms; lines 1690-1702) are quadrature sums over the Gauss-Legendre grid built
+by `GaussLegendreGrid(pmbp, ntheta, 1.0)` (line 182; `geodesic-grid/gauss_legendre.cpp`: ntheta
+points in theta, 2 ntheta in phi); lmax only sets the spectral shape (a_lm up to lmax), and a
+round sphere is a00 alone, so its shape derivatives vanish at every lmax. The code does not
+tie ntheta to lmax; C's runs set ntheta = lmax + 1, so C's "lmax dependence" of a round
+sphere's mean expansion is a dependence on ntheta: the quadrature of an expansion that is
+rough on the cell scale (Gauss-Legendre with ntheta points is exact to degree 2 ntheta - 1;
+mesh A's finest cells at r = 1.3 M give angular content up to l ~ pi r/dx ~ 130 at M/32).
+Test (`analysis/b60/fq_scan.sh`, C's restart file cc.00040 of G3A-60 at 340 M read in place,
+C's executable `core_nrpic_v10/athena_cpu_omp` and scan settings; reader `fq_read.py`):
+- **FQ-a**: ntheta 33 with lmax 16 gives the scan rows (area and mean expansion of the 48
+  round spheres) of C's g32 (ntheta 33, lmax 32) to 1e-10 relative. Refuted by any larger
+  difference (then lmax enters the round-sphere integrals).
+- **FQ-b**: ntheta 17 with lmax 16 repeats C's g16 rows to 1e-10 (control of the set-up).
+- **FQ-c** [JUDGEMENT]: ntheta 65 (lmax 32) moves the mean expansion from the ntheta-33 values
+  by less than the step from 17 to 33 did (max over the spheres); the area by less than 1e-4.
+  If it moves as much or more, the integral is not converged at ntheta 33 either, and the
+  answer to C is a finer quadrature (or a smoothing) rather than lmax.
