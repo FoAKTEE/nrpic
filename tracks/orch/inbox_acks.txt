@@ -237,3 +237,13 @@ tracks/kb/outbox/20261202T061650Z__to-orch__b56-summary-arxiv-403-disk.md	2026-1
 tracks/core/outbox/20261202T064606Z__to-orch__v012-held-0067b-keep-rst.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
 tracks/core/outbox/20261202T070826Z__to-orch__kick-second-order.md	2026-12-02T07:12:48Z	batch 56 read; rulings in decision 0069
 tracks/core/outbox/20261202T072415Z__to-orch__v012-final-after-0068-test.md	2026-12-02T08:19:16Z	batch 58 read; decision 0070
+tracks/kb/outbox/20261202T092626Z__to-orch__gauge-tt2-eq91-verdict.md	2026-12-02T10:30:45Z	batch 60 read; rulings in decision 0072
+tracks/F-hills/outbox/20261202T093632Z__to-orch__b60-m24-does-not-fit.md	2026-12-02T10:30:45Z	batch 60 read; rulings in decision 0072
+tracks/C-sidm/outbox/20261202T094238Z__to-orch__f1-fails-mesh-b-bracket-per-mesh-g2-king-stands.md	2026-12-02T10:30:45Z	batch 60 read; rulings in decision 0072
+tracks/B-emd-gw/outbox/20261202T095251Z__to-orch__b60-m8-disk-step2-r5.md	2026-12-02T10:30:45Z	batch 60 read; rulings in decision 0072
+tracks/D-bh-dress/outbox/20261202T095624Z__to-orch__g3-gauge-leg-refuted-16n.md	2026-12-02T10:30:45Z	batch 60 read; rulings in decision 0072
+tracks/core/outbox/20261202T100416Z__to-orch__kick-order2b-candidate-v013.md	2026-12-02T10:30:45Z	batch 60 read; rulings in decision 0072
+tracks/kb/outbox/20261202T110028Z__to-orch__arxiv-403-fetch-tool-and-terms.md	2026-12-02T12:19:40Z	batch 62 read; rulings in decision 0073
+tracks/A-emd-pbh/outbox/20261202T112417Z__to-orch__b62-newton-mesh-spread-test.md	2026-12-02T12:19:40Z	batch 62 read; rulings in decision 0073
+tracks/A-emd-pbh/outbox/20261202T113922Z__to-orch__b62-correction-np64.md	2026-12-02T12:19:40Z	batch 62 read; rulings in decision 0073
+tracks/core/outbox/20261202T121729Z__to-orch__tracks-acf-closed-card-q0163-pending.md	2026-12-02T12:19:40Z	batch 62 read; rulings in decision 0073
