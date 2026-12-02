@@ -142,7 +142,11 @@ def selftest(out):
 def read_gt(path, L):
     sys.path.insert(0, os.path.join(TRK, "ladder", "scripts"))
     import ladder_lib as ll
-    names = ["gt_xx", "gt_xy", "gt_xz", "gt_yy", "gt_yz", "gt_zz"]
+    # The release dumps name the conformal metric gxx..gzz (as tensor/check/tcheck.py reads it); the first
+    # version of this reader asked for gt_xx and failed on q0147 (run E-20261202-124725-7b191e7).
+    have = ll.read_header(path)["names"]
+    names = ["gxx", "gxy", "gxz", "gyy", "gyz", "gzz"] if "gxx" in have else \
+        ["gt_xx", "gt_xy", "gt_xz", "gt_yy", "gt_yz", "gt_zz"]
     hdr, f = ll.read_dump(path, names)
     return {c: np.transpose(f[nm], (2, 1, 0)) - (1.0 if c[0] == c[1] else 0.0) for c, nm in zip(tp.COMP, names)}
 
