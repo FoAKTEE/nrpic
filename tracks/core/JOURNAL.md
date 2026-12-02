@@ -4239,7 +4239,7 @@ executables.
   cut at the left edge (the script's layout, not a result). Several fields on ranks: not
   exercised (they stop).
 
-### Outcome K3P2 and KC second reading (06:10Z), runs core-20261202-054234-383dbc3 (K3P2) and core-20261202-060615-d1f48d2 (judgement; figure `fig_kc.png` looked at)
+### Outcome K3P2 and KC second reading (06:09Z), runs core-20261202-054234-383dbc3 (K3P2) and core-20261202-060615-d1f48d2 (judgement; figure `fig_kc.png` looked at)
 
 - **K3P2 HOLDS**: exit 0, 64 cycles, 1380 s of processor time; dumps at t = 0 and
   t = 1.5217089415825, equal to the card's second dump to the last printed digit (the last
@@ -4265,3 +4265,11 @@ failed, so the first line of `RELEASE-v0.12.md` becomes HELD FOR RULING with the
 the release stops here: no merge of `core/multi-field` into `core/nrpic`, no executables
 under `scratch/core/exe/core_nrpic_v12/`, no changelog section, no interface texts.** B12,
 Q12, MP12 (held) and the drafts stay on record for the session after the ruling.
+
+### Prediction KS (06:10Z), per-shell breakdown of the failed clause (numbers for the ruling, not a release step)
+
+`analysis/b55/k3c_shells.py` on the first two dumps of both sides (run d1f48d2's directories).
+Expect, from the figure: the shells over 1e-6 start between |n| = 7 and 10 and include the top
+shell; for |n| <= 6 the largest difference is below 1e-8; the difference over the processor's
+own per-shell error stays below 0.1 at every shell. Refuted (and then the failure reaches the
+shells the earlier K3 judged) if a shell with |n| <= 6 exceeds 1e-6.
