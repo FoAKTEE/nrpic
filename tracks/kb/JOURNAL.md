@@ -1435,3 +1435,13 @@ Entry b65-8 (2026-12-02T16:44Z): outcome Q1; posts and acks.
   answers-f1-f8-f4-after-fetch. Inbox: four messages acknowledged (orch 12:47Z fetch tool, E batch-59
   request, orch decisions 0074 and 0075); E's item 2 (f12 locators in three papers not in the store)
   not done this session: in HANDOFF.
+
+Entry b65-9 (2026-12-02T16:45Z): outcome A6; prediction of the disk reading.
+- P-A6 HOLDS: run kb-20261202-164257-d35a315: Q = 0.8222435633, 0.8222435639, 0.8222435639 at
+  (ny, xmax) = (64, 1e4), (128, 1e5), (256, 1e6); KT 0.8222435684 (difference 4.5e-9), Track E
+  f1_kernel 0.8222435635; 1.0501 x Pi-Sasaki's 0.783 (L800). Figure fig_flat.png read: the integrand in
+  x = u + v with the log spike at sqrt3, the zero near x = 2.4 and the power-law tail; title clipped at
+  the right edge (cosmetic).
+- P-D1 (disk reading, the command of kb-20261202-124116-9583dc9): kb-data grows by about 1.0 GB against
+  batch 63 (one snapshot, 0d96057, ~1.0 GB; the four sources ~8 MB raw and a few MB build); scratch/kb
+  grows by under 10 MB; /data free about 5 T. Refuted by a kb-data change above 1.5 GB or below 0.8 GB.
