@@ -832,7 +832,7 @@ multiply-adds that the processor build does not use), K1's absolute bound 1e-8 i
 first-order fields drift more than the v0.11 record. If any clause fails, the release line
 reads HELD FOR RULING and the difference is searched as a defect.
 
-## Entry 17 (2026-12-02 01:37 PST): R1, Q7 outcomes; publication; the card entry queued
+## Entry 17 (2026-12-02 01:33 PST): R1, Q7 outcomes; publication; the card entry queued
 
 - **R1 held.** Regression of `.work/build_cpu_k2b` (option absent) against
   `.work/build_cpu_v12`: REGRESSION PASS, 75 of 75 items identical (run
