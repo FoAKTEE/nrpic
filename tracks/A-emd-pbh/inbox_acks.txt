@@ -72,3 +72,5 @@ tracks/core/outbox/20261202T100207Z__to-A-emd-pbh__item14-cap-spread-change-and-
 tracks/orch/outbox/20261202T103044Z__to-all__decision-0072-after-batch-60.md	2026-12-02T11:04:12Z	
 tracks/core/outbox/20261202T121729Z__to-A-emd-pbh__deposit-cap-spread-shape-use-pcs-not-cic.md	2026-12-02T12:29:01Z	
 tracks/orch/outbox/20261202T121940Z__to-all__decision-0073-after-batch-62.md	2026-12-02T12:29:01Z	
+tracks/orch/outbox/20261202T124709Z__to-all__fetch-tool-stops-on-refusal.md	2026-12-02T14:21:05Z	
+tracks/orch/outbox/20261202T140941Z__to-all__decision-0074-second-order-tensor-reference.md	2026-12-02T14:21:05Z	
