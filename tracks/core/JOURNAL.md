@@ -4570,3 +4570,23 @@ needed. The checks run registered from the merge commit:
   core-v0.11, 1 core: ALL OK, as Q12. Refuted by a differing file or a missing record.
 - **B12m** `analysis/b55/mf_rerun_cmp.py`, the serial build against the branch's runs of T15 and
   T16, 2 workers: 88 of 88 files identical, as B12. Refuted by any differing file.
+
+### Outcomes R12m, KRm, Q12m, B12m (07:23Z), the release checks on the merged tree (figures looked at)
+
+All four registered from the merge b1947f42 (or the commits right after it that added only
+manifests and journal lines).
+- **R12m HOLDS**, run core-20261202-071342-dd86d31 (3 cores, 330 s): 75 of 75 items identical
+  (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10),
+  classes a, b, a+b, other empty: REGRESSION PASS. Figure core-20261202-072316-0b25ee0
+  (`fig_regress_v04.png`): twelve bars, all "identical".
+- **KRm HOLDS**, run core-20261202-071345-8b0dc5e: `test_keep_rst.py` TEST PASS, 29 of 29 checks;
+  `test_submit_chain.py` TEST PASS, 70 of 70. The usage text added since KR changes nothing the
+  tests compare. Figures `fig_keep_rst.png` and `fig_submit_chain.png` as in KR.
+- **Q12m HOLDS**, run core-20261202-071418-820af7d: `restart_test.py` ALL OK against core-v0.11.
+  Figure: the cut runs follow the uninterrupted one, cons.hst records at the same times, two
+  header lines in every mesh history (the script's label "v0.7" is core-v0.11 here).
+- **B12m HOLDS**, run core-20261202-071426-e32085a: 88 of 88 files identical with the branch's
+  runs of T15 and T16 (22 in each of n/ds3, n/ds4, q3/m, q3/p). Figure: four bars of 22,
+  "identical".
+All four predictions held. The release is final: RELEASE-v0.12.md first line, CHANGELOG
+section, interface texts, `scratch/core/exe/core_nrpic_v12/`.
