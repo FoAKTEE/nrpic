@@ -196,3 +196,22 @@ has a relative error sqrt(V/N) with V = 3 to 6 per wave vector; to resolve a spr
 three standard errors needs N ~ V (3/6e-3)^2 ~ 1e6 seeds per orbit member (1e5 with the 12 to
 24 independent members of an orbit pooled against each other). Eight seeds give 60 to 90 per
 cent per wave vector. Only the ensemble-mean reference resolves it.
+
+## Entry 3 (12:50 PST): outcome of U1 and U2, and of F1
+
+- U1 HELD: 75 of 75 items identical to release core-v0.12 (run core-20261202-203127-5ed136f;
+  figure core-20261202-204016-9be3686 looked at, twelve bars of one colour).
+- U2 HELD in the four cases: defects 12 of 12, kick-order2b 12 of 12, kick-family 12 of 12 (run
+  core-20261202-203149-fe00c42, closed as failed because its case a did not start: my script
+  named the particle file of the tracks-acf example relatively), tracks-acf 13 of 13 (rerun
+  core-20261202-203759-1ed70e6, 304 s per executable). Neither place where I said it could fail
+  failed (the kick option's entry rewritten by core/kick-family; the lockstep check).
+- F1 HELD (run core-20261202-203436-2d243d9, figure looked at): my lattice sums give 0.5947,
+  0.1312, 0.0269 (case S) and 0.4901, 0.1054, 0.0263 (case C), the knowledge base's values to
+  the four digits it prints; the two-draw scatter of formula (2) is 0.0718 and 0.0372 against
+  the knowledge base's Monte Carlo 0.073 and 0.037, and a Monte Carlo of formula (1) itself
+  gives 0.0726 and 0.0375 with mean -0.0009 and +0.0013 (4000 realisations); one-draw scatter
+  0.1015 and 0.0526 (Monte Carlo 0.1009, 0.0523): ratio 1/sqrt 2 as derived. <Pi^2> and
+  <phi Pi> agree between the ensembles (1.620 and 1.625 against 1.6253; -1.620 and -1.623
+  against -1.6253). The factor 1/2 of (2) could have failed here and did not.
+- Text for the release session: `tracks/core/UNION-v13.md`.
