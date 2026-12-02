@@ -11,6 +11,7 @@ processor executable of core/kick-order2 (scratch/core/exe/core_kick-order2b/ath
 
 Cases, <m> in true, k, pi, flow, time:
   B_<m>_P, B_<m>_M   both sectors, a pair of signs, to t = 1.26 (dumps every 0.1)
+  B_<m>_Pu, .._Pd, .._Mu, .._Md   the same with the step times (1 +- 1e-12) (card check)
   N_P, N_M           the same pair without the option
   B_old_P            B_true_P with OLD (bytes of the existing member)
   S_<m>_P, S_<m>_M   scalar sector alone, a dump with the kick fields at every cycle
@@ -53,9 +54,11 @@ def case(name):
     assert m in MEMBERS, name
     mem = ["scalar_field/noise_kick_consistent=" + m]
     if kind == "B":
-        sign = ["scalar_field/noise_mode_scale=1.0"] if rest[0] == "P" else [
+        sign = ["scalar_field/noise_mode_scale=1.0"] if rest[0][0] == "P" else [
             "scalar_field/noise_mode_scale=-1.0", "scalar_field/noise_tensor_scale=-1.0"]
-        return "k2", exe, kb.PAIR + sign + mem
+        # rounding realisations of the card check: the step changed by 1e-12 either way
+        real = {"u": [kb.UP], "d": [kb.DN]}.get(rest[0][1:], [])
+        return "k2", exe, kb.PAIR + sign + real + mem
     if kind == "S":
         s = "1.0" if rest[0] == "P" else "-1.0"
         return "k2", exe, kb.SCAL + ["scalar_field/noise_mode_scale=" + s,
