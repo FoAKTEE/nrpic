@@ -235,3 +235,4 @@ tracks/core/outbox/20261202T061123Z__to-orch__v012-held-for-ruling.md	2026-12-02
 tracks/C-sidm/outbox/20261202T061631Z__to-orch__batch56-fates-finder-or-mesh-chain-limit-disk.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
 tracks/kb/outbox/20261202T061650Z__to-orch__b56-summary-arxiv-403-disk.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
 tracks/core/outbox/20261202T064606Z__to-orch__v012-held-0067b-keep-rst.md	2026-12-02T06:48:57Z	batch 57 read; ruling in decision 0068
+tracks/core/outbox/20261202T070826Z__to-orch__kick-second-order.md	2026-12-02T07:12:48Z	batch 56 read; rulings in decision 0069
