@@ -1,0 +1,109 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-071418-820af7d",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "Q12m: restart_test.py with the release candidate's serial build against release core-v0.11, from the merge commit b1947f42 (prediction Q12m, JOURNAL.md batch 58)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/core/analysis/restart_finder/restart_test.py",
+    "--exe",
+    "/data/haiyangw/nrpic/scratch/core/tmp/trial_v012/.work/build_cpu_v12rc/src/athena",
+    "--ref-exe",
+    "/data/haiyangw/nrpic/.work/build_cpu_v11/src/athena",
+    "--out",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "820af7d49cf78b60e493773a5dc0552b27794b7d",
+    "branch": "core/nrpic",
+    "dirty": false,
+    "merge_base_main": "d4e302d65dbe5911576c731e3824d5fd28edf8ad",
+    "worktree": "wt/core"
+  },
+  "code": {
+    "core_tag": "core-v0.11",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "25e6058fd21f1abb9ff587ca6473829a4d249c698519a8a9582186d9c7434dad",
+    "machine_file_sha256": "ba1359c65eab8915748d8d56855e3069bddd186375cbd1c644e507d108bb38e7",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/restart_finder/restart_test.py",
+      "role": "argv",
+      "sha256": "e310e9e9953f2bf4932cb709f081b3556fdbbba82c7f1f310378def11ecdd17c",
+      "bytes": 18373,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/trial_v012/.work/build_cpu_v12rc/src/athena",
+      "role": "argv",
+      "sha256": "36c641be503086a7994fe98ca18ff9851818f6eaf94bdd6a3026907094ca8cf4",
+      "bytes": 279000960,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/.work/build_cpu_v11/src/athena",
+      "role": "argv",
+      "sha256": "21b0efa2ecd77c6e347b5ebca2e51fe4b431d0ad62f3668ed40c9120a9ddc5e2",
+      "bytes": 275441600,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261202-071418-820af7d",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T07:14:20Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 3,
+    "runs": 1839,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
