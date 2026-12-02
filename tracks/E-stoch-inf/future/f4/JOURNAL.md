@@ -182,3 +182,45 @@ same seed 20261202):
   by at least a factor 2; if it changes by less than 20 per cent, the step is not its cause and the cause is left
   open (candidates: the R^NR estimator's terms near the dip, where its chi and phi parts cancel; the lockstep's
   background).
+
+## Entry 7 (2026-12-02 11:05 UTC): outcomes P1-P7, Z1-Z2 (registered reading E-20261202-103351-2d96586)
+
+Runs: S32_w02_c10 E-20261202-092814-8ccf310, S32_w02_c05 E-20261202-092917-e7142a2, S32_w02_c025
+E-20261202-092921-c84f9f6, S32_w01_c025 E-20261202-094138-7070f1c, R32_w02_c05 E-20261202-094531-a9f15a6 (all release
+core-v0.12 processor build, one thread, exit 0; 704, 1424, 2971, 2965, 2442 s). Figures read: fig_f4_paired,
+fig_f4_ref, fig_f4_step, fig_f4_con (and the reworked figure code on the same json, development check). Box R is
+judged in entry 8 (its first run is invalid as a test, entry 6).
+
+- P1 HELD (box S): exit 0, all histories finite; box mean of phi against f4ref's background (same table) at every
+  dump: max 3.1e-7 (c10), 1.2e-7 (c05), 5.4e-9 (c025), 2.5e-8 (w01_c025). R32_w02_c05: 3.6e-3 (wrong table).
+- P2 HELD: paired leg (NR over the realisation's own linear power, sampling-free) max 6.98e-3 at every cfl (largest
+  at the top shell |n|^2 = 64, 5.6 k0, and the same for every step: a mesh term), |n|^2 <= 16: 2.8e-4 (c025),
+  4.2e-4 (w01_c025). Inside 2 and 1 per cent.
+- P3 HELD: lockstep |R_k|^2 against f4ref at t = 5: max 4.65e-5, 1.93e-6, 7.83e-8 for cfl 0.1, 0.05, 0.025, factors
+  24.1 and 24.6 per halving (order 4.6).
+- P4 FAILED as written: the NR change c10->c05 over c05->c025 is 23.9 (median over |n|^2 >= 3) but 2.35 and 2.21 at
+  |n|^2 = 1 and 2 (the alternating error of entry 6) and 1.9-2.7 at |n|^2 = 30, 32, 43 where both changes are below
+  1.1e-6 (zero crossings of the change near 3.9 and 4.6 k0). Second clause held: c10->c05 reaches 2.2e-3 (|n|^2 = 1).
+- P5 HELD: exact-formula leg, one seed, 54 shells all inside 0.01 + 3/sqrt(M_n) (worst 0.80 of the tolerance);
+  chi^2 over |n| <= 4: 9.37 for 14 shells (9.49 for w01), below the 99th percentile 29.1. (Tests the realisation.)
+- P6 HELD: the w pair (0.01 over 0.02 at cfl 0.025) changes the NR power by +0.52 to +0.53 per cent at 2-3 k0, my
+  reference's ratio +0.52 to +0.53 per cent; NR minus reference at most 7.1e-4, at |n|^2 = 1 (where the two members'
+  paired errors, +4.2e-4 and -2.8e-4, differ by that), 1.9e-4 at every other shell.
+- P7 FAILED as written (Hamiltonian part): <|H|/[H]> before the kink 8.4e-13, at the crossing 8.9e-10 (c10, x1057),
+  6.4e-11 (c05, x76), 6.1e-11 (w01_c025, x73), 1.0e-11 (c025, x12). The spike is set by dt/w, not dt: the two
+  members with dt/w = 0.49 agree within 4 per cent though their dt differ by 2 (a test that could have failed); it
+  falls as order 3.8 then 2.7 with dt/w, and is gone by t = 2 (back to the members' common curve). Momentum part held
+  during the crossing (x2.1 at c10, x1.0 otherwise), but <|M|/[M]> then grows to 4.1e-3 at t = 3 identically in every
+  member (independent of dt and w: a mesh term, the 32^3 gradients of the modes that are near the horizon after the
+  kink) and falls to 2.9e-4 at t = 5. Health criterion of CARDS.md rewritten on these numbers.
+- Z1 HELD: sigma_deltaN / sigma_lin,own,late = 1.00024, 1.00026, 1.00026, 1.00026 (c10, c05, c025, w01_c025);
+  sigma_deltaN = 0.07333 (w02), 0.07347 (w01). Against the lockstep sigma at t = 5 (not yet frozen) the ratio is
+  1.0013.
+- Z2 HELD: power of the zeta map outside the injected modes 6e-16 of its variance (zero to rounding; the measure
+  finds 3.7e-2 for zeta + 5 zeta^2, development check); skewness 0.033 for every box-S member (the same draws). The
+  map is linear to rounding here because on the lower slope N(phi) has d2N/dphi2 = V''-free slow roll: the
+  quadratic term is (V'/2V) delta phi ~ 1e-8 of the linear one; and phi, Pi themselves carry no power outside the
+  injected modes (0 and 4e-16), chi 5e-12, K 1e-8. So the 32^3 runs say nothing about f_NL beyond "consistent with
+  STOLAS's -1.44e-3 +- 2.77e-3 (L761)"; any statistic beyond first order depends on the second-order completion of
+  the kicks (decision 0069), which these first-order runs do not contain.
+- Z3: deferred to the final reading (dump 3 of S32_w02_c10 with `f4_zeta.py --dump-index 3`).
