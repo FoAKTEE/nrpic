@@ -285,3 +285,10 @@ refuted above 3.
   second-order part enters at third order, confirmed by the zeta/-R ratio 1.0009). It is still read with the
   first-order kick, and the gauge of the TT field (geodesic slicing, zero shift) is not mapped to a published
   convention (decision 0069 item 2(e)): no comparison with a published induced-tensor formula is made.
+
+Record (05:35 PST): unregistered development passes exist in scratch/E-stoch-inf/tmp/f7/ (dev1: test script with 2
+seeds; devT: tensor reader on SR128T with 2 surrogates; devG3T: R2b on 3 pairs; replot: figure trial). They were run to
+find bugs, are not cited anywhere, and every number in entries 2-5 comes from the registered runs named there.
+Open at the end of this session: the analytic tensor template (T10 uses a Monte-Carlo one); finer high-k bins for the
+amplitude (T6); a <zeta h h> estimator; the per-configuration shape of the induced <zeta zeta h> (R2b caution); the
+remaining 112 G3 pairs for R2b; mesh dependence of R1 (needs q0152-q0154 read with --save-fields).
