@@ -78,6 +78,9 @@ KCH = "tracks/E-stoch-inf/kick2/check/CHECK.md"                # second-agent ch
 R1J = "tracks/E-stoch-inf/future/round1/JOURNAL.md"            # card readings of F1 and F3 (batch 59, entry 4)
 F12J = "tracks/E-stoch-inf/future/f12/JOURNAL.md"              # several fields on release 0.12 (batch 59)
 F4J = "tracks/E-stoch-inf/future/f4/JOURNAL.md"                # Starobinsky kink on release 0.12 (batch 59)
+TT2C = "tracks/E-stoch-inf/tt2/check/CHECK.md"             # second-agent check of the second-order TT reference (batch 64)
+FAMC = "tracks/E-stoch-inf/kick2/family_check/CHECK.md"     # second-agent check of the kick family (batch 65)
+F1KR = "tracks/E-stoch-inf/future/f1_kernel/README.md"      # radiation-era kernel (batch 64)
 GAPS = "tracks/E-stoch-inf/repro/gaps/note/ledger_rows_gaps.csv"  # rows of the reproduction gaps (batch 59), each with its run
 
 # Definitions behind the rows of each section (verifier, weakest point 2): printed under each table.
@@ -418,6 +421,12 @@ ROWS = [
     ("Beyond the two papers", "F4, Starobinsky kink, 64^3: delta-N sigma over the realization's frozen linear sigma", "q", (F4J, 333, "1.00047 of the realisation's frozen linear sigma", "1.00047"), None, NONE),
     ("Beyond the two papers", "F12, turn: delta-N f_NL; one-point skewness in a 32^3 box against its Gaussian sampling sd", "q", (F12J, 89, "delta-N f_NL: 0.0140", "0.0140; 3.4e-6 against 0.157"), None, NONE),
     ("Beyond the two papers", "F12, turn: transfer T_RS of the mesh against an own integration, |n|^2 <= 9; all shells", "q", (F12J, 131, "1.4e-6 at |n|^2 <= 9", "1.4e-6; 2.6e-4"), None, NONE),
+    ("Beyond the two papers", "Kick family: local coefficient of zeta moved by the proper-time and equal-e-fold members; their separation; span of the family (32^3, |n| <= 8)", "q", (FAMC, 197, "1.3e-4 and 5.0e-4 of itself, 3.7e-4 apart", "1.3e-4, 5.0e-4; 3.7e-4; 2.9 per cent"), None, NONE),
+    ("Beyond the two papers", "Kick family: level 2 of P1 against level 0, change of the local coefficient of zeta", "q", (FAMC, 29, "+4.43e-3 of itself", "4.4e-3"), None, NONE),
+    ("Beyond the two papers", "Second-order TT field of sign pairs: independent route against the even part, |n|^2 <= 16, scalar sector; both sectors", "q", (TT2C, 137, "1-3e-4 (scalar, Q4)", "1e-4 to 3e-4; 8.8e-4"), None, NONE),
+    ("Beyond the two papers", "Induced-wave kernel: monochromatic case against its closed form", "q", (F1KR, 45, "to 5.6e-13", "5.6e-13"), None, NONE),
+    ("Beyond the two papers", "Induced-wave kernel: fraction of the induced spectrum a 256^3 box holds, k = 1 and k = 64", "q", (F1KR, 96, "0.79, 0.78", "0.79 to 0.24"), None, NONE),
+    ("Beyond the two papers", "Hybrid non-Gaussian term at the G3 f_NL: change of Omega_GW at its peak", "q", (F1KR, 127, "Omega by 7.9e-4", "7.9e-4"), None, NONE),
 ]
 
 

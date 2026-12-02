@@ -824,3 +824,14 @@ detection 4.88 MB (committed). Checker: hits as before (long decimals of Sec. V,
 legends of the scripts); the new section adds one (f_NL = 0.014), kept. Pages 19-20 (new section), 25 (verdict table of
 repro/gaps) and 41 (new ledger table) read at 75 dpi. One wording change after reading (statistics "beyond first order",
 not "beyond its variance", decision 0069), recompiled, 44 pages.
+
+## entry 43 (2026-12-02 17:50 UTC, lead of E, batch 66): predictions before R25
+
+Changes: section "Beyond the two papers" brought to decisions 0074-0076 (what selects the second-order kick, with the
+bracket sentence of kick2/family_check/CHECK.md section 8 and its three numbers; the second-order TT field of sign
+pairs with tt2/check's two changes; induced waves after inflation with the amended non-Gaussianity sentence of
+decision 0076 item 3; the table-potential defect and which numbers it could touch); six ledger rows (type q) quoting
+family_check CHECK.md lines 29 and 197, tt2/check CHECK.md line 137, f1_kernel README lines 45, 96, 127.
+Predictions: run_all completes; ledger.py passes every quoted line (six new rows found); the PDF compiles with 0
+undefined references; page count 44 or 45; size above 5 MB before ghostscript (the trap of HANDOFF). Refuted by a
+ledger stop or an undefined reference.
