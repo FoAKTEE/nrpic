@@ -313,7 +313,7 @@ Predictions (decks `problems/scalar/sr_stochastic.athinput` = SR and `usr_stocha
    are closed as failed and are not read. The one-draw members of the set are valid (the
    default path): they agree with the twin to 4e-9 (slice) and 4e-7 to 4e-6 (t = 0.98, 1.96).
 
-## Entry 6 (13:27 PST): outcomes with the repaired build (T1, T2, T3, T4, T9)
+## Entry 6 (13:25 PST): outcomes with the repaired build (T1, T2, T3, T4, T9)
 
 Runs: eight seeds 20261202 to 20261209 on SR32 and US32 to t = 2, one draw (option absent;
 core-20261202-205648-1e10d29, its members `absent`) and two draws (core-20261202-211139-b5c14a8);
