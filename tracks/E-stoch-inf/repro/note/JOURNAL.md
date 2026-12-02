@@ -755,3 +755,14 @@ tail rows, the changed label of row 163, the new mesh row (2.713e-03, 2.162e-03;
 caption and the four new or relabelled tensor rows; every figure PNG byte-identical to R21's. Compile: no undefined
 references or citations, 39 or 40 pages, PDF under 5 MB after ghostscript. Refuted by a stopped script, a changed figure,
 or a ledger difference outside the rows named.
+
+## Entry 38 (2026-12-01 16:02 PST, lead of E, batch 54): outcome of R22 (E-20261201-235704-62008b5)
+
+Entry 37's predictions hold: checks.json all true; no stop (every quoted line and every verifier line found); every
+figure PNG byte-identical to R21's (cmp over all PNGs: no difference); ledger.csv equal to R21's up to the run's own id
+except the 19 checked tail rows (Check column now "yes" or "differs" with the verifier's value and line), the label of
+row 163, the new mesh row (2.713e-03, 2.162e-03; 2.649e-03, 2.098e-03, run E-20261201-233212-8685893, as predicted) and
+the T3 row plus four tensor rows. Compile with the checker: 0 undefined references or citations, 0 overfull boxes, 39
+pages; checker hits only in the kinds accepted before (script legends). PDF 5.36 MB, ghostscript /default with
+duplicate-image detection 4.81 MB (committed). Pages 14 (Secs. VI C-D), 19 (Sec. VII end), 35 and 36 (Tables XVI, XVII)
+read at 75 dpi: text and tables as intended.
