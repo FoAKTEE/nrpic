@@ -2002,3 +2002,64 @@ N-z128 (A-20261125-160633-e38d321/N-z128; S1L's Newtonian control, DERIVATION_C.
 particles on a 64^3 mesh, 4.55 t_H) enter c of S1L. Prediction [JUDGEMENT]: a pancake along z inverts J in the same
 snapshot as the z separation (J is the product of the three stretches, two of them near 1): N-z128 J bracket eta
 (5.5, 5.6] = (3.588, 3.734] t_H, N-z (6.1, 6.2]. Refuted: J at another snapshot.
+
+### Outcomes: J reader (runs A-20261202-105640-a3215a1, A-20261202-105929-b9e7a1b, closed; fig_NM_check.png and fig_NP0_check.png looked at), NP and NM against 21:45, summary A-20261202-110046-9bb3966 (newton_measures.py; fig_newton_measures.png looked at) - 03:05 PST
+- J reader prediction of 02:56 HOLDS in all four runs: the separation measure reproduces each a2_crossing bracket; J
+  inverts one snapshot earlier in N-P0 (eta (6.2, 6.3], at the off-centre cell (32, 30, 30), J = -5.0e-5, while the
+  central cell still has J = +2e-6), at the same snapshot in N-q128, NP and NM. Prediction of 03:04 HOLDS: N-z128 and
+  N-z invert J at the snapshot of their z separation. The J measure here is the one a2_invariant.py uses for the GR
+  members (min over the lattice of the forward-difference J; a2_invariant.py line 117), not the central-cell J of the
+  checker's p0l_check (CHECK.md 2.5): the two differ by one snapshot on N-P0 and NB.
+- Every Newtonian control in both measures, t/t_H (interpolated; J linear in sign(J)|J|^(1/3)) [VERIFIED by the runs]:
+  | control | h_p | h_m | separation | J | lateness, J, vs 3.716 |
+  | N-P0 | 0.3125 | 0.156 | (4.863, 5.041] 4.918 | (4.689, 4.863] 4.793 | +29.0 (26.2-30.9) per cent |
+  | NB (box 40) | 0.3125 | 0.156 | (4.863, 5.041] 4.919 | (4.689, 4.863] 4.784 | +28.7 (26.2-30.9) |
+  | NP | 0.156 | 0.156 | (4.689, 4.863] 4.771 | (4.689, 4.863] 4.743 | +27.6 (26.2-30.9) |
+  | N2 | 0.156 | 0.078 | (4.036, 4.193] 4.180 | (4.036, 4.193] 4.131 | +11.2 (8.6-12.8) |
+  | NM | 0.3125 | 0.078 | (2.445, 2.558] 2.513 | (2.445, 2.558] 2.518 | -32.2 (-34.2 to -31.2): EARLY |
+  | N-z128 (S1L) | 0.3125 | 0.156 | (3.588, 3.734] 3.622 | (3.588, 3.734] 3.648 | triaxial |
+  | N-z (S1L) | 0.3125 | 0.3125 | (4.520, 4.689] 4.554 | (4.520, 4.689] 4.587 | triaxial |
+  | N-q128 (S1L-q) | 0.3125 | 0.156 | (29.283, 29.869] 29.346 | (29.283, 29.869] 29.476 | triaxial |
+- NP: REFUTED (predicted [3.95, 4.45] t_H, refuted at or after 4.60; measured (4.689, 4.863] in both measures). The
+  particle count alone does not cure the lateness: at the mesh 0.156, halving the particle spacing leaves the J bracket
+  of N-P0 unchanged (27.6 against 29.0 per cent interpolated, the same snapshot interval).
+- NM: REFUTED as written (predicted [4.60, 5.10], refuted at or before 4.45; measured (2.445, 2.558]). The meaning I
+  attached to the clause ("the mesh alone cures most of it") is NOT what happened: NM crosses 32 per cent BEFORE the
+  continuum central collapse, so it overshoots instead of converging. Its minimum separation leaves the Zel'dovich curve
+  already near 0.3 t_H (NM/a2/fig_a2_crossing.png), far earlier than in N-P0 or NP. Reading [JUDGEMENT, no run tests
+  it]: with a quarter of the particle spacing per mesh cell, the cloud of each particle is a quarter of the spacing
+  wide, and the force near the peak is that of the individual particles (discreteness), not that of the smooth peak.
+- What the four together establish (J measure; two points per leg, so no asymptotic order is claimed):
+  (1) The spacing between the particles does not set the lateness while the mesh is at least half the particle spacing:
+      N-P0 -> NP (h_p halved at h_m = 0.156) does not move the J bracket. [VERIFIED by the pair]
+  (2) The mesh sets it: NP -> N2 (h_m halved at h_p = 0.156) takes the lateness from 27.6 to 11.2 per cent, a factor
+      2.46, apparent order 1.30 (1.0 to 1.9 from the brackets). N-z -> N-z128 (triaxial, h_m halved at h_p = 0.3125)
+      moves the crossing 4.587 -> 3.648 in the same sense. [VERIFIED by the pairs; the order is arithmetic on two points]
+  (3) The mesh can only be refined together with the particles: at h_m = h_p/4 (NM) the crossing is early by 32 per
+      cent, so N2's 11.2 per cent is the lateness of a member whose mesh is half its particle spacing, and the next
+      step down needs both halved again (h_p 0.078, h_m 0.039). [VERIFIED that NM is early; the cause is JUDGEMENT]
+  So the lateness of the spherical member is, in the Newtonian controls, a matter of the MESH (the force and deposit
+  scale), falling roughly as h_m^1.3 between 0.156 and 0.078, with the particle spacing a limit (h_p <= 2 h_m) and not
+  a cause. This changes the reading of the batch-49 judgement "under-resolution of the peak by the particle lattice
+  and its deposit": it is the deposit and force scale, not the particle lattice. For the GR members the analogue of
+  h_m is the scale of the source, which is the root level (h_root = 0.3125 = h_p) wherever the cap is at the root.
+- Consequence for c (risk 70) [arithmetic on the numbers above]: the triaxial Newtonian references (N-z128, N-q128)
+  have the same bracket in both measures, so every c of S1L and S1L-q stands (S1L 1.14-1.32 with RR3). The spherical
+  reference N-P0 moves one snapshot earlier in J: if the GR side of c_sph (CHECK.md 2.5: 0.985-1.067) was read with the
+  central-cell J, both sides need the global J; with the GR bracket unchanged c_sph rises by about 0.08 to 1.07-1.15
+  [TO VERIFY: the checker's GR bracket in the global J; for the fresh reader].
+
+### Expectation for P2p written BEFORE it runs (03:05 PST; the 10:06 prediction (ii') stays on record as written)
+By (1), at fixed source scale the particle count does not move the Newtonian crossing. P2p keeps P0L's source scale
+(the cap stays at the root level below 4 rho_m; core's answer), so I now expect P2p (ii') [tau in 47-56] to FAIL:
+P2p's first crossing on the probe's proper time at tau in [56, 63] (lateness against its own slice's 44.8-46.6 near
+P0L's 33.5 per cent). Refuted (the particle count does shorten the GR lateness, unlike Newton): tau below 55.
+
+### Predictions N64 and NP64 before their runs (03:05 PST): the Newtonian twins of the root-capped source
+res_newton.sh modes N64 (P0's 64^3 particles on a 64^3 mesh: h_m = h_p = h_root = 0.3125, P0L's source scale) and NP64
+(ID2's 128^3 particles on a 64^3 mesh: P2p's twin), v0.10 threaded processor build, 3 threads each, to eta = 8.0
+(8.5 t_H); readers a2_crossing.py inside and crossing_check.py after.
+- N64: first J inversion in [5.4, 6.7] t_H (lateness 45-80 per cent; from N-z/N-z128 = 1.257 applied to N-P0's 4.793:
+  6.03). Refuted: below 5.2 (the mesh dependence flattens above h_m = 0.156) or none by 8.5.
+- NP64: within one snapshot of N64 in J (the particle count does not matter at fixed mesh, as N-P0/NP). Refuted: NP64
+  earlier than N64 by two snapshots or more (then at the coarse mesh the particles do matter, and P2p may hold).
