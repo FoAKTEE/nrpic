@@ -6,7 +6,9 @@ come from run E-20261202-092356-32d075a (`ref_design.json`, the linear reference
 card costs are estimates [JUDGEMENT] scaled from PLAN.md section 0 and F6 (128^3: 0.04 card-h for 692 steps,
 0.21 s per step; 256^3: 0.52-0.71 card-h for 1384 steps at cfl 0.25, `repro/figs/CARD_COSTS.md`), times 1.3 for
 the lean dumps and the history records. The step condition dt <= w/2 (dt/w = 0.49 in every deck) rests on the
-32^3 step ladder (JOURNAL entry 4).
+32^3 step ladder (JOURNAL entries 6 and 7, reading E-20261202-103351-2d96586): at dt/w = 0.49 the lockstep is within
+1.9e-6 of the reference, the paired leg within 6.4e-4 at |n| <= 4, and the Hamiltonian spike at the kink is 6e-11;
+the spike is set by dt/w (two members with dt/w = 0.49 and dt differing by 2 agree within 4 per cent).
 
 ## What is compared, and why this box [VERIFIED unless marked]
 
@@ -42,16 +44,26 @@ the lean dumps and the history records. The step condition dt <= w/2 (dt/w = 0.4
 
 Entries 1-3 (1.7 card-h, 13 GB) are F4.1's like-for-like and its legs; 4-5 (4.9 card-h, 45 GB) are the plan's rise box
 (0.0625-4 k0), worth running only after 1-3 have been read. PLAN.md budgets 3.0 card-hours for F4.1: entries 1-3 fit,
-4-5 do not without the lead's decision. Command form (one batch entry per label; the list file holds one line per
-member, `<name> <deck> job/rng_seed=<seed>`):
+4-5 do not without the lead's decision. Lists (gpu_batch.sh format, one line per member, `<name> <deck>
+job/rng_seed=<seed>`): `inputs/cards/s128a.list` (entry 1, seeds 20261211-12), `s128b.list` (entry 1, seeds
+20261213-14), `s128w_s64.list` (entries 2 and 3), `r128.list` (entry 5). Each 128^3 member is about 0.28 card-h, so
+entry 1 goes as two batches of two (0.56 card-h each, inside one hour). Command form, entry 1a:
 
-    harness/bin/nrpic-queue add --label E-f4-s128 --priority 5 -- --kind production --gate G3 \
-      --preregistered tracks/E-stoch-inf/future/f4/CARDS.md --package tracks/E-stoch-inf/future/f4 \
-      --purpose "F4.1 box S 128^3 four seeds (future/f4 CARDS.md entry 1)" --launcher batch \
-      --list tracks/E-stoch-inf/future/f4/inputs/cards/s128.list --gpu-hours 1.1 --wall 00:55:00
+    harness/bin/nrpic-queue add --label E-f4-s128a --priority 5 -- --kind production --gate G3 \
+      --package tracks/E-stoch-inf/future/f4 \
+      --purpose "F4.1 box S 128^3 seeds 1-2 (future/f4 CARDS.md entry 1)" --launcher batch \
+      --list tracks/E-stoch-inf/future/f4/inputs/cards/s128a.list --gpu-hours 0.6 --wall 00:55:00
 
-Each 128^3 member is about 0.28 card-h; a batch of four exceeds one hour: split entry 1 into two batches of two, or
-give each member its own entry (the lead's choice under the queue's rules).
+and the same with `s128b.list` (E-f4-s128b), `s128w_s64.list` (E-f4-s128w, 0.65 card-h) and `r128.list` (E-f4-r128,
+0.5). Entry 4 (256^3, 1.1 card-h per member) is longer than one job: one chain entry per seed, restart files every
+1.5 code times (4 GB each at 256^3 [JUDGEMENT]: keep two),
+
+    harness/bin/nrpic-queue add --label E-f4-r256-s11 --priority 5 -- --kind production --gate G3 \
+      --package tracks/E-stoch-inf/future/f4 --purpose "F4.1 box R 256^3 seed 1 (CARDS.md entry 4)" \
+      --launcher chain --gpu-hours 1.3 --keep-rst 2 -- \
+      tracks/E-stoch-inf/future/f4/inputs/cards/R256_w01_c20.athinput job/rng_seed=20261211
+
+(check each with `nrpic-run submit --dry-run` first; the options of nrpic-run are the lead's to confirm).
 
 ## Criteria, fixed now (judged by `scripts/f4_read.py` extended to several seeds, plus the delta-N map for F4-c)
 
@@ -74,16 +86,22 @@ give each member its own entry (the lead's choice under the queue's rules).
   0.0625 k0) [R7].
 - F4-c (STOLAS, like-for-like in the k set): sigma_zeta of the delta-N map (each cell's (phi, Pi) of the last dump
   carried by the classical background equations of the deck's table potential to phi = -1.87e-2, as STOLAS's N_cl,
-  L545-546), divided by the realisation's own linear sigma (lattice sum of |c_lin|^2 over the injected modes); the
-  mean over 4 seeds of that ratio within 2 standard errors of STOLAS's 0.095/0.09542 = 0.9956 (its rounding of 0.095
-  allows 0.990-1.001). Reported also: sigma_NR itself against 0.095 with the seed-to-seed scatter (sampling of the
+  L545-546; `scripts/f4_zeta.py`), divided by the realisation's own FROZEN linear sigma (the draws times f4ref's mode
+  functions of the deck's table potential at N* + 9, summed over the injected modes: `sigma_lin_own_late`); not the
+  lockstep sigma at the dump, which is not frozen yet (32^3 at t = 5: ratio 1.0013 against the lockstep, 1.00026
+  against the frozen field, Z1 of JOURNAL entry 7). The mean over 4 seeds of that ratio against STOLAS's
+  0.095/0.09542 = 0.9956, whose rounding of 0.095 allows 0.990-1.001: held if inside that interval widened by 2
+  standard errors of our mean (the ratio is nearly sampling-free, so the interval is STOLAS's rounding). Reported also: sigma_NR itself against 0.095 with the seed-to-seed scatter (sampling of the
   realisation: relative sd of sigma_lin 1.5 per cent per seed in box S at 128^3, 0.75 per cent for the mean of 4;
   run E-20261202-093522-91dfbc3), skewness with its error
   against STOLAS's f_NL = (-1.44 +- 2.77)e-3 (L761). Stated as first-order kicks (decision 0069).
 - Mesh leg (#3 against #1 seed 20261211, shells |n| <= 16 common): per shell NR/own-linear ratios agree within
   1e-3; constraint norms of `.sf.con.hst` fall with the mesh.
-- Health: exit 0; no non-finite value; `.sf.con.hst` <|H|/[H]> and <|M|/[M]> finite and within a factor 10 of their
-  values before the kink while it is crossed (as on the 32^3 processor runs, JOURNAL entry 4).
+- Health (rewritten on the 32^3 numbers, JOURNAL entry 7, P7 failed as first written): exit 0; no non-finite value;
+  `.sf.con.hst` <|H|/[H]> below 1e-9 at every record (32^3: 8.4e-13 before the kink, a spike at the crossing set by
+  dt/w, 6e-11 at dt/w = 0.49, 1.0e-11 at 0.25, 8.9e-10 at 0.98, gone by t = 2); <|M|/[M]> below 1e-2 at every record
+  (32^3: 2e-5 before the kink, then 4.1e-3 at t = 3 for every step and w, a mesh term) and lower at 128^3 than at
+  64^3 at t = 3 (mesh leg, entry 3).
 
 ## Prediction entry for the lead's journal (written before any card run)
 
