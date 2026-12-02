@@ -479,3 +479,16 @@ with the step changed by 1e-12 either way (`nd_card_runs.py`); judged by `nd_car
   `NoiseTensorSetup`, four at the top of `NoiseTensorSynthesize`, two before the file name
   in `NoiseTensorHistory`; `utils/rng_mesh.hpp` one constant and one function before
   `StochasticModeStream`; `CMakeLists.txt` one line. Everything else is the new file.
+
+## Entry 10 (13:53 PST): the per-realisation reference with two draws against the runs
+
+Not predicted separately (it is the reference form of T2): `sf_tt2.Reference(draws =
+"independent", second_order = False)` stepped to the dump cycles against the two-draw runs of
+seed 20261202 (run core-20261202-215228-320a4fb, figure looked at). delta phi: 1.7e-9 (SR) and
+5.2e-11 (US) of the largest coefficient on the slice, 2.9e-7 and 3.0e-7 at t = 0.98, 2.0e-7
+and 3.5e-6 at t = 1.96; delta Pi 1.8e-12 and 6.2e-12, then 1.3e-6, 1.6e-6, 5.7e-7, 2.0e-5. The
+level of the one-draw reference (entry 6), so the three scalar lines that now go through
+`_amp` (slice and kick) are right; the tensor lines through `_tamp` were tested on the slice
+only (entry 7: 2.0e-7), not with the kicks. The second-order part of the reference (the TT
+field of one realisation) was not run with two draws.
+Both branches are pushed; posts to E-stoch-inf and orch are in `tracks/core/outbox/`.
