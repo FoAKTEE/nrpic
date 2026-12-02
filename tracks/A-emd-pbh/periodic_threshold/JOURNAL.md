@@ -2292,3 +2292,22 @@ claim of the second kind needs an offline search with start_scan (and trapped_to
   effect of 2026-12-01 04:35, "below the bracket width", holds). With RR1 (S1L-F), RR3 (S1L) and now RR2 (S1L-q) on
   v0.10, no number of (b), (c) or (d) rests on such a chain; P0L6's restart files serve (b) only with their build
   stated (0069 item 5), and no number of its physics enters a package.
+
+## 2026-12-02 06:19 PST (lead of batch 64): RR2-F, the strong form of clause (iii) on processors; prediction before the run
+What: the restart file rst/peak.00014.rst of RR2 (t = 360, the end of the run) continued ONE cycle on the release
+core-v0.10 threaded processor build (scratch/core/exe/core_nrpic_v10/athena_cpu_omp, 3 threads), finder_probe_box.py
+with a new set RR2, flow = shear, the deck's grid 16/8; restart output replaced by a log (no file written). Probes:
+(1) the deck rule from 0.16 (reproduces the run's search); (2) the deck rule with trapped_tol 0.05 and start_scan 24
+over [0.005, 0.6]; (3) the deck rule with trapped_tol 0.05 from 0.05; spheres (one flow iteration: the surface
+integral of the expansion of the round sphere itself) at r = 0.01, 0.02, 0.05, 0.1, 0.16, 0.3.
+Predictions [JUDGEMENT; the triaxial S1L at four times the amplitude found its first horizon 108 time units after its
+first crossing, RR1/RR3; S1L-q crossed only 15 before this slice]:
+- F1: probe (1) ends at reason 4 after 2 iterations, as every in-run search (the offline repeat reproduces the run).
+- F2: probe (2) ends at reason 8 (no round sphere of the scan has a negative expansion), found 0.
+- F3: every sphere probe has a positive surface integral of the expansion (no round sphere about the centre is
+  trapped at t = 360).
+Refuted: any found row (then a trapped surface exists and the run's "no acceptance" was a missed horizon); a sphere
+with a negative expansion integral or probe (2) starting from a trapped sphere (the in-run flow missed a trapped
+region); probe (1) not at reason 4 (the offline repeat does not reproduce the run's finder: then F2/F3 say nothing
+about the run). If F2 and F3 hold, (iii) can be stated in the strong form for this slice only: at t = 360 no round
+sphere about the centre is trapped, and the trapped test, when on, rejects; it says nothing of earlier slices.

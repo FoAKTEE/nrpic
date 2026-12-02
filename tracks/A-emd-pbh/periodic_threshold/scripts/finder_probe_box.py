@@ -74,6 +74,15 @@ SETS = {
         ("deck rule from 0.16", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.16),
         ("deck rule from 0.1", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.1),
     ], spheres=[0.08, 0.12]),
+    # Batch 64 (RR2-F, JOURNAL 2026-12-02 06:19 PST): the strong form of RR2's no-acceptance clause at t = 360.
+    "RR2": dict(rst_output=7, searches=[
+        ("deck rule from 0.16", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.16),
+        ("deck rule, trapped_tol 0.05, start_scan 24 [0.005, 0.6]",
+         dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100", trapped_tol="0.05",
+              start_scan="24", start_scan_rmin="0.005", start_scan_rmax="0.6"), 0.16),
+        ("deck rule, trapped_tol 0.05, from 0.05",
+         dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100", trapped_tol="0.05"), 0.05),
+    ], spheres=[0.01, 0.02, 0.05, 0.1, 0.16, 0.3]),
     "FD_P0L6": dict(rst_output=7, searches=[
         ("new deck rule from 0.103", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.103),
         ("new deck rule from 0.15", dict(mass_tol="1.0e-5", flow_iterations="4000", polish_iterations="100"), 0.15),
