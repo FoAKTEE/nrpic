@@ -424,7 +424,7 @@ dependence on the amplitude. TEST (prediction now): the same pair at `noise_mode
 every dump from t = 0.4 to 2.0 (the even field is then 1e-7 a mode, far above rounding).
 If (b): d stays at 3e-2 to 7e-2. Refuted as (a) by any d above 5e-3.
 
-## Entry 7 (11:06): R5's diagnosis held; a claim of entry 1 is WRONG (orbit invariance)
+## Entry 7 (11:01): R5's diagnosis held; a claim of entry 1 is WRONG (orbit invariance)
 
 R5 diagnosis (run core-20261202-185046-32c4a8a): the emission sum with the mode
 functions of one classical realisation gives 29.06 (shell 1), 30.06, 30.09, 32.35 against
@@ -461,3 +461,46 @@ Consequences if it holds: `which = "orbit"` is an approximation (its error to be
 from the stored hemisphere runs), R4 and R5 are statements about the orbit
 representatives, and the F6 form as the code initialises it is not the isotropic vacuum:
 to be told to Track E and the orchestrator.
+
+## Entry 8 (11:04): outcomes of the amplitude test and of the anisotropy test; a test against runs
+
+F6 amplitude test (pair core-20261202-185330-0c06855 at scale 0.1, reading
+core-20261202-185754-5a1cbbb, `fig/fig_f6_tenth.png`): d = 1.76e-5, 1.1e-4, 3.07e-4,
+5.38e-4, 7.31e-4 at t = 0.40 to 2.02, against 1.8e-3 to 7.31e-2 at scale 1: one hundredth
+at every dump, correlation 0.9999997 or better. Predicted d <= 1e-3 if the departure is
+the fourth order of the run: HELD. So the kicks-off path of the reference agrees with
+AthenaK to 7e-4 at a tenth of the amplitude, and what remains scales as the amplitude
+squared; at scale 1 the F6 run at this H*/Mpl is not perturbative beyond a few per cent
+(fourth order 7 per cent of the second at t = 2 and growing).
+
+Anisotropy (run core-20261202-190130-3b6cd43, `fig/fig_aniso.png`): 16 cells, complex mode
+functions: spread of tr m_q within an orbit 5.9e-3 to 1.0e-2; with the real parts of the
+mode functions alone: 0 to 8.2e-16. Predicted below 1e-9: HELD. The pair sum is
+symmetric; the asymmetry is in the ensemble: one draw per pair +-k with a complex mode
+function is a travelling wave, and all of them travel into the hemisphere of the mode
+set. F6 deck, 32 cells, t = 1: the three axes of shell 1 at 0.926, 1.035, 1.039 of their
+mean (x lowest), the six face diagonals of shell 2 at 0.967 to 1.043: predicted more
+than 5 per cent, HELD (11). Error of `which = "orbit"` for a shell mean, from the stored
+hemisphere runs: -0.8 to -0.1 per cent at t = 1.96 and 2.95 on both decks, -0.5 to +1.0
+(slow roll) and up to +3.1 (inflection) at t = 0.98, up to +2.9 and +5.0 at t = 0.49.
+CORRECTIONS that follow: entry 1 (1.4) "invariant under the 48 lattice symmetries" is
+wrong: exact are only q -> -q; "orbit" is an approximation with the errors above; R4 (a
+ratio of ratios on the same representatives) and R5 (q = (1,0,0), (1,1,0), (1,1,1),
+(2,0,0); the classical emission sum used the same wave vectors) are statements about
+those wave vectors, not about shell means: the F6 shell-1 mean is 1/0.926 times the
+x-axis value at t = 1.
+
+A consequence that RUNS can refute (prediction now): a travelling wave carries momentum.
+The box mean of Pi D_a phi of ONE run is, at second order, sum over the hemisphere of
+|a_k|^2 2 q_a(k) Im[T^P_k conj(T^f_k)], with no dependence on the phases of the draws
+(so it needs no sign partner and does not average out), and since every k of the
+hemisphere has q_x >= 0 the x component adds up while y and z get contributions from the
+planes n_x = 0 and n_x = n_y = 0 alone. Predicted for the members of R2 (dumps at t =
+0.98, 1.96, 2.95; D_a the first difference of the code) and for the F6 pair at scale
+0.1: the measured box mean of Pi D_x phi equals that sum with the seed's |a_k|^2 within
+1e-3 (kick decks) and 1e-2 (F6); it is NOT zero: more than 20 standard deviations of the
+seed scatter away from zero; |y| and |z| below a third of |x| in the ensemble mean.
+Refuted if the measured mean is consistent with zero or differs from the sum by more
+than 5 per cent. If it holds, every run of these decks has a homogeneous momentum
+density 8 pi <S_x> that no solution of the momentum constraint on a torus can carry:
+to be told to Track E (its momentum-constraint residuals) and the orchestrator.
