@@ -47,7 +47,7 @@ class TablePot:
 
     def _eval(self, phi):
         x = np.asarray(phi)
-        dt = x.dtype if x.dtype == LD else np.float64
+        dt = LD if x.dtype == LD else np.float64
         p0, h = dt(self.p[0]), dt(self.h)
         s = (x - p0)/h
         lo = s <= 0
