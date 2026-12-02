@@ -56,7 +56,45 @@ fields, a run of four rolling fields, an MPI build, Track E's M4 and M8 as E wro
 | Track E's independent check (own derivation of the linearised constraints, own decks, direct test of the noise correlation with a negative control) | `tracks/E-stoch-inf/future/mf_check/CHECK.md` on track/E-stoch-inf (14e7ed1d) | "blocking for a release: none" (section 3); decision 0063 item 4: no third reader needed |
 | MPI smoke test | none | NOT DONE: no MPI build of the branch; several fields stop on several ranks by design |
 
-## Card check (q0145, NOT RUN)
+## Card check (q0145): judged in batch 55, clause K3c failed as written: HELD FOR RULING
+
+Run core-20261202-042915-2bbc068 (queue entry q0145, Slurm job 6045, COMPLETED with exit
+0:0 in 1 min 12 s, 2026-12-02 05:21:38Z to 05:22:50Z; six cases, rc = 0 each; closed with
+`nrpic-run finish`, its registration brought in from core/multi-field f6f5ac11). Read by
+`analysis/b55/mf_card_judge.py` (the branch's `mf_card.py` run unchanged inside it; no path fix
+was needed): core-20261202-053818-e501fe0 (first reading; K3c compared t = 1.5217 on the card
+with t = 1.5 of K3P, two different times, not judged) and core-20261202-060615-d1f48d2 (second
+reading against K3P2, core-20261202-054234-383dbc3, the processor run whose second dump falls
+at the card's cycle); per-shell breakdown core-20261202-060947-86b5e38. Rules of judgement:
+prediction KC (`JOURNAL.md`, batch 55, 05:37Z), before any number was read. Figures
+`fig_kc.png` (both readings), `fig_k1_desitter.png`, `fig_k_card.png`, `fig_k5_odd.png`,
+`fig_k3c_shells.png` looked at.
+
+| Clause (rewritten 21:16Z, batch 52) | Bound | Card against processor | Verdict |
+|---|---|---|---|
+| K1c fields phi_1, phi_2 at the last dump, k1_ds32 against a/ds of 7cadfe5 | 1e-6 of rms (expected 1e-9) | 6.7e-15, 7.7e-15; at most 3.2e-14 over ten dumps | held |
+| K1r T2 reader: e_lat max per field, lockstep max | 1e-6 absolute | 2.3e-14, 2.5e-14 (e_lat 2.6645799e-5, 2.9469823e-5 on both), 3.8e-15 (lockstep 1.11494e-4 on both) | held |
+| K2 Q error per dump (dumps 2 to 10), k2_dq32t against e/tboth | 20 per cent | at most 1.9e-6 relative; t = 0: 4.4911e-9 and 2.13359e-8 on both | held |
+| K2 fields phi_I at every dump | 1e-8 of rms | at most 4.4e-9 (phi_1, t = 4.5), growing linearly in t | held |
+| K2 mode matrices of `.modes` at every dump | 1e-12 relative | at most 1.9e-14 | held |
+| K3c fields at t = 0 and t = 1.5217, k3_dq64 against K3P2 | 1e-6 of rms (expected 1e-8) | 0.0, 0.0; 4.27e-9, 1.00e-9 | held |
+| **K3c per-shell Q error at t = 1.5217** | **1e-6 absolute at every shell (expected 1e-9)** | **at most 2.66e-4 (Q_1, \|n\| = 16) and 6.84e-5 (Q_2); 116 and 88 of 214 shells over 1e-6, from \|n\| = 9.54 and 10.82; at most 5.7e-9 for \|n\| <= 6 and 4.1e-7 for \|n\| <= 8; up to 0.29 and 0.30 of the processor's own per-shell error at some shell; rms over all modes equal to 2e-5 relative** | **failed as written** |
+| K4c k4_dq128: completes, every dump and record finite, lean dump size | 12 x 128^3 x 8 bytes + header | rc 0, ends at t = 4.5; four dumps of 12 variables, finite; `.modes` finite; 23 rows each of `.sf.hst`, `.sf.con.hst`, finite; 201,326,936 bytes = 201,326,592 + 344 | held |
+| K5c | only with a processor pair at 64^3 | none exists | not judged |
+
+Recorded, not judged (scheme statements of the earlier wording, branch reader at t = 4.5):
+K3 |n| <= 6 at 64^3 7.3e-6, 7.8e-6 (earlier bound 2e-5); K4 at 128^3 1.4e-6, 6.9e-7, median
+ratio 64^3/128^3 1.86 and 2.74 (earlier range 1 to 64); K5 odd parts at 64^3 on the card up
+to 8.6e-7 (H) and 2.5e-6 (M), ratio 32^3 (processor) over 64^3 (card) at t = 2.4 to 3.1 53.9
+and 54.1 (earlier: at least 10).
+
+What would decide the ruling [JUDGEMENT, not run]: a processor run of K3P2 that differs from
+it only at rounding (as run KP did for v0.11): if two processor runs differ at the top shells
+by as much as card and processor, the clause asked for more than rounding allows and the
+failure says nothing about the card build; if they agree to 1e-9, the card build differs at
+the top shells beyond rounding. About 23 min on one core.
+
+## Card check (q0145): state of batch 52, before it ran
 
 Queue entry q0145 (label `core-mf-card`, entered 2026-12-01T18:25Z by the branch session,
 priority 2, list `tracks/core/analysis/multi_field/card.list` on core/multi-field, card

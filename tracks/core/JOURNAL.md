@@ -4273,3 +4273,18 @@ Expect, from the figure: the shells over 1e-6 start between |n| = 7 and 10 and i
 shell; for |n| <= 6 the largest difference is below 1e-8; the difference over the processor's
 own per-shell error stays below 0.1 at every shell. Refuted (and then the failure reaches the
 shells the earlier K3 judged) if a shell with |n| <= 6 exceeds 1e-6.
+
+### Outcome KS (06:11Z), run core-20261202-060947-86b5e38 (figure `fig_k3c_shells.png` looked at)
+
+At t = 1.5217 (equal on both sides), of 214 shells: **Q_1 116 shells over 1e-6, the first at
+|n| = 9.54; Q_2 88 shells, the first at |n| = 10.82**; largest 2.66e-4 (Q_1, |n| = 16) and
+6.84e-5 (Q_2, |n| = 15.3). For |n| <= 6 at most 5.7e-9 and 4.1e-9 (my "below 1e-8" held: the
+shells the earlier K3 judged agree card against processor to 6e-9); for |n| <= 8 at most
+4.1e-7. The difference over the processor's own per-shell error: 0.055 and 0.032 at the
+largest difference, but up to **0.285 (Q_1) and 0.300 (Q_2)** at some shell: my "below 0.1 at
+every shell" FAILED. Figure: the difference rises about as |n|^8 to |n|^9 from 1e-11 at |n| = 1
+to 1e-4 at |n| = 16, a smooth trend with scatter, not a few outlying shells. What this does
+not tell: whether two processor runs that differ only at rounding (a step changed by 1e-12,
+as KP did for v0.11) differ by as much at the top shells. That run (about 23 min on one core,
+K3P2 with `time/dt` perturbed or the cfl changed by 1e-12) is the discriminating test for the
+ruling; not run in this session (decision 0063 item 2: the session stops at a failed clause).
