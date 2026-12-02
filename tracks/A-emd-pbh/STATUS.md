@@ -2,37 +2,37 @@
 
 gate:        G0 PASSED 2026-11-19; G1 PASSED with reservations 2026-11-21. G2 NOT PASSED on the independent review
              (coord/GATES.md; decision 0047) and stays not passed. Second review limited to (a)-(d); state in
-             stage/G2/OPEN.md (batch 63): (a) NOT met (DL q0140 running); (b) PARTLY (only RR2's quarter clause left);
-             (c) NOT JUDGED (0061 item 7; P2p q0144 waiting; spread pair q0165 waiting); (d) NOT met (0.514).
-             Second review NOT yet to be asked for.
-headline:    Core's spread of capped clouds with the cubic cloud, on Track A's own data at t = 0 (processors,
-             A-20261202-122719-9f59c46): the root-face steps fall 16.6 and 7.8 times (1.14 -> 0.069 and 2.03 -> 0.26
-             per cent), BUT the uniform spread is a sawtooth inside each root cell and the shape spread's smooth profile
-             puts 1.1 per cent MORE source at the peak (1.4607 against 1.4436 rho_m; continuum 1.4763). So the spread
-             pair cannot separate "steps" from "peak amplitude": the sawtooth is one form of under-resolution of the peak.
-last-result: batch 63 (04:22-04:39 PST):
-             - Predictions for the cubic cloud written before any run (periodic_threshold JOURNAL 04:25), restated
-               after S0 and before the entry (04:37): P0C 73.4-78.4 (P0L 75.87 +- one snapshot); P0S 64-74 by the
-               resolution reading; P0S at or before 60 refutes it in favour of the sawtooth; within one snapshot of
-               P0C refutes that the source at the peak matters.
-             - S0: S0a' and S0d HOLD; S0c' REFUTED (peak rises instead of staying); S0b failed as written by 3x
-               (2.9e-12 against 1e-12, summation round-off); the FILTERED integral moves 9.4e-6 with the spread (asked
-               of core). First attempt A-20261202-122611-49d79c6 FAILED (key must be in the deck on a fresh start).
-             - ONE batch entry q0165 (P0S + P0C, priority 2, 1.0 card-hours, core/tracks-acf athena_gpu): waiting.
-             - Nothing ended on the cards since batch 62: q0140 DL running (t = 20.5 of 51 at 04:27), q0139 RR2
-               segment 3 pending (job 6075).
-cards:       q0139 RR2 (A-20261202-062750-f188241) seg 3 pending; q0140 DL (A-20261202-102910-0e8d04c) seg 1 running;
-             q0144 P2p waiting (priority 2); q0165 spread pair waiting (priority 2). Two chains of A in Slurm/queue.
-processors:  none running. Closed this session: S0 (two attempts), DISK reading A-20261202-122849-df10d2c.
-next:        1. q0165 when it ends: PS1'/PS2' (a2_invariant.py on P0S and P0C; deposit_t0.py on their t = 0 tabs);
-                close with nrpic-run finish; if a member is cut before its crossing, record it and propose its
-                continuation (restart files every 15 and at the cut).
-             2. P2p (q0144): (ii') and the cap clause; then the fresh reader (list in OPEN.md).
-             3. DL (q0140) for (a); RR2 (q0139) when it ends: crossing (340, 345] and the no-acceptance clause.
+             stage/G2/OPEN.md (batch 64): (a) NOT met (outer leg now shown by DL, inner leg not); (b) met as written
+             (RR2: no acceptance; strong form at t = 360 by RR2-F); (c) NOT JUDGED (0061 item 7; P2p q0144
+             RUNNING; spread pair q0165 waiting behind q0163); (d) NOT met (0.514). Second review NOT yet to be asked.
+headline:    RR2 (S1L-q on core-v0.10, never continued with the restart defect) crosses in the SAME snapshot pair as
+             the v0.8 chain, (340, 345] = (34.77, 35.28] t_H: S1L-q's c = 1.37-1.68 stands as a gate result, and no
+             number of (b)-(d) now rests on a chain continued under an older build. DL (faces at 64) cuts the outer
+             part of the ball's exterior ratio 2.6-4.0 times; the inner part is unchanged (0.9723 at detection).
+last-result: batch 64 (06:11-06:22 PST):
+             - RR2 (A-20261202-062750-f188241; reader A-20261202-141539-0ec39e9): (i) HOLDS (340, 345]; (iii) holds
+               as written in the weak sense: 512 searches t = 40-360, found 0, reason 4 after 2 iterations in all
+               (A-20261202-141735-b0c4680); (ii)'s axis not tested by this reader.
+             - DL (A-20261202-102910-0e8d04c; readers A-20261202-141538-e0e59ca, A-20261202-141656-539be16): DL1
+               HOLDS (outer part 0.0084-0.0110 of box E(0) at t = 40-48, against 0.029-0.034 with faces at 32); DL2
+               HOLDS (detection 45.9375 on both, area mass to 1.4e-5, inner part to 1e-4); DL3 REFUTED at t = 20 (x
+               line 13-32 equal within 0.7 per cent: made inside before the faces' signal). (a) as written 0.973.
+             - RR2-F (A-20261202-142005-3900379, processors): F1-F3 HOLD: at t = 360 the scan finds no trapped round
+               sphere (reason 8) and every sphere r = 0.01-0.3 has positive expansion: (iii) strong at that slice.
+cards:       q0144 P2p RUNNING (A-20261202-125122-f42448f, job 6080, since 06:16 PST, 3 segments); q0165 spread pair
+             WAITING (priority 2; behind core's card check q0163). No chain of A in Slurm besides P2p.
+processors:  none running. Closed this session: four readers, RR2-F (3 cores, 49 s per probe set).
+next:        1. P2p (q0144) when it ends: (ii') and the cap clause (a2_invariant.py --n 128); then the fresh reader.
+             2. q0165 when it ends: PS1'/PS2'; if a member is cut before its crossing, ONE continuation of at most
+                0.5 card-hours is approved in advance (decision 0074 item 9).
+             3. (a) inner leg: build the smooth-profile bracket pair (approved, 0056 item 3; ~1.0 card-hours left),
+                predictions and smoke test first; one chain slot is free.
 blockers:    G2 not passed; (c) waits for P2p and the spread pair; (d) 0.514; (a) inner part.
-needs:       core: answer on the filtered integral (outbox 2026-12-02T12:37Z); q0163 judged before any gate use.
-offers:      periodic_threshold/scripts/spread_s0.sh (t = 0 deposit of any data under both spreads),
-             deposit_t0.py --title (zoom panel at the root faces); inputs/peak_leak_pcs.athinput.
-budget:      card-hours dispatched this session: 0 (q0165 entered, 1.0 card-hours when it runs). Processors: S0 5
-             cores ~8 min (P0 members 3 min, P2p members 6-8 min); first attempt 1 core 2.5 min; du 1 core ~1 min.
-disk:        DISK.md batch 63: 1007.5 GB (GiB) in scratch/A-emd-pbh, nothing deleted.
+needs:       core: answer on the filtered integral (outbox 2026-12-02T12:37Z); q0163 judged before any gate use of
+             the spread pair. orch: none new (outbox batch 64 is info).
+offers:      threshold_ball/scripts/dl_judge.py, dl_line_rms.py; periodic_threshold/scripts/finder_probe_box.py set
+             RR2 (start_scan + trapped_tol probes on any box restart file).
+budget:      card-hours closed this session: 2.4528 (RR2 1.7525, DL 0.7003); dispatched by this session: 0.
+             Processors: readers 1 core each, under a minute; RR2-F 3 cores.
+disk:        DISK.md batch 63 (1007.5 GB). Sizes changed only by the end of RR2 (17.38 GB hashed) and DL (21.35 GB):
+             not re-measured (DL and RR2 were counted as running chains in batch 63).

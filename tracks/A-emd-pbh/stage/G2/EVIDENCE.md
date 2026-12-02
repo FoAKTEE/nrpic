@@ -45,10 +45,11 @@ note's fig_g2_convergence.png, fig_slice_mosaic.png (two versions), schem_ladder
 note pages 7, 8, 16. stage verify A-emd-pbh G2: PASS at 8a1c50997 (checksums from the cache; one --full pass before the
 gate review); nrpic-stage report: FAIL as expected (C1, C3 failures on record; C18 verifier missing).
 
-Batch 64 (2026-12-02 06:11-06:30 PST; second review limited to (a)-(d), OPEN.md). Runs: RR2 A-20261202-062750-f188241
+Batch 64 (2026-12-02 06:11-06:22 PST; second review limited to (a)-(d), OPEN.md). Runs: RR2 A-20261202-062750-f188241
 (1.7525 card-h, three jobs, continued only under core-v0.10) with readers A-20261202-141539-0ec39e9 (a2_invariant.py:
 crossing (340, 345]) and A-20261202-141735-b0c4680 (finder counts: 512 searches, found 0, reason 4 in all); DL
 A-20261202-102910-0e8d04c (0.7003 card-h, one job) with readers A-20261202-141538-e0e59ca (rt2a_judge.py) and
 A-20261202-141656-539be16 (dl_judge.py, dl_line_rms.py). Figures looked at by the lead: fig_a2x.png (RR2),
-fig_dl_judge.png and fig_dl_line_rms.png. Outcomes: periodic_threshold JOURNAL 2026-12-02 06:18,
-threshold_ball JOURNAL entry 23 outcomes.
+fig_dl_judge.png and fig_dl_line_rms.png. RR2-F (offline finder on RR2's t = 360 restart file,
+processors) A-20261202-142005-3900379, fig_finder_probe_box.png looked at. Outcomes: periodic_threshold JOURNAL
+2026-12-02 06:18 and 06:21, threshold_ball JOURNAL entry 23 outcomes.

@@ -810,3 +810,24 @@ failed: S0c' (the variance argument: the peak was to stay within 0.004 of 1.4442
 evidence: deposit_t0/fig_deposit_t0.png of A-20261202-122719-9f59c46, looked at.
 open: q0165 (waiting), q0144 P2p (waiting), q0140 DL (running), q0139 RR2 (segment 3 pending). Nothing ended on the
 cards since batch 62. Card-hours dispatched in this session: 0.
+
+## 2026-12-02 06:11-06:22 PST (date printed 06:22:24), lead of batch 64 (RR2 and DL closed and read; RR2-F)
+
+done: merged main (decision 0074); closed q0139 RR2 (A-20261202-062750-f188241, 1.7525 card-hours) and q0140 DL
+(A-20261202-102910-0e8d04c, 0.7003 card-hours) with nrpic-run finish; wrote before any reading what RR2's clause (iii)
+can and cannot claim (periodic_threshold JOURNAL 06:15) and DL's reading plan (threshold_ball entry 23, 06:15); read
+RR2 (a2_invariant.py A-20261202-141539-0ec39e9, finder counts A-20261202-141735-b0c4680) and DL (rt2a_judge.py
+A-20261202-141538-e0e59ca; new dl_judge.py and dl_line_rms.py A-20261202-141656-539be16); wrote the RR2-F prediction
+(06:19) and ran it on processors (A-20261202-142005-3900379); figures fig_a2x.png, fig_dl_judge.png,
+fig_dl_line_rms.png, fig_finder_probe_box.png looked at; OPEN.md, EVIDENCE.md, review section 23, RISKS 73/77/78,
+STATUS, HANDOFF; acknowledged orch's two messages.
+established: RR2 crosses in (340, 345] = (34.77, 35.28] t_H on a chain continued only under v0.10, the v0.8 bracket:
+S1L-q's c = 1.37-1.68 is a gate result and nothing of (b)-(d) rests on the restart defect [VERIFIED]. At t = 360 no round
+sphere about the centre is trapped and the start scan finds none (RR2-F), so the 512 in-run reason-4 rows are correct
+at that slice [VERIFIED at t = 360 only]. Moving the ball's faces from 32 to 64 cuts the outer part of the exterior
+ratio 2.6-4.0 times and leaves detection, mass and the inner part unchanged [VERIFIED]; (a) as written 0.973, NOT met.
+failed: DL3 at t = 20 (x-line 13-32 equal within 0.7 per cent, predicted at least 2x lower). Two journal headings were
+first written with planned times and corrected to the printed ones.
+evidence: the four figures above, looked at.
+open: q0144 P2p RUNNING (job 6080); q0165 spread pair WAITING behind q0163; the smooth-profile bracket pair (approved by
+0056 item 3) not built. Card-hours closed in this session: 2.4528; dispatched by this session: 0.

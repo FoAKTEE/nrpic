@@ -2311,3 +2311,16 @@ with a negative expansion integral or probe (2) starting from a trapped sphere (
 region); probe (1) not at reason 4 (the offline repeat does not reproduce the run's finder: then F2/F3 say nothing
 about the run). If F2 and F3 hold, (iii) can be stated in the strong form for this slice only: at t = 360 no round
 sphere about the centre is trapped, and the trapped test, when on, rejects; it says nothing of earlier slices.
+
+### Outcome RR2-F (run A-20261202-142005-3900379, completed, 3 cores, 49 s per probe set; grid_16_8/fig_finder_probe_box.png looked at) - 06:21 PST
+- F1 HOLDS: the deck rule from 0.16 ends at reason 4 after 2 iterations, mean radius -0.003358, expansion integral
+  6.294 - the in-run last row (t = 359.71: -0.0033595, 6.2939) one cycle later. The offline repeat reproduces the run.
+- F2 HOLDS: with start_scan 24 over [0.005, 0.6] and trapped_tol 0.05 the search ends at reason 8 (no round sphere of
+  the scan has a negative expansion), no iteration, found 0. From 0.05 with trapped_tol: reason 4, found 0.
+- F3 HOLDS: every round sphere about the centre (r = 0.01, 0.02, 0.05, 0.1, 0.16, 0.3) has a POSITIVE surface integral
+  of the expansion (18.6 to 544; the figure shows it rising monotonically with r, none near zero).
+- So clause (iii) holds in the strong form AT t = 360 ONLY: at the end of RR2 no round sphere about the centre is
+  trapped, the scan finds no start, and the trapped test (when on) is not reached because nothing is near trapped;
+  the run's 512 rows of reason 4 are the correct answer at that slice, not a missed horizon. For earlier slices the
+  statement stays the weak one (no restart file before t = 360 was probed; the expansion is larger at earlier times
+  only if the collapse is monotone, which is [JUDGEMENT], not tested).

@@ -723,7 +723,7 @@ segment 3 pending). Checked from the artefacts, by the lead, this session:
   the key must be in the deck (now inputs/peak_leak_pcs.athinput); editing a script while a run executes it broke that
   run's tail (do not edit a running script; recorded in HANDOFF traps).
 
-## 23. Batch 64 (2026-12-02 06:11-06:30 PST, lead; RR2 and DL closed and read)
+## 23. Batch 64 (2026-12-02 06:11-06:22 PST, lead; RR2 and DL closed and read; RR2-F)
 
 No helper package this round; the lead closed two card chains and read them against predictions written before they
 ran (RR2: periodic_threshold JOURNAL 2026-12-01 04:35, restated 2026-12-02 06:15 with the scope of clause (iii);
@@ -741,5 +741,8 @@ looked at.
   13-32 equal within 0.7 per cent (predicted at least 2x lower): the line violation there is made inside before the
   faces' signal arrives. Condition (a) as written: 0.973, NOT MET; the outer leg of 0051 item 4 is shown, the inner
   leg is not (inner part identical on both domains).
-- Small defect fixed: none. Large ones listed: the inner leg of (a) (needs the smooth-profile bracket pair, not
-  approved this round); the strong form of (b)'s quarter clause (offline start_scan search, processors).
+- RR2-F (A-20261202-142005-3900379, processors, prediction 06:19 before the run): CONFIRMED F1-F3: the offline repeat
+  reproduces the run's search; start_scan + trapped_tol ends at reason 8; every round sphere r = 0.01-0.3 has a
+  positive expansion integral (fig_finder_probe_box.png). (b)'s quarter clause holds in the strong form at t = 360.
+- Small defect fixed: none. Large one listed: the inner leg of (a) (the smooth-profile bracket pair, approved by 0056
+  item 3 and not yet built).
