@@ -15,7 +15,8 @@ last-result: Lead batch 66 (2026-12-02, alone; decision 0076 item 5):
              - Entered q0169/q0170: 256^3 SIGN PAIR, lean dump with Axx..Azz (round1 entry 6; smoke E-20261202-172426-d99d4e8).
              - Review part U: f7, dn_pairs, tt2/check, f1_kernel, family_check, kb b63/b65 confirmed, one number each
                (E-20261202-173722-bc6682d; own Kohri-Terada quadrature Q(1) = 0.8222435622).
-             - future/plan/sigw/SPEC.md (scope of 2604.03628; ruling asked); F4 box-R retest on core_defects (f4 entry 14).
+             - future/plan/sigw/SPEC.md (scope of 2604.03628; ruling asked). F4 box-R retest on core_defects: 3.484e-2
+               against 3.485e-2 (f4 entry 15, E-20261202-180456-7623e31): table rounding NOT the cause (prediction held).
              - Note R25 (Beyond the two papers per 0074-0076, six ledger rows). Outbox core, orch, kb; inbox 1-8 acked.
 cards:       q0154 E-g3-mesh192b (job 6087, running at 17:21 UTC); q0169 E-f1-pair256p, q0170 E-f1-pair256m waiting (prio 2).
 open:        q0154 read (P24-3/4 complete); 256^3 pair read (entry 6); A6 of q0150 (P7) not read; SIGW scope ruling;

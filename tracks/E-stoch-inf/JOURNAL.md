@@ -969,7 +969,8 @@ of 0065 item 3, the bracket sentence and the amended f1_kernel sentence are in p
 (4) future/plan/sigw/SPEC.md: 2604.03628 read at its lines; its box and resolution are not in the source (deferred to
 2506.11797, not in the corpus); targets, needs, cost, what cannot be matched, the reference spec for core (R1-R5), the
 box on the peak (against for paper B's model, for at Case I P = 1e-3). Nothing entered; ruling asked.
-(5) F4 box-R retest on core_defects (prediction f4 entry 14, run E-20261202-173834-d890fdc, one core, ~26 min).
+(5) F4 box-R retest on core_defects (prediction f4 entry 14, run E-20261202-173834-d890fdc; reading
+E-20261202-180456-7623e31): 3.484e-2 against 3.485e-2: table rounding not the cause; prediction held (f4 entry 15).
 (6) Note R25 (entry 43 predictions, entry 44 outcome): Beyond the two papers per 0074-0076, six ledger rows, 44 pages,
 0 undefined, 4.89 MB; pages 20-21 read. stage/G4/PLAN.md written (not started). DISK.md updated (E-20261202-174514-3078b13).
 (7) Outbox core (slice energy, SIGW reference spec, q0150 late dumps), orch (state, ruling on SPEC), kb (fetch

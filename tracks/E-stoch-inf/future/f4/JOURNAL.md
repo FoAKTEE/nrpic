@@ -350,3 +350,14 @@ Single variable: the executable (the deck is not changed to V - V0; the repaired
   kink at t = 2.5): table rounding is NOT its cause.
 - Refuted (table rounding the cause) if it falls by much more than the cfl factor 1.36, written here as below
   1.75e-2 (a factor 2). Between 1.75e-2 and 3.385e-2: a partial effect, reported as such without a cause.
+
+## Entry 15 (2026-12-02 18:06 UTC, lead of E, batch 66): outcome of entry 14 (box-R retest on the table-repair build)
+
+Run E-20261202-173834-d890fdc (R32b_w02_c05 on scratch/core/exe/core_defects/athena_cpu, rc 0, 1556 s, one core),
+read with f4_read.py (run E-20261202-180456-7623e31, `fig_f4_paired.png` looked at: the same shape as reading A, the
+lowest shell alone above the 2 per cent line). Paired deviation at |n|^2 = 1: 3.484e-2 against 3.485e-2 on the
+release (reading A); lock/ref 1.913e-6, H_rel -2.09e-14, chi^2_half 9.40/14, all equal to the release's to the printed
+digits. PREDICTION HOLDS: the table rounding is NOT the cause of the box-R deviation at the lowest shell (it does not
+fall at all, let alone by much more than 1.36). Core's candidate 4 of 14:48Z is refuted by a run in which it could
+have succeeded. The cause stays unnamed; what remains: the dt dependence (1.36 per halving, reading A) points to the
+time integration across the kink [JUDGEMENT, untested here].

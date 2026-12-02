@@ -28,8 +28,8 @@ harness/bin/nrpic-ctx inbox --show && harness/bin/nrpic-queue list | grep -E "E-
 4. E-fs128-r2 only after core answers the slice-energy request (outbox 2026-12-02 to core, item 1).
 5. q0150's P7 (A6, even part of dR^NR) is not read: a reader on the five members' R^NR (g3/read_seed.r_nr).
 6. G4 minimum set (stage/G4/PLAN.md): variance steps 2-3, independent one-patch integrator, slicing statement.
-7. F4: box-R retest outcome in future/f4 JOURNAL entry 15 (written this session if the run ended before the last
-   commit; else read E-20261202-173834-d890fdc/R32b_w02_c05 with f4_read.py against entry 14).
+7. F4: box-R retest done (f4 entry 15): table rounding is not the cause of the 3.5 per cent lowest-shell deviation;
+   the time integration across the kink is the untested candidate (dt factor 1.36).
 
 ## Where things are
 
