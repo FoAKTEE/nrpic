@@ -267,3 +267,41 @@ that shell's amplitude: an absent slice removes 3 s_v, an independent draw 2 s_v
 whole shell). If s_v is near 0.05, the largest of these is about 0.18-0.2 of the variance at N = 2, short of the deficit
 of 0.37: then neither candidate in that form can produce it alone, and the deficit sits in the early kicks or in the
 content of the early box (the modes and window at the start), which this run cannot separate.
+
+## Entry 6 (2026-12-02 14:37 PST, the lead of batch 70): outcome of the kicks-off member. Prediction of entry 5 REFUTED
+
+Runs: the member E-20261202-220138-4a0a2fc (U3off, 33 min on one core, exit 0, 10 dumps, 63 MB); the reading
+E-20261202-223439-5aec2b8 and again, with panel (b) redrawn as the slice's own share,
+E-20261202-223600-c76996d (`results/kickoff.json`, `fig/fig_kickoff.png`, looked at). Reference: U3 with the kicks on
+from check B (E-20261202-141924-d80f37f), the same deck, seed and build.
+
+| row (N) | w_off/w_on | slice's own variance share | P1 over our median | P1's variance deficit |
+|---|---|---|---|---|
+| delta phi 1.81 | 0.720 | 0.518 | 0.762 | 0.420 |
+| delta phi 2.07 (primary) | 0.708 | 0.502 | 0.795 | 0.367 |
+| delta phi 2.31 | 0.697 | 0.485 | 0.814 | 0.337 |
+| delta K 1.55 | 0.778 | 0.605 | 0.742 | 0.449 |
+| delta K 1.81 | 0.739 | 0.546 | 0.778 | 0.395 |
+
+Over the run (panel a): delta phi/phi_b off/on is 1.02 at N = 0.27 and 0.54, then falls monotonically to 0.70 at 2.31;
+delta K/K_b follows it from N = 0.5 on; delta Pi/Pi_b off/on dips to 0.002 at N = 1.55 (the slice's momentum passes
+through zero there) and recovers to 0.55.
+
+Judged: entry 5 predicted w_off/w_on 0.20-0.24 (0.12-0.35 for one seed) and named > 0.5 as the refutation: measured
+0.70-0.78 in every early row: REFUTED, by a factor of ten in the variance share. My lattice estimate (flat field
+spectrum, the slice holding the first shell at W = 0.5 and the rest of the box at W < 0.03) does not describe this
+slice; the dashed curve of panel (a) is that estimate. What makes the slice carry half the early variance is not
+measured here (no cause named) [the slice formula, the early spectrum of this potential and the growth of the slice's
+modes are the places to look; a run in which the answer could fail: the same member with slice_window = false and
+with sigma halved].
+
+What it says about the two candidates of entry 4 [JUDGEMENT on a measured basis]: our initial slice carries 49-60 per
+cent of the early variance (the kicks the rest, coherently with it), more than P1's early deficit of 34-45 per cent
+in every row, and the two fall together with N (share 0.52 -> 0.49, deficit 0.42 -> 0.34 for delta phi). A slice
+smaller than ours (P1's procedure, P1:488 item iii) or a smaller prefactor on its initial draw than on its sources
+(P1:487 item ii) is therefore large enough to produce the deficit, and the deficit should vanish where the slice's
+share does, as it does on the late many-mode rows (factor 3.89-4.06, repro/gaps entry 2). Neither candidate is
+excluded and the run cannot separate them (both act through the slice's amplitude). The cause stays open; the
+early-width row of the note keeps "not reproduced within the realisation scatter" and gains the sentence that our
+initial slice carries about half of the early variance (this run), so that a difference in the initial slice is a
+candidate of sufficient size.
