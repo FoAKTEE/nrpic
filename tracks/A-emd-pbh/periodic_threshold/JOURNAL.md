@@ -2324,3 +2324,24 @@ sphere about the centre is trapped, and the trapped test, when on, rejects; it s
   the run's 512 rows of reason 4 are the correct answer at that slice, not a missed horizon. For earlier slices the
   statement stays the weak one (no restart file before t = 360 was probed; the expansion is larger at earlier times
   only if the collapse is monotone, which is [JUDGEMENT], not tested).
+
+## 2026-12-02 12:08 PST (lead of batch 68): P2p ended; what is read, and against what, before any number of it is computed
+
+P2p (q0144, run A-20261202-125122-f42448f, jobs 6080 and 6088, release core-v0.10 card build) ended DONE: the first
+segment stopped at its wall limit at t = 104.47 (cycle 10954; restart peak.00007.rst), the second continued it from
+there to t = 105 in 19 s under the same build (deposit_adaptive continued exactly from v0.10 on, one rank). Every
+snapshot before t = 104.47 comes from the uninterrupted first segment, so the crossing does not rest on a continuation.
+Closed with nrpic-run finish at 12:06 PST: 0.8394 card-hours, 450 files, 14.30 GB.
+
+Reader (registered, processors, one core): a2_invariant.py --n 128 (the 128 lattice of P2p's data; global min of the
+forward and centred J over the lattice, the probe's proper time as clock), --reference 4.638 t_H (= tau 44.78, the
+exact crunch of P2p's offset-1 shell from its slice, A-20261201-180611-3441b3f) --band 4.865 5.783 (= tau 47-56, (ii')).
+Judged against, as written before the run (nothing new is added here):
+- (ii') of 2026-12-01 10:06: first crossing on the probe's proper time at tau in [47, 56]. Refuted at or after 60.
+- The cap clause of 2026-12-01 21:46: if (ii') is refuted, the root-level cap is the first candidate (test: deposit_ppc
+  = 1 on P2p's data); if (ii') holds, the cap's averaging does not carry most of P0L's lateness.
+- The expectation of 2026-12-02 03:02 (tau in [56, 63], (ii') fails; refuted below 55) stays on record; NP64 (03:38)
+  removed its basis and gave instead, by the Newtonian twins (NP64/N64 = 0.67 of P0L's 33.5 per cent), about 22 per
+  cent, tau about 55-57 [arithmetic + JUDGEMENT]. I hold to that number as the one I expect: tau in [53, 58].
+- Beside the reader, from the same snapshots: the central cell's J (the checker's p0l_check.py measure) as a second
+  measure; if the two measures differ by more than one snapshot interval (5) I say so and quote both.
