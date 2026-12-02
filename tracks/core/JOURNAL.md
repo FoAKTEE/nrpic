@@ -4716,7 +4716,7 @@ The clerk's `.work/build_cpu_v12/src/athena` (c5445df4) writes the bytes of core
 `RELEASE-v0.12.md` (section "Release builds against core's published executables"). Disk:
 8.0 GB in the run directory (both executables' outputs), superseded with this line.
 
-### Outcome MF-SC (10:04Z), runs core-20261202-093236-9b5bec9 (six members, all exit 0) and reader core-20261202-100055-fea4242 (figure fig_mf_selfconv.png looked at)
+### Outcome MF-SC (10:01Z), runs core-20261202-093236-9b5bec9 (six members, all exit 0) and reader core-20261202-100055-fea4242 (figure fig_mf_selfconv.png looked at)
 
 - **MF-SC-a HOLDS**: phi, K, chi, gxx self-converge with Q = 15.4 to 16.8 in both paths at all
   seven dumps (0.49 <= t <= 3.44).
