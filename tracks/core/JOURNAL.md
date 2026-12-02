@@ -4405,7 +4405,7 @@ p > 0.05 (the card's difference drawn from the processor's own rounding spread);
 dC against dCR. Refuted (the card stands apart from the processor spread) by p < 0.01 in either
 field with dC the larger.
 
-### Outcome KD (06:46Z), run core-20261202-064338-5c239fd (`k3r_stats.py`; figure `fig_k3r_stats.png` looked at)
+### Outcome KD (06:44Z; first written as 06:46Z by estimate, corrected from `date -u`), run core-20261202-064338-5c239fd (`k3r_stats.py`; figure `fig_k3r_stats.png` looked at)
 
 On the over-bound shells: medians of dC, dR, dCR 1.55e-5, 1.47e-5, 1.61e-5 (Q_1) and 7.08e-6,
 7.54e-6, 6.39e-6 (Q_2), within a factor 1.2; KS test of log dC against log dR p = 0.46 (Q_1),
