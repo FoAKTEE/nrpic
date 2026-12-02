@@ -1072,3 +1072,22 @@ Entry b56-4 (2026-12-02T06:10Z): writes and records.
 - Posts: B-emd-gw (g3-r5-matter-era-tensor-correction), E-stoch-inf (future-work-answers-b56);
   inbox 1-11 acknowledged.
 - Card-hours: 0. No queue entry.
+
+Entry b56-5 (2026-12-02T06:20Z): QA, snapshot, close.
+- Q1 (run kb-20261202-060803-c3d535f; report copied to kb/QA_REPORT.md, figures in
+  tracks/kb/lead_b56/figures/, all three read): golden hybrid 28/32 papers, 23/32 locations (inside
+  27-29 and 22-24: HOLDS); text 27/32 and 21, rerank 28/32 and 25 (as before); C1 counts agree after
+  verify-downloads (exit 1 for the known gr-qc/9412071; download rows of the six recorded): HOLDS;
+  parse 741/768 = 96.5 % (24 review + 3 pdf): HOLDS against the bar, at my I1 bound. C8 equations
+  39/41 exact: REFUTED as written (40/41 predicted). Cause read, not guessed: the C8 sample is
+  random.Random(20261116) drawn from the paper list, which grew by six, so the sample changed; the
+  new non-exact paper is 2505.03934 (+1), 1502.02011 (-2) is the old one; 2201.10333 entered the sample
+  and agrees (104/104). My prediction ignored the redraw.
+- Snapshot kb-20261202-20e36ad (sha256 20e36ad5...); db/current points to it; 989 claims (labels:
+  fulltext 717, refuted 129, judgement 89, to_verify 36, abstract 10, background 8), locators 1345,
+  all resolved.
+- I1 final: ingest part held for 4 of 6 ("ok") and refuted for 2201.10333 and astro-ph/0210603
+  ("review"); no claim outside 937-987 changed by the remap (the remap touched only the four claims
+  on the new papers: 950, 951, 976, 961 and their locator rows, through the new source maps).
+- Failed predictions this session: M1 (arXiv API 403), I1 in part (two "review"), Q1's C8 line.
+- did / found: see entries b56-1 to b56-4 and stage/REVIEW-wave3.md batch 56. 0 card-hours.
