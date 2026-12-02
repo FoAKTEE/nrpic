@@ -146,9 +146,9 @@ def pair_series(dp, dm):
     return rows
 
 
-def do_pair(runs, res):
-    w = pair_series(find(runs, "BP"), find(runs, "BM"))
-    n = pair_series(find(runs, "BNP"), find(runs, "BNM"))
+def do_pair(runs, res, names=("BP", "BM", "BNP", "BNM")):
+    w = pair_series(find(runs, names[0]), find(runs, names[1]))
+    n = pair_series(find(runs, names[2]), find(runs, names[3]))
     rows = []
     for a, b in zip(w, n):
         assert abs(a["time"] - b["time"]) < 1e-12
@@ -166,15 +166,18 @@ def do_pair(runs, res):
             r[q + "_rel_change"] = float(np.sqrt(((a[q] - b[q])**2).sum())/den) if den > 0 \
                 else 0.0
         r["ratio_M_even_nomean"] = r["M_even_nomean_with"]/r["M_even_nomean_without"]
+        r["M_odd_abs_change"] = float(np.sqrt(((a["M_odd"] - b["M_odd"])**2).sum(axis=0).mean()))
         rows.append(r)
     res["pair"] = rows
+    print("pairs %s, %s against %s, %s" % names)
     print("  time   even M (no mean) with  without  ratio | odd change: M  phi  gxy |"
-          " even K (no mean) with without")
+          " even K (no mean) with without | odd M rms, abs change")
     for r in rows:
-        print("%6.3f  %.3e  %.3e  %.4f | %.1e %.1e %.1e | %.3e %.3e" % (
+        print("%6.3f  %.3e  %.3e  %.4f | %.1e %.1e %.1e | %.3e %.3e | %.3e %.3e" % (
             r["time"], r["M_even_nomean_with"], r["M_even_nomean_without"],
             r["ratio_M_even_nomean"], r["M_odd_rel_change"], r["phi_odd_rel_change"],
-            r["gxy_odd_rel_change"], r["K_even_nomean_with"], r["K_even_nomean_without"]))
+            r["gxy_odd_rel_change"], r["K_even_nomean_with"], r["K_even_nomean_without"],
+            r["M_odd_rms"], r["M_odd_abs_change"]))
     return rows
 
 
@@ -257,6 +260,8 @@ def main():
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--ckp", default="")
     ap.add_argument("--only", default="bytes,pair,lattice")
+    ap.add_argument("--pair-names", default="BP,BM,BNP,BNM",
+                    help="the pair read as 'with' and the pair read as 'without'")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     res = {}
@@ -264,7 +269,7 @@ def main():
     if "bytes" in todo:
         do_bytes(a.runs, res)
     if "pair" in todo:
-        do_pair(a.runs, res)
+        do_pair(a.runs, res, tuple(a.pair_names.split(",")))
     if "lattice" in todo:
         do_lattice(a.runs, a.ckp, res)
     with open(os.path.join(a.out, "k2b_cases.json"), "w") as fp:
