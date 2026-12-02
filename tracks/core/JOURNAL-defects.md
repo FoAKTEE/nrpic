@@ -332,3 +332,55 @@ to the uninterrupted one (the filter has no state of its own); (6) 75 of 75 with
 absent; (7) cost per deposit on a card with the option on and off; (8) Track A's P0 data: filtered
 against unfiltered integral, split into the part the option removes and the part of the metric
 weight. Posts to A, C, D and F follow that session, not this one.
+
+## Entry 6 (17:10Z by `date`): A-T5, the decks of problems/scalar, disk, close
+
+- **A-T5 HELD** (run core-20261202-164050-624d354 closed completed, every case status 0; reading
+  core-20261202-170813-59b655b against the lead's runs core-20261202-142340-704889d (release) and
+  -142402-83d4fe9 (no contraction); `fig_fd9_new.png` looked at): max over the rows of
+  |Pi_b(new) - Pi_b(other)|/max|Pi_b|, and the same for <Pi>:
+
+  | deck (homogeneous, noise_mode_scale = 0) | new against release | new against no contraction |
+  |---|---|---|
+  | f9_usr32 (inflection), 214 rows to t = 10.44 | 0 and 0 exactly | 6.0e-15 and 2.1e-14 |
+  | f9_sr32 (quadratic), 205 rows to t = 10 | 0 and 0 exactly | 2.0e-15 and 5.4e-13 |
+  | f11 pa_s1 (table), 124 rows to t = 6 | 6.8e-12 and 6.8e-12 | 9.1e-12 and 9.0e-12 |
+  | f4 R32b (table), 77 rows to t = 5.97 | 4.8e-12 and 2.1e-12 | 4.8e-12 and 4.0e-12 |
+
+  Predicted: tables below 3e-11, closed forms exactly 0 against the release. Both held. The figure:
+  the two closed-form decks lie on the floor of the axis (exact zero); f11 scatters between 1e-13
+  and 7e-12 from the first row; f4 R32b is exactly zero up to t = 2.5 and jumps to 4.8e-12 at its
+  kink, then falls (a straight line because its history has a row every 8 cycles). Why f4 R32b is
+  exactly zero before the kink I did not look up [TO VERIFY: the field is then on a tangent beyond
+  the table's end or on nodes where both forms are exact].
+- **Decks of `problems/scalar`** (second part of run core-20261202-164054-2a7f21b, closed
+  completed): 68 files identical between release and new build, none differing, none present in
+  one run only. The script's verdict line says FAIL because `noise_ms` ends with status 1 under
+  BOTH executables as the script calls it (nothing of it is compared; cause not looked up
+  [TO VERIFY]); `flrw_dust_field` is not run (needs a particle file), as in earlier releases.
+  So: every closed-form deck that ran keeps the bytes of core-v0.12; one deck was not compared.
+- Disk (registered reading core-20261202-170817-6e62827, MB): regression run -164054-2a7f21b 7864;
+  run -163358-96eabec 805; `exe/core_defects` 378; run -164050-624d354 320; the twin -164505-459c4c1
+  20; the rest 1 each; in the worktree `.work/build_cpu_defects` 1107 and `.work/build_gpu_defects`
+  281. `tracks/core/DISK.md` has the section.
+- Shared source lines touched (for the merge): `scalar_field/scalar_field.hpp` (the table branch of
+  `SfPotentialEval`, the new `SfTableD2` after it, two members after `noise_ready`);
+  `scalar_field_multi.cpp` (the table branch of `SfPotentialD2`, now one call);
+  `scalar_field_noise.cpp` (one hook at the top of `NoiseStage`, one at the end of `NoiseUpdate`);
+  new `scalar_field_lockstep.cpp` and its line in `CMakeLists.txt`; `particles/nrpic_guard.cpp`
+  (two members of the state, `GuardStopsNonfinite`, `GuardTell`, three places in `GuardCheck`);
+  `particles/nrpic_cosmo_ext.hpp` (two declarations); `particles/nrpic.cpp` (the note of
+  `deposit_cap_spread` at lines 322-333 became a fatal error); `python/nrpic/scalar_field.py` (the
+  table twin before `potential`), `python/nrpic/sf_tt2.py` (docstring of `poisson_terms`).
+
+### Handoff (for the lead of core; this slot keeps no HANDOFF.md of its own)
+
+- Pending card run: queue entry **q0168** (`core-defects-card`, priority 2, 0.2 card-hours asked,
+  list `analysis/defects/card.list`, executable `scratch/core/exe/core_defects/athena_gpu`).
+  When it has run: `harness/bin/nrpic-run finish <its run id>`, then registered
+  `python3 tracks/core/analysis/defects/card_judge.py <card run dir> /data/haiyangw/nrpic/scratch/core/core-20261202-164505-459c4c1 '$NRPIC_RUN_DIR'`
+  and look at `fig_defects_card.png`; clauses and what refutes them: entry 4.
+- Not done: item D (design and tests: entry 5); the guard's test of the scalar field's own
+  variables; the u2 term inside `sf_tt2`; why `noise_ms` does not start in `decks_bytes.py`; why
+  f4 R32b is exactly unchanged before its kink.
+- No local run of this session is open; nothing writes into the worktree.
