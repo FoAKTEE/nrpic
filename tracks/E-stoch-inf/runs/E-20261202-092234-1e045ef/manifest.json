@@ -1,0 +1,138 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "E-20261202-092234-1e045ef",
+  "track": "E-stoch-inf",
+  "gate": "G3",
+  "kind": "scouting",
+  "purpose": "F8 32^3 feasibility runs W01, L01, W1 on core-v0.12 processors (future/f8 JOURNAL entry 3)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "tracks/E-stoch-inf/future/f8/scripts/run32.sh"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "1e045ef7e1c054878257c3b652720696d220634c",
+    "branch": "track/E-stoch-inf",
+    "dirty": false,
+    "package": [
+      "tracks/E-stoch-inf/future/f8"
+    ],
+    "outside_package": {
+      "count": 8,
+      "first": [
+        "?? tracks/E-stoch-inf/future/f12/inputs/card_f12.list",
+        "?? tracks/E-stoch-inf/future/f4/scripts/f4_read.py",
+        "?? tracks/E-stoch-inf/future/f4/scripts/ref_design.py",
+        "?? tracks/E-stoch-inf/future/f4/scripts/test_f4ref.py",
+        "?? tracks/E-stoch-inf/kick2/check/README.md",
+        "?? tracks/E-stoch-inf/kick2/check/scripts/figstyle.py",
+        "?? tracks/E-stoch-inf/kick2/check/scripts/kopt.py",
+        "?? tracks/E-stoch-inf/kick2/check/scripts/kscal.py"
+      ]
+    },
+    "merge_base_main": "6458637cb90f859263d6243914768904baa916a5",
+    "worktree": "wt/E-stoch-inf"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/E-stoch-inf/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/E-stoch-inf/future/f8/inputs/f8w32_s0.1.athinput",
+      "role": "input",
+      "sha256": "431e4793204adfb1aa4d20e6f3d32b060318ecbfe78a6924da0733a742c74f64",
+      "bytes": 2332,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/future/f8/inputs/f8l32_s0.1.athinput",
+      "role": "input",
+      "sha256": "f35b9c2e8475d9ab2fd7c3b4a96e17d5ac86692e99054bf97bdf51f5bd88a310",
+      "bytes": 2316,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/future/f8/inputs/f8w32_s1.athinput",
+      "role": "input",
+      "sha256": "d919473f867e32908d1611eb935195ba0208d1d884fb7c20f0267fe647f4c598",
+      "bytes": 2329,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/future/f8/inputs/well_table.txt",
+      "role": "input",
+      "sha256": "f4e662c579b0d4ee2701a9f922dc264b844b258188c8cda186b2982d1968e2e9",
+      "bytes": 72428,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/future/f8/inputs/flat_table.txt",
+      "role": "input",
+      "sha256": "eda54c70defb58c095b0a6646a0efba248256017ee67d71b89e925229fd08925",
+      "bytes": 72443,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/future/f8/scripts/run32.sh",
+      "role": "argv",
+      "sha256": "9ee9108a11cf5b848c8e6738950490242b54f4ada7c3021efe341dedd6c5eb85",
+      "bytes": 1028,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/E-stoch-inf/E-20261202-092234-1e045ef",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T09:22:34Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 120.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 12.8719,
+    "gpu_hours_reserved": 0.8,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 15,
+    "runs": 537,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
