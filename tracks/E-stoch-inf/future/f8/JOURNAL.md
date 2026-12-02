@@ -214,3 +214,24 @@ constant while the background is in the well), sigma = 0.1, s = 5, nmax2 = 64. S
   after the noise ends).
 - T-4: rms (K - <K>)/<K> below 1e-7 at every dump; mean |H|/[H] below 1e-6.
 Refuted (for "candidate (b) is feasible on the release") by any of T-1, T-2 or T-4 failing.
+
+## Entry 6 (2026-12-02 01:50 PST): outcome of entry 4 (run E-20261202-093733-d890ced)
+
+- D1 (kicks off): finite to t = 1, as predicted; lockstep Pi_b leaves exp(-3t) exactly as in L01:
+  the departure does not need the kicks (it needs no noise at all, D3).
+- D2 (y* = 0.1): finite to t = 1, as predicted; Pi_b within 2.6 per cent of the free decay (the same
+  absolute error, a few 1e-10 code units, now small against 6.7e-8). Prediction "within 1 per cent"
+  FAILED as written (2.6 per cent at t = 0.77).
+- D3 (noise_mode_scale = 0: no slice perturbation, no kicks, homogeneous box, rms phi 1e-20):
+  REFUTED my prediction "Pi_b = -6.73e-10 exp(-3t) within 1e-6": the lockstep Pi_b AND the box mean
+  of Pi (history columns 4 and 20) agree with each other to ten digits up to t = 0.47 and both change
+  sign at t ~ 0.22 (+7.55e-11 at t = 0.236), although the table's V' is exactly zero there (the code's
+  Hermite formula evaluated on `inputs/flat_table.txt` at phi = 2.2439e-7 to 2.2448e-7 gives 0.0, by
+  hand in this session). So the homogeneous Klein-Gordon evolution of the release itself departs from
+  Pi_0 exp(-3t) by an absolute few 1e-10 code units in 0.2 time units in this set-up; the cause is not
+  found (not the noise, not the table's slope, not the walls); after t = 0.5 box and lockstep separate.
+  This is the minimal reproducer for core.
+- D4 (noise_level = 1, box means as the background of the sources): fails like L01 (rms phi
+  5.8e-3 at t = 0.63, segmentation fault, exit 139): the failure is not tied to the level-0 lockstep.
+My reading "tiny Pi_b is the trigger" stands for the runaway (D2 survives, L01/D4 do not); the
+departure of the homogeneous momentum is a separate defect present without any noise (D3).
