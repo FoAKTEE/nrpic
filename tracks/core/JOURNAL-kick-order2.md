@@ -488,3 +488,47 @@ reference's kick field. Prediction: all four agree within 1e-6 relative (the kic
 of the code equals the reference's synthesis to 1e-15, the operators are the same); if
 one differs by a per cent or more, `scalar_field_kick2.cpp` has an error in that
 quantity and the transverse remainder is probably that error.
+
+## Entry 9 (2026-12-01 22:52 to 22:57 PST): the code is the reference; the remainder is the box mean of M
+
+- **Entry 8's prediction held**: the report line of the first call (t = 0) of member CR1
+  (run core-20261202-065158-fcc39b6) against `k2_report.py` (run
+  core-20261202-065205-a66d959): rms J_H 1.583890691e-10, cK 3.959726726e-11, J_a - (2/3)
+  D_a cK 1.772208534e-11, cA 1.499676520e-11, each within 3e-10 relative of the Python
+  reference. `scalar_field_kick2.cpp` computes the reference's correction.
+- The same run of the reference showed what I had missed: the full momentum operator
+  applied to kick plus correction leaves 4.49e-12 (a quarter of 1.77e-11), and it is the
+  wave vector zero. A divergence of a tensor field of a periodic box has no box mean, so
+  no correction of At_ij can cancel the box mean of J_a; and J_a has one: for a tensor
+  kick <J_a> = (1/2) <H_bc D_a s_bc> up to the product rule, the rate at which the
+  realised wave field gains momentum. This is the integrability condition of the momentum
+  constraint on the torus. My split into longitudinal and transverse parts had put the
+  wave vector zero into "transverse".
+- With the box mean separated (run core-20261202-065301-b45b446): |<M_a>| = 8.131e-13,
+  1.114e-12, 1.659e-12, 2.686e-12 at t = 0.54 to 2.01, the same with and without the
+  option to four digits, then 1.416e-12, 3.089e-13, 7.603e-14, 1.872e-14 (t = 2.50 to
+  4.03): after the modes have entered it falls at the rate 2.86 = 3 H_b, as a^-3. The
+  kick part at the other wave vectors: transverse 8.40e-12 without and 1.07e-14 with the
+  option at t = 0.54 (0.13 per cent), 1.51e-11 and 7.8e-15 at t = 1.03 (0.05 per cent),
+  2.89e-11 and 6.9e-14 at t = 1.52; longitudinal 3.82e-12 and 2.6e-14, 6.83e-12 and
+  1.8e-14, 1.30e-11 and 2.8e-13.
+- **Q1 judged again without the box mean** (reading added after the result; run
+  core-20261202-065350-3897a46): rms M 6.341e-13 against the source-free reference
+  6.332e-13 at t = 0.54 (correlation 0.9985, ratio 0.9986) and 1.362e-13 against 1.342e-13
+  at t = 1.03 (0.985, 0.986): held at these two dumps. At t = 1.52 3.0e-13 against
+  9.5e-14 (correlation 0.31) and at t = 2.01 3.11e-12 against 5.8e-14: failed. What is
+  left there, as a fraction of the run without the option: 0.9 per cent (1.52), 6.5
+  (2.01), 15 (2.50), 5.8 (3.04), 12 (3.53), 15 (4.03). These are the fractions by which
+  the derivation missed the run WITHOUT the option at the same dumps (entry 1: 0.9, 6.4,
+  15.7, 7.4, 7.9, 8.3 per cent), which entry 3 traced to the mesh (P7).
+- So Q1 as written failed twice over: through the box mean, which I had forgotten, and
+  after t = 1.5 through a remainder of 6 to 15 per cent that looks like the mesh
+  remainder of P2 [JUDGEMENT until the run below].
+
+Prediction for one more run (member C16: tensor only, modes |n| <= 4, with the option;
+against the source-free reference with the same modes, box mean removed): if the later
+remainder is the mesh's, then with low modes the inhomogeneous M follows the slice's
+propagation: correlation >= 0.95 and ratio within [0.85, 1.15] at t = 0.54, 1.03, 1.52,
+2.01 (the reference is 6e-13 to 6e-14 there; later it nears the rounding floor).
+Refuted: a remainder of 5 per cent or more of the run without the option (N16: 8.9e-12
+at t = 1.52, 2.47e-12 at t = 2.01) at t = 1.52 or 2.01.

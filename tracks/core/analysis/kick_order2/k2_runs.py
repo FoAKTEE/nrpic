@@ -66,6 +66,11 @@ CASES = {
     # 0.09, at the deck's Courant number and at half of it
     "CD1": ["scalar_field/dump_dt=0.09", "time/tlim=0.62"],
     "CD2": ["scalar_field/dump_dt=0.09", "time/tlim=0.62", "time/cfl_number=0.125"],
+    # tensor only, modes |n| <= 4, with the option (the lattice part of what it leaves)
+    "C16": ["scalar_field/noise_nmax2=16",
+            "scalar_field/noise_mode_file=" + os.path.join(HERE, "inputs", "modes_usr_n16.txt"),
+            "scalar_field/noise_tensor_mode_file="
+            + os.path.join(HERE, "inputs", "modes_tensor_usr_n16.txt")],
     # one cycle with the report of the correction's sizes in the log (five stages)
     "CR1": ["scalar_field/noise_kick_consistent_report=5", "time/nlim=1",
             "scalar_field/dump_dt=0.02"],
