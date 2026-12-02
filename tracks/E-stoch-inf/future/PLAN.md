@@ -556,3 +556,18 @@ The text above is kept; where it and this section differ, this section governs. 
   shift) are requested from core as variants so that the bracket is more than two members.
 - **A-order.** The order of card entries is `future/QUEUE_ORDER.md` (2026-12-02): tensor and published-lattice entries
   first, then F4, F12, F7, F8, F11.
+
+## 9. Amendments of batch 66 (2026-12-02, lead of E; decisions 0074-0076; review part U)
+
+1. F1 (tensor, non-linear): the 256^3 member runs as a SIGN PAIR with Axx..Azz in the lean dump (round1 entry 6;
+   q0169, q0170, priority 2, 2.0 card-hours, 21.5 GB). The amplitude pair of entry 5 is withdrawn unrun.
+2. Second-order completion: every statistic of zeta beyond first order is quoted with the bracket of review part U
+   (three numbers and their conditions); "leading order in gradients" is not used as a premise (11-16 per cent).
+3. F6/F10 (published lattice, FS): compared at equal field width only. E-fs128-r2 is NOT entered until the initial
+   slice includes the tensor energy (request to core): F6A1000 violates the Hamiltonian constraint at 19-36 per cent.
+4. The induced-wave comparison is rescoped by `future/plan/sigw/SPEC.md` (decision 0076 item 4): target the
+   inflation-era flat-gauge P_h of arXiv:2604.03628's large-NG model and its post-reheating Omega_GW by analysis of our
+   zeta maps; nothing entered before the orchestrator rules. A box on the peak of paper B's model: proposed AGAINST.
+5. Table decks (F4, F8, F11): until the repair (core/defects) is released, tabulate V - V0 with v_offset; the box-R
+   retest on the repair build is future/f4 entry 14 (scouting).
+6. G3 (V): the 128 -> 160 change of the excess is seed-independent (-5.45e-4); the order and remainder wait for q0154.

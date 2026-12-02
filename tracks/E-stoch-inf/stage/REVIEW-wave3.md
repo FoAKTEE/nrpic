@@ -1127,3 +1127,77 @@ Findings and what the track does:
   rows are closed by repro/gaps entries 2-4 and 6 (not edited in AUDIT.md this session: the next lead).
 - S7 (card entries): none entered (four of this owner waiting: q0151-q0154; q0150 pending in Slurm). The order is
   `future/QUEUE_ORDER.md`.
+
+## U. Batch 66 (2026-12-02 17:21- UTC, lead of E alone): five helpers, the knowledge base's answers, four cards, the record of 0065 item 3
+
+One number per package recomputed with the lead's own lines from registered outputs: run E-20261202-173722-bc6682d
+(`stage/review_b66.py`, `fig_review_b66.png` looked at).
+
+| Package | Claimed | Recomputed (own lines) | Verdict |
+|---|---|---|---|
+| future/f7 (R1, E-20261202-130356-ab71a7a) | f_NL of zeta 0.011074, chi^2 120/128 | inverse-variance mean of the 129 per-configuration values 0.0110737, chi^2 120.34/128; 0.99959 of (5/3) a_zeta | CONFIRMED |
+| kick2/dn_pairs (results/dn_pairs.json) | skewness on - off +3.442e-7 +- 0.061e-7, 1.28e-4 of itself | from the eight per-seed values: +3.4419e-7 +- 0.0605e-7, 1.2811e-4 | CONFIRMED |
+| tt2/check (R5, E-20261202-144010-09dd8cd) | SR32 Q4 at the end, from t = 0: d = 8.5e-4 | d 8.517e-4, rho 0.99999966, ratio 1.00023 from sr32.npz | CONFIRMED (the from-t = 0 value; the table's main 1.9e-4 is from the second dump) |
+| future/f1_kernel | flat-spectrum Q(1) = 0.8222435635 (KT 0.8222) | own quadrature written from the standard Kohri-Terada form: 0.8222435622 (two grids agree to 1e-10); 1.6e-9 relative | CONFIRMED |
+| kick2/family_check (fig/members_summary.json) | {k, time} 3.67e-4 apart; span 2.86 per cent | time - k per seed / a_zeta: 3.665e-4; (pi - flow)/a_zeta 2.856e-2 | CONFIRMED |
+
+What each package establishes and what the track does with it:
+- **f7**: estimators verified on planted maps (T1-T10); G3 zeta local f_NL 0.011074 +- 0.000009 (pair s.e.), local in
+  shape; the state's part (-0.000505) depends on the completion (decision 0069). F7-a holds with mirrored pairs only
+  (unpaired fails narrowly at -2.06/-2.1 s.e., a shared null fluctuation): accepted as written. CARDS.md: no entry
+  proposed. The sharp-end f_NL = 5/2 comparison is quoted only as "226 times smaller", not as a test.
+- **kick2/dn_pairs**: the two-member bracket of decision 0074 item 2, now superseded as the bracket by family_check
+  (decision 0075 item 1(a), 0076 item 2); its 128^3 set (12 members, 0.75 card-hours) stays approved after q0156.
+- **tt2/check**: decision 0075 item 3 adopted it; its two changes travel with every citation (record below).
+- **f1_kernel**: kernel verified; the non-Gaussianity sentence is AMENDED per decision 0076 item 3 (below). Its
+  numbers may be quoted after this review (decision 0075 item 4 asked a second agent to check the kernel script: this
+  lead's own quadrature of Q(1) is that check for the kernel; the band-truncation numbers 0.79-0.24 rest on its
+  script, read, not recomputed).
+- **kick2/family_check**: section 8 is the sentence the note now carries (decision 0076 item 2).
+- **kb lead_b63** (TRACK_E_ANSWERS.md, origin/kb/main): FS units (m_pl full, eps "2e-3" is not eps, A = 1 a lattice
+  convention 3.0e-4 of the vacuum, compare at equal sigma_h); PyTransport two-field parameters; quadratic curvaton
+  f_NL; the Artigas anisotropic constraint in the code's variables. USED: q0151 read at equal width (round2 entry 5);
+  the rest go to F12, F7, F3 when those packages resume. Not recomputed here (the kb's run kb-20261202-123256-f58e3a9).
+- **kb lead_b65**: 8/15 is a property of Pi-Sasaki's original narrow-peak formula; their broad-peak flat limit 0.783 is
+  4.8 per cent below KT's 0.8222 (our Q(1) above agrees with KT); the IR coefficient slip L759 vs L537-541; the complete
+  non-Gaussian terms of ALW (hybrid alone does not bound the correction: AMENDMENT below); Tada-Vennin cell-scale zeta
+  for F8; STOLAS's noise stop and phi0 for F4. USED in the f1_kernel amendment and in F8/F4 plans.
+
+**Cards read this session** (all four closed, figures looked at): q0150 (round2 entry 5: P1, P2 hold; A10(a)-(c) hold to
+t = 5.2 and fail at the last two dumps where dM is at 2e-14-7e-14 absolute; P6 fails at the end; P7 not read), q0151
+(round2 entry 5: Q1, Q2, Q3b hold; Q3a, the 1e6 clause of Q4 and Q5 at A = 1000 fail; F6A1000 violates the Hamiltonian
+constraint at 19-36 per cent, so its excess power and skewness are not attributed to physics), q0152 and q0153 (g3
+entry 25: P24-1, P24-2 hold, p = 5.54 on two seeds; (V) statement below). Card-hours 1.77.
+
+**The record for decision 0065 item 3** (decision 0074 item 4(a), 0075 item 3):
+- (a) derivation predicting the momentum-constraint field cell by cell: MET (kick2/check, decision 0074 item 1).
+- (b) effect on the second-order TT field: MET for the scalar sector at noise level 0 on 32 and 64 cells and the one
+  both-sectors pair: the kicks have no second-order TT part (tt2/check section 1, read) and the even part of sign
+  pairs equals the reference to 1-3e-4 (Q4) (tt2/check CHECK.md section 2, R5).
+- (c) induced TT power separated from the first-order leak: MET in the same scope BY SIGN PAIRS (the even part has no
+  first-order leak; decision 0074 item 4(c) replaced the amplitude rule). Two meshes: 32 and 64 cells on processors;
+  the production meshes (128, 256) are not covered (the 256^3 sign pair q0169/q0170 is queued).
+- (d) gauge statement: MET with tt2/check's change: the field is geodesic slicing, linear in the metric; the Poisson-
+  gauge value on |n|^2 > 16 carries the lattice form ambiguity of the map (0.15-0.6 per cent of X; 6e-3 on the higher
+  shells of 32 cells per decision 0075 item 3).
+- (e) mechanism run q0150 judged: DONE this session (A10 holds while the signal is above 1e-13; the late dumps are at
+  the rounding level of the card); T9's anisotropic remainder NOT run (not claimed).
+- (f) same derivation for the scalar kick: MET (decision 0074 item 1).
+The citation carries both changes of tt2/check section 7: the reference leaves out the stencil leak of the second-order
+conformal factor (2e-3 floor on 16 < |n|^2 <= 64 in the inflection deck), and the two lattice forms of the Poisson map.
+The sentences of tt2/check section 7 that may be used: item 1 (with its change), 2 (with its change), 3 (numbers
+reproduced at t = 5.89 only), 4 (1.6-4.0 per cent), 5, 7 (with its change); not 9, nor the NOT SHOWN parts of 3, 4, 6.
+
+**The bracket of the second-order completion** (decision 0076 item 2), in the words of family_check CHECK.md section
+8: proper time against equal e-folds 1.3e-4 and 5.0e-4 of the local coefficient (and skewness), 3.7e-4 apart; the
+constraint-only family 2.9 per cent; level 2 of P1 4.4e-3; conditions: 32^3, band |n| <= 8, three seeds, one for level
+2, field momentum as carrier, background coefficients for the first two numbers.
+
+**The f1_kernel sentence on non-Gaussianity, amended** (decision 0076 item 3; kb lead_b65 a4): "The hybrid term at the
+G3 maps' f_NL changes the induced spectrum by 7.9e-4 at its peak; the complete local non-Gaussian terms of the same
+order (Adshead, Lozanov and Weiner) show that the hybrid term alone does not bound the correction, so no size beyond
+that of the hybrid term is stated." Replaces "of the same order, a^2 times Delta times order-one integrals".
+
+**Findings on record**: q0151's F6A1000 starts on a slice whose background ignores the tensor energy (rho_gw/rho_b =
+0.23): a request to core (outbox). mech.py and fs_read.py are the lead's readers; the first q0150 read failed on a reader
+defect (kept). No helper package is rejected.
