@@ -193,3 +193,18 @@ unchanged, members replaced), before it runs [JUDGEMENT]:
   exceeds 0.2 (then a defect, not scatter).
 - WS-c: the analysis-mesh term of seed 2, R(ng 128) - R(ng 64), is at most 0.03 in size at every
   a <= 66 (seed 1: largest 0.022 at a = 66). REFUTED above 0.05.
+
+## 2026-12-02 02:24 PST: outcome of the seed-2 Newtonian wave reference (B-20261202-093714-2f21ec1, closed)
+
+- WS-a HOLDS: self-test 2.4e-14 (as seed 1); 340 and 233 snapshots read.
+- WS-b HOLDS: R^{N,wave}(seed 2) - R^{N,wave}(seed 1) on ng 128 (lin128) = +0.054, +0.005, -0.018,
+  +0.024, -0.040 at a = 16, 25, 32, 49, 66 (four of five in 0.005-0.08; none above 0.2). Seed 2
+  itself: -0.289, -0.057, +0.052, -0.037, -0.030, +0.194, -0.011 at a = 4-66 (seed 1: -0.208, +0.012,
+  -0.002, -0.042, -0.012, +0.170, +0.029). The realisation scatter of the reference is of the size of
+  the step-1 |Delta R| (0.004-0.026): the Newtonian half of e_seed, |difference|/sqrt 2, is 0.038,
+  0.003, 0.013, 0.017, 0.028 [arithmetic]. It is NOT e_seed (A12 R2 takes it on Delta R, which needs
+  the GR seed-2 pair, q0158); whether the scatter is common to GR and Newton (S2-b) is open.
+- WS-c HOLDS: the analysis-mesh term of seed 2, R(ng 128) - R(ng 64), is at most 0.0062 in size at
+  a <= 66 (seed 1: 0.022 at a = 66), so the reference's mesh term of seed 1 at a = 66 is not
+  generic [JUDGEMENT].
+- Figure own_wave.png of the run looked at (below, in the review file).
