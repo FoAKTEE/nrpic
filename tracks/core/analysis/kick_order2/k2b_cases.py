@@ -110,7 +110,7 @@ def hst_tail_equal(fa, fb):
 
 def do_bytes(runs, res):
     out = {}
-    for a, b in (("MB1", "MB8"), ("MB1N", "MB8N"), ("RSA", "RSB")):
+    for a, b in (("MB1", "MB8"), ("MB1N", "MB8N"), ("RSA", "RSB"), ("BNP", "BNPv12")):
         try:
             da, db = find(runs, a), find(runs, b)
         except FileNotFoundError:

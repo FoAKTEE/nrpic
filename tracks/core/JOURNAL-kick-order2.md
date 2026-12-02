@@ -901,3 +901,12 @@ whose times differ by 1e-12 relative; loosened to 1e-9 and rerun).
   could have shown an option-made change above the rounding spread and did not. My bound
   1e-3 was written without knowing that the odd part of M is a field of 2e-12 to 5e-12
   computed as differences of a metric of size 1/chi (rounding 2e-14 to 4e-14).
+
+## Entry 19 (2026-12-02 01:38 PST): prediction for one more neutrality run
+
+The regression items hold no scalar-field deck; round 1 compared the option-free path on
+`usr_stochastic_tensor.athinput` against core-v0.11. Now against core-v0.12: BNPv12, the
+deck and overrides of BNP (both sectors, option absent, 32^3, to t = 1.26, 13 dumps) run
+with `.work/build_cpu_v12`. Prediction: every field of every dump identical to BNP's, the
+`.modes` and `.tmodes` files identical, and every record row identical (same
+decomposition, same executable source but for the option's file). Refuted by one value.

@@ -84,6 +84,9 @@ CASES = {
                                "scalar_field/noise_tensor_scale=-1.0", UP]),
     "BMd": ("k2", NEW, PAIR + ["scalar_field/noise_mode_scale=-1.0",
                                "scalar_field/noise_tensor_scale=-1.0", DN]),
+    # neutrality on a scalar-field deck (the regression items hold none): BNP's deck and
+    # overrides with the release executable core-v0.12
+    "BNPv12": ("plain", V12, PAIR + ["scalar_field/noise_mode_scale=1.0"]),
     "C64": ("k2", NEW, M64 + ["time/tlim=1.55"]),
     "C64u": ("k2", NEW, M64 + ["time/tlim=1.55", UP]),
     "C64d": ("k2", NEW, M64 + ["time/tlim=1.55", DN]),
