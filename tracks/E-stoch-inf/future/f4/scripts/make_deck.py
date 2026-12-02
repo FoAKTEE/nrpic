@@ -139,6 +139,7 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--out", required=True, help="directory of the inputs (worktree path)")
     ap.add_argument("--kstart", type=float, default=100.0)
+    ap.add_argument("--rst-dt", type=float, default=0.0, help="restart output interval (0: none)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     delta = a.w*DPHIDN_KINK
@@ -188,6 +189,8 @@ def main():
                              dn_kink=case["dn_kink"], k0=case["k0_code"], seed=a.seed, cfl=a.cfl,
                              tlim=a.tlim, table=table, hist=a.hist, dump_dt=a.dump_dt, modes=modes,
                              phi0=case["phi0_code"], pi0=case["pi0_code"]))
+        if a.rst_dt > 0:
+            fp.write(f"\n<output1>\nfile_type  = rst\ndt         = {a.rst_dt}\n")
     with open(os.path.join(a.out, f"{a.name}.json"), "w") as fp:
         json.dump(case, fp, indent=1)
     print(json.dumps(case, indent=1))
