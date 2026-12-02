@@ -855,12 +855,12 @@ reads HELD FOR RULING and the difference is searched as a defect.
   card-hours requested (a few card-minutes expected), about 0.45 GB of outputs. Eight
   entries wait ahead of it (seven at priority 2); not waited for.
 
-## Entry 18 (2026-12-02 01:36 PST): outcomes of Q8, Q9, Q12
+## Entry 18 (2026-12-02 01:35 PST): outcomes of Q8, Q9, Q12
 
 Readings: core-20261202-093347-76f0ab0 (bytes and lattice; figure `fig_k2b_cases.png`
 looked at: MeshBlocks and restart on the line "all identical", the lattice run with the
 option falls to 6.3e-13 and 1.4e-13 and rises again at t = 2 while the run without rises
-steadily), core-20261202-093423-1bc9618 and core-20261202-093526 (pair; see below), the failed reading
+steadily), core-20261202-093423-1bc9618 and core-20261202-093511-3acf28a (pair; see below), the failed reading
 core-20261202-093501-2a11deb (time tolerance 1e-12 too tight for the step realisations,
 whose times differ by 1e-12 relative; loosened to 1e-9 and rerun).
 
@@ -895,7 +895,7 @@ whose times differ by 1e-12 relative; loosened to 1e-9 and rerun).
   4.6e-13 to 1.7e-12 without (factor 2.2 to 7 at t <= 0.54; (c) asked for more than 2 at
   t = 0.5: held).
 - **The odd change of M is rounding, tested.** The pair whose step differs by 1e-12
-  (BPu, BMu against BP, BM, run core-20261202-093526) changes the odd part of M by 3.7e-3
+  (BPu, BMu against BP, BM, run core-20261202-093511-3acf28a) changes the odd part of M by 3.7e-3
   to 2.0e-2 relative (1.7e-14 to 4.1e-14 absolute), phi by 1.0e-10 to 1.2e-10 and gt_xy by
   3.9e-11 to 3.0e-10: the same sizes as the option's changes at every dump. This run
   could have shown an option-made change above the rounding spread and did not. My bound
