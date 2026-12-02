@@ -145,7 +145,7 @@
     "A-20261128-012211-c9cedc1",
     "A-emd-pbh-20261115-155802-9a6596f"
   ],
-  "notes": "",
+  "notes": "2026-12-02T02:59:02Z continued in place by queue entry q0138: job 6041, from peak.00006.rst, segments used 1, MAX_SEGMENTS 3, same exe/deck/args (threshold_ball/scripts/continue_chain.sh)",
   "budget_at_submit": {
     "gpu_hours_allotted": 60.0,
     "cores_allotted": 16,
@@ -155,5 +155,15 @@
     "cores_busy": 0,
     "runs": 374,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md"
-  }
+  },
+  "continuations": [
+    {
+      "at": "2026-12-01T18:59:02-0800",
+      "from_restart": "/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261201-123639-06316f0/rst/peak.00006.rst",
+      "segments_used_before": 1,
+      "max_segments": 3,
+      "via": "harness/bin/nrpic-queue --cmd tracks/A-emd-pbh/threshold_ball/scripts/continue_chain.sh (entry q0138)",
+      "job_id": "6041"
+    }
+  ]
 }
