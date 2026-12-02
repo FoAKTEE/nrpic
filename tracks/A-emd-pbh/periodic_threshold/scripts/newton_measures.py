@@ -103,14 +103,15 @@ def main():
         lo, hi = e["lateness_J_pct"]
         ax2.errorbar([x], [e["lateness_J_interp_pct"]], yerr=[[e["lateness_J_interp_pct"] - lo], [hi - e["lateness_J_interp_pct"]]],
                      fmt="o" if e["h_particles"] > 0.2 else "s", color=cols[lab], ms=5, capsize=2)
+        dy = {"N-P0": 8, "NB": -2, "NP": -12}.get(lab, -3)
         ax2.annotate(f"{lab} ($h_m/h_p$={ratio:.2g})", (x, e["lateness_J_interp_pct"]), textcoords="offset points",
-                     xytext=(6, -3), fontsize=7)
+                     xytext=(-95 if lab in ("N-P0", "NB", "NP") else 6, dy), fontsize=7)
     ax2.axhline(0, color="0.5", lw=0.7)
     ax2.set_xscale("log", base=2)
     ax2.set_xticks([20 / 256, 20 / 128])
     ax2.set_xticklabels(["0.078", "0.156"])
     ax2.set_xlim(0.06, 0.22)
-    ax2.set_xlabel(r"Fourier mesh spacing $h_m$ (circles $h_p$=0.3125, squares $h_p$=0.156)")
+    ax2.set_xlabel(r"mesh spacing $h_m$ (circles $h_p$=0.3125, squares 0.156)")
     ax2.set_ylabel(r"lateness of first $J\leq 0$ against 3.716 $t_H$ (%)")
     ax2.set_title("(b) lateness by mesh and particle spacing", fontsize=9)
     fs.save(fig, os.path.join(a.out, "fig_newton_measures"))
