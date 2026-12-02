@@ -799,3 +799,17 @@ reported, 41 pages; PDF 5.42 MB, ghostscript /default with duplicate-image detec
 (intro, result (v)), 14 (Fig. 17-18, the new paragraph on what the agreement measures) and 41 (Fig. 29, the parameter
 sketch) read at 70-80 dpi; the three schematics read at full size before (scratch tmp renders of the same scripts).
 Checker not rerun this session (the edited sentences use no new kind of construct); owed with the next text change.
+
+## Entry 41 (2026-12-02 13:20 UTC, lead of E, batch 59): R24 predictions (reproduction gaps; section "Beyond the two papers")
+
+Changes: main.tex: repro/gaps' `note/note.patch` applied as committed by the helper (verdict table and Discussion
+paragraph replaced; level 2 in Sec. III E; the per-cell band in Sec. III G; the ten-seed sentence of the early USR rows);
+new Sec. "Beyond the two papers" (sec:beyond) before the Discussion, worded by decisions 0065, 0066, 0069 (tensor sector
+first order only; second-order residual of the kicks and the non-uniqueness of its completion; scouting readings F1, F3,
+F4, F12; F7 has no reading); the ledger appendix range ends at the new table. ledger.py: 13 rows of the new section
+(kind q: quotes of kick2/check/CHECK.md, future/round1/JOURNAL.md entry 4, future/f4/JOURNAL.md, future/f12/JOURNAL.md)
+and the 18 rows of repro/gaps/note/ledger_rows_gaps.csv appended to their sections (check none).
+Predictions for R24 (run_all, 2 cores): no stop (every quoted string on its line); every data-figure PNG byte-identical
+to R23's; ledger.csv equal to R23's up to the run id except 31 new rows (13 + 18); a new table "beyond the two papers".
+Compile: no undefined references or citations; 42 to 44 pages; PDF under 5 MB after ghostscript. Refuted by a stop, a
+changed data figure, or a ledger difference outside the new rows.

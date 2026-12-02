@@ -74,9 +74,17 @@ T8R = "E-20261201-185141-cfbc687"                            # reading of the 12
 G2TV = "tracks/E-stoch-inf/stage/G2T/verifier/VERIFIER.md"    # fresh verifier of the tensor sources (batch 52)
 G2TR = "tracks/E-stoch-inf/stage/G2T/GATE_REVIEW.md"          # independent gate review of G2T (batch 53)
 LVR = "tracks/E-stoch-inf/repro/langevin/README.md"
+KCH = "tracks/E-stoch-inf/kick2/check/CHECK.md"                # second-agent check of the second-order kick residual (batch 59)
+R1J = "tracks/E-stoch-inf/future/round1/JOURNAL.md"            # card readings of F1 and F3 (batch 59, entry 4)
+F12J = "tracks/E-stoch-inf/future/f12/JOURNAL.md"              # several fields on release 0.12 (batch 59)
+F4J = "tracks/E-stoch-inf/future/f4/JOURNAL.md"                # Starobinsky kink on release 0.12 (batch 59)
+GAPS = "tracks/E-stoch-inf/repro/gaps/note/ledger_rows_gaps.csv"  # rows of the reproduction gaps (batch 59), each with its run
 
 # Definitions behind the rows of each section (verifier, weakest point 2): printed under each table.
 SECNOTE = {
+    "Beyond the two papers": ("Scouting readings beyond the two papers (Sec.~\\ref{sec:beyond}); second-order numbers are read with the "
+                              "first-order kick and depend on its second-order completion. Kick rows: the second agent's check of the "
+                              "derivation; F1, F3: $128^3$ card runs; F4, F12: processor runs."),
     "Lattice background": "Maxima over all record times of the $64^3$ runs; F: the Friedmann (level-0) background of the same run.",
     "Lattice spectra": ("Shells: lattice shells $|n|^2$ with more than ten independent modes ($\\bm n$ and $-\\bm n$ count once). Linear: the power of the realization's own "
                         "random amplitudes with the code's mode functions at the same time. Mukhanov-Sasaki: the ensemble power, "
@@ -397,6 +405,19 @@ ROWS = [
     ("Tensor sources", "T8: median over shells of r over 16 eps1 at the crossing; shells beyond 3 sd of the reference, of all", "x", (T8R, "t8/t8card.json", lambda d: "{:.4f}; {} of {}".format(d["c"]["median_r_over_16eps1_gt10"], d["b"]["outside_3sigma"], d["b"]["shells"])), None, NONE),
     ("Tensor sources", "T9 (128^3, card): largest change of the scalar shell power with the tensor sector on", "x", (T8R, "t9/t9.json", lambda d: "{:.1e}".format(d["R_shell_ratio_minus_1_max"])), None, NONE),
     ("Tensor sources", "T9: largest ratio of record means, both sectors over scalar only, H and M", "x", (T8R, "t9/t9.json", lambda d: "{:.1f}, {:.2f}".format(d["H_ratio_max"], d["M_ratio_max"])), None, NONE),
+    ("Beyond the two papers", "Kick residual: predicted against measured momentum violation, cell by cell, at t = 0 (second agent)", "q", (KCH, 19, "correlation 1.000000, rms ratio 1.0000", "corr. 1.000000, ratio 1.0000"), None, NONE),
+    ("Beyond the two papers", "Kick residual: the same at ten outputs to t = 5.01: correlation; rms ratio", "q", (KCH, 20, "correlation 0.98914-1.00000, ratio 0.968-1.046", "0.98914 to 1.00000; 0.968 to 1.046"), None, NONE),
+    ("Beyond the two papers", "Consistent kick, tensor-only run: rms of the even part of K, with over without, at t = 0.54, 1.03, 1.52, 2.01", "q", (KCH, 29, "13.1, 8.0, 8.5, 6.8", "13.1, 8.0, 8.5, 6.8"), None, NONE),
+    ("Beyond the two papers", "Consistent kick, scalar pair: change of the second-order field perturbation from t = 0.10 to 1.18", "q", (KCH, 30, "4.1 % (0.10)", "4.1 to 46.5 per cent"), None, NONE),
+    ("Beyond the two papers", "Consistent kick: change of the transverse-traceless part of the metric over its even part", "q", (KCH, 44, "3.7e-4 to 7.8e-4", "3.7e-4 to 7.8e-4"), None, NONE),
+    ("Beyond the two papers", "F1, SR 128^3 scalar only: Q on the four shells |n|^2 <= 4", "q", (R1J, 91, "Q = 15.9999, 15.9994, 16.0008, 15.9940", "15.9999, 15.9994, 16.0008, 15.9940"), None, NONE),
+    ("Beyond the two papers", "F1, SR: face and generic shells above |n| = 16 with Q in [3, 6] (median)", "q", (R1J, 92, "648 of 648, median", "648 of 648 (4.002)"), None, NONE),
+    ("Beyond the two papers", "F1, USR 128^3: class-shells with |n|^2 <= 256 and Q in [15, 17]", "q", (R1J, 95, "Only 33 per cent", "33 per cent"), None, NONE),
+    ("Beyond the two papers", "F3, USR 128^3, four seeds: median r_M on shells with k < 0.1 aH at N = 4.05, 5.04", "q", (R1J, 106, "N = 4.05: 0.76940-0.76956", "0.7694 to 0.7696; 0.8832"), None, NONE),
+    ("Beyond the two papers", "F3, the same at N = 6.03", "q", (R1J, 107, "N = 6.03: 1.8267-1.8306", "1.827 to 1.831"), None, NONE),
+    ("Beyond the two papers", "F4, Starobinsky kink, 64^3: delta-N sigma over the realization's frozen linear sigma", "q", (F4J, 333, "1.00047 of the realisation's frozen linear sigma", "1.00047"), None, NONE),
+    ("Beyond the two papers", "F12, turn: delta-N f_NL; one-point skewness in a 32^3 box against its Gaussian sampling sd", "q", (F12J, 89, "delta-N f_NL: 0.0140", "0.0140; 3.4e-6 against 0.157"), None, NONE),
+    ("Beyond the two papers", "F12, turn: transfer T_RS of the mesh against an own integration, |n|^2 <= 9; all shells", "q", (F12J, 131, "1.4e-6 at |n|^2 <= 9", "1.4e-6; 2.6e-4"), None, NONE),
 ]
 
 
@@ -589,6 +610,9 @@ def main():
             src = "continued run " + args[0]
         code, ctext = check_text(ck)
         rows.append((sec, qty, val, src, code, ctext))
+    with open(GAPS, newline="") as f:          # committed rows of repro/gaps, each naming its run
+        for r in csv.DictReader(f):
+            rows.append((r["section"], r["quantity"], r["value"], r["source"], "none", ""))
     with open(os.path.join(out, "tables", "ledger.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["section", "quantity", "value", "source", "check", "check_detail"])
