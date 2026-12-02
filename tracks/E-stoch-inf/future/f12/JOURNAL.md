@@ -70,3 +70,41 @@ Criteria of SPEC_MULTIFIELD section 8 (A2-A6), fixed before these runs:
   held P_R within 7.9e-4); fit residual (linearity of the mesh) below 1e-3. Entropy share of the final P_R in this
   realisation within 3 sampling sd of its expectation at every shell but one or two.
 Refuted (each) if the number is outside the bound; failures stay on record.
+
+## Entry 3 (2026-12-02 01:45 PST): numbers of the predict step, and predictions fixed before the pair and turn analyses
+
+Predict step: run E-20261202-094103-9abbe1d (`fig_predict.png` looked at). Its numbers:
+- SPQ: box sigma_R at the end (lattice sum) 1.54e-5; sigma_chi 4.58e-7; the spectator's per-shell ensemble power at
+  the end over (H_k/2 pi)^2 is 1 - 0.0061 at every shell (eps_k about 0.0097; core's T4 measured -0.0061 to -0.0064,
+  multi_field.md section 7). Spectator energy over rho_b: kinetic about 1e-12 until the last crossing (N = 2.1), then
+  falling as a^-6; gradient about 2e-13, falling as a^-2. The separate-universe estimate zeta_2 = int dN
+  delta rho_chi / rho_b, with the rms of delta rho_chi taken coherent in time (an upper bound on the rms): 3.7e-12
+  (all energy, E1) and 3.0e-12 (kinetic only, E2), i.e. 2.4e-7 and 1.9e-7 of sigma_R.
+- TQ (N1 = 2.75 -> N2 = 7.50, turn peak 1.45 H at N = 4.75): transfer of my own integration in e-folds, T_RS =
+  -26.26 at |n| = 1 to -19.8 + 1.85i at |n|^2 = 36 (in units of the entropy perturbation's field units), T_RR 0.995 to
+  0.822; the growth of shell power N1 -> N2 7.8 to 9.1; the share of the final P_R that comes from the entropy at N1
+  is 0.82 to 0.87. Separate-universe delta N with the full background equations (my mode X at N1 contracted with the
+  numerical gradient of N(phi, Pi)): T_RS = -26.36 at |n| = 1 (0.37 per cent from the modes, (k/aH)^2 = 0.005 at N1),
+  -22.9 at the top shell (15 per cent: (k/aH)^2 = 0.15 there). phi-derivatives only: -26.53; slow-roll end of
+  inflation (R_end = -4 pi phi.dphi): -26.53. delta-N f_NL: 0.0140 (fields, surface H = H(N2)); slow roll to the end of
+  inflation 5/(12 N_*) = 0.0143 with N_* = 29.2. One-point skewness of R in the 32^3 box from delta N:
+  <R^3>/sigma^3 = 3.4e-6 against a sampling sd of 0.157 for a Gaussian field with these modes: unmeasurable by a factor
+  of 5e4 at physical amplitude.
+
+Predictions for the analyses (registered after this entry is committed):
+- SPQ sign pair. The deck has the symmetry chi -> -chi (V_2 = 0 is even, V_12 = 0, Pi_b2 = 0, the metric kicks carry no
+  field-2 term, the slice's Psi has no field-2 term), so s2 -> -s2 maps the solution to chi -> -chi exactly. Prediction:
+  the odd part in s2 of phi, Pi, chi, K (and so of zeta) is zero to rounding; I expect bitwise identity of these fields
+  between s2 = +1 and -1 if the code's arithmetic is sign-symmetric [JUDGEMENT]; refuted if the odd part exceeds 1e-12
+  of the field's perturbation.
+- The even part of zeta is the whole spectator effect. rms(zeta_even)/rms(zeta) at the last dump between 3e-8 and
+  3e-7 (estimate 1.9e-7 to 2.4e-7 as an upper bound); scale-2 test even(2)/even(1) = 4.00 +- 0.05; per cell the measured
+  even part correlates with the energy-density estimate E1 or E2 with coefficient above 0.5, slope within [1/3, 3]
+  [JUDGEMENT]. Refuted (the energy-density picture) if both correlations are below 0.3. Decision 0069: whichever way it
+  comes out, it is the first-order kick's number; a kick completed at second order would add a Khat kick from the
+  spectator's energy and may change it by order one.
+- TQ transfer as entry 2 (1e-3 for |n|^2 <= 9, 1e-2 at all shells; fit residual < 1e-3); the mesh's T_RS against
+  delta N: within 1 per cent at |n|^2 <= 2, departing as (k/aH)^2 at N1 at the top shells (up to 15 per cent).
+- TQ overall sign pair: the even part of R per mode over the odd part at the last dump of order f_NL sigma_R ~ 0.014 x
+  5e-5 ~ 1e-6 if delta N governs it, but the 32^3 mesh's truncation of a quadratic field may dominate [JUDGEMENT]: no
+  criterion, a size statement only (decision 0069).
