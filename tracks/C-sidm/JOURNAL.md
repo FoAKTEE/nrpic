@@ -2610,7 +2610,7 @@ History columns seen: int_E and int_E_filtered at t = 0 (1.130118, 1.130278: the
   below 5e-5 [JUDGEMENT, 50 per cent]. Refuted: |delta_f| above 1e-3 at any time (then the filter's
   loss exceeds every bound of section 7 that it enters, and B1(c) needs it subtracted first).
 
-## 2026-12-02T23:24Z  batch 71: outcomes QD (REFUTED), QD.2 (holds), CD (CD.1 and CD.3 hold, CD.2 half), FL (refuted as worded at the collapse)
+## 2026-12-02T23:22Z  batch 71: outcomes QD (REFUTED), QD.2 (holds), CD (CD.1 and CD.3 hold, CD.2 half), FL (refuted as worded at the collapse)
 
 q0164 = run C-20261202-165348-9a5f815 (G3A-56-N8): chain DONE at 600 M in two jobs, 6094 (50:04) and 6103
 (33:56), 1.40 card-hours (predicted 1.2-2.5). Its close (`nrpic-run finish`) was still hashing at

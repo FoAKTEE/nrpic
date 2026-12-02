@@ -681,3 +681,31 @@ the chain that ended (q0135), of the new deck, and of core's record, from their 
 What the track does: q0164 and q0155 decide, with the orchestrator, what G3 delivers (0072 item 3);
 B1(c) waits for the record in a release and the OS calibration (request B); G3 is not ready for a
 gate review (stage/G3 holds OPEN.md only).
+
+## 26. Batch 71 (2026-12-02 UTC, lead session; no helper package ended): what the lead checked
+
+No helper package of this owner ended since batch 63; this section records what the lead checked of
+the card entry that ended (q0164, test (d) of decision 0072 item 3) from its outputs.
+- q0164 (G3A-56-N8, C-20261202-165348-9a5f815): queue history and chain/events.log show two jobs (6094,
+  6103), STATUS DONE at tlim 600 M (22:08Z); sacct 50:04 and 33:56 (1.40 card-hours). The close
+  (`nrpic-run finish`, 211 outputs, 69.81 GB) ran slowly beside two closes of Track B on the same disk;
+  the readers read the history and status files after the chain had stopped writing them but before
+  the close ended (deviation from "close first", recorded in JOURNAL 23:22Z; the close then ended with
+  every file hashed).
+- Finder status file read row by row around t_H: reason 4 ("mean radius negative") at every search to
+  286 M, found with reason 0 from 288 M on, none lost. Reader C-20261202-232055-43ff178 (fig_g3a.png
+  read): t_c 278.61 M, t_H 288.0 M, H1 met; the full-particle members on A (seeds 1, 2) hold 600 M.
+- New reader cd_read.py (central energy density at the probe; filter ratio of the deposited source),
+  smoke-tested on one member into tmp/ before the registered runs; three registered runs
+  (C-20261202-232108-484b281, -232153-c8e80ab, -232218-234ac53), the second adding the extreme to
+  t_c - 10 M after the first put the extreme at t_c, the third only redrawing panel (c), which the
+  post-collapse swings had made unreadable (figures read, both versions). The probe sits at the centre
+  (alpha_probe(0) = alpha_min(0) on every member).
+- Failed predictions: QD (stable to 600 M; refuted, the central result), CD.2 at 100 M (half), FL as
+  worded at the collapse (the filter ratio passes 1e-3 within 5 M of t_c; FL.2 refuted).
+- Offline horizon at 390 M on 33 and 65 angular points (OF56N8): run C-20261202-232039-2b04c0e, started
+  23:20Z; its outcome is in the JOURNAL entry of the session if it ended before the commit, otherwise
+  named in HANDOFF.md as running.
+What the track does: candidate (d) is named as carrying the difference of the brackets (0072 item 3 as
+set out); the third seed of 0.56 on A is withdrawn; the filter's size is stated for each statement it
+touches (scope 0g); nothing new is entered (0080 item 4); G3 is not ready for a gate review.

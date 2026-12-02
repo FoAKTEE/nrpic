@@ -31,6 +31,17 @@ card-hours, and the cause tests may read its 50-150 M files); this session's pro
 (C-20261202-123238-6ec5877) leave one restart file of about 1.1 GB at the end of each of its 12 cases
 (about 13 GB, superseded as soon as the run is read, like the offline runs in B).
 
+Batch 71 (23:25Z), sizes from the close (no new du reading; the disk was saturated by three closes at
+once): q0164 G3A-56-N8 (C-20261202-165348-9a5f815) ended at 69.81 GB (211 outputs; 62 restart files
+of 1.11 GB with their particle files), as estimated. Read once (q0164's in-run finder and history,
+JOURNAL 23:22Z); a thinning by the rule of A keeps its first and last restart file and cc.00040.rst
+(390 M, the offline horizon search C-20261202-232039-2b04c0e) and cc.00005.rst, cc.00010.rst,
+cc.00015.rst (50, 100, 150 M, for a cause test like CT2 if one is ruled), and would free about 63 GB.
+The offline run leaves three restart files of about 1.1 GB at its cases' ends (superseded once read).
+The reader runs of this session (C-20261202-232055-43ff178, -232108-484b281, -232153-c8e80ab,
+-232218-234ac53) hold under 1 MB each. Total of scratch/C-sidm now about 2.18 TB (2020 GB at 09:41Z plus
+q0135 74, q0164 70, the batch-63 processor readings about 25, this session about 3).
+
 ## A. Thinning: intermediate restart files of finished chains (the large item)
 
 Keep, per run, the first and the last restart file and those a gate record or a journal entry names;
@@ -87,7 +98,7 @@ they go with the thinning of A if the user wants.
 
 ## C. Must stay
 
-- The queued chains G3M16-52 (q0155) and G3A-56-N8 (q0164, test (d)); G3A-60-s3's files named in A.
+- The queued chain G3M16-52 (q0155); G3A-60-s3's files named in A; G3A-56-N8's files named above (batch 71).
 - Every G3 run's last restart file and those named in A (offline searches, ADM mass in shells),
   among them G3M16-56's cc.00029.rst (260 M) and cc.00040.rst (370 M).
 - The G1 box tests and heat runs (reduced snapshots are their evidence; 41 GB).

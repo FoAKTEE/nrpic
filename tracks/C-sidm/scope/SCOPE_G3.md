@@ -476,3 +476,54 @@ Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-1
   0.25 M at 50, 100 and 150 M, with no step at the level faces (under 0.6 per cent, smooth), and B's
   |H| about 4 times A's from 50 M on. Candidate (b) (level faces) is not supported through the
   evolution either; (a) and (d) both remain, and test (d) separates them.
+
+## 0g. Amended 2026-12-02 (batch 71): test (d) read; candidate (d) carries the difference of the brackets; the filter at level faces
+
+Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-12-02T23:07Z (predictions)
+and 23:22Z (outcomes)]
+- Test (d) of decision 0072 item 3 (q0164, G3A-56-N8, run C-20261202-165348-9a5f815, 1.40 card-hours;
+  readers C-20261202-232055-43ff178, -232218-234ac53): the 0.56 member on mesh A with N = 125000 (the
+  particles per finest cell of mesh B at N = 1e6) collapses: t_c 278.61 M, t_H 288.0 M, H1 met
+  (156 found searches in a row to 598 M), in-run horizon 0.99967 at t_H + 100 (ntheta 33, lmax 32).
+  The same member at N = 1e6 on A holds 600 M in seeds 1 and 2 (alpha_min >= 0.626). Prediction QD
+  (stable, 55 per cent) is refuted; QD.2 (t_c later than B's 258.89 M) holds.
+- Decision between the candidates, as decision 0072 item 3 set it out before the run: the fate of the
+  0.56 member on mesh A changes with the particle number per cell alone, so candidate (d) (particles per
+  cell, the deposit noise) carries the difference between the brackets of A and B, and the remedy is
+  more particles on the finer mesh. The run does not exclude a smaller share of candidate (a) (the finer
+  field): at equal particles per finest cell the member on A collapses 19.7 M later than on B, more than
+  the spread of t_c over three seeds of 0.60 on A (11.4 M) [JUDGEMENT: one seed of each; not a
+  measured difference]. Its central energy density stays with the full-particle members on A to about
+  110 M and then follows B's course about 20 M behind it (C-20261202-232218-234ac53, CD).
+- Reading [JUDGEMENT]: 0.56 and 0.60 both lie past the binding-energy maximum (0.5404), on the side the
+  turning-point criterion calls unstable. On every mesh and particle number read so far the fate at 600 M
+  is then a statement about how fast the unstable mode grows from the noise of the deposit, which falls
+  with particles per cell (about 100, 13 and 1.6 in the central cell on C, A, B at N = 1e6; 1.6 on A at
+  N/8). A bracket at a fixed end time is therefore not a converged threshold in any mesh, and the order
+  C above A above B is the order of particles per cell. What would test it: t_c of one member against
+  particles per cell at a fixed mesh (A at N/8 is read; A at N/2 or N/4 would add points), and the
+  B member at 8 N if it fits a card. Not entered (decision 0080 item 4: no chain while four are in Slurm
+  or waiting); proposed to the orchestrator.
+- The third seed of the 0.56 member on A at N = 1e6 (request A of batch 63) is no longer wanted: it would
+  only narrow a bracket at one noise level.
+- Decision 0075 item 6 (the source filter is not conservative at faces between refinement levels;
+  1.4e-4 to 6.5e-4 of the integral with two static levels in core's flat-space test): every deck of this
+  track filters (nfilter 4 with compensation) on static refinement with level faces at 3.9 and 7.9 M
+  inside the matter. Read from the particle histories (int_E_filtered / int_E - 1, runs
+  C-20261202-232153-c8e80ab and -232218-234ac53): before t_c - 10 M the ratio fluctuates about zero
+  within 1.8e-4 (A, N = 1e6, both seeds, 0-600 M), 2.3e-4 (B), 2.4e-4 (0.60 on A) and 4.6e-4 (A at
+  N/8); within about 5 M of t_c it reaches -1.8e-3 to -2.1e-3 on every collapsing member; after the
+  collapse the ratio of the particles left swings by up to 1. Statements that carry that size:
+  (i) scope item S9, B1(c) (the energy drift, collisional minus collisionless twin): the deposited
+  energy fluctuates by 1e-4 to 5e-4 of itself before collapse and by 2e-3 at it, larger than the
+  1.1e-4 to which M_adm(200) held through the collapse of q0135 (scope 0f); B1(c) cannot be judged below
+  that size, and the twin difference must be read outside the windows around t_c, or the filter must be
+  conservative first (core's option of 0075 item 6) [JUDGEMENT]; (ii) the horizon masses quoted near
+  t_H (within 10 M of t_c): their source carries the 2e-3 excursion, below the 6.3e-3 quadrature spread
+  and the 5e-3 bound of H1, so no quoted horizon number changes its verdict; (iii) the cause tests CT and
+  CT2 (source agreement of A and B to 1 per cent at t = 0; 3 to 12 per cent density differences): ten
+  times larger than the filter's share, unaffected; (iv) the brackets per mesh and test (d): fates, not
+  carried by a 1e-4 change of the source [JUDGEMENT]; (v) G2's signed statements (rest-mass conservation
+  to 1e-12 is a particle sum, not the filtered field; the collision energy budget is pairwise): not
+  carried. No cause is named for the excursion at t_c, when the matter is inside the finest level,
+  away from the faces.
