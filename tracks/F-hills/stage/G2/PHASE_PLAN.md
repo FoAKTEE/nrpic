@@ -174,3 +174,32 @@ Ruling 0069 item 4 put (d) first. Measured on processors before any entry (JOURN
    then bin_m24r12 to 80 M (about 10 more) only if the 30-M drift converges (m/24r12 - m/16r12 below
    0.14 of m/12 - m/16 in a); or end the passage as a G2 item and go to the clump items. Nothing is
    entered before the answer.
+
+## 7. Ruling, batch 61 (decision 0072 item 5, 2026-12-02 02:45 PST) and what it does to the passage item
+
+1. What the ruling accepts (under decision 0069 item 4(c)): the pair alone at m/24 does not fit one
+   card (4248-4612 MeshBlocks against about 3000 slots), and the estimate (d) was approved on was
+   wrong by a factor of two. **The passage at D = 1.23 is not resolved on the mesh family it was run
+   on (finest region 1.8 m), and the passage item of gate G2 is not met on that family.** This is
+   recorded as the state of the item; C2's mesh leg and C7 (CHECKLIST) say the same.
+2. What it approves, as the one test of whether a resolvable family exists: option (a) of outbox
+   b60-m24-does-not-fit, first part: the two members with the 1.2-m finest region to 30 M,
+   `binary_conv/inputs/bin_m16r12.athinput` and `bin_m24r12.athinput`, about 9 card-hours together,
+   at priority 2 with retention, judged against the bound fixed before any of them ran (JOURNAL
+   P60-1: 5 deg, 0.15 M in separation; restated for the 1.2-m pair as P61-1, batch 61).
+3. The member to 80 M only if the drift at 30 M converges between the two. The criterion is the
+   one stated to the orchestrator before the ruling (outbox b60, option (a); section 6 item 6 above)
+   and is not changed: |a(m/24, 1.2 m) - a(m/16, 1.2 m)| at 30 M below 0.14 of the m/12 - m/16 split
+   of the deck's family at 30 M (0.022 M), with P61-1's clauses held to 30 M and the region reading
+   of P61-3 (m/16 at 1.2 m against bin_m16 at most 0.08 M in a at 30 M) allowing the result to be
+   carried to the passage's family. The 80-M member (about 10 card-hours) then goes to the
+   orchestrator for entry.
+4. If it does not converge: the passage ends as an item of this track's gates, and the track
+   proposes what its allotment can deliver (the clump items of PLAN 4.4-4.5 are the candidates:
+   clump alone 2-4 card-hours, first clump passage 2-9; section 4 above).
+5. Entered in batch 61: bin_m24r12 first (the longer member and the one never run on a card; it
+   sets the pair's end), bin_m16r12 when q0129 (the pair alone at m/12 to 140 M) has ended, because
+   at most two chains of this owner may be in Slurm and the queue together. Both with `--keep-rst 3
+   --keep-rst-list hills.00000.rst` (the t = 0 file for the like-for-like finder repeat; the newest,
+   t = 30 M, is kept by the newest-three rule), finder grid 17/16 (decision 0059 item 1), the build
+   of every earlier member of the comparison (bc-ak05-gpu, core-v0.5). Queue ids: HANDOFF.md.
