@@ -4575,7 +4575,7 @@ needed. The checks run registered from the merge commit:
 
 All four registered from the merge b1947f42 (or the commits right after it that added only
 manifests and journal lines).
-- **R12m HOLDS**, run core-20261202-071342-dd86d31 (3 cores, 330 s): 75 of 75 items identical
+- **R12m HOLDS**, run core-20261202-071342-dd86d31 (3 cores, 322 s): 75 of 75 items identical
   (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10),
   classes a, b, a+b, other empty: REGRESSION PASS. Figure core-20261202-072316-0b25ee0
   (`fig_regress_v04.png`): twelve bars, all "identical".
