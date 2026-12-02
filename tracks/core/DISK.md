@@ -150,3 +150,12 @@ in core's gate package (ladder rows 2 to 4: 20 to 48 GB each) and the row-4 bise
 chains on core/nrpic (16.7 GB each). Whether a cited run's full outputs must stay, or only
 the files its reading used, is a question for the orchestrator and the user (a reading
 script that names the files it reads would let the rest go); core does not decide it.
+
+## Batch 64 (2026-12-02 ~14:50Z, session core-lead-64)
+
+Registered low-priority reading (ionice -c3 nice du; run registered at 14:46Z, `du_b64.txt` in its output):
+this session's run directories are each below 0.3 GB (largest: the two FD-9 runs, 0.29 GB each); the
+no-contraction build `scratch/core/build_b64_nofma` is 1.1 GB and is superseded once NEXT_SOURCE item 16 is
+released (keep it until then: it is the reference build of FD-5). Two directories of other core sessions
+started at 14:37Z (core-20261202-143746-4c5ce3a, 7.8 GB; -143755-7f102e0, 3.3 GB) are not this session's.
+No chain of this session; nothing to thin; nothing deleted.

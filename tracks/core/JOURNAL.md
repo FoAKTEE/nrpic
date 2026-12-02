@@ -4934,3 +4934,14 @@ Refuted (L not the cause) if FF-S is within a factor 100 of FF-U.
   Not identified: what the remaining 3.85e-12 is (candidates: the slice's own second-order part, the kink's
   time sampling dt/w, the table's rounding of item 16); no run of mine tests them. <|H|/[H]>: the spike at
   t = 0.4 (7e-11) is the same with and without the option; the option lowers H by up to 6x near t = 1.5.
+
+### Outcome FD-9 (14:58Z): runs core-20261202-142340-704889d (release) and -142402-83d4fe9 (no contraction),
+readings -144731-85812a2 and -145832-16aebe9
+
+**FD-9 HELD** for the four decks as far as they ran: homogeneous (noise_mode_scale = 0) Track E decks, max
+over rows of |Pi_b(release) - Pi_b(no contraction)| / max|Pi_b|: f9_usr32 (inflection, Pi_b down to 2.6e-7)
+6.0e-15; f9_sr32 (quadratic) 2.0e-15; f11 pa_s1 (table) 9.4e-12; f4 R32b (table) 3.5e-15 to t = 2.43 (before
+the kink; the run was still going at 14:58Z, nlim 800). <Pi> the same order. So the contraction does not
+move the homogeneous evolution of these decks beyond 1e-11; the G2/G3 production kind (inflection) is
+untouched. What FD-9 does not measure: the effect on the perturbations of a table deck (white noise of
+size eps V0/h per cell), which is Track E's F4 box R question (offered to E as a deck test).
