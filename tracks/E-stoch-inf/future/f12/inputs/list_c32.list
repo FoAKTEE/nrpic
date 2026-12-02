@@ -1,0 +1,4 @@
+# f12 list C32 (JOURNAL entry 4 and its addendum): spectator scale 100 and 200 at 32^3 (even part above the rounding floor).
+# The 64^3 member of list_c.list is NOT run on processors (82 min of a core); it moves to the card entry C3 (CARDS.md).
+SPQ32s100 v12 tracks/E-stoch-inf/future/f12/inputs/SPQ32p.athinput scalar_field/noise_mode_scale_2=100.0
+SPQ32s200 v12 tracks/E-stoch-inf/future/f12/inputs/SPQ32p.athinput scalar_field/noise_mode_scale_2=200.0
