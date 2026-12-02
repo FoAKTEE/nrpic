@@ -2125,3 +2125,13 @@ requested 10. Chain longer than four card-hours: priority 5, KEEP_RST 3 with eve
 number 0 to 90 named (about 30 M apart at a 10 M cadence plus one file per wall-clock stop), so that
 offline scans and horizon searches can be made at any time to within 30 M after the run (about 43 GB
 kept instead of about 112 GB).
+
+## 2026-12-02T09:25Z  batch 60: prediction WD before the dry test of the two chain wrappers (decision 0070 item 3)
+
+longruns/scripts/continue_chain.sh and longruns/seq/qitem.sh now pass KEEP_RST and KEEP_RST_LIST
+on (from chain/config.sh, else from the manifest's resources). wrapper_drytest.sh builds three fake
+chains (run ids of 2099; nothing in Slurm, no real run touched) and runs both wrappers with --dry-run.
+- WD: all six cases hold: K1 (config.sh KEEP_RST=3 with a list) passes 3 and the list; K2 (config.sh
+  without, manifest 4 and "0,5") passes 4 and "0,5"; K3 (neither) passes nothing. Refuted: any case
+  that drops a retention given, or adds one where none was given (the wrapper then either keeps every
+  file of a thinned chain or thins a chain that was to keep all).
