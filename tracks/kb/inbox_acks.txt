@@ -41,3 +41,14 @@ tracks/B-emd-gw/outbox/20261126T025649Z__to-all__gr-particle-mass-halos.md	2026-
 tracks/orch/outbox/20261126T033000Z__to-all__finder-diagnostics-in-continued-runs.md	2026-11-28T02:59:01Z	
 tracks/orch/outbox/20261126T130731Z__to-all__release-core-v0.8.md	2026-11-28T02:59:01Z	
 tracks/orch/outbox/20261128T023000Z__to-all__queue-done-means-completed-audit.md	2026-11-28T02:59:01Z	
+tracks/orch/outbox/20261128T085017Z__to-all__release-core-v0.9.md	2026-12-02T05:54:19Z	
+tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md	2026-12-02T05:54:19Z	
+tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards-tensor.md	2026-12-02T05:54:19Z	
+tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-02T05:54:19Z	
+tracks/core/outbox/20261201T132241Z__to-all__finder-angular-grid-defaults-and-recommended-values.md	2026-12-02T05:54:19Z	
+tracks/orch/outbox/20261201T140639Z__to-all__rulings-0059-after-batch-46.md	2026-12-02T05:54:19Z	
+tracks/E-stoch-inf/outbox/20261201T163506Z__to-kb__future-work-plan.md	2026-12-02T05:54:19Z	
+tracks/B-emd-gw/outbox/20261201T172840Z__to-kb__g3-r5-relativistic-correction-locator.md	2026-12-02T05:54:19Z	
+tracks/orch/outbox/20261201T210302Z__to-all__release-core-v0.11.md	2026-12-02T05:54:19Z	
+tracks/orch/outbox/20261201T210544Z__to-all__decision-0063-release-v011-stands-disk.md	2026-12-02T05:54:19Z	
+tracks/orch/outbox/20261201T230133Z__to-all__decision-0064-g2t-cards-disk.md	2026-12-02T05:54:19Z	
