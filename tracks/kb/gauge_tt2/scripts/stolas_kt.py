@@ -186,6 +186,26 @@ def review_check(out):
     # F(n_UV) recomputed: F = 8 int (uv)^n I_rev^2 x^2 ... = 12 * Omega_rev / k^{-2n} with P_Phi = P_R
     out["F_fit_nUV2"] = F
     out["F_from_KT_x_81_16"] = float(np.mean(om_uv[-2:] * 81 / 16 * 12 / kuv[-2:] ** (-2 * nuv)))
+    # exact F(n_UV) in KT normalisation with P_R: F_KT = 12 Omega_KT k^{2n} at large k
+    Fs = {}
+    for n in [0.5, 1.0, 2.0, 3.0]:
+        Pn = fr.bpl(1.0, 4.0, n)
+        kk = np.array([30.0, 100.0])
+        om = fr.omega_numeric(Pn, kk)
+        Fk = 12 * om * kk ** (2 * n)
+        Ffit = 41 + 16 * n * n / math.sqrt(16 - n * n)
+        Fs[str(n)] = {"F_KT_PR_k30": float(Fk[0]), "F_KT_PR_k100": float(Fk[1]), "F_fit": Ffit,
+                      "fit_over_KT": float(Ffit / Fk[1])}
+    out["F_table"] = Fs
+    out["F_KT_n0_limit_12x0.8222"] = 12 * 0.82224356
+    # IR leading coefficient: Omega_KT / [k^3 ln^2 k (1/(2nIR-3) + 1/(2nUV+3))]; derived limit 16/5
+    kir2 = np.array([1e-2, 1e-3, 1e-4])
+    om2 = fr.omega_numeric(Pb, kir2, tmax=4.0e5)
+    coef = om2 / (kir2 ** 3 * np.log(kir2) ** 2 * (1 / (2 * nir - 3) + 1 / (2 * nuv + 3)))
+    out["IR_coef_KT_k"] = kir2.tolist()
+    out["IR_coef_KT"] = coef.tolist()
+    out["IR_coef_leading_derived"] = 16 / 5
+    out["IR_coef_review_L1012"] = 12.0
     return out, (kir, om_ir, ir_formula, kuv, om_uv, uv_formula, u[ok], v[ok], r)
 
 
