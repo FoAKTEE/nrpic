@@ -4627,3 +4627,36 @@ NEXT_SOURCE in one order; (5) DISK.md.
   c3 14, c4 4, c5 10), classes a, b, a+b, other empty. The two files differ as files (another
   build directory and time, debug paths in -g), which says nothing about their outputs.
   Refuted by any differing item.
+
+### G2 item C2: why h7 asked for 1632 blocks, and predictions P-h7 and C2-OS4 (09:43Z)
+
+Reading of the source [VERIFIED by reading, no run yet]: `Z4c_AMR::RefineRadii`
+(`athenak/src/z4c/z4c_amr.cpp`) flags a block while its level < reflevel and the smallest of
+its eight corner radii < rad; with the root grid 4 x 4 x 4 the origin is a block corner at
+every level, so that is the nearest point, as the first model assumed. What the first model
+(`make_c2c.sh`) lacked: `MeshBlockTree::Refine` (`athenak/src/mesh/meshblock_tree.cpp`)
+refines, before it splits a block of level L, every coarser leaf among its 26 neighbours at
+level L, recursively; and one regrid adds one level. The ball r < 1.35 at level 7 reaches
+the level-6 blocks at x in [1.21, 2.42], whose level-5 neighbours must be refined, whose
+level-4 neighbours must be refined, and so on out to level 1: a cascade. The corrected model
+`analysis/c2_os/blocks_model2.py` (both rules, regrid by regrid, the deck's static region
+level 4 over [-6, 6]^3) gives n26 288 -> 344 -> 400 -> 456 and l9 ... -> 512 (as their
+histories), and h7 288 -> 344 -> 400 -> **1632** at the third regrid, with {0: 32, 1-6: 224
+each, 7: 256}: the number the card refused. Radius rules nested by factors 2 at the coarser
+levels give the same 1632; h8 (r < 1.35 to level 8) gives 3816 blocks, which at 32 to 33 MiB
+per allowed block (JOURNAL-cosmo-amr.md, docs/TESTLOG.md) asks for about 125 GB: h8 does not
+fit on one 80 GB card.
+
+- **P-h7** (processor reproduction; `analysis/c2_os/make_c2d.sh`, release core-v0.9 threaded
+  build `core_nrpic_v09/athena_cpu_omp`, 4 threads, the h7 line with max_nmb_per_rank 1800, to
+  cycle 36): the column nmb of `os.nrpic.hst` steps 288 -> 344 -> 400 -> 1632, the last at
+  cycle 20 (t = 0.98 M, the card's fatal cycle), and stays at 1632 to cycle 36. Refuted by
+  any other count at the third regrid (the Loehner criterion adding blocks the model does not
+  hold would show here) or by another cycle.
+- **C2-OS4** (card, if P-h7 holds): the h7 line again with max_nmb_per_rank 1800 (about 59
+  GB), card build `.work/build_gpu_v09` (that of n26, l7, n41eta1: a comparison does not mix
+  releases), to 25 M. C2f as written at 12:41Z on 2026-12-01 (unchanged): |m_med(h7) -
+  m_med(n26)| <= 4.9e-5 and s(h7) within 30 per cent of s(n26) = -1.11e-4. C2g' (cost,
+  health): exit 0, a horizon before 25 M, at most 1700 blocks, at most 0.75 card-hours
+  (model: 2643 level-7 cycles x 1632 blocks x 4.78e-4 s per block-cycle from l9 = 0.57).
+  Refuted by a non-zero exit, no horizon, or more blocks or card time.
