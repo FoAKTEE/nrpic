@@ -97,6 +97,14 @@ def main():
         p = {nw: shell_power(qv, nw, statistics=stat)[0] for nw in (6, 12)}
         res[lab] = dict(p6=p[6], p12=p[12], ratio=p[12]/p[6])
         print(f"{stat}, stencil, {lab}: {p[12]/p[6]:.3f}")
+    # the shell mean: the three axes of shell 1 (the ensemble is not isotropic)
+    ax = {nw: [shell_power(q, nw, statistics=stat)[0] for q in ([1, 0, 0], [0, 1, 0],
+                                                                 [0, 0, 1])] for nw in (6, 12)}
+    res["shell1_axes"] = dict(p6=ax[6], p12=ax[12], ratio_of_means=sum(ax[12])/sum(ax[6]),
+                              axes_over_mean_12=[3.0*x/sum(ax[12]) for x in ax[12]])
+    print(f"{stat}, stencil, shell 1, mean of the three axes: {sum(ax[12])/sum(ax[6]):.3f}; "
+          f"axes over their mean (window at 12): "
+          f"{[round(3.0*x/sum(ax[12]), 4) for x in ax[12]]}")
     with open(os.path.join(out, f"r5_predict_{stat}.json"), "w") as fp:
         json.dump(res, fp, indent=1)
 

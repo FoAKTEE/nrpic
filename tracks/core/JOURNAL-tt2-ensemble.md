@@ -561,3 +561,15 @@ OPEN, for whoever continues (no memory assumed):
 5. Speed for the F6 form at 128 and 256 cells: skip the amplitudes of the geometric
    fields outside the cut (interface text, section 8).
 No run of this session is left running; no card entry was made.
+
+## Entry 10 (11:09): R5 for the shell MEAN (three axes), since the ensemble is not isotropic
+
+Pushed at 11:07 (52464456c). One loose end that costs ten minutes: R5 as the
+specification words it is about "the shell-1 power", and my runs took the wave vector
+(1,0,0) alone, which entry 8 shows is 7 per cent below the mean of the three axes at t =
+1. Prediction, before either run: the classical emission sum of `r5_predict.py
+--statistics classical` over the three axes (its number is produced first and written
+here before the reference runs) and the reference with the hemisphere of shell 1 agree
+on the ratio of the shell means between the two windows within 5 per cent, and on the
+three axes over their mean within 0.02 each (the estimate has no metric terms and
+analytic mode functions). Refuted outside 15 per cent or 0.05.
