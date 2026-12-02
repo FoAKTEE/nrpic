@@ -135,3 +135,13 @@ Predictions on the last dump (t = 5) of each box-S run:
   the map of order sigma ~ 0.07 times a small coefficient on the phase-2 attractor, where N is nearly linear in phi).
 - Z2: the power of the zeta map outside the injected modes is below 1e-3 of its variance; |skewness| < 0.1.
 - Z3: the same ratio at t = 3 (development read, cfl 0.1) is also 1 within 2 per cent once the frozen field is used.
+
+## Entry 5 (2026-12-02 10:25 UTC): an added prediction before S32_w01_c025 is read
+
+The step ladder at w = 0.02 (development read of the three finished runs; registered reading in entry 6) shows the
+paired deviation of the lowest shell (|n|^2 = 1, k = 0.70 k0, the mode that crosses the window at N* just before the
+kink) falling as 1.5e-3, 6.4e-4, 2.8e-4 for cfl 0.1, 0.05, 0.025 (about first order), while every other shell up to
+|n|^2 = 16 stays below 2.3e-4. Two causes are possible: the kink crossing (error set by dt/w) or something that depends
+on dt alone (the initial slice of the first shell, W = 1/2 at N*). P9, written before S32_w01_c025 (w = 0.01, cfl 0.025,
+dt/w = 0.49) is read: if the kink sets it, its |n|^2 = 1 paired deviation is about 6e-4 (as w02_c05, same dt/w); if dt
+alone sets it, about 3e-4 (as w02_c025, same dt). A value outside 2e-4 to 9e-4 refutes both readings.
