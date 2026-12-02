@@ -1169,3 +1169,52 @@ Entry b62-3 (2026-12-02T11:06Z): outcomes C1, Q1; other work; close.
   nothing deleted.
 - Failed predictions this session: S1 (two defects, one allowed), S2 in part (1004's range), Q1's
   denominator and claim count. 0 card-hours; no queue entry; no local run left going.
+
+## Lead session of batch 63 (2026-12-02, kb answers Track E's items 2-5; package tracks/kb/lead_b63/)
+
+Entry b63-1 (2026-12-02T12:50Z): what was read, and the predictions of the four checks (one script,
+tracks/kb/lead_b63/scripts/answers_check.py, run once under nrpic-run; nothing fetched, decision 0073
+item 5). Sources read in the raw store (read as text, nothing executed): 2412.19731v1 cosmo-theory.tex,
+numerical-methods.tex, appendices.tex, results.tex L1-160 and L240-410; 1609.00381v2 UserGuide2.tex
+L398-620 and the screenshots shot1c2.png, shot2b.png, Pz.png (viewed as images); 2006.16182v2
+main_journal.tex L805-846; 2504.05937v2 main.tex L183-400, L600-703.
+- F (Florio-Shellard units, first because q0151 waits). m_pl in 2412.19731 is the full Planck mass:
+  Friedmann with 8 pi/(3 m_pl^2) (cosmo-theory.tex L77). Predictions: (F1) H0 and phidot0 from their
+  slow-roll equations (numerical-methods.tex L39-44, phi0 = 4, m = 1e-4) with G = 1/m_pl^2 reproduce
+  8.1934e-4 and -1.6273e-5 to 5 digits, while the reduced reading gives H0 = m phi0/sqrt6 = 1.63e-4
+  (refutes nothing but the reduced reading); (F2) eps = -Hdot/H^2 = 4 pi phidot^2/H^2 = 4.96e-3, not
+  their "eps_0 ~ 2e-3" (L47) - I predict no definition in their text gives 2e-3 (refuted if eps_V or
+  delta does); (F3) Delta_k = L/30 is a length in 1/m_pl (results.tex L43, L154; window
+  numerical-methods.tex L148-151): in mode-index units the tanh argument is (2 pi/30)(n - n*), a
+  width of 30/(2 pi) = 4.77 index units at every L; (F4) their k_DC is sqrt3 2 pi/L (3.63e-3 at
+  L = 3000) and k_Nyq = pi N/L; (F5) the amplitude: under FS's stated conventions (P_h without 16 pi,
+  appendices.tex L115-120 normalisation (2 pi/L)^3 on the c2r of Rayleigh amplitudes with <M^2> = 2P,
+  window on the amplitude) the lattice standard deviation of h_s at N = 128, L = 3000, H0, k* = 0.1005,
+  Delta_k = 100 lies between 0.5e-5 and 5e-5 (their "sigma_h ~ 1e-5", results.tex L314, L391); the
+  physical Bunch-Davies value (16 pi/m_pl^2 per polarisation, 1/L^3 measure) is 0.07-0.09 (Track E's
+  0.0768, run E-20261201-223300-a81991d); the ratio is (2 pi)^3/(L^{3/2} sqrt(8 pi)) = 3.0e-4 in
+  amplitude, independent of the window. Refuted if the stated conventions give sigma off 1e-5 by more
+  than a factor 10 (then they do not explain FS's A = 1).
+- T (two-field spectrum, 1609.00381 double quadratic: V = p0^2 f0^2/2 + p1^2 f1^2/2, p0 = 1e-5,
+  p1 = 9e-5, fields (12, 12), slow-roll velocities, reduced Planck units; screenshots). (T1) slow-roll
+  delta N (N = sum phi_i^2/4 exactly along slow roll, P = H^2/(4 pi^2) sum N_i^2) gives the heavy
+  field f1 gone near N = 36 after the start (paper L500: "at around 40 e-folds"; refuted if outside
+  30-45); (T2) the spectrum normalised at the mode exiting at the start falls by about two decades
+  across that point (Pz.png: about 1e-2 near ln k/k_pivot = 28, 4e-3 at 37); my slow-roll curve
+  within a factor 2 of those two read-off values if the pivot of Pz.png is the start of the run
+  [JUDGEMENT: the pivot is not stated in the text]; refuted beyond a factor 3; (T3) P_zeta at the
+  15-e-fold mode of the text (L491) is 1.6e-7 within 30 per cent (an amplitude, not in the paper).
+- C (curvaton f_NL, 2006.16182 L818-823, quadratic curvaton, sudden decay): (C1) sympy expansion of
+  the nonlinear sudden-decay relation (1 - Omega) e^{4(zeta_r - zeta)} + Omega e^{3(zeta_s - zeta)} = 1
+  with zeta_r = 0 and e^{3 zeta_s} = (1 + ds/s)^2 gives zeta = r zeta_s,1 + ... with
+  r = 3 Omega/(4 - Omega) and f_NL = 5/(4r) - 5/3 - 5r/6 exactly (refuted by any residual); (C2) a
+  numerical delta N (root solve, finite differences) agrees with the formula to 1e-5 at r = 0.1, 0.5,
+  0.9 (refuted above 1e-3).
+- A (Artigas et al. 2504.05937 anisotropic momentum-constraint variable): (A1) with Artigas's own
+  sign fixed by their flat-gauge relation (L604-606, L694-700), the linear identity
+  delta D~ = a^3 M_p^2 khat^i khat^j delta At_ij (code sign, K_ij = -(1/2 alpha) d_t gamma_ij, At = the
+  conformal traceless curvature, gamma~ = delta at background) holds for arbitrary scalar
+  perturbations (A, B, psi, E) and in particular in geodesic slicing (A = B = 0), where delta gamma_2 is
+  not zero; i.e. delta D~_i = a^3 M_p^2 (d_j At_ji)^longitudinal; (A2) the isotropic part
+  delta D-bar = a^3 (phidot delta phi + 2 M_p^2 delta H) with delta H = -delta K/3 (their L362-381).
+  Refuted by any nonzero symbolic residual.
