@@ -4628,7 +4628,7 @@ NEXT_SOURCE in one order; (5) DISK.md.
   build directory and time, debug paths in -g), which says nothing about their outputs.
   Refuted by any differing item.
 
-### G2 item C2: why h7 asked for 1632 blocks, and predictions P-h7 and C2-OS4 (09:43Z)
+### G2 item C2: why h7 asked for 1632 blocks, and predictions P-h7 and C2-OS4 (09:25Z; first written as 09:43Z by estimate, corrected from `date -u`)
 
 Reading of the source [VERIFIED by reading, no run yet]: `Z4c_AMR::RefineRadii`
 (`athenak/src/z4c/z4c_amr.cpp`) flags a block while its level < reflevel and the smallest of
