@@ -55,7 +55,7 @@ Read first: `COMPARE.md` (what is compared and why, error terms, the references,
 | E-20261202-095935-2f15a8f | member P32N, first attempt | member exit 1 at start-up (key not in the deck; entry 11) |
 | E-20261202-101753-a19aa17 | member P32N (sigma 0.1, level-2 noise) | completed, exit 0 |
 | E-20261202-102525-2617ad5 | member P32lean (card dump settings, P32a's draws) | completed, exit 0 |
-| E-20261202-095945-76795f6 | member P64a (64^3, sigma 1) | running when this was written (started 01:59 PST, about 2.5 h on one core) |
+| E-20261202-095945-76795f6 | member P64a (64^3, sigma 1) | completed, exit 0 (89 min, 1.6 GB) |
 | E-20261202-100219-ba625e5 | member P64b (64^3, sigma 0.1) | completed, exit 0 (46 min, 1.6 GB) |
 | E-20261202-092915-727453e | scouting read of the 64^3 inflection member M64U of E-20261123-020704-2b99463 (entry 5) | completed |
 | E-20261202-094110-0b22ec3 | read of P32L, first attempt | failed (no deck in the member directory; fixed with --deck) |
@@ -76,6 +76,8 @@ Read first: `COMPARE.md` (what is compared and why, error terms, the references,
 | E-20261202-102004-0145499 | attribution over the windows (entries 8, 9) | completed |
 | E-20261202-103103-d14ebee | read of P32lean against P32a's read, cell by cell (entry 13) | completed |
 | E-20261202-104900-58222bd | read + R3 + pairing of P64b | completed |
+| E-20261202-112851-3a22a44 | read + R3 + pairing of P64a | completed |
+| E-20261202-113208-f406dbc | attribution at 64^3 (P64a, P64b) | completed |
 
 ## How to rerun
 
@@ -141,16 +143,16 @@ tables. Second-order statements carry decision 0069 (the lattice uses the releas
 9. 64^3, sigma = 0.1 [VERIFIED, one box]: the lattice equals a3tau per cell to 1.5e-3 again; with the longer band
    the completions separate: skewness at N_b = 6 of -0.44 (m1), 0.151 (lattice), 0.446 (a3, paper A as printed)
    (E-20261202-104900-58222bd).
-10. 64^3, sigma = 1 (P64a, E-20261202-095945-76795f6): running when this was written; read it with the
-   analyse_member.sh line of "How to rerun" and judge it against JOURNAL entry 9 (variance ratio within 0.05 of
-   linear_lw's 1.437; skewness difference lattice - a3tau negative at N_b = 4).
+10. 64^3, sigma = 1 [VERIFIED, one box]: variance excess first order to 0.001 at N_b = 5, 6 (1.438 against
+   linear_lw's 1.437 at N_b = 6); the gradient part of the skewness -0.090, -0.079, -0.023 at N_b = 4, 5, 6, larger
+   than at 32^3 (E-20261202-112851-3a22a44, E-20261202-113208-f406dbc).
 Open: the sigma = 1 offset (-0.03 to -0.045) of the control-variate mean against R2 (JOURNAL entry 12, cause not
 established); no box above 64^3; `langevin_box.py` needs a chunked noise grid before 128^3 (13 GB at 128^3).
 
 ## Requests
 
 - To the lead of Track E: enter the CARDS.md entries in order once its gate holds (left: item 6, a chunked noise
-  grid in `langevin_box.py` before 128^3 and the nmax2 = 4096 modes before 256^3; and the read of P64a); none is entered by this helper (decision 0071 item 4,
+  grid in `langevin_box.py` before 128^3 and the nmax2 = 4096 modes before 256^3); none is entered by this helper (decision 0071 item 4,
   budget 0). State F11's skewness results with the decision-0069 qualifier and the completion spread of
   COMPARE.md 7.4; the sigma = 1 control-variate offset (JOURNAL entry 12) is open and blocks F11-c at sigma = 1.
 - To core: nothing blocking. For information only: a fresh start refuses a command-line key that the deck does not

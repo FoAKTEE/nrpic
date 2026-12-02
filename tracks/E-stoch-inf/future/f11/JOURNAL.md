@@ -506,3 +506,18 @@ whose lapse alpha - 1 is of order 0.1, so evaluating the noise at proper time or
 multiplying it by alpha^3 or by 1, differ at first order in alpha - 1 times the noise. P64a (sigma = 1, 64^3,
 E-20261202-095945-76795f6) is still running at this entry (about half way); it is read with
 `scripts/analyse_member.sh` as in the README.
+
+Outcome of entry 9 for P64a (member E-20261202-095945-76795f6, 64^3, sigma = 1, band [2, 4.77], exit 0, 245 cycles,
+89 min of processor time, 1.6 GB; analysis E-20261202-112851-3a22a44; summary at 64^3
+E-20261202-113208-f406dbc, `attribution.json`; no lattice cell censored; 11 of 262144 cells of the a3 variant
+stopped at |alpha| > 50 after N_b = 4 and are left out of its rows): HELD. var(a3tau)/var(lattice) = 1.438 at
+N_b = 6 against linear_lw's 64^3 value 1.437 (entry 9 misquoted it as 1.458; the bar of 0.05 holds against
+either); skewness lattice - a3tau -0.090 at N_b = 4 (negative, as predicted), -0.079 at 5, -0.023 at 6. Against
+32^3 the gradient part of the skewness grows with the band (-0.076, -0.049, -0.011 there), and the variance excess
+stays first order (0.357, 0.438 against 0.356, 0.437 at N_b = 5, 6). The completions separate as at sigma = 0.1:
+a3tau - a3 = -0.47, -0.44 and a3 - m1 = +0.92, +1.13 at N_b = 5, 6 (sigma = 0.1: -0.29, -0.30 and +0.70, +0.89),
+so at 64^3 they are not independent of sigma; at 32^3 they were (entry 9 outcome at 32^3).
+Erratum to entry 11 (its last prediction line is garbled): it should read "above 0.1 would make the level-2
+completion term larger than half the a3 - m1 bracket at N_b = 6 (0.16)"; the outcome (+0.117) is judged against
+0.1 as written.
+All members and analyses of this package have ended; nothing of F11 is running.

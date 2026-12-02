@@ -74,8 +74,7 @@ Before entry 6: `make_deck.py` writes modes up to nmax2 = 1024 only; add 4096 to
 ## Gate before any entry (all on processors, in this package)
 
 1. The processor members end without a guard stop: HELD for P32L, P32a, P32a2, P32a3, P32b, P32h, P32N (32^3);
-   P64b (64^3, sigma = 0.1) HELD; P64a (64^3, sigma = 1) running when this was written (the lead checks its EXIT
-   file and reads it with `scripts/analyse_member.sh`, README).
+   P64a and P64b (64^3) HELD (E-20261202-112851-3a22a44, E-20261202-104900-58222bd).
 2. P32L: psi = -R^NR per cell within 1e-3: HELD (1e-4, E-20261202-094141-276887a).
 3. R3 reproduces linear_lw's first-order excess on P32L: HELD (variance ratio 1.18, 1.28, 1.41, 1.45 against
    1.177, 1.282, 1.412, 1.445).

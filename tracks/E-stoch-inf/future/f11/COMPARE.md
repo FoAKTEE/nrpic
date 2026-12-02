@@ -262,10 +262,13 @@ of 3 (rel rms) and 10 (variance).
 | 0.1 | 4 | 0.0019 | 0.0023 | -0.0002 | -0.061 | +0.182 |
 | 0.1 | 6 | 0.0030 | 0.0033 | +0.0003 | -0.060 | +0.163 |
 
-(+- is the sd over the three sigma = 1 seeds.) The variance excess scales as sigma^2.1-2.3 and is first order
+(+- is the sd over the three sigma = 1 seeds.) At 64^3 (band to N_b = 4.77; P64a, P64b, E-20261202-113208-f406dbc)
+the sigma = 1 member gives var excess 0.307, 0.357, 0.438 (first order 0.281, 0.356, 0.437) and skewness lattice -
+a3tau -0.090, -0.079, -0.023 at N_b = 4, 5, 6; the sigma = 0.1 member 0.0019-0.0030 and below 4e-4. The variance excess scales as sigma^2.1-2.3 and is first order
 to 3 per cent; the skewness difference lattice - a3tau scales as sigma^2.0 (1 to 0.5) and vanishes at 0.1: it is
 the long-wavelength approximation (gradients, constraints, threading), and it LOWERS the skewness. The clock
-(a3tau - a3) and multiplier (a3 - m1) of the noise do not scale with sigma at N_b = 5, 6.
+(a3tau - a3) and multiplier (a3 - m1) of the noise do not scale with sigma at N_b = 5, 6 at 32^3; at 64^3 they
+are larger and differ between sigma = 1 and 0.1 by 0.15-0.25 (section 7.4).
 
 ### 7.4 The completions of the noise (decision 0069; member P32N, level 2)
 
@@ -299,7 +302,7 @@ therefore fixed for sigma = 0.1 only.
 
 ### 7.6 Not done
 
-No card run (budget 0). The 64^3 member at sigma = 1 (P64a) was still running when this was written (README).
+No card run (budget 0). One seed per window at 64^3.
 No 128^3 or 256^3 box, so no mesh convergence of the paired differences and no comparison over paper A's full
 band [2, 6] (needs 256^3: CARDS.md). The sigma = 1 control-variate offset against R2 is not explained. Excess
 kurtosis and the lapse are read and stored (json) but not analysed beyond section 7.2. The level-2 member is one
