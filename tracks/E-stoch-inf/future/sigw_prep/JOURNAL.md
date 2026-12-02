@@ -201,3 +201,40 @@ E-20261202-191809-5d19000 (`fig_pairs.png`, `fig_constraints.png`, `fig_bg_runs.
 | Q1 top shells (not predicted) | F6: the paired ratio rises to 4.98 at k ~ 22 (code units), just above the slice window at 19.3, where W0 ~ 1e-2 and the slice momentum is W0' R; kicked: within 5.4e-2 on every shell | recorded |
 | Q2 constraints below 5e-2 | <|H|/[H]> <= 5.1e-7 (F6), 4.6e-9 (kicked); <|M|/[M]> peaks at 0.351 (F6) and 0.040 (kicked) at t ~ 3.8 (N ~ 1.8, the end-of-USR join), then falls to 2e-3 and 4e-3 | FAILS as written for F6 (momentum ratio 0.35); holds for the kicked twin. Not diagnosed: [M] contains the field-momentum term, which is smallest at the end of USR |
 | Q3 even TT above 10 x odd TT on the lower half of shells | judged in the final reading (entry 5); the first summary compared maxima over all shells, a different statistic | - |
+
+## Entry 5 (2026-12-02 11:55 PST): outcomes of the large-NG members and of Q3; an unpredicted offset; prediction for a half-amplitude pair
+
+Large-NG members at 32^3 (run E-20261202-192634-7ccfca8, release v12 and core_defects, 9:52 wall each), read together
+with the Case I members by run E-20261202-194634-8c4bd46 (`fig_pairs.png`, `fig_constraints.png`, `fig_bg_runs.png`,
+looked at). Dumps at N - N_in = -2, -0.207, 1.544, 3.310, 5.000.
+
+| Prediction | Measured | Verdict |
+|---|---|---|
+| B1 eta within 1e-3 outside the joins, 1e-2 at the end-of-USR join | max |d eta| 1.18e-3 at N = 0.578 (the end-of-USR join; a second bump of 1.1e-3 at the stage III/IV join N = 1.6), release and repaired build alike; below 1e-4 outside N in [0, 2.2] | HOLDS |
+| B2 release against repaired build within 1e-8 | 2.3e-11 relative in <Pi>, 9.4e-13 in <phi> over 235 records | HOLDS |
+| Q1 paired ratio within 3e-2 for |n| <= 4, 0.15 for |n|^2 <= 56 | F6: |n| <= 4 within 1.09e-2, |n|^2 <= 56 within 1.09e-2; kicked: 2.47e-2 and 2.47e-2 (last two dumps) | HOLDS (kicked: at 0.8 of the bound) |
+| Q2 constraints below 5e-2 | <|H|/[H]> <= 5.1e-7 (F6), 1.5e-7 (kicked); <|M|/[M]> peaks at 0.195 (F6, t = 2.5, N = 0.49) and 0.034 (kicked, t = 3.3), then 5e-4 and 1e-3 | FAILS as written for F6 (as for Case I, at the end-of-USR join); holds for the kicked twin |
+| Q3 even TT above 10 x odd TT on the lower half of shells (n^2 <= max/4), last dump | large NG: on 1.000 of them (median even/odd 603 F6, 271 kicked). Case I: on 0.417 (F6, median 4.5) and 0.271 (kicked, median 0.34): the odd part's TT leak exceeds the even part above k ~ 8 code units (|n| >= 5) | HOLDS for large NG; FAILS for Case I. Even TT finite at every dump in all four pairs (holds) |
+
+Sizes of the even TT part (recorded, not judged; no reference yet): max over shells of the TT power of gt at the last
+dump 1.2e-16 (Case I F6), 1.9e-23 (Case I kicked), 2.2e-14 (large NG F6), 2.0e-13 (large NG kicked); of At 4.5e-26,
+3.0e-27, 2.5e-18, 1.5e-17. The F6 slices put the even TT at about 1e-17 already at the second dump (N = -0.2), the
+kicked twins about 1e-23: the F6 form carries the sub-horizon modes' second order from the start.
+
+Not predicted, seen in the paired ratios (this run's numbers): for the large-NG row the ratio rises after USR by a
+nearly k-independent offset on the low shells: signed mean of (ratio - 1) over |n|^2 <= 56 is 7.6e-4, 2.3e-3,
+7.47e-3, 7.47e-3 (F6) and 7.5e-5, 5.9e-3, 1.80e-2, 1.80e-2 (kicked) at the four dumps after t = 0; for Case I it
+stays at 2e-4 to 3e-4 in both forms. It grows across the constant-roll stage (eta = -5, N = 0.6 to 1.6) and is
+frozen after it. Not diagnosed. The realised eta of the large-NG row with the fitted width 0.207 peaks at 6.9, not 8,
+and falls to -4.9, not -5 (`fig_bg_runs.png`, input and run alike): the row's eta_II = 8 is never reached.
+
+Prediction for a half-amplitude pair (before it runs; members `largeNG_{f6,kick}_h_{p,m}`, noise_mode_scale = +-0.5,
+the same decks and seed, release v12; the reader scales the linear reference by 0.5):
+- H1: if the offset is a nonlinear effect (third-order part of the odd field, or the second-order shift of the box
+  means that enter the extraction), it scales as the amplitude squared: at +-0.5 the signed mean over |n|^2 <= 56 at
+  the last dump is between 1/5 and 1/3 of the full-amplitude value (1.5e-3 to 2.5e-3 F6; 3.6e-3 to 6.0e-3 kicked).
+  Refuted: a ratio full/half below 2 (an amplitude-independent part: a bias of the reader's linear reference or of
+  the background coefficients) or above 6.
+- H2 [JUDGEMENT, a guess]: the even-part box mean <Pi> departs from the homogeneous member's Pi at the same t by more
+  than 3e-3 relative at the last dump in large NG (full amplitude) and by less than 1e-3 in Case I. This says only
+  whether the box mean moves with the offset; it names no cause.
