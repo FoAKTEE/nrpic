@@ -788,3 +788,14 @@ equal to R22's up to the run's own id except three new rows: level 2 "0.0484, 0.
 "2.94e-06; 2.92e-06", review "0.0206; 0.043; 0.0026; 0.128". Compile: no undefined references or citations, 40 or 41
 pages, PDF under 5 MB after ghostscript. Refuted by a stopped script, a changed data figure, or a ledger difference
 outside the rows named.
+
+## Entry 40 (2026-12-01 21:45 PST, lead of E, batch 56): outcome of R23 (E-20261202-053925-9f05fd2)
+
+Entry 39's predictions hold: checks.json all true; no stop; every data-figure PNG byte-identical to R22's (cmp over all
+PNGs: only fig_architecture and fig_timeline differ, fig_params new); ledger.csv equal to R22's up to the run's own id
+except the three new rows, with the predicted values: level 2 "0.0484, 0.0493 (32 boxes)", correlation "2.94e-06;
+2.92e-06", review R2 "0.0206; 0.043; 0.0026; 0.128". Compile: 0 undefined references or citations, no overfull box
+reported, 41 pages; PDF 5.42 MB, ghostscript /default with duplicate-image detection 4.84 MB (committed). Pages 2
+(intro, result (v)), 14 (Fig. 17-18, the new paragraph on what the agreement measures) and 41 (Fig. 29, the parameter
+sketch) read at 70-80 dpi; the three schematics read at full size before (scratch tmp renders of the same scripts).
+Checker not rerun this session (the edited sentences use no new kind of construct); owed with the next text change.
