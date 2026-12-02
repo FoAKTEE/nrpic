@@ -1,0 +1,109 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-065910-c91c748",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "kick-order2 entry 10: example deck usr_stochastic_consistent.athinput (both sectors, noise_kick_consistent) against its twin without the option, final processor build",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/core/analysis/kick_order2/k2_example.py",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "c91c7487ac5d4c13dd61962de5e7175ff9f00217",
+    "branch": "core/kick-order2",
+    "dirty": false,
+    "merge_base_main": "9b2798c76d89e0f66c7371e618ef76e901befd5b",
+    "worktree": "wt/core-s7"
+  },
+  "code": {
+    "core_tag": "core-v0.11",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "25e6058fd21f1abb9ff587ca6473829a4d249c698519a8a9582186d9c7434dad",
+    "machine_file_sha256": "ba1359c65eab8915748d8d56855e3069bddd186375cbd1c644e507d108bb38e7",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s7/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "problems/scalar/usr_stochastic_consistent.athinput",
+      "role": "input",
+      "sha256": "502c11d920b5f11665a26c3a4c52897dcc41e81e7aa41bdbb62039a9b5f3e3c7",
+      "bytes": 4600,
+      "tracked": true
+    },
+    {
+      "path": "problems/scalar/usr_stochastic_tensor.athinput",
+      "role": "input",
+      "sha256": "351a7bf5ea64b4cc50ce9a7358b80ea932a9e673ffd219e722ea06bb50328534",
+      "bytes": 3994,
+      "tracked": true
+    },
+    {
+      "path": ".work/build_cpu_nt/src/athena",
+      "role": "input",
+      "sha256": "ce42dee08f37094d0931a81d5e629a6832c9f9b59fbf4e42b5f612089e2b3523",
+      "bytes": 281500672,
+      "tracked": false
+    },
+    {
+      "path": "tracks/core/analysis/kick_order2/k2_example.py",
+      "role": "argv",
+      "sha256": "2fd4ef4b4ca9883e8f01841ee1f431d8cfc790357d9a38b88fe497d4b677c613",
+      "bytes": 5553,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 2,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261202-065910-c91c748",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-02T06:59:13Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 5,
+    "runs": 1833,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
