@@ -166,7 +166,7 @@ the BSSN-like Raychaudhuri form (4 pi (E + S) = 8 pi Pi_chi^2), which this code 
 The s2 = 100 pair decides between them (or refutes both). The analysis now also reports corr and slope against G
 and per |n| band. The entry-4 prediction (c) stays on record as written.
 
-## Entry 5 (2026-12-02 02:24 PST): a bug in my analysis, not a result
+## Entry 5 (2026-12-02 02:20 PST): a bug in my analysis, not a result
 
 Analysis run E-20261202-102040-333007f (pair at scale 100, and scale 1 again) is VOID: the scale-squared divisor of
 the even part had the same name (s2) as the kinetic estimate's rate inside the time loop, so from the second dump on the
@@ -174,7 +174,7 @@ even part was divided by a field and alternated between 1e-11 and 1e6. Fixed in 
 earlier analysis A (E-20261202-094237-c2a5f8d) used the code before the scale option existed and is not affected. The
 run stays on record as superseded; the analysis is repeated with the fixed script (entry 6).
 
-## Entry 6 (2026-12-02 02:27 PST): outcomes of list C32 and analysis C
+## Entry 6 (2026-12-02 02:22 PST): outcomes of list C32 and analysis C
 
 Runs: SPQ32s100, SPQ32s200 (E-20261202-100956-86439a9, 300.6 s and 303.6 s); analysis E-20261202-102117-7896b9e
 (`fig_pair_32s100`, `fig_pair_32s1`, `fig_cmp_s1_vs_s100` looked at). The mirror runs at -100 were not made: by the
@@ -200,3 +200,11 @@ below is per unit s^2 and is the first-order kick's (decision 0069).
   violated by exactly that energy (decision 0069); the number is the first-order formalism's and may change by order
   one under a second-order completion. Not converged in the mesh: one mesh only (the 64^3 and 128^3 legs are card
   entry C3).
+
+## Entry 7 (2026-12-02 02:25 PST): prediction for a two-variable fit of the even part (no new run of the code)
+
+Fit even = a E2 + b G (E2 kinetic, G gradient part of the separate-universe estimate) on the s = 100 even part per unit
+s^2 (pair_32s100_last.npz of E-20261202-102117-7896b9e), on all cells and on Fourier bands. Prediction: a < 0 and b > 0
+on the band |n| <= 4 with R^2 above 0.5 there (the two single correlations were -0.60 and +0.55 with E2 and G
+themselves positively correlated); refuted if either sign differs or R^2 < 0.3. Whatever the fit gives, it describes
+the first-order kick's second-order field on one mesh and names no mechanism (decision 0069).

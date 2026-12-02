@@ -421,6 +421,40 @@ def cmd_cmp(a):
     fs.save(fig, os.path.join(a.out, f"fig_cmp_{a.label}"))
 
 
+def cmd_regress(a):
+    """Two-variable fit of the even part (per unit s^2) on the kinetic estimate E2 and the gradient estimate G = E1 - E2:
+    even = a E2 + b G, on all cells and on the Fourier band |n| <= 4 (real and imaginary parts stacked)."""
+    A = np.load(a.a)
+    ev, e2 = A["even"], A["estE2"]
+    g = A["estE1"] - A["estE2"]
+    out = {"npz": a.a}
+
+    def fit(y, X):
+        coef, res, rk, sv = np.linalg.lstsq(X, y, rcond=None)
+        r2 = 1 - float(np.sum((y - X @ coef) ** 2) / np.sum((y - y.mean()) ** 2))
+        return coef.tolist(), r2
+    X = np.vstack([e2.ravel() - e2.mean(), g.ravel() - g.mean()]).T
+    out["cells"] = dict(zip(("a_E2", "b_G"), fit(ev.ravel() - ev.mean(), X)[0]), R2=fit(ev.ravel() - ev.mean(), X)[1])
+    m = 15
+    r_ = np.arange(-m, m + 1)
+    g_ = np.stack(np.meshgrid(r_, r_, r_, indexing="ij"), -1).reshape(-1, 3)
+    n2_ = (g_ * g_).sum(1)
+    hemi = (g_[:, 0] > 0) | ((g_[:, 0] == 0) & (g_[:, 1] > 0)) | ((g_[:, 0] == 0) & (g_[:, 1] == 0) & (g_[:, 2] > 0))
+    nl = g_[hemi & (n2_ > 0)]
+    nn = np.sqrt((nl * nl).sum(1))
+    ce, c2, cg = R.coeffs(ev, nl), R.coeffs(e2, nl), R.coeffs(g, nl)
+    for lo, hi in ((0, 4), (4, 8), (8, 16)):
+        sel = (nn > lo) & (nn <= hi)
+        y = np.concatenate([ce[sel].real, ce[sel].imag])
+        Xb = np.vstack([np.concatenate([c2[sel].real, c2[sel].imag]), np.concatenate([cg[sel].real, cg[sel].imag])]).T
+        coef, r2 = fit(y, Xb)
+        out[f"band_{lo}_{hi}"] = dict(a_E2=coef[0], b_G=coef[1], R2=r2, count=int(sel.sum()))
+    print(json.dumps(out, indent=1))
+    os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, f"regress_{a.label}.json"), "w") as fp:
+        json.dump(out, fp, indent=1)
+
+
 # ------------------------------------------------------------------ the turn: transfer per shell
 def mesh_RS(path, c, nlist, hdr):
     h, Q, psi = MC.q_from_dump(path, c, nlist, hdr)
@@ -560,7 +594,7 @@ def main():
     ap.add_argument("--N1", type=float, default=2.75)
     a = ap.parse_args()
     {"kicks": cmd_kicks, "cross": cmd_cross, "step": cmd_step, "spect": cmd_spect, "twin": cmd_twin, "pair": cmd_pair,
-     "turn": cmd_turn, "cmp": cmd_cmp}[a.cmd](a)
+     "turn": cmd_turn, "cmp": cmd_cmp, "regress": cmd_regress}[a.cmd](a)
 
 
 if __name__ == "__main__":
