@@ -151,7 +151,7 @@ def read_bg(d, deck, model_res, table_path):
     ng = model_res["code"]["n_star"] + lna
     _, dv = tab.eval(phi)
     eta_run = 3.0 + dv/(H*pi)
-    model = S.Model(model_res["name"], model_res["delta_n"])
+    model = S.Model(model_res["name"], model_res["delta_n"], model_res.get("w", 0.5))
     eta_in = model.eta(ng)
     return dict(time=h["time"].tolist(), N=ng.tolist(), eta_run=eta_run.tolist(), eta_in=eta_in.tolist(),
                 phi=phi.tolist(), Pi=pi.tolist(), H=H.tolist(), max_abs_deta=float(np.max(np.abs(eta_run - eta_in))),
