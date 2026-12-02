@@ -155,3 +155,4 @@ vector; shell power per |n| class as in f1pair.py.
   completion, with its power per shell in the code's gauge; it is not called the scalar-induced GW spectrum. The
   per-vector comparison with sf_tt2 at 256^3 is not promised (the reference costs about 90 mesh transforms a stage;
   core's tt_second_order.md section 10).
+- Smoke HELD (run E-20261202-172426-d99d4e8): rc 0 for both signs; t = 0 dump names phi Pi chi K gxx..gzz Axx..Azz in order.
