@@ -1,35 +1,23 @@
 # STATUS of E-stoch-inf
 
-gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with reservations
-             (2026-11-24), G2T (tensor sources of release core-v0.11) PASS with reservations for the first-order
-             capability only (2026-12-01, decision 0065, tag stage/E-stoch-inf/G2T-pass-20261201), G3 PASS with
-             reservations for a narrowed claim (2026-12-01, decision 0066, tag stage/E-stoch-inf/G3-pass-20261201;
-             coord/GATES.md). G4 (paper) ahead: the list of decision 0066 item 4.
-headline:    Signed G3 claim (GATE_REVIEW section 3): on 128 mirrored pairs of 128^3 USR boxes the tail shape of the
-             delta-N curvature perturbation agrees with one-patch stochastic delta N on all eight pre-registered items
-             within three combined s.e.; a null result of stated precision, since reading and reference share the
-             end-surface map: what the full evolution adds to the state at N_f is below 13 per cent of the delta-N
-             skewness (0.0026 at 3 s.e.). The variance is excluded ((V) failed as written).
-last-result: Lead batch 59 (2026-12-02, decision 0071):
-             - q0147 (F1 amplitude pair, 128^3, 0.14 card-h) closed and read (E-20261202-124838-841cc95): SR Q = 16.00
-               on |n|^2 <= 4, the stencil leak Q = 4.00 above |n| = 16 (648 of 648 face/generic shells); USR FAILED as
-               written (33 per cent induced, predicted >= 80): crossover to the leak near |n| ~ 10 as in SR.
-             - q0148 (F3-c four USR seeds, 0.15 card-h) closed and read (E-20261202-124940-fe973d0): median r_M on
-               super-Hubble shells 0.769, 0.883, 1.83 at N = 4, 5, 6; FAILED at N = 6 (> 1.2); seed independent to 1e-3.
-             - Helpers reviewed (REVIEW-wave3 part S): kick2/check, repro/gaps, f4, f8, f11, f12 CONFIRMED from their
-               artefacts, one number each recomputed or read back (even-K ratio 13.09 recomputed from dumps; seed
-               widths U3-U9 recomputed to 2.5e-4). f7 and kick2/dn_pairs still running (not reviewed).
-             - future/QUEUE_ORDER.md: all proposed card entries in order (tensor, published lattice, F4, F12, F7, F8,
-               F11), about 7.0 card-h and 130 GB; 256^3 F1 deck with dump_vars written and smoke-tested
-               (E-20261202-125132-2e6eadc). No entry made (four waiting). PLAN.md section 8 amendments dated.
-             - Note R24 (E-20261202-125600-2fb4d49): repro/gaps verdict table and patch, section "Beyond the two papers"
-               (0065/0066/0069 wording), 31 ledger rows; 44 pages, 4.88 MB; pages 19-20, 25, 41 read.
-             - Outbox: core (f8 flat-well fault, kick2 requests and option variants, f4 kink velocity error), kb
-               (STOLAS stop time, f_NL locators, coarse-graining of zeta), orch (state; q0146 ruling; approval of
-               the 256^3 F1 pair). Inbox 16 acknowledged.
-cards:       q0150 E-t128-mech (Slurm job 6077 pending); q0151 E-fs128-r1, q0152-q0154 E-g3-mesh* waiting (prio 1).
-             Next to enter (QUEUE_ORDER.md B): E-f1-mesh256s, E-f1-mesh256h, E-fs128-r2, F4 S entries.
-open:        f7 and kick2/dn_pairs (running in batch 59, review next lead); F1-a3 256^3 pair; q0150/q0151 reads;
-             variance steps of G3 (decision 0065 item 4(a)); paired set of 0069 item 2(c) after core's card check;
-             G4 list of decision 0066 item 4; full stage verify of G3 owed (cached run >15 min).
-card-hours:  this session 0.29 (q0147 0.14, q0148 0.15). Processor: three analyses and one smoke run, <= 4 cores.
+gate:        G0, G1, G2, G2T (first order), G3 (narrowed claim) signed (coord/GATES.md; decisions 0065, 0066). G4 (paper)
+             not started: stage/G4/PLAN.md lists the eight items of decision 0066 item 4 with costs (batch 66).
+headline:    Signed G3 claim unchanged (GATE_REVIEW section 3). New this batch: the second-order TT field of sign pairs is
+             verified (tt2/check + core, decision 0075 item 3; record of 0065 item 3 in review part U: (a), (b), (d),
+             (f) met, (c) met by sign pairs on 32/64 cells, (e) q0150 judged); the bracket of the second-order kick is
+             1.3e-4 / 5.0e-4 (3.7e-4 apart), 2.9 per cent family, 4.4e-3 level 2 (32^3, |n| <= 8; decision 0076 item 2).
+last-result: Lead batch 66 (2026-12-02, alone; decision 0076 item 5):
+             - Cards closed and read: q0150 (A10 holds to t = 5.2, fails at the last two dumps at ~1e-14 absolute;
+               E-20261202-173212-4c7b890), q0151 (equal width: F6A1000 = FS A 435-847; Q3b holds, Q3a, Q4 1e6-clause,
+               Q5 at A = 1000 fail; F6A1000 slice violates H at 19-36 per cent; E-20261202-173412-f536a79), q0152+q0153
+               (P24-1, P24-2 hold, p = 5.54 on two seeds; 128->160 excess change -5.45e-4 seed-independent;
+               E-20261202-173732-bd01ef2). 1.77 card-hours.
+             - Entered q0169/q0170: 256^3 SIGN PAIR, lean dump with Axx..Azz (round1 entry 6; smoke E-20261202-172426-d99d4e8).
+             - Review part U: f7, dn_pairs, tt2/check, f1_kernel, family_check, kb b63/b65 confirmed, one number each
+               (E-20261202-173722-bc6682d; own Kohri-Terada quadrature Q(1) = 0.8222435622).
+             - future/plan/sigw/SPEC.md (scope of 2604.03628; ruling asked); F4 box-R retest on core_defects (f4 entry 14).
+             - Note R25 (Beyond the two papers per 0074-0076, six ledger rows). Outbox core, orch, kb; inbox 1-8 acked.
+cards:       q0154 E-g3-mesh192b (job 6087, running at 17:21 UTC); q0169 E-f1-pair256p, q0170 E-f1-pair256m waiting (prio 2).
+open:        q0154 read (P24-3/4 complete); 256^3 pair read (entry 6); A6 of q0150 (P7) not read; SIGW scope ruling;
+             128-cell on/off set after q0156; E-fs128-r2 after core's slice fix; G4 minimum set (stage/G4/PLAN.md).
+card-hours:  this session 1.77 (q0150 0.19, q0151 0.37, q0152 0.51, q0153 0.70). Processor: eleven registered runs, <= 4 cores.
