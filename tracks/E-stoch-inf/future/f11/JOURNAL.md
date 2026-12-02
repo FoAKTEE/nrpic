@@ -191,3 +191,21 @@ linear_lw.py for the same band (var_LW) within 3 per cent (50 000 paths: 0.6 per
 sigma = 0.1 the ratio std(R2)/std(R1) at N_b = 6 exceeds 1.1 (window, colour and the USR mode function at N_b = 2
 against paper A's (3/2pi) H/sqrt(2 eps1) on the background); refuted if (b) fails (R2's covariance or the linear
 reference is wrong) or (a) is off by more than 20 per cent.
+
+Outcome of entry 5 (run E-20261202-092915-727453e, `M64U.json`, `fig_M64U.png` looked at; the legend's "N_b" is
+ln a_b since N* for this deck, not paper A's N_b): 41 dumps, step 0.270 code time; alpha - 1 in geodesic slicing
+at most 6e-13 (lapse frozen, as assumed).
+- Flags HELD: no cell none, backward or recross on any of the seven slices (262 144 cells each).
+- SU map vs interpolation HELD: rel rms 0.076, 0.033, 0.026 on the slices t* = 1, 2, 3 (injection, inside [1e-2,
+  0.3]), 3.3e-3 at 4, 1.9e-3 at 6, 1.8e-5 at 8, 2.0e-7 at 9.5 (below 1e-2 after the USR stage).
+- Gradient form HELD: correlation with psi 0.9994, 0.9999, 1.0000 at t* = 6, 8, 9.5 (rel 0.046, 0.020, 2.4e-4);
+  0.9918 to 0.9991 at t* <= 4.
+- Frozen std REFUTED: std(dN) = 1.6e-5, 1.7e-5, 1.8e-5, 6.7e-5, 0.0176, 0.192, 0.199 at t* = 1, 2, 3, 4, 6, 8, 9.5;
+  between 8 and 9.5 it still grows by 3.7 per cent (my bound 1 per cent): the USR growth of this deck lasts past
+  N* + 8.
+- Late skewness REFUTED as written: 0.054 at t* = 8 and -0.006 at 9.5, not in [0.02, 1] at 9.5; both within one
+  one-box standard deviation of zero (detect.py, 64^3, sigma = 1: sd(skewness) 0.07 at the end of the band). One
+  box cannot sign this skewness; 0069 qualifier applies anyway.
+- Further readings: the threading term (1/3) Lap E is 1.1e-7 rms on every slice, against std(dN) up to 0.2, so
+  dN and psi agree to 1e-6 relative after USR (eps1-suppressed, COMPARE.md 2.3); the tilt correction to alpha is
+  below 9e-6; the slice lies within 0.2 code time (std of t_x - t*) of the background time at the end.
