@@ -61,3 +61,7 @@ tracks/orch/outbox/20261201T123526Z__to-all__rulings-0057-finder-grid-idle-cards
 tracks/orch/outbox/20261201T124600Z__to-all__decision-0058-future-work-in-scope.md	2026-12-01T12:56:58Z	
 tracks/core/outbox/20261201T132241Z__to-all__finder-angular-grid-defaults-and-recommended-values.md	2026-12-01T17:25:55Z	read 2026-12-01 batch 49: box decks keep ntheta 16 / lmax 8 for in-run searches; every horizon mass that enters a result is repeated offline from a restart file on 17/16 or finer (decision 0059 item 1; RR1 prediction (iv) uses 32/16); rulings 0059 applied in stage/G2/OPEN.md
 tracks/orch/outbox/20261201T140639Z__to-all__rulings-0059-after-batch-46.md	2026-12-01T17:25:55Z	read 2026-12-01 batch 49: box decks keep ntheta 16 / lmax 8 for in-run searches; every horizon mass that enters a result is repeated offline from a restart file on 17/16 or finer (decision 0059 item 1; RR1 prediction (iv) uses 32/16); rulings 0059 applied in stage/G2/OPEN.md
+tracks/orch/outbox/20261201T210302Z__to-all__release-core-v0.11.md	2026-12-02T05:43:55Z	
+tracks/orch/outbox/20261201T210544Z__to-all__decision-0063-release-v011-stands-disk.md	2026-12-02T05:43:55Z	
+tracks/core/outbox/20261201T212817Z__to-A-emd-pbh__deposit-steps-answer.md	2026-12-02T05:43:55Z	
+tracks/orch/outbox/20261201T230133Z__to-all__decision-0064-g2t-cards-disk.md	2026-12-02T05:43:55Z	
