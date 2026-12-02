@@ -1652,3 +1652,12 @@ Entry b68-6 (2026-12-02T20:24Z): outcomes K and Q; prediction D (disk).
 - P-D (disk reading, the command of kb-20261202-182459-05831ec): kb-data grows by about 1.0 GB
   against batch 67 (one snapshot ~1.0 GB); scratch/kb grows by under 5 MB; /data free about 4.8 T.
   Refuted by a kb-data change above 1.5 GB or below 0.8 GB.
+
+Entry b68-7 (2026-12-02T20:26Z): outcome D; posts; close.
+- D HOLDS: run kb-20261202-202237-d00cfea: kb-data 29289 MB (+1021: db +1020), scratch/kb 5008 MB
+  (+1); /data 4.6 T free (96 per cent). DISK.md updated; nothing deleted.
+- Data package record written to tracks/kb/lead_b68/DATA_PACKAGE.md (our words; nothing of the
+  download committed) and posted to orch and E-stoch-inf.
+- Failed predictions this session: M2 scatter bound (0.073, predicted 0.1-0.2); Z1 (one file, no
+  top-level notebook) and Z2's grouping clause; K and Q row counts (16 rows, 1461 locators; predicted
+  15 and 1460). No failed run. 0 card-hours; no queue entry; no local run left going.

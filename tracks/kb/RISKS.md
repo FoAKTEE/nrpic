@@ -1,6 +1,6 @@
 # RISKS of kb
 
-Updated 2026-12-02 (kb lead, wave 3 batch 67; earlier rows from batch 13 on). Likelihood and effect: low / medium / high.
+Updated 2026-12-02 (kb lead, wave 3 batch 68; earlier rows from batch 13 on). Likelihood and effect: low / medium / high.
 
 | Risk | Likelihood | Effect | Watch | Response |
 |---|---|---|---|---|
@@ -33,3 +33,5 @@ Updated 2026-12-02 (kb lead, wave 3 batch 67; earlier rows from batch 13 on). Li
 | An answer to a track rests on parameters that the source gives only in an image (PyTransport's double-quadratic masses and pivot in screenshots of 1609.00381) or on a reading of a convention the source does not state (FS's lattice normalisation, index range), so the track takes a reading for a quoted number | medium | medium | TRACK_E_ANSWERS.md marks image-only numbers and readings; claims carry them in the evidence, not in the located text | give brackets (FS: 1.18e-5 to 2.30e-5) and our own check, never one number; say which part is [JUDGEMENT] |
 | A source's summary equation contradicts its own derivation (2005.12306: the IR branch of (Omega11) L759 prints 3/sqrt(pi), the derivation L537-541 gives 8/(5 sqrt pi)) and a track cites the summary | medium | medium | for formulas a track uses, read the derivation lines as well as the summary, and check by quadrature (run kb-20261202-163351-f69ab0a) | claim names both lines (1015); answers say which line to use |
 | A track's request names a wrong arXiv id (batch 67: 2506.11797 asked for as "USR on the lattice II"; it is the InflationEasy code paper, the paper asked for is 2506.11795 and was already in the store), so a fetch is spent and the answer misses its question | medium | medium | the citing paper's bib entry (eprint field) and the store listing before every fetch | check the id against the bib of the citing paper and `kb-data/raw/arxiv/` first; answer from the right paper and tell the track |
+| A reading of a prescription at the sources is taken as settled when one link is a JUDGEMENT (batch 68: paper A's two-draw form is 'as written'; InflationEasy's hermitian completion is not stated) and a source change is ruled on it | medium | high | DRAWS.md labels each statement; section 0 item 2 | a second reader checks DRAWS.md from the artefacts before the ruling; quote the line, not the summary |
+| Downloads outside arXiv (Zenodo record, a data archive) carry metadata of third parties (owner ids) or paper material into a commit | low | medium | the record stays in scratch/kb/kb-20261202-201609-dfa5875; DATA_PACKAGE.md is in our words | never commit a downloaded record or file; one request per ruling |

@@ -533,3 +533,33 @@ model's box and joins are really printed nowhere: SG, P1, P2 and IE were searche
 N_pts and the CR phase; the Zenodo data package was not read.
 
 **Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
+
+## Batch 68 (2026-12-02, kb lead; decision 0078 items 2 and 3)
+
+**No helper package** finished since batch 67; nothing to review from helpers. This session's own
+work, for a second reader: tracks/kb/lead_b68/ (DRAWS.md, DATA_PACKAGE.md, scripts, figures).
+
+**Established.** (1) Paper B (2512.14649) and its draw recipe (2502.06783) prescribe one complex draw
+per pair +-k with the complex mode function, for the slice and the kicks (B L121, L297, L308-312,
+L375, L486; recipe L463-465, L852-856, L869-873); paper A's general formula (2401.08530 L452-463)
+reads as two independent draws; STOLAS (2405.10692 L340) states the real part is the right cross-
+correlation; InflationEasy (2506.11797 L235-242) is the one-draw complex reading; no text mentions a
+net momentum. (2) Registered check kb-20261202-201348-3b45c32: at sigma = 1 the one-draw box-mean
+momentum is 0.49-0.60 of the local momentum density (formula and 16^3 Monte Carlo agree within 0.5
+s.e.); two draws give 0 within 0.001; one-point moments identical; the modulus reading changes
+<phi Pi> by sqrt 2. (3) The data record of 2604.03628 (run kb-20261202-201609-dfa5875): one archive,
+paper_figures_dataset.zip, 140 MB; contents not listed. (4) Claims 1027-1031 (run
+kb-20261202-201713-846abfc), QA and snapshot kb-20261202-89ac8f9 (run kb-20261202-201725-089c87d).
+
+**Own defects and failed predictions.** M2's scatter bound (0.073, not 0.1-0.2); Z1 and Z2's grouping
+clause (one archive); K/Q row counts off by one (16, 1461). The InflationEasy reading rests on the
+hermitian completion being implicit in "inverse DFT to the real-space field" (JUDGEMENT; the code was
+not read). Frolov 2008 (the LATTICEEASY bug that 2102.06378 and 2506.11797 cite) is not in the store.
+
+**What a second reader should check first.** (a) That paper B L121's "same Fourier hemisphere" and
+L297's "hermitian" really mean one draw per pair and not two draws restricted for the statistics
+statement only (read L112-128 and L297-312 together). (b) The sign and size of Im(u udot*) in
+momentum_mc.py against an independent mode function. (c) Paper A L452 against L432-436: whether "+
+c.c." with alpha over all k was meant as the two-draw form.
+
+**Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
