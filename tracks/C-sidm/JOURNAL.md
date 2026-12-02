@@ -2362,7 +2362,7 @@ superseded by the second reading with bins aligned to A's cells (0.125 M), which
 - card-hours: none started this session; closed this session 5.3544 (q0132); G3 used 24.83 of 80,
   reserved 3.93 (q0135), q0155 requests 10 at dispatch.
 
-## 2026-12-02T12:26Z  batch 63: predictions QD (test (d) of decision 0072 item 3) and SM3 (its smoke test)
+## 2026-12-02T12:25Z  batch 63: predictions QD (test (d) of decision 0072 item 3) and SM3 (its smoke test)
 
 Particle file: run C-20261202-122420-072e792 (make_ic_seeds.py --maker models --N 125000, seed 1;
 the sampler reports 42.2 particles per M/4 cell, so 5.3 per M/8 cell, which is what mesh B has per
