@@ -1966,3 +1966,19 @@ Reading [JUDGEMENT]: the M/4 mesh does not hold this core: its lapse rises from 
 reservation found for the King family on M/4 ("does not hold the equilibrium within the stability
 margin"); with about four cells across H_c the deposit smooths the core's gravity. Mesh C is not an
 admissible mesh for the b = 0.1 family; the mesh series is A and B, and no order is claimed from two.
+
+## 2026-12-02T05:50Z  batch 56: prediction FV before the finder on a known horizon at M/16 (finder or mesh, second test)
+
+FM compares my slices with each other; FV asks the finder about a horizon whose answer is known, on a
+mesh with an M/16 level, with the settings of my G3 decks. Track D's vacuum unit-mass punctures
+V-1L16 (M/16 on +-3 M; D-20261121-203151-37e7b2d, restart v1l16.00006 at 200 M) and V-1L (M/8;
+D-20261121-203124-a34cf1f, v1l.00005 at 200 M), read-only, one cycle each on the threaded core-v0.10
+processor build (`longruns/scripts/fv_test.sh`): flow = shear, mass_tol 1e-5, polish 100, the start
+scan of batch 45, trapped_tol 0.05, 400 iterations; V-1L16 at lmax 8, 16, 32; V-1L at lmax 32.
+- FV.1 on V-1L16 the flow converges (found) at lmax 8, 16 and 32; the area mass at lmax 16 lies
+  within 2e-3 of 1.0010 (core's FG value on V-1L at (17,16), finder_stop.md section 8). Refuted:
+  reason 6 at lmax >= 8, as on mesh B: then the shear flow fails on M/16 data whatever the matter,
+  and the mesh-B stall is the finder's ("finder").
+- FV.2 on V-1L at lmax 32 the flow converges (found), area mass within 2e-3 of V-1L16's at lmax 32.
+If FV.1 holds, the stall on mesh B belongs to the collapsed-cluster slice on M/16 (deposit noise of
+the remnant, the surface's distortion), not to the finder on an M/16 level ("mesh/slice").
