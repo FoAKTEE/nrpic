@@ -2329,3 +2329,24 @@ m/16 count outside that range.
 P60-3 MET (1966 = the model; 1674 inside 1200-1744). Both fit one card. Cost to 30 M at the
 measured rates [JUDGEMENT on the mean tree]: bin_m24r12 5.6-6.0 card-hours (768 cycles per M, about
 2040 blocks), bin_m16r12 about 3 card-hours (512 cycles per M, about 1650 blocks); together about 9.
+
+### Close of batch 60 (01:42 PST)
+
+- Established: the approved m/24 pair alone does not fit one card (4248 MeshBlocks at t = 0,
+  F-20261202-092437-2f2e1f5; 4300-4600 along the track, F-20261202-092257-718e8f9); no member finer
+  than m/16 of the deck's family fits (F-20261202-092828-b92eb14); a 1.2-m finest region makes m/24
+  fit (1966; F-20261202-093606-f5a1485). The m/12 - m/16 split is not in the initial data and grows
+  from 5-10 M as a drift of the pair's osculating energy (F-20261202-093342-f81a9ba,
+  F-20261202-093453-5ee7ea6). Phase bound P60-1 fixed before any finer member runs.
+- Failed predictions: P60-0a (model within 3 per cent; it is within 8), P60-0b, P60-0c (the batch-56
+  cost of 13-18 card-hours; 29-32), P60-0e1, P60-2a for m/8, P60-2b first clause.
+- Nothing entered on the cards (the approved entry does not fit; the substitute is the
+  orchestrator's to choose: outbox b60-m24-does-not-fit). q0129 at 125.12 M, job 6067 pending.
+- Records: PHASE_PLAN section 6, PLAN section 8, CHECKLIST C2, REVIEW-wave3 batch 60, RISKS (R32
+  revised, R34 new), STATUS, HANDOFF; `binary_conv/scripts/continue_chain.sh` now passes KEEP_RST
+  and KEEP_RST_LIST of the chain's config.sh on (decision 0070 item 3; snippet tested with and
+  without retention in config.sh and an inherited KEEP_RST ignored). G2 quick verify: FAIL only for
+  q0129 still running. DISK.md unchanged (q0129 grows; re-measure when it ends).
+- Three inbox messages acknowledged (0069, core-v0.12, 0070).
+- Card-hours used by this session: 0. Processors: one core, eight registered runs of 1-2 minutes.
+  No local run writes into the worktree.
