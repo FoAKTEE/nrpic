@@ -98,3 +98,52 @@ runs on SR32), before it runs:
 Refutation of core's claim by this route: Q4 d after t = 2 above 2e-2 and not reduced
 by the cadence test (B2), or a residual concentrated on off-axis vectors at the size of
 the u2 leak.
+
+## Entry 3, 2026-12-02 06:55 PST: outcomes of R1-R4; a better interpolation; predictions of R5
+
+R1 (E-20261202-142852-e9cf929, unit tests): all held as in entry 2 (U1-U4 pass).
+
+R2 (E-20261202-142905-dc756ec, battery, scheme "hermite": Hermite for f, u, g; four-point
+Lagrange for a, kap) and R3 (E-20261202-142946-0c6e6f9, the both-sectors pair UT32 that R2
+missed by a wrong basename). Outcomes against B1-B10:
+- B1 HELD for the scalar sector: Q4 d (global, from t = 0) 2.75e-2 at t = 0.25 falling to
+  3.0e-3 (SR32), 2.9e-3 (US32 to t = 10.3), 3.1e-3 (SR64), 2.9e-3 (US64), 1.4e-3 (SR32 second
+  seed); rho >= 0.999996, ratio 1.0011 (a systematic +0.1 per cent). Q8 2.2e-3 to 5.2e-3
+  once in. Constant after t ~ 3 (the field and the error are frozen).
+- B2 HELD: every second dump: SR32 3.2e-2, US32 3.0e-2 (x 10.6): interpolation-limited.
+- B3 HELD: nsub 4 and 8 agree to three digits.
+- B4 not run as worded (the Lagrange run interpolates f, u, g by Lagrange: 8.4e-3 at t = 3.2
+  against 3.1e-3, x 2.7: held).
+- B5 HELD: matter dropped d = 38-60; matter alone d = 0.017-0.025 (the geometric share),
+  resolved 6-12 times over my d.
+- B6 HELD: the u2 leak changes Q4 d in the fourth digit; Q8 late 5.0e-3 -> 5.3e-3 without it.
+- B7 HELD: single run d = 0.2-0.4 on Q4 late, 20-40 on Q8.
+- B9 HELD: 64 cells give the same d as 32 (the dump interpolation, not the mesh, limits).
+- B10 FAILED: UT32 Q4 d = 0.096 at the end (rho 0.996, ratio 1.027), not <= 1e-2. Cause
+  found by the leave-one-out test (stored in R3's json): At interpolated by Lagrange has
+  50-160 per cent error at double spacing (the At kick has the shape W'(t), a bump of width
+  ~0.35 sampled by 1.5 dumps), and with the tensor sources the terms with a (Q11, Q12)
+  carry 0.3-0.8 of X. In the scalar sector they are small, hence 3e-3 there.
+
+New scheme "hermiteWd" (scripts/check_pair.py): per wave vector the window
+W(k, t) = (1 + tanh(5 ln(a H/k)))/2 of the mesh background is divided out before the
+interpolation and multiplied back after it; f, u, g by Hermite on F/W with exact
+derivatives; a = -(1/2) dg/dt and kap = (3/2) du/dt taken as the time derivatives of those
+interpolants (exact at the dumps). Leave-one-out at double spacing (scratch trial on UT32):
+a 2e-3 (was 0.5), kap 4e-3 (was 0.1), f 4e-4 (was 2e-2). Scratch trials (not registered):
+SR32 Q4 d 8.7e-4 at t = 2.95 (was 3.0e-3); UT32 Q4 d 1.3e-2 from t = 0, but 1.0e-3 when the
+global integration starts at the second dump (t = 0.245): the first dump interval of UT32
+carries a 7.7e-2 error of the (then small) field that my route does not resolve; the
+per-interval increments from t = 0.5 to 2 agree to 5e-4 - 1e-3.
+
+Predictions of R5 (every pair with hermiteWd, nsub 8; global from dump 0 and from dump 1;
+per-interval increments; cadence test every = 2 with hermiteWd on SR32, US32, UT32):
+- C1: scalar sector Q4 d (from dump 1) <= 1.5e-3 at every dump after t = 1 for every
+  scalar pair; Q8 <= 2e-3 once in (t >= 2).
+- C2: UT32 Q4 d (from dump 1) <= 2e-3 to t = 5.9; matter alone >= 1 (x 500 over my d);
+  matter dropped 0.3-0.5; each of Q3, Q4, Q11, Q12 flipped changes d by >= 0.5.
+- C3: every = 2 with hermiteWd: d larger by 4-16 (still interpolation-limited) -- if it is
+  NOT larger, my residual is not interpolation and core's claim is in question there.
+- C4: geometric terms of the scalar pairs (2-3 per cent of X) resolved >= 15 times over d.
+- C5: increments where the measured increment is >= 30 times the rounding of one
+  coefficient (3e-16 N^1.5 unnormalised): d_inc <= 3e-3 from the second interval on.

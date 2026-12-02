@@ -258,6 +258,12 @@ def hermite(y0, d0, y1, d1, h, s):
     return h00 * y0 + h10 * h * d0 + h01 * y1 + h11 * h * d1
 
 
+def hermite_d(y0, d0, y1, d1, h, s):
+    """time derivative of the cubic Hermite interpolant."""
+    return ((6 * s**2 - 6 * s) * y0 / h + (3 * s**2 - 4 * s + 1) * d0
+            + (-6 * s**2 + 6 * s) * y1 / h + (3 * s**2 - 2 * s) * d1)
+
+
 def lagrange_weights(tn, t):
     w = []
     for i, ti in enumerate(tn):
