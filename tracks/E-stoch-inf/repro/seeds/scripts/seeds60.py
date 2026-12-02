@@ -294,12 +294,12 @@ def figures(res, full, allc, old, new, W, T, J, names, out, grf_path, grf60_path
         ax[0].plot([j], [t], "s", color=PAL["blue"], ms=6, mec="k", mew=0.5)
         ax[0].plot([j, j], [T[nm] / FAC_HI / np.median(W[nm]), T[nm] / FAC_LO / np.median(W[nm])], "-",
                    color=PAL["blue"], lw=2)
-        ax[0].text(j, 0.68, "r = %d of %d" % (res["rows"][nm]["fac"]["r_new"], len(new)), ha="center", fontsize=6.5)
+        ax[0].text(j, 0.625, "r = %d of %d" % (res["rows"][nm]["fac"]["r_new"], len(new)), ha="center", fontsize=6.5)
     ax[0].set_xticks(range(len(names)))
     ax[0].set_xticklabels([r"$\delta\phi$ 1.81", r"$\delta\phi$ 2.07", r"$\delta\phi$ 2.31",
                            r"$\delta K$ 1.55", r"$\delta K$ 1.81"], fontsize=7)
     ax[0].set_ylabel("width / median of sixty seeds")
-    ax[0].set_ylim(0.65, None)
+    ax[0].set_ylim(0.6, None)
     for c in allc:
         r = full[c]["rows"]
         ax[1].plot([o["N"] for o in r], [o["dphi68"] / U6 for o in r], "-", color="0.75", lw=0.5)
