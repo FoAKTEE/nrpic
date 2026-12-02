@@ -1,0 +1,2 @@
+# smoke test: S32 deck at cfl 0.05 to t = 0.3 (cost per step, table potential accepted, outputs present)
+smoke v12 tracks/E-stoch-inf/future/f4/inputs/S32_w01_c05.athinput time/tlim=0.3 scalar_field/dump_dt=0.3
