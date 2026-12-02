@@ -1371,3 +1371,8 @@ Entry b65-4 (2026-12-02T16:33Z): outcome I1; reading at locators; predictions of
   1e-4 Mpl. Refuted if phi0 = 0 gives n_* outside [4.46, 4.48].
   P-F2 linear lattice variance with L748-756 at phi0 = 0: sigma_zeta over 1 <= |n| <= 32 = 0.0954 +- 0.001
   and over all 64^3 modes = 0.098 +- 0.001 (f4 numbers); refuted by values outside.
+- Amendment of P-A2, written before the script exists (16:35Z): expanding the source's log term at
+  large s gives T(s,t) = (s^2/2)(1-y^2)^2 [1 + c(y)/(sqrt2 s)]^2 with c(y) = ln4 - ln(3-y^2) - 2 ~ -0.5
+  (y = t/xi), so both limits are approached only as 1/s. Restated: the ratio to 2 xi T(s,0) within
+  3e-2 of 8/15 at s = 10 and 1e-2 at s = 40; the ratio to L517 between 0.6 and 0.8 at s = 6, rising
+  towards 1 as 1/s (within 0.1 of 1 only for s >= 40). The original wording of P-A2 stays on record.
