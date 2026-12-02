@@ -600,3 +600,28 @@ What the track does: K1 stays failed as written; K1b is read on mesh A only (def
 lmax 32) and stays open for meshes B (no converged flow) and C (q0123 running); in-run grid of
 new decks lmax 32 every 2 M; the mesh-B flow failure and the over-read go to core (outbox
 20261201T132107Z).
+
+## 23. Batch 56 (2026-12-02 UTC, lead session; no helper package ended): what the lead checked
+
+No helper package of this owner ended since batch 46; this section records what the lead checked of
+the card chains that ended and of its own processor tests, from their outputs.
+- q0123 (G3M4-60, mesh C, C-20261129-104548-586c485): continuation from 532.75 M reached 600 M in one
+  segment (CQ.1 held); closed (211 outputs, 70.2 GB checksummed, 0.9433 card-hours). Reader
+  C-20261202-054425-1e35f25 (figure read): no collapse on M/4 (M4.1 refuted); the offline scans
+  at 340 and 600 M find no trapped round sphere (C-20261202-054027-d9e087b; OC.1, OC.2 held).
+- q0133 (G3A-60-s2, C-20261201-214830-32ec9c4; 1.825 card-hours) and q0134 (G3A-56-s2,
+  C-20261201-222241-029f6b3; 2.5644 card-hours): closed; readers C-20261202-061318-0c96000 and
+  -061538-07ab5bb (figures read); Q60S2 and Q56S2 held in every clause.
+- Finder or mesh on mesh B: FM (C-20261202-055316-dc12714, reader -055741-b74fee2, figure read) and
+  FV (C-20261202-055700-272d9c8, reader -061412-8e5f5ae, figure read): the finder converges on a
+  vacuum M/16 horizon and lands on the round-sphere zero of the cluster slices; the 0.036 is in the
+  B slice. FM.1 and FM.2 missed their bands (conclusions stand), FM.3-FM.5 and FV.1-FV.2 held.
+- ADM mass in shells on B at 290 M (FM.4): equals A's to 4e-4 (fig_adm_shell.png read; its x tick
+  labels still overlap, cosmetic).
+- Failed run on record: the scan cases of C-20261202-054027-d9e087b refused at start-up (my driver);
+  repeated.
+- Not confirmed: q0132's fate (running; its status file shows a horizon from 268 M); the source of
+  the rough expansion field on B.
+What the track does: mesh C leaves the series; K1b stays failed as written and M_irr enters no G3
+number (scope 0b); F1 on mesh B goes to the review once q0132 is read (outbox to orch,
+20261202T061631Z); nothing new is queued (chain limit, 0064 item 6).

@@ -407,3 +407,19 @@ Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-1
   unset in decks until mesh B is readable (0b).
 - New decks (make_decks_g3d.py): the 0.56 member on mesh B to 800 M and seeds 2, 3 of 0.56 and 0.60
   on mesh A, finder grid lmax 32 searching every 2 M (a fine-grid search costs host time).
+
+## 0d. Amended 2026-12-02 (batch 56): mesh C out, K1b failed, F1 on mesh B pending
+
+Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-12-02]
+- Mesh C (M/4) does not collapse the 0.60 member in 600 M and holds no trapped round sphere at 340
+  or 600 M (C-20261202-054425-1e35f25, -054027-d9e087b). Section 6's mesh leg "three meshes C, A,
+  B" fails; M/4 leaves the series (it does not hold this core, as G1 found for King on M/4).
+- K1b fails as written: C has no horizon, and B reads 0.036 below A at lmax 32 at t_H + 100. The
+  tests FM and FV (C-20261202-055316-dc12714, -055741-b74fee2, -055700-272d9c8, -061412-8e5f5ae)
+  place that difference in the mesh-B slice, not in the finder. By 0b, M_irr enters no G3 number;
+  f_0 carries the scan.
+- Seeds: 0.56 stable and 0.60 collapsed on mesh A in seeds 1 and 2 (C-20261202-061538-07ab5bb,
+  -061318-0c96000); the in-run lmax-32 horizon of 0.60 seed 2 reads 1.0004 at t_H + 100.
+- F1 on mesh B waits for q0132 (0.56 on B, running; a found horizon from 268 M in its status file).
+  If it collapses, F1 fails on B as written and the review decides (section 5); proposal in
+  stage/G3/OPEN.md: 0.52 on mesh B before any third seed or step 2.
