@@ -1,0 +1,5 @@
+# F4.1 card entry 5 (CARDS.md): box R 128^3, w = 0.01, four seeds
+r128_s11 tracks/E-stoch-inf/future/f4/inputs/cards/R128_w01_c10.athinput job/rng_seed=20261211
+r128_s12 tracks/E-stoch-inf/future/f4/inputs/cards/R128_w01_c10.athinput job/rng_seed=20261212
+r128_s13 tracks/E-stoch-inf/future/f4/inputs/cards/R128_w01_c10.athinput job/rng_seed=20261213
+r128_s14 tracks/E-stoch-inf/future/f4/inputs/cards/R128_w01_c10.athinput job/rng_seed=20261214

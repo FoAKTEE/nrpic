@@ -1,0 +1,3 @@
+# F4.1 card entries 2 and 3 (CARDS.md): F4-b smoothing member (w = 0.0025) and the 64^3 mesh leg, seed 1
+s128w_s11 tracks/E-stoch-inf/future/f4/inputs/cards/S128_w0025_c025.athinput job/rng_seed=20261211
+s64_s11 tracks/E-stoch-inf/future/f4/inputs/cards/S64_w005_c025.athinput job/rng_seed=20261211

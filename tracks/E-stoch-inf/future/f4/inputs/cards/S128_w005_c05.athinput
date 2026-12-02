@@ -1,0 +1,91 @@
+# F4.1 deck S128_w005_c05: Starobinsky's linear potential with a kink smoothed over w = 0.005 e-folds (tanh in V',
+# tabulated), box S, 128^3, noise_nmax2 = 1024; written by tracks/E-stoch-inf/future/f4/scripts/make_deck.py.
+# Scenario 2405.10692v2:L683-692, L745-756 (H0 = 1e-5 Mpl, A_- = A_+/1700, phi0 = 0 [TO VERIFY]); code units
+# G = c = 1, time unit 1/H*, a* = 1, box 2 pi (sigma = 1). N* - N0(attractor start) = 12.0, kink at
+# N* + 0.354098, k0 = 1.424146 fundamentals. Paper-B design otherwise (repro/scope/inputs/sr_paper.athinput):
+# geodesic slicing, zero shift, no damping, no dissipation, sixth-order stencils, RK4, level-0 sources.
+
+<comment>
+problem   = stochastic inflation, Starobinsky linear potential with a kink (Track E future/f4)
+
+<job>
+basename  = f4
+rng_seed  = 20261202
+
+<mesh>
+nghost    = 4
+nx1       = 128
+x1min     = 0.0
+x1max     = 6.283185307179586
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 128
+x2min     = 0.0
+x2max     = 6.283185307179586
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 128
+x3min     = 0.0
+x3max     = 6.283185307179586
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 128
+nx2       = 128
+nx3       = 128
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.05
+nlim       = -1
+tlim       = 9.5
+ndiag      = 100
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = table
+table_file       = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/cards/table_w0p005.txt
+diss             = 0.0
+hist_dcycle      = 16
+con_dcycle       = 16
+dump_dt          = 1.0
+dump_vars        = phi, Pi, chi, K, alpha, gxx, gxy, gxz, gyy, gyz, gzz, H, Mx, My, Mz
+noise            = mukhanov_sasaki
+noise_nmax2      = 1024
+noise_sharpness  = 5.0
+noise_sigma      = 1.0
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_pi_sign    = 1.0
+noise_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/cards/modes_S_w0p005_n1024.txt
+noise_mode_scale = 1.0
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = 3.84979300587382596e-03
+pi0            = -1.08668629858884556e-02
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected
+
+<output1>
+file_type  = rst
+dt         = 3.0

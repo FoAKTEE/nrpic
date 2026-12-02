@@ -1,0 +1,3 @@
+# F4.1 card entry 1b (CARDS.md): box S 128^3, w = 0.005, seeds 3-4
+s128_s13 tracks/E-stoch-inf/future/f4/inputs/cards/S128_w005_c05.athinput job/rng_seed=20261213
+s128_s14 tracks/E-stoch-inf/future/f4/inputs/cards/S128_w005_c05.athinput job/rng_seed=20261214

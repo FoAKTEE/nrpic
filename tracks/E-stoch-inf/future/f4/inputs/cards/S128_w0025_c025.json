@@ -1,0 +1,21 @@
+{
+ "name": "S128_w0025_c025",
+ "box": "S",
+ "nx": 128,
+ "nmax2": 1024,
+ "w": 0.0025,
+ "delta_planck": 0.00013633925,
+ "cfl": 0.025,
+ "tlim": 9.5,
+ "seed": 20261202,
+ "phi_star_planck": 0.0193,
+ "dphidn_star": -0.054478372033938315,
+ "h_star": 1.0007741983891555e-05,
+ "eps1_star": 0.0014839465097340962,
+ "dn_kink": 0.35408681517396445,
+ "k0_code": 1.424129611696694,
+ "phi0_code": 0.003849793005873826,
+ "pi0_code": -0.010866862985888496,
+ "table": "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/cards/table_w0p0025.txt",
+ "modes": "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f4/inputs/cards/modes_S_w0p0025_n1024.txt"
+}
