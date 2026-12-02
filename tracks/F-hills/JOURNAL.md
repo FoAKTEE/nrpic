@@ -2582,3 +2582,21 @@ of e_x 0.22 whose two halves agree to 0.008 M in s_max. Nothing here measures m/
 closed orbit at m/16 is necessary, not sufficient. The 1.2-m members (q0162, q0166) remain the one
 test; their 30-M drift is compared against 0.159 M (P61-2 threshold 0.022 M), and m/12's history says
 the da of a mesh step is set in the first 30 M and grows roughly as t^2 after.
+
+### Close of batch 64 (14:20 UTC; the checksum pass of q0129 finished before the last commit)
+
+- Established: the pair alone at m/12 to 140 M (q0129, closed) departs from m/16 by 95.6 deg and
+  3.4 M and does not close its orbit, while m/16 does (F-20261202-141448-22e24f6, figure read); m/12
+  is not a second mesh for the pair over any stretch past about 40 M. Both 1.2-m members of decision
+  0072 item 5 are entered (q0162, q0166).
+- Failed predictions: P46-2 (second clause), P64-2; my expectation that D56-3's 140-M clause would
+  fail (it was met). Failed run: none (the first reader pass F-20261202-141355-94d7541 completed but
+  wrote no half-orbit: my defect, fixed and rerun).
+- G2 lacks, item by item with card-hours: `stage/G2/PLAN.md` section 9; the 80-M member that a pass
+  of P61-2 would call for does not fit the about 4 free card-hours (outbox
+  b64-allotment-if-p61-2-passes to orch).
+- Records: CHECKLIST C2/C7/C19/C20, REVIEW-wave3 batch 64, DISK.md batch 64, RISKS (R32, R33, R35
+  new), STATUS, HANDOFF, binary_conv/README; three inbox messages acknowledged (0073, fetch tool,
+  0074; none names this track).
+- Card-hours used by this session: 0 (12 held by the caps of q0162 and q0166). Processors: 1 core
+  for two readings of about one minute and the checksum pass of q0129 (373 GB, ionice idle).
