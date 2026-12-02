@@ -1,0 +1,6 @@
+claim_id	label	status	loc_rows	loc_resolved	links	locator
+604	refuted	superseded	1	1	604->989:superseded_by	2502.06783v3:main_V2PRD.tex:L876-884
+940	refuted	superseded	3	3	940->988:superseded_by	2512.14649v2:PRD_v2.tex:L559; 2512.14649v2:PRD_v2.tex:L562; 2512.14649v2:PRD_v2.tex:L570-572
+958	fulltext	checked	6	6		1804.08577v2:2ndOrderGW_rev.tex:L154; 1804.08577v2:2ndOrderGW_rev.tex:L202-203; 1804.08577v2:2ndOrderGW_rev.tex:L207-209; 1804.08577v2:2ndOrderGW_rev.tex:L300-301; 1804.08577v2:2ndOrderGW_rev.tex:L320-327; 1804.08577v2:2ndOrderGW_rev.tex:L349
+988	fulltext	checked	4	4	940->988:superseded_by	2512.14649v2:PRD_v2.tex:L559; 2512.14649v2:PRD_v2.tex:L562; 2512.14649v2:PRD_v2.tex:L570-572; 2512.14649v2:PRD_v2.tex:L440
+989	judgement	located	1	1	604->989:superseded_by	2502.06783v3:main_V2PRD.tex:L876-884
