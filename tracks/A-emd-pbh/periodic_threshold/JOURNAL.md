@@ -2122,3 +2122,29 @@ was tested on; chain limit (two of A's chains in Slurm and queue together); prio
   The GR spherical lateness is therefore what a Newtonian member with the same source smoothing shows [JUDGEMENT: one
   GR member, a rule fitted on Newtonian pairs; the spread test (P0S) can refute it].
 - NP64 (P2p's twin) still running at this entry.
+
+### Outcome NP64 (run A-20261202-110312-33d57a0, closed; reader A-20261202-113647-b9f7be5, fig_NP64_check.png looked at; summary with all controls A-20261202-113803-fdcfd09, fig_newton_measures.png looked at) - 03:38 PST
+- NP64 REFUTED (predicted within one snapshot of N64): J (5.223, 5.410] t_H, interpolated 5.307 (42.8 per cent late),
+  four snapshots before N64's J (5.996, 6.200] (64.3 per cent); the refutation clause (two snapshots or more earlier)
+  happened. At the mesh of the root cap (0.3125), doubling the particles per direction takes the lateness from 64.3 to
+  42.8 per cent, whereas at the mesh 0.156 it does nothing (N-P0 29.0, NP 27.6). [VERIFIED by the runs]
+- The premise of my P2p expectation of 03:02 ("at fixed source scale the particle count does not move the crossing")
+  is therefore REFUTED for the source scale P2p actually has (P2p's Newtonian twin is NP64, not NP). The 03:02
+  expectation (tau in [56, 63], (ii') fails) stays on record but has lost its basis; the 10:06 prediction (ii') ([47,
+  56]) stands as written. Scaling P0L's lateness against its own slice (33.5 per cent) by NP64/N64 = 0.67 gives 22 per
+  cent, tau about 55-57: at the upper edge of (ii') [arithmetic; JUDGEMENT that the GR member follows its Newtonian twin].
+- What the six spherical Newtonian controls establish together (J measure, against 3.716 t_H; two points per leg, no
+  asymptotic order claimed) - this REPLACES the reading of 03:02 ("a matter of the mesh, not of the particles"):
+  (1) Both act, and they interact. Particles halved: no effect at h_m = 0.156 (29.0 -> 27.6), a large one at h_m = 0.3125
+      (64.3 -> 42.8). Mesh halved: 64.3 -> 29.0 at h_p = 0.3125, 27.6 -> 11.2 at h_p = 0.156, and an overshoot to -32.2
+      (EARLY) at h_p = 0.3125 when h_m reaches h_p/4 (NM).
+  (2) Refined together at a fixed ratio the lateness falls steadily: h_m = h_p (N64 -> NP) 64.3 -> 27.6 (factor 2.33,
+      apparent order 1.22); h_m = h_p/2 (N-P0 -> N2) 29.0 -> 11.2 (factor 2.6, order 1.37). So the lateness is a
+      resolution effect of the peak that converges at about first order when particles and mesh are refined together,
+      and NEITHER half alone is a cure: particles alone help only where the mesh is at least as coarse as the particle
+      spacing; the mesh alone helps until about h_p/2 and then overshoots (discreteness, JUDGEMENT for NM).
+  (3) For the GR members, whose source is capped at the root (0.3125): P0L corresponds to N64 (64.3), P2p to NP64
+      (42.8). The Newtonian rule at P0L's source smoothing (54 per cent) and P0L's 55 per cent agree [JUDGEMENT], and the
+      twins predict that P2p is less late than P0L by about a third.
+- Consequence for the spread test (03:04): its premise (the source smoothing at the cap carries the lateness) is
+  untouched by NP64; P0S/P0C stay the first members. P2p is again a test that can move the GR lateness.
