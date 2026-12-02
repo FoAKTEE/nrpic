@@ -230,3 +230,43 @@ added at run time" in that dump; the constructor scans `ParameterDump` for the t
   one another to 3e-4 and to the table's mass to 5e-4 (C reads 1 to 2e-4 with its shells);
   M_adm/(1 + M_psi/2r)^3 equal to M_psi to 1e-3; m_out equal to the sum over the particle
   file outside r to 1e-12 (zero if the cluster ends inside 25).
+
+### Outcome of groups B, W, U, first run (03:20 PST), run core-20261202-111428-44b5130
+
+- **U HOLDS**: a regular lattice deposits a uniform E inside |x| < 6 (339968 leaf cells of two
+  levels): (max - min)/mean = 0 (cic), 1.7e-15 (tsc), 1.7e-15 (pcs) with shape, 0 with pcs
+  uniform; mean 6.4e-5 = m/a^3.
+- **B1**: M_psi and M_adm against 1 and (1 + 1/2r)^3, errors (M_adm; M_psi is 0.86 of it):
+  8-point stencil, cell size 4: -9.6e-2, -7.6e-6, 5.1e-4 at r = 10, 20, 40 (the stencil of
+  eight cells of size 4 reaches the puncture from r = 10); size 2: -7.0e-5, 6.8e-7, -2.2e-9;
+  size 1: 5.9e-7, -2.4e-9, 2.9e-11. My bound "below 1e-6 at cell size 2" FAILED at r = 10
+  (7.0e-5), held at 20 and 40; the fall per halving from 2 to 1 is 119, 285, 75: held (bound
+  30). 4-point stencil: size 2: 9.7e-4, 1.9e-4, 4.1e-6; size 1: 2.0e-4, 3.3e-6, 2.5e-7: fall
+  4.9, 57, 16 against my range 6 to 20: FAILED as a range (the errors change sign between
+  radii; no clean order at two cell sizes). What stands: with the default stencil the error
+  is below 1e-6 once the sphere is 10 cells from the puncture.
+- **B2 HOLDS**: centre off the puncture by (3, 2, 1), cell size 1: error against the
+  quadrature reference at r = 10: 3.2e-4 (4 points in theta), 9.5e-6 (6), 2.8e-6 (8), then
+  the floor of the mesh, 0.7 to 2.6e-6 (12 to 24); at 24 points 1.2e-9 at r = 20 and 2.8e-11
+  at r = 40.
+- **B3 FAILED as written**: the continued run's file has the same header and nine records
+  (cycles 0 to 8), the four records it kept are byte-identical, but the four it wrote
+  (cycles 5 to 8) differ from the straight run's in the last digits (largest relative
+  difference 8.3e-15). So the trim and the append work; either the Z4c state of this deck
+  (outflow faces, no refinement) is not bit-exact after a restart, or my record depends on
+  something a restart does not restore. Test that separates them, prediction B4 below.
+- **W**: my test was wrong: `finder_polish.athinput` needs a particle file I did not make,
+  so every run stopped after the finder's constructor (the line counts W_a 1, W_b 0, W_c 1
+  were taken before the stop and agree with the prediction; W_d was refused by the parser:
+  `num_horizons` is not in that deck; no restart file, so W_e to W_g did not run). The text
+  holds no word of LOGKEYS. Group W rewritten on the puncture deck with a `<fastflow>` block.
+
+### Prediction B4 and W again (03:22 PST)
+
+- **B4**: the puncture deck with periodic faces (restarts are exact there, CLAUDE.md), straight
+  to cycle 8 against continued from cycle 4: the two files byte-identical. Refuted by a
+  differing byte: then my record depends on state a restart does not restore (and the
+  difference of B3 is mine, not the Z4c state's).
+- **W** as in entry 2, on the puncture deck: W_a 1, W_b 0, W_c 1, W_d (two horizons) 1,
+  W_e (restart of W_a) 1, W_f (restart of W_b) 0, W_g (restart of W_a, both keys on the
+  command line) 0 or 1 [TO VERIFY].

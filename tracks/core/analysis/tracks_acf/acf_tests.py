@@ -489,23 +489,24 @@ def analyse_a(out):
 
 # ---------------------------------------------------------------- group W
 def group_w(a, out):
-    base = open(FPO).read()
-    base = deck_set(base, "output9", "file_type", "rst")
-    base = deck_set(base, "output9", "dcycle", "2")
+    """the puncture deck of group B with a <fastflow> block (the finder's default times
+    never search): the constructor of the finder is all that is tested"""
+    base = open(ADM).read()
+    base = deck_set(base, "fastflow", "num_horizons", "1")
     decks = {
         "W_a": make_deck(os.path.join(out, "W_a.athinput"), base),
         "W_b": make_deck(os.path.join(out, "W_b.athinput"), base,
                          [("fastflow/ntheta", "17"), ("fastflow/lmax", "16")]),
         "W_c": make_deck(os.path.join(out, "W_c.athinput"), base,
                          [("fastflow/ntheta", "17")]),
+        "W_d": make_deck(os.path.join(out, "W_d.athinput"), base,
+                         [("fastflow/num_horizons", "2")]),
     }
 
     def seq():
         r = {}
-        for n in ("W_a", "W_b", "W_c"):
+        for n in ("W_a", "W_b", "W_c", "W_d"):
             r[n] = run(os.path.join(out, n), a.exe, ["-i", decks[n], "time/nlim=4"])
-        r["W_d"] = run(os.path.join(out, "W_d"), a.exe,
-                       ["-i", decks["W_a"], "time/nlim=4", "fastflow/num_horizons=2"])
         ra = sorted(glob.glob(os.path.join(out, "W_a", "rst", "*.rst")))
         rb = sorted(glob.glob(os.path.join(out, "W_b", "rst", "*.rst")))
         if ra:
@@ -598,6 +599,23 @@ def group_b(a, out):
         return {"rc": (ra["rc"], rb["rc"]), "wall_s": ra["wall_s"] + rb["wall_s"],
                 "rst": pick[0]}
     jobs.append(("B_rst", pair))
+
+    def pair_periodic():
+        A, B = os.path.join(out, "B_rstp_A"), os.path.join(out, "B_rstp_B")
+        os.makedirs(A, exist_ok=True)
+        os.makedirs(B, exist_ok=True)
+        sets = [("time/nlim", "8")]
+        for k in ("ix1_bc", "ox1_bc", "ix2_bc", "ox2_bc", "ix3_bc", "ox3_bc"):
+            sets.append(("mesh/" + k, "periodic"))
+        deck = make_deck(os.path.join(A, "deck.athinput"), base, sets)
+        ra = run(A, a.exe, ["-i", deck])
+        rst = sorted(glob.glob(os.path.join(A, "rst", "*.rst")))
+        shutil.copy(os.path.join(A, "adm.adm_mass.txt"), os.path.join(B, "adm.adm_mass.txt"))
+        pick = [r for r in rst if r.endswith("00001.rst")] or rst[:1]
+        rb = run(B, a.exe, ["-r", pick[0]])
+        return {"rc": (ra["rc"], rb["rc"]), "wall_s": ra["wall_s"] + rb["wall_s"],
+                "rst": pick[0]}
+    jobs.append(("B_rstp", pair_periodic))
     return jobs
 
 
@@ -621,20 +639,21 @@ def analyse_b(out):
                             "ref_adm": ra, "ref_psi": rp,
                             "err_adm": m[0, 2 + 3*g] - ra, "err_psi": m[0, 3 + 3*g] - rp}
         res[os.path.basename(d)] = e
-    A, B = os.path.join(out, "B_rst_A"), os.path.join(out, "B_rst_B")
-    if os.path.exists(os.path.join(B, "adm.adm_mass.txt")):
-        ta = open(os.path.join(A, "adm.adm_mass.txt")).read()
-        tb = open(os.path.join(B, "adm.adm_mass.txt")).read()
-        ma, mb = adm_file(A)[0], adm_file(B)[0]
-        n = min(len(ma), len(mb))
-        res["B_rst"] = {"bytes_equal": ta == tb, "records_A": int(len(ma)),
-                        "records_B": int(len(mb)),
-                        "cycles_B": [int(c) for c in mb[:, 0]],
-                        "header_lines_B": sum(1 for ln in tb.split("\n")
-                                              if ln.startswith("#")),
-                        "max_rel_diff": float(np.max(np.abs(ma[:n, 1:] - mb[:n, 1:])
-                                                     / np.maximum(np.abs(ma[:n, 1:]),
-                                                                  1e-300)))}
+    for tag in ("B_rst", "B_rstp"):
+      A, B = os.path.join(out, tag + "_A"), os.path.join(out, tag + "_B")
+      if os.path.exists(os.path.join(B, "adm.adm_mass.txt")):
+          ta = open(os.path.join(A, "adm.adm_mass.txt")).read()
+          tb = open(os.path.join(B, "adm.adm_mass.txt")).read()
+          ma, mb = adm_file(A)[0], adm_file(B)[0]
+          n = min(len(ma), len(mb))
+          res[tag] = {"bytes_equal": ta == tb, "records_A": int(len(ma)),
+                          "records_B": int(len(mb)),
+                          "cycles_B": [int(c) for c in mb[:, 0]],
+                          "header_lines_B": sum(1 for ln in tb.split("\n")
+                                                if ln.startswith("#")),
+                          "max_rel_diff": float(np.max(np.abs(ma[:n, 1:] - mb[:n, 1:])
+                                                       / np.maximum(np.abs(ma[:n, 1:]),
+                                                                    1e-300)))}
     return res
 
 
