@@ -594,3 +594,18 @@ systematic be quoted; the run is proposed to the orchestrator.]
 particle file 817 MB and the directory 1.22 GB (my "about 1.1 GB" was for the directory: held in substance); the data
 figure looked at (profiles as N's). Deck g3g816n written (`make_g3_decks.py --only16n`), differing from g3g84n only in
 its header, basename and particle file (diff read). Smoke S-16N running (D-20261202-092657-5d187c5).
+
+## Entry 21 (2026-12-02 01:57 PST, lead of batch 60): outcome of S-16N; G-8-16N entered
+
+S-16N (D-20261202-092657-5d187c5, closed by nrpic-run, 23 files; legs_smoke.json read; no figure: integers, flags, one
+mass): exit 0; 456 MeshBlocks; 13613388 particles read (13613248 dust + 140 tracers); the t = 0 search found after 136
+iterations at 0.9915146860704984, G-8's mass in every digit; peak resident memory 32.98 GiB (prediction about 33, bound
+40). Every item of entry 19 HELD. Wall time 28 min for two cycles on one core (S-4N: 20.4 min). Output sizes: restart
+file 2.63 GB + particle restart 1.09 GB; particle snapshot 0.98 GB (17 of them at the deck's 25 M cadence).
+Card memory: entry 19's estimate (about 33 GiB of 80) stands; not measured on a card.
+G-8-16N entered in the shared queue (chain, production, release core-v0.10 card build, cap 8 card-hours, priority 5
+and `--keep-rst 3` because it is longer than four card-hours: decision 0064 item 6, decision 0070; no restart file is
+named for keeping - the readers use the finder, removal and snapshot files, and a finer-grid probe uses the last file,
+which the rule keeps). Predictions: entry 19 (cost [4.5, 8], about 5.5 in about 7 segments; G3-G1 and G3-G4 as section 4
+with A4). Disk: about 36 GB with the retention (17 snapshots 17 GB, three restart pairs 11 GB, slices and histories
+about 8 GB), about 100 GB without it.
