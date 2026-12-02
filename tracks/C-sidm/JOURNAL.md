@@ -2361,3 +2361,31 @@ superseded by the second reading with bins aligned to A's cells (0.125 M), which
   disjoint brackets and on test (d); cause tests through the evolution.
 - card-hours: none started this session; closed this session 5.3544 (q0132); G3 used 24.83 of 80,
   reserved 3.93 (q0135), q0155 requests 10 at dispatch.
+
+## 2026-12-02T12:26Z  batch 63: predictions QD (test (d) of decision 0072 item 3) and SM3 (its smoke test)
+
+Particle file: run C-20261202-122420-072e792 (make_ic_seeds.py --maker models --N 125000, seed 1;
+the sampler reports 42.2 particles per M/4 cell, so 5.3 per M/8 cell, which is what mesh B has per
+M/16 cell at N = 1e6). Deck `longruns/inputs/G3A_tmb01_Z0p5600_N125k_s1_kin.athinput`
+(make_decks_g3e.py): the deck of G3A-56 seed 2 (mesh A, finder ntheta 33, lmax 32 every 2 M, tlim
+600 M) with only the particle file, its table, rng_seed and the problem line changed. Release card
+build core-v0.10 (as q0134 and q0155). Seen before writing (not predicted): on A at N = 1e6 the 0.56
+member is stable to 600 M in seeds 1 and 2 (central-lapse block means in [-0.013, +0.023], alpha_min
+>= 0.628); on B at N = 1e6 it collapses (t_c 258.89 M); at t = 0 the deposited source agrees on A and
+B to 1 per cent while |H| on B is 2.4-3.1 times A's (CT, 10:01Z).
+- SM3 (smoke test, threaded processor build core-v0.10, three cycles, finder every cycle): the deck
+  loads 125000 particles, three cycles run (dt M/32), every search ends "mean radius negative".
+  Refuted: a parse error, a missing file, a count other than 125000.
+- QD (card): the 0.56 member on mesh A with N = 125000 stays stable to 600 M: no found search, no
+  lapse-marker crossing (alpha_min > 0.3), central-lapse 20 M block means within +-0.05 [JUDGEMENT,
+  about 55 per cent: the threshold moves toward the binding-energy maximum 0.5404 as the cell
+  halves, which reads as the field resolution of the central metric (candidate (a) through the
+  evolution) more than as noise; the block-mean band is widened from N = 1e6's because the noise per
+  cell is sqrt(8) times larger]. Refuted: a found horizon (H1) or a marker crossing before 600 M; then
+  decision 0072 item 3 reads it: the threshold's movement is a matter of particles per cell, the remedy
+  more particles on the finer mesh. QD.2 if it collapses: t_c later than B's 258.89 M (the mesh field
+  on A is still coarser) [JUDGEMENT, 60 per cent].
+- Cost 1.2-2.5 card-hours (q0134 at N = 1e6 took 2.56; the particle work falls by 8, the mesh work
+  does not), so under four card-hours: priority 2 as decision 0072 item 3 says, no retention
+  (restart files 1.11 GB of mesh plus 9.5 MB of particles each, about 67 GB for 60 files, below the
+  0.3 TB bound; the cause tests at 50-150 M may read them).
