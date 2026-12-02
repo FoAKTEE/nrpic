@@ -1,0 +1,3 @@
+# F4 box R retest (lead of E, batch 66; decision 0075 items 5 and 7, decision 0076 item 1): R32b_w02_c05 unchanged on the
+# table-repair executable of branch core/defects (scouting, decision 0013). Prediction: JOURNAL entry 14.
+R32b_w02_c05   def tracks/E-stoch-inf/future/f4/inputs/R32b_w02_c05.athinput

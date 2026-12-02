@@ -12,6 +12,7 @@ OUT=${2:-${NRPIC_RUN_DIR:-}}
 declare -A EXE=(
   [v12]=/data/haiyangw/nrpic/.work/build_cpu_v12/src/athena
   [omp]=/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v12/athena_cpu_omp
+  [def]=/data/haiyangw/nrpic/scratch/core/exe/core_defects/athena_cpu
 )
 if [[ $OUT != /* || ! -d $OUT ]]; then
   echo "run_list.sh: output directory '$OUT' is not an existing absolute path" >&2
@@ -20,7 +21,7 @@ fi
 ROOT=$(pwd)
 export OMP_NUM_THREADS=${THREADS:-1}
 : > "$OUT/status.txt"
-sha256sum "${EXE[v12]}" "${EXE[omp]}" > "$OUT/executables.sha256"
+sha256sum "${EXE[v12]}" "${EXE[omp]}" "${EXE[def]}" > "$OUT/executables.sha256"
 cp "$ROOT/$LIST" "$OUT/run.list"
 MAXJ=${MAXJ:-4}
 while read -r name key deck rest; do

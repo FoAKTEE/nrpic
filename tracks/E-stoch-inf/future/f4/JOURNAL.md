@@ -336,3 +336,17 @@ injected modes 2e-16 of the variance; skewness 0.035; table twin check 5.6e-11. 
 (decision 0069: any statistic beyond first order rests on the second-order completion of the kicks, absent here).
 Open at the end of this package: the source of box R's velocity error near the kink (entries 8, 10, 11), the source of
 the momentum residual (entry 12), phi0 and STOLAS's stop time (kb), the card entries (CARDS.md, not queued).
+
+## Entry 14 (2026-12-02 17:47 UTC, lead of E, batch 66): box R retest on the table-repair build; prediction before the run
+
+Decision 0075 items 5 and 7, decision 0076 item 1, and the batch-66 task: is the box-R paired deviation at the lowest
+shell (|n|^2 = 1: 3.485e-2 at cfl 0.05, 2.571e-2 at cfl 0.025, ratio 1.36; reading A, E-20261202-114333-6e20365) caused
+by the rounding of the table's Hermite derivative? Run: R32b_w02_c05 unchanged (same deck, table, seed, mode file) on
+`scratch/core/exe/core_defects/athena_cpu` (scouting; branch core/defects, table derivative in node differences),
+list `inputs/one_R32b_w02_c05_def.list`, one core, about 26 min (1530 s on the release). Read with f4_read.py.
+Single variable: the executable (the deck is not changed to V - V0; the repaired build makes that unnecessary).
+- Prediction [JUDGEMENT]: the deviation at |n|^2 = 1 stays at 3.485e-2 within 1e-3 absolute (the repair moves the
+  background momentum of this deck by 4.8e-12 of max|Pi_b|, core's READY of core_defects item 1, exactly 0 before the
+  kink at t = 2.5): table rounding is NOT its cause.
+- Refuted (table rounding the cause) if it falls by much more than the cfl factor 1.36, written here as below
+  1.75e-2 (a factor 2). Between 1.75e-2 and 3.385e-2: a partial effect, reported as such without a cause.
