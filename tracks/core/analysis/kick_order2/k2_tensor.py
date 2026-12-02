@@ -72,6 +72,10 @@ def main():
     ap.add_argument("--predict-only", action="store_true",
                     help="no dumps are read: the times of --times, rms of the prediction")
     ap.add_argument("--times", default="")
+    ap.add_argument("--nmax2", type=int, default=DECK["nmax2"])
+    ap.add_argument("--no-kicks", action="store_true",
+                    help="the run has noise_kick_tensor = false: the main prediction has no"
+                         " kick source")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     fs.use_style()
@@ -89,15 +93,16 @@ def main():
         t_out = [d["time"] for d in dumps]
     t_nodes, _ = nodes(t_out, args.dt)
     tf = k2.TensorField(v, dv, DECK["phi0"], DECK["pi0"], MODES, DECK["seed"],
-                        DECK["nroot"], DECK["length"], DECK["nmax2"], t_nodes,
+                        DECK["nroot"], DECK["length"], args.nmax2, t_nodes,
                         sigma=DECK["sigma"], sharpness=DECK["sharpness"], scale=args.scale,
                         nghost=DECK["nghost"])
     res = dict(deck=DECK, kappa1=args.kappa1, kappa2=args.kappa2, scale=args.scale,
-               dt=args.dt, rundir=args.rundir, n_nodes=int(len(t_nodes)))
+               dt=args.dt, rundir=args.rundir, n_nodes=int(len(t_nodes)),
+               nmax2=args.nmax2, no_kicks=bool(args.no_kicks))
 
     # ---- prediction with the full system, and the controls
-    variants = {"full": dict()}
-    if not args.no_controls and not args.predict_only:
+    variants = {"full": dict(kicks=not args.no_kicks)}
+    if not args.no_controls and not args.predict_only and not args.no_kicks:
         variants.update({"no_kicks": dict(kicks=False), "no_coupling": dict(couple=False),
                          "no_slice": dict(slice_part=False)})
     pred = {name: k2.predict_momentum(tf, t_out, kappa1=args.kappa1, kappa2=args.kappa2, **kw)
@@ -118,8 +123,8 @@ def main():
         with open(os.path.join(args.out, f"k2_{args.tag}.json"), "w") as fp:
             json.dump(res, fp, indent=1)
         for r in rows:
-            print("t = %7.4f  rms M (pred) = %.4e  rms Theta = %.3e" % (
-                r["time"], r["rms_full"], r["rms_Theta_full"]))
+            print("t = %7.4f  rms M (pred) = %.4e  rms H = %.3e  rms Theta = %.3e" % (
+                r["time"], r["rms_full"], r["rms_H_full"], r["rms_Theta_full"]))
         return
 
     # ---- P1: the slice, discrete and continuum form of Q; the clone of the diagnostic
