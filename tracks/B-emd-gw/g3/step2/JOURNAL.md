@@ -346,3 +346,14 @@ to the orchestrator]. Disk: snapshots every 1/16, about 50 + 34 GB. Expectations
   no epoch has |Delta R| > e and X(a) = e) or if e_pm(25) < 0.006.
 It is read by the session after it ends: `nrpic-run finish`, then `newton_wave.py` on the two
 64^3 members (a `--members` switch to add), then `budget.py` with that term.
+
+## 2026-12-02 19:07 PST: prediction for the budget with M8 beside it (budget_m8.py), before its run
+
+M8 gives the 128 -> 256 mesh change of the 0.014 member at 8 ppc, the term A12 R3 had only as the
+64 -> 128 change. `budget_m8.py` adds mesh014_256 = (1 + R_GR)|1/m(2a) - 1| (m = h_B(M8)/h_B(q0107) at
+2a = 32, 50, 64, 98, 132) beside e, not into its definition. Prediction [JUDGEMENT; the m values are not
+read yet]: mesh014_256 <= 0.01 at a = 16, 25, 32 (GM2 at one per cell gave 256/128 within 1.1 per cent
+of one to a = 64) and <= 0.03 at a = 49, 66 (G3-2's band); smaller than the 64/128 0.014 half (0.0004,
+0.014, 0.033, 0.0008, 0.038) at a = 25, 32 and 66, as a converging mesh error would be. |Delta R| stays
+above e_m8 at a = 32 (needs a term >= 0.024). Refuted if the 256 term exceeds the 64/128 half at two
+or more of a = 25, 32, 66 (then the mesh error does not fall with the cell) or if e_m8 covers a = 32.

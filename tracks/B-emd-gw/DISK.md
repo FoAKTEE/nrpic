@@ -83,3 +83,39 @@ to t = 21.916 that is about 57 GiB more, about **860 GiB (0.92 TB) at its end**,
 item 2 allowed (0.91 TB). At its end a thinning to 00000, the last file and the files a G3
 reading names would free about 0.48 TiB of its 0.50 TiB of restart files [arithmetic]; nothing of
 M8 is touched while it runs, and nothing is deleted by this owner.
+
+## Update of batch 72 (2026-12-02 19:02 PST): M8 ended; its directory by kind (registered reading B-20261203-030228-63008f6)
+
+Reader `stage/review_wave3/b72/m8_disk.py` (file sizes by `os.lstat` under `ionice -c3 nice -n 19`;
+`m8_disk.json`, `m8_disk.tsv`, `m8_disk.png` in that run's directory, the figure looked at). M8 (q0127,
+B-20261201-143118-79d4c7a) ended at t = 21.916 (a = 143) at 17:41 PST; nothing is written to it any more.
+
+| kind | files | GiB |
+|---|---:|---:|
+| restart files `rst/pop.NNNNN.rst` + `.rst.prt` (39 numbers, 14.3 GiB each, every 1.0 in t and at each segment end) | 78 | 557.6 |
+| particle snapshots `pop.part.NNNNN.bin` (t = 0..21, 2^27 particles) | 22 | 198.0 |
+| Z4c dumps `bin/pop.z4cd.NNNNN.bin` (t = 0..21 and the 17 segment ends) | 39 | 107.3 |
+| chain records and logs `chain/` | 64 | 0.2 |
+| `pop.field.00000.bin`, histories `pop.*.hst`, run records | 5 | 0.1 |
+| **total** | 208 | **863.2 GiB (0.93 TB)** |
+
+That is 3 GiB above the 860 GiB of batch 71's projection and within what decision 0072 item 2 allowed.
+Every G3 reading of M8 (K1-K3, G3-2, G3-5; read_m8.py, analyze_gr.py) uses the Z4c dumps, the
+particle snapshots and the histories, never a restart file [VERIFIED: grep of tracks/B-emd-gw/ for
+lines with the run id and a restart name finds none; the reader names 00000 as first and 00038 as
+last]. The chain itself continued from 00002, 00004, 00007, 00009, 00011, 00014, 00016, 00019, 00021,
+00023, 00026, 00028, 00030, 00033, 00035, 00037 (chain/events.log); those were uses of the chain, now
+ended, not readings.
+
+**Restart files of M8 that no reading names (for the user's decision; nothing is deleted by this
+owner):** `pop.00001` to `pop.00037`, each as `.rst` and `.rst.prt`, 74 files, **529.0 GiB**, under
+`/data/haiyangw/nrpic/scratch/B-emd-gw/B-20261201-143118-79d4c7a/rst/`; the literal list of 74 paths is
+`unnamed_paths` in `/data/haiyangw/nrpic/scratch/B-emd-gw/B-20261203-030228-63008f6/m8_disk.json`.
+Kept by a thinning: `pop.00000` (the start) and `pop.00038` (t = 21.916, the end, from which the
+member could be continued). With these, the intermediate restart files of ended chains of this owner
+come to about 964 GiB (435 GiB of batch 71 plus M8's 529 GiB).
+
+New this batch: the Newtonian PM leg B-20261203-030147-148a354 (processors, running; two members,
+snapshots every 1/16 and restart files every 0.25 in t at 64^3: about 85 GB of snapshots and about
+30 GB of restart files at its end [estimate from the seed-1 pair, 50 GB per member to t = 21.9]).
+Its first start B-20261203-030017-e031838 (stopped after one minute, 0.63 GB) is superseded by it.
