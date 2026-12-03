@@ -5060,3 +5060,11 @@ processor builds made from it in this session (`.work/build_cpu_omp_v13rc`, 330 
   (`defects/t_twin.py`: the difference form exact on flat nodes under contraction, the old form not) all hold;
   the second draw's statistics (`noise_draws/draw_stats.py`: <|A|^2> = <|B|^2> = 1, <A conj B> = 0 within the
   sample's error, var Re(A conj B) = 1/2) hold. Refuted by any failed check.
+
+### Prediction Z (19:33 PST), before reading CT5c in numbers
+
+CT5c's script prints the second draw's statistics without a verdict. Reading: `analysis/release_v13/draw_z.py` turns
+each of the 16 rows x 8 numbers (<|A|^2>, <|B|^2>, Re and Im of <A conj B> and of <A B>, var Re(A conj B),
+P(|x| > 2)) into z against its sampling error at 200000 seeds (1/sqrt(N); sqrt(1/(2N)); sqrt(5/(4N));
+sqrt(p(1-p)/N)). Expect: chi^2 per number between 0.7 and 1.4 (128 numbers, correlated within a row), largest
+|z| below 3.5, and no row with |z| > 3. Refuted by any of these outside.
