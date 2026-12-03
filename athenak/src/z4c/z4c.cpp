@@ -249,6 +249,7 @@ Z4c::Z4c(MeshBlockPack *ppack, ParameterInput *pin) :
   if (pin->DoesParameterExist("z4c", "waveform_at_new_time")) {
     waveform_at_new_time = pin->GetBoolean("z4c", "waveform_at_new_time");
   }
+  AdmMassInit(pin);   // <z4c> adm_mass_nrad: ADM mass on spheres (z4c_adm_mass.cpp)
   // CCE
   cce_dump_dt = pin->GetOrAddReal("cce", "cce_dt", 1);
   int ncce = pin->GetOrAddInteger("cce", "num_radii", 0);

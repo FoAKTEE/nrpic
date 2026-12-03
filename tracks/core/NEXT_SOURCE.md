@@ -18,9 +18,90 @@ core-v0.10 (branch `core/deposit-restart`, source 87da91ef, merged into `core/nr
 left open is item 2b. New item 0 (Track C's review, decision 0056 item 4) goes first: a gate
 review waits for it.
 
+## ONE ORDER after batch 72 (2026-12-02 evening, core lead): read this first
+
+Supersedes the orders of batches 64 and 60 below (kept for their detail). State: release core-v0.13 is
+HELD FOR RULING (`RELEASE-v0.13.md`: every card check of the five source branches failed a clause as
+written); core/nrpic holds the source of core-v0.12 plus the Python of tt2-ensemble. Base of the next
+source branches: the tree the ruling releases; until then branch from `core/noise-draws` (9dfa9eadd, the
+tested candidate) and say so, so that a later merge does not reorder. Every item keeps the bytes of the
+release then current with its option absent (`analysis/release/regress_v04.py`, 75 items) unless it
+says otherwise, goes onto its own branch with a READY and a new directory under `scratch/core/exe/`, and
+writes its card clauses against two processor rounding realisations for every quantity rounding moves
+(decisions 0067, 0068; the lesson of batch 72: three of the five failed clauses had a bound below the
+processor's own spread or no yardstick at all).
+
+| # | Item | Owner that waits | Place / design | Test that decides | Size |
+|---|---|---|---|---|---|
+| 1 | The conservative source filter at faces between refinement levels, with the design of the defects slot (`JOURNAL-defects.md` entry 5, item D, on `core/defects`); an option off when absent (decision 0075 item 6) | Track A (filtered integral at level faces), Track C (energy budget of S9 waits for it, decision 0082 item 1(c)) | `particles/nrpic.cpp` `NrpicFilterPass` (ghosts by restriction/prolongation), a face correction like `nrpic_levelface.cpp` | FF of batch 64: two static levels 1.4e-4 to 6.5e-4 of the integral against 1.1e-14 on one level (run core-20261202-141944-8243fba) must fall to 1e-13 with the option; 75/75 without | one Fable session, 1.5 h |
+| 2 | The vacuum slice of the F6 form with the constraints satisfied: Track E's request of 17:45Z (post 20261202T174502Z, item 1): the slice of the F6 decks (tensor vacuum at 3/4 k_Nyq, large amplitude) leaves the sub-horizon tensor and scalar energy out of the background constraint (F6A1000: rho_gw/rho_b = 0.23, <\|H\|/[H]> = 0.19 at t = 0 rising to 0.36; run E-20261202-173412-f536a79); an option, off when absent, that adds it; also the F6 form as the code initialises it is not the isotropic vacuum (`JOURNAL-tt2-ensemble.md` line 462, entries 7 to 9) | Track E (the inflation-era tensor comparison, decision 0076 item 4) | `pgen` of `id = stochastic` (the F6 branch) and its Python twin | the three axes of shell 1 equal within sampling at t = 1 (today they differ by more than 5 per cent, entry 7); H and M of the slice at the rounding floor | one Fable session, 1 to 1.5 h |
+| 3 | The guard test of the scalar field's own evolved variables (a NaN test field in flat space runs on with status 0 today; `core_defects/READY`) | every scalar-field track (E) | `<z4c_guard>` reduction over the scalar field's variables beside the Z4c ones | a NaN planted in phi stops in that cycle with status 3 and a reason; 75/75 and the scalar decks' bytes unchanged | 30 to 45 min |
+| 4 | The leak term inside `sf_tt2`: the stencil leak of the second-order conformal factor, the cause of the 2e-3 floor on the higher shells (decision 0075 item 3; 0076 item 1) | Track E (second-order TT statements on 16 < \|n\|^2 <= 64) | `python/nrpic/sf_tt2.py` (Python only) | the floor of Track E's check (`tt2/check/CHECK.md`) falls below 1e-4 on those shells; 30/30 of `t_unit.py` | one Fable session, 1 h |
+| 5 | The second-order scalar sector per pair (needed by item 4 for the ensemble mean, and by the mean of the leak; `JOURNAL-tt2-ensemble.md` entry 9, open item 1) | Track E | `python/nrpic/sf_tt2_mean.py` | the pair responses reproduce the per-realisation second-order scalars to 1e-12 (as the tensor ones do to 2e-15) | one Fable session, 1.5 h |
+| 6 | Two draws at noise level 2 (stopped today; decision 0080 item 2(b)) | Track E (level-2 runs in the isotropic ensemble) | `scalar_field_draws.cpp` with the level-2 shells and the `.rmodes` record | the box mean of the momentum density of zero mean at level 2 (eight seeds), the power per shell unchanged; bytes with `pair` | one Fable session, 1.5 h |
+| 7 | The second homogeneous residual of the momentum constraint that Track E found from t = 5.25 on in BOTH ensembles (box mean of M equal in x, y, z, about -3e-17 at 5.25, 12 to 15 s.e. from zero, 1e-3 of rms\|M\|; Track E's post 20261202T225444Z item 2; no cause named) | Track E (statements on the box-mean constraint) | first a reading, no source: the box means of the discrete derivative terms of M on the dumps of E's runs (E-20261202-220215-015ea59) against the record | the residual reproduced from the dumps term by term, or shown to be the box mean of one stencil term (then a source item), or a rounding floor (then a sentence) | lead session, 45 min, processors |
+| 8 | ENTERED in batch 73 at the release of core-v0.13 (queue entry q0173; deck and list `analysis/release_v13/os_mass.*`, spheres r = 25, 50, 100 as r = 200 is outside the mesh; prediction OS-M in the journal): read it when it ends. Original text: The Oppenheimer-Snyder run with the mass record (decision 0073 item 3): to be entered as ONE card job now that q0163 is judged, IF it holds. q0163 failed K1 as written, so the entry waits for the ruling on core/tracks-acf; then: deck `problems/ball/` OS with `<z4c> adm_mass_*` (r = 50, 100, 200, every 1 M), prediction first (M_adm(200)/(1 + 1/400)^3 - 1 within 1e-3 outside the passage of the gauge front), priority 2, 0.2 card-hours | Track C (scope item S9) | card build of the released tree | as written | 0.2 card-hours, lead session |
+| 9 | Then the batch-64 order below from its row 8 on (the Nyquist wave of `sf_tensor.wave_vector`), then the batch-60 order from its row 6 on | | | | |
+
+## ONE ORDER after batch 64 (2026-12-02, core lead): read this first
+
+Supersedes the order of batch 60 below (kept for its detail). Release core-v0.12 is the newest on main;
+candidates: `core/kick-order2b` (core-v0.13, waits for q0156) and `core/tracks-acf` (waits for q0163). Every
+source item keeps the bytes of the release with its option absent (`analysis/release/regress_v04.py`, 75
+items) unless it says otherwise, and goes onto its own branch with a READY and a new directory under
+`scratch/core/exe/`. Run ids of this batch are in `JOURNAL.md`, batch-64 entries.
+
+| # | Item | Owner that waits | Place | Test that decides | Size |
+|---|---|---|---|---|---|
+| 1 | Corrections asked by the tracks-acf session to items 0 and 14 below (text only; done in this file, batch 64): item 0's T1 was wrong (the surface integral of a puncture at finite r is M(1 + M/2r)^3, so the record holds M_adm, the conformal-factor integral M_psi and the rest mass outside); item 14's design claim "continuous across lattice faces" holds for the cubic cloud only (linear cloud: sheets of +47 per cent, run core-20261202-112116-314c2c7) | nobody (records) | `core/tracks-acf` interface texts | none | done |
+| 2 | Refuse `<particles> deposit_cap_spread = shape` with the linear cloud (decision 0073 item 2(a)): stop with a message instead of the note | Track A (uses pcs meanwhile); the release of `core/tracks-acf` | `core/tracks-acf`, the read of `deposit_cap_spread` in `particles/nrpic.cpp` | cic + shape stops at start-up with exit status 1 and one line naming pcs/tsc; pcs + shape runs as today (bytes of the branch's tests); 75/75 with the option absent; card check q0163 stands (its decks use pcs; else re-enter) | 30 min, before the release of the branch |
+| 3 | THE FLAT-POTENTIAL DEFECT (new, batch 64; item 16 below): the table's derivative loses all digits where V is large and flat; the kicks then blow up; the blow-up ends in a segmentation fault | Track E (F8 flat start blocked; F4 box R and F11 decks touched at the rounding level, item 16) | `scalar_field/scalar_field.hpp` `SfPotentialEval` (table branch); `scalar_field_noise.cpp` eps2 | item 16 | one Fable session, 1 h; a release of its own (it changes the bytes of every table run) |
+| 4 | Further members of the kick family (decision 0074 item 2(a): the Hamiltonian part into Pi, a local time shift; which member the separate-universe system selects) | Track E (the bracket of 0069 on second-order statistics) | branch `core/kick-family` (slot 5, in work now) | as its session states; the paired set of 0074 item 2(b) after q0156 | IN PROGRESS |
+| 5 | The ensemble-mean second-order tensor spectrum mapped to the gauge of a published inflation-era lattice calculation (decision 0074 item 4(d)) | Track E (a number a published calculation can be compared with) | analysis reference in `python/nrpic/sf_tt2.py` (no AthenaK change); NOT before the second agent's check of the reference (0074 item 4(a)) | the mapped spectrum of the sign pairs of 0074 item 4(c) against the published one at equal field width (0074 item 8) | one Fable session (derivation), then an analysis run |
+| 6 | Oppenheimer-Snyder collapse with the mass record (decision 0073 item 3): card entry after q0163 is judged; spheres r = 50, 100, 200 every 1 M; report M_adm(r)/(1 + M/2r)^3 - 1 and M_psi(r) - 1 through the collapse (Track C's message of 12:49Z, item b) | Track C (scope item S9 needs the record checked against a known mass, 0074 item 9) | deck `problems/ball/` OS of the release regression with `<z4c> adm_mass_*`; card build of `core/tracks-acf` | prediction written before entry: M_adm(200)/(1+1/400)^3 - 1 within 1e-3 outside the passage of the gauge front, and the width of that passage | 0.2 card-hours; lead session |
+| 7 | The source filter is not conservative at level faces (new, batch 64; item 17 below; Track A's question) | Track A (filtered integral moves with the spread); every refined run with `nfilter > 0` | `particles/nrpic.cpp` `NrpicFilterPass` (ghosts by restriction/prolongation) | FF of batch 64 as the test: two static levels 1.4e-4 to 6.5e-4 against 1.1e-14 on one level (run core-20261202-141944-8243fba) must fall to 1e-13 | one Fable session, 1.5 h (a face correction like `nrpic_levelface.cpp`); or a sentence in the interface text if the group prefers to keep the filter |
+| 8 | `nrpic.sf_tensor.wave_vector` returns 1.2e-16 instead of 0 for the Nyquist wave (sin(pi) in floating point; found by the tt-second-order session) | Track E readers (a projector divides by |qh|^2) | `python/nrpic/sf_tensor.py` | the Nyquist component set to 0 exactly; `t_unit.py` of tt_second_order (30 checks, run core-20261202-141530-f0cdc55) and the sf_tensor tests unchanged | minutes, Python only |
+| 9 | Then the batch-60 order below from its row 6 on (guard relative to the last radius; finder on rough slices: deck setting; MPI level faces; MPI conservation record; `.tmodes` window; the not-for-two-hours list). Its rows 3 and 4 (mass record, finder warning) are on `core/tracks-acf` and leave with its release | | | | |
+
+## ONE ORDER after release core-v0.12 (batch 60, 2026-12-02, core lead): read this first
+
+Release core-v0.12 is on main (decision 0070). Items 10 (several scalar fields) and 12 (the lean
+dump `dump_vars`) below are DONE in it; items 1 and 2 were done in core-v0.10. What remains,
+in one order: what a gate or a ruling waits for first, then small default-off items before large
+ones, defects of options on several ranks last because no owner runs them now. Every item keeps
+the bytes of the release with its option absent (`analysis/release/regress_v04.py`, 75 items,
+against `.work/build_cpu_v12`) and goes onto its own branch from `core/nrpic` with a READY and a
+new directory under `scratch/core/exe/`. Line numbers were read at the source of core-v0.12
+(1bf92df8) unless the detailed entry below says otherwise [VERIFIED by reading].
+
+| # | Item (detail below) | Owner that waits | Place in the source | Test that decides | Size |
+|---|---|---|---|---|---|
+| 1 | The option of the consistent kick, `<scalar_field> noise_kick_consistent` (decision 0069 item 2) | Track E (paired set on and off, 0069 item 2(c)); the release after core-v0.12 (0069 item 2(f)) | `scalar_field/scalar_field_kick2.cpp` with three one-line hooks (branch `core/kick-order2`; `tracks/core/interfaces/kick_second_order.md` section 8) | the second agent's check (Track E's package `kick2/check`), its own card check with two processor rounding realisations, byte regression 75/75 | IN PROGRESS in slot 7 (branch `core/kick-order2b`): no Fable session; the lead merges after the check |
+| 2 | The second-order transverse-traceless field as a reference in the code's variables (decision 0071 item 3; 0065 item 3 (b)-(d)) | Track E (G3 statements at second order) | analysis reference in `python/nrpic/` first (no AthenaK change named yet) | the separation from the first-order leakage on U32TO-type members | IN PROGRESS in slot 8 (branch `core/tt-second-order`) |
+| 3 | Surface integral of the total (ADM) mass in a history file (item 0 below) | Track C (G3 scope review S9; decision 0056 item 4; its mass in shells is computed offline today) | new `z4c/z4c_adm_mass.cpp`; spheres as `z4c/z4c.cpp` builds `spherical_grids`; one task-list call at the waveform cadence; a separate output file | T1 puncture M(r) = M at r = 10, 20, 40 on two meshes at the stencil's order; T2 C's b = 0.1 table at t = 0 against the initial-data ADM mass; T3 OS collapse M(20) within 1e-3 of 1 after the gauge pulse; T4 bytes 75/75 | one Fable session, about 1.5 h; a card run of T1 and T3, about 0.2 card-hours |
+| 4 | Start-up warning when a finder runs on the default angular grid (item 9 below; decision 0059 item 1) | every track with a horizon finder (A, C, D, F); orch's rule of 0059 | `z4c/fastflow.cpp` constructor `FastFlow::FastFlow` (the reads of `ntheta` and `lmax`, lines 58-61) | W1 one warning line with the defaults, none with both keys set, one with one key set; W2 bytes 75/75 (log keys only); W3 a run continued with `-r` warns again | small: 30 min of the same Fable session as item 3 |
+| 5 | A continuous spread of capped clouds onto finer leaf cells (item 14 below; revised in batch 60) | Track A (root-face steps of 1.1 and 2.0 per cent in every capped deposit of its periodic members) | `particles/nrpic.cpp`, `NrpicDepositSources`, the spread of a lattice cell onto its leaf cells (lines 1054-1072 at core-v0.11; the same in core-v0.12) | `analysis/b52/deposit_step.py` on A's deck and P0 data: unfiltered jumps at +-0.3125 and +-0.625 below 1/10 of D1's; lattice-cell sums of E sqrt(gamma) dV equal to today's to 1e-12; a uniform lattice uniform to 1e-12; bytes 75/75 with the option absent | one Fable session, 1.5 to 2 h; no extra card cost per run (below) |
+| 6 | Guard relative to the last accepted radius (item 5 below) | Track D (ES-FL deck); any run with `ah_exc_max_growth` | `particles/` excision guard where `ah_exc_max_growth` compares with the search's start radius | D's ES-FL deck and a processor case with a horizon grown in steps | small, 45 min |
+| 7 | Finder on rough slices (item 15 below): FIRST the deck setting `ntheta` above `lmax + 1`, a smoothing only if that does not converge | Track C (collapsed-cluster slices) | none for the deck setting; a smoothing would sit in `z4c/fastflow.cpp` before the flow | FQ of batch 60 HELD (runs core-20261202-100149-059158f, -101143-16ad482): the round-sphere integrals depend on `ntheta` only (lmax 16 = lmax 32 at ntheta 33, exactly); ntheta 65 moves the zero-expansion area mass 1.0005 -> 1.0070 (order about 1.85 in ntheta): oversample, do not smooth | none (deck setting); a smoothing only if a slice with a known horizon shows the oversampled quadrature does not converge |
+| 8 | Level faces between MPI ranks (item 3 below) | nobody runs a refined deposit with `deposit_comp_c > 0` or `deposit_fine_shape` on several ranks now [JUDGEMENT from the queue and the tracks' decks]; Track F's two-card members would | `particles/nrpic_levelface.cpp` (the correction acts only when both blocks of a level face are on one rank) | `analysis/faces_finder/comp_cons.py` on 1, 2, 4 ranks of the MPI build: E integral against the particle sum to 1e-13 on each | one Fable session, about 2 h (the exchange of the face shares between ranks) |
+| 9 | The conservation record on several ranks (item 4 below) | the same: chains on several ranks; none runs now | the `NRPCNS01` block of `<rst>.prt` (written and read on rank 0 only; core-v0.8) | `restart_test.py` with the MPI build on 2 ranks: every `cons.hst` record of the uninterrupted run present | small, 45 min, with item 8 |
+| 10 | Window of the `.tmodes` record (item 13 below) | Track E (a reader's precision only) | `scalar_field_noise_tensor.cpp`, (1 + tanh x)/2 to 1/(1 + e^(-2x)) | bytes of the record change: only with the next scalar-field item, stated in its changelog | minutes |
+| 11 | Not for a two-hour session: the lapse inside a collapsed region (item 6), core/oblate into a release (item 7, lead work), the cost of the compensated deposit on a card (item 8, a timing run), the stochastic integrator of proper order (item 11, only on Track E's trigger), W18, W25, W22, W1 (item 9 of the old list) | D and A (lapse); core's G2 row 3 (oblate) | as written below | as written below | larger than two hours or not source |
+
+Not source items, recorded here so that nobody looks for them: the C2 member h7 of core's G2
+asks for 1632 MeshBlocks because of the 2:1 rule of `MeshBlockTree::Refine` (batch 60,
+`analysis/c2_os/blocks_model2.py`); its h8 would ask for about 3816, more than one 80 GB card
+holds; that is a deck question, not a defect.
+
 ## For the Fable session, in this order
 
 0. **ADM mass on coordinate spheres in a history file** (Track C's G3 scope review S9,
+   CORRECTION (batch 64, from the tracks-acf session, outbox 20261202T121729Z): test T1 below was
+   wrong as written: the surface integral of a puncture at finite radius is M (1 + M/2r)^3, not M.
+   The record as built on `core/tracks-acf` therefore holds M_adm(r), the conformal-factor integral
+   M_psi(r) (equal to M outside the matter of a conformally flat slice; Track C's table cluster reads
+   0.99999999 at r = 25 to 200) and the rest mass outside each sphere. T3 (OS collapse) was not run:
+   it is row 6 of the batch-64 order (decision 0073 item 3). DONE on the branch, not released.
    `track/C-sidm:tracks/C-sidm/g3/scope_review/SCOPE_REVIEW.md` lines 190-195; decision 0056
    item 4; earlier W6 of `interfaces/REQUESTS_WAVE3.md`, deferred). The question behind it:
    C's collapsing member G3A-60 has a horizon of area mass 0.886 of the total while 99.8 per
@@ -312,6 +393,16 @@ to tracks with core-v0.11.
 ## Added in batch 52 (2026-12-01, core lead): Track A's root-face steps of capped clouds
 
 14. **A continuous spread of capped clouds onto finer leaf cells** (Track A, outbox
+    CORRECTION (batch 64, from the tracks-acf session and decision 0073 item 2): "continuous across
+    lattice faces" holds for the cubic cloud only. The spread is one degree below the assignment
+    function; with the linear cloud it makes sheets of +47 per cent at the faces on Track A's data,
+    worse than the release; with the cubic cloud the steps fall from 2.5 and 4.8 to 0.15 and 0.46 per
+    cent (run core-20261202-112116-314c2c7). DONE on `core/tracks-acf` as `deposit_cap_spread =
+    shape`; the linear cloud with it is to be REFUSED (row 2 of the batch-64 order) before release.
+    Batch 64: the filtered integral of a run with it moves by 9.4e-6 against `uniform` (Track A):
+    the unfiltered integral agrees to 2.9e-12, so it is the source filter (not conservative at level
+    faces, FF of batch 64, item 17; the metric weight inside the filter stencil is not excluded on A's
+    slice), not the deposit.
     b49-deposit-steps-at-root-faces and its follow-up; batch 52 runs
     core-20261201-211734-fc546cb, -212149-463cdb6, and DS6). Where the leaf is finer than the
     level cap, `NrpicDepositSources` (nrpic.cpp 1054-1072) gives every leaf cell of a lattice
@@ -333,6 +424,25 @@ to tracks with core-v0.11.
     lattice stays uniform to 1e-12, and the bytes of the release with the option absent.
     Until then a track lowers the cap's spacing by more particles per cell or a smaller
     `deposit_ppc` (DS6), or reads profiles only at scales above the cap's spacing.
+    Revised in batch 60 (core lead) [JUDGEMENT on the design; the identities are standard
+    B-spline algebra, BACKGROUND]: the integrand above should be the cloud's SHAPE, not its
+    assignment function. With nb cells per direction the assignment function of the cap's
+    spacing h is W = S * Pi_h, the cloud shape S being the B-spline of degree nb - 2 (CIC: a
+    top hat of width h; TSC: a triangle of half-width h; PCS: the quadratic of width 3h), and
+    today's lattice weight is W(x_i - x_p) = (1/h) int_{cell i} S(x - x_p) dx per direction. So
+    the leaf weight w_leaf = (1/h^3) int_{leaf} S(x - x_p) d^3x sums over the leaf cells of a
+    lattice cell to exactly today's lattice weight (no correction pass needed), the deposit is
+    the leaf-cell average of rho * S, which has no step at lattice faces for a smooth rho, and
+    the same integral serves a cell of any level (a cloud reaching a coarser or finer block
+    across a level face needs no separate share rule). Cost per particle: with r = h/h_leaf leaf
+    cells per lattice cell the cloud touches ((nb - 1) r + 1)^3 leaf cells against nb^3 r^3
+    now: for A's deck (CIC capped at the root level, r = 16) 4913 atomic adds against 32768, for
+    TSC 35937 against 110592, plus 3 ((nb - 1) r + 1) one-dimensional integrals; so a run's
+    deposit would cost less, not more, and no extra card time is needed beyond the card check
+    of the option (about 0.1 card-hours). What it costs Track A: rerunning the members whose
+    statements rest on capped profiles at scales near the cap's spacing (A's list), on the
+    release that carries the option. Option, off when absent: `<particles> deposit_cap_spread
+    = shape` (name to be fixed by the session).
 
 ## Added in batch 58 (2026-12-02, core lead): Track C's question on the finder's expansion on rough slices
 
@@ -349,3 +459,63 @@ to tracks with core-v0.11.
     horizon (a static cluster around a black hole of known mass) as the reference that decides
     whether smoothing converges or only hides the roughness. Bytes of the release with the
     option absent. Not started.
+    Batch 60: the lmax dependence C saw is the quadrature (`ntheta`, set to lmax + 1 in C's
+    runs): at fixed ntheta 33 lmax 16 and 32 give identical round-sphere rows; ntheta 65 moves
+    the zero-expansion area mass from 1.0005 to 1.0070 on C's mesh-A slice (FQ, runs
+    core-20261202-100149-059158f and -101143-16ad482). Remedy first: oversampled quadrature in
+    the deck; this item stays parked.
+
+16. **The flat-potential defect of the table potential** (new, batch 64; Track E's F8 helper, runs
+    E-20261202-092234-1e045ef, -093733-d890ced; core runs in `JOURNAL.md` batch 64, FD-0 to FD-9).
+    - Cause [VERIFIED by runs that could have failed]: `SfPotentialEval` (`scalar_field/scalar_field.hpp`
+      lines 100-110 at core-v0.12) forms dV/dphi as ((6t^2-6t) f0 + ... + (6t-6t^2) f1 + ...)/h from the node
+      VALUES f0, f1 ~ V0 = 0.119. GCC (C++ default `-ffp-contract=fast`, `-march=icelake-server`) fuses it into
+      multiply-adds, so equal node values no longer cancel: dV/dphi = (rounding of a f0)/h, a few 1e-9 at
+      h = 4.49e-10, a new value of either sign at every stage. Built with `-ffp-contract=off` the same source
+      gives a step residual of 1.5e-22 instead of 1.1e-10 (runs core-20261202-141821-e29ec70 against
+      -141626-43940a3); the same with the table stored as V - V0 and `v_offset = V0` (-142003-a111710). Every
+      release since the scalar field has it (v07, v10, v11, v12 identical, -141628-d94cfb0). In a table that
+      is not flat the same cancellation loses digits even without contraction (a f0 - a f1 rounds twice):
+      the error of dV/dphi is of order eps V0 / h whatever V' is; and a table file written as V (not V - V0)
+      carries node values rounded to 17 digits, a jitter eps V0 that the derivative turns into the same
+      eps V0 / h.
+    - Why it ends in a segmentation fault [VERIFIED, gdb on the release build, run -141626-43940a3 case K0]:
+      with the kicks on, the lockstep's eps2 = 6 + 2 V'/(H Pi_b) - 2 eps1 takes this rounding over a Pi_b of
+      1e-10; the mode functions' friction (3 - eps2) H and the sources blow up, the host vector of the
+      lockstep becomes NaN, and the next `NoiseBackground` calls `SfPotentialEval` with phi_b = NaN: both
+      range tests are false for NaN, `static_cast<int>(NaN)` is INT_MIN, `tab(0,n)` faults (line 109). The
+      guard tests Z4c fields and deposited sources after a cycle and never sees the lockstep vector.
+    - Change: (a) evaluate the Hermite polynomial in DIFFERENCES: df = f1 - f0 (exact by Sterbenz for
+      neighbouring nodes), dv = 6t(1-t) df/h + (3t^2-4t+1) D0 + (3t^2-2t) D1 with D the tabulated slopes (no
+      h D/h round trip), v = f0 + t^2(3-2t) df + h t(1-t)((1-t) D0 - t D1); a flat table then gives dv = 0
+      exactly with or without contraction, and a sloped one an error of order eps |dv|; (b) at load,
+      subtract the first node value from every node and add it to `offset` (arithmetic only; the file's own
+      decimal jitter stays: the interface text tells deck writers to tabulate V - V0 with `v_offset`); (c) a
+      NaN phi in the table branch returns NaN without indexing; (d) `NoiseStage` tests the lockstep vector
+      after every stage and stops with a message and status 3 (the guard's status) when it is not finite.
+      Not in this item: kicks regular as Pi_b -> 0 (Track E's request 1(b), delta phi from u/a): a design
+      change of the sources; with (a) a flat well's Pi_b decays as e^{-3t} and never crosses zero (FD-7).
+    - Deciding tests: T1 E's Z0 deck (`analysis/flat_defect/run_flat.sh` case Z0) on the new release build
+      (contraction left on): rms step residual below 1e-20; T2 case K0 finite to t = 1; T3 a deck whose
+      lockstep is driven to NaN (noise_mode_scale 1e12) stops with status 3 and a message, no fault;
+      T4 Track E's F4 box R and F11 decks: lockstep against E's route-3 reference no worse than before
+      (7.8e-8 at cfl 0.025); T5 regression 75/75 (the items hold no table potential [TO VERIFY by grep of
+      `regress_v04.py`]; if one does, its bytes change and the changelog says so). Every table run changes
+      bytes: a release of its own, changelog "changes without an option: runs with potential = table".
+    - Size: one Fable session, 1 h. Owner that waits: Track E (F8 flat start; F4 box R reading, item 4 of
+      its batch-59 message: the k-independent velocity error near the kink is a candidate of this defect,
+      not tested).
+
+17. **The source filter is not conservative at level faces** (new, batch 64; Track A's message of 12:37Z).
+    `NrpicFilterPass` fills ghosts by restriction and prolongation; a fine cell next to a level face and the
+    coarse cell beside it exchange unequal amounts. FF (run core-20261202-141944-8243fba, flat space, the
+    `deposit_smr` deck with nfilter 2 + compensation, periodic): |int E_filt / int E - 1| = 1.1e-14 on one
+    level, 1.4e-4 to 6.5e-4 with two static levels. Track A's 9.4e-6 between the two spreads (unfiltered
+    integrals equal to 2.9e-12) is this filter acting on different profiles near its faces; the metric
+    weight inside the stencil (the filter acts on E, which carries 1/sqrt(gamma)) is a second route not
+    excluded on A's slice. Change: a face correction of each pass in the manner of `nrpic_levelface.cpp`
+    (the amount the fine side moved across the face returned to the coarse cells beside it), or filtering
+    E sqrt(gamma) instead of E. Test: FF's S case below 1e-13 at every cycle; A's P0 data filtered and
+    unfiltered integrals equal to 1e-12; bytes 75/75 for runs without refinement or without the filter.
+    Size: one Fable session, 1.5 h. Until then the interface text says it and the history keeps both
+    integrals (columns 9 and 24 of `nrpic.hst`).
