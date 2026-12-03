@@ -4998,3 +4998,29 @@ rebuild of the v0.12 source); `scripts/` equals main's.
   `sf_tt2.py` by twelve lines (a docstring and the leak note) [to be read]. Refuted by any failed check.
 - U2 `analysis/tt2_ensemble/t_mean_unit.py` (sf_tt2_mean): 56 of 56 hold, as on the branch
   (core-20261202-192234-f5157f9). Refuted by any failed check.
+
+### Outcomes U1, U2 (19:09 PST)
+
+**U1 HELD** (run core-20261203-030814-ab5ad9f): 30 of 30 checks of `sf_tt2`, failed: none; `fig_tt2_unit.png`
+looked at (closed form and integrator on one curve; order four; remainder as eps^2). **U2 HELD**
+(core-20261203-030824-e30b069): 56 checks, 0 failed; `fig_tt2mean_unit.png` looked at (4000 draws on the
+mean reference at 1 within the error bars, the two controls at 0.5 and above 1.3; one realisation's variance
+on the exact value).
+
+### Rounding yardsticks for the two failed clauses that compare a card with one processor run (predictions, 19:15 PST)
+
+These do not re-judge anything: the clauses stay failed as written. They give the ruling the processor's own
+spread at the two quantities, which the clauses' authors did not measure (decision 0063 item 2: a card check
+predicts card against processor; 0067, 0068: such a quantity is judged against rounding realisations).
+Script `analysis/release_v13/yardsticks.py`, one core.
+- **D1** (q0163 K1, sum_m of k1_dcs_u, two cycles): the processor build of core/tracks-acf and the serial build
+  of release core-v0.12 write the same sum_m, 4.000000000004016 (the branch does not touch the sum of the
+  masses); the threaded build of core-v0.12 (two threads) writes a sum_m that differs from the serial one by
+  1e-13 to 4e-12 relative (another order of summation). Refuted (for "the branch did not change sum_m") if the
+  release's serial value differs from the branch's processor value; the threaded build equal to the serial one
+  to the last digit would leave the order reading untested, not refuted.
+- **D2** (q0168 K1, <Pi> of k1_flat against the processor run of the judge, core-20261202-164505-459c4c1): two
+  realisations with cfl_number 0.01 (1 +- 1e-12) on core_defects/athena_cpu give the same quantity
+  (max over rows of |<Pi>_r - <Pi>_base| over max|<Pi>_base|) between 3e-13 and 3e-12, the card's 1.026e-12
+  inside or near that range (rows compared by index; a step change of 1e-12 moves the row times by 1e-12 of t).
+  Refuted if both realisations stay below 1e-13 (then the card is ten times outside the processor's spread).
