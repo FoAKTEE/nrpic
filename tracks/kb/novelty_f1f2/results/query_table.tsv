@@ -1,0 +1,36 @@
+qid	family	hits_total	returned	in_corpus_before	fetched_now	fetched_utc	file	query
+a1	a	0	0	0	0	2026-12-03T22:17:20Z	63c5f77261a379fa.json	t "stochastic inflation" and t "momentum constraint"
+a2	a	48	25	16	1	2026-12-03T22:17:24Z	b8dcd5ed700a9364.json	fulltext "stochastic inflation" and fulltext "momentum constraint" and fulltext "noise"
+a3	a	6	6	4	1	2026-12-03T22:17:30Z	df9ebf13dff236fb.json	t "stochastic" and t "ultra-slow-roll"
+a4	a	7	7	2	3	2026-12-03T22:17:35Z	0ad2de27260fcd89.json	t "stochastic" and t "beyond slow roll"
+a5	a	21	21	9	0	2026-12-03T22:17:40Z	837309a22e5091aa.json	fulltext "stochastic inflation" and fulltext "momentum constraint" and fulltext "violated"
+a6	a	0	0	0	0	2026-12-03T22:17:45Z	a24fa947403dc3dc.json	t "separate universe" and t "momentum constraint"
+b1	b	10	10	0	1	2026-12-03T22:17:49Z	5ab56f70aaf4d4a8.json	fulltext "stochastic inflation" and fulltext "real part" and fulltext "cross-correlation" and fulltext "noise"
+b2	b	3	3	0	2	2026-12-03T22:17:54Z	16c18b7ac75fcadf.json	t "stochastic inflation" and t "phase space"
+b3	b	16	16	2	2	2026-12-03T22:17:58Z	0e8aaeb01efce4ce.json	fulltext "stochastic inflation" and fulltext "commutator" and fulltext "classicalization"
+b4	b	11	11	0	3	2026-12-03T22:18:02Z	90c36748788152ee.json	fulltext "stochastic inflation" and fulltext "imaginary part" and fulltext "noise correlation"
+b5	b	0	0	0	0	2026-12-03T22:18:07Z	209e97143546d795.json	t "quantum-to-classical" and t "stochastic inflation"
+b6	b	1	1	0	0	2026-12-03T22:18:11Z	809ab8a3a0179973.json	t "stochastic inflation" and t "path integral"
+c1	c	27	25	0	0	2026-12-03T22:18:14Z	95fbac5f81b44c73.json	fulltext "lattice" and fulltext "initial conditions" and fulltext "net momentum" and fulltext "inflation"
+c2	c	22	22	2	0	2026-12-03T22:18:23Z	7b4e360447adb70a.json	fulltext "left-moving" and fulltext "right-moving" and fulltext "lattice" and fulltext "preheating"
+c3	c	6	6	3	1	2026-12-03T22:18:29Z	7b3f189c7428acd6.json	fulltext "LATTICEEASY" and fulltext "bug"
+c4	c	9	9	4	0	2026-12-03T22:18:33Z	50754f3b061762ea.json	fulltext "stochastic" and fulltext "lattice" and fulltext "inflation" and fulltext "hermitian symmetry" and fulltext "momentum"
+c5	c	0	0	0	0	2026-12-03T22:18:38Z	3388505596862a80.json	t "lattice" and t "initial conditions" and t "inflation"
+c6	c	16	16	0	0	2026-12-03T22:18:41Z	1a9c35e68a46c2c5.json	fulltext "lattice" and fulltext "inflation" and fulltext "travelling waves" and fulltext "initial conditions"
+c7	c	20	20	4	0	2026-12-03T22:18:46Z	488bfb7aa1707e9e.json	fulltext "stochastic inflation" and fulltext "lattice" and fulltext "anisotropy" and fulltext "realisation"
+d1	d	1	1	1	0	2026-12-03T22:18:51Z	eff4f40f02330947.json	t "stochastic inflation" and (t "Ito" or t "Stratonovich")
+d2	d	13	13	4	1	2026-12-03T22:18:55Z	2bb1fc960f838a78.json	fulltext "stochastic inflation" and fulltext "Ito" and fulltext "Stratonovich" and fulltext "time variable"
+d3	d	2	2	0	0	2026-12-03T22:18:59Z	6e7d2da9087f4002.json	t "stochastic inflation" and t "gauge"
+d4	d	0	0	0	0	2026-12-03T22:19:03Z	74ca130c5f0c9df9.json	t "stochastic inflation" and (t "next-to-leading" or t "beyond leading" or t "higher order")
+d5	d	0	0	0	0	2026-12-03T22:19:06Z	c0ec9f38c5d1e133.json	t "stochastic" and t "inflation" and t "non-Gaussian noise"
+d6	d	66	25	10	0	2026-12-03T22:19:10Z	e2e8dc00a2349350.json	fulltext "stochastic inflation" and fulltext "second order" and fulltext "slicing" and fulltext "noise"
+d7	d	1	1	0	1	2026-12-03T22:19:15Z	f09dc2924a719a20.json	t "stochastic inflation" and t "anomalies"
+e1	a	0	0	0	0	2026-12-03T22:19:38Z	a4feb5f8d7430424.json	fulltext "stochastic inflation" and fulltext "net momentum"
+e2	a	39	25	7	0	2026-12-03T22:19:42Z	1c62d348098612f7.json	fulltext "stochastic" and fulltext "momentum constraint" and fulltext "homogeneous" and fulltext "residual" and fulltext "inflation" and fulltext "noise"
+e3	b	66	25	5	1	2026-12-03T22:19:47Z	0d763493ba45a7cf.json	fulltext "stochastic inflation" and fulltext "Wronskian" and fulltext "noise" and fulltext "classical"
+e4	c	5	5	0	0	2026-12-03T22:19:52Z	69435858e04f8200.json	fulltext "standing waves" and fulltext "lattice" and fulltext "initial conditions" and fulltext "inflation" and fulltext "random phases"
+e5	c	14	14	0	0	2026-12-03T22:19:58Z	f18f5d20777d4a6f.json	fulltext "lattice" and fulltext "random phase" and fulltext "two independent" and fulltext "preheating"
+e6	x	25376	25	0	0	2026-12-03T22:20:04Z	4ee71cff1a39c183.json	refersto:arxiv:2512.14649
+e7	x	25376	25	0	0	2026-12-03T22:20:10Z	0169f7a8f9e30a51.json	refersto:arxiv:2502.06783
+e8	x	25376	25	0	0	2026-12-03T22:20:15Z	500774676d6dafd8.json	refersto:arxiv:2401.08530
+e9	d	47	25	12	0	2026-12-03T22:20:19Z	4fed4042dc4a26a9.json	fulltext "stochastic inflation" and fulltext "time variable" and fulltext "non-Gaussianity" and fulltext "ambiguity"

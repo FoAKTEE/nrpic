@@ -1,0 +1,260 @@
+{
+ "by": "kb-lead-b74",
+ "actions": [
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "Figueroa, Florio, Torrenti and Valkenburg (art of simulating, part I) state that taking one sign in the sub-Hubble field derivative (one travelling wave per lattice mode) is equivalent to choosing a preferred direction in position space; following LatticeEasy they build 'isotropic' initial fluctuations as the sum of a left- and a right-moving wave per Fourier site, with two independent uniform phases and two Rayleigh moduli, and judge the effect irrelevant once nonlinearities set in.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2006.15122",
+   "locator": "2006.15122v3:main.tex:L2753-2758",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@0",
+   "locator": "2006.15122v3:main.tex:L2753-2758",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "CosmoLattice initialises each lattice mode as a sum of left- and right-moving waves with two independent random phases and two Rayleigh moduli for the field and its derivative, which it states is mathematically equivalent to drawing the field and its time derivative as Gaussian random fields.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2102.01031",
+   "locator": "2102.01031v2:mainV2.tex:L1166-1174",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@2",
+   "locator": "2102.01031v2:mainV2.tex:L1166-1174",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Pinol, Renaux-Petel and Tada state that in the heuristic derivation the field-momentum noise correlation has an imaginary component because the quantum operators do not commute, and that to read the Langevin equations as real stochastic equations one must replace it by hand by its real (symmetrised) part.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2008.07497",
+   "locator": "2008.07497v3:main8_1strevision.tex:L814-815",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@4",
+   "locator": "2008.07497v3:main8_1strevision.tex:L814-815",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Pinol, Renaux-Petel and Tada give the cross power spectrum of field and momentum at the coarse-graining scale of a light field in de Sitter with the factor (1 - i sigma); its imaginary part sigma^3 H (H/2 pi)^2 is fixed by the commutator, suppressed by sigma, and the Schwinger-Keldysh derivation shows that only the real parts of the power spectra enter the statistics of the noises.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2008.07497",
+   "locator": "2008.07497v3:main8_1strevision.tex:L1903-1905",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@6",
+   "locator": "2008.07497v3:main8_1strevision.tex:L1903-1905",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Grain and Vennin decompose the hermitian noise correlator matrix of field and momentum on the identity and Pauli matrices; the J_y coefficient is built from the commutator (the Klein-Gordon product of the mode functions) and its contribution to the Fokker-Planck equation vanishes, so a Fokker-Planck description drops the commutators and only the symmetric part D enters.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "1703.00447",
+   "locator": "1703.00447v4:StochaAttractor.tex:L414-422",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@8",
+   "locator": "1703.00447v4:StochaAttractor.tex:L414-422",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "Mishra, Copeland and Green drop the imaginary part of the off-diagonal (field-momentum) element of the noise correlator matrix because it does not correspond to a classical stochastic noise source, and keep only its real part.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2303.17375",
+   "locator": "2303.17375v2:Stochastic_Noise_arXiv2.tex:L878-879",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@10",
+   "locator": "2303.17375v2:Stochastic_Noise_arXiv2.tex:L878-879",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Pinol, Renaux-Petel and Tada recall that the choice between the Ito and Stratonovich prescriptions in stochastic inflation has been argued to exceed the accuracy of the stochastic approach, and show that this holds in a sense for slow-roll single-field inflation but that the dilemma returns as soon as more than one degree of freedom is involved (full phase space or several fields).",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "1806.10126",
+   "locator": "1806.10126v2:arXiv-v2.tex:L100-101",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@12",
+   "locator": "1806.10126v2:arXiv-v2.tex:L100-101",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "limitation",
+   "track": "E-stoch-inf",
+   "text": "Vennin and Starobinsky state that keeping terms that depend on the stochastic-calculus parameter alpha (alpha = 0 Ito, alpha = 1/2 Stratonovich) exceeds the accuracy of the stochastic approach in its leading approximation, and that corrections to the noise from self-interactions of small-scale fluctuations are at least of the same order.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "1506.04732",
+   "locator": "1506.04732v4:stochacorr.tex:L81",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@14",
+   "locator": "1506.04732v4:stochacorr.tex:L81",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Vennin and Starobinsky state that the number of e-folds N is the right time variable of the Langevin equation, the only one that lets the stochastic formalism reproduce a number of QFT results on curved space-times.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "1506.04732",
+   "locator": "1506.04732v4:stochacorr.tex:L116",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@16",
+   "locator": "1506.04732v4:stochacorr.tex:L116",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "limitation",
+   "track": "E-stoch-inf",
+   "text": "Tomberg states that stochastic differential equations of stochastic inflation suffer from an ambiguity even in the dN -> 0 limit: many competing interpretations, differing in how drift and stochastic kicks are interlaced, lead to different evolutions.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2411.12465",
+   "locator": "2411.12465v3:main.tex:L241",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@18",
+   "locator": "2411.12465v3:main.tex:L241",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "result",
+   "track": "E-stoch-inf",
+   "text": "Cruces and Kuroda conclude that a fully consistent treatment of stochastic inflation beyond leading order must include the terms quadratic in the noises in the equations of motion of the UV modes, which the conventional truncation drops.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2605.00476",
+   "locator": "2605.00476v1:main.tex:L534",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@20",
+   "locator": "2605.00476v1:main.tex:L534",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "limitation",
+   "track": "E-stoch-inf",
+   "text": "Cruces and Kuroda state that the conventional derivation of the stochastic (Langevin) description can be quantitatively justified only for perturbations linear in amplitude about the background.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2611.15050",
+   "locator": "2611.15050v1:v5.tex:L231",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@22",
+   "locator": "2611.15050v1:v5.tex:L231",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "limitation",
+   "track": "E-stoch-inf",
+   "text": "Launay's thesis states that including metric perturbations raises the question of the appropriate slicing for both the linearisation and the noise calculation in stochastic inflation, especially beyond slow roll.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2610.32592",
+   "locator": "2610.32592v1:chap_SIGR.tex:L185",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@24",
+   "locator": "2610.32592v1:chap_SIGR.tex:L185",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md tables F1/F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "Pattison, Vennin, Assadullahi and Wands state that the noise correlators are usually computed from field fluctuations in the spatially flat gauge, whose local time is perturbed with respect to the global time, so the fluctuations must be gauge-transformed to the uniform-N gauge (the e-fold time of the Langevin equations) before the noise correlators are evaluated.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "1905.06300",
+   "locator": "1905.06300v3:BeyondSlowRollStocha.tex:L324-326",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@26",
+   "locator": "1905.06300v3:BeyondSlowRollStocha.tex:L324-326",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md table F2); wording checked against the text"
+  },
+  {
+   "do": "add",
+   "label": "fulltext",
+   "kind": "method",
+   "track": "E-stoch-inf",
+   "text": "Cruces and Germani build a stochastic formalism valid at all orders in epsilon_1 by using the momentum constraint and write the stochastic equations in the uniform Hubble gauge (K = -3H), the simplest gauge for the momentum constraint, rather than the spatially flat gauge.",
+   "evidence": "read at the locator, kb lead b74 (tracks/kb/novelty_f1f2/NOVELTY.md; decision 0085 item 3(c))",
+   "paper": "2107.12735",
+   "locator": "2107.12735v2:Stochastic_PRD.tex:L576-581",
+   "origin": "tracks/kb/novelty_f1f2"
+  },
+  {
+   "do": "verify",
+   "id": "@28",
+   "locator": "2107.12735v2:Stochastic_PRD.tex:L576-581",
+   "evidence": "kb lead b74: read at the source lines (NOVELTY.md table F2); wording checked against the text"
+  }
+ ]
+}

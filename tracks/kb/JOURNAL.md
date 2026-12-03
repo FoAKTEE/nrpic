@@ -1839,3 +1839,24 @@ Entry b74-2 (2026-12-03T22:42Z): what was queried and fetched; predictions of ru
   or by a changed claim row.
 - Q (run A, query_table.py): 35 queries, none missing, zero-hit queries a1, a6, b5, c5, d4, d5, e1, the same
   table as the scratch test of the script (22:40Z). Refuted by any difference.
+
+Entry b74-3 (2026-12-03T22:47Z): outcomes I and Q; NOVELTY.md written; predictions C (claims), S (QA, snapshot), D (disk).
+- I HOLDS in substance: run kb-20261203-222737-1a856f2 (ingest 19.3 s, {"ok": 8, "download-problem": 1}): the eight
+  TeX sources "ok" (scores 0.90-0.9997); 0809.4904 not ingested ("download-problem": its e-print record is failed;
+  the ingest reads TeX only), which is the "failed" branch I allowed; remap.json touched no claim. Corpus 779 -> 787
+  papers; vectors check clean (missing 0, stale 0).
+- Q HOLDS: 35 queries, none missing, zero hits for a1, a6, b5, c5, d4, d5, e1; the hits and corpus columns equal the
+  scratch test of 22:40Z (diff empty). Figure fig_queries.png looked at: left panel hit counts by family (log), right
+  panel of the first 25 hits those in the corpus before (blue) and fetched (red); e6-e8 grey at 25376 (citation form
+  not honoured). 17 returned hits were fetched now.
+- NOVELTY.md (tracks/kb/novelty_f1f2/): F1 PARTLY, F2 PARTLY; tables with locators, the 35 query strings and counts,
+  citations, objections, prediction outcomes.
+- C (run B, apply of plans/plan_claims.json, 30 actions; dry run in scratch/kb/tmp/b74/dry2 at 22:45Z): claims 1032-1046
+  added and verified, each with 1/1 locator row resolved; others.json agree (no other row changes). Refuted by any
+  difference from the dry run.
+- S (run C, verify-downloads, QA, snapshot): parse rate over the manifest >= 95 per cent (787 ingested papers, 788
+  manifest rows: 0809.4904 counts as not parsed); golden hybrid 27-29 of 32 papers (28 last time); snapshot holds 1046
+  claims with every locator row resolved (1384 + 15 + rows of earlier claims unchanged); verify-downloads exit 1 for
+  the known gr-qc/9412071 and now also 0809.4904 (e-print failed, PDF present). Refuted by a figure outside these.
+- D (same run C, ionice du): kb-data grows by about 0.05 GB raw (nine sources, PDF 1.1 MB) and about 1 GB in db (one new
+  snapshot of the grown database); scratch/kb by under 10 MB. Refuted by kb-data growth above 2 GB or below 0.5 GB.
