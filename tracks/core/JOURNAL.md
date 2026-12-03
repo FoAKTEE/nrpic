@@ -5221,7 +5221,7 @@ above 10): the step realisations of decision 0068 underestimate what a change of
 which is what 0083 item 3 said; the card differences are of the kind and below the size of the processor's own.
 **Every restated part holds: by decision 0083 item 4 all five branches are released (section 5 of RELEASE-v0.13.md).**
 
-### Release and session close (20:35 PST), batch 73
+### Release and session close (20:25 PST), batch 73
 
 - Merge (20:20 PST): `git merge --no-edit --no-ff origin/core/noise-draws` into core/nrpic = 7644b0ed3; add/add conflicts
   only in RELEASE-v0.13.md, interfaces/kick_second_order.md, interfaces/noise_draws.md (core/nrpic's versions kept, as

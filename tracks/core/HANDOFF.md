@@ -2,7 +2,7 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-12-02 ~20:35 PST, batch 73, session core-lead-73, the second release session of core-v0.13):
+State (2026-12-02 20:25 PST, batch 73, session core-lead-73, the second release session of core-v0.13):
 **release core-v0.13 is RELEASED** (`tracks/core/RELEASE-v0.13.md`, first line). Releases on main before it:
 core-v0.10, v0.11, v0.12. Owner core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`. core/nrpic =
 release core-v0.12 + core/tracks-acf, core/defects, core/kick-order2, core/kick-family, core/tt2-ensemble,

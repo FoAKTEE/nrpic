@@ -1,4 +1,4 @@
-# STATUS of core (2026-12-02 ~20:35 PST, batch 73, session core-lead-73: second release session of core-v0.13)
+# STATUS of core (2026-12-02 20:25 PST, batch 73, session core-lead-73: second release session of core-v0.13)
 
 **Release core-v0.13: RELEASED** (first line of `tracks/core/RELEASE-v0.13.md`). In: core/tracks-acf, core/defects,
 core/kick-order2, core/kick-family, core/noise-draws (through core/union-v13), core/tt2-ensemble. Merged into
