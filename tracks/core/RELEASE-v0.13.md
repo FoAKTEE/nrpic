@@ -81,7 +81,17 @@ rc 0), MPI `.work/build_cpu_mpi_v13rc` (`CMAKE_EXTRA=-DAthena_ENABLE_MPI=ON`, rc
 
 ### 4a. CT1 to CT5 (predictions in the journal, batch 72)
 
-CT_RESULTS_PENDING
+All held; no failed prediction. Figures looked at.
+
+| test | outcome |
+|---|---|
+| CT1 scalar-field regression (`noise_tensor/t_regress.py`, base `.work/build_cpu_v12`) | 180 of 180 files identical |
+| CT2 restart test (`restart_finder/restart_test.py`, reference core-v0.12) | ALL OK: no file differs, no conservation record missing, header lines written once |
+| CT3 MPI smoke test (`release/mpi_smoke_v08.py`, MPI build `build_cpu_mpi_v13rc`) | M1: one rank writes the 17 files of the serial candidate byte for byte; M2: two ranks equal one rank, relative 0.0 |
+| CT4 chain tests (`test_keep_rst.py --base 7a8da8c8a`, `test_submit_chain.py`) | 29 and 70 checks held, TEST PASS both |
+| CT5 Python twins: `sf_kick2` units, table twin, second draw | U1 to U5 ok; checks 1 to 7 held (flat table slope 0 exactly; old form 3.1e-8, new 1.1e-19); second draw over 128 statistics at 200000 seeds: chi^2 per number 0.87, largest \|z\| 2.52 (run core-20261203-033324-13ae0f8) |
+
+The threaded build `build_cpu_omp_v13rc` was built and run in no test (as for v0.11 and v0.12).
 
 ## 5. If the ruling lets the branches in
 

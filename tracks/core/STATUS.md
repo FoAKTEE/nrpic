@@ -29,7 +29,8 @@ kick-family on kick-order2, noise-draws on all).
 ## Candidate tested while held (tip of core/noise-draws 9dfa9eadd; RELEASE-v0.13.md section 4)
 - 75/75 regression (union and noise-draws runs of batch 69); branch decks against branch executables.
 - New: threaded and MPI builds (`scratch/core/tmp/trial_v013/.work/build_cpu_{omp,mpi}_v13rc`);
-  CT1 scalar-field regression 180/180 identical (core-20261203-032038-4260563); CT2-CT5: see JOURNAL.
+  CT1 scalar-field regression 180/180, CT2 restart ALL OK, CT3 MPI smoke, CT4 chain tests (29 + 70), CT5 twins
+  (second draw chi^2/number 0.87): all held (core-20261203-032038-4260563, -033324-13ae0f8).
 - U1 sf_tt2 30/30, U2 sf_tt2_mean 56/56 on core/nrpic (core-20261203-030814-ab5ad9f, -030824-e30b069).
 
 ## Texts of this session

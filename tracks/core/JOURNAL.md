@@ -5068,3 +5068,21 @@ each of the 16 rows x 8 numbers (<|A|^2>, <|B|^2>, Re and Im of <A conj B> and o
 P(|x| > 2)) into z against its sampling error at 200000 seeds (1/sqrt(N); sqrt(1/(2N)); sqrt(5/(4N));
 sqrt(p(1-p)/N)). Expect: chi^2 per number between 0.7 and 1.4 (128 numbers, correlated within a row), largest
 |z| below 3.5, and no row with |z| > 3. Refuted by any of these outside.
+
+### Outcomes CT1 to CT5 and Z (19:36 PST), runs core-20261203-032038-4260563 and core-20261203-033324-13ae0f8
+
+Every figure named here looked at.
+- CT1 HELD: scalar-field regression, 180 of 180 files identical to `.work/build_cpu_v12` (`ct1.txt`, rc 0).
+- CT2 HELD: restart test ALL OK (`ct2.txt`): no file differs, no conservation record missing, two header lines of
+  the mesh history in each of A, rK24..rK27, K24..K27 and the chain (`ct2_restart/fig_restart_test.png`).
+- CT3 HELD: M1 the MPI build on one rank writes the 17 files of the serial candidate byte for byte; M2 two ranks
+  equal one rank, largest relative column difference 0.0 in `rso.cons.hst`, `rso.co_0.txt`, `rso.z4c.user.hst`
+  (`ct3_mpi/fig_mpi_smoke.png`: curves on top of one another; the floor at 1e-17 is the plot's).
+- CT4 HELD: `test_keep_rst.py` 29 checks held, TEST PASS (as KRm of v0.12); `test_submit_chain.py` 70 checks held,
+  TEST PASS (figures `fig_keep_rst.png`, `fig_submit_chain.png`).
+- CT5 HELD: `sf_kick2` units U1 to U5 ok; table twin checks 1 to 7 HELD (flat table: slope and curvature exactly 0;
+  old form 3.09e-8 in the slope under contraction, the difference form 1.1e-19; `fig_twin.png`); second draw: Z
+  held, chi^2 per number 0.87 over 128 numbers, largest |z| 2.52 (<|A|^2> of dof 0, mode (1,1,0)), no row above 3
+  (`fig_draw_z.png`, `fig_draw_stats.png`: the 3.2e6 products follow e^{-2|x|} over three decades).
+No failed prediction among CT1 to CT5 and Z. The candidate's processor tests all hold; the card clauses stay
+failed as written and the release stays held for ruling.
