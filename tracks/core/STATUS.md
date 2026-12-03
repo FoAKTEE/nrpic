@@ -1,39 +1,44 @@
-# STATUS of core (2026-12-02 ~15:00Z, batch 64, session core-lead-64)
+# STATUS of core (2026-12-02 ~20:00 PST, batch 72, session core-lead-72: release session of core-v0.13)
 
-Releases on main: core-v0.10, core-v0.11, core-v0.12 (newest). No release made in this session; no source
-changed (`git diff core-v0.12 HEAD -- athenak/src` empty). Gate G2 of core NOT met (`stage/G2/OPEN.md`).
+**Release core-v0.13: HELD FOR RULING.** Every one of the five card checks failed a clause as written
+(decision 0063 item 2); no branch with source is in; only `core/tt2-ensemble` (Python only) is merged into
+core/nrpic (40d18302). Releases on main stay core-v0.10, v0.11, v0.12 (newest). `git diff core-v0.12 HEAD --
+athenak/src` is empty. Gate G2 of core NOT met (`stage/G2/OPEN.md`). Nothing tagged, nothing published as
+`core_nrpic_v13`.
 
-## Done in batch 64 (journal entries from 14:20Z; run ids there)
-- `origin/core/tt-second-order` merged (python/nrpic/sf_tt2.py, analysis, interface text; no AthenaK line);
-  its 30 unit checks hold on the merged tree (core-20261202-141530-f0cdc55).
-- THE FLAT-POTENTIAL DEFECT (Track E F8) triaged: cause = fused multiply-add in the table's Hermite
-  derivative (equal node values no longer cancel; dV/dphi ~1e-9 per stage); no-contraction build clean
-  (1.1e-10 -> 1.5e-22 per step); v0.7, v0.10, v0.11, v0.12 identical; the segfault is the table lookup with
-  phi_b = NaN from the HOST lockstep (gdb, scalar_field.hpp:109 via NoiseBackground); the guard never sees
-  the lockstep. Track E's analytic-potential decks untouched (6e-15); table decks F4/F8/F11 touched.
-  Workaround: tabulate V - V0 with `v_offset` in the deck. Fix = NEXT_SOURCE item 16.
-- F4 box S momentum residual: the consistent kick removes it 3.4-3.6x while the shells enter, 1.06x at
-  t = 3 (prediction of a factor 3 failed): E's 4.1e-3 at t = 3 is not the kicks' residual.
-- Track A's 9.4e-6: the source filter is not conservative at level faces (FF: 1.4e-4..6.5e-4 vs 1e-14 on
-  one level, flat space). NEXT_SOURCE item 17.
-- NEXT_SOURCE.md: one order after batch 64 at the top (corrections to items 0 and 14; refusal of cic with
-  the spread; defect; kick family; ensemble-mean spectrum; OS with the mass record; filter; Nyquist).
-- Posts to E, A, C, orch; acks 54-59.
+## The five card checks (judged as written in their slot worktrees, pushed on their branches)
+| entry | branch | failed as written | held |
+|---|---|---|---|
+| q0156 (job 6091) | core/kick-order2 | K3 (rms(H) max 1.56e-6 vs 3 x 2e-9; rms\|M\| median of C_64), K4 at cycle 21 (1.04e-5 vs 6.98e-6) | K1, K2, K5 |
+| q0163 (job 6110) | core/tracks-acf | K1: sum_m card vs processor 1.004e-12 vs 1e-12 | K2, K3, K4, K5 |
+| q0167 (job 6116) | core/kick-family | K3 all members; K4 pi (cycle 11), flow (cycles 17, 25) | K1, K2, K5; K4 time |
+| q0168 (job 6121) | core/defects | K1: <Pi> card vs processor 1.026e-12 vs 1e-12 | residual parts, K2-K5 |
+| q0171 (job 6128) | core/noise-draws | K2 for SRi (24.0), USi (10.3), a column at 1.5e-15 | K1; K2 SRa, UTi |
+Judge runs: core-20261203-025714-ea49928, -030013-23ef39b (+ -030149-8212848), -030238-2167f1b,
+-030436-bb3a1ab, -030520-16a6d6c. Every branch also stands on a held one (defects on tracks-acf,
+kick-family on kick-order2, noise-draws on all).
 
-## Failed predictions of this session (kept)
-FD-3 (per-step size independent of the step: 0.93, predicted 0.3-0.8); FD-6 caller (host lockstep, not
-the mesh kernel); F4-K1 (1.06 at t = 3, predicted >= 3).
+## For the ruling (no clause re-judged)
+- D1 (core-20261203-031118-69b2ad0): release v0.12's serial build writes the same sum_m as tracks-acf's
+  processor build (4(1 + 1.004e-12)); its threaded build 4(1 - 8.9e-14); the card 4 exactly.
+- D2 (same run): two step realisations of k1_flat give 1.31e-12 and 8.9e-13 for q0168's K1 quantity;
+  the card's 1.026e-12 lies between them.
+- K3 maxima of q0156/q0167: the same 5.42e-7 in all members; the card's M differs by 1.4e-4 at t = 0 where
+  realisations are identical by construction [JUDGEMENT].
 
-## Card queue (none entered by this session)
-q0156 core-k2-card (kick-order2b card check; release core-v0.13 waits for it): waiting.
-q0163 core-acf-card (tracks-acf card check): waiting. q0160 core-c2-os4: waiting.
+## Candidate tested while held (tip of core/noise-draws 9dfa9eadd; RELEASE-v0.13.md section 4)
+- 75/75 regression (union and noise-draws runs of batch 69); branch decks against branch executables.
+- New: threaded and MPI builds (`scratch/core/tmp/trial_v013/.work/build_cpu_{omp,mpi}_v13rc`);
+  CT1 scalar-field regression 180/180 identical (core-20261203-032038-4260563); CT2-CT5: see JOURNAL.
+- U1 sf_tt2 30/30, U2 sf_tt2_mean 56/56 on core/nrpic (core-20261203-030814-ab5ad9f, -030824-e30b069).
 
-## Open, in order
-1. Judge q0156 when it has run (scripts named in JOURNAL-kick-order2 entry 16); every clause held ->
-   release core-v0.13 in the next session. 2. q0163 -> then the OS entry with the mass record (row 6).
-3. NEXT_SOURCE item 16 (defect) and row 2 (refuse cic + shape) for the next Fable session.
-4. q0160 (C2-OS4) when run. 5. E's F4 box R test with a V - V0 table (offered to E).
+## Texts of this session
+RELEASE-v0.13.md (HELD), CHANGELOG section core-v0.13 (held), interfaces/kick_second_order.md (8.8 and
+section 0 corrected per Track E's items a-e), interfaces/noise_draws.md (paper B's prescription,
+0079 item 2), READY of core_kick-family corrected, analysis/release_v13/READY.draft, NEXT_SOURCE order
+after batch 72, DISK.md (2.339 TB; slot sections folded in). Posts to E, A, C, orch; inbox 54-65 acked.
 
-## Disk
-This session wrote about 1.9 GB (1.1 GB build `scratch/core/build_b64_nofma`, runs small);
-reading core-20261202-144801-c9bf07f in `DISK.md` batch-64 section. Nothing deleted.
+## Pending / open
+- The ruling on the five branches (orch). Then: merge per RELEASE-v0.13.md section 5, publish.
+- No card entry made; none pending of core from this session. The OS run with the mass record waits.
+- Slot worktrees hold only their judged branches; no local run of this session writes into a worktree.
