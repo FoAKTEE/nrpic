@@ -51,6 +51,10 @@ def make_athinput(
     visc_alpha: float = 0.0,
     visc_nu0: float = 0.0,
     beta_cool: float = 0.1,
+    r_damp: float = 96.0,
+    r_feed: float = 116.0,
+    damp_rate: float = 1.0,
+    const_mdot_feed: bool = False,
     sink_2_enable: bool = False,
     sink_2_radius: float = 0.35,
     sink_2_rate: float = 0.5,
@@ -272,11 +276,13 @@ rho_cav       = 1.0e-3
 rho_atm       = 1.0e-5
 visc_alpha    = {visc_alpha:.12g}
 visc_nu0      = {visc_nu0:.12g}
-beta_cool     = {beta_cool:.6f}
-r_damp        = 96.0
-r_outer       = {domain_half:.6f}
-damp_rate     = 1.0
-sink_2_enable = {"true" if sink_2_enable else "false"}
+beta_cool       = {beta_cool:.6f}
+r_damp          = {r_damp:.6f}
+r_feed          = {r_feed:.6f}
+r_outer         = {domain_half:.6f}
+damp_rate       = {damp_rate:.6f}
+const_mdot_feed = {"true" if const_mdot_feed else "false"}
+sink_2_enable   = {"true" if sink_2_enable else "false"}
 sink_2_radius = {sink_2_radius:.6f}
 sink_2_rate   = {sink_2_rate:.6f}
 r_lev1        = {r_lev1:.4f}
@@ -674,12 +680,178 @@ def write_pilot_200orb(norbits: float = 200.0):
     return sbatch_path
 
 
+def write_prod_1000orb_waves(norbits: float = 1000.0):
+    """Generate two chained 8x1-GPU high-resolution (M/16, L5) 1000-orbit production waves
+    with steady-state constant-Mdot outer-boundary mass feeding, frequent restart checkpoints
+    (every 25 orbits), and viscosity sweep modeled on Dittmann & Ryan (2024, arXiv:2310.07758).
+
+    Wave 1 (prod1000_wave1_nu01.sbatch):
+      Constant-nu (alpha0=0.1 at r_orb, sigma_slope=0.0 => Mdot_0 = 3*pi*nu0*Sigma0 = const)
+      across Q = 0, 50, 100, 1000, 1e5, plus Q=50 & Q=100 secondary sinks and direct
+      Shakura-Sunyaev alpha=0.1 (sigma_slope=0.5, nu ~ r^{1/2}) comparison at Q=100.
+
+    Wave 2 (prod1000_wave2_visc_sweep.sbatch, chained via --dependency=afterany):
+      Viscosity magnitude & prescription sweep (const-nu alpha0=0.03, 0.01 vs
+      Shakura-Sunyaev alpha=0.1, 0.03) across Q = 50, 100, 1000.
+    """
+    cst0 = orbit_constants(100.0)
+    t_orb = cst0["t_orb"]
+    tlim = norbits * t_orb
+    h2_sq = (0.07 ** 2) * math.sqrt(10.0)  # h^2 * sqrt(M * r_orb)
+
+    def build_wave(wave_tag: str, job_name: str, cases_spec: list):
+        wdir = RUN_ROOT / wave_tag
+        wdir.mkdir(parents=True, exist_ok=True)
+        manifest = {"wave": wave_tag, "t_orb": t_orb, "norbits": norbits, "const_mdot_feed": True, "cases": []}
+
+        for gid, name, qval, visc_mode, alpha_eff, sink2 in cases_spec:
+            rdir = wdir / name
+            rdir.mkdir(parents=True, exist_ok=True)
+            cst = orbit_constants(qval)
+            if visc_mode == "const_nu":
+                visc_nu0 = alpha_eff * h2_sq
+                visc_alpha = 0.0
+                sigma_slope = 0.0  # Sigma = const => Mdot = 3*pi*nu0*Sigma = const
+            elif visc_mode == "const_alpha":
+                visc_nu0 = 0.0
+                visc_alpha = alpha_eff
+                sigma_slope = 0.5  # Sigma ~ r^{-1/2}, nu ~ r^{+1/2} => Mdot = 3*pi*nu*Sigma = const
+            else:
+                raise ValueError(f"Unknown visc_mode {visc_mode}")
+
+            mdot0 = 3.0 * math.pi * (alpha_eff * h2_sq) * 1.0
+            inp = rdir / f"{name}.athinput"
+            inp.write_text(make_athinput(
+                f"{name}_M16_1000orb",
+                qval,
+                tlim,
+                t_ramp_orbits=1.0,
+                h_over_r=0.07,
+                r_edge=0.0,
+                r_cut=2.5,
+                n_cut=4.0,
+                sigma_slope=sigma_slope,
+                visc_alpha=visc_alpha,
+                visc_nu0=visc_nu0,
+                beta_cool=0.1,
+                r_damp=96.0,
+                r_feed=116.0,
+                damp_rate=2.0,
+                const_mdot_feed=True,
+                sink_2_enable=sink2,
+                sink_2_radius=0.35,
+                sink_2_rate=0.5,
+                bh1_level=5,
+                bh2_level=5,
+                r_lev1=64.0,
+                r_lev2=36.0,
+                r_lev3=22.0,
+                r_lev4=14.5,
+                r_track1=4.5,
+                r_track2=max(2.5 * cst["r_hill"], 2.5),
+                cfl=0.40,
+                hst_dt=5.0,
+                bin_dt=20.0 * t_orb,
+                adm_dt=100.0 * t_orb,
+                rst_dt=25.0 * t_orb,
+                ncycle_check=32,
+                ndiag=2000,
+            ))
+            manifest["cases"].append({
+                "gpu_id": gid, "name": name, "Q": qval, "norbits": norbits,
+                "bh_level": 5, "dx_min": 0.0625, "r_hill": cst["r_hill"],
+                "visc_mode": visc_mode, "alpha_eff": alpha_eff,
+                "visc_nu0": visc_nu0, "visc_alpha": visc_alpha,
+                "sigma_slope": sigma_slope, "mdot0_target": mdot0,
+                "sink_2_enable": sink2, "dir": str(rdir), "athinput": str(inp),
+            })
+
+        (wdir / "manifest.json").write_text(json.dumps(manifest, indent=2))
+
+        lines = [
+            "#!/usr/bin/env bash",
+            f"#SBATCH --job-name={job_name}",
+            "#SBATCH --partition=b200",
+            "#SBATCH --reservation=ssci-haiyangw-nov2026",
+            "#SBATCH --nodelist=gb211",
+            "#SBATCH --nodes=1",
+            "#SBATCH --ntasks=8",
+            "#SBATCH --cpus-per-task=8",
+            "#SBATCH --mem=512G",
+            "#SBATCH --gres=gpu:8",
+            "#SBATCH --time=24:00:00",
+            f"#SBATCH --output={wdir}/slurm_{wave_tag}_%j.log",
+            f"#SBATCH --error={wdir}/slurm_{wave_tag}_%j.log",
+            "",
+            "set -euo pipefail",
+            f'echo "=== {wave_tag} (8x1-GPU M/16 1000-Orbit Constant-Mdot Feeding) started on $(hostname -s) job=${{SLURM_JOB_ID}} ==="',
+            "",
+            "run_case_1gpu() {",
+            '  local gid="$1"',
+            '  local rdir="$2"',
+            '  local inp="$3"',
+            '  if [[ -f "${rdir}/.done" ]]; then echo "[GPU ${gid}] Already done: ${rdir}"; return 0; fi',
+            '  local latest_rst',
+            '  latest_rst=$(ls -1 "${rdir}/rst/"*.rst 2>/dev/null | sort | tail -n 1 || true)',
+            '  if [[ -n "${latest_rst}" ]]; then',
+            '    echo "[GPU ${gid}] Resuming ${rdir} from ${latest_rst}"',
+            f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -r "${{latest_rst}}" -t 23:30:00',
+            '  else',
+            '    echo "[GPU ${gid}] Starting ${rdir} fresh"',
+            f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -i "${{inp}}" -t 23:30:00',
+            '  fi',
+            '  if grep -qE "Terminating on time limit|Terminating because simulation time reached tlim" "${rdir}/stdout.log" 2>/dev/null; then',
+            '    touch "${rdir}/.done"',
+            '  fi',
+            "}",
+            "",
+            "pids=()",
+        ]
+        for c in manifest["cases"]:
+            lines.append(f'run_case_1gpu {c["gpu_id"]} "{c["dir"]}" "{c["athinput"]}" & pids+=("$!")')
+        lines.extend([
+            "fail=0",
+            'for pid in "${pids[@]}"; do wait "${pid}" || fail=1; done',
+            'if [[ "${fail}" -ne 0 ]]; then echo "One or more runs exited non-zero" >&2; exit 1; fi',
+            f'echo "=== {wave_tag} segment finished cleanly ==="',
+        ])
+        sbatch_path = WT_ROOT / "emri_disk2d" / f"{wave_tag}.sbatch"
+        sbatch_path.write_text("\n".join(lines) + "\n")
+        return sbatch_path
+
+    wave1_cases = [
+        (0, "W1_q0_nu01_M16",         0.0,    "const_nu",    0.10, False),
+        (1, "W1_Q50_nu01_M16",        50.0,   "const_nu",    0.10, False),
+        (2, "W1_Q100_nu01_M16",       100.0,  "const_nu",    0.10, False),
+        (3, "W1_Q1000_nu01_M16",      1000.0, "const_nu",    0.10, False),
+        (4, "W1_Q1e4_nu01_M16",       1.0e4,  "const_nu",    0.10, False),
+        (5, "W1_Q100_nu01_sink_M16",  100.0,  "const_nu",    0.10, True),
+        (6, "W1_Q50_nu01_sink_M16",   50.0,   "const_nu",    0.10, True),
+        (7, "W1_Q100_alpha01_ss_M16", 100.0,  "const_alpha", 0.10, True),
+    ]
+    wave2_cases = [
+        (0, "W2_Q50_nu003_M16",        50.0,   "const_nu",    0.03, True),
+        (1, "W2_Q100_nu003_M16",       100.0,  "const_nu",    0.03, True),
+        (2, "W2_Q1000_nu003_M16",      1000.0, "const_nu",    0.03, False),
+        (3, "W2_Q100_nu001_M16",       100.0,  "const_nu",    0.01, True),
+        (4, "W2_Q1000_nu001_M16",      1000.0, "const_nu",    0.01, False),
+        (5, "W2_Q50_alpha01_ss_M16",   50.0,   "const_alpha", 0.10, True),
+        (6, "W2_Q1000_alpha01_ss_M16", 1000.0, "const_alpha", 0.10, False),
+        (7, "W2_Q100_alpha003_ss_M16", 100.0,  "const_alpha", 0.03, True),
+    ]
+
+    p1 = build_wave("prod1000_wave1_nu01", "emri_w1_1k", wave1_cases)
+    p2 = build_wave("prod1000_wave2_visc_sweep", "emri_w2_visc", wave2_cases)
+    return p1, p2
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cpu-checks", action="store_true")
     ap.add_argument("--scaling", action="store_true")
     ap.add_argument("--diag", action="store_true")
     ap.add_argument("--prod500", action="store_true")
+    ap.add_argument("--prod1000", action="store_true")
     ap.add_argument("--pilot200", action="store_true")
     ap.add_argument("--pilot-orbits", type=float, default=200.0)
     ap.add_argument("--all", action="store_true")
@@ -699,6 +871,9 @@ def main():
     if args.all or args.prod500:
         p = write_prod_500orb(500.0)
         print(f"Wrote 500-orbit production sbatch: {p}")
+    if args.prod1000:
+        p1, p2 = write_prod_1000orb_waves(1000.0)
+        print(f"Wrote 1000-orbit Wave 1 & Wave 2 sbatch: {p1} , {p2}")
     if args.pilot200:
         p = write_pilot_200orb(args.pilot_orbits)
         print(f"Wrote 4x2-GPU 200-orbit pilot sbatch: {p}")

@@ -142,8 +142,10 @@ struct EmriDiskParams {
   Real visc_nu0;
   Real beta_cool;
   Real r_damp;
+  Real r_feed;
   Real r_outer;
   Real damp_rate;
+  bool const_mdot_feed;
   bool sink_2_enable;
   Real sink_2_radius;
   Real sink_2_rate;
@@ -569,7 +571,7 @@ void EvalDiskEquilibrium(const EmriDiskParams &ed, const Real x, const Real y,
     const Real nu_eq = (ed.visc_nu0 > 0.0)
         ? ed.visc_nu0
         : (ed.visc_alpha * ed.h_over_r * ed.h_over_r * sqrt(ed.m_tot * r_eff_v));
-    vr_visc = -1.5 * nu_eq / fmax(r_orb_eval, 2.0 * m);
+    vr_visc = -1.5 * nu_eq / (fmax(r_orb_eval, 2.0 * m) * ut);
   }
   const Real inv_re = 1.0 / fmax(sqrt(x_eval * x_eval + y_eval * y_eval), 1.0e-12);
   const Real ux_ks = (-y_eval * omega + x_eval * inv_re * vr_visc) * ut;
@@ -747,10 +749,12 @@ void EmriDisk2DSrcTerms(Mesh *pm, const Real bdt) {
       u0(m, IM3, k, j, i) -= vol * dE_vol * W * u_cov[2];
     }
 
-    // 2. Outer wave-damping buffer zone (r > r_damp)
+    // 2. Outer wave-damping & constant-Mdot mass-feeding collar (r > r_damp)
     if (r_cyl > ed.r_damp && ed.damp_rate > 0.0) {
-      const Real s_ramp = fmin(1.0, (r_cyl - ed.r_damp) / fmax(ed.r_outer - ed.r_damp, 1.0e-6));
-      const Real gamma_d = ed.damp_rate * omega_damp * s_ramp * s_ramp;
+      const Real r_top = ed.const_mdot_feed ? ed.r_feed : ed.r_outer;
+      const Real s_ramp = fmin(1.0, (r_cyl - ed.r_damp) / fmax(r_top - ed.r_damp, 1.0e-6));
+      const Real omega_ref = ed.const_mdot_feed ? ed.omega_orb : omega_damp;
+      const Real gamma_d = ed.damp_rate * omega_ref * s_ramp * s_ramp;
       const Real rel_fac = 1.0 - exp(-gamma_d * bdt);
 
       Real rho_eq = 0.0, p_eq = 0.0, ut_eq[3] = {0.0, 0.0, 0.0};
@@ -1020,7 +1024,7 @@ void EmriDisk2DHistory(HistoryData *pdata, Mesh *pm) {
   const EmriDiskParams ed = g_ed;
   MeshBlockPack *pmbp = pm->pmb_pack;
 
-  pdata->nhist = 19;
+  pdata->nhist = 20;
   pdata->label[0] = "M_disk";
   pdata->label[1] = "Lz_disk";
   pdata->label[2] = "M_hill";
@@ -1040,6 +1044,7 @@ void EmriDisk2DHistory(HistoryData *pdata, Mesh *pm) {
   pdata->label[16] = "nmb_tot";
   pdata->label[17] = "x2_pos";
   pdata->label[18] = "y2_pos";
+  pdata->label[19] = "Mdot_out";
 
   OrbitDualState st;
   EvalOrbitDual(ed, pm->time, st);
@@ -1063,6 +1068,8 @@ void EmriDisk2DHistory(HistoryData *pdata, Mesh *pm) {
   const Real w_gap = fmax(2.0 * ed.r_hill, 2.0 * ed.h_over_r * ed.r_orb);
   const Real r_flux = 2.5 * fmax(st.m1.v, 0.5 * ed.m_tot);
   const Real dr_flux = 0.5 * fmax(st.m1.v, 0.5 * ed.m_tot);
+  const Real r_out_flux = 0.85 * ed.r_damp;
+  const Real dr_out_flux = 4.0 * ed.m_tot;
 
   array_sum::GlobalSum sum_loc;
   Kokkos::parallel_reduce("emri_disk_hist_sum", Kokkos::RangePolicy<>(DevExeSpace(), 0, nmkji),
@@ -1152,6 +1159,14 @@ void EmriDisk2DHistory(HistoryData *pdata, Mesh *pm) {
       const Real vy_rel = vy_coord - st.v1[1].v;
       const Real vr_rel = (dx1 * vx_rel + dy1 * vy_rel) / fmax(r1, 1.0e-12);
       v.the_array[4] = -(D_cons * vr_rel * dA) / dr_flux;
+    }
+
+    // Outer disk mass-feeding inflow rate across annulus r in [r_out_flux - dr/2, r_out_flux + dr/2]
+    if (fabs(r_cyl - r_out_flux) <= 0.5 * dr_out_flux) {
+      const Real vx_coord = alpha * ux / W - bx;
+      const Real vy_coord = alpha * uy / W - by;
+      const Real vr_cyl = (x1v * vx_coord + x2v * vy_coord) / fmax(r_cyl, 1.0e-12);
+      v.the_array[19] = -(D_cons * vr_cyl * dA) / dr_out_flux;
     }
 
     // Secondary sink accretion rate
@@ -1278,6 +1293,7 @@ void EmriDisk2DHistory(HistoryData *pdata, Mesh *pm) {
   pdata->hdata[16] = (global_variable::my_rank == 0) ? static_cast<Real>(pm->nmb_total) : 0.0;
   pdata->hdata[17] = (global_variable::my_rank == 0) ? st.x2[0].v : 0.0;
   pdata->hdata[18] = (global_variable::my_rank == 0) ? st.x2[1].v : 0.0;
+  pdata->hdata[19] = sum_loc.the_array[19];
 }
 
 }  // namespace
@@ -1337,8 +1353,10 @@ void ProblemGenerator::EmriDisk2D(ParameterInput *pin, const bool restart) {
   g_ed.visc_nu0 = pin->GetOrAddReal("problem", "visc_nu0", 0.0);
   g_ed.beta_cool = pin->GetOrAddReal("problem", "beta_cool", 0.1);
   g_ed.r_damp = pin->GetOrAddReal("problem", "r_damp", 96.0);
+  g_ed.r_feed = pin->GetOrAddReal("problem", "r_feed", 116.0);
   g_ed.r_outer = pin->GetOrAddReal("problem", "r_outer", 128.0);
   g_ed.damp_rate = pin->GetOrAddReal("problem", "damp_rate", 1.0);
+  g_ed.const_mdot_feed = pin->GetOrAddBoolean("problem", "const_mdot_feed", false);
   g_ed.sink_2_enable = pin->GetOrAddBoolean("problem", "sink_2_enable", false);
   g_ed.sink_2_radius = pin->GetOrAddReal("problem", "sink_2_radius", 0.35);
   g_ed.sink_2_rate = pin->GetOrAddReal("problem", "sink_2_rate", 0.5);
