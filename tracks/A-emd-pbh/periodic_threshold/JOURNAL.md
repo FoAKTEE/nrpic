@@ -2476,3 +2476,17 @@ d ln J/dt = -0.06 at t = 30, so a lead of 1 code unit shows as about 6 per cent 
   linear continuation of its growth from t = 20-30 (0.057 per unit) it would reach about 3-4 code units by t = 80:
   one to two snapshots, the lower end of PS1''s "one to five", and NOT "within one snapshot" [JUDGEMENT: an
   extrapolation; a P0S crossing needs a card run of about 1.1 card-hours from t = 32.27, which nothing approves].
+
+## 2026-12-03 14:15 PST (date printed 14:15:21) (lead of batch 74): q0172 ended; P0C joined and read against the 19:04 prediction
+Facts (run A-20261203-181313-c67390c, q0172, job 6156; closed with nrpic-run finish, 201 files checksummed): P0C_cont
+ran from rst/peak.00004.rst of A-20261202-220619-cbbdd1b (t = 53.30, cycle 5717) on the SAME executable as its first
+part (scratch/core/exe/core_tracks-acf/athena_gpu, sha256 606aa112..., the scouting card build of core/tracks-acf on
+core-v0.12) to "Terminating on time limit" at t = 97.50 (cycle 10244), exit 0, 1306 s of card time (log
+P0C_cont/athena.20261203-123624.log), snapshots peak.part.00022-00039 (t = 55.0-97.5). Its nrpic.hst begins at cycle
+5718 with no header: the two parts join without overlap. [VERIFIED from the files]
+Join (no new data): a directory of symlinks to peak.part.00000-00021.bin of the first part and 00022-00039 of the
+continuation, and peak.nrpic.hst as the two histories concatenated (a2_invariant.py keeps the last row of a repeated
+time). The reading is a2_invariant.py --n 64 with P0C's earlier arguments (reference 4.638, band 4.865 5.783), then
+spread_partial.py with the joined P0C against P0S (to t = 30) and P0L. Prediction: P0C-cont of 2026-12-02 19:04 PST
+above, unchanged (first J <= 0 in code (72.5, 85.0], probe tau [64, 74]; PS1' P0C [73.4, 78.4] expected to fail early
+or sit at its lower edge; refuted: no crossing by t = 90, or one before t = 70).
