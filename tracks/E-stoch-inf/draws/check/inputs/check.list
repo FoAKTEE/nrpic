@@ -1,0 +1,54 @@
+# draws/check members: <name> <deck> [overrides]. Seeds 20261301-20261308.
+# s = slice of all modes without the window (slice_window = false), stopped at t = 0.01;
+# e = slow-roll deck to t = 2 with kicks; t = tensor deck (both sectors) to t = 1.
+# second letter: p = pair (deck default), i = independent, e = equal (control).
+sp1 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261301 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=pair
+si1 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261301 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=independent
+se1 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261301 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=equal
+sp2 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261302 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=pair
+si2 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261302 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=independent
+se2 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261302 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=equal
+sp3 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261303 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=pair
+si3 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261303 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=independent
+se3 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261303 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=equal
+sp4 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261304 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=pair
+si4 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261304 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=independent
+se4 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261304 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=equal
+sp5 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261305 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=pair
+si5 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261305 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=independent
+se5 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261305 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=equal
+sp6 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261306 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=pair
+si6 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261306 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=independent
+se6 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261306 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=equal
+sp7 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261307 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=pair
+si7 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261307 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=independent
+se7 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261307 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=equal
+sp8 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261308 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=pair
+si8 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261308 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=independent
+se8 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261308 problem/slice_window=false time/tlim=0.01 scalar_field/noise_draws=equal
+ep1 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261301 scalar_field/noise_draws=pair
+ei1 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261301 scalar_field/noise_draws=independent
+ep2 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261302 scalar_field/noise_draws=pair
+ei2 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261302 scalar_field/noise_draws=independent
+ep3 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261303 scalar_field/noise_draws=pair
+ei3 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261303 scalar_field/noise_draws=independent
+ep4 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261304 scalar_field/noise_draws=pair
+ei4 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261304 scalar_field/noise_draws=independent
+ep5 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261305 scalar_field/noise_draws=pair
+ei5 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261305 scalar_field/noise_draws=independent
+ep6 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261306 scalar_field/noise_draws=pair
+ei6 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261306 scalar_field/noise_draws=independent
+ep7 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261307 scalar_field/noise_draws=pair
+ei7 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261307 scalar_field/noise_draws=independent
+ep8 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261308 scalar_field/noise_draws=pair
+ei8 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261308 scalar_field/noise_draws=independent
+ee1 tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput job/rng_seed=20261301 scalar_field/noise_draws=equal
+tp1 tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput job/rng_seed=20261301 scalar_field/noise_draws=pair
+ti1 tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput job/rng_seed=20261301 scalar_field/noise_draws=independent
+tp2 tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput job/rng_seed=20261302 scalar_field/noise_draws=pair
+ti2 tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput job/rng_seed=20261302 scalar_field/noise_draws=independent
+tp3 tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput job/rng_seed=20261303 scalar_field/noise_draws=pair
+ti3 tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput job/rng_seed=20261303 scalar_field/noise_draws=independent
+tp4 tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput job/rng_seed=20261304 scalar_field/noise_draws=pair
+ti4 tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput job/rng_seed=20261304 scalar_field/noise_draws=independent
+te1 tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput job/rng_seed=20261301 scalar_field/noise_draws=equal
