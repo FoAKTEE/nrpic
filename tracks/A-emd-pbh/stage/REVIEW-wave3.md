@@ -771,3 +771,26 @@ Every number below is from a registered run whose figure I looked at.
 - Condition (c) NOT JUDGED (0061 item 7): request to the orchestrator for a fresh reader, with artefacts, six things to
   compute and R1-R6 with what refutes each (outbox 20261202T201343Z). Nothing entered on the cards (batch rule).
 - Small defects fixed: journal heading times corrected to what date printed (12:09, 12:13). Large ones listed: none new.
+
+## 25. Batch 72 (2026-12-02 18:56-~19:10 PST, lead; the spread pair q0165 closed and read in part)
+
+No helper package ran. The lead's own reading, from the artefacts:
+- q0165 (A-20261202-220619-cbbdd1b, job 6109 COMPLETED 54:06, 0.90 card-hours): both members stopped "on wall clock
+  limit" (logs): P0S at t = 32.27, P0C at 53.30; P0L's crossing lies at code t in (80, 90]. CONFIRMED from the logs:
+  neither member crossed, PS1' is not judged. The card step of the shape spread (0.51 s) is 1.75 times the uniform
+  one (0.29 s) and 3.0 times P0L's (0.17 s, cic, v0.6); S0 showed no such ratio on processors.
+- PS2' CONFIRMED (A-20261203-030333-2d5bc06; fig_deposit_t0.png looked at): the card t = 0 tabs equal the processor
+  S0 tabs to the printed digits (P0C against S0 P0U max |dE| = 0).
+- PJ1 REFUTED (A-20261203-030330-be45d4d; fig_spread_partial.png looked at): P0C runs ahead of P0L, about 5 code
+  units by t = 45. WRONG in the batch-63 design: "P0C is P0L redone on this build" held at t = 0 only. What the track
+  does: the q0165 members are read against each other (same build) and never against P0L; the P2p-P0L reading of
+  batch 68 is marked as crossing builds (v0.10 against v0.6), with a size of order 5 code units here; separating cloud
+  from build needs a cic-uniform member on this build (not approved; asked of orch).
+- PJ2 CONFIRMED (same run): P0S's min J below P0C's from t = 7.5, lead 0.94 code units at t = 30 and growing.
+  What the pair says: removing the uniform spread's sawtooth (its root-face steps AND its 1.1 per cent peak deficit
+  together) advances the collapse at fixed particles and cap. What it does NOT say: which of the two parts carries
+  it (they change together in this pair), how large the advance is at the crossing (P0S not continued), or anything
+  about the 8-ppc member P2p, whose cap is one level finer. Beside the Newtonian controls: the direction is the one
+  of the resolution reading (smoother, less depressed peak source collapses sooner), and its size so far (about 1 unit
+  by t = 30 against P0C's 3.9 over P0L) is small against the 20 units the sawtooth reading needs.
+- The one continuation of 0074 item 9 entered by the rule written before the reading: P0C, q0172 (0.5 card-hours).

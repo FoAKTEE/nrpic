@@ -850,3 +850,16 @@ times, corrected.
 evidence: the three figures above, looked at.
 open: (c) waits for the fresh reader, then q0165 (WAITING behind q0163); (a) inner leg (smooth-profile pair, approved,
 not built); (d) 0.514. Card-hours closed this session: 0.8394; dispatched: 0. Nothing entered.
+
+## 2026-12-02 18:56-~19:10 PST, lead of batch 72 (q0165 closed and read in part; one continuation entered)
+done: merged main; closed q0165 (A-20261202-220619-cbbdd1b, 0.90 card-hours): both members cut by the 27-min wall before
+the crossing (P0S t = 32.27, P0C t = 53.30). Wrote PJ1/PJ2 and the continuation rule before reading
+(periodic_threshold/JOURNAL 18:59 PST, committed 1da6b29). Registered readers A-20261203-030111-216d84e,
+A-20261203-030109-1da6b29, A-20261203-030330-be45d4d (new script spread_partial.py), A-20261203-030333-2d5bc06; both
+figures looked at. Entered the ONE approved continuation (0074 item 9): P0C from its restart file, q0172, 0.5 card-hours,
+prediction P0C-cont written first (19:04 PST). OPEN.md, review section 25, STATUS, HANDOFF, RISKS 81, DISK line.
+established: PS2' (card t = 0 deposits equal processor ones); P0S ahead of P0C by 0.94 code units at t = 30 and growing
+[VERIFIED by the runs]; P0C 5 code units ahead of P0L by t = 45 (cloud or build, not separated).
+failed: PJ1 (P0C within 2 per cent of P0L; measured 4-41 per cent below); the 04:37 premise "P0C is P0L redone"; q0165's
+wall too short for both members (card cost of pcs and of the shape spread not measured before the entry).
+open: q0172; P0S's crossing (about 1.1 card-hours, approved by nothing); the fresh reader after the reset; (a), (d).

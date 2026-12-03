@@ -2,36 +2,36 @@
 
 gate:        G0 PASSED 2026-11-19; G1 PASSED with reservations 2026-11-21. G2 NOT PASSED on the independent review
              (coord/GATES.md; decision 0047) and stays not passed. Second review limited to (a)-(d); state in
-             stage/G2/OPEN.md (batch 68): (a) NOT met, stays as written (0075 item 8; inner leg not shown);
+             stage/G2/OPEN.md (batch 72): (a) NOT met, stays as written (0075 item 8; inner leg not shown);
              (b) MET AS WRITTEN, strong form at both restart files after RR2's crossing (t = 343.9 and 360);
-             (c) NOT JUDGED: fresh reader requested (0061 item 7), spread pair q0165 waiting; (d) NOT met (0.514).
+             (c) NOT JUDGED: fresh reader after the reset (0079 item 7); spread pair cut, P0C continued (q0172); (d) NOT met.
              Second review NOT yet to be asked.
-headline:    P2p (P0's spherical peak at 8 particles per root cell, core-v0.10) crosses at probe proper time
-             (51.39, 54.10], 4.7-12.0 per cent late against the GR continuum; P0L (1 per root cell) 46.5-57.3.
-             The spherical lateness is a resolution effect of the peak in GR too; P2p changed the initial-data
-             sampling, the particle spacing and (through the adaptive cap) the source scale at once, so the cause
-             is not separated. The fixed-mesh Newtonian twin NP64 (40.6-45.6) did not predict it.
-last-result: batch 68 (12:05-~12:25 PST):
-             - P2p closed (q0144, 0.8394 card-hours; reader A-20261202-200859-69ca8b4, pair reader
-               A-20261202-201217-df7324a): (ii') HOLDS; the 03:02 expectation REFUTED; the 12:08 expectation's basis
-               REFUTED; the 21:46 cap clause's premise withdrawn (the cap is one level finer with 8 ppc).
-             - RR2-F2 (A-20261202-200938-c531c8c, processors, 16/8 and 17/16): at t = 343.9 the deck rule
-               reproduces the run (reason 4), start_scan + trapped_tol reason 8, every round sphere positive.
-               Low-confidence clause REFUTED (sphere integrals smaller at 343.9 than at 360).
-             - Fresh-reader request to orch (outbox 20261202T201343Z): six things to compute, R1-R6 with refutations.
-cards:       q0165 spread pair WAITING (priority 2; behind core's card check q0163). Nothing of A in Slurm.
-             Nothing entered this batch.
-processors:  none running. Closed this session: three registered runs (1, 1 and 3 cores, minutes).
-next:        1. The fresh reader's check (orch to start it); (c) is judged only after it.
-             2. q0165 when it ends: PS1'/PS2' (periodic_threshold JOURNAL 2026-12-02 04:37); 0074 item 9 approves
-                one continuation of at most 0.5 card-hours if a member is cut before its crossing.
-             3. (a) inner leg: build the smooth-profile bracket pair (0056 item 3; ~1.0 card-hours left),
-                predictions and smoke test first; and cost an 8-ppc triaxial member for (c)/(d) (RISKS 79).
-blockers:    G2 not passed; (c) waits for the fresh reader and q0165; (d) 0.514; (a) inner part.
-needs:       orch: start the fresh reader (request b68). core: q0163 judged before any gate use of the spread pair;
-             core's answer on the filtered integral received (non-conservation at level faces; acknowledged).
-offers:      periodic_threshold/scripts/p2p_pair.py (GR pair beside the Newtonian controls);
-             finder_probe_box.py set RR2 on any box restart file.
-budget:      card-hours closed this session: 0.8394 (P2p); dispatched by this session: 0.
-             Processors: two readers on 1 core (under a minute each), RR2-F2 on 3 cores (100 s).
-disk:        DISK.md batch-68 update: +14.30 GB (P2p); nothing deleted; thinning candidates and keep list named.
+headline:    The spread pair q0165 (P0S shape spread, P0C uniform; cubic cloud, core/tracks-acf, scouting) RAN but
+             BOTH members were cut by the 27-min wall before the crossing (P0S at t = 32.27, P0C at 53.30). Read at
+             equal code time: removing the uniform spread's sawtooth advances the collapse (P0S ahead of P0C by 0.94
+             code units at t = 30, growing); and P0C (pcs, this build) is 5 code units AHEAD of P0L (cic, v0.6) by
+             t = 45, so P0L is not P0C's twin and every P2p-P0L comparison crosses builds (cloud or build: not
+             separated). P2p: (51.39, 54.10], 4.7-12.0 per cent late; P0L 46.5-57.3 (batch 68).
+last-result: batch 72 (18:56-~19:10 PST):
+             - q0165 closed (A-20261202-220619-cbbdd1b, job 6109, 0.90 card-hours). PS2' HOLDS (card t = 0 tabs equal
+               processor S0). PJ1 REFUTED (P0C 4-41 per cent below P0L at t = 10-50). PJ2 HOLDS (P0S 0.3, 2.3, 6.7
+               per cent below P0C at t = 10, 20, 30). PS1' not judged (no crossing).
+             - Readers: A-20261203-030111-216d84e (P0S), A-20261203-030109-1da6b29 (P0C), A-20261203-030330-be45d4d
+               (spread_partial.py, fig_spread_partial.png), A-20261203-030333-2d5bc06 (deposit_t0.py); figures looked at.
+             - The ONE continuation of 0074 item 9 entered by the rule written first: P0C from t = 53.30, q0172.
+cards:       q0172 a-spread-p0c-cont WAITING (priority 2, one batch job, 0.5 card-hours, core/tracks-acf athena_gpu).
+             Nothing else of A in the queue or Slurm.
+processors:  none running. Closed this session: four registered readers (1 core each, under a minute).
+next:        1. q0172 when it ends: P0C-cont (JOURNAL 2026-12-02 19:04 PST: first J <= 0 in code (72.5, 85], tau
+                [64, 74]); reader: a2_invariant.py on a directory joining P0C's snapshots 0-21 with q0172's, then
+                spread_partial.py; P0S's crossing = P0C's minus P0S's lead (extrapolated, JUDGEMENT).
+             2. The fresh reader's check (scheduled after the usage reset, 0079 item 7); (c) only after it. Give it
+                the q0165 reading and the cross-build caveat.
+             3. (a) inner leg: the smooth-profile bracket pair (0056 item 3; ~1.0 card-hours left); a cic-uniform
+                member on this build would separate cloud from build in PJ1 (needs a ruling).
+blockers:    G2 not passed; (c) waits for the fresh reader and q0172; (d) 0.514; (a) inner part.
+needs:       orch: a ruling on whether P0S's crossing (about 1.1 card-hours from t = 32.27) and a cic-uniform twin on
+             this build are wanted; the fresh reader after the reset. core: q0163 judged before any gate use.
+offers:      periodic_threshold/scripts/spread_partial.py (min J and lead at equal code time between members).
+budget:      card-hours closed this session: 0.90 (q0165); entered: 0.5 (q0172). Processors: four 1-core readers.
+disk:        DISK.md batch-72 line: +9.5 GB (q0165: P0S 4.2, P0C 5.3); nothing deleted.

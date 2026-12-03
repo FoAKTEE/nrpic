@@ -94,3 +94,8 @@ intermediate restart files peak.00001-00006 (t = 15-90) are candidates; keep pea
 at t = 104.47 that the second segment continued from) and peak.00008 (t = 105). RR2: keep peak.00012 (t = 330, before
 the crossing), peak.00013 (t = 343.9, probed by RR2-F2) and peak.00014 (t = 360, probed by RR2-F); peak.00001-00011
 are candidates.
+
+Batch 72 (2026-12-02 ~19:08 PST; du -sh by hand, not registered): q0165 A-20261202-220619-cbbdd1b adds 9.5 GB (P0S 4.2, P0C
+5.3; restart files 1.05 GB each, four and five). NOTHING deleted. Keep P0C rst/peak.00004.rst (t = 53.30, continued by
+q0172) and P0S rst/peak.00003.rst (t = 32.27, the only start for a P0S continuation); peak.00001-00002 of both are thinning
+candidates once q0172 is read. q0172 will write about 2-3 GB.
