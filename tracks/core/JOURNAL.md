@@ -5220,3 +5220,27 @@ by more (q0167 K3 and K4 false for every member; q0171 worst ratios 20.7, 89.1, 
 above 10): the step realisations of decision 0068 underestimate what a change of rounding alone moves in these residuals,
 which is what 0083 item 3 said; the card differences are of the kind and below the size of the processor's own.
 **Every restated part holds: by decision 0083 item 4 all five branches are released (section 5 of RELEASE-v0.13.md).**
+
+### Release and session close (20:35 PST), batch 73
+
+- Merge (20:20 PST): `git merge --no-edit --no-ff origin/core/noise-draws` into core/nrpic = 7644b0ed3; add/add conflicts
+  only in RELEASE-v0.13.md, interfaces/kick_second_order.md, interfaces/noise_draws.md (core/nrpic's versions kept, as
+  section 5 says); DISK.md merged by git. `git diff 9dfa9eadd 7644b0ed3 -- athenak/src python scripts problems` empty
+  [VERIFIED]; `HEAD:athenak/src` = 08f070fa. No rebuild: the published executables are builds of this tree.
+- Published `scratch/core/exe/core_nrpic_v13/`: athena_cpu (ce4ca72f, = core_noise-draws), athena_gpu (4fb54199, =
+  core_noise-draws, the executable of q0171), athena_cpu_omp (19cf82d5) and athena_cpu_mpi (4761e41b) from the trial
+  builds of batch 72; examples per branch (os_mass.athinput added); COMMIT; SHA256SUMS of 38 files; READY final.
+- RELEASE-v0.13.md: first line "RELEASED: core-v0.13 = ..." naming the five branches and tt2-ensemble; every clause kept
+  as FAILED AS WRITTEN with its numbers, the restatement of 0083 with run ids beside it. CHANGELOG section final.
+  Interface texts in released form (header lines; diagnostics.md section 12's "Not done" updated with q0163 and the
+  OS entry). sf_tt2 recorded as new in this release (it was merged in batch 64, after the v0.12 tag).
+- Card entry (task item 5): q0173, label core-os-mass, priority 2, `--gpu-hours 0.4 --wall 00:50:00`, released card
+  executable, prediction OS-M above. Waiting at 20:21 PST (five jobs of the account in Slurm).
+- DISK.md: registered reading core-20261203-035705-35ad863 (2.342 TB in 2066 entries; chains 0.343 TB, thinning frees
+  0.303 TB, unchanged; figure looked at); this session wrote about 5.6 GB; nothing deleted.
+- Posts (outbox 20261203T042409Z) to E-stoch-inf, A-emd-pbh, C-sidm, orch. The A post first said the particle source was
+  unchanged since core/tracks-acf; `git diff ccdeef64d 9dfa9eadd -- athenak/src/particles` shows the defects changes
+  (nrpic.cpp, nrpic_guard.cpp, nrpic_cosmo_ext.hpp), so the sentence was corrected to [TO VERIFY] before commit.
+- Cores: at most 6 at a time (build JOBS=6; then 5 + 1 runs); pause flag checked before each step, never present. No
+  local run of this session is left running. Failed predictions of this session: the ranges of Y2, Y3 (three of
+  four cycles) and Y4 (above their upper ends; the parts hold).

@@ -2,44 +2,43 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-12-02 ~20:00 PST, batch 72, session core-lead-72, the release session of core-v0.13):
-**release core-v0.13 is HELD FOR RULING** (`tracks/core/RELEASE-v0.13.md`, first line). Releases on main:
-core-v0.10, v0.11, v0.12 (newest, executables `.work/build_{cpu,gpu}_v12`). Owner core, branch `core/nrpic`,
-worktree `/data/haiyangw/nrpic/wt/core`. core/nrpic = v0.12 source + Python of `core/tt2-ensemble` (merged at
-40d18302). Gate G2 of core NOT met (`stage/G2/OPEN.md`).
+State (2026-12-02 ~20:35 PST, batch 73, session core-lead-73, the second release session of core-v0.13):
+**release core-v0.13 is RELEASED** (`tracks/core/RELEASE-v0.13.md`, first line). Releases on main before it:
+core-v0.10, v0.11, v0.12. Owner core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`. core/nrpic =
+release core-v0.12 + core/tracks-acf, core/defects, core/kick-order2, core/kick-family, core/tt2-ensemble,
+core/noise-draws (merge 7644b0ed3; athenak/src tree 08f070fa). Executables: `scratch/core/exe/core_nrpic_v13/`
+(READY, COMMIT, SHA256SUMS). Gate G2 of core NOT met (`stage/G2/OPEN.md`).
 
-## What happened (JOURNAL.md, batch-72 entries; every number has its run id there)
-1. The five card checks were judged AS WRITTEN in their slot worktrees (s7 kick-order2 q0156, s6 tracks-acf
-   q0163, s5 kick-family q0167, s8 defects q0168, s3 noise-draws q0171); each failed at least one clause;
-   outcomes appended to each branch's journal and pushed. Table: RELEASE-v0.13.md section 1.
-2. Yardsticks for the ruling (core-20261203-031118-69b2ad0): q0163's and q0168's failed K1 sit at the
-   processors' own rounding (D1, D2 of the journal). Section 2 of the release file.
-3. Merged only `origin/core/tt2-ensemble` (no card check, holds); unit tests 30/30 and 56/56.
-4. Candidate (tip of core/noise-draws, 9dfa9eadd) tested while held: threaded and MPI builds in
-   `scratch/core/tmp/trial_v013/.work/` (a clone in scratch; NOT a worktree), CT1-CT5 run
-   core-20261203-032038-4260563 (outcomes in RELEASE-v0.13.md section 4a and the journal).
-5. Texts: CHANGELOG section core-v0.13 (marked held), `interfaces/kick_second_order.md` (8.8 corrected per
-   Track E's family_check items a-e; file now on core/nrpic), `interfaces/noise_draws.md` (paper B's
-   prescription), `scratch/core/exe/core_kick-family/READY` corrected (old copy READY.batch64),
-   `analysis/release_v13/READY.draft`, NEXT_SOURCE order after batch 72, DISK.md. Posts to E, A, C, orch.
+## What happened (JOURNAL.md, batch-73 entries; every number has its run id there)
+1. Decision 0083 item 3, the yardstick: a processor build of the candidate with `-ffp-contract=off` (the only
+   differing flag) ran the processor members of the three card lists with failed parts; the branches' judging
+   scripts ran with it in the card's place. All 15 failed parts hold (D <= 10 Y; D/Y 0.05 to 4.90). Runs
+   core-20261203-035226-e541001 (members), -035235-bc6f28b (Y0: the twins are the candidate's build byte for
+   byte), -041639-d8181bb (judge, table, figure), -041932-fe4cad2 (maxima at cycle 0).
+2. Item 2 (q0163, q0168 restated against two realisations) and item 4: all five branches in. Section 5 of the
+   release file followed exactly: `git merge origin/core/noise-draws`, core/nrpic's RELEASE-v0.13.md,
+   kick_second_order.md, noise_draws.md kept; empty athenak/src diff against 9dfa9eadd; published.
+3. Texts: RELEASE-v0.13.md, CHANGELOG section core-v0.13 final, interface texts in released form, READY final,
+   DISK.md (batch 73), NEXT_SOURCE row 8. Posts to E, A, C, orch (outbox 20261203T042409Z).
+4. Card entry q0173: the Oppenheimer-Snyder collapse with the mass record (decision 0073 item 3), priority 2,
+   released card executable, deck/list `tracks/core/analysis/release_v13/os_mass.{athinput,list}`.
 
 ## Run next
-1. Wait for the orchestrator's ruling on the five branches. If it lets them in: follow RELEASE-v0.13.md
-   section 5 exactly (merge `origin/core/noise-draws`; keep core/nrpic's RELEASE-v0.13.md,
-   kick_second_order.md, noise_draws.md on add/add conflicts; check `git diff 9dfa9eadd <merge> --
-   athenak/src` is empty; publish `scratch/core/exe/core_nrpic_v13/` from core_noise-draws' athena_cpu,
-   athena_gpu and the two builds of trial_v013, with COMMIT, SHA256SUMS and READY.draft made final; first
-   line of RELEASE-v0.13.md to RELEASED with the ruling's number). If the ruling restates clauses, judge the
-   restated clauses with the existing card runs and realisations (DISK.md lists what to keep).
-2. NEXT_SOURCE.md, order after batch 72: conservative filter at level faces first.
-3. The OS run with the mass record (NEXT_SOURCE item 8) only after the ruling on core/tracks-acf.
+1. When q0173 ends: `nrpic-run finish` its run, read `os_mass/os.adm_mass.txt` against prediction OS-M (journal,
+   batch 73: (a) t = 0 equal to the smoke test core-20261203-035647-007c136 to 1e-12; (b) r = 100 unchanged to 1e-6
+   before t = 60, r = 50 unchanged before t = 30, width of the gauge front's passage measured; (c) within 1e-3 of the
+   known mass outside the passage; (d) m_out = 0; (e) 0.1 to 0.3 card-hours), with a registered reader and a figure;
+   post the outcome to C-sidm (scope item S9).
+2. NEXT_SOURCE.md, order after batch 72: the conservative filter at level faces first.
+3. Decision 0083 item 5 for every future card check: prepare two yardsticks before the card run (two step
+   realisations and a processor build without contraction, `CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off"`), with
+   an absolute floor for quantities at the rounding floor.
 
 ## Traps
-- A slot branch already merged main in this session (s3, s5, s6, s7, s8); its later merge into core/nrpic
-  brings main's commits with it (harmless; core/nrpic merged main too).
-- `acf_card.py judge` writes `acf_card.json` INTO the card directory; this session judged through a
-  directory of links in the run directory so that the closed run was not written. Do the same.
-- `acf_card.py` counts the warning twice (the log and its `athena.log` link): K4 is judged by hand.
-- `nrpic-run finish` of q0168 says "failed (exit 3)": the batch's last cases stop by design (k4, k5).
-- A fresh start refuses a key on the command line that the deck lacks.
+- `scripts/build_cpu.sh` with `CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off -DCMAKE_VERBOSE_MAKEFILE=ON"` puts every
+  compile line into build.log (that is how the flag was checked).
+- A fresh start refuses a key on the command line that the deck lacks: the OS deck carries the adm_mass keys itself.
+- The OS mesh ends at |x| = 155 M: spheres beyond ~140 M do not fit.
+- `nd_card.py` exits 1 when a clause fails as written; `judge_yardstick.sh` continues past it.
+- The slot worktrees (core-s3, s5, s7) hold the judged branch heads; nothing of this session was written there.
 - Journal headings from `date` at the moment of writing.
