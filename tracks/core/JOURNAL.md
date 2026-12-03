@@ -5178,3 +5178,45 @@ M_adm/(1 + 1/2r)^3 - 1 = 8.7e-8 at r = 25 (1.0612080924 against 1.061208) and th
 - (e) cost: 0.1 to 0.3 card-hours (five members to 25 M took 0.336, run core-20261129-041101-63301bc).
 Refuted: (a) by a difference above 1e-12; (b) by a move above 1e-6 at r = 100 before t = 60; (c) by a record outside the
 passage beyond 1e-3; (d) by m_out other than 0; a stop of the run before t = 60 refutes the plan, not the record.
+
+### Outcomes of the yardstick (20:20 PST): runs core-20261203-035226-e541001 (contraction-off members, 13 runs, 1432 s for C_64), core-20261203-035235-bc6f28b (Y0 members), judge core-20261203-041639-d8181bb, maxima core-20261203-041932-fe4cad2
+
+Figure `table/fig_yardstick.png` of the judge run looked at: every card difference (red) lies below its bar 10 Y; D/Y
+between 0.05 and 4.9 (cosmetic: the part numbers 10 to 15 crowd on the right panel's axis).
+
+| entry | part | D (card - proc) | Y (off - proc) | D/Y | verdict (0083) |
+|---|---|---|---|---|---|
+| q0156 | K3(ii) rms(H) max, C_BP | 1.562e-6 | 3.189e-7 | 4.90 | HELD |
+| q0156 | K3(ii) rms(H) max, C_BM | 5.421e-7 | 2.889e-6 | 0.19 | HELD |
+| q0156 | K3(i) rms\|M\| median, C_64 | 1.521e-4 | 2.906e-3 | 0.05 | HELD |
+| q0156 | K4 cycle 21 | 1.045e-5 | 1.455e-4 | 0.07 | HELD |
+| q0167 | K3(ii) rms(H) max, C_pi_P / C_flow_P / C_time_P | 1.562e-6 | 3.189e-7 | 4.90 | HELD (each) |
+| q0167 | K3(ii) rms(H) max, C_pi_M / C_flow_M / C_time_M | 5.421e-7 | 2.889e-6 | 0.19 | HELD (each) |
+| q0167 | K4 pi cycle 11 | 1.454e-6 | 1.347e-5 | 0.11 | HELD |
+| q0167 | K4 flow cycle 17 | 6.220e-6 | 6.537e-5 | 0.10 | HELD |
+| q0167 | K4 flow cycle 25 | 2.643e-5 | 3.031e-4 | 0.09 | HELD |
+| q0171 | K2 column 16 SRi, absolute | 8.773e-17 | 3.252e-16 | 0.27 | HELD |
+| q0171 | K2 column 16 USi, absolute | 7.617e-17 | 3.147e-16 | 0.24 | HELD |
+
+(The K3(ii) values of the members pi, flow, time are the same numbers as q0156's: the maxima sit at cycle 0, before the
+option acts, where every label starts from the same slice.)
+
+Predictions judged:
+- **Y0 HELD**: the candidate's contracting build writes BP, BM and B_pi_P byte for byte (3 x 46 files, 0 differ): the twins
+  of the branch builds are the candidate's contracting build on these decks.
+- **Y1 HELD**: Y = 3.19e-7 (C_BP) and 2.89e-6 (C_BM), both maxima at cycle 0 (run -041932-fe4cad2: off 3.19e-7, 6.9e-8,
+  4.4e-9 at cycles 0, 1, 2; card 1.56e-6, 1.3e-9, 1.2e-9); D/Y 4.90 and 0.19, inside [0.1, 10].
+- **Y2 range FAILED, part HELD**: Y = 2.9e-3, six times above my upper end 5e-4 (and 74 times the step realisations'
+  median 3.9e-5); the contraction alone moves the rms of M at 64^3 more than the card does. My worry (the card's own sin,
+  cos, exp) did not matter here.
+- **Y3 range FAILED at three of four cycles, parts HELD**: Y = 1.46e-4 (q0156 c21), 6.5e-5 (flow c17), 3.0e-4 (flow c25)
+  above my upper end 5e-5; 1.35e-5 (pi c11) inside.
+- **Y4 range FAILED (just), parts HELD**: |Y| = 3.25e-16 and 3.15e-16, above my upper end 3e-16; D <= 10 Y with margin 3.7
+  and 4.1.
+- **Orchestrator's prediction (0083 item 3) HELD**: Y of rms(H) at the first records 3.2e-7 and 2.9e-6, inside [1e-7,
+  1e-5]; Y of the reduction ratio (K4) 1.3e-5 to 3.0e-4, all above 2e-6; Y below a tenth of D nowhere.
+Also on record: judged AS WRITTEN with the contraction-off run in the card's place, the clauses fail as the card's did and
+by more (q0167 K3 and K4 false for every member; q0171 worst ratios 20.7, 89.1, 58.2, 94.1 in SRa, SRi, USi, UTi, all
+above 10): the step realisations of decision 0068 underestimate what a change of rounding alone moves in these residuals,
+which is what 0083 item 3 said; the card differences are of the kind and below the size of the processor's own.
+**Every restated part holds: by decision 0083 item 4 all five branches are released (section 5 of RELEASE-v0.13.md).**
