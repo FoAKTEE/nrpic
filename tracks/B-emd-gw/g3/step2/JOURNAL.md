@@ -357,3 +357,41 @@ of one to a = 64) and <= 0.03 at a = 49, 66 (G3-2's band); smaller than the 64/1
 0.014, 0.033, 0.0008, 0.038) at a = 25, 32 and 66, as a converging mesh error would be. |Delta R| stays
 above e_m8 at a = 32 (needs a term >= 0.024). Refuted if the 256 term exceeds the 64/128 half at two
 or more of a = 25, 32, 66 (then the mesh error does not fall with the cell) or if e_m8 covers a = 32.
+
+## 2026-12-02 19:40 PST: outcomes of M8 (K1, K2, G3-2, E2', G3-5) and of the budget with M8; K3 not read
+
+Runs: reader B-20261203-030511-ac62c8b (`read_m8.py --final`, closed; m8_final.png looked at: the three
+band powers lie on one another from a = 2.25 to 143; the K2 ratio is a flat line at one; the G3-2 ratio
+stays inside 0.98-1.03 and drops from 1.021 at a = 121 to 0.998 at a = 132 and 0.990 at a = 143; Mr of
+M8 lies below q0107 and far below q0060). Its first try B-20261203-030023-2aa3b50 was stopped: the
+memory-mapped cold reads ran at 1.3 MB/s per process (on record; the fix reads each dump sequentially
+first). Budget B-20261203-033830-2d9aff0 (budget_m8.png looked at). Card time from sacct (ElapsedRaw of
+the 17 jobs 6002-6115): 13.82 card-h.
+- K1: peak card memory 40553 MiB = 39.6 GiB in all 17 segments: FAILED AS WRITTEN (40-48 GiB) by
+  0.4 GiB, not refuted (bound 70 GiB). a = 143 reached (t = 21.916, cycle 2806) without a guard stop
+  (no pop.guard.txt): HOLDS. K_max after t = 9 at most -8.6e-4 < 0: HOLDS.
+- E2' (8.0-16.4 card-h, refuted above 20): 13.82 card-h, HOLDS.
+- K2 (M8/q0060 band amplitude within 2 per cent at every common dump to a = 132): 21 common dumps
+  t = 1..21, largest |ratio - 1| = 1.04e-4. HOLDS, by a factor 200 inside its band; eight against one
+  particle per cell at 256^3 moves the band as little as at 128^3 (G3-1: 1e-5 to 6e-4).
+- G3-2 (M8/q0107 within 0.97-1.03 to a = 132; refuted above 5 per cent at 64, 100, 132): 1.0119
+  (a = 64), 1.0110 (a = 100), 0.9982 (a = 132.25); largest |ratio - 1| to a = 132 is 0.0212 (a = 121);
+  0.9899 at the last dump (a = 143). HOLDS at every dump. The mesh error of the 0.014 band at 128^3 and
+  8 ppc is at most 2.1 per cent in amplitude to a = 132 [VERIFIED by this run].
+- G3-5 (Mr <= 0.10 at a = 132): M8 0.0404 (q0107 0.0568, q0060 at 1 ppc 0.177). HOLDS, and inside my
+  prediction of 19:00 (0.03-0.07). The 8-per-cell constraint level falls by 1.4 from 128^3 to 256^3.
+- K3: NOT READ. The catalogue run B-20261203-030028-e16f186 (friends-of-friends on 2^27 particles, two
+  workers) had not finished one catalogue after 38 min (my cost prediction, 10-40 min per catalogue and
+  30-120 GB per worker, failed: one worker at 88 GB); [JUDGEMENT, untested] the per-halo loop of
+  analyze.halo_catalog scans all 1.3e8 labels once per halo. Stopped at the end of this session (below)
+  if it has not ended; K3 needs a catalogue routine that sorts the labels once.
+- Budget with M8 (prediction 19:07): mesh014_256 = 0.0001, 0.0054, 0.0113, 0.0127, 0.0013 at
+  a = 16, 25, 32, 49, 66 (m(2a) = 1.0001, 1.0058, 1.0119, 1.0109, 0.9987). The part "<= 0.01 at a <= 32"
+  FAILED AS WRITTEN at a = 32 (0.0113); "<= 0.03 at 49, 66" holds; smaller than the 64/128 half at
+  a = 25, 32, 66 (0.0054 < 0.014, 0.0113 < 0.033, 0.0013 < 0.038): HOLDS, the mesh term of the 0.014
+  member falls from 64->128 to 128->256 at those epochs (not at a = 49, where the 64/128 half was
+  0.0008). e_m8 = 0.045, 0.018, 0.016, 0.025, 0.062: |Delta R|/e_m8 = 0.09, 0.98, 1.66, 0.34, 0.38.
+  With the M8 term a = 25 is covered (0.98) and a = 32 is not (1.66 e_m8): as predicted; not refuted.
+  [JUDGEMENT] The term is shown beside e, not inside A12's definition, which already holds the
+  64/128 change of R_rel; whether the 128/256 change of the 0.014 member should replace or join it is
+  for the gate review. The PM leg (running) is still the one unmeasured term of the reference.

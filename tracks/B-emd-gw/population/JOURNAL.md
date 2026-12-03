@@ -1755,3 +1755,11 @@ per-mode band power of M8 against q0107 (128^3, 8 ppc, same gauge) within 0.97-1
 to a = 132; refuted above 5 per cent at any of a = 64, 100, 132, and then the mesh error is quoted
 as that difference with no order. Card time E2' (replacing E2): 8.0-16.4 card-h (mem_fit band);
 refuted above 20.
+
+## 2026-12-02 19:41 PST (lead of batch 72): M8 judged against K1-K3 (2026-11-27 19:02), G3-2 and E2' (2026-12-01 04:39) (pointer)
+
+Outcomes in `../g3/step2/JOURNAL.md`, entry 2026-12-02 19:40 (reader B-20261203-030511-ac62c8b):
+K1 memory part failed as written (39.6 GiB against 40-48, not refuted), a = 143 without a guard stop
+and K_max < 0 after t = 9 hold; K2 holds (M8/q0060 within 1.0e-4 at 21 common dumps); G3-2 holds
+(M8/q0107 1.012, 1.011, 0.998 at a = 64, 100, 132; at most 0.021 off one to a = 132); E2' holds
+(13.82 card-h); K3 not read (the catalogue run on 2^27 particles did not end in the session).
