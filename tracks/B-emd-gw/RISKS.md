@@ -82,3 +82,18 @@ column names the measurement that decides. Sources: `scope/SCOPE.md` section 8,
 - R45 (new): M64a's Mr = 0.103 at a = 132 trips the section-5 trigger whose remedy does not fit a 64^3
   member; the a = 66 mesh term (0.057, the largest term there) rests on it. Ruling asked.
 - R43 update: M8 at 803 GiB (t = 20.5), about 860 GiB at its end; within decision 0072 item 2.
+
+## Batch 72 (2026-12-02)
+- R30 RETIRED: M8 ran as measured: 39.6 GiB peak, 13.82 card-h (sacct), 863 GiB on disk; G3-2 holds.
+- R29 update: the halo catalogue of M8 (K3) is not read; FoF on 2^27 particles did not finish one
+  catalogue in 40 min with analyze.halo_catalog (B-20261203-030028-e16f186, stopped). Response: a
+  catalogue routine that sorts labels once, then rerun on processors. Until then halo counts are
+  quoted at 1 ppc only, with GM3's failure beside them.
+- R44 update: with M8's 128/256 mesh term beside e, |Delta R| at a = 25 is covered (0.98 e_m8); at
+  a = 32 it stays 1.66 e_m8. The PM leg (B-20261203-030147-148a354, running) is the last term.
+- R46 (new): closing a run of about 0.9 TB (`nrpic-run finish`) takes hours at the disk rate seen
+  (about 36 MB/s while other reads run), longer than a session; a session-bound finish dies with
+  the session and keeps no cache. Response: start it detached (setsid nohup) and say so in HANDOFF;
+  read the run's outputs while it hashes (they no longer change).
+- R47 (new): cold memory-mapped reads of 256^3 dumps ran at about 1.3 MB/s per process (first M8
+  reader, stopped); sequential reads first (read_m8.py --final) brought 87 dumps to 33 min.

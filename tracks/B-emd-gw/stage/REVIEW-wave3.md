@@ -855,3 +855,22 @@ three new terms (B-20261202-232541-75df202) and the constraint levels side by si
 
 Departure on record: q0157 was read while `nrpic-run finish` hashed it (its chain ended at 12:05;
 nothing wrote into it); q0158 was closed before the budget ran.
+
+## Batch 72 (lead, 2026-12-02 18:55-19:55 PST): M8 (q0127) read from its artefacts
+
+No helper packages ran since batch 71. M8 ended at 17:41 PST and was read with a registered reader
+against predictions written before it (B-20261203-030511-ac62c8b; m8_final.png looked at); the budget
+with M8 beside it (B-20261203-033830-2d9aff0; budget_m8.png looked at); M8's directory by kind
+(B-20261203-030228-63008f6; m8_disk.png looked at).
+
+| Package / run | Confirmed | Not confirmed / wrong | What the track does |
+|---|---|---|---|
+| M8 (q0127, B-20261201-143118-79d4c7a; 13.82 card-h) | G3-2 (1.012, 1.011, 0.998 at a = 64, 100, 132); K2 (1.0e-4); G3-5 (Mr 0.040); K1 guard and K_max; E2' | K1 memory failed as written (39.6 GiB < 40); K3 not read (catalogue too slow) | G3-2 closed; K3 needs a faster catalogue routine (HANDOFF) |
+| Budget with M8 | 128/256 mesh term of the 0.014 member smaller than 64/128 at a = 25, 32, 66; a = 32 not covered | "<= 0.01 at a = 32" failed as written (0.0113) | term shown beside e (A12 unchanged); PM leg running for e_pm |
+| PM leg (B-20261203-030147-148a354) | PM-a in part: both members started on a 64^3 Fourier mesh with 128^3 particles (the TO VERIFY of A12 R1) | - | next session closes and reads it (newton_wave.py on the 64^3 members) |
+
+Departures on record: the M8 readings ran while its close (`nrpic-run finish`) had not yet been done
+(the chain had ended; nothing writes into it); the session-bound finish was stopped and restarted
+detached at the end (R46). The first PM-leg start (B-20261203-030017-e031838) had no restart files
+and was stopped after one minute and restarted with them; the first reader try was stopped for its
+read rate. All three are closed as stopped.

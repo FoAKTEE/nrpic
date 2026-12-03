@@ -726,3 +726,19 @@ it the budget no longer covers |Delta R| at a = 32.
 departure: q0157 was read while its checksums were being taken (ended at 12:05, nothing writes).
 open: Newtonian 64^3 PM leg (R1); ruling on M64a; M8 end; F256; G3-8; note, ledger, verifier.
 Card-hours this session: none run. Details: g3/step2/JOURNAL.md 15:05, 15:27.
+
+## 2026-12-03T02:55Z-03:55Z  lead batch 72  runs B-20261203-030147-148a354 (PM leg, running), -030511-ac62c8b, -033830-2d9aff0, -030228-63008f6; stopped: -030017-e031838, -030023-2aa3b50, -030028-e16f186
+did: read M8 (q0127, ended at a = 143, 13.82 card-h) against K1-K3, G3-2, E2' and a new G3-5
+prediction; wrote PM-a..c and started the approved Newtonian 64^3 PM leg (two members, one core each,
+restart files every 0.25 in t); budget with M8's 128/256 term beside e; DISK.md by kind for M8 (863 GiB,
+74 restart files of 529 GiB named by no reading); stage/G3/OPEN.md with the budget table; ack of 0082;
+outbox to orch.
+found: G3-2 holds (M8/q0107 0.998-1.012 at a = 64-132, at most 2.1 per cent off); K2 holds (1e-4);
+G3-5 holds for M8 (0.040); the 0.014 member's mesh term falls from 64/128 to 128/256 at a = 25, 32, 66;
+with it |Delta R| is covered at a = 25 and not at a = 32 (1.66).
+failed: K1 memory part (39.6 GiB, as written); budget part "<= 0.01 at a = 32" (0.0113); my K3 cost
+estimate (one catalogue > 40 min, one worker 88 GB); the first reader (mapped reads 1.3 MB/s); the
+first PM start (no restart files). K3 not read.
+changed my mind about: a 0.9 TB close fits in a session (it does not: hours); restarted it detached.
+open: e_pm (PM leg); K3 with a faster catalogue; F256; G3-8; note, ledger, verifier.
+Card-hours this session: none run (M8's 13.82 were used by its chain, now closed in the records).
