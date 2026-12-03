@@ -73,12 +73,13 @@ def test_additions_file_is_valid():
     # asked for by A, C, D, F; orch informed) + 6 of kb lead batch 56 (fetched by tensor_sota and
     # future_work, decisions 0057 item 5 and 0058) + 3 of kb lead batch 62 (fetched by gauge_tt2,
     # decision 0069 item 2(e)) + 4 of kb lead batch 65 (asked for by Track E, decision 0075) + 4 of
-    # kb lead batch 67 (Track E, decisions 0076 item 3 and 0077 item 1(i)): 95 rows read, 779 papers
+    # kb lead batch 67 (Track E, decisions 0076 item 3 and 0077 item 1(i)) + 9 of kb lead batch 74
+    # (novelty search F1/F2, decision 0085 item 3(c)): 104 rows read, 788 papers
     ids = {r["id"] for r in rows}
-    assert len(rows) == 95 and MM.check_additions(rows, base, groups) == []
+    assert len(rows) == 104 and MM.check_additions(rows, base, groups) == []
     assert "gr-qc/0608095" not in ids
     full = MM.load_full_manifest()
-    assert len(full) == 684 + 95 and len({r["id"] for r in full}) == 779
+    assert len(full) == 684 + 104 and len({r["id"] for r in full}) == 788
 
 
 def test_additions_checks(tmp_path):

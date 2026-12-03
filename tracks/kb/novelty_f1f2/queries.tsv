@@ -1,0 +1,36 @@
+# qid	family	query (INSPIRE literature search syntax; --size 25; sort mostrecent as the tool sets it)
+a1	a	t "stochastic inflation" and t "momentum constraint"
+a2	a	fulltext "stochastic inflation" and fulltext "momentum constraint" and fulltext "noise"
+a3	a	t "stochastic" and t "ultra-slow-roll"
+a4	a	t "stochastic" and t "beyond slow roll"
+a5	a	fulltext "stochastic inflation" and fulltext "momentum constraint" and fulltext "violated"
+a6	a	t "separate universe" and t "momentum constraint"
+b1	b	fulltext "stochastic inflation" and fulltext "real part" and fulltext "cross-correlation" and fulltext "noise"
+b2	b	t "stochastic inflation" and t "phase space"
+b3	b	fulltext "stochastic inflation" and fulltext "commutator" and fulltext "classicalization"
+b4	b	fulltext "stochastic inflation" and fulltext "imaginary part" and fulltext "noise correlation"
+b5	b	t "quantum-to-classical" and t "stochastic inflation"
+b6	b	t "stochastic inflation" and t "path integral"
+c1	c	fulltext "lattice" and fulltext "initial conditions" and fulltext "net momentum" and fulltext "inflation"
+c2	c	fulltext "left-moving" and fulltext "right-moving" and fulltext "lattice" and fulltext "preheating"
+c3	c	fulltext "LATTICEEASY" and fulltext "bug"
+c4	c	fulltext "stochastic" and fulltext "lattice" and fulltext "inflation" and fulltext "hermitian symmetry" and fulltext "momentum"
+c5	c	t "lattice" and t "initial conditions" and t "inflation"
+c6	c	fulltext "lattice" and fulltext "inflation" and fulltext "travelling waves" and fulltext "initial conditions"
+c7	c	fulltext "stochastic inflation" and fulltext "lattice" and fulltext "anisotropy" and fulltext "realisation"
+d1	d	t "stochastic inflation" and (t "Ito" or t "Stratonovich")
+d2	d	fulltext "stochastic inflation" and fulltext "Ito" and fulltext "Stratonovich" and fulltext "time variable"
+d3	d	t "stochastic inflation" and t "gauge"
+d4	d	t "stochastic inflation" and (t "next-to-leading" or t "beyond leading" or t "higher order")
+d5	d	t "stochastic" and t "inflation" and t "non-Gaussian noise"
+d6	d	fulltext "stochastic inflation" and fulltext "second order" and fulltext "slicing" and fulltext "noise"
+d7	d	t "stochastic inflation" and t "anomalies"
+e1	a	fulltext "stochastic inflation" and fulltext "net momentum"
+e2	a	fulltext "stochastic" and fulltext "momentum constraint" and fulltext "homogeneous" and fulltext "residual" and fulltext "inflation" and fulltext "noise"
+e3	b	fulltext "stochastic inflation" and fulltext "Wronskian" and fulltext "noise" and fulltext "classical"
+e4	c	fulltext "standing waves" and fulltext "lattice" and fulltext "initial conditions" and fulltext "inflation" and fulltext "random phases"
+e5	c	fulltext "lattice" and fulltext "random phase" and fulltext "two independent" and fulltext "preheating"
+e6	x	refersto:arxiv:2512.14649
+e7	x	refersto:arxiv:2502.06783
+e8	x	refersto:arxiv:2401.08530
+e9	d	fulltext "stochastic inflation" and fulltext "time variable" and fulltext "non-Gaussianity" and fulltext "ambiguity"

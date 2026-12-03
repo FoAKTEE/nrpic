@@ -1818,3 +1818,24 @@ Entry b74-1 (2026-12-03T22:20Z): state and predictions, written before any outsi
 - P-Q (INSPIRE queries): hit counts between 0 and a few hundred per query; the most specific queries for F1
   ("net momentum" with "stochastic inflation" or "lattice initial conditions") give 0 to 5 hits and none
   relevant. Refuted by a relevant hit in a specific query.
+
+Entry b74-2 (2026-12-03T22:42Z): what was queried and fetched; predictions of run A (ingest and query table).
+- 35 INSPIRE queries (tracks/kb/novelty_f1f2/queries.tsv; answers in kb-data/meta/inspire/query/, 22:16-22:21Z).
+  e6-e8 (refersto:arxiv:<id>) were NOT honoured by the service as sent (25376 hits each, the newest records
+  of the whole database): recorded as a failed query form, not as a result. Fetched, one id per call, nine
+  sources (the cap was ten): 2008.07497, 1703.00447, 1807.09057, 2605.00476, 1806.10126, 2303.17375, 2609.19478,
+  2006.14597 (e-prints, all ok); 0809.4904 e-print FAILED ("truncated gzip stream", no marker), then its PDF ok.
+  Ids taken from INSPIRE records of the hits (titles match), not from memory; my remembered id 2109.12898 for
+  Cruces-Germani "Foundations" was WRONG (it is 2107.12735, already in the corpus): not fetched.
+- Already read at the source (22:22-22:40Z, raw store, untrusted, nothing executed): 2006.15122v3 main.tex
+  L2753-2757, 2102.01031v2 mainV2.tex L1166-1171, 2008.07497v3 main8_1strevision.tex L815, L1900-1905,
+  1703.00447v4 StochaAttractor.tex L371, L414-422, L454, L531-537, 2303.17375v2 L765, L878-879, 0809.4904v2 PDF
+  pp. 6-7 (Sec. IV, Eqs. 34-35, 41 and the LATTICEEASY paragraph), 2610.32592v1 (thesis) appendix.tex L452-467,
+  chap_SINR.tex L248, chap_SIGR.tex L185, L634, conclusion.tex L28; 2605.00476v1 main.tex L215, L534;
+  1806.10126v2 L86-101; 1506.04732 stochacorr.tex L66-116; 2411.12465 main.tex L38, L241.
+- I (run A, ingest of the nine with --remap-claims, equation tags, vectors, vector check): the eight TeX sources
+  parse "ok"; 0809.4904 (PDF only) parses "review" or "failed" (the ingest is built for TeX) and is then listed
+  as such, not forced; no claim row changes (none points into these papers). Refuted by a TeX source not "ok"
+  or by a changed claim row.
+- Q (run A, query_table.py): 35 queries, none missing, zero-hit queries a1, a6, b5, c5, d4, d5, e1, the same
+  table as the scratch test of the script (22:40Z). Refuted by any difference.
