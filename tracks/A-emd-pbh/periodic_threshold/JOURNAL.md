@@ -2553,3 +2553,17 @@ against S0 A-20261202-122719-9f59c46 on core/tracks-acf athena_cpu):
   its t = 0 tabs and its histories after one cycle equal S0's P0cic byte for byte (comment lines skipped).
 - SU1: U13 (P0C's deck on v0.13) equals S0's P0U byte for byte. Refuted: any differing file (then v0.13 and
   core/tracks-acf differ on this deck, and P0K against P0C crosses builds as P0C against P0L does).
+
+### Outcome of the smoke test (run A-20261203-222124-75985a3, completed, 2 cores, 2:28 and 2:56 per one-cycle member; deposit_t0/fig_deposit_t0.png looked at) and the entries - 14:25 PST (date printed 14:24:44)
+- SK1 HOLDS: K13 (P0K's deck and arguments on core-v0.13 athena_cpu) exits 0; 18 of 18 files (t = 0 tabs and the
+  histories after one cycle, comment lines skipped) equal S0's P0cic on core/tracks-acf byte for byte; E at the peak
+  1.444236 in both; max |dE|/rho_m against P0cic 0. [VERIFIED]
+- SU1 HOLDS: U13 (P0C's deck on v0.13) equals S0's P0U on core/tracks-acf, 18 of 18 files byte for byte. So on
+  processors core-v0.13 and core/tracks-acf give the same bytes on both decks, which core's message of 04:24Z stated as
+  expected but not tested. The figure shows K13 on P0cic and U13 on P0U along the line, the pcs sawtooth 0.0029 rho_m
+  below the cic one. What it does not say: that the two CARD executables compute alike (different builds of the same
+  source paths; card runs are not byte-reproducible anyway) [JUDGEMENT: P0K against P0C then differs in the cloud and
+  in card rounding only].
+- Entered (single jobs, priority 2, decision 0083 item 6): q0174 a-spread-p0s-cont (P0S_cont, core/tracks-acf card
+  build, wall 1 h, 1.0 card-hours requested) and q0175 a-spread-p0k (P0K, core-v0.13 card build, wall 55 min, 0.92
+  requested; expected use 0.5-0.8). Both WAITING behind five jobs in Slurm at 14:24 PST.
