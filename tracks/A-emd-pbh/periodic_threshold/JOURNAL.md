@@ -2448,3 +2448,31 @@ d ln J/dt = -0.06 at t = 30, so a lead of 1 code unit shows as about 6 per cent 
   holds, P0L stands in for P0C's late evolution and the continuation goes to P0S (from rst/peak.00003.rst at
   t = 32.27; 0.5 card-hours take it to about t = 62 at 0.51 s per cycle: enough to see the sawtooth reading's
   crossing, not the resolution reading's); if PJ1 fails, it goes to P0C (to its crossing, about 20 minutes).
+
+### Outcome of the partial reading (readers A-20261203-030111-216d84e P0S, A-20261203-030109-1da6b29 P0C, a2_invariant.py --n 64; pair A-20261203-030330-be45d4d spread_partial.py, fig_spread_partial.png looked at; t = 0 tabs A-20261203-030333-2d5bc06 deposit_t0.py, fig_deposit_t0.png looked at) - 19:04 PST (date printed 19:03:56)
+- PS2' HOLDS: the card t = 0 tabs equal the processor S0 tabs (card P0C against S0 P0U: max |dE| = 0; card P0S: E at
+  x = -0.0098 is 1.46065, jumps 0.069 and 0.26 per cent at the faces 0.3125 and 0.625, below 0.3). [VERIFIED]
+- PJ1 REFUTED: P0C's min J lies 4.0, 13.4, 22.7, 31.6, 41.0 per cent BELOW P0L's at t = 10, 20, 30, 40, 50 (refuted
+  beyond 5). P0C is ahead of P0L by 0.8, 2.6, 3.9, 4.5, 4.7 code units at t = 10-50 (lead at equal J; the bump at t = 2.5-5
+  is the linear interpolation of P0L's ln J over its 10-unit snapshots, not a property of the runs). P0C and P0L
+  differ in the cloud (pcs against cic; t = 0 tabs within 0.0029 rho_m) and the build (core/tracks-acf on v0.12
+  against v0.6; S0d: cic tab at t = 0 identical); which of the two carries the 5 units is NOT separated. Consequence:
+  P0L is not P0C's twin, the 04:37 premise "P0C is P0L redone" is wrong for the evolution, and every comparison of a
+  v0.10 member (P2p) with P0L (v0.6) is a comparison across builds whose size here is about 5 code units by t = 45.
+- PJ2 HOLDS: P0S's min J is below P0C's at every snapshot after t = 7.5, by 0.3, 2.3, 6.7 per cent at t = 10, 20, 30
+  (predicted 3 to 30 at t = 30), the lead growing 0.04, 0.37, 0.63, 0.94 code units at t = 10, 20, 25, 30 and still
+  accelerating. The sawtooth reading's deficit above 50 per cent at t = 30 is not seen. So removing the sawtooth (with
+  its peak deficit) advances the collapse, in the direction of the resolution reading, by an amount not yet large.
+- PS1' not judged (no crossing in either member).
+- Continuation by the rule: PJ1 failed, so the ONE continuation (0074 item 9) goes to P0C, from rst/peak.00004.rst
+  (t = 53.30 from the log's termination line; the header holds tlim 97.5, snap_dt 2.5, uniform, finder off), one job,
+  athena -t 00:25:00 in a 0.5 card-hour job; at 0.30 s per cycle it reaches t = 97.5 in about 22 minutes.
+
+### Prediction P0C-cont before its entry (19:04 PST)
+- P0C's first J <= 0 in code time (72.5, 85.0] (P0L's (80, 90] less the lead of 4.5-5 code units, one snapshot of slack
+  each side), probe tau in [64, 74]. So PS1' P0C as written ([73.4, 78.4]) is expected to FAIL on the early side or sit
+  at its lower edge. Refuted: no crossing by t = 90 (then the lead shrinks late), or a crossing before t = 70.
+- With P0C's crossing in hand, P0S's is read as P0C's minus P0S's lead; at t = 30 that lead is 0.94 and growing; by a
+  linear continuation of its growth from t = 20-30 (0.057 per unit) it would reach about 3-4 code units by t = 80:
+  one to two snapshots, the lower end of PS1''s "one to five", and NOT "within one snapshot" [JUDGEMENT: an
+  extrapolation; a P0S crossing needs a card run of about 1.1 card-hours from t = 32.27, which nothing approves].

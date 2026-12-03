@@ -1,0 +1,6 @@
+# periodic_threshold, batch 72: the ONE continuation of decision 0074 item 9 (at most 0.5 card-hours, one job): P0C of
+# q0165 (run A-20261202-220619-cbbdd1b) from its restart file at t = 53.30 (written at its wall-clock cut), to its first
+# J inversion. Chosen by the rule written before the partial reading (JOURNAL 2026-12-02 18:59 PST): PJ1 failed, so P0L
+# cannot stand in for P0C's late evolution. The restart file holds tlim = 97.5, snap_dt = 2.5, uniform spread, finder off.
+# Executable: scratch/core/exe/core_tracks-acf/athena_gpu (the same as q0165). Prediction: JOURNAL 2026-12-02 19:04 PST.
+P0C_cont /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261202-220619-cbbdd1b/P0C/rst/peak.00004.rst -t 00:25:00
