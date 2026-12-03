@@ -424,3 +424,34 @@ several MPI ranks; the threaded executable is not published; no release file or 
 `core/nrpic` (the lead's). Failed predictions are recorded in entries 1 to 4 (M2 one range, M3
 undecided, B1 two bounds, B3, A three bounds, K one range, C2 one range, W first rule).
 Cost of the session: processors only, at most 6 cores; no card time used.
+
+## Entry 5, 2026-12-02 19:05 PST (release session of batch 72): the card check q0163 judged as written
+
+q0163 (job 6110, COMPLETED; eleven cases rc=0) closed as run core-20261202-220625-763932d.
+Judged with `acf_card.py judge` as entry 4 names it, the card directory seen through links so
+that the closed run is not written (run core-20261203-030013-23ef39b); the judge prints the
+maximum over np, sum_m, sum_mW together, so a second reader splits it by column and draws it
+(run core-20261203-030149-8212848, `tracks/core/analysis/release_v13/acf_card_fig.py` on
+`core/nrpic`; figure `fig_acf_card.png` looked at: the sum_m curve lies on the 1e-12 line in
+all three cases, sum_mW at 6e-15, int_E at 1e-15 to 3e-13, np equal; the K3 points lie below
+ten times the processor spread in every column).
+
+- **K1 FAILED as written** in its second part: "np, sum_m, sum_mW equal the processor rows
+  to 1e-12 relative": sum_m differs by 1.004e-12 in every row of k1_dcs, k1_dcs_u and k2_adp
+  (card 4.000000000000000e+00, processor 4.000000000004016e+00 in the history files); np
+  equal, sum_mW 6.4e-15. The first part holds: |int_E/sum_mW - 1| <= 2.2e-16 in every row
+  (bound 1e-12; refutation at 1e-10 not met).
+- K2 HELD: identity of k2_adp 2.2e-16; k2_adp_B (the card continuing the processor's restart
+  file) against the processor's straight rows 1.0e-12 (bound 1e-10), identity 2.2e-16.
+- K3 HELD: record of cycle 0 against the processor 1.9e-15 (bound 1e-12); last record at most
+  0.46 of the processor rounding spread (bound 10).
+- K4 HELD, by hand as entry 4 asks: the judge counts 2 lines because `athena.log` is a link to
+  `athena.20261202-154620.log` and both are globbed; the log holds one line "### WARNING
+  fastflow".
+- K5 (reported, no bound): deposit time minus k5_nodep (0.043 s): cic 3.70 s uniform, 0.73 s
+  shape; pcs 22.96 s uniform, 14.15 s shape; shape below uniform for both, as predicted.
+
+Under decision 0063 item 2 the branch is HELD FOR RULING and left out of release core-v0.13,
+with core/defects, which stands on it. No cause is named for the 1.004e-12: the column is the
+sum of the 40000 particle masses, which this branch does not touch [JUDGEMENT: a summation
+order; no run has tested it].
