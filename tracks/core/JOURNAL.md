@@ -5038,3 +5038,25 @@ Script `analysis/release_v13/yardsticks.py`, one core.
   dashed curves at every row. So q0168's K1 bound of 1e-12 was below the processor's own rounding of this
   quantity (the clause had no yardstick).
 Neither clause is re-judged: both stay FAILED as written; these numbers are for the ruling.
+
+### Candidate tests while the release is held (predictions, 19:22 PST)
+
+Purpose: the tests the union's session left (UNION-v13.md section 4) run now on the candidate, so that a ruling can
+be followed at once. The candidate is the tip of core/noise-draws, 9dfa9eadd, a clone in
+`scratch/core/tmp/trial_v013` (its `athenak/src` tree 08f070fa equals that of b5c14a8cc, the source of the
+published `scratch/core/exe/core_noise-draws/` executables [VERIFIED by `git rev-parse`]); threaded and MPI
+processor builds made from it in this session (`.work/build_cpu_omp_v13rc`, 330 s on 4 jobs, rc 0;
+`.work/build_cpu_mpi_v13rc`, `CMAKE_EXTRA=-DAthena_ENABLE_MPI=ON`). Serial candidate =
+`core_noise-draws/athena_cpu`. Script `analysis/release_v13/cand_tests.sh`; nothing is merged or published.
+- CT1 scalar-field regression (`noise_tensor/t_regress.py`, base `.work/build_cpu_v12`): every file of the eleven
+  decks identical (none of them uses `potential = table`, the only path the change without an option alters).
+  Refuted by any file in another class.
+- CT2 restart test (`restart_finder/restart_test.py` against core-v0.12): ALL OK.
+- CT3 MPI smoke (`release/mpi_smoke_v08.py`): the MPI build on one rank writes the 17 files of the serial candidate
+  byte for byte; two ranks equal one rank (0.0), as for v0.9 to v0.12. Refuted by any differing file or column.
+- CT4 chain tests (`scripts/tests/test_keep_rst.py --base 7a8da8c8a`, `test_submit_chain.py`): TEST PASS, 29 checks
+  as in KRm of v0.12 (`scripts/` unchanged since). Refuted by any failed check.
+- CT5 Python twins of the candidate: `sf_kick2` unit checks (`kick_order2/t_unit.py`) all hold; the table twin
+  (`defects/t_twin.py`: the difference form exact on flat nodes under contraction, the old form not) all hold;
+  the second draw's statistics (`noise_draws/draw_stats.py`: <|A|^2> = <|B|^2> = 1, <A conj B> = 0 within the
+  sample's error, var Re(A conj B) = 1/2) hold. Refuted by any failed check.
