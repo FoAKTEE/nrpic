@@ -863,3 +863,21 @@ established: PS2' (card t = 0 deposits equal processor ones); P0S ahead of P0C b
 failed: PJ1 (P0C within 2 per cent of P0L; measured 4-41 per cent below); the 04:37 premise "P0C is P0L redone"; q0165's
 wall too short for both members (card cost of pcs and of the shape spread not measured before the entry).
 open: q0172; P0S's crossing (about 1.1 card-hours, approved by nothing); the fresh reader after the reset; (a), (d).
+
+## 2026-12-03 14:14-~14:35 PST, lead of batch 74 (P0C read to its crossing; the two single jobs of 0083 item 6 entered)
+done: merged main; closed q0172 (A-20261203-181313-c67390c, job 6156, 0.36 card-hours, the same core/tracks-acf card
+executable as q0165). Wrote the join and reading before computing (periodic_threshold/JOURNAL 14:15 PST). Registered
+readers A-20261203-221538-974ef8f (a2_invariant.py on P0C joined by symlinks and a concatenated history) and
+A-20261203-221809-55ce82c (spread_partial.py after a fix: rows after the first inversion dropped; first pair run
+A-20261203-221746-24f56f6 superseded); figures looked at. Predictions PSc1, PSc2 (P0S_cont), PK1 (P0K, cic twin on
+core-v0.13), SK1, SU1 (processor smoke test) written first (14:21 PST). Smoke test A-20261203-222124-75985a3 (new
+script spread_v13_smoke.sh, 2 cores): core-v0.13 gives core/tracks-acf's bytes on both decks. Entered q0174
+(P0S_cont, its own build) and q0175 (P0K, v0.13) as single jobs at priority 2 (0083 item 6, 0080 item 4). OPEN.md,
+review section 26, RISKS 81 updated and 82-83 new, DISK line, fresh-reader request updated (outbox
+20261203T222532Z), six inbox messages acknowledged.
+established: P0C's first J <= 0 in code (85.0, 87.5], probe tau (74.49, 75.50], inside P0L's bracket; P0C's lead over
+P0L 4.5-5.1 code units at t = 35-55, 3.4 at t = 70-75 [VERIFIED by the runs; the lead's size rests on P0L's 10-unit
+snapshots, JUDGEMENT]; core-v0.13 = core/tracks-acf on processors for both decks [VERIFIED, one cycle].
+failed: P0C-cont (predicted (72.5, 85.0], tau [64, 74]; measured one snapshot later: the mid-time lead closes late).
+open: q0174, q0175 (waiting; Slurm full with five jobs at 14:24 PST); a possible second P0S job if q0174 is cut; the
+fresh reader; (a) inner leg; (d).
