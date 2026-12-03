@@ -299,3 +299,50 @@ began before the checksums were taken, which I record as a departure from "close
   trigger's remedy (a 27-per-cell member at 128^3) does not address a 64^3 member: ruling asked.
 
 Close of q0157 finished at 15:33 PST (B-20261202-173156-90320c8 completed, 0.8403 card-h).
+
+## 2026-12-02 19:00 PST (lead of batch 72): M8 ended; how it is read, and the PM leg, before any number
+
+M8 (q0127, B-20261201-143118-79d4c7a): chain/STATUS DONE at 17:41 PST, t = 21.916, cycle 2806
+(chain/events.log, segment 17, job 6115); `nrpic-run finish` started 18:56 PST (hashing about
+0.9 TB). Nothing below depends on the close: the chain wrote its last file at 17:41.
+
+Predictions already on record and read now: K1-K3 (population/JOURNAL.md 2026-11-27 19:02),
+G3-2 and E2' (2026-12-01 04:39), K2 at integer t only (09:26 entry above). How each is read:
+- `read_m8.py --final` (registered): K2 = h_B(M8)/h_B(q0060), raw exact band |k| <= 8 k_f, at the
+  common dumps t = 1..21 (a <= 132.25), never interpolated; G3-2 = h_B(M8)/h_B(q0107) at M8's
+  integer-t dumps and its last dump (t = 21.916), q0107 log-interpolated over its 0.25 cadence
+  (tested by RE-R3), judged at a = 64, 100, 132.25 (t = 14, 18, 21); K1 from the segment logs
+  (gpu_mem_peak_MiB), `pop.guard.txt`, the end time and K_max (pop.cstat.hst column 5) after
+  t = 9; G3-5 = Mr (column 16) at a = 132.
+- `analyze_gr.py --equal-mass --halos-only` at t = 14, 16, 18, 20, 21 (a = 64, 81, 100, 121,
+  132.25), the procedure of q0060's catalogue B-20261126-221911-a0531db, for K3 (counts above
+  100 m_N, M8 against q0060 8, 13, 15, 15, 22; 2 sqrt(N) + 2 with N the q0060 count).
+New prediction, written now, G3-5 for M8 [JUDGEMENT]: Mr(a = 132) between 0.03 and 0.07 (q0107,
+the same sampling at half the cell, 0.057; at one per cell the 256/128 pair changed Mr by 0.18
+against 0.20, GM4): HOLDS below 0.10; refuted above 0.10. Cost of the halo reading: 2^27 particles,
+8 times q0060's; FoF pairs grow with the particles in halos, so 10-40 min per catalogue on one
+core and 30-120 GB host memory per worker [JUDGEMENT]; if it cannot end inside this session it is
+stopped with `nrpic-run stop` and K3 stays open (named in HANDOFF).
+
+PM leg (decision 0082 item 2, approved; A12 R1): the reference's Newtonian particle-mesh term.
+Deck `pop_newton128.athinput` unchanged but for the mesh on the command line (mesh/nx1..3 = 64,
+meshblock/nx1..3 = 64): the same particles (128^3, the seed-1 `particles_newton.nrp` of each
+amplitude), the same step dt = 0.015625 (only the force mesh changes), Fourier Poisson, build
+`.work/build_cpu_v06` (the seed-1 pair's). R^{N,wave} needs both amplitudes (newton_wave.py reads
+s014 to t = 21.2 and s028 to t = 14.5), so the leg is ONE registered run of TWO members, one core
+each, in parallel: s014 to t = 21.916 and s028 to tlim = 14.75; the approval named "one core,
+about thirteen hours": two cores for about 13 h replace one core for about 26 h [JUDGEMENT; told
+to the orchestrator]. Disk: snapshots every 1/16, about 50 + 34 GB. Expectations:
+- PM-a: both members start (64^3 Fourier mesh with 128^3 particles accepted: the TO VERIFY of
+  A12 R1) and end with exit 0, 10-14 h wall (the seed-1 pair: 45262 and 45040 s on one core at
+  128^3; the particle push dominates). Refuted if either stops on the mesh size.
+- PM-b: e_pm = |R^{N,wave}(PM 64) - R^{N,wave}(PM 128)| on the analysis mesh ng 128 is of the
+  size of the GR mesh term (64/128 change of R_rel, budget B-20261202-232541-75df202: 0.0002,
+  0.0054, 0.0070, 0.016, 0.056 at a = 16, 25, 32, 49, 66): within a factor three of it at every
+  epoch. Refuted outside a factor three at any of a = 25-66 (then the Newtonian and relativistic
+  mesh errors are not the same quantity and e_pm is quoted alone).
+- PM-c (the question of A12): with e_pm in quadrature e reaches |Delta R| at a = 25 (needs
+  e_pm >= 0.006) and NOT at a = 32 (needs e_pm >= 0.024). Refuted if e_pm(a = 32) >= 0.024 (then
+  no epoch has |Delta R| > e and X(a) = e) or if e_pm(25) < 0.006.
+It is read by the session after it ends: `nrpic-run finish`, then `newton_wave.py` on the two
+64^3 members (a `--members` switch to add), then `budget.py` with that term.
