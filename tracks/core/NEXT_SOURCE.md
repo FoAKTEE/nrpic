@@ -18,6 +18,31 @@ core-v0.10 (branch `core/deposit-restart`, source 87da91ef, merged into `core/nr
 left open is item 2b. New item 0 (Track C's review, decision 0056 item 4) goes first: a gate
 review waits for it.
 
+## ONE ORDER after batch 72 (2026-12-02 evening, core lead): read this first
+
+Supersedes the orders of batches 64 and 60 below (kept for their detail). State: release core-v0.13 is
+HELD FOR RULING (`RELEASE-v0.13.md`: every card check of the five source branches failed a clause as
+written); core/nrpic holds the source of core-v0.12 plus the Python of tt2-ensemble. Base of the next
+source branches: the tree the ruling releases; until then branch from `core/noise-draws` (9dfa9eadd, the
+tested candidate) and say so, so that a later merge does not reorder. Every item keeps the bytes of the
+release then current with its option absent (`analysis/release/regress_v04.py`, 75 items) unless it
+says otherwise, goes onto its own branch with a READY and a new directory under `scratch/core/exe/`, and
+writes its card clauses against two processor rounding realisations for every quantity rounding moves
+(decisions 0067, 0068; the lesson of batch 72: three of the five failed clauses had a bound below the
+processor's own spread or no yardstick at all).
+
+| # | Item | Owner that waits | Place / design | Test that decides | Size |
+|---|---|---|---|---|---|
+| 1 | The conservative source filter at faces between refinement levels, with the design of the defects slot (`JOURNAL-defects.md` entry 5, item D, on `core/defects`); an option off when absent (decision 0075 item 6) | Track A (filtered integral at level faces), Track C (energy budget of S9 waits for it, decision 0082 item 1(c)) | `particles/nrpic.cpp` `NrpicFilterPass` (ghosts by restriction/prolongation), a face correction like `nrpic_levelface.cpp` | FF of batch 64: two static levels 1.4e-4 to 6.5e-4 of the integral against 1.1e-14 on one level (run core-20261202-141944-8243fba) must fall to 1e-13 with the option; 75/75 without | one Fable session, 1.5 h |
+| 2 | The vacuum slice of the F6 form with the constraints satisfied: the F6 deck (`problems/scalar/f6_scalar.athinput`) as the code initialises it is not the isotropic vacuum (`JOURNAL-tt2-ensemble.md` line 462, entries 7 to 9) | Track E (the inflation-era tensor comparison, decision 0076 item 4) | `pgen` of `id = stochastic` (the F6 branch) and its Python twin | the three axes of shell 1 equal within sampling at t = 1 (today they differ by more than 5 per cent, entry 7); H and M of the slice at the rounding floor | one Fable session, 1 to 1.5 h |
+| 3 | The guard test of the scalar field's own evolved variables (a NaN test field in flat space runs on with status 0 today; `core_defects/READY`) | every scalar-field track (E) | `<z4c_guard>` reduction over the scalar field's variables beside the Z4c ones | a NaN planted in phi stops in that cycle with status 3 and a reason; 75/75 and the scalar decks' bytes unchanged | 30 to 45 min |
+| 4 | The leak term inside `sf_tt2`: the stencil leak of the second-order conformal factor, the cause of the 2e-3 floor on the higher shells (decision 0075 item 3; 0076 item 1) | Track E (second-order TT statements on 16 < \|n\|^2 <= 64) | `python/nrpic/sf_tt2.py` (Python only) | the floor of Track E's check (`tt2/check/CHECK.md`) falls below 1e-4 on those shells; 30/30 of `t_unit.py` | one Fable session, 1 h |
+| 5 | The second-order scalar sector per pair (needed by item 4 for the ensemble mean, and by the mean of the leak; `JOURNAL-tt2-ensemble.md` entry 9, open item 1) | Track E | `python/nrpic/sf_tt2_mean.py` | the pair responses reproduce the per-realisation second-order scalars to 1e-12 (as the tensor ones do to 2e-15) | one Fable session, 1.5 h |
+| 6 | Two draws at noise level 2 (stopped today; decision 0080 item 2(b)) | Track E (level-2 runs in the isotropic ensemble) | `scalar_field_draws.cpp` with the level-2 shells and the `.rmodes` record | the box mean of the momentum density of zero mean at level 2 (eight seeds), the power per shell unchanged; bytes with `pair` | one Fable session, 1.5 h |
+| 7 | The second homogeneous residual of the momentum constraint that Track E found from t = 5.25 on in BOTH ensembles (box mean of M equal in x, y, z, about -3e-17 at 5.25, 12 to 15 s.e. from zero, 1e-3 of rms\|M\|; Track E's post 20261202T225444Z item 2; no cause named) | Track E (statements on the box-mean constraint) | first a reading, no source: the box means of the discrete derivative terms of M on the dumps of E's runs (E-20261202-220215-015ea59) against the record | the residual reproduced from the dumps term by term, or shown to be the box mean of one stencil term (then a source item), or a rounding floor (then a sentence) | lead session, 45 min, processors |
+| 8 | The Oppenheimer-Snyder run with the mass record (decision 0073 item 3): to be entered as ONE card job now that q0163 is judged, IF it holds. q0163 failed K1 as written, so the entry waits for the ruling on core/tracks-acf; then: deck `problems/ball/` OS with `<z4c> adm_mass_*` (r = 50, 100, 200, every 1 M), prediction first (M_adm(200)/(1 + 1/400)^3 - 1 within 1e-3 outside the passage of the gauge front), priority 2, 0.2 card-hours | Track C (scope item S9) | card build of the released tree | as written | 0.2 card-hours, lead session |
+| 9 | Then the batch-64 order below from its row 8 on (the Nyquist wave of `sf_tensor.wave_vector`), then the batch-60 order from its row 6 on | | | | |
+
 ## ONE ORDER after batch 64 (2026-12-02, core lead): read this first
 
 Supersedes the order of batch 60 below (kept for its detail). Release core-v0.12 is the newest on main;

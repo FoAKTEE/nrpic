@@ -1,0 +1,58 @@
+READY (DRAFT, not published): core_nrpic_v13, the merged state of core's branches, IF the ruling lets them in
+==============================================================================================================
+Written in batch 72 (2026-12-02) while release core-v0.13 is HELD FOR RULING (tracks/core/RELEASE-v0.13.md). The
+session that releases copies this file to scratch/core/exe/core_nrpic_v13/READY after the merge, with COMMIT and
+SHA256SUMS, and replaces DRAFT lines. Until then use the scouting executables of each branch (decision 0013).
+
+Executables (from the candidate tree, core/noise-draws 9dfa9eadd, athenak/src 08f070fa):
+  athena_cpu      serial processor build  = scratch/core/exe/core_noise-draws/athena_cpu (sha256 ce4ca72f...)
+  athena_gpu      card build (A100)       = scratch/core/exe/core_noise-draws/athena_gpu (sha256 4fb54199...);
+                  its card checks: q0171 on this build (K2 failed as written for two labels), q0156, q0163, q0167,
+                  q0168 on the branches' own card builds (each failed a clause as written; RELEASE-v0.13.md)
+  athena_cpu_omp  threaded processor build, scratch/core/tmp/trial_v013/.work/build_cpu_omp_v13rc (run in no test)
+  athena_cpu_mpi  MPI processor build, scratch/core/tmp/trial_v013/.work/build_cpu_mpi_v13rc (MPI smoke test CT3)
+
+0. Read first: what changes WITHOUT an option
+   - potential = table: every such run changes its bytes (1e-14 to 7e-12 of the background momentum); a flat table
+     has slope exactly zero; no v_offset workaround needed any more.
+   - a non-finite lockstep background stops the run with status 3 (guard report); <z4c_guard> stop_nonfinite = false
+     turns it off.
+   - deposit_cap_spread = shape with deposit_shape = cic stops at start-up.
+   - one start-up log line "### WARNING fastflow ..." when the finder's angular grid is not set in the deck and
+     below 17/16.
+   Every other run: the bytes of core-v0.12 (75 of 75 regression items).
+
+1. Options, one example each (decks under examples/ of the branch directories named)
+   noise_kick_consistent = true | k | pi | time  (flow: scouting value)
+     core_kick-family/examples: ../athena_cpu -i usr_stochastic_consistent_time.athinput time/tlim=1.26 -d <out>
+     another member: scalar_field/noise_kick_consistent=pi on the command line (the key must be in the deck).
+     Which member, and the sentence for the bracket: interfaces/kick_second_order.md section 8.8 (corrected batch 72).
+   noise_draws = pair | independent
+     core_noise-draws/examples: ../athena_cpu -i sr_stochastic_draws.athinput time/tlim=1.0 -d <out>
+     (partner with one draw: sr_stochastic.athinput, same seed); con_signed = true for the signed box mean of M.
+   deposit_cap_spread = uniform | shape  (pcs or tsc; cic refused)
+     core_tracks-acf/examples: ../athena_cpu -i deposit_cap_spread.athinput particles/particle_file=blob.nrp -d <out>
+   <z4c> adm_mass_*  (file <basename>.adm_mass.txt; read M_psi for a puncture at finite radius)
+     core_tracks-acf/examples: ../athena_cpu -i adm_mass_puncture.athinput -d <out>
+   potential = table (the repaired evaluation; no new key)
+     core_defects/examples: ../athena_cpu -i f8l32_s0.1.athinput time/tlim=1.0 scalar_field/noise_mode_file=...
+     scalar_field/table_file=flat_table.txt
+
+2. Tested (processors unless said; run ids in RELEASE-v0.13.md and the branches' journals)
+   75 of 75 regression items against core-v0.12 (union and noise-draws builds); each branch's example deck against
+   its own published executable; Python twins (sf_tt2 30/30, sf_tt2_mean 56/56, sf_kick2, table twin, second draw);
+   scalar-field regression, restart test, MPI smoke test, chain tests: CT1 to CT5 of batch 72 (RELEASE-v0.13.md
+   section 4a).
+
+3. NOT tested, not done (from the branches' READYs; keep them in mind)
+   - cards: every card check failed a clause as written (rounding-level quantities; RELEASE-v0.13.md section 2);
+     until the ruling, the card builds are scouting only.
+   - noise_kick_consistent: pi and flow at noise_level 1 and with lattice mode functions (run, no test); time at
+     noise_level 1 (stops); 64 cells and a production band (|n| to 32) for pi, flow, time; a TT second-order member;
+     the members with nfields > 1 (stop).
+   - noise_draws: noise_level 2 and noise_mode_eq = mesh (stop); several fields against a twin; three and four
+     fields; slice_window = false; 64 cells and more.
+   - deposit_cap_spread: a coupled run beyond t = 0; eight particles per root cell; several MPI ranks (stop).
+   - adm_mass: the Oppenheimer-Snyder collapse with the record (T3); several MPI ranks.
+   - table repair: several MPI ranks; the guard does not test the scalar field's own variables.
+   - the threaded build was run in no test.
