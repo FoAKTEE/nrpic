@@ -425,8 +425,9 @@ def group_sectors(R, res):
              ("multi", "mf_double_quadratic", {("scalar_field", "hist_dcycle"): 1,
                                                ("scalar_field", "con_dcycle"): 1}, 4, 16),
              ("power", "noise_power", {("scalar_field", "hist_dcycle"): 1}, 2, 16),
-             ("bg_evolved", "sr_stochastic", {("scalar_field", "noise_background_eq"): "evolved"}, 4, 16),
-             ("lapse", "sr_stochastic", {("z4c", "lapse_oplog"): 2.0, ("z4c", "lapse_advect"): 0.0}, 4, 16)]
+             ("bg_evolved", "sr_stochastic", {("scalar_field", "noise_background_eq"): "evolved"}, 4, 16)]
+    # an evolving lapse: group "gauge" (the first attempt here, lapse_oplog = 2 on the slow-roll
+    # deck, ended on one rank and on four with the guard's status 3: not a test)
     jobs = []
     for name, deck, extra, nr, blk in cases:
         k = dict(mesh_keys(32, blk))
@@ -454,6 +455,39 @@ def group_sectors(R, res):
             dd = dump_diff(o[dumps[-1]], os.path.join(dn, dumps[-1]))
             num[name + "_final_dump_legacy_vs_ranks"] = dd
     res["checks"], res["numbers"] = ck, num
+
+
+def group_gauge(R, res):
+    """a lapse that evolves (deck sr_stochastic_gauge, lapse_harmonic = 0.05): 4 ranks against
+    one rank, and against the legacy one-rank run with the two yardsticks"""
+    deck = "sr_stochastic_gauge"
+    k = dict(mesh_keys(32, 16))
+    k.update({("time", "nlim"): 50, ("time", "tlim"): 1000.0, ("scalar_field", "dump_dt"): -1.0,
+              ("scalar_field", "dump_dcycle"): 25})
+    ko = dict(k)
+    ko[("scalar_field", "box_sums")] = "ordered"
+    k1 = dict(k)
+    k1[("time", "cfl_number")] = CFL_UP
+    jobs = [("gauge_m1o", deck, ko, "m1"), ("gauge_m4", deck, k, "m4"), ("gauge_s1l", deck, k, "s1"),
+            ("gauge_y1", deck, k1, "s1")]
+    if R.nofma:
+        jobs.append(("gauge_y2", deck, k, "n1"))
+    st = R.many(jobs)
+    res["status"] = {k_: [v["status"], round(v["seconds"], 1)] for k_, v in st.items()}
+    d = lambda t: os.path.join(R.out, "gauge_" + t)   # noqa: E731
+    ck = {"all runs ended with status 0": all(v["status"] == 0 for v in st.values())}
+    bad, nf = same_files(d("m1o"), d("m4"))
+    ck["evolving lapse: 4 ranks write the %d files of one rank with box_sums = ordered (differ: %s)"
+       % (nf, bad)] = not bad and nf > 0
+    D, Y1 = field_dist(d("s1l"), d("m4")), field_dist(d("s1l"), d("y1"))
+    Y2 = field_dist(d("s1l"), d("y2")) if R.nofma else {}
+    ok, worst, rows = judge_yard(D, Y1, Y2)
+    ck["evolving lapse: 4 ranks against the legacy one-rank run within ten times the larger "
+       "yardstick (largest D/Y %.3g)" % worst] = ok
+    a, _ = read_dump(sorted(glob.glob(os.path.join(d("m4"), "*.dump")))[-1])
+    res["numbers"] = dict(rows=rows, worst_D_over_Y=worst,
+                          lapse_min_max=[float(a["alpha"].min()), float(a["alpha"].max())])
+    res["checks"] = ck
 
 
 def group_stops(R, res):
@@ -536,21 +570,24 @@ def judge_yard(D, Y1, Y2, floor=1e-13, factor=10.0):
 
 
 def group_yard(R, cells_list, res):
-    """P3: N ranks against the legacy one-rank run at noise level 1, judged against the
-    two yardsticks (a second step realisation; a build without contraction)"""
+    """N ranks against the legacy one-rank run at noise levels 0 and 1, judged against the two
+    yardsticks (a second step realisation; a build without contraction).  Level 0 is here
+    since the sectors group refuted "identical at level 0": the lapse of geodesic slicing is
+    uniform but not exactly 1 after the first steps, so its box mean depends on the order"""
     ck, num = {}, {}
     jobs, combos = [], []
     for deck in ("sr_stochastic", "usr_stochastic"):
         for cells in cells_list:
-            base = "%s%dL1" % (deck.split("_")[0], cells)
-            k = {**mesh_keys(cells, 16), **stoch_keys(1)}
-            k1 = dict(k)
-            k1[("time", "cfl_number")] = CFL_UP
-            jobs.append((base + "_s1l", deck, k, "s1"))
-            jobs.append((base + "_m4", deck, k, "m4"))
-            jobs.append((base + "_y1", deck, k1, "s1"))
-            jobs.append((base + "_y2", deck, k, "n1"))
-            combos.append(base)
+            for level in (0, 1):
+                base = "%s%dL%d" % (deck.split("_")[0], cells, level)
+                k = {**mesh_keys(cells, 16), **stoch_keys(level)}
+                k1 = dict(k)
+                k1[("time", "cfl_number")] = CFL_UP
+                jobs.append((base + "_s1l", deck, k, "s1"))
+                jobs.append((base + "_m4", deck, k, "m4"))
+                jobs.append((base + "_y1", deck, k1, "s1"))
+                jobs.append((base + "_y2", deck, k, "n1"))
+                combos.append(base)
     st = R.many(jobs)
     res["status"] = {k_: [v["status"], round(v["seconds"], 1)] for k_, v in st.items()}
     for base in combos:
@@ -637,6 +674,8 @@ def main():
             group_stops(R, res)
         elif g == "timing":
             group_timing(R, res)
+        elif g == "gauge":
+            group_gauge(R, res)
         elif g == "yard":
             group_yard(R, [int(c) for c in a.cells.split(",")], res)
         elif g == "twins":
