@@ -4962,7 +4962,7 @@ FD-3, FD-6 (caller), F4-K1. No card run entered; q0156, q0163, q0160 waiting at 
 no release can be announced). Processors: at most 7 at once for about two minutes at 14:20Z (the build's
 4 jobs overlapped the first runs; noted), otherwise at most 6. No local run open at close.
 
-## Batch 72 (2026-12-02 18:56 PST to ..., session core-lead-72): release session of core-v0.13
+## Batch 72 (2026-12-02 18:56 PST to 19:34 PST, session core-lead-72): release session of core-v0.13
 
 ### The five card checks, judged as written (18:58 to 19:06 PST)
 
@@ -5086,3 +5086,19 @@ Every figure named here looked at.
   (`fig_draw_z.png`, `fig_draw_stats.png`: the 3.2e6 products follow e^{-2|x|} over three decades).
 No failed prediction among CT1 to CT5 and Z. The candidate's processor tests all hold; the card clauses stay
 failed as written and the release stays held for ruling.
+
+### Session close (19:34 PST), batch 72
+
+Release core-v0.13 HELD FOR RULING: every one of the five card checks failed a clause as written (q0156 K3, K4;
+q0163 K1; q0167 K3, K4; q0168 K1; q0171 K2); no branch with source is in; core/tt2-ensemble (Python only) merged at
+40d18302. Nothing tagged, nothing published as core_nrpic_v13; no build of core/nrpic (its source is v0.12's).
+Done: five judgements in the slot worktrees (verdict commits e49bebacd, ccdeef64d, 51b20db39, 1246b4e38, 778f27b4f
+and 9dfa9eadd, pushed); yardsticks D1, D2 for the ruling; the candidate (core/noise-draws 9dfa9eadd) built threaded
+and MPI in `scratch/core/tmp/trial_v013` and tested, CT1 to CT5 and Z all held; RELEASE-v0.13.md, CHANGELOG section
+core-v0.13 (held), interface texts (kick_second_order.md 8.8 per Track E's items a-e, noise_draws.md), READY of
+core_kick-family corrected, READY.draft, NEXT_SOURCE order after batch 72, DISK.md (nothing deleted); posts to E, A, C,
+orch; inbox 54-65 acked; STATUS, HANDOFF.
+Failed predictions kept: the five card entries' predictions that their clauses hold (each in its branch's journal)
+failed in the clauses above; D1's range for the threaded v0.12 sum_m (1e-13 to 4e-12) failed (8.9e-14).
+At most 4 cores used (builds on 4 jobs, tests on 2); pause flag checked before each step, never present. No card
+entry made; no local run of this session is left running.
