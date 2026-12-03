@@ -1068,3 +1068,29 @@ Disk of this round (nothing deleted): run directories under `scratch/core/` abou
 0.11 GB; -091208-e4c60a3 (failed) 0.06 GB; analyses about 0.2 GB); executables 0.38 GB; build
 trees `.work/build_cpu_k2b` 1.1 GB and `.work/build_gpu_k2b` 0.28 GB (not in git). The card
 entry will write about 0.45 GB.
+
+## Entry 27 (2026-12-02 19:00 PST, release session of batch 72): the card check q0156 judged as written
+
+q0156 (job 6091, COMPLETED, three labels rc=0) closed as run core-20261202-160340-5b5772c;
+judged with `k2b_card.py` against the processor bases and realisations named in entry 26
+(run core-20261203-025714-ea49928; figure `fig_k2b_card.png` looked at: the card's M
+differences at t > 0 lie on the dashed step realisations, at t = 0 the card differs by 1.4e-4
+(32^3) and 4.0e-4 (64^3) of rms M where the realisations are identical by construction; the
+right panel shows the card above the grey spread at cycle 21). Clauses of entries 16 and 22:
+
+- K1 HELD (first-order fields at every common dump within three times the realisations).
+- K2 HELD: median d(card) 6.10e-3 against 3 x 7.05e-3; max 0.210 against 3 x 0.228.
+- **K3 FAILED as written.** rms(H) of C_BP part (ii): max card 1.56e-6 against 3 x 2.05e-9;
+  rms(H) of C_BM part (ii): max card 5.42e-7 against 3 x 1.91e-9; rms|M| of C_64 part (i):
+  median card 1.52e-4 against 3 x 3.91e-5. The other parts hold (C_64 rms(H) max 0.1809 on
+  both, C_BP/C_BM rms|M| both parts, medians of rms(H)).
+- **K4 FAILED as written** at one dump of twelve: cycle 21, |q_card/q_proc - 1| = 1.04e-5
+  against max(3 x 2.33e-6, 1e-6) = 6.98e-6; the other eleven hold.
+- K5 HELD (every label reached its last dump with finite fields).
+
+My expectation of entry 16 ("all five hold") is refuted on K3 and K4. Under decision 0063
+item 2 the branch is HELD FOR RULING and is left out of release core-v0.13 with every branch
+that stands on it (core/kick-family, core/noise-draws). No cause is named: no run has yet been
+made in which one could fail. [JUDGEMENT, untested] the largest K3 differences may sit at the
+first cycles, where a step change of 1e-12 cannot yet move the record but the card's initial
+slice already differs (the t = 0 points of the figure).
