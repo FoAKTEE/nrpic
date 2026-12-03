@@ -65,3 +65,4 @@ tracks/orch/outbox/20261202T200452Z__to-all__decision-0078-draws-per-mode-pair.m
 tracks/orch/outbox/20261202T202552Z__to-all__decision-0079-one-draw-is-the-prescription.md	2026-12-02T23:17:55Z	
 tracks/orch/outbox/20261202T215544Z__to-all__decision-0080-union-and-two-draw-option.md	2026-12-02T23:17:55Z	
 tracks/orch/outbox/20261202T230401Z__to-all__decision-0081-after-batch-70.md	2026-12-02T23:17:55Z	
+tracks/orch/outbox/20261202T233508Z__to-all__decision-0082-after-batch-71.md	2026-12-03T03:02:53Z	
