@@ -4961,3 +4961,40 @@ items 16 and 17; posts to E, A, C, orch; acks 54-59; STATUS, HANDOFF, DISK. Fail
 FD-3, FD-6 (caller), F4-K1. No card run entered; q0156, q0163, q0160 waiting at 15:13Z (nothing judged;
 no release can be announced). Processors: at most 7 at once for about two minutes at 14:20Z (the build's
 4 jobs overlapped the first runs; noted), otherwise at most 6. No local run open at close.
+
+## Batch 72 (2026-12-02 18:56 PST to ..., session core-lead-72): release session of core-v0.13
+
+### The five card checks, judged as written (18:58 to 19:06 PST)
+
+Each run closed in its slot worktree (`nrpic-run finish`), judged with the script its journal names
+(registered there), figures looked at, the outcome appended to that journal, committed and pushed on
+that branch; nothing else changed there (each slot merged main first).
+
+| entry | branch | card run (job) | judge run | held | FAILED as written |
+|---|---|---|---|---|---|
+| q0156 | core/kick-order2 | core-20261202-160340-5b5772c (6091) | core-20261203-025714-ea49928 | K1, K2, K5 | K3 (rms(H) max of C_BP 1.56e-6 and C_BM 5.42e-7 against 3 x ~2e-9; rms\|M\| median of C_64 1.52e-4 against 3 x 3.91e-5); K4 at cycle 21 (1.04e-5 against 6.98e-6) |
+| q0163 | core/tracks-acf | core-20261202-220625-763932d (6110) | core-20261203-030013-23ef39b, by column core-20261203-030149-8212848 | K2, K3, K4 (by hand), K5 reported | K1 second part: sum_m card against processor 1.004e-12 against 1e-12 |
+| q0167 | core/kick-family | core-20261202-234846-c8ef5d4 (6116) | core-20261203-030238-2167f1b | K1, K2, K5 (all members); K4 (time) | K3 for pi, flow, time (rms(H) max 5.42e-7 against 3 x 2e-9 to 5e-9); K4 for pi (cycle 11) and flow (cycles 17, 25) |
+| q0168 | core/defects | core-20261203-014316-d193272 (6121) | core-20261203-030436-bb3a1ab | K1 residual parts, K2, K3, K4, K5 | K1 last part: <Pi> card against processor 1.026e-12 of its maximum against 1e-12 |
+| q0171 | core/noise-draws | core-20261203-021930-6b7d3f8 (6128) | core-20261203-030520-16a6d6c | K1 (all four); K2 for SRa, UTi | K2 for SRi (24.0) and USi (10.3), con column 16 (values at 1.5e-15) |
+
+Every one of the five fails a clause as written. Rule of decision 0063 item 2: each branch is HELD FOR
+RULING and left out, and each stands on one that failed anyway (defects on tracks-acf, kick-family on
+kick-order2, noise-draws on all). The only branch of the order that holds is core/tt2-ensemble
+(Python only, no card check; its 56 unit checks held on its branch, run core-20261202-192234-f5157f9),
+which stands on none of the four. The release file's first line is therefore HELD FOR RULING.
+
+### The merge (19:08 PST)
+
+`git merge --no-edit origin/core/tt2-ensemble` (108e62be) into core/nrpic: 40d18302, no conflict.
+`git diff core-v0.12 HEAD -- athenak/src` is empty [VERIFIED]: the source of the processor and card
+executables is that of release core-v0.12, so no new build of the merged tree is made (it would be a
+rebuild of the v0.12 source); `scripts/` equals main's.
+
+### Predictions before the unit tests of the merged tree
+
+- U1 `analysis/tt_second_order/t_unit.py` (sf_tt2): 30 of 30 hold, as on core/nrpic in batch 64
+  (core-20261202-141530-f0cdc55) and on core/defects (core-20261202-164241-f5301d8); the branch changed
+  `sf_tt2.py` by twelve lines (a docstring and the leak note) [to be read]. Refuted by any failed check.
+- U2 `analysis/tt2_ensemble/t_mean_unit.py` (sf_tt2_mean): 56 of 56 hold, as on the branch
+  (core-20261202-192234-f5157f9). Refuted by any failed check.
