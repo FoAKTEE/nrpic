@@ -384,3 +384,27 @@ weight. Posts to A, C, D and F follow that session, not this one.
   variables; the u2 term inside `sf_tt2`; why `noise_ms` does not start in `decks_bytes.py`; why
   f4 R32b is exactly unchanged before its kink.
 - No local run of this session is open; nothing writes into the worktree.
+
+## Entry 7 (2026-12-03 03:06Z, release session of batch 72): the card check q0168 judged as written
+
+q0168 (job 6121, COMPLETED) closed as run core-20261203-014316-d193272 (`nrpic-run finish` says
+"failed (exit 3)" because the batch's last statuses are k4_jitter rc=3 and k5_cic rc=1, both the
+predicted stops; k1 to k3 rc=0). Judged with `card_judge.py` as entry 6 names it (run
+core-20261203-030436-bb3a1ab; `fig_defects_card.png` looked at: every step residual of <Pi> lies
+below the 1e-20 line, the card's at 1e-26 to 1e-24 (k1) and 1e-23 to 1e-22 (k2); the card minus
+processor curves of K3 lie two orders and more below the step realisations).
+
+- **K1 FAILED as written** in its last part: "<Pi> of card and processor agree to 1e-12 of its
+  maximum": 1.026e-12. The other parts hold: rms step residual 3.7e-25 (bound 1e-20), no sign
+  change, t = 1 reached, finite.
+- K2 HELD: status 0, t = 1, finite, residual 3.4e-23, no sign change (card against processor
+  1.9e-12, which this clause does not bound).
+- K3 HELD: k3_wave <phi> 6.2e-14 and <Pi> 6.7e-14 against bounds 1.5e-10 and 2.3e-10; k3_mf
+  <phi2> 1.3e-14, <Pi2> 1.2e-14 against 4.8e-11, 5.7e-11.
+- K4 HELD: status 3, guard file with the lockstep reason, last time 0.785, no fault.
+- K5 HELD: the refusal line "deposit_cap_spread = shape needs deposit_shape", no cycle run.
+
+Under decision 0063 item 2 the branch is HELD FOR RULING on its own clause K1, besides standing on
+core/tracks-acf, whose check q0163 also failed its K1 (JOURNAL-tracks-acf.md entry 5). No cause is
+named for the 1.026e-12; the processor realisations of K3 were not made for k1_flat, so the clause
+has no rounding yardstick of its own [JUDGEMENT].
