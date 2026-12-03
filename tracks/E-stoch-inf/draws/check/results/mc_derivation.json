@@ -1,0 +1,136 @@
+{
+ "modes_on_H": 128,
+ "realisations": 4000,
+ "nmax": 4.0,
+ "seed": 20261203,
+ "ensembles": {
+  "i_pair": {
+   "power_phi_ratio_mean": 1.003231353035804,
+   "power_pi_ratio_mean": 1.0032313530358041,
+   "cross_im_max_z": 2.3632088516082583,
+   "cross_re_max_z": 2.2265695858574164,
+   "cross_im_over_im_up_mean": 1.0032313530358041,
+   "pseudo_power_max_abs": 0.07526687841520532,
+   "coherence_mean": 1.0,
+   "coherence_formula_mean": 1.0,
+   "coherence_max_abs_dev": 1.1324274851176597e-14,
+   "var_re_cross_ratio_mean": 1.005733120992082,
+   "samepoint_cov_mean": 9.81252053420278,
+   "samepoint_cov_formula": 9.875424874809216,
+   "samepoint_cov_z": -0.23149273284420308,
+   "box_PiDphi_mean": [
+    -467.99837060055717,
+    -203.84704654158799,
+    71.13668955035544
+   ],
+   "box_PiDphi_mean_formula": [
+    -465.3567789511597,
+    -205.06569670963978,
+    73.37861893447811
+   ],
+   "box_PiDphi_mean_z": [
+    -0.8121414006446401,
+    0.374666635020276,
+    -0.6892676506541294
+   ],
+   "box_PiDphi_var_ratio": [
+    0.9785467147066579,
+    1.0191955732910007,
+    0.9908346437908085
+   ],
+   "box_PiDphi_snr_one_realisation": [
+    -2.262153214886827,
+    -0.9968481089289233,
+    0.35670196768317947
+   ]
+  },
+  "ii_operator": {
+   "power_phi_ratio_mean": 1.0008486590688077,
+   "power_pi_ratio_mean": 1.0014321264880222,
+   "cross_im_max_z": 2.269334394178142,
+   "cross_re_max_z": 2.5458929369813683,
+   "cross_im_over_im_up_mean": 0.0009137517831039982,
+   "pseudo_power_max_abs": 0.07355909447012246,
+   "coherence_mean": 0.34726421799821994,
+   "coherence_formula_mean": 0.3486820372271788,
+   "coherence_max_abs_dev": 0.021081657554302635,
+   "var_re_cross_ratio_mean": 0.9989361071977767,
+   "samepoint_cov_mean": 10.18915714942725,
+   "samepoint_cov_formula": 9.875424874809216,
+   "samepoint_cov_z": 0.949952711188671,
+   "box_PiDphi_mean": [
+    1.0909136700576825,
+    -0.24202887053234703,
+    -1.3192722638859498
+   ],
+   "box_PiDphi_mean_formula": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "box_PiDphi_mean_z": [
+    0.4743199033113901,
+    -0.10523207621314135,
+    -0.5736082605094639
+   ],
+   "box_PiDphi_var_ratio": [
+    0.9740944244264769,
+    0.9995140341472324,
+    1.002781040992824
+   ],
+   "box_PiDphi_snr_one_realisation": [
+    0,
+    0,
+    0
+   ]
+  },
+  "ii_first_kept": {
+   "power_phi_ratio_mean": 1.0045220911220523,
+   "power_pi_ratio_mean": 1.0029394049736229,
+   "cross_im_max_z": 3.0894850454684537,
+   "cross_re_max_z": 2.3520838592716675,
+   "cross_im_over_im_up_mean": -0.0005416948487385941,
+   "pseudo_power_max_abs": 0.06842983553952231,
+   "coherence_mean": 0.3487886541760737,
+   "coherence_formula_mean": 0.3486820372271788,
+   "coherence_max_abs_dev": 0.021421750060902855,
+   "var_re_cross_ratio_mean": 1.0076833392566462,
+   "samepoint_cov_mean": 9.72391577491658,
+   "samepoint_cov_formula": 9.875424874809216,
+   "samepoint_cov_z": -0.45472173059710974,
+   "box_PiDphi_mean": [
+    0.4134561987412743,
+    1.132401296216555,
+    2.744864062992602
+   ],
+   "box_PiDphi_mean_formula": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "box_PiDphi_mean_z": [
+    0.17976720761055887,
+    0.4923583671865884,
+    1.1934433426732287
+   ],
+   "box_PiDphi_var_ratio": [
+    1.026892222534731,
+    0.9980282834877748,
+    1.0156109115436676
+   ],
+   "box_PiDphi_snr_one_realisation": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "fft_check_box_PiDxphi": {
+  "real_space": -48.023492369890775,
+  "formula_5_1": -48.023492369890775,
+  "rel_diff": 0.0
+ },
+ "paired_corr_vs_u_ur_max_rel": 0.04531123893172667,
+ "paired_corr_real_part_formula_mean_cos2": 0.3399253910774974,
+ "worst_bulk_z": 3.2357450077942906
+}

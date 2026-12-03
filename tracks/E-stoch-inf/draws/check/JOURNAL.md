@@ -53,7 +53,7 @@ fields is the same" is true for parity-even quantities only; <Pi d_a phi> itself
 moment that differs), the unequal-time spectra, the per-mode coherence and the scatter of the
 cross-power estimator, the self-conjugate modes. No disagreement in any formula.
 Source: the three two-draw syntheses compute Re(X) A + i Im(X) B exactly (draws.cpp 218-219,
-253-254, 289-290 against the pair lines noise.cpp 763-764); second-draw keys dof | 256 on the
+253-254, 289-290 against the pair lines noise.cpp 769-770); second-draw keys dof | 256 on the
 streams of the first draws, same entity and epoch (scalar) or step 0 (tensor, as its first
 draws), scaled by sqrt(1/2) as the first: E|B|^2 = 1; every kicked scalar quantity (Pi, Khat,
 At_ij) and the three passes of the slice (A, B, Psi -> phi, Pi, Khat, chi) share one shell factor
@@ -119,3 +119,45 @@ phase of the coarse-grained mode in the code's convention (Var Delta|phi_k|^2 = 
 I evaluate it from the .modes record at N_f with the window. Prediction: the derived per-seed sd is
 within a factor 1.5 of the observed 3.4 per cent; the -2.97 per cent is then |z| < 3 against the
 derived s.e. Refuted if |z| > 3 against the derived s.e.
+
+## Entry 4 (2026-12-03 14:38 PST): outcomes of entry 3
+
+Runs: members E-20261203-222814-03f48b1 (50 of 50 rc = 0, 6 cores, about 7 min); readings
+E-20261203-223550-67906ea (slice), E-20261203-223553-a3667c9 (evolved), E-20261203-223556-bb21e38
+(tensor), E-20261203-223350-ed897b0 (lead's members). Figures fig_slice, fig_evolved, fig_tensor,
+fig_vzeta looked at.
+
+- S1 HOLDS: pair eta = xi to 6.8e-9 of the rms draw (my transfer and phase are right).
+- S2 HOLDS: independent xi = pair alpha of the same seed to 3.1e-9; |eta - xi| rms 1.37-1.44 (sqrt 2).
+- S3 HOLDS: equal, 4 of 4 files identical in all 8 seeds.
+- S4 HOLDS: <|eta|^2> = 0.978 +- 0.011 (-2.0 s.e.); <xi eta^*> = (-0.0060, +0.0062), <eta eta> =
+  (+0.0029, +0.0101), s.e. 0.0077; corr(|xi|^2, |eta|^2) = -0.010; Kolmogorov p 0.82, 0.34; largest
+  cross-seed correlation 0.070 (s.e. 0.031, the largest of 112).
+- S5 HOLDS: pair coherence >= 1 - 3.2e-11; independent minus cos^2 of the transfer: mean +0.004
+  over 54 shells, largest 0.15 in a shell of 6 modes (rough z <= 1.4).
+- S6 HOLDS: real space = own draw sum to 3e-12 (pair), 5e-13 of the scatter (independent); pair mean
+  on the formula at z = 0.59 and 76 s.e. from zero; independent at z = 0.53.
+- E1 HOLDS: chi2/dof 0.74 (t = 1.03) and 1.08 (t = 2.0), 94 shell ratios each.
+- E2 FAILED AS WRITTEN, not refuted: three shells per dump (3-12 modes) deviate from cos^2 of the
+  pair phase by 0.05-0.21; mean deviation -0.0001 and -0.003, rough z rms 0.48 and 0.44, at most 1.96.
+  The bound 0.05 per shell ignored the sampling of small shells. Pair coherence >= 1 - 1.0e-7 held.
+- E3 HOLDS: Im of the independent members' shell cross-spectrum chi2/dof 0.96, 0.97.
+- E4 HOLDS: pair -6.45 and -24.87 one-draw sd (formula from the independent power and the pair
+  phase -5.90 and -24.72, z = -1.57 and -0.43); independent +0.015 and -0.064 sd (z = 0.06, -0.26);
+  identity residual <= 1.2e-10 sd.
+- E5 HOLDS: <M_x>/(8 pi <Pi d_x phi>) = 1.0020-1.0041 (t = 1.03), 1.0002-1.0009 (t = 2.0). Not
+  predicted, noted: no isotropic residual of <M> in the independent members at t <= 2.
+- E6 HOLDS: 8 of 8 files identical.
+- T1 HOLDS: col 5/3 and 6/4 = 1 to < 1e-6 at t = 0; 0.992-0.998 at t = 1, both ensembles.
+- T2 HOLDS: pair 4 of 4 positive at t = 0.54 and 1.0 (17.9, 22.6 s.e.; 3.3 at t = 0); independent
+  -0.46 and -2.59 s.e. (four seeds; inside the bound of 3, the closest call of the set).
+- T3 HOLDS: mesh <gtTF gtTF> at t = 1, means 2.98e-11 (pair) and 2.99e-11 (independent).
+- T4 FAILED: te1 against tp1, 11 of 12 files identical; `usrt.sf.tens.hst` columns 5-6 differ in 11
+  of 22 rows by <= 2.8e-16 relative. Cause read in the source after the run: line 755 of
+  scalar_field_noise_tensor.cpp routes `equal` through DrawsTensorRealised (another order of the
+  products). Finding F2 of CHECK.md; no physics.
+- Item 5 HOLDS: var phi -2.969 +- 1.212 per cent (the lead's number reproduced; var Pi the same);
+  observed per-seed sd 3.43 per cent, derived 3.77 (factor 1.10); derived s.e. 1.33, z = -2.22.
+  Weighted sin^2 of the frozen phases 0.74: the paired design has a larger sd than one member (3.10).
+Not done: no new seeds; several fields, restart, MeshBlocks, kick option and card with two draws not
+run by me.
