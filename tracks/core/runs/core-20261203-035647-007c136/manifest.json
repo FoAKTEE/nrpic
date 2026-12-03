@@ -1,0 +1,104 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261203-035647-007c136",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "processor smoke test (two cycles) of the OS deck with the mass record before its card entry: the candidate's processor build accepts the deck with the adm_mass keys, writes os.adm_mass.txt with the record of cycle 0 (M_psi near 1 at r = 25, 50, 100)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "-c",
+    "cd \"$NRPIC_RUN_DIR\" && OMP_NUM_THREADS=1 /data/haiyangw/nrpic/scratch/core/exe/core_noise-draws/athena_cpu -i /data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/os_mass.athinput -d \"$NRPIC_RUN_DIR\" time/nlim=2 particles/deposit_adaptive=false output2/dt=1.0e6 mesh_refinement/max_nmb_per_rank=1800 particles/particle_file=/data/haiyangw/nrpic/scratch/core/core-20261128-184444-353f6cf/ic/os_nlat26.nrp problem/comp0_file=/data/haiyangw/nrpic/scratch/core/core-20261128-184444-353f6cf/ic/os_nlat26.tab > athena.log 2>&1; echo rc=$?; tail -3 athena.log; cat os.adm_mass.txt"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "007c136eeadba18518646409338e1732b2d90e87",
+    "branch": "core/nrpic",
+    "dirty": false,
+    "merge_base_main": "b2187f768712fec951dca7a8e6cd816eeef0ebde",
+    "worktree": "wt/core"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/release_v13/os_mass.athinput",
+      "role": "input",
+      "sha256": "b64355e8e1ec521ce1e2e98bd1002cb07d6c3ba05dee8f6d321193b1abd8a02b",
+      "bytes": 4699,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/core-20261128-184444-353f6cf/ic/os_nlat26.nrp",
+      "role": "input",
+      "sha256": "c6b2753ba16bef8b740c4c24d687d774ea20ed7edb5b5d66a25935665e3a6bf4",
+      "bytes": 559696,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/core-20261128-184444-353f6cf/ic/os_nlat26.tab",
+      "role": "input",
+      "sha256": "f2b5e5bf91f31e1beeda277b330a592d2f1e851e346f2080d2865ac6ca80bf6e",
+      "bytes": 432829,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261203-035647-007c136",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-03T03:56:50Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7366,
+    "gpu_hours_reserved": 0.8,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 5,
+    "runs": 2039,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
