@@ -80,6 +80,11 @@ struct MaxwellOptions {
   int hist_dcycle = 1;             // cycles between records of <basename>.maxwell.hst
   int dump_dcycle = 0;             // cycles between binary dumps (0 = off)
   Real dump_dt = -1.0;             // time between binary dumps (<= 0 = off)
+  bool dec_staggered = false;      // true = staggered DEC/CT evolution (b_face, e_face)
+  bool dec_project_init = true;    // project t=0 faces to div_h B=0 and div_h E=4pi rho_Q
+  Real dec_upwind = 1.0;           // LLF Riemann jump stabilization weight in edge 1-forms
+  int dec_proj_iters = 600;        // max BiCGSTAB iterations for t=0 Gauss/divB projection
+  Real dec_proj_tol = 1.0e-13;     // residual tolerance for t=0 Gauss/divB projection
 };
 
 //----------------------------------------------------------------------------------------
@@ -168,6 +173,22 @@ class Maxwell {
   DvceArray5D<Real> u_aux;      // (nmb, naux, n3, n2, n1)
   DvceArray5D<Real> u_div;      // (nmb, nemdiv, n3, n2, n1)
 
+  // Staggered DEC / Constrained-Transport (CT) face-centered fields & edge 1-forms:
+  // x1f(m,k,j,i) at i-1/2, x2f(m,k,j,i) at j-1/2, x3f(m,k,j,i) at k-1/2
+  DvceFaceFld4D<Real> e_face;        // current stage densitized electric flux calE^d
+  DvceFaceFld4D<Real> b_face;        // current stage densitized magnetic flux calB^d
+  DvceFaceFld4D<Real> e_face_1;      // low-storage 2S-RK register for calE^d
+  DvceFaceFld4D<Real> b_face_1;      // low-storage 2S-RK register for calB^d
+  DvceFaceFld4D<Real> e_face_old;    // start-of-step t^n calE^d (for particle pushers)
+  DvceFaceFld4D<Real> b_face_old;    // start-of-step t^n calB^d (for particle pushers)
+  DvceFaceFld4D<Real> j_face;        // stage Esirkepov face current flux calJ^d = I/dA
+  DvceFaceFld4D<Real> coarse_e_face; // coarse representation for multilevel prolongation
+  DvceFaceFld4D<Real> coarse_b_face; // coarse representation for multilevel prolongation
+  DvceEdgeFld4D<Real> efld_edge;     // edge-centered electric 1-form frakE_k
+  DvceEdgeFld4D<Real> hfld_edge;     // edge-centered magnetizing 1-form H_k
+  DvceArray5D<Real> dec_proj_work;   // BiCGSTAB workspace for Gauss/divB projection
+  DvceArray5D<Real> coarse_dec_proj; // coarse workspace for multilevel projection
+
   // Shallow-slice tensor views
   struct EM_vars {
     AthenaTensor<Real, TensorSymm::NONE, 3, 1> E_u;  // densitized E^i
@@ -192,11 +213,13 @@ class Maxwell {
   int fd_ng = 2;                // stencil selector for Dx (2->2nd, 3->4th, 4->6th)
   int diss_ng = 2;              // stencil selector for Diss (2, 3, or 4)
 
-  // Boundary communication buffers for fields (u0) and sources (u_j)
+  // Boundary communication buffers for fields (u0), sources (u_j), and DEC faces
   MeshBoundaryValuesCC *pbval_u = nullptr;
   MeshBoundaryValuesCC *pbval_j = nullptr;
+  MeshBoundaryValuesFC *pbval_e = nullptr;
+  MeshBoundaryValuesFC *pbval_b = nullptr;
 
-  // ---- task registration & execution (maxwell.cpp)
+  // ---- task registration & execution (maxwell.cpp / maxwell_dec.cpp)
   void QueueTasks();
   TaskStatus InitRecv(Driver *d, int stage);
   TaskStatus ClearRecv(Driver *d, int stage);
@@ -204,6 +227,8 @@ class Maxwell {
   TaskStatus CopyU(Driver *d, int stage);
   TaskStatus CalcRHS_(Driver *d, int stage);
   TaskStatus BoundaryRHS(Driver *d, int stage);
+  TaskStatus SendEdge(Driver *d, int stage);
+  TaskStatus RecvEdge(Driver *d, int stage);
   TaskStatus SetTmunu(Driver *d, int stage);
   TaskStatus ExpRKUpdate(Driver *d, int stage);
   TaskStatus RestrictU(Driver *d, int stage);
@@ -244,6 +269,22 @@ class Maxwell {
     return (fd_ng == 2) ? 2 : ((fd_ng == 3) ? 4 : 6);
   }
 
+  // ---- staggered DEC / CT methods (maxwell_dec.cpp)
+  bool IsDecStaggered() const { return opt.dec_staggered; }
+  void MarkDecFacesInitialized() { dec_faces_initialized_ = true; }
+  void EnsureDecBuffers();
+  void InitDecFromCellCentered();
+  void SyncCellFromFaces(bool active_only = false);
+  void ZeroCurrentFaces();
+  void SyncCurrentFaces();
+  void ProjectGaussLaw();
+  void ProjectDivB();
+  void ComputeDecEdges();
+  void ApplyDecSommerfeldEdges();
+  void UpdateDecFaces(Driver *d, int stage);
+  void ApplyDecFaceBCs(DvceFaceFld4D<Real> &ef, DvceFaceFld4D<Real> &bf, bool coarse);
+  void ComputeDecDivergences();
+
   // ---- diagnostics (maxwell_diag.cpp)
   template <int FD_NG>
   void ComputeDivergencesT();
@@ -262,6 +303,14 @@ class Maxwell {
 
  private:
   MeshBlockPack *pmy_pack;  // ptr to MeshBlockPack containing this Maxwell
+  bool dec_faces_initialized_ = false;
+  bool j_face_ready_ = false;
+  int dec_mesh_seq_ = -1;
+  bool edge_e_unpacked_ = false;
+  bool edge_b_unpacked_ = false;
+  bool fc_e_unpacked_ = false;
+  bool fc_b_unpacked_ = false;
+  bool cc_u_unpacked_ = false;
 };
 
 } // namespace maxwell

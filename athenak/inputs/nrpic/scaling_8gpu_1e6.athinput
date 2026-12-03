@@ -1,0 +1,99 @@
+# 8x NVIDIA B200 Strong & Particle Scaling Deck (Sec. 4 of docs/wu_most_benchmarks.md)
+# Fixed ST y_c = 0.819 equilibrium, 128^3 root + 2 SMR levels (dx = M/2 in [-32M,32M]^3),
+# 50 steps across N_GPU in {1, 2, 4, 8} and N_p in {1e5, 2.5e5, 5e5, 1e6, 2e6}.
+# CLI switches:
+#   problem/nparticles = 100000 | 250000 | 500000 | 1000000 | 2000000
+#   particles/variational_itd = true | false
+#   particles/collisions = true particles/coll_mode = ap_aw particles/coll_sigma = 100.0
+
+<comment>
+problem   = 8-GPU B200 strong & particle scaling benchmark (ST y_c=0.819, N_p=1e6)
+
+<job>
+basename  = scaling_8gpu_1e6
+rng_seed  = 20261202
+
+<mesh>
+nghost    = 4
+nx1       = 128
+x1min     = -128.0
+x1max     = 128.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 128
+x2min     = -128.0
+x2max     = 128.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 128
+x3min     = -128.0
+x3max     = 128.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<mesh_refinement>
+refinement       = static
+max_nmb_per_rank = 512
+num_levels       = 3
+
+<refined_region1>
+level = 2
+x1min = -32.0
+x1max = 32.0
+x2min = -32.0
+x2max = 32.0
+x3min = -32.0
+x3max = 32.0
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = 50
+tlim       = 1000.0
+ndiag      = 10
+
+<z4c>
+lapse_oplog     = 2.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.0
+lapse_advect    = 1.0
+shift_Gamma     = 0.75
+shift_eta       = 2.0
+shift_advect    = 1.0
+diss            = 0.2
+chi_div_floor   = 1.0e-5
+damp_kappa1     = 0.02
+damp_kappa2     = 0.0
+
+<particles>
+particle_type           = nrpic
+pusher                  = midpoint
+metric                  = mesh
+variational_itd         = true
+picard_glrk             = true
+interp                  = bspline_itd_pcs
+deposit                 = true
+deposit_shape           = pcs
+nfilter                 = 0
+source_density          = true
+source_stage_lagrangian = true
+tolerance               = 1.0e-10
+max_iterations          = 60
+alpha_exc               = 0.1
+hist_dcycle             = 10
+
+<problem>
+pgen_name       = wu_most
+benchmark       = wu_most_st
+yc              = 0.819
+M_adm           = 1.0
+nparticles      = 1000000
+sampler         = stratified
+ic_seed         = 20261202
+keep_init_lapse = true

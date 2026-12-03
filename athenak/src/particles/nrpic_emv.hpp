@@ -26,6 +26,12 @@
 #include "particles/nrpic_kernels.hpp"
 #include "particles/nrpic_mesh.hpp"
 
+#if defined(__CUDACC__)
+#define NRPIC_DEV_NOINLINE __noinline__
+#else
+#define NRPIC_DEV_NOINLINE
+#endif
+
 namespace nrpic {
 
 //----------------------------------------------------------------------------------------
@@ -86,26 +92,114 @@ void BlendEm(const EmPoint &e0, const EmPoint &e1, const Real tau, EmPoint &out)
   }
 }
 
+KOKKOS_INLINE_FUNCTION
+void BlendEmQuadratic(const EmPoint &em1, const EmPoint &e0, const EmPoint &e1,
+                      const Real tau, const Real dt_ratio, EmPoint &out) {
+  Real wm1, w0, w1;
+  QuadraticTimeWeights(tau, dt_ratio, wm1, w0, w1);
+  for (int i = 0; i < 3; ++i) {
+    out.E[i] = wm1*em1.E[i] + w0*e0.E[i] + w1*e1.E[i];
+    out.B[i] = wm1*em1.B[i] + w0*e0.B[i] + w1*e1.B[i];
+  }
+}
+
+//----------------------------------------------------------------------------------------
+//! \struct EmriPunctureData
+//! \brief Local C^4 Detweiler-Whiting / split-metric singular self-field subtraction hook
+//! for EMRI accuracy. Uses factored Riemann-normal spatial distance
+//!   s^2 = M_{ij} dx^i dx^j >= 0,   M_{ij} = gamma_{ij}(z) + u_i u_j  (det M = gamma W^2)
+//! so s_pos is strictly real and positive definite even inside horizons and ergospheres.
+
+struct EmriPunctureData {
+  bool active = false;
+  Real z[3] = {0.0, 0.0, 0.0};
+  Real u[3] = {0.0, 0.0, 0.0};
+  Real M_dd[3][3] = {{1.0, 0.0, 0.0}, {0.0, 1.0, 0.0}, {0.0, 0.0, 1.0}};
+  Real g_dd[3][3] = {{1.0, 0.0, 0.0}, {0.0, 1.0, 0.0}, {0.0, 0.0, 1.0}};
+  Real v_coord[3] = {0.0, 0.0, 0.0};
+  Real alp_bg = 1.0;
+  Real mass = 0.0;
+  Real r_in = 1.0;
+  Real r_out = 3.0;
+  Real r_soft = 0.05;
+
+  KOKKOS_INLINE_FUNCTION
+  void EvalSingular(const Real x[3], Real hs[NRM_NVAR]) const {
+    for (int n = 0; n < NRM_NVAR; ++n) { hs[n] = 0.0; }
+    if (!active || !(mass > 0.0)) return;
+    const Real dx[3] = {x[0] - z[0], x[1] - z[1], x[2] - z[2]};
+    Real s2 = 0.0;
+    for (int i = 0; i < 3; ++i) {
+      for (int j = 0; j < 3; ++j) {
+        s2 += M_dd[i][j] * dx[i] * dx[j];
+      }
+    }
+    const Real s_raw = sqrt(fmax(s2, 0.0));
+    if (s_raw >= r_out) return;
+    Real chi, dchi, d2chi;
+    WindowC4(s_raw, r_in, r_out, chi, dchi, d2chi);
+    if (chi <= 0.0) return;
+
+    const Real s_eff = sqrt(fmax(s2, 0.0) + r_soft * r_soft);
+    const Real fac = chi * mass / s_eff;
+    // Leading boosted Detweiler-Whiting / isotropic 1/s singular self-field:
+    //   delta_alpha^S = -alpha_bg * m_p / s
+    //   delta_beta^{i,S} = -2 (m_p / s) v^i
+    //   delta_gamma_{ij}^S = 2 (m_p / s) (gamma_{ij} + 2 u_i u_j)
+    hs[NRM_ALP] = -alp_bg * fac;
+    hs[NRM_BX]  = -2.0 * fac * v_coord[0];
+    hs[NRM_BY]  = -2.0 * fac * v_coord[1];
+    hs[NRM_BZ]  = -2.0 * fac * v_coord[2];
+    hs[NRM_GXX] =  2.0 * fac * (g_dd[0][0] + 2.0 * u[0] * u[0]);
+    hs[NRM_GXY] =  2.0 * fac * (g_dd[0][1] + 2.0 * u[0] * u[1]);
+    hs[NRM_GXZ] =  2.0 * fac * (g_dd[0][2] + 2.0 * u[0] * u[2]);
+    hs[NRM_GYY] =  2.0 * fac * (g_dd[1][1] + 2.0 * u[1] * u[1]);
+    hs[NRM_GYZ] =  2.0 * fac * (g_dd[1][2] + 2.0 * u[1] * u[2]);
+    hs[NRM_GZZ] =  2.0 * fac * (g_dd[2][2] + 2.0 * u[2] * u[2]);
+  }
+};
+
 //----------------------------------------------------------------------------------------
 //! \struct EmvMeshMetric
-//! \brief 3+1 ADM metric functor supporting linear, cubic Hermite, cubic B-spline, and
-//! C^2 quintic Hermite spatial interpolation plus arbitrary fractional time blending
-//! tau in [0, 1] between m0 (t^n) and m1 (t^{n+1}).
+//! \brief 3+1 ADM metric functor supporting linear, cubic Hermite, sharpened cubic
+//! B-spline, C^2 quintic Hermite, and exact variational adjoint B-spline ITD (TSC p=2,
+//! PCS p=3) spatial interpolation, 2-level linear or 3-level quadratic time coupling,
+//! and optional C^4 EMRI puncture self-field subtraction.
 
 struct EmvMeshMetric {
-  DvceArray5D<Real> m0, m1;
+  DvceArray5D<Real> m_prev, m0, m1;
   int m = 0;
   Real xmin[3] = {0.0, 0.0, 0.0};
   Real idx[3]  = {1.0, 1.0, 1.0};
   int ist[3]   = {0, 0, 0};
   int ncell[3] = {1, 1, 1};
   bool is_static = true;
+  bool has_prev = false;
+  Real dt_ratio = 1.0;
   EmvInterp interp = EmvInterp::quintic;
+  EmriPunctureData punc;
 
   KOKKOS_INLINE_FUNCTION
   bool IsStatic() const { return is_static; }
 
   KOKKOS_INLINE_FUNCTION
+  Real NodeVal(const DvceArray5D<Real> &a, const int n,
+               const int k, const int j, const int i) const {
+    Real val = a(m, n, k, j, i);
+    if (punc.active) {
+      const Real xn[3] = {
+        xmin[0] + (static_cast<Real>(i - ist[0]) + 0.5) / idx[0],
+        xmin[1] + (static_cast<Real>(j - ist[1]) + 0.5) / idx[1],
+        xmin[2] + (static_cast<Real>(k - ist[2]) + 0.5) / idx[2]
+      };
+      Real hs[NRM_NVAR];
+      punc.EvalSingular(xn, hs);
+      val -= hs[n];
+    }
+    return val;
+  }
+
+  NRPIC_DEV_NOINLINE KOKKOS_FUNCTION
   void Gather(const DvceArray5D<Real> &a, const Real x[3], AdmPoint &p) const {
     int ib[3];
     Real v[NRM_NVAR], dv[3][NRM_NVAR];
@@ -130,7 +224,45 @@ struct EmvMeshMetric {
             const int j = ib[1] + b - 2;
             Real vx = 0.0, dvxx = 0.0;
             for (int aa = 0; aa < 6; ++aa) {
-              const Real val = a(m, n, k, j, ib[0] + aa - 2);
+              const Real val = NodeVal(a, n, k, j, ib[0] + aa - 2);
+              vx   += w[0][aa]*val;
+              dvxx += dw[0][aa]*val;
+            }
+            vy   += w[1][b]*vx;
+            dvxy += w[1][b]*dvxx;
+            dvyy += dw[1][b]*vx;
+          }
+          vz   += w[2][c]*vy;
+          dvxz += w[2][c]*dvxy;
+          dvyz += w[2][c]*dvyy;
+          dvzz += dw[2][c]*vy;
+        }
+        v[n] = vz;
+        dv[0][n] = dvxz; dv[1][n] = dvyz; dv[2][n] = dvzz;
+      }
+    } else if (interp == EmvInterp::bspline_itd_tsc &&
+               ncell[0] >= 3 && ncell[1] >= 3 && ncell[2] >= 3) {
+      // Exact C^1 quadratic B-spline ITD (variational adjoint to CloudWeights nb=3)
+      Real w[3][3], dw[3][3];
+      for (int d = 0; d < 3; ++d) {
+        const Real xi = (x[d] - xmin[d])*idx[d] - 0.5;
+        int i0 = ist[d] + static_cast<int>(floor(xi + 0.5));
+        i0 = (i0 < 1) ? 1 : i0;
+        i0 = (i0 > ncell[d] - 2) ? (ncell[d] - 2) : i0;
+        ib[d] = i0;
+        QuadraticBSplineWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw[d]);
+        for (int n = 0; n < 3; ++n) { dw[d][n] *= idx[d]; }
+      }
+      for (int n = 0; n < NRM_NVAR; ++n) {
+        Real vz = 0.0, dvxz = 0.0, dvyz = 0.0, dvzz = 0.0;
+        for (int c = 0; c < 3; ++c) {
+          const int k = ib[2] + c - 1;
+          Real vy = 0.0, dvxy = 0.0, dvyy = 0.0;
+          for (int b = 0; b < 3; ++b) {
+            const int j = ib[1] + b - 1;
+            Real vx = 0.0, dvxx = 0.0;
+            for (int aa = 0; aa < 3; ++aa) {
+              const Real val = NodeVal(a, n, k, j, ib[0] + aa - 1);
               vx   += w[0][aa]*val;
               dvxx += dw[0][aa]*val;
             }
@@ -166,7 +298,7 @@ struct EmvMeshMetric {
             const int j = ib[1] + b;
             Real vx = 0.0, dvxx = 0.0;
             for (int aa = 0; aa < 2; ++aa) {
-              const Real val = a(m, n, k, j, ib[0] + aa);
+              const Real val = NodeVal(a, n, k, j, ib[0] + aa);
               vx   += w[0][aa]*val;
               dvxx += dw[0][aa]*val;
             }
@@ -190,7 +322,7 @@ struct EmvMeshMetric {
         i0 = (i0 < 1) ? 1 : i0;
         i0 = (i0 > ncell[d] - 3) ? (ncell[d] - 3) : i0;
         ib[d] = i0;
-        if (interp == EmvInterp::bspline) {
+        if (interp == EmvInterp::bspline || interp == EmvInterp::bspline_itd_pcs) {
           BSplineWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw[d]);
         } else {
           HermiteWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw[d]);
@@ -206,7 +338,7 @@ struct EmvMeshMetric {
             const int j = ib[1] + b - 1;
             Real vx = 0.0, dvxx = 0.0;
             for (int aa = 0; aa < 4; ++aa) {
-              const Real val = a(m, n, k, j, ib[0] + aa - 1);
+              const Real val = NodeVal(a, n, k, j, ib[0] + aa - 1);
               vx   += w[0][aa]*val;
               dvxx += dw[0][aa]*val;
             }
@@ -242,17 +374,57 @@ struct EmvMeshMetric {
     }
   }
 
-  KOKKOS_INLINE_FUNCTION
+  NRPIC_DEV_NOINLINE KOKKOS_FUNCTION
   void EvalAt(const Real tau, const Real x[3], AdmPoint &p) const {
     if (is_static || tau >= 1.0) {
       Gather(m1, x, p);
     } else if (tau <= 0.0) {
       Gather(m0, x, p);
+    } else if (has_prev) {
+      AdmPoint pm1, p0, p1;
+      Gather(m_prev, x, pm1);
+      Gather(m0, x, p0);
+      Gather(m1, x, p1);
+      BlendAdmQuadratic(pm1, p0, p1, tau, dt_ratio, p);
     } else {
       AdmPoint p0, p1;
       Gather(m0, x, p0);
       Gather(m1, x, p1);
       BlendAdm(p0, p1, tau, p);
+    }
+  }
+
+  NRPIC_DEV_NOINLINE KOKKOS_FUNCTION
+  void EvalDtGamma(const Real tau, const Real x[3], const Real dt_step,
+                   Real dtg[3][3]) const {
+    if (is_static || !(fabs(dt_step) > 1.0e-300)) {
+      for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) { dtg[i][j] = 0.0; }
+      }
+      return;
+    }
+    const Real inv_dt = 1.0 / dt_step;
+    if (has_prev) {
+      AdmPoint pm1, p0, p1;
+      Gather(m_prev, x, pm1);
+      Gather(m0, x, p0);
+      Gather(m1, x, p1);
+      Real dm1, d0, d1;
+      QuadraticTimeDerivWeights(tau, dt_ratio, dm1, d0, d1);
+      for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+          dtg[i][j] = (dm1*pm1.g[i][j] + d0*p0.g[i][j] + d1*p1.g[i][j]) * inv_dt;
+        }
+      }
+    } else {
+      AdmPoint p0, p1;
+      Gather(m0, x, p0);
+      Gather(m1, x, p1);
+      for (int i = 0; i < 3; ++i) {
+        for (int j = 0; j < 3; ++j) {
+          dtg[i][j] = (p1.g[i][j] - p0.g[i][j]) * inv_dt;
+        }
+      }
     }
   }
 };
@@ -273,16 +445,28 @@ struct EmvAnalyticMetricAdapter {
   void EvalAt(const Real, const Real x[3], AdmPoint &p) const {
     base(0, x, p);
   }
+
+  KOKKOS_INLINE_FUNCTION
+  void EvalDtGamma(const Real, const Real[3], const Real, Real dtg[3][3]) const {
+    for (int i = 0; i < 3; ++i) {
+      for (int j = 0; j < 3; ++j) { dtg[i][j] = 0.0; }
+    }
+  }
 };
 
 //----------------------------------------------------------------------------------------
 //! \struct EmvMeshField
-//! \brief Interpolates densitized electromagnetic fields (calE^i, calB^i) from two
-//! time levels e0 (t^n) and e1 (t^{n+1}) on a MeshBlock using linear, cubic Hermite,
-//! cubic B-spline, or C^2 quintic Hermite reconstruction.
+//! \brief Interpolates densitized electromagnetic fields (calE^i, calB^i) from two or
+//! three time levels (e_prev, e0, e1) on a MeshBlock using linear, cubic Hermite,
+//! sharpened cubic B-spline, C^2 quintic Hermite, or variational adjoint B-spline ITD
+//! (TSC p=2, PCS p=3) reconstruction, plus optional face-centered DEC field gathering.
 
 struct EmvMeshField {
-  DvceArray5D<Real> e0, e1;
+  DvceArray5D<Real> e_prev, e0, e1;
+  DvceArray4D<Real> ef0_x1f, ef0_x2f, ef0_x3f;
+  DvceArray4D<Real> ef1_x1f, ef1_x2f, ef1_x3f;
+  DvceArray4D<Real> bf0_x1f, bf0_x2f, bf0_x3f;
+  DvceArray4D<Real> bf1_x1f, bf1_x2f, bf1_x3f;
   int m = 0;
   Real xmin[3] = {0.0, 0.0, 0.0};
   Real idx[3]  = {1.0, 1.0, 1.0};
@@ -291,9 +475,80 @@ struct EmvMeshField {
   int var_idx[6] = {0, 1, 2, 3, 4, 5};  // slot indices of Ex, Ey, Ez, Bx, By, Bz
   bool active = false;
   bool is_static = true;
+  bool has_prev = false;
+  bool dec_staggered = false;
+  Real dt_ratio = 1.0;
   EmvInterp interp = EmvInterp::quintic;
 
+  NRPIC_DEV_NOINLINE KOKKOS_FUNCTION
+  Real GatherFace1(const DvceArray4D<Real> &farr, const int dir, const Real x[3]) const {
+    // Face-centered component dir lies at face coord xi_f = (x[dir]-xmin[dir])*idx[dir]
+    // and cell-center coords xi_c = (x[t]-xmin[t])*idx[t] - 0.5 along transverse axes.
+    int ib[3];
+    Real w[3][4], dw_unused[4];
+    const int npts = (interp == EmvInterp::linear) ? 2
+                   : ((interp == EmvInterp::bspline_itd_tsc) ? 3 : 4);
+    for (int d = 0; d < 3; ++d) {
+      const Real xi = (x[d] - xmin[d])*idx[d] - ((d == dir) ? 0.0 : 0.5);
+      const int nmax = ncell[d] + ((d == dir) ? 1 : 0);
+      if (npts == 2) {
+        int i0 = ist[d] + static_cast<int>(floor(xi));
+        i0 = (i0 < 0) ? 0 : ((i0 > nmax - 2) ? (nmax - 2) : i0);
+        ib[d] = i0;
+        LinearWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw_unused);
+      } else if (npts == 3) {
+        int i0 = ist[d] + static_cast<int>(floor(xi + 0.5));
+        i0 = (i0 < 1) ? 1 : ((i0 > nmax - 2) ? (nmax - 2) : i0);
+        ib[d] = i0 - 1;
+        QuadraticBSplineWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw_unused);
+      } else {
+        int i0 = ist[d] + static_cast<int>(floor(xi));
+        i0 = (i0 < 1) ? 1 : ((i0 > nmax - 3) ? (nmax - 3) : i0);
+        ib[d] = i0 - 1;
+        if (interp == EmvInterp::bspline || interp == EmvInterp::bspline_itd_pcs) {
+          BSplineWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw_unused);
+        } else {
+          HermiteWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw_unused);
+        }
+      }
+    }
+    Real vz = 0.0;
+    for (int c = 0; c < npts; ++c) {
+      const int k = ib[2] + c;
+      Real vy = 0.0;
+      for (int b = 0; b < npts; ++b) {
+        const int j = ib[1] + b;
+        Real vx = 0.0;
+        for (int aa = 0; aa < npts; ++aa) {
+          vx += w[0][aa] * farr(m, k, j, ib[0] + aa);
+        }
+        vy += w[1][b] * vx;
+      }
+      vz += w[2][c] * vy;
+    }
+    return vz;
+  }
+
   KOKKOS_INLINE_FUNCTION
+  void GatherFaces(const int level, const Real x[3], EmPoint &ep) const {
+    if (level == 0) {
+      ep.E[0] = GatherFace1(ef0_x1f, 0, x);
+      ep.E[1] = GatherFace1(ef0_x2f, 1, x);
+      ep.E[2] = GatherFace1(ef0_x3f, 2, x);
+      ep.B[0] = GatherFace1(bf0_x1f, 0, x);
+      ep.B[1] = GatherFace1(bf0_x2f, 1, x);
+      ep.B[2] = GatherFace1(bf0_x3f, 2, x);
+    } else {
+      ep.E[0] = GatherFace1(ef1_x1f, 0, x);
+      ep.E[1] = GatherFace1(ef1_x2f, 1, x);
+      ep.E[2] = GatherFace1(ef1_x3f, 2, x);
+      ep.B[0] = GatherFace1(bf1_x1f, 0, x);
+      ep.B[1] = GatherFace1(bf1_x2f, 1, x);
+      ep.B[2] = GatherFace1(bf1_x3f, 2, x);
+    }
+  }
+
+  NRPIC_DEV_NOINLINE KOKKOS_FUNCTION
   void Gather(const DvceArray5D<Real> &a, const Real x[3], EmPoint &ep) const {
     int ib[3];
     Real v[6];
@@ -319,6 +574,35 @@ struct EmvMeshField {
             Real vx = 0.0;
             for (int aa = 0; aa < 6; ++aa) {
               vx += w[0][aa]*a(m, nv, k, j, ib[0] + aa - 2);
+            }
+            vy += w[1][b]*vx;
+          }
+          vz += w[2][c]*vy;
+        }
+        v[q] = vz;
+      }
+    } else if (interp == EmvInterp::bspline_itd_tsc &&
+               ncell[0] >= 3 && ncell[1] >= 3 && ncell[2] >= 3) {
+      Real w[3][3], dw_unused[3];
+      for (int d = 0; d < 3; ++d) {
+        const Real xi = (x[d] - xmin[d])*idx[d] - 0.5;
+        int i0 = ist[d] + static_cast<int>(floor(xi + 0.5));
+        i0 = (i0 < 1) ? 1 : i0;
+        i0 = (i0 > ncell[d] - 2) ? (ncell[d] - 2) : i0;
+        ib[d] = i0;
+        QuadraticBSplineWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw_unused);
+      }
+      for (int q = 0; q < 6; ++q) {
+        const int nv = var_idx[q];
+        Real vz = 0.0;
+        for (int c = 0; c < 3; ++c) {
+          const int k = ib[2] + c - 1;
+          Real vy = 0.0;
+          for (int b = 0; b < 3; ++b) {
+            const int j = ib[1] + b - 1;
+            Real vx = 0.0;
+            for (int aa = 0; aa < 3; ++aa) {
+              vx += w[0][aa]*a(m, nv, k, j, ib[0] + aa - 1);
             }
             vy += w[1][b]*vx;
           }
@@ -362,7 +646,7 @@ struct EmvMeshField {
         i0 = (i0 < 1) ? 1 : i0;
         i0 = (i0 > ncell[d] - 3) ? (ncell[d] - 3) : i0;
         ib[d] = i0;
-        if (interp == EmvInterp::bspline) {
+        if (interp == EmvInterp::bspline || interp == EmvInterp::bspline_itd_pcs) {
           BSplineWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw_unused);
         } else {
           HermiteWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw_unused);
@@ -392,17 +676,36 @@ struct EmvMeshField {
     ep.B[0] = v[3]; ep.B[1] = v[4]; ep.B[2] = v[5];
   }
 
-  KOKKOS_INLINE_FUNCTION
+  NRPIC_DEV_NOINLINE KOKKOS_FUNCTION
   void EvalAt(const Real tau, const Real x[3], EmPoint &ep) const {
     if (!active) {
       ep.E[0] = 0.0; ep.E[1] = 0.0; ep.E[2] = 0.0;
       ep.B[0] = 0.0; ep.B[1] = 0.0; ep.B[2] = 0.0;
       return;
     }
+    if (dec_staggered) {
+      if (is_static || tau >= 1.0) {
+        GatherFaces(1, x, ep);
+      } else if (tau <= 0.0) {
+        GatherFaces(0, x, ep);
+      } else {
+        EmPoint p0, p1;
+        GatherFaces(0, x, p0);
+        GatherFaces(1, x, p1);
+        BlendEm(p0, p1, tau, ep);
+      }
+      return;
+    }
     if (is_static || tau >= 1.0) {
       Gather(e1, x, ep);
     } else if (tau <= 0.0) {
       Gather(e0, x, ep);
+    } else if (has_prev) {
+      EmPoint pm1, p0, p1;
+      Gather(e_prev, x, pm1);
+      Gather(e0, x, p0);
+      Gather(e1, x, p1);
+      BlendEmQuadratic(pm1, p0, p1, tau, dt_ratio, ep);
     } else {
       EmPoint p0, p1;
       Gather(e0, x, p0);
@@ -460,7 +763,7 @@ void EmvApplyMpCorrection(const EmvMpBackground &mpbg, const AdmPoint &ap,
                           const Real qm, Real du_dt[3]) {
   if (!mpbg.active || eps < 0.5) return;
 
-  if (mpbg.mode == EmvMpMode::equilibrium) {
+  if (mpbg.mode == EmvMpMode::equilibrium || mpbg.mode == EmvMpMode::gpg_extremal) {
     AdmPoint ape;
     EmPoint eme;
     mpbg.met_eq.EvalAt(1.0, x, ape);
@@ -484,6 +787,7 @@ void EmvApplyMpCorrection(const EmvMpBackground &mpbg, const AdmPoint &ap,
     }
 
     Real fg_eq[3], fE_eq[3];
+    Real taper = 1.0;
     if (beta2 < 1.0e-28) {
       // Zero-shift isotropic MP equilibrium: 100% 1/alpha-free down to alpha -> 0
       for (int i = 0; i < 3; ++i) {
@@ -491,9 +795,14 @@ void EmvApplyMpCorrection(const EmvMpBackground &mpbg, const AdmPoint &ap,
         fE_eq[i] = ape.alp*Eeq_d[i];
       }
     } else {
-      // Horizon-penetrating shifted stationary RN equilibrium outside r_+
+      // Horizon-penetrating shifted stationary RN / GPG equilibrium:
+      // Smooth C^2 taper across f_stat = alpha^2 - beta^2 -> 0 so particles cross r_+
+      // smoothly even as |Q|/M -> 0.9999 without discontinuous force steps.
       const Real f_stat = ape.alp*ape.alp - beta2;
-      if (f_stat <= 1.0e-8) return;
+      if (f_stat <= 1.0e-10) return;
+      const Real t_raw = (f_stat - 1.0e-10) / 1.0e-4;
+      const Real t_c = (t_raw <= 0.0) ? 0.0 : ((t_raw >= 1.0) ? 1.0 : t_raw);
+      taper = t_c*t_c*t_c*(10.0 + t_c*(-15.0 + 6.0*t_c));
       const Real inv_sqrt_f = 1.0 / sqrt(f_stat);
       const Real W_eq = ape.alp * inv_sqrt_f;
       const Real iW_eq = 1.0 / fmax(W_eq, 1.0e-300);
@@ -531,7 +840,40 @@ void EmvApplyMpCorrection(const EmvMpBackground &mpbg, const AdmPoint &ap,
       smp = (dot <= 0.0) ? 1.0 : -1.0;
     }
     for (int i = 0; i < 3; ++i) {
-      du_dt[i] -= (fg_eq[i] + smp*fE_eq[i]);
+      du_dt[i] -= taper * (fg_eq[i] + smp*fE_eq[i]);
+    }
+  } else if (mpbg.mode == EmvMpMode::tetrad_mp) {
+    // Dynamical 3D conformal Majumdar-Papapetrou well-balanced splitting:
+    // Uses exact conformal relation alpha_MP = chi^{1/2} = (det gamma)^{-1/6} ->
+    //   d_i ln(alpha_MP) = -(1/6) gamma^{ab} d_i gamma_{ab}
+    // to pair (-d_i alpha + s_mp alpha E_i) against the exact conformal throat defect
+    // without requiring a static background table or spherical symmetry.
+    Real gi[3][3];
+    const Real det = Inv3Sym(ap.g, gi);
+    if (!(det > 1.0e-300)) return;
+    Real smp = mpbg.sign_override;
+    if (smp == 0.0) {
+      const Real dot = ap.dalp[0]*E_d[0] + ap.dalp[1]*E_d[1] + ap.dalp[2]*E_d[2];
+      smp = (dot >= 0.0) ? 1.0 : -1.0;
+    }
+    // For exact isotropic MP (alpha = psi^-2, gamma_ij = psi^4 delta_ij, E_i = s_mp d_i ln alpha):
+    //   d_i alpha + (alpha/6) gamma^{ab} d_i gamma_{ab} == 0 identically!
+    // Replace naive (-d_i alpha + qm alpha E_i) with
+    //   (qm - smp)*alpha*E_i + (smp*alpha*E_i + (alpha/6)*tr(g^{-1} d_i g)) - (d_i alpha + (alpha/6)*tr(g^{-1} d_i g))
+    // which preserves the exact continuum sum identically while isolating the MP defect!
+    for (int i = 0; i < 3; ++i) {
+      Real tr_dg = 0.0;
+      for (int a = 0; a < 3; ++a) {
+        for (int b = 0; b < 3; ++b) {
+          tr_dg += gi[a][b] * ap.dg[i][a][b];
+        }
+      }
+      const Real dalp_conf = -(ap.alp / 6.0) * tr_dg;
+      const Real naive_i = -ap.dalp[i] + qm * ap.alp * E_d[i];
+      const Real wb_i = (qm - smp) * ap.alp * E_d[i]
+                      + (smp * ap.alp * E_d[i] - dalp_conf)
+                      - (ap.dalp[i] - dalp_conf);
+      du_dt[i] += (wb_i - naive_i);
     }
   } else {
     // Local algebraic spherical Bonnor-Majumdar-Papapetrou splitting (polar slices):
@@ -1302,5 +1644,8 @@ void EsirkepovRayDeposit(const EsirkepovGeometry &eg, const SizeViewT &sz,
 }
 
 } // namespace nrpic
+
+// Include comoving/Eulerian orthonormal tetrad pushers (uses EmPoint & EmvApplyMpCorrection)
+#include "particles/nrpic_tetrad.hpp"
 
 #endif // PARTICLES_NRPIC_EMV_HPP_

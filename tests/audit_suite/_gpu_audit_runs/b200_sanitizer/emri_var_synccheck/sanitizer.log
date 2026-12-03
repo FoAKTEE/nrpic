@@ -1,0 +1,29 @@
+========= COMPUTE-SANITIZER
+
+Root grid = 2 x 2 x 2 MeshBlocks
+Total number of MeshBlocks = 8
+Number of logical  levels of refinement = 1 (2 levels total)
+Number of physical levels of refinement = 0 (1 levels total)
+Number of parallel ranks = 1
+Z4c subcell MOOD/FOFC fallback enabled (chi_min=1e-05, alpha_min=1e-06, eta=0.35, halo=2, sed=1)
+AssembleZ4cTasks
+VAR_BENCH EMRI: M_bh=1 q=0.01 r_orb=8 R_areal=9.03125 uy0=0.459679 n_tracers=0
+
+Setup complete, executing task list(s)...
+
+elapsed=9.422772e-02 cycle=0 time=0.000000e+00 dt=2.500000e-01
+elapsed=1.752260e-01 cycle=1 time=2.500000e-01 dt=2.500000e-01
+elapsed=2.468718e-01 cycle=2 time=5.000000e-01 dt=2.500000e-01
+elapsed=3.214869e-01 cycle=3 time=7.500000e-01 dt=2.500000e-01
+
+Terminating on cycle limit
+time=7.500000e-01 cycle=3
+tlim=1.000000e+01 nlim=3
+
+MeshBlock-cycles = 24
+cpu time used  = 2.281598e-01
+zone-cycles/cpu_second = 4.308559e+05
+particle-updates/cpu_second = 1.314868e+01
+========= ERROR SUMMARY: 0 errors
+
+--- STDERR ---

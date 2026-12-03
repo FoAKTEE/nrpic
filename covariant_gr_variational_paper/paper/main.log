@@ -403,39 +403,64 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 LaTeX Font Info:    Trying to load font information for U+msb on input line 5.
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-Underfull \hbox (badness 3364) in paragraph at lines 11--12
- []\TU/lmr/m/it/10 Master action and metric-free cotangent ge-
+) [1]
+Underfull \hbox (badness 1571) in paragraph at lines 7--8
+\TU/lmr/m/n/10 canonical phase-space geometry, discrete topological
  []
 
 
-Underfull \hbox (badness 5490) in paragraph at lines 11--12
- \TU/lmr/m/it/10 ometry (Sec. [][]II[][]). \TU/lmr/m/n/10 A single four-dimensi
-onal
- []
-
-[1]
-Underfull \hbox (badness 10000) in paragraph at lines 12--13
- []\TU/lmr/m/it/10 Compact bodies and self-torque elimination
+Underfull \hbox (badness 2443) in paragraph at lines 11--12
+ []\TU/lmr/m/it/10 Master action, thermodynamic causality, and
  []
 
 
-Underfull \hbox (badness 2213) in paragraph at lines 12--13
- \TU/lmr/m/it/10 (Sec. [][]III[][]). \TU/lmr/m/n/10 We prove why coordinate-sme
-ared
+Underfull \hbox (badness 4205) in paragraph at lines 12--13
+ []\TU/lmr/m/it/10 Compact bodies, EFT order reduction, and
  []
 
 
-Underfull \hbox (badness 3746) in paragraph at lines 12--13
- \TU/lmr/m/n/10 to spatial resolution, a nonlinear Detweiler–
+Underfull \hbox (badness 4927) in paragraph at lines 12--13
+ \TU/lmr/m/it/10 self-torque elimination (Sec. [][]III[][]). \TU/lmr/m/n/10 We 
+prove
  []
 
 
-Underfull \hbox (badness 2591) in paragraph at lines 13--14
- \TU/lmr/m/n/10 forces four-momentum conservation, positivity,
+Underfull \hbox (badness 2903) in paragraph at lines 12--13
+ \TU/lmr/m/n/10 why coordinate-smeared single worldlines vio-
  []
 
-) (sections/02_master_action [2]
+
+Underfull \hbox (badness 2689) in paragraph at lines 12--13
+ \TU/lmr/m/n/10 late Noether’s second theorem pointwise and
+ []
+
+
+Underfull \hbox (badness 1755) in paragraph at lines 12--13
+ \TU/lmr/m/n/10 linear Detweiler–Whiting puncture split whose
+ []
+
+
+Underfull \hbox (badness 3701) in paragraph at lines 12--13
+ \TU/lmr/m/n/10 tion [[]] removes fourth-derivative ultraviolet
+ []
+
+
+Underfull \hbox (badness 1342) in paragraph at lines 13--14
+ \TU/lmr/m/n/10 (THB-splines) guarantee Liouville conservation,
+ []
+
+
+Underfull \hbox (badness 1062) in paragraph at lines 15--16
+ \TU/lmr/m/n/10 marks [[]]; maps the Balberg–Shapiro–Inagaki
+ []
+
+) (sections/02_master_action
+Underfull \hbox (badness 2512) in paragraph at lines 3--4
+\TU/lmr/m/n/10 feomorphism invariance, local $\OML/cmm/m/it/10 U\OT1/cmr/m/n/10
+ (1)$ \TU/lmr/m/n/10 electromagnetic
+ []
+
+[2]
 Underfull \hbox (badness 1253) in paragraph at lines 33--34
 \TU/lmr/m/n/10 shell condition $\OML/cmm/m/it/10 g[]p[]p[] \OT1/cmr/m/n/10 + \O
 ML/cmm/m/it/10 "m[] \OT1/cmr/m/n/10 = 0$\TU/lmr/m/n/10 , the veloc-
@@ -458,48 +483,64 @@ LaTeX Font Info:    Trying to load font information for U+euf on input line 61.
 
 (ueuf.fd
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
-)
-Underfull \hbox (badness 4846) in paragraph at lines 68--69
+) [3]
+Underfull \hbox (badness 1117) in paragraph at lines 68--70
+\TU/lmr/m/n/10 ing $\OMS/cmsy/m/n/10 r[]\OML/cmm/m/it/10 E[] \OMS/cmsy/m/n/10 ^
+^T \OT1/cmr/m/n/10 0$ \TU/lmr/m/n/10 over any spacelike-bounded causal
+ []
+
+
+Underfull \hbox (badness 1831) in paragraph at lines 72--74
+\TU/lmr/m/n/10 and light-cone causality arises from collective can-
+ []
+
+
+Underfull \hbox (badness 4846) in paragraph at lines 79--80
 []\TU/lmr/m/n/10 Solving the future-directed mass-shell constraint
  []
 
 
-Underfull \hbox (badness 1052) in paragraph at lines 80--81
+Underfull \hbox (badness 1052) in paragraph at lines 91--92
 \TU/lmr/m/n/10 The reduced six-dimensional phase-space volume on
  []
 
-[3]
-Underfull \hbox (badness 1292) in paragraph at lines 102--103
+[4]
+Underfull \hbox (badness 1292) in paragraph at lines 113--114
 \TU/lmr/m/n/10 via the Lorentz force removes the vector potential
  []
 
-
-Underfull \hbox (badness 1163) in paragraph at lines 121--122
-\TU/lmr/m/n/10 advanced using one- and two-stage implicit Gauss–
+[5]) (sections/03_compact_bodies [6]
+Underfull \hbox (badness 2126) in paragraph at lines 37--39
+\TU/lmr/m/n/10 negative across ergospheres and apparent horizons.
  []
 
-[4]) (sections/03_compact_bodies [5]
+
+Underfull \hbox (badness 1112) in paragraph at lines 37--39
+\TU/lmr/m/n/10 a fourth-order effective PDE with coupling $\OML/cmm/m/it/10 ^^U
+[] \OMS/cmsy/m/n/10 ^^X
+ []
+
 File: figures/fig1_noether_worldtube_horizon.pdf Graphic file (type pdf)
 <use figures/fig1_noether_worldtube_horizon.pdf>
-
-Underfull \hbox (badness 1205) in paragraph at lines 68--69
+[7]
+Underfull \hbox (badness 1205) in paragraph at lines 78--79
  []\TU/lmr/m/it/10 Spatial non-reciprocity and $\OT1/cmr/m/n/10 2 : 1$ \TU/lmr/
 m/it/10 AMR self-
  []
 
-[6]
-Underfull \hbox (badness 1895) in paragraph at lines 74--75
+[8]
+Underfull \hbox (badness 1895) in paragraph at lines 84--85
 []\TU/lmr/m/n/10 To preserve joint space-time action-reaction reci-
  []
 
 File: figures/fig2_selftorque_amr_plunge.pdf Graphic file (type pdf)
 <use figures/fig2_selftorque_amr_plunge.pdf>
-) (sections/04_relativistic_kinetics [7]
+) (sections/04_relativistic_kinetics
 Underfull \hbox (badness 1297) in paragraph at lines 7--8
 \TU/lmr/m/n/10 symplecticity in curved spacetime. Advancing La-
  []
 
-[8]
+[9]
 Underfull \hbox (badness 10000) in paragraph at lines 20--21
 []\TU/lmr/m/n/10 Discretizing the reduced matter Hamiltonian
  []
@@ -525,143 +566,346 @@ Underfull \hbox (badness 2189) in paragraph at lines 20--21
  (\OML/cmm/m/it/10 w[]X[]\OT1/cmr/m/n/10 )$ \TU/lmr/m/n/10 and the adjoint THB
  []
 
-
+[10]
 Underfull \hbox (badness 1755) in paragraph at lines 33--35
 \TU/lmr/m/n/10 where $\OML/cmm/m/it/10 ^^\[] > \OT1/cmr/m/n/10 0$ \TU/lmr/m/n/1
 0 is the rest-frame relaxation time,
  []
 
-[9]
-Underfull \hbox (badness 3189) in paragraph at lines 64--66
+
+Underfull \hbox (badness 5302) in paragraph at lines 55--56
+[]\TU/lmr/m/n/10 This discrete update satisfies Gavassino’s ther-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 55--56
+\TU/lmr/m/n/10 modynamic stability and causality criteria non-
+ []
+
+
+Underfull \hbox (badness 3000) in paragraph at lines 55--56
+\TU/lmr/m/n/10 negative distributions define the discrete Bregman
+ []
+
+
+Underfull \hbox (badness 1400) in paragraph at lines 58--60
+\TU/lmr/m/n/10 cone with non-negative Bregman weight, $\OMS/cmsy/m/n/10 E[]$ \T
+U/lmr/m/n/10 obeys
+ []
+
+[11]
+Underfull \hbox (badness 3189) in paragraph at lines 74--76
 \TU/lmr/m/n/10 roundoff, enforces strict cell-average non-negativity
+ []
+
+
+Underfull \hbox (badness 3965) in paragraph at lines 77--78
+\TU/lmr/m/n/10 matching Chapman–Enskog transport fixes $\OML/cmm/m/it/10 ^^\[] 
+\OT1/cmr/m/n/10 =
+ []
+
+
+Underfull \hbox (badness 1365) in paragraph at lines 77--78
+\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 c[]n[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^[[]
+=m\OT1/cmr/m/n/10 )[]][]$ \TU/lmr/m/n/10 with $\OML/cmm/m/it/10 c[] \OT1/cmr/m/
+n/10 = []$\TU/lmr/m/n/10 , rest-frame
+ []
+
+
+Underfull \hbox (badness 1127) in paragraph at lines 77--78
+\OML/cmm/m/it/10 ^^\[]\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OML/cmm/m/it/10 u[]
+p[]\OT1/cmr/m/n/10 )[]\OML/cmm/m/it/10 p[]\OMS/cmsy/m/n/10 r[]\OML/cmm/m/it/10 
+f[]$ \TU/lmr/m/n/10 places initial data directly
+ []
+
+
+Underfull \hbox (badness 3536) in paragraph at lines 82--84
+\TU/lmr/m/n/10 Sampling $\OML/cmm/m/it/10 f[]$ \TU/lmr/m/n/10 by macroparticles
+ of weight $\OML/cmm/m/it/10 m[] \OT1/cmr/m/n/10 =
+ []
+
+
+Underfull \hbox (badness 1189) in paragraph at lines 82--84
+\TU/lmr/m/n/10 quiring $\OML/cmm/m/it/10 N[] \OMS/cmsy/m/n/10 ^^] \OT1/cmr/m/n/
+10 1$ \TU/lmr/m/n/10 per collision cell for molecular
+ []
+
+
+Underfull \hbox (badness 1540) in paragraph at lines 82--84
+\TU/lmr/m/n/10 chaos [[]]. Whereas deterministic discrete-velocity
  []
 
 File: figures/fig3_vlasov_thb_boltzmann.pdf Graphic file (type pdf)
 <use figures/fig3_vlasov_thb_boltzmann.pdf>
-) (sections/05_charged_extremal [10] [11]
+) (sections/05_charged_extremal [12] [13]
 File: figures/fig4_dec_curved_emv.pdf Graphic file (type pdf)
 <use figures/fig4_dec_curved_emv.pdf>
-
-Underfull \hbox (badness 2285) in paragraph at lines 61--62
+ [14]
+Underfull \hbox (badness 2285) in paragraph at lines 74--75
 \OML/cmm/m/it/10 a[]\OT1/cmr/m/n/10 ( d\OML/cmm/m/it/10 r \OT1/cmr/m/n/10 + \OM
 L/cmm/m/it/10 ^^L[] \OT1/cmr/m/n/10 d\OML/cmm/m/it/10 t\OT1/cmr/m/n/10 )[] + \O
 ML/cmm/m/it/10 r[] \OT1/cmr/m/n/10 d
 []$ \TU/lmr/m/n/10 with Misner–Sharp mass
  []
 
-[12]
-Underfull \hbox (badness 1755) in paragraph at lines 75--77
+
+Underfull \hbox (badness 1755) in paragraph at lines 88--90
 \TU/lmr/m/n/10 The bracketed geometric factor vanishes identically
  []
 
+[15]
 File: figures/fig5_extremal_collapse.pdf Graphic file (type pdf)
 <use figures/fig5_extremal_collapse.pdf>
-) (sections/06_discussion_conclusions
-Underfull \hbox (badness 1742) in paragraph at lines 91--1
+) (sections/06_3d_evolutions_scaling
+Underfull \hbox (badness 1742) in paragraph at lines 104--1
 \OML/cmm/m/it/10 ^^O[]$ \TU/lmr/m/n/10 asymptotics down to near-extremal charge
  ra-
  []
 
 
-Underfull \hbox (badness 1132) in paragraph at lines 91--1
+Underfull \hbox (badness 1132) in paragraph at lines 104--1
 \TU/lmr/m/n/10 Self-consistent spherical GPG evolutions of strongly
  []
 
-[13]
+File: figures/fig6_wu_most_reproduction.pdf Graphic file (type pdf)
+<use figures/fig6_wu_most_reproduction.pdf>
+
+Underfull \hbox (badness 1490) in paragraph at lines 18--19
+[]\TU/lmr/m/n/10 Second, in three-dimensional Oppenheimer–Snyder
+ []
+
+[16] [17]
+File: figures/fig7_sidm_3d_collapse.pdf Graphic file (type pdf)
+<use figures/fig7_sidm_3d_collapse.pdf>
+
+Underfull \hbox (badness 1571) in paragraph at lines 37--38
+[]\TU/lmr/m/n/10 Figure [][]7[][] presents a twenty-run three-dimensional
+ []
+
+
+Underfull \hbox (badness 1406) in paragraph at lines 37--38
+\TU/lmr/m/n/10 adaptive-mesh suite of randomized triaxial and ro-
+ []
+
+
+Underfull \hbox (badness 4279) in paragraph at lines 37--38
+\TU/lmr/m/n/10 tating relativistic halos ($\OML/cmm/m/it/10 N[] \OT1/cmr/m/n/10
+ = 2 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 10[]$ \TU/lmr/m/n/10 across
+ []
+
+
+Underfull \hbox (badness 3965) in paragraph at lines 37--38
+\TU/lmr/m/n/10 independent random seeds and converged $\OML/cmm/m/it/10 N[] \OT
+1/cmr/m/n/10 =
+ []
+
+
+Underfull \hbox (badness 2486) in paragraph at lines 37--38
+\OML/cmm/m/it/10 ^^[[]=m \OMS/cmsy/m/n/10 2 f\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 
+; \OT1/cmr/m/n/10 10\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 40\OML/cmm/m/it/10 ; \OT
+1/cmr/m/n/10 100\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 300\OML/cmm/m/it/10 ; \OT1/c
+mr/m/n/10 1500\OMS/cmsy/m/n/10 g \OML/cmm/m/it/10 M$ \TU/lmr/m/n/10 plus veloci
+ty-
+ []
+
+
+Underfull \hbox (badness 1394) in paragraph at lines 37--38
+\TU/lmr/m/n/10 softening Yukawa-like scattering $\OML/cmm/m/it/10 ^^[[]\OT1/cmr
+/m/n/10 (\OML/cmm/m/it/10 v\OT1/cmr/m/n/10 ) = \OML/cmm/m/it/10 ^^[[]=\OT1/cmr/
+m/n/10 (1 +
+ []
+
+[18]
+Underfull \hbox (badness 7869) in paragraph at lines 41--42
+[]\TU/lmr/m/n/10 Stiff-throat evolution separates the asymptotic-
+ []
+
+
+Underfull \hbox (badness 1688) in paragraph at lines 41--42
+\TU/lmr/m/n/10 preserving exponential-convex-dual Anderson–Witting
+ []
+
+
+Underfull \hbox (badness 1609) in paragraph at lines 43--44
+\TU/lmr/m/n/10 during collapse and settles at $\OT1/cmr/m/n/10 (0\OML/cmm/m/it/
+10 :\OT1/cmr/m/n/10 95\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT
+1/cmr/m/n/10 91)$\TU/lmr/m/n/10 , whereas
+ []
+
+
+Underfull \hbox (badness 4391) in paragraph at lines 43--44
+\TU/lmr/m/n/10 isotropic momentum exchange drives rapid three-
+ []
+
+
+Underfull \hbox (badness 1769) in paragraph at lines 47--48
+[]\TU/lmr/m/n/10 Evolving an extreme-mass-ratio secondary in full
+ []
+
+[19]
+File: figures/fig8_emri_variational_backreaction.pdf Graphic file (type pdf)
+<use figures/fig8_emri_variational_backreaction.pdf>
+
+Underfull \hbox (badness 2884) in paragraph at lines 64--65
+\TU/lmr/m/n/10 momenta, and well-balanced Majumdar–Papapetrou
+ []
+
+File: figures/fig9_dec_gpg_extremal_3d.pdf Graphic file (type pdf)
+<use figures/fig9_dec_gpg_extremal_3d.pdf>
+
+Underfull \hbox (badness 5504) in paragraph at lines 73--74
+[]\TU/lmr/m/n/10 Figure [][]9[][] summarizes the thirty-four-run three-
+ []
+
+[20] [21]
+File: figures/fig10_parallel_scaling.pdf Graphic file (type pdf)
+<use figures/fig10_parallel_scaling.pdf>
+
+Underfull \hbox (badness 1024) in paragraph at lines 92--93
+\TU/lmr/m/n/10 weak scaling, multi-physics throughput scaling, and
+ []
+
+
+Underfull \hbox (badness 2707) in paragraph at lines 94--95
+\OT1/cmr/m/n/10 4\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 4$ \TU/lmr/m/n/10 (parallel 
+efficiency $\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 55$\TU/lmr/m/n/1
+0 ) for the standard ex-
+ []
+
+
+Underfull \hbox (badness 2573) in paragraph at lines 94--95
+\TU/lmr/m/n/10 plicit reference scheme and $\OT1/cmr/m/n/10 4\OML/cmm/m/it/10 :
+\OT1/cmr/m/n/10 1$ \TU/lmr/m/n/10 (parallel efficiency
+ []
+
+[22]) (sections/06_discussion_conclusions
+Underfull \hbox (badness 1248) in paragraph at lines 3--4
+[]\TU/lmr/m/n/10 ], and the same Gauss–Legendre symplectic core
+ []
+
+[23]
 Underfull \hbox (badness 1248) in paragraph at lines 7--8
 []\TU/lmr/m/n/10 The present verification benchmarks establish ex-
  []
 
-[14]
+
+Underfull \hbox (badness 2401) in paragraph at lines 7--8
+\TU/lmr/m/n/10 collisionless Einstein–Vlasov and variational-ablation
+ []
+
+
 Underfull \hbox (badness 1360) in paragraph at lines 15--16
  \TU/lmr/m/n/10 tions, keeping massive and massless dynamics
  []
 
-) (sections/07_appendices
+
+Underfull \hbox (badness 1348) in paragraph at lines 17--18
+ []\TU/lmr/m/it/10 Self-field subtraction, subcell stabilization, and
+ []
+
+
+Underfull \hbox (badness 2310) in paragraph at lines 17--18
+ \TU/lmr/m/n/10 extremal gauge and well-balanced Majumdar–
+ []
+
+) (sections/07_appendices [24]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 34.
+(hyperref)                removing `math shift' on input line 45.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 34.
+(hyperref)                removing `superscript' on input line 45.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 34.
+(hyperref)                removing `math shift' on input line 45.
 
-[15]
-Underfull \hbox (badness 10000) in paragraph at lines 62--63
+
+Underfull \hbox (badness 10000) in paragraph at lines 73--74
 []\TU/lmr/m/n/10 Writing the Lagrangian density $\OML/cmm/m/it/10 L[] \OT1/cmr/
 m/n/10 =
  []
 
 
-Underfull \hbox (badness 1810) in paragraph at lines 62--63
+Underfull \hbox (badness 1810) in paragraph at lines 73--74
 \OMS/cmsy/m/n/10 ^^@\OML/cmm/m/it/10 m[]w[]\OT1/cmr/m/n/10 (1 + \OMS/cmsy/m/n/1
 0 U\OT1/cmr/m/n/10 )$\TU/lmr/m/n/10 , canonical momentum $\OT1/cmr/m/n/10 ^^E[]
  \OMS/cmsy/m/n/10 ^^Q
  []
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 79.
+Underfull \hbox (badness 4378) in paragraph at lines 82--83
+[]\TU/lmr/m/n/10 Linearizing $\OML/cmm/m/it/10 S[]$ \TU/lmr/m/n/10 around $\OML
+/cmm/m/it/10 C[] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 J[]^^N[]$ \TU/lmr/m/n/10 in
 
+ []
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 79.
+[25]
+Underfull \hbox (badness 1917) in paragraph at lines 102--104
+\TU/lmr/m/n/10 tion; smooth waves satisfy $\OML/cmm/m/it/10 ^^R[] \OMS/cmsy/m/n
+/10 ^^Q \OT1/cmr/m/n/10 0$ \TU/lmr/m/n/10 and retain
+ []
 
-[16]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 98.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathop' on input line 98.
-
+[26]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathgroup' on input line 98.
+(hyperref)                removing `math shift' on input line 115.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\symoperators' on input line 98.
+(hyperref)                removing `math shift' on input line 115.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 98.
+(hyperref)                removing `math shift' on input line 144.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 98.
+(hyperref)                removing `\mathop' on input line 144.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 100.
+(hyperref)                removing `\mathgroup' on input line 144.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathop' on input line 100.
+(hyperref)                removing `\symoperators' on input line 144.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathgroup' on input line 100.
+(hyperref)                removing `\@ifnextchar' on input line 144.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\symoperators' on input line 100.
+(hyperref)                removing `math shift' on input line 144.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@ifnextchar' on input line 100.
+(hyperref)                removing `math shift' on input line 146.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 100.
+(hyperref)                removing `\mathop' on input line 146.
 
-)
-Underfull \hbox (badness 1661) in paragraph at lines 114--40
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathgroup' on input line 146.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\symoperators' on input line 146.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 146.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 146.
+
+[27])
+Underfull \hbox (badness 1661) in paragraph at lines 160--41
 \TU/lmr/m/n/10 Substituting this identity into the radial geodesic–
  []
 
@@ -670,33 +914,58 @@ Underfull \hbox (badness 1259) in paragraph at lines 58--64
  []\TU/lmr/m/n/9 M. Shibata and T. Nakamura, Evolution of three-
  []
 
-[17]
-Underfull \hbox (badness 1648) in paragraph at lines 311--316
+
+Underfull \hbox (badness 1048) in paragraph at lines 200--207
+ \TU/lmr/m/n/9 Stokes equations with arbitrary high-order accuracy
+ []
+
+
+Underfull \hbox (badness 2922) in paragraph at lines 322--328
+ []\TU/lmr/m/n/9 L. Gavassino, Is relativistic hydrodynamics always
+ []
+
+
+Underfull \hbox (badness 3579) in paragraph at lines 364--371
+ []\TU/lmr/m/n/9 J. M. Stone, K. Tomida, C. J. White, K. G.
+ []
+
+
+Underfull \hbox (badness 1762) in paragraph at lines 378--385
+ []\TU/lmr/m/n/9 D. Hilditch, S. Bernuzzi, M. Thierfelder, Z. Cao,
+ []
+
+[28]
+Underfull \hbox (badness 1648) in paragraph at lines 581--586
  []\TU/lmr/m/n/9 J. L. Anderson and H. R. Witting, A relativistic
  []
 
 
-Underfull \hbox (badness 1184) in paragraph at lines 328--333
+Underfull \hbox (badness 1184) in paragraph at lines 615--620
  []\TU/lmr/m/n/9 S. T. Zalesak, Fully multidimensional flux-corrected
  []
 
 
-Underfull \hbox (badness 3428) in paragraph at lines 407--414
+Underfull \hbox (badness 3428) in paragraph at lines 718--725
  []\TU/lmr/m/n/9 A. Dedner, F. Kemm, D. Kröner, C.-D. Munz,
  []
 
 
-Underfull \hbox (badness 3189) in paragraph at lines 445--451
+Underfull \hbox (badness 3189) in paragraph at lines 756--762
  []\TU/lmr/m/n/9 M. Hannam, S. Husa, F. Ohme, B. Brügmann,
  []
 
 
-Underfull \hbox (badness 3417) in paragraph at lines 445--451
+Underfull \hbox (badness 3417) in paragraph at lines 756--762
  \TU/lmr/m/n/9 and N. Ó Murchadha, Wormholes and trumpets:
  []
 
-) [18] (main.aux)
+[29]
+Underfull \hbox (badness 1831) in paragraph at lines 881--886
+ \TU/lmr/m/n/9 Wheeler gravitational perturbation equations, [][]Phys.
+ []
+
+) [30] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 7600730EA6E90F0209C4F00B2276C348;10098.
+(rerunfilecheck)             Checksum: 5218869061A8903D904B2045CF92B9BB;13447.
  )
-Output written on main.xdv (18 pages, 737272 bytes).
+Output written on main.xdv (30 pages, 1197052 bytes).

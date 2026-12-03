@@ -71,13 +71,15 @@ Real WrapCoord(const Real x, const Real xmin, const Real len, const bool periodi
 //! extrapolation with the same cubic polynomial.
 
 struct MeshMetric {
-  DvceArray5D<Real> m0, m1;
+  DvceArray5D<Real> m_prev, m0, m1;
   int m;              // MeshBlock index within the pack
   Real xmin[3];       // lower edge of the active region of the MeshBlock
   Real idx[3];        // inverse cell spacing
   int ist[3];         // index of the first active cell in each direction
   int ncell[3];       // number of cells including ghost cells in each direction
   bool is_static;
+  bool has_prev = false;
+  Real dt_ratio = 1.0;
   InterpMode interp = InterpMode::hermite;
 
   KOKKOS_INLINE_FUNCTION
@@ -123,6 +125,43 @@ struct MeshMetric {
         v[n] = vz;
         dv[0][n] = dvxz; dv[1][n] = dvyz; dv[2][n] = dvzz;
       }
+    } else if (interp == InterpMode::bspline_itd_tsc) {
+      // Exact variational adjoint C^1 quadratic B-spline (TSC, matches CloudWeights nb=3)
+      Real w[3][3], dw[3][3];
+      for (int d=0; d<3; ++d) {
+        Real xi = (x[d] - xmin[d])*idx[d] - 0.5;
+        int i0 = ist[d] + static_cast<int>(floor(xi + 0.5));
+        i0 = (i0 < 1) ? 1 : i0;
+        i0 = (i0 > ncell[d]-2) ? ncell[d]-2 : i0;
+        ib[d] = i0;
+        QuadraticBSplineWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw[d]);
+        for (int n=0; n<3; ++n) { dw[d][n] *= idx[d]; }
+      }
+      for (int n=0; n<NRM_NVAR; ++n) {
+        Real vz = 0.0, dvxz = 0.0, dvyz = 0.0, dvzz = 0.0;
+        for (int c=0; c<3; ++c) {
+          const int k = ib[2] + c - 1;
+          Real vy = 0.0, dvxy = 0.0, dvyy = 0.0;
+          for (int b=0; b<3; ++b) {
+            const int j = ib[1] + b - 1;
+            Real vx = 0.0, dvxx = 0.0;
+            for (int aa=0; aa<3; ++aa) {
+              const Real val = a(m,n,k,j,ib[0] + aa - 1);
+              vx   += w[0][aa]*val;
+              dvxx += dw[0][aa]*val;
+            }
+            vy   += w[1][b]*vx;
+            dvxy += w[1][b]*dvxx;
+            dvyy += dw[1][b]*vx;
+          }
+          vz   += w[2][c]*vy;
+          dvxz += w[2][c]*dvxy;
+          dvyz += w[2][c]*dvyy;
+          dvzz += dw[2][c]*vy;
+        }
+        v[n] = vz;
+        dv[0][n] = dvxz; dv[1][n] = dvyz; dv[2][n] = dvzz;
+      }
     } else {
       Real w[3][4], dw[3][4];
       for (int d=0; d<3; ++d) {
@@ -131,7 +170,7 @@ struct MeshMetric {
         i0 = (i0 < 1) ? 1 : i0;
         i0 = (i0 > ncell[d]-3) ? ncell[d]-3 : i0;
         ib[d] = i0;
-        if (interp == InterpMode::bspline) {
+        if (interp == InterpMode::bspline || interp == InterpMode::bspline_itd_pcs) {
           BSplineWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw[d]);
         } else {
           HermiteWeights(xi - static_cast<Real>(i0 - ist[d]), w[d], dw[d]);
@@ -181,6 +220,38 @@ struct MeshMetric {
       p.dg[d][1][2] = dv[d][NRM_GYZ]; p.dg[d][2][2] = dv[d][NRM_GZZ];
       p.dg[d][1][0] = p.dg[d][0][1]; p.dg[d][2][0] = p.dg[d][0][2];
       p.dg[d][2][1] = p.dg[d][1][2];
+    }
+  }
+
+  KOKKOS_INLINE_FUNCTION
+  void EvalAt(const Real tau, const Real x[3], AdmPoint &p) const {
+    if (is_static || tau >= 1.0) {
+      Gather(m1, x, p);
+    } else if (tau <= 0.0) {
+      Gather(m0, x, p);
+    } else if (has_prev) {
+      AdmPoint pm1, p0, p1;
+      Gather(m_prev, x, pm1);
+      Gather(m0, x, p0);
+      Gather(m1, x, p1);
+      BlendAdmQuadratic(pm1, p0, p1, tau, dt_ratio, p);
+    } else {
+      AdmPoint p0, p1;
+      Gather(m0, x, p0);
+      Gather(m1, x, p1);
+      const Real w0 = 1.0 - tau;
+      p.alp = w0*p0.alp + tau*p1.alp;
+      for (int i=0; i<3; ++i) {
+        p.beta[i] = w0*p0.beta[i] + tau*p1.beta[i];
+        p.dalp[i] = w0*p0.dalp[i] + tau*p1.dalp[i];
+        for (int j=0; j<3; ++j) {
+          p.g[i][j] = w0*p0.g[i][j] + tau*p1.g[i][j];
+          p.dbeta[i][j] = w0*p0.dbeta[i][j] + tau*p1.dbeta[i][j];
+          for (int k=0; k<3; ++k) {
+            p.dg[i][j][k] = w0*p0.dg[i][j][k] + tau*p1.dg[i][j][k];
+          }
+        }
+      }
     }
   }
 

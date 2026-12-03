@@ -1,0 +1,90 @@
+{
+  "source": "Wu & Most (arXiv:2611.12831)",
+  "wm1_kerr_ks_e099": {
+    "a": 0.9,
+    "dt": 0.01,
+    "dx_grid": 0.025,
+    "t_end": 230.0,
+    "analytic_midpoint": {"dE_rel": 2.8e-8, "dQ_rel": 1.3e-7},
+    "analytic_boris": {"dE_rel": 9.0e-8, "dQ_rel": 7.8e-7, "dLz_rel": 1.1e-8},
+    "grid_midpoint": {"dE_rel": 2.2e-6, "dQ_rel": 5.1e-5, "dLz_rel": 5.3e-6},
+    "grid_boris": {"dE_rel": 2.0e-6, "dQ_rel": 5.3e-5, "dLz_rel": 3.8e-6}
+  },
+  "wm2_os_collapse": {
+    "M": 1.0,
+    "R0": 5.0,
+    "rbar0": 3.9364916731,
+    "rho0": 0.001909859317102744,
+    "tau_coll": 12.416107727651153,
+    "staley_depart_tau": 3.5,
+    "table2": {
+      "A1": {"mesh": "AMR", "Np": 125000, "dx": "1/8->1/32", "eps_E": 0.52643, "M_irr": 0.997943, "M_irr_err": 0.000140, "eps_M": 2.061e-3},
+      "A2": {"mesh": "AMR", "Np": 1000000, "dx": "1/8->1/32", "eps_E": 0.18617, "M_irr": 0.999663, "M_irr_err": 0.000976, "eps_M": 9.362e-4},
+      "A3": {"mesh": "AMR", "Np": 8000000, "dx": "1/8->1/32", "eps_E": 0.06607, "M_irr": 0.999535, "M_irr_err": 0.000636, "eps_M": 7.347e-4},
+      "S1": {"mesh": "SMR", "Np": 1000000, "dx": "1/4", "eps_E": 0.06629, "M_irr": 1.000019, "M_irr_err": 0.000105},
+      "S2": {"mesh": "SMR", "Np": 1000000, "dx": "1/8", "eps_E": 0.18617, "M_irr": 1.000655, "M_irr_err": 0.000090},
+      "S3": {"mesh": "SMR", "Np": 1000000, "dx": "1/16", "eps_E": 0.52741, "M_irr": 1.000549, "M_irr_err": 0.000056},
+      "D1": {"mesh": "SMR", "Np": 125000, "dx": "1/4", "eps_E": 0.18577, "M_irr": 0.999650, "M_irr_err": 0.000308},
+      "D3": {"mesh": "SMR", "Np": 8000000, "dx": "1/16", "eps_E": 0.18657, "M_irr": 1.000889, "M_irr_err": 0.000012}
+    }
+  },
+  "wm3_prolate": {
+    "e": 0.9,
+    "b": 10.0,
+    "a": 4.3588989435,
+    "M_rest": 1.09815,
+    "t_caustic": [20.5, 22.25],
+    "t_spindle": 27.75,
+    "t_AH": 32.0,
+    "t_AH_tol": 0.1
+  },
+  "wm4_st_clusters": {
+    "models": [
+      {"yc": 0.900, "zc": 0.125, "R": 16.4282, "M0": 1.019453, "Eb_over_M0": 0.01908, "outcome": "stable", "t_BH": null},
+      {"yc": 0.819, "zc": 0.236, "R": 9.9642, "M0": 1.030106, "Eb_over_M0": 0.02923, "outcome": "stable", "t_BH": null},
+      {"yc": 0.605, "zc": 0.592, "R": 5.7502, "M0": 1.035171, "Eb_over_M0": 0.03398, "outcome": "collapse", "t_BH": 109.0},
+      {"yc": 0.500, "zc": 0.817, "R": 5.0758, "M0": 1.023830, "Eb_over_M0": 0.02328, "outcome": "collapse", "t_BH": 73.0},
+      {"yc": 0.283, "zc": 1.504, "R": 4.5846, "M0": 0.961732, "Eb_over_M0": -0.03979, "outcome": "expand", "t_BH": null}
+    ],
+    "migration_yc0500": {
+      "alpha_c_init": 0.550442,
+      "alpha_c_pred": 0.859266,
+      "alpha_c_late_mean": 0.833530,
+      "yc_late": 0.844603,
+      "yc_pred": 0.870743
+    },
+    "reconfig_yc0756": {
+      "a_fit": 6.52,
+      "p_fit": 4.17
+    }
+  },
+  "wm5_jeans_binary": {
+    "t_AH_A": 8.475,
+    "t_AH_B": 8.525,
+    "M_AH_10": [0.08802, 0.08772],
+    "M_AH_60": [0.17421, 0.17605],
+    "t_merger": 64.15625,
+    "M_AH_merger": 0.38326,
+    "chi_merger": 0.50355,
+    "M_AH_100": 0.64740,
+    "chi_100": 0.17132
+  },
+  "sidm_3d_a": {
+    "yc_base": 0.780,
+    "M_base": 0.92,
+    "n_clumps": 4,
+    "dm_clump": 0.02,
+    "rho_c": 2.6e-3,
+    "v_c": 0.4690,
+    "t_dyn": 5.5,
+    "c_AW": 0.6666666666666666,
+    "sweep": [
+      {"id": "SIDM-0", "sigma_over_m": 0.0, "Kn_c": null, "tau_Rc": null},
+      {"id": "SIDM-1", "sigma_over_m": 10.0, "Kn_c": 10.0, "tau_Rc": 82.0},
+      {"id": "SIDM-2", "sigma_over_m": 40.0, "Kn_c": 2.5, "tau_Rc": 20.0},
+      {"id": "SIDM-3", "sigma_over_m": 100.0, "Kn_c": 1.0, "tau_Rc": 8.2},
+      {"id": "SIDM-4", "sigma_over_m": 300.0, "Kn_c": 0.33, "tau_Rc": 2.7},
+      {"id": "SIDM-5", "sigma_over_m": 1500.0, "Kn_c": 0.067, "tau_Rc": 0.55}
+    ]
+  }
+}

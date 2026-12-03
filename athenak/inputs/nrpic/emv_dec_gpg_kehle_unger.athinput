@@ -1,0 +1,170 @@
+# Kehle-Unger (arXiv:2402.10190) & East (arXiv:2511.20567) Two-Shell Extremal BH Formation
+# Inner neutral collapsing cloud + outer overcharged shell (q/m > 1) with exact 2S-RK
+# stage-telescoping Esirkepov + staggered DEC Maxwell + orthonormal tetrad momentum.
+
+<comment>
+problem   = Kehle-Unger two-shell extremal BH formation (DEC + GPG + Tetrad EMV)
+
+<job>
+basename  = emv_dec_ku
+
+<mesh>
+nghost    = 4
+nx1       = 64
+x1min     = -64.0
+x1max     = 64.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 64
+x2min     = -64.0
+x2max     = 64.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 64
+x3min     = -64.0
+x3max     = 64.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<mesh_refinement>
+refinement          = adaptive
+max_nmb_per_rank    = 1024
+num_levels          = 5
+refinement_interval = 4
+
+<z4c_amr>
+method          = lohner
+lohner_refine   = 0.2
+lohner_derefine = 0.02
+lohner_eps      = 0.01
+
+<amr_criterion0>
+method = user
+
+<refined_region1>
+level = 3
+x1min = -10.0
+x1max = 10.0
+x2min = -10.0
+x2max = 10.0
+x3min = -10.0
+x3max = 10.0
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 50.0
+ndiag      = 20
+
+<z4c>
+gauge           = gpg
+gpg_alpha_floor = 0.35
+gpg_chi_crit    = 0.04
+gpg_eta_alpha   = 1.5
+gpg_eta_beta    = 1.5
+subcell_limit   = true
+lapse_oplog     = 2.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.0
+lapse_advect    = 1.0
+shift_Gamma     = 0.75
+shift_eta       = 2.0
+shift_advect    = 1.0
+diss            = 0.2
+chi_div_floor   = 1.0e-5
+damp_kappa1     = 0.02
+damp_kappa2     = 0.0
+
+<maxwell>
+couple           = true
+evolve           = true
+dec_staggered    = true
+dec_project_init = true
+fd_order         = 4
+diss             = 0.0
+clean_e          = false
+clean_b          = false
+kappa_e          = 0.0
+kappa_b          = 0.0
+use_lie_shift    = true
+sommerfeld       = true
+sommerfeld_power = 2.0
+dt_lightspeed    = true
+hist_dcycle      = 5
+
+<fastflow>
+npunct                  = 0
+num_horizons            = 1
+store_metric_drvts      = false
+ntheta                  = 14
+lmax                    = 8
+initial_radius_0        = 1.0
+center_x_0              = 0.0
+center_y_0              = 0.0
+center_z_0              = 0.0
+flow_iterations_0       = 180
+flow_alpha_beta_const_0 = 1.0
+hmean_tol_0             = 100.0
+mass_tol_0              = 1.0e-3
+start_time_0            = 4.0
+stop_time_0             = 50.0
+output_ylm              = false
+output_grid             = false
+verbose                 = false
+
+<particles>
+particle_type           = nrpic
+pusher                  = midpoint
+metric                  = mesh
+variational_itd         = true
+picard_glrk             = true
+emv                     = true
+emv_pusher              = gl4
+emv_tetrad              = true
+emv_interp              = bspline_itd_pcs
+emv_deposit             = esirkepov
+emv_deposit_current     = true
+emv_stage_deposit       = true
+emv_stage_esirkepov     = true
+emv_well_balanced_mp    = true
+emv_mp_mode             = tetrad_mp
+emv_tol                 = 1.0e-12
+emv_maxit               = 80
+deposit                 = true
+deposit_shape           = pcs
+nfilter                 = 0
+source_density          = true
+source_stage_lagrangian = true
+emv_freeze_alpha        = 0.01
+hist_dcycle             = 5
+emv_hist_dcycle         = 5
+
+<problem>
+pgen_name       = emv_extremal
+init_mode       = two_shell_ku
+lapse_init      = gpg
+gpg_alpha_floor = 0.35
+M1              = 0.6
+R1              = 2.0
+q_over_m_1      = 0.0
+p_in_1          = 0.15
+M2              = 0.4
+R2_in           = 4.0
+R2_out          = 8.0
+q_over_m_2      = 2.45
+p_in_2          = 0.45
+shell_uniform_v = true
+nlat1           = 36
+nlat2           = 52
+sphere_radii    = 0.75,1.0,1.5,2.0,3.0,5.0,8.0,15.0
+
+<output1>
+file_type = hst
+dcycle    = 5

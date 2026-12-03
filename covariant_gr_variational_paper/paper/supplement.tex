@@ -135,7 +135,7 @@ Spherical implosion ($\varepsilon=1$ / $\varepsilon=0$) & $\max(2m/r)$, $\min\al
 
 \section{Charged Einstein--Maxwell--Vlasov and Extremal Collapse Ledger}
 
-Tables~\ref{tab:s_dec} and~\ref{tab:s_extremal} record all three-dimensional warped DEC cochain tests, $2:1$ AMR refluxing residuals, Maxwell--Z4c divergence cleaning, stationary $1+\log$ extremal trumpet asymptotics, Well-Balanced Majumdar--Papapetrou static throat tests, spherical GPG covariant conservation convergence, and near-extremal critical collapse bisections.
+Tables~\ref{tab:s_dec} and~\ref{tab:s_extremal} record all three-dimensional warped DEC cochain tests, $2:1$ AMR refluxing residuals, Maxwell--Z4c divergence cleaning, stationary $1+\log$ extremal trumpet asymptotics, well-balanced Majumdar--Papapetrou static throat tests, spherical GPG covariant conservation convergence, and near-extremal critical collapse bisections.
 
 \begin{table*}[htbp]
 \centering
@@ -159,7 +159,7 @@ Near-extremal RN plunge ($|Q|/M=0.999$) & $r_{\min}/M < R_+/M$, $|\Delta\mathcal
 
 \begin{table*}[htbp]
 \centering
-\caption{Quantitative ledger for extremal $1+\log$ degeneracy, Well-Balanced Majumdar--Papapetrou throats, GPG conservation, and critical collapse.}
+\caption{Quantitative ledger for extremal $1+\log$ degeneracy, well-balanced Majumdar--Papapetrou throats, GPG conservation, and critical collapse.}
 \label{tab:s_extremal}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -169,9 +169,9 @@ Benchmark & Parameters / regime & Measured value & Analytic / baseline compariso
 \midrule
 $1+\log$ trumpet ($|Q|/M = 0.9999$) & $\epsilon_{\rm ext} = 0.014142$ & $\alpha_c/\epsilon_{\rm ext}^2 = 0.49973$, $C_{\rm tr}/(M^2\epsilon_{\rm ext}) = 1.00007$ & Exact $1/2$, $1$; $R_c/M = 1.0001999$ \\
 $1+\log$ trumpet ($\epsilon_{\rm ext}=10^{-3}$) & Extreme near-extremal check & $\alpha_c/\epsilon_{\rm ext}^2 = 0.5021$, $C_{\rm tr}/(M^2\epsilon_{\rm ext}) = 1.0020$ & Exact $1/2$, $1$ \\
-Majumdar--Papapetrou ($\chi_{\rm th} = 0.80$) & $a_{\max} = 5.00$, $\alpha_{\min} = 3.65 \times 10^{-3}$ & Well-Balanced $\max|\dot{p}_r| = 5.43 \times 10^{-16}$ & Naive FD $2.60 \times 10^{-4}$ \\
-Majumdar--Papapetrou ($\chi_{\rm th} = 0.95$) & $a_{\max} = 19.96$, $\alpha_{\min} = 4.35 \times 10^{-7}$ & Well-Balanced $\max|\dot{p}_r| = 1.67 \times 10^{-15}$ & Naive FD $1.14 \times 10^{-3}$ \\
-Majumdar--Papapetrou ($\chi_{\rm th} = 0.99$) & $a_{\max} = 98.04$, $\alpha_{\min} = 1.93 \times 10^{-16}$ & Well-Balanced $\max|\dot{p}_r| = 3.90 \times 10^{-15}$ & Naive FD $2.32 \times 10^{-3}$ \\
+Majumdar--Papapetrou ($\chi_{\rm th} = 0.80$) & $a_{\max} = 5.00$, $\alpha_{\min} = 3.65 \times 10^{-3}$ & Well-balanced $\max|\dot{p}_r| = 5.43 \times 10^{-16}$ & Naive FD $2.60 \times 10^{-4}$ \\
+Majumdar--Papapetrou ($\chi_{\rm th} = 0.95$) & $a_{\max} = 19.96$, $\alpha_{\min} = 4.35 \times 10^{-7}$ & Well-balanced $\max|\dot{p}_r| = 1.67 \times 10^{-15}$ & Naive FD $1.14 \times 10^{-3}$ \\
+Majumdar--Papapetrou ($\chi_{\rm th} = 0.99$) & $a_{\max} = 98.04$, $\alpha_{\min} = 1.93 \times 10^{-16}$ & Well-balanced $\max|\dot{p}_r| = 3.90 \times 10^{-15}$ & Naive FD $2.32 \times 10^{-3}$ \\
 Spherical GPG convergence ($N_r = 200$) & $M_{\rm ADM} = 0.8620$, $|Q|/M_{\rm ADM} = 0.7959$ & $\|m_{\rm MS}^{\rm evol} - m_{\rm MS}^{\rm Ham}\|_\infty = 8.224 \times 10^{-4}$ & Origin PoU \& $Q$ err $1.11 \times 10^{-16}$ \\
 Spherical GPG convergence ($N_r = 400$) & Same shell configuration & $\|m_{\rm MS}^{\rm evol} - m_{\rm MS}^{\rm Ham}\|_\infty = 2.118 \times 10^{-4}$ & Observed order $1.957$ \\
 Spherical GPG convergence ($N_r = 800$) & $|\Delta M_{\rm ADM}|/M_{\rm ADM} = 5.44 \times 10^{-7}$ & $\|m_{\rm MS}^{\rm evol} - m_{\rm MS}^{\rm Ham}\|_\infty = 5.317 \times 10^{-5}$ & Order $1.994$; $|\Delta Q_{\rm tot}|=2.22\times 10^{-16}$ \\
@@ -183,4 +183,192 @@ Near-extremal slowing down & $|Q|/M = 0.98$ $\to$ $0.999$ $\to$ $0.99999$ & $r_b
 \end{tabular}
 \end{table*}
 
+\section{Three-Dimensional Collisionless Einstein--Vlasov and Variational Ablation Ledger}
+
+Tables~\ref{tab:s_wm1} and~\ref{tab:s_wm_ablation} compile all forty runs of the three-dimensional collisionless Einstein--Vlasov benchmark and variational ablation suite: six off-equatorial Kerr geodesic pericenter passages ($a = 0.9\,M_0$, eccentricity $e = 0.99$, pericenter $r_{\min} = 1.8983\,M_0$, $E_0 = 0.99738$, $L_{z,0} = 2.4328$, $\mathcal{K}_0 = 1.974$, evolved to $t = 230\,M_0$) and seventeen paired coupled $3+1$ evolutions ($34$ runs) comparing the non-variational filtered baseline (cubic Hermite gather, cloud-in-cell or triangular-shaped-cloud deposition, compensating binomial smoothing with $c_{\rm comp} = -1$, frozen Runge--Kutta stage stress-energy, and implicit midpoint pushing) against unfiltered ($n_{\rm filt} = 0$) variational cubic B-spline interpolation-then-differentiation, Picard--Gauss--Legendre stepping, and stage-synchronized Lagrangian sources across Oppenheimer--Snyder dust collapse, cold prolate spheroid collapse, Shapiro--Teukolsky relativistic star clusters, and Jeans-unstable binary cluster collapse. Across all thirty-four self-gravitating evolutions, rest-mass deposit conservation residuals remain at or below $4.24\times 10^{-15}$.
+
+\begin{table*}[htbp]
+\centering
+\caption{Six-run off-equatorial Kerr geodesic pericenter passage ledger ($a = 0.9\,M_0$, $e = 0.99$, $r_{\min} = 1.8983\,M_0$, $t_{\rm end} = 230\,M_0$).}
+\label{tab:s_wm1}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}L{0.25\textwidth}L{0.18\textwidth}L{0.31\textwidth}L{0.21\textwidth}@{}}
+\toprule
+Spacetime metric representation & Trajectory pusher & Relative drift ($\max|\Delta E/E_0|$, $\max|\Delta L_z/L_{z,0}|$, $\max|\Delta\mathcal{K}/\mathcal{K}_0|$) & Gain vs.\ midpoint \\
+\midrule
+Analytic Kerr--Schild & Implicit midpoint & $6.15\times 10^{-7}$, $3.96\times 10^{-14}$, $1.23\times 10^{-6}$ & Second-order baseline \\
+Analytic Kerr--Schild & Relativistic Boris & $8.11\times 10^{-7}$, $2.10\times 10^{-7}$, $1.06\times 10^{-6}$ & $0.76\times$ ($E$), $1.15\times$ ($\mathcal{K}$) \\
+Analytic Kerr--Schild & Symplectic GL4 & $9.98\times 10^{-14}$, $1.62\times 10^{-14}$, $2.99\times 10^{-13}$ & $6.16\times 10^6\times$ ($E$), $4.11\times 10^6\times$ ($\mathcal{K}$) \\
+Cubic Hermite lattice ($\Delta x = 0.025\,M_0$) & Implicit midpoint & $2.16\times 10^{-6}$, $5.22\times 10^{-6}$, $4.93\times 10^{-5}$ & Lattice baseline \\
+Cubic Hermite lattice ($\Delta x = 0.025\,M_0$) & Relativistic Boris & $2.95\times 10^{-6}$, $6.23\times 10^{-6}$, $4.76\times 10^{-5}$ & $0.73\times$ ($E$), $1.04\times$ ($\mathcal{K}$) \\
+Cubic Hermite lattice ($\Delta x = 0.025\,M_0$) & Symplectic GL4 & $9.79\times 10^{-7}$, $4.11\times 10^{-6}$, $5.01\times 10^{-5}$ & $2.21\times$ ($E$), isolates $\order(\Delta x^4)$ floor \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Complete seventeen-pair ($34$-run) three-dimensional Einstein--Vlasov variational B-spline ITD ($n_{\rm filt} = 0$) versus standard filtered baseline ablation ledger.}
+\label{tab:s_wm_ablation}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}L{0.23\textwidth}L{0.15\textwidth}L{0.27\textwidth}L{0.31\textwidth}@{}}
+\toprule
+Benchmark \& initial state & $N_p$ ($t_{\rm end}/M_0$) & $\|\mathcal{H}\|_2$: std.\ $\to$ var.\ (gain) \& $E_{\min}$ (std.\ vs.\ var.) & Horizon, curvature, \& central-lapse diagnostics \\
+\midrule
+OS dust collapse (lattice, $R_0=5\,M_0$) & $998\,592$ ($45.0$) & $1.26\times 10^{-2} \to 5.46\times 10^{-3}$ ($2.30\times$); $0.0$ vs.\ $0.0$ & $t_{\rm AH}=16.50$: $M_{\rm irr}=0.97871 \to 0.99739$ ($8.16\times$ error cut) \\
+OS dust collapse (MC, $R_0=5\,M_0$) & $1.25\times 10^5$ ($45.0$) & $2.42\times 10^{-2} \to 1.44\times 10^{-2}$ ($1.69\times$); $0.0$ vs.\ $0.0$ & $t_{\rm AH}=16.69/16.56$: $M_{\rm irr}=0.97774 \to 0.99253$ ($2.98\times$ cut) \\
+OS dust collapse (MC, $R_0=5\,M_0$) & $10^6$ ($45.0$) & $1.35\times 10^{-2} \to 5.81\times 10^{-3}$ ($2.32\times$); $0.0$ vs.\ $0.0$ & $t_{\rm AH}=16.69/16.50$: $M_{\rm irr}=0.97316 \to 0.99766$ ($11.47\times$ cut) \\
+Prolate collapse ($e=0.9, b=10\,M_0$) & $5\times 10^5$ ($42.0$) & $2.24 \to 0.591$ ($3.78\times$); $0.0$ vs.\ $0.0$ & Spindle $\max|\mathcal{I}|: 4.280\times 10^3 \to 1.170\times 10^4\,M_0^{-4}$ ($2.73\times$ sharper); $M_{\rm irr}=0.98533 \to 1.000003$ \\
+Prolate collapse ($e=0.9, b=10\,M_0$) & $10^6$ ($42.0$) & $1.98 \to 0.568$ ($3.48\times$); $0.0$ vs.\ $0.0$ & $t_{\rm AH}=31.59$: $M_{\rm irr}=0.97532 \to 0.99850$ ($16.48\times$ error cut) \\
+Cluster stability ($y_c = 0.900$) & $2.5\times 10^5$ ($110.0$) & $4.04\times 10^{-5} \to 7.94\times 10^{-6}$ ($5.09\times$); $-2.00\times 10^{-6}$ vs.\ $0.0$ & Stable equilibrium ($\alpha_c = 0.8881$ vs.\ $0.8885$) \\
+Cluster stability ($y_c = 0.819$) & $10^6$ ($110.0$) & $1.27\times 10^{-5} \to 4.47\times 10^{-6}$ ($2.84\times$); $-5.39\times 10^{-6}$ vs.\ $0.0$ & Stable equilibrium ($\alpha_c = 0.8119$ vs.\ $0.8184$) \\
+Cluster stability ($y_c = 0.605$) & $10^6$ ($84.75$) & $1.41\times 10^{-4} \to 6.90\times 10^{-5}$ ($2.04\times$); $-2.57\times 10^{-5}$ vs.\ $0.0$ & Strict WEC preservation ($\alpha_c = 0.6274$ vs.\ $0.7238$) \\
+Cluster stability ($y_c = 0.500$) & $10^6$ ($79.88$) & $9.63\times 10^{-4} \to 4.16\times 10^{-4}$ ($2.31\times$); $-2.60\times 10^{-4}$ vs.\ $0.0$ & Removes central-lapse sag ($\alpha_c = 0.4488 \to 0.7787$) \\
+Cluster unbound ($y_c = 0.283$) & $2.5\times 10^5$ ($85.0/84.9$) & $3.22\times 10^{-2} \to 2.39\times 10^{-2}$ ($1.35\times$); $-1.66\times 10^{-4}$ vs.\ $0.0$ & Smooth unbound expansion ($\alpha_c = 0.9084$ vs.\ $0.9177$) \\
+Cluster migration ($y_c = 0.500$) & $5\times 10^5$ ($159.9/159.5$) & $1.43\times 10^{-4} \to 3.79\times 10^{-5}$ ($3.77\times$); $-3.43\times 10^{-5}$ vs.\ $0.0$ & Oscillaton migration to $\alpha_c = 0.8975$ vs.\ $0.9023$ \\
+Cluster MC scaling ($y_c = 0.819$) & $1.0\times 10^5$ ($50.0$) & $2.77\times 10^{-4}$ vs.\ $2.86\times 10^{-4}$ ($0.97\times$); $-6.32\times 10^{-6}$ vs.\ $0.0$ & Mean $|\mathcal{H}|$ cut $1.13\times$ ($6.76\times 10^{-6} \to 5.97\times 10^{-6}$) \\
+Cluster MC scaling ($y_c = 0.819$) & $2.5\times 10^5$ ($50.0$) & $1.19\times 10^{-4}$ vs.\ $1.21\times 10^{-4}$ ($0.99\times$); $-5.31\times 10^{-6}$ vs.\ $0.0$ & Mean $|\mathcal{H}|$ cut $1.16\times$ ($4.54\times 10^{-6} \to 3.91\times 10^{-6}$) \\
+Cluster MC scaling ($y_c = 0.819$) & $5.0\times 10^5$ ($50.0$) & $6.66\times 10^{-5} \to 6.44\times 10^{-5}$ ($1.03\times$); $-4.86\times 10^{-6}$ vs.\ $0.0$ & Mean $|\mathcal{H}|$ cut $1.18\times$ ($3.45\times 10^{-6} \to 2.92\times 10^{-6}$) \\
+Cluster MC scaling ($y_c = 0.819$) & $1.0\times 10^6$ ($50.0$) & $3.98\times 10^{-5} \to 3.47\times 10^{-5}$ ($1.15\times$); $-4.41\times 10^{-6}$ vs.\ $0.0$ & $8.24\times$ $\|\mathcal{H}\|_2$ drop from $10^5 \to 10^6$ ($N_p^{-1/2}$ law) \\
+Jeans binary collapse (cluster) & $5\times 10^5$ ($13.83 \to 49.73$) & Guard halt at $13.83\,M_0$ vs.\ smooth $49.73\,M_0$; $-0.1016$ vs.\ $0.0$ & $3.59\times$ longer binary survival ($\tau_c: 12.24 \to 43.13\,M_0$) \\
+Jeans binary collapse (cluster) & $10^6$ ($14.72 \to 50.11$) & Guard halt at $14.72\,M_0$ vs.\ smooth $50.11\,M_0$; $-0.0845$ vs.\ $0.0$ & $3.40\times$ longer binary survival ($\tau_c: 13.01 \to 43.12\,M_0$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Three-Dimensional Relativistic SIDM Gravothermal Collapse Ledger}
+
+Table~\ref{tab:s_sidm3d} records all twenty three-dimensional randomized triaxial and rotating self-interacting dark-matter collapse evolutions across $\sigma_{\rm sc}/m \in [0, 1500]\,M$, comparing the asymptotic-preserving exponential-convex-dual Anderson--Witting operator (AP-AW) against explicit binary Monte Carlo (MC) scattering and velocity-softening Yukawa-like cutoff scattering ($\sigma_0/m = 150\,M$, $w = 0.35$). All twelve AP-AW runs complete to $t_{\rm end} = 110\,M$ with machine-precision cellwise four-momentum conservation, whereas constant-cross-section explicit binary MC stalls inside the optically thick apparent-horizon throat whenever $\max(\Delta x/\lambda_{\rm mfp}) > 1.38$.
+
+\begin{table*}[htbp]
+\centering
+\caption{Complete twenty-run three-dimensional relativistic SIDM gravothermal collapse, stiff-throat conservation, and Kerr horizon ledger.}
+\label{tab:s_sidm3d}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}L{0.23\textwidth}L{0.18\textwidth}L{0.29\textwidth}L{0.26\textwidth}@{}}
+\toprule
+Model ($\sigma_{\rm sc}/m$, operator, $N_p$) & Seed / IC / status & Horizon \& shape ($t_{\rm BH}/M$, $M_{\rm CR}/M$, $a_*$, $b/a, c/a$) & Peak $\Delta x/\lambda_{\rm mfp}$, 4-mom residual, $\Delta\mathcal{S}_H$ \\
+\midrule
+$0$, collisionless Vlasov ($2\times 10^5$) & Seed 1, triax, $t=110\,M$ & $84.60$, $1.0056$, $0.0048$, $(0.959, 0.905)$ & Collisionless ($\alpha_{c,\min}=0.0318$) \\
+$0$, collisionless Vlasov ($10^6$) & Seed 1, triax, $t=110\,M$ & $86.55$, $0.9914$, $0.0016$, $(0.947, 0.906)$ & Collisionless ($\alpha_{c,\min}=0.0666$) \\
+$10\,M$, AP-AW ($2\times 10^5$) & Seed 1, triax, $t=110\,M$ & $82.20$, $0.9966$, $0.0052$, $(0.976, 0.936)$ & $0.350$, $1.83\times 10^{-14}$ / $6.48\times 10^{-15}$, $+0.00694$ \\
+$10\,M$, Binary MC ($2\times 10^5$) & Seed 1, triax, $t=110\,M$ & $83.70$, $1.0031$, $0.0037$, $(0.926, 0.857)$ & $0.346$, $|\Delta E|=1.47\times 10^{-4}$, $|\Delta P|=8.43\times 10^{-4}$ \\
+$40\,M$, AP-AW ($2\times 10^5$) & Seed 1, triax, $t=110\,M$ & $77.40$, $0.9810$, $0.0036$, $(0.983, 0.952)$ & $1.466$, $2.08\times 10^{-14}$ / $5.20\times 10^{-15}$, $+0.01684$ \\
+$40\,M$, AP-AW ($2\times 10^5$) & Seed 2, triax, $t=110\,M$ & $77.85$, $0.9622$, $0.0031$, $(0.979, 0.967)$ & $2.076$, $1.73\times 10^{-14}$ / $4.57\times 10^{-15}$, $+0.02781$ \\
+$40\,M$, AP-AW ($2\times 10^5$) & Seed 3, triax, $t=110\,M$ & $76.80$, $0.9663$, $0.0016$, $(0.980, 0.952)$ & $1.985$, $1.56\times 10^{-14}$ / $5.38\times 10^{-15}$, $+0.02634$ \\
+$40\,M$, Binary MC ($2\times 10^5$) & Seed 1, triax, stall $81.0\,M$ & $80.70$, $0.8685$, $0.0067$, $(0.938, 0.929)$ & $1.380$, throat stall ($|\Delta E|=23.0$, $|\Delta P|=422$) \\
+$100\,M$, AP-AW ($2\times 10^5$) & Seed 1, triax, $t=110\,M$ & $72.00$, $0.9680$, $0.0052$, $(0.982, 0.959)$ & $3.920$, $1.49\times 10^{-14}$ / $4.86\times 10^{-15}$, $+0.02713$ \\
+$100\,M$, AP-AW ($2\times 10^5$) & Seed 2, triax, $t=110\,M$ & $72.30$, $0.9500$, $0.0058$, $(0.993, 0.972)$ & $5.217$, $1.74\times 10^{-14}$ / $3.43\times 10^{-15}$, $+0.04345$ \\
+$100\,M$, AP-AW ($2\times 10^5$) & Seed 3, triax, $t=110\,M$ & $71.40$, $0.9519$, $0.0052$, $(0.991, 0.986)$ & $5.554$, $1.35\times 10^{-14}$ / $3.43\times 10^{-15}$, $+0.04384$ \\
+$100\,M$, AP-AW ($10^6$) & Seed 1, triax, $t=110\,M$ & $72.00$, $0.9489$, $0.0013$, $(0.986, 0.974)$ & $7.917$, $2.93\times 10^{-14}$ / $7.18\times 10^{-15}$, $+0.05861$ \\
+$100\,M$, Binary MC ($2\times 10^5$) & Seed 1, triax, stall $74.3\,M$ & Pre-AH stall, $(0.979, 0.970)$ & $4.460$, throat stall ($|\Delta E|=16.7$, $|\Delta P|=125$) \\
+$100\,M$, Binary MC ($10^6$) & Seed 1, triax, stall $75.0\,M$ & Pre-AH stall, $(0.962, 0.959)$ & $5.950$, throat stall ($|\Delta E|=106$, $|\Delta P|=377$) \\
+$100\,M$, AP-AW rotating ($10^6$) & Seed 1, rot, $t=110\,M$ & $74.10$, $0.9485$, $0.1163$, $(0.973, 0.956)$ & $8.645$, $2.51\times 10^{-14}$ / $6.57\times 10^{-15}$, $+0.05605$ \\
+$150\,M$, Cutoff MC ($2\times 10^5$) & $w = 0.35$, triax, $t=110\,M$ & $85.35$, $0.9887$, $0.0048$, $(0.624, 0.589)$ & $7.341$, $3.16\times 10^4$ scatt., $|\Delta E|=1.80\times 10^{-5}$ \\
+$300\,M$, AP-AW ($2\times 10^5$) & Seed 1, triax, $t=110\,M$ & $64.50$, $0.9401$, $0.0041$, $(0.984, 0.971)$ & $16.69$, $1.45\times 10^{-14}$ / $2.81\times 10^{-15}$, $+0.06552$ \\
+$300\,M$, Binary MC ($2\times 10^5$) & Seed 1, triax, stall $68.5\,M$ & Pre-AH stall, $(0.980, 0.976)$ & $14.15$, throat stall ($|\Delta E|=2.47\times 10^{-2}$) \\
+$1500\,M$, AP-AW ($2\times 10^5$) & Seed 1, triax, $t=110\,M$ & $75.30$, $0.8815$, $0.0077$, $(0.986, 0.978)$ & $121.4$, $1.73\times 10^{-14}$ / $2.19\times 10^{-15}$, $+0.06845$ \\
+$1500\,M$, AP-AW ($10^6$) & Seed 1, triax, $t=110\,M$ & $67.05$, $0.9419$, $0.0036$, $(0.990, 0.983)$ & $137.7$, $2.74\times 10^{-14}$ / $4.50\times 10^{-15}$, $+0.09162$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Three-Dimensional Covariant EMRI Back-Reaction and Waveform Ledger}
+
+Table~\ref{tab:s_emri3d} compiles all eight three-dimensional strong-field extreme-mass-ratio evolutions ($q = 10^{-3}$, initial Schwarzschild areal radius $R_0 = 6.25\,M_0$, isotropic radius $r_{\rm iso,0} = 5.202\,M_0$, seven refinement levels with finest spacing $\Delta x = M_0/16$ on $[-512\,M_0, 512\,M_0]^3$, and five wave-extraction spheres $r_{\rm ext} \in \{20, 27, 38, 48, 58\}\,M_0$) across covariant spherical-Gaussian variational coupling ($\sigma = 0.130\,M_0$), lagged Hermite+TSC+$6$-pass filtered sources, single-point cubic B-spline interpolation-then-differentiation with and without isotropic $C^4$ puncture subtraction ($R_{\rm in} = 0.8\,M_0$, $R_{\rm out} = 2.8\,M_0$), and matched pure-vacuum junk-subtraction twins.
+
+\begin{table*}[htbp]
+\centering
+\caption{Complete eight-run three-dimensional covariant EMRI back-reaction, puncture ablation, and vacuum-subtracted $(2,2)$ Weyl waveform ledger ($q = 10^{-3}$, $R_0 = 6.25\,M_0$).}
+\label{tab:s_emri3d}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}L{0.23\textwidth}L{0.22\textwidth}L{0.27\textwidth}L{0.24\textwidth}@{}}
+\toprule
+Run \& formulation & Orbit \& torque ($t_{\rm end}$, $R_\Omega$, $e_\Omega$, $\dot{L}_z/\dot{L}_z^{\rm 1SF}$) & Vacuum-subtracted $(2,2)$ wave ($|r\Psi_4^{(2,2)}|$, $F_E^{\rm NR}/F_E^{\rm 1SF}$, $\Delta\phi_{22}$) & Constraints, deposit residual, \& $\max|\Delta M_{\rm AH}|/M_0$ \\
+\midrule
+$E_5$: Spherical-Gaussian var.\ (BSSN) & $160.0\,M_0$: $6.953\,M_0$, $0.0532$, $3.58\times$ ($\Delta L_z = -6.86\times 10^{-3}$) & $1.404\times 10^{-5}$ ($0.900\times$ 1SF), $1.128$, $-0.418\,\mathrm{rad}$ & $\|\mathcal{H}\|_2=1.44\times 10^{-3}$, dep.\ $0.0$, $1.02\times 10^{-4}$ \\
+$E_4$: Spherical-Gaussian var.\ (Z4c) & $160.0\,M_0$: $6.878\,M_0$, $0.0450$, $9.72\times$ ($\Delta L_z = -1.47\times 10^{-2}$) & $1.425\times 10^{-5}$ ($0.914\times$ 1SF), $1.146$, $-0.341\,\mathrm{rad}$ & $\|\mathcal{H}\|_2=1.45\times 10^{-3}$, $\|\Theta\|_2=8.07\times 10^{-8}$, dep.\ $0.0$, $9.73\times 10^{-5}$ \\
+$E_6$: Lagged Hermite+TSC+$6$-filt.\ (Z4c) & $111.8\,M_0$: $4.984\,M_0$, $0.0195$, $57.5\times$ ($\Delta L_z = -0.2159$) & $1.617\times 10^{-5}$ (chirping), $1.248$, $+0.240\,\mathrm{rad}$ & $\|\mathcal{H}\|_2=1.51\times 10^{-3}$, $\|\Theta\|_2=5.81\times 10^{-7}$, dep.\ $9.48\times 10^{-16}$, $9.36\times 10^{-5}$ \\
+$E_3$: B-spline ITD, no puncture (Z4c) & Plunge $81.8\,M_0$: $4.624\,M_0$, $268\times$ ($\Delta L_z = -0.5775$) & Plunges across $R_{\rm ISCO}$ at $81.8\,M_0$ & $\|\Theta\|_2=8.03\times 10^{-8}$, dep.\ $9.57\times 10^{-16}$, $\Delta M_{\rm AH}=+9.07\times 10^{-4}\,M_0$ ($0.907\,q M_0$) \\
+$E_1$: B-spline ITD + $C^4$ punc.\ (Z4c) & $106.4\,M_0$ (tracker cap): $11.98\,M_0$, $0.378$, $\dot{L}_z = +1.59\times 10^{-2}$ & $1.776\times 10^{-5}$, $1.036$, $+0.358\,\mathrm{rad}$ & $\|\mathcal{H}\|_2=1.95\times 10^{-3}$, $\|\Theta\|_2=3.37\times 10^{-6}$, dep.\ $1.00\times 10^{-15}$, $9.22\times 10^{-5}$ \\
+$E_2$: B-spline ITD + $C^4$ punc.\ (BSSN) & $130.2\,M_0$ (tracker cap): $13.21\,M_0$, $0.400$, $\dot{L}_z = +1.26\times 10^{-2}$ & $1.162\times 10^{-5}$, $1.375$, $-6.18\,\mathrm{rad}$ & $\|\mathcal{H}\|_2=5.32\times 10^{-3}$, dep.\ $1.02\times 10^{-15}$, $1.27\times 10^{-4}$ \\
+$E_7$: Pure-vacuum twin (Z4c) & $160.0\,M_0$ ($q = 0$ reference) & Matched junk-subtraction baseline ($1.560\times 10^{-5}$ 1SF target) & $\|\mathcal{H}\|_2=1.36\times 10^{-3}$, $\|\mathcal{M}\|_2=8.51\times 10^{-4}$, $\|\Theta\|_2=7.83\times 10^{-8}$, $9.83\times 10^{-5}$ \\
+$E_8$: Pure-vacuum twin (BSSN) & $160.0\,M_0$ ($q = 0$ reference) & Matched junk-subtraction baseline ($1.560\times 10^{-5}$ 1SF target) & $\|\mathcal{H}\|_2=1.33\times 10^{-3}$, $\|\mathcal{M}\|_2=9.43\times 10^{-4}$, $1.03\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Three-Dimensional DEC and GPG Extremal Collapse Ledger}
+
+Table~\ref{tab:s_decgpg3d} compiles representative and flagship runs from the thirty-four-run three-dimensional Einstein--Maxwell--Vlasov suite comparing collocated fourth-order Maxwell evolutions against staggered twisted DEC cochains ($\Psi = \Phi = 0$), stage-telescoping Esirkepov ray currents, horizon-penetrating GPG slicing, and comoving orthonormal tetrad momenta across sixth-order conformal Z4c nested meshes (with a posteriori subcell limiting disabled on these smooth electrovacuum evolutions).
+
+\begin{table*}[htbp]
+\centering
+\caption{Three-dimensional staggered DEC, stage-telescoping Esirkepov, GPG extremal ladder, Kehle--Unger barrier, and Kerr--Newman collapse ledger.}
+\label{tab:s_decgpg3d}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}L{0.23\textwidth}L{0.21\textwidth}L{0.28\textwidth}L{0.24\textwidth}@{}}
+\toprule
+Run / campaign & Discretization \& slicing & Horizon metrics ($\chi_Q$, $\epsilon_{\rm ext}$, $\langle\alpha\rangle_{\rm AH}$) & Constraint \& Maxwell residuals \\
+\midrule
+Ablation $q/m = 0.98$ (colloc.) & Collocated + Dedner, $1+\log$ & No AH by $t = 38\,M_0$ ($\alpha_{\min}=0.0713$) & $\mathrm{RMS}(\mathcal{C}_E)=3.42\times 10^{-2}$, $\max|\nabla_h\cdot\mathcal{B}|=1.17\times 10^{-2}$ \\
+Ablation $q/m = 0.98$ (DEC) & DEC + Esirkepov, $1+\log$ & $t_{\rm AH}=27.6\,M_0$: $0.9675$, $0.2528$, $0.1703$ & $\mathrm{RMS}(\mathcal{C}_E)=1.04\times 10^{-5}$, $\max|\nabla_h\cdot\mathcal{B}|=1.34\times 10^{-12}$ \\
+Ablation $q/m = 0.98$ (DEC+GPG) & DEC + Esirkepov + GPG + tetrad & $t_{\rm AH}=19.0\,M_0$: $0.9482$, $0.3176$, $0.2848$ & $\mathrm{RMS}(\mathcal{C}_E)=4.20\times 10^{-6}$ ($8100\times$ cut), $3.97\times 10^{-12}$ \\
+Ablation $q/m = 0.999$ (colloc.) & Collocated (clean / no clean), $1+\log$ & No AH by $t = 38\,M_0$ & $\mathrm{RMS}(\mathcal{C}_E)=1.42\times 10^{-2}$, $\max|\nabla_h\cdot\mathcal{B}|=0.542\text{--}0.808$ \\
+Ablation $q/m = 0.999$ (DEC) & DEC + Esirkepov, $1+\log$ & $t_{\rm AH}=36.9\,M_0$: $0.9884$, $0.1519$, $0.1175$ & $\mathrm{RMS}(\mathcal{H})=1.05\times 10^{-2}$, $\max|\nabla_h\cdot\mathcal{B}|=5.01\times 10^{-13}$ \\
+Ablation $q/m = 0.999$ (DEC+GPG) & DEC + Esirkepov + GPG + tetrad & $t_{\rm AH}=26.6\,M_0$: $0.99771$, $0.0677$, $0.2076$ & $\mathrm{RMS}(\mathcal{H})=2.21\times 10^{-4}$ ($47\times$ cut), $|\Delta Q|/Q_0=3.2\times 10^{-15}$ \\
+Ladder $L_6$ ($q/m = 0.995$) & DEC + GPG + tetrad ($9.16\times 10^4$) & $t_{\rm AH}=23.25\,M_0$: $0.99833$, $0.0578$, $0.2090$ & $M_{\rm CR}=1.0328\,M_0$, $\max|\nabla_h\cdot\mathcal{B}|=1.13\times 10^{-11}$ \\
+Ladder $L_7$ ($q/m = 0.999$) & DEC + GPG + tetrad ($1.12\times 10^5$) & $t_{\rm AH}=22.88\,M_0$: $0.99868$, $0.0514$, $0.2019$ & $15.0\,M_0$ post-AH, $\mathrm{RMS}(\mathcal{H})=2.29\times 10^{-4}$, $1.84\times 10^{-11}$ \\
+Ladder $L_8$ ($q/m = 0.9995$) & DEC + GPG + tetrad ($1.12\times 10^5$) & $t_{\rm AH}=22.75\,M_0$: $0.99873$, $0.0504$, $0.2014$ & $1 - \chi_Q = 1.27\times 10^{-3}$, $M_{\rm irr}/M_{\rm CR}=0.5252$ \\
+Static MP $L_9$ ($q/m = 1.0$) & DEC + GPG + WB tetrad ($t=36\,M_0$) & Static balance (no AH, $\alpha_{\min}=0.4926$) & $\mathrm{RMS}(\mathcal{H})=9.59\times 10^{-5}$, $\mathrm{RMS}(\mathcal{C}_E)=4.08\times 10^{-6}$, $7.16\times 10^{-15}$ \\
+Boosted MP $L_{10}$ ($q/m = 1.0$) & DEC + GPG + tetrad ($p_{\rm in}=0.35$) & $t_{\rm AH}=13.75\,M_0$: $0.9352$, $0.3540$, $0.3014$ & $M_{\rm CR}=1.0664\,M_0$, $|\Delta Q|/Q_0=1.11\times 10^{-15}$ \\
+Kehle--Unger $KU_1\dots KU_6$ & Two-shell ($p_{\rm in,2}\in[0, 1.75]$) & $\chi_Q = 0.1632 \to 0.8744$ ($1.45$) $\to 0.8233$ ($1.75$) & Peak $\eta_{\rm cap}=1.000$ ($Q_{\rm AH}=0.9925$), $\max|\nabla_h\cdot\mathcal{B}|\le 3.97\times 10^{-11}$ \\
+Overcharged $B_2$ ($Q_0/M_{\rm ADM}>1$) & Stratified ($1.057, 1.178$) vs uniform ($1.202$) & Shedding $\chi_Q = 0.7426, 0.6882$; uniform disperses & $\max|\nabla_h\cdot\mathcal{B}| \le 1.93\times 10^{-12}$, $|\Delta Q|/Q_0 \le 6.3\times 10^{-16}$ \\
+3D Kerr--Newman $C_1, C_2$ & Rotating ($q/m=0.66, 0.84$) & $C_2$ peak $\chi_{\rm KN}=0.968$, settled $0.9183$ ($0.8617, 0.3172$) & $C_2$ $\mathrm{RMS}(\mathcal{H})=9.10\times 10^{-5}$, $E_B=0.0594\,M_0$ \\
+3D Prolate $C_3$ \& $R_1\dots R_3$ & Prolate ($0.90$) \& $N_0=32,64,96$ & $C_3$ $\chi_Q=0.6293$, $a_{20}: 0.0274\to 5.27\times 10^{-5}$ & $64\to 96$: $\mathrm{RMS}(\mathcal{C}_E)$ $6.05\times$ cut, $\mathrm{RMS}(\mathcal{H})_{\max}$ $6.17\times$ cut \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Three-Dimensional Adaptive-Mesh Scaling and Parity Ledger}
+
+Table~\ref{tab:s_scaling} records all dimensionless strong-scaling speedups $S(N_{\rm rank})$, parallel efficiencies, clustered-halo per-rank weak efficiencies $\eta_{\rm weak}$ versus aggregate scaled throughput ratios $N_{\rm rank}\eta_{\rm weak}$, normalized particle-advance rates $\mathcal{R}/\mathcal{R}_0$, and $N_{\rm rank}=1$ versus $N_{\rm rank}=8$ domain-decomposition parity residuals across three-dimensional conformal Z4c adaptive meshes spanning $64$ to $512$ mesh blocks and $10^5$ to $2\times 10^6$ phase-space elements.
+
+\begin{table*}[htbp]
+\centering
+\caption{Dimensionless parallel scaling, multi-physics normalized advance rates, and domain-decomposition parity ledger.}
+\label{tab:s_scaling}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{0.23\textwidth}L{0.21\textwidth}L{0.28\textwidth}L{0.23\textwidth}@{}}
+\toprule
+Suite / coupling mode & Subdomains \& mesh blocks & Phase-space count / observable & Measured dimensionless value \\
+\midrule
+Strong scaling: standard reference & $N_{\rm rank} = 1, 2, 4, 8$ ($176$ blocks) & $N_p = 10^6$: speedup $S(N_{\rm rank})$ & $1.000, 1.750, 3.053, 4.406$ \\
+Strong scaling: standard reference & $N_{\rm rank} = 1, 2, 4, 8$ ($176$ blocks) & $N_p = 10^6$: parallel efficiency & $1.000, 0.875, 0.763, 0.551$ \\
+Strong scaling: variational ITD & $N_{\rm rank} = 1, 2, 4, 8$ ($176$ blocks) & $N_p = 10^6$: speedup $S(N_{\rm rank})$ & $1.000, 1.477, 2.780, 4.143$ \\
+Strong scaling: variational ITD & $N_{\rm rank} = 1, 2, 4, 8$ ($176$ blocks) & $N_p = 10^6$: parallel efficiency & $1.000, 0.739, 0.695, 0.518$ \\
+Weak scaling: standard reference & $N_{\rm rank} = 1, 2, 4, 8$ ($64\text{--}512$ blocks) & $2.5\times 10^5$/rank: $\eta_{\rm weak}$ & $1.000, 0.622, 0.407, 0.222$ \\
+Weak scaling: standard reference & $N_{\rm rank} = 1, 2, 4, 8$ ($64\text{--}512$ blocks) & Aggregate $N_{\rm rank}\eta_{\rm weak}$ & $1.000, 1.244, 1.628, 1.778$ \\
+Weak scaling: variational ITD & $N_{\rm rank} = 1, 2, 4, 8$ ($64\text{--}512$ blocks) & $2.5\times 10^5$/rank: $\eta_{\rm weak}$ & $1.000, 0.586, 0.251, 0.117$ \\
+Weak scaling: variational ITD & $N_{\rm rank} = 1, 2, 4, 8$ ($64\text{--}512$ blocks) & Aggregate $N_{\rm rank}\eta_{\rm weak}$ & $1.000, 1.173, 1.002, 0.939$ \\
+Multi-physics rate: standard ref. & $N_{\rm rank} = 8$ ($176$ blocks) & $N_p = 0.1, 0.25, 0.5, 1, 2\times 10^6$: $\mathcal{R}/\mathcal{R}_0$ & $1.000, 2.289, 4.120, 7.129, 12.941$ \\
+Multi-physics rate: variational ITD & $N_{\rm rank} = 8$ ($176$ blocks) & $N_p = 0.1, 0.25, 0.5, 1, 2\times 10^6$: $\mathcal{R}/\mathcal{R}_0$ & $0.418, 0.902, 1.480, 1.911, 2.172$ \\
+Multi-physics rate: var.\ + AP-AW & $N_{\rm rank} = 8$ ($176$ blocks) & $N_p = 0.1, 0.25, 0.5, 1, 2\times 10^6$: $\mathcal{R}/\mathcal{R}_0$ & $0.433, 0.877, 1.482, 1.840, 2.216$ \\
+Multi-physics rate: var.\ + DEC EMV & $N_{\rm rank} = 8$ ($176$ blocks) & $N_p = 0.1, 0.25, 0.5, 1, 2\times 10^6$: $\mathcal{R}/\mathcal{R}_0$ & $0.228, 0.487, 0.766, 0.984, 1.180$ \\
+Parity: standard ref.\ ($N_p=10^5$) & $N_{\rm rank} = 1$ vs $8$ ($120$ blocks) & $\Delta\sum m$, $\Delta\sum mW$, $\Delta\int E$, $\Delta\alpha_c$ & $0.0, 8.24\times 10^{-16}, 1.03\times 10^{-15}, 5.42\times 10^{-16}$ \\
+Parity: standard ref.\ ($N_p=10^6$) & $N_{\rm rank} = 1$ vs $8$ ($176$ blocks) & $\Delta\sum m$, $\Delta\sum mW$, $\Delta\int E$, $\Delta\alpha_c$ & $0.0, 8.24\times 10^{-16}, 1.03\times 10^{-15}, 4.11\times 10^{-16}$ \\
+Parity: variational ITD ($N_p=10^5$) & $N_{\rm rank} = 1$ vs $8$ ($120$ blocks) & $\Delta\sum m$, $\Delta\sum mW$, $\Delta\int E$, $\Delta\alpha_c$ & $0.0, 0.0, 1.03\times 10^{-15}, 5.42\times 10^{-16}$ \\
+Parity: variational ITD ($N_p=10^6$) & $N_{\rm rank} = 1$ vs $8$ ($176$ blocks) & $\Delta\sum m$, $\Delta\sum mW$, $\Delta\int E$, $\Delta\alpha_c$ & $0.0, 1.03\times 10^{-15}, 1.03\times 10^{-15}, 6.86\times 10^{-16}$ \\
+Parity: variational trajectories & $N_{\rm rank} = 1$ vs $8$ ($10^5, 10^6$) & $\max\Delta u_{\rm tr}$, $\max\Delta x_{\rm tr}$, snapshot diff & $5.55\times 10^{-16}, 3.55\times 10^{-15}, 8.88\times 10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\clearpage
 \end{document}

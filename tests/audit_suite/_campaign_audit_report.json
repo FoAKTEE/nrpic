@@ -1,0 +1,68 @@
+{
+  "rfc8259": {
+    "checked": [
+      "campaigns/data/suite1_gpu_scaling.json",
+      "campaigns/data/suite1_mpi_parity.json",
+      "campaigns/data/suite2_var_ablation.json",
+      "campaigns/data/suite2_wu_most_repro.json",
+      "campaigns/data/suite3_sidm_3d.json",
+      "campaigns/data/suite4_dec_gpg_extremal.json",
+      "campaigns/data/suite5_emri_variational.json",
+      "covariant_gr_variational_paper/paper/data/dec_gpg_3d_summary.json",
+      "covariant_gr_variational_paper/paper/data/emri_3d_summary.json",
+      "covariant_gr_variational_paper/paper/data/scaling_summary.json",
+      "covariant_gr_variational_paper/paper/data/sidm_3d_summary.json",
+      "covariant_gr_variational_paper/paper/data/wu_most_summary.json",
+      "extremal_bh_formation_paper/paper/data/baseline_ts.json",
+      "extremal_bh_formation_paper/paper/data/dec_gpg_summary.json"
+    ]
+  },
+  "fixes_94": {
+    "checked": true
+  },
+  "polish_and_immutability": {
+    "wb_hits": [
+      "covariant_gr_variational_paper/paper/sections/07_appendices.tex",
+      "covariant_gr_variational_paper/audit_report.md"
+    ],
+    "newer_cpp": [
+      "athenak/src/maxwell/maxwell.hpp",
+      "athenak/src/particles/nrpic_kernels.hpp",
+      "athenak/src/particles/nrpic_mesh.hpp",
+      "athenak/src/particles/nrpic_emv.hpp",
+      "athenak/src/z4c/z4c_calcrhs.cpp",
+      "athenak/src/z4c/z4c_tasks.cpp",
+      "athenak/src/z4c/z4c.cpp",
+      "athenak/src/pgen/nrpic/emv_extremal.cpp"
+    ],
+    "wn_figs": 6
+  },
+  "suite1": {
+    "parity_pairs": 4
+  },
+  "suite2": {
+    "exists": true,
+    "n_runs": 40,
+    "n_pairs": 17
+  },
+  "suite3": {
+    "n_runs": 20,
+    "n_1e6": 5,
+    "max_ap_de": 2.080340314365921e-14,
+    "max_ap_dp": 6.481378450819156e-15
+  },
+  "suite4": {
+    "n_runs": 34,
+    "subcell_true": 0
+  },
+  "suite5": {
+    "n_runs": 8
+  },
+  "failures": [
+    "RFC-8259 strict JSON: extremal_bh_formation_paper/paper/data/campaign_summary.json: Non-RFC-8259 JSON constant 'NaN' in /home/schmidt/ssci-haiyangw/nrpic/variational-nrpic/extremal_bh_formation_paper/paper/data/campaign_summary.json",
+    "Polish #4: Zero 'Well-Balanced' capitalizations across both papers & sidecars: ['covariant_gr_variational_paper/paper/sections/07_appendices.tex', 'covariant_gr_variational_paper/audit_report.md']",
+    "Zero C++ source edits after B200 build & sanitizer Job 2460878: ['athenak/src/maxwell/maxwell.hpp', 'athenak/src/particles/nrpic_kernels.hpp', 'athenak/src/particles/nrpic_mesh.hpp', 'athenak/src/particles/nrpic_emv.hpp', 'athenak/src/z4c/z4c_calcrhs.cpp', 'athenak/src/z4c/z4c_tasks.cpp', 'athenak/src/z4c/z4c.cpp', 'athenak/src/pgen/nrpic/emv_extremal.cpp']"
+  ],
+  "warnings": [],
+  "all_passed": false
+}

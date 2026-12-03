@@ -25,7 +25,7 @@ Discretizing the reduced matter Hamiltonian $H_{h,{\rm mat}} = \sum_p w_p[\alpha
 \end{align}
 By partition of unity, summing $V_a(\tilde{\rho}_{H,a}, \tilde{S}_{a,i}, \mathfrak{S}_{a,ij})$ over all active nodes reproduces the exact discrete particle totals to floating-point roundoff across every $2:1$ refinement boundary. Spatially uniform metrics exert identically zero force across hanging interfaces, nested prolongation preserves $H_{h,{\rm mat}}$ pointwise upon dynamic refinement, and exact transpose coarsening ($Q^{\rm coarse} = P_{\rm AMR}^\top Q^{\rm fine}$) conserves global moments and positivity. In the mean-field Vlasov continuum limit with $N_{\rm ppc} \gg 1$ elements per cell ($w_p \propto N_{\rm ppc}^{-1}$), the discrete Galerkin pairing satisfies exact weak-form covariant conservation while any isolated-element AMR self-energy step vanishes quadratically as $N_{\rm ppc}^{-2}$.
 
-\subsection{Asymptotic-preserving relativistic Boltzmann kinetics}\label{sec:boltzmann}
+\subsection{Asymptotic-preserving Boltzmann kinetics and fluctuations}\label{sec:boltzmann}
 
 To unify collisionless streaming (large Knudsen number $\mathrm{Kn} \gg 1$) with dense relativistic hydrodynamics ($\mathrm{Kn} \ll 1$, where the mean free path shrinks far below the grid spacing) across both massive and massless species, we adopt the covariant Anderson--Witting relaxation operator~\cite{Anderson1974},
 \begin{equation}
@@ -52,7 +52,17 @@ where $\bm{\Lambda}^* = (\alpha_{\rm th}^*, \tilde{\beta}_\mu^*)$ uniquely minim
 \end{equation}
 Stationarity $\nabla\mathcal{J}_{\Delta t}(\bm{\Lambda}^*) = \bm{0}$ enforces exact discrete number and four-momentum conservation to roundoff for every $\Delta t/\tau_R \in [0,\infty)$ and every boost speed $|\bm{v}| < 1$. Because $1 - \ee^{-\Delta t\,\nu_{{\rm eff},k}} \in (0, 1)$, $f_k^{n+1}$ stays strictly positive unconditionally. By convexity of $h(f) = f(\ln f - 1)$ and the zero-multiplier identity, the slice entropy $\mathcal{S}_H[f] = -\sum_k \dd^3 p_k\, h(f_k)$ obeys an exact discrete relativistic $H$-theorem, $\mathcal{S}_H[f^{n+1}] - \mathcal{S}_H[f^n] \ge D_{\rm KL}(f^n \| f_{\rm eq}^*; W^{\rm exp}) \ge 0$. At fixed light-crossing time step $\Delta t \sim \Delta x$ as $\tau_R \to 0$, $f^{n+1}$ relaxes in a single step to the exact discrete Maxwell--J\"uttner equilibrium matching conserved $3+1$ densities, recovering causal relativistic Euler dynamics with sound speed $1/\sqrt{3}$ in the massless limit.
 
-Third, in optically thick diffusive media where cell optical thickness $\kappa_{\rm cell} \equiv \Delta x/\tau_R \gg 1$, naive first-order upwind IMEX transport adds $\order(\Delta x)$ numerical viscosity that swamps physical relativistic diffusion $D = \tau_R / 3$. Integrating the kinetic equation analytically across each cell face over $[0, \Delta t]$ produces the unified gas-kinetic scheme (UGKS) interface state~\cite{Xu2010},
+This discrete update satisfies Gavassino's thermodynamic stability and causality criteria non-perturbatively~\cite{Gavassino2022PRL,Rocha2024,Gavassino2025PRD}. Relative to any global equilibrium $f_{\rm eq}^{\rm glob} = \exp(\alpha^\star - \beta^\star_\nu p^\nu)$, arbitrary non-negative distributions define the discrete Bregman information four-current density,
+\begin{equation}
+  \mathcal{E}^\mu_h[f] = \sum_k \dd^3 p_k \frac{p_k^\mu}{p_k^0}\left[f_k\ln\frac{f_k}{f_{{\rm eq},k}^{\rm glob}} - \bigl(f_k - f_{{\rm eq},k}^{\rm glob}\bigr)\right].
+\end{equation}
+Because every quadrature point lies on the future causal cone with non-negative Bregman weight, $\mathcal{E}^\mu_h$ obeys $g_{\mu\nu}\mathcal{E}^\mu_h\mathcal{E}^\nu_h \le 0$ and $\mathcal{E}^0_h \ge 0$, while dual stationarity enforces the discrete kinetic information decay law,
+\begin{equation}
+  \mathcal{E}^0_h[f^{n+1}] - \mathcal{E}^0_h[f^n] \le -D_{\rm KL}\!\bigl(f^n \| f_{\rm eq}^*; W^{\rm exp}\bigr) \le 0.
+\end{equation}
+Where second-order Israel--Stewart fluid closures lose hyperbolicity under large bulk stresses~\cite{Gavassino2025PRD}, mass-shell positivity enforces the Dominant Energy Condition and subluminal speeds across arbitrarily strong shocks and gravitational collapse. Linearizing around equilibrium confirms the covariant dispersion bound $\mathrm{Im}\,\omega_n(k) \le |\mathrm{Im}\,k|$ across every hydrodynamic and kinetic eigenmode (Appendix~\ref{app:discrete}), while energy-softening scattering cross sections $\sigma_{\rm sc}(v)$ generate a gapless non-hydrodynamic branch cut~\cite{Gavassino2024PRR} that requires full kinetic evolution.
+
+Third, in optically thick diffusive media where cell optical thickness $\kappa_{\rm cell} \equiv \Delta x/\tau_R \gg 1$, naive first-order upwind IMEX transport adds $\order(\Delta x)$ numerical viscosity that swamps physical relativistic diffusion $D = \tau_R / 3$. By Gavassino's diffusion theorem~\cite{Gavassino2026PRL,Gavassino2026PLB}, parabolic diffusion stays compatible with special relativity when embedded inside a subluminal microscopic kinetic theory whose non-hydrodynamic moments enforce light-cone support. Integrating the kinetic equation analytically across each cell face over $[0, \Delta t]$ realizes that causal embedding discretely via the unified gas-kinetic scheme (UGKS) interface state~\cite{Xu2010},
 \begin{align}
   \bar{f}_{k,i+1/2} &= c_{\rm free}(z_k) f_{k,i+1/2}^{\rm up} + c_{\rm eq}(z_k) f_{{\rm eq},k,i+1/2} \nonumber \\
   &\quad - c_{\rm grad}(z_k) v_k (\partial_x f_{{\rm eq},k})_{i+1/2},
@@ -63,6 +73,14 @@ with $z_k = \nu_k \Delta t$ and closed-form weights $c_{\rm free}(z) = (1 - \ee^
   &\quad + \theta_{k,i+1/2}^{\rm FCT}\bigl(\mathcal{F}_{k,i+1/2}^{\rm UGKS} - \mathcal{F}_{k,i+1/2}^{\rm low}\bigr).
 \end{align}
 This unique interface flux conserves total energy to roundoff, enforces strict cell-average non-negativity $f_{k,i}^* \ge 0$ even at pure vacuum fronts, and stays identically unlimited ($\theta^{\rm FCT} = 1$) across smooth diffusive interiors.
+
+For self-interacting dark matter~\cite{Spergel2000,Balberg2002,Pollack2015} with constant or velocity-softening elastic cross section per unit mass $\sigma_{\rm sc}(v)/m = (\sigma_0/m)/(1 + v^2/w^2)^2$ (Sec.~\ref{sec:sidm_3d}), matching Chapman--Enskog transport fixes $\tau_R = [c_{\rm AW} n_{\rm LRF}(\sigma_{\rm sc}/m)\bar{v}_{\rm rel}]^{-1}$ with $c_{\rm AW} = \tfrac{2}{3}$, rest-frame mass density $n_{\rm LRF}$, and thermal M\o ller speed $\bar{v}_{\rm rel}$; at small Knudsen number, initializing $f|_{t=0} = f_{\rm eq} - \tau_R(-u_{{\rm LRF},\mu}p^\mu)^{-1}p^\nu\nabla_\nu f_{\rm eq}$ places initial data directly on the slow hydrodynamic manifold without ultraviolet transients~\cite{Gavassino2026PRD}. Under covariant Fox--Uhlenbeck stochastic collisions~\cite{Mullins2023,Rocha2024}, fractional perturbations $\phi = (f - f_{\rm eq})/f_{\rm eq}$ on any Cauchy slice $\Sigma_t$ obey the Lorentz-invariant Gibbs probability law,
+\begin{align}
+  \frac{\mathcal{P}[\phi]}{\mathcal{P}[0]} &= \exp\!\left(-\int_{\Sigma_t} E^\mu\dd\Sigma_\mu\right), \\
+  \bigl\langle\delta f(\bm{x},\bm{p})\delta f(\bm{x}',\bm{p}')\bigr\rangle &= f_{\rm eq}(\bm{x},\bm{p})\,\delta^{(3)}(\bm{x}-\bm{x}') \nonumber \\
+  &\quad \times \delta^{(3)}(\bm{p}-\bm{p}').
+\end{align}
+Sampling $f_s$ by macroparticles of weight $m_p = M_0/N_p$ with $N_{\rm ppc}$ particles per cell yields cell energy-density variance $\mathrm{Var}(\rho_{H,C})/\rho_{H,0}^2 \propto N_{\rm ppc}^{-1}$, setting the $N_{\rm ppc}^{-1/2}$ Einstein-constraint shot-noise floor~\cite{Wu2026} and requiring $N_{\rm ppc} \gg 1$ per collision cell for molecular chaos~\cite{Rocha2024}. Whereas deterministic discrete-velocity quadrature obeys $\Delta\mathcal{S}_H \ge D_{\rm KL} \ge 0$ at every step, stochastic macroparticle cell resampling conserves cell four-momentum to roundoff at every step and satisfies the $H$-theorem in the ensemble mean with $\order(N_{\rm ppc}^{-1/2})$ single-cell entropy fluctuations governed by the grand-canonical Gibbs measure~\cite{Rocha2024}. Preserving curved-space Tolman equilibrium $T(\bm{x}) = T_0/\alpha(\bm{x})$ under binary scattering requires conserving the canonical Killing energy $H_s = \alpha W_s - \beta^i p_i$ at each colliding particle's own position, eliminating cell-center heat-pumping drift to roundoff.
 
 \begin{figure*}[t]
   \centering

@@ -1,0 +1,128 @@
+# WM-2 (Variational): Oppenheimer-Snyder Dust Collapse with Variational B-Spline ITD (R=P^T)
+# + 3-level quadratic Picard-GLRK + stage-consistent Lagrangian T_{mu nu} (nfilter = 0).
+
+<comment>
+problem   = WM-2 Oppenheimer-Snyder spherical dust collapse (Variational NRPIC)
+
+<job>
+basename  = wm02_os_var
+
+<mesh>
+nghost    = 4
+nx1       = 64
+x1min     = -128.0
+x1max     = 128.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 64
+x2min     = -128.0
+x2max     = 128.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 64
+x3min     = -128.0
+x3max     = 128.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<mesh_refinement>
+refinement          = adaptive
+max_nmb_per_rank    = 1024
+num_levels          = 7
+refinement_interval = 4
+
+<z4c_amr>
+method          = lohner
+lohner_refine   = 0.2
+lohner_derefine = 0.02
+lohner_eps      = 0.01
+
+<amr_criterion0>
+method = user
+
+<refined_region1>
+level = 5
+x1min = -8.0
+x1max = 8.0
+x2min = -8.0
+x2max = 8.0
+x3min = -8.0
+x3max = 8.0
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 60.0
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 2.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.0
+lapse_advect    = 1.0
+shift_Gamma     = 0.75
+shift_eta       = 2.0
+shift_advect    = 1.0
+diss            = 0.2
+chi_div_floor   = 1.0e-5
+damp_kappa1     = 0.02
+damp_kappa2     = 0.0
+
+<fastflow>
+npunct                  = 0
+num_horizons            = 1
+store_metric_drvts      = false
+ntheta                  = 12
+lmax                    = 6
+initial_radius_0        = 1.5
+center_x_0              = 0.0
+center_y_0              = 0.0
+center_z_0              = 0.0
+flow_iterations_0       = 150
+flow_alpha_beta_const_0 = 1.0
+hmean_tol_0             = 100.0
+mass_tol_0              = 1.0e-3
+start_time_0            = 18.0
+stop_time_0             = 60.0
+output_ylm              = false
+output_grid             = false
+verbose                 = false
+
+<particles>
+particle_type           = nrpic
+pusher                  = midpoint
+metric                  = mesh
+variational_itd         = true
+picard_glrk             = true
+interp                  = bspline_itd_pcs
+deposit                 = true
+deposit_shape           = pcs
+nfilter                 = 0
+source_density          = true
+source_stage_lagrangian = true
+tolerance               = 1.0e-10
+max_iterations          = 60
+alpha_exc               = 0.1
+hist_dcycle             = 5
+cstat_dcycle            = 10
+
+<problem>
+pgen_name       = wu_most
+benchmark       = wu_most_os
+M_adm           = 1.0
+R0              = 5.0
+sampler         = lattice
+nlat            = 124
+ic_seed         = 20261202
+keep_init_lapse = true
+
+<output1>
+file_type = hst
+dcycle    = 5

@@ -1,0 +1,473 @@
+{
+  "refs_db_exists": true,
+  "total_tex_sources": 25,
+  "indexed_ids": [
+    "2105.14621",
+    "2111.05254",
+    "2207.14778",
+    "2209.06597",
+    "2210.05067",
+    "2301.06651",
+    "2307.05987",
+    "2307.06629",
+    "2309.00512",
+    "2309.11703",
+    "2401.13852",
+    "2402.10190",
+    "2404.12327",
+    "2405.10878",
+    "2405.11063",
+    "2406.15798",
+    "2501.12543",
+    "2511.20567",
+    "2601.19464",
+    "2602.14541",
+    "2604.07031",
+    "2604.07339",
+    "2611.12831",
+    "Gavassino"
+  ],
+  "missing_required_ids": [],
+  "gavassino_count": 17,
+  "suspicious_files": [],
+  "papers_summary": {
+    "2105.14621": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2105.14621/src/CausalityPaper.tex",
+          "chars": 71476,
+          "title": "Thermodynamic stability implies causality",
+          "author": "L.~Gavassino, M.~Antonelli \\& B.~Haskell"
+        }
+      ]
+    },
+    "2111.05254": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2111.05254/src/Superluminality.tex",
+          "chars": 130511,
+          "title": "Can we make sense of dissipation without causality?",
+          "author": "L.~Gavassino"
+        }
+      ]
+    },
+    "2207.14778": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2207.14778/src/NonHydro.tex",
+          "chars": 173274,
+          "title": "A general procedure for constructing the non-hydrodynamic sector of relativistic fluids",
+          "author": "L.~Gavassino$^1$, M.~Antonelli$^{2,1"
+        }
+      ]
+    },
+    "2209.06597": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2209.06597/src/main.tex",
+          "chars": 91666,
+          "title": "<no \\title>",
+          "author": "% David A. Velasco Romero$^{1,3"
+        }
+      ]
+    },
+    "2210.05067": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2210.05067/src/Casimir.tex",
+          "chars": 103089,
+          "title": "Is Relativistic Hydrodynamics always Symmetric-Hyperbolic in the Linear Regime?",
+          "author": "L.~Gavassino"
+        }
+      ]
+    },
+    "2301.06651": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2301.06651/src/Bounds.tex",
+          "chars": 34531,
+          "title": "Bounds on transport from hydrodynamic stability",
+          "author": "L.~Gavassino"
+        }
+      ]
+    },
+    "2307.05987": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2307.05987/src/ArxivVersion.tex",
+          "chars": 48407,
+          "title": "Dispersion relations alone cannot guarantee causality",
+          "author": "L.~Gavassino$^1$, M.~Disconzi$^{1"
+        }
+      ]
+    },
+    "2307.06629": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2307.06629/src/Z4_arxiv.tex",
+          "chars": 167606,
+          "title": "A well-balanced discontinuous Galerkin method for the first--order Z4 formulation of the Einstein--Euler system",
+          "author": "Michael Dumbser"
+        }
+      ]
+    },
+    "2309.00512": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2309.00512/src/paper-action-v2.tex",
+          "chars": 123513,
+          "title": "Relativistic hydrodynamic fluctuations from an effective action: causality, stability, and the information current",
+          "author": "Nicki Mullins"
+        }
+      ]
+    },
+    "2309.11703": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2309.11703/src/cdr3.tex",
+          "chars": 55017,
+          "title": "\\LARGE\\textbf{Causality and classical dispersion relations",
+          "author": "Raphael E. Hoult, Pavel Kovtun\\\\ \\vspace{-3mm"
+        }
+      ]
+    },
+    "2401.13852": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2401.13852/src/InfoCurrentBDNK.tex",
+          "chars": 120681,
+          "title": "First-order relativistic hydrodynamics with an information current",
+          "author": "L.~Gavassino$^1$, N.~Abboud$^2$, E.~Speranza$^3$ \\& J.~Noronha$^2$"
+        }
+      ]
+    },
+    "2402.10190": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2402.10190/src/main.tex",
+          "chars": 396972,
+          "title": "Extremal black hole formation as a critical phenomenon",
+          "author": "Christoph~Kehle\\thanks{christoph.kehle@eth-its.ethz.ch"
+        }
+      ]
+    },
+    "2404.12327": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2404.12327/src/ArxivFinal.tex",
+          "chars": 97195,
+          "title": "Gapless non-hydrodynamic modes in relativistic kinetic theory",
+          "author": "L.~Gavassino"
+        }
+      ]
+    },
+    "2405.10878": {
+      "count": 3,
+      "samples": [
+        {
+          "source": "arxiv_2405.10878/src/main.tex",
+          "chars": 109168,
+          "title": "Information flow and fluctuations in the relativistic Boltzmann equation",
+          "author": "Nicki Mullins"
+        },
+        {
+          "source": "arxiv_2405.10878/src/paper.tex",
+          "chars": 162435,
+          "title": "Modelling stochastic fluctuations in relativistic kinetic theory",
+          "author": "Gabriel Soares Rocha"
+        },
+        {
+          "source": "arxiv_2405.10878/src/response.tex",
+          "chars": 3498,
+          "title": "<no \\title>",
+          "author": "<no \\author>"
+        }
+      ]
+    },
+    "2405.11063": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2405.11063/src/main.tex",
+          "chars": 73650,
+          "title": "<no \\title>",
+          "author": "% David A. Velasco Romero$^{1,2"
+        }
+      ]
+    },
+    "2406.15798": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2406.15798/src/BSSNOK_DG.tex",
+          "chars": 97766,
+          "title": "High-order discontinuous Galerkin schemes with subcell finite volume limiter and adaptive mesh refinement for a monolithic first-order BSSNOK formulation of the Einstein-Euler equa",
+          "author": "Michael Dumbser"
+        }
+      ]
+    },
+    "2501.12543": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2501.12543/src/main.tex",
+          "chars": 72006,
+          "title": "Extending Israel-Stewart theory: Causal bulk viscosity at large gradients",
+          "author": "L.~Gavassino"
+        }
+      ]
+    },
+    "2511.20567": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2511.20567/src/main.tex",
+          "chars": 46515,
+          "title": "Gravitational collapse in the vicinity of the extremal black hole critical point",
+          "author": "William E.\\ East"
+        }
+      ]
+    },
+    "2601.19464": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2601.19464/src/main.tex",
+          "chars": 37520,
+          "title": "The diffusion equation is compatible with special relativity",
+          "author": "L.~Gavassino"
+        }
+      ]
+    },
+    "2602.14541": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2602.14541/src/main.tex",
+          "chars": 92426,
+          "title": "The initial data of effective field theories of relativistic viscous fluids and gravity",
+          "author": "Lorenzo Gavassino"
+        }
+      ]
+    },
+    "2604.07031": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2604.07031/src/main.tex",
+          "chars": 30463,
+          "title": "How acausal equations emerge from causal dynamics",
+          "author": "L.~Gavassino"
+        }
+      ]
+    },
+    "2604.07339": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2604.07339/src/main.tex",
+          "chars": 45211,
+          "title": "<no \\title>",
+          "author": "% David A. Velasco Romero$^{1,2"
+        }
+      ]
+    },
+    "2611.12831": {
+      "count": 1,
+      "samples": [
+        {
+          "source": "arxiv_2611.12831/src/main.tex",
+          "chars": 160986,
+          "title": "Numerical-Relativity Particle-in-Cell Simulations:\\\\ Self-Gravitating Collisionless Matter in Dynamical Spacetimes",
+          "author": "Jiaxi Wu"
+        }
+      ]
+    },
+    "Gavassino": {
+      "count": 17,
+      "samples": [
+        {
+          "source": "arxiv_2105.14621/src/CausalityPaper.tex",
+          "chars": 71476,
+          "title": "Thermodynamic stability implies causality",
+          "author": "L.~Gavassino, M.~Antonelli \\& B.~Haskell"
+        },
+        {
+          "source": "arxiv_2111.05254/src/Superluminality.tex",
+          "chars": 130511,
+          "title": "Can we make sense of dissipation without causality?",
+          "author": "L.~Gavassino"
+        },
+        {
+          "source": "arxiv_2207.14778/src/NonHydro.tex",
+          "chars": 173274,
+          "title": "A general procedure for constructing the non-hydrodynamic sector of relativistic fluids",
+          "author": "L.~Gavassino$^1$, M.~Antonelli$^{2,1"
+        },
+        {
+          "source": "arxiv_2210.05067/src/Casimir.tex",
+          "chars": 103089,
+          "title": "Is Relativistic Hydrodynamics always Symmetric-Hyperbolic in the Linear Regime?",
+          "author": "L.~Gavassino"
+        },
+        {
+          "source": "arxiv_2301.06651/src/Bounds.tex",
+          "chars": 34531,
+          "title": "Bounds on transport from hydrodynamic stability",
+          "author": "L.~Gavassino"
+        },
+        {
+          "source": "arxiv_2307.05987/src/ArxivVersion.tex",
+          "chars": 48407,
+          "title": "Dispersion relations alone cannot guarantee causality",
+          "author": "L.~Gavassino$^1$, M.~Disconzi$^{1"
+        }
+      ]
+    }
+  },
+  "theory_doc": {
+    "path": "/home/schmidt/ssci-haiyangw/nrpic/variational-nrpic/docs/theory_wellposedness_subcell.md",
+    "exists": true,
+    "bytes": 70222,
+    "lines": 302,
+    "cited_arxiv_ids": [
+      "2105.14621",
+      "2111.05254",
+      "2207.14778",
+      "2209.06597",
+      "2210.05067",
+      "2301.06651",
+      "2307.05987",
+      "2307.06629",
+      "2309.00512",
+      "2309.11703",
+      "2401.13852",
+      "2402.10190",
+      "2404.12327",
+      "2405.10878",
+      "2405.11063",
+      "2406.15798",
+      "2501.12543",
+      "2511.20567",
+      "2601.19464",
+      "2602.14541",
+      "2604.07031",
+      "2604.07339",
+      "2611.12831"
+    ],
+    "cited_missing_from_refs_db": [],
+    "has_equations": 82,
+    "has_gavassino": true,
+    "has_wu_most": true,
+    "has_subcell": true
+  },
+  "wu_most_doc": {
+    "path": "/home/schmidt/ssci-haiyangw/nrpic/variational-nrpic/docs/wu_most_benchmarks.md",
+    "exists": true,
+    "bytes": 39596,
+    "lines": 253,
+    "cited_arxiv_ids": [
+      "2611.12831"
+    ],
+    "cited_missing_from_refs_db": [],
+    "has_equations": 14,
+    "has_gavassino": true,
+    "has_wu_most": true,
+    "has_subcell": true
+  },
+  "key_extracts": {
+    "wu_most_2611_12831": [
+      "arxiv_2611.12831/src/main.tex:19: \\title{Numerical-Relativity Particle-in-Cell Simulations:\\\\  Self-Gravitating Collisionless Matter in Dynamical Spacetimes}",
+      "arxiv_2611.12831/src/main.tex:29: collisionless relativistic systems using a fully kinetic description of matter coupled to the evolving spacetime. In detail, we present a numerical-relativity particle-in-cell (NRP",
+      "arxiv_2611.12831/src/main.tex:31: performance-portable \\texttt{AthenaK} code, the method couples particle dynamics",
+      "arxiv_2611.12831/src/main.tex:36: Boris-type particle pusher that exploits the electrodynamic (Lorentz force)",
+      "arxiv_2611.12831/src/main.tex:49: \\section{Introduction}",
+      "arxiv_2611.12831/src/main.tex:55: Depending on the scenario in question, different methods or algorithms can be more appropriate. In particular, particle-based approaches \\cite{Diener:2022hui} and moving meshes \\ci",
+      "arxiv_2611.12831/src/main.tex:57: Motivated by these questions and recent advances in particle-based numerical relativity \\cite{Diener:2022hui,Rosswog:2023nnl}, we present a new algorithm that draws on insights gai",
+      "arxiv_2611.12831/src/main.tex:59: Numerical investigations of relativistic collisionless systems have a long history. Refs. \\cite{1985ApJ...298...34S,1985ApJ...298...58S} developed particle-based solutions of the E",
+      "arxiv_2611.12831/src/main.tex:61: In this paper, we present the Numerical Relativity Particle-In-Cell (NRPIC) method for three-dimensional simulations of self-gravitating collisionless matter, which builds on previ",
+      "arxiv_2611.12831/src/main.tex:62: NRPIC solves the general-relativistic Klimontovich equation, representing the distribution function as a finite collection of macroparticles following geodesics. The spacetime metr",
+      "arxiv_2611.12831/src/main.tex:65: Section~\\ref{sec:algorithm} presents the NRPIC algorithm, including Z4c spacetime evolution in \\texttt{AthenaK} (Section~\\ref{sec:z4c}), particle pushers (Section~\\ref{sec:pusher})",
+      "arxiv_2611.12831/src/main.tex:69: \\section{Method}",
+      "arxiv_2611.12831/src/main.tex:75: \\caption{Overview of the NRPIC particle--mesh cycle. Interpolated geometry advances the particle momenta and positions, conservative first-order deposition reconstructs the matter ",
+      "arxiv_2611.12831/src/main.tex:82: +\\gamma_{ij}(dx^i+\\beta^i dt)(dx^j+\\beta^j dt),",
+      "arxiv_2611.12831/src/main.tex:103: The matter is described by a scalar distribution function $f(x,u)$, weighted by particle rest mass, on the future unit mass shell $\\mathcal P_x=\\{u\\in T_x\\mathcal M:g_{\\mu\\nu}u^\\mu",
+      "arxiv_2611.12831/src/main.tex:118: and integrating the delta function over $u_0$ on the future-directed branch. Here $d^3u\\equiv du_1\\,du_2\\,du_3$, and $W=-n_\\mu u^\\mu=\\alpha u^0$ is the Lorentz factor measured by o",
+      "arxiv_2611.12831/src/main.tex:150: This allows us to connect the stress-energy of the massive particle distribution function to the matter source in the Einstein equations \\eqref{eq:einstein}.",
+      "arxiv_2611.12831/src/main.tex:152: In the particle-based approach presented here, we do not solve for a continuum distribution function (see, e.g., Refs. \\cite{2018JCoPh.353..110J,Juno:2026qms} for direct Vlasov app",
+      "arxiv_2611.12831/src/main.tex:153: To construct a particle representation covariantly, we define the scalar distribution on the full tangent bundle by $\\mathcal F=2\\theta(u^0)\\delta(1+g_{\\mu\\nu}u^\\mu u^\\nu)f$, with ",
+      "arxiv_2611.12831/src/main.tex:163: where $z_p^\\mu(\\tau)$ and $u_p^\\mu(\\tau)$ are the particle worldline and four-velocity, and $m_p$ is its fixed rest-mass weight. {$N$ is the particle count and $\\tau$ is proper tim",
+      "arxiv_2611.12831/src/main.tex:170: in the distributional sense. We solve this equation by evolving each particle contributing to Eq.~\\eqref{eq:klimontovich-distribution} along a geodesic,",
+      "arxiv_2611.12831/src/main.tex:178: \\label{eq:kinetic-particle-geodesics}",
+      "arxiv_2611.12831/src/main.tex:191: The positions and momenta appearing in Eq.~\\eqref{eq:klimontovich-canonical} are evolved using Eq.~\\eqref{eq:kinetic-particle-geodesics}. Setting $t=z_p^0(\\tau)$, with inverse $\\ta",
+      "arxiv_2611.12831/src/main.tex:194: \\frac{dx_p^i}{dt}",
+      "arxiv_2611.12831/src/main.tex:206: The stress-energy source follows by inserting the Klimontovich distribution into the second moment, Eq.~\\eqref{eq:vlasov-stress-energy}. Using the full four-velocity representation",
+      "arxiv_2611.12831/src/main.tex:231: where the particle quantities are evaluated at $\\tau_p(t)$ and $W_p=\\alpha u_p^0$. The same expression follows by inserting the canonical particle sum, Eq.~\\eqref{eq:klimontovich-c",
+      "arxiv_2611.12831/src/main.tex:233: We have now assembled the main mathematical formalism to describe a collisionless self-gravitating system in full general relativity. In order to solve it numerically, we will use ",
+      "arxiv_2611.12831/src/main.tex:235: \\subsection{Spacetime evolution}",
+      "arxiv_2611.12831/src/main.tex:249: These properties are particularly useful in particle simulations, where finite sampling and particle-to-mesh deposition can introduce localized constraint violations that need clea",
+      "arxiv_2611.12831/src/main.tex:267: where $n^\\mu$ is the future-directed unit normal to the spatial slices and $\\gamma_i{}^\\mu$ is the spatial projector. These sources are reconstructed from the particles through the"
+    ],
+    "gavassino": [
+      "arxiv_2105.14621/src/CausalityPaper.tex:157: \\title{Thermodynamic stability implies causality}",
+      "arxiv_2105.14621/src/CausalityPaper.tex:163: The stability conditions of a relativistic hydrodynamic theory can be derived directly from the requirement that the entropy should be maximised in equilibrium. Here we use a simpl",
+      "arxiv_2105.14621/src/CausalityPaper.tex:168: \\textit{Introduction -} A hydrodynamic theory is said to be stable if small deviations from the state of global thermodynamic equilibrium do not have the tendency to grow indefinit",
+      "arxiv_2105.14621/src/CausalityPaper.tex:170: However, in reality these two features appear to be strongly correlated. Divergence-type theories are causal if and only if they are stable \\cite{GerochLindblom1990} while Israel-S",
+      "arxiv_2105.14621/src/CausalityPaper.tex:172: To date, a ``fully explanatory'' mechanism connecting causality and stability has never been proposed. In fact, such a connection is usually found a posteriori, by direct compariso",
+      "arxiv_2105.14621/src/CausalityPaper.tex:247: \\textit{The argument for causality -} Our goal is to show that the conditions (i,ii,iii) imply causality. We work, for clarity, in 1+1 dimensions, on a scale that is assumed suffic",
+      "arxiv_2105.14621/src/CausalityPaper.tex:263: This shows that no perturbation can propagate outside the light-cone, hence linear causality\\footnote{Our argument tells us nothing about how signals propagate inside a region wher",
+      "arxiv_2105.14621/src/CausalityPaper.tex:270: \\caption{Visualization of the geometric argument. The initial perturbation (in red) is located to the left of the origin. Causality requires it to stay confined in the $t \\geq x$ h",
+      "arxiv_2105.14621/src/CausalityPaper.tex:291: This is where the contact with causality is established. In fact, if information is transported by a non-space-like four-current, it propagates along causal trajectories and cannot",
+      "arxiv_2105.14621/src/CausalityPaper.tex:293: \\textit{The inverse argument -} It is natural to ask whether we can reverse the argument and show that causality implies stability. This is in general not true (see e.g. \\cite{Suss",
+      "arxiv_2105.14621/src/CausalityPaper.tex:295: (\\text{Causality})  \\spc \\Longrightarrow \\hspace*{-0.5cm} / \\spc \\text{(i)}.",
+      "arxiv_2105.14621/src/CausalityPaper.tex:299: (\\text{Causality}) \\quad  + \\quad  (E^a \\beta_a \\leq 0)  \\quad \\quad \\Longrightarrow  \\quad \\quad \\text{(i)},",
+      "arxiv_2105.14621/src/CausalityPaper.tex:316: We can give a more rigorous geometrical proof of this result, considering the triangle in figure \\ref{fig:fig2}, assuming causality and that $E^a \\beta_a \\leq 0$. The setting is si",
+      "arxiv_2105.14621/src/CausalityPaper.tex:332: \\textit{Example 1: perfect fluids -} We conclude the letter with a couple of examples. Consider the information current of a perfect fluid \\eqref{Eaperf}, assuming that $\\delta \\si",
+      "arxiv_2105.14621/src/CausalityPaper.tex:336: This produces the conditions $\\rho +p >0$ (positive inertial mass \\cite{MTW_book}) and $c_s^2 \\geq 0$ (stability of the fluid against compression), which exist also in the Newtonia",
+      "arxiv_2105.14621/src/CausalityPaper.tex:351: where $s=s(T)$ is the equilibrium entropy density. Combining the conservation law \\eqref{consurvo} and the constitutive relation \\eqref{sasasa}, one can show (just apply the techni",
+      "arxiv_2105.14621/src/CausalityPaper.tex:363: This is, indeed, the causality condition of the model (but it is also an important stability condition, see \\cite{GavassinoLyapunov_2020}, Appendices 3-4). In fact, if we postulate",
+      "arxiv_2105.14621/src/CausalityPaper.tex:367: whose characteristic maximum signal propagation speed is $(\\chi n c_p T^2)^{-1/2}$ \\cite{Kost2000}. Again, we see that the causality condition is merely thermodynamic (it involves ",
+      "arxiv_2105.14621/src/CausalityPaper.tex:379: %The information current can be computed using the formula $E^a = -\\delta s^a -\\alpha \\, \\delta N^a - \\beta_b \\, \\delta T^{ab}$ (see Supplementary Material for the proof) and is gi",
+      "arxiv_2105.14621/src/CausalityPaper.tex:387: %The first condition (subluminal motion of particles) is a well-known causality requirement. However, it also constitutes a stability condition, because hypothetical tachyons would",
+      "arxiv_2105.14621/src/CausalityPaper.tex:389: \\textit{Conclusions -} On the practical side, our work shows that the entropy-based stability criterion developed in \\cite{GavassinoGibbs2021} is enough also to ensure linear causa",
+      "arxiv_2105.14621/src/CausalityPaper.tex:415: \\textit{Part 1}: We show that the ``energy currents'' $E^a$ computed from the Gibbs stability criterion \\cite{GavassinoGibbs2021} must coincide with the current $E^a$ introduced in",
+      "arxiv_2105.14621/src/CausalityPaper.tex:417: \\textit{Part 2}: We generalize to 3+1 dimensions the proofs for the stability-causality arguments reported in the main text, accounting also for the curvature of space-time.",
+      "arxiv_2105.14621/src/CausalityPaper.tex:422: \\section*{Part 1: Uniqueness, thermodynamic origin and statistical meaning of the information current}",
+      "arxiv_2105.14621/src/CausalityPaper.tex:497: Inserting them into \\eqref{mapoi} we have our formula for the information current:"
+    ],
+    "subcell_2604_07339": [
+      "arxiv_2604.07339/src/main.tex:22: {Spectral Difference Method with a Posteriori Limiting: III- Navier-Stokes Equations with Arbitrary High-Order Accuracy}",
+      "arxiv_2604.07339/src/main.tex:68: \\section{Introduction}",
+      "arxiv_2604.07339/src/main.tex:72: In the context of the recently introduced a posteriori limiting to prevent oscillatory solutions in presence of discontinuities \\citep{velasco2023spectral}, SD presents a competiti",
+      "arxiv_2604.07339/src/main.tex:74: Historically, SD has also been developed for the Navier-Stokes equations \\citep{may2006spectral}, following up the original implementation for the Euler equations \\citep{may2006spe",
+      "arxiv_2604.07339/src/main.tex:80: \\section{Numerical method}",
+      "arxiv_2604.07339/src/main.tex:170: \\subsection{A Posteriori Limiting}",
+      "arxiv_2604.07339/src/main.tex:172: As described in \\paperI, we use a second-order Godunov scheme \\citep{1979JCoPh..32..101V} as a fallback scheme when either spurious oscillations or non-physical values are observed",
+      "arxiv_2604.07339/src/main.tex:173: The control volume fluxes pertaining to the troubled cells are recomputed with the MUSCL-Hancock scheme, hereafter FV2. We then recompute, at each time stage, the update of all sub",
+      "arxiv_2604.07339/src/main.tex:177: where $\\hat{\\mathbf{F}}$ represents a combination of high-order and fall-back scheme fluxes as described in \\citet{2021JCoPh.42609935H} and \\citet{vilar2024}. We blend the SD and F",
+      "arxiv_2604.07339/src/main.tex:207: The limiting criteria, used to determine troubled sub-cells, consist of a Numerical Admissibility Detection (NAD) and a Physical Admissibility Detection (PAD), as described in \\pap",
+      "arxiv_2604.07339/src/main.tex:209: The NAD criteria requires for the candidate solution to be bounded by the local extrema at the previous time-step:",
+      "arxiv_2604.07339/src/main.tex:212: \\label{eq:nad}",
+      "arxiv_2604.07339/src/main.tex:214: These criteria results to stringent, as it cannot distinguish between discontinuous and smooth extrema, where smooth extrema are considered features of the solution rather than spu",
+      "arxiv_2604.07339/src/main.tex:220: The PAD criterion, requires the candidate density and pressure to be above a minimum value. For this work, we use $\\rho_{\\min}=10^{-10}$ and $P_{\\min}=10^{-10}$.",
+      "arxiv_2604.07339/src/main.tex:270: \\section{Numerical results}",
+      "arxiv_2604.07339/src/main.tex:328: We start with the case $\\Delta \\rho/\\rho =0$, which corresponds to uniform density. We perform this test with and without limiting. With limiting, $c$ is the only variable used to ",
+      "arxiv_2604.07339/src/main.tex:480: \\section{Discussion}",
+      "arxiv_2604.07339/src/main.tex:482: In this work, we have presented a spectral difference (SD) method incorporating an arbitrarily high-order treatment of the Laplacian operator and a posteriori limiting. Our results",
+      "arxiv_2604.07339/src/main.tex:500: \\section{Conclusions}"
+    ]
+  }
+}

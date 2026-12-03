@@ -72,6 +72,39 @@ void Z4c_AMR::Refine(MeshBlockPack *pmy_pack) {
     RefineLohner(pmy_pack);
   }
   RefineRadii(pmy_pack);
+  // AMR coarsening lock (Dumbser et al. 2406.15798 Sec. 3.4.2): forbid derefinement on
+  // any MeshBlock currently exhibiting troubled subcell fallback activity (theta > 0).
+  if (pmy_pack->pz4c != nullptr && pmy_pack->pz4c->subcell.enable &&
+      pmy_pack->pz4c->subcell.amr_lock) {
+    Mesh *pmesh = pmy_pack->pmesh;
+    const int nmb = pmy_pack->nmb_thispack;
+    const int mbs = pmesh->gids_eachrank[global_variable::my_rank];
+    auto &indcs = pmesh->mb_indcs;
+    const int is = indcs.is, js = indcs.js, ks = indcs.ks;
+    const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
+    const int nkji = nx3 * nx2 * nx1;
+    const int nji = nx2 * nx1;
+    auto theta = pmy_pack->pz4c->subcell_theta;
+    auto &refine_flag = pmesh->pmr->refine_flag;
+    if (theta.extent_int(0) >= nmb) {
+      par_for_outer("Z4c_AMR::SubcellLock", DevExeSpace(), 0, 0, 0, nmb - 1,
+      KOKKOS_LAMBDA(TeamMember_t tmember, const int m) {
+        Real tmax = 0.0;
+        Kokkos::parallel_reduce(Kokkos::TeamThreadRange(tmember, nkji),
+        [=](const int idx, Real &lmax) {
+          const int k = idx / nji;
+          const int j = (idx - k * nji) / nx1;
+          const int i = (idx - k * nji - j * nx1) + is;
+          lmax = fmax(lmax, theta(m, k + ks, j + js, i));
+        }, Kokkos::Max<Real>(tmax));
+        if (tmax > 0.0 && refine_flag.d_view(m + mbs) < 0) {
+          refine_flag.d_view(m + mbs) = 0;
+        }
+      });
+      refine_flag.template modify<DevExeSpace>();
+      refine_flag.template sync<HostMemSpace>();
+    }
+  }
 }
 
 // refine region within a certain distance from each compact object

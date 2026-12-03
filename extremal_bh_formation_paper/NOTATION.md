@@ -7,8 +7,9 @@ Geometric units $G = c = 4\pi\varepsilon_0 = 1$ throughout. Spatial indices $i,j
 - $g_{\mu\nu}$, $\gamma_{ij}$, $\gamma = \det\gamma_{ij}$, $K_{ij}$, $K = \gamma^{ij}K_{ij}$, $\alpha$, $\beta^i$: spacetime metric, induced spatial metric, spatial determinant, extrinsic curvature ($\partial_t\gamma_{ij} = -2\alpha K_{ij} + \Lie_\beta\gamma_{ij}$), lapse, and shift.
 - $\psi$, $\chi = \psi^{-4}$, $\tilde{\gamma}_{ij} = \chi \gamma_{ij}$, $\tilde{A}_{ij}$, $\hat{\Gamma}^i$, $\Theta$: Z4c conformal factor, trace-free extrinsic curvature density, conformal connection functions, and constraint damping scalar.
 - $\mathcal{E}^i = \sqrt{\gamma} E^i$, $\mathcal{B}^i = \sqrt{\gamma} B^i$, $\Psi, \Phi$: densitized Eulerian electric and magnetic field densities and hyperbolic divergence-cleaning scalars.
-- $\tilde{\rho}_Q = \sum_a q_a \delta^3(x - x_a)$, $\mathcal{J}^i$: coordinate electric charge density and cell-split Esirkepov current density satisfying $\partial_t\tilde{\rho}_Q + \partial_i\mathcal{J}^i = 0$ and $\partial_i\mathcal{E}^i = 4\pi\tilde{\rho}_Q$.
-- $(m_a, q_a, x_a^i, u_{a,i})$, $W_a = \sqrt{1 + \gamma^{ij} u_{a,i} u_{a,j}}$: macroparticle rest mass, electric charge, coordinate position, covariant spatial four-velocity, and Eulerian Lorentz factor.
+- $\mathcal{B}_f, \mathcal{E}_{f^*}, \overline{\mathcal{J}}_e$: primal-face magnetic flux, dual-face electric flux, and telescoping stage-consistent ray-integrated Esirkepov current in the staggered discrete-exterior-calculus (DEC) formulation.
+- $\tilde{\rho}_Q = \sqrt{\gamma}\rho_Q$, $\mathcal{J}^i$: densitized electric charge density and three-current density satisfying $\partial_t\tilde{\rho}_Q + \partial_i\mathcal{J}^i = 0$ and $\partial_i\mathcal{E}^i = 4\pi\tilde{\rho}_Q$.
+- $(m_p, q_p, x^i, u_i)$, $W = \sqrt{1 + \gamma^{ij} u_i u_j}$, $\hat{u}_{\hat{a}} = \mathfrak{e}_{\hat{a}}{}^i u_i$: macroparticle rest mass, electric charge, coordinate position, covariant spatial four-velocity, Eulerian Lorentz factor, and comoving orthonormal tetrad momentum components.
 - $(E, S_i, S_{ij})$: Eulerian stress-energy projections $E = n_\mu n_\nu T^{\mu\nu}$, $S_i = -\gamma_{i\mu} n_\nu T^{\mu\nu}$, $S_{ij} = \gamma_{i\mu}\gamma_{j\nu} T^{\mu\nu}$.
 - $M_{\rm ADM}$, $J_{\rm ADM}$, $M_0$, $Q_{\rm tot}$: initial ADM mass, ADM angular momentum, total rest mass, and total conserved electric charge.
 - $A_{\rm AH}$, $R_{\rm areal} = \sqrt{A_{\rm AH}/(4\pi)}$, $M_{\rm irr} = \sqrt{A_{\rm AH}/(16\pi)}$, $Q_{\rm AH}$, $S_{\rm AH}$: apparent-horizon area, areal radius, irreducible mass, Gauss electric charge, and isolated-horizon spin.
@@ -19,13 +20,19 @@ Geometric units $G = c = 4\pi\varepsilon_0 = 1$ throughout. Spatial indices $i,j
 
 ## Named equations (used instead of equation numbers, Principle 3.4)
 
-- the **Z4c evolution system**
-- the **densitized cleaned Maxwell equations**
+- the **ADM line element**
+- the **moving-puncture gauge system**
+- the **ADM constraint equations**
+- the **shift-covariant constitutive relations**
+- the **densitized cleaned Maxwell system**
+- the **staggered DEC Maxwell system**
 - the **covariant Darboux particle equations**
-- the **discrete Esirkepov continuity identity**
-- the **Majumdar--Papapetrou perturbation split**
+- the **stage-consistent Esirkepov continuity identity**
+- the **GPG horizon-penetrating gauge**
+- the **well-balanced Majumdar--Papapetrou split**
 - the **causal horizon-interior freeze rule**
 - the **Christodoulou--Ruffini horizon mass relation**
+- the **extremal irreducible-mass relation**
 - the **Kerr--Newman extremality bound**
 
 ## Preamble macros

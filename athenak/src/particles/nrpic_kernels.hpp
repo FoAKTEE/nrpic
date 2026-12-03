@@ -62,6 +62,53 @@ void AverageAdm(AdmPoint &p0, const AdmPoint &p1) {
 }
 
 //----------------------------------------------------------------------------------------
+//! \fn QuadraticTimeWeights
+//! \brief Exact 3-point Lagrange quadratic interpolation weights (Lm1, L0, L1) at
+//! t = t^n + tau * dt given samples at t^{n-1} = t^n - dt_prev, t^n, and t^{n+1} = t^n + dt,
+//! with r = dt / dt_prev > 0. Reproduces quadratic polynomials in time identically
+//! (O(dt^3) pointwise, O(dt^4) symmetric GL4 quadrature) with Lm1 + L0 + L1 == 1.
+
+KOKKOS_INLINE_FUNCTION
+void QuadraticTimeWeights(const Real tau, const Real dt_ratio,
+                          Real &wm1, Real &w0, Real &w1) {
+  const Real r = (dt_ratio > 1.0e-6 && dt_ratio < 1.0e6) ? dt_ratio : 1.0;
+  const Real inv_1pr = 1.0 / (1.0 + r);
+  wm1 = r * r * tau * (tau - 1.0) * inv_1pr;
+  w0  = (1.0 - tau) * (1.0 + r * tau);
+  w1  = tau * (1.0 + r * tau) * inv_1pr;
+}
+
+KOKKOS_INLINE_FUNCTION
+void QuadraticTimeDerivWeights(const Real tau, const Real dt_ratio,
+                               Real &dm1, Real &d0, Real &d1) {
+  // Derivatives dL/d(tau) so d/dt = (1/dt) * (dm1*f_{-1} + d0*f_0 + d1*f_1)
+  const Real r = (dt_ratio > 1.0e-6 && dt_ratio < 1.0e6) ? dt_ratio : 1.0;
+  const Real inv_1pr = 1.0 / (1.0 + r);
+  dm1 = r * r * (2.0 * tau - 1.0) * inv_1pr;
+  d0  = (r - 1.0) - 2.0 * r * tau;
+  d1  = (1.0 + 2.0 * r * tau) * inv_1pr;
+}
+
+KOKKOS_INLINE_FUNCTION
+void BlendAdmQuadratic(const AdmPoint &pm1, const AdmPoint &p0, const AdmPoint &p1,
+                       const Real tau, const Real dt_ratio, AdmPoint &out) {
+  Real wm1, w0, w1;
+  QuadraticTimeWeights(tau, dt_ratio, wm1, w0, w1);
+  out.alp = wm1*pm1.alp + w0*p0.alp + w1*p1.alp;
+  for (int i=0; i<3; ++i) {
+    out.beta[i] = wm1*pm1.beta[i] + w0*p0.beta[i] + w1*p1.beta[i];
+    out.dalp[i] = wm1*pm1.dalp[i] + w0*p0.dalp[i] + w1*p1.dalp[i];
+    for (int j=0; j<3; ++j) {
+      out.g[i][j]     = wm1*pm1.g[i][j]     + w0*p0.g[i][j]     + w1*p1.g[i][j];
+      out.dbeta[i][j] = wm1*pm1.dbeta[i][j] + w0*p0.dbeta[i][j] + w1*p1.dbeta[i][j];
+      for (int k=0; k<3; ++k) {
+        out.dg[i][j][k] = wm1*pm1.dg[i][j][k] + w0*p0.dg[i][j][k] + w1*p1.dg[i][j][k];
+      }
+    }
+  }
+}
+
+//----------------------------------------------------------------------------------------
 //! \fn Inv3Sym
 //! \brief inverse and determinant of a symmetric 3x3 matrix
 
@@ -303,6 +350,21 @@ void HermiteWeights(const Real s, Real w[4], Real dw[4]) {
 //! midway between them for a wave of wavenumber k).
 
 KOKKOS_INLINE_FUNCTION
+void QuadraticBSplineWeights(const Real s, Real w[3], Real dw[3]) {
+  // C^1 quadratic B-spline (TSC) for offsets {-1, 0, +1} around nearest node,
+  // s = xi - floor(xi + 0.5) in [-0.5, 0.5). Strictly non-negative, sum w == 1,
+  // sum dw == 0; exact variational adjoint to CloudWeights(nb = 3).
+  const Real a = 0.5 - s;
+  const Real b = 0.5 + s;
+  w[0]  = 0.5 * a * a;
+  w[1]  = 0.75 - s * s;
+  w[2]  = 0.5 * b * b;
+  dw[0] = -a;
+  dw[1] = -2.0 * s;
+  dw[2] = b;
+}
+
+KOKKOS_INLINE_FUNCTION
 void BSplineWeights(const Real s, Real w[4], Real dw[4]) {
   const Real t = 1.0 - s;
   const Real s2 = s*s;
@@ -316,7 +378,44 @@ void BSplineWeights(const Real s, Real w[4], Real dw[4]) {
   dw[3] = 0.5*s2;
 }
 
-enum class InterpMode : int { hermite = 0, bspline = 1, quintic = 2 };
+//----------------------------------------------------------------------------------------
+//! \fn WindowC4
+//! \brief C^4 smooth degree-9 window function chi(s) for Detweiler-Whiting / split-metric
+//! EMRI puncture subtraction: chi = 1 for s <= r_in, chi = 0 for s >= r_out, with four
+//! continuous vanishing derivatives at both transition spheres.
+
+KOKKOS_INLINE_FUNCTION
+void WindowC4(const Real s, const Real r_in, const Real r_out,
+              Real &chi, Real &dchi_ds, Real &d2chi_ds2) {
+  if (s <= r_in || !(r_out > r_in)) {
+    chi = 1.0; dchi_ds = 0.0; d2chi_ds2 = 0.0;
+    return;
+  }
+  if (s >= r_out) {
+    chi = 0.0; dchi_ds = 0.0; d2chi_ds2 = 0.0;
+    return;
+  }
+  const Real invW = 1.0 / (r_out - r_in);
+  const Real xi = (s - r_in) * invW;
+  const Real omx = 1.0 - xi;
+  const Real xi2 = xi * xi;
+  const Real xi3 = xi2 * xi;
+  const Real xi4 = xi3 * xi;
+  const Real xi5 = xi4 * xi;
+  const Real omx3 = omx * omx * omx;
+  const Real omx4 = omx3 * omx;
+  const Real P   = xi5 * (126.0 + xi * (-420.0 + xi * (540.0 + xi * (-315.0 + 70.0 * xi))));
+  const Real dP  = 630.0 * xi4 * omx4;
+  const Real d2P = 2520.0 * xi3 * omx3 * (1.0 - 2.0 * xi);
+  chi       = 1.0 - P;
+  dchi_ds   = -dP * invW;
+  d2chi_ds2 = -d2P * invW * invW;
+}
+
+enum class InterpMode : int {
+  hermite = 0, bspline = 1, quintic = 2,
+  bspline_itd_tsc = 3, bspline_itd_pcs = 4
+};
 
 //----------------------------------------------------------------------------------------
 //! \fn QuinticHermiteWeights

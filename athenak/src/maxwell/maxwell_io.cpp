@@ -45,6 +45,17 @@ std::string RestartPath(const std::string &fname) {
 
 void Maxwell::Startup(bool res_flag) {
   Mesh *pm = pmy_pack->pmesh;
+  if (opt.dec_staggered && !res_flag) {
+    if (!dec_faces_initialized_) {
+      InitDecFromCellCentered();
+      ExchangeFieldGhosts();
+    }
+    if (opt.dec_project_init) {
+      ProjectDivB();
+      ProjectGaussLaw();
+      ExchangeFieldGhosts();
+    }
+  }
   SaveOldState();
 
   // If coupled to Z4c, assemble total stress-energy (particles + scalar + EM) and
@@ -182,6 +193,17 @@ void Maxwell::WriteRestart(const std::string &fname) {
   std::fwrite(&dn, sizeof(std::int64_t), 1, fp);
   const double dnext = static_cast<double>(dump_next_time);
   std::fwrite(&dnext, sizeof(double), 1, fp);
+  if (opt.dec_staggered) {
+    const char dmagic[8] = {'N', 'R', 'D', 'E', 'C', 'R', 'S', '1'};
+    std::fwrite(dmagic, 1, 8, fp);
+    auto write_f4 = [&](const DvceArray4D<Real> &a) {
+      auto ha = Kokkos::create_mirror_view(Kokkos::HostSpace(), a);
+      Kokkos::deep_copy(ha, a);
+      std::fwrite(ha.data(), sizeof(Real), ha.size(), fp);
+    };
+    write_f4(e_face.x1f); write_f4(e_face.x2f); write_f4(e_face.x3f);
+    write_f4(b_face.x1f); write_f4(b_face.x2f); write_f4(b_face.x3f);
+  }
   std::fclose(fp);
 }
 
@@ -221,6 +243,25 @@ void Maxwell::ReadRestart(const std::string &fname) {
   }
   dump_number = static_cast<int>(dn);
   dump_next_time = static_cast<Real>(dnext);
+  if (opt.dec_staggered) {
+    EnsureDecBuffers();
+    char dmagic[9] = {0};
+    if (std::fread(dmagic, 1, 8, fp) == 8 && std::strncmp(dmagic, "NRDECRS1", 8) == 0) {
+      auto read_f4 = [&](DvceArray4D<Real> &a) {
+        auto ha = Kokkos::create_mirror_view(Kokkos::HostSpace(), a);
+        if (std::fread(ha.data(), sizeof(Real), ha.size(), fp) != ha.size()) {
+          IoFatal(path + " truncated in NRDECRS1");
+        }
+        Kokkos::deep_copy(a, ha);
+      };
+      read_f4(e_face.x1f); read_f4(e_face.x2f); read_f4(e_face.x3f);
+      read_f4(b_face.x1f); read_f4(b_face.x2f); read_f4(b_face.x3f);
+      dec_faces_initialized_ = true;
+      dec_mesh_seq_ = pmy_pack->pmesh->GetAMRLoadBalanceUpdateSeq();
+    } else {
+      dec_faces_initialized_ = false;
+    }
+  }
   std::fclose(fp);
   SaveOldState();
 }

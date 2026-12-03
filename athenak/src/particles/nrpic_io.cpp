@@ -1390,8 +1390,11 @@ void Particles::NrpicStartup(bool res_flag) {
     }
   }
   NrpicAccWriteHistory(pm->time, pm->ncycle, true);
-  if (emv.on && emv.hist_dcycle > 0) {
-    NrpicEmvWriteHistory(pm->time, pm->ncycle, true);
+  if (emv.on) {
+    NrpicEmvMarkDecStartupRefresh();
+    if (emv.hist_dcycle > 0) {
+      NrpicEmvWriteHistory(pm->time, pm->ncycle, true);
+    }
   }
   if (nropt.traj_dcycle > 0 && nropt.traj_ntrack > 0) {
     NrpicWriteTrajectories(pm->time, true);

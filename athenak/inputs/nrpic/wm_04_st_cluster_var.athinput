@@ -1,0 +1,100 @@
+# WM-4 (Variational): Shapiro-Teukolsky Cluster with Variational B-Spline ITD (R=P^T)
+# + 3-level quadratic Picard-GLRK + stage-consistent Lagrangian T_{mu nu} (nfilter = 0).
+
+<comment>
+problem   = WM-4 Shapiro-Teukolsky monoenergetic cluster (Variational NRPIC)
+
+<job>
+basename  = wm04_st_var
+
+<mesh>
+nghost    = 4
+nx1       = 128
+x1min     = -128.0
+x1max     = 128.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 128
+x2min     = -128.0
+x2max     = 128.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 128
+x3min     = -128.0
+x3max     = 128.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<mesh_refinement>
+refinement          = static
+max_nmb_per_rank    = 512
+num_levels          = 3
+
+<refined_region1>
+level = 2
+x1min = -32.0
+x1max = 32.0
+x2min = -32.0
+x2max = 32.0
+x3min = -32.0
+x3max = 32.0
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 300.0
+ndiag      = 25
+
+<z4c>
+lapse_oplog     = 2.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.0
+lapse_advect    = 1.0
+shift_Gamma     = 0.75
+shift_eta       = 2.0
+shift_advect    = 1.0
+diss            = 0.2
+chi_div_floor   = 1.0e-5
+damp_kappa1     = 0.02
+damp_kappa2     = 0.0
+
+<particles>
+particle_type           = nrpic
+pusher                  = midpoint
+metric                  = mesh
+variational_itd         = true
+picard_glrk             = true
+interp                  = bspline_itd_pcs
+deposit                 = true
+deposit_shape           = pcs
+nfilter                 = 0
+source_density          = true
+source_stage_lagrangian = true
+tolerance               = 1.0e-10
+max_iterations          = 60
+alpha_exc               = 0.1
+hist_dcycle             = 10
+cstat_dcycle            = 10
+
+<problem>
+pgen_name         = wu_most
+benchmark         = wu_most_st
+yc                = 0.819
+M_adm             = 1.0
+nparticles        = 500000
+sampler           = stratified
+radial_kick_frac  = 0.0
+density_pert_frac = 0.0
+ic_seed           = 20261202
+keep_init_lapse   = true
+
+<output1>
+file_type = hst
+dcycle    = 5

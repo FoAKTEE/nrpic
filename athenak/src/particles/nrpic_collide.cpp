@@ -68,6 +68,8 @@
 #include "particles/nrpic_metrics.hpp"
 #include "particles/nrpic_mesh.hpp"
 #include "particles/nrpic_collide.hpp"
+#include "particles/nrpic_boltzmann_ap.hpp"
+#include "particles/nrpic_mpi.hpp"
 #include "utils/rng.hpp"
 #include "utils/rng_mesh.hpp"
 
@@ -120,6 +122,11 @@ struct CollStats {
   std::int64_t n_noroot = 0;   // accepted pairs left unscattered (coll_energy = particle)
   std::int64_t n_balance = 0;  // collisions rejected by the detailed-balance test
   Real max_dlam = 0.0;         // largest |lam - 1| of the energy correction
+  std::int64_t n_ap_cells = 0; // cells processed by AP Max-Entropy AW/BGK operator
+  Real sum_dS = 0.0;           // total collisional entropy production (H-theorem)
+  Real min_dS = std::numeric_limits<Real>::max();
+  Real max_rel_dE = 0.0;       // max relative cell energy conservation residual
+  Real max_rel_dP = 0.0;       // max relative cell momentum conservation residual
 
   KOKKOS_INLINE_FUNCTION
   void operator+=(const CollStats &o) {
@@ -149,8 +156,60 @@ struct CollStats {
     n_noroot += o.n_noroot;
     n_balance += o.n_balance;
     max_dlam = (o.max_dlam > max_dlam) ? o.max_dlam : max_dlam;
+    n_ap_cells += o.n_ap_cells;
+    sum_dS += o.sum_dS;
+    min_dS = (o.min_dS < min_dS) ? o.min_dS : min_dS;
+    max_rel_dE = (o.max_rel_dE > max_rel_dE) ? o.max_rel_dE : max_rel_dE;
+    max_rel_dP = (o.max_rel_dP > max_rel_dP) ? o.max_rel_dP : max_rel_dP;
   }
 };
+
+void CollMpiReduceStats(CollStats &st) {
+#if MPI_PARALLEL_ENABLED
+  if (global_variable::nranks <= 1) return;
+  std::int64_t isum[12] = {
+    st.n_part, st.n_occ, st.n_cells, st.n_tested, st.n_coll, st.n_upd,
+    st.n_trunc, st.n_bad, st.sum_nsub, st.n_noroot, st.n_balance, st.n_ap_cells
+  };
+  MPI_Allreduce(MPI_IN_PLACE, isum, 12, MPI_INT64_T, MPI_SUM, MPI_COMM_WORLD);
+  st.n_part = isum[0]; st.n_occ = isum[1]; st.n_cells = isum[2]; st.n_tested = isum[3];
+  st.n_coll = isum[4]; st.n_upd = isum[5]; st.n_trunc = isum[6]; st.n_bad = isum[7];
+  st.sum_nsub = isum[8]; st.n_noroot = isum[9]; st.n_balance = isum[10];
+  st.n_ap_cells = isum[11];
+
+  int imax = st.max_nsub, imin = st.min_n;
+  MPI_Allreduce(MPI_IN_PLACE, &imax, 1, MPI_INT, MPI_MAX, MPI_COMM_WORLD);
+  MPI_Allreduce(MPI_IN_PLACE, &imin, 1, MPI_INT, MPI_MIN, MPI_COMM_WORLD);
+  st.max_nsub = imax;
+  st.min_n = imin;
+
+  Real rsum[19] = {
+    st.sum_p, st.sum_w, st.sum_mw, st.sum_mu[0], st.sum_mu[1], st.sum_mu[2],
+    st.sum_mw0, st.sum_m0, st.de, st.dp[0], st.dp[1], st.dp[2], st.abs_de, st.abs_dp,
+    st.e_part, st.de_part, st.h_part, st.dh_part, st.sum_dS
+  };
+  MPI_Allreduce(MPI_IN_PLACE, rsum, 19, MPI_ATHENA_REAL, MPI_SUM, MPI_COMM_WORLD);
+  st.sum_p = rsum[0]; st.sum_w = rsum[1]; st.sum_mw = rsum[2];
+  st.sum_mu[0] = rsum[3]; st.sum_mu[1] = rsum[4]; st.sum_mu[2] = rsum[5];
+  st.sum_mw0 = rsum[6]; st.sum_m0 = rsum[7]; st.de = rsum[8];
+  st.dp[0] = rsum[9]; st.dp[1] = rsum[10]; st.dp[2] = rsum[11];
+  st.abs_de = rsum[12]; st.abs_dp = rsum[13];
+  st.e_part = rsum[14]; st.de_part = rsum[15];
+  st.h_part = rsum[16]; st.dh_part = rsum[17];
+  st.sum_dS = rsum[18];
+
+  Real rmax[5] = {st.max_p, st.max_dxmfp, st.max_dlam, st.max_rel_dE, st.max_rel_dP};
+  MPI_Allreduce(MPI_IN_PLACE, rmax, 5, MPI_ATHENA_REAL, MPI_MAX, MPI_COMM_WORLD);
+  st.max_p = rmax[0]; st.max_dxmfp = rmax[1]; st.max_dlam = rmax[2];
+  st.max_rel_dE = rmax[3]; st.max_rel_dP = rmax[4];
+
+  Real rmin = st.min_dS;
+  MPI_Allreduce(MPI_IN_PLACE, &rmin, 1, MPI_ATHENA_REAL, MPI_MIN, MPI_COMM_WORLD);
+  st.min_dS = rmin;
+#else
+  (void)st;
+#endif
+}
 
 //----------------------------------------------------------------------------------------
 //! \fn CollAnalyticMetric
@@ -261,7 +320,7 @@ void CollFatal(const std::string &msg) {
 
 void CollWriteHistory(const std::string &fname, const bool header, const bool record,
                       const Real time, const int ncycle, const CollStats &st,
-                      const bool ext) {
+                      const bool ext, const bool ap_cols) {
   std::FILE *fp = std::fopen(fname.c_str(), header ? "w" : "a");
   if (fp == nullptr) CollFatal("cannot open " + fname);
   if (header) {
@@ -273,9 +332,11 @@ void CollWriteHistory(const std::string &fname, const bool header, const bool re
                  "[16]=sum_MW [17]=sum_Mu1 [18]=sum_Mu2 [19]=sum_Mu3 [20]=dE [21]=dP1 "
                  "[22]=dP2 [23]=dP3 [24]=abs_dE [25]=abs_dP [26]=n_bad_cells "
                  "[27]=sum_W [28]=sum_MW_species0 [29]=sum_M_species0 "
-                 "[30]=sum_MW_particles [31]=dE_particles%s\n",
+                 "[30]=sum_MW_particles [31]=dE_particles%s%s\n",
                  ext ? " [32]=sum_MH_particles [33]=dH_particles [34]=n_noroot "
-                       "[35]=max_dlam [36]=n_balance" : "");
+                       "[35]=max_dlam [36]=n_balance" : "",
+                 ap_cols ? " [ap1]=n_ap_cells [ap2]=sum_dS [ap3]=min_dS "
+                           "[ap4]=max_rel_dE [ap5]=max_rel_dP" : "");
   }
   if (record) {
     const double mean_nsub = (st.n_cells > 0) ?
@@ -295,6 +356,11 @@ void CollWriteHistory(const std::string &fname, const bool header, const bool re
     if (ext) {
       std::fprintf(fp, " %.17e %.15e %" PRId64 " %.15e %" PRId64, st.h_part,
                    st.dh_part, st.n_noroot, st.max_dlam, st.n_balance);
+    }
+    if (ap_cols) {
+      const double min_ds = (st.n_ap_cells > 0) ? st.min_dS : 0.0;
+      std::fprintf(fp, " %" PRId64 " %.15e %.15e %.15e %.15e",
+                   st.n_ap_cells, st.sum_dS, min_ds, st.max_rel_dE, st.max_rel_dP);
     }
     std::fprintf(fp, "\n");
   }
@@ -386,6 +452,40 @@ void Particles::NrpicCollideInit(ParameterInput *pin) {
     }
     coll.ext = true;
   }
+  // Optional AP Max-Entropy Juttner Anderson-Witting / hybrid SIDM operator
+  coll.coll_mode = 0;
+  coll.aw_c_factor = 2.0 / 3.0;
+  coll.hybrid_nsub_thresh = 4;
+  coll.ap_conserve_number = true;
+  coll.ap_h_theorem_check = true;
+  if (pin->DoesParameterExist("particles", "coll_mode")) {
+    const std::string cm = pin->GetString("particles", "coll_mode");
+    if (cm == "binary" || cm == "mc") {
+      coll.coll_mode = 0;
+    } else if (cm == "ap_aw" || cm == "maxent_aw" || cm == "ap_bgk" || cm == "bgk") {
+      coll.coll_mode = 1;
+    } else if (cm == "hybrid_sidm" || cm == "hybrid") {
+      coll.coll_mode = 2;
+    } else {
+      CollFatal("<particles> coll_mode = '" + cm
+                + "' not recognized (binary, ap_aw, hybrid_sidm)");
+    }
+  }
+  if (pin->DoesParameterExist("particles", "coll_aw_c_factor")) {
+    coll.aw_c_factor = pin->GetReal("particles", "coll_aw_c_factor");
+    if (!(coll.aw_c_factor > 0.0)) {
+      CollFatal("<particles> coll_aw_c_factor must be positive");
+    }
+  }
+  if (pin->DoesParameterExist("particles", "coll_hybrid_nsub")) {
+    coll.hybrid_nsub_thresh = std::max(1, pin->GetInteger("particles", "coll_hybrid_nsub"));
+  }
+  if (pin->DoesParameterExist("particles", "coll_ap_conserve_number")) {
+    coll.ap_conserve_number = pin->GetBoolean("particles", "coll_ap_conserve_number");
+  }
+  if (pin->DoesParameterExist("particles", "coll_ap_h_theorem")) {
+    coll.ap_h_theorem_check = pin->GetBoolean("particles", "coll_ap_h_theorem");
+  }
 }
 
 //----------------------------------------------------------------------------------------
@@ -422,6 +522,9 @@ TaskStatus Particles::NrpicCollide(Driver *pdriver, int stage) {
     Kokkos::realloc(coll_list, np);
     Kokkos::realloc(coll_key, np);
   }
+  if (coll.coll_mode != 0 && static_cast<int>(coll_qbuf.extent(0)) < np) {
+    Kokkos::realloc(coll_qbuf, np, 3);
+  }
   if (static_cast<int>(coll_count.extent(0)) != ncell + 1) {
     Kokkos::realloc(coll_count, ncell + 1);
     Kokkos::realloc(coll_begin, ncell + 1);
@@ -431,6 +534,7 @@ TaskStatus Particles::NrpicCollide(Driver *pdriver, int stage) {
     const int lev = pm->lloc_eachmb[gids + m].level - pm->root_level;
     maxlev = (lev > maxlev) ? lev : maxlev;
   }
+  nrpic::MpiMax({&maxlev});
   if (maxlev > kCollMaxLevel) CollFatal("too many refinement levels");
   const int mnx[3] = {pm->mesh_indcs.nx1, pm->mesh_indcs.nx2, pm->mesh_indcs.nx3};
   const Real mxmin[3] = {pm->mesh_size.x1min, pm->mesh_size.x2min, pm->mesh_size.x3min};
@@ -532,7 +636,7 @@ TaskStatus Particles::NrpicCollide(Driver *pdriver, int stage) {
       lmin = fmin(lmin, mp);
       lmax = fmax(lmax, mp);
     }, Kokkos::Min<Real>(mmin), Kokkos::Max<Real>(mmax));
-    if (coll.weights == 0 && mmax > 0.0 && (mmax - mmin) > 1.0e-12*mmax) {
+    if (coll.coll_mode == 0 && coll.weights == 0 && mmax > 0.0 && (mmax - mmin) > 1.0e-12*mmax) {
       char buf[160];
       std::snprintf(buf, sizeof(buf), "%.17g and %.17g", mmin, mmax);
       CollFatal(std::string("<particles> coll_weights = equal, but the colliding ")
@@ -628,7 +732,12 @@ TaskStatus Particles::NrpicCollide(Driver *pdriver, int stage) {
     const std::uint64_t st_pair = rng::Stream(rng::kStreamCollisions, 0);
     const std::uint64_t st_acc = rng::Stream(rng::kStreamCollisions, 1);
     const std::uint64_t st_dir = rng::Stream(rng::kStreamCollisions, 2);
+    const std::uint64_t st_aw  = rng::Stream(rng::kStreamCollisions, 7);
     const Real f3 = static_cast<Real>(f*f*f);
+    const int coll_mode = coll.coll_mode;
+    const Real aw_c_factor = coll.aw_c_factor;
+    const int hybrid_nsub_thresh = coll.hybrid_nsub_thresh;
+    auto qbuf = coll_qbuf;
 
     Kokkos::parallel_reduce("nrpic_collide", Kokkos::RangePolicy<DevExeSpace>(0, ncell),
     KOKKOS_LAMBDA(const int c, CollStats &ls) {
@@ -796,37 +905,95 @@ TaskStatus Particles::NrpicCollide(Driver *pdriver, int stage) {
         ls.n_cells += 1;
         // P = fac sigma_m M_max v_Mol for a full step
         const Real fac = static_cast<Real>(n - 1)*dtau/vol;
-        // Number of sub-steps from a bound of the probability that depends on the
-        // particles of the cell only, not on a pairing: v_Mol <= |v_a - v_b| <= v_1 +
-        // v_2 with the two largest speeds of the cell (or 2, the absolute bound).  A
-        // bound taken from the pairs that are then tested would bias the rate: a first
-        // pairing with fast pairs would be diluted by more sub-steps than one with slow
-        // pairs (measured: -0.1 percent, tracks/core/JOURNAL-coll.md).
-        Real vbound = 2.0;
-        if (!conservative) {
-          Real v1 = 0.0, v2 = 0.0;
+        bool use_ap_aw = (coll_mode == 1);
+        if (!use_ap_aw) {
+          Real vbound = 2.0;
+          if (!conservative) {
+            Real v1 = 0.0, v2 = 0.0;
+            for (int q=0; q<n; ++q) {
+              Real uh[3];
+              to_triad(lst(b+q), uh);
+              const Real u2 = uh[0]*uh[0] + uh[1]*uh[1] + uh[2]*uh[2];
+              const Real v = sqrt(u2/(1.0 + u2));
+              if (v > v1) {
+                v2 = v1;
+                v1 = v;
+              } else if (v > v2) {
+                v2 = v;
+              }
+            }
+            vbound = fmin(v1 + v2, 2.0);
+          }
+          const Real rn = ceil(fac*nrpic::CollSigmaMax(model, sigma0, sigw)*mcell*vbound
+                               /pmax);
+          nsub = 1;
+          if (!(rn < static_cast<Real>(nsub_max))) {
+            nsub = nsub_max;
+          } else if (rn > 1.0) {
+            nsub = static_cast<int>(rn);
+          }
+          if (coll_mode == 2 && nsub > hybrid_nsub_thresh) {
+            use_ap_aw = true;
+          }
+        }
+
+        if (use_ap_aw) {
+          // GPU-native Asymptotic-Preserving Max-Entropy Juttner Anderson-Witting / BGK
+          // O(1) cost across arbitrary sigma/m -> inf, exact 1e-15 4-momentum conservation!
+          nsub = 1;
           for (int q=0; q<n; ++q) {
             Real uh[3];
             to_triad(lst(b+q), uh);
-            const Real u2 = uh[0]*uh[0] + uh[1]*uh[1] + uh[2]*uh[2];
-            const Real v = sqrt(u2/(1.0 + u2));
-            if (v > v1) {
-              v2 = v1;
-              v1 = v;
-            } else if (v > v2) {
-              v2 = v;
-            }
+            qbuf(b+q, 0) = uh[0];
+            qbuf(b+q, 1) = uh[1];
+            qbuf(b+q, 2) = uh[2];
           }
-          vbound = fmin(v1 + v2, 2.0);
-        }
-        const Real rn = ceil(fac*nrpic::CollSigmaMax(model, sigma0, sigw)*mcell*vbound
-                             /pmax);
-        nsub = 1;
-        if (!(rn < static_cast<Real>(nsub_max))) {
-          nsub = nsub_max;
-        } else if (rn > 1.0) {
-          nsub = static_cast<int>(rn);
-        }
+          const nrpic::boltzmann::CellApAwStats apst =
+              nrpic::boltzmann::ParticleCellApAwStepT(
+                  n, alp, dt, vol, sigma0, model, sigw, aw_c_factor,
+                  seed, st_aw, step,
+                  [&](int q) { return pr(IPM, lst(b+q)); },
+                  [&](int q) { return static_cast<std::uint64_t>(pi(PTAG, lst(b+q))); },
+                  [&](int q, Real v[3]) {
+                    v[0] = qbuf(b+q, 0); v[1] = qbuf(b+q, 1); v[2] = qbuf(b+q, 2);
+                  },
+                  [&](int q, const Real v[3]) {
+                    qbuf(b+q, 0) = v[0]; qbuf(b+q, 1) = v[1]; qbuf(b+q, 2) = v[2];
+                  },
+                  [&](int q, Real v[3]) {
+                    to_triad(lst(b+q), v);
+                  });
+          ls.n_ap_cells += 1;
+          ls.n_tested += n;
+          ls.sum_p += apst.mean_pcoll * static_cast<Real>(n);
+          ls.max_p = fmax(ls.max_p, apst.max_pcoll);
+          if (apst.projected && apst.n_coll > 0) {
+            for (int q=0; q<n; ++q) {
+              const int p = lst(b+q);
+              const Real q0 = qbuf(b+q, 0), q1 = qbuf(b+q, 1), q2 = qbuf(b+q, 2);
+              pr(IPVX, p) = tr.S[0][0]*q0 + tr.S[0][1]*q1 + tr.S[0][2]*q2;
+              pr(IPVY, p) = tr.S[1][0]*q0 + tr.S[1][1]*q1 + tr.S[1][2]*q2;
+              pr(IPVZ, p) = tr.S[2][0]*q0 + tr.S[2][1]*q1 + tr.S[2][2]*q2;
+              if (dump) { dint(1, p) += 1; }
+            }
+            ls.n_coll += apst.n_coll;
+            ls.n_upd  += n;
+            ls.de     += apst.de;
+            ls.abs_de += fabs(apst.de);
+            Real dpm = 0.0;
+            for (int a=0; a<3; ++a) {
+              ls.dp[a] += apst.dp[a];
+              dpm = fmax(dpm, fabs(apst.dp[a]));
+            }
+            ls.abs_dp += dpm;
+            ls.sum_dS += apst.dS_cell;
+            ls.min_dS = (apst.dS_cell < ls.min_dS) ? apst.dS_cell : ls.min_dS;
+            ls.max_rel_dE = fmax(ls.max_rel_dE, apst.rel_dE);
+            ls.max_rel_dP = fmax(ls.max_rel_dP, apst.rel_dP);
+          }
+          ls.sum_nsub += 1;
+          ls.max_nsub = (1 > ls.max_nsub) ? 1 : ls.max_nsub;
+        } else {
         const Real wsub = 1.0/static_cast<Real>(nsub);
         for (int s=0; s<nsub; ++s) {
           const std::uint64_t draw = static_cast<std::uint64_t>(s);
@@ -985,6 +1152,7 @@ TaskStatus Particles::NrpicCollide(Driver *pdriver, int stage) {
         }
         ls.sum_nsub += nsub;
         ls.max_nsub = (nsub > ls.max_nsub) ? nsub : ls.max_nsub;
+        }
       }
       if (dump) {
         for (int q=0; q<n; ++q) { dint(0,lst(b+q)) = nsub; }
@@ -1104,13 +1272,20 @@ TaskStatus Particles::NrpicCollide(Driver *pdriver, int stage) {
     }
   }
 
+  // MPI global reduction across all ranks (enables exact 8-GPU MPI SIDM/AP-AW parity)
+  CollMpiReduceStats(stats);
+  coll_last_dS = stats.sum_dS;
+  coll_min_cell_dS = (stats.n_ap_cells > 0) ? stats.min_dS : 0.0;
+  coll_max_rel_dE = stats.max_rel_dE;
+  coll_max_rel_dP = stats.max_rel_dP;
+
   // record of the step; a new run starts a new file, a restarted run appends
-  if (write_hist) {
+  if (write_hist && (!nr_multirank || global_variable::my_rank == 0)) {
     const bool fresh = (pm->ncycle == 0);
     const bool record = (ncyc % coll.hist_dcycle == 0);
     if (fresh || record) {
       CollWriteHistory(nr_basename + ".coll.hst", fresh, record, pm->time + pm->dt, ncyc,
-                       stats, coll.ext);
+                       stats, coll.ext, coll.coll_mode != 0);
     }
   }
   return TaskStatus::complete;

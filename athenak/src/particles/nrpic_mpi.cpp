@@ -178,7 +178,7 @@ void Particles::NrpicMpiInit(ParameterInput *pin) {
   if (!nr_multirank) return;
   std::string what;
   if (nropt.newton) { what = "pusher = newton (Newtonian mode)"; }
-  if (coll.on) { what = "collisions"; }
+  // collisions (binary MC, AP Max-Entropy AW, and hybrid SIDM) are fully MPI-safe!
   if (kick.on) { what = "test_kick"; }
   if (nropt.curv_dt > 0.0) { what = "curv_dt (curvature records)"; }
   // options of releases core-v0.4 and core-v0.5 whose sums, records or deposit are those
@@ -566,8 +566,8 @@ void Particles::NrpicMpiDepositRemote() {
     Kokkos::parallel_scan("nrpic_mpi_cloudranks", Kokkos::RangePolicy<DevExeSpace>(0, np),
     KOKKOS_LAMBDA(const int p, int &upd, const bool final) {
       int n = 0;
-      if (pr(IPM,p) > 0.0) {
-        const int mo = pi(PGID,p) - gids;
+      const int mo = pi(PGID,p) - gids;
+      if (pr(IPM,p) > 0.0 && mo >= 0 && mo < nmb && daux(0,p) > 0.0) {
         const Real xp[3] = {pr(IPX,p), pr(IPY,p), pr(IPZ,p)};
         Real h[3] = {sz(mo).dx1, sz(mo).dx2, sz(mo).dx3};
         CloudSpacing(static_cast<int>(daux(1,p)), h);
@@ -589,8 +589,8 @@ void Particles::NrpicMpiDepositRemote() {
     DvceArray1D<Real> pdat("nrpic_mpi_pdat", static_cast<size_t>(kPacket)*npk);
     par_for("nrpic_mpi_packets", DevExeSpace(), 0, np-1, KOKKOS_LAMBDA(const int p) {
       const Real mp = pr(IPM,p);
-      if (!(mp > 0.0)) return;
       const int mo = pi(PGID,p) - gids;
+      if (!(mp > 0.0) || mo < 0 || mo >= nmb || !(daux(0,p) > 0.0)) return;
       const Real xp[3] = {pr(IPX,p), pr(IPY,p), pr(IPZ,p)};
       const Real up[3] = {pr(IPVX,p), pr(IPVY,p), pr(IPVZ,p)};
       Real h[3] = {sz(mo).dx1, sz(mo).dx2, sz(mo).dx3};

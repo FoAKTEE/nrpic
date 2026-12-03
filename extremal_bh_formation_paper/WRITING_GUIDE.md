@@ -31,10 +31,10 @@ Special cases entered as limits (2.2):
 
 ## Allowed numbers (4.1)
 
-- Exact analytic factors and powers: $1/(4\pi)$, $1/(8\pi)$, $1/(16\pi)$, $4\pi$, $3+1$, $1+\log$, $1/2$, $M_{\rm irr}/M_{\rm CR} \to 1/2$, $2:1$ refinement ratio, two-stage fourth-order, fourth-order, sixth-order.
+- Exact analytic factors and powers: $1/(4\pi)$, $1/(8\pi)$, $1/(16\pi)$, $4\pi$, $3+1$, $1+\log$, $1/2$, $M_{\rm irr}/M_{\rm CR} \to 1/2$, $2:1$ refinement ratio, two-stage fourth-order, fourth-order, sixth-order, eighth-order.
 - Structural integers: four spacetime dimensions, three spatial dimensions, six phase-space dimensions, five simulation families, two regimes (shedding vs dispersal), two-shell geometry.
 - Mode and case labels: $(\ell,m) = (2,0)$ quadrupolar gravitational-wave mode, $q/m = 1$ critical charge-to-mass ratio, $\varepsilon_{\rm ext}$, $\chi_Q$, $\chi_S$, $\chi_{\rm KN}$.
-- Parameter values defining the displayed curves and captions (detailed run values live strictly in Appendix A and the Supplemental Material): $N_0 \in \{32, 64, 96\}$, $q/m \in \{0, 0.50, 0.75, 0.90, 0.95, 0.98, 0.995, 1.00\}$, $p_{\rm in} = 0.25$ and $0.35$, $p_{{\rm in},2} \in \{0, 0.15, 0.35, 0.55, 0.80, 1.15, 1.60\}$, $Q_{\rm tot}/M_{\rm ADM} \in \{1.032, 1.118, 1.210, 1.202\}$, $r_{\rm ext} = 20 M_0$.
+- Parameter values defining the displayed curves and captions (detailed run values live strictly in Appendix A and the Supplemental Material): $N_0 \in \{32, 64, 96\}$, $q/m \in \{0, 0.50, 0.75, 0.90, 0.95, 0.98, 0.995, 0.999, 0.9995, 1.00\}$, $p_{\rm in} = 0.25$ and $0.35$, $p_{{\rm in},2} \in \{0, 0.55, 0.85, 1.15, 1.45, 1.75\}$, $Q_{\rm tot}/M_{\rm ADM} \in \{1.057, 1.178, 1.202\}$, $r_{\rm ext} = 20 M_0$.
 
 ## Expert dictionary (Sec. 6)
 
@@ -43,7 +43,7 @@ Special cases entered as limits (2.2):
 | Numerical methods | numerical pipeline, solver architecture | any |
 | black hole | hole | gravity and astrophysics |
 | Esirkepov current deposition | charge deposit trick, current smoothing trick | computational plasma physics |
-| Well-Balanced Majumdar--Papapetrou | balanced MP split, static MP trick | numerical relativity |
+| well-balanced Majumdar--Papapetrou | balanced MP split, static MP trick | numerical relativity |
 | apparent horizon | AH surface | numerical relativity |
 | charged kinetic plasma | charged particle gas | plasma astrophysics |
 
@@ -64,14 +64,23 @@ Special cases entered as limits (2.2):
 - b200
 - highmem
 - gb210
+- gb211
 - gb213
+- Job 245
+- var_benchmarks
+- lit-theory
+- emv-core
+- var-kinetics
+- gpu-runs
+- viz-notes
+- paper-editor
 
 ## Figures (Sec. 9)
 
 | Figure | What the reader should see | Defining parameters (cited from Appendix A) |
 |---|---|---|
-| 1 | Resolution refinement reduces Hamiltonian constraint residuals and converges the dimensionless horizon charge ratio while keeping discrete electromagnetic charge conserved to rounding precision and horizon charge invariant under lapse slicing changes. | Appendix A (Convergence and slicing test suite) |
-| 2 | Dynamical collapse of charged collisionless dust approaches extremality monotonically across increasing specific charge, whereas an unboosted critical-charge cloud remains suspended in Majumdar--Papapetrou balance and a boosted critical-charge cloud collapses below extremality. | Appendix A (Spherical charge ladder) |
-| 3 | Accretion of an overcharged outer kinetic shell onto a neutral Schwarzschild black hole core overcomes the electrostatic Coulomb barrier smoothly as infall momentum increases, peaks in horizon charging fraction near transrelativistic infall, and turns over at ultrarelativistic boost due to kinetic mass inflation. | Appendix A (Two-shell dynamical charging series) |
-| 4 | Globally overcharged stratified clouds dynamically expel excess outer charge to leave sub-extremal Reissner--Nordstrom black holes, whereas uniformly overcharged clouds disperse completely by Coulomb repulsion. | Appendix A (Overcharged censorship series) |
-| 5 | Rotating initially unmagnetized collapse forms near-extremal Kerr--Newman black holes inside the extremal spin-charge circle while generating strong dipole-quadrupole magnetic fields and quadrupolar gravitational radiation bursts. | Appendix A (Rotating and prolate 3D series) |
+| 1 | Staggered DEC cochains and stage-consistent Esirkepov currents slash local Gauss and magnetic divergence residuals without Dedner cleaning while horizon-penetrating GPG slicing prevents $1+\log$ Hamiltonian constraint spikes and lapse freeze-out at $q/m = 0.999$. | Appendix A (Ablation and convergence suites) |
+| 2 | Staggered DEC and GPG collapse of charged collisionless dust reaches $\chi_Q = 0.99873$ ($\epsilon_{\rm ext} = 0.0504$) with smooth horizon lapse $\langle\alpha\rangle_{\rm AH} = 0.201$, whereas an unboosted $q/m = 1$ cloud stays in three-dimensional Majumdar--Papapetrou equilibrium and a boosted $q/m = 1$ cloud collapses below extremality. | Appendix A (DEC+GPG extremal ladder) |
+| 3 | Two-shell Kehle--Unger charging ($Q_{\rm shell} = 0.992\,M_0$) overcomes the outer shell's Coulomb self-repulsion smoothly as infall momentum rises, achieves full shell capture ($\eta_{\rm cap} = 1$) and peak $\chi_Q = 0.874$ at $p_{{\rm in},2} = 1.45$, and turns over to $0.823$ at $1.75$ due to kinetic mass inflation. | Appendix A (DEC+GPG two-shell charging series) |
+| 4 | Globally overcharged stratified clouds ($Q_0/M_{\rm ADM} = 1.057, 1.178$) expel excess outer electric flux $r^2|\bm{\mathcal{E}}|$ to leave sub-extremal Reissner--Nordstr\"om black holes ($\chi_Q = 0.743, 0.688$), whereas uniform $q/m = 1.40$ disperses completely. | Appendix A (DEC+GPG overcharged censorship series) |
+| 5 | Rotating and prolate initially unmagnetized three-dimensional clouds amplify dipole-quadrupole magnetic energy with zero Dedner scalars, reach peak $\chi_{\rm KN} = 0.968$ (settling at $0.918$) inside the extremal unit circle, damp prolate horizon quadrupoles, and radiate quadrupolar gravitational wave bursts. | Appendix A (DEC+GPG 3D Kerr--Newman and prolate series) |

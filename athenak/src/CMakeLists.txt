@@ -186,6 +186,7 @@ add_executable(
         pgen/nrpic/scalar_field_tests.cpp
         pgen/nrpic/emv_tests.cpp
         pgen/nrpic/emv_extremal.cpp
+        pgen/nrpic/var_benchmarks.cpp
 
         pgen/unit_tests/eos_compose.cpp
         pgen/unit_tests/gauss_legendre.cpp
@@ -243,9 +244,11 @@ add_executable(
         maxwell/maxwell_tmunu.cpp
         maxwell/maxwell_diag.cpp
         maxwell/maxwell_io.cpp
+        maxwell/maxwell_dec.cpp
         z4c/z4c.cpp
         z4c/z4c_adm.cpp
         z4c/z4c_calcrhs.cpp
+        z4c/z4c_subcell.cpp
         z4c/z4c_newdt.cpp
         z4c/z4c_tasks.cpp
         z4c/z4c_update.cpp

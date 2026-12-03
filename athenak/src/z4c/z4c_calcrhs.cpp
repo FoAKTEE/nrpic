@@ -878,14 +878,28 @@ TaskStatus Z4c::CalcRHS(Driver *pdriver, int stage) {
   Real &diss = pmy_pack->pz4c->diss;
   auto &u0 = pmy_pack->pz4c->u0;
   auto &u_rhs = pmy_pack->pz4c->u_rhs;
-  par_for("K-O Dissipation",
-  DevExeSpace(),0,nmb-1,0,nz4c-1,ks,ke,js,je,is,ie,
-  KOKKOS_LAMBDA(const int m, const int n, const int k, const int j, const int i) {
-    Real idx[] = {1/size.d_view(m).dx1, 1/size.d_view(m).dx2, 1/size.d_view(m).dx3};
-    for(int a = 0; a < 3; ++a) {
-      u_rhs(m,n,k,j,i) += Diss<NGHOST>(a, idx, u0, m, n, k, j, i)*diss;
-    }
-  });
+  if (pmy_pack->pz4c->use_punc_ko &&
+      pmy_pack->pz4c->u_punc.extent_int(0) >= nmb) {
+    auto &u_punc = pmy_pack->pz4c->u_punc;
+    par_for("K-O Regular Field Dissipation",
+    DevExeSpace(),0,nmb-1,0,nz4c-1,ks,ke,js,je,is,ie,
+    KOKKOS_LAMBDA(const int m, const int n, const int k, const int j, const int i) {
+      Real idx[] = {1/size.d_view(m).dx1, 1/size.d_view(m).dx2, 1/size.d_view(m).dx3};
+      for(int a = 0; a < 3; ++a) {
+        u_rhs(m,n,k,j,i) += (Diss<NGHOST>(a, idx, u0,     m, n, k, j, i)
+                           - Diss<NGHOST>(a, idx, u_punc, m, n, k, j, i))*diss;
+      }
+    });
+  } else {
+    par_for("K-O Dissipation",
+    DevExeSpace(),0,nmb-1,0,nz4c-1,ks,ke,js,je,is,ie,
+    KOKKOS_LAMBDA(const int m, const int n, const int k, const int j, const int i) {
+      Real idx[] = {1/size.d_view(m).dx1, 1/size.d_view(m).dx2, 1/size.d_view(m).dx3};
+      for(int a = 0; a < 3; ++a) {
+        u_rhs(m,n,k,j,i) += Diss<NGHOST>(a, idx, u0, m, n, k, j, i)*diss;
+      }
+    });
+  }
 
   return TaskStatus::complete;
 }

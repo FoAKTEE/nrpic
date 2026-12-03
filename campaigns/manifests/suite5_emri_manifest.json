@@ -1,0 +1,74 @@
+[
+  {
+    "name": "E1_var_itd_punc_z4c",
+    "mode": "var_itd_punc",
+    "formulation": "z4c",
+    "q": 0.001,
+    "p_level": 7,
+    "tlim": 160.0,
+    "vac_twin": "E7_vac_twin_z4c"
+  },
+  {
+    "name": "E2_var_itd_punc_bssn",
+    "mode": "var_itd_punc",
+    "formulation": "bssn",
+    "q": 0.001,
+    "p_level": 7,
+    "tlim": 160.0,
+    "vac_twin": "E8_vac_twin_bssn"
+  },
+  {
+    "name": "E3_var_itd_nopunc_z4c",
+    "mode": "var_itd_nopunc",
+    "formulation": "z4c",
+    "q": 0.001,
+    "p_level": 7,
+    "tlim": 160.0,
+    "vac_twin": "E7_vac_twin_z4c"
+  },
+  {
+    "name": "E4_var_sph_z4c",
+    "mode": "var_sph",
+    "formulation": "z4c",
+    "q": 0.001,
+    "p_level": 7,
+    "tlim": 160.0,
+    "vac_twin": "E7_vac_twin_z4c"
+  },
+  {
+    "name": "E5_var_sph_bssn",
+    "mode": "var_sph",
+    "formulation": "bssn",
+    "q": 0.001,
+    "p_level": 7,
+    "tlim": 160.0,
+    "vac_twin": "E8_vac_twin_bssn"
+  },
+  {
+    "name": "E6_std_lagged_z4c",
+    "mode": "wu_most_std",
+    "formulation": "z4c",
+    "q": 0.001,
+    "p_level": 7,
+    "tlim": 160.0,
+    "vac_twin": "E7_vac_twin_z4c"
+  },
+  {
+    "name": "E7_vac_twin_z4c",
+    "mode": "vacuum",
+    "formulation": "z4c",
+    "q": 0.0,
+    "p_level": 7,
+    "tlim": 160.0,
+    "vac_twin": null
+  },
+  {
+    "name": "E8_vac_twin_bssn",
+    "mode": "vacuum",
+    "formulation": "bssn",
+    "q": 0.0,
+    "p_level": 7,
+    "tlim": 160.0,
+    "vac_twin": null
+  }
+]

@@ -1,0 +1,1053 @@
+{
+  "downloaded": {
+    "2611.12831": {
+      "id": "2611.12831",
+      "tag": "wu_most_nrpic",
+      "format": "tar",
+      "bytes": 17414227,
+      "file_count": 27,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "references.bib",
+        "references.local.bib"
+      ],
+      "files": [
+        "00README.json",
+        "Figures/amr_particle.pdf",
+        "Figures/appendix_A1_os_initial_sampling.pdf",
+        "Figures/appendix_A2_os_central_evolution.pdf",
+        "Figures/appendix_B1_st_initial_sampling.pdf",
+        "Figures/appendix_B2_st_constraint_evolution.pdf",
+        "Figures/fig_bl_trajectories_selected.pdf",
+        "Figures/fig_ks_inclined_passage.pdf",
+        "Figures/fig_nrpic_cycle.pdf",
+        "Figures/jeans_ah_mass_spin.pdf",
+        "Figures/jeans_hplus_R40.pdf",
+        "Figures/jeans_particles_3d.pdf",
+        "Figures/migration_central_evolution.pdf",
+        "Figures/migration_lapse_redshift_shells.pdf",
+        "Figures/migration_mass_shells.pdf",
+        "Figures/migration_particles_3d_continuous.pdf",
+        "Figures/os_central_lapse.pdf",
+        "Figures/os_lapse_energy_profiles.pdf",
+        "Figures/os_particles_3d_amr.pdf",
+        "Figures/singularity_curvature_xz_t22p25.pdf",
+        "Figures/singularity_particles_3d_1x5.pdf",
+        "Figures/st_binding_energy.pdf",
+        "Figures/st_dynamics.pdf",
+        "Figures/st_particles_3d.pdf",
+        "main.tex",
+        "references.bib",
+        "references.local.bib"
+      ],
+      "metadata": {
+        "id": "2611.12831",
+        "title": "Numerical-Relativity Particle-in-Cell Simulations: Self-Gravitating Collisionless Matter in Dynamical Spacetimes",
+        "authors": [
+          "Wu, Jiaxi",
+          "Most, Elias R."
+        ],
+        "date": "2026/11/09",
+        "online_date": "2026/11/09",
+        "doi": "",
+        "journal_ref": "",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; Astrophysics of Galaxies (astro-ph.GA); High Energy Astrophysical Phenomena (astro-ph.HE); Plasma Physics (physics.plasm-ph)",
+        "abstract": "Gravitational collapse and instability, black-hole dynamics in systems with large scale separations, and questions surrounding extremal black hole formation require full nonlinear studies using accurate and adapted numerical tools. To this end, we present a new algorithm to study collisionless relativistic systems using a fully kinetic description of matter coupled to the evolving spacetime. In detail, we present a numerical-relativity particle-in-cell (NRPIC) framework for solving the Einstein--Vlasov system in three spatial dimensions. Implemented on top of the performance-portable \\texttt{AthenaK} code, the method couples particle dynamics to Z4c spacetime evolution in moving puncture gauge through conservative stress-energy deposition on adaptively refined meshes. Our implementation makes use of advances in the computational modeling of relativistic plasmas using modern PIC models, now made available to general-relativistic gravity via an equivalent electrodynamic formulation. We introduce a Boris-type particle pusher that exploits the electrodynamic (Lorentz force) form of the geodesic force. We validate the coupled evolution against spherical dust collapse, follow prolate collapse through collisionless caustics into black-hole formation, and investigate the stability and nonlinear migration of relativistic clusters. Highlighting its potential to study gravitational instability in NR, we simulate the collapse of two overdensities within a common collisionless envelope, following black-hole formation, binary inspiral and merger, and subsequent mass accretion onto the remnant."
+      }
+    },
+    "2105.14621": {
+      "id": "2105.14621",
+      "tag": "gavassino_thermo_stability_causality",
+      "format": "tar",
+      "bytes": 176477,
+      "file_count": 7,
+      "tex_files": [
+        "CausalityPaper.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib",
+        "CausalityPaper.bbl"
+      ],
+      "files": [
+        "Biblio.bib",
+        "Cauchy.pdf",
+        "CausalityPaper.bbl",
+        "CausalityPaper.tex",
+        "Geometric.PNG",
+        "Geometric2.PNG",
+        "Information.PNG"
+      ],
+      "metadata": {
+        "id": "2105.14621",
+        "title": "Thermodynamic stability implies causality",
+        "authors": [
+          "Gavassino, Lorenzo",
+          "Antonelli, Marco",
+          "Haskell, Brynmor"
+        ],
+        "date": "2021/05/30",
+        "online_date": "2021/12/16",
+        "doi": "10.1103/PhysRevLett.128.010606",
+        "journal_ref": "Physical Review Letters 128, 010606 (Published 6 January 2022)",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; High Energy Astrophysical Phenomena (astro-ph.HE); High Energy Physics - Phenomenology (hep-ph); Fluid Dynamics (physics.flu-dyn)",
+        "abstract": "The stability conditions of a relativistic hydrodynamic theory can be derived directly from the requirement that the entropy should be maximised in equilibrium. Here we use a simple geometrical argument to prove that, if the hydrodynamic theory is stable according to this entropic criterion, then localised perturbations to the equilibrium state cannot propagate outside their future light-cone. In other words, within relativistic hydrodynamics, acausal theories must be thermodynamically unstable, at least close to equilibrium. We show that the physical origin of this deep connection between stability and causality lies in the relationship between entropy and information. Our result may be interpreted as an ``equilibrium conservation theorem'', which generalizes the Hawking-Ellis vacuum conservation theorem to finite temperature and chemical potential."
+      }
+    },
+    "2111.05254": {
+      "id": "2111.05254",
+      "tag": "gavassino_dissipation_causality",
+      "format": "tar",
+      "bytes": 363803,
+      "file_count": 13,
+      "tex_files": [
+        "Superluminality.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib",
+        "Superluminality.bbl"
+      ],
+      "files": [
+        "AliceBob.PNG",
+        "AlicePlane-eps-converted-to.pdf",
+        "Biblio.bib",
+        "BobPlane-eps-converted-to.pdf",
+        "CCt.PNG",
+        "CausalIgnorace.PNG",
+        "Development.PNG",
+        "Glue.PNG",
+        "HeatUnstable-eps-converted-to.pdf",
+        "JDR.PNG",
+        "SonicCone.PNG",
+        "Superluminality.bbl",
+        "Superluminality.tex"
+      ],
+      "metadata": {
+        "id": "2111.05254",
+        "title": "Can we make sense of dissipation without causality?",
+        "authors": [
+          "Gavassino, Lorenzo"
+        ],
+        "date": "2021/11/09",
+        "online_date": "2022/10/03",
+        "doi": "10.1103/PhysRevX.12.041001",
+        "journal_ref": "Phys. Rev. X 12, 041001 Published 3 October 2022",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; High Energy Astrophysical Phenomena (astro-ph.HE); High Energy Physics - Phenomenology (hep-ph); High Energy Physics - Theory (hep-th)",
+        "abstract": "Relativity opens the door to a counter-intuitive fact: a state can be stable to perturbations in one frame of reference, and unstable in another one. For this reason, the job of testing the stability of states that are not Lorentz-invariant can be very cumbersome. We show that two observers can disagree on whether a state is stable or unstable only if the perturbations can exit the light-cone. Furthermore, we show that, if a perturbation exits the light-cone, and its intensity changes with time, due to dissipation, then there are always two observers that disagree on the stability of the state. Hence, ''stability'' is a Lorentz-invariant property of dissipative theories if and only if the principle of causality is respected. We present 14 applications to physical problems from all areas of relativistic physics, ranging from theory to simulation."
+      }
+    },
+    "2207.14778": {
+      "id": "2207.14778",
+      "tag": "gavassino_symhyp_quasihydro",
+      "format": "tar",
+      "bytes": 757290,
+      "file_count": 11,
+      "tex_files": [
+        "NonHydro.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib",
+        "NonHydro.bbl"
+      ],
+      "files": [
+        "Biblio.bib",
+        "Diagram.PNG",
+        "Information.PNG",
+        "Modes-converted-to.pdf",
+        "Modes.PNG",
+        "NonHydro.bbl",
+        "NonHydro.tex",
+        "Oscillation-eps-converted-to.pdf",
+        "Oscillation.eps",
+        "fig1.pdf",
+        "relaxation.pdf"
+      ],
+      "metadata": {
+        "id": "2207.14778",
+        "title": "Symmetric-hyperbolic quasi-hydrodynamics",
+        "authors": [
+          "Gavassino, Lorenzo",
+          "Antonelli, Marco",
+          "Haskell, Brynmor"
+        ],
+        "date": "2022/07/29",
+        "online_date": "2022/09/21",
+        "doi": "10.1103/PhysRevD.106.056010",
+        "journal_ref": "Phys. Rev. D 106, 056010 - Published 13 September 2022",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; High Energy Physics - Theory (hep-th); Fluid Dynamics (physics.flu-dyn)",
+        "abstract": "We set up a general framework for systematically building and classifying, in the linear regime, causal and stable dissipative hydrodynamic theories that, alongside with the usual hydrodynamic modes, also allow for an arbitrary number of non-hydrodynamic modes with complex dispersion relation (such theories are often referred to as \"quasi-hydrodynamic\"). To increase the number of non-hydrodynamic modes one needs to add more effective fields to the model. The system of equations governing this class of quasi-hydrodynamic theories is symmetric hyperbolic, thermodynamically consistent (i.e. the entropy is a Lyapunov function) and can be derived from an action principle. As a first application of the formalism, we prove that, in the linear regime, the Israel-Stewart theory in the Eckart frame and the Israel-Stewart theory in the Landau frame are exactly the same theory. In addition, with an Onsager-Casimir analysis, we show that in strongly coupled plasmas the non-equilibrium degrees of freedom typically appear in pairs, whose members acquire opposite phase under time reversal. We use this insight to modify Cattaneo's model for diffusion, in a way to make its initial transient consistent with the transient dynamics of holographic plasmas."
+      }
+    },
+    "2210.05067": {
+      "id": "2210.05067",
+      "tag": "gavassino_linear_symhyp",
+      "format": "tar",
+      "bytes": 396638,
+      "file_count": 5,
+      "tex_files": [
+        "Casimir.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib",
+        "Casimir.bbl"
+      ],
+      "files": [
+        "Biblio.bib",
+        "Casimir.bbl",
+        "Casimir.out",
+        "Casimir.synctex",
+        "Casimir.tex"
+      ],
+      "metadata": {
+        "id": "2210.05067",
+        "title": "Is Relativistic Hydrodynamics always Symmetric-Hyperbolic in the Linear Regime?",
+        "authors": [
+          "Gavassino, Lorenzo"
+        ],
+        "date": "2022/10/11",
+        "online_date": "2023/03/21",
+        "doi": "10.1103/PhysRevD.107.065013",
+        "journal_ref": "Phys. Rev. D 107, 065013 (2023)",
+        "subjects": "Nuclear Theory (nucl-th) ; General Relativity and Quantum Cosmology (gr-qc)",
+        "abstract": "Close to equilibrium, the kinetic coefficients of a thermodynamic system must satisfy a set of symmetry conditions, which follow from the Onsager-Casimir principle. Here, we show that, if a system of hydrodynamic equations is analysed from the perspective of the Onsager-Casimir principle, then it is possible to impose very strong symmetry conditions also on the principal part of such equations (the part with highest derivatives). In particular, we find that, in the absence of macroscopic magnetic fields and spins, relativistic hydrodynamics should always be symmetric-hyperbolic, when linearised about equilibrium. We use these results to prove that Carter's multifluid theory and the Israel-Stewart theory in the pressure frame are both symmetric-hyperbolic in the linear regime. Connections with the GENERIC formalism are also explored."
+      }
+    },
+    "2301.06651": {
+      "id": "2301.06651",
+      "tag": "gavassino_bounds_transport",
+      "format": "tar",
+      "bytes": 325967,
+      "file_count": 8,
+      "tex_files": [
+        "Bounds.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib",
+        "Bounds.bbl"
+      ],
+      "files": [
+        "Biblio.bib",
+        "Bounds.bbl",
+        "Bounds.out",
+        "Bounds.synctex",
+        "Bounds.tex",
+        "Dotted.PNG",
+        "PsiStar-eps-converted-to.pdf",
+        "minkowski.PNG"
+      ],
+      "metadata": {
+        "id": "2301.06651",
+        "title": "Bounds on transport from hydrodynamic stability",
+        "authors": [
+          "Gavassino, L."
+        ],
+        "date": "2023/01/17",
+        "online_date": "2023/01/28",
+        "doi": "10.1016/j.physletb.2023.137854",
+        "journal_ref": "Physics Letters B Volume 840, 10 May 2023, 137854 (2023)",
+        "subjects": "High Energy Physics - Theory (hep-th) ; General Relativity and Quantum Cosmology (gr-qc); Mathematical Physics (math-ph); Nuclear Theory (nucl-th)",
+        "abstract": "It was recently shown that the dispersion relations describing singularities of retarded two-point functions in causal quantum field theories always satisfy the fundamental inequality $\\mathfrak{Im} \\, \\omega \\leq |\\mathfrak{Im} \\, k|$, and that several rigorous bounds on transport coefficients follow directly from such inequality. Here, we prove that the same inequality, $\\mathfrak{Im} \\, \\omega \\leq |\\mathfrak{Im} \\, k|$, is a necessary condition for a fluid theory to be covariantly stable (i.e. stable in all frames of reference). Hence, the same bounds on transport that follow from causality in quantum field theory also emerge as stability conditions within relativistic hydrodynamics. This intimate connection between bounds from causality and bounds from stability stems from the fact that covariant stability is possible only in the presence of causality. As a quick application, we show that fluids with luminal speed of sound have vanishing viscosities."
+      }
+    },
+    "2307.05987": {
+      "id": "2307.05987",
+      "tag": "gavassino_dispersion_causality",
+      "format": "tar",
+      "bytes": 104726,
+      "file_count": 5,
+      "tex_files": [
+        "ArxivVersion.tex"
+      ],
+      "bib_files": [
+        "ArxivVersion.bbl",
+        "Biblio.bib"
+      ],
+      "files": [
+        "ArxivVersion.bbl",
+        "ArxivVersion.tex",
+        "Biblio.bib",
+        "Causality.PNG",
+        "Proof.PNG"
+      ],
+      "metadata": {
+        "id": "2307.05987",
+        "title": "Dispersion relations alone cannot guarantee causality",
+        "authors": [
+          "Gavassino, Lorenzo",
+          "Disconzi, Marcelo M.",
+          "Noronha, Jorge"
+        ],
+        "date": "2023/07/12",
+        "online_date": "2024/04/17",
+        "doi": "10.1103/PhysRevLett.132.162301",
+        "journal_ref": "Phys. Rev. Lett. 132, 162301 (April 2024)",
+        "subjects": "High Energy Physics - Theory (hep-th) ; General Relativity and Quantum Cosmology (gr-qc); Mathematical Physics (math-ph); Nuclear Theory (nucl-th)",
+        "abstract": "We show that linear superpositions of plane waves involving a single-valued, covariantly stable dispersion relation $\\omega(k)$ always propagate outside the lightcone, unless $\\omega(k) =a+b k$. This implies that there is no notion of causality for individual dispersion relations, since no mathematical condition on the function $\\omega(k)$ (such as the front velocity or the asymptotic group velocity conditions) can serve as a sufficient condition for subluminal propagation in dispersive media. Instead, causality can only emerge from a careful cancellation that occurs when one superimposes all the excitation branches of a physical model. This is shown to happen automatically in local theories of matter that are covariantly stable. Hence, we find that the need for nonhydrodynamic modes in relativistic fluid mechanics is analogous to the need for antiparticles in relativistic quantum mechanics."
+      }
+    },
+    "2309.00512": {
+      "id": "2309.00512",
+      "tag": "gavassino_hydro_fluctuations_info_current",
+      "format": "tar",
+      "bytes": 48856,
+      "file_count": 2,
+      "tex_files": [
+        "paper-action-v2.tex"
+      ],
+      "bib_files": [
+        "paper-action-v2.bbl"
+      ],
+      "files": [
+        "paper-action-v2.bbl",
+        "paper-action-v2.tex"
+      ],
+      "metadata": {
+        "id": "2309.00512",
+        "title": "Relativistic hydrodynamic fluctuations from an effective action: causality, stability, and the information current",
+        "authors": [
+          "Mullins, Nicki",
+          "Hippert, Mauricio",
+          "Gavassino, Lorenzo",
+          "Noronha, Jorge"
+        ],
+        "date": "2023/09/01",
+        "online_date": "2023/09/01",
+        "doi": "",
+        "journal_ref": "",
+        "subjects": "High Energy Physics - Theory (hep-th) ; High Energy Physics - Phenomenology (hep-ph); Nuclear Theory (nucl-th)",
+        "abstract": "Causality is necessary for retarded Green's functions to remain retarded in all inertial frames in relativity, which ensures that dissipation of fluctuations is a Lorentz invariant concept. For first-order BDNK theories with stochastic fluctuations, introduced via the Schwinger-Keldysh formalism, we show that imposing causality and stability leads to correlation functions of hydrodynamic fluctuations that only display the expected physical properties at small frequencies and wavenumber, i.e., within the expected regime of validity of the first-order approach. For second-order theories of Israel and Stewart type, constructed using the information current such that entropy production is always non-negative, a stochastic formulation is presented using the Martin-Siggia-Rose approach where imposing causality and stability leads to correlators with the desired properties. We also show how Green's functions can be determined from such an action. We identify a $\\mathbb{Z}_2$ symmetry, analogous to the Kubo-Martin-Schwinger symmetry, under which this Martin-Siggia-Rose action is invariant. This modified Kubo-Martin-Schwinger symmetry provides a new guide for the effective action formulation of hydrodynamic systems with dynamics not solely governed by conservation laws. Furthermore, this symmetry ensures that the principle of detailed balance is valid in a covariant manner. We employ the new symmetry to further clarify the connection between the Schwinger-Keldysh and Martin-Siggia-Rose approaches, establishing a precise link between these descriptions in second-order theories of relativistic hydrodynamics. Finally, the modified Kubo-Martin-Schwinger symmetry is used to determine the corresponding action describing diffusion in Israel-Stewart theories in a general hydrodynamic frame."
+      }
+    },
+    "2309.11703": {
+      "id": "2309.11703",
+      "tag": "gavassino_classical_dispersion",
+      "format": "tar",
+      "bytes": 37686,
+      "file_count": 4,
+      "tex_files": [
+        "cdr3.tex"
+      ],
+      "bib_files": [
+        "cdr3.bbl"
+      ],
+      "files": [
+        "JHEP.bst",
+        "cdr3.bbl",
+        "cdr3.tex",
+        "rnplots2.pdf"
+      ],
+      "metadata": {
+        "id": "2309.11703",
+        "title": "Causality and classical dispersion relations",
+        "authors": [
+          "Hoult, Raphael E.",
+          "Kovtun, Pavel"
+        ],
+        "date": "2023/09/21",
+        "online_date": "2024/02/28",
+        "doi": "10.1103/PhysRevD.109.046018",
+        "journal_ref": "Phys. Rev. D 109, 046018 (2024)",
+        "subjects": "High Energy Physics - Theory (hep-th) ; High Energy Physics - Phenomenology (hep-ph); Nuclear Theory (nucl-th)",
+        "abstract": "We explore the consequences of relativistic causality and covariant stability for short-wavelength dispersion relations in classical systems. For excitations described by a finite number of partial differential equations, as is the case in relativistic hydrodynamics, we give causality and covariant stability constraints on the excitation's frequency at large momenta."
+      }
+    },
+    "2401.13852": {
+      "id": "2401.13852",
+      "tag": "gavassino_first_order_info_current",
+      "format": "tar",
+      "bytes": 89432,
+      "file_count": 3,
+      "tex_files": [
+        "InfoCurrentBDNK.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib",
+        "InfoCurrentBDNK.bbl"
+      ],
+      "files": [
+        "Biblio.bib",
+        "InfoCurrentBDNK.bbl",
+        "InfoCurrentBDNK.tex"
+      ],
+      "metadata": {
+        "id": "2401.13852",
+        "title": "First-order relativistic hydrodynamics with an information current",
+        "authors": [
+          "Gavassino, Lorenzo",
+          "Abboud, Nick",
+          "Speranza, Enrico",
+          "Noronha, Jorge"
+        ],
+        "date": "2024/01/24",
+        "online_date": "2024/04/17",
+        "doi": "10.1103/PhysRevD.109.085013",
+        "journal_ref": "Phys. Rev. D 109, 085013 (April 2024)",
+        "subjects": "Nuclear Theory (nucl-th) ; General Relativity and Quantum Cosmology (gr-qc); High Energy Physics - Theory (hep-th)",
+        "abstract": "We show that it is possible to define a timelike future-directed information current within relativistic first-order hydrodynamics. This constitutes the first step toward a covariantly stable and causal formulation of first-order fluctuating hydrodynamics based on thermodynamic principles. We provide several explicit examples of first-order theories with an information current, covering many physical phenomena, ranging from electric conduction to viscosity and elasticity. We use these information currents to compute the corresponding equal-time correlation functions, and we find that the physically relevant (equal-time) correlators do not depend on the choice of the hydrodynamic frame as long as the frame leads to causal and stable dynamics. In the example of chiral hydrodynamics, we find that circularly polarized shear waves have different probabilities of being excited depending on their handedness, generating net helicity in chiral fluids."
+      }
+    },
+    "2404.12327": {
+      "id": "2404.12327",
+      "tag": "gavassino_gapless_kinetic",
+      "format": "tar",
+      "bytes": 118645,
+      "file_count": 4,
+      "tex_files": [
+        "ArxivFinal.tex"
+      ],
+      "bib_files": [
+        "ArxivFinal.bbl",
+        "Biblio.bib"
+      ],
+      "files": [
+        "ArxivFinal.bbl",
+        "ArxivFinal.tex",
+        "Biblio.bib",
+        "BracnhCut.png"
+      ],
+      "metadata": {
+        "id": "2404.12327",
+        "title": "Gapless non-hydrodynamic modes in relativistic kinetic theory",
+        "authors": [
+          "Gavassino, Lorenzo"
+        ],
+        "date": "2024/04/18",
+        "online_date": "2024/11/14",
+        "doi": "10.1103/PhysRevResearch.6.L042043",
+        "journal_ref": "Phys. Rev. Research 6, L042043 (2024)",
+        "subjects": "Nuclear Theory (nucl-th) ; High Energy Physics - Theory (hep-th); Mathematical Physics (math-ph)",
+        "abstract": "We provide rigorous criteria to determine whether the non-hydrodynamic sector of a relativistic kinetic theory is gapless. These general criteria apply to both Boltzmann's equation and approximate models thereof, provided that the latter are consistent with thermodynamic principles. As an application of these criteria, we prove that the non-hydrodynamic sector is gapless whenever the scattering cross-section decays to zero at large energies. Physically, this happens because, if particles with very high energy (compared to the temperature) are free streaming, we can use them to build hot non-hydrodynamic waves, which live longer than any hydrodynamic wave. Since many standard cross-sections in quantum field theory vanish at high energies, the existence of these non-thermal long-lived waves is a rather general feature of relativistic systems."
+      }
+    },
+    "2405.10878": {
+      "id": "2405.10878",
+      "tag": "gavassino_stochastic_kinetic",
+      "format": "tar",
+      "bytes": 950851,
+      "file_count": 21,
+      "tex_files": [
+        "main.tex",
+        "paper.tex",
+        "response.tex"
+      ],
+      "bib_files": [
+        "paper.bbl",
+        "references.bib"
+      ],
+      "files": [
+        "PrbabilityPlot.pdf",
+        "T01.pdf",
+        "T05.pdf",
+        "Timereversal.png",
+        "fluct-phi4-compar-RTA-phi-full.pdf",
+        "fluct-phi4-full-relat-dev-corr.pdf",
+        "fluct-phi4-nn1-EQ-00-n-with-4-v2.pdf",
+        "fluct-phi4-nn1-EQ-01-n-with-4-v2.pdf",
+        "fluct-phi4-nn1-EQ-02-n-with-4-v2.pdf",
+        "fluct-phi4-ntrun-125-nn-EQ-0-5-25-50-100-v3.pdf",
+        "fluct-phi4-ntrun-vector-125-nn-EQ-0-5-25-50-100-v.pdf",
+        "fluct-phi4-truns-nn1-EQ-0000-NO-NORM-v3.pdf",
+        "fluct-phi4-truns-nn1-EQ-0010-NO-NORM-v3.pdf",
+        "fluct-phi4-truns-nn1-EQ-0202-NO-NORM-v2.pdf",
+        "fluct-phi4-truns-nn1-EQ-0212-NO-NORM-v3.pdf",
+        "fluct-phi4-vs-IS-shear-diff.pdf",
+        "main.tex",
+        "paper.bbl",
+        "paper.tex",
+        "references.bib",
+        "response.tex"
+      ],
+      "metadata": {
+        "id": "2405.10878",
+        "title": "Modelling stochastic fluctuations in relativistic kinetic theory",
+        "authors": [
+          "Rocha, Gabriel Soares",
+          "Gavassino, Lorenzo",
+          "Mullins, Nicki"
+        ],
+        "date": "2024/05/17",
+        "online_date": "2024/07/22",
+        "doi": "10.1103/PhysRevD.110.016020",
+        "journal_ref": "",
+        "subjects": "Nuclear Theory (nucl-th)",
+        "abstract": "Using the information current, we develop a Lorentz-covariant framework for modeling equilibrium fluctuations in relativistic kinetic theory in the grand-canonical ensemble. The resulting stochastic theory is proven to be causal and covariantly stable, and its predictions do not depend on the choice of spacetime foliation used to define the grand-canonical probabilities. As expected, in a box containing $N{>}5$ particles, Boltzmann's molecular chaos postulate is broken with (almost exact) probability $N^{-1/2}$, leading to a breakdown of the Boltzmann equation in small systems. We also verify that, in ultrarelativistic gases, transient hydrodynamics already accounts for at least 80% of the equilibrium fluctuations of the stress-energy tensor at a given time. Finally, we compute the correlators at non-equal times for two selected collision kernels: That of a chemically active diluted solution, and that of ultrarelativistic scalar particles self-interacting via a quartic potential. For the former, we compute the density-density correlators analytically in real space, and dehydrodynamization of the stochastic theory is proven to occur whenever the mean free path diverges at high energy."
+      }
+    },
+    "2501.12543": {
+      "id": "2501.12543",
+      "tag": "gavassino_causal_bulk_viscosity",
+      "format": "tar",
+      "bytes": 237856,
+      "file_count": 11,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib",
+        "main.bbl"
+      ],
+      "files": [
+        "Allowed.pdf",
+        "Biblio.bib",
+        "BigRip.pdf",
+        "BjorkenGood.pdf",
+        "HeatingUp.pdf",
+        "PressureOscillation.pdf",
+        "Wona.pdf",
+        "deSitterGood.pdf",
+        "main.bbl",
+        "main.tex",
+        "xQx.pdf"
+      ],
+      "metadata": {
+        "id": "2501.12543",
+        "title": "Extending Israel-Stewart theory: Causal bulk viscosity at large gradients",
+        "authors": [
+          "Gavassino, Lorenzo"
+        ],
+        "date": "2025/01/21",
+        "online_date": "2025/04/09",
+        "doi": "10.1103/PhysRevD.111.083014",
+        "journal_ref": "Phys. Rev. D 111, 083014 (April, 2025)",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; High Energy Astrophysical Phenomena (astro-ph.HE); High Energy Physics - Phenomenology (hep-ph); Nuclear Theory (nucl-th)",
+        "abstract": "We present a class of relativistic fluid models for cold and dense matter with bulk viscosity, whose equilibrium equation of state is polytropic. These models reduce to Israel-Stewart theory for small values of the viscous stress $\\Pi$. However, when $\\Pi$ becomes comparable to the equilibrium pressure $P$, the evolution equations \"adjust\" to prevent the onset of far-from-equilibrium pathologies that would otherwise plague Israel-Stewart. Specifically, the equations of motion remain symmetric hyperbolic and causal at all times along any continuously differentiable flow, and across the whole thermodynamic state space. This means that, no matter how fast the fluid expands or contracts, the hydrodynamic equations are always well-behaved (away from singularities). The second law of thermodynamics is enforced exactly. Near equilibrium, these models can accommodate an arbitrarily complicated dependence of the bulk viscosity coefficient $\\zeta$ on both density and temperature."
+      }
+    },
+    "2601.19464": {
+      "id": "2601.19464",
+      "tag": "gavassino_diffusion_special_relativity",
+      "format": "tar",
+      "bytes": 78990,
+      "file_count": 4,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib",
+        "main.bbl"
+      ],
+      "files": [
+        "00README.json",
+        "Biblio.bib",
+        "main.bbl",
+        "main.tex"
+      ],
+      "metadata": {
+        "id": "2601.19464",
+        "title": "The diffusion equation is compatible with special relativity",
+        "authors": [
+          "Gavassino, Lorenzo"
+        ],
+        "date": "2026/01/27",
+        "online_date": "2026/07/08",
+        "doi": "10.1103/rkz9-xps2",
+        "journal_ref": "Phys. Rev. Lett. 137, 022302 (8 July, 2026)",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; High Energy Physics - Theory (hep-th); Mathematical Physics (math-ph); Nuclear Theory (nucl-th)",
+        "abstract": "Due to its parabolic character, the diffusion equation exhibits instantaneous spatial spreading, and becomes unstable when Lorentz-boosted. According to the conventional interpretation, these features reflect a fundamental incompatibility with special relativity. In this Letter, we show that this interpretation is incorrect by demonstrating that any smooth and sufficiently localized solution of the diffusion equation is the particle density of an exact solution of the relativistic Vlasov-Fokker-Planck equation. This establishes the existence of a causal, stable, and thermodynamically consistent relativistic kinetic theory whose hydrodynamic sector is governed exactly by diffusion at all wavelengths. We further demonstrate that the standard arguments for instability arise from considering solutions that admit no counterpart in kinetic theory, and that apparent violations of causality disappear once signals are defined in terms of the underlying microscopic data."
+      }
+    },
+    "2602.14541": {
+      "id": "2602.14541",
+      "tag": "gavassino_eft_initial_data_reduction",
+      "format": "tar",
+      "bytes": 202509,
+      "file_count": 7,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib",
+        "main.bbl"
+      ],
+      "files": [
+        "00README.json",
+        "Biblio.bib",
+        "Heat.pdf",
+        "Sound.pdf",
+        "Sound2.pdf",
+        "main.bbl",
+        "main.tex"
+      ],
+      "metadata": {
+        "id": "2602.14541",
+        "title": "The initial data of effective field theories of relativistic viscous fluids and gravity",
+        "authors": [
+          "Gavassino, Lorenzo",
+          "Kov\u00e1cs, \u00c1ron D.",
+          "Reall, Harvey S."
+        ],
+        "date": "2026/02/16",
+        "online_date": "2026/06/09",
+        "doi": "10.1103/ft2b-m8hv",
+        "journal_ref": "Phys. Rev. D 113, 124022 (9 June, 2026)",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; High Energy Physics - Theory (hep-th); Nuclear Theory (nucl-th)",
+        "abstract": "There has been recent progress in developing well-posed theories of relativistic viscous hydrodynamics and of gravitational effective field theories. These have in common the feature that they introduce unphysical degrees of freedom. We address the problem of how these should be treated. We propose a ''reduction of order'' approach which is applied not at the level of equations of motion but only to initial data. This specifies uniquely the data for the unphysical modes in terms of the data for the physical modes. We argue that the apparent breaking of Lorentz invariance associated with this approach is not a problem provided one restricts to Lorentz frames for which the assumptions of effective field theory are manifestly valid."
+      }
+    },
+    "2604.07031": {
+      "id": "2604.07031",
+      "tag": "gavassino_acausal_from_causal",
+      "format": "tar",
+      "bytes": 187175,
+      "file_count": 9,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "Biblio.bib"
+      ],
+      "files": [
+        "00README.json",
+        "Biblio.bib",
+        "Carving.pdf",
+        "PhiSuperluminal.pdf",
+        "PiRevealsIt.pdf",
+        "main.tex",
+        "psie0.pdf",
+        "psix0.pdf",
+        "rhot1.pdf"
+      ],
+      "metadata": {
+        "id": "2604.07031",
+        "title": "How acausal equations emerge from causal dynamics",
+        "authors": [
+          "Gavassino, Lorenzo"
+        ],
+        "date": "2026/04/08",
+        "online_date": "2026/11/11",
+        "doi": "10.1016/j.physletb.2026.141131",
+        "journal_ref": "Physics Letters B 883, 141131 (December 2026)",
+        "subjects": "Nuclear Theory (nucl-th) ; High Energy Physics - Theory (hep-th); Mathematical Physics (math-ph)",
+        "abstract": "We construct a causal and covariantly stable kinetic model whose spectrum at real wavenumbers $k$ reproduces any rest-frame stable dissipative dispersion relation $\\omega(k)$ via suitable initialization of the microscopic degrees of freedom. Macroscopic observables can therefore obey arbitrary linear evolution equations (including forms that would be acausal if taken as fundamental), while the underlying dynamics remains causal, and all apparent propagation is encoded in the initial data. This provides an explicit counterexample to the idea that microscopic causality alone constrains the analytic form of dispersion relations at real $k$. In particular, bounds on transport coefficients based solely on the analytic structure of $\\omega(k)$, such as the hydrohedron bounds, require additional assumptions about the region in the complex $k$-plane where $\\omega(k)$ corresponds to physical modes."
+      }
+    },
+    "2209.06597": {
+      "id": "2209.06597",
+      "tag": "velasco_romero_teyssier_part1",
+      "format": "tar",
+      "bytes": 1969214,
+      "file_count": 26,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "biblio.bib",
+        "main.bbl"
+      ],
+      "files": [
+        "LEGACY/legacy.txt",
+        "LEGACY/mn2e.bst",
+        "LEGACY/mn2e.cls",
+        "biblio.bib",
+        "figures/FV_equivalence.pdf",
+        "figures/blast-tolerance.pdf",
+        "figures/blast.pdf",
+        "figures/doublemach.pdf",
+        "figures/doublemach_tr.pdf",
+        "figures/element.pdf",
+        "figures/elements.pdf",
+        "figures/kh.pdf",
+        "figures/kh_mosaic.pdf",
+        "figures/linear_advection_l1.pdf",
+        "figures/pacman.pdf",
+        "figures/shu-osher-tolerance.pdf",
+        "figures/shu-osher.pdf",
+        "figures/sine.pdf",
+        "figures/sod.pdf",
+        "figures/soundwave_convergence.pdf",
+        "figures/square.pdf",
+        "figures/trouble.pdf",
+        "figures/windtunnel_tr.pdf",
+        "main.bbl",
+        "main.tex",
+        "readme.txt"
+      ],
+      "metadata": {
+        "id": "2209.06597",
+        "title": "Spectral Difference method with a posteriori limiting: Application to the Euler equations in one and two space dimensions",
+        "authors": [
+          "Velasco-Romero, David",
+          "Veiga, Maria Han",
+          "Teyssier, Romain"
+        ],
+        "date": "2022/09/14",
+        "online_date": "2023/01/18",
+        "doi": "10.1093/mnras/stad226",
+        "journal_ref": "",
+        "subjects": "Instrumentation and Methods for Astrophysics (astro-ph.IM) ; Fluid Dynamics (physics.flu-dyn)",
+        "abstract": "We present a new numerical scheme which combines the Spectral Difference (SD) method up to arbitrary high order with \\emph{a-posteriori} limiting using the classical MUSCL-Hancock scheme as fallback scheme. It delivers very accurate solutions in smooth regions of the flow, while capturing sharp discontinuities without spurious oscillations. We exploit the strict equivalence between the SD scheme and a Finite-Volume (FV) scheme based on the SD control volumes to enable a straightforward limiting strategy. At the end of each stage of our high-order time-integration ADER scheme, we check if the high-order solution is admissible under a number of numerical and physical criteria. If not, we replace the high-order fluxes of the troubled cells by fluxes from our robust second-order MUSCL fallback scheme. We apply our method to a suite of test problems for the 1D and 2D Euler equations. We demonstrate that this combination of SD and ADER provides a virtually arbitrary high order of accuracy, while at the same time preserving good sub-element shock capturing capabilities."
+      }
+    },
+    "2405.11063": {
+      "id": "2405.11063",
+      "tag": "velasco_romero_teyssier_part2",
+      "format": "tar",
+      "bytes": 2198006,
+      "file_count": 17,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "biblio.bib"
+      ],
+      "files": [
+        "00README.json",
+        "biblio.bib",
+        "images/HSE.pdf",
+        "images/HSE_WB.pdf",
+        "images/RT_pressure_moncen.pdf",
+        "images/RT_res_moncen.pdf",
+        "images/blending.pdf",
+        "images/bubbles_moncen_100.pdf",
+        "images/bubbles_moncen_1750.pdf",
+        "images/bubbles_performance.pdf",
+        "images/edelman.pdf",
+        "images/energy_BL_moncen.pdf",
+        "images/energy_performance.pdf",
+        "images/gresho_maps_v5.pdf",
+        "images/gresho_slices_v5.pdf",
+        "images/power_spectra_BL_moncen.pdf",
+        "main.tex"
+      ],
+      "metadata": {
+        "id": "2405.11063",
+        "title": "Spectral Difference method with a posteriori limiting: II- Application to low Mach number flows",
+        "authors": [
+          "Velasco-Romero, D. A.",
+          "Teyssier, R."
+        ],
+        "date": "2024/05/17",
+        "online_date": "2026/04/08",
+        "doi": "10.1093/mnras/staf133",
+        "journal_ref": "Monthly Notices of the Royal Astronomical Society, Volume 537, Issue 3, March 2025, Pages 2387, 2402",
+        "subjects": "Fluid Dynamics (physics.flu-dyn) ; Instrumentation and Methods for Astrophysics (astro-ph.IM); Solar and Stellar Astrophysics (astro-ph.SR); Numerical Analysis (math.NA)",
+        "abstract": "Stellar convection poses two main gargantuan challenges for astrophysical fluid solvers: low-Mach number flows and minuscule perturbations over steeply stratified hydrostatic equilibria. Most methods exhibit excessive numerical diffusion and are unable to capture the correct solution due to large truncation errors. In this paper, we analyze the performance of the Spectral Difference (SD) method under these extreme conditions using an arbitrarily high-order shock capturing scheme with a posteriori limiting. We include both a modification to the HLLC Riemann solver adapted to low Mach number flows (L-HLLC) and a well-balanced scheme to properly evolve perturbations over steep equilibrium solutions. We evaluate the performance of our method using a series of test tailored specifically for stellar convection. We observe that our high-order SD method is capable of dealing with very subsonic flows without necessarily using the modified Riemann solver. We find however that the well-balanced framework is unavoidable if one wants to capture accurately small amplitude convective and acoustic modes. Analyzing the temporal and spatial evolution of the turbulent kinetic energy, we show that our fourth-order SD scheme seems to emerge as an optimal variant to solve this difficult numerical problem."
+      }
+    },
+    "2604.07339": {
+      "id": "2604.07339",
+      "tag": "velasco_romero_teyssier_part3",
+      "format": "tar",
+      "bytes": 2151059,
+      "file_count": 16,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "biblio.bib"
+      ],
+      "files": [
+        "00README.json",
+        "biblio.bib",
+        "images/2DTGV.pdf",
+        "images/3DTGV.pdf",
+        "images/drho0_fv.pdf",
+        "images/drho0_fv_Re6.pdf",
+        "images/drho0_sd.pdf",
+        "images/drho0_sd_Re6.pdf",
+        "images/drho1_t4.pdf",
+        "images/drho1_t6.pdf",
+        "images/entropy.pdf",
+        "images/entropy_Re6.pdf",
+        "images/visit0010.png",
+        "images/visit0011.png",
+        "images/visit0012.png",
+        "main.tex"
+      ],
+      "metadata": {
+        "id": "2604.07339",
+        "title": "Spectral Difference Method with a Posteriori Limiting: III- Navier-Stokes Equations with Arbitrary High-Order Accuracy",
+        "authors": [
+          "Velasco-Romero, David A.",
+          "Teyssier, Romain"
+        ],
+        "date": "2026/04/08",
+        "online_date": "2026/04/08",
+        "doi": "",
+        "journal_ref": "",
+        "subjects": "Instrumentation and Methods for Astrophysics (astro-ph.IM) ; Numerical Analysis (math.NA)",
+        "abstract": "We incorporate an arbitrarily high-order method for the Laplacian operator into the Spectral Difference method (SD). The resulting method is capable of capturing shocks thanks to its a-posteriori limiting methodology, and therefore it is able to survive scenarios in which the dissipative scales (viscous and diffusive) are not properly described. Moreover, it is capable of capturing these scales at lower resolution compared to lower-order methods and therefore attains convergence at lower resolution. We show that the method at hand has exponential convergence when describing smooth solutions and is able to recover a high-order solution when solving the dissipative scales."
+      }
+    },
+    "2307.06629": {
+      "id": "2307.06629",
+      "tag": "dumbser_subcell_1",
+      "format": "tar",
+      "bytes": 11449798,
+      "file_count": 55,
+      "tex_files": [
+        "Z4_arxiv.tex"
+      ],
+      "bib_files": [
+        "Z4_arxiv.bbl",
+        "referencesZ4_B.bib"
+      ],
+      "files": [
+        "Z4_arxiv.bbl",
+        "Z4_arxiv.tex",
+        "figures/BH2D_a0_1dcut_K11-eps-converted-to.pdf",
+        "figures/BH2D_a0_1dcut_g11-eps-converted-to.pdf",
+        "figures/BH2D_a0_1dcut_lapse-eps-converted-to.pdf",
+        "figures/BH2D_a0_constraints.png",
+        "figures/BH3D_3Dview_K33_a00.png",
+        "figures/BH3D_3Dview_K33_a099.png",
+        "figures/BH3D_3Dview_alpha_a00.png",
+        "figures/BH3D_3Dview_alpha_a099.png",
+        "figures/BH3D_3Dview_beta2_a00.png",
+        "figures/BH3D_3Dview_beta2_a099.png",
+        "figures/BH3D_a00_1dcut_K33-eps-converted-to.pdf",
+        "figures/BH3D_a00_1dcut_g33-eps-converted-to.pdf",
+        "figures/BH3D_a00_1dcut_lapse-eps-converted-to.pdf",
+        "figures/BH3D_a00_constraints.png",
+        "figures/BH3D_a05_1dcut_K33-eps-converted-to.pdf",
+        "figures/BH3D_a05_1dcut_g33-eps-converted-to.pdf",
+        "figures/BH3D_a05_1dcut_lapse-eps-converted-to.pdf",
+        "figures/BH3D_a05_constraints.png",
+        "figures/BH3D_a099_1dcut_K33-eps-converted-to.pdf",
+        "figures/BH3D_a099_1dcut_g33-eps-converted-to.pdf",
+        "figures/BH3D_a099_1dcut_lapse-eps-converted-to.pdf",
+        "figures/BH3D_a099_constraints-eps-converted-to.pdf",
+        "figures/GaugeWaveP3-Constraints-eps-converted-to.pdf",
+        "figures/GaugeWaveP3-lapse-eps-converted-to.pdf",
+        "figures/LinearWaveP5-Constraints-eps-converted-to.pdf",
+        "figures/LinearWaveP5-eps-converted-to.pdf",
+        "figures/RobustStabilityP3P3-10x10-Constraints-eps-converted-to.pdf",
+        "figures/RobustStabilityP3P3-20x20-Constraints-eps-converted-to.pdf",
+        "figures/RobustStabilityP3P3-40x40-Constraints-eps-converted-to.pdf",
+        "figures/RobustStabilityP3P3-80x80-Constraints-eps-converted-to.pdf",
+        "figures/SphericalAccretion-1D-rho-eps-converted-to.pdf",
+        "figures/SphericalAccretion-1D-vr-eps-converted-to.pdf",
+        "figures/TOV3D_1dcut_K-eps-converted-to.pdf",
+        "figures/TOV3D_1dcut_g11-eps-converted-to.pdf",
+        "figures/TOV3D_1dcut_lapse-eps-converted-to.pdf",
+        "figures/TOV3D_1dcut_p-eps-converted-to.pdf",
+        "figures/TOV3D_1dcut_rho-eps-converted-to.pdf",
+        "figures/TOV3D_1dcut_u-eps-converted-to.pdf",
+        "figures/TOV3D_alphac_evolution-eps-converted-to.pdf",
+        "figures/TOV3D_rhoc_evolution-eps-converted-to.pdf",
+        "figures/TOVFull3D_Constraints_DG-eps-converted-to.pdf",
+        "figures/TOVFull3D_Constraints_FV-eps-converted-to.pdf",
+        "figures/TwoPunctures-t00.png",
+        "figures/TwoPunctures-t05.png",
+        "figures/TwoPunctures-t07.png",
+        "figures/TwoPunctures-t08.png",
+        "figures/TwoPunctures-t10.png",
+        "figures/TwoPunctures-t20.png",
+        "figures/TwoPunctures_constraints-eps-converted-to.pdf",
+        "figures/filter-eps-converted-to.pdf",
+        "filter-eps-converted-to.pdf",
+        "polynomial_filter-eps-converted-to.pdf",
+        "referencesZ4_B.bib"
+      ],
+      "metadata": {
+        "id": "2307.06629",
+        "title": "A well-balanced discontinuous Galerkin method for the first--order Z4 formulation of the Einstein--Euler system",
+        "authors": [
+          "Dumbser, Michael",
+          "Zanotti, Olindo",
+          "Gaburro, Elena",
+          "Peshkov, Ilya"
+        ],
+        "date": "2023/07/13",
+        "online_date": "2024/02/21",
+        "doi": "",
+        "journal_ref": "",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; Numerical Analysis (math.NA)",
+        "abstract": "In this paper we develop a new well-balanced discontinuous Galerkin (DG) finite element scheme with subcell finite volume (FV) limiter for the numerical solution of the Einstein--Euler equations of general relativity based on a first order hyperbolic reformulation of the Z4 formalism. The first order Z4 system, which is composed of 59 equations, is analyzed and proven to be strongly hyperbolic for a general metric. The well-balancing is achieved for arbitrary but a priori known equilibria by subtracting a discrete version of the equilibrium solution from the discretized time-dependent PDE system. Special care has also been taken in the design of the numerical viscosity so that the well-balancing property is achieved. As for the treatment of low density matter, e.g. when simulating massive compact objects like neutron stars surrounded by vacuum, we have introduced a new filter in the conversion from the conserved to the primitive variables, preventing superluminal velocities when the density drops below a certain threshold, and being potentially also very useful for the numerical investigation of highly rarefied relativistic astrophysical flows. Thanks to these improvements, all standard tests of numerical relativity are successfully reproduced, reaching three achievements: (i) we are able to obtain stable long term simulations of stationary black holes, including Kerr black holes with extreme spin, which after an initial perturbation return perfectly back to the equilibrium solution up to machine precision; (ii) a (standard) TOV star under perturbation is evolved in pure vacuum ($\\rho$=$p$=0) up to t=1000 with no need to introduce any artificial atmosphere around the star; and, (iii) we solve the head on collision of two punctures black holes, that was previously considered un--tractable within the Z4 formalism."
+      }
+    },
+    "2406.15798": {
+      "id": "2406.15798",
+      "tag": "dumbser_subcell_2",
+      "format": "tar",
+      "bytes": 7461256,
+      "file_count": 55,
+      "tex_files": [
+        "BSSNOK_DG.tex"
+      ],
+      "bib_files": [
+        "BSSNOK_DG.bbl"
+      ],
+      "files": [
+        "2R-Mignone-p-eps-converted-to.pdf",
+        "2R-Mignone-rho-eps-converted-to.pdf",
+        "2R-Mignone-v-eps-converted-to.pdf",
+        "2S-Zhang-p-eps-converted-to.pdf",
+        "2S-Zhang-rho-eps-converted-to.pdf",
+        "2S-Zhang-v-eps-converted-to.pdf",
+        "BSSNOK_DG.bbl",
+        "BSSNOK_DG.tex",
+        "GaugeWave_ADM.png",
+        "GaugeWave_lapse-eps-converted-to.pdf",
+        "HeadOn_ADM-eps-converted-to.pdf",
+        "HeadOn_t00.png",
+        "HeadOn_t10.png",
+        "HeadOn_t100.png",
+        "HeadOn_t15.png",
+        "HeadOn_t20.png",
+        "HeadOn_t25.png",
+        "LinearizedWave-eps-converted-to.pdf",
+        "LinearizedWave_ADM.png",
+        "OnePuncture-ADM-constraints-eps-converted-to.pdf",
+        "OnePuncture_compare_K-eps-converted-to.pdf",
+        "OnePuncture_compare_alpha-eps-converted-to.pdf",
+        "OnePuncture_compare_phi-eps-converted-to.pdf",
+        "OnePuncture_compare_shift1-eps-converted-to.pdf",
+        "OnePuncture_lapse3d.png",
+        "OnePuncture_mesh-eps-converted-to.pdf",
+        "OnePuncture_rel_error_K-eps-converted-to.pdf",
+        "OnePuncture_rel_error_alpha-eps-converted-to.pdf",
+        "OnePuncture_rel_error_psi-eps-converted-to.pdf",
+        "OnePuncture_rel_error_shift1-eps-converted-to.pdf",
+        "RS-Radice-p-eps-converted-to.pdf",
+        "RS-Radice-rho-eps-converted-to.pdf",
+        "RS-Radice-v-eps-converted-to.pdf",
+        "RobStab_P3_A1e-8_10x10.png",
+        "RobStab_P3_A1e-8_20x20.png",
+        "RobStab_P3_A1e-8_30x30.png",
+        "RobStab_P3_A1e-8_40x40.png",
+        "RotatingBinary-t0.png",
+        "RotatingBinary-t10.png",
+        "RotatingBinary-t100.png",
+        "RotatingBinary-t20.png",
+        "RotatingBinary-t30.png",
+        "RotatingBinary-t40.png",
+        "RotatingBinary_ADM-eps-converted-to.pdf",
+        "SphericalAccretion-1D-rho-eps-converted-to.pdf",
+        "SphericalAccretion-1D-vr-eps-converted-to.pdf",
+        "TOV_ADM-eps-converted-to.pdf",
+        "TOV_alpha-eps-converted-to.pdf",
+        "TOV_alpha_err-eps-converted-to.pdf",
+        "TOV_p-eps-converted-to.pdf",
+        "TOV_p_err-eps-converted-to.pdf",
+        "TOV_phi-eps-converted-to.pdf",
+        "TOV_phi_err-eps-converted-to.pdf",
+        "TOV_rho-eps-converted-to.pdf",
+        "TOV_rho_err-eps-converted-to.pdf"
+      ],
+      "metadata": {
+        "id": "2406.15798",
+        "title": "High-order discontinuous Galerkin schemes with subcell finite volume limiter and adaptive mesh refinement for a monolithic first-order BSSNOK formulation of the Einstein-Euler equations",
+        "authors": [
+          "Dumbser, Michael",
+          "Zanotti, Olindo",
+          "Peshkov, Ilya"
+        ],
+        "date": "2024/06/22",
+        "online_date": "2024/10/12",
+        "doi": "10.1103/PhysRevD.110.084015",
+        "journal_ref": "Physical Review D, Volume 110, 084015 (2024)",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; High Energy Astrophysical Phenomena (astro-ph.HE); Numerical Analysis (math.NA)",
+        "abstract": "We propose a high order discontinuous Galerkin (DG) scheme with subcell finite volume (FV) limiter to solve a monolithic first--order hyperbolic BSSNOK formulation of the coupled Einstein--Euler equations. The numerical scheme runs with adaptive mesh refinement (AMR) in three space dimensions, is endowed with time-accurate local time stepping (LTS) and is able to deal with both conservative and non-conservative hyperbolic systems. The system of governing partial differential equations was shown to be strongly hyperbolic and is solved in a monolithic fashion with one numerical framework that can be simultaneously applied to both the conservative matter subsystem as well as the non-conservative subsystem for the spacetime. Since high order unlimited DG schemes are well-known to produce spurious oscillations in the presence of discontinuities and singularities, our subcell finite volume limiter is crucial for the robust discretization of shock waves arising in the matter as well as for the stable treatment of puncture black holes. We test the new method on a set of classical test problems of numerical general relativity, showing good agreement with available exact or numerical reference solutions. In particular, we perform the first long term evolution of the inspiralling merger of two puncture black holes with a high order ADER-DG scheme."
+      }
+    },
+    "2402.10190": {
+      "id": "2402.10190",
+      "tag": "kehle_unger_extremal",
+      "format": "tar",
+      "bytes": 196254,
+      "file_count": 34,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "main.bbl"
+      ],
+      "files": [
+        "figures/ECC-dust.pdf",
+        "figures/ECC-dust.pdf_tex",
+        "figures/Ori-2.pdf",
+        "figures/Ori-2.pdf_tex",
+        "figures/R-aux.pdf",
+        "figures/R-aux.pdf_tex",
+        "figures/R-far.pdf",
+        "figures/R-far.pdf_tex",
+        "figures/R-main.pdf",
+        "figures/R-main.pdf_tex",
+        "figures/SERN-bounce-3-massive.pdf",
+        "figures/SERN-bounce-3-massive.pdf_tex",
+        "figures/SERN-bounce-3-massless.pdf",
+        "figures/SERN-bounce-3-massless.pdf_tex",
+        "figures/development-1.pdf",
+        "figures/development-1.pdf_tex",
+        "figures/outgoing-dust.pdf",
+        "figures/outgoing-dust.pdf_tex",
+        "figures/stability-1.pdf",
+        "figures/stability-1.pdf_tex",
+        "figures/third-law-Vlasov-intro.pdf",
+        "figures/third-law-Vlasov-intro.pdf_tex",
+        "figures/third-law-dust.pdf",
+        "figures/third-law-dust.pdf_tex",
+        "figures/third-law-vlasov-2.pdf",
+        "figures/third-law-vlasov-2.pdf_tex",
+        "figures/third-law-vlasov.pdf",
+        "figures/third-law-vlasov.pdf_tex",
+        "figures/time-symmetry-2.pdf",
+        "figures/time-symmetry-2.pdf_tex",
+        "figures/zoomed-1.pdf",
+        "figures/zoomed-1.pdf_tex",
+        "main.bbl",
+        "main.tex"
+      ],
+      "metadata": {
+        "id": "2402.10190",
+        "title": "Extremal black hole formation as a critical phenomenon",
+        "authors": [
+          "Kehle, Christoph",
+          "Unger, Ryan"
+        ],
+        "date": "2024/02/15",
+        "online_date": "2024/02/15",
+        "doi": "",
+        "journal_ref": "",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc) ; Mathematical Physics (math-ph); Analysis of PDEs (math.AP); Differential Geometry (math.DG)",
+        "abstract": "In this paper, we prove that extremal black holes arise on the threshold of gravitational collapse. More precisely, we construct smooth one-parameter families of smooth, spherically symmetric solutions to the Einstein-Maxwell-Vlasov system which interpolate between dispersion and collapse and for which the critical solution is an extremal black hole. Physically, these solutions can be understood as beams of gravitationally self-interacting collisionless charged particles fired into Minkowski space from past infinity. Depending on the precise value of the parameter, we show that the Vlasov matter either disperses due to the combined effects of angular momentum and electromagnetic repulsion, or undergoes gravitational collapse. At the critical value of the parameter, an extremal Reissner-Nordstr\u00f6m black hole is formed. No naked singularities occur as the extremal threshold is crossed. We call this critical phenomenon extremal critical collapse and the present work constitutes the first rigorous result on the black hole formation threshold in general relativity."
+      }
+    },
+    "2511.20567": {
+      "id": "2511.20567",
+      "tag": "east_extremal",
+      "format": "tar",
+      "bytes": 1780367,
+      "file_count": 15,
+      "tex_files": [
+        "main.tex"
+      ],
+      "bib_files": [
+        "main.bbl"
+      ],
+      "files": [
+        "00README.json",
+        "a_t.pdf",
+        "main.bbl",
+        "main.tex",
+        "phase_diagram.pdf",
+        "rho_q_incoming_conv.pdf",
+        "rho_q_static.pdf",
+        "rout.pdf",
+        "rout_conv_dr.pdf",
+        "rout_t.pdf",
+        "rout_t_conv.pdf",
+        "static_t_conv.pdf",
+        "t_bh_disperse.pdf",
+        "t_disperse.pdf",
+        "t_instability.pdf"
+      ],
+      "metadata": {
+        "id": "2511.20567",
+        "title": "Gravitational collapse in the vicinity of the extremal black hole critical point",
+        "authors": [
+          "East, William E."
+        ],
+        "date": "2025/11/25",
+        "online_date": "2026/04/13",
+        "doi": "10.1103/2myd-cfwh",
+        "journal_ref": "Phys. Rev. Lett. 136, 151401 (2026)",
+        "subjects": "General Relativity and Quantum Cosmology (gr-qc)",
+        "abstract": "We study the threshold of gravitational collapse in spherically symmetric spacetimes governed by the Einstein-Maxwell-Vlasov equations. We numerically construct solutions describing a collapsing distribution of charged matter that either forms a charged black hole or eventually disperses. We first consider a region of parameter space where the solutions at the threshold of black hole formation are stationary, horizonless shells. These solutions terminate at a critical point, with their charge-to-mass ratio approaching unity from below, and the instability timescale diverging. Beyond the critical point, we find a new region of parameter space where the threshold solution is an extremal black hole. We measure the scaling of the dynamical time period of the near threshold solutions and discuss how they are connected in the two regimes. If a similar picture to the one found here holds for known families of stationary solutions of rotating matter that approach the exterior of an extremal Kerr spacetime, they could provide a route to forming an extremal spinning black hole."
+      }
+    }
+  },
+  "errors": {}
+}

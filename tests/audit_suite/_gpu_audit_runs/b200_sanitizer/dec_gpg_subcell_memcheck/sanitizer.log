@@ -1,0 +1,32 @@
+========= COMPUTE-SANITIZER
+
+Root grid = 2 x 2 x 2 MeshBlocks
+Total number of MeshBlocks = 8
+Number of logical  levels of refinement = 1 (2 levels total)
+Number of physical levels of refinement = 0 (1 levels total)
+Number of parallel ranks = 1
+Z4c gauge: extremal-safe GPG horizon-penetrating gauge (alpha_floor = 0.35, eta_alpha = 1.5, eta_beta = 1.5)
+Z4c subcell MOOD/FOFC fallback enabled (chi_min=1e-05, alpha_min=1e-06, eta=0.35, halo=2, sed=1)
+AssembleZ4cTasks
+EMV_EXTREMAL radial solver: M0=1 Q_tot=0.999 M_ADM=1.00928 Q/M_ADM=0.989813 psi(0)=1.31877 max_res=9.132710e-10
+EMV_EXTREMAL initialized mode=single_cloud np_rank0=280 lapse_init=gpg
+
+Setup complete, executing task list(s)...
+
+elapsed=2.691189e+00 cycle=0 time=0.000000e+00 dt=2.500000e-01
+elapsed=3.942600e+00 cycle=1 time=2.500000e-01 dt=2.500000e-01
+elapsed=5.360978e+00 cycle=2 time=5.000000e-01 dt=2.438011e-01
+EMV_EXTREMAL finalized at time=7.438011e-01 cycle=3
+elapsed=8.311117e+00 cycle=3 time=7.438011e-01 dt=2.357069e-01
+
+Terminating on cycle limit
+time=7.438011e-01 cycle=3
+tlim=1.000000e+01 nlim=3
+
+MeshBlock-cycles = 24
+cpu time used  = 5.621274e+00
+zone-cycles/cpu_second = 1.748785e+04
+particle-updates/cpu_second = 1.494323e+02
+========= ERROR SUMMARY: 0 errors
+
+--- STDERR ---

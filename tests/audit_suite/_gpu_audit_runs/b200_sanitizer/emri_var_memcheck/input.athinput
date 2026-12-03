@@ -1,0 +1,100 @@
+# EMRI Back-Reaction Benchmark: Brill-Lindquist BH (M=1) + Compact Secondary (q = 1e-2 / 1e-3)
+# Uses Variational Adjoint B-Spline ITD (R = P^T) + 3-level quadratic Picard-GLRK +
+# C^4 Detweiler-Whiting / split-metric puncture subtraction hook + Z4c regular-field-only KO.
+# CLI ablation:
+#   problem/q_mass = 1.0e-2 | 1.0e-3
+#   particles/emri_puncture = true | false
+#   particles/variational_itd = true | false
+
+<comment>
+problem   = Covariant Variational EMRI back-reaction (C^4 puncture + ITD + Picard-GLRK)
+
+<job>
+basename  = emri_var
+
+<mesh>
+nghost    = 4
+nx1       = 64
+x1min     = -64.0
+x1max     = 64.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 64
+x2min     = -64.0
+x2max     = 64.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 64
+x3min     = -64.0
+x3max     = 64.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 300.0
+ndiag      = 25
+
+<z4c>
+lapse_oplog          = 2.0
+lapse_harmonicf      = 1.0
+lapse_harmonic       = 0.0
+lapse_advect         = 1.0
+shift_Gamma          = 0.75
+shift_eta            = 2.0
+shift_advect         = 1.0
+diss                 = 0.2
+chi_div_floor        = 1.0e-5
+damp_kappa1          = 0.02
+damp_kappa2          = 0.0
+subcell_limit        = true
+punc_ko_regular_only = true
+
+<particles>
+particle_type           = nrpic
+pusher                  = midpoint
+metric                  = mesh
+variational_itd         = true
+picard_glrk             = true
+interp                  = bspline_itd_pcs
+deposit                 = true
+deposit_shape           = pcs
+nfilter                 = 0
+source_density          = true
+source_stage_lagrangian = true
+emri_puncture           = true
+emri_r_in               = 0.75
+emri_r_out              = 2.25
+emri_r_soft             = 0.05
+emri_effective_source   = true
+emri_punc_tag           = 0
+tolerance               = 1.0e-12
+max_iterations          = 80
+alpha_exc               = 0.02
+hist_dcycle             = 5
+traj_dcycle             = 5
+traj_ntrack             = 1
+
+<problem>
+pgen_name       = emri_variational
+benchmark       = emri_variational
+M_bh            = 1.0
+q_mass          = 1.0e-2
+r_orbit         = 8.0
+ecc             = 0.0
+punc_soft       = 0.25
+n_tracers       = 0
+ic_seed         = 20261202
+keep_init_lapse = true
+
+<output1>
+file_type = hst
+dcycle    = 5

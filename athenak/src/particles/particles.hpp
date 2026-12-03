@@ -75,6 +75,16 @@ struct NrpicOptions {
                                     // gathers dP_j/dt via exact 6th-order FD over the same cloud
   Real variational_sigma = 0.0;     // Gaussian cloud width sigma (M); <= 0 auto from dx & nfilter
   int  variational_nrad  = 10;      // half-width of cubic cloud stencil in cells (max 16)
+  bool variational_itd = false;     // GPU-parallel variational adjoint B-spline ITD (R = P^T)
+                                    // unsharpened positive B-spline gather/scatter with analytic dW
+  bool picard_glrk = false;         // 3-level quadratic time interpolation + Picard-GLRK coupling
+  int  picard_sweeps = 3;           // number of stage-consistent Picard sweeps (1..8)
+  bool emri_puncture = false;       // C^4 Detweiler-Whiting / split-metric puncture subtraction hook
+  Real emri_r_in = 1.0;             // inner C^4 puncture window radius (proper distance)
+  Real emri_r_out = 3.0;            // outer C^4 puncture window radius (proper distance)
+  Real emri_r_soft = 0.05;          // regularization softening scale inside puncture core
+  bool emri_effective_source = false; // deposit C^4 proper-metric Wendland effective source
+  int  emri_punc_tag = 0;           // particle tag of EMRI secondary body (or -1 for all massive)
   bool filter_metric_conservative = false;  // self-adjoint metric-weighted flux-conservative filter
   bool filter_mcons_unsplit = false;       // 7-pt unsplit self-adjoint mcons + active-block skip
   Real filter_mcons_kappa = -1.0;          // unsplit mcons coeff (<0 -> 1/12 unconditional positive)
@@ -201,6 +211,12 @@ struct NrpicCollideOptions {
                              // with the metric of the cell centre, 1 with the metric at
                              // each particle (canonical energy alpha W - beta^i u_i)
   bool ext = false;          // coll_energy is present: history columns 32 to 35
+  int coll_mode = 0;         // <particles> coll_mode: 0=binary MC, 1=ap_aw (GPU AP Max-Entropy
+                             // Juttner Anderson-Witting/BGK), 2=hybrid_sidm (MC thin + AP thick)
+  Real aw_c_factor = 2.0/3.0;// Chapman-Enskog transport calibration c_AW (default 2/3)
+  int hybrid_nsub_thresh = 4;// nsub threshold to switch from binary MC to AP-AW in hybrid_sidm
+  bool ap_conserve_number = true; // conserve particle number + 4-momentum in AP Max-Entropy AW
+  bool ap_h_theorem_check = true; // evaluate exact discrete H-theorem & entropy production
 };
 
 //----------------------------------------------------------------------------------------
@@ -323,9 +339,12 @@ struct NrpicExternalOptions {
 
 namespace nrpic {
 enum class EmvPusher  : int { midpoint = 0, gl4 = 1 };
-enum class EmvInterp  : int { linear = 0, hermite = 1, bspline = 2, quintic = 3 };
+enum class EmvInterp  : int {
+  linear = 0, hermite = 1, bspline = 2, quintic = 3,
+  bspline_itd_tsc = 4, bspline_itd_pcs = 5
+};
 enum class EmvDeposit : int { esirkepov = 0, bspline = 1 };
-enum class EmvMpMode  : int { equilibrium = 0, spherical = 1 };
+enum class EmvMpMode  : int { equilibrium = 0, spherical = 1, tetrad_mp = 2, gpg_extremal = 3 };
 } // namespace nrpic
 
 //----------------------------------------------------------------------------------------
@@ -337,6 +356,8 @@ struct NrpicEmvOptions {
   bool on = false;                   // master EMV switch (false for pure neutral NRPIC)
   bool deposit_current = false;      // deposit (rho_Q, calJ^i) into pmaxwell->u_j
   bool stage_deposit = false;        // deposit stage-accurate current in before_stagen
+  bool stage_esirkepov = true;       // use exact telescoping stage-ray Esirkepov (never CIC overwrite)
+  bool tetrad_momentum = false;      // evolve in comoving/Eulerian orthonormal tetrad momentum
   bool well_balanced_mp = false;     // Well-Balanced Majumdar-Papapetrou extremal split
   nrpic::EmvPusher  pusher  = nrpic::EmvPusher::gl4;
   nrpic::EmvInterp  interp  = nrpic::EmvInterp::quintic;
@@ -440,6 +461,8 @@ class Particles {
   DvceArray5D<Real> met0;          // alpha, beta^i, gamma_ij at t^n
   DvceArray5D<Real> met1;          // alpha, beta^i, gamma_ij at t^{n+1}
   DvceArray5D<Real> met_prev, met_prevs; // optional t^{n-1} metric for quadratic time interp
+  bool met_prev_valid = false;     // true when met_prev holds valid t^{n-1} slice on current mesh
+  Real met_dt_prev = 0.0;          // previous step size dt^{n-1} for quadratic time coupling
   DvceArray5D<Real> tm_work;       // work array for the source filter
   DvceArray4D<Real> sg_work;       // sqrt(det(gamma_ij)) cache for metric-conservative filter
   // block-boundary-only face fluxes for metric-conservative AMR refluxing (2 faces/dir)
@@ -550,12 +573,17 @@ class Particles {
   void NrpicKickInit(ParameterInput *pin);
   void NrpicTestKick();
 
-  // Monte Carlo collisions (nrpic_collide.cpp)
+  // Monte Carlo & AP Max-Entropy Boltzmann/SIDM collisions (nrpic_collide.cpp)
   NrpicCollideOptions coll;
   DvceArray1D<int> coll_cell, coll_list, coll_count, coll_begin;   // cell lists
   DvceArray1D<std::uint64_t> coll_key;                             // pairing words
   DvceArray1D<Real> coll_face;                                     // face positions
   DvceArray2D<Real> coll_pmet;     // metric at the particles (coll_energy = particle)
+  DvceArray2D<Real> coll_qbuf;     // per-particle tetrad momentum scratch for AP Max-Entropy AW
+  Real coll_last_dS = 0.0;         // total collisional entropy production dS >= 0 (H-theorem)
+  Real coll_min_cell_dS = 0.0;     // minimum per-cell entropy change dS_c
+  Real coll_max_rel_dE = 0.0;      // max relative cell energy conservation residual (target <1e-15)
+  Real coll_max_rel_dP = 0.0;      // max relative cell momentum conservation residual (target <1e-15)
   void NrpicCollideInit(ParameterInput *pin);
   TaskStatus NrpicCollide(Driver *pdriver, int stage);
 
@@ -705,6 +733,11 @@ class Particles {
   bool emv_initialized = false;
   bool emv_mp_eq_valid = false;
   bool emv_esirkepov_ready = false;
+  bool emv_stage_pushed = false;
+  bool emv_em_prev_valid = false;
+  bool emv_refresh_init_gauss = false;
+  int  emv_stage_maxit = 0;
+  int  emv_stage_unconv = 0;
   Real emv_sum_q = 0.0;
   Real emv_last_cont_err = 0.0;
   Real emv_max_cont_err = 0.0;
@@ -712,8 +745,11 @@ class Particles {
   Real emv_max_gauss_err = 0.0;
   long emv_nfrozen = 0;
   std::unique_ptr<DvceFaceFld4D<Real>> emv_jface;
+  std::unique_ptr<DvceFaceFld4D<Real>> emv_jface_accum;
+  std::unique_ptr<DvceFaceFld4D<Real>> emv_jface_stage;
   DvceArray4D<Real> emv_rho0, emv_rho1;
-  DvceArray5D<Real> emv_jwork, emv_em0s, emv_em1s, emv_em_work, emv_met_eq, emv_em_eq;
+  DvceArray5D<Real> emv_jwork, emv_em0s, emv_em1s, emv_em_prev, emv_em_prevs;
+  DvceArray5D<Real> emv_em_work, emv_met_eq, emv_em_eq;
   DvceArray2D<Real> emv_seg_x0, emv_seg_x1;
   DvceArray1D<Real> emv_seg_q;
   DvceArray1D<int>  emv_seg_gid;
@@ -723,8 +759,18 @@ class Particles {
                             DvceArray5D<Real> &dst);
   void NrpicEmvSaveFields();
   void NrpicEmvInitialize();
-  void NrpicEmvPush(Real dt, bool update_state_diag, bool stage_predict);
+  void NrpicEmvMarkDecStartupRefresh();
+  void NrpicEmvRefreshDecStartup();
+  void NrpicEmvPush(Real dt, bool update_state_diag, bool stage_predict,
+                    bool force_record_esirkepov = false);
   void NrpicEmvComputeEsirkepov(Real dt);
+  void NrpicEmvComputeEsirkepovInto(Real dt, DvceFaceFld4D<Real> &jface_out,
+                                    DvceArray4D<Real> &rho0_out,
+                                    DvceArray4D<Real> &rho1_out,
+                                    bool update_cont_diag);
+  void NrpicEmvMpiExchangeEsirkepov(Real dt, DvceFaceFld4D<Real> &jface_out,
+                                    DvceArray4D<Real> &rho0_out,
+                                    DvceArray4D<Real> &rho1_out);
   void NrpicEmvDepositInstantaneous(DvceArray5D<Real> &uj, bool force_cic);
   void NrpicEmvFilterCurrent(DvceArray5D<Real> &uj);
   void NrpicEmvFinalizeCurrent();
@@ -733,6 +779,7 @@ class Particles {
   void NrpicEmvWriteHistory(Real time, int ncycle, bool header);
   void NrpicEmvWriteRestart(const std::string &fname);
   void NrpicEmvReadRestart(const std::string &fname);
+  void NrpicEmriUpdatePunctureHook();
 
   // ---- more than one MPI rank (particles/nrpic_mpi.cpp, interfaces/mpi.md) ----
   bool nr_multirank = false;        // the run has more than one rank

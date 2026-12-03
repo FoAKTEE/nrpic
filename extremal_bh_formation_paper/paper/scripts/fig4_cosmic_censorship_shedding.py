@@ -1,110 +1,78 @@
 #!/usr/bin/env python3
-"""Figure 4: Weak cosmic censorship by kinetic charge shedding for globally overcharged |Q|/M_ADM > 1 clouds (B2)."""
+"""Figure 4: Weak cosmic censorship by kinetic charge shedding for globally overcharged clouds under DEC + GPG."""
 from pathlib import Path
 import json
 import sys
 import numpy as np
-import matplotlib as mpl
 import matplotlib.pyplot as plt
-from matplotlib.colors import LogNorm
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, "/home/schmidt/ssci-haiyangw/nrpic/athenak/vis/python")
-import bin_convert
-from plot_style import GUIDE, PAL, clean_log_axis, inch_axes, slice_ticks, truncate_cmap, use_style, save_pub_figure
+from plot_style import GUIDE, PAL, inch_axes, slice_ticks, truncate_cmap, use_style, save_pub_figure
 
 
-RUN_BASE = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/runs/extremal_bh_prod")
-DATA_JSON = Path(__file__).resolve().parent.parent / "data" / "campaign_summary.json"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DEC_JSON = DATA_DIR / "dec_gpg_summary.json"
+SLICES_NPZ = DATA_DIR / "b2_slices.npz"
 
 
-def read_table(path, ncols):
-    rows = []
-    with open(path, "r") as fp:
-        for ln in fp:
-            s = ln.strip()
-            if not s or s.startswith("#"):
-                continue
-            toks = s.split()
-            if len(toks) >= ncols:
-                rows.append([float(toks[i]) for i in range(ncols)])
-    return np.asarray(rows, dtype=np.float64)
-
-
-def rasterize_equatorial_slice(bin_path, var_name="tmunu_E", half_width=8.0, npix=420):
-    """Rasterize an AthenaK x3=0 AMR binary slice onto a uniform equatorial grid."""
-    fd = bin_convert.read_binary(str(bin_path))
-    coords = np.linspace(-half_width, half_width, npix)
-    canvas = np.full((npix, npix), 1.0e-8, dtype=np.float64)
-
-    geoms = fd["mb_geometry"]
-    arrs = fd["mb_data"][var_name]
-    # Sort coarsest first so finer AMR MeshBlocks overwrite coarser regions cleanly
-    order = np.argsort([-(g[1] - g[0]) for g in geoms])
-    for b in order:
-        xmin, xmax, ymin, ymax = geoms[b][0], geoms[b][1], geoms[b][2], geoms[b][3]
-        blk = arrs[b][0]
-        ny_b, nx_b = blk.shape
-        dx1 = (xmax - xmin) / nx_b
-        dx2 = (ymax - ymin) / ny_b
-        x1i = xmin + 0.5 * dx1
-        x2i = ymin + 0.5 * dx2
-        if xmax < -half_width or xmin > half_width or ymax < -half_width or ymin > half_width:
-            continue
-        ix = np.where((coords >= xmin) & (coords <= xmax))[0]
-        iy = np.where((coords >= ymin) & (coords <= ymax))[0]
-        if len(ix) == 0 or len(iy) == 0:
-            continue
-        ii = np.clip(np.round((coords[ix] - x1i) / dx1).astype(int), 0, nx_b - 1)
-        jj = np.clip(np.round((coords[iy] - x2i) / dx2).astype(int), 0, ny_b - 1)
-        canvas[np.ix_(iy, ix)] = blk[np.ix_(jj, ii)]
-    return float(fd["time"]), canvas
-
-
-def nearest_ah_radius(hem, t_target):
-    if len(hem) == 0:
+def nearest_ah_radius(hem_dict, t_target):
+    if not hem_dict or not hem_dict.get("time"):
         return None
-    idx = np.argmin(np.abs(hem[:, 1] - t_target))
-    if abs(hem[idx, 1] - t_target) < 1.0:
-        return float(hem[idx, 15])
+    t_arr = np.asarray(hem_dict["time"], dtype=float)
+    r_arr = np.asarray(hem_dict["meanradius"], dtype=float)
+    idx = int(np.argmin(np.abs(t_arr - t_target)))
+    if abs(t_arr[idx] - t_target) < 1.2:
+        return float(r_arr[idx])
     return None
 
 
 def main():
-    summary = json.loads(DATA_JSON.read_text())["runs"]
+    dec = json.loads(DEC_JSON.read_text())
+    runs = {r["name"]: r for r in dec["runs"]}
+    dec_ts = dec["time_series"]
+    dec_hem = dec["horizon_ts"]
+    sl = np.load(SLICES_NPZ)
+
     use_style()
+    fig = plt.figure(figsize=(8.0, 5.55))
 
-    fig = plt.figure(figsize=(8.0, 5.45))
+    # Top row: 4 touching equatorial cell-by-cell pcolormesh slices of enclosed radial electric flux r^2 |E|
+    # for the staggered DEC + GPG shedding run B2_dec_q115_shed (Q_tot/M_ADM = 1.178)
+    coords = sl["coords"]
+    half_w = float(sl["half_width"])
+    dec_times = sl["dec_times"]
+    dec_r2e = sl["dec_r2E"]
 
-    # Top row: 4 touching equatorial slice panels of tmunu_E for B2_q110_shed (Q/M_ADM = 1.118)
-    snaps = ["00000", "00001", "00002", "00004"]
     panel = 1.54
     gap = 0.06
     left_s = 0.58
-    y_slice = 3.52
-    half_w = 8.0
+    y_slice = 3.58
 
-    hem_110 = read_table(RUN_BASE / "B2_q110_shed" / "B2_q110_shed.horizon_em_0.txt", 18)
-    cmap = truncate_cmap("magma", 0.12, 1.0)
-    norm = LogNorm(vmin=3.0e-5, vmax=0.15)
+    hem_115 = dec_hem.get("B2_dec_q115_shed", {})
+    cmap = truncate_cmap("inferno", 0.06, 0.98)
     theta = np.linspace(0.0, 2.0 * np.pi, 180)
 
     im_ref = None
-    for j, tag in enumerate(snaps):
-        bpath = RUN_BASE / "B2_q110_shed" / "bin" / f"B2_q110_shed.tmunu.{tag}.bin"
-        t_val, img = rasterize_equatorial_slice(bpath, "tmunu_E", half_width=half_w, npix=420)
+    for j in range(len(dec_times)):
+        t_val = float(dec_times[j])
+        img = dec_r2e[j]
         ax = inch_axes(fig, left_s + j * (panel + gap), y_slice, panel, panel)
-        im_ref = ax.imshow(
-            np.maximum(img, 1.0e-6),
-            origin="lower",
-            extent=(-half_w, half_w, -half_w, half_w),
+        im_ref = ax.pcolormesh(
+            coords,
+            coords,
+            img,
             cmap=cmap,
-            norm=norm,
-            interpolation="bilinear",
+            vmin=0.0,
+            vmax=1.35,
+            shading="auto",
+            rasterized=True,
         )
-        r_ah = nearest_ah_radius(hem_110, t_val)
+        ax.set_aspect("equal")
+        ax.set_xlim(-half_w, half_w)
+        ax.set_ylim(-half_w, half_w)
+        r_ah = nearest_ah_radius(hem_115, t_val)
         if r_ah is not None:
-            ax.plot(r_ah * np.cos(theta), r_ah * np.sin(theta), color="cyan", lw=1.2, ls="-")
+            ax.plot(r_ah * np.cos(theta), r_ah * np.sin(theta), color="cyan", lw=1.25, ls="-")
         ax.set_title(rf"$t = {t_val:.0f}\,M_0$", fontsize=9.5, pad=4)
         ax.set_xlabel(r"$x / M_0$", fontsize=9.0, labelpad=2)
         if j == 0:
@@ -113,48 +81,56 @@ def main():
 
     cax = inch_axes(fig, left_s + 4 * panel + 3 * gap + 0.08, y_slice, 0.11, panel)
     cb = fig.colorbar(im_ref, cax=cax)
-    cb.set_label(r"$T_{\mu\nu} n^\mu n^\nu$ ($M_0^{-2}$)", fontsize=9.0, labelpad=4)
+    cb.set_label(r"Enclosed flux $r^2 |\mathcal{E}|$ ($M_0$)", fontsize=8.8, labelpad=4)
     cb.ax.tick_params(direction="in", labelsize=8.5)
 
-    # Bottom row: 2 side-by-side panels
+    # Bottom row: 2 side-by-side panels (DEC + GPG shedding vs complete Coulomb dispersal)
     bot_y = 0.54
-    bot_h = 2.15
+    bot_h = 2.18
     bot_w = 3.10
     gap_bot = 0.94
     ax_chi = inch_axes(fig, 0.72, bot_y, bot_w, bot_h)
     ax_disp = inch_axes(fig, 0.72 + bot_w + gap_bot, bot_y, bot_w, bot_h)
 
     b2_specs = [
-        ("B2_q103_shed", r"$Q/M_{\mathrm{ADM}}=1.032$ (shedding)", PAL["blue"], "-"),
-        ("B2_q110_shed", r"$Q/M_{\mathrm{ADM}}=1.118$ (shedding)", PAL["red"], "-"),
-        ("B2_q120_shed", r"$Q/M_{\mathrm{ADM}}=1.210$ (shedding)", PAL["orange"], "-"),
-        ("B2_q140_disp", r"$Q/M_{\mathrm{ADM}}=1.202$ (dispersal)", PAL["green"], "--"),
+        ("B2_dec_q105_shed", r"$Q/M_{\mathrm{ADM}}=1.057$ (shedding)", PAL["blue"], "-"),
+        ("B2_dec_q115_shed", r"$Q/M_{\mathrm{ADM}}=1.178$ (shedding)", PAL["red"], "-"),
+        ("B2_dec_q140_disp", r"$Q/M_{\mathrm{ADM}}=1.202$ (dispersal)", PAL["green"], "--"),
     ]
 
     for nm, lbl, col, ls in b2_specs:
-        r = summary[nm]
-        ext = read_table(RUN_BASE / nm / f"{nm}.extremal.hst", 30)
-        sph = read_table(RUN_BASE / nm / f"{nm}.spheres.hst", 17)
-        ax_disp.plot(ext[:, 1], ext[:, 18], color=col, ls=ls, lw=1.5, label=lbl)
+        r = runs.get(nm)
+        d = dec_ts.get(nm)
+        if not r or not d:
+            continue
+        t_ext = np.asarray(d["time"], dtype=float)
+        alp = np.asarray(d["alpha_min"], dtype=float)
+        m_ext = t_ext <= 29.5
+        ax_disp.plot(t_ext[m_ext], alp[m_ext], color=col, ls=ls, lw=1.55, label=lbl)
 
-        if r["ah_formed"]:
-            hem = read_table(RUN_BASE / nm / f"{nm}.horizon_em_0.txt", 18)
-            ax_chi.plot(hem[:, 1], hem[:, 9], color=col, ls=ls, lw=1.5, label=lbl)
-            # Mark initial global overcharge Q_tot / M_ADM as horizontal dashed stub on left
-            ax_chi.plot([8.0, 11.2], [r["init_Q_over_MADM"]] * 2, color=col, ls=":", lw=1.4)
+        if r.get("ah_formed") and nm in dec_hem:
+            h = dec_hem[nm]
+            t_h = np.asarray(h["time"], dtype=float)
+            c_h = np.asarray(h["chi_Q"], dtype=float)
+            m_h = t_h <= 29.5
+            ax_chi.plot(t_h[m_h], c_h[m_h], color=col, ls=ls, lw=1.55, label=lbl)
+            q_over_m = float(r["init_Q_over_MADM"])
+            ax_chi.plot([8.2, 11.4], [q_over_m, q_over_m], color=col, ls=":", lw=1.5)
 
     ax_chi.axhline(1.0, **GUIDE)
-    ax_chi.set_xlim(7.5, 40.0)
-    ax_chi.set_ylim(0.60, 1.28)
-    ax_chi.set_xlabel(r"$t / M_0$")
+    ax_chi.set_xlim(7.8, 30.0)
+    ax_chi.set_ylim(0.62, 1.24)
+    ax_chi.set_xlabel(r"$t / M_0$", labelpad=-1)
     ax_chi.set_ylabel(r"Horizon $\chi_Q$ vs initial $Q_{\mathrm{tot}}/M_{\mathrm{ADM}}$")
-    ax_chi.legend(loc="lower right", fontsize=7.6, frameon=False)
+    ax_chi.set_title("Sub-extremal horizon after charge shedding")
+    ax_chi.legend(loc="upper right", fontsize=7.2, frameon=False)
 
-    ax_disp.set_xlim(0.0, 40.0)
+    ax_disp.set_xlim(0.0, 30.0)
     ax_disp.set_ylim(0.0, 1.02)
-    ax_disp.set_xlabel(r"$t / M_0$")
+    ax_disp.set_xlabel(r"$t / M_0$", labelpad=-1)
     ax_disp.set_ylabel(r"Minimum lapse $\alpha_{\min}$")
-    ax_disp.legend(loc="center right", fontsize=7.4, frameon=False)
+    ax_disp.set_title("Collapse shedding vs Coulomb dispersal")
+    ax_disp.legend(loc="center right", fontsize=7.2, frameon=False)
 
     save_pub_figure(fig, "fig4_cosmic_censorship_shedding")
 

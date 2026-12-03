@@ -1,0 +1,798 @@
+[
+  {
+    "name": "strong_wu_most_std_N1000000_G1",
+    "kind": "strong_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 1,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40,
+    "traj_dcycle": 10,
+    "traj_ntrack": 64,
+    "snap_dt": 100.0
+  },
+  {
+    "name": "strong_wu_most_std_N1000000_G2",
+    "kind": "strong_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 2,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40,
+    "traj_dcycle": 0,
+    "traj_ntrack": 0,
+    "snap_dt": -1.0
+  },
+  {
+    "name": "strong_wu_most_std_N1000000_G4",
+    "kind": "strong_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 4,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40,
+    "traj_dcycle": 0,
+    "traj_ntrack": 0,
+    "snap_dt": -1.0
+  },
+  {
+    "name": "strong_wu_most_std_N1000000_G8",
+    "kind": "strong_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 8,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40,
+    "traj_dcycle": 10,
+    "traj_ntrack": 64,
+    "snap_dt": 100.0
+  },
+  {
+    "name": "strong_var_nrpic_N1000000_G1",
+    "kind": "strong_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 1,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40,
+    "traj_dcycle": 10,
+    "traj_ntrack": 64,
+    "snap_dt": 100.0
+  },
+  {
+    "name": "strong_var_nrpic_N1000000_G2",
+    "kind": "strong_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 2,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40,
+    "traj_dcycle": 0,
+    "traj_ntrack": 0,
+    "snap_dt": -1.0
+  },
+  {
+    "name": "strong_var_nrpic_N1000000_G4",
+    "kind": "strong_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 4,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40,
+    "traj_dcycle": 0,
+    "traj_ntrack": 0,
+    "snap_dt": -1.0
+  },
+  {
+    "name": "strong_var_nrpic_N1000000_G8",
+    "kind": "strong_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 8,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40,
+    "traj_dcycle": 10,
+    "traj_ntrack": 64,
+    "snap_dt": 100.0
+  },
+  {
+    "name": "weak_wu_most_std_N250000_G1",
+    "kind": "weak_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 1,
+    "np": 250000,
+    "ic_stem": "st_yc0819_mc_N250000_s1",
+    "nx_root": [
+      64,
+      64,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 1,
+    "nlim": 40
+  },
+  {
+    "name": "weak_wu_most_std_N500000_G2",
+    "kind": "weak_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 2,
+    "np": 500000,
+    "ic_stem": "st_yc0819_mc_N500000_s1",
+    "nx_root": [
+      128,
+      64,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 1,
+    "nlim": 40
+  },
+  {
+    "name": "weak_wu_most_std_N1000000_G4",
+    "kind": "weak_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 4,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 1,
+    "nlim": 40
+  },
+  {
+    "name": "weak_wu_most_std_N2000000_G8",
+    "kind": "weak_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 8,
+    "np": 2000000,
+    "ic_stem": "st_yc0819_mc_N2000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 1,
+    "nlim": 40
+  },
+  {
+    "name": "weak_var_nrpic_N250000_G1",
+    "kind": "weak_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 1,
+    "np": 250000,
+    "ic_stem": "st_yc0819_mc_N250000_s1",
+    "nx_root": [
+      64,
+      64,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 1,
+    "nlim": 40
+  },
+  {
+    "name": "weak_var_nrpic_N500000_G2",
+    "kind": "weak_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 2,
+    "np": 500000,
+    "ic_stem": "st_yc0819_mc_N500000_s1",
+    "nx_root": [
+      128,
+      64,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 1,
+    "nlim": 40
+  },
+  {
+    "name": "weak_var_nrpic_N1000000_G4",
+    "kind": "weak_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 4,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 1,
+    "nlim": 40
+  },
+  {
+    "name": "weak_var_nrpic_N2000000_G8",
+    "kind": "weak_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 8,
+    "np": 2000000,
+    "ic_stem": "st_yc0819_mc_N2000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 1,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_wu_most_std_N100000_G8",
+    "kind": "particle_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 8,
+    "np": 100000,
+    "ic_stem": "st_yc0819_mc_N100000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_wu_most_std_N250000_G8",
+    "kind": "particle_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 8,
+    "np": 250000,
+    "ic_stem": "st_yc0819_mc_N250000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_wu_most_std_N500000_G8",
+    "kind": "particle_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 8,
+    "np": 500000,
+    "ic_stem": "st_yc0819_mc_N500000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_wu_most_std_N2000000_G8",
+    "kind": "particle_scaling",
+    "mode": "wu_most_std",
+    "ngpu": 8,
+    "np": 2000000,
+    "ic_stem": "st_yc0819_mc_N2000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_nrpic_N100000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 8,
+    "np": 100000,
+    "ic_stem": "st_yc0819_mc_N100000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_nrpic_N250000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 8,
+    "np": 250000,
+    "ic_stem": "st_yc0819_mc_N250000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_nrpic_N500000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 8,
+    "np": 500000,
+    "ic_stem": "st_yc0819_mc_N500000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_nrpic_N2000000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_nrpic",
+    "ngpu": 8,
+    "np": 2000000,
+    "ic_stem": "st_yc0819_mc_N2000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_sidm_N100000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_sidm",
+    "ngpu": 8,
+    "np": 100000,
+    "ic_stem": "st_yc0819_mc_N100000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_sidm_N250000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_sidm",
+    "ngpu": 8,
+    "np": 250000,
+    "ic_stem": "st_yc0819_mc_N250000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_sidm_N500000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_sidm",
+    "ngpu": 8,
+    "np": 500000,
+    "ic_stem": "st_yc0819_mc_N500000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_sidm_N1000000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_sidm",
+    "ngpu": 8,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_sidm_N2000000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_sidm",
+    "ngpu": 8,
+    "np": 2000000,
+    "ic_stem": "st_yc0819_mc_N2000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_emv_dec_N100000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_emv_dec",
+    "ngpu": 8,
+    "np": 100000,
+    "ic_stem": "st_yc0819_mc_N100000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_emv_dec_N250000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_emv_dec",
+    "ngpu": 8,
+    "np": 250000,
+    "ic_stem": "st_yc0819_mc_N250000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_emv_dec_N500000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_emv_dec",
+    "ngpu": 8,
+    "np": 500000,
+    "ic_stem": "st_yc0819_mc_N500000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_emv_dec_N1000000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_emv_dec",
+    "ngpu": 8,
+    "np": 1000000,
+    "ic_stem": "st_yc0819_mc_N1000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "pscale_var_emv_dec_N2000000_G8",
+    "kind": "particle_scaling",
+    "mode": "var_emv_dec",
+    "ngpu": 8,
+    "np": 2000000,
+    "ic_stem": "st_yc0819_mc_N2000000_s1",
+    "nx_root": [
+      128,
+      128,
+      128
+    ],
+    "mb_nx": [
+      32,
+      32,
+      32
+    ],
+    "smr_levels": 3,
+    "nlim": 40
+  },
+  {
+    "name": "parity_wu_most_std_N100000_G1",
+    "kind": "mpi_parity",
+    "mode": "wu_most_std",
+    "ngpu": 1,
+    "np": 100000,
+    "ic_stem": "st_yc0819_mc_N100000_s1",
+    "nx_root": [
+      64,
+      64,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 2,
+    "nlim": 25,
+    "traj_dcycle": 1,
+    "traj_ntrack": 100,
+    "snap_dt": 0.5
+  },
+  {
+    "name": "parity_wu_most_std_N100000_G8",
+    "kind": "mpi_parity",
+    "mode": "wu_most_std",
+    "ngpu": 8,
+    "np": 100000,
+    "ic_stem": "st_yc0819_mc_N100000_s1",
+    "nx_root": [
+      64,
+      64,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 2,
+    "nlim": 25,
+    "traj_dcycle": 1,
+    "traj_ntrack": 100,
+    "snap_dt": 0.5
+  },
+  {
+    "name": "parity_var_nrpic_N100000_G1",
+    "kind": "mpi_parity",
+    "mode": "var_nrpic",
+    "ngpu": 1,
+    "np": 100000,
+    "ic_stem": "st_yc0819_mc_N100000_s1",
+    "nx_root": [
+      64,
+      64,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 2,
+    "nlim": 25,
+    "traj_dcycle": 1,
+    "traj_ntrack": 100,
+    "snap_dt": 0.5
+  },
+  {
+    "name": "parity_var_nrpic_N100000_G8",
+    "kind": "mpi_parity",
+    "mode": "var_nrpic",
+    "ngpu": 8,
+    "np": 100000,
+    "ic_stem": "st_yc0819_mc_N100000_s1",
+    "nx_root": [
+      64,
+      64,
+      64
+    ],
+    "mb_nx": [
+      16,
+      16,
+      16
+    ],
+    "smr_levels": 2,
+    "nlim": 25,
+    "traj_dcycle": 1,
+    "traj_ntrack": 100,
+    "snap_dt": 0.5
+  }
+]

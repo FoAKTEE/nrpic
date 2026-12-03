@@ -1,0 +1,77 @@
+# WM-1: Wu & Most (arXiv:2611.12831, Sec. III.A) Kerr Geodesics (a = 0.9 M)
+# Default: Orbit 3 (off-equatorial e=0.99 passage in Cartesian Kerr-Schild).
+# CLI switches:
+#   particles/metric = kerr_schild   (analytic KS) or mesh (grid KS)
+#   particles/emv = true particles/emv_pusher = gl4 (4th-order symplectic GL4)
+#   particles/pusher = midpoint | boris
+#   problem/kerr_orbit = 1 | 2 | 3
+
+<comment>
+problem   = WM-1 Kerr geodesic benchmark (a = 0.9 M)
+
+<job>
+basename  = wm01_kerr
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = -24.0
+x1max     = 24.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 32
+x2min     = -24.0
+x2max     = 24.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 32
+x3min     = -24.0
+x3max     = 24.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 230.0
+ndiag      = 100
+
+<adm>
+
+<particles>
+particle_type   = nrpic
+pusher          = midpoint
+emv             = true
+emv_pusher      = gl4
+emv_interp      = quintic
+emv_tol         = 2.0e-14
+emv_maxit       = 80
+metric          = kerr_schild
+bh_mass         = 1.0
+bh_spin         = 0.9
+tolerance       = 2.0e-14
+max_iterations  = 80
+dt              = 0.01
+deposit         = false
+hist_dcycle     = 100
+traj_dcycle     = 10
+traj_ntrack     = 1
+
+<problem>
+pgen_name  = wu_most
+benchmark  = wu_most_kerr
+bh_mass    = 1.0
+bh_spin    = 0.9
+kerr_orbit = 3
+nparticles = 1
+
+<output1>
+file_type = hst
+dcycle    = 5

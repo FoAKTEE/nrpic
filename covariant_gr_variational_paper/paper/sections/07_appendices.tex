@@ -1,12 +1,13 @@
 \section{Benchmark Scenarios and Physical Parameters}\label{app:scenarios}
 
-Table~\ref{tab:scenarios} lists the physical configurations and defining parameters of the verification scenarios presented in Figs.~\ref{fig:noether_horizon}--\ref{fig:extremal_collapse}. Complete numerical residuals, convergence tables, and scaling fits appear in the Supplemental Material.
+Table~\ref{tab:scenarios} lists the physical configurations and defining parameters of the verification scenarios presented in Figs.~\ref{fig:noether_horizon}--\ref{fig:parallel_scaling}. Complete numerical residuals, convergence tables, and scaling fits appear in the Supplemental Material.
 
 \begin{table*}[t]
 \centering
-\caption{Physical and simulation parameters for the verification scenarios displayed in Figs.~\ref{fig:noether_horizon}--\ref{fig:extremal_collapse}. All quantities are in geometrized units ($G = c = 1$).}
+\caption{Physical and simulation parameters for the verification scenarios displayed in Figs.~\ref{fig:noether_horizon}--\ref{fig:parallel_scaling}. All quantities are in geometrized units ($G = c = 1$).}
 \label{tab:scenarios}
 \footnotesize
+\setlength{\tabcolsep}{1.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
 \toprule
 Figure & Physical scenario & Spacetime and gauge & Defining physical parameters \\
@@ -25,11 +26,21 @@ Fig.~\ref{fig:extremal_collapse} & Stationary $1+\log$ trumpet scaling & Reissne
 Fig.~\ref{fig:extremal_collapse} & Spherical GPG EMV convergence & Self-consistent $1+1$ GPG & $M_{\rm ADM} = 0.8620$, $|Q|/M_{\rm ADM} = 0.7959$, $N_r \le 800$ \\
 Fig.~\ref{fig:extremal_collapse} & Majumdar--Papapetrou static throat & Extremal static EMV ($q_s = m_s$) & Compactness $\chi_{\rm th} \in [0.50, 0.99]$ ($a_{\max} \le 98.04$) \\
 Fig.~\ref{fig:extremal_collapse} & Near-extremal critical collapse & Spherical GPG \& RN throat & $|Q|/M \in [0.98, 0.99999]$, over-charged $1.0408$ \\
+Fig.~\ref{fig:wu_most} & Kerr, OS, \& prolate collapse & 3D KS/lattice \& Z4c AMR & $a=0.9\,M_0, e=0.99$; $R_0=5\,M_0$; $b=10\,M_0$ \\
+Fig.~\ref{fig:wu_most} & Relativistic clusters \& binary & 3D Z4c AMR (var.\ vs std.) & $y_c \in [0.283, 0.900]$, $N_p \in [10^5, 10^6]$ \\
+Fig.~\ref{fig:sidm_3d} & 3D triaxial SIDM collapse & 3D Z4c ($7$-level AMR) + AP-AW/MC & $\sigma_{\rm sc}/m \in [0, 1500]\,M$, $N_p \in \{2\times 10^5, 10^6\}$ \\
+Fig.~\ref{fig:sidm_3d} & Cutoff \& rotating Kerr SIDM & 3D Z4c ($7$-level AMR) & $\sigma_0/m = 150\,M$, $w = 0.35$; rotating $a_* = 0.1163$ \\
+Fig.~\ref{fig:emri_3d} & 3D covariant EMRI waveforms & 3D BSSN/Z4c ($7$-level AMR) & $q = 10^{-3}$, $R_0 = 6.25\,M_0$, $r_{\rm ext} \le 58\,M_0$ \\
+Fig.~\ref{fig:emri_3d} & 3D EMRI puncture ablation & 3D BSSN/Z4c + $C^4$ puncture & $\sigma = 0.13\,M_0$, $R_{\rm in,out} = 0.8, 2.8\,M_0$ \\
+Fig.~\ref{fig:dec_gpg_3d} & 3D DEC + GPG extremal ladder & 3D Z4c + DEC + GPG ($\Psi=\Phi=0$) & $q/m \in [0, 0.9995]$, $\chi_Q \le 0.99873$, MP $q/m=1$ \\
+Fig.~\ref{fig:dec_gpg_3d} & 3D Kehle--Unger \& KN collapse & 3D Z4c + DEC + GPG + tetrad & $p_{\rm in,2} \in [0, 1.75]$, $Q_0/M_{\rm ADM} > 1$, $\chi_{\rm KN} = 0.9183$ \\
+Fig.~\ref{fig:parallel_scaling} & 3D strong \& weak AMR scaling & Dynamical 3D Z4c ($64\text{--}512$ blocks) & $N_{\rm rank} \in \{1,2,4,8\}$, $N_p \in [2.5\times 10^5, 2\times 10^6]$ \\
+Fig.~\ref{fig:parallel_scaling} & Multi-physics rate \& rank parity & 3D Z4c + ITD + AP-AW + DEC & $N_p \in [10^5, 2\times 10^6]$, $N_{\rm rank}=1, 8$ ($120, 176$ blocks) \\
 \bottomrule
 \end{tabular*}
 \end{table*}
 
-\section{Nonlinear Puncture Order Reduction and Hyperelastic Worldtube Variations}\label{app:compact}
+\section{EFT Order Reduction, Worldtube Hyperbolicity, and Subcell Z4c Proofs}\label{app:compact}
 
 \subsection{Gauss--Codazzi Weyl order reduction and $C^4$ puncture source}
 
@@ -66,7 +77,32 @@ Writing the Lagrangian density $L_{\rm dens} = -m_0 w\sqrt{-G_{00}}(1 + \mathcal
 \end{align}
 on shell, while degree-1 homogeneity in $\partial_\lambda X^\mu$ enforces $\sqrt{-g}\,\nabla_\mu T^\mu{}_0 = -\dot{X}^k\sqrt{-g}\,\nabla_\mu T^\mu{}_k = 0$. Using $\Gamma_n = \alpha U^0 = \sqrt{1 + \gamma^{ij} p_i p_j}$ eliminates every lapse denominator from the $3+1$ ADM projections $(\sqrt{\gamma}\rho_H, \sqrt{\gamma}S_i, \sqrt{\gamma}S_{ij})$.
 
-\section{Discrete Geometric Operators and Collisional Proofs}\label{app:discrete}
+\subsection{Worldtube symmetric hyperbolicity and subcell-limited Z4c stability}
+
+Linearizing $S_{\rm tube}$ around $C_{AB}^{(0)} = J_\perp^{2/3}\delta_{AB}$ in $(\delta v^i, \delta\epsilon_{ij}) \in \mathbb{R}^3\times\mathrm{Sym}_3(\mathbb{R})$ with $\lambda = c_B^2 - \frac{2}{3}c_S^2$, $\mu = c_S^2$, symmetric-gradient map $(D(\hat{\bm{n}})\bm{v})_{ij} = \hat{n}_{(i}v_{j)}$, and $(\bm{\mathcal{C}}_{\rm sym}\delta\bm{\epsilon})_{ij} = \lambda(\delta\epsilon^l{}_l)\delta_{ij} + 2\mu\,\delta\epsilon_{ij}$ yields the symmetric Geroch--Lindblom system $M^\mu\partial_\mu\delta\varphi = 0$~\cite{Gavassino2022PRD,Gavassino2024PRD},
+\begin{align}
+  M^0 &= \begin{pmatrix} \bm{I}_3 & \bm{0} \\ \bm{0} & \bm{\mathcal{C}}_{\rm sym} \end{pmatrix}, \\
+  M^k &= \begin{pmatrix} \bm{0} & -D(\bm{e}_k)^\top\bm{\mathcal{C}}_{\rm sym} \\ -\bm{\mathcal{C}}_{\rm sym} D(\bm{e}_k) & \bm{0} \end{pmatrix},
+\end{align}
+where $M^0 \succ 0$ has eigenvalues $1$, $3c_B^2$, and $2c_S^2$ with zero nullspace, generating the worldtube elastic information current,
+\begin{align}
+  E^0_{\rm tube} &= \frac{1}{2}|\delta\bm{v}|^2 + \frac{1}{2}\lambda(\delta\epsilon^l{}_l)^2 + \mu\,\delta\epsilon_{ij}\delta\epsilon^{ij}, \\
+  E^k_{\rm tube} &= -2\mu\,\delta v_i\delta\epsilon^{ik} - \lambda(\delta\epsilon^l{}_l)\delta v^k.
+\end{align}
+The Schur complement of $M^0 + \hat{n}_k M^k$ is $\bm{I}_3 - Q(\hat{\bm{n}})$ with acoustic tensor $Q(\hat{\bm{n}}) = \mu\bm{I}_3 + (\lambda+\mu)\hat{\bm{n}}\hat{\bm{n}}^\top$ (eigenvalues $c_T^2 = \mu$ and $c_L^2 = \lambda + 2\mu$), so $M^0 + \hat{n}_k M^k \succ 0$ holds if and only if $0 < c_T^2 < 1$, $0 < c_L^2 < 1$, and $c_B^2 > 0$. Setting $x = J_\perp^{-1/3} \in (0,\infty)$, $a = \frac{4}{3}\tilde{w}\kappa_B \in (0, \frac{2}{3}]$, and $b = \frac{8}{9}\tilde{w}\kappa_S \le \frac{4}{45}$ makes $c_L^2(x) = (\frac{1}{3}ax + b)/(1 - a + ax)$ strictly increasing and bounded by $0 < c_L^2 < \frac{1}{3}$, giving $|\hat{n}_k E^k_{\rm tube}| \le c_L E^0_{\rm tube}$ and $E^\mu_{\rm tube} E_{\mu,{\rm tube}} \le -\frac{2}{3}(E^0_{\rm tube})^2 < 0$ across all $J_\perp \in (0,\infty)$.
+
+In the subcell-blended Z4c update, the fallback operator $u_{\rm rhs}^{\rm low}$ augments three-point curvature stencils and slope-limited upwind shift advection with conservative Rusanov stabilization along each axis $a \in \{1,2,3\}$~\cite{VelascoRomero2026,Dumbser2024PRD},
+\begin{align}
+  \mathcal{D}^{\rm low}_a(\delta u)_i &= \frac{\eta_{\rm sub}}{2\Delta x_a}\Bigl[s_{\max,a,i+1/2}(\delta u_{i+1} - \delta u_i) \nonumber \\
+  &\quad - s_{\max,a,i-1/2}(\delta u_i - \delta u_{i-1})\Bigr],
+\end{align}
+acting on $\delta u = u_0 - u_{\rm punc}$ with $\eta_{\rm sub} \in [\frac{1}{4}, \frac{1}{2}]$ and exact Z4c coordinate speed bound
+\begin{equation}
+  s_{\max,a} = |\beta^a| + \max\!\left(\alpha\sqrt{\gamma^{aa}},\; \sqrt{\alpha f_L\gamma^{aa}},\; \sqrt{\frac{4}{3}\mu_S\tilde{\gamma}^{aa}}\right),
+\end{equation}
+combining the physical light speed $\alpha\sqrt{\gamma^{aa}}$, the Bona--Mass\'o lapse speed $\sqrt{\alpha f_L\gamma^{aa}}$, and the conformal $\Gamma$-driver longitudinal shift speed $\sqrt{\frac{4}{3}\mu_S\tilde{\gamma}^{aa}}$ (which carries no lapse factor and remains order unity inside punctures as $\alpha, \chi_c \to 0$). Smooth-extrema detection evaluates centered second-derivative slope ratios directly on the ghost-populated residual $\delta u$ and dilates $\theta_{\rm sub}$ block-locally without collective synchronization; smooth waves satisfy $\theta_{\rm sub} \equiv 0$ and retain sixth-order convergence. Where $\theta_{\rm sub} \in (0, 1]$, both $u_{\rm rhs}^{\rm high}$ and $u_{\rm rhs}^{\rm low}$ share the identical strongly hyperbolic Z4c principal symbol (with real speeds $-\beta^a$, $-\beta^a\pm\alpha\sqrt{\gamma^{aa}}$, $-\beta^a\pm\sqrt{\alpha f_L\gamma^{aa}}$, $-\beta^a\pm\sqrt{\mu_S\tilde{\gamma}^{aa}}$, and $-\beta^a\pm\sqrt{\frac{4}{3}\mu_S\tilde{\gamma}^{aa}}$) and zero-order algebraic constraint-damping terms $-\alpha\kappa_1(2+\kappa_2)\Theta$, while the blended viscous Fourier symbol $-\theta_{\rm sub}\eta_{\rm sub}(s_{\max,a}/\Delta x_a)[1 - \cos(k_a\Delta x_a)] \le 0$ damps Nyquist modes monotonically within the explicit fourth-order Runge--Kutta stability region.
+
+\section{Discrete Geometric Operators, Stage Continuity, and Collisional Proofs}\label{app:discrete}
 
 \subsection{Quadratic THB-spline conservation and reciprocity}
 
@@ -95,13 +131,23 @@ Because $\ln f_{{\rm eq},k}^* = \bm{\Lambda}^*\cdot\psi_k$ and $\nabla\mathcal{J
   &\quad - \frac{f_k^n}{f_{{\rm eq},k}^*} + 1\biggr) \ge 0.
 \end{align}
 
+For plane waves $\phi_k \ee^{\ii(kx - \omega t)}$ with $k = k_R + \ii k_I \in \mathbb{C}$ in the linearized Anderson--Witting operator $-\ii\omega\phi_k = -\ii k v_k\phi_k - \nu_k[(I - \Pi_{\rm eq})\phi]_k$, taking the real part in the $f_{\rm eq}$-weighted inner product with $|v_k| \le 1$ and positive semi-definite $I - \Pi_{\rm eq}$ gives $\mathrm{Im}\,\omega \le |k_I| = |\mathrm{Im}\,k|$ identically~\cite{Gavassino2024PRL}.
+
+\subsection{Two-register Runge--Kutta stage-telescoping DEC proof}
+
+Every low-storage two-register Runge--Kutta tableau satisfies $\gamma_{0,s-1} + \gamma_{1,s-1}(1 + \sum_{r=1}^{s-1}\delta_r) = 1$. Writing $\mathcal{E}_0^{(s)} = \mathcal{E}^n + \Delta\mathcal{E}_0^{(s)}$, applying $\tilde{d}_2$ to the electric stage update annihilates $\tilde{d}_1 H^{(s)}$ via $\tilde{d}_2\tilde{d}_1 \equiv 0$. Assuming inductively $\tilde{d}_2\Delta\mathcal{E}_0^{(r)} = -4\pi\tilde{d}_2\bm{\Phi}^{(r)}$ for $r < s$, substituting the stage-telescoping Esirkepov current law cancels the $\gamma_{0,s-1}$ and $\gamma_{1,s-1}$ history terms and leaves $\tilde{d}_2\Delta\mathcal{E}_0^{(s)} = -4\pi\tilde{d}_2\bm{\Phi}^{(s)} = 4\pi(Q[\bm{X}_p^{(s)}] - Q[\bm{X}_p^n])$, preserving $\tilde{d}_2\mathcal{E}_0^{(s)} = 4\pi Q[\bm{X}_p^{(s)}]$ at every stage $s$. When zero extra flux registers are desired for full-step Gauss conservation at $t^{n+1}$, splitting trajectories across cumulative Butcher breakpoints $\tau_s = \sum_{r=1}^s b_r$ telescopes $(Q^{n+1}-Q^n)$ identically yet drops to $\order(\Delta t^2)$ temporal accuracy on driven waves because the sub-segment midpoints $\frac{1}{2}(\tau_{s-1}+\tau_s)$ miss the fourth-order evaluation abscissae $c_s$. Depositing stage-synchronized currents $\tilde{\mathcal{J}}^{(r)}$ at $t^n + c_r\Delta t$ for $r < S$ and setting the final-stage current ($b_S > 0$) to
+\begin{equation}
+  \overline{\mathcal{J}}^{(S)} = \frac{1}{b_S}\left(\frac{1}{\Delta t}\mathcal{I}_{\rm ray}\!\bigl[\bm{X}_p^n \to \bm{X}_p^{n+1}\bigr] - \sum_{r=1}^{S-1} b_r\tilde{\mathcal{J}}^{(r)}\right)
+\end{equation}
+preserves full $\order(\Delta t^4)$ quadrature accuracy alongside $\tilde{d}_2\mathcal{E}^{n+1} = 4\pi Q^{n+1}$ to roundoff.
+
 \section{Extremal $1+\log$ Degeneracy and Well-Balanced Force Splitting}\label{app:extremal}
 
 \subsection{Proof of stationary $1+\log$ trumpet degeneracy}
 
 Defining $U(R) \equiv R^2\sqrt{\alpha^2 - f_{\rm RN}(R)}$, the stationary spherical $1+\log$ condition $\beta^R\partial_R\alpha = 2\alpha K$ with $\beta^R = \alpha U/R^2$ and $K = R^{-2}\partial_R U$ reads $\frac{1}{2}\dd\alpha = \dd\ln U$, integrating directly to $U(R) = C_{\rm tr}\ee^{\alpha/2}$ and $R^4(\alpha^2 - f_{\rm RN}) = C_{\rm tr}^2\ee^\alpha$. At the trumpet critical point $(R_c, \alpha_c)$ where both partial derivatives of $\alpha^2 - f_{\rm RN}(R) - C_{\rm tr}^2 R^{-4}\ee^\alpha = 0$ vanish, we obtain $C_{\rm tr}^2 R_c^{-4}\ee^{\alpha_c} = 2\alpha_c$, $f_{\rm RN}(R_c) = \alpha_c^2 - 2\alpha_c$, and $\alpha_c = \frac{1}{8} R_c f'_{\rm RN}(R_c)$. Expanding $R_c = M(1 + c_1\epsilon_{\rm ext}^2 + \dots)$ in $f_{\rm RN}(R) = (1 - M/R)^2 - \epsilon_{\rm ext}^2 M^2/R^2$ gives $f'_{\rm RN}(R_c) = (2 c_1/M)\epsilon_{\rm ext}^2 + \order(\epsilon_{\rm ext}^4)$ and $\alpha_c = (c_1/4)\epsilon_{\rm ext}^2 + \order(\epsilon_{\rm ext}^4)$. Matching $f_{\rm RN}(R_c) = -\epsilon_{\rm ext}^2 + \order(\epsilon_{\rm ext}^4) = -2\alpha_c = -(c_1/2)\epsilon_{\rm ext}^2$ uniquely fixes $c_1 = 2$, yielding $R_c/M = 1 + 2\epsilon_{\rm ext}^2$, $\alpha_c = \frac{1}{2}\epsilon_{\rm ext}^2$, and $C_{\rm tr}/M^2 = \sqrt{2\alpha_c} = \epsilon_{\rm ext}$ to leading order as $\epsilon_{\rm ext} \to 0^+$.
 
-\subsection{Derivation of the Well-Balanced Majumdar--Papapetrou split}
+\subsection{Derivation of the well-balanced Majumdar--Papapetrou split}
 
 In spherical polar-areal slicing ($\beta^r = 0$, $a = (1 - 2m_{\rm MS}/r)^{-1/2}$), the polar lapse equation reads
 \begin{equation}
@@ -112,4 +158,4 @@ Splitting total radial pressure into kinetic stress and electrostatic energy den
   \frac{\partial_r\alpha}{\alpha} - E_r &= \frac{a^2}{2r}\left[1 - \left(\frac{1}{a} + \frac{Q_{\rm enc}}{r}\right)^2\right] \nonumber \\
   &\quad + 4\pi r a^2 S^r{}_{r,{\rm kin}}.
 \end{align}
-Substituting this identity into the radial geodesic--Lorentz force $-m_s\partial_r\alpha + q_s\alpha E_r = \alpha[(q_s - m_s) E_r - m_s(\partial_r\ln\alpha - E_r)]$ yields the Well-Balanced Majumdar--Papapetrou split of Sec.~\ref{sec:extremal}, whose residual vanishes identically on any static extremal equilibrium $1/a + Q_{\rm enc}/r = 1$, $q_s = m_s$, $S^r{}_{r,{\rm kin}} = 0$.
+Substituting this identity into the radial geodesic--Lorentz force $-m_s\partial_r\alpha + q_s\alpha E_r = \alpha[(q_s - m_s) E_r - m_s(\partial_r\ln\alpha - E_r)]$ yields the well-balanced Majumdar--Papapetrou split of Sec.~\ref{sec:extremal}, whose residual vanishes identically on any static extremal equilibrium $1/a + Q_{\rm enc}/r = 1$, $q_s = m_s$, $S^r{}_{r,{\rm kin}} = 0$.

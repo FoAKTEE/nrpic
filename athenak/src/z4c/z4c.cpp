@@ -69,6 +69,9 @@ Z4c::Z4c(MeshBlockPack *ppack, ParameterInput *pin) :
   coarse_u0("coarse u0 z4c",1,1,1,1,1),
   u_weyl("u_weyl",1,1,1,1,1),
   coarse_u_weyl("coarse_u_weyl",1,1,1,1,1),
+  u_punc("u_punc_z4c",1,1,1,1,1),
+  subcell_raw("z4c_subcell_raw",1,1,1,1),
+  subcell_theta("z4c_subcell_theta",1,1,1,1),
   pamr(new Z4c_AMR(pin)),
   pmy_pack(ppack) {
   // (1) read time-evolution option [already error checked in driver constructor]
@@ -162,7 +165,11 @@ Z4c::Z4c(MeshBlockPack *ppack, ParameterInput *pin) :
   opt.shift_hh = pin->GetOrAddReal("z4c", "shift_H", 0.0);
 
   opt.shift_eta = pin->GetOrAddReal("z4c", "shift_eta", 2.0);
-  gext.Read(pin);  // lapse_leak, shift_eta_profile (z4c_gauge_ext.hpp)
+  gext.Read(pin);  // lapse_leak, shift_eta_profile, GPG (z4c_gauge_ext.hpp)
+  subcell.Read(pin);
+  if (pin->DoesParameterExist("z4c", "punc_ko_regular_only")) {
+    use_punc_ko = pin->GetBoolean("z4c", "punc_ko_regular_only");
+  }
 
   opt.use_z4c = pin->GetOrAddBoolean("z4c", "use_z4c", true);
 
@@ -313,6 +320,40 @@ Z4c::Z4c(MeshBlockPack *ppack, ParameterInput *pin) :
     }
   }
   */
+  if (subcell.enable) {
+    EnsureSubcellBuffers();
+  }
+  if (use_punc_ko) {
+    AllocatePunctureField();
+  }
+}
+
+void Z4c::AllocatePunctureField() {
+  Mesh *pm = pmy_pack->pmesh;
+  auto &indcs = pm->mb_indcs;
+  const int nmb = std::max(pmy_pack->nmb_thispack, pm->nmb_maxperrank);
+  const int n1 = indcs.nx1 + 2 * indcs.ng;
+  const int n2 = (indcs.nx2 > 1) ? (indcs.nx2 + 2 * indcs.ng) : 1;
+  const int n3 = (indcs.nx3 > 1) ? (indcs.nx3 + 2 * indcs.ng) : 1;
+  if (u_punc.extent_int(0) < nmb || u_punc.extent_int(1) != nz4c ||
+      u_punc.extent_int(4) != n1) {
+    Kokkos::realloc(u_punc, nmb, nz4c, n3, n2, n1);
+    Kokkos::deep_copy(DevExeSpace(), u_punc, 0.0);
+  }
+}
+
+void Z4c::ZeroPunctureField() {
+  AllocatePunctureField();
+  Kokkos::deep_copy(DevExeSpace(), u_punc, 0.0);
+}
+
+void Z4c::EnablePunctureKO(bool flag) {
+  if (flag) AllocatePunctureField();
+  use_punc_ko = flag;
+}
+
+void Z4c::InitGPGGauge(MeshBlockPack *pmbp) {
+  ApplyGPGInitialSlice(pmbp, this, MakeGaugeExt(gext, ptracker));
 }
 
 //----------------------------------------------------------------------------------------

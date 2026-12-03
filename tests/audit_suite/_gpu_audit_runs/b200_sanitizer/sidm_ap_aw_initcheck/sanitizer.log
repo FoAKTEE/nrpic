@@ -1,0 +1,29 @@
+========= COMPUTE-SANITIZER
+
+Root grid = 2 x 2 x 2 MeshBlocks
+Total number of MeshBlocks = 8
+Number of logical  levels of refinement = 1 (2 levels total)
+Number of physical levels of refinement = 0 (1 levels total)
+Number of parallel ranks = 1
+AssembleZ4cTasks
+VAR_BENCH ST cluster y_c=0.78 M=0.92 M0=0.950897 R/M=8.56178 rbar_s=6.92629 z_c=0.293373 alpha_c=0.773172 psi_c=1.12603
+VAR_BENCH SIDM-3D (time_sym_triaxial): yc=0.78 seed=20261202 nclumps=4 triax=(-0.0239789,0.036969) np_total=2000
+
+Setup complete, executing task list(s)...
+
+elapsed=1.424503e-01 cycle=0 time=0.000000e+00 dt=2.500000e-01
+elapsed=4.152612e-01 cycle=1 time=2.500000e-01 dt=2.500000e-01
+elapsed=6.902046e-01 cycle=2 time=5.000000e-01 dt=2.500000e-01
+elapsed=9.671048e-01 cycle=3 time=7.500000e-01 dt=2.500000e-01
+
+Terminating on cycle limit
+time=7.500000e-01 cycle=3
+tlim=1.000000e+01 nlim=3
+
+MeshBlock-cycles = 24
+cpu time used  = 8.255806e-01
+zone-cycles/cpu_second = 1.190726e+05
+particle-updates/cpu_second = 7.267613e+03
+========= ERROR SUMMARY: 0 errors
+
+--- STDERR ---

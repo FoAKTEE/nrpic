@@ -27,6 +27,7 @@
 #include <iostream>
 #include <limits>
 #include <string>
+#include <type_traits>
 #include <utility>
 
 #include "athena.hpp"
@@ -44,6 +45,7 @@
 #include "particles/nrpic_kernels.hpp"
 #include "particles/nrpic_metrics.hpp"
 #include "particles/nrpic_mesh.hpp"
+#include "particles/nrpic_emv.hpp"
 #include "particles/nrpic_cosmo_ext.hpp"
 #include "particles/nrpic_mpi.hpp"
 #include "particles/nrpic_vlasov.hpp"
@@ -52,6 +54,206 @@
 #include "z4c/fastflow.hpp"
 
 namespace particles {
+
+namespace {
+
+nrpic::EmvInterp MapNrpicInterpToEmv(const nrpic::InterpMode mode) {
+  switch (mode) {
+    case nrpic::InterpMode::quintic:         return nrpic::EmvInterp::quintic;
+    case nrpic::InterpMode::bspline:         return nrpic::EmvInterp::bspline;
+    case nrpic::InterpMode::bspline_itd_tsc: return nrpic::EmvInterp::bspline_itd_tsc;
+    case nrpic::InterpMode::bspline_itd_pcs: return nrpic::EmvInterp::bspline_itd_pcs;
+    default:                                 return nrpic::EmvInterp::hermite;
+  }
+}
+
+// Compile-time detection of @emv-core Z4c::u_punc regular-field-only KO hook (#74)
+template <typename T, typename = void>
+struct HasZ4cPunctureKO : std::false_type {};
+
+template <typename T>
+struct HasZ4cPunctureKO<
+    T, std::void_t<decltype(std::declval<T *>()->use_punc_ko),
+                   decltype(std::declval<T *>()->u_punc),
+                   decltype(std::declval<T *>()->AllocatePunctureField()),
+                   decltype(std::declval<T *>()->ZeroPunctureField())>>
+    : std::true_type {};
+
+template <typename Z4cT>
+void FillZ4cPunctureFieldImpl(Z4cT *pz4c, MeshBlockPack *pmy_pack,
+                              const nrpic::EmriPunctureData &punc) {
+  if constexpr (HasZ4cPunctureKO<Z4cT>::value) {
+    if (pz4c == nullptr) return;
+    if (!pz4c->use_punc_ko) return;
+    auto &indcs = pmy_pack->pmesh->mb_indcs;
+    const int nmb = pmy_pack->nmb_thispack;
+    const int n1 = indcs.nx1 + 2 * indcs.ng;
+    const int n2 = indcs.nx2 + 2 * indcs.ng;
+    const int n3 = indcs.nx3 + 2 * indcs.ng;
+    if (pz4c->u_punc.extent_int(0) < nmb) {
+      pz4c->AllocatePunctureField();
+    }
+    pz4c->ZeroPunctureField();
+    if (!punc.active) return;
+
+    auto upunc = pz4c->u_punc;
+    auto sz = pmy_pack->pmb->mb_size.d_view;
+    const int is = indcs.is, js = indcs.js, ks = indcs.ks;
+    const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
+    Real gbg_inv[3][3];
+    const Real det_bg = nrpic::Inv3Sym(punc.g_dd, gbg_inv);
+    const Real chi_bg = (det_bg > 1.0e-300) ? std::pow(det_bg, -1.0 / 3.0) : 1.0;
+
+    par_for("nrpic_emri_upunc", DevExeSpace(), 0, nmb - 1, 0, n3 - 1, 0, n2 - 1, 0, n1 - 1,
+    KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+      const Real x[3] = {
+        CellCenterX(i - is, nx1, sz(m).x1min, sz(m).x1max),
+        CellCenterX(j - js, nx2, sz(m).x2min, sz(m).x2max),
+        CellCenterX(k - ks, nx3, sz(m).x3min, sz(m).x3max)
+      };
+      Real hs[NRM_NVAR];
+      punc.EvalSingular(x, hs);
+      if (hs[NRM_ALP] == 0.0 && hs[NRM_GXX] == 0.0) return;
+
+      // Map ADM metric perturbation (delta_alpha, delta_beta^i, delta_gamma_ij)
+      // to Z4c singular profile (delta_chi, delta_gtilde_ij, delta_alpha, delta_beta^i)
+      const Real dg[3][3] = {
+        {hs[NRM_GXX], hs[NRM_GXY], hs[NRM_GXZ]},
+        {hs[NRM_GXY], hs[NRM_GYY], hs[NRM_GYZ]},
+        {hs[NRM_GXZ], hs[NRM_GYZ], hs[NRM_GZZ]}
+      };
+      Real tr_dg = 0.0;
+      for (int a = 0; a < 3; ++a) {
+        for (int b = 0; b < 3; ++b) {
+          tr_dg += gbg_inv[a][b] * dg[a][b];
+        }
+      }
+      const Real dchi = -(1.0 / 3.0) * chi_bg * tr_dg;
+      upunc(m, Z4cT::I_Z4C_CHI,   k, j, i) = dchi;
+      upunc(m, Z4cT::I_Z4C_ALPHA, k, j, i) = hs[NRM_ALP];
+      upunc(m, Z4cT::I_Z4C_BETAX, k, j, i) = hs[NRM_BX];
+      upunc(m, Z4cT::I_Z4C_BETAY, k, j, i) = hs[NRM_BY];
+      upunc(m, Z4cT::I_Z4C_BETAZ, k, j, i) = hs[NRM_BZ];
+      upunc(m, Z4cT::I_Z4C_GXX,   k, j, i) = chi_bg * dg[0][0] + dchi * punc.g_dd[0][0];
+      upunc(m, Z4cT::I_Z4C_GXY,   k, j, i) = chi_bg * dg[0][1] + dchi * punc.g_dd[0][1];
+      upunc(m, Z4cT::I_Z4C_GXZ,   k, j, i) = chi_bg * dg[0][2] + dchi * punc.g_dd[0][2];
+      upunc(m, Z4cT::I_Z4C_GYY,   k, j, i) = chi_bg * dg[1][1] + dchi * punc.g_dd[1][1];
+      upunc(m, Z4cT::I_Z4C_GYZ,   k, j, i) = chi_bg * dg[1][2] + dchi * punc.g_dd[1][2];
+      upunc(m, Z4cT::I_Z4C_GZZ,   k, j, i) = chi_bg * dg[2][2] + dchi * punc.g_dd[2][2];
+    });
+  } else {
+    (void) pz4c;
+    (void) pmy_pack;
+    (void) punc;
+  }
+}
+
+void BuildEmriPunctureData(MeshBlockPack *pmy_pack, const Particles *pp,
+                           const DvceArray5D<Real> &met_ref,
+                           nrpic::EmriPunctureData &punc) {
+  punc = nrpic::EmriPunctureData{};
+  if (!pp->nropt.emri_puncture || pp->nropt.metric != NrpicMetric::mesh) return;
+  const int np = pp->nprtcl_thispack;
+  const int ptag_sel = pp->nropt.emri_punc_tag;
+  const int gids = pmy_pack->gids;
+  const int nmb = pmy_pack->nmb_thispack;
+  auto &indcs = pmy_pack->pmesh->mb_indcs;
+
+  // Locate target secondary particle (MPI-safe: only the owning rank contributes nonzero)
+  Real local_buf[18];
+  for (int q = 0; q < 18; ++q) { local_buf[q] = 0.0; }
+  if (np > 0) {
+    auto pr = pp->prtcl_rdata;
+    auto pi = pp->prtcl_idata;
+    auto sz = pmy_pack->pmb->mb_size.d_view;
+    nrpic::MeshMetric mproto;
+    mproto.interp = pp->nropt.interp_mode;
+    mproto.m0 = met_ref;
+    mproto.m1 = met_ref;
+    mproto.is_static = true;
+    mproto.ist[0] = indcs.is; mproto.ist[1] = indcs.js; mproto.ist[2] = indcs.ks;
+    mproto.ncell[0] = indcs.nx1 + 2 * indcs.ng;
+    mproto.ncell[1] = indcs.nx2 + 2 * indcs.ng;
+    mproto.ncell[2] = indcs.nx3 + 2 * indcs.ng;
+
+    int found_idx = -1;
+    Kokkos::parallel_reduce("nrpic_emri_find", Kokkos::RangePolicy<DevExeSpace>(0, np),
+    KOKKOS_LAMBDA(const int p, int &lidx) {
+      if (pi(PGID, p) < 0 || pr(IPM, p) <= 0.0) return;
+      if (ptag_sel >= 0) {
+        if (pi(PTAG, p) == ptag_sel && lidx < 0) { lidx = p; }
+      } else {
+        if (lidx < 0 || p < lidx) { lidx = p; }
+      }
+    }, Kokkos::Max<int>(found_idx));
+
+    if (found_idx >= 0) {
+      DvceArray1D<Real> dbuf("nrpic_emri_pbuf", 18);
+      par_for("nrpic_emri_extract", DevExeSpace(), 0, 0, KOKKOS_LAMBDA(const int) {
+        const int p = found_idx;
+        const int m = pi(PGID, p) - gids;
+        if (m < 0 || m >= nmb) return;
+        const Real x[3] = {pr(IPX, p), pr(IPY, p), pr(IPZ, p)};
+        const Real u[3] = {pr(IPVX, p), pr(IPVY, p), pr(IPVZ, p)};
+        nrpic::MeshMetric met = mproto;
+        met.m = m;
+        met.xmin[0] = sz(m).x1min; met.xmin[1] = sz(m).x2min; met.xmin[2] = sz(m).x3min;
+        met.idx[0] = 1.0 / sz(m).dx1; met.idx[1] = 1.0 / sz(m).dx2;
+        met.idx[2] = 1.0 / sz(m).dx3;
+        nrpic::AdmPoint ap;
+        met(1, x, ap);
+        Real gi[3][3], uup[3];
+        nrpic::Inv3Sym(ap.g, gi);
+        const Real W = nrpic::LorentzFactor(gi, u, uup);
+        const Real iW = 1.0 / fmax(W, 1.0e-300);
+        dbuf(0)  = 1.0;
+        dbuf(1)  = x[0]; dbuf(2)  = x[1]; dbuf(3)  = x[2];
+        dbuf(4)  = u[0]; dbuf(5)  = u[1]; dbuf(6)  = u[2];
+        dbuf(7)  = pr(IPM, p);
+        dbuf(8)  = ap.alp;
+        dbuf(9)  = ap.alp * uup[0] * iW - ap.beta[0];
+        dbuf(10) = ap.alp * uup[1] * iW - ap.beta[1];
+        dbuf(11) = ap.alp * uup[2] * iW - ap.beta[2];
+        dbuf(12) = ap.g[0][0]; dbuf(13) = ap.g[0][1]; dbuf(14) = ap.g[0][2];
+        dbuf(15) = ap.g[1][1]; dbuf(16) = ap.g[1][2]; dbuf(17) = ap.g[2][2];
+      });
+      auto hbuf = Kokkos::create_mirror_view_and_copy(HostMemSpace(), dbuf);
+      for (int q = 0; q < 18; ++q) { local_buf[q] = hbuf(q); }
+    }
+  }
+  nrpic::MpiSumArray(local_buf, 18);
+  if (local_buf[0] > 0.5) {
+    const Real inv_c = 1.0 / local_buf[0];
+    punc.active = true;
+    punc.z[0] = local_buf[1] * inv_c;
+    punc.z[1] = local_buf[2] * inv_c;
+    punc.z[2] = local_buf[3] * inv_c;
+    punc.u[0] = local_buf[4] * inv_c;
+    punc.u[1] = local_buf[5] * inv_c;
+    punc.u[2] = local_buf[6] * inv_c;
+    punc.mass = local_buf[7] * inv_c;
+    punc.alp_bg = local_buf[8] * inv_c;
+    punc.v_coord[0] = local_buf[9]  * inv_c;
+    punc.v_coord[1] = local_buf[10] * inv_c;
+    punc.v_coord[2] = local_buf[11] * inv_c;
+    punc.g_dd[0][0] = local_buf[12] * inv_c;
+    punc.g_dd[0][1] = punc.g_dd[1][0] = local_buf[13] * inv_c;
+    punc.g_dd[0][2] = punc.g_dd[2][0] = local_buf[14] * inv_c;
+    punc.g_dd[1][1] = local_buf[15] * inv_c;
+    punc.g_dd[1][2] = punc.g_dd[2][1] = local_buf[16] * inv_c;
+    punc.g_dd[2][2] = local_buf[17] * inv_c;
+    for (int i = 0; i < 3; ++i) {
+      for (int j = 0; j < 3; ++j) {
+        punc.M_dd[i][j] = punc.g_dd[i][j] + punc.u[i] * punc.u[j];
+      }
+    }
+    punc.r_in   = pp->nropt.emri_r_in;
+    punc.r_out  = pp->nropt.emri_r_out;
+    punc.r_soft = pp->nropt.emri_r_soft;
+  }
+}
+
+} // namespace
 
 //----------------------------------------------------------------------------------------
 //! \fn  void Particles::NrpicInit
@@ -110,6 +312,36 @@ void Particles::NrpicInit(ParameterInput *pin) {
       pin->GetOrAddInteger("particles", "variational_nrad", 10);
   if (nropt.variational_nrad < 2) { nropt.variational_nrad = 2; }
   if (nropt.variational_nrad > 16) { nropt.variational_nrad = 16; }
+  // GPU-parallel variational adjoint B-spline ITD, Picard-GLRK, and C^4 EMRI puncture
+  // options (only queried when present so neutral restart parameter dumps stay untouched)
+  if (pin->DoesParameterExist("particles", "variational_itd")) {
+    nropt.variational_itd = pin->GetBoolean("particles", "variational_itd");
+  }
+  if (pin->DoesParameterExist("particles", "picard_glrk")) {
+    nropt.picard_glrk = pin->GetBoolean("particles", "picard_glrk");
+  }
+  if (pin->DoesParameterExist("particles", "picard_sweeps")) {
+    nropt.picard_sweeps = std::max(1, std::min(8, pin->GetInteger("particles", "picard_sweeps")));
+  }
+  if (pin->DoesParameterExist("particles", "emri_puncture")) {
+    nropt.emri_puncture = pin->GetBoolean("particles", "emri_puncture");
+  }
+  if (pin->DoesParameterExist("particles", "emri_r_in")) {
+    nropt.emri_r_in = pin->GetReal("particles", "emri_r_in");
+  }
+  if (pin->DoesParameterExist("particles", "emri_r_out")) {
+    nropt.emri_r_out = pin->GetReal("particles", "emri_r_out");
+  }
+  if (pin->DoesParameterExist("particles", "emri_r_soft")) {
+    nropt.emri_r_soft = std::max(static_cast<Real>(1.0e-8),
+                                 pin->GetReal("particles", "emri_r_soft"));
+  }
+  if (pin->DoesParameterExist("particles", "emri_effective_source")) {
+    nropt.emri_effective_source = pin->GetBoolean("particles", "emri_effective_source");
+  }
+  if (pin->DoesParameterExist("particles", "emri_punc_tag")) {
+    nropt.emri_punc_tag = pin->GetInteger("particles", "emri_punc_tag");
+  }
   nropt.filter_metric_conservative =
       pin->GetOrAddBoolean("particles", "filter_metric_conservative", false);
   if (nropt.variational_pic && (pusher != ParticlesPusher::nrpic_newton)) {
@@ -209,7 +441,10 @@ void Particles::NrpicInit(ParameterInput *pin) {
   {
     // shape of the particle cloud in the deposit, a B-spline of degree one, two or
     // three: cic (two cells per direction), tsc (three), pcs (four)
-    const std::string shp = pin->GetOrAddString("particles", "deposit_shape", "cic");
+    const bool user_set_shape = pin->DoesParameterExist("particles", "deposit_shape");
+    const std::string shp = pin->GetOrAddString(
+        "particles", "deposit_shape",
+        (nropt.variational_itd && !user_set_shape) ? "pcs" : "cic");
     if (shp.compare("cic") == 0) {
       nropt.deposit_shape = 1;
     } else if (shp.compare("tsc") == 0) {
@@ -239,18 +474,33 @@ void Particles::NrpicInit(ParameterInput *pin) {
   nropt.dt_expansion = pin->GetOrAddReal("particles", "dt_expansion", 0.0);
   nropt.field_constraints = pin->GetOrAddBoolean("particles", "field_constraints", false);
   {
+    const bool user_set_interp = pin->DoesParameterExist("particles", "interp");
     std::string itp = pin->GetOrAddString("particles", "interp", "hermite");
+    if (nropt.variational_itd && !user_set_interp) {
+      itp = (nropt.deposit_shape == 2) ? "bspline_itd_tsc" : "bspline_itd_pcs";
+    }
     if (itp == "hermite") {
       nropt.interp_mode = nrpic::InterpMode::hermite;
     } else if (itp == "bspline") {
       nropt.interp_mode = nrpic::InterpMode::bspline;
     } else if (itp == "quintic") {
       nropt.interp_mode = nrpic::InterpMode::quintic;
+    } else if (itp == "bspline_itd_tsc") {
+      nropt.interp_mode = nrpic::InterpMode::bspline_itd_tsc;
+    } else if (itp == "bspline_itd_pcs") {
+      nropt.interp_mode = nrpic::InterpMode::bspline_itd_pcs;
+    } else if (itp == "bspline_itd") {
+      nropt.interp_mode = (nropt.deposit_shape == 2)
+                              ? nrpic::InterpMode::bspline_itd_tsc
+                              : nrpic::InterpMode::bspline_itd_pcs;
     } else {
       std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__ << std::endl
-                << "<particles> interp must be hermite, bspline or quintic" << std::endl;
+                << "<particles> interp must be hermite, bspline, quintic, bspline_itd, "
+                   "bspline_itd_tsc, or bspline_itd_pcs" << std::endl;
       std::exit(EXIT_FAILURE);
     }
+    // Unsharpened positive B-spline ITD (bspline_itd_tsc / bspline_itd_pcs) reads met0/met1
+    // directly so R = P^T holds strictly without pre-sharpening negative lobes.
     nropt.interp_bspline = (itp == "bspline");
     if (nropt.interp_bspline && pm->mb_indcs.ng < 4) {
       std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__ << std::endl
@@ -261,6 +511,18 @@ void Particles::NrpicInit(ParameterInput *pin) {
       std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__ << std::endl
                 << "<particles> interp = quintic needs at least three ghost cells" << std::endl;
       std::exit(EXIT_FAILURE);
+    }
+    if (nropt.variational_itd && (pusher != ParticlesPusher::nrpic_newton)) {
+      if (!pin->DoesParameterExist("particles", "nfilter")) {
+        nropt.nfilter = 0;
+      }
+      if (!nropt.source_stage_extrap) {
+        nropt.source_density = true;
+      }
+      if (nropt.picard_glrk &&
+          !pin->DoesParameterExist("particles", "source_stage_lagrangian")) {
+        nropt.source_stage_lagrangian = true;
+      }
     }
   }
   nr_basename = pin->GetString("job", "basename");
@@ -321,12 +583,18 @@ void Particles::NrpicInit(ParameterInput *pin) {
     Kokkos::realloc(met1, nmb, NRM_NVAR, ncells3, ncells2, ncells1);
     if (!metric_is_static) {
       Kokkos::realloc(met0, nmb, NRM_NVAR, ncells3, ncells2, ncells1);
+      if (nropt.picard_glrk || nropt.variational_itd) {
+        Kokkos::realloc(met_prev, nmb, NRM_NVAR, ncells3, ncells2, ncells1);
+      }
     }
     if (nropt.interp_bspline) {
       Kokkos::realloc(met1s, nmb, NRM_NVAR, ncells3, ncells2, ncells1);
       Kokkos::realloc(met_work, nmb, NRM_NVAR, ncells3, ncells2, ncells1);
       if (!metric_is_static) {
         Kokkos::realloc(met0s, nmb, NRM_NVAR, ncells3, ncells2, ncells1);
+        if (nropt.picard_glrk || nropt.variational_itd) {
+          Kokkos::realloc(met_prevs, nmb, NRM_NVAR, ncells3, ncells2, ncells1);
+        }
       }
     }
   }
@@ -531,13 +799,42 @@ bool Particles::NrpicAdvanceMatterCycle(Driver *pdriver) {
 
 TaskStatus Particles::NrpicSaveMetric(Driver *pdriver, int stage) {
   if (!NrpicBeginCycleMetricState()) return TaskStatus::complete;
+  if (emv.on && emv_refresh_init_gauss) { NrpicEmvRefreshDecStartup(); }
   NrpicAccSaveCentre();     // accretion diagnostics: centre of the spheres at t^n
   if (nropt.metric == NrpicMetric::mesh && !metric_is_static) {
-    std::swap(met0, met1);
-    if (nropt.interp_bspline) { std::swap(met0s, met1s); }
+    if (met_prev.extent_int(0) > 0 && met_dt_prev > 0.0) {
+      auto tmp = met_prev;
+      met_prev = met0;
+      met0 = met1;
+      met1 = tmp;
+      met_prev_valid = true;
+      if (nropt.interp_bspline && met_prevs.extent_int(0) > 0) {
+        auto tmps = met_prevs;
+        met_prevs = met0s;
+        met0s = met1s;
+        met1s = tmps;
+      }
+    } else {
+      std::swap(met0, met1);
+      met_prev_valid = false;
+      if (nropt.interp_bspline) { std::swap(met0s, met1s); }
+    }
   }
   if (emv.on) { NrpicEmvSaveFields(); }
   return TaskStatus::complete;
+}
+
+//----------------------------------------------------------------------------------------
+//! \fn  void Particles::NrpicEmriUpdatePunctureHook
+//! \brief Updates Z4c regular-field-only Kreiss-Oliger puncture profile u_punc using
+//! the current EMRI secondary particle state and C^4 factored Riemann-normal window.
+
+void Particles::NrpicEmriUpdatePunctureHook() {
+  if (!nropt.emri_puncture || nropt.metric != NrpicMetric::mesh) return;
+  if (pmy_pack->pz4c == nullptr) return;
+  nrpic::EmriPunctureData punc;
+  BuildEmriPunctureData(pmy_pack, this, met1, punc);
+  FillZ4cPunctureFieldImpl(pmy_pack->pz4c, pmy_pack, punc);
 }
 
 //----------------------------------------------------------------------------------------
@@ -564,16 +861,195 @@ TaskStatus Particles::NrpicPush(Driver *pdriver, int stage) {
   if (emv.on && !nropt.newton && !nropt.variational_pic) {
     const Real dt = MatterStepDt();
     const Real tnow = MatterStepStartTime();
+    if (emv_stage_pushed) {
+      // Exact telescoping stage-ray Esirkepov already committed the symplectic push
+      // (x^n, u^n) -> (x^{n+1}, u^{n+1}) on the final RK stage so x^{n+1} matches
+      // J_face^{tot} bit-for-bit. Only finish post-push hooks here.
+      emv_stage_pushed = false;
+      push_maxit = emv_stage_maxit;
+      push_unconverged = emv_stage_unconv;
+      if (pert.on && np > 0) { NrpicPerturbKick(tnow + 0.5*dt, tnow + dt); }
+      if (kick.on && np > 0) { NrpicTestKick(); }
+      NrpicAccAfterPush();
+      met_dt_prev = dt;
+      if (nropt.emri_puncture) { NrpicEmriUpdatePunctureHook(); }
+      return TaskStatus::complete;
+    }
     if (pert.on && np > 0) { NrpicPerturbKick(tnow, tnow + 0.5*dt); }
     NrpicEmvPush(dt, true, false);
     if (pert.on && np > 0) { NrpicPerturbKick(tnow + 0.5*dt, tnow + dt); }
     if (kick.on && np > 0) { NrpicTestKick(); }
     NrpicAccAfterPush();
+    met_dt_prev = dt;
+    if (nropt.emri_puncture) { NrpicEmriUpdatePunctureHook(); }
     return TaskStatus::complete;
   }
-  if (np == 0) return TaskStatus::complete;
   const Real dt = MatterStepDt();
   const Real tnow = MatterStepStartTime();
+
+  // GPU-parallel Variational B-spline ITD / Picard-GLRK / EMRI C^4 puncture push path
+  // Note: entered on ALL MPI ranks (even if local np == 0) so EMRI puncture collectives
+  // in BuildEmriPunctureData and NrpicEmriUpdatePunctureHook stay deadlock/truncate-free
+  // and update Z4c::u_punc across every rank's MeshBlocks.
+  if (mesh_metric && !nropt.newton && !nropt.variational_pic &&
+      (nropt.picard_glrk || nropt.variational_itd || nropt.emri_puncture)) {
+    if (pert.on && np > 0) { NrpicPerturbKick(tnow, tnow + 0.5*dt); }
+    auto &indcs = pm->mb_indcs;
+    auto pr = prtcl_rdata;
+    auto pi = prtcl_idata;
+    auto sz = pmy_pack->pmb->mb_size.d_view;
+    const int gids = pmy_pack->gids;
+    const int nmb_pack = pmy_pack->nmb_thispack;
+    const Real tol = nropt.tol;
+    const int maxit = std::max(nropt.maxit, 60);
+    const bool use_gl4 = (nropt.picard_glrk || emv.requested_gl4);
+    const Real alpha_exc = nropt.alpha_exc;
+    const bool zm_null = nropt.zero_mass_null;
+
+    int nah = 0;
+    Real ahc[4][3], ahr2[4];
+    for (int n = 0; n < 4; ++n) {
+      ahc[n][0] = ahc[n][1] = ahc[n][2] = 0.0;
+      ahr2[n] = 0.0;
+    }
+    if (nropt.ah_exc_factor > 0.0 && pmy_pack->pz4c != nullptr) {
+      for (auto &pah : pmy_pack->pz4c->pfastflow) {
+        if (pah->ah_found && nah < 4 && Kokkos::isfinite(pah->rr_min) &&
+            pah->rr_min > 0.0 && pah->rr_min < 4.0*pah->initial_radius) {
+          ahc[nah][0] = pah->center[0];
+          ahc[nah][1] = pah->center[1];
+          ahc[nah][2] = pah->center[2];
+          ahr2[nah] = SQR(nropt.ah_exc_factor*pah->rr_min);
+          ++nah;
+        }
+      }
+    }
+
+    nrpic::EmvMeshMetric mproto;
+    mproto.interp = MapNrpicInterpToEmv(nropt.interp_mode);
+    if (nropt.interp_bspline) {
+      mproto.m1 = met1s;
+      mproto.m0 = metric_is_static ? met1s : met0s;
+      mproto.m_prev = (met_prev_valid && met_prevs.extent_int(0) > 0) ? met_prevs : mproto.m0;
+    } else {
+      mproto.m1 = met1;
+      mproto.m0 = metric_is_static ? met1 : met0;
+      mproto.m_prev = (met_prev_valid && met_prev.extent_int(0) > 0) ? met_prev : mproto.m0;
+    }
+    mproto.is_static = metric_is_static;
+    mproto.has_prev = (!metric_is_static && met_prev_valid &&
+                       (nropt.picard_glrk || nropt.variational_itd) &&
+                       met_dt_prev > 0.0);
+    mproto.dt_ratio = (met_dt_prev > 0.0) ? (dt / met_dt_prev) : 1.0;
+    mproto.ist[0] = indcs.is; mproto.ist[1] = indcs.js; mproto.ist[2] = indcs.ks;
+    mproto.ncell[0] = indcs.nx1 + 2*indcs.ng;
+    mproto.ncell[1] = indcs.nx2 + 2*indcs.ng;
+    mproto.ncell[2] = indcs.nx3 + 2*indcs.ng;
+
+    nrpic::EmriPunctureData punc_data;
+    if (nropt.emri_puncture) {
+      BuildEmriPunctureData(pmy_pack, this, met0.extent_int(0) > 0 ? met0 : met1, punc_data);
+    }
+    const int punc_tag = nropt.emri_punc_tag;
+
+    int nun = 0, mxit = 0;
+    if (np > 0) {
+      Kokkos::parallel_reduce("nrpic_var_itd_push", Kokkos::RangePolicy<DevExeSpace>(0, np),
+      KOKKOS_LAMBDA(const int p, int &lnun, int &lmxit) {
+        if (pi(PGID, p) < 0) return;
+        Real x[3] = {pr(IPX, p), pr(IPY, p), pr(IPZ, p)};
+        Real u[3] = {pr(IPVX, p), pr(IPVY, p), pr(IPVZ, p)};
+        const Real mp = pr(IPM, p);
+        const Real eps = (mp > 0.0 || (mp == 0.0 && !zm_null)) ? 1.0 : 0.0;
+        if (mp < 0.0 && tnow + 0.5*dt < -mp) return;
+        const bool launch = (mp < 0.0 && pr(IPTAU, p) == 0.0);
+        const int m = pi(PGID, p) - gids;
+        if (m < 0 || m >= nmb_pack) return;
+
+        nrpic::EmvMeshMetric met = mproto;
+        met.m = m;
+        met.xmin[0] = sz(m).x1min; met.xmin[1] = sz(m).x2min; met.xmin[2] = sz(m).x3min;
+        met.idx[0] = 1.0/sz(m).dx1; met.idx[1] = 1.0/sz(m).dx2; met.idx[2] = 1.0/sz(m).dx3;
+        if (punc_data.active && (punc_tag < 0 || pi(PTAG, p) == punc_tag)) {
+          met.punc = punc_data;
+        }
+
+        if (launch) {
+          nrpic::AdmPoint ap;
+          met.EvalAt(0.0, x, ap);
+          Real k[3] = {0.0, 0.0, 0.0};
+          Real c2 = 0.0;
+          for (int a = 0; a < 3; ++a) {
+            for (int b = 0; b < 3; ++b) {
+              k[a] += ap.g[a][b]*u[b];
+              c2 += ap.g[a][b]*u[a]*u[b];
+            }
+          }
+          const Real ic = 1.0/sqrt(c2);
+          u[0] = k[0]*ic; u[1] = k[1]*ic; u[2] = k[2]*ic;
+        }
+
+        bool excise = false;
+        int code = -2;
+        if (alpha_exc > 0.0) {
+          nrpic::AdmPoint ap;
+          met.EvalAt(0.0, x, ap);
+          excise = (ap.alp < alpha_exc);
+        }
+        for (int n = 0; n < nah; ++n) {
+          const Real d2 = SQR(x[0] - ahc[n][0]) + SQR(x[1] - ahc[n][1])
+                          + SQR(x[2] - ahc[n][2]);
+          if (d2 < ahr2[n]) {
+            if (!excise) { code = -3; }
+            excise = true;
+          }
+        }
+
+        Real dtau = 0.0;
+        int it = 0;
+        if (!excise) {
+          nrpic::EmvZeroField zf;
+          nrpic::EmvMpNone mpnone;
+          if (use_gl4) {
+            it = nrpic::PushGL4Emv(met, zf, mpnone, dt, tol, maxit, 1, x, u, eps, 0.0, dtau);
+          } else {
+            it = nrpic::PushMidpointEmv(met, zf, mpnone, dt, tol, maxit, 1, x, u, eps, 0.0, dtau);
+          }
+        }
+        if (it < 0) {
+          lnun += 1;
+          it = -it;
+        }
+        lmxit = (it > lmxit) ? it : lmxit;
+        const Real chk = x[0] + x[1] + x[2] + u[0] + u[1] + u[2];
+        if (!Kokkos::isfinite(chk)) {
+          if (!excise) { code = -4; }
+          excise = true;
+        }
+        if (excise) {
+          pi(PGID, p) = code;
+        } else {
+          pr(IPX, p) = x[0]; pr(IPY, p) = x[1]; pr(IPZ, p) = x[2];
+          pr(IPVX, p) = u[0]; pr(IPVY, p) = u[1]; pr(IPVZ, p) = u[2];
+          pr(IPTAU, p) += dtau;
+        }
+      }, Kokkos::Sum<int>(nun), Kokkos::Max<int>(mxit));
+    }
+
+    push_unconverged = nun;
+    push_maxit = mxit;
+    if (pert.on && np > 0) { NrpicPerturbKick(tnow + 0.5*dt, tnow + dt); }
+    if (kick.on && np > 0) { NrpicTestKick(); }
+    NrpicAccAfterPush();
+    met_dt_prev = dt;
+    if (nropt.emri_puncture) { NrpicEmriUpdatePunctureHook(); }
+    return TaskStatus::complete;
+  }
+
+  if (np == 0) {
+    met_dt_prev = dt;
+    return TaskStatus::complete;
+  }
   // perturbing force (nrpic_perturb.cpp): impulse of the first half of the step
   if (pert.on) { NrpicPerturbKick(tnow, tnow + 0.5*dt); }
 
@@ -582,6 +1058,7 @@ TaskStatus Particles::NrpicPush(Driver *pdriver, int stage) {
     if (pert.on) { NrpicPerturbKick(tnow + 0.5*dt, tnow + dt); }
     if (kick.on) { NrpicTestKick(); }
     NrpicAccAfterPush();
+    met_dt_prev = dt;
     return TaskStatus::complete;
   }
 
@@ -778,6 +1255,7 @@ TaskStatus Particles::NrpicPush(Driver *pdriver, int stage) {
   if (pert.on) { NrpicPerturbKick(tnow + 0.5*dt, tnow + dt); }
   if (kick.on) { NrpicTestKick(); }
   NrpicAccAfterPush();      // accretion diagnostics: crossings, pericentre counter
+  met_dt_prev = dt;
 
   return TaskStatus::complete;
 }
@@ -1907,15 +2385,34 @@ void Particles::NrpicDepositSources() {
   proto.ncell[1] = indcs.nx2 + 2*indcs.ng;
   proto.ncell[2] = indcs.nx3 + 2*indcs.ng;
 
+  const bool emri_eff_src = (nropt.emri_puncture && nropt.emri_effective_source && !newton);
+  const int emri_ptag = nropt.emri_punc_tag;
+  nrpic::EmriPunctureData emri_punc;
+  if (emri_eff_src) {
+    BuildEmriPunctureData(pmy_pack, this, met1, emri_punc);
+  }
+
   if (np > 0) {
     Real smw = 0.0;
     Kokkos::parallel_reduce("nrpic_deposit", Kokkos::RangePolicy<DevExeSpace>(0, np),
     KOKKOS_LAMBDA(const int p, Real &lsmw) {
       const int mo = pi(PGID,p) - gids;
+      if (mo < 0 || mo >= nmb) {
+        if (mrank) { daux(0,p) = 0.0; daux(1,p) = 0.0; }
+        return;
+      }
       const Real xp[3] = {pr(IPX,p), pr(IPY,p), pr(IPZ,p)};
       const Real up[3] = {pr(IPVX,p), pr(IPVY,p), pr(IPVZ,p)};
       const Real mp = pr(IPM,p);
-      if (mp <= 0.0) return;        // null particles and tracers carry no sources
+      if (mp <= 0.0) {
+        if (mrank) { daux(0,p) = 0.0; daux(1,p) = 0.0; }
+        return;        // null particles and tracers carry no sources
+      }
+      if (emri_eff_src && emri_punc.active &&
+          (emri_ptag < 0 || pi(PTAG, p) == emri_ptag)) {
+        if (mrank) { daux(0,p) = 0.0; daux(1,p) = 0.0; }
+        return;  // deposited below with C^4 proper-metric Wendland effective source
+      }
 
       // Lorentz factor from the metric reconstructed at the particle
       nrpic::MeshMetric met = proto;
@@ -1933,7 +2430,10 @@ void Particles::NrpicDepositSources() {
           const Real chi_p = (det_g > 0.0) ? pow(det_g, -1.0 / 3.0) : 0.0;
           if (chi_p < emv_freeze_chi) { frozen = true; }
         }
-        if (frozen) return;
+        if (frozen) {
+          if (mrank) { daux(0,p) = 0.0; daux(1,p) = 0.0; }
+          return;
+        }
       }
       Real gi[3][3], uup[3];
       nrpic::Inv3Sym(ap.g, gi);
@@ -2227,6 +2727,89 @@ void Particles::NrpicDepositSources() {
     sum_mw = smw;
   }
   thread_dep.End(dep);
+  // Optional C^4 proper-metric Wendland effective source for EMRI puncture secondary
+  if (emri_eff_src && emri_punc.active) {
+    Real gi_bg[3][3], uup_bg[3];
+    nrpic::Inv3Sym(emri_punc.g_dd, gi_bg);
+    const Real W_p = nrpic::LorentzFactor(gi_bg, emri_punc.u, uup_bg);
+    const Real iW_p = 1.0 / fmax(W_p, 1.0e-300);
+    const Real mp_p = emri_punc.mass;
+    Real q_p[Tmunu::N_Tmunu];
+    q_p[Tmunu::I_Tmunu_E]   = mp_p * W_p;
+    q_p[Tmunu::I_Tmunu_Sx]  = mp_p * emri_punc.u[0];
+    q_p[Tmunu::I_Tmunu_Sy]  = mp_p * emri_punc.u[1];
+    q_p[Tmunu::I_Tmunu_Sz]  = mp_p * emri_punc.u[2];
+    q_p[Tmunu::I_Tmunu_Sxx] = mp_p * emri_punc.u[0]*emri_punc.u[0]*iW_p;
+    q_p[Tmunu::I_Tmunu_Sxy] = mp_p * emri_punc.u[0]*emri_punc.u[1]*iW_p;
+    q_p[Tmunu::I_Tmunu_Sxz] = mp_p * emri_punc.u[0]*emri_punc.u[2]*iW_p;
+    q_p[Tmunu::I_Tmunu_Syy] = mp_p * emri_punc.u[1]*emri_punc.u[1]*iW_p;
+    q_p[Tmunu::I_Tmunu_Syz] = mp_p * emri_punc.u[1]*emri_punc.u[2]*iW_p;
+    q_p[Tmunu::I_Tmunu_Szz] = mp_p * emri_punc.u[2]*emri_punc.u[2]*iW_p;
+    const int n1_e = indcs.nx1, n2_e = indcs.nx2, n3_e = indcs.nx3;
+    const int ncell_e = nmb * n3_e * n2_e * n1_e;
+    const Real inv_ro2 = 1.0 / fmax(emri_punc.r_out * emri_punc.r_out, 1.0e-24);
+    Real wsum = 0.0;
+    if (ncell_e > 0) {
+      Kokkos::parallel_reduce("nrpic_emri_wnorm", Kokkos::RangePolicy<DevExeSpace>(0, ncell_e),
+      KOKKOS_LAMBDA(const int idx, Real &lw) {
+        int m = idx / (n3_e * n2_e * n1_e);
+        int rem = idx - m * (n3_e * n2_e * n1_e);
+        int k = ks + rem / (n2_e * n1_e);
+        rem -= (k - ks) * (n2_e * n1_e);
+        int j = js + rem / n1_e;
+        int i = is + rem - (j - js) * n1_e;
+        const Real dx[3] = {
+          sz(m).x1min + (i - is + 0.5)*sz(m).dx1 - emri_punc.z[0],
+          sz(m).x2min + (j - js + 0.5)*sz(m).dx2 - emri_punc.z[1],
+          sz(m).x3min + (k - ks + 0.5)*sz(m).dx3 - emri_punc.z[2]
+        };
+        Real s2 = 0.0;
+        for (int a = 0; a < 3; ++a) {
+          for (int b = 0; b < 3; ++b) { s2 += emri_punc.M_dd[a][b]*dx[a]*dx[b]; }
+        }
+        const Real t2 = s2 * inv_ro2;
+        if (t2 < 1.0) {
+          const Real om = 1.0 - t2;
+          const Real ker = om*om*om*om*om;  // C^4 positive compact Wendland-type kernel
+          lw += ker * sz(m).dx1 * sz(m).dx2 * sz(m).dx3;
+        }
+      }, Kokkos::Sum<Real>(wsum));
+    }
+    nrpic::MpiSum({&wsum});
+    if (wsum > 1.0e-300) {
+      const Real inv_wsum = 1.0 / wsum;
+      if (ncell_e > 0) {
+        par_for("nrpic_emri_wdep", DevExeSpace(), 0, ncell_e - 1, KOKKOS_LAMBDA(const int idx) {
+          int m = idx / (n3_e * n2_e * n1_e);
+          int rem = idx - m * (n3_e * n2_e * n1_e);
+          int k = ks + rem / (n2_e * n1_e);
+          rem -= (k - ks) * (n2_e * n1_e);
+          int j = js + rem / n1_e;
+          int i = is + rem - (j - js) * n1_e;
+          const Real dx[3] = {
+            sz(m).x1min + (i - is + 0.5)*sz(m).dx1 - emri_punc.z[0],
+            sz(m).x2min + (j - js + 0.5)*sz(m).dx2 - emri_punc.z[1],
+            sz(m).x3min + (k - ks + 0.5)*sz(m).dx3 - emri_punc.z[2]
+          };
+          Real s2 = 0.0;
+          for (int a = 0; a < 3; ++a) {
+            for (int b = 0; b < 3; ++b) { s2 += emri_punc.M_dd[a][b]*dx[a]*dx[b]; }
+          }
+          const Real t2 = s2 * inv_ro2;
+          if (t2 < 1.0) {
+            const Real om = 1.0 - t2;
+            const Real wv = om*om*om*om*om * inv_wsum;
+            for (int n = 0; n < Tmunu::N_Tmunu; ++n) {
+              tm(m, n, k, j, i) += wv * q_p[n];
+            }
+          }
+        });
+      }
+      if (!mrank || global_variable::my_rank == 0) {
+        sum_mw += mp_p * W_p;
+      }
+    }
+  }
   if (pusher == ParticlesPusher::nrpic_vlasov &&
       !(vlv != nullptr && vlv->opt.packet_mode)) {
     NrpicVlasovDepositLoop(tm, sum_mw);
@@ -3240,11 +3823,12 @@ TaskStatus Particles::NrpicStageDeposit(Driver *pdriver, int stage) {
   if (cs <= 0.0) {
     return TaskStatus::complete;
   }
+  Mesh *pm = pmy_pack->pmesh;
   const int np = nprtcl_thispack;
-  if (np <= 0) {
+  const int np_global = nr_multirank ? pm->nprtcl_total : np;
+  if (np_global <= 0) {
     return TaskStatus::complete;
   }
-  Mesh *pm = pmy_pack->pmesh;
   const Real dt_s = cs * pm->dt;
   if (dt_s <= 0.0) {
     return TaskStatus::complete;
@@ -3255,24 +3839,28 @@ TaskStatus Particles::NrpicStageDeposit(Driver *pdriver, int stage) {
   if (nropt.interp_bspline) { NrpicSharpenMetric(met1, met1s); }
 
   // Save particle state & deposit diagnostics so this stage deposit is side-effect free
-  if (static_cast<int>(stage_rdata_save.extent(0)) != nrdata ||
-      static_cast<int>(stage_rdata_save.extent(1)) < np) {
-    Kokkos::realloc(stage_rdata_save, nrdata, np);
-  }
-  if (static_cast<int>(stage_idata_save.extent(0)) != nidata ||
-      static_cast<int>(stage_idata_save.extent(1)) < np) {
-    Kokkos::realloc(stage_idata_save, nidata, np);
-  }
   auto pr = prtcl_rdata;
   auto pi = prtcl_idata;
+  const int nr = nrdata, ni = nidata;
+  if (np > 0) {
+    if (static_cast<int>(stage_rdata_save.extent(0)) != nrdata ||
+        static_cast<int>(stage_rdata_save.extent(1)) < np) {
+      Kokkos::realloc(stage_rdata_save, nrdata, np);
+    }
+    if (static_cast<int>(stage_idata_save.extent(0)) != nidata ||
+        static_cast<int>(stage_idata_save.extent(1)) < np) {
+      Kokkos::realloc(stage_idata_save, nidata, np);
+    }
+    auto rs = stage_rdata_save;
+    auto isav = stage_idata_save;
+    par_for("nrpic_stage_save", DevExeSpace(), 0, np - 1,
+    KOKKOS_LAMBDA(const int p) {
+      for (int v=0; v<nr; ++v) { rs(v,p) = pr(v,p); }
+      for (int v=0; v<ni; ++v) { isav(v,p) = pi(v,p); }
+    });
+  }
   auto rs = stage_rdata_save;
   auto isav = stage_idata_save;
-  const int nr = nrdata, ni = nidata;
-  par_for("nrpic_stage_save", DevExeSpace(), 0, np - 1,
-  KOKKOS_LAMBDA(const int p) {
-    for (int v=0; v<nr; ++v) { rs(v,p) = pr(v,p); }
-    for (int v=0; v<ni; ++v) { isav(v,p) = pi(v,p); }
-  });
   const Real save_sum_mw = sum_mw;
   const Real save_dep[4] = {dep_sum[0], dep_sum[1], dep_sum[2], dep_sum[3]};
   const Real save_filt[4] = {dep_sum_filt[0], dep_sum_filt[1], dep_sum_filt[2], dep_sum_filt[3]};
@@ -3280,13 +3868,74 @@ TaskStatus Particles::NrpicStageDeposit(Driver *pdriver, int stage) {
   const long save_nbad = n_bad_det_total;
   const int  save_nrep = n_bad_det_reports;
 
-  // Symplectic midpoint prediction from (x^n, u^n) to (x(t^n + c_s dt), u(t^n + c_s dt))
+  // Symplectic midpoint or GL4 prediction from (x^n, u^n) to (x(t^n + c_s dt), u(t^n + c_s dt))
   auto &indcs = pm->mb_indcs;
+  const int gids_pack = pmy_pack->gids;
+  const int nmb_pack = pmy_pack->nmb_thispack;
   if (nropt.variational_pic) {
     NrpicVariationalPush(dt_s, false);
+  } else if (nropt.picard_glrk || nropt.variational_itd || nropt.emri_puncture) {
+    auto sz = pmy_pack->pmb->mb_size.d_view;
+    const int gids = gids_pack;
+    const Real tol = nropt.tol;
+    const int maxit = std::max(nropt.maxit, 60);
+    const bool use_gl4 = (nropt.picard_glrk || emv.requested_gl4);
+    nrpic::EmvMeshMetric mproto;
+    mproto.interp = MapNrpicInterpToEmv(nropt.interp_mode);
+    if (nropt.interp_bspline) {
+      mproto.m0 = met0s;
+      mproto.m1 = met1s;
+      mproto.m_prev = (met_prev_valid && met_prevs.extent_int(0) > 0) ? met_prevs : met0s;
+    } else {
+      mproto.m0 = met0;
+      mproto.m1 = met1;
+      mproto.m_prev = (met_prev_valid && met_prev.extent_int(0) > 0) ? met_prev : met0;
+    }
+    mproto.is_static = false;
+    mproto.has_prev = (met_prev_valid && (nropt.picard_glrk || nropt.variational_itd) &&
+                       met_dt_prev > 0.0);
+    mproto.dt_ratio = (met_dt_prev > 0.0) ? (dt_s / met_dt_prev) : 1.0;
+    mproto.ist[0] = indcs.is; mproto.ist[1] = indcs.js; mproto.ist[2] = indcs.ks;
+    mproto.ncell[0] = indcs.nx1 + 2*indcs.ng;
+    mproto.ncell[1] = indcs.nx2 + 2*indcs.ng;
+    mproto.ncell[2] = indcs.nx3 + 2*indcs.ng;
+
+    nrpic::EmriPunctureData punc_data;
+    if (nropt.emri_puncture) {
+      BuildEmriPunctureData(pmy_pack, this, met0, punc_data);
+    }
+    const int punc_tag = nropt.emri_punc_tag;
+
+    if (np > 0) {
+      par_for("nrpic_stage_pred_var", DevExeSpace(), 0, np - 1,
+      KOKKOS_LAMBDA(const int p) {
+        if (pr(IPM, p) <= 0.0) return;
+        const int m = pi(PGID, p) - gids;
+        if (m < 0 || m >= nmb_pack) return;
+        Real x[3] = {pr(IPX, p), pr(IPY, p), pr(IPZ, p)};
+        Real u[3] = {pr(IPVX, p), pr(IPVY, p), pr(IPVZ, p)};
+        nrpic::EmvMeshMetric met = mproto;
+        met.m = m;
+        met.xmin[0] = sz(m).x1min; met.xmin[1] = sz(m).x2min; met.xmin[2] = sz(m).x3min;
+        met.idx[0] = 1.0/sz(m).dx1; met.idx[1] = 1.0/sz(m).dx2; met.idx[2] = 1.0/sz(m).dx3;
+        if (punc_data.active && (punc_tag < 0 || pi(PTAG, p) == punc_tag)) {
+          met.punc = punc_data;
+        }
+        nrpic::EmvZeroField zf;
+        nrpic::EmvMpNone mpnone;
+        Real dtau = 0.0;
+        if (use_gl4) {
+          (void) nrpic::PushGL4Emv(met, zf, mpnone, dt_s, tol, maxit, 1, x, u, 1.0, 0.0, dtau);
+        } else {
+          (void) nrpic::PushMidpointEmv(met, zf, mpnone, dt_s, tol, maxit, 1, x, u, 1.0, 0.0, dtau);
+        }
+        pr(IPX, p) = x[0]; pr(IPY, p) = x[1]; pr(IPZ, p) = x[2];
+        pr(IPVX, p) = u[0]; pr(IPVY, p) = u[1]; pr(IPVZ, p) = u[2];
+      });
+    }
   } else {
     auto sz = pmy_pack->pmb->mb_size.d_view;
-    const int gids = pmy_pack->gids;
+    const int gids = gids_pack;
     const Real tol = nropt.tol;
     const int maxit = nropt.maxit;
     nrpic::MeshMetric proto;
@@ -3304,26 +3953,41 @@ TaskStatus Particles::NrpicStageDeposit(Driver *pdriver, int stage) {
     proto.ncell[1] = indcs.nx2 + 2*indcs.ng;
     proto.ncell[2] = indcs.nx3 + 2*indcs.ng;
 
-    par_for("nrpic_stage_pred", DevExeSpace(), 0, np - 1,
-    KOKKOS_LAMBDA(const int p) {
-      if (pr(IPM,p) <= 0.0) return;
-      const int m = pi(PGID,p) - gids;
-      if (m < 0) return;
-      Real x[3] = {pr(IPX,p), pr(IPY,p), pr(IPZ,p)};
-      Real u[3] = {pr(IPVX,p), pr(IPVY,p), pr(IPVZ,p)};
-      nrpic::MeshMetric met = proto;
-      met.m = m;
-      met.xmin[0] = sz(m).x1min; met.xmin[1] = sz(m).x2min; met.xmin[2] = sz(m).x3min;
-      met.idx[0] = 1.0/sz(m).dx1; met.idx[1] = 1.0/sz(m).dx2; met.idx[2] = 1.0/sz(m).dx3;
-      Real dtau = 0.0;
-      (void) nrpic::PushMidpoint(met, dt_s, tol, maxit, x, u, 1.0, dtau);
-      pr(IPX,p) = x[0]; pr(IPY,p) = x[1]; pr(IPZ,p) = x[2];
-      pr(IPVX,p) = u[0]; pr(IPVY,p) = u[1]; pr(IPVZ,p) = u[2];
-    });
+    if (np > 0) {
+      par_for("nrpic_stage_pred", DevExeSpace(), 0, np - 1,
+      KOKKOS_LAMBDA(const int p) {
+        if (pr(IPM,p) <= 0.0) return;
+        const int m = pi(PGID,p) - gids;
+        if (m < 0 || m >= nmb_pack) return;
+        Real x[3] = {pr(IPX,p), pr(IPY,p), pr(IPZ,p)};
+        Real u[3] = {pr(IPVX,p), pr(IPVY,p), pr(IPVZ,p)};
+        nrpic::MeshMetric met = proto;
+        met.m = m;
+        met.xmin[0] = sz(m).x1min; met.xmin[1] = sz(m).x2min; met.xmin[2] = sz(m).x3min;
+        met.idx[0] = 1.0/sz(m).dx1; met.idx[1] = 1.0/sz(m).dx2; met.idx[2] = 1.0/sz(m).dx3;
+        Real dtau = 0.0;
+        (void) nrpic::PushMidpoint(met, dt_s, tol, maxit, x, u, 1.0, dtau);
+        pr(IPX,p) = x[0]; pr(IPY,p) = x[1]; pr(IPZ,p) = x[2];
+        pr(IPVX,p) = u[0]; pr(IPVY,p) = u[1]; pr(IPVZ,p) = u[2];
+      });
+    }
   }
   NrpicAssignBlocks();
+  // Trial stage push does not migrate particles across ranks: keep saved local MeshBlock
+  // GID if a particle stepped onto a remote rank (c_s*dt stays inside its ghost halo, and
+  // NrpicMpiDepositRemote forwards off-rank cloud cells automatically).
+  if (np > 0) {
+    par_for("nrpic_stage_clamp_gid", DevExeSpace(), 0, np - 1,
+    KOKKOS_LAMBDA(const int p) {
+      const int g = pi(PGID, p);
+      if (g >= 0 && (g < gids_pack || g >= gids_pack + nmb_pack)) {
+        pi(PGID, p) = isav(PGID, p);
+      }
+    });
+  }
 
   // Deposit + filter at predicted stage position, then copy densitized sources into u_tmunu_step
+  if (nropt.emri_puncture) { NrpicEmriUpdatePunctureHook(); }
   NrpicDepositSources();
   NrpicFilterSources();
   if (!pmy_pack->ptmunu->step_density) {
@@ -3335,22 +3999,26 @@ TaskStatus Particles::NrpicStageDeposit(Driver *pdriver, int stage) {
   auto m1 = met1;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
   const int ie = indcs.ie, je = indcs.je, ke = indcs.ke;
-  const int nmb1 = pmy_pack->nmb_thispack - 1;
+  const int nmb1 = nmb_pack - 1;
   const int nv1 = Tmunu::N_Tmunu - 1;
-  par_for("nrpic_stage_copy", DevExeSpace(), 0, nmb1, 0, nv1, ks, ke, js, je, is, ie,
-  KOKKOS_LAMBDA(const int m, const int n, const int k, const int j, const int i) {
-    const Real det = adm::SpatialDet(m1(m,NRM_GXX,k,j,i), m1(m,NRM_GXY,k,j,i),
-                                     m1(m,NRM_GXZ,k,j,i), m1(m,NRM_GYY,k,j,i),
-                                     m1(m,NRM_GYZ,k,j,i), m1(m,NRM_GZZ,k,j,i));
-    ts(m,n,k,j,i) = (det > 0.0 && det < 1.0e300) ? tm(m,n,k,j,i)*sqrt(det) : 0.0;
-  });
+  if (nmb_pack > 0) {
+    par_for("nrpic_stage_copy", DevExeSpace(), 0, nmb1, 0, nv1, ks, ke, js, je, is, ie,
+    KOKKOS_LAMBDA(const int m, const int n, const int k, const int j, const int i) {
+      const Real det = adm::SpatialDet(m1(m,NRM_GXX,k,j,i), m1(m,NRM_GXY,k,j,i),
+                                       m1(m,NRM_GXZ,k,j,i), m1(m,NRM_GYY,k,j,i),
+                                       m1(m,NRM_GYZ,k,j,i), m1(m,NRM_GZZ,k,j,i));
+      ts(m,n,k,j,i) = (det > 0.0 && det < 1.0e300) ? tm(m,n,k,j,i)*sqrt(det) : 0.0;
+    });
+  }
 
   // Restore exact t^n particle state & diagnostics
-  par_for("nrpic_stage_restore", DevExeSpace(), 0, np - 1,
-  KOKKOS_LAMBDA(const int p) {
-    for (int v=0; v<nr; ++v) { pr(v,p) = rs(v,p); }
-    for (int v=0; v<ni; ++v) { pi(v,p) = isav(v,p); }
-  });
+  if (np > 0) {
+    par_for("nrpic_stage_restore", DevExeSpace(), 0, np - 1,
+    KOKKOS_LAMBDA(const int p) {
+      for (int v=0; v<nr; ++v) { pr(v,p) = rs(v,p); }
+      for (int v=0; v<ni; ++v) { pi(v,p) = isav(v,p); }
+    });
+  }
   sum_mw = save_sum_mw;
   for (int n=0; n<4; ++n) {
     dep_sum[n] = save_dep[n];
@@ -3494,8 +4162,25 @@ void Particles::NrpicInitializeSources() {
   if (pz4c != nullptr) {
     pz4c->Z4cToADM(pmy_pack);
   }
+  // Reset 3-level quadratic metric history on startup / restart / AMR regrid
+  met_prev_valid = false;
+  met_dt_prev = 0.0;
+  if (!metric_is_static && (nropt.picard_glrk || nropt.variational_itd)) {
+    auto &indcs = pmy_pack->pmesh->mb_indcs;
+    const int nmb_req = std::max(pmy_pack->nmb_thispack, pmy_pack->pmesh->nmb_maxperrank);
+    const int n1 = indcs.nx1 + 2*indcs.ng;
+    const int n2 = indcs.nx2 + 2*indcs.ng;
+    const int n3 = indcs.nx3 + 2*indcs.ng;
+    if (met_prev.extent_int(0) < nmb_req) {
+      Kokkos::realloc(met_prev, nmb_req, NRM_NVAR, n3, n2, n1);
+    }
+    if (nropt.interp_bspline && met_prevs.extent_int(0) < nmb_req) {
+      Kokkos::realloc(met_prevs, nmb_req, NRM_NVAR, n3, n2, n1);
+    }
+  }
   NrpicFillMetric(met1);
   if (nropt.interp_bspline) { NrpicSharpenMetric(met1, met1s); }
+  if (nropt.emri_puncture) { NrpicEmriUpdatePunctureHook(); }
   if (pusher == ParticlesPusher::nrpic_vlasov) {
     NrpicVlasovInitializeOnMesh();
   } else {

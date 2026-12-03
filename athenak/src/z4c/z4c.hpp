@@ -8,6 +8,7 @@
 //! \file z4c.hpp
 //! \brief definitions for Z4c class
 
+#include <cstdint>
 #include <map>
 #include <memory>    // make_unique, unique_ptr
 #include <list>
@@ -90,6 +91,41 @@ class Z4c {
   DvceArray5D<Real> coarse_u0; // coarse representation of z4c solution
   DvceArray5D<Real> u_weyl; // weyl scalars
   DvceArray5D<Real> coarse_u_weyl; // coarse representation of weyl scalars
+
+  // Regular-field-only Kreiss-Oliger subtraction field for C^4 EMRI puncture /
+  // split-metric / well-balanced backgrounds: KO acts on (u0 - u_punc) when enabled.
+  DvceArray5D<Real> u_punc;
+  bool use_punc_ko = false;
+  void AllocatePunctureField();
+  void ZeroPunctureField();
+  void EnablePunctureKO(bool flag);
+
+  // A-posteriori subcell-limited / MOOD / FOFC fallback options & device masks
+  struct SubcellOptions {
+    bool enable = false;         // <z4c> subcell_limit = true or fofc = true
+    Real alpha_min = 1.0e-6;     // GR-PAD lapse positivity threshold
+    Real chi_min = 1.0e-5;       // GR-PAD conformal factor positivity threshold
+    Real eps_gamma = 1.0e-6;     // GR-PAD Sylvester / det(gtilde) threshold
+    Real theta_max = 10.0;       // GR-PAD |Theta| cap (combined with 0.5/dx)
+    Real nad_rel = 1.0e-3;       // relaxed-NAD relative tolerance
+    Real nad_abs = 1.0e-5;       // relaxed-NAD absolute floor
+    bool use_nad = true;         // enable 3x3x3 relaxed DMP oscillation check
+    bool use_sed = true;         // moncen Smooth Extrema Detector veto on NAD
+    Real eta_rusanov = 0.35;     // characteristic-scaled Rusanov stabilization coeff
+    int halo_radius = 2;         // 0, 1, or 2 (3D convex halo theta in {1,3/4,1/2,1/4,0})
+    bool limit_sources = true;   // project matter T_munu onto Dominant Energy Cone
+    bool amr_lock = true;        // forbid AMR derefinement on blocks with theta > 0
+    void Read(ParameterInput *pin);
+  };
+  SubcellOptions subcell;
+  DvceArray4D<int> subcell_raw;
+  DvceArray4D<Real> subcell_theta;
+  std::int64_t n_subcell_last = 0;
+  std::int64_t n_subcell_raw_last = 0;
+  std::int64_t n_subcell_total = 0;
+  void EnsureSubcellBuffers();
+  TaskStatus SubcellFallback(Driver *d, int stage);
+  void InitGPGGauge(MeshBlockPack *pmbp);
 
   struct ADM_vars {
     AthenaTensor<Real, TensorSymm::NONE, 3, 0> psi4;

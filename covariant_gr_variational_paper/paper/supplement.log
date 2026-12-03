@@ -393,9 +393,9 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 32.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [1] [2] (supplement.bbl) [3]
-(supplement.aux)
+) [1] [2] [3] [4] [5] [6] [7]
+(supplement.bbl) (supplement.aux)
 Package rerunfilecheck Info: File `supplement.out' has not changed.
-(rerunfilecheck)             Checksum: C09533D1B422E0951245EE8A040F4A2B;1746.
+(rerunfilecheck)             Checksum: FDD50938E9A59532511F28119AA6A3FF;3703.
  )
-Output written on supplement.xdv (3 pages, 87860 bytes).
+Output written on supplement.xdv (7 pages, 208352 bytes).

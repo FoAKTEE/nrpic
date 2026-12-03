@@ -61,8 +61,15 @@ void Z4c::QueueZ4cTasks() {
   }
   pnr->QueueTask(&Z4c::Z4cBoundaryRHS, this, Z4c_SomBC, "Z4c_SomBC", Task_Run,
                  {Z4c_CalcRHS});
-  pnr->QueueTask(&Z4c::ExpRKUpdate, this, Z4c_ExplRK, "Z4c_ExplRK", Task_Run,
-                 {Z4c_SomBC},{MHD_EField, SF_Kick, Max_SomBC, Max_SetTmunu});
+  if (subcell.enable) {
+    pnr->QueueTask(&Z4c::SubcellFallback, this, Z4c_Subcell, "Z4c_Subcell", Task_Run,
+                   {Z4c_SomBC});
+    pnr->QueueTask(&Z4c::ExpRKUpdate, this, Z4c_ExplRK, "Z4c_ExplRK", Task_Run,
+                   {Z4c_Subcell},{MHD_EField, SF_Kick, Max_SomBC, Max_SetTmunu});
+  } else {
+    pnr->QueueTask(&Z4c::ExpRKUpdate, this, Z4c_ExplRK, "Z4c_ExplRK", Task_Run,
+                   {Z4c_SomBC},{MHD_EField, SF_Kick, Max_SomBC, Max_SetTmunu});
+  }
   if (pmy_pack->pz4c->opt.floor_chi) {
     pnr->QueueTask(&Z4c::Z4cFloorChi, this, Z4c_ChiFloor, "Z4c_ChiFloor", Task_Run,
                    {Z4c_ExplRK});

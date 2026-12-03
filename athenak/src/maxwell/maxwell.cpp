@@ -26,6 +26,10 @@
 #include "z4c/tmunu.hpp"
 #include "maxwell/maxwell.hpp"
 
+#if MPI_PARALLEL_ENABLED
+#include <mpi.h>
+#endif
+
 namespace maxwell {
 
 char const * const Maxwell::EM_names[Maxwell::nmaxwell] = {
@@ -62,19 +66,46 @@ Maxwell::Maxwell(MeshBlockPack *ppack, ParameterInput *pin) :
   coarse_u_j("coarse_u_j_maxwell", 1, 1, 1, 1, 1),
   u_aux("u_aux_maxwell", 1, 1, 1, 1, 1),
   u_div("u_div_maxwell", 1, 1, 1, 1, 1),
+  e_face("e_fc_maxwell", 1, 1, 1, 1),
+  b_face("b_fc_maxwell", 1, 1, 1, 1),
+  e_face_1("e_fc1_maxwell", 1, 1, 1, 1),
+  b_face_1("b_fc1_maxwell", 1, 1, 1, 1),
+  e_face_old("e_fc_old_maxwell", 1, 1, 1, 1),
+  b_face_old("b_fc_old_maxwell", 1, 1, 1, 1),
+  j_face("j_fc_maxwell", 1, 1, 1, 1),
+  coarse_e_face("ce_fc_maxwell", 1, 1, 1, 1),
+  coarse_b_face("cb_fc_maxwell", 1, 1, 1, 1),
+  efld_edge("efld_edge_maxwell", 1, 1, 1, 1),
+  hfld_edge("hfld_edge_maxwell", 1, 1, 1, 1),
+  dec_proj_work("dec_proj_work", 1, 1, 1, 1, 1),
+  coarse_dec_proj("coarse_dec_proj", 1, 1, 1, 1, 1),
   pmy_pack(ppack) {
   Mesh *pm = pmy_pack->pmesh;
   auto &indcs = pm->mb_indcs;
   const int ng = indcs.ng;
 
   // ---- Parse <maxwell> run-time options
+  bool mode_dec = false;
+  if (pin->DoesParameterExist("maxwell", "mode")) {
+    const std::string mstr = pin->GetString("maxwell", "mode");
+    if (mstr == "dec" || mstr == "staggered" || mstr == "ct") {
+      mode_dec = true;
+    } else if (mstr != "collocated" && mstr != "cc") {
+      MaxFatal("<maxwell> mode = '" + mstr + "' not recognized (collocated, dec)");
+    }
+  }
+  if (mode_dec || pin->DoesParameterExist("maxwell", "dec_staggered")) {
+    opt.dec_staggered = pin->GetOrAddBoolean("maxwell", "dec_staggered", mode_dec);
+  }
   opt.couple = pin->GetOrAddBoolean("maxwell", "couple", pmy_pack->pz4c != nullptr);
   opt.evolve = pin->GetOrAddBoolean("maxwell", "evolve", true);
   opt.fd_order = pin->GetOrAddInteger("maxwell", "fd_order", 0);
-  const Real default_diss = (pmy_pack->pz4c != nullptr) ? pmy_pack->pz4c->opt.diss : 0.0;
+  const Real default_diss = opt.dec_staggered
+      ? static_cast<Real>(0.0)
+      : ((pmy_pack->pz4c != nullptr) ? pmy_pack->pz4c->opt.diss : 0.0);
   opt.diss = pin->GetOrAddReal("maxwell", "diss", default_diss);
-  opt.clean_e = pin->GetOrAddBoolean("maxwell", "clean_e", true);
-  opt.clean_b = pin->GetOrAddBoolean("maxwell", "clean_b", true);
+  opt.clean_e = pin->GetOrAddBoolean("maxwell", "clean_e", !opt.dec_staggered);
+  opt.clean_b = pin->GetOrAddBoolean("maxwell", "clean_b", !opt.dec_staggered);
   opt.kappa_e = pin->GetOrAddReal("maxwell", "kappa_e", 1.0);
   opt.kappa_b = pin->GetOrAddReal("maxwell", "kappa_b", 1.0);
   opt.ch_speed = pin->GetOrAddReal("maxwell", "ch_speed", 1.0);
@@ -92,6 +123,12 @@ Maxwell::Maxwell(MeshBlockPack *ppack, ParameterInput *pin) :
   opt.hist_dcycle = pin->GetOrAddInteger("maxwell", "hist_dcycle", 1);
   opt.dump_dcycle = pin->GetOrAddInteger("maxwell", "dump_dcycle", 0);
   opt.dump_dt = pin->GetOrAddReal("maxwell", "dump_dt", -1.0);
+  if (opt.dec_staggered) {
+    opt.dec_project_init = pin->GetOrAddBoolean("maxwell", "dec_project_init", true);
+    opt.dec_upwind = pin->GetOrAddReal("maxwell", "dec_upwind", 0.5);
+    opt.dec_proj_iters = pin->GetOrAddInteger("maxwell", "dec_proj_iters", 600);
+    opt.dec_proj_tol = pin->GetOrAddReal("maxwell", "dec_proj_tol", 1.0e-13);
+  }
   basename = pin->GetString("job", "basename");
 
   // ---- Validate finite-difference and dissipation stencil orders
@@ -196,12 +233,22 @@ Maxwell::Maxwell(MeshBlockPack *ppack, ParameterInput *pin) :
 
   pbval_j = new MeshBoundaryValuesCC(ppack, pin, false);
   pbval_j->InitializeBuffers(nemj);
+
+  if (opt.dec_staggered) {
+    EnsureDecBuffers();
+    pbval_e = new MeshBoundaryValuesFC(ppack, pin);
+    pbval_e->InitializeBuffers(3);
+    pbval_b = new MeshBoundaryValuesFC(ppack, pin);
+    pbval_b->InitializeBuffers(3);
+  }
 }
 
 //----------------------------------------------------------------------------------------
 // Destructor
 
 Maxwell::~Maxwell() {
+  delete pbval_b;
+  delete pbval_e;
   delete pbval_u;
   delete pbval_j;
 }
@@ -227,8 +274,17 @@ void Maxwell::QueueTasks() {
                  {Max_CalcRHS});
   pnr->QueueTask(&Maxwell::SetTmunu, this, Max_SetTmunu, "Max_SetTmunu", Task_Run,
                  {Max_CopyU}, {MHD_SetTmunu, SF_SetTmunu});
-  pnr->QueueTask(&Maxwell::ExpRKUpdate, this, Max_ExplRK, "Max_ExplRK", Task_Run,
-                 {Max_SomBC, Max_SetTmunu});
+  if (opt.dec_staggered) {
+    pnr->QueueTask(&Maxwell::SendEdge, this, Max_SendEdge, "Max_SendEdge", Task_Run,
+                   {Max_SomBC});
+    pnr->QueueTask(&Maxwell::RecvEdge, this, Max_RecvEdge, "Max_RecvEdge", Task_Run,
+                   {Max_SendEdge});
+    pnr->QueueTask(&Maxwell::ExpRKUpdate, this, Max_ExplRK, "Max_ExplRK", Task_Run,
+                   {Max_RecvEdge, Max_SetTmunu});
+  } else {
+    pnr->QueueTask(&Maxwell::ExpRKUpdate, this, Max_ExplRK, "Max_ExplRK", Task_Run,
+                   {Max_SomBC, Max_SetTmunu});
+  }
   pnr->QueueTask(&Maxwell::RestrictU, this, Max_RestU, "Max_RestU", Task_Run,
                  {Max_ExplRK});
   pnr->QueueTask(&Maxwell::SendU, this, Max_SendU, "Max_SendU", Task_Run, {Max_RestU});
@@ -251,33 +307,103 @@ void Maxwell::QueueTasks() {
 
 TaskStatus Maxwell::InitRecv(Driver *pdrive, int stage) {
   if (!opt.evolve && stage > 0) return TaskStatus::complete;
-  return pbval_u->InitRecv(nmaxwell);
+  fc_e_unpacked_ = false;
+  fc_b_unpacked_ = false;
+  cc_u_unpacked_ = false;
+  edge_e_unpacked_ = false;
+  edge_b_unpacked_ = false;
+  TaskStatus ts = pbval_u->InitRecv(nmaxwell);
+  if (ts != TaskStatus::complete || !opt.dec_staggered) return ts;
+  ts = pbval_e->InitRecv(3);
+  if (ts != TaskStatus::complete) return ts;
+  ts = pbval_b->InitRecv(3);
+  if (ts != TaskStatus::complete) return ts;
+  if (stage >= 0) {
+    ts = pbval_e->InitFluxRecv(3);
+    if (ts != TaskStatus::complete) return ts;
+    ts = pbval_b->InitFluxRecv(3);
+    if (ts != TaskStatus::complete) return ts;
+  }
+  return TaskStatus::complete;
 }
 
 TaskStatus Maxwell::ClearRecv(Driver *pdrive, int stage) {
   if (!opt.evolve && stage > 0) return TaskStatus::complete;
-  return pbval_u->ClearRecv();
+  TaskStatus ts = pbval_u->ClearRecv();
+  if (ts != TaskStatus::complete || !opt.dec_staggered) return ts;
+  ts = pbval_e->ClearRecv();
+  if (ts != TaskStatus::complete) return ts;
+  ts = pbval_b->ClearRecv();
+  if (ts != TaskStatus::complete) return ts;
+  if (stage >= 0) {
+    ts = pbval_e->ClearFluxRecv();
+    if (ts != TaskStatus::complete) return ts;
+    ts = pbval_b->ClearFluxRecv();
+    if (ts != TaskStatus::complete) return ts;
+  }
+  return TaskStatus::complete;
 }
 
 TaskStatus Maxwell::ClearSend(Driver *pdrive, int stage) {
   if (!opt.evolve && stage > 0) return TaskStatus::complete;
-  return pbval_u->ClearSend();
+  TaskStatus ts = pbval_u->ClearSend();
+  if (ts != TaskStatus::complete || !opt.dec_staggered) return ts;
+  ts = pbval_e->ClearSend();
+  if (ts != TaskStatus::complete) return ts;
+  ts = pbval_b->ClearSend();
+  if (ts != TaskStatus::complete) return ts;
+  if (stage >= 0) {
+    ts = pbval_e->ClearFluxSend();
+    if (ts != TaskStatus::complete) return ts;
+    ts = pbval_b->ClearFluxSend();
+    if (ts != TaskStatus::complete) return ts;
+  }
+  return TaskStatus::complete;
 }
 
 TaskStatus Maxwell::SendU(Driver *pdrive, int stage) {
   if (!opt.evolve && stage > 0) return TaskStatus::complete;
-  return pbval_u->PackAndSendCC(u0, coarse_u0);
+  fc_e_unpacked_ = false;
+  fc_b_unpacked_ = false;
+  cc_u_unpacked_ = false;
+  TaskStatus ts = pbval_u->PackAndSendCC(u0, coarse_u0);
+  if (ts != TaskStatus::complete || !opt.dec_staggered) return ts;
+  ts = pbval_e->PackAndSendFC(e_face, coarse_e_face);
+  if (ts != TaskStatus::complete) return ts;
+  return pbval_b->PackAndSendFC(b_face, coarse_b_face);
 }
 
 TaskStatus Maxwell::RecvU(Driver *pdrive, int stage) {
   if (!opt.evolve && stage > 0) return TaskStatus::complete;
-  return pbval_u->RecvAndUnpackCC(u0, coarse_u0);
+  if (!opt.dec_staggered) {
+    return pbval_u->RecvAndUnpackCC(u0, coarse_u0);
+  }
+  if (!cc_u_unpacked_) {
+    TaskStatus ts = pbval_u->RecvAndUnpackCC(u0, coarse_u0);
+    if (ts != TaskStatus::complete) return ts;
+    cc_u_unpacked_ = true;
+  }
+  if (!fc_e_unpacked_) {
+    TaskStatus ts = pbval_e->RecvAndUnpackFC(e_face, coarse_e_face);
+    if (ts != TaskStatus::complete) return ts;
+    fc_e_unpacked_ = true;
+  }
+  if (!fc_b_unpacked_) {
+    TaskStatus ts = pbval_b->RecvAndUnpackFC(b_face, coarse_b_face);
+    if (ts != TaskStatus::complete) return ts;
+    fc_b_unpacked_ = true;
+  }
+  return TaskStatus::complete;
 }
 
 TaskStatus Maxwell::RestrictU(Driver *pdrive, int stage) {
   if (!opt.evolve && stage > 0) return TaskStatus::complete;
   Mesh *pm = pmy_pack->pmesh;
   if (pm->multilevel) {
+    if (opt.dec_staggered) {
+      pm->pmr->RestrictFC(e_face, coarse_e_face);
+      pm->pmr->RestrictFC(b_face, coarse_b_face);
+    }
     const bool use_z4c_bval = pm->three_d && (pm->mb_indcs.ng == 2 || pm->mb_indcs.ng == 4);
     pm->pmr->RestrictCC(u0, coarse_u0, use_z4c_bval);
   }
@@ -288,6 +414,15 @@ TaskStatus Maxwell::Prolongate(Driver *pdrive, int stage) {
   if (!opt.evolve && stage > 0) return TaskStatus::complete;
   Mesh *pm = pmy_pack->pmesh;
   if (pm->multilevel) {
+    if (opt.dec_staggered) {
+      pbval_e->FillCoarseInBndryFC(e_face, coarse_e_face);
+      pbval_b->FillCoarseInBndryFC(b_face, coarse_b_face);
+      if (!(pm->strictly_periodic)) {
+        ApplyDecFaceBCs(coarse_e_face, coarse_b_face, true);
+      }
+      pbval_e->ProlongateFC(e_face, coarse_e_face);
+      pbval_b->ProlongateFC(b_face, coarse_b_face);
+    }
     const bool use_z4c_bval = pm->three_d && (pm->mb_indcs.ng == 2 || pm->mb_indcs.ng == 4);
     if (!use_z4c_bval) {
       pbval_u->FillCoarseInBndryCC(u0, coarse_u0, false);
@@ -303,9 +438,19 @@ TaskStatus Maxwell::Prolongate(Driver *pdrive, int stage) {
 TaskStatus Maxwell::ApplyPhysicalBCs(Driver *pdrive, int stage) {
   if (!opt.evolve && stage > 0) return TaskStatus::complete;
   Mesh *pm = pmy_pack->pmesh;
+  if (opt.dec_staggered && dec_faces_initialized_) {
+    if (!(pm->strictly_periodic)) {
+      ApplyDecFaceBCs(e_face, b_face, false);
+    }
+    SyncCellFromFaces(false);
+    if (!(pm->strictly_periodic) && pm->pgen != nullptr && pm->pgen->user_bcs) {
+      (pm->pgen->user_bcs_func)(pm);
+    }
+    return TaskStatus::complete;
+  }
   if (!(pm->strictly_periodic)) {
     ApplyBCsToArray(u0, false);
-    if (pm->pgen->user_bcs) {
+    if (pm->pgen != nullptr && pm->pgen->user_bcs) {
       (pm->pgen->user_bcs_func)(pm);
     }
   }
@@ -335,15 +480,50 @@ TaskStatus Maxwell::CopyU(Driver *pdrive, int stage) {
     const Real delta = pdrive->delta[stage - 1];
     if (stage == 1) {
       Kokkos::deep_copy(DevExeSpace(), u1_, u0_);
+      if (opt.dec_staggered) {
+        Kokkos::deep_copy(DevExeSpace(), e_face_1.x1f, e_face.x1f);
+        Kokkos::deep_copy(DevExeSpace(), e_face_1.x2f, e_face.x2f);
+        Kokkos::deep_copy(DevExeSpace(), e_face_1.x3f, e_face.x3f);
+        Kokkos::deep_copy(DevExeSpace(), b_face_1.x1f, b_face.x1f);
+        Kokkos::deep_copy(DevExeSpace(), b_face_1.x2f, b_face.x2f);
+        Kokkos::deep_copy(DevExeSpace(), b_face_1.x3f, b_face.x3f);
+      }
     } else {
       par_for("maxwell_CopyU", DevExeSpace(), 0, nmb1, 0, nmaxwell - 1, ks, ke, js, je, is, ie,
       KOKKOS_LAMBDA(const int m, const int n, const int k, const int j, const int i) {
         u1_(m, n, k, j, i) += delta * u0_(m, n, k, j, i);
       });
+      if (opt.dec_staggered) {
+        auto ef0 = e_face, ef1 = e_face_1;
+        auto bf0 = b_face, bf1 = b_face_1;
+        par_for("maxwell_dec_CopyU1", DevExeSpace(), 0, nmb1, ks, ke, js, je, is, ie + 1,
+        KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+          ef1.x1f(m, k, j, i) += delta * ef0.x1f(m, k, j, i);
+          bf1.x1f(m, k, j, i) += delta * bf0.x1f(m, k, j, i);
+        });
+        par_for("maxwell_dec_CopyU2", DevExeSpace(), 0, nmb1, ks, ke, js, je + 1, is, ie,
+        KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+          ef1.x2f(m, k, j, i) += delta * ef0.x2f(m, k, j, i);
+          bf1.x2f(m, k, j, i) += delta * bf0.x2f(m, k, j, i);
+        });
+        par_for("maxwell_dec_CopyU3", DevExeSpace(), 0, nmb1, ks, ke + 1, js, je, is, ie,
+        KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+          ef1.x3f(m, k, j, i) += delta * ef0.x3f(m, k, j, i);
+          bf1.x3f(m, k, j, i) += delta * bf0.x3f(m, k, j, i);
+        });
+      }
     }
   } else {
     if (stage == 1) {
       Kokkos::deep_copy(DevExeSpace(), u1_, u0_);
+      if (opt.dec_staggered) {
+        Kokkos::deep_copy(DevExeSpace(), e_face_1.x1f, e_face.x1f);
+        Kokkos::deep_copy(DevExeSpace(), e_face_1.x2f, e_face.x2f);
+        Kokkos::deep_copy(DevExeSpace(), e_face_1.x3f, e_face.x3f);
+        Kokkos::deep_copy(DevExeSpace(), b_face_1.x1f, b_face.x1f);
+        Kokkos::deep_copy(DevExeSpace(), b_face_1.x2f, b_face.x2f);
+        Kokkos::deep_copy(DevExeSpace(), b_face_1.x3f, b_face.x3f);
+      }
     }
   }
   return TaskStatus::complete;
@@ -355,6 +535,10 @@ TaskStatus Maxwell::CopyU(Driver *pdrive, int stage) {
 
 TaskStatus Maxwell::CalcRHS_(Driver *pdrive, int stage) {
   if (!opt.evolve) return TaskStatus::complete;
+  if (opt.dec_staggered) {
+    ComputeDecEdges();
+    return TaskStatus::complete;
+  }
 
   ComputeConstitutive();
   switch (fd_ng) {
@@ -380,6 +564,10 @@ TaskStatus Maxwell::CalcRHS_(Driver *pdrive, int stage) {
 
 TaskStatus Maxwell::BoundaryRHS(Driver *pdrive, int stage) {
   if (!opt.evolve || !opt.sommerfeld) return TaskStatus::complete;
+  if (opt.dec_staggered) {
+    ApplyDecSommerfeldEdges();
+    return TaskStatus::complete;
+  }
   return MaxwellBoundaryRHS(pdrive, stage);
 }
 
@@ -400,6 +588,11 @@ TaskStatus Maxwell::SetTmunu(Driver *pdrive, int stage) {
 
 TaskStatus Maxwell::ExpRKUpdate(Driver *pdriver, int stage) {
   if (!opt.evolve) return TaskStatus::complete;
+  if (opt.dec_staggered) {
+    UpdateDecFaces(pdriver, stage);
+    SyncCellFromFaces(true);
+    return TaskStatus::complete;
+  }
 
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, ie = indcs.ie;
@@ -580,6 +773,15 @@ TaskStatus Maxwell::Diagnostics(Driver *pdriver, int stage) {
 
 void Maxwell::SaveOldState() {
   Kokkos::deep_copy(DevExeSpace(), u_old, u0);
+  if (opt.dec_staggered) {
+    EnsureDecBuffers();
+    Kokkos::deep_copy(DevExeSpace(), e_face_old.x1f, e_face.x1f);
+    Kokkos::deep_copy(DevExeSpace(), e_face_old.x2f, e_face.x2f);
+    Kokkos::deep_copy(DevExeSpace(), e_face_old.x3f, e_face.x3f);
+    Kokkos::deep_copy(DevExeSpace(), b_face_old.x1f, b_face.x1f);
+    Kokkos::deep_copy(DevExeSpace(), b_face_old.x2f, b_face.x2f);
+    Kokkos::deep_copy(DevExeSpace(), b_face_old.x3f, b_face.x3f);
+  }
 }
 
 void Maxwell::ZeroCurrent() {
@@ -628,6 +830,79 @@ void Maxwell::RefluxCurrentBoundary(DvceArray5D<Real> &bx1,
 }
 
 void Maxwell::ExchangeFieldGhosts() {
+  Mesh *pm = pmy_pack->pmesh;
+  if (opt.dec_staggered) {
+    EnsureDecBuffers();
+    const int cur_seq = pm->GetAMRLoadBalanceUpdateSeq();
+    bool need_from_cc = false;
+    if (!dec_faces_initialized_) {
+      Real max_fb = 0.0;
+      auto check_arr = [&](const DvceArray4D<Real> &a) {
+        if (max_fb > 0.0) return;
+        Real lmax = 0.0;
+        const int sz = static_cast<int>(a.size());
+        Kokkos::parallel_reduce("maxwell_dec_init_chk",
+                                Kokkos::RangePolicy<>(DevExeSpace(), 0, sz),
+        KOKKOS_LAMBDA(const int idx, Real &mval) {
+          mval = fmax(mval, fabs(a.data()[idx]));
+        }, Kokkos::Max<Real>(lmax));
+        max_fb = std::max(max_fb, lmax);
+      };
+      check_arr(e_face.x1f); check_arr(e_face.x2f); check_arr(e_face.x3f);
+      check_arr(b_face.x1f); check_arr(b_face.x2f); check_arr(b_face.x3f);
+#if MPI_PARALLEL_ENABLED
+      MPI_Allreduce(MPI_IN_PLACE, &max_fb, 1, MPI_ATHENA_REAL, MPI_MAX, MPI_COMM_WORLD);
+#endif
+      if (max_fb > 0.0) {
+        dec_faces_initialized_ = true;
+        // Ensure shared active faces populated directly by a pgen agree across ranks/AMR
+        const bool saved_j = j_face_ready_;
+        Kokkos::deep_copy(DevExeSpace(), j_face.x1f, e_face.x1f);
+        Kokkos::deep_copy(DevExeSpace(), j_face.x2f, e_face.x2f);
+        Kokkos::deep_copy(DevExeSpace(), j_face.x3f, e_face.x3f);
+        SyncCurrentFaces();
+        Kokkos::deep_copy(DevExeSpace(), e_face.x1f, j_face.x1f);
+        Kokkos::deep_copy(DevExeSpace(), e_face.x2f, j_face.x2f);
+        Kokkos::deep_copy(DevExeSpace(), e_face.x3f, j_face.x3f);
+
+        Kokkos::deep_copy(DevExeSpace(), j_face.x1f, b_face.x1f);
+        Kokkos::deep_copy(DevExeSpace(), j_face.x2f, b_face.x2f);
+        Kokkos::deep_copy(DevExeSpace(), j_face.x3f, b_face.x3f);
+        SyncCurrentFaces();
+        Kokkos::deep_copy(DevExeSpace(), b_face.x1f, j_face.x1f);
+        Kokkos::deep_copy(DevExeSpace(), b_face.x2f, j_face.x2f);
+        Kokkos::deep_copy(DevExeSpace(), b_face.x3f, j_face.x3f);
+
+        Kokkos::deep_copy(DevExeSpace(), j_face.x1f, 0.0);
+        Kokkos::deep_copy(DevExeSpace(), j_face.x2f, 0.0);
+        Kokkos::deep_copy(DevExeSpace(), j_face.x3f, 0.0);
+        j_face_ready_ = saved_j;
+      }
+    } else if (pm->adaptive && cur_seq != dec_mesh_seq_) {
+      need_from_cc = true;
+    }
+
+    if (need_from_cc) {
+      const bool use_z4c_bval = pm->three_d && (pm->mb_indcs.ng == 2 || pm->mb_indcs.ng == 4);
+      if (pm->multilevel) {
+        pm->pmr->RestrictCC(u0, coarse_u0, use_z4c_bval);
+      }
+      (void) pbval_u->InitRecv(nmaxwell);
+      (void) pbval_u->PackAndSendCC(u0, coarse_u0);
+      (void) pbval_u->ClearSend();
+      (void) pbval_u->ClearRecv();
+      (void) pbval_u->RecvAndUnpackCC(u0, coarse_u0);
+      if (pm->multilevel) {
+        if (!use_z4c_bval) pbval_u->FillCoarseInBndryCC(u0, coarse_u0, false);
+        if (!pm->strictly_periodic) ApplyBCsToArray(coarse_u0, true);
+        pbval_u->ProlongateCC(u0, coarse_u0, use_z4c_bval);
+      }
+      if (!pm->strictly_periodic) ApplyBCsToArray(u0, false);
+      InitDecFromCellCentered();
+    }
+    dec_mesh_seq_ = cur_seq;
+  }
+
   (void) RestrictU(nullptr, 0);
   (void) InitRecv(nullptr, -1);
   (void) SendU(nullptr, 0);

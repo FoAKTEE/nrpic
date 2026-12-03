@@ -18,6 +18,7 @@
 #include "mesh/mesh.hpp"
 #include "z4c/z4c.hpp"
 #include "coordinates/cell_locations.hpp"
+#include "z4c/compact_object_tracker.hpp"
 
 
 namespace z4c {
@@ -26,6 +27,11 @@ namespace z4c {
 //! \brief set lapse from conformal factor in initial data
 
 void Z4c::GaugePreCollapsedLapse(MeshBlockPack *pmbp, ParameterInput *pin) {
+  if (pmbp->pz4c != nullptr && pmbp->pz4c->gext.gpg_enable &&
+      pmbp->pz4c->gext.gpg_init_slice) {
+    pmbp->pz4c->InitGPGGauge(pmbp);
+    return;
+  }
   // capture variables for the kernel
   auto &indcs = pmbp->pmesh->mb_indcs;
   int &is = indcs.is; int &ie = indcs.ie;

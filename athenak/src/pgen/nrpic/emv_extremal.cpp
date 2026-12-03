@@ -19,6 +19,7 @@
 #include <limits>
 #include <sstream>
 #include <string>
+#include <type_traits>
 #include <unistd.h>
 #include <vector>
 
@@ -123,6 +124,52 @@ struct ExtremalDiagConfig {
 };
 
 ExtremalDiagConfig g_ext_diag;
+
+template <typename T, typename = void>
+struct HasDecMaxwellExt : std::false_type {};
+
+template <typename T>
+struct HasDecMaxwellExt<
+    T, std::void_t<decltype(std::declval<T *>()->IsDecStaggered()),
+                   decltype(std::declval<T *>()->e_face),
+                   decltype(std::declval<T *>()->b_face)>>
+    : std::true_type {};
+
+template <typename MaxT>
+void FillDecFacesFromCellAvg(MaxT *pmx, MeshBlockPack *pmbp) {
+  if constexpr (HasDecMaxwellExt<MaxT>::value) {
+    if (pmx == nullptr || !pmx->IsDecStaggered()) return;
+    pmx->ExchangeFieldGhosts();
+    auto &indcs = pmbp->pmesh->mb_indcs;
+    const int nmb1 = pmbp->nmb_thispack - 1;
+    const int is = indcs.is, ie = indcs.ie;
+    const int js = indcs.js, je = indcs.je;
+    const int ks = indcs.ks, ke = indcs.ke;
+    auto ef = pmx->e_face;
+    auto bf = pmx->b_face;
+    auto u0 = pmx->u0;
+    const int iex = MaxT::I_EM_EX, iey = MaxT::I_EM_EY, iez = MaxT::I_EM_EZ;
+    const int ibx = MaxT::I_EM_BX, iby = MaxT::I_EM_BY, ibz = MaxT::I_EM_BZ;
+    par_for("emv_ext_dec_f1", DevExeSpace(), 0, nmb1, ks, ke, js, je, is, ie + 1,
+    KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+      ef.x1f(m, k, j, i) = 0.5 * (u0(m, iex, k, j, i - 1) + u0(m, iex, k, j, i));
+      bf.x1f(m, k, j, i) = 0.5 * (u0(m, ibx, k, j, i - 1) + u0(m, ibx, k, j, i));
+    });
+    par_for("emv_ext_dec_f2", DevExeSpace(), 0, nmb1, ks, ke, js, je + 1, is, ie,
+    KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+      ef.x2f(m, k, j, i) = 0.5 * (u0(m, iey, k, j - 1, i) + u0(m, iey, k, j, i));
+      bf.x2f(m, k, j, i) = 0.5 * (u0(m, iby, k, j - 1, i) + u0(m, iby, k, j, i));
+    });
+    par_for("emv_ext_dec_f3", DevExeSpace(), 0, nmb1, ks, ke + 1, js, je, is, ie,
+    KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+      ef.x3f(m, k, j, i) = 0.5 * (u0(m, iez, k - 1, j, i) + u0(m, iez, k, j, i));
+      bf.x3f(m, k, j, i) = 0.5 * (u0(m, ibz, k - 1, j, i) + u0(m, ibz, k, j, i));
+    });
+  } else {
+    (void) pmx;
+    (void) pmbp;
+  }
+}
 
 struct RadialComponentSpec {
   bool is_shell = false;
@@ -1208,8 +1255,9 @@ void ProblemGenerator::EmvExtremal(ParameterInput *pin, const bool restart) {
   const std::string init_mode = pin->GetOrAddString("problem", "init_mode", "single_cloud");
   const std::string lapse_init = pin->GetOrAddString("problem", "lapse_init", "precollapse");
   const bool precollapse = (lapse_init == "precollapse");
-  if (!precollapse && lapse_init != "unit") {
-    ExtremalFatal("<problem> lapse_init must be 'precollapse' or 'unit'");
+  const bool gpg_init = (lapse_init == "gpg");
+  if (!precollapse && !gpg_init && lapse_init != "unit") {
+    ExtremalFatal("<problem> lapse_init must be 'precollapse', 'unit', or 'gpg'");
   }
 
   auto indcs = pmy_mesh_->mb_indcs;
@@ -1625,14 +1673,23 @@ void ProblemGenerator::EmvExtremal(ParameterInput *pin, const bool restart) {
   {
     auto adm = pmbp->padm->adm;
     auto z4c_v = pmbp->pz4c->z4c;
+    const Real gpg_floor = gpg_init ? pin->GetOrAddReal("problem", "gpg_alpha_floor", 0.5) : 0.0;
     par_for("emv_ext_lapse", DevExeSpace(), 0, nmb - 1, 0, n3 - 1, 0, n2 - 1, 0, n1 - 1,
     KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
-      const Real alp = precollapse ? (1.0 / Kokkos::sqrt(adm.psi4(m, k, j, i))) : 1.0;
+      Real alp = 1.0;
+      if (precollapse) {
+        alp = 1.0 / Kokkos::sqrt(adm.psi4(m, k, j, i));
+      } else if (gpg_init) {
+        // Extremal-safe GPG initial lapse: smooth bounded lapse >= gpg_floor (no throat freeze-out)
+        const Real inv_psi2 = 1.0 / Kokkos::sqrt(adm.psi4(m, k, j, i));
+        alp = gpg_floor + (1.0 - gpg_floor) * inv_psi2;
+      }
       adm.alpha(m, k, j, i) = alp;
       z4c_v.alpha(m, k, j, i) = alp;
     });
   }
 
+  FillDecFacesFromCellAvg(pmbp->pmaxwell, pmbp);
   pmbp->pmaxwell->ZeroCurrent();
   UploadParticlesRank0Safe(pmbp, p_recs);
 

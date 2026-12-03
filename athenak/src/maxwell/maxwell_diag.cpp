@@ -70,6 +70,10 @@ void Maxwell::ComputeDivergencesT() {
 }
 
 void Maxwell::ComputeDivergences() {
+  if (opt.dec_staggered) {
+    ComputeDecDivergences();
+    return;
+  }
   switch (fd_ng) {
     case 2: ComputeDivergencesT<2>(); break;
     case 3: ComputeDivergencesT<3>(); break;

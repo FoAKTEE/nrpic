@@ -27,8 +27,13 @@ paper/*.synctex.gz
 # large regenerable reference trajectories
 problems/kerr/ref/*.npz
 __pycache__/
+**/__pycache__/
 *.pyc
 refs/arxiv_*/
+refs_db/arxiv_*/
+tests/audit_suite/_paper_tmp/
+tests/audit_suite/_cpu_runs/
+tests/audit_suite/_audit_cpp_units
 
 # NRPIC-cosmology program (brief section 11.1): linked worktrees and data roots live inside the
 # main checkout and are never tracked

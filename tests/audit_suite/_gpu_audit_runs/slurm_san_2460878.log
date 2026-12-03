@@ -1,0 +1,16 @@
+=== Verifier B200 compute-sanitizer audit on gb211 job=2460878 ===
+GPU 0: NVIDIA B200 (UUID: GPU-5ee7953e-75e9-9dc0-bb42-6f09762f1219)
+=== [1] compute-sanitizer: DEC + GPG + Tetrad + Z4c Subcell ===
+  [PASS] dec_gpg_subcell [memcheck] rc=0 12.0s | ['ERROR SUMMARY: 0 errors']
+  [PASS] dec_gpg_subcell [initcheck] rc=0 7.0s | ['ERROR SUMMARY: 0 errors']
+  [PASS] dec_gpg_subcell [synccheck] rc=0 4.3s | ['ERROR SUMMARY: 0 errors']
+=== [2] compute-sanitizer: EMRI ITD + Picard-GLRK + C^4 Puncture + Regular-field KO ===
+  [PASS] emri_var [memcheck] rc=0 8.8s | ['ERROR SUMMARY: 0 errors']
+  [PASS] emri_var [initcheck] rc=0 4.4s | ['ERROR SUMMARY: 0 errors']
+  [PASS] emri_var [synccheck] rc=0 3.7s | ['ERROR SUMMARY: 0 errors']
+=== [3] compute-sanitizer: SIDM AP Max-Entropy AW Boltzmann ===
+  [PASS] sidm_ap_aw [memcheck] rc=0 5.4s | ['ERROR SUMMARY: 0 errors']
+  [PASS] sidm_ap_aw [initcheck] rc=0 4.4s | ['ERROR SUMMARY: 0 errors']
+  [PASS] sidm_ap_aw [synccheck] rc=0 3.7s | ['ERROR SUMMARY: 0 errors']
+
+=== B200 COMPUTE-SANITIZER COMPLETE: all_passed=True (/home/schmidt/ssci-haiyangw/nrpic/variational-nrpic/tests/audit_suite/_gpu_audit_runs/b200_sanitizer/sanitizer_report.json) ===
