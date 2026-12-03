@@ -53,7 +53,10 @@ GPUMEM="${RUNDIR}/gpumem.csv"
 } > "${LOG}"
 
 echo "# timestamp, gpu_index, memory_used_MiB, utilization_gpu_pct" > "${GPUMEM}"
-if [[ "${NRANKS}" -eq 1 ]]; then
+if [[ -n "${GPU_IDS:-}" ]]; then
+  nvidia-smi -i "${GPU_IDS}" --query-gpu=timestamp,index,memory.used,utilization.gpu \
+    --format=csv,noheader,nounits -lms 1000 >> "${GPUMEM}" 2>/dev/null &
+elif [[ "${NRANKS}" -eq 1 ]]; then
   nvidia-smi -i "${SINGLE_GPU_ID:-0}" --query-gpu=timestamp,index,memory.used,utilization.gpu \
     --format=csv,noheader,nounits -lms 1000 >> "${GPUMEM}" 2>/dev/null &
 else
@@ -72,7 +75,18 @@ trap cleanup EXIT
 
 t0=$(date +%s.%N)
 set +e
-if [[ "${NRANKS}" -eq 1 ]]; then
+if [[ -n "${GPU_IDS:-}" ]]; then
+  (
+    for v in $(compgen -e | grep -E '^(SLURM_|PMIX_|PMI_)' || true); do
+      unset "$v"
+    done
+    export CUDA_VISIBLE_DEVICES="${GPU_IDS}"
+    exec "${MPI_DIR}/bin/mpirun" --oversubscribe --bind-to none -np "${NRANKS}" \
+      -x PATH -x LD_LIBRARY_PATH -x CUDA_VISIBLE_DEVICES -x OMP_NUM_THREADS \
+      "${EXE}" --kokkos-map-device-id-by=mpi_rank "$@" -d "${RUNDIR}"
+  ) >> "${LOG}" 2>&1
+  rc=$?
+elif [[ "${NRANKS}" -eq 1 ]]; then
   GPU_ID="${SINGLE_GPU_ID:-0}"
   env -u PMIX_NAMESPACE -u PMIX_RANK -u PMIX_SERVER_URI -u PMIX_SERVER_URI2 \
       -u PMIX_SERVER_URI3 -u PMIX_SERVER_URI21 -u PMIX_SECURITY_MODE -u PMIX_GDS_MODULE \

@@ -56,6 +56,7 @@ class ADM {
 
   DvceArray5D<Real> u_adm;                                // adm variables
   bool is_dynamic;                                        // is the metric time dependent?
+  Real adm_time;                                          // evaluation time for dynamic ADM
 
   void (*SetADMVariables)(MeshBlockPack *pm);
 

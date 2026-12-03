@@ -1,0 +1,708 @@
+#!/usr/bin/env python3
+"""
+Generate AthenaK 2D equatorial EMRI-disk (.athinput) configurations and Slurm scripts
+for CPU sanity checks, 8-GPU B200 scaling/parity benchmarks, the 8-GPU diagnostic suite,
+and the 500-orbit production campaign.
+"""
+
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+
+WT_ROOT = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/wt_emri_disk2d")
+RUN_ROOT = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/runs/emri_disk2d")
+CPU_EXE = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_cpu/src/athena")
+B200_EXE = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/build_emri_disk2d_b200/src/athena")
+MPIRUN_B200 = WT_ROOT / "scripts" / "mpirun_b200.sh"
+
+
+def orbit_constants(mass_ratio: float, m_tot: float = 1.0, a1: float = 0.0,
+                    r_orb: float = 10.0, h_over_r: float = 0.07):
+    q = (1.0 / mass_ratio) if (mass_ratio > 0.0) else 0.0
+    omega_orb = math.sqrt(m_tot) / (r_orb ** 1.5 + a1 * (m_tot ** 1.5))
+    t_orb = 2.0 * math.pi / omega_orb
+    r_hill = r_orb * ((q / 3.0) ** (1.0 / 3.0)) if q > 0.0 else 0.0
+    soft_2 = 0.5 * h_over_r * r_orb
+    return {
+        "q": q,
+        "omega_orb": omega_orb,
+        "t_orb": t_orb,
+        "r_hill": r_hill,
+        "soft_2": soft_2,
+    }
+
+
+def make_athinput(
+    name: str,
+    mass_ratio: float,
+    tlim: float,
+    *,
+    m_tot: float = 1.0,
+    a1: float = 0.0,
+    r_orb: float = 10.0,
+    t_ramp_orbits: float = 1.0,
+    h_over_r: float = 0.07,
+    r_edge: float = 0.0,
+    r_cut: float = 2.5,
+    n_cut: float = 4.0,
+    sigma_slope: float = 0.5,
+    visc_alpha: float = 0.0,
+    visc_nu0: float = 0.0,
+    beta_cool: float = 0.1,
+    sink_2_enable: bool = False,
+    sink_2_radius: float = 0.35,
+    sink_2_rate: float = 0.5,
+    bh1_level: int = 5,
+    bh2_level: int = 5,
+    r_track1: float = 4.5,
+    r_track2: float = -1.0,
+    r_track1_l6: float = 3.0,
+    r_track2_l6: float = -1.0,
+    r_lev1: float = 64.0,
+    r_lev2: float = 36.0,
+    r_lev3: float = 22.0,
+    r_lev4: float = 14.5,
+    domain_half: float = 128.0,
+    base_nx: int = 128,
+    mb_nx: int = 32,
+    cfl: float = 0.40,
+    hst_dt: float = 2.0,
+    bin_dt: float = -1.0,
+    adm_dt: float = -1.0,
+    rst_dt: float = -1.0,
+    ncycle_check: int = 32,
+    max_nmb_per_rank: int = 1024,
+    ndiag: int = 200,
+) -> str:
+    cst = orbit_constants(mass_ratio, m_tot=m_tot, a1=a1, r_orb=r_orb, h_over_r=h_over_r)
+    q = cst["q"]
+    t_orb = cst["t_orb"]
+    r_hill = cst["r_hill"]
+
+    if bin_dt < 0.0:
+        bin_dt = t_orb
+    if adm_dt < 0.0:
+        adm_dt = 5.0 * t_orb
+    if rst_dt < 0.0:
+        rst_dt = 10.0 * t_orb
+
+    r_trk2_eff = r_track2 if r_track2 > 0.0 else max(2.5 * r_hill, 2.5)
+    r_trk2_l6_eff = r_track2_l6 if r_track2_l6 > 0.0 else max(1.5 * r_hill, 1.25)
+
+    num_levels = max(8, bh1_level + 2, bh2_level + 2)
+
+    # Initial BH positions at t=0 (phi0=0)
+    if t_ramp_orbits > 0.0 or q <= 0.0:
+        x1_0 = 0.0
+        x2_0 = r_orb
+    else:
+        x1_0 = -r_orb * q / (1.0 + q)
+        x2_0 = r_orb / (1.0 + q)
+
+    cap = domain_half - 1.0
+    regions = []
+
+    def add_box(cx: float, cy: float, hw: float, lev: int):
+        if lev <= 0:
+            return
+        x1min = max(-cap, cx - hw)
+        x1max = min(cap, cx + hw)
+        x2min = max(-cap, cy - hw)
+        x2max = min(cap, cy + hw)
+        idx = len(regions) + 1
+        regions.append(
+            f"<refined_region{idx}>\n"
+            f"level = {lev}\n"
+            f"x1min = {x1min:.4f}\n"
+            f"x1max = {x1max:.4f}\n"
+            f"x2min = {x2min:.4f}\n"
+            f"x2max = {x2max:.4f}\n"
+            f"x3min = -0.5\n"
+            f"x3max = 0.5\n"
+        )
+
+    if r_lev1 > 0.0:
+        add_box(0.0, 0.0, r_lev1, 1)
+    if r_lev2 > 0.0:
+        add_box(0.0, 0.0, r_lev2, 2)
+    if r_lev3 > 0.0:
+        add_box(0.0, 0.0, r_lev3, 3)
+    if r_lev4 > 0.0:
+        add_box(0.0, 0.0, r_lev4, 4)
+
+    if bh1_level >= 1:
+        add_box(x1_0, 0.0, r_track1, min(bh1_level, 5))
+    if bh1_level >= 6:
+        add_box(x1_0, 0.0, 2.0 * r_track1_l6, 5)
+        add_box(x1_0, 0.0, r_track1_l6, 6)
+
+    if q > 0.0:
+        if bh2_level >= 1:
+            add_box(x2_0, 0.0, r_trk2_eff, min(bh2_level, 5))
+        if bh2_level >= 6:
+            add_box(x2_0, 0.0, 2.0 * r_trk2_l6_eff, 5)
+            add_box(x2_0, 0.0, r_trk2_l6_eff, 6)
+
+    regions_str = "\n".join(regions)
+    dx0 = (2.0 * domain_half) / base_nx
+    dx_bh1 = dx0 / (2 ** bh1_level)
+    dx_bh2 = dx0 / (2 ** bh2_level)
+
+    rst_block = ""
+    if rst_dt > 0.0:
+        rst_block = (
+            f"\n<output4>\n"
+            f"file_type = rst\n"
+            f"dt        = {rst_dt:.6f}\n"
+        )
+
+    adm_block = ""
+    if adm_dt > 0.0:
+        adm_block = (
+            f"\n<output3>\n"
+            f"file_type = bin\n"
+            f"variable  = adm\n"
+            f"id        = adm\n"
+            f"dt        = {adm_dt:.6f}\n"
+        )
+
+    return f"""<comment>
+problem = 2D EMRI-disk interaction ({name}) Q {mass_ratio} r_orb {r_orb} dx1 M/{1.0/dx_bh1:.0f} dx2 M/{1.0/dx_bh2:.0f} mb {mb_nx}^2
+
+<job>
+basename = emri_disk
+
+<mesh>
+nghost = 4
+nx1    = {base_nx}
+x1min  = -{domain_half:.1f}
+x1max  = {domain_half:.1f}
+ix1_bc = outflow
+ox1_bc = outflow
+
+nx2    = {base_nx}
+x2min  = -{domain_half:.1f}
+x2max  = {domain_half:.1f}
+ix2_bc = outflow
+ox2_bc = outflow
+
+nx3    = 1
+x3min  = -0.5
+x3max  = 0.5
+ix3_bc = periodic
+ox3_bc = periodic
+
+<meshblock>
+nx1 = {mb_nx}
+nx2 = {mb_nx}
+nx3 = 1
+
+<mesh_refinement>
+refinement          = adaptive
+max_nmb_per_rank    = {max_nmb_per_rank}
+num_levels          = {num_levels}
+ncycle_check        = {ncycle_check}
+refinement_interval = {ncycle_check}
+prolong_primitives  = false
+
+<amr_criterion0>
+method = user
+
+{regions_str}
+<time>
+evolution  = dynamic
+integrator = rk3
+cfl_number = {cfl:.4f}
+nlim       = -1
+tlim       = {tlim:.6f}
+ndiag      = {ndiag}
+
+<coord>
+a               = {a1:.6f}
+excise          = true
+dexcise         = 1.0e-6
+texcise         = 1.0e-5
+excision_scheme = fixed
+smooth_excision = false
+
+<mhd>
+eos             = ideal
+dyn_eos         = ideal
+dyn_error       = reset_floor
+reconstruct     = ppmx
+rsolver         = hlle
+dfloor          = 1.0e-7
+tfloor          = 1.0e-7
+dthreshold      = 1.02
+gamma           = 1.6666666666666667
+dyn_scratch     = 1
+fofc            = true
+enforce_maximum = true
+gamma_max       = 20.0
+
+<adm>
+dynamic = true
+
+<problem>
+pgen_name     = emri_disk_2d
+user_srcs     = true
+user_hist     = true
+mass_ratio    = {mass_ratio:.12g}
+m_tot         = {m_tot:.12g}
+a1            = {a1:.12g}
+r_orb         = {r_orb:.12g}
+phi0          = 0.0
+t_ramp_orbits = {t_ramp_orbits:.6f}
+soft_1        = {1.0e-4 * m_tot:.8e}
+soft_2        = {cst['soft_2']:.12g}
+r_exc1        = 1.15
+r_flux_exc1   = 1.40
+h_over_r      = {h_over_r:.6f}
+rho_scale     = 1.0
+sigma_slope   = {sigma_slope:.6f}
+r_edge        = {r_edge:.6f}
+w_edge        = 0.8
+r_cut         = {r_cut:.6f}
+n_cut         = {n_cut:.6f}
+r_isco        = 6.0
+r_temp_soft   = 1.0
+rho_cav       = 1.0e-3
+rho_atm       = 1.0e-5
+visc_alpha    = {visc_alpha:.12g}
+visc_nu0      = {visc_nu0:.12g}
+beta_cool     = {beta_cool:.6f}
+r_damp        = 96.0
+r_outer       = {domain_half:.6f}
+damp_rate     = 1.0
+sink_2_enable = {"true" if sink_2_enable else "false"}
+sink_2_radius = {sink_2_radius:.6f}
+sink_2_rate   = {sink_2_rate:.6f}
+r_lev1        = {r_lev1:.4f}
+r_lev2        = {r_lev2:.4f}
+r_lev3        = {r_lev3:.4f}
+r_lev4        = {r_lev4:.4f}
+bh1_level     = {bh1_level}
+bh2_level     = {bh2_level}
+r_track1      = {r_track1:.4f}
+r_track2      = {r_trk2_eff:.4f}
+r_track1_l6   = {r_track1_l6:.4f}
+r_track2_l6   = {r_trk2_l6_eff:.4f}
+amr_hyst      = 1.25
+
+<output1>
+file_type      = hst
+user_hist_only = false
+dt             = {hst_dt:.6f}
+data_format    = %20.15e
+
+<output2>
+file_type = bin
+variable  = mhd_w
+id        = mhd_w
+dt        = {bin_dt:.6f}
+{adm_block}{rst_block}"""
+
+
+def write_cpu_checks():
+    base = RUN_ROOT / "cpu_checks"
+    base.mkdir(parents=True, exist_ok=True)
+    # 1. Single-BH equilibrium check (q=0, tlim=5.0 M)
+    d0 = base / "C1_single_bh_eq"
+    d0.mkdir(parents=True, exist_ok=True)
+    (d0 / "input.athinput").write_text(make_athinput(
+        "C1_single_bh_eq", 0.0, 5.0, t_ramp_orbits=0.0,
+        hst_dt=0.5, bin_dt=2.5, adm_dt=2.5, rst_dt=-1.0,
+        ncycle_check=16, ndiag=25
+    ))
+
+    # 2. Moving secondary + AMR + 1-vs-4 MPI parity (Q=100, t_ramp=0 so secondary is active at t=0)
+    for nr in (1, 4):
+        d2 = base / f"C2_Q100_np{nr}"
+        d2.mkdir(parents=True, exist_ok=True)
+        (d2 / "input.athinput").write_text(make_athinput(
+            f"C2_Q100_np{nr}", 100.0, 2.5, t_ramp_orbits=0.0,
+            hst_dt=0.5, bin_dt=1.25, adm_dt=1.25, rst_dt=1.25,
+            ncycle_check=16, ndiag=25
+        ))
+
+    # 3. Restart directory (uses C2_Q100_np4 checkpoint at t=1.25 -> tlim=2.5)
+    d3 = base / "C3_Q100_restart"
+    d3.mkdir(parents=True, exist_ok=True)
+    (d3 / "input.athinput").write_text(make_athinput(
+        "C3_Q100_restart", 100.0, 2.5, t_ramp_orbits=0.0,
+        hst_dt=0.5, bin_dt=1.25, adm_dt=1.25, rst_dt=1.25,
+        ncycle_check=16, ndiag=25
+    ))
+
+
+def write_scaling_suite(tlim_orbits: float = 1.0):
+    cst = orbit_constants(100.0)
+    tlim = tlim_orbits * cst["t_orb"]
+    sdir = RUN_ROOT / "scaling_8gpu"
+    sdir.mkdir(parents=True, exist_ok=True)
+    gpu_counts = [1, 2, 4, 8]
+    runs = []
+    for ng in gpu_counts:
+        rdir = sdir / f"S_Q100_g{ng}"
+        rdir.mkdir(parents=True, exist_ok=True)
+        inp = rdir / f"S_Q100_g{ng}.athinput"
+        inp.write_text(make_athinput(
+            f"S_Q100_g{ng}", 100.0, tlim, t_ramp_orbits=0.0,
+            hst_dt=5.0, bin_dt=tlim, adm_dt=tlim, rst_dt=-1.0, ndiag=250
+        ))
+        runs.append((ng, rdir, inp))
+
+    lines = [
+        "#!/usr/bin/env bash",
+        "#SBATCH --job-name=emri2d_scale",
+        "#SBATCH --partition=b200",
+        "#SBATCH --reservation=ssci-haiyangw-nov2026",
+        "#SBATCH --nodelist=gb211",
+        "#SBATCH --nodes=1",
+        "#SBATCH --ntasks=8",
+        "#SBATCH --cpus-per-task=8",
+        "#SBATCH --mem=512G",
+        "#SBATCH --gres=gpu:8",
+        "#SBATCH --time=00:45:00",
+        f"#SBATCH --output={sdir}/slurm_scale_%j.log",
+        f"#SBATCH --error={sdir}/slurm_scale_%j.log",
+        "",
+        "set -euo pipefail",
+        'echo "=== Stage 5A EMRI-2D Scaling Suite started on $(hostname -s) job=${SLURM_JOB_ID} ==="',
+    ]
+    for ng, rdir, inp in runs:
+        env_prefix = "SINGLE_GPU_ID=0 " if ng == 1 else ""
+        lines.append(
+            f'if [[ ! -f "{rdir}/.done" ]]; then '
+            f'echo "[g={ng}] Running {rdir}"; '
+            f'{env_prefix}"{MPIRUN_B200}" {ng} "{rdir}" "{B200_EXE}" -i "{inp}" && touch "{rdir}/.done"; fi'
+        )
+    lines.append('echo "=== Stage 5A Scaling Suite COMPLETED ==="')
+    sbatch_path = WT_ROOT / "emri_disk2d" / "stage5a_scaling.sbatch"
+    sbatch_path.write_text("\n".join(lines) + "\n")
+    return sbatch_path
+
+
+def diagnostic_cases(norbits: float):
+    cst = orbit_constants(100.0)
+    t_orb = cst["t_orb"]
+    tlim = norbits * t_orb
+    return [
+        # (gpu_id, name, Q, bh1_lev, bh2_lev, sink2)
+        (0, "D0_single_bh_M16", 0.0, 5, 5, False),
+        (1, "D1_Q50_M16", 50.0, 5, 5, False),
+        (2, "D2_Q100_M16", 100.0, 5, 5, False),
+        (3, "D3_Q1000_M16", 1000.0, 5, 5, False),
+        (4, "D4_Q1e5_M16", 1.0e5, 5, 5, False),
+        (5, "D5_Q1000_M32", 1000.0, 6, 6, False),
+        (6, "D6_Q50_M32", 50.0, 6, 6, False),
+        (7, "D7_Q100_sink_M16", 100.0, 5, 5, True),
+    ], t_orb, tlim
+
+
+def write_diagnostic_suite(norbits: float = 20.0, mode: str = "concurrent_1gpu"):
+    ddir = RUN_ROOT / "diag_suite"
+    ddir.mkdir(parents=True, exist_ok=True)
+    cases, t_orb, tlim = diagnostic_cases(norbits)
+
+    lines = [
+        "#!/usr/bin/env bash",
+        "#SBATCH --job-name=emri2d_diag",
+        "#SBATCH --partition=b200",
+        "#SBATCH --reservation=ssci-haiyangw-nov2026",
+        "#SBATCH --nodelist=gb211",
+        "#SBATCH --nodes=1",
+        "#SBATCH --ntasks=8",
+        "#SBATCH --cpus-per-task=8",
+        "#SBATCH --mem=512G",
+        "#SBATCH --gres=gpu:8",
+        "#SBATCH --time=02:00:00",
+        f"#SBATCH --output={ddir}/slurm_diag_%j.log",
+        f"#SBATCH --error={ddir}/slurm_diag_%j.log",
+        "",
+        "set -euo pipefail",
+        f'echo "=== Stage 5B 8-GPU Diagnostic Suite ({norbits} orbits, tlim={tlim:.2f} M) started on $(hostname -s) job=${{SLURM_JOB_ID}} ==="',
+    ]
+
+    manifest = {"norbits": norbits, "t_orb": t_orb, "tlim": tlim, "mode": mode, "cases": []}
+    if mode == "concurrent_1gpu":
+        lines.append("pids=()")
+    for gid, name, qval, l1, l2, s2 in cases:
+        rdir = ddir / name
+        rdir.mkdir(parents=True, exist_ok=True)
+        inp = rdir / f"{name}.athinput"
+        inp.write_text(make_athinput(
+            name, qval, tlim,
+            t_ramp_orbits=1.0,
+            bh1_level=l1, bh2_level=l2,
+            sink_2_enable=s2,
+            hst_dt=2.0,
+            bin_dt=t_orb,
+            adm_dt=5.0 * t_orb,
+            rst_dt=10.0 * t_orb,
+            ndiag=400,
+        ))
+        manifest["cases"].append({
+            "gpu_id": gid, "name": name, "Q": qval, "bh1_level": l1, "bh2_level": l2,
+            "sink_2_enable": s2, "dir": str(rdir), "athinput": str(inp)
+        })
+        if mode == "concurrent_1gpu":
+            lines.append(
+                f'( if [[ ! -f "{rdir}/.done" ]]; then echo "[GPU {gid}] Starting {name}"; '
+                f'SINGLE_GPU_ID={gid} "{MPIRUN_B200}" 1 "{rdir}" "{B200_EXE}" -i "{inp}" '
+                f'&& touch "{rdir}/.done"; fi ) & pids+=("$!")'
+            )
+
+    if mode == "concurrent_1gpu":
+        lines.append("fail=0")
+        lines.append('for pid in "${pids[@]}"; do wait "${pid}" || fail=1; done')
+        lines.append('if [[ "${fail}" -ne 0 ]]; then echo "One or more diagnostic runs failed" >&2; exit 1; fi')
+    elif mode == "sequential_8gpu":
+        for item in manifest["cases"]:
+            rdir = item["dir"]
+            inp = item["athinput"]
+            name = item["name"]
+            lines.append(
+                f'if [[ ! -f "{rdir}/.done" ]]; then echo "[8-GPU] Starting {name}"; '
+                f'"{MPIRUN_B200}" 8 "{rdir}" "{B200_EXE}" -i "{inp}" '
+                f'&& touch "{rdir}/.done"; fi'
+            )
+
+    lines.append('echo "=== Stage 5B Diagnostic Suite COMPLETED ==="')
+    (ddir / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    sbatch_path = WT_ROOT / "emri_disk2d" / "stage5b_diag.sbatch"
+    sbatch_path.write_text("\n".join(lines) + "\n")
+    return sbatch_path
+
+
+def write_prod_500orb(norbits: float = 500.0):
+    """8x1-GPU concurrent 500-orbit M/16 production sweep (viscous alpha0=0.1 const nu, r_cut=2.5M)."""
+    pdir = RUN_ROOT / "prod_500orb_visc01_M16"
+    pdir.mkdir(parents=True, exist_ok=True)
+    cst = orbit_constants(100.0)
+    t_orb = cst["t_orb"]
+    tlim = norbits * t_orb
+    nu0_const = 0.1 * (0.07 ** 2) * math.sqrt(10.0)
+
+    # (gpu_id, name, Q, bh_lev, sink2)
+    prod_cases = [
+        (0, "P0_single_bh_M16",  0.0,    5, False),
+        (1, "P1_Q50_M16",        50.0,   5, False),
+        (2, "P2_Q100_M16",       100.0,  5, False),
+        (3, "P3_Q1000_M16",      1000.0, 5, False),
+        (4, "P4_Q1e5_M16",       1.0e5,  5, False),
+        (5, "P5_Q100_sink_M16",  100.0,  5, True),
+        (6, "P6_Q50_M32",        50.0,   6, False),
+        (7, "P7_Q1000_M32",      1000.0, 6, False),
+    ]
+    for _, name, qval, lev, s2 in prod_cases:
+        rdir = pdir / name
+        rdir.mkdir(parents=True, exist_ok=True)
+        (rdir / f"{name}.athinput").write_text(make_athinput(
+            f"{name}_visc01_rcut25", qval, tlim,
+            t_ramp_orbits=1.0,
+            r_edge=0.0,
+            r_cut=2.5,
+            n_cut=4.0,
+            sigma_slope=0.5,
+            visc_alpha=0.0,
+            visc_nu0=nu0_const,
+            bh1_level=lev, bh2_level=lev,
+            sink_2_enable=s2,
+            hst_dt=5.0,
+            bin_dt=10.0 * t_orb,
+            adm_dt=50.0 * t_orb,
+            rst_dt=25.0 * t_orb,
+            ndiag=1000,
+        ))
+
+    lines = [
+        "#!/usr/bin/env bash",
+        "#SBATCH --job-name=emri2d_500orb",
+        "#SBATCH --partition=b200",
+        "#SBATCH --reservation=ssci-haiyangw-nov2026",
+        "#SBATCH --nodelist=gb211",
+        "#SBATCH --nodes=1",
+        "#SBATCH --ntasks=8",
+        "#SBATCH --cpus-per-task=8",
+        "#SBATCH --mem=512G",
+        "#SBATCH --gres=gpu:8",
+        "#SBATCH --time=24:00:00",
+        f"#SBATCH --output={pdir}/slurm_prod500_%j.log",
+        f"#SBATCH --error={pdir}/slurm_prod500_%j.log",
+        "",
+        "set -euo pipefail",
+        f'echo "=== 8x1-GPU 500-Orbit Viscous M/16 Production Sweep (tlim={tlim:.2f} M) on $(hostname -s) job=${{SLURM_JOB_ID}} ==="',
+        "",
+        "run_case_1gpu() {",
+        '  local gid="$1"',
+        '  local rdir="$2"',
+        '  local inp="$3"',
+        '  if [[ -f "${rdir}/.done" ]]; then return 0; fi',
+        '  local latest_rst',
+        '  latest_rst=$(ls -1 "${rdir}/rst/"*.rst 2>/dev/null | sort | tail -n 1 || true)',
+        '  if [[ -n "${latest_rst}" ]]; then',
+        '    echo "[GPU ${gid}] Resuming ${rdir} from ${latest_rst}"',
+        f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -r "${{latest_rst}}" -t 23:30:00',
+        '  else',
+        '    echo "[GPU ${gid}] Starting ${rdir} fresh"',
+        f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -i "${{inp}}" -t 23:30:00',
+        '  fi',
+        '  if grep -qE "Terminating on time limit|Terminating because simulation time reached tlim" "${rdir}/stdout.log" 2>/dev/null; then',
+        '    touch "${rdir}/.done"',
+        '  fi',
+        "}",
+        "",
+        "pids=()",
+    ]
+    for gid, name, _, _, _ in prod_cases:
+        rdir = pdir / name
+        inp = rdir / f"{name}.athinput"
+        lines.append(f'run_case_1gpu {gid} "{rdir}" "{inp}" & pids+=("$!")')
+
+    lines.append("fail=0")
+    lines.append('for pid in "${pids[@]}"; do wait "${pid}" || fail=1; done')
+    lines.append('if [[ "${fail}" -ne 0 ]]; then echo "One or more 500-orbit runs failed" >&2; exit 1; fi')
+    lines.append('echo "=== 500-Orbit Production Sweep Segment Complete ==="')
+    sbatch_path = WT_ROOT / "emri_disk2d" / "prod_500orb.sbatch"
+    sbatch_path.write_text("\n".join(lines) + "\n")
+    return sbatch_path
+
+
+def write_pilot_200orb(norbits: float = 200.0):
+    """8 concurrent 1-GPU (= all 8 B200 GPUs) viscous power-law planet-disk runs
+    with constant kinematic viscosity nu0 = 0.1 * h^2 * sqrt(M * r_orb) and
+    inner exponential cutoff exp(-(r_cut/r)^4) with r_cut = 2.5 M (horizon to ISCO):
+    GPUs 0..5 run 200 orbits at M/4 (4x coarser than M/16);
+    GPUs 6..7 run M/8 (50 orbits) and M/16 (25 orbits) resolution convergence checks."""
+    pdir = RUN_ROOT / "pilot_8x1gpu_visc01_rcut25_200orb"
+    pdir.mkdir(parents=True, exist_ok=True)
+    cst0 = orbit_constants(100.0)
+    t_orb = cst0["t_orb"]
+    nu0_const = 0.1 * (0.07 ** 2) * math.sqrt(10.0)  # alpha(r_orb)=0.1 constant kinematic viscosity
+
+    # (gpu_id, name, Q, orbits, bh_lev, r_levs(1..4), r_track1, sink2, bin_orbits)
+    cases = [
+        (0, "P0_single_bh_M4",   0.0,   norbits, 3, (64.0, 28.0, -1.0, -1.0), 5.5, False, 10.0),
+        (1, "P1_Q50_M4",         50.0,  norbits, 3, (64.0, 28.0, -1.0, -1.0), 5.5, False, 10.0),
+        (2, "P2_Q100_M4",        100.0, norbits, 3, (64.0, 28.0, -1.0, -1.0), 5.5, False, 10.0),
+        (3, "P3_Q1000_M4",       1000.0, norbits, 3, (64.0, 28.0, -1.0, -1.0), 5.5, False, 10.0),
+        (4, "P4_Q1e5_M4",        1.0e5, norbits, 3, (64.0, 28.0, -1.0, -1.0), 5.5, False, 10.0),
+        (5, "P5_Q100_sink_M4",   100.0, norbits, 3, (64.0, 28.0, -1.0, -1.0), 5.5, True,  10.0),
+        (6, "P6_Q100_M8_50orb",  100.0, 50.0,    4, (64.0, 36.0, 22.0, -1.0), 5.0, False,  5.0),
+        (7, "P7_Q100_M16_25orb", 100.0, 25.0,    5, (64.0, 36.0, 22.0, 14.5), 4.5, False,  2.5),
+    ]
+
+    lines = [
+        "#!/usr/bin/env bash",
+        "#SBATCH --job-name=emri2d_v01",
+        "#SBATCH --partition=b200",
+        "#SBATCH --reservation=ssci-haiyangw-nov2026",
+        "#SBATCH --nodelist=gb211",
+        "#SBATCH --nodes=1",
+        "#SBATCH --ntasks=8",
+        "#SBATCH --cpus-per-task=8",
+        "#SBATCH --mem=512G",
+        "#SBATCH --gres=gpu:8",
+        "#SBATCH --time=02:30:00",
+        f"#SBATCH --output={pdir}/slurm_pilot_%j.log",
+        f"#SBATCH --error={pdir}/slurm_pilot_%j.log",
+        "",
+        "set -euo pipefail",
+        f'echo "=== 8x1-GPU Viscous (nu0={nu0_const:.6e}, alpha0=0.1, r_cut=2.5M) 200-Orbit Suite started on $(hostname -s) job=${{SLURM_JOB_ID}} ==="',
+        "pids=()",
+    ]
+
+    manifest = {"t_orb": t_orb, "visc_nu0": nu0_const, "alpha_at_rorb": 0.1, "r_cut": 2.5, "n_cut": 4.0, "cases": []}
+    for gid, name, qval, norb, lev, rlevs, rt1, sink2, bin_orb in cases:
+        cst = orbit_constants(qval)
+        tlim = norb * t_orb
+        rdir = pdir / name
+        rdir.mkdir(parents=True, exist_ok=True)
+        inp = rdir / f"{name}.athinput"
+        rt2 = max(3.0 * cst["r_hill"], 4.5) if lev == 3 else max(2.5 * cst["r_hill"], 2.5)
+        inp.write_text(make_athinput(
+            f"{name}_visc01_rcut25",
+            qval,
+            tlim,
+            t_ramp_orbits=1.0,
+            h_over_r=0.07,
+            r_edge=0.0,
+            r_cut=2.5,        # inner exponential cutoff between horizon (2M) and ISCO (6M)
+            n_cut=4.0,
+            sigma_slope=0.5,
+            visc_alpha=0.0,
+            visc_nu0=nu0_const,
+            beta_cool=0.1,
+            sink_2_enable=sink2,
+            bh1_level=lev,
+            bh2_level=lev,
+            r_lev1=rlevs[0],
+            r_lev2=rlevs[1],
+            r_lev3=rlevs[2],
+            r_lev4=rlevs[3],
+            r_track1=rt1,
+            r_track2=rt2,
+            cfl=0.40,
+            hst_dt=5.0 if lev == 3 else 2.5,
+            bin_dt=bin_orb * t_orb,
+            adm_dt=50.0 * t_orb if norb >= 100 else 10.0 * t_orb,
+            rst_dt=50.0 * t_orb if norb >= 100 else 25.0 * t_orb,
+            ncycle_check=16 if lev == 3 else 32,
+            ndiag=2000 if lev == 3 else 1000,
+        ))
+        manifest["cases"].append({
+            "gpu_id": gid, "name": name, "Q": qval, "norbits": norb,
+            "bh_level": lev, "dx_min": 2.0 / (2 ** lev), "r_hill": cst["r_hill"],
+            "sink_2_enable": sink2, "dir": str(rdir), "athinput": str(inp)
+        })
+        lines.append(
+            f'( if [[ ! -f "{rdir}/.done" ]]; then echo "[GPU {gid}] Starting {name} ({norb:.0f} orbits, L{lev})"; '
+            f'SINGLE_GPU_ID={gid} "{MPIRUN_B200}" 1 "{rdir}" "{B200_EXE}" -i "{inp}" '
+            f'&& touch "{rdir}/.done"; fi ) & pids+=("$!")'
+        )
+
+    lines.append("fail=0")
+    lines.append('for pid in "${pids[@]}"; do wait "${pid}" || fail=1; done')
+    lines.append('if [[ "${fail}" -ne 0 ]]; then echo "One or more pilot runs failed" >&2; exit 1; fi')
+    lines.append('echo "=== 8x1-GPU Viscous 200-Orbit Suite COMPLETED ==="')
+    (pdir / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    sbatch_path = WT_ROOT / "emri_disk2d" / "pilot_8x1gpu_visc01_200orb.sbatch"
+    sbatch_path.write_text("\n".join(lines) + "\n")
+    return sbatch_path
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cpu-checks", action="store_true")
+    ap.add_argument("--scaling", action="store_true")
+    ap.add_argument("--diag", action="store_true")
+    ap.add_argument("--prod500", action="store_true")
+    ap.add_argument("--pilot200", action="store_true")
+    ap.add_argument("--pilot-orbits", type=float, default=200.0)
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--scale-orbits", type=float, default=1.0)
+    ap.add_argument("--diag-orbits", type=float, default=20.0)
+    ap.add_argument("--diag-mode", choices=["concurrent_1gpu", "sequential_8gpu"], default="concurrent_1gpu")
+    args = ap.parse_args()
+
+    if args.all or args.cpu_checks:
+        write_cpu_checks()
+    if args.all or args.scaling:
+        p = write_scaling_suite(args.scale_orbits)
+        print(f"Wrote scaling sbatch: {p}")
+    if args.all or args.diag:
+        p = write_diagnostic_suite(args.diag_orbits, mode=args.diag_mode)
+        print(f"Wrote diagnostic sbatch: {p}")
+    if args.all or args.prod500:
+        p = write_prod_500orb(500.0)
+        print(f"Wrote 500-orbit production sbatch: {p}")
+    if args.pilot200:
+        p = write_pilot_200orb(args.pilot_orbits)
+        print(f"Wrote 4x2-GPU 200-orbit pilot sbatch: {p}")
+
+
+if __name__ == "__main__":
+    main()

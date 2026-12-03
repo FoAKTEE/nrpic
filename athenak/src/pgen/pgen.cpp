@@ -998,6 +998,8 @@ void ProblemGenerator::CallProblemGenerator(ParameterInput *pin, bool is_restart
              pgen_fun_name.compare("sidm_3d") == 0 ||
              pgen_fun_name.compare("emri_variational") == 0) {
     VarBenchmarks(pin, is_restart);
+  } else if (pgen_fun_name.compare("emri_disk_2d") == 0) {
+    EmriDisk2D(pin, is_restart);
 
   // pre-defined unit tests
   } else if (pgen_fun_name.compare("eos_compose") == 0) {

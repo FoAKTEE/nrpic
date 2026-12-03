@@ -709,9 +709,13 @@ void MeshRefinement::RedistAndRefineMeshBlocks(ParameterInput *pin, int nnew, in
   // Step 11.
   // Initialize quantities stored on the mesh associated with each physics, if necessary
   if ((nnew > 0) || (ndel > 0)) {
-    // With dynGRMHD, recalculate ADM variables
+    // With dynGRMHD, recalculate ADM variables and moving excision masks
     if ((pz4c == nullptr) && (padm != nullptr)) {
+      padm->adm_time = pm->time;
       padm->SetADMVariables(pm->pmb_pack);
+      if (pm->pmb_pack->pcoord->coord_data.bh_excise) {
+        pm->pmb_pack->pcoord->UpdateExcisionMasks();
+      }
     }
     // With radiation, compute tetrads and associated mesh arrays
     if (prad != nullptr) {
