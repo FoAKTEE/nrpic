@@ -5024,3 +5024,17 @@ Script `analysis/release_v13/yardsticks.py`, one core.
   (max over rows of |<Pi>_r - <Pi>_base| over max|<Pi>_base|) between 3e-13 and 3e-12, the card's 1.026e-12
   inside or near that range (rows compared by index; a step change of 1e-12 moves the row times by 1e-12 of t).
   Refuted if both realisations stay below 1e-13 (then the card is ten times outside the processor's spread).
+
+### Outcomes D1, D2 (19:13 PST), run core-20261203-031118-69b2ad0 (`fig_yardsticks.png` looked at)
+
+- **D1, main part HELD**: sum_m/4 - 1 = 1.0040857e-12 for the branch's processor build AND for the serial build of
+  release core-v0.12 (`.work/build_cpu_v12`), in every row: the branch did not change the sum of the masses; the
+  card writes exactly 4. The threaded build of core-v0.12 (two threads) writes 4 (1 - 8.9e-14): another order of
+  summation, another last digit. **My range for the threaded value failed** (8.9e-14, predicted 1e-13 to 4e-12).
+  So q0163's K1 failure is the order of a sum of 40000 particle masses that release core-v0.12 already rounds
+  this way on processors [measured on processors; the card's order not tested].
+- **D2 HELD**: the step realisations give 1.31e-12 (x (1 + 1e-12)) and 8.9e-13 (x (1 - 1e-12)) for the clause's
+  quantity; the card's 1.026e-12 lies between them. The figure shows the card curve inside the band of the two
+  dashed curves at every row. So q0168's K1 bound of 1e-12 was below the processor's own rounding of this
+  quantity (the clause had no yardstick).
+Neither clause is re-judged: both stay FAILED as written; these numbers are for the ruling.
