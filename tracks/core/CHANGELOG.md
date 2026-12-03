@@ -67,8 +67,10 @@ core-20261202-203127-5ed136f, core-20261202-213914-6f3f4cc) and on the 180 files
 - `nrpic.sf_tt2_mean` (new): the ensemble mean of the second-order transverse-traceless power as a sum over pairs
   of modes (decision 0078 item 1); unit checks 56 of 56 (core-20261203-030824-e30b069). A second agent checks it
   before a note quotes it.
-- `nrpic.sf_tt2`: docstring of `poisson_terms` (which form defines the Poisson-gauge field; the lattice
-  uncertainty); 30 of 30 (core-20261203-030814-ab5ad9f). The stencil leak of the second-order conformal factor is
+- `nrpic.sf_tt2` (new in this release; branch core/tt-second-order, merged into core/nrpic in batch 64): the
+  second-order transverse-traceless field of a stochastic-inflation run read from its dumps
+  (`interfaces/tt_second_order.md`); with core/tt2-ensemble a docstring of `poisson_terms` (which form defines the
+  Poisson-gauge field; the lattice uncertainty); 30 of 30 (core-20261203-030814-ab5ad9f). The stencil leak of the second-order conformal factor is
   not inside the reference (decision 0075 item 3; NEXT_SOURCE).
 - `nrpic.sf_kick2` (new): the reference of the consistent kick; `nrpic.scalar_field` `read_potential_table`,
   `table_eval` (the twin of the table); `nrpic.rng` second draw.

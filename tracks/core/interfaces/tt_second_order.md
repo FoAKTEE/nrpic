@@ -1,7 +1,8 @@
 # The second-order transverse-traceless field of a stochastic-inflation run
 
 Source item tt-second-order of core (batch 59, 2026-12-02; decisions 0058 items F1 and F6,
-0065 item 3 (b), (c), (d), 0069 item 2(e), 0071 item 3). Branch `core/tt-second-order`.
+0065 item 3 (b), (c), (d), 0069 item 2(e), 0071 item 3). Branch `core/tt-second-order`; Python only;
+released in core-v0.13 (batch 73).
 Module: `python/nrpic/sf_tt2.py`; scripts: `tracks/core/analysis/tt_second_order/`;
 predictions and outcomes, the failed ones included:
 `tracks/core/JOURNAL-tt-second-order.md`.
