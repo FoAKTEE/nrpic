@@ -12,7 +12,7 @@ NOT read yet: core's `JOURNAL-noise-draws.md`, `coord/INTERFACES/noise_draws.md`
 `coord/INTERFACES/rng.md` section 6.2 (changed by the release), the source. `DERIVATION.md`
 is committed first.
 
-## Entry 1 (2026-12-03 14:35 PST): prediction for the Monte Carlo check of the algebra
+## Entry 1 (2026-12-03 14:19 PST; time corrected from date): prediction for the Monte Carlo check of the algebra
 
 Run: `scripts/mc_derivation.py` (numpy, one core, seconds). Lattice 16^3 in index space, a
 complex (u, p) per |k| chosen at random with a fixed Im(u p^*) per shell, three ensembles: (i),
@@ -36,7 +36,7 @@ over formula 1.006, 0.999, 1.008; box mean of Pi d_x phi -468.0 against formula 
 bulk statistics 3.2 (prediction: < 4). Paired correlation E[phi^(i) phi^(ii)*] = u u_r to 0.045
 (sampling).
 
-## Entry 2 (2026-12-03 15:05 PST): core's derivation and source read against mine
+## Entry 2 (2026-12-03 14:25 PST; time corrected from date): core's derivation and source read against mine
 
 Read after the commit of DERIVATION.md (907ced03c): `origin/core/noise-draws:tracks/core/
 JOURNAL-noise-draws.md` entries 2-11, `coord/INTERFACES/noise_draws.md`, the source
@@ -62,7 +62,7 @@ second draw is a copy of the first's formulae (FirstSymbol = DrawsFirstSymbol, e
 pair keeps the three original bodies (early return only for non-pair). Findings: none that
 changes a number; three of wording or record (CHECK.md section 3).
 
-## Entry 3 (2026-12-03 15:15 PST): predictions for my runs, before any of them
+## Entry 3 (2026-12-03 14:27 PST; time corrected from date): predictions for my runs, before any of them
 
 Runs: list `inputs/check.list` (50 members) on the release processor executable
 `.work/build_cpu_v13/src/athena`, decks `inputs/sr_check.athinput` (= sr_stochastic with con_signed
