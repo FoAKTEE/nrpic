@@ -1,6 +1,28 @@
-# Disk of core under `scratch/core/` (batch 72, 2026-12-02 evening; earlier readings below)
+# Disk of core under `scratch/core/` (batch 73, 2026-12-02 evening; earlier readings below)
 
 Nothing is deleted by core; every deletion waits for the user's word (decision 0071 item 2).
+
+## Batch 73 (second release session; registered reading core-20261203-035705-35ad863)
+
+Reading: `analysis/release_v13/disk_b72.py` again (one `ionice -c3 nice -n 19 du -x --max-depth=1` over
+`scratch/core/`, restart files of the chain directories); `fig_disk_b72.png` of the run looked at: the same
+largest entries as in batch 72 (`tmp/` 61.5 GB first, the runs of 11-15 to 11-19 and the chain restart series).
+`/data`: 4.0 TB free (97 per cent used) at 20:25 PST (`df -h`).
+
+| What | Size |
+|---|---:|
+| all of `scratch/core/` (2066 entries; read at 19:57 PST) | 2.342 TB (2.339 TB at batch 72) |
+| restart files of the 35 chain directories; thinning to first and last would free | 0.343 TB; 0.303 TB (unchanged) |
+| written by this session: contraction-off build `tmp/trial_v013/.work/build_cpu_nofma_v13rc` | 1.2 GB |
+| yardstick members core-20261203-035226-e541001 (13 runs) and Y0 members -035235-bc6f28b | 1.4 GB, 0.35 GB |
+| OS smoke test core-20261203-035647-007c136 (one restart file at t = 0) | 1.4 GB |
+| published `exe/core_nrpic_v13/` (four executables, examples) | 1.0 GB |
+| the card run q0173 (OS with the mass record) will write restart files at t = 0, 20, 40, 60 | about 6 GB |
+
+Nothing deleted. Superseded by the release (could go, the user's word first): the scouting executable
+directories `exe/core_kick-order2b/`, `core_kick-family/`, `core_tracks-acf/`, `core_defects/`, `core_noise-draws/`
+(their executables are in `core_nrpic_v13/` or are builds of a sub-tree of it; 0.4 to 0.5 GB each; the examples
+were copied). The batch-72 thinning list below stands as written.
 
 ## Batch 72 (release session; registered reading core-20261203-032606-727b415)
 
