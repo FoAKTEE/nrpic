@@ -259,3 +259,12 @@ tracks/E-stoch-inf/outbox/20261202T174502Z__to-orch__batch66-cards-sign-pair-sig
 tracks/kb/outbox/20261202T182530Z__to-orch__fetch-record-b67-four-sources.md	2026-12-02T20:04:53Z	batch 67 read; rulings in decision 0078
 tracks/core/outbox/20261202T190728Z__to-orch__tt2-ensemble-closed-three-findings.md	2026-12-02T20:04:53Z	batch 67 read; rulings in decision 0078
 tracks/core/outbox/20261202T191837Z__to-orch__tt2-ensemble-two-corrections.md	2026-12-02T20:04:53Z	batch 67 read; rulings in decision 0078
+tracks/kb/outbox/20261202T201129Z__to-orch__draws-per-pair-read-at-sources.md	2026-12-02T20:25:52Z	batch 68 and the seeds package read; rulings in decision 0079
+tracks/A-emd-pbh/outbox/20261202T201343Z__to-orch__b68-fresh-reader-spherical-lateness.md	2026-12-02T20:25:52Z	batch 68 and the seeds package read; rulings in decision 0079
+tracks/kb/outbox/20261202T201525Z__to-orch__draws-per-pair-size-of-difference.md	2026-12-02T20:25:52Z	batch 68 and the seeds package read; rulings in decision 0079
+tracks/kb/outbox/20261202T202323Z__to-orch__data-package-record-2604-03628.md	2026-12-02T20:25:52Z	batch 68 and the seeds package read; rulings in decision 0079
+tracks/kb/outbox/20261202T203940Z__to-orch__data-package-2604-03628-read.md	2026-12-02T21:55:44Z	batch 69 read; rulings in decision 0080
+tracks/core/outbox/20261202T215152Z__to-orch__union-v13-tested-noise-draws-ready.md	2026-12-02T21:55:44Z	batch 69 read; rulings in decision 0080
+tracks/E-stoch-inf/outbox/20261202T225440Z__to-orch__batch70-seeds-mesh-draws-package.md	2026-12-02T23:04:01Z	batch 70 read; rulings in decision 0081
+tracks/C-sidm/outbox/20261202T232432Z__to-orch__test-d-read-candidate-d-filter-statements.md	2026-12-02T23:35:08Z	batch 71 read; rulings in decision 0082
+tracks/B-emd-gw/outbox/20261202T232823Z__to-orch__b71-step2-read-g3-5-ruling-pm-leg.md	2026-12-02T23:35:08Z	batch 71 read; rulings in decision 0082
