@@ -216,17 +216,25 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     fs.use_style()
     figs = []
+    import traceback
+
+    def add(fn, *args):
+        try:
+            figs.extend(fn(*args))
+        except Exception:
+            traceback.print_exc()
+
     if a.bytes:
-        figs += fig_bytes(a.bytes, a.out)
-        for base in ("sr32L1", "usr32L0", "sr64L1", "usr64L0"):
-            figs += fig_map(a.bytes, a.out, base)
+        add(fig_bytes, a.bytes, a.out)
+        for base in ("sr64L1", "usr64L0"):
+            add(fig_map, a.bytes, a.out, base)
     if a.more:
-        figs += fig_draws(a.more, a.out)
-        figs += fig_pair(a.more, a.out)
+        add(fig_draws, a.more, a.out)
+        add(fig_pair, a.more, a.out)
     if a.yard:
-        figs += fig_yard(a.yard, a.out)
+        add(fig_yard, a.yard, a.out)
     if a.timing:
-        figs += fig_timing(a.timing, a.out)
+        add(fig_timing, a.timing, a.out)
     # one sheet with every figure, for the inspection
     pngs = [f for f in figs if f.endswith(".png")]
     for n0 in range(0, len(pngs), 4):
