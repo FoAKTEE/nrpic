@@ -1,4 +1,166 @@
-# Disk of core under `scratch/core/` (batch 60, 2026-12-02; batch spec 60, decisions 0064 item 7, 0069 item 6)
+# Disk of core under `scratch/core/` (batch 72, 2026-12-02 evening; earlier readings below)
+
+Nothing is deleted by core; every deletion waits for the user's word (decision 0071 item 2).
+
+## Batch 72 (release session; registered reading core-20261203-032606-727b415)
+
+Reading: `analysis/release_v13/disk_b72.py` (one `ionice -c3 nice -n 19 du -x --max-depth=1` over
+`scratch/core/`, the restart files of every directory with a `chain/` subdirectory, the runs since batch
+60's reading with their purposes); `fig_disk_b72.png` looked at: the thirty largest entries are `tmp/`,
+runs of 2026-11-15 to 11-19 and the restart series of the chains of 11-21 to 11-26; no run of the last day
+among them. `/data`: 4.0 TB free (97 per cent used) at 19:30 PST (`df -h`), 1.4 TB less than batch 60's 5.4.
+
+| What | Size |
+|---|---:|
+| all of `scratch/core/` (2061 entries) | 2.339 TB (2.25 TB at batch 60) |
+| written since batch 60's reading (160 run directories) | 81.7 GB |
+| of which six byte regressions of the branches, the union and noise-draws (7.6 to 7.9 GB each) | 46.1 GB |
+| restart files of the 35 directories with a chain | 0.343 TB |
+| freed by thinning every chain to its first and last restart file | 0.303 TB (the 17 ended DONE chains alone: 0.276 TB) |
+| `tmp/` (largest single entry; holds the trial clones `trial_v013` 2.7 GB and `trial_v012` 3.7 GB) | 60.4 GB |
+
+Thinning of ended chains (unchanged since batch 60; none of core's chains ran since): keep the first and
+the last restart file of each, `rst/st.00000.rst` and the last `rst/st.000NN.rst`; the names per chain are
+in `disk_b72.json` of the reading (`chains[].keep`). Largest: core-20261125-180320-3dad12c (DONE, 31 files;
+a thinning frees 32.2 GB), the FAILED core-20261124-130310-597d9ca (21 files, frees
+21.1 GB), and the twelve DONE chains of 2026-11-21 and 11-23 (16 files each, frees 15.5 GB each). No chain
+of core is running; no new chain was entered.
+
+Superseded NOW (could go, the user's word first): `core-20261202-112132-473b42e` (7.6 GB, tracks-acf RG,
+replaced by RG2 121135 on the published build, as its session wrote); the unregistered smoke runs
+`tmp/kf_smoke` (0.18 GB); slot 6's build trees of core/deposit-restart (`wt/core-s6/.work/build_{cpu,omp,gpu}_dr*`,
+3.6 GB, not under scratch).
+Superseded when release core-v0.13 (or its ruling) has its own regression: the regressions of the branches
+`core-20261202-164054-2a7f21b` (defects), `-121135-156e029` (tracks-acf RG2), `-143746-4c5ce3a`
+(kick-family R1), `-092303-b6d2e0d` (kick-order2 R1), `-203127-5ed136f` (union U1) and
+`-213914-6f3f4cc` (noise-draws: the candidate's 75/75; keep it while the release is held).
+KEEP until the ruling (they are what a restated clause would be judged against): the processor bases and
+rounding realisations of the five card checks, q0156 `core-20261202-092323-2023478`,
+`-090410-9302835`, `-093249-a65b0c2`; q0163 `-115215-6906bf3`, `-113643-d613eaa`; q0167
+`-143755-7f102e0`, `-145912-f78b2e5`; q0168 `-164505-459c4c1`; q0171 `-214547-30ca8ce`; the five card runs
+(0.72, 1.76, 0.82, 0.13, 0.23 GB) and their judge runs; this session's yardstick run
+`core-20261203-031118-69b2ad0` (1.2 GB) and candidate tests `core-20261203-032038-4260563` (2.0 GB); the
+candidate clone `tmp/trial_v013` with its threaded and MPI builds (until a release publishes them).
+
+The sections of the slot sessions since batch 60 follow, folded in as their sessions wrote them (the files
+`DISK-tt2-ensemble.md`, and on the slot branches `DISK-kick-family.md` and `disk/DISK-tracks-acf.md`, stay as
+written).
+
+## Slot sections folded in (batch 72)
+
+### Disk of the source item kick-family (core, batch 64, 2026-12-02)
+
+Reading: `ionice -c3 nice du -sk`, registered run core-20261202-154819-aa4a83f (its
+`du.txt`; directories of other sessions that the pattern caught are left out here).
+Nothing was deleted. This file covers this session only; core's `tracks/core/DISK.md` is
+the lead's.
+
+| GB | directory under `scratch/core/` | what | state |
+|---|---|---|---|
+| 7.83 | `core-20261202-143746-4c5ce3a` | byte regression, 75 items, both executables | reproducible in 8 min on 2 cores; superseded by the next regression of the candidate |
+| 3.73 | `core-20261202-143755-7f102e0` | member tests: 35 cases at 32^3 (pairs, scalar pairs with a dump at every cycle, tensor pairs, restart, eight MeshBlocks) | read by -145435-eda3476 and -145549-d16bdbc; the processor side of the card check q0167 needs B_<m>_P, B_<m>_M, N_P, N_M of it: KEEP until q0167 is judged |
+| 1.37 | `core-20261202-145912-f78b2e5` | rounding realisations of the card check (12 cases) | KEEP until q0167 is judged |
+| 0.65 | `core-20261202-145049-17903c3` | delta-N members, list A (14 members, 5 dumps each, no restart files) | read by -154003-54cead8; keep while Track E checks the bracket |
+| 0.39 | `exe/core_kick-family` | executables, READY, examples | keep |
+| 0.18 | `core-20261202-145428-82d4173` | delta-N members, list B (4 members) | as list A |
+| 0.18 | `tmp/kf_smoke` | unregistered smoke runs of the four members (no number used) | superseded |
+| 0.08 | `core-20261202-145707-d49ebac` | U1b (a quarter of the step) | superseded once read (done) |
+| 0.02 | the other ten run directories of this item | readings, prediction, example deck, card reader test, this reading | small |
+| 0.003 | `tmp/E_snapshot_0069a815a` | `git archive` of Track E's reader modules at 0069a815a | needed to rerun `kf_dn_read.py` |
+
+In the worktree (not in git): `.work/build_cpu_kf` 1.16 GB, `.work/build_gpu_kf` 0.31 GB.
+Total written by this item: about 14.4 GB under `scratch/core/`, 1.5 GB of build trees.
+No chain, no restart-file series (the only restart files are two per restart test, 0.06 GB).
+The card entry q0167 will write about 0.55 GB (six labels, 13 dumps of 7.1 MB each).
+
+### Disk of the package tracks-acf (core, batch 62, 2026-12-02)
+
+Reading: run core-20261202-121725-c06b38c (`du -sk` at low priority through `analysis/tracks_acf/acf_disk.sh`); sizes in GB, largest first.
+Nothing was deleted. No chain belongs to this package, so there are no restart files to thin.
+
+| GB | directory | what it is, and whether it is superseded |
+|---|---|---|
+| 7.47 | `/data/haiyangw/nrpic/scratch/core/core-20261202-121135-156e029` | byte regression RG2 on the published build: keep until the branch is merged or dropped |
+| 7.47 | `/data/haiyangw/nrpic/scratch/core/core-20261202-112132-473b42e` | byte regression RG (two runs of 75 items): superseded by RG2 once the lead has judged the branch |
+| 2.25 | `/data/haiyangw/nrpic/scratch/core/core-20261202-112116-314c2c7` | second test run (S, R, K, A, W, B, C): evidence of the interface texts; keep |
+| 2.00 | `/data/haiyangw/nrpic/scratch/core/core-20261202-113643-d613eaa` | third test run (R, W, C, B and the rounding realisations the card check is judged against); keep; its R_A restart file is copied into the examples |
+| 1.61 | `/data/haiyangw/nrpic/scratch/core/core-20261202-115215-6906bf3` | processor twins of the card list; keep until q0163 is judged |
+| 1.26 | `.work/build_omp_acf` | threaded build (one test); can go |
+| 1.22 | `.work/build_omp_dr` | previous occupant of the slot (core/deposit-restart, merged): superseded |
+| 1.09 | `.work/build_cpu_acf` | build directory of the published processor executable |
+| 1.06 | `.work/build_cpu_dr` | previous occupant of the slot (core/deposit-restart, merged): superseded |
+| 1.05 | `.work/build_cpu_dr2` | previous occupant of the slot (branch core/deposit-restart, merged in core-v0.10): superseded |
+| 0.56 | `/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf` | published executables and examples; keep |
+| 0.33 | `/data/haiyangw/nrpic/scratch/core/core-20261202-111428-44b5130` | first test run (B, W, U); keep (group U is only here) |
+| 0.29 | `.work/build_gpu_acf` | build directory of the published card executable |
+| 0.27 | `.work/build_gpu_dr` | previous occupant of the slot (core/deposit-restart, merged): superseded |
+| 0.00 | `/data/haiyangw/nrpic/scratch/core/core-20261202-110235-bc21433` | model run M; keep |
+| 0.00 | `/data/haiyangw/nrpic/scratch/core/core-20261202-110214-b596d2a` | failed first attempt of the model (my script); superseded |
+
+Total 27.9 GB; named as superseded or dispensable 12.3 GB (nothing removed by this session).
+
+### Disk of the source item tt2-ensemble (core, batch 67, 2026-12-02)
+
+A file of its own, so that the lead's `tracks/core/DISK.md` on `core/nrpic` merges without
+a conflict; to be folded into it by the lead. Reading: registered run
+core-20261202-190547-07a62b0 (`ionice -c3 nice du -sb` of the 22 run directories of this
+item under `scratch/core/`, `analysis/tt2_ensemble/disk.py`). Nothing was deleted.
+
+| Run directory | Size | What | Superseded? |
+|---|---|---|---|
+| core-20261202-181603-e396f23 | 1.421 GB | 26 members of R2 (32 cells, 13 lean dumps each, sign pairs of seven seeds) | no: the members of R2; the readings 733d3a0, 9cbd5ff and the momentum test 8a0d5fc read them |
+| core-20261202-182933-cf58ab3 | 0.130 GB | pair responses of the slow-roll deck (97698 pairs, 10 variants, 4 cycles) | no: read by R2, the cost run, the anisotropy run, the gauge figure |
+| core-20261202-182936-79358bb | 0.130 GB | the same, inflection deck | no |
+| core-20261202-184025-dd3007a | 0.100 GB | F6 sign pair at scale 1 (6 dumps a member, 2 restart files a member) | no |
+| core-20261202-185330-0c06855 | 0.100 GB | F6 sign pair at scale 0.1 | no |
+| the 17 others | below 1 MB each | JSON files, figures, logs | core-20261202-185801-635c3d3 failed on an import path and holds a log only; core-20261202-183430-99120bb is repeated by -190456-a3aea35 |
+
+Total 1.883 GB (three later runs, core-20261202-190817-6e12701, -191356-f02e7a8,
+-191358-cb9eadb, hold JSON files and logs only, below 1 MB). No chain, no card run. Restart files: four in each F6 pair (the deck's
+`<output1>`, start and end of each member; 8 files, 0.03 GB together): none is needed
+again, a thinning would free 0.03 GB. Temporary files: `scratch/core/tmp/tt2ens/` (0.5
+MB: copies of Track E's specification, deck and mode file read through git, trial
+output of the unit tests).
+What a later session needs to keep to redo the analysis without rerunning AthenaK: the
+dumps of e396f23 and of the predecessor's core-20261202-125400-767e4c2 and
+core-20261202-133553-c6c7361 (the members of seeds 20261115 and 20261202), and the two
+`.npz` files of cf58ab3 and 79358bb.
+
+### Batch 65, session "defects" (slot `wt/core-s8`, branch `core/defects`; reading core-20261202-170817-6e62827)
+
+Largest first (MB, `ionice -c3 nice du -sm`): `core-20261202-164054-2a7f21b` 7864 (byte regression
+of the branch: 75 items and the decks of `problems/scalar`, both executables; superseded as soon as
+the lead's regression of the merged candidate exists: could go then); `core-20261202-163358-96eabec`
+805 (items A and B, dumps of the 32-cell flat decks; the histories are what the journal reads: the
+dumps could go); `exe/core_defects` 378 (keep: published); `core-20261202-164050-624d354` 320 (FD-9
+on the new build and J0); `core-20261202-164505-459c4c1` 20 (processor twin of card entry q0168:
+KEEP until q0168 is judged); eight readings and tests of 1 MB each. In the worktree: `.work/
+build_cpu_defects` 1107 and `.work/build_gpu_defects` 281 (needed until the lead builds the merged
+candidate); the older `.work/build_cpu_fin`, `build_cpu_mf`, `build_gpu_mf` of earlier sessions of
+this slot were not measured. No chain, no restart file to thin. Nothing was deleted.
+
+### Batch 69, session "union v13 and noise draws" (slot `wt/core-s3`; reading core-20261202-214957-efc1765)
+
+Largest first (MB, `ionice -c3 nice du -sm`; 23.7 GB in all, `du_b69.txt` in the run):
+`core-20261202-203127-5ed136f` 7649 (byte regression of the union) and
+`core-20261202-213914-6f3f4cc` 7649 (the same of core/noise-draws): both superseded as soon as
+the release's own regression exists, could go then; `core-20261202-203759-1ed70e6` 1878 (the
+tracks-acf example deck with two executables: could go with them); `core-20261202-205648-1e10d29`
+1158 (eight seeds, SR32 and US32: its members `absent` are the one-draw half of the momentum
+test, KEEP until Track E has its own pairs; its members `independent` are the failed set of
+journal entry 5, about half the size, superseded: could go) and `core-20261202-211139-b5c14a8`
+579 (the two-draw half: KEEP likewise); `exe/core_noise-draws` 384 (KEEP: published);
+`core-20261202-214547-30ca8ce` 332 (processor twins of card entry q0171: KEEP until it is
+judged); `core-20261202-212415-3b6b9fd` 322 and `core-20261202-212411-b517f05` 265 (sixteen
+seeds; kick option and two fields: the readings hold the numbers, the dumps could go); the
+rest below 160 each. In the worktree: `.work/build_cpu_union` 1123 (the union's only build:
+keep until the release session builds its own), `.work/build_cpu_nd` 1143 and
+`.work/build_gpu_nd` 285 (published copies exist: could go). `core-20261202-203011-ff947da`
+(107, in the listing by its name) is another core session's run. No chain, no restart file to
+thin. Nothing was deleted.
+
+## Batch 60 reading (kept)
+
 
 Nothing is deleted by core; every deletion waits for the user's word (decision 0071 item 2).
 Registered reading core-20261202-101210-ce3d847 (`analysis/b60/disk_b60.py`: one `ionice -c3 nice
