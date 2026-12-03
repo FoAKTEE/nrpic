@@ -493,7 +493,7 @@ only (entry 7: 2.0e-7), not with the kicks. The second-order part of the referen
 field of one realisation) was not run with two draws.
 Both branches are pushed; posts to E-stoch-inf and orch are in `tracks/core/outbox/`.
 
-## Entry 10 (2026-12-02 19:15 PST, release session of batch 72): the card check q0171 judged as written
+## Entry 11 (2026-12-02 19:15 PST, release session of batch 72): the card check q0171 judged as written
 
 q0171 (job 6128, COMPLETED; four labels rc=0) closed as run core-20261203-021930-6b7d3f8; judged
 with `nd_card.py` as the handoff names it (run core-20261203-030520-16a6d6c, exit 1 = verdict
