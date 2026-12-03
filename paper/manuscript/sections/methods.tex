@@ -1,0 +1,62 @@
+\section{Relativistic Binary--Disk System and Numerical Methods}
+\label{sec:methods}
+
+Understanding how gas torques evolve a relativistic binary black hole requires coupling three ingredients: a time-dependent strong-field metric containing both black holes, a viscous thin disk with controlled thermodynamics and steady mass supply, and torque diagnostics that isolate physical angular momentum exchange from coordinate artifacts. We construct each component below and collect all physical and numerical parameters in Appendix~\ref{app:params}.
+
+\subsection{Superposed binary black hole spacetime}
+\label{sec:spacetime}
+
+Consider a binary black hole of total mass $M = M_1 + M_2$ on a fixed circular equatorial orbit of separation $a$ in geometric units ($G = c = 1$). We parameterize the binary by its small mass ratio $q = M_2/M_1$ and inverse mass ratio $Q = M_1/M_2 = 1/q$, so the two components orbit the center of mass at radii $r_1 = a\,q/(1+q)$ and $r_2 = a/(1+q)$ with angular frequency $\Omorb = M^{1/2}/(a^{3/2} + \chi_1 M^{3/2})$, where $\chi_1$ is the dimensionless primary spin and the nonspinning Schwarzschild limit ($\chi_1 = 0$) forms our baseline. One binary orbit spans $\Torb = 2\pi/\Omorb$. At $a = 10M$, the primary event horizon sits at $r_+ = 2M_1$ and the innermost stable circular orbit lies at $r_{\rm ISCO} = 6M_1$, leaving a compact inner disk where the secondary moves at nearly one-third the speed of light. The gravitational sphere of influence of the secondary is the Hill radius,
+\begin{equation}
+  \Rhill = a \left(\frac{q}{3}\right)^{1/3},
+\end{equation}
+inside which secondary gravity overcomes primary tidal shear.
+
+We represent the background spacetime through the superposed binary metric,
+\begin{equation}
+  g_{\mu\nu}(x^\lambda) = \eta_{\mu\nu} + h^{(1)}_{\mu\nu}(x^\lambda) + h^{(2)}_{\mu\nu}(x^\lambda),
+\end{equation}
+where $\eta_{\mu\nu}$ is the Minkowski metric and $h^{(1)}_{\mu\nu}$ and $h^{(2)}_{\mu\nu}$ are the Lorentz-boosted metric perturbations of the primary and secondary black holes~\cite{Combi2021}. The primary perturbation uses horizon-penetrating Kerr--Schild coordinates, allowing gas to cross $r_+ = 2M_1$ smoothly without coordinate singularities. Because the event horizon acts as a one-way causal membrane, excising the fluid inside a moving sphere well within $r_+$ removes accreted matter without introducing an artificial outflow sink outside the horizon.
+
+The secondary perturbation uses Lorentz-boosted isotropic Schwarzschild coordinates regularized by a gravitational softening length $\epsilon_2$. An isotropic spatial metric preserves reflection and time-reversal symmetry across the orbital plane and along the orbit. By contrast, an ingoing Kerr--Schild shift around a moving secondary breaks fore--aft symmetry in a smooth axisymmetric disk and generates a coordinate-dependent radial-tilt torque proportional to $q$. Softened isotropic coordinates eliminate that coordinate bias cleanly while retaining the full post-Newtonian and relativistic boost structure of the secondary potential. To prevent impulsive wave excitation at initialization, the secondary mass ramps smoothly from zero to $M_2$ over the first binary orbit via a four-times-differentiable polynomial. Exact four-dimensional automatic differentiation evaluates all spatial and temporal derivatives of the superposed binary metric to yield the lapse $\alpha_{\rm L}$, shift vector $\beta^i$, spatial three-metric $\gamma_{ij}$, and extrinsic curvature $K_{ij}$ at every cell.
+
+\subsection{Viscous relativistic disk and steady-state feeding}
+\label{sec:disk}
+
+Gas in the equatorial plane obeys the two-dimensional general-relativistic hydrodynamic equations for vertically integrated rest-mass surface density $\Sigma$, gas pressure $P$, and ideal adiabatic index $\Gamma = 5/3$. The disk aspect ratio $h = H/R = c_s / v_{\rm K}$ measures the ratio of sound speed $c_s$ to Keplerian speed $v_{\rm K}$ and sets the vertical pressure scale height $H = h r$. We hold the disk thin and nearly isothermal through covariant rest-frame $\beta$-cooling, which relaxes the internal energy density toward the target profile $T_{\rm eq}(r) = h^2 M / (\Gamma \sqrt{r^2 + r_s^2})$ on a proper cooling timescale $t_{\rm cool} = \beta_{\rm cool}\,\Omega_{\rm K}^{-1}$ while keeping the fluid four-velocity direction unchanged.
+
+Angular momentum transport proceeds through an explicit conservative two-dimensional shear stress tensor with kinematic shear viscosity $\nu(r)$. Two standard viscosity prescriptions govern thin disks~\cite{ShakuraSunyaev1973,DittmannRyan2024}: spatially uniform kinematic viscosity $\nu(r) = \nu_0$, and Shakura--Sunyaev $\alpha$-viscosity $\nu(r) = \alpha h^2 \sqrt{M r} \propto r^{1/2}$. Away from the inner boundary, a steady viscous disk carrying constant radial mass flux $\Mdot_0$ satisfies the steady-state feeding relation,
+\begin{equation}
+  \Mdot_0 = 3\pi\,\nu(r)\,\Sigma_{\rm ss}(r), \qquad v_{r,{\rm ss}}(r) = -\frac{3\nu(r)}{2 r u^t},
+\end{equation}
+where $u^t$ is the time component of the fluid four-velocity and the Kerr--Schild identity $\alpha_{\rm L}\sqrt{\gamma} = 1$ equates the relativistic coordinate rest-mass flux $-2\pi r \sqrt{\gamma}\Sigma W v^r$ to $3\pi\nu\Sigma$ identically. Under the steady-state feeding relation, constant kinematic viscosity pairs with uniform surface density $\Sigma_{\rm ss} = \Sigma_0$, whereas Shakura--Sunyaev $\alpha$-viscosity pairs with $\Sigma_{\rm ss} = \Sigma_0 (r/a)^{-1/2}$. Matching $\nu_0 = \alpha h^2 \sqrt{Ma}$ at $r = a$ gives both prescriptions identical local viscosity, surface density, and accretion rate $\Mdot_0$ at the orbit while differing solely in their radial profiles.
+
+Near the primary black hole, we multiply the initial power-law surface density by an inner exponential taper $\exp[-(r_{\rm cut}/r)^4]$ centered between the event horizon and the innermost stable circular orbit. That taper leaves the disk nearly untouched at $r_{\rm ISCO} = 6M$ while reducing initial density near the excision boundary so viscous inflow establishes a smooth transonic plunge across $r_+ = 2M_1$. Initial azimuthal velocities solve the exact relativistic radial force-balance equation in Kerr--Schild coordinates, superimposed with the steady viscous drift $v_{r,{\rm ss}}$. In the outer buffer beyond $r_{\rm damp}$, a smooth quadratic damping collar relaxes the conserved fluid densities back to the steady-state feeding relation, absorbing outgoing spiral density waves and supplying a steady inflow $\Mdot_0$ from the outer boundary.
+
+\subsection{Torque, migration, and accretion diagnostics}
+\label{sec:diagnostics}
+
+In general relativity, the gravitational force exerted by the fluid on the secondary follows from contracting the fluid stress-energy tensor $T^{\mu\nu} = \Sigma h_{\rm ent} u^\mu u^\nu + P g^{\mu\nu}$, where $h_{\rm ent} = 1 + \Gamma P / [(\Gamma - 1)\Sigma]$ is the specific enthalpy, with the spatial gradient of the secondary metric perturbation. Integrating over the active disk outside the primary horizon yields the relativistic torque integral,
+\begin{equation}
+  \Tgrav = -\frac{1}{2} \int \alpha_{\rm L}\sqrt{\gamma}\,T^{\mu\nu} \left(x_2 \partial_y h^{(2)}_{\mu\nu} - y_2 \partial_x h^{(2)}_{\mu\nu}\right)\dd^2 x,
+\end{equation}
+whose weak-field limit reduces directly to the Newtonian torque $\Tnewt = \int \sqrt{\gamma}\Sigma W M_2 (x_2 y - y_2 x)(r_2^2 + \epsilon_2^2)^{-3/2}\,\dd^2 x$. Positive $\Tgrav$ adds angular momentum to the secondary and drives outward migration (outspiral); negative $\Tgrav$ removes angular momentum and drives inspiral.
+
+Gas tightly bound inside the circumsecondary minidisk can exhibit large transient asymmetries near the softened core without contributing net secular migration torque. Following standard protoplanetary and circumbinary practice~\cite{Dempsey2020,DittmannRyan2024}, we record a Hill-sphere-cut torque $\Tcut$ that smoothly tapers cells inside $\Rhill/2$ via the factor $1 - \exp(-r_2^2/r_{\rm cut,H}^2)$ with $r_{\rm cut,H} = \max(\Rhill/2, h a/4)$, and we separately decompose the cut torque into inner ($r < a$) and outer ($r > a$) disk contributions. For linear spiral waves launched in an unperturbed thin disk, gravitational torques scale with the linear Type-I torque scale~\cite{GoldreichTremaine1980,Tanaka2002},
+\begin{equation}
+  \Gzero = \left(\frac{q}{h}\right)^2 \Sigma_0 a^4 \Omorb^2 \propto Q^{-2}.
+\end{equation}
+When the secondary grows massive enough that $\Rhill \gtrsim H$ and tidal angular momentum deposition overcomes viscous refilling—quantified by the viscous gap-opening parameter $K = q^2 / (\alpha h^5)$~\cite{Crida2006,Duffell2020}—the secondary carves a co-orbital gap and enters the suppressed Type-II regime.
+
+Accretion onto the primary black hole, $\Mdot_1$, is measured directly as the inward rest-mass flux across a thin circular shell just outside $r_+ = 2M_1$. In selected runs, a smooth secondary accretion sink drains excess surface density inside a small core radius around the secondary at rate $\Mdot_2$, allowing measurement of the preferential accretion fraction $f_2 = \Mdot_2 / (\Mdot_1 + \Mdot_2)$. Combined with the total angular momentum transfer rate $\Jdot$, the specific angular momentum transferred per unit accreted mass is $l_0 = \langle \Jdot \rangle / \langle \Mdot \rangle$. For a circular binary, angular momentum conservation gives the orbital migration law~\cite{Munoz2019,DittmannRyan2024},
+\begin{equation}
+  \frac{\dot{a}}{a} = \frac{2\Jdot}{J} - \frac{\Mdot}{M} - 2\frac{\Mdot_1}{M_1} - 2\frac{\Mdot_2}{M_2},
+\end{equation}
+where $J = M_1 M_2 \sqrt{a/M}$ is the binary orbital angular momentum; in the extreme-mass-ratio limit ($q \ll 1$) without strong secondary mass growth, the gravitational torque sets the migration rate directly via $\dot{a}/a \simeq 2\Tgrav / J$.
+
+\subsection{Numerical methods}
+\label{sec:numerics}
+
+All simulations solve the two-dimensional dynamical general-relativistic hydrodynamic equations in the zero-magnetic-field limit of \textsc{AthenaK}~\cite{Stone2024AthenaK}, using third-order Runge--Kutta time integration, piecewise-parabolic reconstruction, HLLE Riemann fluxes, and first-order flux correction near sharp gradients. The Cartesian domain spans $[-128M, 128M]^2$ with outflow boundaries outside the outer damping collar. Dynamic adaptive mesh refinement built from nested $32^2$ mesh blocks tracks both the primary event horizon and the moving secondary Hill sphere continuously in time, refreshing the superposed binary metric and excision masks after every regrid and Runge--Kutta substep.
+
+Our primary diagnostic survey spans two hundred binary orbits across $Q \in \{50, 100, 1000, 10^5\}$ plus the axisymmetric $q = 0$ baseline and a secondary-sink model at $Q = 100$ at finest grid spacing $M/4$, complemented by fifty-orbit $M/8$ and twenty-five-orbit $M/16$ convergence runs at $Q = 100$. Table~\ref{tab:params} in Appendix~\ref{app:params} lists the full parameter set of the completed suite alongside the ongoing thousand-orbit $M/16$ constant-mass-flux and viscosity-sweep campaign.

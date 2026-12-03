@@ -1,0 +1,13 @@
+# Whitelist build outputs & scratch in manuscript dir (Sec. 7.1)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*_pdf_page-*.png

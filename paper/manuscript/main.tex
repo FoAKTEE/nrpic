@@ -1,0 +1,45 @@
+\documentclass[aps,prd,twocolumn,10pt,superscriptaddress,nofootinbib,longbibliography,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Mdot}{\dot{M}}
+\newcommand{\Jdot}{\dot{J}}
+\newcommand{\Torb}{T_{\rm orb}}
+\newcommand{\Omorb}{\Omega_{\rm orb}}
+\newcommand{\Rhill}{R_{\rm H}}
+\newcommand{\Tgrav}{T_{\rm grav}}
+\newcommand{\Tcut}{T_{\rm grav,cut}}
+\newcommand{\Tnewt}{T_{\rm newt}}
+\newcommand{\Gzero}{\Gamma_0}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.55}
+\renewcommand{\dblfloatpagefraction}{0.55}
+
+\begin{document}
+
+\input{sections/title}
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/morphology}
+\input{sections/torques}
+\input{sections/convergence}
+\input{sections/conclusions}
+
+\appendix
+\input{sections/appendix_parameters}
+
+\bibliography{references}
+
+\end{document}

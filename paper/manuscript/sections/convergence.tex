@@ -1,0 +1,36 @@
+\section{Horizon-Scale Structure and Resolution Convergence}
+\label{sec:convergence}
+
+Accurate migration torques in gap-opening relativistic disks depend on resolving two small, widely separated physical scales: the primary event horizon at $r_+ = 2M_1$ and the secondary Hill sphere $\Rhill$ at $r = a$. We evaluate how dynamic adaptive mesh refinement resolves both regions and how global disk properties and torques converge across finest grid spacings $M/4$, $M/8$, and $M/16$.
+
+\subsection{Adaptive refinement of the minidisk and horizon-crossing stream}
+\label{sec:amr_structure}
+
+Figure~\ref{fig:amr} shows the five-level $32^2$ adaptive mesh refinement hierarchy for $Q = 100$ at $M/16$ after twenty-five binary orbits alongside zoomed views of the secondary Hill sphere, the primary event horizon, and the coarser $M/4$ secondary region. Nested refinement levels concentrate spatial resolution around both moving black holes while keeping the outer disk coarse.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig5_amr_horizon_zooms.pdf}
+  \caption{Dynamic $32^2$ adaptive mesh refinement hierarchy and zoomed density structure for $Q = 100$ (Table~\ref{tab:params}). Top left: global five-level mesh at $M/16$ after twenty-five orbits, with mesh-block edges colored by refinement level. Top right: zoomed secondary region at $M/16$ showing the bow shock, circumsecondary minidisk inside the dashed cyan Hill sphere, and trailing spiral wake. Bottom left: primary horizon zoom ($r_+ = 2M_1$ solid white, excision core dotted) showing the accretion stream plunging smoothly across the horizon. Bottom right: corresponding secondary region at $M/4$ after two hundred orbits.}
+  \label{fig:amr}
+\end{figure*}
+
+At $M/16$, twenty-four grid cells span the Hill radius $\Rhill$ of the $Q = 100$ secondary. The zoomed secondary panel resolves a crisp detached bow shock along the outer stream impact face, a compact circularized circumsecondary minidisk filling the inner half of the Hill sphere, a trailing outer wake, and the sharp launch point of the inner accretion stream (Fig.~\ref{fig:amr}, top right). At $M/4$, only six cells cross $\Rhill$, diffusing the bow shock and limiting the minidisk peak density by more than an order of magnitude (Fig.~\ref{fig:amr}, bottom right).
+
+Around the primary black hole, thirty-two grid cells span the event horizon radius $r_+ = 2M_1$ at $M/16$ (Fig.~\ref{fig:amr}, bottom left). The narrow high-density accretion stream spirals inward across the depleted inner cavity and passes straight through the event horizon into the excised interior with zero spurious shock reflection or coordinate distortion.
+
+\subsection{Convergence of gap profiles, torques, and numerical stability}
+\label{sec:conv_diag}
+
+Comparing $M/4$, $M/8$, and $M/16$ at $Q = 100$ separates features that converge on coarse grids from features requiring high resolution. Outside the Hill sphere, the azimuthally averaged surface density at twenty orbits agrees closely across all three resolutions in both gap width and outer wall shape (Fig.~\ref{fig:radial}, bottom right). Inside the Hill sphere, increasing resolution from $M/4$ to $M/8$ and $M/16$ sharpens the circumsecondary minidisk dramatically, lifting its peak density by roughly a factor of five per refinement doubling.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig6_convergence_stability.pdf}
+  \caption{Numerical stability and resolution diagnostics across the completed suite (Table~\ref{tab:params}). Top left: fractional disk mass $M_{\rm disk}(t)/M_{\rm disk}(0)$ over two hundred orbits. Top right: resolution convergence of the two-orbit-averaged Hill-cut torque $\Tcut(t)$ for $Q = 100$ across $M/4$, $M/8$, and $M/16$. Bottom left: maximum fluid Lorentz factor $W_{\max}(t)$ outside the event horizon. Bottom right: active $32^2$ adaptive mesh block count $N_{\rm MB}(t)$ as the refinement hierarchy tracks both orbiting black holes.}
+  \label{fig:diag}
+\end{figure*}
+
+That minidisk resolution difference feeds directly into the gravitational torque during gap opening (Fig.~\ref{fig:diag}, top right). Whereas the $M/4$ grid under-resolves the Hill sphere and yields a smaller early-time Hill-cut torque, both $M/8$ and $M/16$ converge toward a consistent positive plateau in $\Tcut$ over the opening twenty-five orbits. Resolving the Hill sphere to $M/16$ is therefore required for quantitative migration torques whenever $\Rhill \gtrsim H$ ($Q \lesssim 1000$). In the linear extreme-mass-ratio regime ($Q \gtrsim 10^4$), where $\Rhill < H$, the disk scale height $H$ sets the spiral-wake launching scale and is already resolved by more than ten cells across $M/16$.
+
+Numerical diagnostics confirm stable long-term evolution across every simulation (Fig.~\ref{fig:diag}). Total disk mass declines smoothly at the viscous inflow rate without unphysical mass creation or runaway loss, with deeper gaps at $Q = 50$ and $Q = 100$ retaining more outer disk mass than the unperturbed baseline. Outside the event horizon, the maximum fluid Lorentz factor stays bounded near $W_{\max} \simeq 2.1$--$2.3$ in the transonic plunging zone for all two hundred orbits, and zero grid cells hit the density floor in any simulation. Active mesh-block counts stay nearly constant as the adaptive tracker continuously creates and derefines $32^2$ blocks along the circular orbit (Fig.~\ref{fig:diag}, bottom right).

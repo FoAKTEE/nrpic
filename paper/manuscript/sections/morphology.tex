@@ -1,0 +1,47 @@
+\section{Disk Morphology and Gap Opening}
+\label{sec:morphology}
+
+The qualitative structure of an accreting binary disk is set by competition between tidal angular momentum exchange near the secondary and viscous diffusion across the co-orbital region. Figure~\ref{fig:mosaic} displays the two-dimensional surface density across four decades in inverse mass ratio after two hundred binary orbits on a single shared logarithmic color scale.
+
+\subsection{Gap regimes and horizon-crossing accretion streams}
+\label{sec:regimes}
+
+Across the sampled mass ratios, the disk separates cleanly into three morphological regimes controlled by the ratio $\Rhill/H$ and the viscous gap parameter $K = q^2/(\alpha h^5)$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig1_density_mosaic.pdf}
+  \caption{Surface density $\Sigma$ after two hundred binary orbits across four inverse mass ratios on a uniform logarithmic color scale (parameters in Table~\ref{tab:params}). The dotted white circle traces the orbit at $r = a$, the filled black disk marks the primary event horizon at $r_+ = 2M_1$, and the dashed cyan circle marks the secondary Hill sphere $\Rhill$. Deep eccentric gaps with coherent accretion streams crossing to the horizon appear at $Q = 50$ and $100$, a steady partial gap forms at $Q = 1000$, and linear spiral wakes propagate over the axisymmetric baseline at $Q = 10^5$.}
+  \label{fig:mosaic}
+\end{figure*}
+
+At $Q = 50$ and $Q = 100$, the Hill radius exceeds the local disk scale height by more than a factor of two and $K$ lies far above unity. Tidal torques clear a deep co-orbital cavity extending from inside the orbit out past $r \simeq 15M$, piling displaced gas into an overdense outer pressure bump. Mildly eccentric cavity edges develop over secular timescales at both mass ratios, echoing the eccentric inner boundaries seen in Newtonian circumbinary simulations at $q \gtrsim 10^{-2}$~\cite{DittmannRyan2024}. Unlike inviscid cavities that choke central accretion, explicit shear viscosity continually pushes gas over the outer cavity wall. That gas streams past the secondary, shocks against the circumsecondary minidisk, and peels off as a narrow coherent accretion stream that crosses the depleted inner cavity and plunges smoothly across the primary event horizon.
+
+At $Q = 1000$, the Hill radius matches the disk scale height ($\Rhill \simeq H$) and $K$ approaches unity. Viscous inflow balances tidal clearing to maintain a steady, nearly circular partial gap whose azimuthally averaged floor sits near three-fifths of the axisymmetric baseline. A single coherent spiral wake connects the secondary directly into the primary horizon, while weaker outer spiral arms damp smoothly as they propagate outward.
+
+At $Q = 10^5$, the Hill radius shrinks to roughly one-fifth of the disk scale height ($K \ll 1$). The secondary excites only weak linear spiral density waves whose amplitude leaves the global surface density and peak density virtually identical to the unperturbed single-black-hole viscous disk ($q = 0$). No spurious inner-edge vortices or cavities emerge near $r_{\rm ISCO}$; viscous transport maintains a smooth radial flow from the outer disk down to the plunging region.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig2_evolution_sequence.pdf}
+  \caption{Time evolution of the $Q = 100$ viscous disk from initialization to two hundred binary orbits (parameters in Table~\ref{tab:params}). Panels share one logarithmic $\Sigma$ scale, with the primary event horizon in black and the secondary Hill sphere in dashed cyan. The gap carves rapidly during the first twenty orbits, establishes a persistent horizon-feeding stream by fifty orbits, and develops a mild outer-edge eccentricity over the second hundred orbits.}
+  \label{fig:evolution}
+\end{figure*}
+
+Figure~\ref{fig:evolution} traces the time evolution of the $Q = 100$ disk from initialization to two hundred orbits. Because the initial inner cutoff sits between the horizon and the innermost stable circular orbit, the inner disk adjusts smoothly onto a transonic plunging profile during the opening few orbits. Within twenty orbits, the secondary opens the main co-orbital gap and launches prominent spiral density waves across the outer disk. By fifty orbits, the circumsecondary minidisk and the thin inner stream feeding the primary horizon settle into a quasi-steady configuration that persists through two hundred orbits, modulated at late times by mild eccentricity along the outer gap wall.
+
+\subsection{Radial structure, thermostat stability, and secondary sinks}
+\label{sec:radial}
+
+Azimuthally averaged radial profiles quantify both gap depth and thermodynamic stability (Fig.~\ref{fig:radial}). Compared against the $q = 0$ viscous baseline after two hundred orbits, the minimum relative surface density inside the gap drops monotonically as mass ratio increases: the gap floor approaches unity at $Q = 10^5$, settles near three-fifths at $Q = 1000$, and falls below one-fifth at $Q = 100$ and $Q = 50$. In the gap-opening runs, angular momentum deposited into the outer disk builds a broad surface-density bump outside $r \simeq 16M$, peaking well above the unperturbed baseline at $Q = 50$. Inside the co-orbital minimum, the sharp spike centered on $r = a$ marks gas accumulated inside the circumsecondary minidisk.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig3_radial_profiles.pdf}
+  \caption{Azimuthally averaged radial disk profiles (Table~\ref{tab:params}). Top left: surface density $\langle\Sigma\rangle_\phi$ at two hundred orbits compared with the initial state and $q = 0$ baseline, with vertical lines at $r_{\rm ISCO}$ and $a$. Top right: relative gap depth $\Sigma/\Sigma_{q=0}$, including the $Q = 100$ secondary-sink model (dashed blue). Bottom left: disk aspect ratio $H/R = c_s/v_{\rm K}$ maintained by covariant $\beta$-cooling. Bottom right: radial density convergence at twenty orbits for $Q = 100$ across $M/4$, $M/8$, and $M/16$.}
+  \label{fig:radial}
+\end{figure*}
+
+Covariant rest-frame $\beta$-cooling holds the disk aspect ratio $H/R = c_s/v_{\rm K}$ tightly near its target value across the entire active disk from the plunging region out to the damping buffer (Fig.~\ref{fig:radial}, bottom left). Only inside the shocked circumsecondary minidisk around $r = a$ at $Q = 50$ and $Q = 100$ does compressional and shock heating lift the local sound speed above the background cooling equilibrium.
+
+Activating a secondary accretion sink inside the core of the $Q = 100$ secondary alters the co-orbital density profile directly (Fig.~\ref{fig:radial}, top right). Draining gas from the minidisk cuts its peak density nearly in half, lowers the co-orbital spike at $r = a$, deepens the surrounding gap minimum, and reduces the amplitude of the outer pressure bump. The sink thus removes pressure support inside the Hill sphere and weakens the accumulation of gas waiting to cross the gap.

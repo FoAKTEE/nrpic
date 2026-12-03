@@ -1,0 +1,34 @@
+\section{Simulation Suite and Parameters}
+\label{app:params}
+
+All simulations evolve an ideal gas ($\Gamma = 5/3$) on a two-dimensional equatorial Cartesian domain $[-128M, 128M]^2$ around a nonspinning primary black hole ($\chi_1 = 0$) and a secondary on a circular orbit of radius $a = 10M$ ($\Torb = 198.69M$) with softening length $\epsilon_2 = 0.5 h a = 0.35M$, target disk aspect ratio $h = 0.07$, cooling parameter $\beta_{\rm cool} = 0.1$, inner exponential taper $r_{\rm cut} = 2.5M$ ($n_{\rm cut} = 4$), and primary excision radius $r_{\rm exc} = 1.15M_1$ inside $r_+ = 2M_1$. The outer wave-damping buffer begins at $r_{\rm damp} = 96M$. When enabled, the secondary sink operates inside radius $r_{\rm sink} = 0.35M$ at dimensionless rate $\gamma_{\rm sink}/\Omorb = 0.5$.
+
+Table~\ref{tab:params} summarizes the completed two-hundred-orbit diagnostic suite analyzed in Figs.~\ref{fig:mosaic}--\ref{fig:diag} together with the two-wave thousand-orbit $M/16$ constant-mass-flux feeding and viscosity-sweep campaign constructed from the steady-state feeding relation of Sec.~\ref{sec:disk}. In the constant-$\nu$ runs, $\nu_0 = \alpha_0 h^2 \sqrt{Ma}$ matches the Shakura--Sunyaev viscosity at $r = a$ ($\nu_0 = 1.55\times 10^{-3}M$ for $\alpha_0 = 0.1$, giving $\Mdot_0 = 3\pi\nu_0\Sigma_0 = 1.46\times 10^{-2}$).
+
+\begin{table*}[t]
+  \centering
+  \caption{Physical and resolution parameters of the completed diagnostic suite (top) and the thousand-orbit constant-mass-flux $M/16$ viscosity-sweep waves (bottom). Here $Q = M_1/M_2$, $\Delta x_{\min}$ is the finest adaptive grid spacing around both black holes, $p$ is the radial surface-density slope $\Sigma \propto r^{-p}$, and $\langle \Tcut \rangle/\Gzero$ and $\Sigma_{\min}/\Sigma_{q=0}$ are measured over the second half and final snapshot of each completed run.}
+  \label{tab:params}
+  \begin{ruledtabular}
+  \begin{tabular}{lcccccccccc}
+    Run & $Q$ & $\Delta x_{\min}$ & Orbits & Viscosity & $\alpha_0$ & $p$ & Sink & $\Sigma_{\min}/\Sigma_{q=0}$ & $\langle \Tcut \rangle/\Gzero$ & $\langle\Mdot_1\rangle$ \\
+    \hline
+    \multicolumn{11}{c}{\emph{Completed diagnostic suite (Figs.~\ref{fig:mosaic}--\ref{fig:diag})}} \\
+    D0 & $\infty$ ($q=0$) & $M/4$  & 200 & const $\nu$ & 0.10 & 0.5 & Off & 1.000 & ---     & 0.0272 \\
+    D1 & $50$             & $M/4$  & 200 & const $\nu$ & 0.10 & 0.5 & Off & 0.153 & $+0.108$ & 0.0143 \\
+    D2 & $100$            & $M/4$  & 200 & const $\nu$ & 0.10 & 0.5 & Off & 0.167 & $+0.086$ & 0.0186 \\
+    D3 & $1000$           & $M/4$  & 200 & const $\nu$ & 0.10 & 0.5 & Off & 0.591 & $+0.827$ & 0.0259 \\
+    D4 & $10^5$           & $M/4$  & 200 & const $\nu$ & 0.10 & 0.5 & Off & 0.996 & $+0.561$ & 0.0272 \\
+    D5 & $100$            & $M/4$  & 200 & const $\nu$ & 0.10 & 0.5 & On  & 0.125 & $-0.002$ & 0.0136\footnote{Secondary sink accretion rate $\langle\Mdot_2\rangle = 0.0080$, giving preferential accretion fraction $f_2 = 0.370$.} \\
+    D6 & $100$            & $M/8$  & 50  & const $\nu$ & 0.10 & 0.5 & Off & ---   & $+1.003$ & 0.0302 \\
+    D7 & $100$            & $M/16$ & 25  & const $\nu$ & 0.10 & 0.5 & Off & ---   & $+1.416$ & 0.0442 \\
+    \hline
+    \multicolumn{11}{c}{\emph{Thousand-orbit constant-$\Mdot_0$ feeding production and viscosity-sweep waves (ongoing)}} \\
+    W1a--W1e & $\infty, 50, 100, 1000, 10^4$ & $M/16$ & 1000 & const $\nu$     & 0.10 & 0.0 & Off & \multicolumn{3}{c}{Constant-$\Mdot_0$ mass-ratio sweep} \\
+    W1f--W1g & $100, 50$                     & $M/16$ & 1000 & const $\nu$     & 0.10 & 0.0 & On  & \multicolumn{3}{c}{Preferential accretion \& $l_0$} \\
+    W1h      & $100$                         & $M/16$ & 1000 & const $\alpha$  & 0.10 & 0.5 & On  & \multicolumn{3}{c}{Direct $\alpha$ vs.\ $\nu$ comparison} \\
+    W2a--W2e & $50, 100, 1000$               & $M/16$ & 1000 & const $\nu$     & 0.03, 0.01 & 0.0 & Mixed & \multicolumn{3}{c}{Low-viscosity const-$\nu$ sweep} \\
+    W2f--W2h & $50, 100, 1000$               & $M/16$ & 1000 & const $\alpha$  & 0.10, 0.03 & 0.5 & Mixed & \multicolumn{3}{c}{Shakura--Sunyaev $\alpha$ sweep} \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
