@@ -1860,3 +1860,18 @@ Entry b74-3 (2026-12-03T22:47Z): outcomes I and Q; NOVELTY.md written; predictio
   the known gr-qc/9412071 and now also 0809.4904 (e-print failed, PDF present). Refuted by a figure outside these.
 - D (same run C, ionice du): kb-data grows by about 0.05 GB raw (nine sources, PDF 1.1 MB) and about 1 GB in db (one new
   snapshot of the grown database); scratch/kb by under 10 MB. Refuted by kb-data growth above 2 GB or below 0.5 GB.
+
+Entry b74-4 (2026-12-03T22:43Z): outcomes C, S, D; close of the search.
+- C HOLDS: run kb-20261203-223537-fdab0df: claims 1032-1046 added and verified (15 x 1/1 locator rows resolved);
+  after.tsv equal to the dry run in every column compared; others_unchanged true.
+- S HOLDS in substance: run kb-20261203-223547-3f82ab3: parse 760 of 788 = 96.4 per cent (bar 95 met); golden
+  hybrid 28/32 papers, 23/32 locations; text 26/21; rerank 28/25; C8 equation sample 37/41 exact (39 within 2 %;
+  last time 39/41 exact: the sample is redrawn when the paper list grows, as noted at b62); claims 1046 on 168 papers,
+  locator rows 1476, all resolved (my "1384 + 15" baseline was b62's count, wrong; the bar "every row resolved"
+  holds); verify-downloads exit 1 for gr-qc/9412071 and 0809.4904 (problem, extra), as predicted. Snapshot
+  kb-20261203-84422b5 (sha256 84422b5f...), db/current -> it. Figures looked at: fig_qa_claims (E-stoch-inf bar
+  grew by the 15 checked claims; the legend still overlaps the core bar, cosmetic), fig_qa_retrieval (as the report).
+- D HOLDS: kb-data 29429 -> 30525 MB (+1096: db +1036, the new snapshot; meta +35; raw +19; build +5); scratch/kb
+  5009 -> 5010 MB; /data 3.7 T free (97 per cent). Nothing deleted.
+- Failed predictions of this session: P-F1b in part, P-Q in part (NOVELTY.md section 6); the claim-count baseline
+  of S. No failed run. 0 card-hours; no queue entry; no local run left going.

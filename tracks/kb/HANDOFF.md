@@ -1,23 +1,24 @@
 # HANDOFF of kb
 
-State (2026-12-02 ~20:50 UTC, end of the kb lead session of batch 69). All four kb gates are signed
-(KB-G0..KB-G3, coord/GATES.md); kb is in service mode. db/current -> kb-20261202-89ac8f9 (unchanged this
-session): 779 papers, 1031 claims, every locator resolved. No card job, no queue entry, no local run of kb
-going. Worktree clean and pushed.
+State (2026-12-03 ~22:50 UTC, end of the kb lead session of batch 74). All four kb gates are signed
+(KB-G0..KB-G3, coord/GATES.md); kb is in service mode. db/current -> kb-20261203-84422b5 (new this session):
+787 papers, 1046 claims, every locator resolved. No card job, no queue entry, no local run of kb going.
+Worktree clean and pushed.
 
-## What this session did (details: tracks/kb/lead_b69/PACKAGE.md; JOURNAL b69-1..5; stage/REVIEW-wave3.md,
-section batch 69)
+## What this session did (details: tracks/kb/novelty_f1f2/NOVELTY.md and README.md; JOURNAL b74-1..4;
+stage/REVIEW-wave3.md, section batch 74)
 
-- Decision 0079 item 5: the data archive of arXiv:2604.03628 (zenodo 19387301, CC-BY-4.0) downloaded ONCE
-  (run kb-20261202-202907-264e506) into the new directory kb-data/raw/zenodo_19387301/archive/ (read-only);
-  1119 members checked; 49 extracted to kb-data/raw/zenodo_19387301/members/ (runs kb-20261202-203242-e1816f2,
-  kb-20261202-203428-736a35b). Nothing executed; the notebook read as JSON text.
-- Reading for Track E (run kb-20261202-203720-367fd47, scripts/read_package.py, figure looked at): the large-NG
-  joins are all 0.200 wide (E fitted 0.2069), anchor phi = 3.5, dphi/dN = -0.113137, 7 e-folds before N_in,
-  V(3.5) = 3.17675e-9; 512^3, L = 10/m; comparison values with member files in PACKAGE.md. The inflation-era
-  tensor normalisation is NOT reproduced (failed prediction B5, off by about 1e7).
-- Posted to E-stoch-inf and orch; inbox (decision 0079) acknowledged; DISK.md updated (run
-  kb-20261202-203954-c43d407).
+- Decision 0085 item 3(c): novelty search for findings F1 and F2 (coord/PLAN-cluster-stochastic-inflation.md
+  section 2) outside the corpus. Prediction first (JOURNAL b74-1). 35 INSPIRE queries (queries.tsv); nine
+  sources fetched one id per call (eight e-prints ingested "ok"; 0809.4904 only as PDF, read with pdftotext into
+  scratch/kb/tmp/b74/defrost/, not ingested). Runs: kb-20261203-222737-1a856f2 (query table, figure, ingest),
+  kb-20261203-223537-fdab0df (claims 1032-1046), kb-20261203-223547-3f82ab3 (QA, snapshot, disk).
+- Verdicts: F1 PARTLY (the preheating lattice codes state the preferred direction of one-sided waves and the
+  two-wave cure; stochastic-inflation theory states the real-part rule with the factor 1 - i sigma; not found:
+  the NR prescription's one-sided form, its net momentum and momentum-constraint residual in GR). F2 PARTLY,
+  close to ALREADY STATED in general form (Cruces-Kuroda 2605.00476, 2611.15050; Ito/clock; slicing); not found:
+  the GR constraint statement and the measured sizes.
+- Posted to orch and E-stoch-inf; inbox (decisions 0080-0085, release core-v0.13) acknowledged; DISK.md updated.
 
 ## Run next (in this order)
 
@@ -28,22 +29,33 @@ python3 -I /data/haiyangw/nrpic/harness/bin/nrpic-fetch-arxiv --refusal-status  
 ps -u $USER -o pid,etime,args | grep kb/bin/kb     # nothing of kb may be running
 ```
 
-1. Track E's answer to PACKAGE.md. If asked: the factor between data/caseI_etaIII=-5/*/results/spectraGW.dat
-   and the appendix figure (2604.03628 Fig. large_NG_inflationary); read 2506.11797v2 L544-800 first; prediction
-   in the journal before any run. Extract further members only with scripts/zenodo_archive.py extract (it refuses
-   unknown names and re-checks every path); never download the archive again (one download allowed).
-2. A second reader for PACKAGE.md, given the artefacts (archive, members, read_package.py, run 203720), not
-   the conclusion.
-3. If a task names them: Frolov 2008, Pinol et al. 2008.07497, astro-ph/0506704; older list (curvaton
-   originals, Artigas:2021zdk, claims5 second-agent sample, class R).
+1. If orch or Track E asks: a second reader for NOVELTY.md, given queries.tsv, the stored answers
+   (kb-data/meta/inspire/query/), the sources and claims 1032-1046, not the verdicts.
+2. The citers of papers A (2401.08530), B (2512.14649) and the recipe (2502.06783) were not searched: the form
+   `refersto:arxiv:<id>` returned the whole database. Try `refersto arxiv:2512.14649` or `refersto:recid:<n>`
+   (the recid is in kb-data/meta/inspire/<key>.json); prediction first; at most a few queries.
+3. Unread candidates named in NOVELTY.md section 0 item 5 (1408.5002, 2007.03693, 1911.00022, 1708.01734, the
+   LATTICEEASY documentation): fetch only if a task names them (one id per call).
+4. Older items: Track E's answer to tracks/kb/lead_b69/PACKAGE.md; a second reader for PACKAGE.md; curvaton
+   originals, Artigas:2021zdk, claims5 second-agent sample, class R.
 
 ## Read first
 
 `CLAUDE.md`; decisions 0016, 0019, 0049, 0057, 0058, 0063, 0064, 0069 (item 7), 0073 (item 5), 0078 (items 2,
-3), 0079 (item 5); harness/RULES.md section on nrpic-fetch-arxiv; brief lines 1218-1461; stage/REVIEW-wave3.md
-(last section); tracks/kb/lead_b68/, tracks/kb/lead_b69/.
+3), 0079 (item 5), 0085 (item 3(c)); harness/RULES.md section on nrpic-fetch-arxiv; brief lines 1218-1461;
+stage/REVIEW-wave3.md (last section); tracks/kb/novelty_f1f2/, tracks/kb/lead_b68/DRAWS.md, tracks/kb/lead_b69/.
 
 ## Traps
+
+- INSPIRE: `refersto:arxiv:<id>` is not honoured as the tool sends it (25376 hits = the newest records of the
+  whole database): treat as a failed query. Full-text queries (`fulltext "..."`) match anywhere in a paper, so hit
+  counts include unrelated records; read the returned titles. Query answers are stored by content hash in
+  kb-data/meta/inspire/query/; query_table.py matches them by their 'query' field.
+- An e-print can fail the gzip check ("truncated gzip stream", no marker): then `--pdf <id>` once; a PDF-only paper
+  is not ingested (ingest reads TeX) and verify-downloads reports it as "problem (extra)".
+- Ids from memory can be wrong (this session: 2109.12898 for Cruces-Germani "Foundations" is 2107.12735, already in
+  the corpus); take ids from the INSPIRE record of a hit or from a citing bib before a fetch.
+## Traps (earlier sessions)
 
 - The data archive: file names of the package start with log10 of the tree-level peak ('-3.' for the mild
   rows, '-3' for the large-NG model caseI_etaIII=-5). potential.txt holds log10 phi and log10 V. Phi.txt and
@@ -63,13 +75,13 @@ ps -u $USER -o pid,etime,args | grep kb/bin/kb     # nothing of kb may be runnin
   snapshot. apply.py (tracks/kb/lead_b63/scripts/apply.py, reused) takes the writer lock itself; dry-run it
   first. Claim kinds allowed: result, method, limitation, open_question, number, definition.
 - Do not rerun plans of gauge_tt2, tensor_sota, future_work, claims3-5, lead_b56, lead_b62, lead_b63, lead_b65,
-  lead_b67, lead_b68 (applied; a second add duplicates).
-- A manifest addition needs kb/tests/test_meta_papers.py's counts changed (95 rows, 779 papers now).
+  lead_b67, lead_b68, novelty_f1f2 (applied; a second add duplicates).
+- A manifest addition needs kb/tests/test_meta_papers.py's counts changed (104 rows, 788 papers now).
 - The Zenodo record of batch 68 is in scratch/kb/kb-20261202-201609-dfa5875/ (it carries owner ids: never
   commit it).
 - matplotlib mathtext needs braces: `\sqrt{\pi}`, not `\sqrt\pi`.
 - Snapshots to keep: f2fcda5, 621430e, 44b7406, a848a06, a782f1e, bbaafe5, aa0a2ae, 9872d21, 2f97258,
-  56c4b53, fcd969d, bd57a33, 20e36ad, 4b450e2, cc21442, 0d96057, 3a107e1, 89ac8f9. DISK.md lists what could
+  56c4b53, fcd969d, bd57a33, 20e36ad, 4b450e2, cc21442, 0d96057, 3a107e1, 89ac8f9, 84422b5. DISK.md lists what could
   go; delete nothing without a ruling.
 - figstyle copies in tracks/kb/*/scripts must equal harness/style/figstyle.py.
 - Figures of third-party papers are looked at from kb-data/raw or a scratch rendering

@@ -593,3 +593,15 @@ ratio of the 1e-4 run) against the physical k_ref (1.9 and 4.2 per cent apart) b
 (c) The appendix normalisation: the factor between spectraGW.dat and the figure.
 
 **Gate.** kb has no open gate (KB-G0 to KB-G3 signed, coord/GATES.md); nothing here changes them.
+
+## Batch 74 (2026-12-03, kb lead; decision 0085 item 3(c))
+
+No kb helper package ran in batch 74 and none was left unfinished by an earlier session (worktree clean at
+22:14Z, last lead batch 69): nothing to review from artefacts. The session's own work is the novelty search
+for findings F1 and F2 (`tracks/kb/novelty_f1f2/NOVELTY.md`): predictions JOURNAL b74-1 (committed 759d059be
+before any query), 35 INSPIRE queries, nine sources fetched (eight e-prints, one PDF), runs
+kb-20261203-222737-1a856f2 (query table and figure; ingest), kb-20261203-223537-fdab0df (claims 1032-1046),
+kb-20261203-223547-3f82ab3 (QA, snapshot kb-20261203-84422b5, disk reading). Verdicts F1 PARTLY, F2 PARTLY.
+A second reader for NOVELTY.md is owed (decision 0009: a result that matters is checked by a second agent):
+given the query answers, the sources and claims 1032-1046, not the verdicts. Gates: KB-G0 to KB-G3 signed
+(coord/GATES.md); the stage packages are unchanged this session.
