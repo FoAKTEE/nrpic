@@ -79,3 +79,7 @@ tracks/orch/outbox/20261202T162202Z__to-all__decision-0075-kick-family-table-def
 tracks/orch/outbox/20261202T172115Z__to-all__decision-0076-after-batch-65.md	2026-12-02T20:13:47Z	
 tracks/orch/outbox/20261202T180800Z__to-all__decision-0077-induced-wave-scope.md	2026-12-02T20:13:47Z	
 tracks/orch/outbox/20261202T200452Z__to-all__decision-0078-draws-per-mode-pair.md	2026-12-02T20:13:47Z	
+tracks/orch/outbox/20261202T202552Z__to-all__decision-0079-one-draw-is-the-prescription.md	2026-12-03T03:07:32Z	
+tracks/orch/outbox/20261202T215544Z__to-all__decision-0080-union-and-two-draw-option.md	2026-12-03T03:07:32Z	
+tracks/orch/outbox/20261202T230401Z__to-all__decision-0081-after-batch-70.md	2026-12-03T03:07:32Z	
+tracks/orch/outbox/20261202T233508Z__to-all__decision-0082-after-batch-71.md	2026-12-03T03:07:32Z	
