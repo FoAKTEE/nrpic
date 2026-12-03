@@ -25,8 +25,11 @@ def rows(path):
     t = np.array([x["t"] for x in r])
     j = np.array([x["minJ_fwd"] for x in r])
     tau = np.array([x["tau_probe"] for x in r])
-    keep = j > 0
-    return t[keep], j[keep], tau[keep]
+    # batch 74: keep the rows BEFORE the first J <= 0 only (P0L's J returns above zero at t = 130 after its inversion;
+    # keeping that row made a spurious lead of 18.55 at t = 80 in run A-20261203-221746-24f56f6)
+    bad = np.nonzero(j <= 0)[0]
+    n = bad[0] if len(bad) else len(j)
+    return t[:n], j[:n], tau[:n]
 
 
 def lead(t, j, tref, jref):
@@ -92,11 +95,15 @@ def main():
     ax[0].axvline(32.27, color="C3", lw=0.8, ls=":")
     ax[0].axvline(53.30, color="C0", lw=0.8, ls=":")
     ax[0].axvspan(80, 90, color="0.85", lw=0, label="P0L first J<=0 in (80, 90]")
+    if C[0][-1] > 60:   # batch 74: P0C joined with its continuation q0172
+        ax[0].axvspan(C[0][-1], C[0][-1] + 2.5, color="C0", alpha=0.25, lw=0,
+                      label=f"P0C first J<=0 in ({C[0][-1]:.1f}, {C[0][-1] + 2.5:.1f}]")
     ax[0].set_xlabel("code time t")
     ax[0].set_ylabel("min J over the 64^3 lattice")
     ax[0].set_xlim(0, 95)
     ax[0].legend(fontsize=7, loc="lower left")
-    ax[0].set_title("q0165 cut at t = 32.27 (P0S), 53.30 (P0C)", fontsize=9)
+    ax[0].set_title("q0165 cut at t = 32.27 (P0S), 53.30 (P0C)" if C[0][-1] <= 60 else
+                    "P0S cut at t = 32.27; P0C joined at 53.30 (q0172)", fontsize=9)
     for k, c, m in (("P0S_over_P0C", "C3", "^"), ("P0C_over_P0L", "C0", "o"), ("P0S_over_P0L", "C1", "v")):
         v = res["lead"][k]
         tt = np.array(v["t"])
