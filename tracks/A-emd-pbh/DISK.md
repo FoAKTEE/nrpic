@@ -99,3 +99,10 @@ Batch 72 (2026-12-02 ~19:08 PST; du -sh by hand, not registered): q0165 A-202612
 5.3; restart files 1.05 GB each, four and five). NOTHING deleted. Keep P0C rst/peak.00004.rst (t = 53.30, continued by
 q0172) and P0S rst/peak.00003.rst (t = 32.27, the only start for a P0S continuation); peak.00001-00002 of both are thinning
 candidates once q0172 is read. q0172 will write about 2-3 GB.
+
+Batch 74 (2026-12-03 ~14:27 PST; du -sh by hand, not registered): q0172 A-20261203-181313-c67390c adds 4.4 GB (18
+snapshots, restart pairs peak.00005-00008 at t = 60, 75, 90, 97.5); the v0.13 smoke test A-20261203-222124-75985a3 adds
+4.0 GB (two one-cycle members, mostly their t = 0 restart pairs); readers under 0.01 GB. NOTHING deleted. Keep: P0S
+rst/peak.00003.rst (t = 32.27, start of q0174), P0C rst/peak.00004.rst (t = 53.30, start of q0172) and q0172's
+peak.00008 (t = 97.5, the end). Thinning candidates: q0165 peak.00001-00002 of both members, q0172 peak.00005-00007, and
+the smoke test's rst/ directories (K13, U13; 2.1 GB each) once P0K has run. q0174 and q0175 will write about 7 GB each.

@@ -794,3 +794,23 @@ No helper package ran. The lead's own reading, from the artefacts:
   of the resolution reading (smoother, less depressed peak source collapses sooner), and its size so far (about 1 unit
   by t = 30 against P0C's 3.9 over P0L) is small against the 20 units the sawtooth reading needs.
 - The one continuation of 0074 item 9 entered by the rule written before the reading: P0C, q0172 (0.5 card-hours).
+
+## 26. Batch 74 (2026-12-03 14:14-~14:40 PST, lead; P0C read to its crossing; the two single jobs of 0083 item 6)
+
+Checked from the artefacts (no helpers this batch; every number recomputed by a registered reader, figures looked at):
+- q0172 (A-20261203-181313-c67390c, job 6156) CLOSED with nrpic-run finish: P0C_cont ran on the SAME executable as its
+  first part (core/tracks-acf athena_gpu, sha256 606aa112...) from t = 53.30 to tlim 97.5, exit 0, 1306 s of card time
+  (0.36 card-hours of job). Its history starts at cycle 5718 without a header: the parts join without overlap.
+- CONFIRMED: P0C's first J <= 0 in code (85.0, 87.5], probe tau (74.49, 75.50] (joined reader
+  A-20261203-221538-974ef8f; fig_a2x.png: min J falls smoothly through the join at 53.30, the bracket marked).
+- WRONG (my prediction P0C-cont, 2026-12-02 19:04): (72.5, 85.0] and tau [64, 74], late by one snapshot. The mid-time
+  lead of P0C over P0L (4.5-5.1 at t = 35-55) closes to 3.4 by t = 70-75 (A-20261203-221809-55ce82c,
+  fig_spread_partial.png); I had subtracted it whole. PS1' P0C ([73.4, 78.4]) CONFIRMED. RISKS 83 new.
+- DEFECT fixed: spread_partial.py kept P0L's positive J after its inversion (t = 130), which gave a spurious lead of
+  18.55 at t = 80 in A-20261203-221746-24f56f6 (superseded; kept on record). Fixed, committed, rerun.
+- CONFIRMED on processors (A-20261203-222124-75985a3, SK1 and SU1): core-v0.13 gives core/tracks-acf's bytes on P0C's
+  deck and on P0K's (18 of 18 files each, one cycle; fig_deposit_t0.png). Not confirmed: card arithmetic of the two
+  card builds (not testable on processors).
+- What the track does: P0C is read against P0S (same build) and, at the crossing, against P0L only through P0L's
+  bracket; P0K (q0175, v0.13) separates cloud from build; P0S_cont (q0174, its own build) gives the shape spread's
+  crossing. The fresh reader's request is updated with the pair and RISKS 81 (outbox 20261203T222532Z).
