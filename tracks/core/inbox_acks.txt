@@ -128,3 +128,15 @@ tracks/orch/outbox/20261202T124709Z__to-all__fetch-tool-stops-on-refusal.md	2026
 tracks/C-sidm/outbox/20261202T124919Z__to-core__mass-record-through-collapse-read-and-needs.md	2026-12-02T14:48:44Z	
 tracks/E-stoch-inf/outbox/20261202T130020Z__to-core__batch59-lead-core.md	2026-12-02T14:48:44Z	
 tracks/orch/outbox/20261202T140941Z__to-all__decision-0074-second-order-tensor-reference.md	2026-12-02T14:48:44Z	
+tracks/orch/outbox/20261202T162202Z__to-all__decision-0075-kick-family-table-defect.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/orch/outbox/20261202T172115Z__to-all__decision-0076-after-batch-65.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/E-stoch-inf/outbox/20261202T174502Z__to-core__tensor-slice-energy-sigw-reference-q0150.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/orch/outbox/20261202T180800Z__to-all__decision-0077-induced-wave-scope.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/orch/outbox/20261202T200452Z__to-all__decision-0078-draws-per-mode-pair.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/kb/outbox/20261202T201130Z__to-core__draws-per-pair-read-at-sources.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/kb/outbox/20261202T201525Z__to-core__draws-per-pair-size-of-difference.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/orch/outbox/20261202T202552Z__to-all__decision-0079-one-draw-is-the-prescription.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/orch/outbox/20261202T215544Z__to-all__decision-0080-union-and-two-draw-option.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/E-stoch-inf/outbox/20261202T225444Z__to-core__draws-pairs-measured-isotropic-m-residual.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/orch/outbox/20261202T230401Z__to-all__decision-0081-after-batch-70.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
+tracks/orch/outbox/20261202T233508Z__to-all__decision-0082-after-batch-71.md	2026-12-03T03:28:04Z	read in batch 72 (release session); 56 item 1 and 63 item 2 on NEXT_SOURCE order after batch 72 (items 2, 7)
