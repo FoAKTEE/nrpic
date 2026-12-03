@@ -592,3 +592,29 @@ scratch/core/core-20261202-145912-f78b2e5`, registered; judge K1 to K5 as writte
 5; a failed clause for `time` alone holds `time`, not the others.
 
 No run of this session is left running; the worktree is clean after the last commit.
+
+## Entry 8 (2026-12-02 19:10 PST, release session of batch 72): the card check q0167 judged as written
+
+q0167 (job 6116, COMPLETED; six labels rc=0) closed as run core-20261202-234846-c8ef5d4;
+judged with `kf_card.py` as entry 7 names it (run core-20261203-030238-2167f1b; the three
+member figures `pi/`, `flow/`, `time/fig_k2b_card.png` looked at: the card's M differences
+lie on the dashed realisations after t = 0 and at 1.4e-4 at t = 0 where the realisations are
+identical by construction; the right panels show pi above the grey spread at cycle 11 and
+flow at cycles 17 and 25). Clauses of entry 5 (those of kick-order2 entries 16 and 22,
+member by member):
+
+| member | K1 | K2 (median; max) | K3 | K4 | K5 |
+|---|---|---|---|---|---|
+| pi | held | held (5.82e-3 vs 3 x 6.73e-3; 7.55e-3 vs 3 x 9.68e-3) | **FAILED**: rms(H) part (ii), max 5.42e-7 against 3 x 1.91e-9 | **FAILED** at cycle 11: 1.45e-6 against max(3 x 1.61e-7, 1e-6) | held |
+| flow | held | held (5.80e-3; 7.55e-3) | **FAILED**: rms(H) (ii), 5.42e-7 against 3 x 4.97e-9 | **FAILED** at cycles 17 (6.22e-6 against 3.64e-6) and 25 (2.64e-5 against 2.27e-5) | held |
+| time | held | held (5.85e-3; 7.58e-3) | **FAILED**: rms(H) (ii), 5.42e-7 against 3 x 1.84e-9 | held (12 of 12) | held |
+
+The rms|M| parts of K3 hold in all three members. The largest card difference of rms(H),
+5.421488836926431e-7, is the same number in all three members and in label C_BM of q0156:
+it is reached where the members do not yet differ [JUDGEMENT: at the first records; not
+tested]. My prediction of entry 5 (all five hold for pi and flow; K2 and K4 at risk for time)
+is refuted: K2 holds everywhere, K3 fails for all three, K4 for pi and flow, not for time.
+
+Under decision 0063 item 2 every member is HELD FOR RULING; the branch is in any case left
+out of release core-v0.13 because it stands on core/kick-order2, whose own check q0156 failed
+K3 and K4 (JOURNAL-kick-order2.md entry 27).
