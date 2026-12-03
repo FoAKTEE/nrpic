@@ -6,12 +6,12 @@ scalar_field_draws.cpp` (new), `utils/rng_mesh.hpp`; Python `python/nrpic/{rng,s
 sf_tt2,sf_tt2_mean}.py`. Journal with the derivation, every prediction and outcome:
 `tracks/core/JOURNAL-noise-draws.md`. Labels as in the brief.
 
-Release state (batch 72, 2026-12-02): the card check of this branch, q0171, failed clause K2
-as written for two of four labels (a column of the constraint record at 1.5e-15;
-`JOURNAL-noise-draws.md` entry 11), and the branch stands on four branches whose own checks
-failed clauses as written: it is HELD FOR RULING and not in a release
-(`tracks/core/RELEASE-v0.13.md`). Use `scratch/core/exe/core_noise-draws/` for scouting only
-(decision 0013).
+Release state: RELEASED in core-v0.13 (batch 73, 2026-12-02; decision 0083). The card check of
+this branch, q0171, failed clause K2 as written for two of four labels (a column of the constraint
+record at 1.6e-15; `JOURNAL-noise-draws.md` entry 11); decision 0083 item 3(d) restated it in absolute
+difference against a processor build without floating-point contraction: card 8.8e-17 and 7.6e-17
+against 3.3e-16 and 3.1e-16, both hold (`tracks/core/RELEASE-v0.13.md` section 2; run
+core-20261203-041639-d8181bb). Executables: `scratch/core/exe/core_nrpic_v13/` (READY).
 
 ## 0. In one screen
 

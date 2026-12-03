@@ -338,7 +338,7 @@ Set `ntheta = 17, lmax = 16` in every deck whose horizon mass enters a result, s
 with the mass, and repeat the mass once offline from a restart file on (21,20).
 `interfaces/finder_stop.md` section 8."
 
-## 9. Start-up warning when the finder's angular grid is not the deck's (package tracks-acf, batch 62; decision 0059 item 1; branch `core/tracks-acf`, not in a release)
+## 9. Start-up warning when the finder's angular grid is not the deck's (package tracks-acf, batch 62; decision 0059 item 1; branch `core/tracks-acf`; release core-v0.13)
 
 `FastFlow::FastFlow` (first horizon, rank 0) prints one line to the log, `### WARNING
 fastflow: the angular grid of the horizon finder is not the deck's: ntheta = N (...), lmax =

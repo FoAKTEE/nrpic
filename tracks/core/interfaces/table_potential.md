@@ -1,4 +1,4 @@
-# Interface: the table potential and the stop of non-finite lockstep data (branch `core/defects`)
+# Interface: the table potential and the stop of non-finite lockstep data (branch `core/defects`; release core-v0.13)
 
 Core, batch 65 (2026-12-02), source item "defects", item A (decision 0075 item 3;
 `NEXT_SOURCE.md` item 16). Journal with design, predictions and outcomes:

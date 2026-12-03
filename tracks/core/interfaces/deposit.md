@@ -165,7 +165,7 @@ the filter across refinement levels (section 4); cells with a non-positive deter
    DT "Test-particle clusters") is a candidate for core-v0.2; until then tracks that
    need exact integrals on refined meshes use `nfilter = 0` or read columns 9-12.
 
-## 8. Spread of a capped cloud onto finer leaf cells: `deposit_cap_spread` (package tracks-acf, batch 62; branch `core/tracks-acf`, not in a release)
+## 8. Spread of a capped cloud onto finer leaf cells: `deposit_cap_spread` (package tracks-acf, batch 62; branch `core/tracks-acf`; release core-v0.13)
 
 `<particles> deposit_cap_spread = uniform | shape`, read only if present; absent or
 `uniform`: the rule of section 3 (every leaf cell of a lattice cell of the cloud gets the

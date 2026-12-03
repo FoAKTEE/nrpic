@@ -1,13 +1,13 @@
 # The second-order residual of the constraints left by the first-order stochastic kicks
 
-Release state (batch 72, 2026-12-02): this text is carried on `core/nrpic` with section 0 and
-section 8.8 corrected as Track E's independent check lists (items a to e of
-`tracks/E-stoch-inf/kick2/family_check/CHECK.md` section 9; decision 0076 item 2). The option
-itself is NOT released: the card checks q0156 (core/kick-order2: K3, K4) and q0167
-(core/kick-family: K3, K4) failed clauses as written and both branches are HELD FOR RULING
-(`tracks/core/RELEASE-v0.13.md`). Executables for scouting only: `scratch/core/exe/
-core_kick-order2b/`, `core_kick-family/`. On a later merge of either branch keep this
-version of the file.
+Release state: RELEASED in core-v0.13 (batch 73, 2026-12-02; decision 0083). This text is the
+one carried on `core/nrpic`, with section 0 and section 8.8 corrected as Track E's independent check
+lists (items a to e of `tracks/E-stoch-inf/kick2/family_check/CHECK.md` section 9; decision 0076 item
+2). The card checks q0156 (core/kick-order2: K3, K4) and q0167 (core/kick-family: K3, K4) failed
+clauses as written; decision 0083 item 3 restated every failed part against a processor build without
+floating-point contraction and all hold (`tracks/core/RELEASE-v0.13.md` section 2; run
+core-20261203-041639-d8181bb). Executables: `scratch/core/exe/core_nrpic_v13/` (READY). On a later
+merge of either branch keep this version of the file.
 
 Source item kick-order2 of core (batch 56, 2026-12-01; decisions 0064 item 2(d) and 0065
 items 2 and 3). Branch `core/kick-order2`. Reference: `python/nrpic/sf_kick2.py`; scripts
@@ -17,7 +17,7 @@ to 25 (round 2, batch 59: the cases left untested, the remainder of section 8.7,
 check). Source of the option of section 8: `athenak/src/scalar_field/scalar_field_kick2.cpp`
 (new) with three one-line hooks; executables and READY: `scratch/core/exe/core_kick-order2b/`
 (round 2, built on release core-v0.12; the round-1 directory `core_kick-order2/` stays).
-Release file of the candidate: `tracks/core/RELEASE-v0.13.md` (not released; HELD FOR RULING since batch 72). Every number below
+Release file: `tracks/core/RELEASE-v0.13.md` (released in batch 73). Every number below
 carries the id of a registered run; figures are in `analysis/kick_order2/fig/` and were
 looked at. Source item kick-family (batch 64, 2026-12-02; decision 0074 item 2(a)), branch
 `core/kick-family`: further members of the family as values of the option, what the

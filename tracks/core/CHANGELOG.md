@@ -6,88 +6,95 @@ decision 0019 item 4). Tags that exist: core-v0.1 = 7daed19 (asymptotically flat
 core-v0.2 = 52c44eb (periodic particles and cosmological gauge; source of main a1c2237),
 core-v0.3 = 609a875 (below).
 
-## core-v0.13 (HELD FOR RULING, batch 72, 2026-12-02): candidate = branch core/noise-draws 9dfa9eadd (core/union-v13 + the two-draw option); NOT released
+## core-v0.13 (release, 2026-12-02, batch 73): branches core/tracks-acf, core/defects, core/kick-order2, core/kick-family, core/noise-draws (through core/union-v13) and core/tt2-ensemble (merged into core/nrpic at 7644b0ed3)
 
-Nothing below is released yet but the Python reference `sf_tt2_mean` (branch core/tt2-ensemble,
-merged into core/nrpic at 40d18302; Python only). Every card check of the five source branches failed
-a clause as written (`RELEASE-v0.13.md` section 1); the section is written now so that a ruling can be
-followed at once. Scouting executables of the candidate: `scratch/core/exe/core_noise-draws/` (READY).
-With every option below absent the candidate writes the bytes of core-v0.12 on the 75 regression items
-(runs core-20261202-203127-5ed136f, core-20261202-213914-6f3f4cc), except the change without an option.
+Released by decision 0083 items 2 to 4 (`RELEASE-v0.13.md`). Source tree: core/noise-draws 9dfa9eadd,
+athenak/src tree 08f070fa; executables `scratch/core/exe/core_nrpic_v13/` (READY, COMMIT, SHA256SUMS). With every
+option below absent the release writes the bytes of core-v0.12 on the 75 regression items (runs
+core-20261202-203127-5ed136f, core-20261202-213914-6f3f4cc) and on the 180 files of the scalar-field decks
+(core-20261203-032038-4260563), except the changes without an option below.
 
-### Changes WITHOUT an option (read first; from core/defects)
+### Changes WITHOUT an option (read first)
 
-1. **Every run with `potential = table` (or `potential_<I> = table`) changes its bytes.** The cubic
-   Hermite polynomial of the table and its derivatives are evaluated in differences of node values,
-   so a flat table has a slope of exactly zero whatever the compiler contracts (step residual of the
-   momentum 1.5e-22 against 1.1e-10 on core-v0.12; decision 0076 item 1). Measured size: table runs
-   move by 1e-14 to 7e-12 of the background momentum (run core-20261202-164054-2a7f21b); the quartic
-   table wave deck by 3e-14 over 320 cycles. Closed-form potentials and runs without a scalar field:
-   bytes of core-v0.12 (75 of 75; 68 files of the scalar decks). Track E's table decks need no
-   `v_offset` workaround from this change on (the workaround still gives the same physics).
-2. **A run whose lockstep data of the stochastic sources (the host-side background) are not finite
-   stops at the end of that cycle with status 3** (guard report with the reason and the entry);
-   before, it went on, stopped a cycle later through the fields, or faulted (table). An argument that
-   is not a number no longer indexes the table. Off with `<z4c_guard> stop_nonfinite = false`.
-3. **`<particles> deposit_cap_spread = shape` with `deposit_shape = cic` stops at start-up** (status
-   1, one line naming pcs and tsc; decision 0073 item 2(a)).
-4. Log only (core/tracks-acf): one line `### WARNING fastflow: the angular grid of the horizon finder
-   is not the deck's ...` at start-up when `ntheta` or `lmax` is not set and the grid is below 17
-   and 16 (decision 0059 item 1; `interfaces/finder_stop.md` section 9).
+1. **The repair of `potential = table`: every run with `potential = table` (or `potential_<I> = table`) changes
+   its bytes.** The cubic Hermite polynomial of the table and its derivatives are evaluated in differences of
+   node values, so a flat table has a slope of exactly zero whatever the compiler contracts (step residual of
+   the momentum 1.5e-22 against 1.1e-10 on core-v0.12; decision 0076 item 1). Measured size: table runs move by
+   1e-14 to 7e-12 of the background momentum (run core-20261202-164054-2a7f21b); the quartic table wave deck by
+   3e-14 over 320 cycles. Closed-form potentials and runs without a scalar field: bytes of core-v0.12. Track E's
+   table decks need no `v_offset` workaround from this release on (the workaround still gives the same physics).
+   (core/defects; `interfaces/table_potential.md`.)
+2. **A run whose lockstep data of the stochastic sources (the host-side background) are not finite stops at the
+   end of that cycle with status 3** (guard report with the reason and the entry); before, it went on, stopped a
+   cycle later through the fields, or faulted (table). An argument that is not a number no longer indexes the
+   table. Off with `<z4c_guard> stop_nonfinite = false`. (core/defects.)
+3. **`<particles> deposit_cap_spread = shape` with `deposit_shape = cic` stops at start-up** (status 1, one line
+   naming pcs and tsc; decision 0073 item 2(a)). (core/defects on core/tracks-acf.)
+4. Log only: one line `### WARNING fastflow: the angular grid of the horizon finder is not the deck's ...` at
+   start-up when `ntheta` or `lmax` is not set and the grid is below 17 and 16 (decision 0059 item 1;
+   `interfaces/finder_stop.md` section 9). (core/tracks-acf.)
 
-### Options (each read only if present)
+### Options (each read only if present; on a fresh start the key must be in the deck)
 
-- `<scalar_field> noise_kick_consistent = true | k | pi | time` (released values, decision 0075
-  item 1(c)); `flow` is a documented scouting value. `false` or absent: off. A second-order correction
-  after the first-order kicks that cancels the sources the kicks leave in the constraints: f on Pi,
-  cK on Khat, a longitudinal At_ij from a Fourier solve; members differ in f alone (`true`, `k`:
-  f = 0; `pi`: all into the field momentum; `flow`: along the cell's Friedmann flow; `time`: the
-  first-order kick of Pi at the cell's own e-folds). Which member: `interfaces/kick_second_order.md`
-  section 8.8 (three choices; quote the bracket with its sentence). `noise_kick_consistent_report = N`.
-  Stops: several MPI ranks, refined or non-periodic mesh, MeshBlocks in more than one pack,
-  `nfields > 1`, `noise_level = 2`, a cell number with a prime factor above 7; `time` with
-  `noise_level` other than 0; a correction that is not finite. (core/kick-order2, core/kick-family.)
-- `<scalar_field> noise_draws = pair | independent` (absent: pair, bytes unchanged; `equal` a
-  control, not for production). One draw per pair of opposite wave vectors is paper B's printed
-  prescription and stays the default (decision 0079 item 2); `independent`: two draws per pair
-  (second draw on dof d + 256 of stream 3: 256 scalar, 257, 258 tensor, 259 to 261 further quantum
-  modes), same power and one-point statistics, box mean of the momentum density of zero mean.
-  `con_signed = true` adds the signed box mean of M (columns 22 to 24 of `.sf.con.hst`). Stops:
-  `noise = power`, several ranks, refined mesh, `noise_mode_eq = mesh` / `noise_level = 2`.
-  (core/noise-draws; `interfaces/noise_draws.md`.)
-- `<particles> deposit_cap_spread = uniform | shape` (absent: uniform). `shape`: a capped cloud gives
-  each finer leaf cell the integral of its shape over it; for the cubic (pcs) and quadratic (tsc)
-  clouds; the linear cloud (cic) is refused (change 3). Stops with `deposit_fine_shape = true` and on
-  several MPI ranks. (core/tracks-acf; `interfaces/deposit.md` section 8.)
+- `<scalar_field> noise_kick_consistent = true | k | pi | time` (released values, decision 0075 item 1(c));
+  `flow` is a documented scouting value. `false` or absent: off. A second-order correction after the
+  first-order kicks that cancels the sources the kicks leave in the constraints: f on Pi, cK on Khat, a
+  longitudinal At_ij from a Fourier solve; members differ in f alone (`true`, `k`: f = 0; `pi`: all into the
+  field momentum; `flow`: along the cell's Friedmann flow; `time`: the first-order kick of Pi at the cell's own
+  e-folds). Which member: `interfaces/kick_second_order.md` section 8.8 (three choices; quote the bracket with
+  its sentence). `noise_kick_consistent_report = N`. Stops: several MPI ranks, refined or non-periodic mesh,
+  MeshBlocks in more than one pack, `nfields > 1`, `noise_level = 2`, a cell number with a prime factor above
+  7; `time` with `noise_level` other than 0; a correction that is not finite. (core/kick-order2,
+  core/kick-family.)
+- `<scalar_field> noise_draws = pair | independent` (absent: pair, bytes unchanged; `equal` a control, not for
+  production). One draw per pair of opposite wave vectors is paper B's printed prescription and stays the
+  default (decision 0079 item 2); `independent`: two draws per pair (second draw on dof d + 256 of stream 3: 256
+  scalar, 257, 258 tensor, 259 to 261 further quantum modes), same power and one-point statistics, box mean of
+  the momentum density of zero mean. `con_signed = true` adds the signed box mean of M (columns 22 to 24 of
+  `.sf.con.hst`). Stops: `noise = power`, several ranks, refined mesh, `noise_mode_eq = mesh` / `noise_level =
+  2`. (core/noise-draws; `interfaces/noise_draws.md`, `interfaces/rng_6.2_noise_draws.md`.)
+- `<particles> deposit_cap_spread = uniform | shape` (absent: uniform). `shape`: a capped cloud gives each finer
+  leaf cell the integral of its shape over it; for the cubic (pcs) and quadratic (tsc) clouds; the linear cloud
+  (cic) is refused (change 3). Stops with `deposit_fine_shape = true` and on several MPI ranks.
+  (core/tracks-acf; `interfaces/deposit.md` section 8.)
 - `<z4c> adm_mass_nrad, adm_mass_radius_<k>, adm_mass_dt, adm_mass_ntheta, adm_mass_nstencil,
-  adm_mass_center_x1..3`: surface integrals M_adm and M_psi and the rest mass outside, per coordinate
-  sphere, in `<basename>.adm_mass.txt` (a continued run appends). For a puncture at finite r the
-  surface integral is M (1 + M/2r)^3; read M_psi. (core/tracks-acf; `interfaces/diagnostics.md`
-  section 12.)
+  adm_mass_center_x1..3`: surface integrals M_adm and M_psi and the rest mass outside, per coordinate sphere, in
+  `<basename>.adm_mass.txt` (a continued run appends). For a puncture at finite r the surface integral is
+  M (1 + M/2r)^3; read M_psi. (core/tracks-acf; `interfaces/diagnostics.md` section 12.)
 
 ### Python
 
-- `nrpic.sf_tt2_mean` (new, MERGED): the ensemble mean of the second-order transverse-traceless power
-  as a sum over pairs of modes (decision 0078 item 1); unit checks 56 of 56 on core/nrpic
-  (core-20261203-030824-e30b069). A second agent checks it before a note quotes it.
-- `nrpic.sf_tt2` (MERGED; reference of release core-v0.12's batch 64): docstring of `poisson_terms`
-  (which form defines the Poisson-gauge field; the lattice uncertainty); 30 of 30
-  (core-20261203-030814-ab5ad9f). The stencil leak of the second-order conformal factor is not inside
-  the reference (decision 0075 item 3; NEXT_SOURCE).
-- `nrpic.sf_kick2` (core/kick-order2): the reference of the consistent kick; `nrpic.scalar_field`
-  `read_potential_table`, `table_eval` (core/defects: the twin of the table); `nrpic.rng` second draw
-  (core/noise-draws).
+- `nrpic.sf_tt2_mean` (new): the ensemble mean of the second-order transverse-traceless power as a sum over pairs
+  of modes (decision 0078 item 1); unit checks 56 of 56 (core-20261203-030824-e30b069). A second agent checks it
+  before a note quotes it.
+- `nrpic.sf_tt2`: docstring of `poisson_terms` (which form defines the Poisson-gauge field; the lattice
+  uncertainty); 30 of 30 (core-20261203-030814-ab5ad9f). The stencil leak of the second-order conformal factor is
+  not inside the reference (decision 0075 item 3; NEXT_SOURCE).
+- `nrpic.sf_kick2` (new): the reference of the consistent kick; `nrpic.scalar_field` `read_potential_table`,
+  `table_eval` (the twin of the table); `nrpic.rng` second draw.
 
 ### Formats
 
-`<basename>.adm_mass.txt` (new); `.sf.con.hst` columns 22 to 24 with `con_signed = true`; restart
-files unchanged in layout by every option above.
+`<basename>.adm_mass.txt` (new); `.sf.con.hst` columns 22 to 24 with `con_signed = true`; restart files unchanged
+in layout by every option above.
+
+### Card checks: failed as written, restated by decision 0083
+
+Each of the five card checks failed at least one clause as written (q0156 K3, K4; q0163 K1; q0167 K3, K4; q0168
+K1; q0171 K2; numbers in `RELEASE-v0.13.md` section 1). Decision 0083 restated them: q0163 K1 and q0168 K1 against
+two processor realisations (item 2; run core-20261203-031118-69b2ad0); the other fifteen failed parts against a
+processor build of the same source with floating-point contraction switched off, held if the card's difference is
+at most ten times that build's difference (item 3; runs core-20261203-035226-e541001, core-20261203-041639-d8181bb):
+all hold, D/Y from 0.05 to 4.9. The quantities are constraint residuals near their rounding floor, a sum of 40000
+particle masses and a column at 1.6e-15; card and processor differ there by the rounding of the same arithmetic.
 
 ### Not done
 
-Noise level 2 and the mesh mode equation with two draws; the second-order scalar sector per pair; the
-leak term inside `sf_tt2`; the conservative source filter at level faces; the guard test of the scalar
-field's own variables; the card build of a merged tree; the Oppenheimer-Snyder run with the mass record.
+Noise level 2 and the mesh mode equation with two draws; the second-order scalar sector per pair; the leak term
+inside `sf_tt2`; the conservative source filter at level faces; the guard test of the scalar field's own
+variables; several MPI ranks for every new option; a new card check of the merged tree (the card executable is
+the scouting card build of core/noise-draws, same athenak/src tree); the Oppenheimer-Snyder run with the mass
+record was entered at release (q0173) and is not yet read.
 
 ## core-v0.12 (release, 2026-12-02): branch core/multi-field (merged into core/nrpic at b1947f42)
 

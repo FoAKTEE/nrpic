@@ -249,7 +249,7 @@ core-20261120-220150-b6041db).
 3. `docs/FORMATS.md` is brought in line with sections 1, 6, 7 and 9 (request to the
    owner of `docs/`).
 
-## 12. `<base>.adm_mass.txt`: total (ADM) mass on coordinate spheres (package tracks-acf, batch 62; branch `core/tracks-acf`, not in a release)
+## 12. `<base>.adm_mass.txt`: total (ADM) mass on coordinate spheres (package tracks-acf, batch 62; branch `core/tracks-acf`; release core-v0.13)
 
 Options of `<z4c>`, each read only if present (absent: nothing is computed or written, bytes
 of the release): `adm_mass_nrad` (number of spheres), `adm_mass_radius_<k>` (required for k
@@ -296,7 +296,13 @@ core-20261202-112116-314c2c7 looked at):
   the continued records differ by 8.3e-15 relative (the Z4c state after a restart there is
   not bit-exact, section 9 and CLAUDE.md). Rounding realisations (step changed by 1e-12
   either way): the record of cycle 8 moves by 7.7e-14 relative (run core-20261202-113643-d613eaa).
-Not done: the Oppenheimer-Snyder collapse to 25 M (T3 of the list) and any card run (card
-check queued, queue entry q0163); a run on several MPI ranks; a refined mesh that changes during the run
+Card check q0163 (job 6110): K2 to K5 held; K1 failed as written by the order of the sum of
+40000 particle masses (1.004e-12 against 1e-12) and was restated by decision 0083 item 2 (release
+core-v0.12's serial build writes the same sum; run core-20261203-031118-69b2ad0). Oppenheimer-Snyder
+collapse with the record (T3 of the list): deck `tracks/core/analysis/release_v13/os_mass.athinput`
+(spheres r = 25, 50, 100; the mesh ends at 155 M), processor smoke test core-20261203-035647-007c136
+(record of cycle 0: M_psi = 1 + 9e-8 on all three spheres, M_adm/(1 + 1/2r)^3 - 1 the same), card
+entry q0173 at release (not yet read).
+Not done: a run on several MPI ranks; a refined mesh that changes during the run
 (the block of each point is looked up at every record, so it should work: not run); the
 term oint Gamma~^i dS_i as a column of its own.

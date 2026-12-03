@@ -1,4 +1,4 @@
-# Proposed text for `coord/INTERFACES/rng.md`, section 6.2 (branch `core/noise-draws`)
+# Text for `coord/INTERFACES/rng.md`, section 6.2 (branch `core/noise-draws`; release core-v0.13)
 
 Two rows are added to the table of section 6.2, one row is changed, and one paragraph is
 added after the paragraph on several fields. Nothing else of `rng.md` changes: the generator,
