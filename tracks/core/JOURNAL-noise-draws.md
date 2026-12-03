@@ -492,3 +492,25 @@ level of the one-draw reference (entry 6), so the three scalar lines that now go
 only (entry 7: 2.0e-7), not with the kicks. The second-order part of the reference (the TT
 field of one realisation) was not run with two draws.
 Both branches are pushed; posts to E-stoch-inf and orch are in `tracks/core/outbox/`.
+
+## Entry 10 (2026-12-02 19:15 PST, release session of batch 72): the card check q0171 judged as written
+
+q0171 (job 6128, COMPLETED; four labels rc=0) closed as run core-20261203-021930-6b7d3f8; judged
+with `nd_card.py` as the handoff names it (run core-20261203-030520-16a6d6c, exit 1 = verdict
+FAIL; `fig_card.png` looked at: every quantity of the four labels lies below the line at ten but
+two points at quantity 41, the con record's column 16, SRi at 24 and USi at 10.3).
+
+- K1 HELD in all four: the card's slice against the twin 1.1e-9 (SRa), 1.7e-9 (SRi), 5.2e-11
+  (USi, UTi), bound 1e-8, the same numbers as on processors.
+- **K2 FAILED as written** for SRi (worst ratio 24.04, con column 16: card 1.5334e-15, processor
+  1.6211e-15, realisations 1.6175e-15 and 1.6226e-15) and USi (10.27, the same column: 1.5524e-15
+  against 1.6286e-15); HELD for SRa (6.39) and UTi (6.37). The baseline SRa passes the rule, so
+  the fallback of entry 8 (judge against the baseline's worst ratio) does not apply.
+- J_x of the last dump: card equals processor to 1e-9 in all four (SRi +0.532517185, USi
+  +0.523113123, UTi +0.523113673): the option's refutation of entry 8 (J_x at the one-draw value)
+  is not met; neither is K1 of order one.
+
+My expectation (the largest ratios in columns at rounding level) held in where they fall: column
+16 of the con record is at 1.5e-15. The clause fails as written: under decision 0063 item 2 the
+branch is HELD FOR RULING, and it stands in any case on the branches whose own checks failed
+(q0156, q0163, q0167, q0168).
