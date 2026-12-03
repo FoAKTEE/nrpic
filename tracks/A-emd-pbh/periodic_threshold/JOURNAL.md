@@ -2490,3 +2490,66 @@ time). The reading is a2_invariant.py --n 64 with P0C's earlier arguments (refer
 spread_partial.py with the joined P0C against P0S (to t = 30) and P0L. Prediction: P0C-cont of 2026-12-02 19:04 PST
 above, unchanged (first J <= 0 in code (72.5, 85.0], probe tau [64, 74]; PS1' P0C [73.4, 78.4] expected to fail early
 or sit at its lower edge; refuted: no crossing by t = 90, or one before t = 70).
+
+### Outcome P0C-cont (joined reader A-20261203-221538-974ef8f, a2_invariant.py --n 64, fig_a2x.png looked at; pair A-20261203-221809-55ce82c spread_partial.py after the fix below, fig_spread_partial.png looked at) - 14:20 PST (date printed 14:20:47)
+- P0C's first J <= 0 lies in code time (85.0, 87.5] (min J +9.8e-8 at 85.0, -1.3e-7 with 25 cells at 87.5), probe
+  tau (74.49, 75.50] (t/t_H 7.670-7.773). The joined history is continuous across the restart (probe tau 51.90 at 52.5,
+  54.03 at 55.0; min J falls smoothly through the join in the figure). [VERIFIED by the runs]
+- P0C-cont FAILED as written, late by one snapshot: predicted code time (72.5, 85.0] and probe tau [64, 74]. Its
+  refutation clauses (no crossing by t = 90; a crossing before 70) are not met. Why it failed: the lead of P0C over P0L
+  at equal min J, 4.5-5.1 code units at t = 35-55, SHRINKS late: 4.35, 4.62, 3.46, 3.38 at t = 60, 65, 70, 75 (P0L's ln J
+  interpolated over its 10-unit snapshots; JUDGEMENT on the size, not on the sign of the trend). I subtracted the
+  mid-time lead from P0L's bracket; the lead does not survive to the crossing at that size.
+- PS1' P0C of 2026-12-02 04:37 ([73.4, 78.4] in probe tau) HOLDS: (74.49, 75.50] lies inside it.
+- P0C against P0L at the crossing: P0L's bracket is code (80, 90], probe tau (71.95, 76.00]; P0C's (85, 87.5] and
+  (74.49, 75.50] lie inside both. In the probe's proper time the two cannot be told apart at the crossing; with a lead
+  of about 3.4 at t = 75, P0L's own crossing is near the top of its bracket, about (88, 90] [JUDGEMENT]. So the
+  "five-unit lead" of P0C is a mid-time lead that mostly closes; the lateness of the spherical member against the
+  continuum central element (48.7, JOURNAL 04:25) is the same for P0C as for P0L within P0L's bracket: 53-55 per cent.
+- Defect found and fixed in spread_partial.py (committed before the rerun): rows() kept every positive J, and P0L's
+  min J returns above zero at t = 130 after its inversion (+5.0e-7), which made a spurious lead of 18.55 at t = 80 in
+  the first pair run A-20261203-221746-24f56f6 (superseded, kept on record). Now each member keeps its rows before its
+  first inversion; every earlier number of the script (t <= 55) is unchanged.
+
+## 2026-12-03 14:21 PST (lead of batch 74): predictions before the two entries of decision 0083 item 6 and their processor smoke test
+Approved (0083 item 6, 0085 item 3(d)): two single jobs at priority 2, not chains (0080 item 4). Names: P0S_cont (the
+shape-spread member continued) and P0K (the twin of P0C with the LINEAR cloud: P0C's deck peak_leak_pcs.athinput with
+particles/deposit_shape=cic and the deck's deposit_cap_spread = uniform; peak_leak_pcs differs from P0L's
+peak_leak.athinput in these two keys only).
+Executables. P0S_cont: scratch/core/exe/core_tracks-acf/athena_gpu (sha256 606aa1129ccf...), the build its first part
+ran on (q0165, A-20261202-220619-cbbdd1b) and that P0C's continuation used (q0172): a member is not continued across
+builds (RISKS 81). P0K, a NEW member: release core-v0.13's card executable .work/build_gpu_v13/src/athena (sha256
+7e741caa81c9...), which holds the spread option (core/tracks-acf merged into v0.13). P0K against P0C is then a
+comparison across two card builds of the same deposit source; the smoke test below states on processors whether
+v0.13 and core/tracks-acf give the same bytes on this deck.
+Card cost (logs of q0165/q0172): P0S's card step rose 0.42 -> 0.51 s per cycle from t = 5 to 32 (0.445, 0.455, 0.469,
+0.483, 0.510 per 500 cycles), P0C's stayed 0.27-0.30, P0L's (v0.6) 0.18; dt = 9.766e-3 in all three after t ~ 7.
+- P0S_cont: from P0S/rst/peak.00003.rst (t = 32.27, the wall-clock cut), athena -t 00:56:00 in a 1-hour job,
+  output7/dt = 10 (a restart file every ~10 minutes; the file's tlim 97.5 kept). With the step growing on to ~0.7 s it
+  reaches about t = 78-84 in 56 minutes: it MAY be cut before its crossing. Then the rest (about 0.1-0.3 card-hours)
+  is a second single job from its cut restart file on the same executable, entered by a later session after this job
+  has ended (within the 1.1 card-hours approved). Not a chain, nothing held behind it.
+- P0K: fresh start, P0's data, tlim 92.5 (P0L's crossing in (80, 90]), snapshots every 2.5, restart every 15, finder
+  off, athena -t 00:50:00 in a 55-minute job: 0.5-0.8 card-hours at 0.18-0.29 s per cycle.
+Predictions (min J over the 64^3 lattice, a2_invariant.py --n 64; snapshots every 2.5):
+- PSc1: P0S's first J <= 0 in code time (80.0, 87.5], most likely (82.5, 85.0]; probe tau in [72.0, 75.5]. Basis
+  [JUDGEMENT]: P0S led P0C by 0.94 at t = 30 and growing 0.057 per unit; P0C's lead over P0L grew to ~5 and then
+  closed to ~3.4, so a final lead of 0-5 units. Refuted: first J <= 0 at or after t = 87.5 (P0C's snapshot), i.e. the
+  shape spread does not advance the crossing although it led at t = 30; or before t = 75 (a lead above 10: the
+  sawtooth reading's size).
+- PSc2 (the join): P0S's min J at t = 32.5 and 35.0 lies 6.7 to 15 per cent below P0C's at the same times (continuing
+  6.7 at t = 30). Refuted: outside 3-20 per cent (a jump at the restart).
+- PK1 (the build carries the mid-time lead): P0K's min J within 5 per cent of P0C's at t = 10, 20, 30, 40, 50, and P0K's
+  first J <= 0 in code (82.5, 90.0]. Basis [JUDGEMENT]: by the resolution reading the wider cubic cloud should DELAY the
+  collapse, not advance it; the t = 0 tabs of cic and pcs uniform differ by at most 0.0029 rho_m (S0) and dt is the
+  same in P0L and P0C, yet P0C's J is 4 per cent below P0L's already at t = 10. Refuted in favour of the cloud: P0K
+  within 5 per cent of P0L's min J at t = 10, 20, 30, 40, 50 (PJ1 as written, with P0K in P0C's place). Anything else
+  (P0K between them, beyond 5 per cent of both at some time) is a split: both carry part, recorded as such.
+- Card scatter: two card runs of one deck on one build differ by grown round-off; its size in min J is not measured
+  for this deck [TO VERIFY]; I take it as below 1 per cent to t = 50 [JUDGEMENT], so the 5 per cent bands hold it.
+Processor smoke test before the P0K entry (scripts/spread_v13_smoke.sh, v0.13 athena_cpu, serial, one cycle each,
+against S0 A-20261202-122719-9f59c46 on core/tracks-acf athena_cpu):
+- SK1: K13 (P0K's deck and arguments) starts and exits 0 (no refusal of deposit_shape = cic with the uniform spread);
+  its t = 0 tabs and its histories after one cycle equal S0's P0cic byte for byte (comment lines skipped).
+- SU1: U13 (P0C's deck on v0.13) equals S0's P0U byte for byte. Refuted: any differing file (then v0.13 and
+  core/tracks-acf differ on this deck, and P0K against P0C crosses builds as P0C against P0L does).
