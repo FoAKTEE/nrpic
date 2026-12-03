@@ -117,5 +117,6 @@ come to about 964 GiB (435 GiB of batch 71 plus M8's 529 GiB).
 
 New this batch: the Newtonian PM leg B-20261203-030147-148a354 (processors, running; two members,
 snapshots every 1/16 and restart files every 0.25 in t at 64^3: about 85 GB of snapshots and about
-30 GB of restart files at its end [estimate from the seed-1 pair, 50 GB per member to t = 21.9]).
+24 GB of restart files at its end [estimate: the seed-1 pair wrote 50 GB per member to t = 21.9; one
+restart file of this run is 0.16 GB, 88 + 59 of them]).
 Its first start B-20261203-030017-e031838 (stopped after one minute, 0.63 GB) is superseded by it.
