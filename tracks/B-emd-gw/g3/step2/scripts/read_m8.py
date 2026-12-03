@@ -141,6 +141,28 @@ def hst(fn):
     return np.array(out)
 
 
+def warm_job(args):
+    """Read the dump once sequentially (64 MiB blocks) so that the memory map of the reader finds it in the
+    page cache: cold mapped reads of these dumps ran at about 1.3 MB/s per process (first try of batch 72,
+    B-20261203-030023-2aa3b50, stopped), sequential reads at disk speed (harness/RULES.md, large dumps)."""
+    with open(args[0], "rb") as f:
+        while f.read(1 << 26):
+            pass
+    return r1.job(args)
+
+
+def measure_warm(plan, npr):
+    from multiprocessing import Pool
+    want = {}
+    for fn, c in plan:
+        want[fn] = want.get(fn, False) or c
+    jobs = sorted(want.items())
+    print(f"{len(jobs)} dumps, each read sequentially before it is mapped", flush=True)
+    with Pool(npr) as p:
+        rows = p.map(warm_job, jobs, chunksize=1)
+    return {r["file"]: r for r in rows}
+
+
 def final(o):
     """Batch 72: the ended member against K1, K2 (integer t), G3-2 (to the last dump) and G3-5."""
     import glob
@@ -181,7 +203,7 @@ def final(o):
                 continue
             sel[(m, t)] = b
             plan += [(fn, False) for th, fn in b]
-    rows = r1.measure(plan, o.np)
+    rows = measure_warm(plan, o.np)
     res = []
     for t in times:
         a = float(r1.rc.vlib.scale(t))
