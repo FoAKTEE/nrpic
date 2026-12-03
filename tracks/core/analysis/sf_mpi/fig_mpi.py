@@ -227,6 +227,22 @@ def main():
         figs += fig_yard(a.yard, a.out)
     if a.timing:
         figs += fig_timing(a.timing, a.out)
+    # one sheet with every figure, for the inspection
+    pngs = [f for f in figs if f.endswith(".png")]
+    for n0 in range(0, len(pngs), 4):
+        part = pngs[n0:n0 + 4]
+        imgs = [plt.imread(f) for f in part]
+        hs = [im.shape[0]/im.shape[1] for im in imgs]
+        fig = plt.figure(figsize=(10.0, 10.0*sum(hs)))
+        y = 1.0
+        for im, h, f in zip(imgs, hs, part):
+            ax = fig.add_axes([0.0, y - h/sum(hs), 1.0, h/sum(hs)])
+            ax.imshow(im)
+            ax.axis("off")
+            y -= h/sum(hs)
+        sheet = os.path.join(a.out, "sheet_%d.png" % (n0//4))
+        fig.savefig(sheet, dpi=160)
+        figs.append(sheet)
     json.dump(dict(figures=figs), open(os.path.join(a.out, "figures.json"), "w"), indent=1)
     for f in figs:
         print(f)

@@ -169,7 +169,7 @@ and 1 (`noise_background_eq` both values), `id = stochastic`, `noise_tensor`,
   small blocks and, below that, by the three host-side passes of the ordered sums (one
   gather per stage). Refuted if 8 ranks are slower than 4.
 
-## Entry 2 (2026-12-03 14:45 PST): the source, and P0
+## Entry 2 (2026-12-03 14:44 PST): the source, and P0
 
 Source (commit 3f320f0e; `git diff origin/core/nrpic -- athenak/src`: 11 files, 827 lines added,
 19 removed). New files: `scalar_field/scalar_field_mpi.cpp` (666 lines: `MpiInit`, the ordered
@@ -212,7 +212,7 @@ Builds of this session (worktree `.work/`): `build_cpu_sfmpi` (serial), `build_c
 (`CMAKE_EXTRA=-DCMAKE_CXX_FLAGS=-ffp-contract=off`: the second yardstick of decision 0083
 item 5), `build_gpu_mpi_sfmpi` and `build_gpu_sfmpi` (cards, with and without MPI).
 
-## Entry 3 (2026-12-03 14:47 PST): card check, prediction and judging rule BEFORE the queue entry
+## Entry 3 (2026-12-03 14:44 PST): card check, prediction and judging rule BEFORE the queue entry
 
 One queue entry at priority 2, one card: `tracks/core/analysis/sf_mpi/card.list`, six runs of 50
 steps at 32 cells in eight MeshBlocks of 16^3 with `box_sums = ordered`: SR1 (slow-roll, level

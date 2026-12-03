@@ -513,8 +513,9 @@ def group_stops(R, res):
 
 
 def group_timing(R, res):
-    """P7: wall time of 50 steps at 64 cells (16^3 MeshBlocks), one run at a time"""
-    k = {**mesh_keys(64, 16), **stoch_keys(0)}
+    """P7: wall time of 20 steps at 64 cells (16^3 MeshBlocks), one run at a time (20 steps:
+    the 50-step runs of the byte group took 1020 s each on one rank beside five others)"""
+    k = {**mesh_keys(64, 16), **stoch_keys(0, nlim=20)}
     k[("scalar_field", "dump_dcycle")] = 0
     out = {}
     for nr in (1, 2, 4, 6, 8):
