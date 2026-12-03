@@ -1,0 +1,140 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "E-20261203-222814-03f48b1",
+  "track": "E-stoch-inf",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "draws/check: members of the second-agent check of noise_draws (slice of all modes, slow-roll evolved, tensor deck; pair, independent, equal; seeds 20261301-08) on the core-v0.13 release processor executable",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "env",
+    "MAXJ=6",
+    "bash",
+    "tracks/E-stoch-inf/draws/check/scripts/run_list.sh",
+    "tracks/E-stoch-inf/draws/check/inputs/check.list",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "03f48b1c2e40d4747c60db9d48934474df79aceb",
+    "branch": "track/E-stoch-inf",
+    "dirty": false,
+    "package": [
+      "tracks/E-stoch-inf/draws/check"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "791ba29c29191fa9c9d3c8813b3bd869289ea3fa",
+    "worktree": "wt/E-stoch-inf"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "040b34837b3725dc9a2a7e457d99262093c965ddbe35bf73fc056adca7f8ed99",
+    "machine_file_sha256": "74821f6262cded3406ddb1a5e2307e0e4b2bb54a8845261b06abe69997d67148",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/E-stoch-inf/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/E-stoch-inf/draws/check/inputs/check.list",
+      "role": "input",
+      "sha256": "9f764f27cada06ec77eb2b01c76dc16f8523c2ccbf813d01832bdec2c2e33598",
+      "bytes": 7085,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput",
+      "role": "input",
+      "sha256": "9eaf32a8ac528ae124ad2e93f726db6570f37acc1aaf25a8b4695ddc48b10753",
+      "bytes": 3825,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput",
+      "role": "input",
+      "sha256": "7f7c41a4a232db9a66ebfd2161d83f96b09b7bf50b3242e9a2c14eb8f9e87e6b",
+      "bytes": 4534,
+      "tracked": true
+    },
+    {
+      "path": "problems/scalar/sr_stochastic_modes.txt",
+      "role": "input",
+      "sha256": "3e885408a9a1122f93997d46092b3a4141afac15415b73027556e75f82424031",
+      "bytes": 5566,
+      "tracked": true
+    },
+    {
+      "path": "problems/scalar/usr_stochastic_modes.txt",
+      "role": "input",
+      "sha256": "80446214c8c91655b751b30038050b79a05af32fb149dc72afe9daa15cdc31ed",
+      "bytes": 5567,
+      "tracked": true
+    },
+    {
+      "path": "problems/scalar/usr_stochastic_tensor_modes.txt",
+      "role": "input",
+      "sha256": "1c2520fc3ef7c9c5d04ceb452516d4fcb7de95bbdf16dd6fb7671761ea38d7b9",
+      "bytes": 5617,
+      "tracked": true
+    },
+    {
+      "path": "tracks/E-stoch-inf/draws/check/scripts/run_list.sh",
+      "role": "argv",
+      "sha256": "657a2b1acb44d908b522b4fe93bb8f21645c081f70bae7a9aa744863632cf17f",
+      "bytes": 1158,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 6,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/E-stoch-inf/E-20261203-222814-03f48b1",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-03T22:28:14Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 120.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 20.3686,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 701,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
