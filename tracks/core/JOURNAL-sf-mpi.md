@@ -168,3 +168,78 @@ and 1 (`noise_background_eq` both values), `id = stochastic`, `noise_tensor`,
   5 (this machine is shared: load 13 at 14:19); limited by the ghost exchange of 64
   small blocks and, below that, by the three host-side passes of the ordered sums (one
   gather per stage). Refuted if 8 ranks are slower than 4.
+
+## Entry 2 (2026-12-03 14:45 PST): the source, and P0
+
+Source (commit 3f320f0e; `git diff origin/core/nrpic -- athenak/src`: 11 files, 827 lines added,
+19 removed). New files: `scalar_field/scalar_field_mpi.cpp` (666 lines: `MpiInit`, the ordered
+forms of every sum, the shared binary file, restart write and read, `MpiLockstepSame`),
+`scalar_field/scalar_field_sums.hpp` (82 lines: `SfOrderedSums`). Lines of shared files touched
+(line numbers of this branch; every hook has a comment "several ranks"):
+
+| File | Lines | What |
+|---|---|---|
+| `CMakeLists.txt` | 238 | the new source file |
+| `scalar_field.hpp` | 574-595 | one block of members and declarations at the end of the public part |
+| `scalar_field.cpp` | 68; 175 | the stop on several ranks removed; `MpiInit(pin)` at the end of the constructor |
+| `scalar_field_io.cpp` | 95-96; 170-172; 224-230; 295-305; 344; 354-355; 381-382 | `MeshMeans`; sums of `WriteHistory`; rank 0 writes; dump through `MpiFileOpen/Mark/Close` and nmb of the whole mesh in the header; `WriteRestart`, `ReadRestart` |
+| `scalar_field_diag.cpp` | 276-278; 318-325; 371-372; 559-565; 575; 610 | sums of `WriteConstraintHistory`; rank 0 writes; `ConstraintSignedMeans`; extended dump as the dump |
+| `scalar_field_noise_tensor.cpp` | 125; 682-685; 708; 756 | stop removed; sums and cell number of `NoiseTensorHistory`; rank 0 writes |
+| `scalar_field_multi.cpp` | 375-376; 797 | `MultiMeans`; `MultiHistoryColumns` on a rank that does not write |
+| `scalar_field_draws.cpp` | 137 | stop removed |
+| `scalar_field_noise.cpp` | 936-937 | `NoiseWriteState`: rank 0 writes |
+
+Form of the hooks inside functions with a reduction: `if (sums_ordered) { Ordered...(); } else`
+directly in front of the unchanged `Kokkos::parallel_reduce` statement, so that the legacy
+kernel is not re-indented and not moved.
+
+Smoke test before any registered run (not registered; `scratch/core/tmp/sfmpi_smoke`): slow-roll
+deck, level 1, 32 cells in 16^3 MeshBlocks, 4 steps: 2 and 4 ranks write the 8 output files of
+one rank with `box_sums = ordered` byte for byte.
+
+**P0, outcome: HELD.**
+- 75 of 75 regression items of the serial build identical to release core-v0.13
+  (`.work/build_cpu_v13`), twelve set-ups: run core-20261203-223317-3f320f0 (`regress_v04.py`,
+  REGRESSION PASS). [VERIFIED]
+- Scalar-field regression: 180 of 180 files identical to core-v0.13: run
+  core-20261203-223927-ed7488c (`noise_tensor/t_regress.py`, total PASS). [VERIFIED]
+- The risk named in entry 1 (a hook next to a reduction changing the contraction of the legacy
+  kernel) did not materialise: no history column changed.
+- The part "MPI build on one rank = serial build" is the first clause of the byte group (entry 4).
+
+Builds of this session (worktree `.work/`): `build_cpu_sfmpi` (serial), `build_cpu_mpi_sfmpi`
+(`CMAKE_EXTRA=-DAthena_ENABLE_MPI=ON`, Open MPI 5.0.1 of the machine), `build_cpu_nofma_sfmpi`
+(`CMAKE_EXTRA=-DCMAKE_CXX_FLAGS=-ffp-contract=off`: the second yardstick of decision 0083
+item 5), `build_gpu_mpi_sfmpi` and `build_gpu_sfmpi` (cards, with and without MPI).
+
+## Entry 3 (2026-12-03 14:47 PST): card check, prediction and judging rule BEFORE the queue entry
+
+One queue entry at priority 2, one card: `tracks/core/analysis/sf_mpi/card.list`, six runs of 50
+steps at 32 cells in eight MeshBlocks of 16^3 with `box_sums = ordered`: SR1 (slow-roll, level
+1), US0 (inflection, level 0), UT0 (inflection, both sectors, two draws), each on one rank
+(`*_r1`) and on two MPI ranks sharing the card (`*_r2`; wrapper `athena_gpu_ranks.sh`, MPI card
+build). Two cards are not asked for: the partition gives this program one card per job
+(`scripts/gpu_batch.sh`: `--gres=gpu:1`), so several CARDS stay untested by this item.
+Processor twins and both yardsticks are runs of the group `twins` of `t_mpi.py` (registered
+run named in entry 5), finished BEFORE the entry is added: twin P (MPI processor build, one
+rank), Y1 (the same with the step changed by 1e-12: `cfl_number = 0.25000000000025`), Y2 (the
+serial processor build without floating-point contraction).
+
+Judged by `card_judge.py` (rule fixed here):
+- K1: `*_r2` writes every output file of `*_r1` byte for byte (dumps, `.modes`, `.tmodes`,
+  histories). Why I expect it: no reduction of the device enters a sum (loops inside kernels),
+  maxima and the step are exact reductions, every kernel acts per cell, ghost cells are copies.
+  Refuted by one differing file.
+- K2: card (`*_r1`) against P. For every dump (cycles 0, 25, 50) and every field of (phi, Pi,
+  chi, K, gxx, gxy, Axx, Axy) D = max |difference| / rms of the field about its mean; holds if
+  D <= 10 max(Y1, Y2) with Y formed the same way, or D <= 1e-13 (absolute floor in units of
+  the rms: the rounding of one cell value of a field whose perturbation is 1e-5 of its
+  background and above). History columns: relative difference at most ten times that of the
+  larger yardstick; a column whose values stay below 1e-13 in absolute size is judged in
+  absolute difference (decision 0083 item 3(d)), floor 1e-13. Prediction: D/Y between 0.05 and
+  5, as in the fifteen parts of the release (D/Y 0.05 to 4.9, `RELEASE-v0.13.md`); D at cycle
+  0 is the arithmetic of the synthesis alone (Y1 is zero there, Y2 not). Refuted by a part with
+  D above ten yardsticks and above the floor: then this branch stays out of a release until a
+  source session has looked at it.
+- K3: the six runs end with status 0 (in particular `MpiLockstepSame` finds one lockstep
+  state on both ranks).
