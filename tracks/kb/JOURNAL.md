@@ -1773,3 +1773,48 @@ Entry b69-5 (2026-12-02T20:50Z): outcome D; close.
   STATUS, HANDOFF, RISKS (two rows: the package's numbers beyond what was checked; the untrusted archive).
 - Failed predictions this session: A4 (inputs present as background tables) and B5 (inflation-era
   normalisation, off by about 1e7). No failed run. 0 card-hours; no queue entry; no local run left going.
+
+## Session kb lead batch 74 (2026-12-03, from 22:14Z; decision 0085 item 3(c): novelty search for F1 and F2)
+
+Entry b74-1 (2026-12-03T22:20Z): state and predictions, written before any outside query, fetch or reading.
+- State: worktree clean after `git merge main`; no kb helper ran in batch 74, so no package to review; no kb
+  card job, queue entry or local run. Corpus (db/current kb-20261202-89ac8f9): 779 papers. Already in it, by
+  paper_id (checked 22:15Z): 2006.15122 (art of simulating, part I), 2102.01031 (CosmoLattice), 1905.06300,
+  1506.04732, 2111.15280, 2311.03281, 2203.13852, 2012.06551, 2111.07437, 2101.05741, 2210.17441, 2206.11234,
+  2408.09964, 1308.4754, 0808.1786, 2012.02031, 2405.10692, 2502.06783, 2401.08530, 2512.14649, hep-ph/0011159,
+  2506.11797, 2102.06378. Not in it (candidates, ids from memory: each checked against INSPIRE metadata or a
+  citing bibliography before a fetch): 2008.07497, 0809.4904, 1703.00447, 1807.09057, 2109.12898, 1806.10126,
+  1408.5002, 1811.02175, 1708.01734, 2007.03693.
+- P-F1a (net momentum): NO text, inside or outside the corpus, states that a realisation of one complex draw
+  per +k/-k pair with a complex mode function carries a net (box-mean) field momentum or a homogeneous
+  momentum-constraint residual. Refuted by one such sentence.
+- P-F1b (the two-draw form): the TWO-draw (left- and right-moving waves with independent phases) form is
+  standard in the preheating lattice codes and will be found stated there as the construction of a Gaussian
+  field with the right spectrum, most likely in the art-of-simulating review (2006.15122) and in DEFROST
+  (0809.4904), and Frolov's "bug" of LATTICEEASY (named by 2102.06378) will turn out to be about the
+  initial field-velocity correlation or the travelling-wave content. I expect the reason given there NOT to be
+  the net momentum (rather: the right two-point functions, or a non-zero Wronskian/standing waves). Refuted
+  if the review or DEFROST name a net momentum or a preferred direction as the reason.
+- P-F1c (the cross-spectrum): the statement that the classical noise correlation is the REAL part of the
+  field-momentum cross spectrum (the imaginary part being the commutator, dropped in classicalisation) is
+  ALREADY STATED: in Pinol, Renaux-Petel, Tada (2008.07497, cited by STOLAS L340) and in Grain-Vennin
+  (1703.00447); Burgess et al. (1408.5002) on the commutator. Refuted if none of the three says it.
+- P-F1d (momentum constraint and the noise): the ultra-slow-roll debate (Cruces-Germani-Prokopec 1807.09057;
+  Pattison et al. 1905.06300; Cruces-Germani 2109.12898; Jackson et al. 2311.03281; Artigas et al.
+  2408.09964) discusses the momentum constraint as the condition for the separate-universe/delta-N picture
+  (the shift and the decaying mode), not as a constraint violated by the noise terms themselves. Refuted if
+  one of them states that the noise as implemented violates the momentum constraint at first order or gives a
+  homogeneous residual.
+- P-F2 (second order not fixed): the ambiguities of the stochastic formalism beyond leading order are ALREADY
+  STATED in general form: Ito against Stratonovich and the time variable (Vennin-Starobinsky 1506.04732;
+  Pinol et al. 1806.10126 "anomalies"; Tokuda-Tanaka 1708.01734), the slicing for the noise (Pattison et al.
+  1905.06300: uniform-N gauge; Tada-Vennin 2111.15280), and the higher-order corrections to the noise (EFT
+  side: Cohen-Green 2007.03693, Gorbenko-Senatore 1911.00022). So F2 will be PARTLY: the general claim
+  "first-order stochastic dynamics leaves second-order quantities choice-dependent" is in the literature; the
+  specific statements (constraint-satisfying kicks in full GR leave one free scalar function; three named
+  choices fix it; the TT field does not depend on it; measured skewness changes) are NOT FOUND. Refuted (toward
+  ALREADY STATED) if a paper states the free function left by the constraints after momentum-only kicks, or
+  (toward NOT FOUND) if none of the named papers states a choice-dependence of a second-order quantity.
+- P-Q (INSPIRE queries): hit counts between 0 and a few hundred per query; the most specific queries for F1
+  ("net momentum" with "stochastic inflation" or "lattice initial conditions") give 0 to 5 hits and none
+  relevant. Refuted by a relevant hit in a specific query.
