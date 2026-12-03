@@ -2,62 +2,43 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-12-02 ~07:26Z, batch 58, session core-lead-58): **release core-v0.12 is final on
-`core/nrpic`** (several scalar fields, branch `core/multi-field`, source commit 1bf92df8).
-First line of `tracks/core/RELEASE-v0.12.md`: RELEASE core-v0.12 1bf92df8 REGRESSION PASS, CARD
-CHECK PASS (clause K3c failed as written and under the first rule of 0067; restated by decision
-0068 item 3, which holds). The release clerk follows this session (merge to main, tag, builds,
-coord/INTERFACES, CLAUDE.md row, RULES.md line on KEEP_RST). Gate G2 of core is NOT met
-(`stage/G2/OPEN.md`). Owner: core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`.
-Another core session works on `core/kick-order2` (slot 7): not touched.
+State (2026-12-02 20:25 PST, batch 73, session core-lead-73, the second release session of core-v0.13):
+**release core-v0.13 is RELEASED** (`tracks/core/RELEASE-v0.13.md`, first line). Releases on main before it:
+core-v0.10, v0.11, v0.12. Owner core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`. core/nrpic =
+release core-v0.12 + core/tracks-acf, core/defects, core/kick-order2, core/kick-family, core/tt2-ensemble,
+core/noise-draws (merge 7644b0ed3; athenak/src tree 08f070fa). Executables: `scratch/core/exe/core_nrpic_v13/`
+(READY, COMMIT, SHA256SUMS). Gate G2 of core NOT met (`stage/G2/OPEN.md`).
 
-## Done in this session (journal `JOURNAL.md`, batch 58 entries from 06:49Z)
-
-1. **Decision 0068 item 3**: prediction K3R2 (06:49Z, committed before the run); K3R2
-   core-20261202-064958-2a716ac (K3P2 with `cfl_number = 0.24999999999975`, 1 core, exit 0);
-   judgement core-20261202-071225-1ac5d04 (`analysis/b58/k3r2_judge.py`, `fig_k3r2.png` looked
-   at): (i) 0.70, 0.74 of the allowed 3; (ii) 2.66e-4 vs 3 x 2.11e-3, 6.84e-5 vs 3 x 1.19e-4;
-   (iii) per mode 4.6e-9, 1.1e-9 (shell rms 2.45e-9, 6.9e-10) vs 1e-8; (iv) 5.7e-9, 4.1e-9 vs 1e-7.
-   All four hold for both fields. One failed point number of my prediction (max |dR'| Q_1 2.11e-3
-   above my 2e-3).
-2. **Merge** of origin/core/multi-field (f6f5ac11 = 2bbc068b + the dispatcher's registration of
-   q0145) at b1947f42; the add/add conflict on q0145's manifest resolved to core/nrpic's finished
-   one. athenak/ python/ docs/ problems/ trees equal those of the trial merge fdbcaf36 (so the
-   trial builds are builds of the merged tree); `-- scripts` differs only by KEEP_RST.
-3. **Checks on the merged tree**: R12m core-20261202-071342-dd86d31 (75/75 identical, REGRESSION PASS), KRm
-   core-20261202-071345-8b0dc5e (29/29 and 70/70), Q12m core-20261202-071418-820af7d (ALL OK),
-   B12m core-20261202-071426-e32085a (88/88 identical).
-4. **Release texts**: RELEASE-v0.12.md final (earlier first lines quoted in section History);
-   CHANGELOG section core-v0.12; interface texts multi_field.md (new keys in the deck on a fresh
-   start), noise_tensor.md section 5 (eps2 = -d ln eps1/dN), rng.md section 6.2 (dof 3 to 5).
-5. **Executables** `scratch/core/exe/core_nrpic_v12/` (COMMIT, SHA256SUMS, READY, examples/):
-   athena_cpu 36c641be, athena_cpu_mpi 3b9b6f92, athena_cpu_omp 846d1e4b, athena_gpu b48b7e82.
-6. **KEEP_RST** in the usage text at the top of `scripts/submit_chain.sh` (1d8d8e41; 0068 item 4).
-7. **Posts**: C-sidm (finder-or-mesh closed; question 4 -> NEXT_SOURCE item 15), E-stoch-inf
-   (inbox 52: both sentences, the At_ij kick has no time interpolation in either path), orch
-   (release made final; RULES.md line).
+## What happened (JOURNAL.md, batch-73 entries; every number has its run id there)
+1. Decision 0083 item 3, the yardstick: a processor build of the candidate with `-ffp-contract=off` (the only
+   differing flag) ran the processor members of the three card lists with failed parts; the branches' judging
+   scripts ran with it in the card's place. All 15 failed parts hold (D <= 10 Y; D/Y 0.05 to 4.90). Runs
+   core-20261203-035226-e541001 (members), -035235-bc6f28b (Y0: the twins are the candidate's build byte for
+   byte), -041639-d8181bb (judge, table, figure), -041932-fe4cad2 (maxima at cycle 0).
+2. Item 2 (q0163, q0168 restated against two realisations) and item 4: all five branches in. Section 5 of the
+   release file followed exactly: `git merge origin/core/noise-draws`, core/nrpic's RELEASE-v0.13.md,
+   kick_second_order.md, noise_draws.md kept; empty athenak/src diff against 9dfa9eadd; published.
+3. Texts: RELEASE-v0.13.md, CHANGELOG section core-v0.13 final, interface texts in released form, READY final,
+   DISK.md (batch 73), NEXT_SOURCE row 8. Posts to E, A, C, orch (outbox 20261203T042409Z).
+4. Card entry q0173: the Oppenheimer-Snyder collapse with the mass record (decision 0073 item 3), priority 2,
+   released card executable, deck/list `tracks/core/analysis/release_v13/os_mass.{athinput,list}`.
 
 ## Run next
-
-1. E's inbox 54 (measured momentum field, U32TO) - not answered yet.
-2. If E wants it: self-convergence of At_ij in the one-field path and the two-field path with
-   the spectator off at Courant 0.25, 0.125, 0.0625 (outbox to E, batch 58).
-3. C2: reproduce h7's 1632 blocks on processors before re-queueing it (`analysis/c2_os/`).
-4. NEXT_SOURCE items 14, 15.
-
-## Files to read first
-
-`STATUS.md`; the first line and section "Clause K3c" of `RELEASE-v0.12.md`; batch-58 entries of
-`JOURNAL.md`; decision 0068.
+1. When q0173 ends: `nrpic-run finish` its run, read `os_mass/os.adm_mass.txt` against prediction OS-M (journal,
+   batch 73: (a) t = 0 equal to the smoke test core-20261203-035647-007c136 to 1e-12; (b) r = 100 unchanged to 1e-6
+   before t = 60, r = 50 unchanged before t = 30, width of the gauge front's passage measured; (c) within 1e-3 of the
+   known mass outside the passage; (d) m_out = 0; (e) 0.1 to 0.3 card-hours), with a registered reader and a figure;
+   post the outcome to C-sidm (scope item S9).
+2. NEXT_SOURCE.md, order after batch 72: the conservative filter at level faces first.
+3. Decision 0083 item 5 for every future card check: prepare two yardsticks before the card run (two step
+   realisations and a processor build without contraction, `CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off"`), with
+   an absolute floor for quantities at the rounding floor.
 
 ## Traps
-
-- **origin/core/multi-field moved** after batch 57 (the dispatcher committed q0145's
-  registration there): merging it gives an add/add conflict on that manifest; keep core/nrpic's
-  finished version.
-- **A per-shell rule on two rounding realisations of equal size fails by chance**; compare
-  distributions (medians, maxima) or several realisations.
-- **A card run's dump times are not the deck's dump_dt**: the dump falls at the first cycle past
-  it; a processor reference must run past that cycle.
-- **nrpic-run needs a clean tree** to submit; runs already started survive commits.
-- **The clock**: write journal headings from `date -u` at the moment of writing.
+- `scripts/build_cpu.sh` with `CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off -DCMAKE_VERBOSE_MAKEFILE=ON"` puts every
+  compile line into build.log (that is how the flag was checked).
+- A fresh start refuses a key on the command line that the deck lacks: the OS deck carries the adm_mass keys itself.
+- The OS mesh ends at |x| = 155 M: spheres beyond ~140 M do not fit.
+- `nd_card.py` exits 1 when a clause fails as written; `judge_yardstick.sh` continues past it.
+- The slot worktrees (core-s3, s5, s7) hold the judged branch heads; nothing of this session was written there.
+- Journal headings from `date` at the moment of writing.

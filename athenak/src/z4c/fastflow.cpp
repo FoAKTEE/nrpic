@@ -56,10 +56,57 @@ FastFlow::FastFlow(MeshBlockPack *pmbp, ParameterInput *pin, int n):
 
   // Read parameter input variables.
   nhorizon = pin->GetOrAddInteger("fastflow", "num_horizons", 1); // Number of horizons
+  // NRPIC (decision 0059 item 1): is the angular grid the deck's or the default?  A
+  // value the code added itself (also one that came back through a restart file)
+  // carries the comment of ParameterInput::GetOrAdd* in the parameter dump.  Asked
+  // before the two reads below, for the first horizon only.
+  bool ntheta_in_deck = false, lmax_in_deck = false;
+  if (nh == 0) {
+    std::stringstream dump;
+    pin->ParameterDump(dump);
+    std::string line;
+    bool in_block = false;
+    while (std::getline(dump, line)) {
+      const std::size_t b = line.find_first_not_of(" \t");
+      if (b == std::string::npos) { continue; }
+      if (line[b] == '<') {
+        in_block = (line.compare(b, 10, "<fastflow>") == 0);
+        continue;
+      }
+      const std::size_t e = line.find('=');
+      if (!in_block || e == std::string::npos || e <= b) { continue; }
+      std::string key = line.substr(b, e - b);
+      key.erase(key.find_last_not_of(" \t") + 1);
+      const bool added =
+          (line.find("Default value added at run time") != std::string::npos);
+      if (key == "ntheta") { ntheta_in_deck = !added; }
+      if (key == "lmax") { lmax_in_deck = !added; }
+    }
+  }
   ntheta = pin->GetOrAddInteger("fastflow", "ntheta", 5); // Number of points theta
 
   lmax = pin->GetOrAddInteger("fastflow", "lmax", 4);
   lmax1 = lmax + 1;
+  // one line in the log per run (first horizon, rank 0) when a value is not the deck's
+  // and the grid is coarser than decision 0059 item 1 asks (17 and 16): the finder's
+  // defaults, the values a problem generator sets, or values a restart file carries
+  // from them.  No default is changed.  The text holds none of the words by which the
+  // byte regression picks log lines (analysis/release/regress_v04.py, LOGKEYS).
+  if (nh == 0 && global_variable::my_rank == 0 && !(ntheta_in_deck && lmax_in_deck) &&
+      !(ntheta >= 17 && lmax >= 16)) {
+    std::cout << "### WARNING fastflow: the angular grid of the horizon finder is not "
+              << "the deck's: ntheta = " << ntheta
+              << (ntheta_in_deck ? " (deck)" : " (set by the code)") << ", lmax = " << lmax
+              << (lmax_in_deck ? " (deck)" : " (set by the code)")
+              << "; the finder's own values are 5 and 4. On ntheta = 5, lmax = 4 the "
+              << "area mass of a round vacuum horizon is 0.58 per cent low at 8 cells per "
+              << "M (run core-20261201-125949-0be431b). Set <fastflow> ntheta = 17, lmax = "
+              << "16 or finer and state the grid with every horizon mass (decision 0059 "
+              << "item 1); the surface integrals depend on ntheta alone, and a slice of "
+              << "collapsed matter needs ntheta above lmax + 1 (not converged at 33 "
+              << "there: runs core-20261202-100149-059158f, core-20261202-101143-16ad482)."
+              << std::endl;
+  }
 
   // Flow parameters
   flow_iterations = pin->GetOrAddInteger("fastflow", "flow_iterations_" + n_str, 100);

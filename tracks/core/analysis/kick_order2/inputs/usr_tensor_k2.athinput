@@ -1,0 +1,107 @@
+# kick-order2 (core, 2026-12-01): usr_tensor.athinput with the line noise_kick_consistent = true.
+# Copy (verifier G2T, 2026-12-01) of tracks/E-stoch-inf/tensor/check/inputs/usr128_tensor.athinput, unchanged below; variants by command-line overrides in the run lists.
+# tensor/check USR128 deck (helper tensor/check of E-stoch-inf, 2026-12-01): card member of T9 of tensor/spec/TESTS.md.
+# Copy of repro/scope/inputs/usr_paper.athinput (the inflection deck of the reproduction, itself the deck of U256ap)
+# with these changes: 128^3 (mesh and one MeshBlock), noise_nmax2 = 1024 with Track E's scalar mode file
+# usr/inputs/modes_usr_n1024.txt; dumps every tlim/4 without the magnitudes (disk: about 0.4 GB per dump);
+# the tensor sources of core/noise-tensor (core's option names, READY of scratch/core/exe/core_noise-tensor)
+# with Track E's own tensor mode file tensor/check/inputs/modes_tensor_usr_n1024.txt (tensor/spec/ref/tensor_ref.py);
+# restart output only at the end (output1 dt = 100). The scalar-only twin is the same deck with noise_tensor = false.
+<comment>
+problem   = stochastic inflection, ultra-slow-roll case, reproduction of arXiv:2512.14649 (Track E repro/scope)
+
+<job>
+basename  = usr
+rng_seed  = 20261115
+
+<mesh>
+nghost    = 4
+nx1       = 128
+x1min     = 0.0
+x1max     = 6.283185307179586
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 128
+x2min     = 0.0
+x2max     = 6.283185307179586
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 128
+x3min     = 0.0
+x3max     = 6.283185307179586
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 128
+nx2       = 128
+nx3       = 128
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 10.437508874065651
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = inflection
+lambda           = 5.33317648526340374e+05
+vev              = 3.94952857597418439e-02
+diss             = 0.0
+hist_dcycle      = 1
+con_dcycle       = 1
+con_signed       = true
+dump_dt          = 2.6093772185164127
+dump_metric      = true
+dump_magnitudes  = false
+dump_constraints = true
+dump_noise       = false
+noise            = mukhanov_sasaki
+noise_nmax2      = 1024
+noise_sharpness  = 5.0
+noise_sigma      = 1.0
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_pi_sign    = 1.0
+noise_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/usr/inputs/modes_usr_n1024.txt
+noise_mode_scale = 1.0
+noise_tensor            = true
+noise_tensor_mode_file  = /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/check/inputs/modes_tensor_usr_n1024.txt
+noise_tensor_scale      = 1.0
+noise_kick_tensor       = true
+noise_tensor_mode_eq    = shells
+noise_tensor_modes_dump = true
+dump_tensor             = false
+noise_kick_consistent   = true
+noise_kick_consistent_report = 0
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = -1.64328188347202975e-01
+pi0            = 3.23658652791244811e-02
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected
+
+<output1>
+file_type  = rst
+dt         = 100.0
