@@ -1,39 +1,35 @@
-# STATUS of core
+# STATUS of core (2026-12-02 20:25 PST, batch 73, session core-lead-73: second release session of core-v0.13)
 
-gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 14 PASS, 4 FAIL: C1 and C7 ladder
-             rows 3, 4 partial; C2 three-way convergence; C6 reproducibility package).
-             What closes each and its cost: OPEN.md, first section (batch 46).
-             Batch 58 (2026-12-02T06:49-07:27Z): round without new AthenaK source.
-headline:    (1) RELEASE core-v0.12 FINAL on core/nrpic (several scalar fields; source 1bf92df8;
-             merge b1947f42). Decision 0068 item 3: K3R2 (K3P2 with the step x (1 - 1e-12),
-             run core-20261202-064958-2a716ac), judged by core-20261202-071225-1ac5d04: all four
-             criteria hold for both fields ((i) 0.70, 0.74 of 3 allowed; (ii) 2.66e-4 vs
-             3 x 2.11e-3, 6.84e-5 vs 3 x 1.19e-4; (iii) per mode 4.6e-9, 1.1e-9 vs 1e-8; (iv)
-             5.7e-9, 4.1e-9 vs 1e-7). Clause K3c recorded as failed as written and under 0067's
-             first rule, restated (dated) as (i)-(iv).
-             (2) Checks on the merged tree: R12m 75/75 (core-20261202-071342-dd86d31), KRm
-             29/29 + 70/70 (-071345-8b0dc5e), Q12m ALL OK (-071418-820af7d), B12m 88/88
-             (-071426-e32085a). RELEASE-v0.12.md first line RELEASE ...; earlier first lines
-             in its section History. CHANGELOG core-v0.12; interface texts multi_field.md (new
-             keys in the deck on a fresh start), noise_tensor.md 5 (eps2 sign), rng.md 6.2.
-             Executables scratch/core/exe/core_nrpic_v12/ (COMMIT, SHA256SUMS, READY).
-             (3) KEEP_RST in the usage text of scripts/submit_chain.sh (1d8d8e41).
-             (4) Posts: E (inbox 52: both sentences; the At_ij kick is a stage term in both
-             paths, no time interpolation), C (finder-or-mesh closed; NEXT_SOURCE item 15),
-             orch (release final; RULES.md line).
-last-result: release core-v0.12 final (RELEASE-v0.12.md, commit 221d6f51)
-pending:     clerk: merge core/nrpic to main, tag core-v0.12, release builds, INTERFACES,
-             CLAUDE.md row, RULES.md KEEP_RST line. No card job queued by core; no local run
-             open at close.
-next:        1. E's inbox 54 (measured momentum field, U32TO)
-             2. if E asks: At_ij self-convergence of the two paths (Courant 0.25/0.125/0.0625)
-             3. C2: reproduce h7's block count on processors before re-queueing it
-             4. NEXT_SOURCE items 14, 15
-blockers:    none
-needs:       orch: RULES.md line on KEEP_RST (outbox 20261202T064606Z (a))
-offers:      analysis/b58/k3r2_judge.py (four criteria of 0068 on three runs)
-budget:      card-hours: none used or queued. Processors: at most 6 cores at once (K3R2 1 core
-             1325 s; R12m 3 cores 322 s; Q12m 1; B12m 2; readings under a minute). Disk
-             written: K3R2 0.05 GB, R12m about 7.5 GB (outputs of both executables),
-             B12m 0.23 GB, Q12m 0.69 GB, core_nrpic_v12 0.97 GB, merge clone
-             scratch/core/tmp/merge_v012 0.18 GB (development, not evidence).
+**Release core-v0.13: RELEASED** (first line of `tracks/core/RELEASE-v0.13.md`). In: core/tracks-acf, core/defects,
+core/kick-order2, core/kick-family, core/noise-draws (through core/union-v13), core/tt2-ensemble. Merged into
+core/nrpic at 7644b0ed3 (`git diff 9dfa9eadd 7644b0ed3 -- athenak/src python scripts problems` empty; athenak/src tree
+08f070fa). Published `scratch/core/exe/core_nrpic_v13/` (athena_cpu, athena_gpu, athena_cpu_omp, athena_cpu_mpi;
+COMMIT, SHA256SUMS, READY, examples). The tag and the copy of the interface texts to coord/INTERFACES are the clerk's.
+Gate G2 of core NOT met (`stage/G2/OPEN.md`).
+
+## Decision 0083 followed
+- Item 2: q0163 K1 and q0168 K1 restated against two processor realisations (run core-20261203-031118-69b2ad0): hold.
+- Item 3, the yardstick: candidate built with `-ffp-contract=off` (only differing flag; in all 241 compile lines),
+  `scratch/core/tmp/trial_v013/.work/build_cpu_nofma_v13rc`; processor members of q0156, q0167, q0171 with the
+  cards' decks and labels (core-20261203-035226-e541001); judging scripts with it in the card's place
+  (core-20261203-041639-d8181bb; `table/fig_yardstick.png` looked at). All 15 failed parts hold: D/Y 0.05 to 4.90
+  against 10. Y0: the twins are the candidate's contracting build byte for byte (core-20261203-035235-bc6f28b).
+- Predictions: the orchestrator's (0083 item 3) held; mine: Y0, Y1 held; ranges of Y2 (rms|M| 2.9e-3), Y3 (K4 up to
+  3.0e-4) and Y4 (3.2e-16) failed above their upper ends (parts hold). Judged as written with the contraction-off run
+  in the card's place, the clauses fail as the card's did: step realisations underestimate rounding (0083 item 5).
+- Item 4: section 5 of the release file followed exactly (merge, keep core/nrpic's three text files, empty diff,
+  publish). No rebuild was needed.
+
+## Texts
+RELEASE-v0.13.md rewritten (RELEASED; every clause FAILED AS WRITTEN with its numbers and the restatement with run
+ids); CHANGELOG section core-v0.13 final (the repair of potential = table first; options; formats; card checks; not
+done); interface texts in released form (`interfaces/{kick_second_order,noise_draws,table_potential,deposit,
+diagnostics,finder_stop,rng_6.2_noise_draws,tt_second_order}.md`); READY final (`analysis/release_v13/READY`, also in
+the exe directory); DISK.md batch-73 reading (2.342 TB; nothing deleted); NEXT_SOURCE row 8. Posts to E, A, C, orch.
+
+## Pending
+- **q0173** (label core-os-mass, priority 2): the Oppenheimer-Snyder collapse with the mass record on the released
+  card executable, 0.4 card-hours asked; waiting (five jobs of the account in Slurm at entry). Prediction OS-M in
+  the journal (batch 73); smoke test core-20261203-035647-007c136.
+- The clerk: tag core-v0.13, copy interface texts, CLAUDE.md rows (post to orch).
+- No local run of this session is running; no process writes into the worktree.

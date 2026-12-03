@@ -1,0 +1,102 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-111428-44b5130",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "tracks-acf tests, first part: groups B (ADM mass on spheres, puncture), W (finder warning), U (regular lattice) on the processor build of the branch",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/core/analysis/tracks_acf/acf_tests.py",
+    "$NRPIC_RUN_DIR",
+    "--exe",
+    "/data/haiyangw/nrpic/wt/core-s6/.work/build_cpu_acf/src/athena",
+    "--groups",
+    "B,W,U",
+    "--workers",
+    "3"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "44b5130635e12867b90180873fc00df464ad0c44",
+    "branch": "core/tracks-acf",
+    "dirty": false,
+    "merge_base_main": "7e506fca213fd0be37dc853942e9c2f0500b7bf4",
+    "worktree": "wt/core-s6"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s6/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/tracks_acf/acf_tests.py",
+      "role": "argv",
+      "sha256": "1e0e27752972aef3022cbd1c7f662f741a4aedf837aaeb72d8dd0855ba748fc3",
+      "bytes": 38830,
+      "tracked": true
+    },
+    {
+      "path": ".work/build_cpu_acf/src/athena",
+      "role": "argv",
+      "sha256": "1f184c1b54732daa2e3b667bb6dc1a2839f167eee3b0af038ad9be7c473b2f2e",
+      "bytes": 280568632,
+      "tracked": false
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 3,
+    "walltime_s": 142.98,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261202-111428-44b5130",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "846c1650356c1e52408c2e7c77b6e590da6f73db46ade02c3fe045eb28a225e4",
+    "bytes": 354307000,
+    "files": 96
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-02T11:14:30Z",
+  "started": "2026-12-02T11:14:31Z",
+  "ended": "2026-12-02T11:16:54Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 1879,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  },
+  "finished": "2026-12-02T11:16:54Z"
+}
