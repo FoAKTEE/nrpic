@@ -1,0 +1,243 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261203-014316-d193272",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "defects: card check K1 to K5 (flat table and kicks on the card, table decks against two processor rounding realisations, the lockstep stop, the refused cic + shape)",
+  "preregistered_in": null,
+  "launcher": "batch",
+  "command": [
+    "scripts/gpu_batch.sh",
+    "/data/haiyangw/nrpic/scratch/core/core-20261203-014316-d193272/batch.list"
+  ],
+  "cwd": "scratch/core/core-20261203-014316-d193272",
+  "git": {
+    "sha": "d1932725768e762262516bf70ae321fb7e85f96f",
+    "branch": "core/defects",
+    "dirty": false,
+    "merge_base_main": "c7a0e96bf464fabf78e695945368d210a8aa627b",
+    "worktree": "wt/core-s8"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": [
+      "nrpic_geodesic",
+      "scalar_field"
+    ],
+    "exe": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/athena_gpu",
+    "exe_sha256": "a0e54e29bc90693e574d355cf11b3c5a98d61de14cff9286cdf9a3e731d2db31",
+    "cmake_flags": null,
+    "toolchain": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": "NVIDIA A100 80GB (Slurm partition preempt)",
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s8/.venv"
+  },
+  "input": {
+    "file": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/f8l32_s0.1.athinput",
+    "sha256": "f35b9c2e8475d9ab2fd7c3b4a96e17d5ac86692e99054bf97bdf51f5bd88a310",
+    "overrides": {
+      "time/tlim": "1.0",
+      "scalar_field/noise_mode_file": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/modes_flat_s0.1_n64.txt",
+      "scalar_field/table_file": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/flat_table.txt",
+      "scalar_field/noise_mode_scale": "0.0"
+    }
+  },
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/athena_gpu",
+      "role": "exe",
+      "sha256": "a0e54e29bc90693e574d355cf11b3c5a98d61de14cff9286cdf9a3e731d2db31",
+      "bytes": 114353864,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/core/analysis/defects/card.list",
+      "role": "list",
+      "sha256": "ee5d4dcdb85331c397637dc01d9c020a6acc9d4687844a13c1e6b07bf2eff43d",
+      "bytes": 2734,
+      "tracked": true
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/f8l32_s0.1.athinput",
+      "role": "athinput:k1_flat",
+      "sha256": "f35b9c2e8475d9ab2fd7c3b4a96e17d5ac86692e99054bf97bdf51f5bd88a310",
+      "bytes": 2316,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/f8l32_s0.1.athinput",
+      "role": "athinput:k2_kicks",
+      "sha256": "f35b9c2e8475d9ab2fd7c3b4a96e17d5ac86692e99054bf97bdf51f5bd88a310",
+      "bytes": 2316,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/kg_wave.athinput",
+      "role": "athinput:k3_wave",
+      "sha256": "b46ede8f59adea5b651c97b5e238884483b004e894d2d642c784276f07eee5b2",
+      "bytes": 1950,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/mf_wave.athinput",
+      "role": "athinput:k3_mf",
+      "sha256": "35c42d17e5447b33551a1471c7958fe1340074937e2122e8fe81abbfb27c4308",
+      "bytes": 2504,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/f8l32_s0.1.athinput",
+      "role": "athinput:k4_jitter",
+      "sha256": "f35b9c2e8475d9ab2fd7c3b4a96e17d5ac86692e99054bf97bdf51f5bd88a310",
+      "bytes": 2316,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/deposit_cap_spread.athinput",
+      "role": "athinput:k5_cic",
+      "sha256": "f597cb955d5dcc6a4585e32f97c2ae62762a679c3dd68b3c7ea620d777e2ef3b",
+      "bytes": 2946,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": [
+    {
+      "name": "k1_flat",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/f8l32_s0.1.athinput",
+      "args": [
+        "time/tlim=1.0",
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/modes_flat_s0.1_n64.txt",
+        "scalar_field/table_file=/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/flat_table.txt",
+        "scalar_field/noise_mode_scale=0.0"
+      ]
+    },
+    {
+      "name": "k2_kicks",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/f8l32_s0.1.athinput",
+      "args": [
+        "time/tlim=1.0",
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/modes_flat_s0.1_n64.txt",
+        "scalar_field/table_file=/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/flat_table.txt"
+      ]
+    },
+    {
+      "name": "k3_wave",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/kg_wave.athinput",
+      "args": [
+        "mesh/nx1=8",
+        "mesh/nx2=8",
+        "mesh/nx3=8",
+        "meshblock/nx1=8",
+        "meshblock/nx2=8",
+        "meshblock/nx3=8",
+        "problem/amp=0.0",
+        "problem/phi0=1.0",
+        "problem/pi0=0.3",
+        "time/tlim=10.0",
+        "scalar_field/dump_dt=-1.0",
+        "scalar_field/potential=table",
+        "scalar_field/table_file=/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/quartic_table.txt",
+        "time/cfl_number=0.25"
+      ]
+    },
+    {
+      "name": "k3_mf",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/mf_wave.athinput",
+      "args": [
+        "mesh/nx1=8",
+        "mesh/nx2=8",
+        "mesh/nx3=8",
+        "meshblock/nx1=8",
+        "meshblock/nx2=8",
+        "meshblock/nx3=8",
+        "time/tlim=2.0",
+        "scalar_field/dump_dt=2.0",
+        "scalar_field/hist_dcycle=1",
+        "problem/amp=0.0",
+        "problem/amp_2=0.0",
+        "problem/phi0=1.0",
+        "problem/phi0_2=0.5",
+        "scalar_field/potential_2=table",
+        "scalar_field/table_file_2=/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/table_m3.txt",
+        "time/cfl_number=0.05"
+      ]
+    },
+    {
+      "name": "k4_jitter",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/f8l32_s0.1.athinput",
+      "args": [
+        "time/tlim=1.0",
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/modes_flat_s0.1_n64.txt",
+        "scalar_field/table_file=/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/jitter_table.txt"
+      ]
+    },
+    {
+      "name": "k5_cic",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_defects/examples/deposit_cap_spread.athinput",
+      "args": [
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf/examples/blob.nrp",
+        "particles/deposit_shape=cic",
+        "time/nlim=2"
+      ]
+    }
+  ],
+  "resources": {
+    "nodes": 1,
+    "gpus": 1,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": "00:45:00",
+    "segments_max": null,
+    "gpu_hours_requested": 0.2,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": {
+    "partition": "preempt",
+    "job_name": "core-20261203-014316-d193272",
+    "job_ids": []
+  },
+  "outputs": {
+    "dir": "scratch/core/core-20261203-014316-d193272",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "submitted",
+  "exit_code": null,
+  "registered": "2026-12-03T01:43:26Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 1.55,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 2023,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
