@@ -1,0 +1,8 @@
+# periodic_threshold, batch 74: P0K, the twin of P0C with the LINEAR cloud (decision 0083 item 6: separates the cloud
+# from the build in P0C's mid-time lead over P0L; one single job at priority 2, about 0.6 card-hours). P0C's deck
+# peak_leak_pcs.athinput with particles/deposit_shape=cic and the deck's deposit_cap_spread = uniform, P0's data,
+# finder off, particle snapshots every 2.5, restart every 15, tlim 92.5 (P0L's first J <= 0 in (80, 90]).
+# Executable: release core-v0.13 card build .work/build_gpu_v13/src/athena (a NEW member; v0.13 holds the spread
+# option; processor smoke test spread_v13_smoke.sh before the entry). Predictions: periodic_threshold JOURNAL
+# 2026-12-03 14:21 PST (PK1).
+P0K /data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 00:50:00 problem/id_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/fields.bin particles/particle_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_shape=cic particles/deposit_cap_spread=uniform time/tlim=92.5 particles/snap_dt=2.5 output7/dt=15.0 fastflow/start_time_0=1000.0

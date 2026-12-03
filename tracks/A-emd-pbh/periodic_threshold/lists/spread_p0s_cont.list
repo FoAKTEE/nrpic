@@ -1,0 +1,9 @@
+# periodic_threshold, batch 74: P0S (shape spread) of q0165 (run A-20261202-220619-cbbdd1b) continued from its restart
+# file at t = 32.27 (written at its wall-clock cut) towards its first J inversion. Decision 0083 item 6 (one single job
+# at priority 2, about 1.1 card-hours in all; not a chain, 0080 item 4). The restart file holds tlim = 97.5, snap_dt =
+# 2.5, shape spread, finder off; output7/dt = 10 on the command line gives a restart file about every 10 minutes.
+# Executable: scratch/core/exe/core_tracks-acf/athena_gpu (sha256 606aa112...), the SAME as the first part (q0165) and
+# as P0C's continuation (q0172): a member is not continued across builds (RISKS 81). If the member is cut by -t before
+# its crossing, the rest is a second single job from its cut restart file on the same executable, entered later.
+# Predictions: periodic_threshold JOURNAL 2026-12-03 14:21 PST (PSc1, PSc2).
+P0S_cont /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261202-220619-cbbdd1b/P0S/rst/peak.00003.rst -t 00:56:00 output7/dt=10.0
