@@ -5157,3 +5157,24 @@ q0171's column in absolute difference.
 Consequence fixed now: every part held -> all five branches (section 5 of RELEASE-v0.13.md); a part of q0156 failing ->
 kick-order2, kick-family and noise-draws held; of q0167 only -> kick-family and noise-draws held; of q0171 only ->
 noise-draws held.
+
+### OS run with the mass record: deck, smoke test, prediction (20:08 PST; entered only once the release executable is fixed)
+
+Deck `analysis/release_v13/os_mass.athinput` = `problems/os/os_amr.athinput` plus `<z4c> adm_mass_*` (spheres r = 25, 50,
+100; the mesh ends at |x_i| = 155 M, so NEXT_SOURCE's r = 200 does not fit), record every 1 M; list `os_mass.list`: the C2
+member n26 (particle and table files of core-20261128-184444-353f6cf), t to 60 M, restart files every 20 M,
+max_nmb_per_rank 1800. Processor smoke test, two cycles, candidate `core_noise-draws/athena_cpu` (run
+core-20261203-035647-007c136): exit 0; record of cycle 0: M_psi = 1 + 8.7e-8, 1 + 9.0e-8, 1 + 9.1e-8 at r = 25, 50, 100;
+M_adm/(1 + 1/2r)^3 - 1 = 8.7e-8 at r = 25 (1.0612080924 against 1.061208) and the same at 50 and 100.
+**Prediction OS-M** (card run, released card executable):
+- (a) at t = 0 the card record equals the processor's of the smoke test to 1e-12 relative in every column.
+- (b) outside the matter the slice changes only after a signal from the collapsing ball arrives (time symmetric data,
+  K = 0 outside, 1+log lapse and Gamma-driver shift start from rest): at r = 100 no record to t = 60 moves from its t = 0
+  value by more than 1e-6 relative (the gauge front, at most sqrt(2) M per M, reaches r = 100 after t = 67); at r = 50
+  the records before t = 30 stay within 1e-6, then the passage of the front moves M_adm and M_psi by 1e-4 to 1e-2 for a
+  few tens of M (width of the passage to be measured; not predicted closer); at r = 25 the passage starts near t = 14.
+- (c) M_adm(r)/(1 + 1/2r)^3 - 1 and M_psi(r) - 1 within 1e-3 at every record outside the passage (NEXT_SOURCE row 8).
+- (d) m_out = 0 on all three spheres at every record (the dust ball of radius 5 M only falls inward).
+- (e) cost: 0.1 to 0.3 card-hours (five members to 25 M took 0.336, run core-20261129-041101-63301bc).
+Refuted: (a) by a difference above 1e-12; (b) by a move above 1e-6 at r = 100 before t = 60; (c) by a record outside the
+passage beyond 1e-3; (d) by m_out other than 0; a stop of the run before t = 60 refutes the plan, not the record.
