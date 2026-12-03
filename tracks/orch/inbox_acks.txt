@@ -263,3 +263,12 @@ tracks/kb/outbox/20261202T201129Z__to-orch__draws-per-pair-read-at-sources.md	20
 tracks/A-emd-pbh/outbox/20261202T201343Z__to-orch__b68-fresh-reader-spherical-lateness.md	2026-12-02T20:25:52Z	batch 68 and the seeds package read; rulings in decision 0079
 tracks/kb/outbox/20261202T201525Z__to-orch__draws-per-pair-size-of-difference.md	2026-12-02T20:25:52Z	batch 68 and the seeds package read; rulings in decision 0079
 tracks/kb/outbox/20261202T202323Z__to-orch__data-package-record-2604-03628.md	2026-12-02T20:25:52Z	batch 68 and the seeds package read; rulings in decision 0079
+tracks/kb/outbox/20261202T203940Z__to-orch__data-package-2604-03628-read.md	2026-12-02T21:55:44Z	batch 69 read; rulings in decision 0080
+tracks/core/outbox/20261202T215152Z__to-orch__union-v13-tested-noise-draws-ready.md	2026-12-02T21:55:44Z	batch 69 read; rulings in decision 0080
+tracks/E-stoch-inf/outbox/20261202T225440Z__to-orch__batch70-seeds-mesh-draws-package.md	2026-12-02T23:04:01Z	batch 70 read; rulings in decision 0081
+tracks/C-sidm/outbox/20261202T232432Z__to-orch__test-d-read-candidate-d-filter-statements.md	2026-12-02T23:35:08Z	batch 71 read; rulings in decision 0082
+tracks/B-emd-gw/outbox/20261202T232823Z__to-orch__b71-step2-read-g3-5-ruling-pm-leg.md	2026-12-02T23:35:08Z	batch 71 read; rulings in decision 0082
+tracks/A-emd-pbh/outbox/20261203T030740Z__to-orch__b72-spread-pair-cut-rulings.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
+tracks/core/outbox/20261203T033423Z__to-orch__v013-held-for-ruling-five-checks.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
+tracks/B-emd-gw/outbox/20261203T034016Z__to-orch__b72-m8-read-pm-leg-running.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
+tracks/core/outbox/20261203T042409Z__to-orch__v013-released-by-0083.md	2026-12-03T04:47:53Z	batch 73 read; release core-v0.13 made; decision 0084

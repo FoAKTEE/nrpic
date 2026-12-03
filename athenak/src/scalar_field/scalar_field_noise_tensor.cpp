@@ -266,6 +266,7 @@ void ScalarField::NoiseTensorSetup(bool res_flag) {
     Kokkos::deep_copy(tpol_re, hr);
     Kokkos::deep_copy(tpol_im, hi);
   }
+  DrawsTensorSecond();   // noise_draws = independent: sum_s eps^s B^s (else nothing)
   Kokkos::realloc(tens_re, nt_ent);
   Kokkos::realloc(tens_im, nt_ent);
   Kokkos::realloc(t1_re, 5, npair, nx3);
@@ -366,6 +367,10 @@ void ScalarField::NoiseTensorModeRHS(const std::vector<Real> &y, std::vector<Rea
 //! one-dimensional sums of NoiseSynthesize (same tables, same order)
 
 void ScalarField::NoiseTensorSynthesize() {
+  if (draws_kind != kDrawsPair) {   // two draws per mode (scalar_field_draws.cpp)
+    DrawsTensorSynthesize();
+    return;
+  }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
   const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
@@ -746,6 +751,8 @@ void ScalarField::NoiseTensorHistory(Real time, int ncycle, bool header) {
       if (hsh(q) == sh[c]) { psum[c] += wh2[e]; ++pcnt[c]; }
     }
   }
+  // noise_draws = independent: the sums of this realisation with its two draws
+  if (draws_kind != kDrawsPair && have_beta) { DrawsTensorRealised(bg, rh, ra); }
   const std::string fname = basename + ".sf.tens.hst";
   std::FILE *fp = std::fopen(fname.c_str(), header ? "w" : "a");
   if (fp == nullptr) { TensorFatal("cannot open " + fname); }

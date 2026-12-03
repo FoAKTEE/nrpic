@@ -1,0 +1,111 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-190547-07a62b0",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "tt2-ensemble: disk reading of the runs of this item (ionice -c3 nice du)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/core/analysis/tt2_ensemble/disk.py",
+    "$NRPIC_RUN_DIR",
+    "core-20261202-181603-e396f23",
+    "core-20261202-182933-cf58ab3",
+    "core-20261202-182936-79358bb",
+    "core-20261202-183430-99120bb",
+    "core-20261202-183635-733d3a0",
+    "core-20261202-183700-9cbd5ff",
+    "core-20261202-184025-dd3007a",
+    "core-20261202-184259-f345b9c",
+    "core-20261202-184455-1c32620",
+    "core-20261202-184458-363ad4e",
+    "core-20261202-184537-fa6c1a3",
+    "core-20261202-184807-c66c360",
+    "core-20261202-185046-32c4a8a",
+    "core-20261202-185254-59198bb",
+    "core-20261202-185330-0c06855",
+    "core-20261202-185410-14d51d3",
+    "core-20261202-185754-5a1cbbb",
+    "core-20261202-185801-635c3d3",
+    "core-20261202-185813-9aa4a27",
+    "core-20261202-190130-3b6cd43",
+    "core-20261202-190315-8a0d5fc",
+    "core-20261202-190456-a3aea35"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "07a62b02d4dfd52477d839eac435c8b72531b803",
+    "branch": "core/tt2-ensemble",
+    "dirty": false,
+    "merge_base_main": "5e5353574a716441fba131b466e10febb974df99",
+    "worktree": "wt/core-s4"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s4/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/tt2_ensemble/disk.py",
+      "role": "argv",
+      "sha256": "f054fb7a54697a920772314403c999f48bc256d733ca0dbf046db8ee5df10ce1",
+      "bytes": 1337,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": 0.082,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261202-190547-07a62b0",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "e341c563c313ba9c5a4325b017896b1137bf03c1986d443b4c1d35b4a3857bd4",
+    "bytes": 4994,
+    "files": 2
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-02T19:05:49Z",
+  "started": "2026-12-02T19:05:49Z",
+  "ended": "2026-12-02T19:05:49Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 0.25,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 1971,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  },
+  "finished": "2026-12-02T19:05:49Z"
+}

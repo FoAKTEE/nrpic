@@ -382,6 +382,7 @@ void ScalarField::NoiseInit(ParameterInput *pin) {
     Kokkos::deep_copy(fld_dof, hd);
   }
   if (nfields > 1) { MultiNoiseTables(); }   // factors of the n + 6 fields
+  DrawsInit(pin);   // second draw per mode (scalar_field_draws.cpp; off when absent)
 
   // lockstep data: time, background, mode functions
   int ny = 4 + ((nopt.model == kNoiseMS) ? 4*nshell : 0) + (nopt.bg_evolved ? 2 : 0);
@@ -542,6 +543,7 @@ void ScalarField::NoiseDrawAlpha(const std::uint64_t epoch) {
   }
   Kokkos::deep_copy(alpha_re, hr);
   Kokkos::deep_copy(alpha_im, hi);
+  DrawsSecond(epoch);   // noise_draws = independent: the second draw of every mode
   alpha_epoch = epoch;
   alpha_valid = true;
 }
@@ -726,6 +728,12 @@ void ScalarField::NoiseSynthesize() {
     MultiSynthesize();
     return;
   }
+  // two draws per mode: the same sums in scalar_field_draws.cpp (this function is left
+  // as it is, so that the default writes the bytes it wrote)
+  if (draws_kind != kDrawsPair && !syn_per_mode) {
+    DrawsSynthesize();
+    return;
+  }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
   const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;
@@ -798,6 +806,9 @@ void ScalarField::NoiseSynthesize() {
 
 void ScalarField::NoiseStage(Driver *pdriver, int stage) {
   if (!noise_ready) return;
+  // lockstep data that are not finite: the guard is told and no stage evaluates the
+  // sources at them (scalar_field_lockstep.cpp)
+  if (!NoiseLockstepCheck(stage)) return;
   Mesh *pm = pmy_pack->pmesh;
   if (nopt.model == kNoisePower) {
     NoiseModeRHS(y0, yrhs);
@@ -853,6 +864,7 @@ void ScalarField::NoiseUpdate(Driver *pdriver, int stage) {
   for (std::size_t n=0; n<ny; ++n) {
     y0[n] = gam0*y0[n] + gam1*y1[n] + beta_dt*yrhs[n];
   }
+  (void) NoiseLockstepCheck(stage);   // the state just formed (scalar_field_lockstep.cpp)
 }
 
 //----------------------------------------------------------------------------------------
@@ -863,6 +875,7 @@ void ScalarField::NoiseUpdate(Driver *pdriver, int stage) {
 TaskStatus ScalarField::Kick(Driver *pdriver, int stage) {
   if (!noise_ready || nopt.model != kNoiseMS) return TaskStatus::complete;
   if (tens_active && topt.kick) { NoiseTensorKick(); }
+  if (kick2_on) { Kick2Apply(); }   // second-order corrections (scalar_field_kick2.cpp)
   if (!nopt.kick_k && !nopt.kick_a) return TaskStatus::complete;
   if (nfields > 1) {   // several fields (scalar_field_multi.cpp)
     MultiKick();
