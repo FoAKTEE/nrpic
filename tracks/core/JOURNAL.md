@@ -5102,3 +5102,58 @@ Failed predictions kept: the five card entries' predictions that their clauses h
 failed in the clauses above; D1's range for the threaded v0.12 sum_m (1e-13 to 4e-12) failed (8.9e-14).
 At most 4 cores used (builds on 4 jobs, tests on 2); pause flag checked before each step, never present. No card
 entry made; no local run of this session is left running.
+
+## Batch 73 (2026-12-02 19:46 PST on, session core-lead-73): second release session of core-v0.13, the yardstick of decision 0083
+
+Start 19:46 PST: `git merge --no-edit main` (decision 0083, batch-73 spec); pause flag absent; load 13. No source is
+written in this session. Item 2 of 0083: core/tracks-acf and core/defects are let in (nothing to run). Item 3: the
+yardstick below. Item 4: release what holds.
+
+### The contraction-off build (19:49 PST)
+
+Clone `scratch/core/tmp/trial_v013` (detached at 9dfa9eadd, `git rev-parse HEAD:athenak/src` = 08f070fa04af, clean).
+The serial candidate `scratch/core/exe/core_noise-draws/athena_cpu` (sha256 ce4ca72f...) is the build
+`wt/core-s3/.work/build_cpu_nd` (same sha256), configured by `scripts/build_cpu.sh` with `-DCMAKE_BUILD_TYPE=RelWithDebInfo
+-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -g -DKokkos_ARCH_ICX=ON`, `CMAKE_CXX_FLAGS` empty (GCC's C++ default is
+`-ffp-contract=fast`). The second build differs by one compiler flag:
+`cd scratch/core/tmp/trial_v013 && JOBS=6 CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off -DCMAKE_VERBOSE_MAKEFILE=ON"
+scripts/build_cpu.sh .work/build_cpu_nofma_v13rc` (the verbose makefile only prints the compile lines into the build log;
+it changes no code). A compile line from its `build.log`:
+`/usr/bin/g++ ... -ffp-contract=off -O2 -g -march=icelake-server -mtune=icelake-server -std=c++17 ... -c
+.../athenak/src/shearing_box/orbital_advection_fc.cpp` [VERIFIED: the flag reached the compiler].
+
+### Predictions before the yardstick runs (19:52 PST); criterion of 0083 item 3, fixed by the orchestrator
+
+The cards' differences D (first session's judge runs core-20261203-025714-ea49928, -030238-2167f1b, -030520-16a6d6c)
+and where they sit, read from the existing records before this run: q0156/q0167 K3(ii) rms(H) has its maximum at
+cycle 0 in every label (C_BP 1.56e-6, C_BM 5.42e-7 relative, of an rms(H) of 8.75e-11, so 1.4e-16 and 4.7e-17
+absolute: the rounding of the slice's constraint); the step realisations are identical there by construction.
+C_64 rms|M| (q0156 K3(i)): the card's relative difference grows from 4e-7 at cycle 0 to 4.7e-4 at t = 0.4, median 1.52e-4;
+rms|M| is 1e-12 to 5e-12, itself near the rounding floor. q0171 column 16 (last record): |card - P| = 8.77e-17 (SRi)
+and 7.62e-17 (USi) on values 1.62e-15.
+
+Y = the same script with the run of the contraction-off build in the card's place; part HELD (restated) if D <= 10 Y;
+q0171's column in absolute difference.
+- **Y1** (K3(ii) rms(H), C_BP and C_BM of q0156 and the six labels of q0167): the maximum of the contraction-off run sits at
+  cycle 0 too, of the same kind (the rounding of a residual of 8.7e-11 made of terms of order one): Y between 1e-7 and
+  1e-5 relative (absolute 1e-17 to 1e-15), D/Y between 0.1 and 10 in all eight parts. Refuted (for that part) if Y < D/10.
+- **Y2** (K3(i) rms|M| median, C_64): Y between 2e-5 and 5e-4 (the contraction changes the rounding at every stage, as the
+  card does; the step realisations' median is 3.9e-5), D/Y < 10. Most at risk of my predictions: the card also has its own
+  sin, cos and exp (CUDA's), which the contraction-off build does not emulate; if the M field's difference on the card is
+  driven by those in the 64^3 slice, Y could fall below 1.5e-5 and the part stays held.
+- **Y3** (K4 at the failing cycles: q0156 cycle 21, D = 1.045e-5; q0167 pi cycle 11, D = 1.45e-6; flow cycles 17 and 25,
+  D = 6.22e-6 and 2.64e-5): Y between 1e-6 and 5e-5 at each, D/Y < 10. Refuted where Y < D/10.
+- **Y4** (q0171 K2, column 16 of SRi and USi): |Y| between 1e-17 and 3e-16 absolute (the contraction-off values differ from
+  the contracting ones by a few per cent of 1.6e-15, like the card), D <= 10 Y. Refuted if Y < 8.8e-18 (SRi) or 7.6e-18 (USi);
+  Y = 0 (bit-identical column) would mean the contraction does not reach this column.
+- Orchestrator's prediction (0083 item 3), judged beside mine: Y of rms(H) at the first records in [1e-7, 1e-5]; Y of the
+  reduction ratio (K4) above 2e-6; refuted wherever Y < D/10.
+- **Y0** (identity of the other side): the processor twins of q0156 and q0167 were made with the branch builds
+  (`wt/core-s7/.work/build_cpu_k2b`, `wt/core-s5/.work/build_cpu_kf`), those of q0171 with `core_noise-draws/athena_cpu`
+  (the candidate). The candidate's contracting build `core_noise-draws/athena_cpu` run on C_BP, C_BM (q0156) and C_pi_P
+  (q0167) writes the dumps and records of BP, BM, B_pi_P byte for byte (the union and noise-draws sessions found each
+  branch's decks unchanged on the union, decision 0080 item 1). Refuted by one differing byte: then the twins are not the
+  candidate's contracting build and the yardstick is measured against them only with that caveat.
+Consequence fixed now: every part held -> all five branches (section 5 of RELEASE-v0.13.md); a part of q0156 failing ->
+kick-order2, kick-family and noise-draws held; of q0167 only -> kick-family and noise-draws held; of q0171 only ->
+noise-draws held.
