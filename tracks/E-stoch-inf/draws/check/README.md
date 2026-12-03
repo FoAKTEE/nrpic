@@ -48,3 +48,9 @@ E-20261203-223350-ed897b0 (lead's eight-seed pairs). Outputs under
 - orch: decision 0080 item 2 carries the same one-point wording (F1).
 - E lead: the open number of `stage/DRAWS.md` row 2 is 2.2 derived standard errors, not 2.45
   (CHECK.md section 5); rows 7 and the reading paragraph want the wording change of CHECK.md section 5.
+
+## Disk
+
+Members E-20261203-222814-03f48b1: 565 MB (dumps of 50 members; the readings above keep what this
+check needs). Unregistered dry runs of the readers in `scratch/E-stoch-inf/tmp/{dry_slice,dry_ev,
+dry_vz,mc_try}` (under 2 MB). Nothing deleted.

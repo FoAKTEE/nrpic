@@ -7,7 +7,8 @@ writing: decision 0080 item 2 (one paragraph that states core's result in two li
 knowledge base's reading of the papers (`origin/kb/main:tracks/kb/lead_b68/DRAWS.md`) and the
 lead's `stage/DRAWS.md` and `draws/JOURNAL.md`. The algebra below is my own; section 9 lists
 where it goes beyond or against those texts. Labels: the algebra is checked by a Monte Carlo in
-`scripts/mc_derivation.py` (section 10); until that run it is [JUDGEMENT].
+`scripts/mc_derivation.py` (section 10); until that run it is [JUDGEMENT]. [VERIFIED] after it:
+run E-20261203-222116-6e4a389, every formula of sections 3-5 and 9 items 5-6 met (JOURNAL entry 1).
 
 ## 1. Set-up and notation
 
