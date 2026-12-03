@@ -2424,3 +2424,27 @@ holds in the strong form at BOTH restart files after the crossing (343.9 and 360
   is accepted, on the deck grid and on 17/16. These are all the restart files RR2 has between its crossing and its end
   (decision 0075 item 8 asked no file before the crossing). Condition (b): MET AS WRITTEN, with the strong form at the
   two slices that exist.
+
+## 2026-12-02 18:59 PST (date printed 18:59:46) (lead of batch 72): q0165 ended; BOTH members cut by their wall limit before the crossing; prediction before the partial reading
+Facts (run A-20261202-220619-cbbdd1b, job 6109, COMPLETED 00:54:06, closed with nrpic-run finish; logs
+`P0S/athena.log`, `P0C/athena.log`): P0S stopped "on wall clock limit" at t = 32.27 (cycle 3564; snapshots to t = 30,
+restart files at 0, 15, 30, 32.27); P0C at t = 53.30 (cycle 5717; snapshots to 52.5, restart files at 0, 15, 30, 45,
+53.30). P0L's first J <= 0 lies in code time (80, 90] (probe tau 71.95-76.00; A-20261201-125233-f505653). So
+NEITHER member reached its crossing and PS1' cannot be judged from this job. Card cost per cycle at the end (500-cycle
+intervals of the logs): P0S 0.51 s, P0C 0.29 s, against P0L's 0.17 s (cic, v0.6): the shape spread costs 1.75 times
+the uniform one on the card (on processors the two cost the same within 2 per cent, S0). [VERIFIED from the logs]
+
+What can be read now without a card: the t = 0 tabs (PS2' as written) and min J over the lattice at equal code time
+(a2_invariant.py, snapshots every 2.5). P0L's min J: 0.397, 0.238, 0.137, 0.0706, 0.0303 at t = 10, 20, 30, 40, 50;
+d ln J/dt = -0.06 at t = 30, so a lead of 1 code unit shows as about 6 per cent lower J there.
+- PJ1: P0C's min J within 2 per cent (relative) of P0L's at t = 10, 20, 30, 40, 50 (same steps and sawtooth; P0L ran
+  on v0.6 with cic; t = 0 tabs differ by at most 0.0029 rho_m). Refuted: beyond 5 per cent at any of them.
+- PJ2 (the resolution reading, PS1' for P0S): P0S's min J below P0C's at every snapshot from t = 10 to 30, the deficit
+  growing with t, between 3 and 30 per cent at t = 30 (a lead of 0.5 to 5 code units, the part of a final lead of 2.5
+  to 17 accumulated by t = 30). Refuted: deficit at t = 30 below 1 per cent or of the other sign (then the third
+  refutation clause of PS1', "P0S within one snapshot of P0C", is the expectation). The sawtooth reading (P0S at or
+  before tau 60, code t about 62, a lead of 20 or more) predicts a deficit above 50 per cent at t = 30.
+- Rule for the ONE continuation of decision 0074 item 9 (0.5 card-hours, one job), written before the reading: if PJ1
+  holds, P0L stands in for P0C's late evolution and the continuation goes to P0S (from rst/peak.00003.rst at
+  t = 32.27; 0.5 card-hours take it to about t = 62 at 0.51 s per cycle: enough to see the sawtooth reading's
+  crossing, not the resolution reading's); if PJ1 fails, it goes to P0C (to its crossing, about 20 minutes).
