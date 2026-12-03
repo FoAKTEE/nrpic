@@ -297,7 +297,7 @@ def do_evolved(a):
                 J.append(box_pi_dphi(d))
                 con = read_con(f"{a.runs}/e{kind}{i}/sr.sf.con.hst")
                 r = np.argmin(np.abs(con[:, 0] - d["time"]))
-                M.append((float(con[r, 0]), float(con[r, 21])))
+                M.append((float(con[r, 0]), float(con[r, 21]), float(con[r, 22]), float(con[r, 23])))
         t = float(d["time"])
         coh = coherence_table(modes, fP, pP, fI, pI)
         # ensemble prediction of J_x: |C_s| from the independent members' powers, phase from the pair members
@@ -341,6 +341,7 @@ def do_evolved(a):
             "Mx_over_8piJ_pair": [float(mm[1] / (8 * np.pi * j)) for mm, j in zip(mP, jP)],
             "Mx_minus_8piJ_over_8pi_sd1_ind": [float((mm[1] - 8 * np.pi * j) / (8 * np.pi * sd1)) for mm, j in zip(mI, jI)],
             "con_time_offset": float(max(abs(mm[0] - t) for mm in mP + mI)),
+            "Mxyz_pair": [list(mm[1:]) for mm in mP], "Mxyz_ind": [list(mm[1:]) for mm in mI],
         }
     nfile, bad = files_identical(f"{a.runs}/ep1", f"{a.runs}/ee1")
     res["equal_control"] = {"files": nfile, "differing": bad}
