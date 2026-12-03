@@ -1,0 +1,88 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "kb-20261203-222737-1a856f2",
+  "track": "kb",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "kb lead b74 run A: ingest of the nine sources of the F1/F2 novelty search (claim remap, equation tags, vectors, vector check) and the table and figure of the 35 INSPIRE queries",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "-c",
+    "set -e; F=2008.07497,1703.00447,1807.09057,2605.00476,1806.10126,2303.17375,2609.19478,2006.14597,0809.4904; ids=$(echo $F | tr , \"\\n\" | sed \"s/^/--id /\"); kb/.venv/bin/python -I tracks/kb/novelty_f1f2/scripts/query_table.py --queries tracks/kb/novelty_f1f2/queries.tsv --store /data/haiyangw/nrpic/kb-data/meta/inspire/query --snapshot /data/haiyangw/nrpic/kb-data/db/kb-20261202-89ac8f9.sqlite --fetched $F --out \"$NRPIC_RUN_DIR\"; kb/.venv/bin/python -I kb/bin/kb ingest arxiv $ids --extras --jobs 3 --remap-claims --out \"$NRPIC_RUN_DIR\"; kb/.venv/bin/python -I kb/bin/kb eq --apply-tags; OMP_NUM_THREADS=4 kb/.venv/bin/python -I kb/bin/kb embed --threads 4; kb/.venv/bin/python -I kb/bin/kb embed --check --work"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "1a856f2c5d08410f456af9067791a85702985673",
+    "branch": "kb/main",
+    "dirty": false,
+    "merge_base_main": "791ba29c29191fa9c9d3c8813b3bd869289ea3fa",
+    "worktree": "wt/kb"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "040b34837b3725dc9a2a7e457d99262093c965ddbe35bf73fc056adca7f8ed99",
+    "machine_file_sha256": "74821f6262cded3406ddb1a5e2307e0e4b2bb54a8845261b06abe69997d67148",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/kb/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/kb/novelty_f1f2/queries.tsv",
+      "role": "input",
+      "sha256": "70871c6eced34fecd7cccf1d7c55b9ab4d1c2b24482aa04794000a70e57bb192",
+      "bytes": 2990,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 4,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/kb/kb-20261203-222737-1a856f2",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-03T22:27:44Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 8,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 342,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
