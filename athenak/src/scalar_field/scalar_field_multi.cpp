@@ -140,16 +140,8 @@ Real SfPotentialD2(const SfPotential &p, const TableType &tab, const Real phi) {
     SfPotentialEval(p, tab, phi + 2.0*h, v, d[3]);
     return (d[0] - 8.0*d[1] + 8.0*d[2] - d[3])/(12.0*h);
   }
-  const Real s = (phi - p.tab_min)/p.tab_dphi;
-  const Real smax = static_cast<Real>(p.ntab - 1);
-  if (s <= 0.0 || s >= smax) { return 0.0; }
-  int n = static_cast<int>(s);
-  if (n > p.ntab - 2) { n = p.ntab - 2; }
-  const Real t = s - static_cast<Real>(n);
-  const Real h = p.tab_dphi;
-  const Real f0 = tab(0,n), f1 = tab(0,n+1), d0 = h*tab(1,n), d1 = h*tab(1,n+1);
-  return ((12.0*t - 6.0)*f0 + (6.0*t - 4.0)*d0 + (-12.0*t + 6.0)*f1
-          + (6.0*t - 2.0)*d1)/(h*h);
+  // table: in differences of the node values (scalar_field.hpp)
+  return SfTableD2(p, tab, phi);
 }
 
 //! the matrix V_IJ at the point phi (host)
@@ -636,6 +628,10 @@ void ScalarField::MultiModeRHS(const std::vector<Real> &y, std::vector<Real> &f)
 //!   c_n = proj(f,n) sum_alpha msh(f,alpha,shell) a_n^alpha
 
 void ScalarField::MultiSynthesize() {
+  if (draws_kind != kDrawsPair) {   // two draws per mode (scalar_field_draws.cpp)
+    DrawsMultiSynthesize();
+    return;
+  }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
   const int nx1 = indcs.nx1, nx2 = indcs.nx2, nx3 = indcs.nx3;

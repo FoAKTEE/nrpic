@@ -321,3 +321,36 @@ no-contraction build `scratch/core/build_b64_nofma` is 1.1 GB and is superseded 
 released (keep it until then: it is the reference build of FD-5). Two directories of other core sessions
 started at 14:37Z (core-20261202-143746-4c5ce3a, 7.8 GB; -143755-7f102e0, 3.3 GB) are not this session's.
 No chain of this session; nothing to thin; nothing deleted.
+
+## Batch 65, session "defects" (slot `wt/core-s8`, branch `core/defects`; reading core-20261202-170817-6e62827)
+
+Largest first (MB, `ionice -c3 nice du -sm`): `core-20261202-164054-2a7f21b` 7864 (byte regression
+of the branch: 75 items and the decks of `problems/scalar`, both executables; superseded as soon as
+the lead's regression of the merged candidate exists: could go then); `core-20261202-163358-96eabec`
+805 (items A and B, dumps of the 32-cell flat decks; the histories are what the journal reads: the
+dumps could go); `exe/core_defects` 378 (keep: published); `core-20261202-164050-624d354` 320 (FD-9
+on the new build and J0); `core-20261202-164505-459c4c1` 20 (processor twin of card entry q0168:
+KEEP until q0168 is judged); eight readings and tests of 1 MB each. In the worktree: `.work/
+build_cpu_defects` 1107 and `.work/build_gpu_defects` 281 (needed until the lead builds the merged
+candidate); the older `.work/build_cpu_fin`, `build_cpu_mf`, `build_gpu_mf` of earlier sessions of
+this slot were not measured. No chain, no restart file to thin. Nothing was deleted.
+
+## Batch 69, session "union v13 and noise draws" (slot `wt/core-s3`; reading core-20261202-214957-efc1765)
+
+Largest first (MB, `ionice -c3 nice du -sm`; 23.7 GB in all, `du_b69.txt` in the run):
+`core-20261202-203127-5ed136f` 7649 (byte regression of the union) and
+`core-20261202-213914-6f3f4cc` 7649 (the same of core/noise-draws): both superseded as soon as
+the release's own regression exists, could go then; `core-20261202-203759-1ed70e6` 1878 (the
+tracks-acf example deck with two executables: could go with them); `core-20261202-205648-1e10d29`
+1158 (eight seeds, SR32 and US32: its members `absent` are the one-draw half of the momentum
+test, KEEP until Track E has its own pairs; its members `independent` are the failed set of
+journal entry 5, about half the size, superseded: could go) and `core-20261202-211139-b5c14a8`
+579 (the two-draw half: KEEP likewise); `exe/core_noise-draws` 384 (KEEP: published);
+`core-20261202-214547-30ca8ce` 332 (processor twins of card entry q0171: KEEP until it is
+judged); `core-20261202-212415-3b6b9fd` 322 and `core-20261202-212411-b517f05` 265 (sixteen
+seeds; kick option and two fields: the readings hold the numbers, the dumps could go); the
+rest below 160 each. In the worktree: `.work/build_cpu_union` 1123 (the union's only build:
+keep until the release session builds its own), `.work/build_cpu_nd` 1143 and
+`.work/build_gpu_nd` 285 (published copies exist: could go). `core-20261202-203011-ff947da`
+(107, in the listing by its name) is another core session's run. No chain, no restart file to
+thin. Nothing was deleted.

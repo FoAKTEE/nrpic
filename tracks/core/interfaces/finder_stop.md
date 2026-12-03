@@ -337,3 +337,18 @@ core-20261201-125949-0be431b; (9,8): 0.095 per cent, (13,12): 0.021 per cent, ag
 Set `ntheta = 17, lmax = 16` in every deck whose horizon mass enters a result, state the grid
 with the mass, and repeat the mass once offline from a restart file on (21,20).
 `interfaces/finder_stop.md` section 8."
+
+## 9. Start-up warning when the finder's angular grid is not the deck's (package tracks-acf, batch 62; decision 0059 item 1; branch `core/tracks-acf`, not in a release)
+
+`FastFlow::FastFlow` (first horizon, rank 0) prints one line to the log, `### WARNING
+fastflow: the angular grid of the horizon finder is not the deck's: ntheta = N (...), lmax =
+L (...) ...`, when `ntheta` or `lmax` of `<fastflow>` was not set in the deck (the finder's
+own values 5 and 4, values a problem generator sets, as `puncture_setup` of `nrpic_cf` does
+[seen in `problems/tests/finder_polish.athinput`: 16 and 8], or such values carried by a
+restart file) AND the grid is below ntheta 17, lmax 16. No default is changed, no output
+but the log changes; the line holds none of the words by which the byte regression picks
+log lines. How "not the deck's" is known: a value the code added carries the comment
+"Default value added at run time" in the parameter dump, also after a restart; the
+constructor reads the dump.
+Tests (puncture deck with a `<fastflow>` block; run core-20261202-113643-d613eaa): deck without the keys: one line; both keys in the deck: none; only `ntheta = 17` in the deck: one; two horizons: one; a restart of the first: one; a restart of the second: none; a restart of the first with 17 and 16 on the command line: none. Byte
+regression run core-20261202-121135-156e029 on the final build, 75 of 75 items identical with release core-v0.12 (before the rewording of the warning: core-20261202-112132-473b42e, the same). Not tested on a card (K4 of the card check).

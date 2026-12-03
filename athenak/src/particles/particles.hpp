@@ -130,6 +130,12 @@ struct NrpicOptions {
                                // each cloud cell is distributed over its leaf cells to
                                // first order (weight and slope of the assignment
                                // function), not as a constant
+  // ---- package tracks-acf ----
+  bool deposit_cap_shape = false;   // <particles> deposit_cap_spread = shape: where the
+                               // leaf cells are finer than the lattice of a cloud, a
+                               // leaf cell gets the integral of the cloud SHAPE over it
+                               // (not the same density in every leaf cell of a lattice
+                               // cell); uniform or absent: the rule of core-v0.12
   // ---- package deposit-restart (particles/nrpic_depstate.cpp) ----
   int badmetric_max = 100;     // <particles> badmetric_max: the guard stops the run when
                                // more particles than this were removed because the

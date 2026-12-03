@@ -227,12 +227,17 @@ add_executable(
         scalar_field/scalar_field_noise.cpp
         scalar_field/scalar_field_noise_mesh.cpp
         scalar_field/scalar_field_noise_tensor.cpp
+        scalar_field/scalar_field_kick2.cpp
+        scalar_field/scalar_field_kick2_family.cpp
         scalar_field/scalar_field_multi.cpp
+        scalar_field/scalar_field_lockstep.cpp
+        scalar_field/scalar_field_draws.cpp
         scalar_field/scalar_field_io.cpp
         scalar_field/scalar_field_slice.cpp
         scalar_field/scalar_field_diag.cpp
         z4c/z4c.cpp
         z4c/z4c_adm.cpp
+        z4c/z4c_adm_mass.cpp
         z4c/z4c_calcrhs.cpp
         z4c/z4c_newdt.cpp
         z4c/z4c_newdt_gauge.cpp

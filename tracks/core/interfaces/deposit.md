@@ -164,3 +164,64 @@ the filter across refinement levels (section 4); cells with a non-positive deter
 3. A conservative filter across levels (filtering each cloud before the leaf mapping,
    DT "Test-particle clusters") is a candidate for core-v0.2; until then tracks that
    need exact integrals on refined meshes use `nfilter = 0` or read columns 9-12.
+
+## 8. Spread of a capped cloud onto finer leaf cells: `deposit_cap_spread` (package tracks-acf, batch 62; branch `core/tracks-acf`, not in a release)
+
+`<particles> deposit_cap_spread = uniform | shape`, read only if present; absent or
+`uniform`: the rule of section 3 (every leaf cell of a lattice cell of the cloud gets the
+same density), byte for byte the release (regression run core-20261202-121135-156e029 on the final build, 75 of 75 items identical with release core-v0.12 (before the rewording of the warning: core-20261202-112132-473b42e, the same)).
+
+With `shape`, a leaf cell finer than the lattice of the cloud gets the integral of the cloud
+SHAPE over it: per direction F(x_hi) - F(x_lo), F the integral of the centred B-spline of
+degree nb - 2 in cells of the cap (cic: a top hat one cell wide; tsc: the tent of half-width
+one cell; pcs: the quadratic spline three cells wide), product over the directions, divided
+by the leaf volume (`nrpic.cpp`: `NrpicShapeCdf`, branch `if (cap_shape)` of
+`NrpicDepositSources`). Properties [VERIFIED by the runs named]:
+- The leaf cells of a lattice cell sum to its weight of today (the differences telescope):
+  sums per root lattice cell equal those of `uniform` to 2.0e-15 (cic), 3.5e-15 (tsc),
+  4.8e-15 (pcs) of the largest cell; conservation identity (columns 9 and 5 of `nrpic.hst`)
+  1.4 to 2.1e-14 (run core-20261202-112116-314c2c7, group S); no negative weight.
+- Nothing is put into cells beside the cloud and nothing depends on the lattice of
+  neighbouring clouds: no rule at faces between levels is needed (the rule of
+  `deposit_fine_shape` of core-v0.9 does not apply); the compensation pass and the binomial
+  passes act on the mesh afterwards as before (section 4).
+- The value of a leaf cell depends on its geometry and the particle only: MeshBlocks of 8
+  against 16 cells give the same deposit to 3.3e-16; threaded build against serial 6.0e-15
+  (same run). A regular lattice deposits a uniform density: (max - min)/mean 0 to 1.7e-15
+  (run core-20261202-111428-44b5130, group U).
+- `deposit_adaptive`: the restart block `NRPDEP01` holds the density the caps are read from
+  and knows nothing of the spread; a continued run: the 20 rows of `nrpic.hst` after the restart are identical as text to the straight run's (pcs, shape; run core-20261202-113643-d613eaa, group R).
+- Cost: only the leaf cells under the shape are visited, ((nb-1) r + 1)^3 against nb^3 r^3
+  for r leaf cells per lattice cell and direction. Measured at r = 16 on one core, per
+  particle and deposit: cic 0.50 ms against 2.64 ms uniform, tsc 2.9 against 8.3, pcs 8.5
+  against 15.1 (same run, group K). On a card: K5 of the card check, not yet run.
+
+**What it is good for, and what not.** The deposit is the leaf-cell average of the particles
+convolved with the SHAPE, one degree below the assignment function, so it is as smooth as
+the shape only if the particles sample the density on the scale of the cloud; with k
+particles per cap cell and direction on a lattice compressed by eps the ripple is about
+eps^n/k for a shape of degree n (model run core-20261202-110235-bc21433). On Track A's
+periodic member at t = 0 (deck `analysis/b52/peak_leak_A.athinput`, P0 data, one particle
+per root cell, cap at the root level, 16 leaf cells per root cell at the centre; run
+core-20261202-112116-314c2c7, group A, figure `fig_acf_trackA.png`):
+
+| cloud | jumps of rho_c at +-0.3125, +-0.625, uniform | with shape | largest leaf-to-leaf jump with shape |
+|---|---|---|---|
+| cic | 2.42, 4.73 per cent | none at the faces, but sheets of +47 per cent at the faces of the cubes | 48 per cent |
+| tsc | 2.59, 4.86 | 2.38, 1.95 (kinks at the particle planes) | 2.4 |
+| pcs | 2.47, 4.80 | 0.15, 0.46 | 1.04 (median 0.25) |
+
+So: use it with `deposit_shape = pcs` (root-face steps down by 10 to 16, a ripple of about
+1 per cent left, which the deck's two binomial passes do not remove: 1.03 per cent). With
+`cic` it is WORSE than the release's rule at one or two particles per cap cell (the code
+printed a note at start-up on `core/tracks-acf`; from branch `core/defects` on it STOPS there with status 1 and a line naming pcs and tsc, decision 0073 item 2(a), run core-20261202-163358-96eabec); with `tsc` the staircase becomes kinks of about the same size.
+The lead's design note (NEXT_SOURCE item 14, "continuous across lattice faces" for A's cic
+deck) does not hold for cic; it holds for pcs.
+
+Stops: with `deposit_fine_shape = true` (two rules for the same cells); on several MPI
+ranks (the part of a cloud on another rank is spread by `nrpic_mpi.cpp`, not extended).
+Not done, not tested: a card run (queued, queue entry q0163); a coupled run to a later time with the
+option (only t = 0 of Track A's member and flat-space runs of 2 to 40 steps); eight
+particles per root cell (A's P2p data); more than 16 leaf cells per lattice cell; the
+Newtonian mode; refinement that changes during the run. Example:
+`problems/tests/deposit_cap_spread.athinput`.
