@@ -1,0 +1,322 @@
+# Journal of the phase-A analysis code (DESIGN.md section 7.2)
+
+Worktree `wt/pbh-analysis`, branch `delta/pbh-analysis` (from `delta/port` 8cb7350e3). Owner id of the
+runs: orch (branch `delta/*`). Every test has its prediction and pass criterion here BEFORE it runs;
+outcomes follow, failures included. Labels as in DESIGN.md.
+
+## 2026-12-04 07:41 CST, entry 0: set-up and sources
+
+- Modules in this directory: `compaction.py`, `ricci_compaction.py`, `peaks.py`, `threshold.py`,
+  `make_shift.py`, `weights.py`, `abundance.py`; the test cases as functions in `cases.py` (the tests
+  assert on them, `scripts/make_figures.py` draws the same numbers); tests in `tests/`.
+  `onepatch_table.py` is another agent's and is not written here.
+- Track E's code, copied through git (`git show <commit>:<path>`), never edited on its branch:
+  source commit cd43d9e9d0267a36d8502e830c61795787618d5b of `origin/track/E-stoch-inf`; files under
+  `track_e/` (`g3/zeta_table.py`, `g3/zeta_verify/scripts/{zv_lib,test_closed,analyse_pairs,compare_lead,
+  large_amp}.py`, `langevin/sdn/*.py`), each with a three-line header naming its source, bytes below the
+  header unchanged. The phase-A tests run on analytic fields and do not call them yet.
+- Environment: `harness/bin/nrpic-env create --no-kokkos` in this worktree (Python 3.10.22, numpy 2.2.6,
+  scipy 1.15.3, pytest 9.0.2). Nothing was computed on the login node; all runs are steps of the
+  processor lane (`srun --jobid=$LANE_cpuint --overlap -c 16 --mem=30g`).
+- Not used: any web source. Thresholds and the peak-density formula are from memory and labelled.
+
+## 2026-12-04 07:41 CST, entry 1: independent check of (2.3), (2.6), (3.3) while implementing (by hand; numerical tests below)
+
+**(2.3) holds.** Conformally flat slice gamma = a^2 e^{2 zeta} delta: R3 = -(2/a^2) e^{-2 zeta}
+(2 zeta'' + 4 zeta'/r + zeta'^2) (the flat case of (2.2), R = -e^{-2Z}[4 lap Z + 2 |grad Z|^2]). With
+R = a r e^{zeta}, dR = a e^{zeta}(1 + r zeta') dr: R3 R^2 dR/dr = -2a e^{zeta} r^2 (1 + r zeta')(2 zeta'' +
+4 zeta'/r + zeta'^2), and d/dr[e^{zeta} r^2 zeta'(2 + r zeta')] expands to the same five terms
+(4 r z' + 5 r^2 z'^2 + r^3 z'^3 + 2 r^2 z'' + 2 r^3 z' z''), so (f/2R) Int R3 R^2 dR = -f r zeta'(2 + r zeta')
+= (2/3)[1 - (1 + r zeta')^2] at f = 2/3. Prefactor: dM = 4 pi rho_b Int delta R^2 dR with delta = f R3/(6 H^2)
+and 4 pi rho_b = (3/2) H^2 gives (f/4) Int R3 R^2 dR; C = 2 dM/R. (2.4) follows with C_l = -(4/3) r zeta'.
+Numerical check that can fail: T-a4 (the geometric integral of the finite-difference Ricci scalar against
+the spectral C).
+
+**(2.6) holds.** Angular mean of e^{ik.x} on a sphere is j0(kr); -(4/3) r d/dr j0(kr) = (4/3) kr j1(kr);
+(3/r^3) Int_0^r (4/3) k r' j1(k r') r'^2 dr' = 4 (kr)^-3 [y^3 j2(y)]_0^{kr} = 4 j2(kr), by d/dy[y^3 j2] = y^3 j1.
+Also G = (4/9) y^2 W_TH(y) with W_TH = 3 j1/y. A form used in the code and the tests: Cbar_l = 4 (volume
+mean of zeta inside r minus its mean on the sphere). Numerical check that can fail: T-a3 (quadrature that
+knows no Bessel function).
+
+**(3.1), (3.2) hold.** With A = (a1 + i a2)/sqrt2, B = (b1 + i b2)/sqrt2 and c_n = Re X A + i Im X B:
+Re c_n = (Re X a1 - Im X b2)/sqrt2, so Y(0) = L^(-3/2) Sum sqrt2 K [Re X a1 - Im X b2], variance
+L^-3 Sum 2 K^2 |X|^2, and z -> z + s u_0 is A += s a_q, B += -i s b_q with Sum_H 2(a_q^2 + b_q^2) = 1.
+
+**(3.3) holds, with two qualifications the design does not state.** The conditional replacement along
+u_x has density q_x(z) = p(z) g(nu_x(z))/phi(nu_x(z)); the mixture over the N_x cell translates gives
+p/q_mix = (3.3), and E_{q_0}[wF] = E_{q_mix}[wF] for translation-invariant F. But
+E_{q_mix}[wF] = E_p[F 1{q_mix > 0}], so:
+1. **E_q[w] = P_p(some x has nu_x in the support of g), not 1**, unless g > 0 everywhere. With strata
+   alone ("g = Sum_s (n_s/n) U[nu_s, nu_s + 1]", section 3.3) the I0 test "sum of weights E_q[w] = 1"
+   cannot hold; it holds exactly when a share of the members is unconditioned
+   (g = Sum_s (n_s/n) U_s + (n_b/n) phi), and then the estimator is unbiased for every F (no truncation
+   argument needed) with w <= n/n_b. `weights.TargetDensity` has that option (n_bulk).
+2. The x of the mixture are the translates of the conditioning centre x_c by whole cells. With S6's
+   default centre (the lower corner) these are cell CORNERS, not cell centres: the nu field for the
+   weight must be synthesised at x_c + j h. `weights.nu_field` does that (index 0 is x_c).
+3. The plain weight phi(nu_0)/g(nu_0) is unbiased only if g > 0 everywhere; with strata alone it is biased
+   low (no member has its peak away from the centre) and its sample n_eff does not show it.
+
+**(2.8), a convention to settle (K7).** (2.8) divides the PBH mass by the radiation energy of the box at
+the REFERENCE time a_*; PBHs redshift as matter, so this is the fraction "scaled to a_*" as the text says.
+The usual beta at formation of a peak re-entering at a_m is larger by a_m/a_* = k_* r_m e^{zeta_bar}
+= sqrt(M_H(r_m)/M_H*). The conversion f_PBH = 3.8e8 beta (M/M_sun)^(-1/2) of section 2.6 is for beta at
+formation; applied to (2.8) as written it is off by that factor per bin. `abundance.peak_contribution`
+offers both; the default is (2.8) as written.
+
+**delta_c(q), a stable form (still [TO VERIFY K5]).** From gamma(a, x) = x^a e^{-x} Sum_n x^n/(a..(a+n)) with
+a = 5/2q, x = 1/q the powers of q cancel: delta_c(q) = (4/15) / Sum_{n>=0} Prod_{m=0..n} (5/2 + m q)^-1.
+q -> 0: geometric series 2/3, delta_c = 2/5; q -> infinity: 2/5, delta_c = 2/3. So the limits of the formula
+as printed are right; whether the formula is the published one is K5.
+
+## 2026-12-04 07:41 CST, entry 2: predictions and pass criteria, written before any test has run
+
+Copied from DESIGN.md 7.2 / 3.5 / 6.2 with their tolerances; what I add or sharpen is marked [mine].
+Meshes 64^3 and 128^3; box side 1 (T-a1, 2, 4, 5) or 2 pi (T-a3, T-a6, I0).
+
+- **T-a1** (design: zeta = mu exp(-r^2/2s^2) on 64^3, 128^3 periodic, s << L: C(r) against (2.3) analytic to
+  1e-6 off-lattice-centre). Cases: (N, s) = (64, 4 cells), (64, 2 cells), (128, 8 cells), mu = 0.5, centre at
+  N/2 + (0.37, -0.21, 0.13) cells, 61 radii in [0.25 s, 4 s]. Pass: max |C - C_exact| < 1e-6; [mine] the same
+  bound for C_l, Cbar_l, zeta_bar differences, the non-linear volume average Cbar against direct quadrature,
+  and the FFT maps at a lattice centre. Prediction: about 1e-13 for s >= 4 cells (the route is exact for a
+  band-limited field); about 1e-8 at s = 2 cells (power beyond Nyquist of relative size e^-19.7 = 3e-9).
+  Refuted by any error above 1e-6.
+- **T-a2** (design: mu scanned through type II: C_l > 4/3 detected, C decreasing). Exact: max C_l = (8/3) mu/e
+  at r = sqrt2 s, type II iff mu > e/2 = 1.3591. Pass [mine]: the flag (max C_l > 4/3) and the geometric
+  flag (1 + r zeta' < 0 somewhere) equal the exact one for all 33 amplitudes in [0.2, 3] (two of them at
+  1.3591 and 1.3592); C_l at r_shell within 1e-9 of exact; r_shell/s = sqrt2 within 1e-8; C(r_shell)
+  increasing below e/2, decreasing above, never above 2/3; C_l increasing throughout.
+- **T-a3** (design: single plane wave: kernels j0, G, Gbar to 1e-12). zeta = 0.7 cos(k.x + 0.4), n = (3,-2,5),
+  32^3 and 64^3. Pass: maps at all centres and the profile at an off-lattice centre within 1e-12 of
+  A cos(k.x_c + p) K(kr) with K from closed forms in sin and cos; [mine] the meaning of the kernels by
+  quadrature without Bessel functions: angular mean within 1e-12 of j0, (3/r^3) Int C_l r^2 dr within 1e-12
+  of Gbar, -(4/3) r d/dr of the angular mean within 1e-8 of G (finite difference); dC_l/dr, d2C_l/dr2 within
+  1e-11, 1e-10 of closed forms.
+- **Design arithmetic** [mine]: max of y j1 = 1.0631 at 2.744; (4/3 x that)^2 = 2.009; max of j2 at 3.342;
+  183 patches at n_p = 4. Pass: to the digits quoted.
+- **T-a4** (design: ricci_compaction equals compaction.py on T-a1 data to the stencil's order, 4th: ratio
+  16 between meshes). Data: mu = 0.5, s = N/16 cells (same physical field on 64^3 and 128^3), the same
+  physical off-lattice centre, radii r >= s up to 4 s. Pass: max |C_R - C_spectral| at 64^3 over that at
+  128^3 between 12 and 20; [mine] the same for C_W (13.4), for the Ricci scalar itself against the exact
+  one (general-metric route and the closed form (2.2)); errors at 128^3 below 1e-3; the two discretisations
+  of (2.2) differ from each other at 4th order (ratio above 12). Prediction: ratios 15 to 16.5; error of C_R
+  about 1e-3 at 64^3 and 6e-5 at 128^3 [ESTIMATE (h/s)^4 times a number below one]. Risk named now: the
+  quintic spline onto the spheres or the radial Chebyshev quadrature could set a floor and spoil the ratio.
+  Tensor diagnostic (13.4, no criterion): C_R - C and C_W - C with a TT wave of amplitude 0, 0.01, 0.02,
+  0.04; expectation: both differences vanish at zero amplitude to the error above and grow with it.
+- **T-a5** (design: two planted Gaussian peaks at known positions and scales recovered to 0.1 cell, 1 per
+  cent in r_m). Peaks (mu, s, x) = (0.6, 2.5, (16.3, 20.7, 18.1)) and (0.45, 4.0, (44.6, 40.2, 47.9)) in cells
+  of 64^3, doubled on 128^3; ladder 3 cells to L/4, ratio 1.1; candidates above 1e-3. The exact r_m is the
+  maximum of the analytic Cbar_l of a Gaussian, r_m/s computed by root finding. Pass: exactly two accepted
+  peaks; each within 0.1 cell and 1 per cent in r_m with the quadratic fit alone; [mine] after the polish on
+  the exact Fourier sum 0.01 cell and 0.1 per cent, Cbar_l at the maximum within 1e-6 relative; r_shell =
+  sqrt2 s within 1e-4; q within 1e-3 of the analytic q of the Gaussian; type I; q -> 1 at mu = 1e-4 within
+  1e-3. Prediction: fit errors of order 0.01 cell and 0.1 to 0.5 per cent. Risk: spurious weak maxima of
+  Cbar_l(x, r) off the peaks (the count of two then fails).
+- **T-a6** (design: Gaussian random field: number density of maxima of Cbar_l above nu against the Bardeen
+  et al. peak density within 3 s.e.). Field: Cbar_l(x; r_0) of a zeta with the idealised Case I shape
+  (k^4 below n_p = 4, k^-1 above), r_0 = 3.342/k_p, band |n| <= 16, 48 realisations; maxima = strict maxima
+  over 26 neighbours; heights in units of the exact sigma_0; moments from the discrete mode sum. The formula
+  is from memory [BACKGROUND]; its integral over all heights must equal the closed-form total
+  0.016 R_*^-3 (pass: 1e-6 relative, for gamma = 0.3, 0.6, 0.85). Pass [mine, sharpened]: on 128^3 (8 cells
+  per shortest wavelength) the counts above nu = 1, 2, 3 within 3 s.e. (scatter over realisations) of
+  the theory. Recorded without criterion: all maxima and nu = 0, and the same modes on 64^3 (4 cells per
+  shortest wavelength), where I expect a deficit of a few per cent from the lattice (sanity bound 0.8 to 1.1).
+  Refuted by a pull beyond 3 on the fine mesh.
+- **T-a7** (design: delta_c(q) limits 0.4 and 2/3; published profiles later, K5). Pass: delta_c(1e-7) = 0.4
+  and delta_c(1e9) = 2/3 within 1e-6; monotonic between; the series form equals the printed gamma-function
+  form within 1e-10 for q in [0.05, 50]; C_l,c = 0.490, 0.667, 0.872, 0.912 for delta_c = 0.4, 0.5, 0.587, 0.6.
+- **T-a8** (design: synthetic p_coll sigmoid: recovers Q(nu_c/sqrt(1 + w_c^2)) within errors; zero-event
+  bound). nu_c = 8, w_c = 0.1, 0.2, 0.3; p_coll = Phi((nu - nu_c)/w_c) (the form for which the formula is
+  exact); six strata [5, 11) x 32 members, weight phi/g. Pass: |estimate - exact| < 3 s.e. on one fixed
+  seed per w_c; [mine] mean over 200 replicas within 3 standard errors of the mean of the exact value
+  (unbiasedness, the sharper test); the strata's range holds the integrand (exact truncated/exact < 1e-6
+  off); lowest stratum at w_c = 0.1 has no event and returns 3/32; (1 - 3/n)^n < 0.05. Recorded: coverage of
+  3 s.e. over the replicas, scatter of log10, probit fit of (nu_c, w_c). Prediction: the per-seed s.e. is
+  itself noisy because w falls by e^-8 across a stratum, so coverage of 3 s.e. may sit below 99.7 per cent
+  (I expect 93 to 99); design's "error of log10 beta 0.1 to 0.15" is for 10 x 32 and w_c <= 0.2.
+- **I0 / P-0** (design 3.5: Gaussian random fields with the model's spectrum on 64^3 and 128^3; collapse =
+  Cbar_l > c; estimator (2.8)+(3.3) against E[number of cells with Cbar_l > c] = N_x Q(nu) at nu = 4 (also
+  brute force), 6, 8; sum of weights E_q[w] = 1; pass: within 3 standard errors on all, n_eff/n > 0.2; the
+  plain weight phi/g(nu_0) shown to fail by its variance. P-0: N_x Q(nu) at nu = 4, 6, 8 within 3 s.e. with
+  320 fields; the plain weight's n_eff/n below 0.01; refuted by a bias beyond 3 s.e.)
+  Set-up [mine; the real M1 spectrum does not exist yet (design step 3)]: idealised Case I shape, n_p = 4,
+  n_max = N/4, complex shell factors with a shell-dependent phase so that both draws matter, r_0 = 3.342/k_p,
+  shift table from `make_shift.py`, draws from numpy (the twin is checked separately for its mode set and
+  unit variance), 320 members per ensemble, stratified standard errors. Ensembles:
+  W: seven strata [3, 10) x 40 + 40 unconditioned; F4, F6, F8: one stratum [nu, nu+1) x 280 + 40
+  unconditioned; S: five strata [5, 10) x 64, none unconditioned; B: 320 unconditioned (brute force).
+  Criteria:
+  1. W and F: estimate of N_x Q(nu) within 3 s.e. at nu = 4, 6, 8, both meshes. (Design, P-0.)
+  2. W and F: mean weight within 3 s.e. of 1. (Design; holds only because of the unconditioned share, entry 1.)
+  3. B: nu = 4 within 3 s.e.
+  4. n_eff/n > 0.2: **predicted to FAIL as written for W** and to hold for F. Arithmetic done before the run:
+     near threshold the count grows as (nu_t - nu)^1.5 and the weight falls as e^{-nu (nu_t - nu)}, so within
+     the one stratum that carries the estimate n_eff/n_s is about (Gamma(5/2)/nu^2.5)^2/(Gamma(4)/(2nu)^4)
+     = 0.59; over seven strata plus the unconditioned members that is 0.59 x 40/320 = 0.07. For F:
+     0.59 x 280/320 = 0.5, minus scatter; I expect 0.2 to 0.5. The clause should read "n_eff over the members of
+     the strata that carry the estimate".
+  5. Plain weight: **P-0's clause "n_eff/n below 0.01" predicted to FAIL as written** at nu = 6, 8. With 40
+     unconditioned members none holds a cell above 6 (expected number of such boxes about 1e-4), so the sample
+     consists of the conditioned members alone, whose plain weights are as well behaved as the mixture's; the
+     estimate is then E_p[F; peak through the centre], low by about the ratio of the correlation volume to
+     the box (I expect a factor 30 to 1000), with an ordinary n_eff. The failure is a silent bias, which is
+     worse than a large variance. Test: at nu = 6, 8 the plain estimate is off by more than 3 of its own s.e.,
+     or below 0.1 of the truth, or has n_eff/n < 0.01.
+  6. S: estimates at nu = 6, 8 within 3 s.e. (support [5, 10) holds every contributing box); mean weight
+     far below 1 (< 0.5), equal to P(max nu_x >= 5), which for rare maxima is the expected number of maxima above
+     5 in the box: ratio to the Bardeen et al. number for the nu field between 0.6 and 1.05 (the lattice at 4
+     cells per shortest wavelength clips peak tops, so below 1; no sharper prediction).
+  7. Shift algebra (I1 in miniature, 32^3 and 64^3): (3.2) applied to the draws equals nu + s kappa to 1e-12; the
+     host sum equals the FFT at the centre to 1e-12; the constrained member has nu = nu_t to 1e-12; mode set
+     equals `python/nrpic/scalar_field.py mode_set`; twin draws have unit variance within 5 per cent.
+  The pytest suite marks 4 (W) and 5 (as written) as expected failures; whatever happens is recorded here.
+
+## 2026-12-04 07:44 CST, entry 3: first (unregistered) pass of T-a1 to T-a3, T-a7, T-a8; T-a8 FAILS at w_c = 0.3; a variant, predicted before it runs
+
+Iteration run on the lane (step of job 24974003, cache `scratch/orch/tmp/pbh-analysis/it1`; not registered,
+numbers are re-made by the registered suite). T-a1, T-a2, T-a3, design arithmetic, T-a7: all pass.
+**T-a8 as written fails**: at w_c = 0.3 the fixed-seed estimate is 1.89e-15 +- 0.97e-15 against the exact
+9.11e-15, a pull of -7.5 (w_c = 0.1: -1.3; 0.2: -2.6). Over 200 replicas the estimator IS unbiased (mean/exact
+1.000 +- 0.030, 0.94 +- 0.07, 0.97 +- 0.11 for w_c = 0.1, 0.2, 0.3), so the bookkeeping of `abundance.py` holds;
+what fails is the ERROR BAR: the 3 s.e. interval covers the truth in 91.5, 79.5 and 53.5 per cent of the
+replicas, the scatter of log10 beta is 0.19, 0.33, 0.48 dex, the median estimate is 0.92, 0.69, 0.41 of the
+truth, and n_eff is 4 to 5 members of 192. My prediction of 93 to 99 per cent coverage is refuted, and so is
+the design's estimate "0.1 to 0.15 in log10 beta with 10 x 32 and w_c <= 0.2" (3.3) for this allocation.
+Reading (not yet tested by a run in which it could fail): two effects. (a) Within a unit stratum the weight
+phi/g falls by e^-nu = e^-8, so a stratum is worth about 1/nu of its members. (b) The integrand phi p_coll
+peaks at nu* where p_coll is small (0.21, 0.062, 0.014: table of 3.3), so the estimate hangs on rare
+collapses of heavy members; the sample s.e. is blind to events it did not see. The test stays as written
+(it fails for w_c = 0.3) and is split per w_c so that the three outcomes show separately.
+
+Variant, as a measurement with its prediction now (`cases.ta8v`): strata of width 0.25 on [6.5, 9.5) (12
+strata), 16 members each (192, the same budget) and 64 each (768); 200 replicas. Prediction: (a) is cured, so
+at w_c = 0.1 coverage of 3 s.e. rises above 0.95 with 192 members; (b) is not: at w_c = 0.3 coverage stays below
+0.9 with 192 members (12 x 16 x 0.014 is a few events near nu*) and improves with 768; log10 scatter at
+w_c = 0.2 with 768 members below 0.15. Refuted if narrowing the strata does not improve coverage at
+w_c = 0.1, or if w_c = 0.3 is already fine with 192.
+
+## 2026-12-04 07:51 CST, entry 4: first (unregistered) pass of T-a4 to T-a6, the T-a8 variant and I0; three clauses fail; an explanation with its own test
+
+Iteration steps of lane job 24974003 (cache `scratch/orch/tmp/pbh-analysis/it1`; the registered suite re-makes
+every number). Outcomes against entry 2:
+
+- T-a4 passes: error ratios 64^3/128^3 of 15.7 (C_R), 16.2 (C_W), 13.9 (Ricci scalar, general route), 15.4
+  (closed form (2.2)); errors at 128^3: 6.0e-5 (C_R), 2.1e-5 (C_W). The spline and the radial quadrature set no
+  floor. Tensor diagnostic: C_R - C at r = sqrt2 s does not move with the TT amplitude at the 1e-4 level;
+  C_W - C grows as the SQUARE of the amplitude (2.4e-5, 9.8e-5, 3.9e-4 at 0.01, 0.02, 0.04, after the zero-amplitude
+  value is subtracted): no linear response to a TT wave, as symmetry suggests. Not a criterion.
+- T-a5 passes: two peaks, none spurious; fit alone 0.002 to 0.004 cell and 0.02 to 0.3 per cent in r_m;
+  polished 1e-6 cell, 1e-8 in r_m; q = 2.2975, 1.7916 (exact the same to 5 digits); q -> 1.0001 at mu = 1e-4.
+- T-a6 passes on 128^3: pulls -1.2, -0.6, -2.3 at nu = 1, 2, 3 (counts 165.1, 72.5, 10.8 per box against 167.0,
+  73.0, 11.9). The differential formula integrates to the closed-form total to 1e-6. **On 64^3 (4 cells per
+  shortest wavelength, the ratio of the production decks, n_max = N/4) the lattice loses 8 to 16 per cent of
+  the maxima** (pulls -12, -6.6, -4.1; all maxima: -12 per cent): more than the "few per cent" I expected.
+  The sanity bound held. Consequence for production: a threshold must never be applied to lattice values of
+  Cbar_l; the sub-cell polish recovers the height (T-a5), but a candidate must first exist as a lattice maximum.
+- T-a8 variant (prediction of entry 3): see the registered numbers below (entry 5).
+- I0, criterion 1 (unbiased): holds on both meshes. 128^3, W: pulls -0.88, -0.15, +0.96 at nu = 4, 6, 8 (estimate
+  1.54e-9 +- 0.24e-9 against 1.305e-9 at nu = 8); F4, F6, F8: -0.83, -1.40, -0.08. 64^3: F4 -2.56, others below 1.
+  Criterion 3 (brute force, nu = 4): +0.22 and +0.77.
+- Criterion 4: as predicted. W: n_eff/n = 0.22, 0.095, 0.080 at 128^3 (I wrote 0.07); F: 0.67, 0.39, 0.31.
+- Criterion 5: as predicted in kind, stronger in size: the plain weight's n_eff/n is 0.013 to 0.045 at nu = 6, 8
+  (not below 0.01), and its estimate is 1.6e-4 and 5.0e-5 of the truth (I wrote a factor 30 to 1000; it is
+  6e3 to 2e4), with a small error bar: a silent bias.
+- **Criterion 2 FAILS as written for F6** (both meshes): mean weight 1.0000549 +- 0.0000099 (64^3) and
+  1.0000421 +- 0.0000078 (128^3), 5 nominal standard errors from 1. W holds (1.037 +- 0.046).
+- **Criterion 6 FAILS as written at 128^3**: mean weight of S 0.0068 +- 0.0020 against 0.0132 expected maxima
+  above 5 (ratio 0.52, below my bound 0.6); 64^3: 0.0108 +- 0.0061 against 0.0113. Estimates at nu = 6, 8 hold.
+- **Criterion 7 FAILS as written at 32^3**: the twin's cross-correlation |<A B*>| is 0.065 with 1054 modes
+  (standard error 0.031); my 5 per cent bound ignored the sample size. Restated as 4/sqrt(M) (a mistake of the
+  criterion, not of the twin; at 64^3: 0.014 with 8538 modes). The algebra clauses hold at 2e-15.
+
+Reading of the two failures of the weight sum, and a test in which it can fail. In F6 every unconditioned
+member has weight exactly n/n_b = 8 unless its box holds a cell in [6, 7); none of the 40 does, so their
+share is exactly 1 with zero sample variance, and the conditioned members add their own share on top. E[w] = 1
+is restored by unconditioned boxes that reach the stratum, with probability of order 1e-4 each: the sample
+error bar cannot see them. So the conditioned members' share of the weight sum should equal
+P_p(the box reaches the stratum), which for a rare level is the expected number of LATTICE maxima above its
+lower edge. T-a6 says the lattice clips peak tops; estimate (`peaks.lattice_clip_dnu`): the largest lattice
+value sits below the top by dnu = gamma^2 nu/(8 R_*^2) (R_* in cells) on average, so the level is effectively
+nu + dnu. Predictions (`test_i0_weight_sum_is_reach_probability`), fixed now:
+(a) F6 and F8: the conditioned share (5.5e-5 and 4.2e-5 measured for F6) equals the Bardeen et al. number of
+maxima above nu + dnu in the box within 3 s.e. plus 25 per cent (the clipping estimate is crude);
+(b) a new ensemble `i0_reach`: eight strata of width 0.25 on [5, 7), 40 members each, no unconditioned
+member (narrow strata so that the error bar is honest): mean weight equals the same number for nu = 5 within
+3 s.e. plus 25 per cent, on both meshes; its estimate at nu = 6 within 3 s.e.
+If these hold, "E_q[w] = 1" is replaced by "the weight sum equals the reach probability", which is a sharper
+test of the weights than the design's and uses the peaks module as the independent side. The as-written
+tests stay in the suite and fail there.
+
+## 2026-12-04 08:02 CST, entry 5: the registered suite, run orch-20261204-135344-db43c2e; figures looked at
+
+Run `orch-20261204-135344-db43c2e` (scouting, G0, 16 cores, code at db43c2e4d, 364 s; command
+`bash tracks/orch/delta/pbh/analysis/scripts/run_suite.sh '$NRPIC_RUN_DIR'`; output
+`scratch/orch/orch-20261204-135344-db43c2e/`: `pytest.log`, `junit.xml`, `numbers.txt`, `cases/`, `fig/`;
+copies of the six PNG, of `numbers.txt` and of `pytest.log` in `fig/` here). pytest: **38 passed, 4 failed,
+4 expected failures**. Every number of entries 3 and 4 was reproduced to the digit (fixed seeds).
+
+| Test | Outcome | Numbers |
+|---|---|---|
+| T-a1 | holds | max error of C: 1.9e-16 (64^3, s = 4), 6.6e-10 (64^3, s = 2), 2.2e-16 (128^3, s = 8); non-linear Cbar 0.304050 against quadrature to 1e-16 (2e-11 at s = 2); maps 1e-15 |
+| T-a2 | holds | flags right at all 33 amplitudes incl. 1.3591 / 1.3592; C_l to 1e-9; C rises to 2/3 then falls |
+| T-a3 | holds | maps 1e-14, profile 3e-15; quadrature: j0 4e-15, Gbar 5e-15, G 5e-11 |
+| design arithmetic | holds | 2.74371, 1.0631, 2.0092, 3.34209, 183.5 |
+| T-a4 | holds | ratios 15.7 (C_R), 16.2 (C_W), 13.9 and 15.4 (Ricci, two routes); 6.0e-5 and 2.1e-5 at 128^3 |
+| T-a5 | holds | 2 peaks; fit: <= 0.004 cell, <= 0.31 per cent; polish: 1e-6 cell, 1e-8; q exact to 5 digits |
+| T-a6 | holds on 128^3 | pulls -1.24, -0.60, -2.31 (nu = 1, 2, 3); 64^3: deficit 10, 8, 16 per cent (recorded) |
+| T-a7 | holds | 0.4 and 2/3 to 1e-6; series = gamma form to 1e-10; delta_c(1) = 0.4892 [TO VERIFY K5] |
+| T-a8, one seed | **fails at w_c = 0.3** (pull -7.5); holds at 0.1 (-1.3), 0.2 (-2.6) | entry 3 |
+| T-a8, unbiased over 200 replicas | holds | mean/exact within 3 s.e.m. at all three w_c |
+| T-a8 zero-event bound | holds | 3/32 returned for the empty strata |
+| I0 unbiased (crit. 1), brute force (3) | holds | entry 4 |
+| I0 weight sum = 1 (crit. 2) | **fails as written for F6** on both meshes | 1.0000549 +- 0.0000099; 1.0000421 +- 0.0000078 |
+| I0 n_eff (crit. 4) | W fails as predicted (0.08 to 0.22), F holds (0.29 to 0.67) | expected failure |
+| I0 plain weight (crit. 5) | fails by bias as predicted (5e-5 to 1.6e-4 of the truth at nu = 6, 8; n_eff/n 0.013 to 0.045, not < 0.01) | expected failure of P-0's clause |
+| I0 strata alone (crit. 6) | estimates hold; **ratio bound fails at 128^3** (0.52 +- 0.15) | entry 4 |
+| I0 shift algebra (crit. 7) | holds at 2e-15; twin statistics hold with the restated 4/sqrt(M) bound | entry 4 |
+| weight sum = reach probability (entry 4) | **holds** | below |
+
+Outcome of the two predictions made after the first pass:
+- Entry 4 (reach probability): holds. `i0_reach`: mean weight 0.0090 +- 0.0025 (64^3) and 0.0121 +- 0.0044
+  (128^3) against 0.0092 and 0.0125 expected lattice maxima above 5 (0.0113 and 0.0132 without the clipping);
+  its estimate at nu = 6: pulls -1.5 and -0.7. Conditioned share of F6: 5.5e-5 +- 1.0e-5 and 4.2e-5 +- 0.8e-5
+  against 5.0e-5 and 7.1e-5; of F8: 5.8e-11 +- 0.9e-11 and 6.7e-11 +- 1.5e-11 against 5.8e-11 and 9.9e-11. All
+  inside "3 s.e. plus 25 per cent"; the 128^3 values sit low by 30 to 40 per cent, at the edge. So the weight sum
+  measures P_p(box reaches the support), and criterion 6's failure at 128^3 was its own heavy-weighted error
+  bar (unit strata), not the weights.
+- Entry 3 (T-a8 variant): partly refuted. Strata of width 0.25 with the same 192 members raise the coverage
+  of 3 s.e. only from 0.915, 0.795, 0.535 to 0.93, 0.83, 0.625 (I predicted above 0.95 at w_c = 0.1): the
+  fall of the weight inside a stratum is the minor effect. With 768 members: 0.97, 0.925, 0.78 and a scatter of
+  0.066, 0.12, 0.25 dex (0.14, 0.22, 0.37 with 192). The rare heavy collapses near nu* dominate, as the table of
+  section 3.3 says they would (5, 16, 70 members per event).
+
+Figures (Read as PNG, run directory `fig/`):
+- `fig_compaction.png`: lattice points of C, C_l, Cbar_l lie on the exact curves; the error panel shows the
+  round-off floor at s = 4 cells and a flat 1e-9 at s = 2 cells, three decades under the criterion; the scan
+  shows C_l straight through 4/3 at mu = e/2 while C turns over at 2/3 and goes negative near mu = 3; the three
+  kernels lie on their closed forms over two periods. (The legend of the first panel overlaps the curves.)
+- `fig_ricci_compaction.png`: C_R and C_W on the exact curve; the 128^3 errors times 16 fall on the 64^3
+  errors over the whole radial range, for both forms (fourth order everywhere, not only in the maximum);
+  C_W is the more accurate at large r. Tensor panel: C_R flat, C_W rising with slope 2 in the log.
+- `fig_peaks.png`: 128^3 counts on the Bardeen et al. curve; 64^3 counts 8 to 16 per cent under it at every nu.
+- `fig_threshold.png`: a monotonic sigmoid in log q between 2/5 and 2/3, half way near q = 2.
+- `fig_weights.png`: mixture estimates scatter about 1 inside their bars at nu = 4, 6, 8; plain weight at 1e-3
+  to 5e-5; the mixture weights of the conditioned members run one to two decades under the bound
+  N_x phi/g and fall by 20 decades from nu_t = 3 to 10. (The third panel's title is cut at the edge.)
+- `fig_abundance.png`: the sampled p_coll points follow the three sigmoids; the replica histograms are skewed
+  to low estimates, most at w_c = 0.3 (mode near -0.5 dex, tail to +0.8); the coverage panel shows all three
+  allocations below the nominal 0.997.
+
+What this changes for the design (for the orchestrator; nothing in DESIGN.md was edited):
+1. I0's "sum of weights = 1" should read "the weight sum equals P_p(the box reaches the support of g)", or g
+   should carry an unconditioned share; the n_eff clause should count the members of the carrying strata;
+   P-0's clause on the plain weight should read "biased low by orders of magnitude", since its n_eff looks fine.
+2. The member counts of P1 and X1 (12 strata x 16 or 32, unit width) do not give an honest error bar if
+   w_c is 0.2 or more: the standard error and the bootstrap both miss the unseen heavy events. Remedies to
+   test before P1 (none tested here): allocate members in proportion to phi(nu) p_coll(nu) once the pilot has
+   a first p_coll; quote the model-assisted number Int phi p_coll(fit) beside the direct sum; set the lower
+   strata by the rule-of-three bound times their weight (`abundance.beta_upper_zero`).
+3. Peak finding at the production ratio n_max = N/4 loses about 10 per cent of the lattice maxima of Cbar_l and
+   clips heights by dnu about gamma^2 nu/(8 R_*^2): never threshold lattice values; use the polished maximum.
+4. (2.8) against the f_PBH conversion (entry 1); the lattice of the translation mixture (entry 1).
