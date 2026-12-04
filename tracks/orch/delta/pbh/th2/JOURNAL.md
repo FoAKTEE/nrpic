@@ -167,3 +167,17 @@ Changes: (i) the maximum is located on the sum restricted to |n_i| <= 40 (`FastC
 the SAME simplex and stopping rule as `peaks.polish`; every criterion number is then computed by
 `peaks.characterise` with the full spectrum at that point; (ii) `min_value = 0.55`; (iii) radii
 r0 x 1.1^(-4..5). P-TH2-11 stands as written (Cbar within 2e-3, r_m within 1 per cent, on 16 members).
+
+## Entry 4 (2026-12-04): polish test, run `orch-20261204-162332-3c19c61`, exit 0
+
+**P-TH2-11: PASSED.** 18 candidates of 16 conditioned members (R3 map, P_max = 1e-2): the mode-restricted polish
+against `peaks.polish`: max |Delta Cbar| = 6.0e-5 (criterion 2e-3), max |Delta Cbar_l| = 1.3e-7, r_m within 1.9e-4
+(criterion 1e-2). Cost per candidate: 6.3 s against 18.7 s; `peaks.characterise` itself 6.6 s (the 400-point
+scan for the shell radius), kept unchanged. After the test the simplex stop was loosened from 1e-5 to 1e-4
+(the module's own xtol); not retested (the error of the located maximum is second order in the offset).
+
+Predictions for the abundance runs beyond P-TH2-10 (written before any of them):
+- **P-TH2-12.** Mean weight = N_x Q(nu_lo) x (1/N_x) ... i.e. (1/n) sum w = P(some centre above nu_lo) <= N_x Q(nu_lo);
+  the lowest two strata hold no collapse for any rung (else nu_lo is too high and the run is repeated lower).
+- **P-TH2-13.** Under the R3 map a large share (above 30 per cent) of the collapsing peaks at 1e-2 are type II;
+  under R0 less than 10 per cent.

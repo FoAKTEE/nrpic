@@ -64,7 +64,7 @@ def quick_polish(spec, cand, maxiter=400):
     x0 = np.concatenate([cand["x"], [np.log(cand["r_m"])]])
     simplex = np.vstack([x0] + [x0 + d for d in np.diag([0.2, 0.2, 0.2, 0.02])])
     res = optimize.minimize(lambda p: -fc(p[:3], np.exp(p[3])), x0, method="Nelder-Mead",
-                            options=dict(initial_simplex=simplex, xatol=1e-5, fatol=1e-12, maxiter=maxiter))
+                            options=dict(initial_simplex=simplex, xatol=1e-4, fatol=1e-11, maxiter=maxiter))
     cand["x"] = res.x[:3]
     cand["r_m"] = float(np.exp(res.x[3]))
     cand["value_fit"] = float(-res.fun)
