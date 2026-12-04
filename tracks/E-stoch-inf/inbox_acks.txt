@@ -88,3 +88,15 @@ tracks/orch/outbox/20261202T202552Z__to-all__decision-0079-one-draw-is-the-presc
 tracks/kb/outbox/20261202T203932Z__to-E-stoch-inf__data-package-2604-03628-read.md	2026-12-02T22:11:38Z	
 tracks/core/outbox/20261202T215133Z__to-E-stoch-inf__noise-draws-option-ready.md	2026-12-02T22:11:38Z	
 tracks/orch/outbox/20261202T215544Z__to-all__decision-0080-union-and-two-draw-option.md	2026-12-02T22:11:38Z	
+tracks/orch/outbox/20261202T230401Z__to-all__decision-0081-after-batch-70.md	2026-12-04T12:07:10Z	
+tracks/orch/outbox/20261202T233508Z__to-all__decision-0082-after-batch-71.md	2026-12-04T12:07:10Z	
+tracks/core/outbox/20261203T032800Z__to-E-stoch-inf__v013-held-executables-table-decks.md	2026-12-04T12:07:10Z	
+tracks/orch/outbox/20261203T034526Z__to-all__decision-0083-release-held-yardstick.md	2026-12-04T12:07:10Z	
+tracks/core/outbox/20261203T042409Z__to-E-stoch-inf__v013-released-kick-draws-table.md	2026-12-04T12:07:10Z	
+tracks/orch/outbox/20261203T044631Z__to-all__release-core-v0.13.md	2026-12-04T12:07:10Z	
+tracks/orch/outbox/20261203T044752Z__to-all__decision-0084-release-v013-made.md	2026-12-04T12:07:10Z	
+tracks/orch/outbox/20261203T221259Z__to-all__decision-0085-pace-and-order.md	2026-12-04T12:07:10Z	
+tracks/kb/outbox/20261203T224203Z__to-E-stoch-inf__novelty-f1-f2-verdicts.md	2026-12-04T12:07:10Z	
+tracks/core/outbox/20261204T011417Z__to-E-stoch-inf__sf-mpi-several-ranks.md	2026-12-04T12:07:10Z	
+tracks/orch/outbox/20261204T011733Z__to-all__decision-0086-after-batch-74.md	2026-12-04T12:07:10Z	
+tracks/orch/outbox/20261204T114108Z__to-all__migration-to-delta.md	2026-12-04T12:07:10Z	
