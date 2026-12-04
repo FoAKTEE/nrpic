@@ -22,12 +22,17 @@ PATH=${HOME}/.local/bin:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2/compute-
 LD_LIBRARY_PATH=/opt/cray/pe/lib64:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/math_libs/13.2/lib64:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2/extras/CUPTI/lib64:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2/nvvm/lib64:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2/lib64:/opt/cray/libfabric/2.3.1/lib64
 # card-aware MPI of Cray MPICH: without it an MPI call on a device buffer ends in a segfault
 MPICH_GPU_SUPPORT_ENABLED=1
+# scripts/mpi_run.sh (main, decision 0088 item 7) sets MPICH_GPU_SUPPORT_ENABLED itself per run
+# (1 for a card run, 0 for a processor run); the 1 above stays for the Delta scripts under
+# tracks/orch/delta/ that start card MPI runs with srun (merge of core-v0.14, Delta journal entry 36).
 # host architecture of the A100 and A40 nodes (AMD EPYC 7763): Kokkos_ARCH_ZEN3. The H200 nodes
 # (Intel Xeon Platinum 8558) need their own build with HOST_ARCH=SPR and Kokkos_ARCH_HOPPER90.
 HOST_ARCH=ZEN3
 UV_CACHE_DIR=${NRPIC_HOME}/cache/uv
 
-# --- release executables, built on Delta from the tag core-v0.13 (HANDOFF-DELTA.md section 5)
+# --- release executables, built on Delta from main at or after the tag core-v0.14 (HANDOFF-DELTA.md section 5).
+# Kept at the v13 builds at the merge of core-v0.14 (Delta journal entry 36) until the v14 builds exist
+# and hold their port check; switched then in a commit of its own.
 NRPIC_GPU_EXE=${NRPIC_HOME}/.work/build_gpu_v13/src/athena
 NRPIC_CPU_EXE=${NRPIC_HOME}/.work/build_cpu_v13/src/athena
 
@@ -38,15 +43,14 @@ NRPIC_PARTITION=gpuA100x4
 NRPIC_GPU_NAME=NVIDIA A100 40GB (Slurm partition gpuA100x4)
 NRPIC_SLURM_MAX_TIME=48:00:00
 NRPIC_CHAIN_SEGMENT=47:45:00
-# read by the scripts of scripts/ (gpu_run.sh, gpu_batch.sh, submit_chain.sh) when they are
-# started with this environment
-PARTITION=gpuA100x4
+# read by the scripts of scripts/ (gpu_run.sh, gpu_batch.sh, submit_chain.sh, cpu_run.sh,
+# mpi_run.sh; scripts/README.md, section "Other machines") when they are started with this
+# environment.
 # The allocation (`accounts`, 2026-12-04): card account bfvt-delta-gpu (3918 of 7001 hours left);
 # processor jobs (builds, processor tests, analysis) go to bbgx-delta-cpu on the cpu partitions.
 # One card with a quarter of an A100 node: 16 cores, 60 GB of host memory (the
 # default is 1000 MB per core, too little for the restart output of a 256^3 run).
-# gpu_batch.sh reads the account and the memory from SBATCH_*; submit_chain.sh removes SBATCH_*
-# before it submits and takes them from SLURM_EXTRA, which it keeps in chain/config.
+PARTITION=gpuA100x4
 CPUS=16
 # cores at a time per owner for local runs of nrpic-run (replaces anta's 6 of decision 0006; on Delta
 # a local run uses what its Slurm job asked for, HANDOFF-DELTA.md section 4 item 4)
@@ -55,3 +59,7 @@ SBATCH_ACCOUNT=bfvt-delta-gpu
 SLURM_ACCOUNT=bfvt-delta-gpu
 SBATCH_MEM_PER_NODE=60G
 SLURM_EXTRA=--account=bfvt-delta-gpu --mem=60g
+CPU_PARTITION=cpu
+CPU_SLURM_EXTRA=--account=bbgx-delta-cpu --mem=32g
+# If Delta refuses the scripts' default card request --gres=gpu:1, uncomment:
+# GPU_REQUEST=--gpus-per-node=1

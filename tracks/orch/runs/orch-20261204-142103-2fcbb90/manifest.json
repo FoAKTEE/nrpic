@@ -1,0 +1,95 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "orch-20261204-142103-2fcbb90",
+  "track": "orch",
+  "gate": "G0",
+  "kind": "scouting",
+  "purpose": "Port journal entry 3: fresh clone of the tag delta-handoff-v0.14, serial build with the merged build script, two decks against the release executable .work/build_cpu_v14 (P-clone-3)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "tracks/orch/delta/clone_check.sh",
+    "$NRPIC_RUN_DIR",
+    "delta-handoff-v0.14"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "2fcbb907163cb0dd6e9736ec62b9895e2c693db4",
+    "branch": "main",
+    "dirty": false,
+    "package": [],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "2fcbb907163cb0dd6e9736ec62b9895e2c693db4",
+    "worktree": "."
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "46f4d1a5cb5180239b029f570da0fc00850783ac62633032515229acbcfe2487",
+    "machine_file_sha256": "99c5020ad64a5ea9746f76ab05fd313ec7b5e713b9a1415a0fa80da2f6035443",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/orch/delta/clone_check.sh",
+      "role": "argv",
+      "sha256": "6d7e76e29341114eb2bdfe7b49d191701a116146f1f54f7e9c4bd474c84a8ccc",
+      "bytes": 2481,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 6,
+    "walltime_s": 340.522,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/orch/orch-20261204-142103-2fcbb90",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "e89b695cf929f8c0eadd0ae30200a46e7b9587fbff1447375e892005af5353f0",
+    "bytes": 1900688859,
+    "files": 8907
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-04T14:21:03Z",
+  "started": "2026-12-04T14:21:03Z",
+  "ended": "2026-12-04T14:26:44Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 6,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 2,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + 0088-rulings-after-batch-75.md + 0019 item 7 (orch has no row in 0006: no card-hours, six cores)"
+  },
+  "finished": "2026-12-04T14:26:46Z"
+}

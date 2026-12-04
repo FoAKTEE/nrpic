@@ -1,0 +1,127 @@
+{
+ "exe": {
+  "default": "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v14/athena_cpu",
+  "nofma": "/data/haiyangw/nrpic/wt/core/.work/build_cpu_nofma_v14rc/src/athena"
+ },
+ "sha256": {
+  "default": "236f06b654677bef918f338368c977eae9d4be82bc47261b4b654068b0bd5939",
+  "nofma": "ec15b010abebaa123cfd287cbeef3a6e2c997a2520d082ee2f756f5d97b3ef7b"
+ },
+ "status": {
+  "default": {
+   "geo": [
+    0,
+    0.02
+   ],
+   "boris": [
+    0,
+    0.16
+   ],
+   "dep": [
+    0,
+    4.23
+   ],
+   "jeans": [
+    0,
+    7.22
+   ],
+   "c1": [
+    0,
+    0.48
+   ],
+   "east": [
+    0,
+    8.05
+   ],
+   "c2": [
+    0,
+    23.16
+   ],
+   "binary": [
+    0,
+    43.38
+   ],
+   "c5": [
+    0,
+    14.93
+   ],
+   "c3": [
+    0,
+    66.32
+   ],
+   "c4": [
+    0,
+    43.97
+   ],
+   "os": [
+    0,
+    246.69
+   ]
+  },
+  "nofma": {
+   "geo": [
+    0,
+    0.02
+   ],
+   "boris": [
+    0,
+    0.17
+   ],
+   "dep": [
+    0,
+    3.67
+   ],
+   "east": [
+    0,
+    6.97
+   ],
+   "jeans": [
+    0,
+    6.83
+   ],
+   "c1": [
+    0,
+    0.54
+   ],
+   "c2": [
+    0,
+    22.29
+   ],
+   "binary": [
+    0,
+    40.03
+   ],
+   "c5": [
+    0,
+    14.34
+   ],
+   "c4": [
+    0,
+    42.1
+   ],
+   "c3": [
+    0,
+    66.49
+   ],
+   "os": [
+    0,
+    252.77
+   ]
+  }
+ },
+ "cases": [
+  "geo",
+  "boris",
+  "dep",
+  "east",
+  "os",
+  "jeans",
+  "binary",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5"
+ ],
+ "n_items": 75
+}
