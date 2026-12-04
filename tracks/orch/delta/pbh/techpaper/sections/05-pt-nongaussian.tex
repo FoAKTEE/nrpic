@@ -2,25 +2,657 @@
 \section{The field-theory ladder beyond linear order}\label{sec:pt-ng}
 \owner{TH-2 (branch delta/pbh-th2)}
 
-\emph{Task.} For M1 (then M0 for validation, M2 later), on the box's mode set where it matters:
-\begin{enumerate}
-\item tree-level bispectrum from the cubic action by the in-in formalism through the USR phase with
-  its smooth joins; $\fnl(k_1,k_2,k_3)$ in squeezed, equilateral and folded configurations, and a
-  template for the measurement; the consistency relation as a check;
-\item the $\delta N$ expansion in phase space ($\phi$, $\Pi$): $N_{,a}$, $N_{,ab}$, $N_{,abc}$ of the
-  code's background, giving $\fnl^{\delta N}$, $\gnl$, $\taunl$; agreement with item 1 in the squeezed
-  limit;
-\item $\delta N$ to all orders (the non-perturbative map of the field at the end of USR to $\zeta$;
-  for a sharp end the logarithmic map $\zeta=-\frac13\ln(1-3\zeta_g)$ \verify{Biagetti et al.;
-  Atal et al.}) and the stochastic-$\delta N$ tail (with the one-patch reference of branch
-  delta/pbh-m1, not duplicated);
-\item one-loop power spectrum at the peak and on the long box modes, regulated as the box is;
-\item the one-point PDF of $\zeta$ and of $\Cl$ at the peak scale at each rung, Eq.~(\ref{eq:edgeworth})
-  and beyond, and the resulting $p(\Cbar>c)$ and $\beta$, rung by rung;
-\item the same for the variables $\zeta_{\rm S}$ and $\delta\phi$ on the NR slice where they differ.
-\end{enumerate}
-\emph{Questions.} At which $\nu$ does each rung stop converging? How large is the difference between
-the all-order $\delta N$ and the perturbative rungs in $\beta$, and in the amplitude for
-$f_{\rm PBH}=1$?
+Everything in this section is for model M1 (``Case I'') with the background of the M1 agent:
+$\eta_H(N)=0\to3.5\to-0.5$, tanh joins of width $\tfrac12$ at $N=0$ and $N=\Delta N=2.6+0.29\log_{10}P_{\max}$,
+anchor at $N=-2$, potential rescaled so that the tree-level peak equals $P_{\max}$
+(\texttt{m1/trackE/sigw\_model.py}). The amplitudes are $P_{\max}=10^{-3}$, $2\times10^{-3}$, $5\times10^{-3}$,
+$10^{-2}$, $1.5\times10^{-2}$, $2\times10^{-2}$. The box has the peak at $|\bm n|=n_p=4$ and the band
+$0<|\bm n|\le n_{\max}=32$ on $128^3$ points. Code: \texttt{th2/scripts/}; numbers:
+\texttt{th2/results/}; predictions and outcomes, failed ones included: \texttt{th2/JOURNAL.md}. Run
+identifiers are in Table~\ref{tab:th2runs}. M0 and M2 are not done.
 
-\tbd{derivations, figures, numbers}
+\subsection{Why Case I is special: one quadratic potential after the first join}\label{sec:th2-wands}
+
+With $\epsilon_2\equiv\dd\ln\epsilon_1/\dd N=2(\epsilon_1-\eta_H)$ and $\epsilon_1\to0$, the field obeys
+$\phi_{NN}+3\phi_N+V'/H^2=0$. In a quadratic potential with $V''/H^2=-\mu$ the velocity is
+$\phi_N=A\,\ee^{-\lambda_-N}+B\,\ee^{\lambda_+N}$ with $\lambda_\pm$ the roots of
+$\lambda^2\pm3\lambda-\mu=0$, i.e.\ $\eta_H=\lambda_-$ on the decaying branch and $\eta_H=-\lambda_+$ on the
+growing one, $\lambda_--\lambda_+=3$. Case I has $\eta_H=3.5$ and $-0.5$: $\lambda_-=\tfrac72$,
+$\lambda_+=\tfrac12$, $\mu=\tfrac74$ for both (the two stages are dual in the sense of Wands
+\verify{Wands 1999, duality of the Mukhanov--Sasaki equation}). Moreover
+\begin{equation}
+\eta_H=-\frac{\dd\ln\phi_N}{\dd N}=\frac{\lambda_-A\ee^{-\lambda_-N}-\lambda_+B\ee^{\lambda_+N}}{A\ee^{-\lambda_-N}+B\ee^{\lambda_+N}}
+=\frac32-2\tanh\!\big[2(N-N_e)\big],
+\end{equation}
+which is the second join of the model exactly: a tanh of width $\tfrac12$ between $3.5$ and $-0.5$. So the
+``end of ultra-slow roll'' of Case I is not a feature of the potential at all. After the first join
+($N\gtrsim1.5$) the field moves in one inverted parabola, climbs it on the decaying branch, crosses the top
+and rolls down on the growing branch. Three consequences, all checked below:
+\begin{enumerate}
+\item In the decoupling limit the field perturbation on flat slices obeys a linear equation at all scales:
+$\delta\phi$ is Gaussian for every mode that did not feel the first join. All the non-Gaussianity of
+$\zeta$ for those modes is the non-linearity of the map from $\delta\phi$ to $\zeta$.
+\item That map is exact. Late times are governed by $B$, the end surface $\phi=\phi_e$ is reached at
+$N_e=\lambda_+^{-1}\ln[(\phi_e-\phi_{\rm top})\lambda_+/B]$, and $B\ee^{\lambda_+N}=[\lambda_-(\phi-\phi_{\rm top})+\phi_N]/(\lambda_-+\lambda_+)$ is linear in the
+state. A patch with $B\to B(1+\delta)$ ends $\lambda_+^{-1}\ln(1+\delta)$ e-folds early, so with
+$\zeta_g\equiv-\delta/\lambda_+$
+\begin{equation}
+\zeta=-\frac1{\lambda_+}\ln\big(1-\lambda_+\zeta_g\big)=-2\ln\!\Big(1-\frac{\zeta_g}2\Big)
+=\zeta_g+\frac{\zeta_g^2}{4}+\frac{\zeta_g^3}{12}+\frac{\zeta_g^4}{32}+\dots\label{eq:th2map}
+\end{equation}
+The coefficient is the growth exponent of $\phi_N$ on the final attractor, $\lambda_+=-\eta_H^{\rm final}
+=\epsilon_2^{\rm final}/2=\tfrac12$. Hence
+\begin{equation}
+\fnl=\frac56\lambda_+=\frac5{12}\,\epsilon_2^{\rm final}=\frac5{12},\qquad
+\gnl=\frac{25}{27}\lambda_+^2=\frac{25}{108},\qquad \taunl=\Big(\frac65\fnl\Big)^2=\frac14 .\label{eq:th2fg}
+\end{equation}
+This is the map the M1 agent measured with the one-patch stochastic reference (its journal, entry 6.2).
+The form $\zeta=-\frac13\ln(1-3\zeta_g)$ quoted in DESIGN section 4 and in the task list of this section
+belongs to a different end of ultra-slow roll (next subsection) and is excluded for M1.
+\item A patch with $\zeta_g\ge2$ has $B$ of the wrong sign: it does not cross the top (no $\zeta$; class T of
+DESIGN 2.6). At $P_{\max}=10^{-2}$ that is $14.7\sigma_\zeta$.
+\end{enumerate}
+
+\subsection{Tree-level bispectrum by the in-in formalism}\label{sec:th2-inin}
+
+\paragraph*{Action and vertices.} With $S_2=\int\dd N\,\dd^3x\,a^3\epsilon_1H[\zeta_N^2-(\partial\zeta)^2/(aH)^2]$
+($\Mpl=1$, $a=\ee^N$) the cubic Lagrangian per e-fold in Maldacena's form \verify{Maldacena 2003, eq.\ (3.9);
+Seery and Lidsey 2005 for the form with $\dot\eta$} is
+\begin{align}
+\mathcal L_3={}&a^3\epsilon_1^2H\,\zeta\zeta_N^2+\frac{a\epsilon_1^2}{H}\,\zeta(\partial\zeta)^2
+-2a^3\epsilon_1^2H\Big(1-\frac{\epsilon_1}4\Big)\zeta_N\,\partial_i\zeta\,\partial_i\partial^{-2}\zeta_N
++\frac{a^3\epsilon_1^3H}{4}\,\partial^2\zeta\,(\partial_i\partial^{-2}\zeta_N)^2\nonumber\\
+&+\frac{a^3\epsilon_1H}{2}\,\frac{\dd\epsilon_2}{\dd N}\,\zeta^2\zeta_N ,\label{eq:th2L3}
+\end{align}
+up to terms proportional to the linear equation, which are removed by
+\begin{equation}
+\zeta=\zeta_n+\frac{\epsilon_2}{4}\zeta_n^2+\zeta_n\zeta_{n,N}+O\big((k/aH)^2\big).\label{eq:th2redef}
+\end{equation}
+To leading order $\zeta_n=-\delta\phi/\phi_N\equiv u$ with $\delta\phi$ on flat slices: the bispectrum of
+$\zeta_n$ (the ``bulk'' part below) is the bispectrum of the field perturbation, and the second term of
+(\ref{eq:th2redef}) is the first non-linear term of the map from the field to $\zeta$.
+
+\paragraph*{Formula used.} $\langle Q(N_0)\rangle=2\,\mathrm{Im}\int^{N_0}\dd N\,\langle\mathcal L_3(N)Q(N_0)\rangle$.
+Write $w_i(N)\equiv u^*_{k_i}(N_0)u_{k_i}(N)=R_i+iG_i$. The imaginary part $G_i$ is the commutator
+function; on super-Hubble scales it is smaller than $R_i$ by many decades, and a forward integration
+loses it. It is integrated backwards from $N_0$ with $G_i(N_0)=0$, $G_{i,N}(N_0)=-1/(4a^3\epsilon_1H)$ (the
+Wronskian), where it is the dominant solution. Then, with $W=w_1w_2w_3$,
+\begin{equation}
+B_\zeta(N_0)=4\,\mathrm{Im}\!\int^{N_0}\!\dd N\,\frac{a^3\epsilon_1H}{2}\frac{\dd\epsilon_2}{\dd N}\,W_N
+\;+\;[\epsilon_1^2\text{ vertices}]\;+\;\frac{\epsilon_2(N_0)}{2}\sum_{i<j}P_iP_j+\frac12\frac{\dd}{\dd N_0}\sum_{i<j}P_iP_j ,
+\end{equation}
+the $\epsilon_1^2$ vertices being $2\,\mathrm{Im}\int g\,[\dots]$ with
+$2\sum_a w_aw_{b,N}w_{c,N}$, $(k_1^2+k_2^2+k_3^2)\,w_1w_2w_3$,
+$\sum_{\rm perm}(\vk_b\!\cdot\!\vk_c/k_c^2)\,w_{a,N}w_bw_{c,N}$ and
+$2\sum_ak_a^2(\vk_b\!\cdot\!\vk_c)/(k_b^2k_c^2)\,w_aw_{b,N}w_{c,N}$ for the four terms of the first line of
+(\ref{eq:th2L3}). The $\dd\epsilon_2/\dd N$ vertex is confined to the joins and converges absolutely
+at early times (integrand $\propto\ee^{3N}$); the $\epsilon_1^2$ vertices are regulated by a factor
+$\exp[-\delta\,k_t/(aH)]$, $\delta=0.03$. Grid $\Delta N=2.5\times10^{-4}$ from $N=-18$; modes from
+Bunch--Davies data at $k/aH=1000$.
+
+\paragraph*{Check of sign and normalisation: the analytic sharp family.} Ultra-slow roll ($\eta_H=3$)
+ending at $\phi_e$ on a linear potential, with $h\equiv6\sqrt{2\epsilon_V}/\pi_e<0$ ($\pi_e$ the velocity at
+$\phi_e$) \verify{Cai, Chen, Namjoo, Sasaki, Wang, Wang 2018, definition of $h$}. During USR
+$\pi+3\phi$ is constant on a trajectory; afterwards $\pi=-s+(\pi_e+s)\ee^{-3n}$, $s=\sqrt{2\epsilon_V}$. The
+e-folds to a late surface are $N=\frac13\ln(\pi/\pi_e)+\pi_e/(3s)+{\rm const}$ with
+$\pi_e=\pi+3(\phi-\phi_e)$, so for $\delta\phi$ at fixed $\pi$, $x\equiv\delta\phi/\pi_e$:
+\begin{equation}
+\delta N=-\frac13\ln(1+3x)+\frac6h\,x,\qquad
+\fnl=\frac52\frac{h^2}{(h-6)^2}.\label{eq:th2cai}
+\end{equation}
+$h\to-\infty$ (the field is thrown onto a much faster attractor) gives $\zeta=-\frac13\ln(1-3\zeta_g)$ and
+$\fnl=\frac52$: this is the ``sharp end''. $h=-6$ ($\eta_H$ jumps from 3 to 0, the field is on the attractor
+at once) gives $\frac58$, not $\frac52$: a tanh join of $\eta_H$ of vanishing width is not the sharp limit.
+For $h=-6$ the in-in integral can be done by hand: $\dd\epsilon_2/\dd N=6\,\delta(N-N_e)$, the linear
+$\zeta$ doubles after the jump ($u\to u_e+u_{N,e}/3$), and the vertex gives
+$B=\frac34\sum P_iP_j$, $\fnl=\frac58$. Numerically (run A, modes with $k/aH=0.1$ at the end of USR,
+grid $2.5\times10^{-5}$, the jump of $\epsilon_2$ added analytically):
+
+\begin{center}\begin{tabular}{lcccc}
+$h$ & $-6$ & $-20$ & $-60$ & $-200$\\\hline
+Eq.~(\ref{eq:th2cai}) & 0.6250 & 1.4793 & 2.0661 & 2.3565\\
+in-in & 0.6246 & 1.4758 & 2.0645 & 2.4370\\
+\end{tabular}\end{center}
+Agreement $0.06$, $0.24$, $0.08$ per cent for $|h|\le60$; $3.4$ per cent at $h=-200$, where the field
+accelerates within $10^{-2}$ e-fold (a mode with $k/aH=0.3$ gives $2.3566$ there and is 0.7 to 3 per cent
+low at the others; finite-$k$ terms, not pursued). The limit $\frac52$ of Sec.~\ref{sec:conv} is thus
+reproduced as the limit $h\to-\infty$ of a formula checked to a few parts in a thousand.
+
+\paragraph*{Result for Case I.} Table~\ref{tab:th2fnl} and Fig.~\ref{fig:th2fnl}. In words:
+\begin{itemize}
+\item On every one of the 1239 computed triangles of the box, $0.384\le\fnl\le0.417$ over the six
+amplitudes. The smallest value is at the equilateral triangle with $k\simeq0.8$--$0.9\,k_p$ and moves towards
+$\frac5{12}$ as $P_{\max}$ grows (0.384 at $10^{-3}$, 0.407 at $2\times10^{-2}$): a longer USR stage puts the
+first join further behind the peak mode. For the 350 triangles with every $k\ge2k_p$ the mean is
+$0.4156$--$0.4160$: local, $\frac5{12}$, as Eq.~(\ref{eq:th2fg}).
+\item The whole of it is the redefinition term: $\frac5{12}\epsilon_2(N_0)=0.41667$. The bulk integral, which
+is the bispectrum of the field, lies between $-0.033$ ($10^{-3}$), $-0.013$ ($10^{-2}$), $-0.010$
+($2\times10^{-2}$) and $+0.0007$ on the box: largest at the equilateral triangles with $k$ between $k_p/2$ and
+$k_p$, the modes that were a few times inside the Hubble radius at the first join, and below $10^{-3}$ for
+$k\ge4k_p$.
+\item The vertices of order $\epsilon_1^2$ and $\epsilon_1^3$ contribute at most $5.7\times10^{-6}$ on the box. Only
+the $\dd\epsilon_2/\dd N$ vertex and the redefinition matter.
+\item Independence of the evaluation time: $0.40362$, $0.40369$, $0.40371$ at $N_0=6.0$, $6.6$, $7.8$
+(equilateral, peak, $P_{\max}=10^{-2}$; the same $9\times10^{-5}$ drift at the other amplitudes); of the
+regulator ($\delta=0.015$ to $0.06$): below $5\times10^{-7}$.
+\item The peak of the tree spectrum with the M1 agent's $V_{\rm CMB}$ is $P_{\max}(1+5\times10^{-6})$ at the
+first five amplitudes and exact at the sixth (own rescaling, $7\times10^{-6}$ from the M1 agent's), at
+$k_p/k_{\rm ref}=4.2531$, $4.2562$, $4.2590$, $4.2603$, $4.2609$, $4.2612$.
+\end{itemize}
+
+\begin{table}[h]
+\caption{$\fnl(k_1,k_2,k_3)$ of $\zeta$ at $N_0=7.2$ (runs A and A2); triangles in units of $k_p$. The bulk
+part, i.e.\ $\fnl$ of $u=-\delta\phi/\phi_N$ on flat slices, is the entry minus $0.4167$. Last line: the
+maximum over $N$ of the equilateral $\fnl$ of the comoving $\zeta$ at $k_p$.}\label{tab:th2fnl}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+$P_{\max}$ & $10^{-3}$ & $2\times10^{-3}$ & $5\times10^{-3}$ & $10^{-2}$ & $1.5\times10^{-2}$ & $2\times10^{-2}$\\\hline
+equilateral $\frac14$ & 0.3997 & 0.4032 & 0.4070 & 0.4092 & 0.4102 & 0.4109\\
+equilateral $\frac12$ & 0.3864 & 0.3937 & 0.4009 & 0.4049 & 0.4067 & 0.4079\\
+equilateral $1$ & 0.3842 & 0.3918 & 0.3994 & 0.4037 & 0.4057 & 0.4070\\
+equilateral $2$ & 0.4024 & 0.4042 & 0.4067 & 0.4085 & 0.4095 & 0.4102\\
+equilateral $4$ & 0.4173 & 0.4170 & 0.4164 & 0.4160 & 0.4158 & 0.4157\\
+equilateral $8$ & 0.4161 & 0.4161 & 0.4161 & 0.4161 & 0.4161 & 0.4161\\
+folded $(\frac14,\frac14,\frac12)$ & 0.3945 & 0.3995 & 0.4046 & 0.4075 & 0.4089 & 0.4097\\
+folded $(\frac12,\frac12,1)$ & 0.3885 & 0.3952 & 0.4018 & 0.4055 & 0.4072 & 0.4083\\
+folded $(1,1,2)$ & 0.3997 & 0.4031 & 0.4067 & 0.4089 & 0.4100 & 0.4107\\
+folded $(2,2,4)$ & 0.4146 & 0.4143 & 0.4142 & 0.4143 & 0.4144 & 0.4145\\
+box squeezed $(\frac14,1,1)$ & 0.3897 & 0.3960 & 0.4023 & 0.4058 & 0.4075 & 0.4085\\
+box squeezed $(\frac14,2,2)$ & 0.4031 & 0.4054 & 0.4081 & 0.4098 & 0.4107 & 0.4113\\
+box squeezed $(\frac14,4,4)$ & 0.4161 & 0.4158 & 0.4154 & 0.4153 & 0.4153 & 0.4153\\
+box squeezed $(\frac14,8,8)$ & 0.4164 & 0.4164 & 0.4164 & 0.4164 & 0.4165 & 0.4165\\\hline
+smallest on the box & 0.3836 & 0.3915 & 0.3993 & 0.4036 & 0.4057 & 0.4069\\
+largest on the box & 0.4173 & 0.4170 & 0.4168 & 0.4167 & 0.4166 & 0.4166\\
+mean, all $k\ge2k_p$ & 0.4160 & 0.4158 & 0.4157 & 0.4156 & 0.4156 & 0.4157\\
+bulk part, extreme & $-0.0331$ & $-0.0252$ & $-0.0174$ & $-0.0130$ & $-0.0110$ & $-0.0097$\\\hline
+$\max_N\fnl(N)$ at $k_p$ & 2.14 & 2.27 & 2.44 & 2.56 & 2.62 & 2.67\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{The squeezed limit and the consistency relation.} With the long mode at $10^{-4}k_S$
+(run A, $P_{\max}=10^{-2}$; at the other five amplitudes the two lines agree equally well):
+\begin{center}\begin{tabular}{lccccccc}
+$k_S/k_p$ & 0.1 & 0.25 & 0.5 & 1 & 2 & 4 & 8\\\hline
+$\fnl$ in-in & $-1.58836$ & $-1.31844$ & $-0.81607$ & $0.00034$ & $0.38405$ & $0.41599$ & $0.41642$\\
+$\frac5{12}(1-n_s)$ & $-1.58821$ & $-1.31825$ & $-0.81590$ & $0.00029$ & $0.38403$ & $0.41599$ & $0.41642$\\
+\end{tabular}\end{center}
+The relation of Sec.~\ref{sec:conv} holds to $2\times10^{-4}$ absolute through the rising part of the
+spectrum ($n_s-1$ up to $3.8$), the peak and the $k^{-1}$ tail. Far below the feature ($k=10^{-5}k_p$) the
+equilateral value is $0.01284$ against Maldacena's $\frac5{12}(\epsilon_2+\frac{11}3\epsilon_1)=0.01301$,
+which tests the $\epsilon_1^2$ vertices.
+
+The approach to that limit is slow, and this matters for the box. The long mode must lie below the
+whole range that grows on super-Hubble scales during USR: at $k_L=k_S/100$ one still finds $-1.155$
+(for $k_S=k_p/4$), $-0.138$ ($k_p/2$) and $+0.460$ ($k_p$), and at $k_L=k_S/10$ the values are $0.464$,
+$0.424$, $0.409$: the local value. The box holds no mode longer than $k_p/4$. \emph{On the box the
+bispectrum is local with $\fnl=\frac5{12}$ to within 3 per cent for every shape at $P_{\max}\ge10^{-2}$ (8 per
+cent at $10^{-3}$); the consistency value, which vanishes at the peak, is never reached.} Near the dip of the spectrum
+($k\simeq10^{-2}k_p$) $\fnl$ is of order 70 because $P$ nearly vanishes; no box mode is near it.
+
+\paragraph*{Time dependence (for the left panel of the headline figure).} For $\zeta$ on comoving
+slices the equilateral $\fnl$ at $k_p$ rises to $2.14$--$2.67$ at $N=1.3$--$1.6$ (last line of
+Table~\ref{tab:th2fnl}) and relaxes to its final value by $N\simeq4$
+(Fig.~\ref{fig:th2fnl}, right). During the USR stage the value is $\frac5{12}(-\epsilon_2)=\frac56\eta_H$
+(the redefinition term $-\frac5{12}|\epsilon_2|$ plus $\frac56\,\dd\ln P/\dd N=\frac56|\epsilon_2|$ from the
+$\zeta_n\zeta_{n,N}$ term): $\frac52$ for exact USR, $2.9$ for $\eta_H=3.5$, which the overlapping joins do
+not quite reach. The field variable $u$ has $|\fnl|<0.049$ ($10^{-3}$) to $0.038$ ($2\times10^{-2}$) throughout $N>1.5$. NR does not evolve the
+comoving $\zeta$; what it can compare in time is the field (Sec.~\ref{sec:th2-slice}).
+
+\paragraph*{Template for the measurement (for the estimator agent).} Files
+\texttt{th2/results/inin\_<tag>.npz}: \texttt{nlist} (31 values of $|\bm n|$ from 1 to 64), \texttt{tri}
+(2700 index triples $n_1\le n_2\le n_3$, closed), \texttt{f} ($\fnl$ of $\zeta$), \texttt{fbulk} ($\fnl$ of
+$u$), \texttt{pmodes} ($\Pz$), and the time series \texttt{t\_f}, \texttt{t\_fbulk} at $k_p/4$, $k_p$,
+$4k_p$. Templates: (i) local, $B=\frac65\cdot\frac5{12}[P_1P_2+{\rm perm}]$ with the box's tree $P$:
+predicted amplitude 1 for $\zeta$ (the reader) and 0 for $\delta\phi$; (ii) the residual
+$B^{\rm res}=\frac65(\fnl^{\rm tab}-\frac5{12})[P_1P_2+{\rm perm}]$, interpolated from the table in
+$(\ln k_1,\ln k_2,\ln k_3)$: it is the bispectrum of $\delta\phi$, peaks at equilateral $k_p/2$ to $k_p$ with
+$\fnl=-0.010$ to $-0.033$, and is the same for $\zeta$ and $\delta\phi$; (iii) no equilateral or folded
+enhancement: a measured shape dependence above 8 per cent on the box would contradict the tree level.
+Weighted over the box as the skewness weights it, $\fnl^{\rm eff}=0.403$ to $0.412$ for $\zeta$ and $0.389$ to
+$0.408$ for $\Cbar(r_0)$ (table of cumulants in Sec.~\ref{sec:th2-pdf}).
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{../th2/fig/fig_fnl.png}
+\caption{Tree-level $\fnl$ of Case I, $P_{\max}=10^{-2}$ (run A). Left: at $N_0=7.2$ against $k/k_p$;
+equilateral (red), folded (blue dashes), squeezed with the longest box mode (green dots), squeezed with
+$k_L=10^{-4}k$ (black points) on the consistency relation (black dashes); grey line $\frac5{12}$. Right:
+equilateral $\fnl(N)$ of $\zeta$ on comoving slices (red) and of the field variable $u$ (blue) at $k_p/4$
+(dots), $k_p$ (solid), $4k_p$ (dashes); grey: $\frac56\eta_H(N)$.}\label{fig:th2fnl}
+\end{figure}
+
+\subsection{$\delta N$ in phase space}\label{sec:th2-dn}
+
+\paragraph*{Method.} The homogeneous system is integrated in the reconstructed potential without any
+table of $V(\phi)$: the state is $(s,p)$, with $s$ the background e-fold at which $\phi_{\rm bg}(s)$ equals the
+patch's field and $p=\dd\phi/\dd N$,
+\begin{equation}
+\frac{\dd s}{\dd N}=\frac{p}{\phi_{\rm bg}'(s)},\qquad
+\frac{\dd p}{\dd N}=-\Big(3-\frac{p^2}2\Big)\Big(p+\frac{V'}{V}\Big|_s\Big),\qquad
+\frac{V'}{V}\Big|_s=\frac{\sqrt{2\epsilon_1}\,(3-\eta_H)}{3-\epsilon_1}\Big|_s,
+\end{equation}
+exact for the Hamilton--Jacobi reconstruction, ended on $\phi=\phi_{\rm bg}(N_e)$, $N_e=12$.
+$N(\phi,\phi_N)$ is evaluated on a $7\times7$ stencil of step $0.03$ in $x=\delta\phi/\phi_N$,
+$y=\delta\phi_N/\phi_N$ around base points $N_b$ on the background and fitted by a polynomial of total degree
+5, which gives $N_a$, $N_{ab}$, $N_{abc}$. A mode enters through its direction in phase space,
+$\delta\phi^a_k\propto(1,\ \phi_{NN}/\phi_N+u_{k,N}/u_k)$, from the linear mode functions. Checks: the
+derivative along the trajectory is $-1$ to $3\times10^{-10}$; the linear transfer $|N_a\delta\phi^a_k|^2$
+reproduces the final $P(k)$ of the mode integration to $2\times10^{-3}$ for $k\le k_p/2$ at $N_b=2.5$.
+
+\paragraph*{Result (run B).} Along the direction of the peak mode:
+\begin{center}\begin{tabular}{lccc}
+$N_b$ & $\fnl^{\delta N}=\frac56N_{ee}/N_e^2$ & $\gnl=\frac{25}{54}N_{eee}/N_e^3$ & $\taunl=(N_{ee}/N_e^2)^2$\\\hline
+1.5 & 0.4104 & 0.2235 & 0.2425\\
+2.0 & 0.41599 & 0.2297 & 0.2492\\
+2.5 & 0.41663 & 0.23133 & 0.24996\\
+3.0 & 0.416666 & 0.231477 & 0.249999\\
+Eq.~(\ref{eq:th2fg}) & 0.416667 & 0.231481 & 0.250000\\
+\end{tabular}\end{center}
+($P_{\max}=10^{-2}$; $5\times10^{-3}$ and $2\times10^{-2}$ agree to four digits from $N_b=2$; run B was not
+repeated at the other three amplitudes.) At
+$N_b=2.5$: $N_x=-1.0032$, $N_y=-0.2866$, ratio $0.2857=1/\lambda_-$ as the linear combination
+$\lambda_-\delta\phi+\delta\phi_N$ requires, and $N_{xx}=0.5032=N_x^2/2$. The Hessian has rank one: $N$ depends
+on one linear combination of the state, so $\fnl^{\delta N}$ is the same for every pair of mode
+directions, $\taunl=(\frac65\fnl)^2$ exactly (single source), and there is no shape dependence in the
+separate-universe rung at all. At $N_b=1.5$ the first join is still felt.
+
+\paragraph*{Relation to the in-in result.} The $\delta N$ value from Gaussian fields at $N_b\ge2$ equals the
+redefinition term of the in-in calculation ($0.41663$ against $0.41667$). The in-in total differs from it
+by its bulk part, which is the non-Gaussianity the field already has at $N_b$: for
+$(k_L,k_S)=(\frac14,1)$, $(\frac12,1)$, $(1,4)$, $(1,8)\,k_p$ the in-in values are $0.4058$, $0.4048$,
+$0.4153$, $0.4164$ with bulk parts $-0.0109$, $-0.0119$, $-0.0013$, $-0.0002$. So the two agree on the
+box to within $0.013$ at this amplitude ($0.033$ at $10^{-3}$), and the difference is identified. They do \emph{not} agree for a long mode outside
+the box: at $k_L=10^{-2}k_p$ the in-in value is $0.460$ and tends to the consistency value $0$ for
+$k_L\to0$, while $\delta N$ from $N_b$ stays at $\frac5{12}$; a long mode that left before the first join
+arrives at $N_b$ with a non-Gaussian field, which a $\delta N$ expansion started after the join cannot
+know. Rung R3 inherits this limitation; on the box it is a 3 to 8 per cent effect in $\fnl$.
+
+\subsection{$\delta N$ to all orders}\label{sec:th2-map}
+
+The map from the Gaussian amplitude to $\zeta$ along the peak mode's direction, computed with the same
+integrator on a grid $-1.5\le\zeta_g\le2.1$ (Fig.~\ref{fig:th2map}): from $N_b=2.5$ it agrees with
+$-2\ln(1-\zeta_g/2)$ to $0.35$ per cent of $\zeta$ on $-1\le\zeta_g\le1.5$ ($0.28$ and $0.43$ per cent at
+$P_{\max}=2\times10^{-2}$ and $5\times10^{-3}$); its Taylor coefficients are $1.0000000$, $0.249981$,
+$0.083280$, $0.031146$ (exact: $1$, $\frac14$, $\frac1{12}$, $\frac1{32}$). The residual is the tail of the
+first join at $N_b$ and the variation of $H$. At $\zeta_g=0.3$: $\zeta=0.32503$ (map $0.32504$; the
+sharp-end form $-\frac13\ln(1-3\zeta_g)$ gives $0.7675$ and has its pole at $\frac13$, where the true map is
+$0.364$). Patches with $\zeta_g\ge2.02$ never reach the end surface. This reproduces from the background
+equations alone what the M1 agent's stochastic one-patch reference measured (medians within about 1 per
+cent of the same map to $10\sigma$); the two computations share no code.
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{../th2/fig/fig_deltan_map.png}
+\caption{Left: the all-order $\delta N$ map of Case I from the background equations (red points, run B),
+Eq.~(\ref{eq:th2map}) (black dashes), its truncations at $\fnl$ and $\gnl$ (green, orange), and the
+sharp-end form (blue dots), which is not this model. Right: relative deviation of the numerical map from
+Eq.~(\ref{eq:th2map}) from two base points.}\label{fig:th2map}
+\end{figure}
+
+\subsection{One loop, regulated as the box}\label{sec:th2-loop}
+
+\paragraph*{What is computed.} The box holds the discrete modes $0<|\bm n|\le n_{\max}$ and nothing else; a
+loop on the box is a sum over those modes. For modes that are Gaussian in the field at $N_b$
+(Sec.~\ref{sec:th2-wands}) the one-loop spectrum of $\zeta$ is that of the map (\ref{eq:th2map}),
+$\zeta=\zeta_g+A_2(\zeta_g^2-\sigma^2)+A_3\zeta_g^3$, $A_2=\frac14$, $A_3=\frac1{12}$,
+$\sigma^2=\sum_{\bm n}P_{\bm n}$:
+\begin{equation}
+P^{\rm 1\,loop}_{\bm n}=P_{\bm n}\big(1+6A_3\sigma^2\big)+2A_2^2\sum_{\bm q}P_{\bm q}P_{\bm n-\bm q},
+\qquad 6A_3=\tfrac12 ,\label{eq:th2loop}
+\end{equation}
+the first term being the ``13'' part (a rescaling of every mode by the same factor) and the second the
+``22'' part (a convolution, white at small $k$). The tadpole only shifts $\langle\zeta\rangle$, which the
+reader subtracts. The 22 part was also evaluated with the kernel of the full tree-level bispectrum,
+$A_2\to\frac35\fnl(k,q,|\bm k-\bm q|)$ from the in-in table, to see what the shape dependence changes.
+Eq.~(\ref{eq:th2loop}) is then compared with the spectrum of the all-order map measured on Gaussian
+lattice fields (the R3 Monte Carlo of Sec.~\ref{sec:th2-pdf}), which contains every loop of the map.
+
+\paragraph*{Result (PDF runs).} $\sigma_\zeta^2=1.843\,P_{\max}$ on the box ($\sigma_\zeta=0.0429$, $0.0607$,
+$0.0959$, $0.1357$, $0.1663$, $0.1920$ at the six amplitudes).
+\begin{center}\begin{tabular}{lcccccc}
+$P_{\max}$ & $10^{-3}$ & $2\times10^{-3}$ & $5\times10^{-3}$ & $10^{-2}$ & $1.5\times10^{-2}$ & $2\times10^{-2}$\\\hline
+13 part, $\sigma_\zeta^2/2$, all $k$ [\%] & 0.092 & 0.184 & 0.46 & 0.92 & 1.38 & 1.84\\
+22 part at $k_p/4$ [\%] & 0.005 & 0.011 & 0.027 & 0.055 & 0.082 & 0.110\\
+22 part at $k_p$ [\%] & 0.014 & 0.028 & 0.070 & 0.140 & 0.210 & 0.280\\
+22 part at $4k_p$ [\%] & 0.046 & 0.093 & 0.233 & 0.466 & 0.699 & 0.931\\
+variance of $\Cbar(r_0)$, one loop [\%] & 0.109 & 0.218 & 0.546 & 1.09 & 1.64 & 2.19\\
+the same, lattice, all orders [\%] & 0.34 & 0.45 & 0.78 & 1.35 & 1.92 & 2.51\\
+\end{tabular}\end{center}
+The correction is $1.06\,P_{\max}$ at the peak and $0.98\,P_{\max}$ on the longest box mode: no enhancement
+at long wavelengths; the 22 part is largest at $4k_p$, where the tree spectrum has fallen. With the in-in
+kernel the 22 part is 5 per cent smaller (0.133 against 0.140 per cent at $k_p$, $P_{\max}=10^{-2}$). The
+lattice spectrum of the all-order map agrees with Eq.~(\ref{eq:th2loop}) shell by shell within its sampling
+noise, 0.1 to 0.3 per cent for $k\ge1.5k_p$ and 3 per cent on the six longest modes
+(Fig.~\ref{fig:th2loop}, left). In the variance of $\Cbar$ the lattice lies 0.23 per cent above one loop at the
+three smallest amplitudes: that is the sampling fluctuation of the Gaussian variance of the 512 fields,
+common to all amplitudes because the seeds are the same. Beyond it the residual is $0.03$, $0.05$,
+$0.09$ per cent at $10^{-2}$, $1.5\times10^{-2}$, $2\times10^{-2}$, growing as $P_{\max}^2$: two loops (the
+map gives $\frac23\sigma_\zeta^4=0.09$ per cent for $\zeta$ at $2\times10^{-2}$). The loop expansion of the
+spectrum converges at every amplitude of the grid. The tail does not (next subsection): the two
+statements are compatible, and their difference is the point of the ladder.
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{../th2/fig/fig_oneloop.png}
+\caption{Left: correction to the power spectrum on the box: one loop of the map (lines; dotted: the 13
+part alone) and the all-order map on 512 Gaussian lattice fields (points, with the sampling error of the
+Gaussian part). Right: correction to the variance of $\Cbar(r_0)$; the offset of the points is the common
+sampling fluctuation discussed in the text.}\label{fig:th2loop}
+\end{figure}
+
+\paragraph*{What this says about the one-loop debate, and what it does not.} The debate
+\verify{Kristiano and Yokoyama, arXiv:2211.03395 and 2303.00341 (large one-loop correction to CMB-scale
+modes from a USR stage, sharp transitions); Riotto, arXiv:2301.00599 and Firouzjahi and Riotto,
+arXiv:2304.07801 (smooth transitions, no large correction); Fumagalli, arXiv:2305.19263 (boundary terms and
+total derivatives; correction to long modes volume suppressed); Braglia and Pinol, arXiv:2403.14558 and
+Kristiano and Yokoyama, arXiv:2405.12149 (cancellation by the consistency relation / tadpoles); Inomata,
+arXiv:2403.04682. Titles, claims and identifiers are from memory and are to be checked, none was fetched}
+is about modes far longer than the peak, $k\ll k_p$, with the loop cut at the USR modes, and about whether
+the ``13'' rescaling survives there. Three statements can be made from this section.
+(i) On the box nothing is large: the corrections above are under 3 per cent at every amplitude of the grid, with
+joins of width $\frac12$; one-loop perturbation theory for $\Pz$ is under control wherever the program
+measures it. (ii) The mechanism that removes the correction for $k\to0$ is visible at tree level here: the
+squeezed bispectrum obeys the consistency relation to $2\times10^{-4}$ once $k_L\lesssim10^{-4}k_S$
+(Sec.~\ref{sec:th2-inin}), so a mode far outside the feature sees the short modes only through a rescaling of
+coordinates, and the loop of Eq.~(\ref{eq:th2loop}), which assumes a Gaussian field at $N_b$ and the local
+$\frac5{12}$, does \emph{not} apply to it: the same long modes are those for which $\delta N$ from $N_b$ fails
+(Sec.~\ref{sec:th2-dn}). The uniform factor $1+\sigma^2/2$ is therefore a statement about modes with
+$k\gtrsim k_p/10$, not about the CMB. (iii) The box cannot decide the debate: its longest mode is $k_p/4$,
+inside the range that grows during USR; a box that could would need $k_{\rm box}\lesssim10^{-3}k_p$
+(beyond the dip of the spectrum), i.e.\ three more decades of dynamic range. What NR on this box can
+test is (i): the measured spectrum against Eq.~(\ref{eq:th2loop}), mode by mode, at the per cent level.
+
+\subsection{One-point statistics, the tails, and where each rung stops}\label{sec:th2-pdf}
+
+\paragraph*{Set-up.} Gaussian fields on $128^3$ points with the box's mode set
+($\langle|\zeta_{\bm n}|^2\rangle=\Pz(|\bm n|)/(4\pi|\bm n|^3)$, $0<|\bm n|\le32$, tree spectrum of run A/A2).
+The collective variable is $\Cbar(r_0)=4[\bar\zeta_{\rm ball}(r_0)-\bar\zeta_{\rm sphere}(r_0)]$, kernel
+$4j_2(kr_0)$, $r_0k_p=2.89$ (the M1 agent's choice); its variance is $1.107\,P_{\max}$ ($\sigma_{\cal C}=0.0333$,
+$0.0471$, $0.0744$, $0.1052$, $0.1289$, $0.1488$), as the M1 agent found. The rungs:
+\begin{description}
+\item[R0] Gaussian: $Q(\nu)=\frac12{\rm erfc}(\nu/\sqrt2)$.
+\item[R1] Edgeworth with the skewness: $Q+\varphi(\nu)\frac{S_3\sigma}{6}{\rm He}_2(\nu)$, $S_3$ from the in-in table.
+\item[R2] Edgeworth to next order, $+\varphi[\frac{S_4\sigma^2}{24}{\rm He}_3+\frac{S_3^2\sigma^2}{72}{\rm He}_5]$,
+with the one-loop variance.
+\item[R1f, R2f] the same information applied at field level: $\zeta=\zeta_g+\frac14(\zeta_g^2-\sigma^2)$ and
+$+\frac1{12}\zeta_g^3$ at every point, then $\Cbar$ of that field. They contain the same $\fnl$ ($\gnl$) as R1
+(R2) but resum them; they are what ``including $\fnl$'' means in most of the PBH literature.
+\item[R3] the all-order map (\ref{eq:th2map}) at every point.
+\item[R4] the M1 agent's one-patch stochastic $\delta N$ (for $\zeta$; not available for $\Cbar$).
+\end{description}
+The tails of R0, R1f, R2f, R3 are computed without tail noise: for each of $N$ Gaussian fields the
+component along the constraint, $\nu_g=\Cbar_{,g}(0)/\sigma$, is replaced by a value on a grid
+(Hoffman--Ribak; step $0.5$), $X_R(\nu_g)=\Cbar[\zeta_R](0)$ is evaluated, and
+$P(X_R>c)=\langle Q(\nu_g^*(c))\rangle_{\rm fields}$ with $X_R(\nu_g^*)=c$ (monotone interpolation); $N=256$
+($128$ at $1.5\times10^{-2}$, $2\times10^{-3}$, $10^{-3}$). Moments and spectra of the all-order map come from 512
+unconditioned fields (256 Gaussian fields and their sign flips).
+
+\paragraph*{Cumulants.} For the local map at tree level $S_3\equiv\kappa_3/\kappa_2^2=6A_2=\frac32$ and
+$S_4=48A_2^2+24A_3=5$ for $\zeta$. For $\Cbar(r_0)$ the exact lattice sums give $S_3=0.9963$, $S_4=2.720$ (the
+window lowers them). The shape dependence of the in-in bispectrum, $S_3=\frac{18}5\langle W_1W_2W_3\fnl\rangle$
+over pairs of box modes drawn with weight $P$, lowers $S_3$ further:
+\begin{center}\begin{tabular}{lcccccc}
+$P_{\max}$ & $10^{-3}$ & $2\times10^{-3}$ & $5\times10^{-3}$ & $10^{-2}$ & $1.5\times10^{-2}$ & $2\times10^{-2}$\\\hline
+$S_3$ of $\zeta$, tree, in-in & 1.449 & 1.459 & 1.470 & 1.476 & 1.480 & 1.482\\
+$S_3$ of $\Cbar(r_0)$, tree, in-in & 0.931 & 0.946 & 0.961 & 0.970 & 0.974 & 0.976\\
+$\fnl^{\rm eff}$ for $\zeta$ & 0.4025 & 0.4053 & 0.4083 & 0.4101 & 0.4110 & 0.4116\\
+$\fnl^{\rm eff}$ for $\Cbar(r_0)$ & 0.3894 & 0.3956 & 0.4019 & 0.4055 & 0.4072 & 0.4082\\
+$S_3$ of the field $u$, in $\zeta$ & $-0.051$ & $-0.041$ & $-0.030$ & $-0.023$ & $-0.020$ & $-0.018$\\
+$S_3$ of the field $u$, in $\Cbar$ & $-0.066$ & $-0.051$ & $-0.036$ & $-0.027$ & $-0.023$ & $-0.020$\\
+$S_3$ of $\Cbar$, lattice, all orders ($\pm0.006$) & 1.000 & 1.001 & 1.003 & 1.007 & 1.012 & 1.016\\
+\end{tabular}\end{center}
+(Monte Carlo error of the in-in weighting $0.004$.) The lattice value contains the loops of the map and
+not the bulk part; the fourth cumulant from the lattice is noisy at small amplitude ($2.9$ to $4.1$) and
+is not used.
+
+\paragraph*{Tails.} Fig.~\ref{fig:th2tail} is the prototype of the right panel of the headline figure. At
+$P_{\max}=10^{-2}$:
+\begin{center}\begin{tabular}{lcccccc}
+$\nu=\Cbar/\sigma$ & R0 & R1 & R2 & R1f & R2f & R3\\\hline
+5 & $2.9\times10^{-7}$ & $9.0\times10^{-7}$ & $1.7\times10^{-6}$ & $2.0\times10^{-6}$ & $2.5\times10^{-6}$ & $2.6\times10^{-6}$\\
+6 & $1.0\times10^{-9}$ & $4.6\times10^{-9}$ & $1.3\times10^{-8}$ & $2.5\times10^{-8}$ & $3.8\times10^{-8}$ & $4.2\times10^{-8}$\\
+7 & $1.3\times10^{-12}$ & $8.8\times10^{-12}$ & $3.9\times10^{-11}$ & $1.8\times10^{-10}$ & $3.6\times10^{-10}$ & $4.3\times10^{-10}$\\
+8 & $6.3\times10^{-16}$ & $6.1\times10^{-15}$ & $4.1\times10^{-14}$ & $8.3\times10^{-13}$ & $2.3\times10^{-12}$ & $3.1\times10^{-12}$\\
+9 & $1.2\times10^{-19}$ & $1.5\times10^{-18}$ & $1.6\times10^{-17}$ & $2.4\times10^{-15}$ & $1.0\times10^{-14}$ & $1.6\times10^{-14}$\\
+\end{tabular}\end{center}
+At $\nu=8$ the all-order tail of $\Cbar$ is $1.1\times10^{-14}$, $3.5\times10^{-14}$, $3.0\times10^{-13}$,
+$3.1\times10^{-12}$, $1.7\times10^{-11}$ for $P_{\max}=10^{-3}$ to $1.5\times10^{-2}$, against $6.3\times10^{-16}$:
+a factor 18 to $2.7\times10^4$. For $\zeta$ itself the enhancement is larger (the M1 agent's
+$1.0\times10^{-13}$ to $1.4\times10^{-8}$ at $8\sigma$): the window of $\Cbar$ removes part of the
+non-Gaussianity ($S_3=1.0$ against $1.5$). For $\zeta$, R3 here is the analytic tail of the map and R4 the
+M1 agent's corrected one-patch result; they agree to the 2 to 3 per cent the M1 agent reports
+(Fig.~\ref{fig:th2tail}, right; R4 is plotted in units of its own $\sigma_{\rm injected}$).
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{../th2/fig/fig_tail_proto_1e-2.png}
+\caption{Prototype of the right panel of the headline figure, $P_{\max}=10^{-2}$. Left: $P(\Cbar(r_0)>\nu\sigma)$
+for the rungs R0 to R3 and the field-level truncations (dashes); below, the ratio to R3. Dotted vertical line:
+$c_c/\sigma$ for $c_c=0.883$. Right: the same for $\zeta$ at a point, with the M1 agent's R4 (points;
+ratio to its own map prediction). The files \texttt{fig\_tail\_proto\_<tag>.png} hold the other five
+amplitudes.}\label{fig:th2tail}
+\end{figure}
+
+\paragraph*{Where each rung stops.} $\nu$ at which the tail of $\Cbar$ leaves the all-order one by a factor 2
+(in brackets: by 10 per cent):
+\begin{center}\begin{tabular}{lcccccc}
+$P_{\max}$ & $10^{-3}$ & $2\times10^{-3}$ & $5\times10^{-3}$ & $10^{-2}$ & $1.5\times10^{-2}$ & $2\times10^{-2}$\\\hline
+R0 & 5.1 (2.7) & 4.5 (2.3) & 3.8 (1.9) & 3.4 (1.8) & 3.1 (1.6) & 3.0 (1.5)\\
+R1 & 6.6 (4.2) & 6.0 (3.7) & 5.1 (3.2) & 4.5 (2.8) & 4.2 (2.5) & 4.0 (2.3)\\
+R2 & 7.8 (5.3) & 7.0 (4.9) & 6.1 (4.2) & 5.5 (3.8) & 5.2 (3.7) & 5.0 (3.5)\\
+R1f & 11.9 (6.9) & 10.0 (5.7) & 7.9 (4.4) & 6.6 (3.5) & 5.9 (3.1) & 5.5 (2.7)\\
+R2f & 19.8 (12.8) & 16.3 (10.3) & 12.4 (7.7) & $>10$ (6.1) & $>8.1$ (5.3) & $>7.1$ (4.7)\\\hline
+threshold $c_c/\sigma$ & 26.5 & 18.8 & 11.9 & 8.4 & 6.9 & 5.9\\
+\end{tabular}\end{center}
+The Edgeworth series' own estimate of its range, $\nu\simeq(6/S_3\sigma)^{1/3}$, is $5.8$, $5.1$, $4.4$, $3.9$,
+$3.6$, $3.5$: the series fails where its terms stop decreasing, and that is \emph{below} the threshold at
+every amplitude of the grid. Neither Edgeworth tail turns negative in the range; they are simply too small.
+The comparison with the threshold line is the result: at no amplitude does a perturbative rung (R0, R1,
+R2) reach the threshold with an error below a factor 2; the field-level quadratic truncation R1f does
+not either; the cubic one R2f is within a factor $1.2$ to $1.8$ for $P_{\max}\ge5\times10^{-3}$ and off by $3.6$ and $10$ at
+$2\times10^{-3}$ and $10^{-3}$. The
+ladder converges in the bulk (to 10 per cent up to $\nu\simeq2.5$ to $5$ for R1 and R2) and not at the
+collapse threshold, where the full map is needed.
+
+\subsection{Abundance rung by rung}\label{sec:th2-beta}
+
+\paragraph*{What was planned and what happened.} The plan was to pass conditioned lattice members of each
+rung through the analysis modules (\texttt{peaks.find\_peaks}, polish, \texttt{peaks.characterise},
+\texttt{threshold.classify} with the averaged criterion $\bar{\cal C}>\frac25$, \texttt{abundance.estimate}
+with the tail-density weights). The polish was replaced by one on the modes $|n_i|\le40$ after a registered
+test against \texttt{peaks.polish} (18 peaks: $\bar{\cal C}$ equal to $6\times10^{-5}$, $r_m$ to $2\times10^{-4}$).
+At $P_{\max}=10^{-2}$, 86 members in strata $\nu_t=5.5$ to $9$:
+\begin{center}\begin{tabular}{lcccc}
+rung & events & type II & probit $\nu_c$ & probit width\\\hline
+R0 & 54 & 0 & $5.8\pm1.0$ & 4.4\\
+R1f & 62 & 6 & $-0.1\pm13$ & 12.5\\
+R2f & 65 & 11 & $2.3\pm5$ & 7.0\\
+R3 & 67 & 12 & $3.7\pm2.5$ & 4.5\\
+\end{tabular}\end{center}
+\emph{This does not define an abundance.} There is no threshold inside the sampled range: the collapse
+fraction is $4,7,9,9,6,9,8$ of 12 per half-$\sigma$ bin for the Gaussian rung, the estimator's sum is
+dominated by its two lowest strata ($n_{\rm eff}=2.6$ to $4.6$), and the resulting numbers
+($\beta\sim10^{-7}$) are artefacts of where the strata begin. The cause is visible in the members: the
+non-linear averaged compaction of the located peak lies on a plateau. For R0 the mean linear $\Cbar$ of the
+peak rises from $0.65$ to $0.94$ across the bins while the mean non-linear $\bar{\cal C}$ is $0.395$, $0.400$,
+$0.412$, $0.414$, $0.408$, $0.419$, $0.409$, with a scatter of $0.02$ to $0.03$ between members and a largest
+value $0.46$; for R3 it falls again at the top ($0.390$) where type II sets in. The criterion value $\frac25$ lies
+inside that scatter for every $\nu$ from $5.5$ to $9$. The M1 agent's mean-profile thresholds are consistent
+with this: at its Gaussian threshold the mean profile has ${\cal C}(r_m)=0.639$, a few per cent from the
+type-II value $\frac23$, i.e.\ $\bar{\cal C}=\frac25$ is reached only near the maximum that $\bar{\cal C}$ can take for
+this profile. With a peaked spectrum and the radius chosen by the maximum of $\Cbar$, the averaged
+criterion with $\frac25$ \verify{K5: Escriv\`a, Germani and Sheth 2020, averaged compaction $2/5$: which radius,
+which average} does not separate collapsing from non-collapsing peaks. This is reported to the
+estimator and M1 agents and the orchestrator; it is not a statement about the rungs. The pipeline runs
+at other amplitudes were withdrawn.
+
+\paragraph*{What is reported instead.} To compare rungs the criterion must be the same function for all
+of them and must be sharp. The numbers below use one threshold on the collective variable,
+\begin{equation}
+\beta_R\equiv P_R\big(\Cbar[\zeta_R](r_0)>c_c\big),\qquad c_c=0.883,\label{eq:th2beta}
+\end{equation}
+where $c_c=\nu_c\sigma$ of the M1 agent's Gaussian mean-profile criterion (the same at all amplitudes to
+$10^{-4}$). It is a probability per point of the smoothed field, not multiplied by a mass ratio or a
+number of Hubble patches (both of order one and common to the rungs). It isolates what the rungs differ
+in, the statistics of $\zeta$; it does not contain the change of the profile under the map, which lowers
+the threshold further in the M1 agent's mean-profile estimate (last line of the table).
+\begin{table}[h]
+\caption{$\log_{10}\beta_R$, Eq.~(\ref{eq:th2beta}), from the PDF runs. Last column: $P_{\max}$ at which
+$\beta_R=2.6\times10^{-15}$, the value DESIGN section 2.6 quotes for $f_{\rm PBH}=1$ at $10^{-12}M_\odot$
+\protect\verify{K7}, by interpolation of $\log_{10}\beta$ in $1/P_{\max}$.}\label{tab:th2beta}
+\begin{ruledtabular}
+\begin{tabular}{lccccccc}
+$P_{\max}$ & $10^{-3}$ & $2\times10^{-3}$ & $5\times10^{-3}$ & $10^{-2}$ & $1.5\times10^{-2}$ & $2\times10^{-2}$ & $P_{\max}(f_{\rm PBH}=1)$\\\hline
+R0 Gaussian & $-154.9$ & $-78.2$ & $-32.1$ & $-16.6$ & $-11.4$ & $-8.8$ & $1.150\times10^{-2}$\\
+R1 Edgeworth & $-152.2$ & $-76.3$ & $-30.7$ & $-15.6$ & $-10.5$ & $-8.0$ & $1.070\times10^{-2}$\\
+R2 Edgeworth & $-150.4$ & $-74.7$ & $-29.5$ & $-14.7$ & $-9.8$ & $-7.4$ & $1.006\times10^{-2}$\\
+R1f field level, $\fnl$ & $-119.7$ & $-60.5$ & $-25.0$ & $-13.1$ & $-9.1$ & $-7.0$ & $8.86\times10^{-3}$\\
+R2f field level, $\gnl$ & $-115.4$ & $-58.2$ & $-24.0$ & $-12.5$ & $-8.7$ & $-6.7$ & $8.48\times10^{-3}$\\
+R3 $\delta N$, all orders & $-114.4$ & $-57.7$ & $-23.8$ & $-12.4$ & $-8.6$ & $-6.7$ & $8.38\times10^{-3}$\\\hline
+$Q(\nu_c)$, mean profile, Gaussian (M1) & $-154.4$ & $-77.9$ & $-32.0$ & $-16.6$ & $-11.4$ & $-8.8$ & $1.147\times10^{-2}$\\
+$Q(\nu_c)$, mean profile with map (M1) & $-88.7$ & $-45.0$ & $-18.7$ & $-9.9$ & $-6.9$ & $-5.4$ & $6.53\times10^{-3}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+Reading of Table~\ref{tab:th2beta} and Fig.~\ref{fig:th2beta}:
+\begin{itemize}
+\item The amplitude that gives $f_{\rm PBH}=1$ moves from $1.15\times10^{-2}$ (Gaussian) to $8.4\times10^{-3}$
+(all orders): a factor $0.73$ in $P_{\max}$. The Edgeworth rungs recover 26 and 46 per cent of that shift, the
+field-level truncations 85 and 97 per cent.
+\item At fixed amplitude the rungs differ by decades: at $10^{-2}$, $\beta$ is $10^{-16.6}$, $10^{-15.6}$,
+$10^{-14.7}$, $10^{-13.1}$, $10^{-12.5}$, $10^{-12.4}$: the Gaussian rung is low by $4.2$ decades, R1 by $3.2$,
+R2 by $2.3$, the quadratic field-level map by $0.7$, the cubic by $0.15$. At $10^{-3}$ the Gaussian rung is
+low by 40 decades.
+\item $\log_{10}\beta_{R3}$ is linear in $1/P_{\max}$ over the whole grid to 1 per cent (slope $-0.1135$): the
+all-order tail at $c_c$ is a Gaussian tail with the threshold lowered from $0.883$ to $0.761$. A one-number
+summary of Case I is therefore ``$\Cbar$ threshold lower by 14 per cent'', and not an $\fnl$.
+\item Sensitivity to the criterion: $\dd\log_{10}\beta/\dd\ln c_c=-31$ (R0) and $-19$ (R3) at $10^{-2}$; one per
+cent in $c_c$ is $0.2$ to $0.3$ decades in $\beta$ and 2 per cent in $P_{\max}(f_{\rm PBH}=1)$. The M1 agent's
+mean-profile estimate with the map, where the profile change lowers the threshold as well, gives
+$6.5\times10^{-3}$: the criterion moves the answer as much as the statistics do. The headline of the paper
+should compare rungs at one stated criterion and show the criterion dependence separately.
+\item The pole of the map at $\zeta_g=2$ plays no role in $\beta$ on this grid. At $2\times10^{-2}$ it is at
+$10.4\,\sigma_\zeta$ of the box's mode set (the M1 agent's weight for trapped patches: $1.7\times10^{-24}$),
+against $\beta_{R3}=10^{-6.7}$; no cell of any free or conditioned field came within reach of it (none
+trapped up to the top of the $\nu$ grid). The M1 agent's mean profile at the threshold has $\zeta=0.74$ to $0.82$ at the centre. The pole
+would matter for $P_{\max}\gtrsim0.1$, where $\zeta_g=2$ is within $5\sigma$.
+\end{itemize}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{../th2/fig/fig_beta.png}
+\caption{Left: $\log_{10}\beta_R$ of Eq.~(\ref{eq:th2beta}) against $P_{\max}$ for the rungs; crosses: $Q(\nu_c)$
+of the M1 agent's mean profile with the map; grey line: $2.6\times10^{-15}$. The two smallest amplitudes are
+below the frame (Table~\ref{tab:th2beta}). Right: each rung relative to R3.}\label{fig:th2beta}
+\end{figure}
+
+\subsection{The variables of the NR slice: $\delta\phi$ and $\zeta_{\rm S}$}\label{sec:th2-slice}
+
+The gauge map of the code's variables is TH-1's (Sec.~\ref{sec:pt-linear}); TH-1 had not committed it when
+this was written, so what follows is derived here in the separate-universe limit and must be reconciled
+with TH-1's result, in particular for the residual gauge mode of the initial slice.
+
+\paragraph*{$\zeta_{\rm S}$ is of order $\epsilon_1\zeta$.} In geodesic slicing every patch has the same proper
+time, and $\dd\ln a_{\rm loc}/\dd t=H_{\rm loc}=[V/(3-\phi_N^2/2)]^{1/2}$. At fixed proper time and first
+order, with $u=-\delta\phi/\phi_N$ and $\phi_{NN}=(\epsilon_1-\eta_H)\phi_N$,
+\begin{equation}
+\frac{\dd\zeta_{\rm S}}{\dd N}=\delta\ln H=\frac{V'}{2V}\delta\phi+\frac{\phi_N\,\delta\phi_N}{2(3-\epsilon_1)}
+=\epsilon_1\Big(u-\frac{u_N}{3-\epsilon_1}\Big),\qquad
+\zeta_{\rm S}(N)=\zeta_{\rm S}(N_*)+\int_{N_*}^N\epsilon_1\Big(u-\frac{u_N}{3-\epsilon_1}\Big)\dd N' .\label{eq:th2zs}
+\end{equation}
+(The two $\eta_H$ terms cancel.) The initial value is the slice's $\chi$ perturbation, itself of order
+$\epsilon_1$ (\texttt{sf\_inflation.slice\_transfer}: $\delta\chi/\chi=2\Psi$, $\Psi\propto\epsilon_1$). In Case I
+$\epsilon_1=1.5\times10^{-3}$ at $N_*$ and falls as $\ee^{-2\int\eta_H}$ to $10^{-8}$--$10^{-7}$ at the end of USR, while
+$u$ grows; the integrand is largest near $N_*$, where $u$ is still small. Hence
+$\zeta_{\rm S}=O(10^{-4}\text{--}10^{-3})\times\zeta$, Gaussian to the order considered (it is linear in
+the field at early times), and it carries no information on the tail. This agrees with what the M1
+agent saw in its smoke members (the first-order reading has skewness $0.02\pm0.04$ where $\zeta$ has
+$0.21$): on the NR slice the curvature perturbation lives in $(\phi,\Pi)$, and the non-Gaussianity of the
+reader's $\zeta$ comes from the map $\Delta N_{\rm bg}$, Eq.~(\ref{eq:zeta}). \tbd{$\Pz$ of $\zeta_{\rm S}$ on the
+box from Eq.~(\ref{eq:th2zs}) with TH-1's initial slice: not computed here.}
+
+\paragraph*{$\delta\phi$.} With $\epsilon_1\to0$ the geodesic slices started flat stay flat (the lapse of the
+flat gauge differs from 1 at order $\epsilon_1$), so $\delta\phi$ of the NR slice is the flat-gauge field up
+to $O(\epsilon_1)$, and its ladder is short:
+\begin{itemize}
+\item R0 is exact for all modes that did not feel the first join: the field equation is linear
+(Sec.~\ref{sec:th2-wands}). The tree-level bispectrum of $u=-\delta\phi/\phi_N$ is the bulk part of
+Table~\ref{tab:th2fnl}: $\fnl^{u}$ between $-0.033$ and $+0.001$ on the box at late times, below $0.05$ in
+magnitude for $N>1.5$, from the $\dd\epsilon_2/\dd N$ vertex of the first join (i.e.\ from $V'''$ there).
+\item Its skewness on the box, weighted as in Sec.~\ref{sec:th2-pdf}: $S_3^{u}=-0.051$ ($P_{\max}=10^{-3}$) to
+$-0.018$ ($2\times10^{-2}$), against $1.5$ for $\zeta$; R1 for $\delta\phi$ is that number; no higher rung is needed below the precision of any
+foreseeable ensemble.
+\item Prediction for NR: the one-point PDF of $\delta\phi$ at every dump after $N\simeq1.5$ is Gaussian
+to $|S_3\sigma|=0.002$ to $0.0035$ (largest at $2\times10^{-2}$; $0.0032$ at $10^{-2}$), while that of the reader's $\zeta$ is
+strongly skewed. A departure would be a non-linearity that the separate-universe rungs do not
+contain (gradients, constraints, back-reaction at order $\epsilon_1$), which is the object of the program.
+\end{itemize}
+The time-dependent $\fnl$ of the comoving $\zeta$ (Fig.~\ref{fig:th2fnl}, right) is therefore not directly
+an NR observable: the reader's $\zeta$ is by construction the final one, and the field has
+$\fnl^{u}\simeq0$. The left panel of the headline figure should show $\Pz(k,N)$ of $\delta\phi$ (TH-1) and
+either $\fnl^{u}(N)$, a null test at the level $0.05$, or the comoving $\fnl(N)$ reconstructed from the NR
+fields through Eq.~(\ref{eq:th2redef}), $\zeta=u+\frac{\epsilon_2}4u^2+uu_N$, which is a statement about the
+map, not about the dynamics. This is a proposal to the orchestrator.
+
+\subsection{Summary of the rungs, open items, and what is needed from others}\label{sec:th2-sum}
+
+\paragraph*{Summary.}
+\begin{enumerate}
+\item Case I is one quadratic potential after the first join; $\delta\phi$ is Gaussian there and
+$\zeta=-2\ln(1-\zeta_g/2)$ exactly, with the $\frac12$ equal to the growth exponent of $\phi_N$ on the final
+attractor ($-\eta_H^{\rm final}$). $\fnl=\frac5{12}$, $\gnl=\frac{25}{108}$, $\taunl=\frac14$.
+\item In-in (R1): $\fnl=0.384$ to $0.417$ on the box, local; all of it is the redefinition term
+$\frac5{12}\epsilon_2$; the bulk part ($|\fnl|\le0.033$) is the bispectrum of $\delta\phi$. Checked against the
+consistency relation ($2\times10^{-4}$), Maldacena's slow-roll value, and the analytic family
+$\frac52h^2/(h-6)^2$, whose limit $h\to-\infty$ is the $\frac52$ of the sharp end.
+\item $\delta N$ (R2, R3): derivatives reproduce the map to six digits; the all-order map to $0.3$--$0.4$ per cent.
+\item One loop on the box: $(0.98$ to $1.5)\,P_{\max}$ relative correction, under 3 per cent everywhere; says
+nothing about CMB-scale modes.
+\item Tails: the perturbative rungs fail by a factor 2 at $\nu=3$ to $8$, always below the threshold; the
+all-order map is required. $P_{\max}(f_{\rm PBH}=1)$ at one stated criterion: $1.15\times10^{-2}$ (R0),
+$1.07\times10^{-2}$ (R1), $1.01\times10^{-2}$ (R2), $8.9\times10^{-3}$ (R1f), $8.5\times10^{-3}$ (R2f),
+$8.4\times10^{-3}$ (R3).
+\item The averaged-compaction criterion at $\frac25$, as implemented, has no sharp threshold on lattice
+members of this spectrum.
+\end{enumerate}
+
+\paragraph*{Not done, or weak.} (a) The abundance through the full peak pipeline (previous subsection).
+(b) R4 for $\Cbar$: the one-patch reference gives $\zeta$ at a point only. (c) M0 and M2. (d) The spectrum of
+$\zeta_{\rm S}$ with the true initial slice. (e) Loops beyond the map: the one-loop spectrum of the field
+itself from the first join (the bulk vertex) was not computed; it is of relative order
+$(\fnl^u)^2\sigma^2<10^{-5}$ and was neglected. (f) The stochastic kicks during USR (the difference between R3
+and R4) enter only through the M1 agent's numbers. (g) The $h=-200$ member of the sharp family agrees to
+$3.4$ per cent only. (h) The literature items marked \texttt{verify} were written from memory; none was
+fetched.
+
+\paragraph*{Needed.} From TH-1: the exact map between the comoving $\zeta$, $\zeta_{\rm S}$ and $\delta\phi$ on
+the NR slice with the initial slice's gauge mode, to replace the separate-universe argument of
+Sec.~\ref{sec:th2-slice}, and $\Pz(k,N)$ of $\delta\phi$ on the box for the left panel. From the estimator
+agent (\texttt{delta/pbh-ng}): use of the table \texttt{inin\_<tag>.npz} as the template; the expected
+measurement is a local amplitude $1$ for the reader's $\zeta$ and $-0.01$ to $-0.03$ (equilateral, near $k_p$)
+for $\delta\phi$; an estimate of the error on $\fnl$ per member, to decide whether the bulk part is
+measurable; and a decision on the collapse criterion (the plateau). From the M1 agent: R4 for $\Cbar(r_0)$
+(the one-patch reference applied to the smoothed variable, or its conditional version), and the
+dependence of its mean-profile threshold on the profile under the map, which is the 30 per cent
+difference between $8.4\times10^{-3}$ and $6.5\times10^{-3}$.
+
+\paragraph*{Proposed corrections to DESIGN (for the orchestrator; DESIGN was not edited).} Section 4: for M1
+the all-order form is $-2\ln(1-\zeta_g/2)$, not $-\frac13\ln(1-3\zeta_g)$; the latter is the limit
+$h\to-\infty$ of the family (\ref{eq:th2cai}) and applies to M0-type sharp ends only; a tanh join of
+$\eta_H$ of any width does not reach it ($\eta_H:3\to0$ gives $\frac58$). Section 2.5: the averaged
+criterion needs a definition with a sharp threshold on lattice peaks before any $\beta$ is quoted.
+Headline figure, left panel: Sec.~\ref{sec:th2-slice}.
+
+\begin{table}[h]
+\caption{Registered runs of this section (\texttt{tracks/orch/runs/<id>/manifest.json}); all scouting, gate
+G0, 16 cores of the processor lane.}\label{tab:th2runs}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+label & run id & content\\\hline
+A & \texttt{orch-20261204-153807-0abe7f0} & in-in, sharp family; Case I at $5\times10^{-3}$, $10^{-2}$, $2\times10^{-2}$\\
+A2 & \texttt{orch-20261204-173833-267b3ca} & in-in, Case I at $10^{-3}$, $2\times10^{-3}$, $1.5\times10^{-2}$\\
+B & \texttt{orch-20261204-161016-96f5ede} & $\delta N$ derivatives and map, $5\times10^{-3}$, $10^{-2}$, $2\times10^{-2}$\\
+P & \texttt{orch-20261204-162332-3c19c61} & polish test\\
+C & \texttt{orch-20261204-172246-046b69b} & abundance pipeline at $10^{-2}$ (no threshold found)\\
+D1 & \texttt{orch-20261204-174006-1cb018f} & one-point statistics, loop, tails: $5\times10^{-3}$, $10^{-2}$ ($2\times10^{-2}$ not used)\\
+D2 & \texttt{orch-20261204-175257-312bbbc} & the same, $2\times10^{-2}$\\
+D3 & \texttt{orch-20261204-175609-85a0575} & the same, $10^{-3}$, $2\times10^{-3}$, $1.5\times10^{-2}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
