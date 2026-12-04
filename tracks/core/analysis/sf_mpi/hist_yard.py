@@ -36,6 +36,36 @@ def col_dist(p1, p2):
     return rel.max(axis=0), np.abs(a - b).max(axis=0), den.max(axis=0)
 
 
+def field_rows(ref, other, y1, y2):
+    """per dump and field: [dump, field, largest |difference| of other to ref, the same over the
+    rms of the field (D), Y1, Y2 formed like D, the difference in units of eps max|field| (eps
+    = 2^-52), holds as written (D <= 1e-13 or D <= 10 max(Y1, Y2)), holds with the absolute
+    floor of 4 eps max|field| beside it]"""
+    rows = []
+    o = T.outputs(ref)
+    for name in sorted(k for k in o if T.is_dump(k)):
+        a, _ = T.read_dump(o[name])
+
+        def rd(d):
+            p = os.path.join(d, name)
+            return T.read_dump(p)[0] if os.path.exists(p) else None
+        b, c1, c2 = rd(other), rd(y1), rd(y2)
+        if b is None:
+            continue
+        for f in T.FIELDS:
+            if f not in a or f not in b:
+                continue
+            sc = float(np.std(a[f])) or float(np.max(np.abs(a[f]))) or 1.0
+            mag = float(np.max(np.abs(a[f])))
+            dabs = float(np.max(np.abs(a[f] - b[f])))
+            yy = [float(np.max(np.abs(a[f] - c[f])))/sc if (c is not None and f in c) else 0.0 for c in (c1, c2)]
+            ulps = dabs/(2.0**-52*mag) if mag > 0 else 0.0
+            d = dabs/sc
+            written = d <= 1e-13 or d <= FACTOR*max(yy)
+            rows.append([name, f, dabs, d, yy[0], yy[1], ulps, bool(written), bool(written or ulps <= 4.0)])
+    return rows
+
+
 def main():
     out, yard = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
     os.makedirs(out, exist_ok=True)
@@ -67,6 +97,20 @@ def main():
                "column %d, where Y1 %.1e, Y2 %.1e; largest D/Y %.2g in column %d)"
                % (base, name, len(rows), big[2], big[0], big[3], big[4],
                   worst[2]/max(worst[3], worst[4], 1e-300), worst[0])] = ok
+    fres = {}
+    for base in bases:
+        d = lambda t: os.path.join(yard, base + "_" + t)   # noqa: E731
+        rows = field_rows(d("s1l"), d("m4"), d("y1"), d("y2"))
+        fres[base] = rows
+        late = [r for r in rows if not r[0].endswith("00000.dump") and max(r[4], r[5]) > 0]
+        wr = max((r[3]/max(r[4], r[5]) for r in late), default=0.0)
+        first = [r for r in rows if r[0].endswith("00000.dump")]
+        ck["%s fields, as written (D <= 10 max(Y1, Y2) or D <= 1e-13 of the rms): fails in %d of %d parts; largest "
+           "D/Y after the slice %.3g; at the slice largest difference %.2g eps max|field|"
+           % (base, sum(not r[7] for r in rows), len(rows), wr, max((r[6] for r in first), default=0.0))] = all(
+               r[7] for r in rows)
+        ck["%s fields, with the absolute floor 4 eps max|field| beside the rule" % base] = all(r[8] for r in rows)
+    res["fields"] = fres
     json.dump(dict(checks=ck, numbers=res, all_ok=all(ck.values())), open(os.path.join(out, "hist_yard.json"), "w"),
               indent=1)
     from nrpic import figstyle as fs
