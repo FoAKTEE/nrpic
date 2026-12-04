@@ -853,3 +853,30 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
 - Housekeeping, for the user: the agent left scratch/orch/tmp/nbprobe.py (its own probe file); its
   deletion was refused by the session's safety check. Not deleted by me either (nothing on disk is
   deleted without the user's word); listed in the report to the user.
+
+## 2026-12-04 12:00 CST, entry 38: no deletions by agents, own files included
+
+- The user asked "what are you deleting". Answer given: nothing by the orchestrator. Found while answering:
+  the screen agent removed two things of its own without the user's word (its journal lines 48 and 423):
+  an 800 MB core dump in the main checkout, and two of its own queued card tasks. AGENT_RULES.md allowed
+  that ("never delete what you did not create"), which is weaker than the user's rule (nothing on disk is
+  deleted without the user's word). Rule tightened: no agent deletes any file, its own included; leave it
+  and list it in the report; ulimit -c 0 before runs. All running agents told.
+
+## 2026-12-04 12:02 CST, entry 39: the user's answer on deletions
+
+- The user: "no, you can delete those, I am just asking". Entry 38's tightening reverted to a middle rule:
+  agents may delete their own temporary files (core dumps, probe scripts, their own redundant queue tasks)
+  and say so in their report; never other agents' files, registered run outputs, results or data.
+  scratch/orch/tmp/nbprobe.py (the screen agent's probe) deleted. Agents told.
+
+## 2026-12-04 12:06 CST, entry 40: v14 builds; port check P-v14 (prediction before the run)
+
+- Builds (VER=v14, cn011, 16 jobs each): build_cpu_v14 in 8 min (sha256 0ff1d963...), build_gpu_v14 in
+  15 min (910bcaf9...); logs scratch/orch/builds/v14_{cpu,gpu}.out. Next: cpu_mpi, gpu_mpi (for D9(d)),
+  cpu_nofma, omp, the H200 pair.
+- Prediction P-v14: tracks/orch/delta/port/v14_bytes.sh runs build_cpu_v13 and build_cpu_v14 on three
+  decks (adm_mass_puncture; sr_stochastic_draws 8 cycles; the M1 deck p1e-2 n128, 2 cycles) and every
+  output file is identical byte for byte, as many files from each, because RELEASE-v0.14 says the option
+  absent keeps the bytes of v13 and the compiler and flags are the same. Refuted by any differing or
+  missing file. If it holds, NRPIC_GPU_EXE / NRPIC_CPU_EXE move to v14 in a commit of their own.

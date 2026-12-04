@@ -61,4 +61,6 @@ references and checks the implementation independently (decision 0010, consequen
 
 ## Never
 - edit `athenak/src/` (only core writes it, decision 0010; on Delta: the core-role agents above); `pkill`/`killall` (kill by PID or step
-  id); delete what you did not create; contact anyone outside; put personal details anywhere.
+  id); delete other agents' files, registered run outputs, results or data (your own temporary files
+  may go: core dumps, probe scripts, your own redundant queue tasks; say so in your report; the user,
+  journal entry 39; `ulimit -c 0` before every run); contact anyone outside; put personal details anywhere.
