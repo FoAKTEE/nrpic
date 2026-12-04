@@ -14,7 +14,7 @@ branch delta/pbh-collapse. Priority BELOW S6 (S6 blocks the abundance itself).
 
 What exists and is NOT asked for (read at bb3ec3b9c, release core-v0.13): `dyn_grmhd` coupled to Z4c
 through Tmunu (`dyn_grmhd.cpp:412-470`, `z4c_tasks.cpp:51-59`), built whenever a deck has `<mhd>` with
-`<z4c>` (`meshblock_pack.cpp:219-230`); the ideal gas with gamma = 4/3 and a tracer rest mass as the
+`<z4c>` (`meshblock_pack.cpp:220-231`); the ideal gas with gamma = 4/3 and a tracer rest mass as the
 radiation fluid (tested on a shock tube against the exact p = e/3 solution, run
 orch-20261204-152922-b95636c: plateau within 3e-4, no change from tracer density 1e-4 to 1e-12);
 periodic boxes, refinement, the cosmological lapse options, `<z4c_guard>`, `dt_lightspeed`, the finder in
