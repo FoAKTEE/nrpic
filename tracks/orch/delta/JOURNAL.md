@@ -527,3 +527,19 @@ defect:
   orbit is equatorial (Q = 3.7e-32, theta = pi/2), so its theta turning points are rounding events;
   no test reads them. D4(a) HOLDS as a port test with these notes. The tracked json is untouched (the
   npz are ignored by git, copied in place for the tests).
+
+## 2026-12-04 08:18 CST, entry 25: prediction P-D9c-tri (Track F's mesh on A100-40GB)
+
+D9(c), first half: `bench/d9c_triple_a100.cases` with scaling_mpi.sh (now samples every card of the
+case's nodes into gpumem.csv; peak_MiB = largest rise over the run) on the two-node A100 lane 24974001,
+MPI build gpu_mpi_v13. anta's numbers (core-20261120-220612-431e9b8) are from cards of at least 80 GB.
+D9(d), the stochastic deck on several cards, waits for core-v0.14 (HANDOFF), so the production
+deck's own MPI scaling cannot be measured before then.
+P-D9c-tri, each clause separately:
+(a) tri_m8_2 exits 0, peak per card 28000 to 33000 MiB (anta 30349), rate within a factor 2 of
+    anta's 1681 MeshBlock-cycles/s (zone-cycles/s / 4096);
+(b) tri_m8_4 exits 0, peak at most 17000 MiB, rate above tri_m8_2's;
+(c) tri_m16_4 exits 0, peak per card at most 33000 MiB (anta 57521 on two cards), rate at least 2026;
+(d) tri_m16_8 (two nodes) exits 0 and its rate exceeds tri_m16_4's;
+(e) tri_m8_1 aborts for card memory (exit not 0), the m/8 mesh needs two A100-40GB.
+Consequence for Track F if (c)-(e) hold: on Delta the m/16 mesh needs four A100 or two H200 cards.
