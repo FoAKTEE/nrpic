@@ -869,3 +869,14 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   agents may delete their own temporary files (core dumps, probe scripts, their own redundant queue tasks)
   and say so in their report; never other agents' files, registered run outputs, results or data.
   scratch/orch/tmp/nbprobe.py (the screen agent's probe) deleted. Agents told.
+
+## 2026-12-04 12:06 CST, entry 40: v14 builds; port check P-v14 (prediction before the run)
+
+- Builds (VER=v14, cn011, 16 jobs each): build_cpu_v14 in 8 min (sha256 0ff1d963...), build_gpu_v14 in
+  15 min (910bcaf9...); logs scratch/orch/builds/v14_{cpu,gpu}.out. Next: cpu_mpi, gpu_mpi (for D9(d)),
+  cpu_nofma, omp, the H200 pair.
+- Prediction P-v14: tracks/orch/delta/port/v14_bytes.sh runs build_cpu_v13 and build_cpu_v14 on three
+  decks (adm_mass_puncture; sr_stochastic_draws 8 cycles; the M1 deck p1e-2 n128, 2 cycles) and every
+  output file is identical byte for byte, as many files from each, because RELEASE-v0.14 says the option
+  absent keeps the bytes of v13 and the compiler and flags are the same. Refuted by any differing or
+  missing file. If it holds, NRPIC_GPU_EXE / NRPIC_CPU_EXE move to v14 in a commit of their own.
