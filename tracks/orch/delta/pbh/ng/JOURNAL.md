@@ -334,3 +334,15 @@ spectrum by 1 to 2 per cent, below the error.
   a result): the reader runs in 64 s per member with 8 dumps on one core, the table potential covers the
   end surface N* + 12, no script error. No number of it is quoted; the predictions of entry 7 stand as
   written (I saw that member's spectrum ratios; they are the M1 agent's known seed).
+
+## Entry 10 (2026-12-04 12:00): rule change (no deletion at all); what it changes here
+
+Orchestrator's rule, effective now (AGENT_RULES.md at delta/port 67c865014, merged): nothing on disk is
+deleted, my own files included; `ulimit -c 0` before every run. Consequences: the plan of entries 4 and 8 to
+delete the raw dumps of 15 of every 16 members after reduction is WITHDRAWN; all dumps of my members stay
+(M0 16.1 GB, M1 five amplitudes 172 GB: 188 GB when all have run, inside the 200 GB limit), and they are
+listed in the report as removable by the user. 1.5e-2 stays out of the queue for the same reason. My driver
+scripts now start with `ulimit -c 0` (the card tasks run through `_athena_job.sh`, which sets it). For the
+record: before the rule I ran one `rm -rf` on a debug directory of my own that did not yet exist
+(`scratch/orch/tmp/pbh-ng/dbg_red`, entry 9); nothing was removed.
+Still no card: the A100 lane's projected start has moved from 12:33 to 13:16.
