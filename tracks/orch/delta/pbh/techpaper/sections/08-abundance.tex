@@ -1,0 +1,43 @@
+% Owner: orchestrator (from the analysis agent's branch delta/pbh-analysis and the screening branch).
+\section{Abundance: sampling, allocation, errors}\label{sec:abundance}
+\owner{orchestrator, from branches delta/pbh-analysis and delta/pbh-screen}
+
+\paragraph*{Estimator.} Conditioning on the linear compaction $\nu$ of one patch, translation-mixture
+weight (DESIGN (3.3)); exact for $E_p[F\,;S]$ with $S$ the event that some centre has $\nu_x$ in the
+support of the sampling density (DESIGN 14, two independent readings); control identity
+$E_q[wN_{\rm in}]=N_xQ(\nu_{\rm lo})$; grid and shell-table requirements of DESIGN 14 item 4.
+Phase A (run orch-20261204-135344-db43c2e): unbiased at $\nu=4,6,8$ on $128^3$ Gaussian fields
+(pulls $-0.88$, $-0.15$, $+0.96$); the naive weight $\phi/g(\nu_0)$ is biased low by $10^{-4}$ with a
+normal-looking effective sample size.
+
+\paragraph*{Allocation and honest errors} (run orch-20261204-143645-77ba97d, journal of
+delta/pbh-analysis entries 6--9). Strata of width 0.25 on $[5,11)$ and an open top one, $\nu_t$ drawn
+from the Gaussian tail inside each; two scouting members per stratum, then batches of 48 by Neyman
+allocation on a probit fit of $p_{\rm coll}$; strata holding at most 5 per cent of the fitted sum get no
+members beyond scouting and their share is taken from the fit and quoted separately; the interval is
+the ``anchored'' one (Beta posterior per stratum with one pseudo-observation at the fitted
+probability, event sizes resampled, central 99.73 per cent). On a synthetic sigmoid of width $w_c$
+(single patch, $\nu_c=8$, 200 replicas):
+
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$w_c$ & members & scatter [dex] & anchored coverage & plain $\pm3$ s.e. & mean/exact \\
+\hline
+0.1 & 192 & 0.062 & 1.000 & 0.990 & $1.018\pm0.010$ \\
+0.2 & 384 & 0.118 & 0.985 & 0.970 & $1.034\pm0.026$ \\
+0.2 & 768 & 0.087 & 0.995 & 0.990 & $1.010\pm0.016$ \\
+0.3 & 768 & 0.192 & 0.980 & 0.930 & $1.148\pm0.052$ \\
+0.3 & 1536 & 0.152 & 0.970 & 0.940 & $1.091\pm0.033$ \\
+\end{tabular}
+\end{ruledtabular}
+Cells that fail the study's own criteria (coverage $\ge0.95$ at every count; mean within 3 s.e.m.
+plus 2 per cent): $w_c=0.2$ at 192 members (0.935), $w_c=0.3$ at 192 and 384 members, and the mean at
+$w_c=0.3$, 384 members ($1.530\pm0.129$). Members per amplitude for 0.15 dex and coverage $\ge95$ per
+cent: 192 ($w_c=0.1$), 384 (0.2), 1536 (0.3). Caveats: the synthetic $p_{\rm coll}$ is an exact probit,
+so the 5 per cent model share was tested against its own model; on the lattice the fitted width of
+``member has an event'' is wider than the functional's.
+
+\paragraph*{Without the source change: screened strata} (DESIGN 13.2, branch delta/pbh-screen).
+\tbd{bit-exactness of the twin, timing, the $10^6$-seed test, strata table}
+
+\paragraph*{Results.} \tbd{P1, X1}

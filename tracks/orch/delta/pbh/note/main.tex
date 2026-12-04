@@ -2,8 +2,9 @@
 % Every number comes from a registered run named in the Numerical ledger (Appendix C, and ledger.md);
 % \tbd{...} marks a blank that a run will fill. "First" is not written until the knowledge-base
 % checks K1-K4 are back and read by the user.
-\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
-\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs}
+% Target: Physical Review X (the user's decision 2026-12-04; DESIGN section 15). Technical record: ../techpaper/.
+\documentclass[aps,prx,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,bm}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
 \newcommand{\Mpl}{M_{\rm Pl}}
@@ -37,6 +38,18 @@ simulated slice with published radiation-era thresholds, and quantify the depend
 \end{abstract}
 
 \maketitle
+
+% PRX requires a popular summary (separate field at submission); drafted here so it is tracked.
+% \section*{Popular summary}
+% \tbd{after the pilot: the question (how many black holes the early universe made), why the usual
+% shortcut may fail exactly where black holes form, what full general relativity says, and what it
+% means for dark matter and for the gravitational-wave background LISA and pulsar timing can see.}
+
+% Figure 1 (specification: ../techpaper/sections/07-ladder.tex): the ladder of field-theory
+% approximations against NR, modelled on Fig. 1 of arXiv:2204.05194 (post-Minkowskian orders against
+% NR). Left: power spectrum and f_NL through the USR phase, rungs R0-R2 against NR. Right: the tail
+% P(Cbar > c) against nu, rungs R0-R4 as curves, NR as points. Figure 2: beta against P_max and the
+% amplitude for f_PBH = 1 rung by rung. Later: Omega_GW for LISA and PTAs.
 
 %--------------------------------------------------------------------------------------------------
 \section{Introduction}\label{sec:intro}

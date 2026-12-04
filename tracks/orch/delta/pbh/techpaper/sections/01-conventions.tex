@@ -1,0 +1,65 @@
+% Owner: orchestrator.
+\section{Conventions}\label{sec:conv}
+\owner{orchestrator}
+
+\paragraph*{Units and background.} Reduced Planck mass $\Mpl=1$ in formulas; the code uses $G=c=1$
+and the time unit $1/H_*$ with $a_*=1$ at the start $N_*$ of the simulation (Track E's SPEC 2.5;
+\texttt{python/nrpic/sf\_inflation.py} converts). E-folds $N=\ln a$; $\epsilon_1=-\dot H/H^2$,
+$\eta_H$ as in Ref.~\cite{caravano1} for the models of Sec.~\ref{sec:model}.
+
+\paragraph*{3+1 variables.} $\dd s^2=-\alpha^2\dd t^2+\gamma_{ij}(\dd x^i+\beta^i\dd t)(\dd x^j+\beta^j\dd t)$,
+$\gamma_{ij}=\chi^{-1}\tilde\gamma_{ij}$ with $\det\tilde\gamma_{ij}=1$, so $\chi=(\det\gamma_{ij})^{-1/3}$
+and the local scale factor is $a_{\rm loc}=(\det\gamma_{ij})^{1/6}=\chi^{-1/2}$. $K=\gamma^{ij}K_{ij}$,
+local Hubble rate $H_{\rm loc}=-K/3$. The runs use geodesic slicing and zero shift, $\alpha=1$,
+$\beta^i=0$ (synchronous gauge; Sec.~\ref{sec:model}).
+
+\paragraph*{Curvature perturbations: three variables, all compared.}
+\begin{align}
+\zeta_{\rm S}(\vx,t) &\equiv \ln a_{\rm loc}-\langle\ln a_{\rm loc}\rangle = -\tfrac12\ln\chi+\tfrac12\langle\ln\chi\rangle
+&&\text{(the synchronous, i.e.\ NR, slice)},\label{eq:zetaS}\\
+\zeta(\vx) &\equiv \zeta_{\rm S}(\vx,t_f)+\Delta N_{\rm bg}\big(\phi,\Pi,K;\phi_e\big)(\vx)-\langle\cdot\rangle
+&&\text{(the reader, DESIGN (2.1): to the surface } \phi=\phi_e),\label{eq:zeta}\\
+\delta\phi(\vx,t) &\equiv \phi-\langle\phi\rangle &&\text{(on the NR slice)}.
+\end{align}
+Sign: $\zeta>0$ is more expansion (the field behind on its roll), overdense at horizon re-entry; at
+first order $\zeta=-\mathcal{R}^{\rm NR}$ in Track E's convention (DESIGN 2.1). Averages
+$\langle\cdot\rangle$ over the box are spatial unless stated; ensemble averages carry a subscript,
+$\langle\cdot\rangle_{\rm ens}$, where the two could be confused.
+
+\paragraph*{Fourier convention on the periodic box.} Side $L$, $N^3$ cells, $\Delta x=L/N$,
+$\vk_{\bm n}=2\pi\bm n/L$:
+\begin{equation}
+\tilde\zeta_{\bm n}=\Delta x^3\sum_{j}\zeta(\vx_j)\,\ee^{-i\vk_{\bm n}\cdot\vx_j},\qquad
+\zeta(\vx_j)=\frac1{L^3}\sum_{\bm n}\tilde\zeta_{\bm n}\,\ee^{i\vk_{\bm n}\cdot\vx_j},
+\end{equation}
+so that $\tilde\zeta_{\bm n}\to\int\dd^3x\,\zeta\,\ee^{-i\vk\cdot\vx}$ and $(2\pi)^3\delta_D(\bm 0)\to L^3$.
+
+\paragraph*{Power spectrum and bispectrum.}
+\begin{align}
+\langle\tilde\zeta_{\bm n}\tilde\zeta_{\bm m}^*\rangle_{\rm ens} &= L^3\,\delta_{\bm n\bm m}\,P_\zeta(k_{\bm n}),
+&\Pz(k)&=\frac{k^3}{2\pi^2}P_\zeta(k),\\
+\langle\tilde\zeta_{\bm n_1}\tilde\zeta_{\bm n_2}\tilde\zeta_{\bm n_3}\rangle_{\rm ens} &= L^3\,\delta_{\bm n_1+\bm n_2+\bm n_3,\bm 0}\,B_\zeta(k_1,k_2,k_3),
+&B_\zeta&=\frac65\fnl(k_1,k_2,k_3)\big[P_1P_2+P_2P_3+P_3P_1\big],\label{eq:fnl}
+\end{align}
+$P_i\equiv P_\zeta(k_i)$. With $\zeta=\zeta_g+\frac35\fnl^{\rm loc}(\zeta_g^2-\langle\zeta_g^2\rangle)$,
+Eq.~(\ref{eq:fnl}) gives $\fnl=\fnl^{\rm loc}$ for every triangle. In this sign convention the
+single-clock squeezed limit is $\fnl\to\frac5{12}(1-n_s)$ \verify{Maldacena 2003; Creminelli and
+Zaldarriaga 2004, sign as here}, and a sharp end of ultra-slow roll gives $\fnl=\frac52$
+\verify{Namjoo, Firouzjahi, Sasaki 2013; Cai et al.\ 2018 for the dependence on the transition}.
+The trispectrum is parametrised by $\taunl$ and $\gnl$ in the standard way \verify{Byrnes, Sasaki,
+Wands 2006}; local: $\zeta=\zeta_g+\frac35\fnl\zeta_g^2+\frac{9}{25}\gnl\zeta_g^3$.
+
+\paragraph*{One-point statistics.} For a field $X$ ($\zeta$, $\zeta_{\rm S}$, $\Cl$ at a scale)
+with variance $\sigma^2$ and cumulants $\kappa_n$: $S_3=\kappa_3/\sigma^4$, $S_4=\kappa_4/\sigma^6$,
+$\nu=X/\sigma$. Edgeworth series to the order used:
+\begin{equation}
+p(\nu)=\frac{\ee^{-\nu^2/2}}{\sqrt{2\pi}}\Big[1+\frac{S_3\sigma}{6}He_3(\nu)+\frac{S_4\sigma^2}{24}He_4(\nu)
++\frac{S_3^2\sigma^2}{72}He_6(\nu)+O(\sigma^3)\Big].\label{eq:edgeworth}
+\end{equation}
+For exactly local $\fnl$, $\kappa_3=\frac{18}{5}\fnl\sigma^4+O(\fnl^3\sigma^6)$ for the unsmoothed field.
+The series is ordered in $\sigma\nu^3$: it fails for $\nu\gtrsim(6/S_3\sigma)^{1/3}$, which is where
+primordial black holes form. That failure is the reason for the ladder of Sec.~\ref{sec:ladder}.
+
+\paragraph*{Compaction.} $\mathcal{C}(r)=\frac23\big[1-(1+r\zeta'(r))^2\big]=\Cl-\frac38\Cl^2$,
+$\Cl\equiv-\frac43r\zeta'$, type II beyond $\Cl=\frac43$; $\Cbar$ the volume average; lattice forms
+(2.3)--(2.6) of DESIGN, with the amendments of DESIGN section 14.

@@ -603,3 +603,23 @@ exit 0; 9, 14, 19 s). P-D9c-cl HOLDS in every clause:
     |H(4) - H(1)|/max|H| uniform at 1e-13 to 1e-12, nothing at the rank planes x, y = 16.
 D9(c) HOLDS on one node: Track F's mesh (entry 28) and the particle module across card ranks. Open:
 P-D9c-tri (d) on two nodes; D9(d) after core-v0.14.
+
+## 2026-12-04 09:02 CST, entry 30: target PRX; technical paper; allocation study merged; merge race
+
+- The user (2026-12-04): sharply target Physical Review X; field-theory perturbation theory to match
+  the simulation, modelled on Fig. 1 of arXiv:2204.05194 (read through the web-fetch agent at the
+  user's request, nothing stored in the repository; it is the Snowmass amplitudes white paper:
+  post-Minkowskian orders against NR) with our variables; think about primordial non-Gaussianity,
+  power spectrum and bispectrum, PBH abundance, later LISA/PTA; write a detailed technical paper to
+  track it. Done here: DESIGN section 15 (claims, two papers, new work, go/no-go); the PRX paper's
+  class switched to prx with a popular-summary draft field and the figure specification; the
+  technical record `tracks/orch/delta/pbh/techpaper/` (main.tex, one owner per section file,
+  conventions, model and gauge, observables, the ladder R0-R5, abundance, numerics, ledger, status).
+- Allocation study (delta/pbh-analysis 4c1f939a1, run orch-20261204-143645-77ba97d) merged
+  (32378b8eb) and folded into DESIGN 14 item 9 with its failed cells on record; 6.1 and P-2, P-4
+  sharpened before P1 (allowed: P1 has not run). Figure fig_allocation.png looked at.
+- Merge race: my first merge of delta/pbh-analysis built its commit while an agent's nrpic-run
+  committed a manifest ("cannot lock ref HEAD"); the index then held the stale register-version of
+  manifest orch-20261204-145522-c7b7ac9. Fixed by resetting that path to HEAD, aborting, and merging
+  again (only that manifest differed between the two HEADs; checked). Rule: merges in the main
+  checkout are retried after an abort, never committed from a half-updated state.

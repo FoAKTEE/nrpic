@@ -1,0 +1,41 @@
+% Owner: orchestrator.
+\section{Models and the numerical-relativity set-up}\label{sec:model}
+\owner{orchestrator}
+
+\paragraph*{Equations.} Einstein's equations in the Z4c formulation of AthenaK, minimally coupled
+scalar field $\phi$ with potential $V(\phi)$ and momentum $\Pi$; stochastic sources (below). The
+code and its interfaces: \texttt{athenak/src/scalar\_field/}, \texttt{tracks/core/interfaces/}
+(scalar\_field\_3.md and successors); release core-v0.13 on Delta (port tests, Sec.~\ref{sec:numerics}).
+
+\paragraph*{Gauge.} Geodesic slicing, zero shift ($\alpha=1$, $\beta^i=0$), no damping, no
+dissipation (\texttt{problems/scalar/usr\_stochastic\_draws.athinput}, block \texttt{<z4c>}). Slices are
+surfaces of constant proper time of comoving-with-the-grid observers; the perturbation theory of
+Sec.~\ref{sec:pt-linear} is computed in this gauge with the same initial slice, so that every
+compared variable is the same functional of the same slicing. The initial slice: Track E's SPEC
+5.3 (paper B's eq.~17 with the corrected $\delta\Pi$) \cite{paperB}.
+
+\paragraph*{Stochastic sources.} Modes crossing the coarse-graining scale $k_\sigma=\sigma aH$
+($\sigma=1$) through a window of sharpness $s=5$ enter as sources; the mode file holds the
+Mukhanov--Sasaki amplitudes per shell $|\bm n|^2\le$ \texttt{noise\_nmax2} (64 in the M0 deck); two
+independent Gaussian draws per mode (\texttt{noise\_draws = independent}), from the counter-based
+generator whose Python twin is \texttt{python/nrpic/rng.py}; box convention $Lk_\sigma(N_*)=2\pi$
+\cite{paperA,paperB}. What the first-order stochastic formalism leaves open (the draws, the kick
+family, second order): DESIGN 1.1 and the D8 card checks.
+
+\paragraph*{Models.} (DESIGN section 4.)
+\begin{itemize}
+\item M0, paper B's inflection point \cite{paperB}: validation only (power of order one after the
+  feature; not physical for PBHs).
+\item M1, ``Case I'' of Refs.~\cite{caravano1,caravano3}: $\eta_H=0\to3.5\to-0.5$ with smooth joins,
+  peak at the fourth harmonic of the box ($n_p=4$), $P_{\max}=10^{-3}$ (near-Gaussian anchor),
+  $2\times10^{-3}$, $5\times10^{-3}$, $10^{-2}$. Primary. Tables and decks: branch delta/pbh-m1.
+\item M2, a model with large non-Gaussianity, after M1's pilot.
+\end{itemize}
+
+\paragraph*{Meshes.} $128^3$ ($n_{\max}=32$, pilot and bulk), $256^3$ ($n_{\max}=64$, production),
+$384^3$ (mesh/band leg, H200 or several cards), with $64^3$ MeshBlocks; costs in Sec.~\ref{sec:numerics}.
+
+\paragraph*{Reading.} At $N_f$ (all band modes far outside the Hubble radius) the reader
+(\ref{eq:zeta}) maps each cell's state to the surface $\phi=\phi_e$ on the attractor; freezing and
+attractor checks of DESIGN 2.1. The map $\Delta N_{\rm bg}$ is shared with the $\delta N$ rungs of the
+ladder; what NR adds is the state at $N_f$.
