@@ -1,0 +1,114 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "orch-20261204-185033-9297f26",
+  "track": "orch",
+  "gate": "G0",
+  "kind": "scouting",
+  "purpose": "C1 test F1, Courant 0.25, third start (core-c1 journal entry 2, predictions P-F1a to P-F1f; orch-20261204-184641-68ab606 and orch-20261204-184821-ea26008 failed at start-up in my wrapper): homogeneous radiation universe 32^3, id = flrw, conformal-time lapse, rk3, a = 1 to 100, 8 ranks",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "/work/hdd/bfvt/hwang57/nrpic/wt/core-c1/tracks/core/analysis/fluid_cosmo/run_case.sh",
+    "--np",
+    "8",
+    "--lane",
+    "24982918",
+    "$NRPIC_RUN_DIR",
+    "/work/hdd/bfvt/hwang57/nrpic/wt/core-c1/.work/build_cpu_mpi_c1/src/athena",
+    "/work/hdd/bfvt/hwang57/nrpic/wt/core-c1/problems/cosmo/flrw_radiation.athinput"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "9297f267eb8b698d3652b413827917568c71b0da",
+    "branch": "delta/port",
+    "dirty": false,
+    "package": [],
+    "outside_package": {
+      "count": 8,
+      "first": [
+        " M tracks/orch/delta/pbh/note/main.tex",
+        " M tracks/orch/delta/pbh/techpaper/Makefile",
+        " M tracks/orch/delta/pbh/techpaper/main.tex",
+        " M tracks/orch/delta/pbh/techpaper/sections/00-status.tex",
+        " M tracks/orch/delta/pbh/techpaper/sections/05-pt-nongaussian.tex",
+        "?? tracks/orch/delta/pbh/build_papers.sh",
+        "?? tracks/orch/delta/pbh/note/.gitignore",
+        "?? tracks/orch/delta/pbh/techpaper/.gitignore"
+      ]
+    },
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "."
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "delta",
+    "env_hash": "5e1fa0905e11e525699011954f261e668c56a4bb3487f2266cba15c4915bd9ed",
+    "machine_file_sha256": "24ce63c350de37cbb1bf94a76a2bf7aa6371233c71cd7061946f3b5371bd68aa",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 14.2.1",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.22 /work/hdd/bfvt/hwang57/nrpic/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "wt/core-c1/.work/build_cpu_mpi_c1/src/athena",
+      "role": "argv",
+      "sha256": "2d424c2f147011e27754471af25ddc23dbd0bf13f9fa978cbad00173d62914f6",
+      "bytes": 308647288,
+      "tracked": false
+    },
+    {
+      "path": "wt/core-c1/problems/cosmo/flrw_radiation.athinput",
+      "role": "argv",
+      "sha256": "9c2a63c91c5076a2b748dfe9eba34348133fbe3c8d15759653dfc10f1718b401",
+      "bytes": 2513,
+      "tracked": false
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 8,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/orch/orch-20261204-185033-9297f26",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-04T18:50:44Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 512,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 94,
+    "runs": 133,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + delta.sh: NRPIC_CORES_PER_OWNER=512"
+  }
+}
