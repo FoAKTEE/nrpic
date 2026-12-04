@@ -1,0 +1,47 @@
+{
+ "name": "76 (2026-12-04, after the Delta handoff: the run scripts merged, the release clerk of core-v0.14, Track F's 80-M member, two independent readings)",
+ "what": "Core's lead merges the machine-neutral run scripts; the clerk tags core-v0.14 and brings it to main; Track F enters the member its passed test calls for; a second agent reads Track E's 256^3 sign pair from the dumps; a fresh reader checks Track A's spherical-lateness reading",
+ "note": "STATE 2026-12-04 (after batch 75). Release core-v0.13 on main; release core-v0.14 is made on core/nrpic (the stochastic module on several ranks) and is tagged and merged by the clerk in this batch. Rulings: coord/DECISIONS/0057 to 0088; read 0087 (the user moves production to the NCSA Delta cluster; HANDOFF-DELTA.md at the root) and 0088 (rulings after batch 75) and the ones that name you. Nothing is run on Delta from here. CARDS: two cards shared with other users; an entry may wait half a day. Chains: at most two chains of one owner in Slurm and the queue together; a chain longer than four card-hours is entered at priority 5, says its segments, and sets `--keep-rst 3` (or more) with `--keep-rst-list` for the restart files its plan names. DISK: /data has 3.6 TB free: no new chain above 0.3 TB; update tracks/<ID>/DISK.md if you add more than 10 GB; delete NOTHING that exists. Leave no local run that writes into your worktree after your last commit. Sessions do not publish artifacts. Close a finished run before you analyse it; prediction before every run; figures made by registered scripts and looked at; every number with its run id; at most 6 cores; card runs through nrpic-queue only, at most five jobs of the account in Slurm. PACE: finish what is named here and stop.",
+ "stages": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "items": [
+  {
+   "type": "core-task",
+   "key": "merge-delta-port",
+   "task": "MERGE THE MACHINE-NEUTRAL RUN SCRIPTS (decision 0088 item 7). About forty-five minutes; processors only; you are core's lead in wt/core. Branch core/delta-port (worktree wt/core-s2: read it through git, write nothing there) changes scripts/ and texts only. (1) `git merge --no-edit main`; check `git diff origin/core/nrpic...origin/core/delta-port --stat`: if anything under athenak/src or python/nrpic would change, stop and report. Merge origin/core/delta-port into core/nrpic. (2) On the merged tree, prediction first in JOURNAL.md, registered: every test of scripts/tests/; harness/tests/test_nrpic_run.py and test_nrpic_env.py as their own fixtures run them (do not edit harness/); the two hard conditions of the branch again (test_batch_options.py and test_build_args.py: with nothing new set, the same sbatch and srun calls and the same cmake argument lists as before the change); one two-rank processor run through scripts/mpi_run.sh against the MPI smoke test's bytes. (3) The published executables of release core-v0.14 are untouched: `sha256sum -c` of scratch/core/exe/core_nrpic_v14/ against tracks/core/analysis/release_v14/SHA256SUMS. (4) tracks/core/interfaces/run_scripts.md and mpi.md in merged form; ONE line at the END of tracks/core/RELEASE-v0.14.md (never touch its first line): the run scripts of core/delta-port were merged after the release commit 1dd5d86ce and are not part of what the release tested. STATUS, HANDOFF, JOURNAL; commit; push core/nrpic. Post to orch: the head commit, what ran with run ids, and the output of `git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic` (it must be empty: the clerk checks it before it merges your head into main).",
+   "fable": false
+  },
+  {
+   "type": "clerk",
+   "version": "v0.14"
+  },
+  {
+   "type": "lead",
+   "owner": "F-hills",
+   "extra": "Extra for this session (about forty-five minutes). Decision 0088 item 4: your test passed and the allotment toward G2 is 70 card-hours (`git merge main` first; `nrpic-run budget` shows it). (1) Enter the 80-M member as your outbox b75-80m-member-allotment sets it out (bin_m24r12 continued from the restart file of run F-20261202-152136-83588e1 to tlim 80 on the SAME executable; one chain, cap 12 card-hours, --keep-rst 3 with the restart files your plan names in --keep-rst-list, priority 5), with prediction P60-1 and the clauses on the first separation minimum written and committed BEFORE the entry. (2) The clump alone (PLAN 4.4): deck, processor smoke test, prediction; enter it only if it stays inside the rule of two chains per owner and inside what is free of the allotment. (3) stage/G2/EVIDENCE.md and OPEN.md as the package stands today (what is met, what waits for the 80-M member, what a fresh verifier must be given). No other run."
+  },
+  {
+   "type": "task",
+   "owner": "E-stoch-inf",
+   "key": "future/round1/check256",
+   "title": "independent reading of the 256^3 sign pair",
+   "task": "INDEPENDENT READING OF THE 256^3 SIGN PAIR (decision 0088 item 6). About an hour; processors only, at most 6 cores; no card. You did not produce these runs and you are given artefacts, not conclusions. Two members of one deck with opposite signs of the noise at 256^3 exist: run E-20261203-230847-1d537e6 (q0169) and run E-20261203-075439-80616ef (q0170), outputs under scratch/E-stoch-inf/<run id>/. Their deck and purpose are in tracks/E-stoch-inf/future/round1/; the PREDICTIONS (a) to (d) are in its JOURNAL, entry 6: read that entry up to the end of the predictions and NOTHING written after them. Until your own numbers are committed do not open the lead's reader future/round1/scripts/pair256.py, its outputs, the journal's outcome entries, STATUS.md, HANDOFF.md or the note. (1) Package directory tracks/E-stoch-inf/future/round1/check256/ (README, JOURNAL, scripts, figures, CHECK.md). In its JOURNAL first: what you expect for each of (a) to (d) and what would refute the lead's reading; commit. (2) Your OWN reader from the dump format (coord/INTERFACES/; python/nrpic/scalar_field.py may be used to read a dump file, nothing else of the track's scripts): the even and odd parts of the pair, the transverse-traceless projection, the power per shell; tested FIRST on a synthetic pair with a known answer (registered, figure looked at). (3) The four quantities of the predictions from the dumps, with a figure; anything in the even or odd power you did not expect, described and located by shell BEFORE you look at the lead's reading; commit numbers and figures with their run ids. (4) Only then open the lead's reading (run E-20261204-115347-ede0262, its recomputation E-20261204-120607-ee229ba and the journal's outcome) and write CHECK.md: each quantity, yours and the lead's, their difference; whether each prediction holds AS WRITTEN by your numbers; every statement of the lead's text that the artefacts do not show; one line at the top: what, if anything, blocks the note from citing the pair. Commit path-limited to your package; do not push (the orchestrator pushes the branch)."
+  },
+  {
+   "type": "task",
+   "owner": "A-emd-pbh",
+   "key": "stage/G2/fresh_reader",
+   "title": "fresh reader of the spherical-lateness reading",
+   "task": "FRESH READER of the spherical-lateness reading behind condition (c) of Track A's gate G2 (decision 0085 item 4; decision 0088 item 5). About ninety minutes; processors only, at most 6 cores; no card. You did not produce any of this and you are given artefacts, not conclusions. The artefact list and the questions R1 to R6 put to you are in tracks/A-emd-pbh/stage/G2/OPEN.md, section 'For the fresh reader who checks the spherical-lateness reading', and in the outbox messages of the track dated 20261202T201343Z, 20261203T222532Z and 20261204T120154Z (added since the list was written: the member P2p; the member P0C joined across its continuation; the member P0S joined, readers A-20261204-115456-b8eca29 and A-20261204-115545-4a29881). Work from the run outputs (scratch/A-emd-pbh/<run id>/), decks and manifests. (1) Package directory tracks/A-emd-pbh/stage/G2/fresh_reader/ (README, JOURNAL, scripts, figures, REPORT.md). In its JOURNAL first, for each of R1 to R6: what you expect and what would refute the lead's reading; commit before you compute. (2) Your OWN reader of the crossing measure from the dumps, tested first on an analytic case with a known crossing time (registered, figure looked at); do not import the track's readers (a2_invariant.py, spread_partial.py, crossing_check.py): you may run them afterwards to compare. (3) For each of R1 to R6: holds, fails, or cannot be judged from what exists, with numbers, brackets and run ids, and figures you looked at. Say plainly whether the statement 'the lateness of the spherical member against the continuum is a resolution effect that decreases with particles per root cell' is supported, by how many members and on how many executables, what the shape spread against the uniform spread changes (P0S against P0C), and which SINGLE run would test the statement best. (4) REPORT.md with one line at the top: what, if anything, in the lead's reading does not follow from the artefacts. Do NOT judge condition (c) itself: that is the gate reviewer's. Commit path-limited to your package; do not push (the orchestrator pushes the branch)."
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 # Handoff to NCSA Delta: migration and production runs
 
 Written 2026-12-04 on `anta` by the orchestrating session, for a reader with no memory of
-this project: the user, or a new session started on Delta. It describes `main` at the tag
-`delta-handoff-20261204`. Decision `coord/DECISIONS/0087-migration-to-delta.md` holds the
+this project: the user, or a new session started on Delta. First written at the tag
+`delta-handoff-20261204`; later corrections are on `main`, which is what to clone. Decision `coord/DECISIONS/0087-migration-to-delta.md` holds the
 rulings made here. `CLAUDE.md` stays the first file to read; on Delta its section "Machine
 (`anta`)" and its absolute paths `/data/haiyangw/nrpic/...` do not apply: sections 3 to 5 of
 this file replace them, and every path is taken relative to the clone.
@@ -19,11 +19,12 @@ experience elsewhere and NOT run on Delta by anyone of this program; [ESTIMATE].
 | Repository | `https://github.com/FoAKTEE/nrpic.git`; 52 branches and 35 tags on the remote; no commit exists only on `anta` (`git rev-list --branches --not --remotes` is empty; every worktree clean) [VERIFIED 2026-12-04 03:30 PST] |
 | Size | 513 MiB packed, 6200 tracked files, one submodule (`athenak/kokkos`, 4.7.02, commit 6739bc62) |
 | Code | AthenaK with Z4c and the NRPIC particle module, scalar fields and stochastic sources: release `core-v0.13` (tag on 7644b0ed; table "What exists" of `CLAUDE.md`; `tracks/core/CHANGELOG.md`; known defects `tracks/core/stage/G2/OPEN.md`) |
-| Not yet released | branch `core/sf-mpi`: the stochastic module on several MPI ranks, byte-identical to one rank on processors (`tracks/core/interfaces/sf_mpi.md` on that branch). Its card check (queue entry q0176) has run and is not yet read. It becomes release `core-v0.14`; large boxes on Delta need it |
+| Release `core-v0.14` | made by core on 2026-12-04 (commit 1dd5d86ce of branch `core/nrpic`; `tracks/core/RELEASE-v0.14.md`): the scalar field and its stochastic module on several MPI ranks, byte-identical to one rank on processors with `<scalar_field> box_sums = ordered`; its card check held as written; with its options absent every output keeps the bytes of `core-v0.13`. Still stopping on several ranks: the consistent kicks, the mesh mode equation and noise level 2, refined meshes. Its tag and merge into `main` are in progress (decision 0088): if the tag `core-v0.14` exists, build that |
+| Run scripts for another machine | branch `core/delta-port` (decision 0088 item 7; tested here against a fake Slurm and a fake cmake, merge into `main` in progress): `GPU_REQUEST`, `CPUS`, `SLURM_EXTRA` in every card script, `MPI=1` and `GPU_ARCH` in the build, `scripts/mpi_run.sh` for mpirun or srun, `CPU_LAUNCH` for processor jobs. Where `scripts/README.md` has a section "Other machines", prefer its lines to the hand-written ones of section 5 |
 | Gates | A: G0, G1 passed, G2 not passed. B, C, D: G0 to G2 passed, G3 open. E: G0, G1, G2, G2T, G3 signed, G4 (paper) not started. F: G0, G1 passed, G2 open. core: G2 open. kb: KB-G0 to KB-G3 signed (`coord/GATES.md`) |
 | Per owner | `tracks/<ID>/STATUS.md` and `HANDOFF.md` on the owner's branch (`git show <branch>:tracks/<ID>/HANDOFF.md`; branches in `CLAUDE.md`) |
 | Plan for a larger machine | `coord/PLAN-cluster-stochastic-inflation.md` (findings, programs P1 to P4, source items S1 to S5). Its section 6 is superseded by this file |
-| On `anta` now | four card jobs of ours pending (q0155 C, q0159 and q0161 D, q0175 A); seven finished entries not yet read (q0162, q0166 F; q0169, q0170 E; q0173, q0176 core; q0174 A): `tracks/orch/records/queue-at-handoff.txt`. They finish and are read on `anta`. Weekly usage 15 per cent; next reset Thursday 2026-12-10 14:00 PST |
+| On `anta` now | four card jobs of ours pending (q0155 C, q0159 and q0161 D, q0175 A); the seven entries that had finished unread were read the same day (decision 0088). They finish and are read on `anta`. Weekly usage 21 per cent; next reset Thursday 2026-12-10 14:00 PST |
 
 ## 2. What travels by git and what does not
 
@@ -32,6 +33,12 @@ decks (`problems/`), initial-data and mode-file generators (`problems/ic/`, `cos
 `python/nrpic/`), analysis scripts, the harness, every run's manifest
 (`tracks/<ID>/runs/<run_id>/manifest.json`: command, commit, inputs with checksums), notes,
 decisions, and (new) the orchestrator's session records under `tracks/orch/records/`.
+[VERIFIED on `anta`, `tracks/orch/delta/JOURNAL.md` entries 1 and 2: a fresh clone of the tag
+builds the serial processor executable with nothing from outside the clone, and that
+executable writes the bytes of release `core-v0.13` on a stochastic scalar-field deck (4 of 4
+files) and on a puncture deck with restart output (6 of 6); runs
+orch-20261204-114236-61003c2, orch-20261204-120646-70cba0d. The first form of the check
+failed as written: its vacuum deck writes no file.]
 
 Not in git, staying on `anta` unless copied by hand:
 
@@ -53,12 +60,12 @@ for the user's word.
 
 | Fact | Consequence |
 |---|---|
-| `gpuA100x4`: 100 nodes, four A100 of **40 GB**, 64 cores (AMD EPYC 7763), 256 GB. `gpuA40x4`: 100 nodes, four A40 of 48 GB. `gpuH200x8`: 8 nodes, eight H200 of 141 GB, 96 cores (Xeon 8558), 2 TB. `gpuA100x8`: 6 nodes, eight A100 40 GB, 2 TB. `cpu`: 132 nodes, 128 cores, 256 GB | `anta`'s cards are A100 of **80 GB** [VERIFIED]. A run above about 38 GB on the card does not fit one Delta A100: Track B's 256^3 member at eight particles per cell (39.6 GiB), every 512^3 box (64 GB [ESTIMATE]), Track F's finest pair mesh. Those go to an H200, to an A40 if below about 45 GB, or to several cards with MPI |
+| `gpuA100x4`: 100 nodes, four A100 of **40 GB**, 64 cores (AMD EPYC 7763), 256 GB. `gpuA40x4`: 100 nodes, four A40 of 48 GB. `gpuH200x8`: 8 nodes, eight H200 of 141 GB, 96 cores (Xeon 8558), 2 TB. `gpuA100x8`: 6 nodes, eight A100 40 GB, 2 TB. `cpu`: 132 nodes, 128 cores, 256 GB | `anta`'s cards are A100 of **80 GB** [VERIFIED]. A run above about 38 GB on the card does not fit one Delta A100. MEASURED on `anta` (decision 0088 item 2): a stochastic scalar-field box takes 1057 MiB + 1139 bytes per cell (Track E, run E-20261204-120352-9b9e4da, fitted on 128^3 to 256^3), so 256^3 is 18.8 GiB, 320^3 is 35.8 GiB (the largest box on one A100), 384^3 is 61 GiB, 512^3 is 143 GiB (NO single card of Delta holds it; the largest box on one H200 is about 500^3) and 1024^3 is 1140 GiB [the last three extrapolated from the fit]. Track F's pair and passage decks take 57 to 119 GiB (none fits one A100; the finest fits one H200); core's Oppenheimer-Snyder deck with the mass record 55.8 GB; Track B's 256^3 member at eight particles per cell 39.6 GiB; every planned run of Track A 10 to 15 GB. What does not fit goes to an H200, to an A40 if below about 45 GB, or to several cards with MPI |
 | 48 hours per job on every batch partition; `*-interactive` 1 hour, one job per user; `gpuA100x4-preempt` and `gpuA40x4-preempt` | Most chains become ONE job. `scripts/submit_chain.sh` still serves longer runs and the preempt partitions |
 | Preemption: at least 10 minutes of run time, then SIGTERM and 5 minutes of grace; no requeue unless `--requeue` | Executables from `core-v0.7` on finish their cycle and write a restart file on SIGTERM (30 s sufficed on `anta`), and the chain resubmits itself: no `--requeue` |
 | Charge factors per card-hour: A100x4 1.0, A40x4 0.5, A100x8 1.5, H200x8 3.0; preempt partitions half (A100x4 0.5, A40x4 0.25) | Runs that fit 40 GB: A100x4, or its preempt partition for chains. Memory-bound runs: one H200 costs three A100; four A100 with MPI hold 160 GB for 4.0 |
 | Accounts end in `-delta-gpu` and `-delta-cpu`; the command `accounts` lists them; every job names one. Defaults: 1000 MB of memory per core, 30 minutes | Every submission needs `--account` and `--mem`. On `anta` neither existed in our scripts |
-| `/u/$USER` 100 GB, not for job I/O; `/projects/<alloc>` 500 GB; `/work/hdd/<alloc>/<user>` 1 TB by default, 1 to 100 TB on request, not purged, no backup; `/tmp` on GPU nodes 1.5 TB, per job | Clone and run under `/work/hdd`. One 512^3 lean dump is 17 GB and a 512^3 restart file tens of GB [ESTIMATE]: ask for 10 TB or more before production |
+| `/u/$USER` 100 GB, not for job I/O; `/projects/<alloc>` 500 GB; `/work/hdd/<alloc>/<user>` 1 TB by default, 1 to 100 TB on request, not purged, no backup; `/tmp` on GPU nodes 1.5 TB, per job | Clone and run under `/work/hdd`. One 512^3 lean dump is 18 GB; Track E's first two run sets alone write 0.26 TB and 1.69 TB: ask for 10 TB or more before production |
 | Cray programming environment: `PrgEnv-gnu`, `gcc-native/13.2`, `cudatoolkit/25.3_12.8`, `cray-mpich`, `craype-accel-nvidia80` by default. No `mpirun`: MPI programs start with `srun`. Card-aware MPI needs `MPICH_GPU_SUPPORT_ENABLED=1` (without it a segfault); check `ldd <exe> \| grep gtl` | `anta`: g++ 11.4, CUDA 12.6, Open MPI 5.0.1 with `mpirun`, Ice Lake. Another compiler and architecture: NO output of `anta` is expected byte for byte on Delta (section 6). Our MPI notes say `mpirun` and `gpu_bind.sh`; on Delta `srun --gpus-per-task=1` gives each rank its card [TO VERIFY] |
 | Login nodes `dt-login01` to `04`: 16 cores and 37 GB (62 GB hard) per user, no cards, automatic removal of processes that look like applications; `tmux` allowed (reattach on the same node by its name) | The harness's "local" runs (processor tests, analysis with up to six cores) must not run on a login node: they go to the `cpu` partition (section 8, item 7) |
 | Not stated in the documentation: per-user job limits ("TBD"), outbound network from compute nodes, `cron` | Clone, `uv` and `git push` from login nodes. The five-job cap of section 4 stays |
@@ -110,7 +117,7 @@ module reset; module list    # expect PrgEnv-gnu, gcc-native/13.2, cudatoolkit/2
 hostname -s                  # must match harness/env/machines/ALIASES (dt-login##)
 cd /work/hdd/<alloc>/$USER
 git clone --recurse-submodules https://github.com/FoAKTEE/nrpic.git && cd nrpic
-git checkout delta-handoff-20261204 -b delta/port      # or main
+git checkout -b delta/port main                         # the first handoff state is the tag delta-handoff-20261204
 git submodule status         # athenak/kokkos at 6739bc62 (4.7.02)
 
 # --- the five placeholders of harness/env/machines/delta.sh (marked SET-ON-DELTA)
@@ -166,7 +173,7 @@ A byte-identical output across the two machines is NOT required anywhere.
 |---|---|---|---|
 | D1 | Builds | section 5 | all build from the tag without a change under `athenak/src/` (a needed change: stop, patch through core) |
 | D2 | Determinism | `python3 tracks/core/analysis/release/regress_v04.py --base E --new E --out DIR --cores N` with the same serial executable E twice | 75 of 75 items identical |
-| D3 | Against `anta` (not blocking) | the same script's set-ups against reference outputs brought from `anta`; yardstick Y = Delta's default build against Delta's `-ffp-contract=off` build | recorded per item; holds where D <= 10 Y or below 1e-13 relative (decisions 0083 item 5, 0086 item 2). Core prepares the reference set on `anta` (owed) |
+| D3 | Against `anta` (not blocking) | the same script's set-ups against reference outputs brought from `anta`; yardstick Y = Delta's default build against Delta's `-ffp-contract=off` build | recorded per item; holds where D <= 10 Y or below 1e-13 relative (decisions 0083 item 5, 0086 item 2). The reference set of `anta` exists (run core-20261204-130354-7ffe92b): copy `scratch/core/delta_ref/core-20261204-130354-7ffe92b/default/` and `inputs/` (3.8 GB) from `anta`, check them against `tracks/core/analysis/delta_ref/SHA256SUMS.reference`, then `delta_ref.py run` and `compare` as `tracks/core/analysis/delta_ref/README.md` says (on `main` after the merge of `core-v0.14`) |
 | D4 | Exact solutions | `python/tests/`, `tracks/core/analysis/release/quick_v07.py`, `docs/TESTLOG.md` (Kerr geodesics to the published digits, linear waves, Oppenheimer-Snyder) | each test's own criterion, unchanged |
 | D5 | Python twins | the twin part of `tracks/core/analysis/release_v13/cand_tests.sh` (C++ against `python/nrpic/` references: second-order kick, table potential, second draw, random numbers) | as on `anta`: they are independent of the machine |
 | D6 | Restart | (a) a periodic deck cut and continued with `-r` against the uninterrupted run, on Delta; (b) one restart file of `anta` continued on Delta against its continuation on `anta` | (a) identical bytes; (b) recorded, judged as D3 |
@@ -188,15 +195,17 @@ Delta's numbers. "Fits" means one A100 of 40 GB.
 | Step | What | Size | Card | Needs first |
 |---|---|---|---|---|
 | 1 | Port tests D1 to D10 | about 20 card-hours | A100, one H200 job | this file |
-| 2 | P1, the size of the second-order ambiguity: 128^3, 192 members; 256^3, 32 members | about 45 | A100 (fits) | the owed second-agent checks before a note quotes it |
-| 3 | P4, tails: 1e4 boxes at 128^3 as run lists | about 800 | A100 or A40 preempt (fits) | - |
-| 4 | Tracks with single-card runs that fit: C (collapse time against particles per cell), D (mesh and particle legs), A (members at eight and more particles per root cell) | by each track's `stage/G3/OPEN.md` | A100 | each lead's prediction and entry |
-| 5 | 512^3 boxes on ONE card: P1's sign pairs, Track B's 256^3 at 8 particles per cell and its 512^3 member | 64 GB and more | H200 (factor 3.0) or A40 for B's 256^3 | D8 on an H200 build |
-| 6 | Runs on several cards: Track F's finest pair mesh (particle module on several ranks since `core-v0.5`; eleven options stop there), 512^3 stochastic boxes on four A100 | - | A100x4 node | D9; for the stochastic module `core-v0.14` |
-| 7 | P2 (back-reaction, 512^3, 32 members, about 320) and P3 (induced waves like for like, 16 members, about 160); a 1024^3 set (515 GB: one H200 node) | about 500 to 1200 | H200 node or A100 nodes | source item S2 (vacuum slice with the constraints), `core-v0.14`, D9 |
+| 2 | P1, the size of the second-order ambiguity: 128^3, 192 members; 256^3, 32 members. Run lists, decks, predictions: `tracks/E-stoch-inf/future/delta/PLAN.md` (branch `track/E-stoch-inf`) | 26 card-hours, 0.26 TB; at most 22 GiB on the card | A100 (fits) | D8 for the lists `kick_order2`, `kick_family`, `noise_draws`; the owed second-agent checks before a note quotes it |
+| 3 | P4, tails: 10080 boxes at 128^3 as run lists (same file) | 354 card-hours, 1.69 TB; 3.3 GiB on the card | A100 or A40, preempt partitions (fits) | as step 2 |
+| 4 | Track A: the spherical member at 8, 27 and 64 particles per root cell, one 48-hour job (`tracks/A-emd-pbh/periodic_threshold/lists/delta_spherical_ppc.list`, branch `track/A-emd-pbh`; approved, decision 0088 item 5). Tracks C (collapse time against particles per cell) and D (mesh and particle legs) by their `stage/G3/OPEN.md` | A: 12 to 40 card-hours, 10 to 14 GB on the card | A100 (fits) | D8 for the list `tracks_acf`; each lead's prediction and entry |
+| 5 | Runs for ONE card that exceed 40 GB: Track B's 256^3 member at 8 particles per cell (39.6 GiB), core's Oppenheimer-Snyder series (55.8 GB), Track F's pair and passage decks (57 to 119 GiB), scalar-field boxes from 320^3 to about 500^3 | - | H200 (factor 3.0); an A40 for B's 256^3 | D8 on an H200 build |
+| 6 | Runs on several cards: 512^3 stochastic boxes (143 GiB: four A100 by the fit, 36.9 of 39.6 GiB a card, untested and tight; or two H200); Track F's finest pair mesh on four A100 at about 30 GiB each (its decks use none of the eleven options that stop on several ranks) | - | A100x4 node or H200 | D9; `core-v0.14` for the stochastic module |
+| 7 | P2 (back-reaction, 512^3, 32 members) and P3 (induced waves like for like, 512^3, 16 members); a 1024^3 set (1140 GiB by the fit: more than one H200 node holds, two H200 nodes or about 32 A100) | about 500 card-hours and more [ESTIMATE, to be re-made from D10] | several cards | source item S2 (vacuum slice with the constraints), `core-v0.14`, D9 |
 
 Not possible on any machine today: reheating and the radiation era (plan section 3,
-limit 3); the consistent kicks, noise level 2 and refined meshes on several ranks.
+limit 3); the consistent kicks, noise level 2 and refined meshes on several ranks. So the
+512^3 members of P1 that use `noise_kick_consistent` cannot run anywhere yet: that option
+needs one rank, and 512^3 needs several cards (source item S6, decision 0088 item 3).
 
 ## 8. What must change in the repository for Delta (known, by file)
 

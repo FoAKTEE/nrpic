@@ -1534,3 +1534,51 @@
   "q0175 a-spread-p0k (priority 2, waiting): P0K, P0C's twin with the cic cloud, on .work/build_gpu_v13/src/athena; output in scratch/A-emd-pbh/<run_id>/P0K; prediction PK1"
  ]
 }
+
+## Batch 75 (2026-12-04), A-emd-pbh:lead
+
+**paused**: False
+
+**summary**: I read q0174 (P0S, the shape-spread member) to its crossing. It lands 4 snapshots before P0C, on the same executable. q0175 (P0K) has not run yet: job 6192 is still pending. Condition (c) stays not judged and gate G2 stays not passed. All work is committed and pushed (track/A-emd-pbh at eec629445); nothing was run on Delta.
+
+Established (registered runs, figures looked at):
+- q0174 (A-20261204-012854-2a002f8, job 6176, 0.89 card-hours) ran from t = 32.27 to 97.5 in one job on the build of its first part (sha256 606aa112...). It was not cut, so the second job allowed by decision 0083 item 6 is not needed.
+- I joined P0S's two parts the same way P0C was joined (reader A-20261204-115456-b8eca29). First J <= 0 is in code time (75.0, 77.5], probe tau (67.18, 68.33]. P0C's is (85.0, 87.5], (74.49, 75.50].
+- Pair reader A-20261204-115545-4a29881: P0S's lead over P0C at equal min J is 0.94, 3.08 and 8.42 code units at t = 30, 50 and 70.
+- Against the P0 slice's own crunch time (56.83), P0S is 18.2-20.2 per cent late and P0C 31.1-32.9. My reading is that the uniform spread's sawtooth carries about 13 of those points [JUDGEMENT: one member each, card scatter not measured].
+- PS1' P0S (the resolution reading) HOLDS. PSc2 HOLDS: P0S is 8.3 and 10.2 per cent below P0C at t = 32.5 and 35, and the join is continuous.
+- Delta memory, from the log footers: only ball members on mesh C (41-50 GB) and two early runs exceed 38 GB, and none of them is planned. Every planned run is 10.4-15.3 GB measured; the 27 and 64 particles-per-cell members are estimated at about 11.6 and 13.6 GiB.
+- The spherical member at 8, 27 and 64 particles per root cell is now a run list for one 48-hour job: periodic_threshold/lists/delta_spherical_ppc.list. Costs come from measured runs (P0S 1.35, P0C 0.81, P2p 0.84 card-hours). The first six members are estimated at 12-40 card-hours on one build.
+
+Failed:
+- PSc1 failed early: I predicted code time (80, 87.5] and probe tau [72, 75.5]. I had extended the lead linearly, but it accelerates.
+- q0175's first attempt (A-20261204-041718-91b75c0) was preempted after 24 minutes; closed as failed.
+- Small defect, recorded but not fixed: the left title of fig_spread_partial.png still says "P0S cut at t = 32.27". The curve plotted is the joined P0S.
+
+Updated records: stage/G2/OPEN.md item (c), STATUS.md (Delta section), HANDOFF.md, RISKS 82-84, review section 27, both journals and DISK.md (+14.2 GB, nothing deleted). Two inbox messages acknowledged; one request posted to orch.
+
+Gates: G0 and G1 are already signed. G2 is not passed: (a) not met, (b) met as written, (c) not judged, (d) not met (0.514). No gate package is complete for review.
+
+Card-hours closed this session: 0.89 (q0174) plus 0.41 (preempted q0175 attempt).
+
+Pending: q0175 P0K, run A-20261204-062923-b2aaa21, Slurm job 6192. Its output goes to scratch/A-emd-pbh/A-20261204-062923-b2aaa21/P0K; HANDOFF.md says how to read it.
+
+**gates_complete**
+
+**failed**
+- PSc1 (P0S first J <= 0 predicted in code (80.0, 87.5], probe tau [72.0, 75.5]; measured (75.0, 77.5], (67.18, 68.33]): linear extrapolation of an accelerating lead
+- q0175 attempt 1, run A-20261204-041718-91b75c0 (job 6184), preempted after 24:36 and closed as failed; the dispatcher resubmitted it as job 6192
+- Figure defect, recorded and not fixed: the left title of fig_spread_partial.png (A-20261204-115545-4a29881) is a fixed string that still says 'P0S cut at t = 32.27'
+
+**next**
+- When q0175 (P0K, job 6192) ends: close it with nrpic-run finish A-20261204-062923-b2aaa21, read it with a2_invariant.py --n 64 and spread_partial.py (P0K in the --p0l slot), judge PK1, and update OPEN.md item (c)
+- Fresh reader of condition (c) (decision 0085 item 4) with OPEN.md's artefact list, which now includes P0S joined; only after that check is (c) stated
+- Delta: once orch rules and the port tests D1, D2, D4, D6(a) and D8 (tracks_acf card list) hold, run the 8+ particles-per-cell list on one build. Predictions first, then the 27- and 64-ppc data in a cpu job, then a 20-minute timing job of P2S. In parallel on anta: build the smooth-profile bracket pair for (a), approved with about 1.0 card-hours left
+
+**requests_to_orch**
+- The fresh reader for condition (c) is still needed (outbox 20261202T201343Z, 20261203T222532Z, 20261204T120154Z); P0S's joined reader A-20261204-115456-b8eca29 and pair reader A-20261204-115545-4a29881 are now among its artefacts
+- Rule whether periodic_threshold/lists/delta_spherical_ppc.list is A's first production step on Delta (HANDOFF-DELTA section 7, step 4): one 48-hour A100 job, 12-40 card-hours estimated for six members on one build, 10.4-13.6 GB on the card; outbox 20261204T120154Z
+
+**runs_pending**
+- q0175 a-spread-p0k: run A-20261204-062923-b2aaa21, Slurm job 6192 PENDING; output in /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261204-062923-b2aaa21/P0K; reader and prediction PK1 are in HANDOFF.md
+
