@@ -66,3 +66,8 @@ and 1300 bytes a cell (about 125-160 doubles: Z4c, the scalar field, RK4 registe
 then needs 135-170 GiB, more than the H200's 141 GB less a margin and far more than the cluster plan's 64 GB
 estimate (60 variables), and the largest box on one Delta A100 of 40 GB is about 320^3. Refuted if the residuals
 exceed 10 per cent or b lies outside 600-2000 bytes a cell.
+- Outcome (run E-20261204-120352-9b9e4da, `fig_mem_fit.png` looked at: four points on the curve, the 512^3 cross above
+  the H200 line): HOLDS. M = 1057 MiB + 1139 bytes a cell (142 doubles), residuals -2.4, +0.2, +1.2, -0.2 per cent;
+  predicted 320^3 35.8 GiB, 384^3 61.1 GiB, 512^3 143.4 GiB, 1024^3 1140 GiB; largest mesh with a 5 per cent margin:
+  325^3 (A100 40 GB), 346^3 (A40), 500^3 (H200), 421^3 (anta's A100 80 GB). The cluster plan's 64 GB at 512^3 is low
+  by a factor of about 2.3.
