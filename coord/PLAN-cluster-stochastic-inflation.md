@@ -6,6 +6,19 @@ run id, a decision of `coord/DECISIONS/`, or a source line read by the knowledge
 are marked [ESTIMATE] and are to be re-measured on the new machine before they are relied on.
 Code state: release `core-v0.13` (tag on 7644b0ed3).
 
+**Update 2026-12-04** (decisions 0087, 0088). (1) The cluster is NCSA Delta; the migration
+handoff is `HANDOFF-DELTA.md` at the root of the repository, and it replaces section 6 below.
+Delta's A100 cards hold 40 GB (ours 80 GB). (2) MEASURED card memory of a stochastic box
+(Track E, run E-20261204-120352-9b9e4da): 1057 MiB + 1139 bytes per cell, about 140 doubles a
+cell with ghost zones and Runge-Kutta registers. The estimate of this file (60 variables,
+64 GB at 512^3) was low by a factor 2.3: the table of section 3 is corrected. A 512^3 box
+(143 GiB) fits no single card of Delta and needs several cards with MPI. (3) Source item S1
+is released as `core-v0.14` (several MPI ranks; card check held as written). The consistent
+kicks still need one rank, so P1's 512^3 members with them cannot run yet (new item S6).
+(4) Costs re-made by Track E from measured members (`tracks/E-stoch-inf/future/delta/PLAN.md`):
+P1 at 128^3 and 256^3 together 26 card-hours and 0.26 TB; P4 (10080 boxes) 354 card-hours
+and 1.69 TB. Where the text below gives other numbers for these, these hold.
+
 **Update 2026-12-03 evening** (decision 0086). (1) A literature search outside the corpus
 (`tracks/kb/novelty_f1f2/NOVELTY.md`, 35 queries listed there) changes what is new in F1 and
 F2: the mechanism of F1 and its cure are known from lattice codes of preheating, and the
@@ -124,9 +137,9 @@ member scales as N^4 at fixed box and time span (cells times steps) [ESTIMATE]:
 
 | mesh | memory (60 variables) | card-hours per member (A100-class) | lean dump (16 variables) |
 |---|---|---|---|
-| 256^3 | 8 GB | 0.65 (measured) | 2.15 GB (measured) |
-| 512^3 | 64 GB | about 10 | 17 GB |
-| 1024^3 | 515 GB | about 170 | 137 GB |
+| 256^3 | 18.8 GiB (measured; this table said 8 GB) | 0.54 to 0.72 (measured) | 2.15 GB (measured) |
+| 512^3 | 143 GiB (from the measured fit; this table said 64 GB) | about 9 | 18 GB |
+| 1024^3 | 1140 GiB (from the fit; this table said 515 GB) | about 140 | 147 GB |
 
 ## 4. Programs for the cluster, in the order proposed
 
@@ -188,6 +201,7 @@ scratch for P1 to P3 [ESTIMATE].
 | S3 | Two draws at noise level 2 (mesh mode equation) | P1 for paper B's own setting | one session |
 | S4 | The stencil leak inside the per-realisation reference; the second-order scalar sector per pair of modes | closing V1, V2 above \|n\|^2 = 16 | one session |
 | S5 | (other tracks) the source filter conservative at refinement faces; the guard on the scalar field's own variables | Tracks C and A; robustness | one session |
+| S6 | The kicks consistent at second order on several ranks (their Fourier solve over the whole box; today the option stops there) | P1's 512^3 members; any box above about 500^3 with `noise_kick_consistent` (decision 0088 item 3) | one source session |
 
 A reheating stage (a radiation fluid coupled to the field) would be a new capability of the
 code and is NOT proposed here; it is the user's decision whether question 4 is in scope.

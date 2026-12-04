@@ -1068,3 +1068,58 @@
   "q0166 F-m16r12-to30 (bin_m16r12, 0-30 M, chain, priority 2, cap 4 card-hours, keep-rst 3 + hills.00000.rst): waiting since 14:12 UTC; run id at dispatch, output in scratch/F-hills/<run_id>/; read by P61-1 to P61-4"
  ]
 }
+
+## Batch 75 (2026-12-04), F-hills:lead
+
+**paused**: False
+
+**summary**: F-hills batch 75 lead: the test of decision 0072 item 5 PASSES; branch track/F-hills pushed at 492e964d5, worktree clean. No helper packages finished, so the review covers the lead's own reading only.
+
+Established:
+- Both 1.2-m members are closed and read:
+  - q0162: F-20261202-152136-83588e1 (m/24), 5.91 card-hours by sacct.
+  - q0166: F-20261202-225041-da61d34 (m/16), 2.98 card-hours.
+  - The reader is stage/review_wave3/b75_pair12.py, committed with prediction P75-M before it ran. Its run is F-20261204-114833-4a5537b; I read fig_b75_pair12.png and fig_b75_memory.png.
+- P61-1 MET: m/24 and m/16 differ by at most 0.064 deg and 0.0023 M at every sample to 30 M.
+- P61-2: the test PASSES. |da| is 0.0097 M at 27.75 M, the last time a ±2 M fit reaches; the bound is 0.022 M. That is 0.07 of the m/12 - m/16 split (0.139 M at the same time).
+- P61-3: the region size does not matter at m/16 (da 0.0004 M between 1.2 m and 1.8 m), so the result carries over to the passage's mesh family.
+- P61-4 MET on its refutation clauses: 8.89 card-hours and 34.8 GB for the pair.
+- So a family on which the pair is resolved exists to 30 M. The first separation minimum (73.9 M) still needs the 80-M member.
+
+Card memory (for Delta):
+- On one card the peak is set by max_nmb_per_rank: 24.4 MiB per slot for pair decks, 26.3 for passage decks.
+- No pair or passage deck of this track fits one 40-GB Delta A100 (1422-4612 MeshBlocks, 57-119 GiB). The clump alone fits.
+- The finest pair mesh fits one H200, or four A100 at about 30 GiB each, if the memory per slot holds under MPI.
+- None of the eleven options that stop on several ranks is in any deck: they are all vacuum decks with no particles block. The open points (refinement with load balancing, finder and tracker, restart on N ranks, memory per slot under MPI, an srun launch for chains, and later the clump decks' level-face correction and accretion records) are posted to core.
+
+Failed predictions: my P61-2 expectation (fail); my P61-3 band (0.03-0.16 M, refuted from below); P75-M for the m/24 deck (73125 MiB measured, 78787 predicted, -7.2 per cent); two P61-4 sub-bands (restart-file sizes). P61-2's wording said "at 30 M", which a ±2 M fit cannot reach; recorded as my defect. No failed run.
+
+Gates: G0 and G1 signed. G2 is not complete: C7 stays FAIL pending the 80-M member, and the package has no EVIDENCE, OPEN or verifier yet. The quick verify (`nrpic-stage verify F-hills G2 --no-rerun`) passed with 0 failed checks.
+
+Card-hours: 0 entered by this session; 8.89 counted at the close. G2 has used 53.02 of 60, leaving 6.98.
+
+Requests:
+- To orch: the allotment and priority for the 80-M member, under decision 0075 item 9 (outbox b75-80m-member-allotment). It continues bin_m24r12 from hills.00012.rst to tlim 80: 9.6-10.5 card-hours, cap 12, keep-rst 3, under 0.03 TB, run on anta because every partner used build bc-ak05-gpu.
+- To core: the Delta MPI points (outbox b75-delta-mpi-needs).
+
+Runs pending: none of this owner in Slurm or the queue. All 14 inbox messages acknowledged.
+
+**gates_complete**
+
+**failed**
+- P61-2 expectation (FAIL, da 0.04-0.16 M) refuted: measured 0.0097 M at 27.75 M, so the test passed
+- P61-3 expectation band (0.03-0.16 M) refuted from below: 0.0004 M; the region size does not matter at m/16
+- P75-M refuted for the m/24 deck: 73125 MiB at 3000 slots against 78787-78789 predicted; the clause that equal slots agree to 1 per cent fails across deck kinds
+- P61-4 sub-bands missed: the m/16 1.2-m restart files are 3.46-4.07 GB against 4.1-4.5 predicted, one m/24 file is 4.75 GB against the 4.8 lower edge, and the m/24 tree minimum is 1952 against 1966
+- Wording defect (mine): P61-2 said 'at 30 M', which a +-2 M fit cannot reach; read at 27.75 M
+
+**next**
+- When the orchestrator allots it: enter the 80-M member (bin_m24r12 from F-20261202-152136-83588e1/rst/hills.00012.rst to tlim 80, chain, cap 12, keep-rst 3) with the P60-1 prediction written first; read it against bin_m16 including the first-minimum clauses
+- Clump alone (C4, C8; PLAN 4.4): deck, processor smoke test, prediction, one entry of 2-4 card-hours within the 6.98 free
+- G2 package items that need no card: EVIDENCE.md, OPEN.md, figures C10-C13, note v3, a fresh verifier
+
+**requests_to_orch**
+- Allotment and priority for the 80-M member under decision 0075 item 9 (outbox b75-80m-member-allotment): 9.6-10.5 card-hours, cap 12, about 5 above the 6.98 free in G2; to run on anta, not Delta, because every partner ran on build bc-ak05-gpu and it needs 58-71 GiB on the card
+
+**runs_pending**
+
