@@ -20,3 +20,45 @@ output file of both runs equals the release executable's byte for byte, because
 `athenak/src` of `main` is the tree of release core-v0.13 and the compiler, flags and host
 are the same. It would be refuted by a build that needs an untracked file, by a deck that
 needs an untracked input, or by any file that differs.
+
+## 2026-12-04 06:10 CST, entry 2: first day on Delta, login node only (dt-login04)
+
+Done by hand on a login node, commands of `HANDOFF-DELTA.md` section 5 [VERIFIED unless marked].
+
+- Clone: `/work/hdd/bfvt/hwang57/nrpic` (allocation `bfvt`, quota 1000 GB, 18 GB used by other
+  work), `--recurse-submodules`, 4 min 20 s; `athenak/kokkos` at 6739bc62 (4.7.02). Branch
+  `delta/port` from `origin/main` b141e3e0 (the tag plus port entry 1, its run record and the
+  batch-75 spec; nothing under `athenak/`, `scripts/` or `harness/` differs from the tag).
+  `core.hooksPath` set to the clone's `harness/hooks`; identity as in the history. Run outputs:
+  `scratch/` inside the clone (ignored), so on `/work/hdd` (not purged, no backup).
+- Allocation (`accounts`): `bfvt-delta-gpu` 3918 of 7001 hours left; processor account
+  `bbgx-delta-cpu`. No `-delta-cpu` under `bfvt`.
+- Toolchain after `module reset` (module `default-rh96`, the RH9.6 rollout): PrgEnv-gnu/8.7.0,
+  gcc-native/14 (g++ 14.2.1), cudatoolkit/26.5_13.2 (nvcc 13.2.78), cray-mpich/9.1.0,
+  craype-accel-nvidia80, craype-x86-milan. The documented gcc-native/13.2 and
+  cudatoolkit/25.3_12.8 no longer exist (fallbacks: cudatoolkit/26.5_12.9-unsupported, cuda/12.9,
+  gcc-native/13-unsupported). Kokkos 4.7.02's changelog lists CUDA 13 support. No `mpirun`.
+  `PE_MPICH_GTL_DIR_nvidia80=-L/opt/cray/pe/mpich/9.1.0/gtl/lib`, `..._LIBS_...=-lmpi_gtl_cuda`.
+  No TeX on the machine (no module, no binary).
+- Card types in Slurm: nvidia_a100 (4 and 8 per node), nvidia_a40, h200; no H100.
+- The user's rulings of this day: card runs on A100 and H200 only, never A40 (our runs are FP64;
+  the A40's FP64 rate is a small fraction of the A100's), so the A40 options of the handoff
+  (sections 3 and 7) are void; the interactive partitions are used for test and development
+  runs, batch partitions for production; the goal is the abundance of primordial black holes
+  from inflation, computed in full numerical relativity; a working paper is kept in git.
+- Python: uv 0.13.12 in `~/.local/bin` (installer run with UV_NO_MODIFY_PATH=1), Python 3.10.22.
+- `harness/env/machines/delta.sh`: the five placeholders filled; `host()` gives `delta` on
+  dt-login04 (compute-node names cn001-136, gpua/gpub/gpue match `ALIASES`; not yet seen inside a
+  job).
+- Queue (`tracks/orch/delta/queue_probe.sh`, `sbatch --test-only`, 06:08 CST; a snapshot):
+  starts now for 1 or 4 A100 and 1 A40 on the interactive partitions (4 A40: 34 min; 1 or 4
+  H200 interactive: 1 h 20 min); 48-hour batch: A40 2 h, A100 4 h (same for 4 h and 12 h
+  requests), A100x8 24 h, H200 5.5 days (same for 4 h and 12 h); cpu-interactive now, cpu batch
+  3 days. Pending: gpuA100x4 4571, gpuA40x4 2633, gpuH200x8 567, cpu 2015.
+
+Prediction P-D1 (before any build): the serial, `-ffp-contract=off`, threaded and MPI processor
+builds and the card build (sm_80) complete from this tree with the default modules (gcc 14,
+CUDA 13.2) without a change under `athenak/src/`, and `ldd` of the card MPI build shows
+`libmpi_gtl_cuda`. Refuted by any build that needs a source change or a toolchain other than the
+defaults (a toolchain swap alone is recorded as a partial refutation, not a source change).
+Builds run on `cpu-interactive` (bbgx-delta-cpu), the card build's link check on a card node.
