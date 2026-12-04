@@ -2,6 +2,23 @@
 
 Nothing is deleted by core; every deletion waits for the user's word (decision 0071 item 2).
 
+## Batch 75 (release session of core-v0.14, 2026-12-04; sizes by `du -sh` at 05:25 PST)
+
+`/data`: 3.6 TB free (97 per cent used). This session wrote about 20 GB under `scratch/core/` (more than 10 GB, so
+listed) and 6.2 GB of builds in `wt/core/.work/` (untracked). Nothing deleted.
+
+| What | Size |
+|---|---:|
+| R1 byte regression core-20261204-115541-61a0cc9 (75 items, v13 and v14 sides) | 7.5 GB |
+| Delta reference set `delta_ref/core-20261204-130354-7ffe92b` (default 3.8, nofma 3.8, inputs 0.004) | 7.5 GB |
+| release tests core-20261204-120457-48946e9 (R2, R3; stopped R4) and core-20261204-121624-19135a5 (R4) | 2.6 GB, 1.7 GB |
+| published `exe/core_nrpic_v14/` | 1.1 GB |
+| builds `wt/core/.work/build_{cpu,cpu_nofma,cpu_mpi,cpu_omp,gpu_mpi}_v14rc` | 6.2 GB |
+
+Keep: the reference set (the user takes `default/` and `inputs/` to Delta; `SHA256SUMS.reference` in
+`analysis/delta_ref/`). Could go after the tag (the user's word first): R1's base side (3.8 GB, the bytes of core-v0.13
+regenerable from `.work/build_cpu_v13`), the stopped run's `r4_ranks/` part (0.2 GB).
+
 ## Batch 73 (second release session; registered reading core-20261203-035705-35ad863)
 
 Reading: `analysis/release_v13/disk_b72.py` again (one `ionice -c3 nice -n 19 du -x --max-depth=1` over

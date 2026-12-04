@@ -5461,7 +5461,7 @@ Run core-20261204-121624-19135a5 (`release_v14/rank_tests.sh`, 4 cores, complete
 - Card build with MPI of the merged tree `build_gpu_mpi_v14rc`: rc 0, 1704 s at 2 jobs (f37d9e51...). B HELD.
 **Decision (rule fixed at 03:48 and 03:50): every clause of q0176 held as written, R1 to R4 held -> RELEASED.**
 
-### Step 5: the Delta reference set (05:29 PST): runs core-20261204-130354-7ffe92b (reference) and core-20261204-131923-ec501d3 (table)
+### Step 5: the Delta reference set (05:25 PST): runs core-20261204-130354-7ffe92b (reference) and core-20261204-131923-ec501d3 (table)
 
 First registration attempt with `--kind production` was refused before anything ran (a production run needs
 `--preregistered`); entered as scouting (a reference set, not a science run). Reference run: 24 runs (12 set-ups x 2
@@ -5485,5 +5485,5 @@ inputs 3.9 MB), `SHA256SUMS` of 190 files, `reference.json`.
   0083 item 3(d)); the table and figure of run core-20261204-131923-ec501d3 are the committed ones
   (`analysis/delta_ref/`). Figure looked at: identical items at the floor, particle and restart files at 1e-16 to 1e-12,
   jeans mesh at 1e-7, floor-level history columns at the top (judged by `abs`).
-Size: the reference set is 7.5 GB; with R1 (8.0 GB), the release tests (2.7 GB and 1.8 GB) and the builds this session
-wrote about 22 GB under scratch/core (DISK.md).
+Size: the reference set is 7.5 GB; with R1 (7.5 GB), the release tests (2.6 GB and 1.7 GB) and the published
+executables (1.1 GB) this session wrote about 20 GB under scratch/core, and 6.2 GB of builds in wt/core/.work (DISK.md).
