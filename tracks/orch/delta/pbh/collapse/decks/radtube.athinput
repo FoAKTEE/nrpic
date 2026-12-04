@@ -1,0 +1,97 @@
+# Radiation-limit shock tube for the collapse-leg scoping (collapse/JOURNAL.md, test C2).
+# AthenaK's dyn_grmhd (flat fixed spacetime through <adm>, built-in pgen shock_tube) with an
+# ideal gas of gamma = 4/3 whose rest-mass density is a tracer: e = n (m_b + 3 T), p = n T,
+# so p = e/3 up to n m_b / e.  Left p = 1, right p = 0.1, both at rest, no magnetic field.
+# Overridden per case: problem/dl, problem/dr (the tracer density), mhd/dfloor, job/basename.
+# Derived from athenak/inputs/dyn_grmhd/sod.athinput.
+
+<comment>
+problem   = shock tube of a radiation fluid (tracer rest mass)
+
+<job>
+basename  = radtube
+
+<mesh>
+nghost    = 3
+nx1       = 400
+x1min     = 0.0
+x1max     = 1.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 4
+x2min     = 0.0
+x2max     = 1.0
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 4
+x3min     = 0.0
+x3max     = 1.0
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 400
+nx2       = 4
+nx3       = 4
+
+<time>
+evolution  = dynamic
+integrator = rk3
+cfl_number = 0.3
+nlim       = -1
+tlim       = 0.4
+ndiag      = 100
+
+<coord>
+general_rel = true
+minkowski   = true
+excise      = false
+m           = 0.0
+a           = 0.0
+
+<mhd>
+eos         = ideal
+dyn_eos     = ideal
+dyn_error   = reset_floor
+reconstruct = ppm4
+rsolver     = hlle
+gamma       = 1.3333333333333333
+dfloor      = 1.0e-30
+tfloor      = 1.0e-30
+dthreshold  = 1.0
+dyn_scratch = 1
+
+<adm>
+
+<problem>
+pgen_name = shock_tube
+shock_dir = 1
+xshock    = 0.5
+dl  = 1.0e-4
+pl  = 1.0
+ul  = 0.0
+vl  = 0.0
+wl  = 0.0
+bxl = 0.0
+byl = 0.0
+bzl = 0.0
+dr  = 1.0e-4
+pr  = 0.1
+ur  = 0.0
+vr  = 0.0
+wr  = 0.0
+bxr = 0.0
+byr = 0.0
+bzr = 0.0
+
+<output1>
+file_type   = tab
+variable    = mhd_w
+data_format = %24.16e
+dt          = 0.4
+slice_x2    = 0.5
+slice_x3    = 0.5
+
+<output2>
+file_type   = hst
+dt          = 0.05
