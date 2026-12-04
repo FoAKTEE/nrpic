@@ -100,3 +100,58 @@ Refuted by any of these failing (the script exits non-zero).
   1e-12, as in the second try), T5 |cosine| and signed cosine 1 - 2e-16, control without the half-cell phase 0.707
   (signed; the |cosine| control is 1 by construction), T6 0 mismatches, T7 4.000000000012e-12 against 4e-12. The
   reader is ready. The predictions for the real pair are those of entry 1, unchanged.
+
+## entry-3 (2026-12-04 13:50 UTC): the pair read (run E-20261204-134445-f6f5a18) against entry 1; what I did not expect
+
+Run E-20261204-134445-f6f5a18 (`check256.py read`, 4 cores, 25 s; inputs the four last dumps with sha256 in the
+manifest; outputs `check256.json`, `fig_check256.png` looked at). Everything below is from that run.
+- (a) HOLDS: both 256^3 members NRSFDMP2, one MeshBlock, 16 names in deck order, last dump cycle 1702 at
+  t = 10.437508874065651 in both, same as the 128^3 members' (cycle 851).
+- (b) HOLDS as written. TT128(s=1)/O256 on the 648 face/generic class-shells with 16 < |n| <= 32: min 61.6 (n2 = 940,
+  generic, 48 vectors), median 1536, max 2435; band sum 1308; only that one class-shell below 300 (next 463), 108
+  below 1000. Medians per |n| bin: 921 (16-18), 1444, 1708, 1841, 1780, 1577, 1291, 980 (30-32). My range (300-1e4,
+  median ~2000) held except at n2 = 940 (one class-shell): there the 128^3 first-order part A128 is 60 times smaller
+  than on the neighbouring shells (8.9e-31 per vector against 3-9e-29) while O256 is only 4 times smaller, and the
+  signed cosine O256/A128 is 0.67 (neighbours 0.96-1.00): a near-zero of the 128^3 leak for that direction
+  (|n_x| = 30, k h = 1.47 on 128^3), not a feature of the 256^3 odd part [JUDGEMENT].
+- (c) HOLDS as written, and MY prediction FAILED: E256/TT128 - 1 = +2.3e-4 (n2 = 1, axis), +4.0e-4 (2, face), -4.2e-5
+  (3, body), -4.0e-4 (4, axis); four-shell sum +2.9e-4. I expected +3 to +15 per cent from the 128^3 gradient error of
+  the feeding shells; the low-shell induced part is mesh independent to 4e-4. My reasoning about what feeds it was
+  wrong; not investigated further.
+- (d) HOLDS as written; my expectation held: the first face/generic class-shell with O > E is n2 = 553 (|n| = 23.5,
+  generic, 96 vectors, O = 3.36e-30, E = 3.03e-30 summed); the same with face and generic summed per n2.
+- (e) HOLDS: |cosine| O256 with A128, median over the band's face/generic class-shells 0.997 (lowest class-shell
+  median 0.77), signed 0.987 (lowest 0.60, the n2 = 940 shell's 0.67 among the low ones). A dip of the cosine to
+  0.57-0.9 at |n| 8-17 (figure, bottom middle) where the odd part changes character (next item).
+- (f) FAILED as I wrote it: O/E on axis and body classes to |n| = 32 has median 8.9e-3 and max 0.091 (n2 = 196, axis),
+  above my 1e-2 line; on the low shells (|n| <= 4) O/E is 1.5e-7 to 2.9e-6 on axis/body and 3.4e-6 to 2.5e-5 on
+  face/generic. My line was set on a guessed third/second ratio; the run itself shows the third-order level where no
+  first order exists: just above |n| = 32 (no injected modes) O/E is about 1e-2 on every class, rising to 1 at |n|
+  about 55. So axis/body O/E of 1e-2 to 1e-1 at |n| 14-30 is of the size of the third order measured next to it
+  [JUDGEMENT]; it does not show an odd part that is neither leak nor higher order.
+- (g) HOLDS: E256/B128 on the 97 class-shells with |n| <= 10 where B128 > A128: median 0.996, range 0.837-1.056;
+  signed cosine E256 with B128 >= 0.990, median 0.9993. Over all |n| <= 32 (figure, bottom left) E256/B128 stays
+  within about 0.75-1.25 with most points within 10 per cent: the even part at 256^3 is the induced part solved from
+  the 128^3 amplitude pair on every shell to 32.
+- (h) FAILED as I wrote it (wrong in the safe direction): chi odd/even power per shell min 1.2e7 (|n| near 10), median
+  3.4e9, not about 1e3. My estimate took the `.modes` R (continuum units, R_k H*^(3/2)) for a per-mode coefficient;
+  the per-mode coefficients are much smaller. Beyond |n| = 32 chi odd/even is 1e-3 to 1: no first order there.
+
+Not expected, located by shell (before reading anything of the lead's):
+- U1. The odd part on the LOW shells is not the stencil leak. On every class-shell with |n|^2 <= 40 (axis and body
+  included, where a static leak of a scalar mode vanishes by symmetry) A128/O256 = 1.6-2.6 in power (mostly 2.0-2.25)
+  with signed cosine +0.96 to +1.00. A stencil leak would fall by more than 1e4 in power from 128^3 to 256^3 at these
+  k h and would vanish on axis/body vectors. Its size: O/E = 1e-7 to 2e-3 there. What it is is not established: it is
+  small (O/E <= 2e-3 to |n|^2 = 40) and does not touch (b)-(d), but "O is the leak" holds only from |n| about 15 up.
+  Note that A128 = 4h(1/2) - h(1) = A - C/2 - 3D/4 also carries the third (C) and fourth (D) orders, so A128/O256 of
+  about 2 does not by itself say first order.
+- U2. The single class-shell n2 = 940 (generic) above.
+- U3. E256 and O256 flatten at 1.5e-36 and 3e-36 per vector beyond |n| about 62 (second order ends at |n| = 64 for
+  modes to 32); TT128 has a floor near 2e-35 on its corner vectors beyond 64 (aliasing on 128^3 [JUDGEMENT]). No
+  bearing on (a)-(d).
+
+Prediction for one more read (same run inputs, extended script): if U1 were a modulation of the induced part by an
+odd scalar (for instance a time or amplitude shift of E by a third-order quantity), the per-vector |cosine| of O256
+with E256 on the shells |n|^2 <= 36 would be above 0.9 and A128 with B128 likewise; if U1 is a TT part independent of
+the induced one, the median |cosine| would be that of unrelated two-polarisation tensors, about 0.6-0.8. Refuted
+(both ways) by a median between 0.8 and 0.9, which would leave it open.
