@@ -5439,3 +5439,24 @@ because I stopped it, see below). Its completed parts, each rc 0 in its `rc.txt`
   a506b19 and, for the merged build, only through that comparison: stated so in the release file.
 - Threaded build `build_cpu_omp_v14rc`: rc 0, 604 s at 2 jobs. Card build with MPI `build_gpu_mpi_v14rc` building
   at 2 jobs (to show that the merged checkout builds for cards; the published card binaries are the branch's).
+
+### R4 held; the release decision (05:02 PST)
+
+Run core-20261204-121624-19135a5 (`release_v14/rank_tests.sh`, 4 cores, completed):
+- **R4 HELD** for every rank-count identity at 32 cells: the MPI build on one rank writes the serial build's files
+  (4 of 4 cases); 2, 4 and 8 ranks write every file of one rank with `box_sums = ordered` (slow-roll and inflection,
+  levels 0 and 1: 12 of 12); the slice on 4 ranks equals the legacy one-rank run; restart written on 2 ranks continued
+  on 1, 2, 4, 8 ranks and by the serial build, and written on 1 continued on 4: 6 of 6 equal the uninterrupted run,
+  `<rst>.sf` of 2 ranks = that of 1 rank (1771304 bytes); sign pair on 4 ranks = one rank, odd part of phi bit for bit
+  (rms 5.095e-7); two ensembles on 4 ranks = one rank, signed box mean of M bit for bit; sectors (tensor, tensor with
+  two draws, two fields, power model, evolved background): 5 of 5 identical; stops 4 of 4 with their message.
+- Two lines FAIL in t_mpi.py's byte group, both "fields after 50 steps on 4 ranks identical to the LEGACY one-rank run
+  (level 0, lapse 1)" (sr32L0, usr32L0): the branch's own failed prediction P2 (second half), the same two lines at 32
+  cells in the branch's run core-20261203-231011-a506b19 (and two more at 64 cells there); the cause is on record
+  (`sf_mpi.md` section 6.1: the lapse of geodesic slicing is not exactly 1 after the first steps, so its box mean
+  depends on the order of the sum) and the difference is within the two yardsticks there (D/Y at most 0.66 at level
+  0). This is not a rank-count identity and not a release clause; my R4 prediction ("every comparison of entry 4
+  repeats") includes it.
+- The merged MPI build against the branch's MPI build, byte group at 32 cells: **160 files identical, 0 differ**.
+- Card build with MPI of the merged tree `build_gpu_mpi_v14rc`: rc 0, 1704 s at 2 jobs (f37d9e51...). B HELD.
+**Decision (rule fixed at 03:48 and 03:50): every clause of q0176 held as written, R1 to R4 held -> RELEASED.**
