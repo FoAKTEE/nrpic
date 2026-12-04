@@ -427,20 +427,43 @@ def cmd_read(args):
     cos_oa = cosines(s256["O"], s128["A"], kc)
     cos_eb = cosines(s256["E"], s128["B"], kc)
     cos_e1 = cosines(s256["E"], s128["one"], kc)
+    cos_oe = cosines(s256["O"], s256["E"], kc)
+    cos_ab = cosines(s128["A"], s128["B"], kc)
     for r in rows:
         key = (r["n2"], r["cls"])
-        for nm, cc in (("cosOA", cos_oa), ("cosEB", cos_eb), ("cosE1", cos_e1)):
+        for nm, cc in (("cosOA", cos_oa), ("cosEB", cos_eb), ("cosE1", cos_e1),
+                       ("cosOE", cos_oe), ("cosAB", cos_ab)):
             if key in cc:
                 r[nm + "_med"] = cc[key]["median"]
                 r[nm + "_re"] = cc[key]["re_median"]
                 r[nm + "_w"] = cc[key]["wmean"]
     res = judge(rows, cos_oa, cos_eb)
+    # U1 test (entry 3): is the low-shell odd part parallel to the even part?
+    lo = [k for k in cos_oe if k[0] <= 36]
+    res["U1"] = dict(
+        cosOE_median_of_medians_n2le36=float(np.median([cos_oe[k]["median"] for k in lo])),
+        cosOE_min_median_n2le36=float(min(cos_oe[k]["median"] for k in lo)),
+        cosOE_re_median_of_medians_n2le36=float(np.median([cos_oe[k]["re_median"] for k in lo])),
+        cosAB_median_of_medians_n2le36=float(np.median([cos_ab[k]["median"] for k in lo
+                                                        if k in cos_ab])),
+        cosAB_re_median_of_medians_n2le36=float(np.median([cos_ab[k]["re_median"] for k in lo
+                                                           if k in cos_ab])),
+        cosOE_band_median_of_medians=float(np.median([v["median"] for k, v in cos_oe.items()
+                                                      if 256 < k[0] <= 1024
+                                                      and k[1] in ("face", "generic")])))
     log.append(f"done {time.time() - t0:.1f} s")
     with open(os.path.join(out, "check256.json"), "w") as fp:
         json.dump(dict(meta=meta, verdicts=res, rows=rows, log=log), fp, indent=1)
+    keep = ("n2", "cls", "count", "count128", "tt_E", "tt_O", "tt_one", "tt_half", "tt_A", "tt_B",
+            "sc_chiE", "sc_chiO", "cosOA_med", "cosOA_re", "cosEB_med", "cosEB_re", "cosOE_med",
+            "cosOE_re", "cosAB_med", "cosAB_re")
+    small = [{k: r[k] for k in keep if k in r} for r in rows if r["n2"] <= 1024]
+    with open(os.path.join(out, "check256_summary.json"), "w") as fp:
+        json.dump(dict(meta=meta, verdicts=res, rows_n2_le_1024=small), fp, indent=0)
     print(json.dumps(res, indent=1))
     print("\n".join(log))
     figure_read(rows, res, os.path.join(out, "fig_check256"))
+    figure_odd(rows, os.path.join(out, "fig_check256_odd"))
 
 
 # ----------------------------------------------------------------------------- selftest
@@ -837,6 +860,49 @@ def figure_read(rows, res, path):
     ax.set_title(f"(h) chi odd/even, min to 32: {res['h']['chi_odd_over_even_min']:.3g}",
                  fontsize=10)
     ax.legend(loc="upper right", fontsize=8)
+    fs.save(fig, path)
+
+
+def figure_odd(rows, path):
+    """The odd part to |n| = 32: mesh ratio A128/O256, cosines, O/E by class."""
+    fs = _style()
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(1, 3, figsize=(12.0, 3.6))
+    fig.subplots_adjust(left=0.06, right=0.99, bottom=0.15, top=0.9, wspace=0.28)
+    R = [r for r in rows if 0 < r["n2"] <= 1024 and "cosOA_med" in r]
+    absn = lambda rs: np.array([np.sqrt(r["n2"]) for r in rs])
+    ax = axs[0]
+    for cls in CLASSES:
+        rs = [r for r in R if r["cls"] == cls]
+        ax.semilogy(absn(rs), [r["tt_A"]/r["tt_O"] for r in rs], MARK[cls], ms=2.5, alpha=0.7,
+                    color=fs.PAL["red"] if cls in ("face", "generic") else "grey", label=cls)
+    ax.axhline(4, **fs.GUIDE)
+    ax.set_xlabel("|n|")
+    ax.set_ylabel(r"A$_{128}$ / O$_{256}$ (power)")
+    ax.legend(loc="upper left", fontsize=8, ncol=2)
+    ax.set_title("mesh ratio of the odd part", fontsize=10)
+    ax = axs[1]
+    for nm, col, lab in (("cosOA_re", fs.PAL["red"], "signed O256 vs A128"),
+                         ("cosOE_med", fs.PAL["blue"], "|cos| O256 vs E256"),
+                         ("cosAB_med", fs.PAL["green"], "|cos| A128 vs B128")):
+        rs = [r for r in R if nm in r]
+        ax.plot(absn(rs), [r[nm] for r in rs], "o", ms=2.5, color=col, alpha=0.6, label=lab)
+    ax.set_ylim(-1.05, 1.05)
+    ax.axhline(0, **fs.THIN)
+    ax.set_xlabel("|n|")
+    ax.set_ylabel("median per-vector cosine")
+    ax.legend(loc="lower left", fontsize=8)
+    ax.set_title("is the odd part parallel to the even part?", fontsize=10)
+    ax = axs[2]
+    for cls in CLASSES:
+        rs = [r for r in R if r["cls"] == cls]
+        ax.semilogy(absn(rs), [r["tt_O"]/r["tt_E"] for r in rs], MARK[cls], ms=2.5, alpha=0.7,
+                    color=fs.SERIES[0 if cls == "axis" else CLASSES.index(cls) + 1], label=cls)
+    ax.axhline(1, **fs.REF_LINE)
+    ax.set_xlabel("|n|")
+    ax.set_ylabel(r"O$_{256}$ / E$_{256}$")
+    ax.legend(loc="lower right", fontsize=8, ncol=2)
+    ax.set_title("odd over even by class", fontsize=10)
     fs.save(fig, path)
 
 
