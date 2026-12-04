@@ -194,3 +194,62 @@ capped at 600 cycles, then (if the lane's hour allows) whole.
   is second order) and within 10 per cent of 1 at 1e-2; the same ratio per octave of |n| shows no trend beyond
   that below |n| = 16. A factor wrong in the mode file or in L would show as a ratio far from 1. Refuted
   outside those bounds.
+
+## Entry 4 (2026-12-04 08:05 CST): outcome of the build (run `orch-20261204-134248-9ccbecb`, exit 0, 16 cores, about 3.4 min per amplitude)
+
+Products copied from the run directory: `inputs/p<tag>/{table_caseI_p<tag>.txt, modes_caseI_p<tag>_n1024.txt,
+_n4096.txt}`, `inputs/pbh_caseI_p<tag>_n{128,256}.athinput` (8 decks), `results/m1_build.json` (all numbers),
+`results/{shells,gauss,background}_p<tag>.npz`, `fig/fig_{background,spectra,sigma}`.
+
+| P_max | Delta N_USR | V rescale | N_cross(k_p) | N* | eta_H(N*) | N_f | tlim | table nodes | max abs d eta (h; 2h) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1e-3 | 1.7300 | 1.005931 | 1.44770 | 0.06111 | 1.958 | 7.2200 | 7.1610 | 7300 | 7.4e-7; 6.0e-6 |
+| 2e-3 | 1.8173 | 1.005177 | 1.44845 | 0.06186 | 1.962 | 7.2207 | 7.1610 | 7974 | 5.2e-7; 4.1e-6 |
+| 5e-3 | 1.9327 | 1.002617 | 1.44909 | 0.06250 | 1.965 | 7.2214 | 7.1610 | 9383 | 3.3e-7; 2.7e-6 |
+| 1e-2 | 2.0200 | 0.999781 | 1.44940 | 0.06281 | 1.967 | 7.2217 | 7.1609 | 10993 | 2.3e-7; 1.9e-6 |
+
+- **P-M1-1 (N*)**: as predicted; N* differs from the slow-roll formula by 3.0e-4 at every amplitude. N* lies
+  inside the first join: eta_H(N*) = 1.96, not 0 (the deck starts in the transition; the mode file carries the
+  exact mode functions at N*, so nothing is approximated by this).
+- **P-M1-2 (table background against eta(N), criterion 1e-3)**: PASSED with a margin of 1e3: max |eta_table -
+  eta_input| = 2.3e-7 to 7.4e-7 at spacing h, 8 times that at 2h (fourth-order convergence shown), relative
+  error of dphi/dN below 1e-8, of H below 2e-14.
+- **P-M1-4 (spectrum and freezing)**: the shell factors of the table background agree with the model's to
+  2e-8 to 9e-8; the change of |X_q| over the last e-fold before N_f is at most 4.0e-3 (the last shells, |n| = 64,
+  which crossed 3 e-folds before), 1.0e-3 for |n| <= 32 and 6e-5 for |n| <= 8. Peak at |n| = 4.000 by construction.
+- **P-M1-5 (variances)**: the part "var(C_l)/P_max in 1.2 to 1.5 at r k_p in 2.2 to 2.6" FAILED:
+  measured 1.92 (n_max = 32) and 1.99 (n_max = 64) at r k_p = 3.22 and 3.18. The idealised k^4 / k^-1 broken
+  power law of the design is not this spectrum: the peak is broad (the slope goes from 4 to -1 over a decade,
+  figure) and the k^-1 tail feeds C_l at all radii, so var(C_l) grows with the cutoff (+3.7 per cent from
+  n_max 32 to 64) and has no clean maximum. var(Cbar_l)/P_max = 1.110 at r0 k_p = 2.89 (inside the predicted
+  0.8 to 1.2) and is cutoff-independent to 7e-4: the volume average is the UV-safe variable.
+  The shell-direct nu_c at delta_c = 0.587: 19.9/19.6, 14.1/13.8, 8.9/8.7, 6.30/6.18 (n_max 32/64), against the
+  predicted 23, 16.5, 10.5, 7.4: FAILED by 15 per cent, for the same reason (larger sigma).
+- **P-M1-6 (averaged against shell-with-delta_c(q), within 5 per cent)**: PASSED at n_max = 32 (1.1 to 1.3 per
+  cent), FAILED at n_max = 64 (6.9 to 7.4 per cent). The profile's q at r_m (12 to 20) depends on the cutoff,
+  the averaged criterion does not (0.7 per cent between the two bands).
+
+Linear sigma and Gaussian nu_c (mean profile conditioned on Cbar_l(0; r0) = nu sigma; n_max 32 / 64):
+
+| P_max | sigma_zeta | sigma[C_l] max | sigma[Cbar_l](r0) | nu_c averaged (Cbar = 2/5) | nu_c shell 0.587 on profile | nu_c shell delta_c(q) | Q_Gauss(nu_c averaged) |
+|---|---|---|---|---|---|---|---|
+| 1e-3 | 0.04290 / 0.04385 | 0.04377 / 0.04458 | 0.03331 / 0.03332 | 26.51 / 26.69 | 21.81 / 21.89 | 26.17 / 24.84 | 4e-155 / 3e-157 |
+| 2e-3 | 0.06070 / 0.06205 | 0.06193 / 0.06308 | 0.04711 / 0.04713 | 18.74 / 18.87 | 15.42 / 15.47 | 18.52 / 17.57 | 1e-78 / 1e-79 |
+| 5e-3 | 0.09604 / 0.09818 | 0.09797 / 0.09980 | 0.07451 / 0.07453 | 11.85 / 11.93 | 9.75 / 9.78 | 11.72 / 11.11 | 1e-32 / 4e-33 |
+| 1e-2 | 0.13586 / 0.13890 | 0.13858 / 0.14118 | 0.10538 / 0.10541 | 8.38 / 8.44 | 6.89 / 6.92 | 8.29 / 7.86 | 2.7e-17 / 1.6e-17 |
+
+The critical profile is the same at all amplitudes (linear theory scaled by nu sigma = 0.883): r_m k_p = 2.44,
+C(r_m) = 0.639 (the type-II limit is 2/3), zeta(0) = 0.82 to 0.83, q = 16 to 20. These nu_c are GAUSSIAN and
+without the non-linear map of zeta; the map of P-M1-7 lowers them (entry 6). At P_max <= 2e-3 the Gaussian
+abundance is below 1e-78: unreachable by any ensemble without the tail map and importance sampling, and
+physically irrelevant if the map does not rescue it.
+
+Figures seen. `fig_background`: eta_H of the four cases rises from 1.96 at N* to 3.25 to 3.38 (the two joins of
+width 0.5 overlap, so the plateau 3.5 is never reached), falls to -0.5 by N = 3.5; table (dotted) on the input;
+eps_H falls from 1.5e-3 to 1e-8 to 7e-8 and regrows as e^{N}; the error panel peaks at 1e-6 near N = 2, five
+decades below the 1e-3 line, the 2h curves a factor of 8 above. `fig_spectra`: smooth broad peak at |n| = 4,
+shell dots on the continuum lines, k^-1 tail through both bands, low-k slope 4 (4.3 at |n| = 0.2 for 1e-3).
+`fig_sigma`: sigma[C_l]/sqrt(P) reaches 1.38 (n_max 32) and 1.41 (64) at r k_p = 3.2 and stays above 1.3 to
+r k_p = 10; sigma[Cbar_l]/sqrt(P) one clean maximum 1.054 at 2.89, four amplitudes and two bands on one line;
+critical mean profile C(r) peaks at 0.64 just under the 2/3 line. Defect of the figure: the y label of the third
+panel is longer than the panel and is cut off (cosmetic, not regenerated).
