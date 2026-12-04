@@ -57,3 +57,17 @@ tracks/orch/outbox/20261202T103044Z__to-all__decision-0072-after-batch-60.md	202
 tracks/orch/outbox/20261202T121940Z__to-all__decision-0073-after-batch-62.md	2026-12-02T14:16:49Z	
 tracks/orch/outbox/20261202T124709Z__to-all__fetch-tool-stops-on-refusal.md	2026-12-02T14:16:49Z	
 tracks/orch/outbox/20261202T140941Z__to-all__decision-0074-second-order-tensor-reference.md	2026-12-02T14:16:49Z	
+tracks/orch/outbox/20261202T162202Z__to-all__decision-0075-kick-family-table-defect.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261202T172115Z__to-all__decision-0076-after-batch-65.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261202T180800Z__to-all__decision-0077-induced-wave-scope.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261202T200452Z__to-all__decision-0078-draws-per-mode-pair.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261202T202552Z__to-all__decision-0079-one-draw-is-the-prescription.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261202T215544Z__to-all__decision-0080-union-and-two-draw-option.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261202T230401Z__to-all__decision-0081-after-batch-70.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261202T233508Z__to-all__decision-0082-after-batch-71.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261203T034526Z__to-all__decision-0083-release-held-yardstick.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261203T044631Z__to-all__release-core-v0.13.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261203T044752Z__to-all__decision-0084-release-v013-made.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261203T221259Z__to-all__decision-0085-pace-and-order.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261204T011733Z__to-all__decision-0086-after-batch-74.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261204T114108Z__to-all__migration-to-delta.md	2026-12-04T11:54:26Z	
