@@ -375,3 +375,43 @@ Nothing is written in a code format yet: `radiation_id` returns arrays, and the 
 Open: the real-map check is on a first-order zeta with rms 0.13 (maximum 0.62; times 1.6, maximum 0.99,
 gives 7.0e-3 and 2.3e-3 native, 9.6e-5 and 2.3e-5 at 192^3). It has to be repeated on a nonlinear zeta map
 of a production member when one exists, and on the peak sub-box at the restart resolution.
+
+## 10. Inputs and references for the tests of source item C1 (2026-12-04, JOURNAL entries 9 and 10)
+
+Units of every file: G = c = 1, H_i = 1 at a_i = 1 (`<problem> hubble = 1.0`). Files are NRCOSMO2 as
+written by `nrcosmo2.py`: 8 bytes magic, 3 int64, then **19** arrays (psi; K; alpha; Ahat xx, xy, xz, yy,
+yz, zz; gt xx, xy, xz, yy, yz, zz; rho; u_x, u_y, u_z), first index fastest, at cell centres
+x = x1min + (i + 1/2) dx. The draft of the request says "20 arrays" after listing these 19: a miscount.
+Binary files stay in the run directories under `/work/hdd/bfvt/hwang57/nrpic/scratch/orch/`; their
+checksums are in `c1_inputs/SHA256SUMS*`; the generator is `scripts/make_c1_inputs.py`.
+
+| Test | File (run directory) | Mesh the deck must have | Notes |
+|---|---|---|---|
+| round trip | `roundtrip_test.nrcosmo2` (orch-20261204-180303-bdc4627) | (5, 6, 7) | bit for bit; NRCOSMO1 stretch identical to `cosmo/ic/nrp_io.write_fields` |
+| F2 | `f2_flrw_radiation_n32.nrcosmo2` (same) | 32^3, any box | psi = 1, K = -3, alpha = 1, Ahat = 0, gt = identity, rho = 3/(8 pi) = 0.1193662073189215, u = 0 |
+| F3 | `f3_wave_n32.nrcosmo2`, `f3_wave_n64.nrcosmo2` (same) | (32, 16, 16) over (lambda, lambda/2, lambda/2); (64, 16, 16) over (lambda, lambda/4, lambda/4); lambda = 2 pi/0.05 = 125.66370614359172 | zeta = 1e-3 cos(k (x - x1min)), k = 0.05; cubic cells |
+| F6 | `f6_q1_above_n64.nrcosmo2`, `f6_q1_below_n64.nrcosmo2` (orch-20261204-182109-cd31c7e; identical bytes in orch-20261204-180603-5e3c97f) | 64^3 over [-46, 46)^3, deck `decks/f6_peak.athinput` | q = 1, C_m = 1.2 and 0.8 delta_c, r_m = 10, peak at the origin |
+| (F6, finer file) | `f6_q1_above_n256.nrcosmo2`, `f6_q1_below_n256.nrcosmo2` (orch-20261204-182109-cd31c7e) | usable only if the reader accepts a file finer than the root | see the format note below |
+
+**F3 reference.** `c1_inputs/transfer_mu0.txt` (the conformal-time lapse, `lapse_harmonic = 1/3`,
+`lapse_kdriver = 0`, zero shift) and `transfer_mu1.txt` (`lapse_kdriver = 1`). Columns: x = k/(aH), a,
+code time t = a - 1, delta/zeta, phi/zeta, A/zeta, kappa/zeta, Theta/zeta, and for mu = 0 delta/zeta by
+the second route. delta is the contrast of the fluid-frame energy density at fixed coordinates on the
+code's slices; phi = -(1/2) ln(chi a^2); A = alpha/a - 1. To compare: Fourier amplitude at k of rho/<rho> - 1
+along x, divided by 1e-3, against column 4 at t = a - 1 = x/0.05 - 1. Derived two ways that agree to
+3.7e-7. Landmarks (mu = 0): delta/zeta = 0.4283 at x = 1; +4.252 at x = 4.75; -4.053 at x = 10.60;
++4.023 at x = 16.13. phi/phi_i - 1 = -9.2e-3 at x = 0.3 and -0.107 at x = 1: the draft's "zeta read from
+chi constant to 1e-4 until x = 0.3" holds only as an absolute statement at amplitude 1e-3. The two gauges
+differ by up to 21 per cent of the maximum, so the table must be the one of the lapse actually run.
+Initial-slice residuals of the F3 files with centred differences of order 2, 4, 6 (relative to the rms
+perturbation source): Hamiltonian 1.3e-2, 9.9e-5, 8.1e-7 at 32 cells and 3.2e-3, 6.2e-6, 1.3e-8 at 64
+(ratios 3.98, 15.94, 63.6); momentum half of these.
+
+**Format note for C1 (measured, JOURNAL entry 10).** A file on a 64^3 root, interpolated cubically to the
+finest level of the F6 deck, starts there with a Hamiltonian residual of 0.16 (above threshold) and 0.08
+(below) of the local perturbation source; from a 256^3 file 6e-3. Good enough for F6's yes/no at +-20
+per cent, not for a threshold to 1 per cent. Proposed: allow n_file = 2^p n_root.
+
+**Cost of an F6 run [ESTIMATE].** 687 blocks of 16^3, 2.8e6 cells, about 10 GB; 2700 steps to t = 60;
+7.6e9 cell updates; at 2e6 to 5e6 per second on an A100: 0.4 to 1.1 card-hours. Prediction: 1 card-hour
+per run, at most 2.

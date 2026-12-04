@@ -318,3 +318,140 @@ finest spacing (momentum at second order only). Proposal: do V2 first at q = 1 a
 1e-9 on the same mesh), and take the broad end of the family at q = 0.75 unless the literature number for
 exactly q = 0.5 is wanted, in which case the data go on the refined mesh and the tolerance of V2 for that
 profile is set from a two-resolution run, not from the 1 per cent of the other two.
+
+## 2026-12-04 11:59 CST, entry 9: inputs for the C1 tests (F2, F3, F6); derivation of the transfer function; predictions
+
+Coordinator: C1 approved (orchestrator journal entry 35), a core agent builds it on delta/core-c1 from the
+draft. My part: the NRCOSMO2 writer with a round trip, the F2 file, the F3 files and the linear transfer
+function in the code's gauge, the F6 deck and data, a cost. delta/port (release core-v0.14, 153f0b695)
+merged first. Units of all files: G = c = 1, H_i = 1 at a_i = 1 (`hubble = 1.0`, the default).
+
+### (i) The gauge of F3 and the linear transfer function [DERIVED]
+
+The code's cosmological lapse (cosmo_gauge.md section 1, `lapse_oplog = 0`, `lapse_harmonic = 1/3`,
+zero shift): d_t alpha = -(1/3) alpha^2 K - mu alpha_ref alpha (K - K_ref), mu = `lapse_kdriver`
+(0 in F1 to F3 as the draft words them, "conformal-time lapse"; 1 in the peak decks of Track A, the
+candidate for F6). With mu = 0 this is alpha / gamma^(1/6) constant in time at each point: t is conformal
+time, alpha = a on the background.
+
+Linear perturbations of flat radiation FLRW, conformal time, zero shift, one Fourier mode, x = k tau =
+k/(aH) (script-H = 1/tau): gamma_ij = a^2 e^(2 phi)(delta_ij + traceless), alpha = a (1 + A),
+K = -(3 scriptH / a)(1 + kappa), rho = rho_b (1 + delta), coordinate velocity v^i with Theta = div v / k.
+
+    d phi/dx   = (A + kappa)/x                       (d_t ln sqrt(gamma) = -alpha K)
+    d A/dx     = (A + kappa)/x + 3 mu kappa/x        (the lapse condition; mu = 0: A = phi - phi_i)
+    d kappa/dx = -(x/3) A - 2 A/x - delta/x          (d_t K = -D^2 alpha + alpha (K^2/3 + 8 pi rho))
+    d delta/dx = -(4/3) Theta - 4 d phi/dx           (energy)
+    d Theta/dx = delta/4 + A                         (momentum; the Hubble terms cancel for p = rho/3)
+
+Start, per unit zeta, from the linear limit of the writer (order "full"): phi = 1 - x^2/6, A = 0,
+kappa = 0, delta = (2/3) x^2 (1 - x^2/9), Theta = -x^3/18 (from S_i = k^2 d_i zeta/(36 pi H)).
+"phi" is what the draft calls zeta read from chi: phi = -(1/2) ln(chi a^2). The density contrast is that
+of the fluid-frame energy density at fixed coordinate position on the code's time slices, against code
+time t = a - 1 (mu = 0).
+
+Independent route for mu = 0, by a gauge transformation of the conformal-Newtonian solution
+Phi = 3 Phi_p (sin y - y cos y)/y^3, y = x/sqrt3, Phi_p = -(2/3) zeta: a time shift T with zero shift kept
+(L' = T) gives A = Phi - T' - scriptH T, psi = Phi + scriptH T, delta = delta_N + 4 scriptH T, and the
+lapse condition A' = phi' becomes, with That = k T/sqrt3,
+
+    d^2 That/dy^2 + That = 2 dPhi/dy,     delta = delta_N + 4 That/y,
+    delta_N = -2 y^2 Phi - 2 y dPhi/dy - 2 Phi,
+
+started on the uniform-expansion slice with A = 0: That = y (Phi + y Phi_y)/(2 + y^2), dThat/dy =
+Phi - That/y. A driven oscillator at its own frequency, with a drive falling as 1/y^2: That stays bounded.
+
+### (ii) Predictions (before any run)
+
+- **P-W1 (round trip).** A file written by `nrcosmo2.write` and read by `nrcosmo2.read` gives back all
+  20 arrays bit for bit (sha256 of the bytes equal), size 32 + 160 n1 n2 n3 bytes; and psi, K, alpha,
+  Ahat written through `cosmo/ic/nrp_io.write_fields` as NRCOSMO1 are byte-identical to bytes 32 to
+  32 + 72 n1 n2 n3 of the NRCOSMO2 file (same ordering convention, on a non-cubic mesh with distinct
+  values in every cell).
+- **P-T1.** The two routes agree on delta/zeta within 2e-3 (absolute, in units of zeta) for
+  0.05 <= x <= 20; the difference is the decaying mode of the data, of relative size (4/15) x_i^2 = 7e-4.
+  Refuted above 1e-2: then one derivation is wrong and no table goes out.
+- **P-T2.** max |delta/zeta| lies between 2.5 and 5 and is reached at 2 < x < 5; after that an
+  oscillation of period 2 pi sqrt3 in x.
+- **P-T3.** phi/phi_i - 1 at x = 0.3 is between -3e-2 and -3e-3 (on CMC slices it would be -(x^2 -
+  x_i^2)/6 = -1.5e-2). If so the F3 clause "zeta read from chi constant to 1e-4 until k/(aH) = 0.3"
+  cannot hold as a relative statement; it holds only as an absolute one for amplitude 1e-3 (1.5e-5).
+- **P-T4.** With mu = 1 the density transfer differs from mu = 0 by more than 1 per cent of its maximum
+  somewhere in 1 < x < 10 (so the table must be the one of the gauge actually run).
+- **P-F3.** Plane wave zeta = 1e-3 cos(k x), x_i = 0.05, cell centred, meshes (32,16,16) and (64,16,16):
+  constraints with the spectral checker below 1e-8 (relative to the perturbation source); with fourth-order
+  differences the residuals fall by 16 (within 10 per cent) from 32 to 64 cells.
+- **P-F6a.** q = 1 at C_m = 1.2 and 0.8 delta_c, 1/(H r_m) = 0.1, root 64^3 over 9.2 r_m, peak at the box
+  centre (a cell corner): spectral constraints of the root data below 1e-3 (128^3 gave 3e-7 at threshold;
+  64^3 has half the points).
+- **P-F6b (the format question).** The draft has the file on the ROOT mesh and cubic interpolation onto
+  refined blocks. Root: 7 cells per r_m. I expect the interpolated data on the finest level (spacing
+  L/1024) near the centre to violate the Hamiltonian constraint, as seen by fourth-order differences
+  there, at more than 1 per cent of the local perturbation source, and the same from a 256^3 file at
+  less than 1e-3. If so the draft's format clause needs a change: the file mesh must be allowed to be
+  finer than the root. Refuted if the 64^3 file gives less than 3e-3.
+- **Cost of an F6 run (ESTIMATE, not a run).** Deck: root 64^3, blocks 16^3, static levels with half
+  widths 2.3, 1.725, 0.8625, 0.43125 r_m (finest spacing r_m/111): 687 blocks, 2.8e6 cells, 9.5e6 stored
+  cells, about 10 GB. Step 0.25 x 0.0898 = 0.0225 in conformal time (r_m = 10); to t = 60 (6 r_m) 2700
+  steps: 7.6e9 cell updates. At 2e6 to 5e6 updates per second on an A100: **0.4 to 1.1 card-hours; I
+  predict 1 card-hour per F6 run, at most 2** (interactive lane, one hour, fits if the upper end is not
+  reached; otherwise two segments).
+
+**Note, 12:01 CST, before any run of entry 9: the draft miscounts its own arrays.** Writing `nrcosmo2.py`:
+the list of C1.2 is psi; K; alpha; Ahat (6); gt (6); rho; u (3) = 19 arrays, and the draft then says
+"20 arrays" (so did my report and the writer's docstring). There is no twentieth field. The writer follows
+the LIST (19 arrays, 32 + 152 n1 n2 n3 bytes), so the size clause of P-W1 as written (160) is already
+known to be wrong and will be recorded as failed. To be relayed to the C1 agent: a reader that expects
+20 arrays will stop on every file of this program.
+
+**Rule change received (AGENT_RULES.md at delta/port 67c865014): nothing is deleted, own files included;
+`ulimit -c 0` before every run.** Applied from here on. Earlier in this session I removed one temporary
+launcher of my own from scratch/orch (before the rule).
+
+**12:09 CST, before the second F6 run.** The first (orch-20261204-180603-5e3c97f, outcome in entry 10) wrote
+the 256^3 file only for the peak above threshold. Rerun with 256^3 for both. Prediction: the three files
+written again (above 64, above 256, below 64) have the checksums of the first run (the writer is
+deterministic at 8 threads); below threshold from the 256^3 file the finest-level residual at the centre
+is below 5e-3 (above gave 5.6e-3; the profile is less steep).
+
+## 2026-12-04 12:10 CST, entry 10: outcome of the predictions of entry 9
+
+Runs orch-20261204-180303-bdc4627 (round trip, transfer function, F2, F3; code at 1b611c990) and
+orch-20261204-180603-5e3c97f (F6, first; same code). Figure `fig/fig_transfer.png` (looked at: the two
+routes for mu = 0 lie on each other; mu = 1 leads in phase by about 0.4 in x at the first maximum; phi
+and the lapse perturbation of mu = 0 keep oscillating with amplitude of order zeta after entry).
+
+| Clause | Outcome |
+|---|---|
+| P-W1, bit for bit | HOLDS: 19 arrays on a (5, 6, 7) mesh of random numbers read back identical; rewritten file has the same sha256; psi, K, alpha, Ahat stretch byte-identical to `nrp_io.write_fields` (NRCOSMO1); first index fastest confirmed on the bytes. |
+| P-W1, size 32 + 160 N | **FAILS as foretold in the note**: 31952 = 32 + 152 x 210 bytes; the draft's count of 20 arrays is wrong, there are 19. |
+| P-T1, two routes within 2e-3 | HOLDS with a wide margin: largest difference 3.7e-7 (units of zeta) over 0.05 <= x <= 20. (Starting from the conformally flat variant of the data instead would differ by 1.2e-3.) A = phi - phi_i to 1e-15 for mu = 0. |
+| P-T2, maximum 2.5 to 5 at 2 < x < 5 | HOLDS: delta/zeta = +4.252 at x = 4.75; then -4.053 at x = 10.60, +4.023 at x = 16.13. At x = 1: 0.4283. |
+| P-T3, phi drifts by 3e-3 to 3e-2 by x = 0.3 | HOLDS: phi/phi_i - 1 = -5.6e-4 (x = 0.1), -9.2e-3 (x = 0.3), -0.107 (x = 1). So the F3 clause "zeta read from chi constant to 1e-4 until k/(aH) = 0.3" is wrong as a relative statement (the true drift is 92 times larger) and true only in absolute terms for amplitude 1e-3 (9.2e-6). It should read: phi follows the table within 1 per cent of its change. |
+| P-T4, mu = 1 differs by more than 1 per cent | HOLDS: 21 per cent of the maximum (first maximum 4.145 at x = 4.33 instead of 4.252 at 4.75). The F3 reference is gauge specific; the table for mu = 0 is `c1_inputs/transfer_mu0.txt`, for mu = 1 `transfer_mu1.txt`. |
+| P-F3, spectral constraints below 1e-8 | HOLDS: 7e-11 and 2e-15 (32 cells), 1.5e-10 and 7e-15 (64). |
+| P-F3, fourth-order residuals fall by 16 | HOLDS: 15.94 (Hamiltonian) and 15.95 (momentum): 9.9e-5 to 6.2e-6 and 4.9e-5 to 3.1e-6. Second order: 3.98 and 3.99 (1.3e-2 to 3.2e-3); sixth order: 63.6 (8.1e-7 to 1.3e-8). These are the numbers the code should show on the initial slice for its own stencil order. |
+| P-F6a, root 64^3 data below 1e-3 | **FAILS above threshold**: 2.4e-2 (Hamiltonian), 5.4e-2 (momentum), 0.63 of the rms source at the worst point; 5.2e-5 and 2.1e-4 at 128^3. HOLDS below threshold: 6.5e-5 and 1.3e-4. At C_m = 1.2 delta_c = 0.587 the profile is close to the type-II limit 2/3 (central zeta 1.47, psi up to 2.08) and 7 cells per r_m do not carry it. |
+| P-F6b, file on the root mesh, cubic interpolation: more than 1 per cent on the finest level | HOLDS: fourth-order Hamiltonian residual in a 32^3 interior patch of level-4 spacing at the centre, relative to the local rms source: 0.16 (above), 0.079 (below) from the 64^3 file; momentum 0.11 and 0.038. On level 2 at the centre 0.062; at r_m 0.058. |
+| P-F6b, the same from a 256^3 file below 1e-3 | **FAILS on the finest level**: 5.6e-3 (momentum 1.9e-3); holds on level 2 (1.8e-4 at the centre, 6.5e-5 at r_m). From a 128^3 file: 3.6e-2 on level 4, 7.6e-4 on level 2. The level-4 residual falls by 4.5 and 6.4 per doubling of the file mesh. |
+
+What this says about the draft (to be relayed; I do not edit the source):
+
+1. **Array count: 19, not 20.**
+2. **F3's zeta clause** as above.
+3. **The file-on-root clause is adequate for F2 to F5 and marginal for F6, and not adequate for V2 or a
+   production peak.** With the file on a 64^3 root the finest level starts with a Hamiltonian violation
+   of 8 to 16 per cent of the local perturbation source (1e-3 of the background term 16 pi rho_b), and
+   above threshold the root data themselves are off by 2 to 5 per cent. F6 asks only for a horizon at
+   +20 per cent and none at -20 per cent, which this very likely survives; a threshold to 1 per cent
+   does not. Proposed change of C1.2: the file mesh may be finer than the root mesh by a power of two
+   per direction (n_file = 2^p n_root, values at the cell centres of that finer mesh over the same box);
+   every MeshBlock, the root included, is filled by the same periodic cubic interpolation from the file
+   mesh. With p = 2 (256^3, 2.6 GB) the finest level of the F6 deck starts at 6e-3 and level 2 at 2e-4.
+   A quintic interpolation would be the alternative; not measured.
+
+**12:27 CST, outcome of the second F6 run (orch-20261204-182109-cd31c7e, code at f989bb4b5).** Both clauses
+HOLD. The three files written again have the checksums of the first run (fc6a1c5d..., 7eb0df09...,
+4f6eb725...). Below threshold from the 256^3 file: finest level at the centre 2.2e-3 (Hamiltonian),
+4.5e-4 (momentum); level 2: 2.7e-5 at the centre, 2.0e-5 at r_m. Checksums of all four F6 files:
+`c1_inputs/SHA256SUMS.f6`. The files to use are those of this run directory.
