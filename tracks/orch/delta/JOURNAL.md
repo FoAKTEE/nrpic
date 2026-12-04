@@ -710,6 +710,26 @@ P-D9c-tri (d) on two nodes; D9(d) after core-v0.14.
 - Not done: whole 256^3 member (queue task 30-pbhm1-whole256-p1e-2, waiting for cards); rerun of
   T1-T3 with the corrected step (prediction in its entry 13; CPU lane renewal pending).
 
+## 2026-12-04 11:32 CST, entry 35: the user's decision: S6 and C1 are built on Delta; core-v0.14 is released
+
+- The user, 2026-12-04 ~11:25 CST, answering "S6 and C1: to anta, or a core-role agent on Delta?":
+  "都在delta上做" (do both on Delta). Recorded here; AGENT_RULES.md gains a "core role on Delta"
+  section (only the core-role agents edit athenak/src, each for its item).
+- Found while preparing: core on anta released core-v0.14 (tag on 1dd5d86c; tracks/core/RELEASE-v0.14.md
+  on main: the scalar field and its stochastic module on several MPI ranks, bytes of one rank on
+  processors with <scalar_field> box_sums = ordered; card check q0176 held; option absent gives the
+  bytes of v0.13; still stopping on several ranks: consistent kicks, mesh mode equation, noise level 2,
+  refined meshes). main also carries run scripts for other machines (decision 0088 item 7) and a
+  corrected HANDOFF-DELTA.md (tag delta-handoff-v0.14, 2fcbb9071; main 097b1bdf2 four commits later).
+  The 0088 memory fit (Track E's deck on anta: 1057 MiB + 1139 B per cell: 256^3 18.8 GiB, 384^3
+  61 GiB, 512^3 143 GiB) is lower than M1's measured 27.4-28.9 GB at 256^3 (different deck).
+- Plan: (1) merge origin/main into delta/port through a temporary worktree (wt/merge-v014, branch
+  delta/merge-v014), then into delta/port; (2) builds .work/build_*_v14 on the processor lane (card
+  builds attempted there too: nvcc needs no card); (3) port test D9(d) (stochastic deck on several
+  cards) when a card lane runs; (4) core-role agents: delta/core-s6 (S6, spec DESIGN 7.1 and the
+  outbox request 20261204T132143Z) and delta/core-c1 (C1, the collapse agent's draft, F1-F6), both from
+  delta/port after (1). C2 decided after F6, as drafted. The outbox requests to core on anta are
+  superseded for S6 and C1 (a note to core goes into the outbox so anta does not duplicate them).
 ## Entries written on anta, merged into delta/port at Delta entry 36
 
 The text below (from "### Outcome of entry 1" to anta's entry 3) was written on anta on `main` after

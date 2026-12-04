@@ -21,8 +21,9 @@ Each agent works in its own worktree and branch: `git worktree add wt/<name> -b 
   renewed hourly (empty for a few minutes between holders: re-read the file):
   - `LANE_cpuint`: one 64-core processor node. `srun --jobid=$LANE_cpuint --overlap -N1 -n1 -c <cores>
     --mem=<GB>g <cmd> < /dev/null`.
-  - `LANE_a100int`: two A100x4 nodes (64 cores, 4 cards each). Processor-only steps may also go
+  - `LANE_a100int`: one A100x4 node (64 cores, 4 cards; journal entry 31). Processor-only steps may also go
     there: `srun --jobid=$LANE_a100int --overlap -w <node> -N1 -n1 -c <cores> --mem=<GB>g ...`.
+    On 2026-12-04 the cluster was saturated (journal entry 33): a lane can be empty for hours; plan for it.
   - Your core cap is in your brief; seven agents share these nodes.
 - Cards: production-like and multi-minute card runs go through the CARD QUEUE, not direct srun:
   `tracks/orch/delta/enqueue.sh --gpu a100 --raw <prio>-<name> <walltime_s> '<command>'` (see the
@@ -50,6 +51,14 @@ Each agent works in its own worktree and branch: `git worktree add wt/<name> -b 
   Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
   Claude-Session: https://claude.ai/code/session_01RFWVJYpvwgTxCKTkxwVeCV
 
+## Core role on Delta (journal entry 35, the user's decision of 2026-12-04)
+Source items S6 and C1 are written on Delta by agents in the CORE ROLE, on branches `delta/core-<item>`
+from `delta/port` at release core-v0.14. Only those agents, and only for their item, edit `athenak/src/`
+and the item's Python twin; they follow core's rules (tracks/core/HANDOFF.md, RELEASE-v0.14.md: an option
+absent gives the bytes of the release; byte regression; card check against two yardsticks, decision 0083;
+interface text under tracks/core/interfaces/). The program's agent that asked for the item supplies the
+references and checks the implementation independently (decision 0010, consequence 1).
+
 ## Never
-- edit `athenak/src/` (only core writes it, decision 0010); `pkill`/`killall` (kill by PID or step
+- edit `athenak/src/` (only core writes it, decision 0010; on Delta: the core-role agents above); `pkill`/`killall` (kill by PID or step
   id); delete what you did not create; contact anyone outside; put personal details anywhere.
