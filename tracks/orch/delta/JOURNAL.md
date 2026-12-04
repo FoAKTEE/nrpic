@@ -320,3 +320,12 @@ hour, so it is used at once and fully). Hopper builds `.work/build_gpu_h200_v13`
 - P-H200d: Z4c weak scaling to 8 cards of one node with efficiency of at least 0.9.
 Charged cost per member then decides the card for production: H200 interactive is 6x and batch 3x
 the A100 batch rate, so H200 wins only above a 3x speed-up per card in batch.
+
+## 2026-12-04 07:30 CST, entry 12: A100x8 node started; prediction P-scal8n before its run
+
+gpuA100x8-interactive job 24972991 runs on gpuc04 since 07:25 (until 08:25): eight A100-SXM4-40GB
+(nvidia-smi: 40960 MiB each). So the gpuc A100s are 40 GB like gpua, not 80 GB (open item of the
+Delta manual, section 10). Cases `bench/z4c_scaling_h200.cases` (the same five Z4c cases serve
+both node kinds) with the A100 MPI build, CARDS_PER_NODE=8.
+- P-scal8n: on one 8-card node, weak_2/4/8 reach at least 0.9 x N x weak_1, and strong256_8 at least
+  0.75 x 8 x weak_1; every case exits 0.
