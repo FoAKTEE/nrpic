@@ -48,3 +48,16 @@ source tree, compiler, flags and host). Refuted by any file that differs or is m
 one side. If a restart file differs only in bytes that are not data (the classes a and b of
 `tracks/core/analysis/release/regress_v04.py`: never-set header members, a `last_time`
 line), that is reported as a difference here and named.
+
+### Outcome of entry 2 (run orch-20261204-120646-70cba0d, 05:06 to 05:10 PST)
+
+P-clone-2 HOLDS: 6 of 6 output files identical between the release executable and the one
+built from the clone (`adm.adm_mass.txt`, `adm.z4c.user.hst`, four restart files
+`rst/adm.0000{0,1,2,3}.rst`). No file differs in any class.
+
+Taken together (entries 1 and 2): a fresh clone of the handoff tag builds the serial
+processor executable on this machine with nothing from outside the clone, and that
+executable writes the bytes of release core-v0.13 on a stochastic scalar-field deck (4 of 4
+files) and on a puncture deck with restart output (6 of 6). Not tested by this: the card
+build, the threaded and MPI builds, a deck that needs generated initial data (those are made
+by the tracked generators), and anything on Delta.
