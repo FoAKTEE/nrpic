@@ -790,7 +790,7 @@ sigma_injected (the json has both).
 - Still an estimate: nu_c "with the map" (a local map on a mean profile). The residual -0.4 to -1.2 per cent
   of the conditional median is attributed to the bin's mean-median offset by an estimate only.
 
-## Entry 15 (2026-12-04 12:05 CST): third brief (coordinator): the sign of zeta against the screen's twin (I2) and seed -> code -> s end to end; predictions before the runs
+## Entry 15 (2026-12-04 12:00 CST): third brief (coordinator): the sign of zeta against the screen's twin (I2) and seed -> code -> s end to end; predictions before the runs
 
 **P-M1-14 (I2, the sign).** Member: seed 20261204, P_max = 1e-2, 128^3, last dump of run
 `orch-20261204-135738-3535433`. My mesh zeta_1 = -(1/2) ln(chi/<chi>) - (H/Pi)(phi - <phi>) (delta N of the
