@@ -150,10 +150,46 @@ def do_s(out, strata_json, sign, shift, members):
     json.dump(res, open(os.path.join(out, "s_end_to_end.json"), "w"), indent=1)
 
 
+def do_slice(out, strata_json, members):
+    """Slice with every band mode in it (noise_sigma = 100, nlim = 0): zeta_1 of dump 0 against the twin field
+    from the deck's mode file (R at N*), sign -1; and the twin's full s against the strata file."""
+    import screen as SC
+    j = json.load(open(strata_json))
+    rec = {int(sd): (st["stratum"], st["s_full"][i], st["s"][i], st["cell"][i]) for st in j["strata"]
+           for i, sd in enumerate(st["seeds"])}
+    mf = os.path.join(PBH, "m1", "inputs", "p1e-2", "modes_caseI_p1e-2_n1024.txt")
+    S1 = SC.setup(DECK, mode_file=mf, sign=-1.0, kernel="one")
+    S2 = SC.setup(DECK, mode_file=MODES, sign=-1.0, kernel="gbar", r0=R0)
+    res = {}
+    for arg in members:
+        d, _, seed = arg.partition("=")
+        seed = int(seed)
+        z, t, name = zeta1(d)
+        zb = band(z)
+        r = dict(member=d, dump=name, time=t, sigma_zeta1=float(zb.std()))
+        tw = SC.nu_reference(seed, S1)*S1["sigma_y"]
+        for sh in (0.5, 0.0, -0.5):
+            tz = band(tw, shift=sh)
+            r[f"rho_shift{sh:+.1f}"] = rho(zb, tz)
+            r[f"slope_shift{sh:+.1f}"] = float(np.sum(zb*tz)/np.sum(tz*tz))
+        r["sigma_twin"] = float(tw.std())
+        nu = SC.nu_reference(seed, S2)
+        r["s_full_twin_reference"] = float(nu.max())
+        r["cell_twin"] = int(nu.argmax())
+        if seed in rec:
+            r["stratum"], r["s_full_file"], r["s_proxy_file"], r["cell_file"] = rec[seed]
+            r["s_full_diff"] = r["s_full_twin_reference"] - r["s_full_file"]
+        res[str(seed)] = r
+        print(seed, r, flush=True)
+    json.dump(res, open(os.path.join(out, "slice_check.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
     out, what = sys.argv[1:3]
     os.makedirs(out, exist_ok=True)
-    if what == "sign":
+    if what == "slice":
+        do_slice(out, sys.argv[3], sys.argv[4:])
+    elif what == "sign":
         do_sign(out, sys.argv[3], int(sys.argv[4]))
     else:
         do_s(out, sys.argv[3], float(sys.argv[4]), float(sys.argv[5]), sys.argv[6:])

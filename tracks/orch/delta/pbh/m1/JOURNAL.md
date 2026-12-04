@@ -825,3 +825,21 @@ file) = 1.00 +- 0.03 for each (first-order reader on a field whose growing-mode 
 draws; the mesh maximum is at cell centres, the screen's at corners: below 1e-3), and the cell of the maximum
 within 2 cells of the recorded one. Refuted by a ratio outside [0.9, 1.1] on any seed, or by a maximum
 elsewhere in the box. Cost [ESTIMATE]: unknown for this build; measured in a 4-cycle debug pass first.
+
+### Entry 15, addendum (12:10 CST): the end-to-end test is split in two; prediction for the slice part (before it runs)
+
+Debug pass (unregistered, `scratch/orch/tmp/pbh-m1/dbg_omp`): the OpenMP processor build needs 47 s per cycle
+at 128^3 on 16 threads of the shared node (4.5e4 zone-cycles/s): a whole member would take 7.6 hours. Whole
+members on processors are out. So:
+(a) **Whole members on a card**, three screened seeds, through the card queue (80 s each when a card worker
+    runs; none has run since 08:47). Prediction P-M1-15 stands for them.
+(b) **Slice test on processors, now** (P-M1-16): the same three seeds with `noise_sigma = 100` and `nlim = 0`,
+    so that the window is open for every band mode at N* and the initial slice holds the whole band with the
+    mode file's R_q(N*). zeta_1 of dump 0 against the twin field made by the screen's code from the deck's
+    own mode file (R at N*, sign -1, kernel one), twin shifted by +h/2 as found in P-M1-14's run. This tests
+    seed (three 14-digit seeds above 2^32) -> code draws -> field without the twin on the code's side.
+    Prediction: rho >= 0.9999 and slope 1 +- 1e-3 for each seed; and the twin's full s (reference route, no
+    proxy, N_f shell factors) equals the strata file's s_full to 1e-6. Refuted by |rho| < 0.99 for any seed
+    (then the code's draws for large seeds are not the twin's). If zeta_1 of a sub-horizon slice is not the
+    field the twin makes (the slice's window or the delta Pi correction enter), rho will be between and the
+    test says nothing: stated in advance as a possible inconclusive outcome.
