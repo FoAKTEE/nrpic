@@ -1,0 +1,180 @@
+READY of core/cosmo-amr (work package cosmo-amr of core): refined meshes and horizons in
+periodic cosmology runs, for Track A's threshold line.
+REPUBLISHED 2026-11-21 from source 1548d49 (COMMIT; checksums in SHA256SUMS): the
+fine-shape deposit of the LINEAR cloud (<particles> deposit_fine_shape with
+deposit_shape = cic) was wrong in the executables published on 2026-11-19 (source
+3c44b74) and is corrected. Nothing else changed. The executables of 3c44b74 are kept in
+3c44b74/ with their COMMIT, SHA256SUMS and READY.
+Evidence and every number: branch core/cosmo-amr, tracks/core/interfaces/cosmo_amr.md
+(options, formats, lines touched, what is tested; sections 2.2, 4.6 and 7 for this
+republication), tracks/core/interfaces/REQUESTS_A2.md (Track A's requests, triage),
+tracks/core/JOURNAL-cosmo-amr.md (predictions and outcomes of T0 to T19),
+tracks/core/analysis/cosmo_amr/ (scripts; figures under figs/). Read them with
+git show core/cosmo-amr:<path>.
+
+STATUS
+  athena_cpu  processor executable (scripts/build_cpu.sh: Kokkos Serial, -O2 -g, asserts
+              on), source 1548d49: TESTED, this very file (sha256 0ea4080b...) ran
+              T0c (regression against release core-v0.3: byte-identical), T1b, T2b, T9b,
+              T17b, T19c, T10f. Its other paths are those of 3c44b74: 38 of the 48
+              cases of T1, T2 and T9 give the bytes of the runs of 2026-11-19 (T18a-c);
+              the ten that differ are the linear cloud with fine shape (nine) and one
+              finder status column changed earlier. T3b, T3c, T3d, T4, T11b, T13, T15,
+              T16 were made with 3c44b74 or 901d8b3 and not repeated: none of them uses
+              the linear cloud with deposit_fine_shape.
+  athena_gpu  card executable (scripts/build_gpu.sh: CUDA 12.6, A100), built from the same
+              source 1548d49: TESTED on a card (T14b, Slurm job 4763, run
+              core-20261121-033223-e1d596b, judged by the lead of core on 2026-11-21 in
+              core-20261121-063923-5ed0a51 and core-20261121-075446-4944747): the decks
+              of T2b (U, S, Sf, A, M, G) and T9b (ladder) give the processor results
+              (homogeneity 1.1e-13, alpha_max 1.8e-15, tracker 4.4e-16, the same
+              MeshBlock counts, identity 2.2e-16). The same job ran the scouting run
+              T10g with it (cosmo_amr.md section 7). This source is merged into release
+              core-v0.5 (tag on c3eb42e0): prefer the release executables.
+
+THE DEFECT THAT WAS CORRECTED (cosmo_amr.md section 2.2)
+  With the linear cloud the executables of 3c44b74 gave the leaf cells of a lattice cell
+  the weights w + slope (x - x_c) with the slopes +1, -1 of the tent. The slope of a
+  cell flipped when the particle passed the centre of that cell: a quarter of the
+  particle changed its leaf cell at once (T17, run core-20261121-030438-e52cdb3), and on
+  any lattice that is not regular the leaf cells did not converge to a smooth density
+  (T19c: rms 0.016, 0.013 at 8 and 16 root cells per wavelength). In Track A's S1 it made
+  the jump of the largest relative Hamiltonian constraint from 0.0099 to 0.066 to 0.159
+  in two cycles at t = 2.95 (T10e, run core-20261120-222729-6cfac05). Now a leaf cell gets
+  the integral of the tent over it, shifted so that the leaf cells of a lattice cell sum
+  to its weight: continuous in the particle position (T17b), second order (T19c: 0.0061,
+  0.0016), conservative (T1b: identity 1.65e-14), uniform for a regular lattice (T2b:
+  4.2e-14, drifting lattice 9.6e-14), and on S1 the jump is gone (T10f: 0.0096 at the
+  same cycle; largest value to t = 3.5: 0.036 against 0.169; uniform spreading 0.039; no
+  refinement 0.020). Quadratic and cubic clouds were continuous before and are unchanged.
+  AFFECTED RESULTS of the executables of 3c44b74: runs with deposit_shape = cic and
+  deposit_fine_shape = true on particles that are not a regular lattice at rest. Of this
+  package: the ladder, chi, ppc and lohner cases of T9 and the ladder case of T14
+  (repeated on processors, T9b; on a card, T14b) and the scouting run T10b with its
+  restart T10c (repeated with the corrected deposit, T10g).
+
+WITHOUT THE NEW OPTIONS
+  Every output file of geo, boris, dep, east, os (Z4c on a static mesh, restart files),
+  flrw and a puncture with the finder on a static periodic mesh is byte-identical to
+  release core-v0.3 (T0c, run core-20261121-031231-75fa120). Acting by default but
+  invisible in a finite run: the guard (stops only a run whose fields are not finite);
+  the refinement function of nrpic_cosmo (the release crashed with adaptive refinement
+  in nrpic_cosmo); the refinement counters next to restart files of adaptive
+  nrpic_cosmo runs (rst/<name>.rst.amr).
+
+NEW (one example input each; options in cosmo_amr.md section 2)
+  - Adaptive refinement in nrpic_cosmo: <amr_criterion0> method = user, the criteria of
+    <z4c_amr> and of <particles_amr> (ppc_refine, ppc_derefine, lapse_ratio_<l>,
+    chi_ratio_<l>, hysteresis, max_level, verbose).
+    Example: problems/cosmo_amr/peak_amr.athinput (Track A's peak).
+  - <particles> deposit_fine_shape: coarse clouds sampled on fine leaf cells with their
+    shape (linear cloud: leaf-cell integrals of the assignment function, 4^3 lattice
+    cells visited; quadratic and cubic: weight and slope). Example: peak_amr.athinput.
+  - <fastflow> diagnostics: <basename>.horizon_status_<n>.txt with the reason of every
+    search; finder surface points mapped into the periodic box; files in the -d
+    directory. Example: peak_amr.athinput; four surfaces at once:
+    tracks/core/analysis/cosmo_amr/t10c_finder.athinput (read with -r <restart> -i) and
+    t10g_scout.athinput; the periodic finder alone: problems/cosmo_amr/punc_box16.athinput
+    with mesh/i?x?_bc=periodic.
+  - Tracker in a periodic box (<z4c> co_<n>_*; <z4c_amr> method = tracker uses the
+    nearest image); <z4c> tracker_walk_tol for tracker_mode = walk.
+    Example: problems/cosmo_amr/flrw_tracker.athinput (walk mode in its comments).
+  - <z4c_guard> stop_nonfinite (default on), stop_chi_nonpositive, stop_dt_below,
+    stop_no_particles, check_dcycle: <basename>.guard.txt, exit status 3.
+    Example: peak_amr.athinput.
+  - <z4c> dt_lightspeed: step limit from the coordinate speed of light.
+    Examples: peak_amr.athinput, flrw_tracker.athinput.
+  - <particles> region_dcycle, region_x1..3, region_radius1..4, region_horizon,
+    region_horizon_factor: <basename>.region.hst. Example: peak_amr.athinput.
+  - <problem> shift_x1..3 in nrpic_cosmo (tests). Example: flrw_tracker.athinput.
+
+TESTED (processors; cosmo_amr.md sections 4 and 4.6)
+  T1/T1b deposition identity across levels and periodic faces 1.7e-14 (22 cases); T2/T2b
+  homogeneous universe with patches, adaptive patches, drifting lattice: uniform to
+  1e-13, lohner plus <particles_amr> creates no block; T3b linear wave with a patch
+  (quadratic cloud): chi amplitude within 0.5 per cent of the uniform run, fine shape
+  removes the staircase (constraint on the patch 0.0029 against 0.057); T17b the deposit
+  is continuous in the particle position for the three shapes; T19c a smooth density on
+  the leaf cells: uniform spreading first order, fine shape second order (linear and
+  quadratic cloud); T4 finder on a lattice of punctures: M = 0.9915211031 at the centre,
+  on a face, at a corner, centre in another image (equal to 3e-16); T5 tracker across a
+  face to 1e-13 with refinement following it; T6/T15 guard: stops with status 3 at the
+  right cycle for each criterion; T7 light-speed limit; T8/T15 region norms, horizon
+  sphere; T9/T9b refinement on Track A's peak by every criterion, no crash; T11 restarts
+  of adaptive runs keep the regrid schedule; T13 walk tracker; T0c regression.
+  On a card, with the executables of 3c44b74 (3c44b74/): T14; T10b; T10c.
+
+SCOUTING RUN AND FINDER ON TRACK A'S S1 (cosmo_amr.md section 7; card executable of 3c44b74)
+  T10b (run core-20261120-220816-09f6f79, 0.068 card-hours): S1 (mu = 0.3) with the lapse
+  ladder ends as the track's run on four static levels ends (fields fail at the lapse
+  minima on the y axis, t = 11.778 against 11.709), for 75 s instead of 356 s of card
+  time to t = 10, and stops by itself with status 3 and peak.guard.txt. Both runs violate
+  the Hamiltonian constraint at order one in the centre from t = 9 on. The mesh was not
+  what limited S1. This run carries the defect above from t = 2.9 on.
+  T10c (run core-20261121-025527-eb8e6b7, 0.073 card-hours): the same run restarted at
+  t = 10 with four finder surfaces and hmean_tol = 1e30. The two surfaces started at the
+  lapse minima (0, -0.59, 0) and (0, +0.59, 0) with radius 0.25 FIND A SURFACE at eight
+  searches in a row, t = 11.26 to 11.71: area mass 0.63 to 0.77, mean coordinate radius
+  0.072 to 0.091 (four cells of level 4). The two at the centre (radii 2 and 0.8) never
+  converge. When the surfaces appear the largest relative Hamiltonian constraint is 1.73:
+  they show that the finder searches and converges in a periodic adaptive run, not that
+  a black hole formed.
+
+BEFORE USE
+  - Restarts on refined meshes agree with the uninterrupted run to round-off (field
+    departures up to 6e-10 on the peak after a few cycles), not bit for bit; bitwise on
+    a uniform mesh and when restarted right after a regrid. The regrid schedule is the
+    same (T11). A restart file written by an earlier executable has no .amr file: the
+    counters then start at zero, as in the release. On a card, in the collapsing last
+    stretch of S1, a restarted run agreed with the uninterrupted one only to 1e-6 to 1e-2
+    after 32 cycles (T10c; restart or run-to-run difference of the card: not separated).
+  - Use deposit_shape = cic on refined meshes, or put every cloud on one level: with
+    quadratic or cubic clouds on the level of their particle's MeshBlock a uniform
+    lattice shows 35 and 15 per cent in E across a level boundary (T3c; released
+    deposit, not changed here). With deposit_adaptive the same holds (T3d): uniform
+    for every shape while the adaptive level is equal on both sides of the boundary.
+  - deposit_fine_shape has no limiter: in sparse regions (about one particle per coarse
+    cell) leaf cells can carry negative E (T1b, random particles: -0.10 E_max with the
+    linear cloud, -0.07 quadratic, -0.04 cubic; the peak data to t = 3.5 stay positive).
+  - With the source filter on refined levels the filter acts at each level's cell size;
+    data filtered at the root are then the leading inconsistency at a regrid. On Track
+    A's data the fine shape and the uniform spreading then give the same constraint
+    within 10 per cent over the first 1.3 time units after the regrid (T10f: 0.036 and
+    0.039, twice the unrefined run), the uniform spreading the smaller one right at the
+    regrid (T9b: 0.0072 against 0.0125).
+  - One particle per root cell on a lattice stretched by 30 per cent is modulated by 7
+    per cent rms at the cell scale through the linear cloud itself (3 per cent quadratic;
+    T19): more particles per cell or the source filter remove it, the leaf cells do not.
+  - The finder summary file still repeats the last success (or NaN) after a failed
+    search; read the status file. The status file's first column is the cycle.
+  - The tracker file is truncated on restart (upstream); keep the files of each segment.
+    History files continued by a restart in another directory have no header line.
+  - dt_lightspeed = 1 in the conformal-time gauge gives steps about 1e-6 shorter than
+    without it (the fields give c = 1 + 2.9e-6).
+  - No sub-cycling of refinement levels: one global step set by the finest level.
+  - FINDER IN A COSMOLOGICAL BOX: <fastflow> hmean_tol_<n> is compared with the surface
+    INTEGRAL of the expansion, which grows with the proper area (a^2). With the value 100
+    of Track A's decks every search of the scouting run ended at its first iteration
+    (reason 3 in the status file). Set hmean_tol_<n> = 1e30 (peak_amr.athinput has it)
+    and read <basename>.horizon_status_<n>.txt. Start close to the surface looked for:
+    in T10c the surfaces of radius 0.25 at the lapse minima converge, those of radius 2
+    and 0.8 at the centre do not.
+  - Memory of adaptive runs: every array is allocated for <mesh_refinement>
+    max_nmb_per_rank MeshBlocks: 33 MiB of card memory per MeshBlock of the limit for
+    16^3 cells with four ghost cells (66 GB at 2000 in T10b; 77 GB in its restart T10c
+    with four finder surfaces),
+    and 1.1 MB per MeshBlock of the limit in EVERY particle restart file <name>.rst.prt
+    (2.2 GB at 2000), whatever the mesh. Choose the limit close to what the run needs
+    and few restart outputs.
+  - <particles> alpha_exc is an absolute lapse; in the conformal-time gauge the lapse is
+    of order a, so 0.3 acts only at 0.3/a of the mean lapse.
+  - Built and tested without MPI.
+
+NOT TESTED / NOT DONE
+  A horizon in a state that satisfies the constraints with
+  adaptive refinement. A density gradient across which the adaptive cloud level changes.
+  MPI. Refinement with more than two levels on processors except T9's lohner case (four
+  levels on a card: T10b, T10c). The first attempt of the scouting run (card build of
+  901d8b3) died at start with a segmentation fault that did not repeat: unexplained.
+  The rise of the constraint on the refined level after t = 3 of S1 (both spreadings):
+  not separated beyond "the refined level".

@@ -1,0 +1,123 @@
+[
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh lead, batch 20 (07:54-08:55 PST, processors only, no card time). Everything is pushed to track/A-emd-pbh (0ad9f291f).\n\nC3, the smoothed-edge test (threshold_ball entry 13; predictions written before the runs; every figure looked at):\n- `prep_bh.py --edge-w` cannot be used on data set 3: expball requires R2 <= R_b - w (run A-20261125-160221-b68396f failed). So the smoothed members use a different profile: S1 (smooth core) and S2 (smooth core plus a 0.8 M outer taper); data in A-20261125-160436-462452d.\n- t = 0 (A-20261125-160849-8c01b54): section-3 ratio for top hat / S1 / S2 is 0.278 / 0.185 / 0.134 on M/16 and 0.174 / 0.146 / 0.116 on M/32. Smoothing alone does not meet 0.1 (prediction (a) refuted). S2's momentum norm falls 60-fold from M/16 to M/32 (prediction (c) holds), so the momentum floor is the density jumps.\n- Test D (A-20261125-161039-cb046d7): the remaining Hamiltonian residual comes from the PCS deposit at the refinement boundaries. With CIC the ratio drops to 0.0064.\n- Test F1 (A-20261125-161248-eecc672): S2 with CIC gives 6.4e-3 on M/16 and 5.8e-4 on M/32, converging at about order 4.\n- Test F2 is refuted on M/16 (partial reading A-20261125-165215-e3fe168): with CIC the ratio reaches 0.129 at t = 1. The evolution rebuilds the floor, whatever the data and the cloud.\n- C3 stays FAILED as written. The M/32 leg (S2c-B, still running) decides whether the violation falls with the mesh. If it does not, the gate review decides with the failure on record.\n\nA2 (stays FAILED as written):\n- A second derivation confirms the reference: D = a, a_H = r_m^2 = 6, lambda_z = 0.063, first crossing 4.35 t_H.\n- N-z (the same positions in Newtonian mode with Zel'dovich velocities) crosses at 4.55 t_H and stays within 0.02 of the Zel'dovich line (A-20261125-162905-d0ef1d7, -162951-bb0fb26). AZ1 is narrowly refuted (band edge 4.5).\n- N-f (S1L's particle file as it is, run in Newtonian mode) crosses at 0.43 t_H (A-20261125-165125-1640161). AZ2 holds in direction; its band is refuted.\n- So S1L's 1.46-fold lag is not in the reference, the clock, the reader or the initial positions. It lies in the GR evolution or in its coordinates; which one is not named.\n\nP0L6 (q0013): the chain has not ended (Slurm 5296 pending), so its t = 118.1 find was not read.\n\nGate status: G0 and G1 are signed. G2 is not met: 9 PASS, 10 OPEN, 1 FAIL (C3); stage collect, verify (--no-checksums) and report are done, and verify fails only on the 5 unfinished runs. Records written: REVIEW-wave3 section 10, OPEN.md, STATUS, JOURNAL, HANDOFF, RISKS 39-41. Outbox: a question to core on the ",
+   "gates_complete": [],
+   "failed": [
+    "C3S (a): smoothed members do not meet 0.1 at t = 0 and do not converge with PCS (0.134 M/16, 0.116 M/32; A-20261125-160849-8c01b54)",
+    "C3S (b) withdrawn untested: member W (--edge-w on data set 3) is not admissible (data run A-20261125-160221-b68396f failed; second attempt A-20261125-160306-280d150 failed on a print key)",
+    "F2 refuted on M/16: S2 with CIC exceeds 0.1 at t = 1 (0.129; A-20261125-165215-e3fe168)",
+    "AZ1 narrowly refuted: N-z crosses at 4.55 t_H, band [3.7, 4.5] (A-20261125-162905-d0ef1d7)",
+    "AZ2 band refuted (direction holds): N-f crosses at 0.43 t_H against [2.5, 4.3] (A-20261125-165125-1640161)",
+    "A2 stays FAILED as written (decision 0040 item 7); C3 stays FAILED as written"
+   ],
+   "next": [
+    "C3 mesh leg: read S2c-B (M/32, to t = 1; run A-20261125-161154-62ce3dc) against S2c-A with edge_compare.py, prediction first; then judge C3 per 0039 item 2(c) with orch's answer",
+    "A2: read N-z128 (run A-20261125-160633-e38d321) with a2_compare.py; then a control that separates a relativistic lag from a coordinate (shift) effect in S1L: gauge-invariant crossing measure or a GR member with zero shift, prediction first",
+    "Read q0013 (P0L6, horizon_status only) and q0040/q0041 (Szekeres) when they end; nrpic-stage verify G2 --full once cores are free"
+   ],
+   "requests_to_orch": [
+    "C3: the smoothed-edge test's result and follow-up are in outbox 20261125T161356Z__to-orch__c3-smoothed-edge-result.md and c3-f2-refuted. The 'judge on smooth members if F2 holds' question is withdrawn. C3 is to be judged after the M/32 leg S2c-B, with the failure on record unless the violation falls",
+    "Core was asked (outbox pcs-deposit-refinement-boundary) whether the PCS spike at static refinement boundaries is a property of the scheme or a defect. Please route it if core's next session is not reading outboxes"
+   ],
+   "runs_pending": [
+    "A-20261125-161154-62ce3dc (processors, detached, 3 cores): S2c-A to t = 5 (~10:00 PST), S2c-B to t = 1 (~11:30 PST); output scratch/A-emd-pbh/A-20261125-161154-62ce3dc/",
+    "A-20261125-160633-594a474 (processors, detached, 2 cores): PCS twin S2-A to t = 5 (~09:00 PST); output scratch/A-emd-pbh/A-20261125-160633-594a474/",
+    "A-20261125-160633-e38d321 (processors, detached, 1 core): N-z128 after N-f, then a2_crossing on all three members; output scratch/A-emd-pbh/A-20261125-160633-e38d321/",
+    "q0013 a-p0l6: chain A-20261125-044641-7d5bd16, Slurm 5296 pending (t = 138 of 140)",
+    "q0040 a-szk-n64-128, q0041 a-szk-n256: waiting in the shared queue (p2)"
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "E-stoch-inf, batch 20 lead (07:54-08:51 PST). Processors only, 0 card-hours. Branch track/E-stoch-inf pushed at 457e90e9c; the worktree is clean. No helper package finished this batch, so REVIEW-wave3.md Part I records the lead's own work. That is not an independent check: the fresh verifier of G3 still has to recompute it.\n\nEstablished:\n- The zeta reader exists: tracks/E-stoch-inf/zeta/zeta_reader.py. It was tested on the 32^3 mirrored pairs (E-20261125-153148-cfad424) in run E-20261125-161456-8d3f43c, and fig_zeta_tests.png was looked at.\n  - TO VERIFY of SCOPE 4d.3 is settled [VERIFIED]: the deck is HiggsInflection(1.86e-6, 0.198) mapped to code units, matching to 1e-14. The background landmarks agree within 1.3e-9 in N (4e-7 at one flat zero crossing).\n  - Z0 passes: 3.0e-5 against a bar of 1e-3.\n  - Z2(i) passes: a_zeta = 6.763e-3 at both amplitudes (ratio 0.999996).\n  - Z2(iii') passes: -0.25% against a bar of 0.5%. This test was pre-registered before the reading; it compares a_zeta with the map's coefficient minus the field's own second-order part.\n- A4 preview against the 8-band reference (E-20261125-160705-5f75bb4) is consistent:\n  - box variance 1.031 of the reference, with a one-box scatter of 3.1%;\n  - zeta skewness 0.0027 against 0.0026 +- 0.0020.\n  - The non-Gaussianity comes from the map; the box's field itself is Gaussian.\n- Importance sampler at nu = 4 (A9), run E-20261125-160658-855db8c: relative standard error of F(4) is 0.11% per side, well inside the 2% bar.\n  - F_+(4)/Q(4) = 1.222 and F_-(4)/Q(4) = 0.798.\n  - An independent direct repeat (E-20261125-163825-ca2ebaa) passes the variance gate and repeats the skewness (0.0198). Against the pooled 8e6 direct paths, the nu = 3 validation holds on both sides, so A9 is met.\n- Lattice reference at sigma = 0.1 (E-20261125-160722-a6d1f26): skewness 0.0182 +- 0.0014, against 0.0199 at sigma = 0.01.\n\nFailed, all on record:\n- Z1 fails as written along Pi alone (0.142 against a 1% bar). It passes along phi and along the box's (d phi, d Pi) relation. The rerun meant to find the cause (E-20261125-161757-fb0eb95) was too slow and was stopped.\n- Z2(iii) fails as written (-2.89%), as predicted.\n- TS1: the sigma = 0.1 variance gate fails (1.00245 +- 0.00050), and the A10 bound on the skewness difference is not reached.\n- TL3: against the first direct run alone, side + fails by 2.07 standard errors.\n- TL4: mean weight 0.735 on side -; the prediction was ill-posed.\n- The constant shift that A9 specifies failed a smoke test (mean weight 0.01). It is replaced by a shift profile, recorded as amendment SCOPE ",
+   "gates_complete": [],
+   "failed": [
+    "Z1 of the zeta reader as written, along Pi alone: second coefficient 0.142 against a 1% bar (E-20261125-161456-8d3f43c); the rerun to find the cause, E-20261125-161757-fb0eb95, was stopped (too slow) ",
+    "Z2(iii) as written: a_zeta / a_map - 1 = -2.89% against 2%; the failure was predicted (a_zeta = a_map - a_R)",
+    "TS1: variance gate of the sigma = 0.1 lattice reference fails, 1.00245 +- 0.00050 (4.9 s.e.; E-20261125-160722-a6d1f26); the A10 coarse-graining bound below 0.0027 is not reached at two s.e.",
+    "TL3: side + of the nu = 3 validation fails against the first direct run alone (-2.07 s.e.); it holds after the independent repeat E-20261125-163825-ca2ebaa",
+    "TL4: mean path weight on side - is 0.735 +- 0.038 (the prediction was ill-posed)",
+    "TL1 is moot: the constant shift of A9 failed its unregistered smoke test (mean weight 0.01); a shift profile replaces it (A14 (a))"
+   ],
+   "next": [
+    "Get the orchestrator's ruling on the zeta reader (Z1 along Pi alone, Z2(iii) with (iii') in its place) and on A14. If Z1 must pass as written, write a map along Pi that does not cancel near rounding (a series or higher precision) and repeat Z1",
+    "Cut the cost of the zeta map on 128^3 (R41: about 11 core-minutes per dump), then extend g3/read_seed.py with zeta",
+    "When q0050 (pilot) ends: write the cost per run into A12, read the A8 record and the pilot members, then queue the remaining baseline pairs and level 2; separately, bound the coarse-graining dependence (R39) with paired-noise references at sigma = 0."
+   ],
+   "requests_to_orch": [
+    "Rule whether the zeta reader may judge G3 runs with Z1 passed along phi and along the box relation, its Pi-alone failure kept on record (risk R38). Request: tracks/E-stoch-inf/outbox/20261125T163619Z__to-orch__zeta-reader-rulings-z1-z2.md",
+    "Rule whether Z2(iii') (a_zeta against a_map - a_R, 0.5% bar, pre-registered before the reading) replaces Z2(iii), with (iii) staying failed on record (SCOPE 4d.9 A14 (b))",
+    "Note A14 (a): the importance sampler uses a shift profile in place of A9's constant shift; A9 is met against the pooled 8e6 direct paths"
+   ],
+   "runs_pending": [
+    "q0050 G3P pilot (priority 2), waiting for a card; read by the g3 reader, extended with zeta (G3P-1..3, A8, A12 cost)",
+    "q0051 G3C three amplitudes (priority 2), waiting; read by the track's own three-amplitude reader with A6",
+    "q0052 G3R 160^3 (priority 2), waiting; read by the Richardson reader with A7",
+    "q0053 G3B00 and q0054 G3B01 baseline pairs (priority 5, queued to start after G3P); read by the g3 reader (V, T)",
+    "No processor run in flight"
+   ]
+  }
+ },
+ {
+  "label": "C-sidm:lead",
+  "r": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 20 (processors only, 2026-11-25 07:54-08:15 PST). Everything is pushed to track/C-sidm at d1d44947f. No helper packages to review and nothing uncommitted was left over.\n\nWhat is established:\n- A324s1c+ (C-20261123-032324-938ecbd) is closed with nrpic-run finish: completed, 1.7733 card-hours over 11 jobs.\n- blockA_delta.py was rerun on all 15 block A runs (C-20261125-160056-a5b7282; fig_blockA.png looked at). The y0 = 0.324 control at N = 1e5 crosses alpha_min = 0.3 at 599.99 M. So all three N = 1e5 controls collapse (534.81, 549.26, 599.99 M), and A.4 has failed with all three. The inward-kicked members still bracket y_max at N = 1e5: 0.344 collapses at 229.79 M, 0.324 holds to 600 M (Delta +0.085 over 500-600 M). BA.1-BA.3 held.\n- Decision 0040 item 3 (C-20261125-160207-05b6db1, horizon_audit.py, figure looked at): none of the 24 simulation runs in the G2 package and block A had the horizon finder, its diagnostics, or any horizon file. Every collapse time is the alpha_min = 0.3 lapse marker, recomputed from the histories. H.1 held. Two numbers this registered run did not cover: 206.64 M (M/4, decisive runs of wave 2) and 163.41 M (checked only in an unregistered dev run, 163.407).\n- Mesh and gauge legs of the N = 1e6 bracket (ruling 0039 item 3):\n  - Predictions B20.1-B20.3 are in JOURNAL 2026-11-25T16:02Z.\n  - Decks come from make_decks_b20.py: M/16 inside |x| < 1.95 M, and shift_eta 1.0. They use the core-v0.6 card build with cfl_number 0.25, like their controls, and no finder.\n  - Smoke test passed on processors for all four decks (C-20261125-155959-866b049).\n  - Queued at priority 2 as q0055-q0058, estimated 18.6 card-hours.\n- Found: A334s3c's only restart file is the one written at t = 0, so q0023 reruns it from the start. The previous HANDOFF said \"from 28 M\"; that is corrected.\n- Records updated: REVIEW-wave3 section 16, stage/G2 (collect, verify --no-checksums, report), OPEN.md, RISKS (rows 24 and 25 new), STATUS, HANDOFF, JOURNAL. The four inbox messages are acknowledged; one request posted to orch.\n\nGates: G0 and G1 are signed. G2 is NOT met: 7 items pass, 4 fail (C1, C2, C7, C9), 9 are open, so it is not ready for a verifier. Stage verify fails on one check only: N4c is still pending.\n\nFailed predictions this session: none.\n\nCard-hours: none used by this session's runs. A324s1c+ (1.77) was closed. G2 has used 31.09 card-hours per nrpic-run budget, which still shows an allotment of 60 instead of 80.\n\nN4c (q0018, job 5297) has not ended, so it was not read.",
+   "gates_complete": [],
+   "failed": [
+    "No failed predictions this session (BA.1-BA.3 and H.1 held).",
+    "On record from earlier: A.4 now FAILED with all three N = 1e5 controls (534.8, 549.3, 599.99 M; C-20261125-160056-a5b7282).",
+    "A334s3c (C-20261124-082221-7f03a8e): its four segments each restarted from the t = 0 restart file; the history ends at 0.25 M; q0023 reruns it from t = 0."
+   ],
+   "next": [
+    "When q0046 and q0047 (N6b344, N6b324) end: close each with nrpic-run finish, read them with nseries.py beside N6c, and judge B17.5 and B17.6 (C7 and C9 at one mesh).",
+    "When q0055-q0058 end: judge the mesh and gauge legs against B20.1-B20.3, and read N4c (NS.3) and D2eta1 (B17.4). Then C2, C7 and C9 can be judged as a bracket of +-3 per cent.",
+    "Then the G2 figures, note sections and a fresh G2 verifier, including the two collapse times the horizon recheck did not cover (206.64 and 163.41 M), and one stage verify pass with --full, run in a session that waits for it and commits the result."
+   ],
+   "requests_to_orch": [
+    "nrpic-run budget still shows an allotment of 60 card-hours for C-sidm's next gate; ruling 0039 item 3 sets 80. Please add 0039 to the allotment sources so that queue entries are not refused once reservations pass 60. Used 31.09; about 7.5 plus 18.6 card-hours are queued (outbox 20261125T160818Z).",
+    "A G2 verifier for C-sidm only after the bracket (q0046, q0047) and its legs (q0055-q0058) are read."
+   ],
+   "runs_pending": [
+    "q0018 N4c: C-20261125-132112-edf3fbc, Slurm job 5297 pending; read with longruns/scripts/nseries.py; output scratch/C-sidm/C-20261125-132112-edf3fbc/",
+    "q0046 N6b344 and q0047 N6b324 (priority 2, waiting): read with nseries.py; predictions B17.5, B17.6",
+    "q0048 D2eta1 (priority 2, waiting): read with d2_analysis.py; prediction B17.4",
+    "q0055 A16b344, q0056 N6b344e1, q0057 A16b324, q0058 N6b324e1 (priority 2, waiting; about 18.6 card-hours): read with nseries.py; predictions B20.1-B20.3",
+    "q0022 A334s2c-cont, q0023 A334s3c-cont (rerun from t = 0), q0024 D2f2s2-cont (priority 5, waiting)"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress, lead of batch 20 (processors only, 07:54-08:12 PST). Branch track/D-bh-dress pushed (head 5679d9bab). No helper package had finished, and the worktree held no stranded files.\n\nWhat is established (predictions in g2long/JOURNAL.md entry 23, committed in acf204b81 before the runs; outcomes in entry 24; every figure looked at):\n- Decision 0040 item 3: no D run, card or processor, was made with `<fastflow> diagnostics`, and no horizon_status file exists. I rechecked with the failure signature the source fixes (fastflow.cpp:228-231, 455-474, 777, 915-935): a failed search writes NaN or a bit-identical repeat of the line before. Result, hz_check D-20261125-160142-b1c51b5 (figure D-20261125-160241-2b7ba3b): across 13 summaries there is no failed search after 20 M. The V-1L/V-1L16 plateaus are found surfaces. Criterion N is unchanged (2.28e-4 at M/8, 1.99e-4 at M/16, 4.57e-3 at M/4). No removal reads a failed line. The 36 FP/FP-ext probes are found; on four V-1L dumps they match core's status-file run bit for bit. The package says \"made without the diagnostics\" beside these numbers.\n- FN4/FNQ region norms (region_norms D-20261125-160355-bda7e38): the ratio FNQ/FN4 is 3.4-4.4 on the shells [1.2 r_AH, 6 M] and [6, 30 M], which is particle noise. The shell norms are 0.52-0.82 of the plane norms.\n- D4 split (d4_timing D-20261125-160450-9326390): before 219 M, FK and ES-FL remove dust identically, with no removal before the exact crossing. All of FK's 29.5 per cent early removals come after 235 M. Why excision then removes dust up to 0.36-0.66 M early is still [TO VERIFY].\n- Ruling 0039 item 4: I stated the mesh leg of the null test with two members (M/8, M/16) and no order. No M/12 run was queued; both members sit at the floor.\n- C6: stage/G2/rerun_g2.py is written. Its test rerun D-20261125-160651-29a730e gave byte-identical output.\n\nFailed:\n- Prediction R1 as written: one NaN of the empty horizon sphere at t = 0.\n- Prediction T1's 1 per cent bound applied to FN4: 3.4 per cent of its removals before 219 M precede the crossing.\n- Run D-20261125-160123-f86d73c failed on a parser error.\n\nGates:\n- G0 and G1 are already signed (coord/GATES.md).\n- G2 is NOT complete. Checklist items C6, C7, C8, C11 pass. Still open: C1-C3, C5, C10, C13-C17.\n- Stage verify fails only because FNQ and FL16 have not finished.\n\nCard-hours used: 0.\n\nFNQ was not closed: its last job has not ended.\n\nNext: core's excision-guard test on a card; FNQ and FL16 when the queue runs them; note v3 plus a fresh G2 verifier.\n\nRequests to orch: posted b20-horizon-recheck-null-mesh-two-members. M",
+   "gates_complete": [],
+   "failed": [
+    "R1 (entry 23) failed as written: Hmax_in_h0 is NaN at t = 0 in FN4 and FNQ (empty horizon sphere), harmless; volume identity holds to 4e-16",
+    "T1's 1 per cent bound applied to FN4: 3.4 per cent of FN4's removals before 219 M precede the exact crossing (from 170 M, min -0.108 M); T1 holds for FK and ES-FL",
+    "Run D-20261125-160123-f86d73c (hz_check first attempt) failed: parser did not strip the '# reason' comment of status lines; rerun D-20261125-160142-b1c51b5 completed",
+    "Open, not a failure: why horizon excision removes dust up to 0.36 M (FK) / 0.66 M (FN4) of proper time before the exact LTB crossing after ~235 M (FN4 ~170 M) [TO VERIFY]"
+   ],
+   "next": [
+    "Core's long card test of the excision guard: ES-FL with ah_exc_max_growth = 8 to 240 M, removals past 219.5 M, diagnostics = true, on the core_restart-finder executable once core judges q0049; prediction first, post the outcome to core",
+    "Close and read FNQ (q0010, D-20261124-172725-2f426b6: Q1-Q3, XQ, region norms to 400 M, hz_check) and FL16 (q0011, D-20261124-172745-72472ed: L1-L5) with nrpic-run finish as the queue runs them",
+    "Note v3 (C14-C16) with the G2 results, then a fresh-context G2 verifier (C17) and the stage report for review"
+   ],
+   "requests_to_orch": [
+    "Posted b20-horizon-recheck-null-mesh-two-members: decision 0040 item 3 done (no failed search after 20 M; every D run lacks the diagnostics); ruling 0039 item 4 answered with two members and no order (an M/12 member at priority 2, <= 4 card-hours, only if orch asks)",
+    "Keep D's queue entries q0010 (FNQ) and q0011 (FL16) at their priority when the cards free; D adds nothing new"
+   ],
+   "runs_pending": [
+    "FNQ ES-FLKQ (N/4) D-20261124-172725-2f426b6: queue q0010 submitted, chain at 353 M of 400, next job 5293 pending (Resources); outputs in /data/haiyangw/nrpic/scratch/D-bh-dress/D-20261124-172725-2f426b6/; read by Q1-Q3, XQ, region_norms.py, hz_check.py",
+    "FL16 ES-FL16 (M/16 growth) D-20261124-172745-72472ed: queue q0011 waiting (effective priority 1), never ran; outputs will appear in /data/haiyangw/nrpic/scratch/D-bh-dress/D-20261124-172745-72472ed/; read by L1-L5"
+   ]
+  }
+ }
+]

@@ -1,0 +1,247 @@
+{
+ "result": {
+  "kb:tensor_sota": {
+   "status": "done",
+   "established": [
+    "No published simulation implements the tensor stochastic sources of arXiv:2401.08530. Each source was read at its locator: paper B (2512.14649v2 PRD_v2.tex L375, L693); Launay's thesis 2610.32592v1 chap_SINR.tex L8, L53 (NR scheme has no graviton sources); Florio-Shellard 2412.19731 put every tensor mode into the initial data (results.tex L176-195); the lattice SIGW work 2604.03628 has no metric perturbations (main.tex L695-697). 'No published simulation' is a [JUDGEMENT] limited to the 762-paper corpus, the bibliographies of papers A and B, and the sources fetched today. Details in tracks/kb/tensor_sota/SOTA_TENSOR.md section 0.",
+    "Per-paper summaries (quantity, method, set-up, result, locator, label) are in SOTA_TENSOR.md section 1. Papers covered: paper A; paper B; Launay thesis 2610.32592; the authors' earlier simulation 2502.06783; Florio-Shellard 2412.19731; Tasinato 2201.10333; Tanaka-Urakawa 2309.08497 and 2408.13673 (abstract level only); Tomita and Matarrese-Mollerach-Bruni astro-ph/9707278 (abstract level only); Caravano-Franciolini-Renaux-Petel 2604.03628; plus corpus finds read at abstract level (1712.07352, 2512.13673, 2111.09163, 2606.07467) and Kohri-Terada 1804.08577 (read at L341-351).",
+    "The 13-row table 'what a simulation with tensor sources should reproduce' is in SOTA_TENSOR.md section 2. Its main rows: P_T = 2H^2/(pi^2 M_Pl^2) at crossing (2201.10333v1 L1279); the Stewart-Lyth factor [1-0.2704 eps]^2 (gr-qc/9302019v1 main.tex L434-437); r = 16 eps (2006.16182v2 L719-722); n_T = -2 eps (2201.10333 L1526); constraints and second-order convergence per Florio-Shellard; Florio-Shellard's like-for-like set-up (needs tensor initial data, not sources); paper B's anisotropic spectra only with the tensor option off; scalar-induced tensors during inflation are new, with only a qualitative comparison available.",
+    "Run kb-20261201-124725-05470c0 solved the linear mode equations on paper B's quadratic set-up (eps1 = 0.01, H0 = 1e-5). All four predictions L1a-L1d held. Frozen P_T is 0.62-0.68% below the leading-order value and within 1.6e-4 of Stewart-Lyth. r is 1.6-1.8% below 16 eps and within 4.5e-4 of the Stewart-Lyth ratio. Paper A's tensor source puts 482-529 times the scalar source's variance into the traceless extrinsic curvature, close to the predicted 6/eps1. Both figures were looked at (tracks/kb/tensor_sota/figures/).",
+    "Paper A and the thesis by the same authors write the tensor noise differently. Paper A (L774) uses (1/sqrt2) S_h alpha^s + c.c., the thesis (chap_SIGR L577) uses S_h alpha^s. Paper A puts -(1/2)a^2 on the K~_ij equation (L766), the thesis +a^2/2 on E_ij (chap_SIbeyondGR L534). The thesis projector identity (L563-568) fixes the polarisation norm e^s_ij e^s_ij = 2. Recorded as claim 943 and as a request to Track E.",
+    "Claims 937-953 were written to the working database kb-data/db/kb.sqlite by registered run kb-20261201-125258-29e241f: 14 fulltext (checked, every locator row resolved), 2 judgement, 1 background. All other claim rows were unchanged. The tool takes the kb writer lock itself. A dry run went to scratch/kb/tmp/dry_claims first.",
+    "Four arXiv sources were fetched through nrpic-fetch-arxiv: 2201.10333, 2309.08497, astro-ph/9707278, gr-qc/9302019. Two INSPIRE DOI lookups resolved Tasinato22 to 2201.10333 and Matarrese98 to astro-ph/9707278.",
+    "Messages posted with nrpic-ctx post to E-stoch-inf, core and orch (tracks/kb/outbox/20261201T125642Z__to-{E-stoch-inf,core,orch}__tensor-sota.md)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/SOTA_TENSOR.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/README.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/scripts/linear_tensor_ref.py",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/scripts/apply.py",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/plans/plan_claims.json",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/results/results.json",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/results/modes.csv",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/results/claims_after.tsv",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/figures/fig_linear_spectra.png",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/tensor_sota/figures/fig_noise_ratio.png",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/runs/kb-20261201-124725-05470c0/manifest.json",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/runs/kb-20261201-125258-29e241f/manifest.json",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/outbox/20261201T125642Z__to-E-stoch-inf__tensor-sota.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/outbox/20261201T125642Z__to-core__tensor-sota.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/outbox/20261201T125642Z__to-orch__tensor-sota.md"
+   ],
+   "commits": [
+    "05470c0a7 kb/tensor_sota: predictions P1-P5 and L1, linear tensor reference script",
+    "5dd7a6432 / 33f78007e register and finish run kb-20261201-124725-05470c0",
+    "29e241f7e kb/tensor_sota: L1 linear tensor reference holds; claims plan and apply script",
+    "9699b896f / 622261147 register and finish run kb-20261201-125258-29e241f",
+    "0f49f8529 kb/tensor_sota: SOTA_TENSOR.md; claims 937-953",
+    "6478e61a1 kb(ctx): info to E-stoch-inf: tensor-sota",
+    "19a9f38dc kb(ctx): info to core: tensor-sota",
+    "91860c07f kb(ctx): info to orch: tensor-sota"
+   ],
+   "failed_or_open": [
+    "Not pushed: helpers do not push. The kb lead pushes kb/main.",
+    "Claims 937-953 are only in the working database kb.sqlite, not yet in a snapshot. db/current still points at bd57a33, so 'kb show' needs --db. /data was 93% full on 2026-12-01.",
+    "The four fetched sources (2201.10333, 2309.08497, astro-ph/9707278, gr-qc/9302019) are in kb-data/raw but not ingested: no chunks, no embeddings.",
+    "No second agent has checked claims 937-953 at their locators.",
+    "Read at abstract level only or not at all: 2408.13673, 2109.01398, 2111.09163, 2606.07467, 1712.07352, hep-th/0703290, gr-qc/0612013. The inflation-era SIGW kernel papers (Fumagalli et al.; Ballesteros et al.) and InflationEasy 2506.11797 were not fetched.",
+    "Not derived here, marked [TO VERIFY]: converting Stewart-Lyth's amplitude normalisation to paper A's h_ij (only the normalisation-independent correction factor is used), and the BSSN A_ij form of the tensor source (inferred by analogy with paper B L686).",
+    "Prediction P3 was partly refuted: the main SIGW result of 2604.03628 is post-reheating. Prediction P5 was refuted in part: corpus locators exist for the leading-order relations.",
+    "A 3-mode smoke run of linear_tensor_ref.py was made before registration (output in scratch/kb/tmp/smoke_l1, not used). The claims dry run (scratch/kb/tmp/dry_claims) was also unregistered. Both are noted in JOURNAL.md.",
+    "No card time used; no queue entries; no local run is still writing into the worktree."
+   ],
+   "requests": [
+    "E-stoch-inf: fix in the specification the normalisation and reality of the tensor draw and the sign of the source on K~_ij and A_ij (claim 943: paper A L766/L774 vs thesis 2610.32592 chap_SIGR L577 and chap_SIbeyondGR L534).",
+    "E-stoch-inf: keep the tensor option switchable so paper B's anisotropic spectra (specAK) are reproduced with it off.",
+    "E-stoch-inf: take rows 1-8 of the SOTA_TENSOR.md table as acceptance tests, and adopt or rewrite scripts/linear_tensor_ref.py as your reference.",
+    "E-stoch-inf: decide whether reproducing Florio-Shellard (tensor initial data, rows 9-10) is in scope.",
+    "core: wait for Track E's specification on the conventions. With paper B's quadratic set-up the tensor source dominates K~_ij noise by about 6/eps1, about 500 times. Possibly needed later: a tensor initial-data option (random TT field with Mukhanov-Sasaki spectrum and phase), and a TT projector consistent with the evolution stencil.",
+    "kb lead: push kb/main; ingest the four fetched sources; take claims 937-953 into the next snapshot when disk allows; have a second agent check claims 937-953 at their locators."
+   ]
+  },
+  "E-stoch-inf:tensor/spec": {
+   "status": "done",
+   "established": [
+    "The SPEC for the tensor (graviton) stochastic sources is complete. First complete version is commit deea673bd (04:45 PST, within the first hour); the last update is commit 1e4dafc80 at tracks/E-stoch-inf/tensor/spec/SPEC.md. Core can read it now with `git show track/E-stoch-inf:tracks/E-stoch-inf/tensor/spec/SPEC.md`, because the worktrees share one object store. It is not pushed (helper rule).",
+    "Erratum T1 [VERIFIED by run E-20261201-130021-13d9216]: paper A's Fourier mode equation at P0:752 drops the a^-2 of its own real-space form at P0:744. The exact de Sitter mode leaves a residual of 2.2e-16 with (k/a)^2 and of 140 (k=10) and 3534 (k=50) with the printed k^2. Erratum T2 (double c.c. at P0:766 and P0:774) is a judgement: the normalisation is fixed instead by requiring P_t = 2H^2/(pi^2 Mpl^2).",
+    "Split into the variables the code evolves (SPEC 2.3-2.4). The whole tensor source is one kick, d_t At_ij += -(1/2) alpha_b sum_s eps^s_ij S_h with S_h = h W'' + (2h' + 3Hh) W'. Nothing goes into chi, gt, Khat, Theta, Gam, phi or Pi. The proof that this equals paper A's second-order form is in SPEC 2.4. Numerically, test R4 reproduces W h within 2.3e-10 on both decks (run E-20261201-130021-13d9216).",
+    "Lattice polarisation rule (SPEC 6.2): built from the stencil wave vector qh, with eps:eps = 2 and draws on stream 3, dof 1 (+) and dof 2 (x), as already reserved in rng.md 6.2. Over all 548958 modes, for nghost 2, 3, 4 and the continuum, every error in trace, transversality, norm and handedness is below 3.1e-15 (R3).",
+    "The AthenaK Hamiltonian diagnostic forms off-diagonal second derivatives with Dxy (a product of first differences) and diagonal ones with Dxx (z4c_adm.cpp:329-331). An exactly TT field therefore leaves a first-order H residual sum_a (qh_a^2 - qq_a^2) h_aa. At the top shell of 256^3 this is at most 1.1e-2 of k^2 h. The lattice dispersion moves the frozen amplitude by 3.8e-3 at |n|=64 and by at most 8e-5 at |n|=32 (R9, run E-20261201-130021-13d9216). I predicted about 0.1 for the residual, a factor 9 too high; recorded in JOURNAL entry 3.",
+    "The Python reference in ref/ (tensor_ref.py, run_checks.py, predictions.py) owes nothing to core. Rebuilding Table I alone lands on the deck's phi* at N*-N0 = 5.000 and 3.000, with H* matching to 1.6e-12 and 2e-16 (R5). Start-time sensitivity is 1.6e-7 (R2). My scalar R_q matches Track E's scalar mode files to 1.6e-6 (SR) and 2.1e-4 (USR).",
+    "Tensor mode files are committed at tracks/E-stoch-inf/tensor/spec/modes/modes_tensor_{sr,usr}_n{4096,64}.txt (run E-20261201-130014-3119a26). They hold 3414 and 54 shells; |h| = 1.343e-5 at |n|=1 in the quadratic deck.",
+    "Tensor-to-scalar ratio (R6, R7, run E-20261201-130014-3119a26). Quadratic deck: r = 0.175-0.192, which is 0.982-0.984 of 16 eps1 at crossing and within 2.6e-4 of the next-order slow-roll value. Inflection deck: r = 1.6e-11 to 1.7e-6, because P_R grows after crossing while P_t freezes at 2H_c^2/(pi^2 Mpl^2) to within 1.1 per cent.",
+    "Coarse-grained lattice tensor variance at the end of the run: 7.74e-11 (SR) and 7.41e-11 (USR), with a sampling spread of 5.4-5.5 per cent for one draw. Scalar-induced tensor power during inflation is about (H/2 pi Mpl)^4 = 5e-24, below 3e-12 of P_t (R10; an order-of-magnitude estimate, not a second-order computation).",
+    "R8 (in part): with tensor sources on, the anisotropic middle panel of paper B's Fig. 6 is dominated by gravitons. The predicted tensor median of Delta[At] over all shells exceeds the measured scalar median by 406-807 in SR at N=2-5.6, and by 2.5e4-3.4e6 in USR at N=3.5-10. At N=0.75 and 1.49 the two medians run over different shell sets and are not a test.",
+    "TESTS.md defines T0-T10, each with a numerical criterion and a refutation, fixed before any implementation. They cover: neutrality, kick and initial-slice fields, linear tensor-only against the lattice reference with order-4 convergence in dt, constraints odd/even under amplitude sign and halving, TT/unit determinant, scalar plus tensor against scalar only, step convergence, exact restart, the ratio in the quadratic deck, and the inflection deck with both sectors plus a sampling check.",
+    "AUDIT.md covers paper B figure by figure and paper A's checks. New finding: paper B's real-space amplitudes (Figs. 2, 4, 8 and S10) sit a factor (2 pi)^(3/4) = 3.97 per order in the noise amplitude above ours. That is the factor between P2's printed draw prefactor and the correct one; 9 of 10 rows fall within 0.57-1.02 after correction, median 0.92 (run E-20261201-130246-b7bcb69, JOURNAL entry 4). This supports the explanation but does not prove it; the second-order H plateau keeps an unexplained factor 2.5.",
+    "No card entry was queued (0 of the 3 allowed). Every remaining gap in the scalar reproduction can be closed by analysing existing dumps (AL2S/AL2U level-2 at 256^3 with metric dumps, the C128S/CL256S pair) or by processor runs; AUDIT.md section 5 lists each with its cost.",
+    "A failed run stays on record: E-20261201-125341-f0a2854 was stopped by hand because a scale-free solver tolerance made it crawl. It was rerun as E-20261201-130021-13d9216."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/SPEC.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/TESTS.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/AUDIT.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/ref/tensor_ref.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/ref/run_checks.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/ref/predictions.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/ref/audit_amp.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/ref/figstyle.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/modes/modes_tensor_sr_n4096.txt",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/modes/modes_tensor_usr_n4096.txt",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/modes/modes_tensor_sr_n64.txt",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/modes/modes_tensor_usr_n64.txt",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/fig/fig_checks.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/fig/fig_modes.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/fig/fig_ratio.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/fig/fig_power_aniso.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/fig/fig_audit_amp.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tensor/spec/outbox_draft/to-core-orch__tensor-spec.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261201-125341-f0a2854/manifest.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261201-130021-13d9216/manifest.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261201-130014-3119a26/manifest.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261201-130246-b7bcb69/manifest.json"
+   ],
+   "commits": [
+    "deea673bd first complete SPEC + JOURNAL predictions",
+    "f0a285423 reference code",
+    "0ef0518ab TESTS.md, AUDIT.md v1, audit_amp.py, tolerance fix",
+    "a89a88d44 post draft, prediction entry 2",
+    "823d65f74 checks outcomes (R1-R5 held, R9 in part)",
+    "b7bcb6948 SPEC with measured values",
+    "6c8ba015a audit arithmetic outcome",
+    "45b6c85db predictions outcomes, mode files, AUDIT section 4",
+    "056261198 TESTS pinned to mode files and reference values; post draft with results",
+    "1e4dafc80 closing journal entry",
+    "plus the harness's run-manifest commits (register/finish of the four runs)"
+   ],
+   "failed_or_open": [
+    "Not pushed: the helper rule says do not push. The lead has to push track/E-stoch-inf. Core can already read SPEC.md and TESTS.md locally through git show.",
+    "The post to core and orch exists only as a draft in tensor/spec/outbox_draft/to-core-orch__tensor-spec.md. Copying it into tracks/E-stoch-inf/outbox/ was outside this helper's allowed paths.",
+    "R9 was in part: I predicted the Hamiltonian-diagnostic residual a factor 9 too high, at the edge of its refutation bound. R8 was in part: medians at early times compare different shell sets, and no per-shell scalar-against-tensor comparison of Delta[At] was made.",
+    "R10 is an order-of-magnitude estimate, not a real second-order computation of scalar-induced tensors. The leakage of the scalar sector into the TT projection on the lattice is argued, not measured.",
+    "The processor analyses listed in AUDIT.md section 5 were not done: Figs. 2-6 from the level-2 runs AL2S/AL2U; the TT projection of scalar-only dumps; a BSSN control of the Fig. 8 level; Fig. 1 at level 2.",
+    "SPEC 6.3 has a TO VERIFY for core: that only the second difference acts on the TT part of gt at linear order in z4c_calcrhs.cpp.",
+    "The (2 pi)^(3/4) explanation of paper B's real-space amplitudes is a judgement. It rests on values read off paper B's figures, whose code is not available.",
+    "No implementation exists yet; tests T0-T10 wait for core's branch core/noise-tensor. No card runs are pending from this package."
+   ],
+   "requests": [
+    "core (R-T1): implement SPEC.md (sections 0, 2.3, 3-9) on core/noise-tensor with the options of SPEC 9. With the option absent, the bytes of core-v0.10 must be unchanged (test T0).",
+    "core (R-T2): confirm SPEC 6.3: that at linear order only Dxx acts on the TT part of gt in z4c_calcrhs.cpp, and that ADMConstraints uses Dxx/Dxy as read at z4c_adm.cpp:329-331.",
+    "core (R-T3): add the tensor kick field T^h_ij to the dump_noise fields, and add tensor lockstep rows (h_q, dh_q/dtau, W_q per shell) to the lockstep output.",
+    "core (R-T4): run T0-T10 before asking for release core-v0.11, report the number for each test, and publish the branch executables with a READY that gives an example deck per option.",
+    "E-stoch-inf lead: copy outbox_draft/to-core-orch__tensor-spec.md into tracks/E-stoch-inf/outbox/ with a timestamped name; push track/E-stoch-inf; open stage/G2T/ with TESTS.md as its criteria once core's branch exists; schedule the processor analyses of AUDIT.md section 5.",
+    "repro owner (E): RESULTS.md section 2, Fig. 7 still says the floor's cause is open; floor entry 4 has settled it. The (2 pi)^(3/4) finding of AUDIT.md section 3 belongs in RESULTS/the note as a judgement.",
+    "kb: survey the state of the art on stochastic tensor sources and on scalar-induced tensors during inflation, with locators, to test estimate R10 and the claim at P0:780."
+   ]
+  },
+  "E-stoch-inf:lead": {
+   "paused": false,
+   "summary": "Lead E-stoch-inf, batch 47 (2026-12-01, 05:11-06:03 PST). Processors only. Branch pushed at 400bafd17.\n\nEstablished:\n- All G3 card runs are closed. Seven runs completed: q0088, q0101-q0106. Two cut first attempts were closed as stopped: E-20261128-200346-6cc90c9 and E-20261129-012847-ca5565d. Twelve leftover preempted retries were also closed as stopped.\n- 288 boxes read with --save-fields: readings E-20261201-131800-0dc17a7 and E-20261201-132556-0445852. All were healthy and none was dropped.\n- Statistics run E-20261201-134431-f4001b0, on 128 of 128 pairs:\n  - (T) agrees on every item.\n  - (V) fails as written: +0.30 +- 0.06 per cent, 5.0 s.e.\n  - Level 2 against level 0 on 16 pairs: F_pm(3) moves by at most 1.1 per cent per pair and the skewness by 1.8e-4. Cell by cell the two fields differ by 4.9 per cent of sigma_lin.\n- R39, the sigma-paired reference (E-20261201-131547-dad2014):\n  - The reference variance rises by 0.315 +- 0.018 per cent from sigma 0.01 to 0.1, which is 17.6 paired s.e.\n  - By the rule written before the run (g3 entry 20 (b)), the failure of (V) lies within the coarse-graining dependence of the one-patch reference. The test could have refuted that reading and did not.\n  - The skewness moves by -0.00016 +- 0.00045, so A10's bound is met.\n- G3 package and note:\n  - CHECKLIST and OPEN.md updated. Cached `nrpic-stage verify` PASS; `report` regenerated.\n  - Note section V rewritten for 128 pairs, with a new Fig. 20 for R39. Compiled, checker clean, PDF 5.15 MB, pages 15-16 read.\n- Tensor sector:\n  - Spec posted to core and orch; inbox items 1-5 acknowledged.\n  - Own TT reader `tensor/check/tt_power.py` passes its analytic tests A1-A8 (E-20261201-132521-7ac322a).\n  - SR64 decks and a test list for TESTS.md written; `stage/G2T/CRITERIA.md` opened.\n  - AUDIT.md queued no card entries, so there was nothing to read.\n\nFailed:\n- (V) as written.\n- tensor/check A6: the number failed, the predicted kind held.\n- I exceeded the 6-core cap: 9 cores for about 10 minutes, because my wrapper waited on the wrong run state.\n- A duplicate reading run (E-20261201-133534-f1d8cab) was stopped.\n\nGates:\n- G0, G1, G2 signed.\n- G3 is not ready for review: A4, the A8 kdriver record, EVIDENCE.md, the note run_all, the fresh verifier and `verify --full` remain.\n- G2T is waiting for core's executables.\n\nCard-hours: none submitted. About 3.2 ran since batch 36, so G3 is at about 11.2 of 60. No runs pending.",
+   "gates_complete": [],
+   "failed": [
+    "(V) of g3 entry 4 on 128 pairs: +0.30 +- 0.06 per cent (5.0 s.e.), failed as written; R39 places it within the reference's coarse-graining dependence",
+    "tensor/check A6 prediction number: top-shell leak predicted 1e-6 to 1e-3, measured 2e-33 (axis-only shell), off-axis about 3e-8",
+    "process fault: 9 cores for about 10 minutes (wrapper tested 'not submitted' on a local run)",
+    "duplicate reading-B run E-20261201-133534-f1d8cab stopped and closed",
+    "12 preempted G3 retries had been left 'submitted' since 2026-11-28/29; closed as stopped this session"
+   ],
+   "next": [
+    "G3 A4: write the Pi unit map and the predictions first, then one registered pass over the 256 final dumps (box d phi, d Pi at N_f against the reference state_Nf); add the A8 kdriver record; then EVIDENCE.md, the note run_all and the fresh verifier",
+    "Tensor G2T: when core publishes its noise-tensor READY, rename the deck options to core's names, write the predictions, run T0-T7 and T10 on processors with tensor/check and tensor/spec/ref, then queue T8/T9 (about 0.9 card-h, priority 2)",
+    "Reproduction gaps of tensor/spec/AUDIT.md section 5 on processors: TT projection of the scalar-only dumps with tt_power.py dump mode (scalar-induced tensor floor), Figs. 2-6 at level 2, BSSN control of Fig. 8"
+   ],
+   "requests_to_orch": [
+    "Note that G3 of E is fully run and read on 128 pairs but not ready for review: A4 remains (outbox g3-128-pairs-r39-tensor-check)",
+    "Rule whether the (V) statement with the R39 reading (failure lies within the one-patch coarse-graining dependence) satisfies A13's '(V) stated with its error'",
+    "Schedule a session that can wait for nrpic-stage verify E-stoch-inf G3 --full (about 300 GB of card outputs)",
+    "Core: publish the noise-tensor branch executables with a READY naming the option lines (requests R-T1 to R-T4 in tensor/spec/README.md), so G2T can start"
+   ],
+   "runs_pending": []
+  },
+  "core:noise-tensor": {
+   "status": "partial",
+   "established": [
+    "Deviation from the task text, said first: Track E's specification is at tracks/E-stoch-inf/tensor/spec/{SPEC,TESTS}.md on the LOCAL branch track/E-stoch-inf (commit 1e4dafc80), not at tensor/SPEC.md and not yet on origin. No error found in it; my derivation (written before using it) gives the same source. Its Python reference was not opened.",
+    "Derivation in code variables (tracks/core/JOURNAL-noise-tensor.md entry 1): the only source is d_t At_ij += -(1/2) alpha_b T^h_ij; no source in gt, chi, Khat, Theta, Gam^i, phi, Pi. Lockstep in coordinate time with the box-mean lapse (dh/dt = alpha_b h', dh'/dt = alpha_b(-3H h' - k^2/a^2 h)), same Runge-Kutta stages as the scalar kicks. Two misprints of paper A confirmed (P0:752 lacks a^-2; double c.c. at P0:766/774).",
+    "Source: new file athenak/src/scalar_field/scalar_field_noise_tensor.cpp plus one-to-three-line hooks. Options under <scalar_field>, all read only if present: noise_tensor, noise_tensor_mode_file, noise_tensor_scale, noise_kick_tensor, noise_tensor_mode_eq = shells|lattice, noise_tensor_modes_dump, dump_tensor. New outputs <basename>.sf.NNNNN.tmodes and <basename>.sf.tens.hst. Tensor draws use named streams kDofTensorPlus=1, kDofTensorCross=2 (utils/rng_mesh.hpp; twin python/nrpic/rng.py).",
+    "Option absent = bytes of core-v0.10: 75 of 75 regression items identical (run core-20261201-134705-01202bb); 180 output files of ten scalar-field decks and four continued runs identical (runs core-20261201-135519-fe2061b, core-20261201-140040-f9e5cf1, core-20261201-140129-8fa2dbc). flrw_dust_field not run (needs a particle file).",
+    "Run battery core-20261201-133628-edb953a (27 processor runs, 32^3, nmax2=64): scale 0 equals option absent (16 of 16 files); scalar t=0 fields, scalar noise fields at 7 dumps and .modes records bit-identical with and without tensors; At_ij and T^h_ij of slice/kick within 3.4e-15 and 2.5e-15 of the Python twin (gt within 4.4e-16 absolute); |det gt - 1| <= 1.3e-15, trace of At <= 6.2e-16 max|At|; restart exact (15 of 15 files); step order 4.01 (ratio 16.09); one MeshBlock vs eight bit-identical.",
+    "Linear regime, tensor only: with noise_tensor_mode_eq=lattice the mesh TT coefficients equal W h of the lockstep within 2.3e-5 during entry and 2.5e-6 afterwards (Courant 0.25); with shells 2.9e-4 at the end (stencil dispersion of the top shells), 7.6e-6 for |n|^2<=16. Lockstep h against SciPy 1.6e-4, falling by 16.0 on halving the step. Mesh variance over the realisation's own sum within 6e-6 (lattice) and 1.8e-4 (shells); realisation 0.84 sampling sd from expectation; linear P_t 1.81e-11 vs 2(H*/Mpl)^2/pi^2 = 1.82e-11.",
+    "Floor test (run core-20261201-141852-08d810e): the end-value ratio 4.09 between Courant 0.25 and 0.125 at scale 1 is a step-independent floor of second order in the amplitude, not a second-order scheme: at noise_tensor_scale=1e-3 the ratio is 13.5 (2.48e-6 to 1.84e-7).",
+    "Constraints (dumps at equal times, scales 1, -1, 1/2, -1/2, 0): odd part of M_i at most 1.5e-8 of rms(At)/dx with the stencil vector (3.9e-11 at t=0) against 1.5e-6 rising to 1e-2 with noise_projector=continuum; even parts at half amplitude 0.248-0.251 (H) and 0.2500-0.2503 (M) of full amplitude. The Hamiltonian diagnostic has a first-order term sum_a(kappa_a^2 - qq_a^2) h_aa (measured equal to it within 6.3e-4 from t=1): a truncation term of Z4c::ADMConstraints, confirming Track E's SPEC 6.3 and request R-T2.",
+    "Tensor-to-scalar ratio, quadratic deck: mode functions give r = 0.9828 to 0.9836 of 16 eps1 at crossing (runs core-20261201-133130-931d084, core-20261201-133625-7e352d2); on the 32^3 mesh Delta[h^TT]/Delta[R^NR] per shell equals the realisation's linear ratio within 1.8e-6 for |n|^2<=16 and 4e-4 for all 54 shells. Mode files against Track E's independent ones: |h| and h'/h within 2.6e-7 and 6.2e-7 (quadratic), 8.2e-6 and 3.3e-5 (inflection); they differ by a constant phase per shell.",
+    "Inflection deck with both sectors (32^3, to t=10.43): runs to the end, tensor e 2.9e-4, phi moved by at most 1.4e-6 of its perturbation rms against the scalar-only twin; constraint records up to 2.05x (M) and 7.8x (H) the twin's, so Track E's TESTS T9(c) factor 1.5 does not hold as written. Lapse test (lapse_harmonic=0.05, alpha_b to 1.62): e 3.8e-5. Noise levels 1 and 2 run with e 2.8e-5; at level 2 the tensor sector uses uniform coefficients (no local-coefficient tensor equation implemented).",
+    "Extraction python/nrpic/sf_tensor.py (tt_modes, tt_power, polarisation, amplitudes, synthesise, mode_functions, reference): polarisation identities within 2.9e-15 for 548958 modes and four stencils, TT amplitudes of analytic fields recovered to 3.0e-15, sum rules 2.2e-16 (run core-20261201-133623-bba6f13). Scalar-only run read (run core-20261201-143333-24eee53): TT share of gt-delta 2.5e-12 to 1.2e-9, spectrum at least 4.4e9 below the run with tensor sources.",
+    "Failed predictions, all recorded in journal entries 3, 5, 7: lattice e <= 1e-5 and fall by 8-24 at the end (measured 2.3e-5 max, ratio 4.09, explained by the floor test); odd M below 1e-9 (measured up to 1.5e-8); gt slice within 1e-11 of rms (5.0e-10, rounding of a number near one); remainder of a pure TT field below 1e-24 (2.4e-16); Track E mode-file agreement 1e-6 in the inflection case (3.3e-5); even part of phi below 1e-8 (2.5e-8); continuum-vector leakage lower bound 1e-9 (2.5e-12 early); first mode-file run compared phases (sqrt 2 and 1.95) and was redone phase-invariantly.",
+    "Executables published in /data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/ (athena_gpu sha256 df1e1dae..., athena_cpu sha256 4a10d416..., COMMIT 30590b481, SHA256SUMS, READY, examples with mode files for nmax2 64 and 1024). READY states that the card build has not run. athenak/ is unchanged between the published commit and HEAD 701937c04.",
+    "Posts committed: tracks/core/outbox/20261201T143240Z__to-E-stoch-inf__noise-tensor-implemented.md and the orch post noise-tensor-branch-ready. Branch core/noise-tensor pushed to origin, worktree clean, no local run left writing into it.",
+    "Lines touched in shared files (for the merge, full list in tracks/core/interfaces/CHANGELOG-v0.11-draft.md): scalar_field.hpp (struct SfTensorOptions, member block), scalar_field_noise.cpp (seven one-line hooks), scalar_field_slice.cpp (two lines), scalar_field_io.cpp (two lines in Startup), scalar_field.cpp (one line in Diagnostics), scalar_field_diag.cpp (dump variable list), utils/rng_mesh.hpp (enum StochasticModeDof), CMakeLists.txt, python/nrpic/rng.py (three constants)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field_noise_tensor.cpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field.hpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field_noise.cpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field_slice.cpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field_io.cpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field_diag.cpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field.cpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/utils/rng_mesh.hpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/CMakeLists.txt",
+    "/data/haiyangw/nrpic/wt/core-s7/python/nrpic/sf_tensor.py",
+    "/data/haiyangw/nrpic/wt/core-s7/python/nrpic/rng.py",
+    "/data/haiyangw/nrpic/wt/core-s7/problems/scalar/sr_stochastic_tensor.athinput",
+    "/data/haiyangw/nrpic/wt/core-s7/problems/scalar/usr_stochastic_tensor.athinput",
+    "/data/haiyangw/nrpic/wt/core-s7/problems/scalar/sr_stochastic_tensor_modes.txt",
+    "/data/haiyangw/nrpic/wt/core-s7/problems/scalar/usr_stochastic_tensor_modes.txt",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/JOURNAL-noise-tensor.md",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/interfaces/noise_tensor.md",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/interfaces/CHANGELOG-v0.11-draft.md",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/t_runs.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/t_unit.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/t_regress.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/t_floor.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/t_induced.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/t_card.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/card.list",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/make_modes.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/make_card_case.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/publish.sh",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/READY.txt",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/noise_tensor/fig/",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/outbox/20261201T143240Z__to-E-stoch-inf__noise-tensor-implemented.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_noise-tensor/READY",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-133628-edb953a/summary.json"
+   ],
+   "commits": [
+    "36670689e Tensor stochastic sources: derivation in code variables, source, Python twin and extraction, decks, predictions of every test",
+    "5a5e15ef5 noise-tensor: tensor mode files of the two example decks, run driver",
+    "01202bb73 noise-tensor: outcomes of the mode-file and extraction tests, prediction of the card check (source commit of the tested executables)",
+    "30590b481 Tensor stochastic sources: tests on processors read, interface text with run ids, READY, corrected test criteria (published commit)",
+    "3109c5c20 core(ctx): info to E-stoch-inf: noise-tensor-implemented",
+    "5f654c84d core(ctx): info to orch: noise-tensor-branch-ready",
+    "701937c04 noise-tensor: TT reading of a scalar-only run (test I), outcome and figure (HEAD, pushed to origin/core/noise-tensor)"
+   ],
+   "failed_or_open": [
+    "Card check NOT run: queue entry q0136 (core-nt-card, priority 2, at most 0.6 card-hours) was still waiting behind other owners' entries after 47 minutes. So 'processor against card', the 128^3 tensor-to-scalar ratio and the 128^3 inflection deck with both sectors are pending, and the card executable is untested for this option. How to judge it (t_card.py, predictions K1-K4) is in the journal's handoff section.",
+    "The 64^3 processor run of the ratio test was dropped (3 s per cycle at 32^3 on one core); the ratio was tested at 32^3 only.",
+    "Level 2: no tensor mode equation with local coefficients is implemented (neither paper gives one); the tensor sector runs with uniform coefficients there.",
+    "Stops not exercised by a run: the uniform-mesh stop of the option; on several MPI ranks the scalar field's own stop (scalar_field.cpp:68) fires before noise_tensor is read, so the option's own MPI message is unreachable today.",
+    "Options never exercised by a run: noise_kick_tensor = false, slice_window = false with tensors, noise_background_eq = evolved, noise_level2_background = friedmann, nghost 2 and 3 in the code.",
+    "No in-run tensor power per shell on the mesh: .sf.tens.hst holds box variances and the linear (lockstep) P_t of four shells only.",
+    "The summary.json of the run battery carries 'not held' flags for T0b, T1, T2, T3, T5, T9, G. T0b and T9 are script faults (file-count and end-time thresholds); T3's flag came from comparing one dump pair taken at unequal times, though on the matched dumps its prediction 'odd M below 1e-9' still failed (up to 1.5e-8); T1, T2, T5, G are failed thresholds. The script criteria were corrected afterwards but the analysis was not rerun, so the stored flags are the old ones; journal entry 5 gives the reading.",
+    "The remaining odd momentum-constraint part (up to 1.5e-8 of rms(At)/dx) is attributed to rounding by judgement only; no run established it.",
+    "Whether the TT part of the scalar-only run (5e-25 at low shells) is the scalar-induced tensor field or a discretisation effect is not established; it needs an amplitude pair and a resolution pair.",
+    "The cause of the 3.3e-5 difference to Track E's inflection mode file (different start times of the modes) is a judgement, not tested by a run."
+   ],
+   "requests": [
+    "To the next core session or the orchestrator: judge card check q0136 when it has run (commands in the handoff section of tracks/core/JOURNAL-noise-tensor.md); retry it if preempted.",
+    "To E-stoch-inf (posted): TESTS T9(c) (factor 1.5 on the constraint records) and the T3/T4 thresholds of 1e-12 need rewording; T2(a) at 1e-4 holds only against the lattice reference or with noise_tensor_mode_eq = lattice; realisations match cell by cell only with the same tensor mode file.",
+    "To core's lead and the release clerk: merge core/noise-tensor using the touched-lines list in tracks/core/interfaces/CHANGELOG-v0.11-draft.md; update coord/INTERFACES/rng.md section 6.2 (dof 1 and 2 are now in use); copy noise_tensor.md to coord/INTERFACES/ at release.",
+    "To the orchestrator: Track E's tensor spec branch was only local at the time of this session; the task text's path tensor/SPEC.md should read tensor/spec/SPEC.md."
+   ]
+  }
+ }
+}

@@ -1,0 +1,94 @@
+READY of core/mpi (work package mpi, wave 3a): the NRPIC particle module on more than one
+MPI rank. Written 2026-11-19. Source: commit ca46836 (athenak/ unchanged up to the branch
+tip at publication, cc52d36). Evidence and every number: branch core/mpi,
+tracks/core/JOURNAL-mpi.md and tracks/core/interfaces/mpi.md (git show core/mpi:<path>).
+
+STATUS
+  athena_cpu  processor executable built WITH MPI (Open MPI 5.0.1 of the machine,
+              /home/emost/codes/openmpi, found through the run path). TESTED on 1, 2 and
+              4 ranks (tests T1 to T5 below) and against release core-v0.3 on one rank
+              (section REGRESSION). Started without mpirun it is a one-rank run.
+  athena_gpu  card executable built WITH MPI from the same source. TESTED on one card
+              with two ranks (job 4730) and on two cards (job 4733): section CARD TEST.
+              Not part of release core-v0.5 (which has no MPI card build): scouting.
+
+WHAT IS NEW
+  No new option. The same input runs on any number of ranks (at least as many
+  MeshBlocks as ranks):
+    mpirun --bind-to none -np 4 athena_cpu -i <input> -d <dir> [block/key=value ...]
+  Cards, inside a Slurm job with --gres=gpu:2 (each rank on its own card):
+    mpirun --bind-to none -np 2 -x CUDA_VISIBLE_DEVICES \
+        tracks/core/analysis/mpi/gpu_bind.sh athena_gpu -i <input> -d <dir>
+    (example job: tracks/core/analysis/mpi/card_job.sh on branch core/mpi)
+  - Particles live on the rank of their MeshBlock and are handed over when they cross;
+    a cloud that reaches MeshBlocks of other ranks is deposited there by those ranks
+    (deposit packets): mesh integrals equal particle sums to rounding on any rank count.
+  - Every file of the module keeps its format and is written by rank 0, particles in
+    tag order. New file <basename>.mpi.hst: time, cycle, particles handed over and
+    deposit packets since the last record, particles on each rank.
+  - Particle files and tables: give absolute paths (AthenaK works in the output
+    directory). An option can be set on the command line only if the input file has it.
+  - Restart on any number of ranks: mpirun -np M athena_cpu -r <dir>/rst/<name>.N.rst
+  - Results agree with one rank to rounding (order of additions in cells shared by clouds
+    of several ranks), not byte for byte, once the particles act on the spacetime; with
+    a fixed metric the particle files are identical byte for byte.
+  - Stops with a message on more than one rank (not ported): pusher = newton,
+    collisions, test_kick, curv_dt.
+  Example inputs (problems/tests/ on core/mpi):
+    mpi_kerr_swarm.athinput    test particles around a Kerr hole sampled on the mesh
+    mpi_box_periodic.athinput  periodic box, homogeneous metric (deposit: deposit=true)
+    mpi_cluster.athinput       self-gravitating cluster with Z4c, every diagnostic on
+                               (particles: problems/ic/make_ic.py st --yc 0.605 --N 4000
+                               --seed 7 --out DIR --prefix cluster)
+    mpi_cluster_smr.athinput, mpi_cluster_amr.athinput, mpi_deposit_smr.athinput
+    mpi_two_card_triple.athinput  Track F's q = 10 mesh at m/16 (4502 MeshBlocks), vacuum
+
+WHAT IS TESTED (processors, 1 against 2 and 4 ranks; runs and numbers in the journal)
+  T1  test particles in a fixed metric (Kerr, midpoint and Boris; periodic box): all
+      particle files identical byte for byte.
+  T2  deposit and filter (cic, tsc, pcs, compensation): identity 1e-14 on every rank
+      count; deposited E, S_i at every particle equal to one rank to 8e-16.
+  T3  self-gravitating cluster with Z4c (plain and source_extrap): positions 4e-15,
+      history 5e-13, field dumps 6e-12 after 40 cycles; identity 1e-15.
+  T4  restart on the same and on another number of ranks (1:4, 4:1, 2:4 ...): the particle
+      restart file read and written again is identical byte for byte for all nine pairs;
+      restarted runs agree with each other as in T3.
+  T5  statically refined meshes (deposit across levels and ranks; cluster with Z4c);
+      adaptive mesh with refinement during the run and load balancing that moves
+      MeshBlocks and their particles between ranks; deposit_adaptive: agreement as in
+      T2, T3.
+  T6  periodic cosmology with Z4c (regression case east at 16^3: filter, compensation,
+      conformal-time lapse, density sources, field initial data): positions 1.6e-14,
+      identity 1e-14 on 1, 2, 4 ranks.
+NOT TESTED
+  horizon excision (ah_exc_factor) on several ranks; probes 1..nprobe (only probe 0);
+  analytic metrics on several ranks (particles stay on rank 0); everything on cards
+  (above).
+
+REGRESSION (one rank, against release core-v0.3, regress_relativistic.py: geo, boris, dep,
+  east, os)
+  serial build of the same source: every file identical byte for byte (os: 16 files
+  with the mesh and particle restart files). athena_cpu (MPI build) started without
+  mpirun: every file identical but the five mesh restart files of os, which differ in
+  36 bytes (10858 to 10893) of their binary header, memory the release leaves unset;
+  nowhere else (tracks/core/analysis/mpi/figs/r0_final_*.json, journal entry 18).
+
+KNOWN, NOT OF THIS PACKAGE
+  A restart of a run with Z4c and outflow boundaries is not exact on one rank either
+  (release core-v0.3 too): the mesh restart path refills the ghost cells on the outer
+  boundary, 1e-9 there, 1e-10 in the history after one step (journal entries 11, 12).
+
+CARD TEST (written by the lead of core, 2026-11-21; tracks/core/JOURNAL-mpi.md entries
+22, 23, 30 on core/nrpic)
+  Job 4663: no two-rank run started (Open MPI took its slots from the one Slurm task);
+  card_job.sh asks for two tasks since. Job 4730 (one card, two ranks): cluster and
+  Track F's m/8 mesh ran; two ranks against one rank inside the scatter of one-rank runs.
+  Job 4733 (two cards, run core-20261120-220612-431e9b8, judged in
+  core-20261121-080037-2ee9973):
+    cluster of T3, 2 cards against 1: history 2.5e-13, positions 3.6e-15 (two 1-card
+      runs: 3.3e-13, 2.7e-15)
+    F8a  m/8,  2332 MeshBlocks, 1 card : 2542 MeshBlock-cycles/s, 58835 MiB
+    F8b  m/8,  2332 MeshBlocks, 2 cards: 1681 MeshBlock-cycles/s, 30349 MiB per card
+    F16  m/16, 4502 MeshBlocks, 2 cards: 2026 MeshBlock-cycles/s, 57521 MiB per card
+  Two cards hold the m/16 mesh; they do not run the m/8 mesh faster than one card (0.66
+  times; the prediction 1.3 to 1.9 failed, cause not examined). Ten cycles each.
