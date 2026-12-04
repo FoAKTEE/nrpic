@@ -110,7 +110,7 @@ def run_amp(pmax, out, nproc):
     fws = pool.map(RI._fw, [kf*kp for kf in kfac])
     h = 0.03
     base = []
-    for nb in (1.0, 1.5, 2.0, 2.5, 3.0):
+    for nb in (1.5, 2.0, 2.5, 3.0):
         ib = bg.idx(nb)
         pb = -np.sqrt(2.0*bg.eps[ib])
         beta = bg.eps[ib] - bg.eta[ib]                       # phi_NN/phi_N
