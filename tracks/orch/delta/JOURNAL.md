@@ -555,3 +555,17 @@ NODES= pins the case and its sampler to named nodes; --kill-on-bad-exit=1 ends t
 one dies. Rule from now: before a benchmark on a lane, nvidia-smi on its nodes, pin to free cards;
 lanes are shared with the queue workers and the agents' runs. Rerun on gpua100 (all four cards at
 0 MiB) without tri_m16_8, which needs both nodes; P-D9c-tri (d) waits for a free second node.
+
+## 2026-12-04 08:24 CST, entry 27: prediction P-D9c-cl (core's T3 cluster on cards)
+
+D9(c), second half: `port/d9c_cluster.py` runs core's `mpi_tests.py --case t3_cluster` unchanged on
+1, 2, 4 cards of gpua071 (card MPI build gpu_mpi_v13; mpirun replaced by `port/mpirun_srun_gpu.sh`),
+registered, its driver an overlap step of the A100 lane. anta ran T3 on processors only
+(core-20261119-154814-ca46836, JOURNAL-mpi.md entry 9).
+P-D9c-cl: (a) all three runs finish, 4000 particles at all times; (b) particles are handed over
+between ranks (counts per rank change); (c) against one card, at t = 7.5 M the module's history
+agrees to 1e-12 or better, the field dumps (H relative to max |H|) to 1e-11, particle positions to
+1e-13 absolute (anta on processors: 4.6e-13, 5.6e-12, 4.0e-15; I allow a decade more on cards
+for FMA and atomics in the deposit); nothing above 1e-9 except the ratio-of-rounding columns 11-12
+of the constraint statistics, which failed P3b's level on anta too. Refuted by a lost particle, a
+failed run, or a difference above 1e-9 in a well-conditioned quantity.
