@@ -167,3 +167,24 @@ the induced one, the median |cosine| would be that of unrelated two-polarisation
   noise amplitude is not determined by these artefacts: a first-order TT that falls by sqrt(2) in amplitude per mesh
   halving, or a third/fourth-order mixture (A128 carries -C/2 - 3D/4), both fit a ratio near 2 with cosine +1. Closing
   it needs a second amplitude at 256^3 or a 512^3 sign pair; not asked of this package.
+
+## entry-4 (2026-12-04 13:58 UTC): the lead's reading opened (after my numbers were committed at 7cde50b0b)
+
+Opened now, in this order: round1 JOURNAL entries 7 and 8, the lead's run outputs `pair256_judge.json` and
+`pair256.json` of E-20261204-115347-ede0262, `review_b75.json` of E-20261204-120607-ee229ba and the three manifests.
+Not yet opened: pair256.py itself, fig_pair256.png. Read in entry 7: the lead's TT part uses "the stencil projector of
+nghost 4 (tensor/check/tt_power.py, the projector of f1pair.py)"; mine uses the continuum direction n/|n|. Entry 6's
+definition is "shell power per |n| class as in f1pair.py", so the lead's choice is the one the predictions were
+written for, and mine is a second, different projector.
+The recomputation E-20261204-120607-ee229ba recomputes (c) and (d) from the lead's own registered outputs (its purpose
+line says so); it is not an independent read of the dumps and does not touch (b).
+
+Prediction for the comparison script (`scripts/compare_lead.py`, registered): (1) on the shells |n|^2 <= 16 the lead's
+P_E and P_TT(128) and mine differ by one constant factor (normalisation) to 1e-3, since both projectors agree there to
+(k h)^2 ~ 1e-3 at most; (2) (c) and (d) agree to the digits (they already do by eye: 2.336e-4, 3.963e-4, -4.17e-5,
+-4.03e-4; n2 = 553); (3) on the band shells my O256 and TT128 depend on the projector and the two band ratios differ
+per class-shell by factors of order 1 (the lead's median 2301 against my 1536); the verdict of (b) is the same under
+both; (4) the lead's count "278 of 860 face/generic class-shells below |n| = 32 with O > E" is within a few of mine;
+(5) the lead's axis/diag ranges of P_E(256)/P_TT(128) to |n|^2 = 1024 (0.947-1.186 and 0.955-1.104) are reproduced
+within 0.01 with my projector, because on axis and body vectors the two projectors coincide. Refuted by (1) or (5)
+deviating by more than 1e-2, or (2) by more than 1e-6 relative.
