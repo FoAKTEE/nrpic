@@ -152,3 +152,31 @@ resumed build compiled `nrpic_cosmo.cpp` without a message and failed at the lin
 three object files of my build directory empty or truncated (`scalar_field_noise`, `scalar_field_mpi`,
 `scalar_field_multi`; found with readelf over all 242 objects). I deleted those three files, my own
 build products, so that the next incremental build compiles them again.
+
+## 2026-12-04 12:32 CST, entry 4: the orchestrator's message of 12:31, and the prediction for the byte regression
+
+**Message.** C1 is now on the critical path of the paper's NR result (DESIGN 15 item 7); my card tasks
+take the queue prefix 12-; C2 is built by another core-role agent in `z4c/z4c_amr.cpp` alone, which I
+do not touch (I have not, and C1 needs nothing there). Three corrections relayed from the collapse
+agent, each already in the code or in this journal before the message arrived:
+1. 19 arrays, 32 + 152 n1 n2 n3 bytes: read so since the first version (entry 0, correction 1); a file
+   with a twentieth array, a truncated one, and a wrong magic each stop with their message (cases
+   `arrays20`, `arrays18`, `nrcosmo1_mhd` of `t_stops.sh`).
+2. F3's clause on zeta becomes "phi = -(1/2) ln(chi a^2) follows the table of the lapse that is run".
+   I run `lapse_kdriver = 0` in F3 and compare with `transfer_mu0.txt`.
+3. The file mesh may be 2^p times the root mesh: implemented at 12:24 (entry 3, commit fdc7fc727).
+   The 256^3 files of F6 are in run orch-20261204-182109-cd31c7e.
+
+**Prediction P-B (bytes without `<mhd>`).** The serial build of this branch against the release
+executable `.work/build_cpu_v14/src/athena`:
+- the nine cases of the release suite that can run on this machine (`geo, boris, jeans, binary, c1, c2,
+  c3, c4, c5`; `regress_v04.py`): REGRESSION PASS, 46 items compared, none in the class "other";
+- my two cases of the file path (`byte_file_cases.py`: `east` on a uniform 16^3 mesh, and the same
+  with a refined octant, input made here by `cosmo/ic/make_east.py`): every file identical.
+Left out: `dep` and `os` of the release suite, whose inputs exist on the other machine alone (neither
+reads `nrpic_cosmo`), and `east` with that machine's input (replaced by my `east`). The MPI build
+is not compared byte for byte (the release has no MPI reference executable here).
+Refuted by one file in "other". If it fails only in the cases that run `nrpic_cosmo` (c4, east,
+east_smr), the cause is my edit of that file (most likely a different contraction of the release
+kernel now that it sits inside a branch); if it fails elsewhere, the two builds differ for a reason
+that is not mine and I say so.
