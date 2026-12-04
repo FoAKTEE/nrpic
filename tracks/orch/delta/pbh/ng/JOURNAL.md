@@ -291,3 +291,21 @@ variable's measured spectrum (entry 6, V4); "peak bins" as in entry 6.
   test that the pipeline returns a finite, stable number.
 - (c) Pipeline: every dump finite, 15 dumps, the reader returns finite zeta in every cell, freezing between
   t = 9.75 and 10.5 below 1e-2 of rms zeta.
+
+## Entry 8 (2026-12-04 10:51): orchestrator's second message; members at 2e-2 added, order of the queue
+
+No card has run since 08:47 (A100 batch projects 2026-12-21 by `sbatch --test-only`; the interactive lane
+projects 12:37). delta/port f20750646 merged (corrected one-patch reference, decks at 1.5e-2 and 2e-2).
+Asked: the cheapest, most decisive measurement first. Change: 64 plain members at **P_max = 2e-2** (deck
+`pbh_caseI_p2e-2_n128`, the same seeds 20270201 to 20270264), the first 16 seeds as tasks
+`39-ng-m1-s<seed>-p2e-2` (before everything else of mine), the other 48 as `41-ng-m1-s<seed>-p2e-2`
+(interleaved with the four amplitudes already queued). One lane hour of four cards is about 150 members:
+16 at 2e-2, the 16 of M0, then 29 seeds at five amplitudes. Budget: +1.4 card-hours (total under 9 of 64),
++34 GB (total 188 GB of the 200 allowed). 1.5e-2 is NOT enqueued: with it the new output would be 222 GB
+before any deletion; it needs the orchestrator's word or the raw dumps of the reduced members gone first.
+
+Prediction P-NG-2b (2e-2 members): as P-NG-2 (exit 0, 584 cycles, 8 dumps, 75 to 95 s), with one more
+risk: sigma_zeta = 0.19 and the momentum-constraint ratio grows as the amplitude (0.033 at 1e-2 -> about
+0.046); still no guard stop. For the measurement, P-NG-3 applies unchanged (f_NL in [0.30, 0.55], S3 in
+[1.2, 1.8]); in addition at 2e-2 the loop term of entry 6 (V4) lowers f_NL defined with the measured
+spectrum by 1 to 2 per cent, below the error.
