@@ -812,3 +812,116 @@ written from estimates and were up to 45 minutes late; they now come from the ru
 of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
 
 ## End of the entries written on anta; the Delta entries continue below (entry 36 on)
+
+## 2026-12-04 11:51 CST, entry 36: release core-v0.14 merged into delta/port; v14 builds; core-role agents started
+
+- origin/main 097b1bdf2 merged through wt/merge-v014 (branch delta/merge-v014: be1af8b9b, 3c243a216),
+  then into delta/port (153f0b695, pushed). athenak/src of delta/port is now the tree of tag core-v0.14
+  (empty diff against 1dd5d86ce). Conflicts: harness/env/machines/delta.sh (Delta's filled values kept;
+  main's CPU_PARTITION, CPU_SLURM_EXTRA added with bbgx-delta-cpu; MPICH_GPU_SUPPORT_ENABLED=1 kept for
+  the Delta srun scripts, main's mpi_run.sh sets it per run itself) and this journal (anta's entries
+  appended under a separator with an end marker; numbers in this file mean Delta entries).
+  NRPIC_GPU_EXE / NRPIC_CPU_EXE deliberately left at the v13 builds until the v14 builds exist and hold
+  (main had moved them to v14).
+- v14 builds (build_all.sh now takes VER): cpu and gpu started 11:5x on the processor lane
+  (24979146, cn011, load 65 from the agents' work). First attempt died at once: inside srun,
+  "env VER=v14 ..." resolved to ~/.atuin/bin/env (not executable on compute nodes, status 13); use
+  srun --export=ALL,VER=... instead (told to the agents).
+- Core-role agents (Fable, xhigh) started per entry 35: S6 on delta/core-s6, C1 on delta/core-c1.
+  The collapse agent supplies C1's references (NRCOSMO2 writer, F2 file, F3 wave and transfer
+  function, F6 deck). Notice to core on anta in the outbox (not sent: the user forwards outbox items).
+- Next for the port: when cpu/gpu v14 exist, prediction then check: v14 against v13 bytes on a
+  stochastic deck with the multi-rank option absent (the release says v13 bytes); then D9(d), the
+  stochastic M1 deck on 1, 2 and 4 cards with box_sums = ordered, when a card lane runs.
+
+## 2026-12-04 11:55 CST, entry 37: seed screen merged; M1 strata at 1e-2; sign of zeta (I2) before production
+
+- Screen agent (delta/pbh-screen 8cccb2359, merged cda8139a8; its journal entries 0-9, predictions
+  committed before runs). Outcome in DESIGN 14 item 12. Figure fig_screen_m1_p1e-2_bulk.png looked at:
+  the screen's histogram of s = max nu_x lies on brute-force numpy fields; max and -min tails agree (the
+  screen sees the linear, Gaussian draws, so it is symmetric by construction); P(s > nu) over the lattice
+  maxima expectation 1.0-1.1 to nu = 5.7, scatter beyond. Failed predictions recorded by the agent:
+  P-S1 window clause (a reading limit), the Gaussian-maxima bound on M0 (1.49 against 1.25), P-S4
+  tolerances (proxy kept by its pre-set rule), P-S5 (b) (tail fatter: P(s' > 6) = 9.8e-6).
+- The 288-member list at 1e-2 is NOT enqueued yet: the maximum-tail lists assume the minus sign of
+  DESIGN 3.2 between zeta and the code's R; a wrong sign would put every member in the voids. The
+  check (I2) is given to the M1 agent (independent of the screen code: it built the reader): the
+  correlation of its mesh zeta_1 with the screen twin's field for the same seed, and the full s of a few
+  listed seeds recomputed from the code's own initial slice.
+- Next for the screen agent: P_max = 2e-2 and 1.5e-2 (nu_c with the map 4.5 and 5.2: a few 1e7 seeds
+  reach them), 16 cores at a time while the core-role agents build.
+- Housekeeping, for the user: the agent left scratch/orch/tmp/nbprobe.py (its own probe file); its
+  deletion was refused by the session's safety check. Not deleted by me either (nothing on disk is
+  deleted without the user's word); listed in the report to the user.
+
+## 2026-12-04 12:00 CST, entry 38: no deletions by agents, own files included
+
+- The user asked "what are you deleting". Answer given: nothing by the orchestrator. Found while answering:
+  the screen agent removed two things of its own without the user's word (its journal lines 48 and 423):
+  an 800 MB core dump in the main checkout, and two of its own queued card tasks. AGENT_RULES.md allowed
+  that ("never delete what you did not create"), which is weaker than the user's rule (nothing on disk is
+  deleted without the user's word). Rule tightened: no agent deletes any file, its own included; leave it
+  and list it in the report; ulimit -c 0 before runs. All running agents told.
+
+## 2026-12-04 12:02 CST, entry 39: the user's answer on deletions
+
+- The user: "no, you can delete those, I am just asking". Entry 38's tightening reverted to a middle rule:
+  agents may delete their own temporary files (core dumps, probe scripts, their own redundant queue tasks)
+  and say so in their report; never other agents' files, registered run outputs, results or data.
+  scratch/orch/tmp/nbprobe.py (the screen agent's probe) deleted. Agents told.
+
+## 2026-12-04 12:06 CST, entry 40: v14 builds; port check P-v14 (prediction before the run)
+
+- Builds (VER=v14, cn011, 16 jobs each): build_cpu_v14 in 8 min (sha256 0ff1d963...), build_gpu_v14 in
+  15 min (910bcaf9...); logs scratch/orch/builds/v14_{cpu,gpu}.out. Next: cpu_mpi, gpu_mpi (for D9(d)),
+  cpu_nofma, omp, the H200 pair.
+- Prediction P-v14: tracks/orch/delta/port/v14_bytes.sh runs build_cpu_v13 and build_cpu_v14 on three
+  decks (adm_mass_puncture; sr_stochastic_draws 8 cycles; the M1 deck p1e-2 n128, 2 cycles) and every
+  output file is identical byte for byte, as many files from each, because RELEASE-v0.14 says the option
+  absent keeps the bytes of v13 and the compiler and flags are the same. Refuted by any differing or
+  missing file. If it holds, NRPIC_GPU_EXE / NRPIC_CPU_EXE move to v14 in a commit of their own.
+
+## 2026-12-04 12:20 CST, entry 41: P-v14 first attempt (cut by the lane's end; one deck void by my script)
+
+- Run orch-20261204-180704-cbab230 (finished "failed", exit -15: the processor lane 24979146 ended at
+  12:17 and cancelled every step). adm_mass_puncture: 6 of 6 files identical, v13 against v14. The
+  stochastic deck failed on both executables ("cannot open the mode file sr_stochastic_modes.txt"):
+  my script ran it from the repository root, but decks under problems/ name their mode files relative
+  to their own directory (clone_check.sh does cd there). Void, a script error, no statement about the
+  code. The M1 deck was cut before the v13 side finished. The two MPI builds were cut too (incremental).
+- Script fixed (per-deck working directory); rerun on the new lane 24982918 (cn137) with the same
+  prediction P-v14 (entry 40), unchanged.
+
+## 2026-12-04 12:24 CST, entry 42: sign check I2 holds; the 288 strata members enqueued
+
+- M1 agent (delta/pbh-m1 0352b1280, merged; its entries 15-17): I2 HOLDS. Mesh zeta_1 of seed 20261204
+  against the screen twin (sign -1): rho = +0.99999996 once the half-cell offset is applied (twin point j is
+  the dump's cell centre j + 1/2; without it 0.973); s of the seed 3.5401 (mesh) against 3.5414 (twin) at
+  the same cell. Figure fig_sign_check.png looked at: the two maps are the same field. Its own reader's
+  sign tested separately (phi_dot = +Pi measured; the flipped sign gives -0.99999996). Slice test of three
+  screened seeds (noise_sigma = 100, nlim = 0): code draws equal the twin's to 1 - 4e-12, the strata file's
+  s_full equals the reference route to 4e-15. Whole members of those seeds: card task 15-pbhm1-e2e-3seeds.
+  For the estimator: Cbar_l read from -1/2 ln chi at N_f is zero to 1e-6; peaks are read through delta N.
+- Enqueued (tracks/orch/delta/pbh/prod/enqueue_strata.sh, from wt/prod at ee52306ef): the 288 members of
+  strata_m1_p1e-2.list as 36 tasks 35-pbhP1-p1e-2-gNN-sXX of 8 members each, highest stratum first, one
+  registered run per task, release card build, full dumps (288 x 537 MB = 155 GB; /work/hdd/bfvt holds
+  73 of 1000 GB). Ahead of them in the queue: 15 (e2e), 25 (screen card tests), 30 (whole 256^3 member,
+  TH-1 B), 31-32 (TH-1 C, D).
+
+## 2026-12-04 12:24 CST, entry 43: TH-1 and TH-2 merged; M1 is a validation model for NR against delta N
+
+- TH-1 (delta/pbh-th1 0a4eea5ec, merged 62e17ad24^) and TH-2 (delta/pbh-th2 1d04d6be0, merged 62e17ad24):
+  outcomes in DESIGN 14 items 13-14. Figures looked at: TH-1 sweep_m1c32.png (state residual flat in
+  time after the USR exit, 1e-4 to 3e-3 against amplitude; the full reader rises as the amplitude), TH-2
+  fig_beta.png (beta rung by rung; R3 with the fixed threshold crosses the f_PBH = 1 line at 8.4e-3).
+- Failed predictions recorded by the agents: TH-1 P-TH1-7 (one corner), -8, -9, -9b, -10, M0 amplitude;
+  TH-2 the peak pipeline (no threshold with the averaged criterion). TH-1 deleted the raw dumps of three of
+  its processor runs before the no-delete notice (mode coefficients kept).
+- Orchestrator's reading, for the user: in M1 the NR state stays linear and the reader is the exact delta N
+  map (the potential is quadratic after the first join), so NR must reproduce R3/R4 there; M1 validates the
+  machinery to a stated precision but cannot show NR differing from separate universes. That needs a model
+  whose potential is not quadratic through the transition, the evolution after N_f, or the collapse.
+- Second-agent checks: TH-1 reads TH-2's section 05 (map exactness, coefficients, one loop, beta), TH-2
+  reads TH-1's section 04 and reconciles zeta_S; a new agent re-derives the criterion failure independently.
+- The user asked (mid-turn) whether this needs AMR on the regions to be refined: answered in the report;
+  recorded in entry 44 after the answer.
