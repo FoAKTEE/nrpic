@@ -509,3 +509,21 @@ workers on all 8 cards. Eight single-card tasks `20-h200bench-*` (the cases of
 `bench/single_h200_r1.cases`, '# gpu: h200', each a registered nrpic-run from wt/prod with
 _athena_job.sh, which records peak card memory) wait in the queue for them (P-H200a-c). The A100
 workers do not take them.
+
+## 2026-12-04 08:15 CST, entry 24: P-D4a outcome
+
+Run orch-20261204-135847-bce5158 (exit 1, from pytest). P-D4a REFUTED on both clauses, neither a port
+defect:
+- make_reference took 742 s, not under 10 min (anta: 1059 s on 4 cores; 16 workers bought 1.4x, the
+  longest orbit bounds it). My estimate assumed the workers scale.
+- pytest 41 passed, 1 failed: test_figstyle_copy. python/nrpic/figstyle.py and paper/scripts/figstyle.py
+  differ in the repository itself (the first has the SOURCE_DATE_EPOCH / no-CreationDate change of
+  savefig, the paper copy does not), at origin/main and at release b141e3e0 alike, so the test fails
+  on anta too. Not Delta's; noted for anta in the outbox.
+- test_kerr (against the reference regenerated here) and test_initial_data (paper Table I's digits)
+  pass. Regenerated initial_conditions.json against the tracked one: every event time and radius
+  within 1.2e-12 relative, end states of the tolerance study within 2e-10, accuracy figures of the
+  same size. One count differs: theta_turn_t of bl_equatorial_eccentric, 48 on anta, 38 here. That
+  orbit is equatorial (Q = 3.7e-32, theta = pi/2), so its theta turning points are rounding events;
+  no test reads them. D4(a) HOLDS as a port test with these notes. The tracked json is untouched (the
+  npz are ignored by git, copied in place for the tests).
