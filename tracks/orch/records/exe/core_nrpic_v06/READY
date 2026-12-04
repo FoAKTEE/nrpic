@@ -1,0 +1,139 @@
+READY of core_nrpic_v06: release candidate core-v0.6, release core-v0.5 with three more
+source branches of core merged on core/nrpic (newton-2, z4c-faces, id-solver-2).
+Written 2026-11-21 by the lead of core.
+Record of the release: tracks/core/RELEASE-v0.6.md and tracks/core/CHANGELOG.md (section
+core-v0.6) on branch core/nrpic; predictions and outcomes: tracks/core/JOURNAL.md (entry
+of 2026-11-21T12:55Z). The READY of every merged branch is copied into branches/ here:
+it has the full description of the options, the choice of their values and the tests of
+the work package; this file is the list. Everything of release core-v0.5 is here
+unchanged (its options: scratch/core/exe/core_nrpic_v05/READY).
+
+FILES
+  athena_cpu      processor executable, one core (scripts/build_cpu.sh: Kokkos Serial,
+                  g++ 11.4.0, -O2 -g): the reference for byte comparisons
+  athena_gpu      card executable (scripts/build_gpu.sh: CUDA 12.6, one A100, no MPI)
+  athena_cpu_omp  THREADED processor executable (scripts/build_cpu_omp.sh: Kokkos
+                  OpenMP, -O3 -DNDEBUG -g); start it with scripts/cpu_run.sh
+  athena_cpu_mpi  processor executable WITH MPI (Open MPI 5.0.1 of
+                  /home/emost/codes/openmpi); started without mpirun it is a one-rank run
+  COMMIT          source commit (984bde68) and how the builds were made
+  SHA256SUMS      checksums of the four executables (sha256sum -c SHA256SUMS)
+  branches/       READY.newton-2, READY.z4c-faces, READY.id-solver-2 as published
+
+STATUS
+  athena_cpu      TESTED: byte regression against release core-v0.5 on the twelve
+                  set-ups of wave 1 (PASS, 75 of 75 items identical, run
+                  core-20261121-130202-7cf7db8); one example of newton-2 and of
+                  z4c-faces against the executable the branch published and the stock
+                  values of the faces options against release core-v0.5 (38 of 38 files
+                  identical, run core-20261121-130813-710b3cc); the solver's
+                  regressions M1 and R2 of its package repeated (id_far = robin gives
+                  the bytes of core-v0.5 for matter at rest; 79 files of eight
+                  second-pass cases identical with the branch executable's; runs
+                  core-20261121-131148-6efd1b8, core-20261121-131250-f8df905).
+  athena_cpu_mpi  TESTED on one rank only: started without mpirun it gives the bytes
+                  of release core-v0.5 on the twelve set-ups (run
+                  core-20261121-132245-c02f6b7). None of the new options was run on
+                  several ranks (pusher = newton and id_solve stop there with a
+                  message, as in core-v0.5; the faces options are untested there).
+  athena_cpu_omp  BUILT; at one thread on the twelve set-ups every run ends with
+                  status 0, 32 of 75 items identical with release core-v0.5, module
+                  histories within 1.2e-15 and constraint statistics within 1.4e-10
+                  (runs core-20261121-133243-74c17ff, core-20261121-134007-f8513b0).
+                  NOT A BYTE REFERENCE (as for core-v0.5). The new options were not run
+                  with this executable; the solver's package ran its branch's threaded
+                  build at 4 and 6 threads (branches/READY.id-solver-2).
+  athena_gpu      CARD CHECK PASS (prediction K6 held; 2026-11-21, session
+                  core-lead-6): job 4800, run core-20261121-132052-f330004, fifteen
+                  cases on one A100 in 46 s, every status 0; judged in
+                  core-20261121-154700-2de4974 (six new cases: Newtonian histories
+                  within 1.6e-11 of processors, bound 1e-10; faces histories within
+                  1.9e-10, bound 1e-7; solver iterations equal, psi_max to 3e-15) and
+                  core-20261121-154710-220c1b0 (nine cases of core-v0.5: K1 to K6 held,
+                  deposit sums 2.3e-13 at worst, identity 9.9e-16, dumps 3.1e-14). Not
+                  bounded and not equal: ratios of rounding-level residuals in the
+                  constraint statistics (Hr_max of g_smr1 8.8e-4, as trk column 15).
+                  Details: tracks/core/RELEASE-v0.6.md, section "Card check".
+                  Release builds of main (.work/build_cpu_v06, .work/build_gpu_v06):
+                  processor build 75 of 75 items identical with athena_cpu (run
+                  core-20261121-154737-dc1e4c1); card build PASS on both release card
+                  checks, job 4810 (run core-20261121-154654-d3ec487; judged 2026-11-21
+                  20:21Z in core-20261121-202028-a32d12c, core-20261121-202041-0b6d418,
+                  core-20261121-202057-a5b2ed6: vacuum cases byte-identical with job
+                  4800, module histories within 2.2e-15; normalized constraint columns
+                  Hr/Mr differ up to 2e-2, unbounded), section "Release builds". The
+                  card executables of the branches, same source per capability, did run
+                  on a card: newton-2 (plane wave with both solvers, embedded ellipsoid:
+                  branches/READY.newton-2), id-solver-2 (check Kc, five cases with
+                  refined meshes: same iterations as processors, psi to 2.2e-15, W to
+                  2.5e-14; card run core-20261121-125651-edde517), z4c-faces (k1, vacuum
+                  puncture with and without the options: 7.3e-12 from processors; card
+                  run core-20261121-083511-2cff9df).
+
+WHAT CHANGES AGAINST core-v0.5 WITHOUT AN OPTION (only with <particles> id_solve = true)
+  1. On a mesh with no periodic face the faces of psi and W are filled with the
+     multipole far field (id_far = multipole is the default): psi changes by 1e-8 to
+     1.5e-6 and W of moving matter by 2.7e-3 of its maximum against core-v0.5.
+     id_far = robin gives the bytes of core-v0.5 for matter at rest. A torus: no change.
+  2. Moving matter: the Jacobian holds the trace of the deposited stress (rounding).
+  3. Punctures of nrpic_cf enter the solve (id_punctures = true is the default).
+  4. Refined meshes are accepted by the solver and by <gravity> mg_bc = robin.
+  5. The record <basename>.idsolve.txt has two more comment lines; on a refined mesh
+     id_dump writes <basename>.idsolve.blk.bin.
+  Without id_solve a run writes the bytes of core-v0.5.
+
+NEW OPTIONS, one example input each (details: branches/READY.<branch>)
+ Newtonian mode (<particles> pusher = newton), branch newton-2:
+  1. newton_poisson = fft, newton_fft_symbol = spectral | seven_point: Fourier Poisson
+     solver on a uniform mesh periodic in all directions, one pack, cells a product of
+     2, 3, 5, 7.
+       python3 problems/newton/make_ic.py wave --out wave32.nrp --n 32
+       athena_cpu -i problems/newton/periodic_fft.athinput particles/particle_file=wave32.nrp -d RUN
+  2. newton_ngroup, newton_group<g>_species, _tag_min, _tag_max, _x1, _x2, _x3: second
+     moments of particle groups, file <basename>.newton.g<g>.hst (62 columns). The
+     example of 1 writes group 1; a patch in a background:
+     problems/newton/embedded_ellipsoid.athinput (command in branches/READY.newton-2).
+  3. problems/newton/make_ic.py ball --axes, --vgrad, --rotate, --background (no option
+     of the executable).
+ Outer faces of Z4c (<z4c>), branch z4c-faces; the tested set is
+ extrap_order = 4, ghost_falloff = true, sbc_variant = nonwave, sbc_speed = metric:
+       athena_cpu -i problems/tests/z4c_faces.athinput -d RUN time/nlim=8
+  4. ghost_falloff, ghost_power_metric, ghost_power_curv: ghost cells extrapolate
+     (f - f_inf) r^q.
+  5. sbc_variant = nonwave, sbc_power_khat, sbc_power_a, sbc_power_gam, sbc_v_khat:
+     radiative condition with the part that is not a wave. Only with 4 and order 4.
+  6. sbc_speed = unit | lapse | metric.
+  7. sbc_theta = sommerfeld | nonwave | cpbc, sbc_power_theta: leave at sommerfeld.
+  An option absent from the input cannot be set on the command line.
+ Initial-data solver (<particles> id_solve = true), branch id-solver-2:
+  8. id_far = multipole | robin, id_far_lmax, id_far_radius (item 1 above).
+       problems/idsolve/gaussian_boost.athinput (commands in problems/idsolve/README.md)
+  9. id_punctures, id_puncture_radius: psi = psi_s + u for the punctures of nrpic_cf.
+       athena_cpu -i problems/idsolve/puncture.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 \
+          meshblock/nx1=16 meshblock/nx2=16 meshblock/nx3=16 -d RUN
+ 10. id_lin_solver = cg | bicgstab (default bicgstab on a refined mesh): add
+     <mesh_refinement> refinement = static and <refined_regionN> to any solver input.
+
+TESTED TOGETHER (only in the merged source)
+  A Bowen-York puncture solved by id_solve, then 8 steps with the full set of faces
+  options, on processors: the record of the solve is identical with and without the
+  faces options (both residual modes), fields finite, mean |H| of the mesh after 8
+  steps 3.6e-4 with and 4.9e-4 without (run core-20261121-130813-710b3cc).
+
+NOT TESTED / KNOWN DEFECTS (tracks/core/stage/G2/OPEN.md, section core-v0.6)
+  - the faces still reflect (ball interior at t = 16: 8 times below stock, 55 times
+    above distant faces); no constraint-absorbing treatment of Theta; r is the distance
+    from the mesh origin (a face through the origin is not guarded);
+  - solver: the vector part in mode code stalls at level boundaries; punctures with
+    momentum or spin have an error floor set by the distance of the faces; M_psi is not
+    the ADM mass; one rank only;
+  - Newtonian mode: a cold lattice with fewer than one particle per cell and direction
+    is pushed as a whole; one static refinement level tested;
+  - none of the three capabilities on several ranks; the faces options and the Fourier
+    solver not with the threaded build; nothing with adaptive refinement;
+  - the capability tests of the packages and the verification ladder were not rerun on
+    the merged executables;
+  - everything listed for core-v0.5 (scratch/core/exe/core_nrpic_v05/READY).
+Restart files: the nine never-set members of the mesh header are zero, as since
+core-v0.4 (nothing changed here); files of core-v0.3 or of a branch build older than
+core-v0.4 differ in those 36 bytes.

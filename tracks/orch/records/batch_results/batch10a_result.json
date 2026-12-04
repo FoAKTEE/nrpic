@@ -1,0 +1,122 @@
+[
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress, lead session of batch 10a (2026-11-22, 17:45-18:40 PST). The four card chains of batch 5 have ended and are closed with nrpic-run finish. I judged them against g2long/JOURNAL.md entry 1, whose predictions were committed before the runs. Outcomes are in entry 5, and I looked at every figure.\n\nWhat holds:\n- Null test N (track criterion 1) holds at M/8 to 500 M. The largest |D_ES1L - D_V1L| is 2.28e-4; the threshold is 2.51e-4, so the margin is 9 per cent. Runs: V-1L D-20261121-203124-a34cf1f and ES-1L -203131-8ee2a49; analysis judge_long D-20261123-020550-f9a3482.\n- Growth criterion G (track criterion 2) holds for ES-FL (D-20261121-203150-15f2bad). The horizon grows from 0.99 M to 1.61 M. Every 10 M bin of shell proper time up to 650 M is within 0.62 per cent of the exact dust (LTB) mass, and D2 holds at all 960 samples. Analyses: D-20261123-020614-7ba5874 and -020606-fa0046c.\n- ES-F's faces at +-192 M had shifted its horizon mass by up to 3e-3 after 130 M.\n- Q16-256 (the second resolution of the Newtonian infall, D-20261121-205226-3cfbc20) holds QR1, QR2 and QR5. D-pre-3 now rests on two resolutions. Analyses: D-20261123-020626-183c254 and -020756-e9922e7.\n\nFound, cause checked:\n- Horizon excision stops once the horizon's smallest radius passes 4 x initial_radius: a size guard in nrpic.cpp:451-455. In ES-FL the radius crosses 3.2 M between 219.0 and 219.5 M. From 224 M every particle is removed by the lapse rule instead. The steps at that time in the growth comparison are judged, not proven, to come from this switch; the follow-up FK is the run that can refute it.\n- The constraint norms are bounded (D-20261123-021027-e3af9b8), but they skip points with chi < 0.0625, so they measure inside the horizon, not outside it.\n\nFailed predictions: V3 (vacuum floor 1.25e-4, predicted at most 1e-4), E2 sharp bounds, the horizon-radius predictions in V3 and E3, F2 at 400 and 500 M, F3 median (+0.52 per cent) and D1 (+9.4e-3), F4 \"all removals by horizon excision\", H1 (the finder mass changes sign between M/8 and M/16), H2 (the M/16 floor is not lower), QR3 per-bin and QR4 slope.\n\nFollow-ups (predictions in entry 6, all four processor smoke tests held in entry 9): FV4 is eligible now; FK, FE4 and FF4 are held behind a new sequencer in scratch/D-bh-dress/g2long_seq2/, which is running. The batch-5 sequencer ended normally after releasing everything.\n\nOther work: note_v2 now replaces note/ (git mv), and the \"Looked at\" column of the G1 stage report is filled from note_v2's list. I posted a request to core (ah-excision-growth-guard) and acknowledged kb's claim",
+   "gates_complete": [],
+   "failed": [
+    "V3: vacuum floor F_V(500) = 1.25e-4, above the predicted 1e-4 (not refuted); mean horizon radius 2.18 M, below 2.2-2.6 M",
+    "E2: the sharper null-test bounds failed (2.28e-4 on 100-300 M, predicted at most 1e-4); criterion N itself holds",
+    "E3: ES-1L horizon radius 2.36 M at 500 M (predicted 2.6-3.1)",
+    "F2: M_AH(400) = 1.492 and M_AH(500) = 1.609, below the predicted ranges (inside the refutation windows); kappa_late 1.20 (predicted 1.25-1.33)",
+    "F3: overall median of (iii) +0.52 per cent (predicted 0.1-0.4); D1 closure +9.4e-3 (predicted below 8e-3)",
+    "F4: 84496 of 147840 dust removals by the lapse rule, not horizon excision, after 224 M (horizon-excision guard at 4 x initial_radius, nrpic.cpp:451-455)"
+   ],
+   "next": [
+    "Read FV4 (job 4933, D-20261123-022715-ab5d983) first: P1, whether the finder finds the horizon at M/4. If it never does, cancel FE4/FF4 (jobs 4935/4936). Then judge FK, FE4 and FF4 against g2long entry 6 with judge_long.py and esf_criteria.py --tau_m",
+    "When R5 ES-1L16 (job 4920) reaches 300 M: finish it, rerun judge_long, and close H3 (null test at M/16)",
+    "Close the G2 gaps in stage/G2/OPEN.md: constraint norms outside the horizon (<particles> region_*) in the next inputs, ES-FL at 4N built on esflk, a run that can test a named cause of the vacuum drift step at 240-300 M, then a fresh-context G2 verifi"
+   ],
+   "requests_to_orch": [
+    "Card time: four follow-up chains registered toward G2 with caps 2.0 + 3.0 + 2.0 + 2.0 = 9.0 card-hours (expected ~4.5). The budget tool showed 10.57 left before them, with R5 counted at its ceiling. Announced in STATUS.md (decision 0014).",
+    "The three untracked drift_controls tools (a package cut on 2026-11-20) make nrpic-stage verify fail its clean check. I left them as found under the rule for packages in progress. Please rule whether the next D session commits or removes them.",
+    "The G1 stage report's 'Looked at' column is now filled from note_v2's list, and note/ is v2. If the G1 package should be regenerated, re-reading it needs no further track work."
+   ],
+   "runs_pending": [
+    "D-20261121-203151-59c54fb R5 ES-1L16 (M/16 null test, at 225.6 of 300 M): Slurm 4920 pending; output scratch/D-bh-dress/D-20261121-203151-59c54fb/es1l16.*; read by g2long/tools/judge_long.py (H3)",
+    "D-20261123-022715-ab5d983 FV4 V-1L4 (M/4, 300 M): Slurm 4933 pending; output scratch/D-bh-dress/D-20261123-022715-ab5d983/v1l4.*; read by entry 6 P1-P4",
+    "D-20261123-022725-a553496 FK ES-FLK (initial_radius 1.6, 400 M): Slurm 4934 held, first in sequencer queue; output .../esflk.*; read by esf_criteria.py, entry 6 P7-P11",
+    "D-20261123-022726-1b133af FE4 ES-1L4 (M/4, 300 M): Slurm 4935 held, second; output .../es1l4.*; entry 6 P5-P6",
+    "D-20261123-022727-1c17e73 FF4 ES-FL4 (M/4, 500 M): Slurm 4936 held, third; output .../esfl4.*; entry 6 P12-P14"
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "Track E's ultra-slow-roll (USR) case passes every G2 criterion in SCOPE 4c except one. The even-part halving of the momentum constraint M misses at one dump out of 11, so as written the USR case is not reproduced in full. A ruling is asked of orch.\n\nCard runs: all eleven g2prod runs finished, 7.51 card-hours, no outside kills. The sequencer had ended by itself at 13:49 PST. I restarted it at 18:49 PST (pid 3538144) for one follow-up pair. All analyses ran on processors, 0 card-hours used this session. Predictions: g2prod/JOURNAL.md entry 1; outcomes: entry 2.\n\nEstablished (wt/E-stoch-inf/tracks/E-stoch-inf/):\n- Slow-roll check (G1 reservation 2): P256v6 (E-20261121-202935-31520bc) on the release card build v0.6 matches the tested-branch run E-20261115-172618-f948386 digit for digit, records and per-mode error 1.2078e-4 alike. Analysis E-20261123-015014-b4ecd4e.\n- Timing T: 1.374, 2.522 and 4.300 s per step at 256, 320 and 384 cells; all inside the predicted bands.\n- USR per-mode criterion U-A2' (bar 0.02): 1.089e-4 for seed A, 1.087e-4 for seed B. Seed A on the release is identical per mode to the scouting pair. U-A0, U-A1, U-A3 pass on all eight release runs.\n- U-S passes: one-point rms 0.89411 against the lattice value 0.89366.\n- U-R passes: factor 2.10 (bar 2.0-4.5), shell power 320 against 256 cells agrees to 1.2e-4, even/odd part to 1e-4.\n- U-A4'(c) passes on the nine proper runs: H' at most 3.0e-12, M at most 0.025. The control U-A4'(d) passes: its odd part of H is 1.19e5 times the proper one (bar 1e3).\n- Finding: about 4e-5 of the odd-part error (-4.1e-5 at s=1) is one common factor across all modes. It scales as s^2 (ratio 4.16) and appears after cN 5.5, so it is third order in the noise amplitude, not discretisation. Which term causes it is not named.\n- Analysis runs: E-20261123-014858-8e72d4c, -021730-a421438, -020751-0baf597; judge E-20261123-024359-5dc3213; check E-20261123-024806-3c0e139. All figures (g2prod/fig_g2_*.png) looked at.\n\nFailed:\n- U-A4'(a): even halving of M is 3.925 at cN 6.52 (bar 3.95-4.05), so C3 and C7 fail. H passes at all 9 judged dumps.\n- U-A2' at s=1/2 is 14 percent above s=1 (predicted unchanged within 5 percent).\n- The U320 factor 2.10 missed its predicted band 2.4-4.5.\n- Peak card memory at 384 cells was 61.1 thousand MiB, just under the predicted 62-70.\n- My own analysis errors, both fixed and rerun: E-20261123-015650-493cff5 crashed; E-20261123-014905-2bf3570 used seed A's mode amplitudes for seed B, so its per-mode numbers are invalid.\n\nGates: G0 and G1 signed. The G2 package is not complete for review: no G2 veri",
+   "gates_complete": [],
+   "failed": [
+    "U-A4'(a): even halving of M is 3.925 at cN 6.52, outside 3.95-4.05 (C3 and C7 fail as written); entry-1 prediction for U256hp/hm refuted",
+    "U-A2' at s=1/2 is 1.242e-4, 14 percent above s=1 (predicted unchanged within 5 percent)",
+    "U320 odd-part factor 2.10, below the predicted band 2.4-4.5 (U-R bar 2.0-4.5 still met)",
+    "Timing T: peak card memory at 384 cells 61077 MiB, below the predicted 62-70 thousand MiB (step times held)",
+    "Analysis run E-20261123-015650-493cff5 failed: crash when reading a single dump (fixed, rerun as E-20261123-020751-0baf597)",
+    "Analysis run E-20261123-014905-2bf3570: seed B read with seed A's mode amplitudes, per-mode numbers invalid (superseded by E-20261123-021730-a421438)"
+   ],
+   "next": [
+    "G2 verifier (C18): a fresh-context agent given the g2prod run directories, SCOPE 4c and entry 1 only, recomputing every SCOPE 4c number with its own reader (processors)",
+    "When U256qp/qm have run: analyse_g2.py --group g2q, then judge predictions Q-a to Q-c of g2prod/JOURNAL.md entry 3 (does the M halving miss come from a higher order in s?)",
+    "Working-note G2 sections and figures C10-C13 (verification-ladder schematic, convergence, constraint norms, slice mosaic), coordinated with the repro/note package of decision 0028"
+   ],
+   "requests_to_orch": [
+    "Ruling: may the E G2 package go to independent review with U-A4'(a) failed at one dump of M on record (no rewording proposed), or must the cause be settled first by the s=+-1/4 pair? (outbox 20261123T025319Z)",
+    "C2 gauge leg: is a gauge variant required at G2 for the USR reproduction (geodesic slicing only, as in the reproduced paper), or may C2 stand on mesh convergence with particle number NA and a periodic box?",
+    "Information: the decision-0028 repro sessions share E's worktree, card allotment and two-job card limit; the G2 follow-up pair waits behind repro/scope's jobs"
+   ],
+   "runs_pending": [
+    "U256qp (s=+1/4, seed A, 256 cells): queued in the g2prod sequencer (pid 3538144), not yet submitted; output under /data/haiyangw/nrpic/scratch/E-stoch-inf/<run_id>/, state in scratch/E-stoch-inf/g2prod_seq/state.tsv",
+    "U256qm (s=-1/4): same sequencer, behind U256qp",
+    "Not G2 runs: repro/scope Slurm 4929 (E-20261123-020704-2b99463) and 4931 (E-20261123-021204-2f573ec), read and closed by the repro/scope package"
+   ]
+  }
+ },
+ {
+  "label": "core:row4",
+  "r": {
+   "status": "done",
+   "established": [
+    "Status (answer to 'what is the status now'): core's gate G2 is still NOT met. The checklist has 13 PASS and 5 FAIL: C1/C7 (ladder rows 3 and 4 partial), C2 (no single set-up converged in particle number, cell size and gauge together), C6 (reproducibility package) and C12 (package documents). The verify of this session fails only on the six level-2 chains queued in this session, and on two commits ",
+    "All six row-4 chains of batch 5 on the M/8 mesh ended at 300 M and are closed with nrpic-run finish (jobs 4839-4844, one segment each). [VERIFIED, run core-20261123-020318-e952741]",
+    "Fates by the rule written before the runs (JOURNAL 2026-11-21T20:26Z), figure looked at. y_c=0.605: the member collapses (t_c 180.5 M, first horizon 188 M); its control does not collapse and moves outward (mean central lapse 0.730 against 0.628 at equilibrium). y_c=0.680: the member and the unkicked control both collapse (219.5 M and 251.5 M). y_c=0.755: both stay, D=+0.0016. [VERIFIED, run core-2",
+    "The stability threshold on cells of M/8 with 10^4 particles is BRACKETED between y_c=0.680 and 0.755 (the bracket is valid and monotone). The turning point y_c*=0.6796 lies 0.0004 below the bracket. The threshold of the discretised system lies above y_c* [JUDGEMENT]. Caveat: the 0.755 pair swings by about +-0.03, so a 100 M mean can move by about 0.01; D lies 0.008 inside the STAYS border.",
+    "Predictions: P1 held (0.605 collapses). P4 held (2255-2280 s per run, 7.5-7.6 s per M, 0.63 card-hours per run, 3.8 for the six). P2 is partly refuted: the stable controls drift inward by 0.026, against the 0.01 predicted. P3 is refuted: the 0.680 member collapses."
+   ],
+   "open": [
+    "Pending card runs (row 4, level 2 on M/8): core-20261123-020450-7e42037 (job 4923) and -020452-e635a8e (job 4924) are eligible; -020454-8fec6b2, -020456-884f550, -020458-dfc38d7 and -020500-9b192cd (jobs 4925-4928) are held behind them and released by sequencer pid 3075029 (stop file scratch/core/tm",
+    "G2 of core is not met: ladder row 3 partial (oblate collapse unreleased, prolate needs a third resolution); row 4 partial (bracket not narrowed, not converged in cell size or particle number, inward drift of the stable controls and growing central-lapse oscillation unexplained); C2 three-way converg",
+    "W31 (i), the gauge speeds in the step limit, and (ii), the lapse_leak x dt warning, need AthenaK source changes. They wait for a source session after the weekly reset (decision 0026 item 6).",
+    "The cpu_run.sh footer fix reaches the tracks only when orch merges core/nrpic into main.",
+    "Inbox messages not handled (outside the task scope): 1-8, 103, and a new D request 'ah-excision-growth-guard' that arrived at 02:11Z."
+   ],
+   "requests": [
+    "orch: merge core/nrpic into main (it carries the cpu_run.sh footer fix, the M/8 row-4 result in LADDER/note/stage, and the answers to A and kb)",
+    "orch: still open from earlier sessions: carry the interface corrections into coord/INTERFACES (outbox 20261121T233031Z); the nine waiver lines (outbox 20261121T204332Z)",
+    "next core session: when the six level-2 chains end, run nrpic-run finish in the background, then row4_fate.py on all six models of levels 1 and 2 (exact command in HANDOFF.md), and judge P5-P9"
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 10a (2026-11-22, 17:45 to 18:35 PST). Everything is pushed to track/B-emd-gw (last commit d4d09515).\n\nWhy the full-GR population run never reached the cards: the sequencer was running (pid 2548041), but it was stuck without writing anything to its log. Its first card entry, pop_s028_gr, needed an outer change of psi below 1e-7. The sigma1 = 0.028 initial data (B-20261121-202946-ec4a156) stopped at 3.25e-7 after the 18 fixed outer iterations; the change was still falling, by about 0.66 per iteration. Card entries go out in file order, so pop_s014_gr waited behind it even though its own data had converged (7.3e-8, B-20261121-211707-d795743). It was not the allotment and not the card queue.\n\nFix:\n- pop_s014_gr was submitted at 17:48 as B-20261123-014847-f295ab4 (Slurm 4921; chain, v0.6 executable, cfl 0.25, zero shift, no lapse_leak).\n- The 0.028 data are being re-solved with 36 outer iterations (make_ic --outer, B-20261123-014850-7b7d986). pop_s028_gr now queues behind it.\n- The sequencer now writes a 'waiting:' line saying why an entry waits. I stopped it with the STOP file, changed the file, and restarted it (pid 2942856).\n\nflrw_conv is closed: the 128-cell member (J3 = B-20261121-202335-3e6a898, 2.00 card-h) is in, and the analysis was rerun (B-20261123-015452-18d2956). G2 criterion (a) is met at 16-128 cells:\n- growth-rate plateau 2.8e-8, a factor 10.9 below 64 cells;\n- largest |f - f_ref| 5.0e-6, all of it in the first e-fold;\n- amplitude floor 1.8e-6, which I attribute to the start step from runs at 32 cells.\nI queued J4 (B-20261123-015905-7a30278, Slurm 4922) to test that floor at 128 cells; its predictions J4a-c are written first.\n\nShear series 1 summary (B-20261123-015919-dec4392):\n- S1, S2 and S4 converge to within 1e-5 of linear theory.\n- M1 (-3.4e-4) and L1 (-5.0e-3) are inside the paper's bounds.\n- P5, P6 and P11 are met.\n\nFailed predictions:\n- population: outer change below 1e-9 (both amplitudes);\n- flrw_conv J3: 128-cell amplitude error at most a quarter of 64-cell;\n- shear P4: Hamiltonian-constraint order (8.5 and 14.3, predicted 16);\n- shear P7: S3 order (it does not converge monotonically);\n- shear P8: M2 sign (+3.45e-3);\n- shear P12: constraint means rise with N_y at small HL.\n\nNot judged: shear L2 (ray analysis gives NaN) and P10 (the f = 1 lapse run stopped at the guard). No new run failed. The figures were looked at; defects are noted in the journals.\n\nGates:\n- G0 and G1 are signed. The formal G1 verify rerun is still going (pid 2996426); its results files will be uncommitted when it ends.\n- G2 package started (st",
+   "gates_complete": [],
+   "failed": [
+    "population step 1: 'outer change of psi below 1e-9 within 18 iterations' refuted (3.25e-7 at sigma1 0.028, B-20261121-202946-ec4a156; 7.3e-8 at 0.014, B-20261121-211707-d795743); 0.028 data not used, ",
+    "flrw_conv J3: '|e_D| at 128^3 at most a quarter of 64^3' fails (final): 1.83e-6 vs 1.37e-6 (B-20261123-015452-18d2956)",
+    "flrw_conv PB1 for the potential estimator (1.72e-4 > 1e-4 after a = 2 at 128 cells, as at 32/64)",
+    "shear P4: Hamiltonian constraint at t = 0 converges by 8.5 and 14.3 per doubling, predicted >= 16 (B-20261123-015919-dec4392)",
+    "shear P7 for S3: order not defined (non-monotone over N_y = 32-128)",
+    "shear P8: M2 Delta = +3.45e-3, predicted negative"
+   ],
+   "next": [
+    "Read pop_s014_gr (B-20261123-014847-f295ab4) when it ends against predictions G1-G4: halos and TT strain compared with Newtonian fidL8 by sigma1*a scaling and with DESIGN.md's signal estimate; then pop_s028_gr once the re-solve (B-20261123-014850-7b7",
+    "Read J4 (B-20261123-015905-7a30278) against J4a-c to test the cause of the 128-cell amplitude floor; commit the G1 VERIFY_RESULTS when pid 2996426 ends, rerun nrpic-stage verify and report for G2",
+    "Shear on processors: diagnose the L2 NaN arrival, the f = 1 guard stop (gauge leg of the G2 three-way convergence) and S3 at N_y = 256"
+   ],
+   "requests_to_orch": [
+    "None to decide. Information (outbox 20261123T020159Z__to-orch__population-run-on-the-cards): B's sequencer waited without logging anything on an entry whose condition never held, and its file-order rule blocked every later card entry. Other owners' sequencers built from B's design may have the same "
+   ],
+   "runs_pending": [
+    "B-20261123-014847-f295ab4 pop_s014_gr: full-GR population box 128^3, L=8, sigma1=0.014, to a=143 (Slurm 4921 pending, chain; output scratch/B-emd-gw/B-20261123-014847-f295ab4/; read by population/JOURNAL.md G1-G4)",
+    "B-20261123-015905-7a30278 flrw_conv J4: 128-cell step test (Slurm 4922 pending, batch; output scratch/B-emd-gw/B-20261123-015905-7a30278/<case>/; read by analyze_step.py, predictions J4a-c in flrw_conv/JOURNAL.md entry 13)",
+    "B-20261123-014850-7b7d986 pop_s028_ic2: re-solve of sigma1=0.028 data, 36 outer iterations (processors, background, about 75 min; output .../gr_L8_n128/; predictions R1-R3); the sequencer then submits pop_s028_gr",
+    "nrpic-stage verify B-emd-gw G1 (pid 2996426, background; writes stage/G1/VERIFY_RESULTS.{md,json}, uncommitted; log scratch/B-emd-gw/tmp/verify_G1_20261122.log)",
+    "Sequencer pid 2942856 (scratch/B-emd-gw/sequencer/) closes these runs and submits pop_s028_gr when its data converge and a card slot is free"
+   ]
+  }
+ }
+]

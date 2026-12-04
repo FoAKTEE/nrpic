@@ -1,0 +1,91 @@
+[
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress lead, batch 11b (09:23-10:10 PST, resumed after the pause). Branch pushed at 7c7a8192. Card-hours used: 0, because another user's priority jobs held both cards the whole session.\n\nEstablished:\n- Tests FP and FP-ext are closed (D-20261124-130935-fdca920, -140606-286a302) and judged by fp_analyse D-20261124-172508-c847ee4 (g2long/JOURNAL.md entry 14; fp_analyse.png looked at). FP1, FP2, FP3 and FP5 hold. The 1.2e-4 \"noise floor\" of the vacuum null test comes from the horizon finder's stopping rule, not from the slice. With a converged finder the vacuum mass drifts by at most 1.8e-5 at M/8 over 100-500 M and 3.9e-6 at M/16.\n- Test FE re-searched the early dumps with predictions written first (entry 16): run D-20261124-173137-f358715, judged by fe_analyse D-20261124-175356-0f40f1a (entry 17; figure looked at). The bubble's horizon mass dips by 4-6e-5 at 100 M at both meshes. The bubble-minus-vacuum difference stays at or below 7.3e-5 (M/8) and 5.5e-5 (M/16) with no trend in time, so no growth with the expansion.\n- At A16 the finder's angular resolution shifts the mass by a constant -1.8e-4 against A32 on every mesh. It cancels in the null-test differences.\n- FNQ (N/4, D-20261124-172725-2f426b6, job 5174) and FL16 (M/16 growth, D-20261124-172745-72472ed, job 5175) are registered under decision 0032 and held in the sequencer. The sequencer g2long_seq3 is alive (pid 3757609).\n- Following decision 0032, FK, FN4 and FNQ now write a restart every 25 M and FL16 every 12.5 M.\n- Ladder schematic: D-20261124-175505-a1053fa. Request finder-stopping-rule posted to core.\n\nFailed:\n- FP4 refuted: the converged-finder offset changes sign over M/4, M/8, M/16, so there is no mesh order.\n- FP-ext (ii), FE1 and FE2 missed their bounds without being refuted.\n- Entry 14's reading of a \"step that halves at M/16\" is withdrawn: it was the 100 M reference time falling into the dip.\n\nGates: G0 and G1 are signed. G2 is not ready. Three-way convergence and the exterior region norms wait for six card runs; the note text, a G2 verifier and a rerun script are still missing. `nrpic-stage verify G2 --no-checksums` fails only its runs check (six open card runs, plus one G1 gate-review run whose scratch input changed). The full verify with checksums ran over 35 min and was stopped.\n\nPending card runs: FF4 5152 and FE4 5153 are eligible. FK 5144, FN4 5170, FNQ 5174 and FL16 5175 are held and the sequencer releases them in that order. 3.86 card-hours remain toward G2.\n\nNext: read the six card runs against their predictions; re-search FE4's dumps with the converged finder to test the d",
+   "gates_complete": [],
+   "failed": [
+    "FP4 refuted: converged-finder horizon-mass offset -8.9e-3, +1.18e-3, -1.8e-5 over M/4, M/8, M/16 (sign change, no mesh order; D-20261124-172508-c847ee4)",
+    "FP-ext (ii) missed its 5e-5 bound: tight null difference 7.3e-5 at 400 M (not refuted, <1e-4)",
+    "FE1 missed its bound: S(50) = 3.47e-5 at M/8 (bound 2e-5, not refuted; D-20261124-175356-0f40f1a)",
+    "FE2 missed its bound: S(150) = 5.45e-5 at M/16 (window 2.0-5.1e-5, not refuted)",
+    "Entry-14 reading (not a prediction) of a step halving at M/16 withdrawn: a dip of the bubble's horizon mass at the 100 M reference",
+    "nrpic-stage verify G2 with checksums stopped after 35 min; --no-checksums verify FAIL on runs check only (six open card runs, G1 gate-review run D-20261121-165420-5d1c245 with changed scratch input)"
+   ],
+   "next": [
+    "Read the six card runs when the priority jobs end (FE4 P5-P6 and tight re-search of its dumps for the dip at M/4; FF4 P12-P14; FK P7-P11; FN4 N1-N4/XN; FNQ Q1-Q3/XQ; FL16 L1-L5) with the tools named in HANDOFF.md",
+    "Note v3 with the long runs, FP/FE finder results, XC, ladder and mosaic; a G2 rerun script (C6)",
+    "Fresh-context G2 verifier (VERIFIER.md), then nrpic-stage verify G2 run detached with checksums"
+   ],
+   "requests_to_orch": [
+    "g1-review-run-input-changed: say who fixes run D-20261121-165420-5d1c245 (G1 gate reviewer's check; its scratch input changed, it fails D's G2 verify runs check)",
+    "Info only: D's allotment request is closed by decision 0032; FNQ and FL16 registered (outbox 20261124T173313Z b11b-allotment-used)"
+   ],
+   "runs_pending": [
+    "D-20261123-022727-1c17e73 FF4 ES-FL4 (job 5152, eligible, from 456.1 M; read by esf_criteria/esf_analyse --base esfl4)",
+    "D-20261123-022726-1b133af FE4 ES-1L4 (job 5153, eligible, from t=0; read by judge_conv.py and probe_long/fe_analyse on its dumps)",
+    "D-20261123-022725-a553496 FK ES-FLK (job 5144, held, first in sequencer; esf_criteria/esf_analyse --base esflk)",
+    "D-20261124-134157-b17938b FN4 ES-FLK4N (job 5170, held, second; esf tools with 4N data, xc_plane, region.hst)",
+    "D-20261124-172725-2f426b6 FNQ ES-FLKQ (job 5174, held, third; esf tools with N/4 data, xc_plane)"
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 11b, resumed session (2026-11-24 09:23-09:40 PST). The earlier session stopped at the pause flag around 07:20. All commits are pushed (track/B-emd-gw at 087cc94a).\n\nEstablished:\n- Stage verify: G1 passes (formal rerun after the chains ended). G2 fails on one check only: four runs were still open. Results are in tracks/B-emd-gw/stage/G{1,2}/VERIFY_RESULTS.md.\n- Shear series 6 (B-20261124-140856-911ded9) is closed. Summary runs B-20261124-172623-03699f5 and -172643-d1e88c7 produced shear/figs/fig_ppc.png, which now has a mesh panel; I looked at it.\n  - At 4 particles per cell along y, L2 is -0.822, -0.831, -0.839 at N_y = 64, 128, 256. The differences are 9.4e-3 and 7.9e-3, an order of about 0.25, and each refinement moves away from CosmoGRaPH's -0.8183.\n  - The prediction holds as written, but only just. L2 is reported as not converged in this code; SPEC item 5 is met only formally.\n- The sequencer (pid 168802) is alive and has not stalled. Both its card slots were taken by jobs held in the priority partition.\n- Newtonian reference moved from the held card job 5167 (cancelled before it ran) to two processor runs, B-20261124-172958-fc4a2cf and -73b0662. The gauge leg took the freed card slot: B-20261124-173547-11afdaf, Slurm 5176.\n- The 256^3 leg in the queue now writes a restart file every 1.0 in t (decision 0032 item 2).\n- G2 package updated: CHECKLIST items C1, C2 and C9, OPEN.md and the report. REVIEW-wave3 has a \"Batch 11b\" section; STATUS, HANDOFF, JOURNAL and RISKS (R19) are rewritten.\n\nFailed:\n- The time part of prediction N1p: the processor runs take 33 s per step, about 13 h, against 0.5-3 h predicted.\n- The time part of I3 (256^3 initial data in 3-8 h) will likely fail; not judged yet.\n- Card job 5167 is on record as failed (exit 1), but it never started.\n- One figure defect, fixed: the reference line in fig_ppc shared a colour with a data series.\n\nGates: G0 and G1 are signed. G2 is not met. It still lacks:\n- a mesh-converged L2, or an explained cause for its mesh dependence;\n- a gauge leg at three meshes (C2, C11);\n- the population box's gauge, particle and mesh legs;\n- an explanation of the 0.028 halo-core stop;\n- the products C6, C17 and C18.\n\nCard-hours: none used this session; 3.42 used toward G2 so far. 2.5 are reserved by pending jobs 5169 and 5176.\n\nRequest sent to core (outbox 20261124T173601Z): test the Fourier Newtonian solver with the threaded build. Inbox empty.",
+   "gates_complete": [],
+   "failed": [
+    "population N1p time part: Newtonian reference on one processor core runs at 33 s per step (about 13 h against the predicted 0.5-3 h; judged from the measured rate, final when runs B-20261124-172958-fc",
+    "population I3 time part (256^3 initial data in 3-8 h) likely to fail at about 16 min per outer iteration; not yet judged",
+    "card job 5167 (B-20261124-131438-5d7e049) cancelled by the lead before it ran; manifest records failed (exit 1)",
+    "shear series 6: prediction held only as written; L2 does not converge in the mesh at 4 per cell (order about 0.25, moving away from CosmoGRaPH), so SPEC item 5 is only formally met",
+    "stage verify G2 FAIL on the runs check (four open runs; every other check PASS)"
+   ],
+   "next": [
+    "Read the Newtonian reference when it ends (about 22:30 PST): sequencer analysis pop_newton128_an, then compare_newton.py against B-20261124-131918-e71996f (N2-N4), giving the halo-by-halo GR-minus-Newton statement",
+    "When the cards return: X0-X3 (Slurm 5169) for the cause of the 0.028 core stop (R21), and the gauge leg (Slurm 5176, GD1-GD3); then the particle and mesh legs once their initial data converge (Q1-Q2, M1-M4, R22)",
+    "Shear: design and predict an amplitude between M2 and L2 with no stream crossing before t_A, at N_y = 64, 128, 256 with 4 per cell (cause of L2's mesh dependence, R19); then G2 products C11, C17, C18, C6 and a fresh stage verify G2 once the open runs"
+   ],
+   "requests_to_orch": [
+    "The request in outbox 20261124T134243Z (stage verify with incremental checksums) still stands: each stage verify of B takes about an hour.",
+    "Information: B moved its Newtonian reference from the held cards to processors and cancelled card job 5167 before it ran. Its manifest says 'failed (exit 1)' but it never started; please do not count it as a failed science run."
+   ],
+   "runs_pending": [
+    "B-20261124-172958-fc4a2cf: Newtonian reference newton_s014 on one processor core, output scratch/B-emd-gw/B-20261124-172958-fc4a2cf/newton_s014; the sequencer closes it and starts pop_newton128_an",
+    "B-20261124-172958-73b0662: Newtonian reference newton_s028 on one processor core, output scratch/B-emd-gw/B-20261124-172958-73b0662/newton_s028",
+    "B-20261124-135029-3fe13f6: initial data 128^3 x 8 per cell on processors (outer 16 at 09:30), scratch/B-emd-gw/<id>/gr_L8_n128; feeds card chain pop_s014_gr_p8",
+    "B-20261124-135030-b54972f: initial data 256^3 on processors (outer 13 at 09:30), scratch/B-emd-gw/<id>/gr_L8_n256; feeds card chain pop_s014_gr256",
+    "B-20261124-133533-cb0bb7d (Slurm 5169, pending in the priority partition): X0-X3 restarts of the 0.028 run, scratch/B-emd-gw/<id>/x0_ctrl..x3_f1"
+   ]
+  }
+ },
+ {
+  "label": "kb:ingest4",
+  "r": {
+   "status": "done",
+   "established": [
+    "I picked the package up where the earlier session stopped at the pause flag. Its finished work was already committed and I did not redo it. That covers: the 18 additions found and fetched, and entered in kb/manifests/arxiv_additions.tsv; the parser for the six old-style reference lists (kb/kbtool/bib_parse.py, papers_ingest.py, tests in kb/tests/test_bib_oldstyle.py); the ingest (run kb-20261124-1",
+    "P8 held (run kb-20261124-141551-a75bc11, closed in this session). Golden questions: hybrid 28/32 right paper and 23/32 right locator; rerank 28/32 and 25/32; text 27/32 and 21/32, the same as after ingest3. Parse rate is 737/762 = 96.7 % (strict also 96.7 %) against the 95 % bar: met. Equation counts agree exactly in 40 of 41 sampled papers. Outcome in tracks/kb/ingest4/JOURNAL.md entry 6.",
+    "That first QA said 'counts do NOT agree' for one reason: the 18 additions had no row in the downloads table. nrpic-fetch-arxiv writes no database rows, and nobody ran `kb verify-downloads` after the fetch. The final QA of ingest3 had the same defect, with 35 ids then.",
+    "P11 held (run kb-20261124-172443-40d2ae1). `kb verify-downloads` recorded the 18 rows; it exited 1 only for the known PDF-only paper gr-qc/9412071. The second QA then reports downloads ok 761, problem 1, and 'counts agree'. A diff of the two QA reports shows that only the C1 lines, the time stamp and the run time changed. Copy of the report: tracks/kb/ingest4/QA_REPORT.md.",
+    "P12 held (run kb-20261124-173025-caebc3d). I made the QA figures (retrieval ranks, equation count, claims by owner), looked at each one, and copied them to tracks/kb/ingest4/figures/fig_qa_{retrieval,eqcount,claims}.png."
+   ],
+   "open": [
+    "No snapshot was taken (that is the lead's job). db/current is still kb-20261121-aa0a2ae, so readers do not yet see the 18 papers, the six lists or the download rows.",
+    "Claims 409, 447, 449, 450, 452, which the new papers serve, are not processed; that needs a claims package.",
+    "The six old-style papers stay at status 'review', because their plain-TeX title, abstract and headings are not read. The two author-year papers (astro-ph/9510056, gr-qc/9906015) give no citation rows.",
+    "`kb claim check --id 778` checked nothing (empty list). The earlier session checked that claim's rows by hand.",
+    "The three ids on disk outside every manifest (0707.4654, 1006.1632, gr-qc/0608095) were not examined."
+   ],
+   "requests": [
+    "kb lead: take the snapshot so that db/current holds the 18 additions, the six reference lists and the download rows.",
+    "kb lead: after every fetch with nrpic-fetch-arxiv, run `kb verify-downloads`. Otherwise QA check C1 reports the new ids as missing downloads, as happened here and after ingest3. Alternatively, have the fetch or the ingest record the rows.",
+    "kb lead: start a claims package for 409, 447, 449, 450, 452 (abstract locators are in the outbox messages to D and F), and record as claims the locators that A and C say they cite.",
+    "kb lead: make `kb claim check` reach brief-seed claims whose rows were written by relocate. Claim 778 showed an empty 'checked:' list."
+   ]
+  }
+ }
+]

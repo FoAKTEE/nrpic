@@ -1,0 +1,29 @@
+[
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "Batch 24, A-emd-pbh lead (19:17-19:50 PST, short session). It had one aim: put the two card runs of decision 0043 item 1 into the shared queue. Both are queued at priority 2 and both are still waiting. No card time was used. Everything is pushed (track/A-emd-pbh at 2552b8092).\n\nPredictions were written and committed (f1060e7ad) before any run:\n- szekeres/JOURNAL.md entry 12:\n  - P17 for N256: finite fields to tau 40.\n  - New P24: shell rms |K - K_ex|/H in [0.004, 0.04] at tau 30 and above 0.03 at tau 40, so P18's tau-40 clause is expected to fail.\n- periodic_threshold/JOURNAL.md, 2026-11-25 19:25 PST (A2H, first crossing of the half-amplitude member):\n  - Linear relation with Newtonian dynamics: 10.2 t_H.\n  - First-order Zel'dovich: 12.3 t_H.\n  - The candidate (nonlinear zeta-delta relation, lag proportional to zeta): 12.9-14.9 t_H.\n  - A lag that does not depend on amplitude: 16.3-21.2 t_H.\n  - Rule: the candidate holds if the crossing falls in [12.5, 15.2] t_H; it is refuted above 15.6 or below 11.8.\n  - The literal factor e^(-2 zeta) is already contradicted by S1L itself (it predicts 8.8 t_H against S1L's 7.21 or less).\n\nQueued:\n- q0067 a-szk-n256-cont: chain A-20261125-231808-0784bc9 continued in place from rst/szk.00005.rst (tau 21.2) to tau 40, at most two more segments. About 0.8 card-hours expected, 2 at most. New dumps szk.field.00003 and 00004 will appear in scratch/A-emd-pbh/A-20261125-231808-0784bc9/.\n- q0068 a-s1l-half: S1L-h, the triaxial run at half amplitude. Same deck peak_leak.athinput (finder diagnostics already on) with tlim 220, snapshots every 5 and restarts every 30. Release build v0.7, two segments, cap 2.0 card-hours. The run id is assigned at dispatch.\n\nProcessor runs (registered, closed):\n- Data build A-20261126-032537-f1060e7 (mu 0.15): as predicted, except one clause. The change of the solve is c = 0.014, below the predicted 0.03-0.14.\n- Smoke test A-20261126-032800-48a3825: starts, stays finite, writes the finder status file. One clause failed: the first step is 2.83e-3 against the predicted 3.36e-3 within 5 per cent. My reading, not tested: the light speed alpha/psi^2 at the shallower peak is 1.21 times higher.\n\nChanges:\n- threshold_ball/scripts/continue_chain.sh now writes the manifest's `continuations` record that nrpic-run needs to close a continued run (decision 0039 item 5).\n- The ended Szekeres reader A-20261126-024724-425ed7f is closed. Its figures are committed but not yet looked at.\n- Two inbox messages acknowledged (B's note on particle masses, orch's note on finder diagnostics in continued runs).\n- HANDOFF.md, ST",
+   "gates_complete": [],
+   "failed": [
+    "D-h clause: change of the solve c = 0.014, below the predicted [0.03, 0.14] (A-20261126-032537-f1060e7)",
+    "SM-h clause: first step 2.83e-3 against the predicted 3.36e-3 within 5 per cent (A-20261126-032800-48a3825)"
+   ],
+   "next": [
+    "When q0067 and q0068 have ended: close each run with nrpic-run finish, read it (analyse_code_runs.py on dumps 3-4; a2_invariant.py, a2_crossing.py and a2_probe_check.py on S1L-h), look at the figures, judge P17/P24 and A2H",
+    "Read the Szekeres readers (N64/N128 figures committed, unread; close A-20261126-023245-1dd80ad when it ends): szekeres entry 13 for P18-P21; read the C3 particle-number leg A-20261126-024922-97a2f14 (prediction H)",
+    "Assemble the G2 package as decision 0043 says (C1 (ii) as measured, note G2 sections, schematics, VERIFY, slice mosaic), then nrpic-stage collect/verify/report and ask for the verifier"
+   ],
+   "requests_to_orch": [
+    "None new. Keep the dispatcher running overnight so that q0067 and q0068 (priority 2, decision 0043 items 1(c) and 1(d)) reach the cards"
+   ],
+   "runs_pending": [
+    "q0067 a-szk-n256-cont (waiting): run A-20261125-231808-0784bc9 continued in place; output in scratch/A-emd-pbh/A-20261125-231808-0784bc9/ (szk.field.00003.bin, 00004.bin)",
+    "q0068 a-s1l-half (waiting): S1L-h chain, run id assigned at dispatch, output in scratch/A-emd-pbh/<run id>/ (peak.part.*.bin every 5, peak.nrpic.hst, peak.horizon_status_0.txt)",
+    "q0015 a-s1l-cont (waiting, older): S1L continuation 198.7 -> 220",
+    "processor A-20261126-023245-1dd80ad (Szekeres reader N128/N256, 1 core)",
+    "processor A-20261126-024922-97a2f14 (C3 particle-number leg, 2 threads)"
+   ]
+  }
+ }
+]

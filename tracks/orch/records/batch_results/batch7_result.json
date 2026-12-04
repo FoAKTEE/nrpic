@@ -1,0 +1,26 @@
+[
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "Batch 7, A-emd-pbh lead (short session, decision 0027 items 2 and 6). Three things only, all done and pushed (track/A-emd-pbh at d2200d74).\n(1) Posted periodic_diag's request to core: tracks/A-emd-pbh/outbox/20261121T231546Z__to-core__periodic-gamma-driver-step.md (commit 548bd5fd). It asks for a step limit that counts the gauge speeds, a limit for lapse_leak x dt, and a fix to the footer of cpu_run.sh. It closes our earlier request periodic-relaxed-lapse-blowup.\n(2) tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak.athinput now runs cfl_number 0.5 (was 1.0), with a CORRECTION header giving the cause and run ids (A-20261121-131600-02b5d41, A-20261121-212800-d7f31a4). It is the only periodic deck of this owner with a Gamma-driver and a step above 0.6. The other decks run 0.25. The diag_uniform decks stay at 1.0 on purpose: they are core's reproducer.\n- Prediction written before queueing: periodic_threshold/JOURNAL.md entry 2026-11-21 23:15Z (commit aa254891).\n  - Q1: norm(H) never jumps more than 10x between history records in t 1.5-6, H_max stays below 0.1 to t = 5, the level-4 step stays at or below 0.5 dx, and there is no grid-scale pattern.\n  - Q2: no guard stop before t = 20.\n  - Q3: about 0.17 s per step.\n  - Refuted by a jump or guard stop like job 1's at a later time, or by grid-scale growth on level 4 or at a level boundary. A late failure where gt^xx exceeds 1.9 would refute the margin, not the remedy.\n  - The remedy has so far been tested on the uniform mesh only; this job is its test on the refined mesh.\n- Corrected job 2 queued as lines 14 (P0L, to t = 140) and 15 (S1L, to t = 220) of threshold_ball/queue.txt, behind the scan. Both are chains on release core-v0.6, under package periodic_threshold, with the data checksummed (same sha256 as job 1).\n  - Both members run on the refined mesh past their expected horizon (P0L coordinate 80-130, S1L 97-213), so the extra horizon run fits inside these two lines.\n  - Card-hours asked: 2.0 + 3.0 (model 1.8). Dry runs through nrpic-run passed.\n- The sequencer (pid 2666191) registers each line through nrpic-run when a slot frees.\n(3) HANDOFF.md has the exact commands that read job 2: run ids from done.txt, chain status, finish, card_onset.py (Q1) through a directory of links, compare_ltb.py (P1-P4), analyse_scouting.py (S1-S3). STATUS.md (card-hours announced) and JOURNAL.md are updated.\nMistake on record (no damage): I first inserted a comment line inside queue.txt. That shifts the line numbers done.txt keys on. I removed it within a minute, before any submission; the note now sits at the end and HAND",
+   "gates_complete": [],
+   "failed": [],
+   "next": [
+    "When lines 14-15 have run: judge Q1-Q3 first (the Gamma-driver remedy on the refined mesh) with the HANDOFF commands, then P1-P4 against the LTB reference and S1-S3, and post the Q1 outcome to core",
+    "As the threshold_ball chains finish: nrpic-run finish, write threshold_ball/scripts/analyse.py around conv_ball's compare.py, judge T1-T6 with figures",
+    "Before the G2 review: a second agent on conv_ball's G2 reading and threshold_ball's outcomes; schematic against core-v0.6"
+   ],
+   "requests_to_orch": [
+    "None new. For the record: periodic job 2 (queue lines 14-15) adds 4.9 card-hours asked (model 1.8) to the queue of this owner; total asked 37.6 of 50.56 left in the G2 allotment"
+   ],
+   "runs_pending": [
+    "A-20261121-204149-c48bd33 (Slurm 4838, threshold_ball B-d0.42 chain, PENDING; read by T1, T3)",
+    "A-20261121-204250-0bf45c7 (Slurm 4845, threshold_ball B-d0.40 chain, PENDING; read by T2, T3)",
+    "threshold_ball/queue.txt lines 5-13 (scan, C-R1.25, C-d0.42), waiting in sequencer pid 2666191",
+    "threshold_ball/queue.txt line 14: periodic_threshold job 2 P0L (cfl 0.5, chain 2.0 card-h, to t = 140), not yet registered; read by Q1-Q3, P1-P4",
+    "threshold_ball/queue.txt line 15: periodic_threshold job 2 S1L (cfl 0.5, chain 3.0 card-h, to t = 220), not yet registered; read by Q1-Q3, S1-S3"
+   ]
+  }
+ }
+]

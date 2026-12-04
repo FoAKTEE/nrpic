@@ -1,0 +1,87 @@
+{
+ "result": {
+  "E-stoch-inf:gate-G2T": {
+   "gate": "G2T (E-stoch-inf, the tensor stochastic sources addendum to G2, decision 0057 item 5(c))",
+   "recommendation": "PASS WITH RESERVATIONS, for the first-order tensor capability only. T9 must go into the gate record as NOT passed: T9(c) failed as written and as first amended, and T9(a) and T9(d) were not run. The failures as written of T1(a), T3(i)-(v), T4 (divergence), T5(b) and T8(b) stay on record. Review: tracks/E-stoch-inf/stage/G2T/GATE_REVIEW.md (commit 63c71f8a1, pushed to track/E-stoch-inf).",
+   "reasons": [
+    "nrpic-stage refuses the name G2T ('gate G2T: G0..G4'), so there is no harness verify result. I reviewed from the files. Instead, nrpic-run verify passed on all 25 cited runs: manifests complete, every output checksum matches.",
+    "Amendments are marked and the earlier wording stands. TESTS.md was committed at 05:09 PST, before core's source commit at 05:28. git diff 056261198..HEAD removes no line of it. A1-A7 are headed 'AFTER its processor runs, so they are not predictions' and A8-A10 are headed 'written AFTER the results'. CHECK.md and CRITERIA.md keep 'failed as written'. The failing A4 dump (t = 5.25) and A7's M part are kept as failures.",
+    "The first-order claims are supported by two independent readers on the release executables. The slice and kick are within 3e-15 of rms, and the diagonal of gt is within 2 ulp. Det and trace sit at 1e-15; my own check E-20261201-230809-689017e gives 1.3e-15 and 4.1e-16 on processors and 8.9e-16 and 4.8e-16 on the card. The odd momentum part sits at an amplitude-independent floor (s = 1 over s = 1e-3 at most 1.763). Odd H equals the predicted stencil residual R_lin (factor 1.0000). Per-mode tensor error is 5.9e-5 on 32^3 and 7.1e-6 on card 128^3. The card median r/(16 eps1) is 0.9849, and core's K3 has the mesh ratio within 6.2e-4 of each shell's realised ratio. Restart reproduces 78 of 78 files and 133 of 133 record lines.",
+    "Nothing at second order is supported, as decision 0064 item 2(a) says. My registered check reproduces the verifier. Halving the amplitude gives q = 0.254-0.271 at the 9 dumps from t = 0.54 to 4.52. The even part exceeds the odd part by 3.73 or more. The tensor-only member correlates with the even part at 0.9996 or more. The residual changes by only 0.997-1.008 between 64^3 and 32^3. The record ratios reproduce at 2.0556 (32^3) and 3.5778 (64^3).",
+    "New finding: the scalar-only twin's momentum residual is mesh-independent up to t = 1.0 (64^3/32^3 ratios 1.0000, 1.0001, 0.9952). It is truncation-dominated only from t of about 1.5 on. So the early 32^3 peak ratio of 2.06 compares two mesh-independent second-order residuals, and only the later maximum grows with resolution. Decision 0064's wording is right about that growth but not about the twin's early record."
+   ],
+   "reservations": [
+    "T9 is not passed. (c) failed for M as written and under A7: 9.26 on the card, 2.06 on 32^3, 3.58 on 64^3. The cause is measured but not derived. A10 was written from the verifier's own runs and has its first independent test in q0150 (E-t128-mech, waiting). (a) was not read by Track E; core's K4 alone gives e = 2.5e-4. (d) needs 256^3.",
+    "T8(b) should be recorded as failed as written: 7 of 854 shells lie beyond 3 sigma, against 2.3 expected for a Gaussian. None lies beyond 5 sigma, and all 7 are upward. The package records only the failed prediction. That the skew of a ratio of sampled powers explains the 7 is an untested judgement.",
+    "The second clause of T6 (lockstep mode functions converging at order 4) has no verdict anywhere. Separately, the code converges to a limit 2e-6 away from the lattice reference, and that offset is not explained.",
+    "Several amendments were written after the results with thin margins. A2's factor 2 was set after a measured 1.76. A4's 10-floor threshold still leaves one dump failing. A8 chose the lattice reading of T10, where the continuum reading gives 1.8e-4 against a 1e-4 bound. A9 removed the t = 0 scale. A10's bands were set on the runs they describe. A6's s^2 pair has not been run (queued in q0150).",
+    "The claim list needs refinements. The tensor-power claim should name the quadratic deck. Quote the lockstep ratio as expected r and the mesh ratio as the realisation's r. Add these explicit exclusions: twin ratios of constraint records; the H record with tensors as a measure of violation; T9(a) and T9(d); scalar statistics unchanged at second order; any 256^3 or nmax2 = 4096 tensor deck.",
+    "Before any non-linear tensor result: (1) derive the second-order residual of the kick and the slice so that it predicts the measured M field cell by cell (on U32TO of E-20261201-211309-cf82fa8), not only its s^2 scaling. (2) Show its effect on the second-order TT field, either with a kick consistent at second order or with a run in which the observable could change. (3) Separate scalar-induced TT power from the first-order stencil leakage, using two meshes, the axis and diagonal shells, and s^4 against s^2 scaling. (4) Make a gauge statement, since geodesic-slicing TT is not the induced GW spectrum. (5) Judge q0150, read T9(a), and run T9(d) at 256^3 if the anisotropic sector is to be claimed. (6) [JUDGEMENT] Apply the same derivation to the scalar kick, because the twin's early residual is also mesh-independent.",
+    "Independence is partial. The verifier read the checker's verdicts before predicting. T0, T5, T6, T7, T8(b) and T9(b) each have one Track E reader. My own predictions were informed by the verifier's figures; only my reader is independent.",
+    "The note's tensor section (repro/note main.tex lines 31, 50, 436-460) is outdated. It says the cause is 'open' and speaks of a 'development version' that 'waits for its own check on a graphics card'. Ledger line 350 quotes E[M] as 0.2481-0.2509 and leaves out the A4 failure at t = 5.25. Update it before G3 or G4 cite it.",
+    "Not exercised by any run: the card build's restart, lattice mode equation and kick-off options; several ranks or refined meshes; level-2 tensor coefficients (none exist); slice_window = false or noise_level2_background = friedmann with tensors.",
+    "The package has no STAGE_REPORT, EVIDENCE or OPEN file, and the harness does not know the gate name, so the orchestrator decides the tag name. An OPEN list would keep the T9, T8(b), T6 and 0064 item 2(d) items from getting lost. My figure fig_review_g2t.png has an overlapping axis label (cosmetic). The pending queue entry is q0150 (E-t128-mech, waiting)."
+   ]
+  },
+  "E-stoch-inf:stage/G3/verifier": {
+   "status": "done",
+   "established": [
+    "I built my own dump reader for NRSFDMP1/2 (vlib.py) and tested it on an analytic wave field written by the core-v0.7 processor build. It passes in both layouts with 8 MeshBlocks: phi is off by at most 5.6e-17 and Pi by at most 2.9e-15, while a one-block shift would show 0.02 (run E-20261201-230955-627cf32).",
+    "Inventory and pairing are correct, taken from each member's own command line. There are 128 seeds (20262000 to 20262127), each with both signs at level 0, and 16 level-2 pairs. Within a level, members differ only in rng_seed and noise_mode_scale. 23 members were run twice and both copies of the final dump have the same sha256 (run E-20261201-232801-d2ee631).",
+    "I repeated the table map with my own independent map (RK4 in N on a Chebyshev grid, spot-checked against DOP853) on all 288 boxes rather than on one member. It differs from DOP853 by at most 2.3e-11 e-folds. It matches the track's saved float32 zeta to within float32 rounding in every box: max 1.23e-7, rms at most 1.26e-8 (run E-20261201-232801-d2ee631).",
+    "(V) is reproduced and fails as written: +0.00302 +- 0.00056, 5.4 combined standard errors (the lead has 5.0, using the Gaussian 5e-4 error for the reference variance). The NR error is right: the measured pair scatter of 0.378 per cent matches the Gaussian prediction of 0.389 per cent from the lattice spectrum. The ratio of NR to its lattice sum is 1.00151 against the box's own sum at N_f and 1.00157 against the reference's sum at N_e (run E-20261201-234450-f747891).",
+    "(T) is reproduced: all 8 items lie within 3 combined standard errors. Pulls are S -0.15, K -0.69, F+(3) -1.86, F-(3) +1.12, A(3) -2.12. Against the track's importance-sampled values, F+(4) is -0.08, F-(4) +0.78 and A(4) -1.73. One-patch F+(3)/Q comes out 1.106 against the ledger's 1.104 (runs E-20261201-234450-f747891, E-20261201-234650-5dc8b71).",
+    "R39 is reproduced: D(0.1) = +0.00316 +- 0.00019 with paired streams, D(0.05) = +0.00037 +- 0.00007, path correlation 0.993. An unpaired cross-check on independent streams gives +0.0039 +- 0.0008. R39 could in principle have refuted coarse-graining as the cause, but the unpaired D of about +0.004 was already known when the rule was written. The second clause of rule (b), that NR lies inside the range the reference spans, holds only for the composite reference (pooled 8e6 at sigma 0.01 plus the paired D). On the paired run's own three values, NR lies 1.3 unpaired standard errors above the top (run E-20261201-234450-f747891; g3/JOURNAL.md entries 20 and 21).",
+    "A4, A5 and level 2 are reproduced. A4: the d phi excess is +0.00302 and the d varpi excess +0.00287 (each +- 0.00056), with skewness pulls +0.18 and +0.21. A5: a_zeta = 6.6467e-3 (pair-to-pair sd 8.0e-8), a_R = 3.009e-4, mirroring gain 40.4. Level 2: variance +2.56e-4, skewness +1.81e-4 +- 1.7e-6, F(3) changes by at most 1.12 per cent per pair (runs E-20261201-234450-f747891, E-20261201-234650-5dc8b71).",
+    "New finding: with the same random numbers (seed 0), the box variance relative to its own lattice sum falls by 5.51e-4 from 128^3 to 160^3, the same at s=1 and s=1/2. The excess over the lattice sum is first order in the amplitude: only 8.6e-5 of it scales with s^2. So the 0.30 per cent (V) excess rests on one mesh, and one mesh step moves it by about one combined standard error (run E-20261201-233212-8685893, fig_resolution_amp.png).",
+    "Table XVII (ledger 'Tail statistics', run E-20261201-190515-3c07e93) checked row by row. Rows 161-179 are reproduced; rows 162, 165, 167 and 176 come out with a different last digit of an error or pull, and row 166's one-patch value is 1.106 against 1.104. Rows 180-182 (A8, G3-C, G3-R) were not checked (VERIFIER.md section 5).",
+    "On what the package may claim: the failed criterion (V) is stated as failed. Every statement rests on one seed set, one 128^3 mesh, one box and band, the sigma=1 window, one card build and geodesic slicing. The package may not claim agreement or disagreement in the variance, nor that the excess is caused by the reference's coarse-graining. Three steps must come before any variance statement: a mesh limit, the reference's sigma-to-zero limit, and an explanation of each side's deviation from the common lattice sum (VERIFIER.md sections 6 and 8).",
+    "Side finding (journal entry 3), harmless for G3: the expanded form of the inflection potential's dV/V cancels to 1e-7 of its terms at the inflection point's double root, so the derivative loses about seven digits there. The factored form V'/V = -6 sqrt2 v (phi + sqrt2 v)^2 (phi - sqrt2 v)/(phi P Q) avoids the loss."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/VERIFIER.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/vlib.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/test_reader.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/recompute.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/stats.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/ledger_rows.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/resolution_amp.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/verifier/figstyle.py",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-234450-f747891/stats.json",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-234450-f747891/fig_v_variance.png",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-233212-8685893/resolution_amp.json",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-233212-8685893/fig_resolution_amp.png",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-232801-d2ee631/inventory.json"
+   ],
+   "commits": [
+    "627cf32e6 G3 verifier: journal entry 1 (predictions), own dump reader and map library, reader test script",
+    "9226135ad G3 verifier: reader test V-P1 holds; recompute.py",
+    "e5a5ee8e1 G3 verifier: member logs without -i skipped by the inventory",
+    "f6fff2d4b G3 verifier: factored V'/V, DOP853 spot check fast; journal entry 3",
+    "d2ee63193 G3 verifier: smoke pass on two seeds",
+    "868589390 G3 verifier: predictions V-P11, V-P12; stats.py, resolution_amp.py",
+    "f747891a2 G3 verifier: outcomes V-P11, V-P12 (mesh dependence 0.055 per cent)",
+    "5dc8b71ba G3 verifier: full pass and statistics reproduce (V), (T), A4, A5, level 2, R39; ledger_rows.py",
+    "b9243c54b G3 verifier: VERIFIER.md",
+    "fd1c2fd27 G3 verifier: README run table fix"
+   ],
+   "failed_or_open": [
+    "Not done: V4 of VERIFIER_LIST, my own one-patch Langevin integrator with at least 1e6 paths. I recomputed every statistic from the track's sample arrays but did not regenerate them.",
+    "Not recomputed: the importance-sampled nu=4 reference. Its F values were read from the track's tilt JSON (E-20261125-160658-855db8c).",
+    "Not checked: G3-C and G3-R (V9; ledger rows 181-182), the A8 record (row 180), and the note's statement that the box correlation between field and momentum is 3e-6 from one.",
+    "On record: the first smoke run E-20261201-231202-9226135 failed (restart logs have no -i), and I stopped the second, E-20261201-231210-e5a5ee8, because DOP853 crawled on the expanded potential derivative.",
+    "Open for the gate review: the convergence order of the mesh dependence is unknown (one seed, two meshes). The continuum value of the (V) excess is therefore not known, and the 128^3 discretisation part is estimated at 0.08 to 0.15 per cent (JUDGEMENT).",
+    "Journal entries 3 and 4 carry times written ahead of the clock; corrected in entry 5. Commit 627cf32e6 lacks the attribution line; later commits carry it.",
+    "Not pushed, as instructed for helpers."
+   ],
+   "requests": [
+    "To the lead of E: state the mesh dependence (box variance falls 0.055 per cent from 128^3 to 160^3 at fixed random numbers, run E-20261201-233212-8685893) beside (V) and R39 in EVIDENCE.md, OPEN.md and the note.",
+    "To the lead of E: qualify the note's sentence 'The lattice variance lies within this coarse-graining dependence of the reference'. Rule (b)'s second clause is met only through the composite reference (pooled 8e6 at sigma 0.01 plus the paired D); on R39's own values NR is 1.3 unpaired standard errors above the top.",
+    "To the lead of E: ledger row 163 should name its lattice sum (the reference's at N_e or the box's at N_f; they differ by 6.3e-5). In the note's level-2 sentence, 'at most one per cent' should read 1.1 per cent (1.12 per cent measured).",
+    "To orch, through the lead: decide whether a paired 160^3 (and 192^3) set of a few seeds is queued to bound the mesh part of (V) before any variance statement is signed. This package used no card time and requests none itself."
+   ]
+  }
+ }
+}

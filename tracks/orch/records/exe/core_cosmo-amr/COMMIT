@@ -1,0 +1,12 @@
+1548d49ce70fd9c725b319a57bd9c87e30061cd1
+branch core/cosmo-amr (work package cosmo-amr of core); the tree athenak/ of commit
+1548d49 is the source both executables were built from: athena_cpu with
+scripts/build_cpu.sh .work/build_cpu_b (g++ 11.4.0, Kokkos Serial, -O2 -g, asserts on;
+linked 2026-11-21 03:08:28 UTC, after the last source edit of 03:07:19), athena_gpu with
+scripts/build_gpu.sh .work/build_gpu_b (nvcc 12.6, host g++ 11.4.0, A100; linked
+03:08:27 UTC), both in wt/core-cosmo-amr. athenak/ and scripts/ are unchanged from
+1548d49 to the branch tip at the time of publication (git diff 1548d49 HEAD -- athenak
+scripts is empty). Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+sha256 athena_cpu 0ea4080bd3dc6869523f5203bc5d4a13be5458e14350dfd419d4b1aba123ae25
+sha256 athena_gpu bd2c06c3841e4e5553ab5197e82642b55e60a7d6d7636cb3247cef760f22740e
+The executables of the first publication (2026-11-19, source 3c44b74) are in 3c44b74/.

@@ -1,0 +1,115 @@
+READY: executables of release core-v0.12 (core, batch 58, 2026-12-02)
+======================================================================
+athena_cpu (serial), athena_cpu_mpi (several ranks, Open MPI), athena_cpu_omp (threaded),
+athena_gpu (one A100):
+release core-v0.11 plus the branch core/multi-field (several scalar fields with their
+stochastic sources; lean dump), merged into core/nrpic at b1947f42; source tree of athenak/ at
+1bf92df8 (tree 6b877f9c). Source commit, build lines and checksums: COMMIT, SHA256SUMS.
+Release record tracks/core/RELEASE-v0.12.md (REGRESSION PASS, 75 of 75 items identical with
+core-v0.11, run core-20261201-211748-585fb5d; CARD CHECK PASS, run
+core-20261202-042915-2bbc068 (q0145, job 6045), clause K3c failed as written and restated by
+decision 0068 item 3, judged against two processor rounding realisations by core-20261202-071225-1ac5d04).
+Changelog: tracks/core/CHANGELOG.md, section core-v0.12. Interface texts (what, why, every
+test with its run id), for coord/INTERFACES/:
+  tracks/core/interfaces/multi_field.md   several scalar fields (nfields), lean dump (dump_vars)
+  tracks/core/interfaces/rng.md           section 6.2: dof 3, 4, 5 of stream 3 now in use
+Journals with predictions and outcomes, also the failed ones:
+tracks/core/JOURNAL-multi-field.md (branch, entries 1 to 15), tracks/core/JOURNAL.md (batches
+52 and 55). Every option of core-v0.11 and earlier works as before and writes the same bytes;
+examples for them: scratch/core/exe/core_nrpic_v11/READY (tensor sources) and earlier READY
+files. athena_cpu_omp (threaded, Kokkos OpenMP) is compiled from the same tree and run in no
+test of this release (not a byte reference).
+
+READ FIRST: nothing changes without an option. Every new key must be in the deck on a fresh
+start (the command line refuses an unknown name there; Track E's run E-20261201-193018-b602f35). Several fields run on a uniform periodic mesh
+and one rank; local coefficients (noise_level = 2, noise_mode_eq = mesh) and
+noise_background_eq = evolved stop with a message for several fields; at most four fields;
+no curved field-space metric; mesh outputs (<output> variable = sf) hold field 1 only.
+
+1. New options (<scalar_field> unless a block is named; nothing is read, and every output
+   has the bytes of core-v0.11, when nfields and dump_vars are absent)
+------------------------------------------------------------------------------------------
+  nfields = 2..4                 number of fields; field I >= 2 has the keys of field 1 with the
+                                 suffix _<I>: potential_2, mass_2, lambda_2, v0_2, mu_2, vev_2,
+                                 v_offset_2, table_file_2
+  v_int = none|bilinear|biquadratic, v_int_g12 (g13, g23, ...)   interaction sum g_IJ phi_I phi_J
+                                 or sum (g_IJ/2) phi_I^2 phi_J^2
+  noise_mode_file = FILE         with nfields > 1: rows  n2 I alpha Re_u Im_u Re_du Im_du  for
+                                 every shell and every I, alpha (python/nrpic/sf_multi.py)
+  noise_mode_scale_<alpha>       factor on quantum mode alpha (0: its perturbations off)
+  <problem> phi0_<I>, pi0_<I>    homogeneous values of field I (id = flrw, stochastic, wave)
+  <problem> amp_<I>, omega_<I>   id = wave: plane wave of field I
+  dump_vars = name, name, ...    lean dump: exactly these variables (one or several fields)
+Existing keys act on all fields: noise_level 0|1, noise_sigma, noise_sharpness, noise_kick_pi/k/a,
+noise_projector, slice_window, slice_k2, couple, diss; noise_tensor and its keys run beside.
+Stops with a message: nfields outside 1..4, refined mesh, non-periodic face, noise = power,
+noise_level = 2 or noise_mode_eq = mesh, noise_background_eq = evolved, id = plane,
+slice_delta_pi = printed, a missing row of the mode file, several MPI ranks.
+New outputs with nfields > 1: dumps NRSFDMP2 with phi2, Pi2, ... and noise0..noise<n+5> (I_1..I_n,
+J, T^J_xx xy xz yy yz); six more columns per further field in .sf.hst; .modes with rows per shell,
+field and quantum mode; <rst>.sf with 2n field components (refused with another nfields).
+Random numbers: quantum mode 1 on dof 0 of stream 3, quantum mode alpha >= 2 on dof 1 + alpha
+(3, 4, 5); dof 1 and 2 stay the tensor polarisations.
+
+2. Examples (in examples/; run from there or give the mode files absolutely)
+------------------------------------------------------------------------------------------
+  athena_cpu -i examples/mf_double_quadratic.athinput \
+     scalar_field/noise_mode_file=examples/mf_double_quadratic_modes.txt        two rolling fields
+  ... scalar_field/noise_tensor=true \
+     scalar_field/noise_tensor_mode_file=examples/mf_double_quadratic_tensor_modes.txt   with tensors
+  athena_cpu -i examples/mf_spectator.athinput scalar_field/noise_mode_file=examples/mf_spectator_modes.txt
+  athena_cpu -i examples/mf_desitter.athinput scalar_field/noise_mode_file=examples/mf_desitter_modes.txt
+  mixed spectators: ... mf_desitter.athinput scalar_field/noise_mode_file=examples/mf_desitter_mix_modes.txt
+     scalar_field/mass=0.3 scalar_field/mass_2=0.6 scalar_field/v_int=bilinear scalar_field/v_int_g12=0.15
+  athena_cpu -i examples/mf_wave.athinput                                         two test fields
+  three and four fields: examples/mf_triple_quadratic.athinput (three rolling fields),
+     examples/mf_desitter3.athinput (three mixed spectators), examples/mf_desitter4.athinput
+     (four free spectators), each with scalar_field/noise_mode_file=examples/<deck name>_modes.txt
+  lean dump: examples/mf_double_quadratic_lean.athinput (dump_vars = phi, Pi, phi2, Pi2, chi, K,
+     gxx..gzz: what the reading of Q_I needs); 64^3 and 128^3: mode file examples/mf_dq_modes_n256.txt
+     with mesh/nx1=128 ... scalar_field/noise_nmax2=256 (lines of tracks/core/analysis/multi_field/card.list;
+     the 128^3 card case runs to t = 4.5 in under a minute on one A100, peak memory in its gpumem.csv)
+Mode files for another case: python/nrpic/sf_multi.py (code_modes, write_mode_file); the cases
+here: tracks/core/analysis/multi_field/make_cases.py. Reading of a run: mf_read.py, mf_card.py;
+card against processor: tracks/core/analysis/b55/mf_card_judge.py.
+
+3. Tested (run ids and numbers: multi_field.md section 7 and RELEASE-v0.12.md)
+------------------------------------------------------------------------------------------
+Processor build, 32^3 unless said: the bytes of core-v0.11 with the options absent (75 of 75
+regression items with the release build, R12; 180 files of the scalar decks, T12); wave of two
+test fields (order 5.9); two spectators in de Sitter space against the exact functions
+(lockstep 1.1e-4, mesh against the lattice response 3e-5); bilinear mixing; spectator beside the
+slow-roll inflaton (reduction to the single field 5.6e-7); two rolling fields coupled through
+gravity (gauge-invariant Q_I of the mesh against the lockstep 5e-5, through a turn to 9.6
+e-folds); constraints (odd parts 6e-9 at t = 0); fourth order in the step; restart byte-exact with
+the tensor sector on; potentials against an independent integration (7e-8); level 1; stops; lean
+dump; three mixed and four free fields in de Sitter space (3e-5 to 4e-5 per field, draws of
+quantum modes 2 to 4 as the Python twin's); three rolling fields (5e-5 to 7e-5). The release
+processor build is the twin of the tested one: M12 (two-field card decks) and B12 (three and
+four fields) byte-identical.
+Card build (q0145): K1c, K1r, K2, K4c and the fields of K3c held; the per-shell Q error of K3c
+(card against processor at t = 1.5217, top shells up to 2.66e-4) failed as written and lies
+inside the processor's own response to a change of its step by one part in 1e12 (decision 0068
+item 3, criteria (i) to (iv) held; RELEASE-v0.12.md section "Clause K3c").
+
+4. Not tested / not done
+------------------------------------------------------------------------------------------
+refined meshes and several ranks (stop; several fields were not run on the MPI build);
+noise_level = 2, noise_mode_eq = mesh, noise_background_eq = evolved for several fields (stop);
+four ROLLING fields (four fields tested with V_IJ only, three with the coupling through gravity);
+a curved field-space metric; more than four fields; Track E's own decks M4 and M8; mesh outputs
+of fields 2..n; the scheme bounds of the card prediction's earlier wording at 64^3 to t = 4.5 and
+128^3 have no processor run (the card's numbers are recorded in RELEASE-v0.12.md).
+KNOWN, NOT A DEFECT OF THIS RELEASE: on a 32^3 deck with nmax2 = 64 the top shells differ from a
+continuum reference by up to 0.8 per cent in power (stencil; 4e-4 against the lattice
+response); odd (first-order) constraint residuals of 5e-5 (H) and 1.3e-4 (M) of the first-order
+terms while the top shells enter, the same size as in the single-field release.
+
+5. Run scripts of this release
+------------------------------------------------------------------------------------------
+scripts/submit_chain.sh carries KEEP_RST (n >= 2: after each segment that ended normally keep
+the newest n restart files of <rundir>/rst and those named in KEEP_RST_LIST, remove the others
+with their .prt/.prt.nwt/.sf/.amr companions; absent: every file kept, as before), given in the
+environment at the start of a chain, e.g.
+  KEEP_RST=3 KEEP_RST_LIST=pop.00012.rst scripts/submit_chain.sh <rundir> <athinput>
+(decision 0067 item 3(a), 0068 item 4; tests scripts/tests/test_keep_rst.py).

@@ -1,0 +1,37 @@
+READY: executables of branch core/tracks-acf on release core-v0.12 (core, source items tracks-acf, batch 62, 2026-12-02)
+========================================================================================================================
+athena_cpu (serial, tested), athena_gpu (one A100; its card check is queued as q0163 and has NOT RUN at publication).
+A scouting executable of a tested branch (decision 0013), NOT a release. Source and build lines: COMMIT; checksums: SHA256SUMS.
+Interface texts with every test and its run id (branch core/tracks-acf):
+  tracks/core/interfaces/deposit.md section 8, diagnostics.md section 12, finder_stop.md section 9
+Journal with the design check, predictions and outcomes, the failed ones included: tracks/core/JOURNAL-tracks-acf.md
+Tests: tracks/core/analysis/tracks_acf/ (spread_model.py, acf_tests.py, acf_card.py, card.list).
+
+READ FIRST: with the two options absent every output has the bytes of release core-v0.12: REGRESSION PASS, 75 of 75
+items (see the journal, RG and RG2). One line of the LOG is new without an option (item 3 below).
+
+1. <particles> deposit_cap_spread = uniform | shape     (absent: uniform, the release's rule)
+   shape: a cloud whose lattice (level cap) is coarser than the leaf cells gives each leaf cell the integral of its SHAPE
+   over it (B-spline one degree below the assignment function, of the cap's cell size) instead of the same density in
+   every leaf cell of a lattice cell. Sums per lattice cell unchanged (4.8e-15), conservation identity 2e-14, a restart
+   with deposit_adaptive exact, MeshBlock division and threads change nothing beyond 6e-15, 0.2 to 0.6 of the cost.
+   USE IT WITH deposit_shape = pcs: on Track A's periodic member at t = 0 the steps of rho_c at root faces fall from
+   2.47 and 4.80 per cent to 0.15 and 0.46, with a ripple of about 1 per cent left. With cic it is WORSE than the
+   release (sheets of +47 per cent at the faces of the particle cubes; the code prints a note); with tsc the staircase
+   becomes kinks of about the same size (2.4 and 2.0 per cent).
+   Stops with deposit_fine_shape = true and on several MPI ranks.
+   Example: examples/deposit_cap_spread.athinput particles/particle_file=examples/blob.nrp
+2. <z4c> adm_mass_nrad, adm_mass_radius_<k>, adm_mass_dt, adm_mass_ntheta (24), adm_mass_nstencil (2 nghost),
+   adm_mass_center_x1..3: file <basename>.adm_mass.txt with, per coordinate sphere, M_adm (the ADM surface integral at
+   FINITE radius: M (1 + M/2r)^3 on a conformally flat slice, not M), M_psi (the conformal-factor integral: M at every
+   radius outside the matter of such a slice) and m_out (rest mass of the particles outside; positions of the start of
+   the step). Puncture: errors below 1e-6 once the sphere is 10 cells from it; Track C's table cluster at t = 0: M_psi
+   = 0.99999999 at r = 25 to 200 against the table's 1. A continued run appends (byte-identical with periodic faces;
+   8e-15 with outflow faces, the Z4c state there).
+   Example: examples/adm_mass_puncture.athinput
+3. No option: one log line "### WARNING fastflow: the angular grid of the horizon finder is not the deck's ..." when
+   ntheta or lmax of <fastflow> is not set in the deck and the grid is below 17 and 16 (decision 0059 item 1).
+
+NOT tested or not done: any card run (q0163: K1 to K5); a coupled run with deposit_cap_spread beyond t = 0; the
+Oppenheimer-Snyder collapse with the mass record (T3 of the source list); several MPI ranks for the mass record;
+eight particles per root cell for the spread; the threaded executable is not published.

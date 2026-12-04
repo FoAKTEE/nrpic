@@ -1,0 +1,28 @@
+[
+ {
+  "label": "F-hills:stage/G1/verifier",
+  "r": {
+   "status": "done",
+   "established": [
+    "Report written: tracks/F-hills/stage/G1/VERIFIER.md (sections 1-8, then section 9 comparing with the lead's verdicts). Reference run F-20261125-175931-32701e4 (run_all.sh). The KHSR check is run F-20261125-180244-25c98a5. Earlier passes F-20261125-175038-4719d4a, -175132-e7c6c68, -175235-e0fdde6 and -175533-141e4f1 give the same numbers and are superseded.",
+    "Every reader was tested on an analytic case before use (P0, vtest.json, fig_v_tests.png). The tracker join and its overlap check, the minimum finder, the horizon failure signature, waveform deduplication and the FFI energy all passed. My Kepler energy bound (1e-11) failed as written: the reader gives 3.2e-11, which does not matter for any use here.",
+    "Passage A + A2 (F-20261121-203144-b2cf16b + F-20261124-210400-902c650), read with my own join of 45 tracker files per tracker: it covers 0-96.2285 M and every step is exactly 2^-9 M. Overlaps agree to 1.13e-12 (A), 4.8e-14 (A to A2) and 6.2e-14 (A2). A2 resumed at 09:49 PST and its new segment joins without a gap (live record 97.33 M). S1 and S2 reproduced.",
+    "Pair's closest approach: 2.10963 M at 76.373 M, the only minimum after 61.8 M, and s > 1 M throughout. A2-1 fails as written on timing only. Centre of mass at the cut is 13.0626 M from M and closing at -0.237 per M (12.80 M at the live 97.33 M). Coordinate energies: pair -0.823 units, members -0.362 and -0.161, so all bound. S4 and S5 reproduced to 4-6 digits.",
+    "Own Newtonian three-body reference from the deck: pair minimum 3.67475 M at 87.598 M; comp0 closest to M 12.0683 M at 95.761 M; comp1 5.77712 M at 122.09 M. comp0 is ejected (v_inf 0.365) and comp1 stays bound; energies equal the lead's to 10 digits. The claimed centre-of-mass pass of 9.81 M is the two-body conic (my value 9.8087). The three-body pass is 9.762 M at 104.34 M."
+   ],
+   "open": [
+    "The passage is not complete: verified to A2's last record (96.2285 M for the claims; live 97.33 M), short of the 170 M needed. A2-2 and A2-3 cannot be judged yet. A2 is running as Slurm 5294, started 09:49 PST. The readers run unchanged on the completed passage (README and VERIFIER.md section 7).",
+    "Not checked: F-pre-1 (0911.1136, 1804.02911); F-pre-2 (2404.16270, Kerr); the eih package; KHSR beyond the four prograde points (retrograde, r_a = 500/200/130, K3c/K3d); the rest of the note v2 ledger (only rows 60, 122, 126 in part, 128, 168, 194, 200-207 were checked); P1's remnant spin and radiat",
+    "Not reproduced: p1_280.json d_at_112 = 11.816 (mine 11.895 at 112.0 M). The 'own residual 4.9e-7' in the junk_gauge README is not reproduced as a raw number (the raw value is 5.51e-7). The two-member convergence order '>= 3.3' is not reproduced: no asymptotic order exists with R12. The claimed Newto",
+    "Owner predictions that failed as written (confirmed): A2-1 on timing; H2 in part (R8 0.92e-3); H4 for P1's first three searches. My own failed predictions: P0(c) Kepler energy bound; P1 centre-of-mass distance; P7 A's waveform count (257 samples to 64 M, not 248); P8 order of convergence.",
+    "Finding F1 (A2's heavy-hole mass declines, then the finder splits into two branches) is open; which branch is the right surface cannot be decided without the finder's diagnostics."
+   ],
+   "requests": [
+    "To the F-hills lead: (a) label the member drifts (S6, H2, binary_conv) as fractions of the mass per M.",
+    "To the F-hills lead: (b) drop 'order >= 3.3' and state instead that m/12 and m/16 agree within 2.1e-3 M to 21 M while m/8 differs by 0.06-0.38 M; ledger row 194's orders of 12-14.5 are not asymptotic.",
+    "To the F-hills lead: (c) quote the Newtonian centre-of-mass pass as 9.76 M at 104.3 M (three-body), or call 9.81 M the conic pericentre.",
+    "To the F-hills lead: (d) check khsr_note/results/p1_280.json d_at_112."
+   ]
+  }
+ }
+]

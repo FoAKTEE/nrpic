@@ -1,0 +1,155 @@
+[
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 40 (2026-11-27 23:26 to about 00:02 PST). G2 is still HELD (decision 0050). C2 is FAIL and is now written out over the whole range the science uses.\n\nWhat is established:\n- q0107, the 128^3 run at eight particles per cell with the Gamma-driver shift (run B-20261128-034731-640f4f4): finished DONE after two preemptions, each continued from its restart file. It is closed (164 files hashed, 88.2 GB).\n  - G8c holds: 0.774 card-h.\n  - The guard part of G8b holds: the run reached a = 141.7 with no guard stop.\n- Batch 39's W5 run (B-20261128-040950-1404d91) is VOID. Its own rows file shows it read the 256^3 dumps by file index. Chain segment ends add extra dumps, so files 14, 18 and 21 are at t = 12, 15 and 18, not 14, 18 and 21.\n  - weyl_gauge.py has a new mode, splitx, that picks every dump by the time in its header (committed). judge_g8.py is written.\n  - The 256^3 particle files have no extra dumps, so the verifier's halo catalogues of that member are at the stated epochs.\n- First rows of W6 (from the log of B-20261128-074116-363f95f, which has not ended): eight particles per cell leave the Weyl invariant's gauge ratio almost unchanged.\n  - At a = 49: I_B ratio 0.9022 at eight per cell against 0.9021 at one; median 0.9973 against 0.9976.\n  - At a = 64: I_B ratio 0.918 against 0.913; median 0.985 against 0.985.\n  - So up to a = 64 the remainder of the gauge difference does not fall with the sampling. W6 itself is judged at a = 100 and 132.\n- C2 as measured (band strain |k| <= 8 k_f, a = 2.3-141), in stage/G2/CHECKLIST.md:\n  - mesh, Gamma driver, 256^3 over 128^3: within 2.8 per cent over the whole range (met);\n  - mesh, zero shift: not met after a = 50 (ratio 1.21 at a = 100, run stops at a = 102);\n  - particle number, zero shift, 8 over 1 per cell: within 2e-3 to a = 132 (met);\n  - gauge: 0.950, 0.803, 0.643 at a = 64, 100, 132, within 1.6 per cent only to a = 49 (not met);\n  - Weyl invariant (condition (a)): not met.\n- Stage G2: collect done; verify FAILs only on `runs`, for the three runs still running; report written.\n- Outbox: tracks/B-emd-gw/outbox/20261128T075335Z__to-orch__g2-second-review-c2-ready-in-part.md.\n- Records updated and pushed (branch head 2ec6533c8): STATUS, JOURNAL, HANDOFF, RISKS (R31 addendum, new R32), REVIEW-wave3 section \"Batch 40\", population/JOURNAL predictions W5b and W6.\n\nFailed: W5 run void (wrong epochs). Not yet judged: G8a, its corollary, the constraint part of G8b, W5b and W6. The disk was saturated by other owners: one 128^3 dump took 200-390 s against 13 s on a quiet disk, and the band analysis is CPU",
+   "gates_complete": [],
+   "failed": [
+    "W5 run B-20261128-040950-1404d91 void: 256^3 dumps read by file index, so its mesh ratios compare a = 49, 72, 100 with a = 64, 100, 132 (not judged)",
+    "G8a, its corollary, the constraint part of G8b, W5b and W6 not judged: analyses B-20261128-074111-e2fcd72 and B-20261128-074116-363f95f were still running on a saturated disk at the end of the session",
+    "nrpic-stage verify G2: FAIL on runs only (three runs still running)"
+   ],
+   "next": [
+    "When B-20261128-074111-e2fcd72 ends: nrpic-run finish, then a registered judge_g8.py --gd8 .../analysis_gr_p8gd.json; judge G8a (8/1 ppc band ratio in the Gamma-driver gauge within 1 per cent at a = 64 and 100 and 2 per cent at 132; refuted outside 0",
+    "When B-20261128-074116-363f95f ends: finish; judge_g8.py --weyl; judge W6 (R8 against R1 at a = 100, 132) and W5b (mesh ratio M against gauge ratio R); amend C2 in CHECKLIST, then stage verify and report",
+    "G3 scope text: which gauge leg, and the late strain either with its measured gauge dependence as an error or restricted to a <= 49; the 256^3/8 ppc member once its initial data (B-20261128-030420-33ccdca) are checked"
+   ],
+   "requests_to_orch": [
+    "Second review of B G2, limited to C2 (decision 0050 item 3): C2 is stated over the whole range in stage/G2/CHECKLIST.md (still FAIL). G8a and W6 are read from runs B-20261128-074111-e2fcd72 and B-20261128-074116-363f95f once they end; HANDOFF.md has the commands and the refutation bounds. W5 of batc"
+   ],
+   "runs_pending": [
+    "B-20261128-074111-e2fcd72 (processor, analyze_gr on q0107, G8a/G8b; output scratch/B-emd-gw/B-20261128-074111-e2fcd72/analysis_gr_p8gd.json)",
+    "B-20261128-074116-363f95f (processor, weyl_gauge.py splitx, W5b/W6; output scratch/B-emd-gw/B-20261128-074116-363f95f/weyl_splitx.json)",
+    "B-20261128-030420-33ccdca (processor, one core, 256^3 initial data at eight per cell, 30-55 h)"
+   ]
+  }
+ },
+ {
+  "label": "core:release-v09",
+  "r": {
+   "status": "done",
+   "established": [
+    "Card check of the core-v0.9 candidate PASSED. Queue entry q0094 ran as Slurm job 5601, and sacct shows COMPLETED (exit 0:0, 24 s, 0.0067 card-hours). Its run core-20261128-052151-e5a2d55 is closed. It was judged against prediction K (JOURNAL-faces-finder.md entry 5) by the registered analysis core-20261128-072820-d5fa2ca (card_check.py). I looked at the figure fig_card_check.png.",
+    "K1 held [VERIFIED, run core-20261128-072820-d5fa2ca]. Along the line across a level face, cic and cic_fs on the card equal the processor run in every cell (difference 0.0), pcs_comp is within 2.0e-15, cic_fs equals cic, and the line sum is 32.0.",
+    "K2 held [VERIFIED, same run]. All three compensated cases on the three-level mesh conserve the E integral against the sum of m W to 9.92e-16 or exactly 0 at each of 12 records. That is one unit in the last digit the history file prints; the processors gave 2.1e-14 to 2.7e-14. The level-face kernel therefore behaves on the card as on the processors.",
+    "K3 and K4 held [VERIFIED, same run]. All six S1L finder members are found on the card with the processors' iteration counts, masses equal to 1e-15 relative, column 16 to 3e-16 and an identical scan start. A run continued with -r and fastflow/diagnostics=true on the command line exits 0, writes the status file and prints the log line.",
+    "RELEASE-v0.9.md is final. Its first line reads 'RELEASE core-v0.9 ad54460ed0675330e82f9813419b89284f06ecfa REGRESSION PASS, CARD CHECK PASS'; the words NOT RELEASED are gone; it has a card-check table and a section for the release clerk with the commands."
+   ],
+   "open": [
+    "Release clerk: merge core/nrpic into main, tag core-v0.9 on ad54460e, build .work/build_{cpu,gpu}_v09 and compare with regress_v04.py, copy the four interface texts to coord/INTERFACES/, add the CLAUDE.md row (proposed in outbox 20261128T074500Z__to-orch).",
+    "Not done in core-v0.9: level faces between MPI ranks are not corrected and the refined deposit is untested on several ranks; the cost of the compensated deposit is not timed on a card or inside a coupled run; Track A's false acceptance at t = 118.12 is not retested (no restart file); a continuation ",
+    "Card build of the core-v0.8 release was not byte-compared (same as for v0.7); it can be done with card_rf.list (0.15 card-hours) if orch wants it.",
+    "Core G2 is still not met: ladder row 3 (oblate), row 4 window dependence and the note section III D with the fourth reading, C2 three-way convergence, C6 reproducibility package, C12 REVIEW/SCOPE.",
+    "Track B second gate review (named in the batch-wide note) was not done here: it belongs to the gate reviewer and lies outside core's write scope."
+   ],
+   "requests": [
+    "orch/clerk: merge core/nrpic, tag core-v0.9 on ad54460e, release builds, copy level_faces.md, restart_parameters.md, finder_box.md (new) and finder_stop.md (changed) to coord/INTERFACES/, add the CLAUDE.md row from outbox 20261128T074500Z__to-orch__c",
+    "A-emd-pbh: run the constraint-floor retest (decision 0047 item 2(a)) and the finder settings on scratch/core/exe/core_nrpic_v09/. Nested-ball members continued from core-v0.8 restart files change at the restart, so run comparison members from t = 0 w"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress, lead of batch 40 (23:26 to 23:48 PST). Branch track/D-bh-dress is pushed (0de86897b).\n\nEstablished:\n- EG8, the excision-guard test (q0085, run D-20261127-233719-db5be88, 11 jobs, the last COMPLETED, chain DONE, closed). Reader D-20261128-074210-aa0a37a, figure eg8_read.png looked at. The question of the batch has a yes: with ah_exc_max_growth = 8 and initial_radius_0 = 0.8, removals by the horizon rule go on past 219.5 M to the end at 260 M. All 76696 dust removals are by reason 3, 13352 of them after 219.5 M, and none by reason 2. The smallest horizon radius stays at or below 3.49 M, under the 6.4 M guard.\n- EG8 against the exact solution: criterion (iii) is between +0.175 and +0.250 per cent in 33 of 34 bins, with no step. E1 and E3 to E8 hold. E3: the polished finder minus FK's unpolished one has a median of +8.6e-5. E4: 515 of 515 searches found. E5: D2 and D3 hold. E6: no early removal before 219 M. E7: 1.47 card-hours. E8: exit 0. Details in excguard/JOURNAL.md entry 4.\n- Timing test (q0095, run D-20261128-055309-41ea07a, job 5610 COMPLETED, closed). Reader D-20261128-074128-24b2565, figure timing_read.png looked at. G-12u fits one card (69.0 of 80 GiB) and costs 73.8 s per M, 3.81 times G-8's 19.4 s per M. G-16u does not fit one card: it stopped at set-up when an 10.74 GiB allocation was refused. The two measured memory peaks put it at about 133 GiB, 1.66 cards. Details in g3/amend/JOURNAL.md entry 7.\n- Cost of the mesh leg to 400 M (seconds per M x 400 M x 1.15, as amendment A1 sets): G-8 2.5, G-12u 9.4, G-16u 25.9 card-hours. The G-16u figure is an estimate at one card's speed. A1's cap of 20 card-hours would stop G-16u near 309 M.\n- With G-16u at 400 M the whole G3 plan comes to about 51 of the 60 card-hours, so card-hours are not the limit; memory is.\n- What is lost if the leg stays on one card: the M/16 member, and with it any convergence order. G-8 and G-12u give only one difference.\n- A dated note under A1 in scope/SCOPE_G3.md lists the options (a) to (d). An inbox note is answered: secondary_infall/rd_checks.py now cites kb claim 931 with the kb lead's caveat.\n\nFailed predictions and runs:\n- E2 failed as written: its first bin is +0.056 per cent, under the band's lower edge of 0.10. My band was built from FK's late bins only; FK's own first bin is +0.050.\n- The T-12u mass band failed: 0.99975 against 0.9990 +- 0.0007.\n- T-16u and P-A1 are refuted because G-16u does not fit one card.\n- The first timing reader run, D-20261128-074025-07d95a4, had a parse defect. It was fixed and run again.\n\nGates: G0, G1 and G2 are signed; G3 is n",
+   "gates_complete": [],
+   "failed": [
+    "EG8 E2 as written: first criterion-(iii) bin (tau_rem 0-10 M, 128 removals) +0.056 per cent, below the band's 0.10 (band built from FK's late bins only; FK's own first bin +0.050); not refuted (no bin",
+    "T-12u mass band of g3/amend entry 3: t = 0 mass 0.99975, outside 0.9990 +- 0.0007 (A1's rule holds)",
+    "T-16u refuted: G-16u does not fit one A100 (Kokkos could not allocate 10.74 GiB with 76.2 GB in use; exit 134; run D-20261128-055309-41ea07a, member t16u)",
+    "P-A1 refuted: t_16 is not defined on one card",
+    "Timing reader run D-20261128-074025-07d95a4: parse defect (G-8 segment start times not found), fixed and rerun as D-20261128-074128-24b2565"
+   ],
+   "next": [
+    "Get the orchestrator's ruling on the G3 mesh leg (options a-d in the SCOPE_G3 note under A1). If option (b) is chosen, write a G-6u deck, count its blocks with athena -m, write a prediction, then queue a 2 M card timing run before any production run.",
+    "Do the processor work that A5 requires before any later member: the Claim D reader on G2's snapshots (fixes D1*); polished re-searches of the V-1L4, V-1L and V-1L16 restart files with core-v0.9's restart parameters, testing first that v0.9 reads the ",
+    "When the G-8 chain (q0100, run D-20261128-062142-c5666c4) ends: check sacct, close it with nrpic-run finish, and read it at 400 M with the A3 criteria. Filter its finder summary by the status file first."
+   ],
+   "requests_to_orch": [
+    "Rule on the G3 mesh leg (outbox 20261128T074522Z__to-orch__g3-mesh-leg-ruling.md). G-16u needs about 133 GiB, 1.66 cards, so it cannot run on one card here. Costs to 400 M: G-8 2.5, G-12u 9.4, G-16u 25.9 card-hours. Options: (a) G-8 and G-12u only, 11.9 card-hours, no convergence order; (b) also a c"
+   ],
+   "runs_pending": [
+    "q0100 D-G3-G8 (production, chain, cap 3.5 card-hours), run D-20261128-062142-c5666c4: at 17.5 M of 400 M after three preemptions, next Slurm job 5639 PENDING. Output in /data/haiyangw/nrpic/scratch/D-bh-dress/D-20261128-062142-c5666c4/ (base g3g8). Read at 400 M with the SCOPE_G3 section 4 criteria as replaced by A3."
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh, lead of batch 40 (23:26-00:30 PST). Everything is committed and pushed (track/A-emd-pbh at 89549ee9a). G2 is still NOT PASSED (decision 0047). Not a gate review.\n\n(1) q0090 (S1L-F, condition (d)): its jobs completed (chain DONE, 9 segments). I closed it with nrpic-run finish (1.063 card-hours) and read it with a new registered reader, f_read.py (run A-20261128-073831-fce5805). I looked at fig_s1l_finder.png.\n- The finder finds S1L's horizon from t = 169.28, with mass rising 5.83 -> 9.12 by t = 205. 51 of the 57 later searches found it; 6 stopped at the iteration cap.\n- At detection the section-3 ratio outside the horizon is 0.514, against a bound of 0.1, so (d) is NOT met.\n- F1 failed: the horizon came before the predicted window of 178-195, and there were stalls. F2 held: the bound fails, as predicted. F3 failed: the history departs from S1L's by about 1e-3 at t = 50, which is S1L's restart point.\n\n(2) Condition (a), on processors, predictions written first (threshold_ball entry 19):\n- FC (run A-20261128-073120-9feebf2, reader A-20261128-080645-b3c9c7c, figure looked at): the part of the ratio that enters at the outer outflow faces does not shrink when every cell is halved. Coarse/fine ratios: 0.70-0.92 stock, 0.64-0.87 with core-v0.6's face set. The set lowers this part about 100-fold. FC0 and FC1 held; FC2 failed, toward no gain from refinement.\n- Consequence: a ratio taken over the whole line up to an outflow face can never \"fall with the mesh\". I asked orch to rule what the bound covers.\n- core-v0.9 is released. Retest RT2a (bracket member d0.42 on meshes A and B, faces at 32 plus the face set, region norms) passed a processor smoke test (A-20261128-075804-b2908e4) and is queued at priority 2 with predictions R1-R3 (threshold_ball entry 20). I predict it still misses the bound: ratio between 0.1 and 0.5 at detection.\n- RX (run A-20261128-074500-daf8285, reader A-20261128-082812-53d2583): a restarted run of the box deck matches the uninterrupted one to within 2.5e-15 on both processor builds (v0.6, v0.8). The 1e-3 jump in S1L's history at its card restart remains unexplained. A first RX attempt failed; I stopped it on cost.\n\n(3) stage/G2/OPEN.md is updated for (a)-(d): (b) met; (c) pending; (d) not met; (a) needs the ruling and RT2a. The second review should not be asked for yet: first RT2a and the ruling on (a), a run for (d) that meets the bound (or a ruling), and the q0089 reading for (c).\n\nOther records: REVIEW-wave3 section 15, CHECKLIST C23, STATUS, HANDOFF, JOURNAL, RISKS 52-54. Four inbox messages acknowledged; outbox messages sent",
+   "gates_complete": [],
+   "failed": [
+    "F1 (periodic_threshold, q0090): first found horizon at t = 169.28, before the predicted window (178, 195]; 6 of 57 later searches stopped at the 4000-iteration cap (stall clause)",
+    "F3 (q0090): alpha_min at t = 100 differs from S1L's by 2.3e-3, not within 1e-6; the departure is a step at t = 50, S1L's restart point",
+    "Condition (d) of decision 0047 not met: S1L-F's section-3 ratio outside the found horizon is 0.514 at detection, against a bound of 0.1 (F2 had predicted this failure)",
+    "FC2 (threshold_ball entry 19): with core-v0.6's face set the outer-face part still does not converge (coarse/fine 0.64-0.87)",
+    "RX first attempt A-20261128-074045-15a6f1e: stopped by me on cost (exit -15), kept as failed",
+    "RX: not bit-identical (the 'last digit' wording failed); held only as the 1e-14 bound (2.5e-15)"
+   ],
+   "next": [
+    "Read q0108/q0109 (RT2a on core-v0.9, predictions R1-R3 in threshold_ball entry 20) and q0089 (A2Q) when they end; close each with nrpic-run finish; update OPEN.md (a) and (c)",
+    "Condition (d): find the cause of the box violation with a resolution pair of region ratios on processors (P0L at four levels vs P0L6 at six, same times), prediction first, before any new card member for (d)",
+    "Condition (a): after orch rules what the bound covers, either move the faces farther out or add a coarser outer level for the face part; read the top-hat matter part separately. Also run RX from S1L's own restart file at t = 50 on processors"
+   ],
+   "requests_to_orch": [
+    "Rule on decision 0047 item 2(a): FC shows that the part of the ratio entering at an outflow face cannot converge with the mesh, with or without the face set. Should the 0.1 bound be read over the whole line to the outer face, over the matter and a shell inside the outer cells (e.g. r < 13), or outsi",
+    "Note that condition (d) was measured and not met (0.514 at detection in S1L-F). The second review of A's G2 should not be scheduled until RT2a, the (a) ruling and a run for (d) are in",
+    "This session did not do the batch's Track B second G2 review; it lies outside A-emd-pbh's ownership"
+   ],
+   "runs_pending": [
+    "q0089 a-s1l-quarter: run A-20261128-011607-3e2d530 (chain at t = 133 of 410; Slurm job 5633 pending); output in /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261128-011607-3e2d530/; read with a2_invariant.py, a2_crossing.py, a2_probe_check.py",
+    "q0108 a-rt2a-A: run A-20261128-081045-1e001cd (job 5648, submitted 00:10); output in /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261128-081045-1e001cd/; read with threshold_ball analyse.py, ratio_split.py and ball.region.hst",
+    "q0109 a-rt2a-B: waiting in the shared queue (core-v0.9 card build, cap 1.2 card-hours); its run id is assigned at dispatch"
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:gate-G2",
+  "r": {
+   "gate": "G2 (B-emd-gw), second review limited to C2, three-way convergence (decision 0050)",
+   "recommendation": "sign (pass with reservations): C2 is PASS WITH RESERVATION under decision 0050 item 2(b), valid for a <= 132.3. After a ~ 50 the band strain counts as a quantity of the Gamma-driver gauge, not as a gauge-independent amplitude.",
+   "reasons": [
+    "The lead's own readings of today left condition (b) unread. Both batch-40 analyses ended with exit -15 at 08:00:35Z, although HANDOFF.md said none was to be killed. B-20261128-074111-e2fcd72 (G8a) wrote no row, and B-20261128-074116-363f95f (Weyl statistics, W6) stopped after a = 64. I therefore measured it myself with readers that are not the lead's. Predictions were committed first (5e8dc1977).",
+    "Condition (b) is met, measured by a run that could have failed. In the Gamma-driver gauge, the band strain |k| <= 8 k_f (corrected) at 8 against 1 particle per cell is 1.00000, 0.99999, 1.00000 and 0.99999 at a = 49, 64, 100 and 132 (B-20261128-085358-7d3a1b4, report B-20261128-090728-b147338). The raw strain stays within 3.6e-5 at a = 25-132. The same test with zero shift moves 2.0e-3, which reproduces part 1's RC1. My gauge ratios equal part 1's (from the lead's analysis files) to 1e-16.",
+    "So in the gauge the strain is read in, the late band strain converges in mesh (256^3/128^3: within 2.8 per cent to a = 132; verifier and part 1) and in particle number (1e-5) over a = 2.3-132.",
+    "Item 5 of decision 0050 (does the remainder fall with the sampling?). For the band strain the gauge ratio does not move at all with sampling: at 8 per cell it is 0.95032, 0.80289 and 0.64387 at a = 64, 100 and 132, against 0.95032, 0.80264 and 0.64258 at 1 per cell. This is a property of the coordinate observable, not a numerical error.",
+    "Item 5, magnetic Weyl invariant (my rerun of the lead's script, B-20261128-084129-a0a5947; judgement and figure B-20261128-085530-88085a3). In the bulk statistics the gauge difference falls with sampling: at a = 132 the median ratio goes from 0.821 to 0.933 and the larger-lapse-half ratio from 0.883 to 0.964, so the two gauges agree within 3.4 per cent in amplitude at 8 per cell. The core-weighted mean does not move (0.841 to 0.846, about 8 per cent in amplitude). The lead's W6 is not refuted.",
+    "Stage verify rerun (2026-11-28T08:55:47Z) fails only on clean (the lead's uncommitted manifest of e2fcd72), sync (core-v0.9 was merged into main during the session) and runs (the 256^3 initial data running by design, e2fcd72, and my run that was still running). Rerun 15/15, compare 30/30 and regenerate 30/30 all pass.",
+    "Failures are on record: my prediction RE5 failed, my first band run was stopped (too slow), and the second failed in its print loop after writing its numbers. The lead's failed predictions W0, W2, W4 and W5 (void) are in population/JOURNAL. Part 2 is appended to tracks/B-emd-gw/stage/G2/GATE_REVIEW.md and pushed (9994edebf)."
+   ],
+   "reservations": [
+    "Band strain after a ~ 50 depends on the gauge by 5, 20 and 36 per cent at a = 64, 100 and 132, and sampling does not change this. Every late number in G3 must be quoted as a Gamma-driver-gauge quantity with this dependence stated beside it as a separate systematic, or through an invariant measure.",
+    "The Weyl invariant still differs between the gauges by about 8 per cent in amplitude in the halo cores at a = 100-132. This is not particle noise, and its mesh scale is untested: W5 was void and W5b never ran. Read W5b (256^3, files 16, 21 and 25 chosen by header time) before any G3 claim about the cores, or any claim that the remaining difference is truncation.",
+    "No leg has been read for 132 < a <= 141.7. Read the legs at the last dumps before quoting numbers there, or end the science at a = 132.",
+    "The momentum-constraint part of G8b (q0107 pop.cstat.hst, Mr_mean at a = 141) is unread. Read it before G3 production adopts 8 particles per cell in the driven gauge. The band strain itself does not need 8 per cell; the constraints and the halo catalogues do.",
+    "Part 1's G3 conditions 2-4 and reservations 3-9 stand. Its condition 1 is met by this review.",
+    "The lead owes record corrections: commit the finish of B-20261128-074111-e2fcd72 (failed, -15); record that both batch-40 analyses were killed; judge G8a and W6 from the reviewer's runs; update C2 in CHECKLIST.md; merge main (core-v0.9)."
+   ]
+  }
+ },
+ {
+  "label": "core:clerk-v0.9",
+  "r": {
+   "status": "done",
+   "established": [
+    "Precondition held: the first line of tracks/core/RELEASE-v0.9.md on core/nrpic reads 'RELEASE core-v0.9 ad54460ed0675330e82f9813419b89284f06ecfa REGRESSION PASS, CARD CHECK PASS'. It does not contain NOT RELEASED and does not report a failed card check. Before the work started, tag core-v0.9 did not exist and the pause flag was absent; the flag was checked again before each step.",
+    "Step 1, merge: git merge --no-ff --no-edit core/nrpic on main (core/nrpic at b78a9ad9) gave merge commit 226e8ab4 with no conflict. git diff ad54460e 226e8ab4 -- athenak python problems scripts docs is empty, so the source tree is the tag's. Pushed.",
+    "Step 2, tag: annotated tag core-v0.9 (tag object 3b72b528) on ad54460e, with the message 'core-v0.9: deposit at faces between refinement levels made consistent (...), parameters added on a restart from the command line, horizon finder start scan and trapped check (<fastflow> start_scan_<n>, start_scan_rmin_<n>, start_scan_rmax_<n>, trapped_tol_<n>)'. git push origin main core-v0.9 succeeded, and l",
+    "Step 3, release builds, both EXIT 0 from the source equal to the tag, 3 jobs each, no card used. Card build: JOBS=3 scripts/build_gpu.sh .work/build_gpu_v09, 237 objects, 1080 s, ended 08:49:04Z, sha256 1c4e9b4bbcb14c138b40f42694db03460371ad5370bd6c21348bb9e57b1efbc4, log .work/build_gpu_v09.log. Processor build: JOBS=3 scripts/build_cpu.sh .work/build_cpu_v09, 233 objects, 334 s, ended 08:36:38Z,",
+    "Step 4, interfaces: three new documents (level_faces.md, restart_parameters.md, finder_box.md) and the changed finder_stop.md (three paragraphs added) were copied verbatim to coord/INTERFACES/ from tracks/core/interfaces/ at the merge, checked with cmp. finder_stop.md was taken from the merge, not from the tag commit, because core added its paragraphs after ad54460e. Every other interface document"
+   ],
+   "open": [
+    "The release builds were not compared byte for byte with core's published executables. The section 'For the release clerk' of RELEASE-v0.9.md asks for regress_v04.py (75 items) of .work/build_cpu_v09 against scratch/core/exe/core_nrpic_v09/athena_cpu. That runs simulations, which this helper may not ",
+    "The release card build .work/build_gpu_v09 has no card check of its own. Core's athena_gpu of the same source passed (job 5601). The repeat would be analysis/faces_finder/card.list with card_check.py, about 0.01 card-hours by q0094, and would go through the shared queue.",
+    "Not done in this release, carried by core's CHANGELOG and stated in the announcement: level faces between MPI ranks are not corrected; the cost of the compensated deposit on a card and inside a coupled run is not measured; the weighted flow is untested on punctures; parameters added inside a chain a"
+   ],
+   "requests": [
+    "core: run regress_v04.py on the release processor build against its own published build: --base /data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v09/athena_cpu --new /data/haiyangw/nrpic/.work/build_cpu_v09/src/athena (75 items). Optionally, check th",
+    "orch: a later release row will not fit in CLAUDE.md without shortening it, since the file is now at its 220-line limit. Each release row is a single line, so shortening older rows does not reduce the line count; a later release needs either a higher "
+   ]
+  }
+ }
+]

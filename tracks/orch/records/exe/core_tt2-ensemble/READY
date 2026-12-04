@@ -1,0 +1,79 @@
+READY: tools of branch core/tt2-ensemble (core, source item tt2-ensemble, batch 67, 2026-12-02)
+================================================================================================
+NO NEW EXECUTABLE AND NO NEW OPTION. This item changes no source of athenak/. athena_cpu and athena_gpu
+in this directory are symbolic links to the release executables of core-v0.12 (COMMIT, SHA256SUMS);
+every run of AthenaK of the item used athena_cpu (serial, processors). No card run was made.
+Module at: a3aea35a05111274db83c3b9dc911ab9b5479f99 (last commit of python/nrpic/sf_tt2_mean.py; branch core/tt2-ensemble, pushed)
+  python/nrpic/sf_tt2_mean.py                          the ensemble-mean reference (built on python/nrpic/sf_tt2.py, unchanged)
+  tracks/core/analysis/tt2_ensemble/                   t_mean_unit.py (56 checks), example.py, ens_runs.py, ens_mean.py, ens_read.py,
+                                                       r4.py, r5_predict.py, r5_ref.py, f6_runs.py, f6_read.py, cost.py, aniso.py,
+                                                       momentum.py, gauge_fig.py, disk.py, fig/ (eleven figures)
+  tracks/core/interfaces/tt_second_order_mean.md       formulae, tests with run ids, what is not done
+  tracks/core/JOURNAL-tt2-ensemble.md                  derivation, predictions before the runs, outcomes, the failed ones included
+  problems/scalar/f6_scalar.athinput, f6_scalar_modes.txt   example deck of the form F6 (scalar sector, kicks off; from Track E's deck)
+
+1. What it is
+-------------
+The mean over realisations of the transverse-traceless (TT) power, per wave vector and per shell, of the
+second-order part of the metric of a stochastic-inflation run, as the expectation of a RUN on that mesh (stencil
+symbols, scheme and step of the code), with the variance of one realisation: no realisation is drawn. Gauges:
+the code's P[g2], the physical metric of the code's gauge, the Poisson gauge, the FLAT gauge; parts: the
+gradient stress of the field alone, for the field of the code's gauge ("matter") and of the flat gauge ("dec",
+the decoupling limit of arXiv:2604.03628); the stencil leak of the second-order conformal factor as a symbol
+factor and for a supplied u2. Decks: <scalar_field> noise = mukhanov_sasaki at noise_level = 0, scalar sector
+alone, both sectors or tensors alone; kicks on, or the three scalar kicks off with the slice holding the modes
+(noise_kick_pi = noise_kick_k = noise_kick_a = false: Track E's form F6). Every other deck is refused.
+
+2. Example (examples/example.py; inputs examples/sr_stochastic.athinput, sr_stochastic_modes.txt)
+-------------------------------------------------------------------------------------------------
+  PYTHONPATH=<repository>/python python3 examples/example.py
+  PYTHONPATH=<repository>/python python3 examples/example.py examples/f6_scalar.athinput examples/f6_scalar_modes.txt 1.0
+(the repository must be at branch core/tt2-ensemble or later: main has no sf_tt2_mean.py before the merge.)
+The first call prints, in 15 s (run core-20261202-185813-9aa4a27): 11793 pairs of 2108 modes, 15 wave vectors;
+t = 0.9817; shell 1: code 2.5430e-26, Poisson 2.5200e-26, flat 2.4853e-26, dec 2.2977e-26, sd/mean 0.517
+(Gaussian part); band between the two lattice forms of the flat map at most 1.5e-08 of the power.
+(The second call was not run as written: the F6 deck was run through r5_ref.py and f6_read.py; with 15 wave
+vectors and 14146 modes it takes about 12 minutes.)
+The functions: sf_tt2_mean.from_deck(deck, overrides, n2max, which), MeanReference.run(times) -> Z[variant],
+shell_power(Z) -> (n2, count, mean Delta_tt, Gaussian sd), shell_variance(Z) (exact; hemisphere set), draws(seed),
+realise(Z, a) (the realisation of a seed from the same pair responses), leak_factor(), leak_response(times, u2).
+
+3. What is tested (every number: tracks/core/interfaces/tt_second_order_mean.md, section 5)
+------------------------------------------------------------------------------------------
+  unit tests (56 checks, run core-20261202-192234-f5157f9): R1, one pair of plane waves on de Sitter space against the
+    closed form (4.6e-8 at step 0.01, ratio 16.9); the realisation of a seed from the pair responses against the
+    per-realisation reference sf_tt2.Reference per wave vector (2e-15: scalar sector, both sectors, aliased pairs,
+    kicks off); R3, Poisson and flat maps against mesh evaluations and the literal second-order rule (6e-15);
+    the Wick mean and the exact variance against 4000 random draws (z <= 1.9; 0.94 to 1.02); two controls fail;
+    seven decks outside the assumptions are refused.
+  against runs (release executable, processors): R2, eight seeds of sign pairs at 32 cells on the slow-roll and
+    the inflection deck: seed mean within 3 standard errors on 14 of 14 shells |n|^2 <= 16 at t = 0.98, 1.96, 2.95
+    (core-20261202-183635-733d3a0, -183700-9cbd5ff); a reference with one Wick pairing dropped passes on 1, 0, 0.
+    The F6 form: the even TT part of a sign pair against the realisation of its seed, 7e-4 at a tenth of the
+    amplitude (core-20261202-185754-5a1cbbb). Both sectors (R, +, x): the same for the pair UT32, 1.6e-5
+    (core-20261202-191936-12df2ff). The net momentum of single runs (core-20261202-190315-8a0d5fc).
+  R4 (metric terms scale as eps1: 3.88 to 4.21 for an eps1 ratio 4.07 to 4.20; core-20261202-184537-fa6c1a3).
+  R5 FAILED as predicted: the shell-1 power of the F6 deck grows by 27.5 for a doubled window (28.8 for the wave
+    vector (1,0,0) alone), not by the 9.7 of the quantum emission integral; with the kernel of a classical
+    realisation the same sum gives 27.7 (29.1) (core-20261202-191356-f02e7a8, -191358-cb9eadb, -190817-6e12701;
+    -184455-1c32620, -184458-363ad4e, -185046-32c4a8a).
+
+4. What a user must know
+------------------------
+  - One realisation scatters about the mean by 20 (48 wave vectors) to 71 per cent (shell 1) of it; the Gaussian
+    estimate gives only 14 to 45: use shell_variance.
+  - The ensemble the code draws is not isotropic and every run has a net field momentum (one complex draw per
+    pair +-k with a complex mode function is a travelling wave): interface text, section 7a. which = "orbit" is
+    therefore an approximation: below 1 per cent in the kick decks from t = 2, up to 5 per cent at t = 0.5, not
+    usable for the F6 form (11 per cent between the axes of shell 1): use which = "hemisphere" there.
+  - A classical lattice of vacuum fluctuations (the F6 form, and the published calculation) is dominated at low
+    q by the difference-frequency term, which grows as about the fifth power of the ultraviolet cut: interface
+    text, section 7. At noise_mode_scale = 1 the F6 deck of this directory is not perturbative beyond a few per
+    cent (fourth order 7 per cent of the second at t = 2).
+
+5. What is NOT tested or not done
+---------------------------------
+  the ensemble mean of the stencil leak of u2 (needs the second-order scalar sector; measured at most 1.4e-5 of X);
+  an ensemble of seeds with the tensor sources (one pair only); any mesh but 32 cells against runs; production meshes (128, 256:
+  cost estimated from measured rates, interface text section 8); table potentials; noise levels 1 and 2 and several
+  fields (refused); the isotropic two-draw ensemble; a check by a second agent.

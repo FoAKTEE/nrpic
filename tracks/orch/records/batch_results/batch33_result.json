@@ -1,0 +1,28 @@
+[
+ {
+  "label": "C-sidm:stage/G2/verifier",
+  "r": {
+   "status": "done",
+   "established": [
+    "Fresh verifier of G2 (C18) written: tracks/C-sidm/stage/G2/verifier/VERIFIER.md. Sections 1-9 were committed (639fcdbc1) before I read the lead's verdicts; section 10 compares with them (347f59a05).",
+    "V1, run C-20261127-090849-dcfc1ae: my own King (b = 1) solver for the ansatz of arXiv:2009.08163 (paper.tex:634-673) gives y_max = 0.3340322, against the lead's 0.334032 and the printed 0.334 (paper.tex:953). y_zero = 0.78452 (printed 0.784). It was first tested on the Schwarzschild interior solution (error 3.5e-12) and on the identity dh/dy = g + h (2.7e-8). The bracket members lie at -3.00 % (0.",
+    "V2, run C-20261127-090942-697c4b3: my own history reader handles restarts and passed a synthetic test. The lapse-marker crossings (linear) reproduce every claimed value to its printed digits: 252.311 (N6b344), 217.972 (A16b344), 252.413 (N6b344e1), 229.791 (A344s1i), 295.785 (N4c), 534.814 (A334s1c). N6c, N6b324, A16b324, N6b324e1 and A324s1i have no crossing up to 600.0 M.",
+    "Same run: the bands of the stable members (20 M block means) are N6b324 [-0.0119, +0.0150], A16b324 [-0.0171, +0.0107] and A324s1i [-0.0248, -0.0024]. The largest difference between shift damping 1 and 2 is 1.40e-5. No horizon file exists in the 20 output directories and no deck has a finder block. The leg decks differ only in refined region 3 or in shift_eta. All N = 1e6 initial data share the sa",
+    "What the marker shows: in every collapsing threshold run, all particles are excised 6.8-7.6 M after the crossing and the lapse stays at 0.01-0.03 until 600 M. It is not a horizon. Both gauge legs keep the 1+log slicing. At N = 1e5, 'holds 600 M' depends on the 600 M cut: the stable member's own control A324s1c crosses at 599.99 M (run C-20261127-091307-f068e91)."
+   ],
+   "open": [
+    "My own prediction V4.b failed as written. My bar was 1.0008 \u00b1 0.0005 for D2f2s1 over 0-100 M and |z| < 3 for every member. D2f2s1 gives 1.00016 over 0-100 M; over (0, t_c], f = 4 gives z = -3.34 and shift_eta 1 gives -3.83.",
+    "Not recomputed: the M/4 constraint floors cited in C3 (8.6e-4, 8.5e-3), the lead's rest-mass budget 2.7e-14, the conductivity series, the block A items A.1-A.3 and BA.2, and the card-hours. The note's figures were checked only through the numbers behind them.",
+    "The lead's full checksum pass (pid 3893805) had not ended by 01:17 PST and had written no log, so I have no result to report. I did not touch it.",
+    "The mechanism behind the controls' collapse (noise-seeded growth versus an N-dependent bias of the sampled model) is not decided by the existing runs. It needs card time, which this package did not have.",
+    "Not pushed (helper instruction). The lead commits and pushes the branch."
+   ],
+   "requests": [
+    "To the C-sidm lead: (a) remove BA.3 from the failure lists in OPEN.md line 6 and in C1's evidence. It held, as your own journal entry of 2026-11-25T16:14Z also says.",
+    "To the C-sidm lead: (b) state the collision count test per member and window (VERIFIER.md section 4): passed by four of six members before t_c; f = 4 and shift_eta 1 fall about 1 % short at about 3.5 sigma.",
+    "To the C-sidm lead: (c) the batch-20 statement that A334s3c ends at 0.25 M is stale; its history reaches 600 M with a crossing at 563.29 M. Its seed controls s2 and s3 support C1.",
+    "To the C-sidm lead: (d) record that the M/4 seed-2 collisional run (C-20261120-221846-797bdbe/cc2_kn10_part_s2) breaks down after its first excision: alpha_min reaches -2.7e8 and 335 rows are non-finite. Its t_c is not affected."
+   ]
+  }
+ }
+]

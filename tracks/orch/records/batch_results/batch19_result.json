@@ -1,0 +1,64 @@
+[
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "E-stoch-inf lead, batch 19 (2026-11-25, 07:04-07:52 PST). Everything is committed and pushed on track/E-stoch-inf (tip 02e65a6be).\n\nEstablished:\n- The scope review's three blocking findings are confirmed from its artefacts (tracks/E-stoch-inf/g3/amend/JOURNAL.md entries 1-4).\n  - B1, the top-bin defect: checked with my own code, which shares nothing with ref_bins.py (bins_lead.py, run E-20261125-151230-a4f4059). The variant/lattice ratio is 0.97786 as binned and 1.00002 with the bin fixed; the top-bin factor is 0.2789 where 0.9338 is right. This matches the review's numbers to every digit it quoted.\n  - B2: confirmed by my own arithmetic (E-20261125-151429-83a040c). Three combined errors at nu = 3 are 3.94% of F(3), which a 0.40% sigma error or a skewness of 0.009 produces.\n  - B3: confirmed from the code formulas. zeta = -R^NR at first order, so reader test (a) cannot fail and test (b) has the wrong sign.\n- ref_spec.py is fixed. The corrected pilot passes the variance gate at 0.9993 +- 0.0032 (E-20261125-151340-743c38c).\n- The full-size direct reference (4e6 paths, E-20261125-152832-c301e92) also passes the gate: 0.99865 +- 0.00058. Its skewness is 0.0199 +- 0.0012. The field at N_f is Gaussian (0.0007 +- 0.0012), so the non-Gaussianity comes from the map (phi, varpi) -> N.\n- SCOPE 4d is amended in section 4d.9 (A1-A13), dated, with the earlier wording kept (commit 905feb7c0). It was pushed before any production entry. The gauge leg is withdrawn as a criterion and the limitation is stated. Predictions for the amended criteria are in g3/JOURNAL.md entry 4.\n- The convergence floor (risk R28) is closed. FL256h (q0038, 0.44 card-hours) halves the floor at 256^3: ratios 1.997 and 2.000, no sign flip (E-20261125-151222-d5a5f2f, floor/JOURNAL.md entry 4). The note now states the floor is second order; I compiled it and read page 6.\n- zeta package: four 32^3 mirrored pairs ran on the core-v0.7 processor build (E-20261125-153148-cfad424). Predictions P1-P4 hold (E-20261125-155027-a9037d9). These runs are the inputs for reader tests Z0 and Z2.\n\nFailed:\n- Prediction LB2 was refuted in part (flat-spectrum control gave 0.99998, not 0.996-0.998).\n- Run E-20261125-152419-40200ec failed in the figure code; fixed and rerun.\n- I read the 2e4 smoke run as showing a skewed field at N_f and recorded it as risk R35. The 4e6 run showed that was noise; R35 is withdrawn.\n\nGates: G0, G1 and G2 are already signed (coord/GATES.md); this session passes none. G3 is not ready: no production run has finished yet (stage/G3/OPEN.md).\n\nCard-hours this session: 0. FL256h's 0.44 was spent ",
+   "gates_complete": [],
+   "failed": [
+    "Prediction LB2 (flat-spectrum control of the bin check) refuted in part: 0.99998 instead of 0.996-0.998; at |n| <= 32 the sparse low shells cancel the top-bin deficit (g3/amend/JOURNAL.md entry 4)",
+    "Run E-20261125-152419-40200ec failed (exit 1): ref_spec.py figure code assumed every variant present; fixed and rerun as E-20261125-152619-d917a14",
+    "My reading of the 2e4 smoke run (one-patch phi at N_f skewed by 0.023, risk R35) refuted by the 4e6 run E-20261125-152832-c301e92 (0.0007 +- 0.0012); R35 withdrawn (g3/amend entry 6)",
+    "SCOPE 4d as written before this session: reader tests (a) and (b) could not fail or had the wrong sign; the earlier lattice reference was low by 2 per cent because of the bin defect (both replaced by "
+   ],
+   "next": [
+    "Write the zeta reader (map Delta N_bg, independent homogeneous integrator) and run Z0-Z2 on the existing 32^3 pairs (E-20261125-153148-cfad424); settle the TO VERIFY of 4d.3 (model and landmarks); then compare the box's d phi at N_f with the referenc",
+    "Importance sampler at nu = 4 (SCOPE 4d.9 A9): two tilted runs reaching 2 per cent per side, validated at nu = 3; plus a 4e6 lattice variant at sigma = 0.1 for the coarse-graining bound",
+    "Read the pilot q0050, G3C q0051 and G3R q0052 when they run (finish each with nrpic-run finish); write the measured cost into A12; then queue the remaining baseline pairs 19-127 and the 16 level-2 pairs (at most six entries a session)"
+   ],
+   "requests_to_orch": [
+    "Note: queue entry q0045 (the pilot) was removed and re-entered with identical arguments at priority 2 as q0050, because the G3 package waits for it (scope review N6). Its content is unchanged, as decision 0040 requires.",
+    "For information and review: SCOPE 4d.9 (A1-A13) amends the G3 scope before any production run, as decision 0040 item 1 asks. The gauge leg is withdrawn and carried as a reservation of G3. Outbox post 'g3-scope-amended-review-confirmed'.",
+    "None blocking. A lapse condition that depends on the field was posted to core as a request for later, not for G3."
+   ],
+   "runs_pending": [
+    "q0050 G3P: pilot, 14 runs at 128^3 on build_gpu_v07, priority 2, waiting. Run id from `nrpic-queue show q0050`; output in scratch/E-stoch-inf/<run_id>/. Read by the g3 reader against g3/JOURNAL.md entries 2 and 4.",
+    "q0051 G3C: seed 0 at s = +-1, +-1/2, +-1/4 at 128^3, 21 dumps with constraint fields, priority 2, waiting. Read by a three-amplitude reader with A6.",
+    "q0052 G3R: four runs at 160^3, priority 2, waiting. Read by a Richardson reader with A7.",
+    "q0053 G3B00 and q0054 G3B01: baseline mirrored pairs (minus members of pairs 0-9, then pairs 10-18), priority 5, held until G3P is done. Read by the g3 reader."
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh, lead of batch 19 (07:04-07:50 PST, 2026-11-25). Branch track/A-emd-pbh pushed (def3abff1). No card time used or queued.\n\nEstablished:\n- C18: each finding in stage/G2/VERIFIER-C18.md now has an answer from a registered analysis (threshold_ball/scripts/c18_answer.py, run A-20261125-151126-7f79a83; threshold_ball/JOURNAL.md entry 12). Every member's black-hole classification and every persistence time stands when re-read from horizon_status_0.txt. The verifier's mass numbers stand. The README medians for B-d0.42, B-d0.40, B-d0.35 and C-d0.42 lie outside the range the tracked particles allow for the exact horizon mass (the range runs from the shell of the outermost trapped tracked particle to the next particle out). Those medians were replaced by that range in conv_ball/README.md, threshold_ball/README.md and checklist items C2, C7 and C8. The two A-mesh medians (-3.8e-2, -4.6e-2) were built on repeated summary rows and are withdrawn. conv_ball's detection-time convergence orders become 1.2-1.5 and 1.75-2.1, because the time depends on how the core edge is interpolated. Checklist C1 now names the threshold's time measure: the proper time of the core edge (the synchronous time of the exact solution). C18 stays OPEN until the numbers still to come are verified.\n- K4 (run A-20261125-120525-8fb946e, analysis A-20261125-150851-5545f8e, fig_k4.png): K4a, K4b and K4c hold. The constraint floor does not depend on the time step (within 0.2%) or on source extrapolation (within 0.8%), and the card and processor runs agree to 1e-3. K4 is not the smoothed-edge test that decision 0039 item 2(c) refers to; that test has not run, so C3 stays FAILED.\n- A2: I decided that S1L (A-20261123-025907-97bab8d, 20 particle snapshots) serves as A2, with the prediction written before any snapshot was read. Results: A-20261125-151629-bb77171 and A-20261125-151715-66f198f (fig_a2_crossing.png).\n\nFailed:\n- Predictions: P12c (README medians not inside the tracked-particle range), P12d (interpolation spread up to 0.27 M), and the A2 timing: the first crossing comes along z as predicted, but at 6.1-6.4 t_H on every clock against the band [3.4, 5.0]. A2 therefore FAILED; cause not named.\n- Analysis runs: two first attempts of the C18 analysis failed (A-20261125-150848-401a271, A-20261125-150943-69ea256); they are kept on record.\n- Stage verify FAILS only because the two queued chains are not finished. I ran it without checksums after stopping the full checksum pass at 35 minutes (exit 143).\n\nGates: G0 and G1 are signed. G2 is not met: 9 PASS, 10 OPEN, 1 FAIL (C3). The package is no",
+   "gates_complete": [],
+   "failed": [
+    "P12c refuted: the README mass medians of conv_ball A, B-d0.42, B-d0.40, B-d0.35, C-d0.42 and both A members lie outside the range the tracked particles allow (A-20261125-151126-7f79a83)",
+    "P12d refuted: the detection-time interpolation spread reaches 0.27 M on B and 0.12 M on C-d0.42, above the predicted 0.04 and 0.1",
+    "A2 prediction refuted: S1L's first shell crossing (along z, as predicted) falls at 6.1-6.4 t_H on every clock against the Zel'dovich band [3.4, 5.0] (A-20261125-151715-66f198f)",
+    "C18 analysis runs A-20261125-150848-401a271 (a member without a status file) and A-20261125-150943-69ea256 (figure) failed; rerun as A-20261125-151126-7f79a83",
+    "Stage verify of G2 FAILS on the two queued chains only (A-20261125-044641-7d5bd16, A-20261123-025907-97bab8d); the full checksum pass was stopped after 35 min, so a --full pass is still owed before an",
+    "C3 stays FAILED as written; T4 and T5 stay failed"
+   ],
+   "next": [
+    "Newtonian-mode control of S1L's particles on processors (pusher = newton, newton_poisson = fft), first crossing read with periodic_threshold/scripts/a2_crossing.py, prediction first: tells a relativistic lag from the initial velocities (RISKS 39)",
+    "Smoothed-edge test for C3 on processors (prep_bh.py --edge-w on meshes A and B, the section-3 ratio at t = 0 and the norms to t = 5, prediction first) once orch confirms that C3 is judged after it",
+    "Read P0L6 (q0013; a first find in the status file at t = 118.1 needs a critical reading) and the Szekeres series (q0040, q0041) when they end; then run nrpic-stage verify --full and write the note's G2 sections"
+   ],
+   "requests_to_orch": [
+    "Confirm how C3 is judged: decision 0039 item 2(c) calls K4 the smoothed-edge test, but K4 varied the time step and source extrapolation on the unsmoothed top hat. The smoothed-edge test has not run; A proposes running it on processors next and judging C3 after it (outbox 20261125T151524Z c3-smoothed",
+    "Note: A2 was decided by the lead under 0039 item 2(a): S1L serves and its prediction failed, so no oblate card member is queued; q0015 is not needed for A2 (outbox 20261125T151524Z c18-answered-k4-a2)",
+    "The stage tool looks for VERIFIER.md, but A's verifier report is stage/G2/VERIFIER-C18.md: please accept that name or say how it should be filed"
+   ],
+   "runs_pending": [
+    "q0013 a-p0l6: chain A-20261125-044641-7d5bd16 at t = 138 of 140, Slurm job 5296 pending; output in /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261125-044641-7d5bd16 (read with compare_ltb.py, job2_q.py, line_trapped.py; predictions D1-D5)",
+    "q0040 a-szk-n64-128 (waiting, p2): Szekeres N = 64, 128; read with szekeres/scripts/analyse_code_runs.py, predictions P17-P21",
+    "q0041 a-szk-n256 (waiting, p2): Szekeres N = 256 chain",
+    "q0015 a-s1l-cont (waiting, p5): S1L A-20261123-025907-97bab8d continued from t = 198.7 to 220 (S1-S3; not needed for A2)"
+   ]
+  }
+ }
+]

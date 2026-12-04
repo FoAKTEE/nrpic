@@ -1,0 +1,36 @@
+READY: executables of branch core/defects on core/tracks-acf and release core-v0.12 (core, source item "defects", batch 65, 2026-12-02)
+=====================================================================================================================================
+athena_cpu (serial, tested), athena_gpu (one A100; its card check is queued as q0168 and has NOT RUN at publication).
+A scouting executable of a tested branch (decision 0013), NOT a release. Source and build lines: COMMIT; checksums: SHA256SUMS.
+Holds everything of scratch/core/exe/core_tracks-acf (deposit_cap_spread, adm_mass_*, the finder warning) plus the changes below.
+Interface text: tracks/core/interfaces/table_potential.md (branch core/defects); changelog draft: interfaces/CHANGELOG-defects-draft.md;
+journal with design, predictions and outcomes, the failed ones included: tracks/core/JOURNAL-defects.md; tests: tracks/core/analysis/defects/.
+
+NO NEW OPTION. THREE CHANGES ACT WITHOUT AN OPTION:
+
+1. EVERY RUN WITH <scalar_field> potential = table (or potential_<I> = table) CHANGES ITS BYTES. The cubic Hermite polynomial of the
+   table is evaluated in differences of the node values: a flat table gives V = V0, V' = 0, V'' = 0 exactly whatever the compiler
+   contracts; a sloped one V' to eps |V'| (releases up to core-v0.12: eps V0/h, 3e-8 to 8e-8 on a spacing of 4.5e-10 with V0 = 0.119, and
+   a fault with the kicks on). Size of the change on existing decks: quartic table wave deck 3e-14 of <phi>, <Pi> in 320 cycles; two fields
+   with a table field 1e-14 to 2.5e-14; Track E's homogeneous decks f11 pa_s1 6.8e-12 and f4 R32b 4.8e-12 of max|Pi_b| (f4 R32b exactly 0
+   before its kink at t = 2.5). Closed-form potentials and runs without a scalar field: the bytes of core-v0.12 (regression 75 of 75 PASS;
+   the decks of problems/scalar: 68 files identical, none differing; noise_ms does not start as my script calls it with either executable).
+   A NaN argument returns NaN without reading the table (before: a fault).
+   Deck writers: a large, nearly flat potential on a fine spacing is tabulated as V - V0 with v_offset = V0; decimal rounding of the node
+   values (eps V0) is a slope eps V0/h that no arithmetic removes (test J0).
+   Example: examples/f8l32_s0.1.athinput time/tlim=1.0 scalar_field/noise_mode_file=examples/modes_flat_s0.1_n64.txt
+            scalar_field/table_file=examples/flat_table.txt            (Track E's flat deck, kicks on: finite to t = 1, residual 2.5e-22)
+2. A run whose lockstep data of the stochastic sources are not finite stops at the end of that cycle with status 3: the guard is told
+   (<basename>.guard.txt: "reason: the lockstep data of the stochastic sources of the scalar field (host) are not finite" and the entry).
+   Belongs to <z4c_guard> stop_nonfinite (on by default). Example: the deck above with scalar_field/table_file=examples/jitter_table.txt
+   (stops at t = 0.785).
+3. <particles> deposit_cap_spread = shape with deposit_shape = cic stops at start-up (status 1; use pcs or tsc). With pcs: bytes of
+   core_tracks-acf (7 files of examples/deposit_cap_spread.athinput, 4 cycles).
+
+Python (branch core/defects): nrpic.scalar_field.table_eval, read_potential_table, potential("table", ...), potential_d2("table", ...).
+
+TESTED (processors; run ids in table_potential.md section 4): the two forms under contraction on and off; flat deck with and without
+kicks; the non-finite stop; table decks against the release; regression. NOT TESTED / NOT DONE: the card build (q0168 queued: flat table
+on the card, table decks against two processor rounding realisations, the stop, the refusal); several MPI ranks; the guard still does
+not test the scalar field's own variables (a test field that is NaN in flat space runs on with status 0); the conservative source filter
+at level faces (designed in the journal, entry 5, not coded).

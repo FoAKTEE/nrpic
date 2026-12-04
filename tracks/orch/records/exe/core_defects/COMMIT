@@ -1,0 +1,5 @@
+branch core/defects (core/tracks-acf d613eaa1 + main c7a0e96bf + core/tt-second-order ad5d84f70), source commit 9a9dbc095
+(athenak/src unchanged in every later commit of the branch: git diff 9a9dbc095 HEAD -- athenak/src is empty)
+athena_cpu: scripts/build_cpu.sh .work/build_cpu_defects   (g++ 11.4.0, Kokkos Serial, -O2 -g)
+athena_gpu: scripts/build_gpu.sh .work/build_gpu_defects   (nvcc 12.6, Kokkos CUDA, one A100)
+built 2026-12-02 in /data/haiyangw/nrpic/wt/core-s8

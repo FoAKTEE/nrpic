@@ -1,0 +1,86 @@
+[
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "E-stoch-inf, lead of batch 15 (2026-11-24, 19:32 to 20:10 PST). Everything is committed and pushed to track/E-stoch-inf; the tip is 71d74fb4.\n\nWhat is now established:\n- **Quarter-amplitude pair, entry 4 of g2prod/JOURNAL.md.** I reran judge_q.py as registered runs E-20261125-033357-a608cda and -033450-4c4a31c, on analysis E-20261124-233223-51b52c0, with the expectation written down first.\n  - Q-a is refuted: the momentum-constraint factor at cN 6.52, from amplitudes 1/2 and 1/4, is 4.1275, against a prediction of 3.98 \u00b1 0.015.\n  - Q-b holds (-2.0725e-6). Q-c holds.\n  - Our own reader reproduces every number the fresh verifier quotes, to its digits.\n  - The verifier's three-amplitude floor reading (E-20261125-023427-6fb6400) is recorded beside the failure, labelled as a finding made after the data. U-A4'(a) stays FAILED as written.\n- **Checklist.** C3 and C7 now point to entry 4; C18 points to stage/G2/VERIFIER.md.\n- **G2 sections in the reproduction note** (tracks/E-stoch-inf/repro/note/manuscript/main.pdf, now 32 pages).\n  - New Section IV: the criteria, runs at three noise amplitudes, the 256/320 resolution pair, the window result, the one failure plus the three-amplitude reading, and the fresh verifier.\n  - New Appendix F; ledger Table XVI has 21 rows, each checked against lines of VERIFIER.md.\n  - Six figures from registered scripts, all looked at: the verification ladder, a slice mosaic with zoom boxes, the resolution pair, the even-part scaling, and the architecture and timeline schematics.\n  - All come from the registered run_all R16, E-20261125-035757-340bd1e. The checker passes with --compile and I read the pages that changed. The G1 note now points to it.\n- **Stage G2 package.** Every checklist item is PASS, NA by ruling, or FAIL on record with its ruling (C3 and C7, by rulings 0030 and 0036). EVIDENCE, OPEN, REVIEW-wave3 Part F and the g2prod README with a rerun recipe are done.\n  - nrpic-stage verify ran with --no-checksums, because the full checksum pass takes one to two hours. All rerun and regenerate checks pass (24 figures).\n  - The harness verdict is FAIL: on C3 and C7, and on the run check for 7 ablation runs of the reproduction. Those runs name a core executable that core rebuilt after its review; this is not a G2 criterion, and I sent core a request about it.\n- **Gates.** G0 and G1 are signed. G2 is complete for independent review; I have not passed it myself.\n\nWhat failed:\n- Q-a refuted.\n- Q-b lands 0.03e-6 outside its stated band, though inside its refutation window.\n- U-A4'(a) stays FAILED.\n- The first judge_q figure was unreadabl",
+   "gates_complete": [
+    "G2"
+   ],
+   "failed": [
+    "Q-a (g2prod entry 3) REFUTED: momentum-constraint factor at cN 6.52 from s = 1/2, 1/4 is 4.1275, predicted 3.98 +- 0.015; so the miss is not a higher order in s (judge E-20261125-033450-4c4a31c)",
+    "U-A4'(a) of SCOPE 4c stays FAILED as written (3.9245 at cN 6.52; rulings 0030 item 2, 0036 item 2)",
+    "Q-b is held by its refutation rule (-2.0725e-6) but lies 0.03e-6 outside its stated band of -2.5e-6 +- 0.4e-6",
+    "The first judge_q figure (E-20261125-033357-a608cda) had an unreadable common-mode panel; fixed and rerun",
+    "Note reruns R11 to R14 each fixed a small defect: the noise amplitude written as s, which the note uses for the window steepness; an overfull equation; a caption over five lines",
+    "The pre-commit hook refused the 5.3 MB note PDF; one earlier commit carries a 5.14 MB copy; the final PDF is 5.05 MB"
+   ],
+   "next": [
+    "Independent review of the G2 package (orch; outbox g2-ready-for-review): answer its findings without rewording SCOPE 4c",
+    "Read the floor runs q0037/q0038 (FL128h, FL256h) when they have run: dumppass, F1-F5, floor/JOURNAL.md entry 2 (not part of G2)",
+    "After orch rules on G3 scope: recompute the three-amplitude D1/D2 statistics with the track's own reader (RISKS R30), then plan G3 tail statistics with level 2 of core-v0.7 as a sensitivity"
+   ],
+   "requests_to_orch": [
+    "Run the independent review of E-stoch-inf G2 (decision 0016 item 4); the package is complete with U-A4'(a) FAILED on record (outbox 20261125T040230Z g2-ready-for-review)",
+    "Rule on the scope of G3, which the G0 decision left to G2; the track proposes tail statistics of R^NR on 128^3 boxes with many seeds against one-patch delta-N, and asks for a card budget",
+    "Decide whether the note PDF (5.05 MB, just under the hook limit; the task asks for no file above 1 MB) stays in the repository",
+    "Consider, for later gates and not as a rewording of SCOPE 4c, a noise floor taken from three amplitudes and a resolution criterion (U-R) on the discretisation part (outbox criteria-three-amplitudes-later-gates)",
+    "If the reviewer wants it, a full nrpic-stage verify with checksums (one to two hours of disk)"
+   ],
+   "runs_pending": [
+    "q0037 FL128h (SR 128^3, s = 1/2, card, priority 2, waiting in the shared queue): output in scratch/E-stoch-inf/<run_id>/, run id via nrpic-queue show q0037; read by floor/JOURNAL.md entry 2",
+    "q0038 FL256h (SR 256^3, s = 1/2, card, priority 2, waiting): same"
+   ]
+  }
+ },
+ {
+  "label": "kb:lead",
+  "r": {
+   "paused": false,
+   "summary": "kb lead, batch 15. The claims3 package is accepted after one repair, and the KB-G3 package is ready for the second fresh verifier. Pushed to kb/main at dc28b4ee5. The pause flag was never set.\n\nWhat is established:\n- I checked claims3 against the database and its files, with my own scripts in /data/haiyangw/nrpic/wt/kb/tracks/kb/lead_b15/scripts/ (runs kb-20261125-033503-dfc398e and kb-20261125-033703-a1be27a).\n  - All 72 ledger rows match the database, and there are 22 superseded_by links.\n  - The new claims 865-881 all have resolved locator rows; the store now holds 881 claims.\n  - Recomputed with my own code, the sample gives the package's numbers: 26 of 30 right as worded, 95 % interval 69.3-96.2 %, weighted 86.5 %.\n  - I read five claims drawn with my own seed (40, 669, 869, 874, 877) at their source lines, and every package verdict holds. One reservation: the second clause of claim 877 is Track F's run result, but its \"fulltext\" label points only at the paper.\n- Defect found and fixed: when one claim replaced another with an existing claim, the tool overwrote the replacing claim's record of who checked it and when. This made the four sibling claims 289, 313, 430 and 624 look read when they were not; 862 was also affected.\n  - The fix is in /data/haiyangw/nrpic/wt/kb/kb/kbtool/claims_db.py, with a new regression test (written after the fix, not run against the old code). The whole kb test suite passes, with one expected failure.\n  - The five rows are restored from the previous snapshot (run kb-20261125-033703-3bd4386).\n- New snapshot kb-20261125-2f97258, with the download check and the QA report (run kb-20261125-033718-3405697). Parsing is 737 of 762 papers (96.7 %), golden retrieval 28 of 32. The only download problem is the known gr-qc/9412071. The QA report is now kb/QA_REPORT.md.\n- KB-G3 open items: O1, O2, O3 and O5 are closed, and O4 is only partly solved. The weak class is written down as a known limit (new item O7): 543 claims nobody has read against their wording, about 86.5 % estimated right, so roughly 70 (between 21 and 167) are probably wrong as worded.\n- KB-G3 criterion C1 is now met on the new snapshot: no unprocessed claim bears on G1 (run kb-20261125-034227-58fc4e0). The five seeds left (806, 807, 810, 811, 812) are the ones decision 0035 rules out. The harness check of the package (`nrpic-stage verify --no-rerun`) passes and the stage report is written.\n- Messages: an information note to all owners listing their superseded and withdrawn claims, a request to orch, and the three inbox messages acknowledged.\n\nWhat failed: prediction V",
+   "gates_complete": [
+    "KB-G3"
+   ],
+   "failed": [
+    "Prediction V1 failed in part: the weak class counted 548, outside the predicted 520-543, because the query does not exclude the five sampled claims that claims3 only annotated (run kb-20261125-033530-",
+    "Prediction V1 failed in part: five claims outside the claims3 ledger had changed (289, 313, 430, 624, 862). Cause: supersede --to overwrote who checked the replacing claim and when. Fixed in kbtool, a"
+   ],
+   "next": [
+    "Second fresh KB-G3 verifier (decision 0036 item 3), using the list in OPEN.md O6 and snapshot kb-20261125-2f97258; then act on what it finds and run nrpic-stage verify and report again.",
+    "Second pass over the weak class: the 404 claims of stratum WA that are still unread, starting with texts that begin with a cut ('and', 'i.e.', 'which', 'see'); first make weak_class.py exclude claims3's own annotations.",
+    "Bibliography parser formats from verifier item 3, then resolve-bib and a snapshot; apply core's paper-code link updates M18-M25."
+   ],
+   "requests_to_orch": [
+    "Send the second fresh KB-G3 verifier (decision 0036 item 3) to snapshot kb-20261125-2f97258. It should read claims 869, 865-868, 870-881 and 862-864, the 30 verdicts in claims3/SAMPLE_VERDICTS.tsv, seed 805's annotation, and the reservation on claim 877. It must not run kb write commands. Outbox: tr",
+    "Decide whether gr-qc/0608095 (on disk, with a download row, in no manifest) leaves the downloads table like 0707.4654 and 1006.1632 did."
+   ],
+   "runs_pending": []
+  }
+ },
+ {
+  "label": "kb:stage/KB-G3/verifier2",
+  "r": {
+   "status": "done",
+   "established": [
+    "Recommendation for KB-G3 is PASS WITH RESERVATIONS. Report: /data/haiyangw/nrpic/wt/kb/tracks/kb/stage/KB-G3/VERIFIER2.md",
+    "Item 1: 61 claims re-read at their locators on snapshot kb-20261125-2f97258. These are 862-881, the 25 superseded or withdrawn claims, the siblings 289/313/430/624, and 803, 790, 805, 409, 447, 449, 450, 452, 781, 804, 714, 809. 60 of 61 are right (28 supported, 25 taken out rightly, 7 processed rightly) and no locator is wrong. 781 is not supported as worded: it is labelled fulltext/checked, but ",
+    "Item 2: new stratified sample of 40 drawn with seed 20261126, committed in d4741a70b before the draw (draw run kb-20261125-041310-20371de). Right as worded: P checked by a person 12/14 = 85.7% (CP 57.2-98.2); M machine-located 10/13 = 76.9% (46.2-95.0); Q rest of the weak class 12/13 = 92.3% (64.0-99.8). Weak class weighted 80.6% (s.e. 9.3); all 600 claims 81.2% (s.e. 8.2). Counted with every bord",
+    "Machine-located claims pooled with claims3's WA stratum: 28/35 = 80.0% (63.1-91.6). This is lower than the mixed-class 86.5% the package headlines. The package states the limit honestly in OPEN O7 (interval, extrapolation labelled a judgement, advice to read locators) but does not write the machine-located stratum's own rate. About 86 of the 529 unread weak-class claims are expected not to be righ",
+    "'Checked' is not a guarantee of right as worded: 2 of 14 person-checked claims are wrong (223 is a pointer, 574 a fragment). Both had passed audits"
+   ],
+   "open": [
+    "Run kb-20261125-041256-d4741a7 failed (exit 1) because of my own path error in draw.py. It failed before any draw; it was fixed and rerun as kb-20261125-041310-20371de, and it is on record in JOURNAL entry 2",
+    "Not checked: the track rows behind the withdrawn claims 171, 187 and 549 (git show at the named commits returned nothing); the repository half of 596; the INSPIRE record ids of 809 (only the status fields were read); 2 of the 10 locators of 739; the context of 781 in brief line 426, which lies outsi",
+    "The intervals per stratum are wide (n = 13-14), so the rates of item 2 are rough",
+    "Commits are not pushed, as the task instructs. The lead pushes",
+    "The lead should cite VERIFIER2.md in CHECKLIST C5 and EVIDENCE.md. I did not edit those files, STATUS.md, JOURNAL.md or HANDOFF.md, as instructed"
+   ],
+   "requests": [
+    "kb lead: supersede 781, 223, 574, 553, 145, 169 and 462 with whole-sentence claims that carry the correct label",
+    "kb lead: write the machine-located stratum's own rate (claims3 WA 18/22; pooled with this sample 28/35 = 80%) next to the mixed-class 86.5% in OPEN O7 and EVIDENCE.md",
+    "kb lead: process or relabel the 12 claims labelled abstract that have no locator (706, 709-712, 715, 773, 774, 794-796, 844), first 773 (bears on Track A; its order-of-magnitude part is at 2609.14218 MDPBH.tex L177) and 774",
+    "kb lead: fix the locator of 741 (Spin_PBH.tex L1206) and the author order of 428 (Ciarfella first); treat the instructions 804 and 805 alike"
+   ]
+  }
+ }
+]

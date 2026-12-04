@@ -1,0 +1,27 @@
+[
+ {
+  "label": "core:noise-level2",
+  "r": {
+   "status": "partial",
+   "established": [
+    "Level 2 of the stochastic backreaction is written and tested on processors, on branch core/noise-level2 (worktree /data/haiyangw/nrpic/wt/core-s2). It is pushed but not yet reviewed on Fable. R and Pi_R = Z n.d R (Z = 9 Pi^2/K^2) are mesh fields, evolved by P1 eq. (ReqISTORIZ1) with the field's stencils and the local alpha, beta, K, Pi and metric. They are started at t* from the mode file (W = 1) ",
+    "New option found necessary while designing: noise_mode_eq = mesh puts levels 0 and 1 on the mesh, with the uniform coefficients of the level. The released levels 0 and 1 use per-shell mode functions with the continuum k^2, which differ from the mesh R at FIRST order by the stencil; that would swamp the 1e-4 effect of P1 Fig. 9. Also read only if present: noise_level2_background = means|friedmann (",
+    "Choices where P1 is silent [JUDGEMENT], stated in tracks/core/interfaces/noise_level2.md: window and kick coefficients at level 2 from the box means; P1's phidot_b read as Pi (normal derivative); d_i d^i read as gamma^ij d_i d_j R (no Christoffel term).",
+    "T1a (run core-20261123-025040-384fbdd): at t* the projections reproduce the mode file to 1.1e-14 (R) and 6.9e-15 (dR/dtau).",
+    "T1b, homogeneous slice, kicks off: level 2 and level 1 on the mesh agree to 3.7e-12 (predicted below 1e-12). Cause checked in the same run: the box mean of 32768 equal values differs from the cell value by up to 8.9e-13 (K) and 3.4e-13 (Pi)."
+   ],
+   "open": [
+    "T5 card smoke NOT run. Core had two eligible card jobs queued (4923, 4924) plus four held all session (checked 18:50, 19:06, 19:19, 19:31), so by the rule nothing was submitted. athena_gpu has run no step on a card. Pending command, once core has fewer than two card jobs: harness/bin/nrpic-run submi",
+    "Review of the diff on Fable is required before any release (decision 0029 item 2), in particular the [JUDGEMENT] choices in sections 3 and 6 of noise_level2.md.",
+    "Failed predictions, kept on record in the journal: T1b was 3.7e-12, not below 1e-12 (box-mean rounding); T1c's size was 10x the guess; T3 below the cut was 1.2 per cent, not below 1e-3, because I had sampled the symbol only on special shells; the raw stencil-ODE comparison was 2.8e-4 against a predi",
+    "Not measured: card cost and memory at 256^3 (estimate +1.1 GB, +5 to +10 per cent). Not tested: a lapse other than 1, a shift. Not supported: static refinement, several ranks. Optimisation left for the review: V = Pi_R/Z is recomputed in every n_x row of the projection at level 2.",
+    "Minor figure blemishes, data readable: in fig_t1t3 the legend of panel (b) runs off the right edge; in fig_usr the y label of panel (b) is cut."
+   ],
+   "requests": [
+    "Orchestrator or the next core session: submit the T5 card smoke (command above) when the core card slots free up, then update READY ('athena_gpu has run NO step') and noise_level2.md section 9.",
+    "Schedule the Fable review of the diff of core/noise-level2 against main (6 source files, about 600 added lines, mostly the new scalar_field_noise_mesh.cpp) before merging into a release.",
+    "Track E: check the implementation independently (outbox message), and run the 256^3 ablation with the six inputs under tracks/core/analysis/noise_level2/inputs/ablation/ of branch core/noise-level2, comparing l2 and l1m against l0m rather than agains"
+   ]
+  }
+ }
+]
