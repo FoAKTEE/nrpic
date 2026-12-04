@@ -425,3 +425,12 @@ Processor twins: `port/d8_kf_twins.sh` (kf_runs.py unchanged, KF_EXE = release p
 B_m_{P,M,Pu,Pd,Mu,Md} for m = pi, flow, time, and N_P, N_M; 20 runs). Judge kf_card.py.
 - P-D8kf: every run exits 0; kf_card.py: clauses K1-K5 hold for each of the three members (card
   within the step-realisation yardstick of the processor twins), as on anta.
+
+## 2026-12-04 07:56 CST, entry 19: prediction P-D4a
+
+D4(a), `port/d4a.sh` on the processor lane: make_reference.py with 16 workers (anta: about 18 min on 4
+cores), the npz copied beside the tracked initial_conditions.json, then pytest of python/tests.
+- P-D4a: make_reference exits 0 in under 10 min; pytest reports every test passed (test_kerr against
+  the reference, test_initial_data with paper Table I's digits, test_figstyle_copy).
+(The Slurm controller timed out for about a minute at 07:55, "Socket timed out on send/recv"; two
+srun steps of the kick_family runs failed to start and were retried; nothing was registered.)
