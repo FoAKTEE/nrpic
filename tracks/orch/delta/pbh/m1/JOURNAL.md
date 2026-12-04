@@ -648,3 +648,106 @@ fall to -2.7 per cent and off the panel: there the bin holds trapped paths and t
 the kick at the start: the red squares at 0.997 to 0.9985 ARE the step bias). `fig_bg_runs_ext`: two eta curves on
 the dotted input, error below 1.5e-6 with the 256^3-step curves a factor 5 lower, 1e-3 line three decades
 above. `fig_background`, `fig_spectra`: six curves, nothing new.
+
+## Entry 12 (2026-12-04 10:30 CST): proposed text for the technical paper, the M1 parts (for `02-model-nr.tex`, owner: orchestrator; one item each for `07-ladder.tex` and `11-numerics.tex`)
+
+Every number is from the registered runs named; literature statements carry \verify. To replace the paragraph
+"M1 as built" of `02-model-nr.tex`:
+
+```latex
+\paragraph*{M1 as built} (branch delta/pbh-m1, its journal entries 0--12).
+\emph{Background.} $\eta_H(N)=0\to3.5\to-0.5$ with $\tanh$ joins of width $0.5$ at $N_{\rm in}=0$ and
+$N_{\rm end}=\Delta N_{\rm USR}=2.6+0.29\log_{10}P_{\max}$ \verify{the fit of $\Delta N$ to $P_{\max}$ and the
+anchor at $N_{\rm CMB}=-2$: Case I of \cite{caravano1,caravano3}}; the potential follows by Hamilton--Jacobi
+reconstruction (Track E's \texttt{sigw\_model.py}, commit cd43d9e9) and is rescaled by $0.9964$ to $1.0059$ so
+that the tree-level peak of $\mathcal{P}_\mathcal{R}$ equals $P_{\max}$ exactly. The two joins overlap: $\eta_H$
+peaks at $3.25$ to $3.39$, not $3.5$, and $\epsilon_H$ falls from $1.5\times10^{-3}$ to $10^{-8}$--$7\times10^{-8}$
+before regrowing as $\ee^{N}$. Six amplitudes, $P_{\max}=10^{-3}$, $2\times10^{-3}$, $5\times10^{-3}$, $10^{-2}$,
+$1.5\times10^{-2}$, $2\times10^{-2}$ ($\Delta N_{\rm USR}=1.730$, $1.817$, $1.933$, $2.020$, $2.071$, $2.107$).
+
+\emph{Code units and box.} $G=c=1$, time in $1/H_*$, $a_*=1$, $\phi_{\rm code}=-\phi/\sqrt{8\pi}$; the potential
+enters as a table of $V-V_0$ and $V'$ on $7300$ to $13253$ equally spaced nodes (cubic Hermite), with
+$V_0=(3-\epsilon_*)/8\pi$. $L=2\pi$, so $k=|\bm n|$ and $Lk_\sigma(N_*)=2\pi$; $N_*$ is fixed by putting the peak
+on the fourth harmonic, $k_p=4a_*H_*$: $N_*=N_{\rm cross}(k_p)-\ln4=0.0611$ to $0.0630$. The box therefore
+starts inside the first join ($\eta_H(N_*)=1.96$); nothing is approximated by this, because the mode file holds
+the exact Mukhanov--Sasaki mode functions at $N_*$ (Bunch--Davies data at $k/aH=200$) and the initial slice
+is built from them. Bands $|\bm n|\le32$ ($128^3$) and $\le64$ ($256^3$), $64^3$ MeshBlocks, reading slice
+$N_f=N_*+\ln64+3=7.22$ ($t_{\rm lim}=7.161/H_*$), eight dumps of $(\phi,\Pi,\chi,K)$ at multiples of $t_{\rm lim}/7$.
+
+\emph{Checks of the background} (criterion $|\Delta\eta|\le10^{-3}$, set before the runs). Table against the
+input $\eta_H(N)$: $1.6\times10^{-7}$ to $7.4\times10^{-7}$, eight times that at twice the spacing. The code's own
+homogeneous run in the deck's table: $0.95\times10^{-6}$ to $1.43\times10^{-6}$ at the $128^3$ time step,
+$2.3\times10^{-7}$ to $7.4\times10^{-7}$ at the $256^3$ step, and $N(t_{\rm lim})=N_f$ to $2\times10^{-8}$ (runs
+orch-20261204-134248-9ccbecb, -152930-a631164, -135752-9fe1e16, -154924-e8b0261).
+
+\emph{Spectrum and linear statistics.} The spectrum is a broad smooth peak (slope $4\to-1$ over a decade in
+$k$, a $k^{-1}$ tail through both bands); shell factors change by at most $4\times10^{-3}$ over the last e-fold
+before $N_f$ ($10^{-3}$ for $|\bm n|\le32$). Lattice sums over the band give $\sigma_\zeta=1.357\sqrt{P_{\max}}$
+($n_{\max}=32$) and $1.387\sqrt{P_{\max}}$ (64). The shell compaction $\Cl$ has
+$\mathrm{var}\,\Cl=1.92$--$1.99\,P_{\max}$ at $rk_p=3.2$ with no clean maximum and a dependence on the cutoff
+($+3.7\%$ from 32 to 64): the idealised estimate $1.44P_{\max}$ at $rk_p=2.33$ of the design does not
+describe this spectrum. The volume average is cutoff-safe: $\mathrm{var}\,\Cbar=1.110\,P_{\max}$ at
+$r_0k_p=2.89$ ($r_0=0.722$, $14.7$ cells at $128^3$), equal in the two bands to $7\times10^{-4}$. $\Cbar(\vx;r_0)$
+is the collective variable of the samplers.
+
+\emph{One-patch stochastic $\delta N$ (rung R4).} Phase-space Langevin equations in the table the code
+reads, noise from the mode functions at $k=0.01\,aH$, lattice density of states, importance sampling with five
+tilts combined by the balance heuristic (\texttt{analysis/onepatch\_table.py}). Tests: the exact first-passage
+tail of a flat well reproduced over ten decades (twenty levels, ratios $0.980$--$1.034$, rate $2.4644\pm0.0022$
+against $\pi^2/4$); the linear spectrum deterministically to $10^{-7}$ and by Monte Carlo to
+$0.99986\pm0.0013$; the linear response against the time step (a first-order step bias $\ee^{-\Delta N/2}$ of the
+first version was found through the far tail, predicted, measured to $5\times10^{-6}$ and removed). Result:
+\begin{equation}
+\zeta=-2\ln\!\Big(1-\frac{\zeta_G}{2}\Big)\label{eq:m1map}
+\end{equation}
+at all six amplitudes and both bands: conditional medians within $1.2\%$ out to $10\sigma$, tails within
+$3\%$ of the map's prediction down to $10^{-19}$ (statistical error $0.8\%$). The reason is the Wands duality
+of Case I: $\eta(3-\eta)=-7/4$ in both the USR stage and the stage after it, so $V''/H^2$ is one constant, the
+field moves in a quadratic potential, perturbations of the homogeneous solution are linear, and late times are
+governed by the growing solution $\propto\ee^{N/2}$; a patch whose growing amplitude is $(1-\zeta_G/2)$ times the
+background's arrives $-2\ln(1-\zeta_G/2)$ e-folds late. Hence $\fnl=5/12$ at second order and a pole at
+$\zeta_G=2$ (patches that do not cross: counted, $1.7\times10^{-24}$ at $P_{\max}=2\times10^{-2}$, as predicted),
+not the sharp-transition form $-\tfrac13\ln(1-3\zeta_G)$ \verify{that form for an instantaneous end of USR:
+the $\delta N$ literature of ultra-slow-roll, e.g. arXiv:1905.13202 or 1908.11357}. Tails
+$P(\zeta-\langle\zeta\rangle>8\sigma_{\rm lin})=1.0\times10^{-13}$, $6.4\times10^{-13}$, $1.7\times10^{-11}$,
+$3.8\times10^{-10}$, $3.0\times10^{-9}$, $1.4\times10^{-8}$ against $6.2\times10^{-16}$ for a Gaussian
+(runs orch-20261204-154508-6fa01bf, -154849-60e9037; figure m1/fig/fig\_onepatch\_m1).
+
+\emph{Thresholds in linear theory.} On the mean profile conditioned on $\Cbar(0;r_0)=\nu\sigma$, the averaged
+criterion $\bar{\mathcal C}(r_m)=2/5$ is met at $\nu_c\sigma[\Cbar]=0.883$ for a Gaussian $\zeta$ and at $0.667$
+when the map (\ref{eq:m1map}) is applied to the profile (an estimate: a local map on a mean profile):
+\begin{center}\begin{tabular}{lcccccc}
+$P_{\max}$ & $10^{-3}$ & $2\times10^{-3}$ & $5\times10^{-3}$ & $10^{-2}$ & $1.5\times10^{-2}$ & $2\times10^{-2}$\\\hline
+$\sigma[\Cbar]$ & 0.0333 & 0.0471 & 0.0745 & 0.1054 & 0.1291 & 0.1490\\
+$\nu_c$, Gaussian & 26.5 & 18.7 & 11.9 & 8.4 & 6.8 & 5.9\\
+$\nu_c$, with (\ref{eq:m1map}) & 20.0 & 14.1 & 8.9 & 6.3 & 5.2 & 4.5\\
+\end{tabular}\end{center}
+The critical profile has $r_mk_p=2.44$, $\mathcal C(r_m)=0.639$ (the type-II limit is $2/3$) and $\zeta(0)=0.82$
+(Gaussian); $2.35$, $0.591$, $0.74$ with the map. A shell criterion with fixed $\delta_c=0.587$ gives
+$\nu_c=6.9$ instead of $8.4$ at $P_{\max}=10^{-2}$, five decades in probability; with $\delta_c(q)$ it agrees with
+the averaged one to $1.3\%$ ($n_{\max}=32$) and $7\%$ (64), because $q$ depends on the cutoff. The averaged
+criterion is used. Only $P_{\max}\ge10^{-2}$ is within reach of seed screening; $5\times10^{-3}$ needs the
+conditional sampler; the two lowest amplitudes are anchors of the linear chain and of the map.
+```
+
+For `11-numerics.tex` (cost and smoke members; one A100-SXM4-40GB per member, release core-v0.13):
+
+```latex
+\paragraph*{M1 members on one card.} Whole $128^3$ members at the first four amplitudes and three more seeds
+at $P_{\max}=10^{-2}$ (runs orch-20261204-135738-3535433, -143355-3bf428d): exit 0, 584 cycles, $79$--$89$\,s,
+$0.022$ card-hours, $3969$\,MiB, $537$\,MB of dumps; $\langle|\mathcal H|/[\mathcal H]\rangle\le2.9\times10^{-11}$;
+$\langle|\mathcal M|/[\mathcal M]\rangle$ peaks at the end of USR at $0.012$, $0.016$, $0.024$, $0.033$
+($\propto P_{\max}^{0.45}$, second order) and ends at $3\times10^{-4}$ to $10^{-3}$. First-order $\zeta$ of the
+last dump against the mode file per wave vector: $\langle|c_{\bm n}|^2/|X_q|^2\rangle=0.9989$ over the $17\,076$
+vectors with $|\bm n|\le16$ (four seeds: $0.991$ to $1.008$); the code's own mode functions agree with the
+table's to $7\times10^{-4}$. $256^3$ ($n_{\max}=64$): $1.44$\,s per cycle ($1.17\times10^7$ zone-cycles/s
+against $1.55\times10^7$ at $128^3$), $0.47$ card-hours per member, $27.4$--$28.9$\,GB
+(run orch-20261204-140401-6b384f7, 600-cycle caps; \tbd{whole member: card queue task
+30-pbhm1-whole256-p1e-2}). By zones, $384^3$ needs $92$--$98$\,GB (one H200) and $512^3$ about $220$\,GB.
+```
+
+For `07-ladder.tex`, rung R4: files `m1/results/onepatch_m1.json` (keys `<P_max>_n<n_max>`: sigma_injected, tail
+list in units of sigma_lin with standard errors, the map's prediction, conditional quantiles against the
+linear height; `nu_c`), thinned samples in the two run directories, and the statement of what R4 is NOT: a
+one-patch, late-time (end surface phi_bg(N* + 12), window closing at N* + 8.8, after the NR reading slice)
+statement about zeta at a point of the full band, not about the compaction of a peak.
