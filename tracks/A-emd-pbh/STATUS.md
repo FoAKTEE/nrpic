@@ -2,38 +2,48 @@
 
 gate:        G0 PASSED 2026-11-19; G1 PASSED with reservations 2026-11-21. G2 NOT PASSED on the independent review
              (coord/GATES.md; decision 0047) and stays not passed. Second review limited to (a)-(d); state in
-             stage/G2/OPEN.md (batch 74): (a) NOT met, stays as written (0075 item 8; inner leg not shown);
-             (b) MET AS WRITTEN, strong form at both restart files after RR2's crossing (t = 343.9 and 360);
-             (c) NOT JUDGED: the fresh reader (0085 item 4, next days) first; P0C read to its crossing, P0S_cont and
-             the cic twin P0K entered (0083 item 6); (d) NOT met (0.514). Second review NOT yet to be asked.
-headline:    P0C (pcs, uniform spread, core/tracks-acf), joined across its continuation on the SAME build, first
-             inverts in code (85.0, 87.5], probe tau (74.49, 75.50]: inside P0L's bracket (71.95, 76.00]. Its mid-time
-             lead over P0L (4.5-5.1 code units at t = 35-55) closes to 3.4 by t = 75, so at the crossing the
-             cloud-or-build difference is within P0L's snapshot bracket and P0C is as late as P0L against the
-             continuum (53-55 per cent). P2p: (51.39, 54.10], 4.7-12.0 per cent late (batch 68).
-last-result: batch 74 (14:14-~14:40 PST):
-             - q0172 closed (A-20261203-181313-c67390c, job 6156, 0.36 card-hours; same core/tracks-acf exe as q0165).
-             - Joined reader A-20261203-221538-974ef8f (fig_a2x.png looked at); pair reader A-20261203-221809-55ce82c
-               (fig_spread_partial.png looked at; spread_partial.py fixed first: P0L's J above zero again at t = 130
-               gave a spurious lead, run A-20261203-221746-24f56f6 superseded).
-             - P0C-cont FAILED late by one snapshot (predicted (72.5, 85.0], tau [64, 74]); PS1' P0C ([73.4, 78.4]) HOLDS.
-             - Smoke test A-20261203-222124-75985a3: core-v0.13 = core/tracks-acf bytes on P0C's and P0K's decks
-               (18 of 18 files each, one cycle; SK1, SU1 hold; fig_deposit_t0.png looked at).
-cards:       q0174 a-spread-p0s-cont WAITING (priority 2; P0S from t = 32.27 on core/tracks-acf athena_gpu, its own
-             build; -t 56 min in a 1-hour job; may be cut before the crossing: RISKS 82).
-             q0175 a-spread-p0k WAITING (priority 2; P0K, P0C's deck with the cic cloud, core-v0.13 card build,
-             tlim 92.5, -t 50 min in a 55-minute job). Predictions PSc1, PSc2, PK1: periodic_threshold JOURNAL
-             2026-12-03 14:21 PST. No chain of A in Slurm.
-processors:  none running. Closed this session: three readers (1 core) and the smoke test (2 cores, 3 min).
-next:        1. q0174/q0175 when they end: close, read with a2_invariant.py --n 64 (P0S: join with its first part,
-                symlinks + concatenated nrpic.hst as for P0C; P0K: as is), then spread_partial.py with P0K in place
-                of P0L or as a fourth member; judge PSc1, PSc2, PK1. If P0S_cont is cut before its crossing: a second
-                single job from its cut restart file on the same executable (inside 0083's 1.1 card-hours).
-             2. The fresh reader (0085 item 4): give it OPEN.md's list, the outbox update of this batch and RISKS 81.
+             stage/G2/OPEN.md (batch 75): (a) NOT met, stays as written (0075 item 8; inner leg not shown);
+             (b) MET AS WRITTEN (strong form at both restart files after RR2's crossing); (c) NOT JUDGED: the fresh
+             reader (0085 item 4) first; both spread members now read to their crossings, the cic twin P0K pending;
+             (d) NOT met (0.514). Second review NOT yet to be asked.
+headline:    On ONE card build (core/tracks-acf), the smooth shape spread at one particle per root cell (P0S) first
+             inverts in code (75.0, 77.5], probe tau (67.18, 68.33]: four snapshots before the uniform spread (P0C,
+             (74.49, 75.50]). Against the P0 slice's own crunch (56.83): P0S 18.2-20.2 per cent late, P0C 31.1-32.9.
+             The sawtooth of the uniform spread carries about 13 of those points [JUDGEMENT: one member each]; 18-20
+             remain with a smooth source at 1 ppc. PS1' P0S (resolution reading) HOLDS.
+last-result: batch 75 (03:44-~04:25 PST):
+             - q0174 closed (A-20261204-012854-2a002f8, job 6176, 0.89 card-hours; t = 32.27 -> 97.5 in one job, not
+               cut; same executable as its first part, sha256 606aa112...). No second job needed.
+             - Joined reader A-20261204-115456-b8eca29 (fig_a2x.png looked at); pair A-20261204-115545-4a29881
+               (fig_spread_partial.png looked at; its left title still says "P0S cut at t = 32.27": fixed string).
+             - PSc2 HOLDS (8.3, 10.2 per cent below P0C at t = 32.5, 35; the join is continuous). PSc1 FAILED early
+               (predicted code (80, 87.5]; the lead over P0C accelerates: 0.94, 3.08, 8.42 at t = 30, 50, 70).
+             - Preempted first attempt of q0175 closed (A-20261204-041718-91b75c0, 24 min, failed).
+cards:       q0175 a-spread-p0k: job 6192 PENDING (attempt 2, run A-20261204-062923-b2aaa21; P0K, P0C's deck with the
+             cic cloud on core-v0.13, tlim 92.5; prediction PK1, periodic_threshold JOURNAL 2026-12-03 14:21). Read it
+             on anta when it ends (a2_invariant.py --n 64; spread_partial.py with P0K in a member slot). No chain.
+processors:  none running. Closed this session: two readers (1 core each, under a minute).
+delta:       (decision 0087; nothing of it run here)
+             Above 38 GB on the card (peak card memory, log footers on anta's 80 GB A100): only BALL members on mesh C
+             (finest M/64): conv_ball C 41429-42127 MiB (A-20261121-083336-6a82131), C-R1.25 42255
+             (A-20261122-141100-f00cfc2), C-d0.42 50045 (A-20261122-173202-f98c79f); wave-1/2b runs SR-1 M/4
+             41191-41209 and BH-1R 80633 (A-20261119-164634-f1fe887). NONE of them is planned; a repeat goes to an
+             H200 (A40's 48 GB hold the 41-42 GB ones, not 50 GB).
+             Planned runs that FIT one 40 GB A100: periodic members (P0 at 1 ppc 10383-10417 MiB; P2p at 8 ppc 10781,
+             A-20261202-125122-f42448f; RR1-RR3 10383; 27 and 64 ppc ~11.6 and ~13.6 GiB [ESTIMATE, 227 bytes per
+             particle]); (a)'s smooth-profile pair on mesh B (DL on mesh B 15279 MiB, A-20261202-102910-0e8d04c);
+             (d)'s triaxial member at 8 ppc (~10.8 GiB [ESTIMATE, as P2p]).
+             The spherical member at 8 and more ppc as ONE 48-hour job: periodic_threshold/lists/delta_spherical_ppc.list
+             (P0S-D, P0C-D, P2L-D, P2C, P2S, P3S at 27 ppc, P4S at 64 ppc; one build for all; 12-40 card-hours for
+             the first six [ESTIMATE from P0S 1.35, P0C 0.81, P2p 0.84 card-hours measured]; a timing job of P2S and
+             the port tests D1, D2, D4, D6(a), D8 (tracks_acf card list) first; data of P3/P4 made in a cpu job).
+next:        1. q0175 (P0K) when it ends: close, read, judge PK1 (cloud against build; RISKS 81).
+             2. The fresh reader (0085 item 4): OPEN.md's artefact list (now with P0S joined) and question (vi).
              3. (a) inner leg: the smooth-profile bracket pair (0056 item 3; ~1.0 card-hours left), not yet built.
-blockers:    G2 not passed; (c) waits for the fresh reader and the spread pair's crossings; (d) 0.514; (a) inner part.
-needs:       orch: the fresh reader (request updated: outbox 20261203T222532Z). core: nothing new.
-offers:      periodic_threshold/scripts/spread_partial.py (fixed), spread_v13_smoke.sh (build check of two decks).
-budget:      card-hours closed this session: 0.36 (q0172). Entered: q0174 (1.0 requested, about 1 used),
-             q0175 (0.92 requested, 0.5-0.8 expected); 0083 item 6 approved about 1.7 in all.
-disk:        DISK.md batch-74 line: +4.4 GB (q0172), +4.0 GB (smoke test); nothing deleted.
+blockers:    G2 not passed; (c) waits for the fresh reader and P0K; (d) 0.514; (a) inner part.
+needs:       orch: the fresh reader (request 20261202T201343Z, update 20261203T222532Z); a ruling on whether the
+             8+ ppc run list goes to Delta as A's first production step (HANDOFF-DELTA section 7 step 4).
+offers:      periodic_threshold/lists/delta_spherical_ppc.list (run list with measured costs); spread_partial.py.
+budget:      card-hours closed this session: 0.89 (q0174) + 0.41 (q0175 attempt 1, preempted). 0083 item 6 approved
+             about 1.7 in all: used 0.89 + 0.41 so far, q0175 (0.92 requested) pending.
+disk:        DISK.md batch-75 line: +14.2 GB (q0174 7.5, q0175 preempted attempt 6.6); nothing deleted.

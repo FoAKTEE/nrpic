@@ -2584,7 +2584,7 @@ continuation, nrpic.hst the two histories concatenated; a2_invariant.py --n 64 -
   J <= 0 at or after t = 87.5, or before t = 75.
 - PSc2: P0S's min J at t = 32.5 and 35.0 lies 6.7 to 15 per cent below P0C's. Refuted: outside 3-20 per cent.
 
-### Outcome PSc1, PSc2 (joined reader A-20261204-115456-b8eca29, a2_invariant.py --n 64, fig_a2x.png looked at; pair A-20261204-115545-4a29881 spread_partial.py, fig_spread_partial.png looked at) - 04:03 PST
+### Outcome PSc1, PSc2 (joined reader A-20261204-115456-b8eca29, a2_invariant.py --n 64, fig_a2x.png looked at; pair A-20261204-115545-4a29881 spread_partial.py, fig_spread_partial.png looked at) - 03:58 PST (date printed 03:58:04; first written as 04:03)
 - Join: continuous. P0S's min J at t = 27.5 and 30.0 (first part) 0.1198, 0.0992; at 32.5, 35.0 (continuation) 0.0812,
   0.0657; the figure shows no step at t = 32.27. Lattice one-to-one at every snapshot. [VERIFIED by the runs]
 - PSc2 HOLDS: P0S's min J lies 8.29 and 10.19 per cent below P0C's at t = 32.5 and 35.0 (predicted 6.7-15; refuted

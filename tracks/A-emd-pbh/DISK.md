@@ -106,3 +106,10 @@ snapshots, restart pairs peak.00005-00008 at t = 60, 75, 90, 97.5); the v0.13 sm
 rst/peak.00003.rst (t = 32.27, start of q0174), P0C rst/peak.00004.rst (t = 53.30, start of q0172) and q0172's
 peak.00008 (t = 97.5, the end). Thinning candidates: q0165 peak.00001-00002 of both members, q0172 peak.00005-00007, and
 the smoke test's rst/ directories (K13, U13; 2.1 GB each) once P0K has run. q0174 and q0175 will write about 7 GB each.
+
+Batch 75 (2026-12-04 ~04:05 PST; du -sh by hand, not registered): q0174 A-20261204-012854-2a002f8 adds 7.5 GB (27
+snapshots, restart pairs peak.00004-00010 about every 10 minutes and at t = 97.5); q0175's preempted first attempt
+A-20261204-041718-91b75c0 6.6 GB (closed as failed; its P0K member ran 24 min from t = 0: no reading uses it); its second
+attempt A-20261204-062923-b2aaa21 0.1 GB so far (pending); readers under 0.01 GB (P0S_joined is symlinks). In all
++14.2 GB. NOTHING deleted. Keep: q0174's last restart pair (t = 97.5). Thinning candidates (the user's word first):
+q0174 rst/peak.00004-00009, the whole of A-20261204-041718-91b75c0 once q0175's second attempt has run.

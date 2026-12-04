@@ -1,0 +1,51 @@
+# periodic_threshold, batch 75 (2026-12-04): the spherical member at 8 and more particles per root cell as ONE 48-hour
+# job on NCSA Delta (decision 0087; HANDOFF-DELTA.md sections 5-7). A PLAN: nothing of it has run, here or there.
+# Condition (c) of G2 (stage/G2/OPEN.md): within ONE build, does the spherical lateness converge when the particles per
+# root cell grow with the smooth (shape) spread, and how much of it does the shape spread remove at each count?
+#
+# Before it runs (in this order): the port tests D1, D2, D4, D6(a) on Delta, and D8 for core's card list
+# tracks/core/analysis/tracks_acf/card.list (it covers deposit_cap_spread); one release build for EVERY member
+# (core-v0.14 or the newest release on Delta; its sha256 in this header; RISKS 81: members are compared within one build
+# only); a 20-minute timing job of member P2S (500 cycles) whose seconds per cycle replace the ESTIMATES below; the data
+# of P3S and P4S made in a cpu job (the commands below); predictions in periodic_threshold/JOURNAL.md first.
+#
+# Paths are relative to the clone root (<clone>); DATA0, DATA2, DATA3, DATA4 = scratch/A-emd-pbh/<run id of the data run>
+# of P0, P2p, P3, P4 on Delta (replace before the job). P0's and P2p's data are made
+# again on Delta by the same scripts (p2p_prep.sh; P0: build_scouting_ic.sh as in run A-20261120-223123-f436c39) or
+# copied from anta (P0_mu0.3 and P2p_mu0.3, 259 MB each at most). [TO VERIFY on Delta: how scripts/gpu_batch.sh resolves
+# relative paths in a list.]
+#
+# Measured on anta (A100 80 GB; peak card memory from each log footer; card-hours from the job records):
+#   P0 at 1 ppc (262144 particles), pcs shape  : 10417 MiB; 0.48 s/cycle mean t=32-97.5; ~1.35 card-h to t=97.5
+#        (A-20261202-220619-cbbdd1b/P0S + A-20261204-012854-2a002f8, core/tracks-acf card build)
+#   P0 at 1 ppc, pcs uniform                   : 10417 MiB; 0.27-0.30 s/cycle; ~0.81 card-h to t=97.5
+#        (A-20261202-220619-cbbdd1b/P0C + A-20261203-181313-c67390c)
+#   P0 at 1 ppc, cic uniform (P0L, core-v0.6)  : 0.17-0.18 s/cycle (JOURNAL 2026-12-03 14:21)
+#   P2p at 8 ppc (2097152 particles), cic unif.: 10781 MiB; 0.274 s/cycle; 0.8394 card-h to t=105, 11009 cycles
+#        (A-20261202-125122-f42448f, core-v0.10)
+# Memory model [ESTIMATE from these two counts]: 10326 MiB + 227 bytes per particle -> 27 ppc (7.08 M) ~11.6 GiB,
+# 64 ppc (16.8 M) ~13.6 GiB: every member fits one 40 GB A100 with a wide margin. dt = 9.766e-3 after t ~ 7 in all.
+# Card-hours [ESTIMATE, a range because the shape spread's cost per particle is not measured above 1 ppc]:
+#   P0S-D 1.4, P0C-D 0.8, P2L-D 0.8, P2C 1.4-4, P2S 2.4-8, P3S 5-25 (27 ppc), P4S 10-60 (64 ppc).
+#   Members 1-6 together 12-40 card-hours: one 48-hour job on one A100 (gpuA100x4, charge 1.0 per card-hour).
+#   P4S is last; if the wall cuts it, it continues from its own restart file on the SAME executable in a second job.
+# Every member writes a restart file every 30 minutes of wall time (Delta batch rule, HANDOFF-DELTA 4.5): output7/dt
+# below is in code time (1 unit = 102 cycles): 15 units keep it up to 1.1 s/cycle (the 1-ppc members and P2L-D); the
+# slower members P2C, P2S, P3S, P4S (up to ~3 s/cycle [ESTIMATE]) use output7/dt = 5.
+#
+# Data of P3S and P4S (cpu job, a few minutes each; P2p's command with --ppc 3 and 4; with an odd ppc --stagger no puts
+# a particle on the peak [TO VERIFY with make_peak_ic.py before use]):
+#   python -I tracks/A-emd-pbh/periodic_threshold/scripts/make_peak_ic.py --mu 0.3 --e 0.0 --p 0.0 --eps-i 1 --n 64 \
+#       --ppc 3 --stagger no --nfilter 2 --compensate --out DATA/P3_mu0.3      (then track_select.py --data ...)
+#   ... --ppc 4 --stagger yes ... --out DATA/P4_mu0.3
+#
+# label deck args (one member per line; -t is the member's own wall limit inside the 48-hour job)
+P0S-D tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 02:30:00 problem/id_file=DATA0/P0_mu0.3/fields.bin particles/particle_file=DATA0/P0_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_cap_spread=shape time/tlim=97.5 particles/snap_dt=2.5 output7/dt=15.0 fastflow/start_time_0=1000.0
+P0C-D tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 01:30:00 problem/id_file=DATA0/P0_mu0.3/fields.bin particles/particle_file=DATA0/P0_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_cap_spread=uniform time/tlim=97.5 particles/snap_dt=2.5 output7/dt=15.0 fastflow/start_time_0=1000.0
+P2L-D tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak.athinput -t 01:30:00 problem/id_file=DATA2/P2p_mu0.3/fields.bin particles/particle_file=DATA2/P2p_mu0.3/particles_track.nrp particles/traj_ntrack=317 time/tlim=105.0 particles/snap_dt=2.5 output7/dt=15.0 fastflow/start_time_0=1000.0
+P2C tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 05:00:00 problem/id_file=DATA2/P2p_mu0.3/fields.bin particles/particle_file=DATA2/P2p_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_cap_spread=uniform time/tlim=105.0 particles/snap_dt=2.5 output7/dt=5.0 fastflow/start_time_0=1000.0
+P2S tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 09:00:00 problem/id_file=DATA2/P2p_mu0.3/fields.bin particles/particle_file=DATA2/P2p_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_cap_spread=shape time/tlim=105.0 particles/snap_dt=2.5 output7/dt=5.0 fastflow/start_time_0=1000.0
+P3S tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 26:00:00 problem/id_file=DATA3/P3_mu0.3/fields.bin particles/particle_file=DATA3/P3_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_cap_spread=shape time/tlim=105.0 particles/snap_dt=2.5 output7/dt=5.0 fastflow/start_time_0=1000.0
+P4S tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 02:00:00 problem/id_file=DATA4/P4_mu0.3/fields.bin particles/particle_file=DATA4/P4_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_cap_spread=shape time/tlim=105.0 particles/snap_dt=2.5 output7/dt=5.0 fastflow/start_time_0=1000.0
+# P4S's -t is whatever remains of the 48 hours after the first six (set it from their measured times); it is continued
+# in a second job from its last restart file on the same executable.
