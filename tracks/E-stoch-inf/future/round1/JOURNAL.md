@@ -156,3 +156,23 @@ vector; shell power per |n| class as in f1pair.py.
   per-vector comparison with sf_tt2 at 256^3 is not promised (the reference costs about 90 mesh transforms a stage;
   core's tt_second_order.md section 10).
 - Smoke HELD (run E-20261202-172426-d99d4e8): rc 0 for both signs; t = 0 dump names phi Pi chi K gxx..gzz Axx..Azz in order.
+
+## entry-7 (2026-12-04 11:52 UTC, lead of E, batch 75): q0169 and q0170 ended; the reader pair256.py and its test (before any read)
+
+- q0169 E-f1-pair256p: job 6170, run E-20261203-230847-1d537e6; q0170 E-f1-pair256m: job 6151, run
+  E-20261203-075439-80616ef. Both `rc=0`, "Terminating on time limit" at t = 10.437508874065651, cycle 1702, five lean
+  dumps 00000-00004 each with the sixteen names of dump_vars in order, last dump at the same t as the 128^3 member's
+  usr.sf.00004.dump (header read). Closed this session (24 files each, 17.92 GB each with two restart files of 3.24 GB;
+  entry 6 said 10.7 GB each for the dumps alone, which is what the five dumps hold). Peak card memory 19243 MiB each,
+  wall 1922 s of evolution each (footer of athena.log).
+- Reader `scripts/pair256.py` (written now): E = (g(+) + g(-))/2 - delta, O = (g(+) - g(-))/2 of the conformal metric,
+  TT part with the stencil projector of nghost 4 (tensor/check/tt_power.py, the projector of f1pair.py, so the 128^3
+  numbers of entry 4 are on the same footing), shell power per |n|^2 and direction class for E, O, the cross term
+  X = Re sum TT(E) TT(O)* and the reference member's P_TT; P(+) = P_E + P_O + 2X, P(-) = P_E + P_O - 2X.
+- Prediction of `pair256.py selftest` (32^3, synthetic fields written as two NRSFDMP2 dumps of two MeshBlocks each, so
+  the block assembly is exercised): h(s) = s A + s^2 B + s^2 C with A, B TT on every shell and C a pure trace plus a
+  stencil-longitudinal part. (T1) P_E equals the planted TT power of B and P_O that of A on every class-shell within
+  1e-12 relative; (T2) C leaves no trace in P_E (it is removed by the projector); (T3) P_E + P_O + 2X equals the power
+  of the reference dump h(+1) read directly within 1e-12; (T4) the four classes partition every shell. Refuted by any
+  deviation above 1e-10.
+- The read is judged against entry 6 (a)-(d) as written; nothing in them is changed after the outputs exist.
