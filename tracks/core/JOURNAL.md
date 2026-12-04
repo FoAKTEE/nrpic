@@ -5497,3 +5497,60 @@ made and recorded (`analysis/delta_ref/`). Posts to orch (RELEASED first), E-sto
 clerk's); CLAUDE.md untouched. No card entry of core waits in the queue; no local run of this session is running.
 Failed predictions of the batch, on record above: P75-2's range at its low end, OS-M (b), (c), (e), DR3 at both ends,
 DR4 as written (the parameter dumps carry paths). Next: S2 (the vacuum slice), HANDOFF.md.
+
+## Batch 76 (2026-12-04, from 05:32 PST, session core-lead-76): merge of the machine-neutral run scripts (decision 0088 item 7)
+
+Task: merge `core/delta-port` (Fable, batch 75, slot `wt/core-s2`, read through git only) into `core/nrpic`; test the
+merged tree on processors; check the published executables of core-v0.14; texts. No AthenaK source, no card.
+
+### Step 1 (05:34 PST): merge
+
+- `git merge --no-edit main` (410fb8b34; main at 03a5ef034, decision 0088). No pause flag.
+- `git diff origin/core/nrpic...origin/core/delta-port --stat`: 32 files, NOTHING under `athenak/src` or `python/nrpic`
+  (also against the merged HEAD: 27 files, `scripts/` (10 scripts, 3 new tests), `tracks/core/` texts, 9 run manifests).
+  Overlap check: since the merge base 1a88e1f7c core/nrpic changed none of `scripts/`, `interfaces/mpi.md`,
+  `interfaces/run_scripts.md` (only `HANDOFF-DELTA.md`, which arrives identical from main).
+- `git merge --no-edit origin/core/delta-port` = 819e88b98, no conflict. `git diff 1dd5d86ce HEAD --stat -- athenak/src
+  python/nrpic` EMPTY. `git diff HEAD origin/core/delta-port -- scripts tracks/core/interfaces`: only `sf_mpi.md` (on
+  core/nrpic, not on the branch): the merged scripts are the branch's byte for byte.
+- `git diff 5189a5176 410fb8b34 -- scripts` EMPTY: the branch's base scripts ("today" in its tests T1, T2) are the
+  scripts of core/nrpic before this merge. The tests below take `--base 410fb8b34`, the merge's first parent.
+
+### Step 2 (05:40 PST): predictions for the merged tree, before any test runs
+
+All on processors, each a registered run (nrpic-run, launcher local), in this order:
+
+- **M1 (hard condition 1)** `scripts/tests/test_batch_options.py --base 410fb8b34`: PREDICTION: TEST PASS, 33 of 33
+  checks, as the branch's run core-20261204-120813-b220f2a (the scripts are the same bytes and the base scripts are the
+  same bytes): with nothing new set, the same 16 sbatch and srun calls before and after in eleven cases, `chain/config.sh`
+  identical; the control mutant (`--gpus-per-node=1`) reported different. REFUTED by any differing list or check.
+- **M2 (hard condition 2)** `scripts/tests/test_build_args.py --base 410fb8b34` with the stamps of every build directory
+  I can read: the main checkout's `.work/build_*` (36), `wt/core/.work/build_*` (32, the v14rc builds of batch 75 among
+  them, made with `CMAKE_EXTRA`), `wt/core-s1/.work/build_*` (10, the branch builds of core/sf-mpi from which the card
+  executables of core-v0.14 come), `scratch/core/tmp/trial_v013/.work/build_*` (3), `wt/core-s3/.work/build_*` (6): 87
+  stamps, read and copied, none written. PREDICTION: TEST PASS; every stamp that the base script does not configure again
+  is not configured again by the changed script either, and the list the changed script prints (ARGS_ONLY=1) equals the
+  stamp line for line; stamps of older `_build.sh` versions are reported as configured again by BOTH (like
+  `build_gpu_dev` in the branch's run), I guess 0 to 15 of them among the 42 new ones. REFUTED by one stamp that the
+  base keeps and the changed script configures again, or a printed list that differs from a stamp the base keeps.
+- **M3 (one two-rank processor run through `scripts/mpi_run.sh`)** `scripts/tests/test_mpi_run.py` with the published
+  MPI processor build of core-v0.14 (`scratch/core/exe/core_nrpic_v14/athena_cpu_mpi`, sha256 4c4e164a..., the same
+  bytes as `wt/core/.work/build_cpu_mpi_v14rc/src/athena`, the executable of the release's smoke test R3), then
+  `tracks/core/analysis/delta_port_merge/smoke_bytes.py` against the smoke test's own two-rank outputs of the release
+  (`scratch/core/core-20261204-120457-48946e9/r3_mpi_smoke/mpi2`, 18 output files without logs and restart files).
+  PREDICTION: test_mpi_run 14 of 14 (P5: A = A2 = B in 18 of 18 files; six restart files each; P6 launcher lines as
+  written); smoke_bytes: A, A2 and B each identical to the release's two-rank run in 18 of 18 files, no extra file.
+  Wall time about 10 s a run. REFUTED: a file of B that differs from the release's while A equals it (B then writes
+  other bytes than the smoke line); if A itself differs from the release's run, the two-rank run of this deck does not
+  repeat itself across days (P5 of the branch measured it only within minutes) and the comparison with B stands on A.
+- **M4 (the older script tests on the merged scripts)** `test_submit_chain.py`, `test_keep_rst.py --base 7a8da8c8a`,
+  `test_queue_marker.py --old scratch/core/tmp/b17_old_scripts`: PREDICTION: TEST PASS three times.
+- **M5 (harness, as their fixtures run them; harness/ not edited)** `python3 -I harness/tests/test_nrpic_run.py`
+  (it copies this worktree's `harness/` and `scripts/` into a scratch repository under `scratch/harness/` and launches
+  `scripts/gpu_batch.sh` and `scripts/submit_chain.sh` through its fake Slurm) and `python3 -I
+  harness/tests/test_nrpic_env.py`: PREDICTION: 162 of 162 and 15 of 15 (decision 0087 item 6 quotes both for main).
+  REFUTED by any FAIL line; a failure that also occurs with the scripts of 410fb8b34 would not be the merge's (I would
+  then rerun with those scripts before naming a cause).
+- **M6 (step 3 of the task)** `sha256sum -c tracks/core/analysis/release_v14/SHA256SUMS` in
+  `scratch/core/exe/core_nrpic_v14/`: PREDICTION: every line OK (24 files); nothing of this session writes there.
+- Afterwards one registered summary figure over M1 to M6 (checks held per test), looked at.
