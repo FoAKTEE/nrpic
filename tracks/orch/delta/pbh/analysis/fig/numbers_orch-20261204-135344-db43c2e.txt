@@ -1,0 +1,278 @@
+== design_numbers.npy
+   y_g : 2.74371
+   max_yj1 : 1.0631
+   var_factor : 2.00923
+   y_gbar : 3.34209
+   max_j2 : 0.306792
+   patches_np4 : 183.492
+== i0_128_320.npy
+   n : 128
+   nfield : 320
+   nus : [4.0, 6.0, 8.0]
+   sigma_y : 0.188976
+   r0_cells : 17.0211
+   W : {'rows': [{'nu': 4.0, 'exact': 66.4194, 'est': 62.6845, 'se': 4.24749, 'pull': -0.879328, 'neff_over_n': 0.224793, 'n_events': 291, 'plain_est': 42.1479, 'plain_se': 18.2954, 'plain_pull': -1.32665, 'plain_neff_over_n': 0.0149875, 'plain_ratio': 0.634571}, {'nu': 6.0, 'exact': 0.00206902, 'est': 0.00202912, 'se': 0.000273869, 'pull': -0.145689, 'neff_over_n': 0.0949773, 'n_events': 167, 'plain_est': 3.38969e-07, 'plain_se': 1.62834e-07, 'plain_pull': -12704.2, 'plain_neff_over_n': 0.0130072, 'plain_ratio': 0.00016383}, {'nu': 8.0, 'exact': 1.30463e-09, 'est': 1.54002e-09, 'se': 2.44421e-10, 'pull': 0.963067, 'neff_over_n': 0.0803525, 'n_events': 87, 'plain_est': 6.51056e-14, 'plain_se': 1.5624e-14, 'plain_pull': -83497.7, 'plain_neff_over_n': 0.0452039, 'plain_ratio': 4.99035e-05}], 'sum_w': 1.03698, 'sum_w_se': 0.0456262, 'w_max': 6.80779, 'w_min': 7.72547e-17, 'sum_w_cond': 0.481926, 'sum_w_cond_se': 0.0341631, 'n_bulk_reaching': 39, 'nu_t': '<array (320,)>', 'w': '<array (320,)>', 'f': '<array (320, 3)>', 'w_plain': '<array (320,)>', 'stratum': '<array (320,)>'}
+   F4 : {'rows': [{'nu': 4.0, 'exact': 66.4194, 'est': 64.3823, 'se': 2.44552, 'pull': -0.832985, 'neff_over_n': 0.674354, 'n_events': 300, 'plain_est': 46.9348, 'plain_se': 17.2394, 'plain_pull': -1.13024, 'plain_neff_over_n': 0.0199643, 'plain_ratio': 0.706642}], 'sum_w': 1.08372, 'sum_w_se': 0.061711, 'w_max': 8.0, 'w_min': 0.0160144, 'sum_w_cond': 0.305083, 'sum_w_cond_se': 0.032802, 'n_bulk_reaching': 20}
+   F6 : {'rows': [{'nu': 6.0, 'exact': 0.00206902, 'est': 0.00189026, 'se': 0.000127635, 'pull': -1.40056, 'neff_over_n': 0.385117, 'n_events': 280, 'plain_est': 9.90637e-08, 'plain_se': 9.65258e-09, 'plain_pull': -214339.0, 'plain_neff_over_n': 0.2398, 'plain_ratio': 4.78794e-05}], 'sum_w': 1.00004, 'sum_w_se': 7.84654e-06, 'w_max': 8.0, 'w_min': 3.08275e-07, 'sum_w_cond': 4.20869e-05, 'sum_w_cond_se': 7.84654e-06, 'n_bulk_reaching': 0}
+   F8 : {'rows': [{'nu': 8.0, 'exact': 1.30463e-09, 'est': 1.2958e-09, 'se': 1.04679e-10, 'pull': -0.0843675, 'neff_over_n': 0.310202, 'n_events': 280, 'plain_est': 2.10885e-14, 'plain_se': 1.83699e-15, 'plain_pull': -710190.0, 'plain_neff_over_n': 0.280718, 'plain_ratio': 1.61644e-05}], 'sum_w': 1.0, 'sum_w_se': 1.46692e-11, 'w_max': 8.0, 'w_min': 8.15417e-14, 'sum_w_cond': 6.74848e-11, 'sum_w_cond_se': 1.46692e-11, 'n_bulk_reaching': 0}
+   S : {'rows': [{'nu': 6.0, 'exact': 0.00206902, 'est': 0.00238037, 'se': 0.000233148, 'pull': 1.33538, 'neff_over_n': 0.17672, 'n_events': 281, 'plain_est': 5.91218e-07, 'plain_se': 1.62918e-07, 'plain_pull': -12696.2, 'plain_neff_over_n': 0.0364728, 'plain_ratio': 0.000285747}, {'nu': 8.0, 'exact': 1.30463e-09, 'est': 1.17612e-09, 'se': 1.74041e-10, 'pull': -0.738392, 'neff_over_n': 0.101075, 'n_events': 137, 'plain_est': 2.29174e-13, 'plain_se': 1.02723e-13, 'plain_pull': -12698.2, 'plain_neff_over_n': 0.0148589, 'plain_ratio': 0.000175662}], 'sum_w': 0.00684326, 'sum_w_se': 0.00197813, 'w_max': 0.42899, 'w_min': 4.79687e-17, 'sum_w_cond': 0.00684326, 'sum_w_cond_se': 0.00197813, 'n_bulk_reaching': 0, 'npk_gt5_box': 0.0131779, 'gamma': 0.539691, 'rstar_cells': 3.86849, 'sigma0_sq': 1.0}
+   B : {'rows': [{'nu': 4.0, 'exact': 66.4194, 'est': 68.2031, 'se': 8.06201, 'pull': 0.22125, 'neff_over_n': 0.183242, 'n_events': 159, 'plain_est': 68.2031, 'plain_se': 8.06201, 'plain_pull': 0.22125, 'plain_neff_over_n': 0.183242, 'plain_ratio': 1.02686}, {'nu': 6.0, 'exact': 0.00206902, 'est': 0.0, 'se': 0.0, 'pull': nan, 'neff_over_n': 0.0, 'n_events': 0, 'plain_est': 0.0, 'plain_se': 0.0, 'plain_pull': nan, 'plain_neff_over_n': 0.0, 'plain_ratio': 0.0}, {'nu': 8.0, 'exact': 1.30463e-09, 'est': 0.0, 'se': 0.0, 'pull': nan, 'neff_over_n': 0.0, 'n_events': 0, 'plain_est': 0.0, 'plain_se': 0.0, 'plain_pull': nan, 'plain_neff_over_n': 0.0, 'plain_ratio': 0.0}], 'sum_w': 1.0, 'sum_w_se': 0.0, 'w_max': 1.0, 'w_min': 1.0, 'sum_w_cond': 0.0, 'sum_w_cond_se': 0.0, 'n_bulk_reaching': 0, 'p_max_ge_3': 1.0, 'p_max_ge_3_se': 5.59017e-08, 'var_nu0': 0.951252}
+== i0_64_320.npy
+   n : 64
+   nfield : 320
+   nus : [4.0, 6.0, 8.0]
+   sigma_y : 0.188475
+   r0_cells : 8.51057
+   W : {'rows': [{'nu': 4.0, 'exact': 8.30243, 'est': 8.60834, 'se': 0.585944, 'pull': 0.522095, 'neff_over_n': 0.225977, 'n_events': 281, 'plain_est': 8.16672, 'plain_se': 3.09643, 'plain_pull': -0.0438279, 'plain_neff_over_n': 0.0189324, 'plain_ratio': 0.983654}, {'nu': 6.0, 'exact': 0.000258628, 'est': 0.00027319, 'se': 3.57575e-05, 'pull': 0.407247, 'neff_over_n': 0.0966682, 'n_events': 168, 'plain_est': 2.98899e-07, 'plain_se': 2.50824e-07, 'plain_pull': -1029.92, 'plain_neff_over_n': 0.00440272, 'plain_ratio': 0.00115571}, {'nu': 8.0, 'exact': 1.63079e-10, 'est': 1.77678e-10, 'se': 3.19462e-11, 'pull': 0.457002, 'neff_over_n': 0.0628151, 'n_events': 82, 'plain_est': 8.93626e-15, 'plain_se': 3.78721e-15, 'plain_pull': -43058.0, 'plain_neff_over_n': 0.0166222, 'plain_ratio': 5.47972e-05}], 'sum_w': 1.08402, 'sum_w_se': 0.0501515, 'w_max': 7.88597, 'w_min': 5.80183e-17, 'sum_w_cond': 0.54036, 'sum_w_cond_se': 0.0349022, 'n_bulk_reaching': 39, 'nu_t': '<array (320,)>', 'w': '<array (320,)>', 'f': '<array (320, 3)>', 'w_plain': '<array (320,)>', 'stratum': '<array (320,)>'}
+   F4 : {'rows': [{'nu': 4.0, 'exact': 8.30243, 'est': 7.50538, 'se': 0.31155, 'pull': -2.55833, 'neff_over_n': 0.645708, 'n_events': 295, 'plain_est': 5.45164, 'plain_se': 1.42772, 'plain_pull': -1.99673, 'plain_neff_over_n': 0.0340206, 'plain_ratio': 0.656632}], 'sum_w': 0.915994, 'sum_w_se': 0.0671902, 'w_max': 8.0, 'w_min': 0.0128816, 'sum_w_cond': 0.211315, 'sum_w_cond_se': 0.0255276, 'n_bulk_reaching': 15}
+   F6 : {'rows': [{'nu': 6.0, 'exact': 0.000258628, 'est': 0.000259588, 'se': 1.89821e-05, 'pull': 0.0505878, 'neff_over_n': 0.351145, 'n_events': 280, 'plain_est': 1.12563e-08, 'plain_se': 9.88246e-10, 'plain_pull': -261693.0, 'plain_neff_over_n': 0.277731, 'plain_ratio': 4.3523e-05}], 'sum_w': 1.00005, 'sum_w_se': 9.89044e-06, 'w_max': 8.0, 'w_min': 2.62942e-07, 'sum_w_cond': 5.49296e-05, 'sum_w_cond_se': 9.89044e-06, 'n_bulk_reaching': 0}
+   F8 : {'rows': [{'nu': 8.0, 'exact': 1.63079e-10, 'est': 1.64536e-10, 'se': 1.41625e-11, 'pull': 0.10286, 'neff_over_n': 0.285284, 'n_events': 280, 'plain_est': 2.86966e-15, 'plain_se': 2.41694e-16, 'plain_pull': -674720.0, 'plain_neff_over_n': 0.293709, 'plain_ratio': 1.75968e-05}], 'sum_w': 1.0, 'sum_w_se': 9.19101e-12, 'w_max': 8.0, 'w_min': 6.05754e-14, 'sum_w_cond': 5.82533e-11, 'sum_w_cond_se': 9.19101e-12, 'n_bulk_reaching': 0}
+   S : {'rows': [{'nu': 6.0, 'exact': 0.000258628, 'est': 0.000275942, 'se': 2.94139e-05, 'pull': 0.588632, 'neff_over_n': 0.150792, 'n_events': 267, 'plain_est': 4.1464e-08, 'plain_se': 1.19696e-08, 'plain_pull': -21603.7, 'plain_neff_over_n': 0.0345104, 'plain_ratio': 0.000160323}, {'nu': 8.0, 'exact': 1.63079e-10, 'est': 1.29078e-10, 'se': 2.1331e-11, 'pull': -1.59394, 'neff_over_n': 0.0825874, 'n_events': 133, 'plain_est': 9.65044e-15, 'plain_se': 3.51127e-15, 'plain_pull': -46441.6, 'plain_neff_over_n': 0.0225359, 'plain_ratio': 5.91766e-05}], 'sum_w': 0.0108499, 'sum_w_se': 0.00605511, 'w_max': 1.92131, 'w_min': 2.98068e-17, 'sum_w_cond': 0.0108499, 'sum_w_cond_se': 0.00605511, 'n_bulk_reaching': 0, 'npk_gt5_box': 0.0112747, 'gamma': 0.728182, 'rstar_cells': 2.73057, 'sigma0_sq': 1.0}
+   B : {'rows': [{'nu': 4.0, 'exact': 8.30243, 'est': 9.08437, 'se': 1.01047, 'pull': 0.773847, 'neff_over_n': 0.20215, 'n_events': 142, 'plain_est': 9.08437, 'plain_se': 1.01047, 'plain_pull': 0.773847, 'plain_neff_over_n': 0.20215, 'plain_ratio': 1.09418}, {'nu': 6.0, 'exact': 0.000258628, 'est': 0.0, 'se': 0.0, 'pull': nan, 'neff_over_n': 0.0, 'n_events': 0, 'plain_est': 0.0, 'plain_se': 0.0, 'plain_pull': nan, 'plain_neff_over_n': 0.0, 'plain_ratio': 0.0}, {'nu': 8.0, 'exact': 1.63079e-10, 'est': 0.0, 'se': 0.0, 'pull': nan, 'neff_over_n': 0.0, 'n_events': 0, 'plain_est': 0.0, 'plain_se': 0.0, 'plain_pull': nan, 'plain_neff_over_n': 0.0, 'plain_ratio': 0.0}], 'sum_w': 1.0, 'sum_w_se': 0.0, 'w_max': 1.0, 'w_min': 1.0, 'sum_w_cond': 0.0, 'sum_w_cond_se': 0.0, 'n_bulk_reaching': 0, 'p_max_ge_3': 1.0, 'p_max_ge_3_se': 5.59017e-08, 'var_nu0': 0.983793}
+== i0_bookkeeping_32.npy
+   err_shift : 1.77636e-15
+   err_centre : 1.11022e-16
+   err_target : 2.66454e-15
+   kappa0 : 1.0
+   norm : 1.0
+   nmodes : 1054
+   twin_modes_equal : True
+   twin_var_a : 0.975456
+   twin_var_b : 0.978156
+   twin_corr_ab : 0.065068
+   twin_nu0 : -0.00605572
+== i0_bookkeeping_64.npy
+   err_shift : 1.77636e-15
+   err_centre : 4.44089e-16
+   err_target : 8.88178e-16
+   kappa0 : 1.0
+   norm : 1.0
+   nmodes : 8538
+   twin_modes_equal : True
+   twin_var_a : 1.00424
+   twin_var_b : 1.00074
+   twin_corr_ab : 0.0141309
+   twin_nu0 : -0.0067895
+== i0_reach_128_320.npy
+   n : 128
+   nfield : 320
+   sum_w : 0.0120763
+   sum_w_se : 0.00436094
+   row6 : {'nu': 6.0, 'exact': 0.00206902, 'est': 0.00199961, 'se': 0.00010576, 'pull': -0.656363, 'neff_over_n': 0.390696, 'n_events': 199, 'plain_est': 6.66003e-07, 'plain_se': 2.29369e-07, 'plain_pull': -9017.58, 'plain_neff_over_n': 0.0258411, 'plain_ratio': 0.000321892}
+   w_max : 1.16818
+   w_min : 5.4913e-07
+   theory5 : {'npk': 0.0131779, 'npk_clipped': 0.0124582, 'dnu': 0.0121643, 'gamma': 0.539691, 'rstar_cells': 3.86849}
+   theory6 : {'npk': 7.73136e-05, 'npk_clipped': 7.11696e-05, 'dnu': 0.0145972, 'gamma': 0.539691, 'rstar_cells': 3.86849}
+   theory8 : {'npk': 1.15108e-10, 'npk_clipped': 9.8979e-11, 'dnu': 0.0194629, 'gamma': 0.539691, 'rstar_cells': 3.86849}
+== i0_reach_64_320.npy
+   n : 64
+   nfield : 320
+   sum_w : 0.00899859
+   sum_w_se : 0.00251043
+   row6 : {'nu': 6.0, 'exact': 0.000258628, 'est': 0.000239249, 'se': 1.33189e-05, 'pull': -1.45501, 'neff_over_n': 0.356866, 'n_events': 193, 'plain_est': 6.77357e-08, 'plain_se': 1.48546e-08, 'plain_pull': -17406.1, 'plain_neff_over_n': 0.0596253, 'plain_ratio': 0.000261904}
+   w_max : 0.751261
+   w_min : 5.14984e-07
+   theory5 : {'npk': 0.0112747, 'npk_clipped': 0.00918586, 'dnu': 0.044448, 'gamma': 0.728182, 'rstar_cells': 2.73057}
+   theory6 : {'npk': 6.71337e-05, 'npk_clipped': 4.95721e-05, 'dnu': 0.0533376, 'gamma': 0.728182, 'rstar_cells': 2.73057}
+   theory8 : {'npk': 1.00475e-10, 'npk_clipped': 5.77671e-11, 'dnu': 0.0711168, 'gamma': 0.728182, 'rstar_cells': 2.73057}
+== ta1_128_8_500.npy
+   n : 128
+   s_cells : 8
+   mu : 0.5
+   r_over_s : <array (61,)>
+   c : <array (61,)>
+   c_exact : <array (61,)>
+   cl : <array (61,)>
+   cl_exact : <array (61,)>
+   cbl : <array (61,)>
+   cbl_exact : <array (61,)>
+   zbar : <array (61,)>
+   zbar_exact : <array (61,)>
+   err_c : 2.22045e-16
+   err_cl : 3.88578e-16
+   err_cbl : 2.22738e-14
+   err_dzbar : 2.22045e-16
+   cbar_nl : 0.30405
+   cbar_nl_exact : 0.30405
+   err_cbar_nl : 1.11022e-16
+   err_map : 8.88178e-16
+   areal_rm : 0.106238
+   areal_rm_exact : 0.106238
+== ta1_64_2_500.npy
+   n : 64
+   s_cells : 2
+   mu : 0.5
+   r_over_s : <array (61,)>
+   c : <array (61,)>
+   c_exact : <array (61,)>
+   cl : <array (61,)>
+   cl_exact : <array (61,)>
+   cbl : <array (61,)>
+   cbl_exact : <array (61,)>
+   zbar : <array (61,)>
+   zbar_exact : <array (61,)>
+   err_c : 6.61045e-10
+   err_cl : 7.21963e-10
+   err_cbl : 6.29088e-10
+   err_dzbar : 4.22602e-10
+   cbar_nl : 0.30405
+   cbar_nl_exact : 0.30405
+   err_cbar_nl : 2.19051e-11
+   err_map : 1.45501e-10
+   areal_rm : 0.0531189
+   areal_rm_exact : 0.0531189
+== ta1_64_4_500.npy
+   n : 64
+   s_cells : 4
+   mu : 0.5
+   r_over_s : <array (61,)>
+   c : <array (61,)>
+   c_exact : <array (61,)>
+   cl : <array (61,)>
+   cl_exact : <array (61,)>
+   cbl : <array (61,)>
+   cbl_exact : <array (61,)>
+   zbar : <array (61,)>
+   zbar_exact : <array (61,)>
+   err_c : 1.94289e-16
+   err_cl : 3.33067e-16
+   err_cbl : 2.2253e-14
+   err_dzbar : 2.22045e-16
+   cbar_nl : 0.30405
+   cbar_nl_exact : 0.30405
+   err_cbar_nl : 1.11022e-16
+   err_map : 9.4369e-16
+   areal_rm : 0.106238
+   areal_rm_exact : 0.106238
+== ta2_64_4.npy
+   mu : <array (33,)>
+   rs_over_s : <array (33,)>
+   cl : <array (33,)>
+   c : <array (33,)>
+   cl_max : <array (33,)>
+   min_1prz : <array (33,)>
+   cl_exact : <array (33,)>
+   c_exact : <array (33,)>
+   type2 : <array (33,)>
+   type2_exact : <array (33,)>
+   type2_geom : <array (33,)>
+== ta3_32.npy
+   n : 32
+   err_map : {'zbar': 3.08087e-15, 'cl': 1.01585e-14, 'cbl': 3.96905e-15}
+   err_prof : {'zbar': 1.35308e-16, 'cl': 2.16493e-15, 'cbl': 5.55112e-16, 'dcl': 2.4869e-14, 'd2cl': 3.00426e-13}
+   quad : {'j0': 3.66113e-15, 'g': 5.48501e-11, 'gbar': 4.996e-15}
+   y : <array (41,)>
+   kern_num : <array (3, 41)>
+   kern_exact : <array (3, 41)>
+== ta3_64.npy
+   n : 64
+   err_map : {'zbar': 3.31679e-15, 'cl': 1.03667e-14, 'cbl': 5.60663e-15}
+   err_prof : {'zbar': 2.48065e-16, 'cl': 3.10862e-15, 'cbl': 1.08247e-15, 'dcl': 4.92939e-14, 'd2cl': 1.5774e-12}
+   quad : {'j0': 3.66113e-15, 'g': 5.48501e-11, 'gbar': 4.996e-15}
+   y : <array (41,)>
+   kern_num : <array (3, 41)>
+   kern_exact : <array (3, 41)>
+== ta4_128_4.npy
+   n : 128
+   order : 4
+   r_over_s : <array (48,)>
+   c_r : <array (48,)>
+   c_w : <array (48,)>
+   c_spec : <array (48,)>
+   c_exact : <array (48,)>
+   err_cr : 6.00821e-05
+   err_cw : 2.14262e-05
+   err_ricci : 0.000697358
+   err_ricci_flat : 4.00838e-05
+   diff_general_flat : 0.000657274
+   err_area : 1.26268e-08
+== ta4_64_4.npy
+   n : 64
+   order : 4
+   r_over_s : <array (48,)>
+   c_r : <array (48,)>
+   c_w : <array (48,)>
+   c_spec : <array (48,)>
+   c_exact : <array (48,)>
+   err_cr : 0.000944295
+   err_cw : 0.000347944
+   err_ricci : 0.00965833
+   err_ricci_flat : 0.000618035
+   diff_general_flat : 0.00904029
+   err_area : 1.31429e-06
+== ta4_tensor_64.npy
+   eps : [0.   0.01 0.02 0.04]
+   dcr_rm : [-0.0004 -0.0004 -0.0004 -0.0004]
+   dcw_rm : [ 5.0577e-05  2.6141e-05 -4.7193e-05 -3.4092e-04]
+   dcr_max : [0.0012 0.0012 0.0012 0.0011]
+   dcw_max : [0.0008 0.0008 0.0009 0.0012]
+== ta5_128.npy
+   n : 128
+   n_found : 2
+   n_edge : 0
+   n_removed : 0
+   rm_over_s_exact : 1.77513
+   rows : [{'s_cells': 5.0, 'mu': 0.6, 'rm_exact_cells': 8.87566, 'fit': {'dx_cells': 0.00210069, 'rm_cells': 8.88662, 'rm_rel': 0.0012344, 'value': 0.521506, 'cbl': 0.521553, 'rshell_over_s': 1.41421, 'q': 2.29749, 'type': 1, 'cl_shell': 0.588607, 'cbar_nl': 0.375292}, 'polish': {'dx_cells': 5.05008e-07, 'rm_cells': 8.87566, 'rm_rel': -7.50238e-09, 'value': 0.521555, 'cbl': 0.521555, 'rshell_over_s': 1.41421, 'q': 2.29749, 'type': 1, 'cl_shell': 0.588607, 'cbar_nl': 0.375193}, 'q_exact': 2.29749, 'cbl_exact': 0.521555}, {'s_cells': 8.0, 'mu': 0.45, 'rm_exact_cells': 14.2011, 'fit': {'dx_cells': 6.69726e-05, 'rm_cells': 14.1874, 'rm_rel': -0.000960623, 'value': 0.391101, 'cbl': 0.391166, 'rshell_over_s': 1.41421, 'q': 1.79156, 'type': 1, 'cl_shell': 0.441455, 'cbar_nl': 0.30949}, 'polish': {'dx_cells': 1.36074e-06, 'rm_cells': 14.2011, 'rm_rel': 5.71149e-09, 'value': 0.391166, 'cbl': 0.391166, 'rshell_over_s': 1.41421, 'q': 1.79156, 'type': 1, 'cl_shell': 0.441455, 'cbar_nl': 0.30954}, 'q_exact': 1.79156, 'cbl_exact': 0.391166}]
+   radii_cells : <array (25,)>
+   q_small_amplitude : 1.00011
+== ta5_64.npy
+   n : 64
+   n_found : 2
+   n_edge : 0
+   n_removed : 0
+   rm_over_s_exact : 1.77513
+   rows : [{'s_cells': 2.5, 'mu': 0.6, 'rm_exact_cells': 4.43783, 'fit': {'dx_cells': 0.00373504, 'rm_cells': 4.45167, 'rm_rel': 0.00311792, 'value': 0.52102, 'cbl': 0.521546, 'rshell_over_s': 1.41421, 'q': 2.29748, 'type': 1, 'cl_shell': 0.588606, 'cbar_nl': 0.375441}, 'polish': {'dx_cells': 2.65361e-07, 'rm_cells': 4.43783, 'rm_rel': 1.47826e-08, 'value': 0.521555, 'cbl': 0.521555, 'rshell_over_s': 1.41421, 'q': 2.29749, 'type': 1, 'cl_shell': 0.588607, 'cbar_nl': 0.375193}, 'q_exact': 2.29749, 'cbl_exact': 0.521555}, {'s_cells': 4.0, 'mu': 0.45, 'rm_exact_cells': 7.10053, 'fit': {'dx_cells': 0.00094257, 'rm_cells': 7.10175, 'rm_rel': 0.000171563, 'value': 0.391094, 'cbl': 0.391166, 'rshell_over_s': 1.41421, 'q': 1.79156, 'type': 1, 'cl_shell': 0.441455, 'cbar_nl': 0.309549}, 'polish': {'dx_cells': 4.46164e-07, 'rm_cells': 7.10053, 'rm_rel': 3.41094e-08, 'value': 0.391166, 'cbl': 0.391166, 'rshell_over_s': 1.41421, 'q': 1.79156, 'type': 1, 'cl_shell': 0.441455, 'cbar_nl': 0.30954}, 'q_exact': 1.79156, 'cbl_exact': 0.391166}]
+   radii_cells : <array (18,)>
+   q_small_amplitude : 1.00011
+== ta6_128_16_48.npy
+   n : 128
+   nmax : 16
+   nreal : 48
+   nus : [-inf   0.   1.   2.   3.]
+   mean : [206.5    202.75   165.0833  72.4583  10.8125]
+   se : [2.2007 2.197  1.524  0.9657 0.4761]
+   theory : [208.6233 204.9171 166.9742  73.0341  11.9128]
+   pull : [-0.9649 -0.9864 -1.2408 -0.5962 -2.3112]
+   gamma : 0.728182
+   rstar_cells : 5.46115
+   total_integrated : 208.623
+   total_closed : 208.623
+   var_mean : 0.985716
+== ta6_64_16_48.npy
+   n : 64
+   nmax : 16
+   nreal : 48
+   nus : [-inf   0.   1.   2.   3.]
+   mean : [182.6667 180.3542 150.6875  67.5      9.9792]
+   se : [1.8841 1.9096 1.3806 0.839  0.4741]
+   theory : [208.6233 204.9171 166.9742  73.0341  11.9128]
+   pull : [-13.7765 -12.8626 -11.7965  -6.5962  -4.0789]
+   gamma : 0.728182
+   rstar_cells : 2.73057
+   total_integrated : 208.623
+   total_closed : 208.623
+   var_mean : 0.985716
+== ta7.npy
+   q : <array (121,)>
+   delta_c : <array (121,)>
+   lim0 : 0.4
+   liminf : 0.666667
+   q_mid : <array (31,)>
+   series_minus_gamma : <array (31,)>
+   delta_c_q1 : 0.489191
+   cl_c : [0.4901 0.6667 0.8724 0.9117]
+== ta8_200.npy
+   lo : [ 5.  6.  7.  8.  9. 10.]
+   per : 32
+   rows : [{'w_c': 0.1, 'nu_c': 8.0, 'exact': 8.5813e-16, 'exact_full': 8.5813e-16, 'beta': 5.36794e-16, 'se': 2.41141e-16, 'pull': -1.33257, 'n_eff': 4.70399, 'n_events': 94, 'events_s': array([ 0,  0,  1, 29, 32, 32]), 'p_upper95_s': array([0.0938, 0.0938,    nan,    nan,    nan,    nan]), 'boot': array([-15.5044, -15.2814, -15.1112]), 'boot_zero': 0.0, 'fit_nu_c': 8.0635, 'fit_w_c': 0.0975587, 'fit_cov': array([[0.0016, 0.0048],
+       [0.0048, 0.1572]]), 'fit_beta': 5.05974e-16, 'rep_mean': 8.58179e-16, 'rep_sem': 2.61637e-17, 'rep_cover3': 0.915, 'rep_log10_std': 0.192384, 'rep_ests': '<array (200,)>', 'rep_ses': '<array (200,)>', 'curve': {'nu': '<array (24,)>', 'p': '<array (24,)>', 'lo': '<array (24,)>', 'hi': '<array (24,)>', 'n': '<array (24,)>', 'k': '<array (24,)>'}}, {'w_c': 0.2, 'nu_c': 8.0, 'exact': 2.17089e-15, 'exact_full': 2.17089e-15, 'beta': 1.04027e-15, 'se': 4.31939e-16, 'pull': -2.61754, 'n_eff': 5.39373, 'n_events': 97, 'events_s': array([ 0,  0,  3, 30, 32, 32]), 'p_upper95_s': array([0.0938, 0.0938,    nan,    nan,    nan,    nan]), 'boot': array([-15.2122, -15.0003, -14.8349]), 'boot_zero': 0.0, 'fit_nu_c': 7.95818, 'fit_w_c': 0.175142, 'fit_cov': array([[ 0.0043, -0.0037],
+       [-0.0037,  0.0849]]), 'fit_beta': 2.27318e-15, 'rep_mean': 2.04272e-15, 'rep_sem': 1.61422e-16, 'rep_cover3': 0.795, 'rep_log10_std': 0.327826, 'rep_ests': '<array (200,)>', 'rep_ses': '<array (200,)>', 'curve': {'nu': '<array (24,)>', 'p': '<array (24,)>', 'lo': '<array (24,)>', 'hi': '<array (24,)>', 'n': '<array (24,)>', 'k': '<array (24,)>'}}, {'w_c': 0.3, 'nu_c': 8.0, 'exact': 9.10958e-15, 'exact_full': 9.10958e-15, 'beta': 1.89243e-15, 'se': 9.65389e-16, 'pull': -7.4759, 'n_eff': 3.60489, 'n_events': 96, 'events_s': array([ 0,  0,  4, 28, 32, 32]), 'p_upper95_s': array([0.0938, 0.0938,    nan,    nan,    nan,    nan]), 'boot': array([-15.0129, -14.7441, -14.5466]), 'boot_zero': 0.0, 'fit_nu_c': 8.04102, 'fit_w_c': 0.242924, 'fit_cov': array([[ 0.004 , -0.0002],
+       [-0.0002,  0.0567]]), 'fit_beta': 2.77517e-15, 'rep_mean': 8.79232e-15, 'rep_sem': 1.00633e-15, 'rep_cover3': 0.535, 'rep_log10_std': 0.478948, 'rep_ests': '<array (200,)>', 'rep_ses': '<array (200,)>', 'curve': {'nu': '<array (24,)>', 'p': '<array (24,)>', 'lo': '<array (24,)>', 'hi': '<array (24,)>', 'n': '<array (24,)>', 'k': '<array (24,)>'}}]
+== ta8v_200_16.npy
+   lo : [6.5  6.75 7.   7.25 7.5  7.75 8.   8.25 8.5  8.75 9.   9.25]
+   per : 16
+   rows : [{'w_c': 0.1, 'exact': 8.58129e-16, 'exact_full': 8.5813e-16, 'rep_mean': 8.77709e-16, 'rep_sem': 2.2955e-17, 'rep_cover3': 0.93, 'rep_log10_std': 0.143899, 'rep_median_ratio': 0.946194, 'n': 192}, {'w_c': 0.2, 'exact': 2.17089e-15, 'exact_full': 2.17089e-15, 'rep_mean': 2.0637e-15, 'rep_sem': 8.54116e-17, 'rep_cover3': 0.83, 'rep_log10_std': 0.220972, 'rep_median_ratio': 0.824, 'n': 192}, {'w_c': 0.3, 'exact': 9.10305e-15, 'exact_full': 9.10958e-15, 'rep_mean': 8.77821e-15, 'rep_sem': 7.42106e-16, 'rep_cover3': 0.625, 'rep_log10_std': 0.373065, 'rep_median_ratio': 0.605918, 'n': 192}]
+== ta8v_200_64.npy
+   lo : [6.5  6.75 7.   7.25 7.5  7.75 8.   8.25 8.5  8.75 9.   9.25]
+   per : 64
+   rows : [{'w_c': 0.1, 'exact': 8.58129e-16, 'exact_full': 8.5813e-16, 'rep_mean': 8.4819e-16, 'rep_sem': 9.26575e-18, 'rep_cover3': 0.97, 'rep_log10_std': 0.0664801, 'rep_median_ratio': 0.969661, 'n': 768}, {'w_c': 0.2, 'exact': 2.17089e-15, 'exact_full': 2.17089e-15, 'rep_mean': 2.15405e-15, 'rep_sem': 4.49918e-17, 'rep_cover3': 0.925, 'rep_log10_std': 0.122161, 'rep_median_ratio': 0.965039, 'n': 768}, {'w_c': 0.3, 'exact': 9.10305e-15, 'exact_full': 9.10958e-15, 'rep_mean': 9.07124e-15, 'rep_sem': 5.80487e-16, 'rep_cover3': 0.78, 'rep_log10_std': 0.247733, 'rep_median_ratio': 0.816226, 'n': 768}]

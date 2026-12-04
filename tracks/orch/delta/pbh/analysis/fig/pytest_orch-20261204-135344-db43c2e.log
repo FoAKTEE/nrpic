@@ -1,0 +1,82 @@
+...F..........................FF....xx..xx.F..                           [100%]
+=================================== FAILURES ===================================
+___________________ test_ta8_sigmoid_one_seed_within_3se[2] ____________________
+
+i = 2
+
+    @pytest.mark.parametrize("i", [0, 1, 2])
+    def test_ta8_sigmoid_one_seed_within_3se(i):
+        row = cases.ta8(200)["rows"][i]                       # w_c = 0.1, 0.2, 0.3
+>       assert abs(row["pull"]) < 3.0, (row["w_c"], row["pull"])
+E       AssertionError: (0.3, -7.475902867610247)
+E       assert 7.475902867610247 < 3.0
+E        +  where 7.475902867610247 = abs(-7.475902867610247)
+
+tests/test_abundance.py:27: AssertionError
+__________________________ test_i0_sum_of_weights[64] __________________________
+
+n = 64
+
+    @pytest.mark.parametrize("n", MESHES)
+    def test_i0_sum_of_weights(n):
+        r = cases.i0(n, NFIELD)
+        for key in ("W", "F4", "F6", "F8"):
+>           assert abs(r[key]["sum_w"] - 1.0) < 3.0 * r[key]["sum_w_se"], (key, r[key]["sum_w"], r[key]["sum_w_se"])
+E           AssertionError: ('F6', 1.0000549295967216, 9.890435053230286e-06)
+E           assert 5.492959672159792e-05 < (3.0 * 9.890435053230286e-06)
+E            +  where 5.492959672159792e-05 = abs((1.0000549295967216 - 1.0))
+
+tests/test_weights.py:35: AssertionError
+_________________________ test_i0_sum_of_weights[128] __________________________
+
+n = 128
+
+    @pytest.mark.parametrize("n", MESHES)
+    def test_i0_sum_of_weights(n):
+        r = cases.i0(n, NFIELD)
+        for key in ("W", "F4", "F6", "F8"):
+>           assert abs(r[key]["sum_w"] - 1.0) < 3.0 * r[key]["sum_w_se"], (key, r[key]["sum_w"], r[key]["sum_w_se"])
+E           AssertionError: ('F6', 1.000042086860431, 7.846535324478086e-06)
+E           assert 4.208686043094545e-05 < (3.0 * 7.846535324478086e-06)
+E            +  where 4.208686043094545e-05 = abs((1.000042086860431 - 1.0))
+
+tests/test_weights.py:35: AssertionError
+__________________________ test_i0_strata_alone[128] ___________________________
+
+n = 128
+
+    @pytest.mark.parametrize("n", MESHES)
+    def test_i0_strata_alone(n):
+        """Without unconditioned members: still unbiased for thresholds inside the support; the sum of weights is
+        the probability that the box reaches the support, not 1."""
+        r = cases.i0(n, NFIELD)
+        s = r["S"]
+        for row in s["rows"]:
+            assert abs(row["pull"]) < 3.0, row
+        assert s["sum_w"] < 0.5
+        ratio = s["sum_w"] / s["npk_gt5_box"]
+>       assert 0.6 < ratio < 1.05, (s["sum_w"], s["sum_w_se"], s["npk_gt5_box"])
+E       AssertionError: (0.006843263628566426, 0.0019781345109943383, 0.013177860272385912)
+E       assert 0.6 < 0.5193000598819842
+
+tests/test_weights.py:87: AssertionError
+=============================== warnings summary ===============================
+tests/test_peaks.py::test_bbks_total_consistency
+tests/test_peaks.py::test_ta6_peak_density_fine_mesh
+tests/test_peaks.py::test_ta6_coarse_mesh_recorded
+  /work/hdd/bfvt/hwang57/nrpic/wt/pbh-analysis/tracks/orch/delta/pbh/analysis/peaks.py:217: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+    the requested tolerance from being achieved.  The error may be 
+    underestimated.
+    val, _ = integrate.quad(lambda x: bbks_f(x) * np.exp(-(x - w) ** 2 / (2 * s2)), lo, hi, epsabs=0, epsrel=1e-11,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+XFAIL tests/test_weights.py::test_i0_neff_clause_as_written_wide[64] - JOURNAL entry 2: with seven strata the clause n_eff/n > 0.2 of I0 is predicted to fail as written (n counts all members)
+XFAIL tests/test_weights.py::test_i0_neff_clause_as_written_wide[128] - JOURNAL entry 2: with seven strata the clause n_eff/n > 0.2 of I0 is predicted to fail as written (n counts all members)
+XFAIL tests/test_weights.py::test_i0_plain_weight_clause_as_written[64] - JOURNAL entry 2: P-0's clause 'the plain weight's n_eff/n is below 0.01' is predicted to fail as written: the sample holds none of the rare heavy members
+XFAIL tests/test_weights.py::test_i0_plain_weight_clause_as_written[128] - JOURNAL entry 2: P-0's clause 'the plain weight's n_eff/n is below 0.01' is predicted to fail as written: the sample holds none of the rare heavy members
+FAILED tests/test_abundance.py::test_ta8_sigmoid_one_seed_within_3se[2] - Ass...
+FAILED tests/test_weights.py::test_i0_sum_of_weights[64] - AssertionError: ('...
+FAILED tests/test_weights.py::test_i0_sum_of_weights[128] - AssertionError: (...
+FAILED tests/test_weights.py::test_i0_strata_alone[128] - AssertionError: (0....
+4 failed, 38 passed, 4 xfailed, 3 warnings in 363.59s (0:06:03)
