@@ -1,0 +1,110 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261204-004225-b52fb4d",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "sf-mpi P7: wall time of 50 steps at 64 cells in 16^3 MeshBlocks on 1, 2, 4, 6 ranks (8 ranks pinned to 6 cores), one run at a time",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "tracks/core/analysis/sf_mpi/t_mpi.py",
+    "$NRPIC_RUN_DIR",
+    "--serial",
+    "/data/haiyangw/nrpic/wt/core-s1/.work/build_cpu_sfmpi/src/athena",
+    "--mpi",
+    "/data/haiyangw/nrpic/wt/core-s1/.work/build_cpu_mpi_sfmpi/src/athena",
+    "--groups",
+    "timing",
+    "--cores",
+    "6"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "b52fb4d0231a3cb4a1a523504b701b573d11dcba",
+    "branch": "core/sf-mpi",
+    "dirty": false,
+    "merge_base_main": "791ba29c29191fa9c9d3c8813b3bd869289ea3fa",
+    "worktree": "wt/core-s1"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "040b34837b3725dc9a2a7e457d99262093c965ddbe35bf73fc056adca7f8ed99",
+    "machine_file_sha256": "74821f6262cded3406ddb1a5e2307e0e4b2bb54a8845261b06abe69997d67148",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s1/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/sf_mpi/t_mpi.py",
+      "role": "argv",
+      "sha256": "a64e3dd39c89e3aea4377214b558912deb7c7e9f2c8e274814f83fc45752775a",
+      "bytes": 31501,
+      "tracked": true
+    },
+    {
+      "path": ".work/build_cpu_sfmpi/src/athena",
+      "role": "argv",
+      "sha256": "3c60efdde704ae8d29b9dcc2afb0b5f7041cef9daa16f0e7853789d3fff4e7a4",
+      "bytes": 288867776,
+      "tracked": false
+    },
+    {
+      "path": ".work/build_cpu_mpi_sfmpi/src/athena",
+      "role": "argv",
+      "sha256": "b9eb0ce96ca11f1f8e144c264f88e9e0f1042548677f697d64a8a7043d2f3eff",
+      "bytes": 297276080,
+      "tracked": false
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 6,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261204-004225-b52fb4d",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-04T00:42:29Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7366,
+    "gpu_hours_reserved": 1.2,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 2050,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
