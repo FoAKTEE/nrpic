@@ -200,3 +200,18 @@ deviating by more than 1e-2, or (2) by more than 1e-6 relative.
   0.95467-1.10348; largest difference 1.3e-4. The projector-dependence numbers and the E-bump bins of that run used
   the wrong normalisation and are not used; the script now compares per-vector means (lead / (2 pi)^3, mine / count)
   and is rerun. Prediction for the rerun: low-shell per-vector ratios 1 within 1e-3; (2)-(5) unchanged.
+- Rerun E-20261204-135251-0abafa5 (completed): (1) HOLDS now: per-vector ratios lead/mine on |n|^2 <= 16 are 1 within
+  1.6e-7 (E), 7e-8 (O), 1.6e-8 (TT128); (2)-(5) unchanged. On the band (face/generic, 16 < |n| <= 32) the two
+  projectors give the same E to 1e-4 (0.99987-1.0001) and the same O to 4 per cent (0.99984-1.0385, median 1.004);
+  only the 128^3 reference member's TT power depends on the projector (0.987-40.7, median 1.295). So the difference
+  between my (b) numbers and the lead's lies entirely in the 128^3 leak under the two projectors. `fig_compare_lead.png`
+  looked at (left panel: E and O on the line at 1 to |n| = 64, TT128 spreading above 1 from |n| about 10).
+  Per-vector medians of E on face/generic fall monotonically from 4.5e-31 (|n| 10-12) to 1.1e-32 (32-34), and agree
+  with the lead's to 1e-5: no bump per vector.
+- Prediction for one more comparison run (extended script, same inputs): the lead's open question "bump of E on
+  face/generic at |n| 20-32: second-order stencil leak or induced?" is answered by E256 against B128 (the second-order
+  part solved from the 128^3 amplitude pair): a stencil leak would differ by orders of magnitude between the meshes
+  (as the first-order one does, 1e3), induced power would agree. I expect E256/B128 on face/generic 20 < |n| <= 32 with
+  median within 0.9-1.1 (my figure of run E-20261204-134902-94ecb55, bottom left, already shows the points near 1).
+  Refuted by a median outside 0.5-2. Also the like-for-like 128^3 crossover (first face/generic class-shell with
+  A128 > B128): expected near |n| = 11-13.

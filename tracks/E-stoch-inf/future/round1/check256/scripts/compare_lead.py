@@ -121,6 +121,21 @@ def main():
                                            / res["norm_E_low"]["median"])
         bump.append(row)
     res["E_per_vector_bins"] = bump
+    # the lead's open question (entry 8): is E on face/generic 20 < |n| <= 32 induced or a leak?
+    # a second-order stencil leak would differ between meshes by orders of magnitude, so E256
+    # against the 128^3 amplitude-pair second-order part B128 answers it
+    for grp, cl in (("fg", ("face", "generic")), ("ab", ("axis", "body"))):
+        for lo, hi in ((0, 10), (10, 20), (20, 32)):
+            sel = [k for k in keys if k[1] in cl and lo**2 < k[0] <= hi**2 and mine[k].get("tt_B", 0) > 0]
+            q = np.array([mine[k]["tt_E"]/mine[k]["tt_B"] for k in sel])
+            if len(q):
+                res[f"E256_over_B128_{grp}_{lo}_{hi}"] = dict(
+                    n=len(q), median=float(np.median(q)), p10=float(np.percentile(q, 10)),
+                    p90=float(np.percentile(q, 90)), min=float(q.min()), max=float(q.max()))
+    # like-for-like crossover at 128^3: first face/generic class-shell with A128 > B128
+    first128 = next((k for k in fg if mine[k].get("tt_A", 0) > mine[k].get("tt_B", np.inf)), None)
+    res["first_A128_gt_B128_face_generic"] = None if first128 is None else dict(
+        n2=first128[0], cls=first128[1], absn=float(np.sqrt(first128[0])))
     with open(os.path.join(a.out, "compare_lead.json"), "w") as fp:
         json.dump(res, fp, indent=1, default=lambda o: list(o) if isinstance(o, tuple) else str(o))
     print(json.dumps(res, indent=1, default=lambda o: list(o) if isinstance(o, tuple) else str(o)))
