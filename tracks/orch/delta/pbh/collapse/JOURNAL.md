@@ -407,3 +407,9 @@ known to be wrong and will be recorded as failed. To be relayed to the C1 agent:
 **Rule change received (AGENT_RULES.md at delta/port 67c865014): nothing is deleted, own files included;
 `ulimit -c 0` before every run.** Applied from here on. Earlier in this session I removed one temporary
 launcher of my own from scratch/orch (before the rule).
+
+**12:09 CST, before the second F6 run.** The first (orch-20261204-180603-5e3c97f, outcome in entry 10) wrote
+the 256^3 file only for the peak above threshold. Rerun with 256^3 for both. Prediction: the three files
+written again (above 64, above 256, below 64) have the checksums of the first run (the writer is
+deterministic at 8 threads); below threshold from the 256^3 file the finest-level residual at the centre
+is below 5e-3 (above gave 5.6e-3; the profile is less steep).

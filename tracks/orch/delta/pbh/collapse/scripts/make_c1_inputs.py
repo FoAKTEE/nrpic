@@ -250,7 +250,7 @@ def make_f6(out, workers, sizes=(64, 128, 256)):
         tab = qf.table(q, fac * dc)
         r = dict(C_m=fac * dc, zeta_centre=float(tab["zeta"][0]), R_m_over_r_m=float(tab["R_m"]))
         for n in sizes:
-            if fac != 1.2 and n != 64:
+            if fac != 1.2 and n not in (64, 256):
                 continue
             t0 = time.time()
             try:
@@ -272,7 +272,7 @@ def make_f6(out, workers, sizes=(64, 128, 256)):
             for name, centre, hf in (("centre_L4", (0.0, 0.0, 0.0), L / 1024), ("centre_L2", (0.0, 0.0, 0.0), L / 256),
                                      ("at_rm_L2", (r_m, 0.0, 0.0), L / 256), ("at_rm_L1", (r_m, 0.0, 0.0), L / 128)):
                 e["interp_" + name] = patch_constraints(d, n, L, centre, hf)
-            if n in (64, 256) and fac == 1.2 or n == 64:
+            if n in (64, 256):
                 fn = os.path.join(out, f"f6_q1_{tag}_n{n}.nrcosmo2")
                 nc.write_data(fn, d)
                 e["file"], e["sha256"] = os.path.basename(fn), nc.sha256(fn)
