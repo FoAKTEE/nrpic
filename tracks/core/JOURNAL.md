@@ -5569,3 +5569,14 @@ All on processors, each a registered run (nrpic-run, launcher local), in this or
 
 No prediction failed in substance; one count of mine was wrong (M6: "24 files", the list has 19). No cause is named
 for anything, since nothing failed.
+
+### Close of batch 76 (05:45 PST)
+
+Done: `core/delta-port` merged into core/nrpic (819e88b98; scripts and texts only; `git diff 1dd5d86ce HEAD --stat --
+athenak/src python/nrpic` empty); M1 to M6 held on the merged tree (runs in step 3); the published executables of
+core-v0.14 unchanged (19 of 19); `interfaces/run_scripts.md` (merge note, section 8) and `interfaces/mpi.md` 7.1 in
+merged form; one line at the end of RELEASE-v0.14.md (first line untouched: RELEASED). Analysis scripts in
+`analysis/delta_port_merge/`. Failed prediction on record: M6's count (24 for 19). The harness self-tests left their
+scratch repositories under `scratch/harness/` (fixture's own place; nothing deleted). No card used, no queue entry, no
+local run of this session still running. Disk: 0.17 GB under scratch/core for the seven runs (M3's 153 MB of outputs
+and restart files is the largest; `du -sh`). Post to orch with the head and the empty diff.
