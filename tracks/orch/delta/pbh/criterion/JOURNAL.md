@@ -1,0 +1,140 @@
+# Journal: CRITERION, the collapse criterion on lattice peaks (PBH program on Delta)
+
+Worktree `wt/pbh-criterion`, branch `delta/pbh-criterion` (from `delta/port` 7f53c3df8).
+Predictions are written BEFORE the run that tests them; outcomes after; failures kept, never rewritten.
+Debug passes are not results and are named as such. Labels: [DERIVED] here, [BACKGROUND] standard,
+[JUDGEMENT], [ESTIMATE]; literature statements carry `\verify{}` and were written from memory (nothing fetched).
+
+## Entry 0 (2026-12-04 12:50 CST): what was read, what the finding is, the plan
+
+Read in full: AGENT_RULES.md; `th2/JOURNAL.md` (entries 0 to 7; run C = entry 5,
+`orch-20261204-172246-046b69b`), `th2/scripts/{run_beta,th2_lat}.py`, `th2/results/beta_members_1e-2.json`
+(structure); `m1/JOURNAL.md` entries 0, 1, 4 to 7, 12, 16, 17, `m1/scripts/m1_gauss.py`,
+`m1/results/m1_build.json` (key `gauss`); `analysis/{compaction,peaks,threshold,abundance,ricci_compaction,
+weights,make_shift}.py`; DESIGN 2 (all), 3.3, 14; `screen/JOURNAL.md` entries 0, 6 to 9, `screen/screen.py`
+(set-up and reference route); `collapse/README.md` section 5 (the collapse leg measures, per peak, the critical
+amplitude lambda_c of the family zeta -> lambda zeta).
+
+**The finding to check (TH-2 entry 5).** 86 conditioned members, nu_t = 5.5 to 9, P_max = 1e-2: the pipeline
+(find_peaks, polish, characterise, `threshold.classify(criterion="averaged")`) gives 54 (R0) to 67 (R3)
+"collapsing" members with no trend in nu, probit widths 4 to 12. Stated cause: the non-linear averaged
+compaction of the located peak sits at 0.39 to 0.42 (scatter 0.02 to 0.03) while its linear Cbar_l runs from
+0.65 to 0.94.
+
+**Two things I noticed while reading, before any run of mine.**
+
+1. *The pipeline and the M1 agent average inside different radii.* `m1_gauss.profile_at` takes r_m = the first
+   maximum of C_l(r) of the mean profile (r_m k_p = 2.44) and averages C inside it; `peaks.characterise` +
+   `threshold.classify` average inside the radius that maximises the LINEAR average Cbar_l over r (for the
+   Gaussian mean profile conditioned at r_0 that is r_0 itself, r_0 k_p = 2.89 [DERIVED: d cov(r, r_0)/dr =
+   (1/2) d sigma^2/dr = 0 at r_0]). The literature's r_m is the maximum of C(r) \verify{Escriva, Germani,
+   Sheth, arXiv:1907.13311: r_m is the location of the maximum of the compaction function and the average is
+   taken inside it; Musco, arXiv:1809.02127 for r_m}. So "the averaged criterion, where it is known to work"
+   (M1's mean profile) and "the averaged criterion as implemented" are not the same functional.
+
+2. *On M1's own mean profile the crossing Cbar = 2/5 is almost a tangency* [DERIVED from three numbers of
+   `m1_build.json`, key 1e-2/gauss/128/mean_profile, by hand]. The file gives Cbar at three amplitudes of the
+   same profile: 0.38459 at nu = 6.8909 (its `shell` point), 0.39964 at 8.2870 (`shellq`), 0.40000 at 8.3790
+   (`avg`). Slopes: d Cbar/d ln a = 0.0816 between the first two, 0.0325 between the last two. A parabola in
+   ln a through the three has its maximum at a/a_c about 1.06 with Cbar_max about 0.401. The type-II amplitude
+   of that profile is a/a_c = (4/3)/1.0608 = 1.257.
+   Reason [DERIVED]: the areal weight is R^2 dR = r^2 e^{3 zeta} (1 - (3/4) C_l) dr. As C_l(r_m) -> 4/3 the
+   weight of the shell where C is largest goes to zero, and e^{3 zeta} moves the weight to the centre where C
+   is small. For a homogeneous core (C proportional to R^2 in areal radius up to R_m, the q -> infinity member
+   of the basis of arXiv:1907.13311) the areal average is (3/5) C(r_m), which reaches 2/5 only AT the type-II
+   limit C = 2/3: **2/5 = (3/5)(2/3) is the largest value the averaged compaction of a top-hat can take.**
+   Profiles whose C(R) is as concentrated towards the edge as a top-hat or more can only touch 2/5, or never
+   reach it. M1's critical profile has Cbar/C(r_m) = 0.400/0.639 = 0.626, against 0.600 for the top-hat and
+   0.818 for the q = 1 basis profile [DERIVED: 3 e int_0^1 x^4 e^{-x^2} dx = 0.8177].
+
+So I expect the finding to be TRUE and its cause to be a property of the criterion on these profiles, not a
+bug and not lattice noise; and I expect the pipeline's radius to make it worse. Predictions below.
+
+**Plan.** My own code (`criterion/scripts/crit_lib.py`): Fourier representation of a periodic map; maximum of
+Cbar_l over (x, r) by a Newton iteration on the exact Fourier sum (value, gradient, Hessian analytic); profile
+about the centre from shell sums with my own kernel formulas (derived in the file header); C from
+(2/3)[1 - (1 + r zeta_bar')^2]; areal average by the trapezoid rule in the variable R^3 (signed, so a throat
+needs no special case); the scaling family zeta -> lambda zeta evaluated on the same profile. A second,
+kernel-free route (zeta sampled on spheres in real space by spline interpolation, radial derivative by a
+spline) checks the definitions on a subset. From the pipeline I take only field synthesis (`th2_lat.Lattice`
+for TH-2's members; the screen's twin for screened seeds) and `abundance.fit_probit` (a fit, not a criterion).
+Nothing of `peaks.py`, `compaction.py`, `threshold.py` is called.
+
+Runs (all registered, processor lane, 16 cores):
+- **A** mean profile (deterministic): Cbar(lambda) for both radii and both weights, Gaussian and with the map.
+- **B** TH-2's own 86 members (same seeds and nu_t, R0 and R3), member by member against its file.
+- **C** 384 conditioned members, nu_t uniform on [5.0, 9.5], R0 and R3, Gaussian band |n| <= 32 and the same
+  realisation truncated to |n| <= 16 (the cutoff test): every candidate criterion as a critical scale
+  lambda_c (collapse iff lambda_c <= 1), probit in nu_t per candidate.
+- **D** the screened members of `strata_m1_p1e-2.list` (upper strata), R3: lambda_c of every candidate; the
+  list for C1.
+
+Candidates (each returns lambda_c of a peak; "collapse" = lambda_c <= 1; all are evaluated at the same located
+peak, the global maximum of Cbar_l[zeta] over (x, r), unless said):
+- K0: the pipeline's decision at lambda = 1 (Cbar_areal(rbar) >= 2/5 and type I, or type II).
+- A1: averaged, monotone: lambda_c = first lambda with Cbar_areal[lambda zeta](rbar) = 2/5, else the type-II
+  scale lambda_II = (4/3)/max C_l ("type II collapses"). rbar = argmax_r Cbar_l.
+- A2: the same inside r_sh = the radius of the largest C_l (M1's and the literature's r_m).
+- B: shell, C(r_sh) >= delta_c(q), q with its factor (1 - 3C/2), solved for lambda (q grows with lambda);
+  on the full profile (Bfull) and on the profile restricted to |n| <= 8 (B8) and <= 16 (B16).
+- S587: C_l(r_sh) >= 0.8724 (delta_c = 0.587 fixed).
+- L0: Cbar_l(x; r_0) maximised over x, threshold c_c = 0.883 (TH-2's variable; M1's Gaussian mean-profile value).
+- L1: Cbar_l maximised over (x, r) (the peak's own scale), threshold 0.883.
+- Z: the peak value of zeta against M1's critical zeta(0) = 0.8214.
+- T2: type II alone, lambda_c = lambda_II.
+
+## Entry 1 (2026-12-04 12:55 CST): predictions before the runs
+
+Run A (mean profile, P_max = 1e-2, band 32, shell factors of the build):
+- **P-CR-1 (M1's number, independently).** With r_m = first maximum of C_l and the areal weight: Cbar = 2/5 at
+  a_c = nu_c sigma = 0.883 +- 0.005, r_m k_p = 2.45 +- 0.03, C(r_m) = 0.639 +- 0.004, zeta(0) = 0.821 +- 0.008.
+  Refuted outside (then one of the two codes is wrong).
+- **P-CR-2 (tangency).** On that profile Cbar(a) has its maximum between 0.4000 and 0.4040, at a/a_c between
+  1.02 and 1.12, i.e. before the type-II amplitude 1.257 a_c; d ln Cbar/d ln a at a_c is below 0.12 (a linear
+  functional has 1). Consequence: with the criterion value lowered by 2 per cent (0.392) a_c falls by more than
+  8 per cent; raised by 2 per cent (0.408) there is NO crossing. Refuted if the maximum exceeds 0.41 or the
+  slope at a_c exceeds 0.2.
+- **P-CR-3 (the pipeline's radius on the mean profile).** Averaging inside r_0 instead of r_sh raises Cbar by
+  0.015 to 0.04 at a_c [ESTIMATE: 3 (dR/R) (C - Cbar) with dR/R = 0.18 x (1 - 0.75 C_l) = 0.04 to 0.05 and
+  C - Cbar = 0.2], so the crossing of 2/5 moves DOWN to a between 0.60 and 0.80 (nu between 5.7 and 7.6) and
+  the maximum is between 0.415 and 0.45. Refuted if the crossing with r_0 is within 3 per cent of 0.883.
+- **P-CR-4 (coordinate weight).** With the weight r^2 dr instead of R^2 dR the average at a_c is between 0.50
+  and 0.58 and still rises with slope d ln/d ln a above 0.4: the plateau is made by the areal weight.
+
+Run B (TH-2's members):
+- **P-CR-5 (reproduction).** zeta_g at the centre equals the file's `zg0` to 1e-9 for all 86 (same members).
+  My Cbar_l at the located maximum agrees with the file's `cbl` to 1e-4 and my areal average inside rbar with
+  `cbar_nl` to 2e-3, for at least 80 of 86 members per rung (the rest: a different maximum chosen, counted).
+  Hence the finding is REPRODUCED: R0 means of Cbar_areal(rbar) in half-sigma bins of nu_t all inside
+  [0.38, 0.43], member scatter 0.015 to 0.035 per bin, slope of a straight-line fit against the peak's Cbar_l
+  between 0.1 and 0.3 (so the scatter is worth +-0.1 to 0.2 in Cbar_l, more than one sigma in nu).
+  K0 on the main peak alone: between 45 and 60 of 86 for R0 and 55 to 72 for R3 (the file counts any peak:
+  54 and 67). Refuted if my numbers differ from the file's by more than 0.01 systematically (a bug in one
+  code), or if the mean rises by more than 0.08 from the lowest to the highest bin.
+- **P-CR-6 (it is the profile, not the lattice).** (a) The real-space route (spheres, splines) agrees with the
+  Fourier route within 3e-3 in Cbar_areal on 8 members. (b) Each member's Cbar_areal lies within 0.03 of the
+  MEAN-PROFILE curve Cbar(a; r_0) of run A evaluated at the member's own Cbar_l (mean residual within 0.012):
+  the plateau of the members is the plateau of the mean profile. (c) Restricting the profile to |n| <= 16
+  changes Cbar_areal by less than 0.006 rms (short modes are not the cause). (d) The coordinate-weighted
+  average of the members rises with slope above 0.35 against Cbar_l. (e) The pipeline's "innermost maximum of
+  C_l" is noise: for more than 30 per cent of the members it lies below 0.7 x the radius of the largest C_l.
+
+Run C (384 members; probit of "lambda_c <= 1" against nu_t; R3 unless said):
+- **P-CR-7 (widths).** K0: w_c above 2 (no threshold; possibly non-monotone). A1 (pipeline radius): 0.6 to 2.5,
+  lambda_c bimodal (a cluster at the crossing, a cluster at lambda_II). A2: 0.4 to 1.5. Bfull: 0.3 to 0.8;
+  B8: 0.15 to 0.4. S587: 0.2 to 0.5 (C_l at one radius carries the short modes). L0: below 0.12. L1: below
+  0.15. Z: 0.15 to 0.4. T2: 0.2 to 0.5. Refuted for a candidate outside its range by more than a factor 1.5.
+- **P-CR-8 (thresholds, R3, in nu of the Gaussian Cbar_l at the centre).** L0: 7.0 to 7.3 (TH-2: the R3 tail at
+  0.883 is a Gaussian tail at 0.761, i.e. 7.22; the maximum over x lowers it a little). L1: 0.1 to 0.3 below
+  L0. A2 where it has a threshold: 6.0 to 7.0 (M1's map on the mean profile: 6.33). Z: 6.7 to 7.1 [DERIVED:
+  F^-1(0.8214) = 0.673, zeta_g(0)/a = 0.930 on the mean profile, so a = 0.723, nu = 6.87]. S587: 5.3 to 6.0.
+  T2: 7.6 to 8.6. For R0: L0 8.2 to 8.4 (0.883/0.1054 = 8.38 less the maximum over x), S587 6.6 to 7.0.
+- **P-CR-9 (sensitivity).** Across the candidates with w_c < 0.5 the amplitude for beta = 2.6e-15 (single-patch
+  convention of TH-2: Q(nu_c/sqrt(1 + w_c^2)) = 2.6e-15, nu = 7.82, sigma proportional to sqrt(P_max)) spans a
+  factor 1.6 to 2.6 in P_max (from S587 to T2), and log10 beta at 1e-2 spans 5 to 9 decades. Between the two
+  that are defensible as central (L1 at 0.883 and A2/B8) less than a factor 1.35 in P_max.
+- **P-CR-10 (cutoff).** Truncating the Gaussian band from 32 to 16 on the same realisation moves ln lambda_c
+  of L0 and L1 by less than 0.5 per cent (rms), of S587 and T2 by 1 to 4 per cent (mean shift positive: less
+  short power, smaller largest C_l), of Bfull by more than 3 per cent rms.
+
+Run D: predictions written before it, in its own entry.
