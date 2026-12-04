@@ -363,3 +363,80 @@ factor 24 (610 against 25), so [7, 7.5) needs about 2e9 seeds for 32 members and
 (a) and (c) of P-S5 are judged by `test1e6.py` on the bulk screen in the next step.
 The member's true height: s exceeds s' by 0.15 to 0.42 on average (less in the upper strata), spread 0.2 to 1.0
 inside a stratum, as P-S4's outcome said.
+
+## 2026-12-04 11:55 CST, entry 9: M1 screen complete at 1.05e8 seeds; P-S5 outcome; M0 strata; state at hand-back
+
+Run orch-20261204-171809-f207506 (processor lane 24979146, 32 cores, exit 0): the remaining 306 chunks of the M1
+screen, final strata with members and their full s, `test1e6.py` on the M1 bulk screen, M0 strata.
+
+**M1, P_max = 1e-2, 128^3: 104 857 600 seeds (2e13 to 2e13 + 104 857 599), complete, no holes; 5 979 926
+records above 4.5; 850 seeds/s per worker.** Stratum variable s' (proxy 64,32), maximum tail:
+
+| s' | n_b | pi_b | binomial error | members | full s of the members (min, mean, max) |
+|---|---|---|---|---|---|
+| below 2.5 | 0 | 0 | (below 2.9e-8 at 95 per cent) | - | - |
+| 2.5 to 3.0 | 125 648 | 1.1983e-3 | 3.4e-6 | 32 (bulk) | 3.16, 3.37, 3.82 |
+| 3.0 to 3.5 | 24 119 325 | 0.23002 | 4.1e-5 | 32 (bulk) | 3.45, 3.74, 4.11 |
+| 3.5 to 4.0 | 58 182 217 | 0.55487 | 4.9e-5 | 32 (bulk) | 3.65, 3.99, 4.36 |
+| 4.0 to 4.5 | 19 393 324 | 0.18495 | 3.8e-5 | 32 (bulk) | 4.08, 4.39, 4.87 |
+| 4.5 to 5.0 | 2 758 425 | 2.6306e-2 | 1.6e-5 | 32 | 4.48, 4.88, 5.28 |
+| 5.0 to 5.5 | 259 758 | 2.4772e-3 | 4.9e-6 | 32 | 4.76, 5.36, 5.91 |
+| 5.5 to 6.0 | 17 894 | 1.7065e-4 | 1.3e-6 | 32 | 5.35, 5.79, 6.16 |
+| 6.0 to 6.5 | 973 | 9.28e-6 | 3.0e-7 | 32 | 5.97, 6.32, 6.88 |
+| 6.5 to 7.0 | 36 | 3.43e-7 | 5.7e-8 | 32 | 6.42, 6.80, 7.37 |
+| 7.0 and above | 0 | 0 | (below 2.9e-8) | 0 | - |
+
+These files SUPERSEDE those of entry 8 (the upper strata were redrawn from the larger pool):
+`results/strata_m1_p1e-2_full.json`, `results/strata_m1_p1e-2.list` (288 members). Per-member command line (one
+card, from the repository root because the deck names its table and mode file relative to it):
+`<build>/athena -i tracks/orch/delta/pbh/m1/inputs/pbh_caseI_p1e-2_n128.athinput job/rng_seed=<seed>`;
+as a batch: `harness/bin/nrpic-run submit --launcher batch --list tracks/orch/delta/pbh/screen/results/
+strata_m1_p1e-2.list ...` (the list's lines are `<name> <deck> job/rng_seed=<seed>`), or the M1 agent's
+`m1/scripts/run_member.sh` with the seed. For the 256^3 members take the first 8 seeds of each stratum with
+the 256^3 deck: same seed, same draws on the common shells (entry 6, [TO VERIFY]).
+Estimator: E_p[F] = Sum_b pi_b mean_b(F), var = Sum_b pi_b^2 var_b(F)/J_b + the binomial error of pi_b; the
+strata are those of s', every seed is in exactly one, nothing lies below 2.5 or above 7 in 1.05e8 seeds (the
+unsampled remainder has probability below 2.9e-8 per box at 95 per cent).
+
+**P-S5.** (a) HOLDS: the nine exact identities of the proxy field within 2.2 standard errors (cells above 3, 4, 5
+per seed 35.03, 0.6953, 5.20e-3 against 35.04, 0.6955, 5.08e-3; variance 0.954750 against the table's 0.954736).
+(b) REFUTED (entry 8). (c) HOLDS, and better than at M0: P(s' > nu) over the lattice-corrected number of maxima
+is 1.025, 1.050, 1.087 at 4, 4.5, 5 (1.16 +- 0.06 at 5.5); over the continuum number 0.69, 0.58, 0.51
+(gamma = 0.885, R_* = 1.78 sub-lattice cells, 95 maxima per box). Against 100 000 numpy fields: chi-square 31.9
+and 28.0 for 28 (p = 0.28, 0.46); the two tails against each other 35.5 for 30. Figure
+`fig/fig_screen_m1_p1e-2_bulk.png` looked at: the three histograms coincide from 2.8 to 6.1; the survival curve
+lies on the lattice expectation to 5.5 and the continuum curve sits a factor 1.5 to 2.5 above; the ratio panel is
+flat at 1.02 to 1.09 up to 5.3, rises to 1.3 at 5.7 and scatters with bars of 0.2 to 0.4 beyond 5.9 (few seeds).
+
+**M0** (validation deck 32^3, kernel `one`, shell factor at t = 10.5): 4 194 304 seeds of the large screen (32
+of 768 chunks; stopped when M1 took the lane) plus the 2^20 bulk screen. Strata of s (both tails given because
+the sign of zeta against the lockstep R is [TO VERIFY I2]); maximum tail: [3, 3.5) 1.763e-2 +- 6e-5,
+[3.5, 4) 0.4938, [4, 4.5) 0.4088, [4.5, 5) 7.208e-2, [5, 5.5) 7.17e-3 +- 4e-5, [5.5, 6) 5.27e-4 +- 1.1e-5,
+[6, 6.5) 3.36e-5 +- 2.8e-6 (141 seeds), above 6.5: 1.2e-6 +- 0.5e-6 (5 seeds). 32 members per stratum (5 in the
+last): `results/strata_m0_usr32_max.{json,list}`, `..._min.{json,list}`. To finish M0 to 1e8: `screen_cpu.sh
+$SCREEN_OUT 32 $SCREEN_ARGS --batch 4` with `screen_args_m0.sh` (about 65 minutes on 32 cores).
+
+**Hardware, as measured today.** Processors: 850 seeds/s per core for a 32^3 screen (M0, or an M1 proxy seed),
+2.6e4 seeds/s on half a node: 1e8 seeds in 64 minutes on 32 cores; 1e9 in 11 hours on 32 cores (5.4 on a node),
+1e10 in 3.3e3 core-hours (54 node-hours). Cards: NOT MEASURED. The A100 lane never came back after 08:47
+(P-S3 (b), (c) and the card build of P-S1 are open; task `25-pbhscreen-cardtests` waits in the card queue and
+runs both in four minutes when a worker exists; I removed my two queued screen tasks, the screen being
+complete). **Choice for now: processors**, because they are what exists: the interactive processor lane did
+1e8 in two lane-hours, while every card batch partition projects a start 10 to 33 days out (entry 5). If the
+card test confirms the expectation (1e5 seeds/s or more per card), one card does 1e9 in under 3 hours and 1e10
+in about a day, and `screen_a100.sbatch` (four cards) is the route for 1e10; until then 1e9 on the processor
+lane (11 lane-hours at 32 cores, resumable chunk by chunk) is the realistic next step, and it fills
+[7, 7.5) of s' with about 15 seeds.
+
+**Open, in order of weight.**
+1. The sign of zeta against the lockstep R (I2). Until then the maximum-tail lists assume DESIGN 3.2's minus
+   sign; the minimum-tail strata are in the same records (`screen.py strata --tail min`).
+2. The card build's slices against the twin, and card timing (queued).
+3. s' against s: strata of s' are exact but blurred (0.2 in s). The two-stage scheme of entry 7 gives strata of
+   the true s above a cut; half a day of work.
+4. The 256^3 pairing claim (same seed, same low shells) is read from the keys, not tested on a run.
+5. Proposed text for DESIGN 13.2 (not edited): "s may be any function of the draws; on meshes above 32^3 the
+   screen uses s' = max over a G^3 sub-lattice of the CV restricted to |n|^2 <= Q, and records the full s of the
+   selected members"; "the Gaussian-field expectation is a check only where R_* exceeds about 2 cells; the exact
+   checks are the cell counts N_x Q(nu) and brute-force fields"; "the `.modes` record holds shell factors, not
+   draws; the twin is tested on initial slices with slice_window = false".
