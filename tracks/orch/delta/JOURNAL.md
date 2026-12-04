@@ -925,3 +925,21 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   reads TH-1's section 04 and reconciles zeta_S; a new agent re-derives the criterion failure independently.
 - The user asked (mid-turn) whether this needs AMR on the regions to be refined: answered in the report;
   recorded in entry 44 after the answer.
+
+## 2026-12-04 12:28 CST, entry 44: the user's decision: the collapse is the NR result (C1); AMR for collapse
+
+- The user asked mid-turn "this might require AMR onto the need-to-refine region?". Answer given: not for the
+  inflation stage of M1 (the NR state is linear to 1e-4-1e-3 at 32^3 and 128^3 alike, the band is far outside
+  the Hubble radius at N_f, and a refined MeshBlock evaluates the same band of noise modes: refinement sharpens
+  derivatives but adds no shorter modes; noise_draws stops on refined meshes today); yes for the collapse (C1's
+  F6 nests four static levels on the known peak; C2 is the adaptive ladder); a zoom-in with extra modes during
+  inflation would be a new source item, later.
+- Then: "yes, agree on b (b) Make the collapse the NR result, through C1." Recorded as DESIGN 15 item 7; the
+  PRX note's abstract sentence "the collapse itself is not simulated" replaced (old text kept as a comment).
+  Read as also approving the second, non-quadratic model at low priority (the "yes" answered that question);
+  told to the user as an interpretation.
+- Housekeeping: DESIGN items 10-14 (written as section 14 items) had been appended after section 15; moved
+  back into section 14, text unchanged.
+- Actions: C2 core-role agent started now (adaptive refinement onto the collapsing region, z4c_amr), not
+  after F6; C1 and C2 card tasks get queue priority 12 (ahead of everything); the collapse agent plans the
+  pilot from the screened members; the M1 agent builds the sharp-family model at low priority.
