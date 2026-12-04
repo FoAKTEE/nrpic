@@ -98,7 +98,8 @@ def main():
     summary, hmax, hmin, rec = sc.merge(a.screen_dir, write=False)
     meta, n = summary["meta"], summary["nseed_done"]
     setup_args = dict(deck=meta["deck"], mode_file=meta["mode_file"], sign=meta["sign"], kernel=meta["kernel"],
-                      r0=meta["r0"], sep=meta["sep"], overrides=meta["overrides"])
+                      r0=meta["r0"], sep=meta["sep"], overrides=meta["overrides"],
+                      proxy=(f"{meta['proxy']['q']},{meta['proxy']['grid']}" if meta.get("proxy") else None))
     S = sc.setup(**setup_args)
     if S["mode_file_sha256"] != meta["mode_file_sha256"] or S["deck_sha256"] != meta["deck_sha256"]:
         raise SystemExit("deck or mode file changed since the screen")

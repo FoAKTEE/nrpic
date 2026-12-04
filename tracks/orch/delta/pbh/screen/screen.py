@@ -74,7 +74,7 @@ def sha256(path):
         return hashlib.sha256(fp.read()).hexdigest()
 
 
-def setup(deck, mode_file=None, sign=1.0, kernel="one", r0=None, sep=None, overrides=()):
+def setup(deck, mode_file=None, sign=1.0, kernel="one", r0=None, sep=None, overrides=(), proxy=None):
     """Everything a screen needs from the deck and the shell-factor file: dict(n, n2, a_n, b_n, ngrid, ...)."""
     d = read_deck(deck, overrides)
 
@@ -105,12 +105,26 @@ def setup(deck, mode_file=None, sign=1.0, kernel="one", r0=None, sep=None, overr
     tab = ms.shift_table(rows[:, 0].astype(np.int64), x, length, 1.0 if r0 is None else r0, nmax2, kernel)
     n, n2 = ms.mode_set(nmax2)
     a_n, b_n = ms.per_mode(tab, n2)
+    proxy_info = None
+    if proxy:
+        # the stratum variable of a large mesh (JOURNAL entry 6): nu restricted to the wave vectors with
+        # |n|^2 <= Q (a_q, b_q of the FULL table, so the unit is still sigma of the full CV) on the sub-lattice
+        # of G^3 mesh corners x_c + j (N/G) h. A function of the draws alone: strata of it are exact.
+        pq, pg = (int(v) for v in str(proxy).split(","))
+        if ngrid % pg or pq > nmax2:
+            raise ValueError("proxy Q,G: G must divide the mesh and Q <= noise_nmax2")
+        keep = n2 <= pq
+        proxy_info = dict(q=pq, grid=pg, mesh=ngrid, nmax2_full=nmax2,
+                          variance_fraction=float(np.sum(2.0 * (a_n[keep] ** 2 + b_n[keep] ** 2))))
+        n, n2, a_n, b_n, ngrid, nmax2_band = n[keep], n2[keep], a_n[keep], b_n[keep], pg, pq
+    else:
+        nmax2_band = nmax2
     if 2 * int(np.abs(n).max()) >= ngrid:
         raise ValueError("the mesh does not resolve the mode set")
     if sep is None:
-        sep = int(np.ceil(ngrid / np.sqrt(nmax2)))          # one shortest wavelength of the band
+        sep = int(np.ceil(ngrid / np.sqrt(nmax2_band)))     # one shortest wavelength of the band
     return dict(n=n, n2=n2, a_n=a_n, b_n=b_n, ngrid=ngrid, length=length, nmax2=nmax2, sep=int(sep),
-                sigma_y=tab["sigma_y"], kernel=kernel, r0=r0, sign=float(sign), mode_scale=scale,
+                sigma_y=tab["sigma_y"], proxy=proxy_info, kernel=kernel, r0=r0, sign=float(sign), mode_scale=scale,
                 deck=os.path.abspath(deck), deck_sha256=sha256(deck), mode_file=os.path.abspath(mode_file),
                 mode_file_sha256=sha256(mode_file), overrides=list(overrides), seed_default=get("job", "rng_seed", "0"))
 
@@ -316,14 +330,14 @@ def chunk_name(first, count):
 
 
 def run(a):
-    S = setup(a.deck, a.mode_file, a.sign, a.kernel, a.r0, a.sep, a.override or ())
+    S = setup(a.deck, a.mode_file, a.sign, a.kernel, a.r0, a.sep, a.override or (), a.proxy)
     os.makedirs(a.out, exist_ok=True)
     meta = meta_of(S) | dict(seed0=int(a.seed0), nseed=int(a.nseed), chunk=int(a.chunk), keep_above=float(a.keep_above))
     mpath = os.path.join(a.out, "meta.json")
     if os.path.exists(mpath):
         old = json.load(open(mpath))
         for k in ("deck_sha256", "mode_file_sha256", "sign", "kernel", "r0", "sep", "seed0", "chunk", "keep_above",
-                  "overrides", "ngrid", "nmax2"):
+                  "overrides", "ngrid", "nmax2", "proxy"):
             if old.get(k) != meta.get(k):
                 raise SystemExit(f"{mpath} is of another screen: {k} = {old.get(k)!r}, now {meta.get(k)!r}")
         if old["nseed"] < meta["nseed"]:
@@ -443,8 +457,8 @@ def strata(directory, edges, members, tail="max", bulk=None, select_seed=2026120
     brec = None
     if bulk:
         bs, _, _, brec = merge(bulk, write=False)
-        for k in ("deck_sha256", "mode_file_sha256", "sign", "kernel", "r0", "ngrid", "nmax2"):
-            if bs["meta"][k] != meta[k]:
+        for k in ("deck_sha256", "mode_file_sha256", "sign", "kernel", "r0", "ngrid", "nmax2", "proxy"):
+            if bs["meta"].get(k) != meta.get(k):
                 raise SystemExit(f"the bulk screen differs in {k}")
         if bs["meta"]["keep_above"] > 0:
             raise SystemExit("the bulk screen must hold every record (--keep-above 0)")
@@ -494,6 +508,7 @@ def _add_setup(p):
     p.add_argument("--r0", type=float, default=None)
     p.add_argument("--sep", type=int, default=None, help="half-width in cells of the cube excluded for s2")
     p.add_argument("--override", action="append", help="block/key=value, as on the code's command line")
+    p.add_argument("--proxy", default=None, help="Q,G: stratum variable from |n|^2 <= Q on a G^3 sub-lattice")
 
 
 def main(argv=None):
@@ -545,7 +560,7 @@ def main(argv=None):
             print(f"[{row['lo']:.2f}, {row['hi'] if row['hi'] is not None else float('inf'):.2f})  n_b = {row['n_b']:>11d}  "
                   f"pi = {row['pi']:.4e} +- {row['pi_err']:.1e}  seeds {len(row['seeds'])} ({row['source']})")
     else:
-        S = setup(a.deck, a.mode_file, a.sign, a.kernel, a.r0, a.sep, a.override or ())
+        S = setup(a.deck, a.mode_file, a.sign, a.kernel, a.r0, a.sep, a.override or (), a.proxy)
         r, _ = record_reference(a.seed, S)
         print(r)
 

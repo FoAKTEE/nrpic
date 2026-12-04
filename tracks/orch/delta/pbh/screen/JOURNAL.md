@@ -204,3 +204,85 @@ peak at s = 3.95, nothing below 3.1; the survival curves of the screen run betwe
 and the continuum (dashed) expectations, parallel to neither; the ratio to the lattice expectation climbs
 steadily from 1.01 at 3.6 to 1.5 at 5.5. (Defects of the figure: the ratio panel's range cuts the points above
 5.6 and its legend sits on them; fixed in `test1e6.py` for the next use, not rerun.)
+
+## 2026-12-04 09:25 CST, entry 5: the large M0 screen is under way on processors; the card lane is gone; batch dry runs
+
+- The A100 lane ended at 08:47 while my first card step was being launched (the lane file was empty); its
+  renewals (jobs 24977570, then 24977995) are PENDING with no projected start as of 09:25. Nothing of P-S3 (b),
+  (c) or of the card-build half of P-S1 is measured yet. What I have from the card: the kernel returns the
+  twin's bits (probe, unregistered) and makes 1.8e10 generator calls per second (one unregistered timing of
+  65536 seeds x 4913 wave vectors x 2: 0.037 s; not a registered number).
+- New rule from the orchestrator (`AGENT_RULES.md`, read 09:20): card runs of minutes go through the card queue
+  (`tracks/orch/delta/enqueue.sh`), short tests under 5 minutes may use a free card directly.
+- Large M0 screen, registered segment orch-20261204-150825-379d4b1 (processor lane, 32 single-thread workers,
+  batch 4): directory `scratch/orch/pbh-screen/m0_usr32_nf_1e8`, seeds 1e13 to 1e13 + 96 x 2^20 - 1
+  (100 663 296), chunks of 131 072, records kept above 5.5 (either tail). Prediction for the rate, written
+  after the 177 seeds/s per worker of the batch-32 screen: batch 4 keeps a worker's arrays in its cache, so 400
+  to 800 seeds/s per worker. Outcome: 454 seeds/s per worker (chunks of 288 s): the memory reading of entry 4
+  survives its test; 32 workers give 1.45e4 seeds/s, 1e8 seeds in 1.9 hours of my half of the node. The lane
+  ended at 09:17 with 32 of 768 chunks written; the screen resumes when a lane is back.
+- After that segment `fastdraws.reduce_cpu` replaced the torch reductions on processors (one or two passes per
+  field); the self check now also compares the sums (cells above the levels, sum of squares) with numpy on the
+  reference field. Unregistered timing on the busy node: 1.0e3 seeds/s at batch 1, no clear gain.
+- Batch dry runs (`sbatch --test-only`, 09:15, `screen_a100.sbatch`): gpuA100x4 with 4 cards for 4 h or 0.5 h:
+  start 2026-12-21 01:45; 1 card for 1 h or 20 min: 2026-12-21 01:10; 2 cards 2 h: 2026-12-21 01:21; one card
+  on gpuA100x8: 2026-12-14; one H200: 2027-01-07. The card batch partitions are 10 to 17 days deep today: a
+  screen that waits for batch cards arrives after the processors have finished it.
+
+## 2026-12-04 09:25 CST, entry 6: M1 at P_max = 1e-2 (orchestrator's message of 09:18); the stratum variable; P-S4, P-S5
+
+Targets received: stratum variable s = max over cells of Cbar_l(x; r0)/sigma with r0 k_p = 2.89 (r0 = 0.7225,
+kernel `gbar`); 8 strata of width 0.5 from 3.0 to 7.0; 32 members per stratum at 128^3, 8 at 256^3; the top two
+strata need 1e9 to 1e10 screened seeds. Merged delta/port (96be0385e). Deck
+`m1/inputs/pbh_caseI_p1e-2_n128.athinput` (128^3, noise_nmax2 = 1024: 68 600 wave vectors); shell factor:
+`inputs/m1_p1e-2_n128_Nf.modes`, a copy of `pbh.sf.00007.modes` (time 7.1609 = N_f) of the M1 agent's smoke
+member in run orch-20261204-135738-3535433, sign -1.
+
+**The cost problem.** At 128^3 a seed costs 2.1e6 cells and 1.4e5 generator calls: measured 12.7 seeds/s per
+core (entry 4). 1e9 seeds are 2.2e4 core-hours, 1e10 are 2.2e5; on cards the transform alone is 2.1e15 to
+2.1e16 cells. Not affordable as it stands.
+
+**The way out is in 13.2 itself.** Stratified sampling is exact for ANY stratum variable that is a function of
+the draws: E_p[F] = Sum_b pi_b E[F | b] needs only that the strata partition the seeds and that members are
+drawn uniformly inside a stratum. s need not be the exact maximum of the exact CV; a poor s only costs
+variance. The kernel Gbar = 4 j2(k r0) falls as (k r0)^-2 and the spectrum as k^-1 above the peak at n_p = 4,
+so the CV lives in the low shells. Define
+
+    s' = max over the G^3 sub-lattice of mesh corners x_c + j (N/G) h of nu restricted to |n|^2 <= Q,
+
+with a_q, b_q of the FULL table (unit: sigma of the full CV). `screen.py --proxy Q,G`. With Q = 64, G = 32 a
+seed costs what an M0 seed costs (1054 wave vectors, 32^3), 70 times less than the full field. The same s'
+is defined for the 256^3 deck (same box, same wave vectors, same keys: the draws of |n|^2 <= 1024 are the
+SAME numbers in both decks for a given seed; the 256^3 deck only adds shells), so one screen serves both
+meshes and the 128^3 and 256^3 members of a seed are a pair in the field, up to the shell factors of the two
+mode files [TO VERIFY by comparing the two mode files' common shells; the M1 journal says "different draws",
+which is not what the keys say].
+
+**P-S4** (`proxy_test.py`, 2000 consecutive seeds from 1e13, full field against the proxies 64,32 and 256,64),
+written before any number of the M1 table exists:
+(a) variance fraction of the band |n|^2 <= 64: above 0.95; of |n|^2 <= 256: above 0.995 [ESTIMATE: kernel
+    squared times k^-1 beyond the first zero of j2 at |n| = 8];
+(b) s - s' for (64,32): mean between 0 and 0.15, standard deviation below 0.12 (about sqrt(1 - fraction) times
+    a number below one, plus the sub-lattice: a peak of radius 15 cells sampled every 4 cells loses about
+    1 per cent of its height); correlation of s and s' above 0.95;
+(c) for (256,64): standard deviation below 0.04.
+Decision rule fixed now: use (64,32) if (b) holds; if only its standard deviation fails but is below 0.25, still
+use it (strata of width 0.5 stay meaningful) and say so; otherwise (256,64). Refuted, and the idea with it, if
+the correlation for (256,64) is below 0.9.
+The members' full s (128^3, all shells) is computed for every selected seed and written beside s' in the
+strata file, so the orchestrator sees what each member's true CV maximum is.
+
+**P-S5** (M1 proxy screen, as many seeds as the lanes give today, target 1e8, records kept above 4.5):
+(a) the exact identities hold as in P-S2 (a) for the proxy field with its own variance: cells above
+    t sigma' per seed = G^3 Q(t/sqrt(fraction))... the levels are in units of the full sigma, so the expected
+    count is G^3 Q(t/sqrt f) with f the variance fraction: within 4 standard errors (chunk scatter);
+(b) P(s' > nu) is far below M0's (the CV field is smooth: of order 183 patches, not 3e4 cells): I expect
+    P(s' > 4) about 0.01 to 0.03, P(s' > 5) about 1e-4 to 5e-4, P(s' > 6) about 5e-7 to 5e-6, P(s' > 6.5)
+    about 3e-8 to 3e-7 [ESTIMATE: 183 patches x Q(nu) x (a factor 2 to 4 for the maxima of a smooth field,
+    growing with nu)]; so 1e8 seeds give 50 to 500 seeds in [6, 6.5), 3 to 30 in [6.5, 7), and the stratum
+    [6.5, 7) with 32 members needs 1e8 to 1e9 seeds, [7, 7.5) 1e10. Refuted if P(s' > 6) is outside
+    [1e-7, 2e-5];
+(c) here the Bardeen et al. number should work (R_* of several cells): ratio of P(s' > nu) to
+    1 - exp(-N_lattice) between 0.8 and 1.25 at nu = 4, 4.5, 5 (the formula is for the full continuum field;
+    the proxy has its own moments, which `test1e6.py` computes from the proxy's table, in units of the proxy's
+    own sigma: recorded with that caveat).
