@@ -5244,3 +5244,49 @@ which is what 0083 item 3 said; the card differences are of the kind and below t
 - Cores: at most 6 at a time (build JOBS=6; then 5 + 1 runs); pause flag checked before each step, never present. No
   local run of this session is left running. Failed predictions of this session: the ranges of Y2, Y3 (three of
   four cycles) and Y4 (above their upper ends; the parts hold).
+
+## Batch 75 (2026-12-04, from 03:44 PST, session core-lead-75): release session of core-v0.14 (the stochastic module on several ranks)
+
+### Start (03:44 to 03:48 PST)
+
+Pause flag absent. `git merge --no-edit main` (6acc1e5a4; decision 0087, HANDOFF-DELTA.md). Both card entries ended:
+q0176 (`core-sfmpi-card`, run core-20261204-013510-aa2eb3b, job 6177, COMPLETED after 30 s; `batch.list.status`: six
+lines rc=0) and q0173 (`core-os-mass`, run core-20261203-210001-59a2ae9, job 6163, COMPLETED after 20:14). The q0176
+manifest and the scripts of `analysis/sf_mpi/` were brought from `origin/core/sf-mpi` with `git checkout <branch> --
+<paths>` (86e226593: the branch's worktree `wt/core-s1` is not written in this session; the later merge meets them as
+identical additions, the manifest resolved to this branch's closed copy). Both runs closed with `nrpic-run finish`
+(ad158a479, aa9b98049). Only file names and status lines of the card output were looked at before this entry.
+
+### Judging rule and prediction for q0176, written before the judge runs (03:50 PST)
+
+The clauses are those of `JOURNAL-sf-mpi.md` entries 3 and 5 (branch core/sf-mpi), judged with the branch's
+`card_judge.py` against the twins and yardsticks of run core-20261204-003028-84f2121, which were made BEFORE the card ran
+(Y1: one rank, step 0.25 (1 + 1e-12); Y2: the serial build with `-ffp-contract=off`, the only differing flag; P: the
+MPI processor build on one rank, which entry 4 shows writes the serial build's bytes). Nothing new is measured for the
+yardsticks: both exist (decision 0083 item 5 is met as asked: two step realisations P and Y1, and the contraction-off
+build, each made before the card numbers).
+- K1 (two ranks sharing the card write every file of one rank on the card, byte for byte): no standing rule restates
+  an identity clause; a failure here is a defect of the design (the ordered sums are loops inside kernels, the only
+  device reductions are maxima) -> HELD FOR RULING.
+- K2 as written: D <= 10 max(Y1, Y2) or D <= 1e-13 of the rms, per dump and field; history columns D <= 10 max(Y1, Y2)
+  relative, absolute below 1e-13 in size. If a part fails as written, it is judged by (i) the amendment of entry 5,
+  which decision 0086 item 2 adopted for this clause ("stands as amended"): at the FIRST record only, |difference| <= 4
+  units in the last place of the largest value of the field; (ii) anything else only by the two yardsticks with factor
+  10 (0083 items 3(c), 5). The script applies the 4-ulp floor at every dump; I check separately that no part after the
+  slice holds by the floor alone (that would be beyond 0086 item 2's letter and go to a ruling). The a-priori bound of
+  0086 item 2 for sums in another order is not the measure here: card and processor use the same order of every sum
+  (`box_sums = ordered`); what differs is the arithmetic.
+- K3: six runs status 0 (seen: rc=0 in `batch.list.status`; the judge also requires the dumps).
+
+Prediction (mine, now):
+- P75-1: K1 holds in 3 of 3 cases (every dump, `.modes`, `.tmodes` and history identical).
+- P75-2: K2 as written fails, if at all, only at cycle 0 (Y1 = 0 there, Y2 3.3e-12 to 8.0e-10 of the rms); at cycles 25
+  and 50 every field holds with D/Y in [0.05, 5] (the fifteen parts of v0.13: 0.05 to 4.9).
+- P75-3: amended (4 ulp at the slice): phi, chi, K, gxx, gxy and Pi hold at cycle 0 (a background of order one plus a
+  perturbation 1e-5 to 1e-7 of it: the card's rounding of the perturbation is far below one ulp of the sum); Axx, Axy of
+  UT0 (no background, tensor sector) may exceed 4 ulp of their own maximum; if so they are judged by Y2 alone (Y1 = 0)
+  and I expect D <= 10 Y2 there (Y2 of UT0 at the slice 8.0e-10 of the rms is the largest of the three cases).
+- P75-4: history columns hold as written, D/Y <= 10 in every column, with constraint columns the closest.
+Refuted: P75-1 by one differing byte; P75-2 by a part after the slice above 10 yardsticks; P75-3 by a slice part above
+both 4 ulp and 10 Y2; P75-4 by a column above 10 yardsticks. Consequence fixed now: K1 failed, or a K2 part that holds
+neither as written nor by (i) nor (ii) -> HELD FOR RULING, no merge.
