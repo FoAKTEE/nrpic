@@ -1,0 +1,9 @@
+# Single-card efficiency on H200 (141 GB), Hopper build, MeshBlock 64^3, one case per card (8 cards).
+z4c_128_mb64 problems/tests/z4c_bench.athinput mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=60
+z4c_256_mb64 problems/tests/z4c_bench.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+z4c_384_mb64 problems/tests/z4c_bench.athinput mesh/nx1=384 mesh/nx2=384 mesh/nx3=384 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+sf_256_mb64 problems/scalar/usr_stochastic_draws.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
+sf_384_mb64 problems/scalar/usr_stochastic_draws.athinput mesh/nx1=384 mesh/nx2=384 mesh/nx3=384 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
+sf_full_128 problems/scalar/usr_stochastic_draws.athinput mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
+sf_full_192 problems/scalar/usr_stochastic_draws.athinput mesh/nx1=192 mesh/nx2=192 mesh/nx3=192 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
+sf_256_600cyc problems/scalar/usr_stochastic_draws.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=600 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt

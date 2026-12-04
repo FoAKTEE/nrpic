@@ -3,7 +3,7 @@
 # default modules of `module reset`. One build per call, so that several run side by side in
 # srun steps of one allocation:
 #
-#   build_all.sh <name>        name: cpu | cpu_nofma | omp | cpu_mpi | gpu | gpu_mpi | gpu_h200
+#   build_all.sh <name>        name: cpu | cpu_nofma | omp | cpu_mpi | gpu | gpu_mpi | gpu_h200 | gpu_mpi_h200
 #
 # Build directories .work/build_<name>_v13 of the clone (the names of the machine file and of
 # the handoff); the log of each is <dir>/build.log, written by scripts/_build.sh. JOBS=16 (the
@@ -12,9 +12,10 @@
 #   card-aware library (GTL) with two flags without spaces (CMAKE_EXTRA is split on spaces):
 #   CMAKE_EXE_LINKER_FLAGS=<PE_MPICH_GTL_DIR_nvidia80>, CMAKE_CXX_STANDARD_LIBRARIES=<..._LIBS_...>.
 #   Without it MPICH_GPU_SUPPORT_ENABLED=1 stops at start-up (handoff section 3).
-#   gpu_h200: Hopper code (sm_90) and the host of the H200 nodes (Xeon 8558: SPR).
+#   gpu_h200: Hopper code (sm_90) and the host of the H200 nodes (Xeon 8558: SPR). gpu_mpi_h200: the
+#   same with MPI and GTL (the GTL library is the one of the nvidia80 target; Cray has one libmpi_gtl_cuda).
 set -euo pipefail
-name=${1:?usage: build_all.sh <cpu|cpu_nofma|omp|cpu_mpi|gpu|gpu_mpi|gpu_h200>}
+name=${1:?usage: build_all.sh <cpu|cpu_nofma|omp|cpu_mpi|gpu|gpu_mpi|gpu_h200|gpu_mpi_h200>}
 home=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$home"
 module reset >/dev/null 2>&1 || true
@@ -34,6 +35,10 @@ case $name in
 -DCMAKE_CXX_STANDARD_LIBRARIES=${PE_MPICH_GTL_LIBS_nvidia80:?}" scripts/build_gpu.sh "$dir" ;;
   gpu_h200)  HOST_ARCH=SPR CMAKE_EXTRA="-DKokkos_ARCH_AMPERE80=OFF -DKokkos_ARCH_HOPPER90=ON" \
                scripts/build_gpu.sh "$dir" ;;
+  gpu_mpi_h200) HOST_ARCH=SPR CMAKE_EXTRA="-DKokkos_ARCH_AMPERE80=OFF -DKokkos_ARCH_HOPPER90=ON \
+-DAthena_ENABLE_MPI=ON -DMPI_CXX_COMPILER=$mpicxx \
+-DCMAKE_EXE_LINKER_FLAGS=${PE_MPICH_GTL_DIR_nvidia80:?} \
+-DCMAKE_CXX_STANDARD_LIBRARIES=${PE_MPICH_GTL_LIBS_nvidia80:?}" scripts/build_gpu.sh "$dir" ;;
   *) echo "unknown build $name" >&2; exit 2 ;;
 esac
 exe=$dir/src/athena
