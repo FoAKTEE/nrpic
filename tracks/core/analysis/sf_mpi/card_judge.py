@@ -61,7 +61,7 @@ def main():
         ck["K2 %s: card against the processor twin within ten times the larger yardstick in every dump "
            "and field (largest D/Y %.3g)" % (name, worst)] = ok
         # amendment written before the card run (journal entry 5): beside the rule an absolute floor
-        # of 4 eps max|field|, since both yardsticks are zero at the slice
+        # of 4 eps max|field|, since at the slice the yardsticks are zero or below one unit in the last place
         import hist_yard as H
         frows = H.field_rows(tw("P"), r1, tw("Y1"), tw("Y2"))
         ck["K2 %s, amended (floor 4 eps max|field| beside the rule): %d of %d parts hold" % (

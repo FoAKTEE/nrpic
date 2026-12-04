@@ -308,9 +308,10 @@ it (the script is corrected, the figure not remade); the history columns are in 
 ## Entry 5 (2026-12-03 17:14 PST): amendment of the card rule K2, before the card ran (q0176 core core-sfmpi-card waiting)
 
 Entry 3 assumed that the yardstick Y2 is not zero at the slice. Read from the twins prepared before
-the entry (run core-20261204-003028-84f2121), cycle 0, largest value over the fields: SR1 Y1 0.0e+00 Y2 3.3e-12, US0 Y1 0.0e+00 Y2 5.6e-12, UT0 Y1 0.0e+00 Y2 8.0e-10. They are not all zero: the amendment is a caution, not a necessity.
-So a card whose slice differs from the processor twin in the last place would fail K2 as written
-whatever the code does. Amendment, written while q0176 is still waiting: `card_judge.py` reports K2
+the entry (run core-20261204-003028-84f2121), cycle 0, largest value over the fields: SR1 Y1 0.0e+00 Y2 3.3e-12, US0 Y1 0.0e+00 Y2 5.6e-12, UT0 Y1 0.0e+00 Y2 8.0e-10. Y1 is zero and Y2 is small: one unit in the last place of phi is about 8e-10 of its rms (4.4e-16 against an rms of 5.8e-7, `.sf.hst` column 8 of the same run).
+So a card whose slice differs from the processor twin in the last place of phi, chi or K would exceed
+ten yardsticks in SR1 and US0 whatever the code does (in the level-1 comparison with the legacy run the
+yardsticks of phi, chi and K at the slice are exactly zero, entry 4). Amendment, written while q0176 is still waiting: `card_judge.py` reports K2
 as written AND with an absolute floor beside the rule, |difference| <= 4 x 2^-52 max|field| (the
 floor under which the level-1 slice of the processors differs from the legacy run: 0.67 to 1.0 of
 that unit). Prediction for the card at the slice: within the floor for phi, chi, K (a sum of about

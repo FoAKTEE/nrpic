@@ -180,7 +180,7 @@ SHARING the one card of the job (wrapper `athena_gpu_ranks.sh`, MPI card build).
 the judging rule were written before the entry (journal entry 3): K1 two ranks = one rank on the
 card, every file byte for byte; K2 card against the processor twin within ten times the larger
 of the two yardsticks (step changed by 1e-12; processor build without contraction), absolute
-floor 1e-13 of the rms; K3 status 0. Amended before the card ran (journal entry 5): both yardsticks are zero at the slice of the twins, so `card_judge.py` reports K2 as written and with an absolute floor of 4 x 2^-52 max|field| beside it. Twins and yardsticks: run core-20261204-003028-84f2121. Judge:
+floor 1e-13 of the rms; K3 status 0. Amended before the card ran (journal entry 5): at the slice of the twins Y1 is zero and Y2 is 3.3e-12 to 8.0e-10 of the rms, below one unit in the last place of phi (about 8e-10 of its rms), so `card_judge.py` reports K2 as written and with an absolute floor of 4 x 2^-52 max|field| beside it. Twins and yardsticks: run core-20261204-003028-84f2121. Judge:
 `card_judge.py <card run dir> scratch/core/core-20261204-003028-84f2121 <out>`.
 
 Several CARDS (one rank per card) are tested by nobody: the partition gives this program one
