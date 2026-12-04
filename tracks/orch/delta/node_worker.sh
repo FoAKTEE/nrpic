@@ -14,7 +14,7 @@
 # Tasks are taken in the sorted order of their names (prefix a priority: 10-..., 50-...). The
 # task runs with cwd = $PROD (the production worktree, default <repo>/wt/prod), environment
 # CARD (the card index), CUDA_VISIBLE_DEVICES=$CARD, TASK (its name), SLURM job id in TASK_JOB.
-# It is MOVED, never edited: pending -> running/<job>.<card>__<name> -> done/ or failed/.
+# It is MOVED, never edited: pending -> running/<job>.<host>.<card>__<name> -> done/ or failed/.
 # On SIGTERM (preemption, time limit) the running task gets TERM (athena writes a restart file
 # and exits 143) and goes back to pending/ with ".rN" appended (N = requeue count, at most 3).
 # Files STOP_ALL or STOP_<jobid> in $QUEUE make the workers finish their task and exit.
@@ -23,6 +23,7 @@ REPO=${REPO:-/work/hdd/bfvt/hwang57/nrpic}
 QUEUE=${QUEUE:-$REPO/scratch/orch/queue}
 PROD=${PROD:-$REPO/wt/prod}
 JOB=${SLURM_JOB_ID:-nojob}
+HOST=$(hostname -s)
 mkdir -p "$QUEUE"/{pending,running,done,failed,logs}
 
 job_end() {  # epoch seconds of the job's end (squeue), or now + 1 h outside a job
@@ -32,7 +33,7 @@ job_end() {  # epoch seconds of the job's end (squeue), or now + 1 h outside a j
 
 worker() {  # <card>
   local card=$1 child= cur= end; end=$(job_end)
-  local wlog=$QUEUE/logs/worker.$JOB.$card.log
+  local wlog=$QUEUE/logs/worker.$JOB.$HOST.$card.log
   requeue() {
     [[ -n $child ]] && kill -TERM -- "-$child" 2>/dev/null
     [[ -n $child ]] && wait "$child" 2>/dev/null
@@ -54,14 +55,14 @@ worker() {  # <card>
       (( ${w:-3300} + 300 < left )) || continue
       k=$(sed -n 's/^# gpu: *\([a-z0-9]*\).*/\1/p' "$QUEUE/pending/$t" 2>/dev/null | head -1)
       [[ -z $k || $k == any || $k == "$GPU_KIND" ]] || continue
-      if mv "$QUEUE/pending/$t" "$QUEUE/running/$JOB.$card"__"$t" 2>/dev/null; then f=$t; break; fi
+      if mv "$QUEUE/pending/$t" "$QUEUE/running/$JOB.$HOST.$card"__"$t" 2>/dev/null; then f=$t; break; fi
     done
     if [[ -z $f ]]; then sleep 60; continue; fi
-    cur=$JOB.$card"__"$f
+    cur=$JOB.$HOST.$card"__"$f
     echo "$(date -Is) card $card: start $f" >> "$wlog"
     ( cd "$PROD" && CARD=$card CUDA_VISIBLE_DEVICES=$card GPU_KIND=$GPU_KIND TASK=$f TASK_JOB=$JOB \
         exec setsid bash "$QUEUE/running/$cur" ) \
-      > "$QUEUE/logs/$f.$JOB.$card.log" 2>&1 &
+      > "$QUEUE/logs/$f.$JOB.$HOST.$card.log" 2>&1 &
     child=$!; wait "$child"; local rc=$?; child=
     if (( rc == 0 )); then mv "$QUEUE/running/$cur" "$QUEUE/done/$cur"
     else mv "$QUEUE/running/$cur" "$QUEUE/failed/$cur.rc$rc"; fi

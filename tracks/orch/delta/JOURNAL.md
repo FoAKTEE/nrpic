@@ -395,3 +395,23 @@ compare_table.py found no file. A driver error, not a port result; d5.sh fixed, 
   root one level too high; and it exited 0 although every case failed, so the run was closed as
   completed. Both fixed (root, and exit status = number of failed cases). The run is a driver
   failure, not a port result.
+
+## 2026-12-04 07:52 CST, entry 17: P-D8nd holds; P-scal8 holds; worker fixes
+
+- P-D8nd HOLDS. Card half (run orch-20261204-134909-84451d7, release card build, four A100s of gpuc04)
+  and processor twins P, Pu, Pd of the four cases (orch-20261204-134920-668fdc8, 12 runs, exit 0, 44
+  to 46 s each), judged by nd_card.py (orch-20261204-135053-4780950): K1 slice against the Python twin
+  card = processor (1.1e-9, 1.7e-9, 5.2e-11, 5.2e-11; bound 1e-8); J_x at the last dump card against
+  processor within the one-draw scatter of the step realisations (e.g. SRa -4.645858727 card,
+  -4.645858728 processor, -4.645858724 up, -4.645858726 down); VERDICT PASS. D8 holds for noise_draws.
+  The first card try (orch-20261204-134629-d270c47) is a driver failure (entry 16).
+- P-scal8 HOLDS on two A100x4 nodes over Slingshot (gpua071, gpua100; lane job 24974001; hand run
+  `scratch/orch/bench-z4c-scaling-2node-*`): (c) weak_1 2.13e7 and weak_4 8.69e7, as in entry 6;
+  (a) weak_8 (512^3 on 8 cards) 1.57e8 = 0.92 of 8 x weak_1 (bound 0.85); (b) strong256_8 1.44e8 = 0.84
+  (bound 0.70). Across nodes the halo exchange costs 8 % at 256^3 per card and 16 % at 128^3 per card;
+  inside one 8-card node it costs nothing (entry 14). Multi-card runs above 4 cards prefer one A100x8
+  node, but two A100x4 nodes are within 10 %.
+- Workers: the worker log, running-file and task-log names now carry the host (on the 2-node lane
+  both nodes wrote worker.<job>.<card>.log); the lane job's worker step asks for the job's
+  cpus-per-task (Slurm warned "60 > 16 ... may never run"; the step ran). Files replaced by rename,
+  so running workers keep their copy.

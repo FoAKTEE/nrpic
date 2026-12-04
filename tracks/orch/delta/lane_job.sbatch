@@ -11,7 +11,7 @@ W=$REPO/tracks/orch/delta/node_worker.sh
 echo "lane_job $SLURM_JOB_ID ($SLURM_JOB_PARTITION) nodes=$SLURM_JOB_NODELIST gpus/node=${SLURM_GPUS_ON_NODE:-0} start $(date -Is)"
 if (( ${SLURM_GPUS_ON_NODE:-0} > 0 )) && [[ -x $W && ! -e $QUEUE/NO_WORKERS ]]; then
   srun --overlap -N "$SLURM_JOB_NUM_NODES" --ntasks-per-node=1 --gpus-per-node="$SLURM_GPUS_ON_NODE" \
-       --gpu-bind=none -c $(( SLURM_CPUS_ON_NODE - 4 )) --mem=0 "$W" &
+       --gpu-bind=none -c "${SLURM_CPUS_PER_TASK:-16}" --mem=0 "$W" &
   echo "workers started (step pid $!)"
 fi
 end=$(squeue -h -j "$SLURM_JOB_ID" -o %e | head -1)
