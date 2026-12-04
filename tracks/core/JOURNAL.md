@@ -5554,3 +5554,18 @@ All on processors, each a registered run (nrpic-run, launcher local), in this or
 - **M6 (step 3 of the task)** `sha256sum -c tracks/core/analysis/release_v14/SHA256SUMS` in
   `scratch/core/exe/core_nrpic_v14/`: PREDICTION: every line OK (24 files); nothing of this session writes there.
 - Afterwards one registered summary figure over M1 to M6 (checks held per test), looked at.
+
+### Step 3 (05:36 to 05:43 PST): outcomes of M1 to M6 (all processors; outputs under `scratch/core/<run id>/`)
+
+| test | run | outcome | figure (looked at) |
+|---|---|---|---|
+| M1 hard condition 1 | core-20261204-133554-102b7c2 | **HELD**: TEST PASS, 33 of 33; P1 A to K: 16 calls before, 16 after (1,1,1,1,1,3,3,2,2,1,0), argument lists and `SBATCH_*` seen identical, `chain/config.sh` identical (H, I); the mutant differs in all ten cases that submit; P2 N1 to N12 as written | `m1/fig_batch_options.png` |
+| M2 hard condition 2 | core-20261204-133746-63bbfdd | **HELD**: TEST PASS, 27 of 27; 87 stamps found, none touched; for 86 of 86 the changed script prints the stamp's lines and does not configure again; the 87th, `.work/build_gpu_dev`, is configured again by BOTH scripts (its 20th line from an older `_build.sh`, as in the branch's run). My guess "0 to 15 of the 42 new stamps configured again by both" held at its low end: 0 (the v14rc builds of batch 75, `build_cpu_nofma_v14rc`, `build_gpu_mpi_v14rc` and the core-s1 builds included) | `m2/fig_build_args.png` |
+| M3 two ranks through `mpi_run.sh` | core-20261204-133817-264a206 | **HELD**: test_mpi_run 14 of 14 with the MPI build of core-v0.14 (A = A2 = B in 18 of 18 files; 6 restart files each; launcher line = smoke line; P6 S1 to S8 as written); smoke_bytes: the smoke line, the smoke line again and `mpi_run.sh` each equal the release's own two-rank smoke run (core-20261204-120457-48946e9, `r3_mpi_smoke/mpi2`, about 95 minutes earlier) in 18 of 18 files, no extra file. So the two-rank run of this deck also repeats itself across runs made at different times, not only within minutes | `m3/fig_mpi_run.png`, `smoke_bytes/fig_smoke_bytes.png` |
+| M4 older script tests | core-20261204-133909-c1dbfbc | **HELD**: test_submit_chain 70 of 70 checks (the seven lines without "held" are the cases' status summaries, three of them meant to end FAILED), test_keep_rst 29 of 29, test_queue_marker 9 of 9; TEST PASS three times | the three tests' own figures |
+| M5 harness self-tests | core-20261204-134019-f91b72f | **HELD**: test_nrpic_run 162 of 162, test_nrpic_env 15 of 15. Their fixtures wrote their scratch repositories under `scratch/harness/test-run-20261204T134022Z-851998/` and `test-env-20261204T134154Z-899336/` (as the fixture does; nothing deleted) | none of their own: the summary figure below |
+| M6 executables of core-v0.14 | core-20261204-134219-eec8851 | **HELD**: `sha256sum -c` 19 of 19 OK. My prediction said "24 files": wrong count, the SHA256SUMS has 19 lines (5 executables and the ranks wrapper, COMMIT, READY, 11 example files) | summary figure |
+| summary | core-20261204-134254-dfa354f | every row full, TEST PASS | `fig_merge_tests.png` |
+
+No prediction failed in substance; two counts of mine were wrong (M6 "24", and none in M2's range). No cause is named
+for anything, since nothing failed.
