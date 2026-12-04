@@ -329,3 +329,13 @@ Delta manual, section 10). Cases `bench/z4c_scaling_h200.cases` (the same five Z
 both node kinds) with the A100 MPI build, CARDS_PER_NODE=8.
 - P-scal8n: on one 8-card node, weak_2/4/8 reach at least 0.9 x N x weak_1, and strong256_8 at least
   0.75 x 8 x weak_1; every case exits 0.
+
+## 2026-12-04 07:31 CST, entry 13: P-D5 outcome (run orch-20261204-132843-df36d11, exit 1)
+
+CT5a HOLDS (U1-U5 ok; U2 convergence ratios 8.0005 and 16.0005). CT5b HOLDS with -march=znver3 (items
+1-7 HELD, ALL True). CT5c HOLDS: 128 moments of 16 mode pairs against the printed expectations,
+chi^2 per number 0.89 (anta 0.87; taking 0.0022/sqrt2 per component of the complex means), largest
+deviation 2.5 sigma of 128. The RNG agreement was NOT tested: the driver passed `cpu/rng_table.bin`,
+but rng_test writes its table to the working directory (`table_file = rng_table.bin`), so
+compare_table.py found no file. A driver error, not a port result; d5.sh fixed, D5 rerun whole.
+- P-D5': the rerun repeats CT5a-c and the RNG agreement holds (exit 0, nothing differs).

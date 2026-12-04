@@ -13,5 +13,6 @@ step CT5c python3 tracks/core/analysis/noise_draws/draw_stats.py "$out/ct5_draw_
 mkdir -p "$out/rng" && cd "$out/rng" || exit 99
 step RNG-keys python3 "$repo/tracks/core/analysis/rng/make_keys.py" keys.bin
 step RNG-cpu "$repo/.work/build_cpu_v13/src/athena" -i "$repo/problems/tests/rng_test.athinput" -d cpu "problem/key_file=$PWD/keys.bin"
-step RNG-agree python3 "$repo/tracks/core/analysis/rng/run_agreement.py" --keys keys.bin cpu/rng_table.bin
+# rng_test writes its table to the working directory (deck: table_file = rng_table.bin), not to -d
+step RNG-agree python3 "$repo/tracks/core/analysis/rng/run_agreement.py" --keys keys.bin rng_table.bin
 echo "D5: $fails failed step(s)"; exit "$fails"
