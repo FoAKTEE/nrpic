@@ -171,3 +171,82 @@ node that seven agents share (load 230 on 64 cores). My step was over its 16-cor
 Fixes before the rerun: the scripts set OMP/OPENBLAS/MKL threads to 1 before numpy is imported; validate.py
 keeps one checkpoint file per member (`--ckdir`, under `scratch/orch/ng/ck/`), so that a lane ending on the
 hour loses nothing. The predictions of entry 3 are unchanged; no number of the stopped run was seen.
+
+## Entry 6 (2026-12-04 10:27): outcomes of V1 to V7 and of the counts; two predictions refuted, one fault of mine
+
+Registered runs (256 members each, 128^3, f_NL = 0, 0.4167, 2.5 from the same Gaussian draw, seeds 7001 to
+7256): **orch-20261204-160520-fa5092b** (m1:1e-2, 408 s), **orch-20261204-161246-14acede** (m0like),
+**orch-20261204-161550-5ccdeb0** (m1:1e-3); summaries redone from their per-member arrays after the fault
+below: **orch-20261204-162318-d10e2f2** (m1:1e-2), **orch-20261204-162442-75cb3ef** (m0like). Counts:
+**orch-20261204-161323-20e4db6**. Mode sets: m1 14 shells, 314 triangle bins (53 "peak" bins: three
+shells in 2.2 <= n_eff <= 8.0; 80 squeezed, 35 folded, 14 equilateral); m0like 8 shells, 98 bins.
+
+- **V1 holds at f = 0, its clause at f = 2.5 is REFUTED.** f = 0: P^/P_input in [0.997, 1.011] (m1) and
+  [0.997, 1.013] (m0like), largest deviation 3.07 s.e. (bound 3.5; one of 14 shells above 2.5), member
+  scatter over sqrt(2/N_b) 0.93 to 1.11. f = 2.5 at 1e-2: the excess is 3.1 +- 2.0 per cent at |n| = 1 and
+  GROWS with k to 17 per cent at |n| = 23 (I predicted more than 5 per cent at |n| = 1: wrong; P itself goes
+  as k below the peak, not k^4, so the white mode-coupling term is not large there; it is large where P
+  falls as k^-4, above the peak). At f = 0.4167 the excess is 0.2 to 0.5 per cent (1e-2).
+- **V2 holds.** Gaussian: rms pull of the bin means 1.016 (m1), 0.998 (m0like); mean of
+  Var(B^)/[s L^3 <PPP>/N_tri] 1.009 and 1.027 (the second is outside my [0.98, 1.02] by 0.007: 98 bins of
+  scatter 0.089 give 0.009, so 3 sigma; recorded as a marginal failure of the bound, not of the formula);
+  all bins in [0.74, 1.31]; rms off-diagonal correlation 0.0624 against 0.0626. Eq. for the variance and
+  N_tri are right.
+- **V3: the mean holds; the scatter clause is REFUTED for the all-bins amplitude.**
+  m1:1e-2, input spectrum, mean +- s.e. (member scatter; Gaussian sigma_1):
+  | f input | all bins | peak bins | equilateral bin at k_p |
+  | 0 | -0.0002 +- 0.0008 (0.0124; 0.0126) | -0.0017 +- 0.0107 (0.172; 0.168) | -0.08 +- 0.16 (2.48; 2.56) |
+  | 0.4167 | 0.4186 +- 0.0014 (0.0231; 0.0126) | 0.4178 +- 0.0114 (0.182; 0.168) | 0.33 +- 0.16 (2.51; 2.56) |
+  | 2.5 | 2.706 +- 0.009 (0.141; 0.0126) | 2.619 +- 0.027 (0.426; 0.168) | 2.43 +- 0.18 (2.90; 2.56) |
+  m1:1e-3: all 0.4173 +- 0.0028 (0.0446; 0.0398), peak 0.414 +- 0.034 (0.548; 0.531); f = 2.5: all
+  2.527 +- 0.008, peak 2.519 +- 0.041 (0.650; 0.531). No bias at f = 0.4167 anywhere (largest 1.3 s.e.).
+  At f = 2.5 and 1e-2 the amplitude is 8 per cent (all) and 5 per cent (peak) above the input: the O(f^3)
+  terms, inside the predicted [0.98, 1.15]. Scatter: the all-bins amplitude at f = 0.4167, 1e-2 has
+  1.84 sigma_1 (I predicted at most 1.15) and 11 sigma_1 at f = 2.5: the squeezed bins that dominate it
+  share the few long modes, whose realisation multiplies the signal (a variance of order f^2 that the
+  Gaussian weights ignore). The peak bins have 1.09 sigma_1 at f = 0.4167 (holds) and 2.5 sigma_1 at 2.5
+  (outside [1.0, 1.6]). Consequences: (i) errors are taken from the member scatter, never from sigma_1;
+  (ii) the counts use the peak bins and a factor 1.2 on the Gaussian count; (iii) the all-bins number is
+  not 14 times better than the peak-bins number once f is not zero.
+- **V4 REFUTED for all bins, holds for the peak bins.** With the measured ensemble spectrum the amplitude at
+  f = 0.4167, 1e-2 is 0.4147 +- 0.0014 (all; 2.8 s.e. below the input-spectrum value) and 0.4127 +- 0.0113
+  (peak; 0.45 s.e.). No shift at f = 0. The shift is not noise in P^: the spectrum of the local field is
+  P + 2a^2(P*P), so f_NL DEFINED through Eq. (fnl) with the field's own spectrum is below the parameter of
+  the local map by a loop-order term (0.5 to 1 per cent at f = 5/12, sigma = 0.136; 12 to 20 per cent at
+  f = 2.5). The NR measurement uses the measured spectrum (the definition of techpaper Eq. (fnl)); a
+  theory curve compared with it must be built the same way (B_theory over the theory's own P products),
+  or the difference stated as a loop term.
+- **V5 holds:** sigma_1(binned, all)/sigma_1(unbinned) = 1.018 (1e-2), 1.018 (1e-3), 1.001 (m0like).
+- **V6 holds:** sigma_1(local, peak bins) = 0.168 at 1e-2; ratio 1e-3/1e-2 = 3.164 (sqrt 10 = 3.162).
+- **V7 holds for zeta; for C_l after a fault of mine was removed.** zeta, m1:1e-2: S3 = 0.003 +- 0.022,
+  1.498 +- 0.022 (exact 1.4955), 8.090 +- 0.027 (8.097); S4 = 0.03 +- 0.21, 2.99 +- 0.28 (2.98),
+  88.1 +- 1.1 (88.5). C_l (m1:1e-2, f = 0.4167; r k_p = 2.44, 2.74, 3.2): 0.578 +- 0.020, 0.500 +- 0.021,
+  0.414 +- 0.023 against tree 0.606, 0.520, 0.413; f = 2.5: 3.19, 2.75, 2.20 against 3.64, 3.12, 2.48
+  (12, 12, 11 per cent low: inside 15). **Fault:** on m0like the first summary gave C_l S3 = 1.33, 0.99,
+  0.63 against "tree" 0.36, 0.35, 0.37. The measurement was right and my tree sum was wrong: it restricted
+  the third leg of the triangle to the band, but g^2 has modes up to twice the band edge and the C_l
+  kernel passes them (rising spectrum: most of kappa3 is there). Corrected sum (`common.tree_cumulants`,
+  third leg free): 1.128, 0.799, 0.452, and the measured values minus the f = 0 values of the same draws
+  (0.209, 0.193, 0.183) are 1.125, 0.796, 0.451. For m1 the correction is 1 per cent (falling spectrum).
+- **An unexplained fluctuation, test fixed now.** m0like at f = 0: local amplitude 0.128 +- 0.062 (all bins,
+  2.1 s.e.), 0.208 +- 0.077 (peak bins, 2.7 s.e.), S3 = 0.23 +- 0.09 (2.5 s.e.); the same excess sits on
+  f = 0.4167 and 2.5 (same draws). <B^> of a Gaussian field is zero by the symmetry g -> -g, and the three
+  numbers are one fluctuation seen three times (the skewness is a sum of the same triangles), but 2.7 s.e.
+  is not nothing. Test: 256 new members, seeds 9001 to 9256, same case. Prediction if it is the draw: the
+  peak-bins amplitude at f = 0 is within 2 s.e. of zero. Refuted (a bias on the M0 mode set) if it is again
+  above +2 s.e.
+
+**Counts (run orch-20261204-161323-20e4db6; Gaussian sigma_1 of the local amplitude, M1 tree-level
+spectrum; members = ceil(1.2 (sigma_1/sigma)^2)).**
+| P_max | sigma_1 peak bins | marginalised over equilateral | equilateral bin at k_p | all bins 128^3 / 256^3 | members 0.1 / 0.3 (peak) | card-h 0.1 / 0.3 |
+| 1e-3 | 0.531 | 1.014 | 8.08 | 0.0398 / 0.0135 | 34 / 4 | 0.75 / 0.09 |
+| 2e-3 | 0.375 | 0.718 | 5.72 | 0.0281 / 0.0096 | 17 / 2 | 0.37 / 0.04 |
+| 5e-3 | 0.237 | 0.454 | 3.62 | 0.0178 / (run) | 7 / 1 | 0.15 / 0.02 |
+| 1e-2 | 0.168 | 0.321 | 2.56 | 0.0126 / (run) | 4 / 1 | 0.09 / 0.02 |
+The peak-bins error is the SAME on a 256^3 member (same box, same shells; checked to four digits at 1e-3
+and 2e-3), which costs 21 times more: 256^3 members buy nothing for f_NL at the peak. The single
+equilateral bin at k_p (N_tri of a unit shell) needs 7843, 3922, 1569, 785 members for 0.1: not a target.
+With the equilateral amplitude fitted jointly the local error is 1.91 times larger (3.65 times the
+members: 124, 62, 25, 13 for 0.1). The 64 members per amplitude already in the queue give, for the peak
+bins, sigma(f_NL^local) = 0.073, 0.051, 0.032, 0.023 (with the factor 1.2), and 0.14, 0.10, 0.062, 0.044
+with the equilateral amplitude marginalised. No members are added.
