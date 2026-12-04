@@ -231,6 +231,8 @@ class Batched:
         """(REC array of all seeds of the batch, dict of sums over the batch)."""
         nu = self.nu(seeds)
         nb = nu.shape[0]
+        if self.device == "cpu":
+            return self._records_cpu(seeds, nu.numpy())
         flat = nu.reshape(nb, -1)
         smax, imax = flat.max(dim=1)
         smin, imin = flat.min(dim=1)
@@ -248,14 +250,35 @@ class Batched:
         return r, sums
 
 
+def _records_cpu(self, seeds, nu):
+    """The same records and sums through fastdraws.reduce_cpu (one or two passes per field)."""
+    nb, nl = nu.shape[0], len(CELL_LEVELS)
+    r = np.zeros(nb, REC)
+    smax, smin, s2max, s2min = (np.empty(nb) for _ in range(4))
+    imax, imin = np.empty(nb, np.int64), np.empty(nb, np.int64)
+    above, below, sums = np.zeros((nb, nl), np.int64), np.zeros((nb, nl), np.int64), np.zeros((nb, 1))
+    self.fd.reduce_cpu(np.ascontiguousarray(nu), self.S["sep"], np.array(CELL_LEVELS), smax, imax, smin, imin, s2max,
+                       s2min, above, below, sums)
+    r["seed"], r["smax"], r["smin"], r["imax"], r["imin"] = seeds, smax, smin, imax, imin
+    r["s2max"], r["s2min"] = s2max, s2min
+    out = dict(sum_nu2=float(sums.sum()), sum_nu0=float(nu[:, 0, 0, 0].sum()),
+               sum_nu0sq=float((nu[:, 0, 0, 0] ** 2).sum()), cells_above=[int(v) for v in above.sum(axis=0)],
+               cells_below=[int(v) for v in below.sum(axis=0)])
+    return r, out
+
+
+Batched._records_cpu = _records_cpu
+
+
 def self_check(bt, S, seeds, log=print):
     """The batched route against the reference on the given seeds: normals bit for bit, nu to 1e-11, records."""
     from nrpic import rng
     seeds = np.asarray(seeds, dtype=np.uint64)
     z = bt.normals(seeds)
     nu = bt.nu(seeds).cpu().numpy()
-    rec, _ = bt.records(seeds)
+    rec, sums = bt.records(seeds)
     worst = 0.0
+    ref_sq, ref_above, ref_below = 0.0, np.zeros(len(CELL_LEVELS), np.int64), np.zeros(len(CELL_LEVELS), np.int64)
     for i, s in enumerate(seeds):
         ref = np.empty((S["n"].shape[0], 4))
         for d, dof in enumerate((0, rng.stochastic_second_draw(0))):
@@ -266,6 +289,9 @@ def self_check(bt, S, seeds, log=print):
                                   f"(max difference {np.abs(ref - z[i]).max():.3e})")
         rr, nref = record_reference(int(s), S)
         dn = float(np.abs(nref - nu[i]).max())
+        ref_sq += float((nref ** 2).sum())
+        ref_above += np.array([(nref > t).sum() for t in CELL_LEVELS])
+        ref_below += np.array([(nref < -t).sum() for t in CELL_LEVELS])
         worst = max(worst, dn)
         if dn > 1e-11:
             raise ArithmeticError(f"seed {int(s)}: nu differs from weights.nu_field by {dn:.3e}")
@@ -273,7 +299,10 @@ def self_check(bt, S, seeds, log=print):
                 abs(rr["smax"][0] - rec["smax"][i]) > 1e-11 or abs(rr["s2max"][0] - rec["s2max"][i]) > 1e-5 or \
                 abs(rr["smin"][0] - rec["smin"][i]) > 1e-11 or abs(rr["s2min"][0] - rec["s2min"][i]) > 1e-5:
             raise ArithmeticError(f"seed {int(s)}: record differs: {rr} against {rec[i]}")
-    log(f"self-check: {seeds.size} seeds, normals equal bit for bit, max |nu - reference| = {worst:.2e}")
+    if abs(sums["sum_nu2"] - ref_sq) > 1e-9 * ref_sq or list(ref_above) != list(sums["cells_above"]) or \
+            list(ref_below) != list(sums["cells_below"]):
+        raise ArithmeticError(f"sums differ: {sums} against {ref_sq} {ref_above} {ref_below}")
+    log(f"self-check: {seeds.size} seeds, normals equal bit for bit, max |nu - reference| = {worst:.2e}", flush=True)
     return worst
 
 

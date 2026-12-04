@@ -231,3 +231,61 @@ def draws(seeds, ent, out):
         _draws_cpu(seeds, ent, out)
     else:
         _launch(_gpu_kernels()["draws"], seeds.shape[0], ent.shape[0], seeds, ent, out)
+
+
+@njit(parallel=True)
+def reduce_cpu(nu, sep, levels, smax, imax, smin, imin, s2max, s2min, above, below, sums):
+    """The reductions of screen.Batched.records for processors, one or two passes per field instead of a dozen
+    array passes: nu [B, N, N, N]; per field the maximum, the minimum (as max of -nu), their flat cells and the
+    largest value outside the cube of half-width sep around each; above[B, L], below[B, L]: cells beyond
+    +-levels (ascending); sums[B, 0] = sum of nu^2."""
+    nb, ng = nu.shape[0], nu.shape[1]
+    nl = levels.shape[0]
+    for ib in prange(nb):
+        f = nu[ib].ravel()
+        vmax, vmin = f[0], f[0]
+        kmax, kmin = 0, 0
+        ssq = 0.0
+        for k in range(f.shape[0]):
+            v = f[k]
+            ssq += v * v
+            if v > vmax:
+                vmax = v
+                kmax = k
+            elif v < vmin:
+                vmin = v
+                kmin = k
+            if v > levels[0]:
+                for il in range(nl):
+                    if v > levels[il]:
+                        above[ib, il] += 1
+            elif v < -levels[0]:
+                for il in range(nl):
+                    if v < -levels[il]:
+                        below[ib, il] += 1
+        smax[ib], imax[ib], smin[ib], imin[ib] = vmax, kmax, -vmin, kmin
+        sums[ib, 0] = ssq
+        a0, a1, a2 = kmax // (ng * ng), (kmax // ng) % ng, kmax % ng
+        b0, b1, b2 = kmin // (ng * ng), (kmin // ng) % ng, kmin % ng
+        t2max, t2min = -np.inf, -np.inf
+        for i in range(ng):
+            di = abs(i - a0)
+            ei = abs(i - b0)
+            ni_a = min(di, ng - di) <= sep
+            ni_b = min(ei, ng - ei) <= sep
+            for j in range(ng):
+                dj = abs(j - a1)
+                ej = abs(j - b1)
+                nj_a = ni_a and min(dj, ng - dj) <= sep
+                nj_b = ni_b and min(ej, ng - ej) <= sep
+                for k in range(ng):
+                    v = nu[ib, i, j, k]
+                    if v > t2max:
+                        dk = abs(k - a2)
+                        if not (nj_a and min(dk, ng - dk) <= sep):
+                            t2max = v
+                    if -v > t2min:
+                        ek = abs(k - b2)
+                        if not (nj_b and min(ek, ng - ek) <= sep):
+                            t2min = -v
+        s2max[ib], s2min[ib] = t2max, t2min
