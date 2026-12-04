@@ -1,6 +1,6 @@
 # 0089 Release core-v0.14 is on main with the run scripts; two independent readings; the handoff state
 
-Status: ACCEPTED · 2026-12-04 (06:45 PST) · orchestrator (decision 0017)
+Status: ACCEPTED · 2026-12-04 (06:20 PST) · orchestrator (decision 0017)
 
 The allotments stand.
 
