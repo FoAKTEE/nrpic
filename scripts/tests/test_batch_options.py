@@ -385,7 +385,8 @@ def main():
             ax.plot(j, i, "s", ms=17, color=col, alpha=0.85)
             ax.text(j, i, "none" if none else txt, ha="center", va="center", fontsize=6.5, color="white")
     ax.set_xticks([0, 1])
-    ax.set_xticklabels(["changed scripts:\nlists equal / lists", "mutant (control)"], fontsize=7.5)
+    ax.set_xticklabels(["changed scripts: calls\nafter / before (blue: lists equal)",
+                        "mutant (control:\nmust differ)"], fontsize=7)
     ax.set_yticks(range(len(cases1)))
     ax.set_yticklabels(cases1)
     ax.set_xlim(-0.6, 1.6)

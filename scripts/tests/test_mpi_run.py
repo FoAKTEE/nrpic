@@ -262,8 +262,8 @@ def main():
     import numpy as np
     fs.use_style()
     blue, orange = fs.SERIES[0], fs.SERIES[1]
-    fig, axs = plt.subplots(1, 3, figsize=(7.8, 4.2), gridspec_kw=dict(width_ratios=[1.25, 1.15, 0.6]))
-    fig.subplots_adjust(left=0.20, right=0.985, bottom=0.13, top=0.90, wspace=0.42)
+    fig, axs = plt.subplots(1, 3, figsize=(8.4, 4.4), gridspec_kw=dict(width_ratios=[1.2, 1.15, 0.55]))
+    fig.subplots_adjust(left=0.19, right=0.985, bottom=0.13, top=0.90, wspace=0.62)
     ax = axs[0]
     if files:
         names = list(files)
@@ -287,7 +287,8 @@ def main():
                 ax.plot(t[:, 0], np.abs(t[:, 1]), color=col, ls=ls, marker=mk, ms=3.5, label=lab)
         ax.set_yscale("log")
         ax.set_xlabel("t")
-        ax.set_ylabel("|column 2 of rso.cons.hst|")
+        ax.set_ylabel("|column 2 of rso.cons.hst|", fontsize=8)
+        ax.tick_params(axis="both", which="both", labelsize=6.5)
         ax.legend(loc="best", fontsize=6.5)
         ax.set_title("the conservation record of the three runs", fontsize=8)
     else:

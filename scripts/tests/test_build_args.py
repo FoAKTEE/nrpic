@@ -308,16 +308,17 @@ def main():
     from nrpic import figstyle as fs
     import matplotlib.pyplot as plt
     fs.use_style()
-    fig, axs = plt.subplots(1, 3, figsize=(7.8, 4.2), gridspec_kw=dict(width_ratios=[1.0, 1.5, 1.0]))
-    fig.subplots_adjust(left=0.13, right=0.985, bottom=0.10, top=0.90, wspace=0.75)
+    fig, axs = plt.subplots(1, 3, figsize=(8.6, 7.4), gridspec_kw=dict(width_ratios=[0.7, 1.5, 0.7]))
+    fig.subplots_adjust(left=0.12, right=0.985, bottom=0.07, top=0.95, wspace=1.15)
     blue, orange = fs.SERIES[0], fs.SERIES[1]
 
     def grid(ax, rows, cols, cell, title):
         for i, r in enumerate(rows):
             for j in range(len(cols)):
                 okv, txt = cell(r, j)
-                ax.plot(j, i, "s", ms=13, color="0.6" if okv is None else (blue if okv else orange), alpha=0.85)
-                ax.text(j, i, txt, ha="center", va="center", fontsize=6, color="white")
+                ax.plot(j, i, "s", ms=min(13.0, 380.0 / max(len(rows), 1)), color="0.6" if okv is None else (blue if okv else orange),
+                        alpha=0.85)
+                ax.text(j, i, txt, ha="center", va="center", fontsize=5.5, color="white")
         ax.set_xticks(range(len(cols)))
         ax.set_xticklabels(cols, fontsize=6.5)
         ax.set_yticks(range(len(rows)))
@@ -331,9 +332,10 @@ def main():
          lambda c, j: (cmake_calls(out, "old", c) == cmake_calls(out, "new", c),
                        "%d/%d" % (len(cmake_calls(out, "new", c)), len(cmake_calls(out, "old", c)))),
          "(a) nothing new set")
+    ok_names = {s["name"] for s in old_ok}
     rows = [dict(s, label=os.path.basename(s["dir"])[:22] + " (%s)" % s["kind"]) for s in stamps]
-    grid(axs[1], rows, ["list =\nstamp", "configures\n(base)", "configures\n(changed)"],
-         lambda s, j: ((s["args_only_equal"] if s in old_ok else None, str(s["lines"])) if j == 0 else
+    grid(axs[1], rows, ["list = stamp\n(lines)", "configures\nagain (base)", "configures\nagain (changed)"],
+         lambda s, j: ((s["args_only_equal"] if s["name"] in ok_names else None, str(s["lines"])) if j == 0 else
                        ((seeded[s["name"]]["old" if j == 1 else "new"]["configure_calls"] == 0),
                         "no" if seeded[s["name"]]["old" if j == 1 else "new"]["configure_calls"] == 0 else "yes")),
          "(b) stamps of existing build directories")
