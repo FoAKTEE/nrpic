@@ -187,3 +187,99 @@ of the axes for |n| = 4, 16 until dK rises at the end; the legend covers part of
   R itself: below 2e-12 (sr), 2e-8 (m1, tolerance).
 - Mesh against continuum (amplitude of zeta_1 at N_f): 32 cells: 2e-8 (|n| = 1) to 4.0e-3 (|n| = 8); 64 cells:
   1e-9 to 2.7e-3 (|n| = 16), 5.7e-5 at |n| = 8.
+
+## Entry 5 (09:52 CST): processor fallback for M1 while the card queue has no worker (before these runs)
+
+The 13 card tasks (`30-th1-B1..4`, `31-th1-C-sc*`, `32-th1-D-p*`) are in the queue; no card worker is running
+(the three node jobs and the A100 lane are pending). So that the comparison through USR does not wait for
+them, the same comparisons run on the processor lane at 32 cells (band n <= 8: the peak n_p = 4 has 8 cells
+per wavelength; 146 cycles; about 10 min per member), from the same M1 deck with
+`mesh/nx*=32 meshblock/nx*=32 scalar_field/noise_nmax2=64 scalar_field/dump_dt=0.2386993423114`:
+- **B32**: P_max = 1e-3, seeds 20270001-16. Prediction P-TH1-8 as written (bins |n| <= 8; at 32 cells the mesh
+  twin differs from the continuum by 0.8 per cent in power at |n| = 8, which the twin includes).
+- **C32**: noise_mode_scale 0.01, 0.3, 3.162, 10 on seeds 20270001-4. Prediction P-TH1-9 as written; in
+  addition at scale 10 (peak power 0.1, sigma_zeta 0.43): paired resid of zeta_1 above 0.3 at the peak, or a
+  guard stop.
+- **M0-32** (`usr_stochastic_draws`, 32 cells, tlim 10.5): scale 0.01 on seeds 20270001-8 (the ensemble through
+  the long USR stage of M0 at an amplitude where R0 must hold: chi^2 per bin-dump 1 +- 0.5, paired resid of
+  zeta_1 and dphi below 1e-2), and scales 0.1 and 1 on seeds 20270001-4 (P-TH1-9, M0 part).
+
+## Entry 6 (10:08 CST): first NR outcomes: the existing 128-cell M1 members (run `orch-20261204-155032-0e2bc64`)
+
+Reduction of the M1 agent's seven card members (dumps read only; coefficients for |n|^2 <= 256, 8538 modes, 8
+dumps) and comparison with the mesh transfer functions and the members' own draws. All numbers at N_f
+(N - N* = 7.16), all bins |n| <= 16 together unless stated:
+
+| deck | members | paired resid dphi | paired resid zeta_1 | ratio - 1 (zeta_1, max over bins and dumps) | full reader against first-order transfer: resid | zeta_S resid | dK resid |
+|---|---|---|---|---|---|---|---|
+| 1e-3 | 1 | 1.48e-4 | 1.48e-4 | 1.3e-4 | 1.32e-2 | 1.27e-2 | 1.33e-2 |
+| 2e-3 | 1 | 1.76e-4 | 1.77e-4 | 1.6e-4 | 1.87e-2 | 1.69e-2 | 1.88e-2 |
+| 5e-3 | 1 | 2.18e-4 | 2.19e-4 | 2.0e-4 | 2.98e-2 | 2.27e-2 | 2.97e-2 |
+| 1e-2 | 4 | 3.48e-4 | 3.50e-4 | 1.3e-4 | 4.60e-2 | 3.03e-2 | 4.55e-2 |
+
+- **P-TH1-10**: the ratio part PASSED (within 3e-3 of 1: it is within 2e-4 in every bin at every dump, ten
+  times closer than the 0.9989 the M1 agent got against the continuum shell factor without the draws).
+  **The resid part FAILED, in the direction I did not expect**: I predicted 0.01 to 0.08 (second order,
+  f_NL sigma); measured 1.5e-4 to 3.5e-4, and it does not scale as sqrt(P_max) (2.4 for a factor 3.16 in
+  amplitude; a floor near 1.3e-4 that does not depend on the amplitude, to be identified with the scale
+  0.01 members). On the NR slice the field is linear through USR to a few 1e-4 even at P_max = 1e-2.
+  Reason [JUDGEMENT, after the fact]: the M1 potential is quadratic through USR and after (Wands dual,
+  V''/H^2 constant: M1 journal P-M1-7), so the field equation is linear, and gravity feeds back at order
+  eps1 (1e-3 to 1e-8). The non-linearity of zeta is in the reader's map, not in the state: the full reader
+  differs from the first-order transfer by 1.3e-2 to 4.6e-2, and THAT scales as sqrt(P_max) (3.5 for 3.16).
+- zeta_S and dK: resid 1e-2 to 5e-2 over all bins and up to 0.67 in single bins; ensemble z of zeta_S up to
+  11 (1e-3) and 17 (1e-2): as predicted in P-TH1-8, the linear value (8e-6 of R) is swamped by second order
+  at these amplitudes.
+- Ensemble z of dphi, zeta_1 (one member, 16 bins, 7 dumps): chi^2 per bin-dump 0.77, max |z| 2.2.
+
+Incident (mine): at 10:02 I edited `th1_ensemble.sh` in place while two registered runs were executing it
+(bash reads a script incrementally). Restored byte for byte from git within a minute, before either run
+left its loop; the edited version is `th1_ens.sh`. Their member logs are checked below for damage.
+
+## Entry 7 (10:26 CST): outcome of run A and of B32 part 1 (analysis run `orch-20261204-161950-760a171`); a prediction added before C32
+
+Run A (`orch-20261204-153909-3ead31a`, slow roll, 16 members at 32 cells, all exit 0, 34 dumps) and B32 part 1
+(`orch-20261204-155415-af1bf3b`, M1 P_max = 1e-3 at 32 cells, seeds 20270001-4, all exit 0, 31 dumps).
+
+**P-TH1-7 (run A): FAILED as written, in one corner; passed elsewhere.**
+- Paired resid of dphi and zeta_1 from N = 2 to N_f: 3e-6 (|n| = 1, 2, 3), 1.2e-5 (4), 1.07e-4 (6), 2.35e-4
+  (8); constant in time after the window has passed; all bins together 5.4e-5; power ratio - 1 = 2.5e-5.
+- The first dump (N = 0.29): 4e-5, 1.7e-4, 3.1e-4, 3.5e-4, 1.1e-3, **1.9e-2** for |n| = 1 ... 8. The last two
+  are above my 1e-3, the last above my refutation line of 1e-2. There the mode is under the leading edge of
+  the window: its linear amplitude is 3e-5 of its final one (W = 2e-8 for |n| = 8). I do not count this as a
+  wrong term in the linear system (a wrong term shows in every bin and stays), but the prediction as written
+  is refuted and I did not foresee it. Candidates: the code's time step on a source that grows as e^{10 N}
+  (0.49 per step) against the twin's adaptive integration, or second order from the modes already open.
+  The scale-0.01 members of C32 decide between them for M1 (below).
+- zeta_S and dK: resid equal to that of dphi within a factor 3 (7e-6 to 2.3e-4 at N_f): PASSED (< 1e-2).
+- Ensemble: chi^2 per bin-dump 2.06 (dphi), 2.05 (zeta_1), 1.76 (zeta_S), 2.04 (dK), max |z| 2.7. The
+  chi^2 part FAILED my 1 +- 0.5. With 12 members it was 1.23. The 34 dumps of one bin are one number after
+  the window (the spectrum freezes), so the effective count is 6 bins: z at N_f = +1.9, +1.0, -0.3, -1.3,
+  -2.1, +0.3, chi^2 = 11.7 for 6, p = 0.07. I should have predicted per bin at one dump. Not evidence against
+  the variance formula; B32 (16 members) and the card ensemble test it again.
+- Full reader against the first-order transfer at N_f: resid 3e-6 to 2.35e-4 per bin, 5.4e-5 together:
+  PASSED (< 1e-3). At this amplitude (sigma_zeta = 2e-5) the reader is its first-order part.
+- One point at N_f: skew +0.003 +- 0.031, excess kurtosis -0.096 +- 0.035 (32768 cells, 16 members; the
+  kurtosis of a field with 578 modes in a box is not that of an infinite ensemble: 2.7 sigma, noted).
+
+**B32 part 1 (4 members; P-TH1-8 is judged when all 16 are in):** paired resid of dphi, zeta_1 at N_f 2.3e-4 to
+2.8e-4 for |n| <= 6 and 3.9e-4 to 4.5e-4 at |n| = 8, reached at the end of USR (1.0e-4 at N = 0.25, 1.7e-4 at
+N = 1.7, 2.5e-4 from N = 3.6 on); the full reader 7.2e-3 to 1.5e-2 (together 1.12e-2); zeta_S 4e-3 to 1.6e-2;
+dK 7.7e-3 to 1.6e-2. The same picture as the 128-cell members (entry 6). My P-TH1-8 expectation "paired resid
+of zeta_1 0.005 to 0.08" has already failed in the same way as P-TH1-10.
+
+**P-TH1-9b (added before C32 and the card sweep run; P-TH1-9 stays as written and is expected to fail).**
+From entries 6 and 7: resid^2 of zeta_1 at N_f = floor^2 + (c x scale)^2 with floor about 2.4e-4 at 32 cells
+(1.4e-4 at 128) independent of the amplitude and c about 1e-4.
+- scale 0.01 and 0.3: resid of zeta_1 and dphi at N_f within a factor 1.5 of the scale-1 value, bin by bin
+  (the floor is numerical: time step, table). If instead it falls in proportion to the scale, the 2.4e-4 is
+  second order and my reading of entry 6 is wrong.
+- The resid at the first dumps under the window edge (|n| = 8: 2e-3) is the same at scale 0.01 within a
+  factor 1.5 (time step) - or falls by 100 (second order).
+- scale 3.162 and 10: zeta_1 resid 3e-4 to 6e-4 and 6e-4 to 3e-3 at the peak bins: the state stays linear to
+  better than 1 per cent at peak power 0.1 (sigma_zeta = 0.36). All members complete (no guard stop).
+- Full reader against the first-order transfer, all bins together: 1.1e-2 x scale within 30 per cent for
+  scale >= 0.3 (3.5e-3, 3.5e-2, 0.11); at scale 0.01 it is the floor (2e-4 to 4e-4). Its power ratio - 1
+  grows as scale^2: 5.6e-4 x scale^2 within a factor 2 (5.6e-3 at 3.162, 5.6e-2 at 10).
+- zeta_S and dK: resid proportional to the scale (7e-5 to 2e-4 at scale 0.01 unless the floor is higher).
+Refuted: zeta_1 resid above 2e-2 at scale 10, or a reader resid that does not grow with the scale.

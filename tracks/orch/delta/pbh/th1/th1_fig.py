@@ -36,10 +36,10 @@ def fig1(out, fn, title=""):
     cnt = d["count"]
     nb = cnt.size
     bins = pick_bins(nb)
-    fig = plt.figure(figsize=(12.5, 6.4))
-    gs = fig.add_gridspec(2, 2, height_ratios=[3, 1.25], hspace=0.06, wspace=0.2)
-    a0, a1 = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[1, 0])
-    b0, b1 = fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, 1])
+    fig = plt.figure(figsize=(12.5, 8.2))
+    gs = fig.add_gridspec(3, 2, height_ratios=[3, 1.25, 1.25], hspace=0.07, wspace=0.2)
+    a0, a1, a2 = (fig.add_subplot(gs[i, 0]) for i in range(3))
+    b0, b1, b2 = (fig.add_subplot(gs[i, 1]) for i in range(3))
     k = "zeta1"
     for c, b in zip(COL, bins):
         th, sd = d[k + "_th_mean"][:, b], d[k + "_th_sd1"][:, b]/np.sqrt(M)
@@ -51,8 +51,17 @@ def fig1(out, fn, title=""):
         a1.fill_between(n, 1 - sd/th, 1 + sd/th, color=c, alpha=0.15, lw=0)
         a1.errorbar(n + 0.012*(bins.index(b) - 2), mean/th, yerr=sem/th, fmt="o", ms=2.5, color=c, lw=0.7)
         a1.plot(n, d[k + "_ratio"][:, b], "-", color=c, lw=0.9)
-    for a in (a0, a1):
+        a2.semilogy(n[1:], np.maximum(d[k + "_resid"][1:, b], 1e-9), "-", color=c, lw=1.1)
+        if "reader_resid" in d and d["reader_resid"].shape[0]:
+            a2.semilogy([n[-1]], [d["reader_resid"][-1, b]], "s", mfc="none", color=c, ms=5)
+    for a in (a0, a1, a2):
         usr_span(a, d)
+    hi = np.nanmax(d[k + "_th_mean"][:, bins])
+    a0.set_ylim(hi*1e-9, hi*8)
+    a1.tick_params(labelbottom=False)
+    a2.set_ylabel(r"$|c_{\rm NR}-c_{\rm lin}|/|c_{\rm lin}|$")
+    a2.set_ylim(1e-6, 1.0)
+    a2.set_xlabel(r"$N-N_*$   (grey: $\epsilon_2>3$; lines: $\zeta_1$ on the NR slice; squares: full reader at $N_f$)")
     a0.set_ylabel(r"$\Delta^2_{\zeta}(k,N)$")
     a0.legend(fontsize=7.5, loc="lower right", ncol=2, title="linear theory (lines, band = estimator s.e.)\nNR ensemble (points)", title_fontsize=7.5)
     a0.set_title(f"{title}  {M} members" if title else f"{M} members", fontsize=10)
@@ -60,7 +69,7 @@ def fig1(out, fn, title=""):
     a1.axhline(1.0, color="k", lw=0.6)
     a1.set_ylim(0.5, 1.5)
     a1.set_ylabel("NR / linear")
-    a1.set_xlabel(r"$N-N_*$   (grey: $\epsilon_2>3$, ultra slow roll; thin lines: paired ratio, same draws)")
+    a1.text(0.99, 0.06, "thin lines: paired ratio (same draws)", transform=a1.transAxes, ha="right", fontsize=7)
     # right: the spectrum at chosen times
     q = np.arange(1, nb + 1)
     eps2 = d["eps2"]
@@ -93,9 +102,20 @@ def fig1(out, fn, title=""):
     b0.tick_params(labelbottom=False)
     b1.axhline(1.0, color="k", lw=0.6)
     b1.set_ylim(0.5, 1.5)
-    b1.set_xlabel(r"$|n| = kL/2\pi$")
     b1.set_ylabel(r"NR / linear at $N_f$")
-    b1.set_xlim(b0.get_xlim())
+    b1.tick_params(labelbottom=False)
+    b2.loglog(q, np.maximum(d[k + "_resid"][-1], 1e-9), "o-", color=COL[3], ms=3, lw=1.0, label=r"$\zeta_1$ (state on the NR slice)")
+    if "reader_resid" in d and d["reader_resid"].shape[0]:
+        b2.loglog(q, d["reader_resid"][-1], "ks-", mfc="none", ms=3.5, lw=1.0, label=r"full reader $\zeta$")
+        b2.loglog(q, np.abs(d["reader_ratio"][-1] - 1), "k:", lw=1.0, label=r"full reader: $|$power ratio$-1|$")
+    b2.set_ylim(1e-6, 1.0)
+    b2.legend(fontsize=7, loc="lower right")
+    b2.set_xlabel(r"$|n| = kL/2\pi$")
+    b2.set_ylabel(r"departure from R0 at $N_f$")
+    hi = np.nanmax(d[k + "_th_mean"][-1])
+    b0.set_ylim(hi*1e-9, hi*8)
+    for b_ in (b0, b1, b2):
+        b_.set_xlim(0.8, nb*1.25)
     fig.savefig(out, dpi=140, bbox_inches="tight")
     if out.endswith(".png"):
         fig.savefig(out[:-4] + ".pdf", bbox_inches="tight")
