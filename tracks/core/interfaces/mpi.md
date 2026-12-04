@@ -295,7 +295,7 @@ system are those of every script (`scripts/README.md`, "Options of the batch sys
 `CPU_SLURM_EXTRA` for a processor run). The log is `<rundir>/athena.<stamp>.log` with the
 header and footer of `scripts/_athena_job.sh`.
 
-Tested here (run core-RUNID_T3; `scripts/tests/test_mpi_run.py`): with `mpirun`, two
+Tested here (run core-20261204-121018-1e81eb4; `scripts/tests/test_mpi_run.py`): with `mpirun`, two
 ranks, the processor build of release core-v0.13 and the deck of the smoke test
 (`problems/tests/restart_outputs.athinput`), the script writes the 18 output files of the
 smoke test's own command line byte for byte (logs and restart files apart, as in the

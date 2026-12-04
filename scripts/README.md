@@ -46,7 +46,7 @@ scripts/build_cpu.sh                                  # -> build_cpu/src/athena 
   `ATHENAK_SRC` (build another source tree, e.g. a `git archive` snapshot).
 - For another machine (all unset on `anta`; with none of them set the cmake argument list
   is what it was, so no existing build directory is configured again: run
-  core-20261204-120445-173fb13, 44 stamps): `GPU_ARCH` (Kokkos card architecture, default
+  core-20261204-120957-5f99f1b, 44 stamps): `GPU_ARCH` (Kokkos card architecture, default
   `AMPERE80`; `HOPPER90` for an H200), `MPI=1` (`-DAthena_ENABLE_MPI=ON`; a GPU build in a
   Cray programming environment, where `PE_MPICH_GTL_DIR_nvidia80` and
   `PE_MPICH_GTL_LIBS_nvidia80` exist, also gets the linker flags of the card-aware MPI
@@ -115,7 +115,7 @@ batch system is asked for:
   everywhere; `gpu_batch.sh` now passes `CPUS` (it asked a fixed `-c 1`) and `SLURM_EXTRA`
   (it passed none). With `GPU_REQUEST` unset, and for `gpu_batch.sh` also `CPUS` and
   `SLURM_EXTRA` unset, every `sbatch` and `srun` argument list is string for string the old
-  one (run core-20261204-120254-2334028: eleven cases, the scripts of 5189a5176 against the
+  one (run core-20261204-120813-b220f2a: eleven cases, the scripts of 5189a5176 against the
   changed ones in one directory, and a mutant as control).
 - Test without Slurm or AthenaK: `python3 scripts/tests/test_batch_options.py --base REV
   --out DIR` (argument lists before and after, the new variables),
@@ -137,7 +137,7 @@ ATHENA_EXE=<MPI build> NP=4 scripts/mpi_run.sh runs/x problems/tests/mpi_cluster
   `anta`) or, where the program `MPIRUN` (default `mpirun`) does not exist or with
   `MPI_LAUNCH=srun`, with `srun -n NP -c CPUS [SRUN_EXTRA] <exe> ...` (Cray MPICH has no
   `mpirun`). With `mpirun`, `NP=2` and nothing else set the line is that of the releases'
-  MPI smoke test and the run writes the same bytes (run core-20261204-120501-e7a0c8a: 18 of
+  MPI smoke test and the run writes the same bytes (run core-20261204-121018-1e81eb4: 18 of
   18 output files, with the smoke line run twice as control).
 - Card build: `GPUS_PER_RANK=1` gives each rank one card. Under `mpirun` every rank starts
   through `tracks/core/analysis/mpi/gpu_bind.sh` (rank r sees the r-th card of the job);
