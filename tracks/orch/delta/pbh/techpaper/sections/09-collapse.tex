@@ -2,15 +2,317 @@
 \section{From the end of inflation to the black hole: the collapse leg}\label{sec:collapse}
 \owner{collapse agent (branch delta/pbh-collapse)}
 
-\emph{Task (scoping first).} Today the threshold step uses radiation-era thresholds from the
-literature applied to $\mathcal C$ of the simulated slice. The end-to-end alternative: take selected
-peaks of conditioned NR members (their full three-dimensional, non-spherical $\zeta$ profiles), set up
-radiation-era initial data in the long-wavelength (gradient) expansion, and evolve them through
-horizon re-entry to collapse or dispersal in GR hydrodynamics with Z4c. Questions: what does this
-fork of AthenaK provide (dynamical-spacetime hydrodynamics with a radiation equation of state, on a
-periodic expanding background, with mesh refinement for the collapse), what is missing and who
-would write it (only core writes \texttt{athenak/src/}, decision 0010); the initial-data
-construction; validation against the published spherical thresholds; cost per peak; and how many
-peaks decide the threshold distribution for the PRX claim.
+\emph{Status: scoping finished 2026-12-04; nothing implemented; one test run.} The abundance of
+Sec.~\ref{sec:abundance} stops at the end of inflation: it reads the compaction function of the simulated
+slice and applies radiation-era thresholds taken from the literature. This section scopes the
+end-to-end alternative: selected peaks of the conditioned NR members, with their full three-dimensional
+$\zeta$, are turned into radiation-era initial data by the gradient expansion and evolved in GR
+hydrodynamics with Z4c through horizon re-entry, to a horizon or to dispersal. Evidence by file and
+line, the arithmetic and the journal are in \texttt{collapse/README.md} and
+\texttt{collapse/JOURNAL.md} of the branch. Literature statements written from memory carry
+\verify{\,}; none of them is used as a pass criterion before the knowledge base confirms it.
 
-\tbd{scoping report}
+\paragraph*{Verdict.} Feasible after one source item for core, C1 (a radiation fluid in the periodic
+cosmology problem generator, about 250 lines), and one conditional item, C2 (a refinement criterion
+by lapse ratio for runs without particles, about 80 lines). Not feasible with the existing
+executables: no problem generator in them starts a fluid on an evolved spacetime. Estimated cost 2 to
+6 A100 card-hours per run; validation and a pilot of 16 peaks 260 to 780 card-hours; about three weeks
+after core accepts C1. Every part the leg needs exists in the source tree, but the combination has
+never been run; that, and the gauge, are the main risks (Sec.~\ref{sec:collapse-risks}). If the leg
+slips, the collapse step is reported as a band over prescriptions (Sec.~\ref{sec:collapse-fallback}).
+
+\subsection{What the code provides}\label{sec:collapse-inventory}
+
+Read at commit \texttt{bb3ec3b9c} (release \texttt{core-v0.13}); paths relative to
+\texttt{athenak/src/}.
+
+\begin{ruledtabular}
+\begin{tabular}{p{0.20\textwidth}p{0.50\textwidth}p{0.24\textwidth}}
+Need & In the tree (file:line) & State \\
+\hline
+Fluid on a dynamical spacetime & module \texttt{dyn\_grmhd}, built when a deck has
+\texttt{<mhd>} with \texttt{<z4c>} or \texttt{<adm>}; \texttt{<hydro>} with a dynamical metric is
+refused (\texttt{mesh/meshblock\_pack.cpp:220-231}) & compiled in every build; one star smoke deck in
+this program's tree \\
+Coupling to Z4c & the fluid fills $E$, $S_i$, $S_{ij}$ (\texttt{dyn\_grmhd/dyn\_grmhd.cpp:412-470});
+the Z4c right-hand side waits for it (\texttt{z4c/z4c\_tasks.cpp:51-59}) & exists \\
+$p=\rho/3$ & no radiation policy; ideal gas $e=n(m_b+T/(\gamma-1))$, $p=nT$
+(\texttt{eos/primitive-solver/idealgas.hpp:58-66}); with $\gamma=4/3$ and a tracer rest mass
+$p/e=\tfrac13(1-nm_b/e)$ & tested here, Sec.~\ref{sec:collapse-test} \\
+Periodic boundaries & mesh level; the finder maps its surface into the periodic mesh
+(\texttt{z4c/fastflow.cpp:332-337}) & exists \\
+Periodic cosmological data & generator \texttt{nrpic\_cosmo}: $\psi$, $K$, $\alpha$, $\hat A_{ij}$
+per cell from a file, cubic interpolation onto refined blocks
+(\texttt{pgen/nrpic/nrpic\_cosmo.cpp:7-20, 150-222}) & conformally flat; matter from particles only:
+\textbf{no fluid} \\
+Refinement & static and adaptive; criteria on fluid variables and by location
+(\texttt{mesh/refinement\_criteria.cpp:37-49}); Z4c criteria (\texttt{z4c/z4c\_amr.cpp:28-43}); the
+ladder in the lapse relative to its mean is in the particle module
+(\texttt{particles/nrpic\_refine.cpp:79-103}) & exists; the criterion suited to an expanding box needs
+particles today \\
+Gauge & lapse: 1+log, harmonic, conformal time, driver to constant mean curvature with the box mean
+(\texttt{z4c/z4c\_calcrhs.cpp:46-70, 687-710}); zero shift or integrated Gamma driver & exists; never
+run with a fluid \\
+Excision & fluid: by radius, by lapse, or by the horizon found
+(\texttt{coordinates/excision.cpp:166-254}, \texttt{dyn\_grmhd/dyn\_grmhd.cpp:493-524}) & exists,
+untested here \\
+Horizon finder & \texttt{z4c/fastflow.cpp}, periodic boxes, start scan, trapped-surface acceptance &
+exists; verified on a puncture in a periodic box by Track A \\
+\end{tabular}
+\end{ruledtabular}
+
+\paragraph*{Builds.} The eight builds under \texttt{.work/} all have
+\texttt{PROBLEM=built\_in\_pgens}. The only generators that start a fluid on an evolved spacetime
+(\texttt{pgen/dyn\_grmhd/dyngr\_tov.cpp}, \texttt{dynbbh.cpp}) are user problems and are in none of
+them; the built-in shock tube and linear wave start \texttt{dyn\_grmhd} on a fixed flat spacetime
+(\texttt{pgen/tests/shock\_tube.cpp:297-308}). The feasibility test ``an existing deck with hydro and
+Z4c together'' could therefore not be run.
+
+\paragraph*{Related machinery.} \texttt{problems/tests/fluid\_tov\_z4c.athinput} (a star with Z4c;
+needs its own build). \texttt{problems/scalar/flrw\_dust\_field.athinput} is a scalar field, not a
+fluid. Track A (branch \texttt{track/A-emd-pbh}) has the closest set-up: one non-spherical curvature
+peak in a periodic matter-era box, data from a constraint solve on the torus, static and adaptive
+refinement, the finder in a periodic box, a table of gauges with what was tested. Its matter is
+particles and its difficulty (shot noise at one particle per cell) does not transfer: a radiation
+fluid has pressure and no shell crossing. Its decks, finder settings and gauge findings do transfer.
+
+\subsection{Test of the equation of state}\label{sec:collapse-test}
+
+Run \texttt{orch-20261204-152922-b95636c} (processors; predictions P-C1, P-C2a--d written and
+committed before it, journal entries 1 and 2). The stock \texttt{dyn\_grmhd} shock tube of the tree
+runs in the existing build. A shock tube with $\gamma=4/3$, $p_L=1$, $p_R=0.1$, both at rest, tracer
+rest-mass density $s$, 400 cells, is compared at $t=0.4$ with the exact solution for $p=e/3$: across
+the rarefaction ${\rm artanh}\,v=(\sqrt3/4)\ln(p_L/p)$ with $x/t=(v-c)/(1-vc)$, $c=1/\sqrt3$; across the
+shock $v^2=3(p-p_R)^2/[(3p_R+p)(3p+p_R)]$ and $V_s^2=(3p+p_R)/[3(3p_R+p)]$; hence $p_*=0.313983$,
+$v_*=0.463381$, $V_s=0.752115$.
+
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+$s$ & plateau $p$ & plateau $v$ & shock position & fan invariant, max.\ error \\
+\hline
+exact & 0.313983 & 0.463381 & 0.80085 & 0 \\
+$10^{-4}$ & 0.314015 & 0.463364 & 0.80125 & $6.5\times10^{-4}$ \\
+$10^{-8}$ & 0.313999 & 0.463387 & 0.80125 & $6.4\times10^{-4}$ \\
+$10^{-12}$ & 0.313999 & 0.463387 & 0.80125 & $6.4\times10^{-4}$ \\
+1 (control) & 0.339 & 0.270 & 0.709 & $4\times10^{-2}$ \\
+\end{tabular}
+\end{ruledtabular}
+All five predictions held. The pressure changes by $5.9\times10^{-5}$ between $s=10^{-4}$ and
+$10^{-8}$ and not at all in six digits between $10^{-8}$ and $10^{-12}$; the control with a rest mass
+comparable to the pressure is visibly different, so the test sees the equation of state. Conclusion:
+the ideal gas with a tracer rest mass stands in for the radiation fluid and no equation-of-state
+source item is required. The test says nothing about Z4c, expansion, refinement, three dimensions or
+cards.
+
+\subsection{What is missing}\label{sec:collapse-missing}
+
+\begin{ruledtabular}
+\begin{tabular}{p{0.30\textwidth}p{0.42\textwidth}p{0.20\textwidth}}
+Item & Why & Size, who \\
+\hline
+C1: fluid in \texttt{nrpic\_cosmo} from a file with the full conformal metric, $K$, $\hat A_{ij}$,
+lapse, energy density and velocity; homogeneous radiation for \texttt{id = flrw} & no generator starts a
+fluid with Z4c in a periodic box; the present format is conformally flat and holds no matter & 250
+lines, six tests; core \\
+C2: lapse-ratio refinement without particles & the ladder is in the particle module; the criterion
+on $\chi$ is absolute and $\chi\propto a^{-2}$ everywhere & 80 lines; core; optional if nested static
+levels suffice \\
+C3: radiation equation-of-state policy & not needed (Sec.~\ref{sec:collapse-test}); in reserve & 100
+lines; core \\
+Initial data from a $\zeta$ map, reference profiles, reader of the runs & analysis side & 600 lines of
+Python with tests; this program \\
+\end{tabular}
+\end{ruledtabular}
+The request to core is drafted, not sent:
+\texttt{outbox/20261204T1535Z\_\_to-core\_\_collapse-leg-DRAFT.md}. Its priority is below S6, which
+blocks the abundance itself.
+
+\subsection{Initial data from the curvature perturbation}\label{sec:collapse-id}
+
+Units $G=c=1$. Radiation background: $a\propto t^{1/2}$, $H=1/(2t)$, $8\pi\rho_b=3H^2$, so $a^2H$ is
+constant. Expansion parameter $\epsilon=k/(aH)\propto a$. Conventions of the code: $K=-3H$ in
+expansion, $\partial_t\gamma_{ij}=-2\alpha K_{ij}$ at zero shift.
+
+\paragraph*{Leading order.} On super-Hubble scales the growing adiabatic mode is
+\begin{equation}
+\gamma_{ij}=a(t)^2\,\ee^{2\zeta(\vx)}\,\hat\gamma_{ij}(\vx),\qquad \det\hat\gamma=1,
+\end{equation}
+with $\zeta$ and $\hat\gamma_{ij}$ constant in time \verify{Lyth, Malik, Sasaki astro-ph/0411220;
+Shibata, Sasaki gr-qc/9905064}. The reader of Sec.~\ref{sec:abundance} supplies $\zeta(\vx)$;
+$\hat\gamma_{ij}=\delta_{ij}$, or the conformal metric of the dump where it was written. Formulas below
+are for $\hat\gamma=\delta$.
+
+\paragraph*{Next order on the slice $K=-3H(t)$ (derived).} Let
+\begin{equation}
+P_{ij}\equiv R^{\rm TF}_{ij}[\ee^{2\zeta}\delta]=-\left(\partial_i\partial_j\zeta-\partial_i\zeta\,\partial_j\zeta\right)^{\rm TF},
+\qquad R=-\frac{\ee^{-2\zeta}}{a^2}\left(4\nabla^2\zeta+2|\nabla\zeta|^2\right).
+\end{equation}
+The traceless extrinsic curvature $A_{ij}$, with $\tilde A_{ij}=A_{ij}/(a^2\ee^{2\zeta})$, obeys
+$\partial_t\tilde A_{ij}+3H\tilde A_{ij}=P_{ij}/(a^2\ee^{2\zeta})$ up to $O(\epsilon^4)$ (the lapse is
+$1+O(\epsilon^2)$; fluid stress and lapse gradients enter one order higher). Because $a^2H$ is
+constant the growing solution is constant; with $\partial_t h_{ij}=-2\tilde A_{ij}$ for
+$\gamma_{ij}=a^2\ee^{2\zeta}(\delta_{ij}+h_{ij})$,
+\begin{align}
+A_{ij}&=\frac{P_{ij}}{3H}, & h_{ij}&=-\frac{\ee^{-2\zeta}P_{ij}}{3(aH)^2}.\label{eq:coll-Ah}
+\end{align}
+For $p=w\rho$ the coefficients are $2/(3w+5)$ and $-4/[(3w+5)(3w+1)]$; the homogeneous solution
+decays as $a^{-3}$. The Hamiltonian constraint $R+\tfrac23K^2-A_{ij}A^{ij}=16\pi E$ gives
+\begin{equation}
+\delta_{\rm CMC}=\frac{R}{6H^2}=-\frac{\ee^{-2\zeta}\left(2\nabla^2\zeta+|\nabla\zeta|^2\right)}{3(aH)^2}
+=-\frac43\,\frac{\Psi^{-5}\nabla^2\Psi}{(aH)^2},\qquad\Psi=\ee^{\zeta/2},\label{eq:coll-delta}
+\end{equation}
+two thirds of which is the comoving-slice density contrast used for the compaction function. The
+momentum constraint $D^jA_{ij}-\tfrac23\partial_iK=8\pi S_i$ with the contracted Bianchi identity
+$D^jR^{\rm TF}_{ij}=\tfrac16\partial_iR$ and $S_i=\tfrac43\rho_bu_i$ gives
+\begin{equation}
+u_i=\frac{\partial_i\delta_{\rm CMC}}{12H},\label{eq:coll-u}
+\end{equation}
+of order $\epsilon^3$ and a gradient: the growing mode has no vorticity. (General $w$:
+$u_i=2\partial_i\delta/[3(1+w)(3w+5)H]$; lapse on this slice $\alpha-1=-(1+3w)\delta/[3(1+w)]$.)
+Eqs.~(\ref{eq:coll-Ah})--(\ref{eq:coll-u}) should be the long-wavelength solution of the literature
+\verify{Shibata, Sasaki gr-qc/9905064; Harada, Yoo, Nakama, Koga arXiv:1503.03934: coefficients and
+signs on the constant-mean-curvature slice}; the dust value $4/5$ of the metric coefficient is the one
+Track A quotes from arXiv:2609.14218.
+
+\paragraph*{Construction: the constraints solved for the fluid.} A fluid lets both constraints be
+solved algebraically for the matter, so no elliptic solve is needed:
+(i) $\zeta$ on the torus, Fourier-interpolated to the root mesh, the peak moved to the centre by a
+phase; (ii) $\gamma_{ij}=\ee^{2\zeta}(\delta_{ij}+h_{ij})$ and $K_{ij}=-H_i\gamma_{ij}+A_{ij}$ from
+Eq.~(\ref{eq:coll-Ah}); (iii) $E\equiv(R[\gamma]+\tfrac23K^2-A_{ij}A^{ij})/16\pi$ and
+$S_i\equiv D^jA_{ij}/8\pi$ from the \emph{full} $\gamma_{ij}$ with spectral derivatives, so that both
+constraints hold identically in the continuum and their residual in the code is the truncation error
+of its stencils; (iv) for $p=\rho/3$, $E=\rho(4W^2-1)/3$ and $S_i=\tfrac43\rho W^2v_i$ invert in closed
+form,
+\begin{equation}
+\rho=-E+\sqrt{4E^2-3S^2},\qquad v_i=\frac{S_i}{E+\rho/3},\qquad W^2=\frac{3E+\rho}{4\rho};
+\end{equation}
+(v) tracer density $n\propto\rho^{3/4}$ (uniform entropy per tracer), $nm_b/\rho\le10^{-6}$;
+(vi) $\alpha=1$, $\beta^i=0$. On the torus there is no integrability condition, and the data need not
+be conformally flat. Their error is the next order of the expansion, $O(\epsilon_i^4)$; it is a
+decaying mode and is measured by repeating a run at two start times. With a conformally flat file
+(drop $h_{ij}$) the constraints still hold exactly and the error is $O(\epsilon_i^2)$: a first step and
+a control.
+
+\paragraph*{The box is the member's own.} The members are periodic with four wavelengths of the peak
+scale per side; for a narrow peak $r_m\simeq2.74/k_p$, so $L\simeq9.2\,r_m$. The $\zeta$ map is
+already a periodic field on that torus: nothing is cut or windowed, and the peak keeps its whole
+environment. Modes longer than the box are absent, as in the inflation runs. A decision by conformal
+time $5\,r_m$ means a sound radius $2.9\,r_m$ against a half box of $4.6\,r_m$; members that last
+longer are flagged.
+
+\paragraph*{Start and reheating.} The gradient expansion must hold for every mode of the map,
+$k_{\max}/(a_iH_i)\le0.3$ with $k_{\max}=8k_p$ ($128^3$), a factor of about 75 in $a$ before $r_m$
+re-enters. In the conformal-time gauge this is cheap, since $\eta=1/(aH)$: the whole super-Hubble
+stage is the first $1/75$ of the conformal time to re-entry. The assumption is \emph{instant
+reheating}: $\zeta$ is conserved from the reading slice to the radiation era and the fluid is
+radiation from the first step. Across a sudden change of $w$ on a uniform-density comoving surface
+$\gamma_{ij}$ and $K_{ij}$ are continuous and the constraints, which do not contain the pressure, stay
+satisfied; only the $O(\epsilon^2)$ coefficients differ and the difference decays. A slow transition
+would change the thresholds through $w(t)$ and is not modelled.
+
+\paragraph*{What survives.} The full non-linear $\zeta(\vx)$: amplitude, profile, ellipticity,
+prolateness, neighbours; no symmetry is assumed. Type I and type II alike: the construction holds for
+$1+r\bar\zeta'<0$. A frozen tensor part through $\hat\gamma_{ij}$. The tidal field of
+Eq.~(\ref{eq:coll-Ah}). \emph{What does not:} the reheating history; the rest of inflation after the
+reading slice; decaying modes and the momenta of the NR state; regions with no $\zeta$ (the trapped
+class of the estimator); vorticity at the start. Starting the fluid from the 3+1 state of the dump
+instead would need the run to reach the end of inflation, a non-linear change of slice and a
+reheating model; the $\zeta$ map is the leading-order result of that operation.
+
+\paragraph*{What the run adds to the criteria.} The modes shorter than the peak scale re-enter first,
+turn into sound waves and act on the peak before it decides. A spherical threshold on a smoothed
+profile does not contain this; the run decides between the shell criterion, which is sensitive to the
+band cut, and the averaged one.
+
+\subsection{Validation before any three-dimensional peak}\label{sec:collapse-validation}
+
+\begin{ruledtabular}
+\begin{tabular}{lp{0.42\textwidth}p{0.42\textwidth}}
+ & Test & Passes if \\
+\hline
+V0 & homogeneous radiation universe, factor 100 in $a$ & $\rho a^4$ constant to $10^{-6}$; constraints
+at rounding \\
+V1 & plane wave of $\zeta$, start at $\epsilon=0.05$, through re-entry & $\zeta$ constant before
+entry; density contrast within 1 per cent of the linear transfer function; constraint residual
+converges at the order of the stencil \\
+V2 & spherical profiles of the one-parameter family of arXiv:1907.13311 with shape parameter
+$q=0.5,1,3$ ($q$ as in DESIGN 2.4; explicit form and radial coordinate of
+the family from the source \verify{K5});
+bisection in amplitude, two resolutions, two start times & critical $\mathcal C(r_m)=0.457$, 0.489,
+0.553 within 2 per cent \verify{K5; Escriva, Germani, Sheth arXiv:1907.13311: that simulations agree
+with $\delta_c(q)$ to about 2 per cent; Musco arXiv:1809.02127}; averaged compaction at threshold within
+2 per cent of $2/5$ \verify{K5} \\
+V3 & mass against distance from threshold, three members & exponent $0.36\pm0.04$
+\verify{Niemeyer, Jedamzik astro-ph/9709072; Musco, Miller, Polnarev arXiv:0811.1452} \\
+V4 & one type-II member & a horizon forms \verify{K6; arXiv:2401.06329} \\
+V5 & non-spherical profile family with ellipticity and prolateness & shift of the threshold against
+the published three-dimensional radiation result \verify{Yoo, Harada, Okawa arXiv:2004.01042; Escriva,
+Yoo arXiv:2410.03451: value and sign} \\
+V6 & controls on one NR peak: start time halved; map low-passed at $4k_p$; conformally flat against
+full data; gauge variant; one more level & critical amplitude moves by less than 0.5 per cent each, or
+the shift is a quoted systematic \\
+\end{tabular}
+\end{ruledtabular}
+The three numbers of V2 are the arithmetic of the formula in \texttt{analysis/threshold.py}; whether
+simulations agree with that formula is the literature statement. A run is a \emph{black hole} if the
+finder accepts a trapped surface in three consecutive searches, \emph{no black hole} if the central
+lapse has recovered and $\max\mathcal C<0.2$ after the bounce, \emph{undecided} otherwise (counted and
+rerun, never dropped).
+
+\subsection{Cost and the number of peaks}\label{sec:collapse-cost}
+
+All of this paragraph is an estimate, to be replaced by the first measured run. Mesh: root $128^3$
+over $9.2\,r_m$; level 1 the central half box; levels 2 to 5 of about $96^3$ cells; finest spacing
+$r_m/448$; $7.7\times10^6$ cells, about 15 GB with ghost cells: one A100 of 40 GB. One global time
+step, $\Delta\eta=0.25\,\Delta x_{\min}$; about 5000 steps from re-entry to a decision when levels are
+switched on as the peak contracts; $4\times10^{10}$ cell updates at an assumed $5\times10^6$ per second
+(the scalar-field runs of this program make $1.2\times10^7$ without a fluid). Result 2.2 card-hours;
+range \textbf{2 to 6 A100 card-hours per run}. An H200 is not needed and is charged three times as
+much.
+
+The abundance responds to the threshold as $\dd\ln\beta/\dd\ln X_c=-\nu^2$: at $\nu=8$ one per cent is
+a factor 1.9. A scatter $s$ of the true threshold about the criterion multiplies $\beta$ by
+$\exp(\nu^4s^2/2)$: 1.2, 2.3, 6.3 for $s=1$, 2, 3 per cent. The leg must therefore deliver the mean
+offset of the criterion to about 0.7 per cent and its scatter to about a fifth of itself; these are the
+position and width $w_c$ of the collapse sigmoid of Sec.~\ref{sec:abundance}. Per peak, the critical
+amplitude of the family $\zeta\to\lambda\zeta$ by bisection (5 runs, 0.5 per cent). Sixteen peaks give
+the offset to 0.76 per cent (for $s=3$ per cent) and the scatter to 18 per cent of itself; thirty-two
+give 0.54 and 13.
+
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+ & runs & A100 card-hours \\
+\hline
+Validation V0--V6 & 50 & 100 to 300 \\
+Pilot, 16 peaks & 80 & 160 to 480 \\
+Full, 32 peaks & 160 & 320 to 960 \\
+\end{tabular}
+\end{ruledtabular}
+Gate: after the first V2 member the cost per run is known. Above 8 card-hours the leg is cut to V2
+plus eight peaks or stopped in favour of Sec.~\ref{sec:collapse-fallback}.
+
+\subsection{Risks}\label{sec:collapse-risks}
+
+(1) Nothing of the leg has run: fluid, Z4c, expansion, refinement, cosmological lapse and finder
+exist separately and have never been executed together in this tree; Track A needed weeks for the
+same combination with particles. (2) Gauge: the conformal-time lapse does not avoid singularities by
+itself; published radiation runs in a periodic box use $-2\alpha(K-K_b)$ and a Gamma driver scaled
+with the expansion, and zero shift fails late \verify{arXiv:2608.13206, as read by Track A}. A
+threshold needs only the first trapped surface, not the evolution after it. (3) The tracer makes
+$p=e/3$ exact only up to $nm_b/e$, which grows as $a$. (4) Root-mesh damping of the shortest waves may
+itself move the threshold (V6). (5) Cost uncertain by a factor of three. (6) Every literature target
+is from memory. (7) C1 waits behind S6 in core's queue.
+
+\subsection{Fallback: robustness across prescriptions}\label{sec:collapse-fallback}
+
+If the leg does not deliver in time, the paper reports the collapse step as a measured band:
+$\beta$ for the averaged criterion at $2/5$, the shell criterion with $\delta_c(q)$ and fixed
+$\delta_c\in\{0.40,0.45,0.50,0.587\}$, each with type II in and out and the mass prefactor in
+$\{3,4,6\}$; a smeared threshold $p_{\rm coll}=\Phi[(X-X_c)/(sX_c)]$ with $s\in\{0,1,2,4\}$ per cent and
+$X_c$ shifted by $\pm2$ and $\pm5$ per cent; the published non-spherical correction as one more
+prescription \verify{arXiv:2004.01042}. The headline quantities are chosen to be insensitive at first
+order: the ratio $\beta_{\rm NR}/\beta_{\delta N}$ at the same prescription, and the amplitude of the
+spectrum for $f_{\rm PBH}=1$, which moves by twice the fractional shift of the threshold (2 to 10 per
+cent for 1 to 5), small beside the spread of the rungs of the ladder. The spherical reproduction V2
+alone, which needs C1 and 100 to 300 card-hours, would already show that the code of this paper
+reproduces the thresholds it borrows.
