@@ -650,3 +650,38 @@ P-D9c-tri (d) on two nodes; D9(d) after core-v0.14.
   are single-card); keeper restarted (old pid 2423894 killed by pid, new 811455); 24977570 cancelled
   by id; 24977995 projected 09:54. P-D9c-tri (d), the two-node case, is deferred to a two-node
   allocation; its watcher was stopped before it ran.
+
+## 2026-12-04 09:41 CST, entry 32: collapse leg scoped (merged)
+
+- Collapse agent (delta/pbh-collapse a2e4579e7, merged efc6ee6fd; its journal collapse/JOURNAL.md
+  entries 0-3, predictions before its run). Verdict (b): the radiation-era collapse in the same code
+  is feasible after core item C1 (fluid in nrpic_cosmo from a file, about 250 lines) and conditionally
+  C2 (lapse-ratio ladder without particles). Its one run (orch-20261204-152922-b95636c, processor,
+  under 2 min): dyn_grmhd Gamma = 4/3 with tracer rest mass 1e-8 to 1e-12 matches the exact p = e/3
+  Riemann solution (p* = 0.313983, v* = 0.463381; plateau within 3.4e-4, shock 0.16 cell); control
+  with rest mass 1 differs (p 0.339, v 0.270). Five predictions held. Figure looked at
+  (collapse/fig/radtube.png): the tracer runs lie on the exact curve, the control is visibly off.
+  Not done: no run with Z4c and fluid (no build has a generator), no cost measured, initial data
+  derived by hand only. Estimate 260-780 A100 card-h for validation and a 16-peak pilot.
+- Recorded in DESIGN section 14 item 11, row S9 of 7.1 and the stretch line of 1.2 (the agent's
+  proposals, entry 3); techpaper status updated; section 09 is the agent's, written in full.
+- The draft request to core (outbox/20261204T1535Z__to-core__collapse-leg-DRAFT.md) is NOT sent:
+  it goes to the user with the S6 question, because both queue on core and C1 is what turns the
+  PRX "NR to the slice + published thresholds" into "NR to collapse".
+
+## 2026-12-04 10:25 CST, entry 33: collapse initial-data writer (merged); cluster saturated
+
+- Collapse agent, second task (delta/pbh-collapse 13b33263a, merged 21fa1b4e9 after one "Unable to write
+  index" retry; its journal entries 4-8, predictions first). Writer collapse/radiation_id.py; checks and
+  outcomes in DESIGN 14 item 11 addendum. Two of its predictions failed and are recorded there (native
+  Hamiltonian residual 2.7e-3 against < 1e-3; error halving for q = 0.5, 1 against 3-5). Its own first
+  derivation lacked a trace term, found by its linear-mode check and fixed as (C.2b). Figure
+  fig_id_real.png looked at: residual is a grid-scale checkerboard (aliasing at n_max = n/4), consistent
+  with the 128 -> 192 drop by about 120. Requirement for C1: restart mesh finer than the member's
+  (8-12 points per shortest wavelength); goes with the C1 draft to the user.
+- Cards: none running since 08:47. Lane 24977995 (1 node x 4 A100, interactive) pending since 09:14,
+  projected 09:54 and not started; 8th of 30 by priority. Re-measured with --test-only at 10:25:
+  gpuA100x4 4444 pending, projects 2026-12-21; gpuA100x8 2026-12-14; gpuH200x8 2027-01-07;
+  gpuA100x4-preempt 2026-12-06 (no help). 63 gpua nodes in mix- (planned). Kept the lane as it is
+  (cancelling resets age for no gain); recorded in the home operating manual section 4. The 297 queued
+  card tasks wait.

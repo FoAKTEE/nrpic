@@ -106,7 +106,8 @@ NOT computed in the code, stated in the paper as such:
   factor X". A paper on the method's limits.
 - **Claim D (fallback 3, method).** Exact conditional sampling for NR stochastic inflation, validated
   against exact Gaussian tails and stochastic delta N. Publishable only with one of A to C.
-- **Stretch (not on the critical path, section 7 item S9).** The collapse in the same code: a model
+- **Stretch (not on the critical path, section 7 item S9; radiation route scoped 2026-12-04, section 14 item 11: it
+  needs no reheating model beyond "instant" and takes the member's own periodic box as the collapse box).** The collapse in the same code: a model
   whose inflation ends in kination (no reheating needed: the field itself collapses), followed
   through re-entry with a horizon finder; or a radiation fluid through AthenaK's `dyn_grmhd`
   (`athenak/src/dyn_grmhd/`, `athenak/src/eos/ideal_*` exist in the tree [VERIFIED by listing];
@@ -701,7 +702,7 @@ the box (stated). Columns: shift of nu_c, factor in beta, run set.
 | S3 | two draws at level 2 | plan | plan | one session | 3 (level-2 leg) |
 | S7 | In-run reduction is NOT requested | the reader stays Python (decision 0010: analysis lives outside the tree) | - | - | - |
 | S8 | Lean dump at chosen e-folds: `dump_times` list (or confirm `dump_dt` + `tlim` suffices) | two dumps at t(N_f - 1), t(N_f) without the intermediate ones | bytes of the dumps equal those of a `dump_dt` run at the same cycles | small | 4 |
-| S9 (stretch) | Collapse in the code: (a) kination route: restart of a periodic scalar-field run onto a refined mesh with 1+log lapse and Gamma-driver shift, noise off, horizon finder (`finder_box.md`, `flow = shear`, `mass_tol = 1e-5`, `polish_iterations = 100`); (b) radiation route: `dyn_grmhd` with Gamma = 4/3 on a periodic expanding box, initial data from zeta by the gradient expansion | not specified here; a design note of its own after claim A stands. Track A's experience bounds it: no horizon found in any periodic run yet, an unexplained constraint floor in the ball runs (G2 not passed) [VERIFIED `coord/GATES.md`, A G2] | - | several sessions | 5, not on the critical path |
+| S9 (stretch) | Collapse in the code: (a) kination route: restart of a periodic scalar-field run onto a refined mesh with 1+log lapse and Gamma-driver shift, noise off, horizon finder (`finder_box.md`, `flow = shear`, `mass_tol = 1e-5`, `polish_iterations = 100`); (b) radiation route: `dyn_grmhd` with Gamma = 4/3 on a periodic expanding box, initial data from zeta by the gradient expansion | (b) scoped 2026-12-04 (delta/pbh-collapse, merged): `collapse/README.md`, techpaper section 09, draft request `outbox/20261204T1535Z__to-core__collapse-leg-DRAFT.md` (C1 fluid in `nrpic_cosmo`, about 250 lines; C2 lapse-ratio ladder without particles, conditional); verdict feasible after C1; estimated 260-780 A100 card-h for validation and a 16-peak pilot. Earlier text: not specified here; a design note of its own after claim A stands. Track A's experience bounds it: no horizon found in any periodic run yet, an unexplained constraint floor in the ball runs (G2 not passed) [VERIFIED `coord/GATES.md`, A G2] | - | several sessions | 5, not on the critical path |
 
 Harness items (orchestrator, `scripts/`, `harness/`; not `athenak/src/`): H1 a run-list launcher that
 runs four lists on the four cards of one node in one job with `--account`, `--mem=240g`,
@@ -1082,4 +1083,28 @@ The program is written for PRX. What that adds to the PRD-length plan above, and
    ensembles are the screened strata at 1e-2 and 2e-2 plus unscreened plain members at every
    amplitude (they also serve the power spectrum and bispectrum, section 15 item 4). Dumps: keep
    zeta maps and catalogues for every member, raw dumps for every 16th (all dumps about 0.85 TB).
-
+11. Collapse leg scoped (delta/pbh-collapse, merged; collapse/README.md, collapse/JOURNAL.md entries 0-3).
+   Verdict: feasible after core item C1 (radiation fluid in nrpic_cosmo read from a file carrying the
+   full metric, K, A_ij, lapse, density and velocity; about 250 lines) and, conditionally, C2 (the
+   lapse-ratio refinement ladder without particles). Tested: dyn_grmhd's ideal gas with Gamma = 4/3 and
+   a tracer rest mass of 1e-8 reproduces the exact p = e/3 shock tube (plateau within 3.4e-4, shock
+   0.16 cell; run orch-20261204-152922-b95636c, figure collapse/fig/radtube.png looked at), so no
+   equation-of-state item (C3) is needed. Initial data on the K = -3H radiation slice are algebraic in
+   zeta (no elliptic solve), derived by hand, not yet checked numerically. Cost (estimate, factor 3):
+   2-6 A100 card-h per run; validation V0-V6 plus a 16-peak pilot 260-780 card-h, plus 32 peaks
+   420-1260; gate: first run above 8 card-h cuts the plan. The leg measures w_c (section 14 item 9):
+   at nu = 8 a 2 per cent threshold scatter multiplies beta by 2.3. C1 is drafted, not sent; it queues
+   behind S6 for core. Fallback if the leg slips: beta across threshold prescriptions with a smeared
+   threshold, headline quantities first-order insensitive to the threshold (beta_NR/beta_deltaN at the
+   same prescription; the amplitude for f_PBH = 1).
+   Addendum (initial-data writer, collapse/JOURNAL.md entries 4-8, merged 21fa1b4e9): collapse/radiation_id.py
+   writes the 20 arrays C1 must read (14 if conformally flat). Checks: smooth map, constraints 3e-13;
+   real M1 map (p1e-2 128^3, first-order zeta only) Hamiltonian/momentum 2.7e-3/8.9e-4 native, 2.2e-5/
+   5.4e-6 at 192^3 (spectral convergence; the native prediction < 1e-3 failed by 2.7); against the
+   exact linear growing mode the data needed a trace term, (C.2b), after which density is off by
+   -0.016 x^4 and momentum by (4/15) x^2 (x = k/aH); spherical peaks q = 1, 3 recover C(r) and C at r_m
+   to the expected x^2 term. Requirements found: with fourth-order differences the restart mesh needs
+   about 8-12 points per shortest wavelength (0.078/0.050 at 4 points), so the restart must be finer than
+   the member's mesh or the band limit lower; V2 runs first at q = 1 and 3 (q = 0.5 has an r^3 cusp and
+   converges only algebraically; use q = 0.75 or a two-resolution tolerance). Still open: the check on a
+   non-linear zeta map of a production member and on a peak sub-box at restart resolution.
