@@ -11,9 +11,12 @@ that the sample variance cannot see. The scheme here removes each cause:
    estimator is a sum of binomials, beta = sum_s P_s k_s/n_s. On the lattice the mixture weight (3.3) becomes
    w = N_x / sum_x c_{s(nu_x)}, which varies only with the number of cells in the top occupied stratum.
 2. **Neyman allocation on a fitted sigmoid.** n_s proportional to P_s sqrt(p_s (1 - p_s)), with p_s from a probit
-   fit p_coll = Phi((nu - nu_c)/w_c) of the members so far, refitted every batch, the width inflated for the
-   allocation (a too-narrow width starves the low strata, the dangerous side). The model steers members only; the
-   estimator stays the direct sum.
+   fit p_coll = Phi((nu - nu_c)/w_c) of the members so far, refitted every batch.
+2b. **Direct above, model below (revision of JOURNAL entry 7).** The strata that together hold at most the share
+   tau (5 per cent) of the fitted sum are NOT sampled beyond scouting: there P_s is 1e3 to 1e7 times beta and a
+   member collapses with probability 1e-4 or less, so a direct sum is carried by single giant events. Their
+   share is taken from the fitted sigmoid and quoted; the rest is the direct sum. tau = 0 is the model-free
+   estimator, tau = 1 the pure fit.
 3. **Anchored interval.** Per stratum the event probability gets the posterior Beta(k + m0 p0, n - k + m0 (1 - p0))
    with ONE pseudo-observation (m0 = 1) at the fitted probability p0 of the stratum; the event sizes (w Y of the
    members with Y > 0) are resampled; a stratum without events borrows the size of the nearest stratum with
@@ -81,14 +84,24 @@ def neyman(prob, p, n, floor=0):
     return base + add
 
 
-def oracle(strata, nu_c, w_c):
-    """With the true sigmoid known: beta inside the strata, the Neyman variance factor R (relative variance of
-    the estimate = R/n), and the equal-allocation factor for comparison."""
+def truncation_index(strata, p, tau):
+    """Largest s_lo such that the strata below it hold at most the share tau of sum_s P_s p_s."""
+    c = strata.prob * p
+    below = np.concatenate([[0.0], np.cumsum(c)[:-1]])
+    return int(np.max(np.nonzero(below <= tau * c.sum())[0]))
+
+
+def oracle(strata, nu_c, w_c, tau=0.0):
+    """With the true sigmoid known: beta inside the strata, the Neyman variance factor R of the DIRECT part
+    (strata from s_lo(tau) up; relative variance of the estimate = R/n, relative to the whole beta), the share
+    left to the model below s_lo, and the equal-allocation factor for comparison."""
     p = strata.pcoll(nu_c, w_c)
     beta = float(np.sum(strata.prob * p))
-    sd = strata.prob * np.sqrt(p * (1.0 - p))
+    s_lo = truncation_index(strata, p, tau)
+    sd = (strata.prob * np.sqrt(p * (1.0 - p)))[s_lo:]
     return dict(p=p, beta=beta, r_neyman=float(sd.sum() ** 2 / beta ** 2),
-                r_equal=float(strata.k * np.sum(sd ** 2) / beta ** 2),
+                r_equal=float(sd.size * np.sum(sd ** 2) / beta ** 2), s_lo=s_lo, nu_lo=float(strata.edges[s_lo]),
+                tail_share=float(np.sum((strata.prob * p)[:s_lo]) / beta), p_lo=float(p[s_lo]),
                 nu_star=float(strata.edges[int(np.argmax(strata.prob * p))]))
 
 
@@ -171,11 +184,12 @@ def all_intervals(wy, stratum, nstrata, p_prior, scale=None, rng=None):
 
 
 # ------------------------------------------------------------------------------------------------ the procedure
-def run_adaptive(rng, strata, truth, n_total, scout=2, batch=48, inflate=1.5, w_floor=0.15):
+def run_adaptive(rng, strata, truth, n_total, scout=2, batch=48, inflate=1.0, w_floor=0.05, tau=0.05):
     """One synthetic ensemble in the single-patch picture. `truth(nu)` = collapse probability.
-    Scouting: `scout` members in every stratum. Then batches: probit fit of all members so far, Neyman target
-    for the enlarged ensemble with the width max(inflate * w_fit, w_floor), new members to the strata furthest
-    below target. Returns dict(n_s, k_s, nu, hit, stratum, fit=(nu_c, w))."""
+    Scouting: `scout` members in every stratum. Then batches: probit fit of all members so far; s_lo = the
+    truncation index of the fit for the share tau; Neyman target on the strata from s_lo up for the enlarged
+    direct ensemble (width max(inflate * w_fit, w_floor)); new members to the strata furthest below target.
+    Returns dict(n_s, k_s, nu, hit, stratum, fit=(nu_c, w), s_lo)."""
     k = strata.k
     n_s = np.zeros(k, int)
     nu_all, hit_all, st_all = [], [], []
@@ -188,29 +202,37 @@ def run_adaptive(rng, strata, truth, n_total, scout=2, batch=48, inflate=1.5, w_
         return add
 
     n_s += draw(np.full(k, scout))
-    fit = (np.nan, np.nan)
     while n_s.sum() < n_total:
-        nu, hit = np.concatenate(nu_all), np.concatenate(hit_all)
-        fit = fit_probit_map(nu, hit)
+        fit = fit_probit_map(np.concatenate(nu_all), np.concatenate(hit_all))
+        p_fit = strata.pcoll(fit[0], max(inflate * fit[1], w_floor))
+        s_lo = truncation_index(strata, p_fit, tau)
         b = min(batch, n_total - n_s.sum())
-        target = neyman(strata.prob, strata.pcoll(fit[0], max(inflate * fit[1], w_floor)), n_s.sum() + b)
-        deficit = np.clip(target - n_s, 0, None).astype(float)
+        mask = (np.arange(k) >= s_lo).astype(float)
+        target = neyman(strata.prob * mask, p_fit, int(n_s[s_lo:].sum()) + b)
+        deficit = np.clip(target - n_s, 0, None) * mask
         if deficit.sum() <= 0:
-            deficit = np.ones(k)
+            deficit = mask
         add = neyman(deficit, np.full(k, 0.5), b)                 # proportional to the deficits
         n_s += draw(add)
     nu, hit, st = np.concatenate(nu_all), np.concatenate(hit_all), np.concatenate(st_all)
     fit = fit_probit_map(nu, hit)
-    k_s = np.bincount(st[hit], minlength=k)
-    return dict(n_s=n_s, k_s=k_s, nu=nu, hit=hit, stratum=st, fit=fit)
+    p_fit = strata.pcoll(fit[0], max(fit[1], w_floor))
+    return dict(n_s=n_s, k_s=np.bincount(st[hit], minlength=k), nu=nu, hit=hit, stratum=st, fit=fit, p_fit=p_fit,
+                s_lo=truncation_index(strata, p_fit, tau))
 
 
-def single_patch_wy(strata, ens):
-    """w_i Y_i of the single-patch estimator: w = P_s n / n_s on stratum s, so that mean(w Y) = sum_s P_s k_s/n_s;
-    and the mean weight per stratum."""
-    n = ens["stratum"].size
-    wst = strata.prob * n / np.maximum(ens["n_s"], 1)
-    return wst[ens["stratum"]] * ens["hit"], wst
+def hybrid(strata, ens):
+    """The estimate of the scheme: direct sum over the strata from s_lo up, the fitted sigmoid below.
+    Returns dict(direct, model, wy, stratum (re-indexed from 0 at s_lo), nstrata, p_prior, scale) where
+    mean(wy) = direct; the intervals are built on (wy, stratum) and shifted by `model`."""
+    s_lo = ens["s_lo"]
+    sel = ens["stratum"] >= s_lo
+    nd = int(sel.sum())
+    wst = strata.prob * nd / np.maximum(ens["n_s"], 1)
+    wy = wst[ens["stratum"][sel]] * ens["hit"][sel]
+    return dict(direct=float(np.sum((strata.prob * ens["k_s"] / np.maximum(ens["n_s"], 1))[s_lo:])),
+                model=float(np.sum((strata.prob * ens["p_fit"])[:s_lo])), wy=wy, stratum=ens["stratum"][sel] - s_lo,
+                nstrata=strata.k - s_lo, p_prior=ens["p_fit"][s_lo:], scale=wst[s_lo:], n_direct=nd)
 
 
 # ------------------------------------------------------------------------------------------------ lattice density

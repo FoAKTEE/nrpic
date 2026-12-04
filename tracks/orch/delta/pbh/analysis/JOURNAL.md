@@ -362,3 +362,52 @@ Predictions (tests in `tests/test_allocation.py`; cases `alloc_oracle`, `alloc_s
 - The lattice part (I0 set-up, mixture weight, 64^3) gets its prediction in entry 7, after the scan fixes n.
 What would send me back: A-5 refuted (then the interval is not honest and the scheme is not ready), or A-2
 refuted.
+
+## 2026-12-04 08:22 CST, entry 7: outcome of the first scan (scheme of entry 6 REJECTED); revised scheme and its predictions, before its run
+
+Iteration step of lane job 24976152 (cache `scratch/orch/tmp/pbh-analysis/al1`, not registered; 94 s).
+- **A-1: my estimate of R refuted at w_c = 0.3.** Exact Neyman factors on the strata of entry 6: R = 4.9, 52.6,
+  652 at w_c = 0.1, 0.2, 0.3 (I wrote 5, 30, 150 within a factor 2); 1.8 at 0.05, 6851 at 0.4. Equal filling: 54,
+  322, 2828 (4 to 11 times worse; that clause holds). A standard error of 0.15 dex with the ideal
+  allocation therefore needs 41, 441, 5470 members per amplitude. **The model-free direct sum is unaffordable
+  at w_c = 0.3 whatever the allocation**: this is a property of the estimand (the integrand phi p_coll lives where
+  p_coll is 1e-2 to 1e-4), not of the layout.
+- Inflating the width of the allocation by 1.5 was a mistake: the factor becomes 8.4, 280, 9187.
+- A-2 refuted: mean/exact = 1.42 +- 0.10, 1.39 +- 0.10, 1.39 +- 0.09, 1.84 +- 0.27 at w_c = 0.2 (n = 192 to 1536),
+  1.68 +- 0.17 at w_c = 0.3, n = 1536; medians 1.02 to 1.08 (0.2) and 0.50 to 0.86 (0.3); realised
+  n var/beta^2 of 420 to 22000. The mean is carried by rare giant events: a collapse of a member in a low
+  stratum, where P_s/n_s is tens to thousands of beta. Whether part of the excess is a bias of the adaptive
+  steering this run cannot say (the distribution is too heavy-tailed for 200 replicas).
+- A-3 holds: plain +-3 s.e. covers 0.54, 0.58, 0.70, 0.79 at w_c = 0.3 and 0.90 to 0.96 at 0.2; 0.99 to 1.0 at 0.1.
+- A-4 refuted in its first half: the Jeffreys interval covers in 0 per cent of replicas (its LOWER end, the
+  0.135 per cent quantile, lies above the truth because every empty low stratum adds P_s x 0.5/(n_s + 1)); it is
+  2.4 to 2.9 dex wide. Useless, as predicted, but not conservative.
+- A-5 refuted at w_c = 0.3: anchored coverage 0.915, 0.94, 0.935, 0.955 (n = 192 to 1536); holds at 0.1 (0.995 to
+  1.0) and 0.2 (0.955 to 0.99). Widths 0.2 to 0.6 dex (0.1), 0.9 to 1.1 (0.2), 1.7 to 2.0 (0.3).
+- A-6: 0.134 dex at (0.1, 192) holds; (0.2, 384) 0.28 and (0.3, 1536) 0.46 fail.
+
+Revision (the one allowed by entry 6). The strata far below nu* cannot be sampled honestly by anybody: there
+P_s is 1e3 to 1e7 times beta and p_coll is below 1e-4. So:
+- **Direct above, model below.** The strata that together hold at most tau = 5 per cent of the FITTED sum get
+  no members beyond the two scouting ones; their share is taken from the fitted sigmoid and quoted beside the
+  direct sum of the strata above (`allocation.hybrid`). tau = 0 is the model-free estimator, tau = 1 the pure fit.
+  The model dependence is bounded by tau times the factor by which the true low tail of p_coll differs from
+  the probit one.
+- No inflation of the width (floor 0.05). Everything else as entry 6.
+- Recommended count, by a rule fixed now (`cases.alloc_recommended`): the smallest n of 192, 384, 768, 1536 with
+  n >= 2 R_tau/0.119, R_tau the exact Neyman factor of the direct part at tau = 5 per cent (the factor 2 for
+  the adaptive steering and the scouting members); if 1536 is not enough the width is declared beyond the bound.
+Predictions for the revised scheme:
+- **B-1.** R_tau at tau = 5 per cent is below a third of the model-free R at w_c = 0.2 and 0.3 (no number: I got
+  the last one wrong by 4).
+- **B-2.** Mean over 200 replicas within 3 s.e.m. + 2 per cent of the exact beta at every (w_c, n). Refuted ->
+  the steering or the model share biases the estimate.
+- **B-3.** Anchored coverage >= 95 per cent at every (w_c, n) of the grid; plain +-3 s.e. still below 95 per cent
+  at w_c = 0.3.
+- **B-4.** At the recommended count the scatter of log10 beta is <= 0.15 dex.
+- **B-5 (lattice, I0 set-up at 64^3, mixture weight, tail strata from the oracle nu_lo, fixed Neyman allocation
+  for the true sigmoid, recommended count, 200 replicas, w_c = 0.1 and 0.2; functional = cells above
+  max(nu_c + w_c eps, nu_lo) with one normal eps per member, exact by quadrature).** Mean within 3 s.e.m. + 2
+  per cent; anchored coverage >= 95 per cent; mean weight of the order of the reach probability N_x Q(nu_lo)
+  (within a factor 2: maxima, not cells, set it). The scatter is expected LARGER than in the single patch
+  (the mixture weight varies with the number of cells in the top stratum); no number predicted.
