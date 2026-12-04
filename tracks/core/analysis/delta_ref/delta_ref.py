@@ -93,7 +93,7 @@ def _ratio(num, den):
 def cmp_text(la, lb):
     """two lists of lines (bytes); -> (kind, scaled, rel, n_values, n_diff)"""
     if len(la) != len(lb):
-        return "structure", math.inf, math.inf, 0, 0
+        return "structure", math.inf, math.inf, 0, 0, math.inf, 0.0
     cols = {}
     rel, nval, ndiff = 0.0, 0, 0
     for x, y in zip(la, lb):
@@ -101,7 +101,7 @@ def cmp_text(la, lb):
             continue
         tx, ty = x.split(), y.split()
         if len(tx) != len(ty):
-            return "structure", math.inf, math.inf, nval, ndiff
+            return "structure", math.inf, math.inf, nval, ndiff, math.inf, 0.0
         for j, (u, v) in enumerate(zip(tx, ty)):
             if NUM.match(u) and NUM.match(v):
                 a, b = float(u), float(v)
@@ -116,23 +116,23 @@ def cmp_text(la, lb):
             elif u != v:
                 if x.strip().startswith(b"last_time") and y.strip().startswith(b"last_time"):
                     continue
-                return "structure", math.inf, math.inf, nval, ndiff
-    scaled = max((_ratio(d, m) for d, m in cols.values()), default=0.0)
-    return "text", scaled, rel, nval, ndiff
+                return "structure", math.inf, math.inf, nval, ndiff, math.inf, 0.0
+    worst = max(cols.values(), key=lambda c: _ratio(c[0], c[1]), default=[0.0, 0.0])
+    return "text", _ratio(worst[0], worst[1]), rel, nval, ndiff, float(worst[0]), float(worst[1])
 
 
 def cmp_mesh(pa, pb):
     from nrpic.athena_bin import read_bin
     a, b = read_bin(pa, assemble=False), read_bin(pb, assemble=False)
     if a["variables"] != b["variables"] or len(a["blocks"]) != len(b["blocks"]):
-        return "structure", math.inf, math.inf, 0, 0
+        return "structure", math.inf, math.inf, 0, 0, math.inf, 0.0
     nv = len(a["variables"])
     dmax, amax = np.zeros(nv), np.zeros(nv)
     rel, nval, ndiff = 0.0, 0, 0
     for ba, bb in zip(a["blocks"], b["blocks"]):
         x, y = np.asarray(ba["data"], float), np.asarray(bb["data"], float)
         if x.shape != y.shape:
-            return "structure", math.inf, math.inf, nval, ndiff
+            return "structure", math.inf, math.inf, nval, ndiff, math.inf, 0.0
         x, y = x.reshape(nv, -1), y.reshape(nv, -1)
         d = np.abs(x - y)
         dmax = np.maximum(dmax, d.max(axis=1))
@@ -142,19 +142,21 @@ def cmp_mesh(pa, pb):
         ndiff += int(m.sum())
         if m.any():
             rel = max(rel, float((d[m]/np.maximum(np.abs(x[m]), np.abs(y[m]))).max()))
-    scaled = max(_ratio(dmax[i], amax[i]) for i in range(nv))
-    return "mesh", scaled, rel, nval, ndiff
+    i = max(range(nv), key=lambda k: _ratio(dmax[k], amax[k]))
+    return "mesh", _ratio(dmax[i], amax[i]), rel, nval, ndiff, float(dmax[i]), float(amax[i])
 
 
 def _sane(v):
+    """a double of plausible physical size (0, or 1e-300 < |v| < 1e30); integer and text words read as doubles
+    mostly fall outside, and are then counted as nonfloat"""
     av = np.abs(v)
-    return np.isfinite(v) & ((av == 0) | ((av > 1e-300) & (av < 1e300)))
+    return np.isfinite(v) & ((av == 0) | ((av > 1e-300) & (av < 1e30)))
 
 
 def cmp_binary(ra, rb):
     """data bytes of equal length; -> (kind, scaled, rel, n_values, n_diff, nonfloat)"""
     if len(ra) != len(rb):
-        return "structure", math.inf, math.inf, 0, 0, 0
+        return "structure", math.inf, math.inf, 0, 0, 0, math.inf, 0.0
     best = None
     for off in range(8):
         n = (len(ra) - off)//8
@@ -176,37 +178,44 @@ def cmp_binary(ra, rb):
     amax = float(np.abs(x[good]).max()) if good.any() else 0.0
     if m.any():
         d = np.abs(x[m] - y[m])
-        scaled = _ratio(float(d.max()), amax)
+        dmax = float(d.max())
+        scaled = _ratio(dmax, amax)
         rel = float((d/np.maximum(np.abs(x[m]), np.abs(y[m]))).max())
     else:
-        scaled = rel = 0.0
-    return "binary", scaled, rel, int(len(x)), int(diff.sum()), bad
+        dmax = scaled = rel = 0.0
+    return "binary", scaled, rel, int(len(x)), int(diff.sum()), bad, dmax, amax
+
+
+def _row(kind, scaled=0.0, rel=0.0, nv=0, nd=0, bad=0, absd=0.0, mag=0.0):
+    return dict(kind=kind, scaled=scaled, rel=rel, n_values=nv, n_diff=nd, nonfloat=bad, abs=absd, mag=mag)
 
 
 def compare_item(pa, pb, name):
+    """abs: the largest absolute difference in the worst column, variable or file; mag: the largest magnitude
+    there (for the absolute floor of decision 0083 item 3(d))"""
     da, db = open(pa, "rb").read(), open(pb, "rb").read()
     if da == db:
-        return dict(kind="identical", scaled=0.0, rel=0.0, n_values=0, n_diff=0, nonfloat=0)
+        return _row("identical")
     cls, _ = R.classify(name, da, db)
     if cls in ("a", "b", "a+b"):
-        return dict(kind="identical (%s)" % cls, scaled=0.0, rel=0.0, n_values=0, n_diff=0, nonfloat=0)
+        return _row("identical (%s)" % cls)
     if da.startswith(b"Athena binary output"):
-        k, s, r, nv, nd = cmp_mesh(pa, pb)
-        return dict(kind=k, scaled=s, rel=r, n_values=nv, n_diff=nd, nonfloat=0)
+        k, s, r, nv, nd, ad, mg = cmp_mesh(pa, pb)
+        return _row(k, s, r, nv, nd, 0, ad, mg)
     ta, rest_a = R.split_dump(da)
     tb, rest_b = R.split_dump(db)
     if (ta is None) != (tb is None):
-        return dict(kind="structure", scaled=math.inf, rel=math.inf, n_values=0, n_diff=0, nonfloat=0)
+        return _row("structure", math.inf, math.inf, absd=math.inf)
     if ta is not None and ta != tb:
         k = cmp_text(ta.split(b"\n"), tb.split(b"\n"))[0]
         if k == "structure":
-            return dict(kind="structure", scaled=math.inf, rel=math.inf, n_values=0, n_diff=0, nonfloat=0)
+            return _row("structure", math.inf, math.inf, absd=math.inf)
     is_text = all(32 <= c < 127 or c in (9, 10, 13) for c in rest_a[:4096])
     if is_text:
-        k, s, r, nv, nd = cmp_text(rest_a.split(b"\n"), rest_b.split(b"\n"))
-        return dict(kind=k, scaled=s, rel=r, n_values=nv, n_diff=nd, nonfloat=0)
-    k, s, r, nv, nd, bad = cmp_binary(rest_a, rest_b)
-    return dict(kind=k, scaled=s, rel=r, n_values=nv, n_diff=nd, nonfloat=bad)
+        k, s, r, nv, nd, ad, mg = cmp_text(rest_a.split(b"\n"), rest_b.split(b"\n"))
+        return _row(k, s, r, nv, nd, 0, ad, mg)
+    k, s, r, nv, nd, bad, ad, mg = cmp_binary(rest_a, rest_b)
+    return _row(k, s, r, nv, nd, bad, ad, mg)
 
 
 def compare_dirs(ref, new, cases):
@@ -216,8 +225,8 @@ def compare_dirs(ref, new, cases):
         fa, fb = set(R.out_files(a)), set(R.out_files(b))
         for f in sorted(fa | fb):
             if f not in fa or f not in fb:
-                rows.append(dict(case=c, item=f, kind="structure", scaled=math.inf, rel=math.inf,
-                                 n_values=0, n_diff=0, nonfloat=0, why="missing in one run"))
+                rows.append(dict(case=c, item=f, why="missing in one run",
+                                 **_row("structure", math.inf, math.inf, absd=math.inf)))
                 continue
             row = dict(case=c, item=f)
             row.update(compare_item(os.path.join(a, f), os.path.join(b, f), f))
@@ -225,10 +234,9 @@ def compare_dirs(ref, new, cases):
         if c in R.LOGCASES:
             la = R.log_results(os.path.join(a, "athena.log"))
             lb = R.log_results(os.path.join(b, "athena.log"))
-            k, s, r, nv, nd = ("identical", 0.0, 0.0, len(la), 0) if la == lb else cmp_text(
+            k, s, r, nv, nd, ad, mg = ("identical", 0.0, 0.0, len(la), 0, 0.0, 0.0) if la == lb else cmp_text(
                 [x.encode() for x in la], [x.encode() for x in lb])
-            rows.append(dict(case=c, item="athena.log (%d result lines)" % len(la), kind=k, scaled=s, rel=r,
-                             n_values=nv, n_diff=nd, nonfloat=0))
+            rows.append(dict(case=c, item="athena.log (%d result lines)" % len(la), **_row(k, s, r, nv, nd, 0, ad, mg)))
     return rows
 
 
@@ -238,10 +246,13 @@ def write_table(rows, out, title):
         f.write("# %s\n" % title)
         f.write("# scaled: largest difference over the largest magnitude of its column, variable or file; "
                 "rel: largest difference of one number over its own magnitude (delta_ref.py docstring)\n")
-        f.write("case\titem\tkind\tscaled\trel\tn_values\tn_diff\tnonfloat\n")
+        f.write("# abs, mag: largest absolute difference and largest magnitude in the worst column/variable/file; a "
+                "quantity whose mag is below 1e-13 is judged in absolute difference (decision 0083 item 3(d))\n")
+        f.write("case\titem\tkind\tscaled\trel\tabs\tmag\tn_values\tn_diff\tnonfloat\n")
         for r in rows:
-            f.write("%s\t%s\t%s\t%.3e\t%.3e\t%d\t%d\t%d\n" % (r["case"], r["item"], r["kind"], r["scaled"], r["rel"],
-                                                           r["n_values"], r["n_diff"], r["nonfloat"]))
+            f.write("%s\t%s\t%s\t%.3e\t%.3e\t%.3e\t%.3e\t%d\t%d\t%d\n" % (
+                r["case"], r["item"], r["kind"], r["scaled"], r["rel"], r["abs"], r["mag"], r["n_values"],
+                r["n_diff"], r["nonfloat"]))
     json.dump(dict(title=title, items=rows), open(os.path.join(out, "yardstick.json"), "w"), indent=1,
               default=str)
 
@@ -253,14 +264,14 @@ def figure(rows, out, title):
     kinds = ["identical", "text", "mesh", "binary", "structure"]
     col = dict(identical=fs.PAL["green"], text=fs.PAL["blue"], mesh=fs.PAL["orange"], binary=fs.PAL["red"],
                structure="k")
-    fig, ax = plt.subplots(figsize=(fs.FULL_WIDTH*1.4, 3.6))
-    fig.subplots_adjust(left=0.07, right=0.99, bottom=0.34, top=0.9)
+    fig, ax = plt.subplots(figsize=(fs.FULL_WIDTH*1.4, 3.0))
+    fig.subplots_adjust(left=0.07, right=0.99, bottom=0.2, top=0.9)
     x = np.arange(len(rows))
     seen = set()
     for i, r in enumerate(rows):
         k = r["kind"].split(" ")[0]
         s = r["scaled"] if np.isfinite(r["scaled"]) else 1.0
-        y = s if s > 0 else 1e-19
+        y = max(s, 1e-19) if s > 0 else 1e-19
         lab = k if k not in seen else None
         seen.add(k)
         ax.semilogy(i, y, ls="none", marker="o" if s > 0 else "x", ms=4, color=col.get(k, "grey"), label=lab)
@@ -321,6 +332,7 @@ def main():
     p.add_argument("--new", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--cases", default=CASES)
+    p.add_argument("--title", default="")
     a = ap.parse_args()
     cases = a.cases.split(",")
     if a.cmd == "reference":
@@ -351,7 +363,7 @@ def main():
         json.dump(st, open(os.path.join(a.out, "status.json"), "w"), indent=1)
         return 0 if all(s[0] == 0 for s in st.values()) else 1
     rows = compare_dirs(os.path.abspath(a.ref), os.path.abspath(a.new), cases)
-    title = "D of %s against %s" % (a.new, a.ref)
+    title = a.title or "D of %s against %s" % (a.new, a.ref)
     write_table(rows, a.out, title)
     figure(rows, a.out, title)
     return 0
