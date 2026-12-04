@@ -771,3 +771,21 @@ Refuted if var/injected at x 0.01 is further than 0.004 from 1, or if the criter
 For the readers of rung R4 (TH-2, estimator): sigma_lin of the one-patch reference is the LATE-TIME linear
 sigma, 0.29 to 0.35 per cent above the lattice sum at N_f; compare tails in units of the reference's own
 sigma_injected (the json has both).
+
+## Entry 14 (2026-12-04 10:45 CST): state at the second hand-back
+
+- **Whole 256^3 member: enqueued, NOT yet run.** Task `30-pbhm1-whole256-p1e-2` has been in
+  `scratch/orch/queue/pending` since 09:17; no card worker has run since 08:47 (card lane job 24977995 pending,
+  projected start between 12:14 and 13:16). It registers itself when a worker takes it; the member's output will
+  be in `scratch/orch/<run id>/p1e-2_n256/`. Reading, inside a processor step:
+  `.venv/bin/python tracks/orch/delta/pbh/m1/scripts/smoke_read.py OUT tracks/orch/delta/pbh/m1/results/m1_build.json <run dir>/p1e-2_n256`.
+  Prediction: end of entry 6.4, unchanged.
+- **Rerun of T1 to T3 with the corrected step: NOT run** (the processor lane ended 10:27; its renewal 24979146
+  was still pending at 10:45). Prediction: entry 13. The registered test results on record are those of run
+  `orch-20261204-141822-3921fc1` (kick at the start of the step) plus T4 (`orch-20261204-152940-5ffb5d7`).
+  Command: `harness/bin/nrpic-run submit ... -- /usr/bin/env OMP_NUM_THREADS=1 .venv/bin/python
+  tracks/orch/delta/pbh/analysis/tests/test_onepatch_table.py --out '$NRPIC_RUN_DIR' --workers 16` (25 min).
+- Done from the second brief: items 1 (build, background checks, one-patch, nu_c at 1.5e-2 and 2e-2), 3 (the
+  tail deficit: a step bias, predicted, measured, removed), 4 (labels), 5 (paper text, entry 12).
+- Still an estimate: nu_c "with the map" (a local map on a mean profile). The residual -0.4 to -1.2 per cent
+  of the conditional median is attributed to the bin's mean-median offset by an estimate only.
