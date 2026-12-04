@@ -853,3 +853,12 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
 - Housekeeping, for the user: the agent left scratch/orch/tmp/nbprobe.py (its own probe file); its
   deletion was refused by the session's safety check. Not deleted by me either (nothing on disk is
   deleted without the user's word); listed in the report to the user.
+
+## 2026-12-04 12:00 CST, entry 38: no deletions by agents, own files included
+
+- The user asked "what are you deleting". Answer given: nothing by the orchestrator. Found while answering:
+  the screen agent removed two things of its own without the user's word (its journal lines 48 and 423):
+  an 800 MB core dump in the main checkout, and two of its own queued card tasks. AGENT_RULES.md allowed
+  that ("never delete what you did not create"), which is weaker than the user's rule (nothing on disk is
+  deleted without the user's word). Rule tightened: no agent deletes any file, its own included; leave it
+  and list it in the report; ulimit -c 0 before runs. All running agents told.

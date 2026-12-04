@@ -61,4 +61,5 @@ references and checks the implementation independently (decision 0010, consequen
 
 ## Never
 - edit `athenak/src/` (only core writes it, decision 0010; on Delta: the core-role agents above); `pkill`/`killall` (kill by PID or step
-  id); delete what you did not create; contact anyone outside; put personal details anywhere.
+  id); delete ANY file, your own included (the user's rule: nothing on disk is deleted without the
+  user's word; leave it and list it in your report; core dumps: `ulimit -c 0` before every run); contact anyone outside; put personal details anywhere.
