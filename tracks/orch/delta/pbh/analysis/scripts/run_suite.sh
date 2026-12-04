@@ -14,5 +14,6 @@ python -m pytest -q -p no:cacheprovider --junitxml="$OUT/junit.xml" tests > "$OU
 echo $? > "$OUT/pytest.exit"
 tail -n 25 "$OUT/pytest.log"
 python scripts/show_numbers.py "$OUT/cases" > "$OUT/numbers.txt" 2>&1 || exit 3
+python scripts/show_alloc.py "$OUT/cases" > "$OUT/alloc.txt" 2>&1 || exit 5
 python scripts/make_figures.py "$OUT/fig" || exit 4
 ls "$OUT/fig"
