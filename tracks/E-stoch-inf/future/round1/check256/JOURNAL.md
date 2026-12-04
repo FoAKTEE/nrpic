@@ -1,0 +1,60 @@
+# future/round1/check256 journal (helper of E-stoch-inf, batch 76): independent reading of the 256^3 sign pair
+
+Decision 0088 item 6: a second agent reads the 256^3 sign pair from the dumps before the note cites it.
+Given: run E-20261203-230847-1d537e6 (q0169, USR256P, noise_mode_scale = +1) and run E-20261203-075439-80616ef
+(q0170, USR256M, -1), deck `future/round1/inputs/usr256_pair.athinput`; the comparison member USR128S (s = 1) of run
+E-20261202-052337-ff9c6f1 (q0147, deck `usr128_s.athinput`, which differs from the 256^3 deck only in the mesh and the
+lean dump list: checked with diff), and its s = 1/2 partner USR128Sh. Read before this entry: CLAUDE.md, the charter
+to "Owners", brief lines 445-465, decisions 0010 and 0088, round1 JOURNAL entries 1 to 6 (entry 6 to the end of its
+predictions and its smoke line), the two decks, the run lists, the three card runs' manifests (status, purpose,
+card-hours only), the dump headers (below) and the `.modes` records of the last dumps. NOT opened: pair256.py, its
+outputs, the round1 journal after entry 6, STATUS.md, HANDOFF.md, the note.
+
+## entry-1 (2026-12-04 13:40 UTC): what I expect for (a) to (d) of round1 entry 6, and what would refute the lead's reading
+
+Definitions I will use (my own reader, `scripts/check256.py`, written from coord/INTERFACES/scalar_field_2.md
+section 4 and multi_field.md section 6): h_ij = gt_ij - delta_ij (the dump names gxx..gzz); Fourier coefficient
+h(n) = FFT/N^3 (box mean, the same normalisation at 128^3 and 256^3); TT projection with the continuum direction
+n/|n|; power of a vector = sum_ij |h^TT_ij|^2; shell = integer |n|^2; classes of a vector (sorted |n_i|, a <= b <= c):
+axis (0,0,c), face (0,c,c), body (c,c,c), generic (all else). E = (h(+) + h(-))/2, O = (h(+) - h(-))/2 per vector.
+128^3 decomposition from the amplitude pair: A128 = 4 h(1/2) - h(1) (first order, up to -C/2), B128 =
+2 (h(1) - 2 h(1/2)) (second order, up to +3C/2). Last dump: number 00004 of each member.
+
+Already seen before writing (so not predictions): every dump header of the four members. Both 256^3 members have
+five dumps, NRSFDMP2, one MeshBlock, 16 variables named phi Pi chi K gxx gxy gxz gyy gyz gzz Axx..Azz in order,
+cycles 0, 426, 851, 1276, 1702 and times identical between the signs; the last dump is at t = 10.437508874065651 =
+tlim in all four members (128^3 at cycle 851), so the 256/128 comparison is at the same time to the last bit. The
+batch status files say rc = 0 for both members.
+
+Physics I use [JUDGEMENT]: no tensor sources in the deck (no noise_tensor key), so the first-order TT part is only the
+stencil leak (the TT shadow, in the continuum projector, of the stencil's d_i d_j of scalar modes); nghost = 4 is the
+sixth-order stencil (python/nrpic/scalar_field.py D1_COEF, D2_COEF). Its symbol errors at k h = pi/2 (|n| = 32 on
+128^3): first derivative -6.6 per cent, second -1.8 per cent; at k h = pi/4 (|n| = 32 on 256^3): -0.15 and -0.04 per
+cent. A leak tensor of the size (d1^2 - d2)/k^2 is then about 11 per cent of k^2 at |n| = 32 on 128^3 and 0.27 per
+cent on 256^3, a factor about 40 in amplitude, 1600 in power; at |n| = 16 the factor is the asymptotic 64 (4096 in
+power). The scalar amplitude per mode at the last dump is |R| = 0.014-0.025, flat in |n| to 32 (usr.sf.00004.modes),
+so the second-order source of the low shells is weighted towards the highest injected shells (|n| 20-32), where the
+128^3 first derivatives err by 1-7 per cent.
+
+- (a) Holds (it is in the headers already; I will re-check the names in my reader).
+- (b) If O on face/generic shells with 16 < |n| <= 32 is the leak, TT128/O256 per class-shell lies between 300 and
+  10^4, median of order 2000 (larger at |n| near 16, smaller near 32). The prediction as written (factor at least 30)
+  then holds with a wide margin. As written it is refuted by a factor below 10; I judge it on every class-shell of the
+  band (the strictest reading) and on the band sum.
+- (c) E256/TT128 on the four shells |n|^2 = 1, 2, 3, 4 above one, by +3 to +15 per cent (the 128^3 member under-
+  represents the gradients of the shells that feed the low ones). Not sure the 10 per cent clause holds on all four:
+  about even odds that one shell lies between 10 and 15 per cent. Refuted as written above 25 per cent on a shell.
+- (d) The first face/generic class-shell with O > E lies at |n| between 18 and 32, most likely 20-26 (the leak grows
+  about as |n|^12 times the scalar power, so a 4096 drop in the leak moves the crossing by close to a factor 2 from
+  the 128^3 value near 12), or there is none to |n| = 32. Refuted as written if it lies below |n| = 14.
+- What else I expect and what would undercut the reading even where (b)-(d) hold numerically:
+  (e) O is the leak: on band shells where O dominates, O256 per vector is parallel to the 128^3 first-order part A128
+      (median cosine over a class-shell above 0.9 once the half-cell phase of the two meshes is removed). A median
+      below 0.5 would say O256 is not the mesh-scaled leak of the same modes.
+  (f) On the axis and body-diagonal classes (no static leak) and on the low shells O/E is of third/second order,
+      about |R|^2 ~ 1e-4 to 1e-3 in power. O/E above 1e-2 there would be an odd part that is neither leak nor third
+      order.
+  (g) E is the induced part: E256 equals |B128|^2 per class-shell within 20 per cent on the shells where B128
+      dominates A128 at 128^3 (|n| <~ 10), and the per-vector cosine E256 with B128 is above 0.9 there.
+  (h) The scalar sector is first order: for chi, the odd part dominates the even part by a factor of order 1/|R|^2
+      ~ 1e3 in power on every shell |n| <= 32.
