@@ -297,3 +297,101 @@ injected variance, correlation of zeta with the linear height S1 0.99988, and co
 cost 2e6 patches x 3 configurations do not fit one lane step: the registered T3 uses **1e6** patches per
 configuration (s.e. of the variance 0.14 per cent; the 0.5 per cent criterion is unchanged). The production
 runs of entry 6 use 1e5 patches per tilt (5 tilts) per case for the same reason.
+
+## Entry 6 (2026-12-04 08:50 CST): outcomes: one-patch tests, the M1 one-patch reference, the seed test, the capped 256^3 members
+
+### 6.1 Tests of `analysis/onepatch_table.py` (run `orch-20261204-141822-3921fc1`, exit 0; `results/onepatch_tests.json`)
+
+- **T1 flat-well exact tail: PASSED.** 4 x 4e5 patches. Weighted survival against the exact series at the 20
+  levels N = 0.5 ... 10 (exact 0.371 down to 2.45e-11): ratios 0.980 to 1.034, |z| <= 1.93 at every level (at
+  N = 10: 2.50e-11 against 2.45e-11, z = 0.7). Tail rate fitted on [4, 10]: 2.4644 +- 0.0022 against
+  pi^2/4 = 2.4674 (-0.12 per cent; criterion 2 per cent). Mean weight 0.99983 +- 0.00094. Untilted mean
+  0.50103 +- 0.00065 (exact 1/2), variance 0.16660 (exact 1/6). The untilted batch alone has no counts beyond
+  N = 5, as predicted.
+- **T2 linear spectrum, deterministic: PASSED.** max over 37 shells of | |R|_flat-gauge,table / |X_q| - 1 | at
+  N_f: 1.2e-7, 4.6e-8, 3.0e-8, 2.5e-8 (P_max 1e-3 ... 1e-2); criterion 5e-3, prediction 1e-4.
+- **T3 linear spectrum, Monte Carlo: PASSED.** 1e6 patches each, P_max = 1e-3, n_max = 64, sigma = 0.01
+  (window N* + 4.61 to N* + 8.76): var(delta N)/band integral = 0.99986 +- 0.0013 (full amplitude) and
+  1.0014 +- 0.0013 (amplitude x 0.01); criterion 5e-3. Lattice density of states against the lattice sum:
+  1.0047 +- 0.0014 (reported; binned shells). Variance over the injected variance 0.9970 to 0.9985. Skewness at
+  full amplitude 0.0660 (the map of P-M1-7 gives 3 x 0.5 x sigma = 0.0654), at x 0.01: -0.0007. Correlation of
+  zeta with the path's linear height S1: 0.99988.
+- Figure `fig_onepatch_tests` seen: twenty red points on the dashed exact line over ten decades, the blue
+  untilted squares leave it at N = 4.5 to 5 (two last squares low, few counts) and stop; the T2 curves are a
+  flat line at zero between the +-5e-3 guides; the three T3 circles lie inside the grey 0.5 per cent band with
+  3 s.e. bars, the lattice one at its upper part. Defect: y label of the third panel cut off (cosmetic).
+
+### 6.2 The one-patch stochastic delta N reference of M1 (run `orch-20261204-141837-ee45900`, exit 0; `results/onepatch_m1.json`, samples in the run directory, 37 MB)
+
+Per case 5 tilts (nu = 0, 2, 4, 6, 8) x 1e5 patches, lattice density of states, sigma = 0.01, end surface
+phi_bg(N* + 12). Mean weight 0.9987 to 1.0023 (+- 0.0024) in all eight cases. Trapped patches: none.
+
+**P-M1-7: PASSED.** The conditional median of zeta against the linear height follows zeta = -2 ln(1 - zeta_G/2)
+with a residual of -1.2 per cent at S1 = 0.7 shrinking to -0.4 to -0.7 per cent at S1 = 10, the same at all
+amplitudes and both bands (criterion 2 per cent, refutation 5 per cent). The residual has the sign and size of
+the offset between the mean and the median of S1 inside a bin of width 0.5 (1.1 per cent at S1 = 0.73, 0.3/S1^2
+far out) [ESTIMATE, not removed]. The form -(1/3) ln(1 - 3 zeta_G) of DESIGN section 4 is excluded: it diverges
+at zeta_G = 1/3 where the paths have zeta = 0.36 (figure, middle panel). Tail P(zeta - <zeta> > x sigma_lin):
+
+| P_max (n_max 64) | sigma_lin | skew (map: 1.5 sigma) | P at x = 4 | x = 6 | x = 8 | x = 8: Gaussian | x = 8: map | x = 10 over map |
+|---|---|---|---|---|---|---|---|---|
+| 1e-3 | 0.04399 | 0.063 (0.066) | 6.16e-5 | 8.76e-9 | 9.69e-14 | 6.2e-16 | 1.03e-13 | 0.94 |
+| 2e-3 | 0.06225 | 0.088 (0.093) | 7.98e-5 | 1.99e-8 | 6.11e-13 | 6.2e-16 | 6.52e-13 | 0.94 |
+| 5e-3 | 0.09846 | 0.146 (0.148) | 1.30e-4 | 9.16e-8 | 1.66e-11 | 6.2e-16 | 1.69e-11 | 0.95 |
+| 1e-2 | 0.13930 | 0.213 (0.209) | 2.17e-4 | 4.12e-7 | 3.66e-10 | 6.2e-16 | 3.79e-10 | 0.95 |
+
+(standard errors 0.6 to 0.9 per cent of each entry; n_max = 32 within 12 per cent of these in the tail, with
+sigma_lin lower by 2.2 per cent.) At P_max = 1e-2 the 8 sigma tail is 5.9e5 times the Gaussian one (prediction:
+about 1e6). The measured tail is BELOW the pure map by 2 to 8 per cent between 5.5 and 10 sigma (0.3 per cent
+in zeta at 8 sigma), significant at these errors and not explained: candidates are the 1.2e-4 of variance not
+along S1 and the residual evolution of H; it is 10 times smaller than anything the NR comparison will resolve.
+No trapped patches because the pole of the map, zeta_G = 2, is 14 sigma away even at 1e-2.
+
+Consequence for the threshold (`m1_gauss.nu_c_profile(fmap=...)`: the map applied to the mean profile,
+zeta_bar -> F(zeta_bar_G), C_l -> F'(zeta_bar_G) C_l,G, an [ESTIMATE]: F of an angular mean, not the mean of F):
+
+| P_max | nu_c averaged, Gaussian | with the map (n_max 32 / 64) | shell delta_c(q), map | shell 0.587, map | Q_Gauss(nu_c map, averaged) |
+|---|---|---|---|---|---|
+| 1e-3 | 26.5 | 20.02 / 20.23 | 21.58 / 21.37 | 19.77 / 19.81 | 2e-89 |
+| 2e-3 | 18.7 | 14.15 / 14.30 | 15.27 / 15.10 | 13.98 / 14.00 | 1e-45 |
+| 5e-3 | 11.85 | 8.95 / 9.04 | 9.66 / 9.55 | 8.84 / 8.85 | 1.8e-19 |
+| 1e-2 | 8.38 | 6.33 / 6.39 | 6.83 / 6.76 | 6.25 / 6.26 | 1.2e-10 |
+
+The map lowers nu_c by a quarter; the three criteria now agree within 8 per cent. Figure `fig_onepatch_m1` seen:
+left, the four tails fan out above the dashed Gaussian, points on the map's lines over 20 decades; middle, all
+medians on the black curve up to zeta = 2.7 at zeta_G = 1.47, far from the dotted linear line beyond 0.5; right,
+the residual a flat band at -0.5 to -1.2 per cent inside the grey 2 per cent band.
+
+### 6.3 The low-|n| ratio of entry 5: it was the draw (runs `orch-20261204-143355-3bf428d`, reading `orch-20261204-143929-61d1e95`)
+
+Three more 128^3 members at 1e-2 (seeds 20261205, 6, 7; exit 0; 86.9, 80.8, 80.9 s; 3969 MiB). Ratio of the
+|n| <= 2 octave: 0.961, 1.030, 1.284, mean 1.09 (prediction for "the draw": inside [0.6, 1.4]; a real deficit
+would have given 0.43): **the 0.43 of seed 20261204 is a 2.3 sigma draw.** Weighted variance of zeta_1 over the
+linear lattice sum: 0.965, 1.021, 1.023 (expected s.d. 0.042); seed 20261204: 0.896 (-2.5 sigma, the same
+fluctuation: that seed is a low-variance box). Ratio over |n| <= 16: 0.991, 1.000, 1.008. The code's own mode
+functions at the last dump against the build's |X_q|: max relative difference 7.2e-4 (criterion 1e-3; passed).
+The first-order zeta_1 of the mesh has skewness 0.02 +- 0.04 where the one-patch delta N has 0.21: the first-order
+reader does not see the map; the non-linear reading (the analysis agent's) must.
+
+### 6.4 P-M1-9, capped 256^3 members (run `orch-20261204-140401-6b384f7`, exit 0)
+
+| member | exit | cycles | wall s | zone-cycles/s | s per cycle | peak card memory | max <|M|/[M]> (to N = 3.7) |
+|---|---|---|---|---|---|---|---|
+| 1e-2, 256^3, nlim 600 | 0 | 600 | 867.9 | 1.171e7 | 1.44 | 27 415 MiB | 0.0326 |
+| 1e-3, 256^3, nlim 600 | 0 | 600 | 881.4 | 1.161e7 | 1.46 | 28 939 MiB | 0.0116 |
+
+- Status and memory as predicted (27.3 +- 1.5 GB; the second member's peak is 1.5 GB above the first's, both
+  under the 40 GB card with 11 GB of margin).
+- **The rate prediction FAILED**: 1.16e7 to 1.17e7 zone-cycles/s, below the refutation bound 1.3e7 (128^3: 1.52e7
+  to 1.58e7). The 256^3 mesh with the n_max = 64 band costs 1.44 s per cycle, flat from cycle 0 to 600
+  (1.42 to 1.44 per hundred cycles), which is Track E's 1.40 s per step (E:`future/sigw_prep/CARDS.md`), not 8
+  times the 128^3 step (1.02 s). Extrapolated whole member: 1167 cycles x 1.445 s = **0.47 card-hours**
+  (prediction 0.31 to 0.37). The cap ends at N = 3.7, before the last shell enters (N* + 4.16); whether the
+  step gets cheaper after that is not seen; at 128^3 it does not (0.127 s per cycle before and after N* + 3.5).
+- Max <|M|/[M]> up to the cap equals the 128^3 value at the same amplitude (0.0326 and 0.0326; 0.0116 and
+  0.0116): the momentum violation is set by the physical field, not by the mesh.
+
+Prediction for one WHOLE 256^3 member (P_max = 1e-2, the deck as written; to run next): exit 0, 1168 cycles,
+wall 1690 +- 60 s (0.47 card-hours), peak 27.4 to 29.0 GB, 8 dumps of 537 MB (4.3 GB), max <|H|/[H]> below
+1e-10, <|M|/[M]> at the end 1.0e-3 +- 0.2e-3, code mode functions against |X_q| within 4e-3 (the last shells
+are still settling: the build's freeze number), ratio |c_n|^2/|X_q|^2 over |n| <= 16 within 3 per cent of 1.
