@@ -508,3 +508,16 @@ out of 5. The module takes x_kmax (default 0.3) and derives x_m; the test below 
   C(r) of P-M3 still agrees within 0.05 near r_m (the compaction is an integral over the large scale and
   does not show the problem; the density field does).
 - **P-M5.** The file is deterministic: writing it twice gives the same sha256.
+
+## 2026-12-04 12:40 CST, entry 12: V2 inputs, predictions (before the run)
+
+`scripts/make_v2_inputs.py`: the threshold table of the family at q = 0.5, 0.75, 1, 1.5, 2, 3, 5, 10
+(the formula of `analysis/threshold.py`), and the first bracket of the bisection as 256^3 files
+(q = 1 and 3 at C_m = 0.95 and 1.05 delta_c; r_m = 10, box 92).
+
+- **P-V1.** delta_c: 0.475 +- 0.005 (q = 0.75), 0.515 +- 0.01 (1.5), 0.53 +- 0.01 (2), 0.575 +- 0.01
+  (5), 0.60 +- 0.015 (10); the areal average at each is 0.4 to 1e-8 (the identity of entry 4 holds for
+  every q, not only the three checked).
+- **P-V2.** Finest-level Hamiltonian residual at the centre from the 256^3 file (as entry 10): q = 1 at
+  1.05 delta_c between 1e-3 and 5.6e-3 (less steep than 1.2 delta_c, which gave 5.6e-3); q = 3 at
+  1.05 delta_c (C_m = 0.581, close to the 2/3 limit) between 2e-3 and 3e-2.
