@@ -36,10 +36,10 @@ python3 tracks/core/analysis/defects/t_twin.py "$O/r3_twin_table" > "$O/r3_twin_
 echo "r3_twin_table rc=$?" >> "$O/rc.txt"
 python3 tracks/core/analysis/noise_draws/draw_stats.py "$O/r3_twin_draws" > "$O/r3_twin_draws.txt" 2>&1
 echo "r3_twin_draws rc=$?" >> "$O/rc.txt"
-python3 tracks/core/analysis/sf_mpi/t_mpi.py "$O/r4_ranks" --serial "$CAND" --mpi "$MPI" --groups bytes,restart,pair,draws,sectors,stops --cores 6 > "$O/r4_ranks.txt" 2>&1
+python3 tracks/core/analysis/sf_mpi/t_mpi.py "$O/r4_ranks" --serial "$CAND" --mpi "$MPI" --groups bytes,restart,pair,draws,sectors,stops --cores 4 > "$O/r4_ranks.txt" 2>&1
 echo "r4_ranks rc=$?" >> "$O/rc.txt"
 # the merged MPI build writes the bytes of the branch's MPI build (same athenak/src tree): one case of the byte group
-python3 tracks/core/analysis/sf_mpi/t_mpi.py "$O/r4_branch_mpi" --serial "$CAND" --mpi "$BRANCH_MPI" --groups bytes --cells 32 --cores 6 > "$O/r4_branch_mpi.txt" 2>&1
+python3 tracks/core/analysis/sf_mpi/t_mpi.py "$O/r4_branch_mpi" --serial "$CAND" --mpi "$BRANCH_MPI" --groups bytes --cells 32 --cores 4 > "$O/r4_branch_mpi.txt" 2>&1
 echo "r4_branch_mpi rc=$?" >> "$O/rc.txt"
 python3 - "$O/r4_ranks" "$O/r4_branch_mpi" > "$O/r4_branch_vs_merged.txt" 2>&1 <<'EOF'
 import os, sys, filecmp
