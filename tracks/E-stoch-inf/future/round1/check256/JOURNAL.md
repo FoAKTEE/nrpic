@@ -58,3 +58,18 @@ so the second-order source of the low shells is weighted towards the highest inj
       dominates A128 at 128^3 (|n| <~ 10), and the per-vector cosine E256 with B128 is above 0.9 there.
   (h) The scalar sector is first order: for chi, the odd part dominates the even part by a factor of order 1/|R|^2
       ~ 1e3 in power on every shell |n| <= 32.
+
+## entry-2 (2026-12-04 13:58 UTC): the reader's test on a synthetic pair with a known answer (before it runs)
+
+`scripts/check256.py selftest`: synthetic NRSFDMP2 dumps written by the script, a "256" pair at 32^3 (signs +1 and -1)
+and a "128" amplitude pair at 16^3 (s = 1 and 1/2), all fields band-limited to |n_i| <= 6 so both meshes hold them
+exactly. A = 62 real TT plane waves (amplitude ~1e-6, own polarisation basis from cross products, distinct vectors)
+plus 150 scalar waves k_i k_j f + delta_ij g (~1e-3, which must project out); B = 62 TT waves (~3e-5) plus 150 scalar
+waves. One hand-known wave: h_xy = 2e-6 cos(3z), power (2e-6)^2 on the axis shell |n|^2 = 9 (plus whatever other A
+waves fall on that class-shell). Analytic power per class-shell: amp^2 per real wave (two vectors, coefficient amp/2,
+sum pol^2 = 2). Prediction: T1 my reader equals nrpic.scalar_field.read_dump bit for bit on two synthetic files and on
+the real USR128S last dump (gxx, gxy, gyz, gzz, chi); T2 the TT power where no TT wave is planted is below 1e-22
+(round-off of 1e-3 scalar parts); T3/T4 E = B, O = A, B128 = B, A128 = A per class-shell to 1e-12 relative; T5 the
+per-vector cosines across the two meshes are 1 to 1e-12 after the half-cell phase, and clearly below 1 without it
+(control, min about 0.6 for |n_i| sums near 9); T6 the class counts of the 16^3 mesh equal a brute-force enumeration.
+Refuted by any of these failing (the script exits non-zero).
