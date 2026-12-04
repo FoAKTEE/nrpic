@@ -1260,9 +1260,8 @@ two-draw ensemble). Gates G0, G1, G2, G2T and G3 are signed (`coord/GATES.md`); 
   (`stage/review_b75.py`, run E-20261204-120607-ee229ba): mean paired difference -2.969 per cent over 8 seeds, derived
   per-seed sd 3.774 per cent (observed 3.427), derived s.e. 1.334 per cent, z = -2.22, two-sided p = 0.026. CONFIRMED:
   "2.2 s.e., not 2.45" (the batch-70 2.45 used the observed sd).
-- The derivation's agreement with core's and the source table (section 3) were not re-derived by me; I read the
-  claims against the source lines they cite only for the weight formula of the tensor draws, not further. NOT
-  RE-CHECKED by me: the Monte Carlo (E-20261203-222116-6e4a389) and the 50 processor members. What the track does:
+- The derivation's agreement with core's and the source table (section 3) were neither re-derived nor re-read
+  against the source by me. NOT RE-CHECKED by me either: the Monte Carlo (E-20261203-222116-6e4a389) and the 50 processor members. What the track does:
   relies on the second agent for these (that is its role, decision 0086 item 3 accepted them).
 - Findings applied: F1 (wording) in `stage/DRAWS.md` (derivation paragraph, rows 2, 7, 8, 13 and the reading); F2, F3,
   F4 are core's and are posted to core this batch. The row-by-row marks of CHECK.md section 5 are now a column of

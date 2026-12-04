@@ -1007,3 +1007,27 @@ Failed predictions this session: repro/seeds entry 5 (slice share, refuted); dra
 refuted); the isotropic M residual (not predicted). Failed runs: none (one submit refused for a missing
 --preregistered, one for an uncommitted reader; both resubmitted).
 Card-hours: 0. Processor: about 4.3 core-hours, at most 6 cores at a time.
+
+## 2026-12-04 11:44-12:30 UTC, lead of E, batch 75 (alone; decisions 0086, 0087; 0 new card entries)
+
+(1) q0169/q0170 closed (E-20261203-230847-1d537e6, E-20261203-075439-80616ef; 17.92 GB each, 19243 MiB peak, 32.2 min
+of card each). Reader future/round1/scripts/pair256.py written and tested on synthetic NRSFDMP2 dumps first (round1
+entry 7 prediction; E-20261204-115336-33314b7: T1-T4 hold to 4e-14, figure looked at). Read (E-20261204-115347-ede0262,
+round1 entry 8, figure looked at): entry 6 (a)-(d) HOLD as written: (b) O below the 128^3 leak by 465-2637 (>= 30
+asked), (c) E = 128^3 power on |n|^2 <= 4 to 4.0e-4 (10 per cent allowed; my reason for 10 per cent did not show),
+(d) first O > E at |n| = 23.5 (>= 18 asked). Not predicted: a bump of E at |n| ~ 20-32; no cause named.
+(2) stage/DRAWS.md amended from draws/check/CHECK.md (second-agent column, 2.2 derived s.e., parity-even wording, odd-
+derivative class, one new row) and the prior work of F1 cited (kb NOVELTY.md; decision 0086 item 4). Note: one
+sentence with seven references for F2's general form; compiled (E-20261204-115606-a0fb88c), page 21 read.
+(3) future/delta/ (decision 0087): P1 deck (two draws in the deck, 17 dump variables), P4 deck (5 variables), smoke of
+every draws x kick combination on v0.13 (entry 1 predicted, E-20261204-120007-b8af249: HOLDS, a combination never run
+before), list generator per clone root (E-20261204-120301-f804cc1: 10304 lines, all paths present), memory fit (entry 3
+predicted, E-20261204-120352-9b9e4da: HOLDS, 1139 B/cell, 512^3 = 143 GiB), PLAN.md with members, decks, seeds,
+signs, ensembles, options, memory, card-hours, dumps, disk, readers and predictions (entry 2, written before any run).
+(4) Review part W: the check's 2.2 s.e. and the pair's (c), (d) recomputed by stage/review_b75.py
+(E-20261204-120607-ee229ba). Outbox: core (consistent kick on several ranks or less memory for 512^3; gpu_batch resume;
+the check's F2-F4 and acceptance of core's four-rank check request), orch (batch summary, cluster-plan memory and cost
+corrections, two requests). Inbox 1-12 acknowledged. DISK.md (pair 35.8 GB), RISKS R59, R63, R65 updated, R67, R68 new.
+Failed predictions this session: none. Failed runs: none.
+Card-hours: 0 new (the pair, 1.07, ran before the session). Processor: 7 registered runs, at most 2 cores, < 0.3
+core-hours.

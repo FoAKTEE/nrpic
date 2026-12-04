@@ -15,3 +15,7 @@ without the tensor keys, so that release core-v0.10 accepts them); lists `inputs
 Disk: all on /data (94 per cent full, 7 TB free); the round writes about 77 GB with the next entry. Readers: F1 with
 `../../tensor/check/tt_power.py` and a pair reader to be written (Q per shell, direction classes); F3-c with
 `../plan/f3/momsplit.py`.
+
+Batch 75 (2026-12-04): the 256^3 sign pair (q0169 E-f1-pair256p, run E-20261203-230847-1d537e6; q0170 E-f1-pair256m,
+run E-20261203-075439-80616ef; 1.07 card-hours, 35.8 GB) is read with `scripts/pair256.py` (self-test
+E-20261204-115336-33314b7; read E-20261204-115347-ede0262): JOURNAL entries 7-8, every prediction of entry 6 holds.
