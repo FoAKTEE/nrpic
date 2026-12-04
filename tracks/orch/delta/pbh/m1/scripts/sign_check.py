@@ -184,11 +184,40 @@ def do_slice(out, strata_json, members):
     json.dump(res, open(os.path.join(out, "slice_check.json"), "w"), indent=1)
 
 
+def do_terms(out, memberdir, seed):
+    """Is the reader's sign convention right? (i) d<phi>/dt against <Pi> between the last two dumps (the
+    reader assumes phi_dot = +Pi at unit lapse); (ii) the two terms of zeta_1 separately against the twin;
+    (iii) chi against the volume: -(1/2) ln chi is the local ln a (chi = gamma^(-1/3))."""
+    import screen as SC
+    dumps = sorted(glob.glob(os.path.join(memberdir, "pbh.sf.*.dump")))
+    d0, d1 = sf.read_dump(dumps[-2]), sf.read_dump(dumps[-1])
+    f0, f1 = d0["fields"], d1["fields"]
+    dt = d1["time"] - d0["time"]
+    res = dict(member=memberdir, dphi_dt=float((f1["phi"].mean() - f0["phi"].mean())/dt),
+               pi_mean=[float(f0["Pi"].mean()), float(f1["Pi"].mean())],
+               dlnchi_dt=float((np.log(f1["chi"]).mean() - np.log(f0["chi"]).mean())/dt),
+               k_mean=[float(f0["K"].mean()), float(f1["K"].mean())])
+    f = f1
+    hub, pi = -np.mean(f["K"])/3.0, np.mean(f["Pi"])
+    t_chi = -0.5*np.log(f["chi"]/np.mean(f["chi"]))
+    t_phi = -(hub/pi)*(f["phi"] - np.mean(f["phi"]))
+    S1 = SC.setup(DECK, mode_file=MODES, sign=-1.0, kernel="one")
+    tw = band(SC.nu_reference(seed, S1)*S1["sigma_y"], shift=0.5)
+    res.update(sigma_chi_term=float(band(t_chi).std()), sigma_phi_term=float(band(t_phi).std()),
+               rho_chi_term=rho(band(t_chi), tw), rho_phi_term=rho(band(t_phi), tw),
+               rho_sum=rho(band(t_chi + t_phi), tw), rho_wrong_pi_sign=rho(band(t_chi - t_phi), tw),
+               slope_wrong_pi_sign=float(np.sum(band(t_chi - t_phi)*tw)/np.sum(tw*tw)))
+    print(res)
+    json.dump(res, open(os.path.join(out, "sign_terms.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
     out, what = sys.argv[1:3]
     os.makedirs(out, exist_ok=True)
     if what == "slice":
         do_slice(out, sys.argv[3], sys.argv[4:])
+    elif what == "terms":
+        do_terms(out, sys.argv[3], int(sys.argv[4]))
     elif what == "sign":
         do_sign(out, sys.argv[3], int(sys.argv[4]))
     else:

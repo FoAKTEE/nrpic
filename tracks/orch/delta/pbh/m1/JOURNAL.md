@@ -843,3 +843,56 @@ members on processors are out. So:
     (then the code's draws for large seeds are not the twin's). If zeta_1 of a sub-horizon slice is not the
     field the twin makes (the slice's window or the delta Pi correction enter), rho will be between and the
     test says nothing: stated in advance as a possible inconclusive outcome.
+
+## Entry 16 (2026-12-04 12:20 CST): outcomes of P-M1-14 (the sign) and P-M1-16 (slice); one more check of my own reader, predicted before it runs
+
+**P-M1-14: PASSED. The screen's sign -1 is right.** Run `orch-20261204-180226-26e8875` (figure
+`fig/fig_sign_check`, looked at: the two maps are the same map, the scatter is the diagonal).
+Mesh zeta_1 of the last dump (t = 7.161) against the twin's field with sign -1, band |n|^2 <= 1024:
+
+| index order | twin shift (cells) | rho(zeta) | rho, n <= 8 | rho(Cbar_l) | slope |
+|---|---|---|---|---|---|
+| (x, y, z) | +1/2 | **+0.99999996** | +0.99999996 | +0.99999996 | 0.999975 |
+| (x, y, z) | 0 | +0.9731 | +0.9933 | +0.9917 | 0.9731 |
+| (x, y, z) | -1/2 | +0.9024 | +0.9736 | +0.9676 | 0.9024 |
+| (z, y, x) | any | +0.04 | +0.05 | +0.06 | |
+
+So zeta_1(mesh) = -R(twin) to 3e-4 sigma rms in Cbar_l, with the twin's grid half a cell from the cell
+centres: the twin's point j is the cell centre j + 1/2 of the dump (its "corners" are at x_min + (j+1) h in
+the dump's indexing, or the dump's cell j is the twin's point shifted by -h/2: which of the two names is a
+convention of the estimator's, not of this test; the estimator must use the +h/2 shift when it places the
+conditioning centre). The prediction "above +0.98" passed, and my guess of 0.9 for a half-cell misalignment
+was right in size (0.973 and 0.902: the wrong shifts are not symmetric because one of them is a whole cell
+off). The non-linear part is invisible at first order here (1 - rho = 4e-8), as it must be: both fields are
+first order by construction and the member's own `.modes` record supplies the shell factors.
+s of this seed: mesh max(+Cbar_l)/sigma = 3.5401 at cell (15, 6, 4), twin 3.5414 at the same cell (at
+corners); the other tail 3.8224 against 3.8218.
+**Which sign of Cbar_l:** peaks of zeta are maxima of +Cbar_l[zeta] = -Cbar_l[R_lockstep]: the screen's
+`--sign -1` with `--tail max` (smax). The lists stand as they are.
+
+**P-M1-16 (slice): PASSED.** Run `orch-20261204-180935-bb52a68` (serial v13 processor build, three slices
+with the whole band, nlim = 0):
+
+| seed | stratum of s' | rho (+h/2) | slope | twin full s (reference route) | strata file s_full | difference |
+|---|---|---|---|---|---|---|
+| 21000000061637 | [3.0, 3.5) | 0.999999999996 | 0.9999981 | 3.653764183311577 | 3.6537641833115746 | 2e-15 |
+| 20000001878366 | [5.5, 6.0) | 0.999999999996 | 0.9999981 | 5.381836350694288 | 5.381836350694284 | 4e-15 |
+| 20000001272205 | [6.5, 7.0) | 0.999999999996 | 0.9999981 | 6.480866586452462 | 6.480866586452461 | 2e-15 |
+
+The code's draws for 14-digit seeds are the twin's, mode by mode (1 - rho = 4e-12), and the file's s_full is
+the reference route's. Note for readers of the strata file: the strata are bins of the PROXY s' (|n|^2 <= 64
+on 32^3); the full s of a member can lie outside its bin (first seed: s' = 3.33, s = 3.65; second: s' = 5.52,
+s = 5.38). That is by design (DESIGN 14 item 12) and the weights use s', but "a member of [5.5, 6)" does not
+mean s in [5.5, 6).
+The slope 0.9999981 (the same for the three) is the first-order reader on a slice with sigma = 2.1e-3.
+
+**P-M1-17 (my reader's own sign, before the run).** P-M1-14 rests on the sign convention of MY zeta_1. Two
+conventions enter: -(1/2) ln chi is the local ln a (chi falls as the volume grows), and phi_dot = +Pi at
+unit lapse in -(H/Pi) delta phi. If the code's Pi had the other sign, my second term would be wrong, and if
+that term dominated, the I2 answer would flip. Check on the smoke member: (i) d<phi>/dt between the last two
+dumps against <Pi>: predicted equal in sign and within 20% (lapse 1, Pi changes over the interval);
+d<ln chi>/dt = -2H = (2/3)<K> < 0. (ii) the two terms separately against the twin: at N_f the member is in
+the code's own slicing, so I do not know the split; predicted: with the wrong sign of the second term
+(t_chi - t_phi), rho and slope against the twin are NOT both 1 (if they were, the second term would be
+negligible and the check empty, which would also settle it: then zeta_1 = -(1/2) ln chi alone, whose sign is
+not in doubt). Refuted if d<phi>/dt and <Pi> have opposite signs.
