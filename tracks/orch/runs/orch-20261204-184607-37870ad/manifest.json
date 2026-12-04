@@ -1,0 +1,97 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "orch-20261204-184607-37870ad",
+  "track": "orch",
+  "gate": "G0",
+  "kind": "scouting",
+  "purpose": "core S6 (delta/core-s6): checks of the Python twin of the noise shift, no run of the code (journal entry 2, P-U); second start, the first stopped in the script while writing its json",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python",
+    "/work/hdd/bfvt/hwang57/nrpic/wt/core-s6/tracks/core/analysis/noise_shift/t_unit.py",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "37870ad61f1b4a40b6d80f8ac327ae305b8e8015",
+    "branch": "delta/port",
+    "dirty": false,
+    "package": [],
+    "outside_package": {
+      "count": 3,
+      "first": [
+        "?? tracks/orch/delta/pbh/build_papers.sh",
+        "?? tracks/orch/delta/pbh/note/.gitignore",
+        "?? tracks/orch/delta/pbh/techpaper/.gitignore"
+      ]
+    },
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "."
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "delta",
+    "env_hash": "5e1fa0905e11e525699011954f261e668c56a4bb3487f2266cba15c4915bd9ed",
+    "machine_file_sha256": "24ce63c350de37cbb1bf94a76a2bf7aa6371233c71cd7061946f3b5371bd68aa",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 14.2.1",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.22 /work/hdd/bfvt/hwang57/nrpic/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "wt/core-s6/tracks/core/analysis/noise_shift/t_unit.py",
+      "role": "argv",
+      "sha256": "682a12af76ac6d242c4e613817f7087a5639842135c23d5ebf67a715738777df",
+      "bytes": 9577,
+      "tracked": false
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 4,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/orch/orch-20261204-184607-37870ad",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-04T18:46:11Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 512,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 79,
+    "runs": 129,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + delta.sh: NRPIC_CORES_PER_OWNER=512"
+  }
+}
