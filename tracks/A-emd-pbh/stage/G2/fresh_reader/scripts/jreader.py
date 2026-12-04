@@ -117,7 +117,12 @@ def read_hst(paths):
             out = a
         else:
             out = np.vstack([out[out[:, 0] < a[0, 0]], a])
-    return out
+    # a run continued in place may repeat times after its restart: keep the first row of each time, increasing
+    keep = [0]
+    for i in range(1, len(out)):
+        if out[i, 0] > out[keep[-1], 0]:
+            keep.append(i)
+    return out[keep]
 
 
 def run(a):
@@ -133,6 +138,8 @@ def run(a):
     times = sorted(snaps_t)
     if a.tmax is not None:
         times = [t for t in times if t <= a.tmax + 1e-9]
+    if getattr(a, "tmin", None) is not None:      # keep the first snapshot (the lattice) and those from tmin on
+        times = [times[0]] + [t for t in times[1:] if t >= a.tmin - 1e-9]
     s0 = read_snap(snaps_t[times[0]])
     lat = Lattice(s0, a.box)
     hst = read_hst(a.hst) if a.hst else None
@@ -197,7 +204,7 @@ def test(a):
         keep = order if s < 4 else order[:-5]       # remove 5 particles from snapshot 4 on
         write_snap(os.path.join(a.out, f"test.part.{s:05d}.bin"), D, X[keep], np.zeros((len(keep), 3)),
                    np.ones(len(keep)), tags[keep], cycle=s)
-    ns = argparse.Namespace(name="T0", dirs=[a.out], box=L, out=os.path.join(a.out, "T0.json"), hst=None, tmax=None)
+    ns = argparse.Namespace(name="T0", dirs=[a.out], box=L, out=os.path.join(a.out, "T0.json"), hst=None, tmax=None, tmin=None)
     run(ns)
     res = json.load(open(os.path.join(a.out, "T0.json")))
     # closed form of the forward-difference J: the map is separable, so J(i,j,k) = f_i f_j f_k with
@@ -231,6 +238,7 @@ def main():
     r.add_argument("--box", type=float, default=20.0)
     r.add_argument("--hst", nargs="*", default=None)
     r.add_argument("--tmax", type=float, default=None)
+    r.add_argument("--tmin", type=float, default=None)
     r.add_argument("--out", required=True)
     t = sub.add_parser("test")
     t.add_argument("--out", required=True)
