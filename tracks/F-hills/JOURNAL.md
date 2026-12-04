@@ -2714,3 +2714,77 @@ card-hours of 60 left, `nrpic-run budget`): it goes to the orchestrator (outbox)
 - Card-hours: none entered by this session; 8.89 counted at the close of q0162 and q0166. G2: 53.02
   of 60 used. Processors: one core for one reading of about a minute, plus the checksum passes of
   34.8 GB. No local run writes into the worktree.
+
+## Batch 76 (2026-12-04 13:32 UTC-, lead session): the 80-M member entered; the clump alone; G2 EVIDENCE and OPEN
+
+Start: `git merge main` (decision 0088 new), no pause flag. Inbox: the rulings after batch 75. Decision 0088
+item 4: P61-2 passes, the allotment toward G2 rises from 60 to 70 card-hours (`nrpic-run budget`: G2 used
+53.02, reserved 0, left 16.98), and the 80-M member is entered now, on THIS machine, as one chain, cap 12
+card-hours, `--keep-rst 3` with the restart files the plan names, priority 5, P60-1 written first. C7 stays
+FAIL until it is read. No chain of this owner is in Slurm or in the queue at 13:34 UTC.
+
+### Prediction P76-1 (P60-1 as written, for the 80-M member) before the chain is entered
+
+Run: bin_m24r12 (m/24, finest region 1.2 m) continued from `hills.00012.rst` of F-20261202-152136-83588e1
+(t = 30.000 M, 5192132429 bytes; its last tracker row is at 29.99999999997817 M) to tlim 80, same deck
+(sha256 9e8153c0...), same build bc-ak05-gpu (core-v0.5 card build, sha256 2512c8d5...), wrapper
+`binary_conv/scripts/athena_resume_bc.sh` (sha256 4e67e306...), restart output every 5 M as in the deck.
+Partner: bin_m16 = R16n + B + B2 (m/16, finest region 1.8 m, 0-140 M, same build). The region does not
+matter at m/16 to 30 M (P61-3: |da| 0.0004 M, 4 per cent of the m/24 - m/16 difference;
+F-20261204-114833-4a5537b), which is why the 1.2-m m/24 is read against the 1.8-m m/16.
+
+Reader, fixed now: `stage/review_wave3/b75_pair12.py` extended to a new file `b76_pair80.py` (b75 kept
+as it is): `bc.CHAIN["M24r"] = ["M24r", "<new run id>"]` (trackers joined, tracker copies of `trk_keep/`
+as bc does for B12), sample times TS = 0, 5, ..., 80, tmax 80. Quantities as in b56/b64/b75: coordinate
+separation s and pair phase phi from the two member trackers (hills.co_0, co_1), the difference
+interpolated onto the m/24 tracker times. The first separation minimum is the b56 rule: the lowest
+tracker sample of s after 21 M (bin_m16: 3.120 M at 73.9 M, F-20261202-053757-ad526bd and
+F-20261202-141448-22e24f6); a minimum at the last sample of the record is flagged "edge" and is not a
+minimum.
+
+The four clauses of P60-1, NOT changed (JOURNAL batch 60, line "Bound"), m/24 (1.2 m) against bin_m16:
+- (P76-1a) |dphi| <= 5 deg at every tracker sample from 0 to 80 M;
+- (P76-1b) |ds| <= 0.15 M at every tracker sample from 0 to 80 M;
+- (P76-1c) the first separation minimum of m/24 lies within 2 M in time of bin_m16's (73.9 M);
+- (P76-1d) its depth lies within 0.15 M of bin_m16's (3.120 M).
+All four held: m/16 is admissible for the pair to 80 M, and C7 is judged on the existing m/16 passage
+(A + A2, 0-200 M) by what the meshes agree on (decision 0059 item 3(b), PLAN section 10). Any one
+failed: m/16 is not admissible past the time of the first failure, and the passage at D = 1.23 ends as
+an item of this track's gates (decision 0072 item 5); C7 stays FAIL with that reason.
+
+Expectation [JUDGEMENT], with the arithmetic: da(m/24 - m/16) grew about linearly, -0.0007 M at 5 M to
+-0.0097 M at 27.75 M (3.5e-4 M per M), so about -0.026 M at 74 M if it keeps that rate. A drift in a
+changes the mean motion by -1.5 da/a, so the phase difference grows about as t^2: from the measured
+0.064 deg at 30 M, 0.46 deg at 80 M; from the mean-motion estimate with a = 4.0 M and an orbit of about
+100 M, 1.5 deg. Band: max |dphi| to 80 M in 0.3-2 deg. Separation: the a-drift (0.03 M) and the phase
+offset (e a dphi, about 0.02 M) give max |ds| in 0.01-0.08 M. Minimum time: the period changes by
+1.5 da/a, about 1 per cent, plus the phase offset at pericentre (0.03 rad at about 0.1 rad per M):
+|dt_min| in 0.1-1 M. Depth: da (1 - e) - a de, with de growing from +0.0031 at 27.75 M: |ds_min| in
+0.005-0.06 M. So: P76-1 HOLDS in all four clauses, with room of 2.5x or more on each. Refuted (the
+expectation) by any value outside its band; refuted (P60-1, the criterion) by any value beyond its bound.
+What would make it fail: the m/24 - m/16 difference not perturbative through the first pericentre, as
+m/12 - m/16 was not (m/12's minimum came 21 M early, F-20261202-053757-ad526bd); the closest approach
+(3.1 M, 25 member masses) is where truncation is largest.
+
+### Prediction P76-2 (cost, disk, memory) before the same entry
+
+- Card-hours: 0.192 per M on 0-30 M (5.91 card-hours incl. two preempted attempts); the tree grows near
+  the minimum (model mean 2037, worst 2274 MeshBlocks; outbox b75-80m-member-allotment): 9.6-10.5
+  card-hours for 50 M. `--gpu-hours 12` gives floor(12 / (59/60)) = 12 counted segments of 50 min of
+  AthenaK (about 0.835 card-hours each by sacct, 10.0 in all). 12 segments reach 80 M only at a rate of
+  at most 0.200 card-hours per M; at the upper end of the band the chain stops at MAX_SEGMENTS at
+  77-80 M, and one or two more segments by the continuation wrapper finish it inside the 12-card-hour
+  cap (the clauses on the minimum, 73.9 +- 2 M, can be judged either way). Refuted by more than 12
+  card-hours to 80 M.
+- Tree: 1950-2300 MeshBlocks, never above the 3000 slots; card memory 73125 MiB +- 0.5 per cent (the
+  same slots and deck kind as F-20261202-152136-83588e1; P75-M). Refuted by a tree above 3000 or a peak
+  outside that band.
+- Disk: restart files 4.7-5.3 GB each; with `--keep-rst 3` the new run directory ends with three
+  (newest) restart files, below 16 GB, plus tracker, history, finder, slice and waveform outputs below
+  1 GB: below 0.02 TB (DISK.md rule: below 0.3 TB). The start file `hills.00012.rst` lives in the parent
+  run's directory, which this chain's retention does not touch (it prunes only its own `rst/`).
+- Restart files named for `--keep-rst-list`: NONE. The reading of P76-1 uses trackers and finder rows
+  only; the files a later step needs are the newest (t = 80 M: start of any continuation, and the
+  finder repeat of decision 0057 item 3 at the deck's 17/16 grid), which the newest-three rule keeps.
+  The file numbers of this chain are not known in advance (every wall-clock stop writes one: 0-30 M
+  wrote 13 files for 7 output times), so no intermediate file can be named by number.
