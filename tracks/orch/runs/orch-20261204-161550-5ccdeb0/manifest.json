@@ -66,7 +66,7 @@
     "nodes": 1,
     "gpus": 0,
     "cores": 16,
-    "walltime_s": null,
+    "walltime_s": 454.438,
     "wall_limit": null,
     "segments_max": null,
     "gpu_hours_requested": 0.0,
@@ -77,15 +77,15 @@
   "outputs": {
     "dir": "scratch/orch/orch-20261204-161550-5ccdeb0",
     "sha256sums": "sha256sums.txt",
-    "sha256sums_sha256": null,
-    "bytes": null,
-    "files": null
+    "sha256sums_sha256": "dca3fa22e0318cdf83b319306b9da887a1f33ec8038730559226a36c828582b9",
+    "bytes": 8374759,
+    "files": 3
   },
-  "status": "running",
-  "exit_code": null,
+  "status": "completed",
+  "exit_code": 0,
   "registered": "2026-12-04T16:15:56Z",
-  "started": null,
-  "ended": null,
+  "started": "2026-12-04T16:15:58Z",
+  "ended": "2026-12-04T16:23:33Z",
   "parents": [],
   "notes": "",
   "budget_at_submit": {
@@ -97,5 +97,6 @@
     "cores_busy": 49,
     "runs": 86,
     "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + delta.sh: NRPIC_CORES_PER_OWNER=512"
-  }
+  },
+  "finished": "2026-12-04T16:23:33Z"
 }
