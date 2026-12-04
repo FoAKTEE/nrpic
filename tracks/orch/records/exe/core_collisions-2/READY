@@ -1,0 +1,135 @@
+READY: executables of branch core/collisions-2 (collisions, second pass, for Track C)
+===================================================================================
+
+athena_cpu   processors (serial build), athena_gpu   one A100; both built from a
+`git archive` snapshot of the commit in the file COMMIT (athenak/src of core/collisions-2;
+it differs from release core-v0.3 only in particles/nrpic_collide.{hpp,cpp},
+particles/nrpic_perturb.cpp (new), particles/nrpic.cpp (two hooks), particles.hpp,
+pgen/nrpic/nrpic_geodesic.cpp and the source list). Scouting runs only (decision 0013);
+the release follows when core merges the branch. Interface: section 11 of
+tracks/core/interfaces/collisions.md and section 6.1 of tracks/core/interfaces/rng.md
+on core/collisions-2; predictions and outcomes: tracks/core/JOURNAL-coll2.md. Read with
+  git show core/collisions-2:tracks/core/interfaces/collisions.md
+
+Every option below is read only if present; an input that names none of them gives
+output byte-identical to release core-v0.3 (tested, see below). A command line may
+override only parameters that the input file has.
+
+1. Collisions with the metric at each particle
+   <particles> coll_energy = cell | particle
+     cell      the operator of core-v0.3 (pair energy conserved with the metric of the
+               cell centre); the particles evolve exactly as without the option
+     particle  every pair conserves exactly (rounding) the sum of its covariant
+               momenta u_i and the sum of its canonical energies alpha W - beta^i u_i,
+               each with the metric at the particle; an equilibrium f(H) of a
+               stationary metric stays an equilibrium. USE THIS in a gravitational field.
+   The command line can set particles/coll_energy only if the input file already has
+   the parameter: write coll_energy = cell (or particle) into the deck. Cost on the
+   processor (Track C, run C-20261119-143146-226b0e0): the collision part 1.68 times
+   that of cell in a flat box; on the card in the Z4c cluster (1e4 particles) the whole
+   step takes 0.219 s against 0.218 s with cell (run core-20261119-143232-4d1e995).
+   Presence of the option (either value) adds history columns 32-36 of
+   <basename>.coll.hst: sum_MH_particles, dH_particles (filled with coll_budget = true),
+   n_noroot (pairs left unscattered), max_dlam, n_balance (collisions rejected for
+   detailed balance); dumps (coll_dump_cycle) are of version 2 (magic NRPCOLD2, metric
+   at every particle; reader python/nrpic/collide.py read_dump).
+   Example input: problems/tests/coll_box_static.athinput (coll_energy = particle in a
+   static potential well); it reads box.nrp (a Tolman gas at theta_inf = 0.2), made from
+   the root of a worktree of core/collisions-2 (OUT = the run directory) with
+     python3 tracks/core/analysis/collisions/make_static_example.py OUT/box.nrp
+   then
+     cd OUT && athena_cpu -i <worktree>/problems/tests/coll_box_static.athinput \
+         particles/coll_sigma=16.0 time/nlim=400
+   (mean free path about one cell). Run of this example with athena_cpu, 20 steps:
+   core-20261115-191549-80c2be7, 19 s on one core, 141140 collisions, change of
+   sum M H in the collision steps 3.2e-16 of its value, 0.6 percent rejected, none
+   without a root.
+
+2. Static conformally flat test metric (Track C's T12 test bed)
+   <problem> pgen_name = nrpic_geodesic, metric_kind = static_conformal
+     alpha0, psi0                      lapse and conformal factor (default 1)
+     alpha_amp, psi_amp, shift_amp     alpha = alpha0 (1 + alpha_amp cos phi),
+                                       psi = psi0 (1 + psi_amp cos phi),
+                                       beta^x = shift_amp sin phi (default 0)
+     mode_n1, mode_n2, mode_n3         phi = 2 pi sum_d n_d (x^d - xmin_d)/L_d (1, 0, 0)
+   With all amplitudes zero: constant lapse and conformal factor (T12). Needs
+   <adm> dynamic = false and <particles> metric = mesh. Example: the same deck with
+   problem/alpha_amp=0 problem/psi_amp=0 problem/alpha0=0.8 problem/psi0=1.1
+   (driver tracks/core/analysis/collisions/run_static_homog.py).
+
+3. Perturbing radial force (dynamically accessible perturbation, arXiv:2009.08163)
+   <particles> perturb_gamma = g     du_i/dt += g (x - c)^i/|x - c| (outwards for g > 0)
+               perturb_time  = T     duration (required with perturb_gamma)
+               perturb_tstart = 0    start time
+               perturb_x1, perturb_x2, perturb_x3 = 0   centre c
+   Applied as two half kicks around the push; impulse g T whatever the step; choose
+   perturb_tstart and perturb_time as multiples of the step. Not with pusher = newton.
+   Works with every problem generator (nrpic_cf tables included).
+   Example input: problems/tests/perturb_flat.athinput (runs as it is).
+
+What is tested
+--------------
+Run ids: tracks/core/runs/<id>/manifest.json on core/collisions-2, outputs under
+scratch/core/<id>/. "f46f159" = these two executables; "819d588" = an earlier
+processor build of the same athenak/src (scratch/core/tmp/coll2/exe/819d588).
+
+Processor (athena_cpu), all PASSED:
+- Options absent, byte for byte against release core-v0.3 or the wave-1 runs: seven
+  existing set-ups (geo, boris, dep, east, os, jeans, binary; core-20261115-182302-c03e628
+  .. -183317-9ee0bde); wave-1 collision tests P2-P11 and the curved box: cluster null
+  (core-20261115-182250-c03e628), replay (-184440-84995cc), repro: MeshBlock divisions,
+  restart, seed (-184822), static refinement (-184919), unequal masses (-184931), cell
+  size (-185041), time step (-185134), homogeneous curved metric (-185333), rate and
+  relaxation against fresh runs of the release executable (core-20261115-190100-84995cc against -190502, -190911 against -191143). With 819d588
+  also: rng regression c1-c5, nrpic_cf tables and combined curvature
+  (core-20261115-165253-cdd7c88, -170028-cdd7c88).
+- coll_energy: replay of one step by the Python twin in 13 cases, momenta to 1.3e-14
+  (core-20261115-182109-0b69dbe); T12 / homogeneous static metric
+  (core-20261115-182101-3a6e046: alpha0 psi0^6 x flat rate, z = -0.03; particle = cell
+  to 2.8e-14). With 819d588: one step in the modulated metric, 14 cases against the pair
+  model (core-20261115-160707-6537687 graded in -182037-e24d0d0: every case within 1.8
+  standard errors; sum M H per collision 3.5e-17..3.5e-16); Tolman gas with streaming,
+  57 collisions per particle (core-20261115-164138-cdd7c88: sum M H to 1.4e-7, theta alpha
+  flat to 0.2 percent; core-v0.3 operator +6.5e-3 and -4 percent); relativistic cluster,
+  two steps at Kn 0.03 (core-20261115-160913-0656925: sum M H to 4.8e-18).
+- perturb_gamma (819d588): impulse exact to 4.7e-15, order 2.00000 on aligned steps,
+  byte-identical when zero (core-20261115-160530-819d588, -160559-819d588).
+
+Card (athena_gpu), clean build f46f159 (jobs 4484, 4485, 4633, 4634, 4639; verdicts of the
+first two in CARD_TESTS.log; outcomes in JOURNAL-coll2.md 2026-11-19 and 2026-11-20):
+- Smoke test (static metric with collisions; perturbing force): exit 0 in every job.
+- Five existing set-ups against the release card executable: as in wave 1 (identical
+  where the release reproduces itself; core-20261115-203944-6817f49). PASSED.
+- Options absent, collisional boxes rate, relax, repro, conv_dt, curved against the
+  release card executable: NOT byte-identical. Every count of every collision step is
+  identical (no acceptance flipped), momenta within 2.1e-14 of max(1, |u|), positions
+  within 2.6e-12 at x = 100; with sigma = 0 the snapshots are identical; each executable
+  passes the reproducibility test on its own (core-20261115-204006 .. -204921-6817f49,
+  sized by core-20261119-141059-f3ccf56). Read: the card compiler builds the changed
+  collision kernel differently [JUDGEMENT]; the processor build is byte-identical.
+- coll_energy, one step on frozen particles (2e6, four cases, both modes): within 1.6
+  standard errors of the reference; particle: H_a + H_b per collision to 3.6e-16
+  (core-20261115-204949-6817f49). PASSED.
+- Replay by the Python twin, 13 cases: same pairs, momenta within 1.43e-14
+  (core-20261115-205047-6817f49). PASSED.
+- Tolman gas in the well, 1e6 particles, 600 steps, 85 collisions per particle (seed 0;
+  seed 1 cut by the job's time limit): particle keeps sum M H to 9.6e-15 in the
+  collision steps and Tolman's law to -0.21(6) percent; cell drifts to -3.67 percent
+  (core-20261115-205317-6817f49, analysis core-20261119-141051-b309a9f). PASSED.
+- Relativistic cluster y_c = 0.819 evolved by Z4c, Kn = 3, 1e4 particles, 150 M, 1200
+  collision steps: particle changes sum M H by 6.3e-17 in 5104 collisions (cell: +6.5e-5
+  in 5001); 0 pairs without a root, 5 rejected of 5109; against cell: collisions z = 1.0,
+  central lapse within 2.8e-3, mass radii within 3 percent; cell against the release card
+  executable: the same pairs in all 1200 steps, lapse within 7.8e-15
+  (core-20261119-143232-4d1e995, analysis core-20261120-220159-7418482, comparison
+  core-20261120-220420-63419ab). PASSED. Card time: 4.4 min per run of 150 M; 0.219 s
+  per step with particle, 0.218 s with cell, 0.216 s without collisions.
+- T12 / homogeneous static metric was not repeated on the card (processor: passed).
+- The crash of the first card build of this branch (2026-11-15) was caused by stale
+  objects of an incremental build that overlapped a header change; the same build with
+  those nine objects recompiled runs and is byte-identical to this clean build
+  (core-20261119-141940-2e6368f). These executables are clean builds and not affected.
+
+Not tested by core: adaptive refinement, more than one rank, heat conduction (Track C's T6-T8:
+tested by Track C on both executables, T6 to T8 PASS, tracks/C-sidm/heat/README.md),
+coll_energy with removal or excision of colliding particles.

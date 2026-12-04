@@ -1,0 +1,78 @@
+[
+ {
+  "label": "core:restart-finder",
+  "r": {
+   "status": "partial",
+   "established": [
+    "Scope: items 1, 2 and 3 of tracks/core/NEXT_SOURCE.md are implemented on branch core/restart-finder (worktree /data/haiyangw/nrpic/wt/core-s4, renamed from core/s4, pushed; source commit 01d4aeeb, HEAD 7971fde8b) and tested on processors. Status is partial only because the one card check is queued and has not run (shared-queue entry q0049).",
+    "Item 1a, tracker file [VERIFIED]: a run started with -r keeps <base>.co_<n>.txt, removes records of cycles at or after its first cycle, appends, header only in a new file (athenak/src/z4c/compact_object_tracker.cpp, OpenOutput and new TrimForRestart). Deck problems/tests/restart_outputs.athinput cut by SIGTERM at cycles 24, 25, 26, 27 and twice (14, 27): all 17 output files (760873 bytes) byte-ide",
+    "Item 1a on an asymptotically flat refined mesh [VERIFIED]: problems/puncture/by_binary.athinput at three levels, 8 cycles cut at 4, threaded build: both tracker files of the continued run byte-identical to the uninterrupted run (8 records, header once); core-v0.7 keeps the last 4 records. Run core-20261125-142953-bf5a228, figure run core-20261125-145908-fbd5598.",
+    "Item 1b, mesh history header [VERIFIED]: no second header when the run is continued and the file is not empty (athenak/src/outputs/history.cpp); core-v0.7 writes 4 header lines against 2. Same runs as item 1a.",
+    "Item 1c, conservation record [VERIFIED]: a continued run evaluates the fields of the restart state at start-up and reads the densities of the cycle before from a new block NRPCNS01 at the end of <rst>.prt, written only when a record is due at the next cycle (131120 bytes for 4096 cells); the record at t = 1.6875 that core-v0.7 loses for cuts at cycles 26 and 27 is present. Case S2 and S1 of tracks"
+   ],
+   "open": [
+    "Card check NOT run: shared-queue entry q0049 (label core-rf-card, priority 2, 0.3 card-hours asked, six runs of tracks/core/analysis/restart_finder/card/card_rf.list). athena_gpu of the published directory has never run on a card. Predictions K1 to K5 are in journal entry 12; the judge script card_c",
+    "NEXT_SOURCE test 2b as written was not run: Track D's ES-FL deck to 240 M with the option (removals by reason 3 past 219.5 M) is a long card run. The guard was tested only with the guard radius inside the horizon from the start and with 4.0 written out; a horizon growing through the guard radius dur",
+    "NEXT_SOURCE test 2a asked for the new rule 'with the default mass_tol': with the finder's default 1e-2 the first form held on Track D's settled dumps (6.3e-9), but in a transient 1e-2 with polishing accepts unconverged surfaces. The published recommendation is therefore mass_tol 1e-5 with 100 polish",
+    "A stop on the residual was not added (the residual of accepted surfaces ranges from 7e-9 to 1.9e-2 at the same cell size, so no single threshold works); a guard relative to the last accepted radius was not implemented.",
+    "Conservation record on several MPI ranks: the block is not written there, so the record due at the next cycle is still lost (the one due two cycles later is recovered). Nothing of this branch was run on several ranks."
+   ],
+   "requests": [
+    "Core lead: review and merge origin/core/restart-finder into core/nrpic for core-v0.8; the changelog section at the top of tracks/core/CHANGELOG.md may collide with the neighbouring branch's section at the same place. Then update OPEN.md (restart defe",
+    "Core lead or next session: when q0049 has run, finish the run, run tracks/core/analysis/restart_finder/card_check.py as a registered analysis (command in journal entry 20), look at fig_card_check.png, and write the outcome and the card cost per searc",
+    "Orchestrator: apply the proposed change to harness/style/figstyle.py (outbox 20261125T150036Z__to-orch__figstyle-pdf-without-date.md); with release core-v0.8 the CLAUDE.md sentence 'Two older restart defects remain' becomes untrue.",
+    "Track D: run ES-FL to 240 M with <particles> ah_exc_max_growth (for example 8 with initial_radius_0 = 0.8) and post whether removals by reason 3 continue past 219.5 M; check the V-1L plateaus against the status file, since the summary file repeats ol"
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:stage/G2/verifier-c18",
+  "r": {
+   "status": "done",
+   "established": [
+    "[VERIFIED] My own LTB reference, built only from the format-2 tables, reproduces the packages' exact columns. It gives 3.371611 for the core turnaround, 9.551093 for the core-edge tau_AH and 0.686562 for m in data set 3, and tau_AH values of 15.386139 ... 114.574469 that match all eight threshold tables to every printed digit. The core edge is the first trapped shell in every table. The reference ",
+    "conv_ball recomputed from the raw card outputs (A-20261125-131436-e9ef7fb; figures fig_vconv_orders and fig_vconv_mass looked at in A-20261125-130753-314837e). Reproduced: all first-detection times; ddet for A, B, C as 0.1924, 0.0675, 0.0166 using the literal interpolation (claimed 0.193, 0.068, 0.017); orders of 1.51 and 2.03; dtrap with orders 2.05 and 1.53; the particle-number leg; the fixed-N ",
+    "conv_ball caveats. (1) The value of ddet depends on how the tracked particles are interpolated across the core edge: the spread is 0.01-0.04 M at A and B and 0.02 M at C, which moves the B->C order between 1.3 and 2.0. (2) The tracked set fixes the exact horizon mass only to a bracket 1.1-2.1e-3 wide, so C's value of -2.25e-4 lies below that width. (3) Not reproduced: the mass median of A (6.3e-3 ",
+    "threshold_ball recomputed (A-20261125-131745-5388fde; fig_vthresh_searches, fig_vthresh_summary and fig_vthresh_masses looked at; claim table A-20261125-131935-bbac6fd). Reproduced: which members form a black hole under the entry-1 rule, for all 12 members (A-d0.42 and A-d0.40 have 3 finds each, then stop at the guard), and the times from which each horizon persists; tau_det to the printed digits,",
+    "Not reproduced in threshold_ball: the mass medians of B-d0.42, B-d0.40 and B-d0.35 (mine are -2.4e-3, -6.7e-3 and -1.0e-3 against the claimed +2.8e-3, +3.2e-4 and +2.4e-3, all outside my brackets), and the C-d0.42 median of +2.4e-2 (mine is +1.0e-3, or -1.5e-3 over the README's own window). The claimed size comes back only if the exact mass is taken at the last trapped tracked particle (+3.2e-2; r"
+   ],
+   "open": [
+    "Not pushed: helpers do not push, by instruction; the lead pushes.",
+    "VERIFIER-C18.md is at tracks/A-emd-pbh/stage/G2/VERIFIER-C18.md, as the task names, which is outside the helper directory. It is committed there.",
+    "Failed predictions on record in the journal: V0e (line MOTS 3.1e-3 off in location); P2 (the three interpolations of ddet differ by more than 0.005 M; A-R1.35 off by 0.011); P4 (A's mass median off by 1.1e-3); Q3 (masses near the threshold); Q5 at t = 0 (the constraint ratio is not far below 0.1); Q",
+    "Not checked: the turnaround columns and eta of conv_ball; the guard-stop restarts G1-G3 and the constraint-floor tests K-K4 of threshold_ball; costs; the line MOTS on mesh B, whose 5 cells across the horizon are beyond my second-order reader. No card runs were made (0 card-hours)."
+   ],
+   "requests": [
+    "To the lead of A-emd-pbh: read finder outcomes from horizon_status_0.txt, matching status lines by nearest time, never from the summary alone; the summary repeats the last success after a failed search.",
+    "To the lead of A-emd-pbh: state the interpolation used for ddet and its spread near the core edge (VERIFIER-C18.md section 5e). Quote mass errors below about 3e-3 together with the bracket of the exact mass that the tracked set allows (5f), or add tr",
+    "To the lead of A-emd-pbh: name the time measure of the threshold in the gate text (5g). Correct the README statement that the mass varies with ball radius by under 1e-3 at mesh A.",
+    "None to other owners."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:g3/scope_review",
+  "r": {
+   "status": "done",
+   "established": [
+    "Verdict: change items B1-B3 first, then queue. Do not queue the full set as written. Neither B1-B3 nor S1-S7 needs a card run. The pilot q0045 may run as it is. G3-C and G3-R may be queued once S4 and S5 are written in. The baseline waits for S1 and S2 (mirrored pairs), and the gauge leg waits for S3. Deliverable: tracks/E-stoch-inf/g3/scope_review/SCOPE_REVIEW.md (this package may only write g3/s",
+    "B1 [VERIFIED, run E-20261125-130854-ef74ef8]: the 'six standard errors' variance deficit of the reference's lattice variant is a bin-normalisation defect in ref_spec.py lattice_factor_fn. The top 0.05 ln-n bin is normalised to e^0.05 NLAT but only holds shells up to NLAT, so its factor is 0.279 instead of 0.934 for |n|<=32 (0.166 instead of 0.992 for |n|<=64). Expected var/var_lattice is 0.9778 ag",
+    "B1/B2 [VERIFIED, run E-20261125-131336-2b903fe]: the bin defect moves F_ref(3) by -10.5 per cent, which is -7.6 combined standard errors at 256 seeds and a 4e6-realisation reference. The 4d.3 rule would report 'NR differs' from a reference defect. At nu=3, three combined standard errors (4.15 per cent of F(3)) correspond to a 0.42 per cent sigma error or a skewness difference of 0.0095. A 1 per ce",
+    "B3/N1 [VERIFIED, run E-20261125-131002-ceefa2f]: an independent reader (own NRSFDMP2 and .modes parsers, own R^NR) of the 128^3 pair b_p/b_m reproduces read_seed exactly: sigma_lin 0.4939516, sd/sigma_lin 1.001616, skewness 0.001384, F_+(3)/Q 1.0481. From the mirrored pair the quadratic coefficient of R^NR is a_R = 2.81e-4, which is 3-4 per cent of the delta-N value a = 0.0078-0.0095. The chi term",
+    "B3 [JUDGEMENT]: both zeta-reader tests of 4d.1 cannot fail on the second order, which is the signal. The test zeta=0 on a homogeneous run is trivially met because of the mean subtraction. From the definitions zeta = -R^NR at linear order, so the test 'zeta = R^NR' fails at first order, or else swaps F_+ and F_-. The G3-T predictions for 'both variables' are then inconsistent. Replacement tests Z0-"
+   ],
+   "open": [
+    "Not pushed (the task says not to push).",
+    "SCOPE_REVIEW.md is at g3/scope_review/SCOPE_REVIEW.md, not at g3/SCOPE_REVIEW.md, because of the write restriction. The lead may copy it.",
+    "Not done: no zeta reader exists, so the proposed Z0-Z2 tests and the sign relation zeta = -R^NR are not run. The sign claim is a JUDGEMENT from the formulas of SCOPE 4d.1.",
+    "Not done: the kdriver response itself is not measured. S3 rests on the geodesic slice's K uniformity; the pilot pair k000/k001 (q0045, waiting at priority 5) will show the lapse perturbation.",
+    "Open: the linear-limit variant s0.01_lin of the 128 band gives 0.9844 of the continuum variance from 5e4 realisations, about 2.5 standard errors low by my estimate sqrt(2/5e4). TO VERIFY in the 4e6 reference run."
+   ],
+   "requests": [
+    "To the lead of E: amend SCOPE 4d with the proposed wordings for B1 (per-shell lattice factor or truncated top bin in langevin/scripts/ref_spec.py lattice_factor_fn; reference variance gate within 0.002; one sigma_lin on both sides), B2 (judge varianc",
+    "To the lead of E: add the state (phi, varpi) at N_f to the reference output, to compare the box's one-point (dphi, dPi) directly (S1). Run the baseline as 128 mirrored pairs (S2). Read the pilot pair k000/k001 for the lever arm before queuing the 32 ",
+    "To core (only if the group wants a slicing test in this model): a lapse condition that depends on the field, for example a driver towards uniform phi. K-based conditions coincide with geodesic slicing here (run E-20261125-131805-0806ef8)."
+   ]
+  }
+ }
+]

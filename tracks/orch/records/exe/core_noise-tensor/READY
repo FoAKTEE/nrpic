@@ -1,0 +1,54 @@
+Made final as release core-v0.11 by core (2026-12-01, batch 50; the tag is the clerk's): use scratch/core/exe/core_nrpic_v11/ (same source
+01202bb7; athena_gpu there is a copy of the one here). This directory stays for provenance.
+
+READY: executables of branch core/noise-tensor (tensor stochastic sources of inflation;
+decision 0057 item 5). Source of athenak/ at the commit in COMMIT (unchanged since
+01202bb73d6adae7307055bd1636bf3ecd93f503). Built on anta 2026-12-01.
+  athena_gpu  card build (scripts/build_gpu.sh)       sha256 df1e1daef9aaf2b9417eb2497ceb2f78d4c5d66ee04539f8a54d10fdca4b248d
+  athena_cpu  processor build (scripts/build_cpu.sh)   sha256 4a10d4162ae2b13ea7f83f5c370e4f50206770e64f165f9d0e5173600fcd0a14
+Interface: tracks/core/interfaces/noise_tensor.md (branch core/noise-tensor); journal with
+predictions and outcomes: tracks/core/JOURNAL-noise-tensor.md.
+
+NEW OPTIONS (<scalar_field>, each off or at its default when absent; with noise_tensor
+absent every output has the bytes of core-v0.10):
+  noise_tensor = true            tensor part of the slice of id = stochastic and the source
+                                 d_t At_ij += -(1/2) alpha_b T^h_ij (needs noise = mukhanov_sasaki,
+                                 uniform mesh, one rank)
+  noise_tensor_mode_file = FILE  rows |n|^2 Re h Im h Re dh/dtau Im dh/dtau per shell (code units)
+  noise_tensor_scale = 1.0       factor on the tensor mode functions (0: no tensor field)
+  noise_kick_tensor = true       false: slice without the kick
+  noise_tensor_mode_eq = shells  shells | lattice (per wave vector, k^2 of the second difference)
+  noise_tensor_modes_dump        record <basename>.sf.NNNNN.tmodes (default true with shells)
+  dump_tensor = false            T^h_ij (Thxx Thxy Thxz Thyy Thyz) in the dumps
+  tensor only: noise_mode_scale = 0 (existing option)
+New outputs: <basename>.sf.NNNNN.tmodes, <basename>.sf.tens.hst.
+
+EXAMPLE (one deck shows every option; run from examples/ or give the mode files absolutely):
+  examples/sr_stochastic_tensor.athinput   quadratic deck, 32^3, nmax2 = 64
+  examples/usr_stochastic_tensor.athinput  inflection deck
+  athena_cpu -i examples/sr_stochastic_tensor.athinput \
+    scalar_field/noise_mode_file=examples/sr_stochastic_modes.txt \
+    scalar_field/noise_tensor_mode_file=examples/sr_stochastic_tensor_modes.txt time/tlim=6.0
+  lattice mode equation:  ... scalar_field/noise_tensor_mode_eq=lattice
+  128^3 (card): mode files examples/{sr,usr}_modes_n1024.txt and {sr,usr}_tmodes_n1024.txt with
+    mesh/nx1=128 ... scalar_field/noise_nmax2=1024 (lines of tracks/core/analysis/noise_tensor/card.list)
+Mode files for another mode set: python3 tracks/core/analysis/noise_tensor/make_modes.py
+(nrpic.sf_tensor.code_modes). Extraction from dumps: nrpic.sf_tensor.tt_modes, tt_power.
+
+TESTED (processor build, 32^3; run ids and numbers: interface text section 7):
+  bytes of core-v0.10 with the option absent (75 of 75 items; 180 files of the scalar decks);
+  scale 0 equals option absent; scalar draws and fields unchanged; slice and kick field against
+  the Python twin (3e-15); linear regime against the lockstep (lattice 2.5e-6, shells 2.9e-4 from
+  the dispersion of the top shells) and fourth order in the step; constraints (first-order
+  momentum constraint removed by the stencil vector, even parts scale with the square);
+  unit determinant and trace (1e-15); exact restart; tensor-to-scalar ratio 0.983 of 16 eps1;
+  inflection deck with both sectors; lapse_harmonic; noise levels 1 and 2; MeshBlock division.
+NOT TESTED / NOT DONE:
+  CARD BUILD: no card run yet. One queue entry, q0136 (core-nt-card), is waiting; until it is
+  judged (journal, entry 3, prediction K) the card executable is untested for this option.
+  Level 2: the tensor sector uses uniform coefficients (no local-coefficient tensor equation).
+  Refined meshes, several MPI ranks: the run stops. Options never exercised by a run:
+  noise_kick_tensor = false, slice_window = false with tensors, noise_background_eq = evolved.
+KNOWN PROPERTY: with tensors the Hamiltonian-constraint diagnostic (.sf.con.hst, dumps) holds a
+  first-order truncation term sum_a (kappa_a^2 - qq_a^2) h_aa of the diagnostic stencil (measured,
+  test T3); it is not a violation by the evolution.

@@ -1,0 +1,8 @@
+branch core/gauge-2
+source commit (athenak/src of the executables): 984110c37e9e90f595f07cc2a6499c90e23b7d01
+HEAD at publication (same athenak/src): f473820f525479096b5b4e977a03b6e1558444ec
+built 2026-11-21 by scripts/build_gpu.sh (CUDA 12.6) and scripts/build_cpu.sh in
+/data/haiyangw/nrpic/wt/core-s1/.work/build_{gpu,cpu}_g2b from that source
+published: 2026-11-21T20:15:20Z
+87d391af43f972a35fc22d05a8e96fadd73f87a0d5e967410721e8f24bbdee14  athena_gpu
+8c974682751eaa1a852587812e40838fd1a1523b0520a5154b7b57c76b32bf6f  athena_cpu

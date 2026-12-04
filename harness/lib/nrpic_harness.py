@@ -207,8 +207,23 @@ def glob_match(rel, pattern):
 
 # ------------------------------------------------------------------ machine file and environment
 
+_ALIASES = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "env", "machines", "ALIASES")
+
+
 def host():
-    return socket.gethostname().split(".")[0]
+    """The name of the machine: the short host name, or the name the first matching line of
+    harness/env/machines/ALIASES gives it (`<regular expression> <machine>`, matched against the
+    whole short host name). A cluster has many node names and one machine file."""
+    short = socket.gethostname().split(".")[0]
+    try:
+        with open(_ALIASES) as f:
+            for line in f:
+                s = line.split("#", 1)[0].split()
+                if len(s) == 2 and re.fullmatch(s[0], short):
+                    return s[1]
+    except OSError:
+        pass
+    return short
 
 
 def machine_file(wt):

@@ -1,0 +1,186 @@
+[
+ {
+  "label": "E-stoch-inf:gate-G1",
+  "r": {
+   "gate": "E-stoch-inf G1",
+   "recommendation": "PASS WITH RESERVATIONS. No science item blocks the gate. The review is in /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G1/GATE_REVIEW.md, committed path-limited on track/E-stoch-inf as afaa5fe8 (the predictions were committed first, in bf2ef8cd) and pushed. No G1-pass tag existed when the review started.",
+   "reasons": [
+    "Spectrum criterion (A2) met. The largest per-mode error is 1.208e-4 against a threshold of 0.02 over the 68532 modes of P256 with k <= k_max/2 (ladder/results/final/P256_judge.json, run E-20261115-194633-9e04ed8). The fresh verifier's own extraction gives the same value (g1verify/results/v123.json). The second seed gives 2.12e-4 (run E-20261121-032828-fe18c5f). Figures fig_sr_modes.png and fig_spectrum.png were looked at.",
+    "Freezing criterion (A3) met. I checked the source locator myself: arXiv:2606.14853 Manuscript.tex lines 186-213, where the full Mukhanov-Sasaki (MS) modes freeze and the deformed equation (metric perturbation left out) decays at -4 eps per e-fold. The code's freezing ratio is within 2.4e-6 to 3.2e-6 of the full MS on 1051 modes per rung, against 1e-2. Figures fig_sr_freezing.png and g1verify fig_v3.png were looked at.",
+    "Constraint criterion met only in the A4' form that decision 0021 adopted. With the floor taken as the part that does not scale with the amplitude: the odd part halves by 1.9989-2.0000 and the even part by 3.986-4.000. The L128 and L256 even parts agree within 0.76 per cent once each run's floor is removed. The controls' ratio of maxima is 1709-1874 (v45.json, v45_addendum.json). The strict A4 failure is on record in STATUS, the checklist, the ladder README and the note (main.tex line 253), with odd/even 745, 655, 869 and 25 in final2/summary.json. Figures fig_sr_constraints.png, fig_v4.png and fig_v5.png were looked at.",
+    "The common G1 criteria are met. The baseline references without the particle coupling (MS and delta-N) have completed manifests. The analysis pipeline is validated (fig_t2_extraction.png and fig_lead_check.png looked at). The interface proposals are in the track's outbox, and the scalar_field_2/3 and rng documents are in coord/INTERFACES.",
+    "My own registered run E-20261121-155055-bf2ef8c confirmed all six predictions, which were committed before it ran. It read the raw records and its own background integration (the box means of phi, Pi and K against a Friedmann reference), and all 22 record files match the sha256 lists of the runs that wrote them. Box-mean deviations: phi 1.999e-12, Pi 8.56e-12, K 3.63e-12. e-fold errors: 5.52e-6, 3.32e-7, 2.04e-8 and 1.28e-9. Largest constraint-ratio records: H 4.83e-11, 5.04e-11 and 5.10e-11; M 3.83e-4 to 3.99e-4. Controls: H 9.8e-8 to 9.9e-8, M 0.207-0.216. The second seed agrees with these. I looked at the figure fig_review_checks.png. One ledger row that only the track had checked (row 26) now has an independent value.",
+    "nrpic-stage verify --no-checksums passed every check on ddfbc8fc: 149 run manifests finished, 12 of 12 figure scripts rerun, 24 regenerated files equal to the committed ones. Output-checksum verify passed on eleven G1 runs. My rerun of the note's manuscript checker with --compile found 0 undefined references, 0 undefined citations and 0 overfull boxes. All 45 ledger rows carry a run id. Failed runs and failed predictions are on record in the manifests and journals."
+   ],
+   "reservations": [
+    "The A4' and A5' criteria (floor taken as the non-scaling part, clause (d) judged on the maxima) were fixed after the data were seen. With the verifier's first choice of floor, A4'(a) and (b) fail at Q64/Q128 for t <= 2, and A4'(d) fails point by point (89-179 at the end of the entry). G2's ultra-slow-roll criteria (U-A2', U-A4') carry the same weakness, so the definitions should be fixed before the runs.",
+    "Every G1 run used the tested-branch executable core/scalar-2 a58e95b (allowed for scouting by decision 0013). The release processor build matches it word for word at 32^3, but no release card build has repeated P256 (0.5 card-hours with ladder/inputs/jobA.list). G2 production should use a release card build.",
+    "Convergence evidence is thin at the top. There is no halved pair at 256^3, nor beyond 32^3 in the L set-up. P256's odd/even split stops at t = 4.0, before its k_max shell enters at 4.31. Above 64 cells, the order comes from an in-band part that the verifier chose. The N^2.5 floor is put down to rounding partly by judgement.",
+    "Absolute constraint levels are 40-100 times below P1's statements, although the ratio of control to proper run matches (risk R18, still to verify). A difference in the definition of [H] would change the magnitude clause A4'(c).",
+    "12 of the 40 track ledger rows still have no independent value: rows 7, 16, 20, 21 (in part), 23 for M, 24, 28-30, 35, 36 and 40 of ledger_g1.md. Core's three rows are [TO VERIFY] until the a4res package is reviewed. That package (G2 material, not reviewed by the lead or by me) reports that strict A4 holds at 12.8 cells or more per shortest wavelength.",
+    "A7 (reproducibility) is shown only on processors, on one rank, at 32^3. Layout invariance of the card build and the effect of the rank count are untested.",
+    "Formal items, not blocking. The committed STAGE_REPORT.md and VERIFY_RESULTS.md still show the FAIL from 13:33Z, caused by a4res job 4798, which was pending then and has since finished; my verify rerun passes, and its output is in scratch/E-stoch-inf/gate_review_G1/. The lead should rerun nrpic-stage verify and report. note/tables/claims.md is stale for g22/g23, which are already corrected in ladder/README.md. The legend of the architecture schematic names core-v0.4/v0.5, but the release is now core-v0.6.",
+    "A concurrent window-helper session is writing in this worktree and has left untracked files under window/. I left them alone and committed only GATE_REVIEW.md."
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 4a (2026-11-21, 07:45-08:41 PST). Branch track/B-emd-gw pushed at eb7232f2. The pause flag was not set. No card time was used.\n\nEstablished (all four predictions held; L4-L7 were committed in 9015cd1f before any run):\n- L4: I remeasured the waves F2 runs (k = 2 pi (1,2,0)) with verifier3's own code. The errors match the waves values to 2.9e-4 relative or better. The convergence orders (amplitude 6.73/6.80/6.73, phase 5.51/5.15/4.83) match to the third digit. Run B-20261121-154933-a79da09.\n- L5: The XS cross-polarization errors at dt = 0.001 match to 4e-5 relative or better. The time part of the error at N = 64 is 1.42992e-7 (amplitude) and 2.57038e-7 (phase), using verifier3's own e(0.01). Same run.\n- L6: I reran first_source round 3's conv_compare and p16_compare from their registered inputs. The summaries are byte-identical (run -155017-9aec47a).\n- L7: verifier_c18's summary reruns byte for byte (run -155045-343bee1): 116 numbers, 103 within 1 per cent, none contradicted.\n- Figures were looked at. The review is in tracks/B-emd-gw/stage/REVIEW-wave3.md, section \"Batch 4a\".\n- One small fix: the P13 rms in first_source/README.md now names its window (80 <= a <= 140) and its interpolation.\n- I accepted first_source's decision not to run 128^3 at 8 particles per cell. After shell crossing the particle effect (1.4e-4) is about a hundredth of the mesh difference (1.3e-2), so the run would not change the conclusion.\n\nFailed predictions (on record in the package journals; none from this session):\n- first_source: P11(c') K2 at 32^3; the (1 + eps^2) test at a = 20; P14(c) at a = 10; P16'(i) and (ii) at a = 12; P16'(iv).\n- waves: F2-4 per dump; the XS-3 bound at N = 64; XS-4.\n- No run failed this session.\n\nGates:\n- G0 was signed on 2026-11-19; its package is unchanged.\n- G1 is NOT met. Criteria 1 and 2 are met; criterion 3 is struck (decision 0013).\n- `nrpic-stage verify` passes on 5a1c117f with 0 failed checks. `nrpic-stage report` gives FAIL, on C18 only.\n- C18 is met in part. Ledger lines 34-36, 49-63, 70-71, 124, 199 and 217 have no independent recomputation yet.\n- The note v3 wordings are also still owed.\n\nCard-hours: 0 this session; 2.51 of 40 in total.\n\nMessages: 7 inbox messages acknowledged; 3 posted (2 to orch, 1 info to core).\n\nPackages left open (listed in HANDOFF.md): flrw_conv (J1 and P1 ran but are not analysed; J2 and J3 not submitted), shear (deck fix and smoke run still to do), population (G3 design).\n\nNo run of B is queued or running.\n\nKey files: /data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/stage/G1/{OPEN.md,CHECKLIST.md",
+   "gates_complete": [],
+   "failed": [
+    "first_source round 3 (batch 2b): P11(c') K2 A-ratio at 32^3 (3.06 vs 3.43 +-10%); (1 + eps^2) test at a = 20 (Q = 1.10-1.16); P14(c) at a = 10; P16'(i), (ii) at a = 12; P16'(iv) noise-noise box-mode p",
+    "waves round 1 (batch 3): F2-4 per-dump Gamma band at the nodes; XS-3 bound at N = 64 (2.76e-10 vs 2e-10); XS-4 (the plus rounding does not grow with the step count)",
+    "G1 C18 still open in part: ledger lines 34-36, 49-63, 70-71, 124, 199, 217 not recomputed by an independent agent",
+    "This session: no failed prediction (L4-L7 held) and no failed run"
+   ],
+   "next": [
+    "verifier_c18b: a fresh verifier package (processors only, artefacts only) on ledger lines 34-36, 49-63, 70-71, 124, 199, 217 (stage/G1/OPEN.md item 1), or the orchestrator's ruling that the wave-1 scouting rows move to G2; then nrpic-stage report G1 ",
+    "note v3: the wordings of verifier3 and verifier_c18 into the ledger and main.tex (rows 101, 118-119, 125, 168, 197, and the range of the (1 + eps^2) test); then registered run_all, compile, check and read the pages",
+    "G2 legs: flrw_conv (analyse J1 B-20261120-222955-c8e16e3 and P1 -223006-24448ac; submit J2 and J3, 1.25 card-h, with the core-v0.6 executable) and shear (nprobe = 0 fix, smoke run, series S1-S4)"
+   ],
+   "requests_to_orch": [
+    "c18-remaining-rows (outbox 20261121T155410Z): either schedule verifier_c18b in B's next batch, or rule that the wave-1 scouting rows 34-36 and 49-63 move to G2 and C18 is judged on the rest",
+    "next-batch-packages-of-b (outbox 20261121T155410Z): verifier_c18b, then note v3 (which can run beside it), then a short lead session for the G1 report and gate request; then flrw_conv and shear",
+    "note-pdf-size (outbox 20261121T065447Z): still open"
+   ],
+   "runs_pending": []
+  }
+ },
+ {
+  "label": "C-sidm:lead",
+  "r": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 4a (2026-11-21, 15:45 to 16:50 UTC). Branch track/C-sidm is pushed at 6e117974. Review: /data/haiyangw/nrpic/wt/C-sidm/tracks/C-sidm/stage/REVIEW-wave3.md, sections 9-12.\n\nEstablished:\n- verify_g1. Its blind verdicts were pushed before it read the claims. I confirmed its items 1 and 2 from the artefacts:\n  - T10 collisions: 385554 for seed 7, 385838 for seed 8 (C-20261121-155049-ecf8893).\n  - The T9 KS rerun gives identical JSON (C-20261121-155116-ba83d16).\n  - Every WRONG or NOT CONFIRMED item is answered. The fixes are in collide/TESTS.md 2c, REVIEW-wave2, the heat and box_tests READMEs, scope/REFERENCES, and an appended correction of the G0 locator.\n- note v1. I reran the checker with --compile on a copy: 0 undefined references or citations, 16 pages. Six ledger rows match their runs' JSON (C-20261121-155226-8ea9e47).\n- drift, run (iii), checked with my own reader: the CC1 control on M/8 keeps 0.138 of its M/4 excursion, so for both models the excursion is a mesh effect. I recomputed the energy diffusion with my own cells; it comes out at 0.97-1.01 of the package's value (C-20261121-155049-ecf8893).\n- drift, run (vi), Slurm 4804: finished in this session; I closed and analysed it (C-20261121-163109-c8fff37 own reader; C-20261121-163135-57f9296 package script). The stable CC2 control on M/8 keeps contracting to 680 M: central lapse -0.0216, r50 -6.3 %. The decline is steady, with no turn and no collapse.\n\nFailed:\n- Predictions: my L28 (its interval), drift VI.2, and from batch 3 M8.2', M8.5' and D2.2.\n- The strict T9 KS reading (initial-energy temperature) fails for one class of one seed, p = 1.7e-4. It stays on record as failed.\n- Runs: C-20261121-155220-5c0d480 and C-20261121-163051-16356b2, both bugs in my own scripts, rerun.\n\nGates:\n- G0 is signed.\n- G1: all 18 applicable checklist items are met (C8 does not apply to G1). nrpic-stage verify passes at f1c802ef and the report verdict is PASS. The package is ready for the independent review, which I requested. I did not pass the gate.\n\nCard-hours: 0 by this session. Run (vi) used 0.87, from the drift package's allotment. G2 has 37.56 of 45 left.\n\nNext:\n1. Drift run (v), N = 1e4 on M/4, 0.3 card-hours. It tests whether the M/8 contraction scales as 1/N.\n2. The independent review of G1.\n3. Block A of the scan, at the N and mesh that run (v) points to, then decisive D2.\n\nRequests to orch, in outbox:\n- 20261121T164658Z gate-status-batch4a: the G1 review.\n- 20261121T163254Z next-batch-drift-close: run (v) and D2.\n\nNo card job of this owner is queued or running.",
+   "gates_complete": [
+    "G1"
+   ],
+   "failed": [
+    "L28 (lead): CC2 on M/8 did not turn and did not collapse, as predicted, but its 40 M mean at the end was -0.0216, outside the predicted [-0.015, -0.004] (run C-20261121-163109-c8fff37)",
+    "drift VI.2: the contraction of CC2 on M/8 continued to 680 M instead of turning (run C-20261121-140023-b0f113e; drift/JOURNAL.md entry 16)",
+    "drift M8.2' and M8.5' (run (iii)) and D2.2 (D on M/8 only 1.6 times D on M/4, not 9 times), from batch 3; confirmed by the lead",
+    "T9 strict KS reading against the initial-energy temperature: p = 1.7e-4 for the light class of seed 3 (run C-20261121-155116-ba83d16); on record as failed (collide/TESTS.md 2c)",
+    "failed runs: C-20261121-155220-5c0d480 (KeyError in rv_note_b4a.py) and C-20261121-163051-16356b2 (header-less restart history in rv_batch4a.py); both rerun"
+   ],
+   "next": [
+    "Submit drift run (v), CC2 at N = 1e4 on M/4, 0.3 card-hours (command in tracks/C-sidm/drift/README.md 'Pending runs'), and judge it against N.1-N.6: does the M/8 contraction scale as 1/N?",
+    "Independent review of the G1 package (stage/G1/, verify PASS at f1c802ef); answer its findings, especially the definitions in TESTS.md 2c that were named after the data",
+    "Decide the N and mesh of block A of threshold_scan/SCAN.md from run (v), announce it (14-23 card-hours), then write and run decisive D2 (collision cell size)"
+   ],
+   "requests_to_orch": [
+    "Independent review of C-sidm G1 under decision 0016 item 4 (outbox 20261121T164658Z__to-orch__gate-status-batch4a.md). The lead judges every checklist item met. Verify PASS at f1c802ef. Some definitions were named after the data: see TESTS.md 2c, where the strict T9 reading stays on record as failed",
+    "Next batch for C-sidm (outbox 20261121T163254Z__to-orch__next-batch-drift-close.md): a drift-close helper with run (v), 0.3 card-hours; then decisive D2, 2-5 card-hours. Block A waits for run (v)."
+   ],
+   "runs_pending": []
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress lead, batch 4a (2026-11-21 15:45-16:45 UTC). Branch track/D-bh-dress is pushed at b23712fc. G0 was already signed.\n\nG1: I judge every item PASS. The package tracks/D-bh-dress/stage/G1/ is ready for the orchestrator's independent review. I have not passed the gate.\n- Harness verify: FAIL on two formal checks only.\n  - clean: three untracked tools of the open drift_controls package.\n  - runs: two G2 card runs were unfinished when verify ran.\n  - rerun 10/10, compare (28 files) and regenerate (20 figures) PASS.\n\nEstablished (my checks Y1-Y5 used no helper code; runs D-20261121-154912-27e91c6 and -155215-0611c24; review in stage/REVIEW-wave3.md sections 9-10):\n- C7 (D-pre-3), judged by the wording of decision 0021 item 2:\n  - Run Q16 (D-20261121-085652-7e189a2) follows the matched shells within 0.8% up to a/a_i = 16.\n  - Its profile is within 16.3% of the verifier's self-similar solution (the package found 16% against its own).\n  - r^-9/4 is not claimed.\n- C16: note v1 compiles to 18 pages with no undefined references.\n- ES-1GB, with the faces moved to +-384 M, equals ES-1G to 4.2e-9 up to 188 M. So ES-1G's late horizon growth is not the outer boundary, and the batch-2a reading is withdrawn.\n- V-1GB shows that lapse_leak makes the horizon mass grow in vacuum as well (+1.26e-3 by 200 M). Under decision 0022 item 3, the null test now uses 1+log.\n\nFailed:\n- My prediction Y1(d) failed by 0.5%: the null test reached 1.005e-4 up to 90 M, against \"below 1e-4\".\n- Y3: my guessed cause was wrong. 3.43 and 3.31% come from the same table, interpolated two ways.\n- My run D-20261121-154902-f2724c5 failed on a syntax error.\n- ES-1GB ended at 188 M: its chain was capped at one segment, so segment 2 (Slurm 4805) never ran. Closed as failed, 0.83 card-hours.\n- Helper predictions refuted: P192 late-time predictions, Q2, Q5, E, W2; g2runs B1, C1, C2, L2.\n\nCard-hours: G2 2.39 used, 1.97 reserved, 25.64 left. None used this session.\n\nPending: ES-F (Slurm 4806, run D-20261121-144631-aa7ce9b) is running. Its output goes to scratch/D-bh-dress/D-20261121-144631-aa7ce9b/ and is read by g2runs/tools/finish_g2.sh esf.\n\nStill open: drift_controls (Pb3-Pb4, README, three untracked tools), flux_tools (judging, V-0 control), note v2.",
+   "gates_complete": [
+    "G1"
+   ],
+   "failed": [
+    "Lead Y1(d): null test ES-1GB minus V-1GB reaches 1.005e-4 up to 90 M, against the prediction 'below 1e-4' (0.5 per cent; immaterial)",
+    "Lead Y3 cause: 3.43 and 3.31 per cent come from one table interpolated two ways, not from two tables",
+    "Lead run D-20261121-154902-f2724c5 failed (Python syntax error); fixed and rerun as D-20261121-154912-27e91c6",
+    "ES-1GB D-20261121-125900-ea4c442 closed as failed at t = 188 M: chain capped at one segment (MAX_SEGMENTS=1); segment 2, Slurm 4805, never ran",
+    "secondary_infall P192 D-20261121-075559-31835c4: late predictions failed (profile 38 per cent, M_ta +6 per cent at 24, 16462 particles lost), set-up error of the edge layer; first attempt D-20261121-0",
+    "secondary_infall Q2 (M_ta +0.8 per cent at 16), Q5 (2580 steps), E, W2 ('within 1 per cent') refuted"
+   ],
+   "next": [
+    "Judge ES-F when Slurm 4806 finishes: g2runs/tools/finish_g2.sh esf, then P1-P7, (i)-(iii), D1-D4 as pre-registered in flux_tools/JOURNAL.md entry 7",
+    "Run the G2 null test without lapse_leak (decision 0022): ES-1B (ES-1, 1+log, faces at +-384 M) against V-1B, prediction first, about 0.9 card-hours; then the M/16 nest of the pair",
+    "Close drift_controls (Pb3-Pb4, commit or drop its three untracked tools, README); write note v2 with ES-1G, ES-1GB/V-1GB, Q16 and ES-F with run ids"
+   ],
+   "requests_to_orch": [
+    "Independent gate review of D-bh-dress G1 (outbox 20261121T163226Z__to-orch__g1-complete-for-review.md); every item PASS; harness FAIL only on clean (open package's untracked tools) and on two G2 card runs unfinished at verify time",
+    "Mark d-pre-3-criterion closed in coord/REQUESTS.md (decision 0021 item 2 ruled on it)"
+   ],
+   "runs_pending": [
+    "ES-F: run D-20261121-144631-aa7ce9b, Slurm 4806, RUNNING since about 16:14 UTC (1+log, faces at +-192 M, core-v0.4 card executable, 1.97 card-hours reserved); output in /data/haiyangw/nrpic/scratch/D-bh-dress/D-20261121-144631-aa7ce9b/; read by tracks/D-bh-dress/g2runs/tools/finish_g2.sh esf and flux_tools' criteria"
+   ]
+  }
+ },
+ {
+  "label": "F-hills:lead",
+  "r": {
+   "paused": false,
+   "summary": "F-hills lead, batch 4a (2026-11-21, 07:45-08:23 PST). Pushed to track/F-hills at 0cd0d693. Card-hours used this session: 0.\n\nWhat is established:\n- binary_conv: I checked it with my own parser. The separations, horizons and H-norm2 match the package's table, and its registered analysis reruns identically. Runs F-20261121-155018-620fe7f and -155442-5f15a25. At m/8 the binary decays like P1 without the heavy hole; at m/16 it holds its separation over 0-7.7 M.\n- The weak point is the 1PN reference. Three equivalent 1PN references of the same start state differ by 0.019 M at 7.5 M and 0.158 M at 20 M (run F-20261121-155353-e4d3354). So the package's \"order >= 3.3\" and \"m/16 survives 100 M\" are not established.\n- junk_gauge: my own integration reproduces the junk-window energy within 8% (2.3-2.6e-6 M at 40-90 M). But only 0.4-0.6e-6 M of that is the burst from the initial data; the rest is a steady emission of 5e-8 M per M whose source is not identified. Runs F-20261121-155457-5f36517 and -155549-4359678.\n- kerr: the T8 test and the arXiv:2402.02178 analysis rerun identically (F-20261121-155605-7d21f63, -155614-7997653). The Kerr part of F-pre-2 is reproduced in part. HRNA in the Kerr-Schild slicing pumps moving binaries (new risk R18).\n- P1 (F-20261119-150017-b45ec5f) ended at t = 280 M after 12.58 card-hours and is finished in nrpic-run.\n- Review: tracks/F-hills/stage/REVIEW-wave3.md (second part). Stage G1 package updated.\n\nWhat failed:\n- Predictions: L4b (my 1PN differs from the package's by 0.158 M at 20 M); L4c; two clauses of L4d; L5b at 48 M (by 0.03e-6 M).\n- binary_conv labels fractional mass drifts as \"per M\" (small defect, noted in the review).\n- No failed runs.\n\nGates:\n- G0 is signed.\n- G1 is NOT met. Missing: a complete Hills passage, the KHSR result (1201.4794), the note compile, and a G1 verifier.\n- nrpic-stage verify fails only on g2mesh's uncommitted file and the two chains still in flight.\n\nP1b decision: not submitted. R16n has reached only 7.74 M, the order of convergence is unproven, and two F-hills jobs were already queued. The rule P1b-D for submitting it is written in JOURNAL.md before the data. P1b's cost (about 26.7 card-hours) is announced in STATUS.md.\n\nNext actions:\n1. Read R16n and R12 when they end and apply P1b-D.\n2. KHSR with newton3, the p1 analysis to 280 M, and the note close-out.\n3. A fresh G1 verifier.\n\nRequests to the orchestrator:\n- Schedule an F-hills session to apply P1b-D when the chains end.\n- Note kerr's digitized figure numbers under rule 9.\n\nRuns still going:\n- R16n F-20261121-130351-04074e1: Slurm 4807 pending, s",
+   "gates_complete": [],
+   "failed": [
+    "L4b: my ADM 1PN separation differs from binary_conv's EIH-canonical reference by 0.019 M at 7.5 M and 0.158 M at 20 M (predicted within 0.005 M); run F-20261121-155018-620fe7f",
+    "L4c: R16n is 0.019 M from my 1PN at 7.5 M (predicted within 0.01); R8 is 0.043 M inside it (predicted more than 0.05)",
+    "L4d (two clauses): 58 and 41 R16n searches have hrms >= 1e-3, although their masses agree within 1e-4; R8 drift range wrong because I read fractional values as absolute",
+    "L5b at 48 M: early junk energy 0.63e-6 M against the predicted <= 0.6e-6 M; run F-20261121-155549-4359678",
+    "binary_conv BC-4 verdict (m/16 survives 100 M, order >= 3.3) not established: the 1PN references spread by more than the deviations judged",
+    "junk_gauge reading of the window energy as three-hole junk: 75-83 percent of it is a steady emission, not the initial burst"
+   ],
+   "next": [
+    "When R16n segment 3 (after Slurm 4807) and R12 (Slurm 4809) end: run binary_conv's analysis with R12, apply rule P1b-D (JOURNAL.md batch 4a), finish both runs, cancel the stray resubmissions, and submit P1b at m/16 (32 segments, about 26.7 card-hours",
+    "KHSR (1201.4794) result with newton3; p1 analysis to t = 280 M; close out the note (corrections, registered run_all, compile, checker, pages)",
+    "Fresh G1 verifier of the material (ledger tables 3-4, P1, junk, eih, binary_conv, kerr), then nrpic-stage collect/verify/report F-hills G1"
+   ],
+   "requests_to_orch": [
+    "Schedule one F-hills session for when R16n segment 3 and R12 segment 2 have ended, to apply rule P1b-D and submit P1b if it holds (outbox 29443d92: p1b-waits-for-rule)",
+    "Note for rule 9 (outbox 9de70b19): tracks/F-hills/kerr/results/paper_2402_digitized.json holds numbers read from the figures of arXiv:2402.02178, with locators. I judge it allowed; rule otherwise if you read rule 9 differently."
+   ],
+   "runs_pending": [
+    "F-20261121-130351-04074e1 (binary_conv R16n, m/16): Slurm 4807 pending (segment 2), then segment 3; output /data/haiyangw/nrpic/scratch/F-hills/F-20261121-130351-04074e1; read by binary_conv/README.md 'Analysis' and rule P1b-D",
+    "F-20261121-153707-1eaa5d4 (binary_conv R12, m/12): Slurm 4809 pending, 2 segments; output /data/haiyangw/nrpic/scratch/F-hills/F-20261121-153707-1eaa5d4; read by the same"
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:window",
+  "r": {
+   "status": "done",
+   "established": [
+    "Card job 4740 (run E-20261120-222424-0eb754b) had already run: all 16 runs exit 0, 0.384 card-hours (within the 0.5 cap). Each USR 128^3 run took 2 min 13 s, so the cost prediction holds. No new card time was used this session (window/JOURNAL.md entry 3).",
+    "Analysis run E-20261121-154733-0d1fbda (2 cores, 221 s, dumps read sequentially) compared each window with its own linear reference. Outputs: tracks/E-stoch-inf/window/results/scan/{summary,table}_{usr,sr}.*; 14 figures in window/fig/fig_{usr,sr}_*.png, all looked at.",
+    "The USR spectrum at the last dump (cN = 9.585) is window-independent within numerical error, as linear theory requires (linear shift <= 1.3e-13). Odd-part shell-power shift against the baseline for k <= 16 dk: s=2.5 2.5e-5, s=10 7.3e-6, sigma=0.5 6.5e-5, sigma=2 1.9e-4. Up to k_max = 32 dk: 5.1e-4, 2.7e-4, 5.6e-3, 9.1e-3. Each shift sits under the NR-vs-reference bound |e_w|+|e_b|, which holds by ",
+    "Sensitivity d lnP/d ln s: <= 2.3e-5 (+-1.0e-4) for k <= 16 and 5.6e-4 (+-7.5e-3) for 16 < k <= 32. d lnP/d ln sigma: <= 8.8e-5 (+-6.6e-5) and 1.06e-2 (+-1.19e-2). Sigma matters more than s and the shift has a sign: sigma = 2 raises the top shells and sigma = 0.5 lowers them (fig/fig_usr_shift_Nf.png).",
+    "W1 holds: per-mode odd-part error for k <= 16 is 4.7e-5 (sigma=0.5) to 2.6e-4 (sigma=2), against the 0.02 bar. The predicted ordering sigma 2 > 1 > 0.5 and s 2.5 > 5 > 10 holds."
+   ],
+   "open": [
+    "Not pushed, as the task instructed; the lead pushes.",
+    "W6 refuted: the late-USR constraint records depend on sigma by up to a factor 21. No run here could test a cause, so none is named.",
+    "The 'error' of the shift is the bound |e_w|+|e_b|, which holds by construction because the linear shift is zero. No independent error of the shift (for example a resolution pair per window) was made. The post-hoc P-b check shows the common floor cancels only at k < 6, and for sigma = 2 not at 6 <= k",
+    "The predictions are judged at the last dump, cN = 9.585 (t = 10.0), not at N_f = 10; the window is saturated there for every mode (1 - W < 1e-11).",
+    "The 'modes crossed before USR' columns of the slow-roll table use the USR landmarks and mean nothing for slow roll."
+   ],
+   "requests": [
+    "To the E-stoch-inf lead: the G2 criterion 'sensitivity to window-function parameters' can be stated from window/README.md. The spectrum at N_f is window-independent within numerical error: <= 1.9e-4 up to k_max/2 and <= 9.1e-3 up to k_max. The accept",
+    "To the E-stoch-inf lead and core (optional): to find whether the sigma dependence of the late-USR <|M|/[M]> record comes from the injection history or from the normalisation [M], a run is needed that changes one of them. None was requested or made he"
+   ]
+  }
+ },
+ {
+  "label": "core:g2close",
+  "r": {
+   "status": "done",
+   "established": [
+    "Release core-v0.6 card check PASS: the merged card executable (Slurm job 4800, run core-20261121-132052-f330004) ran all 15 cases in 46 s, every one with status 0. Prediction K6 held. It was judged in two runs. core-20261121-154700-2de4974: Newtonian histories within 1.6e-11 of the processor runs (bound 1e-10); faces histories within 1.9e-10 (bound 1e-7); solver outer iterations equal; psi_max equ",
+    "Prediction R6 held: the release processor build .work/build_cpu_v06 is byte-identical with the candidate athena_cpu on 75 of 75 items of the twelve wave-1 set-ups (run core-20261121-154737-dc1e4c1; figure run core-20261121-155317-1ee04bf, looked at).",
+    "Release card build .work/build_gpu_v06 registered on the full 15-case card_v06.list (run core-20261121-154654-d3ec487, Slurm job 4810, 0.1 card-hours asked). Prediction G6 is in the journal. Running the whole list costs about 46 s of card time, so it was chosen over a single case.",
+    "CHANGELOG core-v0.6 now has a 'Run scripts' section for submit_chain.sh (commit 9730e2aa): a segment killed from outside (exit 137/143) is resubmitted up to MAX_OUTSIDE_KILLS times, and the executable runs under its own process name (PROC_NAME). Test run: core-20261121-080619-6a0793f. The old behaviour (any nonzero exit ended the chain) was checked at line 236 of 9730e2aa^.",
+    "G2 of core is NOT met. The checklist was recollected (18 items: 10 PASS, 8 FAIL: C1, C2, C6, C7, C12, C14, C15, C16). nrpic-stage verify --no-checksums FAILs on two checks: no working note, and 10 of 1405 runs with record problems. nrpic-stage report gives verdict FAIL and requests keeping G2 in progress."
+   ],
+   "open": [
+    "Pending run: core-20261121-154654-d3ec487 (Slurm job 4810), the release card build .work/build_gpu_v06 on card_v06.list, still queued at 16:22Z. To close it: nrpic-run finish, then card_v06.py, card_v05.py and card_pair.py (commands in RELEASE-v0.6.md, section 'Release builds against the candidate')",
+    "G2 of core not met, for these reasons: ladder rows 3 (oblate) and 4 (threshold bisection on M/8) are PARTIAL; no single coupled set-up is converged three ways; no working note; no fresh-context verifier report; the architecture schematic is stale (state 2026-11-15); no REVIEW.md or SCOPE.md in the s",
+    "nrpic-stage verify ran with --no-checksums. The run with output checksums was stopped by its process id after 13 minutes, when it had reached the runs of 2026-11-19. Nine runs carry record failures because the core_cosmo-amr executables were published again after they ran; that needs a waiver from o",
+    "core-v0.7 work, not started (no source change in this batch): W24 relaxed-lapse fix, W26 core/clump-table merge, W27 core/oblate merge."
+   ],
+   "requests": [
+    "orch: read the gate status in the outbox message 20261121T155714Z__to-orch__core-g2-status-after-v06.md. Keep core at G2 in progress, and schedule a verifier session and a note session for core once ladder rows 3 and 4 close.",
+    "orch: consider a waiver in coord/WAIVERS.md for the 9 runs of 2026-11-20/21 whose recorded core_cosmo-amr executables were republished after the runs (sha256 differs; their outputs are unaffected).",
+    "Next core session: judge job 4810 (G6). Then core-v0.7 in this order: W24 relaxed-lapse fix (test V-1GB drift within 5e-5), W26 clump-table, W27 oblate."
+   ]
+  }
+ }
+]

@@ -1,0 +1,139 @@
+READY: executables of release core-v0.9 (core, batch 40, 2026-11-28)
+=====================================================================
+athena_cpu (serial), athena_cpu_mpi (several ranks, Open MPI), athena_cpu_omp (threaded),
+athena_gpu (one A100): release core-v0.8 plus the branch core/faces-finder, merged into
+core/nrpic at 8139c969; source tree ad54460e. Source commit, build lines and checksums:
+COMMIT, SHA256SUMS. Release record tracks/core/RELEASE-v0.9.md (REGRESSION PASS, 75 of 75
+items identical with core-v0.8, run core-20261128-020122-3a1a3dd; CARD CHECK PASS, run
+core-20261128-052151-e5a2d55 judged by core-20261128-072820-d5fa2ca). Changelog:
+tracks/core/CHANGELOG.md, section core-v0.9. Interface texts (what, why, every test with
+its run id), for coord/INTERFACES/:
+  tracks/core/interfaces/level_faces.md          deposit at faces between levels
+  tracks/core/interfaces/restart_parameters.md   parameters added to a continued run
+  tracks/core/interfaces/finder_box.md           horizon finder in periodic boxes; start
+                                                 and stop times (section 0)
+  tracks/core/interfaces/finder_stop.md          (core-v0.8, two paragraphs added)
+Journal with predictions and outcomes, also the failed ones:
+tracks/core/JOURNAL-faces-finder.md (branch), tracks/core/JOURNAL.md (merge, release).
+Every option of core-v0.8 and earlier works as before; examples for them:
+scratch/core/exe/core_nrpic_v08/READY.
+
+READ FIRST: a deck that uses the horizon finder without <problem> puncture_setup = true
+(nrpic_cf clusters, balls; nrpic_cosmo boxes) must name <fastflow> start_time_<n> and
+stop_time_<n>: the defaults (largest double, -1) never search, write no status file and
+only the header of the summary (every release; finder_box.md section 0).
+
+1. Act without an option (which runs change)
+--------------------------------------------
+a. Linear cloud with deposit_fine_shape on a refined mesh: the cells beside a cloud get a
+   share only if the cloud lies on the lattice of its level cap. Without a cap the option
+   is inert (was: a dipole of -+1/8 of the density in the two fine cells at a level face).
+   Changes: deposit_shape = cic with deposit_fine_shape = true and refinement.
+b. Compensation of the cloud (deposit_comp_c > 0) on a refined mesh: conservative across
+   faces between levels (flux of the fine side for both sides; ghost cells filled before
+   each direction; the plain pass in flux form). Was: 0.02 to 0.1 per cent of the mass
+   per deposit in the tests. Changes: EVERY run with refinement and deposit_comp_c > 0,
+   from its first deposit (coarse cells at level faces by c times the jump of the
+   deposit; with the plain pass all cells at rounding level). Track A's nested meshes
+   with the cubic cloud and compensation are of this kind.
+   Several ranks: a level face between blocks of different ranks is NOT corrected.
+   Cost: two more ghost exchanges of the ten source components per deposit in such runs;
+   not timed on a card.
+c. A run continued with -r takes parameters that its restart file does not hold from
+   the command line (block/name=value) as from -i <file>; one line per addition in the
+   log ("Parameter added on restart from the command line: <block> name = value"); the
+   restart files it writes keep the addition. A fresh start still refuses an unknown
+   name. On a restart a misspelt name is added silently apart from its log line.
+Uniform meshes, refined meshes without these two deposit settings, and runs that are not
+continued with new parameters write the bytes of core-v0.8.
+  Example inputs:  the decks of tracks/core/analysis/faces_finder/card.list (uniform
+                   lattice across a level face; random particles on three levels)
+  Example (c):     athena -r run.00012.rst fastflow/diagnostics=true z4c/dt_gauge=0.9
+
+2. Options of the horizon finder (off when absent; read at every start, so a continued
+   run may add them on the command line)
+---------------------------------------------------------------------------------------
+<fastflow>
+start_scan_<n>      = N    # 0 or >= 2: start radius from a scan of N round spheres for the
+                           # outermost one with a negative expansion integral; none: no
+                           # flow, not found, reason 8
+start_scan_rmax_<n> = r    # absent: initial_radius_<n>
+start_scan_rmin_<n> = r    # absent: start_scan_rmax_<n>/32
+trapped_tol_<n>     = x    # accept only if smallest radius > 0 and rms expansion times
+                           # area mass < x; otherwise the flow goes on (reason 7 at the cap)
+Status file (diagnostics = true): reasons 7 and 8; with either option columns 16 (rms
+expansion times area mass), 17 (start radius of the scan), 18 (trapped spheres of the scan).
+start_scan is not applied to a horizon tied to a puncture (column 18 = -1).
+  Example input:   tracks/core/analysis/faces_finder/case_new_s1l_shear.json, run by
+                   finder_box.py on a restart file (it writes probe.athinput into the run
+                   directory: scratch/core/core-20261127-235215-27c6606/probe.athinput)
+
+3. For periodic boxes, with ANY release: <fastflow> flow = shear
+-----------------------------------------------------------------
+The finder's default flow function moves the surface by a step that is not invariant
+under the unit of length (about 0.5/(4 m^2) of the distance to a horizon of mass m per
+iteration). That, and not the start radius, is why the box runs of Track A hit their
+cap of iterations. With flow = shear:
+  S1L  t = 220: found from 0.6, 0.2, 0.1, 0.03, 1.5 in 125 to 139 iterations (100 of them
+       polishing), area mass 10.73958041, mean radius 0.16195874
+  P0L6 t = 140: found from 0.15, 0.6, 0.05 in 138 to 144 iterations, 6.30324213, 0.10398630
+  P0L6 t = 130 (nothing trapped): not found after 16 and 18 iterations (reason 4)
+Recommended for a box: flow = shear, mass_tol_<n> = 1e-5, polish_iterations_<n> = 100,
+flow_iterations_<n> = 400, trapped_tol_<n> = 0.01, diagnostics = true, and start_time_<n>,
+stop_time_<n>. Puncture runs with masses about one (Tracks C, D, F) keep the default flow:
+not tested with the other.
+
+4. What is tested (numbers and run ids in the interface texts and RELEASE-v0.9.md)
+-----------------------------------------------------------------------------------
+Merged tree (this directory's athena_cpu): byte regression 75 of 75 against core-v0.8
+[core-20261128-020122-3a1a3dd]; the branch's six tests again, 416 output files equal to the
+branch's runs [core-20261128-021251-d4575ac]; restart_test.py ALL OK against core-v0.8
+[core-20261128-020910-9292e5d]; MPI build on one and two ranks [core-20261128-022409-4720043].
+Branch tests (processors, same source):
+- 16 cases of a uniform lattice across a level face: 14 tables byte-identical to
+  core-v0.8; cic with fine shape now equals cic; line sum of the compensated cubic cloud
+  32 (was 32.0413)                                          run core-20261127-234848-7d666df
+- linear cloud with fine shape and a cap between the levels: uniform to the last digit
+  at both faces                                             run core-20261128-002502-76a25c3
+- random particles moving across three levels, 11 records: the integral of E equals the
+  particle sum within 3.3e-14 in the four compensated cases (core-v0.8: 2.4e-4 to
+  9.9e-4)                                                   run core-20261127-234843-fa6c2e9
+- continued run with fastflow/diagnostics=true on the command line: starts, status file
+  as with -i; fresh start with an unknown name refused      run core-20261127-234458-4baaaa4
+- finder on Track A's restart files (S1L t = 220; P0L6 t = 140 and 130), both flow
+  functions, with and without the options: nine runs, table and figure in
+  scratch/core/core-20261128-000846-a3722c7/; a false acceptance of mass_tol 1e-2 with the
+  default flow reproduced and refused by trapped_tol 0.05 (reason 7)
+- threaded build, three threads: same surfaces (masses to 1e-14), compensated deposit
+  conserves to 1.1e-14            runs core-20261128-001900-aefdc7b, -002140-cf20022
+- without the options the finder's files equal core-v0.8 byte for byte
+                                                            run core-20261128-000807-e413b5e
+Card (athena_gpu; run core-20261128-052151-e5a2d55, job 5601, eight cases in 24 s, 0.0067
+card-hours; judged by core-20261128-072820-d5fa2ca, figure fig_card_check.png there):
+- lattice across a level face: cic and cic_fs equal the processor run in every cell,
+  pcs_comp within 2.0e-15, line sum 32.0
+- three compensated cases on three levels: integral of E against the particle sum 9.9e-16
+  or 0 at each of 12 records (the last printed digit)
+- S1L with the weighted flow, six members: all found as on processors, masses within
+  1e-15 relative, column 16 within 3e-16, scan start identical
+- a continued run takes fastflow/diagnostics=true on the command line: status 0, status
+  file, log line
+
+5. What is NOT tested or not done
+----------------------------------
+- level faces between MPI ranks are not corrected (that face is not conservative); the
+  refined deposit on several ranks is not tested at all
+- the cost of the compensated deposit on a card and inside a run with the spacetime
+  solver (processors, deposit only: cubic cloud with c2 11.9 s before, 12.1 s now; plain
+  pass with the linear cloud 5.3 s and 10.7 s)
+- Track A's own set-up: whether the conservative compensation lowers its constraint
+  floor is the track's retest (decision 0047 item 2(a))
+- the false acceptance of Track A's chain (P0L6 at t = 118.12): no restart file between
+  110 and 120; its recorded surface fails trapped_tol by the numbers of the status file,
+  not by a run
+- the weighted flow on punctures; the scan for a horizon tied to a puncture (not applied)
+- added parameters inside a chain (tested on one continued run, processors and card); a
+  continuation across core-v0.8 and core-v0.9 executables (the restart format is
+  unchanged by reading)
+- the ripple of the deposit at a level face for a lattice of particles (0.2 to 0.34 of
+  the density in the cells at the face) is not removed by item 1b

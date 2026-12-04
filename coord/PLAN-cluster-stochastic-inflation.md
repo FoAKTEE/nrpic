@@ -6,6 +6,15 @@ run id, a decision of `coord/DECISIONS/`, or a source line read by the knowledge
 are marked [ESTIMATE] and are to be re-measured on the new machine before they are relied on.
 Code state: release `core-v0.13` (tag on 7644b0ed3).
 
+**Update 2026-12-03 evening** (decision 0086). (1) A literature search outside the corpus
+(`tracks/kb/novelty_f1f2/NOVELTY.md`, 35 queries listed there) changes what is new in F1 and
+F2: the mechanism of F1 and its cure are known from lattice codes of preheating, and the
+general statement behind F2 is close to published; what was not found is their form in the
+numerical-relativity prescription and in the constraints, and the measured sizes. The rows
+below are corrected; an earlier version of this file called both "not found in our corpus",
+which was a search miss (two of the papers were in the corpus). (2) Source item S1 is
+written on a branch: the stochastic module runs on several ranks (section 3, limit 1).
+
 ## 1. The question of the field
 
 One question, four parts. This section is the orchestrator's reading [JUDGEMENT], from general
@@ -51,8 +60,28 @@ agent; [V1] verified by runs, second-agent check still owed; [J] judgement.
 | R1 | Reproduction of paper B: spectra and first-order quantities reproduced; real-space amplitudes after a factor (2 pi)^(3/4) traced to two lines of the cited recipe; figures 1 to 6 remade at its noise level 2; the second-order Hamiltonian plateau lies between our Z4c and BSSN runs. Local non-Gaussianity of our G3 maps 0.011074 +- 0.000009, of which the end-surface map carries all but 4.5 per cent. | `tracks/E-stoch-inf/repro/`, working note `repro/note/manuscript/main.pdf` (45 pages), gates G2, G2T, G3 in `coord/GATES.md` | [V] |
 | L1 | Inconsistencies found in the literature at their source lines (an a^-2 missing in a mode equation of paper A; a factor in a printed function of a radiation-era paper; a review's tail formulae about four times the kernel; two different printed coefficients in one paper). | kb claims 990-1031 | [V1]; nothing is said about any authors' code; contacting authors is the group's decision |
 
+What is and is not new in F1 and F2, after the search of 2026-12-03 (verdict PARTLY for both;
+a second reader of the search is still owed):
+
+- F1, already stated elsewhere: one travelling wave per mode "is equivalent to choosing a
+  preferred direction" and the cure is a left-moving plus a right-moving wave with independent
+  phases (lattice codes of preheating: arXiv:2006.15122, arXiv:2102.01031, arXiv:0809.4904);
+  only the real part of the cross-spectrum of field and momentum noise is classical noise, the
+  imaginary part is the commutator (arXiv:2008.07497, arXiv:1703.00447, arXiv:2303.17375).
+  Not found: that the numerical-relativity prescription of the stochastic sources uses the
+  one-sided form, the net momentum and the homogeneous momentum-constraint residual this gives
+  in general relativity with their sizes, and the link between the two literatures.
+- F2, close to stated in general form: the formalism is justified at linear order only
+  (arXiv:2605.00476, arXiv:2611.15050); the choice of calculus and of the time variable
+  (arXiv:1506.04732, arXiv:1806.10126, arXiv:2411.12465); the slicing of the noise
+  (arXiv:1905.06300, arXiv:2107.12735). Not found: the statement in the constraints of general
+  relativity (one free function, three choices, the transverse-traceless part unaffected) and
+  the measured sizes on the skewness.
+
 Not established: any new prediction of a black-hole abundance or of a gravitational-wave
-spectrum; novelty of F1 and F2 outside our corpus; F2 at production band and mesh.
+spectrum; F2 at production band and mesh. A paper from F1 and F2 is therefore a paper on what
+the published numerical-relativity prescription does in practice and how large the choices
+are, citing the above, not a paper that announces the mechanism.
 
 ## 3. What the code can do now, and its limits that a cluster meets first
 
@@ -71,6 +100,14 @@ Limits, in the order a cluster will hit them:
    member fits one A100; 512^3 does not by Track E's estimate (about 60 double-precision
    variables per cell with Runge-Kutta storage, 64 GB, plus mode tables) [ESTIMATE]. Without
    multi-rank support a cluster only gives MORE members, not LARGER boxes.
+   STATE 2026-12-03: written on branch `core/sf-mpi` (not yet released; its card check q0176
+   has not run): on 2, 4 and 8 ranks every output file equals that of one rank byte for byte
+   with the new `<scalar_field> box_sums = ordered` (slice, kicks at noise levels 0 and 1,
+   tensor sector, two draws, two fields; restart written on N ranks continues on M); speed-up
+   1.96, 3.99, 5.74 on 2, 4, 6 ranks at 64 cells on processors. Still stopping on several
+   ranks: the consistent kicks, the mesh mode equation and noise level 2, refined meshes.
+   Tested by nobody: several cards (the card build with MPI compiles and links; it has not
+   run), and more than 8 ranks.
 2. **No constraint-satisfying vacuum slice.** The lattice-type initial condition (every mode in
    its vacuum state, no kicks; our "F6 form") violates the momentum constraint at first order
    (0.35 and 0.20 of its norm) and the Hamiltonian constraint at large amplitude (decisions
@@ -186,8 +223,9 @@ Steps (each with its test):
 
 ## 7. Risks and open points, stated plainly
 
-- F1 and F2 may be known to specialists in a form our corpus lacks: a literature check outside
-  the corpus and a reading by the user come before any claim of novelty.
+- F1 and F2 are PARTLY known (section 2): the search found the mechanism of F1 in the lattice
+  literature and the general statement of F2 in recent work. The search itself still needs a
+  second reader, and the user's reading comes before any claim in a paper.
 - Second-agent checks are owed for the two-draw source, the ensemble-mean reference, the
   induced-wave kernel script and the reading of the published data package.
 - The back-reaction effect of P2 may be at the per-cent level or below at the published

@@ -1,0 +1,67 @@
+{
+ "result": {
+  "kb:future_work": {
+   "status": "done",
+   "established": [
+    "SURVEY.md covers F1-F13 one section each: (a) reference results as formulas or numbers with locators of the form arXiv-id+version:file:Lines, each labelled; (b) a 'reference exists' line; (c) a closing table of item, best reference and what a like-for-like run needs. File: /data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/SURVEY.md",
+    "F1/F6: the radiation-era Kohri-Terada kernel (1804.08577v2 L154, L207-209, L300-301) was coded independently in run kb-20261201-133140-7d6c2c8. It matches their delta-peak closed form (L320-323) to 6.7e-14 and gives 0.82224356 A^2 for a flat spectrum (published 0.8222, L349). For Starobinsky's linear potential (Lambda = 1700): maximum P_zeta = 6.40e-3 at 3.07 k0, peak Omega_GW = 1.72e-5 at 3.46 k0. No published inflation-era SIGW from stochastic NR exists (B L562; thesis chap_SINR L291). [VERIFIED by run R and reading]",
+    "The SIGW review 2109.01398 tail formulas (L1011-1028) and the Pi-Sasaki peak (L985-988), applied with P_R, give values 4-5 times larger than the Kohri-Terada normalisation (ratios 0.21, 0.26, 0.83 in run R); the tail shapes are confirmed. The cause is not resolved (TO VERIFY; hypothesis: the review writes its kernel with P_Phi at L721-722).",
+    "F9: the SRK tableau printed in 2107.12735v2 (L822-830; beta2 = (1,-1,0), c1 = (1,0,0)) has strong order 1.02 for a time-dependent noise amplitude (run R). With beta2 = (-1,1,0) the order is 2.00 on linear problems and 1.93 with a cubic drift. Euler-Maruyama and RK4 with the increment held over the step are order 1.00. The printed E(I_(1)^2) = h_n^2 (L845) is a misprint for h_n (L853). Paper B's scheme and AthenaK's noise use frozen draws with a smooth window, so the forcing is smooth in time rather than white noise (JUDGEMENT).",
+    "F3: Artigas et al. 2504.05937 (L188-191, L375-381, L575, L620, L639): the anisotropic part of the momentum constraint does not vanish on large scales, and dP_nad is a growing mode in USR. Cruces-Germani L339-343: dropping the momentum constraint gives an error at leading order beyond slow roll. Paper B Fig. specAK is the only nonlinear 3D measurement found.",
+    "F4: the cheapest history with references is Starobinsky's linear potential: same H0 = 1e-5 as paper B, exact linear spectrum (2405.10692 L748-754), STOLAS sigma_zeta = 0.095, and f_NL^(1pt) -> 5/2 on a shear-free lattice (2604.00978 L1074-1078). Six more histories with parameters and locators are listed (Higgs inflection, Caravano eta(N), paper A plateau+cubic, Mishra-Sahni bump, constant-roll hilltop, resonance).",
+    "F5/F8: exponential tail rate pi^2/(4 mu^2) in flat and USR wells (1707.00537 L572-576, L630; 2101.05741 L234, L521). Abundance enhancements: 1e5, O(10)-O(1e8), up to 1e9 and up to 36 orders of magnitude. Points of disagreement recorded: separate universe at sudden transitions; backreaction at large P; 2606.14853 shows FLRW lattices without metric perturbations do not freeze modes; one-loop corrections; Ito vs Stratonovich.",
+    "F7: Maldacena's tensor and mixed three-point functions read at astro-ph/0210603v5 L534-547, L1934-1954, L2005-2071 (source fetched today). No 3D tensor or mixed bispectrum is published; Florio-Shellard measured skewness and kurtosis only (2412.19731 results L364-409).",
+    "F11: no study without the long-wavelength approximation exists; paper A section V (L798-879) and the thesis (chap_SIGR L589-634) both use it. F12/F13: written as open, with what a well-posed formulation would need (weakly coupled scalar-tensor theory in modified harmonic gauge, 2003.04327; regularised EFTs, 2407.08775; sources from 2606.07467) and the published path-integral pieces (2605.11096, 2611.15050, 2311.17644).",
+    "Claims 954-987 (34 claims: 31 fulltext checked with every locator row resolved, 3 judgements) are in kb-data/db/kb.sqlite via run kb-20261201-134435-ae382d4; the other 953 claim rows are unchanged (others.json agree).",
+    "Predictions P1-P8 and the run predictions R-A1 to R-B3 and C were written before the runs and judged afterwards in JOURNAL.md; R-A3, R-A4 and part of R-B1 were refuted, and the refutations are recorded. Figure fig_future_refs.png was looked at.",
+    "Posts sent to E-stoch-inf, core and orch (tracks/kb/outbox/20261201T13455*__future-work.md). kb/main pushed to origin (1f060f4d6)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/SURVEY.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/README.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/scripts/future_refs.py",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/scripts/make_plan.py",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/scripts/apply.py",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/scripts/figstyle.py",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/plans/plan_claims.json",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/results/results.json",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/results/sigw_curves.csv",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/results/sigw_starobinsky.csv",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/results/claims_after.tsv",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/figures/fig_future_refs.png",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/future_work/figures/fig_future_refs.pdf",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/runs/kb-20261201-133140-7d6c2c8/manifest.json",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/runs/kb-20261201-134435-ae382d4/manifest.json",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/outbox/20261201T134553Z__to-E-stoch-inf__future-work.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/outbox/20261201T134553Z__to-core__future-work.md",
+    "/data/haiyangw/nrpic/wt/kb/tracks/kb/outbox/20261201T134554Z__to-orch__future-work.md"
+   ],
+   "commits": [
+    "e47518e6f kb/future_work: journal entry 0, predictions P1-P8",
+    "88d46ce70 kb/future_work: journal entry 1, predictions for reference run R; script",
+    "7d6c2c8c3 kb/future_work: smoke run recorded (not used), script widened, prediction R-B3",
+    "ff567fd25 / 0a4f6cb2a kb(run): register/finish kb-20261201-133140-7d6c2c8",
+    "9ecad8b38 kb/future_work: outcomes of run R",
+    "f8f11e82e kb/future_work: SURVEY.md F1-F13 with table; locator corrections",
+    "(plan commit) kb/future_work: claims plan, dry run, claim writer, journal entry 5",
+    "kb(run): register/finish kb-20261201-134435-ae382d4",
+    "29411a740 kb/future_work: claims 954-987 entered; README with requests; journal outcomes P1-P8",
+    "729f6f0fd / d8a597c40 / 1f060f4d6 kb(ctx): info to E-stoch-inf, core, orch: future-work"
+   ],
+   "failed_or_open": [
+    "Roessler 2010 (SIAM) and Burrage et al. 2006 (PRE) were not read because they are not on arXiv. The SRA order conditions, and whether Roessler's own table has beta2 = (-1,1,0), remain TO VERIFY. The sign-reversed step's higher order is shown only numerically (run R).",
+    "The factor 4-5 between the review 2109.01398 tail/peak formulas and the Kohri-Terada normalisation is not resolved (TO VERIFY; hypothesis P_Phi vs P_R).",
+    "Read only at abstract level or not at all: 2506.21423, 2408.13673, 2309.08497, the body of 2402.12672, Rigopoulos-Wilkins 2021. Not fetched: a step-in-the-potential source, Gorbenko-Senatore 1911.00022, MODAL papers. Mishra-Sahni M and V0 not read.",
+    "astro-ph/0210603 and 1811.11158 are fetched into kb-data/raw but not ingested (no chunks, embeddings or snapshot). Claims 954-987 are not yet in a snapshot and have no second-agent check.",
+    "Journal header times of entries 1-4 were estimated ahead of the clock; corrected in the journal from the commit times (prediction-before-run order holds).",
+    "No AthenaK runs (0 card-hours); run R is a semi-analytic reference and scheme test only."
+   ],
+   "requests": [
+    "E-stoch-inf: use SURVEY.md's table as the reference column of tracks/E-stoch-inf/future/PLAN.md. Consider Starobinsky's linear potential first for F4. Use the Kohri-Terada kernel (scripts/future_refs.py kernel/omega_numeric), not the 2109.01398 tail amplitudes. For F11 build a one-point Langevin reference of paper A's two equations. For F8 note that a 256 box holds about 2.6e5 Hubble patches at the end.",
+    "core: for F9 do not copy the 2107.12735 SRK tableau as printed (beta2 sign; E(I^2) misprint). Test the new step on run R's strong_test problems, then check dt convergence at fixed draws with growing window sharpness s.",
+    "kb lead: ingest astro-ph/0210603 and 1811.11158, take claims 954-987 into the next snapshot, and have a second agent check them at their locators. Optionally resolve the 2109.01398 normalisation question."
+   ]
+  }
+ }
+}

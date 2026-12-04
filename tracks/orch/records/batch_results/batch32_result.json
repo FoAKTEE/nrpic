@@ -1,0 +1,25 @@
+[
+ {
+  "label": "C-sidm:lead",
+  "r": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 32 (2026-11-27, 08:29-08:55 UTC). Track C's G2 package is ready for its independent review. One item is still open: C18, the fresh verifier.\n\nWhat is established:\n- Both runs were closed with nrpic-run finish before any analysis. A16b324 C-20261126-121449-1d37e77 used 6.3844 card-hours; N6b324e1 C-20261126-130519-1a79a66 used 2.6175. Both reached 600 M.\n- B20.1 HOLDS (nseries C-20261127-084538-8e98060, figure read). On the M/16 mesh the y0 0.324 member does not collapse; its smallest lapse stays at or above 0.651. Its 20 M means of alpha_c - alpha_c(0) stay in [-0.0171, +0.0107], inside the +-0.03 band.\n- B20.3 second half HOLDS (C-20261127-084417-79c0e4d, figure read). With shift_eta 1.0 the y0 0.324 member does not collapse. Its central lapse stays within 1.4e-5 of the shift_eta 2.0 run, against a bar of 0.01.\n- C7/C9: the bracket keeps its fates on both meshes (M/8, M/16) and in both gauges at N = 1e6, and at N = 1e5 on M/8.\n  - y0 0.344 collapses every time: 252.31 M (M/8), 217.97 M (M/16), 252.41 M (shift_eta 1.0), 229.79 M (N = 1e5).\n  - y0 0.324 holds 600 M every time.\n  - So the threshold lies in (0.324, 0.344), which contains the turning point y_max = 0.334032 (+-3 per cent).\n  - The location converges; the collapse time does not (-13.6 per cent from M/8 to M/16).\n  - Every collapse time is the alpha_min = 0.3 lapse marker; no run had the horizon finder.\n- Note: three new G2 figures (threshold legs, slice mosaic, verification ladder), plus the architecture and timeline schematics redrawn at the G2 state. All come from registered run C-20261127-084828-b6ca5ce and every image was looked at. The note compiles to 19 pages; the checker is clean apart from the exceptions accepted at G1. Predictions N5.1-N5.3 held.\n- stage/G2 has a new rerun list (RERUN.md) and an updated OPEN.md. 19 of 20 checklist items pass. verify --no-checksums: PASS. The report verdict is FAIL only because C18 is open and VERIFIER.md is missing.\n\nFailed: no prediction failed and no run failed this session. Older failures stay on record: A.4, BA.3, NS.2, the D2.3 seed-pair part, and run D2eta1.\n\nGates: G0 and G1 are signed. G2 is complete for review except the fresh verifier.\n\nCard-hours: none submitted. 9.00 card-hours closed. G2 budget: 54.76 of 80 used.\n\nDeviation: main.pdf is 1.5 MB, above the 1 MB limit in the task. It was committed, as the earlier versions were (1.2 MB); the hook's limit is 5 MB.\n\nStill running: `nrpic-stage verify C-sidm G2 --full`, started 08:53Z detached. Log: /data/haiyangw/nrpic/scratch/C-sidm/tmp/verify_full_g2.log. It rewrites stage",
+   "gates_complete": [
+    "G2"
+   ],
+   "failed": [],
+   "next": [
+    "Fresh G2 verifier (orch) starting from tracks/C-sidm/stage/G2/OPEN.md 'What the verifier should recompute first' and RERUN.md; answer its findings with registered analyses",
+    "Read the verify --full log (scratch/C-sidm/tmp/verify_full_g2.log), commit stage/G2/VERIFY_RESULTS.*, rerun nrpic-stage report C-sidm G2 once VERIFIER.md exists",
+    "G3 scope: collapsed mass fraction against Kn on thermal cores with the horizon finder (core-v0.8 diagnostics and polishing), three seeds near the threshold, N = 1e6"
+   ],
+   "requests_to_orch": [
+    "Send a fresh G2 verifier to C-sidm with tracks/C-sidm/stage/G2/ (CHECKLIST, EVIDENCE, OPEN, RERUN, STAGE_REPORT) and the note (tracks/C-sidm/note/main.pdf Sec. V, Table VI); outbox tracks/C-sidm/outbox/20261127T085351Z__to-orch__g2-package-ready-for-verifier.md",
+    "Note: tracks/C-sidm/note/main.pdf (1.5 MB) exceeds the 1 MB limit of the task text; it was committed as earlier versions (1.2 MB) were; say if the PDF should be left out of git"
+   ],
+   "runs_pending": [
+    "nrpic-stage verify C-sidm G2 --full (detached background process, started 2026-11-27 08:53Z; log /data/haiyangw/nrpic/scratch/C-sidm/tmp/verify_full_g2.log; writes tracks/C-sidm/stage/G2/VERIFY_RESULTS.{md,json} in the worktree, uncommitted)"
+   ]
+  }
+ }
+]

@@ -1,0 +1,9 @@
+3f75eb849cc039a3b5486280e3a7b544261192b1
+branch core/requests-adf; the tree athenak/ of this commit is the source both executables
+were built from (scripts/build_cpu.sh, scripts/build_gpu.sh in wt/core-dfix, linked
+2026-11-15 16:09:59 and 16:13:00 UTC, after the last source edit at 16:08:34 UTC; make -n
+compiles nothing in either build directory); athenak/ is unchanged up to the branch tip at
+the time of publication (10a26f2: git diff 3f75eb8 10a26f2 -- athenak/ is empty).
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+sha256 athena_cpu 17ee5e28d93016da354ce86e5d869233a21a1f20f67b4cb211527e6b1359022d
+sha256 athena_gpu f423de38f6f9ff47096b9848e264c8b00c5281775ea3f221bca0d8057ec857ee

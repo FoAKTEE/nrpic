@@ -1,0 +1,83 @@
+READY: executables of release core-v0.11 (core, batch 50, 2026-12-01)
+======================================================================
+athena_cpu (serial), athena_cpu_mpi (several ranks, Open MPI), athena_cpu_omp (threaded),
+athena_gpu (one A100):
+release core-v0.10 plus the branch core/noise-tensor, merged into core/nrpic at 794cf797;
+source tree 01202bb7. Source commit, build lines and checksums: COMMIT, SHA256SUMS. Release
+record tracks/core/RELEASE-v0.11.md (REGRESSION PASS, 75 of 75 items identical with
+core-v0.10, run core-20261201-202347-756f17e; CARD CHECK PASS, run
+core-20261201-173333-701937c judged by core-20261201-195530-2e8ab13, three clauses of the
+prediction failed as written and are explained there). Changelog: tracks/core/CHANGELOG.md,
+section core-v0.11. Interface texts (what, why, every test with its run id), for
+coord/INTERFACES/:
+  tracks/core/interfaces/noise_tensor.md   tensor (graviton) stochastic sources of inflation
+  tracks/core/interfaces/rng.md            section 6.2: dof 1 and 2 of stream 3 now in use
+Journals with predictions and outcomes, also the failed ones:
+tracks/core/JOURNAL-noise-tensor.md (branch), tracks/core/JOURNAL.md (batches 48 and 50).
+Every option of core-v0.10 and earlier works as before and writes the same bytes; examples
+for them: scratch/core/exe/core_nrpic_v10/READY. athena_cpu_omp (threaded, Kokkos OpenMP) is
+compiled from the same tree and run in no test of this release (not a byte reference; the one of
+core-v0.10 does not know the new options).
+
+READ FIRST: nothing changes without an option. The tensor sector runs on a uniform periodic
+mesh and one rank; at noise_level = 2 it keeps uniform coefficients (neither paper gives a
+tensor equation with local ones); the tensor power per shell is read from dumps
+(python/nrpic/sf_tensor.py: tt_power), not recorded during the run.
+
+1. New options (<scalar_field>, each read only if present; needs noise = mukhanov_sasaki)
+------------------------------------------------------------------------------------------
+  noise_tensor = true            tensor part of the slice of <problem> id = stochastic
+                                 (gt_ij, At_ij, Gamma^i) and the source
+                                 d_t At_ij += -(1/2) alpha_b T^h_ij in every stage; two
+                                 polarisations per mode (random stream 3, dof 1 and 2)
+  noise_tensor_mode_file = FILE  rows |n|^2 Re h Im h Re dh/dtau Im dh/dtau per shell (code
+                                 units; written by python/nrpic/sf_tensor.py)
+  noise_tensor_scale = 1.0       factor on the tensor mode functions (0: no tensor field;
+                                 the scalar outputs are then those of a run without the option)
+  noise_kick_tensor = true       false: the kick alone off. The tensor part of the initial
+                                 slice stays and the mode functions are still integrated for
+                                 the record. THIS IS THE WAY TO A TENSOR INITIAL SLICE WITHOUT
+                                 LATER KICKS, the set-up of lattice work that puts all tensor
+                                 modes into the initial data (Track E's comparison with the
+                                 published lattice work, decision 0060 item 6). Exercised by
+                                 Track E's check (t = 0 dump byte-identical to the kicked run,
+                                 mesh within 1.5e-6 of a no-kick reference, run
+                                 E-20261201-154640-665bb5f); no run of core.
+  noise_tensor_mode_eq = shells  shells | lattice (one mode function per wave vector with the
+                                 k^2 of the mesh's second difference; removes the dispersion of
+                                 the top shells: 2.9e-4 with shells, 2.5e-6 with lattice on 32^3)
+  noise_tensor_modes_dump        record <basename>.sf.NNNNN.tmodes at every dump (default true
+                                 with shells, false with lattice)
+  dump_tensor = false            T^h_ij (Thxx Thxy Thxz Thyy Thyz) in the dumps
+  tensor only: noise_mode_scale = 0 (existing option)
+New outputs: <basename>.sf.NNNNN.tmodes, <basename>.sf.tens.hst. A restart file written
+without noise_tensor is refused with it (the lockstep block grows by four numbers per tensor
+mode function).
+
+2. Examples (examples/; run from there or give the mode files absolutely)
+-------------------------------------------------------------------------
+  sr_stochastic_tensor.athinput    quadratic deck, 32^3, noise_nmax2 = 64, both sectors
+  usr_stochastic_tensor.athinput   inflection deck
+  athena_cpu -i examples/sr_stochastic_tensor.athinput \
+    scalar_field/noise_mode_file=examples/sr_stochastic_modes.txt \
+    scalar_field/noise_tensor_mode_file=examples/sr_stochastic_tensor_modes.txt time/tlim=6.0
+  lattice mode equation:     ... scalar_field/noise_tensor_mode_eq=lattice
+  tensor only:               ... scalar_field/noise_mode_scale=0
+  slice without later kicks: ... scalar_field/noise_kick_tensor=false
+  128^3 on a card (the release's card check, list tracks/core/analysis/noise_tensor/card.list):
+    mode files examples/{sr,usr}_modes_n1024.txt and examples/{sr,usr}_tmodes_n1024.txt with
+    mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=128 meshblock/nx2=128
+    meshblock/nx3=128 scalar_field/noise_nmax2=1024
+  Cost of the tensor sector on one A100 at 128^3: a factor 1.07 in zone-cycles per second
+  (run core-20261201-173333-701937c).
+
+3. Properties a user should know (noise_tensor.md section 8)
+------------------------------------------------------------
+- The Hamiltonian-constraint diagnostic has a first-order term with tensors (a truncation
+  error of the diagnostic, not of the evolution): <|H|/[H]> of a run with both sectors is up
+  to 29 times the scalar-only one at 128^3 (values 1e-12 to 1e-13).
+- The constraint records of a tensor-only run are near their rounding floor at late times:
+  a change of the step by 1e-12 moves <|M|/[M]> by up to 0.39 (run
+  core-20261201-201357-0d36ff3). Do not compare such records between builds at 1e-6.
+- A mode file fixes the mode functions up to a constant phase per shell; realisations agree
+  cell by cell only between runs that read the same file.

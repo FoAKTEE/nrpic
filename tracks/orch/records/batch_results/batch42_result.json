@@ -1,0 +1,81 @@
+[
+ {
+  "label": "F-hills:lead",
+  "r": {
+   "paused": false,
+   "summary": "F-hills lead, batch 42 (10:25-11:03 PST). No helper package had finished, so this session checked the lead's own records. Branch track/F-hills is pushed at 1e5f0c0d1.\n\nEstablished:\n- G1 is signed (pass with reservations, decision 0053). The full checksum pass ended PASS: 3915 files, 2039.15 GB read again, 0 failed checks. VERIFY_RESULTS is committed (5f1f2e3db). STAGE_REPORT was left as signed: regenerating it shows a stale FAIL only because the verify commit predates later merges.\n- C2 (P1b at m/12) is queued to continue past the capture as q0113 (priority 2, waiting). It uses the core-v0.5 card build that wrote its restart files, with finder diagnostics passed through `-i fastflow_diag.athinput`. Prediction C42 was committed before queueing.\n- Correction to my HANDOFF: C2 stopped at 106.69 M because of the Slurm I/O error, not at its cap (9 of 24 segments used).\n- New risk R28: the committed figure fig_b11_passage shows the m/12 member already off the m/16 track before 107 M, so the m/12 fates may differ.\n- Finder test, run on processors (F-20261128-183230-662ac2d, judged by F-20261128-190120-b4f091c, figure read):\n  - F42-1 met: a core-v0.5 card restart file is read the same way by core-v0.9 (identical finder mass, 7 iterations each).\n  - F42-3 met: the polished and tight searches agree to 5e-9.\n  - Heavy-hole mass: 1.0042858 at 90 M, 1.0042781 at 110 M, 1.0042733 at 128 M.\n  - F1 as decided in batch 35 is wrong: the in-run \"upper branch\" (hrms 1e-8) lies 6.5e-5 below the converged surface. The in-run searches cycle between 2-3 branches.\n- G2 plan is in tracks/F-hills/stage/G2/PLAN.md. It costs 29-44 of the 60 card-hours, in the order of 0053: C2, offline finder, gauge leg at m/12, clump alone, first clump passage. I said before any run that two scope criteria cannot be met as written:\n  - three resolutions of one r_p (m/8 unusable; m/24 does not fit one card and would need about 94 card-hours);\n  - the D >= 2 passage at two resolutions (about 54 card-hours).\n- Note: only the \"mean expansion\" wording was corrected, in the schematic script docstring and the b34 figure labels. Note v3 waits for the second resolution.\n- RISKS: R25 revised, R28 and R29 added, R26 corrected. REVIEW-wave3 has a batch-42 section.\n- Outbox: a request to orch on the G2 criteria, an info line to orch (q0113, F42, the G1 number corrected), and a request to core (cross-build result, and what summary column 9, hrms, measures). Inbox was empty.\n\nFailed: F42-2's 3e-5 band (the offset is 6.5e-5). Side effect: the processor cases wrote final 5-GB restart files, 45.7 GB in the run dire",
+   "gates_complete": [],
+   "failed": [
+    "F42-2 refuted in its band: the polished surface lies 6.5e-5 (not within 3e-5) above the in-run upper branch at 90, 110 and 128 M (runs F-20261128-183230-662ac2d, F-20261128-190120-b4f091c)",
+    "F1 as decided in batch 35 (the in-run upper branch is the horizon) is wrong by 6.5e-5 in mass",
+    "My batch-41 HANDOFF was wrong: C2 stopped because of the Slurm I/O error, not at its cap"
+   ],
+   "next": [
+    "When q0113 ends: run nrpic-run finish on F-20261126-131751-89eaff8 and judge C42-1..5 (fates at m/12 against m/16) with registered readers",
+    "Run polished and tight finder searches on A2's restart files after 137.5 M (the remnant) and on C2's files with b42_finder_branches.py; get core's answer on summary column 9",
+    "After orch rules on G2-a and G2-b: write decks and predictions for the gauge leg at m/12 and for the clump alone (plan items 4.3, 4.4)"
+   ],
+   "requests_to_orch": [
+    "Amend G2-b (three resolutions of one r_p) to 'two resolutions (m/12, m/16), difference reported, no order', or allot about 100 more card-hours plus two-card runs (outbox g2-criteria-not-fitting-as-written)",
+    "Rule on G2-a (D >= 2 at two resolutions, about 54 card-hours): accept one D = 2 passage at m/12 only (about 20 card-hours) with P1b's m/12-m/16 difference as the resolution error, or move it to G3",
+    "Note a correction to a signed G1 number: F1's heavy-hole branch is 6.5e-5 low. Recorded in REVIEW-wave3 and RISKS R25; the G1 package is unchanged"
+   ],
+   "runs_pending": [
+    "q0113 F-C2-to200: continue_chain.sh --reopen F-20261126-131751-89eaff8 23 --extra-input fastflow_diag.athinput (waiting at 11:03 PST); output in /data/haiyangw/nrpic/scratch/F-hills/F-20261126-131751-89eaff8/, judged by prediction C42"
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw, lead of batch 42 (2026-11-28 10:25-11:05 PST). Processors only; no cards used.\nGate status: G0 and G1 were already signed. G2 is now signed too, pass with reservations (coord/GATES.md, decision 0051, tag stage/B-emd-gw/G2-pass-20261128). I recorded it in STATUS, in stage/G2/CHECKLIST.md (C2 now PASS on the second review's reading) and in stage/REVIEW-wave3.md (batch 42 section).\nG3 has a scope but no review yet. Nothing of the production set is queued.\nCorrections from both G2 reviews are closed:\n- the stranded finish of B-20261128-074111-e2fcd72 is committed;\n- both batch-40 analyses ended with exit -15 when that session ended; this is recorded (risk R34);\n- G8a, its corollary and W6 are taken from the second reviewer's runs, not rerun;\n- main is merged (core-v0.9) and its message acknowledged;\n- the G2 stage report is regenerated. The harness still says FAIL on 'runs', because the 256^3 initial data are running on purpose.\nG3 scope (tracks/B-emd-gw/scope/SCOPE_G3.md), written and committed before any production run:\n- Statistic: band strain h_B, |k| <= 8 k_f, corrected TT, read by two independent readers. R_rel measures how far the strain departs from the Newtonian prediction at equal stage.\n- Every number after a = 49 is quoted as a Gamma-driver quantity. The measured shift dependence sits beside it: 0.950, 0.803, 0.643 at a = 64, 100, 132. The lapse dependence will sit beside it too.\n- Weyl statistics count only if their 256^3/128^3 ratio is within 0.95-1.05. Range stops at a = 132.\n- Eight particles per cell, with the momentum-constraint level (Mr) beside every late number. No halo-mass claim before the 256^3, eight-per-cell member M8.\n- Gauge leg: the lapse condition (volume lapse against conformal-time lapse), with predictions L0-L4 that can fail.\n- The first-source clause across three meshes is placed as F256, with predictions F1 and F2.\n- Criteria G3-1 to G3-8 have numbers and refutations. Budget is 24-36 card-h, or 32-52 with the optional M8b, out of 60.\nReadings done first (predictions committed before each run, figures looked at):\n- Constraints (B-20261128-183000-6803658): Mr at eight per cell is 0.0075-0.057 at a = 49-132. C2 held (the 256^3/128^3 Mr ratio is 0.88-0.90). G8b's constraint part holds.\n- W5c, the Weyl mesh scale by header time (B-20261128-182958-99fdfb5, judged in B-20261128-185702-62d5af1):\n  - the core-weighted invariant doubles from 128^3 to 256^3 (2.19 at a = 132), so it is excluded;\n  - the median moves by 1.035, so it is admitted;\n  - with the median, the two shift gauges differ by 3.4 per cent in amplitude at a",
+   "gates_complete": [],
+   "failed": [
+    "C1 (momentum constraint 8/1 per cell): ratio 0.201-0.287 at a = 49-132 against the predicted 0.25-0.45; failed, not refuted (run B-20261128-183000-6803658)",
+    "W5c (iii): Weyl mesh ratio of the median 1.035 and larger-lapse half 1.065 at a = 132 against bounds 1.015 and 1.03; failed, not refuted (B-20261128-185702-62d5af1)",
+    "B-20261128-183546-b5c8d14 (L0 on two threads) stopped on purpose at cycle 48 to restart on five threads; its detached athena child had to be ended by process id",
+    "B-20261128-074111-e2fcd72 and B-20261128-074116-363f95f (batch 40) ended with exit -15 when their session ended; finish committed and recorded"
+   ],
+   "next": [
+    "Read L0 (B-20261128-185816-4861ad2) when it ends against L0 and L0b (population/JOURNAL 2026-11-28 10:40), using a registered reader and a figure. A stop refutes the volume lapse; the K-driver then gets its own L0.",
+    "After the independent scope review, queue step 1 (L1: sigma1 = 0.014, 128^3, eight per cell, volume lapse, 0.8-1.0 card-h) and step 2 (A2: sigma1 = 0.028). Before A2, build its 128^3 eight-per-cell initial data on processors, started detached.",
+    "When the 256^3 eight-per-cell initial data (B-20261128-030420-33ccdca) end, judge I1-I4 and then queue M8 (8-16.4 card-h, priority 2) for the mesh leg and the halo catalogue."
+   ],
+   "requests_to_orch": [
+    "An independent review of tracks/B-emd-gw/scope/SCOPE_G3.md before any production run (decision 0051 item 1; outbox 20261128T185849Z, reply by 2026-11-30)."
+   ],
+   "runs_pending": [
+    "B-20261128-185816-4861ad2: L0, volume lapse with the Gamma driver, 64^3 at eight per cell, processors with five threads, detached; output in scratch/B-emd-gw/B-20261128-185816-4861ad2/; read by the next lead",
+    "B-20261128-030420-33ccdca: initial data at 256^3, eight per cell, one core since 03:04 UTC, 30-55 h; output in scratch/B-emd-gw/B-20261128-030420-33ccdca/gr_L8_n256",
+    "No card job of B-emd-gw is queued or running"
+   ]
+  }
+ },
+ {
+  "label": "core:round-1128",
+  "r": {
+   "status": "done",
+   "established": [
+    "Track A's guard stop (RT2a-A, t = 48.14): what goes non-finite first is the deposited source, not a Z4c field. At cycle 3080, the last cycle the guard passed, E and the six S_ij are NaN in the 8^3 cells around the origin while S_i is finite. So one particle got a non-finite Lorentz factor W from the metric reconstructed at its position. The guard tests only the Z4c fields, so it stops one cycle la",
+    "The underlying cause is the known blow-up of an under-resolved collapse at the centre, inside the horizon. |A_ij| at the origin grows 2-3x per cycle (7.3 to 219 over cycles 3073-3080). Half the step still stops at 48.148 (D2). alpha_exc 0.3 from t = 48 stops at 48.5 (D3). Horizon excision switched on at t = 48 removes the NaN deposit, but the lapse then goes to -2e95 and the run stops at 48.17 (D5",
+    "Setting that avoids the stop: <particles> ah_exc_factor = 1.0 set before the first horizon find. D4 (core-20261128-184550-5ced205, from t = 44) found the horizon at t = 45.77, excised 58880 particles and ran to t = 49.0 (exit 0, lapse minimum 0.19-0.23). Figure core-20261128-193939-1cedc20 looked at. GA5 held [VERIFIED, one run].",
+    "Also observed: the lapse excision (alpha_exc 0.1) removed 55984 particles at cycle 3074 while the smallest lapse on the mesh was 0.34. This points to undershoot of the B-spline reconstruction at the particles near the steep centre [JUDGEMENT]. My first journal reading had said the opposite; the correction is on record.",
+    "S1L's restart step is a defect, not round-off growth and not the card path. Test RS (core-20261128-184151-393d854, reader core-20261128-185441-e0bfaae, figure looked at) continued S1L from its t = 50 file. With deposit_adaptive on, the continued run's E_max is 22% off at the first row and alpha_min is 1.2e-8 off at the next row, identically on core-v0.6 and core-v0.9 (RS2 and RS3 held; RS2 placed "
+   ],
+   "open": [
+    "Pending in the shared queue: q0114 (core-c2-os1, C2 first job, priority 2), still waiting. When it is done: sacct, nrpic-run finish, c2_read.py, judge C2a-C2d, then queue num_levels 9.",
+    "G2 is still not met: C1 and C7 (ladder rows 3 and 4 partial), C2 (q0114 and a finer-mesh job pending), C6 (verify FAIL until orch adds waiver lines for four runs with republished executables, and rules on the pre-program directories).",
+    "Two defects of core-v0.9 are recorded but not fixed (no source work in this round): (1) the deposit accepts a non-finite Lorentz factor and the guard does not test the sources; (2) a run with deposit_adaptive is not continued exactly from a restart file. Both are NEXT_SOURCE items 1 and 2.",
+    "Why horizon excision from the first find avoids the stop is not isolated. The reconstruction-undershoot reading (excision by lapse < 0.1 while the mesh lapse stayed >= 0.34) is [JUDGEMENT], not tested by a dedicated run.",
+    "Several journal headings were first written with clock times ahead of the real clock. They were corrected in place, but q0114's purpose line still cites the prediction as 'JOURNAL 2026-11-28T19:20Z'; the actual entry is 18:47Z, and the journal notes the discrepancy."
+   ],
+   "requests": [
+    "orch: add waiver lines to coord/WAIVERS.md for core-20261124-130250-0a4a7cb (core_noise-level2/athena_cpu republished), core-20261125-001339-5005deb, core-20261125-001824-536b23f and core-20261125-003008-668d147 (core_step-limit/athena_cpu republishe",
+    "orch: rule whether ladder row 3 (prolate) accepts two resolutions with a falling mass deficit (0.967 at M/16, 0.957 at M/8).",
+    "orch: rule on the pre-program directories of ladder rows 2 and 4 for C6: a waiver, or a rerun on a release (q0114 reruns the row-2 deck at N on core-v0.9).",
+    "Next Fable session of core: NEXT_SOURCE.md items 1 (non-finite W in the deposit, guard on the sources) and 2 (previous deposit in the restart file)."
+   ]
+  }
+ }
+]

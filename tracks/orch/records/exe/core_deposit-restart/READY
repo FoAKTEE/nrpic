@@ -1,0 +1,104 @@
+UPDATE 2026-11-29 (core lead, batch 45): the card check q0115 HAS RUN and PASSED (run
+core-20261129-060923-04b34f2, judged by core-20261129-084920-c430b8c, K1 to K4 held). This
+source is release core-v0.10; use scratch/core/exe/core_nrpic_v10/ (same athena_gpu and
+athena_cpu_omp, plus a serial and an MPI build of the merged tree).
+
+READY: executables of branch core/deposit-restart (core, source session of batch 43a, 2026-11-28)
+=================================================================================================
+athena_cpu (serial), athena_cpu_omp (threaded), athena_gpu (one A100): release core-v0.9
+(main at 96c01260) plus the items below, candidate for core-v0.10. No MPI build here. Source
+commit, build lines and checksums: COMMIT, SHA256SUMS. Interface text (what, why, every
+test with its run id), on the branch core/deposit-restart:
+  tracks/core/interfaces/deposit_restart.md
+Journal with predictions and outcomes, also the failed ones:
+tracks/core/JOURNAL-deposit-restart.md. Example inputs: examples/ in this directory.
+
+STATE OF THE TESTS
+  processors   all done on athena_cpu, see section 4
+  byte regression against release core-v0.9: PASS, 75 of 75 items identical
+               (run core-20261128-200641-0de5456, athena_cpu of this directory)
+  card         ONE check queued in the shared queue, entry q0115 (label core-dr-card,
+               priority 2), NOT RUN at publication (2026-11-28T20:33Z; the cards were held
+               by another partition): athena_gpu is built and untested on a card. List:
+               tracks/core/analysis/deposit_restart/card.list; judge: dr_card_check.py in
+               the same directory (prediction K, journal entries 2 and 3). Until it has
+               run, card runs with this executable are scouting at the user's own risk.
+  threaded     athena_cpu_omp, three threads, Track A's reproducer: the same removals and
+               the same stop as athena_cpu (run core-20261128-202420-76a97bc); no other test
+  several ranks  NOT RUN (no MPI build; the restart block is neither written nor used on
+               several ranks; two conditions were added to the deposit across ranks)
+
+1. Act without an option
+-------------------------
+a. Restart with <particles> deposit_adaptive = true. The restart file <rst>.prt of such a
+   run gets a block (NRPDEP01: the density that set the level caps of the last deposit,
+   8 bytes per active cell), and a run continued from a file WITH the block repeats the
+   uninterrupted run. Before: the first deposits after every restart had other level caps
+   (E_max 22 per cent off on Track A's S1L, 33 per cent on the small deck). A restart file
+   written by an older build has no block and is continued with the old start-up: the
+   defect cannot be repaired afterwards. Every chain that was cut and continued with
+   deposit_adaptive before this build did NOT repeat its uninterrupted evolution.
+   Without deposit_adaptive a continuation was already exact and nothing changes.
+   Example: examples/deposit_adaptive_restart.athinput with examples/blob.nrp
+     athena -i deposit_adaptive_restart.athinput particles/particle_file=blob.nrp
+     athena -r rst/dar.00002.rst          (log: "NRPIC: level caps of the first deposit
+                                            from the density of the restart file")
+b. A particle at which the reconstructed metric gives no finite Lorentz factor is not
+   deposited and is removed: counted with the excised particles in the history, reason 5
+   in the removal record, one line per deposit in the log and in <basename>.badmetric.txt
+   (tag, position, level, 1 + gamma^ij u_i u_j, det gamma, lapse of the first one). Before:
+   NaN in E and S_ij of its cloud, guard stop one cycle later somewhere else. Above the
+   bound of section 2 the run stops with exit status 3.
+   Example: examples/deposit_smr.athinput particles/particle_file=examples/rand_bad.nrp
+c. The guard (<z4c_guard> stop_nonfinite, on by default) also tests the deposited sources:
+   exit status 3 in the cycle in which a source is not finite, reason "non-finite values
+   in the deposited matter sources", the cell and its sources named.
+   Example: examples/restart_outputs.athinput particles/particle_file=examples/box_minf.nrp
+Runs without deposit_adaptive, without such a particle and with finite sources write the
+bytes of core-v0.9.
+
+2. Options (read only if present; a new start needs them in the deck, a continued run
+   takes them from the command line)
+-------------------------------------------------------------------------------------
+<particles>
+badmetric_max      = 100    # the guard stops the run (status 3) when more particles than
+                            # this have been removed under 1b; negative: no bound; 0: stop
+                            # at the first. Default when absent: 100
+interp_lapse_bound = true   # the lapse at a particle (pusher, lapse excision, removal
+                            # record) is kept within the eight cell values around it.
+                            # Default when absent: false (the cubic reconstruction as is)
+  Example: examples/rso_bound2.athinput particles/particle_file=examples/box_bad3.nrp
+           (badmetric_max = 2 with three such particles: exit status 3 at cycle 0)
+  Example: athena -r ball.00015.rst particles/interp_lapse_bound=true
+
+3. What the lapse option is and is not
+---------------------------------------
+Tested on Track A's RT2a-A from t = 48 (run core-20261128-200005-b7e2a18): the lapse
+excision (alpha_exc 0.1) removed 55984 particles within 0.0053 of the origin whose
+reconstructed lapse was 0.086 to 0.0999 while the smallest lapse on the mesh was 0.3265:
+the cubic spline does go below every cell value next to a steep centre. With
+interp_lapse_bound none of them is removed. That run then FAILS SOONER (guard stop on the
+fields at cycle 3078 instead of 3081): the matter stays in a centre the mesh does not
+resolve. The option is not a cure for that; for RT2a-A the setting that works is the
+lead's, ah_exc_factor = 1.0 before the first horizon find (run core-20261128-184550-5ced205).
+With badmetric_max at its default the same run stops at cycle 3080 with the reason of the
+bound (288 particles at the centre, determinant of the reconstructed metric -20); with
+badmetric_max = -1 it goes on to cycle 3083 and stops on the fields.
+
+4. What is tested (processors, athena_cpu unless said) and what is not
+-----------------------------------------------------------------------
+tested     restart with the adaptive cap on the small deck: continued = straight byte for
+           byte (20 of 20 history rows; core-v0.9: 0 of 20) (core-20261128-195730-c5b29ef,
+           again on the final build core-20261128-201626-f6c0fa7)
+           the same on Track A's S1L from t = 50: every compared column within 2.8e-14
+           (core-v0.9: E_max 0.219) (core-20261128-200003-a46f266)
+           restart files across the formats, both ways (core-20261128-201225-dd976ee)
+           particle without a finite Lorentz factor, the bound, the guard on the sources
+           (core-20261128-195949-e985048, core-20261128-201626-f6c0fa7)
+           Track A's reproducer without option, with the bounded lapse, without the bound
+           (core-20261128-200005-b7e2a18, core-20261128-201152-a8fccec)
+           byte regression, 75 of 75 (core-20261128-200641-0de5456)
+not tested several MPI ranks; the Newtonian mode with deposit_adaptive across a restart;
+           adaptive refinement (the block is per mesh of the dump; a block that does not
+           fit is ignored with a log line); a bound on the reconstructed metric gamma_ij
+           (not written); the card build until the card check has run

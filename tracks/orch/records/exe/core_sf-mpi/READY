@@ -1,0 +1,58 @@
+core_sf-mpi: the scalar field and its stochastic sources on several MPI ranks (source item S1 of
+coord/PLAN-cluster-stochastic-inflation.md; decision 0085 item 3(a)). NOT a release: scouting executables.
+Built 2026-12-03 from branch core/sf-mpi (release core-v0.13 + this item), source commit
+3f320f0ebd0212633df7ef4d77a9e4297c27e5f8, in wt/core-s1 (COMMIT, SHA256SUMS):
+  athena_cpu        serial processor build (g++ 11.4, Kokkos Serial)
+  athena_cpu_mpi    processor build with MPI (Open MPI 5.0.1 of the machine)
+  athena_gpu        card build without MPI (nvcc 12.6, A100)        run in no test
+  athena_gpu_mpi    card build with MPI: compiles and links against the CUDA-enabled Open MPI
+                    (libmpi.so.40, UCX with CUDA); run on a card by nobody yet (queue entry q0176)
+  athena_gpu_ranks.sh  wrapper for a batch list: N MPI ranks sharing ONE card (argument sfmpi_np=N)
+Interface text: tracks/core/interfaces/sf_mpi.md; journal: tracks/core/JOURNAL-sf-mpi.md (branch core/sf-mpi).
+
+1. What is new
+   The whole <scalar_field> block ran on one rank only. Now on any number of ranks (one MeshBlock per rank
+   at least): the field and its coupling to Z4c, <problem> id = stochastic, noise = power, noise =
+   mukhanov_sasaki at noise_level 0 and 1 (noise_background_eq both values), noise_tensor, noise_draws,
+   nfields = 2..4, every dump layout, restart. Output: one file per kind, formats unchanged, written by
+   rank 0; a restart file written on N ranks is continued on M (and by athena_cpu).
+   One new option, read only when present (on a fresh start the line must be in the deck):
+     <scalar_field> box_sums = legacy | ordered
+       legacy   the reductions of core-v0.13; default on ONE rank (its bytes); refused on several ranks
+       ordered  sums over the mesh in a fixed nested order (cells of a row, rows of a plane, planes of a
+                MeshBlock, MeshBlocks in global order); always on several ranks; on one rank it makes the
+                run the byte reference of the same deck on several ranks
+   Stops on several ranks, with a message: noise_kick_consistent (all members), noise_mode_eq = mesh,
+   noise_level = 2, refined meshes. With box_sums = ordered on one rank: the first three.
+
+2. Example (examples/; run from there, or give the mode files absolutely)
+     mpirun --bind-to none -np 4 ../athena_cpu_mpi -i sr_stochastic_mpi.athinput -d RUN
+     ../athena_cpu_mpi -i sr_stochastic_mpi.athinput -d RUN1      # one rank: the same bytes (box_sums = ordered)
+   sr_stochastic_mpi.athinput: slow-roll, 64 cells in eight MeshBlocks of 32^3, level 1.
+   usr_stochastic_tensor_draws_mpi.athinput: inflection, 32 cells, both sectors, two draws.
+   sr_stochastic, usr_stochastic, usr_stochastic_tensor_draws: the decks of the release (one MeshBlock).
+   examples/card/: the three decks of the card check (card.list).
+
+3. Tested (processors; every run registered, table in sf_mpi.md section 6)
+   - one rank without the option: bytes of release core-v0.13 (75 of 75 regression items, run
+     core-20261203-223317-3f320f0; 180 of 180 scalar-field files, core-20261203-223927-ed7488c); MPI build
+     on one rank = serial build.
+   - 2, 4, 8 ranks = one rank with box_sums = ordered, every file byte for byte: slow-roll and inflection
+     decks at 32 and 64 cells, levels 0 and 1, slice and 50 steps (24 of 24 comparisons, run
+     core-20261203-231011-a506b19); tensor, tensor with two draws, two fields, evolved background, power
+     model, sign pair, the two ensembles, an evolving lapse (runs core-20261203-225806-d937d0b,
+     core-20261204-010707-12b191e).
+   - restart written on 2 ranks continued on 1, 2, 4, 8 ranks and by the serial build; written on 1,
+     continued on 4: identical to the uninterrupted run.
+   - against the LEGACY one-rank run (the bytes of core-v0.13) several ranks differ at rounding at every
+     noise level after the slice: 1.2e-7 to 3.7e-7 of the rms of a field after 50 steps, within the two
+     yardsticks of decision 0083 item 5 at cycles 25 and 50 (D/Y at most 1.04); as written the rule FAILS
+     at the level-1 slice (one unit in the last place, both yardsticks zero) and in the mean columns of
+     the histories (6.4e-13 relative: the error of the legacy sum of the cell volumes). sf_mpi.md 6.1.
+   - wall time, 64 cells in 64 MeshBlocks, 20 steps: 402, 205, 101, 70 s on 1, 2, 4, 6 ranks.
+
+4. Not tested
+   Any card run (q0176 pending: two ranks sharing one card against one rank, and the card against
+   processor twins); several cards; more than 8 ranks; more than 64 cells or one node on several ranks;
+   on several ranks: potential = table, three and four fields, noise_tensor_mode_eq = lattice, dump_vars,
+   NRSFDMP1, a restart on the signal; the 8-rank runs ran on 6 cores (bytes, no timing).

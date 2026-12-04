@@ -1,0 +1,116 @@
+{
+ "result": {
+  "core:release-v13b": {
+   "status": "done",
+   "established": [
+    "First line of tracks/core/RELEASE-v0.13.md: 'RELEASED: core-v0.13 = core/nrpic 7644b0ed3 with the branches core/tracks-acf, core/defects, core/kick-order2, core/kick-family, core/noise-draws (through core/union-v13) and core/tt2-ensemble; every card-check clause that failed as written is restated by decision 0083 and holds (section 2); executables scratch/core/exe/core_nrpic_v13'. All five source branches plus tt2-ensemble are in.",
+    "Yardstick of decision 0083 item 3: the candidate source (clone scratch/core/tmp/trial_v013 at 9dfa9eadd, athenak/src tree 08f070fa) was built with -ffp-contract=off as the only differing flag. Compile line: g++ ... -ffp-contract=off -O2 -g -march=icelake-server -mtune=icelake-server -std=c++17. The flag appears in all 241 compile lines of the build log (.work/build_cpu_nofma_v13rc, sha256 d8722e07).",
+    "All 15 failed parts hold under D <= 10 Y, with D/Y from 0.05 to 4.90. Values are D vs Y. q0156: K3(ii) rms(H) C_BP 1.56e-6 vs 3.19e-7; C_BM 5.42e-7 vs 2.89e-6; K3(i) rms|M| C_64 1.52e-4 vs 2.91e-3; K4 cycle 21 1.05e-5 vs 1.46e-4. q0167: K3(ii) for all six labels takes the same values as q0156's; K4 pi c11 1.45e-6 vs 1.35e-5; flow c17 6.22e-6 vs 6.54e-5; flow c25 2.64e-5 vs 3.03e-4. q0171: column 16, absolute: SRi 8.77e-17 vs 3.25e-16; USi 7.62e-17 vs 3.15e-16. Runs core-20261203-035226-e541001 (members) and core-20261203-041639-d8181bb (judge, table, figure looked at).",
+    "Y0: the existing processor twins are byte-identical to the candidate's contracting build on these decks (3 x 46 files; run core-20261203-035235-bc6f28b). The K3(ii) maxima of both the card and the contraction-off run sit at cycle 0 (run core-20261203-041932-fe4cad2).",
+    "The orchestrator's prediction of 0083 item 3 held: Y of rms(H) at the first records was 3.2e-7 and 2.9e-6, and Y of K4 ranged 1.3e-5 to 3.0e-4. Three of my own ranges failed (Y2, Y3, Y4 all came out above their upper ends), but the parts hold. Judged as written with the contraction-off run in the card's place, the clauses fail just as the card's did: the step realisations underestimate rounding.",
+    "Section 5 of the release file was followed exactly. Merging origin/core/noise-draws gave 7644b0ed3; core/nrpic's versions of RELEASE-v0.13.md, kick_second_order.md and noise_draws.md were kept. git diff 9dfa9eadd 7644b0ed3 -- athenak/src python scripts problems is empty.",
+    "Published scratch/core/exe/core_nrpic_v13: athena_cpu ce4ca72f and athena_gpu 4fb54199 (from core_noise-draws), athena_cpu_omp 19cf82d5 and athena_cpu_mpi 4761e41b (trial builds). Also COMMIT, SHA256SUMS (38 files), READY final and examples per branch.",
+    "CHANGELOG section core-v0.13 is final. The repair of potential = table comes first; then the options, formats, the card checks as failed and restated, and what is not done. The interface texts are in released form. Also updated: DISK.md (registered reading core-20261203-035705-35ad863, 2.342 TB, nothing deleted) and NEXT_SOURCE row 8. Posts went to E, A, C and orch.",
+    "OS run with the mass record entered as one card job at priority 2: queue q0173 (core-os-mass), released card executable, prediction OS-M in the journal. Processor smoke test core-20261203-035647-007c136 gave M_psi = 1 + 9e-8 at r = 25, 50, 100 at t = 0."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.13.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/CHANGELOG.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/DISK.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/NEXT_SOURCE.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/judge_yardstick.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/yardstick_table.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/run_list_cpu.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/cmp_twins.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/where_max.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/os_mass.athinput",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/os_mass.list",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/READY",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/kick_second_order.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/noise_draws.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/diagnostics.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261203T042409Z__to-orch__v013-released-by-0083.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v13/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v13/COMMIT",
+    "/data/haiyangw/nrpic/scratch/core/core-20261203-041639-d8181bb/table/yardstick.md",
+    "/data/haiyangw/nrpic/scratch/core/core-20261203-041639-d8181bb/table/fig_yardstick.png"
+   ],
+   "failed_or_open": [
+    "Pending card run: q0173 (core-os-mass, OS collapse with the mass record, priority 2, 0.4 card-hours). It was waiting at entry because five jobs of the account were in Slurm. The next session closes it and reads it against prediction OS-M.",
+    "For the clerk (orch): tag core-v0.13 on the merge; copy the interface texts to coord/INTERFACES. New: kick_second_order, noise_draws, table_potential, tt_second_order. Changed: deposit s8, diagnostics s12, finder_stop s9, rng s6.2. Add the CLAUDE.md release row.",
+    "Three of my own prediction ranges failed (Y2, Y3 at three of four cycles, Y4); all are recorded in the journal. The parts themselves hold.",
+    "The OS spheres are at r = 25, 50, 100 rather than NEXT_SOURCE's r = 200, because the os_amr mesh ends at 155 M.",
+    "Not run: a new card check of the merged tree (not asked; the card executable is the scouting card build of the same athenak/src tree)."
+   ],
+   "commits": [
+    "e541001fa",
+    "7644b0ed3",
+    "007025037",
+    "444103e98",
+    "883f21a92",
+    "616e8c872",
+    "59a2ae9c0"
+   ],
+   "requests": [
+    "orch: tag core-v0.13 on core/nrpic 7644b0ed3 and its text commits, copy the interface texts listed in outbox 20261203T042409Z__to-orch, and update CLAUDE.md's release table and executable paths (scratch/core/exe/core_nrpic_v13)."
+   ]
+  },
+  "core:clerk-v0.13": {
+   "status": "done",
+   "established": [
+    "Precondition: the first line of tracks/core/RELEASE-v0.13.md on core/nrpic (59a2ae9c0) reads 'RELEASED: core-v0.13 = core/nrpic 7644b0ed3 with the branches core/tracks-acf, core/defects, core/kick-order2, core/kick-family, core/noise-draws (through core/union-v13) and core/tt2-ensemble; every card-check clause that failed as written is restated by decision 0083 and holds (section 2)'. It does not end in REGRESSION FAIL.",
+    "Judgement call, flagged for the orchestrator: read word for word, the clerk precondition would have stopped the release. Line 7 of the release file still contains HELD FOR RULING, but in a past-tense sentence about batch 72 ('the release was HELD FOR RULING and only core/tt2-ensemble (Python) was merged'). Section 1 keeps every failed clause as FAILED AS WRITTEN, as the batch-73 spec told the lead to do. I went ahead for three reasons: the batch-73 spec (harness/workflows/batch-73.json) forbids those words only in the FIRST line; decision 0083 item 4 releases all five branches if every restated part holds; and section 2 shows all 15 restated parts plus the 2 parts of item 2 as HELD (D/Y 0.05 to 4.9).",
+    "Merge: git merge --no-ff --no-edit core/nrpic on main went through without conflicts, giving c6bfc1af8. It brought in only core paths (tracks/core, athenak/src, python, problems, scripts). HEAD:athenak/src equals 7644b0ed3:athenak/src (tree 08f070fa), and git diff 7644b0ed3 HEAD -- athenak/src python scripts problems is empty.",
+    "Tag: annotated tag core-v0.13 on 7644b0ed3b942bd34fb6cdfadc9dd33320fd6679 (tag object d51041a6). main and the tag are pushed to origin.",
+    "Release builds from main after the merge, 3 compile jobs each (6 cores in total): .work/build_gpu_v13 finished with EXIT 0 in 1096 s (sha256 7e741caa81c96e92...) and .work/build_cpu_v13 with EXIT 0 in 337 s (sha256 c14860752e7b2133...), 220 objects each. Logs are .work/build_{gpu,cpu}_v13.log. No card was used and no simulation was run.",
+    "coord/INTERFACES/: new files kick_second_order.md, noise_draws.md, table_potential.md, tt_second_order.md, tt_second_order_mean.md and rng_6.2_noise_draws.md; updated deposit.md (section 8), diagnostics.md (section 12) and finder_stop.md (section 9). rng.md section 6.2 now has the text of rng_6.2_noise_draws.md applied: three rows for the second draws on dof 256, 257-258 and 259-261, the unassigned range changed to '6 to 255, 262 to 65535', and the paragraph on second draws. Not copied: CHANGELOG drafts, JOURNAL, README, REQUESTS_*, SECTION2_CORRECTIONS (commit 10acc6f1d).",
+    "CLAUDE.md: the rows of core-v0.11 and core-v0.12 are folded into one row. Every option name and source path is kept, and the evidence column names the CHANGELOG sections, RELEASE-v0.11/v0.12, Track E's checks, coord/INTERFACES/ and the READY files. A core-v0.13 row follows. Its changes without an option are listed first: the repair of potential = table (every table run changes its bytes), the stop of a non-finite lockstep background, the cic stop and the finder warning. Its options: noise_kick_consistent = true|k|pi|time (flow a scouting value; decision 0076 item 2 in one sentence), noise_draws, deposit_cap_spread (cubic and quadratic clouds), adm_mass_*. Its Python tools: sf_tt2 with what it verified, sf_tt2_mean, sf_kick2. It also gives the bytes of core-v0.12 when the options are absent, the five card checks by queue id and job (q0156/6091, q0163/6110, q0167/6116, q0168/6121, q0171/6128) with the restatements of decision 0083, Track E's checks by path (kick2/check, kick2/family_check, tt2/check), and what is not done. The section Machine now names .work/build_{gpu,cpu}_v13 and scratch/core/exe/core_nrpic_v13, with v12 and older kept as older releases. CLAUDE.md is 220 lines and the QUEUE CAP bullet is unchanged (commit d2229c121).",
+    "One fact in the folded row was corrected rather than copied: the core-v0.12 row said 'nrpic-run submit --launcher chain does not yet pass it [KEEP_RST]'. harness/RULES.md lines 298-302 and decision 0070 show that --keep-rst and --keep-rst-list now exist, so the row names them instead.",
+    "harness/env/machines/anta.sh: NRPIC_GPU_EXE and NRPIC_CPU_EXE now point at .work/build_{gpu,cpu}_v13/src/athena, with v12 listed as older. Checked through nrpic-env exec -- env, which shows both v13 paths.",
+    "Announcement: nrpic-ctx post to all, type info, slug release-core-v0.13, written to tracks/orch/outbox/20261203T044631Z__to-all__release-core-v0.13.md and committed as 2724a9842. It covers the four changes without an option first, the new options with the READY path, the executables, the card checks and decision 0083 item 5, what is not done, and what tracks must do (nrpic-ctx sync; table runs are not byte-comparable across releases). Pushed.",
+    "The pause flag was absent at every check (04:26 to 04:46 UTC)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/CLAUDE.md",
+    "/data/haiyangw/nrpic/harness/env/machines/anta.sh",
+    "/data/haiyangw/nrpic/coord/INTERFACES/rng.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/rng_6.2_noise_draws.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/kick_second_order.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/noise_draws.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/table_potential.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/tt_second_order.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/tt_second_order_mean.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/deposit.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/diagnostics.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/finder_stop.md",
+    "/data/haiyangw/nrpic/tracks/orch/outbox/20261203T044631Z__to-all__release-core-v0.13.md",
+    "/data/haiyangw/nrpic/.work/build_gpu_v13/src/athena",
+    "/data/haiyangw/nrpic/.work/build_cpu_v13/src/athena",
+    "/data/haiyangw/nrpic/.work/build_gpu_v13.log",
+    "/data/haiyangw/nrpic/.work/build_cpu_v13.log",
+    "/data/haiyangw/nrpic/scratch/harness/tmp/rows_v13.md",
+    "/data/haiyangw/nrpic/scratch/harness/tmp/post_v13.md"
+   ],
+   "commits": [
+    "c6bfc1af8 Merge branch 'core/nrpic' (release core-v0.13 into main)",
+    "tag core-v0.13 (object d51041a6) on 7644b0ed3",
+    "10acc6f1d Interfaces of release core-v0.13 copied to coord/INTERFACES/",
+    "d2229c121 Release core-v0.13: CLAUDE.md names it and its executables (rows of core-v0.11 and core-v0.12 folded into one); machine file defaults to them",
+    "2724a9842 orch(ctx): info to all: release-core-v0.13"
+   ],
+   "failed_or_open": [
+    "Judgement for the orchestrator to confirm: the precondition was read as applying to the first line of the release file, not to the whole file. If the whole file was meant, line 7 ('the release was HELD FOR RULING' in batch 72) and the FAILED AS WRITTEN entries of section 1 would have required stopping. Nothing has been undone.",
+    "Possible regression at the next release: tracks/core/interfaces/rng.md on core/nrpic does not contain the section 6.2 text. If a future clerk copies core's rng.md over coord/INTERFACES/rng.md, the rows for dof 256 to 261 will be lost.",
+    "q0173 (the Oppenheimer-Snyder run with the mass record, priority 2, entered by core) is still pending and unread, as the release file says.",
+    "Not done in this release, per the release file and changelog: no card check of the merged tree (its card executable is the scouting card build of core/noise-draws, same source tree); the threaded build was run in no test; several MPI ranks are untested for every new option."
+   ],
+   "requests": [
+    "To core: fold tracks/core/interfaces/rng_6.2_noise_draws.md into tracks/core/interfaces/rng.md section 6.2, as already done on coord/INTERFACES/rng.md, so that a later clerk copy cannot revert it.",
+    "To orch: future clerk tasks should say whether the NOT RELEASED / HELD FOR RULING check covers the first line only (as the batch-73 lead spec implies) or the whole file. Release files now keep held-for-ruling history in their body."
+   ]
+  }
+ }
+}

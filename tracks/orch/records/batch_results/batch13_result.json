@@ -1,0 +1,79 @@
+[
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "Lead of E-stoch-inf, batch 13 (2026-11-24, 15:27-16:08 PST). Branch track/E-stoch-inf is pushed (head 7a24205b). The pause flag was never set. Card-hours used: 0; 1.25 are reserved at the ceilings of the two queued runs.\n\nEstablished:\n- Reproduction leftovers closed (commit 51b52c00):\n  - The fourth RSF256 continuation, E-20261124-214913-5956891, is now in repro/continue/scripts/conts.json, with journal entry 13. K2 held, read from join_check.json of E-20261124-225720-444aecc: 958 of 958 lines identical, record cycles 0-1386, dumps 0-34.\n  - SETUP_AUDIT item 4 now says N* + 8.10. I read ln a = 8.0989 at t = 8.5 from the joined record myself; the audit's 8.04 was wrong.\n  - repro/scope/CARD_PLAN.md now has the actual costs from the manifests: scope 4.063, ablation 4.931, 8.99 card-hours for the whole reproduction.\n  - RESULTS.md S14 now says 99.5th percentile (index 7 of figlib.QUANT).\n  - STATUS.md names the note (repro/note/manuscript/main.pdf) and its verdict table (Table IV, and the table in repro/note/README.md): of 22 items, 12 reproduced, 6 in part, 1 not reproduced, 1 not matched, 1 corrected, 1 with a different amplitude.\n- Floor test, new package tracks/E-stoch-inf/floor: predictions F1-F5 were committed (bb70b5fe) before queueing. FL128h is q0037 and FL256h is q0038, both priority 2, the 128 and 256 convergence runs at noise_mode_scale = 0.5. Baseline at s = 1, recomputed from the dump-pass files: median 1.48e-7 at 128 and 1.55e-7 at 256, the same signs in all ten low shells. F1: the floor halves if it is second order in the amplitude.\n- Quarter-amplitude pair (U256qp/qm): it had already run on 2026-11-23 but had never been analysed. The analysis E-20261124-233223-51b52c0 (3 cores) finished its reference pass and was still reading the runs at the close. Its judge, g2prod/scripts/judge_q.py (commit 449b8b2c), is written but not yet run.\n- Records and messages: review is stage/REVIEW-wave3.md Part E. RISKS: R13, R23, R25 and R27 updated; R28 (floor) and R29 (one-point width) added. Five inbox messages acknowledged, two requests posted.\n\nFailed:\n- No prediction was judged this session.\n- U-A4'(a) stays FAIL on record (3.925 at cN 6.52), with no rewording (ruling 0030 item 2).\n- nrpic-stage verify did not complete. I stopped it by PID at run 67 of 270 because its checksum pass was slowing the analysis's disk reads. The regenerated STAGE_REPORT therefore still rests on the verify of 2026-11-23 (FAIL: sync, runs).\n\nGates: G0 and G1 are signed. G2 is not met: C3 and C7 FAIL, ten items OPEN (lacks listed in stage/G2/OPEN.md). C2 passes under ruling 003",
+   "gates_complete": [],
+   "failed": [
+    "No prediction judged this session; U-A4'(a) remains FAIL on record (even halving of M 3.925 at cN 6.52, bar 3.95-4.05; g2prod entry 2.3, ruling 0030 item 2)",
+    "nrpic-stage verify E-stoch-inf G2 did not complete: stopped by PID at run 67 of 270 (checksum pass slowing the disk reads of the quarter-pair analysis); STAGE_REPORT rests on the verify of 2026-11-23 ",
+    "repro/scope/SETUP_AUDIT item 4 was wrong (N* + 8.04; the joined RSF256 record gives 8.0989) - corrected"
+   ],
+   "next": [
+    "Read the quarter pair: close E-20261124-233223-51b52c0 (or rerun it if it was cut), run g2prod/scripts/judge_q.py, judge Q-a..Q-c of g2prod entry 3 with the figure looked at, write g2prod JOURNAL entry 4, update G2 CHECKLIST C3/C7",
+    "G2 verifier (C18): a fresh-context session recomputing the SCOPE 4c numbers (U-A0..U-A4', U-R, U-S, halving, quarter pair) from the run directories, processors only; then rerun nrpic-stage verify when no 256^3 reader is active (about two hours)",
+    "G2 note sections (C17) and figures C10 (verification-ladder schematic), C13 (slice mosaic with zoom boxes), C11 (USR 256/320 resolution), C16 update; when q0037/q0038 have run, read them against floor F1-F5 with dumppass.py --scale 0.5"
+   ],
+   "requests_to_orch": [
+    "Session slot for a fresh G2 verifier of the g2prod SCOPE 4c judgement (processors only); repro/verify covered the reproduction, not SCOPE 4c (outbox 20261124T234057Z__to-orch__g2-after-reproduction.md)",
+    "Ruling on where the G2 working-note sections go: the reproduction note repro/note (proposed; it already holds the C11/C12 figures, ledger and verifier) or the track note note/ (same outbox file)",
+    "After the quarter pair is read and C17/C18 exist, the G2 package goes to independent review with U-A4'(a) FAIL on record per ruling 0030 item 2; lacks are listed in stage/G2/OPEN.md"
+   ],
+   "runs_pending": [
+    "q0037 FL128h (card, priority 2, SR 128^3 at noise_mode_scale 0.5; output scratch/E-stoch-inf/<run_id>/; read by floor/JOURNAL.md F1-F5)",
+    "q0038 FL256h (card, priority 2, SR 256^3 at noise_mode_scale 0.5; output scratch/E-stoch-inf/<run_id>/; read by floor/JOURNAL.md F1-F5)",
+    "E-20261124-233223-51b52c0 (processors, 3 cores, quarter-pair analysis group g2q; output scratch/E-stoch-inf/E-20261124-233223-51b52c0/; judged by g2prod/scripts/judge_q.py against g2prod entry 3; may be cut at session end, see HANDOFF.md)"
+   ]
+  }
+ },
+ {
+  "label": "kb:lead",
+  "r": {
+   "paused": false,
+   "summary": "kb lead, wave 3 batch 13 (2026-11-24, about 25 min). Branch kb/main pushed at c90a2228. No card-hours used, nothing pending in the queue.\n\nEstablished:\n- ingest4 checked against my own SQL on kb.sqlite (prediction R1 held): 762 papers (ok 737, review 22, pdf 3). All 18 additions are ok with download rows. The six old-style reference lists have 11/16/16/10/27/21 entries, matching the package's independent count. I looked at fig_oldstyle.png. Review: tracks/kb/stage/REVIEW-wave3.md, section \"kb lead batch 13\".\n- Snapshot kb-20261124-9872d21 is now db/current (run kb-20261124-233515-0ed31c7, prediction S1 held). verify-downloads failed only on the known gr-qc/9412071. QA: counts agree; parse rate 737/762 = 96.7 % against the 95 % bar; golden questions hybrid 28/32 papers and 23/32 locations, rerank 28/32 and 25/32. Snapshot holds 864 claims. QA figures are in tracks/kb/lead_b13/figures (run kb-20261124-234330-7f49a10); I looked at them.\n- Verifier findings (runs kb-20261124-233445-89478ae, -233504-c6530a6, -233637-3d710a8, -233726-3b6e5b9):\n  - Claim 682 (wrong as worded) is marked refuted, with the reason that its text is wrong, not the paper. New claim 862 carries the right text (1305.2619 L443, and D's run D-bh-dress-20261115-145636-5259f48).\n  - Claim 781 is verified: 2611.12831 main.tex L75 and L676 say particles and fields share a common global time step.\n  - Claim 804 is verified through the checked claims that cover its six parts.\n  - Claim 714 is answered \"no\" by new claim 863: 2611.12831 never discusses cosmology.\n  - Claim 809 is annotated: INSPIRE has records for 4 of its 8 papers.\n  - Claims 85, 737, 716, 798, 799 and 808 are annotated.\n- What the six wrong claims have in common: each was marked processed when its pipeline step ran, and nobody read it against its own wording. For 682 the reader wrote the correction into the evidence, but the tool cannot correct a claim's text.\n- Claims 409, 447, 449 and 450 are verified at the abstract lines of the sources. Claim 452 is only partly right; new claim 864 states it precisely.\n- KB-G3 stage package is in tracks/kb/stage/KB-G3/. The clean-export check passes; the report's verdict is FAIL.\n\nFailed:\n- Prediction C1 failed in part: the three relocate commands needed --by. The rerun (C1b, run kb-20261124-233504-c6530a6) held.\n\nGates:\n- KB-G0, KB-G1 and KB-G2 are already signed.\n- KB-G3 is not met and its package is not complete for an independent review. Every track's queue is processed, but brief seeds 803 (stability of matter-dominated FLRW) and 805 (three derivations to check) bear on G1 of A, B, D a",
+   "gates_complete": [],
+   "failed": [
+    "Prediction C1 failed in part (run kb-20261124-233445-89478ae): the three kb claim relocate calls needed --by, so claims 862-864 had no locator rows; the rerun held (C1b, run kb-20261124-233504-c6530a6",
+    "KB-G3 criterion C1 fails: brief seeds 803 and 805 bear on G1 of A, B, D, F and are unprocessed; stage report verdict FAIL (tracks/kb/stage/KB-G3/STAGE_REPORT.md)"
+   ],
+   "next": [
+    "Claims package: process seeds 803 (FLRW stability under Einstein-Vlasov) and 805 (ask A, D, F which of their runs did the three derivations); re-seed claim 85 and the ~17 fragment claims in claims_tracks/AUDIT.md; add a 'kb claim supersede' action",
+    "A fresh verifier session for KB-G3 that resamples the processed claims, including 862-864, 781, 804, 409, 447, 449, 450; then rerun nrpic-stage verify --no-rerun and report",
+    "Bibliography parser for the identifier formats it misses (\\arXiv{id}{class}, '[HEP-PH 9610477]', bare ids, \\eprint{}, DOIs in \\url/\\href/\\doibase; 4538 of 52725 printed ids not taken), then re-resolve and snapshot; also apply core's answers on paper-"
+   ],
+   "requests_to_orch": [
+    "Schedule a kb claims package in the next batch (seeds 803 and 805, the fragment claims, a supersede action), and after it a fresh KB-G3 verifier (decision 0016 item 4); message tracks/kb/outbox/20261124T234614Z__to-orch__kb-g3-package-and-claims.md",
+    "Confirm or correct my reading that brief seeds 806, 807, 810, 811 and 812 (bibliographic and tooling items) do not bear on G1 (tracks/kb/stage/KB-G3/SCOPE.md)",
+    "Decide whether to keep or drop 0707.4654 and 1006.1632: they are on disk and in the downloads table but in no manifest"
+   ],
+   "runs_pending": []
+  }
+ },
+ {
+  "label": "core:step-limit",
+  "r": {
+   "status": "partial",
+   "established": [
+    "Both source items for release v0.7 are implemented, tested on processors, documented, published and pushed on branch core/step-limit (worktree /data/haiyangw/nrpic/wt/core-s3, HEAD 3a9a3498; source commit 5c4b644f). The only missing deliverable is the card smoke run: queue entry q0036 never got a card, so the published athena_gpu has not run at all.",
+    "ITEM 1, derivation [VERIFIED by registered runs of the reference computation and of the code]: Track A's von Neumann thresholds are reproduced by its own model to its grid step (0.6829 vs its 0.685 on level 4, 0.6485 vs 0.65 on the root, lapse with lapse_leak 20: 0.967 / 0.404, lapse_leak x dt 2.525). I disagree on one point: the code uses the second-derivative stencil Dxx for the j = k terms of (",
+    "ITEM 1, two findings Track A's analysis did not have: the pair of conformal factor and Theta moves at (4/3) c^2 at the grid corner (bound 0.554 cells in flat space with diss 0.5), and in flat space the 1+log lapse binds first at 0.468 cells. The rule of decision 0027 (cfl_number <= 0.6 with a Gamma-driver) holds in Track A's expanding box with 4 per cent margin on the root mesh and fails in flat s",
+    "ITEM 1, bounds bracketed by the code (run core-20261124-140144-47691db, first session): shift (0.487 cells at shift_Gamma 1.5), 1+log lapse (0.468), frozen and harmonic lapse (0.551) are stable at 0.93 and 0.97 of the bound, unstable at 1.03 and 1.07, and stable at 1.07 with dt_gauge = 0.9. The start-up bounds agree with the Python twin to 2.4e-6 cells.",
+    "ITEM 1, option: <z4c> dt_gauge = f (default 0 = off) keeps the step at or below f times the RK stability bound of three pairs (Gamma-driver shift, lapse with lapse_leak, conformal factor and Theta), evaluated per cell every cycle. Source: athenak/src/z4c/z4c_newdt_gauge.cpp (new, 413 lines); hooks z4c_newdt.cpp (7 lines), z4c.cpp (4), z4c.hpp (10: data members and declarations only), CMakeLists.tx"
+   ],
+   "open": [
+    "Card smoke run NOT done: queue entry q0036 (label step-limit-card, priority 5; R0, R0g, R1 of Track A's refined deck, under ten minutes of a card) waited all session with both cards taken by the other partition. The published athena_gpu (final source) has never run; READY section 5 says so. What to ",
+    "Because of q0036, predictions P4a (this branch's executable repeats job 4799 without the option) and P4c (steps to t = 6 against cfl 0.5) are not judged, and the cost of the bound on a card is not measured. The T4 control is Track A's own card runs, made with releases v0.5 and v0.6.",
+    "Stop on SIGTERM not tested on a card, on several MPI ranks (the three changed files only pass g++ -fsyntax-only with an MPI build configuration), with refinement (.amr) or scalar-field (.sf) companions, in asymptotically flat set-ups, or under a real Slurm preemption.",
+    "Failed predictions on record in the journal: every-file byte identity after a SIGTERM stop (two restart-level differences, see established); G0 alternation growth by more than 1e4 (measured factor 270); G0g alternation below 1e-6 (it is about 1e-4, set by the deposited matter, and does not grow); th",
+    "The T2 group meant to test the lapse_leak relaxation bound in flat space did not test it (the lapse settles below its reference there); that bound is tested only by T3's relaxed-lapse case."
+   ],
+   "requests": [
+    "orch: merge core/step-limit into core/nrpic for release v0.7. Lines touched in shared files are listed in section 8 of tracks/core/interfaces/step_limit.md, section 2 of preempted_runs.md, and the outbox message 20261125T004353Z__to-orch__step-limit-",
+    "orch: change CLAUDE.md (shared path). Replace the rule 'cfl_number at 0.6 or below with a Gamma-driver' by the bounds the code now prints (0.47 cells in flat space with 1+log, 0.55 with a frozen or harmonic lapse, 0.56 on Track A's 64-cell root) or d",
+    "orch or core lead: let q0036 run (raise its priority if release v0.7 waits on it), then finish and analyse it as tracks/core/analysis/step_limit/HANDOFF.md describes and strike the first item of READY section 5.",
+    "core lead: add the two restart defects (*.cons.hst record lost at a restart; mesh history header repeated) to tracks/core/stage/G2/OPEN.md; that file was not edited from this branch."
+   ]
+  }
+ }
+]
