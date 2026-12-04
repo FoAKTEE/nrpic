@@ -48,10 +48,17 @@ with open(out + "/one.nrp", "wb") as f:
     f.write(struct.pack("7d", 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 1.0e-6)); f.write(struct.pack("i", 0))
 PY
 
-# decks: without <mhd> (and without <coord>), and with the <particles> block of the dust deck
-awk '/^<mhd>/||/^<coord>/{skip=1; next} /^</{skip=0} !skip' "$deck" > "$out/nofluid.athinput"
+# decks.  The command line can change a parameter of the input file but not add one, so
+# the keys the cases set are written into copies of the deck: full.athinput (the fluid
+# keys at their defaults and id_file), nofluid.athinput (without <mhd> and <coord>, with
+# id_file), withparticles.athinput (with the <particles> block of the dust deck).
+awk -v f="$out/none" '{print} /^<problem>/{print "id_file = " f; print "fluid_any_gamma = false";
+     print "fluid_tracer = 1.1936620731892150e-09"}' "$deck" > "$out/full.athinput"
+awk '/^<mhd>/||/^<coord>/{skip=1; next} /^</{skip=0} !skip' "$deck" \
+  | awk -v f="$out/none" '{print} /^<problem>/{print "id_file = " f}' > "$out/nofluid.athinput"
 { cat "$deck"; echo; awk '/^<particles>/{p=1} /^<problem>/{p=0} p' "$repo/problems/cosmo/flrw.athinput"; } \
   > "$out/withparticles.athinput"
+fdeck=$out/full.athinput
 
 run() {  # name expected-status deck args...
   local name=$1 want=$2 dk=$3; shift 3
@@ -65,19 +72,19 @@ run() {  # name expected-status deck args...
 }
 
 run smoke          0 "$deck" time/nlim=20
-run file           0 "$deck" time/nlim=20 problem/id=file problem/id_file="$out/flrw32.nrcosmo2"
-run file_finer     0 "$deck" time/nlim=4 mesh/nx1=16 mesh/nx2=16 mesh/nx3=16 problem/id=file problem/id_file="$out/flrw32.nrcosmo2"
-run any_gamma      0 "$deck" time/nlim=4 mhd/gamma=1.4 problem/fluid_any_gamma=true
+run file           0 "$fdeck" time/nlim=20 problem/id=file problem/id_file="$out/flrw32.nrcosmo2"
+run file_finer     0 "$fdeck" time/nlim=4 mesh/nx1=16 mesh/nx2=16 mesh/nx3=16 problem/id=file problem/id_file="$out/flrw32.nrcosmo2"
+run any_gamma      0 "$fdeck" time/nlim=4 mhd/gamma=1.4 problem/fluid_any_gamma=true
 run nrcosmo2_nomhd 1 "$out/nofluid.athinput" problem/user_hist=false problem/id=file problem/id_file="$out/flrw32.nrcosmo2"
-run nrcosmo1_mhd   1 "$deck" problem/id=file problem/id_file="$out/flrw32.nrcosmo1"
-run gamma          1 "$deck" mhd/gamma=1.4
+run nrcosmo1_mhd   1 "$fdeck" problem/id=file problem/id_file="$out/flrw32.nrcosmo1"
+run gamma          1 "$fdeck" mhd/gamma=1.4
 run particles      1 "$out/withparticles.athinput" particles/particle_file="$out/one.nrp"
-run rk4            1 "$deck" time/integrator=rk4
-run arrays20       1 "$deck" problem/id=file problem/id_file="$out/flrw32_20arrays.nrcosmo2"
-run arrays18       1 "$deck" problem/id=file problem/id_file="$out/flrw32_18arrays.nrcosmo2"
-run cells48        1 "$deck" problem/id=file problem/id_file="$out/flrw48.nrcosmo2"
-run negrho         1 "$deck" problem/id=file problem/id_file="$out/flrw32_negrho.nrcosmo2"
-run tracer_large   1 "$deck" problem/fluid_tracer=1.0
+run rk4            1 "$fdeck" time/integrator=rk4
+run arrays20       1 "$fdeck" problem/id=file problem/id_file="$out/flrw32_20arrays.nrcosmo2"
+run arrays18       1 "$fdeck" problem/id=file problem/id_file="$out/flrw32_18arrays.nrcosmo2"
+run cells48        1 "$fdeck" problem/id=file problem/id_file="$out/flrw48.nrcosmo2"
+run negrho         1 "$fdeck" problem/id=file problem/id_file="$out/flrw32_negrho.nrcosmo2"
+run tracer_large   1 "$fdeck" problem/fluid_tracer=1.0
 run nofluid_flrw   0 "$out/nofluid.athinput" problem/user_hist=false time/nlim=4
 run nofluid_file1  0 "$out/nofluid.athinput" problem/user_hist=false time/nlim=4 problem/id=file problem/id_file="$out/flrw32.nrcosmo1"
 

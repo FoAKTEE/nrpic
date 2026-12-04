@@ -180,3 +180,49 @@ Refuted by one file in "other". If it fails only in the cases that run `nrpic_co
 east_smr), the cause is my edit of that file (most likely a different contraction of the release
 kernel now that it sits inside a branch); if it fails elsewhere, the two builds differ for a reason
 that is not mine and I say so.
+
+## 2026-12-04 12:49 CST, entry 5: outcome of S0; the constraint diagnostic used a source half a step old
+
+Builds: serial and MPI processor executables of this branch (`.work/build_cpu_c1`,
+`.work/build_cpu_mpi_c1`), no compiler message from my files.
+
+**S0, first run orch-20261204-183610-7b8daa8: FAILED, for a reason of the test, and with one finding.**
+- Seven of sixteen cases ended with "Parameter 'id_file' in block 'problem' on command line not
+  found": the command line changes parameters of the input file and cannot add any. The test decks
+  now carry the keys (`t_stops.sh`). The same holds for users: `id_file`, `fluid_tracer`,
+  `fluid_any_gamma` must stand in the input file to be overridden.
+- The smoke case ran: fluid line printed, status 0, Hamiltonian norm at cycle 0 2.4e-31 (rounding),
+  `rho-min` = `rho-max` = 0.11936620731892153 (one unit in the last place from 3/(8 pi) as I
+  compute it; the conversion through the module's own equation of state costs that unit),
+  `rho-mean` 0.11936620731885876, off by 5.3e-13 relative. **My clause "rho-mean within 1e-15" is
+  refuted**: the mean is a sum over 32768 cells and carries their accumulated rounding; the clause
+  should have been on the minimum and maximum (2.3e-16).
+- **Finding.** After 20 steps the lapse (1.15624994 against 1.15625), chi and rho a^4 (+5.9e-8) were
+  right to 1e-7, but the Hamiltonian norm of the history file was 1.4e-2 of 16 pi rho. That is
+  2 H dt: the constraint diagnostic (`Z4c::ADMConstraints_`, end of the step) used the matter source
+  left in memory by the head of the last stage (`DynGRMHD::SetTmunu` runs at the head of each stage;
+  for rk3 the last stage starts at t + dt/2), against the geometry at t + dt. The evolution is not
+  affected (each stage's right-hand side sees the source of its own state); the diagnostic of every
+  fluid run with Z4c is. In an expanding universe the error is 2 H dt of the source, far above any real
+  violation, and it would have made F1, F3 and F6 unreadable.
+  **Fix** (`athenak/src/z4c/z4c_tasks.cpp`, 12 lines, in `ADMConstraints_`): with the fluid present,
+  and neither particles nor a scalar field, the source is recomputed at the new time level before the
+  constraints are evaluated. The next step recomputes the same source at its head, so the evolved
+  bytes do not change: confirmed, every digit of the lapse, chi, rho and the fluid history of the
+  smoke case is the same before and after. Without `<mhd>` the branch is not entered.
+
+**S0, second run orch-20261204-184353-44b61a9: HOLDS** (but for the clause on the mean, above).
+All sixteen cases as expected: the four stops of the draft (NRCOSMO2 without `<mhd>`; NRCOSMO1
+with `<mhd>`; gamma = 1.4; particles with fluid), mine (rk4; a twentieth array; a truncated file;
+48^3 cells on a 32^3 root; rho not positive in one cell; tracer above rho_ref) each end with status 1
+and their message; the file path, a 32^3 file on a 16^3 root, gamma = 1.4 with
+`fluid_any_gamma = true`, and the two cases without `<mhd>` (flrw, NRCOSMO1 file) end with
+status 0. The `dyn_eos` stop of entry 2 was not exercised (the piecewise-polytrope policy needs its
+own parameter block; the stop is two lines). With the fix, the Hamiltonian norm after 20 steps is
+8.7e-8 of 16 pi rho (sqrt(1.32e-13/1.5458)/3.357), inside the range of P-F1e.
+
+**F1, first start orch-20261204-184641-68ab606: FAILED at start-up**, my wrapper's fault twice over:
+the rank count did not reach it through the registration wrapper (it started one process), and Cray
+MPICH stops a processor build when the environment asks for card support
+(`MPICH_GPU_SUPPORT_ENABLED` must be 0). `run_case.sh` now takes `--np` and `--lane` as
+arguments and sets the variable. No physics in this failure.
