@@ -2692,7 +2692,7 @@ whether it agrees through the first separation minimum (73.9 M at m/16) is the q
 answers. By decision 0072 item 5 that member is called for; it does not fit the free allotment (6.98
 card-hours of 60 left, `nrpic-run budget`): it goes to the orchestrator (outbox), not to the queue.
 
-### Close of batch 75 (12:10 UTC)
+### Close of batch 75 (11:57 UTC)
 
 - Established: the test of decision 0072 item 5 passes. At the 1.2-m finest region, m/24 and m/16
   agree to 0.0097 M in osculating a at 27.75 M, and to 0.064 deg and 0.0023 M to 30 M. The region does

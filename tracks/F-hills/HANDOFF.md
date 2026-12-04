@@ -1,6 +1,6 @@
 # HANDOFF of F-hills
 
-State in three lines (2026-12-04 12:10 UTC, end of the batch-75 lead session):
+State in three lines (2026-12-04 11:57 UTC, end of the batch-75 lead session):
 - G0 and G1 are SIGNED. G2 is open.
 - The test of decision 0072 item 5 PASSED: m/24 and m/16 at the 1.2-m finest region agree to 0.0097 M
   in a at 27.75 M (bound 0.022). The 80-M member is asked of the orchestrator and NOT entered.

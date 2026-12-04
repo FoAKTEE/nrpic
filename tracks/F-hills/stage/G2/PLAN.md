@@ -238,7 +238,7 @@ together 15-22 beyond it. G2 cannot pass on the passage within the allotment unl
 the orchestrator adds about 10 card-hours; on the clump items alone (with the passage ended under
 0072 item 5) it needs items 3, 7 and a decision on what replaces C7.
 
-## 10. State after batch 75 (2026-12-04 12:00 UTC, lead), written after the reading it reports
+## 10. State after batch 75 (2026-12-04 11:50 UTC, lead), written after the reading it reports
 
 - Answer to outbox b64-allotment-if-p61-2-passes, recorded as asked: decision 0075 item 9 said in
   advance that on a pass of P61-2 the 80-M member is the next run and the allotment is raised by its ten
