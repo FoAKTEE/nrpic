@@ -661,7 +661,7 @@ $N_{\rm end}=\Delta N_{\rm USR}=2.6+0.29\log_{10}P_{\max}$ \verify{the fit of $\
 anchor at $N_{\rm CMB}=-2$: Case I of \cite{caravano1,caravano3}}; the potential follows by Hamilton--Jacobi
 reconstruction (Track E's \texttt{sigw\_model.py}, commit cd43d9e9) and is rescaled by $0.9964$ to $1.0059$ so
 that the tree-level peak of $\mathcal{P}_\mathcal{R}$ equals $P_{\max}$ exactly. The two joins overlap: $\eta_H$
-peaks at $3.25$ to $3.39$, not $3.5$, and $\epsilon_H$ falls from $1.5\times10^{-3}$ to $10^{-8}$--$7\times10^{-8}$
+peaks at about $3.3$ to $3.4$ (read off the figure), not $3.5$, and $\epsilon_H$ falls from $1.5\times10^{-3}$ to $7.2\times10^{-8}$ ($P_{\max}=10^{-3}$) down to $5.2\times10^{-9}$ ($2\times10^{-2}$)
 before regrowing as $\ee^{N}$. Six amplitudes, $P_{\max}=10^{-3}$, $2\times10^{-3}$, $5\times10^{-3}$, $10^{-2}$,
 $1.5\times10^{-2}$, $2\times10^{-2}$ ($\Delta N_{\rm USR}=1.730$, $1.817$, $1.933$, $2.020$, $2.071$, $2.107$).
 
@@ -708,7 +708,7 @@ governed by the growing solution $\propto\ee^{N/2}$; a patch whose growing ampli
 background's arrives $-2\ln(1-\zeta_G/2)$ e-folds late. Hence $\fnl=5/12$ at second order and a pole at
 $\zeta_G=2$ (patches that do not cross: counted, $1.7\times10^{-24}$ at $P_{\max}=2\times10^{-2}$, as predicted),
 not the sharp-transition form $-\tfrac13\ln(1-3\zeta_G)$ \verify{that form for an instantaneous end of USR:
-the $\delta N$ literature of ultra-slow-roll, e.g. arXiv:1905.13202 or 1908.11357}. Tails
+the $\delta N$ literature of ultra-slow-roll with a sharp transition; paper to be identified by the knowledge base, no id asserted here}. Tails
 $P(\zeta-\langle\zeta\rangle>8\sigma_{\rm lin})=1.0\times10^{-13}$, $6.4\times10^{-13}$, $1.7\times10^{-11}$,
 $3.8\times10^{-10}$, $3.0\times10^{-9}$, $1.4\times10^{-8}$ against $6.2\times10^{-16}$ for a Gaussian
 (runs orch-20261204-154508-6fa01bf, -154849-60e9037; figure m1/fig/fig\_onepatch\_m1).
