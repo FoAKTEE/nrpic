@@ -1,0 +1,115 @@
+# clump_alone (F-hills, batch 76, 2026-12-04; G2 PLAN item 4.4, CHECKLIST C4, C8; DESIGN.md).
+# One isolated collisionless clump on its own mesh: the monoenergetic (Shapiro-Teukolsky) cluster
+# y_c = 0.819 (compactness M/R = 0.100, R = 9.964 M, ADM mass 1; coord/INTERFACES/moving_clusters.md
+# section 6), at rest, 10^4 particles (the first paper's sample), cells M/2 over the cluster
+# (st_cluster's static nest), for 1600 cluster masses: the passage time of P1b (about 200 M_BH) for
+# a clump of mass 0.125 M_BH (the Einstein-Vlasov system has no scale). Readings: Lagrangian radii
+# (10, 50, 90 per cent of the rest mass) from the particle snapshots, central lapse from the history;
+# numerical relaxation time = time for the 10-per-cent radius to drift by 10 per cent (prediction
+# P76-3, JOURNAL batch 76).
+# Changed against problems/st/st_cluster.athinput: shift_eta 0.1 per cluster mass (the far-field value
+# a clump of a passage would have, 2 per M_BH x 0.05; TF of moving_clusters.md: at rest it changes
+# nothing); tlim 1600; snapshots every 10 M; restart every 100 M; no horizon finder (no horizon: the
+# deck has no <fastflow> block and nrpic_cf without puncture_setup never searches). Without
+# <z4c> dt_gauge the step is cfl 0.25 of the finest cell, below the printed bound of 0.47 (CLAUDE.md).
+# Initial data from problems/ic/make_ic.py st --yc 0.819 --N 10000 --sampler stratified --seed 1
+# (cluster.tab, particles.nrp); the run names their absolute paths on the command line
+# (problem/comp0_file, particles/particle_file).
+
+<comment>
+problem   = clump alone: monoenergetic cluster y_c = 0.819, mass 1, at rest, 1600 M
+
+<job>
+basename  = clump
+
+<mesh>
+nghost    = 4
+nx1       = 64
+x1min     = -1024.0
+x1max     = 1024.0
+ix1_bc    = outflow
+ox1_bc    = outflow
+nx2       = 64
+x2min     = -1024.0
+x2max     = 1024.0
+ix2_bc    = outflow
+ox2_bc    = outflow
+nx3       = 64
+x3min     = -1024.0
+x3max     = 1024.0
+ix3_bc    = outflow
+ox3_bc    = outflow
+
+<meshblock>
+nx1       = 16
+nx2       = 16
+nx3       = 16
+
+<mesh_refinement>
+refinement       = static
+max_nmb_per_rank = 1024
+
+<refined_region1>
+level = 6
+x1min = -15.9
+x1max = 15.9
+x2min = -15.9
+x2max = 15.9
+x3min = -15.9
+x3max = 15.9
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 1600.0
+ndiag      = 200
+
+<z4c>
+lapse_oplog     = 2.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.0
+lapse_advect    = 1.0
+shift_Gamma     = 0.75
+shift_eta       = 0.1
+shift_advect    = 1.0
+diss            = 0.5
+chi_div_floor   = 1.0e-5
+damp_kappa1     = 0.02
+damp_kappa2     = 0.0
+
+<particles>
+particle_type  = nrpic
+pusher         = midpoint
+metric         = mesh
+tolerance      = 1.0e-7
+max_iterations = 50
+deposit        = true
+nfilter        = 4
+filter_compensate = true
+filter_comp_c  = -1.0
+deposit_max_level = 31
+deposit_adaptive  = false
+deposit_min_level = 6
+deposit_ppc       = 2.0
+deposit_max_coarsen = 31
+alpha_exc      = 0.1
+hist_dcycle    = 4
+snap_dt        = 10.0
+particle_file  = particles.nrp
+
+<problem>
+pgen_name  = nrpic_cf
+ncomp      = 1
+comp0_type = table
+comp0_file = cluster.tab
+lapse      = table
+
+<output1>
+file_type = hst
+dt        = 1.0
+
+<output2>
+file_type = rst
+dt        = 100.0
