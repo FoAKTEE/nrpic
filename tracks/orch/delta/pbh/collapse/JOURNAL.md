@@ -226,3 +226,40 @@ A_ij, not in the data). `h` and `cf` reproduce the numbers above. Refuted by an 
 
 The run of a2/a3 already under way (started before this change) uses the former "full" (= "h") and "cf";
 it is kept as such and a2 is repeated with the new `full`.
+
+## 2026-12-04 09:58 CST, entry 6: outcome of P-ID-a2, a3 on the real map (writer orders "h" and "cf")
+
+Run orch-20261204-155338-97eb8ea (processors, 8 cores; code at 4630c5755, so its "full" is what is now
+called "h"). Map: M1 smoke member p1e-2_n128, last dump (code time 7.161), zeta_1 at FIRST ORDER only
+(no nonlinear zeta exists for these members): sigma = 0.1286, max = 0.6184, min = -0.5390. Start at
+k_max/H = 0.3 with k_max = 2 pi 32/L. Figure `fig/fig_id_real.png` (looked at: the residual is
+small-scale, with a mesh-scale pattern, concentrated where the density contrast is largest; no large-scale
+structure in it).
+
+| Clause | Outcome |
+|---|---|
+| a2, native 128^3, Hamiltonian < 1e-3 | **FAILS by a factor 2.6**: 2.59e-3 rms relative to the rms source (5.7e-2 at the worst point; 4.1e-6 of the background term). |
+| a2, native, momentum < 1e-2 | HOLDS: 9.2e-4. |
+| a2, 192^3 at least 30 times smaller | HOLDS: 2.23e-5 and 5.2e-6 (factors 116 and 176); worst point 5.9e-4. |
+| a2, E > 0, S < E, det > 0, max h < 0.1 | HOLDS: E/rho_b in [0.984, 1.010], max S/E = 3.5e-4, det = 1.000, max h = 1.8e-3, W - 1 < 3.4e-8. |
+| a2, map times 1.6 (max 0.99), bounds ten times looser | HOLDS: native 6.8e-3 and 2.4e-3; 192^3 9.6e-5 and 2.3e-5. |
+| a2, raw map | Same numbers as the low-passed map to all digits shown: the map has a fraction 2e-15 of its variance above n = 32, i.e. it is already band-limited there (the smoke members' spectrum is cut at or below n = 32). The low pass did nothing. |
+| a3, fourth-order differences native > 0.05 | HOLDS: 0.0785 and 0.0502 (sixth order 0.027 and 0.017). |
+| a3, at least 3 times smaller on 192^3 | HOLDS: 0.0180 and 0.0112 (factors 4.4 and 4.5; sixth order 2.9e-3 and 1.9e-3, factor 9). |
+
+Not predicted: starting four times earlier (k_max/H = 0.075) leaves the relative residuals unchanged
+(2.60e-3, 8.5e-4): they are set by the mesh, not by the expansion parameter.
+
+Reading. The failed clause is a resolution statement, not a defect of the data: the residual of the
+independent checker falls by 116 when the same band-limited map is put on 1.5 times as many points, which
+is spectral convergence of the aliasing error of the products (e^{2 zeta}, the quadratic terms), and at
+192^3 it is 2e-5. My bound 1e-3 for the native mesh was a guess at the aliasing of a map filling the mesh
+to n/4; it is 2.6 times too optimistic. What the member's own mesh carries is therefore: constraints of
+the spectral data good to 0.3 per cent of the perturbation source at n_max = n/4, and to 2e-5 at
+n_max = n/6. What a finite-difference evolution code sees at the same resolution is 5 to 8 per cent
+(fourth order) of the perturbation source at 4 points per shortest wavelength, 1 to 2 per cent at 6 points:
+that is truncation error of the evolution code's operators on these data, and it is the number that
+matters for the first steps of a collapse run. It sets a requirement for C1/V3: the member box must be
+refined (or the map band limit lowered) until the shortest wavelength carried has at least ~8 to 12 points,
+not 4. This is a property of any data on that mesh, so it goes in the report as a requirement, not as a
+failure of the writer.
