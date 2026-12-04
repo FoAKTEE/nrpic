@@ -125,7 +125,7 @@ def main():
     # a second-order stencil leak would differ between meshes by orders of magnitude, so E256
     # against the 128^3 amplitude-pair second-order part B128 answers it
     for grp, cl in (("fg", ("face", "generic")), ("ab", ("axis", "body"))):
-        for lo, hi in ((0, 10), (10, 20), (20, 32)):
+        for lo, hi in ((0, 10), (10, 20), (20, 32), (32, 50)):
             sel = [k for k in keys if k[1] in cl and lo**2 < k[0] <= hi**2 and mine[k].get("tt_B", 0) > 0]
             q = np.array([mine[k]["tt_E"]/mine[k]["tt_B"] for k in sel])
             if len(q):

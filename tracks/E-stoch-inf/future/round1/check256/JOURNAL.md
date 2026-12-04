@@ -224,3 +224,12 @@ deviating by more than 1e-2, or (2) by more than 1e-6 relative.
 - Prediction for the last comparison run (adds one statistic): if the lead's "bump" were a sub-population of
   face/generic class-shells at |n| 20-32 with high E, some class-shells would lie above 3 times the median of their
   2-wide |n| bin; I expect none (the medians fall monotonically and E256/B128 has p90 1.02).
+- Run E-20261204-135503-f115df6 (completed): HOLDS: on the 524 face/generic class-shells with 20 < |n| <= 32, E per
+  vector over the median of its 2-wide |n| bin is 0.64-1.50; none above 2. No sub-population, no bump per vector.
+  The lead's "bump rising to about 1e-29 before the fall beyond |n| ~ 50" is, in my reading of the lead's own figure
+  and numbers, the shoulder of a monotone fall: E per vector goes as about |n|^-2.5 between 20 and 34 against a much
+  steeper fall below 12 [JUDGEMENT on what the figure shows].
+- Prediction for the last bin (same script, bin 32 < |n| <= 50 added to E256/B128): second-order products of modes to
+  |n| = 32 reach |n| = 64 on both meshes; if E there is induced and resolved, E256/B128 has median within 0.8-1.2;
+  the 128^3 products of modes near its Nyquist are less resolved, so a wider spread than below 32 is expected.
+  Refuted by a median outside 0.5-2.
