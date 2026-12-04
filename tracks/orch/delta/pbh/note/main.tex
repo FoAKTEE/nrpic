@@ -1,0 +1,144 @@
+% Working paper of the PBH-abundance program on Delta. Outline: ../DESIGN.md section 8.
+% Every number comes from a registered run named in the Numerical ledger (Appendix C, and ledger.md);
+% \tbd{...} marks a blank that a run will fill. "First" is not written until the knowledge-base
+% checks K1-K4 are back and read by the user.
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+\newcommand{\Mpl}{M_{\rm Pl}}
+\newcommand{\Pz}{\mathcal{P}_\zeta}
+\newcommand{\Cl}{\mathcal{C}_{\rm l}}
+\newcommand{\Cbar}{\bar{\mathcal{C}}_{\rm l}}
+
+\begin{document}
+
+\title{Primordial black hole abundance from numerical-relativity simulations of stochastic inflation}
+% alternatives (DESIGN section 8): "The tail of the curvature perturbation in full general
+% relativity ..."; "Rare-event sampling for stochastic inflation in numerical relativity ..."
+
+\author{\tbd{authors}}
+\date{\today}
+
+\begin{abstract}
+The abundance of primordial black holes is exponentially sensitive to the tail of the primordial
+curvature perturbation, which is usually computed in the separate-universe approximation. We compute
+it from three-dimensional simulations of the inflationary stage in full general relativity, in which
+quantum fluctuations enter the Einstein--scalar system as stochastic sources. Because these sources
+are Gaussian with known covariance, we condition each simulation on the linear compaction of one
+patch and weight it exactly, which reaches mass fractions of \tbd{$10^{-XX}$} with \tbd{N} simulations
+of \tbd{$256^3$} cells. For a single-field model with a transient ultra-slow-roll phase and peak power
+\tbd{$P_{\max}$} we find $\beta=\tbd{..}$ at $M=\tbd{..}\,M_H$, \tbd{a factor .. above/below |
+consistent with} stochastic $\delta N$ for the same modes and \tbd{..} orders above the Gaussian
+estimate. Gradients and the constraints change the collapse threshold in the linear variable by
+\tbd{..} per cent; the choices that the first-order stochastic formalism leaves open change $\beta$
+by a factor \tbd{..}. The collapse itself is not simulated: we use the compaction function of the
+simulated slice with published radiation-era thresholds, and quantify the dependence on that step.
+\end{abstract}
+
+\maketitle
+
+%--------------------------------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+% Fed by K1-K7 (knowledge base). DESIGN 1.1-1.3.
+The question; what separate-universe methods assume~\cite{jackson,raat1,raat2,forest1,forest2,stolas1,stolas2};
+lattice simulations without gravity~\cite{caravano1,caravano2,caravano3}; numerical relativity of
+individual fluctuations through a USR phase and their collapse~\cite{kination,voids}; the stochastic
+NR method this work builds on~\cite{paperA,paperB}. What is computed in full GR here, and what is
+not (the collapse step). \tbd{text after K1-K4}
+
+%--------------------------------------------------------------------------------------------------
+\section{Stochastic inflation in numerical relativity}\label{sec:method}
+% Fed by the interfaces of core (scalar_field_3.md and successors) and Track E's note. DESIGN 1.1.
+Z4c with a minimally coupled scalar field; stochastic sources from the modes crossing the
+coarse-graining scale, two independent draws per mode, consistent kicks; gauge; what is first order
+in the stochastic formalism. \tbd{text}
+
+%--------------------------------------------------------------------------------------------------
+\section{From the simulated slice to $\beta$}\label{sec:observable}
+% DESIGN section 2: zeta from chi, the compaction function C_l and its average, the thresholds.
+$\zeta = -\tfrac12\ln(\chi/\langle\chi\rangle)+\Delta N_{\rm bg}$, the compaction
+$\mathcal{C} = \tfrac23\left[1-(1+r\zeta')^2\right]$, its linear part $\Cl$ and average $\Cbar$;
+type I and II; thresholds from radiation-era simulations~\cite{escriva,typeII1,typeII2,geomorig,thr2023}
+\tbd{after K5, K6}; $\beta\to f_{\rm PBH}$ \tbd{after K7}. Derivations in Appendix~\ref{app:compaction}.
+
+%--------------------------------------------------------------------------------------------------
+\section{Rare-event sampling}\label{sec:sampling}
+% DESIGN section 3; validation I0 (phase A), I2 (V2), I3 (V3).
+Conditioning on the linear compaction $\nu$ of one patch, the translation-mixture weight and its
+proof; validation against the exact Gaussian tail (I2) and against one-patch stochastic $\delta N$
+(I3) down to \tbd{$10^{-12}$}. \tbd{text after phase A and V1-V3}
+
+%--------------------------------------------------------------------------------------------------
+\section{Model and numerical set-up}\label{sec:setup}
+% DESIGN section 4 (models), 5 (numerics); D10 costs measured on Delta, 2026-12-04.
+Model M1 (``Case I'' of Refs.~\cite{caravano1,caravano3}): $\eta_H = 0\to3.5\to-0.5$ with smooth
+joins, amplitudes $P_{\max} = 2\times10^{-3}, 5\times10^{-3}, 10^{-2}$ (and $10^{-3}$), peak at the
+fourth harmonic of the box. Model M0 (inflection point of Ref.~\cite{paperB}) for validation only.
+
+\paragraph*{Numerics and cost.} The simulations use AthenaK with the Z4c formulation on NVIDIA A100
+(40\,GB) cards of the NCSA Delta cluster, in double precision, with $64^3$-cell MeshBlocks, which
+are 7--9\% faster and use 30--34\% less card memory than $32^3$ blocks (Table~\ref{tab:cost}). A whole
+member of the inflection-point deck at $128^3$ cells costs about 100\,s on one A100, at $192^3$
+about 505\,s; at $256^3$ \tbd{about 26 min, measured to 600 cycles}. The card-parallel Z4c solver
+scales with an efficiency of 1.02 to eight cards of one node and 0.92 across two four-card nodes
+(weak scaling, $256^3$ cells per card), and independent members on the cards of a node run without
+measurable interference. \tbd{M1 deck costs; H200 numbers}
+
+\begin{table}[t]
+\caption{Throughput on one A100-40GB card, double precision (zone-cycles per second) and peak card
+memory. Runs: Appendix~\ref{app:ledger}.}\label{tab:cost}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Case & MeshBlock $64^3$ & MeshBlock $32^3$ \\
+\hline
+Z4c, $128^3$ & $2.00\times10^7$, 3.0\,GB & $1.87\times10^7$, 4.4\,GB \\
+Z4c, $256^3$ & $2.16\times10^7$, 21.2\,GB & $2.01\times10^7$, 32.2\,GB \\
+Stochastic, $128^3$ & $1.64\times10^7$, 3.9\,GB & $1.51\times10^7$, 5.6\,GB \\
+Stochastic, $256^3$ & $1.79\times10^7$, 27.3\,GB & does not fit \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+%--------------------------------------------------------------------------------------------------
+\section{Results}\label{sec:results}
+% P1, X1: p_coll(nu); profiles; type I/II; beta(M) at three amplitudes; ratio to delta N and to
+% Gaussian; where the difference arises (state at N_f against the map).
+\tbd{after P1 and X1}
+
+%--------------------------------------------------------------------------------------------------
+\section{Systematics}\label{sec:systematics}
+% DESIGN 6.5; P2, X2, X3.
+\tbd{after P2, X2, X3}
+
+%--------------------------------------------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+% What a collapse simulation would add; trapped regions~\cite{bubbles1,bubbles2}; second model M2.
+\tbd{after X4}
+
+\appendix
+\section{The compaction function of the simulated slice}\label{app:compaction}
+% Derivations of DESIGN (2.3) and (2.5); reader tests Z0-Z2.
+\tbd{from phase A}
+
+\section{Variance of the estimator}\label{app:estimator}
+\tbd{from phase A}
+
+\section{Numerical ledger}\label{app:ledger}
+% One row per number in the text: the registered run (tracks/orch/runs/<id>/manifest.json on
+% branch delta/port or delta/prod) or the hand run named in tracks/orch/delta/JOURNAL.md.
+\begin{ruledtabular}
+\begin{tabular}{ll}
+Quantity & Run \\
+\hline
+Single-card throughput, Table~\ref{tab:cost} & orch-20261204-125502-b09c39b \\
+Member cost, inflection deck, $128^3$, $192^3$, $256^3$ & orch-20261204-130129-ec8232c \\
+Weak/strong scaling, 1--4 cards & hand run, journal entry 6 \\
+Weak/strong scaling, 8 cards one node & hand run, journal entry 14 \\
+Weak/strong scaling, two nodes & hand run, journal entry 17 \\
+Eight members at once on one node & orch-20261204-134321-8eaf18b \ldots\ -134350-91a3790 \\
+\end{tabular}
+\end{ruledtabular}
+
+\bibliography{refs}
+\end{document}
