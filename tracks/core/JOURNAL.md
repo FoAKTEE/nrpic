@@ -5487,3 +5487,13 @@ inputs 3.9 MB), `SHA256SUMS` of 190 files, `reference.json`.
   jeans mesh at 1e-7, floor-level history columns at the top (judged by `abs`).
 Size: the reference set is 7.5 GB; with R1 (7.5 GB), the release tests (2.6 GB and 1.7 GB) and the published
 executables (1.1 GB) this session wrote about 20 GB under scratch/core, and 6.2 GB of builds in wt/core/.work (DISK.md).
+
+### Close of batch 75 (05:26 PST)
+
+Done: q0176 closed and judged (K1 to K3 held as written); core-v0.14 RELEASED after R1 to R4 held (merge 1dd5d86ce,
+executables `scratch/core/exe/core_nrpic_v14/`, texts RELEASE-v0.14.md, CHANGELOG core-v0.14, `interfaces/sf_mpi.md`);
+q0173 read against OS-M ((a), (d) held; (b), (c), (e) refuted; 55.8 GB peak card memory); the Delta D3 reference set
+made and recorded (`analysis/delta_ref/`). Posts to orch (RELEASED first), E-stoch-inf and C-sidm. Not tagged (the
+clerk's); CLAUDE.md untouched. No card entry of core waits in the queue; no local run of this session is running.
+Failed predictions of the batch, on record above: P75-2's range at its low end, OS-M (b), (c), (e), DR3 at both ends,
+DR4 as written (the parameter dumps carry paths). Next: S2 (the vacuum slice), HANDOFF.md.

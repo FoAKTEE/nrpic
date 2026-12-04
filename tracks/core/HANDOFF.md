@@ -2,43 +2,39 @@
 
 Written for a reader with no memory of the last session. Rewritten at the end of every session.
 
-State (2026-12-02 20:25 PST, batch 73, session core-lead-73, the second release session of core-v0.13):
-**release core-v0.13 is RELEASED** (`tracks/core/RELEASE-v0.13.md`, first line). Releases on main before it:
-core-v0.10, v0.11, v0.12. Owner core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`. core/nrpic =
-release core-v0.12 + core/tracks-acf, core/defects, core/kick-order2, core/kick-family, core/tt2-ensemble,
-core/noise-draws (merge 7644b0ed3; athenak/src tree 08f070fa). Executables: `scratch/core/exe/core_nrpic_v13/`
-(READY, COMMIT, SHA256SUMS). Gate G2 of core NOT met (`stage/G2/OPEN.md`).
+State (2026-12-04 05:30 PST, batch 75, session core-lead-75, release session of core-v0.14):
+**release core-v0.14 is RELEASED** (`tracks/core/RELEASE-v0.14.md`, first line). Releases before it: core-v0.13 and
+older (tags on main). Owner core, branch `core/nrpic`, worktree `/data/haiyangw/nrpic/wt/core`. core/nrpic = core-v0.13
++ core/sf-mpi (merge 1dd5d86ce; athenak/src tree 69166a4d = the tree of the branch's executables). Executables:
+`scratch/core/exe/core_nrpic_v14/` (READY, COMMIT, SHA256SUMS; copies of the three texts in
+`tracks/core/analysis/release_v14/`, tracked by decision 0087 item 1). Gate G2 of core NOT met (`stage/G2/OPEN.md`).
+The user moves production to NCSA Delta (decision 0087; `HANDOFF-DELTA.md` at the repository root).
 
-## What happened (JOURNAL.md, batch-73 entries; every number has its run id there)
-1. Decision 0083 item 3, the yardstick: a processor build of the candidate with `-ffp-contract=off` (the only
-   differing flag) ran the processor members of the three card lists with failed parts; the branches' judging
-   scripts ran with it in the card's place. All 15 failed parts hold (D <= 10 Y; D/Y 0.05 to 4.90). Runs
-   core-20261203-035226-e541001 (members), -035235-bc6f28b (Y0: the twins are the candidate's build byte for
-   byte), -041639-d8181bb (judge, table, figure), -041932-fe4cad2 (maxima at cycle 0).
-2. Item 2 (q0163, q0168 restated against two realisations) and item 4: all five branches in. Section 5 of the
-   release file followed exactly: `git merge origin/core/noise-draws`, core/nrpic's RELEASE-v0.13.md,
-   kick_second_order.md, noise_draws.md kept; empty athenak/src diff against 9dfa9eadd; published.
-3. Texts: RELEASE-v0.13.md, CHANGELOG section core-v0.13 final, interface texts in released form, READY final,
-   DISK.md (batch 73), NEXT_SOURCE row 8. Posts to E, A, C, orch (outbox 20261203T042409Z).
-4. Card entry q0173: the Oppenheimer-Snyder collapse with the mass record (decision 0073 item 3), priority 2,
-   released card executable, deck/list `tracks/core/analysis/release_v13/os_mass.{athinput,list}`.
+## What happened (JOURNAL.md, batch-75 entries; every number has its run id there)
+1. q0176, the card check of core/sf-mpi: closed from core/nrpic (its manifest and the `analysis/sf_mpi/` scripts were
+   brought with `git checkout origin/core/sf-mpi -- <paths>`; `wt/core-s1` was not written); judged as written with
+   the branch's `card_judge.py`: K1, K2, K3 HELD (core-20261204-114835-c4949e4). JOURNAL-sf-mpi.md entry 7.
+2. Merge, builds (serial, no-contraction, MPI, threaded, card with MPI, all rc 0), R1 75/75, R2 180/180, R3, R4 (runs in
+   the release file). Published; RELEASE-v0.14.md, CHANGELOG section core-v0.14, `interfaces/sf_mpi.md` released form.
+3. q0173 read against OS-M: the record is right at t = 0 and m_out = 0; as a mass on spheres r <= 100 in this gauge it
+   drifts from the first step (unit initial lapse; cause a [JUDGEMENT], untested). Post to C-sidm.
+4. Delta D3 reference set: `analysis/delta_ref/` (script `delta_ref.py` with `reference`, `run`, `compare`; README for
+   Delta; `yardstick.tsv`, `fig_yardstick.png`, `SHA256SUMS.reference`, `reference.json`). Outputs
+   `scratch/core/delta_ref/core-20261204-130354-7ffe92b/` (the user takes `default/` and `inputs/`, 3.8 GB).
+5. Posts: orch (RELEASED first), E-stoch-inf, C-sidm (outbox 20261204T13*).
 
 ## Run next
-1. When q0173 ends: `nrpic-run finish` its run, read `os_mass/os.adm_mass.txt` against prediction OS-M (journal,
-   batch 73: (a) t = 0 equal to the smoke test core-20261203-035647-007c136 to 1e-12; (b) r = 100 unchanged to 1e-6
-   before t = 60, r = 50 unchanged before t = 30, width of the gauge front's passage measured; (c) within 1e-3 of the
-   known mass outside the passage; (d) m_out = 0; (e) 0.1 to 0.3 card-hours), with a registered reader and a figure;
-   post the outcome to C-sidm (scope item S9).
-2. NEXT_SOURCE.md, order after batch 72: the conservative filter at level faces first.
-3. Decision 0083 item 5 for every future card check: prepare two yardsticks before the card run (two step
-   realisations and a processor build without contraction, `CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off"`), with
-   an absolute floor for quantities at the rounding floor.
+1. Nothing waits in the queue for core. Next source session: item S2 of the cluster plan (the vacuum slice of the F6
+   form with the constraints satisfied; NEXT_SOURCE.md row 2; decision 0087 item 8(c)).
+2. On Delta (whoever ports): D3 with `tracks/core/analysis/delta_ref/README.md`; D7 includes the rank tests of
+   `tracks/core/analysis/sf_mpi/t_mpi.py` (`--groups bytes,restart,pair,draws,sectors,stops --cells 32`; mpirun is
+   hard-wired in t_mpi.py and athena_gpu_ranks.sh: Delta needs srun there, HANDOFF-DELTA.md section 8).
 
 ## Traps
-- `scripts/build_cpu.sh` with `CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off -DCMAKE_VERBOSE_MAKEFILE=ON"` puts every
-  compile line into build.log (that is how the flag was checked).
-- A fresh start refuses a key on the command line that the deck lacks: the OS deck carries the adm_mass keys itself.
-- The OS mesh ends at |x| = 155 M: spheres beyond ~140 M do not fit.
-- `nd_card.py` exits 1 when a clause fails as written; `judge_yardstick.sh` continues past it.
-- The slot worktrees (core-s3, s5, s7) hold the judged branch heads; nothing of this session was written there.
+- `t_mpi.py`'s byte group prints two FAIL lines "4 ranks identical to the LEGACY one-rank run after 50 steps (level 0)"
+  in every run: the branch's known failed prediction (sf_mpi.md 6.1), not a rank-count defect.
+- The 64-cell byte group takes about 80 min on 6 cores; use `--cells 32` for a quick check.
+- `nrpic-run submit --kind production` needs `--preregistered`; reference sets were entered as scouting.
+- AthenaK outputs embed absolute input paths in their parameter dump: byte comparisons across run directories differ
+  there (DR4); `delta_ref.py compare` skips such lines.
 - Journal headings from `date` at the moment of writing.

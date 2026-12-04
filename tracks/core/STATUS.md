@@ -1,35 +1,33 @@
-# STATUS of core (2026-12-02 20:25 PST, batch 73, session core-lead-73: second release session of core-v0.13)
+# STATUS of core (2026-12-04 05:30 PST, batch 75, session core-lead-75: release session of core-v0.14)
 
-**Release core-v0.13: RELEASED** (first line of `tracks/core/RELEASE-v0.13.md`). In: core/tracks-acf, core/defects,
-core/kick-order2, core/kick-family, core/noise-draws (through core/union-v13), core/tt2-ensemble. Merged into
-core/nrpic at 7644b0ed3 (`git diff 9dfa9eadd 7644b0ed3 -- athenak/src python scripts problems` empty; athenak/src tree
-08f070fa). Published `scratch/core/exe/core_nrpic_v13/` (athena_cpu, athena_gpu, athena_cpu_omp, athena_cpu_mpi;
-COMMIT, SHA256SUMS, READY, examples). The tag and the copy of the interface texts to coord/INTERFACES are the clerk's.
-Gate G2 of core NOT met (`stage/G2/OPEN.md`).
+**Release core-v0.14: RELEASED** (first line of `tracks/core/RELEASE-v0.14.md`): the scalar field and its stochastic
+module on several MPI ranks (branch core/sf-mpi, merged into core/nrpic at 1dd5d86ce; athenak/src tree 69166a4d).
+Published `scratch/core/exe/core_nrpic_v14/` (athena_cpu, athena_cpu_mpi, athena_cpu_omp, athena_gpu_mpi,
+athena_gpu, athena_gpu_ranks.sh; READY, COMMIT, SHA256SUMS, examples; the three texts also tracked in
+`analysis/release_v14/`). Tag and CLAUDE.md row: the clerk's. Gate G2 of core NOT met (`stage/G2/OPEN.md`).
 
-## Decision 0083 followed
-- Item 2: q0163 K1 and q0168 K1 restated against two processor realisations (run core-20261203-031118-69b2ad0): hold.
-- Item 3, the yardstick: candidate built with `-ffp-contract=off` (only differing flag; in all 241 compile lines),
-  `scratch/core/tmp/trial_v013/.work/build_cpu_nofma_v13rc`; processor members of q0156, q0167, q0171 with the
-  cards' decks and labels (core-20261203-035226-e541001); judging scripts with it in the card's place
-  (core-20261203-041639-d8181bb; `table/fig_yardstick.png` looked at). All 15 failed parts hold: D/Y 0.05 to 4.90
-  against 10. Y0: the twins are the candidate's contracting build byte for byte (core-20261203-035235-bc6f28b).
-- Predictions: the orchestrator's (0083 item 3) held; mine: Y0, Y1 held; ranges of Y2 (rms|M| 2.9e-3), Y3 (K4 up to
-  3.0e-4) and Y4 (3.2e-16) failed above their upper ends (parts hold). Judged as written with the contraction-off run
-  in the card's place, the clauses fail as the card's did: step realisations underestimate rounding (0083 item 5).
-- Item 4: section 5 of the release file followed exactly (merge, keep core/nrpic's three text files, empty diff,
-  publish). No rebuild was needed.
+## This session (journal batch 75; every number with its run id there)
+- q0176 card check: K1, K2, K3 HELD as written (judge core-20261204-114835-c4949e4); no standing rule needed.
+- R1 75/75 identical to core-v0.13 (core-20261204-115541-61a0cc9); R2 180/180, R3 restart, MPI smoke, chains, twins
+  (core-20261204-120457-48946e9, stopped by me in its 64-cell part, recorded failed); R4 rank tests at 32 cells, merged
+  MPI build = branch MPI build in 160 files (core-20261204-121624-19135a5). One rank: nothing changes without an
+  option; several ranks: `<scalar_field>` runs instead of stopping.
+- q0173 (OS with the mass record) read: OS-M (a), (d) held; (b), (c), (e) refuted (core-20261204-120106-cd3929e).
+- Delta D3 reference set made: core-20261204-130354-7ffe92b (outputs `scratch/core/delta_ref/`, 7.5 GB), table and
+  figure core-20261204-131923-ec501d3, records in `analysis/delta_ref/` (README says how to use it on Delta).
+- Predictions failed: P75-2's range (low end), OS-M (b), (c), (e), DR3 (both ends); DR4 held in data only (paths).
 
-## Texts
-RELEASE-v0.13.md rewritten (RELEASED; every clause FAILED AS WRITTEN with its numbers and the restatement with run
-ids); CHANGELOG section core-v0.13 final (the repair of potential = table first; options; formats; card checks; not
-done); interface texts in released form (`interfaces/{kick_second_order,noise_draws,table_potential,deposit,
-diagnostics,finder_stop,rng_6.2_noise_draws,tt_second_order}.md`); READY final (`analysis/release_v13/READY`, also in
-the exe directory); DISK.md batch-73 reading (2.342 TB; nothing deleted); NEXT_SOURCE row 8. Posts to E, A, C, orch.
+## Delta: card memory of core's runs (decision 0087 item 3; peak from the athena.*.log footers)
+| run | peak on one A100 | fits 40 GB? |
+|---|---:|---|
+| card check decks of sf-mpi (32^3, 1 and 2 ranks) | 1.2 GB | yes |
+| OS collapse with the mass record (C2 member n26, `release_v13/os_mass`) | 55.8 GB | NO: H200 or several cards |
+| planned: vacuum slice S2 tests, card checks at 32^3 | about 1 GB (expected) | yes |
+Any repeat of the C2 Oppenheimer-Snyder series on Delta needs more than 38 GB.
 
-## Pending
-- **q0173** (label core-os-mass, priority 2): the Oppenheimer-Snyder collapse with the mass record on the released
-  card executable, 0.4 card-hours asked; waiting (five jobs of the account in Slurm at entry). Prediction OS-M in
-  the journal (batch 73); smoke test core-20261203-035647-007c136.
-- The clerk: tag core-v0.13, copy interface texts, CLAUDE.md rows (post to orch).
-- No local run of this session is running; no process writes into the worktree.
+## Pending / open
+- Nothing in the card queue from core. No local run of this session is running.
+- Next source item: S2 (the vacuum slice of the F6 form with the constraints; NEXT_SOURCE row 2; decision 0087 item 8(c)).
+- Machine-neutral run scripts (0087 item 8(a), second half): not this session's.
+- Not done: consistent kicks, mesh mode equation, noise level 2 and refined meshes on several ranks; more than 8 ranks;
+  several cards (D9(d) on Delta); a fresh-card-build card run.
