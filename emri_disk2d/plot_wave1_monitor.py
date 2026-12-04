@@ -214,15 +214,17 @@ def main():
                 "ncell_flr_max": float(np.max(cm["ncell_flr"])),
             }
 
-    # Bottom-middle: Constant-Mdot outer feeding & accretion (const-nu vs const-alpha)
+    # Bottom-middle: Constant-Mdot outer feeding & accretion (const-nu vs const-alpha, all sink runs)
     ax = fig.add_subplot(gs_bot[0, 1])
     ax.axhline(1.0, color="k", lw=0.9, ls=":", label=r"Target $\dot{M}_0$")
     for cname, key, lab, col, ls in [
-        ("W1_q0_nu01_M16",         "Mdot_out",   r"$\dot{M}_{\rm out}$ ($q=0$, $\nu$)", "k", "--"),
-        ("W1_Q100_nu01_sink_M16",  "Mdot_bh1",   r"$\dot{M}_1$ ($Q=100$, $\nu$)",       cz.PAL["blue"], "-"),
-        ("W1_Q100_nu01_sink_M16",  "Mdot_sink2", r"$\dot{M}_2$ ($Q=100$, $\nu$)",       cz.PAL["blue"], ":"),
-        ("W1_Q100_alpha01_ss_M16", "Mdot_bh1",   r"$\dot{M}_1$ ($Q=100$, $\alpha$)",    cz.PAL["red"], "-"),
-        ("W1_Q100_alpha01_ss_M16", "Mdot_sink2", r"$\dot{M}_2$ ($Q=100$, $\alpha$)",    cz.PAL["red"], ":"),
+        ("W1_q0_nu01_M16",         "Mdot_out",   r"$\dot{M}_{\rm out}$ ($q=0$)",            "k",              "--"),
+        ("W1_Q50_nu01_sink_M16",   "Mdot_bh1",   r"$\dot{M}_1$ ($Q=50$, $\nu$, sink)",      cz.PAL["green"],  "-"),
+        ("W1_Q50_nu01_sink_M16",   "Mdot_sink2", r"$\dot{M}_2$ ($Q=50$, $\nu$, sink)",      cz.PAL["green"],  ":"),
+        ("W1_Q100_nu01_sink_M16",  "Mdot_bh1",   r"$\dot{M}_1$ ($Q=100$, $\nu$, sink)",     cz.PAL["blue"],   "-"),
+        ("W1_Q100_nu01_sink_M16",  "Mdot_sink2", r"$\dot{M}_2$ ($Q=100$, $\nu$, sink)",     cz.PAL["blue"],   ":"),
+        ("W1_Q100_alpha01_ss_M16", "Mdot_bh1",   r"$\dot{M}_1$ ($Q=100$, $\alpha$, sink)",  cz.PAL["red"],    "-"),
+        ("W1_Q100_alpha01_ss_M16", "Mdot_sink2", r"$\dot{M}_2$ ($Q=100$, $\alpha$, sink)",  cz.PAL["red"],    ":"),
     ]:
         cm = hsts.get(cname, {})
         if cm and key in cm:
@@ -230,20 +232,22 @@ def main():
             y = smooth_orbits(torb, cm[key] / MDOT0, win=2.0)
             ax.plot(torb, y, color=col, ls=ls, lw=1.6, label=lab)
     ax.set_xlim(0, max(orb_act, 10.0))
-    ax.set_ylim(-0.2, 4.0)
+    ax.set_ylim(0.0, 4.8)
     ax.set_xlabel(r"$t / T_{\rm orb}$"); ax.set_ylabel(r"$\dot{M} / \dot{M}_0$")
-    ax.set_title(r"Constant-$\dot{M}_0$ Feeding & $\nu$ vs $\alpha$")
-    ax.legend(frameon=False, ncol=1, loc="upper right", fontsize=7.5)
+    ax.set_title(r"Constant-$\dot{M}_0$ Feeding & Sink Accretion")
+    ax.legend(frameon=False, ncol=2, loc="upper right", fontsize=6.1, columnspacing=0.6, handlelength=1.6)
 
-    # Bottom-right: Normalized GR torque across Q and viscosity prescription
+    # Bottom-right: Normalized GR torque across Q and viscosity prescription (no-sink + all sink runs)
     ax = fig.add_subplot(gs_bot[0, 2])
     ax.axhline(0.0, color="k", lw=0.8, ls=":")
     for cname, lab, col, ls in [
-        ("W1_Q50_nu01_M16",        r"$Q=50$ ($\nu$)",         cz.PAL["red"], "-"),
-        ("W1_Q100_nu01_M16",       r"$Q=100$ ($\nu$)",        cz.PAL["blue"], "-"),
-        ("W1_Q1000_nu01_M16",      r"$Q=1000$ ($\nu$)",       cz.PAL["green"], "-"),
-        ("W1_Q1e4_nu01_M16",       r"$Q=10^4$ ($\nu$)",       cz.PAL["orange"], "-"),
-        ("W1_Q100_alpha01_ss_M16", r"$Q=100$ ($\alpha$, sink)", "#7B2CBF", "--"),
+        ("W1_Q50_nu01_M16",        r"$Q=50$ ($\nu$)",            cz.PAL["red"],    "-"),
+        ("W1_Q100_nu01_M16",       r"$Q=100$ ($\nu$)",           cz.PAL["blue"],   "-"),
+        ("W1_Q1000_nu01_M16",      r"$Q=1000$ ($\nu$)",          cz.PAL["green"],  "-"),
+        ("W1_Q1e4_nu01_M16",       r"$Q=10^4$ ($\nu$)",          cz.PAL["orange"], "-"),
+        ("W1_Q50_nu01_sink_M16",   r"$Q=50$ ($\nu$, sink)",      cz.PAL["red"],    "--"),
+        ("W1_Q100_nu01_sink_M16",  r"$Q=100$ ($\nu$, sink)",     cz.PAL["blue"],   "--"),
+        ("W1_Q100_alpha01_ss_M16", r"$Q=100$ ($\alpha$, sink)",  "#7B2CBF",        ":"),
     ]:
         cm = hsts.get(cname, {})
         if cm:
@@ -253,9 +257,10 @@ def main():
             ax.plot(torb, y, color=col, ls=ls, lw=1.6, label=lab)
     ax.set_xlim(0, max(orb_act, 10.0))
     ax.set_yscale("symlog", linthresh=0.1, linscale=0.5)
+    ax.set_ylim(-14.0, 16.0)
     ax.set_xlabel(r"$t / T_{\rm orb}$"); ax.set_ylabel(r"$T_{\rm grav,cut} / \Gamma_0$")
     ax.set_title(r"Normalized GR Torque ($M/16$, symlog)")
-    ax.legend(frameon=False, ncol=1, loc="lower right", fontsize=7.5)
+    ax.legend(frameon=False, ncol=2, loc="lower center", fontsize=6.1, columnspacing=0.7, handlelength=1.8)
 
     fname = f"wave1_M16_orb_{args.orbit:04d}.png"
     out_wt = FIG_LIVE_DIR / fname

@@ -617,11 +617,17 @@ def main():
         g0 = summary["pilot_cases"][cname]["gamma0_ttw"]
         y = smooth_orbits(torb, cm["T_grav_cut"] / g0, win_orbits=3.0)
         ax.plot(torb, y, color=col, lw=1.7, label=lab)
+    cms = hsts["P5_Q100_sink_M4"]
+    torbs = cms["time"] / T_ORB
+    g0s = summary["pilot_cases"]["P5_Q100_sink_M4"]["gamma0_ttw"]
+    ax.plot(torbs, smooth_orbits(torbs, cms["T_grav_cut"] / g0s, win_orbits=3.0),
+            color=cz.PAL["blue"], ls="--", lw=1.7, label=r"$Q=100$ (sink)")
     ax.set_xlim(0, 200)
     ax.set_yscale("symlog", linthresh=0.1, linscale=0.5)
+    ax.set_ylim(-10.0, 5.5)
     ax.set_xlabel(r"$t / T_{\rm orb}$"); ax.set_ylabel(r"$T_{\rm grav,cut} / \Gamma_0$")
     ax.set_title(r"Normalized Gravitational Torque ($R_{\rm H}$-cut, symlog)")
-    ax.legend(frameon=True, facecolor="white", framealpha=0.88, edgecolor="none", ncol=2, loc="lower right", fontsize=8.5)
+    ax.legend(frameon=False, ncol=3, loc="lower center", fontsize=7.4, columnspacing=0.8, handlelength=1.7)
 
     # Top-right: Mass-ratio scaling |T_grav| & |T_newt| vs Q (compared to q^2 Type-I law)
     ax = axes[0, 1]
@@ -637,13 +643,18 @@ def main():
     ax.loglog(qs_arr, tgr_plot, "o-", color=cz.PAL["blue"], lw=1.8, ms=6, label=r"$|\langle T_{\rm grav}\rangle|$ (GR)")
     ax.loglog(qs_arr, tnw_plot, "s--", color=cz.PAL["red"], lw=1.4, ms=5, label=r"$|\langle T_{\rm newt}\rangle|$ (Newt)")
     ax.loglog(qs_arr, tcut_plot, "^:", color=cz.PAL["green"], lw=1.4, ms=5, label=r"$|\langle T_{\rm grav,cut}\rangle|$")
+    st_s = summary["pilot_cases"]["P5_Q100_sink_M4"]
+    ax.loglog([st_s["Q"]], [abs(st_s["T_grav_avg"])], "o", mfc="none", mec=cz.PAL["blue"],
+              mew=1.6, ms=7.5, label=r"$|\langle T_{\rm grav}\rangle|$ (sink)")
+    ax.loglog([st_s["Q"]], [abs(st_s["T_grav_cut_avg"])], "^", mfc="none", mec=cz.PAL["green"],
+              mew=1.6, ms=7.5, label=r"$|\langle T_{\rm grav,cut}\rangle|$ (sink)")
     q_line = np.geomspace(40.0, 1.3e5, 80)
     ax.loglog(q_line, 1.0 * np.array([gamma0_ttw(1.0 / qv) for qv in q_line]),
               "k--", lw=1.2, alpha=0.75, label=r"$\Gamma_0 \propto Q^{-2}$")
     ax.set_xlabel(r"Mass ratio $Q = M_1 / M_2$")
     ax.set_ylabel(r"$|\langle T \rangle|$ (last 100 orbits)")
     ax.set_title(r"Torque Scaling vs Mass Ratio ($Q = 50 \ldots 10^5$)")
-    ax.legend(frameon=False, loc="lower left", fontsize=8.5)
+    ax.legend(frameon=False, loc="lower left", fontsize=7.8)
     cz.no_minor_labels(ax)
 
     # Bottom-left: Inner / outer / total torque decomposition for Q=100
@@ -659,10 +670,15 @@ def main():
             color="k", lw=1.8, label=r"$T_{\rm grav,tot}$")
     ax.plot(torb100, smooth_orbits(torb100, cm100["T_newt_tot"], 3.0),
             color=cz.PAL["orange"], lw=1.3, ls="--", label=r"$T_{\rm newt,tot}$")
+    ax.plot(torbs, smooth_orbits(torbs, cms["T_grav_tot"], 3.0),
+            color="#7B2CBF", lw=1.5, ls="-.", label=r"$T_{\rm grav,tot}$ (sink)")
+    ax.plot(torbs, smooth_orbits(torbs, cms["T_grav_cut"], 3.0),
+            color=cz.PAL["green"], lw=1.5, ls=":", label=r"$T_{\rm grav,cut}$ (sink)")
     ax.set_xlim(0, 200)
+    ax.set_ylim(-0.11, 0.34)
     ax.set_xlabel(r"$t / T_{\rm orb}$"); ax.set_ylabel(r"Torque $T$")
     ax.set_title(r"$Q=100$ Inner/Outer & GR-vs-Newtonian Torque")
-    ax.legend(frameon=False, ncol=2, loc="best", fontsize=8.5)
+    ax.legend(frameon=False, ncol=2, loc="upper right", fontsize=7.6)
 
     # Bottom-right: Accretion rates onto primary BH1 & secondary sink
     ax = axes[1, 1]
@@ -671,14 +687,15 @@ def main():
         torb = cm["time"] / T_ORB
         ax.semilogy(torb, np.maximum(smooth_orbits(torb, cm["Mdot_bh1"], 2.0), 1e-5),
                     color=col, ls=ls, lw=1.5, label=lab)
-    cms = hsts["P5_Q100_sink_M4"]
-    torbs = cms["time"] / T_ORB
+    ax.semilogy(torbs, np.maximum(smooth_orbits(torbs, cms["Mdot_bh1"], 2.0), 1e-5),
+                color=cz.PAL["blue"], lw=1.6, ls="--", label=r"$\dot{M}_1$ ($Q=100$, sink)")
     ax.semilogy(torbs, np.maximum(smooth_orbits(torbs, cms["Mdot_sink2"], 2.0), 1e-5),
-                color=cz.PAL["yellow"], lw=1.7, ls="-", label=r"$\dot{M}_{\rm sink,2}$ ($Q=100$)")
+                color=cz.PAL["yellow"], lw=1.7, ls="-", label=r"$\dot{M}_2$ ($Q=100$, sink)")
     ax.set_xlim(0, 200)
+    ax.set_ylim(5e-3, 1.2e-1)
     ax.set_xlabel(r"$t / T_{\rm orb}$"); ax.set_ylabel(r"$\dot{M}$")
     ax.set_title(r"Primary BH$_1$ & Secondary Sink Accretion Rates")
-    ax.legend(frameon=False, ncol=2, loc="upper right", fontsize=8.5)
+    ax.legend(frameon=False, ncol=2, loc="upper right", fontsize=7.6)
     cz.no_minor_labels(ax)
     save_pair(fig, "fig4_physics_torques_and_accretion")
 
