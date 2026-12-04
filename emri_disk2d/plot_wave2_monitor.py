@@ -144,58 +144,57 @@ def main():
     m1 = json.loads((WAVE1_DIR / "manifest.json").read_text())
     cases1 = {c["name"]: c for c in m1["cases"]}
 
-    # Top row: Q=100 across viscosity sweep: nu alpha0=0.03, nu alpha0=0.01, alpha=0.03
-    d_q100_n003 = load_bin(Path(cases2["W2_Q100_nu003_M16"]["dir"]), bin_idx)
-    d_q100_n001 = load_bin(Path(cases2["W2_Q100_nu001_M16"]["dir"]), bin_idx)
-    d_q100_a003 = load_bin(Path(cases2["W2_Q100_alpha003_ss_M16"]["dir"]), bin_idx)
-    # Bottom-left: Q=1000 low viscosity (nu alpha0=0.01) showing deep gap opening at low nu!
-    d_q1000_n001 = load_bin(Path(cases2["W2_Q1000_nu001_M16"]["dir"]), bin_idx)
-    orb_act = d_q100_n003["time"] / T_ORB
+    # 2x4 grid of all 8 concurrent Wave 2 viscosity-sweep runs:
+    # Row 0: const-nu sweep (Q=50 alpha0=0.03, Q=100 alpha0=0.03, Q=100 alpha0=0.01, Q=1000 alpha0=0.01)
+    # Row 1: alpha-disk sweep + Q=1000 alpha0=0.03 (aligned by Q)
+    panel_specs = [
+        [(0, 0, "W2_Q50_nu003_M16",       r"$Q=50$, $\nu$ ($\alpha_0=0.03$, sink)"),
+         (0, 1, "W2_Q100_nu003_M16",      r"$Q=100$, $\nu$ ($\alpha_0=0.03$, sink)"),
+         (0, 2, "W2_Q100_nu001_M16",      r"$Q=100$, $\nu$ ($\alpha_0=0.01$, sink)"),
+         (0, 3, "W2_Q1000_nu001_M16",     r"$Q=1000$, $\nu$ ($\alpha_0=0.01$)")],
+        [(1, 0, "W2_Q50_alpha01_ss_M16",  r"$Q=50$, $\alpha=0.10$ (sink)"),
+         (1, 1, "W2_Q100_alpha003_ss_M16",r"$Q=100$, $\alpha=0.03$ (sink)"),
+         (1, 2, "W2_Q1000_nu003_M16",     r"$Q=1000$, $\nu$ ($\alpha_0=0.03$)"),
+         (1, 3, "W2_Q1000_alpha01_ss_M16",r"$Q=1000$, $\alpha=0.10$")],
+    ]
+    bins_2d = {
+        cname: load_bin(Path(cases2[cname]["dir"]), bin_idx)
+        for row in panel_specs for _, _, cname, _ in row
+    }
+    orb_act = bins_2d["W2_Q100_nu003_M16"]["time"] / T_ORB
 
-    fig = plt.figure(figsize=(12.8, 8.1))
-    gs_top = GridSpec(1, 3, left=0.065, right=0.90, top=0.91, bottom=0.54, wspace=0.10)
-    gs_bot = GridSpec(1, 3, left=0.058, right=0.975, top=0.43, bottom=0.08, wspace=0.44)
-    fig.suptitle(rf"Wave 2 High-Res $M/16$ Viscosity Sweep (Constant-$\dot{{M}}_0$ Feeding, $t = {orb_act:.1f}\,T_{{\rm orb}}$, $32^2$ AMR)",
-                 fontsize=12.0, y=0.97)
+    fig = plt.figure(figsize=(14.4, 11.2))
+    gs_2d = GridSpec(2, 4, left=0.055, right=0.915, top=0.925, bottom=0.355, wspace=0.08, hspace=0.18)
+    cax_2d = fig.add_axes([0.928, 0.355, 0.015, 0.570])
+    gs_bot = GridSpec(1, 2, left=0.065, right=0.965, top=0.280, bottom=0.055, wspace=0.20)
+    fig.suptitle(rf"Wave 2 High-Res $M/16$ Viscosity Sweep (All 8 Runs, Constant-$\dot{{M}}_0$ Feeding, $t = {orb_act:.1f}\,T_{{\rm orb}}$, $32^2$ AMR)",
+                 fontsize=13.0, y=0.975)
 
     norm = LogNorm(vmin=2e-2, vmax=4.0)
-    im_top = None
-    for idx_t, (dat, qval, tit) in enumerate([
-        (d_q100_n003, 100.0, r"$Q=100$, const $\nu$ ($\alpha_0=0.03$)"),
-        (d_q100_n001, 100.0, r"$Q=100$, const $\nu$ ($\alpha_0=0.01$)"),
-        (d_q100_a003, 100.0, r"$Q=100$, $\alpha$-disk ($\alpha=0.03$)"),
-    ]):
-        ax = fig.add_subplot(gs_top[0, idx_t])
-        q = 1.0 / qval
-        rh = R_ORB * (q / 3.0) ** (1.0 / 3.0)
-        (x1, y1), (x2, y2), m1_bh = orbit_pos(dat["time"], q)
-        im_top = plot_amr(ax, dat, (-28, 28), (-28, 28), norm=norm, cmap=cz.CMAP["dens"])
-        ax.add_patch(Circle((0, 0), R_ORB, fill=False, ec="white", lw=0.55, ls=":", alpha=0.6))
-        ax.add_patch(Circle((x1, y1), 2.0 * m1_bh, fill=True, fc="black", ec="white", lw=0.9, zorder=5))
-        ax.add_patch(Circle((x2, y2), rh, fill=False, ec="cyan", lw=1.0, ls="--", zorder=6))
-        ax.set_xlabel(r"$x / M$")
-        if idx_t == 0:
-            ax.set_ylabel(r"$y / M$")
-        else:
-            ax.set_yticklabels([])
-        ax.set_title(tit, fontsize=10.5)
-    cax_top = fig.add_axes([0.915, 0.54, 0.016, 0.37])
-    cb_top = fig.colorbar(im_top, cax=cax_top, label=r"$\Sigma$")
-    cb_top.minorticks_on()
-
-    # Bottom-left: Q=1000 low viscosity (alpha0=0.01)
-    ax = fig.add_subplot(gs_bot[0, 0])
-    q = 1.0e-3
-    rh = R_ORB * (q / 3.0) ** (1.0 / 3.0)
-    (x1, y1), (x2, y2), m1_bh = orbit_pos(d_q1000_n001["time"], q)
-    im4 = plot_amr(ax, d_q1000_n001, (-28, 28), (-28, 28), norm=norm, cmap=cz.CMAP["dens"])
-    ax.add_patch(Circle((0, 0), R_ORB, fill=False, ec="white", lw=0.55, ls=":", alpha=0.6))
-    ax.add_patch(Circle((x1, y1), 2.0 * m1_bh, fill=True, fc="black", ec="white", lw=0.9, zorder=5))
-    ax.add_patch(Circle((x2, y2), rh, fill=False, ec="cyan", lw=1.0, ls="--", zorder=6))
-    ax.set_xlabel(r"$x / M$"); ax.set_ylabel(r"$y / M$")
-    ax.set_title(r"$Q=1000$, const $\nu$ ($\alpha_0=0.01$)", fontsize=10.5)
-    cb4 = cz.side_colorbar(fig, ax, im4, label=r"$\Sigma$", size="4.5%", pad=0.04)
-    cb4.minorticks_on()
+    im_last = None
+    for row in panel_specs:
+        for r, c, cname, tit in row:
+            ax = fig.add_subplot(gs_2d[r, c])
+            dat = bins_2d[cname]
+            qval = float(cases2[cname]["Q"])
+            q = 1.0 / qval
+            rh = R_ORB * (q / 3.0) ** (1.0 / 3.0)
+            (x1, y1), (x2, y2), m1_bh = orbit_pos(dat["time"], q)
+            im_last = plot_amr(ax, dat, (-28, 28), (-28, 28), norm=norm, cmap=cz.CMAP["dens"])
+            ax.add_patch(Circle((0, 0), R_ORB, fill=False, ec="white", lw=0.55, ls=":", alpha=0.6))
+            ax.add_patch(Circle((x1, y1), 2.0 * m1_bh, fill=True, fc="black", ec="white", lw=0.9, zorder=5))
+            ax.add_patch(Circle((x2, y2), rh, fill=False, ec="cyan", lw=1.0, ls="--", zorder=6))
+            if c == 0:
+                ax.set_ylabel(r"$y / M$")
+            else:
+                ax.set_yticklabels([])
+            if r == 1:
+                ax.set_xlabel(r"$x / M$")
+            else:
+                ax.set_xticklabels([])
+            ax.set_title(tit, fontsize=9.4)
+    cb_2d = fig.colorbar(im_last, cax=cax_2d, label=r"$\Sigma$")
+    cb_2d.minorticks_on()
 
     # Load histories (Wave 2 + Wave 1 reference for alpha0=0.10)
     hsts2 = {}
@@ -229,8 +228,8 @@ def main():
     _, cm_w1_q50_nu_sink = read_hst_safe(Path(cases1["W1_Q50_nu01_sink_M16"]["dir"]) / "emri_disk.user.hst")
     _, cm_w1_q1000_nu = read_hst_safe(Path(cases1["W1_Q1000_nu01_M16"]["dir"]) / "emri_disk.user.hst")
 
-    # Bottom-middle: Preferential accretion fraction f2(t) across all 8 sink runs (Q=100 & Q=50)
-    ax = fig.add_subplot(gs_bot[0, 1])
+    # Bottom-left: Preferential accretion fraction f2(t) across all 8 sink runs (Q=100 & Q=50)
+    ax = fig.add_subplot(gs_bot[0, 0])
     for cm, lab, col, ls in [
         (cm_w1_q100_nu,                           r"$Q=100$, $\nu$ ($\alpha_0=0.10$)", cz.PAL["blue"],   "-"),
         (hsts2.get("W2_Q100_nu003_M16", {}),      r"$Q=100$, $\nu$ ($\alpha_0=0.03$)", cz.PAL["green"],  "-"),
@@ -252,10 +251,10 @@ def main():
     ax.set_ylim(0.0, 1.05)
     ax.set_xlabel(r"$t / T_{\rm orb}$"); ax.set_ylabel(r"$f_2 = \dot{M}_2 / (\dot{M}_1 + \dot{M}_2)$")
     ax.set_title(r"Preferential Accretion $f_2$ (All Sink Runs)")
-    ax.legend(frameon=False, ncol=2, loc="lower right", fontsize=5.6, columnspacing=0.6, handlelength=1.6)
+    ax.legend(frameon=False, ncol=2, loc="lower right", fontsize=7.2, columnspacing=0.9, handlelength=1.9)
 
     # Bottom-right: Normalized GR torque T_cut / Gamma_0 across viscosity (Q=1000 + Q=100/50 sink runs)
-    ax = fig.add_subplot(gs_bot[0, 2])
+    ax = fig.add_subplot(gs_bot[0, 1])
     ax.axhline(0.0, color="k", lw=0.8, ls=":")
     for cm, qv, lab, col, ls in [
         (cm_w1_q1000_nu,                          1000.0, r"$Q=1000$, $\nu$ ($0.10$)", cz.PAL["blue"],   "-"),
@@ -279,11 +278,11 @@ def main():
             ax.plot(torb[mask], y, color=col, ls=ls, lw=1.5, label=lab)
     ax.set_xlim(0, max(orb_act, 10.0))
     ax.set_yscale("symlog", linthresh=0.03, linscale=0.5)
-    ax.set_ylim(-20.0, 2.5)
+    ax.set_ylim(-35.0, 2.5)
     ax.set_yticks([-10.0, -1.0, -0.1, 0.0, 0.1, 1.0])
     ax.set_xlabel(r"$t / T_{\rm orb}$"); ax.set_ylabel(r"$T_{\rm grav,cut} / \Gamma_0$")
     ax.set_title(r"Normalized GR Torque vs Viscosity ($M/16$)")
-    ax.legend(frameon=False, ncol=2, loc="lower center", fontsize=5.3, columnspacing=0.6, handlelength=1.6)
+    ax.legend(frameon=False, ncol=3, loc="lower center", fontsize=6.4, columnspacing=0.9, handlelength=1.8)
 
     fname = f"wave2_M16_orb_{args.orbit:04d}.png"
     out_wt = FIG_LIVE_DIR / fname
