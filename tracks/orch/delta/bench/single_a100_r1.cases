@@ -1,0 +1,11 @@
+# Single-card efficiency on one A100-SXM4-40GB (D10, round 1): MeshBlock 32^3 against 64^3.
+# Z4c vacuum puncture (no output) and the USR stochastic deck (paper B's inflection model, two draws,
+# dumps switched off by a late dump_dt) at 128^3 and 256^3. Cycles chosen for a few seconds to a minute.
+z4c_128_mb32  problems/tests/z4c_bench.athinput mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/nlim=60
+z4c_128_mb64  problems/tests/z4c_bench.athinput mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=60
+z4c_256_mb32  problems/tests/z4c_bench.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/nlim=30
+z4c_256_mb64  problems/tests/z4c_bench.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+sf_128_mb32   problems/scalar/usr_stochastic_draws.athinput mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/nlim=60 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
+sf_128_mb64   problems/scalar/usr_stochastic_draws.athinput mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=60 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
+sf_256_mb32   problems/scalar/usr_stochastic_draws.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 time/nlim=30 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
+sf_256_mb64   problems/scalar/usr_stochastic_draws.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
