@@ -372,3 +372,21 @@ compare_table.py found no file. A driver error, not a port result; d5.sh fixed, 
   MeshBlock 64^3, dumps off) on card $CARD. Predicted: all 8 taken within 60 s by 8 different
   cards and running at once; each exits 0 in 100 to 120 s; 8 manifests committed on delta/prod;
   the file STOP_24972991 ends the workers after their tasks.
+
+## 2026-12-04 07:46 CST, entry 16: P-queue outcome; prediction P-D8nd
+
+- P-queue, first try REFUTED by two set-up errors, neither in the workers. (1) nrpic-run refused orch runs
+  outside the main checkout ("registered from the main checkout"); on Delta the orchestrator works on
+  delta/* branches, so nrpic-run now allows orch runs from worktrees on delta/* (480d116f2; anta
+  unchanged). (2) The task's deck path was relative and _athena_job.sh changes to the run directory
+  (athena: "could not be opened", runs orch-20261204-134211-480d116 and 7 more, failed, exit 1).
+  Second try with absolute paths HOLDS: 8 tasks taken by the 8 workers of gpuc04 within seconds, one
+  per card, all 8 cards at 98 % with 3935 MiB each; 8 registered runs (orch-20261204-134321-8eaf18b
+  to -134350-91a3790) completed, exit 0, 1.765e7 to 1.780e7 zone-cycles/s each (alone: 1.78e7, so 8 at
+  once lose nothing); 8 manifests on delta/prod, pushed. The queue-and-worker pipeline is ready for
+  production ensembles. Registration takes about 3 s per run (the owner lock), negligible.
+- P-D8nd (D8, noise_draws list): Delta copy `tracks/orch/delta/lists/noise_draws.card.list` (anta's
+  examples directory replaced by problems/scalar/, sha256 of the 4 decks and 2 mode files found in
+  anta's records). Card half on gpuc04 with the release card build (run_cases.sh, registered), processor
+  twins with nd_card_runs.py on the processor lane, judged by nd_card.py with its default factor 10:
+  VERDICT PASS.
