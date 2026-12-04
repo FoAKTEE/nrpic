@@ -10,6 +10,7 @@
 # A task is a bash file in pending/ (enqueued with tracks/orch/delta/enqueue.sh). Headers read:
 #   # walltime_s: N     the task is taken only if the job has N + 300 s left (default 3300)
 #   # cards: 1          only single-card tasks exist so far
+#   # gpu: a100|h200|any the card kind the task needs (default any); the worker exports GPU_KIND
 # Tasks are taken in the sorted order of their names (prefix a priority: 10-..., 50-...). The
 # task runs with cwd = $PROD (the production worktree, default <repo>/wt/prod), environment
 # CARD (the card index), CUDA_VISIBLE_DEVICES=$CARD, TASK (its name), SLURM job id in TASK_JOB.
@@ -47,16 +48,19 @@ worker() {  # <card>
   echo "$(date -Is) card $card: worker of job $JOB on $(hostname -s), end $(date -d @"$end" -Is)" >> "$wlog"
   while :; do
     [[ -e $QUEUE/STOP_ALL || -e $QUEUE/STOP_$JOB ]] && { echo "$(date -Is) card $card: STOP" >> "$wlog"; return 0; }
-    local left=$(( end - $(date +%s) )) f= w
+    local left=$(( end - $(date +%s) )) f= w k
     for t in $(ls "$QUEUE/pending" 2>/dev/null | sort); do
       w=$(sed -n 's/^# walltime_s: *\([0-9]*\).*/\1/p' "$QUEUE/pending/$t" 2>/dev/null | head -1)
       (( ${w:-3300} + 300 < left )) || continue
+      k=$(sed -n 's/^# gpu: *\([a-z0-9]*\).*/\1/p' "$QUEUE/pending/$t" 2>/dev/null | head -1)
+      [[ -z $k || $k == any || $k == "$GPU_KIND" ]] || continue
       if mv "$QUEUE/pending/$t" "$QUEUE/running/$JOB.$card"__"$t" 2>/dev/null; then f=$t; break; fi
     done
     if [[ -z $f ]]; then sleep 60; continue; fi
     cur=$JOB.$card"__"$f
     echo "$(date -Is) card $card: start $f" >> "$wlog"
-    ( cd "$PROD" && CARD=$card CUDA_VISIBLE_DEVICES=$card TASK=$f TASK_JOB=$JOB exec setsid bash "$QUEUE/running/$cur" ) \
+    ( cd "$PROD" && CARD=$card CUDA_VISIBLE_DEVICES=$card GPU_KIND=$GPU_KIND TASK=$f TASK_JOB=$JOB \
+        exec setsid bash "$QUEUE/running/$cur" ) \
       > "$QUEUE/logs/$f.$JOB.$card.log" 2>&1 &
     child=$!; wait "$child"; local rc=$?; child=
     if (( rc == 0 )); then mv "$QUEUE/running/$cur" "$QUEUE/done/$cur"
@@ -67,7 +71,11 @@ worker() {  # <card>
 }
 
 if [[ -n ${CUDA_VISIBLE_DEVICES:-} ]]; then IFS=, read -ra cards <<< "$CUDA_VISIBLE_DEVICES"
-else mapfile -t cards < <(nvidia-smi --query-gpu=index --format=csv,noheader); fi
+else mapfile -t cards < <(nvidia-smi --query-gpu=index --format=csv,noheader 2>/dev/null); fi
+(( ${#cards[@]} > 0 )) || { echo "node_worker: no card on $(hostname -s)"; exit 0; }
+case $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1) in
+  *H200*) GPU_KIND=h200 ;; *A100*) GPU_KIND=a100 ;; *) GPU_KIND=other ;; esac
+export GPU_KIND
 pids=()
 for c in "${cards[@]}"; do worker "$c" & pids+=($!); done
 trap 'kill -TERM "${pids[@]}" 2>/dev/null; wait' TERM INT
