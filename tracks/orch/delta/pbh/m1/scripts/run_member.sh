@@ -12,8 +12,10 @@ DECK=$(realpath "$1"); OUT=$2; shift 2
 mkdir -p "$OUT"
 OUT=$(realpath "$OUT")
 cd "$ROOT" || exit 1
-nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader,nounits > "$OUT/gpu_before.csv" 2>&1
-( while true; do nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null | tr '\n' ' '; echo; sleep 2; done ) > "$OUT/gpu_mem.csv" &
+# with CUDA_VISIBLE_DEVICES set (card queue) only that card is sampled
+SEL=""; [ -n "${CUDA_VISIBLE_DEVICES:-}" ] && SEL="-i ${CUDA_VISIBLE_DEVICES}"
+nvidia-smi $SEL --query-gpu=index,name,memory.used,memory.total --format=csv,noheader,nounits > "$OUT/gpu_before.csv" 2>&1
+( while true; do nvidia-smi $SEL --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null | tr '\n' ' '; echo; sleep 2; done ) > "$OUT/gpu_mem.csv" &
 SAMPLER=$!
 t0=$(date +%s.%N)
 "$EXE" -i "$DECK" -d "$OUT" "$@" > "$OUT/athena.log" 2>&1

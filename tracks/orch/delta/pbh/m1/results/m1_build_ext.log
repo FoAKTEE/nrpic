@@ -1,0 +1,112 @@
+# nrpic-run orch-20261204-152930-a631164 start=2026-12-04T15:29:39Z host=delta cwd=/work/hdd/bfvt/hwang57/nrpic/wt/pbh-m1
+# cmd: python3 tracks/orch/delta/pbh/m1/scripts/m1_build.py $NRPIC_RUN_DIR --amps 1.5e-2,2e-2 --workers 16
+# argv after $NRPIC_RUN_DIR/$NRPIC_RUN_ID: python3 tracks/orch/delta/pbh/m1/scripts/m1_build.py /work/hdd/bfvt/hwang57/nrpic/scratch/orch/orch-20261204-152930-a631164 --amps 1.5e-2,2e-2 --workers 16
+[  59.0s] 1.5e-2: dN = 2.0711 V x 0.997845 peak 1.500000e-02 at 4.25945 k_ref; N_cross = 1.44954 N* = 0.06295 (formula 0.06324) N_f = 7.2218
+[  63.7s] 1.5e-2: table 12223 nodes, max |d eta| 1.90e-07 (2h: 1.53e-06)
+[ 402.1s] 1.5e-2: 3414 shells; freeze (last e-fold) 4.00e-03; table/model shell factor 1.76e-08
+[ 403.0s] 1.5e-2 n_max 32: sigma_zeta 0.16642 sigma_Cl 0.16975 at r k_p = 3.222, sigma_Cbar 0.12906 at 2.888; nu_c shell 5.14, profile avg 6.84122586369231, profile shell 5.625992130092999, shell delta_c(q) 6.767014653027383
+[ 404.2s] 1.5e-2 n_max 64: sigma_zeta 0.17014 sigma_Cl 0.17293 at r k_p = 3.182, sigma_Cbar 0.12911 at 2.883; nu_c shell 5.04, profile avg 6.888401874353283, profile shell 5.6470037230346914, shell delta_c(q) 6.415626218248233
+[  54.4s] 2e-2: dN = 2.1073 V x 0.996369 peak 2.000000e-02 at 4.25978 k_ref; N_cross = 1.44962 N* = 0.06303 (formula 0.06332) N_f = 7.2219
+[  59.3s] 2e-2: table 13253 nodes, max |d eta| 1.65e-07 (2h: 1.31e-06)
+[ 556.1s] 2e-2: 3414 shells; freeze (last e-fold) 4.00e-03; table/model shell factor 1.54e-08
+[ 557.0s] 2e-2 n_max 32: sigma_zeta 0.19218 sigma_Cl 0.19602 at r k_p = 3.222, sigma_Cbar 0.14903 at 2.888; nu_c shell 4.45, profile avg 5.924457219654432, profile shell 4.872052307616427, shell delta_c(q) 5.860822371884869
+[ 558.2s] 2e-2 n_max 64: sigma_zeta 0.19648 sigma_Cl 0.19970 at r k_p = 3.182, sigma_Cbar 0.14909 at 2.883; nu_c shell 4.37, profile avg 5.965332163403441, profile shell 4.890261326669369, shell delta_c(q) 5.556161108221374
+{
+ "1.5e-2": {
+  "delta_n": 2.0710664651261474,
+  "n_star": 0.06294928817978897,
+  "n_f": 7.221832371539461,
+  "kp": 4.259450563504034,
+  "tlim": 7.160942882565733,
+  "table_nodes": 12223,
+  "bg": {
+   "h": {
+    "max_abs_deta": 1.9015181629278288e-07,
+    "at_N": 2.147973986208293,
+    "max_rel_dphidn": 2.8670008589415374e-09,
+    "max_rel_H": 1.63202784619898e-14
+   },
+   "2h": {
+    "max_abs_deta": 1.5330321820883341e-06,
+    "at_N": 2.131866499270734,
+    "max_rel_dphidn": 4.251303509228421e-08,
+    "max_rel_H": 1.1102230246251565e-14
+   }
+  },
+  "gauss": {
+   "128": {
+    "var_zeta": 0.027695752389856318,
+    "sigma_cl": 0.16974961368524485,
+    "sigma_cbar": 0.12906436798662194,
+    "r_shell_kp": 3.2215240921152843,
+    "r0_bar_kp": 2.8884165728511544,
+    "nu_c_shell_direct": {
+     "0.4": 2.886953790248084,
+     "0.5": 3.927353071346726,
+     "0.587": 5.13943068221547
+    }
+   },
+   "256": {
+    "var_zeta": 0.028949090858137384,
+    "sigma_cl": 0.17292815738265566,
+    "sigma_cbar": 0.12910953564619262,
+    "r_shell_kp": 3.1819179436350233,
+    "r0_bar_kp": 2.8830437146907544,
+    "nu_c_shell_direct": {
+     "0.4": 2.8338895067120955,
+     "0.5": 3.8551655020036195,
+     "0.587": 5.044964256096746
+    }
+   }
+  }
+ },
+ "2e-2": {
+  "delta_n": 2.1072986987425546,
+  "n_star": 0.06302632262921809,
+  "n_f": 7.22190940598889,
+  "kp": 4.259778257001295,
+  "tlim": 7.160941458173916,
+  "table_nodes": 13253,
+  "bg": {
+   "h": {
+    "max_abs_deta": 1.645410754314014e-07,
+    "at_N": 2.1910043191578805,
+    "max_rel_dphidn": 2.7179962724943607e-09,
+    "max_rel_H": 3.7192471324942744e-14
+   },
+   "2h": {
+    "max_abs_deta": 1.312370740746971e-06,
+    "at_N": 2.2500651045955977,
+    "max_rel_dphidn": 3.441192641950863e-08,
+    "max_rel_H": 3.1308289294429414e-14
+   }
+  },
+  "gauss": {
+   "128": {
+    "var_zeta": 0.03693406559567127,
+    "sigma_cl": 0.19602388029048418,
+    "sigma_cbar": 0.14903415833298478,
+    "r_shell_kp": 3.2215697295216894,
+    "r0_bar_kp": 2.8882866727388454,
+    "nu_c_shell_direct": {
+     "0.4": 2.499997907885283,
+     "0.5": 3.400946178999954,
+     "0.587": 4.450561694704506
+    }
+   },
+   "256": {
+    "var_zeta": 0.03860621846306382,
+    "sigma_cl": 0.19969606917492666,
+    "sigma_cbar": 0.14908635435524503,
+    "r_shell_kp": 3.1819587882413476,
+    "r0_bar_kp": 2.882916512526474,
+    "nu_c_shell_direct": {
+     "0.4": 2.454025723423184,
+     "0.5": 3.338406556629266,
+     "0.587": 4.368720808940735
+    }
+   }
+  }
+ }
+}
+# exit=0 end=2026-12-04T15:47:39Z

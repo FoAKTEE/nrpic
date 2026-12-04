@@ -20,3 +20,15 @@ $128^3$, 505\,s at $192^3$, about 26\,min at $256^3$; weak scaling of Z4c 1.02 t
 0.92 on two four-card nodes over Slingshot; eight independent members per node without interference.
 H200: \tbd{benchmarks queued for the H200 hour}. The stochastic deck on several cards waits for
 core-v0.14 (D9(d)); $384^3$ needs about 90\,GB, i.e.\ one H200.
+
+\paragraph*{M1 members on one card.} Whole $128^3$ members at the first four amplitudes and three more seeds
+at $P_{\max}=10^{-2}$ (runs orch-20261204-135738-3535433, -143355-3bf428d): exit 0, 584 cycles, $79$--$89$\,s,
+$0.022$ card-hours, $3969$\,MiB, $537$\,MB of dumps; $\langle|\mathcal H|/[\mathcal H]\rangle\le2.9\times10^{-11}$;
+$\langle|\mathcal M|/[\mathcal M]\rangle$ peaks at the end of USR at $0.012$, $0.016$, $0.024$, $0.033$
+($\propto P_{\max}^{0.45}$, second order) and ends at $3\times10^{-4}$ to $10^{-3}$. First-order $\zeta$ of the
+last dump against the mode file per wave vector: $\langle|c_{\bm n}|^2/|X_q|^2\rangle=0.9989$ over the $17\,076$
+vectors with $|\bm n|\le16$ (four seeds: $0.991$ to $1.008$); the code's own mode functions agree with the
+table's to $7\times10^{-4}$. $256^3$ ($n_{\max}=64$): $1.44$\,s per cycle ($1.17\times10^7$ zone-cycles/s
+against $1.55\times10^7$ at $128^3$), $0.47$ card-hours per member, $27.4$--$28.9$\,GB
+(run orch-20261204-140401-6b384f7, 600-cycle caps; \tbd{whole member: card queue task
+30-pbhm1-whole256-p1e-2}). By zones, $384^3$ needs $92$--$98$\,GB (one H200) and $512^3$ about $220$\,GB.

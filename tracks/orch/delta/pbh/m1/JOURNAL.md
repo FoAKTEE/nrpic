@@ -491,3 +491,301 @@ the 1e-2 ensemble measures, and it decides whether screening alone can give a be
   beyond 5.5 sigma, unexplained; (2) the nu_c "with the map" applies a local map to a mean profile, an
   estimate, not a derivation; (3) the residual of the map test is attributed to binning by an estimate only;
   (4) cosmetic: two figures have a y label longer than the panel.
+
+## Entry 9 (2026-12-04 09:20 CST): second brief (coordinator, 09:14): two more amplitudes, the whole 256^3 member, the tail deficit, labels; predictions before the runs
+
+Coordinator's decisions (orchestrator journal entry 31): amplitude grid 1e-3, 2e-3, 5e-3, 1e-2, 1.5e-2, 2e-2;
+the 384^3 leg goes to one H200 (the stochastic source runs on one rank in core-v0.13), so the 1-against-4-card
+test of entry 7.2 is NOT done. Card work goes through the card queue (`AGENT_RULES.md`).
+
+**Whole 256^3 member**: enqueued 09:17 as `30-pbhm1-whole256-p1e-2` (card queue, registered inside). Prediction
+unchanged: end of entry 6.4. `run_member.sh` now samples only the task's card (`nvidia-smi -i $CUDA_VISIBLE_DEVICES`).
+
+**Bug found before the new build**: `tag_of(1.5e-2)` gave "2e-2" (one significant digit): the tag is now the
+shortest mantissa ("1.5e-2"); the four old tags are unchanged.
+
+**P-M1-11 (build at 1.5e-2 and 2e-2)**. Delta N_USR = 2.6 + 0.29 log10 P = 2.0711 and 2.1073; N* = 0.0629 to
+0.0632, N_f = 7.2218 to 7.2222; table background max |d eta| below 3e-7, code homogeneous runs below 1.5e-6
+(criterion 1e-3 both); sigma[Cbar_l](r0) = 1.0540 sqrt(P) = 0.1291 and 0.1491 (+-0.0002), r0 k_p = 2.88 to 2.89;
+linear theory scales, so nu_c x sigma is the constant of entry 4: Gaussian averaged nu_c = 0.8830/sigma = 6.84
+and 5.92 (n_max 32; +0.06 at n_max 64), shell delta_c(q) 6.77 / 6.42 and 5.86 / 5.56, shell 0.587 5.63 and
+4.87. Refuted by 1 per cent on any of these.
+
+**P-M1-12 (one-patch at 1.5e-2 and 2e-2)**. The map is amplitude independent, so nu_c(map) x sigma = 0.6665
+(n_max 32) and 0.6738 (64): nu_c(map, averaged) = 5.16 / 5.22 and 4.47 / 4.52 (refuted by 1 per cent).
+sigma_lin (n_max 64) = 0.1706 and 0.1970; skewness 1.5 sigma = 0.256 and 0.295 (+-0.01); median on the map within
+1.2 per cent as before. NEW regime: the pole zeta_G = 2 is 11.7 sigma away at 1.5e-2 and 10.15 sigma (n_max 64;
+10.4 at n_max 32) at 2e-2, inside the reach of the nu = 8 tilt: trapped patches (no crossing: N = nan) are
+predicted, about Q(2.15) = 1.6 per cent of the nu = 8 batch at 2e-2, n_max 64 (1600 +- 300 paths; 900 at
+n_max 32) and about 10 paths at 1.5e-2; their weighted probability about Q(10.15) = 1.6e-24 and Q(11.7) = 6e-32.
+If there are none at 2e-2 the pole of the map is not where the argument puts it.
+
+**P-M1-13 (the tail deficit: binning, tilt, or physics?)**. It is none of the three, [BACKGROUND argument, to
+be tested]: it is a first-order bias of the STEP in the linear amplitude. `langevin()` adds the increment after
+the drift of the step, at N + dN, but `band_noise` evaluated its covariance at N (Q = R phi_N(N)). In the last
+stage phi_N grows as e^{0.5 N}, so a kick Q of e-fold N applied at N + dN is worth zeta = Q/phi_N(N + dN) =
+R e^{-0.5 dN}: sigma_effective = sigma_injected (1 - dN/2) = 1 - 1.0e-3 at dN = 2e-3. A deficit d in sigma lowers
+the tail at linear height nu by nu^2 d: 4 per cent at nu = 6.4, 6 per cent at 7.8, as seen (entry 6.2: from the
+measured ratios d = 0.7e-3 to 1.1e-3), and T3's variance over the injected one, 0.9970 to 0.9985 +- 0.0013, is the
+same number. Binning cannot be it (the tail is a weighted count, no bins); the tilt is tested separately.
+Test T4 (`test_onepatch_table.py --only t4`, amplitude x 0.01 so the system is linear; slope b of zeta on S1
+over sigma_injected, known to 1e-6 because the correlation is 1 - 1e-8): with the covariance at the START of
+the step, b - 1 = e^{-dN/2} - 1 = -2.0e-3, -1.0e-3, -5.0e-4, -2.5e-4 at dN = 4e-3, 2e-3, 1e-3, 5e-4, each within
+1.5e-4; with the covariance at the END of the step (new option `kick_at="end"`, now the default) |b - 1| below
+1.5e-4 at dN <= 2e-3. Refuted if b - 1 does not scale with dN, or if "end" does not remove it: then it is physics
+of the sigma = 0.01 window and stays open.
+Tilt test (in the rerun of the reference with `kick_at="end"`, all six amplitudes): mean weight 1 within 3 s.e.
+in every case, and for P_max = 1e-2, n_max = 64 a second run with tilts nu = 0, 3, 5, 7, 9 gives the same tail at
+x = 6, 8, 10 within 3 combined s.e. Prediction for the corrected reference: tail over the pure map within
++-2 per cent at x <= 8 and +-4 per cent at x = 10 for all cases (was 0.92 to 0.98).
+The first version of the reference stays on record as `results/onepatch_m1_v1.json` (run
+`orch-20261204-141837-ee45900`); `results/onepatch_m1.json` keeps its path and becomes the corrected one.
+
+## Entry 10 (2026-12-04 09:55 CST): outcomes: the step bias (T4), the build at 1.5e-2 and 2e-2
+
+### 10.1 P-M1-13, test T4 (run `orch-20261204-152940-5ffb5d7`, exit 0; `results/onepatch_tests_t4.json`): CONFIRMED
+
+Slope b of zeta on the linear height over sigma_injected, amplitude x 0.01, 48 000 patches (error of b 7e-7):
+
+| dN | covariance at the START of the step: b - 1 | predicted e^{-dN/2} - 1 | covariance at the END: b - 1 |
+|---|---|---|---|
+| 4e-3 | -1.9944e-3 | -1.9980e-3 | +3.4e-6 |
+| 2e-3 | -0.9941e-3 | -0.9995e-3 | +5.5e-6 |
+| 1e-3 | -0.4956e-3 | -0.4999e-3 | +4.3e-6 |
+| 5e-4 | -0.2448e-3 | -0.2500e-3 | +5.2e-6 |
+
+The deficit is proportional to the step with the predicted coefficient 1/2 (residual +5e-6, independent of
+dN: the genuine difference between the injected and the late-time amplitude, of the order of (k_sigma/aH)^2
+= 1e-4 times a small number), and evaluating the covariance where the kick is applied removes it. So the 2 to
+8 per cent tail deficit of entry 6.2 was NOT binning, NOT the tilt and NOT physics: it was a first-order step
+bias of my solver (sigma low by dN/2 = 1.0e-3, i.e. nu^2 x 1e-3 in the log of the tail). `band_noise` now
+defaults to `kick_at="end"`. Affected, all by this one factor: the registered T3 (its "variance over injected"
+0.9970 to 0.9985 is this bias; its criterion against the band integral was met regardless) and the first
+version of the M1 reference (tails low by 2 to 8 per cent beyond 5.5 sigma; medians and map unaffected at the
+level shown). T1 (flat well, no drift) and T2 (deterministic) are not affected. The corrected reference is
+being rerun (entry 11).
+
+### 10.2 P-M1-11, build at 1.5e-2 and 2e-2 (run `orch-20261204-152930-a631164`, exit 0): as predicted
+
+| P_max | Delta N_USR | V rescale | N* | eta_H(N*) | N_f | tlim | table nodes | max abs d eta (h; 2h) |
+|---|---|---|---|---|---|---|---|---|
+| 1.5e-2 | 2.0711 | 0.997845 | 0.06295 | 1.968 | 7.2218 | 7.1609 | 12223 | 1.9e-7; 1.5e-6 |
+| 2e-2 | 2.1073 | 0.996369 | 0.06303 | 1.968 | 7.2219 | 7.1609 | 13253 | 1.6e-7; 1.3e-6 |
+
+| P_max | sigma_zeta (32 / 64) | sigma[C_l] max | sigma[Cbar_l](r0) | r0 k_p | nu_c averaged | nu_c shell 0.587 | nu_c shell delta_c(q) | Q_Gauss(nu_c averaged) |
+|---|---|---|---|---|---|---|---|---|
+| 1.5e-2 | 0.16642 / 0.17014 | 0.16975 / 0.17293 | 0.12906 / 0.12911 | 2.888 / 2.883 | 6.841 / 6.888 | 5.626 / 5.647 | 6.767 / 6.416 | 3.9e-12 / 2.8e-12 |
+| 2e-2 | 0.19218 / 0.19648 | 0.19602 / 0.19970 | 0.14903 / 0.14909 | 2.888 / 2.883 | 5.924 / 5.965 | 4.872 / 4.890 | 5.861 / 5.556 | 1.6e-9 / 1.2e-9 |
+
+Predictions: sigma[Cbar_l] 0.1291 and 0.1491 (measured 0.12906, 0.14903); nu_c averaged 6.84 and 5.92 (6.841,
+5.924); delta_c(q) 6.77 / 6.42 and 5.86 / 5.56 (6.767 / 6.416, 5.861 / 5.556); shell 0.587: 5.63, 4.87 (5.626,
+4.872). All within 0.1 per cent: linear theory scales exactly, as it must. var(Cbar_l)/P_max = 1.1106 / 1.1113.
+Shell factors table against model 1.5e-8; freeze 4.0e-3. Files: `inputs/p1.5e-2/`, `inputs/p2e-2/`, four decks,
+`results/m1_build_ext.json`, and the six amplitudes merged in `results/m1_build.json`.
+
+## Entry 11 (2026-12-04 10:20 CST): outcomes: background at 1.5e-2 and 2e-2, the corrected one-patch reference at six amplitudes, the tilt test, the figures
+
+Runs: homogeneous code runs and reading `orch-20261204-154924-e8b0261` (exit 0; `results/bg_check_ext.json`,
+`fig/fig_bg_runs_ext.png`); corrected reference `orch-20261204-154508-6fa01bf` (1e-3 to 1e-2) and
+`orch-20261204-154849-60e9037` (1.5e-2, 2e-2, and the tilt test in `tilt/`), merged with the v1 schema into
+`results/onepatch_m1.json` (run ids in `results/onepatch_m1.runid`; first version kept as
+`results/onepatch_m1_v1.json`; tilt test `results/onepatch_m1_tilt.json`); figures `orch-20261204-161048-e348344`
+(a first try `orch-20261204-160904-6757665` FAILED with a KeyError: I had put a run-id key into the merged json,
+which would also have broken other readers; removed) and `orch-20261204-161344-4ad22ef` (test figure redrawn
+from the json of run `orch-20261204-141822-3921fc1`, nothing rerun). I ran three steps at once (16 + 16 + 4
+cores) from 09:49 to 10:07 on the shared node: more than the 16 of my brief; noted.
+
+- **P-M1-11, code background: PASSED.** max |eta_run - eta_input| = 1.29e-6 and 1.43e-6 at the 128^3 step,
+  2.4e-7 and 2.3e-7 at the 256^3 step (prediction below 1.5e-6; criterion 1e-3); N at tlim = N_f to 2.2e-8.
+- **P-M1-13, corrected reference: PASSED, with one case 0.8 per cent outside my band.** Tail over the pure map
+  at x = 4, 5.5, 7, 8, 8.5, 10, all twelve cases: 0.978 to 1.028 (was 0.92 to 1.00), no trend with x. Prediction
+  +-2 per cent at x <= 8: eleven cases inside; 5e-3 at n_max 64 reads 1.024 and 1.028 at x = 5.5 and 8 (s.e. 0.8
+  per cent; the entries of one case share their sample). Mean weights 0.9987 to 1.0023 +- 0.0024.
+- **Tilt test: PASSED.** P_max = 1e-2, n_max 64, tilts 0, 3, 5, 7, 9 against 0, 2, 4, 6, 8: the tail at x = 4, 6,
+  8, 10 is 2.200e-4, 4.205e-7, 3.831e-10, 2.615e-13 against 2.196e-4, 4.219e-7, 3.806e-10, 2.609e-13:
+  z = -0.2, +0.3, -0.6, -0.2. Mean weight 0.9997 +- 0.0026.
+- **P-M1-12, new amplitudes: PASSED.** nu_c (map, averaged) 5.164 / 5.219 and 4.472 / 4.520 (predicted 5.16 /
+  5.22, 4.47 / 4.52). Skewness 0.247 / 0.264 and 0.303 / 0.308 (1.5 sigma = 0.251 / 0.256, 0.289 / 0.296).
+  Trapped patches at 2e-2: 1571 (n_max 64; predicted 1600 +- 300) and 910 (n_max 32; predicted 900), weighted
+  probability 1.66e-24 and 1.6e-25 (predicted Q(10.15) = 1.6e-24); at 1.5e-2: 10 and 5 paths (predicted about
+  10), 3e-32 and 3e-33. The pole of the map is where the argument puts it: zeta_G = 2.
+
+The corrected reference (tilts 0, 2, 4, 6, 8 x 1e5 patches; sigma = 0.01; lattice density of states; kick at
+the end of the step; n_max = 64 unless said):
+
+| P_max | sigma_lin (32 / 64) | skewness | P(x > 4) | P(x > 6) | P(x > 8) | Gaussian at 8 | P(8)/map |
+|---|---|---|---|---|---|---|---|
+| 1e-3 | 0.04304 / 0.04399 | 0.063 | 6.26e-5 | 9.05e-9 | 1.02e-13 | 6.2e-16 | 0.993 |
+| 2e-3 | 0.06091 / 0.06226 | 0.088 | 8.10e-5 | 2.06e-8 | 6.44e-13 | | 0.988 |
+| 5e-3 | 0.09633 / 0.09847 | 0.146 | 1.32e-4 | 9.42e-8 | 1.74e-11 | | 1.028 |
+| 1e-2 | 0.13628 / 0.13930 | 0.213 | 2.20e-4 | 4.22e-7 | 3.81e-10 | | 1.004 |
+| 1.5e-2 | 0.16699 / 0.17070 | 0.264 | 3.12e-4 | 1.19e-6 | 2.97e-9 | | 1.005 |
+| 2e-2 | 0.19285 / 0.19713 | 0.308 | 4.14e-4 | 2.59e-6 | 1.36e-8 | | 0.991 |
+
+(x = (zeta - <zeta>)/sigma_lin; s.e. 0.7 to 0.9 per cent.) nu_c with and without the map (mean profile
+conditioned on Cbar_l(0; r0); n_max 32 / 64):
+
+| P_max | averaged, Gaussian | averaged, map | shell delta_c(q), Gaussian | shell delta_c(q), map | shell 0.587, Gaussian | shell 0.587, map | Q_Gauss(nu_c averaged map) |
+|---|---|---|---|---|---|---|---|
+| 1e-3 | 26.51 / 26.69 | 20.02 / 20.23 | 26.17 / 24.84 | 21.58 / 21.37 | 21.81 / 21.89 | 19.77 / 19.81 | 2e-89 |
+| 2e-3 | 18.74 / 18.87 | 14.15 / 14.30 | 18.52 / 17.57 | 15.27 / 15.10 | 15.42 / 15.47 | 13.98 / 14.00 | 1e-45 |
+| 5e-3 | 11.85 / 11.93 | 8.95 / 9.04 | 11.72 / 11.11 | 9.66 / 9.55 | 9.75 / 9.78 | 8.84 / 8.85 | 1.8e-19 |
+| 1e-2 | 8.38 / 8.44 | 6.33 / 6.39 | 8.29 / 7.86 | 6.83 / 6.76 | 6.89 / 6.92 | 6.25 / 6.26 | 1.2e-10 |
+| 1.5e-2 | 6.84 / 6.89 | 5.16 / 5.22 | 6.77 / 6.42 | 5.58 / 5.52 | 5.63 / 5.65 | 5.10 / 5.11 | 1.2e-7 |
+| 2e-2 | 5.92 / 5.97 | 4.47 / 4.52 | 5.86 / 5.56 | 4.83 / 4.78 | 4.87 / 4.89 | 4.42 / 4.43 | 3.9e-6 |
+
+The map changes sigma-independent profile numbers only: at the averaged threshold with the map
+r_m k_p = 2.35 (2.44 Gaussian), C(r_m) = 0.591 (0.639), zeta(0) = 0.74 (0.82), q = 8 (16 to 20). The nu_c with
+the map are unchanged by the step correction (they do not use the Monte Carlo). They remain an ESTIMATE: a
+local map applied to a mean profile.
+
+Figures seen. `fig_sigma`: six amplitudes on one curve in all panels, the third panel's label now inside
+("C(r) (solid), zeta_bar(r) (dotted) at nu_c"). `fig_onepatch_m1`: six tails fan out above the Gaussian, points
+on the map's lines down to 1e-19; the medians follow the black curve up to zeta = 5.8 at zeta_G = 1.9 (2e-2);
+residual flat at -0.4 to -1.2 per cent except the last two bins of 2e-2 (S1 = 9.6 to 10.1, at the pole), which
+fall to -2.7 per cent and off the panel: there the bin holds trapped paths and the map is vertical.
+`fig_onepatch_tests`: third panel's label inside, title added; content as in entry 6.1 (data of the run with
+the kick at the start: the red squares at 0.997 to 0.9985 ARE the step bias). `fig_bg_runs_ext`: two eta curves on
+the dotted input, error below 1.5e-6 with the 256^3-step curves a factor 5 lower, 1e-3 line three decades
+above. `fig_background`, `fig_spectra`: six curves, nothing new.
+
+## Entry 12 (2026-12-04 10:30 CST): proposed text for the technical paper, the M1 parts (for `02-model-nr.tex`, owner: orchestrator; one item each for `07-ladder.tex` and `11-numerics.tex`)
+
+Every number is from the registered runs named; literature statements carry \verify. To replace the paragraph
+"M1 as built" of `02-model-nr.tex`:
+
+```latex
+\paragraph*{M1 as built} (branch delta/pbh-m1, its journal entries 0--12).
+\emph{Background.} $\eta_H(N)=0\to3.5\to-0.5$ with $\tanh$ joins of width $0.5$ at $N_{\rm in}=0$ and
+$N_{\rm end}=\Delta N_{\rm USR}=2.6+0.29\log_{10}P_{\max}$ \verify{the fit of $\Delta N$ to $P_{\max}$ and the
+anchor at $N_{\rm CMB}=-2$: Case I of \cite{caravano1,caravano3}}; the potential follows by Hamilton--Jacobi
+reconstruction (Track E's \texttt{sigw\_model.py}, commit cd43d9e9) and is rescaled by $0.9964$ to $1.0059$ so
+that the tree-level peak of $\mathcal{P}_\mathcal{R}$ equals $P_{\max}$ exactly. The two joins overlap: $\eta_H$
+peaks at about $3.3$ to $3.4$ (read off the figure), not $3.5$, and $\epsilon_H$ falls from $1.5\times10^{-3}$ to $7.2\times10^{-8}$ ($P_{\max}=10^{-3}$) down to $5.2\times10^{-9}$ ($2\times10^{-2}$)
+before regrowing as $\ee^{N}$. Six amplitudes, $P_{\max}=10^{-3}$, $2\times10^{-3}$, $5\times10^{-3}$, $10^{-2}$,
+$1.5\times10^{-2}$, $2\times10^{-2}$ ($\Delta N_{\rm USR}=1.730$, $1.817$, $1.933$, $2.020$, $2.071$, $2.107$).
+
+\emph{Code units and box.} $G=c=1$, time in $1/H_*$, $a_*=1$, $\phi_{\rm code}=-\phi/\sqrt{8\pi}$; the potential
+enters as a table of $V-V_0$ and $V'$ on $7300$ to $13253$ equally spaced nodes (cubic Hermite), with
+$V_0=(3-\epsilon_*)/8\pi$. $L=2\pi$, so $k=|\bm n|$ and $Lk_\sigma(N_*)=2\pi$; $N_*$ is fixed by putting the peak
+on the fourth harmonic, $k_p=4a_*H_*$: $N_*=N_{\rm cross}(k_p)-\ln4=0.0611$ to $0.0630$. The box therefore
+starts inside the first join ($\eta_H(N_*)=1.96$); nothing is approximated by this, because the mode file holds
+the exact Mukhanov--Sasaki mode functions at $N_*$ (Bunch--Davies data at $k/aH=200$) and the initial slice
+is built from them. Bands $|\bm n|\le32$ ($128^3$) and $\le64$ ($256^3$), $64^3$ MeshBlocks, reading slice
+$N_f=N_*+\ln64+3=7.22$ ($t_{\rm lim}=7.161/H_*$), eight dumps of $(\phi,\Pi,\chi,K)$ at multiples of $t_{\rm lim}/7$.
+
+\emph{Checks of the background} (criterion $|\Delta\eta|\le10^{-3}$, set before the runs). Table against the
+input $\eta_H(N)$: $1.6\times10^{-7}$ to $7.4\times10^{-7}$, eight times that at twice the spacing. The code's own
+homogeneous run in the deck's table: $0.95\times10^{-6}$ to $1.43\times10^{-6}$ at the $128^3$ time step,
+$2.3\times10^{-7}$ to $7.4\times10^{-7}$ at the $256^3$ step, and $N(t_{\rm lim})=N_f$ to $2\times10^{-8}$ (runs
+orch-20261204-134248-9ccbecb, -152930-a631164, -135752-9fe1e16, -154924-e8b0261).
+
+\emph{Spectrum and linear statistics.} The spectrum is a broad smooth peak (slope $4\to-1$ over a decade in
+$k$, a $k^{-1}$ tail through both bands); shell factors change by at most $4\times10^{-3}$ over the last e-fold
+before $N_f$ ($10^{-3}$ for $|\bm n|\le32$). Lattice sums over the band give $\sigma_\zeta=1.357\sqrt{P_{\max}}$
+($n_{\max}=32$) and $1.387\sqrt{P_{\max}}$ (64). The shell compaction $\Cl$ has
+$\mathrm{var}\,\Cl=1.92$--$1.99\,P_{\max}$ at $rk_p=3.2$ with no clean maximum and a dependence on the cutoff
+($+3.7\%$ from 32 to 64): the idealised estimate $1.44P_{\max}$ at $rk_p=2.33$ of the design does not
+describe this spectrum. The volume average is cutoff-safe: $\mathrm{var}\,\Cbar=1.110\,P_{\max}$ at
+$r_0k_p=2.89$ ($r_0=0.722$, $14.7$ cells at $128^3$), equal in the two bands to $7\times10^{-4}$. $\Cbar(\vx;r_0)$
+is the collective variable of the samplers.
+
+\emph{One-patch stochastic $\delta N$ (rung R4).} Phase-space Langevin equations in the table the code
+reads, noise from the mode functions at $k=0.01\,aH$, lattice density of states, importance sampling with five
+tilts combined by the balance heuristic (\texttt{analysis/onepatch\_table.py}). Tests: the exact first-passage
+tail of a flat well reproduced over ten decades (twenty levels, ratios $0.980$--$1.034$, rate $2.4644\pm0.0022$
+against $\pi^2/4$); the linear spectrum deterministically to $10^{-7}$ and by Monte Carlo to
+$0.99986\pm0.0013$; the linear response against the time step (a first-order step bias $\ee^{-\Delta N/2}$ of the
+first version was found through the far tail, predicted, measured to $5\times10^{-6}$ and removed). Result:
+\begin{equation}
+\zeta=-2\ln\!\Big(1-\frac{\zeta_G}{2}\Big)\label{eq:m1map}
+\end{equation}
+at all six amplitudes and both bands: conditional medians within $1.2\%$ out to $10\sigma$, tails within
+$3\%$ of the map's prediction down to $10^{-19}$ (statistical error $0.8\%$). The reason is the Wands duality
+of Case I: $\eta(3-\eta)=-7/4$ in both the USR stage and the stage after it, so $V''/H^2$ is one constant, the
+field moves in a quadratic potential, perturbations of the homogeneous solution are linear, and late times are
+governed by the growing solution $\propto\ee^{N/2}$; a patch whose growing amplitude is $(1-\zeta_G/2)$ times the
+background's arrives $-2\ln(1-\zeta_G/2)$ e-folds late. Hence $\fnl=5/12$ at second order and a pole at
+$\zeta_G=2$ (patches that do not cross: counted, $1.7\times10^{-24}$ at $P_{\max}=2\times10^{-2}$, as predicted),
+not the sharp-transition form $-\tfrac13\ln(1-3\zeta_G)$ \verify{that form for an instantaneous end of USR:
+the $\delta N$ literature of ultra-slow-roll with a sharp transition; paper to be identified by the knowledge base, no id asserted here}. Tails
+$P(\zeta-\langle\zeta\rangle>8\sigma_{\rm lin})=1.0\times10^{-13}$, $6.4\times10^{-13}$, $1.7\times10^{-11}$,
+$3.8\times10^{-10}$, $3.0\times10^{-9}$, $1.4\times10^{-8}$ against $6.2\times10^{-16}$ for a Gaussian
+(runs orch-20261204-154508-6fa01bf, -154849-60e9037; figure m1/fig/fig\_onepatch\_m1).
+
+\emph{Thresholds in linear theory.} On the mean profile conditioned on $\Cbar(0;r_0)=\nu\sigma$, the averaged
+criterion $\bar{\mathcal C}(r_m)=2/5$ is met at $\nu_c\sigma[\Cbar]=0.883$ for a Gaussian $\zeta$ and at $0.667$
+when the map (\ref{eq:m1map}) is applied to the profile (an estimate: a local map on a mean profile):
+\begin{center}\begin{tabular}{lcccccc}
+$P_{\max}$ & $10^{-3}$ & $2\times10^{-3}$ & $5\times10^{-3}$ & $10^{-2}$ & $1.5\times10^{-2}$ & $2\times10^{-2}$\\\hline
+$\sigma[\Cbar]$ & 0.0333 & 0.0471 & 0.0745 & 0.1054 & 0.1291 & 0.1490\\
+$\nu_c$, Gaussian & 26.5 & 18.7 & 11.9 & 8.4 & 6.8 & 5.9\\
+$\nu_c$, with (\ref{eq:m1map}) & 20.0 & 14.1 & 8.9 & 6.3 & 5.2 & 4.5\\
+\end{tabular}\end{center}
+The critical profile has $r_mk_p=2.44$, $\mathcal C(r_m)=0.639$ (the type-II limit is $2/3$) and $\zeta(0)=0.82$
+(Gaussian); $2.35$, $0.591$, $0.74$ with the map. A shell criterion with fixed $\delta_c=0.587$ gives
+$\nu_c=6.9$ instead of $8.4$ at $P_{\max}=10^{-2}$, five decades in probability; with $\delta_c(q)$ it agrees with
+the averaged one to $1.3\%$ ($n_{\max}=32$) and $7\%$ (64), because $q$ depends on the cutoff. The averaged
+criterion is used. Only $P_{\max}\ge10^{-2}$ is within reach of seed screening; $5\times10^{-3}$ needs the
+conditional sampler; the two lowest amplitudes are anchors of the linear chain and of the map.
+```
+
+For `11-numerics.tex` (cost and smoke members; one A100-SXM4-40GB per member, release core-v0.13):
+
+```latex
+\paragraph*{M1 members on one card.} Whole $128^3$ members at the first four amplitudes and three more seeds
+at $P_{\max}=10^{-2}$ (runs orch-20261204-135738-3535433, -143355-3bf428d): exit 0, 584 cycles, $79$--$89$\,s,
+$0.022$ card-hours, $3969$\,MiB, $537$\,MB of dumps; $\langle|\mathcal H|/[\mathcal H]\rangle\le2.9\times10^{-11}$;
+$\langle|\mathcal M|/[\mathcal M]\rangle$ peaks at the end of USR at $0.012$, $0.016$, $0.024$, $0.033$
+($\propto P_{\max}^{0.45}$, second order) and ends at $3\times10^{-4}$ to $10^{-3}$. First-order $\zeta$ of the
+last dump against the mode file per wave vector: $\langle|c_{\bm n}|^2/|X_q|^2\rangle=0.9989$ over the $17\,076$
+vectors with $|\bm n|\le16$ (four seeds: $0.991$ to $1.008$); the code's own mode functions agree with the
+table's to $7\times10^{-4}$. $256^3$ ($n_{\max}=64$): $1.44$\,s per cycle ($1.17\times10^7$ zone-cycles/s
+against $1.55\times10^7$ at $128^3$), $0.47$ card-hours per member, $27.4$--$28.9$\,GB
+(run orch-20261204-140401-6b384f7, 600-cycle caps; \tbd{whole member: card queue task
+30-pbhm1-whole256-p1e-2}). By zones, $384^3$ needs $92$--$98$\,GB (one H200) and $512^3$ about $220$\,GB.
+```
+
+For `07-ladder.tex`, rung R4: files `m1/results/onepatch_m1.json` (keys `<P_max>_n<n_max>`: sigma_injected, tail
+list in units of sigma_lin with standard errors, the map's prediction, conditional quantiles against the
+linear height; `nu_c`), thinned samples in the two run directories, and the statement of what R4 is NOT: a
+one-patch, late-time (end surface phi_bg(N* + 12), window closing at N* + 8.8, after the NR reading slice)
+statement about zeta at a point of the full band, not about the compaction of a peak.
+
+## Entry 13 (2026-12-04 10:25 CST): prediction for the rerun of the tests T1 to T3 with the corrected step (before it runs)
+
+The registered T3 (entry 6.1) passed against the band integral AT N_f with the biased step. Two effects of
+0.2 to 0.3 per cent in the variance had opposite signs there: the step bias (-0.20 per cent) and the fact that
+the injected, late-time variance is 0.29 per cent ABOVE the band integral at N_f (0.0019026 against 0.0018972
+at P_max = 1e-3, n_max 64: the shells near n_max are still settling at N_f, by up to 4e-3 in amplitude, the
+build's freeze number; for the lattice sums sigma_injected/sigma(N_f) = 1.0029 to 1.0035 at every amplitude).
+So with the corrected step, same seeds, the prediction is a shift of +0.0020 in every ratio:
+- T3 continuum, amplitude x 0.01: var/band(N_f) = 1.0034 +- 0.0003 (inside the 0.5 per cent criterion, but for
+  a reason now understood: the right reference for a late-time code is the injected variance); var/injected
+  = 1.0005 (statistical error 0.0013).
+- T3 continuum, full amplitude: var/band(N_f) = 1.0019 +- 0.0005; var/injected 0.9990 + 0.6 sigma^2 = 0.999 to
+  1.001.
+- T3 lattice (reported): 1.0067.
+- T1, T2: unchanged (no use of the band noise): rate 2.4644, T2 below 1.2e-7.
+Refuted if var/injected at x 0.01 is further than 0.004 from 1, or if the criterion fails.
+For the readers of rung R4 (TH-2, estimator): sigma_lin of the one-patch reference is the LATE-TIME linear
+sigma, 0.29 to 0.35 per cent above the lattice sum at N_f; compare tails in units of the reference's own
+sigma_injected (the json has both).
+
+## Entry 14 (2026-12-04 10:45 CST): state at the second hand-back
+
+- **Whole 256^3 member: enqueued, NOT yet run.** Task `30-pbhm1-whole256-p1e-2` has been in
+  `scratch/orch/queue/pending` since 09:17; no card worker has run since 08:47 (card lane job 24977995 pending,
+  projected start between 12:14 and 13:16). It registers itself when a worker takes it; the member's output will
+  be in `scratch/orch/<run id>/p1e-2_n256/`. Reading, inside a processor step:
+  `.venv/bin/python tracks/orch/delta/pbh/m1/scripts/smoke_read.py OUT tracks/orch/delta/pbh/m1/results/m1_build.json <run dir>/p1e-2_n256`.
+  Prediction: end of entry 6.4, unchanged.
+- **Rerun of T1 to T3 with the corrected step: NOT run** (the processor lane ended 10:27; its renewal 24979146
+  was still pending at 10:45). Prediction: entry 13. The registered test results on record are those of run
+  `orch-20261204-141822-3921fc1` (kick at the start of the step) plus T4 (`orch-20261204-152940-5ffb5d7`).
+  Command: `harness/bin/nrpic-run submit ... -- /usr/bin/env OMP_NUM_THREADS=1 .venv/bin/python
+  tracks/orch/delta/pbh/analysis/tests/test_onepatch_table.py --out '$NRPIC_RUN_DIR' --workers 16` (25 min).
+- Done from the second brief: items 1 (build, background checks, one-patch, nu_c at 1.5e-2 and 2e-2), 3 (the
+  tail deficit: a step bias, predicted, measured, removed), 4 (labels), 5 (paper text, entry 12).
+- Still an estimate: nu_c "with the map" (a local map on a mean profile). The residual -0.4 to -1.2 per cent
+  of the conditional median is attributed to the bin's mean-median offset by an estimate only.
