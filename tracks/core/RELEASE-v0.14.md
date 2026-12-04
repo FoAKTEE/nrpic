@@ -86,3 +86,5 @@ one card per job on this machine); the card build without MPI and the threaded b
 on cards; on several ranks run by nobody: `potential = table`, three and four fields, `noise_tensor_mode_eq =
 lattice`, `noise_draws = equal`, `dump_vars`, `dump_magnitudes`, `NRSFDMP1`, the guard's record, a restart on the
 signal. Changelog section core-v0.14; interface text `interfaces/sf_mpi.md` in released form.
+
+The run scripts of `core/delta-port` (`scripts/`, `GPU_REQUEST`, `MPI=1`, `GPU_ARCH`, `scripts/mpi_run.sh`, `CPU_LAUNCH`) were merged into `core/nrpic` after the release commit 1dd5d86ce (merge 819e88b98, batch 76) and are not part of what this release tested; no file under `athenak/src` or `python/nrpic` changed (`interfaces/run_scripts.md` section 8).

@@ -1,11 +1,20 @@
 # Run and build scripts on a machine other than `anta` (source item delta-port)
 
 Branch `core/delta-port` (batch 75, 2026-12-04; decision 0087 item 6; `HANDOFF-DELTA.md`
-section 8 items 2 to 4). No change under `athenak/src/`: the source tree is that of release
-core-v0.13 (tree 08f070fa), so the executables are the release's. What changed is
-`scripts/`. Users' text: `scripts/README.md`, sections "Options of the batch system",
+section 8 items 2 to 4). No change under `athenak/src/`: the branch's source tree was that of
+release core-v0.13 (tree 08f070fa), so its tests used the release's executables. What changed
+is `scripts/`. Users' text: `scripts/README.md`, sections "Options of the batch system",
 "Several MPI ranks" and "Other machines: NCSA Delta". Journal with predictions and
 outcomes: `tracks/core/JOURNAL-delta-port.md`.
+
+MERGED into `core/nrpic` at 819e88b98 (batch 76, 2026-12-04; decision 0088 item 7), after
+the release commit of core-v0.14 (1dd5d86ce), without a conflict: the merged `scripts/` are
+the branch's byte for byte, and `git diff 1dd5d86ce 819e88b98 -- athenak/src python/nrpic` is
+empty (athenak/src tree 69166a4d, that of release core-v0.14 and of its published
+executables, `scratch/core/exe/core_nrpic_v14/`, unchanged: `sha256sum -c` 19 of 19, run
+core-20261204-134219-eec8851). The run scripts are NOT part of what release core-v0.14
+tested; they reach `main` with the next merge of `core/nrpic`. The tests of sections 1 to 5
+were run again on the merged tree: section 8.
 
 Labels: [VERIFIED] by the run named; [TO VERIFY ON DELTA] nothing here was run on Delta, and
 the tests of `scripts/tests/` see only the argument lists the scripts emit, against a fake
@@ -132,7 +141,7 @@ statuses, jobs, files, `config.sh` and events with the option absent) and
 Run core-20261204-121201-d4126a6: `python3 -I harness/tests/test_nrpic_run.py`, 162 of 162
 (it launches `gpu_batch.sh` and `submit_chain.sh` of this checkout through its fixture).
 
-## 6. Lines of shared files touched (for the merge into `core/nrpic`)
+## 6. Lines of shared files touched (merged into `core/nrpic` at 819e88b98, no conflict)
 
 New files: `scripts/mpi_run.sh`, `scripts/tests/test_batch_options.py`,
 `test_build_args.py`, `test_mpi_run.py`, this file, `tracks/core/JOURNAL-delta-port.md`,
@@ -162,3 +171,28 @@ section). `tracks/core/interfaces/mpi.md` 274,35 (new subsection 7.1). `_athena_
    and item 7 (a launcher of `nrpic-run` that wraps a local command in a `cpu` job) are the
    harness's and are not done here; `CPU_LAUNCH` of `cpu_run.sh` is the script-side piece
    for item 7, for threaded AthenaK runs only.
+
+## 8. The merged tree (batch 76; `core/nrpic` at 819e88b98 and later)
+
+Every test of sections 1 to 5 run again on the merged tree, processors only, predictions in
+`tracks/core/JOURNAL.md` (batch 76, step 2) before the runs; base of the before/after tests:
+410fb8b34, `core/nrpic` before the merge (its `scripts/` equal those of the branch's base
+5189a5176 byte for byte). Summary figure: run core-20261204-134254-dfa354f,
+`fig_merge_tests.png` (looked at).
+
+| test | run | outcome [VERIFIED] |
+|---|---|---|
+| hard condition 1, `scripts/tests/test_batch_options.py --base 410fb8b34` | core-20261204-133554-102b7c2 | 33 of 33: with nothing new set the same 16 `sbatch` and `srun` calls in eleven cases, the same `SBATCH_*` seen, the same `chain/config.sh`; the control mutant differs in every case that submits |
+| hard condition 2, `scripts/tests/test_build_args.py --base 410fb8b34` | core-20261204-133746-63bbfdd | 27 of 27: 87 stamps read (main checkout `.work/` with every release directory, `wt/core/.work/` with the v14rc builds of core-v0.14, `wt/core-s1/.work/` with the core/sf-mpi builds behind the release's card executables, `wt/core-s3/.work/`, the v0.13 trial clone), none touched; 86 of 86 not configured again and printed line for line; `.work/build_gpu_dev` configured again by both scripts (older stamp) |
+| `scripts/mpi_run.sh`, two ranks, `scripts/tests/test_mpi_run.py` with `scratch/core/exe/core_nrpic_v14/athena_cpu_mpi` | core-20261204-133817-264a206 | 14 of 14; the script's run, the smoke line and the smoke line again each equal the release's own MPI smoke test on two ranks (run core-20261204-120457-48946e9, `r3_mpi_smoke/mpi2`) in 18 of 18 output files (`tracks/core/analysis/delta_port_merge/smoke_bytes.py`) |
+| `test_submit_chain.py`, `test_keep_rst.py --base 7a8da8c8a`, `test_queue_marker.py` | core-20261204-133909-c1dbfbc | 70 of 70, 29 of 29, 9 of 9 |
+| `python3 -I harness/tests/test_nrpic_run.py`, `test_nrpic_env.py` | core-20261204-134019-f91b72f | 162 of 162, 15 of 15 |
+| `sha256sum -c` of `scratch/core/exe/core_nrpic_v14/` against `tracks/core/analysis/release_v14/SHA256SUMS` | core-20261204-134219-eec8851 | 19 of 19 OK |
+
+What the merge does NOT change: the tools of release core-v0.14 that start several ranks
+themselves still call Open MPI's `mpirun` by its path on `anta`
+(`tracks/core/analysis/sf_mpi/t_mpi.py`, `MPIRUN`;
+`scratch/core/exe/core_nrpic_v14/athena_gpu_ranks.sh`, `MPIRUN`); they do not go through
+`scripts/mpi_run.sh`, and on Delta they need the `srun` line of `mpi.md` section 7.1
+(`HANDOFF-DELTA.md` section 8 item 4 says the same of `tracks/core/analysis/mpi/`). Everything marked [TO VERIFY ON DELTA] above stays so:
+nothing of this text has run on another machine.

@@ -5567,5 +5567,5 @@ All on processors, each a registered run (nrpic-run, launcher local), in this or
 | M6 executables of core-v0.14 | core-20261204-134219-eec8851 | **HELD**: `sha256sum -c` 19 of 19 OK. My prediction said "24 files": wrong count, the SHA256SUMS has 19 lines (5 executables and the ranks wrapper, COMMIT, READY, 11 example files) | summary figure |
 | summary | core-20261204-134254-dfa354f | every row full, TEST PASS | `fig_merge_tests.png` |
 
-No prediction failed in substance; two counts of mine were wrong (M6 "24", and none in M2's range). No cause is named
+No prediction failed in substance; one count of mine was wrong (M6: "24 files", the list has 19). No cause is named
 for anything, since nothing failed.

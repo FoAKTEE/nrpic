@@ -306,6 +306,22 @@ the job of `BATCH=1`, the card form under `mpirun` and the value of
 Not tested anywhere: a run under `srun` with a real MPI, a card run started by this script
 (the card runs of this section used `card_job.sh`), more than two ranks through the script.
 
+Merged form (batch 76, 2026-12-04): `core/delta-port` was merged into `core/nrpic` at
+819e88b98, after the release commit of core-v0.14 (1dd5d86ce); no file under `athenak/src` or
+`python/nrpic` changed, and the script is not part of what release core-v0.14 tested. On the
+merged tree, with the MPI processor build of release core-v0.14
+(`scratch/core/exe/core_nrpic_v14/athena_cpu_mpi`), the same test held again (run
+core-20261204-133817-264a206, 14 of 14), and the outputs of `scripts/mpi_run.sh`, of the smoke
+line and of the smoke line run again each equal, in 18 of 18 files, the two-rank run of the
+release's own MPI smoke test made about 95 minutes earlier (run core-20261204-120457-48946e9,
+`r3_mpi_smoke/mpi2`). The stochastic module on several ranks (release core-v0.14,
+`tracks/core/interfaces/sf_mpi.md` section 9) starts its ranks with the same `mpirun` line,
+so `scripts/mpi_run.sh` should start it too [JUDGEMENT; no stochastic deck has been run
+through the script]; its rank tests (`tracks/core/analysis/sf_mpi/t_mpi.py`)
+and `scratch/core/exe/core_nrpic_v14/athena_gpu_ranks.sh` still call `mpirun` by its path
+here and do not use the script [VERIFIED by reading; not changed in this merge]. All tests
+of the merged scripts: `tracks/core/interfaces/run_scripts.md` section 8.
+
 ## 8. Answer to Track F (request `two-card-or-larger-blocks`)
 
 Option (1), two cards with MPI, is built and published (`scratch/core/exe/core_mpi/athena_gpu`,
