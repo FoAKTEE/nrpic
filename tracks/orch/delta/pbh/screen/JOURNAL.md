@@ -286,3 +286,38 @@ strata file, so the orchestrator sees what each member's true CV maximum is.
     1 - exp(-N_lattice) between 0.8 and 1.25 at nu = 4, 4.5, 5 (the formula is for the full continuum field;
     the proxy has its own moments, which `test1e6.py` computes from the proxy's table, in units of the proxy's
     own sigma: recorded with that caveat).
+
+## 2026-12-04 09:36 CST, entry 7: outcome of P-S4 (the proxy); the choice; what I saw before P-S5 runs
+
+Runs: orch-20261204-152917-9d8c40a VOID (my own `timeout 115` killed the step while 32 processes were still
+compiling on a node at load 216; closed as stopped, no number); orch-20261204-153111-6ef89c7 (exit 0): 2000
+seeds from 1e13, M1 1e-2 at 128^3 (68 532 wave vectors; the mode set has 68 532, not the design's 68 600),
+sigma_Y = 0.105376 (M1 agent: 0.1054).
+
+| proxy Q,G | variance fraction | s - s' mean | sd | range | corr(s, s') |
+|---|---|---|---|---|---|
+| 64, 32 | 0.954736 | +0.296 | 0.165 | -0.25 to +0.81 | 0.875 |
+| 256, 64 | 0.995480 | +0.070 | 0.059 | -0.14 to +0.34 | 0.984 |
+
+(the minimum tail the same within 0.01). P-S4: (a) HOLDS, barely (0.9547 > 0.95, 0.99548 > 0.995).
+(b) **FAILS** in all three numbers: mean 0.30 (I wrote 0 to 0.15), sd 0.165 (below 0.12), correlation 0.875
+(above 0.95). (c) **FAILS**: sd 0.059 (below 0.04). My estimate "sqrt(1 - fraction) times a number below one"
+was wrong: the maximum picks up the 4.5 per cent of variance in the shells above |n| = 8 almost coherently
+(sqrt(0.045) = 0.21 would be a full standard deviation of the remainder at the peak, and the mean shift is
+0.30: the maximum of the full field also moves to where the remainder is high). The idea is not refuted by its
+own rule (correlation 0.984 for 256,64). By the decision rule fixed before the run, sd 0.165 < 0.25: **the
+screen uses s' = proxy (64, 32)**, and I say what that means: a stratum of width 0.5 in s' is a band in the
+true s that is shifted up by 0.30 and blurred by 0.17 (one third of its width). The estimator stays exact;
+the price is that the collapse probability inside a stratum is less sharp than with the true s.
+What I did not expect and saw in this output before the screen: the mean of the FULL s over 2000 boxes is 4.06
+(largest 5.37). The CV field is much less smooth than "183 patches": P-S5 (b) (P(s' > 4) of 0.01 to 0.03) is
+already unlikely to hold; with s' = s - 0.30 the median of s' will be near 3.7. The prediction stays as written.
+
+A sharper scheme, proposed and NOT built today: two stages. Stage 1, s' for every seed (cheap); stage 2, the
+full s (12.7 seeds/s per core, or the proxy 256,64) for the seeds with s' >= c only; strata in the pair
+(s' < c) and (s' >= c, s in [e_b, e_b+1)). Exact for the same reason; the upper strata are then strata of the
+true s. It costs 1e-2 to 1e-3 of the seeds a full field each: affordable up to 1e9 seeds.
+
+Segment 1 of the M1 screen: registered, processor lane 24978047, 32 workers, batch 4,
+`scratch/orch/pbh-screen/m1_p1e-2_proxy64_32`, seeds from 2e13, chunks of 131 072, records kept above 4.5.
+The large M0 screen stays at its 32 chunks (4 194 304 seeds) for now: M1 has the lane (orchestrator's order).
