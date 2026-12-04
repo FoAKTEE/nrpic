@@ -1,0 +1,142 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "E-20261204-134445-f6f5a18",
+  "track": "E-stoch-inf",
+  "gate": "G3",
+  "kind": "production",
+  "purpose": "check256: independent reading of the 256^3 sign pair (q0169, q0170) at the last dump against round1 entry 6 (a)-(d) and own checks (e)-(h), with the 128^3 amplitude pair of q0147 (decision 0088 item 6)",
+  "preregistered_in": "tracks/E-stoch-inf/future/round1/check256/JOURNAL.md#entry-1",
+  "launcher": "local",
+  "command": [
+    "python",
+    "tracks/E-stoch-inf/future/round1/check256/scripts/check256.py",
+    "read",
+    "--p",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261203-230847-1d537e6/USR256P/usr.sf.00004.dump",
+    "--m",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261203-075439-80616ef/USR256M/usr.sf.00004.dump",
+    "--one",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-052337-ff9c6f1/USR128S/usr.sf.00004.dump",
+    "--half",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-052337-ff9c6f1/USR128Sh/usr.sf.00004.dump",
+    "--out",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "f6f5a18c932bf5f61502570a6616e689276689a4",
+    "branch": "track/E-stoch-inf",
+    "dirty": false,
+    "package": [
+      "tracks/E-stoch-inf/future/round1/check256"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "03a5ef0346e4d4beaefe1e244cba0570c26ea9d7",
+    "worktree": "wt/E-stoch-inf"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "040b34837b3725dc9a2a7e457d99262093c965ddbe35bf73fc056adca7f8ed99",
+    "machine_file_sha256": "74821f6262cded3406ddb1a5e2307e0e4b2bb54a8845261b06abe69997d67148",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/E-stoch-inf/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261203-230847-1d537e6/USR256P/usr.sf.00004.dump",
+      "role": "input",
+      "sha256": "1f357af116fdc0d8ab87834cdbdca69a40d18fad41a4ed613e41c17362927c07",
+      "bytes": 2147484056,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261203-075439-80616ef/USR256M/usr.sf.00004.dump",
+      "role": "input",
+      "sha256": "787768fb93c01cffc69acaf3f2c3e8639dff1ca9bd74ca0692197eda7728ced4",
+      "bytes": 2147484056,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-052337-ff9c6f1/USR128S/usr.sf.00004.dump",
+      "role": "input",
+      "sha256": "0e0e8248319beea2b4225376c59164154fecc03b2e28108099fcd450d49a4416",
+      "bytes": 369099256,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-052337-ff9c6f1/USR128Sh/usr.sf.00004.dump",
+      "role": "input",
+      "sha256": "5a96bfd17f4c325bbb3b351385be06695f51a68031fbc65c5d0a2ce643e28fdc",
+      "bytes": 369099256,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/E-stoch-inf/future/round1/check256/scripts/check256.py",
+      "role": "argv",
+      "sha256": "e00c037af8780f4475364edb669a82925c344b5f2a5f6b91a23ecb6fe1281b02",
+      "bytes": 39115,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 4,
+    "walltime_s": null,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/E-stoch-inf/E-20261204-134445-f6f5a18",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "running",
+  "exit_code": null,
+  "registered": "2026-12-04T13:44:55Z",
+  "started": null,
+  "ended": null,
+  "parents": [
+    "E-20261203-230847-1d537e6",
+    "E-20261203-075439-80616ef",
+    "E-20261202-052337-ff9c6f1",
+    "E-20261204-134422-0b9af65"
+  ],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 120.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 16.491,
+    "gpu_hours_reserved": 3.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 0,
+    "runs": 718,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + 0088-rulings-after-batch-75.md"
+  }
+}
