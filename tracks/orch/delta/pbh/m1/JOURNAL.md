@@ -473,3 +473,21 @@ are different draws. The abundance at 1e-2 will be decided by the strata s >= 6:
 2e-8 per box, so 1e9 screened seeds give some 20 boxes above nu_c (map) and 1e10 give 200; with the Gaussian
 threshold (8.4) none: **whether the NR threshold sits near the map's 6.3 or the Gaussian 8.4 is the first thing
 the 1e-2 ensemble measures, and it decides whether screening alone can give a beta at all.**
+
+## Entry 8 (2026-12-04 09:10 CST): state at hand-back
+
+- NOT RUN: the whole 256^3 member predicted at the end of entry 6.4. The card lane ended at 08:47 and its
+  renewal (job 24977570) was still pending at 09:10. The 256^3 cost per member therefore rests on the two
+  600-cycle caps (0.47 card-hours, extrapolated); the dumps at 256^3, the end-of-run constraint values and the
+  normalisation at n_max = 64 on the mesh are unmeasured. Command, from a clean worktree inside a `--gpus=1`
+  step: `harness/bin/nrpic-run submit --kind scouting --gate G0 --cores 8 --purpose "..." -- bash
+  tracks/orch/delta/pbh/m1/scripts/smoke.sh '$NRPIC_RUN_DIR' 256 1e-2`, then `scripts/smoke_read.py`.
+- Registered runs of this work: build `orch-20261204-134248-9ccbecb`; homogeneous runs
+  `orch-20261204-135752-9fe1e16`; 128^3 members `orch-20261204-135738-3535433`; reading
+  `orch-20261204-140426-174facf`; capped 256^3 `orch-20261204-140401-6b384f7`; one-patch tests
+  `orch-20261204-141822-3921fc1`; one-patch M1 `orch-20261204-141837-ee45900`; extra seeds
+  `orch-20261204-143355-3bf428d`; reading `orch-20261204-143929-61d1e95`.
+- Open, in order of weight: (1) the tail of the one-patch reference sits 2 to 8 per cent below the pure map
+  beyond 5.5 sigma, unexplained; (2) the nu_c "with the map" applies a local map to a mean profile, an
+  estimate, not a derivation; (3) the residual of the map test is attributed to binning by an estimate only;
+  (4) cosmetic: two figures have a y label longer than the panel.
