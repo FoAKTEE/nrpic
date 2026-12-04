@@ -47,3 +47,5 @@ while read -r name deck args; do
 done < "$cases"
 wait
 column -s, -t "$out/bench.csv"
+# exit status: the number of cases whose exit status was not 0 (so a registered run fails with them)
+exit "$(awk -F, 'NR > 1 && $3 != 0' "$out/bench.csv" | wc -l)"
