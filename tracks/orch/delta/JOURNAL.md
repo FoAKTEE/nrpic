@@ -543,3 +543,15 @@ P-D9c-tri, each clause separately:
 (d) tri_m16_8 (two nodes) exits 0 and its rate exceeds tri_m16_4's;
 (e) tri_m8_1 aborts for card memory (exit not 0), the m/8 mesh needs two A100-40GB.
 Consequence for Track F if (c)-(e) hold: on Delta the m/16 mesh needs four A100 or two H200 cards.
+
+## 2026-12-04 08:23 CST, entry 26: first D9(c) attempt void (card shared with an agent's run)
+
+The first pass (scratch/orch/d9c-triple-a100-20261204-0819) is VOID, not a refutation: tri_m8_2's rank 0
+aborted for card memory on gpua071 card 0, which already held 27.4 GB of the M1 agent's single-card
+run (step 24974001.10, build_gpu_v13, a stochastic 256^3 member by its size); rank 1 then hung in MPI
+until I cancelled the steps (24974001.11, .12, by step id). The memory sampler had landed on gpua100,
+the case on gpua071: with -N1 Slurm picks the node of each step separately. Fixes in scaling_mpi.sh:
+NODES= pins the case and its sampler to named nodes; --kill-on-bad-exit=1 ends the other ranks when
+one dies. Rule from now: before a benchmark on a lane, nvidia-smi on its nodes, pin to free cards;
+lanes are shared with the queue workers and the agents' runs. Rerun on gpua100 (all four cards at
+0 MiB) without tri_m16_8, which needs both nodes; P-D9c-tri (d) waits for a free second node.

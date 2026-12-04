@@ -10,6 +10,9 @@
 # <outdir>/scaling.csv: name,ranks,exit,nmb,cycles,wall_s,zone_cycles_per_s,gpu_name,peak_MiB
 # peak_MiB: largest rise of used memory on any card of the case's nodes over its run (every card of
 # those nodes sampled each 0.5 s into <case>/gpumem.csv, minus each card's first sample); MEMLOG=0 skips.
+# NODES=host[,host]: run every case (and its memory sampler) on these nodes of the allocation; without it
+# Slurm picks, and the sampler may land on another node than the case (journal entry 26). Check the
+# cards are free first: lanes are shared with the queue workers and the agents' runs.
 # Not a registered run (srun cannot run inside a local run of nrpic-run): its directory gets a
 # hand-written record, said so in the journal.
 set -uo pipefail
@@ -23,16 +26,17 @@ while read -r name np deck args; do
   d=$out/$name; mkdir -p "$d"
   cpn=${CARDS_PER_NODE:-4}   # 4 on A100x4 nodes, 8 on A100x8 and H200x8 nodes
   nn=$(( (np + cpn - 1) / cpn )); ppn=$(( np < cpn ? np : cpn ))
+  w=(); [[ -n ${NODES:-} ]] && w=(-w "$(tr , '\n' <<< "$NODES" | head -n "$nn" | paste -sd,)")
   mon=
   if [[ ${MEMLOG:-1} == 1 ]]; then
-    srun --jobid="$job" --overlap -N "$nn" --ntasks-per-node=1 --gpus-per-node="$cpn" --gpu-bind=none -c 1 --mem=1g \
+    srun --jobid="$job" --overlap "${w[@]}" -N "$nn" --ntasks-per-node=1 --gpus-per-node="$cpn" --gpu-bind=none -c 1 --mem=1g \
       bash -c 'h=$(hostname -s); nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -lms 500 | sed -u "s/^/$h,/"' \
       < /dev/null > "$d/gpumem.csv" 2>/dev/null &
     mon=$!; sleep 3
   fi
   t0=$(date +%s.%N)
   # shellcheck disable=SC2086
-  ( cd "$d" && ulimit -c 0 && timeout 600 srun --jobid="$job" --overlap -N "$nn" -n "$np" --ntasks-per-node="$ppn" \
+  ( cd "$d" && ulimit -c 0 && timeout 600 srun --jobid="$job" --overlap --kill-on-bad-exit=1 "${w[@]}" -N "$nn" -n "$np" --ntasks-per-node="$ppn" \
       --gpus-per-node="$ppn" --gpu-bind=none -c 8 --mem=$((ppn * ${MEM_PER_CARD_G:-40}))g --export=ALL,MPICH_GPU_SUPPORT_ENABLED=1 \
       "$repo/tracks/orch/delta/gpu_bind_srun.sh" "$exe" -i "$repo/$deck" $args < /dev/null > athena.log 2>&1 ); rc=$?
   t1=$(date +%s.%N)
