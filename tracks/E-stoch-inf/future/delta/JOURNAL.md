@@ -54,3 +54,15 @@ earlier runs carry their run ids or locators; the rest is [JUDGEMENT].
   combined standard errors (a detection; then the statement changes from a null bound to a measured difference).
   (h) cost: 0.033-0.038 card-hours a member on an A100 (G3: 125.7 s a run, job 5340, g3/JOURNAL.md C6-1/G3P-1);
   refuted above 0.08 on Delta's A100 (it would then be its card, not the deck).
+- Outcome of the list check (run E-20261204-120301-f804cc1): 10304 lines written (192 + 32 + 10080), every deck and
+  mode-file path exists for this clone's root; the P4 deck starts (rc 0) and its t = 0 dump holds phi Pi chi K alpha.
+
+## entry-3 (2026-12-04 12:12 UTC, lead of E, batch 75): prediction of the memory fit (before mem_fit.py runs)
+
+Peak card memory from the athena.log footers of four meshes of the USR deck on anta's A100 80 GB (128^3 G3 baseline
+E-20261126-002413-65295f3 b000; 160^3 E-20261202-132526-884d9fe x160_m1; 192^3 E-20261202-133728-43736bf x192_m0;
+256^3 E-20261203-230847-1d537e6 USR256P), fitted as a + b N^3. Prediction: residuals below 3 per cent; b between 1000
+and 1300 bytes a cell (about 125-160 doubles: Z4c, the scalar field, RK4 registers and ghost zones); the 512^3 member
+then needs 135-170 GiB, more than the H200's 141 GB less a margin and far more than the cluster plan's 64 GB
+estimate (60 variables), and the largest box on one Delta A100 of 40 GB is about 320^3. Refuted if the residuals
+exceed 10 per cent or b lies outside 600-2000 bytes a cell.
