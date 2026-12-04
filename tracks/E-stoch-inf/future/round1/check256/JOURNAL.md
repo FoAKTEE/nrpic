@@ -94,3 +94,9 @@ Refuted by any of these failing (the script exits non-zero).
   in phase as well (the leak should be a positive real multiple across meshes, the induced part equal); the control
   must now fall below 0.99. Prediction for the fourth try: Re-cosine 1 to 1e-10 with the phase, the no-phase control
   below 0.99, everything else as in the third try.
+- Outcome of the fourth try (run E-20261204-134422-0b9af65, completed, PASS; `fig_selftest.png` looked at: every
+  measured class-shell power on the analytic line from 3e-13 to 7e-9, deviations 1e-17 to 4e-11, TT power where none
+  is planted 1e-40 to 1e-33): T1 0.0 (synthetic and the real USR128S dump), T2 3e-33, T3/T4 1.4e-11 (above my
+  1e-12, as in the second try), T5 |cosine| and signed cosine 1 - 2e-16, control without the half-cell phase 0.707
+  (signed; the |cosine| control is 1 by construction), T6 0 mismatches, T7 4.000000000012e-12 against 4e-12. The
+  reader is ready. The predictions for the real pair are those of entry 1, unchanged.
