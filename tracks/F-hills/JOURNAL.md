@@ -2788,3 +2788,20 @@ m/12 - m/16 was not (m/12's minimum came 21 M early, F-20261202-053757-ad526bd);
   finder repeat of decision 0057 item 3 at the deck's 17/16 grid), which the newest-three rule keeps.
   The file numbers of this chain are not known in advance (every wall-clock stop writes one: 0-30 M
   wrote 13 files for 7 output times), so no intermediate file can be named by number.
+
+### Entered (13:36 UTC)
+
+- q0177 `F-m24r12-to80`: the 80-M member, priority 5, chain `--gpu-hours 12` (12 segments), `--keep-rst 3`
+  with no named file (P76-2), `--parent F-20261202-152136-83588e1`, `--gate G2`, wrapper
+  athena_resume_bc.sh on bc-ak05-gpu, `time/tlim=80 nrpic_resume=.../hills.00012.rst`. Waiting at entry
+  (4 of 5 jobs of the account in Slurm). Budget after it: G2 used 53.02, reserved 12, free 4.98 of 70.
+
+### Prediction P76-3a before the processor smoke test of the clump-alone deck (`clump_alone/scripts/smoke.sh`)
+
+Deck `clump_alone/inputs/clump_alone_m2.athinput` (st_cluster's static nest, cells M/2 to +-15.9 M,
+shift_eta 0.1, tlim 1600; IC by make_ic.py st, y_c 0.819, 10^4 particles, stratified, seed 1),
+threaded processor build of core-v0.13 (`scratch/core/exe/core_nrpic_v13/athena_cpu_omp`, 6 threads),
+8 cycles. Expect: make_ic writes one table and one particle file with 10000 particles; AthenaK exits 0
+after 8 cycles; 300-900 MeshBlocks [JUDGEMENT: 64 root blocks and six nested levels about a 32-M cube];
+dt = 0.125 (cfl 0.25 of the finest cell 0.5); central lapse at t = 0 within 0.80-0.82 (alpha_c =
+0.809, moving_clusters.md section 6); no particle lost, no non-finite value. Refuted by any of these.
