@@ -540,3 +540,45 @@ x = 6, 8, 10 within 3 combined s.e. Prediction for the corrected reference: tail
 +-2 per cent at x <= 8 and +-4 per cent at x = 10 for all cases (was 0.92 to 0.98).
 The first version of the reference stays on record as `results/onepatch_m1_v1.json` (run
 `orch-20261204-141837-ee45900`); `results/onepatch_m1.json` keeps its path and becomes the corrected one.
+
+## Entry 10 (2026-12-04 09:55 CST): outcomes: the step bias (T4), the build at 1.5e-2 and 2e-2
+
+### 10.1 P-M1-13, test T4 (run `orch-20261204-152940-5ffb5d7`, exit 0; `results/onepatch_tests_t4.json`): CONFIRMED
+
+Slope b of zeta on the linear height over sigma_injected, amplitude x 0.01, 48 000 patches (error of b 7e-7):
+
+| dN | covariance at the START of the step: b - 1 | predicted e^{-dN/2} - 1 | covariance at the END: b - 1 |
+|---|---|---|---|
+| 4e-3 | -1.9944e-3 | -1.9980e-3 | +3.4e-6 |
+| 2e-3 | -0.9941e-3 | -0.9995e-3 | +5.5e-6 |
+| 1e-3 | -0.4956e-3 | -0.4999e-3 | +4.3e-6 |
+| 5e-4 | -0.2448e-3 | -0.2500e-3 | +5.2e-6 |
+
+The deficit is proportional to the step with the predicted coefficient 1/2 (residual +5e-6, independent of
+dN: the genuine difference between the injected and the late-time amplitude, of the order of (k_sigma/aH)^2
+= 1e-4 times a small number), and evaluating the covariance where the kick is applied removes it. So the 2 to
+8 per cent tail deficit of entry 6.2 was NOT binning, NOT the tilt and NOT physics: it was a first-order step
+bias of my solver (sigma low by dN/2 = 1.0e-3, i.e. nu^2 x 1e-3 in the log of the tail). `band_noise` now
+defaults to `kick_at="end"`. Affected, all by this one factor: the registered T3 (its "variance over injected"
+0.9970 to 0.9985 is this bias; its criterion against the band integral was met regardless) and the first
+version of the M1 reference (tails low by 2 to 8 per cent beyond 5.5 sigma; medians and map unaffected at the
+level shown). T1 (flat well, no drift) and T2 (deterministic) are not affected. The corrected reference is
+being rerun (entry 11).
+
+### 10.2 P-M1-11, build at 1.5e-2 and 2e-2 (run `orch-20261204-152930-a631164`, exit 0): as predicted
+
+| P_max | Delta N_USR | V rescale | N* | eta_H(N*) | N_f | tlim | table nodes | max abs d eta (h; 2h) |
+|---|---|---|---|---|---|---|---|---|
+| 1.5e-2 | 2.0711 | 0.997845 | 0.06295 | 1.968 | 7.2218 | 7.1609 | 12223 | 1.9e-7; 1.5e-6 |
+| 2e-2 | 2.1073 | 0.996369 | 0.06303 | 1.968 | 7.2219 | 7.1609 | 13253 | 1.6e-7; 1.3e-6 |
+
+| P_max | sigma_zeta (32 / 64) | sigma[C_l] max | sigma[Cbar_l](r0) | r0 k_p | nu_c averaged | nu_c shell 0.587 | nu_c shell delta_c(q) | Q_Gauss(nu_c averaged) |
+|---|---|---|---|---|---|---|---|---|
+| 1.5e-2 | 0.16642 / 0.17014 | 0.16975 / 0.17293 | 0.12906 / 0.12911 | 2.888 / 2.883 | 6.841 / 6.888 | 5.626 / 5.647 | 6.767 / 6.416 | 3.9e-12 / 2.8e-12 |
+| 2e-2 | 0.19218 / 0.19648 | 0.19602 / 0.19970 | 0.14903 / 0.14909 | 2.888 / 2.883 | 5.924 / 5.965 | 4.872 / 4.890 | 5.861 / 5.556 | 1.6e-9 / 1.2e-9 |
+
+Predictions: sigma[Cbar_l] 0.1291 and 0.1491 (measured 0.12906, 0.14903); nu_c averaged 6.84 and 5.92 (6.841,
+5.924); delta_c(q) 6.77 / 6.42 and 5.86 / 5.56 (6.767 / 6.416, 5.861 / 5.556); shell 0.587: 5.63, 4.87 (5.626,
+4.872). All within 0.1 per cent: linear theory scales exactly, as it must. var(Cbar_l)/P_max = 1.1106 / 1.1113.
+Shell factors table against model 1.5e-8; freeze 4.0e-3. Files: `inputs/p1.5e-2/`, `inputs/p2e-2/`, four decks,
+`results/m1_build_ext.json`, and the six amplitudes merged in `results/m1_build.json`.
