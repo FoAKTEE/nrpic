@@ -1,0 +1,14 @@
+# Copied through git from origin/track/E-stoch-inf at commit cd43d9e9d0267a36d8502e830c61795787618d5b (git show <commit>:<path>), unedited.
+# sha256  file  <-  path on that branch
+e953b5001db5938b004ba6d658d431a8b7a19aa3e8d78f55b455d35158422bab  sigw_model.py  <-  tracks/E-stoch-inf/future/sigw_prep/scripts/sigw_model.py
+acff0926d47fda7ccb6db989e734b514f72a3c143f34b01fe0d8b72ef9177e1d  reconstruct.py  <-  tracks/E-stoch-inf/future/sigw_prep/scripts/reconstruct.py
+943417fafc94eb970c23f5a138adb83e13bb996a97fd4d4544c6626ed55e523d  make_decks.py  <-  tracks/E-stoch-inf/future/sigw_prep/scripts/make_decks.py
+d7a5ac56963de2137d8d29869828e5fce9be1daf7f7f40c8bc6cd8d90a6668e9  onepatch.py  <-  tracks/E-stoch-inf/future/f8/scripts/onepatch.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  sdn/__init__.py  <-  tracks/E-stoch-inf/langevin/sdn/__init__.py
+b5e5e528eb3efd95e10833563b63f19f09d53f30a2fff62c2fe5f607c2054c1c  sdn/langevin.py  <-  tracks/E-stoch-inf/langevin/sdn/langevin.py
+1e19d0c8a5b5292ad0b2ef6416ab8216b3e8748583cd4a828bde105f7afe5c8b  sdn/linear.py  <-  tracks/E-stoch-inf/langevin/sdn/linear.py
+8d06d58cfe370f3d7b3df494dc72634b44ec814030a874152105cd6d51e38763  sdn/models.py  <-  tracks/E-stoch-inf/langevin/sdn/models.py
+7be55ee95dc2ab302ded9b626ab5839baa539403cef4b1aa01f3e395b596ad90  sdn/exact.py  <-  tracks/E-stoch-inf/langevin/sdn/exact.py
+f4e662c579b0d4ee2701a9f922dc264b844b258188c8cda186b2982d1968e2e9  f8_well_table.txt  <-  tracks/E-stoch-inf/future/f8/inputs/well_table.txt
+105bbd3935bb5efe42edc026b6b0948409b254bbbefe22a4a40082c944ae1786  f8_deck_params.json  <-  tracks/E-stoch-inf/future/f8/inputs/deck_params.json
+fa14980b71de7111bcc6b9b0e7a4f3fde4ea112b6787f9a8514ed565edf4caae  sigw_reconstruct.json  <-  tracks/E-stoch-inf/future/sigw_prep/results/reconstruct.json
