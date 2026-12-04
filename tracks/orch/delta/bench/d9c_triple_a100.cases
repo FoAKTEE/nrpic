@@ -1,0 +1,9 @@
+# D9(c) on A100-40GB (HANDOFF D9 (c)): Track F's mesh of problems/tests/mpi_two_card_triple.athinput, static,
+# 16^3 MeshBlocks, three punctures, ten cycles; the m/8 mesh by the deck's own command-line recipe.
+# anta (core-20261120-220612-431e9b8, mpi.md section 8): m/8 on 1 card 58835 MiB, 2542 MB-cycles/s;
+# m/8 on 2 cards 30349 MiB per card, 1681; m/16 on 2 cards 57521 MiB per card, 2026.
+tri_m8_2   2 problems/tests/mpi_two_card_triple.athinput mesh_refinement/num_levels=11 refined_region_punc0/level=10 refined_region_punc1/level=10 refined_region_punc2/level=6
+tri_m8_4   4 problems/tests/mpi_two_card_triple.athinput mesh_refinement/num_levels=11 refined_region_punc0/level=10 refined_region_punc1/level=10 refined_region_punc2/level=6
+tri_m16_4  4 problems/tests/mpi_two_card_triple.athinput
+tri_m16_8  8 problems/tests/mpi_two_card_triple.athinput
+tri_m8_1   1 problems/tests/mpi_two_card_triple.athinput mesh_refinement/num_levels=11 refined_region_punc0/level=10 refined_region_punc1/level=10 refined_region_punc2/level=6

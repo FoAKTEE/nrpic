@@ -1,0 +1,76 @@
+toy: N = 64 cells, modes 1..12, sigma_Y = 1.613908, seed = 20261204
+under p, 4e6 members: var(nu_x) at x = 0, 17, 40: 0.99975 0.99839 1.00080 (expect 1 +- 0.0007)
+
+##### CASE LOW: g on [2.5, 5.5), thresholds c1 = 3.0 (CV field), c2 = 3.4 (non-linear functional of another field)
+exact: N Q(3.0) = 8.639347e-02;  N [Q(2.5) - Q(5.5)] = 3.974174e-01;  Q(2.5)-Q(5.5) = 6.209646e-03
+--- brute force under p, 6000000 members ---
+  E_p[F1     ] = 8.617383e-02 +- 1.9e-04
+  E_p[F2     ] = 2.346755e-01 +- 3.0e-04
+  E_p[S      ] = 1.614270e-01 +- 1.5e-04
+  E_p[F1*S   ] = 8.617383e-02 +- 1.9e-04
+  E_p[F2*S   ] = 1.109702e-01 +- 2.3e-04
+  E_p[F1*O   ] = 5.610833e-03 +- 5.1e-05
+  E_p[O      ] = 6.196667e-03 +- 3.2e-05
+  E_p[Ssub   ] = 1.409702e-01 +- 1.4e-04
+  E_p[F1*Ssub] = 8.617350e-02 +- 1.9e-04
+--- importance sampling, LOW: strata [(2.5, 3.5), (3.5, 4.5), (4.5, 5.5)], 400000 members each ---
+  E_q[w_mix      ] = 1.617564e-01 +- 3.2e-04
+  E_q[w_mix*F1   ] = 8.645968e-02 +- 9.9e-05
+  E_q[w_mix*F2   ] = 1.105713e-01 +- 4.0e-04
+  E_q[w_mix*Nin  ] = 3.974944e-01 +- 4.1e-04
+  E_q[w_plain    ] = 6.209029e-03 +- 7.4e-06
+  E_q[w_plain*F1 ] = 5.627639e-03 +- 1.1e-05
+  E_q[w_half     ] = 1.599952e-01 +- 3.1e-04
+  E_q[w_half*F1  ] = 8.661265e-02 +- 9.9e-05
+  E_q[w_sub      ] = 1.411174e-01 +- 2.1e-04
+  E_q[w_sub*F1   ] = 8.644048e-02 +- 9.9e-05
+  n_eff/n for w F1 = 0.290;  max w = 3.365e+00;  bound w <= N min_supp phi/g holds for all members: True
+  fraction of members whose nu_max lies ABOVE the support (g(nu_max) = 0, the bound as written is void): 0.0188
+  self-normalised Sum(w F1)/Sum(w) = 5.345054e-01   (biased by 1/E_q[w] when E_q[w] != 1)
+
+##### CASE LOW-EDGE: the same g, threshold c1 = 2.5 = nu_lo (cells counted by F1 right at the edge of the support)
+exact: N Q(2.5) = 3.974186e-01
+--- brute force under p, 3000000 members ---
+  E_p[F1     ] = 3.963260e-01 +- 6.0e-04
+  E_p[F2     ] = 2.346937e-01 +- 4.3e-04
+  E_p[S      ] = 1.612327e-01 +- 2.1e-04
+  E_p[F1*S   ] = 3.963260e-01 +- 6.0e-04
+  E_p[F2*S   ] = 1.107833e-01 +- 3.2e-04
+  E_p[F1*O   ] = 1.943067e-02 +- 1.6e-04
+  E_p[O      ] = 6.198667e-03 +- 4.5e-05
+  E_p[Ssub   ] = 1.407497e-01 +- 2.0e-04
+  E_p[F1*Ssub] = 3.756440e-01 +- 6.0e-04
+--- importance sampling, LOW-EDGE: strata [(2.5, 3.5), (3.5, 4.5), (4.5, 5.5)], 400000 members each ---
+  E_q[w_mix      ] = 1.618872e-01 +- 3.2e-04
+  E_q[w_mix*F1   ] = 3.977530e-01 +- 4.1e-04
+  E_q[w_mix*F2   ] = 1.108757e-01 +- 4.1e-04
+  E_q[w_mix*Nin  ] = 3.977518e-01 +- 4.1e-04
+  E_q[w_plain    ] = 6.212691e-03 +- 7.4e-06
+  E_q[w_plain*F1 ] = 1.947598e-02 +- 2.4e-05
+  E_q[w_half     ] = 1.604996e-01 +- 3.1e-04
+  E_q[w_half*F1  ] = 4.101512e-01 +- 5.1e-04
+  E_q[w_sub      ] = 1.412460e-01 +- 2.1e-04
+  E_q[w_sub*F1   ] = 3.768755e-01 +- 3.8e-04
+  n_eff/n for w F1 = 0.256;  max w = 3.365e+00;  bound w <= N min_supp phi/g holds for all members: True
+  fraction of members whose nu_max lies ABOVE the support (g(nu_max) = 0, the bound as written is void): 0.0186
+  self-normalised Sum(w F1)/Sum(w) = 2.456977e+00   (biased by 1/E_q[w] when E_q[w] != 1)
+
+##### CASE HIGH: g on [6, 9), threshold c1 = 6.5; c2 = 9.0
+exact: N Q(6.5) = 2.570240e-09;  N [Q(6) - Q(9)] = 6.314161e-08;  union bound on P(S): N Q(6) = 6.314e-08
+--- importance sampling, HIGH: strata [(6.0, 7.0), (7.0, 8.0), (8.0, 9.0)], 400000 members each ---
+  E_q[w_mix      ] = 5.009941e-08 +- 1.3e-10
+  E_q[w_mix*F1   ] = 2.563334e-09 +- 5.6e-12
+  E_q[w_mix*F2   ] = 1.607335e-09 +- 3.1e-11
+  E_q[w_mix*Nin  ] = 6.317689e-08 +- 1.4e-10
+  E_q[w_plain    ] = 9.862822e-10 +- 2.3e-12
+  E_q[w_plain*F1 ] = 9.028695e-11 +- 4.6e-13
+  E_q[w_half     ] = 4.228452e-08 +- 1.2e-10
+  E_q[w_half*F1  ] = 2.672925e-09 +- 6.1e-12
+  E_q[w_sub      ] = 3.122547e-08 +- 7.2e-11
+  E_q[w_sub*F1   ] = 2.510175e-09 +- 9.9e-12
+  n_eff/n for w F1 = 0.119;  max w = 1.167e-06;  bound w <= N min_supp phi/g holds for all members: True
+  fraction of members whose nu_max lies ABOVE the support (g(nu_max) = 0, the bound as written is void): 0.0037
+  self-normalised Sum(w F1)/Sum(w) = 5.116496e-02   (biased by 1/E_q[w] when E_q[w] != 1)
+
+##### CASE FULL SUPPORT: g = N(3, 1) (mean shift, section 3.4 row 1): E_q[w] should be 1
+  E_q[w] = 0.999063 +- 2.2e-03;  E_q[w F1] = 8.646429e-02 +- 1.1e-04  (exact N Q(3.0) = 8.639347e-02)

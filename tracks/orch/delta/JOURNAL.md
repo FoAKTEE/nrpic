@@ -509,3 +509,80 @@ workers on all 8 cards. Eight single-card tasks `20-h200bench-*` (the cases of
 `bench/single_h200_r1.cases`, '# gpu: h200', each a registered nrpic-run from wt/prod with
 _athena_job.sh, which records peak card memory) wait in the queue for them (P-H200a-c). The A100
 workers do not take them.
+
+## 2026-12-04 08:15 CST, entry 24: P-D4a outcome
+
+Run orch-20261204-135847-bce5158 (exit 1, from pytest). P-D4a REFUTED on both clauses, neither a port
+defect:
+- make_reference took 742 s, not under 10 min (anta: 1059 s on 4 cores; 16 workers bought 1.4x, the
+  longest orbit bounds it). My estimate assumed the workers scale.
+- pytest 41 passed, 1 failed: test_figstyle_copy. python/nrpic/figstyle.py and paper/scripts/figstyle.py
+  differ in the repository itself (the first has the SOURCE_DATE_EPOCH / no-CreationDate change of
+  savefig, the paper copy does not), at origin/main and at release b141e3e0 alike, so the test fails
+  on anta too. Not Delta's; noted for anta in the outbox.
+- test_kerr (against the reference regenerated here) and test_initial_data (paper Table I's digits)
+  pass. Regenerated initial_conditions.json against the tracked one: every event time and radius
+  within 1.2e-12 relative, end states of the tolerance study within 2e-10, accuracy figures of the
+  same size. One count differs: theta_turn_t of bl_equatorial_eccentric, 48 on anta, 38 here. That
+  orbit is equatorial (Q = 3.7e-32, theta = pi/2), so its theta turning points are rounding events;
+  no test reads them. D4(a) HOLDS as a port test with these notes. The tracked json is untouched (the
+  npz are ignored by git, copied in place for the tests).
+
+## 2026-12-04 08:18 CST, entry 25: prediction P-D9c-tri (Track F's mesh on A100-40GB)
+
+D9(c), first half: `bench/d9c_triple_a100.cases` with scaling_mpi.sh (now samples every card of the
+case's nodes into gpumem.csv; peak_MiB = largest rise over the run) on the two-node A100 lane 24974001,
+MPI build gpu_mpi_v13. anta's numbers (core-20261120-220612-431e9b8) are from cards of at least 80 GB.
+D9(d), the stochastic deck on several cards, waits for core-v0.14 (HANDOFF), so the production
+deck's own MPI scaling cannot be measured before then.
+P-D9c-tri, each clause separately:
+(a) tri_m8_2 exits 0, peak per card 28000 to 33000 MiB (anta 30349), rate within a factor 2 of
+    anta's 1681 MeshBlock-cycles/s (zone-cycles/s / 4096);
+(b) tri_m8_4 exits 0, peak at most 17000 MiB, rate above tri_m8_2's;
+(c) tri_m16_4 exits 0, peak per card at most 33000 MiB (anta 57521 on two cards), rate at least 2026;
+(d) tri_m16_8 (two nodes) exits 0 and its rate exceeds tri_m16_4's;
+(e) tri_m8_1 aborts for card memory (exit not 0), the m/8 mesh needs two A100-40GB.
+Consequence for Track F if (c)-(e) hold: on Delta the m/16 mesh needs four A100 or two H200 cards.
+
+## 2026-12-04 08:23 CST, entry 26: first D9(c) attempt void (card shared with an agent's run)
+
+The first pass (scratch/orch/d9c-triple-a100-20261204-0819) is VOID, not a refutation: tri_m8_2's rank 0
+aborted for card memory on gpua071 card 0, which already held 27.4 GB of the M1 agent's single-card
+run (step 24974001.10, build_gpu_v13, a stochastic 256^3 member by its size); rank 1 then hung in MPI
+until I cancelled the steps (24974001.11, .12, by step id). The memory sampler had landed on gpua100,
+the case on gpua071: with -N1 Slurm picks the node of each step separately. Fixes in scaling_mpi.sh:
+NODES= pins the case and its sampler to named nodes; --kill-on-bad-exit=1 ends the other ranks when
+one dies. Rule from now: before a benchmark on a lane, nvidia-smi on its nodes, pin to free cards;
+lanes are shared with the queue workers and the agents' runs. Rerun on gpua100 (all four cards at
+0 MiB) without tri_m16_8, which needs both nodes; P-D9c-tri (d) waits for a free second node.
+
+## 2026-12-04 08:24 CST, entry 27: prediction P-D9c-cl (core's T3 cluster on cards)
+
+D9(c), second half: `port/d9c_cluster.py` runs core's `mpi_tests.py --case t3_cluster` unchanged on
+1, 2, 4 cards of gpua071 (card MPI build gpu_mpi_v13; mpirun replaced by `port/mpirun_srun_gpu.sh`),
+registered, its driver an overlap step of the A100 lane. anta ran T3 on processors only
+(core-20261119-154814-ca46836, JOURNAL-mpi.md entry 9).
+P-D9c-cl: (a) all three runs finish, 4000 particles at all times; (b) particles are handed over
+between ranks (counts per rank change); (c) against one card, at t = 7.5 M the module's history
+agrees to 1e-12 or better, the field dumps (H relative to max |H|) to 1e-11, particle positions to
+1e-13 absolute (anta on processors: 4.6e-13, 5.6e-12, 4.0e-15; I allow a decade more on cards
+for FMA and atomics in the deposit); nothing above 1e-9 except the ratio-of-rounding columns 11-12
+of the constraint statistics, which failed P3b's level on anta too. Refuted by a lost particle, a
+failed run, or a difference above 1e-9 in a well-conditioned quantity.
+
+## 2026-12-04 08:26 CST, entry 28: second-agent check of (2.3), (2.6), (3.3); DESIGN amended; P-D9c-tri
+
+- Check (branch delta/pbh-check, 2954e2495 and f29375b08, merged 870570d1f; it read only DESIGN
+  sections 2, 3, 6.4, 12): (2.3) and (2.6) hold as written; (3.3) holds with the support condition,
+  E_q[w] = P_p(S), exactly what phase A found independently. New from the check: the bound with
+  nu_max is void above nu_hi (corrected bound), a nu grid half a cell off biases +4.0 per cent (17
+  s.e.), a sublattice of centres -2.3 per cent. I opened out_check_33.txt and out_check_23_26.txt:
+  the numbers of the report are in them. DESIGN.md amended in place with outcome notes at the failed
+  clauses (left as written) and a new section 14; the section 6.4 obligation for these three
+  equations is met. Results that rest on them can now be cited.
+- P-D9c-tri (rerun on gpua100, scratch/orch/d9c-triple-a100-20261204-0823, hand run): (a) tri_m8_2
+  exit 0, peak 30501 MiB (anta 30349): memory HOLDS; rate 4695 MeshBlock-cycles/s, 2.8 x anta's
+  1681: the "within a factor 2" clause is REFUTED (faster; anta's rate may include start-up, which
+  I did not check). (b) tri_m8_4: exit 0, 15607 MiB, 11194 MB-cycles/s: HOLDS. (c) tri_m16_4: exit 0,
+  29463 MiB per card, 11606: HOLDS. (e) tri_m8_1: abort, card full (40440 MiB): HOLDS. (d) not run
+  (gpua071 card 0 busy). For Track F: on Delta the m/8 mesh needs 2 A100-40GB, m/16 needs 4.

@@ -41,7 +41,8 @@ Phys. Rev. D 113, 123515) [ABSTRACT]. Their sources are not in the clone and are
    7.1, 7.3; `noise_draws.md` 2]. So the linear compaction at a point is an exactly Gaussian linear
    functional nu of the draws; we draw nu from a chosen density g (strata in the tail), keep the
    orthogonal part of the draws untouched (Hoffman-Ribak), and weight each box by the translation
-   mixture w = [ mean_x g(nu_x)/phi(nu_x) ]^-1. Exact, unbiased for any g, bounded weights. One small
+   mixture w = [ mean_x g(nu_x)/phi(nu_x) ]^-1. Exact (it estimates E_p[F ; S], S = "some centre has nu_x
+   in the support of g": section 14), bounded weights. One small
    source item (S6: a per-shell shift of the amplitudes).
 4. **Consequence for the machine**: with IS a box needs ONE patch, not many. 128^3 and 256^3 members
    on one A100 (8 GB at 256^3) carry the whole program; release `core-v0.14` (several ranks) is needed
@@ -393,8 +394,10 @@ where nu_x(z) is the LINEAR CV field (3.1) of the realised (shifted) draws at ev
 Python from the draws' twin (`python/nrpic/rng.py`) and the shell table; it needs no simulation
 output. Proof of the second equality: E_{q_mix}[wF] = E_p[F] by construction, and
 E_{q_x}[wF] = E_{q_0}[wF] for every x because w and F are translation invariant and q_x is the
-translate of q_0. Properties: unbiased for any g and any r_0; w <= N_x phi(nu_max)/g(nu_max),
-bounded; every peak of the box is counted (no target volume to choose); beta per bin by (2.8) with
+translate of q_0. [Amended 2026-12-04, section 14: the proof holds where q_mix > 0, so for a g of
+bounded support E_{q_0}[wF] = E_p[F ; S] and E_q[w] = P_p(S), not 1; the bound is
+w <= N_x min over centres in supp g of phi/g <= N_x phi(nu_lo)/g(nu_lo).] Properties: unbiased for
+any g and any r_0 in the sense just stated; w bounded; every peak of the box is counted (no target volume to choose); beta per bin by (2.8) with
 V the whole box.
 
 What the method measures on the way, a result in itself: p_coll(nu), the probability that the
@@ -451,6 +454,10 @@ delta N [VERIFIED `coord/GATES.md`, E G3] would be 10 per cent in beta at nu = 8
   nu = 4 (also by brute force), 6, 8; and the sum of weights E_q[w] = 1. Pass: within 3 standard
   errors on all, n_eff/n > 0.2. Includes the deliberately wrong weight (plain phi/g(nu_0)) to show
   that it fails by its variance.
+  [Outcome and amendment, 2026-12-04, section 14: run orch-20261204-135344-db43c2e. The estimator
+  held at nu = 4, 6, 8; "E_q[w] = 1" FAILED as written and is wrong for a bounded-support g; the
+  plain weight fails by BIAS (5e-5 to 1.6e-4 of the truth), not by variance. From now on I0 tests
+  E_q[w N_in] = N_x [Q(nu_lo) - Q(nu_hi)] exactly and E_q[w] = P_p(S) against brute force.]
 - **I1 (code, 32^3, processors on the `cpu` partition).** S6's own tests (section 7): zero shift
   gives identical bytes; the realised nu of the slice equals nu_t to 1e-12; twin agreement.
 - **I2 (slow roll, cards, 64^3).** Paper B's quadratic case, amplitude 1e-5: the chain is linear, so
@@ -625,6 +632,8 @@ never after.
 
 - **P-0 (I0).** The mixture estimator reproduces N_x Q(nu) at nu = 4, 6, 8 within 3 standard errors
   with 320 fields; the plain weight's n_eff/n is below 0.01. Refuted by a bias beyond 3 s.e.
+  [Outcome, journal entry 22: the mixture clause HELD (pulls -0.88, -0.15, +0.96 at 128^3); the
+  plain-weight clause FAILED as written (n_eff/n 0.013 to 0.045): it fails by bias, section 14.]
 - **P-1 (I2, I3).** I2: nu read from the NR slice equals nu_t within 1e-3. I3: variance of zeta in
   the unbiased overlap members within 0.5 per cent of the one-patch reference (G3 found +0.30 +- 0.06
   with one draw; with two draws the same within errors); tail SHAPE (own-sigma exceedance ratios,
@@ -852,7 +861,7 @@ as one check, not as the second-agent check of 6.4]:
   `rng::Normal2` once per epoch, and nothing else draws [VERIFIED]. This is also the one place
   where S6 adds its shift.
 - (3.3): the translation-mixture weight, its proof, and E_q[w] = 1 as a test every ensemble must
-  pass. A literature anchor for this change of measure for excursions of Gaussian fields is
+  pass [wrong for a bounded-support g: section 14]. A literature anchor for this change of measure for excursions of Gaussian fields is
   arXiv:1005.0812 (Annals of Applied Probability 22, 1167) [existence ABSTRACT; whether its
   construction is this mixture: TO VERIFY, add to K-list].
 - Plain mean shift (the special case of 3.4, row 1): relative variance per member
@@ -967,3 +976,45 @@ a quasi-local mass of the run [JUDGEMENT].
 - Section 11: add B11, the ruling on the separate-universe twin; and to K-list the construction of
   arXiv:1005.0812.
 - Section 10, step 2: time the seed screen on 1e6 seeds in the same `cpu` job.
+
+## 14. Amendments of 2026-12-04 after two independent readings
+
+Two readings that did not see each other: the phase A implementation (branch delta/pbh-analysis,
+run orch-20261204-135344-db43c2e, its JOURNAL entries 0-5) and the second-agent check of section 6.4
+(branch delta/pbh-check, `checks/CHECK-2.3-2.6-3.3.md`, which read only sections 2, 3, 6.4 and 12 of
+this file). Orchestrator's journal entries 22 and 28. Where they agree, the text above is amended.
+
+1. (2.3) with (2.4) and (2.6) HOLD as written (both readings; check: four forms agree to 2.5e-14 for
+   amplitudes 0.05 to 2.5; maps against analytic C(r) to 9e-16; phase A T-a3, T-a4). Conditions now
+   written down: f = 2/3 is radiation only; the integral in (2.3) is over r, not over R, for type II;
+   Cbar (section 2.5, non-linear, areal weight) and Cbar_l of (2.6) (linear, coordinate weight) are
+   different functionals; (2.6) is exact for the band-limited interpolant of the lattice field, with
+   the continuum |k| = 2 pi |n|/L (a finite-difference wave number moves C_l by +0.6 per cent), a
+   small-y series at k = 0, and r < L/2; the NR zeta is not band limited, so a reader test on a
+   field of width 0.7 to 1 cell (0.2 to 1 per cent) belongs in Z1.
+2. (3.3): E_{q_0}[w F] = E_p[F ; S], S = "some centre has nu_x in the support of g". E_q[w] = P_p(S)
+   (check's toy: 0.16176 +- 0.00032 against brute force 0.16143 +- 0.00015; phase A: 0.0090 +-
+   0.0025 against 0.0092). Exact for any g: E_q[w N_in] = N_x [Q(nu_lo) - Q(nu_hi)], N_in the number
+   of centres in the support. For beta this costs nothing when nu_lo lies below every nu at which a
+   box can hold a collapsing peak (p_coll(nu_lo) = 0); the strata, or a share of unconditioned
+   members (g > 0 everywhere), must guarantee it, and P1 checks p_coll at the lowest stratum.
+3. Bound: w <= N_x min over centres in supp g of phi/g <= N_x phi(nu_lo)/g(nu_lo). The bound with
+   nu_max is void when nu_max lies above nu_hi (0.4 to 1.9 per cent of the check's members).
+4. Implementation requirements, each a measured bias when broken (check's toy at nu 6 to 9): the nu_x
+   grid contains the conditioning point and is shifted by whole mesh cells only (half a cell off:
+   +4.0 per cent, 17 s.e.; with S6's default centre the grid is the cell CORNERS: phase A,
+   `weights.nu_field`); every cell is a centre (every second cell: -2.3 per cent, 6 s.e.); no
+   self-normalisation (biased by 1/E_q[w]); the shift (S6) and the weight use the same shell table;
+   F is invariant under cell shifts through the whole chain, peak finder included; noise_draws =
+   independent.
+5. The plain weight phi/g(nu_0) fails by BIAS, not variance: it estimates E_p[F ; nu_0 in supp g]
+   (factor 15 to 28 low in the check's toy, 1e-4 in phase A), with a normal-looking n_eff.
+6. Error bars (phase A, T-a8): with 6 unit strata x 32 members the +-3 s.e. interval covers the truth
+   in 91.5, 79.5 and 53.5 per cent of replicas at w_c = 0.1, 0.2, 0.3; the member counts of section
+   6.1 (P1 768, X1 1152) stand until the allocation study on delta/pbh-analysis fixes a scheme with
+   coverage of at least 95 per cent.
+7. Peak finding at n_max = N/4 loses 8 to 16 per cent of the lattice maxima of Cbar_l: thresholds use
+   the polished maximum (phase A, `peaks.py`).
+8. (2.8) refers beta to the reference time a_*, the f_PBH conversion of 2.6 to formation: a factor
+   sqrt(M_H(r_m)/M_H*) per bin between them, to be settled with K7.
+
