@@ -5315,3 +5315,32 @@ the step moves much more than the contraction does); P75-3 HELD (trivially: no p
 by less than the floor and also hold as written); P75-4 HELD (largest D/Y 1.75).
 Consequence fixed at 03:48: K1 and K3 held, every K2 part held -> step (3) of the batch (merge, builds, regression,
 tests, publish), and the release file's first line follows from those tests.
+
+### Step 3 of the batch: merge, builds, tests; predictions before any of them (03:58 PST)
+
+Plan: `git merge --no-ff origin/core/sf-mpi` into core/nrpic; builds from the merged tree in `.work/` of this worktree:
+serial `build_cpu_v14rc`, MPI `build_cpu_mpi_v14rc`, threaded `build_cpu_omp_v14rc`, card `build_gpu_v14rc`, card with
+MPI `build_gpu_mpi_v14rc`, and (for step 5) `build_cpu_nofma_v14rc` (`CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off"`,
+the build line of batch 73). The release's card executables are the card-checked binaries of `core_sf-mpi` IF the merged
+athenak/src tree equals their tree 69166a4d (the v0.13 precedent); the fresh card builds then only show that the tree
+builds. Tests, all registered, at most 6 cores: R1 `regress_v04.py` serial build against `.work/build_cpu_v13`; R2
+`noise_tensor/t_regress.py` (scalar-field files) against v13; R3 restart test, MPI smoke test of the particle module,
+chain tests (`test_keep_rst.py`, `test_submit_chain.py`), Python twins (kick2 `t_unit.py`, defects `t_twin.py`,
+noise-draws `draw_stats.py`); R4 the rank tests of `sf_mpi.md` section 6 with the merged MPI build (`t_mpi.py` groups
+bytes, restart, pair, draws, sectors, stops).
+Predictions:
+- M0: conflicts only in the paths brought in at 86e226593 (the q0176 manifest: keep this branch's closed copy) and,
+  if any, in DISK.md; after the merge `git diff origin/core/sf-mpi HEAD -- athenak/src` is empty and `HEAD:athenak/src`
+  = 69166a4d.
+- B: all six builds succeed; the card build with MPI builds (it did on the branch).
+- R1: 75 of 75 identical to core-v0.13. R2: 180 of 180 identical. (Nothing acts without an option on ONE rank; the
+  change without an option is on several ranks only: a run with `<scalar_field>` that stopped at start-up now runs,
+  with ordered sums.)
+- R3: restart test all OK; MPI smoke test one rank = serial, two ranks = one rank; chain tests pass (29 and 70 checks
+  in batch 72); twins pass as in batch 72 (no Python changed by this release).
+- R4: every comparison of the branch's entry 4 repeats with the merged MPI build: 2, 4, 8 ranks identical to one rank
+  with `ordered` in every file; restart N -> M identical; pair and draws identical; sectors identical; four stops.
+  Moreover the merged MPI build writes the bytes of the branch's `athena_cpu_mpi` (same tree).
+Refuted by: a conflict in athenak/src or a non-empty source diff; a failed build; any differing regression file; a
+failed check of R3; any differing byte in R4. Consequence fixed now: any refutation -> RELEASE file "NOT RELEASED" (a
+build or regression defect) or "HELD FOR RULING" (a test outcome that a standing rule could restate), posted to orch.
