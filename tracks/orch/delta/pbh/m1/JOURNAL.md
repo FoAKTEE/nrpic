@@ -492,7 +492,7 @@ the 1e-2 ensemble measures, and it decides whether screening alone can give a be
   estimate, not a derivation; (3) the residual of the map test is attributed to binning by an estimate only;
   (4) cosmetic: two figures have a y label longer than the panel.
 
-## Entry 9 (2026-12-04 09:35 CST): second brief (coordinator, 09:14): two more amplitudes, the whole 256^3 member, the tail deficit, labels; predictions before the runs
+## Entry 9 (2026-12-04 09:20 CST): second brief (coordinator, 09:14): two more amplitudes, the whole 256^3 member, the tail deficit, labels; predictions before the runs
 
 Coordinator's decisions (orchestrator journal entry 31): amplitude grid 1e-3, 2e-3, 5e-3, 1e-2, 1.5e-2, 2e-2;
 the 384^3 leg goes to one H200 (the stochastic source runs on one rank in core-v0.13), so the 1-against-4-card
