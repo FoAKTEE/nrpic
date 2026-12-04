@@ -1,0 +1,179 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "A-20261204-062923-b2aaa21",
+  "track": "A-emd-pbh",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "periodic_threshold: decision 0083 item 6, single job: P0K, the twin of P0C with the LINEAR cloud (cic, uniform spread) on release core-v0.13's card build, P0's data to tlim 92.5; separates the cloud from the build in P0C's mid-time lead over P0L; processor smoke test A-20261203-222124-75985a3 (v0.13 = core/tracks-acf bytes on both decks); scouting; predictions JOURNAL 2026-12-03 14:21 PST (PK1)",
+  "preregistered_in": null,
+  "launcher": "batch",
+  "command": [
+    "scripts/gpu_batch.sh",
+    "/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261204-062923-b2aaa21/batch.list"
+  ],
+  "cwd": "scratch/A-emd-pbh/A-20261204-062923-b2aaa21",
+  "git": {
+    "sha": "b2aaa21b4461e434eb8a5aafe3dae98f0ab9f82f",
+    "branch": "track/A-emd-pbh",
+    "dirty": false,
+    "package": [
+      "tracks/A-emd-pbh/periodic_threshold"
+    ],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "791ba29c29191fa9c9d3c8813b3bd869289ea3fa",
+    "worktree": "wt/A-emd-pbh"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": "nrpic_cosmo",
+    "exe": "/data/haiyangw/nrpic/.work/build_gpu_v13/src/athena",
+    "exe_sha256": "7e741caa81c96e92bb55f1fa74dc4a8f6ba2b7e7b9e87f92004b69b89343c919",
+    "cmake_flags": [
+      "-DPROBLEM=built_in_pgens",
+      "-DAthena_ENABLE_MPI=OFF",
+      "-DAthena_ENABLE_OPENMP=OFF",
+      "-DKokkos_ARCH_ICX=ON",
+      "-DKokkos_ENABLE_DEBUG=OFF",
+      "-DKokkos_ENABLE_DEBUG_BOUNDS_CHECK=OFF",
+      "-DCMAKE_CXX_COMPILER=/data/haiyangw/nrpic/.work/build_gpu_v13/nvcc_wrapper_pinned",
+      "-DCUDAToolkit_ROOT=/usr/local/cuda-12.6",
+      "-DKokkos_ENABLE_SERIAL=ON",
+      "-DKokkos_ENABLE_CUDA=ON",
+      "-DKokkos_ARCH_AMPERE80=ON",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG"
+    ],
+    "toolchain": "nvcc 12.6 (host g++ 11.4.0)"
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "040b34837b3725dc9a2a7e457d99262093c965ddbe35bf73fc056adca7f8ed99",
+    "machine_file_sha256": "74821f6262cded3406ddb1a5e2307e0e4b2bb54a8845261b06abe69997d67148",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": "NVIDIA A100 80GB (Slurm partition preempt)",
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/A-emd-pbh/.venv"
+  },
+  "input": {
+    "file": "tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput",
+    "sha256": "46f6ea2268d013bfbe89b92962ed5f76c84e500af34c558e0e655ff592bb36fe",
+    "overrides": {
+      "problem/id_file": "/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/fields.bin",
+      "particles/particle_file": "/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/particles_track.nrp",
+      "particles/traj_ntrack": "317",
+      "particles/deposit_shape": "cic",
+      "particles/deposit_cap_spread": "uniform",
+      "time/tlim": "92.5",
+      "particles/snap_dt": "2.5",
+      "output7/dt": "15.0",
+      "fastflow/start_time_0": "1000.0"
+    }
+  },
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/fields.bin",
+      "role": "input",
+      "sha256": "7752b9c2ef31a0939e4942a66117285241b5a812946e7284e3299ae80990272f",
+      "bytes": 18874400,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/particles_track.nrp",
+      "role": "input",
+      "sha256": "e617860112183bf17a652c4f70233bad6901cf29b0843ddc31348c3c70b4e666",
+      "bytes": 15728656,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/.work/build_gpu_v13/src/athena",
+      "role": "exe",
+      "sha256": "7e741caa81c96e92bb55f1fa74dc4a8f6ba2b7e7b9e87f92004b69b89343c919",
+      "bytes": 115710504,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/A-emd-pbh/periodic_threshold/lists/spread_p0k.list",
+      "role": "list",
+      "sha256": "6f7470d82504560e8aa7eef32a3888173b558e3e0eb5d3452f0e8e10f903804b",
+      "bytes": 1213,
+      "tracked": true
+    },
+    {
+      "path": "tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput",
+      "role": "athinput:P0K",
+      "sha256": "46f6ea2268d013bfbe89b92962ed5f76c84e500af34c558e0e655ff592bb36fe",
+      "bytes": 9612,
+      "tracked": true
+    }
+  ],
+  "batch_entries": [
+    {
+      "name": "P0K",
+      "input": "tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput",
+      "args": [
+        "-t",
+        "00:50:00",
+        "problem/id_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/fields.bin",
+        "particles/particle_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261120-223123-f436c39/P0_mu0.3/particles_track.nrp",
+        "particles/traj_ntrack=317",
+        "particles/deposit_shape=cic",
+        "particles/deposit_cap_spread=uniform",
+        "time/tlim=92.5",
+        "particles/snap_dt=2.5",
+        "output7/dt=15.0",
+        "fastflow/start_time_0=1000.0"
+      ]
+    }
+  ],
+  "resources": {
+    "nodes": 1,
+    "gpus": 1,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": "00:55:00",
+    "segments_max": null,
+    "gpu_hours_requested": 0.92,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": {
+    "partition": "preempt",
+    "job_name": "A-20261204-062923-b2aaa21",
+    "job_ids": []
+  },
+  "outputs": {
+    "dir": "scratch/A-emd-pbh/A-20261204-062923-b2aaa21",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "submitted",
+  "exit_code": null,
+  "registered": "2026-12-04T06:29:24Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 60.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 40.519,
+    "gpu_hours_reserved": 1.92,
+    "gpu_hours_without_gate": 0.1686,
+    "cores_busy": 0,
+    "runs": 435,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}
