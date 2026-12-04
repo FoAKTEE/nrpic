@@ -685,3 +685,27 @@ P-D9c-tri (d) on two nodes; D9(d) after core-v0.14.
   gpuA100x4-preempt 2026-12-06 (no help). 63 gpua nodes in mix- (planned). Kept the lane as it is
   (cancelling resets age for no gain); recorded in the home operating manual section 4. The 297 queued
   card tasks wait.
+
+## 2026-12-04 10:48 CST, entry 34: M1 second round (merged): six amplitudes; one-patch step bias found and removed
+
+- M1 agent (delta/pbh-m1 2d1c8228d, delta/port fast-forwarded to it; its journal entries 9-14).
+  Built P_max = 1.5e-2 and 2e-2 (after fixing tag_of(1.5e-2) = "2e-2"); backgrounds pass (code
+  |d eta| <= 1.43e-6). nu_c averaged (Gaussian / with map): 6.84 / 5.16 at 1.5e-2, 5.92 / 4.47 at 2e-2.
+- The 2-8 per cent tail deficit of entry 31 was a solver bug, not physics: the one-patch kick used the
+  covariance at the start of the step after the drift, a first-order bias e^{-dN/2} in the linear sigma.
+  Predicted and measured (test T4: b - 1 = -1.994e-3 ... -0.245e-3 against -1.998e-3 ... -0.250e-3;
+  +3e-6 to +5e-6 after the fix). CORRECTION to entry 31: the 8 sigma tails at n_max = 64 are 1.02e-13,
+  6.44e-13, 1.74e-11, 3.81e-10 (not 9.7e-14 ... 3.66e-10), plus 2.97e-9 and 1.36e-8 at the new
+  amplitudes; tail over the pure map 0.978 to 1.028 in all twelve cases (one case 0.8 per cent outside
+  its band). The map and nu_c are unchanged. The first version is kept as onepatch_m1_v1.json.
+- At 2e-2 the map's pole (zeta_G = 2, 10.15 sigma) traps patches: 1571 paths, weight 1.66e-24,
+  predicted 1600 +- 300 and 1.6e-24. Its explanation of the map: Wands duality of Case I,
+  eta(3 - eta) = -7/4 in both stages, so a patch with growing amplitude (1 - zeta_G/2) times the
+  background's arrives -2 ln(1 - zeta_G/2) e-folds late. Figure fig_onepatch_m1.png (six amplitudes)
+  looked at: medians 1 per cent below the map to 10 sigma; the 2e-2 curve leaves it at S1 > 9.6, at the pole.
+- Its proposed text pasted into techpaper sections 02 (M1 as built), 11 (members on one card) and 07
+  (R4 file and scope); ledger rows added.
+- Rule breach recorded: from 09:49 to 10:07 it ran 36 cores at once on the shared CPU node against
+  the 16 of its brief. No harm seen (the node is ours); the cap stands.
+- Not done: whole 256^3 member (queue task 30-pbhm1-whole256-p1e-2, waiting for cards); rerun of
+  T1-T3 with the corrected step (prediction in its entry 13; CPU lane renewal pending).
