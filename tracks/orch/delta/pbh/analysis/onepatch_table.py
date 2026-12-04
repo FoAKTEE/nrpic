@@ -149,28 +149,34 @@ class Background:
 
 
 def flat_gauge_mode(bg, k, n_i, q_i, p_i, n_out, n_star, rtol=1e-10):
-    """The flat-gauge linear mode (Q = delta phi, P = delta w) of E:langevin/sdn/linear.py, integrated in
-    the table background from given data at n_i; a = exp(N - n_star), k in units of a* H*:
+    """The flat-gauge linear modes (Q = delta phi, P = delta w) of E:langevin/sdn/linear.py, integrated in
+    the table background from given data at n_i; a = exp(N - n_star), k in units of a* H* (scalar or array:
+    all modes in one integration):
         Q' = P/H + w^2/(2 H^2) Q,
-        P' = -3 P - k^2/(a^2 H) Q - (V'' + V' w/H + 3 w^2/2) Q/H - w^2/(2 H^2) P."""
+        P' = -3 P - k^2/(a^2 H) Q - (V'' + V' w/H + 3 w^2/2) Q/H - w^2/(2 H^2) P.
+    Returns Q, P of shape (len(k), len(n_out))."""
     model = bg.model
+    k = np.atleast_1d(np.asarray(k, float))
+    m = k.size
+    q_i = np.broadcast_to(np.asarray(q_i, complex), (m,))
+    p_i = np.broadcast_to(np.asarray(p_i, complex), (m,))
 
     def f(n, y):
-        q = y[0] + 1j*y[1]
-        p = y[2] + 1j*y[3]
+        q, p = y[:m], y[m:]
         ph, w = bg.state(n)
         v, dv = model.both(ph)
         h = np.sqrt((0.5*w*w + v)/3.0)
         a = np.exp(n - n_star)
         dq = p/h + w*w/(2*h*h)*q
         dp = (-3*p - k*k/(a*a*h)*q - (model.d2V(ph) + dv*w/h + 1.5*w*w)*q/h - w*w/(2*h*h)*p)
-        return [dq.real, dq.imag, dp.real, dp.imag]
+        return np.concatenate([dq, dp])
 
-    sol = solve_ivp(f, (n_i, np.max(n_out)), [q_i.real, q_i.imag, p_i.real, p_i.imag], method="DOP853",
-                    rtol=rtol, atol=1e-40, t_eval=np.atleast_1d(n_out), max_step=0.01)
+    n_out = np.atleast_1d(n_out)
+    sol = solve_ivp(f, (n_i, np.max(n_out)), np.concatenate([q_i, p_i]).astype(complex), method="DOP853",
+                    rtol=rtol, atol=1e-40, t_eval=n_out, max_step=0.01)
     if sol.status != 0:
         raise RuntimeError(sol.message)
-    return sol.y[0] + 1j*sol.y[1], sol.y[2] + 1j*sol.y[3]
+    return sol.y[:m], sol.y[m:]
 
 
 def qp_from_r(bg, n, r, dr):

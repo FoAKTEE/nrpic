@@ -94,11 +94,9 @@ def t2_linear(out, results, inputs):
         n2 = sh["n2"]
         idx = np.unique(np.round(np.exp(np.linspace(0, np.log(n2.size - 1), 36))).astype(int))
         idx = np.concatenate([[0], idx])
-        rel = []
-        for i in idx:
-            q0, p0 = OT.qp_from_r(bg, ns, sh["R_star"][i], sh["dR_star"][i])
-            q, _ = OT.flat_gauge_mode(bg, np.sqrt(n2[i]), ns, q0, p0, [nf], ns)
-            rel.append(abs(q[0])/abs(bg.dphidn(nf))/abs(sh["X_f"][i]) - 1.0)
+        q0, p0 = OT.qp_from_r(bg, ns, sh["R_star"][idx], sh["dR_star"][idx])
+        q, _ = OT.flat_gauge_mode(bg, np.sqrt(n2[idx]), ns, q0, p0, [nf], ns)
+        rel = np.abs(q[:, 0])/abs(bg.dphidn(nf))/np.abs(sh["X_f"][idx]) - 1.0
         rel = np.array(rel)
         res[tag] = dict(n2=n2[idx].tolist(), rel=rel.tolist(), max_abs_rel=float(np.abs(rel).max()),
                         passed=bool(np.abs(rel).max() <= 5e-3))
@@ -112,7 +110,7 @@ def t3_mc(out, results, inputs, workers, quick):
     c = OT.m1_case(results, tag, inputs)
     case, bg = c["case"], c["bg"]
     g = case["gauss"]["256"]
-    n_per = 160000 if quick else 2000000
+    n_per = 160000 if quick else 1000000
     res = dict(tag=tag, nmax=nmax, n=n_per, var_continuum=g["var_zeta_continuum"], var_lattice_sum=g["var_zeta"])
     samples = {}
     for name, latt, scale in (("continuum", False, 1.0), ("continuum_x0.01", False, 0.01), ("lattice", True, 1.0)):

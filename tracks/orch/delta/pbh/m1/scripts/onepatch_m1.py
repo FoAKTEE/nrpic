@@ -194,7 +194,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--amps", default="1e-3,2e-3,5e-3,1e-2")
     ap.add_argument("--bands", default="32,64")
-    ap.add_argument("--n", type=int, default=400000)
+    ap.add_argument("--n", type=int, default=100000)
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--results", default=os.path.join(HERE, "..", "results", "m1_build.json"))
     ap.add_argument("--inputs", default=os.path.join(HERE, "..", "inputs"))

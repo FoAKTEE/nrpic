@@ -287,3 +287,13 @@ Runs: homogeneous code runs `orch-20261204-135752-9fe1e16` (8 runs, exit 0), 128
   lies within 3 of its expected s.d. (computed from the shell weights) of 1. Refuted (a real deficit) if the
   three-seed mean is below 0.6. Also added to the reader: the code's own mode functions at the last dump
   (`.modes` record) against the build's |X_q|, deterministic, criterion 1e-3.
+
+### Entry 2, second addendum (08:20 CST): debug passes of T2 and T3, and one change of size before the registered test
+
+Unregistered debug passes (`scratch/orch/tmp/pbh-m1/dbg_t2`, `dbg_t3`, not results): T2 gave 2e-8 to 1.2e-7 at the
+four amplitudes after the mode integration was vectorised (the first version, one integration per shell, was
+too slow for a lane step); T3 "continuum" with 1.6e5 patches gave var/ref = 1.0006 +- 0.0034, 0.9977 of the
+injected variance, correlation of zeta with the linear height S1 0.99988, and cost 70 s on 16 cores. At that
+cost 2e6 patches x 3 configurations do not fit one lane step: the registered T3 uses **1e6** patches per
+configuration (s.e. of the variance 0.14 per cent; the 0.5 per cent criterion is unchanged). The production
+runs of entry 6 use 1e5 patches per tilt (5 tilts) per case for the same reason.
