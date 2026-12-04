@@ -55,7 +55,7 @@ def main():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fs.use_style()
-    cols = [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"]]
+    cols = [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"], "k", "grey"]
     fig, axs = plt.subplots(1, 2, figsize=(9, 3.5))
     fig.subplots_adjust(left=0.08, right=0.98, bottom=0.15, top=0.93, wspace=0.27)
     for tag, c in zip(res, cols):

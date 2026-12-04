@@ -145,7 +145,7 @@ def figures(res, out):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fs.use_style()
-    cols = [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"], "k"]
+    cols = [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"], "k", "grey"]
     fig, axs = plt.subplots(1, 3, figsize=(11.5, 3.6))
     fig.subplots_adjust(left=0.07, right=0.98, bottom=0.15, top=0.92, wspace=0.3)
     xs = np.linspace(1, 10, 200)

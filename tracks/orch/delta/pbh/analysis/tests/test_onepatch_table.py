@@ -139,6 +139,37 @@ def t3_mc(out, results, inputs, workers, quick):
     return res, samples
 
 
+def t4_step(out, results, inputs, workers, quick):
+    """Linear response of the one-patch system against the injected sigma, as a function of the step and of
+    where the kick's covariance is evaluated (amplitude x 0.01, P_max = 1e-3, n_max = 64, continuum): the
+    slope b of zeta on the linear height S1 in units of sigma_injected (the correlation is 1 - 1e-8, so b
+    has a relative error of about 1e-6)."""
+    tag, nmax, scale = "1e-3", 64, 0.01
+    c = OT.m1_case(results, tag, inputs)
+    case, bg = c["case"], c["bg"]
+    n_per = 16000 if quick else 48000
+    res = {}
+    for kick in ("start", "end"):
+        for dn in ((4e-3, 2e-3) if quick else (4e-3, 2e-3, 1e-3, 5e-4)):
+            st = OT.band_noise(case, bg, nmax, sigma=0.01, lattice=False, dn=dn, scale=scale, kick_at=kick)
+            p0, w0 = bg.state(st["n0"])
+            r = OT.run_batches(c["table"], case["code"]["v0"], float(p0), float(w0), st, c["phi_end"], [0.0], n_per,
+                               workers=workers, seed=41, chunk=max(n_per//workers, 1000))
+            z = r["N"] - c["n_e"]
+            s1 = r["S1"]
+            b = float(np.cov(z, s1)[0, 1]/np.var(s1, ddof=1)/np.sqrt(st["var_lin"]))
+            rho = float(np.corrcoef(z, s1)[0, 1])
+            res[f"{kick}_dn{dn:g}"] = dict(kick_at=kick, dn=dn, n=int(z.size), slope_over_sigma_inj=b, b_minus_1=b - 1.0,
+                                           pred_start=float(np.exp(-0.5*dn) - 1.0), corr=rho,
+                                           b_err=float(np.sqrt(max(1 - rho*rho, 0.0)/z.size)))
+            print("T4", kick, dn, res[f"{kick}_dn{dn:g}"], flush=True)
+    res["passed"] = dict(start_follows_half_dn=bool(all(abs(v["b_minus_1"] - v["pred_start"]) <= 1.5e-4 for k, v in res.items()
+                                                        if k.startswith("start"))),
+                         end_unbiased=bool(all(abs(v["b_minus_1"]) <= 1.5e-4 for k, v in res.items()
+                                               if k.startswith("end") and v["dn"] <= 2e-3)))
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -161,7 +192,10 @@ def main():
         res["T2"], curves = t2_linear(a.out, a.results, a.inputs)
     if "t3" in only:
         res["T3"], samples = t3_mc(a.out, a.results, a.inputs, a.workers, a.quick)
-    json.dump(res, open(os.path.join(a.out, "onepatch_tests.json"), "w"), indent=1, default=float)
+    if "t4" in only:
+        res["T4"] = t4_step(a.out, a.results, a.inputs, a.workers, a.quick)
+    json.dump(res, open(os.path.join(a.out, "onepatch_tests.json" if "t1" in only else "onepatch_tests_" + "_".join(only) + ".json"), "w"),
+              indent=1, default=float)
     # ---- figure
     import figstyle as fs
     import matplotlib
@@ -182,7 +216,7 @@ def main():
         axs[0].set_xlabel(r"$\mathcal{N}$")
         axs[0].set_ylabel(r"$P(\mathcal{N}_{\rm exit} > \mathcal{N})$")
         axs[0].legend(fontsize=8)
-    cols = [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"]]
+    cols = [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"], "k", "grey"]
     for (tag, (kk, rel)), c in zip(curves.items(), cols):
         axs[1].semilogx(kk, rel, "o-", ms=2.5, lw=0.8, color=c, label=tag)
     axs[1].axhline(5e-3, **fs.GUIDE)
@@ -202,7 +236,8 @@ def main():
         axs[2].axhline(1.0, **fs.THIN)
         axs[2].set_xticks(range(3))
         axs[2].set_xticklabels(["continuum", "continuum\namplitude x0.01", "lattice DOS\n(vs lattice sum)"], fontsize=8)
-        axs[2].set_ylabel(r"var($\delta N$)/linear (circle: late-time band; square: injected)")
+        axs[2].set_ylabel(r"var($\delta N$)/linear variance")
+        axs[2].set_title("circle: late-time band; square: injected", fontsize=8)
     fs.save(fig, os.path.join(a.out, "fig_onepatch_tests"))
     flat = [v for t in res.values() for v in (t.get("passed", {}).values() if isinstance(t.get("passed"), dict)
                                               else [x["passed"] for x in t.values() if isinstance(x, dict) and "passed" in x])]

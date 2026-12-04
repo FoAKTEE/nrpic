@@ -491,3 +491,52 @@ the 1e-2 ensemble measures, and it decides whether screening alone can give a be
   beyond 5.5 sigma, unexplained; (2) the nu_c "with the map" applies a local map to a mean profile, an
   estimate, not a derivation; (3) the residual of the map test is attributed to binning by an estimate only;
   (4) cosmetic: two figures have a y label longer than the panel.
+
+## Entry 9 (2026-12-04 09:35 CST): second brief (coordinator, 09:14): two more amplitudes, the whole 256^3 member, the tail deficit, labels; predictions before the runs
+
+Coordinator's decisions (orchestrator journal entry 31): amplitude grid 1e-3, 2e-3, 5e-3, 1e-2, 1.5e-2, 2e-2;
+the 384^3 leg goes to one H200 (the stochastic source runs on one rank in core-v0.13), so the 1-against-4-card
+test of entry 7.2 is NOT done. Card work goes through the card queue (`AGENT_RULES.md`).
+
+**Whole 256^3 member**: enqueued 09:17 as `30-pbhm1-whole256-p1e-2` (card queue, registered inside). Prediction
+unchanged: end of entry 6.4. `run_member.sh` now samples only the task's card (`nvidia-smi -i $CUDA_VISIBLE_DEVICES`).
+
+**Bug found before the new build**: `tag_of(1.5e-2)` gave "2e-2" (one significant digit): the tag is now the
+shortest mantissa ("1.5e-2"); the four old tags are unchanged.
+
+**P-M1-11 (build at 1.5e-2 and 2e-2)**. Delta N_USR = 2.6 + 0.29 log10 P = 2.0711 and 2.1073; N* = 0.0629 to
+0.0632, N_f = 7.2218 to 7.2222; table background max |d eta| below 3e-7, code homogeneous runs below 1.5e-6
+(criterion 1e-3 both); sigma[Cbar_l](r0) = 1.0540 sqrt(P) = 0.1291 and 0.1491 (+-0.0002), r0 k_p = 2.88 to 2.89;
+linear theory scales, so nu_c x sigma is the constant of entry 4: Gaussian averaged nu_c = 0.8830/sigma = 6.84
+and 5.92 (n_max 32; +0.06 at n_max 64), shell delta_c(q) 6.77 / 6.42 and 5.86 / 5.56, shell 0.587 5.63 and
+4.87. Refuted by 1 per cent on any of these.
+
+**P-M1-12 (one-patch at 1.5e-2 and 2e-2)**. The map is amplitude independent, so nu_c(map) x sigma = 0.6665
+(n_max 32) and 0.6738 (64): nu_c(map, averaged) = 5.16 / 5.22 and 4.47 / 4.52 (refuted by 1 per cent).
+sigma_lin (n_max 64) = 0.1706 and 0.1970; skewness 1.5 sigma = 0.256 and 0.295 (+-0.01); median on the map within
+1.2 per cent as before. NEW regime: the pole zeta_G = 2 is 11.7 sigma away at 1.5e-2 and 10.15 sigma (n_max 64;
+10.4 at n_max 32) at 2e-2, inside the reach of the nu = 8 tilt: trapped patches (no crossing: N = nan) are
+predicted, about Q(2.15) = 1.6 per cent of the nu = 8 batch at 2e-2, n_max 64 (1600 +- 300 paths; 900 at
+n_max 32) and about 10 paths at 1.5e-2; their weighted probability about Q(10.15) = 1.6e-24 and Q(11.7) = 6e-32.
+If there are none at 2e-2 the pole of the map is not where the argument puts it.
+
+**P-M1-13 (the tail deficit: binning, tilt, or physics?)**. It is none of the three, [BACKGROUND argument, to
+be tested]: it is a first-order bias of the STEP in the linear amplitude. `langevin()` adds the increment after
+the drift of the step, at N + dN, but `band_noise` evaluated its covariance at N (Q = R phi_N(N)). In the last
+stage phi_N grows as e^{0.5 N}, so a kick Q of e-fold N applied at N + dN is worth zeta = Q/phi_N(N + dN) =
+R e^{-0.5 dN}: sigma_effective = sigma_injected (1 - dN/2) = 1 - 1.0e-3 at dN = 2e-3. A deficit d in sigma lowers
+the tail at linear height nu by nu^2 d: 4 per cent at nu = 6.4, 6 per cent at 7.8, as seen (entry 6.2: from the
+measured ratios d = 0.7e-3 to 1.1e-3), and T3's variance over the injected one, 0.9970 to 0.9985 +- 0.0013, is the
+same number. Binning cannot be it (the tail is a weighted count, no bins); the tilt is tested separately.
+Test T4 (`test_onepatch_table.py --only t4`, amplitude x 0.01 so the system is linear; slope b of zeta on S1
+over sigma_injected, known to 1e-6 because the correlation is 1 - 1e-8): with the covariance at the START of
+the step, b - 1 = e^{-dN/2} - 1 = -2.0e-3, -1.0e-3, -5.0e-4, -2.5e-4 at dN = 4e-3, 2e-3, 1e-3, 5e-4, each within
+1.5e-4; with the covariance at the END of the step (new option `kick_at="end"`, now the default) |b - 1| below
+1.5e-4 at dN <= 2e-3. Refuted if b - 1 does not scale with dN, or if "end" does not remove it: then it is physics
+of the sigma = 0.01 window and stays open.
+Tilt test (in the rerun of the reference with `kick_at="end"`, all six amplitudes): mean weight 1 within 3 s.e.
+in every case, and for P_max = 1e-2, n_max = 64 a second run with tilts nu = 0, 3, 5, 7, 9 gives the same tail at
+x = 6, 8, 10 within 3 combined s.e. Prediction for the corrected reference: tail over the pure map within
++-2 per cent at x <= 8 and +-4 per cent at x = 10 for all cases (was 0.92 to 0.98).
+The first version of the reference stays on record as `results/onepatch_m1_v1.json` (run
+`orch-20261204-141837-ee45900`); `results/onepatch_m1.json` keeps its path and becomes the corrected one.
