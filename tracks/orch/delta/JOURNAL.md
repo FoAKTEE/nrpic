@@ -127,3 +127,42 @@ driver or architecture mismatch) or a guard stop.
 Prediction P-card2: the same deck with `build_gpu_mpi_v13` under `srun --gpus-per-task=1` and
 `MPICH_GPU_SUPPORT_ENABLED=1` on 1, 2 and 4 cards of one node ends with exit 0 on each, with no GTL
 error; time per cycle falls with the number of cards (no number predicted: first measurement).
+
+## 2026-12-04 06:50 CST, entry 4: outcomes of D2 (part), D6(a), P-card1, D9a; a second session in this clone
+
+Written by the session that wrote entries 2 and the first entry 3. The second entry 3 above (commit
+d63fc4be, trailer session_01RFWVJY...) was written by another Claude session working in this same
+clone and branch at the same time (it also ran the harness tests in allocation 24971133, steps .4
+and .5, and card runs in 24971132, steps .13 and .14); its P-card1 text was committed at 06:35:44,
+after the P-card1 run below had ended (06:35:11). The user is asked which session continues.
+
+- D2, part (run orch-20261204-122936-6bb923b, cn137): `regress_v04.py` with the serial build of
+  Delta as base and new, the nine set-ups that need no initial data from anta: 46 of 46 items
+  identical, exit 0 everywhere, REGRESSION PASS. HOLDS for these nine. Not run: dep, east, os
+  (29 of the 75 items): their initial data live in anta's `scratch/core/regress/ic/` and the
+  commands that made them are not in the repository; needed from anta (core's reference set).
+- D6(a) (run orch-20261204-123514-aff7de0, cn137): `restart_test.py` with the serial build:
+  cuts K24, K25, K26, K27, a chain of two cuts and the older restart file: no file differs from
+  the uninterrupted run, "ALL OK". HOLDS.
+- P-card1 (run orch-20261204-123456-b0f336e, gpua051, one A100-SXM4-40GB, driver 595.71.05):
+  exit 0, 20 cycles, history finite, peak card memory 4361 MiB, 4.9 s from start to cycle 20
+  (dumps included). HOLDS (both clauses: below 20 GB; far inside a factor two of anta's 47 s of
+  job wall time, which is not a like-for-like number).
+- D9a (hand-run, `tracks/orch/delta/d9a.sh`, outputs `scratch/orch/d9a-20261204-063633/`, RESULT
+  there; not registered with nrpic-run because its srun steps are refused inside a local run; a
+  first attempt ran no athena: `env` of atuin first on PATH, fixed in f6a21e34):
+  with the launch form of the handoff, `srun --gpus-per-task=1 --gpu-bind=per_task:1`, two ranks
+  of the card MPI build HANG at start-up after `GTL: cuIpcOpenMemHandle: invalid argument,
+  CUDA_ERROR_INVALID_VALUE` (each rank sees only its own card, so Cray MPICH's CUDA IPC between
+  ranks fails; step cancelled after 4 min). With `--gpu-bind=none` (every rank sees all cards of
+  the step; Kokkos maps rank to card by local rank) 2 and 4 ranks end with exit 0 (wall 5 s and
+  6 s with start-up; time to cycle 20: 7.1 s on 1 rank, 3.9 s on 2, 2.75 s on 4), and the history
+  and all four z4c dumps are byte for byte those of 1 rank; 1 rank of the MPI build equals the
+  card build without MPI byte for byte (5 of 5 files each). P-D9a as written: REFUTED for the
+  handoff's binding (GTL hang); its byte clauses HOLD with `--gpu-bind=none`. Rule for every MPI
+  card run on Delta: `--gpu-bind=none` (or set MPICH_GPU_IPC_ENABLED=0, untested).
+- A slip: a `pkill -f` (forbidden by CLAUDE.md) killed this session's own shell and the D9a
+  driver; nothing else was affected. Steps are cancelled by id only.
+- Interactive QOS today (`sacctmgr`): cpuintqos, gpua100x4intqos, gpua100x8intqos,
+  gpuh200x8intqos each MaxJobsPU 1 and MaxSubmitPU 1 (the August notice said 2 submitted): a
+  follow-on holder job can be submitted only after the running one ends.
