@@ -171,3 +171,27 @@ Meshes 64^3 and 128^3; box side 1 (T-a1, 2, 4, 5) or 2 pi (T-a3, T-a6, I0).
      host sum equals the FFT at the centre to 1e-12; the constrained member has nu = nu_t to 1e-12; mode set
      equals `python/nrpic/scalar_field.py mode_set`; twin draws have unit variance within 5 per cent.
   The pytest suite marks 4 (W) and 5 (as written) as expected failures; whatever happens is recorded here.
+
+## 2026-12-04 07:44 CST, entry 3: first (unregistered) pass of T-a1 to T-a3, T-a7, T-a8; T-a8 FAILS at w_c = 0.3; a variant, predicted before it runs
+
+Iteration run on the lane (step of job 24974003, cache `scratch/orch/tmp/pbh-analysis/it1`; not registered,
+numbers are re-made by the registered suite). T-a1, T-a2, T-a3, design arithmetic, T-a7: all pass.
+**T-a8 as written fails**: at w_c = 0.3 the fixed-seed estimate is 1.89e-15 +- 0.97e-15 against the exact
+9.11e-15, a pull of -7.5 (w_c = 0.1: -1.3; 0.2: -2.6). Over 200 replicas the estimator IS unbiased (mean/exact
+1.000 +- 0.030, 0.94 +- 0.07, 0.97 +- 0.11 for w_c = 0.1, 0.2, 0.3), so the bookkeeping of `abundance.py` holds;
+what fails is the ERROR BAR: the 3 s.e. interval covers the truth in 91.5, 79.5 and 53.5 per cent of the
+replicas, the scatter of log10 beta is 0.19, 0.33, 0.48 dex, the median estimate is 0.92, 0.69, 0.41 of the
+truth, and n_eff is 4 to 5 members of 192. My prediction of 93 to 99 per cent coverage is refuted, and so is
+the design's estimate "0.1 to 0.15 in log10 beta with 10 x 32 and w_c <= 0.2" (3.3) for this allocation.
+Reading (not yet tested by a run in which it could fail): two effects. (a) Within a unit stratum the weight
+phi/g falls by e^-nu = e^-8, so a stratum is worth about 1/nu of its members. (b) The integrand phi p_coll
+peaks at nu* where p_coll is small (0.21, 0.062, 0.014: table of 3.3), so the estimate hangs on rare
+collapses of heavy members; the sample s.e. is blind to events it did not see. The test stays as written
+(it fails for w_c = 0.3) and is split per w_c so that the three outcomes show separately.
+
+Variant, as a measurement with its prediction now (`cases.ta8v`): strata of width 0.25 on [6.5, 9.5) (12
+strata), 16 members each (192, the same budget) and 64 each (768); 200 replicas. Prediction: (a) is cured, so
+at w_c = 0.1 coverage of 3 s.e. rises above 0.95 with 192 members; (b) is not: at w_c = 0.3 coverage stays below
+0.9 with 192 members (12 x 16 x 0.014 is a few events near nu*) and improves with 768; log10 scatter at
+w_c = 0.2 with 768 members below 0.15. Refuted if narrowing the strata does not improve coverage at
+w_c = 0.1, or if w_c = 0.3 is already fine with 192.

@@ -134,10 +134,10 @@ class Spectrum:
         y = self.kmag * radius
         kern = dict(zbar=kernel_j0, cl=kernel_g, cbl=kernel_gbar)
         s = (self.n,) * 3
-        return {k: np.fft.irfftn(self.zk * kern[k](y), s=s) for k in kinds}
+        return {k: np.fft.irfftn(self.zk * kern[k](y), s=s, axes=(0, 1, 2)) for k in kinds}
 
     def cbl_map(self, radius):
-        return np.fft.irfftn(self.zk * kernel_gbar(self.kmag * radius), s=(self.n,) * 3)
+        return np.fft.irfftn(self.zk * kernel_gbar(self.kmag * radius), s=(self.n,) * 3, axes=(0, 1, 2))
 
     # ---- one centre, all radii
     def shell_sums(self, centre):

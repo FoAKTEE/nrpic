@@ -359,8 +359,8 @@ def ta7():
 
 
 # ------------------------------------------------------------------------------------------------ T-a8
-def _sigmoid_ensemble(rng, nu_c, w_c, lo, per):
-    dens = wt.TargetDensity(lo, [per] * len(lo))
+def _sigmoid_ensemble(rng, nu_c, w_c, lo, per, width=1.0):
+    dens = wt.TargetDensity(lo, [per] * len(lo), width=width)
     st, nt = dens.allocate(rng)
     coll = rng.random(nt.size) < ndtr((nt - nu_c) / w_c)
     w = wt.phi(nt) / dens.g(nt)
@@ -401,6 +401,31 @@ def ta8(nrep):
             rep_log10_std=float(np.std(np.log10(ests[ests > 0]))), rep_ests=ests, rep_ses=ses,
             curve=ab.p_coll_curve(nt, coll, np.arange(5.0, 11.01, 0.25))))
     return out
+
+
+@cached
+def ta8v(nrep, per):
+    """Variant recorded after T-a8's outcome (JOURNAL entry 3): strata of width 0.25 on [6.5, 9.5), `per` members
+    each; replicas only."""
+    lo = np.arange(6.5, 9.5, 0.25)
+    rows = []
+    for w_c in (0.1, 0.2, 0.3):
+        nu_c = 8.0
+        exact = integrate.quad(lambda v: wt.phi(v) * ndtr((v - nu_c) / w_c), lo[0], lo[-1] + 0.25, epsabs=0,
+                               epsrel=1e-12, points=[nu_c])[0]
+        rr = np.random.default_rng(9000 + int(100 * w_c) + per)
+        ests, ses = np.zeros(nrep), np.zeros(nrep)
+        for i in range(nrep):
+            s2, n2, c2, w2 = _sigmoid_ensemble(rr, nu_c, w_c, lo, per, 0.25)
+            e2 = ab.estimate(w2, c2.astype(float), s2)
+            ests[i], ses[i] = e2["beta"], e2["se"]
+        ok = ses > 0
+        rows.append(dict(w_c=w_c, exact=exact, exact_full=ab.beta_patch_exact(nu_c, w_c), rep_mean=float(ests.mean()),
+                         rep_sem=float(ests.std(ddof=1) / np.sqrt(nrep)),
+                         rep_cover3=float(np.mean(np.abs(ests[ok] - exact) < 3 * ses[ok])),
+                         rep_log10_std=float(np.std(np.log10(ests[ests > 0]))),
+                         rep_median_ratio=float(np.median(ests) / exact), n=per * lo.size))
+    return dict(lo=lo, per=per, rows=rows)
 
 
 # ------------------------------------------------------------------------------------------------ I0
