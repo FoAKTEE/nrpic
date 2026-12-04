@@ -243,3 +243,100 @@ Judged by `card_judge.py` (rule fixed here):
   source session has looked at it.
 - K3: the six runs end with status 0 (in particular `MpiLockstepSame` finds one lockstep
   state on both ranks).
+
+## Entry 4 (2026-12-03 17:14 PST): outcomes of P1 to P7
+
+Runs (all registered, processor MPI build of commit 3f320f0e, 6 cores): byte group
+core-20261203-231011-a506b19; restart, pair, draws, sectors, stops core-20261203-225806-d937d0b;
+yardsticks and card twins core-20261204-003028-84f2121; history and field judgement
+core-20261204-011026-c0ac11e; evolving lapse core-20261204-010707-12b191e; wall time
+core-20261204-004225-b52fb4d; figures core-20261204-010956-f5b5763 (`sheet_0.png`, `sheet_1.png` and
+`fig_hist_yard.png` of c0ac11e looked at).
+
+- **P0 (rest): HELD.** The MPI build on one rank writes every file of the serial build (4 of 4
+  cases at 32 cells).
+- **P1 (slice): HELD at level 0** (difference exactly 0 in all four level-0 cases at 32 and 64
+  cells); at level 1 the slice differs from the LEGACY run by one unit in the last place (4.4e-16),
+  as entry 1 allowed (a sum of a homogeneous field enters). 2, 4, 8 ranks equal one rank with
+  ordered sums in every case.
+- **P2 (level 0, 50 steps): the first half HELD, the second FAILED.** 2, 4, 8 ranks write every file
+  of one rank with `box_sums = ordered` (12 of 12 comparisons at level 0). Against the LEGACY run the
+  fields are NOT identical: they differ by 1.2e-7 to 2.6e-7 of the rms of a field after 50 steps. I
+  had argued that alpha_b = 1 exactly. Checked in a run in which it could have failed: the lapse in
+  the dumps of run d937d0b is uniform (min = max) but alpha - 1 = -2.0e-14 at cycle 15 and -4.3e-14
+  at cycle 30, 0 at cycle 0; and the power model, which does not read alpha_b, shows a difference of
+  exactly 0 (same run). So the low-storage update of a constant leaves rounding in the lapse and its
+  box mean then depends on the order of the sum. Histories: my bound 1e-12 FAILED for the constraint
+  norms (up to 1.5e-3 relative) and held for the means (6.4e-13).
+- **P3 (level 1): the first half HELD** (12 of 12 comparisons: every file identical between rank
+  counts). **Against the legacy run, as written: FAILED at the slice**, held afterwards: fields D =
+  2.3e-7 to 3.7e-7 of the rms after 50 steps; yardsticks at 32 cells Y1 = 1.2e-5 (slow-roll), 6.5e-6
+  (inflection), Y2 = 4.8e-7, 3.1e-7; largest D/Y 0.80 and 1.04 at cycles 25 and 50; at cycle 0 D is
+  one unit in the last place and both yardsticks are zero (3 of 24 parts per deck). Level 0 judged
+  the same way holds everywhere (D/Y 0.59, 0.66). An evolving lapse (`lapse_harmonic = 0.05`, lapse
+  1.568 at the end): files identical between 1 and 4 ranks, D/Y 0.71 against the legacy run. My first
+  lapse case (`lapse_oplog = 2` on the slow-roll deck) was no test: it ends with the guard's status 3
+  on one rank too; it showed that the guard's stop works on four ranks and that `guard.txt` differs
+  between rank counts.
+- **History columns against the legacy run (not predicted in this form): FAIL as written** in the
+  volume-weighted means (D = 6.4e-13, D/Y up to 51) and in one record of the e-fold column; every
+  constraint norm holds. A running sum of 32768 equal cell volumes against the nested order differs
+  by 6.3e-13 relative (computed in this entry's script): the 6.4e-13 is the error of the LEGACY volume sum, common to every mean of a legacy run; <alpha>, where it cancels, differs by 6.1e-14.
+- **P4 (sign pair): HELD.** Both members identical on 4 ranks and one rank; odd part of phi
+  identical bit for bit (rms 5.10e-7; even part 7.4e-12).
+- **P5 (restart): HELD.** Written on 2 ranks at cycle 25, continued on 1, 2, 4, 8 ranks of the MPI
+  build and by the serial build; written on 1 rank, continued on 4: every file of the six
+  continuations equals the uninterrupted 2-rank run; `<rst>.sf` of 2 ranks has the bytes of that of
+  one rank (1771304 bytes).
+- **P6 (two draws): HELD.** Every file identical on 4 ranks and one rank; signed box mean of M_x at
+  cycle 50: -8.17e-13 (pair), -2.9e-16 (independent).
+- **Sectors: HELD** for tensor, tensor with two draws, two fields, the evolved background (4 ranks)
+  and the power model (2 ranks). Stops: 4 of 4 with their message.
+- **P7 (wall time): HELD up to 6 ranks, the 8-rank point is not a measurement.** 64 cells in 64
+  MeshBlocks, 20 steps, one run at a time: 402, 205, 101, 70 s on 1, 2, 4, 6 ranks (speed-up 1.96,
+  3.99, 5.74; I had predicted 1.8, 3.2 and 5 at 8). 8 ranks ran on 6 cores (the session's limit): 108
+  s, slower than 4 ranks; by the letter of my refutation clause that is a refutation, but it is an
+  oversubscribed run. What limits the scaling was therefore not reached on this machine: the ghost
+  exchange and the gather of the per-MeshBlock sums cost less than 5 per cent at 6 ranks.
+
+Figures, what I saw: the maps of phi at 64 cells show a difference of exactly zero between 4 ranks
+and one rank with ordered sums, and rounding noise without any feature at MeshBlock or rank faces
+against the legacy run (1.6e-8 of the rms of phi at level 1, 4.3e-10 at level 0). The right panel
+of `fig_bytes` of run f5b5763 is EMPTY: its axis ends at 1e-6 and the history differences lie above
+it (the script is corrected, the figure not remade); the history columns are in `fig_hist_yard`.
+
+## Entry 5 (2026-12-03 17:14 PST): amendment of the card rule K2, before the card ran (q0176 core core-sfmpi-card waiting)
+
+Entry 3 assumed that the yardstick Y2 is not zero at the slice. Read from the twins prepared before
+the entry (run core-20261204-003028-84f2121), cycle 0, largest value over the fields: SR1 Y1 0.0e+00 Y2 3.3e-12, US0 Y1 0.0e+00 Y2 5.6e-12, UT0 Y1 0.0e+00 Y2 8.0e-10. They are not all zero: the amendment is a caution, not a necessity.
+So a card whose slice differs from the processor twin in the last place would fail K2 as written
+whatever the code does. Amendment, written while q0176 is still waiting: `card_judge.py` reports K2
+as written AND with an absolute floor beside the rule, |difference| <= 4 x 2^-52 max|field| (the
+floor under which the level-1 slice of the processors differs from the legacy run: 0.67 to 1.0 of
+that unit). Prediction for the card at the slice: within the floor for phi, chi, K (a sum of about
+1e3 modes of relative size 1e-7 added to a background of order one); for Pi, gxx, Axx the floor is
+relative to their own magnitude and may be exceeded by a card whose sine and cosine tables differ
+in the last place: if so, K2 fails in those parts and goes to a ruling. Both verdicts will be
+reported.
+
+## Entry 6 (2026-12-03 17:14 PST): what is delivered, what is not, handoff
+
+Delivered: source (entry 2); `tracks/core/interfaces/sf_mpi.md`; example decks
+`problems/scalar/sr_stochastic_mpi.athinput`, `usr_stochastic_tensor_draws_mpi.athinput`; tests
+`tracks/core/analysis/sf_mpi/` (`t_mpi.py`, `fig_mpi.py`, `hist_yard.py`, `card_judge.py`, `card.list`,
+`athena_gpu_ranks.sh`); executables `scratch/core/exe/core_sf-mpi/` (athena_cpu, athena_cpu_mpi,
+athena_gpu, athena_gpu_mpi, READY, COMMIT, SHA256SUMS, examples); posts to E-stoch-inf and orch.
+
+Pending: queue entry **q0176** (`core-sfmpi-card`, priority 2, one card, 0.2 card-hours): judge with
+`python3 tracks/core/analysis/sf_mpi/card_judge.py scratch/core/<run id of q0176>
+scratch/core/core-20261204-003028-84f2121 <out>` (K1, K2 as written and amended, K3; entries 3 and
+5). The dispatcher registers the run from worktree `wt/core-s1`: that worktree must be clean and
+should still be on `core/sf-mpi` when it does; the list and the executable are absolute paths under
+`scratch/core/exe/core_sf-mpi/`, so the job itself does not depend on the branch.
+
+Not done: several CARDS (one rank per card); more than 8 ranks, more than 64 cells or one node on
+several ranks; `noise_kick_consistent`, `noise_mode_eq = mesh`, `noise_level = 2` and refined
+meshes on several ranks (stopped); the options listed in section 8 of the interface text as run by
+nobody; a ruling on the absolute floor (entries 4, 5); the guard's record on several ranks
+(`guard.txt` holds the counts of rank 0); `tracks/core/STATUS.md` and `HANDOFF.md` are the lead's
+on `core/nrpic` and are not touched from this branch.

@@ -70,7 +70,7 @@ def fig_bytes(d, out):
             y.append(r.get("max_rel", np.nan))
         floor_plot(axs[1], x + dx, np.nan_to_num(y, nan=0.0), col, h[1:], marker=mk)
     axs[1].set_yscale("log")
-    axs[1].set_ylim(FLOOR/3, 1e-6)
+    axs[1].set_ylim(FLOOR/3, 10.0)
     axs[1].axhline(FLOOR, **fs.MASK_LINE)
     axs[1].axhline(1e-12, **fs.GUIDE)
     axs[1].set_xticks(x)

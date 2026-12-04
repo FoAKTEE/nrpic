@@ -68,11 +68,11 @@ What this gives and what it does not [VERIFIED where a run is named in section 6
     and 3.7e-07 at level 1 (the means of phi, Pi, K, chi enter there too). Judged against the
     two yardsticks of decision 0083 item 5 (a second step realisation, at level 1 1.2e-05; a
     build without floating-point contraction, 4.8e-07): the difference is at most 0.66
-    (level 0) and inf (level 1) times the larger yardstick, against the factor ten. My
+    (level 0) and 1.04 (level 1) times the larger yardstick at cycles 25 and 50, against the factor ten. At the slice of level 1 the difference is one unit in the last place of phi, chi and K (4.4e-16, 2.2e-16, 4.4e-16) where both yardsticks are zero: the rule as written fails there (section 6.1). My
     prediction that level 0 with geodesic slicing would be identical to the legacy run was
     wrong for this reason (journal entry 4).
   - N ranks do not differ from the one-rank run with `ordered`: every file identical.
-  - History columns of N ranks against the legacy run: 1.0e+00 relative at most.
+  - History columns of N ranks against the legacy run: the volume-weighted means differ by 6.4e-13 relative, the constraint norms by up to 1.5e-3 relative (less than the yardsticks move them); section 6.1.
 - Not built with `ordered` (stop with a message, on one rank too): `noise_kick_consistent`,
   `noise_mode_eq = mesh`, `noise_level = 2`.
 
@@ -132,19 +132,44 @@ ordered` unless "legacy" is said. Script `tracks/core/analysis/sf_mpi/t_mpi.py`,
 | initial slice, 4 ranks against the LEGACY one-rank run (fields phi, Pi, chi, K, gxx, Axx) | largest absolute difference 4.4e-16 over the 8 cases | core-20261203-231011-a506b19 |
 | after 50 steps, 4 ranks against the LEGACY one-rank run, level 0 | largest difference 2.6e-07 of the rms of a field (sr32L0 2.6e-07, sr64L0 2.5e-07, usr32L0 2.0e-07, usr64L0 1.2e-07) | core-20261203-231011-a506b19 |
 | after 50 steps, 4 ranks against the LEGACY one-rank run, level 1 | largest difference 3.7e-07 of the rms of a field (sr32L1 3.7e-07, sr64L1 3.0e-07, usr32L1 2.6e-07, usr64L1 2.3e-07) | core-20261203-231011-a506b19 |
-| history columns, 4 ranks against the LEGACY one-rank run | largest relative difference 7.9e-03 (`.sf.hst`), 1.0e+00 (`.sf.con.hst`) | core-20261203-231011-a506b19 |
+| history columns, 4 ranks against the LEGACY one-rank run, per column against the two yardsticks (32 cells, both decks, levels 0 and 1) | FAILS as written in the volume-weighted mean columns (D = 6.4e-13 relative, yardsticks 1e-15 to 3e-14 in the slow-roll deck, D/Y up to 51) and in the e-fold column of `.sf.con.hst` at the record of cycle 0 (a value at rounding); the constraint norms hold (largest D 1.5e-3 relative in max|H|, yardsticks 4.3e-3 and 5.3e-3); section 6.1 | core-20261204-011026-c0ac11e |
 | restart at cycle 25 of the level-1 slow-roll run: written on 2 ranks, continued on 1, 2, 4, 8 ranks and by the serial build; written on 1 rank, continued on 4 | 6 of 6 continuations: every file equals the uninterrupted 2-rank run; `<rst>.sf` of 2 ranks has the bytes of that of 1 rank | core-20261203-225806-d937d0b |
 | sign pair (`noise_mode_scale = +1, -1`, inflection deck) on 4 ranks against one rank | both members every file identical; odd part of phi identical bit for bit (rms 5.10e-07, even part 7.4e-12) | core-20261203-225806-d937d0b |
 | two ensembles (`noise_draws = pair, independent`) on 4 ranks against one rank; signed box mean of the momentum constraint at cycle 50 | every file identical; <M_x> = -8.17e-13 (pair) and -2.9e-16 (independent), the same bits on 1 and 4 ranks | core-20261203-225806-d937d0b |
 | sectors, 30 steps at 32 cells: tensor, tensor with two draws, two fields (`mf_double_quadratic`), `noise_background_eq = evolved` on 4 ranks, `noise = power` on 2 ranks, against one rank | 5 of 5: every file identical (not counted: lapse, a deck that stops with the guard's status 3 on one rank too; its `guard.txt` differs between rank counts) | core-20261203-225806-d937d0b |
 | options not ported: `noise_kick_consistent` and `noise_level = 2` on 2 ranks, `box_sums = legacy` on 2 ranks, `noise_kick_consistent` with `ordered` on one rank | 4 of 4 stop at start-up with the message | core-20261203-225806-d937d0b |
 | sr32L0: 4 ranks against the LEGACY one-rank run, judged against the two yardsticks (decision 0083 item 5), dumps at cycles 0, 25, 50, eight fields | holds; after 50 steps D = 2.6e-07 of the rms, Y1 (step 1 + 1e-12) = 1.2e-05, Y2 (no contraction) = 5.0e-07; largest D/Y over all dumps and fields 0.59 | core-20261204-003028-84f2121 |
-| sr32L1: 4 ranks against the LEGACY one-rank run, judged against the two yardsticks (decision 0083 item 5), dumps at cycles 0, 25, 50, eight fields | FAILS; after 50 steps D = 3.7e-07 of the rms, Y1 (step 1 + 1e-12) = 1.2e-05, Y2 (no contraction) = 4.8e-07; largest D/Y over all dumps and fields inf | core-20261204-003028-84f2121 |
+| sr32L1: 4 ranks against the LEGACY one-rank run, judged against the two yardsticks (decision 0083 item 5), dumps at cycles 0, 25, 50, eight fields | FAILS as written at the slice (section 6.1), holds at cycles 25 and 50; after 50 steps D = 3.7e-07 of the rms, Y1 (step 1 + 1e-12) = 1.2e-05, Y2 (no contraction) = 4.8e-07; largest D/Y over all dumps and fields inf | core-20261204-003028-84f2121 |
 | usr32L0: 4 ranks against the LEGACY one-rank run, judged against the two yardsticks (decision 0083 item 5), dumps at cycles 0, 25, 50, eight fields | holds; after 50 steps D = 2.0e-07 of the rms, Y1 (step 1 + 1e-12) = 6.5e-06, Y2 (no contraction) = 3.0e-07; largest D/Y over all dumps and fields 0.66 | core-20261204-003028-84f2121 |
-| usr32L1: 4 ranks against the LEGACY one-rank run, judged against the two yardsticks (decision 0083 item 5), dumps at cycles 0, 25, 50, eight fields | FAILS; after 50 steps D = 2.6e-07 of the rms, Y1 (step 1 + 1e-12) = 6.5e-06, Y2 (no contraction) = 3.1e-07; largest D/Y over all dumps and fields inf | core-20261204-003028-84f2121 |
+| usr32L1: 4 ranks against the LEGACY one-rank run, judged against the two yardsticks (decision 0083 item 5), dumps at cycles 0, 25, 50, eight fields | FAILS as written at the slice (section 6.1), holds at cycles 25 and 50; after 50 steps D = 2.6e-07 of the rms, Y1 (step 1 + 1e-12) = 6.5e-06, Y2 (no contraction) = 3.1e-07; largest D/Y over all dumps and fields inf | core-20261204-003028-84f2121 |
 | processor twins of the card check (SR1, US0, UT0): 2 ranks against one rank | 3 of 3: every file identical; yardsticks Y1, Y2 of the card check stored | core-20261204-003028-84f2121 |
 | an evolving lapse (`sr_stochastic_gauge`, `lapse_harmonic = 0.05`, level 0), 50 steps: 4 ranks against one rank, and against the LEGACY run with the yardsticks | every file identical and within the yardsticks; lapse between 1.568339 and 1.568340 at the end; D = 5.3e-07 of the rms, largest D/Y 0.71 | core-20261204-010707-12b191e |
 | wall time, 64 cells in 64 MeshBlocks, 20 steps, one run at a time | 402, 205, 101, 70 s on 1, 2, 4, 6 ranks; speed-up 1.96, 3.99, 5.74 | core-20261204-004225-b52fb4d |
+
+### 6.1 What failed as written, and why [VERIFIED by the runs named]
+
+- Prediction "at noise level 0 with geodesic slicing N ranks equal the LEGACY one-rank run bit for bit":
+  FAILED (four cases of run core-20261203-231011-a506b19; first seen in run
+  core-20261203-225806-d937d0b). The lapse of geodesic slicing is uniform but not 1 after the first
+  steps: alpha - 1 = -2.0e-14 at cycle 15 and -4.3e-14 at cycle 30 in every cell (dumps of that run),
+  so alpha_b depends on the order of its sum in the last digit. The slice itself is identical.
+- Fields at level 1 against the legacy run, rule "D <= 10 max(Y1, Y2) or D <= 1e-13 of the rms": FAILS
+  at the slice in 3 of 24 parts per deck (phi, chi, K: one unit in the last place, 0.67 to 1.0 times
+  2^-52 max|field|; both yardsticks are exactly zero at cycle 0, since neither a changed step nor a
+  build without contraction changes the order of a sum). At cycles 25 and 50 it holds (largest D/Y
+  0.80 and 1.04). With an absolute floor of 4 x 2^-52 max|field| beside the rule every part holds
+  (run core-20261204-011026-c0ac11e). The floor is a proposal of this session, not a ruling.
+- History columns against the legacy run, the same rule per column: FAILS in the volume-weighted
+  means (<phi>, <Pi>, <K>, <E>, <[H]> and their copies in `.sf.con.hst`): D = 6.4e-13 relative in
+  each of them, the yardsticks 1e-15 to 3e-14 in the slow-roll deck. The common value is the error of
+  the LEGACY sum of the cell volumes: a running sum of 32768 equal volumes against the nested order
+  differs by 6.3e-13 relative (computed in double precision for the 32-cell box; it reproduces the 6.4e-13). <alpha>, where the
+  same error is in numerator and denominator, differs by 6.1e-14. So the box means of a legacy
+  one-rank run (release core-v0.13 and before) carry a common relative offset of this size, 6.4e-13 at
+  32 cells in MeshBlocks of 16^3; the ordered sums do not. The e-fold column fails at the record of
+  cycle 0 (0 against 5e-17). Every constraint norm holds.
+- None of this touches the statement that matters for several ranks: N ranks and one rank with
+  `box_sums = ordered` write the same bytes.
 
 ## 7. Card check (one queue entry, pending)
 
@@ -155,7 +180,7 @@ SHARING the one card of the job (wrapper `athena_gpu_ranks.sh`, MPI card build).
 the judging rule were written before the entry (journal entry 3): K1 two ranks = one rank on the
 card, every file byte for byte; K2 card against the processor twin within ten times the larger
 of the two yardsticks (step changed by 1e-12; processor build without contraction), absolute
-floor 1e-13 of the rms; K3 status 0. Twins and yardsticks: run core-20261204-003028-84f2121. Judge:
+floor 1e-13 of the rms; K3 status 0. Amended before the card ran (journal entry 5): both yardsticks are zero at the slice of the twins, so `card_judge.py` reports K2 as written and with an absolute floor of 4 x 2^-52 max|field| beside it. Twins and yardsticks: run core-20261204-003028-84f2121. Judge:
 `card_judge.py <card run dir> scratch/core/core-20261204-003028-84f2121 <out>`.
 
 Several CARDS (one rank per card) are tested by nobody: the partition gives this program one
@@ -177,7 +202,7 @@ not with the scalar field.
 - The reductions of `legacy` and `ordered` are two copies of the per-cell expressions of the
   history records (`scalar_field_mpi.cpp` beside `scalar_field_io.cpp`, `_diag.cpp`,
   `_noise_tensor.cpp`, `_multi.cpp`): a column added to one must be added to the other. The
-  byte group guards the fields; the history columns of the two agree to 1.0e+00 relative.
+  byte group guards the fields; the history columns of the two agree as section 6.1 says.
 - Memory of the dump on a rank other than 0 (its part of the file in memory) has not been
   measured at 512 cells.
 
