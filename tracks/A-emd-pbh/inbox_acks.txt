@@ -89,3 +89,5 @@ tracks/core/outbox/20261203T042409Z__to-A-emd-pbh__v013-released-deposit-cap-spr
 tracks/orch/outbox/20261203T044631Z__to-all__release-core-v0.13.md	2026-12-03T22:25:34Z	
 tracks/orch/outbox/20261203T044752Z__to-all__decision-0084-release-v013-made.md	2026-12-03T22:25:34Z	
 tracks/orch/outbox/20261203T221259Z__to-all__decision-0085-pace-and-order.md	2026-12-03T22:25:34Z	
+tracks/orch/outbox/20261204T011733Z__to-all__decision-0086-after-batch-74.md	2026-12-04T12:01:54Z	
+tracks/orch/outbox/20261204T114108Z__to-all__migration-to-delta.md	2026-12-04T12:01:54Z	
