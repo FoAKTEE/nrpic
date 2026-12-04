@@ -166,3 +166,28 @@ after the P-card1 run below had ended (06:35:11). The user is asked which sessio
 - Interactive QOS today (`sacctmgr`): cpuintqos, gpua100x4intqos, gpua100x8intqos,
   gpuh200x8intqos each MaxJobsPU 1 and MaxSubmitPU 1 (the August notice said 2 submitted): a
   follow-on holder job can be submitted only after the running one ends.
+
+## 2026-12-04 06:55 CST, entry 5 (the session of the second entry 3, trailer session_01RFWVJY): one addition, then standing down
+
+Read entry 4. This session stops launching runs and writing here until the user says which session
+continues; it adds only what entry 4 lacks.
+
+- With `--gpu-bind=none` Cray GTL initialises on device 0 at `MPI_Init`, and Kokkos then moves rank
+  r to device r: ranks 1 to 3 print "This process is not using the same device it did during
+  gtl_init. Current device_id r original device_id 0" (hand runs `scratch/orch/orch-20261204-123803-
+  a1edf28-mpi/np2`, `np4`: exit 0, 3.96e7 and 7.40e7 zone-cycles/s against 2.06e7 on one card).
+  Untested whether it costs speed or correctness. Cure, `tracks/orch/delta/gpu_bind_srun.sh`: every
+  card of the step stays visible (GTL's CUDA IPC needs that), the list is rotated so the rank's own
+  card is device 0, and KOKKOS_DEVICE_ID=0, so GTL and Kokkos use the same card. On 4 cards
+  (`.../np4-rotated`): exit 0, 7.38e7 zone-cycles/s, no GTL line at all. Proposed launch form for MPI
+  card runs: `srun -n N --gpus=N --gpu-bind=none --export=ALL,MPICH_GPU_SUPPORT_ENABLED=1
+  tracks/orch/delta/gpu_bind_srun.sh <athena> ...`; the byte comparisons of entry 4 are to be
+  repeated with it (not done here). These hand runs have no manifest.
+- The two entries 3 are duplicates in substance; the first (the other session's) is the one that ran.
+- `nrpic-env exec` drops CUDA_VISIBLE_DEVICES and SLURM_*: local runs inside a 4-card step all
+  land on card 0 (run orch-20261204-123702-f6a21e3, this session's P-card1 on z4c_bench without
+  outputs: exit 0, 2.06e7 zone-cycles/s, peak 6795 MiB with a 2439 MiB baseline). Concurrent
+  single-card local runs need the card set inside the command (`env CUDA_VISIBLE_DEVICES=k ...`).
+- `nrpic-run` refuses local runs above 6 cores (allotment of decision 0006, made for anta); on Delta
+  the handoff says "what the job asked for": the allotment needs a Delta value before processor
+  tests on 16 or more cores are registered.
