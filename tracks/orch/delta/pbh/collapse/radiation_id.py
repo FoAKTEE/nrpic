@@ -7,8 +7,10 @@ density rho_b = 3 H^2 / (8 pi). The geometry is chosen from the gradient expansi
 read off the two constraints, so that the data satisfy them identically (no elliptic solve):
 
     P_ij     = -(d_i d_j zeta - d_i zeta d_j zeta)^TF                 traceless Ricci tensor of e^{2 zeta} delta
-    h_ij     = -e^{-2 zeta} P_ij / (3 H^2)        (order="full";  0 for order="cf", conformally flat)
-    gt_ij    = (delta + h)_ij / det(delta + h)^(1/3),    gamma_ij = e^{2 zeta} gt_ij
+    h_ij     = -e^{-2 zeta} P_ij / (3 H^2)        (orders "h" and "full";  0 for "cf", conformally flat)
+    zeta_tot = zeta - delta_CMC/4,  delta_CMC = -e^{-2 zeta} (2 lap zeta + |grad zeta|^2) / (3 H^2)
+               (order "full" only: the trace part of the O(eps^2) metric, JOURNAL entry 5; else zeta_tot = zeta)
+    gt_ij    = (delta + h)_ij / det(delta + h)^(1/3),    gamma_ij = e^{2 zeta_tot} gt_ij
     A_ij     = P_ij / (3H), made traceless with gamma;   K_ij = A_ij - H gamma_ij
     E        = (R[gamma] + (2/3) K^2 - A_ij A^ij) / (16 pi),    S_i = D^j A_ij / (8 pi)
     rho      = -E + sqrt(4 E^2 - 3 S^2),   v_i = S_i / (E + rho/3),   W^2 = (3E + rho)/(4 rho),   u_i = W v_i
@@ -18,7 +20,7 @@ different algebraic path (conformal variables psi, gt_ij, Ahat_ij and the fluid 
 finite-difference derivatives; its residual is the aliasing (or truncation) error, not zero by construction.
 
 WHAT SOURCE ITEM C1 MUST READ (layout open; these are the fields, each n^3 doubles at the points above):
-    psi        conformal factor, gamma_ij = psi^4 gt_ij           (= e^{zeta/2} here)
+    psi        conformal factor, gamma_ij = psi^4 gt_ij           (= e^{zeta_tot/2} here)
     gt_ij      6 components, unit determinant                     (delta_ij for order="cf")
     K          trace of the extrinsic curvature                   (uniform, -3H)
     Ahat_ij    6 components, K_ij = psi^-2 Ahat_ij + (1/3) psi^4 gt_ij K     (as nrpic_cosmo's NRCOSMO1)
@@ -147,13 +149,14 @@ def radiation_id(zeta, L, H, order="full", workers=8):
     z1, z2 = D.grad_hess(zeta)
     P = -(z2 - np.einsum("i...,j...->ij...", np.array(z1), np.array(z1)))
     P = P - eye * (P[0, 0] + P[1, 1] + P[2, 2]) / 3.0
-    e2z = np.exp(2.0 * zeta)
-    if order == "full":
-        hij = -P / (3.0 * H * H) / e2z
-    elif order == "cf":
-        hij = np.zeros_like(P)
-    else:
+    if order not in ("cf", "h", "full"):
         raise ValueError(order)
+    lap = z2[0, 0] + z2[1, 1] + z2[2, 2]
+    grad2 = z1[0] ** 2 + z1[1] ** 2 + z1[2] ** 2
+    delta_cmc = -np.exp(-2.0 * zeta) * (2.0 * lap + grad2) / (3.0 * H * H)       # (C.3), leading order
+    hij = np.zeros_like(P) if order == "cf" else -P / (3.0 * H * H) / np.exp(2.0 * zeta)
+    zt = zeta - 0.25 * delta_cmc if order == "full" else zeta                 # (C.2b)
+    e2z = np.exp(2.0 * zt)
     m = eye + hij
     _, det = inv3(m)
     gt = m / np.cbrt(det)
@@ -177,10 +180,10 @@ def radiation_id(zeta, L, H, order="full", workers=8):
     rho = -E + np.sqrt(4.0 * E * E - 3.0 * S2)
     v = S / (E + rho / 3.0)
     W = np.sqrt((3.0 * E + rho) / (4.0 * rho))
-    psi = np.exp(0.5 * zeta)
+    psi = np.exp(0.5 * zt)
     return dict(n=n, L=L, H=H, order=order, rho_b=3.0 * H * H / (8.0 * PI),
                 psi=psi, gt=gt, K=K, Ahat=psi ** 2 * A, alpha=np.ones_like(zeta), rho=rho, u=W * v,
-                gamma=gamma, Kdd=A - H * gamma, E=E, S=S, S2=S2, W=W, h=hij, det_h=det, R=R)
+                gamma=gamma, Kdd=A - H * gamma, delta_cmc=delta_cmc, zeta_tot=zt, E=E, S=S, S2=S2, W=W, h=hij, det_h=det, R=R)
 
 
 def tracer(rho, rho_b, s):

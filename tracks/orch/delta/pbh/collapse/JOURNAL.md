@@ -189,3 +189,40 @@ Predictions (refuted by the clause not holding):
   C(r) within 1e-2 C_m for q = 0.5 and 1 and within 3e-2 C_m for q = 3 (sharper, so larger local eps) out to
   2 r_m; the position of its maximum within 1 per cent. Between 1/(H r_m) = 0.1 and 0.05 the difference
   from the input falls by a factor 3 to 5 where the O(eps^2) part dominates.
+
+## 2026-12-04 09:55 CST, entry 5: outcome of P-ID-0, a1, b; a term found missing in (C.2); new prediction P-ID-b2
+
+Run orch-20261204-155233-d5ef56f (processors, 8 cores, 17 s of work; code at commit 4630c5755). Figure
+`fig/fig_id_linear.png` (looked at: both orders lie on the predicted lines over 1.5 decades in x).
+
+| Clause | Outcome |
+|---|---|
+| P-ID-0 | HOLDS. Averaged compaction of the threshold profile = 0.4 to better than 1e-10 for q = 0.5, 1, 3 (delta_c = 0.456946, 0.489191, 0.553156); C from the zeta table within 1e-10; the shape parameter of DESIGN 2.4 in the zeta coordinate = 0.50000006, 0.99999983, 3.0000018. So the family, its areal coordinate and the factor 1 - (3/2)C are consistent with the threshold formula by calculation. Central zeta of the threshold profiles: 1.0897, 0.9094, 0.7718; R_m/r_m = 1.583, 1.428, 1.290. |
+| P-ID-a1 | HOLDS. 64^3: Hamiltonian 1.9e-13, momentum 3.1e-13 (bounds 1e-6, 1e-4). 48^3 to 96^3: 7.2e-10 to 2.2e-13 and 2.8e-9 to 4.6e-13 (factors 3300 and 6100; bound 100); 64^3 is already at rounding. Fourth-order differences at 64^3: 1.0e-4 and 1.4e-4; sixth order 6.5e-6 and 8.5e-6. |
+| P-ID-b | HOLDS, to more digits than asked. Density: (data/exact - 1)/x^2 = 0.1667, 0.1667, 0.1667, 0.1668 at x = 0.025 to 0.2 (predicted 1/6); conformally flat 0.1110, 0.1111, 0.1111, 0.1110 (predicted 1/9). Momentum: 0.2667, 0.2667, 0.2669, 0.2677 (predicted 4/15) for both. u_i against S_i/((4/3) rho): 1.7e-16. |
+
+**What the held prediction means: (C.2) as written in README 3.2 is incomplete at its own order.** The
+density of the data with h_ij is FURTHER from the exact growing mode (x^2/6) than without it (x^2/9). The
+exact solution has delta_UE = (2/3) x^2 zeta (1 - x^2/9). The missing piece is the trace part of the
+metric correction: on the slice K = -3H with zero shift, d_t ln sqrt(gamma) = -alpha K exactly, so the
+conformal exponent obeys d_t zeta_tot = H (alpha - 1) = -H delta_CMC/2 (README 3.2, lapse on that slice);
+with delta_CMC proportional to a^2 proportional to t and H = 1/(2t),
+
+    zeta_tot = zeta - delta_CMC/4          (radiation;  -delta_CMC/(3(1+w)) in general),                (C.2b)
+
+delta_CMC of (C.3) evaluated with zeta. Linear check by hand: R = 4 k^2 zeta (1 - x^2/6) + (2/9) k^4 zeta/H^2
+gives delta = (2/3) x^2 zeta (1 - x^2/6 + x^2/18) = (2/3) x^2 zeta (1 - x^2/9), the exact coefficient. I had
+kept the traceless correction h_ij and dropped the trace one; the literature solution has both (the
+correction to the conformal factor) [LIT CK1]. The constraints are unaffected (they hold for any chosen
+geometry); what changes is how close the data are to the growing mode.
+
+Change to the writer, made now: `order = "cf"` (leading metric), `"h"` (the former "full": h_ij only),
+`"full"` (h_ij and (C.2b)).
+
+**P-ID-b2 (before the rerun).** With the new `full`, the density deviation has no x^2 term:
+|delta(data)/delta_UE - 1| < 0.01 x^2 for x <= 0.2 (what is left is O(x^4)); the momentum coefficient stays
+4/15 within 5 per cent (the momentum is O(eps^3) and its relative O(eps^2) correction is the next order of
+A_ij, not in the data). `h` and `cf` reproduce the numbers above. Refuted by an x^2 term in the density.
+
+The run of a2/a3 already under way (started before this change) uses the former "full" (= "h") and "cf";
+it is kept as such and a2 is repeated with the new `full`.

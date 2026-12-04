@@ -102,7 +102,7 @@ def check_smooth(workers):
         if n == 48:
             scale = 0.8 / np.abs(z).max()          # fixed from the first mesh (the maximum differs little)
         z *= scale
-        res[str(n)] = run_constraints(z, L, H, workers, fd=(n == 64), orders=("full", "cf"))
+        res[str(n)] = run_constraints(z, L, H, workers, fd=(n == 64), orders=("full", "h", "cf"))
         res[str(n)]["max_abs_zeta"] = float(np.abs(z).max())
     return res
 
@@ -127,7 +127,7 @@ def check_real(dump, workers, out):
                sigma_raw=float(z_raw.std()), max_raw=float(z_raw.max()), sigma=float(z.std()), max=float(z.max()),
                min=float(z.min()), power_above_nmax=float(1.0 - z.var() / z_raw.var()))
     t0 = time.time()
-    res["native"] = run_constraints(z, L, H, workers, orders=("full", "cf"))
+    res["native"] = run_constraints(z, L, H, workers, orders=("full", "h", "cf"))
     res["native_seconds"] = time.time() - t0
     print("real native", json.dumps(res["native"]), flush=True)
     z192 = rid.fourier_resample(z, 192, workers)
@@ -194,7 +194,7 @@ def check_linear(workers, out):
     zeta = amp * np.cos(th_)
     phi_p = -(2.0 / 3.0) * amp
     res = {}
-    for order in ("full", "cf"):
+    for order in ("full", "h", "cf"):
         rows = []
         for x in (0.025, 0.05, 0.1, 0.2, 0.4, 0.8):
             H = k / x
@@ -219,10 +219,10 @@ def check_linear(workers, out):
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots(1, 2, figsize=(9, 3.5))
         xs = np.array([r["x"] for r in res["full"]])
-        for order, mk in (("full", "o"), ("cf", "s")):
+        for order, mk in (("full", "^"), ("h", "o"), ("cf", "s")):
             ax[0].loglog(xs, [abs(r["dev_delta"]) for r in res[order]], mk, label=f"writer, {order}")
             ax[1].loglog(xs, [abs(r["dev_S"]) for r in res[order]], mk, label=f"writer, {order}")
-        ax[0].loglog(xs, xs**2 / 6, "k-", lw=0.8, label=r"$x^2/6$ (predicted, full)")
+        ax[0].loglog(xs, xs**2 / 6, "k-", lw=0.8, label=r"$x^2/6$ (predicted, h)")
         ax[0].loglog(xs, xs**2 / 9, "k--", lw=0.8, label=r"$x^2/9$ (predicted, cf)")
         ax[1].loglog(xs, 4 * xs**2 / 15, "k-", lw=0.8, label=r"$4x^2/15$ (predicted)")
         ax[0].set_ylabel(r"$|\delta_{\rm data}/\delta_{\rm UE}-1|$")
