@@ -15,7 +15,8 @@ def test_shift_bookkeeping(n):
     assert abs(r["kappa0"] - 1.0) < 1e-12 and abs(r["norm"] - 1.0) < 1e-12
     assert "twin_error" not in r, r.get("twin_error")
     assert r["twin_modes_equal"]
-    assert abs(r["twin_var_a"] - 1.0) < 0.05 and abs(r["twin_var_b"] - 1.0) < 0.05 and r["twin_corr_ab"] < 0.05
+    tol = 4.0 / np.sqrt(r["nmodes"])       # restated after the first pass (JOURNAL entry 4): 5 per cent ignored the sample size
+    assert abs(r["twin_var_a"] - 1.0) < tol and abs(r["twin_var_b"] - 1.0) < tol and r["twin_corr_ab"] < tol
 
 
 @pytest.mark.parametrize("n", MESHES)
@@ -84,3 +85,17 @@ def test_i0_strata_alone(n):
     assert s["sum_w"] < 0.5
     ratio = s["sum_w"] / s["npk_gt5_box"]
     assert 0.6 < ratio < 1.05, (s["sum_w"], s["sum_w_se"], s["npk_gt5_box"])
+
+
+@pytest.mark.parametrize("n", MESHES)
+def test_i0_weight_sum_is_reach_probability(n):
+    """JOURNAL entry 4: the conditioned members' share of the weight sum is P_p(the box reaches the stratum),
+    i.e. the expected number of lattice maxima above its lower edge (Bardeen et al. with the clipping estimate)."""
+    r, t = cases.i0(n, NFIELD), cases.i0_reach(n, NFIELD)
+    th5 = t["theory5"]["npk_clipped"]
+    assert abs(t["sum_w"] - th5) < 3.0 * t["sum_w_se"] + 0.25 * th5, (t["sum_w"], t["sum_w_se"], t["theory5"])
+    assert abs(t["row6"]["pull"]) < 3.0
+    for v in (6, 8):
+        th = t[f"theory{v}"]["npk_clipped"]
+        f = r[f"F{v}"]
+        assert abs(f["sum_w_cond"] - th) < 3.0 * f["sum_w_cond_se"] + 0.25 * th, (v, f["sum_w_cond"], f["sum_w_cond_se"], th)

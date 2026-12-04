@@ -479,8 +479,40 @@ def _i0_judge(ens, nus, nx):
                          plain_pull=float((p["beta"] - exact) / p["se"]) if p["se"] > 0 else np.nan,
                          plain_neff_over_n=float(p["n_eff"] / n), plain_ratio=float(p["beta"] / exact)))
     ew = ab.estimate(ens["w"], np.ones(ens["w"].size), ens["stratum"])
+    cond = (~np.isnan(ens["nu_t"])).astype(float)
+    ec = ab.estimate(ens["w"], cond, ens["stratum"])
     return dict(rows=rows, sum_w=float(ew["beta"]), sum_w_se=float(ew["se"]), w_max=float(ens["w"].max()),
-                w_min=float(ens["w"].min()))
+                w_min=float(ens["w"].min()), sum_w_cond=float(ec["beta"]), sum_w_cond_se=float(ec["se"]),
+                n_bulk_reaching=int(np.sum((cond == 0) & (ens["w"] < ens["w"].max() * (1 - 1e-12)))))
+
+
+def _reach_theory(setup, n, nu_lo):
+    """Expected number of maxima of the nu field above nu_lo in the box (Bardeen et al.), without and with the
+    lattice clipping of peaks.lattice_clip_dnu."""
+    kmag = 2.0 * np.pi * np.sqrt(setup["n2"].astype(float)) / setup["box"]
+    pw = setup["a_n"] ** 2 + setup["b_n"] ** 2
+    mom = pk.spectral_moments(np.concatenate([pw, pw]), np.concatenate([kmag, kmag]), setup["box"])
+    rc_ = mom["rstar"] / (setup["box"] / n)
+    dnu = pk.lattice_clip_dnu(nu_lo, mom["gamma"], rc_)
+    vol = setup["box"] ** 3
+    return dict(npk=pk.bbks_cumulative(nu_lo, mom["gamma"], mom["rstar"]) * vol,
+                npk_clipped=pk.bbks_cumulative(nu_lo + dnu, mom["gamma"], mom["rstar"]) * vol, dnu=dnu,
+                gamma=mom["gamma"], rstar_cells=rc_)
+
+
+@cached
+def i0_reach(n, nfield):
+    """E_q[w] of strata alone = P_p(the box reaches the support). Eight strata of width 0.25 on [5, 7), no
+    unconditioned member; and the theory for the focused ensembles' conditioned share (nu = 6, 8)."""
+    setup = i0_setup(n)
+    dens = wt.TargetDensity(np.arange(5.0, 7.0, 0.25), [nfield // 8] * 8, width=0.25)
+    ens = _i0_ensemble(setup, n, dens, [6.0], 14)
+    j = _i0_judge(ens, [6.0], n ** 3)
+    out = dict(n=n, nfield=nfield, sum_w=j["sum_w"], sum_w_se=j["sum_w_se"], row6=j["rows"][0],
+               w_max=j["w_max"], w_min=j["w_min"])
+    for v in (5.0, 6.0, 8.0):
+        out[f"theory{int(v)}"] = _reach_theory(setup, n, v)
+    return out
 
 
 @cached

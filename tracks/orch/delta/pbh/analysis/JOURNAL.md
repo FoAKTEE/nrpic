@@ -195,3 +195,55 @@ at w_c = 0.1 coverage of 3 s.e. rises above 0.95 with 192 members; (b) is not: a
 0.9 with 192 members (12 x 16 x 0.014 is a few events near nu*) and improves with 768; log10 scatter at
 w_c = 0.2 with 768 members below 0.15. Refuted if narrowing the strata does not improve coverage at
 w_c = 0.1, or if w_c = 0.3 is already fine with 192.
+
+## 2026-12-04 07:51 CST, entry 4: first (unregistered) pass of T-a4 to T-a6, the T-a8 variant and I0; three clauses fail; an explanation with its own test
+
+Iteration steps of lane job 24974003 (cache `scratch/orch/tmp/pbh-analysis/it1`; the registered suite re-makes
+every number). Outcomes against entry 2:
+
+- T-a4 passes: error ratios 64^3/128^3 of 15.7 (C_R), 16.2 (C_W), 13.9 (Ricci scalar, general route), 15.4
+  (closed form (2.2)); errors at 128^3: 6.0e-5 (C_R), 2.1e-5 (C_W). The spline and the radial quadrature set no
+  floor. Tensor diagnostic: C_R - C at r = sqrt2 s does not move with the TT amplitude at the 1e-4 level;
+  C_W - C grows as the SQUARE of the amplitude (2.4e-5, 9.8e-5, 3.9e-4 at 0.01, 0.02, 0.04, after the zero-amplitude
+  value is subtracted): no linear response to a TT wave, as symmetry suggests. Not a criterion.
+- T-a5 passes: two peaks, none spurious; fit alone 0.002 to 0.004 cell and 0.02 to 0.3 per cent in r_m;
+  polished 1e-6 cell, 1e-8 in r_m; q = 2.2975, 1.7916 (exact the same to 5 digits); q -> 1.0001 at mu = 1e-4.
+- T-a6 passes on 128^3: pulls -1.2, -0.6, -2.3 at nu = 1, 2, 3 (counts 165.1, 72.5, 10.8 per box against 167.0,
+  73.0, 11.9). The differential formula integrates to the closed-form total to 1e-6. **On 64^3 (4 cells per
+  shortest wavelength, the ratio of the production decks, n_max = N/4) the lattice loses 8 to 16 per cent of
+  the maxima** (pulls -12, -6.6, -4.1; all maxima: -12 per cent): more than the "few per cent" I expected.
+  The sanity bound held. Consequence for production: a threshold must never be applied to lattice values of
+  Cbar_l; the sub-cell polish recovers the height (T-a5), but a candidate must first exist as a lattice maximum.
+- T-a8 variant (prediction of entry 3): see the registered numbers below (entry 5).
+- I0, criterion 1 (unbiased): holds on both meshes. 128^3, W: pulls -0.88, -0.15, +0.96 at nu = 4, 6, 8 (estimate
+  1.54e-9 +- 0.24e-9 against 1.305e-9 at nu = 8); F4, F6, F8: -0.83, -1.40, -0.08. 64^3: F4 -2.56, others below 1.
+  Criterion 3 (brute force, nu = 4): +0.22 and +0.77.
+- Criterion 4: as predicted. W: n_eff/n = 0.22, 0.095, 0.080 at 128^3 (I wrote 0.07); F: 0.67, 0.39, 0.31.
+- Criterion 5: as predicted in kind, stronger in size: the plain weight's n_eff/n is 0.013 to 0.045 at nu = 6, 8
+  (not below 0.01), and its estimate is 1.6e-4 and 5.0e-5 of the truth (I wrote a factor 30 to 1000; it is
+  6e3 to 2e4), with a small error bar: a silent bias.
+- **Criterion 2 FAILS as written for F6** (both meshes): mean weight 1.0000549 +- 0.0000099 (64^3) and
+  1.0000421 +- 0.0000078 (128^3), 5 nominal standard errors from 1. W holds (1.037 +- 0.046).
+- **Criterion 6 FAILS as written at 128^3**: mean weight of S 0.0068 +- 0.0020 against 0.0132 expected maxima
+  above 5 (ratio 0.52, below my bound 0.6); 64^3: 0.0108 +- 0.0061 against 0.0113. Estimates at nu = 6, 8 hold.
+- **Criterion 7 FAILS as written at 32^3**: the twin's cross-correlation |<A B*>| is 0.065 with 1054 modes
+  (standard error 0.031); my 5 per cent bound ignored the sample size. Restated as 4/sqrt(M) (a mistake of the
+  criterion, not of the twin; at 64^3: 0.014 with 8538 modes). The algebra clauses hold at 2e-15.
+
+Reading of the two failures of the weight sum, and a test in which it can fail. In F6 every unconditioned
+member has weight exactly n/n_b = 8 unless its box holds a cell in [6, 7); none of the 40 does, so their
+share is exactly 1 with zero sample variance, and the conditioned members add their own share on top. E[w] = 1
+is restored by unconditioned boxes that reach the stratum, with probability of order 1e-4 each: the sample
+error bar cannot see them. So the conditioned members' share of the weight sum should equal
+P_p(the box reaches the stratum), which for a rare level is the expected number of LATTICE maxima above its
+lower edge. T-a6 says the lattice clips peak tops; estimate (`peaks.lattice_clip_dnu`): the largest lattice
+value sits below the top by dnu = gamma^2 nu/(8 R_*^2) (R_* in cells) on average, so the level is effectively
+nu + dnu. Predictions (`test_i0_weight_sum_is_reach_probability`), fixed now:
+(a) F6 and F8: the conditioned share (5.5e-5 and 4.2e-5 measured for F6) equals the Bardeen et al. number of
+maxima above nu + dnu in the box within 3 s.e. plus 25 per cent (the clipping estimate is crude);
+(b) a new ensemble `i0_reach`: eight strata of width 0.25 on [5, 7), 40 members each, no unconditioned
+member (narrow strata so that the error bar is honest): mean weight equals the same number for nu = 5 within
+3 s.e. plus 25 per cent, on both meshes; its estimate at nu = 6 within 3 s.e.
+If these hold, "E_q[w] = 1" is replaced by "the weight sum equals the reach probability", which is a sharper
+test of the weights than the design's and uses the peaks module as the independent side. The as-written
+tests stay in the suite and fail there.

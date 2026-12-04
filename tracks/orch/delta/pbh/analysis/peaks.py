@@ -244,3 +244,11 @@ def spectral_moments(power_k, kmag, box):
     s1 = float(np.sum(power_k * kmag ** 2))
     s2 = float(np.sum(power_k * kmag ** 4))
     return dict(s0=s0, s1=s1, s2=s2, gamma=s1 / np.sqrt(s0 * s2), rstar=np.sqrt(3.0 * s1 / s2))
+
+
+def lattice_clip_dnu(nu, gamma, rstar_cells):
+    """Mean deficit of the largest LATTICE value below the top of a peak of height nu (units of sigma_0), for a
+    lattice point uniformly placed within a cell of the top [ESTIMATE, quadratic top with the mean curvature of a
+    high peak, x = gamma nu]: curvature per axis gamma^2 nu / R_*^2 (R_* in cells), <d^2> = 1/12 per axis, so
+    dnu = gamma^2 nu / (8 R_*^2)."""
+    return gamma * gamma * nu / (8.0 * rstar_cells ** 2)
