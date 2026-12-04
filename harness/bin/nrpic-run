@@ -767,7 +767,9 @@ def wait_for_cores(wt, o, lockf):
 def submit(wt, args):
     o = parse_submit(args)
     owner = wt.require_owner()
-    if owner == "orch" and not wt.is_main:
+    # On Delta the orchestrator's work lives on delta/* branches (production worktree, agents'
+    # worktrees); their manifests are committed on that branch and merged into delta/port.
+    if owner == "orch" and not wt.is_main and not wt.branch.startswith("delta/"):
         raise H.HarnessError("the orchestrator's runs are registered from the main checkout (branch main)")
     if not os.path.isdir(wt.track_dir()):
         raise H.HarnessError(f"no tracks/{owner}/ in {wt.root}: runs are registered by an owner in its worktree")

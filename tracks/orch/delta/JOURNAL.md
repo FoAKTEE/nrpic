@@ -167,7 +167,7 @@ after the P-card1 run below had ended (06:35:11). The user is asked which sessio
   gpuh200x8intqos each MaxJobsPU 1 and MaxSubmitPU 1 (the August notice said 2 submitted): a
   follow-on holder job can be submitted only after the running one ends.
 
-## 2026-12-04 06:55 CST, entry 5 (the session of the second entry 3, trailer session_01RFWVJY): one addition, then standing down
+## 2026-12-04 06:48 CST, entry 5 (the session of the second entry 3, trailer session_01RFWVJY): one addition, then standing down
 
 Read entry 4. This session stops launching runs and writing here until the user says which session
 continues; it adds only what entry 4 lacks.
@@ -192,7 +192,7 @@ continues; it adds only what entry 4 lacks.
   the handoff says "what the job asked for": the allotment needs a Delta value before processor
   tests on 16 or more cores are registered.
 
-## 2026-12-04 07:12 CST, entry 6 (session_01RFWVJY): this session continues; D10 efficiency and scaling
+## 2026-12-04 07:10 CST, entry 6 (session_01RFWVJY): this session continues; D10 efficiency and scaling
 
 The user's later instructions (A100 and H200 only, never A40: the runs are FP64; MeshBlocks of 32^3 or
 64^3; "bench efficiency and weak scaling before production"; spend the allocation) came to this
@@ -253,7 +253,7 @@ prediction first.
   and three defects tables must be regenerated or copied). Recipes kept in the session transcript;
   to be turned into `tracks/orch/delta/port/*.sh`.
 
-## 2026-12-04 07:14 CST, entry 7: prediction P-scal8, written before the two-node run
+## 2026-12-04 07:12 CST, entry 7: prediction P-scal8, written before the two-node run
 
 Case file `tracks/orch/delta/bench/z4c_scaling_2node.cases`, driver `scaling_mpi.sh` (ranks over
 ceil(N/4) nodes, four per node, launch form of entry 5), in a 2-node gpuA100x4-interactive holder.
@@ -263,3 +263,112 @@ ceil(N/4) nodes, four per node, launch form of entry 5), in a 2-node gpuA100x4-i
   (0.7 x 8 x weak_1: smaller per-card load plus inter-node exchange).
 - P-scal8c: weak_1 and weak_4 repeat entry 6 within 5 % (2.13e7 and 8.68e7).
 Refuted if any case fails to start across nodes, hangs (600 s timeout), or falls below these rates.
+
+## 2026-12-04 07:22 CST, entry 8: prediction P-D7, written before the run
+
+D7 (MPI on processors) with core's `mpi_smoke_v08.py` unchanged, driven by
+`tracks/orch/delta/port/d7.py` (anta's mpirun replaced by `port/mpirun_srun.sh`: srun steps of the
+processor lane, MPICH_GPU_SUPPORT_ENABLED=0), particles regenerated as on anta.
+- P-D7a: the particle file has anta's sha256 (3758db0f...).
+- P-D7b: M1 holds: the MPI build started without a launcher (Cray MPICH singleton, SLURM_* removed
+  by nrpic-env) writes the serial build's output files byte for byte.
+- P-D7c: M2 holds on two ranks, and D7's own clause: two ranks equal one rank at 0.0 relative.
+Refuted if the singleton start fails (then the one-rank case needs srun -n1) or any clause fails.
+Also the session now runs card workers and a lane keeper (`keeper.sh`, started 07:14, until
+2026-12-05 08:00, stop file `scratch/orch/alloc/STOP_KEEPER`) and two Fable agents: phase A analysis
+(`wt/pbh-analysis`, branch delta/pbh-analysis) and M1 decks (`wt/pbh-m1`, delta/pbh-m1). Requests
+to kb (K1-K7) and core (S6) are in `tracks/orch/delta/pbh/outbox/` for forwarding to anta.
+
+## 2026-12-04 07:26 CST, entry 9: P-D7 outcome; prediction P-D7' before the rerun
+
+Run orch-20261204-132326-12da80c (exit 1). P-D7a HOLDS (particles sha256 3758db0f..., anta's bytes).
+P-D7b HOLDS: M1, the MPI build on one rank started without a launcher, 17 files identical to the
+serial build. P-D7c REFUTED as launched: M2 fails because the two-rank step's histories have twice
+the rows (cons.hst 24 against 12, z4c.user.hst 98 against 49). The two tasks never formed one MPI
+world; each ran as a singleton and both appended to the same files. Cause: the login environment
+sets SLURM_MPI_TYPE=cray_shasta (cray-mpich module), nrpic-env removes every SLURM_* variable, and
+Delta's MpiDefault is pmix, which Cray MPICH does not use here. Rule: every srun of an MPI program
+started from inside nrpic-run passes `--mpi=cray_shasta` (port/mpirun_srun.sh now does).
+- P-D7': rerun with `--mpi=cray_shasta`: M1 and M2 hold, and two ranks equal one rank at 0.0.
+
+## 2026-12-04 07:28 CST, entry 10: P-D7' holds; prediction P-D5 before its run
+
+- P-D7' HOLDS (run orch-20261204-132623-ae17bb0, exit 0): particles anta's bytes; M1 one rank = serial,
+  17 files byte for byte; M2 two ranks, every column of cons.hst, co_0.txt and z4c.user.hst at 0.0
+  relative to one rank (D7's own clause). Figure `fig_mpi_smoke.png` looked at: the three histories
+  coincide; the difference panel sits at the plotting floor 1e-17 for all six columns (the y labels
+  of the left panel are clipped by core's layout, cosmetic). D7 HOLDS on Delta.
+- P-D5 (driver `tracks/orch/delta/port/d5.sh`, one registered run on the processor lane): CT5a (second-
+  order kick, sympy units) U1-U5 ok, exit 0; CT5b (table potential twin, compiled with -march=znver3
+  in place of icelake-server) items 1-7 HELD, ALL True; CT5c (second draw, 200000 seeds) moments within
+  the printed expectation +- sigma (anta: chi^2 per number 0.87), judged by reading; RNG: the C++
+  processor build's draws for 200000 keys agree with the Python twin and numpy Philox (exit 0, nothing
+  differs). Refuted if any step fails or CT5c's moments leave their band.
+
+## 2026-12-04 07:30 CST, entry 11: predictions P-H200, written before the H200 hour
+
+For the gpuH200x8-interactive holder (job 24972992, 8 cards, charged at 6x: 48 charged hours for the
+hour, so it is used at once and fully). Hopper builds `.work/build_gpu_h200_v13` (single card) and
+`.work/build_gpu_mpi_h200_v13` (MPI with GTL, being built now). Cases
+`bench/single_h200_r1.cases` (bench_cards.sh, one per card) and `bench/z4c_scaling_h200.cases`
+(scaling_mpi.sh with CARDS_PER_NODE=8).
+- P-H200a: single-card Z4c 256^3 runs at 2.5 to 3.2 times the A100's 2.16e7 zone-cycles/s (the ratio
+  of memory bandwidth, 4.8 against 1.55 TB/s, is 3.1; the kernels are bandwidth-bound).
+- P-H200b: a 384^3 stochastic member fits one H200: peak card memory below 100 GB (27.3 GB at 256^3
+  times 3.375).
+- P-H200c: a whole 128^3 member of the USR deck costs at most 45 s (A100: 103 s).
+- P-H200d: Z4c weak scaling to 8 cards of one node with efficiency of at least 0.9.
+Charged cost per member then decides the card for production: H200 interactive is 6x and batch 3x
+the A100 batch rate, so H200 wins only above a 3x speed-up per card in batch.
+
+## 2026-12-04 07:30 CST, entry 12: A100x8 node started; prediction P-scal8n before its run
+
+gpuA100x8-interactive job 24972991 runs on gpuc04 since 07:25 (until 08:25): eight A100-SXM4-40GB
+(nvidia-smi: 40960 MiB each). So the gpuc A100s are 40 GB like gpua, not 80 GB (open item of the
+Delta manual, section 10). Cases `bench/z4c_scaling_h200.cases` (the same five Z4c cases serve
+both node kinds) with the A100 MPI build, CARDS_PER_NODE=8.
+- P-scal8n: on one 8-card node, weak_2/4/8 reach at least 0.9 x N x weak_1, and strong256_8 at least
+  0.75 x 8 x weak_1; every case exits 0.
+
+## 2026-12-04 07:31 CST, entry 13: P-D5 outcome (run orch-20261204-132843-df36d11, exit 1)
+
+CT5a HOLDS (U1-U5 ok; U2 convergence ratios 8.0005 and 16.0005). CT5b HOLDS with -march=znver3 (items
+1-7 HELD, ALL True). CT5c HOLDS: 128 moments of 16 mode pairs against the printed expectations,
+chi^2 per number 0.89 (anta 0.87; taking 0.0022/sqrt2 per component of the complex means), largest
+deviation 2.5 sigma of 128. The RNG agreement was NOT tested: the driver passed `cpu/rng_table.bin`,
+but rng_test writes its table to the working directory (`table_file = rng_table.bin`), so
+compare_table.py found no file. A driver error, not a port result; d5.sh fixed, D5 rerun whole.
+- P-D5': the rerun repeats CT5a-c and the RNG agreement holds (exit 0, nothing differs).
+- Correction: the header times of entries 5 to 11 were written by estimate and ran 2 to 7 minutes
+  ahead of the clock; they are now the times of the commits that added them (`git log`). From entry
+  12 on the header time is taken from `date` when the entry is written.
+
+## 2026-12-04 07:34 CST, entry 14: D5 holds; P-scal8n holds; prediction P-D9rot
+
+- P-D5' HOLDS (run orch-20261204-133148-cdd6a87, exit 0): CT5a-c as in entry 13, and the random
+  numbers: the processor build's table for 202070 keys, five standalone builds (O0 to O3 native with
+  and without contraction, 32-bit products) and the Python twin and numpy Philox: 0 differing. The
+  table's sha256 6527e84f... is that of anta's tables in core's runs of 2026-11-15
+  (core-20261115-115626-f0258ce and two more): the draws are the same bytes on both machines. D5
+  HOLDS on Delta.
+- P-scal8n HOLDS (gpuc04, `scratch/orch/bench-z4c-scaling-a100x8-*`, hand run): weak 1/2/4/8 cards
+  2.13e7, 4.39e7, 8.74e7, 1.73e8 zone-cycles/s (efficiency 1.03, 1.03, 1.02); strong 256^3 on 8 cards
+  1.70e8 (1.00, eight 64^3 blocks per card). An 8-card A100 node is 8 single cards.
+- P-D9rot (`d9a_rot.sh` on gpuc04, the launch form of entry 5 that production uses): every case
+  exits 0; mpi2, mpi4 and mpi8 write every output file byte for byte as mpi1; mpi1 as the card build
+  without MPI; no GTL device-mismatch line.
+
+## 2026-12-04 07:39 CST, entry 15: P-D9rot holds; prediction P-queue before the pipeline test
+
+- P-D9rot HOLDS (gpuc04, `scratch/orch/d9a-rot-a100x8-0735/RESULT`, hand run): nompi1, mpi1, mpi2,
+  mpi4, mpi8 exit 0, no GTL mismatch line; mpi2, mpi4, mpi8 against mpi1: 5 files each, 0 differ;
+  mpi1 against the card build without MPI: 5 files, 0 differ. The production launch form keeps
+  Z4c byte-exact across 1 to 8 ranks.
+- Production worktree `wt/prod` fast-forwarded to b73be5daa; its venv made with `nrpic-env create
+  --no-kokkos` (env hash 4e585989...).
+- P-queue (the production pipeline, end to end, on gpuc04 for its remaining hour): node_worker.sh
+  started in one srun step with the node's 8 cards; 8 tasks enqueued with enqueue.sh --raw, each a
+  registered nrpic-run (from wt/prod) of one whole 128^3 member of the USR deck (seed 20261204 + i,
+  MeshBlock 64^3, dumps off) on card $CARD. Predicted: all 8 taken within 60 s by 8 different
+  cards and running at once; each exits 0 in 100 to 120 s; 8 manifests committed on delta/prod;
+  the file STOP_24972991 ends the workers after their tasks.
