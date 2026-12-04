@@ -20,3 +20,31 @@ output file of both runs equals the release executable's byte for byte, because
 `athenak/src` of `main` is the tree of release core-v0.13 and the compiler, flags and host
 are the same. It would be refuted by a build that needs an untracked file, by a deck that
 needs an untracked input, or by any file that differs.
+
+### Outcome of entry 1 (run orch-20261204-114236-61003c2, 04:42 to 05:05 PST)
+
+P-clone FAILED AS WRITTEN, by a flaw of the test and not by a difference: the vacuum deck
+`problems/tests/z4c_bench.athinput` has no output block, so both executables wrote no file
+and nothing of Z4c was compared ("0 files", which the script counts as a failure, rightly).
+What the run does show:
+- the clone of the tag (commit 27838a6b6, clean) built the serial processor executable in
+  170 s with nothing from outside the clone but the Kokkos objects referenced (same commit);
+- both runs of the vacuum deck ended normally (4 cycles, 256 MeshBlock-cycles);
+- the stochastic scalar-field deck with its tracked mode file: 4 of 4 output files identical
+  (`sr.sf.00000.dump`, `sr.sf.00000.modes`, `sr.sf.hst`, `sr.sf.con.hst`).
+The vacuum half of the prediction is untested. I did not look at a deck's outputs before
+choosing it; a deck is now chosen by its output blocks.
+
+## 2026-12-04 05:10 PST, entry 2: the vacuum half of the clone check
+
+Test (`tracks/orch/delta/compare_deck.sh`): the executable built from the clone in entry 1
+against the release executable on `problems/tests/adm_mass_puncture.athinput` as it stands
+(a puncture on a 48^3 mesh in 24^3 MeshBlocks, 8 cycles; it writes a history file, restart
+files every 4 cycles and the record of the mass on three spheres), started in the clone's
+own `problems/tests/`.
+
+Prediction P-clone-2: every output file equal byte for byte, restart files included (same
+source tree, compiler, flags and host). Refuted by any file that differs or is missing on
+one side. If a restart file differs only in bytes that are not data (the classes a and b of
+`tracks/core/analysis/release/regress_v04.py`: never-set header members, a `last_time`
+line), that is reported as a difference here and named.
