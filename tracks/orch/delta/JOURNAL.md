@@ -390,3 +390,8 @@ compare_table.py found no file. A driver error, not a port result; d5.sh fixed, 
   anta's records). Card half on gpuc04 with the release card build (run_cases.sh, registered), processor
   twins with nd_card_runs.py on the processor lane, judged by nd_card.py with its default factor 10:
   VERDICT PASS.
+- D8 card half, first try (run orch-20261204-134629-d270c47): all four cases exit 127, athena not
+  found: run_cases.sh (a copy of bench/bench_cards.sh one directory higher) computed the repository
+  root one level too high; and it exited 0 although every case failed, so the run was closed as
+  completed. Both fixed (root, and exit status = number of failed cases). The run is a driver
+  failure, not a port result.

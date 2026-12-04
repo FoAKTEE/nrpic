@@ -12,7 +12,7 @@
 #   name,card,exit,cells,meshblock,nmb,cycles,wall_s,zone_cycles_per_s,peak_MiB,gpu_name
 # Safe inside `nrpic-run submit --launcher local` (no srun or sbatch is called).
 set -uo pipefail
-cases=${1:?casefile}; out=${2:?outdir}; repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)
+cases=${1:?casefile}; out=${2:?outdir}; repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 exe=${3:-$repo/.work/build_gpu_v13/src/athena}
 mkdir -p "$out"; out=$(cd "$out" && pwd)
 # the cards: those of CUDA_VISIBLE_DEVICES when it is set (a card worker of node_worker.sh), else all
