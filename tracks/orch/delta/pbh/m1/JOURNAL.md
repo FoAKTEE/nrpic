@@ -395,3 +395,81 @@ Prediction for one WHOLE 256^3 member (P_max = 1e-2, the deck as written; to run
 wall 1690 +- 60 s (0.47 card-hours), peak 27.4 to 29.0 GB, 8 dumps of 537 MB (4.3 GB), max <|H|/[H]> below
 1e-10, <|M|/[M]> at the end 1.0e-3 +- 0.2e-3, code mode functions against |X_q| within 4e-3 (the last shells
 are still settling: the build's freeze number), ratio |c_n|^2/|X_q|^2 over |n| <= 16 within 3 per cent of 1.
+
+## Entry 7 (2026-12-04 08:50 CST): what the design has wrong, where the 384^3 leg runs, and the first production ensembles
+
+### 7.1 Points of DESIGN.md found wrong or changed by measurement
+
+1. **Section 5.1, memory.** "384^3: 27 GB, fits one A100 (40 GB)" is wrong, and "256^3: 8 GB" is wrong.
+   Measured on the A100-SXM4-40GB with 64^3 MeshBlocks: 128^3 3969 MiB (not 1 GB), 256^3 27 415 to 28 939 MiB.
+   27 GB is the 256^3 member. Scaling by zones, 384^3 needs 92 to 98 GB and 512^3 220 to 230 GB (not 64 GB).
+2. **Section 5.1, cost.** 128^3: 0.022 card-hours per member for N_f - N* = 7.16 (the table's 0.08 is for 10
+   e-folds on another card). 256^3: 0.47 card-hours (inside the table's 0.6 to 0.72 after scaling by e-folds,
+   but 1.34 times the N^4 scaling from 128^3: the step with the n_max = 64 band costs 1.44 s, not 1.02 s).
+3. **Section 4, the non-linear map.** For Case I the map is zeta = -2 ln(1 - zeta_G/2) (the exponent of the
+   growing solution after USR, 0.5), not -(1/3) ln(1 - 3 zeta_G): shown by the one-patch reference at all four
+   amplitudes (entry 6.2). The pole is at zeta_G = 2, not 1/3; no patch is trapped below 14 sigma.
+4. **Sections 3.1 and 4, the variance estimates.** var(C_l)/P_max = 1.92 to 1.99 at r k_p = 3.2 (not 1.44 at
+   2.33), and it depends on the cutoff (k^-1 tail). The volume average does not: var(Cbar_l)/P_max = 1.110 at
+   r0 k_p = 2.89. The collective variable of the sampler should be Cbar_l at r0 k_p = 2.89 (r0 = 0.722 in code
+   units, 14.7 cells at 128^3).
+5. **The amplitude grid against the reach of the samplers.** nu_c of the averaged criterion: 26.5, 18.7, 11.9,
+   8.4 Gaussian; 20.0, 14.1, 8.9, 6.3 with the map. Only P_max = 1e-2 is inside the reach of seed screening
+   (s <= 7 with 1e10 seeds, section 13.2), and only just; 5e-3 needs S6 (nu = 9); 2e-3 and 1e-3 have
+   Q < 1e-45 and give no abundance by any sampler: they are checks of the linear chain and of the map, no more.
+   [JUDGEMENT] a fifth amplitude P_max = 2e-2 would have nu_c (map) about 4.5 (scaled from 1e-2:
+   6.33 x 0.1054/0.149 [ESTIMATE]), Q about 3e-6 per patch: collapse statistics by screening alone, and the
+   place where beta_NR / beta_(delta N) can be measured before S6 exists. Its table and decks are a 4-minute
+   run of `m1_build.py --amps 2e-2` (not built: not in the brief).
+6. **Dumps (item S8).** The code dumps at multiples of dump_dt only; the decks use dump_dt = tlim/7, so the last
+   two dumps are at N_f - 1.023 and N_f, not at N_f - 1 and N_f.
+7. **"Bunch-Davies 3 e-folds before N*".** Replaced by k/(aH) = 200 at the start of each mode's integration
+   (Track E's convention); the mode with |n| = 64 is 4.2 e-folds inside at N*.
+8. **N* is inside the first join** (eta_H(N*) = 1.96): "the box starts in slow roll" is not true of this deck;
+   harmless because the mode file carries the exact mode functions and the slice is built from them.
+9. **One-patch window.** With sigma = 0.01 the last shell of n_max = 64 enters the patch at N* + 8.8, after the
+   NR reading slice N_f = N* + 7.16: the one-patch reference is a late-time statement; its end surface is
+   phi_bg(N* + 12).
+10. **Shell criterion.** With a fixed delta_c = 0.587 on C(r_m) the Gaussian nu_c is 6.9 (1e-2) against 8.4 for
+    the averaged criterion: five decades in Q. With delta_c(q) of section 2.5 the two agree within 1.3 per cent
+    at n_max = 32 and 7 per cent at n_max = 64 (q depends on the cutoff). The averaged criterion is the stable
+    one (design risk R2 is real).
+
+### 7.2 Where the 384^3 leg (X2) runs
+
+It does not fit one A100 (40 GB) and not two. Options, by measured memory (1.63 to 1.72 kB per zone):
+(a) **four A100 of one `gpuA100x4` node**, 216 MeshBlocks of 64^3, 54 per card, 23 to 25 GB per card: fits with
+15 GB of margin, charge 1 per card-hour, queue of hours; needs the stochastic source and the initial slice to
+run under MPI over several cards [TO VERIFY: the orchestrator measured Z4c scaling to 8 A100 on one node; the
+mode synthesis and the per-rank random streams of `noise_draws = independent` under MPI have to give the SAME
+field as one rank: test by a 128^3 member on 1 and on 4 cards, same seed, fields equal to round-off];
+(b) one H200 (141 GB): fits on one card with no MPI question, charge 3, queue of days, 8 nodes.
+Proposal: (a), after the 1-against-4-card identity test; (b) only if that test fails. Three A100 (72 blocks,
+33 GB per card) is too tight. Cost [ESTIMATE]: 0.47 x 1.5^4 = 2.4 card-hours per member if the step scales as
+zones, up to 3.2 if the n_max = 96 band costs what the 64 band did; 48 members: 115 to 155 card-hours (design:
+170).
+
+### 7.3 First production ensemble per amplitude (no S6: seed screening of section 13.2)
+
+Costs measured: 128^3 0.022 card-hours and 0.54 GB of dumps per member; 256^3 0.47 card-hours and 4.3 GB.
+Stratum variable s = max over cells of Cbar_l(x; r0)/sigma, r0 k_p = 2.89, sigma[Cbar_l] = 1.054 sqrt(P_max)
+(0.0333, 0.0471, 0.0745, 0.1054).
+
+| P_max | nu_c (Gauss / map) | what the ensemble can deliver | 128^3 members | card-h | 256^3 members | card-h |
+|---|---|---|---|---|---|---|
+| 1e-2 | 8.4 / 6.3 | the abundance leg: strata of 0.5 in s from 3.0 to 7.0 (8 strata; the top two need 1e9 to 1e10 screened seeds) | 8 x 32 = 256 | 5.6 | 8 x 8 = 64, paired seeds | 30 |
+| 5e-3 | 11.9 / 8.9 | no collapse reachable; the map and Cbar(nu) relation at s = 3 to 6.5 (7 strata) | 7 x 16 = 112 | 2.5 | 3 strata x 8 = 24 | 11 |
+| 2e-3 | 18.7 / 14.1 | linear chain and map only (4 strata, s = 3 to 6) | 4 x 16 = 64 | 1.4 | 8 | 3.8 |
+| 1e-3 | 26.5 / 20.0 | linear chain and map only (4 strata, s = 3 to 6) | 4 x 16 = 64 | 1.4 | 8 | 3.8 |
+| all | | plus 64 unscreened members per amplitude at 128^3 as the brute-force bulk (sum rule, variance, spectrum) | 256 | 5.6 | 0 | 0 |
+| **total** | | | **752** | **16.5** | **104** | **49** |
+
+About 66 card-hours (charge 66 on batch `gpuA100x4`, 132 on interactive): one 4-card job of 17 hours, or four
+1-card array jobs. Disk if every dump is kept: 0.41 TB at 128^3 + 0.45 TB at 256^3: too much; keep zeta maps and
+catalogues as the design's disk rule says and raw dumps of every 16th member (about 55 GB). [JUDGEMENT] The
+256^3 members exist to show that the band n_max = 32 -> 64 does not move the answer (sigma[Cbar_l] moves by
+7e-4, nu_c by 0.7 per cent in linear theory); they are paired by s-stratum, not by field, since the two bands
+are different draws. The abundance at 1e-2 will be decided by the strata s >= 6: about 1.3e-10 x 183 patches =
+2e-8 per box, so 1e9 screened seeds give some 20 boxes above nu_c (map) and 1e10 give 200; with the Gaussian
+threshold (8.4) none: **whether the NR threshold sits near the map's 6.3 or the Gaussian 8.4 is the first thing
+the 1e-2 ensemble measures, and it decides whether screening alone can give a beta at all.**
