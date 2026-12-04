@@ -278,3 +278,15 @@ Also the session now runs card workers and a lane keeper (`keeper.sh`, started 0
 2026-12-05 08:00, stop file `scratch/orch/alloc/STOP_KEEPER`) and two Fable agents: phase A analysis
 (`wt/pbh-analysis`, branch delta/pbh-analysis) and M1 decks (`wt/pbh-m1`, delta/pbh-m1). Requests
 to kb (K1-K7) and core (S6) are in `tracks/orch/delta/pbh/outbox/` for forwarding to anta.
+
+## 2026-12-04 07:28 CST, entry 9: P-D7 outcome; prediction P-D7' before the rerun
+
+Run orch-20261204-132326-12da80c (exit 1). P-D7a HOLDS (particles sha256 3758db0f..., anta's bytes).
+P-D7b HOLDS: M1, the MPI build on one rank started without a launcher, 17 files identical to the
+serial build. P-D7c REFUTED as launched: M2 fails because the two-rank step's histories have twice
+the rows (cons.hst 24 against 12, z4c.user.hst 98 against 49). The two tasks never formed one MPI
+world; each ran as a singleton and both appended to the same files. Cause: the login environment
+sets SLURM_MPI_TYPE=cray_shasta (cray-mpich module), nrpic-env removes every SLURM_* variable, and
+Delta's MpiDefault is pmix, which Cray MPICH does not use here. Rule: every srun of an MPI program
+started from inside nrpic-run passes `--mpi=cray_shasta` (port/mpirun_srun.sh now does).
+- P-D7': rerun with `--mpi=cray_shasta`: M1 and M2 hold, and two ranks equal one rank at 0.0.
