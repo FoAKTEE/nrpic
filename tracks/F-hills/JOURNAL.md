@@ -2805,3 +2805,43 @@ threaded processor build of core-v0.13 (`scratch/core/exe/core_nrpic_v13/athena_
 after 8 cycles; 300-900 MeshBlocks [JUDGEMENT: 64 root blocks and six nested levels about a 32-M cube];
 dt = 0.125 (cfl 0.25 of the finest cell 0.5); central lapse at t = 0 within 0.80-0.82 (alpha_c =
 0.809, moving_clusters.md section 6); no particle lost, no non-finite value. Refuted by any of these.
+
+### Outcome P76-3a (smoke test F-20261204-133725-31ae175, closed; reading F-20261204-134113-c816cb0, fig_clump.png read)
+
+make_ic wrote the table and 10000 particles (sum m 1.030106488 = M0; R_areal 9.964, rbar_s 8.936, alpha_c
+0.80908). AthenaK (core-v0.13 threaded build, 6 threads) exited 0 after 8 cycles, 400 MeshBlocks (seven
+physical levels: 56 per level, 64 at the finest), dt = 0.125, 2 min 56 s wall, 12.6 GB resident on the
+processors. Central lapse 0.80939 at t = 0, 0.80943 at 1 M; 10000 particles at the end; every history
+value finite. **P76-3a MET** in every clause. Seen in the figure: the enclosed-mass profile reaches 1 at
+8.9 M (the isotropic surface rbar_s); at t = 0 r10 = 3.135 M, r50 = 5.886 M, r90 = 8.027 M about a
+centre 0.018 M from the origin; the whole-mesh H-norm2 falls from 0.0353 to 0.0088 in the first 1 M (the
+deposit settling onto the table's data; not a criterion). Restart files 0.97 GB each. The reader
+`clump_alone/scripts/read_clump.py` works on the snapshot format (one snapshot here, snap_dt 10).
+
+### Prediction P76-3 before the card member of the clump alone (C4, C8)
+
+Run: the same deck and IC (`problem/comp0_file`, `particles/particle_file` = the files of
+F-20261204-133725-31ae175/ic), release core-v0.13 card build `.work/build_gpu_v13/src/athena`, 0 -> 1600 M
+(one P1b passage time for a clump of 0.125 M_BH), chain cap 2 card-hours, keep-rst 3. Reader:
+read_clump.py with t_fit0 = 200 M.
+- (P76-3b) Integrity: 10000 particles to 1600 M (none excised or escaped); every history value finite;
+  central lapse within 0.80-0.82 at every row (TC at rest: 0.809-0.813 over 50 M, moving_clusters.md
+  section 6); H-norm2 after 10 M below its t = 0 value (0.035) and growing by at most a factor 3 from 50 M
+  to 1600 M. Refuted by any of these.
+- (P76-3c) Profile: r50 and r90 within 3 per cent of 5.886 and 8.027 M at every snapshot after 50 M (TC:
+  radii within 2.6 per cent over 50 M at rest). Refuted outside.
+- (P76-3d) Relaxation (C8; SCOPE l. 135-136: at least ten passage times, 16000 cluster masses):
+  t_relax = 0.1 / |slope of r10/r10(0) over 200-1600 M|. Expectation [JUDGEMENT]: for a mesh code the
+  two-body estimate with the force softened at eps, t_relax ~ N / (8 ln(R/eps)) t_cross, with N = 1e4,
+  R = 9 M, eps about 1 M (cells of 0.5 M, four compensated binomial passes), t_cross about R/sigma = 30 M:
+  about 1.7e4 M; band 5e3-1e5 M, i.e. an r10 drift of 0.14-2.8 per cent over 1400 M. Rule fixed now: C8 is
+  MET by this member only if the 2-sigma lower bound of t_relax is at least 16000 M; FAILED only if the
+  2-sigma upper bound is below 16000 M; otherwise UNDECIDED, and the particle leg (1e5 particles, same
+  mesh) follows, which lengthens t_relax by about ten if the drift is particle noise and leaves it if it is
+  the mesh. My expectation: UNDECIDED or MET by a factor below 3. Refuted (the expectation) by t_relax
+  outside 5e3-1e5 M.
+- (P76-3e) Cost and disk: 0.45 ms per MeshBlock-step on the card (pair decks: M16r 2.98 card-hours for 30 M
+  at dt 0.00195 and about 1550 blocks), 400 blocks, 12800 steps: 0.5-0.9 card-hours, one or two segments,
+  cap 2 (2 segments); card memory 24-27 GB (1024 slots at 24-26 MiB, P75-M rates; refuted outside 20-30 GB
+  only as a note, not a criterion); restart files 0.97 GB, three kept; below 0.01 TB in all. Refuted by
+  more than 2 card-hours to 1600 M.
