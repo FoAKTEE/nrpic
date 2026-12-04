@@ -2845,3 +2845,26 @@ read_clump.py with t_fit0 = 200 M.
   cap 2 (2 segments); card memory 24-27 GB (1024 slots at 24-26 MiB, P75-M rates; refuted outside 20-30 GB
   only as a note, not a criterion); restart files 0.97 GB, three kept; below 0.01 TB in all. Refuted by
   more than 2 card-hours to 1600 M.
+
+### Entered (13:42 UTC)
+
+- q0178 `F-clump-alone-m2`: the clump alone, chain `--gpu-hours 2` (2 segments), `--keep-rst 3`, priority 5,
+  `.work/build_gpu_v13/src/athena`, IC files of F-20261204-133725-31ae175 as `--input` and on the command
+  line, `--parent F-20261204-133725-31ae175`, `--gate G2`. Waiting at entry. This owner now has two chains
+  in Slurm and the queue (q0177, q0178): the limit. Budget: 53.02 used, 13.8 reserved, 3.18 free of 70.
+
+### Close of batch 76 (13:50 UTC)
+
+- Established: the clump-alone deck starts and steps on release core-v0.13 (P76-3a met:
+  F-20261204-133725-31ae175, reading F-20261204-134113-c816cb0, figure read); its reader works on the
+  snapshot format. Nothing new about the pair or the passage (both runs wait for cards).
+- Entered, predictions committed before each entry: q0177 (the 80-M member; P76-1 = P60-1 as written,
+  P76-2) and q0178 (the clump alone; P76-3 with the C8 rule fixed before the run).
+- Failed predictions: none judged this session (P76-1, P76-2, P76-3 wait for the runs). Failed runs: none.
+- Written: stage/G2/EVIDENCE.md and OPEN.md (what is met, what waits, what a fresh verifier is given),
+  PLAN section 11, CHECKLIST C2/C4/C5/C7/C8, REVIEW-wave3 batch 76, DISK batch 76, RISKS (R32, R35
+  revised; R37 new), STATUS, HANDOFF; outbox b76-80m-and-clump-entered (information to orch); inbox: the
+  decision-0088 notice acknowledged. `nrpic-stage verify F-hills G2 --no-rerun`: the one run problem is
+  the open chain q0177 (no sha256sums.txt before it is closed).
+- Card-hours: none used by this session; 13.8 reserved by the two entries. Processors: 6 cores for 3
+  minutes (smoke test), 1 core for seconds (reading). No local run writes into the worktree.
