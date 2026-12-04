@@ -237,3 +237,36 @@ Sum of card items after the entered pair: 2-4 (item 3) within the allotment; ite
 together 15-22 beyond it. G2 cannot pass on the passage within the allotment unless P61-2 passes and
 the orchestrator adds about 10 card-hours; on the clump items alone (with the passage ended under
 0072 item 5) it needs items 3, 7 and a decision on what replaces C7.
+
+## 10. State after batch 75 (2026-12-04 12:00 UTC, lead), written after the reading it reports
+
+- Answer to outbox b64-allotment-if-p61-2-passes, recorded as asked: decision 0075 item 9 said in
+  advance that on a pass of P61-2 the 80-M member is the next run and the allotment is raised by its ten
+  card-hours in the decision that follows the reading; on a fail nothing is added.
+- The test of decision 0072 item 5 is read (F-20261204-114833-4a5537b, fig_b75_pair12.png; JOURNAL
+  "Outcome P61 and P75-M"). Both members closed: q0162 bin_m24r12 F-20261202-152136-83588e1 (5.91
+  card-hours), q0166 bin_m16r12 F-20261202-225041-da61d34 (2.98). P61-1 met (0.064 deg, 0.0023 M to 30
+  M); **P61-2 passes** (|da| 0.0097 M at 27.75 M against 0.022 M; my expectation of a fail refuted);
+  P61-3: the region does not matter at m/16 (da 0.0004 M), so the result carries to the deck's family;
+  P61-4 met. m/16 and m/24 agree to 7-10 per cent of the m/12 - m/16 split at 28-30 M; no order is
+  claimed (an apparent order of 8-10 would put m/12 outside the regime of the other two).
+- G2 allotment: 53.02 of 60 card-hours used, 6.98 free (`nrpic-run budget`).
+
+What G2 still lacks, item by item (CHECKLIST ids; card-hours [JUDGEMENT] from the measured rates):
+1. C2 mesh leg and C7: the 80-M member, bin_m24r12 continued from hills.00012.rst (t = 30 M) of
+   F-20261202-152136-83588e1 to tlim 80, wrapper athena_resume_bc.sh, build bc-ak05-gpu; 9.6-10.5
+   card-hours (0.192 per M measured), cap 12, keep-rst 3, below 0.03 TB; on this machine, not on
+   Delta (same build as every partner; 58-71 GiB on the card). NOT entered: asked of the orchestrator
+   (outbox b75-80m-member-allotment) under 0075 item 9, with its priority. Judged against P60-1 as
+   written (m/24 1.2 m against bin_m16 to 80 M: 5 deg, 0.15 M, the first minimum within 2 M and 0.15 M).
+   On a pass C7 is judged on the existing m/16 passage (A + A2, 0-200 M).
+2. C2 gauge leg: about 3 card-hours, decided after item 1 (0069 item 4(b)).
+3. C2 particle-number leg, C4, C8 (clump alone): 2-4 card-hours, fits the 6.98 free; deck and smoke
+   test not yet written (clump_alone/DESIGN.md).
+4. C9 (first clump passage): 2-9 card-hours after item 3.
+5-7. As section 9 items 5-7 (C3 off-schedule row; finder at 200 M on the finer grid; package items
+   without cards: C10-C13 figures, note v3, a fresh verifier, EVIDENCE, OPEN, STAGE_REPORT, full
+   checksum pass).
+Delta (decision 0087): every pair and passage deck of this track needs more than 38 GB on the card
+(24.4 MiB per slot for pair decks, 26.3 for passage decks; trees of 1422-4612 MeshBlocks); the clump
+alone fits one 40-GB card. What several cards need from core: outbox b75-delta-mpi-needs.

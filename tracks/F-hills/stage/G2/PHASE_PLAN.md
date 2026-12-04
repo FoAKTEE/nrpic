@@ -203,3 +203,12 @@ Ruling 0069 item 4 put (d) first. Measured on processors before any entry (JOURN
    --keep-rst-list hills.00000.rst` (the t = 0 file for the like-for-like finder repeat; the newest,
    t = 30 M, is kept by the newest-three rule), finder grid 17/16 (decision 0059 item 1), the build
    of every earlier member of the comparison (bc-ak05-gpu, core-v0.5). Queue ids: HANDOFF.md.
+
+## 8. Batch 75 (2026-12-04): the 1.2-m pair read; the 80-M member called for
+
+The two members of section 7 item 2 ended and are read (F-20261204-114833-4a5537b): m/24 and m/16 at
+the 1.2-m finest region agree to 0.0097 M in osculating a at 27.75 M (criterion of section 7 item 3:
+0.022 M), 0.064 deg in phase and 0.0023 M in separation to 30 M; the region (1.2 against 1.8 m at m/16)
+moves a by 0.0004 M. The criterion of section 6 item 6 and section 7 item 3 is met: the 80-M member goes
+to the orchestrator (outbox b75-80m-member-allotment; decision 0075 item 9), deck, cost and disk in
+PLAN section 10 item 1. Not entered by the track.
