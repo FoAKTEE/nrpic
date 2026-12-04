@@ -178,11 +178,16 @@ def main():
     ap.add_argument("--inputs", default=os.path.join(M1, "inputs"))
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--only", default="t1,t2,t3")
+    ap.add_argument("--figure-from", default=None, help="an onepatch_tests.json: draw its figure again, run nothing")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     res = {}
     only = a.only.split(",")
     curves, samples = {}, {}
+    if a.figure_from:
+        res = json.load(open(a.figure_from))
+        curves = {tag: (np.sqrt(np.array(v["n2"])), np.array(v["rel"])) for tag, v in res.get("T2", {}).items()}
+        only = []
     if "t1" in only:
         res["T1"] = t1_flat(a.out, a.workers, a.quick)
         print("T1", json.dumps({k: res["T1"][k] for k in ("sum_w", "tail_rate", "moments", "passed")}, default=float))
@@ -194,8 +199,9 @@ def main():
         res["T3"], samples = t3_mc(a.out, a.results, a.inputs, a.workers, a.quick)
     if "t4" in only:
         res["T4"] = t4_step(a.out, a.results, a.inputs, a.workers, a.quick)
-    json.dump(res, open(os.path.join(a.out, "onepatch_tests.json" if "t1" in only else "onepatch_tests_" + "_".join(only) + ".json"), "w"),
-              indent=1, default=float)
+    if not a.figure_from:
+        json.dump(res, open(os.path.join(a.out, "onepatch_tests.json" if "t1" in only else "onepatch_tests_" + "_".join(only) + ".json"), "w"),
+                  indent=1, default=float)
     # ---- figure
     import figstyle as fs
     import matplotlib
