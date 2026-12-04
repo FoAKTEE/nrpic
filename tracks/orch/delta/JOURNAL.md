@@ -76,3 +76,16 @@ bytes: 6 of 6 files of the puncture deck and 4 of 4 of the stochastic deck. It i
 run of the clerk's v14 processor build. Refuted by a build failure, by a missing file on one
 side, or by any file that differs (which would mean the clerk's build is not the tagged
 tree's, or that the changed build script changes the binary).
+
+### Outcome of entry 3 (run orch-20261204-142103-2fcbb90, 06:21 to 06:45 PST)
+
+P-clone-3 HOLDS. A fresh clone of the tag `delta-handoff-v0.14` (commit 2fcbb9071, clean)
+built the serial processor executable through the changed `scripts/_build.sh` in 173 s with
+this machine's defaults, and its outputs equal those of the release executable
+`.work/build_cpu_v14/src/athena` byte for byte: 6 of 6 files of the puncture deck (history,
+the mass record, four restart files) and 4 of 4 of the stochastic deck. The clerk's v14
+processor build is thereby run for the first time and is the tagged tree's.
+
+Not tested by entries 1 to 3: the card build, the threaded and MPI builds from a fresh
+clone, any deck that needs generated initial data, the new script options with a real second
+Slurm, and anything on Delta.

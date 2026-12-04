@@ -32,12 +32,13 @@ decks (`problems/`), initial-data and mode-file generators (`problems/ic/`, `cos
 `python/nrpic/`), analysis scripts, the harness, every run's manifest
 (`tracks/<ID>/runs/<run_id>/manifest.json`: command, commit, inputs with checksums), notes,
 decisions, and (new) the orchestrator's session records under `tracks/orch/records/`.
-[VERIFIED on `anta`, `tracks/orch/delta/JOURNAL.md` entries 1 and 2: a fresh clone of the tag
-builds the serial processor executable with nothing from outside the clone, and that
-executable writes the bytes of release `core-v0.13` on a stochastic scalar-field deck (4 of 4
-files) and on a puncture deck with restart output (6 of 6); runs
-orch-20261204-114236-61003c2, orch-20261204-120646-70cba0d. The first form of the check
-failed as written: its vacuum deck writes no file.]
+[VERIFIED on `anta`, `tracks/orch/delta/JOURNAL.md` entries 1 to 3: a fresh clone of the tag
+`delta-handoff-v0.14` builds the serial processor executable with nothing from outside the
+clone, and that executable writes the bytes of the release build of `core-v0.14` on a
+puncture deck with restart output (6 of 6 files) and on a stochastic scalar-field deck (4 of
+4); run orch-20261204-142103-2fcbb90. The same held for the first handoff tag against
+`core-v0.13`; the first form of the check failed as written (its vacuum deck writes no file).
+Not tested this way: the card, threaded and MPI builds, and decks that need generated data.]
 
 Not in git, staying on `anta` unless copied by hand:
 
