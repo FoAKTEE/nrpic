@@ -61,3 +61,18 @@ executable writes the bytes of release core-v0.13 on a stochastic scalar-field d
 files) and on a puncture deck with restart output (6 of 6). Not tested by this: the card
 build, the threaded and MPI builds, a deck that needs generated initial data (those are made
 by the tracked generators), and anything on Delta.
+
+## 2026-12-04 06:40 PST, entry 3: the handoff state with release core-v0.14 (tag `delta-handoff-v0.14`)
+
+Since entries 1 and 2 `main` took release core-v0.14 and the machine-neutral run scripts, and
+the clerk built `.work/build_cpu_v14` and `.work/build_gpu_v14` without running them. Test:
+`clone_check.sh` (now with the puncture deck that writes outputs in place of the vacuum deck
+that writes none) on a fresh clone of the tag `delta-handoff-v0.14`, against the release
+executable `.work/build_cpu_v14/src/athena`.
+
+Prediction P-clone-3: the fresh clone builds through the changed `scripts/_build.sh` with
+nothing set (so with this machine's defaults), and both decks give the release executable's
+bytes: 6 of 6 files of the puncture deck and 4 of 4 of the stochastic deck. It is the first
+run of the clerk's v14 processor build. Refuted by a build failure, by a missing file on one
+side, or by any file that differs (which would mean the clerk's build is not the tagged
+tree's, or that the changed build script changes the binary).

@@ -4023,3 +4023,56 @@ Runs still going: none. Nothing is in the queue for this owner.
 
 **runs_pending**
 
+
+
+## Batch 76 (2026-12-04), E-stoch-inf:future/round1/check256
+
+**status**: done
+
+**established**
+- My own reader passes its test on a synthetic sign pair and amplitude pair with a known answer (run E-20261204-134422-0b9af65; fig_selftest looked at). It matches nrpic.scalar_field.read_dump bit for bit on synthetic files and on the real USR128S dump. Powers agree to 1.4e-11; I had predicted 1e-12, so that clause failed as written. The signed cross-mesh cosine is 1 - 2e-16, against 0.707 without the half-cell phase. Three earlier tries failed and are on record: E-20261204-134235-a84c822, -134256-ab208dc and -134344-90d37df (JOURNAL entry 2).
+- The independent read of the 256^3 sign pair (runs E-20261204-134445-f6f5a18 and E-20261204-134902-94ecb55, identical numbers, continuum TT projector) finds that (a) to (d) of round1 entry 6 hold as written. (a): both members have 5 NRSFDMP2 dumps with the 16 names, and the last dump is at t = 10.437508874065651, the same time as the 128^3 member's. (b): TT128/O256 on the 648 face/generic class-shells with 16 < |n| <= 32 has min 61.6 (n2 = 940), median 1536, max 2435; none is below 30. (c): E256/TT128 - 1 on n2 = 1 to 4 is +2.34e-4, +3.96e-4, -4.17e-5 and -4.03e-4. (d): the first face/generic class-shell with O > E is n2 = 553, |n| = 23.52.
+- Side by side with the lead's read E-20261204-115347-ede0262 (run E-20261204-135530-3566e60): (c) agrees to 1.2e-7 and (d) is identical. O > E holds on 275 face/generic class-shells by my count and 278 by the lead's, out of 860. The axis/body E256/TT128 ranges agree to 1.3e-4. Per vector, E256 and O256 agree between the two projectors to 1e-4 and 4 per cent. The whole (b) difference comes from the 128^3 leak under the two projectors: the stencil projector gives min 465 and median 2301, the continuum projector min 61.6 and median 1536. The lead's file stores (2 pi)^3 times the mean per vector, while mine stores the shell sum.
+- U1 (found before I opened the lead's reading): on the low shells (|n|^2 <= 40, all classes) and on the axis and body classes up to |n| = 32, the odd part is not the stencil leak. A128/O256 is only 1.6 to 5 in power there (mostly about 2), with signed cosine about +1. The odd part is not parallel to E (|cos| 0.73, run E-20261204-134902-94ecb55). O/E is 1.5e-7 to 2.7e-3 up to |n|^2 = 40, and up to 0.09 on axis/body. Its order in the noise amplitude is not determined by these runs.
+- The lead's open question, whether the bump of E on face/generic 20-32 is a leak or induced power, is answered: E256/B128 there has median 0.986 (p10-p90 0.949-1.018, 524 class-shells), so it is mesh-converged induced power. There is no bump per vector: no class-shell lies above 1.5 times its bin median, and the bin medians fall monotonically, about as |n|^-3 (run E-20261204-135530-3566e60). The like-for-like 128^3 crossover (first face/generic class-shell with A128 > B128) is at |n| = 11.40, so the crossover moves by a factor 2.06.
+- The lead's recomputation E-20261204-120607-ee229ba re-derives only (c) and (d), from the lead's own pair256.json. This check is the first recomputation of all four predictions from the dumps.
+- CHECK.md, top line: nothing blocks the note from citing the pair. Two wordings must change first: the (b) numbers must name the TT projector, and 'the first-order part is the stencil leak' holds only on face/generic shells above |n| of about 15.
+
+**files**
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/CHECK.md
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/JOURNAL.md
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/README.md
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/scripts/check256.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/scripts/compare_lead.py
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/fig_selftest_E-20261204-134422-0b9af65.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/fig_check256_E-20261204-134902-94ecb55.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/fig_check256_odd_E-20261204-134902-94ecb55.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/fig_compare_lead_E-20261204-135530-3566e60.png
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/check256_summary_E-20261204-134902-94ecb55.json
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/compare_lead_E-20261204-135530-3566e60.json
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/round1/check256/results/selftest_E-20261204-134422-0b9af65.json
+- /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/ (manifests of the 11 runs E-20261204-134235-a84c822 to E-20261204-135530-3566e60)
+
+**commits**
+- 8ff093f94 check256: predictions for (a)-(d) before any read
+- a84c82245 own dump reader and selftest; selftest prediction
+- f6f5a18c9 reader selftest passes (E-20261204-134422-0b9af65)
+- 6700d5e12 the 256^3 sign pair read independently (E-20261204-134445-f6f5a18): (a)-(d) hold as written; U1
+- 7cde50b0b numbers and figures committed (E-20261204-134902-94ecb55); U1 not parallel to E
+- d8727d736 lead's reading opened after own numbers; comparison prediction
+- eaa0541bc CHECK.md
+
+**failed_or_open**
+- My own predictions that failed are on record in JOURNAL.md. (c): I expected +3 to +15 per cent and measured 4e-4. (f): I set a 1e-2 line for O/E on axis/body; the measured value reaches 0.09. (h): I expected chi odd/even of about 1e3 and measured 1.2e7 to 6e10. The selftest powers agree to 1.4e-11, not the 1e-12 I predicted. The selftest's |cosine| phase control could not fail as designed. The first comparison assumed a constant normalisation, but one file stores a mean and the other a sum.
+- Open: the order of the low-shell / axis-body odd component U1 in the noise amplitude is not determined. Closing it needs a second amplitude at 256^3 or a 512^3 sign pair; that was not asked of this package and no card time was used.
+- Not checked: the lead's cross term X (cross_over_PE_PO_max 0.912). I did not read pair256.py either, so that it implements the stencil projector is inferred from how its outputs compare with mine, not confirmed from the code.
+- Not pushed, as instructed (the orchestrator pushes the branch).
+
+**requests**
+- To the lead of E, for the note: wherever the (b) numbers are quoted, name the TT projector (stencil: min 465, median 2301; continuum: min 61.6, median 1536).
+- To the lead of E: restrict 'the first-order part of a scalar-only run is the stencil leak' to face/generic shells above |n| of about 15 (U1, CHECK.md section 4.1).
+- To the lead of E: replace 'E itself has a bump ... not decided by this pair' with the E256/B128 result: median 0.986, p10-p90 0.949-1.018 on face/generic class-shells with 20 < |n| <= 32. That is mesh-converged induced power, and there is no bump per vector.
+- To the lead of E: replace 'separates E from it out to |n| = 23.5'. The separation is exact at every shell; 23.5 is where O overtakes E.
+- To the orchestrator: decision 0088 item 6's 'recomputed by E-20261204-120607-ee229ba' covers only (c) and (d), taken from the lead's own outputs. This check (runs E-20261204-134902-94ecb55 and E-20261204-135530-3566e60) is the independent recomputation from the dumps.
+- For whoever plans E's next card time: a second amplitude at 256^3 (s = 1/2, both signs) would settle the order of U1.
+

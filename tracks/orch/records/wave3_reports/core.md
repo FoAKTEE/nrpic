@@ -5158,3 +5158,62 @@
 - User (Delta port): from scratch/core/delta_ref/core-20261204-130354-7ffe92b/, copy default/ and inputs/ (3.8 GB) and check them with tracks/core/analysis/delta_ref/SHA256SUMS.reference. Then run test D3 with delta_ref.py run/compare as the README describes.
 - Delta planning: the OS collapse deck with the mass record needs 55.8 GB on one card, more than a 40 GB A100.
 
+
+
+## Batch 76 (2026-12-04), core:merge-delta-port
+
+**status**: done
+
+**established**
+- core/delta-port is merged into core/nrpic at 819e88b98 with no conflict. The merged scripts/ equal the branch's byte for byte. No file under athenak/src or python/nrpic would change, so the step went ahead. `git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic` printed nothing at the pushed head dba5596db; the athenak/src tree is still 69166a4d.
+- The base for the before/after tests was 410fb8b34 (core/nrpic before the merge). Its scripts/ are byte-identical to the branch's own test base 5189a5176.
+- M1, hard condition 1 (scripts/tests/test_batch_options.py --base 410fb8b34), run core-20261204-133554-102b7c2: 33 of 33 held. With nothing new set, the scripts emit the same 16 sbatch and srun calls in eleven cases, and chain/config.sh is identical. The control mutant differs in all ten cases that submit.
+- M2, hard condition 2 (scripts/tests/test_build_args.py --base 410fb8b34), run core-20261204-133746-63bbfdd: 27 of 27 held. 87 .configure_args stamps were read and none was written. For 86 of 86 the changed script prints the stamp's own lines and does not configure again. .work/build_gpu_dev (an older stamp) is configured again by both scripts.
+- M3, one two-rank processor run through scripts/mpi_run.sh with scratch/core/exe/core_nrpic_v14/athena_cpu_mpi, run core-20261204-133817-264a206: test_mpi_run 14 of 14. The mpi_run.sh run, the smoke line and the smoke line run again each equal the two-rank outputs of the release's own MPI smoke test (run core-20261204-120457-48946e9, r3_mpi_smoke/mpi2) in 18 of 18 files. Script used: tracks/core/analysis/delta_port_merge/smoke_bytes.py.
+- M4, the older script tests, run core-20261204-133909-c1dbfbc: test_submit_chain 70/70, test_keep_rst (--base 7a8da8c8a) 29/29, test_queue_marker 9/9.
+- M5, the harness self-tests run as their own fixtures run them, run core-20261204-134019-f91b72f: test_nrpic_run.py 162/162 and test_nrpic_env.py 15/15. harness/ was not edited.
+- M6, step 3: `sha256sum -c` of scratch/core/exe/core_nrpic_v14/ against tracks/core/analysis/release_v14/SHA256SUMS, run core-20261204-134219-eec8851: 19 of 19 OK.
+- A summary figure of M1 to M6 (run core-20261204-134254-dfa354f) shows every check held. I looked at every figure, including the tests' own.
+- Failed prediction, on record in the journal: I predicted 24 files for M6; the list has 19. Nothing else failed.
+- Texts in merged form: tracks/core/interfaces/run_scripts.md (merge note at the top, new section 8 on the merged tree) and tracks/core/interfaces/mpi.md section 7.1. One line was added at the end of tracks/core/RELEASE-v0.14.md (first line RELEASED untouched): the run scripts were merged after 1dd5d86ce and are not part of what the release tested. STATUS.md, HANDOFF.md and JOURNAL.md are updated, and the post to orch is in tracks/core/outbox/. core/nrpic is pushed (3599deeac..dba5596db).
+- The release's rank tools were not changed by the merge: analysis/sf_mpi/t_mpi.py and core_nrpic_v14/athena_gpu_ranks.sh still call mpirun by its path, and on Delta they need the srun line of mpi.md 7.1. Nothing ran on Delta, so every [TO VERIFY ON DELTA] item stays open.
+
+**files**
+- /data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.14.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/interfaces/run_scripts.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/interfaces/mpi.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_port_merge/smoke_bytes.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_port_merge/summary.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/outbox/ (post *__to-orch__delta-port-merged.md, commit dba5596db)
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133554-102b7c2/m1/fig_batch_options.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133746-63bbfdd/m2/fig_build_args.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133817-264a206/m3/fig_mpi_run.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133817-264a206/smoke_bytes/fig_smoke_bytes.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-134254-dfa354f/fig_merge_tests.png
+
+**failed_or_open**
+- Nothing failed. My count for M6 was wrong (I predicted 24 files; the list has 19) and that is on record in the journal.
+- Nothing of the merged scripts has run on Delta; every [TO VERIFY ON DELTA] item in run_scripts.md and scripts/README.md stays open.
+- Not ported in this merge: analysis/sf_mpi/t_mpi.py and core_nrpic_v14/athena_gpu_ranks.sh still call mpirun by its path. No stochastic deck has been run through scripts/mpi_run.sh; that it would work is a judgement.
+- The harness self-tests left their scratch repositories under scratch/harness/test-run-20261204T134022Z-851998 and test-env-20261204T134154Z-899336, which is where their fixture writes. Nothing was deleted.
+- For the clerk: tag core-v0.14 on 1dd5d86ce, merge core/nrpic into main and copy run_scripts.md to coord/INTERFACES/. Check `git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic` on the pushed head dba5596db first; it printed nothing here.
+- Still open for the harness (orch): the requests of run_scripts.md section 7 (delta.sh lines, the paths nrpic-queue prints, a cpu launcher for nrpic-run).
+- No card entries of core are pending; no local run of this session is still running.
+
+**commits**
+- 819e88b98 Merge remote-tracking branch 'origin/core/delta-port' into core/nrpic
+- 102b7c2da Journal batch 76: merge of core/delta-port and predictions M1 to M6 before the tests
+- summary-script commit: summary script of the merged-tree tests M1 to M6 (hash not recorded; pushed in 3599deeac..dba5596db)
+- 7813e32a9 Journal batch 76: M1 to M6 held on the merged tree
+- b4a763148 Run scripts of core/delta-port in merged form: run_scripts.md section 8, mpi.md 7.1, one line at the end of RELEASE-v0.14.md
+- c330d721b Close batch 76: STATUS, HANDOFF, journal
+- dba5596db Post to orch: core/delta-port merged into core/nrpic (819e88b98); M1 to M6 held; no change under athenak/src or python/nrpic since 1dd5d86ce
+- core(run) register/finish commits for the seven runs core-20261204-133554-102b7c2 to core-20261204-134254-dfa354f
+
+**requests**
+- Clerk: before merging core/nrpic into main, check `git diff 1dd5d86ce dba5596db --stat -- athenak/src python/nrpic`; it printed nothing here. Copy tracks/core/interfaces/run_scripts.md to coord/INTERFACES/ with that merge.
+- Orch/harness: the requests of run_scripts.md section 7 (lines for harness/env/machines/delta.sh, the paths nrpic-queue prints, a cpu launcher for nrpic-run) remain the harness's.
+

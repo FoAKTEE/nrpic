@@ -280,3 +280,5 @@ tracks/A-emd-pbh/outbox/20261204T120154Z__to-orch__b75-p0s-fresh-reader-and-delt
 tracks/E-stoch-inf/outbox/20261204T120706Z__to-orch__batch75-pair256-delta-plan-memory.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
 tracks/core/outbox/20261204T121707Z__to-orch__delta-port-run-scripts.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
 tracks/core/outbox/20261204T132537Z__to-orch__v014-RELEASED-delta-ref-made.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/F-hills/outbox/20261204T134314Z__to-orch__b76-80m-and-clump-entered.md	2026-12-04T14:20:48Z	read for decision 0089
+tracks/core/outbox/20261204T134536Z__to-orch__delta-port-merged.md	2026-12-04T14:20:48Z	read for decision 0089
