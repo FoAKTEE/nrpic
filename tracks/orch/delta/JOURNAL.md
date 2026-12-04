@@ -342,3 +342,18 @@ compare_table.py found no file. A driver error, not a port result; d5.sh fixed, 
 - Correction: the header times of entries 5 to 11 were written by estimate and ran 2 to 7 minutes
   ahead of the clock; they are now the times of the commits that added them (`git log`). From entry
   12 on the header time is taken from `date` when the entry is written.
+
+## 2026-12-04 07:34 CST, entry 14: D5 holds; P-scal8n holds; prediction P-D9rot
+
+- P-D5' HOLDS (run orch-20261204-133148-cdd6a87, exit 0): CT5a-c as in entry 13, and the random
+  numbers: the processor build's table for 202070 keys, five standalone builds (O0 to O3 native with
+  and without contraction, 32-bit products) and the Python twin and numpy Philox: 0 differing. The
+  table's sha256 6527e84f... is that of anta's tables in core's runs of 2026-11-15
+  (core-20261115-115626-f0258ce and two more): the draws are the same bytes on both machines. D5
+  HOLDS on Delta.
+- P-scal8n HOLDS (gpuc04, `scratch/orch/bench-z4c-scaling-a100x8-*`, hand run): weak 1/2/4/8 cards
+  2.13e7, 4.39e7, 8.74e7, 1.73e8 zone-cycles/s (efficiency 1.03, 1.03, 1.02); strong 256^3 on 8 cards
+  1.70e8 (1.00, eight 64^3 blocks per card). An 8-card A100 node is 8 single cards.
+- P-D9rot (`d9a_rot.sh` on gpuc04, the launch form of entry 5 that production uses): every case
+  exits 0; mpi2, mpi4 and mpi8 write every output file byte for byte as mpi1; mpi1 as the card build
+  without MPI; no GTL device-mismatch line.
