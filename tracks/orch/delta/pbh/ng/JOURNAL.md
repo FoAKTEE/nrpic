@@ -250,3 +250,44 @@ With the equilateral amplitude fitted jointly the local error is 1.91 times larg
 members: 124, 62, 25, 13 for 0.1). The 64 members per amplitude already in the queue give, for the peak
 bins, sigma(f_NL^local) = 0.073, 0.051, 0.032, 0.023 (with the factor 1.2), and 0.14, 0.10, 0.062, 0.044
 with the equilateral amplitude marginalised. No members are added.
+
+## Entry 7 (2026-12-04 10:29): predictions for the NR measurement, before any member is read
+
+No card has been available since the tasks were enqueued (A100 lane and the three batch nodes pending on
+priority since 09:13); the 16 + 256 tasks wait in `scratch/orch/queue/pending/`. Predictions now, so that
+they precede the data. Reduction: `scripts/reduce_members.py` (end surface N* + 15 for M0, N* + 12 for M1);
+ensemble numbers: `scripts/measure.py`. f_NL of a variable is always B over the products of the SAME
+variable's measured spectrum (entry 6, V4); "peak bins" as in entry 6.
+
+**P-NG-3 (M1, 64 members per amplitude, the same seeds at the four amplitudes).**
+- (a) Spectrum of zeta against the tree-level shell factors of the M1 build: per shell within
+  max(3 s.e., 3 per cent) of 1 at every amplitude, at most one of the 14 shells outside. In particular the
+  lowest shell (the M1 agent's unexplained 0.43 of one seed, its entry 5) is within [0.87, 1.13]. Refuted:
+  a real deficit of the first shells in the code's slice or sources against the mode functions.
+- (b) f_NL^local of zeta over the peak bins is in [0.30, 0.55] at each amplitude (one-patch delta N:
+  5/12 = 0.417), and the difference between 1e-3 and 1e-2 (paired seeds) is below 0.1 in magnitude.
+  Refuted: the peak-scale bispectrum is not the late-time local one (scale-dependent f_NL through the
+  USR phase: then the template of TH-2 is needed before the number means anything), or the reader is
+  wrong at second order.
+- (c) The first-order reader zeta_1 has a much smaller skewness than zeta: S3 sigma of zeta_1 below 0.05 at
+  1e-2 where zeta has 0.15 to 0.25 (the M1 agent: 0.02 against 0.21). Refuted: my reader does not
+  reproduce the M1 agent's finding.
+- (d) S3 of zeta in [1.2, 1.8] at each amplitude (18 f_NL/5 = 1.5 for a local field); S4 of zeta at 1e-2 in
+  [3, 7] (the map -2 ln(1 - g/2) = g + g^2/4 + g^3/12 gives 48/16 + 24/12 = 5). S3 of C_l[zeta] at
+  r k_p = 2.74 within max(3 errors, 20 per cent) of the tree value for local f_NL = 5/12 on the M1
+  spectrum, 0.52.
+- (e) zeta_S and zeta_phi = -(H/Pi) delta phi: NO numerical prediction. Expectation in words: on the
+  synchronous slice the two are separately gauge-dependent (zeta = zeta_S + zeta_phi at first order), so
+  their spectra need not equal that of zeta and their f_NL need not be 5/12; they are reported as measured,
+  for TH-1 and TH-2 to compute in this gauge.
+- (f) Freezing: rms over cells of zeta(N_f) - zeta(N_f - 1.02), over rms zeta, is below 1e-2 at every
+  amplitude; the box's phi-y relation has correlation above 0.999 (the table of Track E's reader applies).
+
+**P-NG-4 (M0, 16 members, band |n| <= 8).**
+- (a) Spectrum of zeta against |R|^2 of the code's own mode record at the last dump (`usr.sf.00014.modes`):
+  within 3 s.e. per unit shell (s.e. 7 to 25 per cent with 16 members), at most one shell of 8 outside.
+- (b) f_NL^local of zeta over all bins in [0, 2.5] (0: no local term; 5/2: sharp end of USR), error between
+  0.1 and 0.6 [ESTIMATE: sigma_1 of the stand-in spectrum over 4]. Not a test of physics with 16 members; a
+  test that the pipeline returns a finite, stable number.
+- (c) Pipeline: every dump finite, 15 dumps, the reader returns finite zeta in every cell, freezing between
+  t = 9.75 and 10.5 below 1e-2 of rms zeta.
