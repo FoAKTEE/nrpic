@@ -880,3 +880,14 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   output file is identical byte for byte, as many files from each, because RELEASE-v0.14 says the option
   absent keeps the bytes of v13 and the compiler and flags are the same. Refuted by any differing or
   missing file. If it holds, NRPIC_GPU_EXE / NRPIC_CPU_EXE move to v14 in a commit of their own.
+
+## 2026-12-04 12:20 CST, entry 41: P-v14 first attempt (cut by the lane's end; one deck void by my script)
+
+- Run orch-20261204-180704-cbab230 (finished "failed", exit -15: the processor lane 24979146 ended at
+  12:17 and cancelled every step). adm_mass_puncture: 6 of 6 files identical, v13 against v14. The
+  stochastic deck failed on both executables ("cannot open the mode file sr_stochastic_modes.txt"):
+  my script ran it from the repository root, but decks under problems/ name their mode files relative
+  to their own directory (clone_check.sh does cd there). Void, a script error, no statement about the
+  code. The M1 deck was cut before the v13 side finished. The two MPI builds were cut too (incremental).
+- Script fixed (per-deck working directory); rerun on the new lane 24982918 (cn137) with the same
+  prediction P-v14 (entry 40), unchanged.

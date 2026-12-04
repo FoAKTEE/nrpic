@@ -14,12 +14,17 @@ home=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd); cd "$home"
 ref=${REF_EXE:-$home/.work/build_cpu_v13/src/athena}; new=${NEW_EXE:-$home/.work/build_cpu_v14/src/athena}
 ulimit -c 0
 { echo "ref $ref $(sha256sum < "$ref" | cut -c1-16)"; echo "new $new $(sha256sum < "$new" | cut -c1-16)"; } > "$out/RESULT"
-run() {  # <label> <deck relative to the repository> [athena args]
-  local label=$1 deck=$2; shift 2
+run() {  # <label> <here|root> <deck relative to the repository> [athena args]
+  # here: run from the deck's directory (decks under problems/ name their mode files relative to it, as
+  # in clone_check.sh); root: from the repository root (the M1 decks name theirs relative to the root)
+  local label=$1 where=$2 deck=$3; shift 3
   for side in ref new; do
     local exe=$ref; [[ $side == new ]] && exe=$new
     mkdir -p "$out/$label/$side"
-    "$exe" -i "$deck" -d "$out/$label/$side" "$@" > "$out/$label/$side.log" 2>&1 || echo "$label $side: exit status $?" >> "$out/RESULT"
+    if [[ $where == here ]]; then
+      ( cd "$(dirname "$deck")" && "$exe" -i "$(basename "$deck")" -d "$out/$label/$side" "$@" )
+    else "$exe" -i "$deck" -d "$out/$label/$side" "$@"; fi > "$out/$label/$side.log" 2>&1 \
+      || echo "$label $side: exit status $?" >> "$out/RESULT"
   done
   local n=0 bad=0 f
   while IFS= read -r f; do
@@ -32,9 +37,9 @@ run() {  # <label> <deck relative to the repository> [athena args]
   [[ $bad -eq 0 && $n -gt 0 && $n -eq $m ]]
 }
 ok=1
-run adm problems/tests/adm_mass_puncture.athinput || ok=0
-run sf  problems/scalar/sr_stochastic_draws.athinput time/nlim=8 || ok=0
-run m1  tracks/orch/delta/pbh/m1/inputs/pbh_caseI_p1e-2_n128.athinput time/nlim=2 || ok=0
+run adm here problems/tests/adm_mass_puncture.athinput || ok=0
+run sf  here problems/scalar/sr_stochastic_draws.athinput time/nlim=8 || ok=0
+run m1  root tracks/orch/delta/pbh/m1/inputs/pbh_caseI_p1e-2_n128.athinput time/nlim=2 || ok=0
 if [[ $ok -eq 1 ]]; then echo "VERDICT: HOLDS" >> "$out/RESULT"; else echo "VERDICT: FAILS" >> "$out/RESULT"; fi
 grep -c identical "$out/RESULT" | sed 's/^/identical files: /'; tail -n 4 "$out/RESULT"
 [[ $ok -eq 1 ]]
