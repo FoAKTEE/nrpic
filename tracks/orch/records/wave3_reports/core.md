@@ -5005,3 +5005,215 @@
   "core lead: at merge, DISK.md has a section appended at the END by this branch; the guard's record on several ranks holds only the counts of rank 0 (guard.txt differs between rank counts)."
  ]
 }
+
+## Batch 75 (2026-12-04), core:delta-port
+
+**status**: done
+
+**established**
+- Branch core/delta-port created in /data/haiyangw/nrpic/wt/core-s2 from origin/core/nrpic d11bfcf64 + origin/main (nothing renamed; the slot had been on core/noise-level2, clean) and pushed (head 4f7b5d669, upstream origin/core/delta-port). NOT merged into core/nrpic. No change under athenak/src (tree 08f070fa = release core-v0.13, checked with git rev-parse), no card used, nothing run on Delta.
+- (1) One way to pass batch-system options: GPU_REQUEST (default --gres=gpu:1; 'none') in scripts/gpu_run.sh, gpu_batch.sh, submit_chain.sh; gpu_batch.sh now also reads CPUS (was a fixed -c 1) and SLURM_EXTRA (passed none); a chain writes GPU_REQUEST into chain/config.sh only when given, reads it from there in every hand-over, and still removes SLURM_*/SBATCH_* before sbatch (header now states that account and memory travel in SLURM_EXTRA). cpu_run.sh: new CPU_LAUNCH=srun|sbatch with CPU_PARTITION (default cpu) and CPU_SLURM_EXTRA; default unchanged.
+- HARD CONDITION 1 HELD [VERIFIED, run core-20261204-120813-b220f2a, 33 of 33 checks, figure t1/fig_batch_options.png looked at]: with none of the new variables set, the scripts of base 5189a5176 and the changed ones, run in the same directory against the fake Slurm of harness/tests/rc_fixture.py, emit the same 16 sbatch/srun calls in eleven cases, argument list for argument list as strings, with the same SBATCH_* visible to each call, and the same chain/config.sh (two chains). Control: a mutant with default --gpus-per-node=1 differs in all ten cases that submit. New variables: 18 calls in twelve cases equal the lists written beforehand.
+- (2) scripts/_build.sh: CUDA_HOME taken from the nvcc on PATH when unset and /usr/local/cuda-12.6 is absent; GPU_ARCH (default AMPERE80; HOPPER90); MPI=1 gives -DAthena_ENABLE_MPI=ON and, for a GPU build when PE_MPICH_GTL_DIR_nvidia80 and PE_MPICH_GTL_LIBS_nvidia80 exist, -DCMAKE_EXE_LINKER_FLAGS with both (GTL_ACCEL names another target); ARGS_ONLY=1 prints the cmake argument list and creates nothing.
+- HARD CONDITION 2 HELD [VERIFIED, run core-20261204-120957-5f99f1b, 27 of 27 checks, figure t2/fig_build_args.png looked at]: base and changed _build.sh give a fake cmake identical calls in ten cases; 45 stamps .configure_args of existing build directories were copied and read, none touched (19 processor, 24 card, 2 threaded; every release directory .work/build_{gpu,cpu}_v03 to _v13 among them): for 44 the changed script prints exactly the stamp's lines for that directory and a directory seeded with the stamp is not configured again (only cmake --build). The 45th (.work/build_gpu_dev) carries a line of an older _build.sh (-DKokkos_ENABLE_DEBUG_DUALVIEW_MODIFY_CHECK=OFF) and the base script reconfigures it too. Twelve cases of the new build variables equal the lists written beforehand. Nothing was built.
+- (3) New scripts/mpi_run.sh <rundir> <athinput|file.rst> [args]: mpirun (this machine) or srun (no mpirun, or MPI_LAUNCH=srun); NP, CPUS per rank, GPUS_PER_RANK=1 for one card per rank (tracks/core/analysis/mpi/gpu_bind.sh under mpirun; GPU_REQUEST default --gpus-per-task=1 and MPICH_GPU_SUPPORT_ENABLED=1 under srun), MPIRUN, MPIRUN_EXTRA, SRUN_EXTRA, BATCH=1. [VERIFIED, run core-20261204-121018-1e81eb4, 14 of 14 checks, figure t3/fig_mpi_run.png looked at]: on two ranks with scratch/core/exe/core_nrpic_v13/athena_cpu_mpi and the smoke deck problems/tests/restart_outputs.athinput it writes the 18 output files of the MPI smoke test's own command line byte for byte (logs and restart files apart; six restart files each; wall 9.4, 9.6, 9.5 s); the smoke line run twice repeats itself in 18 of 18 files (control). The srun step inside and outside a job, the BATCH=1 job with its step, the mpirun card line, a restart input and three refusals were tested as argument lists against a fake Slurm only.
+- (4) scripts/README.md: new sections 'Options of the batch system (one way, every script)', 'Several MPI ranks: mpi_run.sh', 'Other machines: NCSA Delta' (builds and runs as the handoff gives them, every line marked [TO VERIFY ON DELTA]); tracks/core/interfaces/mpi.md new subsection 7.1 with the srun form beside the mpirun form; interface text tracks/core/interfaces/run_scripts.md (variables, tests with run ids, what only Delta can test, lines touched, requests to the harness).
+- (5) Nothing else broke [VERIFIED]: scripts/tests/test_submit_chain.py, test_keep_rst.py --base 7a8da8c8a and test_queue_marker.py each TEST PASS on the changed scripts (run core-20261204-121100-2e101c0); python3 -I harness/tests/test_nrpic_run.py 162 of 162 (run core-20261204-121201-d4126a6); harness/ not edited.
+- Predictions P1 to P7 were written and committed (67204008f) before any test; outcomes in tracks/core/JOURNAL-delta-port.md entry 3. All held; recorded failures on the way: my expectation that a step opened inside gpu_batch.sh's job carries SLURM_EXTRA failed in a development run (cause tested by a recorder check: the fake sbatch drops every SLURM_* variable from the job's environment, SLURM_EXTRA among them); a miscount (the gpu stamp has 19 lines, not 20); the first registered round (core-20261204-120254-2334028, -120445-173fb13, -120501-e7a0c8a, all PASS) had a wrong grey column and overlapping markers in T2's figure, corrected in the figure code and rerun.
+- Published /data/haiyangw/nrpic/scratch/core/exe/core_delta-port/: READY (every new variable with an example, the example that was run, tested and not tested), COMMIT, SHA256SUMS (sha256sum -c: 6 of 6 OK); athena_gpu, athena_cpu, athena_cpu_mpi, athena_cpu_omp are symbolic links to ../core_nrpic_v13/ because no source changed and no executable was built.
+- Lines of shared files touched (first,count in the new files): scripts/gpu_run.sh 2; 21,9; 50,6; 82; 94. scripts/gpu_batch.sh 2; 12,9; 36,11. scripts/submit_chain.sh 2; 8; 65,12; 99,2; 102; 298,3; 317,3. scripts/cpu_run.sh 2,2; 13,8; 25,6; 44,3; 50; 61,20. scripts/_build.sh 10,14; 42; 44,3; 68,8; 83; 94,13; 115; 135; 150; 154,9; 198,5. scripts/build_gpu.sh 12,3; build_cpu.sh 12,2; build_cpu_omp.sh 12. tracks/core/interfaces/mpi.md 274,35. _athena_job.sh, omp_places.py and the three older tests unchanged.
+- No planned run of this item needs a card, so none exceeds 38 GB on a Delta A100. Disk added: 0.32 GB in eight run directories under scratch/core/ (two T3 runs of 0.15 GB each), 7 MB under scratch/core/tmp/delta_port/, 25 MB left by the harness self-test under scratch/harness/test-run-20261204T121205Z-3207524/. No local run still running; nothing deleted; no queue entry.
+
+**files**
+- /data/haiyangw/nrpic/wt/core-s2/scripts/gpu_run.sh
+- /data/haiyangw/nrpic/wt/core-s2/scripts/gpu_batch.sh
+- /data/haiyangw/nrpic/wt/core-s2/scripts/submit_chain.sh
+- /data/haiyangw/nrpic/wt/core-s2/scripts/cpu_run.sh
+- /data/haiyangw/nrpic/wt/core-s2/scripts/_build.sh
+- /data/haiyangw/nrpic/wt/core-s2/scripts/mpi_run.sh
+- /data/haiyangw/nrpic/wt/core-s2/scripts/build_gpu.sh
+- /data/haiyangw/nrpic/wt/core-s2/scripts/build_cpu.sh
+- /data/haiyangw/nrpic/wt/core-s2/scripts/build_cpu_omp.sh
+- /data/haiyangw/nrpic/wt/core-s2/scripts/README.md
+- /data/haiyangw/nrpic/wt/core-s2/scripts/tests/test_batch_options.py
+- /data/haiyangw/nrpic/wt/core-s2/scripts/tests/test_build_args.py
+- /data/haiyangw/nrpic/wt/core-s2/scripts/tests/test_mpi_run.py
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/interfaces/run_scripts.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/interfaces/mpi.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/JOURNAL-delta-port.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/HANDOFF-delta-port.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/outbox/20261204T121707Z__to-orch__delta-port-run-scripts.md
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261204-120813-b220f2a/manifest.json
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261204-120957-5f99f1b/manifest.json
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261204-121018-1e81eb4/manifest.json
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261204-121100-2e101c0/manifest.json
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261204-121201-d4126a6/manifest.json
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261204-120254-2334028/manifest.json
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261204-120445-173fb13/manifest.json
+- /data/haiyangw/nrpic/wt/core-s2/tracks/core/runs/core-20261204-120501-e7a0c8a/manifest.json
+- /data/haiyangw/nrpic/scratch/core/core-20261204-120813-b220f2a/t1/summary.json
+- /data/haiyangw/nrpic/scratch/core/core-20261204-120813-b220f2a/t1/fig_batch_options.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-120957-5f99f1b/t2/summary.json
+- /data/haiyangw/nrpic/scratch/core/core-20261204-120957-5f99f1b/t2/fig_build_args.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-121018-1e81eb4/t3/summary.json
+- /data/haiyangw/nrpic/scratch/core/core-20261204-121018-1e81eb4/t3/fig_mpi_run.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-121201-d4126a6/test_nrpic_run.txt
+- /data/haiyangw/nrpic/scratch/core/exe/core_delta-port/READY
+- /data/haiyangw/nrpic/scratch/core/exe/core_delta-port/COMMIT
+- /data/haiyangw/nrpic/scratch/core/exe/core_delta-port/SHA256SUMS
+
+**commits**
+- 5189a5176 Merge remote-tracking branch 'origin/main' into core/delta-port (branch start; the base of the before/after tests)
+- 67204008f Delta-port journal: state of the run scripts and predictions P1 to P7 before any test
+- 2334028c9 Run scripts take the batch system's options one way; build and MPI launcher for another machine (last commit that changes script behaviour)
+- b220f2a6b Scripts README: options of the batch system, mpi_run.sh, section 'Other machines'; mpi.md section 7.1 with the srun form; test figures legible
+- b68bc0069 Delta port of the run scripts: interface text, outcomes of T1 to T4, handoff, post to orch
+- 4f7b5d669 Merge remote-tracking branch 'origin/main' into core/delta-port (pushed head; main's commits touch no script)
+- run manifests, register and finish commits by nrpic-run: core-20261204-120254-2334028, -120445-173fb13, -120501-e7a0c8a (first round), -120813-b220f2a, -120957-5f99f1b, -121018-1e81eb4, -121100-2e101c0, -121201-d4126a6 (e.g. 5f99f1bd6, 1e81eb4a6, 2e101c040, d4126a6cb, 2c5255cd8)
+
+**failed_or_open**
+- Nothing was run on Delta. The tests establish what the scripts ask Slurm, cmake and the MPI launcher for, against a fake Slurm, a fake cmake and Open MPI on anta; every Delta line of scripts/README.md 'Other machines' is [TO VERIFY ON DELTA]: the toolkit found from the module's nvcc; HOST_ARCH=ZEN3/SPR; gcc 13.2 compiling the source; CMake finding Cray MPICH (possibly needing -DMPI_CXX_COMPILER) and the PE_MPICH_GTL_*_nvidia80 variables existing; whether --gres=gpu:1 is accepted (else GPU_REQUEST=--gpus-per-node=1); --account/--mem through SLURM_EXTRA in sbatch, srun and a chain's hand-over; srun --gpus-per-task=1 giving each rank its card; PLACES=cores inside a cpu_run.sh job and its spooled copy under a real sbatch.
+- Never run anywhere: a run under srun with a real MPI; a card run started by mpi_run.sh (either launcher); more than two ranks through mpi_run.sh; a BATCH=1 job of mpi_run.sh or CPU_LAUNCH of cpu_run.sh on a real Slurm.
+- DEVIATION from the task text, deliberate: mpi_run.sh exports MPICH_GPU_SUPPORT_ENABLED=1 under srun only for a card run (GPUS_PER_RANK=1) and 0 for a processor run, where the task says 1 under srun. Reason: an executable without the card-aware library is expected to stop at start-up under Cray MPICH when it is 1 [BACKGROUND, no locator in this repository; TO VERIFY ON DELTA].
+- DESIGN CHOICES beyond the task text [JUDGEMENT]: processor jobs get their own CPU_PARTITION and CPU_SLURM_EXTRA (Delta charges them to another account than card jobs, and delta.sh sets PARTITION and SLURM_EXTRA for cards); in mpi_run.sh the allocation options (-p, -t, -J, SLURM_EXTRA) go only to the call that opens an allocation, a step inside a job gets -n, -c, the card request and SRUN_EXTRA; GTL_ACCEL, ARGS_ONLY and a test-only CUDA_DEFAULT in _build.sh.
+- Under the fake Slurm a step opened inside gpu_batch.sh's job does not carry SLURM_EXTRA (the fake sbatch drops SLURM_* from the job); with a real sbatch it should [TO VERIFY ON DELTA]; it matters only for a job that sees no card.
+- Not done, by scope: chains of MPI runs (submit_chain.sh starts one process); threads inside MPI ranks (_athena_job.sh sets OMP_NUM_THREADS=1); handoff section 8 item 5 (nrpic-queue's printed paths) and item 7 (a cpu-job launcher of nrpic-run), both in harness/, which this session may not edit; HOST_ARCH keeps its default ICX and must be set on Delta.
+- No executable was built and no card check was run (source unchanged); the published directory links the release core-v0.13 executables.
+- The branch is not merged into core/nrpic and the interface text is not yet in coord/INTERFACES/: core's lead and the clerk do that after the release in progress.
+- The three older script tests' own figures were not opened again in T4 (unchanged tests; their TEST PASS lines and exit status 0 were read).
+
+**requests**
+- orch: harness/env/machines/delta.sh - gpu_batch.sh now reads CPUS and SLURM_EXTRA, so the lines SBATCH_ACCOUNT and SBATCH_MEM_PER_NODE are no longer its way to account and memory and can go; add CPU_PARTITION=cpu and CPU_SLURM_EXTRA=--account=<alloc>-delta-cpu --mem=<n>g; add GPU_REQUEST=--gpus-per-node=1 if --gres=gpu:1 is refused on Delta.
+- orch: delta.sh sets MPICH_GPU_SUPPORT_ENABLED=1 for every run; a processor MPI run started otherwise than through scripts/mpi_run.sh inherits it (expected to stop at start-up without the card-aware library; TO VERIFY ON DELTA).
+- orch: HANDOFF-DELTA.md section 5 can use 'MPI=1 scripts/build_cpu.sh|build_gpu.sh', 'HOST_ARCH=SPR GPU_ARCH=HOPPER90 scripts/build_gpu.sh' and scripts/mpi_run.sh (BATCH=1 GPUS_PER_RANK=1 NP=4 ...) in place of CMAKE_EXTRA and the hand-written sbatch --wrap; the lines are in scripts/README.md, 'Other machines'.
+- lead of core: merge core/delta-port into core/nrpic after the release in progress (scripts/ and two texts only; lines touched in tracks/core/interfaces/run_scripts.md section 6), then have run_scripts.md copied to coord/INTERFACES/.
+- orch (harness, not done here): handoff section 8 items 5 and 7 remain; cpu_run.sh's CPU_LAUNCH is the script-side piece for item 7, for threaded AthenaK runs only.
+- Post to orch written: tracks/core/outbox/20261204T121707Z__to-orch__delta-port-run-scripts.md (what changed, what is tested here, what only Delta can test).
+
+
+
+## Batch 75 (2026-12-04), core:release-v14
+
+**status**: done
+
+**established**
+- RELEASED: core-v0.14 (first line of tracks/core/RELEASE-v0.14.md). It puts the scalar field and its stochastic module on several MPI ranks (branch core/sf-mpi, merged into core/nrpic at 1dd5d86ce; athenak/src tree 69166a4d). Not tagged, because tagging is the clerk's job. CLAUDE.md not touched.
+- q0176 card check (run core-20261204-013510-aa2eb3b, job 6177): K1, K2 and K3 all HELD as written (judge core-20261204-114835-c4949e4). Largest D/Y was 1.11 in the fields and 1.75 in the histories. No standing rule (0063, 0068, 0083 item 5, 0086 item 2) was needed.
+- Release tests: R1 75 of 75 regression items identical to core-v0.13 (core-20261204-115541-61a0cc9). R2 180 of 180 scalar-field files. R3 restart test, MPI smoke test, chain tests and twins held (core-20261204-120457-48946e9; recorded failed, exit -15, because I stopped its slow 64-cell rank part). R4 rank tests at 32 cells on 2, 4 and 8 ranks with box_sums=ordered held, and the merged MPI build writes the same bytes as the branch MPI build in 160 files (core-20261204-121624-19135a5).
+- Changes without an option: none on one rank. On several ranks, a deck with <scalar_field> now runs instead of stopping.
+- Published scratch/core/exe/core_nrpic_v14/: athena_cpu, athena_cpu_mpi, athena_cpu_omp, athena_gpu, athena_gpu_mpi (card-checked), athena_gpu_ranks.sh, examples/, COMMIT, READY, SHA256SUMS. READY, COMMIT and SHA256SUMS are also committed under tracks/core/analysis/release_v14/. Section core-v0.14 added to CHANGELOG.md, and interfaces/sf_mpi.md is in released form. The merged tree's card build with MPI also builds, but was not run.
+- q0173 (Oppenheimer-Snyder run with the mass record, core-v0.13) read against prediction OS-M (run core-20261204-120106-cd3929e, figure fig_os_mass looked at). (a) held: card equals processor at t=0 to 2e-14. (d) held: m_out=0 throughout. (b) and (c) REFUTED: the exterior moves from the first step. M_adm stays within 1e-3 only to t=15 (r=50) and t=40 (r=100); M_psi to t=47 (r=100). (e) REFUTED: 0.337 card-hours against a limit of 0.3. Cause is a [JUDGEMENT], not tested: the deck's unit initial lapse.
+- Delta card memory: the OS deck with the mass record (C2 member n26) peaked at 55.8 GB on one A100, so it does not fit Delta's 40 GB A100. The sf-mpi card-check decks need 1.2 GB. The planned S2 tests are expected near 1 GB. This table is in STATUS.md.
+- Delta D3 reference set made (run core-20261204-130354-7ffe92b): 75 items run with core-v0.14's serial build and with a -ffp-contract=off build. 24 of 24 runs exited 0; 23 items identical, none structural. Outputs are in scratch/core/delta_ref/ (7.5 GB; the user takes default/ and inputs/, 3.8 GB). Yardstick table and figure from run core-20261204-131923-ec501d3: median Y 1.1e-15, largest 2.5e-5 (error-norm lines of the jeans log). Figure looked at.
+- Delta predictions: DR1 and DR2 held. DR3 failed at both ends of the predicted range. DR4 held in the data but not byte for byte: 13 files differ from R1 only in the parameter dump, which embeds absolute input paths. delta_ref.py compare now skips parameter lines that name a file. This change came after the table run, which is not affected because both builds there read the same inputs.
+- Posts written to orch (starting with RELEASED), E-stoch-inf and C-sidm (OS mass record). DISK.md has a batch-75 section: about 20 GB under scratch/core and 6.2 GB of builds; nothing deleted. STATUS.md (33 lines), HANDOFF.md and the JOURNAL close entry are written. Pushed to origin core/nrpic at 3599deeac; worktree clean, no local run of this session still running, no PAUSE flag.
+
+**files**
+- /data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.14.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/CHANGELOG.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/interfaces/sf_mpi.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL-sf-mpi.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/DISK.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v14/READY
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v14/COMMIT
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v14/SHA256SUMS
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v14/cand_tests.sh
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v14/rank_tests.sh
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v14/os_mass_read.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_ref/delta_ref.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_ref/README.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_ref/yardstick.tsv
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_ref/fig_yardstick.png
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_ref/SHA256SUMS.reference
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_ref/reference.json
+- /data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v14/
+- /data/haiyangw/nrpic/scratch/core/delta_ref/core-20261204-130354-7ffe92b/
+- /data/haiyangw/nrpic/scratch/core/delta_ref/core-20261204-131923-ec501d3/
+
+**failed_or_open**
+- Tag core-v0.14 on 1dd5d86ce and the CLAUDE.md row: left to the clerk/orch, as the task required.
+- The 64-cell rank tests were stopped by PID after about 2 h. Run core-20261204-120457-48946e9 is recorded failed (exit -15); its R2 and R3 parts are complete. The rank tests were run again at 32 cells (core-20261204-121624-19135a5). At 64 cells the evidence is only the branch's own run on the same tree.
+- Failed predictions kept on record: P75-2's range at its low end; OS-M (b), (c) and (e); DR3 at both ends; DR4 as written (parameter dumps carry paths).
+- The OS deck needs 55.8 GB on one card, so any repeat of the C2 Oppenheimer-Snyder series on Delta needs an H200 or several cards. The cause of the drift of the OS mass record (unit initial lapse) is untested.
+- Not done in v0.14: on several ranks, the consistent kicks, mesh mode equation, noise level 2 and refined meshes; more than 8 ranks; several cards (D9(d) on Delta); a card run of a fresh card build of the merged tree.
+- Machine-neutral run scripts (decision 0087 item 8(a), second half) were not part of this session's task. t_mpi.py and athena_gpu_ranks.sh call mpirun directly; Delta needs srun there.
+- The `nrpic-run --kind production` route was refused without --preregistered, so the reference sets were registered as scouting.
+
+**commits**
+- 3599deeac Close batch 75: STATUS (Delta card-memory table: OS deck 55.8 GB does not fit 40 GB), HANDOFF, journal
+- e55f2dec4 Post to orch: the run-script item is not this session's
+- 6de19cc93 Posts to orch (core-v0.14 RELEASED; Delta reference set; OS record read; card memory) and to C-sidm (OS mass record)
+- fccd2df89 DISK.md batch 75
+- 1892d0f26 Journal: Delta reference set outcome
+- f9ff49497 Delta reference set (D3): table, figure, checksum list and README; comparator ignores file-path parameter lines
+- ec501d3b4 delta_ref.py: binary words counted only at plausible size
+- 7ffe92b06 Post to E-stoch-inf: core-v0.14 released
+- 1dd5d86ce merge of core/sf-mpi into core/nrpic (the release commit)
+
+**requests**
+- orch/clerk: tag core-v0.14 on 1dd5d86ce. Add a CLAUDE.md row from CHANGELOG section core-v0.14. Copy interfaces/sf_mpi.md into coord/INTERFACES/. Add the build paths for core-v0.14 to the machine section.
+- User (Delta port): from scratch/core/delta_ref/core-20261204-130354-7ffe92b/, copy default/ and inputs/ (3.8 GB) and check them with tracks/core/analysis/delta_ref/SHA256SUMS.reference. Then run test D3 with delta_ref.py run/compare as the README describes.
+- Delta planning: the OS collapse deck with the mass record needs 55.8 GB on one card, more than a 40 GB A100.
+
+
+
+## Batch 76 (2026-12-04), core:merge-delta-port
+
+**status**: done
+
+**established**
+- core/delta-port is merged into core/nrpic at 819e88b98 with no conflict. The merged scripts/ equal the branch's byte for byte. No file under athenak/src or python/nrpic would change, so the step went ahead. `git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic` printed nothing at the pushed head dba5596db; the athenak/src tree is still 69166a4d.
+- The base for the before/after tests was 410fb8b34 (core/nrpic before the merge). Its scripts/ are byte-identical to the branch's own test base 5189a5176.
+- M1, hard condition 1 (scripts/tests/test_batch_options.py --base 410fb8b34), run core-20261204-133554-102b7c2: 33 of 33 held. With nothing new set, the scripts emit the same 16 sbatch and srun calls in eleven cases, and chain/config.sh is identical. The control mutant differs in all ten cases that submit.
+- M2, hard condition 2 (scripts/tests/test_build_args.py --base 410fb8b34), run core-20261204-133746-63bbfdd: 27 of 27 held. 87 .configure_args stamps were read and none was written. For 86 of 86 the changed script prints the stamp's own lines and does not configure again. .work/build_gpu_dev (an older stamp) is configured again by both scripts.
+- M3, one two-rank processor run through scripts/mpi_run.sh with scratch/core/exe/core_nrpic_v14/athena_cpu_mpi, run core-20261204-133817-264a206: test_mpi_run 14 of 14. The mpi_run.sh run, the smoke line and the smoke line run again each equal the two-rank outputs of the release's own MPI smoke test (run core-20261204-120457-48946e9, r3_mpi_smoke/mpi2) in 18 of 18 files. Script used: tracks/core/analysis/delta_port_merge/smoke_bytes.py.
+- M4, the older script tests, run core-20261204-133909-c1dbfbc: test_submit_chain 70/70, test_keep_rst (--base 7a8da8c8a) 29/29, test_queue_marker 9/9.
+- M5, the harness self-tests run as their own fixtures run them, run core-20261204-134019-f91b72f: test_nrpic_run.py 162/162 and test_nrpic_env.py 15/15. harness/ was not edited.
+- M6, step 3: `sha256sum -c` of scratch/core/exe/core_nrpic_v14/ against tracks/core/analysis/release_v14/SHA256SUMS, run core-20261204-134219-eec8851: 19 of 19 OK.
+- A summary figure of M1 to M6 (run core-20261204-134254-dfa354f) shows every check held. I looked at every figure, including the tests' own.
+- Failed prediction, on record in the journal: I predicted 24 files for M6; the list has 19. Nothing else failed.
+- Texts in merged form: tracks/core/interfaces/run_scripts.md (merge note at the top, new section 8 on the merged tree) and tracks/core/interfaces/mpi.md section 7.1. One line was added at the end of tracks/core/RELEASE-v0.14.md (first line RELEASED untouched): the run scripts were merged after 1dd5d86ce and are not part of what the release tested. STATUS.md, HANDOFF.md and JOURNAL.md are updated, and the post to orch is in tracks/core/outbox/. core/nrpic is pushed (3599deeac..dba5596db).
+- The release's rank tools were not changed by the merge: analysis/sf_mpi/t_mpi.py and core_nrpic_v14/athena_gpu_ranks.sh still call mpirun by its path, and on Delta they need the srun line of mpi.md 7.1. Nothing ran on Delta, so every [TO VERIFY ON DELTA] item stays open.
+
+**files**
+- /data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.14.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/interfaces/run_scripts.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/interfaces/mpi.md
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_port_merge/smoke_bytes.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/analysis/delta_port_merge/summary.py
+- /data/haiyangw/nrpic/wt/core/tracks/core/outbox/ (post *__to-orch__delta-port-merged.md, commit dba5596db)
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133554-102b7c2/m1/fig_batch_options.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133746-63bbfdd/m2/fig_build_args.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133817-264a206/m3/fig_mpi_run.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-133817-264a206/smoke_bytes/fig_smoke_bytes.png
+- /data/haiyangw/nrpic/scratch/core/core-20261204-134254-dfa354f/fig_merge_tests.png
+
+**failed_or_open**
+- Nothing failed. My count for M6 was wrong (I predicted 24 files; the list has 19) and that is on record in the journal.
+- Nothing of the merged scripts has run on Delta; every [TO VERIFY ON DELTA] item in run_scripts.md and scripts/README.md stays open.
+- Not ported in this merge: analysis/sf_mpi/t_mpi.py and core_nrpic_v14/athena_gpu_ranks.sh still call mpirun by its path. No stochastic deck has been run through scripts/mpi_run.sh; that it would work is a judgement.
+- The harness self-tests left their scratch repositories under scratch/harness/test-run-20261204T134022Z-851998 and test-env-20261204T134154Z-899336, which is where their fixture writes. Nothing was deleted.
+- For the clerk: tag core-v0.14 on 1dd5d86ce, merge core/nrpic into main and copy run_scripts.md to coord/INTERFACES/. Check `git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic` on the pushed head dba5596db first; it printed nothing here.
+- Still open for the harness (orch): the requests of run_scripts.md section 7 (delta.sh lines, the paths nrpic-queue prints, a cpu launcher for nrpic-run).
+- No card entries of core are pending; no local run of this session is still running.
+
+**commits**
+- 819e88b98 Merge remote-tracking branch 'origin/core/delta-port' into core/nrpic
+- 102b7c2da Journal batch 76: merge of core/delta-port and predictions M1 to M6 before the tests
+- summary-script commit: summary script of the merged-tree tests M1 to M6 (hash not recorded; pushed in 3599deeac..dba5596db)
+- 7813e32a9 Journal batch 76: M1 to M6 held on the merged tree
+- b4a763148 Run scripts of core/delta-port in merged form: run_scripts.md section 8, mpi.md 7.1, one line at the end of RELEASE-v0.14.md
+- c330d721b Close batch 76: STATUS, HANDOFF, journal
+- dba5596db Post to orch: core/delta-port merged into core/nrpic (819e88b98); M1 to M6 held; no change under athenak/src or python/nrpic since 1dd5d86ce
+- core(run) register/finish commits for the seven runs core-20261204-133554-102b7c2 to core-20261204-134254-dfa354f
+
+**requests**
+- Clerk: before merging core/nrpic into main, check `git diff 1dd5d86ce dba5596db --stat -- athenak/src python/nrpic`; it printed nothing here. Copy tracks/core/interfaces/run_scripts.md to coord/INTERFACES/ with that merge.
+- Orch/harness: the requests of run_scripts.md section 7 (lines for harness/env/machines/delta.sh, the paths nrpic-queue prints, a cpu launcher for nrpic-run) remain the harness's.
+

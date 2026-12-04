@@ -1,0 +1,98 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "orch-20261204-174919-978c8ef",
+  "track": "orch",
+  "gate": "G0",
+  "kind": "scouting",
+  "purpose": "TH-1 run M0-32 (P-TH1-9 M0 part, journal entry 5): usr_stochastic_draws at 32 cells, noise_mode_scale 0.01 and 1, seeds 20270001-4",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "/work/hdd/bfvt/hwang57/nrpic/wt/pbh-th1/tracks/orch/delta/pbh/th1/th1_ens.sh",
+    "$NRPIC_RUN_DIR",
+    "8",
+    "/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_draws.athinput",
+    " 20270001:sc0.01_s20270001:scalar_field/noise_mode_scale=0.01 20270002:sc0.01_s20270002:scalar_field/noise_mode_scale=0.01 20270003:sc0.01_s20270003:scalar_field/noise_mode_scale=0.01 20270004:sc0.01_s20270004:scalar_field/noise_mode_scale=0.01 20270001:sc1_s20270001:scalar_field/noise_mode_scale=1 20270002:sc1_s20270002:scalar_field/noise_mode_scale=1 20270003:sc1_s20270003:scalar_field/noise_mode_scale=1 20270004:sc1_s20270004:scalar_field/noise_mode_scale=1",
+    "scalar_field/dump_dt=0.35",
+    "scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "978c8ef0e8ce75cc4b7c80a19bef5ee0ce903359",
+    "branch": "delta/port",
+    "dirty": false,
+    "package": [],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "."
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "delta",
+    "env_hash": "acdabaf142715440b0674a0e741b6c0e3d8166cfb14911806db46abdd2ee9521",
+    "machine_file_sha256": "e2cfcd919f108b06382d9243d59f8bb1f520598e818f631afeae2cc6e26a45ba",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 14.2.1",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.22 /work/hdd/bfvt/hwang57/nrpic/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "problems/scalar/usr_stochastic_draws.athinput",
+      "role": "argv",
+      "sha256": "9d71b6a9fe58a9d1966be38b41f9501a94d62660e0da62980e9b3a888e9ee20a",
+      "bytes": 4298,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 8,
+    "walltime_s": 964.634,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/orch/orch-20261204-174919-978c8ef",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "f60b40947f765db3fa11373fbba129a2caa239f5e922da4a2f9d80fe9ec571a0",
+    "bytes": 1451497884,
+    "files": 545
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-04T17:49:26Z",
+  "started": "2026-12-04T17:49:36Z",
+  "ended": "2026-12-04T18:05:40Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 512,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 32,
+    "runs": 104,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + delta.sh: NRPIC_CORES_PER_OWNER=512"
+  },
+  "finished": "2026-12-04T18:05:47Z"
+}
