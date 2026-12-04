@@ -5344,3 +5344,33 @@ Predictions:
 Refuted by: a conflict in athenak/src or a non-empty source diff; a failed build; any differing regression file; a
 failed check of R3; any differing byte in R4. Consequence fixed now: any refutation -> RELEASE file "NOT RELEASED" (a
 build or regression defect) or "HELD FOR RULING" (a test outcome that a standing rule could restate), posted to orch.
+
+### Builds and R1 started; step 4 and step 5 prepared (04:00 PST)
+
+- Merge 1dd5d86ce: M0 HELD (conflict only in the q0176 manifest, kept this branch's closed copy; `git diff
+  origin/core/sf-mpi HEAD -- athenak/src python scripts problems` empty; `HEAD:athenak/src` = 69166a4d).
+- Serial build `.work/build_cpu_v14rc`: rc 0, 271 s (JOBS=4). The no-contraction build and the MPI build run at 2
+  jobs each; R1 (`regress_v04.py`, 2 cores) runs beside them (6 cores in all).
+- Step 4, said before the reader ran: while listing the run directory of q0173 I printed the first 26 records of
+  `os.adm_mass.txt` (t = 0 to 26) and saw that M_psi at r = 100 moves by 1e-7 by t = 1 and by 6e-5 by t = 26, and
+  that M_psi at r = 25 falls to 0.37 near t = 21. So clause (b) of OS-M is already visibly refuted at r = 100; the
+  reader `analysis/release_v14/os_mass_read.py` (committed before its run) evaluates every clause as written.
+  Possible cause, a [JUDGEMENT] to be tested and not a finding: the deck starts with `lapse = one`, and the
+  time-symmetric conformally flat exterior is static only with the lapse (1 - M/2r)/(1 + M/2r); with unit lapse
+  d_t A_ij = alpha [R_ij]^TF is nonzero at every radius from the first step (R_ij ~ M/r^3), so the exterior
+  slice moves everywhere at once and "nothing moves before the front" was the wrong premise.
+- Step 5, prediction for the Delta reference set (one registered run, `analysis/delta_ref/delta_ref.py reference`,
+  the released serial build of core-v0.14 against the same tree built with `-ffp-contract=off`, the build line
+  of batch 73), written before it runs:
+  - DR1: all 24 runs end with status 0; 75 items (73 files and 2 sets of log result lines), no item of kind
+    "structure" (same sizes, same text tokens, same parameter lines but last_time).
+  - DR2: at least the items written at cycle 0 before any contracted arithmetic is the same in both builds are
+    byte-identical (initial particle snapshots `*.part.00000.bin`, the first mesh outputs); I expect 5 to 25
+    identical items, not all 75.
+  - DR3: the yardstick Y (scaled) of every differing item lies between 1e-17 and 1e-6; median of the differing
+    items between 1e-15 and 1e-10; largest in the long or chaotic set-ups (c5 to t = 40 with random kicks, os,
+    c3) and in the restart files of os and c5.
+  - DR4: the default build's outputs equal those of R1's "new" side byte for byte (same executable, same decks;
+    a determinism check D2 on this machine).
+  Refuted: DR1 by a non-zero status or a structural difference; DR2 by fewer than 5 or all 75 identical; DR3 by a
+  differing item above 1e-6 or below 1e-17; DR4 by one differing byte.
