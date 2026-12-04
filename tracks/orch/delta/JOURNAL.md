@@ -290,3 +290,17 @@ sets SLURM_MPI_TYPE=cray_shasta (cray-mpich module), nrpic-env removes every SLU
 Delta's MpiDefault is pmix, which Cray MPICH does not use here. Rule: every srun of an MPI program
 started from inside nrpic-run passes `--mpi=cray_shasta` (port/mpirun_srun.sh now does).
 - P-D7': rerun with `--mpi=cray_shasta`: M1 and M2 hold, and two ranks equal one rank at 0.0.
+
+## 2026-12-04 07:31 CST, entry 10: P-D7' holds; prediction P-D5 before its run
+
+- P-D7' HOLDS (run orch-20261204-132623-ae17bb0, exit 0): particles anta's bytes; M1 one rank = serial,
+  17 files byte for byte; M2 two ranks, every column of cons.hst, co_0.txt and z4c.user.hst at 0.0
+  relative to one rank (D7's own clause). Figure `fig_mpi_smoke.png` looked at: the three histories
+  coincide; the difference panel sits at the plotting floor 1e-17 for all six columns (the y labels
+  of the left panel are clipped by core's layout, cosmetic). D7 HOLDS on Delta.
+- P-D5 (driver `tracks/orch/delta/port/d5.sh`, one registered run on the processor lane): CT5a (second-
+  order kick, sympy units) U1-U5 ok, exit 0; CT5b (table potential twin, compiled with -march=znver3
+  in place of icelake-server) items 1-7 HELD, ALL True; CT5c (second draw, 200000 seeds) moments within
+  the printed expectation +- sigma (anta: chi^2 per number 0.87), judged by reading; RNG: the C++
+  processor build's draws for 200000 keys agree with the Python twin and numpy Philox (exit 0, nothing
+  differs). Refuted if any step fails or CT5c's moments leave their band.
