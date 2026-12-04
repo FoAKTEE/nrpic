@@ -623,3 +623,139 @@ other executable, as a control of that executable on this problem.
   radial bins keep their order (rim and centre late). Refuted by a width below 1.4 M at
   128^3: then the spread at 64^3 was the cloud of the coarse mesh and not the particle
   noise.
+
+## 2026-11-20 22:35Z, entry 10: T1e holds; T3 judged at M/8; PAUSED here (flag `locks/PAUSE` at 22:34Z)
+
+The pause flag appeared while the 128^3 Newtonian run was going and the M/4
+continuation was waiting for a place in the queue. This entry records what is judged,
+what is not, and the exact commands that finish the package. Nothing new was started
+after the flag.
+
+### T1, part e (runs core-20261120-222445-0e64517 and core-20261120-222521-3175464)
+
+P1e HOLDS for the conformal factor. The psi^4 dump of the card run `cf_card` (Slurm job
+4647) is the correctly rounded reference at all 884736 cells (largest difference
+0.49997 float32 units, no cell beyond the bound) and equals the processor dump of the
+same input at every cell (0 cells differ; I had allowed three). Figure
+`figs/cf_check_card.png` looked at: flat histogram between -0.5 and +0.5 units.
+The number I wrote for the monitor was wrong: 1.18 is the largest |H|/(32 pi rho_N) of
+the mesh of P1b (cells M/4), not of this mesh (cells 1 M). On this mesh the card and
+the processor both give 0.7923, and the two monitor dumps differ by at most 4e-12 of
+32 pi rho_N (821949 cells differ in the last bits: the derivative arithmetic, not the
+conformal factor). So the statement "as on the processor" holds, my number did not.
+The card executable `athena_gpu` (sha256 8b5f7275...) is thereby tested for the new
+component.
+
+### T3 (run core-20261119-144923-1a7c274; analysis core-20261120-223256-f112cdc)
+
+A correction of the analysis first. `collapse_analysis.py` took as the pancake the
+smallest z_rms before the first removal of particles. In the M/8 run that is t = 45 M,
+where z_rms and R_rms both vanish (the collapse to the centre), not the pancake. The
+function now takes the first minimum (the smallest value before z_rms has grown again
+by a quarter); the first analysis, core-20261120-222653-91f93f3, has the wrong time
+for M/8 and stays on record. The change was made after seeing the data; the prediction
+P3a speaks of the minimum "while the rms cylindrical radius is still above 0.5", which
+is the first minimum.
+
+What "two resolutions" means here, seen only now (history column nmb): both runs start
+on the same mesh, 960 blocks with cells M/4 in the box of level 4. The M/8 run adds
+cells of M/8 where the Loehner indicator asks, from t = 19.78 M on (1408 blocks
+between 24.5 and 34 M), so the two runs are the same run up to 19.78 M.
+
+Figures looked at (22:33Z): `figs/oblate_collapse.png` (histories),
+`figs/oblate_mosaic.png` (energy density, plane y = 0), `figs/oblate_particles.png`
+(particles of the M/8 run). The M/4 columns of the mosaic at the two late times show
+its last slice (33 M).
+
+| statement | prediction | M/8 (to 55 M) | M/4 (to 33 M only) | verdict |
+|---|---|---|---|---|
+| P3a pancake time t_p | 24.5 to 30.5 M (refuted outside 23 to 32) | 29.79 M | 29.72 M | holds |
+| P3a z_rms at t_p / initial, with R_rms / initial above 0.5 | below 0.25 | 0.084, R_rms 0.577 | 0.085, R_rms 0.593 | holds |
+| P3a largest E peaks near t_p | | local maximum 0.120 at 28.75 M; the largest value of the run, 0.150, is at 39.25 M | 0.034 at 32.0 M, still rising at the stop | holds at M/8 for the local maximum only |
+| P3a constraint norm peaks near t_p | | no: 0.58 at t = 0, 0.2 before the mesh refines, 1.68 at 23.2 M after it, 1.28 at t_p, largest value 3.92 at 42.9 M (horizon) | no: 0.20 to 0.22 through the pancake | FAILS |
+| P3a' times of z_rms / initial = 0.75, 0.5, 0.25, 0.1 | 15, 21, 26, 30 M | 15.13, 21.02, 25.68, 28.77 M | the same to 0.01 M | holds |
+| P3a' t_p | 31.5 +- 1.5 M (refuted outside 29 to 34) | 29.79 M | 29.72 M | 0.2 M below the band, not refuted |
+| P3b fraction across the plane | above 0.9 after t_p | 0.83 at t_p + 1 M, 0.93 at t_p + 2 M, largest 0.961 at 33 M | 0.80, 0.94, 0.992 at 33 M | holds |
+| P3b z_rms grows again, R_rms keeps falling | 0.2 to 0.5 of the initial value | 0.198 at 36.5 M | 0.166 at 33 M, still rising | 0.002 below the band at M/8: fails as worded |
+| P3b pusher, escapes, stop | converged, none, none | 0 unconverged steps, at most 5 iterations, 0 escaped, ran to 55 M, all fields finite | 0, at most 4, 0 | holds |
+| P3b t_p of the two resolutions | within 0.5 M | difference 0.08 M | | holds |
+| P3c first horizon | t_p + 5 to 13 M, 31 to 43 M; none at the pancake | 41.875 M = t_p + 12.1 M; 43 searches from 20.4 M on found none before | not reached | holds at M/8 (upper end); M/4 open |
+| P3c' first horizon | 41 to 45 M | 41.875 M | | holds at M/8 |
+| P3d largest horizon mass | 0.955 +- 0.025 (refuted above 1.00 or below 0.90) | 0.9936 at first sight; mean of the last 5 M 0.9908 (0.9899 to 0.9917, the finder alternates between two states) | not reached | above the band, not refuted; M/4 open |
+| P3d particles | at least 0.95 of the rest mass removed, none escaped | all 10^4 removed between 45.2 M and the end (rest mass 1.074651), none escaped | | holds |
+
+Relativistic stretch against T4 (the same particles in the Newtonian mode, serial
+64^3 run, t_p = 19.92 M from the parabola): t_p(GR)/t_p(Newtonian mode) = 1.496 (M/8),
+1.492 (M/4); entry 3 expected about 1.6 against T4 and 1.44 to 1.58 against the
+homogeneous spheroid of mass 1 (measured against that: 29.79/20.46 = 1.456).
+
+Not predicted, seen in `oblate_particles.png` [the reading is JUDGEMENT; no run has
+been made in which it could fail]: at the pancake the sheet is not smooth in its own
+plane. At t = 30 M the x-y projection shows filaments and clumps of a fraction of M;
+at 36 M a ring of radius 2.5 M with clumps; at 42 M four clumps inside r = 1 M (the
+sample is invariant under the half turn about z, so clumps come in pairs). A cold
+sheet is unstable to clumping in its plane, and 10^4 particles seed it; a second seed
+or more particles would tell how much of the later history (the ring, the four
+clumps) depends on the sample. The horizon time and mass at M/4 are the first test of
+that dependence, because the two runs deposit differently after 19.78 M.
+
+In kind against the two papers (prolate; entry 1): a caustic in the matter before any
+horizon (pancake 29.8 M, horizon 41.9 M); the largest density at the caustic grows
+with resolution (0.034 at M/4 at its stop, 0.120 at M/8); the run continues past the
+caustic; a horizon forms later and all particles end inside (at 42 M the particles of
+the figure lie within r = 1.1 M and the horizon has mean coordinate radius 1.18 M and
+smallest radius 1.00 M: the fraction inside at first sight is not yet computed [TO
+VERIFY]); horizon mass 0.991 to 0.994 of the ADM mass. 1901.04498 reports M - E_GW
+equal to the horizon mass to 0.2 per cent for the prolate case; here E_GW is not
+measured, so the 0.6 to 0.9 per cent between M and the horizon mass is not split into
+radiation and error. The prolate runs of this code have 0.957 (M/8) and 0.967 (M/16).
+
+Cost: M/8 1388 s and M/4 597 s (to 33 M) on one A100, peak card memory 62.1 GB for
+both (the allocation for 2000 blocks).
+
+### Card queue: the continuation of M/4 is NOT run
+
+Run core-20261120-222225-7827fa2 (Slurm job 4739) was submitted at 22:22Z and withdrawn
+by me a minute later (`nrpic-run stop`, status stopped, no card time): owner core
+already had two card jobs (4733 pending, 4736 running) when I submitted; I had looked
+at the queue in the same command instead of before it. The rule is two per owner. The
+flag came before a place was free.
+
+### T4 with the threaded executable: running, not analysed
+
+Run core-20261120-222432-c379419 (background, six threads, wrapper pid 1957282):
+64^3 finished (`run.log`: "n64 rc=0", 4.3 minutes); 128^3 was at t = 4 M after 283 s
+at 22:34Z (1.4 s per step, about 25 more minutes). It may finish on its own or be
+killed with the session, as the serial run was on 2026-11-19. P4d, P4e, P4f are not
+judged; nothing of this run has been looked at beyond the logs.
+
+### Where I stopped; what finishes the package
+
+```
+cd /data/haiyangw/nrpic/wt/core-oblate
+R=/data/haiyangw/nrpic/scratch/core/core-20261119-144923-1a7c274
+N=/data/haiyangw/nrpic/scratch/core/core-20261120-222432-c379419
+# 1. T4: the threaded pair. If $N/run.log ends with "n128 rc=0":
+harness/bin/nrpic-run finish core-20261120-222432-c379419
+#    (if the run was killed: finish it as failed and submit run_newton_omp.sh again with
+#    the third argument n128; the command is in the manifest.)  Then newton_mode.py on
+#    $N/n64 (against .../core-20261119-153609-754c44d/n64: P4f) and on $N/n128 (P4d, P4e).
+# 2. T3 at M/4: when squeue shows fewer than two jobs of owner core,
+harness/bin/nrpic-run submit --kind scouting --gate G2 --launcher batch \
+  --list tracks/core/analysis/oblate/t3_continue.list --wall 00:16:00 --gpu-hours 0.27 \
+  --exe /data/haiyangw/nrpic/wt/core-oblate/.work/build_gpu/src/athena \
+  --parent core-20261119-144923-1a7c274 --particles 10000 \
+  --purpose "T3, continuation of oblate_m4 from t = 33 M to 55 M (entry 9)"
+#    then finish it and analyse the joined run (C = its output directory):
+harness/bin/nrpic-run submit --kind scouting --gate G2 --cores 1 --purpose "T3 final" -- \
+  python3 tracks/core/analysis/oblate/collapse_analysis.py \
+  --run m4=$R/oblate_m4+$C/oblate_m4 --run m8=$R/oblate_m8 \
+  --prolate m8=/data/haiyangw/nrpic/scratch/core/core-20261115-152845-5728b1d/prolate_m8 \
+  --prolate m16=/data/haiyangw/nrpic/runs/prolate/e09_v8 --newton-mode $N/n128
+# 3. judge P3c, P3d at M/4 and the revised expectation of entry 9; add the fraction of
+#    particles inside the horizon at first sight; bring section 5 of the interface text,
+#    the README and READY to the final numbers; push.
+```
+
+Card time of the package so far: 0.557 card-hours (job 4647); the continuation needs
+about 0.13.
