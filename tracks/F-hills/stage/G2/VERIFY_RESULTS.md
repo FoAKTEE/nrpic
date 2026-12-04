@@ -1,12 +1,12 @@
 # Re-verification: F-hills G2
 
-`harness/bin/nrpic-stage verify F-hills G2` on 2026-12-04T13:43:30Z, clean export of commit `85fb8f4ef2f7` in `scratch/F-hills/tmp/stage-verify/F-hills-G2-85fb8f4-20261204T134319Z`. Result: **FAIL**.
+`harness/bin/nrpic-stage verify F-hills G2` on 2026-12-04T13:44:59Z, clean export of commit `3cd61fa82d3d` in `scratch/F-hills/tmp/stage-verify/F-hills-G2-3cd61fa-20261204T134446Z`. Result: **FAIL**.
 
 | Check | Result | Message |
 |---|---|---|
-| clean | FAIL | 2 uncommitted paths: commit them first (tracks/F-hills/DISK.md, tracks/F-hills/stage/REVIEW-wave3.md) |
+| clean | PASS | worktree clean (outside the stage directory being assembled) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 85fb8f4ef2f7 (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-85fb8f4-20261204T134319Z/tree |
+| export | PASS | clean export of 3cd61fa82d3d (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-3cd61fa-20261204T134446Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
 | package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: novelty/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
@@ -17,8 +17,8 @@
 | runs | FAIL | 1 of 320 runs have problems; 3 waived |
 | runs-waived | WARN | failures of the manifest check waived: 3 runs named in main's coord/WAIVERS.md (decision 0019 item 6): F-20261115-173719-923135a: outputs moved into the run directory after the run finished; data unchanged (decision 0021); F-20261115-181805-f9c3473: outputs moved into the run directory after the run finished; data unchanged (decision 0021); F-20261115-182100-613c9c6: outputs moved into the run directory after the run finished; data unchanged (decision 0021) |
 | run-notes | WARN | 78 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | 4942 output files: 4 hashed again (bytes read, 0.1 MB), 4938 taken from the cache (2801.98 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
-| status | PASS | STATUS.md has 57 lines |
+| checksums | WARN | 4942 output files: 0 hashed again (bytes read, 0.0 MB), 4942 taken from the cache (2801.98 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
+| status | PASS | STATUS.md has 47 lines |
 | rerun | WARN | re-run skipped (--no-rerun) |
 
 ## runs
@@ -183,10 +183,10 @@
 
 ```
 {
- "rehashed_files": 4,
- "rehashed_bytes": 131710,
- "cached_files": 4938,
- "cached_bytes": 2801981972966,
+ "rehashed_files": 0,
+ "rehashed_bytes": 0,
+ "cached_files": 4942,
+ "cached_bytes": 2801982104676,
  "full": false,
  "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
  "notes": []
