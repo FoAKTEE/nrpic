@@ -131,3 +131,13 @@ Together 34.8 GB, as P61-4 predicted (below 0.03 TB each). All of `scratch/F-hil
 (batch 64's estimate 2580 plus 32.4 GiB; not measured). Thinnable intermediate files of ended chains
 unchanged (about 2290 GiB; batch 64 list); the two new runs hold none beyond the retention rule.
 The 80-M member, if allotted, adds below 0.03 TB (keep-rst 3).
+
+## Batch 76 update (2026-12-04 13:50 UTC; two chains entered, one processor test)
+
+Nothing deleted. Added or reserved:
+| entry | run | retention | size |
+|---|---|---|---|
+| q0177 F-m24r12-to80 (bin_m24r12 30-80 M) | F-20261204-133539-46cbefe | newest 3 (no named file; the start file stays in F-20261202-152136-83588e1) | 4.7-5.3 GB per restart file: below 16 GB plus outputs below 1 GB (P76-2) |
+| q0178 F-clump-alone-m2 (clump alone, 0-1600 M) | at dispatch | newest 3 | 0.97 GB per restart file: below 0.01 TB (P76-3e) |
+| clump-alone smoke test (processors) | F-20261204-133725-31ae175 | two restart files (t = 0, 1 M) | 1.95 GB (15 files hashed) |
+Below 0.02 TB in all; scratch/F-hills about 2635 GiB (batch 75's estimate plus these; not measured).

@@ -270,3 +270,25 @@ What G2 still lacks, item by item (CHECKLIST ids; card-hours [JUDGEMENT] from th
 Delta (decision 0087): every pair and passage deck of this track needs more than 38 GB on the card
 (24.4 MiB per slot for pair decks, 26.3 for passage decks; trees of 1422-4612 MeshBlocks); the clump
 alone fits one 40-GB card. What several cards need from core: outbox b75-delta-mpi-needs.
+
+## 11. State after batch 76 (2026-12-04 13:50 UTC, lead), written after the entries it reports
+
+- Decision 0088 item 4: the allotment toward G2 is 70 card-hours; the 80-M member is entered on this
+  machine. Entered: q0177 `F-m24r12-to80` (run F-20261204-133539-46cbefe), bin_m24r12 from hills.00012.rst
+  (t = 30 M) of F-20261202-152136-83588e1 to tlim 80, bc-ak05-gpu, chain of 12 segments (reserve 11.8),
+  keep-rst 3 with no named file, priority 5; P76-1 (P60-1 as written: 5 deg, 0.15 M at every sample to
+  80 M; first separation minimum within 2 M and 0.15 M of bin_m16's 73.9 M, 3.120 M) and P76-2 (cost,
+  disk) committed first (46cbefe1e).
+- Clump alone (4.4; C4, C8): deck `clump_alone/inputs/clump_alone_m2.athinput`, IC and processor smoke
+  test F-20261204-133725-31ae175 (P76-3a met, 400 MeshBlocks), reader `clump_alone/scripts/read_clump.py`
+  (F-20261204-134113-c816cb0). First member entered: q0178 `F-clump-alone-m2` (core-v0.13 card build, 1e4
+  particles, M/2, 0-1600 M, cap 2 card-hours, keep-rst 3), prediction P76-3 with the rule for C8 fixed
+  before the run. Two chains of this owner in Slurm and the queue: the rule's limit.
+- Budget: 53.02 used, 13.8 reserved (11.8 + 2.0), 3.18 free of 70.
+- `stage/G2/EVIDENCE.md` and `OPEN.md` written as the package stands; OPEN lists what a fresh verifier
+  must be given.
+
+What G2 still lacks, item by item: OPEN.md sections 1-3. In order: (1) read q0177 against P76-1 (decides
+C7 and the shape of G2); (2) read q0178 against P76-3; then the 1e5-particle member (about 1-2 card-hours,
+fits the 3.18 free if q0177 ends below its cap) if C8 is undecided; (3) C9 first clump passage, the gauge
+leg and the M/4 clump member do not fit the allotment beside them; (4) the package items without cards.

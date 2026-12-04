@@ -1,25 +1,36 @@
 # Re-verification: F-hills G2
 
-`harness/bin/nrpic-stage verify F-hills G2` on 2026-12-04T11:56:27Z, clean export of commit `68246372b516` in `scratch/F-hills/tmp/stage-verify/F-hills-G2-6824637-20261204T115510Z`. Result: **PASS**.
+`harness/bin/nrpic-stage verify F-hills G2` on 2026-12-04T13:43:30Z, clean export of commit `85fb8f4ef2f7` in `scratch/F-hills/tmp/stage-verify/F-hills-G2-85fb8f4-20261204T134319Z`. Result: **FAIL**.
 
 | Check | Result | Message |
 |---|---|---|
-| clean | PASS | worktree clean (outside the stage directory being assembled) |
+| clean | FAIL | 2 uncommitted paths: commit them first (tracks/F-hills/DISK.md, tracks/F-hills/stage/REVIEW-wave3.md) |
 | sync | PASS | main is merged into the branch |
-| export | PASS | clean export of 68246372b516 (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-6824637-20261204T115510Z/tree |
+| export | PASS | clean export of 85fb8f4ef2f7 (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-85fb8f4-20261204T134319Z/tree |
 | size | PASS | no committed file of the track above 5 MB |
 | note | PASS | tracks/<ID>/note/main.tex present |
-| package | WARN | stage/G2/ lacks EVIDENCE.md, OPEN.md (decision 0012; STAGE_REPORT.md comes from `report`); scoping text: novelty/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
+| package | PASS | EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: novelty/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016) |
 | note-pdf | PASS | note/main.pdf committed after the last .tex change |
 | style | PASS | 2 style copies equal harness/style/SHA256SUMS (czstyle.py, paperfig.py) |
 | fig-script | PASS | 15 figures, each with its script |
 | min-figs | PASS | 3 schematics and 12 data figures (brief 13.4 asks at least 1 and 5 at G2) |
-| runs | PASS | 317 run manifests finished (78 hand-written, read as decision 0012 allows); failures of 3 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded |
+| runs | FAIL | 1 of 320 runs have problems; 3 waived |
 | runs-waived | WARN | failures of the manifest check waived: 3 runs named in main's coord/WAIVERS.md (decision 0019 item 6): F-20261115-173719-923135a: outputs moved into the run directory after the run finished; data unchanged (decision 0021); F-20261115-181805-f9c3473: outputs moved into the run directory after the run finished; data unchanged (decision 0021); F-20261115-182100-613c9c6: outputs moved into the run directory after the run finished; data unchanged (decision 0021) |
 | run-notes | WARN | 78 runs read with defaults or not fully re-verifiable (nrpic-run lint) |
-| checksums | WARN | 4923 output files: 84 hashed again (bytes read, 8.3 MB), 4839 taken from the cache (2800.02 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
-| status | PASS | STATUS.md has 39 lines |
+| checksums | WARN | 4942 output files: 4 hashed again (bytes read, 0.1 MB), 4938 taken from the cache (2801.98 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte |
+| status | PASS | STATUS.md has 57 lines |
 | rerun | WARN | re-run skipped (--no-rerun) |
+
+## runs
+
+```
+{
+ "F-20261204-133539-46cbefe": [
+  "status is submitted: not finished (nrpic-run finish)",
+  "missing /data/haiyangw/nrpic/scratch/F-hills/F-20261204-133539-46cbefe/sha256sums.txt"
+ ]
+}
+```
 
 ## runs-waived
 
@@ -172,10 +183,10 @@
 
 ```
 {
- "rehashed_files": 84,
- "rehashed_bytes": 8269487,
- "cached_files": 4839,
- "cached_bytes": 2800023954176,
+ "rehashed_files": 4,
+ "rehashed_bytes": 131710,
+ "cached_files": 4938,
+ "cached_bytes": 2801981972966,
  "full": false,
  "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
  "notes": []

@@ -1,15 +1,15 @@
 {
   "track": "F-hills",
   "gate": "G2",
-  "commit": "68246372b51609eb68941e5d8b27fed3b96c5fd6",
-  "verified_utc": "2026-12-04T11:56:27Z",
-  "export": "/data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-6824637-20261204T115510Z",
-  "result": "PASS",
+  "commit": "85fb8f4ef2f7902379c420b9a35f363978d2bdc6",
+  "verified_utc": "2026-12-04T13:43:30Z",
+  "export": "/data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-85fb8f4-20261204T134319Z",
+  "result": "FAIL",
   "checks": [
     {
       "check": "clean",
-      "status": "PASS",
-      "message": "worktree clean (outside the stage directory being assembled)",
+      "status": "FAIL",
+      "message": "2 uncommitted paths: commit them first (tracks/F-hills/DISK.md, tracks/F-hills/stage/REVIEW-wave3.md)",
       "detail": null
     },
     {
@@ -21,7 +21,7 @@
     {
       "check": "export",
       "status": "PASS",
-      "message": "clean export of 68246372b516 (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-6824637-20261204T115510Z/tree",
+      "message": "clean export of 85fb8f4ef2f7 (HEAD) in /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify/F-hills-G2-85fb8f4-20261204T134319Z/tree",
       "detail": null
     },
     {
@@ -38,8 +38,8 @@
     },
     {
       "check": "package",
-      "status": "WARN",
-      "message": "stage/G2/ lacks EVIDENCE.md, OPEN.md (decision 0012; STAGE_REPORT.md comes from `report`); scoping text: novelty/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016)",
+      "status": "PASS",
+      "message": "EVIDENCE.md, OPEN.md, CHECKLIST.md present (decision 0012); scoping text: novelty/scope/SCOPE.md; no verifier's report yet (VERIFIER.md, decision 0016)",
       "detail": null
     },
     {
@@ -68,9 +68,14 @@
     },
     {
       "check": "runs",
-      "status": "PASS",
-      "message": "317 run manifests finished (78 hand-written, read as decision 0012 allows); failures of 3 runs waived by coord/WAIVERS.md (decision 0019), output checksums verified where recorded",
-      "detail": null
+      "status": "FAIL",
+      "message": "1 of 320 runs have problems; 3 waived",
+      "detail": {
+        "F-20261204-133539-46cbefe": [
+          "status is submitted: not finished (nrpic-run finish)",
+          "missing /data/haiyangw/nrpic/scratch/F-hills/F-20261204-133539-46cbefe/sha256sums.txt"
+        ]
+      }
     },
     {
       "check": "runs-waived",
@@ -381,12 +386,12 @@
     {
       "check": "checksums",
       "status": "WARN",
-      "message": "4923 output files: 84 hashed again (bytes read, 8.3 MB), 4839 taken from the cache (2800.02 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
+      "message": "4942 output files: 4 hashed again (bytes read, 0.1 MB), 4938 taken from the cache (2801.98 GB); a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again; --full reads every byte",
       "detail": {
-        "rehashed_files": 84,
-        "rehashed_bytes": 8269487,
-        "cached_files": 4839,
-        "cached_bytes": 2800023954176,
+        "rehashed_files": 4,
+        "rehashed_bytes": 131710,
+        "cached_files": 4938,
+        "cached_bytes": 2801981972966,
         "full": false,
         "meaning_of_a_cached_entry": "a checksum taken from the cache proves unchanged size and modification time since it was hashed, not bytes read again",
         "notes": []
@@ -395,7 +400,7 @@
     {
       "check": "status",
       "status": "PASS",
-      "message": "STATUS.md has 39 lines",
+      "message": "STATUS.md has 57 lines",
       "detail": null
     },
     {

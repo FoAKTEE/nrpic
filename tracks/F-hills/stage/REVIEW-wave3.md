@@ -600,3 +600,18 @@ No helper package finished since batch 64. Checked by the lead from artefacts:
   deck (memory per slot depends on the deck kind).
 - Not entered: the 80-M member (asked of orch; decision 0075 item 9).
 - G0 and G1 are signed. G2 is not complete (PLAN section 10).
+
+## Batch 76 (2026-12-04, lead session; no helper packages)
+
+No helper package finished since batch 75 (no package session of this owner ran in between). Checked by
+the lead from artefacts:
+- Before the 80-M entry: the start file hills.00012.rst exists (5192132429 bytes, 17:33 PST 2026-12-03)
+  and the parent's last tracker row is at 29.99999999997817 M; the build bc-ak05-gpu, the deck and the
+  wrapper have the sha256 of q0162 and q0129 (2512c8d5..., 9e8153c0..., 4e67e306...). The resume form is
+  the one q0129 used (B12 continued from R12's file 6 and wrote files 7 onward).
+- The clump-alone smoke test (F-20261204-133725-31ae175) read by a new registered reader
+  (F-20261204-134113-c816cb0): the particle sum equals make_ic's M0 (1.030106488), the central lapse
+  is within 3.1e-4 of make_ic's alpha_c (0.80939 against 0.80908; why it differs is not
+  tested: alpha_probe may sample a cell centre rather than r = 0 [TO VERIFY]), and the profile's end radius equals rbar_s (8.94 M). fig_clump.png read.
+- Verdicts: P76-3a MET. P76-1, P76-2 and P76-3 wait for q0177 and q0178.
+- G0 and G1 are signed. G2 is not complete (EVIDENCE.md, OPEN.md, PLAN section 11).
