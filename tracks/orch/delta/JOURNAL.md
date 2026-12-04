@@ -862,3 +862,10 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   that ("never delete what you did not create"), which is weaker than the user's rule (nothing on disk is
   deleted without the user's word). Rule tightened: no agent deletes any file, its own included; leave it
   and list it in the report; ulimit -c 0 before runs. All running agents told.
+
+## 2026-12-04 12:02 CST, entry 39: the user's answer on deletions
+
+- The user: "no, you can delete those, I am just asking". Entry 38's tightening reverted to a middle rule:
+  agents may delete their own temporary files (core dumps, probe scripts, their own redundant queue tasks)
+  and say so in their report; never other agents' files, registered run outputs, results or data.
+  scratch/orch/tmp/nbprobe.py (the screen agent's probe) deleted. Agents told.
