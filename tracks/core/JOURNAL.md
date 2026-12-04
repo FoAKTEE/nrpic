@@ -5290,3 +5290,28 @@ Prediction (mine, now):
 Refuted: P75-1 by one differing byte; P75-2 by a part after the slice above 10 yardsticks; P75-3 by a slice part above
 both 4 ulp and 10 Y2; P75-4 by a column above 10 yardsticks. Consequence fixed now: K1 failed, or a K2 part that holds
 neither as written nor by (i) nor (ii) -> HELD FOR RULING, no merge.
+
+### Outcome of q0176, judged as written (03:52 PST): run core-20261204-114835-c4949e4 (`card_judge.py`)
+
+Checked first that the card runs are what the clauses assume: each `*_r2` log reads "Number of parallel ranks = 2", 4
+MeshBlocks per rank, "box sums in the fixed order ..., 2 MPI ranks, files written by rank 0", `CUDA_VISIBLE_DEVICES=0`,
+A100 80GB, peak 1232 MiB; each `*_r1` is the MPI card build on one rank started without mpirun.
+
+**Every clause holds AS WRITTEN; nothing needs a standing rule.**
+- K1 HELD 3 of 3: two ranks sharing the card write the 8 (SR1, US0) and 12 (UT0) output files of one rank byte for byte.
+- K2 HELD as written in 72 of 72 field parts and every history column (41, 41, 54 columns); the amended form holds as
+  well and no part holds by the 4-ulp floor alone. At the slice the card EQUALS the processor twin bit for bit in SR1 and
+  US0 (D = 0 in all 16 parts) and in UT0 phi, Pi, chi, K; UT0 gxx D = 4.0e-10 of the rms against Y2 = 8.1e-10 (D/Y 0.50),
+  gxy, Axx, Axy below 7e-16 of the rms. After 50 steps D/Y 0.0013 to 0.85 (SR1), 0.0013 to 1.11 (US0, Axx), 0.0014 to
+  0.96 (UT0, Axy); the largest D 3.8e-7 of the rms (SR1 Axx; Y2 5.2e-7). Histories: largest D/Y 0.79 (SR1 `.sf.hst`
+  column 9), 1.75 (US0 `.sf.con.hst` column 14, 8.5e-7 against 4.9e-7), 1.17 (UT0 `.sf.hst` column 9).
+- K3 HELD: six runs status 0, dumps written (`MpiLockstepSame` found one lockstep state on both ranks).
+Figure `fig_card.png` of the judge run looked at: after 50 steps every red card point sits on or below the green
+no-contraction yardstick, the blue step yardstick above both for phi, chi, K; nothing near the 1e-13 floor line
+(the legend of the first panel covers one marker: cosmetic).
+Predictions: P75-1 HELD; P75-2 the clause part HELD (no failure even at the slice) but my range [0.05, 5] FAILED at
+its low end (D/Y 0.0013 to 0.0067 for chi and Pi and phi of US0/UT0: the step yardstick Y1 of chi is 6e-6, a field
+the step moves much more than the contraction does); P75-3 HELD (trivially: no part needed it; Axx, Axy of UT0 differ
+by less than the floor and also hold as written); P75-4 HELD (largest D/Y 1.75).
+Consequence fixed at 03:50: K1 and K3 held, every K2 part held -> step (3) of the batch (merge, builds, regression,
+tests, publish), and the release file's first line follows from those tests.
