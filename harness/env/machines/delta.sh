@@ -48,6 +48,9 @@ PARTITION=gpuA100x4
 # gpu_batch.sh reads the account and the memory from SBATCH_*; submit_chain.sh removes SBATCH_*
 # before it submits and takes them from SLURM_EXTRA, which it keeps in chain/config.
 CPUS=16
+# cores at a time per owner for local runs of nrpic-run (replaces anta's 6 of decision 0006; on Delta
+# a local run uses what its Slurm job asked for, HANDOFF-DELTA.md section 4 item 4)
+NRPIC_CORES_PER_OWNER=512
 SBATCH_ACCOUNT=bfvt-delta-gpu
 SLURM_ACCOUNT=bfvt-delta-gpu
 SBATCH_MEM_PER_NODE=60G

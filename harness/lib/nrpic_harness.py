@@ -546,6 +546,18 @@ def budget_table(wt, with_source=False):
             changed = True
         if changed:
             sources.append(name)
+    # A cluster's machine file may replace the core allotment, which was sized for anta's 144 shared
+    # cores (HANDOFF-DELTA.md section 4 item 4: on Delta "what the job asked for").
+    try:
+        mpath = machine_file(wt)
+        per = read_machine_file(mpath, {}).get("NRPIC_CORES_PER_OWNER", "")
+    except (HarnessError, OSError):
+        per = ""
+    if per.isdigit():
+        table.setdefault("orch", {"gpu_hours": 0.0, "cores": int(per)})   # orch has no row in 0006
+        for row in table.values():
+            row["cores"] = int(per)
+        sources.append(f"{os.path.basename(mpath)}: NRPIC_CORES_PER_OWNER={per}")
     return (table, sources) if with_source else table
 
 
