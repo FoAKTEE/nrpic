@@ -582,3 +582,69 @@ Predictions: sigma[Cbar_l] 0.1291 and 0.1491 (measured 0.12906, 0.14903); nu_c a
 4.872). All within 0.1 per cent: linear theory scales exactly, as it must. var(Cbar_l)/P_max = 1.1106 / 1.1113.
 Shell factors table against model 1.5e-8; freeze 4.0e-3. Files: `inputs/p1.5e-2/`, `inputs/p2e-2/`, four decks,
 `results/m1_build_ext.json`, and the six amplitudes merged in `results/m1_build.json`.
+
+## Entry 11 (2026-12-04 10:20 CST): outcomes: background at 1.5e-2 and 2e-2, the corrected one-patch reference at six amplitudes, the tilt test, the figures
+
+Runs: homogeneous code runs and reading `orch-20261204-154924-e8b0261` (exit 0; `results/bg_check_ext.json`,
+`fig/fig_bg_runs_ext.png`); corrected reference `orch-20261204-154508-6fa01bf` (1e-3 to 1e-2) and
+`orch-20261204-154849-60e9037` (1.5e-2, 2e-2, and the tilt test in `tilt/`), merged with the v1 schema into
+`results/onepatch_m1.json` (run ids in `results/onepatch_m1.runid`; first version kept as
+`results/onepatch_m1_v1.json`; tilt test `results/onepatch_m1_tilt.json`); figures `orch-20261204-161048-e348344`
+(a first try `orch-20261204-160904-6757665` FAILED with a KeyError: I had put a run-id key into the merged json,
+which would also have broken other readers; removed) and `orch-20261204-161344-4ad22ef` (test figure redrawn
+from the json of run `orch-20261204-141822-3921fc1`, nothing rerun). I ran three steps at once (16 + 16 + 4
+cores) from 09:49 to 10:07 on the shared node: more than the 16 of my brief; noted.
+
+- **P-M1-11, code background: PASSED.** max |eta_run - eta_input| = 1.29e-6 and 1.43e-6 at the 128^3 step,
+  2.4e-7 and 2.3e-7 at the 256^3 step (prediction below 1.5e-6; criterion 1e-3); N at tlim = N_f to 2.2e-8.
+- **P-M1-13, corrected reference: PASSED, with one case 0.8 per cent outside my band.** Tail over the pure map
+  at x = 4, 5.5, 7, 8, 8.5, 10, all twelve cases: 0.978 to 1.028 (was 0.92 to 1.00), no trend with x. Prediction
+  +-2 per cent at x <= 8: eleven cases inside; 5e-3 at n_max 64 reads 1.024 and 1.028 at x = 5.5 and 8 (s.e. 0.8
+  per cent; the entries of one case share their sample). Mean weights 0.9987 to 1.0023 +- 0.0024.
+- **Tilt test: PASSED.** P_max = 1e-2, n_max 64, tilts 0, 3, 5, 7, 9 against 0, 2, 4, 6, 8: the tail at x = 4, 6,
+  8, 10 is 2.200e-4, 4.205e-7, 3.831e-10, 2.615e-13 against 2.196e-4, 4.219e-7, 3.806e-10, 2.609e-13:
+  z = -0.2, +0.3, -0.6, -0.2. Mean weight 0.9997 +- 0.0026.
+- **P-M1-12, new amplitudes: PASSED.** nu_c (map, averaged) 5.164 / 5.219 and 4.472 / 4.520 (predicted 5.16 /
+  5.22, 4.47 / 4.52). Skewness 0.247 / 0.264 and 0.303 / 0.308 (1.5 sigma = 0.251 / 0.256, 0.289 / 0.296).
+  Trapped patches at 2e-2: 1571 (n_max 64; predicted 1600 +- 300) and 910 (n_max 32; predicted 900), weighted
+  probability 1.66e-24 and 1.6e-25 (predicted Q(10.15) = 1.6e-24); at 1.5e-2: 10 and 5 paths (predicted about
+  10), 3e-32 and 3e-33. The pole of the map is where the argument puts it: zeta_G = 2.
+
+The corrected reference (tilts 0, 2, 4, 6, 8 x 1e5 patches; sigma = 0.01; lattice density of states; kick at
+the end of the step; n_max = 64 unless said):
+
+| P_max | sigma_lin (32 / 64) | skewness | P(x > 4) | P(x > 6) | P(x > 8) | Gaussian at 8 | P(8)/map |
+|---|---|---|---|---|---|---|---|
+| 1e-3 | 0.04304 / 0.04399 | 0.063 | 6.26e-5 | 9.05e-9 | 1.02e-13 | 6.2e-16 | 0.993 |
+| 2e-3 | 0.06091 / 0.06226 | 0.088 | 8.10e-5 | 2.06e-8 | 6.44e-13 | | 0.988 |
+| 5e-3 | 0.09633 / 0.09847 | 0.146 | 1.32e-4 | 9.42e-8 | 1.74e-11 | | 1.028 |
+| 1e-2 | 0.13628 / 0.13930 | 0.213 | 2.20e-4 | 4.22e-7 | 3.81e-10 | | 1.004 |
+| 1.5e-2 | 0.16699 / 0.17070 | 0.264 | 3.12e-4 | 1.19e-6 | 2.97e-9 | | 1.005 |
+| 2e-2 | 0.19285 / 0.19713 | 0.308 | 4.14e-4 | 2.59e-6 | 1.36e-8 | | 0.991 |
+
+(x = (zeta - <zeta>)/sigma_lin; s.e. 0.7 to 0.9 per cent.) nu_c with and without the map (mean profile
+conditioned on Cbar_l(0; r0); n_max 32 / 64):
+
+| P_max | averaged, Gaussian | averaged, map | shell delta_c(q), Gaussian | shell delta_c(q), map | shell 0.587, Gaussian | shell 0.587, map | Q_Gauss(nu_c averaged map) |
+|---|---|---|---|---|---|---|---|
+| 1e-3 | 26.51 / 26.69 | 20.02 / 20.23 | 26.17 / 24.84 | 21.58 / 21.37 | 21.81 / 21.89 | 19.77 / 19.81 | 2e-89 |
+| 2e-3 | 18.74 / 18.87 | 14.15 / 14.30 | 18.52 / 17.57 | 15.27 / 15.10 | 15.42 / 15.47 | 13.98 / 14.00 | 1e-45 |
+| 5e-3 | 11.85 / 11.93 | 8.95 / 9.04 | 11.72 / 11.11 | 9.66 / 9.55 | 9.75 / 9.78 | 8.84 / 8.85 | 1.8e-19 |
+| 1e-2 | 8.38 / 8.44 | 6.33 / 6.39 | 8.29 / 7.86 | 6.83 / 6.76 | 6.89 / 6.92 | 6.25 / 6.26 | 1.2e-10 |
+| 1.5e-2 | 6.84 / 6.89 | 5.16 / 5.22 | 6.77 / 6.42 | 5.58 / 5.52 | 5.63 / 5.65 | 5.10 / 5.11 | 1.2e-7 |
+| 2e-2 | 5.92 / 5.97 | 4.47 / 4.52 | 5.86 / 5.56 | 4.83 / 4.78 | 4.87 / 4.89 | 4.42 / 4.43 | 3.9e-6 |
+
+The map changes sigma-independent profile numbers only: at the averaged threshold with the map
+r_m k_p = 2.35 (2.44 Gaussian), C(r_m) = 0.591 (0.639), zeta(0) = 0.74 (0.82), q = 8 (16 to 20). The nu_c with
+the map are unchanged by the step correction (they do not use the Monte Carlo). They remain an ESTIMATE: a
+local map applied to a mean profile.
+
+Figures seen. `fig_sigma`: six amplitudes on one curve in all panels, the third panel's label now inside
+("C(r) (solid), zeta_bar(r) (dotted) at nu_c"). `fig_onepatch_m1`: six tails fan out above the Gaussian, points
+on the map's lines down to 1e-19; the medians follow the black curve up to zeta = 5.8 at zeta_G = 1.9 (2e-2);
+residual flat at -0.4 to -1.2 per cent except the last two bins of 2e-2 (S1 = 9.6 to 10.1, at the pole), which
+fall to -2.7 per cent and off the panel: there the bin holds trapped paths and the map is vertical.
+`fig_onepatch_tests`: third panel's label inside, title added; content as in entry 6.1 (data of the run with
+the kick at the start: the red squares at 0.997 to 0.9985 ARE the step bias). `fig_bg_runs_ext`: two eta curves on
+the dotted input, error below 1.5e-6 with the 256^3-step curves a factor 5 lower, 1e-3 line three decades
+above. `fig_background`, `fig_spectra`: six curves, nothing new.
