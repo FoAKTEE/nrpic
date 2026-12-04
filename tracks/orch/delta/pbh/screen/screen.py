@@ -351,6 +351,8 @@ def run(a):
     bt = Batched(S, a.device, a.threads)
     firsts = [a.seed0 + c for c in range(0, a.nseed, a.chunk)]
     mine = [(k, f) for k, f in enumerate(firsts) if k % wn == wi]
+    if a.reverse:                      # card workers start from the far end, processor workers from the near one
+        mine = mine[::-1]
     self_check(bt, S, [a.seed0, a.seed0 + a.nseed // 2, a.seed0 + a.nseed - 1])
     t_all, done = time.time(), 0
     for k, first in mine:
@@ -525,6 +527,7 @@ def main(argv=None):
     p.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
     p.add_argument("--threads", type=int, default=None)
     p.add_argument("--worker", default="0/1")
+    p.add_argument("--reverse", action="store_true", help="take the chunks from the last one down")
     p.add_argument("--stop-after", type=float, default=0.0, help="start no new chunk after this many seconds")
     p = sub.add_parser("merge")
     p.add_argument("dir")

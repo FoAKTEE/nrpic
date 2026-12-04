@@ -3,6 +3,8 @@
 #   screen_cards.sh OUT <screen.py run arguments without --out, --worker, --device>
 # Cards: those of CUDA_VISIBLE_DEVICES, else all of nvidia-smi. Each worker sees ONE card (fastdraws needs
 # that). Resumable: finished chunks are skipped; with STOP_AFTER (seconds) no new chunk is started after it.
+# SCREEN_WORKER=i/n overrides the worker (several one-card tasks of the card queue); SCREEN_REVERSE=1 takes the
+# chunks from the far end (processor workers start at the near end).
 # No srun or sbatch inside (safe under nrpic-run and inside a batch job).
 set -uo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); out=$1; shift
@@ -14,7 +16,7 @@ nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader
 pids=()
 for ((i = 0; i < nc; i++)); do
   CUDA_VISIBLE_DEVICES=${cards[$i]} NUMBA_NUM_THREADS=2 "$here/run_step.sh" screen.py run "$@" --out "$out" --device cuda \
-    --batch "${SCREEN_BATCH:-16384}" --worker "$i/$nc" ${STOP_AFTER:+--stop-after "$STOP_AFTER"} > "$out/card_${cards[$i]}_$(hostname -s)_$$.log" 2>&1 &
+    --batch "${SCREEN_BATCH:-16384}" --worker "${SCREEN_WORKER:-$i/$nc}" ${SCREEN_REVERSE:+--reverse} ${STOP_AFTER:+--stop-after "$STOP_AFTER"} > "$out/card_${cards[$i]}_$(hostname -s)_$$.log" 2>&1 &
   pids+=($!)
 done
 rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done
