@@ -12,7 +12,7 @@
 #       Track A's peak runs (problems/cosmo_amr/peak_amr.athinput).  alpha = a = 1 + t on the background.
 # Mesh: root 64^3 (7 cells per r_m), blocks 16^3, four static levels about the peak with half widths
 #       2.3, 1.725, 0.8625, 0.43125 r_m; spacings r_m/14, /28, /56, /111.  687 blocks, 2.8e6 cells.
-# Clock: R_m H = 1 at a = R_m/r_m x 10 (about a = 14 to 15, t = 13 to 14); tlim = 60 is 6 r_m of
+# Clock: R_m H = 1 at a = 10 R_m/r_m = 18.1 (above, t = 17.1) and 12.6 (below, t = 11.6); tlim = 60 is 6 r_m of
 #       conformal time (sound radius 3.5 r_m against the half box 4.6 r_m).
 # Overrides per run: problem/id_file, job/basename, time/tlim.
 
@@ -156,7 +156,7 @@ flow_iterations_0 = 400
 flow_alpha_beta_const_0 = 1.0
 hmean_tol_0       = 1.0e30   # see the note in problems/cosmo_amr/peak_amr.athinput
 mass_tol_0        = 1.0e-5
-start_time_0      = 10.0     # before the peak scale re-enters (t about 13); nothing can be trapped earlier
+start_time_0      = 10.0     # before the peak scale re-enters (t = 17 above threshold); nothing is trapped earlier
 stop_time_0       = 1000.0
 verbose           = false
 diagnostics       = true

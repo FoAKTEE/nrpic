@@ -413,3 +413,39 @@ the 256^3 file only for the peak above threshold. Rerun with 256^3 for both. Pre
 written again (above 64, above 256, below 64) have the checksums of the first run (the writer is
 deterministic at 8 threads); below threshold from the 256^3 file the finest-level residual at the centre
 is below 5e-3 (above gave 5.6e-3; the profile is less steep).
+
+## 2026-12-04 12:10 CST, entry 10: outcome of the predictions of entry 9
+
+Runs orch-20261204-180303-bdc4627 (round trip, transfer function, F2, F3; code at 1b611c990) and
+orch-20261204-180603-5e3c97f (F6, first; same code). Figure `fig/fig_transfer.png` (looked at: the two
+routes for mu = 0 lie on each other; mu = 1 leads in phase by about 0.4 in x at the first maximum; phi
+and the lapse perturbation of mu = 0 keep oscillating with amplitude of order zeta after entry).
+
+| Clause | Outcome |
+|---|---|
+| P-W1, bit for bit | HOLDS: 19 arrays on a (5, 6, 7) mesh of random numbers read back identical; rewritten file has the same sha256; psi, K, alpha, Ahat stretch byte-identical to `nrp_io.write_fields` (NRCOSMO1); first index fastest confirmed on the bytes. |
+| P-W1, size 32 + 160 N | **FAILS as foretold in the note**: 31952 = 32 + 152 x 210 bytes; the draft's count of 20 arrays is wrong, there are 19. |
+| P-T1, two routes within 2e-3 | HOLDS with a wide margin: largest difference 3.7e-7 (units of zeta) over 0.05 <= x <= 20. (Starting from the conformally flat variant of the data instead would differ by 1.2e-3.) A = phi - phi_i to 1e-15 for mu = 0. |
+| P-T2, maximum 2.5 to 5 at 2 < x < 5 | HOLDS: delta/zeta = +4.252 at x = 4.75; then -4.053 at x = 10.60, +4.023 at x = 16.13. At x = 1: 0.4283. |
+| P-T3, phi drifts by 3e-3 to 3e-2 by x = 0.3 | HOLDS: phi/phi_i - 1 = -5.6e-4 (x = 0.1), -9.2e-3 (x = 0.3), -0.107 (x = 1). So the F3 clause "zeta read from chi constant to 1e-4 until k/(aH) = 0.3" is wrong as a relative statement (the true drift is 92 times larger) and true only in absolute terms for amplitude 1e-3 (9.2e-6). It should read: phi follows the table within 1 per cent of its change. |
+| P-T4, mu = 1 differs by more than 1 per cent | HOLDS: 21 per cent of the maximum (first maximum 4.145 at x = 4.33 instead of 4.252 at 4.75). The F3 reference is gauge specific; the table for mu = 0 is `c1_inputs/transfer_mu0.txt`, for mu = 1 `transfer_mu1.txt`. |
+| P-F3, spectral constraints below 1e-8 | HOLDS: 7e-11 and 2e-15 (32 cells), 1.5e-10 and 7e-15 (64). |
+| P-F3, fourth-order residuals fall by 16 | HOLDS: 15.94 (Hamiltonian) and 15.95 (momentum): 9.9e-5 to 6.2e-6 and 4.9e-5 to 3.1e-6. Second order: 3.98 and 3.99 (1.3e-2 to 3.2e-3); sixth order: 63.6 (8.1e-7 to 1.3e-8). These are the numbers the code should show on the initial slice for its own stencil order. |
+| P-F6a, root 64^3 data below 1e-3 | **FAILS above threshold**: 2.4e-2 (Hamiltonian), 5.4e-2 (momentum), 0.63 of the rms source at the worst point; 5.2e-5 and 2.1e-4 at 128^3. HOLDS below threshold: 6.5e-5 and 1.3e-4. At C_m = 1.2 delta_c = 0.587 the profile is close to the type-II limit 2/3 (central zeta 1.47, psi up to 2.08) and 7 cells per r_m do not carry it. |
+| P-F6b, file on the root mesh, cubic interpolation: more than 1 per cent on the finest level | HOLDS: fourth-order Hamiltonian residual in a 32^3 interior patch of level-4 spacing at the centre, relative to the local rms source: 0.16 (above), 0.079 (below) from the 64^3 file; momentum 0.11 and 0.038. On level 2 at the centre 0.062; at r_m 0.058. |
+| P-F6b, the same from a 256^3 file below 1e-3 | **FAILS on the finest level**: 5.6e-3 (momentum 1.9e-3); holds on level 2 (1.8e-4 at the centre, 6.5e-5 at r_m). From a 128^3 file: 3.6e-2 on level 4, 7.6e-4 on level 2. The level-4 residual falls by 4.5 and 6.4 per doubling of the file mesh. |
+
+What this says about the draft (to be relayed; I do not edit the source):
+
+1. **Array count: 19, not 20.**
+2. **F3's zeta clause** as above.
+3. **The file-on-root clause is adequate for F2 to F5 and marginal for F6, and not adequate for V2 or a
+   production peak.** With the file on a 64^3 root the finest level starts with a Hamiltonian violation
+   of 8 to 16 per cent of the local perturbation source (1e-3 of the background term 16 pi rho_b), and
+   above threshold the root data themselves are off by 2 to 5 per cent. F6 asks only for a horizon at
+   +20 per cent and none at -20 per cent, which this very likely survives; a threshold to 1 per cent
+   does not. Proposed change of C1.2: the file mesh may be finer than the root mesh by a power of two
+   per direction (n_file = 2^p n_root, values at the cell centres of that finer mesh over the same box);
+   every MeshBlock, the root included, is filled by the same periodic cubic interpolation from the file
+   mesh. With p = 2 (256^3, 2.6 GB) the finest level of the F6 deck starts at 6e-3 and level 2 at 2e-4.
+   A quintic interpolation would be the alternative; not measured.
