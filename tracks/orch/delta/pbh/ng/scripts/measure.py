@@ -14,7 +14,9 @@ import json
 import os
 import sys
 
-import numpy as np
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):   # one thread per process: the
+    os.environ[_v] = "1"                                                    # parallelism is the pool's
+import numpy as np  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -68,8 +70,15 @@ def main():
                shells_nmodes=grid.nmodes, sel_bins={s: int(m.sum()) for s, m in sel.items()}, variables={})
     curves = dict(neff=grid.neff, tri=grid.tri, ntri=grid.ntri)
     lin = None
-    if a.linear and a.linear.startswith("m1:"):
+    if a.linear and a.linear.startswith("modes:"):
+        # the code's own linear mode functions at a dump (.modes record: n2, Re R, Im R, ...): P = |R|^2, L = 2 pi
+        rows = np.loadtxt(a.linear[6:])
+        lin = np.full(grid.nmax2 + 1, np.nan)
+        ok = rows[:, 0] <= grid.nmax2
+        lin[rows[ok, 0].astype(int)] = rows[ok, 1] ** 2 + rows[ok, 2] ** 2
+    elif a.linear and a.linear.startswith("m1:"):
         lin = C.m1_linear_pfine(a.linear[3:], grid.nmax2)
+    if lin is not None:
         curves["calp_linear"] = grid.calp(grid.power_shell(lin))
         linmod = grid.model(lin)
         out["sigma1_linear_gauss"] = {s: float(1 / np.sqrt(np.sum(linmod["t_local"][m] ** 2 / linmod["var"][m])))

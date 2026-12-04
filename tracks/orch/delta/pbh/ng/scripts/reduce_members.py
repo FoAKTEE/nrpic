@@ -20,7 +20,9 @@ import sys
 import time
 from multiprocessing import Pool
 
-import numpy as np
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):   # one thread per process: the
+    os.environ[_v] = "1"                                                    # parallelism is the pool's
+import numpy as np  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

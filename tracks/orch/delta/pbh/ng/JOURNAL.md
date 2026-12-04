@@ -157,3 +157,17 @@ of the 64 allowed).
 Predicted: (a) every member exits 0 after 584 cycles; (b) 8 dumps of 67 109 640 bytes, the last at tlim;
 (c) wall 75 to 95 s; (d) no guard stop at any amplitude (the largest box sigma is 0.14 at 1e-2; a guard stop
 would need a cell at chi <= 0). Refuted by any failed member: then that seed is reported, not replaced.
+
+Addendum to entry 4 (09:34, at the enqueue): the 256 tasks are named `41-ng-m1-s<seed>-p<tag>`, so the queue
+takes them seed by seed across the four amplitudes (a partial set is then balanced), not amplitude by
+amplitude as written above.
+
+## Entry 5 (2026-12-04 10:04): first validation run stopped by me (a driver fault, not a result)
+
+Run orch-20261204-153201-9146108 (validate.py, case m1:1e-2) was stopped by me after 30 min without output
+(`scancel` of its step 24978047.17; closed as stopped). Cause: nrpic-run starts the command with 16 threads
+per process (`--cores 16`), and validate.py runs 16 processes, so the 16 workers ran 16 BLAS threads each on a
+node that seven agents share (load 230 on 64 cores). My step was over its 16-core limit for half an hour.
+Fixes before the rerun: the scripts set OMP/OPENBLAS/MKL threads to 1 before numpy is imported; validate.py
+keeps one checkpoint file per member (`--ckdir`, under `scratch/orch/ng/ck/`), so that a lane ending on the
+hour loses nothing. The predictions of entry 3 are unchanged; no number of the stopped run was seen.

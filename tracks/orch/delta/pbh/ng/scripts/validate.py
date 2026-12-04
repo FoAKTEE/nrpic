@@ -14,7 +14,9 @@ import sys
 import time
 from multiprocessing import Pool
 
-import numpy as np
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):   # one thread per process: the
+    os.environ[_v] = "1"                                                    # parallelism is the pool's
+import numpy as np  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -40,6 +42,11 @@ def setup(case, n):
 def one(arg):
     seed, fnls, n = arg
     grid, pfine, kp = G["grid"], G["pfine"], G["kp"]
+    ck = os.path.join(G["ckdir"], f"{seed}.npz") if G.get("ckdir") else None
+    if ck and os.path.exists(ck):                       # resumable: a member already done by an earlier step
+        d = np.load(ck)
+        if list(d["fnl"]) == list(fnls):
+            return [(d["pf"][i], d["bs"][i], d["mo"][i]) for i in range(len(fnls))]
     rng = np.random.default_rng(seed)
     g = S.gaussian_field(n, C.BOX, pfine, rng, n2=G["n2"])
     out = []
@@ -50,6 +57,10 @@ def one(arg):
         for r in C.CL_RADII_KP:
             mom.append(E.moments(E.linear_filter_map(z, C.BOX, C.cl_kernel(r / kp))))
         out.append((grid.power_fine(zk), grid.bisum(zk), np.array(mom)))
+    if ck:
+        np.savez(ck + ".tmp.npz", fnl=np.array(fnls), pf=np.array([o[0] for o in out]),
+                 bs=np.array([o[1] for o in out]), mo=np.array([o[2] for o in out]))
+        os.replace(ck + ".tmp.npz", ck)
     return out
 
 
@@ -62,11 +73,15 @@ def main():
     ap.add_argument("--nproc", type=int, default=16)
     ap.add_argument("--n", type=int, default=128)
     ap.add_argument("--seed", type=int, default=7001)
+    ap.add_argument("--ckdir", default=None, help="directory of per-member checkpoints (kept across lane hours)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     fnls = [float(x) for x in a.fnl.split(",")]
     grid, pfine, kp = setup(a.case, a.n)
     G.update(grid=grid, pfine=pfine, kp=kp, n2=S.n2_grid(a.n))
+    if a.ckdir:
+        G["ckdir"] = os.path.join(a.ckdir, a.case.replace(":", "_") + f"_n{a.n}_s{a.seed}")
+        os.makedirs(G["ckdir"], exist_ok=True)
     t0 = time.time()
     with Pool(a.nproc) as pool:
         res = pool.map(one, [(a.seed + i, fnls, a.n) for i in range(a.members)], chunksize=1)
