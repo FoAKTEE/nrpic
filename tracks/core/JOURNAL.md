@@ -5345,7 +5345,7 @@ Refuted by: a conflict in athenak/src or a non-empty source diff; a failed build
 failed check of R3; any differing byte in R4. Consequence fixed now: any refutation -> RELEASE file "NOT RELEASED" (a
 build or regression defect) or "HELD FOR RULING" (a test outcome that a standing rule could restate), posted to orch.
 
-### Builds and R1 started; step 4 and step 5 prepared (04:00 PST)
+### Builds and R1 started; step 4 and step 5 prepared (03:56 PST)
 
 - Merge 1dd5d86ce: M0 HELD (conflict only in the q0176 manifest, kept this branch's closed copy; `git diff
   origin/core/sf-mpi HEAD -- athenak/src python scripts problems` empty; `HEAD:athenak/src` = 69166a4d).
