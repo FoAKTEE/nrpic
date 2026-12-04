@@ -176,3 +176,39 @@ vector; shell power per |n| class as in f1pair.py.
   of the reference dump h(+1) read directly within 1e-12; (T4) the four classes partition every shell. Refuted by any
   deviation above 1e-10.
 - The read is judged against entry 6 (a)-(d) as written; nothing in them is changed after the outputs exist.
+- Self-test outcome (run E-20261204-115336-33314b7, `fig_pair256_selftest.png` looked at: E and O on the diagonal
+  against the planted powers, every class-shell deviation below 1e-13): HOLDS. T1 P_E vs B 3.9e-14, P_O vs A 6.3e-15;
+  T2 the TT power of C 5.6e-35 against a smallest planted B power of 5.7e-8; T3 P(+) rebuilt 3.9e-15; T4 the four
+  classes partition all 463 shells (axis 16, diag 16, face 16, generic 444). A 16^3 dry check of the script ran
+  unregistered before it (same verdicts) and is not evidence.
+
+## entry-8 (2026-12-04 12:00 UTC, lead of E, batch 75): the 256^3 sign pair read against entry 6, as written
+
+Read: run E-20261204-115347-ede0262 (`pair256.py read` + `judge`; inputs the last dumps of USR256P, USR256M and the
+128^3 USR128S member of q0147, all at t = 10.437508874065651; `pair256.json`, `pair256_judge.json`, `fig_pair256.png`
+looked at). Shell powers per class to |n|^2 <= 16384 (256^3) and 4096 (128^3).
+- (a) HOLDS: both members rc 0, five lean dumps each with the sixteen names (entry 7).
+- (b) HOLDS: on the 648 face/generic class-shells with 16 < |n| <= 32 the 128^3 member's TT power over the 256^3 O
+  power is 465 (minimum) to 2637, median 2301, band ratio 2301; all 648 above 30, none below 10. The first-order part
+  of a scalar-only run is the stencil leak, and it falls by more than two orders of magnitude in power per halving
+  of the spacing on these shells.
+- (c) HOLDS: E on the four shells |n|^2 = 1, 2, 3, 4 equals the 128^3 member's TT power to 2.3e-4, 4.0e-4, 4.2e-5,
+  4.0e-4 (largest 4.0e-4 against the 10 per cent written). My reason for allowing 10 per cent (a stencil error of a
+  few per cent in the 128^3 source modes) did not show: the induced power of the lowest shells is the same on the
+  two meshes to 4e-4. Beyond the prediction: on the axis and body-diagonal classes to |n|^2 = 1024, where the static
+  leak vanishes, P_E(256)/P_TT(128) lies in 0.947-1.186 (axis) and 0.955-1.104 (diag) [not judged; read off the json].
+- (d) HOLDS: the first face/generic shell (in |n|) with O > E is |n|^2 = 553, |n| = 23.5 (generic), against about 11
+  for the Q < 8 crossover at 128^3 (entry 4): a move by 2.1 for a halved spacing. Below |n| = 32, 278 of 860
+  face/generic class-shells have O > E.
+- Seen in the figure, not predicted and not explained: E itself has a bump on face/generic shells at |n| ~ 20-32
+  (rising to about 1e-29 before the fall beyond |n| ~ 50, where no source pair of |n| <= 32 reaches); whether it is
+  the stencil leak of the second-order conformal factor (not inside sf_tt2, CLAUDE.md core-v0.13 "not done") or
+  induced power is not decided by this pair. No cause named.
+- What is claimed (decision 0074 item 4(b), as entry 6 wrote): E is the second-order response of the field equations
+  to the first-order fields of the coarse-grained mode set in geodesic slicing, with its power per shell in the code's
+  gauge; it is not called the scalar-induced GW spectrum. On the lowest shells and on the axis/diagonal classes it is
+  the same at 128^3 and 256^3 (to 4e-4 and to 0.95-1.19 respectively); on face/generic shells above |n| ~ 11 the
+  128^3 TT power is the first-order leak and the 256^3 pair separates E from it out to |n| = 23.5.
+- Cost: 32.2 min of card per member (16:55:48-17:28:00 and 09:40:46-10:12:59 PST), 1.07 card-hours for the pair
+  (requested 2.0; entry 6 expected 0.6 each); peak card memory 19243 MiB each (athena.log footer). Disk 17.92 GB per
+  member, of which 2 x 3.24 GB restart files (entry 6 counted the dumps only, 10.7 GB).
