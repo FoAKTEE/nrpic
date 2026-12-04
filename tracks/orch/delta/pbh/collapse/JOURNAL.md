@@ -364,9 +364,10 @@ Phi - That/y. A driven oscillator at its own frequency, with a drive falling as 
 ### (ii) Predictions (before any run)
 
 - **P-W1 (round trip).** A file written by `nrcosmo2.write` and read by `nrcosmo2.read` gives back all
-  20 arrays bit for bit (sha256 of the bytes equal), size 32 + 160 n1 n2 n3 bytes; and the first 32 +
-  72 n^3... no: the first three arrays and Ahat written through `cosmo/ic/nrp_io.write_fields` as NRCOSMO1
-  are byte-identical to the corresponding stretch of the NRCOSMO2 file (same ordering convention).
+  20 arrays bit for bit (sha256 of the bytes equal), size 32 + 160 n1 n2 n3 bytes; and psi, K, alpha,
+  Ahat written through `cosmo/ic/nrp_io.write_fields` as NRCOSMO1 are byte-identical to bytes 32 to
+  32 + 72 n1 n2 n3 of the NRCOSMO2 file (same ordering convention, on a non-cubic mesh with distinct
+  values in every cell).
 - **P-T1.** The two routes agree on delta/zeta within 2e-3 (absolute, in units of zeta) for
   0.05 <= x <= 20; the difference is the decaying mode of the data, of relative size (4/15) x_i^2 = 7e-4.
   Refuted above 1e-2: then one derivation is wrong and no table goes out.
@@ -395,3 +396,14 @@ Phi - That/y. A driven oscillator at its own frequency, with a drive falling as 
   steps: 7.6e9 cell updates. At 2e6 to 5e6 updates per second on an A100: **0.4 to 1.1 card-hours; I
   predict 1 card-hour per F6 run, at most 2** (interactive lane, one hour, fits if the upper end is not
   reached; otherwise two segments).
+
+**Note, 12:01 CST, before any run of entry 9: the draft miscounts its own arrays.** Writing `nrcosmo2.py`:
+the list of C1.2 is psi; K; alpha; Ahat (6); gt (6); rho; u (3) = 19 arrays, and the draft then says
+"20 arrays" (so did my report and the writer's docstring). There is no twentieth field. The writer follows
+the LIST (19 arrays, 32 + 152 n1 n2 n3 bytes), so the size clause of P-W1 as written (160) is already
+known to be wrong and will be recorded as failed. To be relayed to the C1 agent: a reader that expects
+20 arrays will stop on every file of this program.
+
+**Rule change received (AGENT_RULES.md at delta/port 67c865014): nothing is deleted, own files included;
+`ulimit -c 0` before every run.** Applied from here on. Earlier in this session I removed one temporary
+launcher of my own from scratch/orch (before the rule).

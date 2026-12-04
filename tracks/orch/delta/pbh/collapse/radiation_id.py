@@ -27,7 +27,8 @@ WHAT SOURCE ITEM C1 MUST READ (layout open; these are the fields, each n^3 doubl
     alpha      lapse                                              (1; the shift is zero)
     rho        energy density in the fluid frame, pressure rho/3
     u_i        3 components, covariant spatial part of the four-velocity (W v_i)
-20 arrays for order="full"; 14 if the conformally flat form is all C1 accepts (gt_ij dropped).
+19 arrays (3 + 6 + 6 + 1 + 3; an earlier version of this line and the C1 draft said 20, a miscount);
+13 if the conformally flat form is all C1 accepts (gt_ij dropped). File writer: collapse/nrcosmo2.py.
 For the ideal gas of the code with a tracer rest mass: `tracer(rho, rho_b, s)` gives the number density
 and temperature (m_b = 1) such that n (1 + 3T) = rho exactly and the entropy per tracer is uniform.
 """
