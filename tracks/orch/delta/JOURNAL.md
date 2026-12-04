@@ -415,3 +415,13 @@ compare_table.py found no file. A driver error, not a port result; d5.sh fixed, 
   both nodes wrote worker.<job>.<card>.log); the lane job's worker step asks for the job's
   cpus-per-task (Slurm warned "60 > 16 ... may never run"; the step ran). Files replaced by rename,
   so running workers keep their copy.
+
+## 2026-12-04 07:54 CST, entry 18: prediction P-D8kf before the kick_family runs
+
+D8 for the kick_family list: Delta copy `lists/kick_family.card.list` (anta's wt/core-s5 replaced by
+the clone; deck usr_tensor_k2.athinput sha 7e7626ad..., mode files 9ad83b53... and 55ebcb78..., all in
+core's run manifests). Card half: run_cases.sh on gpuc04 (six members C_{pi,flow,time}_{P,M}, 32^3).
+Processor twins: `port/d8_kf_twins.sh` (kf_runs.py unchanged, KF_EXE = release processor build;
+B_m_{P,M,Pu,Pd,Mu,Md} for m = pi, flow, time, and N_P, N_M; 20 runs). Judge kf_card.py.
+- P-D8kf: every run exits 0; kf_card.py: clauses K1-K5 hold for each of the three members (card
+  within the step-realisation yardstick of the processor twins), as on anta.
