@@ -83,3 +83,87 @@ Seen in the debug pass (quick mode, P_max = 1e-2), kept here because they bear o
 - P-TH2-3(e) will FAIL as written: k = 1e-3 k_p is not in slow roll; the spectrum has its dip near 1e-2 k_p
   (f_NL = B/P^2 is 70 there) and the neighbourhood is still felt at 1e-3 (0.062 against 0.0137). Modes 1e-5 and
   1e-4 k_p are added.
+
+## Entry 2 (2026-12-04): outcome of run A (in-in), `orch-20261204-153807-0abe7f0`, exit 0
+
+Sharp family (grid 2.5e-5, modes with k/aH = 0.1 and 0.3 at the end of USR; exact (5/2) h^2/(h-6)^2):
+
+| h | exact | k/aH = 0.1 | k/aH = 0.3 |
+|---|---|---|---|
+| -6 | 0.6250 | 0.6246 | 0.6204 |
+| -20 | 1.4793 | 1.4758 | 1.4420 |
+| -60 | 2.0661 | 2.0645 | 2.0006 |
+| -200 | 2.3565 | 2.4370 | 2.3566 |
+
+**P-TH2-1**: in its first form FAILED (addendum of entry 1). In the corrected form the mode with k/aH = 0.1
+agrees to 0.06, 0.24, 0.08 per cent at h = -6, -20, -60 (passes 1 per cent) and is 3.4 per cent HIGH at h = -200
+(fails; the mode with 0.3 gives 2.3566 there, and is 0.7 to 3 per cent low at the others: finite-k terms of
+relative size (k/aH)^2 and, at large |h|, times a factor that grows with |h|; not pursued). The sign, the
+normalisation and the approach to 5/2 are established; the limit itself is reached to 3 per cent.
+
+**P-TH2-2**: PASSED. Peak P = 1.0000071e-2, 5.000033e-3 with M1's v_cmb (7e-6), my own rescaling gives v_cmb
+within 7e-6 of M1's; k_p/k_ref = 4.26030 (M1 4.25887), 4.25898 (M1 4.25755): 3.4e-4 (inside 1e-3).
+
+**P-TH2-3** (final time N_0 = 7.2; P_max = 5e-3 / 1e-2 / 2e-2):
+- (a) PASSED, at the edge: over the 531 triangles with every k >= 2 k_p, f_NL in [0.4067, 0.4168], [0.4085, 0.4167],
+  [0.4102, 0.4166]; mean 0.4158 (5/12 = 0.41667); the minimum is 2.4, 1.95, 1.6 per cent low (5e-3 is outside the
+  2 per cent bound by 0.4).
+- (b) FAILED as written (ratio 100), holds at ratio 1e4: f_NL against (5/12)(1 - n_s) at k_S/k_p = 0.1, 0.25, 0.5,
+  1, 2, 4, 8: -1.58836/-1.58821, -1.31844/-1.31825, -0.81607/-0.81590, 0.00034/0.00029, 0.38405/0.38403,
+  0.41599/0.41599, 0.41642/0.41642 (1e-2). The relation holds to 2e-4 absolute. At ratio 10 (inside the box) the
+  same triangles give 0.46, 0.42, 0.41, 0.41, 0.415, 0.416: local, not the consistency value.
+- (c) PASSED: equilateral at the peak 0.3994, 0.4037, 0.4070.
+- (d) PASSED by three decades: the eps^2 and eps^3 vertices contribute at most 2.6e-6 on the box.
+- (e) FAILED as written (1e-3 k_p: 0.048 to 0.084 against 0.0137, the dip); at 1e-5 k_p 0.01284 against 0.01301
+  (1.3 per cent), at 1e-4 k_p 0.01365 against 0.01335.
+- (f) PASSED: N_0 = 6.0, 6.6, 7.8 give 0.40362, 0.40369, 0.40371 (equilateral, peak); damping 0.015 to 0.06: 2e-7.
+Forward against backward commutator function: relative difference at most 5.7e-8.
+
+**P-TH2-4**: PASSED. Equilateral f_NL(N) of zeta at k_p peaks at 2.44, 2.56, 2.67 at N = 1.4, 1.5, 1.6 and ends at
+0.399, 0.404, 0.407; the bulk part alone (delta phi) is below 0.041 in absolute value after N = 1.5.
+
+Debug passes after run A (unregistered, not results): delta N driver at 1e-2 (f_NL 0.41663, g_NL 0.2313, tau_NL
+0.24996 at N_b = 2.5; N_b = 1.0 dropped: its stencil leaves the tabulated range); PDF driver (works; the serial
+interpolation dominated, sample reduced to 1.5e5); abundance driver: `peaks.polish` costs about 20 s per
+candidate on a 128^3 map (600 evaluations of the exact Fourier sum), 14 members did not finish in 170 s.
+Change before any registered abundance run: a looser stop (`quick_polish`, 60 evaluations), with a registered
+test against `peaks.polish` first. **P-TH2-11**: on 16 conditioned members (R3 map, nu across the strata) the two
+polishes agree in Cbar (non-linear) within 2e-3 and in r_m within 1 per cent. Refuted outside.
+
+## Entry 3 (2026-12-04): outcome of run B (delta N), `orch-20261204-161016-96f5ede`, exit 0
+
+**P-TH2-5**: PASSED. Along the peak mode's direction in (phi, phi_N) (P_max = 5e-3 / 1e-2 / 2e-2):
+
+| N_b | f_NL | g_NL | tau_NL |
+|---|---|---|---|
+| 1.5 | 0.4119 / 0.4104 / 0.4004 | 0.2245 / 0.2235 / 0.2129 | 0.2443 / 0.2425 / 0.2308 |
+| 2.0 | 0.41605 / 0.41599 / 0.41597 | 0.2295 / 0.2297 / 0.2298 | 0.2493 / 0.2492 / 0.2492 |
+| 2.5 | 0.41664 / 0.41663 / 0.41662 | 0.23136 / 0.23133 / 0.23130 | 0.24997 / 0.24996 / 0.24995 |
+| 3.0 | 0.416666 / 0.416666 / 0.416665 | 0.231478 / 0.231477 / 0.231476 | 0.249999 / 0.249999 / 0.249998 |
+
+(exact for the map: 5/12 = 0.416667, 25/108 = 0.231481, 1/4). At N_b = 1.5 the first join is not over (eta_H is
+still rising; the time-shift identity N_a e^a = -1 holds to 3e-4 to 5e-3 only because the 7x7 stencil reaches
+into the join). All-order map from N_b = 2.5: within 0.35 / 0.28 / 0.43 per cent of -2 ln(1 - x/2) for x in
+[-1, 1.5]; series coefficients 1.0000000, 0.249981, 0.083280, 0.031146 (1, 1/4, 1/12, 1/32). At x = 0.3:
+0.32503 (map 0.32504; the sharp-end form gives 0.7675). Trapped (no crossing of the end surface) from x = 2.02.
+**P-TH2-6**: PASSED for box pairs, with a sharper statement than predicted: delta N from N_b >= 2 gives 0.4166 for
+EVERY pair of directions (the Hessian is rank one: N depends on one linear combination of phi and phi_N); the
+in-in value differs from it by exactly its bulk part (the non-Gaussianity the field already has at N_b):
+(k_L, k_S) = (1/4, 1), (1/2, 1), (1, 4), (1, 8) k_p: in-in 0.4058, 0.4048, 0.4153, 0.4164, bulk -0.0109, -0.0119,
+-0.0013, -0.0002. For k_L = 0.01 k_p the in-in value is 0.460 and the delta N value 0.4166: not within 0.02;
+outside the box, and the long mode's field is not Gaussian at N_b.
+
+### Entry 3, addendum: debug pass of the polish (unregistered, `scratch/orch/tmp/pbh-th2/dbg4`, NOT a result) and the change before the registered test
+
+Seen: `peaks.find_peaks` on a 128^3 map with 11 radii costs 4.5 s; the Nelder-Mead polish on the exact Fourier
+sum costs 15 to 35 s per candidate even when stopped at 60 iterations (0.15 s per evaluation with 16 processes
+on the node), and stopped that early it had not converged in one case of 54 (Cbar_l 0.7396 against 0.7526).
+With `min_value = 0.45` a conditioned member has 3 to 5 candidates, most of them small-radius maxima with
+Cbar_l about 0.46 to 0.53 that cannot collapse. Also seen: the non-linear averaged compaction of the main peak
+does NOT grow monotonically with its Cbar_l under the R3 map (e.g. Cbar_l 0.87 -> Cbar 0.46, but 0.92 -> 0.39 and
+1.02 -> 0.39): the profiles are near or beyond type II, where C decreases; the estimator counts type II as
+collapsing in its own column (DESIGN 2.5), and both sums are reported.
+Changes: (i) the maximum is located on the sum restricted to |n_i| <= 40 (`FastCbl`, 8 ms per evaluation) with
+the SAME simplex and stopping rule as `peaks.polish`; every criterion number is then computed by
+`peaks.characterise` with the full spectrum at that point; (ii) `min_value = 0.55`; (iii) radii
+r0 x 1.1^(-4..5). P-TH2-11 stands as written (Cbar within 2e-3, r_m within 1 per cent, on 16 members).

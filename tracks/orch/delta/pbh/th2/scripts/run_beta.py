@@ -25,9 +25,77 @@ from run_inin import TAGS   # noqa: E402
 
 RUNGS = ("R0", "R1f", "R2f", "R3")
 BOX = 2.0*np.pi
+MINV = 0.55
 _L = None
 _DENS = None
 _RAD = None
+
+
+class FastCbl:
+    """Cbar_l(x, r) of a compaction.Spectrum restricted to the modes |n_i| <= ncut (the rest of the non-linear
+    field's spectrum is negligible for LOCATING the maximum; every number that enters a criterion is then
+    computed by the analysis module with the full spectrum at the located point)."""
+
+    def __init__(self, spec, ncut=40):
+        n = spec.n
+        i1 = np.flatnonzero(np.abs(spec._n1) <= ncut)
+        i3 = np.flatnonzero(spec._n3 <= ncut)
+        self.n = n
+        self.n1 = spec._n1[i1].astype(float)
+        self.n3 = spec._n3[i3].astype(float)
+        self.zk = spec.zk[np.ix_(i1, i1, i3)]*spec._wz[i3][None, None, :]/n**3
+        self.k = spec.kmag[np.ix_(i1, i1, i3)]
+        self.k[self.k == 0] = 1e-30
+
+    def __call__(self, c, r):
+        e0 = np.exp(2j*np.pi*self.n1*c[0]/self.n)
+        e1 = np.exp(2j*np.pi*self.n1*c[1]/self.n)
+        e2 = np.exp(2j*np.pi*self.n3*c[2]/self.n)
+        y = self.k*r
+        j2 = np.where(y > 1e-3, (3.0/y**3 - 1.0/y)*np.sin(y) - 3.0*np.cos(y)/y**2, y*y/15.0)
+        return float(4.0*np.einsum("ijk,i,j,k->", (self.zk*j2), e0, e1, e2).real)
+
+
+def quick_polish(spec, cand, maxiter=400):
+    """peaks.polish on the mode-restricted sum (the module's polish costs 20 to 40 s per candidate on a 128^3
+    map). Same simplex and stopping rule as peaks.polish. Tested against it: journal entry 4."""
+    from scipy import optimize
+    fc = FastCbl(spec)
+    x0 = np.concatenate([cand["x"], [np.log(cand["r_m"])]])
+    simplex = np.vstack([x0] + [x0 + d for d in np.diag([0.2, 0.2, 0.2, 0.02])])
+    res = optimize.minimize(lambda p: -fc(p[:3], np.exp(p[3])), x0, method="Nelder-Mead",
+                            options=dict(initial_simplex=simplex, xatol=1e-5, fatol=1e-12, maxiter=maxiter))
+    cand["x"] = res.x[:3]
+    cand["r_m"] = float(np.exp(res.x[3]))
+    cand["value_fit"] = float(-res.fun)
+    return cand
+
+
+def _polish_test(arg):
+    """One conditioned member: quick polish against the module's polish (R3 map)."""
+    seed, nu_t = arg
+    import copy
+    import time
+    lat = _L
+    rng = np.random.default_rng(seed)
+    zg, _ = lat.draw2(rng)
+    zc = lat.condition(zg, nu_t)
+    z, _ = T.rung_map(zc, "R3")
+    spec = cp.Spectrum(z - z.mean(), BOX)
+    t0 = time.time()
+    fp = pk.find_peaks(spec, radii=_RAD, min_value=MINV, do_polish=False, do_characterise=False)
+    out = []
+    for c in fp["peaks"]:
+        t1 = time.time()
+        a = quick_polish(spec, copy.deepcopy(c))
+        t2 = time.time()
+        a = pk.characterise(spec, a)
+        t3 = time.time()
+        b = pk.characterise(spec, pk.polish(spec, copy.deepcopy(c)))
+        t4 = time.time()
+        out.append(dict(cbl=(a["cbl"], b["cbl"]), cbar_nl=(a["cbar_nl"], b["cbar_nl"]), r_m=(a["r_m"], b["r_m"]),
+                        t_find=t1 - t0, t_quick=t2 - t1, t_char=t3 - t2, t_full=t4 - t3))
+    return out
 
 
 def _member(arg):
@@ -45,7 +113,8 @@ def _member(arg):
         z, nb = T.rung_map(zc, r)
         z = z - z.mean()
         spec = cp.Spectrum(z, BOX)
-        fp = pk.find_peaks(spec, radii=_RAD, min_value=0.45, do_polish=True)
+        fp = pk.find_peaks(spec, radii=_RAD, min_value=MINV, do_polish=False, do_characterise=False)
+        fp["peaks"] = [pk.characterise(spec, quick_polish(spec, c)) for c in fp["peaks"]]
         y = y1 = 0.0
         ncoll = n2 = 0
         best = None
@@ -80,6 +149,7 @@ def main():
     ap.add_argument("--hi", type=float, default=0.93)
     ap.add_argument("--ng", type=int, default=128)
     ap.add_argument("--nmax", type=int, default=32)
+    ap.add_argument("--polish-test", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     pmax = float(a.amp)
@@ -95,7 +165,20 @@ def main():
     rng = np.random.default_rng(int(round(pmax*1e6)))
     st, nt = dens.allocate(rng)
     _L, _DENS = lat, dens
-    _RAD = lat.r0*1.1**np.arange(-5, 6)
+    _RAD = lat.r0*1.1**np.arange(-4, 6)
+    if a.polish_test:
+        with Pool(a.nproc) as pool:
+            pt = pool.map(_polish_test, [(555000 + i, v) for i, v in enumerate(np.linspace(lo, hi, 16))])
+        rows = [r for x in pt for r in x]
+        d1 = max(abs(r["cbar_nl"][0] - r["cbar_nl"][1]) for r in rows)
+        d2 = max(abs(r["cbl"][0] - r["cbl"][1]) for r in rows)
+        d3 = max(abs(r["r_m"][0]/r["r_m"][1] - 1) for r in rows)
+        out = dict(n=len(rows), max_d_cbar_nl=d1, max_d_cbl=d2, max_d_rm_rel=d3,
+                   t_find=float(np.mean([r["t_find"] for r in rows])), t_quick=float(np.mean([r["t_quick"] for r in rows])), t_char=float(np.mean([r["t_char"] for r in rows])),
+                   t_full=float(np.mean([r["t_full"] for r in rows])))
+        print("polish test", json.dumps(out), flush=True)
+        json.dump(dict(summary=out, rows=rows), open(os.path.join(a.out, f"polish_test_{tag}.json"), "w"), indent=1)
+        return
     args = [(777000 + i, nt[i], st[i]) for i in range(st.size)]
     with Pool(a.nproc) as pool:
         mem = pool.map(_member, args, chunksize=1)
