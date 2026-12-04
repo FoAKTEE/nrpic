@@ -5403,3 +5403,18 @@ the first step and the exterior slice evolves everywhere at once; the test that 
 with a pre-collapsed or isotropic-static initial lapse (one short processor run), not made here. What C-sidm can
 use (scope item S9): the record works as a diagnostic, but as a mass it needs larger spheres or a later time
 window and a gauge statement; M_psi at finite r is not the mass after the gauge passage.
+
+### R1 and the processor builds (04:05 PST)
+
+- Builds of the merged tree (athenak/src 69166a4d) in `.work/`: serial `build_cpu_v14rc` (rc 0, 271 s, sha256
+  236f06b6...), no contraction `build_cpu_nofma_v14rc` (rc 0, 513 s at 2 jobs; `CMAKE_CXX_FLAGS=-ffp-contract=off`
+  in its cache and on 243 compile lines of build.log, none in the serial build's; ec15b010...), MPI
+  `build_cpu_mpi_v14rc` (rc 0; 4c4e164a...). Threaded `build_cpu_omp_v14rc` running. B so far HELD.
+- **R1 HELD: 75 of 75 items identical** to release core-v0.13 (`.work/build_cpu_v13`), twelve set-ups, every run
+  exit 0, REGRESSION PASS: run core-20261204-115541-61a0cc9. With every new option absent the merged serial build
+  writes the bytes of core-v0.13.
+- Card executables: the fresh card builds are not made before the tests (the cores go to R2 to R4 first). The
+  release's card executables will be the card-checked binaries of `core_sf-mpi` (athena_gpu d33bd4a9...,
+  athena_gpu_mpi 502c3506..., built from source 3f320f0e whose athenak/src tree is 69166a4d, the merged tree's),
+  as for v0.13.
+- R2 to R4 entered as one registered run (cand_tests.sh, 4 cores), started 04:05.
