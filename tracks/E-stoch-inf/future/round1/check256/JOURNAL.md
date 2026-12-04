@@ -73,3 +73,5 @@ the real USR128S last dump (gxx, gxy, gyz, gzz, chi); T2 the TT power where no T
 per-vector cosines across the two meshes are 1 to 1e-12 after the half-cell phase, and clearly below 1 without it
 (control, min about 0.6 for |n_i| sums near 9); T6 the class counts of the 16^3 mesh equal a brute-force enumeration.
 Refuted by any of these failing (the script exits non-zero).
+- Outcome of the first try (run E-20261204-134235-a84c822, failed, exit 1): a Python scoping slip in the synthetic
+  vector list (NameError before any test ran). Fixed; the prediction above stands unchanged for the rerun.

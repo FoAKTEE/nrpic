@@ -505,8 +505,8 @@ def cmd_selftest(args):
     os.makedirs(out, exist_ok=True)
     rng = np.random.default_rng(20261204)
     nf, nc = 32, 16                       # "256" and "128" analogues
-    vecs = [v for v in ((a, b, c) for a in range(-6, 7) for b in range(-6, 7) for c in range(-6, 7))
-            if 0 < a*a + b*b + c*c <= 36]
+    vecs = [(i, j, k) for i in range(-6, 7) for j in range(-6, 7) for k in range(-6, 7)
+            if 0 < i*i + j*j + k*k <= 36]
     # distinct vectors, no vector together with its negative
     canon = sorted({max(v, tuple(-x for x in v)) for v in vecs})
     rng.shuffle(canon)
