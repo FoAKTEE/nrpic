@@ -32,6 +32,10 @@
 //!            rho                                        energy density, fluid frame,
 //!            u_x, u_y, u_z                              covariant W v_i,
 //!          with gamma_ij = psi^4 gt_ij and K_ij = psi^-2 Ahat_ij + (1/3) psi^4 gt_ij K.
+//!          (n1, n2, n3) are the cell numbers of the root mesh, or each 2^p times as
+//!          many (p per direction): the values then sit at the cell centres of that
+//!          finer mesh over the same box, and every MeshBlock cell that is not one of
+//!          them is interpolated (cubic, periodic), the root cells included.
 //!          After the interpolation gt_ij is divided by det(gt)^(1/3) and Ahat_ij loses
 //!          its trace with respect to gt_ij, in every cell.
 //! The fluid is the ideal gas of dyn_grmhd (<mhd> dyn_eos = ideal) with a tracer rest
@@ -313,7 +317,11 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
   // number of arrays of the file: 9 (NRCOSMO1) or 19 (NRCOSMO2, with the conformal
   // metric and the fluid)
   const int nfv = (from_file && fluid) ? 19 : 9;
-  DvceArray2D<Real> fld("cosmo_fld", nfv, from_file ? ncell : 1);
+  // cells of the file per direction: those of the root mesh; an NRCOSMO2 file may hold
+  // 2^p times as many per direction (the same box, values at the cell centres of that
+  // finer mesh), so that refined MeshBlocks start from data of their own resolution
+  int f1 = g1, f2 = g2, f3 = g3;
+  DvceArray2D<Real> fld("cosmo_fld", nfv, (from_file && !fluid) ? ncell : 1);
   if (from_file) {
     const std::string fname = pin->GetString("problem", "id_file");
     std::FILE *fp = std::fopen(fname.c_str(), "rb");
@@ -335,17 +343,36 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
     if (std::strncmp(magic, fluid ? "NRCOSMO2" : "NRCOSMO1", 8) != 0) {
       CosmoFatal("bad magic in " + fname);
     }
-    if (std::fread(n, sizeof(std::int64_t), 3, fp) != 3 || n[0] != g1 || n[1] != g2 ||
-        n[2] != g3) {
+    if (std::fread(n, sizeof(std::int64_t), 3, fp) != 3) {
       CosmoFatal("the fields in " + fname + " do not have the cell numbers of the mesh");
     }
-    std::vector<double> buf(ncell);
+    if (!fluid) {
+      if (n[0] != g1 || n[1] != g2 || n[2] != g3) {
+        CosmoFatal("the fields in " + fname + " do not have the cell numbers of the mesh");
+      }
+    } else {
+      const int gm[3] = {g1, g2, g3};
+      for (int d=0; d<3; ++d) {
+        std::int64_t q = (n[d] >= gm[d] && n[d] % gm[d] == 0) ? n[d]/gm[d] : 0;
+        if (q <= 0 || (q & (q - 1)) != 0 || n[d] > 16384) {
+          CosmoFatal("the fields in " + fname + " have " + std::to_string(n[0]) + " x "
+                     + std::to_string(n[1]) + " x " + std::to_string(n[2]) + " cells: "
+                     "each number must be that of the root mesh times a power of two");
+        }
+      }
+      f1 = static_cast<int>(n[0]);
+      f2 = static_cast<int>(n[1]);
+      f3 = static_cast<int>(n[2]);
+      Kokkos::realloc(fld, nfv, static_cast<size_t>(f1)*f2*f3);
+    }
+    const size_t fcell = static_cast<size_t>(f1)*f2*f3;
+    std::vector<double> buf(fcell);
     auto fh = Kokkos::create_mirror_view(fld);
     for (int v=0; v<nfv; ++v) {
-      if (std::fread(buf.data(), sizeof(double), ncell, fp) != ncell) {
+      if (std::fread(buf.data(), sizeof(double), fcell, fp) != fcell) {
         CosmoFatal(fname + " is truncated");
       }
-      for (size_t c=0; c<ncell; ++c) { fh(v,c) = buf[c]; }
+      for (size_t c=0; c<fcell; ++c) { fh(v,c) = buf[c]; }
     }
     if (fluid) {
       // exactly 19 arrays: a longer file was written for another layout
@@ -354,7 +381,7 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
         CosmoFatal(fname + " holds more than the 19 arrays of NRCOSMO2");
       }
       // the energy density must be positive and the conformal factor too
-      for (size_t c=0; c<ncell; ++c) {
+      for (size_t c=0; c<fcell; ++c) {
         if (!(fh(15,c) > 0.0) || !(fh(0,c) > 0.0)) {
           CosmoFatal(fname + ": psi and rho must be positive in every cell");
         }
@@ -363,6 +390,10 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
     std::fclose(fp);
     Kokkos::deep_copy(fld, fh);
   }
+  // spacing of the file's mesh (the fluid kernel)
+  const Real fd1 = (pmy_mesh_->mesh_size.x1max - gx1)/static_cast<Real>(f1);
+  const Real fd2 = (pmy_mesh_->mesh_size.x2max - gx2)/static_cast<Real>(f2);
+  const Real fd3 = (pmy_mesh_->mesh_size.x3max - gx3)/static_cast<Real>(f3);
 
   // ---- ADM variables on all cells, including ghost cells (periodic images)
   auto &size = pmbp->pmb->mb_size;
@@ -466,23 +497,24 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
                                    size.d_view(m).x2max);
         const Real z = CellCenterX(k-ks, nx3, size.d_view(m).x3min,
                                    size.d_view(m).x3max);
-        // as in the kernel above: the value of the file at a cell centre of the root
-        // mesh, cubic Lagrange interpolation (periodic) elsewhere
-        const Real xi = (x - gx1)/gd1 - 0.5;
-        const Real yi = (y - gx2)/gd2 - 0.5;
-        const Real zi = (z - gx3)/gd3 - 0.5;
+        // as in the kernel above, in units of the cells of the file's mesh (f1 x f2 x
+        // f3, the root mesh or 2^p times finer): the value of the file where the cell
+        // centre is one of its own, cubic Lagrange interpolation (periodic) elsewhere
+        const Real xi = (x - gx1)/fd1 - 0.5;
+        const Real yi = (y - gx2)/fd2 - 0.5;
+        const Real zi = (z - gx3)/fd3 - 0.5;
         Real fx = floor(xi + 1.0e-9), fy = floor(yi + 1.0e-9), fz = floor(zi + 1.0e-9);
         const Real s[3] = {xi - fx, yi - fy, zi - fz};
         const int i0[3] = {static_cast<int>(fx), static_cast<int>(fy),
                            static_cast<int>(fz)};
-        const int gn[3] = {g1, g2, g3};
+        const int gn[3] = {f1, f2, f3};
         Real val[19];
         for (int v=0; v<19; ++v) { val[v] = 0.0; }
         if (fabs(s[0]) < 1.0e-8 && fabs(s[1]) < 1.0e-8 && fabs(s[2]) < 1.0e-8) {
-          const int ig = ((i0[0] % g1) + g1) % g1;
-          const int jg = ((i0[1] % g2) + g2) % g2;
-          const int kg = ((i0[2] % g3) + g3) % g3;
-          const size_t c = (static_cast<size_t>(kg)*g2 + jg)*g1 + ig;
+          const int ig = ((i0[0] % f1) + f1) % f1;
+          const int jg = ((i0[1] % f2) + f2) % f2;
+          const int kg = ((i0[2] % f3) + f3) % f3;
+          const size_t c = (static_cast<size_t>(kg)*f2 + jg)*f1 + ig;
           for (int v=0; v<19; ++v) { val[v] = fld(v,c); }
         } else {
           Real w[3][4];
@@ -500,7 +532,7 @@ void ProblemGenerator::NrpicCosmology(ParameterInput *pin, const bool restart) {
           for (int c3=0; c3<4; ++c3) {
             for (int c2=0; c2<4; ++c2) {
               for (int c1=0; c1<4; ++c1) {
-                const size_t c = (static_cast<size_t>(idx[2][c3])*g2 + idx[1][c2])*g1
+                const size_t c = (static_cast<size_t>(idx[2][c3])*f2 + idx[1][c2])*f1
                                  + idx[0][c1];
                 const Real ww = w[0][c1]*w[1][c2]*w[2][c3];
                 for (int v=0; v<19; ++v) { val[v] += ww*fld(v,c); }

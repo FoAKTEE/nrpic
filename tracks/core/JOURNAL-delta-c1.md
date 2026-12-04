@@ -8,7 +8,7 @@ written here BEFORE a test runs; outcomes follow, failed ones included; a predic
 Interface text: `tracks/core/interfaces/fluid_cosmo.md`. Tools and decks: `tracks/core/analysis/fluid_cosmo/`,
 `problems/cosmo/flrw_radiation.athinput`.
 
-## 2026-12-04 12:20 CST, entry 0: what was read, and what the draft gets wrong
+## 2026-12-04 12:16 CST, entry 0: what was read, and what the draft gets wrong
 
 Read: AGENT_RULES.md (with the deletion rule of 67c865014 and its correction 92938caf9: own temporary files
 may be deleted; I delete nothing; `ulimit -c 0` before every run); CLAUDE.md; HANDOFF-DELTA.md sections 3
@@ -65,7 +65,7 @@ Added beyond the draft (inside the item's file, active only with `<mhd>`):
   Lorentz factor, smallest tracer density). The draft lists such a record as "not asked ... can be read
   from outputs"; without particles there is no per-cycle record of the lapse at all, and F1 and F6 need one.
 
-## 2026-12-04 12:20 CST, entry 1: the implementation as first written (before any build of it)
+## 2026-12-04 12:16 CST, entry 1: the implementation as first written (before any build of it)
 
 `athenak/src/pgen/nrpic/nrpic_cosmo.cpp` only. The kernel of release core-v0.14 that fills the ADM
 variables is left as it is, inside `if (!fluid)`; the fluid has its own kernel (the same interpolation
@@ -75,7 +75,7 @@ deck without it is unchanged. Order: ADM variables -> ADMToZ4c -> (noise) -> Z4c
 rho and u_i with that metric -> ConvertInternalEnergyToPressure -> B = 0 -> PrimToConInit (conserved
 variables and E, S_i, S_ij) -> ADMConstraints, which now holds the matter terms.
 
-## 2026-12-04 12:22 CST, entry 2: predictions for the smoke test S0, F1 and F2 (before the first run)
+## 2026-12-04 12:16 CST, entry 2: predictions for the smoke test S0, F1 and F2 (before the first run)
 
 **S0 (smoke).** `problems/cosmo/flrw_radiation.athinput` for 20 cycles on one core starts, prints the
 fluid line, ends with status 0. At cycle 0 the Hamiltonian norm of `.z4c.user.hst` is at rounding (below
@@ -107,3 +107,48 @@ of the radiation part above 1e-5 at Courant 0.25.
 as 3.0*1.0*1.0/(8.0*pi), the generator's expression), u = 0, and the deck of F1 with `id = file`: every
 history file equal byte for byte to F1's, and every mesh dump equal after the embedded parameter dump
 (which holds `id` and `id_file`). Run to t = 2 (256 steps) in both. Refuted by one differing data byte.
+
+## 2026-12-04 12:28 CST, entry 3: what the collapse agent delivered, the finer file mesh, the first build
+
+A note on the headings of entries 0 to 2: I first wrote them as 12:20 and 12:22 while the clock said
+12:16, and corrected them to 12:16 after the commit ffa522408; the text was not changed.
+
+**Delivered** (branch delta/pbh-collapse at 790a7bb0c; I take the files from the run directories, I do
+not copy them): the writer `collapse/nrcosmo2.py`, the generator `collapse/scripts/make_c1_inputs.py`,
+runs orch-20261204-180303-bdc4627 (`f2_flrw_radiation_n32.nrcosmo2`, `f3_wave_n32.nrcosmo2`,
+`f3_wave_n64.nrcosmo2`, `transfer_mu0.txt`, `transfer_mu1.txt`) and orch-20261204-180603-5e3c97f
+(`f6_q1_above_n64`, `f6_q1_below_n64`, `f6_q1_above_n256`), and a proposed deck
+`collapse/decks/f6_peak.athinput`. Its journal entry 10 measures what C1.2 ("the file is on the root
+mesh, interpolate onto refined blocks as today") does to a peak: from a 64^3 file the finest of four
+levels starts with a Hamiltonian residual of 0.16 (above threshold) and 0.08 (below) of the local
+perturbation source; from a 256^3 file 6e-3. It proposes n_file = 2^p n_root.
+
+**Decision: the reader takes a file mesh 2^p finer than the root mesh** (p per direction, any p >= 0
+while n <= 16384). The numbers above are evidence that the draft's clause cannot carry F6 beyond a
+yes/no and cannot carry a threshold; the change is small (the fluid kernel computes its interpolation
+indices in the file's cells instead of the root's) and leaves the path without `<mhd>` textually
+as it was but for the name of the cell count (`fcell`, equal to `ncell` there). Where a MeshBlock
+cell centre is one of the file's it gets the file's value without arithmetic; this is so for every
+cell when the file is on the root mesh and the block is on the root level (as before), and for no root
+cell when the file is finer (its centres are then corners of file cells: cubic interpolation at
+mid-points, in every direction). Limits I leave: every rank reads the whole file (2.55 GB for 256^3 per
+rank, and on a card in device memory), and the interpolation stays cubic. Other shapes stop with a
+message ("each number must be that of the root mesh times a power of two").
+
+**Reading of the proposed F6 deck.** It lacks `<coord> a`, which coordinates.cpp reads without a
+default when a fluid lives on a dynamical metric (correction 5 of entry 0); I pass `coord/a=0.0`. It
+runs the lapse with `lapse_kdriver = 1` (the table transfer_mu1.txt), ppm4 with first-order flux
+correction; I keep these for F6 and use the plainer gauge (kdriver 0, transfer_mu0.txt) for F3.
+
+**A step limit that does not exist.** Without particles nothing limits the step by the expansion
+rate; the step is the Courant number times the cell. In the F3 box one cell is 3.9/H_0 wide, so the
+usual Courant number 0.25 would give H_0 dt = 0.98. The F3 deck sets the Courant number so that
+H_0 dt = 0.0196 at both resolutions; whether that is small enough is a prediction below (entry 4). For
+F6 the finest cell is 0.09/H_0 and Courant 0.25 gives H_0 dt = 0.022. A production collapse deck with a
+coarse finest level would silently integrate the background badly; this belongs in the interface text.
+
+**First build.** The serial build of the first lane was cut at the lane's end (exit 143, 12:17). The
+resumed build compiled `nrpic_cosmo.cpp` without a message and failed at the link: the cut had left
+three object files of my build directory empty or truncated (`scalar_field_noise`, `scalar_field_mpi`,
+`scalar_field_multi`; found with readelf over all 242 objects). I deleted those three files, my own
+build products, so that the next incremental build compiles them again.
