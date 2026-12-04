@@ -650,3 +650,21 @@ P-D9c-tri (d) on two nodes; D9(d) after core-v0.14.
   are single-card); keeper restarted (old pid 2423894 killed by pid, new 811455); 24977570 cancelled
   by id; 24977995 projected 09:54. P-D9c-tri (d), the two-node case, is deferred to a two-node
   allocation; its watcher was stopped before it ran.
+
+## 2026-12-04 09:41 CST, entry 32: collapse leg scoped (merged)
+
+- Collapse agent (delta/pbh-collapse a2e4579e7, merged efc6ee6fd; its journal collapse/JOURNAL.md
+  entries 0-3, predictions before its run). Verdict (b): the radiation-era collapse in the same code
+  is feasible after core item C1 (fluid in nrpic_cosmo from a file, about 250 lines) and conditionally
+  C2 (lapse-ratio ladder without particles). Its one run (orch-20261204-152922-b95636c, processor,
+  under 2 min): dyn_grmhd Gamma = 4/3 with tracer rest mass 1e-8 to 1e-12 matches the exact p = e/3
+  Riemann solution (p* = 0.313983, v* = 0.463381; plateau within 3.4e-4, shock 0.16 cell); control
+  with rest mass 1 differs (p 0.339, v 0.270). Five predictions held. Figure looked at
+  (collapse/fig/radtube.png): the tracer runs lie on the exact curve, the control is visibly off.
+  Not done: no run with Z4c and fluid (no build has a generator), no cost measured, initial data
+  derived by hand only. Estimate 260-780 A100 card-h for validation and a 16-peak pilot.
+- Recorded in DESIGN section 14 item 11, row S9 of 7.1 and the stretch line of 1.2 (the agent's
+  proposals, entry 3); techpaper status updated; section 09 is the agent's, written in full.
+- The draft request to core (outbox/20261204T1535Z__to-core__collapse-leg-DRAFT.md) is NOT sent:
+  it goes to the user with the S6 question, because both queue on core and C1 is what turns the
+  PRX "NR to the slice + published thresholds" into "NR to collapse".
