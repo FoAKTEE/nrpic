@@ -844,7 +844,7 @@ members on processors are out. So:
     field the twin makes (the slice's window or the delta Pi correction enter), rho will be between and the
     test says nothing: stated in advance as a possible inconclusive outcome.
 
-## Entry 16 (2026-12-04 12:20 CST): outcomes of P-M1-14 (the sign) and P-M1-16 (slice); one more check of my own reader, predicted before it runs
+## Entry 16 (2026-12-04 12:14 CST): outcomes of P-M1-14 (the sign) and P-M1-16 (slice); one more check of my own reader, predicted before it runs
 
 **P-M1-14: PASSED. The screen's sign -1 is right.** Run `orch-20261204-180226-26e8875` (figure
 `fig/fig_sign_check`, looked at: the two maps are the same map, the scatter is the diagonal).
@@ -896,3 +896,33 @@ the code's own slicing, so I do not know the split; predicted: with the wrong si
 (t_chi - t_phi), rho and slope against the twin are NOT both 1 (if they were, the second term would be
 negligible and the check empty, which would also settle it: then zeta_1 = -(1/2) ln chi alone, whose sign is
 not in doubt). Refuted if d<phi>/dt and <Pi> have opposite signs.
+
+## Entry 17 (2026-12-04 12:18 CST): P-M1-17 outcome; state at the third hand-back
+
+**P-M1-17: PASSED, and it shows where the sign lives.** Run `orch-20261204-181423-0ec27ba`
+(`results/sign_terms.json`). d<phi>/dt between the last two dumps = +1.994e-4, <Pi> = 1.532e-4 and 2.542e-4
+at the two ends (mean 2.04e-4): same sign, 2% from the mean, so phi_dot = +Pi. d<ln chi>/dt = -1.9994 =
+(2/3)<K>. The two terms of zeta_1 at N_f: the chi term has sigma 1.6e-7, the phi term 0.1286. The mesh at N_f
+is in a flat slicing to 1e-6 of zeta (epsilon is tiny: the metric does not yet carry the perturbation), and
+zeta_1 IS -(H/Pi) delta phi. With the other sign of Pi the correlation with the twin is -0.99999996, as
+predicted "not both 1": the check was not empty. So the I2 answer rests on one convention, zeta = -H delta
+phi/phi_dot on flat slices (delta N: where the field is ahead along its motion, less expansion remains), with
+phi_dot = +Pi measured. [BACKGROUND, not tested here] zeta = -H delta phi/phi_dot equals -H delta rho/rho_dot
+only on the attractor; at N_f the member is 3 e-folds into the eta_H = -0.5 phase, so this holds up to the
+decaying mode; an overdensity is zeta > 0 in this convention.
+Consequence for the estimator: Cbar_l taken from -(1/2) ln chi of a dump at N_f is ZERO to 1e-6. Peaks at
+N_f must be read through delta N (my reader) or after the field has decayed into the metric.
+
+**Done:** I2 (sign -1 right, smax is the peak tail, lists stand); slice test for three screened seeds
+(code's draws = twin's for 14-digit seeds; file's s_full = reference route to 4e-15).
+**Not done:** s from WHOLE members at N_f for the three seeds (P-M1-15). The processor build needs 47 s per
+cycle at 128^3 (7.6 h a member); the card lane has been pending since 08:47 (projected start 14:04). Queue
+task `15-pbhm1-e2e-3seeds` holds the three members (registered inside, 5 minutes of one A100); to read:
+`sign_check.py OUT s screen/results/strata_m1_p1e-2_full.json 1 0 <run>/seed_<seed>=<seed> ...` (mesh at cell
+centres; expect s_mesh/s_full = 1 +- 0.03 and the maximum at the cell the twin gives after the +h/2 shift).
+What the two finished tests already imply for it: for seed 20261204 the mesh at N_f equals the twin with the
+N_f shell factors to 3e-4 sigma, and for the three seeds the code draws what the twin draws. What they do not
+cover: a non-linear effect at s = 5.4 to 6.5 (zeta_1 up to 0.7 at the peak) on the first-order reader.
+Still open from before: whole 256^3 member (task `30-pbhm1-whole256-p1e-2`), rerun of T1-T3.
+Unregistered debug output of mine, left in place: `scratch/orch/tmp/pbh-m1/dbg_omp` (two history files).
+Nothing deleted.
