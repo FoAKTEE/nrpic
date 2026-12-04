@@ -1,0 +1,35 @@
+#!/bin/bash
+# An ensemble of plain NR members on processors (serial release build), NPAR at a time,
+# each reduced to mode coefficients (th1_reduce.py) and its dumps deleted:
+#   th1_ensemble.sh OUT NPAR DECK "SEED[:tag[:extra overrides,comma separated]] ..." [athena overrides...]
+# A member directory is OUT/<tag or s<seed>>.  The script's status is the number of failed members.
+set -u
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+EXE=${ATHENA_CPU:-/work/hdd/bfvt/hwang57/nrpic/.work/build_cpu_v13/src/athena}
+OUT=$1; NPAR=$2; DECK=$(realpath "$3"); MEMBERS=$4; shift 4
+mkdir -p "$OUT"; OUT=$(realpath "$OUT")
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+one() {
+  local spec=$1; shift
+  local seed=${spec%%:*} rest=${spec#*:} tag extra
+  if [[ $rest == "$spec" ]]; then tag=s$seed; extra=; else tag=${rest%%:*}; extra=${rest#*:}; [[ $extra == "$rest" ]] && extra=; fi
+  local d=$OUT/$tag; mkdir -p "$d"
+  local ov=("$@" job/rng_seed=$seed ${extra//,/ })
+  local t0=$(date +%s)
+  "$EXE" -i "$DECK" -d "$d" "${ov[@]}" > "$d/athena.log" 2>&1; local st=$?
+  local t1=$(date +%s)
+  echo "$tag seed=$seed exit=$st wall=$((t1-t0)) overrides: ${ov[*]}" > "$d/member.txt"
+  if [[ $st -eq 0 ]]; then
+    python3 "$HERE/th1_reduce.py" "$d" "$DECK" "${ov[@]}" ${TH1_REDUCE_FLAGS:-} > "$d/reduce.log" 2>&1 || st=90
+  fi
+  echo "$tag exit=$st wall=$((t1-t0)) reduce_wall=$(( $(date +%s) - t1 ))"
+  return $st
+}
+fail=0; running=0
+for m in $MEMBERS; do
+  one "$m" "$@" & running=$((running+1))
+  if (( running >= NPAR )); then wait -n || fail=$((fail+1)); running=$((running-1)); fi
+done
+while (( running > 0 )); do wait -n || fail=$((fail+1)); running=$((running-1)); done
+echo "ensemble done, failed=$fail"
+exit $fail

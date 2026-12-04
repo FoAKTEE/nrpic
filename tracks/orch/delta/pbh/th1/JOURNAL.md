@@ -1,0 +1,127 @@
+# Journal of TH-1: the linear rung (R0) in the variables and gauge of the simulation
+
+Worktree `wt/pbh-th1`, branch `delta/pbh-th1` (from `delta/port`, merged again at d8ea530dd with the M1
+decks). Every prediction is written here BEFORE its run; outcomes after; failures kept. Labels as in the
+program: [VERIFIED] (read or computed in a registered run), [DERIVED] (derivation in this journal or in
+`techpaper/sections/04-pt-linear.tex`), [JUDGEMENT], [ESTIMATE].
+
+## Entry 0 (2026-12-04 09:20 CST): what was read, and the derivation that the code implies
+
+Read: AGENT_RULES; techpaper sections 01, 02, 03, 04, 07; DESIGN 2.1, 4, 5, 15; `python/nrpic/sf_inflation.py`,
+`sf_lattice.py` (core's linear twin of the code's equations), `scalar_field.py`; headers and the kick lines of
+`scalar_field_noise.cpp`, `scalar_field_slice.cpp` (not edited); Track E `spec/SPEC.md` sections 1 to 5;
+`tracks/core/interfaces/noise_draws.md`; the M1 journal on `delta/pbh-m1`; Track E's reader copy
+`analysis/track_e/g3/zeta_verify/scripts/zv_lib.py`.
+
+Derivation [DERIVED; full text in the section]. Synchronous gauge, scalar sector,
+gamma_ij = a^2[(1 - 2 psi) delta_ij + 2 d_i d_j E]. From the longitudinal gauge (Phi = Psi) the change of
+coordinates t -> t + T, x^i -> x^i + d^i L with dT/dt = Psi, dL/dt = T/a^2 gives psi_S = Psi + H T,
+E_S = -L, dphi_S = (Pi_b/H)(R - psi_S). A constraint-satisfying state of the linear system has four free
+functions per mode, (R, dR/dt, T, L): two physical, two gauge. The kicks of the code (Pi += (Pi_b/H) S_R,
+K -= eps1 S_R, At_ij += eps1 (delta_ij/3 - k_i k_j/k^2) S_R) leave dphi, chi and gt_ij continuous. In the
+coordinates (R, dR/dt, T, L) that is: dR/dt += S_R dt (so R^> = W R exactly, the Mukhanov-Sasaki equation with
+its source), R and L continuous, and **T += eps1 a^2 S_R dt / k^2**: the At_ij kick is a kick of the slicing
+offset. Hence the closed form
+
+    Psi = -eps1 H a^2 (dR^>/dt)/k^2,   dT/dt = Psi + eps1 a^2 S_R/k^2,   dL/dt = T/a^2,   T(t*) = L(t*) = 0,
+    psi_S = Psi + H T,   dphi = (Pi_b/H)(R^> - psi_S),   zeta_S = -psi_S + k^2 L/3,
+    dK = -k^2 T/a^2 + 12 pi Pi_b dphi,   zeta_1 := zeta_S - (H/Pi_b) dphi = -R^> + k^2 L/3.
+
+Consequences to be tested numerically (below): (i) the gauge-invariant content of the mesh at first order is
+exactly W R; (ii) dphi, zeta_S, dK each contain T, which depends on the window; (iii) zeta_S is not zeta: on
+super-Hubble scales zeta_S = -R + H(t) tau_0 + k^2 L_inf/3 with tau_0 = dphi/Pi_b the proper-time offset of the
+geodesic slice from the comoving one, constant once dR/dt = 0; zeta_S differs from the uniform-density zeta
+at order (k/aH)^0; (iv) the reader's first-order zeta is -R + k^2 L_inf/3: the threading term is a constant
+mode of the determinant, of relative size eps1 (k/aH)^2 at injection.
+
+Ensemble [DERIVED from noise_draws.md eq. (1)]: c_n = Re(T_n) A_n + i Im(T_n) B_n with A, B independent unit
+complex Gaussians, so c_n is a circular complex Gaussian with <|c_n|^2> = |T_n|^2; modes of the hemisphere are
+independent. The estimator Delta^2_hat(bin) = mean over the N_b hemisphere modes of the bin and the M members
+of 4 pi |n|^3 |c_n|^2 has mean = mean of 4 pi |n|^3 |T_n|^2 and variance sum_n (4 pi |n|^3 |T_n|^2)^2/(N_b^2 M)
+(exponential statistics), relative error 1/sqrt(N_b M) when the bin is narrow.
+
+## Entry 1 (09:30 CST): predictions for the theory-only check (`th1_check.py`, processors, no simulation)
+
+Cases: sr (`sr_stochastic_draws`, 32 cells, tlim 8.44), m0 (`usr_stochastic_draws`, 32 cells, tlim 10.5),
+m1 (`pbh_caseI_p1e-3`, band n <= 16 as on a 64-cell mesh).
+
+- **P-TH1-1 (closed form against core's twin, continuum symbols).** Largest relative difference of the
+  transfer functions of dphi, zeta_S, dK and R (floor 1e-3 of the largest value on the shell) over all shells
+  on the axes and diagonals and 40 times: below 1e-6 in all three cases. Refuted above 1e-4 (then the
+  derivation of the T kick is wrong).
+- **P-TH1-2 (zeta_S is not zeta).** |zeta_S|/|R| at N_f: sr 0.03 to 0.2 (H falls by eps1 x 8 = 8 per cent);
+  m0 0.02 to 0.1 (H falls to 0.952); m1 below 0.02 (eps1 <= 1.5e-3). tau_0 = dphi/Pi_b changes by less than
+  1e-2 over the last e-fold for |n| <= 4 in every case. Refuted if |zeta_S|/|R| > 0.5 anywhere at N_f.
+- **P-TH1-3 (threading term).** |k^2 L/3|/|R| at N_f: sr 1e-3 to 1e-2 (eps1 = 0.01 at injection); m0 below
+  1e-2 for the first shell (eps1 = 1.3e-2 at N*) and far smaller for shells that enter during USR; m1 below
+  1e-3. Refuted if above 0.05 anywhere.
+- **P-TH1-4 (uniform density against comoving).** |zeta_ud + R|/|R| falls as (k/aH)^p with p = 2.0 +- 0.2
+  for k/aH < 0.1 in sr; in m0 and m1 the slope is 2 outside the USR stage [ESTIMATE; during USR the ratio of
+  the decaying to the constant mode changes the count]. Reported per shell; refuted in sr outside 1.8 to 2.2.
+- **P-TH1-5 (first-order reader).** At N_f: N_phi/(-H/Pi_b) = 1 within 1e-3 in sr and m1; the momentum part
+  (N_Pi dPi + N_K dK) below 1e-3 of zeta in sr and m1; reader power over the power of R within 2e-2 of 1 in sr
+  (the threading term) and 2e-3 in m1. m0 at N_f = N* + 10: within 5 per cent (Track E: the slice N_f = 13 was
+  too early by 3.8 per cent in variance for a one-patch reference; here the end surface is two e-folds later).
+- **P-TH1-6 (window).** Changing the sharpness 5 -> 10 or sigma 1 -> 2 changes R and zeta_1 at N_f by less
+  than 1e-6 (sr) but dphi and zeta_S by more than 1e-3 for some shell (the T offset is window dependent).
+  Refuted if dphi and zeta_S are window independent to 1e-6 (then T is not what I think it is).
+- **P-TH1-1b (an exact identity found while waiting for the lane, before any run).** From the closed form,
+  d(dphi/Pi_b)/dt = (dR^>/dt)/H exactly (the source drops out), and therefore
+
+      zeta_S(t) = -H(t) int_{t*}^{t} eps1 R^> dt' - (H(t)/H*) Psi(t*) + k^2 L(t)/3      (all k, first order).
+
+  zeta_S is the accumulated -int eps1 R dN, not a curvature perturbation of interest: in a USR stage (eps1 -> 0)
+  it stops growing while R grows. Prediction: the quadrature of the right-hand side agrees with zeta_S of the
+  closed form to 1e-7 (floor as in P-TH1-1); for m1, |zeta_S|/|R| at N_f is below 1e-3 at the peak shell
+  (sharpening P-TH1-2's "below 0.02"). Refuted above 1e-5.
+
+## Entry 2 (09:50 CST): predictions for the NR comparisons (before any member runs)
+
+Members are plain NR members of the release source (core-v0.13). The card lane and the card queue have no
+running holder at this hour (both pending), so the ensembles at 32 and 64 cells run on the processor lane with
+the serial release build `.work/build_cpu_v13/src/athena` (same source, one rank; 8 members at a time, 8
+cores); the existing 128-cell card members of the M1 agent (`orch-20261204-135738-3535433`) are read as they
+are. Each member is reduced at once to the Fourier coefficients of its source modes (`th1_reduce.py`) and its
+dumps are deleted (output budget). Quantities: `ens` = binned ensemble power against the theory mean in units
+of the theory's standard error (z); `paired` = with the member's own draws, sum|c_NR - c_lin|^2/sum|c_lin|^2
+(resid^2) and sum|c_NR|^2/sum|c_lin|^2 (ratio), free of sample variance.
+
+**Run A, slow roll** (`sr_stochastic_draws`, 32 cells, n^2 <= 64, tlim = 8.44, dump_dt = 0.25, seeds
+20270001 to 20270016). Amplitude: R of order 6e-5 L^(-3/2) per mode.
+- **P-TH1-7.** All exit 0. Paired resid of dphi, dPi and zeta_1 below 1e-3 in every |n| bin at every dump
+  (expected 1e-5 to 1e-4: time step and second order). zeta_S and dK are O(eps1) quantities; resid below 1e-2.
+  Ensemble: chi^2 per bin-dump within 1 +- 0.5 for each field (dumps are correlated), max |z| < 4.5.
+  Full reader against the first-order reader transfer at N_f: resid below 1e-3.
+  Refuted: any paired resid above 1e-2 for dphi or zeta_1 (a wrong term in the linear system or a wrong
+  convention shows as order one).
+
+**Run B, M1 at P_max = 1e-3** (`pbh_caseI_p1e-3_n128` with 64 cells, one 64^3 MeshBlock, noise_nmax2 = 256,
+30 dumps, seeds 20270001 to 20270016): the band is 0.25 to 4 k_p. sigma_zeta about 0.04.
+- **P-TH1-8.** All exit 0. Ensemble spectra of dphi and zeta_1 agree with theory at every dump: chi^2 per
+  bin-dump 1 +- 0.5, max |z| < 4.5 (second-order shifts of the power are of order sigma^2 = 2e-3, below the
+  estimator's error of 1.2 to 20 per cent per bin).
+  Paired resid of zeta_1 and dphi at N_f: 0.005 to 0.08 for 3 <= |n| <= 8 (second order, f_NL sigma), larger at
+  |n| = 1, 2 where the linear power is 4e-3 of the peak (0.05 to 1: mode coupling of the peak into weak modes).
+  zeta_S: the linear value is of order 1e-3 R; I expect its paired resid to be at least ten times that of
+  dphi, possibly of order one (second-order terms of the determinant are not suppressed by eps1): the variable
+  where linear theory fails first.
+  Reader at N_f: skewness of the full reader 0.05 to 0.08 (map of the M1 journal: 1.5 sigma = 0.064), of the
+  first-order zeta_1 |skew| < 0.02 (16 members of 64^3 with few peak modes: error about 0.01 to 0.02); paired
+  resid of the full reader against the first-order transfer 0.01 to 0.05.
+  Refuted: chi^2 per bin-dump above 2 for dphi or zeta_1, or paired resid above 0.2 at the peak bins.
+
+**Run C, amplitude sweep** (paired; deck of run B, seeds 20270001 to 20270004, noise_mode_scale = 0.01, 0.1,
+0.3, 1, 2, 3.162, 5; scale^2 x 1e-3 = peak power 1e-7 ... 2.5e-2 in the SAME background as P_max = 1e-3; and
+M0 `usr_stochastic_draws` at 32 cells, scale 0.01, 0.1, 0.3, 1).
+- **P-TH1-9.** M1: paired resid of zeta_1 and dphi at fixed N proportional to the scale: log-log slope
+  1 +- 0.15 between 0.1 and 3.16 for 3 <= |n| <= 8; at scale 0.01 below 2e-3; (ratio - 1) proportional to
+  scale^2. The 10 per cent departure (resid = 0.1 at the peak bin, N_f) is reached between scale 2 and 5
+  (peak power 4e-3 to 2.5e-2). The departure appears first at the end of USR and in the bins far from the peak.
+  M0: at scale 0.01 resid below 1e-2 through USR; at scale 1 (power of order one after USR) resid of order
+  one after N = 6 or a guard stop. Refuted: slope outside 0.7 to 1.3, or resid at scale 0.01 above 1e-2.
+
+**Existing 128-cell members** (M1 agent; seed 20261204 at four amplitudes, seeds 20261205-7 at 1e-2; 8 dumps).
+- **P-TH1-10.** At P_max = 1e-3: paired ratio of zeta_1 over |n| <= 16 at N_f within 3e-3 of 1 (the M1 agent
+  measured 0.9989 for |c|^2/|X_q|^2 with the continuum shell factor; with the mesh symbols and the member's
+  draws it must be closer to 1 than the sample scatter); paired resid 0.01 to 0.08. Amplitude scaling across
+  1e-3 ... 1e-2 at the same seed: resid proportional to sqrt(P_max) within 30 per cent (the backgrounds differ).
