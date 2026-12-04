@@ -129,3 +129,31 @@ and `m0like` (band |n| <= 8, calP = 2e-3 (n/8)^4, 8 unit shells). "s.e." is the 
   8.6 to 8.9 for f = 0.4167 and 2.5; 0 for Gaussian). C_l at r k_p = 2.44, 2.74, 3.2: S3 within 3 errors of
   the tree-level sum at f = 0.4167 and within 15 per cent at f = 2.5. Refuted at f = 0.4167: the kernel or
   the tree sum is wrong.
+
+## Entry 4 (2026-12-04 09:33): prediction P-NG-2 before the M1 plain members (card queue), and why 64
+
+Unregistered debug pass of validate.py (16 members, `scratch/orch/tmp/pbh-ng/dbg`, not a result, quoted
+nowhere) showed the script runs in 25 s per 16 members; the registered runs of entry 3 are under way.
+
+Count, before the counts run (entry 5 will replace this by the registered number): by V6 the one-member
+error of f_NL^local over the peak bins is about 0.1 at P_max = 1e-2 and 0.3 at 1e-3 [ESTIMATE], so sigma = 0.1
+needs of order 1 to 10 members and the orchestrator's 64 per amplitude (the M1 agent's brute-force bulk,
+entry 7.3 of its journal) is more than the target at every amplitude. I enqueue 64 per amplitude now and
+add members only if the registered counts say so.
+
+Set: decks `tracks/orch/delta/pbh/m1/inputs/pbh_caseI_p<tag>_n128.athinput` (delta/port 09c3315f4), tags
+1e-3, 2e-3, 5e-3, 1e-2, seeds 20270201 to 20270264, the SAME 64 seeds at the four amplitudes (the draws
+are then paired across amplitudes: differences between amplitudes are free of sample variance, the four
+ensembles are NOT independent of each other). Overrides: the seed, absolute paths of table and mode file.
+Queue tasks `41-ng-m1-p<tag>-s<seed>`, one registered run each. Order in the queue: by amplitude tag, then
+seed.
+
+Disk, before: 8 dumps of 67 109 640 bytes = 0.537 GB per member, 256 members = 137 GB (with M0: 154 GB, under
+the 200 GB limit). After reduction the raw dumps of every 16th member are kept (16 members, 8.6 GB), the
+others deleted by me (my own runs), zeta maps (8.4 MB each as float32) kept for all.
+Card time: 79 to 89 s per member [M1 journal entry 5]: 256 members = 5.6 to 6.3 card-hours (with M0: under 7
+of the 64 allowed).
+
+Predicted: (a) every member exits 0 after 584 cycles; (b) 8 dumps of 67 109 640 bytes, the last at tlim;
+(c) wall 75 to 95 s; (d) no guard stop at any amplitude (the largest box sigma is 0.14 at 1e-2; a guard stop
+would need a cell at chi <= 0). Refuted by any failed member: then that seed is reported, not replaced.
