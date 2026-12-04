@@ -253,3 +253,37 @@ shell dots on the continuum lines, k^-1 tail through both bands, low-k slope 4 (
 r k_p = 10; sigma[Cbar_l]/sqrt(P) one clean maximum 1.054 at 2.89, four amplitudes and two bands on one line;
 critical mean profile C(r) peaks at 0.64 just under the 2/3 line. Defect of the figure: the y label of the third
 panel is longer than the panel and is cut off (cosmetic, not regenerated).
+
+## Entry 5 (2026-12-04 08:15 CST): outcomes of P-M1-3 and of the 128^3 smoke members; one unexplained number, test fixed before it runs
+
+Runs: homogeneous code runs `orch-20261204-135752-9fe1e16` (8 runs, exit 0), 128^3 card members
+`orch-20261204-135738-3535433` (4 members, exit 0), reading `orch-20261204-140426-174facf`
+(`results/bg_check.json`, `results/smoke_read_128.json`).
+
+- **P-M1-3 (code homogeneous run against eta(N), 1e-3)**: PASSED at all four amplitudes and both time steps:
+  max |eta_run - eta_input| = 1.08e-6, 9.5e-7, 9.9e-7, 1.15e-6 at the 128^3 step (584 cycles) and 7.4e-7,
+  5.4e-7, 3.6e-7, 2.8e-7 at the 256^3 step (1168 cycles; here the table's own error is all that is left); the
+  maximum sits at N = 1.8 to 2.1, in the USR stage. N at tlim equals N_f to 2.2e-8 (128^3 step), 1.4e-9 (256^3).
+- **P-M1-8 (128^3 members)**: exit status 0 at 1e-3, 2e-3, 5e-3, 1e-2; 584 cycles; 8 dumps of 67.1 MB (537 MB
+  per member). Wall 88.5, 78.6, 79.0, 78.8 s (the first includes the cold start of the executable):
+  **0.0219 card-hours per member** (0.0246 for the first), 1.52e7 to 1.58e7 zone-cycles/s (prediction 1.64e7 to
+  1.78e7: 5 per cent slower than the old USR deck, inside the stated cost range). Peak card memory **3969 MiB**
+  at all four (prediction 3.9 GB). Constraints: max <|H|/[H]> = 2.9e-11 (prediction below 1e-4);
+  max <|M|/[M]> = 0.0116, 0.0159, 0.0239, 0.0326 at N = 2.32 to 2.52 (end of USR; predictions below 0.06 and
+  0.25: passed; the growth is as P_max^0.45, i.e. as the amplitude, a second-order violation as argued),
+  3e-4 to 1.0e-3 at the end. Box N at the end is 2.5e-8 below the lockstep N_f at every amplitude. No guard stop.
+- **P-M1-10 (normalisation)**: mean of |c_n|^2/|X_q|^2 over the 17 076 wave vectors with |n| <= 16:
+  0.99894, 0.99893, 0.99892, 0.99890 (criterion 1 +- 0.03 at 1e-3, within 10 per cent at 1e-2): PASSED at all
+  four, and the second-order shift between 1e-3 and 1e-2 is 4e-5. By octave: 0.955 (2 < |n| <= 4), 0.991, 1.002,
+  0.995 (16 to 32). So the mode files, L and the factor (e^{N*} H*)^{3/2} are right.
+- **Not explained yet**: the lowest octave, |n| <= 2 (32 wave vectors, 16 independent pairs), has the ratio
+  0.432 at all four amplitudes (same seed, so one realisation), and the variance of zeta_1 on the mesh is 0.896
+  of the linear lattice sum. For 16 exponentially distributed terms the standard deviation of the mean is 0.25:
+  0.43 is 2.3 sigma low. Either the draw, or a real deficit of the first shells (|n| = 1 is AT the coarse-graining
+  scale at N*: half of it is in the initial slice, half comes through the window, and the first-order reader or
+  the slice could be off there). Test, fixed now: three more 128^3 members at P_max = 1e-2 with seeds
+  20261205, 20261206, 20261207. Prediction if it is the draw: the mean of the |n| <= 2 ratio over the three new
+  seeds (48 independent terms, s.d. 0.14) lies in [0.6, 1.4], and the weighted variance ratio of each member
+  lies within 3 of its expected s.d. (computed from the shell weights) of 1. Refuted (a real deficit) if the
+  three-seed mean is below 0.6. Also added to the reader: the code's own mode functions at the last dump
+  (`.modes` record) against the build's |X_q|, deterministic, criterion 1e-3.

@@ -26,9 +26,11 @@ def main():
     rdir = os.path.dirname(rj)
     os.makedirs(out, exist_ok=True)
     res, curves = {}, {}
-    for d in sys.argv[3:]:
-        name = os.path.basename(d.rstrip("/"))
-        tag, nn = name[1:].split("_n")
+    for arg in sys.argv[3:]:           # MEMBERDIR or MEMBERDIR=label (label added to the key, e.g. a seed)
+        d, _, label = arg.partition("=")
+        base = os.path.basename(d.rstrip("/"))
+        name = base + ("_" + label if label else "")
+        tag, nn = base[1:].split("_n")
         nn = int(nn)
         case = res_build[tag]
         m = json.load(open(os.path.join(d, "member.json")))
@@ -83,6 +85,16 @@ def main():
             r["ratio_octaves"] = {f"{a}-{b}": float(np.mean(ratio[(nq > a) & (nq <= b)]))
                                   for a, b in ((0, 2), (2, 4), (4, 8), (8, 16), (16, 32), (32, 64)) if np.any((nq > a) & (nq <= b))}
             r["ratio_all"] = float(np.mean(ratio))
+            r["ratio_le2_n"] = int(np.sum(nq <= 2))
+            # the realisation-weighted variance against the linear lattice sum, and its expected scatter
+            wgt = x2[n2[sel]]
+            r["var_ratio_weighted"] = float(np.sum(ratio*wgt)/np.sum(wgt))
+            r["var_ratio_expected_sd"] = float(np.sqrt(2*np.sum(wgt**2))/np.sum(wgt))
+            # the code's own mode functions at the last dump against the build's shell factors (deterministic)
+            mh, mt = sf.read_modes(dumps[-1].replace(".dump", ".modes"))
+            mn2 = mt[:, 0].astype(int)
+            rc = np.abs(mt[:, 1] + 1j*mt[:, 2])
+            r["code_modes_max_rel"] = float(np.max(np.abs(rc/np.sqrt(x2[mn2]) - 1.0)))
         res[name] = r
         print(name, json.dumps({k: v for k, v in r.items()}, default=float), flush=True)
     json.dump(res, open(os.path.join(out, "smoke_read.json"), "w"), indent=1, default=float)
