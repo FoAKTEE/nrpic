@@ -55,9 +55,11 @@ def theory(S, levels):
     mom = pk.spectral_moments(np.concatenate([pw, pw]), np.concatenate([kmag, kmag]), S["length"])
     rc = mom["rstar"] / (S["length"] / S["ngrid"])
     vol = S["length"] ** 3
-    npk = np.array([pk.bbks_cumulative(v, mom["gamma"], mom["rstar"]) * vol for v in levels])
-    dnu = np.array([pk.lattice_clip_dnu(v, mom["gamma"], rc) for v in levels])
-    npk_c = np.array([pk.bbks_cumulative(v + d, mom["gamma"], mom["rstar"]) * vol for v, d in zip(levels, dnu)])
+    sig = np.sqrt(mom["s0"])                 # 1 for a full table; sqrt(variance fraction) for a proxy
+    own = [v / sig for v in levels]           # the levels in units of the field's own sigma
+    npk = np.array([pk.bbks_cumulative(v, mom["gamma"], mom["rstar"]) * vol for v in own])
+    dnu = np.array([pk.lattice_clip_dnu(v, mom["gamma"], rc) for v in own])
+    npk_c = np.array([pk.bbks_cumulative(v + d, mom["gamma"], mom["rstar"]) * vol for v, d in zip(own, dnu)])
     return dict(gamma=mom["gamma"], rstar_cells=rc, sigma0_sq=mom["s0"], npk=npk, npk_clipped=npk_c, dnu=dnu,
                 n_all_maxima=pk.bbks_total(mom["rstar"]) * vol)
 
@@ -118,12 +120,14 @@ def main():
         se = float(rate.std(ddof=1) / np.sqrt(len(rate))) if len(rate) > 1 else float("nan")
         exact.append(dict(label=label, measured=tot, expected=float(expect), se=se, pull=(tot - expect) / se))
 
+    var = float(np.sum(2.0 * (S["a_n"] ** 2 + S["b_n"] ** 2)))      # 1, or the proxy's variance fraction
+    res["variance_of_field"] = var
     for i, t in enumerate(sc.CELL_LEVELS):
-        judge(f"cells with nu > {t:g} per seed", [float(z["cells_above"][i]) for z in ch], ncell * qgauss(t))
-        judge(f"cells with nu < -{t:g} per seed", [float(z["cells_below"][i]) for z in ch], ncell * qgauss(t))
-    judge("variance of nu over all cells", [float(z["sum_nu2"]) / ncell for z in ch], 1.0)
+        judge(f"cells with nu > {t:g} per seed", [float(z["cells_above"][i]) for z in ch], ncell * qgauss(t / np.sqrt(var)))
+        judge(f"cells with nu < -{t:g} per seed", [float(z["cells_below"][i]) for z in ch], ncell * qgauss(t / np.sqrt(var)))
+    judge("variance of nu over all cells", [float(z["sum_nu2"]) / ncell for z in ch], var)
     judge("mean of nu at the centre", [float(z["sum_nu0"]) for z in ch], 0.0)
-    judge("variance of nu at the centre", [float(z["sum_nu0sq"]) for z in ch], 1.0)
+    judge("variance of nu at the centre", [float(z["sum_nu0sq"]) for z in ch], var)
     res["exact"] = exact
     res["nchunks"] = len(ch)
 
