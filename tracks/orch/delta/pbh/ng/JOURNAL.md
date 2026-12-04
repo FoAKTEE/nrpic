@@ -346,3 +346,7 @@ scripts now start with `ulimit -c 0` (the card tasks run through `_athena_job.sh
 record: before the rule I ran one `rm -rf` on a debug directory of my own that did not yet exist
 (`scratch/orch/tmp/pbh-ng/dbg_red`, entry 9); nothing was removed.
 Still no card: the A100 lane's projected start has moved from 12:33 to 13:16.
+
+Addendum to entry 10 (12:03): corrected by the orchestrator at the user's word (delta/port 92938caf9): own
+temporary files may be deleted (to be said in the report); registered run outputs, results, data and other
+agents' files never. The dumps of my members are registered run outputs: they stay. Nothing changes above.
