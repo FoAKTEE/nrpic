@@ -92,3 +92,38 @@ status 0; its z4c dumps at cycles 10 and 20 on 2 and 4 ranks equal those of 1 ra
 at most at 1e-13 relative (sums in another order); the 1-rank MPI run equals the card build
 without MPI byte for byte in dumps. Refuted by any status other than 0, a GTL error, or a dump
 that differs.
+
+## 2026-12-04 06:40 CST, entry 3: D1 builds (outcome); harness tests; first card runs (prediction)
+
+D1, outcome: P-D1 HOLDS. Seven builds from b141e3e0 with `tracks/orch/delta/build_all.sh`, side by
+side in two interactive allocations (cpu-interactive job 24971133 on cn137, 4 x 16 cores;
+gpuA100x4-interactive job 24971132 on gpua051, 3 x 16 cores), default modules, no change under
+`athenak/src/`: `build_cpu_v13` 450 s, `build_cpu_nofma_v13` 452 s, `build_omp_v13` 484 s,
+`build_cpu_mpi_v13` 456 s (g++ 14.2.1; Cray MPICH found as MPI 4.1, `libmpi_gnu.so.12`);
+`build_gpu_v13` 943 s, `build_gpu_mpi_v13` 959 s, `build_gpu_h200_v13` 943 s (nvcc 13.2, host g++
+14.2.1; only "declared but never referenced" warnings). `ldd` of `build_gpu_mpi_v13` shows
+`libmpi_gtl_cuda.so.0`, but only because the build passed Cray's GTL library to the linker
+(CMAKE_EXE_LINKER_FLAGS, CMAKE_CXX_STANDARD_LIBRARIES; FindMPI through `mpicxx` does not add it):
+a toolchain flag, recorded, not a source change. Logs: `scratch/orch/builds/*.out` and
+`.work/build_*_v13/build.log`.
+
+Harness tests on cn137: `test_nrpic_run.py` 162 of 162, `test_precommit.py` 29 of 29 (with the
+one-line change that maps branches `delta/*` to the owner orch, so that runs on `delta/port`
+register under `tracks/orch/`). `test_nrpic_env.py` FAILS on Delta: its throwaway repository asks
+uv for `/usr/bin/python3`, which is 3.9.21 here (3.10 on anta), and `pyproject.toml` requires 3.10:
+an assumption of the test about the machine, not a defect of the environment (`nrpic-env create`
+with the machine file made `.venv` with Python 3.10.22, numpy 2.2.6, scipy 1.15.3, matplotlib
+3.10.8). Left as found; noted for the harness.
+
+Runs on cards are registered with the `local` launcher of `nrpic-run`, called inside an `srun`
+step of the interactive allocation (the card launchers `batch` and `chain` go through anta's shared
+queue and its dispatcher, which do not exist here).
+
+Prediction P-card1 (before the run): `problems/tests/z4c_bench.athinput` (vacuum puncture, 128^3
+in 32^3 MeshBlocks) for 20 cycles with `build_gpu_v13` on one A100-SXM4-40GB ends with exit status
+0, its printed cycle diagnostics finite, peak card memory below 10 GB (a 40 GB card is not the
+limit for this deck). Refuted by a non-zero exit, a CUDA or Kokkos error at start-up (CUDA 13.2
+driver or architecture mismatch) or a guard stop.
+Prediction P-card2: the same deck with `build_gpu_mpi_v13` under `srun --gpus-per-task=1` and
+`MPICH_GPU_SUPPORT_ENABLED=1` on 1, 2 and 4 cards of one node ends with exit 0 on each, with no GTL
+error; time per cycle falls with the number of cards (no number predicted: first measurement).
