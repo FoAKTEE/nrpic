@@ -350,3 +350,18 @@ Still no card: the A100 lane's projected start has moved from 12:33 to 13:16.
 Addendum to entry 10 (12:03): corrected by the orchestrator at the user's word (delta/port 92938caf9): own
 temporary files may be deleted (to be said in the report); registered run outputs, results, data and other
 agents' files never. The dumps of my members are registered run outputs: they stay. Nothing changes above.
+
+## Entry 11 (2026-12-04 12:42): state at hand-back
+
+- Counts figure redrawn (run orch-20261204-181950-ce2a559), looked at: left, three solid lines of slope -1/2
+  (equilateral bin 8.1 to 2.6, peak bins 0.53 to 0.17, all bins 0.040 to 0.013) and the dashed 256^3
+  all-bins line a factor 3 below; right, members for 0.1 (solid) and 0.3 (dotted): peak bins 34 to 4 and
+  4 to 1, equilateral bin 7843 to 785. The legend entry "all bins" touches the blue line (left as is).
+  `fig_validate_m0like.png`: the minor tick labels of the top-left x axis overlap (not cited; left as is).
+- **No member has run.** P-NG-1, P-NG-2, P-NG-2b, P-NG-3, P-NG-4 are open: 16 + 256 + 64 tasks wait in
+  `scratch/orch/queue/pending/` (the A100 lane's projected start went 12:33 -> 12:51 -> 13:16 -> 14:04 ->
+  13:27 -> 14:14 during the morning). When cards run: `ng/scripts/after_cards.sh` on the processor lane after
+  each lane hour (reduction is resumable), then copy json and png to `ng/results`, `ng/fig`, LOOK at the
+  figures, write the outcomes against entry 7 and fill the \tbd of techpaper Sec. 6.
+- Temporary files of mine, none deleted: `scratch/orch/tmp/pbh-ng/` (debug passes, driver copies, logs),
+  `scratch/orch/ng/ck/` (per-member checkpoints of the validation, 1024 files, needed only to resume).

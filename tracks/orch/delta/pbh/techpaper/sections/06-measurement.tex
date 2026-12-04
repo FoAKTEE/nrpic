@@ -183,9 +183,51 @@ digits), which costs 21 times more: for $\fnl$ at the peak the members are $128^
 equilateral bin of the peak shell would need 7843, 3922, 1569, 785 members for 0.1 and is not a
 target. If the equilateral amplitude is fitted jointly the local error grows by 1.91 (3.65 times the
 members: 124, 62, 25, 13). The all-bins error is not usable as it stands (non-Gaussian variance,
-Sec.~\ref{sec:measure-val}). M0 (band $|\bm n|\le8$, rising spectrum): @@M0COUNT@@
+Sec.~\ref{sec:measure-val}). M0 (band $|\bm n|\le8$, rising spectrum): for the stand-in spectrum of Sec.~\ref{sec:measure-val} $\sigma_1=0.99$ over all 98 bins and $1.22$ over the bins of the upper shells; \tbd{the count for M0 with its measured spectrum, after the M0 members have run}.
 The plain ensemble that was run is 64 members per amplitude (the brute-force bulk of the M1 agent,
 shared): expected $\sigma(\fnl^{\rm local})=0.073$, $0.051$, $0.032$, $0.023$ over the peak bins, and $0.14$,
 $0.10$, $0.062$, $0.044$ with the equilateral amplitude marginalised.
 
-%%NR%%
+\subsection{Plain members: run lists and the state of the measurement}\label{sec:measure-nr}
+\paragraph*{Run lists (card queue, one registered run per member, each with its own seed).}
+\begin{itemize}
+\item M0: 16 members of \texttt{problems/scalar/usr\_stochastic\_draws.athinput} at $128^3$, MeshBlocks
+  $64^3$, seeds 20270101--20270116, lean dumps (\texttt{dump\_vars=phi,Pi,chi,K}) every $0.75/H_*$ (15
+  dumps, 1.0~GB per member); tasks \texttt{40-ng-m0-s<seed>}.
+\item M1: 64 members per amplitude at $128^3$ with the decks of Sec.~\ref{sec:model},
+  $P_{\max}=10^{-3}$, $2\times10^{-3}$, $5\times10^{-3}$, $10^{-2}$, $2\times10^{-2}$, the same seeds
+  20270201--20270264 at every amplitude (paired draws: differences between amplitudes carry no sample
+  variance; the ensembles are not independent of each other), 8 dumps (0.54~GB) per member; tasks
+  \texttt{41-ng-m1-s<seed>-p<tag>}, the first 16 seeds at $2\times10^{-2}$ ahead of everything as
+  \texttt{39-ng-m1-s<seed>-p2e-2}.
+\item Budget: 336 members, 7.5 card-hours, 188~GB of dumps (limits: 64 card-hours, 200~GB).
+  $1.5\times10^{-2}$ is not enqueued (it would pass the disk limit).
+\end{itemize}
+\paragraph*{State on 2026-12-04, 12:40 CST.} \tbd{No member has run.} No card has been available since
+the tasks were enqueued at 09:13 (A100 batch start projected for 2026-12-21; the interactive lane's
+projected start moved from 12:33 to 14:14 during the morning). The 336 tasks wait in the queue; the
+reduction, measurement and figure steps are scripted (\texttt{ng/scripts/after\_cards.sh}: reader and
+estimator inputs per member, 64~s per member on one core as timed on an existing M1 member; ensemble
+numbers; Figure~1 left) and were exercised end to end on that member, whose numbers are not used.
+
+\paragraph*{Predictions on record before any member is read} (journal entry 7). M1: $\Pz$ of $\zeta$
+within $\max(3\ \text{s.e.},3\%)$ of the tree-level shell factors in every shell, including the lowest;
+$\fnl^{\rm local}$ of $\zeta$ over the peak bins in $[0.30,0.55]$ at each amplitude ($5/12$ from the
+one-patch map) with a paired difference between $10^{-3}$ and $10^{-2}$ below 0.1; $S_3[\zeta]\in[1.2,1.8]$,
+$S_4[\zeta]\in[3,7]$ at $10^{-2}$; $S_3[\Cl]$ at $rk_p=2.74$ at the tree value 0.52; the first-order reader
+$\zeta_1$ with a skewness several times smaller than $\zeta$; freezing between $N_f-1.02$ and $N_f$ below
+$10^{-2}$ of the rms. No numerical prediction for $\zeta_{\rm S}$ and $\zeta_\phi$, which are
+separately gauge dependent on the synchronous slice. M0: spectrum against the code's own mode
+record at the last dump within 3 standard errors per shell; $\fnl^{\rm local}\in[0,2.5]$ with an error
+of 0.1 to 0.6 from 16 members.
+
+\tbd{measured $\Pz$, $\fnl$ (per bin and templates), $S_3$, $S_4$ of $\zeta$, $\zeta_{\rm S}$, $\delta\phi$
+with ensemble errors; the NR side of the left panel of Fig.~1 (\texttt{ng/fig/fig1\_left\_nr}); the USR
+template amplitude once Sec.~\ref{sec:pt-ng} provides the shape}
+
+\paragraph*{What this section needs from the other sections.} From Sec.~\ref{sec:pt-linear} (TH-1): the
+linear spectra of $\zeta_{\rm S}$ and $\delta\phi$ on the synchronous slice per $|\bm n|^2$ at the dump
+times (the same lattice modes, $L=2\pi$), to set beside $\Pz(k,N)$. From Sec.~\ref{sec:pt-ng} (TH-2):
+the tree-level bispectrum of $\zeta$ at $N_f$ as a function of $(k_1,k_2,k_3)$ in box units for each
+amplitude, or $\fnl(k_1,k_2,k_3)$ with its own tree-level spectrum, to be averaged over the lattice
+triangles of the bins; and the tree-level $S_3$, $S_4$ of $\zeta$ and of $\Cl$ on the band.
