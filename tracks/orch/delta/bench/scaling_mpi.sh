@@ -6,6 +6,7 @@
 #   scaling_mpi.sh <jobid> <casefile> <outdir> [exe]
 #
 # casefile lines: <name> <ranks> <deck relative to the repository> [athena args...]
+# ranks > 4 are spread over ceil(ranks/4) nodes of the allocation, four per node.
 # <outdir>/scaling.csv: name,ranks,exit,nmb,cycles,wall_s,zone_cycles_per_s,gpu_name
 # Not a registered run (srun cannot run inside a local run of nrpic-run): its directory gets a
 # hand-written record, said so in the journal.
@@ -18,10 +19,11 @@ mkdir -p "$out"; out=$(cd "$out" && pwd)
 while read -r name np deck args; do
   [[ -z ${name:-} || $name == \#* ]] && continue
   d=$out/$name; mkdir -p "$d"
+  nn=$(( (np + 3) / 4 )); ppn=$(( np < 4 ? np : 4 ))   # at most four ranks (cards) per node
   t0=$(date +%s.%N)
   # shellcheck disable=SC2086
-  ( cd "$d" && ulimit -c 0 && timeout 600 srun --jobid="$job" --overlap -N1 -n "$np" --gpus="$np" --gpu-bind=none \
-      -c 8 --mem=$((np * 40))g --export=ALL,MPICH_GPU_SUPPORT_ENABLED=1 \
+  ( cd "$d" && ulimit -c 0 && timeout 600 srun --jobid="$job" --overlap -N "$nn" -n "$np" --ntasks-per-node="$ppn" \
+      --gpus-per-node="$ppn" --gpu-bind=none -c 8 --mem=$((ppn * 40))g --export=ALL,MPICH_GPU_SUPPORT_ENABLED=1 \
       "$repo/tracks/orch/delta/gpu_bind_srun.sh" "$exe" -i "$repo/$deck" $args < /dev/null > athena.log 2>&1 ); rc=$?
   t1=$(date +%s.%N)
   zc=$(sed -n 's/^zone-cycles\/cpu_second = //p' "$d/athena.log" | tail -1)

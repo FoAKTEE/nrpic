@@ -1,0 +1,6 @@
+# Z4c with the card MPI build over two A100x4 nodes (Slingshot), MeshBlock 64^3, 30 cycles.
+# Weak: 256^3 cells per card. Strong: 256^3 in all (512^3 on 4 cards would need 42 GB per card). 1 and 4 cards repeated as the baseline.
+weak_1   1 problems/tests/z4c_bench.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+weak_4   4 problems/tests/z4c_bench.athinput mesh/nx1=512 mesh/nx2=512 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+weak_8   8 problems/tests/z4c_bench.athinput mesh/nx1=512 mesh/nx2=512 mesh/nx3=512 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+strong256_8 8 problems/tests/z4c_bench.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30

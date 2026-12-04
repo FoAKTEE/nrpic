@@ -252,3 +252,14 @@ prediction first.
   hard-code anta paths (most files have tracked copies with equal checksums; six tracks_acf inputs
   and three defects tables must be regenerated or copied). Recipes kept in the session transcript;
   to be turned into `tracks/orch/delta/port/*.sh`.
+
+## 2026-12-04 07:14 CST, entry 7: prediction P-scal8, written before the two-node run
+
+Case file `tracks/orch/delta/bench/z4c_scaling_2node.cases`, driver `scaling_mpi.sh` (ranks over
+ceil(N/4) nodes, four per node, launch form of entry 5), in a 2-node gpuA100x4-interactive holder.
+- P-scal8a: weak_8 (512^3 on 8 cards, two nodes) exits 0 with at least 0.85 x 8 x weak_1, i.e. at
+  least 1.45e8 zone-cycles/s (halo exchange over Slingshot with GTL costs at most 15 %).
+- P-scal8b: strong256_8 (256^3 on 8 cards, 8 blocks per card) exits 0 with at least 1.19e8
+  (0.7 x 8 x weak_1: smaller per-card load plus inter-node exchange).
+- P-scal8c: weak_1 and weak_4 repeat entry 6 within 5 % (2.13e7 and 8.68e7).
+Refuted if any case fails to start across nodes, hangs (600 s timeout), or falls below these rates.
