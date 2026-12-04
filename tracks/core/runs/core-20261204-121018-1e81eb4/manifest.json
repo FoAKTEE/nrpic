@@ -1,0 +1,120 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261204-121018-1e81eb4",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "T3 of JOURNAL-delta-port.md entry 1 (P5, P6), final scripts: scripts/mpi_run.sh on two ranks with the MPI processor build of release core-v0.13 against the MPI smoke test's own command line (twice, as control), and the launcher lines under a fake Slurm",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python",
+    "scripts/tests/test_mpi_run.py",
+    "--mpi",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v13/athena_cpu_mpi",
+    "--particles",
+    "/data/haiyangw/nrpic/scratch/core/tmp/rf_card/particles.nrp",
+    "--mpirun",
+    "/home/emost/codes/openmpi/bin/mpirun",
+    "--out",
+    "$NRPIC_RUN_DIR/t3"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "1e81eb4a62a38cb8f591cd12b1dd3f31348ac5cf",
+    "branch": "core/delta-port",
+    "dirty": false,
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "wt/core-s2"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "040b34837b3725dc9a2a7e457d99262093c965ddbe35bf73fc056adca7f8ed99",
+    "machine_file_sha256": "74821f6262cded3406ddb1a5e2307e0e4b2bb54a8845261b06abe69997d67148",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s2/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v13/athena_cpu_mpi",
+      "role": "input",
+      "sha256": "4761e41b4ebb0919dd47ce4d48344e599bb9628f34d1f1e04658acf5e6cce324",
+      "bytes": 294726560,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/tmp/rf_card/particles.nrp",
+      "role": "input",
+      "sha256": "3758db0f2fbc952d3ee68eaf8f8d7aef988a0cc595c936db767ad000f9645a4b",
+      "bytes": 245776,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "scripts/tests/test_mpi_run.py",
+      "role": "argv",
+      "sha256": "7c15d13bb131efbe35aa4fed3c36fc08e05be617dcf4721fd126b26d4ff39892",
+      "bytes": 16905,
+      "tracked": true
+    },
+    {
+      "path": "/home/emost/codes/openmpi/bin/mpirun",
+      "role": "argv",
+      "sha256": "b4ab6d0b75e38f7a95d28315b64d46440f366f40feeef84da6b5b70a8fc5beed",
+      "bytes": 250080,
+      "tracked": false,
+      "location": "outside"
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 2,
+    "walltime_s": 37.599,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261204-121018-1e81eb4",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "9f07d47f5a79cf7440f33220f03de270643193ac0ce4b82d123435bb372cbd9b",
+    "bytes": 159407751,
+    "files": 155
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-04T12:10:22Z",
+  "started": "2026-12-04T12:10:22Z",
+  "ended": "2026-12-04T12:10:59Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 22.0821,
+    "gpu_hours_reserved": 0.8,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 4,
+    "runs": 2064,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  },
+  "finished": "2026-12-04T12:11:00Z"
+}

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Chain AthenaK runs across the 1 h limit of the preempt partition.
+# Chain AthenaK runs across the time limit of a partition (1 h on anta's preempt partition).
 #
 #   scripts/submit_chain.sh <rundir> <athinput> [extra athena args...]   start / resume
 #   scripts/submit_chain.sh --status <rundir>                            show state
 #   scripts/submit_chain.sh --stop <rundir>     cancel the chain's job, no resubmission
 #
-# Each segment is one sbatch job (1 GPU, 1 core) that runs
+# Each segment is one sbatch job (one card, CPUS cores) that runs
 #     athena -i <athinput> ... -t $ATHENA_WALL         (first segment, no restart yet)
 #     athena -r <newest rst/*.rst> ... -t $ATHENA_WALL (later segments)
 # AthenaK stops at the wall-clock limit -t and its Driver::Finalize() then writes every
@@ -62,8 +62,18 @@
 #   remove the others with their .prt/.prt.nwt/.sf/.amr companions; decision 0067; from
 #   release core-v0.12), KEEP_RST_LIST (file names or numbers, separated by spaces or
 #   commas; only with KEEP_RST),
-#   SLURM_EXTRA (extra sbatch options), CHECK_CMD (optional shell command run after each
-#   segment that ends normally, with the rundir as $1; nonzero exit -> FAILED)
+#   GPU_REQUEST (the card request of every segment, default --gres=gpu:1; e.g.
+#   --gpus-per-node=1; "none": no card option; recorded in chain/config.sh when given),
+#   SLURM_EXTRA (extra sbatch options, split at blanks), CHECK_CMD (optional shell command
+#   run after each segment that ends normally, with the rundir as $1; nonzero exit -> FAILED)
+# Account and memory: every sbatch of a chain, the first and each hand-over from inside a
+# job, is called with all SLURM_* and SBATCH_* variables removed (a job's own SLURM_* would
+# otherwise shape its successor). An account or a memory request given as SBATCH_ACCOUNT,
+# SBATCH_MEM_PER_NODE, ... therefore NEVER reaches a chain: they travel in SLURM_EXTRA
+# (SLURM_EXTRA="--account=<alloc>-delta-gpu --mem=60g"), which chain/config.sh keeps, with
+# PARTITION, CPUS, SLURM_TIME, JOB_NAME and GPU_REQUEST, for every later segment. A resume
+# (the start command again) writes config.sh anew from the environment of that call: give
+# the same variables again.
 # State, Slurm output and per-segment logs are in <rundir>/chain/.
 # The marker of the shared card queue (NRPIC_QUEUE_DISPATCH, and every other variable
 # NRPIC_QUEUE_*) is removed at the top, in every mode, so that neither the first segment
@@ -86,9 +96,10 @@ clean_sbatch() {
 }
 
 submit_segment() {
-  local jid
+  local jid gpu_request=${GPU_REQUEST:---gres=gpu:1}
+  [[ $gpu_request == none ]] && gpu_request=
   # shellcheck disable=SC2086
-  jid=$(clean_sbatch --parsable -p "$PARTITION" --gres=gpu:1 -c "$CPUS" -t "$SLURM_TIME" \
+  jid=$(clean_sbatch --parsable -p "$PARTITION" $gpu_request -c "$CPUS" -t "$SLURM_TIME" \
           -J "$JOB_NAME" -o "$C/slurm-%j.out" $SLURM_EXTRA \
           "$SCRIPT" --job "$RUNDIR") || return 1
   echo "$jid" > "$C/jobid"
@@ -284,6 +295,9 @@ if [[ $mode == start ]]; then
     if [[ -n ${KEEP_RST:-} ]]; then
       printf 'KEEP_RST=%q\nKEEP_RST_LIST=%q\n' "$((10#$KEEP_RST))" "${KEEP_RST_LIST:-}"
     fi
+    # the card request only when given: a chain started without it has the config.sh of
+    # release core-v0.13 and asks with the default
+    if [[ -n ${GPU_REQUEST:-} ]]; then printf 'GPU_REQUEST=%q\n' "$GPU_REQUEST"; fi
     printf 'EXTRA_ARGS=('; for a in "$@"; do printf ' %q' "$a"; done; printf ' )\n'
   } > "$C/config.sh"
   # shellcheck source=/dev/null
@@ -300,8 +314,9 @@ fi
 
 #---------------------------------------------------------------------------------------
 # job mode: runs inside the Slurm allocation
-# retention only as recorded at start (a job inherits the submitter's environment)
-unset KEEP_RST KEEP_RST_LIST
+# retention and the card request only as recorded at start (a job inherits the
+# submitter's environment)
+unset KEEP_RST KEEP_RST_LIST GPU_REQUEST
 # shellcheck source=/dev/null
 source "$C/config.sh"
 seg=$(cat "$C/segment" 2>/dev/null || echo 0)

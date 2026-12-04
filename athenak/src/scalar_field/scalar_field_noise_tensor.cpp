@@ -122,10 +122,7 @@ void ScalarField::NoiseTensorInit(ParameterInput *pin) {
   if (nopt.model != kNoiseMS) {
     TensorFatal("<scalar_field> noise_tensor = true needs noise = mukhanov_sasaki");
   }
-  if (global_variable::nranks > 1) {
-    TensorFatal("<scalar_field> noise_tensor: the tensor stochastic sources run on a "
-                "single MPI rank");
-  }
+  // several MPI ranks: scalar_field_mpi.cpp (the synthesis is local to a MeshBlock)
   if (pm->multilevel) {
     TensorFatal("<scalar_field> noise_tensor: the tensor stochastic sources need a "
                 "uniform mesh (the polarisation tensors are transverse to the wave "
@@ -682,7 +679,10 @@ void ScalarField::NoiseTensorHistory(Real time, int ncycle, bool header) {
   const int nji = nx2*nx1;
   auto z0 = pmy_pack->pz4c->u0;
   const int igxx = z4c::Z4c::I_Z4C_GXX, iaxx = z4c::Z4c::I_Z4C_AXX;
-  Real sg = 0.0, sa = 0.0;
+  Real sg = 0.0, sa = 0.0, ncell_mesh = 0.0;
+  if (sums_ordered) {   // several ranks, box_sums = ordered (scalar_field_mpi.cpp)
+    OrderedTensorSums(sg, sa, ncell_mesh);
+  } else   // NOLINT(readability/braces): the reduction of one rank, left as it was
   Kokkos::parallel_reduce("sf_thist", Kokkos::RangePolicy<>(DevExeSpace(), 0, nmkji),
   KOKKOS_LAMBDA(const int &idx, Real &lg, Real &la) {
     int m = (idx)/nkji;
@@ -705,7 +705,7 @@ void ScalarField::NoiseTensorHistory(Real time, int ncycle, bool header) {
     lg += g2;
     la += a2;
   }, Kokkos::Sum<Real>(sg), Kokkos::Sum<Real>(sa));
-  const Real ncell = static_cast<Real>(nmkji);
+  const Real ncell = sums_ordered ? ncell_mesh : static_cast<Real>(nmkji);
 
   // linear sums of the realisation and their expectations (state y0 of the lockstep)
   Real bg[8];
@@ -753,6 +753,7 @@ void ScalarField::NoiseTensorHistory(Real time, int ncycle, bool header) {
   }
   // noise_draws = independent: the sums of this realisation with its two draws
   if (draws_kind != kDrawsPair && have_beta) { DrawsTensorRealised(bg, rh, ra); }
+  if (global_variable::my_rank != 0) return;   // several ranks: rank 0 writes
   const std::string fname = basename + ".sf.tens.hst";
   std::FILE *fp = std::fopen(fname.c_str(), header ? "w" : "a");
   if (fp == nullptr) { TensorFatal("cannot open " + fname); }
