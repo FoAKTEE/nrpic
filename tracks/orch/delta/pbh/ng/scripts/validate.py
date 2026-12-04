@@ -73,6 +73,7 @@ def main():
     ap.add_argument("--nproc", type=int, default=16)
     ap.add_argument("--n", type=int, default=128)
     ap.add_argument("--seed", type=int, default=7001)
+    ap.add_argument("--reanalyse", default=None, help="directory of an earlier run: redo the summary only")
     ap.add_argument("--ckdir", default=None, help="directory of per-member checkpoints (kept across lane hours)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -83,12 +84,17 @@ def main():
         G["ckdir"] = os.path.join(a.ckdir, a.case.replace(":", "_") + f"_n{a.n}_s{a.seed}")
         os.makedirs(G["ckdir"], exist_ok=True)
     t0 = time.time()
-    with Pool(a.nproc) as pool:
-        res = pool.map(one, [(a.seed + i, fnls, a.n) for i in range(a.members)], chunksize=1)
-    pf = np.array([[r[i][0] for r in res] for i in range(len(fnls))])      # [fnl, member, n2]
-    bs = np.array([[r[i][1] for r in res] for i in range(len(fnls))])      # [fnl, member, tri]
-    mo = np.array([[r[i][2] for r in res] for i in range(len(fnls))])      # [fnl, member, 1 + radii, 3]
     tag = a.case.replace(":", "_")
+    if a.reanalyse:                                  # per-member arrays of an earlier registered run, new summary
+        d = np.load(os.path.join(a.reanalyse, f"validate_{tag}.npz"))
+        fnls, pf, bs, mo = list(d["fnl"]), d["pfine"], d["bisum"], d["mom"]
+        a.members = pf.shape[1]
+    else:
+        with Pool(a.nproc) as pool:
+            res = pool.map(one, [(a.seed + i, fnls, a.n) for i in range(a.members)], chunksize=1)
+        pf = np.array([[r[i][0] for r in res] for i in range(len(fnls))])      # [fnl, member, n2]
+        bs = np.array([[r[i][1] for r in res] for i in range(len(fnls))])      # [fnl, member, tri]
+        mo = np.array([[r[i][2] for r in res] for i in range(len(fnls))])      # [fnl, member, 1 + radii, 3]
     np.savez(os.path.join(a.out, f"validate_{tag}.npz"), fnl=fnls, pfine=pf, bisum=bs, mom=mo, tri=grid.tri,
              ntri=grid.ntri, edges2=grid.edges2, p_input=pfine, neff=grid.neff, nmodes=grid.nmodes)
     js = analyse(grid, pfine, kp, fnls, pf, bs, mo)
@@ -170,10 +176,8 @@ def analyse(grid, pfine, kp, fnls, pf, bs, mo):
         cz = E.cumulant_ratios(mo[q][:, 0])
         res["zeta_cumulants"] = dict(measured=cz, exact=dict(sigma2=ex[0], S3=ex[1], S4=ex[2]))
         cl = []
-        n2 = np.arange(grid.nmax2 + 1)
         for ir, r in enumerate(C.CL_RADII_KP):
-            kern = C.cl_kernel(r / kp)(2 * np.pi / grid.box * np.sqrt(n2))
-            var_t, k3_t = C.tree_cumulants(grid, pfine, f, kern)
+            var_t, k3_t = C.tree_cumulants(grid, pfine, f, C.cl_kernel(r / kp))
             cc_ = E.cumulant_ratios(mo[q][:, 1 + ir])
             cl.append(dict(r_kp=r, measured=cc_, tree=dict(sigma2=var_t, S3=k3_t / var_t ** 2)))
         res["cl_cumulants"] = cl

@@ -57,20 +57,26 @@ def cl_kernel(r):
     return lambda k: kernel_g(k * r)
 
 
-def tree_cumulants(grid, pfine, fnl, kern_n2=None):
-    """Tree-level variance and third cumulant of the linearly filtered field sum_n zt_n W(|n|) e^{ikx} for the
-    local model: var = L^-3 sum_n P W^2, kappa3 = L^-6 sum_{closed} B W W W with B = (6/5) f [P1 P2 + perm].
-    kern_n2: W per |n|^2 (None: 1). Returns (var, kappa3)."""
+def tree_cumulants(grid, pfine, fnl, kernel=None):
+    """Tree-level variance and third cumulant of the linearly filtered field sum_n zt_n W(k_n) e^{ikx} for the
+    local model zeta = g + (3/5) f (g^2 - <g^2>), g with spectrum pfine on the band:
+        var = L^-3 sum_n P W^2,     kappa3 = L^-6 (6/5) f * 3 sum_{n1, n2 in band} P1 P2 W1 W2 W(|n1 + n2|).
+    The third leg n3 = -(n1 + n2) is NOT restricted to the band (g^2 has modes up to twice the band edge and the
+    filter passes them), so the sum is done on a grid of more than 4 m points per side. kernel: callable of |k|
+    (None: 1). Returns (var, kappa3). [First version restricted n3 to the band: journal entry 6.]"""
     p = np.nan_to_num(np.asarray(pfine, float))
-    w = np.ones_like(p) if kern_n2 is None else kern_n2
-
-    def whole(fn):
-        v = np.zeros(grid.n2.shape)
-        v[grid.band] = fn[grid.n2[grid.band]]
-        return np.fft.ifftn(v).real * grid.g ** 3
-
-    var = np.sum(grid.count_n2 * p * w * w) / grid.box ** 3
-    a = whole(p * w)
-    b = whole(w)
-    k3 = 1.2 * fnl * 3.0 * np.sum(a * a * b) / grid.g ** 3 / grid.box ** 6
+    g = E.good_size(4 * grid.m + 2)
+    f = np.rint(np.fft.fftfreq(g, 1.0 / g)).astype(np.int64)
+    n2 = f[:, None, None] ** 2 + f[None, :, None] ** 2 + f[None, None, :] ** 2
+    kk = 2 * np.pi / grid.box * np.sqrt(n2)
+    w = np.ones(n2.shape) if kernel is None else kernel(kk)
+    band = (n2 > 0) & (n2 <= grid.nmax2)
+    pw = np.zeros(n2.shape)
+    pw[band] = p[n2[band]] * w[band]
+    wide = np.where((n2 > 0) & (np.abs(f)[:, None, None] <= 2 * grid.m) & (np.abs(f)[None, :, None] <= 2 * grid.m)
+                    & (np.abs(f)[None, None, :] <= 2 * grid.m), w, 0.0)
+    var = np.sum(pw[band] * w[band]) / grid.box ** 3
+    a = np.fft.ifftn(pw).real * g ** 3
+    b = np.fft.ifftn(wide).real * g ** 3
+    k3 = 1.2 * fnl * 3.0 * np.sum(a * a * b) / g ** 3 / grid.box ** 6
     return var, k3
