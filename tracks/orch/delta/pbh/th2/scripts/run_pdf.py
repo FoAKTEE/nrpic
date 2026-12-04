@@ -234,7 +234,8 @@ def run_amp(pmax, out, inin, nproc, nres, nfree, ng=128, nmax=32):
     mean3 = mz[1]*0 + (kz[0]*0)        # mean of the map: computed below from the Gaussian integral
     gh, gw = np.polynomial.hermite_e.hermegauss(40)
     gw = gw/np.sqrt(2*np.pi)
-    mean3 = float(np.sum(gw*(-2*np.log(1 - 0.5*lat.sig_z*gh))))
+    okn = 1 - 0.5*lat.sig_z*gh > 0          # nodes beyond the pole (trapped patches) carry weight < 1e-20
+    mean3 = float(np.sum(gw[okn]*(-2*np.log(1 - 0.5*lat.sig_z*gh[okn]))))
     zt = xz*lat.sig_z + mean3
     zeta = dict(x=xz, R0=T.qgauss(xz), R3=T.qgauss(2*(1 - np.exp(-zt/2))/lat.sig_z),
                 R1=T.edgeworth_tail(xz, s3z*lat.sig_z),

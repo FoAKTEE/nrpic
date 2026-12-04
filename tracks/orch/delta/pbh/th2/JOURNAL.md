@@ -181,3 +181,43 @@ Predictions for the abundance runs beyond P-TH2-10 (written before any of them):
   the lowest two strata hold no collapse for any rung (else nu_lo is too high and the run is repeated lower).
 - **P-TH2-13.** Under the R3 map a large share (above 30 per cent) of the collapsing peaks at 1e-2 are type II;
   under R0 less than 10 per cent.
+
+## Entry 5 (2026-12-04): abundance through the analysis modules at 1e-2, run `orch-20261204-172246-046b69b`, exit 0
+
+Merged delta/port at f20750646 first (corrected R4 file; m1_build now has six amplitudes; my own v_cmb at 2e-2
+differs from M1's by 7e-6, kept).
+
+**P-TH2-10: FAILED. P-TH2-12: FAILED. P-TH2-13: FAILED for R3 (12 type II of 67 events, 18 per cent), passed
+for R0 (0).** 86 members in strata nu_t = 5.5 to 9.0 (6 per stratum), averaged criterion, peaks located by
+`peaks.find_peaks` + polish, classified by `threshold.classify`:
+
+| rung | events / 86 | beta (estimator) | n_eff | probit nu_c | probit width w_c |
+|---|---|---|---|---|---|
+| R0 | 54 | 8.1e-8 +- 4.9e-8 | 2.6 | 5.8 +- 1.0 | 4.4 |
+| R1f | 62 | 1.8e-7 | 4.5 | -0.1 +- 13 | 12.5 |
+| R2f | 65 | 1.9e-7 | 4.6 | 2.3 +- 5 | 7.0 |
+| R3 | 67 | 1.9e-7 | 4.6 | 3.7 +- 2.5 | 4.5 |
+
+These betas are NOT results: the sum is dominated by the lowest strata (events in the two lowest strata for
+every rung), n_eff is 3 to 5, and there is no threshold inside the sampled range. Cause, seen in the members:
+the non-linear averaged compaction of the located peak sits on a plateau. R0, by half-sigma bins of nu_t from
+5.5 to 8.5: mean Cbar_l of the peak 0.65, 0.69, 0.73, 0.79, 0.83, 0.90, 0.94; mean Cbar (non-linear) 0.395,
+0.400, 0.412, 0.414, 0.408, 0.419, 0.409; largest 0.43 to 0.46; collapse fraction 4, 7, 9, 9, 6, 9, 8 of 12.
+For R3: 0.404, 0.422, 0.428, 0.423, 0.412, 0.417, 0.390 (falling at the top, where type II sets in). The
+criterion value 2/5 lies inside the scatter of that plateau for every nu between 5.5 and 9, so "Cbar > 2/5" is
+decided by profile noise, not by amplitude. The M1 agent's mean-profile thresholds (nu_c = 8.38 Gaussian,
+6.33 with the map at 1e-2) are where the MEAN profile's Cbar reaches 0.4; with c_m = 0.639 there (type II
+at 2/3) that crossing is within a few per cent of the maximum Cbar of the mean profile, which is why real
+profiles cross it anywhere. This is a property of the averaged criterion as implemented (Cbar over the ball of
+the radius that maximises Cbar_l, K5), on this spectrum; it is for the estimator and M1 agents and the
+orchestrator, not something this rung can repair. I did not expect it.
+
+Decision. (i) The rung comparison is made on the collective variable with ONE threshold for all rungs:
+beta_R = P_R(Cbar_l[zeta_R](r0) > c_c), c_c = 0.883 (= the M1 agent's Gaussian mean-profile nu_c sigma, the
+same at all amplitudes), with its logarithmic sensitivity to c_c quoted. This isolates what the rungs
+differ in (the statistics of zeta) from the criterion. (ii) The pipeline numbers above are reported as a
+finding about the criterion. (iii) The queued pipeline runs at 2e-2 and 5e-3 were withdrawn before they
+started (same defect, 15 to 25 minutes each on a shared node).
+Prediction **P-TH2-14** (before the PDF runs are read): with c_c = 0.883 the amplitude for beta = 2.6e-15 is
+1.2e-2 for R0 (nu = 7.82) and between 7e-3 and 9e-3 for R3; R1 (Edgeworth) is negative or wrong by more than
+a factor 10 there; R2f within a factor 3 of R3.

@@ -144,10 +144,15 @@ def fig_tail(res, figd, tag="1e-2"):
         a2.plot(x, np.where(y > 0, y, np.nan), color=COL[k], label=k)
         if k != "R3":
             r2.plot(x, y/d["zeta_R3"], color=COL[k])
-    if "zeta_R4" in d:
-        x4, y4 = d["zeta_R4_x"], d["zeta_R4"]
+    try:
+        op = json.load(open(M1OP))[f"{tag}_n32"]
+        x4 = np.array([t["x"] for t in op["tail"]])
+        y4 = np.array([t["p"] for t in op["tail"]])
+        mp4 = np.array([t["map_pred"] for t in op["tail"]])
         a2.plot(x4, y4, "o", ms=3.5, color=COL["R4"], label="R4 one-patch stochastic $\\delta N$ (M1 agent)")
-        r2.plot(x4, y4/np.interp(x4, x, d["zeta_R3"]), "o", ms=3.5, color=COL["R4"])
+        r2.plot(x4, y4/mp4, "o", ms=3.5, color=COL["R4"])
+    except Exception as e:
+        print("no R4 for", tag, repr(e))
     a2.set_yscale("log")
     a2.set_xlim(3, 9)
     a2.set_ylim(1e-21, 1e-2)
@@ -199,71 +204,92 @@ def fig_oneloop(res, figd):
     plt.close(fig)
 
 
+M1OP = os.path.normpath(os.path.join(HERE, "..", "..", "m1", "results", "onepatch_m1.json"))
+RT = ("R0", "R1", "R2", "R1f", "R2f", "R3")
+
+
 def summary(res, figd):
+    """beta rung by rung. Definition used for the comparison of rungs: beta_R = P_R(Cbar_l[zeta_R](r0) > c_c) with
+    ONE threshold c_c for all rungs, c_c = nu_c sigma of the M1 agent's Gaussian mean-profile averaged criterion
+    (m1/results/onepatch_m1.json, nu_c table). Also listed: Q(nu_c) of the M1 agent's mean profile with the map,
+    and the result of the analysis-module pipeline on lattice members where it was run."""
+    m1 = json.load(open(M1OP))["nu_c"]
     rows = {}
     for tag in TAGS:
-        b, p = jl(res, f"beta_{tag}.json"), jl(res, f"pdf_{tag}.json")
-        if b is None:
+        p = jl(res, f"pdf_{tag}.json")
+        if p is None:
             continue
-        row = dict(pmax=b["pmax"], sig_c=b["sig_c"])
-        for r in ("R0", "R1f", "R2f", "R3"):
-            x = b[r]
-            row[r] = dict(nu_c=x.get("nu_c"), w_c=x.get("w_c"), beta=x["beta"], se=x["se"], n_events=x["n_events"],
-                          log10_beta=float(np.log10(x["beta"])) if x["beta"] > 0 else None,
-                          log10_beta_patch=x.get("log10_beta_patch"), cbl_c=x.get("cbl_c"))
-        # Edgeworth rungs: the tail of Cbar_l at the Gaussian threshold c = nu_c(R0) sigma, times beta_R0/Q
-        if p is not None and row["R0"]["nu_c"] is not None:
-            d = np.load(os.path.join(res, f"pdf_{tag}.npz"))
-            c0 = row["R0"]["nu_c"]
-            for r in ("R1", "R2", "R3", "R0", "R1f", "R2f"):
-                v = float(np.interp(c0, d["nu"], d["tail_" + r]))
-                row.setdefault("tail_at_nuc0", {})[r] = v
-        rows[tag] = row
-    # amplitude for beta = BETA_F1: ln beta linear in 1/P_max between neighbouring amplitudes
-    amp = {}
-    for r in ("R0", "R1f", "R2f", "R3"):
-        pts = [(1/rows[t]["pmax"], rows[t][r]["log10_beta"]) for t in rows if rows[t][r]["log10_beta"] is not None]
-        pts.sort()
-        if len(pts) >= 2:
-            x = np.array([q[0] for q in pts])
-            y = np.array([q[1] for q in pts])
-            tgt = np.log10(BETA_F1)
-            if y.min() < tgt < y.max():
-                amp[r] = float(1/np.interp(tgt, y[::-1], x[::-1]))
+        d = np.load(os.path.join(res, f"pdf_{tag}.npz"))
+        g, mp = m1[tag]["128"]["gauss"], m1[tag]["128"]["map"]
+        cc = g["nu_c_avg"]*g["sigma_y"]
+        row = dict(pmax=p["pmax"], sig_c=p["sig_c"], c_c=cc, nu_c=cc/p["sig_c"], m1_nu_c_gauss=g["nu_c_avg"],
+                   m1_nu_c_map=mp["nu_c_avg"], log10_Q_m1_gauss=float(log_ndtr(-g["nu_c_avg"])/np.log(10)),
+                   log10_Q_m1_map=float(log_ndtr(-mp["nu_c_avg"])/np.log(10)))
+        for r in RT:
+            y = d["tail_" + r]
+            if r in ("R1", "R2"):
+                v = float(np.interp(cc, d["cgrid"], y))
+                row[r] = dict(beta=v, log10_beta=float(np.log10(v)) if v > 0 else None)
             else:
-                amp[r] = None
-        # the same from the probit single-patch probability
-        pts = [(1/rows[t]["pmax"], rows[t][r]["log10_beta_patch"]) for t in rows if rows[t][r]["log10_beta_patch"] is not None]
-        pts.sort()
-        if len(pts) >= 2:
-            x = np.array([q[0] for q in pts])
-            y = np.array([q[1] for q in pts])
-            tgt = np.log10(BETA_F1)
-            amp[r + "_patch"] = float(1/np.interp(tgt, y[::-1], x[::-1])) if y.min() < tgt < y.max() else None
+                ly = np.log(np.maximum(y, 1e-300))
+                row[r] = dict(log10_beta=float(np.interp(cc, d["cgrid"], ly)/np.log(10)))
+                row[r]["beta"] = float(10.0**row[r]["log10_beta"])
+        # sensitivity to the threshold: d log10 beta / d ln c_c for R0 and R3
+        for r in ("R0", "R3"):
+            ly = np.log10(np.maximum(d["tail_" + r], 1e-300))
+            row[r]["dlog10beta_dlnc"] = float((np.interp(cc*1.02, d["cgrid"], ly) - np.interp(cc/1.02, d["cgrid"], ly))
+                                              / (2*np.log(1.02)))
+        b = jl(res, f"beta_{tag}.json")
+        if b is not None:
+            row["pipeline"] = {r: dict(beta=b[r]["beta"], se=b[r]["se"], n_events=b[r]["n_events"], nu_c=b[r].get("nu_c"),
+                                       w_c=b[r].get("w_c"), n_type2=b[r]["n_type2"],
+                                       events_by_stratum=b[r]["events_by_stratum"]) for r in ("R0", "R1f", "R2f", "R3")}
+            row["pipeline"]["n_members"] = b["n_members"]
+        rows[tag] = row
+    tgt = np.log10(BETA_F1)
+    amp = {}
+
+    def solve(pts):
+        pts = sorted((a, b) for a, b in pts if b is not None and np.isfinite(b))
+        if len(pts) < 2:
+            return None
+        x = np.array([q[0] for q in pts])
+        y = np.array([q[1] for q in pts])
+        for i in range(len(x) - 1):
+            if (y[i] - tgt)*(y[i + 1] - tgt) <= 0 and y[i] != y[i + 1]:
+                return float(1/(x[i] + (tgt - y[i])*(x[i + 1] - x[i])/(y[i + 1] - y[i])))
+        return None
+    for r in RT:
+        amp[r] = solve([(1/rows[t]["pmax"], rows[t][r]["log10_beta"]) for t in rows])
+    amp["M1_mean_profile_gauss"] = solve([(1/rows[t]["pmax"], rows[t]["log10_Q_m1_gauss"]) for t in rows])
+    amp["M1_mean_profile_map"] = solve([(1/rows[t]["pmax"], rows[t]["log10_Q_m1_map"]) for t in rows])
     out = dict(beta_target=BETA_F1, rows=rows, pmax_fpbh1=amp)
     json.dump(out, open(os.path.join(res, "summary.json"), "w"), indent=1)
-    # figure
-    fig, ax = plt.subplots(1, 2, figsize=(8, 3.3))
+    fig, ax = plt.subplots(1, 2, figsize=(8, 3.4))
     fig.subplots_adjust(left=0.09, right=0.985, bottom=0.15, top=0.97, wspace=0.26)
-    lab = dict(R0="R0", R1f="field level to $f_{\\rm NL}$", R2f="field level to $g_{\\rm NL}$", R3="R3")
-    col = dict(R0=COL["R0"], R1f=COL["R1"], R2f=COL["R2"], R3=COL["R3"])
-    for r in ("R0", "R1f", "R2f", "R3"):
-        pm = [rows[t]["pmax"] for t in rows if rows[t][r]["log10_beta"] is not None]
-        lb = [rows[t][r]["log10_beta"] for t in rows if rows[t][r]["log10_beta"] is not None]
-        ax[0].plot(pm, lb, "o-", color=col[r], ms=3.5, label=lab[r])
-        pm = [rows[t]["pmax"] for t in rows if rows[t][r]["nu_c"] is not None]
-        nc = [rows[t][r]["nu_c"]*rows[t]["sig_c"] for t in rows if rows[t][r]["nu_c"] is not None]
-        ax[1].plot(pm, nc, "o-", color=col[r], ms=3.5, label=lab[r])
-    ax[0].axhline(np.log10(BETA_F1), color="grey", lw=1.0)
+    lab = dict(R0="R0 Gaussian", R1="R1 Edgeworth", R2="R2 Edgeworth", R1f="field level to $f_{\\rm NL}$",
+               R2f="field level to $g_{\\rm NL}$", R3="R3 $\\delta N$, all orders")
+    col = dict(R0=COL["R0"], R1=COL["R1"], R2=COL["R2"], R1f=COL["R1"], R2f=COL["R2"], R3=COL["R3"])
+    pm = np.array([rows[t]["pmax"] for t in rows])
+    for r in RT:
+        lb = np.array([rows[t][r]["log10_beta"] if rows[t][r]["log10_beta"] is not None else np.nan for t in rows])
+        ax[0].plot(pm, lb, "o-" if r in ("R0", "R3") else ("s--" if r.endswith("f") else "^:"), color=col[r], ms=3.5,
+                   lw=1.2, label=lab[r])
+        ax[1].plot(pm, lb - np.array([rows[t]["R3"]["log10_beta"] for t in rows]),
+                   "o-" if r in ("R0", "R3") else ("s--" if r.endswith("f") else "^:"), color=col[r], ms=3.5, lw=1.2)
+    ax[0].plot(pm, [rows[t]["log10_Q_m1_map"] for t in rows], "x", color=COL["R4"], ms=5,
+               label="$Q(\\nu_c)$, mean profile with the map (M1 agent)")
+    ax[0].axhline(tgt, color="grey", lw=1.0)
     ax[0].set_xscale("log")
-    ax[0].set_ylim(-60, 0)
+    ax[0].set_ylim(-160, 0)
+    ax[0].set_yscale("symlog", linthresh=30)
     ax[0].set_xlabel(r"$P_{\max}$")
-    ax[0].set_ylabel(r"$\log_{10}\beta$")
-    ax[0].legend(fontsize=8, loc="lower right")
+    ax[0].set_ylabel(r"$\log_{10}\beta$,  $\beta=P(\bar{\mathcal{C}}_l>c_c)$")
+    ax[0].legend(fontsize=7, loc="lower right")
     ax[1].set_xscale("log")
+    ax[1].set_yscale("symlog", linthresh=1)
     ax[1].set_xlabel(r"$P_{\max}$")
-    ax[1].set_ylabel(r"$\nu_c\,\sigma$: critical Gaussian $\bar{\mathcal{C}}_{l}(r_0)$")
-    ax[1].legend(fontsize=8)
+    ax[1].set_ylabel(r"$\log_{10}(\beta_R/\beta_{R3})$")
     fs.save(fig, os.path.join(figd, "fig_beta"))
     plt.close(fig)
     return out
