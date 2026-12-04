@@ -498,3 +498,14 @@ srun steps of the kick_family runs failed to start and were retried; nothing was
   at w_c = 0.3 FAILS for a single ensemble: P-2(a)'s bound w_c <= 0.3 is not enough for honest errors;
   the allocation study decides the bound before P1. (4) The second-agent check owed by section 6.4
   is started now with an agent that has not seen phase A.
+
+## 2026-12-04 08:11 CST, entry 23: the H200 hour runs itself
+
+The H200 holder (job 24972992, 8 cards, 48 charged hours per hour) has no projected start. So that its
+hour is used whenever it begins, `tracks/orch/delta/watch_h200.sh 24972992` (login node, nohup)
+waits for RUNNING and then runs, in order: Z4c scaling 1/2/4/8 cards with the Hopper MPI build
+(P-H200d), d9a_rot.sh byte identity on 1/2/4/8 ranks (prediction as P-D9rot, entry 14), and card
+workers on all 8 cards. Eight single-card tasks `20-h200bench-*` (the cases of
+`bench/single_h200_r1.cases`, '# gpu: h200', each a registered nrpic-run from wt/prod with
+_athena_job.sh, which records peak card memory) wait in the queue for them (P-H200a-c). The A100
+workers do not take them.
