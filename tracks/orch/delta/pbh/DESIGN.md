@@ -1097,3 +1097,14 @@ The program is written for PRX. What that adds to the PRD-length plan above, and
    behind S6 for core. Fallback if the leg slips: beta across threshold prescriptions with a smeared
    threshold, headline quantities first-order insensitive to the threshold (beta_NR/beta_deltaN at the
    same prescription; the amplitude for f_PBH = 1).
+   Addendum (initial-data writer, collapse/JOURNAL.md entries 4-8, merged 21fa1b4e9): collapse/radiation_id.py
+   writes the 20 arrays C1 must read (14 if conformally flat). Checks: smooth map, constraints 3e-13;
+   real M1 map (p1e-2 128^3, first-order zeta only) Hamiltonian/momentum 2.7e-3/8.9e-4 native, 2.2e-5/
+   5.4e-6 at 192^3 (spectral convergence; the native prediction < 1e-3 failed by 2.7); against the
+   exact linear growing mode the data needed a trace term, (C.2b), after which density is off by
+   -0.016 x^4 and momentum by (4/15) x^2 (x = k/aH); spherical peaks q = 1, 3 recover C(r) and C at r_m
+   to the expected x^2 term. Requirements found: with fourth-order differences the restart mesh needs
+   about 8-12 points per shortest wavelength (0.078/0.050 at 4 points), so the restart must be finer than
+   the member's mesh or the band limit lower; V2 runs first at q = 1 and 3 (q = 0.5 has an r^3 cusp and
+   converges only algebraically; use q = 0.75 or a two-resolution tolerance). Still open: the check on a
+   non-linear zeta map of a production member and on a peak sub-box at restart resolution.
