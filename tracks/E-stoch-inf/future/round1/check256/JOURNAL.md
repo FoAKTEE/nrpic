@@ -86,3 +86,11 @@ Refuted by any of these failing (the script exits non-zero).
   power above 1e-20 in both members (planted waves give >= 1e-13 per vector); the real-data cosines keep every vector
   (all |n| <= 32 carry injected modes) and are read with that in mind on the axis and body classes. Prediction for the
   rerun unchanged: T5 cosines 1 to 1e-12 with the phase, the control clearly below 1.
+- Outcome of the third try (run E-20261204-134344-90d37df, completed, PASS by the script's bounds): T1, T2, T6, T7
+  as before; T5 cosines 1 - 2e-16. My control prediction FAILED: without the half-cell phase the cosine is also
+  1 - 2e-16. Reason (my error in the prediction, seen in the formula): |sum conj(X) Y| is blind to an overall phase per
+  vector, and the half-cell phase is one factor per vector. So the |cosine| tests the tensor direction per vector,
+  not the phase. Added the signed statistic Re(sum W conj(X) Y)/(|X||Y|), which is +1 only when the two meshes agree
+  in phase as well (the leak should be a positive real multiple across meshes, the induced part equal); the control
+  must now fall below 0.99. Prediction for the fourth try: Re-cosine 1 to 1e-10 with the phase, the no-phase control
+  below 0.99, everything else as in the third try.

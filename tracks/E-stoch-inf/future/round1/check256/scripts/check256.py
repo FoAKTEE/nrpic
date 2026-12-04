@@ -223,7 +223,8 @@ def cosines(x, y, ksub, n2max=1024, floor=0.0):
     """Per-vector cosine of two TT tensors on a common sub-cube; returns per (n2, class)
     the median cosine, the weighted mean (sum |dot| / sum |x||y|) and the vector count with
     power above `floor` in both, for |n|^2 <= n2max."""
-    dot = np.abs(tensor_dot(x, y))
+    cdot = tensor_dot(x, y)
+    dot = np.abs(cdot)
     px, py = tensor_power(x), tensor_power(y)
     nz, ny, nx = np.meshgrid(ksub, ksub, ksub, indexing="ij")
     n2 = nz*nz + ny*ny + nx*nx
@@ -231,16 +232,18 @@ def cosines(x, y, ksub, n2max=1024, floor=0.0):
     good = (n2 > 0) & (n2 <= n2max) & (px > floor) & (py > floor)
     key = (4*n2 + cls)[good]
     cs = (dot/np.sqrt(np.where(good, px*py, 1.0)))[good]
+    rcs = (cdot.real/np.sqrt(np.where(good, px*py, 1.0)))[good]
     wnum = dot[good]
     wden = np.sqrt(px*py)[good]
     order = np.argsort(key, kind="stable")
-    key, cs, wnum, wden = key[order], cs[order], wnum[order], wden[order]
+    key, cs, rcs, wnum, wden = key[order], cs[order], rcs[order], wnum[order], wden[order]
     out = {}
     starts = np.r_[0, np.nonzero(np.diff(key))[0] + 1]
     ends = np.r_[starts[1:], len(key)]
     for s, e in zip(starts, ends):
         n2v, c = divmod(int(key[s]), 4)
         out[(n2v, CLASSES[c])] = dict(median=float(np.median(cs[s:e])),
+                                      re_median=float(np.median(rcs[s:e])),
                                       wmean=float(wnum[s:e].sum()/wden[s:e].sum()),
                                       nvec=int(e - s))
     return out
@@ -341,7 +344,12 @@ def judge(rows, cos_oa, cos_eb):
         band_median_of_medians=float(np.median([v["median"] for k, v in e_rows
                                                 if 256 < k[0] <= 1024])),
         band_min_median=float(min(v["median"] for k, v in e_rows if 256 < k[0] <= 1024)),
-        low_median_of_medians=float(np.median([v["median"] for k, v in e_rows if k[0] <= 100])))
+        low_median_of_medians=float(np.median([v["median"] for k, v in e_rows if k[0] <= 100])),
+        band_re_median_of_medians=float(np.median([v["re_median"] for k, v in e_rows
+                                                   if 256 < k[0] <= 1024])),
+        band_re_min_median=float(min(v["re_median"] for k, v in e_rows if 256 < k[0] <= 1024)),
+        first_face_generic_n2_with_median_above_0p9=next(
+            (k[0] for k, v in sorted(e_rows) if v["median"] > 0.9), None))
     # (f) O/E on axis and body classes and on the low shells
     ab = [r for r in rows if r["cls"] in ("axis", "body") and 0 < r["n2"] <= 1024]
     oe_ab = np.array([r["tt_O"]/r["tt_E"] for r in ab])
@@ -354,9 +362,11 @@ def judge(rows, cos_oa, cos_eb):
     g_rows = [r for r in rows if 0 < r["n2"] <= 100 and r.get("tt_B", 0) > r.get("tt_A", 0)]
     gr = np.array([r["tt_E"]/r["tt_B"] for r in g_rows])
     g_cos = [v["median"] for k, v in cos_eb.items() if k[0] <= 100]
+    g_re = [v["re_median"] for k, v in cos_eb.items() if k[0] <= 100]
     res["g"] = dict(n_class_shells=len(g_rows), ratio_median=float(np.median(gr)),
                     ratio_min=float(gr.min()), ratio_max=float(gr.max()),
-                    cos_median_of_medians=float(np.median(g_cos)), cos_min=float(min(g_cos)))
+                    cos_median_of_medians=float(np.median(g_cos)), cos_min=float(min(g_cos)),
+                    re_cos_median_of_medians=float(np.median(g_re)), re_cos_min=float(min(g_re)))
     # (h) chi: odd over even power per shell (summed over classes), |n| <= 32
     sh = {}
     for r in rows:
@@ -422,6 +432,7 @@ def cmd_read(args):
         for nm, cc in (("cosOA", cos_oa), ("cosEB", cos_eb), ("cosE1", cos_e1)):
             if key in cc:
                 r[nm + "_med"] = cc[key]["median"]
+                r[nm + "_re"] = cc[key]["re_median"]
                 r[nm + "_w"] = cc[key]["wmean"]
     res = judge(rows, cos_oa, cos_eb)
     log.append(f"done {time.time() - t0:.1f} s")
@@ -627,6 +638,9 @@ def cmd_selftest(args):
     cu = cosines(subcube(subfu["O"], kf, kc), subcube(subcu["A"], kcs, kc), kc, n2max=36,
                  floor=1e-20)
     checks["T5_control_no_phase_cos_min"] = min(v["median"] for v in cu.values())
+    checks["T5_re_cos_min"] = min(min(v["re_median"] for v in cOA.values()),
+                                  min(v["re_median"] for v in cEB.values()))
+    checks["T5_control_no_phase_re_cos_min"] = min(v["re_median"] for v in cu.values())
     # T6 class counts against a brute-force enumeration on the 16^3 mesh
     from collections import Counter
     km = modes(nc)
@@ -656,6 +670,8 @@ def cmd_selftest(args):
               and checks["T2_scalar_leak_rel_to_1e-12"] < 1e-10
               and abs(checks["T7_axis9_O"]/exp9 - 1) < 1e-10
               and checks["T5_cos_min"] > 1 - 1e-10
+              and checks["T5_re_cos_min"] > 1 - 1e-10
+              and checks["T5_control_no_phase_re_cos_min"] < 0.99
               and checks["T6_count_mismatches"] == 0)
     checks["PASS"] = bool(passed)
     with open(os.path.join(out, "selftest.json"), "w") as fp:
