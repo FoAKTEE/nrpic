@@ -104,14 +104,18 @@ def counts_fig(res, figdir):
         for n, ls in ((128, "-"), (256, "--")):
             y = [js[f"m1:{t}:{n}"]["sigma1"][sel]["local"] for t in C.M1_AMPS]
             axs[0].loglog(amps, y, ls, color=c, marker="o", ms=3, label=lab if n == 128 else None)
-            if sel != "all" or n == 128:
-                m = [js[f"m1:{t}:{n}"]["members"][f"{sel}:0.1"]["members"] for t in C.M1_AMPS]
-                axs[1].loglog(amps, m, ls, color=c, marker="o", ms=3)
+            if sel != "all" and n == 128:
+                for tgt, l2 in (("0.1", "-"), ("0.3", ":")):
+                    m = [js[f"m1:{t}:{n}"]["members"][f"{sel}:{tgt}"]["members"] for t in C.M1_AMPS]
+                    axs[1].loglog(amps, m, l2, color=c, marker="o", ms=3,
+                                  label=rf"$\sigma(f_{{\rm NL}})={tgt}$" if sel == "peak" else None)
     axs[0].set_xlabel(r"$\mathcal{P}_{\max}$")
     axs[0].set_ylabel(r"one-member $\sigma_1(f_{\rm NL}^{\rm local})$, Gaussian")
-    axs[0].legend(fontsize=7)
+    axs[0].set_ylim(2e-3, 60)
+    axs[0].legend(fontsize=7, loc="upper right", title=r"solid: $128^3$ band; dashed: $256^3$ band", title_fontsize=7)
     axs[1].set_xlabel(r"$\mathcal{P}_{\max}$")
-    axs[1].set_ylabel(r"members for $\sigma(f_{\rm NL})=0.1$")
+    axs[1].set_ylabel("plain members")
+    axs[1].legend(fontsize=7)
     fs.save(fig, os.path.join(figdir, "fig_counts"))
     plt.close(fig)
 

@@ -309,3 +309,28 @@ risk: sigma_zeta = 0.19 and the momentum-constraint ratio grows as the amplitude
 0.046); still no guard stop. For the measurement, P-NG-3 applies unchanged (f_NL in [0.30, 0.55], S3 in
 [1.2, 1.8]); in addition at 2e-2 the loop term of entry 6 (V4) lowers f_NL defined with the measured
 spectrum by 1 to 2 per cent, below the error.
+
+## Entry 9 (2026-12-04 11:27): second seed set, figures looked at, reducer debug pass
+
+- **The fluctuation of entry 6 was the draw (prediction holds).** Run orch-20261204-172221-5c03700 (m0like,
+  seeds 9001 to 9256): at f = 0 the local amplitude is -0.020 +- 0.061 (all bins), 0.005 +- 0.074 (peak
+  bins), S3 = -0.02 +- 0.09; at f = 0.4167: 0.397 +- 0.061 and 0.423 +- 0.075, S3 = 1.477 +- 0.090 (exact
+  1.500); at 2.5: 2.481 +- 0.064, 2.511 +- 0.076. C_l S3 at f = 0.4167: 1.130, 0.801, 0.455 against the
+  corrected tree sum 1.128, 0.799, 0.452. Variance ratio 1.012.
+- m1:1e-3 summary redone with the corrected tree sum (orch-20261204-172333-46dd119): C_l S3 at f = 0.4167
+  0.522 +- 0.062, 0.461 +- 0.067, 0.417 +- 0.073 against 0.607, 0.521, 0.414.
+- Figures (run orch-20261204-172400-81698dc), looked at. `fig/fig_validate_m1_1e-2.png`: top left, blue and
+  red points on 1 within their bars, green rising from 1.03 to 1.17; top right, the 314 variance ratios
+  scatter evenly about 1 inside the grey 3-sigma band with two blue points just outside (1.29, 0.74), no
+  trend with N_tri and no offset of the black (all-equal) or red (two-equal) families, so s = 6, 2, 1 is
+  right; bottom left, the per-bin f_NL of f = 0 and 0.4167 lie on their dashed lines for all 314 bins, the
+  f = 2.5 points sit on 2.6 for the first 150 bins and climb to 3.0 for the bins of the highest shells (the
+  O(f^3) terms grow with k); bottom right, blue and red histograms on the Gaussian of width 0.168, green
+  twice as wide with a tail to +1.5. `fig/fig_counts.png` had two defects (legend on top of the dashed
+  256^3 line; a flat "all bins" line at one member in the right panel that says nothing): script changed,
+  figure to be redrawn with the NR figures.
+- Unregistered debug pass of `reduce_members.py` and `measure.py` on one existing member of the M1 agent
+  (run orch-20261204-135738-3535433, p1e-2_n128, read only; output `scratch/orch/tmp/pbh-ng/dbg_red`, not
+  a result): the reader runs in 64 s per member with 8 dumps on one core, the table potential covers the
+  end surface N* + 12, no script error. No number of it is quoted; the predictions of entry 7 stand as
+  written (I saw that member's spectrum ratios; they are the M1 agent's known seed).
