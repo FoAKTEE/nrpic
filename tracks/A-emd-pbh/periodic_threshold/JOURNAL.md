@@ -2567,3 +2567,19 @@ against S0 A-20261202-122719-9f59c46 on core/tracks-acf athena_cpu):
 - Entered (single jobs, priority 2, decision 0083 item 6): q0174 a-spread-p0s-cont (P0S_cont, core/tracks-acf card
   build, wall 1 h, 1.0 card-hours requested) and q0175 a-spread-p0k (P0K, core-v0.13 card build, wall 55 min, 0.92
   requested; expected use 0.5-0.8). Both WAITING behind five jobs in Slurm at 14:24 PST.
+
+## 2026-12-04 03:47 PST (date printed 03:47:43) (lead of batch 75): q0174 ended; P0S joined and read against PSc1 and PSc2 of 2026-12-03 14:21
+Facts (run A-20261204-012854-2a002f8, q0174, job 6176, COMPLETED 00:53:22; closed with nrpic-run finish, 286 files
+checksummed): P0S_cont ran from rst/peak.00003.rst of A-20261202-220619-cbbdd1b (t = 32.27, cycle 3564) on the SAME
+executable as its first part (batch.list.exe = scratch/core/exe/core_tracks-acf/athena_gpu, sha256 606aa112...) to
+"Terminating on time limit" at t = 97.50 (cycle 10244), exit 0, 3199 s of card time, peak card memory 10417 MiB
+(log footer). It was NOT cut by its wall limit: 6680 cycles at 0.48 s per cycle on average, so no second job is needed.
+Snapshots peak.part.00013-00039 (t = 32.5-97.5); its nrpic.hst begins at cycle 3565 with no header, the first part
+ends at cycle 3564: the parts join without overlap. [VERIFIED from the files]
+Join (no new data), as for P0C: symlinks to peak.part.00000-00012.bin of the first part and 00013-00039 of the
+continuation, nrpic.hst the two histories concatenated; a2_invariant.py --n 64 --reference 4.638 --band 4.865 5.783
+--label P0S-joined; then spread_partial.py with the joined P0S, the joined P0C (A-20261203-221538-974ef8f) and P0L
+(A-20261201-125233-f505653). Predictions PSc1 and PSc2 of 2026-12-03 14:21 above, UNCHANGED:
+- PSc1: P0S's first J <= 0 in code (80.0, 87.5], most likely (82.5, 85.0]; probe tau in [72.0, 75.5]. Refuted: first
+  J <= 0 at or after t = 87.5, or before t = 75.
+- PSc2: P0S's min J at t = 32.5 and 35.0 lies 6.7 to 15 per cent below P0C's. Refuted: outside 3-20 per cent.
