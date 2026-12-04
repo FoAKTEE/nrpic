@@ -586,3 +586,20 @@ failed run, or a difference above 1e-9 in a well-conditioned quantity.
   I did not check). (b) tri_m8_4: exit 0, 15607 MiB, 11194 MB-cycles/s: HOLDS. (c) tri_m16_4: exit 0,
   29463 MiB per card, 11606: HOLDS. (e) tri_m8_1: abort, card full (40440 MiB): HOLDS. (d) not run
   (gpua071 card 0 busy). For Track F: on Delta the m/8 mesh needs 2 A100-40GB, m/16 needs 4.
+
+## 2026-12-04 08:27 CST, entry 29: P-D9c-cl outcome; D9(c) holds on one node
+
+Run orch-20261204-142517-7960440 (core's T3 cluster on 1, 2, 4 A100 cards of gpua071, card MPI build,
+exit 0; 9, 14, 19 s). P-D9c-cl HOLDS in every clause:
+(a) all runs finish, 4000 particles in every snapshot;
+(b) 2786 (2 ranks) and 4561 (4 ranks) particles handed over, 53923 and 122199 deposit packets, per
+    rank [2000, 2000] -> [2010, 1990] and [1007, 993, 993, 1007] -> [1000, 1010, 977, 1013]: the same
+    hand-over counts as anta's processor run;
+(c) against one card: module history 1.0e-13 and 1.7e-13 (anta 4.6e-13), field dumps H 5.8e-12 and
+    6.5e-12 at t = 7.5 (anta 5.6e-12), particle positions 5.3e-15 absolute (anta 4.0e-15), line dump
+    K 8.7e-11 (anta 9.9e-11), cons.hst and z4c.user.hst byte-identical, conservation identity at
+    1e-15 on all rank counts. Only cstat column 11 (Hr_max, a ratio of rounding) reaches 1.34e-9,
+    as on anta (8.5e-10) and excepted in the prediction. Figure t3_cluster_selfgravity.png looked at:
+    |H(4) - H(1)|/max|H| uniform at 1e-13 to 1e-12, nothing at the rank planes x, y = 16.
+D9(c) HOLDS on one node: Track F's mesh (entry 28) and the particle module across card ranks. Open:
+P-D9c-tri (d) on two nodes; D9(d) after core-v0.14.
