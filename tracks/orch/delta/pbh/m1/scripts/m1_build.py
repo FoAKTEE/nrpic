@@ -74,8 +74,13 @@ def w_spec(args):
     return S.power(bg, kaps, n_late)
 
 
+def COLS(fs):
+    return [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"], "k", "grey"]
+
+
 def tag_of(p):
-    return f"{p:.0e}".replace("e-0", "e-")
+    m, e = f"{p:.3e}".split("e")
+    return f"{m.rstrip('0').rstrip('.')}e{int(e)}"
 
 
 DECK = """# PBH program, model M1 = "Case I" of arXiv:2410.23942 / 2604.03628 (eta_H = 0 -> 3.5 -> -0.5, tanh joins of
@@ -346,19 +351,23 @@ def build_amp(pmax, out, pool, nworkers, run):
     return r
 
 
-def figures(res, out):
+def figures(res, out, npz_dir=None):
+    def npz(tg, name):       # the build's own directory, or the copies in m1/results
+        p = os.path.join(out, "p" + tg, name + ".npz")
+        return np.load(p if os.path.exists(p) or npz_dir is None else os.path.join(npz_dir, f"{name}_p{tg}.npz"))
+
     import figstyle as fs
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fs.use_style()
-    tags = list(res)
-    cols = [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"]]
+    tags = sorted(res, key=float)
+    cols = COLS(fs)
     # ---- background
     fig, axs = plt.subplots(1, 3, figsize=(11, 3.4))
     fig.subplots_adjust(left=0.06, right=0.98, bottom=0.15, top=0.92, wspace=0.3)
     for tg, c in zip(tags, cols):
-        b = np.load(os.path.join(out, "p" + tg, "background.npz"))
+        b = npz(tg, "background")
         ns = res[tg]["n_star"]
         axs[0].plot(b["N"], b["eta_in"], color=c, label=f"$P_{{\\max}}$ = {tg}")
         axs[0].plot(b["N"], b["eta_h"], color="k", lw=0.7, ls=":")
@@ -384,7 +393,7 @@ def figures(res, out):
         s = r["spectrum"]
         kn = np.array(s["kappa"])*r["code"]["kref"]           # lattice wave number
         axs[0].loglog(kn, s["P"], color=c, label=f"{tg}")
-        g = np.load(os.path.join(out, "p" + tg, "gauss.npz"))
+        g = npz(tg, "gauss")
         axs[0].loglog(np.sqrt(g["n2"])[::7], g["pshell"][::7], ".", color=c, ms=2)
         axs[1].semilogx(kn, s["slope"], color=c)
     for nmax, cc in ((32, fs.PAL["yellow"]), (64, fs.PAL["green"])):
@@ -407,7 +416,7 @@ def figures(res, out):
     fig, axs = plt.subplots(1, 3, figsize=(11, 3.5))
     fig.subplots_adjust(left=0.06, right=0.98, bottom=0.15, top=0.92, wspace=0.28)
     for tg, c in zip(tags, cols):
-        g = np.load(os.path.join(out, "p" + tg, "gauss.npz"))
+        g = npz(tg, "gauss")
         pm = res[tg]["pmax"]
         for nn, ls in ((128, "--"), (256, "-")):
             axs[0].plot(g[f"r_{nn}"]*N_P, g[f"s_cl_{nn}"]/np.sqrt(pm), color=c, ls=ls, lw=1.0)
@@ -425,7 +434,7 @@ def figures(res, out):
     axs[1].legend(fontsize=8, title=r"$P_{\max}$")
     axs[2].axhline(2.0/3.0, **fs.GUIDE)
     axs[2].set_xlim(0, 10)
-    axs[2].set_ylabel(r"mean profile at Gaussian $\nu_c$: $C(r)$ (solid), $\bar\zeta(r)$ (dotted)")
+    axs[2].set_ylabel(r"$C(r)$ (solid), $\bar\zeta(r)$ (dotted) at $\nu_c$")
     for ax in axs:
         ax.set_xlabel(r"$r\,k_p$")
     fs.save(fig, os.path.join(out, "fig_sigma"))
@@ -438,12 +447,14 @@ def main():
     ap.add_argument("--amps", default="1e-3,2e-3,5e-3,1e-2")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--figures-only", action="store_true")
+    ap.add_argument("--results", default=None, help="with --figures-only: the (merged) results json")
+    ap.add_argument("--npz", default=None, help="with --figures-only: directory of <name>_p<tag>.npz")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     run = os.environ.get("NRPIC_RUN_ID", "unregistered")
     rj = os.path.join(a.out, "results.json")
     if a.figures_only:
-        figures(json.load(open(rj)), a.out)
+        figures(json.load(open(a.results or rj)), a.out, a.npz)
         return
     res = {}
     with ProcessPoolExecutor(a.workers) as pool:
