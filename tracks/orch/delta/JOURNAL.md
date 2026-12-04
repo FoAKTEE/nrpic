@@ -891,3 +891,37 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   code. The M1 deck was cut before the v13 side finished. The two MPI builds were cut too (incremental).
 - Script fixed (per-deck working directory); rerun on the new lane 24982918 (cn137) with the same
   prediction P-v14 (entry 40), unchanged.
+
+## 2026-12-04 12:24 CST, entry 42: sign check I2 holds; the 288 strata members enqueued
+
+- M1 agent (delta/pbh-m1 0352b1280, merged; its entries 15-17): I2 HOLDS. Mesh zeta_1 of seed 20261204
+  against the screen twin (sign -1): rho = +0.99999996 once the half-cell offset is applied (twin point j is
+  the dump's cell centre j + 1/2; without it 0.973); s of the seed 3.5401 (mesh) against 3.5414 (twin) at
+  the same cell. Figure fig_sign_check.png looked at: the two maps are the same field. Its own reader's
+  sign tested separately (phi_dot = +Pi measured; the flipped sign gives -0.99999996). Slice test of three
+  screened seeds (noise_sigma = 100, nlim = 0): code draws equal the twin's to 1 - 4e-12, the strata file's
+  s_full equals the reference route to 4e-15. Whole members of those seeds: card task 15-pbhm1-e2e-3seeds.
+  For the estimator: Cbar_l read from -1/2 ln chi at N_f is zero to 1e-6; peaks are read through delta N.
+- Enqueued (tracks/orch/delta/pbh/prod/enqueue_strata.sh, from wt/prod at ee52306ef): the 288 members of
+  strata_m1_p1e-2.list as 36 tasks 35-pbhP1-p1e-2-gNN-sXX of 8 members each, highest stratum first, one
+  registered run per task, release card build, full dumps (288 x 537 MB = 155 GB; /work/hdd/bfvt holds
+  73 of 1000 GB). Ahead of them in the queue: 15 (e2e), 25 (screen card tests), 30 (whole 256^3 member,
+  TH-1 B), 31-32 (TH-1 C, D).
+
+## 2026-12-04 12:24 CST, entry 43: TH-1 and TH-2 merged; M1 is a validation model for NR against delta N
+
+- TH-1 (delta/pbh-th1 0a4eea5ec, merged 62e17ad24^) and TH-2 (delta/pbh-th2 1d04d6be0, merged 62e17ad24):
+  outcomes in DESIGN 14 items 13-14. Figures looked at: TH-1 sweep_m1c32.png (state residual flat in
+  time after the USR exit, 1e-4 to 3e-3 against amplitude; the full reader rises as the amplitude), TH-2
+  fig_beta.png (beta rung by rung; R3 with the fixed threshold crosses the f_PBH = 1 line at 8.4e-3).
+- Failed predictions recorded by the agents: TH-1 P-TH1-7 (one corner), -8, -9, -9b, -10, M0 amplitude;
+  TH-2 the peak pipeline (no threshold with the averaged criterion). TH-1 deleted the raw dumps of three of
+  its processor runs before the no-delete notice (mode coefficients kept).
+- Orchestrator's reading, for the user: in M1 the NR state stays linear and the reader is the exact delta N
+  map (the potential is quadratic after the first join), so NR must reproduce R3/R4 there; M1 validates the
+  machinery to a stated precision but cannot show NR differing from separate universes. That needs a model
+  whose potential is not quadratic through the transition, the evolution after N_f, or the collapse.
+- Second-agent checks: TH-1 reads TH-2's section 05 (map exactness, coefficients, one loop, beta), TH-2
+  reads TH-1's section 04 and reconciles zeta_S; a new agent re-derives the criterion failure independently.
+- The user asked (mid-turn) whether this needs AMR on the regions to be refined: answered in the report;
+  recorded in entry 44 after the answer.

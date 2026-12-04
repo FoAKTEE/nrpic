@@ -1124,4 +1124,30 @@ The program is written for PRX. What that adds to the PRD-length plan above, and
    draws; above 32^3 the screen uses the proxy and records the full s of members; the Gaussian-maxima
    expectation is a check only where R_* exceeds about 2 cells (it failed by up to 1.49 on the M0 field with
    R_* = 1.3 cells, held to 1.03-1.09 for the M1 proxy); the `.modes` record holds shell factors, not draws.
+13. Linear rung R0 in the code's gauge (TH-1, delta/pbh-th1 0a4eea5ec, merged; techpaper section 04).
+   On geodesic slices zeta_S is not zeta even at order (k/aH)^0: zeta_S = -H Int eps1 R dt + ..., 8e-6 of R
+   in M1 at N_f; the curvature perturbation sits in delphi and the reader's map carries it (adopted: leg
+   5.4(f) judges the reader, not zeta_S or delphi; the zeta_S entry of the observables table reads
+   H Int eps1 R dN). NR against R0, paired with each member's own draws: the STATE (delphi, zeta_1) is
+   linear to 1e-4-1e-3 up to peak power 0.1 (second order 6e-3 sigma_zeta, set at the USR exit), while the
+   READER departs as 0.31-0.36 sigma_zeta, reproduced within 0.88-1.02 by the one-patch map applied to a
+   Gaussian field (an estimate). 32^3 processor ensembles plus single 128^3 members; the 13 card tasks at
+   128^3 (30-32-th1-*) are queued.
+14. Non-Gaussian rungs R1-R3 (TH-2, delta/pbh-th2 1d04d6be0, merged; techpaper section 05). After the first
+   join Case I is one quadratic potential (V''/H^2 = -7/4, Wands dual), so delphi is Gaussian and
+   zeta = -2 ln(1 - zeta_g/2) exactly; f_NL = 5/12, g_NL = 25/108, tau_NL = 1/4. In-in tree bispectrum on
+   1239 box triangles 0.384-0.417, local in shape (the bulk part -0.033 to -0.010 is the only shape
+   dependence); one loop Delta P/P = sigma^2/2 plus a convolution term below 0.5 per cent. Section 4's map
+   for M1 is -2 ln(1 - zeta_g/2) (adopted). beta with ONE fixed threshold on Cbar_l (c_c = 0.883):
+   P_max for beta = 2.6e-15 is 1.150e-2 (R0), 1.070e-2 (R1), 1.006e-2 (R2), 8.38e-3 (R3), 6.53e-3 (M1's
+   mean profile with the map). FAILED: the peak pipeline with the averaged criterion has no threshold at
+   1e-2 (the non-linear averaged compaction of located peaks sits at 0.39-0.42 with scatter 0.02-0.03 for
+   linear Cbar_l from 0.65 to 0.94); its beta values are artefacts. Adopted for 2.5: the criterion is
+   defined, and checked to have a sharp threshold on lattice peaks, before any beta is quoted.
+   CONSEQUENCE for the PRX claim (orchestrator, journal entry 43): with items 13 and 14, M1 is a model in
+   which full NR to N_f is linear in the field and the reader is the exact delta-N map, so NR should
+   reproduce R3/R4 by construction: M1 is a precision validation (NR = delta N to a stated per cent), not
+   the place where NR can differ. Where NR can differ: models whose potential is not quadratic through and
+   after the transition (the sharp family with finite h, M0 at larger amplitude, M2), the evolution after
+   N_f, and the collapse itself (C1). Decision on the model for the PRX claim: the user's (asked).
 
