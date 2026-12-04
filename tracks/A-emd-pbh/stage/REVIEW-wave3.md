@@ -814,3 +814,31 @@ Checked from the artefacts (no helpers this batch; every number recomputed by a 
 - What the track does: P0C is read against P0S (same build) and, at the crossing, against P0L only through P0L's
   bracket; P0K (q0175, v0.13) separates cloud from build; P0S_cont (q0174, its own build) gives the shape spread's
   crossing. The fresh reader's request is updated with the pair and RISKS 81 (outbox 20261203T222532Z).
+
+## 27. Batch 75 (2026-12-04 03:44-~04:25 PST, lead; P0S read to its crossing; the Delta plan)
+
+Checked from the artefacts (no helpers this batch; numbers recomputed by registered readers, figures looked at):
+- q0174 (A-20261204-012854-2a002f8, job 6176, COMPLETED 00:53:22) CLOSED with nrpic-run finish (286 files checksummed):
+  batch.list.exe has the sha256 of scratch/core/exe/core_tracks-acf/athena_gpu (606aa112...), the build of P0S's first
+  part. It ran from rst/peak.00003.rst (t = 32.27, cycle 3564) to tlim 97.5 (cycle 10244), exit 0, NOT cut; its
+  history begins at cycle 3565 without a header. The second single job allowed by 0083 item 6 is not needed.
+- q0175's first attempt A-20261204-041718-91b75c0 (job 6184, PREEMPTED after 24:36) closed as failed; the dispatcher
+  resubmitted it (A-20261204-062923-b2aaa21, job 6192, PENDING at 04:00 PST). PK1 is not read.
+- CONFIRMED: the join is continuous (min J 0.0992 at t = 30.0 from the first part, 0.0812 at 32.5 from the
+  continuation; fig_a2x.png and fig_spread_partial.png show no step). PSc2 (8.3 and 10.2 per cent below P0C at
+  t = 32.5, 35.0) holds.
+- CONFIRMED: P0S's first J <= 0 in code (75.0, 77.5] (16 cells at 77.5), probe tau (67.18, 68.33] (joined reader
+  A-20261204-115456-b8eca29). PS1' P0S of 2026-12-02 04:37 holds (earlier than P0C by four snapshots, inside 1-5; tau
+  inside [64, 74]); the sawtooth reading (tau <= 60) and "within one snapshot of P0C" are refuted.
+- WRONG (my prediction PSc1, 2026-12-03 14:21): (80.0, 87.5] and tau [72.0, 75.5]: early by two snapshots of its lower
+  edge. I extrapolated P0S's lead over P0C linearly from t = 20-30; it accelerates (8.42 at t = 70, 9.8 at 72.5;
+  A-20261204-115545-4a29881). RISKS 83 amended.
+- DEFECT recorded, not fixed: the left title of fig_spread_partial.png is a fixed string ("P0S cut at t = 32.27"); the
+  plotted P0S is the joined one (the json and the run.log say so).
+- NOT CONFIRMED, and said so in OPEN.md: that the ~13 points the shape spread removes at 1 ppc are the steps alone
+  (RISKS 75: the shape spread also raises the peak source by 1.1 per cent) and that one card realisation of each member
+  is representative (card scatter not measured). The comparison of P0S (1 ppc, shape) with P2p (8 ppc, uniform, v0.10)
+  crosses builds and slices and is not a result.
+- What the track does: (c) stays NOT JUDGED; the fresh reader's request stands with P0S added; P0K is read when it
+  ends; the within-build ladder of particles per cell with both spreads becomes the Delta run list
+  periodic_threshold/lists/delta_spherical_ppc.list (nothing run). RISKS 82 resolved, 84 new.

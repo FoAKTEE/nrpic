@@ -881,3 +881,22 @@ snapshots, JUDGEMENT]; core-v0.13 = core/tracks-acf on processors for both decks
 failed: P0C-cont (predicted (72.5, 85.0], tau [64, 74]; measured one snapshot later: the mid-time lead closes late).
 open: q0174, q0175 (waiting; Slurm full with five jobs at 14:24 PST); a possible second P0S job if q0174 is cut; the
 fresh reader; (a) inner leg; (d).
+
+## 2026-12-04 03:44-~04:25 PST (lead, batch 75; the day of the Delta handoff)
+done: merged main (0087, HANDOFF-DELTA.md). Closed q0174 (A-20261204-012854-2a002f8: P0S_cont from t = 32.27 to 97.5
+in one job on its own build, 0.89 card-hours, not cut) and q0175's preempted first attempt (A-20261204-041718-91b75c0).
+Restated PSc1, PSc2 before the reading (periodic_threshold JOURNAL 03:47). Joined P0S as P0C was joined (registered
+reader A-20261204-115456-b8eca29, a2_invariant.py --n 64) and read the pair (A-20261204-115545-4a29881); both figures
+looked at. OPEN.md (c) and the fresh-reader artefact list updated; review section 27; RISKS 82 resolved, 83 amended,
+84 new; DISK line (+14.2 GB, nothing deleted). Delta (0087): peak card memory of A's runs from the log footers; only
+ball members on mesh C (41-50 GB) and two early runs exceed 38 GB, none planned; the spherical member at 8, 27, 64
+particles per root cell written as one 48-hour run list (lists/delta_spherical_ppc.list) with costs measured here.
+Two inbox messages acknowledged.
+established: P0S's first J <= 0 in code (75.0, 77.5], probe tau (67.18, 68.33], four snapshots before P0C on the same
+executable; against the P0 slice's crunch 56.83, P0S 18.2-20.2 and P0C 31.1-32.9 per cent late [VERIFIED by the runs];
+the sawtooth of the uniform spread carries ~13 of those points at 1 ppc [JUDGEMENT: one member each]. PS1' P0S holds;
+PSc2 holds.
+failed: PSc1 (predicted code (80.0, 87.5], tau [72.0, 75.5]; measured (75.0, 77.5], (67.18, 68.33]: a linear
+extrapolation of an accelerating lead).
+open: q0175 (P0K, job 6192 pending); the fresh reader; (a) inner leg; (d); the Delta run list waits for the port tests
+and a ruling.
