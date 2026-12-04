@@ -1,0 +1,153 @@
+[
+ {
+  "label": "E-stoch-inf:repro/continue",
+  "r": {
+   "status": "partial",
+   "established": [
+    "State found: the sequencer of the first session (pid 493587) was gone and had closed all eight continuations; no run of this package is open in nrpic-run. scripts/conts.json now lists all eight from state.tsv: RSF256 [da8c917, 4c41e7b, 0b1ce0c], RNC256 [61fe0b0], CL256U [a5dec67, 33a3a39], CL256S [4be980b], AL2S [49afe29]. The eight together used 1.28 card-hours (JOURNAL entry 9).",
+    "Four runs were re-closed as stopped instead of failed with nrpic-run finish --status stopped: E-20261124-130529-da8c917, E-20261124-130711-a5dec67, E-20261124-201031-4c41e7b and E-20261124-202134-0b1ce0c. Each was cut by its segment cap after a SIGTERM from outside, and a later run continues it (for 0b1ce0c, the queued q0034).",
+    "The RSF256 continuation is in the shared queue as q0034 (label rsf256-cont, priority 0, waiting and first in line). It was added with nrpic-queue add and the arguments submit_continue.sh builds (a dry run checked them first). It starts from E-20261124-202134-0b1ce0c/rst/sr.00002.rst (t 4.000622, cycle 652, dump counter 17), asks 3 segments (2.95 card-hours, about 0.35 expected), with the same wrap",
+    "scripts/join_check.py was rewritten so a label can have several continuations: each continuation is checked against the original and every continuation before it (J1 to J4 as defined in JOURNAL entry 1). It also checks the sidecar dump counter and the restart a queued run will start from (--next). JOURNAL entry 11.",
+    "Join check run E-20261124-212343-7e9c4b2 (same numbers as E-20261124-212120-9678639; only the figure changed). RNC256, CL256U, CL256S and AL2S reach tlim and join their originals: 1592 of 1592 overlapping record lines identical (largest relative difference 0); all shared dumps byte-identical (RNC256 00001; CL256U 00008 and 00009 across three runs; RSF256 00001 and 00002); first dump numbers equal "
+   ],
+   "open": [
+    "Pending card run: RSF256 fourth continuation, queue entry q0034 (priority 0), still waiting at 13:26 PST. The account was at five Slurm jobs and the C and F jobs had just been preempted and resubmitted. Until it runs, RSF256 is joined only to cycle 895 (t 5.49 of 8.5). Prediction K2, J1's end check ",
+    "The literal J3 of JOURNAL entry 1 is refuted at the cycle-0 junctions (RNC256, RSF256). The amended rule was set after a development pass, so it is post hoc and was not a prediction that could fail in that pass.",
+    "Not pushed: the helper instructions say do not push. Commits are on track/E-stoch-inf for the lead to push.",
+    "The q0034 run must be finished by hand after it ends (nrpic-run finish; the queue never finishes runs), appended to conts.json, and judged with join_check.py --labels RSF256."
+   ],
+   "requests": [
+    "To orch (harness): a chain registered with one segment that gets a SIGTERM from outside resubmits itself, and the resubmitted job, once it starts, only refuses (MAX_SEGMENTS reached). Jobs 5190, 5194, 5199 and 5205 of this package each waited in Slur",
+    "To the E lead: push track/E-stoch-inf. When q0034 has run, follow HANDOFF.md 'RSF256: queue entry q0034 and the command that joins it'."
+   ]
+  }
+ },
+ {
+  "label": "core:verify/noise_level2_close",
+  "r": {
+   "status": "partial",
+   "established": [
+    "R1f is closed (nrpic-run finish core-20261124-143147-2ff64b9) and judged. On the fifteen processor tests, the final source 64f150ec produces the same 366 of 366 files as 6ca93cba (R0 core-20261124-130250-0a4a7cb). Comparison run: core-20261124-211517-b90ce89. The prediction of journal entries 14 and 16 held. I looked at the R1f figures (fig_t1t3.png, fig_t2.png); they show the numbers of entry 3. ",
+    "R6 passed: 22 of 22 files identical (run core-20261124-211548-60896c5). It compared the threaded executable of 64f150ec with the threaded executable of 6ca93cba on the level-2 decks sr64_l2 and usr64_l2 (64^3, three threads, 12 cycles). The prediction held. This was a pure byte comparison, so there is no figure.",
+    "I looked at the redrawn review figures of run core-20261124-142629-8516adb, and fig_pi_range.png was redrawn from the R7 json (run core-20261124-211620-c6e5735; numbers unchanged: 8.9e-5 and 6.4e-2). One correction to journal entry 10, read from review.json: in R4 the level-2 against level-1 difference is at most 8.1e-12 for R and at most 6.6e-12 for the rms of n.d R. Entry 10's 5.8e-12 was the va",
+    "The reviewed executables of 64f150ec were published at 2026-11-24 13:18 PST to /data/haiyangw/nrpic/scratch/core/exe/core_noise-level2/: athena_cpu 0222e5f0.., athena_gpu d7069a4e.., athena_cpu_omp 31210622... The directory has a new COMMIT, SHA256SUMS and READY (options, examples, TESTED with run ids, NOT TESTED), and sha256sum -c passes. Each file was replaced by renaming a full copy, so no runn",
+    "The old set of 6ca93cba was copied unchanged to /data/haiyangw/nrpic/scratch/core/exe/core_noise-level2_6ca93cba/ before the swap, and sha256sum -c passes there. A note at the top of its READY lists the nine Track E manifests that name that set by path or checksum: X0, T5SMK, AL0S, AL0U, AL1S, AL1U, AL2S and its continuation, AL2U."
+   ],
+   "open": [
+    "R5 (card) has not run. It waits in the shared queue as q0035 behind six other core entries and about twenty entries of other owners, with the account at its cap of five jobs. Until it passes, the reviewed athena_gpu has not run a step on a card, and the v0.7 condition is open. To read it later: run ",
+    "Where I wrote: the task's general frame said to write under wt/core and not to push, but the work package said to work in wt/core-s2 only and to push core/noise-level2. I followed the work package. The package directory tracks/core/verify/noise_level2_close lives in wt/core-s2 on branch core/noise-l",
+    "Run count: the task said 'Track E's fifteen runs' used the 6ca93cba set; I found nine registered manifests (chains counted once). [TO VERIFY by Track E.]",
+    "Any Track E deck or wrapper that names scratch/core/exe/core_noise-level2/athena_gpu by path and has not yet started will now get the reviewed executable. Track E has been told to point such runs at core_noise-level2_6ca93cba/. Its continuation copies under scratch/E-stoch-inf/tmp/continue/exe/ are ",
+    "Still untested and not attempted in this session: the inflection case with noise_background_eq = evolved, and level 2 with a shift or with a lapse that varies in space."
+   ],
+   "requests": [
+    "orch: keep q0035 (nl2-review-R5) at priority 2, since release v0.7 of the level-2 branch waits for it. At the merge, carry the six <scalar_field> options (noise_level = 2, noise_mode_eq, noise_level2_background, noise_level2_laplacian, noise_backgrou",
+    "E-stoch-inf: check that every run that used the executables of 6ca93cba is listed in scratch/core/exe/core_noise-level2_6ca93cba/READY (nine found; the task said fifteen). Point any deck, chain or wrapper that has not yet started and must keep 6ca93c",
+    "core lead: q0035 is registered from wt/core-s2 on branch core/noise-level2. Whoever runs core next should close and read it with the commands in tracks/core/JOURNAL-noise-level2.md entry 17."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/figs",
+  "r": {
+   "status": "partial",
+   "established": [
+    "Joins of the four finished continuations (RNC256, CL256U, CL256S, AL2S) and of RSF256 up to cycle 895 were confirmed a second time, with the figure scripts' own reader. Joining the raw pieces gives exactly the joined records of repro/continue's run E-20261124-212343-7e9c4b2, for every cycle and column of all five labels. Wherever a continuation overlaps the joined record, its lines are identical. ",
+    "Scope P1 for the slow-roll case holds as far as RSF256 has run: its dumps at t = 0, 4.0006 and 5.0008 (cycles 0, 652, 815) are bit-identical to P256v6's in all 17 common variables. Evidence: run E-20261124-213029-e937f69, bitcheck_rsf256bit.json.",
+    "Sign flip (S16 / scope P3) PASS: RNC256 to t = 4.5 (N = 4.39) against the joined RSF256 record. The ratio of H/[H] between the flipped and the proper run is at least 1.39e3 (median 1.06e5) over N in [0.5, ln 64]; the largest M/[M] is 0.216. Evidence: fig/fig_signflip.json from run E-20261124-213739-9776185.",
+    "Slow-roll level-2 ablation at the final time (ablation P-A1, r20 part) PASS. AL2S against AL0S at t = 8.5: rms over |n| <= 32 is 1.5054e-5, max 7.93e-5 at |n| <= 16, 49.7 per cent of shells positive, top-over-bottom median 0.51. These equal the t = 7.5 values to four digits (frozen after the last injection) and are within P1:520's 1e-4. Records of AL2S and AL0S agree within 5.4e-4 at all 1387 cycl",
+    "Fig. 7 at 256 cells: convergence is monotone, max over shells 3.2e-3, 6.2e-5, 1.0e-6, 3.7e-7 for N = 32, 64, 128, 256 (scope P6(c) PASS). My band for the 256 value (1e-8 to 1.5e-7) FAILED. From 128 to 256 the order drops to 1.5. At the lowest shells (|n| up to about 4) a floor of 1e-7 to 4e-7 does not change between 128 and 256; the per-mode relative rms is 7.1e-7 at 128 and 6.7e-7 at 256. The cau"
+   ],
+   "open": [
+    "RSF256 (slow roll at 256^3 with dumps) is not finished: its fourth continuation is shared-queue entry q0034, still 'waiting' at 13:40 PST. These rows stay PENDING (q0034): Fig. 2 constraint panels; Figs. 3 and 6a made from RSF256 itself; scope P1 bit check at t = 8.5; scope P2 per cell for slow roll",
+    "Floor in Fig. 7 at the lowest shells (per-mode relative rms 7.1e-7 at 128, 6.7e-7 at 256): cause not established (TO VERIFY). A run at half the noise amplitude would test the second-order explanation; it was not made.",
+    "Predictions that failed are kept in the journal: F7 band; F8 entry-maximum bands (3 of 4); scope P2 M band (window edge). The withdrawal of the old Fig. 8 32 -> 64 orders also affects repro/scope P6(a), which I may not edit.",
+    "Not pushed, as instructed (helper package)."
+   ],
+   "requests": [
+    "repro/continue (when q0034 ends): finish the run, append it to conts.json and rerun the join check (as in its HANDOFF). Then repro/figs needs the new join run id for JOINED['RSF256'] in figures/runs.py.",
+    "Lead of E: decide whether to spend about 0.5 card-hours on CL256S with noise_mode_scale = 0.5 to test the Fig. 7 floor (RESULTS.md section 6).",
+    "Lead of E / repro/note: the old Fig. 8 'orders 32 -> 64' (4.15, 3.25, 4.10, 3.45) are withdrawn; use the time-matched plateau ratios in fig/fig7_fig8.json. Note in repro/scope's journal that scope P6(a)'s order 4-6 holds only for the USR background r",
+    "Lead of E: check which window the ladder P256 values behind scope P2's M band (3.3e-4 to 4.0e-4) used. RSF256's M is still rising at ln 64 (JOURNAL entry 12)."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/note",
+  "r": {
+   "status": "partial",
+   "established": [
+    "The note now includes the four continued runs that have ended (CL256S, CL256U, AL2S, RNC256), from the registered run_all R7 E-20261124-215650-1de1ba5 (2 cores, 83 s, 0 card-hours). All 13 lattice jsons match repro/figs/fig byte for byte, langevin.json is unchanged, and all 19 PNGs match R6 E-20261124-215017-cb16c27 byte for byte (checks.json of R6 and R7).",
+    "Four figures changed, and I looked at each one: fig_specconv now shows the 256^3 curve, fig_constraints has four lattices, fig_ablation has the SR level-2 curve at N_f, and fig_signflip has the SR flipped run to N = 4.39. Their PDFs were copied from R6; the other 15 PDFs stay from R2.",
+    "Verdict on Paper II Fig. 7 moves from 'in part' to 'reproduced'. Convergence is monotone over four lattices, close to sixth order up to 128^3 (factors 52 and 62 per doubling). From 128^3 to 256^3 it falls by only 2.8 (order 1.48), because of a floor at the longest shells: per-mode rms is 7.1e-7 at 128^3 and 6.7e-7 at 256^3. The cause is open; this is stated in the text, the abstract and the ledger",
+    "Paper II Fig. 8 stays 'in part'. The plateau ratios (median over 0.5 <= N <= ln 8 of the ratio at matched times, finer lattice over coarser) are 0.99-1.17 from 64^3 to 128^3 and 1.03-1.12 from 128^3 to 256^3. These replace the withdrawn 'orders of the entry maximum 32->64' (4.15, 3.25), as repro/figs JOURNAL entry 11 asked. Late in the runs the finer lattices end higher in three curves; Paper II s",
+    "Sign flip is now 'first order in both scenarios'. In SR the flipped run reaches N = 4.39; the flipped-over-proper ratio is at least 1.4e3, with median 1.1e5, and the largest <|M|/[M]> is 0.22. USR median is 8.0e3. The flipped H/[H] is about 1e-7, a hundred times below the printed 1e-5."
+   ],
+   "open": [
+    "Pending on RSF256: the SR 256^3 run with dumps, queue entry q0034. It was dispatched at about 13:49 PST as run E-20261124-214913-5956891 (Slurm job 5215) and was 'submitted' at 13:58; not waited for. It completes the SR constraint rows of the one-point figure (note Fig. 5 / Paper II Fig. 2) and the ",
+    "The cause of the floor in the spectral convergence at the longest 256^3 shells is not established (candidate: second order of the field). No test run was made.",
+    "The independent check has not seen the 16 ledger rows that come from the continued runs (check column 'none').",
+    "Two failed predictions are on record: R6 ran three ledger tables off their pages (fixed in R7); R7 compiled to 24 pages, not the predicted 23.",
+    "Commit 59568915 lacks the attribution line (it was forgotten; history not rewritten)."
+   ],
+   "requests": [
+    "repro/verify: check the 16 ledger rows from the continued runs. These are the 256^3 rungs of Figs. 7 and 8 (joined records of E-20261124-212343-7e9c4b2, pass E-20261124-213029-e937f69), SR level 2 at N_f (same pass) and the SR sign flip to N = 4.39. ",
+    "Lead of E: when q0034 / E-20261124-214913-5956891 ends and repro/figs has run its RSF256 pass and figure run, apply the README steps (add --rsf256 to LATTICE_ARGS, replace the PENDING row and the two \\pending markers, rerun run_all). SETUP_AUDIT item",
+    "Lead of E / repro/figs: the floor test at half the noise amplitude, CL256S with noise_mode_scale = 0.5, about 0.5 card-hours, would settle the open cause of the Fig. 7 floor.",
+    "core (minor): python/nrpic/figstyle.py should save PDFs without a creation date (or honour SOURCE_DATE_EPOCH) so reruns give byte-identical PDFs (unchanged)."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/verify",
+  "r": {
+   "status": "done",
+   "established": [
+    "V13 / P1:520: the source line reads '$\\lesssim 1$\\textpertenthousand' and textcomp is loaded at P1:43, so the bound is 1e-4 (per ten thousand), not per mille. The note is right. My section-2 verdict 'all below 1 per mille' used the wrong bound; VERIFIER.md 8.5 replaces it.",
+    "Backreaction under the 1e-4 bound (run E-20261124-222329-dfc72d9): SR level 2 against level 0 at N_f meets it in every shell with more than 10 independent modes (largest 7.93e-5); only 3 of 3414 sparse shells exceed it, by at most 1.4e-4. USR does not meet it: rms 1.04e-4, 24% of shells above the bound (1.8% for |n|<=32, 32% above), and the largest is 9.15e-4 (7.0e-4 with more than 10 independent ",
+    "SR level 2 against level 0 at N_f (AL2S dump 17 against AL0S): with shells of more than 10 independent modes, rms over |n|<=32 is 1.505e-5, the largest is 7.93e-5 at |n|=4.47, and 49.66% of shells are positive, so ledger rows 81-83 are CONFIRMED with that definition. Counting both hemispheres gives 1.557e-5 and 1.125e-4. Per-mode rms is 2.23e-4. The values are frozen between t=7.504 and 8.5 (chang",
+    "Joins: every continuation joins its original without a jump. Record lines at common cycles are bit-identical (RNC256 116 lines; CL256S 37; CL256U 125 and 157; RSF256 29, 1, 82 and 243), and dumps at common indices are byte-identical. AL2S has no overlap; its seam step is within 2.2 times the neighbouring steps. RSF256 is joined from cycle 0 to 1386 (N=8.0989) through its fourth continuation, q0034",
+    "SR sign flip over its full span (RNC256 against the joined RSF256 record, 734 cycles): the flipped run ends at N=4.3876; flipped <|H|/[H]> peaks at 9.907e-8 and <|M|/[M]> at 0.2159. The median ratio is 1.055e5 over 0.5<=N<=ln64. The smallest ratio is 1.386e3 inside that window, but 2.66e2 at N=4.388 over the full span, so ledger row 48 holds only for its window. Run E-20261124-221133-971cd6f, VERI"
+   ],
+   "open": [
+    "Ledger row 56 (SR per-cell constraint rows of the one-point figure) and the constraint panels of P1 Fig. 2 still have no values in the reproduction, so I could not check them. RSF256 itself has ended (q0034, run E-20261124-214913-5956891, ended 14:23 PST) and its dumps 17-34 are ready for a later pa",
+    "Rows 68-71 (the 256 member of Fig. 7: 3.7e-7, order 1.48, per-mode 7.1e-7 and 6.7e-7) are NOT CONFIRMED to the digits. The definition behind them is not stated in the ledger.",
+    "Whether the floor near 3.7e-7 per mode is second order in the amplitude is untested; a run at half the noise amplitude would test it.",
+    "I did not read P1 Fig. 9 in this pass, so the figs package's claim that P1's own orange curve exceeds the 1e-4 bound is unverified by me.",
+    "Two runs failed and stay on record: E-20261124-220850-3ef0c7f (syntax error in cont.py) and E-20261124-221028-81db3d8 (compare.py on a record that starts after the entry; now guarded)."
+   ],
+   "requests": [
+    "To the Track E lead (repro/note, repro/figs): use VERIFIER.md 8.5 for backreaction. P1:520's bound is 1e-4: SR meets it, USR exceeds it in 24% of shells, mostly above |n|=32.",
+    "To the Track E lead: in the ledger, name the window of row 48 (0.5<=N<=ln64; over the full span the smallest ratio is 2.7e2 at N=4.39) and the shell count of rows 77, 81 and 82 (more than 10 independent modes).",
+    "To the Track E lead: state the definition behind rows 68-71. Against the lockstep record and against my MS solution I get 2.0e-7 (not 3.7e-7), order 2.3-3.5 (not 1.48), and per-mode 3.3e-7 in amplitude or 4.4e-7 in power (not 6.7e-7).",
+    "To the Track E lead: the note can state that the low-|n| floor does not depend on dx, dt or the linear reference (VERIFIER.md 8.3)."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/note",
+  "r": {
+   "status": "done",
+   "established": [
+    "Section 8 of VERIFIER.md is now in the note. The check column is filled for all 16 rows from the continued runs: 12 yes (rows 42, 48-52, 72-75, 81-83), and rows 68-71 'differs', showing the check's values. Rows 65-67 and 77 moved from 'differs' to 'yes' (section 8 confirms them against the code's lockstep record and with shells of more than ten independent modes). Row 51 now cites section 8.2. Row",
+    "Rows 68-71 (the 256^3 member of Fig. 7) differ from the check only because the two readers take the conformal factor differently in R^NR: the note uses c[chi]/(2<chi>), the check uses c[ln chi]/2. Run E-20261124-224228-8e20938 (R8a) tested four readers. The note's reader reproduces the ledger exactly (per-mode rms 7.111e-7 / 6.709e-7; largest shell 1.0384e-6 / 3.7245e-7 at 128^3 / 256^3). The chec",
+    "With the check's reader and the note's shells, the 256^3 maximum is 1.7e-7 and the order from 128^3 to 256^3 is 2.53 (a factor 5.8). With the note's reader the order is 1.48 (a factor 2.8). Both are now in the ledger. The floor has the size of the second-order terms of the field [JUDGEMENT, from R8a]. Whether it scales with the square of the amplitude is [TO VERIFY]: that needs a run at half the n",
+    "main.tex updated:\n- abstract\n- definitions in Sec. III A: the reading of chi, and shells counted by independent modes\n- the convergence paragraph\n- the sign flip: after the entry the gap narrows to 2.7e2, the check's count\n- the backreaction paragraph: SR below the bound on the note's shells, at the bound on all shells\n- the discussion: the check's second pass; 17 rows differ\n- summary item 1\n- th",
+    "R8 (run E-20261124-224631-730b585, registered run_all, 2 cores, 0 card-hours) held all four predictions of JOURNAL entry 14:\n- the 13 lattice jsons are byte-equal to repro/figs/fig, and langevin.json is equal\n- all 19 PNGs are byte-equal to R7's, so the committed figure PDFs stay\n- the ledger counts match the prediction\n- the note compiles clean (no undefined references, no overfull boxes) to 25 p"
+   ],
+   "open": [
+    "Pending: the SR constraint rows of the one-point figure and the SR per-cell row of 'Hamiltonian violation at the next order'. RSF256 (queue entry q0034, run E-20261124-214913-5956891) has ended, but repro/figs has not yet run `runs.py rsf256` or a figure run with `--rsf256`. README 'How to rerun' li",
+    "Open: whether the 256^3 floor of the spectral convergence scales with the square of the amplitude. It needs a half-amplitude run, about 0.5 card-hours (a repro/figs request); this package has 0 card-hours.",
+    "Run E-20261124-224156-28cbf07 (the first R8a attempt) failed in its figure code after writing its json. It is kept on record, and the second attempt completed.",
+    "Pages 2, 9, 10, 12-14, 16 and 18 were not read in this pass. Their text and tables are unchanged since the R6/R7 builds, where they were read, but they may have moved by the extra page.",
+    "The new change-of-reader ledger row (from R8a) has no independent check."
+   ],
+   "requests": [
+    "repro/figs: run the RSF256 pass (`runs.py rsf256` and a figure run with `--rsf256 <pass>`); the two pending rows of the note wait for it. Also the half-amplitude run that would test whether the floor scales with the square of the amplitude.",
+    "repro/verify (optional): check R8a (run E-20261124-224228-8e20938), i.e. the claim that the note's and the check's 256^3 digits of Fig. 7 differ only by the reading of chi (rms 4.14e-7 per mode at both lattices).",
+    "Lead of E: SETUP_AUDIT item 4 still says N* + 8.04 for SR while the note uses 8.10 (unchanged from the earlier request). Once repro/figs has made the RSF256 outputs, run the steps under 'How to rerun' in repro/note/README.md.",
+    "core (minor, unchanged): python/nrpic/figstyle.py should save PDFs without a creation date (or honour SOURCE_DATE_EPOCH), so that reruns give byte-identical PDFs."
+   ]
+  }
+ }
+]

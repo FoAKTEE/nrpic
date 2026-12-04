@@ -1,0 +1,7 @@
+7cc6c7b9af782aa9da2be3ed5b7962bc5f5380f3
+Both executables are built from the athenak/src of this commit of branch
+core/clump-table, which has main merged on 2026-11-21: release core-v0.5 plus the
+table components with momentum of work package clump2 (three files of athenak/src
+differ from main: pgen/nrpic/nrpic_clump_table.hpp, nrpic_cf.cpp, nrpic_bowen_york.hpp).
+Branch tip at publication: 6b51f9febf183e9e60a8ef71a4ddf727dfc860a6; athenak/src is unchanged between the two.
+generator/ (python/nrpic, problems/ic) and examples/ are those of the tip.

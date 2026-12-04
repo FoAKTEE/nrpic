@@ -1,0 +1,19 @@
+branch core/step-limit (work package step-limit of core, batches 11 and 13)
+source commit (athenak/, scripts/, problems/ of the three executables): 5c4b644f395cc676ccb623b2b96867307df57e0e
+HEAD at publication: 219dac907adedec0f04ca70a57581977c4ded55c
+contains release core-v0.6 (git diff core-v0.6 5c4b644f -- athenak/src: z4c/z4c_newdt_gauge.cpp,
+  utils/term_signal.cpp, utils/term_signal.hpp new; z4c/z4c_newdt.cpp, z4c/z4c.cpp, z4c/z4c.hpp,
+  driver/driver.cpp, main.cpp, CMakeLists.txt changed)
+athena_cpu:     scripts/build_cpu.sh .work/build_cpu_sl in wt/core-s3 (g++ 11.4.0, Kokkos Serial, -O2 -g)
+athena_cpu_omp: scripts/build_cpu_omp.sh .work/build_omp_sl (Kokkos OpenMP, -O3 -DNDEBUG -g)
+athena_gpu:     scripts/build_gpu.sh .work/build_gpu_sl (nvcc CUDA 12.6, host g++ 11.4.0, A100)
+linked: 2026-11-24T15:37:07-0800 2026-11-24T16:30:17-0800 2026-11-24T16:30:52-0800 
+Kokkos 6739bc623081648af9e752b616d9671527922cbf
+published: 2026-11-25T00:41:30Z
+replaces the builds of source 476fe0c published 2026-11-24T23:31:31Z (step limit only):
+  sha256 be2a1a7b24bb9b4e566acdc9a5a08c49f600ed6baf0e0b74daf3990338696241  athena_cpu
+  sha256 4cea2bbb86871d2101fc2e3d1b7b98de0071bf73a92f423378c03f43f3c15eb1  athena_cpu_omp
+  sha256 4b336bbec9c7a0d52306ad9fadbc1807a92cbd8eeee9e79cb006f6f9dc9ead6d  athena_gpu
+sha256 9b2130f146b928132d1e0bbdc48894aca83bcc3d6646e2cbae02c8ae6bde0353  athena_cpu
+sha256 c04746eafe9edef1b73d7c6cc6faf8239a81500de4dfefc022de02b6494ecb58  athena_cpu_omp
+sha256 ae7b8a7d68e09fb8ff1fd5ab4e44758f3684cbb92d2ca5b8510472a22337a863  athena_gpu

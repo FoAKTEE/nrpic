@@ -1,0 +1,117 @@
+{
+ "result": {
+  "core:release-v012c": {
+   "status": "done",
+   "established": [
+    "Decision 0068 item 3, the second rounding test: all four criteria hold for both fields, so the release went ahead. K3R2 (run core-20261202-064958-2a716ac) is K3P2 rerun with cfl_number = 0.25*(1-1e-12) on one core; it exited 0 and its second dump falls at the same cycle as the card's (t = 1.5217089415810 against 1.5217089415826). Judged by core-20261202-071225-1ac5d04 (tracks/core/analysis/b58/k3r2_judge.py; figure fig_k3r2.png looked at), Q_1 / Q_2:",
+    "(i) median|dC| / median|dR'| is 0.70 / 0.74 (the limit is 3).",
+    "(ii) max|dC| is 2.66e-4 / 6.84e-5, against 3 x 2.11e-3 / 3 x 1.19e-4.",
+    "(iii) card minus processor per mode, as a fraction of the rms over all shells: largest single mode 4.6e-9 / 1.1e-9, shell rms 2.45e-9 / 6.9e-10; both readings are below 1e-8.",
+    "(iv) at |n| <= 6, max|dC| is 5.7e-9 / 4.1e-9 (the limit is 1e-7).",
+    "My prediction K3R2 held, with one failed point number: max|dR'| for Q_1 is 2.11e-3, just above my range of up to 2e-3. This is recorded in the journal.",
+    "Clause K3c is recorded as failed as written and failed under the first rule of decision 0067. It is restated, dated 2026-12-02, as criteria (i) to (iv); the earlier wordings are kept in RELEASE-v0.12.md, section 'Clause K3c: its three wordings'.",
+    "Merge: origin/core/multi-field is now f6f5ac11, which is 2bbc068b plus the dispatcher's registration manifest for q0145. It is merged into core/nrpic at b1947f42. The one add/add conflict, on q0145's manifest, was resolved to core/nrpic's finished version.",
+    "Source comparison after the merge: git diff 1bf92df8 HEAD -- athenak python docs is empty. problems/ adds the 7 example files the branch added after its source commit. scripts/ differs only by KEEP_RST (submit_chain.sh and tests/test_keep_rst.py). The athenak, python, problems and docs trees equal those of the trial merge fdbcaf36, so the trial builds are builds of the merged tree.",
+    "Checks on the merged tree all held: R12m byte regression against .work/build_cpu_v11, 75 of 75 identical, REGRESSION PASS (run core-20261202-071342-dd86d31; figure core-20261202-072316-0b25ee0). KRm chain tests 29/29 and 70/70 (core-20261202-071345-8b0dc5e). Q12m restart_test ALL OK (core-20261202-071418-820af7d). B12m 88/88 files identical (core-20261202-071426-e32085a). Figures looked at.",
+    "tracks/core/RELEASE-v0.12.md is final. Its first line is 'RELEASE core-v0.12 1bf92df8f98b6f5c1e630c6ba472a00db36d69c9 REGRESSION PASS, CARD CHECK PASS (clause K3c failed as written and failed under the first rule of decision 0067; restated ... as criteria (i) to (iv), which hold for both fields)'. NOT RELEASED and HELD FOR RULING do not occur in it. The three earlier first lines are quoted as 'earlier first line: ...' in a section headed History. The file says submit_chain.sh carries KEEP_RST from this release on.",
+    "CHANGELOG section core-v0.12 is written, including KEEP_RST under run scripts.",
+    "Interface texts for the clerk are done: multi_field.md section 2 now says every new key must be in the deck on a fresh start; noise_tensor.md section 5 says eps2 in the .tmodes header is -d ln eps1/dN; rng.md section 6.2 adds dof 3 to 5 of stream 3.",
+    "Executables are published in the new directory scratch/core/exe/core_nrpic_v12/ with COMMIT, SHA256SUMS, READY and examples/: athena_cpu 36c641be, athena_cpu_mpi 3b9b6f92, athena_cpu_omp 846d1e4b, athena_gpu b48b7e82.",
+    "KEEP_RST and KEEP_RST_LIST are in the usage text at the top of scripts/submit_chain.sh (commit 1d8d8e41, decision 0068 item 4).",
+    "Track E inbox 52 is answered and acknowledged: both sentences are in, and the At_ij question is answered from the source. Neither path interpolates the At_ij kick in time: each Runge-Kutta stage evaluates the lockstep data, kick factors and noise fields of that stage, and the kick enters that stage's right-hand side. The paths differ only in algebraic form (alpha eps1 on R versus 4 pi alpha/H on J). The cause of the second-order agreement E measured is not identified; a self-convergence test is offered.",
+    "Track C inbox 55 is answered and acknowledged: item (c) is closed on core's side, and C's question 4 (smoothing the expansion on rough slices) is entered as NEXT_SOURCE item 15.",
+    "An info post to orch says the release is final and that the harness/RULES.md line on KEEP_RST is orch's to add (text in core outbox 20261202T064606Z). STATUS, HANDOFF and JOURNAL are rewritten, and core/nrpic is pushed to e118353e."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.12.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/CHANGELOG.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/multi_field.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/noise_tensor.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/rng.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b58/k3r2_judge.py",
+    "/data/haiyangw/nrpic/wt/core/scripts/submit_chain.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/NEXT_SOURCE.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261202T072415Z__to-E-stoch-inf__inbox52-answered-eps2-fresh-keys-atij-kick.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261202T072415Z__to-orch__v012-final-after-0068-test.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261202T065602Z__to-C-sidm__finder-or-mesh-closed-smoothing-item.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v12/COMMIT",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v12/SHA256SUMS",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v12/READY",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-071225-1ac5d04/fig_k3r2.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-071225-1ac5d04/k3r2.json"
+   ],
+   "failed_or_open": [
+    "Track E's inbox 54 (measured momentum field, U32TO) is not answered; it is listed in HANDOFF.",
+    "The cause of the second-order agreement between the one-field path and the two-field path with the spectator off (At_ij and late Pi, E's CHECK.md 2b) is not identified. The source shows no time interpolation in either path. A self-convergence test was offered to E; none was run.",
+    "Left for the release clerk: merge core/nrpic into main, tag core-v0.12 on 1bf92df8, the release builds, copy the interface texts to coord/INTERFACES, the CLAUDE.md row (KEEP_RST named), and the harness/RULES.md line on KEEP_RST (orch's, per decision 0068 item 4).",
+    "No card run was used or queued. Nothing is left running."
+   ],
+   "commits": [
+    "4653a081 core(run): register core-20261202-064958-2a716ac (K3R2)",
+    "1d8d8e41 submit_chain.sh: KEEP_RST and KEEP_RST_LIST in the usage text at the top",
+    "1b12ddf2 noise_tensor.md section 5: eps2 of the .tmodes header is -d ln eps1/dN",
+    "137ed741 NEXT_SOURCE item 15",
+    "e59fb3c0 core journal: outcome K3R2 - the four criteria of decision 0068 item 3 hold for both fields",
+    "b1947f42 Merge origin/core/multi-field (f6f5ac11) into core/nrpic: release core-v0.12",
+    "84ff47a7 Interface texts for core-v0.12: multi_field.md section 2, rng.md section 6.2",
+    "221d6f51 RELEASE core-v0.12 1bf92df8: REGRESSION PASS, CARD CHECK PASS (K3c restated by decision 0068 item 3)",
+    "e118353e core batch 58 close: release core-v0.12 final after decision 0068 item 3; STATUS, HANDOFF, journal"
+   ],
+   "requests": [
+    "orch: add the RULES.md line on KEEP_RST where chains are described (text in core outbox 20261202T064606Z (a)). The usage text in submit_chain.sh is done.",
+    "Release clerk: follow 'For the release clerk' in tracks/core/RELEASE-v0.12.md. The source diff is not empty under problems/ (the branch's seven later example files) or scripts/ (KEEP_RST); athenak, python and docs equal 1bf92df8."
+   ]
+  },
+  "core:clerk-v0.12": {
+   "status": "done",
+   "established": [
+    "The precondition held. The first line of tracks/core/RELEASE-v0.12.md on core/nrpic (e118353e) begins 'RELEASE core-v0.12 1bf92df8f98b6f5c1e630c6ba472a00db36d69c9 REGRESSION PASS, CARD CHECK PASS' and does not end in REGRESSION FAIL. The words NOT RELEASED and HELD FOR RULING appear only in the file's section 'History', quoted as 'earlier first line'. The batch-58 spec says the clerk's check is about the first line and that a History section may quote earlier first lines. The card check is PASS: q0145, job 6045, with K3c restated under decision 0068 item 3 and all four criteria holding for both fields. Track E's CHECK.md section 3 reads 'blocking for a release: none'. The tag did not exist before this session.",
+    "Step 1: git merge --no-ff --no-edit core/nrpic on main gave merge e63c81f8 with no conflict. git diff 1bf92df8 e63c81f8 -- athenak python docs is empty. Under problems/ the only differences are the branch's 7 later example files. Under scripts/ the only differences are submit_chain.sh (KEEP_RST) and tests/test_keep_rst.py. This matches the release file.",
+    "Step 2: annotated tag core-v0.12 (object 15e2bd21) placed on 1bf92df8. Main and the tag were pushed, and git ls-remote shows the tag pointing to 1bf92df8.",
+    "Step 3: release builds made with JOBS=3 each and no card. .work/build_gpu_v12 finished EXIT 0 in 1092 s; .work/build_cpu_v12 finished EXIT 0 in 332 s. Each has 215 AthenaK objects, one more than v0.11 (scalar_field_multi.cpp), with Kokkos 4.7.2 (6739bc62). Both binaries contain the option names nfields, v_int, noise_mode_scale_ and dump_vars. sha256: card 07a75f7caceb6f461ad008f6c3f38df78e9e1f616a8f265e588a2272474db79e, processors c5445df4301bbf2c1bfd08dd80a1ff5dc6c92a5ca8d893e3de59d05f4f033776.",
+    "Step 4: interface texts copied to coord/INTERFACES/ in commit 06e6d741. multi_field.md is new. rng.md is replaced (section 6.2: dof 3 to 5 of stream 3 are used when nfields > 1). noise_tensor.md is replaced (section 5: the sign of eps2 in the .tmodes header). Every other interface document was compared with cmp and is identical. Journals, request triage, README, SECTION2_CORRECTIONS and the changelog drafts were not copied.",
+    "Step 5: CLAUDE.md updated in commit 29205915. The rows of core-v0.9 and core-v0.10 are now one row. A script checked the fold: no number was lost, and the only backticked names that differ are paths now written in brace or short form, so no option name was lost. Two phrases the first fold had dropped were put back. A core-v0.12 row was added in the form of the core-v0.11 row. It names nfields 2..4 with the _<I> keys, the potential kinds with v_int bilinear or biquadratic and v_int_g<I><J>, noise_mode_file, noise_mode_scale_<alpha>, the initial slice keys (<problem> phi0_<I>, pi0_<I>, amp_<I>, omega_<I>), the tensor sources running beside them, dump_vars and the rule that new keys must be in the deck on a fresh start. It also gives the limits: uniform mesh, one rank, noise levels 0 and 1, the options that stop, at most four fields, three rolling fields tested, no curved field-space metric, mesh outputs of field 1 only. With the options absent the outputs have the bytes of core-v0.11. The row names KEEP_RST and its evidence: R12m, the restart, MPI and chain tests, card check q0145 with K3c restated, and Track E finding core's initial slice right and the specification's wrong on a turning trajectory. In 'Machine' the defaults are now .work/build_{gpu,cpu}_v12 and core_nrpic_v12/, with v0.11 down to v0.2 still listed as older. A short clause on KEEP_RST was added to the chain line. The QUEUE CAP bullet was compared by script and is unchanged. CLAUDE.md is 220 lines.",
+    "harness/env/machines/anta.sh now defaults NRPIC_GPU_EXE and NRPIC_CPU_EXE to the v12 builds, with v0.11 listed as older (commit 29205915). Read with nrpic_harness.read_machine_file, both paths resolve to executable files.",
+    "harness/RULES.md gained a paragraph on retention of restart files of chains (KEEP_RST and KEEP_RST_LIST; decisions 0067 item 3 and 0068 item 4) in the queue section, where chains are described (commit 766de153). It uses the text core proposed in outbox 20261202T064606Z, plus a note on the open gap below. RULES.md lies outside this clerk task's listed write scope but inside the harness helper's scope (harness/). The batch-58 spec told the clerk to add this line, and decision 0068 item 4 gives it to the orchestrator, for whom the clerk acts.",
+    "Step 6: announcement posted with harness/bin/nrpic-ctx post --to all --type info --slug release-core-v0.12 as tracks/orch/outbox/20261202T074600Z__to-all__release-core-v0.12.md, commit 727ec245. It covers the evidence, the new options with their defaults and the READY path, the stops, the new outputs, the run-script option, the executables with their checksums, what each owner does (nrpic-ctx sync; tracks A to D and F unaffected without the options; Track E moves gate runs with several fields to the release executables; core runs the byte regression requested below) and what is not done.",
+    "Step 7: every commit was path-limited. origin/main = 727ec245, the working tree is clean, and no simulation was run or queued."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/CLAUDE.md",
+    "/data/haiyangw/nrpic/harness/env/machines/anta.sh",
+    "/data/haiyangw/nrpic/harness/RULES.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/multi_field.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/rng.md",
+    "/data/haiyangw/nrpic/coord/INTERFACES/noise_tensor.md",
+    "/data/haiyangw/nrpic/tracks/orch/outbox/20261202T074600Z__to-all__release-core-v0.12.md",
+    "/data/haiyangw/nrpic/.work/build_gpu_v12/src/athena",
+    "/data/haiyangw/nrpic/.work/build_cpu_v12/src/athena",
+    "/data/haiyangw/nrpic/.work/build_gpu_v12.log",
+    "/data/haiyangw/nrpic/.work/build_cpu_v12.log",
+    "/data/haiyangw/nrpic/scratch/orch/tmp/release-v0.12-body.md"
+   ],
+   "commits": [
+    "e63c81f8c Merge branch 'core/nrpic' (release core-v0.12 into main)",
+    "tag core-v0.12 (object 15e2bd21) on 1bf92df8f98b6f5c1e630c6ba472a00db36d69c9",
+    "06e6d7417 Interfaces of release core-v0.12 copied to coord/INTERFACES/ (new: multi_field; changed: rng section 6.2, noise_tensor section 5)",
+    "292059153 Release core-v0.12: CLAUDE.md names it and its executables (rows of core-v0.9 and core-v0.10 folded into one); machine file defaults to them",
+    "766de1532 RULES: retention of restart files of chains (KEEP_RST) where chains are described; the queue route does not yet pass it (open)",
+    "727ec245b orch(ctx): info to all: release-core-v0.12"
+   ],
+   "failed_or_open": [
+    "Gap found: decision 0067 item 3(b) cannot yet be followed through the queue. nrpic-run submit --launcher chain, the queue's only card route, builds the chain's environment with H.build_env plus a fixed set (ATHENA_EXE, JOB_NAME, PARTITION, MAX_SEGMENTS, SLURM_TIME, ATHENA_WALL, CHECK_CMD). It never passes KEEP_RST or KEEP_RST_LIST, so a chain entered through the queue keeps every restart file. CLAUDE.md, RULES.md and the announcement all say so. Fixing it needs a harness change outside this clerk's scope.",
+    "Not yet checked: the byte regression of the new release processor build (.work/build_cpu_v12/src/athena) against core's scratch/core/exe/core_nrpic_v12/athena_cpu (analysis/release/regress_v04.py, 75 items). The clerk may not run simulations, so the announcement asks core to run it, as for v0.11. Until it runs, the release builds are known only to come from the tag's source and to have built cleanly.",
+    "The threaded build core_nrpic_v12/athena_cpu_omp was run in no test, and the stop of several fields on MPI ranks is not exercised by any run. Both are stated in the CLAUDE.md row and the announcement.",
+    "No runs are pending from this task: no card was used and nothing was queued."
+   ],
+   "requests": [
+    "Orchestrator: let nrpic-run submit --launcher chain pass the retention settings into the chain. A proposed form is new options --keep-rst N (N >= 2) and --keep-rst-list L, added to the `sets` dict in harness/bin/nrpic-run, checked as submit_chain.sh checks them, recorded in the manifest, and with a fake-Slurm test. After the change, restart the dispatcher (RULES: it runs main's copy). Until then, chains entered through the queue keep every restart file, contrary to decision 0067 item 3(b).",
+    "Core: run the byte regression of .work/build_cpu_v12/src/athena against scratch/core/exe/core_nrpic_v12/athena_cpu (regress_v04.py, 75 items), as for V11.",
+    "Orchestrator: this clerk added the KEEP_RST paragraph to harness/RULES.md, which lies outside the clerk's listed write scope but inside the harness helper's (decision 0068 item 4 gives that line to the orchestrator). Please confirm or reword it."
+   ]
+  }
+ }
+}

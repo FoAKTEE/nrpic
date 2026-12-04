@@ -1,0 +1,222 @@
+READY of core_nrpic_v04: release candidate core-v0.4, the merged state of core's seven
+wave-2 source branches on core/nrpic. Written 2026-11-21 by the lead of core.
+Record of the release: tracks/core/RELEASE-v0.4.md and tracks/core/CHANGELOG.md (section
+core-v0.4) on branch core/nrpic; predictions and outcomes: tracks/core/JOURNAL.md
+(entries of 2026-11-20T22:10Z and 2026-11-21T02:58Z). The READY of every merged branch
+is copied into branches/ here: it has the full description of the options, the choice
+of their values and the tests of the work package; this file is the list.
+
+FILES
+  athena_cpu   processor executable (scripts/build_cpu.sh: Kokkos Serial, g++ 11.4.0,
+               RelWithDebInfo), built in wt/core/.work/build_cpu_v04rc
+  athena_gpu   card executable (scripts/build_gpu.sh: CUDA 12.6, one A100, Release),
+               built in wt/core/.work/build_gpu_v04rc
+  COMMIT       source commit and how the builds were made
+  SHA256SUMS   checksums of the two executables (sha256sum -c SHA256SUMS)
+  branches/    READY.<branch> of the seven merged branches, as published by the packages
+
+STATUS
+  athena_cpu   TESTED: byte regression against release core-v0.3 on the twelve set-ups
+               of wave 1 (PASS, run core-20261120-221607-4985804) and the quick test of
+               every merged branch against the executable the branch published
+               (PASS, run core-20261121-025955-bd47414), six more example inputs
+               likewise (PASS, run core-20261121-031604-dccccbb).
+  athena_gpu   TESTED ON ONE A100: the cases of the quick test (and the oblique wave at
+               32 cells) against the processor runs of the same inputs (PASS, card run
+               core-20261121-025945-54dc669, Slurm job 4758, judged by run
+               core-20261121-033000-f1c0f5d). Short cases only; see item C below.
+  Until the orchestrator's clerk has tagged core-v0.4 and built the release executables
+  named in CLAUDE.md, runs with these executables are scouting runs (decision 0013).
+
+WITHOUT THE NEW OPTIONS the outputs of existing inputs are those of release core-v0.3
+byte for byte on processors (73 output files and the result lines of two logs in twelve
+set-ups; figure scratch/core/core-20261121-030235-cc329f5/fig_regress_v04.png), with
+these intended differences, each a correction that acts without an option:
+  a  Restart files: the 36 bytes of the nine never-set members of the mesh header are
+     zero (they held memory garbage). Old restart files are read as before.
+  b  A run that stops between two scheduled output times writes its final outputs as
+     before, but no longer advances the stored last_time of those outputs: files that
+     embed the parameter dump (bin, rst) differ in "last_time = ..." lines, and a run
+     continued from such a stop writes every scheduled output (release core-v0.3 lost
+     one dump and one table per stop).
+  c  A particle with m = 0 on the mesh metric is a tracer on a timelike geodesic
+     (releases core-v0.2 and core-v0.3 pushed it as a photon there, so tracers left at
+     the coordinate speed of light). <particles> zero_mass = null gives the old rule.
+     Light rays (m < 0) are unchanged.
+  d  Analytic metrics honour <particles> alpha_exc and remove flagged particles.
+  e  z4c_linear_wave: the polarization tensor is transverse and traceless for every
+     wave vector (upstream: only for kx2 = 0 or a wave along an axis), and the error
+     file compares at the final time. An oblique linear-wave input with kx2 != 0 gives
+     other (now correct) fields.
+  On a card, collisional runs without the new options differ from the release card
+  executable at rounding (momenta 2e-14, the same pairs in every step): the changed
+  collision kernel is compiled differently [JUDGEMENT of the package]. Card runs with
+  deposit were never byte-reproducible.
+A command line can change only parameters that the input file has: write a new option
+into the input (with its off value) before overriding it.
+
+NEW OPTIONS, one example input each (paths in the repository at the commit of COMMIT;
+more examples, the meaning of every parameter and the tests: branches/READY.<branch>)
+
+ 1 Linear wave for any wave vector, cross polarization            [requests-b]
+     <problem> pgen_name = z4c_linear_wave: kx1, kx2, kx3, amp_cross, phase_cross;
+     file <basename>-errs.dat
+     problems/tests/lw_oblique.athinput
+ 2 Mesh output in double precision                                 [requests-b]
+     <outputN> file_type = bin, double_precision = true (reader python/nrpic/athena_bin.py)
+     <output1> of problems/tests/lw_oblique.athinput
+ 3 Weyl scalar and waveforms labelled at the end of the step       [requests-b]
+     <z4c> waveform_at_new_time = true
+     add the line to <z4c> of any input with wave extraction (branches/READY.requests-b 3)
+ 4 Thin periodic boxes and lattice jitter (initial-data tool only) [requests-b]
+     problems/cosmo/make_waves.py --n 256,256,16 ... ; problems/cosmo/east.athinput
+ 5 Lapse relaxation where matter expands                           [gauge]
+     <z4c> lapse_leak = 1/T, lapse_leak_alpha
+     problems/cosmo/flrw_leak.athinput (homogeneous universe);
+     problems/ball/ball_leak.athinput (expanding ball), problems/es/es_gauge.athinput
+ 6 Shift damping that follows the punctures                        [gauge]
+     <z4c> shift_eta_profile = true, shift_eta_mref, shift_eta_width,
+     shift_eta_width_local
+     problems/puncture/by_unequal.athinput (pair of mass ratio 4);
+     problems/puncture/by_eta.athinput (one hole)
+ 7 Initial slice of a stochastic-inflation run                     [scalar-2]
+     <problem> pgen_name = scalar_field, id = stochastic, slice_window, slice_k2,
+     slice_delta_pi; <scalar_field> noise_mode_scale
+     problems/scalar/sr_stochastic.athinput (mode file sr_stochastic_modes.txt beside it:
+     run in problems/scalar/ or give scalar_field/noise_mode_file=<path>)
+ 8 Constraint record and extended dumps of the scalar field        [scalar-2]
+     <scalar_field> con_dcycle (file <basename>.sf.con.hst), dump_metric,
+     dump_constraints, dump_magnitudes, dump_noise (reader python/nrpic/scalar_field.py)
+     problems/scalar/sr_stochastic.athinput
+ 9 Gaussian clumps with momentum and spin                          [clump-curvature]
+     <problem> pgen_name = nrpic_cf, component of type gaussian: comp<c>_p1.._p3,
+     comp<c>_s1.._s3 (smeared Bowen-York curvature); particles:
+     python3 problems/ic/make_ic.py clumps --gaussian m,sigma,x,y,z,px,py,pz[,sx,sy,sz]
+     problems/clump/clump_moving.athinput; problems/clump/clump_spin.athinput;
+     problems/tests/clump_puncture.athinput; problems/jeans/jeans_mc.athinput (card)
+10 Elliptic solve of the Hamiltonian constraint inside the code    [id-solver]
+     <particles> id_solve = true, id_residual, id_psi_init, id_tol, id_maxit,
+     id_lin_tol, id_lin_maxit, id_mg_tol, id_dump; needs a <gravity> block
+     (four_pi_G = 1.0, threshold = 0.0, mg_bc = robin unless periodic); files
+     <basename>.idsolve.txt, .idsolve.bin
+     problems/idsolve/gaussian.athinput (README.md there; one run from start to finish
+     in branches/READY.id-solver); ball.athinput, torus.athinput
+11 Robin faces of the multigrid solver                              [id-solver]
+     <gravity> mg_bc = robin, robin_x1, robin_x2, robin_x3 (uniform meshes)
+     problems/idsolve/gaussian.athinput
+12 Momentum constraint in the initial-data solve                    [id-solver]
+     <particles> id_vector = true, id_vector_residual = code (recommended; the default
+     without the line is stencil), id_vector_tol; file <basename>.idvector.bin
+     problems/idsolve/gaussian_boost.athinput
+13 Accretion diagnostics                                            [requests-adf]
+     <particles> removal_record, acc_nsphere, acc_radius<k>, acc_x1..3 or acc_tracker,
+     peri_count, peri_rmax, acc_dcycle; files <basename>.removed.bin, .acc.hst
+     problems/tests/accretion_static.athinput; problems/tests/accretion_tracker.athinput
+14 External gravity of the Newtonian mode                           [requests-adf]
+     <particles> newton_pm_mass, newton_pm_x1..3, newton_pm_soft, newton_pm_soft_frame,
+     newton_bg_t0
+     problems/tests/newton_point_mass.athinput; newton_point_mass_periodic.athinput
+15 Common horizon of one pair among several punctures               [requests-adf]
+     <fastflow> punc_pair_a_<n>, punc_pair_b_<n> with use_puncture_<n> = -1
+     problems/tests/pair_horizon.athinput
+16 Tracer rule and restart schedule (corrections c and b above)     [requests-adf]
+     <particles> zero_mass = null restores the released rule
+     problems/tests/tracer_mesh_circular.athinput; problems/tests/restart_schedule.athinput
+17 Collisions with the metric at each particle                      [collisions-2]
+     <particles> coll_energy = cell | particle (use particle in a gravitational field);
+     history columns 32 to 36 of <basename>.coll.hst, dumps of version 2
+     problems/tests/coll_box_static.athinput (particle file:
+     python3 tracks/core/analysis/collisions/make_static_example.py OUT/box.nrp)
+18 Static conformally flat test metric                              [collisions-2]
+     <problem> pgen_name = nrpic_geodesic, metric_kind = static_conformal: alpha0, psi0,
+     alpha_amp, psi_amp, shift_amp, mode_n1..3
+     problems/tests/coll_box_static.athinput
+19 Perturbing radial force                                          [collisions-2]
+     <particles> perturb_gamma, perturb_time, perturb_tstart, perturb_x1..3
+     problems/tests/perturb_flat.athinput (runs as it is)
+
+WHAT IS TESTED ON THESE TWO EXECUTABLES (by the lead; everything else was tested by the
+work packages on the executables of their branches, whose source is merged unchanged)
+  R  Byte regression, athena_cpu against release core-v0.3
+     (/data/haiyangw/nrpic/.work/build_cpu_v03/src/athena), twelve set-ups, new options
+     absent: PASS. 75 compared items: 62 identical, 8 restart files with difference a
+     only, 5 files with difference b only, none other.
+     [run core-20261120-221607-4985804; table in RELEASE-v0.4.md]
+  Q  Quick test of every merged branch, athena_cpu against the athena_cpu the branch
+     published, same input, byte for byte: PASS. Of the
+     files AthenaK writes, 38 identical and 2 that differ in last_time lines of the
+     embedded parameter dump only (difference b; the executables of requests-b and
+     gauge do not have that correction); none other. Cases: lw_oblique at 16 cells,
+     flrw_leak, by_eta (two steps), sr_stochastic (12 steps), clump_moving (one step),
+     idsolve/gaussian at 32 cells, tracer_mesh_circular (300 M), perturb_flat,
+     coll_box_static (20 steps). Thirteen numbers of these runs lie in the bands their
+     READY states (for example 17 outer iterations and max|H| 1.5e-11 after the solve;
+     tracer radius in [7.999998, 8.001151] M; 141140 collisions with sum M H changed by
+     3.2e-16 and no pair without a root; lapse of the homogeneous universe within
+     6.3e-6 of its ordinary differential equation).
+     [run core-20261121-025955-bd47414; figure
+     scratch/core/core-20261121-031018-6759268/fig_quick_v04.png; a first attempt,
+     core-20261120-222724-75e323c, is on record as failed: its driver compared a
+     particle-generator record that holds the directory name]
+  S  Six more example inputs of the list above, athena_cpu against the branch's
+     athena_cpu, byte for byte (start-up and identity, not physics): PASS. 42 files, 40
+     identical, 2 restart files with difference a only, none other. Cases:
+     idsolve/gaussian_boost at 32 cells (id_vector), clump/clump_spin, tests/pair_horizon,
+     puncture/by_unequal (one step), tests/accretion_static (400 steps),
+     tests/newton_point_mass (100 steps).
+     [run core-20261121-031604-dccccbb]
+     Example inputs above that no run of these executables has started: ball_leak,
+     es_gauge, restart_schedule (the restart after a stop), newton_point_mass_periodic,
+     clump_puncture, jeans_mc, idsolve/ball, idsolve/torus, accretion_tracker, and the
+     option waveform_at_new_time.
+  C  Card check, athena_gpu on one A100 against the processor runs of the same inputs
+     (eleven cases, 34 s): PASS. Every case status 0; the thirteen numbers of Q in
+     their bands; 17 outer iterations with equal conjugate-gradient steps and V cycles;
+     collisions equal in every step (141140), none without a root; tracer radius within
+     2.4e-13 M over 300 M; lapse of the homogeneous universe within 2.6e-15; snapshots
+     of the perturbing-force case bit-equal; history of the moving clump within 5e-14
+     at t = 0 (6e-11 after one step); error norm of the oblique wave within 9e-17 and
+     5e-16 absolute (1.7e-6 and 8e-5 of the norm). Quantities at rounding level (sums
+     that vanish by symmetry, constraint norms of exact data) differ by order one
+     between card and processor, as they must.
+     [card run core-20261121-025945-54dc669; analysis core-20261121-033000-f1c0f5d,
+     figure scratch/core/core-20261121-033000-f1c0f5d/fig_card_v04.png]
+     Not run on a card with athena_gpu: anything longer than these cases; the six
+     examples of S.
+  Not rerun on the merged executables: the capability tests of the packages (their run
+  ids are in branches/READY.<branch>), the verification ladder (Kerr geodesics,
+  Oppenheimer-Snyder, prolate collapse, clusters), any run on more than one rank.
+
+KNOWN DEFECTS AND LIMITS (tracks/core/stage/G2/OPEN.md has the numbered list)
+  - No combination of two new capabilities was run together (for example id_solve with
+    comp<c>_p1 clumps, coll_energy with lapse_leak, accretion diagnostics with
+    collisions): each is tested alone. The merge keeps each branch's bytes for its own
+    example (test Q), which says nothing about combinations.
+  - id_solve: uniform meshes, one rank, no punctures, conformally flat trial metric; the
+    whole-mesh constraint maximum at t = 0 is that of the outflow faces, not of the
+    solve; the vector part has a closure error of about one per cent at the faces.
+  - Clumps with momentum: Gaussian components only (no equilibrium table with a bulk
+    momentum); no correction of psi for the second-order Hamiltonian residual; the sum
+    of the particles' covariant momenta drifts by 1.6 per cent in 2 M (not understood).
+  - lapse_leak: choose T as in branches/READY.gauge; after collapse the hole is three
+    times smaller in coordinates than with plain 1+log (give the centre cells of M/16).
+    shift_eta_profile: the paper's factor on kappa_1 is not implemented; more than two
+    holes and widths other than 2 on a pair are not tested.
+  - coll_energy = particle leaves a residual of one sign from the root tolerance,
+    +1.2e-20 of sum M H per collision in the cluster test. Not tested: collisions on
+    adaptive meshes, with removal or excision of colliding particles, on more than one
+    rank. A comment in particles.hpp (NrpicCollideOptions::ext) says history columns
+    32 to 35; they are 32 to 36.
+  - Scalar field: the stochastic slice satisfies the constraints at first order only,
+    a* = 1 only; with four cells per shortest wavelength the last shells leave a
+    first-order truncation part in the constraints (4.7e-11 and 3.7e-4 at 32^3).
+  - <fastflow> hmean_tol is compared with the surface integral of the expansion, not
+    with its mean: a value such as 100 ends every search at once in a cosmological box
+    (found by package cosmo-amr; unchanged in this release; use 1e30).
+  - The particle restart file stores the previous-sources array for all
+    max_nmb_per_rank MeshBlocks (2.2 GB per file at a limit of 2000).
+  - The pericentre counter counts noise for orbits without radial motion.
+  - Not in this release (branches of wave 3a, release core-v0.5): refinement criteria
+    for cosmological boxes, initial-data solve on refined meshes and with punctures,
+    table clumps with momentum, the stochastic slice of the inflection case, boundary
+    faces with fall-off, Newtonian-mode additions, threads and more than one rank.

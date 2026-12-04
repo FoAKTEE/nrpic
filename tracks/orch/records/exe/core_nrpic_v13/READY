@@ -1,0 +1,72 @@
+READY: core_nrpic_v13, release core-v0.13 (the merged state of core's branches; decision 0083)
+===========================================================================================
+Released 2026-12-02 (batch 73) from core/nrpic 7644b0ed3 = release core-v0.12 + core/tracks-acf, core/defects,
+core/kick-order2, core/kick-family (through core/union-v13), core/tt2-ensemble (Python) and core/noise-draws;
+athenak/src tree 08f070fa = that of the candidate 9dfa9eadd. Release file tracks/core/RELEASE-v0.13.md; changelog
+tracks/core/CHANGELOG.md section core-v0.13; build provenance in COMMIT; checksums in SHA256SUMS.
+
+Executables
+  athena_cpu      serial processor build (g++ 11.4.0, -O2 -g, Kokkos Serial): the byte reference
+  athena_gpu      card build (nvcc 12.6, A100)
+  athena_cpu_omp  threaded processor build (run in no test of this release; not a byte reference)
+  athena_cpu_mpi  MPI processor build (smoke test: one rank = athena_cpu byte for byte; two ranks = one rank)
+Card against processor: quantities that rounding moves (constraint residuals near their floor, sums of many
+particle masses, a column at 1e-15) differ between the card and the processor by up to the difference between two
+processor builds that differ only in floating-point contraction (decision 0083 item 3, run core-20261203-041639-d8181bb:
+D/Y from 0.05 to 4.9). Judge a card run against a processor run with that yardstick, not with step realisations alone
+(decision 0083 item 5).
+
+0. Read first: what changes WITHOUT an option
+   - potential = table (and potential_<I> = table): every such run changes its bytes (1e-14 to 7e-12 of the
+     background momentum); a flat table has slope exactly zero whatever the compiler contracts; no v_offset
+     workaround needed any more (it still gives the same physics).
+   - a run whose lockstep background (host side) is not finite stops at the end of that cycle with status 3 (guard
+     report); <z4c_guard> stop_nonfinite = false turns it off. An argument that is not a number no longer indexes
+     the table (no segmentation fault).
+   - <particles> deposit_cap_spread = shape with deposit_shape = cic stops at start-up (status 1; use pcs or tsc).
+   - one start-up log line "### WARNING fastflow: the angular grid ..." when the finder's ntheta or lmax is not set in
+     the deck and below 17/16.
+   Every other run: the bytes of core-v0.12 (75 of 75 regression items; 180 of 180 scalar-field files).
+
+1. Options, one example each (run from the example's directory; the decks name their files relatively)
+   <scalar_field> noise_kick_consistent = true | k | pi | time   (flow: a scouting value)
+     examples/kick_family: ../../athena_cpu -i usr_stochastic_consistent_time.athinput time/tlim=1.26 -d <out>
+     another member: scalar_field/noise_kick_consistent=pi on the command line (the key is in the deck).
+     Which member, and the sentence for the bracket: coord/INTERFACES/kick_second_order.md section 8.8.
+     noise_kick_consistent_report = N prints the correction's size every N cycles.
+   <scalar_field> noise_draws = pair | independent   (absent: pair = paper B's prescription; equal: a control)
+     examples/noise_draws: ../../athena_cpu -i sr_stochastic_draws.athinput time/tlim=1.0 -d <out>
+     (its partner with one draw: sr_stochastic.athinput, same seed); con_signed = true adds the signed box mean of M
+     (columns 22 to 24 of .sf.con.hst).
+   <particles> deposit_cap_spread = uniform | shape   (shape with pcs or tsc; cic refused)
+     examples/tracks_acf: ../../athena_cpu -i deposit_cap_spread.athinput particles/particle_file=blob.nrp -d <out>
+   <z4c> adm_mass_nrad, adm_mass_radius_<k>, adm_mass_dt, adm_mass_ntheta, adm_mass_nstencil, adm_mass_center_x1..3
+     (file <basename>.adm_mass.txt: per sphere M_adm, M_psi, m_out; for a puncture at finite r read M_psi, the
+     surface integral is M (1 + M/2r)^3)
+     examples/tracks_acf: ../../athena_cpu -i adm_mass_puncture.athinput -d <out>
+     the Oppenheimer-Snyder deck with the record: examples/tracks_acf/os_mass.athinput (card list
+     tracks/core/analysis/release_v13/os_mass.list; its particle and table files are named there).
+   potential = table (the repaired evaluation; no new key)
+     examples/defects: ../../athena_cpu -i f8l32_s0.1.athinput time/tlim=1.0 scalar_field/noise_mode_file=
+     modes_flat_s0.1_n64.txt scalar_field/table_file=flat_table.txt
+   A fresh start refuses a key on the command line that the deck lacks: put new keys in the deck.
+
+2. Tested (processors unless said; run ids in tracks/core/RELEASE-v0.13.md and the branches' journals)
+   - 75 of 75 regression items against core-v0.12 (union and noise-draws builds); each branch's example deck against
+     its own published executable; 180 of 180 scalar-field files; restart test ALL OK; MPI smoke test; chain tests
+     29 + 70; Python twins (sf_tt2 30/30, sf_tt2_mean 56/56, sf_kick2, the table twin, the second draw).
+   - Cards: five card checks (q0156, q0163, q0167, q0168, q0171). Each failed a clause as written; every failed part
+     is restated by decision 0083 (items 2 and 3) and holds: q0163, q0168 against two processor realisations; q0156,
+     q0167, q0171 against the contraction-off processor build (D <= 10 Y in all 15 parts).
+
+3. NOT tested, not done (keep them in mind)
+   - noise_kick_consistent: pi and flow at noise_level 1 and with lattice mode functions (run, no test); time at
+     noise_level 1 (stops); 64 cells and a production band (|n| to 32) for pi, flow, time; a TT second-order member;
+     nfields > 1 (stops); several ranks, refined or non-periodic mesh (stop).
+   - noise_draws: noise_level 2 and noise_mode_eq = mesh (stop); several fields against a twin; three and four fields;
+     slice_window = false; 64 cells and more.
+   - deposit_cap_spread: a coupled run beyond t = 0; eight particles per root cell; several MPI ranks (stops).
+   - adm_mass: the Oppenheimer-Snyder collapse with the record (entered on the cards at release, batch 73; see the
+     release file); several MPI ranks; the term oint Gamma~^i dS_i as a column of its own.
+   - table repair: several MPI ranks; the guard does not test the scalar field's own variables.
+   - the threaded build was run in no test.

@@ -1,0 +1,52 @@
+[
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 37 (2026-11-27, 18:56 to 19:16 PST). The pause flag was absent throughout.\n\nWhat is established:\n- The full checksum pass of batch 34 had been left uncommitted. It passed (0 failed checks, 13883 files, 1166.91 GB) and is now committed (397511402).\n- The verifier's report is copied to tracks/B-emd-gw/stage/G2/VERIFIER.md. I judged C18 PASS, limited to what it covers: the numbers the gate rests on, not every number in the ledger.\n- Corrections (a) to (e), all answered:\n  - (a) Wrong in the note. The 8-per-cell momentum ratio is 1.45-1.99 for 36<=a<49 and 1.71-2.16 from a=49.\n  - (b) A pairing effect. The 1-per-cell zero-shift Hamiltonian ratio is 1.05-1.37 at the catalogue epochs and 1.05-1.41 over every record (pair_ratio, B-20261128-030556-5ef9294). Table VII's 1.11 was not reproduced. A new ledger row shows the pairings; the conclusion stands.\n  - (c) The cut of the shells changes the high-k ratio by about 10 per cent (946 with the cut; raw 1864 with the cut, 1700 without). The note now says so.\n  - (d) L2's stream crossing before the rays arrive is an inference, not a measurement: no L2 snapshot exists after t=0, and the Zel'dovich estimate came late for series 7 (10.7-14.9 against 9.0-9.25 seen). The note is reworded.\n  - (e) Item 5 of shear/SPEC.md now asks for convergence first (dated amendment). No verdict changes.\n- The note was rebuilt as v5 (run_all B-20261128-030805-78634c0). It compiles with 0 undefined references and 0 overfull boxes; page 16 was read.\n- C2: the gauge leg is recorded as an identified gauge dependence, not a convergence. The halo catalogue at one particle per cell is recorded as FAILED.\n- The 256^3 member at eight particles per cell fits one 80 GiB card: 42-46 GiB by two models, at most 76 GiB in the worst case (B-20261128-030350-19295a4). It costs about 12.2 card-h (8-16), out of 28.36 left toward G2. Its initial data are running.\n\nWhat failed:\n- E2: I expected 4-7 card-h for the member; the estimate is 12.2.\n- P1 for Table VII: the epoch pairing gives 1.13, not 1.11.\n- P2 for the nearest-record pairing: it gives 1.50, a pairing artefact.\n- The first memory-fit run's card time (B-20261128-030214-20f2961) was a wrong division and is superseded.\n- No simulation failed.\n\nGates:\n- G0 and G1 are signed.\n- G2 is complete for the independent gate review in my judgement. The automated stage report says FAIL, from one check only: the still-running initial-data run B-20261128-030420-33ccdca. Every other check passes on a553fd8.\n\nCard-hours used this session: 0.\n\nRunning and pending:\n- Initial data B-20261128-030420",
+   "gates_complete": [
+    "G2"
+   ],
+   "failed": [
+    "E2: card time of the 256^3 eight-per-cell member, 4-7 card-h expected, 12.2 estimated (B-20261128-030350-19295a4)",
+    "P1 for Table VII: the epoch pairing gives 1.13-1.37 over 36<=a<=100, not 1.11-1.36 (B-20261128-030556-5ef9294)",
+    "P2 for the nearest-record pairing: maximum 1.50 against 1.38-1.42 predicted (a pairing artefact)",
+    "First mem_fit run B-20261128-030214-20f2961: card time wrong (divided one segment's wall time by all cycles), superseded",
+    "Halo catalogue at one particle per cell recorded as FAILED in the mesh (C2, decision 0049 item 1)"
+   ],
+   "next": [
+    "When initial data B-20261128-030420-33ccdca end: nrpic-run finish, check I1-I4 against the 128^3 data, then nrpic-queue add the 256^3 eight-per-cell member (priority 2, release build, chain; command in HANDOFF.md)",
+    "Gate review of G2 by the orchestrator; answer its findings",
+    "G3 scope: population runs at eight particles per cell in the Gamma-driver gauge; strain read in that gauge; halo catalogue quoted only at fixed particles per cell"
+   ],
+   "requests_to_orch": [
+    "G2 package ready for the gate review with the verifier's findings answered (outbox info g2-verifier-answered-package-ready)",
+    "Allow a 128^3 eight-per-cell Gamma-driver partner of the 256^3 member (about 0.85 card-h, initial data exist) so the mesh pair at eight per cell is in one gauge (outbox request g2-p8-gamma-driver-partner-128)"
+   ],
+   "runs_pending": [
+    "B-20261128-030420-33ccdca: initial data 256^3 at eight per cell, one processor core, detached since 2026-11-27 19:04 PST, 30-55 h expected; output scratch/B-emd-gw/B-20261128-030420-33ccdca/gr_L8_n256/, log run.log",
+    "256^3 eight-per-cell card member: not yet queued (needs the initial data above); about 12 card-h"
+   ]
+  }
+ },
+ {
+  "label": "kb:lead",
+  "r": {
+   "paused": false,
+   "summary": "kb lead, batch 37 (a short session, about 12 minutes, 2026-11-27 18:56-19:08 PST). Package claims5 is reviewed and accepted. Everything is committed and pushed: kb/main is at ee548e27e and the worktree is clean.\n\nEstablished:\n- **Five verdicts checked.** I drew five of claims5's verdicts with my own seed 3720261127: 3 counted right (71, 195, 5) and 2 counted not right (329 wrong_label, 352 fragment). All five hold when read at their source lines (run kb-20261128-025758-95806ac, show.txt). Prediction L1 held.\n- **Two small reservations, not wrong verdicts.**\n  - 71 opens with heading debris that I would have flagged as borderline.\n  - Successor 931 drops the hedge on its own line (1901.08528 L468: cut off at equality, the real correction is smaller than 53 per cent). D is told this in its note; 931 is to be annotated in the next pass.\n- **Census recount.** My own count from both verdict files gives 124 of 144 right as worded (CP 95 % 0.794-0.913), and claims5's own part 114 of 131 (0.800-0.923). These match its rates.json (run kb-20261128-024452-cfc4954). Prediction L2 held.\n- **Provenance diff.** Between snapshots fcd969d and bd57a33: 922 to 936 claims, 14 new (923-936), exactly the 131 read claims changed, none outside the ledger, and the supersede targets 910 and 638 unchanged (run kb-20261128-025951-075cea6). Prediction L3 held.\n- **Figures and QA.** I read fig_census, fig_provdiff and fig_claims5_rates. The QA report is byte-identical to that of run kb-20261128-024540-477cbc9 (verify PASS) and is copied to kb/QA_REPORT.md. db/current is kb-20261128-bd57a33 with 936 claims.\n- **Six notes posted.** One per owner (A, B, C, D, F, core) in tracks/kb/outbox/20261128T0258*Z__*claims5-cited-claims-read.md; D's carries the 931 hedge.\n- **KB-G3 OPEN.md O7** now has the census (124 of 144, 20 corrected) and what remains:\n  - 198 unread claims of class R, which no track cites;\n  - 33 borderline rows;\n  - a second-agent sample of claims5's verdicts.\n- **Other records.** tracks/kb/stage/REVIEW-wave3.md has a batch 37 section. STATUS, HANDOFF, RISKS and JOURNAL are updated. The figstyle.py copy is refreshed from harness/style (item 4 of the core-v0.8 note). Inbox messages 1-7 are acknowledged.\n\nFailed: no prediction of this session failed and no run failed. claims5's own Q1 (75 % predicted) was refuted by its census of 87 %; that stays on its record.\n\nGates: KB-G0 to KB-G3 are all signed and kb is in service mode, so there is no gate to pass.\n\nCard-hours: 0. No runs are going, no queue entries and no card jobs.\n\nNot checked by me: the other 126 verdicts, and claims",
+   "gates_complete": [],
+   "failed": [
+    "claims5 prediction Q1 (75 % right as worded) refuted by its census of 87 %; this was the helper's prediction and is on its record. All predictions of this lead session (L1, L2, L3) held; no run failed"
+   ],
+   "next": [
+    "A second, fresh agent samples about 20 of claims5's verdicts from its artefacts only (decision 0049 item 6), excluding the five the lead already read (71, 195, 5, 329, 352)",
+    "Read the 198 unread claims of class R at their locators (claims4 order.tsv from k = 192), predictions first; put the annotation of 931 with its L468 hedge in the same plan; then run provdiff.py as the lead check",
+    "Supersede the 33 borderline rows of claims5 (and claims4's 10) with whole sentences; then the VERIFIER2 leftovers (741, 428, 313/430, 864, 877, the O4 claims)"
+   ],
+   "requests_to_orch": [
+    "Please schedule a fresh second agent for the sample of claims5's verdicts that decision 0049 item 6 asks for. It cannot be a kb session that wrote or reviewed claims5. The inputs are tracks/kb/claims5/work/verdicts_T.tsv, tracks/kb/claims5/scripts/show.py and the database read-only. Note: claims4 (b"
+   ],
+   "runs_pending": []
+  }
+ }
+]

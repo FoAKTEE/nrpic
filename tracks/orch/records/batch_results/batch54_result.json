@@ -1,0 +1,61 @@
+{
+ "result": {
+  "E-stoch-inf:lead": {
+   "paused": false,
+   "summary": "I made the G3 corrections that decision 0065 asks for, committed and pushed them before anything else, queued the mesh set and recorded the G2T signature. Lead batch 54, 2026-12-01 15:52-16:09 PST; branch track/E-stoch-inf pushed, last commit after e6158dd89.\n\nWhat is established:\n- Note rerun R22 (E-20261201-235704-62008b5) held every prediction in repro/note JOURNAL entry 37 (outcome in entry 38). 39 pages, 0 undefined references, 0 overfull boxes; pages 14, 19, 35 and 36 read.\n  - (V) now reads as failed as written, with no statement of agreement, disagreement or cause.\n  - The mesh dependence sits beside (V) and R39: at fixed random numbers the box variance over its own lattice sum falls by 5.5e-4 from 128^3 to 160^3 (verifier's run E-20261201-233212-8685893; I looked at its figure).\n  - \"Lies within\" is qualified. I read r39.json myself: the paired run's widest window is 0.99998 of the lattice sum, below the boxes' 1.00157, so the rule holds only for the composite reference.\n  - Ledger row 163 names its sum: the reference's linear lattice sum at N_e (g3/pairs_g3.py line 172). \"At most one per cent\" now reads 1.1.\n  - The Check column of Table XVII now cites the fresh verifier: 19 rows yes or differs, 3 rows not checked by it.\n- G3 package: EVIDENCE, OPEN (the three steps before any variance statement), CHECKLIST (C3, C6, C7, C17, C19) and VERIFIER.md (copied byte for byte from stage/G3/verifier/) updated. Cached verify PASS, 0 failed checks.\n- The harness report still says FAIL, only because C9 (parameter-space sketch) and C15 (schematics updated for G3) are not drawn.\n- Paired mesh set (0065 item 4(b)): predictions P24-1..4 are in g3/JOURNAL entry-24, committed before queueing. Queued q0152 E-g3-mesh160, q0153 E-g3-mesh192a, q0154 E-g3-mesh192b at priority 2 on the baseline's card build core-v0.7. About 1.9 card-hours and about 63 GB on /data.\n- G2T recorded:\n  - New stage/G2T/OPEN.md: T9, T8(b), T6's second clause, the A6 pair, and the six points of 0065 item 3 with who owes each.\n  - The reviewer's refinements of the claim list are in CRITERIA.md.\n  - The note's tensor section now follows the claim list: release build, T8(b) failed as written, momentum residual measured not derived, no twin-ratio claim.\n- Posted to core: the measured momentum field, member U32TO of E-20261201-211309-cf82fa8, with its reader (vlib.py, u3.py). Acknowledged orch's 0064 message.\n\nWhat failed: no prediction and no run failed this session. (V) stays failed as written. Two journal headers carried times ahead of the clock; corrected in follow-up commits.\n\nGates: G0, G1, G2 and G2T are signed. G3 is ready for its gate review except the two schematics C9 and C15.\n\nCard-hours: 0 used this session; about 1.9 requested (q0152-q0154).\n\nNext three actions:\n1. G3 gate review on the corrected package, with the variance excluded.\n2. Draw C9 and C15.\n3. Read q0152-q0154 against entry-24, and run the reference toward zero coarse-graining width on processors.\n\nNote: main.pdf is 4.81 MB, above the 1 MB guideline but under the 5 MB hook, committed as in earlier batches. Pending runs are listed under runs_pending.",
+   "gates_complete": [
+    "G3"
+   ],
+   "failed": [
+    "(V) of G3 stays FAILED as written (+0.30 +- 0.06 per cent; 5.4 s.e. by the fresh verifier); per decision 0065 no agreement or cause statement is made",
+    "G3 harness report verdict FAIL only for checklist items C9 and C15 (schematics not drawn)",
+    "No failed prediction and no failed run this session; two journal headers written with times ahead of the clock, corrected"
+   ],
+   "next": [
+    "G3 gate review (orch) on the corrected package with the variance excluded (stage/G3 STAGE_REPORT, EVIDENCE, OPEN, VERIFIER.md; note Sec. VI and Table XVII)",
+    "Draw G3 schematics C9 (parameter-space sketch) and C15 (architecture and timeline updated for G3), rerun the note with run_all and recompile",
+    "Read q0152-q0154 against g3/JOURNAL entry-24 (P24-1..4), then the one-patch reference at sigma 0.01/0.005/0.0025 with the same random numbers on processors"
+   ],
+   "requests_to_orch": [
+    "Start the G3 gate review on the corrected package; decide whether the two missing schematics (C9, C15) block signature or can be carried",
+    "Note that the paired mesh set q0152-q0154 (about 1.9 card-hours, about 63 GB) is queued at priority 2 as approved in 0065 item 4(b); E now has seven waiting entries and no chains",
+    "Confirm that the note main.pdf at 4.81 MB (above the 1 MB guideline, under the 5 MB hook) may stay committed as in earlier batches"
+   ],
+   "runs_pending": [
+    "q0152 E-g3-mesh160 (waiting; outputs scratch/E-stoch-inf/<run id>/, read per g3/JOURNAL entry-24)",
+    "q0153 E-g3-mesh192a (waiting)",
+    "q0154 E-g3-mesh192b (waiting)",
+    "q0150 E-t128-mech (waiting; reader future/round2/scripts/mech.py)",
+    "q0151 E-fs128-r1 (waiting)",
+    "q0147 E-f1-amp128 (waiting; reader future/round1/scripts/f1pair.py)",
+    "q0148 E-f3c-seeds128 (waiting)"
+   ]
+  },
+  "E-stoch-inf:gate-G3": {
+   "gate": "G3 of E-stoch-inf (stochastic inflation: tail statistics of the curvature perturbation in ultra slow roll against one-patch delta N). Review in /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G3/GATE_REVIEW.md, commit ff9c6f1e8, pushed to track/E-stoch-inf.",
+   "recommendation": "PASS WITH RESERVATIONS, for a narrowed claim. On 128 mirrored pairs of 128^3 USR boxes (one seed set; one box and band |n| <= 32; the code's window sigma = 1; geodesic slicing; read at N_f = N* + 10, mapped to N* + 15; core-v0.7; level 0), the tail shape of delta-N zeta agrees with one-patch stochastic delta N on all eight pre-registered items, within three combined s.e. (E-20261201-134431-f4001b0, reproduced by the fresh verifier). The variance is excluded: (V) failed as written, per decision 0065 item 4(a).\n\nThis is a null result of stated precision, not an independent test of delta-N non-Gaussianity. Reading and reference share the end-surface map, which supplies a skewness of 0.0206. The lattice state at N_f contributes -0.00089. So (T) bounds what full-GR evolution up to N_f adds to the state: |delta skew| < 0.0026 at 3 s.e., 13 per cent of the delta-N skewness (E-20261202-002155-26bd4c4).\n\nBefore the gate record cites the note, its intro item (v) (main.tex line 49) must be corrected: it states a variance disagreement. C9 and C15 (schematics) fail as written but do not affect the science.",
+   "reasons": [
+    "Every A13 item ('G3 met', SCOPE 4d.9) exists and its evidence supports it. 128/128 pairs and 16 level-2 pairs were read, none dropped. (V) is stated with its error and failed as written (+0.30 +- 0.06 per cent); A13 asks only that it be stated. (T) agrees on all 8 items. A4 is stated, with its predictions committed before the run (85209bfcb before 78313b1b5). G3-C passes: largest |factor - 4| is 8.4e-4 (H) and 6.8e-4 (M), and the model test fails at no dump. G3-R passes: 3.12 and 2.63, sign agreement 1.00. Level 2 is reported, the A8 limitation is stated, and a fresh verifier recomputed zeta in all 288 boxes.",
+    "Pre-registration holds. SCOPE 4d.9 was committed at 905feb7c0 (2026-11-25 07:20 PST), before the pilot was registered (16:24). Entry 20 was committed before R39 and entry 22 before A4. Failed predictions are on record: (V) twice, the entry-4 skewness bar for dvarpi, Z1 along Pi, Z2(iii), P5-3, TB-1, the stopped readings and the process faults.",
+    "My R1a: the G3-C 128^3 seed-0 members are bit-identical to the baseline b000/m000 (E-20261202-001931-91b6056).",
+    "My R1b: from 128^3 to 160^3, the judged (T) items move by at most 0.41 combined s.e. (E-20261202-002155-26bd4c4). Skewness moves by 5.2e-6.",
+    "My R7, which could have shown a mesh dependence and did not: at the same points, the 160^3 solution reproduces the 128^3 counts beyond 4 and 4.5 sigma exactly, and F_pm(3) within 0.055 per cent. The F(4) changes of up to 9 per cent between the two grids come from where the grid points fall (E-20261202-002606-2942d7c).",
+    "My R2: zeta skewness is the map's 0.02059 minus the state's 0.00089. The reference's zeta skewness, predicted as the shared map minus its own state skewness, matches its measured value to 8e-6. The (T) skewness item is therefore the A4 state comparison, with a reach of 0.0026 (12.8 per cent of the map's skewness).",
+    "My R3: the eight (T) items follow a single local-quadratic coefficient. The boxes match it to 0.1 per cent at nu = 3 and 1 per cent at nu = 4. The -1.7 and -2.1 pulls in (T) come from the reference's direct-sample tail at 3 sigma, which sits 1.5 to 2 of its errors off its own skewness.",
+    "My R4: the A1 reference gate passes as written at 2.88 moment-based s.e. The verifier's 3.2 comes from the 100-batch estimate (an 11 per cent scatter), not from correlated paths. My R5 and R6 check ledger rows 182 and 180, which the verifier had not checked (row 181 I read from g3c.json): G3-R 3.1159 and 2.6312; A8 2.81e-6 and 4.99e-5, 2.48e-6 and 4.33e-5.",
+    "My rerun of nrpic-stage verify E-stoch-inf G3 on 64c93d429: PASS, 0 failed checks. 12/12 reruns, 24/24 comparisons and regenerations, 512 manifests finished. Stage copies of VERIFY_RESULTS were restored; my results are in scratch/E-stoch-inf/gate_review_G3/verify/."
+   ],
+   "reservations": [
+    "The variance is excluded. (V) failed as written: +0.00303 +- 0.00060, 5.0 s.e. (5.4 by the verifier). No statement of agreement, disagreement or cause is made until the three OPEN steps are done: the mesh limit (q0152-q0154 are queued), the reference at vanishing coarse-graining width with halved dN, and an account of each side against the lattice sum.",
+    "What (T) tests: the state at N_f under an end-surface map that both sides share. Its reach is 13 per cent of the delta-N skewness. The eight items are effectively one number. The lattice's own field non-Gaussianity, a_R = 3.0e-4, is measured but not resolved by the reference. The note's framing ('tests the picture where the abundance is decided') must say this (finding F2).",
+    "One seed set, one box and band, one window (sigma 1 in the code against 0.01 in the reference), one reading time and end surface, one build. Mesh independence of the tail shape is shown on one seed only (R7).",
+    "Geodesic slicing only. A K-driven lapse coincides with it in this model and tests nothing (A8).",
+    "The reference was not regenerated by an independent integrator (verifier item V4), and its importance-sampled nu = 4 values were not recomputed. Its variance sits 0.14 per cent below its own linear lattice sum; A1 passes at 2.9 s.e.",
+    "Level 2 is a 16-pair sensitivity only: F_pm(3) at most 1.1 per cent in any pair.",
+    "Note intro item (v), main.tex line 49, states a variance disagreement against decision 0065 item 4(a) (F1). It must be fixed before the gate record cites the note.",
+    "Package: C9 (parameter-space sketch) and C15 (architecture and timeline schematics for G3) fail as written. STAGE_REPORT is stale (F4). CHECKLIST C2 is stale (F3). Two numbers in the G3 text lack ledger rows (F5).",
+    "Needed for G4 (a paper): either the variance steps, or the variance left out of the claims. A sharp test of the lattice's state non-Gaussianity: a deterministic second-order one-patch prediction of a_R, or about 100 times more reference paths. The same-point mesh check on more seeds and at 192^3, including nu = 4. A second band or box (the 256^3 band, where the reference exists) and a second reading time. An independent one-patch integrator and an independent check of the importance sampler. The slicing limitation, or a field-dependent lapse from core. A clear separation between one-point tails at nu <= 4 and black-hole abundance, which needs the compaction function. The G3 figures brought under harness regeneration. The /paper-writing manuscript procedure and a reproducibility package a third party can rerun."
+   ]
+  }
+ }
+}

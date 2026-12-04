@@ -1,0 +1,9 @@
+branch core/tt-second-order (source item tt-second-order of core, batch 59, 2026-12-02), created from
+core/multi-field after the merge of main 356f8a1dd (release core-v0.12, tag on 1bf92df8).
+NO SOURCE OF athenak/ IS CHANGED BY THIS ITEM: git diff core-v0.12 -- athenak is empty on the branch
+for this item's commits. The item is analysis and reference code in Python:
+  python/nrpic/sf_tt2.py, tracks/core/analysis/tt_second_order/, tracks/core/interfaces/tt_second_order.md
+athena_cpu and athena_gpu here are symbolic links to the release executables of core-v0.12,
+  /data/haiyangw/nrpic/.work/build_cpu_v12/src/athena  (every run of this item used this one)
+  /data/haiyangw/nrpic/.work/build_gpu_v12/src/athena  (no card run was made by this item)
+The commit of the module at publication is in READY (line "Module at").

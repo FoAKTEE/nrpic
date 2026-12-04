@@ -1,0 +1,202 @@
+[
+ {
+  "label": "F-hills:lead",
+  "r": {
+   "paused": false,
+   "summary": "F-hills lead, batch 5 (12:19-13:07 PST). The cards now hold three F-hills chains, all registered. Rule P1b-D was applied as it was written before the data, and its clause D1 held.\n\nEstablished:\n- Registered analysis F-20261121-202021-3c4321e (figures fig_orbit_conv.png and fig_horizons_H.png, both read). Separation loss Delta s at 15 M: 0.305 M at m/8, 0.088 M at m/12, 0.0865 M at m/16. At 20 M: 0.577, 0.197, 0.196 M.\n- With the heavy hole absent, the binary follows the same orbit at m/12 and at m/16 to within 0.002 M up to 21 M, so it is converged; m/8 is not.\n- At m/16 the member masses drift by -4e-5 to -6e-5 per M. The rms of the H constraint is 6e-4, 1.4e-4 and 4.5e-5 at m/8, m/12 and m/16.\n- Rule P1b-D: clause D1 holds (the sequence is monotone, p = 12, and the continuum loss at 15 M is 0.086 M). Clause D2 counts only when R12 is missing, and it would fail (0.196 > 0.10 M).\n- The rule's reasoning is refuted, although the rule itself holds. The converged pair still shrinks by 0.2 M in 20 M. A stretch fit to P1's shape puts its merger at 93-97 M, not after 210 M. This is new risk R19.\n- R16n (F-20261121-130351-04074e1) and R12 (F-20261121-153707-1eaa5d4) are closed in nrpic-run as completed; they used 4.18 card-hours.\n- kerr/results/paper_2402_digitized.json is out of git (decision 0023 item 4). The copy is at scratch/F-hills/kerr_2402/.\n- The batch-5 review section is in stage/REVIEW-wave3.md. Stage G1 has an updated T4 row and OPEN item, a verify run and a report.\n\nCard runs (submitted 12:31-12:33 PST; predictions and the stop criterion are in JOURNAL.md batch 5; HANDOFF.md has the commands):\n- A: P1b at m/16, F-20261121-203144-b2cf16b, Slurm 4832, 31 segments, about 25.9 card-hours (G1).\n- B: R16n extended from 23.34 M to 120 M, F-20261121-203156-03efdd3, Slurm 4836, 13 segments, about 10.9 card-hours (G2). It continues from R16n's restart file through the new wrapper binary_conv/scripts/athena_resume_bc.sh.\n- C: P1b at m/12, F-20261121-203247-961801d, Slurm 4837, 25 segments, about 20.9 card-hours (G2). It is held. The sequencer binary_conv/scripts/seq_release.sh (pid in scratch/F-hills/seq/seq.pid, log seq.log, started with setsid nohup) releases it when B ends.\n- I ran B beside A rather than first, so that no card stands idle. B stays ahead of A in simulated time, so a later session can stop A if the isolated pair merges early.\n- Card-hours used this session: 0. Queued: 57.7.\n\nFailed predictions:\n- L7 clause D2: Delta s at m/16 and 20 M was predicted at 0.00-0.06 M; it is 0.196 M.\n- binary_conv BC-4 item 2: R16n was to stay within 0.05 M of EIH",
+   "gates_complete": [],
+   "failed": [
+    "L7 clause D2: Delta s_16(20) predicted 0.00-0.06 M, measured 0.196 M (analysis F-20261121-202021-3c4321e)",
+    "binary_conv BC-4 item 2: R16n within 0.05 M of EIH by 20 M; measured 0.174 M",
+    "binary_conv BC-4 survival extrapolation (m/16 merger after 210-500 M) refuted as reasoning: decay at m/12-m/16 does not shrink with resolution; stretch fit gives 93-97 M",
+    "nrpic-stage verify F-hills G1: FAIL on clean (g2mesh uncommitted card_analysis.py) and runs (three chains submitted, not finished)"
+   ],
+   "next": [
+    "After B (F-20261121-203156-03efdd3) passes about 70 M (six segments), read it with binary_conv/scripts/analyze.py, joined to R16n. If the isolated pair forms a common horizon before P1b's pericentre, stop A and C with scripts/submit_chain.sh --stop <",
+    "KHSR with newton3 (processor minutes), p1 analysis to 280 M, and the note close-out (compile, checker, pages).",
+    "When A ends: read P1b against the predictions A1-A5 and compare with C. Then a fresh G1 verifier and nrpic-stage collect/verify/report for G1."
+   ],
+   "requests_to_orch": [
+    "Give an F-hills analysis session later this week, once B has passed about 70 M, the job of reading run B and applying the stop criterion to A and C (outbox 20261121T204354Z). Budget after this session: G1 18.42 used plus 30.5 reserved of 50; G2 0.05 used plus 37.4 reserved of 50.",
+    "Harness: add an option to nrpic-run's chain launcher to start from another run's restart file, and let PROC_NAME and SLURM_EXTRA pass through, so tracks need no wrapper (outbox 20261121T204401Z).",
+    "Recorded again for core (no new outbox file this session): a chain's stray resubmission after its last segment (jobs 4820 and 4822 failed at once with 'MAX_SEGMENTS reached')."
+   ],
+   "runs_pending": [
+    "F-20261121-203144-b2cf16b: P1b at m/16, Slurm 4832 pending, 31 segments, output /data/haiyangw/nrpic/scratch/F-hills/F-20261121-203144-b2cf16b",
+    "F-20261121-203156-03efdd3: R16n extension 23.34 to 120 M, Slurm 4836 pending, 13 segments, output /data/haiyangw/nrpic/scratch/F-hills/F-20261121-203156-03efdd3",
+    "F-20261121-203247-961801d: P1b at m/12, Slurm 4837 held until B ends (sequencer pid in /data/haiyangw/nrpic/scratch/F-hills/seq/seq.pid), 25 segments, output /data/haiyangw/nrpic/scratch/F-hills/F-20261121-203247-961801d"
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "Lead, batch 5 (A-emd-pbh), 12:19 to 12:46 PST. The cards now hold this owner's long runs, registered and submitted one at a time by a sequencer. Branch track/A-emd-pbh is pushed at c681b6cf.\n\nEstablished:\n- New package tracks/A-emd-pbh/threshold_ball: the first scan across a black-hole threshold, on the expanding ball. The top-hat core always becomes trapped before it crunches. So in the spherical case the only threshold is the finite-duration one of scope/SCOPE.md section 3 [JUDGEMENT]. With t_end = 45 M, the exact core contrast at threshold lies in (0.40, 0.42], about 0.410. The exact core events (turnaround, first trapped time, crunch, horizon mass) come from design run A-20261121-202520-3164672 and data run A-20261121-202812-cae4436.\n- Decks are copies of conv_ball's with <fastflow> diagnostics declared. Processor smoke test A-20261121-203211-6d3ce73 exits 0.\n- Predictions T1-T6 were committed at 12:41:43 (c48bd33b), before the first submission at 12:41:49.\n- Queue (threshold_ball/queue.txt), 12 runs on the core-v0.6 card build:\n  - eight contrasts from 1.0 down to 0.2 on mesh B (finest cells M/32, outer boundary 32 M);\n  - the threshold pair (0.42, 0.40) on mesh A (M/16), and 0.42 on mesh C (M/64);\n  - conv_ball's missing ball-radius member C-R1.25, on core_gauge to match its series.\n- Card time: model 15 card-hours, 32.7 requested, against 50.6 left of the G2 allotment. Announced in STATUS.md and to orch.\n- Sequencer: pid 2666191, state in scratch/A-emd-pbh/sequencer_threshold/. To stop it, touch STOP in that directory.\n- Periodic job 4799 (A-20261121-131600-02b5d41) was read (reading run A-20261121-203120-eaba95f, figure checked). Both members were stopped by the core-v0.5 guard (conformal factor not positive), P0L at t = 4.8 and S1L at t = 15.1. In both, the Hamiltonian-constraint norm jumps about 1e4 at t = 2.5. So the periodic set-up cannot support a long run or a refinement run yet. Request posted to core.\n- verify_bh's open point, as far as it affects the next runs:\n  - Horizon masses are judged on the median over detections; the mass at first detection is not usable (+2e-2 in BH-1R, +4.5e-2 in conv_ball's mesh B).\n  - The verifier's open clock item (particle proper time at the horizon) is judged REFUTED (-0.046 M), as its section 4 recommends.\n  - Whether the first-detection excess comes from the slice or the finder stays [TO VERIFY]. The scan writes the field dumps and line outputs that answer it.\n- conv_ball's final numbers and figure were checked against the report (stage/REVIEW-wave3.md section 6).\n\nFailed:\n- Periodic predictions P3, P4,",
+   "gates_complete": [],
+   "failed": [
+    "periodic_threshold card job 1 (A-20261121-131600-02b5d41, Slurm 4799) failed, exit 3: the guard stopped P0L at t = 4.815 and S1L at t = 15.076 (conformal factor not positive); constraint norm jumps ~1",
+    "Periodic predictions P3 and P4 (P0L horizon by t = 140, no guard stop) refuted",
+    "Periodic predictions S1 and S2 (S1L past 21.9 t_H, horizon between 10 and 22 t_H) refuted; P1, P2, S3 not judgeable",
+    "Smoke test A-20261121-203156-d094c56 failed: conv_ball's decks do not declare <fastflow> diagnostics, so AthenaK refused it on the command line; fixed with package decks and rerun as A-20261121-203211",
+    "verify_bh clock item at first detection judged REFUTED (-0.046 M), as its section 4 recommends"
+   ],
+   "next": [
+    "As each threshold_ball chain ends: close it with nrpic-run finish, write and register threshold_ball/scripts/analyse.py around conv_ball's compare.py, judge T1-T6 (step time of the first mesh-B chain first), look at the figures, record entry 3 onward",
+    "Once core answers periodic-relaxed-lapse-blowup: a periodic deck that runs past t = 10, then P0L against the LTB reference and S1L; only after that the periodic refinement run",
+    "Before the G2 review: a second agent on conv_ball's G2 reading and on the threshold_ball outcomes; redraw the architecture schematic against core-v0.6; report the core-edge band separately in shell errors; add the Szekeres card series to the queue"
+   ],
+   "requests_to_orch": [
+    "Noted: an unattended sequencer (pid 2666191, scratch/A-emd-pbh/sequencer_threshold/) submits A runs through nrpic-run under the two-job rule and commits their manifests on track/A-emd-pbh; stop it by touching STOP in that directory if needed (outbox cards-loaded-threshold-scan)",
+    "Card-hours: the threshold_ball queue asks 32.7 in total (model 15), above the 8-hour mark of decision 0014; announced in STATUS.md; G2 allotment left 50.6 before these runs",
+    "No gate review requested this batch: G2 is not ready"
+   ],
+   "runs_pending": [
+    "A-20261121-204149-c48bd33 (Slurm 4838, PENDING): threshold_ball B-d0.42 chain to t = 51; output scratch/A-emd-pbh/A-20261121-204149-c48bd33/",
+    "A-20261121-204250-0bf45c7 (Slurm 4845, PENDING): threshold_ball B-d0.40 chain to t = 54; output scratch/A-emd-pbh/A-20261121-204250-0bf45c7/",
+    "threshold_ball/queue.txt lines 5-13, to be submitted by the sequencer: A-mesh batch (A-d0.42, A-d0.40), B-d0.45, B-d0.50, B-d1.00, B-d0.70, B-d0.35, B-d0.20, C-R1.25 (conv_ball leg, core_gauge), C-d0.42 (mesh C, about 8 card-hours); state in scratch/A-emd-pbh/sequencer_threshold/done.txt"
+   ]
+  }
+ },
+ {
+  "label": "C-sidm:lead",
+  "r": {
+   "paused": false,
+   "summary": "The cards are loaded for Track C (C-sidm lead, batch 5, 20:19-20:40 UTC; branch track/C-sidm pushed at 1274fb36). No new science result: no run had finished when the session ended.\nWhat is in place:\n- Every queued run had its predictions, criteria, 100 M windows and noise model written before submission: tracks/C-sidm/JOURNAL.md, entry 2026-11-21T20:25Z (R(v), T, H.1-H.4, D2.1-D2.3, A.1-A.4). No run uses <z4c> lapse_leak.\n- Drift run (v) (N = 1e4 on M/4) is submitted: C-20261121-202459-12183c5, Slurm 4826. It keeps core-v0.3 so that only N differs from its N = 1e5 partner.\n- A package with the inputs, a queue and a sequencer: tracks/C-sidm/longruns/. All runs in it use release core-v0.6.\n  - Block A of the threshold scan: 15 chains, M/8 mesh, N = 1e5, 600 M. Models y0 = 0.324, 0.334032 and 0.344; each has an unkicked control plus kicks in and out; three particle seeds at the threshold.\n  - Decisive D2: 5 chains, M/8, Kn = 10, collision cell factor 1, 2 and 4, plus a collisionless control.\n  - The conductivity series against cell size and step: 11 cases.\n  - A timing job, already submitted: C-20261121-203004-c2c14e7, Slurm 4829.\n- The sequencer is tracks/C-sidm/longruns/seq/seq.sh, started with setsid nohup.\n  - Its pid, state and log are in /data/haiyangw/nrpic/scratch/C-sidm/seq/.\n  - It keeps at most two C-sidm card jobs eligible and registers each item with nrpic-run.\n  - It closes finished runs with nrpic-run finish and commits their manifests locally; it never pushes.\n  - It stops itself if the M/8 deck runs slower than about 18 s per M on the timing job.\n  - Commands: `seq.sh status`; `seq.sh stop`; the restart command is in HANDOFF.md.\n- Inputs made on processors:\n  - Seed-2/3 particle files: C-20261121-202552-8f91fb3. Their kicks match seed 1's (mean radial velocity -0.00366 / +0.00320).\n  - Heat-series particle files and lists: C-20261121-202552-883e2c2.\n- Block A reader, longruns/scripts/blockA_delta.py. A smoke test on two existing M/8 controls (C-20261121-203340-75ea9bc; figure read) gives the drift numbers back: the control's central lapse changes by -0.004 at 300 M, ripple 7.6e-4 against 8.0e-4.\n- Review: no helper package finished since batch 4a. stage/REVIEW-wave3.md section 13 lists how the queued runs answer each reservation of the G1 review.\nWhat failed: nothing ran, so no prediction was judged. One change made before submission, on record: the timing stop rule is about 18 s per M, not the 12 s per M of prediction T.\nGates: G0 and G1 are signed (coord/GATES.md). The G2 stage package is not started, and I did not re-collect the signed G",
+   "gates_complete": [],
+   "failed": [
+    "No prediction judged this session (no run ended); failed predictions of earlier sessions (L28, drift VI.2, M8.2', M8.5', D2.2, strict T9) stay on record",
+    "Changed before submission and recorded: the sequencer stops after the timing job above about 18 s per M, not the 12 s per M written in prediction T"
+   ],
+   "next": [
+    "When run (v) (Slurm 4826) ends: drift compare.py --tag cc2_N and diffusion.py against N.1-N.6; it decides whether block A at N = 1e5 stands or whether the threshold seeds need N = 1e6",
+    "When the timing job (Slurm 4829) ends: judge T; then heat_C1/C2 against H.1-H.4 (an_compare.py t8) and D2 against D2.1-D2.3 (analyze_decisive.py)",
+    "As the block A chains end: blockA_delta.py on each model and seed, judge A.1-A.4, then open stage/G2 and request a G2 verifier; push the manifests that the sequencer commits"
+   ],
+   "requests_to_orch": [
+    "Answer outbox 20261121T203114Z cards-loaded-batch5: may the C-sidm sequencer (longruns/seq/seq.sh) submit while /data/haiyangw/nrpic/locks/PAUSE exists? It does not at present, which would leave C's card share idle from a pause until the reset",
+    "Note the announced card use: about 26 card-hours queued against 36.7 left of 45 toward G2; blocks B-D of the scan and N = 1e6 seeds would need a further allotment",
+    "A G2 verifier (G1 reservation 4) once the batch-5 runs end"
+   ],
+   "runs_pending": [
+    "C-20261121-202459-12183c5 drift run (v), Slurm 4826 (pending): output /data/haiyangw/nrpic/scratch/C-sidm/C-20261121-202459-12183c5/cc2_kninf_N1e4",
+    "C-20261121-203004-c2c14e7 timing job, Slurm 4829 (pending): /data/haiyangw/nrpic/scratch/C-sidm/C-20261121-203004-c2c14e7/T_*",
+    "22 queued items in tracks/C-sidm/longruns/seq/queue.txt (heat_C1, block A seed 1 at 0.334032, 4 D2 chains, heat_C2, block A at 0.344 and 0.324, D2f2s2, block A seeds 2 and 3), submitted by the sequencer two at a time; state: tracks/C-sidm/longruns/seq/seq.sh status; log /data/haiyangw/nrpic/scratch/C-sidm/seq/seq.log; outputs under /data/haiyangw/nrpic/scratch/C-sidm/<run_id>/"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress lead, batch 5 (12:19-12:55 PST 2026-11-21). The pause flag was not set. Branch track/D-bh-dress is pushed (ddf7856d).\n\nESTABLISHED\n- ES-F (Slurm 4806, run D-20261121-144631-aa7ce9b) reached tlim 200 M in one 48.7-min segment (0.81 card-h). It was closed with finish_g2.sh; the analyses are D-20261121-202137-7bc388e and -202142-ce0f509. I checked it myself from the raw finder and accretion files and looked at esf_growth.png and esf_criteria.png.\n  - M_AH is 1.0416, 1.1074, 1.1751 and 1.2428 at 50, 100, 150 and 199.5 M. It follows the exact LTB mass at the horizon to within 0.25% (all 25 bins, tau <= 250 M).\n  - The growth closes against the removed flux to 1.5e-3 once the control's finder history is subtracted (9.9e-3 raw).\n  - This meets the track sheet's G2 matter criterion at M/8 with the faces at +-192 M. It is one run at one resolution.\n  - Outcomes against flux_tools entry 7 are in g2runs/JOURNAL.md entry 10 and stage/REVIEW-wave3.md sections 11-12.\n- The smoke tests found a defect before any card time: the ES-F table stops at 345 M (exterior = zero), so it would not cover a +-768 M mesh. I regenerated it to 1340 M (run D-20261121-203042-82deeec). The rows up to 345 M and the particle file are byte-identical to the old ones.\n- Four processor smoke tests passed, with the predicted block counts (456 and 512 MeshBlocks) and the finder at t = 0 equal to V-1 and ES-F to 4e-16. At M/16 the finder's offset at t = 0 drops from -7.6e-3 to -1.8e-4. Details in g2long/JOURNAL.md entry 4.\n\nFAILED PREDICTIONS\n- ES-F P3 (i): one finder sample at t = 0.5 M lies outside the band (449 sigma, because sigma is only 2.8e-5 there). The clause that would refute G2 is not met.\n- ES-F P3 (ii-tau): predicted likely to fail; it held, with 0 violations.\n- No run failed.\n\nGATES\n- G0 and G1 are already signed, so no new gate is complete. G2 is in scouting; its stage package is not started.\n\nCARD TIME\n- Used this session: 0 card-h (ES-F's 0.81 was already booked).\n- Registered: five chains on the core-v0.6 release, plain 1+log, faces at +-768 M, with caps totalling 22.5 card-h; about 14 expected. G2 had 26.8 card-h left.\n- Every prediction, plus criterion N (null test) and criterion G (growth against flux), was committed before any run: g2long/JOURNAL.md entry 1.\n\nNEXT\n1. When each chain ends: finish it, then judge N, G and V1-V4, E1-E4, F1-F6, H1-H4. Two analysis scripts have fixed limits that must become options first: compare_horizons.py TEND (199.5 M) and esf_criteria.py TAU_MAX (250 M).\n2. When Q16-256 ends: finish it and judge QR1-QR5.\n3. Start the G2 stage packag",
+   "gates_complete": [],
+   "failed": [
+    "ES-F P3 (i) predicted to hold; it fails at the single finder sample t = 0.5 M (449 sigma, sigma = 2.8e-5 there). The G2 refutation clause (a failure over a window longer than the removal lag) is not m",
+    "ES-F P3 (ii-tau) predicted likely to fail (p ~ 0.6); the criterion held (0 violations, smallest margin +0.075 M).",
+    "Set-up defect found by smoke S2 before any card time: the ES-F table ends at 345 M with exterior = zero and would not cover a +-768 M mesh. Fixed with data run D-20261121-203042-82deeec; S2 (D-2026112"
+   ],
+   "next": [
+    "When each g2long chain is DONE: run nrpic-run finish, make compare_horizons.py TEND and esf_criteria.py TAU_MAX into options, then judge criteria N and G and predictions V1-V4, E1-E4, F1-F6, H1-H4 (g2long/JOURNAL.md entry 1), with figures looked at.",
+    "When Q16-256 (D-20261121-205226-3cfbc20) ends: run nrpic-run finish, compute shells for dx = 3.469 M, run nm_analyze.py and nm_energy.py, and judge QR1-QR5 (secondary_infall/JOURNAL.md 20:36Z) against the G1 reservation on resolution.",
+    "Start the G2 stage package (nrpic-stage collect) with ES-F, the long runs and Q16-256; then write note v2 with run ids."
+   ],
+   "requests_to_orch": [
+    "None. Info posted: tracks/D-bh-dress/outbox/20261121T205252Z__to-orch__card-load-batch5.md (five chains, caps 22.5 card-h toward G2, sequencer in scratch/D-bh-dress/g2long_seq/)."
+   ],
+   "runs_pending": [
+    "R1 V-1L D-20261121-203124-a34cf1f, Slurm 4830, pending: vacuum control to 500 M. Output in scratch/D-bh-dress/D-20261121-203124-a34cf1f/.",
+    "R2 ES-1L D-20261121-203131-8ee2a49, Slurm 4831, pending: null test to 500 M. Output in scratch/D-bh-dress/D-20261121-203131-8ee2a49/.",
+    "R3 ES-FL D-20261121-203150-15f2bad, Slurm 4833, held: dust-filled bubble to 500 M, released by the sequencer. Output in scratch/D-bh-dress/D-20261121-203150-15f2bad/.",
+    "R4 V-1L16 D-20261121-203151-37e7b2d, Slurm 4834, held: M/16 to 300 M. Output in scratch/D-bh-dress/D-20261121-203151-37e7b2d/.",
+    "R5 ES-1L16 D-20261121-203151-59c54fb, Slurm 4835, held: M/16 to 300 M. Output in scratch/D-bh-dress/D-20261121-203151-59c54fb/."
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 5 (2026-11-21, 12:19-13:10 PST). Everything is committed and pushed to track/B-emd-gw (tip 866e0331).\n\nEstablished:\n- G1 package closed. The ledger rows VERIFIER-C18b asked about (34, 56, 59, 63) are reworded. The v3 corrections owed to earlier verifiers are made (rows 101, 118, 125, 168, 197), and the (1 + eps^2) sentence now carries its range with a new ledger row. Ledger runs B-20261121-202548-3c3de2f, -202758-544416e and -203254-928275f; the note was rebuilt with 0 undefined references and 0 overfull boxes, and the manuscript checker is as clean as for v2. CHECKLIST item C18 is now PASS, and stage/G1/OPEN.md holds nothing owed by the gate.\n- I checked verifier_c18b independently with my own reader (run B-20261121-203426-ea1e945; figure looked at). Over all records the largest values of line 59 are 0.00751 and 0.00254; the printed 0.00706 and 0.00203 are the maxima over the five dumps, so the verifier is right. Its two reruns (pancake.py, small_rows.py) reproduce its outputs byte for byte. Written up in stage/REVIEW-wave3.md, section \"Batch 5\".\n- Shear smoke run (B-20261121-202359-d12511c), after the nprobe = 0 fix: cos(theta) = 1.43108e-3 against 1.43117e-3 linear. Prediction met.\n- flrw_conv J2 (B-20261121-202304-dc3020e): all three cases reached a = 1001, using 0.35 card-hours against 0.57 estimated. Not yet analysed.\n\nFailed:\n- Shear series run B-20261121-202503-abdf6f0 failed at the initial data: a negative fan value was read as an option (my error). Fixed and resubmitted.\n- In shear series 1 (B-20261121-202830-417af0c), the lapse_harmonic = 1 case S1_n64_lap1 was stopped by the guard at t = 0.578 (non-finite Khat). Cause not established (RISKS R18).\n- The ray analysis failed for L2 at N_y = 32, 64 and 128 (NaN in the transport step).\n- My prediction that the population initial data would reach the 1e-9 outer tolerance is likely to fail: it contracts by about 0.48 per outer iteration. The sequencer accepts the data at an outer change below 1e-7.\n\nGates: G0 is signed. G1 is complete for the independent review in my judgement. nrpic-stage verify fails one check only: four G2 runs of this session were still running when it read them. All other checks pass (11 of 11 scripts rerun, 22 of 22 regenerated files equal). See STAGE_REPORT.md, lead's assessment for batch 5.\n\nCard-hours: 0.35 used (J2). About 4 more are queued against G2: J3 2.4-3.1, and the population runs 0.2-0.6 each.\n\nRuns still going:\n- J3, B-20261121-202335-3e6a898: Slurm 4825, a chain at 128^3 to a = 1001 with the v0.3 executable, output in scratch/B-emd-gw/B-20261",
+   "gates_complete": [
+    "G1"
+   ],
+   "failed": [
+    "Run B-20261121-202503-abdf6f0 (shear series 1, first launch) failed at the initial data: a negative fan value was read as an option (my error in run_cases.py); fixed and resubmitted as B-20261121-2028",
+    "Shear case S1_n64_lap1 (lapse_harmonic = 1) was stopped by the guard at t = 0.578 (non-finite Khat); prediction P10 cannot be judged; cause unknown (RISKS R18)",
+    "Shear ray analysis failed for L2_n32, L2_n64 and L2_n128 (NaN in the transport step of analyze_rays.py)",
+    "Prediction that the population initial data (128^3, L = 8, sigma1 = 0.028) reach the 1e-9 outer tolerance within 18 iterations is likely to fail (contraction about 0.48 per iteration); the sequencer a",
+    "nrpic-stage verify G1 fails the runs check only because four G2 runs were still running when it read them"
+   ],
+   "next": [
+    "Analyse flrw_conv J1, P1, J2 and J3 (when the chain ends) against predictions PF1-PF6 and PB1-PB5, with figures (G2 criterion a)",
+    "Shear: write the summary script (Richardson extrapolation per case, figures), judge P4-P12, and find the causes of the lapse = 1 guard stop and of the L2 analysis NaN",
+    "Population: when the sequencer's GR chain has run, read the first full-GR box against predictions G1-G4 (halo finder on snapshots, TT strain from the double-precision dumps, comparison with the Newtonian fidL8 run)"
+   ],
+   "requests_to_orch": [
+    "Independent review of stage/G1 of B-emd-gw and the gate decision (outbox 20261121T210947Z__to-orch__g1-package-complete). If the runs check must pass first, verify can be rerun after chain B-20261121-202335-3e6a898 ends",
+    "Harness: nrpic-run submit cannot pass a Slurm dependency or PROC_NAME to submit_chain.sh or gpu_batch.sh. Requested: --after JOBID and --proc-name, or one shared sequencer for all owners (outbox 20261121T205723Z__to-orch__chain-dependency-and-proc-name)"
+   ],
+   "runs_pending": [
+    "B-20261121-202335-3e6a898: flrw_conv J3, Slurm 4825, a chain at 128^3 to a = 1001 with the v0.3 executable (2.4-3.1 card-hours); output in scratch/B-emd-gw/B-20261121-202335-3e6a898/; the sequencer closes it",
+    "B-20261121-202946-ec4a156: population initial data at 128^3, L = 8, sigma1 = 0.028 (processors); output in scratch/B-emd-gw/B-20261121-202946-ec4a156/gr_L8_n128/",
+    "Queued in the sequencer (pid 2548041; scratch/B-emd-gw/sequencer/; queue tracks/B-emd-gw/cards/queue.json): pop_s028_gr (full-GR chain, 128^3, L = 8, to a = 143, v0.6 executable), then pop_s014_ic (processors) and pop_s014_gr (card)"
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "E-stoch-inf lead, batch 5 (2026-11-21, 12:19-12:45 PST). Branch track/E-stoch-inf pushed at 9ebce3d9; the worktree is clean. The pause flag was never set.\n\nEstablished:\n- The G2 criteria for the USR case are now fixed in tracks/E-stoch-inf/spec/scope/SCOPE.md section 4c (commit 43dcc9cc). They were committed at 12:28, before the first G2 production submission at 12:29, as decision 0023 item 1 asks.\n  - Floor: f^2 = max(0, (4 o_{s/2}^2 - o_s^2)/3), and no other floor is used.\n  - Clause on the maxima: every mode and every dump counts, nothing is excluded, and nothing is judged on a time maximum at N_f.\n  - The criteria are U-A2', U-A4'(a)-(d), U-R (resolution at 256 vs 320 cells, same modes), U-S (second seed) and U-W (the window package's result is the criterion on the window parameters).\n  - With only two amplitudes, the odd-part halving equals 2 by how the floor is defined, so it tests nothing. Only the even-part halving is judged.\n- New package tracks/E-stoch-inf/g2prod: run deck, queue, a sequencer, and predictions per run in g2prod/JOURNAL.md entry 1. Everything runs on the release core-v0.6 card build (.work/build_gpu_v06).\n- Restart check R0 held (run E-20261121-202941-da16544): a 32^3 run restarted from mid-run gives a byte-identical final dump and records on the release processor build, so chain restarts are safe.\n- Review of the two finished packages is in stage/REVIEW-wave3.md Part C:\n  - a4res: the rerun (E-20261121-203016-7209255) matches the committed results in all 5502 numbers. My own code on the raw dumps (E-20261121-203540-a9b5d10) gives 0.4548, 0.9997, 15.45 against the package's 0.455, 0.9997, 15.5.\n  - window: the rerun (E-20261121-203008-f104a3e) matches in all 1079 numbers and both tables.\n  - Nothing is wrong in either package. Figures looked at: fig_usr_shift_Nf, fig_ratio, fig_lead5_ratio.\n\nFailed predictions (all on record):\n- a4res Q6.\n- window: W6 refuted, W2's per-mode clause failed, W3b's premise failed, P-b refuted for sigma = 2.\n- My own check LC1 was written after its comparison had been seen, so it is recorded as a post-hoc statement, not a prediction.\n- No run failed this session.\n\nGates: G0 and G1 are signed. G2 has started (CHECKLIST, OPEN, EVIDENCE and STAGE_REPORT in stage/G2) and is not ready: the production runs have not run yet.\n\nCard time: 0 card-hours used this session. The plan, announced in STATUS.md, is about 8.0 card-hours against 8.23 left of the 10 allotted toward G2. Two jobs are queued: timing run E-20261121-202929-43dcc9c (Slurm 4827) and the slow-roll 256^3 rerun P256v6, E-20261121-202935-31520bc (Sl",
+   "gates_complete": [],
+   "failed": [
+    "a4res Q6 (from batch 3): even parts of N64q64 and N128q64 differ by 10.9 percent at t = 0.147; cause not found",
+    "window W6 refuted (from batch 4a): late USR constraint records depend on sigma (x0.14 to x21.7); W2 per-mode clause failed (2.4e-2 on single small modes); W3b premise failed for USR; P-b refuted for s",
+    "Lead check LC1 (a4res rerun identical) was written after the comparison had been seen: recorded as post hoc, not as a prediction",
+    "Strict U-A2 and U-A4 (scouting USR) stay FAILED on record; G2 is judged by U-A2' and U-A4' as defined in SCOPE 4c"
+   ],
+   "next": [
+    "Read timing job E-20261121-202929-43dcc9c (step time and memory at 320^3 and 384^3) before U320ap starts; judge P256v6 E-20261121-202935-31520bc against E-20261115-172618-f948386 (prediction P256v6)",
+    "Analyse the g2prod chains as they finish (U256ap/am first: U-A0..U-A3, U-A2', release vs scouting; then U-R, U-S, U-A4'(a)) in g2prod/JOURNAL.md entry 2, with a figure per criterion; push the manifests the sequencer commits",
+    "G2 package: fill CHECKLIST C1-C20, write the working note's G2 sections, then a fresh verifier; get the allotment decision so the last three labels and an optional 384^3 pair can run"
+   ],
+   "requests_to_orch": [
+    "Raise E's card allotment toward G2 from 10 to 20 card-hours (outbox 20261121T204305Z). The g2prod ladder costs about 8.0 at actual cost, but nrpic-run counts each running chain at its ceiling, so the last three runs are refused until earlier ones close; the raise also covers a 384^3 mirrored pair (a",
+    "Acknowledge that SCOPE section 4c (commit 43dcc9cc, before any G2 production run) answers decision 0023 item 1 (floor, clause on the maxima)",
+    "Confirm G2 checklist C4 (first full-GR kinetic run) as not applicable to Track E before the field-to-particle hand-over",
+    "For information only, no ruling asked: a4res confirms strict A4 holds at 12.8 cells or more per shortest wavelength and fails at 10.7 or fewer, and core's 12.7-cell criterion; A4' (decision 0021) stands"
+   ],
+   "runs_pending": [
+    "E-20261121-202929-43dcc9c (Slurm 4827, timing T: 40 steps at 256^3/320^3/384^3; output scratch/E-stoch-inf/E-20261121-202929-43dcc9c/T*/athena.log; read by the next E session before U320ap)",
+    "E-20261121-202935-31520bc (Slurm 4828, P256v6 slow roll 256^3 on release core-v0.6; output scratch/E-stoch-inf/E-20261121-202935-31520bc/P256/; read against E-20261115-172618-f948386 with ladder/scripts)",
+    "Sequencer pid 2542133 (scratch/E-stoch-inf/g2prod_seq/state.tsv, seq.log) will submit, two eligible at a time: U256ap, U256am, U320ap, U256bp, U256bm, U320am, U256hp, U256hm, U256nc; outputs under scratch/E-stoch-inf/<run_id>/; read by g2prod JOURNAL entry 2"
+   ]
+  }
+ },
+ {
+  "label": "core:g2runs",
+  "r": {
+   "status": "done",
+   "established": [
+    "Job 4810 (run core-20261121-154654-d3ec487, release card build .work/build_gpu_v06 on the fifteen cases) finished and was judged: it PASSES both release card checks. card_v06.py gave CARD PASS (core-20261121-202028-a32d12c) and card_v05.py gave CARD PASS (core-20261121-202041-0b6d418).",
+    "Prediction G6 (ii) is partly refuted (pair run core-20261121-202057-a5b2ed6). The vacuum cases f_full, s3g and usr are byte-identical with job 4800, and the module histories agree to 2.2e-15. But the 1e-12 bound fails in the normalized constraint columns of cstat.hst (Hr_max, Hr_mean, Mr_max): up to 2.0e-2 in trk and 1.9e-3 in g_smr1. My judgement is that these columns are ratios of residuals at r",
+    "Before any run, the journal (entry 2026-11-21T20:26Z) fixed the rule for ladder row 4 on M/8. The measured quantity is the collapse time t_c (first apparent horizon, or central lapse below 0.3). Without collapse it is D, the mean central lapse of the kicked member over 200-300 M minus that of its unkicked control (same seed, same mesh). Classes: CONTRACTS below -0.02, EXPANDS above +0.02, STAYS wi",
+    "M/8 deck tracks/core/verify/row4/st_m8.athinput: a static mesh with the M/4 nest inside |x|<6 M and an M/8 region inside |x|<3.9 M (Track C's region). The processor smoke test (core-20261121-202702-c6a4d7d) built 456 MeshBlocks, 64 of them at M/8, with dt = M/32, and ran 4 cycles cleanly.",
+    "First bisection level queued with the release card executable. Initial data: run core-20261121-202643-d66c4ee (y_c 0.605, 0.680, 0.755; turning point 0.6796). Six chains of 2.0 card-hours each (12 at most; about 4 expected). Members (kick): 0.605 core-20261121-204230-3bcb118 (job 4839), 0.755 core-20261121-204232-f74c942 (4840), 0.680 core-20261121-204234-d010783 (4841). Controls (no kick): 0.605 "
+   ],
+   "open": [
+    "Pending card runs (at 20:44Z all were waiting behind eleven jobs of other owners): the six row-4 chains core-20261121-204230-3bcb118 (job 4839), -204232-f74c942 (4840), -204234-d010783 (4841, held), -204235-0b25077 (4842, held), -204237-ae00ca2 (4843, held), -204239-2be5ac2 (4844, held). Predictions",
+    "Prediction G6 (ii) is refuted as written for the normalized constraint columns (Hr/Mr in cstat.hst). No criterion bounds these columns, and the bound should not have included them.",
+    "Not tested: whether the 0.755 cluster (R = 7.9 M, at the edge of the M/4 nest) is affected by its outermost particles sitting in M/2 cells.",
+    "The 0.01 band of the row-4 rule is comparable to the late central-lapse swings seen in the M/4 runs. A member near a class border should be reported with that caveat.",
+    "Gate G2 of core is still NOT MET: oblate collapse, three-way convergence, working note, fresh verifier and architecture schematic are still owed. W30 (the cure for the relaxed lapse) has not started and waits for the usage reset."
+   ],
+   "requests": [
+    "orch: add the nine WAIVERS lines proposed in tracks/core/outbox/20261121T204332Z__to-orch__waiver-ids-decision-0023-item5.md (decision 0023 item 5).",
+    "orch: schedule an analysis session for core once the six row-4 chains end, using the commands in tracks/core/HANDOFF.md.",
+    "orch: the six row-4 chains reserve 12 card-hours (2.0 each), above the eight-hour note of decision 0014; about 4 are expected. This is announced in STATUS.md."
+   ]
+  }
+ }
+]

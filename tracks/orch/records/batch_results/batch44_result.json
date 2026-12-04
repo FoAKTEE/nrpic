@@ -1,0 +1,83 @@
+[
+ {
+  "label": "C-sidm:lead",
+  "r": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 44 (2026-11-29 UTC). Pushed to track/C-sidm at 349a82945. No card job of this owner is queued or running.\n\nWhat is established:\n- Step 1a of G3 (q0096-q0099): all four chains ran to 600 M; sacct shows the final jobs COMPLETED; all closed with nrpic-run finish. The registered reader is tracks/C-sidm/longruns/scripts/g3a_read.py, run C-20261129-062957-904ff3d; I looked at fig_g3a.png.\n  - Fates from the finder status files: 0.52 kicked (C-20261128-150913-51d43ec), the unkicked control at 0.5404 (-074030-b15f0fe) and 0.56 kicked (-140309-671b7ff) had no found search in 600 each, and alpha_min stayed at or above 0.626.\n  - 0.60 kicked (-155317-6cf328f) collapsed: the lapse crossed 0.3 at 224.8 M, the first horizon was found at 233 M (8.2 M later), and all 367 later searches were found.\n  - Bracket at N = 1e6, seed 1, M/8 is (0.56, 0.60). The threshold lies past the binding-energy maximum at 0.5404, so the maximum sits on the stable side. The control holding 600 M means F2 passed.\n- deposit_adaptive was false in all four decks. Each chain was restarted 10 to 11 times after SIGTERM, but the defect of decision 0054 item 2 only affects runs with deposit_adaptive on.\n- Horizon of the 0.60 member:\n  - M_irr was 0.562 at t_H, 0.871 at t_H+50, 0.886 at t_H+100 (maximum 0.8860 at 345 M) and 0.8817 at 599 M, with 99.9994% of the rest mass excised.\n  - The residual rms(H)*M_irr is 0.08 to 0.11, above the 0.05 tolerance of core-v0.9's trapped-surface test; whether these surfaces are trapped is [TO VERIFY].\n  - K1 (collapsed mass fraction at least 0.95) would fail on this mesh as measured.\n- Heat reruns (q0092, q0093): byte-identical to the core-v0.6 runs in every history and reduced field (hr_compare C-20261129-060856-4248a2c; heat series C-20261129-060708-dd630c3). kappa/kappa_1 = 1.0200 +- 0.0036 is reproduced, now with raw snapshots kept. HR.0-2, HR.4 and HR.5 held.\n- tracks/C-sidm/scope/SCOPE_G3.md has a new dated section 0 with these results and the proposed amendments: the H1 mass check over [t_H, t_H+100], how to handle K1, trapped_tol 0.05 in later decks, and an optional member at 0.58. Also updated: stage/REVIEW-wave3.md section 20, JOURNAL, STATUS, HANDOFF, RISKS (rows 30 and 31 new).\n\nWhat failed: HR.3 (the runs turned out bit-identical); G3A.3 (0.56 did not collapse); F3 (I predicted the bracket (0.52, 0.56)); G3A.5 in part (M_irr fell 4.9e-3 after 345 M); G3A.7 in part (G3A-60 cost 1.80 card-hours, below the 2.0 lower bound). Four preempted heat attempts were closed as failed and retried by the queue.\n\nGates: G0, G1 and G2 are signed. No ",
+   "gates_complete": [],
+   "failed": [
+    "HR.3 refuted: the core-v0.8 heat reruns are byte-identical to the core-v0.6 runs (no second realisation)",
+    "G3A.3 refuted: the 0.56 member (C-20261128-140309-671b7ff) has no found horizon by 600 M",
+    "F3 bracket prediction (0.52, 0.56) refuted: the bracket is (0.56, 0.60)",
+    "G3A.5 in part: M_irr of G3A-60 falls 4.9e-3 relative after 345 M (holds over [t_H, t_H+100])",
+    "G3A.7 in part: G3A-60 cost 1.80 card-hours, below the predicted 2.0-3.5",
+    "Preempted heat attempts C-20261128-021624-9c11a74, -055059-e9ee83d, -060533-5216046, -072021-54e1d1e (closed as failed, retried by the queue)"
+   ],
+   "next": [
+    "Read and apply the independent review of scope/SCOPE_G3.md; then, predictions first, queue 1b (seeds 2, 3 of 0.56 and 0.60 on M/8), 1c (M/16), 1c' (0.60 on M/4), optionally 0.58: 21.9-24.6 card-hours",
+    "Offline check of the G3A-60 horizon: core-v0.9 processor build continued from its restart files with trapped_tol_0 = 0.05 and a start scan, prediction first, to test the 0.08-0.11 residual and the 0.886 M_irr",
+    "Fix the header comment of make_decks_g3a.py, build the seed files for 1b, and write the monoenergetic deck generator (SCOPE_G3 2b)"
+   ],
+   "requests_to_orch": [
+    "Independent review of tracks/C-sidm/scope/SCOPE_G3.md now, with step 1a known (section 0, dated 2026-11-29); outbox 20261129 g3-step1a-read-scope-for-review",
+    "After the review: 21.9 card-hours (24.6 with the optional 0.58 member) for 1b/1c/1c' within the 80 of decision 0048",
+    "G2 OPEN.md 'runs' item (deleted heat snapshots) can close: reruns C-20261128-063612-67482e6, -120100-747d6d3 keep their snapshots and reproduce 1.020 bit for bit"
+   ],
+   "runs_pending": []
+  }
+ },
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh lead, batch 44 (21:51-22:10 PST). Branch track/A-emd-pbh was pushed at bf98b8eca and the worktree is clean.\n\nWhat is established:\n- q0109 (RT2a-B, mesh B, release core-v0.9) completed. Its jobs were checked and the run was closed as A-20261128-164121-9ce7b8a (0.6172 card-hours).\n- The new reader rt2a_judge.py (A-20261129-055646-5ed9a78) produced fig_rt2a_judge.png, which I looked at. The predictions were committed before it ran (threshold_ball/JOURNAL.md entry 22).\n- Condition (a), judged as decision 0051 item 4 is written, is NOT MET:\n  - The ratio over the exterior at the persistent detection (t = 46.0) is 0.977.\n  - It stays 0.43-0.58 from t = 46.25 to 51, after the horizon has removed the matter. By then the exterior holds 50-97 per cent of the box E, so the small denominator no longer explains the value.\n  - Against the box E at the same time the ratio is 0.068 on mesh B and 0.043 on mesh A. Against the box E at t = 0 it is 0.373 at detection and 0.075-0.102 from t = 46.75 on.\n  - The inside part does not fall with the mesh at fixed sampling (B/A 0.66-1.14).\n  - The outer-face part does not fall with the mesh either (B/A 0.88).\n- Correction to a premise of 0051 item 4: the older bracket members also had their outer faces at 32. RT2a added the face options, not distance, so no run with faces at twice the distance exists yet.\n- Restart defect: the audit (restart_audit.py, A-20261129-060054-fa94406, figure looked at) shows these results rest on chains continued with deposit_adaptive on old builds:\n  - (b) and (d): S1L-F, and S1L's restart files;\n  - A2 (S1L from t = 50) and A2Q (S1L-q) of condition (c);\n  - the P0L6 half of the DR comparison.\n- Not touched by the defect: condition (a) (the ball decks do not use deposit_adaptive), A2H (it crossed before its only continuation at t = 160.3), P0L and Szekeres.\n- Three reruns are planned with predictions, about 3.8 card-hours in total: RR1 S1L-F to t = 205, RR2 S1L-q to t = 350, RR3 S1L to t = 75. None is queued; they wait for release core-v0.10.\n- Condition (c), on paper (periodic_threshold JOURNAL 22:05):\n  - The orchestrator's candidate, as derived, predicts exp(3 zeta/2) in time, which is c = 1 in the track's c. A2H refutes it: measured time lag (1.358, 1.408] against a predicted 1.248.\n  - Read instead as an exponent of a (c = 3/2) it fits all three amplitudes, but then it is not derived.\n  - The proposed constant-shift run would change nothing in this pipeline (make_peak_ic.py uses zeta only through its gradient and Laplacian), and in GR it is just a rescaling of coordinates.\n  - In its plac",
+   "gates_complete": [],
+   "failed": [
+    "Condition (a) not met as written on mesh B (q0109, A-20261128-164121-9ce7b8a): 0.977 at detection, 0.43-0.58 after the matter was removed; the inside part does not fall with the mesh (RB6 refuted)",
+    "R1 first-find clause refuted (first find 45.94, not near 43.69)",
+    "R2 refuted: x-line ratio outside the finder radius 0.688, above the band (0.1, 0.5)",
+    "R3 refuted on the x line, both clauses (matter part A/B 0.78-1.00; part 13-32 A/B 2.0-2.1)",
+    "RB5 first clause refuted (the exterior norm in box-E units is higher on the finer mesh: 0.068 against 0.043)",
+    "RB7 second clause refuted at the detection row (outer part 0.085 < 0.1 on mesh B)"
+   ],
+   "next": [
+    "(c): write a2_newton_q.sh and run the Newtonian quarter pair N-q / N-q-psi from S1L-q's particle state on processors (predictions in periodic_threshold JOURNAL 2026-11-28 22:05)",
+    "When core-v0.10 is on main: queue RR1 (S1L-F to 205), RR2 (S1L-q to 350), RR3 (S1L to 75) at priority 2; predictions already written",
+    "(a): after orch's answer to R3, run the domain leg (faces at 64 + face options, mesh B) and/or a smooth-profile bracket pair on core-v0.10, prediction first"
+   ],
+   "requests_to_orch": [
+    "R1: say whether c = 3/2 in decision 0052 item 2 is meant for the lag in a (the track's c) or in time; as derived it gives c = 1 in a, which A2H refutes",
+    "R2: confirm that A2H counts as a gate result under 0055 item 3: its crossing data were written before its only continuation, at t = 160.3",
+    "R3: for condition (a), approve the domain leg with faces at 64 (~0.8 card-hours) and/or a smooth-profile bracket pair (~0.9) on core-v0.10, or rule whether the ratio after the matter is removed (0.43-0.58) or the norm against the box E of t = 0 (0.075-0.102) is what the reviewer weighs",
+    "R4: a fresh-context check of the condition (c) derivation (periodic_threshold JOURNAL 2026-11-28 22:05) before it enters the package",
+    "Note: the premise in 0051 item 4 that the older bracket members had their faces at 16 is not right; they had them at 32 (decks nest16_L32, nest32_L32). Outbox: tracks/A-emd-pbh/outbox/20261129T060849Z__to-orch__b44-a-not-met-on-mesh-b-restart-list-c-candidate.md"
+   ],
+   "runs_pending": []
+  }
+ },
+ {
+  "label": "C-sidm:g3/scope_review",
+  "r": {
+   "status": "done",
+   "established": [
+    "Verdict in /data/haiyangw/nrpic/wt/C-sidm/tracks/C-sidm/g3/scope_review/SCOPE_REVIEW.md: do not queue step 2 (production) as written. Change blocking items B1-B3 first. Before the rest of step 1, run 1c' (0.60 on mesh C, 0.7 card-hours) and the 0.60 member of 1c (mesh B, 4.0 card-hours).",
+    "Step 1a re-read with my own reader (run C-20261129-064237-835af04, fig_sr_read.png looked at). Every number of the lead's section 0 that I recomputed agrees. G3A-60: first found horizon at 233.0 M, then 367 of 367 searches found; marker crossing at 224.79 M. The other three members: 0 of 600 searches found each. The bracket at seed 1 on mesh A is (0.56, 0.60).",
+    "My own static Einstein-Vlasov solver (run C-20261129-064444-2cc77e7, tested on b = 1: maximum at y0 = 0.334032) puts the b = 0.1 binding-energy maximum at Z(0) = 0.540413, with E_b = 0.0351789, R/M = 20.440 and K = 142.60. The member 0.56 lies 2.38e-5 below the maximum in E_b, as close as 0.52 is on the stable side, yet it turns the kick back. The binding-energy maximum therefore does not locate t",
+    "Pulsation periods read from the 20 M block means: about 420-440 M for 0.52 and about 750 M for 0.56; 0.60 grows with an e-folding time of about 73 M. Interpolating the squared frequency puts its zero near Z(0) = 0.57-0.585 [JUDGEMENT]. On this basis the optional 0.58 member would probably end undecided, and 0.56 on mesh B probably peaks near 700 M, after tlim. F1's 'interior maximum' clause can th",
+    "B1: in G3A-60 the horizon mass M_irr/M_ADM is 0.8857 at t_H+100 although 0.99807 of the rest mass is already excised. Its search-to-search jitter is only 1e-5, so the 11 per cent deficit is systematic. The residual of the accepted surfaces is 0.050 to 0.110, so the proposed trapped_tol_0 = 0.05 would refuse every one of them. The proposed K1 amendment rewords a criterion that has already failed. P"
+   ],
+   "open": [
+    "Two reader attempts failed and are kept on record:\n- C-20261129-064128-7adb325: my self-test expected the crossing in the wrong rows.\n- C-20261129-064147-ea7fd87: the figure import failed, and its mean-expansion column used the wrong normalisation.",
+    "Failed predictions, recorded in JOURNAL entry 2:\n- R1.3: the control does not drift upward; it oscillates.\n- R1.4 in part: the amplitude exceeded +-0.02.\n- R1.5: 0.184 of the rest mass was excised at t_H, below the predicted 0.2.\n- R3.2 in part: 0.6 per cent of central collision products are unbound",
+    "Not done: the offline trapped-surface search on G3A-60's restart files with the core-v0.9 processor build. This is the lead's next action 2 in HANDOFF.md.",
+    "Not done: the cause of the 11 per cent M_irr deficit (resolution, excision or something else) is not tested. 1c' and 1c decide it.",
+    "Not done: the cost of collisional members at N = 1e6 is not measured, and the static collision estimates are orders of magnitude only. Transport at Kn = 0.3 is not checked, nor is the monoenergetic deck generator."
+   ],
+   "requests": [
+    "To the C-sidm lead: apply or answer B1-B3 and S1-S10 of SCOPE_REVIEW.md with dated amendments before step 2 is queued. Queue 1c' (0.60, mesh C) and the 0.60 member of 1c (mesh B) first. Do not set trapped_tol_0 = 0.05 in G3 decks before the residual ",
+    "To core, through the lead's outbox: ADM-mass surface integrals at a few extraction radii (for example 50, 100 and 200 M) in the z4c history of nrpic_cf runs. None is computed during evolution in athenak/src, and scope section 7 B1(c) needs one. Also ",
+    "To the orchestrator: a ruling on whether the monoenergetic bracket (step 2b) needs two meshes under decision 0048 item 1, whose wording ties two meshes and three seeds to the b = 0.1 family."
+   ]
+  }
+ }
+]

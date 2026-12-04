@@ -1,0 +1,230 @@
+{
+ "result": {
+  "B-emd-gw:lead": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 49 (2026-12-01 09:15-09:31 PST). Branch track/B-emd-gw pushed (c63da3173). The worktree is clean.\n\nEstablished:\n- Ruling 0061 item 8 is carried out. scope/SCOPE_G3.md section 14 (A12) now holds R1-R4 of g3/scope_check2/CHECK.md. It was committed and pushed (a2dadef13) before any queue entry.\n- A12 says in plain words what G3 will claim: how far the relativistic band strain (Gamma-driver gauge, 128^3) agrees with the Newtonian wave reference of the same particles, and the error of that agreement. No relativistic departure is claimed from these runs.\n- R1: the error of the Newtonian reference itself now enters e. Delta R is quoted on the analysis mesh ng = 128: +0.009, +0.009, +0.004, -0.017, -0.026, +0.009, -0.024 at a = 4-66. On ng = 64 the a = 66 value was -0.045; the analysis mesh moves the reference by 0.022 there (B-20261201-141229-a17e8db, read by me).\n- R2: a Newtonian seed-2 pair is added so the seed term is measured on Delta R. R3: a 64^3/128^3 pair at both amplitudes is in step 2. R4: the step-1 outcomes are recorded in the scope.\n- Review of the independent check (stage/REVIEW-wave3.md, Batch 49): I read its JSON outputs and looked at its three figures. Its numbers are confirmed and I found nothing wrong. I did not rerun its scripts.\n- M8 (q0127, B-20261201-143118-79d4c7a): segment 1 reached t = 1.4375 with a peak of 39.6 GiB; segment 2 (job 6009) is pending. At about 15 segments the projection is about 12.7 card-h, under the 20-hour cap. At t = 1 its band equals q0060 to 1.5e-7 and q0107 to 0.26 per cent (B-20261201-172442-cf96c6d). K2, K3 and G3-2 cannot be judged before a = 64.\n- The 0.028 data at 128^3 with 8 particles per cell (B-20261201-124121-61d2b30) has not finished: 4 h 44 min, outer iteration 14 of at most 36. J1-J3 are judged when it ends; J4 holds so far.\n\nFailed:\n- M8-e1 failed as written: M8/q0060 = 1.084 at t = 1.4375. The cause was tested and confirmed: q0060 was interpolated over 1.0 in t. Interpolated the same way, q0107 is off by 7.7 per cent (B-20261201-172707-e07b702). K2 is now read only where both members have a dump.\n- The first attempt at that cause test failed on my dump selection (B-20261201-172638-cce6ad4, kept on record).\n- K1's memory window (40-48 GiB) failed as written by 0.4 GiB so far.\n\nGates: G0, G1 and G2 are signed. G3 is open and not ready for review.\n\nCard-hours: none were used by this session's own runs. G3 total so far is about 1.65 (step 1 0.80, M8 segment 1 about 0.85). Step 2 is budgeted at 2.3-3.4 card-h and about 0.43 TB of disk.\n\nNext:\n1. When the processor data finish, judge J1-J4, D64 and D2. Then queue M64b, A2, S2a and S2b, with at most four step-2 entries waiting.\n2. Write R5 into the scope before any step-2 number is read: the expected size of the relativistic correction, with a locator (asked of kb). Run R1's Newtonian 64^3 leg.\n3. Read L1, L4 and M64a, and M8 when its chain is DONE.\n\nRequests to orch: none blocking. Two choices differ from the check's wording (outbox 20261201T172830Z): seed 2 at 1 particle per cell and the 64^3 pair at 8 per cell. Nothing of seed 2 is queued yet, so either can still change.",
+   "gates_complete": [],
+   "failed": [
+    "M8-e1 failed as written at t = 1.4375 (M8/q0060 = 1.084). Cause tested and confirmed: interpolation of q0060 over 1.0 in t (B-20261201-172707-e07b702). At t = 1 the two agree to 1.5e-7.",
+    "First attempt of the cause test (B-20261201-172638-cce6ad4) failed on my selection of integer-t dumps (header times are 0.25 n + 0.008); kept on record.",
+    "K1 memory window 40-48 GiB failed as written so far (39.6 GiB peak in M8 segment 1); not refuted (bound 70 GiB)."
+   ],
+   "next": [
+    "When the processor data finish: judge J1-J4 (0.028 data, 128^3, 8 ppc), D64 and D2a/D2b, then queue M64b, A2, S2a and S2b with predictions already written (at most four step-2 entries waiting, priority 2).",
+    "Write R5 into SCOPE_G3 section 14 before any step-2 number is read: the expected size of the relativistic correction with a locator (kb asked). Run R1's Newtonian 64^3 leg on processors.",
+    "Read L1, L4 and M64a against L1-a..c, L4-a..b and M64-a..b; read M8 when its chain is DONE (K1-K3, G3-2, K2 at integer t only)."
+   ],
+   "requests_to_orch": [
+    "None blocking. Outbox 20261201T172830Z: A12 is written and step 2 is queued in part. Two choices differ from the check's wording: seed 2 at 1 particle per cell, and the 64^3 pair of R3 at 8 per cell. A line is enough to change either before seed 2 is queued.",
+    "Disk note: step 2 is about 0.43 TB and M8 about 0.64 TB on /data; no single run is above 1 TB."
+   ],
+   "runs_pending": [
+    "q0127 M8 chain B-20261201-143118-79d4c7a: segment 2 job 6009 pending; output in scratch/B-emd-gw/B-20261201-143118-79d4c7a/",
+    "q0141 L1 (0.014, 128^3, 8 ppc, volume lapse): waiting in the shared queue",
+    "q0142 L4 (0.028, 128^3, 1 ppc, volume lapse): waiting",
+    "q0143 M64a (0.014, 64^3, 8 ppc): waiting",
+    "B-20261201-124121-61d2b30: 0.028 initial data, 128^3, 8 ppc, processors (A2's data), scratch/B-emd-gw/B-20261201-124121-61d2b30/",
+    "B-20261201-172212-a2dadef D64: 0.028 initial data, 64^3, 8 ppc, processors (M64b's data)",
+    "B-20261201-172248-c8a7ae6 D2a and B-20261201-172303-098ca8d D2b: seed-2 initial data, 128^3, 1 ppc, processors",
+    "B-20261201-172732-6b235fe NS2a and B-20261201-172744-bcc6297 NS2b: Newtonian seed-2 pair, processors, 9-16 h each"
+   ]
+  },
+  "E-stoch-inf:future/plan_review": {
+   "status": "done",
+   "established": [
+    "Verdict (tracks/E-stoch-inf/future/plan_review/REVIEW.md): Round A may not be queued as written. It waits for three text amendments in PLAN.md: B1 (F1-a), B2 (F4-a, F4-c) and B3 (F8). F3, F7-a and the F11 reader may start now. B4 blocks only F11's card entry; B5 blocks core's slot 8 (the multi-field source item).",
+    "B1, F1-a: the plan's rule (leaked TT power falls by 64 = 2^6 per mesh doubling) is wrong. AthenaK's sixth-order Dxx against Dx*Dx gives a leaked power that falls by 3900-4080, i.e. 2^12, for kh <= 0.4 [VERIFIED, runs E-20261201-172622-d5abb35 and E-20261201-172723-dd0d08d]. The leak in tensor/check (3b), measured on evolved runs, falls far less (20-30 box, 1.4-1000 per shell from 32^3 to 64^3), so no mesh order can serve as a rule. Fix: separate induced from leaked power by the amplitude pair (ratio 16 vs 4, already measured by tensor/check) and report the axis (n,0,0) and body-diagonal (n,n,n) shells, where the leak is zero to rounding (at most 2.2e-33). The plan's 'slow roll gives only a bound' is contradicted by tensor/check (3b), which saw an induced, resolution-independent part at low shells. The reported quantity must also be named in its gauge.",
+    "B2, F4-a and F4-c: at 256^3 with 4 seeds, 19 of the 32 shells n <= 32 have a sampling s.d. above 1%. Even an exactly right spectrum passes the 1% leg against the exact formula with probability 8.7e-12. For F4-c, the linear sigma_zeta over the plan's box (0.0625-4 k0) is 0.0685 against STOLAS's 0.095, which is reached only for k_max = 22 k0; F4-c as written compares k ranges, not physics [VERIFIED, same runs].",
+    "B3, F8: a mu = 1 well (Delta phi = 1.13e-6 Mpl) entered from slow roll is crossed classically; the coasting distance is 4.2e4 well widths at eps_in = 1e-2. Diffusion needs eps_in < 5.7e-12, where the entering modes already have P_zeta = 0.22 [VERIFIED]. The scenario needs a design note before any deck is built.",
+    "B4, F11: a 128^3 box holds 3.47 e-folds of modes, less than paper A's 4-e-fold noise interval; a 256^3 box holds 4.16. A difference from paper A mixes gradients, the gauge of the noise and the window. Sampling: 2% on the box variance is about 1 s.d. for a flat spectrum (2.2% over 16 boxes) and safe for a peaked one (0.2%).",
+    "B5, SPEC_MULTIFIELD: M1-M3 use a decoupled spectator, so they cannot detect a wrong noise correlation, and M5's deck is not stated. M3 fails by chance 7.9% of the time at 32^3 and M7 50-76% [VERIFIED, Monte Carlo and formula in the run]. A direct per-mode test of the noise against the reference and a sign-flip control for M5 are proposed.",
+    "SPEC_F9: 'no source item' is supported at the papers' window sharpness. I re-read f9_order.json of E-20261201-155005-5e56879 (successive error ratios 16.4 and 16.0 at s = 5, lambda 0.245 to 0.031) and re-derived conditions C4-C7 of the scheme. The support covers frozen draws only.",
+    "Plan numbers reproduced: card-hour sum 36.83 against the printed 37.2 (rounding), 51.8 with the reserve; FS deck 1458 steps and 0.084 card-hours per 128^3 member; (H/2piMpl)^4 = 6.4e-24; disk about 1.1 TB upper bound, within the 7 TB free.",
+    "Three predictions failed and are on record (JOURNAL entry 2): P-A3 (the static symbol does not explain the measured leak), P-B2 (box-variance scatter smaller than predicted) and P-D3 (sum differs by rounding)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/plan_review/REVIEW.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/plan_review/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/plan_review/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/plan_review/scripts/review_calcs.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/plan_review/scripts/figstyle.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261201-172622-d5abb35/manifest.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261201-172723-dd0d08d/manifest.json",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-172723-dd0d08d/fig_review.png",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-172723-dd0d08d/review_calcs.json"
+   ],
+   "commits": [
+    "ef8889520 plan_review: predictions before the reviewer's own calculations",
+    "d5abb355b plan_review: reviewer's calculation script",
+    "dd0d08d48 plan_review: figure layout of the review calculations",
+    "c2cdce4d1 plan_review: outcomes of the reviewer's calculations",
+    "83a9d7032 plan_review: REVIEW.md of future/PLAN.md, README, journal close-out",
+    "067c58df0, fadb9d3cc, b98fca249 and the registration commit of E-20261201-172622-d5abb35 (E(run) register/finish commits written by nrpic-run)"
+   ],
+   "failed_or_open": [
+    "Not pushed (helper; the lead pushes).",
+    "Not checked: whether FL128h/FL256h dump At_ij and the conformal metric with the same draws as C128S/CL256S. If they do, they give B1's amplitude pair without a card run.",
+    "Not identified: why the measured leak changes so little with mesh. My prediction P-A3 failed; the static symbol does not explain it.",
+    "Not read: STOLAS's k range and cell size beyond L370 and L740-762.",
+    "Not read at the lines: the gauge-dependence references 1912.00785 and 2111.09163.",
+    "Not rerun: the plan package's own F3 r_M values and MF1-MF5; quoted as the plan states them.",
+    "Not run: twofield_ref.py with the off-diagonal elements zeroed (B5), which would decide whether M4 alone can catch a wrong noise correlation."
+   ],
+   "requests": [
+    "Lead of Track E: date amendments B1-B3 into future/PLAN.md before Round A; B4 and S1-S9 before the Round C entries of the items concerned; B5 into future/plan/mf/SPEC_MULTIFIELD.md before core starts slot 8.",
+    "Track E (multi-field reference): run twofield_ref.py on the M4 deck with the off-diagonal mode-matrix elements zeroed and report the per-shell change of P_R and of the growth factor through the turn.",
+    "kb: STOLAS's k range and coarse-graining for the Starobinsky run (2405.10692; also the plan's request 4(a)); read 1912.00785 and 2111.09163 at the lines on the gauge dependence of second-order tensors during inflation (kb survey F1 L63-64, marked TO VERIFY).",
+    "core: none from this review."
+   ]
+  },
+  "A-emd-pbh:lead": {
+   "paused": false,
+   "summary": "I applied the fresh check's corrections and queued what the cards need. The resolution tests show that the initial data are a large part of the spherical member's lateness. Whether the evolution adds its own delay is still open: the Newtonian runs and the P2p card member that decide it have not finished. G2 stays not passed; condition (c) is not judged (decision 0061 item 7).\n\nCard queue:\n- q0124 (RR1) stopped at its one-segment cap after reaching t = 166.56. I continued it in place as q0138 (3 segments) and marked q0124 done. continue_chain.sh now runs nrpic-queue check-dispatch first.\n- q0126 (RR2) and q0130 (DL) had too few segments. I re-queued them as q0139 (4 segments) and q0140 (3 segments).\n- P2p (spherical peak, twice the particles per direction, core-v0.10) is queued as q0144 at priority 2: about 1-1.5 card-hours, 10-30 GB on /data.\n\nCorrections:\n- DERIVATION_C.md: S1L's c is 1.14-1.57; the S1L-q entry now names the interpolated crossing.\n- P0X now reads 33.5 per cent late for the first-crossing shell and 23.5 for the next. The 27-34 range and the compression reading are withdrawn.\n- The code's own spherical pair gives c = 0.99-1.07, replacing the sum 1.2-1.3.\n- N-P0 refuted my prediction: [3.4, 4.2] t_H predicted, (4.863, 5.041] measured.\n\nEstablished (each with its run):\n- **N-q128** held: crossing at (29.28, 29.87] t_H, so S1L-q's c is 1.37-1.68 (A-20261201-124942-504bda2).\n- **RR3** held both predictions: S1L crosses at (6.19, 6.45] t_H, and no horizon was accepted to t = 75 (0 of 56 searches). S1L's c is now 1.14-1.32, so the unexplained triaxial part is 0.07-0.33 in c (A-20261201-154523-15ee648, reader A-20261201-175652-9864136).\n- **ID2** held both predictions: at twice the mesh the initial-data deposit at the peak is 1.4644 and the r0 = 0.30 shell's exact collapse comes at 53.28, against 56.83 before (A-20261201-182037-14dd0ae).\n- **P2p slice** refuted my prediction (i): at 8 particles per root cell on the same mesh the deposit reaches the continuum (1.4803), and the r0 = 0.30 shell collapses at 46.57 (A-20261201-180611-3441b3f). The exact reference's own 16-17 per cent lateness comes from using one particle per cell when building the initial data.\n- **Smoke test** (A-20261201-172832-0d02a5e): SM1 and SM2 held. v0.10's deposit at t = 0 is identical to v0.6's, so the 1-2 per cent steps at root-cell faces are still there. SM3 failed as written: the steps persist at 8 particles per root cell.\n- Core was asked about those steps, with a follow-up giving the smoke results; G2 OPEN.md, STATUS, HANDOFF, RISKS, REVIEW-wave3 section 19 and the journals are updated and pushed.\n\nFailed or withdrawn:\n- My predictions N-P0, P2p (i) and SM3.\n- I stopped res_id (A-20261201-172359-61173d5) myself once ID2's data were complete; nrpic-run records it as failed, but the data are complete.\n\nCard-hours: 0.38 this session (RR3); 0.83 of q0124's first segment ran before the session started.\n\nStill running on processors: NB (A-20261201-172403-ac06e1b) and N2 (A-20261201-182112-b4bcbab), several hours each; output under scratch/A-emd-pbh/<run_id>/.",
+   "gates_complete": [],
+   "failed": [
+    "N-P0 prediction refuted: [3.4, 4.2] t_H predicted, (4.863, 5.041] measured (A-20261201-125233-f505653)",
+    "P2p (i) refuted: slice crunch of the r0 = 0.30 shell 46.57, predicted 56.8 +- 1.5 (A-20261201-180611-3441b3f)",
+    "SM3 failed as written: P2p's t = 0 deposit at the peak was 1.4795 against the predicted [1.446, 1.462], and the root-face steps did not fall (1.9 and 2.4 per cent)",
+    "q0124 (RR1) stopped at its one-segment cap after reaching t = 166.56; continued in place as q0138",
+    "res_id run A-20261201-172359-61173d5 stopped by me after its ID2 data were complete; nrpic-run records it as failed (exit -15)",
+    "Withdrawn after the check: the P0X addendum's sum 1.2-1.3, the lower end of '27-34 per cent', the compression reading, and DERIVATION_C's S1L entry 1.06"
+   ],
+   "next": [
+    "Judge NB (A-20261201-172403-ac06e1b), N2 (A-20261201-182112-b4bcbab) and P2p (q0144) against the predictions in periodic_threshold JOURNAL 09:22 and 10:06; then split the spherical lateness into its initial-data part (shown to converge) and its evolution part, and only then judge condition (c)",
+    "Read RR1 (q0138: (i)-(iii), and (iv) as an offline finder repeat on 32/16 from the t = 180 restart file), RR2 (q0139) and DL (q0140) as they end",
+    "Condition (a): build the smooth-profile bracket pair on meshes A and B, prediction first; act on core's answer about the deposit steps at root-cell faces"
+   ],
+   "requests_to_orch": [
+    "Once N2 and P2p have ended, a fresh reader for the spherical-lateness reading: the ID2 and P2p slices, N2 and the P2p evolution, so that the cause named for (c) is checked by an agent that did not produce it",
+    "For information: P2p was queued as q0144 under the approval of decision 0061 item 7 (about 1-1.5 card-hours, 10-30 GB on /data). RR2 and DL were re-queued with enough segments as q0139 and q0140, replacing q0126 and q0130"
+   ],
+   "runs_pending": [
+    "q0138 a-rr1-s1lf-cont: RR1 continued in place, A-20261201-123639-06316f0, output scratch/A-emd-pbh/A-20261201-123639-06316f0/",
+    "q0139 a-rr2-s1lq-4seg: RR2 S1L-q to t = 360, registered when dispatched",
+    "q0140 a-dl-faces64-3seg: DL ball with outer faces at 64, registered when dispatched",
+    "q0144 a-p2p-sph2x: P2p spherical member at twice the particles per direction, registered when dispatched",
+    "processors: NB A-20261201-172403-ac06e1b (scratch/A-emd-pbh/A-20261201-172403-ac06e1b/NB/a2/)",
+    "processors: N2 A-20261201-182112-b4bcbab (scratch/A-emd-pbh/A-20261201-182112-b4bcbab/N2/a2/)"
+   ]
+  },
+  "core:multi-field": {
+   "status": "done",
+   "established": [
+    "FIRST, a difference from Track E's specification (SPEC_MULTIFIELD.md section 4, initial slice): taking the metric potential from the adiabatic curvature perturbation R = H sum Pi_I Q_I/P2 is right only on a straight trajectory; R' carries the extra term (2H/P2) Pi'_perp.Q, so on a turning trajectory that slice leaves a first-order Hamiltonian residual proportional to turn rate times entropy perturbation. The code follows my own derivation (journal entry 1.5): Psi = -(4 pi a^2/k^2) sum_I [Pi_I B_I - (Pi_I' + eps1 H Pi_I) A_I] (comoving density), dphi_I = A_I - (Pi_I/H) Psi, dK = 12 pi sum Pi_I dphi_I, dPi_I = B_I - (Pi_I'/H + eps1 Pi_I) Psi - (4 pi Pi_I/H) sum_J Pi_J dphi_J. Tested: odd part of H at t = 0 is 6.1e-9 (two fields), 1.1e-8 (three fields) of the first-order terms. Posted to E (outbox 20261201T182654Z, multi-field-implemented). Everything else of E's spec (M_IJ, sources, three kicks, degrees of freedom) agrees with my derivation.",
+    "Source written on branch core/multi-field (worktree /data/haiyangw/nrpic/wt/core-s8, built on origin/core/noise-tensor and main at batch 50; pushed, HEAD 2bbc068b2; athenak/ final at 1bf92df8f): n = 2 to 4 minimally coupled scalar fields with their stochastic sources. New file athenak/src/scalar_field/scalar_field_multi.cpp; the single-field functions get only branches 'if (nfields > 1)' (lines touched listed in the changelog draft). One n x n mode matrix per shell in the lockstep, one draw per wave vector and quantum mode, n + 6 synthesized fields, kicks of Pi_I, Khat and At_ij, n-field initial slice of id = stochastic, potentials as sum of single-field kinds (table included) plus v_int = bilinear | biquadratic (one case each in two functions to extend). Derivation first: journal entry 1.",
+    "Requirement (a), bytes: with nfields and dump_vars absent the final processor build equals the tensor candidate (scratch/core/exe/core_noise-tensor/athena_cpu): 75 of 75 items of regress_v04.py identical (PASS), 42 output files of 11 scalar decks identical, nfields = 1 given in the deck 4 of 4 files identical (run core-20261201-181426-6e72bf2). 16 files of two multi-field decks identical between the build the tests T1-T12 ran with (7cadfe5) and the final build.",
+    "Requirement (b), draws and restart: quantum mode 1 on degree of freedom 0 (field-1 draws unchanged: u_1^1, I_1, J identical bits with spectator scales 0, 1, 2), quantum modes 2, 3, 4 on 3, 4, 5 (rng::StochasticFieldDof, Python twin rng.stochastic_field_dof); mesh amplitudes of every wave vector agree with the lattice response contracted with the Python twin of the draws to 5e-16 at t = 0 for n = 2, 3, 4. Restart with two fields and the tensor sector: dumps, .modes, .tmodes and the later records of three histories identical bytes (T8, run core-20261201-174305-7cadfe5 read by core-20261201-175955-df49c9e).",
+    "Tests on processors, 32^3, each with prediction first and a figure looked at (run ids and numbers in /data/haiyangw/nrpic/wt/core-s8/tracks/core/interfaces/multi_field.md section 7): T1 wave of two test fields orders 5.86/5.89, field 1 identical bits; T2 two free fields in de Sitter: lockstep vs exact 1.11e-4, mesh vs lattice response 2.7e-5/2.9e-5, correlation inside 3/sqrt(count) at all shells, J fields exactly 0; T3 bilinear coupling: vs U = O V O^T 1.12e-4, mesh 3.1e-5, expected correlation -0.51..-0.35 reproduced within 3.1e-4; T4 spectator beside the inflaton: reduction to the single-field path 5.6e-7 (phi), 1.7e-6 (Pi), second-order ratio 4.0000, E's M1 at 1.4e-3 of its bound, M7 variance ratio 1.00014; T5 two rolling fields coupled through gravity: gauge-invariant Q_I of the mesh vs lockstep 5.1e-5/5.2e-5 at every dump (bare dphi off by up to 32 per cent), lockstep vs independent SciPy integration 1.11e-4 (13 per cent with M_12 = 0); T13 the same through a turn (rate up to 0.165 H) to 9.6 e-folds: Q_I 5.3e-5, growth of the curvature shell power within 1.1e-4 of the linear one; T6 constraints: odd parts 6.1e-9 (H), 2.3e-9 (M) at t = 0, even parts scale as 0.2500-0.2507; T7 step orders 4.03-4.09; T9/T14 tensor sector beside two fields: gtTF 6.7e-5, At 7.8e-4 with shells and 6.1e-5 (1.3e-6 at the end) with lattice, .tmodes and .modes independent of each other in bytes; T10 potentials (bilinear, biquadratic, table) vs independent integration 7e-8; T11 level 1 within 4.2e-5 of level 0; T12/T17 five stops with messages (non-periodic, noise_level = 2, noise = power, id = plane, statically refined mesh).",
+    "Added after the first report to orch and E, since time was left: T15 three mixed fields and four free fields in de Sitter space: mesh vs lattice response 2.7e-5 to 3.2e-5 (three) and 2.7e-5 to 4.3e-5 (four), cross power of every pair within 3.5e-4/4.2e-4, lockstep vs exact 1.13e-4 (runs core-20261201-182918-cde81c1, read core-20261201-183341-1798b4e). T16 three rolling fields coupled through gravity (eps1 0.045, off-diagonal mass matrix -0.034, -0.014, -0.092): Q_I vs lockstep 5.4e-5, 5.5e-5, 6.8e-5, lockstep vs SciPy 1.11e-4, odd constraint parts 1.1e-8 (H), 3.9e-9 (M) at t = 0 and at most 5.0e-5, 1.3e-4 later (runs core-20261201-183752-cec4046, read core-20261201-184214-84f31ba). T17 stop on a refined mesh: exit 1 with the message, no output (run core-20261201-184349-ac20107).",
+    "Lean dump, separate commit 32d933586: <scalar_field> dump_vars = name, ... writes exactly the named variables (one or several fields), default unchanged; every column byte-identical to the full dump's at 3 dumps each (9 of 38 and 5 of 37 variables; 2.36 MB against 9.96 MB), read_dump reads it. The window form 1/(1+exp(-2x)) is NOT adopted: it changes bits at 17879 of 41984 window arguments of the release decks and at 62 of 64 shells of a slice (run core-20261201-181426-6e72bf2), so the source keeps (1+tanh x)/2 as the task ruled.",
+    "Executables published in the new directory /data/haiyangw/nrpic/scratch/core/exe/core_multi-field/ (athena_gpu, athena_cpu, COMMIT = 1bf92df8f98b6f5c1e630c6ba472a00db36d69c9, SHA256SUMS verified, READY with every new option, examples/ with 20 decks and mode files incl. the lean-dump deck and the decks of three and four fields); published athena_cpu smoke-tested on two example decks. Card check queued as ONE entry q0145 (label core-mf-card, priority 2, list tracks/core/analysis/multi_field/card.list with six cases, predictions K1-K5 in journal entry 6); state at return: waiting (five jobs of the account in Slurm).",
+    "Posts sent with nrpic-ctx: to E-stoch-inf (multi-field-implemented: the slice difference first, status of M0-M8 on core's decks, mode-file format, remarks on M2 and M5; multi-field-three-four-fields) and to orch (multi-field-branch-ready, multi-field-three-four-fields). Worktree clean, branch pushed (HEAD equals origin/core/multi-field), no local run of mine is running. All runs wrote under /data/haiyangw/nrpic/scratch/core/ (the /data disk; the largest run about 0.2 GB, the published directory 0.4 GB); nothing deleted."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field_multi.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field.hpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field_noise.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field_slice.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field_io.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field_diag.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/pgen/nrpic/scalar_field_tests.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/utils/rng_mesh.hpp",
+    "/data/haiyangw/nrpic/wt/core-s8/python/nrpic/sf_multi.py",
+    "/data/haiyangw/nrpic/wt/core-s8/python/nrpic/rng.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/interfaces/multi_field.md",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/interfaces/CHANGELOG-multi-field-draft.md",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/JOURNAL-multi-field.md",
+    "/data/haiyangw/nrpic/wt/core-s8/problems/scalar/mf_desitter.athinput",
+    "/data/haiyangw/nrpic/wt/core-s8/problems/scalar/mf_spectator.athinput",
+    "/data/haiyangw/nrpic/wt/core-s8/problems/scalar/mf_double_quadratic.athinput",
+    "/data/haiyangw/nrpic/wt/core-s8/problems/scalar/mf_wave.athinput",
+    "/data/haiyangw/nrpic/wt/core-s8/problems/scalar/mf_desitter3.athinput",
+    "/data/haiyangw/nrpic/wt/core-s8/problems/scalar/mf_desitter4.athinput",
+    "/data/haiyangw/nrpic/wt/core-s8/problems/scalar/mf_triple_quadratic.athinput",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/multi_field/make_cases.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/multi_field/mf_runs.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/multi_field/mf_read.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/multi_field/mf_bytes.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/multi_field/mf_card.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/multi_field/card.list",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/multi_field/publish.sh",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/multi_field/READY.txt",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/outbox/20261201T182654Z__to-E-stoch-inf__multi-field-implemented.md",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/outbox/20261201T182655Z__to-orch__multi-field-branch-ready.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_multi-field/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_multi-field/athena_gpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_multi-field/athena_cpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_multi-field/COMMIT",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_multi-field/SHA256SUMS",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-184214-84f31ba/fig_t16_three_rolling.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-183341-1798b4e/fig_t15_three_fields.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261201-181426-6e72bf2/fig_t0_bytes.png"
+   ],
+   "failed_or_open": [
+    "Card check PENDING: queue entry q0145 (core-mf-card, priority 2) was waiting when I returned; the card build compiled and has never run, so nothing is verified on cards. To judge: when 'harness/bin/nrpic-queue show q0145' gives a run id, close the run and run tracks/core/analysis/multi_field/mf_card.py (registered) with --card <run dir> --cpu /data/haiyangw/nrpic/scratch/core/core-20261201-174305-7cadfe5 against K1-K5 of journal entry 6. mf_card.py has never run on card output: expect small fixes of paths.",
+    "Predictions that FAILED as written (each recorded in the journal with the run that tested its explanation; none points at the n-field equations): second-order ratio at mode scales 2/1 (differences of 1e-14, rounding; 4.0000 at scales 200/100); E's M2 bound 5e-3 at every shell (7.6e-3 at the top shell k h = pi/2 against the continuum reference, 3.9e-4 against the lattice reference); T6 bound 1e-5 on the odd constraint parts during the run (4.6e-5 H, 1.3e-4 M, the same size as the single-field release on its own deck: 5.9e-5, 1.27e-4) and the rms of one run as a test of second order; T9 At_ij ratio 3e-4 (7.8e-4 with shells, a property of the continuum k^2); T14 bound 5e-5 exceeded by 1.2x at one early record; T13 'growth 3.5 to 5.5 for every shell' (true of the expectation 4.40-4.75, shells of one realisation 1.84-9.97); T15 'three different sizes' of correlation (pairs 12 and 13 are alike); T16 'more than one per cent' against the diagonal mass matrix at the first dump (0.88 per cent, 12.9 at the end).",
+    "Not done, stops with a message: sources and slice with local coefficients (noise_level = 2, noise_mode_eq = mesh) and noise_background_eq = evolved for several fields; refined meshes; non-periodic boxes; several MPI ranks (the module's own stop; no MPI build of this branch was made, so that stop has no run).",
+    "Not run: four fields with rolling backgrounds (four fields tested with V_IJ only, three with the coupling through gravity); Track E's own decks M4 (turn 2 to 4 e-folds after the last crossing) and M8 (128^3) as E wrote them; a second agent has not checked the result.",
+    "Not done: mesh outputs '<output> variable = sf' of fields 2..n; a curved field-space metric; more than four fields (kSfMaxFields = 4); the profile of one cycle.",
+    "Byte test coverage: two of the thirteen scalar release decks (flrw_dust_field, noise_ms) stop at start in BOTH builds because their input files (particles.nrp, modes.txt) are not in the tree, so no file was compared for them; the first byte-test run core-20261201-180905-7acb765 and the first T17 run core-20261201-184330-a612efe failed on my own test decks and are on record without a result.",
+    "Known limits stated in READY: on a 32^3 deck with nmax2 = 64 the top shells differ from a continuum reference by up to 0.8 per cent in power (stencil); the odd constraint residual of about 5e-5 (H) and 1.3e-4 (M) while the top shells enter is inherited from the single-field release, not cured here.",
+    "tracks/core/STATUS.md and HANDOFF.md of core's lead are not edited by this slot; the handoff for a reader with no memory is at the end of entry 10 and in entry 15 of /data/haiyangw/nrpic/wt/core-s8/tracks/core/JOURNAL-multi-field.md."
+   ],
+   "commits": [
+    "7b268ca15 Several scalar fields with their stochastic sources: derivation, source (scalar_field_multi.cpp and hooks), Python reference, decks, predictions",
+    "7cadfe584 multi-field: tensor mode file on the two-field background and the regenerated deck (source state of tests T1-T12)",
+    "32d933586 Lean dump of the scalar field: <scalar_field> dump_vars names the variables a dump writes (separate commit)",
+    "1bf92df8f Stop of id = plane with several fields before the single field's own check (final state of athenak/; COMMIT of the published executables)",
+    "912e8c87b multi-field journal entry 8: outcomes of T1 to T12 with the failed predictions and the discriminating runs",
+    "b1d6351c7 multi-field journal entry 10: bytes PASS (75 of 75, 42 deck files, nfields = 1), lean dump columns identical, T13 through the turn held; handoff",
+    "10d0973d2 multi-field interface text: what is tested with run ids, lines touched, what is not done; card check queued (q0145)",
+    "830a0334c core(ctx): info to E-stoch-inf: multi-field-implemented",
+    "71965be07 core(ctx): info to orch: multi-field-branch-ready",
+    "3fcee79f0 multi-field T15 held: three mixed and four free fields in de Sitter space against the lattice response",
+    "a612efe27 multi-field T16 held: three rolling fields coupled through gravity, Q_I against the lockstep at 5e-5 to 7e-5",
+    "dbdbebb44 multi-field: T17 held (stop on a refined mesh); interface text, changelog draft, READY and examples for three and four fields",
+    "4eb22b6d5 core(ctx): info to E-stoch-inf: multi-field-three-four-fields",
+    "483450caf core(ctx): info to orch: multi-field-three-four-fields",
+    "2bbc068b2 multi-field journal: time of entry 15 (HEAD of core/multi-field, pushed)"
+   ],
+   "requests": [
+    "To Track E: check the slice formula (Psi from the comoving density, not from the adiabatic R) against your reference on a turning trajectory; it is the one place where the code departs from SPEC_MULTIFIELD.md section 4.",
+    "To Track E: state M5 on the even parts of H - <H> and M_i of runs with mode scales +s and -s (rms of one run does not show second order on a 32^3 mesh), and M2 at every shell against a reference with the k^2 of the mesh stencil or with k_max h below about 1.2; compare growth through a turn with the realisation's own linear field, not shell by shell with the expectation.",
+    "To Track E: run your own decks M4 and M8 and the independent check with the executables in /data/haiyangw/nrpic/scratch/core/exe/core_multi-field/ (scouting only until the card check q0145 is judged).",
+    "To orch and the release clerk: coord/INTERFACES/rng.md section 6.2 needs a row '3, 4, 5: a_n^alpha of quantum modes 2, 3, 4 of <scalar_field> nfields > 1 (StochasticFieldDof)'; merge core/multi-field after core/noise-tensor using the lines-touched list at the end of /data/haiyangw/nrpic/wt/core-s8/tracks/core/interfaces/CHANGELOG-multi-field-draft.md (proposed section core-v0.12).",
+    "To orch: a later slot has to judge the card check q0145 with mf_card.py (journal handoff says how), and, if wanted, run four rolling fields and build an MPI executable to exercise the stop on several ranks."
+   ]
+  },
+  "E-stoch-inf:lead": {
+   "paused": false,
+   "summary": "Track E lead, batch 49 (2026-12-01, 10:46-11:16 PST). Everything is committed and pushed to track/E-stoch-inf (last commit 9f2030b70).\n\n1. q0137 (the T8/T9 tensor rows) is closed and read. It ran on the card build of core/noise-tensor before core's q0136, used 0.11 card-hours and wrote 8.55 GB. The analysis is E-20261201-185141-cfbc687, using the new reader tensor/check/t8card.py; I looked at the figures.\n   - T8(a) held: 7.1e-6 against a bound of 1e-3.\n   - T8(c) held: median r/(16 eps1) is 0.9849 against 0.983 +- 0.01.\n   - T9(b) held: 1.2e-6.\n   - T8(b): 7 of 854 shells lie beyond 3 sigma, all upward, none beyond 5.\n   - T9(c) fails as written: H ratio 29.1, M ratio 9.26. Under amendment A7, H holds where A7 applies; M fails (9.26 > 3) and its cause is open.\n   - On the card build itself: the tensor amplitudes, the ratio and the unchanged scalar spectrum agree with the references as they did on processors. This is not core's release condition (a).\n2. The plan review is answered. I recomputed its blocking items B1-B4 with my own code (E-20261201-185650-d54361a, files in stage/review49) and all were confirmed. future/PLAN.md has a new section 6 with dated amendments A-B1 to A-B5, S1-S9 and the order of the first round; the earlier wording is kept.\n3. The first round is queued at priority 2, with predictions written first in future/round1/JOURNAL.md entry 1. A processor start-up test of the decks on the release passed (E-20261201-190001-7106d73).\n   - q0147 E-f1-amp128, q0148 E-f3c-seeds128 and q0149 E-f1-mesh256s run on release core-v0.10.\n   - q0146 E-f1t-half128 is scouting on the noise-tensor branch build.\n   - Together they request 2.1 card-hours and write about 59 GB to /data. All four are waiting.\n   - F4 and F8 get no card runs until their processor groundwork exists (F4.1 deck and tests; F8 design note and a 32^3 feasibility run).\n4. Note R21 (E-20261201-190515-3c07e93): paper B's amplitudes are now worded as ruling 0061 item 2 says, and a new Sec. VII on the tensor sources has its figure and ledger table. 39 pages, 4.8 MB; pages 1, 18 and 19 read.\n5. The G3 full checksum pass (PID 2835876) is still reading after 2 h 38 min; I did not wait for it. The verifier lists are in stage/G3/VERIFIER_LIST.md and stage/G2T/VERIFIER_LIST.md.\n6. Core's two several-fields messages are acknowledged and answered. Track E will apply the review's B5 tests in its own check of core/multi-field, since core started that work before the tests were amended.\n\nGates: G0, G1 and G2 are passed. G3 is missing its committed checksum pass and the fresh verifier. G2T needs the release core-v0.11 and a fresh verifier. I do not pass any gate myself.\n\nCard-hours: I ran no card jobs myself; q0137 used 0.11.",
+   "gates_complete": [],
+   "failed": [
+    "T8(b) prediction 'about 2 shells beyond 3 sigma' failed: 7 of 854, all upward, none beyond 5 (E-20261201-185141-cfbc687)",
+    "T9(c) size predictions failed: H ratio 29.1 (predicted 3-10), M ratio 9.26 (predicted about 2); T9(c) fails as written, and M also fails amendment A7 (9.26 > 3); cause open (RISKS R51)",
+    "T8(a) per-mode maximum 4.1e-3 slightly above the predicted 'at most 4e-3' (still inside the 2e-2 bound)",
+    "LR49-1: my own symbol check lost precision at theta <= 0.025 (O(1) terms cancel), a defect of my test and not of the review's claim",
+    "LR49-3: STOLAS maximum at 3.14 k0, not the 3.07 k0 I predicted from the plan; PLAN F4.1 corrected"
+   ],
+   "next": [
+    "Commit the G3 full checksum pass once PID 2835876 ends (about 14:30 PST): stage/G3/VERIFY_RESULTS.md and .json, then nrpic-stage report; then send the fresh G3 verifier with stage/G3/VERIFIER_LIST.md",
+    "Read q0146-q0149 when they end, using future/round1 predictions entry 1 (write the F1 pair reader and its analytic test first); queue E-f1-mesh256h when a slot frees; meanwhile on processors: F3 256^3 reading, F4.1 deck and tests, F8 design note and 32^3 feasibility run, F11 reader",
+    "Independent check of core/multi-field with the review's B5 tests, plus a derivation of core's initial slice; on release core-v0.11, the G2T fresh verifier (stage/G2T/VERIFIER_LIST.md), a T9(a) reader for the inflection deck, and a 128^3 processor twin to find the cause of the T9(c) M excess"
+   ],
+   "requests_to_orch": [
+    "Assign the fresh verifier of G3 once the full checksum pass is committed (decision 0061 item 6); its list is stage/G3/VERIFIER_LIST.md",
+    "Assign the fresh verifier of the G2T addendum on release core-v0.11 when it exists; its list is stage/G2T/VERIFIER_LIST.md",
+    "Note that core started the several-fields work (slot 8) before the review's B5 changes to SPEC_MULTIFIELD; Track E covers this in its own check (outbox multi-field-check-plan)"
+   ],
+   "runs_pending": [
+    "q0146 E-f1t-half128 (waiting; scouting on the branch build scratch/core/exe/core_noise-tensor; output under scratch/E-stoch-inf/<run id>/; read by future/round1)",
+    "q0147 E-f1-amp128 (waiting; release v0.10; read by future/round1)",
+    "q0148 E-f3c-seeds128 (waiting; release v0.10; read by future/round1 with future/plan/f3/momsplit.py)",
+    "q0149 E-f1-mesh256s (waiting; release v0.10; read by future/round1)",
+    "Local process PID 2835876: nrpic-stage verify E-stoch-inf G3 --full (started 08:35 PST, expected end about 14:30); log scratch/E-stoch-inf/tmp/b48/verify_full_G3.log; writes tracks/E-stoch-inf/stage/G3/VERIFY_RESULTS.md and .json",
+    "core's q0136 core-nt-card (job 6012, pending in Slurm) decides release core-v0.11"
+   ]
+  }
+ }
+}

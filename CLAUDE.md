@@ -5,6 +5,10 @@ track sheets), `coord/DECISIONS/` (what is decided), `harness/RULES.md` (command
 brief `einstein_vlasov_pic_cosmology_agent_brief.en.md` (read by the line ranges printed
 at its top; never read it whole).
 
+On the NCSA Delta cluster (decision 0087): read `HANDOFF-DELTA.md` next. There the section
+"Machine (`anta`)" below and every path `/data/haiyangw/nrpic/...` do not apply; its sections
+3 to 5 replace them, and its section 6 holds the tests of the port, fixed before any run there.
+
 ## What exists (do not rebuild it)
 
 | Capability | Where | Evidence |

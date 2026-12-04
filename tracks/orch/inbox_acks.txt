@@ -272,3 +272,6 @@ tracks/A-emd-pbh/outbox/20261203T030740Z__to-orch__b72-spread-pair-cut-rulings.m
 tracks/core/outbox/20261203T033423Z__to-orch__v013-held-for-ruling-five-checks.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
 tracks/B-emd-gw/outbox/20261203T034016Z__to-orch__b72-m8-read-pm-leg-running.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
 tracks/core/outbox/20261203T042409Z__to-orch__v013-released-by-0083.md	2026-12-03T04:47:53Z	batch 73 read; release core-v0.13 made; decision 0084
+tracks/A-emd-pbh/outbox/20261203T222532Z__to-orch__b74-fresh-reader-spread-pair-risk81.md	2026-12-04T01:17:33Z	batch 74 read; rulings in decision 0086
+tracks/kb/outbox/20261203T224148Z__to-orch__novelty-f1-f2-verdicts.md	2026-12-04T01:17:33Z	batch 74 read; rulings in decision 0086
+tracks/core/outbox/20261204T011417Z__to-orch__sf-mpi-done-card-pending.md	2026-12-04T01:17:33Z	batch 74 read; rulings in decision 0086

@@ -1,0 +1,335 @@
+[
+ {
+  "label": "core:merge-v0.4",
+  "r": {
+   "status": "done",
+   "established": [
+    "Release candidate core-v0.4 is complete and pushed (origin/core/nrpic = 961adf48). /data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.4.md begins exactly: 'RELEASE core-v0.4 f93231854cf038db56bd8c37a47c39c2ba6b1f14 REGRESSION PASS'. The source commit f9323185 is the last commit that changes athenak/, python/, problems/ or scripts/; later commits add records and merge main (git diff f9323185 HEAD ",
+    "All seven wave-2 branches are merged, one merge commit each, and none is left out: requests-b 3ab47062, gauge 120aa7cf, scalar-2 54dc527e, clump-curvature e2498da4, id-solver de42b294, requests-adf 7b0fcf27, collisions-2 f9323185. The first session (cut at 22:34Z on 2026-11-20) made the merges, the review and both builds; this session continued from there and redid none of it. I also merged the la",
+    "Byte regression on processors against release core-v0.3, twelve set-ups of wave 1, new options absent: PASS (run core-20261120-221607-4985804). 75 compared items: 62 identical, 8 restart files differing only in the 36 never-set header bytes, 5 files differing only in last_time lines of the embedded parameter dump, none other. Figure looked at: scratch/core/core-20261121-030235-cc329f5/fig_regress_",
+    "Quick test of every merged branch on processors, merged executable against the branch's published executable, byte for byte: PASS (run core-20261121-025955-bd47414). 40 files written by AthenaK: 38 identical, 2 differing in last_time lines only, none other; 13 numbers inside the bands taken from the READY files. Figure looked at: scratch/core/core-20261121-031018-6759268/fig_quick_v04.png.",
+    "The first session's quick-test run core-20261120-222724-75e323c is closed as failed and stays on record. Its FAIL came from the driver comparing clump/particles.json, a record of the particle generator that holds the run-directory name; every file AthenaK wrote had the same bytes then as in the rerun. The driver now lists preparation products before AthenaK starts and reports them separately."
+   ],
+   "open": [
+    "Prediction that failed as written: the first session's bound 'oblique-wave error norms to 1e-12 relative between card and processor' measured 1.7e-6 (16 cells) and 8.1e-5 (32 cells). The error norm is 5e-11 and 6e-12 on fields of order one; the absolute bound I wrote before the job ran (1e-14) held.",
+    "My own bound of 1e-10 on the clump's constraint norms at t = 0 (card against processor) is not tested by the file I named, which prints six digits (equal in all six). The 16-digit particle history replaces it: 5.0e-14 at t = 0, 6.1e-11 after one step.",
+    "The quick test's 'order' of the oblique wave is 3.17 from 16 to 32 cells, not 6. The requests-b package reports an amplitude-squared part that does not fall with resolution, which would explain it [JUDGEMENT, not tested here]. That number only shows the generator and its error file work; it does not",
+    "No two new capabilities were run together (for example id_solve with moving clumps, coll_energy with lapse_leak, accretion diagnostics with collisions). The capability tests of the packages and the verification ladder were not rerun on the merged executables. The release rests on the byte regression",
+    "READY example inputs that no run of the merged executable has started: ball_leak, es_gauge, restart_schedule (the restart after a stop), newton_point_mass_periodic, clump_puncture, jeans_mc, idsolve/ball, idsolve/torus, accretion_tracker, and the option waveform_at_new_time."
+   ],
+   "requests": [
+    "Release clerk / orch: merge core/nrpic into main, tag core-v0.4 (source commit f93231854cf038db56bd8c37a47c39c2ba6b1f14, or the merge on main: the source trees are the same), build .work/build_{gpu,cpu}_v04, and copy the interface documents named in ",
+    "Release clerk / orch: announce to all owners the corrections that act without an option (CHANGELOG.md, section core-v0.4). Tracks that compare with core-v0.3 runs will see tracers with m = 0 on the mesh metric move as timelike particles, restart file",
+    "orch: add a core-v0.4 row to 'What exists' in CLAUDE.md and name the release executables once they are built. Until then scratch/core/exe/core_nrpic_v04/ is the merged state for scouting runs.",
+    "Next core session (core-v0.5): reuse tracks/core/analysis/release/{regress,quick,more,card}_v04.py with core-v0.4 as the base and the examples of the nine wave-3a READY files. Take into the source at that merge: the particles.hpp comment (columns 32 "
+   ]
+  }
+ },
+ {
+  "label": "core:clerk-v0.4",
+  "r": {
+   "status": "done",
+   "established": [
+    "Release core-v0.4 is merged into main, tagged, built and announced. The pause flag locks/PAUSE was absent at every check.",
+    "Precondition met: the first line of tracks/core/RELEASE-v0.4.md on core/nrpic reads 'RELEASE core-v0.4 f93231854cf038db56bd8c37a47c39c2ba6b1f14 REGRESSION PASS'. Between that commit and the tip 961adf48 there is no change under athenak, python, problems or scripts.",
+    "(1) git merge --no-ff --no-edit core/nrpic on main merged cleanly with no conflict. Merge commit fa5ee8bc. git diff f9323185 HEAD -- athenak is empty.",
+    "(2) Annotated tag core-v0.4 points at f93231854cf038db56bd8c37a47c39c2ba6b1f14 (tag object 730473dd). Its message lists what the seven wave-2 branches add. main and the tag are pushed to origin, which now has refs/tags/core-v0.4.",
+    "(3) Both release builds ran in the background with JOBS=3 each (6 cores in total), built from the main checkout's athenak, which equals core-v0.4. The athenak tree was clean before and after the builds. Kokkos is 6739bc62."
+   ],
+   "open": [
+    "No run has compared the new release builds with core's candidate executables. The checksums differ, as core predicted for the processor build. I did not register this comparison as a run because this task forbids running simulations. Core's RELEASE file recommends regress_v04.py and quick_v04.py wit",
+    "harness/RULES.md lines 228-229 still say the machine file's defaults are the core-v0.3 builds. RULES.md is outside the release clerk's write scope, so the harness helper or the orchestrator should update those two lines to .work/build_{gpu,cpu}_v04.",
+    "Core's RELEASE file lists REQUESTS_B.md and REQUESTS_ADF.md among the documents to copy, but they are request triage, so I followed the task and did not copy them. They reach main through the merge, under tracks/core/interfaces/, and the CLAUDE.md row and the announcement point to them there.",
+    "The commit 66254fe4 made by nrpic-ctx post has no Co-Authored-By line (the command writes its own message; I did not pass --trailer). It is pushed and was not rewritten.",
+    "Changing anta.sh changes the environment hash that every later run manifest records. Runs registered from now on carry the new hash. This is expected, not a defect."
+   ],
+   "requests": [
+    "Harness helper or orchestrator: update harness/RULES.md lines 228-229 to name the core-v0.4 default executables.",
+    "Core or orchestrator: register a byte-regression run of the release builds .work/build_cpu_v04/src/athena (and a short card case for .work/build_gpu_v04/src/athena) against the candidate, using regress_v04.py and quick_v04.py, to close the checksum g",
+    "Orchestrator: decide whether REQUESTS_B.md and REQUESTS_ADF.md should also be copied into coord/INTERFACES/, as core's RELEASE file proposes. Both describe options of the requests-b and requests-adf branches."
+   ]
+  }
+ },
+ {
+  "label": "core:omp",
+  "r": {
+   "status": "done",
+   "established": [
+    "Package omp (threaded processor build) is closed on branch core/build-openmp, pushed at 983351aa. Source of the tree is unchanged since a9c34e7a (2026-11-19), so the regression P0 against release core-v0.3 (13 cases byte-identical with the serial build, runs core-20261119-154940-1c3e906 and core-20261119-155520-0bc529f) stands. No card time was used this session; the package used 0.014 of its one ",
+    "[VERIFIED] Restarts under threads are exact (P16, run core-20261121-030132-89a7c84, figure tracks/core/omp/figs/restart_threads.png): a run continued from the restart file written half way equals the uninterrupted run in every datum at one thread and at four threads with deposit_threads = private (east with Z4c: 10 of 10 files; Newtonian mode: 7 of 7); with atomic additions at four threads the lar",
+    "[VERIFIED] The thread dependence of the gas multigrid is the rounding of the plain sum of the volume mean in Multigrid::CalculateAverage (athenak/src/multigrid/multigrid.cpp 763-815), not a race (P15, run core-20261121-030052-6acdca9, figure tracks/core/omp/figs/mg_cause.png). With the sum taken in a fixed order (diagnostic executable outside the tree) every printed defect is the same at 1, 2, 4 a",
+    "[VERIFIED] Six threads, the limit per session since decision 0019, on 2026-11-20 (seconds per step; six over one thread; one A100 over six threads): puncture on a refined mesh 15.68 (5.8; 90), cluster with 1e5 particles 20.10 (5.8; 72), 64^3 cosmology box with 2.1e6 particles 8.86 (5.5; 74), periodic Newtonian 128^3 box 0.929 (4.4; 11.9), isolated Newtonian collapse 0.409 (5.4; 0.63). Runs core-20",
+    "[VERIFIED] The Newtonian mode splits: for the periodic box one A100 is 11.9 times six threads (0.078 against 0.93 s per step); with isolated boundaries six threads are 1.6 times faster than the card's logged step (0.409 against 0.65 s per step of run core-20261115-120028-fee90ca, 128^3, 137 376 particles). The card was not rerun on the same day, and the steps here took 10 to 12 V cycles against th"
+   ],
+   "open": [
+    "Not tested: MPI together with threads; adaptive refinement under threads; restarts of refined meshes, of runs with collisions, or at another thread count than the run that wrote the file; unbound placement at 32 and 64 threads.",
+    "The card executable of this branch (athena_gpu) has run only the two deposit cases dep and east (agreement with one processor thread to 5.8e-13); nothing else.",
+    "The 16-, 32- and 64-thread series exists only for the loaded machine of 2026-11-19 (load 97 to 157); it cannot be repeated on a quiet machine under the six-core limit, and its absolute times are about twice those of a quiet machine. Its ratios (13 to 14 at 16 threads) stand as ratios of that day.",
+    "Unmeasured on a card: particles without Z4c (collision boxes, geodesics, deposit tests) and the scalar field without particles. The isolated Newtonian collapse was not rerun on a card on the same day; its 0.65 s per step is the log of 2026-11-15.",
+    "Unknown: what held back the afternoon's one-thread puncture run (131.9 against 90.8 s per step alone). It is not a general cost of running side by side, since the cluster case is equally fast either way. One-thread times on this shared machine could not be predicted to better than 30 to 45 per cent,"
+   ],
+   "requests": [
+    "To core's lead: merge core/build-openmp into core/nrpic (small hooks only; lines listed under established). Decide on the proposal of threaded_build.md section 7: an option that makes Multigrid::CalculateAverage sum in a fixed order with compensation",
+    "To the orchestrator: CLAUDE.md contradicts itself on the processor limit: 'at most 16 at a time per session' under Machine and 'at most 6 cores per session' under Pause flag, restarts, load. Also a question, not a licence: nrpic-run counts the 16 cor",
+    "To the orchestrator: when the interface documents are copied to coord/INTERFACES for the next release, take the current tracks/core/interfaces/threaded_build.md; the version of 2026-11-19 carries the two withdrawn statements.",
+    "To tracks D-bh-dress, A-emd-pbh and all: read the correction messages tracks/core/outbox/20261121T032347Z__* on core/build-openmp. Track D's long periodic infall runs belong on a card (11.9 times six threads), not on processors as my answer of 2026-1"
+   ]
+  }
+ },
+ {
+  "label": "core:cosmo-amr",
+  "r": {
+   "status": "partial",
+   "established": [
+    "State found and closed: the package was complete except for T10e (finished unattended, unjudged) and T10c (not submitted). Both are now judged. Judging T10e exposed a defect in a delivered option, which I corrected, retested and republished. Everything is committed and pushed: origin/core/cosmo-amr = bb360ef2. One card job is still pending (see open items), so status is partial.",
+    "T10e (run core-20261120-222729-6cfac05, processors, S1 data to t = 3.5) [VERIFIED]: the constraint jump after the first regrid of the scouting run belongs to <particles> deposit_fine_shape with the linear cloud. Largest relative Hamiltonian constraint: no refinement 0.020; lapse ladder with fine shape 0.0099, 0.066, 0.159 at three consecutive cycles near t = 2.946 (20 cycles after the regrid, mesh",
+    "Defect found (T17, run core-20261121-030438-e52cdb3) [VERIFIED]: in the executables published 2026-11-19 (source 3c44b74), deposit_fine_shape with deposit_shape = cic used the tent's slopes (+1, -1) per lattice cell. The slope flips when the particle passes the centre of a cell, so a quarter of the particle changes its leaf cell at once (leaf shares 0.625, 0.375 become 0.375, 0.625). Quadratic and",
+    "Source corrected, commit 1548d49, athenak/src/particles/nrpic.cpp only: new function NrpicTentCdf before NrpicDepositSources; inside NrpicDepositSources five lines after fine_shape (fine_lin, nx, ns), sdl, the loop header over lattice cells (ns, nx, own), two continue lines, and the fine-shape branch. For the linear cloud a leaf cell now gets the integral of the assignment function over it, shifte",
+    "Tests of the corrected source on processors (build .work/build_cpu_b, sha256 0ea4080b...) [VERIFIED]: T17b (core-20261121-030910-0c046a7) continuous, shares equal the integral form to 9.4e-16, smallest share -1/16. T19c (core-20261121-031446-5b1fdcd) rms departure from a smooth density at 8 and 16 root cells per wavelength: integral form 0.0061 to 0.0016 (second order), uniform spreading 0.041 to "
+   ],
+   "open": [
+    "PENDING card job, not waited for: run core-20261121-033223-e1d596b, Slurm job 4763 (0.2 card-hours asked; the queue gave 2026-11-21 06:15 UTC as its start). It holds T14b (card check of the new card executable on seven decks of T2b and T9b) and T10g (the scouting run from t = 0 with the corrected de",
+    "The scouting run T10b and its restart T10c were made with the defective deposit, so their history after t = 2.9 carries it. The repeat is T10g (pending). The two surfaces of T10c lie in a region violating the Hamiltonian constraint at order one; a horizon in a state that satisfies the constraints is",
+    "Failed predictions, all on record in the journal: T10e (uniform spreading would show the same jump: it shows none); T19 and T19b (convergence orders with 1 and 4 particles per cell: the lattice modulation through the cloud dominates, which I left out and then bounded wrongly; T19c with 16 particles ",
+    "Not separated: after t = 3 of S1 both spreadings leave the largest relative constraint at about twice the unrefined run (0.036, 0.039 against 0.020); the source filter at each level's cell size is a judgement, not tested here.",
+    "Not separated: the T10c restart on a card agrees with the uninterrupted run only to 2e-6 to 1e-2 after 32 cycles (processor restarts in T11: round-off). Whether that is the restart or the card's run-to-run difference in a stretch that amplifies it was not tested."
+   ],
+   "requests": [
+    "Core lead, merge: take the tip of core/cosmo-amr (source 1548d49), not 3c44b74. The only source change since is in athenak/src/particles/nrpic.cpp: new function NrpicTentCdf before NrpicDepositSources and, inside it, five lines after fine_shape, sdl,",
+    "Next session of this package: close the pending card job core-20261121-033223-e1d596b (Slurm 4763): nrpic-run finish, then t14_card.py, t10_scout.py and t10c_finder.py as registered local runs (commands in the last journal entry); judge against the p",
+    "Core lead, shared file athenak/src/particles/nrpic_io.cpp: the particle restart file stores the previous sources for all max_nmb_per_rank MeshBlocks (2.23 GB per file at a limit of 2000 with 64 blocks on the mesh). Write only the MeshBlocks that exis",
+    "Core lead, shared files: an excision threshold relative to the mean lapse (alpha_exc is absolute; in the conformal-time gauge the lapse is of order a, so 0.3 acts only at 0.007 of the mean at a = 45)."
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:g1close",
+  "r": {
+   "status": "done",
+   "established": [
+    "Every correction in VERIFIER.md (run A-20261119-142905-c813c01) was checked at its source in run A-20261120-222454-d16dbc6, then applied or partly rebutted in commit 2c115cb1 (an earlier session of this package). Findings 1, 2, 3 and 5 are confirmed. Section 4 item 2 is right that the sentence is wrong, but its proposed replacement is too narrow: 9 of the 14 scan points lie in the +2.2e-4 to +6.3e",
+    "Wave-1 output integrity (finding 7): run A-20261120-222620-0304d9d lists sha256 for the 55 files in the 7 run directories that had no sha256sums.txt. The 8 directories that do have one verify with 0 mismatches. Nothing in the listed directories was changed. note/scripts/common.py now checks inputs against this listing, and the run is cited in stage/G1/EVIDENCE.md.",
+    "Note v1 regenerated by two registered runs: A-20261120-223316-92c27f5, then A-20261121-030037-3f015fa (only the timeline differs; this second run is the committed copy). Both: 8 of 8 scripts ran cleanly, ledger 53 rows, 71 claims with the same 2 known differences, every input sha256 ok. Compiles to 12 pages with 0 undefined references or citations and 0 overfull boxes. check_manuscript.py --compil",
+    "Text fixes made after reading the pages (commits 3f015fa0, 8b7304f5). The abstract and Sec. IV E no longer say the verifier recomputed 'every number'; App. B names the rows it left aside. Sec. V says the second ball was evolved past the exact time of its first trapped sphere, instead of 'through trapping'. Run-id suffixes no longer break across lines, and 'set of' now reads 'set-up of'. The timeli",
+    "Stage G1 package regenerated (commits 8f681d68, bcbe7f13). nrpic-stage collect kept 19 of 20 items. C11 is PASS. C18 is PASS on my judgement, limited to the scope the gate asked of the verifier; the rows no fresh verifier recomputed are listed. C7, C8, C16 and C17 evidence is updated, and the C8 band is corrected. C20 is FAIL because the owner's STATUS/JOURNAL/HANDOFF date from 2026-11-15. EVIDENC"
+   ],
+   "open": [
+    "The full nrpic-stage verify, with output checksums, was not completed. My 900 s timeout stopped it while it was hashing about 80 GB of wave-2b card outputs (A-20261119-144419-13d5601: 60 GB; A-20261119-164634-f1fe887: 19 GB). Only the --no-checksums verify ran. The lead or the reviewer should rerun ",
+    "The verify checks clean and runs fail because of other helpers' work in progress: uncommitted periodic_threshold files, and four unfinished manifests (A-20261119-164634-f1fe887, A-20261120-223310-a9ce31a, A-20261120-223123-f436c39, A-20261120-223422-8cc4241).",
+    "C20 is FAIL until the lead rewrites the owner's STATUS.md, JOURNAL.md and HANDOFF.md, which helpers do not write.",
+    "C18 is PASS on my judgement only, and the gate reviewer decides. Five Table IV rows added in note v1 were never recomputed by a fresh verifier: tracked-particle residuals, the constraint norm at t=20, two central-lapse rows, and the compactness on the axes. The predicted card-hours and the four cros",
+    "The SR-2 turnaround estimator and the re-judgement of runs_ball R2 (VERIFIER.md finding 6) were not done here; they belong to the runs_ball helper."
+   ],
+   "requests": [
+    "Lead of A-emd-pbh: rewrite STATUS.md, HANDOFF.md and the JOURNAL entry (C20). The points to change: G0 passed on 2026-11-19. C11 and C18 are closed. Replace 'STATUS.md line 13: 14 scan points within 6.3e-4' with the 9-of-14 band (run A-20261120-22245",
+    "Lead of A-emd-pbh: extend exception 1 of WRITING_GUIDE.md to scripts/schem_dataflow.py and Fig. 7, and add a data-flow row to its Figures table. Then decide C18, recheck this package, and call the gate reviewer for GATE_REVIEW.md.",
+    "runs_ball helper: handle VERIFIER.md finding 6, weak point 1 and section 4 item 1 (the R2 verdict, using an estimator that does not depend on the fit window). Also finish the BH-1R manifest A-20261119-164634-f1fe887.",
+    "core: docs/FORMATS.md line 122 says .trajmet.bin records have 12 values; the code (nrpic_io.cpp:811) and coord/INTERFACES/diagnostics.md section 6 write 17."
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:stage/G1/verifier3",
+  "r": {
+   "status": "done",
+   "established": [
+    "V1 and V2 were committed by the 14:13 session. V3 had not run there (its submit was refused for lack of free cores), so it ran in this session. Measurement run B-20261121-025826-80973e3, summary run B-20261121-030121-58fe5dc, results in stage/G1/verifier3/results/v3_summary.json. Test F, N = 16..64: TT amplitude error -1.409e-4, -1.717e-6, -1.574e-7, -3.101e-8; phase lag 2.531e-4, 1.218e-5, 2.273e",
+    "I wrote my own predictor for test F: sixth-order symbol, Kreiss-Oliger sin^8 rate, RK4 amplification, and the cycle counts from the dumps. It reproduces the README's predicted column to the printed digits. Measured over predicted is 1.000-0.979 in amplitude and 1.000-1.005 in phase (run B-20261121-030848-59f89b5).",
+    "Test F, the two diagnostics: TT from h alone differs from Psi_4 by |delta sin(w t)| with delta = theta^6/1120. That is the backward discrete wave the continuum initial data excite; the measured maximum is 0.99-1.00 of delta for N <= 48 (run B-20261121-030542-b2e3eff, figs/v3_F_diag_diff.png). With the forward combination the two agree to 6.0-6.4e-11 at every N; the README says 1.2e-11. The polariz",
+    "Test F, non-TT part of gt - delta: it is 1.44e-4 of the TT part at every N and grows as t^2 at late times. 99.9997 per cent of it sits at k = 0, as a traceless shear proportional to TF(khat khat) (run B-20261121-030542-b2e3eff).",
+    "Test X, N = 16..64. Amplitude error, plus: -7.048e-5, 1.3166e-6, 4.2346e-7, 1.3775e-7; cross: -7.048e-5, 1.3169e-6, 4.2498e-7, 1.3989e-7. Phase lag, plus: 8.304e-5, 3.089e-6, 6.478e-7, 3.854e-7 rad; cross: 8.304e-5, 3.065e-6, 5.880e-7, 2.762e-7 rad. TT and spectral Weyl agree to 1.9-2.4e-8 at every N and both amplitudes, and the gap tracks the background error in calH. My prediction P3.5 failed fr"
+   ],
+   "open": [
+    "Not checked: the README's RK4()4[2S] predictor for test X. Only the measured side is confirmed: my cross values equal its predicted column, and driver.cpp names rk4 as RK4()4[2S].",
+    "Not checked: the amplitude scan at N16; the A-scaling of the F non-TT part; the X shift and Hamiltonian-constraint norms; F2 (direction (1,2,0)) and the X dt-split run (other helpers' packages); AthenaK's built-in Psi_4.",
+    "Not checked in V4: ledger rows 120-125; eps = 0.1 and 0.3 in rows 116-117; the slicing-change part of row 115; the gauge comparison at every dump (only a = 5, 10, 20, 40, 60 were done); the double-precision restart dumps (the float32 floor was estimated instead).",
+    "Failed predictions, kept on record: P3.5 (X amplitude error order about 7; it is 2.8-3.9 with a sign change); P4.5 (raw gauge difference of order one; it is 1e-3 to 1e-1); P4.7 (energy ratio about 0.068 at a = 12; it is 0.0067, ten times lower, because the TT part is nearly static). Failed runs: B-2",
+    "The V4 residual after the gauge piece (2.3e-5 to 2.7e-3) is above my third-order estimate and changes little with resolution. Attributing it to particle, deposit or nonlinear differences between the two runs is my judgement, untested."
+   ],
+   "requests": [
+    "Lead, waves/README: say that 'spectral Weyl vs TT 1.2e-11' holds only for the forward combination W = P + iP'/|k|; my value is 6.4e-11. With h alone the two differ by theta^6/1120 |sin w t|, which is 3.2e-6 at N16.",
+    "Lead, waves/README X1: flag the X plus amplitudes at N48 and N64 (4.362e-7, 1.538e-7) as rounding-limited, or replace them with 4.2346e-7 and 1.3775e-7, which equal the cross. The x10 run gives 1.40e-7 for both polarizations. 'Deviates by 39 per cent",
+    "Lead: state how the sixth-order curvature behind the Weyl-6 numbers is built. Their level depends on it: mine differ by 4-5 per cent in amplitude and 14-24 per cent in the TT difference.",
+    "Lead, ledger row 101: give 0.0088 (eps 1, a = 13.0, all dumps) or say the maximum is over the restart cadence. Consider adding the Gamma-driver value 0.018."
+   ]
+  }
+ },
+ {
+  "label": "C-sidm:heat",
+  "r": {
+   "status": "done",
+   "established": [
+    "Package heat is closed and pushed to origin/track/C-sidm (head 2e09ebed). No run is pending and no card job was submitted in this session (cap 0).",
+    "Stranded runs are closed [VERIFIED]. Card job A C-20261119-150335-73fd40f was reduced by C-20261120-221630-fd17a2d and finished at 22:23:19Z. Card job B C-20261119-150347-e100007 was reduced by C-20261120-222329-3a77ad6 and finished at 22:28:40Z, after its reduction, so the checksums record the reduced state. Processor run C-20261119-155433-a287f9c is completed. Each of the 26 card cases has reduc",
+    "P-pf held [VERIFIED; C-20261120-222547-e1c0353, C-20261120-222846-029c453]. The regenerated T8 particle files are byte-identical to the shared ones. In all 72 cases that started, the first snapshot is bit-identical to its particle file.",
+    "P-T8 held on the card: T8 PASS as written [VERIFIED; C-20261120-222624-cae43d6, C-20261120-223321-3d088d4]. This is one seed of 4e6 particles, with all seven variants made from one particle file. Changes between the two finest values: dt -0.52%, pmax -0.006%, dx -1.04%, all below 2% (expected sd of a change 0.61%). Kappa rises with cell size: f = 1.0116, 1.0222 and 1.0403 at dx = lambda/8, /4, /2.",
+    "P-T8c held on processors [C-20261120-222620-6ecac07]: the largest change between neighbouring values is 4.27%, below 5%. This set is too noisy to judge the 2% criterion."
+   ],
+   "open": [
+    "Failed predictions now on record. P-T7hot central values: 1.0 at theta 0.1 and 0.75 at theta 1 were predicted, 1.10 and 0.99 were measured; the stated ranges were met only at their edges. P-T7pool clause (b): the weighted value 1.0250 is 2.3 se above 1.019, and its extrapolation has chi^2 6.6 for 1 ",
+    "The dt sign clause of P-T8 was not resolved: f(0.2) < f(0.1). The factor-4 ratio of the dx changes was neither confirmed nor refuted (D = -0.024 +- 0.028).",
+    "[TO VERIFY] Whether the conductivity at zero cell size, theta 0.003, lies 1.2-2.9% below the relativistic Chapman-Enskog value 1.0296 of V1a. At dx = lambda/4 the measurement is 0.5-1.0% below it. Deciding this needs a dx and dt series with two card seeds, about 0.3 card-hours [JUDGEMENT]; it was no",
+    "T8 rests on one card seed with one particle file for its seven variants. The margin to the 2% criterion is 1.6 sd for dx.",
+    "The plan said not to merge main; the task's first command did (1ae8679c). No conflict arose."
+   ],
+   "requests": [
+    "To the C-sidm lead: use the README 'Verdict for G1 C6' to decide C6. Accept the T7 wording: fit the entropy combination A_S, and allow eps 0.2 with the nonlinear-reference correction, which eps 0.05 on the card confirms. Optionally cite V1a as the re",
+    "To the C-sidm lead (decision about verify_g1): V1a (run C-20261120-222423-519f12b) is now cited as a reference. A check of its own precision would help: its order-4 values at theta 1e-4 and in the non-relativistic limit differ by 2.1 se.",
+    "To core: heat conduction T6-T8 can move from 'not tested' to 'tested by Track C' in READY of core_collisions-2 if core agrees. docs/FORMATS.md line 123 omits the trailing 8N bytes of proper times that nrpic_io.cpp lines 942-944 write. An in-situ mode",
+    "To kb: sources for the Chapman-Enskog hard-sphere conductivity beyond first order (Chapman & Cowling) and its relativistic form (Cercignani & Kremer); DSMC errors in cell size and time step (Alexander, Garcia & Alder 1998; Garcia & Wagner 2000; Hadji"
+   ]
+  }
+ },
+ {
+  "label": "C-sidm:decisive",
+  "r": {
+   "status": "partial",
+   "established": [
+    "GO for card runs with scratch/core/exe/core_collisions-2/athena_gpu: core's entry D (same pairs, momenta within 2.1e-14) holds, and nothing marks the executable unfit for cluster runs (decisive/JOURNAL.md entry 1, written by the earlier session) [VERIFIED by reading]",
+    "D1 for CC2 at Kn=10 [VERIFIED]: the release operator's energy defect does not move the collapse. Linear-crossing t_c: cell s1 206.66, cell s2 206.26, part s1 206.56, part s2 206.73 M. Particle mean minus cell mean is +0.18 M (z=0.8). D100 is 0.0423 (particle) against 0.0433 (cell). Runs C-20261120-221846-797bdbe and C-20261121-052716-6b64f97; analysis C-20261121-062412-7473ef1.",
+    "D1 for CC1 at Kn=10 [VERIFIED]: the particle runs collapse at 184.93 and 185.85 M against 184.02 M for the single wave-2 cell run. That is +1.37 M (0.7 percent), well below the 6 M cause criterion, so the defect does not cause the collapse. With only one cell seed, a mode effect of about 1 M is neither shown nor excluded. Run C-20261121-025633-bb8dac4; analysis C-20261121-035741-b3595d4.",
+    "Seed scatter of t_c [VERIFIED]: 0.17 M for CC2 particle runs, 0.40 M for CC2 cell runs, 0.92 M for CC1 particle runs. dalpha(t) differs between seeds by rms 6-9e-4 over 0-100 M and 2-3e-3 afterwards; the differences oscillate on about 10 M and do not accumulate. One seed is enough for t_c away from the threshold. This failed my prediction of about 4 M (band 1-12 M).",
+    "Particle-mode budget to t_c [VERIFIED]: the summed dH_particles stays at 2-3e-16 of sum M H (+1.2 to 2.0e-21 M per collision). The cell operator, measured in the same column (cc2_kn10_cell_s2), gives 1.6e-4 (+9e-10 M per collision). n_noroot is 0 before t_c at Kn=10. n_balance is 2-6e-4 of collisions up to 150 M and 3e-3 up to t_c (7e-3 at Kn=1). Nothing in the history is valid after the first exc"
+   ],
+   "open": [
+    "Pending run: D1 job 5 is submitted but not run. It is the CC1 cell-mode seeds 2 and 3 (cc1_kn10_cell_s2, cc1_kn10_cell_s3), run C-20261121-062408-49fa14a, Slurm 4770. At 06:26 UTC it was pending behind two jobs holding both cards until about 07:15-07:25 UTC. When it ends: harness/bin/nrpic-run finis",
+    "Open question: whether CC1's +1.37 M particle-minus-cell shift is a mode effect (job 5 decides it).",
+    "Failed predictions, each recorded in JOURNAL.md: t_c seed scatter predicted about 4 M (measured 0.17-0.92 M); the window seed scatter of D100 for CC2 (one draw gave 4.9e-5 against about 1e-3; the curve rms is about 1e-3); the sign 'particle contracts more' (it contracts less in both models); one-sig",
+    "Several analysis figures were computed ad hoc in-session from the same histories and are not registered runs. They are marked '(arithmetic)' in entries 11 and 13: corrected count z, dalpha at fixed collisions per particle, and the D3 first-step sum_P expectation.",
+    "D2 was not run and has no decks: it does not fit the 3.0 card-hour cap."
+   ],
+   "requests": [
+    "To the C-sidm lead: read the wave-2 collapse times at Kn=10 as independent of the release operator's energy defect (CC2 +0.18 M against a seed scatter of 0.2-0.4 M; CC1 +1.4 M with one cell seed, job 5 pending). They are reproducible to 0.2-0.4 M (CC",
+    "To the C-sidm lead: do not read the wave-2 collapses as evidence of the relativistic onset. D3, 8.7 times farther from the onset than CC2, collapses at Kn=1 after 1.29 times CC2's time and contracts at Kn=10 at 0.6 of CC2's rate. D2 (collision cell s",
+    "To the C-sidm lead: use coll_energy = particle from here on. Any count test must add back n_balance: the detailed-balance rejections, up to 0.7 percent of collisions at Kn=1, lower n_coll against sum_P.",
+    "To the C-sidm lead (optional): continue d3_kn10_part_s1 from its restart file to test the collision-scaling reading that D3 collapses at Kn=10 after about 4.5 collisions per particle. Write the prediction first. It is outside this package's cap."
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:es_runs",
+  "r": {
+   "status": "done",
+   "established": [
+    "Already complete. The wave-3 burst of 2026-11-20 (14:00-14:35 PST) finished the es_runs package and committed all of it. Commits e1b5137d to 24f7f90b are on origin/track/D-bh-dress. This session checked that in a few minutes and redid nothing.",
+    "ES-1G run D-20261119-142633-6f72922 is closed: manifest status 'completed', exit code 0, 2856 s wall, 0.794 card-hours (0.983 were requested), 75 output files with a sha256 list. The journal records nrpic-run verify as PASS (tracks/D-bh-dress/es_runs/JOURNAL.md line 630). This session did not run verify again.",
+    "Entry 9 of tracks/D-bh-dress/es_runs/JOURNAL.md (lines 559-860) judges every prediction with numbers and run ids. G1, G3, G4, G5 and G7 held. G2 failed but its refutation bound was not reached: K-hat is 0.63-0.72 of -3H at the R0 = 48 M tracer (D-20261120-221754-ae3dafe). G6 failed and its refutation criterion is met: M_AH(100) - M = +1.141e-3, and the horizon mass drifts by +6.96e-3 by t = 199.5 ",
+    "All 13 PNGs in tracks/D-bh-dress/es_runs/figs/es1g/ are named and described in the journal, each one to three times (checked with grep).",
+    "tracks/D-bh-dress/es_runs/README.md has the section 'ES-1G results' (line 42), the section 'Gauge for the null test with matter' (line 104) with its [JUDGEMENT], the run table and the Requests."
+   ],
+   "open": [
+    "Nothing in this package is left to do. These items were left open by the earlier session (wave3_reports/D-bh-dress.md) and are not part of this package.",
+    "The cause of the ES-1G horizon growth is untested. The finder is excluded (K2, run D-20261120-222956-6abf860). The outflow boundary at 192 M is favoured, but only as a [JUDGEMENT].",
+    "Pending card runs, none submitted: V-1G (about 0.7 card-hours); ES-1G and V-1G with an M/16 nest at the hole; a boundary test.",
+    "The null-test floor waits for package drift_controls.",
+    "Uncommitted files of other packages are still in the worktree and were left alone: drift_controls/figs, drift_controls/results, drift_controls/tools/*.py, verifier_g1/v2_infall.py and a modified verifier_g1/JOURNAL.md."
+   ],
+   "requests": [
+    "These requests are unchanged from the earlier session and are listed in README 'Requests'.",
+    "To core: add the ES-1G outcome to core_gauge/READY. Say whether lapse_leak with the Gamma-driver is expected to shrink the hole and raise the puncture lapse. Provide a lapse-excision criterion that does not rest on a fixed alpha_exc. Provide a farthe",
+    "To the lead of D-bh-dress: decide on and submit V-1G, then the M/16 nest runs and the boundary test."
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:verifier_g1",
+  "r": {
+   "status": "done",
+   "established": [
+    "V1 CONFIRMED (run D-20261120-222209-871e07f, previous session). Wall error is 2.196e-3 for ES-1 and 1.594e-3 for V-1 for tau <= 200 M; the bound holds only on that window. Exact crossing times are 14.82693 and 34.44232 M; the run gives 14.8263-14.8265 and 34.4368. Horizon drift is 3.400e-4 and 1.368e-4 over 100-200 M, and 9.35e-5 and 4.21e-5 over 100-165 M. No dust tag is lost in the nine snapshot",
+    "V2 (runs D-20261121-031031-e23da04 and D-20261121-031711-0d79cb3). M_ta CONFIRMED: within 0.03 per cent of my converged kernel shells at a/a_i = 2, 4, 8, and within 0.43 per cent over a/a_i >= 1.5. Dress at a/a_i = 4 and 8 CONFIRMED (0.11-0.43 per cent). Dress at a/a_i = 2 WRONG as worded: 1.6, 2.3 and 3.1 per cent above my kernel shells, against the claimed 0.1-0.5 per cent. Profile at a/a_i = 8 ",
+    "V3 (run D-20261121-033209-9c0bd44: my own Kerr spike code and my own digitiser of the FdRW figures). Constant f at a = 0.5 and 0.8 CONFIRMED: largest deviation 0.85 and 0.88 per cent. Hernquist at a = 0 CONFIRMED approximately: 1.67 per cent for r >= 5 Gm. The a = 0.8 equatorial peak is 4.5 per cent below FdRW (3.900e18 against 4.083e18), and my value is within 0.6 per cent of the track's referenc",
+    "V4. Late/early ratios 0.997-1.005 and invariants 7.9e-6, 1.7e-9 and 9.5e-6 are CONFIRMED (run D-20261121-034048-17427b0). The claim that the inner-range time averages lie 1-4 per cent below the reference is CONFIRMED with my corrected reference (run D-20261121-040826-9d5051a): 3.1, 1.8 and 0.9 per cent. This verdict was corrected after the verdicts were committed. My first reference dropped a 1/si",
+    "V5 (run D-20261121-035114-8a3cb38, ledger at 78d470ca). 34 rows agree, of which 27 are independent recomputations and 7 are recounts. 2 rows differ without a defect in the ledger, 2 are not comparable (my seedless self-similar solution is a different model), and 8 were not done. No row is WRONG."
+   ],
+   "open": [
+    "V4: my first V4 verdict ('WRONG in magnitude', commit 102d696b) was my own error: my reference integrated n, not n/sin(theta), over cos(theta). The corrected verdict (CONFIRMED) was reached only after seeing the track's expected-count grid, so it is not fully independent.",
+    "Runs D-20261121-034048-17427b0 (reference counts only), D-20261121-035106-0c619ee and D-20261121-040417-8a3c402 carry the error in their reference counts and are superseded for those numbers.",
+    "V3: the Hernquist curve on the axis (theta = 0) was not computed, so the axis claim is NOT CONFIRMED.",
+    "V3: the hole mass of 4e6 Msun was taken from the track's kerr_lib.py; the paper text does not state it ([TO VERIFY]).",
+    "V3: my Lz scan is fragile at a = 0 (up to 23 disjoint intervals at some radius). Doubling the quadrature moved the peak by only 7e-5."
+   ],
+   "requests": [
+    "To the lead of D-bh-dress: reword the V2 G1 claim so that '0.1-0.5 per cent' covers M_ta at a/a_i = 2, 4, 8 and the dress only from a/a_i of about 3 onward. At a/a_i = 2 the dress differs by 0.5-3.4 per cent in the track's own table and by 1.6-3.1 pe",
+    "To the lead: state the D-pre-3 profile bound as 'about 25 per cent, sensitive to r_ta' (my value 25.9 per cent, 33-35 per cent with r_ta moved by 3 per cent).",
+    "To the lead: record the 4.5 per cent at the a = 0.8 FdRW peak as lying in FdRW's curve [JUDGEMENT], with the reasons in VERIFIER.md V3; name the source of the hole mass 4e6 Msun; OPEN item 1 (second agent for the action matching at Lz != 0) can be cl",
+    "To the lead: the V4 inner deficits are 1-2 sigma each. A second sampler seed, as the lead already proposed, would decide whether the sampler is biased at r < 10 Gm."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:g1verify",
+  "r": {
+   "status": "done",
+   "established": [
+    "The G1 slow-roll criteria are all confirmed: spectrum (V2), freezing (V3) and convergence (V4/V5). A1, A6 and A7 are also confirmed. All work was done on processors (0 card-hours). Report: /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/g1verify/VERIFIER.md",
+    "C0 (my tools): my reader matches core's read_dump bit for bit on all 22 variables. My Philox matches numpy's Philox on 7160 keys, and my alpha matches core's version to 5e-16. My R^NR at t=0 matches L^-3/2 W R alpha to 1e-10 for |n|=1. Run E-20261120-222844-dbca87f",
+    "V1 / A1 (background) CONFIRMED: on all 34 runs, the box means of phi, Pi and K stay within 3.2e-12, 8.6e-12 and 3.6e-12 of my Friedmann integration (threshold 1e-4). The e-fold count is off by 5.5e-6 at N=32; this is the RK4 error of chi, whose time order is 4.06. Run E-20261121-030207-fb6f090",
+    "V2 / A2 (per-mode spectrum) CONFIRMED: worst per-mode deviation for k <= k_max/2 at N_f is 1.21e-4 on P256 (68532 modes). Other rungs: L32 8.8e-5, L64 2.7e-6, L128 2.5e-6, L256 1.7e-6, Q64 9.7e-5, Q128 9.9e-5 (threshold 0.02). The shell spectrum is 1.0104-1.0116 times the analytic slow-roll power at crossing. Runs E-20261120-223154-d42de1a, E-20261121-025750-d1b6139, E-20261121-030207-fb6f090",
+    "V3 / A3 (freezing) CONFIRMED: for 1051 modes per rung with N_f - N_k >= 6, the power ratio from N_k+4 to N_f matches the full MS within 3.2e-6 (threshold 1 percent). The NR drift is 1.4e-4 per e-fold or less; the FLRW-lattice equation drifts by -0.052 per e-fold. Run E-20261121-030207-fb6f090"
+   ],
+   "open": [
+    "Three of my registered runs failed, all from my own script bugs, and stay on record: E-20261121-030415-22d518b (V7 first attempt) and E-20261121-031936-16d6ae5 (V4/V5 first attempt) were rerun successfully. E-20261121-030412-42dd156 (first V6) is superseded by c6907b6.",
+    "P256's first-order constraint peak is not measured: P256m ends at t=4.5 and its last dump does not match P256's in time. The claim that the odd part does not fall with N rests on Q64 and Q128.",
+    "No halved pair exists at 256^3 or in the L set-up above 32^3, so the 256^3 floor is extrapolated (N^2.5).",
+    "A7 is not tested for the rank count, nor on the card build of the G1 executable.",
+    "The R^NR floor of ~2e-6 on L64-L256 is attributed to the second-order part of R^NR by judgement only: the m runs have no gt_ij to separate it."
+   ],
+   "requests": [
+    "To the E-stoch-inf lead: correct stage/G1/STATUS.md. (1) The P256 odd/even maximum of 385 comes from time-mismatched dumps; ladder/results/final2 gives 25. (2) The halving factors 16.0 and 9.0 at the last dump in ladder/results/final are the same mis",
+    "To orch: rule A4' in. Read (d) on the maxima over the entry, define the floor as the part that does not scale with the noise amplitude, and keep the strict A4 on record as failed for the measured reasons (see the paragraph in VERIFIER.md).",
+    "To core: layout and restart invariance of the scalar-2 executable is now checked on processors at 32^3. The card build and runs on several ranks are not checked; a release of scalar-2 would remove the scouting caveat."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:ladder",
+  "r": {
+   "status": "done",
+   "established": [
+    "(a) Last-dump mismatch fixed. Dumps are now paired only when their recorded times match within 1e-9; there is no interpolation. Runs E-20261120-223038-684821a and E-20261121-025932-7a21f34 wrote results/final2 and fig/final2. The spike is gone and every pass/fail verdict is unchanged. All remaining rows match results/final bit for bit, and the sequential reader matches the memory-map reader exactl",
+    "(b) A6 at 64^3 passes. Card run E-20261121-025643-02526ff, analysis E-20261121-034414-bfd0285, outputs in results/a6_64 and fig/a6_64. Orders: 3.98-4.02 for R^NR over all modes, 4.02 for the top shells, 3.90-3.99 for the low shells, 3.82-4.02 for the phi/chi/K perturbations, 4.03 for <chi>. The late-entry odd part of H does not depend on the Courant factor to 1e-3, so it is spatial. H0 is 1.7e-13 ",
+    "(c) L5 single kick done; no defect of the stochastic hook seen, so risk R2's 'never run' is closed. Card analysis E-20261121-034645-02a463e (a first attempt, E-20261121-034609-f573ddc, failed on a t=0 log fit and was fixed). H is second order: the halving factor is 3.99999-4.0000001. With the stencil projector, the continuum-minus-stencil momentum part equals the independent one-step reference wit",
+    "(d) Second realisation done. No merged executable existed, so this is P256 with seed 20261120. Card run E-20261121-032828-fe18c5f (0.501 card-hours), analysis E-20261121-045105-f797ebb, outlier check E-20261121-045236-755a956, outputs in results/seed2 and fig/seed2. A1-A3 and the spectrum pass. A1: 2.0e-12, 6.3e-12, 2.0e-12. A3: 4.4e-6. Records: 5.11e-11 (H) and 4.00e-4 (M), equal to seed 1 within",
+    "Card time this round: 0.53 card-hours of the 1.0 cap. No card job is pending. Branch track/E-stoch-inf pushed at c8532f6c."
+   ],
+   "open": [
+    "R1 (dependence on the executable) not tested: no merged core executable existed (no scratch/core/exe/core_nrpic_v04 or v05, no tag core-v0.4), so item (d) ran the second seed instead.",
+    "These predictions failed and are on record: P256 maxima unchanged under the pairing fix (entry 16); PB2 time-error range, PB3(i) and PB3(ii) for A6 at 64^3 (entry 19); PL1's first-order part below 1e-2 and PL2's stencil first-order M at rounding (entry 20); PL4's 1e-6 agreement as written (entry 21)",
+    "Still open, not part of this package: the USR case (G2), a halving pair at 256^3, sensitivity L9, and a run in another precision to test the rounding-floor judgement (the floor grows with N^2.5 and with the number of steps).",
+    "One run failed and was rerun after a fix: E-20261121-034609-f573ddc (l5_analysis log fit at t=0); the rerun is E-20261121-034645-02a463e.",
+    "No card job is pending."
+   ],
+   "requests": [
+    "To the lead (README Requests 6): wherever STATUS, the note or the stage package quote odd/even 385 for P256 (entry 9), use the time-matched value, 25 at N=3.93. That 385 was read at dumps 0.0038 apart in time.",
+    "To the lead (README Requests 7): reword DESIGN_REVIEW 8.1 row L5. 'M/[M] at rounding at first order' holds for the kick only. An evolved run carries a first-order M that is the fourth-order time error of the evolution.",
+    "To core (information, no request): the stencil projector is now checked in evolved runs at 32^3 and 64^3 on both core/scalar-2 executables. No first-order stage-timing defect, and card and processor runs agree. This closes the 'smoke test only' statu",
+    "To core: when a merged executable (core_nrpic_v04 or v05) is published, test R1 by rerunning jobA.list on it."
+   ]
+  }
+ },
+ {
+  "label": "F-hills:verify_g0",
+  "r": {
+   "status": "done",
+   "established": [
+    "VERIFIER.md exists with all four sections. Sections 1-3 were committed at fecdec04 before I read SECOND_CHECK, REVIEW, REVIEW-wave2 or the lead's script; section 4 was committed at 9d025d1e. Everything is pushed to origin/track/F-hills at d1aa1e12.",
+    "K1, novelty: CONFIRMED within the limits. I ran 12 of my own kb queries in hybrid and BM25 mode (run F-20261121-030306-e8533e8) and read the closest papers at the source. Every candidate (2505.03934, 2308.07365, 2610.09336, 2406.11985, 2604.27429) is already in NOVELTY.md. The second check's INSPIRE forward-citation lists cover the one gap in my search. [JUDGEMENT on an absence]",
+    "K2, restricted problem of 0911.1136: CONFIRMED. My own integrator matches the track's scan phase by phase at all 14 points (run F-20261121-030155-1061bcb). The edges 2.085 and 0.405 hold even with wide binaries followed to 300 r_t. The retrograde difference the note still calls open at D = 0.1 is closed. [VERIFIED]",
+    "K5, reproduction of 2404.16270: CONFIRMED. My own HRNA at the paper's own set-up gives separated fractions within 3 sigma of the track's at beta = 3 and beta = 10, both senses (runs F-20261121-032337-9c6d87a and F-20261121-032325-f58a391). [VERIFIED]",
+    "Also CONFIRMED by closed forms or my own integrations [VERIFIED]: K3 (BKRS fit deviations 0.015/0.017), K7 (Peters time 6328 M), K8 (scales), K9 (start states), K10 (all Newton passage numbers), K11 (HRNA passage numbers, with precision remarks), K17 (exit-criteria statements at the source), K18 (start radius 0.95/0.97 and 0.92/0.90) and K19 (2406.11985 table). Runs: F-20261121-030100-b88c2d3, F-2"
+   ],
+   "open": [
+    "Failed predictions (kept in the journal): (1) entry 1 predicted that starting the HRNA with the centre of mass on the GR parabola would make the plunge fraction at r_p = 8 fall well below 0.94; it came out 0.911, only slightly below. (2) Hypothesis H-mu was refuted by run F-20261121-031300-a59f41f.",
+    "Not tested: hypothesis H-u. Run F-20261121-032150-8309634 was stopped with no result; H-k0 made it moot.",
+    "Stopped without result: the q = 4 r_p = 16 scan (runs F-20261121-034441-f211f65 and F-20261121-031930-a640847 for that case), the uncapped scan R4 at r_p = 12 (F-20261121-030146-34ad97e; its r_p = 7, 8 results are used), and the uncapped 2404 run R7 (F-20261121-030701-734c74b). Their records are kep",
+    "Run F-20261121-030205-c4d2894: every hybrid kb query failed (torch not found under nrpic-run). It was rerun successfully as F-20261121-030306-e8533e8.",
+    "Not checked: ledger table 3 (G1) beyond 4 rows, the HRNA moving-binary self-force test, the G3 estimate of about 500 card-hours, the clump-binary cost model, retrograde scans at finite q, and whether a card holds about 2950 MeshBlock slots."
+   ],
+   "requests": [
+    "To the F-hills lead: fix D1-D10 of VERIFIER.md section 3. The main items: (D1) report the GR turning point next to every Newtonian r_p. (D2) Use one start rule for the NR data and both references, and re-quote or drop the V7 edge numbers (69 percent ",
+    "To kb and core: none. The INSPIRE citing lists I lacked already exist from the wave-2 second check."
+   ]
+  }
+ }
+]

@@ -1,0 +1,7 @@
+source commit 6ca93cbaf of branch core/noise-level2 (worktree wt/core-s2), = release core-v0.6
+(main 8a4a98df) + level 2 of the stochastic backreaction; the later commits of the branch
+change no source (git diff 6ca93cba HEAD -- athenak/ scripts/ is empty at publication).
+athena_cpu      scripts/build_cpu.sh .work/build_cpu_nl2      (Kokkos Serial, g++ 11.4.0, -O2 -g)
+athena_gpu      scripts/build_gpu.sh .work/build_gpu_nl2      (CUDA 12.6, one A100, no MPI)
+athena_cpu_omp  JOBS=4 scripts/build_cpu_omp.sh .work/build_omp_nl2  (Kokkos OpenMP, -O3)
+6ca93cbabfe6e11332d70579224d8d942c31735d
