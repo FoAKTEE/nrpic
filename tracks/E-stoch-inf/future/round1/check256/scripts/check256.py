@@ -219,16 +219,16 @@ def analyse(fields, n, nsub=32, chunk=16, scalars=None):
     return bins, sub_tt, kk[sub]
 
 
-def cosines(x, y, ksub, n2max=1024):
+def cosines(x, y, ksub, n2max=1024, floor=0.0):
     """Per-vector cosine of two TT tensors on a common sub-cube; returns per (n2, class)
     the median cosine, the weighted mean (sum |dot| / sum |x||y|) and the vector count with
-    power, for |n|^2 <= n2max."""
+    power above `floor` in both, for |n|^2 <= n2max."""
     dot = np.abs(tensor_dot(x, y))
     px, py = tensor_power(x), tensor_power(y)
     nz, ny, nx = np.meshgrid(ksub, ksub, ksub, indexing="ij")
     n2 = nz*nz + ny*ny + nx*nx
     cls = class_of(nz, ny, nx)
-    good = (n2 > 0) & (n2 <= n2max) & (px > 0) & (py > 0)
+    good = (n2 > 0) & (n2 <= n2max) & (px > floor) & (py > floor)
     key = (4*n2 + cls)[good]
     cs = (dot/np.sqrt(np.where(good, px*py, 1.0)))[good]
     wnum = dot[good]
@@ -608,8 +608,10 @@ def cmd_selftest(args):
     checks["T7_hand_eps2_plus_rest"] = dict(eps2=eps**2, rest=exp9 - eps**2)
     # T5 cosines across meshes (phase-aligned) and without the phase (control)
     kc = np.arange(-7, 8)
-    cOA = cosines(subcube(subf["O"], kf, kc), subcube(subc["A"], kcs, kc), kc, n2max=36)
-    cEB = cosines(subcube(subf["E"], kf, kc), subcube(subc["B"], kcs, kc), kc, n2max=36)
+    cOA = cosines(subcube(subf["O"], kf, kc), subcube(subc["A"], kcs, kc), kc, n2max=36,
+                  floor=1e-20)
+    cEB = cosines(subcube(subf["E"], kf, kc), subcube(subc["B"], kcs, kc), kc, n2max=36,
+                  floor=1e-20)
     checks["T5_cos_min"] = min(min(v["median"] for v in cOA.values()),
                                min(v["median"] for v in cEB.values()))
     checks["T5_cos_min_all_vectors"] = min(min(v["wmean"] for v in cOA.values()),
@@ -622,7 +624,8 @@ def cmd_selftest(args):
     Au, _ = amp_pair(c1u, chu)
     _, subfu, _ = analyse(dict(O=Ou), nf, nsub=7)
     _, subcu, _ = analyse(dict(A=Au), nc, nsub=7)
-    cu = cosines(subcube(subfu["O"], kf, kc), subcube(subcu["A"], kcs, kc), kc, n2max=36)
+    cu = cosines(subcube(subfu["O"], kf, kc), subcube(subcu["A"], kcs, kc), kc, n2max=36,
+                 floor=1e-20)
     checks["T5_control_no_phase_cos_min"] = min(v["median"] for v in cu.values())
     # T6 class counts against a brute-force enumeration on the 16^3 mesh
     from collections import Counter

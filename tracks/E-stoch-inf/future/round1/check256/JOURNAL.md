@@ -75,3 +75,14 @@ per-vector cosines across the two meshes are 1 to 1e-12 after the half-cell phas
 Refuted by any of these failing (the script exits non-zero).
 - Outcome of the first try (run E-20261204-134235-a84c822, failed, exit 1): a Python scoping slip in the synthetic
   vector list (NameError before any test ran). Fixed; the prediction above stands unchanged for the rerun.
+- Outcome of the second try (run E-20261204-134256-ab208dc, failed, exit 1): T1 HOLDS (0.0 on the synthetic files
+  and on the real USR128S dump), T2 HOLDS (3e-33 of TT power where none is planted), T6 HOLDS (0 mismatches, four
+  classes), T7 HOLDS (4.000000000012e-12 against 4e-12). T3/T4 FAILED AS WRITTEN: largest relative deviation 1.4e-11,
+  not 1e-12 (the script's own bound, 1e-10, passed) [JUDGEMENT: the round-off of scalar parts 1e4 larger than the
+  1e-6 TT waves, the level T2 shows in the same run; not tested further]. T5 FAILED: cosine min 0.41, and the control
+  without the phase also 0.41. Cause found by reading my code, not by a run: the cosine statistic included every
+  vector with any power, so class-shells were dominated by vectors that carry only round-off (no planted wave), whose
+  cosines are random. A test-design slip, not a reader result. Change: the selftest cosines take only vectors with
+  power above 1e-20 in both members (planted waves give >= 1e-13 per vector); the real-data cosines keep every vector
+  (all |n| <= 32 carry injected modes) and are read with that in mind on the axis and body classes. Prediction for the
+  rerun unchanged: T5 cosines 1 to 1e-12 with the phase, the control clearly below 1.
