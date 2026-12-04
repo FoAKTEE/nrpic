@@ -1,8 +1,8 @@
 # Handoff to NCSA Delta: migration and production runs
 
 Written 2026-12-04 on `anta` by the orchestrating session, for a reader with no memory of
-this project: the user, or a new session started on Delta. It describes `main` at the tag
-`delta-handoff-20261204`. Decision `coord/DECISIONS/0087-migration-to-delta.md` holds the
+this project: the user, or a new session started on Delta. First written at the tag
+`delta-handoff-20261204`; later corrections are on `main`, which is what to clone. Decision `coord/DECISIONS/0087-migration-to-delta.md` holds the
 rulings made here. `CLAUDE.md` stays the first file to read; on Delta its section "Machine
 (`anta`)" and its absolute paths `/data/haiyangw/nrpic/...` do not apply: sections 3 to 5 of
 this file replace them, and every path is taken relative to the clone.
@@ -32,6 +32,12 @@ decks (`problems/`), initial-data and mode-file generators (`problems/ic/`, `cos
 `python/nrpic/`), analysis scripts, the harness, every run's manifest
 (`tracks/<ID>/runs/<run_id>/manifest.json`: command, commit, inputs with checksums), notes,
 decisions, and (new) the orchestrator's session records under `tracks/orch/records/`.
+[VERIFIED on `anta`, `tracks/orch/delta/JOURNAL.md` entries 1 and 2: a fresh clone of the tag
+builds the serial processor executable with nothing from outside the clone, and that
+executable writes the bytes of release `core-v0.13` on a stochastic scalar-field deck (4 of 4
+files) and on a puncture deck with restart output (6 of 6); runs
+orch-20261204-114236-61003c2, orch-20261204-120646-70cba0d. The first form of the check
+failed as written: its vacuum deck writes no file.]
 
 Not in git, staying on `anta` unless copied by hand:
 
@@ -110,7 +116,7 @@ module reset; module list    # expect PrgEnv-gnu, gcc-native/13.2, cudatoolkit/2
 hostname -s                  # must match harness/env/machines/ALIASES (dt-login##)
 cd /work/hdd/<alloc>/$USER
 git clone --recurse-submodules https://github.com/FoAKTEE/nrpic.git && cd nrpic
-git checkout delta-handoff-20261204 -b delta/port      # or main
+git checkout -b delta/port main                         # the first handoff state is the tag delta-handoff-20261204
 git submodule status         # athenak/kokkos at 6739bc62 (4.7.02)
 
 # --- the five placeholders of harness/env/machines/delta.sh (marked SET-ON-DELTA)
