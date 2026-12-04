@@ -462,3 +462,39 @@ srun steps of the kick_family runs failed to start and were retried; nothing was
   processor build at row 0. P-D8kf-Y2: Y2's relative rms(H) difference at t = 0 is at least 1e-7
   (same order as the card's), so the card's t = 0 difference is within 10 Y2 and K3 holds under
   the D8 rule. Refuted if Y2 at t = 0 is below 1.2e-7.
+
+## 2026-12-04 08:08 CST, entry 22: D8 kick_family outcome under decision 0083; phase A report
+
+- Y2 run orch-20261204-140438-5ecc6f4 (B_pi_P, B_pi_M without contraction, exit 0). rms(H) at t = 0,
+  relative to the release processor build: Y2 = 7.2e-8 (C_BP), 3.0e-6 (C_BM). P-D8kf-Y2 REFUTED for
+  C_BP (below 1.2e-7), holds for C_BM. Decision 0083 item 3 (card difference <= 10 Y, the quantity
+  evaluated as the clause does, here the max over rows): C_BP 1.17e-6 against 10 x 7.2e-8 = 7.2e-7,
+  FAILS by a factor 1.6 over the bound (16 Y); C_BM 6.6e-7 against 3.0e-5, holds; rms|M| holds
+  (card/Y2 at most 5.3 and 1.9). The failing number is the Hamiltonian residual of the initial
+  slice, 8.748e-11, differing by 1.0e-16 in absolute terms (above 0083's 1e-13 floor for absolute
+  judging, so judged in ratio). anta's card check of the same list (core 51b20db39) failed K3 for
+  every member with 5.42e-7 at the same place and K4 for pi and flow; here K4 holds for all three.
+  Verdict as written and as restated: D8 kick_family FAILS in one part (K3(ii), rms(H), C_BP,
+  t = 0). My reading, a JUDGEMENT: different rounding of a residual at the 1e-10 level by CUDA 13.2
+  against gcc 14; it does not touch any later record (card 5e-10 to 1.7e-9 from t = 1, inside the
+  realisations). Held for the user's ruling; the PBH decks of DESIGN section 4 do not use the
+  kick-family option (it is leg (g) of P2 only), so nothing of the program waits on it.
+- Phase A (Fable agent, branch delta/pbh-analysis af218bc94, run orch-20261204-135344-db43c2e): all
+  seven modules written with tests; T-a1 to T-a7 hold; T-a8 fails for one seed at w_c = 0.3 (pull
+  -7.5) and holds over 200 replicas; I0 unbiased at nu = 4, 6, 8 (pulls -0.88, -0.15, +0.96 at
+  128^3); I0's "sum of weights = 1" fails as written: E_q[w] is the probability that the box reaches
+  the support of g, and the restated clause (predicted before its run) holds (0.0090 +- 0.0025
+  against 0.0092). (2.3), (2.6), (3.3) rederived and hold, (3.3) with that qualification. Findings
+  that change the plan: with 6 strata x 32 members the 3 s.e. intervals cover the truth in 91.5,
+  79.5 and 53.5 per cent of replicas at w_c = 0.1, 0.2, 0.3 (scatter 0.19 to 0.48 dex, not the 0.1 to
+  0.15 of section 3.3), so P1 and X1 need a member-allocation scheme with honest errors first; peak
+  finding at n_max = N/4 loses 8 to 16 per cent of lattice maxima, so thresholds use the polished
+  maximum; (2.8) and the f_PBH conversion differ by sqrt(M_H(r_m)/M_H*) per bin (K7).
+- Rulings of the orchestrator on phase A (decision 0017's role), each to be read by the user: (1) I0
+  "sum of weights = 1" stays FAILED as written; the corrected clause (weight sum = reach probability)
+  is the design's from now on, and section 3.3 of DESIGN gets the qualification. (2) P-0's plain-
+  weight clause stays FAILED as written (n_eff/n 0.013 to 0.045, not below 0.01); its purpose, that
+  the plain weight is unusable, holds more strongly (estimate 5e-5 to 1.6e-4 of the truth). (3) T-a8
+  at w_c = 0.3 FAILS for a single ensemble: P-2(a)'s bound w_c <= 0.3 is not enough for honest errors;
+  the allocation study decides the bound before P1. (4) The second-agent check owed by section 6.4
+  is started now with an agent that has not seen phase A.
