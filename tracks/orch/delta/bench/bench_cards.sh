@@ -22,7 +22,7 @@ run_case() {  # <card> <name> <deck> [args]
   local d=$out/$name; mkdir -p "$d"
   nvidia-smi -i "$card" --query-gpu=memory.used --format=csv,noheader,nounits -lms 500 > "$d/mem.txt" 2>/dev/null &
   local mon=$! t0; t0=$(date +%s.%N)
-  ( cd "$d" && CUDA_VISIBLE_DEVICES=$card OMP_NUM_THREADS=1 "$exe" -i "$repo/$deck" "$@" > athena.log 2>&1 ); local rc=$?
+  ( cd "$d" && ulimit -c 0 && CUDA_VISIBLE_DEVICES=$card OMP_NUM_THREADS=1 "$exe" -i "$repo/$deck" "$@" > athena.log 2>&1 ); local rc=$?
   local t1; t1=$(date +%s.%N); kill "$mon" 2>/dev/null; wait "$mon" 2>/dev/null
   local zc cyc nx mb nmb peak gname
   zc=$(sed -n 's/^zone-cycles\/cpu_second = //p' "$d/athena.log" | tail -1)

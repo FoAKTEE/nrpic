@@ -1,0 +1,1 @@
+sf_128_mb64_alone problems/scalar/usr_stochastic_draws.athinput mesh/nx1=128 mesh/nx2=128 mesh/nx3=128 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=120 scalar_field/dump_dt=1000 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
