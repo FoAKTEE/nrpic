@@ -2634,3 +2634,60 @@ logs, runs with equal slots agree to 1 per cent. Then a Delta A100 at 38 GB (362
 1400-1500 slots [JUDGEMENT, 24.4-26.3 MiB per slot], below the trees of every pair and passage deck
 of this track (1674 blocks and more): none of them fits one Delta A100 as decked. Refuted if a peak
 differs from its slot class by more than 1 per cent, or if blocks in use, not slots, set the peak.
+
+### Outcome P61 and P75-M (both chains closed: F-20261202-152136-83588e1 5.9117 card-hours over 9 jobs, F-20261202-225041-da61d34 2.9761 over 5, sacct; reading F-20261204-114833-4a5537b; fig_b75_pair12.png and fig_b75_memory.png read)
+
+Pair alone, differences over 0-30 M (trackers to 30 M; osculating elements to the last common fit
+time, 27.75 M, since a +-2 M fit cannot reach the end of a 30-M record: a defect of my P61-2 wording,
+which said "at 30 M"):
+| | max abs dphi [deg] | max abs ds [M] | ds at 30 M | da at 27.75 M | de at 27.75 M |
+|---|---:|---:|---:|---:|---:|
+| m/24 - m/16, both 1.2 m (M24r - M16r) | 0.064 (at 30) | 0.0023 (at 30) | -0.0023 | -0.0097 | +0.0031 |
+| m/16: 1.2 m - 1.8 m (M16r - bin_m16) | 0.0019 | 0.0003 | +0.0003 | +0.0004 | -0.0001 |
+| m/12 - m/16, both 1.8 m (bin_m12 - bin_m16) | 0.972 (at 30) | 0.024 (at 30) | +0.024 | +0.139 | -0.046 |
+da(M24r - M16r) grows steadily: -0.0007, -0.0021, -0.0034, -0.0051, -0.0076 M at 5, 10, 15, 20, 25 M
+(at t = 0 the fits differ by -0.005: one-sided fit at the record's start, gauge). Member area masses
+at t = 0: M24r 0.1274282, 0.1276654; M16r 0.1274273, 0.1276655; bin_m16 0.1274231, 0.1276614 (at most
+5.1e-6 apart); none failed (961 and 960 searches to 30 M); masses stay in 0.12729-0.12769.
+
+- P61-1 MET: |dphi| at most 0.064 deg and |ds| at most 0.0023 M at every sample to 30 M (bound 5 deg,
+  0.15 M; my expectation, below 2 deg and 0.08 M, also met). The two first-minimum clauses wait for
+  an 80-M member, as written.
+- P61-2: the decision's test PASSES: |da(M24r - M16r)| = 0.0097 M at 27.75 M against 0.022 M (and
+  against 0.14 x 0.139 = 0.0195 M if the reference split is taken at the same time); 0.070 of the
+  m/12 - m/16 split. **My expectation (FAIL, da 0.04-0.16 M) is REFUTED from below.** At 30 M
+  itself [JUDGEMENT, the slope of the last 5 M]: about 0.011 M, still half the bound.
+- P61-3: |da(M16r - bin_m16)| = 0.0004 M, |dphi| 0.002 deg, |ds| 0.0003 M: **my expectation band
+  (0.03-0.16 M) is REFUTED from below**, by the clause written for it: the region does not matter at
+  m/16 over 0-30 M (4 per cent of the m/24 - m/16 difference), so by the reading fixed in batch 61
+  (|da| at most 0.08 M) the 1.2-m family stands in for the deck's family and P61-2's pass carries to
+  the passage's mesh family. t = 0 masses within 5e-6 (allowance 3e-4) held.
+- P61-4 MET on its refutation clauses: M24r 5.91 card-hours (band 5.6-6.0), 7 counted segments plus
+  two cut by preemption after 1.2 and 7.6 min (band 7-8; cap 8 not reached), tree 1952-2218 MeshBlocks
+  (never above 3000; the band's lower edge 1966 missed by 14), restart files 4.75-5.19 GB (band 4.8-5.6:
+  one file 1 per cent below), directory 19.6 GB; M16r 2.98 card-hours (band 2.6-3.3), 4 counted
+  segments plus one preempted after 1.2 min, tree 1422-1674, restart files 3.46-4.07 GB (band 4.1-4.5
+  MISSED: the tree shrinks below its start count as the pair closes), directory 15.2 GB; each chain ends
+  with four restart files (hills.00000.rst and the newest three), 34.8 GB in all, below 0.03 TB each.
+- P75-M: M16r 58629 MiB at 2400 slots (58589 predicted: MET, +0.07 per cent); **M24r 73125 MiB at
+  3000 slots, REFUTED** (78787-78789 predicted, -7.2 per cent), and with it the clause "equal slots
+  agree to 1 per cent": they agree within a deck kind, not across kinds. Every pair-alone deck peaks at
+  24.4 MiB per slot (2000, 2400, 3000 slots: 48833, 58589-58629, 73125 MiB), every passage deck (three
+  punctures) at 26.2-26.3 (2700: 70847; 3000: 78787-78789). Blocks in use do not set it (C2 used
+  1420-2414 blocks and peaked at 78789; P1 used at most 1716 blocks of 2700 slots and peaked at 70847).
+  Cause of the 8 per cent between kinds not named (no run separated it).
+- For Delta (decision 0087) [JUDGEMENT from these rates]: a 40-GB card at 38 GB (36240 MiB) holds about
+  1480 slots of a pair-alone deck and 1380 of a passage deck; every pair or passage tree of this track
+  (1422-4612 MeshBlocks, with the 8 per cent margin 1540-4980 slots) exceeds that; none fits one Delta
+  A100 as decked. One H200 (141 GB, about 5500 slots) holds even the m/24 1.8-m pair (4980 slots, about
+  119 GiB); four A100 of one node with MPI hold it at about 1250 slots (30 GiB) per card if the rate
+  per slot holds on several ranks (core's two-card run of the m/16 triple, 4502 blocks, peaked at
+  57521 MiB per card: coord/INTERFACES/mpi.md section 8).
+
+Reading [VERIFIED for the numbers; JUDGEMENT for the reading]: over 0-30 M m/16 and m/24 agree to
+7-10 per cent of the m/12 - m/16 split (da 0.070, ds 0.096, dphi 0.066 of it); if the three meshes were
+in one asymptotic regime the apparent order would be 8-10, far above the scheme's, so no order is
+claimed: m/12 is outside the regime where m/16 and m/24 are. The finer pair of meshes agrees at 30 M;
+whether it agrees through the first separation minimum (73.9 M at m/16) is the question the 80-M member
+answers. By decision 0072 item 5 that member is called for; it does not fit the free allotment (6.98
+card-hours of 60 left, `nrpic-run budget`): it goes to the orchestrator (outbox), not to the queue.
