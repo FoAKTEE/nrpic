@@ -1,0 +1,104 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "orch-20261204-161344-4ad22ef",
+  "track": "orch",
+  "gate": "G0",
+  "kind": "scouting",
+  "purpose": "PBH one-patch tests: figure of run orch-20261204-141822-3921fc1 drawn again from its json with the cut label fixed (no test rerun)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    ".venv/bin/python",
+    "tracks/orch/delta/pbh/analysis/tests/test_onepatch_table.py",
+    "--out",
+    "$NRPIC_RUN_DIR",
+    "--figure-from",
+    "tracks/orch/delta/pbh/m1/results/onepatch_tests.json"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "4ad22ef533ba3313649109fb701479fa73db6f19",
+    "branch": "delta/pbh-m1",
+    "dirty": false,
+    "package": [],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "wt/pbh-m1"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "delta",
+    "env_hash": "4e585989293036b4a9bfd2ee15a9c78faa65393c22095123c01f8f9517ab1371",
+    "machine_file_sha256": "286898584f8ba0b774cdce3436fa048eda02ebb3af7620656f07d4f5f823d017",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 14.2.1",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.22 /work/hdd/bfvt/hwang57/nrpic/wt/pbh-m1/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/orch/delta/pbh/analysis/tests/test_onepatch_table.py",
+      "role": "argv",
+      "sha256": "d5a3f38d6e57c7196aef35f4a72895c4e5ff5a6dfaba25b1295e2e9b2055fbbb",
+      "bytes": 14281,
+      "tracked": true
+    },
+    {
+      "path": "tracks/orch/delta/pbh/m1/results/onepatch_tests.json",
+      "role": "argv",
+      "sha256": "b6db1ab06e974899289bff61b5317ccc0180b0523c6d886282e2a90d5fa2c735",
+      "bytes": 10987,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": 10.279,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/orch/orch-20261204-161344-4ad22ef",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "2887c8917133d0ebf29080a4644b403e8a69316ae80e666e3a5e69f36a580d5d",
+    "bytes": 182543,
+    "files": 3
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-04T16:13:56Z",
+  "started": "2026-12-04T16:13:59Z",
+  "ended": "2026-12-04T16:14:09Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 512,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 65,
+    "runs": 84,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + delta.sh: NRPIC_CORES_PER_OWNER=512"
+  },
+  "finished": "2026-12-04T16:14:10Z"
+}

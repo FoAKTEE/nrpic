@@ -1,0 +1,14 @@
+exact: p* = 0.313983  v* = 0.463381  V_s = 0.752115  head x = 0.2691  tail x = 0.4378  shock x = 0.8008
+s1e-12 exit 0
+s1e-4 exit 0
+s1e-8 exit 0
+s1e0 exit 0
+sod exit 0
+s1e-12 finite=True p_plat=0.313999 v_plat=0.463387 dp_plat=0.000290505 dv_plat=0.000212272 dp_fan=0.00400828 dv_fan=0.00158265 inv_fan=0.000638538 l1p=0.000867738 log_hits=0 pkey=press n=400 x_shock=0.80125 x_shock_exact=0.800846
+s1e-4 finite=True p_plat=0.314015 v_plat=0.463364 dp_plat=0.000339107 dv_plat=0.000166129 dp_fan=0.00402501 dv_fan=0.00159405 inv_fan=0.000645108 l1p=0.000870549 log_hits=0 pkey=press n=400 x_shock=0.80125 x_shock_exact=0.800846
+s1e-8 finite=True p_plat=0.313999 v_plat=0.463387 dp_plat=0.00029051 dv_plat=0.000212268 dp_fan=0.00400829 dv_fan=0.00158265 inv_fan=0.000638539 l1p=0.000867738 log_hits=0 pkey=press n=400 x_shock=0.80125 x_shock_exact=0.800846
+s1e0 finite=True p_plat=0.339123 v_plat=0.270347 dp_plat=0.681512 dv_plat=1 dp_fan=0.210773 dv_fan=0.0928698 inv_fan=0.0406553 l1p=0.058597 log_hits=0 pkey=press n=400 x_shock=0.70875 x_shock_exact=0.800846
+s1e-12 against s1e-4: max |p/p0 - 1| (smooth parts) = 5.902e-05   max |v - v0| = 2.572e-05
+s1e-8 against s1e-4: max |p/p0 - 1| (smooth parts) = 5.901e-05   max |v - v0| = 2.572e-05
+s1e0 against s1e-4: max |p/p0 - 1| (smooth parts) = 6.816e-01   max |v - v0| = 4.635e-01
+figure: /work/hdd/bfvt/hwang57/nrpic/scratch/orch/orch-20261204-152922-b95636c/radtube.png

@@ -1,0 +1,66 @@
+READY: core_nrpic_v14, release core-v0.14 (the scalar field and its stochastic module on several MPI ranks)
+===========================================================================================================
+Released 2026-12-04 (batch 75) from core/nrpic 1dd5d86ce = release core-v0.13 + core/sf-mpi (source item S1 of
+coord/PLAN-cluster-stochastic-inflation.md; decisions 0086 item 1, 0087 items 3 and 8(a)); athenak/src tree 69166a4d.
+Release file tracks/core/RELEASE-v0.14.md; changelog tracks/core/CHANGELOG.md section core-v0.14; interface text
+tracks/core/interfaces/sf_mpi.md; build provenance in COMMIT; checksums in SHA256SUMS. This READY, COMMIT and
+SHA256SUMS are also tracked in git under tracks/core/analysis/release_v14/ (decision 0087 item 1).
+
+Executables
+  athena_cpu          serial processor build (g++ 11.4.0, -O2 -g, Kokkos Serial): the byte reference
+  athena_cpu_mpi      MPI processor build (Open MPI 5.0.1 of this machine)
+  athena_cpu_omp      threaded processor build (Kokkos OpenMP; run in no test of this release; not a byte reference)
+  athena_gpu_mpi      card build with MPI (nvcc 12.6, A100; CUDA-aware Open MPI): the executable of the card check
+                      q0176 (one rank, and two ranks sharing one card); one rank runs without mpirun
+  athena_gpu          card build without MPI (one rank only; same tree; run in no test of this release)
+  athena_gpu_ranks.sh wrapper for a batch list: N MPI ranks sharing ONE card (argument sfmpi_np=N on the list line)
+Card against processor: judge quantities that rounding moves against the two yardsticks of decision 0083 item 5
+(a processor run with the step changed by 1e-12, and the processor build without floating-point contraction); for
+sums in another order the a-priori bound of decision 0086 item 2.
+
+0. Read first: what changes WITHOUT an option
+   - On several MPI ranks a deck with <scalar_field> now runs instead of stopping at start-up (field, coupling to
+     Z4c, id = stochastic, noise = power, noise = mukhanov_sasaki at noise_level 0 and 1, noise_tensor,
+     noise_draws, nfields = 2..4, every dump layout, restart), with every box sum in the fixed order of
+     box_sums = ordered. One file per kind, written by rank 0, formats unchanged; a restart file of N ranks
+     continues on M ranks and with athena_cpu.
+   - On ONE rank nothing changes: the bytes of core-v0.13 (75 of 75 regression items; scalar-field files, see 2).
+
+1. Options, one example each (examples/; run from there, the decks name their mode files relatively)
+   <scalar_field> box_sums = legacy | ordered   (absent: legacy on one rank; ordered, the only value, on several)
+     mpirun --bind-to none -np 4 ../athena_cpu_mpi -i sr_stochastic_mpi.athinput -d RUN4
+     ../athena_cpu_mpi -i sr_stochastic_mpi.athinput -d RUN1    # one rank (no mpirun), the same bytes as RUN4
+     sr_stochastic_mpi.athinput: slow-roll, 64 cells in eight MeshBlocks of 32^3, noise level 1, box_sums = ordered.
+     usr_stochastic_tensor_draws_mpi.athinput: inflection, 32 cells, both sectors, two draws.
+     Continue on another rank count: mpirun -np 2 ../athena_cpu_mpi -r RUN4/rst/<file>.rst -d RUN2
+     examples/card/: the three decks of the card check (list tracks/core/analysis/sf_mpi/card.list, wrapper
+     athena_gpu_ranks.sh).
+   At least one MeshBlock per rank. Stops on several ranks: noise_kick_consistent (all members), noise_mode_eq =
+   mesh, noise_level = 2, refined meshes with <scalar_field>, box_sums = legacy. The options of core-v0.13 and
+   before: their examples stay in scratch/core/exe/core_nrpic_v13/examples (READY there).
+
+2. Tested (run ids in tracks/core/RELEASE-v0.14.md)
+   - One rank, every option absent: 75 of 75 regression items identical to core-v0.13 (core-20261204-115541-61a0cc9);
+     180 of 180 scalar-field files (core-20261204-120457-48946e9); restart test, MPI smoke test of the particle module,
+     chain tests and Python twins as in core-v0.13 (same run).
+   - Several ranks (processors, 32 cells in eight MeshBlocks of 16^3; run core-20261204-121624-19135a5): the MPI build on
+     one rank = the serial build; 2, 4, 8 ranks = one rank with box_sums = ordered, every file (slow-roll and inflection,
+     noise levels 0 and 1, slice and 50 steps); restart written on 2 ranks continued on 1, 2, 4, 8 ranks and by athena_cpu;
+     sign pair; two draws; tensor, tensor with two draws, two fields, power model, evolved background; four stops. The
+     same at 64 cells on the branch's identical tree (core-20261203-231011-a506b19); athena_cpu_mpi writes the bytes of the
+     branch's MPI build (160 files).
+   - Against the LEGACY one-rank run (core-v0.13 bytes), several ranks differ at rounding after the slice (1.2e-7 to
+     3.7e-7 of the rms of a field after 50 steps), within the two yardsticks of decision 0083 item 5 (sf_mpi.md 6.1).
+   - Cards: card check q0176 (job 6177) with athena_gpu_mpi, one rank and two ranks sharing ONE card, three decks at 32
+     cells: K1 two ranks = one rank byte for byte; K2 card against the processor twin within ten times the larger of
+     the two yardsticks in every field and history column (largest D/Y 1.11 and 1.75); K3 status 0. All as written.
+   - Card memory: the card-check runs peaked at 1.2 GB (32 cells); the Oppenheimer-Snyder deck with the mass record
+     (release_v13/os_mass, adaptive mesh to M/26.4) peaked at 55.8 GB: it does not fit a 40 GB A100 (Delta).
+
+3. NOT tested, not done (keep them in mind)
+   - Several CARDS (one rank per card): run by nobody; the card check had two ranks sharing ONE card.
+   - More than 8 ranks; several nodes; meshes above 64 cells on several ranks; on several ranks run by nobody:
+     potential = table, three and four fields, noise_tensor_mode_eq = lattice, noise_draws = equal, dump_vars,
+     dump_magnitudes, NRSFDMP1, the guard's record (rank 0's counts), a restart on the signal.
+   - noise_kick_consistent, noise_mode_eq = mesh, noise_level = 2, refined meshes on several ranks: they stop.
+   - athena_gpu (no MPI) and athena_cpu_omp: run in no test of this release.

@@ -1,0 +1,320 @@
+# Journal of the collapse-leg scoping
+
+Worktree `wt/pbh-collapse`, branch `delta/pbh-collapse` (from `delta/port` bb3ec3b9c). Owner id of the
+runs: orch. Predictions are written here BEFORE a test runs; outcomes follow, failed ones included.
+Labels as in DESIGN.md: [VERIFIED] read in this tree at the locator given; [DERIVED] in README.md;
+[ESTIMATE]; [JUDGEMENT]; literature from memory is marked \verify{} in the section and listed in
+README.md section 8. Nothing was fetched from the web; nothing was computed on the login node.
+
+## 2026-12-04 09:20 CST, entry 0: what was read
+
+- `AGENT_RULES.md`, `DESIGN.md` 0, 1.1, 1.2, 2, 4, 5, 15, `analysis/threshold.py`, `techpaper/sections/09-collapse.tex`.
+- Source tree `athenak/src/` at bb3ec3b9c (release core-v0.13), read only: `dyn_grmhd/`, `eos/primitive-solver/`,
+  `eos/primitive_solver_hyd.hpp`, `coordinates/{coordinates,excision}.cpp`, `z4c/{z4c,z4c_calcrhs,z4c_amr,
+  z4c_tasks,fastflow}.cpp`, `mesh/{meshblock_pack,mesh_refinement}.cpp`, `pgen/pgen.cpp`,
+  `pgen/nrpic/nrpic_cosmo.cpp`, `pgen/tests/{shock_tube,linear_wave}.cpp`, both `CMakeLists.txt`.
+- Builds `.work/build_*_v13/CMakeCache.txt` (eight): every one has `PROBLEM=built_in_pgens`.
+- Decks: `problems/tests/fluid_tov_z4c.athinput`, `athenak/inputs/dyn_grmhd/*.athinput`,
+  `problems/cosmo_amr/peak_amr.athinput`, `problems/scalar/flrw_dust_field.athinput` (a scalar field, not a
+  fluid), `python/nrpic/expanding_ball.py` (dust ball for particles).
+- Track A through git (`origin/track/A-emd-pbh`, never edited): `tracks/A-emd-pbh/STATUS.md`,
+  `gauge/GAUGE.md`, `periodic_threshold/{README.md,scripts/make_peak_ic.py}`; `cosmo/ic/make_field.py`.
+
+Finding that decides test 6 of the brief: the module `dyn_grmhd` is compiled into every existing build and
+Z4c with it, but no problem generator of those builds initialises a fluid together with a Z4c spacetime.
+`dyngr_tov` (the star of `fluid_tov_z4c.athinput`) needs a build with `PROBLEM=dyn_grmhd/dyngr_tov`, which
+does not exist under `.work/`; the built-in `shock_tube` and `linear_wave` fill the ADM variables of a FIXED
+flat spacetime (`<adm>` block; `shock_tube.cpp:297-308`) and never call `ADMToZ4c`. So the test "an existing
+deck with hydro and Z4c together" cannot be run without a new build, and I do not build. What the existing
+build CAN answer is the other open point of the inventory, the equation of state: tests C1 and C2 below
+(processors, one core each, seconds).
+
+## 2026-12-04 09:25 CST, entry 1: predictions for C1 and C2 (written before the run)
+
+Executable `.work/build_cpu_v13/src/athena`. Runner `scripts/radtube.sh`, check `scripts/radtube_check.py`.
+
+**C1 (smoke).** The stock deck `athenak/inputs/dyn_grmhd/sod.athinput` (dyn_grmhd, flat fixed spacetime,
+magnetised Sod tube, gamma = 2) runs to t = 0.5 and exits 0. Refuted by any other exit status or a
+non-finite table. (Says only that the module of this tree runs in this build.)
+
+**C2 (radiation limit of the ideal gas).** `decks/radtube.athinput`: gamma = 4/3, p_L = 1, p_R = 0.1, at
+rest, B = 0, tracer rest-mass density s on both sides, 400 cells, rk3, ppm4, hlle, t = 0.4. The ideal gas of
+the primitive solver has e = n(m_b + T/(gamma-1)), p = nT (`idealgas.hpp:58-66`), so p/e = (1/3)(1 - s/e):
+radiation up to s/e. Exact solution for p = e/3 (README 3.6), by hand before the run: p* about 0.314,
+v* about 0.463, shock speed about 0.752 (shock at x about 0.801), rarefaction head at
+x = 0.5 - 0.4/sqrt3 = 0.269, tail at about 0.438. Predictions:
+- P-C2a: s = 1e-4 and s = 1e-8 run to the end with finite fields; the plateau between tail and shock has
+  p and v within 0.5 per cent of the exact p*, v*; the shock sits within 2 cells (0.005) of the exact place;
+  inside the fan |artanh v - (sqrt3/4) ln(p_L/p)| < 5e-3.
+- P-C2b: the pressure of s = 1e-8 differs from that of s = 1e-4 by less than 1e-3 relative on the smooth
+  parts (the difference is of order s/e = 1e-4).
+- P-C2c: s = 1 (rest mass comparable to the pressure, NOT a radiation fluid) differs from the exact p = e/3
+  plateau by more than 2 per cent. This is the control: if it agreed, the test would not see the equation of
+  state.
+- P-C2d: s = 1e-12 (enthalpy per rest mass 4e12) still runs and still holds P-C2a. I give this 70 per cent;
+  a failure here bounds the tracer density from below and is recorded as such.
+Refuted: a clause above not holding. Consequence if P-C2a fails: the ideal gas cannot stand in for the
+radiation fluid and an equation-of-state policy for p = e/3 becomes a required source item, not an optional one.
+
+## 2026-12-04 09:32 CST, entry 2: outcome of C1 and C2
+
+Run orch-20261204-152922-b95636c (processor lane, 5 runs of one core each, 40 to 76 s of processor time
+per run; executable sha256 in `exe.sha256` of the run directory; exit 0). Figure `fig/radtube.png`
+(looked at: the three radiation-limit cases lie on the exact curve and on each other; the s = 1 case is
+visibly different, lower shock speed and velocity plateau). Numbers `fig/check.txt`.
+
+Exact solution (script): p* = 0.313983, v* = 0.463381, V_s = 0.752115, head 0.2691, tail 0.4378, shock
+0.8008. My hand values of entry 1 (0.314, 0.463, 0.752, 0.269, 0.438, 0.801) agree.
+
+| Clause | Outcome |
+|---|---|
+| P-C1 | HOLDS. `sod.athinput` to t = 0.5, exit 0, 51 tables, none with a non-finite entry. |
+| P-C2a | HOLDS for s = 1e-4 and 1e-8: plateau p within 3.4e-4 and 2.9e-4 of p*, v within 1.7e-4 and 2.1e-4 of v* (bound 5e-3); shock cell at 0.80125 against 0.80085 (0.16 cell; bound 2 cells); fan invariant within 6.5e-4 (bound 5e-3); pressure in the fan within 4.0e-3. No message of the primitive solver in the logs. |
+| P-C2b | HOLDS: s = 1e-8 against s = 1e-4, pressure within 5.9e-5 on the smooth parts (bound 1e-3; expected order s/e = 1e-4). |
+| P-C2c | HOLDS (the control sees the equation of state): s = 1 gives a plateau p = 0.339, v = 0.270 and a shock at 0.709, against 0.314, 0.463, 0.801. |
+| P-C2d | HOLDS (I gave it 70 per cent): s = 1e-12 runs, and is equal to s = 1e-8 to six digits in every number of the table. |
+
+What this establishes: on a fixed flat spacetime, in one dimension, the ideal gas of `dyn_grmhd` with
+gamma = 4/3 and a tracer rest mass reproduces a strong shock tube of the radiation fluid to the truncation
+error of the scheme, down to a tracer density of 1e-12 of the pressure. So an equation-of-state policy
+(item C3) is not required. What it does NOT establish: anything with Z4c, with an expanding background,
+with refinement, in three dimensions, or on a card. Those need item C1.
+
+Not tested, and it matters for the tracer: in an expanding universe n m_b/e grows as a. Starting at 1e-8
+and expanding by 1e3 leaves it at 1e-5, a relative change of the threshold of the same order (the
+threshold depends on w at order one), far below the 1 per cent aimed at.
+
+Wall time of the test: under two minutes. No card was used (the card lane was empty for the whole
+session, `current.env` had `LANE_a100int=` at every reading).
+
+## 2026-12-04 09:50 CST, entry 3: scoping closed; what is handed over
+
+Verdict (b): feasible after source item C1 (required, about 250 lines) and C2 (conditional, about 80);
+README section 0. Written: `README.md` (evidence, derivation, cost, risks, fallback, literature list CK1
+to CK9), `../techpaper/sections/09-collapse.tex` in full, the draft request
+`../outbox/20261204T1535Z__to-core__collapse-leg-DRAFT.md` (not sent; its front matter says so).
+
+A correction made while writing, recorded because it changed a statement: I first wrote the spherical
+validation family as an explicit formula in the zeta radial coordinate. The shape parameter of DESIGN 2.4
+carries a factor 1 - (3/2)C that I believe comes from the change between the curvature-form radial
+coordinate and the zeta one, so the explicit family in the zeta coordinate is not what I wrote. V2 now
+names the family by its source and leaves form and coordinate to K5. The three threshold values
+(0.457, 0.489, 0.553) are arithmetic of the formula in `analysis/threshold.py` and do not depend on this.
+
+Proposed to the orchestrator (not edited by me, they are not my files):
+- DESIGN 7.1, row S9 (b): replace "not specified here" by a pointer to `collapse/README.md` and the draft.
+- DESIGN 1.2, stretch: the radiation route needs no reheating model beyond "instant", and takes the
+  member's own periodic box as the collapse box.
+- Literature list for the knowledge base: README section 8 (CK1 to CK9), extending K5, K6, K13.
+- Section 08's sigmoid width w_c is what the leg would measure (offset and scatter of the true threshold
+  about the criterion); at nu = 8 a scatter of 2 per cent already multiplies beta by 2.3.
+
+Not done, and why: no run with Z4c and a fluid (no executable has a generator for it; building was
+outside the brief); no card used (card lane empty all session); no cost measured (the 2 to 6 card-hours
+per run is arithmetic on the scalar-field throughput with an assumed factor for the fluid); the
+initial-data formulas (C.1) to (C.5) are derived by hand and have not been checked numerically (the first
+task once the leg is approved: the Python writer with a spectral check that the constraints vanish and
+that the growing mode of a linear wave is reproduced).
+
+The registered run's manifest was committed on the main checkout (delta/port) by nrpic-run; I did not push
+that branch.
+
+## 2026-12-04 09:48 CST, entry 4: the initial-data writer; predictions for its checks (written before any run)
+
+(Entry 3 is stamped 09:50; it was written about ten minutes earlier, my stamp was fast. Order of the entries is right.)
+
+Coordinator's next step (branch merged as efc6ee6fd; delta/port merged here first): the Python writer
+zeta map -> radiation-slice data (C.1) to (C.5), checked numerically before anything else. Modules:
+`radiation_id.py` (writer, and a constraint checker that does NOT share the writer's algebra),
+`qfamily.py` (the spherical family), `scripts/check_id.py` (all checks, one registered run).
+
+Derived before coding, because the checks need them (by hand):
+
+**(i) The family is settled by a calculation, not only by the literature.** With C(r) = C_m r^2
+exp[(1 - r^(2q))/q] in the AREAL coordinate (r_m = 1), the areal volume average inside r_m is
+3 C_m e^(1/q) Int_0^1 r^4 exp(-r^(2q)/q) dr; with t = r^(2q)/q this is an incomplete gamma function of
+index 5/(2q) and argument 1/q, the structure of the formula in `analysis/threshold.py`. So if the family
+and the coordinate are what I believe, the averaged compaction of the profile with C_m = delta_c(q) is
+exactly 2/5. This removes the doubt of entry 3: the factor 1 - (3/2)C of DESIGN 2.4 is the change from the
+areal to the zeta coordinate, since d ln R/d ln r_zeta = 1 + r zeta' = sqrt(1 - (3/2)C). The profile in the
+zeta coordinate: zeta(R) = Int_R^inf [(1 - (3/2)C)^(-1/2) - 1] dR'/R', r_zeta = R e^(-zeta).
+
+**(ii) Exact linear solution on uniform-expansion slices (radiation), for check (b).** Conformal Newtonian
+potential Phi = 3 Phi_p (sin y - y cos y)/y^3, y = x/sqrt3, x = k/(aH) = k eta. Energy constraint:
+delta_N = -(2/3) x^2 Phi - 2 x Phi_x - 2 Phi. Expansion of the Newtonian slices: delta theta =
+-3H(Phi + x Phi_x). A time shift T changes delta theta by -(3 Hdot - k^2/a^2) T (flat-space check: the
+slice t = c - T(x) has theta = -lap T), so the uniform-expansion slice has
+H T = 3 (Phi + x Phi_x)/(6 + x^2), and
+
+    delta_UE = delta_N + 4 H T = -x^2 Phi_p (1 - x^2/9 + ...),
+    S_i^UE   = -(H/4 pi) [x^2/(6 + x^2)] d_i (Phi + x Phi_x)      (from D^j K_ij - d_i K = 8 pi S_i in the
+               Newtonian gauge, S_i^N = -d_i(H Phi + Phidot)/4 pi, and S_i -> S_i + (rho + p) d_i T).
+
+Leading order agrees with (C.3), (C.4) for zeta = -(3/2) Phi_p. At the next order the writer's data
+(metric e^{2 zeta}(delta + h), linear R = 4 k^2 zeta (1 + x^2/18)) give delta = -x^2 Phi_p (1 + x^2/18):
+the data are NOT the growing mode of amplitude Phi_p = -(2/3) zeta to relative O(x^2) but differ by x^2/6
+in the density and (4/15) x^2 in the momentum. Part of it is a relabelling of the amplitude (the curvature
+variable on this slice itself drifts as 1 - x^2/9), the rest (x^2/10 in the momentum) is decaying mode.
+README 3.3 said "error O(eps^4) relative to the leading terms": true in absolute size, but relative to
+the density contrast it is O(eps^2), which is what a threshold sees. To be corrected in README after the
+run, with the measured coefficients.
+
+Predictions (refuted by the clause not holding):
+
+- **P-ID-0 (family).** For q = 0.5, 1, 3 the areal volume average of the profile with C_m = delta_c(q) is
+  0.4 within 1e-6; the zeta-coordinate table gives back C from (2/3)[1 - (1 + r zeta')^2] within 1e-5; the
+  shape parameter of DESIGN 2.4 computed in the zeta coordinate equals q within 1e-3.
+- **P-ID-a1 (smooth map).** zeta = six modes with |n| <= 3, max |zeta| about 0.8, k_max/H = 0.3. With the
+  independent checker (conformal variables, spectral derivatives): Hamiltonian residual rms over rms of
+  16 pi (E - rho_b) below 1e-6 at 64^3, momentum residual rms over rms of 8 pi S below 1e-4; both fall by
+  more than 100 from 48^3 to 96^3 (spectral convergence; what is left is aliasing of e^{2 zeta}).
+- **P-ID-a2 (real map).** zeta_1 of the last dump of the M1 smoke member p1e-2_n128 (run
+  orch-20261204-135738-3535433; FIRST ORDER in the field, the only reading that exists for these members:
+  zeta_1 = -(1/2) ln(chi/<chi>) - (H/Pi)(phi - <phi>), `m1/scripts/smoke_read.py`; sigma 0.129, maximum
+  0.62), low-passed at |n| <= 32, k_max/H = 0.3. Native 128^3: Hamiltonian residual below 1e-3, momentum
+  below 1e-2 (relative, as above); on the map Fourier-interpolated to 192^3 each at least 30 times
+  smaller. Everywhere E > 0, S < E, det(delta + h) > 0, max |h_ij| < 0.1. The same map times 1.6 (maximum
+  about 1): bounds ten times looser. The raw map (not low-passed): reported, no prediction.
+- **P-ID-a3 (what the code will see; information for C1).** With fourth-order centred differences in the
+  checker the residuals on the native 128^3 are above 0.05 (the band edge has four cells per wave) and
+  fall by at least 3 on 192^3. If this holds, the root mesh of a collapse run must be finer than the
+  member's, or the map low-passed harder, for the constraint residual of the initial slice to be small.
+- **P-ID-b (linear wave).** zeta = 1e-6 cos(k.x), n = (1, 2, 2), 32^3, x = 0.05, 0.1, 0.2, 0.4.
+  delta(data)/delta_UE(exact) - 1 = x^2/6 and S(data)/S_UE(exact) - 1 = (4/15) x^2, each coefficient within
+  20 per cent for x <= 0.2. Conformally flat variant: x^2/9 in the density, (4/15) x^2 in the momentum.
+  The fluid velocity u_i equals S_i/((4/3) rho) to 1e-9 relative.
+- **P-ID-c (spherical peak).** q = 0.5, 1, 3 at C_m = delta_c(q), 128^3, box 9.2 r_m with 27 periodic
+  images summed, start at 1/(H r_m) = 0.05. The compaction recovered from the WRITER'S density and metric
+  (C = (2 H^2/R) Int delta R^2 dR on spheres, areal R from the conformal factor) agrees with the input
+  C(r) within 1e-2 C_m for q = 0.5 and 1 and within 3e-2 C_m for q = 3 (sharper, so larger local eps) out to
+  2 r_m; the position of its maximum within 1 per cent. Between 1/(H r_m) = 0.1 and 0.05 the difference
+  from the input falls by a factor 3 to 5 where the O(eps^2) part dominates.
+
+## 2026-12-04 09:55 CST, entry 5: outcome of P-ID-0, a1, b; a term found missing in (C.2); new prediction P-ID-b2
+
+Run orch-20261204-155233-d5ef56f (processors, 8 cores, 17 s of work; code at commit 4630c5755). Figure
+`fig/fig_id_linear.png` (looked at: both orders lie on the predicted lines over 1.5 decades in x).
+
+| Clause | Outcome |
+|---|---|
+| P-ID-0 | HOLDS. Averaged compaction of the threshold profile = 0.4 to better than 1e-10 for q = 0.5, 1, 3 (delta_c = 0.456946, 0.489191, 0.553156); C from the zeta table within 1e-10; the shape parameter of DESIGN 2.4 in the zeta coordinate = 0.50000006, 0.99999983, 3.0000018. So the family, its areal coordinate and the factor 1 - (3/2)C are consistent with the threshold formula by calculation. Central zeta of the threshold profiles: 1.0897, 0.9094, 0.7718; R_m/r_m = 1.583, 1.428, 1.290. |
+| P-ID-a1 | HOLDS. 64^3: Hamiltonian 1.9e-13, momentum 3.1e-13 (bounds 1e-6, 1e-4). 48^3 to 96^3: 7.2e-10 to 2.2e-13 and 2.8e-9 to 4.6e-13 (factors 3300 and 6100; bound 100); 64^3 is already at rounding. Fourth-order differences at 64^3: 1.0e-4 and 1.4e-4; sixth order 6.5e-6 and 8.5e-6. |
+| P-ID-b | HOLDS, to more digits than asked. Density: (data/exact - 1)/x^2 = 0.1667, 0.1667, 0.1667, 0.1668 at x = 0.025 to 0.2 (predicted 1/6); conformally flat 0.1110, 0.1111, 0.1111, 0.1110 (predicted 1/9). Momentum: 0.2667, 0.2667, 0.2669, 0.2677 (predicted 4/15) for both. u_i against S_i/((4/3) rho): 1.7e-16. |
+
+**What the held prediction means: (C.2) as written in README 3.2 is incomplete at its own order.** The
+density of the data with h_ij is FURTHER from the exact growing mode (x^2/6) than without it (x^2/9). The
+exact solution has delta_UE = (2/3) x^2 zeta (1 - x^2/9). The missing piece is the trace part of the
+metric correction: on the slice K = -3H with zero shift, d_t ln sqrt(gamma) = -alpha K exactly, so the
+conformal exponent obeys d_t zeta_tot = H (alpha - 1) = -H delta_CMC/2 (README 3.2, lapse on that slice);
+with delta_CMC proportional to a^2 proportional to t and H = 1/(2t),
+
+    zeta_tot = zeta - delta_CMC/4          (radiation;  -delta_CMC/(3(1+w)) in general),                (C.2b)
+
+delta_CMC of (C.3) evaluated with zeta. Linear check by hand: R = 4 k^2 zeta (1 - x^2/6) + (2/9) k^4 zeta/H^2
+gives delta = (2/3) x^2 zeta (1 - x^2/6 + x^2/18) = (2/3) x^2 zeta (1 - x^2/9), the exact coefficient. I had
+kept the traceless correction h_ij and dropped the trace one; the literature solution has both (the
+correction to the conformal factor) [LIT CK1]. The constraints are unaffected (they hold for any chosen
+geometry); what changes is how close the data are to the growing mode.
+
+Change to the writer, made now: `order = "cf"` (leading metric), `"h"` (the former "full": h_ij only),
+`"full"` (h_ij and (C.2b)).
+
+**P-ID-b2 (before the rerun).** With the new `full`, the density deviation has no x^2 term:
+|delta(data)/delta_UE - 1| < 0.01 x^2 for x <= 0.2 (what is left is O(x^4)); the momentum coefficient stays
+4/15 within 5 per cent (the momentum is O(eps^3) and its relative O(eps^2) correction is the next order of
+A_ij, not in the data). `h` and `cf` reproduce the numbers above. Refuted by an x^2 term in the density.
+
+The run of a2/a3 already under way (started before this change) uses the former "full" (= "h") and "cf";
+it is kept as such and a2 is repeated with the new `full`.
+
+## 2026-12-04 09:58 CST, entry 6: outcome of P-ID-a2, a3 on the real map (writer orders "h" and "cf")
+
+Run orch-20261204-155338-97eb8ea (processors, 8 cores; code at 4630c5755, so its "full" is what is now
+called "h"). Map: M1 smoke member p1e-2_n128, last dump (code time 7.161), zeta_1 at FIRST ORDER only
+(no nonlinear zeta exists for these members): sigma = 0.1286, max = 0.6184, min = -0.5390. Start at
+k_max/H = 0.3 with k_max = 2 pi 32/L. Figure `fig/fig_id_real.png` (looked at: the residual is
+small-scale, with a mesh-scale pattern, concentrated where the density contrast is largest; no large-scale
+structure in it).
+
+| Clause | Outcome |
+|---|---|
+| a2, native 128^3, Hamiltonian < 1e-3 | **FAILS by a factor 2.6**: 2.59e-3 rms relative to the rms source (5.7e-2 at the worst point; 4.1e-6 of the background term). |
+| a2, native, momentum < 1e-2 | HOLDS: 9.2e-4. |
+| a2, 192^3 at least 30 times smaller | HOLDS: 2.23e-5 and 5.2e-6 (factors 116 and 176); worst point 5.9e-4. |
+| a2, E > 0, S < E, det > 0, max h < 0.1 | HOLDS: E/rho_b in [0.984, 1.010], max S/E = 3.5e-4, det = 1.000, max h = 1.8e-3, W - 1 < 3.4e-8. |
+| a2, map times 1.6 (max 0.99), bounds ten times looser | HOLDS: native 6.8e-3 and 2.4e-3; 192^3 9.6e-5 and 2.3e-5. |
+| a2, raw map | Same numbers as the low-passed map to all digits shown: the map has a fraction 2e-15 of its variance above n = 32, i.e. it is already band-limited there (the smoke members' spectrum is cut at or below n = 32). The low pass did nothing. |
+| a3, fourth-order differences native > 0.05 | HOLDS: 0.0785 and 0.0502 (sixth order 0.027 and 0.017). |
+| a3, at least 3 times smaller on 192^3 | HOLDS: 0.0180 and 0.0112 (factors 4.4 and 4.5; sixth order 2.9e-3 and 1.9e-3, factor 9). |
+
+Not predicted: starting four times earlier (k_max/H = 0.075) leaves the relative residuals unchanged
+(2.60e-3, 8.5e-4): they are set by the mesh, not by the expansion parameter.
+
+Reading. The failed clause is a resolution statement, not a defect of the data: the residual of the
+independent checker falls by 116 when the same band-limited map is put on 1.5 times as many points, which
+is spectral convergence of the aliasing error of the products (e^{2 zeta}, the quadratic terms), and at
+192^3 it is 2e-5. My bound 1e-3 for the native mesh was a guess at the aliasing of a map filling the mesh
+to n/4; it is 2.6 times too optimistic. What the member's own mesh carries is therefore: constraints of
+the spectral data good to 0.3 per cent of the perturbation source at n_max = n/4, and to 2e-5 at
+n_max = n/6. What a finite-difference evolution code sees at the same resolution is 5 to 8 per cent
+(fourth order) of the perturbation source at 4 points per shortest wavelength, 1 to 2 per cent at 6 points:
+that is truncation error of the evolution code's operators on these data, and it is the number that
+matters for the first steps of a collapse run. It sets a requirement for C1/V3: the member box must be
+refined (or the map band limit lowered) until the shortest wavelength carried has at least ~8 to 12 points,
+not 4. This is a property of any data on that mesh, so it goes in the report as a requirement, not as a
+failure of the writer.
+
+## 2026-12-04 10:11 CST, entry 7: outcome of P-ID-b2, P-ID-c, a1/a2 with the trace term; prediction P-ID-d
+
+Run orch-20261204-155749-8b3f79b (processors, 8 cores, 11.5 min; code at 9ff58f770). Figures
+`fig/fig_id_linear.png`, `fig/fig_id_sphere.png`, `fig/fig_id_real.png` (all three looked at).
+
+| Clause | Outcome |
+|---|---|
+| P-ID-b2, density has no x^2 term | HOLDS. (data/exact - 1)/x^2 = 1.6e-4, -5e-5, -1.6e-4, -6.3e-4 at x = 0.025, 0.05, 0.1, 0.2 (bound 0.01); the deviation is -0.0157 x^4 (-2.5e-5 at x = 0.2, -6.2e-3 at x = 0.8). At x = 0.025 it is at the rounding of a 1e-6 amplitude. |
+| P-ID-b2, momentum coefficient 4/15 within 5 per cent | HOLDS: 0.2667 to 0.2677 for x <= 0.2, the same for all three orders. |
+| P-ID-b2, h and cf unchanged | HOLDS: 0.1667 and 0.1111 as in entry 5. |
+| a1 with the new full | 64^3: 2.8e-13 and 3.5e-13; 48^3: 9.9e-10 and 2.5e-9. As before. |
+| a2 with the new full | native 2.67e-3 (still above the 1e-3 bound: the same failed clause) and 8.9e-4; 192^3: 2.21e-5 and 5.4e-6; fourth-order differences 0.078 and 0.050 native, 0.018 and 0.011 on 192^3. The trace term changes nothing at this level. E/rho_b in [0.985, 1.006]. |
+| P-ID-c, C recovered within 1e-2 C_m (q = 0.5, 1), 3e-2 C_m (q = 3) out to 2 r_m | HOLDS: worst deviation from the input 6.7e-3, 2.5e-3, 7.3e-3 of C_m over the three start times. |
+| P-ID-c, position of the maximum within 1 per cent | HOLDS: r_m recovered as 1.000 (search step 0.001) in all 18 cases; C at r_m = 0.4567 to 0.4568, 0.4889 to 0.4892, 0.5525 to 0.5531. |
+| P-ID-c, error falls by 3 to 5 between 1/(H r_m) = 0.1 and 0.05 | **FAILS for q = 0.5 and 1** (ratios 0.89, 0.99), holds for q = 3 (3.6). The worst deviation is not the expansion error: it sits at r < 0.2 r_m, is the same for the conformally flat data (which have no such error by construction, since their Hamiltonian constraint is the compaction identity) and does not move with the start time. It is the floor of the measurement on a 128^3 mesh with 14 points per r_m. Away from the centre the expected term is there and visible in the figure: at r = r_m the deviation of the full data is 5.2e-4, 1.3e-4, 3e-5 C_m-units for q = 1 (C at r_m 0.48892, 0.48912, 0.48917 against 0.48919), a factor 4 per halving, as an O(x^2) term must. |
+
+Not predicted, and it matters for V2: **the q = 0.5 profile is not smooth and its spectral data are poor.**
+Independent-checker residuals at 128^3, box 9.2 r_m: q = 1: 3e-7 and 7e-7; q = 3: 1e-9 and 2e-9;
+q = 0.5: 2 to 3 per cent (Hamiltonian) and 9 per cent (momentum). Also for q = 0.5 the +-1 image sum is not
+enough (C from the periodic zeta differs from the input by 1.8e-3 C_m; 5e-10 for q = 1).
+
+**P-ID-d (before the run).** Two candidate causes for q = 0.5. (1) The centre: C contains R^(2q+2) = R^3,
+so zeta has an r^3 term, its third derivatives jump at the origin, and D^j A_ij and the second derivatives
+of h_ij (order 1/r) are singular there. (2) The image sum cut at +-1 box leaves a slope jump of order
+C(8.7 R_m) ~ 1e-5 on the box faces. My guess is (1). Run: q = 0.5 at C_m = delta_c, 1/(H r_m) = 0.05, box
+9.2 r_m, images 1 and 3, meshes 96, 128, 192, orders full and cf. Prediction: images 3 against 1 changes
+both residuals by less than a factor 2; with mesh size they fall only algebraically (less than a factor
+10 from 96 to 192, i.e. slower than third order); the conformally flat data have a Hamiltonian residual
+at least 10 times smaller than the full data (no second derivatives of h_ij) but a similar momentum
+residual. Refuted (cause is (2)) if three images lower the residuals by more than 10. For comparison the
+same at q = 0.75 (R^3.5: one more half power) should be at least 5 times better than q = 0.5 at 128^3.
+
+## 2026-12-04 10:20 CST, entry 8: outcome of P-ID-d (the q = 0.5 profile)
+
+First pass orch-20261204-161153-5550e18 was killed by my own 170 s limit on the srun line after the six
+cases q = 0.5, images 1 (its run.log holds them; closed as stopped). Second pass
+orch-20261204-161527-df21fd7 (completed) ran the rest, reduced to what the limit allows: three images at
+96 and 128 only, q = 0.75 with one image at 96, 128, 192. Code at c6f388491 plus the reduced loop.
+
+| Clause | Outcome |
+|---|---|
+| three images against one change the residuals by less than 2 | HOLDS: unchanged to 6 digits (0.0750299 against 0.0750298 at 96^3; 0.0283762 both at 128^3). The image sum is not the cause; cause (1), the centre, stands. |
+| fall from 96^3 to 192^3 less than a factor 10 | Hamiltonian **FAILS narrowly**: 0.0750, 0.0284, 0.0069 (factor 10.9, order 3.4). Momentum HOLDS: 0.158, 0.093, 0.042 (factor 3.7, order 1.9). Algebraic, as the claim behind the clause says; my bound on the Hamiltonian order was half an order too low. |
+| conformally flat Hamiltonian residual at least 10 times smaller than full | **FAILS**: 0.0788, 0.0311, 0.0086, slightly larger than full. So the second derivatives of h_ij are not what limits it; the r^3 term of zeta itself is (through e^{2 zeta} and the curvature of the conformal factor). |
+| q = 0.75 at least 5 times better at 128^3 | HOLDS: 1.8e-3 and 8.3e-3 against 2.8e-2 and 9.3e-2 (factors 16 and 11); 3.2e-4 and 2.9e-3 at 192^3. |
+
+At the worst point (the centre) the q = 0.5 Hamiltonian residual is 3.0 times the rms source at 128^3 and
+1.05 times at 192^3. Consequence for V2: the profile with q = 0.5 is not representable to better than a
+few per cent on a uniform mesh of this size by ANY method, because the profile itself has a kink in its
+third derivative at the centre; with mesh refinement at the centre the error is local and falls with the
+finest spacing (momentum at second order only). Proposal: do V2 first at q = 1 and 3 (residuals 3e-7 and
+1e-9 on the same mesh), and take the broad end of the family at q = 0.75 unless the literature number for
+exactly q = 0.5 is wanted, in which case the data go on the refined mesh and the tolerance of V2 for that
+profile is set from a two-resolution run, not from the 1 per cent of the other two.
