@@ -1,0 +1,6 @@
+branch core/tracks-acf (on main 7e506fca, release core-v0.12 merged), source commit d613eaa17e24016708d145859a5c029633ec721c
+athena_cpu: scripts/build_cpu.sh .work/build_cpu_acf   (g++ 11.4.0, Kokkos Serial, -O2 -g)
+athena_gpu: scripts/build_gpu.sh .work/build_gpu_acf   (nvcc 12.6, Kokkos CUDA, one A100)
+built 2026-12-02 in /data/haiyangw/nrpic/wt/core-s6; the threaded build .work/build_omp_acf was used in one test
+(S_pcs_shape_mb16_omp4 of run core-20261202-112116-314c2c7), predates the rewording of the finder's warning and is
+not published.

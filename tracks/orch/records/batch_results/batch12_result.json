@@ -1,0 +1,148 @@
+[
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh, batch 12 (short session, one aim): this owner's four waiting card runs are now in the shared queue. I merged main first. The pause flag was not set.\n\nCancelled jobs found. sacct from 11:30 shows two jobs of this owner cancelled at 11:57 PST while pending: 5177 (S1L, A-20261123-025907-97bab8d) and 5178 (C-d0.42, A-20261122-173202-f98c79f).\n- Both chains had already computed in jobs 5149 and 5150 (09:43 to 10:33 PST) up to their wall-clock stops: S1L at t = 198.7 of 220 (newest restart peak.00016.rst), C-d0.42 at t = 45.96 of 51 (ball.00020.rst).\n- So I closed neither run as stopped. Both are continued in place.\n- The sequencer (pid 207327) is gone and its done.txt is empty, so queue_b11 lines 1 (P0L6) and 2 (C-d0.40) were never submitted or registered.\n\nNew wrapper: tracks/A-emd-pbh/threshold_ball/scripts/continue_chain.sh <run_id> <MAX_SEGMENTS> [--dry-run].\n- It submits one job for the same registered run, with the same executable (checked byte-identical to the chain's copy), the same deck (checked against chain/input.athinput), the same arguments, and JOB_NAME = run id.\n- It refuses when called outside the dispatcher.\n- After submitting, it adds a line to the manifest's notes and commits that one file.\n- Tests: the dry runs on both chains printed the expected submit_chain.sh lines. The two refusals I tried (outside the dispatcher; no segment left) both fired. The notes writer, tried on a scratch copy of a manifest, left every other field unchanged.\n\nQueue entries added (none has run yet; Slurm held 4 of 5 jobs of the account at 13:07 PST):\n\n| id | label | priority | what | why |\n|---|---|---|---|---|\n| q0012 | a-cd042-cont | 2 | continue A-20261122-173202-f98c79f, MAX_SEGMENTS 21 (16 used) | G2 OPEN item 3, T4 |\n| q0013 | a-p0l6 | 2 | P0L6, run id given at dispatch | G2 OPEN item 2, D1-D5 |\n| q0014 | a-cd040 | 2 | C-d0.40, run id given at dispatch | G2 OPEN item 3, T7 |\n| q0015 | a-s1l-cont | 5 | continue A-20261123-025907-97bab8d, MAX_SEGMENTS 9 (5 used) | S1-S3, not a G2 item |\n\nNone needs another's output, so none uses --after. The predictions written before these runs stand.\n\nRecords: HANDOFF.md has the table of queue id, run and what reads each one, with the commands to continue a chain again. STATUS.md has one line on the card plan. JOURNAL.md has this session's entry. I acknowledged orch's two messages of 2026-11-24. Commits ff1d614c, b882c5bb and ab664a3f are pushed to track/A-emd-pbh, and the worktree is clean.\n\nWhat failed: no prediction or run failed this session. One loose end: the processor run A-20261124-132016-ecf12c3 (tests G",
+   "gates_complete": [],
+   "failed": [],
+   "next": [
+    "When q0012 (C-d0.42) and q0015 (S1L) end, read them with threshold_ball/scripts/analyse.py (T4 mesh C) and job2_q.py / analyse_scouting.py (S1-S3), then close each with nrpic-run finish; if a chain again stops at MAX_SEGMENTS, queue continue_chain.sh",
+    "Judge processor run A-20261124-132016-ecf12c3 (G2/G3 of threshold_ball entry 5) and close it; then run K4 (entry 10) on the constraint floor C3.",
+    "When q0013 (P0L6) and q0014 (C-d0.40) have their run ids, read them against D1-D5 and T7 (C-d0.40 needs its MEMBERS line in analyse.py) and update stage/G2/OPEN.md items 2 and 3."
+   ],
+   "requests_to_orch": [
+    "The dispatcher runs threshold_ball/scripts/continue_chain.sh for q0012 and q0015. After submitting, it commits one manifest file on track/A-emd-pbh (a path-limited commit of the notes line). Please confirm that a commit made from inside the dispatcher is acceptable; otherwise I will drop it and reco"
+   ],
+   "runs_pending": [
+    "q0012 a-cd042-cont: A-20261122-173202-f98c79f continued in place, output in scratch/A-emd-pbh/A-20261122-173202-f98c79f/",
+    "q0013 a-p0l6: P0L6, a new run registered at dispatch (nrpic-queue show q0013), output in scratch/A-emd-pbh/<run id>/",
+    "q0014 a-cd040: C-d0.40, a new run registered at dispatch (nrpic-queue show q0014), output in scratch/A-emd-pbh/<run id>/",
+    "q0015 a-s1l-cont: A-20261123-025907-97bab8d continued in place, output in scratch/A-emd-pbh/A-20261123-025907-97bab8d/",
+    "A-20261124-132016-ecf12c3: processor run that ended with exit 0 but is not yet closed in the run tool"
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "Batch 12 session of B-emd-gw (2026-11-24, 13:00-13:15 PST). The one aim is done: this owner's waiting card runs are in the shared queue. No analysis or stage work was done.\n\nEstablished:\n- sacct from 11:30 shows two B jobs cancelled at 11:57:29, both before they started: Slurm 5169 (B-20261124-133533-cb0bb7d, X0-X3 restarts) and 5176 (B-20261124-173547-11afdaf, gauge leg). Neither had produced anything beyond launch files, so both are closed as stopped and were added to the queue again as new runs, not continued in place.\n- The initial data for the particle and mesh legs had finished. B-20261124-135029-3fe13f6 was already closed. B-20261124-135030-b54972f (256^3) ended at 11:56 with exit 0; I closed it as completed. Both meet the old sequencer's start conditions (outer change about 8.4e-10, below 1e-7; Hamiltonian residual 2-3e-11, below 1e-9; from gr_L8_n*/id.json).\n- Queue ids I added, all at priority 2 because G2 items 1, 3 and C2 wait for them:\n  - q0004, pop_s014_gr_gd: gauge leg, B-20261124-210431-6bf48af, Slurm 5208, pending.\n  - q0005, pop_s028_stopx: X0-X3, B-20261124-210432-6c4d005, Slurm 5209, pending.\n  - q0006, pop_s014_gr_p8: particle leg, starts after q0005.\n  - q0007, pop_s014_gr256: mesh leg, starts after q0004.\n- The `--after` pairs keep at most two B jobs in Slurm at once. The old queue file tracks/B-emd-gw/cards/queue.json is marked retired so the sequencer is not restarted.\n- Records: HANDOFF.md has the queue ids next to the predictions that read each run (population/JOURNAL 05:58 X0-X3, 06:10 Q1-Q2 and M1-M4, 06:30 GD1-GD3). STATUS.md has a \"cards\" line and a JOURNAL.md entry was added. The orchestrator's two messages are acknowledged. Pushed track/B-emd-gw at 33194d9e.\n\nFailed: no runs or predictions failed in this session.\n\nGates: G0 and G1 are signed. G2 is not met (stage/G2/OPEN.md) and was not touched this session.\n\nCard-hours: none used this session. The four runs in the queue are allowed up to 9.5 card-hours (2 + 0.5 + 2 + 5). G2 total used so far: 3.42 of 40.\n\nNext:\n1. When the Newtonian processor runs end (about 22:30 PST), close them by hand and start the analysis the sequencer used to start (pop_newton128_an). Then compare against the GR run with compare_newton.py and judge N1p and N2-N4.\n2. When q0004 to q0007 finish, close each run with nrpic-run finish and judge GD1-GD3, X0-X3, Q1-Q2 and M1-M4. Judge I3 for both initial-data solves.\n3. Write the `--cmd` wrapper tracks/B-emd-gw/cards/continue_chain.sh (tested with a dry run) before any chain is cut. Then do the shear amplitude design (R19) and the remaining G2 products ",
+   "gates_complete": [],
+   "failed": [],
+   "next": [
+    "Close the Newtonian processor runs B-20261124-172958-fc4a2cf and -73b0662 when they end (about 22:30 PST), submit the analysis pop_newton128_an by hand (argv in cards/queue.json), run compare_newton.py, judge N1p and N2-N4",
+    "When q0004-q0007 are done, close each run with nrpic-run finish and judge GD1-GD3, X0-X3, Q1-Q2, M1-M4; judge I3 for B-20261124-135029-3fe13f6 and -135030-b54972f",
+    "Write and dry-run tracks/B-emd-gw/cards/continue_chain.sh for cut chains; then shear amplitude design (R19) and G2 products C11, C17, C18, C6"
+   ],
+   "requests_to_orch": [
+    "Requests still open from earlier sessions: incremental checksums in nrpic-stage verify (outbox 20261124T134243Z)",
+    "Note: four B entries (q0004-q0007) are at priority 2 because G2 items 1, 3 and C2 of tracks/B-emd-gw/stage/G2/OPEN.md wait for them; lower them if the reproduction or another gate needs the slots first"
+   ],
+   "runs_pending": [
+    "q0004 pop_s014_gr_gd: B-20261124-210431-6bf48af (Slurm 5208, pending), output scratch/B-emd-gw/B-20261124-210431-6bf48af/",
+    "q0005 pop_s028_stopx: B-20261124-210432-6c4d005 (Slurm 5209, pending), output scratch/B-emd-gw/B-20261124-210432-6c4d005/{x0_ctrl,x1_cfl125,x2_gd,x3_f1}",
+    "q0006 pop_s014_gr_p8: waiting in the shared queue after q0005",
+    "q0007 pop_s014_gr256: waiting in the shared queue after q0004",
+    "processor B-20261124-172958-fc4a2cf (newton_s014) and B-20261124-172958-73b0662 (newton_s028), end about 22:30 PST, output scratch/B-emd-gw/<id>/newton_s0xx/"
+   ]
+  }
+ },
+ {
+  "label": "C-sidm:lead",
+  "r": {
+   "paused": false,
+   "summary": "C-sidm batch 12 (2026-11-24, 21:00-21:10Z): all of this owner's waiting card runs are now in the shared card queue (decision 0033). No analysis and no card time this session.\n\nWhat the 12:00 PST stop left (from sacct, chain state files and the sequencer log): the sequencer (pid 4068739) was gone. One C job was cancelled: A334s3o (run C-20261124-120250-9e6a3ba, job 5164), stopped with the chain helper 2 min into segment 6. Its newest restart is cc.00003.rst (history to 124 M). A324s1c+ (C-20261123-032324-938ecbd) was left in Slurm and is running now as job 5206, outside the queue. The other eleven sequencer items had never reached Slurm.\n\nDone:\n- Closed C-20261124-120250-9e6a3ba with nrpic-run finish --status stopped (commit fa47d3fb). Added a resume line for it to tracks/C-sidm/longruns/seq/queue.txt, keeping its cap of 24 segments.\n- Wrote the wrapper /data/haiyangw/nrpic/wt/C-sidm/tracks/C-sidm/longruns/seq/qitem.sh. It submits one queue.txt item as one job:\n  - a new chain goes through nrpic-run submit with the same arguments seq.sh used, then gets its process name and a segment floor of 20;\n  - a cut chain is resumed in place from its newest restart through scripts/submit_chain.sh, with JOB_NAME set to the run id, and a `continuations` entry is committed in the manifest.\n  - It refuses to run outside the dispatcher (checked) and has --dry-run and close <run_id>.\n- Dry runs of all 12 items passed. `seq.sh run` now refuses, which retires the sequencer.\n- Queued 12 entries, with no --after because no run reads another's output:\n  - priority 2, because stage/G2/OPEN.md items 1-2 wait for them: q0016 N6c, q0017 M16, q0018 N4c;\n  - priority 5, in the batch-11 order: q0019 A334s3o-cont, q0020 A344s1o-cont, q0021 A324s1o-cont, q0022 A334s2c-cont, q0023 A334s3c-cont, q0024 D2f2s2-cont, q0025 A334s2i-cont, q0026 A334s2o-cont, q0027 A334s3i-cont.\n- The priority rule moves N6c, M16 and N4c ahead of A344s1o+ and A324s1o+, which the batch-11 order ran first.\n- The queue ids are in HANDOFF.md, each beside its reader and predictions, and STATUS.md has one line on the card plan.\n- Acknowledged both orch messages. Committed (8c304511, 81431236 and others) and pushed track/C-sidm (ae70fa7c..928c9eb5).\n\nFailed: nothing was tested and no run failed in this session. The failed predictions from batch 11 still stand (N.3, D2.2, the kick-out part of A.1, A.3, A.4).\n\nGates: G0 and G1 are signed. G2 is open and not ready for review.\n\nCard-hours: none used this session. G2 has used 25.71 of 60 by nrpic-run budget (21:10Z). The queued runs should take about 17 card-hours [JUDGEM",
+   "gates_complete": [],
+   "failed": [
+    "none this session (no test ran, no run failed); C-20261124-120250-9e6a3ba (A334s3o) closed as stopped: the orchestrator stopped it at 12:00 PST under decision 0033, not a failure, and q0019 continues "
+   ],
+   "next": [
+    "When q0016 N6c, q0018 N4c and q0017 M16 end: close each with qitem.sh close <run_id> and judge them against NS.1-NS.3 and M16.1-M16.2 (JOURNAL 2026-11-24T13:14Z); the verdict decides the next threshold scan (seeds at N = 1e6, or M/16 plus a gauge leg",
+    "As the continuation entries q0019-q0027 and Slurm 5206 (A324s1c+) finish: close each run, push the manifests, then rerun blockA_delta.py --ripple-tmax 400 and d2_analysis.py on the full set (A.1-A.3, D2.3, control t_c scatter over seeds 1-3)",
+    "Once those data exist: draw the G2 figures and note, then hand the package to a G2 verifier (stage/G2/OPEN.md lists what the verifier must cover)"
+   ],
+   "requests_to_orch": [
+    "Still open from batch 11 (outbox 20261124T133351Z): about 15 more card-hours toward G2 after N6c, and a segment cap in submit_chain.sh/nrpic-run that does not count preempted segments (qitem.sh works around it with a segment floor of 20)",
+    "Please review tracks/C-sidm/longruns/seq/qitem.sh as a --cmd wrapper under decision 0033. It submits at most one job, refuses without NRPIC_QUEUE_DISPATCH, and at dispatch commits a manifest path-limited on track/C-sidm."
+   ],
+   "runs_pending": [
+    "Slurm 5206: A324s1c+ C-20261123-032324-938ecbd (running, outside the queue; output scratch/C-sidm/C-20261123-032324-938ecbd/)",
+    "q0016 N6c (priority 2, new run)",
+    "q0017 M16 (priority 2, new run)",
+    "q0018 N4c (priority 2, new run)",
+    "q0019 A334s3o-cont (C-20261124-120250-9e6a3ba)"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress, batch 12 short session (2026-11-24 13:00-13:15 PST). The one aim is done: this owner's waiting card runs are in the shared queue.\n\nDone:\n- Merged main.\n- Found this owner's four jobs that the orchestrator cancelled at 12:00 PST, using sacct and the chain state files:\n  - 5181 FK, D-20261123-022725-a553496: the resubmission after job 5144 was preempted; 5 of 12 segments used, newest restart rst/esflk.00005.rst.\n  - 5170 FN4, D-20261124-134157-b17938b: never ran.\n  - 5174 FNQ, D-20261124-172725-2f426b6: never ran.\n  - 5175 FL16, D-20261124-172745-72472ed: never ran.\n- FF4 (D-20261123-022727-1c17e73, job 5152) and FE4 (D-20261123-022726-1b133af, job 5153) had already run to tlim (chain STATUS DONE). Both still need `nrpic-run finish`.\n- None of the four was closed as stopped. All four continue in place, keeping their run ids, manifests, predictions and card-hour reservations, through a new wrapper: /data/haiyangw/nrpic/wt/D-bh-dress/tracks/D-bh-dress/g2long/tools/continue_chain.sh (commit 0d1d4bef).\n  - It submits one job: scripts/submit_chain.sh on the run's own directory, with JOB_NAME = run id and the chain's own PROC_NAME, MAX_SEGMENTS and restart cadence.\n  - It checks the deck and the executable byte for byte, and records the continuation in the manifest.\n  - Dry runs passed on all four. It refused a chain that is already DONE (FF4) and a malformed run id. Nothing was submitted by hand.\n  - Why in place: nrpic-run cannot pass PROC_NAME, and holding a job to set it is no longer allowed.\n- Queue entries, all priority 2 because stage/G2/OPEN.md item 1 waits for them, no --after (the runs are independent): q0008 D-FK, q0009 D-FN4, q0010 D-FNQ, q0011 D-FL16.\n- At 13:05 PST the account held 5 of 5 jobs, all of other owners; the four D entries are first in the dispatcher's order.\n- Acked the orchestrator's two messages of 2026-11-24.\n- Rewrote the card table in HANDOFF.md (queue ids beside what reads each run); updated the STATUS.md card plan; journal entry. Commits 0d1d4bef, 45e69478, 722ab80b, pushed. The old sequencer (pid 3757609) is dead and was not restarted.\n\nFailed: nothing. No prediction was tested in this session; the predictions in g2long entries 6, 10, 12 and 15 stand.\n\nGates: G0 and G1 are signed. G2 is not ready: it waits for the outcomes of the six card runs, the note text, a G2 verifier and a rerun script.\n\nCard-hours used this session: 0. The G2 allotment has 3.86 card-hours left with all six runs reserved; continuing in place adds no new reservation.\n\nNext actions:\n1. Run `nrpic-run finish` on FF4 and FE4 (10-30 min each, in the",
+   "gates_complete": [],
+   "failed": [],
+   "next": [
+    "Close FF4 D-20261123-022727-1c17e73 and FE4 D-20261123-022726-1b133af with nrpic-run finish (in the background), then judge them against P12-P14 and P5-P6 (g2long entry 6)",
+    "Read FK, FN4, FNQ and FL16 (queue q0008-q0011) as they finish, against P7-P11, N1-N4/XN, Q1-Q3/XQ and L1-L5 (HANDOFF table); if a chain is cut, add it to the queue again with continue_chain.sh",
+    "G2 package: note v3, a fresh-context G2 verifier, rerun script (C6), then nrpic-stage verify D-bh-dress G2 run detached"
+   ],
+   "requests_to_orch": [
+    "nrpic-run submit --launcher chain has no PROC_NAME option, and holding a job to set it in chain/config.sh is no longer allowed (decision 0033). New chains therefore run under the default nrc-<hash> process name. Please consider a --proc-name option (athena arguments after the deck already reach EXTR",
+    "For a second agent reviewing the queue: tracks/D-bh-dress/g2long/tools/continue_chain.sh (commit 0d1d4bef) is the --cmd wrapper behind q0008-q0011. It calls scripts/submit_chain.sh in place, as harness/RULES.md describes, submits at most one job, and commits the manifest path-limited from inside the"
+   ],
+   "runs_pending": [
+    "q0008 D-FK: FK D-20261123-022725-a553496, continued from rst/esflk.00005.rst; output scratch/D-bh-dress/D-20261123-022725-a553496/",
+    "q0009 D-FN4: FN4 D-20261124-134157-b17938b, from t = 0; output scratch/D-bh-dress/D-20261124-134157-b17938b/",
+    "q0010 D-FNQ: FNQ D-20261124-172725-2f426b6, from t = 0; output scratch/D-bh-dress/D-20261124-172725-2f426b6/",
+    "q0011 D-FL16: FL16 D-20261124-172745-72472ed, from t = 0; output scratch/D-bh-dress/D-20261124-172745-72472ed/",
+    "FF4 D-20261123-022727-1c17e73 and FE4 D-20261123-022726-1b133af: chains DONE, awaiting nrpic-run finish"
+   ]
+  }
+ },
+ {
+  "label": "F-hills:lead",
+  "r": {
+   "paused": false,
+   "summary": "The three cancelled F-hills card runs are back in the shared queue: q0001 (A2), q0002 (B2) and q0003 (C2, set to wait for B2). A2 is already running. This was the batch-12 session (13:00-13:12 PST) and its only aim was to move our waiting runs into the queue. No analysis, review or stage work was done.\n\nWhat I found:\n- At 12:00 PST the orchestrator stopped our sequencer seq_b11.sh (pid 604718, now gone) and cancelled our three waiting jobs: B2 5171, A2 5172 and C2 5173 (held).\n- sacct shows all three CANCELLED with Start None, so none had computed and none needed continuing in place.\n\nWhat I did:\n- Closed the three registrations as stopped with nrpic-run finish, at 0 card-hours each: F-20261124-141118-fbc6419 (A2), F-20261124-135408-1e6db58 (B2), F-20261124-141842-d5263e9 (C2).\n- Added them to the queue with the same nrpic-run arguments, after a dry run. Each entry's notes name the run it replaces.\n\n| Queue id | Label | Priority | Order | State |\n|---|---|---|---|---|\n| q0001 | F-A2 | 2 (G1 C8 waits for it) | \u2013 | submitted 13:04 PST as F-20261124-210400-902c650, Slurm 5207, RUNNING |\n| q0002 | F-B2 | 5 | \u2013 | waiting (account at five jobs) |\n| q0003 | F-C2 | 5 | after F-B2 (replaces the old hold) | waiting |\n\n- Wrote no continuation wrapper, since no chain of ours had computed before it was cut.\n- Updated HANDOFF.md (queue ids beside what reads each run; seq_b11.sh marked retired), STATUS.md (card plan line, budget) and JOURNAL.md (batch-12 entry).\n- Commit 7bc31208 is pushed to origin track/F-hills and the worktree is clean. When B2 and C2 are dispatched, the dispatcher will commit their manifests on our branch; the next session pushes them.\n\nThings to know:\n- The readers still use the old run ids: stage/review_wave3/b11_cards.py lines 52-54 name the stopped registrations. Put in the new ids before running it.\n- Budget: G1 has 30.19 used and 18.68 reserved for A2 of 60, so 11.13 left. G2 has 4.31 used and 12.78 reserved for B, which is still unfinished, so 42.90 left.\n- Card-hours used this session: 0.\n\nGates: G0 is signed. G1 is not met, because C8 (the complete vacuum passage, which A2 is running) and C18 (the G1 verifier) are missing. No gate package is ready for review.\n\nFailed: no prediction was tested this session. The only failed jobs are the three cancelled ones above, which never started.\n\nNext actions:\n1. When A2 has passed about 130 M: put the new ids into b11_cards.py and b11_passage.py, run them registered, and judge A2-1 to A2-5. When A2 ends, close it with `nrpic-run finish F-20261124-210400-902c650`.\n2. Close B, still listed as submitted:",
+   "gates_complete": [],
+   "failed": [
+    "None tested this session (no predictions judged).",
+    "Cancelled by orch at 2026-11-24 12:00 PST before starting (decision 0033), closed as stopped at 0 card-hours and requeued: F-20261124-141118-fbc6419 (A2, Slurm 5172), F-20261124-135408-1e6db58 (B2, 51"
+   ],
+   "next": [
+    "When A2 (F-20261124-210400-902c650, Slurm 5207) passes about 130 M: put the new run ids into stage/review_wave3/b11_cards.py lines 52-54 and b11_passage.py, run them registered, and judge A2-1 to A2-5 (G1 C8). When A2 ends, close it with nrpic-run fi",
+    "Close B with nrpic-run finish F-20261121-203156-03efdd3 --status stopped (about an hour of checksums). Judge B2 against the Peters apocentre 4.65-4.90 M once q0002 has run.",
+    "If a segment cap cuts a chain, write a --cmd continuation wrapper in binary_conv (JOB_NAME=<run_id>, MAX_SEGMENTS set, dry run first). Ask for the G1 verifier once A2 shows the separation."
+   ],
+   "requests_to_orch": [
+    "Pending from batch 11 (outbox 20261124T135319Z__to-orch__cards-read-continuations-allotment): A2's tail beyond its 19.5 card-hours (G1 now has 11.1 left under decision 0032); approval of in-place continuation of a cut chain, now through a --cmd wrapper in the shared queue; chain cap by card time ins"
+   ],
+   "runs_pending": [
+    "F-20261124-210400-902c650 (A2, queue q0001, Slurm 5207 RUNNING): P1b m/16 from 61.8 M to 200 M, G1 19.5 card-h; output scratch/F-hills/F-20261124-210400-902c650/; read by stage/review_wave3/b11_cards.py and b11_passage.py",
+    "queue q0002 F-B2 (waiting, priority 5): binary alone m/16 from 107.85 M to 140 M, G2 5 card-h; run id assigned at dispatch; read by b11_cards.py",
+    "queue q0003 F-C2 (waiting after F-B2, priority 5): P1b m/12 from 20 M to 200 M, G2 24 card-h; run id assigned at dispatch; read by b11_cards.py and b11_passage.py"
+   ]
+  }
+ },
+ {
+  "label": "core:requeue",
+  "r": {
+   "status": "done",
+   "established": [
+    "Queue ids added (all core, priority 2 because the G2 stage package waits for them, added in the plan's order, no --after because the six runs are independent): q0028 row4-l3-0p726875-member-cont, q0029 row4-l3-0p73625-control, q0030 row4-l3-0p726875-control, q0031 row4-l3-0p73625-member, q0032 row4-l3-0p755-control, q0033 row4-l3-0p755-member. All six were 'waiting' at 21:11Z because the account's",
+    "What happened to the six level-3 chains of row 4 on M/8, from sacct and submit_chain.sh --status: job 5154 (core-20261124-130310-597d9ca, 0.726875 member) ran 37:45 to t = 287.5 M and was preempted; its own resubmission 5182 was cancelled at 11:57 PST. Its newest restart of its own is rst/st.00014.rst at t = 280 M. Job 5155 (ed96d4d) ran 57 s (300 to 306.5 M), was preempted and wrote no restart; i",
+    "597d9ca was not closed. It continues in place through q0028 with the new wrapper tracks/core/verify/row4/continue_chain.sh. The wrapper repeats the chain's start command on the chain's own run directory with its registered settings: the release card build of core-v0.6, JOB_NAME set to the run id, PROC_NAME nrc-f97a0e86, and MAX_SEGMENTS 2, so one segment is left. About 320 M remain, roughly 40 min",
+    "Dry-run test of the wrapper (prediction written in the journal first): the prediction held. With DRY=1 it printed exactly the expected submit_chain.sh line, resuming from st.00014.rst with 1 of 2 segments used, and squeue was unchanged. Without the marker it refused with exit 3. On a finished manifest it refused with exit 1. A first version failed because 'squeue -j' exits non-zero for a job id Sl",
+    "Five runs were closed as stopped with nrpic-run finish --status stopped (commits dc9e210f..a58b5692): ed96d4d, 31cf5e8, 7d6a10d, d9d09bf, 09319a0. ed96d4d was closed rather than continued in place because it had no restart of its own: resuming in its directory would start again from the parent's 300-M restart and add a second copy of 300-306.5 M to its history files. q0029-q0033 are new chains wit"
+   ],
+   "open": [
+    "Pending card runs (shared queue, all waiting at 21:11Z while the account had 5 of 5 jobs): q0028 to q0033. The next core session finishes them with nrpic-run finish and runs the fates command in HANDOFF.md, filling in the run ids of q0029 to q0033.",
+    "[TO VERIFY] After 597d9ca resumes from its 280-M restart, check whether its history files hold 280-287.5 M twice and whether row4_fate.py copes with that. HANDOFF.md says how to check (look for a step back in the time column).",
+    "If a further preemption leaves 597d9ca or a new chain FAILED at its segment cap, continue it with a new queue entry: --cmd 'tracks/core/verify/row4/continue_chain.sh <run_id> <n>'. Never resubmit by hand.",
+    "Fault on record: the first commit of the journal entry and the 597d9ca manifest note carried estimated clock times (21:10Z, 21:14Z, 21:15Z). The following commit corrected them to 21:05Z, 21:06Z and 21:06Z, and the correction is logged in the journal."
+   ],
+   "requests": []
+  }
+ }
+]

@@ -1,0 +1,14 @@
+a7a32cde6e66e6189d95cad4a20ef4c64211a702
+branch core/id-solver; the tree athenak/ of commit a7a32cd is the source both executables
+were built from (scripts/build_cpu.sh .work/build_cpu_vec, scripts/build_gpu.sh
+.work/build_gpu_vec in wt/core-idsolve, linked 2026-11-15 18:54:57 and 19:06:32 UTC,
+after the last source edit at 18:54:32 UTC; make -n compiles nothing in either build
+directory at the time of publication); athenak/src is unchanged up to the branch tip at
+the time of publication (f8b263a: git diff a7a32cd f8b263a -- athenak/src is empty).
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+sha256 athena_cpu 383bbb5b39eea3de3d02a30a27f250b2d1efc3bd25612c1a8b1d4cf8119559c1
+sha256 athena_gpu 0d7bdff4d1a4669d4b59e6463ced8ecc022336054bbf473609ad3b0fb299d181
+Second publication. The first (source 87e189e, scalar equation only; sha256 athena_cpu
+65e3a59f..., athena_gpu f731f6b9...) is kept at scratch/core/tmp/idsolve/exe_87e189e/
+(athena_gpu) and .work/build_cpu of wt/core-idsolve; without id_vector the two give the
+same bytes (test V7).

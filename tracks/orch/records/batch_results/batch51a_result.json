@@ -1,0 +1,52 @@
+{
+ "result": {
+  "E-stoch-inf:future/mf_check": {
+   "status": "done",
+   "established": [
+    "Item 1, the slice: core is right and SPEC_MULTIFIELD section 4 is wrong on a turning trajectory [VERIFIED]. I derived the n-field linearised constraints before reading core's derivation (DERIVATION.md). With gt_ij = delta_ij and At_ij = 0, the momentum constraint fixes dK = 12 pi sum Pi_I dphi_I. The Hamiltonian constraint then becomes the Poisson equation with the comoving density, which is core's MultiInitialSlice formula. The spec's adiabatic-R form leaves a first-order residual dH = 32 pi W Pi'_perp.Q. Run on Track E's turning deck S2 (turn rate 0.53 H, mode scales +1 and -1): the code's odd H at t=0 is 1.6e-9 of the first-order terms, against 0.20 for the spec form on the same realisation. Odd M is 7.0e-10. The dumped Psi equals the comoving-density form within 8e-13 and differs from the spec form by 0.22. Runs E-20261201-192730-aee6734, E-20261201-192718-95ad726, E-20261201-192843-69d6fdb. On three fields (T3): 1.9e-9 against 0.051 (E-20261201-194211-9aa91f0). No third reader is needed.",
+    "Review item B5, the direct noise-correlation test on coupled decks S2 and T3 (bilinear coupling plus a turn). The kick fields I_I and J match my synthesis (built from the code's .modes src column and my Philox draws, dof 0, 3, 4) within 4e-16 to 6.5e-16. The mode matrices match my independent DOP853 integration within 1.3e-4. That deviation falls by 16.3 at half the step, so it is the RK4 fourth-order step error. A control with M_IJ diagonal deviates 7.8e-3 to 5.9e-2. Q_I per wave vector agrees within 3.8e-5 (shells abs(n)^2 <= 9) and 1.5e-4 (all shells). Cross power against the expectation: chi-square p = 0.9987, with an expected correlation of -0.9 to -0.2 that a per-field draw would miss. Runs E-20261201-194049-8e0d254, E-20261201-194104-85dde1e, E-20261201-194728-416abe5, E-20261201-194211-9aa91f0.",
+    "M5 on the coupled deck: even parts at half scale are 0.2499982 to 0.2500014 of full scale. Odd parts are at most 5.6e-5 (H) and 1.2e-4 (M). The negative control (noise_pi_sign = -1) gives an odd H of 0.60, so the test is sensitive. Splitting by the four sign combinations of noise_mode_scale_1 and _2 gives the first-order part of each quantum mode at most 1.24e-4. Runs E-20261201-194122-ae91062, E-20261201-194728-416abe5.",
+    "M4 on Track E's own deck at 32^3 (turn peaking at 1.45 H about 2.4 e-folds after the last crossing) held: per-shell P_R after the turn is within 7.9e-4 of the paired reference, and the growth through the turn within 3.7e-4. With M_IJ diagonal the late P_R changes by 1.4 to 40 per cent, so M4's 1e-2 does see a missing coupling, but only just at the least sensitive shell. Runs E-20261201-193446-43641ed, E-20261201-195036-69a78b1.",
+    "Spectator deck SP. M2 held (1.1e-5 / 5.9e-4), M3 held (31 of 31 shells, p = 0.79), M7 held (-0.31 per cent against the expectation; 5.7e-5 against the realisation's own sum). M1 FAILED AS WRITTEN: the inflaton sector differs by up to 3.7e-4 (At_ij) against the bound 10 (rms dchi)^2 = 5e-11. This is the spectator's own effect and it is exactly second order: scale x2 over x1 gives 4.0000 for K, chi, gxx and At_ij, and 3.84 for Pi only at the first dump. The single-field code path alone differs by at most 5.8e-7. The bound is mis-scaled; the code is not at fault. Runs E-20261201-194635-5f94d4c, E-20261201-195335-48ad790, E-20261201-195450-83cd158, E-20261201-200204-66ac14a.",
+    "Item 3, bytes on Track E's SR deck. Branch with the options absent against the tensor candidate: 22 of 22 files identical. With nfields = 1 in the deck: 20 of 22 identical; the 2 restart files differ only in the deck text at their head and are identical past <par_end>. Restart with two fields: dumps, .modes and history rows identical after t = 1. Lean dump: 17 of 17 columns byte-identical to the full dump, read with Track E's ladder_lib reader. Run E-20261201-194236-d163067.",
+    "Item 4. Three rolling fields held against my independent integration (above). Tensor sector beside two fields (tensor mode file from Track E's tensor_ref ModeSolver on the two-field background, run E-20261201-194011-0396d7f): lockstep h and h' match Track E's solver within 1.2e-4; scalar .modes are 7 of 7 byte-identical to the scalar-only twin; scalar fields move by at most 7.5e-6 of their perturbation. Run E-20261201-194422-8612a3e.",
+    "CHECK.md is written: slice verdict first; my number beside core's for each test; the line 'blocking for a release: none'; proposed amendments A1-A7 to SPEC_MULTIFIELD.md, dated 2026-12-01 with the earlier wording kept (A1 slice formula; A2 new tests M10-M12 for B5; A3 a rescaled M1; A4 chi-square for M3; A5 the M5 deck and its controls; A6 M7 against the realisation's own sum; A7 M4 cost)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/CHECK.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/DERIVATION.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/mfref.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/mfcheck.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/make_cases.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/make_tensor.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/scripts/run_list.sh",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/mf_check/inputs/",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/ (30 manifests E-20261201-1924* to E-20261201-2011*)",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261201-19*/ and E-20261201-20*/ (outputs and figures, about 1.6 GB on /data)"
+   ],
+   "commits": [
+    "4384cb9d3 mf_check: derivation of the n-field linearised constraints on the slice; own reference and deck maker",
+    "mf_check: item 1 outcome (core's slice satisfies the n-field constraints on a turn: odd H 1.6e-9; spec form 0.20); predictions of item 2",
+    "mf_check: outcomes of entries 3-4 (kick fields 6e-16, mode matrices 1e-4, cross power p=0.999, odd constraints <=1.2e-4, negative control 0.6, restart and lean dump byte-identical, three fields held); list D predictions",
+    "mf_check: M4 on Track E's deck at 32^3 held (7.9e-4 per shell after the turn, growth 3.7e-4); decoupled control 1.4-40 per cent",
+    "a025fbd68 mf_check: M1 spectator effect is second order (ratio 4.0000 for K, chi, gxx, At); M1 bound mis-scaled",
+    "0373b756c mf_check: CHECK.md complete - slice verdict (core right), per-test numbers, blocking for a release: none, amendments A1-A7, requests",
+    "c5e2b577e mf_check: close - CHECK.md wording (M1 verdict with M1', M1''; unmeasured sizes withdrawn or labelled), README, journal entry 11",
+    "(plus about 15 smaller path-limited commits on track/E-stoch-inf, not pushed, as instructed)"
+   ],
+   "failed_or_open": [
+    "Not run: M4 at 64^3 (about 4 h on one core), M8 (card), the 75 regression items (core's script; M0 checked only on Track E's own deck), four rolling fields, and the scale test showing the tensor sector's 7.5e-6 effect on the scalars is second order. I did not compare against core's analysis scripts.",
+    "Predictions that failed as written (recorded in JOURNAL.md): M1 bound (mis-scaled); my decoupled-control threshold of 1e-2 at the first dump (7.8e-3); per-mode M_i 1.24e-4 against 1e-4 at one dump; the M4 control 'more than 5 per cent' (minimum 1.4 per cent); M1 ratio for Pi at the first dump (3.84); entry 7's factor 16 (the wrong pair of runs, see entry 10); entry 8 (the spectator's effect, not the code path); entry 10's factor 16 for the code-path difference: phi, K, chi and gxx fall by 14 to 16, but At_ij by only 4 to 7 and late Pi by 7 to 16. The cause of that slower part is unexplained.",
+    "The first quantum-mode-1 flip stopped at start (run E-20261201-193018-b602f35, marked failed): noise_mode_scale_<alpha> cannot be added on the command line on a fresh start. It was rerun with a deck variant.",
+    "Amendments A1-A7 are proposals only. SPEC_MULTIFIELD.md was not edited (it belongs to the lead)."
+   ],
+   "requests": [
+    "To the E-stoch-inf lead: accept or reject amendments A1-A7 into future/plan/mf/SPEC_MULTIFIELD.md (dated, earlier wording kept). Copy the verdict to core and orch: core's slice is confirmed (decision 0062 item 1(c) settled without a third reader) and 'blocking for a release: none' (item 1(b)). Push the branch; this helper did not push.",
+    "To core: (1) add one sentence to multi_field.md section 2 saying that noise_mode_scale_<alpha> (like every new key) must be in the deck on a fresh start. (2) Not blocking: the two-field path (spectator off) and the single-field path converge to each other at fourth order in the step for phi, K, chi and gxx, but only at about second order for At_ij and late Pi (7.7e-8 of the perturbation at cfl 0.125). Please say whether either path applies the At_ij kick with a first-order time interpolation.",
+    "To orch: the slice disagreement of decision 0062 item 1(c) is resolved in core's favour by derivation and by a run in which either form could have failed (CHECK.md section 1)."
+   ]
+  }
+ }
+}

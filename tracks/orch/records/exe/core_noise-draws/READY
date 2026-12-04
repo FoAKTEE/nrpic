@@ -1,0 +1,46 @@
+core_noise-draws: <scalar_field> noise_draws = pair | independent (decision 0079 item 2(c))
+Built 2026-12-02 from branch core/noise-draws, source commit b5c14a8cc5c379e2f923bc6d1c324eec9a7b6034, in wt/core-s3:
+  athena_cpu  serial processor build (g++ 11.4.0, Kokkos Serial)       sha256 in SHA256SUMS
+  athena_gpu  card build (nvcc 12.6, A100)                              sha256 in SHA256SUMS
+The branch stands on the trial merge core/union-v13 (release core-v0.12 plus the branches
+tracks-acf, defects, kick-order2, kick-family, tt2-ensemble): every option of those branches is
+in these executables, and the change without an option of core/defects too (runs with
+potential = table change their bytes against core-v0.12; READY of core_defects).
+Interface text: tracks/core/interfaces/noise_draws.md (branch core/noise-draws).
+
+1. New option (read only when present; a fresh start wants the line in the deck)
+   <scalar_field> noise_draws = pair | independent
+     absent, pair   one complex draw per pair of opposite wave vectors with the complex mode
+                    function: the code as it was, to the byte (arXiv:2512.14649 as printed).
+     independent    two independent draws per pair: the real part of every mode function with
+                    the draw of pair, its imaginary part with a second draw (degree of
+                    freedom + 256 of stream 3: 256 scalar, 257/258 tensor, 259-261 further
+                    quantum modes). Same power per mode and one-point statistics; the box mean
+                    of the momentum density has zero mean. Slice (<problem> id = stochastic)
+                    and kicks, scalar and tensor sectors, several fields, the kick option
+                    noise_kick_consistent. Mode files unchanged.
+     equal          control (second draw := first): the fields of pair. Not for production.
+   Stops: noise = power; several MPI ranks; refined mesh; noise_mode_eq = mesh / noise_level = 2.
+   Examples (examples/; run from there, or give the mode files absolutely):
+     ../athena_cpu -i sr_stochastic_draws.athinput time/tlim=1.0 -d <outdir>
+     sr_stochastic.athinput is its partner with one draw (same seed: the two runs differ in the
+     ensemble alone); usr_stochastic_draws / usr_stochastic (inflection deck);
+     usr_stochastic_tensor_draws / usr_stochastic_tensor (both sectors).
+   For the box mean of the momentum constraint add the line con_signed = true to
+   <scalar_field> (columns 22-24 of <basename>.sf.con.hst).
+
+2. Tested (processors; runs in tracks/core/interfaces/noise_draws.md section 6)
+   - option absent and noise_draws = pair: bytes of the union build on SR32, US32, UT32
+     (core-20261202-214904-ee33bb5, core-20261202-214907-78ca5e3, on this athena_cpu);
+     75 of 75 items of regress_v04.py identical to release core-v0.12 (core-20261202-213914-6f3f4cc).
+   - code against Python twin mode by mode (second draw dof 256; tensor 257, 258): 4.5e-9 and
+     1.3e-10 on the slice, as with one draw.
+   - box mean of Pi D_x phi, eight seeds, t = 1.96, in units of its one-draw scatter:
+     -23.1 (SR) and -22.3 (US) with one draw, +0.06 and +0.03 with two (0 +- 0.25); every run
+     on the sum with its own draws to 1e-5. <M_x> = 8 pi times it to one per cent.
+   - control equal: dumps of pair to the byte; restart exact; 2^3 MeshBlocks: difference 0;
+     cost unchanged; kick option works under two draws (<|M|/[M]> 1.06e-5 -> 1.94e-6).
+3. Not tested: cards (queue entry q0171, core-nd-card, judged by nd_card.py against the
+   processor twins core-20261202-214547-30ca8ce); several fields against a twin; three and four
+   fields; members pi and flow of the kick option; noise_tensor_mode_eq = lattice;
+   slice_window = false; 64 cells and more. The threaded and MPI builds were not made.

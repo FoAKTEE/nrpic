@@ -1,0 +1,182 @@
+{
+ "result": {
+  "kb:lead": {
+   "paused": false,
+   "summary": "kb lead, batch 65. Everything is committed and pushed to kb/main (last commit 495825319). It used 0 card-hours and nothing is left running.\n\n**Fetch**\n- The first fetch with the changed tool was one id, arXiv:2005.12306, and it was stored: exit 0, from export.arxiv.org/e-print, version 2, no redirect, no refusal marker. The prediction \"stored\" was written and committed before the call (3a5e748bc) and held.\n- Then one call each: 2105.01659, 2111.15280 and 2012.02031, all stored, no marker. Nothing else was fetched.\n- All four are ingested (run kb-20261202-162531-32128e1, 4 of 4 parsed ok). The additions manifest now has 91 rows and the corpus 775 papers.\n\n**Answers to Track E** (tracks/kb/lead_b65/TRACK_E_ANSWERS.md). The checks are in runs kb-20261202-163351-f69ab0a and kb-20261202-164257-d35a315; I looked at both figures.\n- f1_kernel, infrared tail: the factor tending to 8/15 comes from Pi-Sasaki's own narrow-peak formula, not only from the review's transcription. They set the kernel's t = 0 in the t-integral (L369-372, L411-413); the review copies this faithfully. With the paper's own kernel, the full integral is 0.538-0.540 of their formula for kappa <= Delta/5, and gets within 10 per cent of it only for kappa >~ 6 Delta.\n- f1_kernel, error found: the paper's summary of the broad-peak infrared tail (L759) prints the coefficient 3/sqrt(pi), but its own derivation (L539) gives 8/(5 sqrt pi). Our integral is 0.79-0.81 of L539 and 0.42-0.43 of L759, so L539 is the one to use.\n- f1_kernel, broad-peak formula: the 0.125 near the peak inherits the paper's flat-spectrum value 0.783 (L800). Our own integral gives 0.8222435639, Kohri-Terada's value, which explains the package's asymptote of 1.047.\n- f1_kernel, Adshead-Lozanov-Weiner: F_NL multiplies the curvature perturbation itself; all seven terms are located. The package's hybrid formula is exactly theirs (our check agrees to 1.2e-14). Their connected C and planar terms are larger than the others in the infrared, so the hybrid-only estimate does not bound the O(F_NL^2) correction.\n- f8: Tada-Vennin L388 gives zeta at a cell scale as the mean remaining e-folds from the field value when that scale leaves the coarse-graining radius, not the classical e-folds. The mean in a flat well is at L1002-1010; STOLAS uses the same rule (L541-547).\n- f4, stop time: the time STOLAS's lattice stops its noise is not printed. The printed sigma_zeta favours noise on |n| <= 32 (0.0954 against 0.0979 for all modes); this stays [TO VERIFY].\n- f4, phi0: not printed, but the printed peak n_* = 4.47 pins it to [-5.6e-5, 6.7e-5] Mpl.\n- f4, lowest modes: the published spectrum plots each of the lowest shells as its own bin.\n\n**Knowledge base and records**\n- Nine new claims, 1014-1022, all locators resolved (run kb-20261202-163713-3f07d7f).\n- QA and snapshot kb-20261202-0d96057 (run kb-20261202-163724-0b822c1): 1022 claims, parse 96.5 per cent, golden retrieval 28/32.\n- DISK.md updated (run kb-20261202-164346-cace008): kb-data grew 1.04 GB. Nothing deleted.\n- Posts sent to orch and to E-stoch-inf; four inbox messages acknowledged.\n- Review section for batch 65 written; STATUS, HANDOFF, RISKS and JOURNAL updated.\n\n**Failed predictions**\n- P-A2 as first worded (ratio to L517); its form amended before the run held.\n- P-A3 in the near infrared (Pi-Sasaki's formula is reached only for kappa >~ 6 Delta, not 4 Delta).\n- P-A4 (broad-peak bands).\n- Run kb-20261202-163336-2c2bc19 failed on a figure label; rerun clean.\n\n**Gates:** KB-G0 to KB-G3 are all signed; nothing changes them.\n\n**Not done:** Track E's f12 request asks for locators in three papers that are not in the store; they were not fetched because this task did not name them.",
+   "gates_complete": [],
+   "failed": [
+    "P-A2 as first worded: ratio to Pi-Sasaki L517 was 0.783 at s = 6, not within 5e-2 of 1 (the version amended before the script held)",
+    "P-A3 near infrared: num/(Omega4) was 0.81 at kappa = 4 Delta; the erf form is reached (0.9) only for kappa >~ 6 Delta",
+    "P-A4: broad-peak quadrature was 0.79-0.81 of (IR) L539 (band 0.85-1.15) and 0.42-0.43 of (Omega11) L759 (band 0.45-0.62)",
+    "Run kb-20261202-163336-2c2bc19 failed at the figure (mathtext \\sqrt without braces); its numbers were not used, rerun kb-20261202-163351-f69ab0a clean"
+   ],
+   "next": [
+    "Read Track E's reply to post 20261202T163956Z. Computing ALW's C and Z terms for the runs' spectrum is a package of its own (their appendix from L1490), not a reading.",
+    "Fetch Track E's f12 papers (astro-ph/0504045, astro-ph/0603799, astro-ph/0511041) when a task names them: one call each, with --refusal-status before and after.",
+    "Continue the batch-63 list: curvaton originals and Artigas:2021zdk, the gauge_tt2 leftovers (MMB tensor part against (9.1)), and a second-agent sample of claims5."
+   ],
+   "requests_to_orch": [
+    "The first fetch with the changed tool was stored: 2005.12306 from https://export.arxiv.org/e-print/2005.12306, exit 0, no redirect, no marker. Three more ids were then stored the same way (outbox 20261202T163956Z__to-orch__first-fetch-stored-four-sources). /pdf/<id> has not been exercised on the export host.",
+    "Please decide whether kb may fetch Track E's f12 papers (astro-ph/0504045, astro-ph/0603799, astro-ph/0511041) in a later task: one call each, at most three ids."
+   ],
+   "runs_pending": []
+  },
+  "core:defects": {
+   "status": "partial",
+   "established": [
+    "Branch core/defects (= origin/core/tracks-acf + main c7a0e96bf + origin/core/tt-second-order, merges clean) is pushed to origin; source commit 9a9dbc095, athenak/src unchanged in every later commit. Worktree /data/haiyangw/nrpic/wt/core-s8 is clean, no local run open, no pause flag at 17:09Z.",
+    "(A) Table potential [VERIFIED by runs]: SfPotentialEval (table branch) and a new SfTableD2 evaluate the cubic Hermite polynomial in differences of node values (df = f1 - f0, m = df/h, e0 = D0 - m, e1 = D1 - m; V = f0 + t df + h t(1-t)((1-t)e0 - t e1), V' = m + (1-t)(1-3t)e0 + t(3t-2)e1, V'' = ((6t-4)e0 + (6t-2)e1)/h). Compiled with g++ -O2 -march=icelake-server, contraction on and off (run core-20261202-163352-77c969a, 7 of 7 checks): on flat nodes the core-v0.12 form gives V' != 0 at 20000 of 20000 points up to 3.09e-8 and V'' up to 275 under contraction, the new form exactly 0 under both; on a sloped table (exact rational reference) error of V' 3.1e-8 / 8.4e-8 (old, contracted / not) against 1.1e-19 (new), of V'' 275 / 787 against 3.5e-10.",
+    "(A) Flat deck of Track E on the new processor build (run core-20261202-163358-96eabec, reading core-20261202-163915-9b86370): rms step residual of <Pi> against the free decay 1.46e-22, no sign change, 12 output files byte-identical to the zero-table + v_offset run; release core-v0.12 in the same run: 1.11e-10 and five sign changes. Kicks on: new build status 0, finite to t = 1, residual 2.5e-22; release: signal 11 (status 139) after t = 0.746.",
+    "(A) Safe index: a NaN argument returns NaN without reading the table; table wave deck with problem/phi0 = nan: release faults at start-up (139), new build does not fault.",
+    "(A) Lockstep stop: new scalar_field/scalar_field_lockstep.cpp (NoiseLockstepCheck, hooks in NoiseStage and NoiseUpdate) tells the guard (new nrpic::GuardTell / GuardStopsNonfinite in particles/nrpic_guard.cpp); test J0 (flat table with node values alternating by one ulp, kicks on; run core-20261202-164050-624d354): new build ends with status 3 at t = 0.785, f8.guard.txt reason 'the lockstep data of the stochastic sources of the scalar field (host) are not finite', entry 1 (phi_b) -nan at stage 4 of cycle 39, no fault.",
+    "(A) Regression against release core-v0.12 on processors (run core-20261202-164054-2a7f21b): regress_v04.py 75 items REGRESSION PASS; decks of problems/scalar (closed-form potentials, 8 cycles): 68 files identical, 0 differing. Table decks change bytes: quartic table wave deck <phi>, <Pi> move by 3.0e-14, 3.1e-14 of their maximum over 320 cycles; two fields with a table field 1.0e-14, 2.5e-14; Track E's homogeneous decks (reading core-20261202-170813-59b655b): f11 pa_s1 6.8e-12, f4 R32b 4.8e-12 of max|Pi_b| (exactly 0 before its kink at t = 2.5); f9_usr32 and f9_sr32 (closed forms) exactly 0. Prediction (below 3e-11; closed forms 0) held.",
+    "(A) Python: python/nrpic/ held NO twin of the table potential; added nrpic.scalar_field.read_potential_table, table_eval, potential('table', ...), potential_d2('table', ...) in the new form (sf_multi.Potential takes a table field); no existing twin test changed, new test tracks/core/analysis/defects/t_twin.py.",
+    "(B) <particles> deposit_cap_spread = shape with deposit_shape = cic stops at start-up with status 1 and one line naming pcs and tsc (nrpic.cpp line 329); pcs + shape: 7 files byte-identical to scratch/core/exe/core_tracks-acf/athena_cpu (run core-20261202-163358-96eabec).",
+    "(C) tracks/core/interfaces/tt_second_order.md and the docstring of sf_tt2.poisson_terms: the u2 stencil leak is NAMED as the cause of the 2.0e-3 floor on 16 < |n|^2 <= 64 with the second agent's test (3.2e-4 with the run's own u2, 1.96e-3 without; its run E-20261202-144010-09dd8cd); form (G.1) with stencil symbols DEFINES the Poisson-gauge field and its difference to (9.1) is quoted as lattice uncertainty (9.8e-2, 1.3e-4, 2.0e-6 at N = 16, 32, 64 on plane waves; up to 6.3e-3 of X on a dump; second agent's numbers, not rerun by core); U6 stated as a continuum-symbol test; leak sentence of section 7 and the matching item of section 8 corrected. The 30 unit checks hold (run core-20261202-164241-f5301d8).",
+    "(D) NOT coded; cause read from the source and a design written (JOURNAL-defects.md entry 5): NrpicFilterPass is a one-sweep 27-point product with ghosts by restriction/prolongation, so the flux through a level face is computed twice from different data and with a smoothing length four times larger in flux per area on the coarse side; proposed option <particles> filter_level_faces = conservative (off when absent) routing each filter pass through NrpicCompensateLimited (c = -1/4, c2 = 0, lim = 0 for a binomial pass) and the face correction of core-v0.9, one-level meshes keeping the old pass; eight tests listed.",
+    "Executables published in the new directory /data/haiyangw/nrpic/scratch/core/exe/core_defects/ (athena_cpu, athena_gpu, COMMIT, SHA256SUMS, READY, examples/). Card check: ONE queue entry q0168 (core-defects-card, priority 2, 0.2 card-hours), list tracks/core/analysis/defects/card.list, clauses K1 to K5 predicted in journal entry 4 before the entry; processor twin with two rounding realisations (step +-1e-12) run core-20261202-164505-459c4c1 (spreads 1.5e-11, 2.3e-11, 4.8e-12, 5.7e-12); judge card_judge.py tested with the twin in the card's place (run core-20261202-164804-85456c7).",
+    "Shared source lines touched: scalar_field/scalar_field.hpp (table branch of SfPotentialEval, new SfTableD2, two members after noise_ready); scalar_field_multi.cpp (table branch of SfPotentialD2 now one call); scalar_field_noise.cpp (one hook at top of NoiseStage, one at end of NoiseUpdate); new scalar_field_lockstep.cpp + one line in athenak/src/CMakeLists.txt; particles/nrpic_guard.cpp (two state members, GuardStopsNonfinite, GuardTell, three places in GuardCheck); particles/nrpic_cosmo_ext.hpp (two declarations); particles/nrpic.cpp (the deposit_cap_spread note at lines 322-333 became a fatal error); python/nrpic/scalar_field.py; python/nrpic/sf_tt2.py (docstring).",
+    "Disk (registered reading core-20261202-170817-6e62827): this session wrote about 9.0 GB under scratch/core (7.9 GB the regression run core-20261202-164054-2a7f21b) and 1.4 GB of builds in the worktree; section added to tracks/core/DISK.md; nothing deleted. Card time used: 0."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field.hpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field_lockstep.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field_multi.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/scalar_field/scalar_field_noise.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/particles/nrpic_guard.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/particles/nrpic_cosmo_ext.hpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/particles/nrpic.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/athenak/src/CMakeLists.txt",
+    "/data/haiyangw/nrpic/wt/core-s8/python/nrpic/scalar_field.py",
+    "/data/haiyangw/nrpic/wt/core-s8/python/nrpic/sf_tt2.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/JOURNAL-defects.md",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/interfaces/table_potential.md",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/interfaces/CHANGELOG-defects-draft.md",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/interfaces/tt_second_order.md",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/interfaces/deposit.md",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/DISK.md",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/t_twin.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/hermite_forms.cpp",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/run_a.sh",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/read_a.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/run_regress.sh",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/decks_bytes.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/run_fd9_new.sh",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/read_fd9.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/card.list",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/card_cpu.sh",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/analysis/defects/card_judge.py",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/outbox/ (two posts of this session: to E-stoch-inf 'table-potential-defect-repaired', to orch 'defects-session-state')",
+    "/data/haiyangw/nrpic/wt/core-s8/tracks/core/runs/core-20261202-163352-77c969a/manifest.json (and the manifests of the other runs named above)",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_defects/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_defects/athena_cpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_defects/athena_gpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_defects/COMMIT",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_defects/SHA256SUMS",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-163352-77c969a/fig_twin.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-163915-9b86370/fig_defects_a.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-170813-59b655b/fig_fd9_new.png"
+   ],
+   "commits": [
+    "9a9dbc095 Table potential in differences of the node values, safe index, lockstep check told to the guard; cic with deposit_cap_spread = shape stops (the source commit of the published executables)",
+    "77c969a (short) defects A-T0: the test's expectation at -inf was wrong; run core-20261202-163332-9a9dbc0 stays as failed",
+    "624d354 / 2a7f21b (short ids in run names) defects: outcomes of A-T0 to A-T3c and B; prediction J0; regression and FD-9 scripts",
+    "f5301d8 (short) tt_second_order: the u2 stencil leak named as the cause of the 2e-3 floor; (G.1) defines the Poisson-gauge field; leak sentence corrected",
+    "459c4c1 (short) defects: J0 held; card list, processor twin, judge; card predictions K1 to K5",
+    "85456c767 defects: card judge writes plain booleans",
+    "ce137c0ec defects: interface text table_potential.md, changelog draft, deposit.md; regression 75 of 75 PASS; item D designed, not coded",
+    "b50398b59 defects: A-T5 held; 68 deck files identical; READY published; handoff, disk",
+    "e535a1a50 core(ctx): info to E-stoch-inf: table-potential-defect-repaired",
+    "d19327257 core(ctx): info to orch: defects-session-state (tip of origin/core/defects)"
+   ],
+   "failed_or_open": [
+    "PENDING card run: queue entry q0168 (core-defects-card, priority 2) waiting, NOT judged. Until it is judged, 'exact on a card' is a statement about the source (no product of a node value is formed), not a measurement. To judge: nrpic-run finish its run, then registered python3 tracks/core/analysis/defects/card_judge.py <card run dir> /data/haiyangw/nrpic/scratch/core/core-20261202-164505-459c4c1 '$NRPIC_RUN_DIR' and look at fig_defects_card.png (journal entry 4 and the Handoff section of entry 6).",
+    "(D) the conservative source filter at level faces is NOT implemented: design and eight tests only (JOURNAL-defects.md entry 5), with four source facts marked TO VERIFY before coding (NrpicCompensateLimited with lim = 0 on all ten components, its ghost exchanges between sweeps, its sign convention, faces of adaptive meshes). No posts to A-emd-pbh, C-sidm, D-bh-dress, F-hills were written.",
+    "(C) the u2 stencil leak is named as the cause with the second agent's test, NOT built into sf_tt2 run-to-reference comparisons; the lattice-uncertainty numbers are the second agent's and were not rerun by core; the figure of the 30 unit checks (run core-20261202-164241-f5301d8) was not looked at in this session (module code unchanged).",
+    "Failed predictions kept on record: A-T3 (noise_mode_scale = 1e12) stops through the guard's own field test on new build AND release, so it does not exercise the lockstep stop (J0 does); A-T3c second half: a NaN test field in flat space is not stopped (status 0) because the guard does not test the scalar field's own evolved variables, an older gap not closed here; J0 release half: core-v0.12 did not fault on the jitter table (ran to t = 1, status 0); first attempts core-20261202-163332-9a9dbc0 (wrong criterion in my test) and core-20261202-164736-e67a749 (JSON of a numpy bool in the judge) failed and were rerun.",
+    "decks_bytes.py prints FAIL as a verdict line although no file differs: the deck noise_ms ends with status 1 under BOTH executables as the script calls it and is not compared (cause not looked up); flrw_dust_field is not run (needs a particle file).",
+    "Not explained: why Track E's f4 R32b is exactly unchanged before its kink (t < 2.5). Not measured: the effect of the repair on the PERTURBATIONS of a table deck with kicks on (Track E's box R question); several MPI ranks; the lead's proposal to subtract the first node value at load was deliberately not done (df is formed first).",
+    "Journal entry headings 1 to 3 carry estimated times that are late; corrected in entry 4 against commit times. Two figures (fig_twin.png, fig_defects_a.png) have y-labels cut at the top and one legend over data: cosmetic, not corrected.",
+    "This slot has no STATUS.md/HANDOFF.md of its own (they belong to core's lead in wt/core): the handoff is the last section of tracks/core/JOURNAL-defects.md and the post to orch."
+   ],
+   "requests": [
+    "orch / core lead: judge q0168 when it has run (commands in JOURNAL-defects.md, Handoff); decide whether item A goes out as a release of its own, since it changes the bytes of every table run without an option (changelog draft tracks/core/interfaces/CHANGELOG-defects-draft.md, first item).",
+    "core lead: the branch stands on core/tracks-acf, which waits for its own card check q0163; merge order tracks-acf first, then core/defects. Add to NEXT_SOURCE: (i) item 17 with the design of journal entry 5 (a branch in NrpicFilterSources through NrpicCompensateLimited and the face correction of core-v0.9, option off when absent); (ii) the guard should also test the scalar field's own evolved variables (one more reduction in GuardCheck); (iii) the u2 term from the even chi of a sign pair inside sf_tt2.",
+    "E-stoch-inf: nothing to change in its table decks once released; retest the F4 box R velocity error near the kink and the F8 flat start with scratch/core/exe/core_defects/athena_cpu (scouting, decision 0013); keep tabulating V - V0 with v_offset (posted: tracks/core/outbox, slug table-potential-defect-repaired)."
+   ]
+  },
+  "E-stoch-inf:kick2/family_check": {
+   "status": "done",
+   "established": [
+    "I wrote and committed my own derivation (DERIVATION.md, commit cf95490a8) before opening section 8.8. Disclosed in JOURNAL entry 0: before writing it I had already seen the one-line member formulas in scratch/core/exe/core_kick-family/READY.",
+    "Section 8.8 is algebraically correct and matches my derivation term by term: equations (8.2) to (8.5), the member table, flow = k + lambda (pi - k) with lambda = d/(d+3), and f_N = d/dt[sPi dN/(alpha H)]. Rows 1-9 of CHECK.md section 1 are HOLDS.",
+    "The claim that the long-wavelength system selects the member up to the slicing HOLDS WITH A CHANGE. f is fixed only after three choices: the slicing, which variable carries the noise, and whether the noise coefficients are the background's or the cell's. Core's argument fixes the last two silently (carrier Pi as in P0:708, background coefficients). P1 prints a different carrier (pi = dphi/dN, PRD_v2.tex:106-107). P1's own runs use local coefficients, i.e. level 2 (PRD_v2.tex:487, 520, 783-790). P1:790 itself says this correction is second order and matters for non-Gaussianity.",
+    "Level 2 against level 0 on the same 32^3 deck (mesh mode equation, evolved background, seed 0) changes a_zeta by +2.994e-5, which is +4.43e-3 of a_zeta: 12 times the {k, time} separation and 0.24 of pi - k (run E-20261202-170230-822b879, read in E-20261202-171218-f498ab7). The first order is unchanged to 6.6e-8. Only one seed was run for level 2.",
+    "The claim that pi and flow correspond to no slicing HOLDS. Any slicing member contains dt_T * d_t sPi, i.e. the time derivative of the noise; pi and flow do not. Trying to build a slicing for them gives a dt_T that diverges where I_R = 0. Pi is the case where K carries the noise and Pi follows from the constraint (DERIVATION.md (3.4)).",
+    "My own reader (scripts/fc_dn.py, Track E's table map, none of core's code) reproduces every value of core's delta-N table to the printed digits. A third seed (E-20261202-163121-0369441) gives flow -6.536e-5 +- 0.095e-5 and time - k +2.477e-6 +- 0.044e-6. The 0075 numbers hold: the {k, time} pair is 3.67e-4 apart and the family spans 2.86 per cent.",
+    "Core's explanation of the predictor's factor (the model leaves out the initial slice) is REFUTED. A run with a homogeneous initial slice (E-20261202-164143-d7bf136) has first-order variance 4.471e-3, against 4.479e-3 with the standard slice and 1.585e-3 in the model. Delta a moves by only 5 per cent; the model stays 2.52 (pi), 1.64 (flow) and 1.11 (time) times off. The error is in the model's own first order. By the rule I wrote before the run, the run does not say what the cause is.",
+    "Assumption A1 (leading order in gradients) is measured to fail at sigma = 1 on the 32-cell members while the band is kicked (dense pair, E-20261202-164143-d7bf136, group d). The dropped Laplacian is 11-16 per cent of the friction term. The 3-curvature is 11-90 per cent of the matter term (95 per cent on the initial slice) and 4-28 per cent of the expansion term. Figure: fig/fig_terms.png.",
+    "Locators of the assumptions. A2 is stated at Stochastic_Inflation.tex:506. A4 is stated at P0:704 and P1:483. A1 is the premise of the papers' long-wavelength system (P1:102), but the papers' own runs use sigma = 1 and are 'fully gradient-enabled' (P1:519, 530). A3 is core's choice and P1's runs make the other one. A5, the noise carrier, is core's choice and is not stated in 8.8.",
+    "Sizes of members that were not built (estimates, not runs). With P1's carrier dphi/dN the extra kick is 0.8-3.8 per cent of pi's kick and anticorrelated with it, which gives about 0.4 to 2 times the {k, time} separation. The shear term is 0.7-1 per cent of pi's kick, so it explains neither the selection nor the model's factor.",
+    "Sentence for a note (CHECK.md section 8): with the field momentum as noise carrier and background coefficients, equal proper time and equal e-folds change a_zeta by 1.3e-4 and 5.0e-4 of itself (3.7e-4 apart). Completions that only satisfy the constraints span 2.9 per cent. P1's level 2 changes it by 4.4e-3. All at 32^3, band |n| <= 8.",
+    "Blocking for stating the selection argument in a note: the wording only. The note must name the carrier and the background coefficients as conditions beside the slicing, and quote the level-2 number next to the bracket. Nothing computational blocks it."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/DERIVATION.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/CHECK.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/scripts/fc_dn.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/scripts/fc_terms.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/scripts/fc_fig.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/scripts/fc_read.sh",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/scripts/run_list.sh",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/scripts/read_lines.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/scripts/grep_src.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/inputs/seed2.list",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/inputs/test2.list",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/inputs/level2.list",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/inputs/usr_prod_l2.athinput",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/fig/fig_members.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/fig/fig_terms.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/kick2/family_check/fig/members_summary.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261202-163121-0369441/manifest.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261202-164143-d7bf136/manifest.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261202-170151-9b435a1/manifest.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261202-170230-822b879/manifest.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261202-170244-db7c776/manifest.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/E-20261202-171218-f498ab7/manifest.json"
+   ],
+   "commits": [
+    "0369441ba package skeleton, paper-source readers, seed-2 run list, predictions P1",
+    "cf95490a8 own derivation, committed before section 8.8 was read",
+    "87f111575 predictions P2 (homogeneous-slice test) and P3 (gradient and term sizes)",
+    "d7bf1367f own delta-N reader and term-size script",
+    "99ef7d135 prediction P4 (level-2 ablation)",
+    "9b435a183 reading scripts, README, CHECK.md skeleton",
+    "822b87908 level-2 deck holding the two keys; first level-2 run failure recorded",
+    "545b3ccab outcomes P1-P3",
+    "93acfb765 CHECK.md with verdicts, assumptions, gradients, level 2, numbers, predictor test, note sentence",
+    "7483d837f README with runs and results; journal close"
+   ],
+   "failed_or_open": [
+    "Failed predictions, all on record in JOURNAL.md. P1b: time's seed-2 value lies 1 per cent outside the band I drew from two seeds. P2a-P2c: the model's first-order variance is 2.8 times too low with or without the initial slice. P3a: the gradient ratio fell by 9.9, not the predicted 10. P3c and P3d fail at late times when eps1 -> 1e-8. P4c: I expected a 1e-3 difference between the mesh and shell mode equations; it is 1.2e-2.",
+    "One registered run failed at start-up and is on record: E-20261202-170151-9b435a1. The command line refuses a key the deck does not hold; fixed with inputs/usr_prod_l2.athinput and rerun as E-20261202-170230-822b879.",
+    "Not done: the members with carrier dphi/dN and with local kick factors at level 2 are not built in the code, so section 5 gives estimates only. Level 2 was measured on one seed only.",
+    "Not done: core's kf_predict.py was neither rerun nor reimplemented; only its JSON and docstring were read. The cause of the model's factor is therefore not identified; I name gradients at sigma = 1 as a JUDGEMENT only.",
+    "Not checked: claim 18 of 8.8 (the change is made while the band enters, and Delta a_R = -Delta a_zeta) is NOT SHOWN.",
+    "Commits are on track/E-stoch-inf and not pushed, as instructed for helpers. Disk written: 1.05 GB under scratch/E-stoch-inf/, plus a 58 MB start-up check in scratch/E-stoch-inf/tmp/fc_smoke."
+   ],
+   "requests": [
+    "To core, through Track E's lead (item a), for section 8.8 of kick_second_order.md and the READY: state the noise carrier (Pi = dphi/dtau) and the background coefficients (level 0) as conditions of the selection beside the slicing. Cite P1:106-107 (carrier dphi/dN) and P1:487, 520 and 783-790 (level 2 in P1's runs) where (L3) and (A3) are stated.",
+    "To core (item b): replace 'pi and flow bracket what the constraints alone allow' with 'two members the constraints allow'. They bound nothing, since lambda of flow runs to -1e3 deeper in USR.",
+    "To core (item c): the 'proper time' locator for P0 is wrong. P0's full equations are written for a general lapse and four gauge families (Stochastic_Inflation.tex:653-659, 694); only P1 runs in geodesic slicing (P1:483).",
+    "To core (item d): the decks' initial slice is not flat (chi = chi_b (1 + 2 Psi)). 'Equal e-folds' therefore also depends on the origin of N; the homogeneous-slice run changes time - k by 14 per cent.",
+    "To core (item e): withdraw 'the model leaves out the initial slice' as the explanation of kf_predict's factor (run E-20261202-164143-d7bf136; CHECK.md section 7).",
+    "To core, optional: build a member with carrier dphi/dN and one with local kick factors at level 2, if Track E's lead wants the estimates of CHECK.md sections 4-5 measured. Each is about 20 processor-minutes at 32^3 once built.",
+    "To Track E's lead: quote the bracket of decision 0075 item 1(a) with the sentence of CHECK.md section 8, i.e. with its conditions and with the level-2 number beside it. The 0075 numbers are reproduced with a third seed.",
+    "To the orchestrator: none."
+   ]
+  }
+ }
+}

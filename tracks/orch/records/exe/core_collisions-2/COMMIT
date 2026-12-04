@@ -1,0 +1,6 @@
+f46f159f Merge branch 'main' into core/collisions-2
+built from a git archive snapshot of athenak/ at f46f159 (scratch/core/tmp/coll2/src_f46f159),
+Kokkos 6739bc6 (4.7.02); card: scripts/build_gpu.sh (CUDA 12.6, sm_80), processor:
+scripts/build_cpu.sh (serial); build directories wt/core-coll2/.work/build_{gpu,cpu}_f46f159.
+athenak/src of f46f159 is identical to that of 819d588 (the source of the wave-2 tests)
+and of every later commit of core/collisions-2 that has not changed athenak/src.

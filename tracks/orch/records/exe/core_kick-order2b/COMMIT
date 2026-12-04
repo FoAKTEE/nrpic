@@ -1,0 +1,19 @@
+15abbe339b709b06701b6fef49971506ed2ea9dd
+branch core/kick-order2 (source item kick-order2 of core; second round, batch 59): the merge commit
+15abbe339 of main 6458637cb (release core-v0.12, tag on 1bf92df8) into core/kick-order2 (head 6ece71352 of
+round 1, whose source commit is fcc39b667). Tree of athenak/src at the merge: 4c5abea0 (unchanged at the
+head of the branch at publication); tree of core-v0.12: 6b877f9c. git diff core-v0.12 15abbe339 -- athenak
+holds only the option: scalar_field/scalar_field_kick2.cpp (new, 604 lines), scalar_field/scalar_field.hpp
+(+18), scalar_field/scalar_field.cpp (+1), scalar_field/scalar_field_noise.cpp (+1), CMakeLists.txt (+1).
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+  athena_cpu   serial: JOBS=6 scripts/build_cpu.sh /data/haiyangw/nrpic/wt/core-s7/.work/build_cpu_k2b,
+               2026-12-02 00:58 to 01:01 PST, fresh build directory (g++ 11.4.0, Kokkos Serial). The build of
+               every processor run of the second round (k2b_runs.py records its sha256 in runs.json) and of
+               the regression core-20261202-092303-b6d2e0d: REGRESSION PASS, 75 of 75 items identical with
+               the release processor build .work/build_cpu_v12 (option absent).
+  athena_gpu   JOBS=4 scripts/build_gpu.sh /data/haiyangw/nrpic/wt/core-s7/.work/build_gpu_k2b, 2026-12-02
+               00:59 to 01:22 PST, fresh build directory (nvcc CUDA 12.6, host g++ 11.4.0, one A100; exit 0).
+               Its card check is one queue entry (label core-k2-card; journal entry 16); see READY.
+The first directory, scratch/core/exe/core_kick-order2/ (round 1, built on the candidate of core-v0.12),
+stays as it was.
+published 2026-12-02 01:35 PST by the session of source item kick-order2, second round (core, batch 59)

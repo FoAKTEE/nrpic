@@ -1,0 +1,131 @@
+[
+ {
+  "label": "D-bh-dress:gate-G2",
+  "r": {
+   "gate": "G2 of D-bh-dress (reviewed at b1fefc58d; review committed and pushed as 588cfff3e on track/D-bh-dress; tracks/D-bh-dress/stage/G2/GATE_REVIEW.md)",
+   "recommendation": "PASS WITH RESERVATIONS",
+   "reasons": [
+    "Both track criteria hold as they were fixed before the runs (g2long entry 1, commit 53afc1a). Null test N: 2.283e-4 against a bound of 2.506e-4 at M/8, and 1.986e-4 against 2.685e-4 at M/16. Three readings agree on these: the lead's, the fresh verifier's, and my own registered reader of the raw finder summaries (D-20261126-114851-2287593).",
+    "I committed predictions R1-R9 (228759348) before my check ran, and all nine held. They cover N at three meshes, the mesh difference of the growth, the particle ordering, where excision ends in ES-FL (last reason-3 removal at 218.875 M, first reason-2 at 223.969 M), FK removing by reason 3 only, and the ES-FL horizon mass of 1.609002 at 499.5 M.",
+    "Growth criterion G holds at every member inside the regime: N/4, N, 4N, M/8 and M/16. Every 10 M bin lies within 0.24-0.62 per cent of the exact LTB mass, and D2 holds at every sample. The verifier reproduced this to three digits with its own LTB reference. I looked at the esf_criteria figures of ES-FL, FNQ and FL16.",
+    "Particle-number convergence is a clean three-member leg: the window-rms ratios are 1.9-3.1, against 2 expected for N^-1/2 noise. The mesh leg has two members inside the regime and no order, which rulings 0039 item 4 and 0041 item 4 allow. The third axis is the boundary (faces at +-192, 384 and 768 M); E's G2 passed with the same missing gauge leg.",
+    "Constraints stay bounded and their particle-noise origin is shown three ways. ES-FL ran 850724 particles in full GR to 500 M (C4). The fresh verifier (C17) committed its predictions before its first run, reproduced every number it checked, and decided the lead's open point: the early removals are shells running ahead of exact LTB, not early excision.",
+    "I reran `nrpic-stage verify D-bh-dress G2` on b1fefc58d: PASS, with 0 failed checks. 14 of 14 scripts reran, 40 regenerated files matched the committed ones, and 28 figures were regenerated. A full checksum pass on a5bd88c read all 701 GB of outputs and passed. My rerun of the manuscript checker with --compile gave 0 undefined references, 0 undefined citations and 0 overfull boxes (24 pages). Every row of ledger part 11 names a run id. Card use toward G2 is 31.07 of 40 card-hours.",
+    "Failed predictions and failed runs are on record: P5 refuted, N failing at M/4, D3 failing at N/4 and M/4, P6, P11, P13, XC2, R1, and the failed hz_check and verifier runs. There are 15 PASS and 4 PASS WITH RESERVATION items among C1-C19 is wrong count; per item: C4, C6, C7, C10, C11, C12, C14, C15, C17, C18, C19 PASS; C1, C2, C3, C5, C8, C9, C13, C16 PASS WITH RESERVATION; no FAIL."
+   ],
+   "reservations": [
+    "Mesh leg: only two members (M/8, M/16) inside the convergent regime, with no order. The M/16 - M/8 growth difference has a systematic part: a mean of +5.8e-4 over 250-299 M and an envelope of 1.0e-3. The package quotes single samples (4.4e-4, 1.2e-4, 8.6e-5). For G3 a third member inside the regime is needed, and envelopes must be quoted.",
+    "No gauge leg: every run slices with plain 1+log. The relaxed lapse fails (vacuum drift of 1.5e-3 by 200 M), and lapse_leak_hole is only a mitigation. The boundary leg is measured in vacuum only.",
+    "The null-test floor is set by the production finder's stopping rule: 2.28e-4 with it, at most 7.3e-5 with the converged finder. The G3 coupling limit must use the converged finder and `<fastflow> diagnostics = true`. Every G2 horizon number was made without the diagnostics and rechecked by the failure signature (ruling 0041 item 4).",
+    "Horizon excision ends at 4 x initial_radius, which shifts the (iii) medians and the closure (ES-FL +9.4e-3 against FK +2.2e-3). G3 growth runs must keep excision on.",
+    "The dust shells run ahead of exact LTB by about 0.2 per cent of proper time at R0 = 28 M (0.78 / 0.55 / 0.40 M at N, 4N and M/16). This converges with mesh and particle number, but it biases dress or spike profiles read from removal times.",
+    "Particle noise: D3 fails at N/4 after 220 M; horizon masses at N/4 jitter by up to 3e-3; the constraint residual near the hole is shot noise that grows 3-4 times over 400 M and does not fall with the mesh.",
+    "Three ledger rows have no independent second value: the converged-finder null difference 6.53e-5, and the plane-norm ratios XN, XQ and L5.",
+    "Still open from G1: the Kerr a = 0.8 comparison rests partly on judgement, and the infall power law is untested (QR3 and QR4 fail narrowly at the second resolution). Core's G2 is unsigned; D relies on core's rows 1-2, which carry to core-v0.6 only by byte regression.",
+    "Corrections owed by the lead (formal; none changes a verdict): set CHECKLIST C17 to PASS and regenerate STAGE_REPORT (it still reads FAIL and 'Not ready for review'); bring LADDER.md and schem_ladder.png to the final state; fix the FF4 D2 ledger row (480 samples only with the control held at its last value after 299 M; 280 within it); state the mesh envelope in CHECKLIST C2 and note line 244, where 'a few parts in a hundred thousand' is contradicted by Fig. g2conv(c); change 'below 7e-5' to 'at most 7.3e-5' (note line 236); remove the pre-G2 text in note section VI and the summary; record the verifier's cause of the early removals in OPEN.md, C8, R28 and note line 254; fix the wording of FK's D3 margin."
+   ]
+  }
+ },
+ {
+  "label": "core:release-v08",
+  "r": {
+   "status": "done",
+   "established": [
+    "Card check q0049 PASSES for what core-v0.8 changes, with one prediction partly refuted. Card run core-20261126-070946-7971fde (job 5364) was judged by analysis core-20261126-114747-a6f2385. K1, K2, K4 and K5 held. K3 held for the polished and tight finder rules (card equals processors within 2.2e-16 and 3.3e-16). K3 FAILED for mass_tol 1e-5 without polishing: masses differ by up to 8.8e-6, and at ",
+    "The first registered analysis pass core-20261126-114526-2b1f001 failed because of a bug in the reader: it compared tables of 5 and 7 columns by shape. card_check.py is fixed; both runs stay on record.",
+    "Cost of a finder search on a card: 3.3e-3 s per flow iteration, so 0.33 s per search for 100 polishing iterations on 512 points (from run core-20261126-114747-a6f2385).",
+    "core-v0.8 is final on core/nrpic: RELEASE-v0.8.md (NOT RELEASED removed); CHANGELOG section core-v0.8 with card check and not-done list; interfaces restart_outputs.md and finder_stop.md ready to copy; stage/G2/OPEN.md has restart defects a and b closed on one rank. The executables are published in the new directory scratch/core/exe/core_nrpic_v08 with COMMIT, SHA256SUMS and READY (athena_cpu, athe",
+    "MPI build smoke test core-20261126-115451-893a30e: M1 held (on one rank, all 17 files byte-identical to the serial build). M2 held (2 ranks identical to 1 rank, 0.0)."
+   ],
+   "open": [
+    "The q0049 card check passes with one prediction partly refuted: K3 FAILED for the finder rule mass_tol 1e-5 without polishing (card and processors differ by up to 8.8e-6 and in 2 of 16 accepts). Judging this a pass for release core-v0.8 is my call; the orchestrator or clerk may overrule it. The warn",
+    "Release clerk still to do: merge core/nrpic into main, tag core-v0.8 on 01d4aeeb, build .work/build_{cpu,gpu}_v08, copy the two interface docs to coord/INTERFACES, and update the CLAUDE.md rows of v0.7 and v0.8 (words in the orch outbox).",
+    "Pending in the queue: q0059, row 4 0.755 member continued 300-600 M (job 5378, PD in Slurm). The member half of P13 and P14 are not judged.",
+    "Not done in core-v0.8: a stop on the residual of the flow; a guard relative to the last accepted radius; the conservation record across a restart on several ranks (untested); Track D's long card test of the guard (their run).",
+    "Track A's inbox request finder-false-accept-and-stall-p0l6 was not read this session."
+   ],
+   "requests": [
+    "orch: merge core/nrpic and tag core-v0.8 on 01d4aeeb (outbox 20261126T115635Z), and update the CLAUDE.md rows of v0.8 and v0.7 (outbox of this session)."
+   ]
+  }
+ },
+ {
+  "label": "C-sidm:lead",
+  "r": {
+   "paused": false,
+   "summary": "C-sidm batch-27 lead session (11:44 to 12:45 UTC, processors only). All work is committed and pushed: track/C-sidm is at 1a79a66f0 and the tree is clean. Every collapse time below is the alpha_min = 0.3 lapse marker; no C-sidm run has used the horizon finder.\n\nRuns closed with nrpic-run finish before analysis: nine card runs, 16.30 card-hours in all. Five analyses were registered and every figure was looked at.\n- NS.3 held. The N = 1e4 control collapses at 295.78 M (C-20261126-120656-f5c62bb). The control on M/8 now collapses at 295.78 M (N = 1e4) and 534.81 M (N = 1e5) and holds 600 M at N = 1e6. Its constraint floors fall as 1/N, so the control collapses come from particle noise.\n- B17.5 and B17.6 held (C-20261126-121836-c7a76c1). On M/8 at N = 1e6, y0 0.344 kicked in collapses at 252.31 M, and y0 0.324 kicked in holds 600 M within +-0.015. The threshold therefore lies in (0.324, 0.344), which contains y_max = 0.334032. The same two models have the same fates at N = 1e5.\n- B20.3, first half, held (C-20261126-123219-f734997): with shift_eta 1.0 the 0.344 member collapses at 252.41 M.\n- B20.2 held (C-20261126-124143-b485eac): on M/16 the 0.344 member collapses at 217.97 M, 13.6 per cent earlier than on M/8 (the bar was 20 per cent).\n- B17.4 held (C-20261126-114801-ea62ac3): the collisional collapse with shift_eta 1.0 comes at 164.01 M against 163.41 M.\n\nFailed: the seed-pair part of D2.3 (2.24 M against a 2 M bar; C-20261126-121702-b6b1eda). The run D2eta1 (C-20261126-034500-4b34b1c) also failed: the guard stopped it at 190.4 M with non-finite fields, 26 M after its collapse.\n\nC7 and C9: the threshold is located at one mesh and one N. The unstable member keeps its fate on both meshes, in both gauges and at both N. Two runs remain: the stable member on M/16 and with shift_eta 1.0.\n\nG2 is not complete. Seven of 20 items pass, none fails as written, and 13 are open. I moved C1, C2, C7 and C9 from FAIL to OPEN: the N = 1e5 failures stay on record but no longer decide them; the items now wait for queue entries q0057 and q0058. I wrote the G2 section of the note (Sec. V and table VI); it compiles, the checker is clean apart from the accepted G1 exceptions, and I read the pages. I ran nrpic-stage collect, verify --no-checksums and report. Verify fails only because two M/16 runs were unfinished when it ran: q0055 A16b344 (closed after the check) and q0057 A16b324 (still pending). The note PDF is 1.2 MB, as it was when first tracked.\n\nCard-hours: none submitted; 16.30 closed; budget G2 45.76 used, 5.90 reserved, 28.34 left of 80.\n\nNext: read q0057 and q0058 (B20.",
+   "gates_complete": [],
+   "failed": [
+    "D2.3 seed-pair part: f = 2 collision seeds 1 and 2 collapse 2.24 M apart against a 2 M bar (C-20261126-121702-b6b1eda)",
+    "Run D2eta1 C-20261126-034500-4b34b1c: the guard stopped it at 190.4 M with non-finite Z4c fields after its collapse (exit 3; closed as failed, 0.45 card-hours)"
+   ],
+   "next": [
+    "Close and read q0057 A16b324 (B20.1) and q0058 N6b324e1 (second half of B20.3) with nseries.py; then judge C1, C2, C7 and C9 and update Sec. V of the note",
+    "Draw the G2 note figures, one script each through a registered run_all: convergence in N, mesh and gauge, the verification-ladder schematic and a slice mosaic (C10, C11, C13, C15, C16)",
+    "Ask for the fresh G2 verifier (ruling 0041 item 3; scope in stage/G2/OPEN.md); then nrpic-stage collect, verify --full and report"
+   ],
+   "requests_to_orch": [
+    "Keep q0057 (A16b324) and q0058 (N6b324e1) at priority 2: they are the last runs of C-sidm's G2",
+    "Send a fresh G2 verifier for C-sidm once the next lead session has read q0057 and q0058 (outbox 20261126T123350Z__to-orch__bracket-1e6-holds-legs-pending.md)"
+   ],
+   "runs_pending": [
+    "q0057 A16b324: run C-20261126-121449-1d37e77, Slurm job 5382 pending; output scratch/C-sidm/C-20261126-121449-1d37e77/; read with nseries.py beside N6b324 (B20.1)",
+    "q0058 N6b324e1: waiting in the shared queue; read with nseries.py beside N6b324 (second half of B20.3)"
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:lead",
+  "r": {
+   "paused": false,
+   "summary": "Lead E-stoch-inf, batch 27 (2026-11-26 03:44-04:20 PST). Processors only: no card submissions, no new queue entries. Everything is committed and pushed to track/E-stoch-inf (head f2f462234).\n\nWhat is established (all runs registered; I looked at every figure):\n- G3C (q0051, E-20261126-030044-6933f21) and G3R (q0052, E-20261126-041110-0a78c93) are closed with nrpic-run finish, status completed.\n- G3-C (SCOPE 4d.4 with A6) PASSES as written (E-20261126-115943-32970f2, reader g3/read_g3c.py). The model test holds at all ten dumps of cN [2.0, 6.6]. Each factor and constraint is judged at 5 to 8 dumps, and every judged factor is within 8.4e-4 of 4. The old two-amplitude estimator of section 4c leaves the band late in the run (3.55 to 5.27), so the G2 failure of U-A4'(a) came from that estimator.\n- G3-R (4d.5 with A7) PASSES as written (E-20261126-120438-9d48377). Factor of the maximum 3.12, median per-mode ratio 2.63, same sign on 100% of 8538 modes. T changes by 5.6e-4 between resolutions.\n- The zeta map is now fast: g3/zeta_table.py takes about 20 s per 128^3 member instead of about 1.5 core-hours (risk R41 closed). It passes the rule I wrote before reading in g3/JOURNAL.md entry 12: 3.9e-9 against the verifier's long-double map on b000 (bar 4.3e-9, measured before the rule, so post hoc); per-member spot checks of at most 5.9e-9 (bar 1e-8).\n- Pilot zeta (E-20261126-120434-5dda273): P5-5 holds on every clause. Skewness is 0.0200 over ten members (reference 0.0199 +- 0.0012). skew(zeta) + skew(R) per member is 0.0204 to 0.0208. F_+(4)/Q = 1.195 and F_-(4)/Q = 0.751.\n\nWhat failed:\n- TB-1: the table against map_rk4 differed by 5.4e-9 against a bar of 1e-10 (E-20261126-115112-43da266).\n- Both causes predicted in entry 11 were refuted, and the 16000-step table missed its bar. The diagnostic (E-20261126-115925-a2c6da5) shows round-off in the double-precision map of about 1e-9 per cell, worse with more steps (new risk R43).\n- P5-3 FAILED as written: 1000 against 4000 steps differ by 3.2-4.1e-9 against a bar of 1e-9.\n- Run E-20261126-115929-84cd060 (table built on 16000-step map evaluations) stays on record; its zeta is not judged.\n- No run failed.\n\nGate status:\n- G0, G1 and G2 are already signed.\n- G3 is NOT ready for review. 246 of the 256 baseline runs have not run, and level 2 is not run. stage/G3 (OPEN, CHECKLIST, STAGE_REPORT) is updated; the review is stage/REVIEW-wave3.md part K.\n- G3 still needs about 10.6 card-hours: 4.8 for the queued baseline, 3.8 for pairs 74-127 (not yet queued), about 2.0 for level 2. 0.96 of the 60-hour allotment is used.\n- Card-hour",
+   "gates_complete": [],
+   "failed": [
+    "TB-1 of g3/JOURNAL.md entry 10: table against map_rk4(4000) max 5.4e-9 against bar 1e-10 (E-20261126-115112-43da266); the bar lay below the map's ~1e-9 round-off",
+    "Entry 11 diagnostic: both predicted causes (step error, interpolation) refuted, and the table built on 16000-step map evaluations failed its bar (1.8e-8 > 1e-9); cause found: round-off of the double-p",
+    "P5-3 of entry 5: 1000 against 4000 steps max |dN| 3.2-4.1e-9 against 1e-9 (E-20261126-120434-5dda273)",
+    "Pilot zeta reading with the 16000-step table (E-20261126-115929-84cd060) not judged under the entry-12 rule; the run itself completed"
+   ],
+   "next": [
+    "When the baseline jobs (q0053, q0054, q0061-q0065) end: close each with nrpic-run finish, read every member with read_pilot.py --map table --msteps 4000, then write the pair-level script for A5 and the (V), (T) and A4 comparisons against the predicti",
+    "Queue pairs 74-127 (about five lists of 22 runs, checked with check_lists.py, preregistered to entry 4) once the queue moves; queue level-2 pairs 5-15 after G3L00 measures the level-2 cost",
+    "Commit the VERIFY_RESULTS of the running verify pass; then the coarse-graining bound of the reference (R39) and the package items (figures, ledger, note section, a fresh verifier who also repeats the table check against the long-double map on a secon"
+   ],
+   "requests_to_orch": [
+    "Raise E's G3 baseline and level-2 entries q0053, q0054, q0061-q0065 and q0066 to priority 2: G3-C and G3-R have passed and the zeta reader is ready, so the gate package now waits only for these runs. G3 needs about 10.6 card-hours in total (outbox 20261126T120853Z__to-orch__g3-baseline-queue-priorit",
+    "On record, no ruling needed: TB-1 and P5-3 failed as written because their bars lay below the ~1e-9 round-off of the double-precision map (R43)"
+   ],
+   "runs_pending": [
+    "q0053 G3B00 (waiting, priority 3)",
+    "q0054 G3B01 (waiting, priority 3)",
+    "q0061-q0065 G3B02-G3B06 (waiting, priority 4; mirrored pairs 19-73)",
+    "q0066 G3L00 (waiting, priority 4; level-2 pairs 0-4 plus kdriver records)",
+    "Processor: nrpic-stage verify E-stoch-inf G3, PID 2045896, log scratch/E-stoch-inf/tmp/verify_g3.log, outputs tracks/E-stoch-inf/stage/G3/VERIFY_RESULTS.{md,json}"
+   ]
+  }
+ },
+ {
+  "label": "core:clerk-v0.8",
+  "r": {
+   "status": "done",
+   "established": [
+    "Preconditions held: the first line of tracks/core/RELEASE-v0.8.md on core/nrpic reads 'RELEASE core-v0.8 01d4aeeb847925b25a9a831c97b7f2aea8127310 REGRESSION PASS, CARD CHECK PASS (K3 in part refuted, below)'. The file does not contain NOT RELEASED, and it does not say the card check failed: the lead's verdict is PASS. Prediction K3 failed in part, only for the core-v0.7 finder rule without polishi",
+    "Merge: git merge --no-ff --no-edit core/nrpic on main gave 731786190 with no conflict. git diff core-v0.8 HEAD -- athenak python problems scripts docs is empty.",
+    "Tag: annotated core-v0.8 (tag object 34cad138) on 01d4aeeb. Pushed with main; git ls-remote shows it on origin.",
+    "Release builds: scripts/build_gpu.sh .work/build_gpu_v08 and scripts/build_cpu.sh .work/build_cpu_v08 (JOBS=3 each, load about 100) both ended with EXIT 0. GPU: 236 objects in 1332 s, sha256 a95fcaf61f55e6c4ff739c7317b41c8bc836cd1686f7e4a905cebb6e59d5a189. CPU: 232 objects in 394 s, sha256 1da3267e9e79de9910c064c43731af1e75fbfc2dd83e2be15bbc55e5794f9a88. Kokkos 6739bc62, logs .work/build_{gpu,cpu}",
+    "Interfaces: only restart_outputs.md and finder_stop.md were new; both copied verbatim to coord/INTERFACES/ (cmp identical). The other 25 interface documents already equal tracks/core/interfaces/."
+   ],
+   "open": [
+    "To make test_style.py pass, the figstyle.py line of harness/style/SHA256SUMS and its entry in harness/style/SOURCES.json had to carry the new sha256 81d545d2. Neither file is named in the task's write scope; I changed only those values and did not re-vendor czstyle.py or paperfig.py.",
+    "The old figstyle.py (sha 5d3b78ad) is still in tracks/core/note/scripts/ and tracks/kb/note/scripts/ on every branch. nrpic-stage verify will report style FAIL for core and kb until they copy the file again. I did not change those files because they belong to core and kb.",
+    "The release builds are different files from core's published builds of the same source (build directory paths differ; the CPU build carries -g). Nobody has yet compared their outputs byte for byte with the candidate.",
+    "Main failed vendor.py --check for a short window, between the merge 731786190 (which changed python/nrpic/figstyle.py) and b606e3470. It is fixed now."
+   ],
+   "requests": [
+    "core: run a byte regression of the release builds .work/build_cpu_v08 and build_gpu_v08 against core_nrpic_v08 (as was done for v0.7, run core-20261125-115428-3670218) and record it in RELEASE-v0.8.md.",
+    "core and kb: copy harness/style/figstyle.py unchanged into tracks/<ID>/note/scripts/ after nrpic-ctx sync, so that nrpic-stage verify passes its style check.",
+    "orch: confirm that changing harness/style/SHA256SUMS and SOURCES.json (only the figstyle.py checksum) was within the intended scope of the figstyle change."
+   ]
+  }
+ }
+]

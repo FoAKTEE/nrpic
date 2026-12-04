@@ -1,0 +1,88 @@
+NOTE (2026-11-24 13:18 PST, closing session of batch R3): this directory is the set of
+source 6ca93cba that stood in ../core_noise-level2/ from 2026-11-22 19:18 to 2026-11-24
+13:18 PST, copied here unchanged (sha256sum -c SHA256SUMS passes). ../core_noise-level2/
+now holds the reviewed set of 64f150ec (its READY). Track E's runs that name
+core_noise-level2/ in their manifests used THIS set: E-20261123-034420-0fe3c95 (X0,
+processor parse check), E-20261123-035724-b661081 (T5SMK, card smoke), and the 256^3
+ablation AL0S E-20261123-153347-18e7c21, AL0U E-20261123-164235-49b0945, AL1S
+E-20261123-183822-4abbcae, AL1U E-20261123-192948-348e2e5, AL2S E-20261123-152119-38957ba
+with its continuation E-20261124-131359-49afe29, AL2U E-20261123-153146-d965002 (nine
+manifests of wt/E-stoch-inf found by path or checksum; chains count once each). Continue
+those runs with this set. On processors this set and the reviewed one give the same
+bytes wherever the review's options are absent (tracks/core/interfaces/noise_level2.md
+section 12). The text below is the READY of 2026-11-22, unchanged.
+
+READY of core_noise-level2: level 2 of the stochastic backreaction of arXiv:2512.14649
+(<scalar_field> noise_level = 2) and the mode equation of the noise on the mesh for levels
+0 and 1 (noise_mode_eq = mesh). Branch core/noise-level2, written on Opus 2026-11-22
+(decision 0029 item 2); NOT a release: it enters one only after a review of the diff on
+Fable. Design, choices and results: tracks/core/interfaces/noise_level2.md; predictions
+and outcomes: tracks/core/JOURNAL-noise-level2.md (branch core/noise-level2).
+
+FILES
+  athena_cpu      processor executable, one core: the reference for byte comparisons
+  athena_gpu      card executable (one A100)
+  athena_cpu_omp  threaded processor executable (start with scripts/cpu_run.sh)
+  COMMIT          source commit and builds; SHA256SUMS: checksums
+
+NEW OPTIONS (block <scalar_field>, only with noise = mukhanov_sasaki; without them the
+executable is release core-v0.6 byte for byte, see TESTED)
+  noise_level = 2            local coefficients of the mode equation of the noise: R and
+                             Pi_R = Z n.d R (Z = 9 Pi^2/K^2) evolved on the mesh with
+                             d_t R = beta.dR + alpha Pi_R/Z,
+                             d_t Pi_R = beta.dPi_R + alpha (K Pi_R + Z psi^-4 gt^ij d_i d_j R)
+                             (local alpha, beta, K, Pi, metric), projected onto the mode set
+                             at every stage; the noise S_R per mode from the projections.
+                             Window, H, eps1, eps2 and kicks from the box means (as level 1).
+                             (Before: levels 0 and 1 only; 2 was refused.)
+  noise_mode_eq = shells | mesh   read only if present. shells (default for levels 0, 1):
+                             one mode function per shell, continuum k^2 (as released);
+                             mesh: R on the mesh with the uniform coefficients of the level
+                             (P1's own form of levels 0 and 1); level 2 implies mesh
+                             (shells with level 2 stops with a message).
+  noise_level2_background = means | friedmann   read only if present; level 2 only:
+                             background of the window and the kicks (default means).
+  noise_rmodes_dump = true   read only if present: <basename>.sf.NNNNN.rmodes next to each
+                             dump, per mode "nx ny nz n2 Re_R Im_R Re_dR Im_dR" = the
+                             projections divided by L^-3/2 alpha_n (the mode functions of
+                             the mesh field, comparable with the shells of .modes). Large at
+                             256^3 (549 k lines per dump).
+  Restrictions: uniform mesh (no static refinement), one rank (as the field), not with
+  the power model. Memory at 256^3: +0.9 GB (two more variables) +0.2 GB work arrays.
+
+EXAMPLES (input files of the branch, tracks/core/analysis/noise_level2/inputs/)
+  card/sr64_l2.athinput      slow roll, 64^3, nmax2 = 256, level 2 (card/sr64_l0: level 0)
+  card/usr64_l2.athinput     inflection, 64^3, level 2 (card/usr64_l0: level 0)
+  ablation/{sr,usr}256_{l0m,l1m,l2}.athinput   the ablation of P1 Fig. 9 at 256^3 in
+                             Track E's set-up (repro/scope/inputs/{sr,usr}_paper.athinput):
+                             levels 0 and 1 on the mesh and level 2
+  32^3 test inputs: written by tracks/core/analysis/noise_level2/cpu_tests.py
+  (problems/scalar/sr_stochastic.athinput + noise_level = 2), e.g. its run directory
+  scratch/core/core-20261123-025040-384fbdd/s2p.athinput.
+
+TESTED (processors, 32^3, nmax2 = 64; runs in scratch/core/)
+  - option absent: byte for byte release core-v0.6 on the ten scalar-field cases of
+    wave 1 and the three stochastic examples with a restart (core-20261123-024646-553eefa)
+    and on the twelve release set-ups, 75 of 75 items (core-20261123-025738-35c2552)
+  - projection = adjoint of the synthesis: at t* the projections reproduce the mode file
+    to 1.1e-14 (core-20261123-025040-384fbdd)
+  - homogeneous slice: level 2 = level 1 on the mesh to 3.7e-12 (the rounding of the box
+    mean); with the kicks the difference is exactly of second order
+  - mesh R against the shells: the stencil symbol of the Laplacian (1.83 per cent in k^2
+    at the cut, sixth order), mode by mode to a double ratio of 2.6e-5
+  - R^NR: within 0.02 of the continuum linear reference for |n|^2 <= 48 (1.2e-2), 7.2e-2 at
+    the cut; against the run's own projected coefficients 1.0e-4
+  - level 2 adds an even part only under the sign of the amplitude (odd/even 1e-4)
+  - restart exact; Pi = 0 at level 2 stops through <z4c_guard> (exit status 3)
+  - inflection example (32^3, nmax2 = 64) through the ultra-slow-roll phase to its tlim,
+    levels 2 and 1 on the mesh: finite, R grows by 5600, the two differ by 1.9e-3 rms at
+    the end (core-20261123-032120-3d5b69f)
+  - threaded build: 64^3, 30 cycles, both scenarios, levels 0 and 2: finite; level 2
+    costs -1 to +3 per cent per cycle (core-20261123-030705-6b6a4bd)
+
+NOT TESTED
+  - athena_gpu has run NO step on a card (the card smoke T5 waits for the queue; list
+    tracks/core/analysis/noise_level2/card_t5.list). Use the card executable for scouting
+    only after that smoke run, or run a 64^3 input first and compare with athena_cpu.
+  - 256^3, a lapse other than 1, a shift.
+  - review of the diff on Fable (required before a release).

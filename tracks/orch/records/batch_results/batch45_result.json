@@ -1,0 +1,163 @@
+{
+ "result": {
+  "B-emd-gw:lead": {
+   "paused": false,
+   "summary": "B-emd-gw, lead of batch 45 (2026-11-29, 00:46 to 01:05 PST). The pause flag was absent throughout. I used no card-hours and pushed track/B-emd-gw at c61128c95.\n\nAll three blocking findings of the independent G3 scope review hold up when checked with my own scripts (in tracks/B-emd-gw/g3/scope_check/; predictions committed before every run):\n- B1 (the strain estimator is biased) is confirmed and is worse than the review said. The band formula in the files carries a factor a and also a shell weight q of 1.10 to 1.43, which the review's proposed fix leaves in (run B-20261129-085431-cd54fdf). The scope now uses the exact per-mode band power. Measured with it at 128^3 and 1 particle per cell, the departure from the Newtonian prediction, R_rel, is -0.003, +0.026, -0.025, +0.179, +0.023 at a = 16, 25, 32, 49, 66. The shift ratio R_s is 0.983, 0.947, 0.768, 0.591 at a = 49, 64, 100, 132 (B-20261129-085800-8eb4cc6).\n- B2 (no run separates a shift effect from a relativistic one) is confirmed. If the shift effect followed coordinate time it would add +0.27 to R_rel at a = 49 and +0.58 at a = 66. The measured +0.179 at a = 49 falls inside that range. The measured +0.023 at a = 66 rules that hypothesis out there.\n- B3 (the measure is not shown to vanish in the Newtonian limit) is confirmed in its linear part. The linear tensor transient of conformally flat data gives +0.158 at a = 16 (shell 1: +0.183). I also did the reading the reviewer could not do: the Newtonian 128^3 pair keeps the similarity in the band to within 0.012 at a = 4 to 66 (B-20261129-085401-c5c3943).\n- The run \"analyze.py --gw newton_s028\" that the task asked for was still running at the end (B-20261129-084952-09bf2f4). It gives the box energy measure, not the band, so the amended scope does not depend on it.\n\nI amended scope/SCOPE_G3.md with a new section 13 (amendments A1 to A10, dated, earlier wording kept with pointers) and pushed it (7e3d1bf46) before queueing anything. It also says plainly what can be claimed after a = 50: only numbers labelled as belonging to the Gamma-driver gauge, and bounds. No departure after a = 50 is called relativistic unless the shift-damping (eta) runs show R_rel changes by less than a third of the departure. Even then it is stated only for that gauge family. The track has no gauge-independent measure of the band.\n\nL0 held: the volume lapse reached t = 21.916 at 64^3 with no guard stop (read in B-20261129-085851-76a4214). The side prediction L0b (ii) was refuted, though it was indicative only.\n\nFailed predictions: K2 part 1 (that the file formula is exactly the band power times a constant times a); K3 (my input was wrong, the raw band, so I redid it); K2' (the exact band differs from the file formula divided by a by 0.047 at a = 66, against my bound of 0.03); L0b (ii). Failed run, kept on record: B-20261129-085358-f37c591.\n\nNo new gate package. G0, G1 and G2 are signed; G3 has no results yet.\n\nNext:\n1. Read q0118 to q0121 when they end, against A2 and L2/L3.\n2. Step 0 on processors: test the new strain reader; read the initial strain content (review note N6); build the Newtonian reference that includes the transient; make the 0.028 initial data at 8 particles per cell.\n3. Run M8 once the 256^3 initial data finish.\n\nWaiting and running at the end: q0118 to q0121 (waiting in the shared queue), the 256^3 initial data B-20261128-030420-33ccdca, and B-20261129-084952-09bf2f4.",
+   "gates_complete": [],
+   "failed": [
+    "K2 part 1 refuted: the files' band formula is not exactly c_f a times the band power; it also carries a shell weight q = 1.10-1.43 (B-20261129-085431-cd54fdf)",
+    "K3 refuted by my own wrong input (raw band of both shifts); redone as K3', which held (B-20261129-085800-8eb4cc6)",
+    "K2' failed, not refuted: exact band minus files' form / a was 0.030 at a = 16 and 0.047 at a = 66, against my bound of 0.03",
+    "K4 sub-prediction failed: shells n >= 3 are not all below 0.05 at a = 16 (n = 4: -0.085, n = 6: +0.093)",
+    "L0b (ii) refuted (indicative only): minimum lapse / a at t = 21 was 0.874 with the volume lapse against 0.850 in q0070",
+    "Run B-20261129-085358-f37c591 failed (KeyError on raw-only rows); on record",
+    "Reader error: B-20261129-085404-660493a flagged L0 from the last history row (written every 0.5 in t); superseded by B-20261129-085851-76a4214"
+   ],
+   "next": [
+    "When q0118-q0121 end: close each run, then read R_rel at eta 1 and eta 2 and the lapse ratio R_l in the exact band (adapt g3/scope_check/scripts/exact_rrel.py), against scope A2 and item 7 L2/L3",
+    "Step 0 on processors: test the exact band reader on a synthetic pair; read the band strain of the GR members at t = 0 and a <= 4 (N6); build the Newtonian reference that includes the transient (Newtonian source propagated by the matter-era tensor equation); make the 0.028 initial data at 128^3, 8 particles per cell",
+    "When the 256^3, 8 particles-per-cell initial data (B-20261128-030420-33ccdca) end: I1-I4, then queue M8; run F256 after step 1, whatever the population shows"
+   ],
+   "requests_to_orch": [
+    "Look at scope/SCOPE_G3.md section 13 (A1-A10) before step 2 (outbox 20261129T090313Z)",
+    "Rule whether decision 0054 item 5 (gauge legs of the band strain at 1 particle per cell) also covers the lapse leg L1' (q0121); if not, remove q0121"
+   ],
+   "runs_pending": [
+    "q0118 S-a (0.028, 128^3, 1 ppc, Gamma driver from t = 0, eta 1): waiting in the shared queue; output in scratch/B-emd-gw/<run id>/ once dispatched",
+    "q0119 S-c (0.028, eta 2): waiting",
+    "q0120 S-b (0.014, eta 2): waiting",
+    "q0121 L1' (0.014, volume lapse, 1 ppc): waiting",
+    "B-20261129-084952-09bf2f4 analyze.py --gw newton_s028 (one core, local): running; output in scratch/B-emd-gw/B-20261129-084952-09bf2f4/analysis_n128s028.json",
+    "B-20261128-030420-33ccdca 256^3, 8 ppc initial data (one core, local): running since 2026-11-28 03:04 UTC; output in scratch/B-emd-gw/B-20261128-030420-33ccdca/"
+   ]
+  },
+  "C-sidm:lead": {
+   "paused": false,
+   "summary": "Status of C-sidm: G0, G1 and G2 are signed. G3 is blocked from production until its scope review is answered and two queued runs report. This batch-45 session ran 08:46-09:06 UTC, used no card time, and is committed and pushed (track/C-sidm at 586c48560).\n\nEstablished:\n1. The two members the review named are queued at priority 2 on the core-v0.9 card build, with predictions written first. q0116 (G3M4-60): the 0.60 model on mesh C (M/4), about 0.7 card-hours. q0117 (G3M16-60): the same model on mesh B (M/16), about 4.0 card-hours. Decks come from the new longruns/scripts/make_decks_g3c.py. Smoke test C-20261129-085118-e6b6c5c passed.\n2. The offline horizon search on G3A-60's restart files found the cause of most of the 11 per cent horizon-mass deficit: the finder's default angular grid (ntheta 5, lmax 4). Runs: C-20261129-085915-d16e623, C-20261129-090225-d2723cc; reader C-20261129-090346-4c3c299; figure fig_offline.png, looked at.\n   - At 340 M the area mass is 0.886 / 0.942 / 0.966 / 0.977 at lmax 4 / 8 / 12 / 16. It is not converged; extrapolation gives about 0.986 [JUDGEMENT].\n   - The in-run surface is reproduced exactly on the restart file.\n   - No trapped surface lies outside it on the default grid, but no surface passes trapped_tol 0.05 at any grid tried (residual 0.082 at the default grid, levelling at 0.057 from lmax 12).\n   - At 230 M nothing is trapped and nothing is excised. At 233 M the first surface appears with 18.4 per cent of the rest mass already excised.\n   - The remaining 0.01-0.02 of the deficit has no named cause.\n3. scope/SCOPE_G3.md section 0b (dated) answers B1-B3, S1-S10, N1, N3 and N4.\n   - K1 stays FAILED as written (0.8857) and is not reworded.\n   - The science claim rests on f_0, the fraction of rest mass removed by excision, compared with the matching run without collisions. The horizon mass enters only if new criterion K1b holds.\n   - Also added: K3b (the review's expectation) and C1b (replaces C1, which was never measured).\n   - Monoenergetic family: one mesh and one seed first, as ruling 0056 item 4 says.\n\nFailed predictions:\n- O.4: the grid moved the mass by 0.056, not under 2e-3.\n- O.5: no trapped region at 230 M.\n- O.7 in part: the step from lmax 12 to 16 was 0.011, against a predicted under 0.01.\n- No runs failed. Two journal headings had the wrong time; corrected in a later entry.\n\nGate status: nothing new is ready for review; there is no G3 stage package yet.\n\nCard-hours: 0 used this session. G3 total 10.27 of 80 used; 4.7 queued.",
+   "gates_complete": [],
+   "failed": [
+    "O.4 refuted: the finder's angular grid changes the horizon area mass by 0.056 at lmax 8 (predicted under 2e-3)",
+    "O.5 refuted: no trapped round sphere at 230 M (reason 8), so excision and the first trapped surface start within 3 M of each other",
+    "O.7 in part: area mass lmax 12 to 16 differs by 0.011 (predicted under 0.01); not converged at lmax 16",
+    "K1 (f_BH >= 0.95 on mesh A) stays FAILED as written (0.8857, run C-20261129-062957-904ff3d); not reworded",
+    "No surface on mesh A passes trapped_tol 0.05 at any angular grid (residual floor 0.057)"
+   ],
+   "next": [
+    "When q0116/q0117 end: close them, read fates (M4.1, M16.1), then run the offline search on their restart files at t_H+100 with lmax 4, 8, 12, 16 to judge K1b, M4.2 and M16.2, and choose the converged angular grid",
+    "Then, predictions first: 0.56 on mesh B to 800 M (8.5 card-hours), 1b seeds 2 and 3 of 0.56 and 0.60 on mesh A, harmonic-slicing smoke test on mesh C; decide with orch whether later decks use lmax >= 12 in-run",
+    "Write the monoenergetic deck generator (mesh A, seed 1 first); get core's answer on the finder's default grid and the surface-integral mass"
+   ],
+   "requests_to_orch": [
+    "Rule whether the finder's default angular-grid finding (horizon area mass 0.886 -> 0.977 from lmax 4 to 16 on G3A-60) should go to Tracks A, D and F, whose horizon masses use the same default grid [TO VERIFY from their decks] (outbox 20261129T090511Z__to-orch__g3-batch45-members-queued-finder-grid.md)",
+    "Keep the surface integral of the total mass in the nrpic_cf history on core's source list: without it the remaining 0.01-0.02 of the deficit cannot be named (also posted to core: 20261129T090511Z__to-core__finder-angular-grid-default.md)"
+   ],
+   "runs_pending": [
+    "q0116 G3M4-60 (0.60 kicked, seed 1, mesh C M/4, core-v0.9 card build, chain; waiting at 09:06Z; output under /data/haiyangw/nrpic/scratch/C-sidm/<run id>/ once dispatched; read for M4.1-2 and K1b)",
+    "q0117 G3M16-60 (0.60 kicked, seed 1, mesh B M/16, core-v0.9 card build, chain; waiting at 09:06Z; output under /data/haiyangw/nrpic/scratch/C-sidm/<run id>/; read for M16.1-2 and K1b)"
+   ]
+  },
+  "core:release-v010": {
+   "status": "done",
+   "established": [
+    "Status and progress, in short: core-v0.10 passed its card check and is final on core/nrpic. The release clerk still has to tag it. The second card job for core's G2 item C2 is queued as q0122 and waiting. Gate G2 of core is still NOT met (14 PASS, 4 FAIL: C1, C2, C6, C7).",
+    "Card check q0115: run core-20261129-060923-04b34f2 (Slurm job 5818, COMPLETED 0:0, 20 s). It was judged by the registered analysis core-20261129-084920-c430b8c (dr_card_check.py; I looked at fig_card.png). K1 to K4 held. On the card, the run continued with deposit_adaptive matches the straight run to 1.6e-14 in E_max and 4.0e-16 in int_E; core-v0.9 was 0.33 off. The particle with u_x=1e200 is removed at cycle 0. The bound and the source guard both stop at cycle 0. Track A's reproducer removes 55984 particles at cycle 3074 and 288 of reason 5, then stops at 3080, as on processors. With the bounded lapse it removes none at 3074-3076 and stops on the fields at 3078.",
+    "origin/core/deposit-restart is merged into core/nrpic at 37eeb029. The merged source equals the card-checked source commit 87da91ef (git diff empty). There was one add/add conflict, on the q0115 manifest; I resolved it to the closed copy.",
+    "Byte regression R10: the merged serial build .work/build_cpu_v10rc (sha256 5be57988) matches release core-v0.9 on 75 of 75 items. REGRESSION PASS. Runs core-20261129-085622-8097c58 and figure core-20261129-090456-f4595f2 (looked at).",
+    "Branch tests T10 rerun with the merged build (core-20261129-090851-ee88c9c, compared by core-20261129-091042-9a656b9): every AthenaK output matches the branch build, 88 files identical and 24 identical apart from paths. The only differing file is the harness file inputs.sha256, which lists the executable's hash. Because of that file the compare run is recorded as failed.",
+    "Quick tests: Q10 restart_test.py against core-v0.9 passed all 20 checks (core-20261129-090508-c44601d). M10 MPI smoke test held: one rank equals the serial build, two ranks equal one rank (core-20261129-085809-e7b9aa6).",
+    "Release records written: RELEASE-v0.10.md, whose first line is 'RELEASE core-v0.10 87da91ef1d04067f91cc8319a9dd19bafe532f31 REGRESSION PASS, CARD CHECK PASS'; changelog section core-v0.10, including what is not done (several ranks, a deck with a known lapse profile, the metric's overshoot at the centre); deposit_restart.md row K. Executables are published in the new directory scratch/core/exe/core_nrpic_v10/ (athena_cpu, athena_cpu_mpi, athena_cpu_omp, and athena_gpu, which is the card-checked one), with COMMIT, SHA256SUMS (sha256sum -c OK), READY and examples.",
+    "C2 first job q0114 (run core-20261129-041101-63301bc, job 5812, 0.34 card-hours) was closed as failed because member n16 (N/4) stopped at t=6.55 M: it needed 3200 MeshBlocks and the limit is 640. It was read by core-20261129-085040-37eeb02 (figure looked at). C2a not judged. C2b refuted on the last horizon find and held on the median. C2c refuted: with shift damping 1 the horizon mass drifts about -6e-4 per M, which is 30 to 70 times the mesh effect. C2d refuted (n16), but the cost held.",
+    "Second C2 job queued as q0122 (label core-c2-os2, priority 2, 0.8 card-hours, core-v0.9 card build) with prediction C2-OS2 written first. Members: n33 (2N), l9 (one more refinement level) and l9eta1 (one more level, damping 1). Set-up run core-20261129-085244-b19a692; all three lines passed a processor smoke test.",
+    "NEXT_SOURCE.md item 0 added: ADM mass on coordinate spheres written to a history file, for Track C's review S9 and decision 0056 item 4. It names the place in the source (z4c.cpp 231-244 spheres, SphericalGrid, a new z4c_adm_mass.cpp), four tests and an offline route Track C can use today. The route is to continue a restart file one cycle with adm dump outputs added on the command line, read them with athena_bin.py, and take particle snapshots for the rest mass outside each sphere. The offline integral script itself does not exist yet. Items 1 and 2 are marked done in core-v0.10, and what they left open is item 2b.",
+    "Outbox messages written: to orch (v0.10 ready for the clerk, proposed CLAUDE.md row), to Track A (rerun on core-v0.10) and to Track C (ADM-mass answer). STATUS, HANDOFF, JOURNAL and OPEN.md updated; core/nrpic pushed (05a1a8924)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.10.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/CHANGELOG.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/deposit_restart.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/NEXT_SOURCE.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL-deposit-restart.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/stage/G2/OPEN.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/c2_os/make_c2b.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261129T091500Z__to-orch__core-v010-ready-for-the-clerk.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261129T091500Z__to-A-emd-pbh__core-v010-released-rerun-on-it.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261129T091500Z__to-C-sidm__adm-mass-on-spheres-on-the-source-list.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v10/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v10/COMMIT",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_nrpic_v10/SHA256SUMS",
+    "/data/haiyangw/nrpic/scratch/core-20261129-084920-c430b8c/fig_card.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261129-085040-37eeb02/fig_c2_os.png"
+   ],
+   "failed_or_open": [
+    "q0122 (C2 second job) is waiting in the shared queue. When it runs: close it, extend c2_read.py to the lines n33 and l9eta1 and to a slope over 18-25 M, then judge C2-OS2.",
+    "The tag core-v0.10 and the main-checkout builds .work/build_*_v10 are left to the release clerk.",
+    "Several MPI ranks are untested for the new features: on several ranks the NRPDEP01 block is neither written nor read, so the restart defect remains there (NEXT_SOURCE item 2b).",
+    "The offline ADM surface-integral script for Track C is not written; only the route is described. The one-cycle dump form is TO VERIFY.",
+    "The T10 compare run core-20261129-091042-9a656b9 is recorded as failed only because rerun_compare.py does not skip the harness file inputs.sha256; all AthenaK outputs matched.",
+    "On branch core/deposit-restart the q0115 manifest still reads 'submitted'; the closed copy is on core/nrpic."
+   ],
+   "commits": [
+    "ae758a991 Journal: batch 45 state and predictions before judging",
+    "37eeb0295 Merge remote-tracking branch 'origin/core/deposit-restart' into core/nrpic",
+    "bd71a1e65 NEXT_SOURCE: ADM mass on spheres (Track C review S9) first; items 1-2 done in core-v0.10",
+    "fc7d0db9f Changelog section core-v0.10; deposit_restart.md: card check K passed",
+    "25788b572 Journal: prediction C2-OS2",
+    "c6e2096e9 Release core-v0.10 final: RELEASE-v0.10.md, executables core_nrpic_v10 published; R10, T10, Q10, M10 held; q0122 queued",
+    "0c88a865d Outbox: core-v0.10 ready for the clerk (orch), released (A), ADM mass route (C)",
+    "426f39698 Records of batch 45: STATUS, HANDOFF, journal close; OPEN.md C2",
+    "05a1a8924 Journal: core count of the session stated from the run logs"
+   ],
+   "requests": [
+    "orch / release clerk: tag core-v0.10 on 87da91ef, build .work/build_{cpu,gpu}_v10, copy tracks/core/interfaces/deposit_restart.md to coord/INTERFACES/, and add the CLAUDE.md row proposed in outbox 20261129T091500Z__to-orch.",
+    "orch: the waiver or ruling asked in outbox 20261128T191100Z (C6 pre-program directories, row 3 prolate) is still open."
+   ]
+  },
+  "core:clerk-v0.10": {
+   "status": "done",
+   "established": [
+    "Precondition held: the first line of tracks/core/RELEASE-v0.10.md on core/nrpic reads 'RELEASE core-v0.10 87da91ef1d04067f91cc8319a9dd19bafe532f31 REGRESSION PASS, CARD CHECK PASS'. The file does not contain NOT RELEASED. Its only 'failed' is a comparison run (T10) closed as failed because its script counted a harness checksum file; every AthenaK output still matched. The pause flag was absent at every check (last at 09:35Z).",
+    "Merge: git merge --no-ff --no-edit core/nrpic made merge commit 8e2380066 on main with no conflict. git diff 87da91ef..8e238006 over athenak, python, problems, scripts and docs is empty, so main's source tree equals the tag's.",
+    "Tag: annotated tag core-v0.10 (object 91d45a1d) on 87da91ef. Message: 'core-v0.10: runs with <particles> deposit_adaptive continued exactly from a restart file (block NRPDEP01, one rank), a particle without a finite Lorentz factor removed and counted (reason 5) instead of deposited, stop above <particles> badmetric_max, the guard on the deposited sources, <particles> interp_lapse_bound'. Main and the tag are pushed; git ls-remote shows both on origin.",
+    "Release builds, no card used, 3 compile jobs each, logs in .work/build_{gpu,cpu}_v10.log ending in an EXIT 0 line. Card build: .work/build_gpu_v10/src/athena, 1107 s, sha256 a26c3377...0706. Processor build: .work/build_cpu_v10/src/athena, 306 s, sha256 f6a6640a...ecab. Each has 213 AthenaK objects (core-v0.9 had 212; the new one is nrpic_depstate.cpp), no errors, Kokkos 6739bc62. The processor build is a different file from core's published athena_cpu (5be57988...), as expected from a different build directory.",
+    "Interfaces: tracks/core/interfaces/deposit_restart.md copied to coord/INTERFACES/ (identical by cmp). Every other interface document was already identical. JOURNAL, README, the REQUESTS_* triage files and SECTION2_CORRECTIONS were not copied.",
+    "CLAUDE.md: the four rows core-v0.3 to core-v0.6 are now one row ('Releases core-v0.3 to core-v0.6'). It gives the tags 609a875b, f9323185, c3eb42e0 and 984bde68, one line per release of what it added (key option names and caveats kept), the union of the source paths, and as evidence CHANGELOG sections v0.3 to v0.6, RELEASE-v0.4..v0.6, coord/INTERFACES, the REQUESTS triage files, the READY files and OPEN.md. 'Gate G2 of core is still open' is kept; the stage report verdict is FAIL, tag stage/core/G2-fail-20261128.",
+    "CLAUDE.md, new row core-v0.10 in the form of the v0.9 row. It names: exact continuation from a restart file for runs with deposit_adaptive (block NRPDEP01, 8 bytes per active cell); that no earlier release does this, so chains cut and continued under older builds did not repeat their uninterrupted evolution, and older restart files keep the defect; one rank only; removal of particles without a finite Lorentz factor (reason 5, counted with the excised particles, <basename>.badmetric.txt); badmetric_max (100 when absent, status 3 above it); the guard on the deposited sources; interp_lapse_bound (off when absent, not a cure). Sources athenak/src/particles/ (new nrpic_depstate.cpp) and the example decks; evidence CHANGELOG v0.10, RELEASE-v0.10 (75 of 75, job 5818, K1-K4), READY, OPEN.md.",
+    "CLAUDE.md, section Machine: the restart sentence now reads 'exact for periodic set-ups and for the particle state (with deposit_adaptive only from core-v0.10 on, from its own restart files, one rank)'. The release executables are now .work/build_{gpu,cpu}_v10 and scratch/core/exe/core_nrpic_v10/; core-v0.9 is added to the older ones listed. The QUEUE CAP bullet is byte-identical (same md5 before and after). CLAUDE.md has 220 lines.",
+    "harness/env/machines/anta.sh now defaults NRPIC_GPU_EXE and NRPIC_CPU_EXE to the v10 builds, with core-v0.9 added to the older-builds comment. This changes the environment hash of new run manifests.",
+    "Announcement posted with harness/bin/nrpic-ctx post (to all, type info, slug release-core-v0.10) as tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md. It covers the release and the evidence run ids, the three changes without an option, the two new options with the READY path, the executables with checksums, what every owner does (nrpic-ctx sync; rerun from the start, or from a v0.10 restart file, every chained deck with deposit_adaptive; do not mix releases within one comparison; the new removal reason) and Track A's reruns on this release under decisions 0054 and 0056.",
+    "Status for the question that started this workflow: core-v0.10 is released, tagged, built and announced. Core's gate G2 still stands at FAIL (C1, C2, C6, C7). The latest rulings on main are decision 0056 (after batch 44), and the batch 45 spec is on main. squeue shows 5 jobs of the account, which is the queue cap."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/CLAUDE.md",
+    "/data/haiyangw/nrpic/harness/env/machines/anta.sh",
+    "/data/haiyangw/nrpic/coord/INTERFACES/deposit_restart.md",
+    "/data/haiyangw/nrpic/tracks/orch/outbox/20261129T093508Z__to-all__release-core-v0.10.md",
+    "/data/haiyangw/nrpic/.work/build_gpu_v10/src/athena",
+    "/data/haiyangw/nrpic/.work/build_cpu_v10/src/athena",
+    "/data/haiyangw/nrpic/.work/build_gpu_v10.log",
+    "/data/haiyangw/nrpic/.work/build_cpu_v10.log",
+    "/data/haiyangw/nrpic/scratch/harness/tmp/release_v10_post.md"
+   ],
+   "commits": [
+    "8e2380066 Merge branch 'core/nrpic' (release core-v0.10 into main)",
+    "tag core-v0.10 (object 91d45a1d) on 87da91ef1d04067f91cc8319a9dd19bafe532f31",
+    "836212510 Interfaces of release core-v0.10 copied to coord/INTERFACES/ (new: deposit_restart)",
+    "993799139 Release core-v0.10: CLAUDE.md names it and its executables (rows of core-v0.3 to core-v0.6 folded into one); machine file defaults to them",
+    "1c379d374 orch(ctx): info to all: release-core-v0.10"
+   ],
+   "failed_or_open": [
+    "Not done by the clerk because it would be a simulation run: the byte regression of the release processor build .work/build_cpu_v10/src/athena against core's athena_cpu (analysis/release/regress_v04.py, 75 items), as for v0.9. The card release build is not compared by any run either.",
+    "Unchanged in this release (CHANGELOG 'Not done'): with several MPI ranks the NRPDEP01 block is neither written nor read, so the defect remains there; interp_lapse_bound has no test deck with a known lapse profile; there is no bound on the reconstructed gamma_ij; the cause of Track A's coarse-member stop is untouched.",
+    "The posted message and the CLAUDE.md row still need an acknowledgement and an 'nrpic-ctx sync' in each worktree; that belongs to the owners."
+   ],
+   "requests": [
+    "core: run regress_v04.py (75 items) on the release processor build /data/haiyangw/nrpic/.work/build_cpu_v10/src/athena (sha256 f6a6640a...) against scratch/core/exe/core_nrpic_v10/athena_cpu, and record the result in RELEASE-v0.10.md or the next release record.",
+    "Track A (decision 0054 item 2, decision 0056 items 2 and 3): rerun on core-v0.10 from the start, or from a restart file written by v0.10, every chained or continued deck with deposit_adaptive = true. A chain started on an older build keeps the defect at its first continuation."
+   ]
+  }
+ },
+ "note": "batch 45, run wf_8f1d22be-71e; rebuilt from the journal, the session ended before the completion record"
+}
