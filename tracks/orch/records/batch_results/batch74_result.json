@@ -1,0 +1,195 @@
+{
+ "result": {
+  "A-emd-pbh:lead": {
+   "paused": false,
+   "summary": "Track A, lead session of batch 74 (2026-12-03, 14:14 to about 14:35 PST). Everything is committed and pushed on track/A-emd-pbh (last commit 2a002f816).\n\nWhat is established:\n- I closed q0172 (run A-20261203-181313-c67390c, job 6156, 0.36 card-hours). It continued P0C from t = 53.30 to 97.5 on the same core/tracks-acf card executable as its first part (q0165).\n- I joined the two parts of P0C and read them (reader A-20261203-221538-974ef8f). The first J <= 0 falls in code time (85.0, 87.5], probe proper time tau (74.49, 75.50]. Both lie inside P0L's brackets: code time (80, 90], tau (71.95, 76.00].\n- P0C leads P0L at equal min J by 4.5-5.1 code units at t = 35-55. The lead closes to 3.4 by t = 70-75 (pair reader A-20261203-221809-55ce82c). So at the crossing P0C is as late as P0L against the continuum, 53-55 per cent.\n- A processor smoke test (A-20261203-222124-75985a3) shows core-v0.13 gives exactly the bytes of core/tracks-acf on P0C's deck and on P0K's deck: 18 of 18 files each. Predictions SK1 and SU1 hold.\n- I looked at all three figures before relying on them.\n- I fixed a defect in spread_partial.py: P0L's J goes back above zero at t = 130, and the script had used that row, giving a false lead of 18.55 at t = 80. The first pair run, A-20261203-221746-24f56f6, is superseded.\n- Records: stage/G2/OPEN.md updated, review section 26 written, RISKS 81 updated and 82-83 added, DISK.md given a batch-74 line (+8.4 GB, nothing deleted), and the six inbox messages acknowledged.\n\nWhat failed:\n- Prediction P0C-cont (2026-12-02 19:04) failed by one snapshot on the late side: predicted code time (72.5, 85.0] and tau [64, 74]. The mid-time lead over P0L does not last to the crossing; I had subtracted it whole. PS1' for P0C, tau [73.4, 78.4], holds.\n- No run failed.\n\nGate status: G0 and G1 are signed. G2 is not passed. Condition (a) is not met, (b) is met as written, (c) is not judged (the fresh reader comes first), and (d) is not met (0.514). The second review should not be asked for yet.\n\nCard-hours: 0.36 closed this session (q0172). Two single jobs entered at priority 2 under decision 0083 item 6, approved at about 1.7 card-hours in all: q0174 requests 1.0, q0175 requests 0.92 with 0.5-0.8 expected.\n\nRuns pending:\n- q0174 (a-spread-p0s-cont): P0S continued from t = 32.27 on core/tracks-acf, the build its first part ran on. Output goes to scratch/A-emd-pbh/<run_id>/P0S_cont.\n- q0175 (a-spread-p0k): P0K, P0C's deck with the linear (cic) cloud, on the core-v0.13 card build. Output goes to scratch/A-emd-pbh/<run_id>/P0K.\n- Predictions PSc1, PSc2 and PK1 are in periodic_threshold/JOURNAL.md, entry 2026-12-03 14:21 PST.\n\nNext three actions:\n1. When q0174 and q0175 end, close and read them. If P0S is cut before its crossing, enter one more single job from its last restart file on the same executable (RISKS 82).\n2. The fresh reader's check of the spherical-lateness reading; only after it is condition (c) stated.\n3. Build the approved smooth-profile bracket pair for the inner leg of condition (a).\n\nRequest to the orchestrator: the fresh reader (decision 0085 item 4), with the update in outbox/20261203T222532Z__to-orch__b74-fresh-reader-spread-pair-risk81.md (the spread pair, risk 81, question vi).",
+   "gates_complete": [],
+   "failed": [
+    "P0C-cont prediction (periodic_threshold JOURNAL 2026-12-02 19:04 PST): first J <= 0 predicted in code (72.5, 85.0] and probe tau [64, 74]; measured (85.0, 87.5] and (74.49, 75.50], one snapshot late, because the mid-time lead over P0L closes before the crossing",
+    "First pair reading A-20261203-221746-24f56f6 superseded: spread_partial.py kept P0L's row at t = 130, where J is above zero again after its inversion, and produced a false lead of 18.55 at t = 80. Fixed and rerun as A-20261203-221809-55ce82c"
+   ],
+   "next": [
+    "Close and read q0174 (P0S_cont) and q0175 (P0K) when they end: join P0S's two parts, run a2_invariant.py --n 64 and spread_partial.py, and judge PSc1, PSc2 and PK1. If q0174 is cut before its crossing, enter one more single job from its last restart file on the same core/tracks-acf executable, prediction first",
+    "The fresh reader's check of the spherical-lateness reading (decision 0085 item 4), given OPEN.md's list, the batch-74 outbox update and RISKS 81; condition (c) is stated only after it",
+    "Inner leg of condition (a): build the approved smooth-profile bracket pair (decision 0056 item 3, about 1.0 card-hours left): smoothed-edge data, deck, processor smoke test, predictions"
+   ],
+   "requests_to_orch": [
+    "The fresh reader of the spherical-lateness reading (decision 0085 item 4). The request is updated with the spread pair (P0C joined to its crossing; P0S_cont and P0K waiting), risk 81 (members compared only within one build) and question (vi): tracks/A-emd-pbh/outbox/20261203T222532Z__to-orch__b74-fresh-reader-spread-pair-risk81.md"
+   ],
+   "runs_pending": [
+    "q0174 a-spread-p0s-cont (priority 2, waiting): P0S continued from t = 32.27 on scratch/core/exe/core_tracks-acf/athena_gpu, the build of its first part; output in scratch/A-emd-pbh/<run_id>/P0S_cont; predictions PSc1 and PSc2",
+    "q0175 a-spread-p0k (priority 2, waiting): P0K, P0C's twin with the cic cloud, on .work/build_gpu_v13/src/athena; output in scratch/A-emd-pbh/<run_id>/P0K; prediction PK1"
+   ]
+  },
+  "E-stoch-inf:draws/check": {
+   "status": "done",
+   "established": [
+    "I wrote my own derivation and committed it (907ced03c) before reading core's: tracks/E-stoch-inf/draws/check/DERIVATION.md. It covers covariances per mode, at a point and at a separation; the mean and variance of the box-mean momentum under one draw per pair and under two draws; what a kick inherits; the two-draw ensemble written as Re(X) A + i Im(X) B with the first draw A kept; and every two-point function that differs. A Monte Carlo confirms every formula (run E-20261203-222116-6e4a389, largest bulk z 3.2, fig/fig_mc_derivation.png).",
+    "Core's derivation agrees with mine term by term and no formula disagrees (CHECK.md section 2). One exception in wording: the claim that 'every one-point moment of any first-order fields is the same' holds only for parity-even quantities. Same-point bilinears with an odd number of derivatives, for example <Pi d_i phi>, the box-mean momentum itself, do differ (finding F1). The same wording is in decision 0080 item 2, the interface section 2 and the lead's DRAWS.md.",
+    "Source read against the derivation (CHECK.md section 3, with line numbers). The two-draw arithmetic is exactly Re(X)A + i Im(X)B (draws.cpp 218-219, 253-254, 289-290). The normalisation is E|B|^2 = 1. The second-draw keys (dof | 256) are disjoint from every first-draw dof. Every kicked quantity (Pi, Khat, At_ij) and the slice (phi, Pi, Khat, chi through Psi) share one shell factor times a real projector, so all use one (A, B) per mode. The tensor polarisation table uses identical formulae. The pair bodies are untouched behind an early return, and the per-mode path occurs only with mesh_r, which stops.",
+    "Slice of all 1054 modes, 8 seeds, members of run E-20261203-222814-03f48b1, reading E-20261203-223550-67906ea: in the pair members the recovered eta equals xi to 6.8e-9. In the independent members xi equals the pair member's draw of the same seed to 3.1e-9, so the first draw is kept. Second-draw statistics: <|eta|^2> = 0.978 +- 0.011, <xi eta*> within 1 s.e. of zero, Kolmogorov p 0.82 and 0.34. Box-mean <Pi d_x phi>: pair 76 s.e. from zero and on the formula (z = 0.59); independent z = 0.53. The equal control is byte-identical in all 8 seeds.",
+    "Slow-roll deck to t = 2, reading E-20261203-223553-a3667c9: power per shell is equal between ensembles (chi2/dof 0.74 and 1.08). The independent members' shell cross-spectrum is real (Im chi2/dof 0.96, 0.97); pair coherence is >= 1 - 1e-7. Box-mean momentum over the one-draw scatter: pair -6.45 and -24.87 against the formula -5.90 and -24.72; independent +0.015 and -0.064. <M_x>/(8 pi <Pi d_x phi>) = 1.0002 to 1.0041. The equal control matches the pair member in 8 of 8 files.",
+    "Tensor deck with both sectors, 4 seeds, reading E-20261203-223556-bb21e38: the box mean of At_ij d_x gt_ij is 18 to 23 s.e. from zero with one draw and within 3 s.e. of zero with two (-2.59 at t = 1). The realisation sums over the mesh variances in .sf.tens.hst equal 1 to < 1e-6 at t = 0 and 0.992 to 0.998 at t = 1 in both ensembles. The equal control is not byte-identical: columns 5-6 of .sf.tens.hst differ at rounding level, 2.8e-16 (finding F2, from line 755 of scalar_field_noise_tensor.cpp).",
+    "The open number of the lead's DRAWS.md, recomputed with my own reader on the lead's existing eight seeds (run E-20261203-223350-ed897b0, no new seeds): var phi paired difference -2.969 +- 1.212 per cent, which reproduces the lead's number. The derived per-seed sd is 3.77 per cent (3.43 observed), so the derived standard error at eight seeds is 1.33 per cent and the deviation is 2.2 s.e. (p = 0.026), not 2.45. Pairing by seed does not reduce the scatter here (weighted sin^2 of the frozen phases is 0.74).",
+    "DRAWS.md rows marked in CHECK.md section 5. HOLDS WITH A CHANGE: row 2 (one-point widths: the 2.2 s.e.), row 7 (wording of the local momentum-constraint norm) and the reading paragraph (add the class of odd-derivative bilinears). NOT SHOWN: the isotropic late residual of M. All other rows HOLD.",
+    "Blocking line (first lines of CHECK.md): nothing in the derivation, the source or the runs blocks a paper that states the net momentum of the printed prescription and its removal, provided the statement (a) is restricted to what was run (noise levels 0 and 1, one rank, uniform mesh, one field with or without tensors, processors) and (b) words the one-point claim for parity-even quantities."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/DERIVATION.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/CHECK.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/scripts/mc_derivation.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/scripts/check_read.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/scripts/run_list.sh",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/scripts/figstyle.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/inputs/sr_check.athinput",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/inputs/ut_check.athinput",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/inputs/check.list",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/fig/fig_mc_derivation.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/fig/fig_slice.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/fig/fig_evolved.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/fig/fig_tensor.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/fig/fig_vzeta.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/results/mc_derivation.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/results/slice.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/results/evolved.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/results/tensor.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/draws/check/results/vzeta.json",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261203-222814-03f48b1/"
+   ],
+   "commits": [
+    "907ced03c draws/check: own derivation of the one-draw and two-draw ensembles, committed before reading core's",
+    "6e4a3891e draws/check: Monte Carlo check script of the derivation and journal prediction (entry 1)",
+    "03f48b1c2 draws/check: outcome of the Monte Carlo check (holds); core's derivation and source read against mine; predictions S1-S6, E1-E6, T1-T4 before the runs",
+    "ed897b057 draws/check: own reader (NRSFDMP2, .modes, slice transfer, FFT with cell-centre phase), decks, member list and run script",
+    "4adda547f draws/check: reader records the signed box means of M_x, M_y, M_z per member",
+    "9c2018177 draws/check: two-draw ensemble checked against own derivation and source; nothing blocking",
+    "1d537e667 draws/check: derivation marked verified by the Monte Carlo run; disk line in README"
+   ],
+   "failed_or_open": [
+    "Prediction E2 failed as written but is not refuted: in three small shells per dump (3-12 modes) the independent members' coherence deviates from cos^2 of the pair phase by 0.05 to 0.21. The mean deviation is about 0 and rough z is at most 1.96; my bound ignored the sampling of small shells.",
+    "Prediction T4 failed: the equal control of the tensor deck differs from pair in .sf.tens.hst columns 5-6 at 2.8e-16 relative (finding F2). Rounding only, no physics.",
+    "Not run by me: several fields with two draws (the second-draw keys dof 259-261 are compared with no twin by anybody), restart, several MeshBlocks, the kick option with two draws, any card build. The tensor second draws were not recovered mode by mode, and unequal-time spectra were not measured.",
+    "No new seeds were run for the variance deviation, as the task required. The lead's 24 further seeds do not exist; with 32 seeds the standard error would be 0.67 per cent.",
+    "The isotropic late residual of the momentum-constraint box mean in the lead's USR deck remains open. It is not seen in my slow-roll members at t <= 2, which is a different deck and earlier times.",
+    "Nothing pushed: helpers do not push. The lead must push branch track/E-stoch-inf. DISK.md is the lead's to write; this package's members use 565 MB of scratch."
+   ],
+   "requests": [
+    "core: (F2) in scalar_field_noise_tensor.cpp line 755, test draws_kind == kDrawsIndependent, or state in coord/INTERFACES/noise_draws.md section 2 that `equal` differs from `pair` at rounding in columns 5-6 of .sf.tens.hst.",
+    "core: (F1) reword 'every one-point moment of any first-order fields is the same' (noise_draws.md section 2 table; JOURNAL-noise-draws entry 2.1) to parity-even quantities. Same-point bilinears with an odd number of derivatives differ, for example <Pi d_i phi>.",
+    "core: (F3) noise_draws.md section 6 says noise_nmax2 = 64 gives 1067 modes; the code logs 1054 modes in 54 shells.",
+    "core: a twin comparison of the several-field second draws (dof 259-261) is still owed before a several-field two-draw statement.",
+    "orch: decision 0080 item 2 carries the same over-broad one-point wording (F1).",
+    "E lead: in stage/DRAWS.md, row 2's deviation is 2.2 derived standard errors (derived s.e. 1.33 per cent), not 2.45. Row 7 and the reading paragraph need the wording changes in CHECK.md section 5."
+   ]
+  },
+  "kb:lead": {
+   "paused": false,
+   "summary": "kb lead session for batch 74 (decision 0085 item 3(c)). No kb helper ran this batch, so there was nothing to review. The session was the novelty search for findings F1 and F2. Worktree clean and kb/main pushed (19b157812).\n\nVerdicts (tracks/kb/novelty_f1f2/NOVELTY.md):\n- F1: PARTLY.\n  - Already stated: both the mechanism and the cure are in the preheating lattice codes, and two of those papers were already in our corpus. One travelling wave per mode \"is equivalent to choosing a preferred direction\" (2006.15122v3 main.tex L2753-2758); the cure is a left-moving plus a right-moving wave with independent phases (2102.01031v2 L1166-1174; DEFROST 0809.4904, Eqs. 34-35). The underlying rule is also in stochastic-inflation theory: only the real part of the field-momentum cross spectrum counts as classical noise, and the imaginary part (factor 1 - i sigma, the same as our DRAWS.md) is the commutator (2008.07497v3 L814-815, L1903-1905; 1703.00447v4 L414-422; 2303.17375v2 L878-879).\n  - Not found: that the numerical-relativity prescription uses the one-sided form, the net momentum and homogeneous momentum-constraint residual this gives in GR, and the link between the two literatures. The earlier \"not found in our corpus\" was a search miss.\n- F2: PARTLY, close to already stated in general form. Closest: Cruces-Kuroda (2605.00476 L534; 2611.15050 L231, the formalism is justified only at linear order). Also Ito/Stratonovich and the time variable (1506.04732 L81, L116; 1806.10126 L100-101; 2411.12465 L241) and the slicing of the noise (1905.06300 L324-326; 2107.12735 L576-581; 2610.32592 chap_SIGR L185).\n  - Not found: the GR constraint statement (one free function, three choices, transverse-traceless part unaffected) and the measured skewness sizes.\n\nSearch: 35 INSPIRE queries; the query strings and hit counts are in NOVELTY.md section 3. Figure looked at. Nine sources fetched, one id per call: eight e-prints ingested; 0809.4904's e-print failed the gzip check, so only its PDF was read and it is not ingested.\n\nRuns:\n- kb-20261203-222737-1a856f2: query table and ingest.\n- kb-20261203-223537-fdab0df: claims 1032-1046, all locators resolved.\n- kb-20261203-223547-3f82ab3: QA and snapshot kb-20261203-84422b5 (787 papers, 1046 claims, 1476/1476 locators, parse 96.4 %, golden hybrid 28/32), plus the disk reading for DISK.md (kb-data 30.5 GB, nothing deleted).\n\nPosted to orch and E-stoch-inf; 7 inbox messages acknowledged.\n\nGates: KB-G0 to KB-G3 already signed; none changed. 0 card-hours used; nothing is queued or still running.",
+   "gates_complete": [],
+   "failed": [
+    "P-F1b in part: the review gives the preferred direction as the reason for two waves, and Frolov's LATTICEEASY bug is a random-number defect, not a field-velocity correlation defect",
+    "P-Q in part: query c2 (left-moving, right-moving, lattice, preheating) found the F1 mechanism, in two corpus papers",
+    "Fetch of the 0809.4904 e-print failed ('truncated gzip stream', no refusal marker); its PDF was fetched and read, not ingested",
+    "INSPIRE citation queries e6-e8 (refersto:arxiv:<id>) were not honoured (25376 hits each); the citers of papers A and B were not searched",
+    "Prediction S used the wrong claim-count baseline (1384, from batch 62); the bar that every locator resolves still held (1476/1476)"
+   ],
+   "next": [
+    "A second reader for NOVELTY.md, given the query answers, sources and claims 1032-1046 but not the verdicts",
+    "Search the citers of papers A (2401.08530), B (2512.14649) and the recipe (2502.06783) with another INSPIRE form (refersto arxiv:<id> or recid), prediction first",
+    "Track E: derive whether the integral of the momentum constraint on a periodic box is a condition on the data, and state the sigma dependence and an observable for F1; for F2, compare with Cruces-Kuroda 2611.15050 where the set-ups overlap"
+   ],
+   "requests_to_orch": [
+    "Amend coll rows F1 and F2 of coord/PLAN-cluster-stochastic-inflation.md section 2: F1's lattice mechanism and its two-wave cure are already stated (2006.15122, 2102.01031, 0809.4904), so the novelty is its presence in the NR prescription and its GR consequence; F2 should cite Cruces-Kuroda (2605.00476, 2611.15050) as the closest prior statement",
+    "Assign a second reader of tracks/kb/novelty_f1f2/NOVELTY.md (decision 0009) before any paper claims novelty"
+   ],
+   "runs_pending": []
+  },
+  "core:sf-mpi": {
+   "status": "partial",
+   "established": [
+    "[VERIFIED] The scalar field and its stochastic module now run on several MPI ranks (branch core/sf-mpi, pushed, head aa2eb3beb; source commit 3f320f0e on release core-v0.13). New files athenak/src/scalar_field/scalar_field_mpi.cpp and scalar_field_sums.hpp; hooks of one to eight lines in scalar_field{,_io,_diag,_noise,_noise_tensor,_multi,_draws}.cpp, scalar_field.hpp and CMakeLists.txt (line list: section 10 of tracks/core/interfaces/sf_mpi.md).",
+    "[VERIFIED] Runs on several ranks: field with Z4c, <problem> id = stochastic, noise = power, noise = mukhanov_sasaki at levels 0 and 1 (noise_background_eq both values), noise_tensor, noise_draws, nfields = 2, all dump layouts, restart. Stops with a message: noise_kick_consistent, noise_mode_eq = mesh, noise_level = 2, refined meshes, box_sums = legacy on several ranks (4 of 4 stop tests, run core-20261203-225806-d937d0b).",
+    "[JUDGEMENT] Design: synthesis, mode tables, amplitudes and lockstep data are rank-local with no communication (MpiLockstepSame compares the lockstep vector over ranks at every history record and stops on a difference). Box sums use a fixed nested order (row, plane, MeshBlock, MeshBlocks in global order) behind the new option <scalar_field> box_sums = legacy | ordered: ordered always on several ranks, legacy the default on one rank. One output file per kind, written by rank 0.",
+    "[VERIFIED] One rank without the option keeps the bytes of core-v0.13: 75 of 75 regression items (run core-20261203-223317-3f320f0), 180 of 180 scalar-field files (run core-20261203-223927-ed7488c); MPI build on one rank equals the serial build in 4 of 4 cases (run core-20261203-231011-a506b19).",
+    "[VERIFIED] 2, 4 and 8 ranks write every output file of one rank with box_sums = ordered: 24 of 24 comparisons, slow-roll and inflection decks, 32 and 64 cells, levels 0 and 1, slice and 50 steps (run core-20261203-231011-a506b19). Same for tensor, tensor with two draws, two fields, evolved background, power model (run core-20261203-225806-d937d0b) and an evolving lapse (run core-20261204-010707-12b191e). The 8-rank runs ran on 6 cores.",
+    "[VERIFIED] Sign pair on 4 ranks: odd part of phi identical bit for bit to one rank (rms 5.10e-7). Two ensembles on 4 ranks: signed box mean of M_x at cycle 50 is -8.17e-13 (pair) and -2.9e-16 (independent), same bits as one rank (run core-20261203-225806-d937d0b).",
+    "[VERIFIED] Restart: written on 2 ranks at cycle 25 and continued on 1, 2, 4, 8 ranks and by the serial build, and written on 1 rank and continued on 4: all 6 continuations equal the uninterrupted run; <rst>.sf from 2 ranks has the bytes of the one from 1 rank (run core-20261203-225806-d937d0b).",
+    "[VERIFIED] Against the legacy one-rank run (bytes of core-v0.13) several ranks differ at rounding after the slice at both noise levels: 1.2e-7 to 3.7e-7 of the rms of a field after 50 steps. Against the two yardsticks of decision 0083 item 5 at cycles 25 and 50 the largest D/Y is 0.59 and 0.66 (level 0), 0.80 and 1.04 (level 1); Y1 = 1.2e-5 and 6.5e-6, Y2 = 4.8e-7 and 3.1e-7 (runs core-20261204-003028-84f2121, core-20261204-011026-c0ac11e).",
+    "[VERIFIED] Wall time, 64 cells in 64 MeshBlocks, 20 steps, one run at a time: 402, 205, 101, 70 s on 1, 2, 4, 6 ranks (speed-up 1.96, 3.99, 5.74); no scaling limit was reached (run core-20261204-004225-b52fb4d).",
+    "[VERIFIED] Found on the way: the lapse of geodesic slicing is uniform but not exactly 1 after the first steps (alpha - 1 = -2.0e-14 at cycle 15, -4.3e-14 at cycle 30, dumps of run core-20261203-225806-d937d0b). Volume-weighted box means of a legacy one-rank run carry a common relative offset of 6.4e-13 at 32 cells in 16^3 MeshBlocks; a running sum of 32768 equal volumes against the nested order differs by 6.3e-13.",
+    "[VERIFIED] Published /data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/: athena_cpu, athena_cpu_mpi, athena_gpu, athena_gpu_mpi, athena_gpu_ranks.sh, card.list, COMMIT, SHA256SUMS, READY, examples. The card build with MPI compiles and links against the machine's CUDA-enabled Open MPI 5.0.1; neither card executable has run.",
+    "Card check entered as ONE queue entry q0176 (core-sfmpi-card, priority 2, 0.2 card-hours, still waiting at 17:14 PST): three decks at 32 cells, each on one rank and on two ranks sharing one card. Prediction K1 to K3, processor twins and both yardsticks (run core-20261204-003028-84f2121) were ready before the entry; the K2 rule was amended in journal entry 5 before the card ran.",
+    "Figures looked at: sheet_0.png and sheet_1.png of run core-20261204-010956-f5b5763, fig_hist_yard.png of run core-20261204-011026-c0ac11e, disk figure of run core-20261203-231238-513ee34. Maps at 64 cells show zero difference to one rank with ordered sums and featureless rounding noise against the legacy run, no seam at MeshBlock or rank faces.",
+    "Disk: scratch/core is 2.360 TB in 2074 entries (run core-20261203-231238-513ee34), /data 3.7 TB free; this session wrote about 14.7 GB under scratch/core; nothing deleted; section appended at the end of tracks/core/DISK.md."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field_mpi.cpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field_sums.hpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field.hpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field.cpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field_io.cpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field_diag.cpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field_noise.cpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field_noise_tensor.cpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field_multi.cpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/scalar_field/scalar_field_draws.cpp",
+    "/data/haiyangw/nrpic/wt/core-s1/athenak/src/CMakeLists.txt",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/JOURNAL-sf-mpi.md",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/interfaces/sf_mpi.md",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/DISK.md",
+    "/data/haiyangw/nrpic/wt/core-s1/problems/scalar/sr_stochastic_mpi.athinput",
+    "/data/haiyangw/nrpic/wt/core-s1/problems/scalar/usr_stochastic_tensor_draws_mpi.athinput",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/analysis/sf_mpi/t_mpi.py",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/analysis/sf_mpi/fig_mpi.py",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/analysis/sf_mpi/hist_yard.py",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/analysis/sf_mpi/card_judge.py",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/analysis/sf_mpi/card.list",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/analysis/sf_mpi/athena_gpu_ranks.sh",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/outbox/20261204T011417Z__to-E-stoch-inf__sf-mpi-several-ranks.md",
+    "/data/haiyangw/nrpic/wt/core-s1/tracks/core/outbox/20261204T011417Z__to-orch__sf-mpi-done-card-pending.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/athena_cpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/athena_cpu_mpi",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/athena_gpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/athena_gpu_mpi",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/card.list",
+    "/data/haiyangw/nrpic/scratch/core/core-20261204-010956-f5b5763/sheet_0.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261204-010956-f5b5763/sheet_1.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261204-011026-c0ac11e/fig_hist_yard.png"
+   ],
+   "commits": [
+    "3e8d4cb96 sf-mpi: design before code, predictions P0 to P7",
+    "3f320f0eb sf-mpi: the scalar field and its stochastic sources on several MPI ranks (source)",
+    "83e0ad2e1 sf-mpi: test battery t_mpi.py, figures fig_mpi.py, two example decks",
+    "c0ac11ea7 sf-mpi: field judgement with an absolute floor beside the yardstick rule; card judge reports both",
+    "a73946976 sf-mpi: outcomes P1 to P7, interface text, READY, posts, disk record",
+    "aa2eb3beb sf-mpi: card amendment stated with the measured yardsticks of the twins at the slice (branch head, pushed to origin/core/sf-mpi)"
+   ],
+   "failed_or_open": [
+    "PENDING card check: queue entry q0176 has not run. No card run of this branch exists: two ranks sharing one card, and the card against its processor twins, are untested. Judge with: python3 tracks/core/analysis/sf_mpi/card_judge.py scratch/core/<run id of q0176> scratch/core/core-20261204-003028-84f2121 <out>.",
+    "q0176 is dispatched from the spare slot wt/core-s1: that worktree must stay clean, and should stay on core/sf-mpi, until the entry has run, or the manifest lands on another branch.",
+    "FAILED prediction (P2, second half): at noise level 0 with geodesic slicing several ranks are NOT bit-identical to the legacy one-rank run (4 cases, run core-20261203-231011-a506b19), because the lapse is not exactly 1 after the first steps. Bit-identity holds only against one rank with box_sums = ordered.",
+    "FAILED as written, needs a ruling: the yardstick rule of decision 0083 item 5 for several ranks against the legacy run fails at the level-1 slice in 3 of 24 parts per deck (phi, chi, K differ by one unit in the last place, both yardsticks exactly zero). It holds with an absolute floor of 4 x 2^-52 max|field|, which is my proposal, not a ruling (runs core-20261204-003028-84f2121, core-20261204-011026-c0ac11e).",
+    "FAILED as written, needs a ruling: history columns against the legacy run fail the same rule in the volume-weighted mean columns (D = 6.4e-13 relative, D/Y up to 51) and in one record of the e-fold column of .sf.con.hst; all constraint norms hold. My own bound of 1e-12 for history columns also failed for constraint norms (up to 1.5e-3 relative, below their yardsticks).",
+    "The card rule K2 was amended after the queue entry was added but before the card ran (journal entry 5): the yardsticks at the slice are zero or below one unit in the last place of phi. card_judge.py reports K2 both as written and amended.",
+    "The 8-rank timing is not a measurement: it ran on 6 cores (session limit) and took 108 s, slower than 4 ranks (101 s). By the letter of my refutation clause for P7 that is a refutation; it is an oversubscribed run.",
+    "My first evolving-lapse case (lapse_oplog = 2 on the slow-roll deck) was not a test: it ends with the guard's status 3 on one rank too. It was replaced by the gauge deck. It showed that guard.txt differs between rank counts (counts of rank 0 only).",
+    "Not done: several cards (one rank per card); more than 8 ranks; more than 64 cells or more than one node on several ranks. Never run on several ranks: potential = table, three and four fields, noise_tensor_mode_eq = lattice, dump_vars, NRSFDMP1, restart on the signal.",
+    "Not ported (stop with a message on several ranks): noise_kick_consistent, noise_mode_eq = mesh, noise_level = 2, refined meshes.",
+    "The legacy and ordered sums are two copies of the per-cell history expressions; a column added to one must be added to the other.",
+    "The right panel of fig_bytes in run core-20261204-010956-f5b5763 is empty (axis ended at 1e-6); the script is corrected but the figure was not remade. History columns were read from fig_hist_yard instead.",
+    "Three registered runs are recorded as failed (exit 1) because a check failed as written: core-20261203-225806-d937d0b (invalid lapse case), core-20261203-231011-a506b19 (level-0 identity), core-20261204-003028-84f2121 and core-20261204-011026-c0ac11e (yardstick rule). Their other checks hold.",
+    "tracks/core/STATUS.md and HANDOFF.md were not touched (they belong to the lead on core/nrpic); the handoff is entry 6 of tracks/core/JOURNAL-sf-mpi.md. The branch is not merged and not released."
+   ],
+   "requests": [
+    "orch: rule on the judging of differences that come from a changed ORDER of a sum, where both yardsticks of decision 0083 item 5 are zero or blind (level-1 slice; mean columns of the histories). Proposal: absolute floor 4 x 2^-52 max|field| for fields, and the a-priori bound of a reordered sum for means.",
+    "orch: leave worktree wt/core-s1 clean and on core/sf-mpi until q0176 has run; then have the card check judged with card_judge.py (both verdicts of K2).",
+    "orch: a timing on 8 and 16 cores needs permission beyond the 6-core session limit.",
+    "E-stoch-inf: put <scalar_field> box_sums = ordered into every deck of a sign pair or amplitude pair that may mix one-rank and several-rank members; an independent byte check of one G3 deck on 4 ranks against one rank before a 512-cell member rests on this branch.",
+    "core lead: at merge, DISK.md has a section appended at the END by this branch; the guard's record on several ranks holds only the counts of rank 0 (guard.txt differs between rank counts)."
+   ]
+  }
+ }
+}

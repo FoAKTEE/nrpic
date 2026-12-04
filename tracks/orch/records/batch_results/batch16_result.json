@@ -1,0 +1,31 @@
+[
+ {
+  "label": "E-stoch-inf:gate-G2",
+  "r": {
+   "gate": "G2",
+   "recommendation": "PASS WITH RESERVATIONS. Criterion U-A4'(a) of SCOPE 4c (CHECKLIST items C3 and C7) must be stated as FAILED as written in the gate record. Review: /data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/stage/G2/GATE_REVIEW.md, commits 4c282336 and b770b60c, pushed to track/E-stoch-inf.",
+   "reasons": [
+    "The failure is real. My own independent reader (registered run E-20261125-044244-6dbd239, predictions committed first in daca69df) gets an even-part factor of 3.92453 for the momentum constraint M at dump 13 (cN 6.52). The band is 4 +- 0.05. The judged dump sets match the package exactly: M at dumps 0 and 4-13, H at dumps 0 and 5-12. That makes three readers who agree.",
+    "The one cause named in advance, a fourth-order term in the noise amplitude s (prediction Q-a), was tested by a run that could have confirmed it, the quarter-amplitude pair. It was refuted: that pair gives 4.12747 (my run) against 4.1275 (package).",
+    "The reading made after the data is now confirmed by a second independent reader, which closes OPEN item 5. At dumps 1-13 the ratio rms(D2)/rms(D1) is 0.997-1.001 and corr(D1, D2) is -0.245 to -0.234, as a per-run part of equal size at every amplitude predicts. With that level removed, every judged factor lies within 4 +- 0.0045 (H) and 4 +- 0.0008 (M). At dump 13 the factor becomes 3.99924.",
+    "My numbers show where the fixed floor estimator goes wrong. Where the odd part is entirely per-run part (dumps 1-7) the 4c floor equals the three-amplitude level to 1 percent. At the failing dump it is 0.69 of that level, a bias of the size the measured third-order part produces (relative cross term 4.7e-5, against the 4.1e-5 common mode measured in R^NR).",
+    "Every other USR criterion passes as written on the release card build: per-mode agreement 1.09e-4 against 2e-2 on two seeds, freezing within 1 percent, background to 1.6e-9 in N, constraint records 300 times below their bars, the sign-flip control 1.19e5 and 2.38e5 times above the proper run, window shifts below their bars, and the second seed's one-point rms within 4.5e-4.",
+    "Integrity and timing hold. 29 of the 29 files I read match their checksums; the 21 dumps of each run are paired at identical times; the executable hash matches the release build on disk. The 4c criteria and the first predictions were committed 5 s before the first production submission, and the quarter-pair predictions before those runs.",
+    "I reran nrpic-stage verify. It reran 12 of 12 scripts, compared 24 of 24 regenerated files within tolerance and regenerated all 24 figures. It reports FAIL on two checks: sync (main moved during my review) and runs (seven ablation runs of the reproduction whose executable core replaced in place, plus two runs still running at the time). Neither touches the G2 evidence.",
+    "Failed predictions and failed runs are on record in g2prod/JOURNAL.md entries 2.1-2.3 and 4.1, the STAGE_REPORT and the note. The note's abstract and Sec. IV state the failure and label the three-amplitude reading as made after the data. My own first run, E-20261125-043414-daca69d, failed on a guard in my script and is on record too."
+   ],
+   "reservations": [
+    "U-A4'(a) stays FAILED as written (C3, C7). The three-amplitude reading holds only at dumps 1-13: after USR the ratio runs 0.70-1.15 and the correlation -0.33 to +0.17. Any constraint-scaling criterion for G3 should be fixed in advance with three amplitudes and its model test, and should say over which e-folds it is judged.",
+    "The second-order scaling of the constraints is shown only from about cN 2 to 6.5. Before that the odd parts are entirely per-run part; after USR the even part does not scale with s.",
+    "Mesh convergence of the USR case rests on two resolutions, 256^3 and 320^3. Clause U-R (i) passes with 2.10 against a bar of 2.0, and the maximum it measures sits on a third-order part that does not depend on the spacing. G3 should judge the discretisation part (Richardson in s^2) or add a resolution.",
+    "There is no gauge or boundary leg of convergence: ruling 0030 item 2 makes it a G3 item. The particle-number leg does not apply until the hand-over from field to particles.",
+    "The window scan behind U-W ran on the scouting build at 128^3, which SCOPE 4c accepts.",
+    "The floor of the slow-roll spectral convergence (risk R28) is not yet tested: FL128h is on the cards (q0037, job 5245) and FL256h waits (q0038).",
+    "The per-run part F_s is deterministic, but nobody has shown it is rounding.",
+    "Package texts to correct: note eq. (floor) at main.tex line 258 lacks the factor 1/3 and the max(0, .) of SCOPE 4c; the STAGE_REPORT 'Decision requested' paragraph is stale and its Verdict line names a fail tag that does not exist; the fig_ladder box 'Fixed before the runs' lists the plus-or-minus 1/4 amplitude, which was added after the halving failure; ledger rows 282-283 should name the noise-level estimator they use.",
+    "Provenance is owed for the superseded level-2 executable used by the seven ablation runs: recorded hash 468109..., the file now hashes d7069a4e.... Core should supply it before the ablation enters any G3 claim.",
+    "Carried from G1 and still open: absolute constraint levels 40-100 times below the paper's statements (R18); the one-point spread 3.5-4 times narrower than the published figures (R29)."
+   ]
+  }
+ }
+]

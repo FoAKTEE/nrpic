@@ -1,0 +1,29 @@
+c3eb42e0bf9b9804e569f7e6dd1603ac805a60eb
+branch core/nrpic; release candidate core-v0.5. The trees athenak/, python/, problems/
+and scripts/ of this commit (the merge of core/mpi, the last of the four merges on top
+of release core-v0.4) are the source the four executables were built from, each in a new
+build directory of wt/core, 2026-11-21 UTC, with six cores of the machine in all:
+  athena_cpu      scripts/build_cpu.sh .work/build_cpu_v05rc           finished 06:37:32,
+                  156 s on 6 jobs, 225 objects, g++ 11.4.0, Kokkos Serial, -O2 -g
+                  (RelWithDebInfo, asserts on)
+  athena_cpu_mpi  CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" scripts/build_cpu.sh
+                  .work/build_cpu_mpi_v05rc                             finished 06:48:55,
+                  306 s on 3 jobs, 225 objects, as athena_cpu with Open MPI 5.0.1 of
+                  /home/emost/codes/openmpi (found through the run path)
+  athena_cpu_omp  scripts/build_cpu_omp.sh .work/build_omp_v05rc        finished 06:49:49,
+                  360 s on 3 jobs, 226 objects, g++ 11.4.0, Kokkos OpenMP (no Serial
+                  back end), -O3 -DNDEBUG -g
+  athena_gpu      scripts/build_gpu.sh .work/build_gpu_v05rc            finished 07:09:31,
+                  774 s on 4 jobs, 229 objects, nvcc 12.6 (host g++ 11.4.0), Release,
+                  one A100, no MPI
+The tracked tree was clean with respect to athenak/, python/, problems/ and scripts/ at
+those times: the commits made meanwhile (c3eb42e0..1907f7b1) add records under
+tracks/core/ and docs/FORMATS.md only (git diff c3eb42e0 1907f7b1 -- athenak python
+problems scripts is empty), and the registered runs of that interval carry git.dirty =
+false in their manifests.
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+sha256 athena_cpu     b462068affaf29d150f698e83b541089f01d939127452f356016ba6c4fce57bb
+sha256 athena_gpu     9d08dc134ca6f4f709e0e3db53418f240539d63b09a8686b383e4b6d6ebe0389
+sha256 athena_cpu_omp 4d327a4d3ce0820a77ba85960c4491ea87bfea86441382481f155583f37dbfea
+sha256 athena_cpu_mpi 003736e12ec4b81592fe9c9a7bdddc6125aacd3211433d95097e1b7d1800a3dc
+published 2026-11-21 by the lead of core (copies of the four build products).

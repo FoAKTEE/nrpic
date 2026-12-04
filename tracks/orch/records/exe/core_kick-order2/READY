@@ -1,0 +1,91 @@
+READY: executables of branch core/kick-order2 (core, source item kick-order2, batch 56, 2026-12-01)
+====================================================================================================
+athena_cpu (serial, tested), athena_gpu (one A100, COMPILED ONLY, run on no card).
+Source: main 9b2798c7 merged with core/multi-field (2bbc068b, the candidate of core-v0.12,
+not a release) plus the option below; source commit fcc39b66. Build lines and checksums:
+COMMIT, SHA256SUMS. A scouting executable of a tested branch (decision 0013), not a release.
+Interface text with the derivation, every test and its run id:
+  tracks/core/interfaces/kick_second_order.md      (branch core/kick-order2)
+Journal with predictions and outcomes, the failed ones included:
+  tracks/core/JOURNAL-kick-order2.md               (entries 0 to 13)
+Python reference and scripts: python/nrpic/sf_kick2.py, tracks/core/analysis/kick_order2/.
+
+READ FIRST: nothing changes without the option. With the option absent the regression
+items have the bytes of release core-v0.11 (75 of 75, run core-20261202-065741-454610c) and
+the deck usr_stochastic_tensor.athinput (scalar and tensor sources) writes 42 of 42 output
+files with the bytes of core_nrpic_v11/athena_cpu (run core-20261202-070349-9bf5e47).
+The executable also holds the source of branch core/multi-field (<scalar_field> nfields > 1
+and its options): that is the business of release core-v0.12, not tested here.
+
+1. New options (<scalar_field>, each read only if present; need noise = mukhanov_sasaki)
+------------------------------------------------------------------------------------------
+  noise_kick_consistent = true      in every stage, after the first-order stochastic kicks
+                                    (scalar: Pi, Khat, At_ij; tensor: At_ij), a second-order
+                                    correction that cancels the sources the kicks leave in
+                                    the constraints: Khat += -(3/4) J_H / K per cell, and a
+                                    longitudinal At_ij += D_i W_j + D_j W_i - (2/3) delta_ij D.W
+                                    from a Fourier solve of the momentum source (nine
+                                    transforms of the mesh per stage). No state, nothing new
+                                    in a restart file, no new output.
+                                    The run STOPS with a message on: several MPI ranks, a
+                                    refined or non-periodic mesh, MeshBlocks in more than one
+                                    pack, nfields > 1, noise_level = 2, a cell number with a
+                                    prime factor above 7.
+  noise_kick_consistent_report = N  a log line for each of the first N calls: time and rms
+                                    of J_H, cK, J_a - (2/3) D_a cK, cA_ij (0 when absent)
+
+2. Example (examples/; run from there, the mode files are named relatively)
+---------------------------------------------------------------------------
+  usr_stochastic_consistent.athinput   inflection deck, 32^3, noise_nmax2 = 64, scalar and
+                                       tensor sources, noise_kick_consistent = true
+  usr_stochastic_tensor.athinput       its twin without the option (release deck)
+  usr_stochastic_modes.txt, usr_stochastic_tensor_modes.txt   their mode files
+    ../athena_cpu -i usr_stochastic_consistent.athinput time/tlim=1.26 -d <outdir>
+  (26 cycles, 73 s on one core against 68 s for the twin; run core-20261202-065910-c91c748)
+
+3. What is tested (processors, 32^3, one MeshBlock, nghost = 4, geodesic slicing, level 0)
+-------------------------------------------------------------------------------------------
+  - Option absent: bytes of the release (above).
+  - The correction the code applies equals the Python reference's (sf_kick2.py) within
+    3e-10 in the four rms numbers of the report line at t = 0 (run core-20261202-065205-a66d959).
+  - Tensor kicks alone (pair of signs): the kick part of the momentum constraint at every
+    wave vector but zero falls to 0.1 to 2 per cent for t <= 1.5 and to 6 to 15 per cent
+    from t = 2 (modes |n| = 8 on 32 cells; with the modes |n| <= 4 alone 0.4 to 0.6 per cent
+    stay); the kick part of the Hamiltonian constraint is gone to t = 1.5 (even H without
+    its mean 1.040e-12, 4.434e-13, 2.345e-13 against the slice's 1.038e-12, 4.434e-13,
+    2.316e-13 at t = 0.54, 1.03, 1.52; 6.6e-12, 5.7e-12, 7.1e-12 without the option) and
+    is 2.6 to 4 times the slice's from t = 2 (5 to 19 per cent of the run without)
+    (runs core-20261202-063108-8c3774b, -065301-b45b446, -065350-3897a46, -065503-ed3a6a1,
+    -070121-7af6ac3).
+  - Scalar kicks alone (pair of signs): the even momentum constraint without its box mean
+    equals the source-free propagation of the slice's residual, ratio 0.998 to 1.000 and
+    correlation 0.998 to 1.000 at twelve times to t = 1.18 (run core-20261202-065409-4fd6d41).
+  - Both sectors, one pair of runs with and without the option (the example deck): rms M
+    falls to 0.38 (t = 0.54) and 0.24 (t = 1.03) of the run without; fields finite.
+  - First-order fields unchanged: odd transverse-traceless coefficients of gt within
+    8e-11, phi within 1.2e-10 (pairs) and 7e-8 (example deck).
+  - Cost: 6 per cent (tensor only, 386 s against 365 s), 8 per cent (example deck).
+
+4. What it does not do, and what is NOT tested
+----------------------------------------------
+  - THE BOX MEAN of the momentum constraint stays: no correction of a periodic box can
+    cancel a uniform momentum source (a divergence has no mean). It is 5 to 9 per cent of
+    the uncorrected rms while the modes enter and falls as a^-3 afterwards.
+  - The initial slice is not corrected: its own second-order residual stays and decays.
+  - The part of M that is first order in the amplitude (discretisation error of the
+    first-order fields, 5e-12 in the example deck) is not touched; in the record of one
+    run H is dominated by it and hardly changes.
+  - The correction is ONE member of a family (Khat rather than chi or Pi for the
+    Hamiltonian part; no second-order transverse-traceless part): second-order scalar
+    quantities differ between runs with and without it by order one (even K of a
+    tensor-only run by a factor 13 at t = 0.54; the second-order phi of the scalar pair
+    by 4 to 46 per cent). The second-order transverse-traceless field does not change
+    (1e-4, rounding). The constraints do not say which member is the stochastic source at
+    second order; neither paper derives it.
+  - NOT TESTED: athena_gpu (compiled only); several MeshBlocks; nghost 2 or 3;
+    noise_tensor_mode_eq = lattice; noise_level = 1; a restart; meshes other than 32^3;
+    lapses other than geodesic; a production deck; the effect on Track E's delta N
+    statistics; the multi-field source this executable also holds.
+  - Predictions that failed as written (journal): Q1 (the box mean, and the remainder from
+    t = 1.5), Q5 with the box mean in after t = 0.6, the estimate "order eps1" of Q6 (too
+    low by ten), C16 at one dump of four, the bound on gt_xy of the example pair.

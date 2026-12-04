@@ -1,0 +1,8 @@
+ad54460ed0675330e82f9813419b89284f06ecfa
+source: branch core/faces-finder of /data/haiyangw/nrpic (worktree wt/core-s5), the last commit that
+touches athenak/src; on main at f65fafd2 (release core-v0.8). git diff ad54460e HEAD -- athenak/src
+python problems scripts is empty at publication (later commits add records under tracks/core/ only).
+athena_cpu: JOBS=3 scripts/build_cpu.sh .work/build_cpu_ff   (g++ 11.4.0, Kokkos Serial, -O2 -g, asserts on)
+athena_gpu: JOBS=3 scripts/build_gpu.sh .work/build_gpu_ff   (nvcc 12.6, host g++ 11.4.0, one A100)
+athena_cpu_omp: JOBS=6 scripts/build_cpu_omp.sh .work/build_omp_ff   (g++ 11.4.0, Kokkos OpenMP, -O3 -DNDEBUG -g)
+published 2026-11-28T00:04Z by the source session faces-finder (batch 34a); athena_cpu_omp added 00:24Z

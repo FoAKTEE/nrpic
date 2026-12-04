@@ -1,12 +1,65 @@
 # What core's G2 still lacks
 
-Six states: the state after release core-v0.6 (2026-11-21, batch 4a, first section:
+Seven states: the state after release core-v0.12 (2026-12-02, batch 60, first section), the state after release core-v0.6 (2026-11-21, batch 4a:
 the gate as a whole and the defects found since), the release candidate core-v0.7
 (2026-11-24: restart defects, the mitigation status of `lapse_leak_hole`, what level 2
 of the stochastic backreaction does not support), the release candidate core-v0.6, the
 release core-v0.5, the release core-v0.4, and the list written after the wave-1
 integration (2026-11-15, below, with its numbering kept; items that a release changes
 are named in the section of that release).
+
+## State after release core-v0.12 (2026-12-02, batch 60, session core-lead-60): C2 explained and re-entered; what rows 3 and 4 and C6 still cost
+
+**Is G2 met? No.** `CHECKLIST.md` unchanged: 14 PASS, 4 FAIL (C1, C2, C6, C7). No release since
+core-v0.10 changed a ladder verdict (v0.11 and v0.12 add options of the scalar-field sector
+only and keep every other output byte for byte: V11, V12). Card time of G2 since batch 46:
+q0131 (0.092 card-hours, job 6000). Costs are [JUDGEMENT] unless a run is named.
+
+1. **C2, three-way convergence on the Oppenheimer-Snyder collapse.** The member h7 (the horizon
+   on level-7 cells everywhere) was refused at the first regrid that reaches level 7: 1632
+   MeshBlocks against `max_nmb_per_rank = 1000` (q0131, run core-20261201-134102-a16646b).
+   Cause [VERIFIED by reading and by run P-h7, core-20261202-092550-28f41f3]: the first block
+   model lacked the 2:1 rule of `MeshBlockTree::Refine` (a block is split only after every
+   coarser leaf among its 26 neighbours has been split, recursively); the ball r < 1.35 at
+   level 7 reaches level-6 blocks whose coarser neighbours must split, out to level 1. The
+   corrected model (`analysis/c2_os/blocks_model2.py`) gives 288 -> 344 -> 400 -> 1632 and the
+   processor run gives the same counts at the regrids of cycles 9, 17 and 25. h7 is re-entered
+   with `max_nmb_per_rank = 1800` (about 59 GB on the card) on the same card build as its
+   partners (`.work/build_gpu_v09`): queue entry q0160 (priority 2, prediction C2-OS4 in
+   `JOURNAL.md`), about 0.6 card-hours (model 0.57). **h8 does not fit on one card**: the model
+   gives 3816 blocks (about 125 GB at 32 to 33 MiB per allowed block of 16^3), and a half-size
+   root box still 3368. So the mesh leg at the horizon on one card is l7 (horizon on level 6)
+   and h7 (level 7): ratio 2, two members. What closes C2 then, one of: (a) a ruling that the
+   mesh leg at the horizon may be two members plus the interior-refined members n26 and l9
+   (horizon across the level 6/7 face) as a check, with the particle leg (n26, n33, n41) and the
+   gauge leg as they stand; (b) h8 on two cards with the MPI build (about 2.7 card-hours;
+   the level faces between ranks are not corrected for the compensated deposit, NEXT_SOURCE
+   item 8 of the new order, so the deck must run without `deposit_comp_c` there, which changes
+   the member); (c) a different third member that fits: none found by the model. I propose
+   (a) to orch after h7 is read. The gauge leg (eta1 drift independent of N: C2e of C2-OS3)
+   still needs either h7 with eta 1 (another 0.6 card-hours) or the boundary leg of batch 46
+   (about 0.2 card-hours).
+2. **C1 and C7, ladder row 3 (oblate and prolate collapse)**: unchanged since batch 46. Prolate:
+   a Richardson reading of the two resolutions (no card, 30 min) and a ruling that two suffice.
+   Oblate: merge `core/oblate` (tip 4f01a81f; about 1.5 h of processors, no Fable), M/4 and M/8
+   again on the merged card build (0.56 card-hours, core-20261119-144923-1a7c274), M/16 a chain
+   of about 4 card-hours. Total about 4.6 card-hours and 2.5 h of lead time.
+3. **C1 and C7, ladder row 4 (cluster stability threshold)**: unchanged since batch 46: (a) the
+   drift-rate reading of the existing fates (no card, 1 h), (b) one control at y_c = 0.755 with
+   4 x 10^4 particles on M/8 to 300 M (about 1 card-hour), (c) P14 in `row4_fate.py` (20 min),
+   (d) note section III D (30 min).
+4. **C6, reproducibility package**: unchanged: one `nrpic-stage verify` with the rerun on a clean
+   export (about 1 h of processors, no card) and orch's waiver line for the four runs whose
+   branch executables were republished after the run, and for row 4's pre-program directory.
+
+**Can the package go to its gate review after one more card job?** No. After h7 (q0160) the
+package still lacks: the ruling on C2's mesh leg (or h8 on two cards), row 3 (about 4.6
+card-hours and the oblate merge), row 4 (b) (about 1 card-hour), and C6 (orch's waiver). The
+nearest point at which a gate review makes sense is after h7, the row-4 control and the oblate
+merge with its M/4 and M/8: about 2.2 card-hours and one lead session, with row 3's M/16 and
+C2's third mesh member stated as open with a ruling asked for. Which single card job comes
+first: h7 (entered in this session), because it decides whether the two-member mesh leg at the
+horizon converges at all.
 
 ## State after release core-v0.10 (2026-12-01, batch 46, session core-lead-46): the four failing items, what closes each, what it costs
 

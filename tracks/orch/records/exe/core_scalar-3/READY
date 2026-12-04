@@ -1,0 +1,136 @@
+READY: executables of branch core/scalar-3 (scalar field, third pass, for Track E)
+=================================================================================
+
+athena_cpu   processors (serial), athena_gpu   one A100; both built from the commit in
+the file COMMIT (source of athenak/ on branch core/scalar-3; against core/scalar-2 only
+utils/rng_mesh.hpp, scalar_field/scalar_field_noise.cpp, scalar_field/scalar_field.hpp
+and scalar_field/scalar_field_diag.cpp differ). Scouting runs only (decision 0013); the
+release follows when core merges the branch. Interface: tracks/core/interfaces/
+scalar_field_3.md on core/scalar-3 (amends scalar_field.md and scalar_field_2.md);
+predictions and outcomes: tracks/core/JOURNAL-scalar3.md. Read them with
+  git show core/scalar-3:tracks/core/interfaces/scalar_field_3.md
+
+Everything of core/scalar-2 (READY of scratch/core/exe/core_scalar-2/) is here unchanged.
+
+New option, one example input
+-----------------------------
+<scalar_field> con_signed = true   (default false) seven more columns in
+    <basename>.sf.con.hst: [21] <H>, [22-24] <M_x>, <M_y>, <M_z> (signed box means), and
+    with H' = H - <H>: [25] <|H'|/[H]>, [26] max |H'|/[H], [27] rms H'. The uniform
+    residual of the time integration of the background (which dominates <|H|/[H]> in the
+    inflection case at 32^3: 1e-7) drops out of H'. Reader: python/nrpic/scalar_field.py
+    read_con_history (names H_mean, Mx_mean, My_mean, Mz_mean, Hp_ratio, Hp_ratio_max,
+    Hp_rms). Example: problems/scalar/sr_stochastic_gauge.athinput on core/scalar-3.
+    Without the option the record is byte for byte that of core/scalar-2.
+
+New example inputs (no new option):
+  problems/scalar/usr_stochastic.athinput (+ usr_stochastic_modes.txt): the inflection
+    (ultra-slow-roll) case of arXiv:2512.14649 in code units, initial slice at N*, 32^3,
+    nmax2 = 64, to t = 10.5 (10.06 e-folds), 214 steps, 13 minutes on one core.
+    Other cuts: tracks/core/analysis/scalar2/make_case.py --case inflection --nmax2 <n>
+    (--kstart 100 above nmax2 of about 300); card list for 64^3 and 128^3:
+    tracks/core/analysis/scalar3/inputs/card_usr.list.
+  problems/scalar/sr_stochastic_gauge.athinput: the quadratic case with
+    lapse_harmonic = 0.05 (any lapse with a homogeneous background part works with the
+    sources; their background runs in the proper time of the mean lapse).
+
+A command line may override only parameters that the input file has.
+
+What is tested (run ids: tracks/core/runs/<id>/manifest.json on core/scalar-3, outputs
+scratch/core/<id>/)
+-------------------------------------------------------------------------------------
+Executables: the processor runs of the final source used athena_cpu (5cc2821); the
+processor runs of the inflection case, of the twin and of the lapse tests G1 to G3 and
+the card runs at 64^3 and 128^3 used the build of cea3a49, the source before con_signed
+(the option is the only difference; R2 and C2b below compare the final builds).
+- Mode keys: rng::ModeEntity, rng::StochasticModeStream and their Python twins give the
+  keys the code used before; mode_alpha equals Track E's independent generator bit for
+  bit (2084 modes, two seeds, two degrees of freedom, two epochs).
+  [core-20261119-144905-cea3a49]
+- Regression of athena_cpu: ten scalar-field cases of wave 1 against release core-v0.3,
+  120 files, 110 byte-identical, 10 restart files identical but for unset header bytes;
+  the three stochastic examples against the executable of core/scalar-2, 48 files
+  byte-identical, after a restart 24 byte-identical and 6 restart files identical but
+  for the recorded restart path; seven relativistic and gravity set-ups (geo, boris,
+  dep, east, os, jeans, binary) byte-identical to release core-v0.3.
+  [core-20261119-165411-a48c7e0, core-20261119-163901-9b7e6e6]
+- athena_gpu against athena_cpu (gauge example with con_signed, 32^3, 20 steps): evolved
+  variables bit-identical at t = 0 and within 3.3e-14 in absolute value later, without
+  growth; H within 3.7e-13, M_i within 1.1e-13; record: <|H|/[H]> within 1.8e-17, means
+  of quantities of order one within 6.3e-13 relative (order of summation). Compare the
+  two executables in absolute units: relative to the largest value of a small
+  perturbation field (H is 1e-11 here) rounding looks like 1e-3.
+  [core-20261120-221332-687a1dc; card run core-20261119-155551-9096ee7]
+- Inflection case on processors, 32^3, nmax2 = 64 (mode scales +-1, +-0.1, 0, Courant
+  0.25 and 0.125, negative control): background against the ordinary differential
+  equations: phi 3.5e-7, K 9.3e-8, Pi 4.1e-4 after ultra slow roll (16.3 times less at
+  half the step); mode functions of the sources 5.6e-4 (top shell), 4.1e-4 (lowest
+  shells, late); R^NR per mode against W R alpha of the lockstep record after 5 e-folds:
+  6.1e-3 (top shell, 4 cells per wavelength), 2.7e-4 (|n| <= 4), 3.2e-5 (|n| <= 2); the
+  parts odd in the mode scale equal the linear twin with the code's time integration to
+  7e-7 per mode; <|H|/[H]> is the uniform residual of the background (1.08e-7 at most),
+  <|M|/[M]> at most 1.7e-2; control: |M|/[M] 0.14 to 0.21.
+  [core-20261119-161122-a46833e, core-20261119-160409-50a58d9]
+- Inflection case on one card, 64^3 and 128^3 (nmax2 = 64, 256, 1024; 16 runs): errors
+  of the background and of the mode functions fall with the fourth power of the step
+  (Pi at the end 4.1e-4, 2.5e-5, 1.6e-6 at 32, 64, 128), the lattice error of R^NR with
+  the sixth power of the cells per wavelength (6.1e-3, 1.3e-4, 2.1e-6 for |n| = 8);
+  128^3 with 68532 modes, most of them entering during ultra slow roll: the pair of
+  runs with mode scale +-0.01 follows the linear reference within 2.5e-6 for |n| <= 8
+  and 3.8e-3 for the top shell; at mode scale 1 (rms R^NR 0.495) the long modes stay
+  linear to 3e-3 and <Pi> moves by 1.3e-5; <|M|/[M]> at most 3.2e-2 during ultra slow
+  roll (first order over first order, the stencil defect at 4 cells per wavelength) and
+  late a rounding floor of |M| over a magnitude proportional to the amplitude (so 1e-2,
+  0.1, 1 at mode scales 1, 0.1, 0); 0.151 s per step at 128^3 with 68532 modes.
+  [card run core-20261119-150317-a1e8ee7; analyses core-20261120-221013-e198ebf,
+  core-20261120-221056-2c86192, core-20261120-221200-82f631a,
+  core-20261120-221222-eb99a13]
+- First-order constraint part at the entry of the last shells (quadratic case, ladder
+  N = 32, 64, 128): it is the defect of the discrete contracted Bianchi identity of the
+  Z4c stencils; the linear twin (python/nrpic/sf_lattice.py) reproduces it to 4 to 5
+  digits at N = 32; it is independent of how a shell enters and of the step, converges
+  at sixth order, and falls below the second-order part only with at least 12.7 cells
+  per shortest wavelength of the sources (nmax2 <= (N/12.7)^2), below a tenth at 18.7.
+  No source change. [core-20261119-152243-1754ebc, core-20261119-161111-9d05d14]
+- Lapse with the sources (quadratic case, 32^3): lapse_harmonic = 0.05 (lapse to 1.62)
+  and lapse_kdriver = 2 give the box means, R^NR per mode and the constraint ratios of
+  geodesic slicing (two unexplained departures, below). Homogeneous background, 16^3:
+  geodesic to 4e-13 over 8 e-folds; conformal time (lapse_harmonic = 1/3) and 1+log
+  (lapse_oplog = 2) are unusable beyond 3 e-folds at this step.
+  [core-20261119-160004-63c808c, core-20261119-144906-69c60cc]
+- con_signed (inflection case, 32^3, to 3 e-folds): without the option every file is
+  byte-identical; the seven columns equal the two reductions repeated on the dumps as
+  running sums, bit for bit; at mode scale 0 <|H'|/[H]> is 1e-19 while <|H|/[H]> is
+  1e-7; at mode scale 1 it is 1.3e-12 to 5.2e-11.
+  [core-20261119-165619-a6cb9fd, core-20261120-220949-4406ca1]
+
+Not in these executables, tested on a test build (this branch plus the relaxation term
+lapse_leak of core/gauge, scratch/core/tmp/gmerge/): the conformal-time lapse capped at
+8 (lapse_harmonic = 1/3, lapse_leak = 50, lapse_leak_alpha = 8) with the stochastic
+sources gives R^NR per mode and the constraint ratios of geodesic slicing at the same
+step (1.57e-6, 7.4e-5, 2.8e-3 against 1.56e-6, 7.5e-5, 3.0e-3) in 163 instead of 522
+steps for 3.14 e-folds. [core-20261119-160239-0b1b4ae, core-20261119-170729-b99adc7]
+
+Not tested, known limits
+------------------------
+- Nothing at 256^3 (Track E's production set-up); one seed; no comparison of spectra
+  with the figures of arXiv:2512.14649.
+- athena_gpu (5cc2821) has run only the 20-step comparison above; the long card runs
+  used the build of cea3a49 (97 source lines apart, all of them the option con_signed
+  in scalar_field_diag.cpp and scalar_field.hpp).
+- Track E's criterion A4 as written (constraints second order while the last shells
+  enter) cannot be met with k_max at 4 cells per wavelength: the first-order part is
+  700 times the second-order part at its peak there. It needs nmax2 <= (N/12.7)^2, or
+  the reading in odd and even parts (A4').
+- <|H|/[H]> at low resolution is the uniform residual of the time integration of the
+  background (1.08e-7 at 32^3, 6.2e-9 at 64^3, 3.8e-10 at 128^3 in the inflection case);
+  use con_signed to see the rest. <H> also holds the second-order residual of the
+  initial slice, which satisfies the constraints at first order only.
+- Unexplained: under lapse_kdriver the deviation of the lowest modes drifts to 4 times
+  that of geodesic slicing late (1.5e-5 at 3.2 e-folds); under lapse_harmonic = 0.05
+  the first dump (0.35 e-folds) is 3.7 times the geodesic value for |n| <= 2.
+- The relaxed and the capped lapse need core/gauge (in release candidate core-v0.4);
+  with the sources they are tested to 3.1 e-folds, quadratic case, on the test build.
+- Initial slice: a* = 1 only, no refined mesh. Every run of this package has one
+  MeshBlock (independence of the decomposition is a test of core/scalar-2); MPI not
+  tried.

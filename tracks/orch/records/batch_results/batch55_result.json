@@ -1,0 +1,74 @@
+{
+ "result": {
+  "core:release-v012": {
+   "status": "done",
+   "established": [
+    "core-v0.12 is HELD FOR RULING, not released. One card-check clause failed as written: K3c per shell. At t = 1.5217 the per-shell Q error, card minus processor, reaches 2.66e-4 for Q_1 and 6.84e-5 for Q_2, against the bound 1e-6. Over the bound: 116 (Q_1) and 88 (Q_2) of 214 shells, the first at |n| = 9.54 and 10.82. For |n| <= 6 card and processor agree to 6e-9. The rms over all modes agrees to 2e-5 relative. In some shells the difference reaches 0.29 to 0.30 of the processor's own per-shell error. Readings core-20261202-060615-d1f48d2 and core-20261202-060947-86b5e38. The first line of tracks/core/RELEASE-v0.12.md is HELD FOR RULING with these numbers.",
+    "q0145 COMPLETED: run core-20261202-042915-2bbc068, Slurm job 6045, exit 0:0, 1 min 12 s per sacct, all six cases rc=0. No retry was needed. Closed with nrpic-run finish; its registration (commit f6f5ac11) was only on the local core/multi-field ref, not on origin, and was brought in from there.",
+    "These clauses held: K1c (fields card vs processor 7.7e-15 of rms), K1r (T2 reader numbers equal to 2.5e-14), K2 (Q error 1.9e-6 relative, fields 4.4e-9 of rms, mode matrices 1.9e-14) and K4c (the 128^3 case completes, everything finite, lean dump 201,326,592 bytes plus a 344-byte header). The fields part of K3c also held: 4.3e-9 and 1.0e-9 of rms at equal times. The branch's mf_card.py ran on the card output unchanged; no path fix was needed. Figures were looked at.",
+    "The first reading (core-20261202-053818-e501fe0) compared two different times: the card dumps at the first cycle past dump_dt (t = 1.5217), while batch 52's K3P stops at exactly t = 1.5. The new processor run K3P2 (core-20261202-054234-383dbc3, tlim 1.55) puts a dump at the card's time.",
+    "Decision 0063 item 2 says a failed clause stops the release, so nothing was merged or published: core/multi-field is not merged into core/nrpic, scratch/core/exe/core_nrpic_v12/ was not created, and no changelog section or interface text went to the clerk.",
+    "The candidate's processor builds of the trial-merge tree all held: B12 core-20261202-055249-2989dd2 (the branch's T15/T16 rerun, 88 of 88 files byte-identical), Q12 core-20261202-055253-56c8da8 (restart test against core-v0.11, ALL OK) and MP12 core-20261202-055328-8f4cd8d (MPI on one rank equals the serial build byte for byte; two ranks equal one). The MPI and threaded builds are in scratch/core/tmp/trial_v012/.work/.",
+    "Not established: whether the top-shell difference is rounding (the fields differ at about the rounding of the background-sized variables, which weak shells would magnify) or a real card difference. No run has tested this. The discriminating run, a processor rerun of K3P2 changed only at rounding (about 23 min on one core), was proposed to orch but not run, because the rule says stop.",
+    "Wrong predictions of mine, kept on record: per-shell differences below 1e-9 (measured 2.7e-4); K2 fields at 1e-10 (measured 4.4e-9); KS under 0.1 of the processor's own error in every shell (measured 0.29 and 0.30)."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.12.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b55/mf_card_judge.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b55/mf_rerun_cmp.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b55/k3c_shells.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b55/drafts/changelog_v012.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b55/drafts/READY_v12",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b55/drafts/RELEASE-v0.12.draft.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b55/drafts/rng.md.v012",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261202T061123Z__to-orch__v012-held-for-ruling.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261202T061123Z__to-E-stoch-inf__v012-held-for-ruling.md",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-060615-d1f48d2/fig_kc.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-060947-86b5e38/fig_k3c_shells.png"
+   ],
+   "failed_or_open": [
+    "Release core-v0.12 is HELD FOR RULING because clause K3c (per shell) failed as written. orch must rule; the request with the numbers is in outbox 20261202T061123Z__to-orch__v012-held-for-ruling.md. Nothing was merged or published.",
+    "Not run, because the rule says stop: a processor rerun of K3P2 changed only at rounding, to tell rounding apart from a real card difference at |n| >= 9 (about 23 min on one core).",
+    "Track E's inbox item 52 is open (not blocking): add a sentence on the eps2 sign to noise_tensor.md section 5 and one on new keys on a fresh start to multi_field.md section 2, and answer E's At_ij kick question, which needs a source read.",
+    "Batch 52's k3p_read.py --card was not used, because it compares the wrong times; mf_card_judge.py replaces it."
+   ],
+   "commits": [
+    "8ad816aec Merge branch 'main' into core/nrpic",
+    "core(run): bring in the registration of q0145 from core/multi-field f6f5ac11",
+    "core-v0.12 HELD FOR RULING: card check clause K3c failed as written",
+    "core-v0.12 held: card check table in RELEASE-v0.12.md, KS breakdown",
+    "core outbox: core-v0.12 held for ruling (to orch, to E-stoch-inf)",
+    "core batch 55 close: STATUS, HANDOFF, journal",
+    "43292fbec RELEASE-v0.12.md first line: shell counts from the KS breakdown (pushed to origin/core/nrpic)"
+   ],
+   "requests": [
+    "orch: rule on core-v0.12. Card-check clause K3c (per shell) failed as written: 2.66e-4 against 1e-6, top shells only, with |n| <= 6 agreeing to 6e-9. Either order the processor rerun at rounding (about 23 min on one core) or decide the release without it."
+   ]
+  },
+  "core:clerk-v0.12": {
+   "status": "failed",
+   "established": [
+    "Pause flag /data/haiyangw/nrpic/locks/PAUSE is absent (checked 2026-12-02 06:13 UTC).",
+    "The tag core-v0.12 does not exist; the newest core tags are core-v0.10 and core-v0.11.",
+    "EXTRA PRECONDITION failed, so nothing was changed. The first line of tracks/core/RELEASE-v0.12.md on branch core/nrpic reads 'HELD FOR RULING: CARD CHECK CLAUSE K3c FAILED AS WRITTEN (q0145, run core-20261202-042915-2bbc068, job 6045 COMPLETED; per-shell Q error card minus processor at t = 1.5217 at most 2.66e-4 (Q_1) and 6.84e-5 (Q_2) against the bound 1e-6, 116 and 88 of 214 shells over the bound, from |n| = 9.54 and 10.82 (|n| <= 6 agree to 6e-9; breakdown core-20261202-060947-86b5e38); fields 4.3e-9 and 1.0e-9 of rms (held); K1c 7.7e-15, K1r 2.5e-14, K2 1.9e-6 relative, K4c held; readings core-20261202-053818-e501fe0, core-20261202-060615-d1f48d2; candidate core-v0.12 = branch core/multi-field 2bbc068b, source 1bf92df8, not merged)'.",
+    "The same file reports that Track E's independent check found no blocking failure ('blocking for a release: none', tracks/E-stoch-inf/future/mf_check/CHECK.md on track/E-stoch-inf 14e7ed1d; decision 0063 item 4). The release is held only because card-check clause K3c failed.",
+    "Main was not touched: no merge of core/nrpic, no tag, no release builds, no copies to coord/INTERFACES/, no edits to CLAUDE.md or harness/env/machines/anta.sh, no nrpic-ctx post, no commit or push. Main is clean at 9b2798c76."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/tracks/core/RELEASE-v0.12.md (read only, on branch core/nrpic)"
+   ],
+   "commits": [],
+   "failed_or_open": [
+    "Release core-v0.12 was not made because the precondition failed. RELEASE-v0.12.md on core/nrpic says HELD FOR RULING: card-check clause K3c (per-shell Q error card minus processor at t = 1.5217, bound 1e-6) failed as written. Measured errors were up to 2.66e-4 (Q_1) and 6.84e-5 (Q_2), with 116 and 88 of 214 shells over the bound, all at |n| >= 9.54. Shells with |n| <= 6 agree to 6e-9.",
+    "The orchestrator owes a ruling on K3c: is the bound wrong for high-|n| shells, or is there a defect in the card build? Once the first line of RELEASE-v0.12.md no longer says HELD FOR RULING, the clerk task (merge, tag, builds at .work/build_gpu_v12 and .work/build_cpu_v12, the CLAUDE.md row fold and new row, INTERFACES copies, announcement) can be run again.",
+    "The candidate is branch core/multi-field 2bbc068b (source 1bf92df8). The release file says it is not merged into core/nrpic. A re-run should check that core/nrpic carries it before merging."
+   ],
+   "requests": [
+    "Orchestrator: rule on card-check clause K3c of q0145 (core-v0.12 candidate), then re-issue the release-clerk task."
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+fcc39b667b9ead78f96430fcdee618a01514bcf0
+branch core/kick-order2 (source item kick-order2 of core, batch 56): main 9b2798c76d89e0f66c7371e618ef76e901befd5b
+merged with origin/core/multi-field (2bbc068b2e4ca58f0d441dbed83ca65b1704e2f8), plus the option
+<scalar_field> noise_kick_consistent. Against that base the branch changes in athenak/src:
+scalar_field/scalar_field_kick2.cpp (new, 604 lines), scalar_field/scalar_field.hpp (+18),
+scalar_field/scalar_field.cpp (+1), scalar_field/scalar_field_noise.cpp (+1), CMakeLists.txt (+1).
+fcc39b667 is the last commit that touches athenak/, python/, problems/ or scripts/
+(git diff fcc39b667 HEAD -- athenak python problems scripts is empty at publication; the
+later commits add records, analysis scripts and run manifests under tracks/core/ only).
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+  athena_cpu   serial: RECONFIGURE=1 JOBS=6 scripts/build_cpu.sh
+               /data/haiyangw/nrpic/wt/core-s7/.work/build_cpu_nt, 2026-12-01 22:51 PST (g++ 11.4.0,
+               Kokkos Serial; incremental). The build of the regression
+               core-20261202-065741-454610c (75 of 75 identical with core_nrpic_v11/athena_cpu), of
+               the neutrality run core-20261202-070349-9bf5e47, of the report check
+               core-20261202-065158-fcc39b6, of C16 (core-20261202-065503-ed3a6a1) and of the
+               example pair core-20261202-065910-c91c748. The option tests Q0 to Q6 and the step
+               test (runs core-20261202-063108-8c3774b, -064647-28b2611) ran on the build one
+               source commit earlier (8c3774b72), which differs by the report line only
+               (noise_kick_consistent_report, off when absent).
+  athena_gpu   RECONFIGURE=1 JOBS=4 scripts/build_gpu.sh /data/haiyangw/nrpic/wt/core-s7/.work/build_gpu_nt,
+               2026-12-01 22:56 PST (nvcc CUDA 12.6, host g++ 11.4.0, one A100; incremental; exit 0).
+               COMPILED ONLY: run in no test, on no card (no card time was named for this item).
+published 2026-12-01 by the helper session of source item kick-order2 (core, batch 56)

@@ -1,0 +1,213 @@
+[
+ {
+  "label": "F-hills:lead",
+  "r": {
+   "paused": true,
+   "summary": "paused: the pause flag appeared at 06:26 PST. Before that the batch-11 work was finished, committed and pushed (track/F-hills at 2191ab4e). One step remains: B's finish.\nRESULTS\n- The isolated m/16 binary (R16n + B) does not merge. Its separation falls from 4.95 to a minimum of 3.12 M at t = 73.9 M, then rises to 4.59 M at 107.85 M, so the start is eccentric. The batch-5 prediction (reading E) holds and risk R19 is retired. Run F-20261124-130009-33bef4d; figures read.\n- P1b at m/16 (A) reached 61.8 M with its members unmerged (separation 2.74 M). A1, A2 (0.042 M against a 0.05 bound), A4 and A5 hold; A3 (separation of the binary) cannot be judged yet.\n- C (m/12) matches A within 0.0023 M up to 22 M.\n- A runs 0.53 M closer than the isolated binary at 60 M. Newtonian references (F-20261124-132934-375a163) put the tide together with the members' 1.5% heavier horizon masses at about this size for 40-60 M, but they do not explain the early part. No cause is named (new risk R21).\n- KHSR checks rerun: all 1268 values identical (F-20261124-133112-db7d6b8). I rederived K1 and K2 by hand, so risk R14 is retired. Note v2 (24 pages) is now in note/; I rebuilt it in scratch: no undefined references, checker clean except accepted items.\n- Cause of the cut chains: another user's priority jobs preempted the cards for whole nights. Restarts were only every 5 M and AthenaK writes no restart on SIGTERM, so preempted segments were lost (new risk R20). A and C are closed as stopped.\nFAILED PREDICTIONS\n- My Q1 (merger at even odds): no merger.\n- Q2 clause \"A within 0.1 M of the isolated binary\": it is 0.53 M at 60 M.\n- Q3 in part: C's member masses drift 1.2-1.7e-4 per M, so A4 fails for C.\n- N1m: two clauses refuted.\nNo run failed. A, B and C were cut, not failed.\nGATES\n- G1 is NOT met. Still missing: a complete passage (C8) and the G1 verifier (C18). All 18 other items pass.\n- nrpic-stage verify fails only on the four runs not yet closed (B and the three continuations); every figure and table regenerated identically.\nCARD-HOURS\n- None used this session. Measured use of the batch-5 chains: A 11.77, B 9.28, C 4.26.\n- Registered this session: 48.5 (A2 19.5 to G1; B2 5 and C2 24 to G2).\nSEQUENCER\n- The batch-5 sequencer ended normally after releasing C.\n- The new one, seq_b11.sh (pid 604718), is alive. It holds C2 until B2 ends and restarts a chain cut by its segment cap, within that run's registered card-hours.\n- Decision 0026 item 2 lets it keep submitting while the pause flag is up.\nREQUESTS TO ORCH: outbox 20261124T135319Z (more G1 card-hours for the end of A2; chain cap by",
+   "gates_complete": [],
+   "failed": [
+    "Lead Q1: isolated m/16 pair merges at even odds - refuted (minimum 3.12 M at 73.9 M, rises to 4.59 M)",
+    "Lead Q2 clause: A follows isolated binary within 0.1 M to 61.8 M - refuted (-0.53 M at 60 M)",
+    "Lead Q3 in part and batch-5 A4 for C: C member mass drift 1.2-1.7e-4 per M exceeds 1e-4 and R12's range",
+    "N1m: N1em(60) predicted -0.15..-0.6 M, got +0.004; N1emt within factor 2 of NR at 20-60 M fails at 20 and 30 M",
+    "Chains A (F-20261121-203144-b2cf16b), B (F-20261121-203156-03efdd3), C (F-20261121-203247-961801d) cut by preemption + segment caps (closed/closing as stopped, not physics failures)"
+   ],
+   "next": [
+    "First: harness/bin/nrpic-run finish F-20261121-203156-03efdd3 --status stopped (B; stopped by the pause, nothing written)",
+    "When A2 passes ~130 M: registered b11_cards.py + b11_passage.py, judge A2-1..A2-5 (separation, fates of the members, horizons, constraints), B2 against the Peters apocentre prediction, C2 vs A2",
+    "When A2 reaches the separation (>=170 M): fresh G1 verifier (stage/G1/OPEN.md item 2), then note v3 with the passage and junk at P1b's spheres"
+   ],
+   "requests_to_orch": [
+    "More G1 card-hours for the end of A2: G1 has 1.1 left beyond A2's 19.5. Allow up to 8 more, or let that last part count to G2 (outbox 20261124T135319Z__to-orch__cards-read-continuations-allotment)",
+    "Confirm or object: the sequencer seq_b11.sh continues a chain cut by its segment cap in place, within the card-hours registered for it",
+    "Harness: cap chains by measured card time, or stop counting preempted jobs as segments (a night of preemptions kills a chain)",
+    "Forwarded to core: AthenaK should write a restart on SIGTERM (outbox 20261124T135319Z__to-core__restart-on-sigterm)"
+   ],
+   "runs_pending": [
+    "A2 F-20261124-141118-fbc6419 (Slurm 5172 pending; P1b m/16 from 61.8 to 200 M; output scratch/F-hills/F-20261124-141118-fbc6419; read by stage/review_wave3/b11_cards.py and b11_passage.py)",
+    "B2 F-20261124-135408-1e6db58 (Slurm 5171 pending; isolated m/16 binary from 107.85 to 140 M; output scratch/F-hills/F-20261124-135408-1e6db58; read by b11_cards.py)",
+    "C2 F-20261124-141842-d5263e9 (Slurm 5173 held until B2 ends; P1b m/12 from 20 to 200 M; output scratch/F-hills/F-20261124-141842-d5263e9; read by b11_cards.py and b11_passage.py)",
+    "Sequencer seq_b11.sh pid 604718 (log scratch/F-hills/seq/seq_b11.log)",
+    "B F-20261121-203156-03efdd3 still 'submitted' in nrpic-run: finish not yet run (stopped at pause)"
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": true,
+   "summary": "PAUSED: the pause flag appeared at 06:18 PST (five-hour window at 80%). I started nothing after that. Everything is committed and pushed (track/A-emd-pbh at 2077982c).\n\nESTABLISHED\n- Threshold scan of the expanding ball (A-20261124-131120-5c974ce, figures read; threshold_ball/JOURNAL.md entries 3-10):\n  - T1-T3 hold. Every mesh-B member with delta_c >= 0.35 forms a persistent horizon, with |ddet| <= 0.14 M and |dmmed| <= 9.4e-3.\n  - The code's finite-duration threshold equals the exact one: 0.41033 on mesh B against exact 0.41026; 0.4083 on mesh A (A-20261124-140131-48c636c).\n  - The extra horizon mass at first detection is in the slice, not added by the finder: the finder agrees with the slice's own trapped sphere on the mesh line within 0.3-1.5%.\n- Periodic job 2 (P0L A-20261122-235305-4ea0aa5): the cfl_number 0.5 fix holds on the refined mesh to t = 140 (Q1a/c/d, Q2, Q3; A-20261124-130507-10510ac). Posted to core.\n- P0L found no horizon. The slice is trapped only from t = 132, at coordinate r ~ 0.075, under four finest cells (A-20261124-131430-d1a2ee6). From the restarts the finder converges from no start radius (A-20261124-131232-e7b58f8).\n- Mesh-A guard stop: the processor restart G1 repeats the card stop exactly. G2 (no lapse_leak) stops 0.5 M later, at another cell. G3 was still running at the pause.\n- Interim G2 package in stage/G2: 9 PASS, 10 OPEN, 1 FAIL (C3). Verify: every check passes except the runs check, which fails only on runs still open. REVIEW-wave3 section 7 is written; RISKS rows 31-35 are new. Inbox: 3 acknowledged. Outbox: 2 posts.\n\nFAILED: G2 is not met and nothing goes to review. The failed predictions and runs are in the failed list.\n\nCARD-HOURS: 0 started this session. The eleven scan runs plus P0L closed this session recorded 7.32. G2 total: 12.83 used, 30.45 left.\n\nGATES: G0 and G1 are signed. G2 is not met; still missing:\n- converging constraint norms (C3);\n- a P0L horizon and the Szekeres runs (C1);\n- mesh C at the threshold;\n- a fresh-context verifier;\n- the ladder schematic, a slice mosaic and the note's G2 sections.\n\nORCH: rule on the 0.1 constraint bound of SCOPE section 3 (outbox constraint-bound-ruling).",
+   "gates_complete": [],
+   "failed": [
+    "T4 reason refuted: mesh A finds the horizon (3 searches) then stops at the guard 2.3 M later (run A-20261121-235851-d2200d7 failed, exit 3, both members)",
+    "T5: C-R1.25 ddet +0.040 vs conv_ball C +0.017 (difference 0.024 > 0.02)",
+    "T6: constraint ratio on the line 0.11-0.21 at t = 0 and 0.3-3 later (bound 0.1); A members guard-stopped",
+    "Q1b as worded: H_max above 0.1 only in the first ~0.3 time units (the data's own 0.49 at t = 0)",
+    "P2 in part (r0 = 1.21 turnaround 4.9% > 3%; central lapse below 0.3 at t = 91, not before 70), P3 (no horizon found), P4 in part (region norm 0.168 > 0.05 by t = 50)",
+    "F1 in part: slice trapped only from t = 132, mass 4.5-5.0 not within 10% of M_B 3.14"
+   ],
+   "next": [
+    "When the pause lifts: close G3 (A-20261124-132016-ecf12c3) and run K4 (threshold_ball entry 10, start command there) to test whether the time step or the source extrapolation causes the constraint floor",
+    "When C-d0.42 (Slurm 5150) and S1L (Slurm 5149) end: nrpic-run finish, then judge T4 on mesh C and S1-S3; then P0L6 (D1-D5) and C-d0.40 (T7) from sequencer_b11",
+    "G2 package: a fresh-context verifier of the conv_ball and threshold_ball numbers (C18), ladder schematic, slice mosaic, note G2 sections, Szekeres card series"
+   ],
+   "requests_to_orch": [
+    "Rule on the 0.1 constraint bound of SCOPE section 3. Every run fails it from t = 0, while the invariant results converge. Outbox 20261124T133627Z__to-orch__constraint-bound-ruling.md; no reply needed before K4 has run.",
+    "Information: G2 for Track A is not ready for review. stage/G2/OPEN.md lists what is missing. A fresh-context verifier agent is needed for C18 (no agent tool in this session)."
+   ],
+   "runs_pending": [
+    "A-20261122-173202-f98c79f C-d0.42 continued in place, Slurm 5150 PENDING, t = 40 to 51. Output scratch/A-emd-pbh/A-20261122-173202-f98c79f/. Read by threshold_ball/scripts/analyse.py --member C-d0.42 (T4).",
+    "A-20261123-025907-97bab8d S1L continued in place, Slurm 5149 PENDING (Slurm estimates it starts 11-25 05:09), t = 50 to 220. Output scratch/A-emd-pbh/A-20261123-025907-97bab8d/. Read by job2_q.py and analyse_scouting.py (S1-S3).",
+    "sequencer_b11 (pid 207327; state in scratch/A-emd-pbh/sequencer_b11/, queue periodic_threshold/queue_b11.txt) holds line 1 P0L6 (6 levels, 7 card-h asked, D1-D5) and line 2 C-d0.40 (14 asked, T7). It submits them when fewer than two A jobs are queued or running.",
+    "A-20261124-132016-ecf12c3: G3 processor restart still running at the pause (~20 min left). Output scratch/A-emd-pbh/A-20261124-132016-ecf12c3/G3/. Manifest still open: close it with nrpic-run finish."
+   ]
+  }
+ },
+ {
+  "label": "C-sidm:lead",
+  "r": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 11 analysis round (2026-11-24, 12:50-14:00Z). track/C-sidm pushed at ae70fa7c. Most batch-5 card runs finished; ten chains were cut by preemption and are being continued.\nEstablished (JOURNAL 2026-11-24T13:12Z; figures read):\n- Ten chains ended FAILED only because preemption used up their segments. Jobs of another user in partition `priority` cancel ours, and AthenaK writes no restart on SIGTERM. Event logs and sacct confirm this. The chains are continued in place from their newest restart, with a restart every 10 M; that cadence is confirmed in the new restart files.\n- Block A: on M/8 at N = 1e5 the controls of y0 = 0.334032 and 0.344 collapse on their own, at 534.8 and 549.3 M. Kicked runs collapse at 294.5 M (kin, 0.334032), 449.0 M (kout, 0.334032) and 229.8 M (kin, 0.344). Run C-20261124-130634-3338d9b.\n- D2: t_c is 164.0, 163.4 and 166.0 M for collision cells M/8, M/4 and M/2. Collision rates agree within 2.1 per cent and the budget closes to 3e-16. Run C-20261124-130442-0819c88.\n- Conductivity: H.1-H.4 hold, and kappa/kappa_1 = 1.020 +- 0.004 at zero cell size and k lambda (C-20261124-131012-f920f45). This answers G1 reservation 1.\n- Run (v): the particle energy diffusion scales as 1/N (ratio 11.1; C-20261124-130222-6a4924d).\n- Timing T: 8.29 s per M (C-20261124-131129-e93be29).\n- Every collapse time was rechecked with a reader of my own that shares no code with the package scripts (C-20261124-132113-52c2abe).\nFailed predictions: A.3 and A.4 (the controls collapse, so block A cannot bracket the threshold); D2.2 (the collisional collapse comes 21 per cent earlier on M/8 than on M/4); N.3; the kick-out part of A.1. N.4 and N.6 pass only by the letter, with a phase confound on record. Four analysis runs failed on bugs in my own scripts and were rerun.\nSequencer: alive (pid 4068739). It now submits while the pause flag exists, logs why an item waits, continues cut chains and gives new chains 20 segments. Two C jobs are pending; 11 items are queued.\nFollow-ups queued with predictions written first (JOURNAL 13:14Z): the threshold control at N = 1e6 and at N = 1e4 on M/8, and D2 on M/16. All decks use cfl 0.25 and no lapse_leak.\nGates: G0 and G1 are signed. G2 is not met (7 of 20 items pass, 4 fail, 9 open). The stage/G2 package is written; verify fails only on a run still going, and was run without output checksums after the full check timed out on about 0.5 TB. A G2 verifier's coverage is listed in stage/G2/OPEN.md.\nCard-hours: 17.59 used by the batch-5 queue since 2026-11-21; 25.0 of 45 toward G2 counted by `nrpic-run budget`; about",
+   "gates_complete": [],
+   "failed": [
+    "A.4: two of three block-A controls collapse on their own on M/8 at N = 1e5 (534.8, 549.3 M); M/8 at N = 1e5 is unfit for the scan (run C-20261124-130634-3338d9b)",
+    "A.3: seed-1 control, kick-in and kick-out at y0 = 0.334032 all collapse before 600 M",
+    "A.1, kick-out part: Delta falls and turns negative from 300 M instead of rising",
+    "D2.2: t_c(f = 2) on M/8 is 163.4 M, 21 per cent below 206.64 M on M/4 (run C-20261124-130442-0819c88)",
+    "N.3 (run (v)): amplitude ratio 1.51 falls in neither predicted interval",
+    "Ten card chains cut by preemption (out of segments), not physics failures: C-20261123-025228-6ecb543, -032324-938ecbd, -222003-02195a0, C-20261124-035054-c06503f, -053105-2fcc8af, -061134-ab6cc0a, -07"
+   ],
+   "next": [
+    "N6c (threshold control at N = 1e6 on M/8): judge NS.1 (noise relaxation) against NS.2 (scheme drift); this decides the threshold scan: seeds at N = 1e6, or an M/16 control plus a gauge leg plus a request to core",
+    "M16 (D2 on M/16, collision cells M/4): judge M16.1-M16.2 for mesh convergence of the collisional collapse time",
+    "As the continued chains end: close A.1 and A.2, the scatter of control collapse times over seeds 1-3, and kicked-minus-control collapse times (G1 reservation 2); then start a G2 verifier"
+   ],
+   "requests_to_orch": [
+    "outbox 20261124T133351Z: +15 card-hours toward G2, to be used only after N6c decides the branch",
+    "outbox 20261124T133351Z: harness change so that submit_chain.sh does not count segments ended by preemption against MAX_SEGMENTS, plus a CLAUDE.md note on short restart cadences while the preemption lasts",
+    "outbox 20261124T133352Z (to core, for information): AthenaK SIGTERM handler that writes a restart, and the drift rate of core's row-4 controls"
+   ],
+   "runs_pending": [
+    "A324s1c+ continued, C-20261123-032324-938ecbd (Slurm 5163, pending) -> blockA_delta.py --ripple-tmax 400",
+    "A334s3o, C-20261124-120250-9e6a3ba (Slurm 5164, pending; 24-segment cap) -> blockA_delta.py",
+    "queued in tracks/C-sidm/longruns/seq/queue.txt behind them: A344s1o+ (C-20261123-025228-6ecb543), A324s1o+ (C-20261123-222003-02195a0), N6c (new), M16 (new), A334s2c+ (C-20261124-053105-2fcc8af), A334s3c+ (C-20261124-082221-7f03a8e), N4c (new), D2f2s2+ (C-20261124-035054-c06503f), A334s2i+ (C-20261124-061134-ab6cc0a), A334s2o+ (C-20261124-075153-72499e7), A334s3i+ (C-20261124-091733-b92f4e5); outputs in scratch/C-sidm/<run_id>/; readers listed in HANDOFF.md"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": true,
+   "summary": "paused: the pause flag appeared at 06:18 PST. The lead session of D-bh-dress for batch 11 ran from 04:51 to 06:19 PST. I stopped, committed and pushed up to 72225e97 on track/D-bh-dress. Where I stopped is in g2long/JOURNAL.md entry 13.\n\nEstablished (registered runs; figures looked at):\n- Null test at M/16: holds (H3). The largest |ES-1L16 - V-1L16| on 100-300 M is 1.99e-4, against 2.28e-4 at M/8 (judge_long D-20261124-131138-0b8ffc5).\n- R5 (ES-1L16) and FV4 (V-1L4) are both done and closed.\n- FV4 (D-20261124-131149-9f0166d): P1 holds, P2 is refuted, P3 holds (only as a description), P4 holds at 0.59 card-hours.\n  - P2: the M/4 finder offset is -8e-3, and the offsets change sign twice across M/4, M/8, M/16, so they show no mesh order.\n- Constraints outside the horizon (test XC, D-20261124-134211-c6fce88): bounded in every long run.\n  - XC2 holds narrowly: the near-hole level drops only by a factor of 1.05 from M/8 to M/16.\n  - With dust, the residual behaves like particle sampling noise.\n- Data at 4N and N/4 and smoke tests S7, S8, S9 all held. Also produced the boundary/gauge figure (-131657-89cd963), the slice mosaic (-134644-2389227) and stage/G2/LADDER.md.\n- Raw output of the finder test FP (not yet judged): with a converged finder, the vacuum horizon mass moves by at most 1.8e-5 at M/8 and about 4e-6 at M/16 over 100-450 M. The production finder jumps 1.3e-4 between plateaus on the same dumps. So the null-test floor most likely comes from the finder's stopping rule, not the spacetime.\n- Housekeeping: preemptions had duplicated removal records; fluxio.drop_overlaps now removes them. The three drift_controls tools are committed (decision 0030).\n\nFailed predictions:\n- P2, as above.\n- XC2: the expected drop by a factor of 1.3-3 did not happen.\n- FP-ext (ii), likely: the 5e-5 bound is exceeded (6.5e-5 at 250 M in the FP log; judgement pending).\n\nCard runs:\n- Three chains had been cut by preemptions; I resumed each from its newest restart: FF4 (job 5152, from 456 M), FE4 (5153, from t = 0) and FK (5144, held, from 200 M).\n- FN4, the 4N run, is registered and held (5170).\n- The new sequencer in scratch/D-bh-dress/g2long_seq3 is running and releases FK, then FN4.\n- The batch-10a sequencer ended normally.\n- Card time used this session: 0.16 card-hours (two preempted segments).\n\nGates: G0 and G1 are already signed. G2 is not met: still missing are particle number (N/4, 4N), the third mesh for the growth run, the note text, the G2 verifier and nrpic-stage verify.\n\nNext:\n1. Close FP and FP-ext and judge them with fp_analyse.py, then post the finder request to c",
+   "gates_complete": [],
+   "failed": [
+    "FV4 P2 refuted: M/4 finder offset -9.9e-3 to -7.9e-3 (predicted +4e-3 to +2.5e-2); no mesh order of the production-finder offset (D-20261124-131149-9f0166d)",
+    "XC2 expected fall factor 1.3-3 failed: M/8 to M/16 only 1.05 (the prediction as written, M/16 below M/8, holds narrowly; D-20261124-134211-c6fce88)",
+    "FP-ext (ii) likely fails its 5e-5 bound: 6.5e-5 at 250 M in the FP run log, not refuted (< 1e-4); registered judgement pending",
+    "Chains FK, FE4 and FF4 closed as 'FAILED (MAX_SEGMENTS reached)' after preemptions on 2026-11-23; FF4 and FE4 were preempted again at 05:00 PST; all three resumed, not repeated",
+    "FNQ (N/4) and FL16 (M/16 growth) not queued: G2 card allotment exhausted (4.29 card-hours left)"
+   ],
+   "next": [
+    "Close FP (D-20261124-130935-fdca920) and FP-ext (D-20261124-140606-286a302) with nrpic-run finish, then register fp_analyse.py on both probe files and look at its figure; judge FP1-FP5 and FP-ext; post the finder request to core",
+    "Judge FE4 (P5), FF4 (P12-P14), FK (P7-P11) and FN4 (N1-N4, XN) when they end; register FNQ and FL16 once the card allotment allows",
+    "G2 package: note v3 (long runs, FP, XC, ladder, mosaic), fresh-context G2 verifier, nrpic-stage verify without a timeout, then report"
+   ],
+   "requests_to_orch": [
+    "Card allotment for D toward G2: 4.29 card-hours were left before FN4 (cap 4.0). Please raise it by 8 card-hours, or say which of FNQ (N/4, cap 3.0) and FL16 (M/16 growth, cap 5.0) to drop. Request: tracks/D-bh-dress/outbox/20261124T134216Z__to-orch__g2-card-allotment.md",
+    "For the record: MAX_SEGMENTS of the resumed chains was raised in chain/config.sh (FF4 and FE4 to 10, FK to 12, FN4 to 7) because preemptions consume segments. Card time is still bounded by what the segments actually run."
+   ],
+   "runs_pending": [
+    "D-20261124-130935-fdca920 FP (processors, 4 cores; was 24 of 28 probes in at the pause): output scratch/D-bh-dress/D-20261124-130935-fdca920/fp/probes.json; close with nrpic-run finish, read with g2long/tools/fp_analyse.py",
+    "D-20261124-140606-286a302 FP-ext (processors, 2 cores; 2 of 8 probes in): output .../fpx/probes.json; read with fp_analyse.py",
+    "D-20261123-022727-1c17e73 FF4 ES-FL4 (M/4, 456 to 500 M): Slurm 5152 pending; read with g2runs/tools/esf_criteria.py --base esfl4 and flux_tools/esf_analyse.py (P12-P14)",
+    "D-20261123-022726-1b133af FE4 ES-1L4 (M/4, 0 to 300 M): Slurm 5153 pending; read with g2long/tools/judge_conv.py (P5-P6)",
+    "D-20261123-022725-a553496 FK ES-FLK (200 to 400 M): Slurm 5144 held, first in the sequencer; read with esf_criteria/esf_analyse --base esflk (P7-P11)"
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "status": "no report"
+  }
+ },
+ {
+  "label": "core:row4b",
+  "r": {
+   "status": "partial",
+   "established": [
+    "Six level-2 row-4 chains closed (nrpic-run finish, one segment each, 0.63 card-hours per run). Fates of all six models of levels 1+2 by the rule of JOURNAL 2026-11-21T20:26Z, run core-20261124-130055-9fc9901: 0.69875 member and control collapse (244.25 M, 259.75 M); 0.7175 both collapse (294.25 M, 293.5 M); 0.73625 STAYS (D = +0.0014). On cells of M/8 with 10^4 particles, collapse within 300 M is ",
+    "Predictions: P5, P6, P7 and P9 hold. P8 is refuted, just: the 0.73625 control lies 0.0430 below its equilibrium lapse over 200-300 M, against a bound of 0.04.",
+    "[JUDGEMENT, untested] The bracket may be set by the 300-M window rather than by a stability threshold. Near the bracket the kick no longer matters (at 0.7175 member and control collapse 0.75 M apart), the controls collapse later the larger y_c is, and the surviving pairs drift inward steadily, member and control alike: their 50-M means fall to 0.933 (0.73625) and 0.964 (0.755) of the equilibrium l",
+    "Level 3 queued, predictions P10-P15 committed first (JOURNAL 2026-11-24T13:05Z). Initial data run core-20261124-130236-68d4ee5. Six chains on the release core-v0.6 card build, 11.82 card-hours asked, about 5.1 expected: 0.726875 member and control from 0 to 600 M (core-20261124-130310-597d9ca, -130340-31cf5e8); the 0.73625 and 0.755 pairs continued from their 300-M restarts to 600 M (-130347-7d6a1",
+    "T5 of branch core/noise-level2 (card smoke run by Track E): PASS. Runs E-20261123-035724-b661081 and check E-20261123-090718-6203c87; verdict.json and smoke_check.png looked at. Card against processor over 30 cycles: box means within 1.7e-13 relative, rms within 2.0e-11. Wall per cycle at level 2 over level 0: SR 1.156, USR 1.136, inside the predicted +5 to +20 per cent. E's ablation run AL2S was "
+   ],
+   "open": [
+    "paused: the pause flag /data/haiyangw/nrpic/locks/PAUSE appeared at 2026-11-24T14:19Z, after all deliverables were committed and pushed; the session closed with nothing half-done.",
+    "Pending card runs (row 4, level 3): jobs 5154 and 5155 are pending by priority; 5156-5159 are held and the sequencer (pid 3904230, log scratch/core/tmp/lead_b11/sequencer.log) releases them; decision 0026 item 2 allows it to keep releasing while the pause flag stands. The next session closes them an",
+    "Predictions P10-P15 are open, so it is not yet known whether the 300-M bracket (0.7175, 0.73625) is a stability threshold or an effect of the run length.",
+    "G2 of core is not met: ladder rows 3 and 4 partial, C2 three-way convergence, C6 (open chains; pre-program directories without manifests), C12 package documents.",
+    "Inbox messages 1-10 of core are still unacknowledged (outside this session's task)."
+   ],
+   "requests": []
+  }
+ },
+ {
+  "label": "core:step-limit",
+  "r": {
+   "status": "no report"
+  }
+ },
+ {
+  "label": "kb:stage/KB-G3/verifier",
+  "r": {
+   "status": "done",
+   "established": [
+    "Item 1, the stratified sample of 60 claims (seed 20261124, committed in 2e05c967 before the draw run kb-20261124-130442-e69c2e8): 54 of 60 correct = 90 %, 95 % Clopper-Pearson interval 79.5-96.2 %. Weighted by cell size, the estimate for the 810 claims of the four strata is 93.8 % (standard error 3.5 %). By stratum: S1 (fulltext, checked) 17/18, S2 (fulltext, located by machine) 17/18, S3 (to_veri",
+    "Claim 682 (D) is wrong as worded although it is labelled fulltext/checked. In 1305.2619 SFWpaper.tex L443 the 15 per cent belongs to the 4Gm variant, not to the Gondolo-Silk distribution. The claim also says the 2.59 and 9.2 per cent were read off Fig. 1, but they were computed in run D-bh-dress-20261115-145636-5259f48 (reference_table.txt). Claim 85 is a fragment with nothing to check.",
+    "Four of the six brief to_verify seeds in the sample have no processing at all, although the knowledge base already holds the answer: 781 (2611.12831 main.tex L75: one global time step), 714 (the word cosmology does not occur in 2611.12831), 809 (INSPIRE records exist for 4 of its 8 ids) and 804 (its parts are located in claims 370 and 854/855). The tracks' own to_verify claims (9, 413, 414, 416, 6",
+    "Item 2, refutations (tracks/kb/stage/KB-G3/verifier/verdicts/refutations.tsv; the arithmetic is in run kb-20261124-132849-3ebad97, arith_checks.json):",
+    "- Refuted brief seeds: 10 of 11 confirmed, 5 of them with a qualification. Claim 737 is not confirmed as a refutation: the brief's sentence is true, only incomplete (2606.02712 L205, L559, L798)."
+   ],
+   "open": [
+    "Not checked: 5 refuted printed statements (829, 832, 834, 838, 840) and 6 superseding claims (825, 827, 833, 835, 839, 841). They rest on a track's recomputation or on reading a figure. For 835 only the provenance file was checked.",
+    "Not checked: the targets of bibliography entries that print no identifier. Resolving them needs INSPIRE, which this package may not query.",
+    "Not checked: claims outside the sample (item 1 is a statistical estimate), the brief-check CHECK.md rows other than the corrected ones, and the tests that the 'verified' code links cite (not rerun).",
+    "Predictions P1c and P3c failed (see the journal). P1c: 8 of 12 to_verify claims processed correctly, at the refutation bar. P3c: 61 % of printed identifiers resolved, against 95 % predicted.",
+    "Gate status is for the lead or orch to decide. KB-G3 holds for the tracks' evidence queue. It does not hold for the 30 brief seeds that have no CHECK.md row, if those seeds count as part of the queue that bears on G1."
+   ],
+   "requests": [
+    "To the kb lead, five corrections:",
+    "- Reword claim 682: the 15 per cent belongs to the 4Gm variant, and the 2.59 and 9.2 per cent are computed in run D-bh-dress-20261115-145636-5259f48, not read off a figure.",
+    "- Process the 30 brief seeds that have no CHECK.md row, at least 781 (2611.12831 L75), 714 (no cosmology in 2611.12831), 809 (INSPIRE records for 4 of 8 ids) and 804 (pointers to claims 370 and 854/855).",
+    "- Relabel 737 as a correction rather than a refutation."
+   ]
+  }
+ },
+ {
+  "label": "kb:ingest4",
+  "r": {
+   "status": "partial",
+   "established": [
+    "All 13 papers that F and D asked for are now in the store. 2605.22525 was already there; the other 12 were fetched with nrpic-fetch-arxiv in run kb-20261124-130450-5e22375 and their arXiv records checked in run kb-20261124-131019-d622860. 1904.03781 is Croker et al. part II; Croker-Weiner part I is 2107.06643 and Faraoni-Jacques is 0707.1350, both already in.",
+    "Track A sources, found through INSPIRE (runs kb-20261124-130108-5d1c671 and kb-20261124-130410-9673ce1). Krasinski and Bolejko 2012 is arXiv:1202.5970: szekaph25.tex L106-110 and L328-334 put the apparent horizon at R = 2M, and L405-409 describe the absolute apparent horizon as an oval half inside R = 2M. Conformal flatness of the t = const slices is stated in 1908.02697v3 RB_SzekeresGeometry2.tex",
+    "Track C sources. Relativistic hard-sphere conductivity, massless limit only: 1301.1190v1 HeatCondRelSys.tex L614-667 and L758-760 (2/sigma at 14 moments, 2.5536/sigma resummed, 2.44/sigma Chapman-Enskog, 2.59+-0.07 from a cascade simulation) and 1202.4551v1 main.tex L1424-1452 (diffusion coefficient at 14, 23, 32, 41 moments). DSMC: 1304.3941v2 L553-569 and L836-848 give only qualitative cell-size",
+    "Track D pre-arXiv originals recorded with their DOIs, not fetched (run kb-20261124-132936-4784ebb): Einstein and Straus, RMP 17, 120 (1945) and RMP 18, 148 (1946); Bertschinger, ApJS 58, 39 (1985).",
+    "kb/manifests/arxiv_additions.tsv now has 18 more rows, each with group, priority 2, requester and reason (commit 7c0f9de6); the count test was updated to 78 additions and 762 papers."
+   ],
+   "open": [
+    "paused: locks/PAUSE appeared at 14:17 UTC (five-hour window at 80%). Nothing new was started after it.",
+    "The QA run kb-20261124-141551-a75bc11 (kb qa run --hybrid) was still running with no output yet at the pause. It is not finished and not read, so prediction P8 (golden questions 28 of 32, give or take one) is open. To resume: harness/bin/nrpic-run finish kb-20261124-141551-a75bc11, read QA_REPORT.md",
+    "Failed prediction (part of P10): kb claim check --id 778 printed an empty 'checked:' list, so it did not check the claim. The claim's locator rows were checked by a manual query instead.",
+    "The six old-style papers stay 'review': their plain-TeX title, abstract and headings are not recognised, and the bibliography is not part of the quality score. Front-matter parsing was not attempted.",
+    "The two author-year papers (astro-ph/9510056, gr-qc/9906015) got entries but no citation rows."
+   ],
+   "requests": [
+    "kb lead: finish run kb-20261124-141551-a75bc11 and read its QA report (P8); take the snapshot; run a claims package for 409, 447, 449, 450, 452; record as claims the locators that A and C say they cite.",
+    "kb lead: kb claim check does not reach brief-seed claims whose rows were set by relocate (it printed an empty list for claim 778), so a bad remap of such rows would go unnoticed.",
+    "kb lead (optional): parse plain-TeX front matter (\\centerline titles, {\\bf I. ...} headings, \\eqno) so the six old-style papers can reach status ok.",
+    "orch: information on the 18 manifest additions (outbox 20261124T141719Z__to-orch__additions-ingest4.md); a reply only if a group should change or an addition be dropped."
+   ]
+  }
+ }
+]

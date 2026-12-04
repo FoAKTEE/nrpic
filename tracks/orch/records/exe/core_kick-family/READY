@@ -1,0 +1,105 @@
+READY: executables of branch core/kick-family on release core-v0.12 (core, source item kick-family, batch 64, 2026-12-02)
+=========================================================================================================================
+athena_cpu (serial, tested), athena_gpu (one A100; its card check is queued as q0167 and has NOT RUN at publication:
+the card build has run in no test). Source: branch core/kick-family = origin/core/kick-order2 (release core-v0.12 with
+the option noise_kick_consistent) + main at 30b62c0ad + the members; the source commit is in COMMIT (fc7b10ea8),
+checksums in SHA256SUMS. A scouting executable of a tested branch (decision 0013), NOT a release.
+Interface text with the derivation, every test and its run id:
+  tracks/core/interfaces/kick_second_order.md      (branch core/kick-family; section 8.8, answer (e), sections 10, 11)
+Journal with the derivation (entry 1, before any code), predictions and outcomes, the failed ones included:
+  tracks/core/JOURNAL-kick-family.md               (entries 0 to 7)
+Scripts: tracks/core/analysis/kick_family/ (kf_runs.py, kf_read.py, kf_dsdt.py, kf_predict.py, kf_dn_list.py,
+kf_dn_run.py, kf_dn_read.py, kf_dn_all.py, kf_dn_table.py, kf_card.py, card.list).
+
+READ FIRST. Nothing changes without the option, and nothing changes for the existing member: option absent,
+REGRESSION PASS, 75 of 75 items identical with the release processor build .work/build_cpu_v12 (run
+core-20261202-143746-4c5ce3a); noise_kick_consistent = true: every field of 13 dumps and 26 mode files of the pair
+member with both sectors identical with core/kick-order2's executable core_kick-order2b/athena_cpu, and one member
+of Track E's delta-N set identical in its 5 dumps (runs core-20261202-143755-7f102e0, -145049-17903c3). The baseline
+of every reproduction stays the first-order kick, option absent (decision 0069 item 2(a)). Every statistic of the
+curvature perturbation beyond first order depends on the member (decision 0069); the bracket measured here is below.
+
+1. Option (<scalar_field>, read only if present; needs noise = mukhanov_sasaki)
+-------------------------------------------------------------------------------
+  noise_kick_consistent = true | k | pi | flow | time      (false or absent: off)
+      Every value adds, in every stage after the first-order kicks, a second-order correction that cancels the
+      sources the kicks leave in the constraints: f on Pi, cK = -(3/(4 K)) (J_H - 16 pi Pi f) on Khat, and a
+      longitudinal correction of At_ij from a Fourier solve. The values differ in f alone:
+        true, k   f = 0: all of the Hamiltonian part into Khat (the member of core/kick-order2, arithmetic untouched)
+        pi        f = J_H/(16 pi Pi): all of it into the field momentum (cK = 0)
+        flow      (cK, f) = (dK/dt, dPi/dt) of the cell's own Friedmann flow times dtau = -J_H/(16 pi Pi V');
+                  equal to k + lambda (pi - k), lambda = 1 + 3 H Pi/V'; k in slow roll, singular where V' = 0
+        time      f = d/dt [sPi dt_N], dt_N = dN/(alpha H): the first-order kick of Pi applied at the cell's own
+                  number of e-folds (the slicing of the long-wavelength Langevin systems of both papers, with
+                  carrier Pi and background coefficients; the origin of N is the absolute volume of the cell)
+      No state, nothing new in a restart file, no new output.
+      STOPS with a message on: the stops of the existing option (several MPI ranks, a refined or non-periodic mesh,
+      MeshBlocks in more than one pack, nfields > 1, noise_level = 2, a cell number with a prime factor above 7);
+      time with noise_level other than 0; a correction that is not finite in any cell (pi needs Pi != 0, flow also
+      V' != 0), with the number of cells and the time.
+  noise_kick_consistent_report = N   as before; for pi, flow, time one more line per call: member, rms f, rms d(sPi)/dt
+
+  Which member? (corrected 2026-12-02, batch 72, as Track E's independent check lists, items a to e of
+  tracks/E-stoch-inf/kick2/family_check/CHECK.md section 9; decision 0076 item 2) The constraints leave f free.
+  The long-wavelength system of the two papers selects it only after THREE choices, each stated by the papers at
+  first order alone: (1) the slicing on which the first-order kick is simultaneous; (2) the variable that carries
+  the noise: the momentum per proper time Pi = dphi/dtau (P0 line 708; the code's first order) or per e-fold
+  dphi/dN (P1's system as printed, P1 lines 106-107); (3) whether the noise coefficients are the background's
+  (levels 0, 1) or the cell's (P1's own runs, its level 2: P1 lines 487, 520, 783-790). With carrier Pi and
+  background coefficients, proper time gives k and equal e-folds gives time; pi and flow are selected by no slicing.
+  Proper time is the slicing of P1's runs (geodesic slicing, P1 lines 483, 503); P0's full equations (lines
+  653-659) hold a general lapse and four gauge families (P0 line 694), so they are not "proper time" in general.
+  pi and flow are two members the constraints allow, NOT a bracket of what the constraints allow (lambda of flow
+  runs to -1e3 deeper in ultra slow roll; they bound nothing). time takes dN = N_cell - <N> with N_cell =
+  -(1/2) ln chi: the decks' initial slice is not flat (chi = chi_b (1 + 2 Psi)), so time keeps the slice's Psi
+  and depends on the origin of N (a homogeneous initial slice changes time - k by 14 per cent; Track E run
+  E-20261202-164143-d7bf136). Quote a second-order statistic with the member named, and the bracket with the
+  sentence of interface text 8.8 (all three numbers: 3.7e-4 between k and time, 2.9 per cent between pi and flow,
+  4.4e-3 for level 2 against level 0, each at 32^3, band |n| <= 8). Values for release (decision 0075 item 1(c)):
+  true, k, pi, time; flow is a documented scouting value.
+
+2. Example (examples/; run from there, the mode files are named relatively)
+---------------------------------------------------------------------------
+  usr_stochastic_consistent_time.athinput   inflection deck, 32^3, noise_nmax2 = 64, scalar and tensor sources,
+                                            noise_kick_consistent = time, noise_kick_consistent_report = 2
+  usr_stochastic_consistent.athinput        the same with the value true; usr_stochastic_tensor.athinput without
+    ../athena_cpu -i usr_stochastic_consistent_time.athinput time/tlim=1.26 -d <outdir>     (26 cycles, 80 s)
+  (run to t = 0.2 with this executable: core-20261202-150027-2f83ef2). Another member: add
+  scalar_field/noise_kick_consistent=pi (or flow) on the command line.
+
+3. What is tested (processors, 32^3; journal entries 2 to 6; interface text 8.8)
+--------------------------------------------------------------------------------
+  - Option absent: 75 of 75 regression items identical with core-v0.12 (core-20261202-143746-4c5ce3a).
+  - true and k: bytes of core/kick-order2's executable (above).
+  - Restart (continued from t = 0.5): later dumps identical for pi, flow, time. Eight MeshBlocks of 16^3 against one:
+    identical for pi and flow; time differs at rounding (2e-13; its box means are sums in another order).
+  - Constraints, pair of signs with both sectors: the even M_a without box mean and the even H of k, pi, flow, time
+    agree to four digits at every dump (at t = 0.54 0.22, at t = 1.03 0.03 of the pair without the option); the box
+    mean of M_a is the same to five digits in all (no member can reach it). Scalar pairs: the residual is the
+    slice's, propagated source-free (ratio 0.993 to 1.000). Tensor sector with pi: as the existing member.
+  - First order unchanged (odd parts within 1e-8; the odd Pi of pi 2e-8, a third-order term). Second-order
+    transverse-traceless field unchanged (3e-16 to 6e-16 absolute, the rounding of gt_ij).
+  - Second-order scalars differ between members at order one: against k the even K of pi is 0.7 to 4 times larger,
+    its even phi 30 to 90 times; time changes K and chi by 0.04 to 0.37; flow is 0.064 of the way from k to pi
+    (lambda of this deck). Runs core-20261202-143755-7f102e0, reading -145435-eda3476, -145549-d16bdbc.
+  - time: the code's d(sPi)/dt equals the five-point time difference of dumps to 4.6e-5 (core-20261202-145707-d49ebac).
+  - Delta-N statistics (Track E's kick2/dn_pairs set: 32^3, band |n| <= 8, mirrored pairs at identical random
+    numbers; member minus option absent at N* + 10): Delta a_zeta = +8.75e-7 (k), +1.276e-4 (pi), -6.47e-5 (flow),
+    +3.30e-6 (time); the skewness moves by 1.3e-4, +1.89 per cent, -0.96 per cent, 4.9e-4 of itself; variance within
+    6e-8; tail counts within one cell (core-20261202-145049-17903c3, -145428-82d4173, reading -154003-54cead8).
+
+4. NOT tested, not done
+-----------------------
+  - athena_gpu: card check q0167 judged 2026-12-02 (batch 72; JOURNAL-kick-family.md entry 8): K1, K2, K5 held for
+    the three members; K3 FAILED as written for all three (rms(H) record max 5.42e-7 against 3 x ~2e-9) and K4 for pi
+    and flow. The branch is HELD FOR RULING (tracks/core/RELEASE-v0.13.md on core/nrpic). Use the new members on
+    processors only until the ruling.
+  - WITHDRAWN (Track E's item e): "the leading-order model leaves out the initial slice" as the explanation of its
+    factor 2 to 2.5 for pi and flow: a run with a homogeneous slice (E-20261202-164143-d7bf136) keeps the factor.
+  - 64 cells and larger, a production deck (band to |n| = 32): deeper in the ultra-slow-roll phase Pi falls by six
+    orders and lambda of flow runs to -1e3; pi and flow may stop there on a non-finite correction. Not run.
+  - pi, flow at noise_level = 1 and with noise_tensor_mode_eq = lattice (they run; no test); time with a lapse that
+    is not uniform (its formula assumes one).
+  - A transverse-traceless second-order member; a member that shifts sA_ij in time as well.
+  - A check by a second agent of the derivation (8.4), (8.5): done by Track E (family_check/CHECK.md: the algebra
+    holds term by term; the selection holds with the change above). kf_predict.py was read, not rerun, there.

@@ -302,6 +302,38 @@ void Particles::NrpicInit(ParameterInput *pin) {
   if (pin->DoesParameterExist("particles", "deposit_fine_shape")) {
     nropt.deposit_fine = pin->GetBoolean("particles", "deposit_fine_shape");
   }
+  // <particles> deposit_cap_spread = uniform | shape (absent: uniform, the rule of
+  // release core-v0.12): how a cloud whose lattice is coarser than the leaf cells is
+  // spread onto them (NrpicDepositSources; NrpicShapeCdf)
+  if (pin->DoesParameterExist("particles", "deposit_cap_spread")) {
+    const std::string sp = pin->GetString("particles", "deposit_cap_spread");
+    if (sp != "uniform" && sp != "shape") {
+      std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__
+                << std::endl << "<particles> deposit_cap_spread = '" << sp
+                << "' not recognized (uniform or shape)" << std::endl;
+      std::exit(EXIT_FAILURE);
+    }
+    nropt.deposit_cap_shape = (sp == "shape");
+    if (nropt.deposit_cap_shape && nropt.deposit_fine) {
+      std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__
+                << std::endl << "<particles> deposit_cap_spread = shape and "
+                << "deposit_fine_shape = true are two rules for the same leaf cells: "
+                << "set one of them" << std::endl;
+      std::exit(EXIT_FAILURE);
+    }
+    if (nropt.deposit_cap_shape && nropt.deposit_shape == 1) {
+      // decision 0073 item 2(a): the shape of the linear cloud is one degree below its
+      // assignment function, a cube with sharp faces; with one or two particles per
+      // cell of the cap the deposited density has sheets of relative size one at the
+      // faces of the cubes (tracks/core/interfaces/deposit.md)
+      std::cout << "### FATAL ERROR in " << __FILE__ << " at line " << __LINE__
+                << std::endl << "<particles> deposit_cap_spread = shape needs "
+                << "deposit_shape = pcs or tsc: with deposit_shape = cic each capped "
+                << "cloud is spread as a cube with sharp faces (sheets in the deposited "
+                << "density)" << std::endl;
+      std::exit(EXIT_FAILURE);
+    }
+  }
   NrpicRegionInit(pin);
   NrpicDepStateInit(pin);   // badmetric_max, interp_lapse_bound (nrpic_depstate.cpp)
   NrpicKickInit(pin);       // test kick with reproducible random numbers
@@ -756,6 +788,35 @@ Real NrpicTentCdf(const Real t) {
 }
 
 //----------------------------------------------------------------------------------------
+//! \fn  Real NrpicShapeCdf
+//! \brief integral from minus infinity to t of the SHAPE of a cloud of nb cells per
+//! direction, in lattice cells about the particle: the centred B-spline of degree nb - 2
+//! (nb = 2: a top hat of width one; 3: the tent of half-width one; 4: the quadratic
+//! spline of width three).  Its differences over the lattice cells of the cloud are the
+//! weights of the assignment function, the B-spline of degree nb - 1.  Used by
+//! <particles> deposit_cap_spread = shape.
+
+KOKKOS_INLINE_FUNCTION
+Real NrpicShapeCdf(const int nb, const Real t) {
+  if (nb == 2) {
+    return (t <= -0.5) ? 0.0 : ((t >= 0.5) ? 1.0 : t + 0.5);
+  } else if (nb == 3) {
+    return NrpicTentCdf(t);
+  }
+  if (t <= -1.5) { return 0.0; }
+  if (t >= 1.5) { return 1.0; }
+  if (t < -0.5) {
+    const Real u = 1.5 + t;
+    return u*u*u/6.0;
+  }
+  if (t > 0.5) {
+    const Real u = 1.5 - t;
+    return 1.0 - u*u*u/6.0;
+  }
+  return 0.5 + t*(0.75 - t*t/3.0);
+}
+
+//----------------------------------------------------------------------------------------
 //! \fn  void Particles::NrpicDepositSources
 //! \brief deposits the ADM matter sources of all particles onto the mesh with the
 //! first-order (cloud-in-cell) shape,
@@ -770,6 +831,13 @@ Real NrpicTentCdf(const Real t) {
 //! density is spread uniformly over the leaf cells inside each lattice cell.  The
 //! sums are conserved in the same way, and the particle size no longer shrinks with
 //! the mesh, which matters when there are fewer particles than fine cells.
+//! With <particles> deposit_cap_spread = shape the spread onto finer leaf cells is not
+//! uniform: a leaf cell gets the integral of the cloud shape (the B-spline one degree
+//! below the assignment function, of the cell size of the cap) over it.  The leaf cells
+//! of a lattice cell still sum to its weight, exactly, so the sums are conserved as
+//! before; the deposit is the leaf-cell average of the particles convolved with that
+//! shape, as smooth as the shape (pcs: continuous with its first derivative; cic: a
+//! cube with sharp faces, of use only with many particles per leaf cell).
 //! With deposit_adaptive the cap of each particle follows the local particle density:
 //! it is the finest level, between deposit_min_level and deposit_max_level, whose cells
 //! contain at least deposit_ppc particles at the coordinate density of the previous
@@ -835,6 +903,7 @@ void Particles::NrpicDepositSources() {
   // ... for the linear cloud by the integrals of its assignment function over the leaf
   // cells, which needs the lattice cells next to those of the cloud as well
   const bool fine_lin = fine_shape && (nb == 2);
+  const bool cap_shape = nropt.deposit_cap_shape;   // <particles> deposit_cap_spread = shape
   const int nx = fine_lin ? 1 : 0;
   const int ns = nb + 2*nx;
   // several ranks (nrpic_mpi.cpp): table of all MeshBlocks, and the Lorentz factor and
@@ -979,8 +1048,11 @@ void Particles::NrpicDepositSources() {
       // in lattice cells (used by deposit_fine_shape only)
       // sdl: linear cloud, offset of the particle from the centre of the first lattice
       // cell of its cloud, in lattice cells (used by deposit_fine_shape only)
+      // acl: lower face of the first lattice cell of the cloud minus the position of
+      // the particle, in lattice cells (used by deposit_cap_spread = shape only)
       Real xb[3], wt[3][4], gs[3][4];
       Real sdl[3] = {0.0, 0.0, 0.0};
+      Real acl[3] = {0.0, 0.0, 0.0};
       for (int d=0; d<3; ++d) {
         Real xi = (xp[d] - gmin[d])/h[d] - 0.5;
         if (nb == 3) {
@@ -994,6 +1066,7 @@ void Particles::NrpicDepositSources() {
           gs[d][1] = 2.0*dd;
           gs[d][2] = -(0.5 + dd);
           gs[d][3] = 0.0;
+          acl[d] = -1.5 - dd;
           xb[d] = gmin[d] + (fl - 0.5)*h[d];
         } else if (nb == 4) {
           Real fl = floor(xi);
@@ -1006,6 +1079,7 @@ void Particles::NrpicDepositSources() {
           gs[d][1] = 2.0*sd - 1.5*sd*sd;
           gs[d][2] = -2.0*(1.0 - sd) + 1.5*(1.0 - sd)*(1.0 - sd);
           gs[d][3] = -0.5*sd*sd;
+          acl[d] = -1.5 - sd;
           xb[d] = gmin[d] + (fl - 0.5)*h[d];
         } else {
           Real fl = floor(xi);
@@ -1019,6 +1093,7 @@ void Particles::NrpicDepositSources() {
           gs[d][2] = 0.0;
           gs[d][3] = 0.0;
           sdl[d] = sd;
+          acl[d] = -0.5 - sd;
           xb[d] = gmin[d] + (fl + 0.5)*h[d];
         }
       }
@@ -1070,6 +1145,58 @@ void Particles::NrpicDepositSources() {
           // (a dipole of +-1/8 in the two fine cells next to a level face that is not
           // capped), so the cell beside the cloud is left alone.
           if (!own && ldep != lcap) continue;
+          if (cap_shape) {
+            // <particles> deposit_cap_spread = shape: a leaf cell gets the integral of
+            // the cloud shape over it, per direction the difference of NrpicShapeCdf
+            // between its two faces.  The leaf cells of this lattice cell sum to its
+            // weight (the differences telescope), no weight is negative and no leaf cell
+            // beside the shape is touched, so nothing depends on the lattice the
+            // neighbouring clouds live on (no rule at faces between levels).  Only the
+            // leaf cells under the shape are visited (sub-cell range widened by one on
+            // either side against the rounding of the range; cells of zero weight are
+            // skipped).
+            const int cc[3] = {c1, c2, c3};
+            const Real rsub = 1.0/static_cast<Real>(nsub);
+            const Real hw = 0.5*static_cast<Real>(nb - 1);     // half-width of the shape
+            Real al[3];
+            int slo[3], shi[3];
+            for (int d=0; d<3; ++d) {
+              al[d] = acl[d] + static_cast<Real>(cc[d]);
+              const int s0 =
+                  static_cast<int>(floor((-hw - al[d])*static_cast<Real>(nsub))) - 1;
+              const int s1 =
+                  static_cast<int>(ceil((hw - al[d])*static_cast<Real>(nsub))) + 1;
+              slo[d] = (s0 < 0) ? 0 : s0;
+              shi[d] = (s1 > nsub) ? nsub : s1;
+            }
+            const Real ivf = 1.0/(sz(mb).dx1*sz(mb).dx2*sz(mb).dx3);
+            for (int kk=slo[2]; kk<shi[2]; ++kk) {
+              const int k = k0 + kk;
+              if (k < ks || k > ke) continue;
+              const Real wz = NrpicShapeCdf(nb, al[2] + static_cast<Real>(kk+1)*rsub)
+                            - NrpicShapeCdf(nb, al[2] + static_cast<Real>(kk)*rsub);
+              if (wz == 0.0) continue;
+              for (int jj=slo[1]; jj<shi[1]; ++jj) {
+                const int j = j0 + jj;
+                if (j < js || j > je) continue;
+                const Real wy = NrpicShapeCdf(nb, al[1] + static_cast<Real>(jj+1)*rsub)
+                              - NrpicShapeCdf(nb, al[1] + static_cast<Real>(jj)*rsub);
+                if (wy == 0.0) continue;
+                for (int ii=slo[0]; ii<shi[0]; ++ii) {
+                  const int i = i0 + ii;
+                  if (i < is || i > ie) continue;
+                  const Real wx = NrpicShapeCdf(nb, al[0] + static_cast<Real>(ii+1)*rsub)
+                                - NrpicShapeCdf(nb, al[0] + static_cast<Real>(ii)*rsub);
+                  if (wx == 0.0) continue;
+                  const Real wfv = wx*wy*wz*ivf;
+                  for (int n=0; n<Tmunu::N_Tmunu; ++n) {
+                    dep.Add(mb, n, k, j, i, wfv*q[n]);
+                  }
+                }
+              }
+            }
+            continue;
+          }
           if (fine_shape && nsub <= 32) {
             // <particles> deposit_fine_shape: inside a lattice cell of the cloud the
             // weight follows the assignment function instead of being the same in every

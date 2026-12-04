@@ -1,0 +1,28 @@
+[
+ {
+  "label": "core:deposit-restart",
+  "r": {
+   "status": "done",
+   "established": [
+    "Branch core/deposit-restart (worktree /data/haiyangw/nrpic/wt/core-s6, renamed from core/s6; main 99daf1cd merged, plus core/nrpic 63301bc5 for the lead's records and scripts, whose source equals main's), pushed, tip 04b34f227. Source of the change: 87da91ef1d04067f91cc8319a9dd19bafe532f31. Processor tests complete; card check queued, not run; no card time used.",
+    "ITEM 2, state the restart file lacked [VERIFIED by reading nrpic.cpp and by runs]: with deposit_adaptive the level caps come from e_prev (sqrt(gamma) E of the deposit before), a recursion over the run; a continued run restarted it with two deposits, the first at deposit_min_level. Only e_prev is missing: tm_prev is rebuilt once the sources of the dump are rebuilt exactly, and the step densities ar",
+    "ITEM 2, small deck problems/tests/deposit_adaptive_restart.athinput (4e4 particles, three static levels; A straight to t=4, B continued from t=2; runs core-20261128-195730-c5b29ef, again on the final build core-20261128-201626-f6c0fa7; readers core-20261128-200012-4160af9, core-20261128-201834-9c460e3): core-v0.9 adaptive: 20 of 20 history rows differ, E_max 0.329 off at the first row, at most 0.3",
+    "ITEM 2, Track A's S1L from its file of t=50 (run core-20261128-200003-a46f266, reader core-20261128-201135-0de7f64, against the lead's pair a9 of core-20261128-184151-393d854): continued against straight at cycles 5389, 5390: time, sum_mW, int_E, alpha_min, alpha_max equal, E_max within 1.4e-15, mean_K within 2.8e-14 (core-v0.9: E_max 0.219, alpha_min 1.2e-8). Straight run equals the lead's core-v",
+    "ITEM 2, which options were already exact: every continuation WITHOUT deposit_adaptive (fixed-cap pair byte for byte on both builds; the lead's pair n6 within 1e-13); with it, none before this build. Restart files pass both ways between the formats (run core-20261128-201225-dd976ee: core-v0.9 from the new file and the new build from core-v0.9's file both give core-v0.9's continued history byte for "
+   ],
+   "open": [
+    "CARD CHECK NOT RUN: queued in the shared queue as q0115 (label core-dr-card, priority 2, eighth of ten waiting at 12:33 PST; cards held by another partition). athena_gpu is built and untested on a card. List tracks/core/analysis/deposit_restart/card.list, judge dr_card_check.py (prediction K, journa",
+    "The bounded lapse does not help Track A's coarse member: with interp_lapse_bound the reproducer fails three cycles sooner (3078). With the removal alone it stops at cycle 3080 by the bound or at 3083 on the fields. The cause of that stop, the collapse the mesh does not resolve, is untouched; the lea",
+    "Lapse undershoot is shown on Track A's restart file only and against the cell values, not against an exact lapse: no processor deck with a known lapse profile was written. No bound on the reconstructed metric gamma_ij (determinant -20 at the centre is the same overshoot).",
+    "Several MPI ranks not run: the block NRPDEP01 is neither written nor used there, so the restart defect stays on several ranks; two conditions were added to the deposit across ranks untested. Newtonian mode with deposit_adaptive across a restart: hooked, not tested.",
+    "A particle whose Lorentz factor is finite but below one (reconstructed metric not positive definite, small momentum) is still deposited; flagging it would have changed runs that pass today."
+   ],
+   "requests": [
+    "Lead of core: when q0115 has run, close its run and judge it with tracks/core/analysis/deposit_restart/dr_card_check.py (exact commands in journal entry 4), then write the verdict into READY; retry q0115 if it was preempted.",
+    "Lead of core: merge core/deposit-restart into core/nrpic (no source conflict expected), repeat the byte regression on the merged build, and take section 1 of tracks/core/interfaces/deposit_restart.md into the changelog of core-v0.10.",
+    "Track A (decision 0054 item 2): list the results that rest on chains continued with deposit_adaptive=true; a gate result must come from a run started by the new build or one whose every restart file was written by it. Message posted in tracks/core/ou",
+    "Orchestrator, to decide: whether the default of badmetric_max (100 particles) is the bound wanted; in Track A's coarse member it stops the run one cycle before core-v0.9's guard did."
+   ]
+  }
+ }
+]
