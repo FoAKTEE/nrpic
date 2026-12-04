@@ -5257,7 +5257,7 @@ manifest and the scripts of `analysis/sf_mpi/` were brought from `origin/core/sf
 identical additions, the manifest resolved to this branch's closed copy). Both runs closed with `nrpic-run finish`
 (ad158a479, aa9b98049). Only file names and status lines of the card output were looked at before this entry.
 
-### Judging rule and prediction for q0176, written before the judge runs (03:50 PST)
+### Judging rule and prediction for q0176, written before the judge runs (03:48 PST)
 
 The clauses are those of `JOURNAL-sf-mpi.md` entries 3 and 5 (branch core/sf-mpi), judged with the branch's
 `card_judge.py` against the twins and yardsticks of run core-20261204-003028-84f2121, which were made BEFORE the card ran
@@ -5291,7 +5291,7 @@ Refuted: P75-1 by one differing byte; P75-2 by a part after the slice above 10 y
 both 4 ulp and 10 Y2; P75-4 by a column above 10 yardsticks. Consequence fixed now: K1 failed, or a K2 part that holds
 neither as written nor by (i) nor (ii) -> HELD FOR RULING, no merge.
 
-### Outcome of q0176, judged as written (03:52 PST): run core-20261204-114835-c4949e4 (`card_judge.py`)
+### Outcome of q0176, judged as written (03:49 PST): run core-20261204-114835-c4949e4 (`card_judge.py`)
 
 Checked first that the card runs are what the clauses assume: each `*_r2` log reads "Number of parallel ranks = 2", 4
 MeshBlocks per rank, "box sums in the fixed order ..., 2 MPI ranks, files written by rank 0", `CUDA_VISIBLE_DEVICES=0`,
@@ -5313,5 +5313,5 @@ Predictions: P75-1 HELD; P75-2 the clause part HELD (no failure even at the slic
 its low end (D/Y 0.0013 to 0.0067 for chi and Pi and phi of US0/UT0: the step yardstick Y1 of chi is 6e-6, a field
 the step moves much more than the contraction does); P75-3 HELD (trivially: no part needed it; Axx, Axy of UT0 differ
 by less than the floor and also hold as written); P75-4 HELD (largest D/Y 1.75).
-Consequence fixed at 03:50: K1 and K3 held, every K2 part held -> step (3) of the batch (merge, builds, regression,
+Consequence fixed at 03:48: K1 and K3 held, every K2 part held -> step (3) of the batch (merge, builds, regression,
 tests, publish), and the release file's first line follows from those tests.
