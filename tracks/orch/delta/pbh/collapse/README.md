@@ -390,8 +390,8 @@ checksums are in `c1_inputs/SHA256SUMS*`; the generator is `scripts/make_c1_inpu
 | round trip | `roundtrip_test.nrcosmo2` (orch-20261204-180303-bdc4627) | (5, 6, 7) | bit for bit; NRCOSMO1 stretch identical to `cosmo/ic/nrp_io.write_fields` |
 | F2 | `f2_flrw_radiation_n32.nrcosmo2` (same) | 32^3, any box | psi = 1, K = -3, alpha = 1, Ahat = 0, gt = identity, rho = 3/(8 pi) = 0.1193662073189215, u = 0 |
 | F3 | `f3_wave_n32.nrcosmo2`, `f3_wave_n64.nrcosmo2` (same) | (32, 16, 16) over (lambda, lambda/2, lambda/2); (64, 16, 16) over (lambda, lambda/4, lambda/4); lambda = 2 pi/0.05 = 125.66370614359172 | zeta = 1e-3 cos(k (x - x1min)), k = 0.05; cubic cells |
-| F6 | `f6_q1_above_n64.nrcosmo2`, `f6_q1_below_n64.nrcosmo2` (orch-20261204-180603-5e3c97f and the rerun) | 64^3 over [-46, 46)^3, deck `decks/f6_peak.athinput` | q = 1, C_m = 1.2 and 0.8 delta_c, r_m = 10, peak at the origin |
-| (F6, finer file) | `f6_q1_above_n256.nrcosmo2`, `f6_q1_below_n256.nrcosmo2` | usable only if the reader accepts a file finer than the root | see the format note below |
+| F6 | `f6_q1_above_n64.nrcosmo2`, `f6_q1_below_n64.nrcosmo2` (orch-20261204-182109-cd31c7e; identical bytes in orch-20261204-180603-5e3c97f) | 64^3 over [-46, 46)^3, deck `decks/f6_peak.athinput` | q = 1, C_m = 1.2 and 0.8 delta_c, r_m = 10, peak at the origin |
+| (F6, finer file) | `f6_q1_above_n256.nrcosmo2`, `f6_q1_below_n256.nrcosmo2` (orch-20261204-182109-cd31c7e) | usable only if the reader accepts a file finer than the root | see the format note below |
 
 **F3 reference.** `c1_inputs/transfer_mu0.txt` (the conformal-time lapse, `lapse_harmonic = 1/3`,
 `lapse_kdriver = 0`, zero shift) and `transfer_mu1.txt` (`lapse_kdriver = 1`). Columns: x = k/(aH), a,

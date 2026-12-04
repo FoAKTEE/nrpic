@@ -449,3 +449,9 @@ What this says about the draft (to be relayed; I do not edit the source):
    every MeshBlock, the root included, is filled by the same periodic cubic interpolation from the file
    mesh. With p = 2 (256^3, 2.6 GB) the finest level of the F6 deck starts at 6e-3 and level 2 at 2e-4.
    A quintic interpolation would be the alternative; not measured.
+
+**12:27 CST, outcome of the second F6 run (orch-20261204-182109-cd31c7e, code at f989bb4b5).** Both clauses
+HOLD. The three files written again have the checksums of the first run (fc6a1c5d..., 7eb0df09...,
+4f6eb725...). Below threshold from the 256^3 file: finest level at the centre 2.2e-3 (Hamiltonian),
+4.5e-4 (momentum); level 2: 2.7e-5 at the centre, 2.0e-5 at r_m. Checksums of all four F6 files:
+`c1_inputs/SHA256SUMS.f6`. The files to use are those of this run directory.
