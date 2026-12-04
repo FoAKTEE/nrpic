@@ -5418,3 +5418,24 @@ window and a gauge statement; M_psi at finite r is not the mass after the gauge 
   athena_gpu_mpi 502c3506..., built from source 3f320f0e whose athenak/src tree is 69166a4d, the merged tree's),
   as for v0.13.
 - R2 to R4 entered as one registered run (cand_tests.sh, 4 cores), started 04:05.
+
+### R2, R3 held; the 64-cell rank tests stopped for time; R4 restarted at 32 cells (04:18 PST)
+
+Run core-20261204-120457-48946e9 (`release_v14/cand_tests.sh`, 4 cores; recorded by `nrpic-run` as failed, exit -15,
+because I stopped it, see below). Its completed parts, each rc 0 in its `rc.txt`:
+- **R2 HELD: 180 of 180 scalar-field files identical** to release core-v0.13 (`noise_tensor/t_regress.py`, total
+  PASS; srg, srg_restart, usr, usr_restart and the other decks all identical).
+- **R3 HELD**: restart test ALL OK (against core-v0.13); MPI smoke test of the particle module M1 (MPI build on one
+  rank, 17 files identical to the serial build) and M2 (two ranks, records as on one rank, differences 0.0); chain
+  tests `test_keep_rst.py` and `test_submit_chain.py` TEST PASS; Python twins: kick2 `t_unit.py` U1 to U5 ok, table
+  twin `t_twin.py` ALL True, `draw_stats.py` moments as expected (<|A|^2> 1.0012, 0.9990 against 1; <A conj B>
+  within 0.0022 of 0 to twice that, 0.0017 and 0.0027 in the second mode's components; var 0.5023, 0.5004).
+- R4 as written in cand_tests.sh (bytes at 32 AND 64 cells on 4 cores) would have taken about two hours (the
+  branch's byte group took 4812 s on 6 cores, run core-20261203-231011-a506b19, most of it the 64-cell cases). At
+  04:15, 50 s after it began, I stopped it by process id (the script, t_mpi.py and four athena runs) so that the
+  release fits the batch. R4 is re-entered as run `release_v14/rank_tests.sh` at 32 cells: every group (bytes,
+  restart, pair, draws, sectors, stops) with the merged MPI build, and the byte group again with the branch's MPI
+  build, compared file by file. The 64-cell cases are covered on the identical source tree by the branch's run
+  a506b19 and, for the merged build, only through that comparison: stated so in the release file.
+- Threaded build `build_cpu_omp_v14rc`: rc 0, 604 s at 2 jobs. Card build with MPI `build_gpu_mpi_v14rc` building
+  at 2 jobs (to show that the merged checkout builds for cards; the published card binaries are the branch's).
