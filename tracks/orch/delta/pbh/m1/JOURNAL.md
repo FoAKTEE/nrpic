@@ -1,0 +1,493 @@
+# Journal: model M1 ("Case I") made ready for production (PBH program on Delta)
+
+Worktree `wt/pbh-m1`, branch `delta/pbh-m1` (from `delta/port` 8cb7350e3). Scope: DESIGN.md section 4
+(models, amplitudes, box, band), section 10 step 3, section 7.2 (row `onepatch_table.py`), blocking items
+B8 and B9 of section 11. Every prediction and criterion is written here BEFORE its test runs; outcomes
+after, failures kept. Labels: [VERIFIED] read at the path or computed in the named registered run;
+[BACKGROUND]; [JUDGEMENT]; [ESTIMATE]; [TO VERIFY]. Debug passes in `scratch/orch/tmp/pbh-m1/` are not
+results and nothing quotes them.
+
+## Entry 0 (2026-12-04 07:20 CST): sources, layout, conventions
+
+- Track E's code is copied through git from `origin/track/E-stoch-inf` at commit
+  **cd43d9e9d0267a36d8502e830c61795787618d5b** into `m1/trackE/`, unedited (`git show <commit>:<path>`):
+  `future/sigw_prep/scripts/{sigw_model,reconstruct,make_decks}.py`, `future/f8/scripts/onepatch.py`,
+  `langevin/sdn/{__init__,langevin,linear,models,exact}.py`, and three data files used by tests
+  (`future/f8/inputs/well_table.txt` -> `f8_well_table.txt`, `future/f8/inputs/deck_params.json` ->
+  `f8_deck_params.json`, `future/sigw_prep/results/reconstruct.json` -> `sigw_reconstruct.json`).
+  `m1/trackE/SOURCE` lists them with checksums. Nothing on that branch is touched.
+- Model [VERIFIED E:`future/sigw_prep/JOURNAL.md` entry 1, README section 1]: eta_H(N) = 0 -> 3.5 -> -0.5,
+  tanh joins of width 0.5 at N_in = 0 and N_end = Delta N = 2.6 + 0.29 log10 P_max; exact Hamilton-Jacobi
+  reconstruction; anchor of 2410.23942 (phi = 3.5, phi_N = -0.11, V = 3.2e-9) at N_CMB = -2; V rescaled by a
+  per-cent factor so that the tree-level peak is exactly P_max (Track E's rule for 1e-3, applied here per
+  amplitude). The physical model at 1e-3 is therefore Track E's; only the box changes.
+- Box (DESIGN section 4): paper B's convention L k_sigma(N*) = 2 pi, i.e. L = 2 pi in code units (a* = 1,
+  H* = 1), and the peak at lattice wave number n_p = 4. I fix N* by k_p = 4 a(N*) H(N*) exactly; the design's
+  N* = N_cross(k_p) - ln 4 differs from it by ln[H(N_cross)/H(N*)] (predicted below 1e-3, reported).
+  Since k_p is about 4.25 k_ref and k_ref leaves at N_in = 0, N* is about +0.06: **the box starts inside the
+  first join, with eta_H(N*) about 1.9, not on a slow-roll attractor** (Track E's started at N* = -2). The
+  slice and the mode file are consistent with that (the mode functions are integrated from Bunch-Davies
+  data at k/aH = 200, 5.3 e-folds before each mode's crossing, in the model background which extends to
+  N = -14; this replaces the design's "3 e-folds before N*", which would put the n = 1 mode at k/aH = 20
+  at its start).
+- Run length: one N_f for both meshes, N_f = N* + ln 64 + 3 = N* + 7.159 (the design's rule for n_max = 64;
+  for n_max = 32 the rule gives 6.47, the common value is kept so that the paired mesh and band legs of
+  DESIGN 5.4 read the same slice). Dumps: `dump_dt = tlim/7` (8 dumps of phi, Pi, chi, K; the last two are
+  N_f - about 1.02 and N_f). The code has no list of dump times (`scalar_field.cpp` Diagnostics: dumps at
+  multiples of dump_dt only, none at tlim unless it is a multiple): design item S8 is real; without it the
+  two reading dumps cost six more.
+- MeshBlocks 64^3 (user's rule; orchestrator journal entry 6). `hist_dcycle = 4`, `con_dcycle = 8`,
+  `con_signed = true`. Seed 20261204 in the decks; a member overrides `job/rng_seed`.
+- Files: `m1/scripts/` (m1_build.py, m1_gauss.py, checks, launch wrappers), `m1/inputs/` (per amplitude
+  `p<amp>/`: table, mode files; decks `pbh_caseI_p<amp>_n<N>.athinput`), `m1/results/`, `m1/fig/`,
+  `analysis/onepatch_table.py` with `analysis/tests/test_onepatch_table.py`.
+
+## Entry 1 (2026-12-04 07:30 CST): predictions before the build and the background checks
+
+Registered run to come: `m1_build.py` on the processor lane (16 cores).
+
+- **P-M1-1 (N*).** k_p/k_ref between 4.22 and 4.27 at the four amplitudes (Track E's row check: 4.227 to
+  4.259 from 1e-4 to 1e-2), so N* between 0.05 and 0.07, and |N* - (N_cross - ln 4)| < 1e-3. Refuted outside.
+- **P-M1-2 (table, Python; criterion of the task: 1e-3).** The Friedmann-Klein-Gordon background integrated
+  in the written table (cubic-Hermite twin of the code) reproduces eta(N) on [N*, N_f] within 1e-3 at every
+  amplitude; expected about 1e-6 (Track E: 7.4e-7 with 20 nodes across the narrowest join), with the 2h
+  table about 8 times worse. Refuted above 1e-3. Tables below 5 MB (pre-commit limit): expected 3000 to
+  20000 nodes because the box now starts at N* - 0.75 and not at -2.5, though the higher amplitudes have a
+  slower field at the end of USR (h falls as e^{-3.5 Delta N}).
+- **P-M1-3 (homogeneous run of the code, criterion 1e-3).** The release processor build with the deck's
+  table, `noise_mode_scale = 0`, at the time steps of the 128^3 and 256^3 decks (dt = 0.25 x 2 pi/N), gives
+  eta_run = 3 + V'(phi)/(H Pi) from `pbh.sf.hst` within 1e-3 of eta(N) on the whole run for every
+  amplitude (Track E: 1.74e-5 for Case I at dt = 0.03 from N* = -2). The start inside the join could make
+  it worse than Track E's; refuted above 1e-3 anywhere.
+- **P-M1-4 (spectrum on the lattice).** P_R at N_f: the largest shell value is at |n|^2 = 16 or its
+  neighbours (15 to 18) and within 1 per cent of P_max; UV log-slope over 2 to 8 k_p is -1.0 +- 0.15;
+  |X_q| changes over the last e-fold by less than 1e-4 for |n| <= 8 and less than 1 per cent for every
+  shell up to 64 (gradient estimate (k/aH)^2 = e^-6 = 2.5e-3 at the top shell one e-fold... at N_f itself,
+  7e-3 x order one at N_f - 1). Mode functions continued in the TABLE background from N* agree with the
+  model background to 1e-5 at N_f. Refuted outside these.
+- **P-M1-5 (linear sigma, Gaussian nu_c).** From DESIGN 13.1 (idealised k^4 / k^-1 shape): var(C_l) at its
+  best radius is 1.44 P_max over the full band at r k_p = 2.33, less 7.8 per cent (cut at 8 k_p) and
+  3.9 per cent (16 k_p). I predict for the real spectrum var(C_l)/P_max = 1.2 to 1.5 at r k_p = 2.2 to 2.6,
+  n_max = 64 above n_max = 32 by 3 to 6 per cent; hence the Gaussian nu_c of the shell criterion
+  (C_l,c = 0.872) about 23, 16.5, 10.5, 7.4 at P_max = 1e-3, 2e-3, 5e-3, 1e-2 (+- 8 per cent). For the
+  volume-averaged variable (kernel 4 j2, maximum 1.227 at y = 3.34): var(Cbar_l)/P_max = 0.8 to 1.2 at
+  r k_p = 2.8 to 3.4, changing by less than 1 per cent between n_max = 32 and 64 (the k^-3 convergence of
+  DESIGN 2.3). Consequence predicted: **at P_max <= 5e-3 the Gaussian nu_c is above 9**, so those
+  amplitudes are in the window only if the non-Gaussian map lowers nu_c strongly (to be measured with the
+  one-patch reference), and 2e-2 may have to be added (DESIGN 13.1). Refuted if var(C_l)/P_max is outside
+  [1.0, 1.7] or the two bands differ by more than 10 per cent in var(C_l) or 2 per cent in var(Cbar_l).
+
+### Entry 1, addendum (07:40 CST): a debug pass, and one more prediction before the registered build
+
+- A debug pass of `m1_build.py` for P_max = 1e-2 alone (unregistered, `scratch/orch/tmp/pbh-m1/dbg1`, NOT a
+  result) ran through; its printed numbers were seen before the registered run: var(C_l)/P_max about 2.0 at
+  r k_p about 3.2 (my P-M1-5 said 1.2 to 1.5 at 2.2 to 2.6: it will fail on the registered run as written;
+  it stays as written), and the table had 7761 nodes. After it I changed, before the registered run: the
+  table now ends at N_f + 6 instead of N_f + 3 (the one-patch reference of sigma = 0.01 lets the last shell
+  in at N* + 4.6 + ln 64 = N* + 8.8, later than N_f, so its end surface is N* + 12), and `m1_gauss.py`
+  gained the shell criterion with the shape-dependent threshold delta_c(q) of DESIGN 2.5.
+- Why the debug numbers differ from the idealised shape [JUDGEMENT, from the debug figure]: the real
+  spectrum is not a broken power law; the logarithmic slope falls smoothly from 3 at k_p/4 through 0 at k_p
+  to -1 only at 2.5 k_p, so the peak is about twice as wide as k^4/k^-1 and var(zeta) is about 1.9 P_max.
+- **P-M1-6 (the two criteria on the Gaussian mean profile).** For the mean profile around a point conditioned
+  on Cbar_l(0; r0) = nu sigma (r0 the radius of largest variance), nu_c of the averaged criterion
+  (areal-volume average of C inside r_m equal to 2/5) and nu_c of the shell criterion with ITS OWN shape
+  parameter, C(r_m) = delta_c(q), agree within 5 per cent (they are meant to be the same criterion,
+  arXiv:1907.13311 [TO VERIFY K5]); the shell criterion with the fixed delta_c = 0.587 of DESIGN section 4
+  lies below both. Refuted if the two differ by more than 5 per cent.
+
+## Entry 2 (2026-12-04 07:50 CST): the one-patch reference `analysis/onepatch_table.py`: design, criteria, predictions (before any of its runs)
+
+Design [JUDGEMENT, following E:`langevin/README.md`]: Track E's phase-space Langevin reference (white noise in
+N with the 2x2 covariance of the linear mode functions at k_sigma = sigma a H, sigma = 0.01, band modes entering
+one after the other; end surface a uniform-field surface after the last noise), rewritten for the table the
+code reads (cubic-Hermite twin, units of the code up to factors sqrt(8 pi)), with one change: the importance
+sampling keeps per path S1 = sum ghat sqrt(dN) e.z (the linear height of the path in units of the linear sigma)
+and S2, so that batches with several tilts nu are combined exactly with the balance heuristic,
+w = 1/sum_j (n_j/n) exp(nu_j S1 - nu_j^2 S2/2). The noise amplitude comes from the curvature mode R of
+E:`sigw_model.ms_mode` through Q = R phi_N, P = H phi_N (R' - eta R); the drift from the table. sigma = 0.01
+lets the last shell (|n| = 64) in at N* + 4.6 + 4.16 = N* + 8.8, AFTER the NR reading slice N_f = N* + 7.16;
+the reference's end surface is phi_bg(N* + 12) (tables extend to N_f + 6 for it).
+
+Criteria, fixed now (script `analysis/tests/test_onepatch_table.py`):
+- **T1, flat-well exact tail** (reference: E:`future/f8/scripts/onepatch.py`, `flat_survival`, `flat_moments`;
+  mu = 1, start at the reflecting wall x = 1, exit x = 0, de Sitter noise in phi only, a flat table; dN = 1e-3
+  with the Brownian-bridge test; tilts nu = 0, 1, 2, 3 away from the exit, 4e5 patches each): the weighted
+  survival P(N_exit > N) at N = 0.5, 1, ..., 10 (exact values 0.37 down to 2.4e-11) agrees with the exact
+  series within 3 standard errors or 5 per cent at EVERY level; the tail rate fitted on N in [4, 10] is within
+  2 per cent of pi^2/4 = 2.4674; the mean of the weights is 1 within 3 s.e.; the untilted mean within 3 s.e.
+  or 1 per cent of 1/2. Prediction: passes; the untilted batch alone runs out of counts near N = 5.
+  Note: Track E's own F8 well TABLE (soft C2 edges, `f8_well_table.txt`) is NOT used as the exact case: its
+  wall is a slope the field penetrates by about 0.06 of the width [ESTIMATE], which moves the exact rate by
+  10 per cent; the exact law holds for a hard wall, which the solver has as an option.
+- **T2, linear spectrum, deterministic (0.5 per cent)**: the flat-gauge mode equations of the reference package
+  (with the table's V'') started from the mode file's (R, R') at N* give |R_q(N_f)| within 5e-3 of the
+  Mukhanov-Sasaki shell factor |X_q| of the build, on 37 shells from |n| = 1 to 64, at each amplitude.
+  Prediction: within 1e-4 (two forms of the same linear equation; the table's V'' is piecewise linear).
+- **T3, linear spectrum, Monte Carlo (0.5 per cent)**: P_max = 1e-3, band n_max = 64, sigma = 0.01, 2e6
+  patches (s.e. of a variance 0.1 per cent): var(delta N) over the band integral of P_R at N_f (continuum
+  density of states) within 5e-3 of 1, at full amplitude and at amplitude x 0.01. Prediction: 1.000 +- 0.002
+  at x 0.01; at full amplitude above 1 by about 0.6 sigma_zeta^2 = 0.1 per cent (next item). Lattice density of
+  states against the exact lattice sum: reported, predicted within 1.5 per cent (Track E: 0.9905, 1.0056;
+  binned shells), not a criterion.
+- **P-M1-7 (the non-linear map, blocking item B9)** [BACKGROUND argument, to be tested by the reference]: Case I
+  is Wands-dual, eta_II (3 - eta_II) = eta_III (3 - eta_III) = -1.75, so V''/H^2 is the same constant through
+  USR and the stage after it: the field moves in a quadratic (hilltop) potential, perturbations of the
+  homogeneous solution are linear, and late times are governed by the growing solution
+  phi - phi_top proportional to e^{0.5 N} (phi_N proportional to e^{-eta_III N}). A patch whose growing amplitude
+  is (1 + d) times the background's reaches the end surface 2 ln(1 + d) e-folds early, so
+
+      zeta = -2 ln(1 - zeta_G/2)       (= -(1/|eta_III|) ln(1 - |eta_III| zeta_G); f_NL = 5/12),
+
+  NOT the sharp-USR-end form -(1/3) ln(1 - 3 zeta_G) quoted in DESIGN section 4. Predictions for the production
+  one-patch runs (entry 4): the conditional median of zeta against the path's linear height S1 follows this map
+  within 2 per cent of zeta up to zeta_G = 8 sigma at every amplitude; the tail P(zeta > x) exceeds the
+  Gaussian by the factor the map implies (at P_max = 1e-2, sigma_zeta = 0.139: the Gaussian 8 sigma level
+  zeta = 1.11 is reached at zeta_G = 0.85 = 6.1 sigma, a factor of about 1e6 in probability); trapped patches
+  (no crossing: the field stays behind the bump that eta_II > 3 implies) below 1e-3 of the weighted mass at
+  zeta_G < 8 sigma. Refuted if the median departs from the map by more than 5 per cent of zeta anywhere below
+  8 sigma.
+
+### Entry 2, addendum (07:55 CST): the T1 tilt as first written FAILED in a debug pass; changed before the registered test
+
+A quick debug pass of T1 (4e4 patches per tilt, unregistered, `scratch/orch/tmp/pbh-m1/dbg_t1`) with the
+constant tilts nu = 0, 1, 2, 3 written above gave the survival right down to N = 4 (ratios 0.99 to 1.04) and
+WRONG below it (0.36 at N = 6, 0.01 to 0.03 at N = 8.5 to 10, with standard errors that did not show it; fitted
+rate 3.24 against 2.467). Cause [VERIFIED by the second pass, in which it could have failed again]: a constant
+push towards the wall is a poor proposal for long survival, log w has variance nu^2 N (about 49 at N = 10),
+and the weighted sum is carried by paths the sample does not hold. The estimator is unbiased; its error
+estimate was not trustworthy. Repair, in the solver and not in the criterion: the tilt profile may depend on
+the state (`tilt_fn`; the weights stay exact because a step's shift depends on the state before it), and T1
+uses nu x the drift that conditions a patch on staying in the well (ground state sin(pi x/2)), nu = 0, 0.5,
+0.8, 1. Second debug pass: ratios 0.98 to 1.04 at all 20 levels down to 2.4e-11, rate 2.4694 (+0.08 per cent).
+The criteria of T1 are unchanged. Lesson carried to the M1 runs: the constant-in-state tilt along the linear
+height S1 is right there only because zeta is a monotonic function of S1 (to be shown by the map of P-M1-7);
+the sum of weights and the agreement of neighbouring tilts are checked per case.
+
+## Entry 3 (2026-12-04 07:55 CST): predictions for the card smoke members (before any card run)
+
+Runs to come, each registered (`scripts/smoke.sh`, `scripts/run_member.sh`: release card build
+`.work/build_gpu_v13/src/athena`, one A100-40GB per member, peak card memory sampled every 2 s with nvidia-smi):
+the 128^3 deck of each amplitude to tlim with its 8 dumps, seed of the deck; the 256^3 deck of P_max = 1e-2
+capped at 600 cycles, then (if the lane's hour allows) whole.
+
+- **P-M1-8 (128^3 members).** Exit status 0 at all four amplitudes, no guard stop, 584 +- 2 cycles
+  (tlim = 7.16, dt = 0.25 x 2 pi/128), 8 dumps of 4 variables (67 MB each). Cost: the orchestrator measured
+  1.64e7 to 1.78e7 zone-cycles/s on the old USR deck (journal entry 6: 856 cycles in about 100 s); the M1 deck
+  has the same band (n_max = 32), so 584 cycles take 70 to 80 s of evolution, 80 to 130 s of wall with start-up
+  and dumps: **0.022 to 0.036 card-hours per member**. Peak card memory 3.9 GB +- 0.6 (64^3 MeshBlocks).
+  Constraints: <|H|/[H]> below 1e-4 throughout; <|M|/[M]> largest near the end of USR, below 0.06 at 1e-3
+  (Track E's kicked Case I pair at 32^3: 0.040) and below 0.25 at 1e-2 (a second-order violation: it grows as the
+  amplitude, sqrt(10) from 1e-3 to 1e-2). Box means: N from <chi> at the end within 0.02 of N_f (the lockstep
+  background is the homogeneous one; the box mean carries the second-order back-reaction).
+- **P-M1-9 (256^3).** 600 cycles end with status 0; rate 1.6e7 to 1.8e7 zone-cycles/s (0.93 to 1.05 s per
+  cycle), so a whole member (1167 cycles) costs 18 to 21 min of evolution, **0.31 to 0.37 card-hours** with
+  start-up and dumps; peak card memory 27.3 GB +- 1.5 (orchestrator's measurement for the USR deck at 64^3
+  MeshBlocks; the mode tables of n_max = 64 are host-side). Refuted by an abort for memory, a rate below
+  1.3e7, or a guard stop.
+- Refutation of either: any non-zero exit, non-finite history, cost outside twice the stated range.
+- **P-M1-10 (the deck's normalisation, read from the last dump of each 128^3 smoke member;
+  `scripts/smoke_read.py`).** First-order reader only (NOT the G3 reader, which is the analysis agent's):
+  zeta_1 = -(1/2) ln(chi/<chi>) - (H/Pi)(phi - <phi>) with H = -<K>/3, Pi = <Pi>. Its Fourier coefficients
+  against the build's shell factors: the mean over the wave vectors with |n| <= 16 of |c_n|^2/|X_q|^2 is
+  1 +- 0.03 at P_max = 1e-3 (about 17 000 exponentially distributed terms: 0.8 per cent of scatter; the rest
+  is second order) and within 10 per cent of 1 at 1e-2; the same ratio per octave of |n| shows no trend beyond
+  that below |n| = 16. A factor wrong in the mode file or in L would show as a ratio far from 1. Refuted
+  outside those bounds.
+
+## Entry 4 (2026-12-04 08:05 CST): outcome of the build (run `orch-20261204-134248-9ccbecb`, exit 0, 16 cores, about 3.4 min per amplitude)
+
+Products copied from the run directory: `inputs/p<tag>/{table_caseI_p<tag>.txt, modes_caseI_p<tag>_n1024.txt,
+_n4096.txt}`, `inputs/pbh_caseI_p<tag>_n{128,256}.athinput` (8 decks), `results/m1_build.json` (all numbers),
+`results/{shells,gauss,background}_p<tag>.npz`, `fig/fig_{background,spectra,sigma}`.
+
+| P_max | Delta N_USR | V rescale | N_cross(k_p) | N* | eta_H(N*) | N_f | tlim | table nodes | max abs d eta (h; 2h) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1e-3 | 1.7300 | 1.005931 | 1.44770 | 0.06111 | 1.958 | 7.2200 | 7.1610 | 7300 | 7.4e-7; 6.0e-6 |
+| 2e-3 | 1.8173 | 1.005177 | 1.44845 | 0.06186 | 1.962 | 7.2207 | 7.1610 | 7974 | 5.2e-7; 4.1e-6 |
+| 5e-3 | 1.9327 | 1.002617 | 1.44909 | 0.06250 | 1.965 | 7.2214 | 7.1610 | 9383 | 3.3e-7; 2.7e-6 |
+| 1e-2 | 2.0200 | 0.999781 | 1.44940 | 0.06281 | 1.967 | 7.2217 | 7.1609 | 10993 | 2.3e-7; 1.9e-6 |
+
+- **P-M1-1 (N*)**: as predicted; N* differs from the slow-roll formula by 3.0e-4 at every amplitude. N* lies
+  inside the first join: eta_H(N*) = 1.96, not 0 (the deck starts in the transition; the mode file carries the
+  exact mode functions at N*, so nothing is approximated by this).
+- **P-M1-2 (table background against eta(N), criterion 1e-3)**: PASSED with a margin of 1e3: max |eta_table -
+  eta_input| = 2.3e-7 to 7.4e-7 at spacing h, 8 times that at 2h (fourth-order convergence shown), relative
+  error of dphi/dN below 1e-8, of H below 2e-14.
+- **P-M1-4 (spectrum and freezing)**: the shell factors of the table background agree with the model's to
+  2e-8 to 9e-8; the change of |X_q| over the last e-fold before N_f is at most 4.0e-3 (the last shells, |n| = 64,
+  which crossed 3 e-folds before), 1.0e-3 for |n| <= 32 and 6e-5 for |n| <= 8. Peak at |n| = 4.000 by construction.
+- **P-M1-5 (variances)**: the part "var(C_l)/P_max in 1.2 to 1.5 at r k_p in 2.2 to 2.6" FAILED:
+  measured 1.92 (n_max = 32) and 1.99 (n_max = 64) at r k_p = 3.22 and 3.18. The idealised k^4 / k^-1 broken
+  power law of the design is not this spectrum: the peak is broad (the slope goes from 4 to -1 over a decade,
+  figure) and the k^-1 tail feeds C_l at all radii, so var(C_l) grows with the cutoff (+3.7 per cent from
+  n_max 32 to 64) and has no clean maximum. var(Cbar_l)/P_max = 1.110 at r0 k_p = 2.89 (inside the predicted
+  0.8 to 1.2) and is cutoff-independent to 7e-4: the volume average is the UV-safe variable.
+  The shell-direct nu_c at delta_c = 0.587: 19.9/19.6, 14.1/13.8, 8.9/8.7, 6.30/6.18 (n_max 32/64), against the
+  predicted 23, 16.5, 10.5, 7.4: FAILED by 15 per cent, for the same reason (larger sigma).
+- **P-M1-6 (averaged against shell-with-delta_c(q), within 5 per cent)**: PASSED at n_max = 32 (1.1 to 1.3 per
+  cent), FAILED at n_max = 64 (6.9 to 7.4 per cent). The profile's q at r_m (12 to 20) depends on the cutoff,
+  the averaged criterion does not (0.7 per cent between the two bands).
+
+Linear sigma and Gaussian nu_c (mean profile conditioned on Cbar_l(0; r0) = nu sigma; n_max 32 / 64):
+
+| P_max | sigma_zeta | sigma[C_l] max | sigma[Cbar_l](r0) | nu_c averaged (Cbar = 2/5) | nu_c shell 0.587 on profile | nu_c shell delta_c(q) | Q_Gauss(nu_c averaged) |
+|---|---|---|---|---|---|---|---|
+| 1e-3 | 0.04290 / 0.04385 | 0.04377 / 0.04458 | 0.03331 / 0.03332 | 26.51 / 26.69 | 21.81 / 21.89 | 26.17 / 24.84 | 4e-155 / 3e-157 |
+| 2e-3 | 0.06070 / 0.06205 | 0.06193 / 0.06308 | 0.04711 / 0.04713 | 18.74 / 18.87 | 15.42 / 15.47 | 18.52 / 17.57 | 1e-78 / 1e-79 |
+| 5e-3 | 0.09604 / 0.09818 | 0.09797 / 0.09980 | 0.07451 / 0.07453 | 11.85 / 11.93 | 9.75 / 9.78 | 11.72 / 11.11 | 1e-32 / 4e-33 |
+| 1e-2 | 0.13586 / 0.13890 | 0.13858 / 0.14118 | 0.10538 / 0.10541 | 8.38 / 8.44 | 6.89 / 6.92 | 8.29 / 7.86 | 2.7e-17 / 1.6e-17 |
+
+The critical profile is the same at all amplitudes (linear theory scaled by nu sigma = 0.883): r_m k_p = 2.44,
+C(r_m) = 0.639 (the type-II limit is 2/3), zeta(0) = 0.82 to 0.83, q = 16 to 20. These nu_c are GAUSSIAN and
+without the non-linear map of zeta; the map of P-M1-7 lowers them (entry 6). At P_max <= 2e-3 the Gaussian
+abundance is below 1e-78: unreachable by any ensemble without the tail map and importance sampling, and
+physically irrelevant if the map does not rescue it.
+
+Figures seen. `fig_background`: eta_H of the four cases rises from 1.96 at N* to 3.25 to 3.38 (the two joins of
+width 0.5 overlap, so the plateau 3.5 is never reached), falls to -0.5 by N = 3.5; table (dotted) on the input;
+eps_H falls from 1.5e-3 to 1e-8 to 7e-8 and regrows as e^{N}; the error panel peaks at 1e-6 near N = 2, five
+decades below the 1e-3 line, the 2h curves a factor of 8 above. `fig_spectra`: smooth broad peak at |n| = 4,
+shell dots on the continuum lines, k^-1 tail through both bands, low-k slope 4 (4.3 at |n| = 0.2 for 1e-3).
+`fig_sigma`: sigma[C_l]/sqrt(P) reaches 1.38 (n_max 32) and 1.41 (64) at r k_p = 3.2 and stays above 1.3 to
+r k_p = 10; sigma[Cbar_l]/sqrt(P) one clean maximum 1.054 at 2.89, four amplitudes and two bands on one line;
+critical mean profile C(r) peaks at 0.64 just under the 2/3 line. Defect of the figure: the y label of the third
+panel is longer than the panel and is cut off (cosmetic, not regenerated).
+
+## Entry 5 (2026-12-04 08:15 CST): outcomes of P-M1-3 and of the 128^3 smoke members; one unexplained number, test fixed before it runs
+
+Runs: homogeneous code runs `orch-20261204-135752-9fe1e16` (8 runs, exit 0), 128^3 card members
+`orch-20261204-135738-3535433` (4 members, exit 0), reading `orch-20261204-140426-174facf`
+(`results/bg_check.json`, `results/smoke_read_128.json`).
+
+- **P-M1-3 (code homogeneous run against eta(N), 1e-3)**: PASSED at all four amplitudes and both time steps:
+  max |eta_run - eta_input| = 1.08e-6, 9.5e-7, 9.9e-7, 1.15e-6 at the 128^3 step (584 cycles) and 7.4e-7,
+  5.4e-7, 3.6e-7, 2.8e-7 at the 256^3 step (1168 cycles; here the table's own error is all that is left); the
+  maximum sits at N = 1.8 to 2.1, in the USR stage. N at tlim equals N_f to 2.2e-8 (128^3 step), 1.4e-9 (256^3).
+- **P-M1-8 (128^3 members)**: exit status 0 at 1e-3, 2e-3, 5e-3, 1e-2; 584 cycles; 8 dumps of 67.1 MB (537 MB
+  per member). Wall 88.5, 78.6, 79.0, 78.8 s (the first includes the cold start of the executable):
+  **0.0219 card-hours per member** (0.0246 for the first), 1.52e7 to 1.58e7 zone-cycles/s (prediction 1.64e7 to
+  1.78e7: 5 per cent slower than the old USR deck, inside the stated cost range). Peak card memory **3969 MiB**
+  at all four (prediction 3.9 GB). Constraints: max <|H|/[H]> = 2.9e-11 (prediction below 1e-4);
+  max <|M|/[M]> = 0.0116, 0.0159, 0.0239, 0.0326 at N = 2.32 to 2.52 (end of USR; predictions below 0.06 and
+  0.25: passed; the growth is as P_max^0.45, i.e. as the amplitude, a second-order violation as argued),
+  3e-4 to 1.0e-3 at the end. Box N at the end is 2.5e-8 below the lockstep N_f at every amplitude. No guard stop.
+- **P-M1-10 (normalisation)**: mean of |c_n|^2/|X_q|^2 over the 17 076 wave vectors with |n| <= 16:
+  0.99894, 0.99893, 0.99892, 0.99890 (criterion 1 +- 0.03 at 1e-3, within 10 per cent at 1e-2): PASSED at all
+  four, and the second-order shift between 1e-3 and 1e-2 is 4e-5. By octave: 0.955 (2 < |n| <= 4), 0.991, 1.002,
+  0.995 (16 to 32). So the mode files, L and the factor (e^{N*} H*)^{3/2} are right.
+- **Not explained yet**: the lowest octave, |n| <= 2 (32 wave vectors, 16 independent pairs), has the ratio
+  0.432 at all four amplitudes (same seed, so one realisation), and the variance of zeta_1 on the mesh is 0.896
+  of the linear lattice sum. For 16 exponentially distributed terms the standard deviation of the mean is 0.25:
+  0.43 is 2.3 sigma low. Either the draw, or a real deficit of the first shells (|n| = 1 is AT the coarse-graining
+  scale at N*: half of it is in the initial slice, half comes through the window, and the first-order reader or
+  the slice could be off there). Test, fixed now: three more 128^3 members at P_max = 1e-2 with seeds
+  20261205, 20261206, 20261207. Prediction if it is the draw: the mean of the |n| <= 2 ratio over the three new
+  seeds (48 independent terms, s.d. 0.14) lies in [0.6, 1.4], and the weighted variance ratio of each member
+  lies within 3 of its expected s.d. (computed from the shell weights) of 1. Refuted (a real deficit) if the
+  three-seed mean is below 0.6. Also added to the reader: the code's own mode functions at the last dump
+  (`.modes` record) against the build's |X_q|, deterministic, criterion 1e-3.
+
+### Entry 2, second addendum (08:20 CST): debug passes of T2 and T3, and one change of size before the registered test
+
+Unregistered debug passes (`scratch/orch/tmp/pbh-m1/dbg_t2`, `dbg_t3`, not results): T2 gave 2e-8 to 1.2e-7 at the
+four amplitudes after the mode integration was vectorised (the first version, one integration per shell, was
+too slow for a lane step); T3 "continuum" with 1.6e5 patches gave var/ref = 1.0006 +- 0.0034, 0.9977 of the
+injected variance, correlation of zeta with the linear height S1 0.99988, and cost 70 s on 16 cores. At that
+cost 2e6 patches x 3 configurations do not fit one lane step: the registered T3 uses **1e6** patches per
+configuration (s.e. of the variance 0.14 per cent; the 0.5 per cent criterion is unchanged). The production
+runs of entry 6 use 1e5 patches per tilt (5 tilts) per case for the same reason.
+
+## Entry 6 (2026-12-04 08:40 CST): outcomes: one-patch tests, the M1 one-patch reference, the seed test, the capped 256^3 members
+
+### 6.1 Tests of `analysis/onepatch_table.py` (run `orch-20261204-141822-3921fc1`, exit 0; `results/onepatch_tests.json`)
+
+- **T1 flat-well exact tail: PASSED.** 4 x 4e5 patches. Weighted survival against the exact series at the 20
+  levels N = 0.5 ... 10 (exact 0.371 down to 2.45e-11): ratios 0.980 to 1.034, |z| <= 1.93 at every level (at
+  N = 10: 2.50e-11 against 2.45e-11, z = 0.7). Tail rate fitted on [4, 10]: 2.4644 +- 0.0022 against
+  pi^2/4 = 2.4674 (-0.12 per cent; criterion 2 per cent). Mean weight 0.99983 +- 0.00094. Untilted mean
+  0.50103 +- 0.00065 (exact 1/2), variance 0.16660 (exact 1/6). The untilted batch alone has no counts beyond
+  N = 5, as predicted.
+- **T2 linear spectrum, deterministic: PASSED.** max over 37 shells of | |R|_flat-gauge,table / |X_q| - 1 | at
+  N_f: 1.2e-7, 4.6e-8, 3.0e-8, 2.5e-8 (P_max 1e-3 ... 1e-2); criterion 5e-3, prediction 1e-4.
+- **T3 linear spectrum, Monte Carlo: PASSED.** 1e6 patches each, P_max = 1e-3, n_max = 64, sigma = 0.01
+  (window N* + 4.61 to N* + 8.76): var(delta N)/band integral = 0.99986 +- 0.0013 (full amplitude) and
+  1.0014 +- 0.0013 (amplitude x 0.01); criterion 5e-3. Lattice density of states against the lattice sum:
+  1.0047 +- 0.0014 (reported; binned shells). Variance over the injected variance 0.9970 to 0.9985. Skewness at
+  full amplitude 0.0660 (the map of P-M1-7 gives 3 x 0.5 x sigma = 0.0654), at x 0.01: -0.0007. Correlation of
+  zeta with the path's linear height S1: 0.99988.
+- Figure `fig_onepatch_tests` seen: twenty red points on the dashed exact line over ten decades, the blue
+  untilted squares leave it at N = 4.5 to 5 (two last squares low, few counts) and stop; the T2 curves are a
+  flat line at zero between the +-5e-3 guides; the three T3 circles lie inside the grey 0.5 per cent band with
+  3 s.e. bars, the lattice one at its upper part. Defect: y label of the third panel cut off (cosmetic).
+
+### 6.2 The one-patch stochastic delta N reference of M1 (run `orch-20261204-141837-ee45900`, exit 0; `results/onepatch_m1.json`, samples in the run directory, 37 MB)
+
+Per case 5 tilts (nu = 0, 2, 4, 6, 8) x 1e5 patches, lattice density of states, sigma = 0.01, end surface
+phi_bg(N* + 12). Mean weight 0.9987 to 1.0023 (+- 0.0024) in all eight cases. Trapped patches: none.
+
+**P-M1-7: PASSED.** The conditional median of zeta against the linear height follows zeta = -2 ln(1 - zeta_G/2)
+with a residual of -1.2 per cent at S1 = 0.7 shrinking to -0.4 to -0.7 per cent at S1 = 10, the same at all
+amplitudes and both bands (criterion 2 per cent, refutation 5 per cent). The residual has the sign and size of
+the offset between the mean and the median of S1 inside a bin of width 0.5 (1.1 per cent at S1 = 0.73, 0.3/S1^2
+far out) [ESTIMATE, not removed]. The form -(1/3) ln(1 - 3 zeta_G) of DESIGN section 4 is excluded: it diverges
+at zeta_G = 1/3 where the paths have zeta = 0.36 (figure, middle panel). Tail P(zeta - <zeta> > x sigma_lin):
+
+| P_max (n_max 64) | sigma_lin | skew (map: 1.5 sigma) | P at x = 4 | x = 6 | x = 8 | x = 8: Gaussian | x = 8: map | x = 10 over map |
+|---|---|---|---|---|---|---|---|---|
+| 1e-3 | 0.04399 | 0.063 (0.066) | 6.16e-5 | 8.76e-9 | 9.69e-14 | 6.2e-16 | 1.03e-13 | 0.94 |
+| 2e-3 | 0.06225 | 0.088 (0.093) | 7.98e-5 | 1.99e-8 | 6.11e-13 | 6.2e-16 | 6.52e-13 | 0.94 |
+| 5e-3 | 0.09846 | 0.146 (0.148) | 1.30e-4 | 9.16e-8 | 1.66e-11 | 6.2e-16 | 1.69e-11 | 0.95 |
+| 1e-2 | 0.13930 | 0.213 (0.209) | 2.17e-4 | 4.12e-7 | 3.66e-10 | 6.2e-16 | 3.79e-10 | 0.95 |
+
+(standard errors 0.6 to 0.9 per cent of each entry; n_max = 32 within 12 per cent of these in the tail, with
+sigma_lin lower by 2.2 per cent.) At P_max = 1e-2 the 8 sigma tail is 5.9e5 times the Gaussian one (prediction:
+about 1e6). The measured tail is BELOW the pure map by 2 to 8 per cent between 5.5 and 10 sigma (0.3 per cent
+in zeta at 8 sigma), significant at these errors and not explained: candidates are the 1.2e-4 of variance not
+along S1 and the residual evolution of H; it is 10 times smaller than anything the NR comparison will resolve.
+No trapped patches because the pole of the map, zeta_G = 2, is 14 sigma away even at 1e-2.
+
+Consequence for the threshold (`m1_gauss.nu_c_profile(fmap=...)`: the map applied to the mean profile,
+zeta_bar -> F(zeta_bar_G), C_l -> F'(zeta_bar_G) C_l,G, an [ESTIMATE]: F of an angular mean, not the mean of F):
+
+| P_max | nu_c averaged, Gaussian | with the map (n_max 32 / 64) | shell delta_c(q), map | shell 0.587, map | Q_Gauss(nu_c map, averaged) |
+|---|---|---|---|---|---|
+| 1e-3 | 26.5 | 20.02 / 20.23 | 21.58 / 21.37 | 19.77 / 19.81 | 2e-89 |
+| 2e-3 | 18.7 | 14.15 / 14.30 | 15.27 / 15.10 | 13.98 / 14.00 | 1e-45 |
+| 5e-3 | 11.85 | 8.95 / 9.04 | 9.66 / 9.55 | 8.84 / 8.85 | 1.8e-19 |
+| 1e-2 | 8.38 | 6.33 / 6.39 | 6.83 / 6.76 | 6.25 / 6.26 | 1.2e-10 |
+
+The map lowers nu_c by a quarter; the three criteria now agree within 8 per cent. Figure `fig_onepatch_m1` seen:
+left, the four tails fan out above the dashed Gaussian, points on the map's lines over 20 decades; middle, all
+medians on the black curve up to zeta = 2.7 at zeta_G = 1.47, far from the dotted linear line beyond 0.5; right,
+the residual a flat band at -0.5 to -1.2 per cent inside the grey 2 per cent band.
+
+### 6.3 The low-|n| ratio of entry 5: it was the draw (runs `orch-20261204-143355-3bf428d`, reading `orch-20261204-143929-61d1e95`)
+
+Three more 128^3 members at 1e-2 (seeds 20261205, 6, 7; exit 0; 86.9, 80.8, 80.9 s; 3969 MiB). Ratio of the
+|n| <= 2 octave: 0.961, 1.030, 1.284, mean 1.09 (prediction for "the draw": inside [0.6, 1.4]; a real deficit
+would have given 0.43): **the 0.43 of seed 20261204 is a 2.3 sigma draw.** Weighted variance of zeta_1 over the
+linear lattice sum: 0.965, 1.021, 1.023 (expected s.d. 0.042); seed 20261204: 0.896 (-2.5 sigma, the same
+fluctuation: that seed is a low-variance box). Ratio over |n| <= 16: 0.991, 1.000, 1.008. The code's own mode
+functions at the last dump against the build's |X_q|: max relative difference 7.2e-4 (criterion 1e-3; passed).
+The first-order zeta_1 of the mesh has skewness 0.02 +- 0.04 where the one-patch delta N has 0.21: the first-order
+reader does not see the map; the non-linear reading (the analysis agent's) must.
+
+### 6.4 P-M1-9, capped 256^3 members (run `orch-20261204-140401-6b384f7`, exit 0)
+
+| member | exit | cycles | wall s | zone-cycles/s | s per cycle | peak card memory | max <|M|/[M]> (to N = 3.7) |
+|---|---|---|---|---|---|---|---|
+| 1e-2, 256^3, nlim 600 | 0 | 600 | 867.9 | 1.171e7 | 1.44 | 27 415 MiB | 0.0326 |
+| 1e-3, 256^3, nlim 600 | 0 | 600 | 881.4 | 1.161e7 | 1.46 | 28 939 MiB | 0.0116 |
+
+- Status and memory as predicted (27.3 +- 1.5 GB; the second member's peak is 1.5 GB above the first's, both
+  under the 40 GB card with 11 GB of margin).
+- **The rate prediction FAILED**: 1.16e7 to 1.17e7 zone-cycles/s, below the refutation bound 1.3e7 (128^3: 1.52e7
+  to 1.58e7). The 256^3 mesh with the n_max = 64 band costs 1.44 s per cycle, flat from cycle 0 to 600
+  (1.42 to 1.44 per hundred cycles), which is Track E's 1.40 s per step (E:`future/sigw_prep/CARDS.md`), not 8
+  times the 128^3 step (1.02 s). Extrapolated whole member: 1167 cycles x 1.445 s = **0.47 card-hours**
+  (prediction 0.31 to 0.37). The cap ends at N = 3.7, before the last shell enters (N* + 4.16); whether the
+  step gets cheaper after that is not seen; at 128^3 it does not (0.127 s per cycle before and after N* + 3.5).
+- Max <|M|/[M]> up to the cap equals the 128^3 value at the same amplitude (0.0326 and 0.0326; 0.0116 and
+  0.0116): the momentum violation is set by the physical field, not by the mesh.
+
+Prediction for one WHOLE 256^3 member (P_max = 1e-2, the deck as written; to run next): exit 0, 1168 cycles,
+wall 1690 +- 60 s (0.47 card-hours), peak 27.4 to 29.0 GB, 8 dumps of 537 MB (4.3 GB), max <|H|/[H]> below
+1e-10, <|M|/[M]> at the end 1.0e-3 +- 0.2e-3, code mode functions against |X_q| within 4e-3 (the last shells
+are still settling: the build's freeze number), ratio |c_n|^2/|X_q|^2 over |n| <= 16 within 3 per cent of 1.
+
+## Entry 7 (2026-12-04 08:50 CST): what the design has wrong, where the 384^3 leg runs, and the first production ensembles
+
+### 7.1 Points of DESIGN.md found wrong or changed by measurement
+
+1. **Section 5.1, memory.** "384^3: 27 GB, fits one A100 (40 GB)" is wrong, and "256^3: 8 GB" is wrong.
+   Measured on the A100-SXM4-40GB with 64^3 MeshBlocks: 128^3 3969 MiB (not 1 GB), 256^3 27 415 to 28 939 MiB.
+   27 GB is the 256^3 member. Scaling by zones, 384^3 needs 92 to 98 GB and 512^3 220 to 230 GB (not 64 GB).
+2. **Section 5.1, cost.** 128^3: 0.022 card-hours per member for N_f - N* = 7.16 (the table's 0.08 is for 10
+   e-folds on another card). 256^3: 0.47 card-hours (inside the table's 0.6 to 0.72 after scaling by e-folds,
+   but 1.34 times the N^4 scaling from 128^3: the step with the n_max = 64 band costs 1.44 s, not 1.02 s).
+3. **Section 4, the non-linear map.** For Case I the map is zeta = -2 ln(1 - zeta_G/2) (the exponent of the
+   growing solution after USR, 0.5), not -(1/3) ln(1 - 3 zeta_G): shown by the one-patch reference at all four
+   amplitudes (entry 6.2). The pole is at zeta_G = 2, not 1/3; no patch is trapped below 14 sigma.
+4. **Sections 3.1 and 4, the variance estimates.** var(C_l)/P_max = 1.92 to 1.99 at r k_p = 3.2 (not 1.44 at
+   2.33), and it depends on the cutoff (k^-1 tail). The volume average does not: var(Cbar_l)/P_max = 1.110 at
+   r0 k_p = 2.89. The collective variable of the sampler should be Cbar_l at r0 k_p = 2.89 (r0 = 0.722 in code
+   units, 14.7 cells at 128^3).
+5. **The amplitude grid against the reach of the samplers.** nu_c of the averaged criterion: 26.5, 18.7, 11.9,
+   8.4 Gaussian; 20.0, 14.1, 8.9, 6.3 with the map. Only P_max = 1e-2 is inside the reach of seed screening
+   (s <= 7 with 1e10 seeds, section 13.2), and only just; 5e-3 needs S6 (nu = 9); 2e-3 and 1e-3 have
+   Q < 1e-45 and give no abundance by any sampler: they are checks of the linear chain and of the map, no more.
+   [JUDGEMENT] a fifth amplitude P_max = 2e-2 would have nu_c (map) about 4.5 (scaled from 1e-2:
+   6.33 x 0.1054/0.149 [ESTIMATE]), Q about 3e-6 per patch: collapse statistics by screening alone, and the
+   place where beta_NR / beta_(delta N) can be measured before S6 exists. Its table and decks are a 4-minute
+   run of `m1_build.py --amps 2e-2` (not built: not in the brief).
+6. **Dumps (item S8).** The code dumps at multiples of dump_dt only; the decks use dump_dt = tlim/7, so the last
+   two dumps are at N_f - 1.023 and N_f, not at N_f - 1 and N_f.
+7. **"Bunch-Davies 3 e-folds before N*".** Replaced by k/(aH) = 200 at the start of each mode's integration
+   (Track E's convention); the mode with |n| = 64 is 4.2 e-folds inside at N*.
+8. **N* is inside the first join** (eta_H(N*) = 1.96): "the box starts in slow roll" is not true of this deck;
+   harmless because the mode file carries the exact mode functions and the slice is built from them.
+9. **One-patch window.** With sigma = 0.01 the last shell of n_max = 64 enters the patch at N* + 8.8, after the
+   NR reading slice N_f = N* + 7.16: the one-patch reference is a late-time statement; its end surface is
+   phi_bg(N* + 12).
+10. **Shell criterion.** With a fixed delta_c = 0.587 on C(r_m) the Gaussian nu_c is 6.9 (1e-2) against 8.4 for
+    the averaged criterion: five decades in Q. With delta_c(q) of section 2.5 the two agree within 1.3 per cent
+    at n_max = 32 and 7 per cent at n_max = 64 (q depends on the cutoff). The averaged criterion is the stable
+    one (design risk R2 is real).
+
+### 7.2 Where the 384^3 leg (X2) runs
+
+It does not fit one A100 (40 GB) and not two. Options, by measured memory (1.63 to 1.72 kB per zone):
+(a) **four A100 of one `gpuA100x4` node**, 216 MeshBlocks of 64^3, 54 per card, 23 to 25 GB per card: fits with
+15 GB of margin, charge 1 per card-hour, queue of hours; needs the stochastic source and the initial slice to
+run under MPI over several cards [TO VERIFY: the orchestrator measured Z4c scaling to 8 A100 on one node; the
+mode synthesis and the per-rank random streams of `noise_draws = independent` under MPI have to give the SAME
+field as one rank: test by a 128^3 member on 1 and on 4 cards, same seed, fields equal to round-off];
+(b) one H200 (141 GB): fits on one card with no MPI question, charge 3, queue of days, 8 nodes.
+Proposal: (a), after the 1-against-4-card identity test; (b) only if that test fails. Three A100 (72 blocks,
+33 GB per card) is too tight. Cost [ESTIMATE]: 0.47 x 1.5^4 = 2.4 card-hours per member if the step scales as
+zones, up to 3.2 if the n_max = 96 band costs what the 64 band did; 48 members: 115 to 155 card-hours (design:
+170).
+
+### 7.3 First production ensemble per amplitude (no S6: seed screening of section 13.2)
+
+Costs measured: 128^3 0.022 card-hours and 0.54 GB of dumps per member; 256^3 0.47 card-hours and 4.3 GB.
+Stratum variable s = max over cells of Cbar_l(x; r0)/sigma, r0 k_p = 2.89, sigma[Cbar_l] = 1.054 sqrt(P_max)
+(0.0333, 0.0471, 0.0745, 0.1054).
+
+| P_max | nu_c (Gauss / map) | what the ensemble can deliver | 128^3 members | card-h | 256^3 members | card-h |
+|---|---|---|---|---|---|---|
+| 1e-2 | 8.4 / 6.3 | the abundance leg: strata of 0.5 in s from 3.0 to 7.0 (8 strata; the top two need 1e9 to 1e10 screened seeds) | 8 x 32 = 256 | 5.6 | 8 x 8 = 64, paired seeds | 30 |
+| 5e-3 | 11.9 / 8.9 | no collapse reachable; the map and Cbar(nu) relation at s = 3 to 6.5 (7 strata) | 7 x 16 = 112 | 2.5 | 3 strata x 8 = 24 | 11 |
+| 2e-3 | 18.7 / 14.1 | linear chain and map only (4 strata, s = 3 to 6) | 4 x 16 = 64 | 1.4 | 8 | 3.8 |
+| 1e-3 | 26.5 / 20.0 | linear chain and map only (4 strata, s = 3 to 6) | 4 x 16 = 64 | 1.4 | 8 | 3.8 |
+| all | | plus 64 unscreened members per amplitude at 128^3 as the brute-force bulk (sum rule, variance, spectrum) | 256 | 5.6 | 0 | 0 |
+| **total** | | | **752** | **16.5** | **104** | **49** |
+
+About 66 card-hours (charge 66 on batch `gpuA100x4`, 132 on interactive): one 4-card job of 17 hours, or four
+1-card array jobs. Disk if every dump is kept: 0.41 TB at 128^3 + 0.45 TB at 256^3: too much; keep zeta maps and
+catalogues as the design's disk rule says and raw dumps of every 16th member (about 55 GB). [JUDGEMENT] The
+256^3 members exist to show that the band n_max = 32 -> 64 does not move the answer (sigma[Cbar_l] moves by
+7e-4, nu_c by 0.7 per cent in linear theory); they are paired by s-stratum, not by field, since the two bands
+are different draws. The abundance at 1e-2 will be decided by the strata s >= 6: about 1.3e-10 x 183 patches =
+2e-8 per box, so 1e9 screened seeds give some 20 boxes above nu_c (map) and 1e10 give 200; with the Gaussian
+threshold (8.4) none: **whether the NR threshold sits near the map's 6.3 or the Gaussian 8.4 is the first thing
+the 1e-2 ensemble measures, and it decides whether screening alone can give a beta at all.**
+
+## Entry 8 (2026-12-04 09:10 CST): state at hand-back
+
+- NOT RUN: the whole 256^3 member predicted at the end of entry 6.4. The card lane ended at 08:47 and its
+  renewal (job 24977570) was still pending at 09:10. The 256^3 cost per member therefore rests on the two
+  600-cycle caps (0.47 card-hours, extrapolated); the dumps at 256^3, the end-of-run constraint values and the
+  normalisation at n_max = 64 on the mesh are unmeasured. Command, from a clean worktree inside a `--gpus=1`
+  step: `harness/bin/nrpic-run submit --kind scouting --gate G0 --cores 8 --purpose "..." -- bash
+  tracks/orch/delta/pbh/m1/scripts/smoke.sh '$NRPIC_RUN_DIR' 256 1e-2`, then `scripts/smoke_read.py`.
+- Registered runs of this work: build `orch-20261204-134248-9ccbecb`; homogeneous runs
+  `orch-20261204-135752-9fe1e16`; 128^3 members `orch-20261204-135738-3535433`; reading
+  `orch-20261204-140426-174facf`; capped 256^3 `orch-20261204-140401-6b384f7`; one-patch tests
+  `orch-20261204-141822-3921fc1`; one-patch M1 `orch-20261204-141837-ee45900`; extra seeds
+  `orch-20261204-143355-3bf428d`; reading `orch-20261204-143929-61d1e95`.
+- Open, in order of weight: (1) the tail of the one-patch reference sits 2 to 8 per cent below the pure map
+  beyond 5.5 sigma, unexplained; (2) the nu_c "with the map" applies a local map to a mean profile, an
+  estimate, not a derivation; (3) the residual of the map test is attributed to binning by an estimate only;
+  (4) cosmetic: two figures have a y label longer than the panel.
