@@ -1,0 +1,96 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261204-120957-5f99f1b",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "T2 of JOURNAL-delta-port.md entry 1 (P3, P4, new variables), final scripts: cmake argument list of scripts/_build.sh before (5189a5176) and after, fake cmake; stamps .configure_args of the existing build directories read and compared, nothing built",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python",
+    "scripts/tests/test_build_args.py",
+    "--base",
+    "5189a5176",
+    "--out",
+    "$NRPIC_RUN_DIR/t2",
+    "--stamps",
+    "/data/haiyangw/nrpic/.work/build_*",
+    "/data/haiyangw/nrpic/scratch/core/tmp/trial_v013/.work/build_*",
+    "/data/haiyangw/nrpic/wt/core-s3/.work/build_*"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "5f99f1bd6dedb94bcaffcb170f10e71bc92b788a",
+    "branch": "core/delta-port",
+    "dirty": false,
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "wt/core-s2"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "040b34837b3725dc9a2a7e457d99262093c965ddbe35bf73fc056adca7f8ed99",
+    "machine_file_sha256": "74821f6262cded3406ddb1a5e2307e0e4b2bb54a8845261b06abe69997d67148",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s2/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "scripts/tests/test_build_args.py",
+      "role": "argv",
+      "sha256": "5ff548df3b20579ac7e5068cd63bc63d648148abd4fad921c57ff63fef84a040",
+      "bytes": 19812,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": 8.628,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261204-120957-5f99f1b",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "a8c78740e182f8dc901a272403b5eecff9685953454326eda970284e4c2d8426",
+    "bytes": 554463,
+    "files": 442
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-04T12:10:00Z",
+  "started": "2026-12-04T12:10:00Z",
+  "ended": "2026-12-04T12:10:09Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 22.0821,
+    "gpu_hours_reserved": 0.8,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 4,
+    "runs": 2063,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  },
+  "finished": "2026-12-04T12:10:09Z"
+}

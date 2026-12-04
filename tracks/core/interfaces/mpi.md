@@ -271,6 +271,41 @@ with `--gres=gpu:2` (the wrapper gives each rank its own card); example
 `tracks/core/analysis/mpi/card_job.sh`. The particle exchange goes through host memory;
 the mesh exchange of AthenaK passes device buffers to the CUDA-aware Open MPI.
 
+### 7.1 The two launchers, and `scripts/mpi_run.sh` (batch 75, 2026-12-04; decision 0087 item 6)
+
+The lines above are the `mpirun` form (Open MPI, this machine). A machine with Cray MPICH
+(NCSA Delta) has no `mpirun`: MPI programs start with `srun`, and the card-aware library
+must be linked and switched on. The two forms side by side, nothing else in the run
+changing (same input, same files, any number of ranks up to the MeshBlocks):
+
+| | `mpirun` (Open MPI; `anta`) [VERIFIED] | `srun` (Cray MPICH; Delta) [TO VERIFY ON DELTA] |
+|---|---|---|
+| build | `MPI=1 scripts/build_cpu.sh DIR`, `MPI=1 scripts/build_gpu.sh DIR` (the same as `CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON"` up to the place of the option in the list) | the same two commands; the GPU build also links `$PE_MPICH_GTL_DIR_nvidia80 $PE_MPICH_GTL_LIBS_nvidia80` (`ldd <exe> \| grep gtl` shows `libmpi_gtl_cuda`) |
+| processors | `mpirun --bind-to none -np 4 athena_cpu -i DECK -d RUN ...` | `srun -n 4 -c 1 athena_cpu -i DECK -d RUN ...` inside a job of 4 tasks (or with `-p cpu -t ... --account=...` in front, opening one), with `MPICH_GPU_SUPPORT_ENABLED=0` |
+| cards | inside a job with `--gres=gpu:2 -n 2`: `mpirun --bind-to none -np 2 tracks/core/analysis/mpi/gpu_bind.sh athena_gpu -i DECK -d RUN ...` (the wrapper gives rank r the r-th card) | inside a job with `-n 4 --gpus-per-task=1`: `MPICH_GPU_SUPPORT_ENABLED=1 srun -n 4 -c 16 --gpus-per-task=1 athena_gpu -i DECK -d RUN ...` (Slurm gives each task its card; no wrapper; without the variable a segmentation fault at the first exchange of device buffers) |
+| restart | `mpirun -np M athena_cpu -r RUN/rst/<name>.NNNNN.rst -d RUN2` | `srun -n M athena_cpu -r RUN/rst/<name>.NNNNN.rst -d RUN2` |
+
+`scripts/mpi_run.sh <rundir> <athinput | file.rst> [athena args]` writes either line from
+the same variables: `ATHENA_EXE` (required), `NP` (2), `CPUS` per rank (1),
+`GPUS_PER_RANK` (0 a processor build, 1 a card build with one card per rank), `MPI_LAUNCH`
+(`mpirun` when the program `MPIRUN` exists, else `srun`), `MPIRUN_EXTRA`, `SRUN_EXTRA`;
+`BATCH=1` submits a job of NP tasks that runs the same line; the options of the batch
+system are those of every script (`scripts/README.md`, "Options of the batch system":
+`PARTITION`, `SLURM_EXTRA`, `GPU_REQUEST` for a card run, `CPU_PARTITION`,
+`CPU_SLURM_EXTRA` for a processor run). The log is `<rundir>/athena.<stamp>.log` with the
+header and footer of `scripts/_athena_job.sh`.
+
+Tested here (run core-20261204-121018-1e81eb4; `scripts/tests/test_mpi_run.py`): with `mpirun`, two
+ranks, the processor build of release core-v0.13 and the deck of the smoke test
+(`problems/tests/restart_outputs.athinput`), the script writes the 18 output files of the
+smoke test's own command line byte for byte (logs and restart files apart, as in the
+smoke test); the smoke line run twice is the control and repeats itself byte for byte, so
+a two-rank processor run of this deck is reproducible from run to run. The `srun` lines,
+the job of `BATCH=1`, the card form under `mpirun` and the value of
+`MPICH_GPU_SUPPORT_ENABLED` are tested as argument lists against a fake Slurm only.
+Not tested anywhere: a run under `srun` with a real MPI, a card run started by this script
+(the card runs of this section used `card_job.sh`), more than two ranks through the script.
+
 ## 8. Answer to Track F (request `two-card-or-larger-blocks`)
 
 Option (1), two cards with MPI, is built and published (`scratch/core/exe/core_mpi/athena_gpu`,

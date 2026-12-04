@@ -9,6 +9,7 @@
 # Re-running is an incremental rebuild.
 #
 # Environment: PROBLEM=...  DEBUG=1  JOBS=16  HOST_ARCH=ICX  CMAKE_EXTRA="..."  RECONFIGURE=1
+#              ARGS_ONLY=1 (print the cmake arguments, build nothing)
 #              OMP_OPT=debug   compile with the flags of the serial build (-O2 -g, asserts)
 # Running: set the thread count and the placement explicitly, for example
 #   OMP_NUM_THREADS=16 OMP_PROC_BIND=spread OMP_PLACES=cores <build_dir>/src/athena -i ...
