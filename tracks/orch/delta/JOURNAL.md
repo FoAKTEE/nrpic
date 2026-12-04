@@ -263,3 +263,18 @@ ceil(N/4) nodes, four per node, launch form of entry 5), in a 2-node gpuA100x4-i
   (0.7 x 8 x weak_1: smaller per-card load plus inter-node exchange).
 - P-scal8c: weak_1 and weak_4 repeat entry 6 within 5 % (2.13e7 and 8.68e7).
 Refuted if any case fails to start across nodes, hangs (600 s timeout), or falls below these rates.
+
+## 2026-12-04 07:25 CST, entry 8: prediction P-D7, written before the run
+
+D7 (MPI on processors) with core's `mpi_smoke_v08.py` unchanged, driven by
+`tracks/orch/delta/port/d7.py` (anta's mpirun replaced by `port/mpirun_srun.sh`: srun steps of the
+processor lane, MPICH_GPU_SUPPORT_ENABLED=0), particles regenerated as on anta.
+- P-D7a: the particle file has anta's sha256 (3758db0f...).
+- P-D7b: M1 holds: the MPI build started without a launcher (Cray MPICH singleton, SLURM_* removed
+  by nrpic-env) writes the serial build's output files byte for byte.
+- P-D7c: M2 holds on two ranks, and D7's own clause: two ranks equal one rank at 0.0 relative.
+Refuted if the singleton start fails (then the one-rank case needs srun -n1) or any clause fails.
+Also the session now runs card workers and a lane keeper (`keeper.sh`, started 07:14, until
+2026-12-05 08:00, stop file `scratch/orch/alloc/STOP_KEEPER`) and two Fable agents: phase A analysis
+(`wt/pbh-analysis`, branch delta/pbh-analysis) and M1 decks (`wt/pbh-m1`, delta/pbh-m1). Requests
+to kb (K1-K7) and core (S6) are in `tracks/orch/delta/pbh/outbox/` for forwarding to anta.
