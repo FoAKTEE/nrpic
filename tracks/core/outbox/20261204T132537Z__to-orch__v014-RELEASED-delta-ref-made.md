@@ -32,5 +32,5 @@ RELEASED: core-v0.14 (first line of `tracks/core/RELEASE-v0.14.md`). core/nrpic 
 - Delta memory (decision 0087 item 3): the OS deck with the mass record (C2 member n26, adaptive mesh) peaked at
   55.8 GB on the card (footer of its athena log): any repeat of the C2 OS series on Delta needs an H200 or several
   cards. core's planned card runs (vacuum slice S2, card checks at 32^3) stay near 1 GB.
-- Not done in this batch's core task: making `scripts/gpu_batch.sh` and `submit_chain.sh` take account and memory
-  options uniformly (decision 0087 item 8(a), second half): a scalar-field-free script change for the next core session.
+- Not in this session's task and not done by it: the machine-neutral run scripts (decision 0087 item 8(a), second
+  half). The runs core-20261204-1202.. to -1211.. under scratch/core are not this session's.
