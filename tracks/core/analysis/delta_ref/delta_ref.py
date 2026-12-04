@@ -207,9 +207,15 @@ def compare_item(pa, pb, name):
     if (ta is None) != (tb is None):
         return _row("structure", math.inf, math.inf, absd=math.inf)
     if ta is not None and ta != tb:
-        k = cmp_text(ta.split(b"\n"), tb.split(b"\n"))[0]
+        # lines that name a file differ between machines and run directories (particle_file, comp0_file, ...):
+        # a line whose value holds a "/" in both dumps is not compared
+        def keep(t):
+            return [ln for ln in t.split(b"\n") if b"/" not in ln.split(b"#")[0]]
+        k = cmp_text(keep(ta), keep(tb))[0]
         if k == "structure":
             return _row("structure", math.inf, math.inf, absd=math.inf)
+        if rest_a == rest_b:
+            return _row("identical (paths)")
     is_text = all(32 <= c < 127 or c in (9, 10, 13) for c in rest_a[:4096])
     if is_text:
         k, s, r, nv, nd, ad, mg = cmp_text(rest_a.split(b"\n"), rest_b.split(b"\n"))
