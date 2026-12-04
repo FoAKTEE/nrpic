@@ -58,10 +58,10 @@ def run_case(name, out):
                      case["dr0"], nghost=case["nghost"], scheme=scheme,
                      sigma=case["sigma"] if sigma is None else sigma,
                      sharpness=case["sharpness"] if s is None else s,
-                     z4c=case["use_z4c"],
+                     z4c=case["use_z4c"] and scheme == "mesh",   # continuum: Theta = 0 exactly
                      projector="stencil" if scheme == "mesh" else "continuum",
                      slice_k2="stencil" if scheme == "mesh" else "continuum")
-        sol = tw.integrate(t, rtol=1e-11)
+        sol = tw.integrate(t, rtol=1e-11, atol=1e-9*float(np.min(np.abs(tw.r0)))*tw.norm)
         dg = tw.diagnostics(sol)
         y = sol["y"]
         d = dict(phi=y[:, :, 0], Pi=y[:, :, 1], zetaS=-0.5*y[:, :, 2],

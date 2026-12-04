@@ -1,19 +1,263 @@
 % Owner: theory agent TH-1 (linear rung in the code's gauge), branch delta/pbh-th1.
 \section{Linear theory in the variables and gauge of the simulation}\label{sec:pt-linear}
-\owner{TH-1 (branch delta/pbh-th1)}
+\owner{TH-1 (branch delta/pbh-th1); code and journal in \texttt{tracks/orch/delta/pbh/th1/}}
 
-\emph{Task.} The bottom rung of the ladder, computed for exactly what the code evolves: the
-Mukhanov--Sasaki modes of M0 and M1 from the code's own background; the stochastic sources as
-implemented (mode file, window of sharpness $s$, discrete shells $|\bm n|^2\le n_{\max}^2$, two draws,
-the initial slice of SPEC 5.3); the transformation to geodesic slicing with zero shift; hence the
-predicted $\Pz(k,N)$ of $\zeta_{\rm S}$ and $\delta\phi$ at every dump and of $\zeta$ at $N_f$ on the
-lattice modes, with the variance of the estimator for the given number of members. Compared with
-plain NR members at small amplitude, where NR must reduce to it.
+This section computes the bottom rung R0 of the ladder for exactly what the code evolves, and
+compares it with plain NR members. What it finds:
+\begin{enumerate}
+\item The first-order solution of the code's sourced system is known in closed form
+  (Eqs.~\ref{eq:syncmap}, \ref{eq:TL}): the gauge-invariant content of the mesh is exactly the
+  coarse-grained Mukhanov--Sasaki mode $\mathcal{R}^>=W\mathcal{R}$, and the three kicks of the code
+  act as the source of the Mukhanov--Sasaki equation \emph{plus a kick of the slicing offset} $T$.
+  The closed form and core's linear twin of the code's equations agree to $6\times10^{-7}$ (slow
+  roll) and $1.2\times10^{-5}$ (M0, M1), the tolerance of the integrations.
+\item $\zeta_{\rm S}=-\frac12\ln\chi$ is \emph{not} the curvature perturbation, at order $(k/aH)^0$:
+  $\zeta_{\rm S}=-H\!\int\!\epsilon_1\mathcal{R}^>\dd t+\dots$ exactly (Eq.~\ref{eq:zetaSint}). At $N_f$,
+  $|\zeta_{\rm S}/\mathcal{R}|=0.07$ in the slow-roll deck, $8\times10^{-6}$ in M1 and $10^{-7}$ to
+  $5\times10^{-5}$ in M0. The curvature perturbation is in the field, and the reader's map carries it.
+\item With this initial slice and these sources synchronous gauge has no residual freedom, but
+  the offsets $T$ (slicing) and $L$ (threading) it accumulates depend on the window. Hence
+  $\delta\phi$, $\zeta_{\rm S}$ and $\delta K$ are window dependent at first order (4, 40 and 4 per cent
+  in slow roll between sharpness 5 and 10); $\mathcal{R}^>$ is not; the reader's $\zeta$ is, through
+  the threading term $\frac13k^2L$ only ($5\times10^{-3}$ in slow roll, below $4\times10^{-6}$ in M1).
+\item NR against R0: Sec.~\ref{sec:th1-nr}.
+\end{enumerate}
 
-\emph{Questions this section answers.} (i) Does $\zeta_{\rm S}$ on geodesic slices equal the
-uniform-density $\zeta$ on super-Hubble scales, at which order in $k/aH$, and what is the residual
-gauge mode of synchronous gauge with this initial slice? (ii) Is the agreement of NR with linear
-theory at small amplitude at the level of the estimator's error, mode by mode, through the USR
-phase? (iii) Where (in $k$ and $N$) does it stop agreeing as the amplitude grows?
+\subsection{The system, and its linearisation}\label{sec:th1-system}
 
-\tbd{derivations, figures, numbers}
+\paragraph*{What the code evolves.} Z4c with $\alpha=1$, $\beta^i=0$, no damping
+(Sec.~\ref{sec:model}) and a scalar field with $\dot\phi=\Pi$; units $G=1$, so that $\Mpl^{-2}=8\pi$,
+$H^2=\frac{8\pi}{3}(\frac12\Pi_b^2+V)$, $\epsilon_1=4\pi\Pi_b^2/H^2$,
+$\epsilon_2=-\dd\ln\epsilon_1/\dd N=6+2V'/(H\Pi_b)-2\epsilon_1$ (the sign convention of
+Ref.~\cite{paperB}; ultra slow roll is $\epsilon_2>3$), and $\Pi_b/H=\sqrt{2\epsilon_1}\Mpl$ for a field
+rolling towards larger $\phi$. The sources (\texttt{scalar\_field\_noise.cpp}) are, per wave vector of
+the hemisphere,
+\begin{equation}
+\dot\Pi\mathrel{+}=\frac{\Pi_b}{H}S_{\mathcal R},\qquad
+\dot{\hat K}\mathrel{+}=-\epsilon_1S_{\mathcal R},\qquad
+\dot{\tilde A}_{ij}\mathrel{+}=\epsilon_1\Big(\frac{\delta_{ij}}3-\frac{k_ik_j}{k^2}\Big)S_{\mathcal R},\qquad
+S_{\mathcal R}=\mathcal{R}\ddot W+\big[2\dot{\mathcal R}+(3-\epsilon_2)H\mathcal{R}\big]\dot W,
+\label{eq:kicks}
+\end{equation}
+with $W_k(t)=\frac12\{1+\tanh[s\ln(\sigma aH/k)]\}$ and $\mathcal{R}_k(t)$ the Mukhanov--Sasaki mode
+function of the shell integrated in lockstep,
+$\ddot{\mathcal R}+(3-\epsilon_2)H\dot{\mathcal R}+(k/a)^2\mathcal R=0$; $S_{\mathcal R}$ is that operator
+applied to $\mathcal{R}^>\equiv W\mathcal{R}$. A mesh field is
+$X(\vx)=\sum_{\bm n\in\mathcal H}2\,\mathrm{Re}\,[c_{\bm n}\ee^{i\vk_{\bm n}\cdot(\vx-\vx_0)}]$ over the
+hemisphere $\mathcal H$ of the mode set, with
+\begin{equation}
+c_{\bm n}=\mathrm{Re}(T^X_{\bm n})\,A_{\bm n}+i\,\mathrm{Im}(T^X_{\bm n})\,B_{\bm n}\label{eq:draws}
+\end{equation}
+(\texttt{noise\_draws = independent}), $A$, $B$ independent unit complex Gaussians and $T^X_{\bm n}$ the
+transfer function of $X$, real-linear in $(\mathcal R,\dot{\mathcal R})$ and containing $L^{-3/2}$.
+
+\paragraph*{Scalar perturbations in synchronous gauge.}
+$\gamma_{ij}=a^2[(1-2\psi)\delta_{ij}+2\partial_i\partial_jE]$, so in the variables of the code (Fourier
+space)
+\begin{equation}
+\frac{\delta\chi}{\chi}\equiv c=2\psi+\tfrac23k^2E,\quad
+\tilde\gamma_{ij}-\delta_{ij}=-2\big(k_ik_j-\tfrac13\delta_{ij}k^2\big)E,\quad
+\tilde A_{ij}=\big(k_ik_j-\tfrac13\delta_{ij}k^2\big)\varsigma,\quad
+\delta K\equiv\kappa=3\dot\psi+k^2\varsigma,\quad\varsigma\equiv\dot E,
+\end{equation}
+and $\zeta_{\rm S}=-c/2=-\psi-\frac13k^2E$ at first order. With $f\equiv\delta\phi$, $p\equiv\delta\Pi$,
+the linearised equations of the code in the continuum are
+\begin{align}
+\dot f&=p, &
+\dot p&=-\frac{k^2}{a^2}f-3Hp+\Pi_b\kappa-V''f+\frac{\Pi_b}{H}S_{\mathcal R},\nonumber\\
+\dot c&=\tfrac23\kappa, &
+\dot\kappa&=-2H\kappa+8\pi\big(2\Pi_bp-V'f\big)-\epsilon_1S_{\mathcal R},\label{eq:linsys}\\
+\dot E&=\varsigma, &
+\dot\varsigma&=-3H\varsigma-\frac{\psi}{a^2}-\frac{\epsilon_1}{k^2}S_{\mathcal R},\qquad\psi=\frac c2-\frac{k^2E}{3},\nonumber
+\end{align}
+with the constraints, which carry no source,
+\begin{equation}
+\mathcal H:\;-\frac{4k^2}{a^2}\psi-4H\kappa-16\pi(\Pi_bp+V'f)=0,\qquad
+\mathcal M:\;\kappa-k^2\varsigma-12\pi\Pi_bf=0.\label{eq:lincon}
+\end{equation}
+The equations for $f$, $p$, $c$, $\kappa$ and the constraints are those of
+\texttt{python/nrpic/sf\_lattice.py} (core's linear twin of \texttt{z4c\_calcrhs.cpp} and
+\texttt{scalar\_field\_rhs.cpp}; its docstring lists them with the finite-difference symbols of the
+mesh in place of $k_i$ and with the Z4c variable $\Theta$, which vanishes in the continuum). The
+equation for $\varsigma$ is the projection on $k_ik_j$ of its equations for $\tilde\gamma_{ij}$,
+$\tilde A_{ij}$, $\tilde\Gamma^i$; it is the trace-free $ij$ Einstein equation
+$(a^2\dot E)^{\textstyle\cdot}+Ha^2\dot E+\psi=0$ of synchronous gauge.
+
+\paragraph*{Initial slice} (Track E SPEC 5.3; \texttt{scalar\_field\_slice.cpp}). With
+$\mathsf A=W\mathcal R$, $\mathsf B=\dd(W\mathcal R)/\dd t$ at $t_*$ and the Bardeen potential
+$\Psi=-\epsilon_1Ha^2\mathsf B/k^2$:
+\begin{equation}
+f=\frac{\Pi_b}{H}(\mathsf A-\Psi),\quad p=\frac{\Pi_b}{H}\mathsf B-\Pi_b\big(\epsilon_1+\tfrac12\epsilon_2\big)(\mathsf A-\Psi),\quad
+c=2\Psi,\quad\kappa=3\epsilon_1H(\mathsf A-\Psi),\quad E=\varsigma=0.\label{eq:slice}
+\end{equation}
+It is the hypersurface of the longitudinal gauge at $t_*$ (so $E=0$), with unit lapse from there on.
+
+\subsection{Closed form of the first-order solution}\label{sec:th1-closed}
+
+\paragraph*{Parametrisation of the constraint surface.} Six variables and two constraints leave four
+free functions per mode. Take them to be $(\mathcal R,\dot{\mathcal R},T,L)$: the comoving curvature
+perturbation and its rate (physical), and the offsets of the change of coordinates
+$t\to t+T$, $x^i\to x^i+\partial^iL$ from the longitudinal gauge ($\Phi=\Psi$, $E=0$) to a synchronous
+one (gauge). Unit lapse and zero shift require $\dot T=\Psi$ and $\dot L=T/a^2$, and
+\begin{equation}
+\psi=\Psi+HT,\quad E=-L,\quad\varsigma=-\frac{T}{a^2},\quad
+f=\frac{\Pi_b}{H}\big(\mathcal R-\psi\big),\quad
+\kappa=-\frac{k^2}{a^2}T+12\pi\Pi_bf,\quad\Psi=-\frac{\epsilon_1Ha^2}{k^2}\dot{\mathcal R},\label{eq:syncmap}
+\end{equation}
+with $p=\dot f$ evaluated with the unsourced equations. Equation (\ref{eq:syncmap}) satisfies
+(\ref{eq:lincon}) for any $(\mathcal R,\dot{\mathcal R},T,L)$, and
+$\mathcal R=\psi+(H/\Pi_b)f$ is the gauge-invariant comoving curvature perturbation
+($\zeta=-\mathcal R$ on super-Hubble scales in the sign convention of Sec.~\ref{sec:conv}).
+
+\paragraph*{What the kicks do.} The kicks (\ref{eq:kicks}) leave $f$, $c$ and $E$ continuous and change
+$p$, $\kappa$, $\varsigma$ at the rates $(\Pi_b/H)S_{\mathcal R}$, $-\epsilon_1S_{\mathcal R}$,
+$-\epsilon_1S_{\mathcal R}/k^2$. In the coordinates of (\ref{eq:syncmap}): the kick of $\varsigma$ is
+$\delta T=\epsilon_1a^2S_{\mathcal R}\,\dd t/k^2$; continuity of $c$ ($\delta\psi=0$) then needs
+$\delta\dot{\mathcal R}=S_{\mathcal R}\,\dd t$; continuity of $f$ needs $\delta\mathcal R=0$; and the kicks
+of $\kappa$ and $p$ follow identically (the terms in $\epsilon_1H^2a^2/k^2$ cancel in $\delta p$). So
+the sourced solution stays on the constraint surface, with
+\begin{equation}
+\boxed{\;\mathcal R\to\mathcal R^>=W\mathcal R\ \text{exactly},\qquad
+\dot T=\Psi^>+\frac{\epsilon_1a^2}{k^2}S_{\mathcal R}=-\frac{\epsilon_1a^2}{k^2}\big(H\dot{\mathcal R}^>-S_{\mathcal R}\big),\qquad
+\dot L=\frac{T}{a^2},\qquad T(t_*)=L(t_*)=0.\;}\label{eq:TL}
+\end{equation}
+The trace-free kick of $\tilde A_{ij}$ is a kick of the slicing offset. Equations (\ref{eq:syncmap})
+and (\ref{eq:TL}) are the R0 prediction for every variable of the code: two quadratures on top of
+the mode functions the code itself integrates.
+
+\paragraph*{Two identities.} From (\ref{eq:syncmap}) and (\ref{eq:TL}),
+$\dd(f/\Pi_b)/\dd t=\dot{\mathcal R}^>/H$ exactly (the source drops out): $\tau\equiv f/\Pi_b$ is the
+proper-time offset between the geodesic slice and the comoving slice. Then
+$\zeta_{\rm S}=-\mathcal R^>+H\tau+\frac13k^2L$, and integrating by parts with $\dd(1/H)/\dd t=\epsilon_1$,
+\begin{equation}
+\zeta_{\rm S}(t)=-H(t)\int_{t_*}^{t}\epsilon_1\,\mathcal R^>\,\dd t'-\frac{H(t)}{H_*}\Psi(t_*)+\frac{k^2L(t)}{3},
+\qquad
+\zeta_1\equiv\zeta_{\rm S}-\frac{H}{\Pi_b}\delta\phi=-\mathcal R^>+\frac{k^2L}{3},\label{eq:zetaSint}
+\end{equation}
+valid for all $k$ at first order. $\zeta_1$ is the first-order reader (used by the M1 agent in its
+smoke checks); it is distinct from the full reader (\ref{eq:zeta}), which is non-linear in the fields.
+
+\paragraph*{Check.} \texttt{th1\_lib.closed\_form} (Eqs.~\ref{eq:syncmap}, \ref{eq:TL}; written by TH-1)
+against \texttt{sf\_lattice.Twin} with continuum symbols (the code's linearised equations; written
+by core and tested by core against the code mode by mode,
+\texttt{tracks/core/interfaces/noise\_draws.md} test T2), on the axis and diagonal wave vectors of the
+band at 40 times through each run (run orch-20261204-154327-14358ec): the largest relative
+difference of the transfer functions of $(\delta\phi,\zeta_{\rm S},\delta K,\mathcal R)$ is
+$(2,6,6,2)\times10^{-7}$ for the slow-roll deck, $(4,12,8,0.5)\times10^{-6}$ for M0 and
+$(0.9,3,12,1)\times10^{-6}$ for M1; the integral identity (\ref{eq:zetaSint}) holds to $1\times10^{-9}$,
+$6\times10^{-10}$, $9\times10^{-7}$. These are at the absolute tolerances of the two integrations
+(prediction: $10^{-6}$, missed by a factor 12 in M0 and M1; refutation level $10^{-4}$; a wrong $T$
+kick would show at order one in $\zeta_{\rm S}$ and at $\epsilon_1$ in $\delta\phi$).
+
+\subsection{The gauge questions}\label{sec:th1-gauge}
+
+\paragraph*{(i) Is $\zeta_{\rm S}$ on geodesic slices the uniform-density $\zeta$ on super-Hubble scales?}
+No: the two differ at order $(k/aH)^0$. By (\ref{eq:zetaSint}), $\zeta_{\rm S}$ is the accumulated
+$-H\int\epsilon_1\mathcal R\,\dd t$, i.e.\ the perturbation of the expansion
+$\int\delta H_{\rm loc}\dd t$ since $t_*$ along the geodesic observers. During inflation it is suppressed
+by $\epsilon_1$, and it stops growing when $\epsilon_1$ collapses in ultra slow roll, while $\mathcal R$
+grows. The curvature perturbation sits in the field:
+$\zeta_{\rm S}=-\mathcal R+H\tau+\frac13k^2L$ with $H\tau/\mathcal R\to1$. Numbers at $N_f$ (run
+orch-20261204-154327-14358ec, \texttt{th1/results/th1\_check.json}; Fig.~\ref{fig:th1-gauge}):
+\begin{center}
+\begin{tabular}{lccc}
+ & slow roll (8 e-folds) & M0 (10 e-folds) & M1, $P_{\max}=10^{-3}$ (7.2 e-folds)\\\hline
+$|\zeta_{\rm S}/\mathcal R|$, $|n|=1\dots n_{\max}$ & $0.067$--$0.084$ & $5\times10^{-5}$--$1\times10^{-7}$ & $2.4\times10^{-5}$, then $8\times10^{-6}$\\
+$|k^2L/3|/|\mathcal R|$ (threading) & $(3.9$--$5.2)\times10^{-3}$ & $1.4\times10^{-5}$--$4\times10^{-7}$ & $3.7\times10^{-6}$--$3\times10^{-8}$\\
+drift of $\tau$ over the last e-fold & $2\times10^{-5}$ & $5\times10^{-4}$ & $2\times10^{-4}$\\
+$|\zeta_{\rm ud}+\mathcal R|/|\mathcal R|$ & $4\times10^{-8}\,|n|^2$ & $2.5\times10^{-5}$ (all $n$) & $1.0\times10^{-7}\,|n|^2$\\
+\end{tabular}
+\end{center}
+What equals the uniform-density $\zeta$ is $\zeta_{\rm S}$ \emph{plus} the e-folds from the geodesic
+slice to the uniform-density slice. At first order, with $\delta\rho=\Pi_bp+V'f$ on the geodesic slice
+and $\dot\rho=-3H\Pi_b^2$,
+\begin{equation}
+\zeta_{\rm ud}\equiv-\psi-\frac{H\delta\rho}{\dot\rho}=-\mathcal R^>+\frac{\dot{\mathcal R}^>}{3H}\quad\text{(exact at first order)},
+\qquad
+\zeta_{\rm S}-\frac{H\delta\rho}{\dot\rho}=\zeta_{\rm ud}+\frac{k^2L}{3}.\label{eq:zetaud}
+\end{equation}
+The first equality follows from the Poisson equation in the comoving gauge,
+$\delta\rho_{\rm c}=\epsilon_1H\dot{\mathcal R}/4\pi$. So: (a) the uniform-density and the comoving
+$\zeta$ differ by $\dot{\mathcal R}/3H$, which is $O(k^2/a^2H^2)\,\mathcal R$ for the constant mode (fitted
+slope in $k/aH$: $2.001$ in slow roll; $1.87$ to $2.00$ in M1 for $|n|\ge2$) but is \emph{not}
+gradient suppressed while the second mode is alive, i.e.\ during and after ultra slow roll (M0
+at $N_f$: $2.5\times10^{-5}$ for every $n$, and the fitted slopes are not 2); (b) the volume-defined
+$\zeta$ on the code's threading carries in addition the constant $\frac13k^2L$.
+
+\paragraph*{(ii) What residual gauge mode does synchronous gauge have with this initial slice?}
+Synchronous gauge leaves $T_0(\vx)$ and $L_0(\vx)$ free: $T=T_0$, $L=L_0+T_0\int\dd t/a^2$, i.e.
+$\delta\phi=-\Pi_bT_0$, $\psi=HT_0$, $\zeta_{\rm S}=-HT_0+\frac13k^2L$,
+$\delta K=-(k^2/a^2+3\epsilon_1H^2)T_0$, with $\mathcal R$ unchanged. The slice (\ref{eq:slice}) fixes
+both to zero at $t_*$ ($E=0$: $L_0=0$; the slice is the longitudinal one: $T_0=0$), so nothing is
+left free. But the gauge modes are \emph{driven}: by (\ref{eq:TL}) every mode acquires its offsets
+while it passes the window. Consequences:
+\begin{itemize}
+\item $T_k$ and $L_k$ depend on the window ($\sigma$, $s$). Changing $s=5\to10$, or
+  $\sigma=1\to2$, at fixed mode functions changes at $N_f$: $\mathcal R^>$ by less than $2\times10^{-8}$
+  (the tolerance); $\delta\phi$ and $\delta K$ by $3.7$ and $4.3$ per cent in slow roll and by
+  $3\times10^{-5}$ in M1; $\zeta_{\rm S}$ by 42 and 52 per cent in slow roll and by order one in M0 and
+  M1; $\zeta_1$ by $6\times10^{-3}$ and $9\times10^{-3}$ in slow roll and $4\times10^{-6}$ in M1 (the
+  threading term). Only $\mathcal R$, and the reader's $\zeta$ up to $\frac13k^2L$, may be compared
+  between runs with different windows: the leg (f) of DESIGN 5.4 should judge the reader, not
+  $\zeta_{\rm S}$ or $\delta\phi$.
+\item The threading term $\frac13k^2L_\infty$ is a constant mode of $\ln\det\gamma$ produced by the
+  relabelling $x^i\to x^i+\partial^iL$ of the geodesic observers, of relative size $\epsilon_1$ at the
+  time the mode passes the window. The reader (\ref{eq:zeta}), which takes $\zeta_{\rm S}$ from $\chi$
+  alone, contains it; the extraction with the conformal metric
+  ($\psi=\frac12c+\frac14\hat k_i\hat k_j\tilde\gamma_{ij}$, core's $\mathcal R^{\rm NR}$) removes it at first
+  order. It shifts $\Pz$ of the reader by up to 1 per cent in the slow-roll deck and by less than
+  $10^{-5}$ in M0 and M1: negligible for this program, but an $\epsilon_1$-sized, window-dependent term
+  in any slow-roll validation.
+\end{itemize}
+
+\paragraph*{The reader at first order.} $\zeta=\zeta_{\rm S}+N_\phi\delta\phi+N_\Pi\delta\Pi+N_K\delta K$ with the
+derivatives of $\Delta N_{\rm bg}(\phi,\Pi/H_{\rm loc})$, $H_{\rm loc}=-K/3$, by central differences of the
+homogeneous system to $\phi_e=\phi_b(N_f+2)$ (\texttt{th1\_lib.reader\_derivatives}). In the same run
+its transfer function equals $-\mathcal R^>$ to $5.2\times10^{-3}$ in slow roll (the threading term,
+$5.2\times10^{-3}$), $2\times10^{-5}$ in M1 and $3\times10^{-5}$ in M0 at $N_f$, and to $2\times10^{-4}$ (M1),
+$5\times10^{-4}$ (M0) one e-fold earlier: this is the first-order measure of the freezing and attractor
+requirement of DESIGN 2.1. The split between field and momentum is not the attractor formula:
+$N_\phi/(-H/\Pi_b)=0.9955$ (slow roll and M0) and $0.875$ (M1, the $\eta_H=-0.5$ stage), the momentum part
+carrying $0.4$ and $12.5$ per cent of $\zeta$; only the sum is fixed.
+
+\begin{figure}
+\includegraphics[width=\textwidth]{../th1/fig/fig_gauge_m1.png}
+\caption{M1 at $P_{\max}=10^{-3}$, first order, three shells: power of the gauge-invariant
+$\mathcal R^>$ (black, under the orange line), of $(H/\Pi_b)\delta\phi$ (orange), of $\zeta_{\rm S}$ (blue),
+$\psi$ (green dashed), the threading term (blue dotted) and $\delta K/3H$ (red). The curvature
+perturbation is carried by the field; $\zeta_{\rm S}$ is ten decades below in power. Run
+orch-20261204-154327-14358ec; \texttt{fig\_gauge\_sr.png}, \texttt{fig\_gauge\_m0.png} for the other
+cases.}\label{fig:th1-gauge}
+\end{figure}
+
+\subsection{Predicted spectra and the variance of the estimator}\label{sec:th1-spectra}
+
+With (\ref{eq:draws}), $c_{\bm n}$ is a circular complex Gaussian with
+$\langle|c_{\bm n}|^2\rangle=|T^X_{\bm n}|^2$, independent between the wave vectors of the hemisphere.
+In the convention of Sec.~\ref{sec:conv}, $P_X(k_{\bm n})=L^3|T^X_{\bm n}|^2$ and
+\begin{equation}
+\Delta^2_X(k_{\bm n},N)=\frac{k^3P_X}{2\pi^2}=4\pi|\bm n|^3\,|T^X_{\bm n}(N)|^2 .
+\end{equation}
+For a bin $b$ with $N_b$ wave vectors of the hemisphere and $M$ members the estimator
+$\hat\Delta^2_b=\frac{1}{MN_b}\sum_{m}\sum_{\bm n\in b}4\pi|\bm n|^3|c^{(m)}_{\bm n}|^2$ has
+\begin{equation}
+\langle\hat\Delta^2_b\rangle=\frac1{N_b}\sum_{\bm n\in b}\Delta^2_X(k_{\bm n}),\qquad
+\mathrm{var}\,\hat\Delta^2_b=\frac{1}{MN_b^2}\sum_{\bm n\in b}\big[\Delta^2_X(k_{\bm n})\big]^2
+\;\simeq\;\frac{\langle\hat\Delta^2_b\rangle^2}{MN_b},\label{eq:estvar}
+\end{equation}
+exactly at first order (each $|c_{\bm n}|^2$ is exponentially distributed), with no covariance between
+bins; the dumps of one member are fully correlated in time once a mode is frozen. The transfer
+functions on the mesh are evaluated per wave vector with the symbols of the sixth-order stencils
+(\texttt{th1\_lib.mesh\_transfer}, which calls core's twin with $\Theta$ evolved, as in the runs); at
+32 cells and $|n|=8$ the mesh changes the power of $\zeta_1$ by $0.8$ per cent with respect to the
+continuum, at 128 cells and $|n|\le16$ by about $10^{-4}$. Because the draws are a known function of
+the seed (\texttt{python/nrpic/rng.py}), the first-order coefficient $c^{\rm lin}_{\bm n}$ of every mode
+of every member is also known from (\ref{eq:draws}); the \emph{paired} statistics
+\begin{equation}
+\rho_b=\frac{\sum_{\bm n\in b}|c^{\rm NR}_{\bm n}|^2}{\sum_{\bm n\in b}|c^{\rm lin}_{\bm n}|^2},\qquad
+r_b=\Big[\frac{\sum_{\bm n\in b}|c^{\rm NR}_{\bm n}-c^{\rm lin}_{\bm n}|^2}{\sum_{\bm n\in b}|c^{\rm lin}_{\bm n}|^2}\Big]^{1/2}
+\label{eq:paired}
+\end{equation}
+are free of sample variance and measure the departure of NR from R0 directly.
+
+%%NR-SECTION%%

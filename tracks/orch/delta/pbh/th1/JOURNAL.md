@@ -125,3 +125,65 @@ M0 `usr_stochastic_draws` at 32 cells, scale 0.01, 0.1, 0.3, 1).
   measured 0.9989 for |c|^2/|X_q|^2 with the continuum shell factor; with the mesh symbols and the member's
   draws it must be closer to 1 than the sample scatter); paired resid 0.01 to 0.08. Amplitude scaling across
   1e-3 ... 1e-2 at the same seed: resid proportional to sqrt(P_max) within 30 per cent (the backgrounds differ).
+
+## Entry 3 (10:15 CST): first outcomes (two failures of mine), and a change of plan for run B before it runs
+
+- **The first registered theory check FAILED to finish** (`orch-20261204-152829-d38ea83`, stopped by me after
+  10 min with no case done). Cause, found in an unregistered debug pass (`scratch/orch/tmp/pbh-th1`, not a
+  result): core's twin with Theta evolved (`z4c = True`) and continuum symbols has Theta = 0 up to rounding, and
+  its integrator's relative tolerance on that noise stalls the step (190 s for 93 modes to t = 2; 0.3 s without
+  Theta). Repair: an absolute tolerance 1e-9 of the smallest mode amplitude in `mesh_transfer`, and the
+  continuum comparison of the check runs the twin without Theta (identical in the continuum, where the
+  constraints hold). The same debug pass printed, before the registered run, closed form against twin at
+  t = 2 for four shells of sr: 4e-15 to 3e-11. P-TH1-1 was written before it and stays as written.
+- **A debug member showed the processor build is too slow for run B as planned**: 1.47e4 zone-cycles/s at 32
+  cells with 1054 source modes (2.2 s per cycle: the mode synthesis without a Fourier library dominates). Run A
+  (32 cells, 172 cycles) costs 6.5 min per member and stays on processors. A 64-cell member with 8.5e3 modes
+  would take hours. Also the reducer first failed on the system Python (no scipy): it now uses the worktree
+  environment. **Run B and the M1 part of run C therefore go to the card queue at the deck's own 128 cells**
+  (band n <= 32, 30 dumps, 0.022 card-hours per member measured by the M1 agent, plus the reduction on the
+  card's processor): B = 16 seeds at P_max = 1e-3; C = scales 0.01, 0.1, 0.3, 2, 3.162, 5 on seeds 20270001-4;
+  D = the decks of P_max = 2e-3, 5e-3, 1e-2 on seeds 20270001-4. Coefficients are kept for |n|^2 <= 256
+  (bins |n| <= 16; 8.5e3 modes); predictions P-TH1-8 and P-TH1-9 stand as written with those bins (the
+  estimator's error per bin is unchanged: it depends on the mode count of the bin and on M). Budget: 52 members,
+  about 3 card-hours with the reduction, 0.2 GB kept per ten members (dumps deleted after reduction).
+  The M0 sweep (32 cells) stays on processors.
+- **P-TH1-11 (decks of the other amplitudes, D).** Paired resid of zeta_1 at N_f in the peak bins grows as
+  sqrt(P_max) within 30 per cent from 1e-3 to 1e-2, and agrees within 30 per cent with the same peak power
+  reached by noise_mode_scale on the 1e-3 background (scale 3.162 against the 1e-2 deck): the departure from
+  linear theory is set by the amplitude, not by the small change of the background.
+
+## Entry 4 (09:50 CST): outcome of the theory-only check (run `orch-20261204-154327-14358ec`, exit 0)
+
+Third registered try. The second (`orch-20261204-153903-21be9f8`) also stalled and was stopped: my closed form
+used an absolute tolerance of 1e-30 on quadratures that start at zero; now 1e-13 of the smallest mode
+amplitude. (Clock note: the times of entries 0 to 3 above were my guesses and run about 25 min fast; the
+order of the entries and of the runs is as written. Times from here on are read from the machine.)
+Numbers in `results/th1_check.json`; figures `fig/fig_gauge_{sr,m0,m1}.png` (m1 seen: the orange
+(H/Pi) dphi line lies on the black R line; zeta_S and psi are flat at 1e-13 for |n| = 1 and off the bottom
+of the axes for |n| = 4, 16 until dK rises at the end; the legend covers part of the first panel).
+
+- **P-TH1-1**: sr PASSED (2e-7 to 6e-7). m0 and m1 FAILED the stated 1e-6 (largest 1.2e-5, in zeta_S and dK,
+  which are 1e-5 of R there, so the absolute tolerances of the two integrations show); the refutation level
+  1e-4 is not reached. The derivation of the T kick stands.
+- **P-TH1-1b**: PASSED: identity to 1.4e-9 (sr), 6e-10 (m0), 9e-7 (m1); |zeta_S|/|R| at the m1 peak shell
+  8.2e-6 (< 1e-3).
+- **P-TH1-2**: sr PASSED (0.067 to 0.084). m1 PASSED (2.4e-5 at |n| = 1, 8e-6 above). **m0 FAILED**: I
+  predicted 0.02 to 0.1 from the fall of H (to 0.952); measured 5.4e-5 (|n| = 1) down to 1e-7 (|n| = 8). My
+  estimate ignored that zeta_S is int eps1 R dN (P-TH1-1b, written later): eps1 falls to 1e-12 while R grows,
+  so the weight is at early times where R is small. tau_0 drift: 2e-5, 5e-4, 2e-4: PASSED.
+- **P-TH1-3**: PASSED: threading term 3.9e-3 to 5.2e-3 (sr), 1.4e-5 to 4e-7 (m0), 3.7e-6 to 3e-8 (m1).
+- **P-TH1-4**: sr PASSED (slopes 2.001). m1: 2.83 at |n| = 1, 1.87 at |n| = 2, 3, 1.96 to 2.00 above. m0:
+  -1.2 to 1.6: not gradient suppressed. Reason found after the run [DERIVED]: zeta_ud + R = (dR/dt)/(3H)
+  exactly; the second mode of R, alive through USR, is k independent (m0 at N_f: 2.5e-5 for every n).
+- **P-TH1-5**: the statement "N_phi/(-H/Pi) = 1 within 1e-3" FAILED: 0.9955 (sr), 0.9954 (m0), **0.875 (m1)**;
+  the momentum part is 0.4 per cent (sr, m0) and 12.5 per cent (m1) of zeta, not below 1e-3. The sum is what
+  I should have predicted: reader + R over R = 5.2e-3 in sr (equal to the threading term to 3e-6), 2e-5 (m1),
+  3e-5 (m0) at N_f; 2e-4 and 5e-4 one e-fold earlier. Reader power over R power: 0.990 to 1.007 (sr; passed
+  the 2e-2), 0.99996 to 1.0 (m1; passed), 1.00002 to 1.00006 (m0; passed).
+- **P-TH1-6**: the part on dphi and zeta_S PASSED (they are window dependent: dphi 3.7 per cent, zeta_S 42 per
+  cent in sr for s = 10; order one for zeta_S in m0, m1). The part "zeta_1 changes by less than 1e-6" FAILED:
+  6.4e-3 (s = 10) and 9.2e-3 (sigma = 2) in sr; it is the threading term k^2 L/3, which is window dependent.
+  R itself: below 2e-12 (sr), 2e-8 (m1, tolerance).
+- Mesh against continuum (amplitude of zeta_1 at N_f): 32 cells: 2e-8 (|n| = 1) to 4.0e-3 (|n| = 8); 64 cells:
+  1e-9 to 2.7e-3 (|n| = 16), 5.7e-5 at |n| = 8.

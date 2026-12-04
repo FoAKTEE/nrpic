@@ -160,7 +160,7 @@ def closed_form(case, n2, t_eval, sigma=None, sharpness=None, kicks=True, rtol=1
     y0 = np.concatenate([[case["phi0"], case["pi0"], 0.0], z0.ravel().view(float)])
     t_eval = np.atleast_1d(np.asarray(t_eval, dtype=float))
     sol = solve_ivp(rhs, (0.0, max(t_eval[-1], 1e-300)), y0, method="DOP853",
-                    t_eval=t_eval, rtol=rtol, atol=1e-30)
+                    t_eval=t_eval, rtol=rtol, atol=1e-13*float(np.min(np.abs(r0))))
     if sol.status != 0:
         raise RuntimeError(sol.message)
     out = {key: np.empty((t_eval.size, ns), dtype=complex) for key in
@@ -230,7 +230,11 @@ def mesh_transfer(case, t_eval, nmax2=None, scheme="mesh", sigma=None, sharpness
                      z4c=case["use_z4c"],
                      projector=case["projector"] if scheme == "mesh" else "continuum",
                      slice_k2=case["slice_k2"] if scheme == "mesh" else "continuum")
-        sol = tw.integrate(t_eval, rtol=rtol)
+        # absolute tolerance far below every first-order field: Theta and the constraint
+        # modes are zero up to the truncation error of the mesh, and a relative
+        # tolerance on them alone stalls the integrator (measured: 40 times slower)
+        atol = 1e-9*float(np.min(np.abs(tw.r0)))*tw.norm
+        sol = tw.integrate(t_eval, rtol=rtol, atol=atol)
         dg = tw.diagnostics(sol)
         y = sol["y"]
         sl_ = slice(i0, i0 + uu.shape[0])
