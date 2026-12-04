@@ -76,9 +76,9 @@ class Lattice:
         self.tag2lin = np.full(self.tagmax + 1, -1, np.int64)
         self.tag2lin[snap0["tag"]] = lin
         # lattice site nearest the origin
-        q = lo + self.off + np.arange(n) * self.h
-        self.c = np.array([int(np.argmin(np.abs(q))) for _ in range(3)])
-        self.qc = q[self.c[0]]
+        qd = [lo + self.off[d] + np.arange(n) * self.h for d in range(3)]
+        self.c = np.array([int(np.argmin(np.abs(qd[d]))) for d in range(3)])
+        self.qc = [float(qd[d][self.c[d]]) for d in range(3)]
 
     def grid(self, snap):
         n = self.n
