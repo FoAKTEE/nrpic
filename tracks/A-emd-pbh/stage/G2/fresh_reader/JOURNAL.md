@@ -74,3 +74,32 @@ executables, no within-build ppc pair. Refuted (as the lead states it) if (5)/(6
 a resolution effect (for example P2p's lateness against its own slice as large as P0L's), or cannot carry over.
 
 (vi) P0K (q0175) has not run (OPEN.md: pending); I expect "cannot be judged" for cloud against build.
+
+## Entry 2, 2026-12-04 13:50 UTC: outcomes
+
+Runs: A-20261204-133921-42f276b (T0, FAILED: my centre-site lookup broadcast a 3-vector against a 1-D lattice; fixed
+in commit "fix the centre-site lookup"), A-20261204-133929-71c4886 (T0), A-20261204-134023-d789d1d (J of eleven
+members), A-20261204-134255-bb11aec (central elements, cap), A-20261204-134450-fc48d9c (tables, fig_fresh_reader),
+A-20261204-134535-312f2e9 (levels, fig_levels). Figures looked at: both, every panel.
+
+- T0 HOLDS: bracket (0.97, 1.04] around the exact 1.00645; reader = closed form to 1.3e-15; 20 undefined cells.
+- R1 HOLDS: global brackets of P0L, P2p, P0C, P0S identical to the lead's. My expectation "central = global" FAILED
+  for P0L and P2p: the central cell crosses one snapshot later (the first negative J is a sign flip at |J| < 1e-5 in
+  a neighbouring cell at the end of a slow tail). Within the refutation clause (more than one snapshot).
+- R2: brackets and latenesses against 48.3-49.1 reproduced exactly; my expectation "continuum element within 1" FAILED:
+  my central element gives 48.37 only with the lead's density 1.4763; from the data 1.4695 (id.json maxima, no
+  box-mean removal) -> 50.63, Richardson of P0/ID2 deposits 1.4688 -> 50.87. Sensitivity -3.5 per 0.01 rho_m.
+- R3 HOLDS within 1 (P0 centre with ID deposit 57.77 vs 56.83; P2p 47.08-47.33 vs 44.8-47.3), but the code's own t = 0
+  deposit gives 60.99 (P0L), 61.31 (P0C), 53.88 (P0S): the "own slice" reference moves by 4-7 units with the choice.
+  My low-confidence clause (dependence on the smoothing) came true.
+- R4 HOLDS as predicted: P2p leaves the root at code t in (12, 14], P0L/P0C (48, 50], P0S (40, 42]; my expectation
+  "P0L within about a snapshot of its crossing or not at all" FAILED: P0L leaves the root ~30-40 code units before.
+- R5 HOLDS: seven brackets identical; continuum 3.7188 (h), 3.7162 (h/2) against 3.716.
+- R6 as expected: supported in direction by one ppc pair on two executables; carry-over not testable. New, not
+  predicted: P0S against P0C is accounted for by the t = 0 central deposit (-7.4 predicted by the central element,
+  -7.2 measured); against as-started central elements P0S is not less late than P0C.
+- Levels (not predicted beforehand; added as a robustness check): at J_c = 0.1 / 0.01 / 0.001, P0L is 19 / 29 / 33 per
+  cent later than P2p; P0C leads P0L by 3.9-5.1 code units at every level, P0S by 4.9-9.7, P2p by 5.6-18.7.
+
+REPORT.md could not be written: the session's tool refused a report file from a helper ("Subagents should return
+findings as text"); the report text is in the helper's structured return to the lead, who places it.
