@@ -810,3 +810,5 @@ Correction, 2026-12-04 06:30 PST: the clock times in the headings of entries 1 t
 written from estimates and were up to 45 minutes late; they now come from the run manifests
 (`started`, `ended`) and the commit times. The same correction was made in the status lines
 of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
+
+## End of the entries written on anta; the Delta entries continue below (entry 36 on)
