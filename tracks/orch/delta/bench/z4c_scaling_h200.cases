@@ -1,0 +1,6 @@
+# Z4c weak and strong scaling on one H200x8 node, MPI Hopper build, MeshBlock 64^3, 30 cycles.
+weak_1   1 problems/tests/z4c_bench.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+weak_2   2 problems/tests/z4c_bench.athinput mesh/nx1=512 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+weak_4   4 problems/tests/z4c_bench.athinput mesh/nx1=512 mesh/nx2=512 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+weak_8   8 problems/tests/z4c_bench.athinput mesh/nx1=512 mesh/nx2=512 mesh/nx3=512 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30
+strong256_8 8 problems/tests/z4c_bench.athinput mesh/nx1=256 mesh/nx2=256 mesh/nx3=256 meshblock/nx1=64 meshblock/nx2=64 meshblock/nx3=64 time/nlim=30

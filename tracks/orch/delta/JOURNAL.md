@@ -304,3 +304,19 @@ started from inside nrpic-run passes `--mpi=cray_shasta` (port/mpirun_srun.sh no
   the printed expectation +- sigma (anta: chi^2 per number 0.87), judged by reading; RNG: the C++
   processor build's draws for 200000 keys agree with the Python twin and numpy Philox (exit 0, nothing
   differs). Refuted if any step fails or CT5c's moments leave their band.
+
+## 2026-12-04 07:37 CST, entry 11: predictions P-H200, written before the H200 hour
+
+For the gpuH200x8-interactive holder (job 24972992, 8 cards, charged at 6x: 48 charged hours for the
+hour, so it is used at once and fully). Hopper builds `.work/build_gpu_h200_v13` (single card) and
+`.work/build_gpu_mpi_h200_v13` (MPI with GTL, being built now). Cases
+`bench/single_h200_r1.cases` (bench_cards.sh, one per card) and `bench/z4c_scaling_h200.cases`
+(scaling_mpi.sh with CARDS_PER_NODE=8).
+- P-H200a: single-card Z4c 256^3 runs at 2.5 to 3.2 times the A100's 2.16e7 zone-cycles/s (the ratio
+  of memory bandwidth, 4.8 against 1.55 TB/s, is 3.1; the kernels are bandwidth-bound).
+- P-H200b: a 384^3 stochastic member fits one H200: peak card memory below 100 GB (27.3 GB at 256^3
+  times 3.375).
+- P-H200c: a whole 128^3 member of the USR deck costs at most 45 s (A100: 103 s).
+- P-H200d: Z4c weak scaling to 8 cards of one node with efficiency of at least 0.9.
+Charged cost per member then decides the card for production: H200 interactive is 6x and batch 3x
+the A100 batch rate, so H200 wins only above a 3x speed-up per card in batch.
