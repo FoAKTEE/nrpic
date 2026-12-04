@@ -577,3 +577,26 @@ diff table at 20-105 M repeats batch 56's and batch 60's readings to the printed
 equals the 4.85 M of batch 46. Figure fig_b64_pair_close.png read. Verdicts in JOURNAL "Outcome P64":
 P46-1 MET, P46-2 (second clause) REFUTED, P46-3 MET, P64-1 MET, P64-2 REFUTED, D56-3 140-M clause MET.
 Entered: q0166 (bin_m16r12). G0/G1 signed; G2 not complete: PLAN section 9 lists what it lacks.
+
+## Batch 75 (2026-12-04, lead session; no helper packages)
+
+No helper package finished since batch 64. Checked by the lead from artefacts:
+- Both chain logs (q0162: STATUS DONE at tlim 30, 7 counted segments and 2 preempted; q0166: DONE, 4
+  counted and 1 preempted) against sacct (5.9117 and 2.9761 card-hours over 9 and 5 jobs); both
+  closed with `nrpic-run finish` (95 and 69 files hashed, 19.64 and 15.19 GB).
+- A new registered reader, `stage/review_wave3/b75_pair12.py`, committed with prediction P75-M
+  before it ran. It reuses the b64/b60/b11 readers and reads the new runs (F-20261204-114833-4a5537b).
+- Cross-checks against earlier readings: the bin_m12 - bin_m16 row at 30 M repeats batch 60 and
+  batch 64 to the printed digits (dphi +0.972 deg, ds +0.0239 M, de -0.0522, da +0.1589 M). The t = 0
+  member masses of the new runs repeat P61-0's start test to 7 digits (0.1274282 and 0.1276654;
+  0.1274273 and 0.1276655). The peak memory of every older chain repeats batch 60's slot table.
+- Figures fig_b75_pair12.png and fig_b75_memory.png read: the m/24 and m/16 curves overlap at both
+  regions, and m/12 departs.
+- One defect of my own wording, recorded: P61-2 said "at 30 M", but a +-2 M fit cannot reach the end
+  of a 30-M record. The reading uses 27.75 M, compares with the reference at the same time, and gives
+  the slope estimate for 30 M as a JUDGEMENT. The pass does not depend on that choice (factor 2).
+- Verdicts are in JOURNAL "Outcome P61 and P75-M": P61-1 MET, P61-2 PASS (my expectation of a fail
+  refuted), P61-3 below its band (the region does not matter), P61-4 MET, P75-M REFUTED for the m/24
+  deck (memory per slot depends on the deck kind).
+- Not entered: the 80-M member (asked of orch; decision 0075 item 9).
+- G0 and G1 are signed. G2 is not complete (PLAN section 10).

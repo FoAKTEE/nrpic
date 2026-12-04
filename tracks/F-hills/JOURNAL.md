@@ -2691,3 +2691,26 @@ claimed: m/12 is outside the regime where m/16 and m/24 are. The finer pair of m
 whether it agrees through the first separation minimum (73.9 M at m/16) is the question the 80-M member
 answers. By decision 0072 item 5 that member is called for; it does not fit the free allotment (6.98
 card-hours of 60 left, `nrpic-run budget`): it goes to the orchestrator (outbox), not to the queue.
+
+### Close of batch 75 (12:10 UTC)
+
+- Established: the test of decision 0072 item 5 passes. At the 1.2-m finest region, m/24 and m/16
+  agree to 0.0097 M in osculating a at 27.75 M, and to 0.064 deg and 0.0023 M to 30 M. The region does
+  not matter at m/16 (0.0004 M). A mesh family exists on which the pair is resolved to 30 M (runs
+  F-20261202-152136-83588e1, F-20261202-225041-da61d34; reading F-20261204-114833-4a5537b; figures
+  read). Card memory is set by the slots, with a constant per deck kind: 24.4 MiB per slot for pair
+  decks, 26.3 for passage decks.
+- Failed predictions: my P61-2 expectation (fail), my P61-3 band (from below), P75-M for the m/24 deck
+  (and its equal-slots clause across deck kinds), and two P61-4 sub-bands (restart-file sizes). A
+  wording defect in P61-2 ("at 30 M") is recorded. No failed run.
+- Not entered: the 80-M member (9.6-10.5 card-hours, cap 12). It went to the orchestrator in outbox
+  b75-80m-member-allotment, under decision 0075 item 9. The Delta MPI points went to core in outbox
+  b75-delta-mpi-needs. Inbox: 14 messages acknowledged (decisions 0075 to 0086, release core-v0.13,
+  migration to Delta).
+- Records written: G2 PLAN section 10, PHASE_PLAN section 8, CHECKLIST C2 and C7, REVIEW-wave3 batch
+  75, DISK.md batch 75, RISKS (R32, R35 revised; R36 new), STATUS (with the Delta memory list),
+  HANDOFF. `nrpic-stage verify F-hills G2 --no-rerun`: PASS with 0 failed checks. Its WARN items:
+  EVIDENCE/OPEN/VERIFIER not yet written; re-run skipped.
+- Card-hours: none entered by this session; 8.89 counted at the close of q0162 and q0166. G2: 53.02
+  of 60 used. Processors: one core for one reading of about a minute, plus the checksum passes of
+  34.8 GB. No local run writes into the worktree.
