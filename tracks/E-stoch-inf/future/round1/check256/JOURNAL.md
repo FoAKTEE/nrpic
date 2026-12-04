@@ -233,3 +233,11 @@ deviating by more than 1e-2, or (2) by more than 1e-6 relative.
   |n| = 32 reach |n| = 64 on both meshes; if E there is induced and resolved, E256/B128 has median within 0.8-1.2;
   the 128^3 products of modes near its Nyquist are less resolved, so a wider spread than below 32 is expected.
   Refuted by a median outside 0.5-2.
+- Run E-20261204-135530-3566e60 (completed; final comparison, `fig_compare_lead.png` looked at): HOLDS. E256/B128 on
+  face/generic 32 < |n| <= 50: median 0.871 (p10-p90 0.567-0.977, min 0.389, max 1.506; 1243 class-shells); axis/body
+  0.815 (28). Below 32 the agreement is a few per cent, beyond 32 E256 lies 10-15 per cent below B128 on the median
+  with a wide spread (B128 carries 3C/2 + 7D/4 and the 128^3 products of modes near its Nyquist) [JUDGEMENT].
+  All other numbers as in E-20261204-135503-f115df6. Copies in `results/`. CHECK.md written from these runs.
+- Correction (14:00 UTC, same session): the slope written above for the run E-20261204-135503-f115df6 ("about
+  |n|^-2.5 between 20 and 34") is wrong arithmetic; from the bin medians of E-20261204-135530-3566e60 (4.876e-32 at
+  |n| 20-22, 1.492e-32 at 30-32) it is about |n|^-3.0; below |n| = 12 about |n|^-4.6. CHECK.md uses the corrected values.
