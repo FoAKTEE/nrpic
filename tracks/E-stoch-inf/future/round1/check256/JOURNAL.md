@@ -155,3 +155,15 @@ odd scalar (for instance a time or amplitude shift of E by a third-order quantit
 with E256 on the shells |n|^2 <= 36 would be above 0.9 and A128 with B128 likewise; if U1 is a TT part independent of
 the induced one, the median |cosine| would be that of unrelated two-polarisation tensors, about 0.6-0.8. Refuted
 (both ways) by a median between 0.8 and 0.9, which would leave it open.
+- Outcome of the U1 test (run E-20261204-134902-94ecb55, completed, 4 cores, about 30 s; its (a)-(h) numbers are
+  identical to those of E-20261204-134445-f6f5a18; `fig_check256_odd.png` looked at): the low-shell odd part is NOT
+  parallel to the even part. Median per-vector |cosine| O256 with E256 over the class-shells |n|^2 <= 36: 0.727 (lowest
+  class-shell median 0.45), signed median -0.007; A128 with B128 0.741, signed -0.009; in the band (face/generic,
+  16 < |n| <= 32, where O is the leak) 0.709. So the "modulation of the induced part" reading is refuted and U1 is a TT
+  component unrelated in direction to the induced one. The figure also shows where it lives: A128/O256 is 2 to 2.5 in
+  power on face/generic class-shells to |n| about 7, then rises steeply (the leak taking over) to 1500-2000 at |n|
+  20-25 and about 1000 at 32; on axis and body class-shells it stays 1.6 to 5 at every |n| <= 32 (no leak there), with
+  signed cosine near +1. O/E on axis/body rises from 1.5e-7 (|n| = 1) to 1e-2 to 5e-2 at |n| 14-32. Its order in the
+  noise amplitude is not determined by these artefacts: a first-order TT that falls by sqrt(2) in amplitude per mesh
+  halving, or a third/fourth-order mixture (A128 carries -C/2 - 3D/4), both fit a ratio near 2 with cosine +1. Closing
+  it needs a second amplitude at 256^3 or a 512^3 sign pair; not asked of this package.
