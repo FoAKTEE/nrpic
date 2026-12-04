@@ -751,3 +751,23 @@ list in units of sigma_lin with standard errors, the map's prediction, condition
 linear height; `nu_c`), thinned samples in the two run directories, and the statement of what R4 is NOT: a
 one-patch, late-time (end surface phi_bg(N* + 12), window closing at N* + 8.8, after the NR reading slice)
 statement about zeta at a point of the full band, not about the compaction of a peak.
+
+## Entry 13 (2026-12-04 10:25 CST): prediction for the rerun of the tests T1 to T3 with the corrected step (before it runs)
+
+The registered T3 (entry 6.1) passed against the band integral AT N_f with the biased step. Two effects of
+0.2 to 0.3 per cent in the variance had opposite signs there: the step bias (-0.20 per cent) and the fact that
+the injected, late-time variance is 0.29 per cent ABOVE the band integral at N_f (0.0019026 against 0.0018972
+at P_max = 1e-3, n_max 64: the shells near n_max are still settling at N_f, by up to 4e-3 in amplitude, the
+build's freeze number; for the lattice sums sigma_injected/sigma(N_f) = 1.0029 to 1.0035 at every amplitude).
+So with the corrected step, same seeds, the prediction is a shift of +0.0020 in every ratio:
+- T3 continuum, amplitude x 0.01: var/band(N_f) = 1.0034 +- 0.0003 (inside the 0.5 per cent criterion, but for
+  a reason now understood: the right reference for a late-time code is the injected variance); var/injected
+  = 1.0005 (statistical error 0.0013).
+- T3 continuum, full amplitude: var/band(N_f) = 1.0019 +- 0.0005; var/injected 0.9990 + 0.6 sigma^2 = 0.999 to
+  1.001.
+- T3 lattice (reported): 1.0067.
+- T1, T2: unchanged (no use of the band noise): rate 2.4644, T2 below 1.2e-7.
+Refuted if var/injected at x 0.01 is further than 0.004 from 1, or if the criterion fails.
+For the readers of rung R4 (TH-2, estimator): sigma_lin of the one-patch reference is the LATE-TIME linear
+sigma, 0.29 to 0.35 per cent above the lattice sum at N_f; compare tails in units of the reference's own
+sigma_injected (the json has both).
