@@ -261,3 +261,16 @@ log10 beta_R3 is linear in 1/P_max to 1 per cent over the whole grid (slope -0.1
 is a Gaussian tail with the threshold lowered to 0.761 (from 0.883).
 The pole: no trapped cell in any of the 512 free fields at any amplitude, nor in the conditioned fields up to
 the top of the nu grid; at 2e-2 zeta_g = 2 is 10.4 sigma_zeta away.
+
+## Entry 7 (2026-12-04): section written; state at hand-back
+
+`techpaper/sections/05-pt-nongaussian.tex` written in full (not compiled: no LaTeX on this machine; braces,
+environments and references checked by script). Every number in it is from the runs of entries 2 to 6 or
+from the derivations of entries 0 and 1. Literature items are marked `\verify{}` and were written from
+memory; nothing was fetched.
+Not done: abundance through the peak pipeline (entry 5); R4 for Cbar_l; delta N run B at 1e-3, 2e-3, 1.5e-2;
+spectrum of zeta_S; M0, M2.
+Temporary files of mine, left in place (none deleted): `scratch/orch/tmp/pbh-th2/` (debug outputs dbg*,
+launcher chain1.sh, logs, section drafts part*.tex).
+Proposals to the orchestrator (DESIGN not edited): section 4 map for M1; section 2.5 criterion; left panel
+of the headline figure: see the section's last subsection.
