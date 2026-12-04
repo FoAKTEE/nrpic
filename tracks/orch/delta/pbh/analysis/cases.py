@@ -706,6 +706,7 @@ def _alloc_lattice_one(arg):
     nm = setup["nvec"].shape[0]
     wy = np.zeros(dens.n)
     w = np.zeros(dens.n)
+    w_in = 0.0
     for i in range(dens.n):
         a, b = wt.draws_numpy(rng, nm)
         own = wt.nu_field(a, b, setup["nvec"], setup["a_n"], setup["b_n"], n)
@@ -713,10 +714,12 @@ def _alloc_lattice_one(arg):
         w[i] = wt.mixture_weight(nu, dens)
         thr = max(ALLOC_NUC + w_c * rng.standard_normal(), nu_lo)
         wy[i] = w[i] * np.count_nonzero(nu > thr) / n ** 3
+        w_in += w[i] * np.count_nonzero(nu >= nu_lo) / n ** 3 / dens.n
     fit = al.fit_probit_map(nu_t, wy > 0)
     scale = np.array([w[stratum == s].mean() if np.any(stratum == s) else 1.0 for s in range(st.k)])
     iv = al.all_intervals(wy, stratum, st.k, st.pcoll(*fit), scale, rng=rng)
-    return dict(est=iv["est"], se=iv["se"], fit=fit, sum_w=float(w.mean()), **{k: iv[k] for k in ALLOC_KINDS})
+    return dict(est=iv["est"], se=iv["se"], fit=fit, sum_w=float(w.mean()), w_in=w_in,
+                w_max_over_bound=float(w.max() * dens.c.min() / n ** 3), **{k: iv[k] for k in ALLOC_KINDS})
 
 
 @cached
@@ -737,6 +740,8 @@ def alloc_lattice(n, wc_milli, n_total, nrep):
                                      for i in range(nrep)])
     out = _alloc_summary(res, exact, n_total)
     out.update(w_c=w_c, counts=counts, edges=st.edges, nu_lo=nu_lo, sum_w=np.array([r["sum_w"] for r in res]),
-               reach=float(ndtr(-nu_lo)) * n ** 3,
+               reach=float(ndtr(-nu_lo)) * n ** 3, p_lo=float(ndtr((nu_lo - ALLOC_NUC) / w_c)),
+               w_in=np.array([r["w_in"] for r in res]) / float(ndtr(-nu_lo)),      # identity: mean = 1
+               w_max_over_bound=float(max(r["w_max_over_bound"] for r in res)),
                fit_nu_c=np.array([r["fit"][0] for r in res]), fit_w_c=np.array([r["fit"][1] for r in res]))
     return out

@@ -32,7 +32,8 @@ def fig_compaction():
         p.plot(a["r_over_s"], a[key + "_exact"], color="k", ls="--", lw=1.5)
         p.plot(a["r_over_s"][::2], a[key][::2], "o", ms=3.5, color=col, label=lab + " lattice")
     p.plot([], [], color="k", ls="--", label="exact")
-    p.set_xlabel(r"$r/s$"); p.set_ylabel("compaction"); p.legend(ncol=2)
+    p.set_xlabel(r"$r/s$"); p.set_ylabel("compaction"); p.legend(ncol=2, fontsize=8, loc="upper center")
+    p.set_ylim(top=1.45 * p.get_ylim()[1])
     p.set_title(r"T-a1: Gaussian $\zeta$, $\mu=0.5$, $64^3$, $s=4$ cells")
     p = ax[0, 1]
     for r, lab, col in ((a, "s = 4 cells", B), (b, "s = 2 cells", R)):
@@ -146,7 +147,7 @@ def fig_weights():
     x = np.linspace(3, 10, 50)
     p.semilogy(x, 128 ** 3 * 8 * np.exp(-0.5 * x * x) / np.sqrt(2 * np.pi), **fs.GUIDE, label=r"bound $N_x\phi/g$")
     p.set_xlabel(r"target $\nu_t$"); p.set_ylabel("weight"); p.legend(fontsize=7)
-    p.set_title(r"weights of the 280 conditioned members, $128^3$", fontsize=9)
+    p.set_title(r"280 conditioned members, $128^3$", fontsize=10)
     fs.save(fig, os.path.join(OUT, "fig_weights"))
 
 
@@ -186,7 +187,62 @@ def fig_abundance():
     fs.save(fig, os.path.join(OUT, "fig_abundance"))
 
 
-for fn in (fig_compaction, fig_ricci, fig_peaks, fig_threshold, fig_weights, fig_abundance):
+def fig_allocation():
+    import allocation as al
+    orc = cases.alloc_oracle()
+    grid = (192, 384, 768, 1536)
+    wcs = (100, 200, 300)
+    cols = (B, R, G)
+    fig, ax = plt.subplots(2, 2, figsize=(8, 6.2))
+    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.08, top=0.95, wspace=0.26, hspace=0.3)
+    p = ax[0, 0]
+    r = cases.alloc_sigmoid(200, 768, 200)
+    e = r["edges"]
+    st = al.TailStrata(*cases.ALLOC_RANGE)
+    c = st.prob * st.pcoll(cases.ALLOC_NUC, 0.2)
+    p.step(e, r["n_s_mean"] / r["n_s_mean"].sum(), where="post", color=R, label="members (mean of 200)")
+    p.step(e, c / c.sum(), where="post", color=B, label=r"share of $\beta$: $P_s p_s$")
+    sd = st.prob * np.sqrt(st.pcoll(cases.ALLOC_NUC, 0.2) * (1 - st.pcoll(cases.ALLOC_NUC, 0.2)))
+    p.step(e, sd / sd.sum(), where="post", color="k", ls="--", lw=1.0, label="Neyman, exact sigmoid")
+    p.axvline(np.median(r["nu_lo"]), color="0.5", alpha=0.4)
+    p.set_xlim(6.0, 9.5); p.set_xlabel(r"stratum edge $\nu$"); p.set_ylabel("fraction"); p.legend(fontsize=8)
+    p.set_title(r"$w_c=0.2$, 768 members: where they go", fontsize=10)
+    p = ax[0, 1]
+    w = [row["w_c"] for row in orc["rows"]]
+    for tau, ls, lab in ((0.0, ":", "all direct"), (0.05, "-", r"model share $\leq 5\%$"), (0.1, "--", r"$\leq 10\%$")):
+        p.semilogy(w, [row[tau]["n_015dex"] for row in orc["rows"]], ls=ls, color="k", lw=1.5, label="ideal, " + lab)
+    for wc, col in zip(wcs, cols):
+        nn = [cases.alloc_sigmoid(wc, n, 200) for n in grid]
+        need = [n * (x["log10_std"] / 0.15) ** 2 for n, x in zip(grid, nn)]
+        p.semilogy([wc / 1000.0] * len(grid), need, "o", ms=4, color=col)
+    p.plot([], [], "o", ms=4, color="0.3", label="realised (4 counts each)")
+    p.axhline(768, color="0.5", alpha=0.4); p.axhline(1536, color="0.5", alpha=0.4)
+    p.set_xlim(0.03, 0.42); p.set_ylim(8, 3e5)
+    p.set_xlabel(r"$w_c$"); p.set_ylabel("members for 0.15 dex"); p.legend(fontsize=8, loc="upper left")
+    p.set_title("cost of one amplitude", fontsize=10)
+    p = ax[1, 0]
+    for wc, col in zip(wcs, cols):
+        nn = [cases.alloc_sigmoid(wc, n, 200) for n in grid]
+        p.plot(grid, [x["cover_anchored"] for x in nn], "o-", color=col, label=rf"$w_c={wc / 1000}$ anchored")
+        p.plot(grid, [x["cover_plain"] for x in nn], "s:", color=col, ms=4, lw=1.0)
+    p.plot([], [], "s:", color="0.3", ms=4, lw=1.0, label=r"plain $\pm 3$ s.e.")
+    p.axhline(0.95, **fs.GUIDE)
+    p.set_xscale("log"); p.set_xticks(grid); p.set_xticklabels([str(g) for g in grid]); p.minorticks_off()
+    p.set_ylim(0.7, 1.01); p.set_xlabel("members"); p.set_ylabel("coverage, 200 replicas"); p.legend(fontsize=8)
+    p.set_title("is the interval honest?", fontsize=10)
+    p = ax[1, 1]
+    bins = np.linspace(-0.8, 0.8, 41)
+    for wc, n, col in ((100, 192, B), (200, 768, R), (300, 1536, G)):
+        x = cases.alloc_sigmoid(wc, n, 200)
+        q = x["est"] / x["exact"]
+        p.hist(np.log10(q[q > 0]), bins=bins, histtype="step", color=col, lw=1.5, label=rf"$w_c={wc / 1000}$, {n}")
+    p.axvline(0.0, **fs.GUIDE)
+    p.set_xlabel(r"$\log_{10}$(estimate / exact)"); p.set_ylabel("replicas of 200"); p.legend(fontsize=8)
+    p.set_title("scatter of the estimate", fontsize=10)
+    fs.save(fig, os.path.join(OUT, "fig_allocation"))
+
+
+for fn in (fig_compaction, fig_ricci, fig_peaks, fig_threshold, fig_weights, fig_abundance, fig_allocation):
     fn()
     plt.close("all")
 print("figures written to", OUT)

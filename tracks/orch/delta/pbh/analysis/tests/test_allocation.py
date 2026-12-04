@@ -92,3 +92,14 @@ def test_lattice_coverage_anchored(wc):
     assert abs(r["mean_ratio"] - 1.0) < 3.0 * r["sem_ratio"] + 0.02, (r["mean_ratio"], r["sem_ratio"])
     assert r["cover_anchored"] >= 0.95, r["cover_anchored"]
     assert abs(np.mean(r["sum_w"]) / r["reach"] - 1.0) < 1.0     # order of magnitude: reach probability (clipped lattice)
+
+
+@pytest.mark.parametrize("wc", [100, 200])
+def test_lattice_support_identity_and_bound(wc):
+    """Independent check (checks/CHECK-2.3-2.6-3.3.md; DESIGN 14.2, 14.3): E_q[w N_in] = N_x Q(nu_lo) exactly
+    for the open top stratum, and w <= N_x min phi/g. Predicted in JOURNAL entry 8."""
+    n_rec, _ = cases.alloc_recommended(wc / 1000.0)
+    r = cases.alloc_lattice(64, wc, n_rec, NREP)
+    x = r["w_in"]
+    assert abs(x.mean() - 1.0) < 3.0 * x.std(ddof=1) / np.sqrt(x.size), (x.mean(), x.std(ddof=1) / np.sqrt(x.size))
+    assert r["w_max_over_bound"] <= 1.0 + 1e-12

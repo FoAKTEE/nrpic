@@ -411,3 +411,61 @@ Predictions for the revised scheme:
   per cent; anchored coverage >= 95 per cent; mean weight of the order of the reach probability N_x Q(nu_lo)
   (within a factor 2: maxima, not cells, set it). The scatter is expected LARGER than in the single patch
   (the mixture weight varies with the number of cells in the top stratum); no number predicted.
+
+## 2026-12-04 08:29 CST, entry 8: outcome of the second scan (single patch); the coordinator's point on the support; prediction for the identity check
+
+Iteration step of lane job 24976152 (cache `scratch/orch/tmp/pbh-analysis/al2`, not registered; 41 s). The
+lattice step (B-5) was still running when this was written and is NOT judged here.
+- **B-1 holds at w_c = 0.3, refuted at 0.2.** Exact Neyman factor of the direct part at tau = 5 per cent:
+  R = 2.6, 28.3, 205 at w_c = 0.1, 0.2, 0.3 (model-free 4.9, 52.6, 652): a third at 0.3, 0.54 at 0.2. At
+  tau = 10 per cent: 2.6, 8.3, 66.5. The steps are coarse because the strata are 0.25 wide (the share below
+  nu_lo is the largest whole number of strata under tau; realised mean model share 1.1 to 4.2 per cent).
+  Truncation edge nu_lo = 7.75, 7.25, 6.75, where p_coll is 9e-2, 9e-4, 8.5e-5.
+- **B-2 refuted in one of twelve cells.** mean/exact: w_c = 0.1: 1.018 +- 0.010, 1.014 +- 0.007, 0.999 +-
+  0.005, 0.998 +- 0.003 (n = 192, 384, 768, 1536); 0.2: 1.127 +- 0.057, 1.034 +- 0.026, 1.010 +- 0.016, 0.999 +-
+  0.010; 0.3: 1.322 +- 0.132, **1.530 +- 0.129 (fails, 4.1 s.e.m.)**, 1.148 +- 0.052, 1.091 +- 0.033. All eight
+  cells at w_c >= 0.2 with n <= 768, and both at 0.3 with n >= 768, lie ABOVE 1 while the medians lie below
+  (0.79 to 0.98): the distribution is skewed by rare large events and its sample mean over 200 replicas is
+  not normal, so I cannot tell a bias of the adaptive steering from the skewness. Stated as open; the
+  registered run repeats it with the same seeds (it will reproduce, not resolve). [JUDGEMENT: a steering bias
+  would not vanish as n grows at fixed batch size as cleanly as the 0.1 and 0.2 rows do.]
+- **B-3 refuted in three cells.** Anchored coverage: 0.1: 1.0, 1.0, 1.0, 0.995; 0.2: **0.935**, 0.985, 0.995,
+  0.99; 0.3: **0.865, 0.94**, 0.98, 0.97. Plain +-3 s.e.: 0.1: 0.99 to 1.0; 0.2: 0.915, 0.97, 0.99, 0.99; 0.3:
+  0.74, 0.885, 0.93, 0.94 (below 95 per cent at every n, as predicted). Log-normal: 0.94, 0.985, 0.99, 1.0
+  (0.2); 0.85, 0.965, 0.975, 0.97 (0.3). Jeffreys now 0.945 to 1.0 at 0.2 and 0.74 to 0.92 at 0.3.
+  With 200 replicas a coverage near 0.95 has a binomial error of 0.015: 0.94 and 0.965 are not distinguished.
+  All misses of the anchored interval but one are intervals lying BELOW the truth.
+- **B-4 holds where the rule gives a count.** Rule: 44 members needed at 0.1 -> 192: 0.062 dex; 476 at 0.2 ->
+  768: 0.087 dex, coverage 0.995; 3441 at 0.3 -> beyond the grid (skipped as outside the bound). For the
+  record at 0.3: 1536 members give 0.152 dex and coverage 0.97, 768 give 0.19 dex and 0.98.
+- Scatter (dex) over the grid: 0.1: 0.062, 0.044, 0.028, 0.019; 0.2: 0.188, 0.118, 0.087, 0.058; 0.3: 0.383,
+  0.321, 0.192, 0.152. Realised n var/beta^2: 3 to 4 (0.1), 29 to 125 (0.2), 330 to 1270 (0.3), i.e. 1.1 to 6
+  times the ideal R: the adaptive steering costs more than the factor 2 I allowed when n is small.
+
+Coordinator's message (independent check merged, `delta/port` 870570d1f merged here as 7cb9629a3; note
+`checks/CHECK-2.3-2.6-3.3.md`; DESIGN section 14): beta is unbiased only if p_coll(nu_lo) = 0 at the lowest
+stratum, or with a share of unconditioned members; the scheme must say which it uses and how P1 checks it.
+**Answer: neither as stated, and the scheme says so.** The direct strata start at nu_lo where p_coll is NOT
+zero (9e-2 to 8.5e-5 above): the direct sum estimates E_p[F; the box reaches nu_lo], and the remainder, at
+most tau = 5 per cent of the fitted sum, is added from the fitted sigmoid and quoted separately. A share
+of unconditioned members would make the estimator formally unbiased and practically the same number: an
+unconditioned box collapses with probability about beta, so no such member ever carries an event and the
+missing share shows up nowhere, neither in the estimate nor in its error. That is the silent failure of
+T-a8 again, so I do not propose it. Pushing nu_lo down until p_coll(nu_lo) = 0 "by eye" is the model-free
+estimator tau = 0, which costs R = 53 and 652 instead of 28 and 205.
+How P1 checks it (proposed): (i) the two scouting members per stratum below nu_lo stay in the ensemble; with
+the fitted sigmoid the expected number of collapses among them is Sum n_s p_s (to be quoted); any collapse
+there with fitted expectation below 0.05 fails the check and moves nu_lo down one stratum; (ii) the model
+share is quoted beside beta and must stay below 2 tau; (iii) the support identity of the check,
+(1/n) Sum_i w_i N_in,i = N_x Q(nu_lo) within 3 s.e. (open top stratum: Q(nu_hi) = 0), on the realised
+members: it tests weight, grid alignment and strata bookkeeping at once and costs nothing; (iv) the bound
+w_i <= N_x/c_min for every member.
+On the lattice a small double count exists: boxes that reach nu_lo also hold lower peaks, counted directly
+AND by the model share. Its size is the reach probability N_x Q(nu_lo) times the model share, below 1e-6
+of beta here; ignored.
+
+Prediction before the run that computes it (case `alloc_lattice` now records w N_in and the largest
+weight; test `test_lattice_support_identity_and_bound`): **B-6.** mean over 200 replicas of
+(1/n) Sum w N_in / (N_x Q(nu_lo)) = 1 within 3 s.e.m., at w_c = 0.1 (192 members, nu_lo = 7.75) and 0.2 (768,
+nu_lo = 7.25); the largest weight never exceeds N_x/min_s c_s. Refuted -> the tail-strata density or the
+nu grid of `weights.nu_field` is misaligned (the check's +4 per cent case).

@@ -24,5 +24,8 @@ for pat in ("alloc_sigmoid_*.npy", "alloc_lattice_*.npy"):
               f"{r['log10_std']:.3f} | {r['r_eff']:7.1f} | {r['cover_plain']:.3f} {r['cover_lognormal']:.3f} "
               f"{r['cover_jeffreys']:.3f} {r['cover_anchored']:.3f} | {r['miss_low_anchored']:.3f} | "
               f"{r['width_dex_anchored']:.2f} {r['width_dex_jeffreys']:.2f} | {np.median(r['fit_w_c']):.3f}"
-              + (f" | sum_w {np.mean(r['sum_w']):.3e} reach {r['reach']:.3e} nu_lo {r['nu_lo']}" if "sum_w" in r
+              + (f" | sum_w {np.mean(r['sum_w']):.3e} reach {r['reach']:.3e} nu_lo {r['nu_lo']} p_coll(nu_lo) {r.get('p_lo', np.nan):.1e}"
+                 f" E[w N_in]/N_x Q {np.mean(r.get('w_in', [np.nan])):.4f} +- "
+                 f"{np.std(r.get('w_in', [np.nan])) / np.sqrt(len(r.get('w_in', [1]))):.4f} w_max/bound {r.get('w_max_over_bound', np.nan):.3f}"
+                 if "sum_w" in r
                  else f" | model share {r['model_share']:.3f} nu_lo median {np.median(r['nu_lo']):.2f}"))
