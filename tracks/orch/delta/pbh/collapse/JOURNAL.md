@@ -455,3 +455,56 @@ HOLD. The three files written again have the checksums of the first run (fc6a1c5
 4f6eb725...). Below threshold from the 256^3 file: finest level at the centre 2.2e-3 (Hamiltonian),
 4.5e-4 (momentum); level 2: 2.7e-5 at the centre, 2.0e-5 at r_m. Checksums of all four F6 files:
 `c1_inputs/SHA256SUMS.f6`. The files to use are those of this run directory.
+
+## 2026-12-04 12:36 CST, entry 11: the collapse is the main line; path from an NR member to radiation-era data; predictions
+
+Coordinator: branch merged (delta/port feb0c2804); the three corrections went to the C1 builder, C1.2 now
+takes a file mesh 2^p x root; the user's decision (DESIGN 15 item 7): the NR result of the paper is the
+collapse of NR peaks with their environment; C2 is being built now. My six step logs in scratch/orch
+(collapse_a2, p3, p4, c1a, c1b, c1c .log), my own temporary files, deleted at the coordinator's word.
+Tasks: (1) V2 plan and inputs, (2) the path member -> NRCOSMO2 and its test on an existing M1 member,
+(3) the pilot specification, then section 09. Up to 16 cores per step.
+
+### The path (module `nr_member_id.py`)
+
+1. Last dump of the member (N_f): chi, K, phi, Pi. zeta = the READER's map of DESIGN (2.1),
+   -(1/2) ln chi + Delta N(phi, Pi/H_loc), through `th1/th1_reduce.full_reader` (Track E's table of the
+   homogeneous map); never zeta_S. Box mean removed (it is a constant rescaling of a).
+2. Peak list by `analysis/peaks.find_peaks` on the reader's zeta (for the test: the peak with the largest
+   Cbar_l; in production the criterion agent's choice is passed in as centre and r_m).
+3. The whole periodic box is kept. Units of the radiation run: H_i = 1, a_i = 1, so the box is
+   L = (L/r_m)/x_m with x_m = 1/(H_i r_m).
+4. Fourier interpolation of zeta to the file mesh 2^p x root, with a phase shift that puts the peak at the
+   origin of [-L/2, L/2)^3 (a cell corner on every level), then `radiation_id(..., order = "full")` and
+   `nrcosmo2.write_data`.
+5. Static levels nested about the origin, in units of r_m (deck written per peak).
+
+Assumption carried by step 1 to 3, stated for the paper: zeta is conserved from N_f to the radiation era
+on the scales of the box (all of them far outside the Hubble radius between the two), with an
+instantaneous transition to p = rho/3; the transfer through reheating is not computed.
+
+**A conflict with the instruction "at 1/(H r_m) = 0.1", to be reported.** The data are the growing mode
+only for wavelengths outside the Hubble radius at the start (error (4/15)(k/H)^2 in the momentum, entry 5).
+The map of a member carries modes to n_max = 32 with L about 9 r_m, so k_max r_m is about 22 and at
+x_m = 0.1 the shortest modes have k/H = 2.2: inside the Hubble radius, where (C.1) to (C.5) are not a
+solution of anything (the constraints still hold; the data are simply not what the inflation member
+evolves into). The start must satisfy k_max/H <= 0.3, x_m = 0.3/(k_max r_m), about 0.014 (README 3.4 of
+the scoping said this). In the conformal-time gauge the earlier start costs 0.086 r_m of conformal time
+out of 5. The module takes x_kmax (default 0.3) and derives x_m; the test below runs both.
+
+### Predictions (run: member p1e-2_n128 of orch-20261204-135738-3535433, last dump)
+
+- **P-M1.** Reader's zeta: rms between 0.125 and 0.17 (zeta_1 gave 0.129; the reader departs by a third of
+  sigma at the tail, not in the rms), maximum between 0.6 and 1.1; fraction of the variance above n = 32
+  between 1e-7 and 1e-2 (the map is non-linear, so the field is no longer band limited).
+- **P-M2 (constraints, spectral checker, start k_max/H = 0.3, k_max at n = 32).** File mesh 256^3: both
+  residuals below 1e-3; native 128^3: Hamiltonian between 2e-3 and 5e-2. Fourth-order differences on
+  256^3: below 0.02 (8 cells per shortest carried wave; 192^3 gave 0.018 at 6).
+- **P-M3 (compaction).** About the test peak, C(r) rebuilt from the data's energy density and conformal
+  factor agrees with the reader's C(r) = C_l - (3/8) C_l^2 from the angular mean of zeta within 0.02 of
+  its maximum out to 1.5 r_m, and the position of the maximum within 2 per cent.
+- **P-M4 (the late start as instructed, x_m = 0.1).** E stays positive, but the density contrast of the
+  data is no longer small: max |E/rho_b - 1| above 0.3, against below 0.03 for the early start; and
+  C(r) of P-M3 still agrees within 0.05 near r_m (the compaction is an integral over the large scale and
+  does not show the problem; the density field does).
+- **P-M5.** The file is deterministic: writing it twice gives the same sha256.
