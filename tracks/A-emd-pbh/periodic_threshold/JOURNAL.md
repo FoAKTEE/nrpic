@@ -2583,3 +2583,38 @@ continuation, nrpic.hst the two histories concatenated; a2_invariant.py --n 64 -
 - PSc1: P0S's first J <= 0 in code (80.0, 87.5], most likely (82.5, 85.0]; probe tau in [72.0, 75.5]. Refuted: first
   J <= 0 at or after t = 87.5, or before t = 75.
 - PSc2: P0S's min J at t = 32.5 and 35.0 lies 6.7 to 15 per cent below P0C's. Refuted: outside 3-20 per cent.
+
+### Outcome PSc1, PSc2 (joined reader A-20261204-115456-b8eca29, a2_invariant.py --n 64, fig_a2x.png looked at; pair A-20261204-115545-4a29881 spread_partial.py, fig_spread_partial.png looked at) - 04:03 PST
+- Join: continuous. P0S's min J at t = 27.5 and 30.0 (first part) 0.1198, 0.0992; at 32.5, 35.0 (continuation) 0.0812,
+  0.0657; the figure shows no step at t = 32.27. Lattice one-to-one at every snapshot. [VERIFIED by the runs]
+- PSc2 HOLDS: P0S's min J lies 8.29 and 10.19 per cent below P0C's at t = 32.5 and 35.0 (predicted 6.7-15; refuted
+  outside 3-20). [VERIFIED]
+- PSc1 FAILED as written, EARLY: P0S's first J <= 0 lies in code time (75.0, 77.5] (min J +2.6e-13 at 75.0; -4.0e-6
+  with 16 cells at 77.5, one in the centred J), probe tau (67.18, 68.33] (t/t_H by the probe 6.924-7.042); predicted
+  code (80.0, 87.5] and probe tau [72.0, 75.5]. Its refutation clauses as written are not met (the first non-positive
+  snapshot, 77.5, is not at or after 87.5 and not before 75), but the bracket's lower edge touches the second one: P0S
+  crosses four snapshots before P0C ((85.0, 87.5]), a crossing lead of 7.5-12.5 code units, and the lead at equal min J
+  was 8.42 at t = 70 and 9.8 at 72.5, still rising (A-20261204-115545-4a29881). Why it failed: I extrapolated the lead
+  LINEARLY from its growth at t = 20-30 (0.057 per unit, 3-4 units by t = 80) and borrowed the closing of P0C's lead over
+  P0L; the lead of P0S over P0C ACCELERATES instead (0.94, 1.78, 3.08, 5.24, 8.42 at t = 30, 40, 50, 60, 70), the
+  opposite of the cloud-or-build lead, which closed. [VERIFIED for the numbers; the reason is JUDGEMENT]
+- PS1' P0S of 2026-12-02 04:37 (the track's resolution reading: P0S EARLIER than P0C by one to five snapshots, probe tau
+  in [64, 74]) HOLDS: four snapshots, (67.18, 68.33]. Its arithmetic (75.9 -> 67 for +3.7 per cent in the central
+  contrast) lands within one unit. The sawtooth reading's refutation (P0S at or before tau 60) is NOT met; the clause
+  "P0S within one snapshot of P0C" (the source at the peak does not matter) is refuted.
+- Lateness, both members on ONE build (core/tracks-acf card build, the same executable for all four parts): against
+  the exact crunch of the P0 slice's central element (56.83, JOURNAL 2026-12-02 04:37) P0S is 18.2-20.2 per cent late
+  and P0C 31.1-32.9; against the GR continuum (48.7) P0S 37.9-40.3 and P0C 53.0-55.0. So the uniform spread's sawtooth
+  (its steps at the root faces and its deficit at the peak together; S0 cannot separate them) carries about 13 points
+  of the 31-33 points of evolution lateness at one particle per root cell; 18-20 points remain with a smooth source.
+  [VERIFIED for the brackets; the attribution is JUDGEMENT: one member each, card scatter not measured]
+- Beside P2p (8 ppc, cic uniform, core-v0.10: 8.6-20.8 against its own slice): P0S at ONE ppc with the shape spread
+  lies in the same range against its own slice. That comparison crosses builds (RISKS 81) and slices (P2p's slice is
+  not P0's) and is not a result [JUDGEMENT]. It is what the fresh reader's question (vi) and a within-build pair at 8 ppc
+  (P2S/P2C on one release) decide.
+- Figure defect, not fixed: the left panel's title of fig_spread_partial.png still reads "P0S cut at t = 32.27" (a
+  string fixed in spread_partial.py from batch 72); the curve is the joined P0S. Recorded; the script is not edited in
+  this session.
+- Card cost: P0S_cont 6680 cycles in 3199 s, 0.48 s per cycle on average (0.89 card-hours of the job); P0S in all
+  (q0165 share + q0174) about 1.3 card-hours to t = 97.5. Peak card memory 10417 MiB (1 ppc, 64^3 root).
+- No further job: q0174 reached tlim 97.5 with its crossing at 75-77.5; the second single job of 0083 item 6 is NOT needed.
