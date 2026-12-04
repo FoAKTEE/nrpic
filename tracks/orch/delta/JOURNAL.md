@@ -434,3 +434,14 @@ cores), the npz copied beside the tracked initial_conditions.json, then pytest o
   the reference, test_initial_data with paper Table I's digits, test_figstyle_copy).
 (The Slurm controller timed out for about a minute at 07:55, "Socket timed out on send/recv"; two
 srun steps of the kick_family runs failed to start and were retried; nothing was registered.)
+
+## 2026-12-04 07:58 CST, entry 20: a commit race of my own; kick_family card half
+
+- My plain `git commit` of entry 19 (bd1b9d108) took into it two manifests nrpic-run had staged but
+  not yet committed: the finish of orch-20261204-135648-50e4737 (D8 kick_family card half, all six
+  members exit 0, status completed; its own finish commit then found nothing and the step exited 1)
+  and the registration of orch-20261204-135657-31feddc (the processor twins), whose own register
+  commit then failed, so nrpic-run stopped before starting the command. 31feddc closed with
+  `nrpic-run finish --status stopped` (no output). Rule kept from now on: my commits in the main
+  checkout are path-limited (`git commit -- <paths>`), as nrpic-run's are.
+- D8 kick_family card half (50e4737): C_{pi,flow,time}_{P,M} exit 0, 26 cycles each, 617-621 MiB.
