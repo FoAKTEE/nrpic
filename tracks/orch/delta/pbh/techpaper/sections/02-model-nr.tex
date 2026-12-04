@@ -32,6 +32,22 @@ family, second order): DESIGN 1.1 and the D8 card checks.
 \item M2, a model with large non-Gaussianity, after M1's pilot.
 \end{itemize}
 
+\paragraph*{M1 as built} (branch delta/pbh-m1, merged; its journal entries 0--8; DESIGN 14 item 10).
+Tables, mode files and decks at $P_{\max}=10^{-3},2\times10^{-3},5\times10^{-3},10^{-2}$ (and $1.5\times10^{-2}$,
+$2\times10^{-2}$ added), $128^3$ and $256^3$, $L=2\pi$, $n_p=4$, $N_f=N_*+\ln64+3$; background
+$|\Delta\eta|\le1.2\times10^{-6}$ (runs orch-20261204-134248-9ccbecb, -135752-9fe1e16). The cutoff-safe
+collective variable is $\Cbar$ at $r_0k_p=2.89$ with $\mathrm{var}\,\Cbar=1.11P_{\max}$; Gaussian $\nu_c=26.5$,
+18.7, 11.9, 8.4 at the first four amplitudes. One-patch stochastic $\delta N$ (rung R4; runs
+orch-20261204-141822-3921fc1, -141837-ee45900): the medians follow
+\begin{equation}
+\zeta=-2\ln\!\Big(1-\frac{\zeta_G}{2}\Big)\label{eq:m1map}
+\end{equation}
+within about one per cent out to $10\sigma$ (local $\fnl=5/12$ at second order), with tails
+$P(\zeta-\langle\zeta\rangle>8\sigma_{\rm lin})=9.7\times10^{-14}$, $6.1\times10^{-13}$, $1.66\times10^{-11}$,
+$3.66\times10^{-10}$ against $6.2\times10^{-16}$ for a Gaussian (figure m1/fig/fig\_onepatch\_m1.png). Cost per
+member on one A100: 0.022 card-hours at $128^3$ (4.0\,GB), 0.47 at $256^3$ (27.4--28.9\,GB); $384^3$ needs
+92--98\,GB, i.e.\ one H200.
+
 \paragraph*{Meshes.} $128^3$ ($n_{\max}=32$, pilot and bulk), $256^3$ ($n_{\max}=64$, production),
 $384^3$ (mesh/band leg, H200 or several cards), with $64^3$ MeshBlocks; costs in Sec.~\ref{sec:numerics}.
 
