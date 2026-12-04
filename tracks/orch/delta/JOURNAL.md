@@ -943,3 +943,23 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
 - Actions: C2 core-role agent started now (adaptive refinement onto the collapsing region, z4c_amr), not
   after F6; C1 and C2 card tasks get queue priority 12 (ahead of everything); the collapse agent plans the
   pilot from the screened members; the M1 agent builds the sharp-family model at low priority.
+
+## 2026-12-04 12:32 CST, entry 45: the collapse line staffed; queue re-measured
+
+- Collapse agent (delta/pbh-collapse 1008fc775, merged feb0c2804): NRCOSMO2 writer and reader (round trip
+  bit for bit), F2/F3 files, transfer tables for both lapses (two derivations agree to 3.7e-7), F6 data
+  (C_m = 0.587 and 0.391, root 64^3 and 256^3 files), proposed F6 deck (one A100 card-hour per run,
+  estimate). Three corrections relayed to C1: 19 arrays not 20; F3's zeta clause becomes "phi follows the
+  table"; C1.2 accepts a file mesh 2^p x root (root 64^3 data are 2.4e-2 off in the Hamiltonian above
+  threshold: enough for F6's yes/no, not for a 1 per cent threshold). Failed predictions recorded by it
+  (file size; root data above threshold; 256^3 on the finest level 5.6e-3 against 1e-3).
+- Started: C2 core-role agent (delta/core-c2: <z4c_amr> method = lapse_ratio with hysteresis, ordered box
+  mean, z4c_amr.* only). Collapse agent: V2 spherical validation plan to 1 per cent, the NR member ->
+  NRCOSMO2 path (whole periodic box, environment included), the pilot specification. M1 agent: second model
+  scoped before any build (low priority, processors). Criterion agent (entry 43) supplies the peaks.
+  Collapse-path card tasks take prefix 12-.
+- Queue re-measured 2026-12-04 12:32 (--test-only): gpuA100x4 1 or 4 cards, 2-4 h -> 2026-12-21
+  (4443 pending); gpuA100x8 2 cards 4 h -> 2026-12-11; gpuH200x8 1 card 2 h -> 2027-01-06. Interactive
+  A100 lane 24977995 still pending (since 09:14); three batch gpuA100x4 jobs 24972856-59 pending. No card
+  has run since 08:47. Unchanged plan: hold the interactive submissions; the preempt partitions remain
+  the user's decision.
