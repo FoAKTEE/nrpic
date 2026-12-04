@@ -5460,3 +5460,30 @@ Run core-20261204-121624-19135a5 (`release_v14/rank_tests.sh`, 4 cores, complete
 - The merged MPI build against the branch's MPI build, byte group at 32 cells: **160 files identical, 0 differ**.
 - Card build with MPI of the merged tree `build_gpu_mpi_v14rc`: rc 0, 1704 s at 2 jobs (f37d9e51...). B HELD.
 **Decision (rule fixed at 03:48 and 03:50): every clause of q0176 held as written, R1 to R4 held -> RELEASED.**
+
+### Step 5: the Delta reference set (05:29 PST): runs core-20261204-130354-7ffe92b (reference) and core-20261204-131923-ec501d3 (table)
+
+First registration attempt with `--kind production` was refused before anything ran (a production run needs
+`--preregistered`); entered as scouting (a reference set, not a science run). Reference run: 24 runs (12 set-ups x 2
+builds, 4 cores, 13 min), outputs `scratch/core/delta_ref/core-20261204-130354-7ffe92b/` (default 3.8 GB, nofma 3.8 GB,
+inputs 3.9 MB), `SHA256SUMS` of 190 files, `reference.json`.
+- **DR1 HELD**: 24 of 24 exit 0; 75 items; 0 structural.
+- **DR2 HELD**: 23 items identical (predicted 5 to 25): the cycle-0 particle snapshots, the cycle-0 mesh outputs, all
+  ten c3 mesh outputs, c4's Z4c history, the first restart particle files.
+- **DR3 FAILED at both ends**: the differing items span 2.4e-25 (east `z4c.user.hst`, a column with values 1.4e-5 that
+  moves by 3.5e-30) to 2.5e-5 (the jeans log's error-norm lines: a norm of 2.0e-6 moving by 4.9e-11); median 1.1e-15.
+  Outside my band [1e-17, 1e-6]: below it east and os `z4c.user.hst` and geo `traj.bin`; above it the jeans log. The
+  largest values are differences of large terms (an error norm), as in decision 0083 item 3.
+- **DR4 HELD in the data, not in every byte**: the default build's outputs equal R1's "new" outputs (same executable)
+  in 60 of 73 files byte for byte; the other 13 (ten c3 mesh outputs, three c5 restart files) differ only in their
+  embedded parameter dump, which holds the absolute paths of the input files (the run directories differ); the data
+  after the dump are identical in all 13. Consequence for Delta: `delta_ref.py compare` now skips parameter lines that
+  name a file (checked: an R1 file against the reference file gives "identical (paths)" or zero difference).
+- A defect of my comparator found in the first table (run 130354's own `yardstick.tsv`): restart files read as doubles
+  gave "scaled" of 1e-110 because integer words read as doubles of size up to 1e300 set the scale. Fixed before the
+  committed table (plausible doubles only, |x| < 1e30; columns `abs` and `mag` added for the absolute floor of decision
+  0083 item 3(d)); the table and figure of run core-20261204-131923-ec501d3 are the committed ones
+  (`analysis/delta_ref/`). Figure looked at: identical items at the floor, particle and restart files at 1e-16 to 1e-12,
+  jeans mesh at 1e-7, floor-level history columns at the top (judged by `abs`).
+Size: the reference set is 7.5 GB; with R1 (8.0 GB), the release tests (2.7 GB and 1.8 GB) and the builds this session
+wrote about 22 GB under scratch/core (DISK.md).
