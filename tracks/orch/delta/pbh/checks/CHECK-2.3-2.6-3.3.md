@@ -406,8 +406,8 @@ p with 6e6 members. Two seeds; errors are one standard error.
 **Full support, g = N(3, 1):** E_q[w] = 0.9991 +- 0.0022 and 1.0011 +- 0.0022; E_q[w F1] =
 0.086464 +- 0.00011 and 0.086355 +- 0.00011 against 0.086393.
 
-Reading: every number agrees with (C1) and (C2) within about two standard errors (the largest
-deviation among the exact comparisons is 1.6). The weight of (3.3) is right; E_q[w] = 1 is not.
+Reading: every number agrees with (C1) and (C2) within two standard errors (the largest
+deviation is 1.7, in the sublattice row against brute force). The weight of (3.3) is right; E_q[w] = 1 is not.
 
 The toy is one-dimensional and its F are simple counts. It tests the algebra of the weight, the
 support statement and the centre grid. It does not test the translation covariance of the NR code
