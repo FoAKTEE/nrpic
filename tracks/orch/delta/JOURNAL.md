@@ -445,3 +445,20 @@ srun steps of the kick_family runs failed to start and were retried; nothing was
   `nrpic-run finish --status stopped` (no output). Rule kept from now on: my commits in the main
   checkout are path-limited (`git commit -- <paths>`), as nrpic-run's are.
 - D8 kick_family card half (50e4737): C_{pi,flow,time}_{P,M} exit 0, 26 cycles each, 617-621 MiB.
+
+## 2026-12-04 08:04 CST, entry 21: P-D8kf outcome; prediction P-D8kf-Y2
+
+- Twins (orch-20261204-135836-d16002e): 20 runs exit 0, 101-187 s each on 20 cores. Judge
+  (orch-20261204-140216-26177f4): for pi, flow and time, K1, K2(i)(ii), K4, K5 HOLD; K3 FAILS, only
+  clause (ii) of column rms(H), for both labels C_BP and C_BM; rms|M| holds, K3(i) holds. P-D8kf
+  REFUTED as written. Where: the maximum relative difference is at t = 0 (row 0), identical in the
+  three members (1.17e-6 for C_BP, 6.6e-7 for C_BM): rms(H) of the initial slice is 8.748e-11 on the
+  card and 8.748e-11 on the processor, absolute difference 1.0e-16, i.e. rounding of a constraint
+  that is itself at rounding level. The step realisations u/d share the initial slice exactly, so
+  their yardstick at row 0 is 0 and the clause's max is set by later rows (1e-9). From t = 1 on the
+  card is at 5e-10 to 1.7e-9, inside the realisations' range.
+- Second yardstick of the D8 rule (D <= 10 Y), Y2 = contraction off: B_pi_P and B_pi_M with the
+  processor build without FMA contraction (`.work/build_cpu_nofma_v13`), compared with the release
+  processor build at row 0. P-D8kf-Y2: Y2's relative rms(H) difference at t = 0 is at least 1e-7
+  (same order as the card's), so the card's t = 0 difference is within 10 Y2 and K3 holds under
+  the D8 rule. Refuted if Y2 at t = 0 is below 1.2e-7.
