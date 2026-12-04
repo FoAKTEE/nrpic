@@ -980,3 +980,21 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   truncated when the lane ended at 12:17 (file(1) says "data"). My own build artefact, deleted; rebuild
   started. CPU batch re-measured: cpu partition 1 node, 4-12 h -> 2026-12-07/08; the interactive
   processor lane stays the only processor resource today, shared by all agents.
+
+## 2026-12-04 12:50 CST, entry 47: TeX installed (user's permission); both papers compile; estimator merged
+
+- The user: "feel free to install a tex yourself". TeX Live 2026 (scheme-basic + collection-latexrecommended,
+  collection-fontsrecommended, revtex, natbib, latexmk), official installer from CTAN (sha512 OK), under
+  /projects/bfvt/hwang57/tex/texlive (327 MB), installed on the processor lane; my download directory deleted.
+  Page renderer: PyMuPDF in a separate venv /projects/bfvt/hwang57/envs/pdftools (the project .venv untouched).
+- tracks/orch/delta/pbh/build_papers.sh compiles note/ and techpaper/ into <paper>/build/ (ignored). Fixes: a
+  double subscript in section 05 (\Cbar_{,g} -> \bar{\mathcal C}_{{\rm l},g}; TH-2's file, one token);
+  techpaper \bibliography{refs} with BIBINPUTS on ../note (bibtex refuses ../ paths). Both compile with no
+  undefined reference or citation: note 2 pages, techpaper 35. Pages looked at: note p1, techpaper p1-2; the
+  status table overflowed the margin, rewritten with wrapped columns and brought up to date; the note's
+  introduction no longer says the collapse is not computed.
+- Estimator agent (delta/pbh-ng 34cc8fff9, merged 44b61a94b): estimators validated on synthetic fields (no
+  bias at f_NL = 0, 5/12; member scatter used for errors; counts: 4 members give sigma(f_NL) = 0.1 at 1e-2);
+  336 plain members queued (39-41-ng-*). No member has run (no card). Added by me: the 64 members at 1.5e-2
+  (41-ng-m1-s*-p1.5e-2, its deck and tables checked to exist); disk is not the limit (81 of 1000 GB).
+  Second-agent check of its validation: owed before citing.
