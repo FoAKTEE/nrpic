@@ -5419,7 +5419,7 @@ window and a gauge statement; M_psi at finite r is not the mass after the gauge 
   as for v0.13.
 - R2 to R4 entered as one registered run (cand_tests.sh, 4 cores), started 04:05.
 
-### R2, R3 held; the 64-cell rank tests stopped for time; R4 restarted at 32 cells (04:18 PST)
+### R2, R3 held; the 64-cell rank tests stopped for time; R4 restarted at 32 cells (04:16 PST)
 
 Run core-20261204-120457-48946e9 (`release_v14/cand_tests.sh`, 4 cores; recorded by `nrpic-run` as failed, exit -15,
 because I stopped it, see below). Its completed parts, each rc 0 in its `rc.txt`:
