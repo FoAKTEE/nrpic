@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figures of the synthetic validation and of the member counts.
 
-    fig_validate.py RESULTS_DIR FIG_DIR [case ...]      (cases as in validate.py, default m1:1e-2)
+    fig_validate.py RESULTS_DIR FIG_DIR [case[@RUNDIR] ...] [counts@RUNDIR]     (cases as in validate.py)
 """
 import json
 import os
@@ -120,6 +120,9 @@ if __name__ == "__main__":
     res, figdir = sys.argv[1:3]
     fs.use_style()
     os.makedirs(figdir, exist_ok=True)
-    for case in (sys.argv[3:] or ["m1:1e-2"]):
-        one_case(res, figdir, case)
-    counts_fig(res, figdir)
+    for arg in (sys.argv[3:] or ["m1:1e-2"]):          # case or case@directory-of-its-run
+        case, _, d = arg.partition("@")
+        if case == "counts":
+            counts_fig(d or res, figdir)
+        else:
+            one_case(d or res, figdir, case)
