@@ -357,3 +357,18 @@ compare_table.py found no file. A driver error, not a port result; d5.sh fixed, 
 - P-D9rot (`d9a_rot.sh` on gpuc04, the launch form of entry 5 that production uses): every case
   exits 0; mpi2, mpi4 and mpi8 write every output file byte for byte as mpi1; mpi1 as the card build
   without MPI; no GTL device-mismatch line.
+
+## 2026-12-04 07:39 CST, entry 15: P-D9rot holds; prediction P-queue before the pipeline test
+
+- P-D9rot HOLDS (gpuc04, `scratch/orch/d9a-rot-a100x8-0735/RESULT`, hand run): nompi1, mpi1, mpi2,
+  mpi4, mpi8 exit 0, no GTL mismatch line; mpi2, mpi4, mpi8 against mpi1: 5 files each, 0 differ;
+  mpi1 against the card build without MPI: 5 files, 0 differ. The production launch form keeps
+  Z4c byte-exact across 1 to 8 ranks.
+- Production worktree `wt/prod` fast-forwarded to b73be5daa; its venv made with `nrpic-env create
+  --no-kokkos` (env hash 4e585989...).
+- P-queue (the production pipeline, end to end, on gpuc04 for its remaining hour): node_worker.sh
+  started in one srun step with the node's 8 cards; 8 tasks enqueued with enqueue.sh --raw, each a
+  registered nrpic-run (from wt/prod) of one whole 128^3 member of the USR deck (seed 20261204 + i,
+  MeshBlock 64^3, dumps off) on card $CARD. Predicted: all 8 taken within 60 s by 8 different
+  cards and running at once; each exits 0 in 100 to 120 s; 8 manifests committed on delta/prod;
+  the file STOP_24972991 ends the workers after their tasks.
