@@ -1248,3 +1248,39 @@ spectrum without a fitted width or a rescaled V. Tables and _pkg decks committed
 
 Gate status after batch 70: G0, G1, G2, G2T (first order), G3 (narrowed) signed (coord/GATES.md); no package is
 offered for a new gate. Card-hours this session: 0.
+
+## W. Batch 75 (2026-12-04 11:44-12:30 UTC, lead of E alone): the 256^3 sign pair, the draws check applied, the Delta lists
+
+No helper ran in this batch; the one finished package to review is `draws/check` (batch 74, second agent of the
+two-draw ensemble). Gates G0, G1, G2, G2T and G3 are signed (`coord/GATES.md`); G4 has not started
+(`stage/G4/PLAN.md`), so no stage package was collected or verified this batch.
+
+### W.1 draws/check (CHECK.md), checked from its artefacts
+- Recomputed from `draws/check/results/vzeta.json` (run E-20261203-223350-ed897b0) with my own script
+  (`stage/review_b75.py`, run E-20261204-120607-ee229ba): mean paired difference -2.969 per cent over 8 seeds, derived
+  per-seed sd 3.774 per cent (observed 3.427), derived s.e. 1.334 per cent, z = -2.22, two-sided p = 0.026. CONFIRMED:
+  "2.2 s.e., not 2.45" (the batch-70 2.45 used the observed sd).
+- The derivation's agreement with core's and the source table (section 3) were not re-derived by me; I read the
+  claims against the source lines they cite only for the weight formula of the tensor draws, not further. NOT
+  RE-CHECKED by me: the Monte Carlo (E-20261203-222116-6e4a389) and the 50 processor members. What the track does:
+  relies on the second agent for these (that is its role, decision 0086 item 3 accepted them).
+- Findings applied: F1 (wording) in `stage/DRAWS.md` (derivation paragraph, rows 2, 7, 8, 13 and the reading); F2, F3,
+  F4 are core's and are posted to core this batch. The row-by-row marks of CHECK.md section 5 are now a column of
+  DRAWS.md; one row added (odd-derivative tensor bilinears, the check's tensor runs).
+- Prior work (decision 0086 item 4) cited in DRAWS.md for F1's mechanism and in the note (section "What selects the
+  second-order kick") for F2's general form: seven references added, note recompiled (E-20261204-115606-a0fb88c, 45
+  pages, no undefined citation; page 21 looked at).
+
+### W.2 The lead's own work
+- q0169/q0170 closed (E-20261203-230847-1d537e6, E-20261203-075439-80616ef). Reader `future/round1/scripts/pair256.py`
+  tested on synthetic dumps first (E-20261204-115336-33314b7: T1-T4 hold to 4e-14), then read
+  (E-20261204-115347-ede0262): round1 entry 6 (a)-(d) HOLD as written; (c) at 4e-4 against 10 per cent allowed; (d)
+  crossover 23.5 against about 11 at 128^3. Recomputed independently of the judge's json by `review_b75.py`: (c) max
+  4.03e-4 and (d) |n|^2 = 553, the same. Not done: a second agent's read of the pair (the claim is the track's
+  scouting reading under decision 0074 item 4(b); a note sentence waits for it).
+- `future/delta/`: decks, smoke (E-20261204-120007-b8af249: the draws x consistent-kick combination starts on v0.13,
+  never run before), lists (E-20261204-120301-f804cc1), memory fit (E-20261204-120352-9b9e4da), PLAN.md. Every
+  prediction (entries 1-3) held.
+- Failed or open: none of this batch's predictions failed. Open from earlier: the 2.2-s.e. variance deviation (24 seeds
+  approved, not run), the isotropic late M residual (core's list), the slice question (repro/seeds entry 6), (V) steps
+  2-3, the note's sentence "A 256^3 sign pair ... is queued" (now read; a ledger row is owed before the note says so).

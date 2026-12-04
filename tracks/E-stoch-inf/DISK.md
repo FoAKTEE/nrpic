@@ -82,3 +82,12 @@ E-20261202-130524-c0e16eb 13.5 GB, q0150 E-20261202-114518-fbd2538 13.5 GB, the 
 evidence of G3 step 1 (stage/G3/OPEN.md batch 70): class C (keep) until that statement is reviewed, then class B (the
 dumps could go, `g3/mesh/mesh_read.json` holds the numbers). None of today's card runs is a chain: no intermediate
 restart files to thin. Nothing deleted.
+
+## Update of batch 75 (2026-12-04 12:20 UTC, lead of E)
+
+q0169 E-20261203-230847-1d537e6 and q0170 E-20261203-075439-80616ef closed: 17.92 GB each (five 16-variable dumps of
+2.15 GB and two restart files of 3.24 GB at t = 0 and at the end: the deck's output1 dt = 100 writes both), 35.8 GB
+for the pair against the 21.5 GB the queue entry stated (the restart files were not counted). Class C until a second
+agent has read the pair (round1 entry 8), then class B for the restart files (the pair needs no continuation). The
+session's other runs together below 50 MB. Nothing deleted. Planned for Delta (future/delta/PLAN.md): P1 256 GB, P4
+1.69 TB, on Delta's /work/hdd, not here.
