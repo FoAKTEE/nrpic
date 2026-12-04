@@ -569,3 +569,20 @@ agrees to 1e-12 or better, the field dumps (H relative to max |H|) to 1e-11, par
 for FMA and atomics in the deposit); nothing above 1e-9 except the ratio-of-rounding columns 11-12
 of the constraint statistics, which failed P3b's level on anta too. Refuted by a lost particle, a
 failed run, or a difference above 1e-9 in a well-conditioned quantity.
+
+## 2026-12-04 08:26 CST, entry 28: second-agent check of (2.3), (2.6), (3.3); DESIGN amended; P-D9c-tri
+
+- Check (branch delta/pbh-check, 2954e2495 and f29375b08, merged 870570d1f; it read only DESIGN
+  sections 2, 3, 6.4, 12): (2.3) and (2.6) hold as written; (3.3) holds with the support condition,
+  E_q[w] = P_p(S), exactly what phase A found independently. New from the check: the bound with
+  nu_max is void above nu_hi (corrected bound), a nu grid half a cell off biases +4.0 per cent (17
+  s.e.), a sublattice of centres -2.3 per cent. I opened out_check_33.txt and out_check_23_26.txt:
+  the numbers of the report are in them. DESIGN.md amended in place with outcome notes at the failed
+  clauses (left as written) and a new section 14; the section 6.4 obligation for these three
+  equations is met. Results that rest on them can now be cited.
+- P-D9c-tri (rerun on gpua100, scratch/orch/d9c-triple-a100-20261204-0823, hand run): (a) tri_m8_2
+  exit 0, peak 30501 MiB (anta 30349): memory HOLDS; rate 4695 MeshBlock-cycles/s, 2.8 x anta's
+  1681: the "within a factor 2" clause is REFUTED (faster; anta's rate may include start-up, which
+  I did not check). (b) tri_m8_4: exit 0, 15607 MiB, 11194 MB-cycles/s: HOLDS. (c) tri_m16_4: exit 0,
+  29463 MiB per card, 11606: HOLDS. (e) tri_m8_1: abort, card full (40440 MiB): HOLDS. (d) not run
+  (gpua071 card 0 busy). For Track F: on Delta the m/8 mesh needs 2 A100-40GB, m/16 needs 4.
