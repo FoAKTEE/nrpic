@@ -68,6 +68,13 @@ type I and II; thresholds from radiation-era simulations~\cite{escriva,typeII1,t
 Conditioning on the linear compaction $\nu$ of one patch, the translation-mixture weight and its
 proof; validation against the exact Gaussian tail (I2) and against one-patch stochastic $\delta N$
 (I3) down to \tbd{$10^{-12}$}. \tbd{text after phase A and V1-V3}
+% Settled by two independent readings (DESIGN section 14): with a sampling density g of bounded
+% support the estimator is exact for E_p[F ; S], S = "some patch centre has nu in supp g", and
+% E_q[w] = P_p(S), not 1; exact control identity E_q[w N_in] = N_x [Q(nu_lo) - Q(nu_hi)]. The nu
+% grid must contain the conditioning point and move by whole cells (half a cell off: +4 per cent).
+% The naive weight phi/g(nu_0) is biased low by orders of magnitude with a normal-looking n_eff:
+% worth one sentence and a figure panel (analysis/fig/fig_weights.png, middle).
+% Second route without a source change: exact strata by screening seeds (DESIGN 13.2).
 
 %--------------------------------------------------------------------------------------------------
 \section{Model and numerical set-up}\label{sec:setup}
