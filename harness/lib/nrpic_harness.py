@@ -81,6 +81,8 @@ def owner_of(branch):
     """Branch name -> owner id (brief section 11.3), or None."""
     if branch == "main":
         return "orch"
+    if branch.startswith("delta/"):                          # the orchestrator's work on NCSA Delta
+        return "orch"
     if branch.startswith("track/"):
         return branch[len("track/"):].split("--", 1)[0]     # temporary branches track/<ID>--<x>
     if branch.startswith("core/"):

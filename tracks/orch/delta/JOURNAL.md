@@ -62,3 +62,33 @@ CUDA 13.2) without a change under `athenak/src/`, and `ldd` of the card MPI buil
 `libmpi_gtl_cuda`. Refuted by any build that needs a source change or a toolchain other than the
 defaults (a toolchain swap alone is recorded as a partial refutation, not a source change).
 Builds run on `cpu-interactive` (bbgx-delta-cpu), the card build's link check on a card node.
+
+## 2026-12-04 06:35 CST, entry 3: first allocations, builds under way, predictions for the first card runs
+
+The user's rulings (06:15): use as much as is available (no job number named; the cap of five of
+decision 0033 does not bind on Delta, a written cap per batch submission will be set before the
+first batch jobs); start on a 4-card A100 interactive node, batch A100 jobs later; Delta work on
+`delta/port`. Holder jobs (`sbatch --wrap 'sleep 3590'`, work run with `srun --jobid --overlap`;
+`salloc --no-shell` does not exist in Slurm 25.11): 24971132 (gpuA100x4-interactive, 4 A100,
+gpua051) and 24971133 (cpu-interactive, 64 cores, cn137, bbgx-delta-cpu), both started at once.
+Seven builds started 06:16 in parallel (`tracks/orch/delta/build_all.sh <name>`, 16 jobs each):
+all seven passed cmake (CUDA 13.2 found, MPI found with Cray's mpicxx), compiling.
+
+Harness on Delta: `owner_of` maps `delta/*` to orch (it gave no owner, so runs had no home);
+`nrpic-env create`: `.venv` with Python 3.10.22 from uv.lock (numpy 2.2.6, scipy 1.15.3).
+Not done: a TeX installation (the TinyTeX installer was refused by this session's permission
+policy; the user decides). The working paper is written as source until then.
+
+Prediction P-card1 (before the run): the 20-cycle vacuum puncture `tracks/orch/delta/decks/
+z4c_bench_out.athinput` (z4c_bench with a history and two z4c dumps added) on one A100 with
+the card build `.work/build_gpu_v13` ends with status 0, finite history, peak card memory below
+20 GB. On anta one 80 GB A100 ran z4c_bench in 47 s of job wall time with the core-v0.3 card
+build (run core-20261119-144437-6718c76, own batch); on Delta the cycles take within a factor
+two of that.
+Prediction P-D9a (before the runs): the card MPI build `.work/build_gpu_mpi_v13` on 1, 2 and 4
+cards of gpua051 (`srun --gpus-per-task=1`, MPICH_GPU_SUPPORT_ENABLED=1) runs the same deck to
+status 0; its z4c dumps at cycles 10 and 20 on 2 and 4 ranks equal those of 1 rank byte for byte
+(the evolution is local and the ghost exchange copies values), the history differs from 1 rank
+at most at 1e-13 relative (sums in another order); the 1-rank MPI run equals the card build
+without MPI byte for byte in dumps. Refuted by any status other than 0, a GTL error, or a dump
+that differs.
