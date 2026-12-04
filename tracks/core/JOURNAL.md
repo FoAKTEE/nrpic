@@ -5374,3 +5374,32 @@ build or regression defect) or "HELD FOR RULING" (a test outcome that a standing
     a determinism check D2 on this machine).
   Refuted: DR1 by a non-zero status or a structural difference; DR2 by fewer than 5 or all 75 identical; DR3 by a
   differing item above 1e-6 or below 1e-17; DR4 by one differing byte.
+
+### Step 4: q0173 read against OS-M (04:02 PST): run core-20261204-120106-cd3929e (`release_v14/os_mass_read.py`)
+
+Card run core-20261203-210001-59a2ae9 (job 6163, released card executable of core-v0.13, 20:14 wall, 0.3372
+card-hours, 61 records t = 0 to 60 M) closed with `nrpic-run finish` (aa9b98049).
+- (a) **HELD**: t = 0 card against the processor smoke test core-20261203-035647-007c136, largest relative
+  difference over the nine columns 1.97e-14 (bound 1e-12).
+- (b) **REFUTED on all three spheres**: the records leave their t = 0 values from the first records on, not after
+  a front: M_adm moves by more than 1e-6 at t = 1.0 (r = 25, 50) and t = 2.0 (r = 100), by more than 1e-4 at t =
+  2.0, 6.0, 15.0, by more than 1e-3 at t = 6.0, 15.0, 40.0; largest move in the windows of (b): 7.4e-3 (r = 25,
+  t < 14), 5.6e-3 (r = 50, t < 30), 2.8e-3 (r = 100, t <= 60).
+- (c) **REFUTED** before the front times t_f = 14.1, 31.8, 67.2: |M_adm/(1 + 1/2r)^3 - 1| up to 9.2e-3, 6.7e-3,
+  2.8e-3 and |M_psi - 1| up to 1.0e-2, 1.9e-2, 5.7e-3 at r = 25, 50, 100. Within 1e-3: M_adm at r = 100 to t = 40,
+  M_psi at r = 100 to t = 47, M_adm at r = 50 to t = 15 (first-move table in the run's JSON).
+- (d) **HELD**: m_out = 0 at every record on all three spheres.
+- (e) **REFUTED** at its upper end: 0.3372 card-hours against 0.1 to 0.3.
+Figure `fig_os_mass.png` looked at: on every sphere both masses drift smoothly from the first record (no flat
+stretch before a front), and a separate passage is visible in M_psi: a dip of order one at r = 25 between t = 16
+and 21 and at r = 50 between t = 33 and 40, i.e. a feature moving outward at about 25 M in 18 M (~1.4, the 1+log
+gauge speed sqrt(2)); after it M_psi stays about 0.2 below 1 on both spheres, M_adm returns to within ~1e-2
+(r = 25) and a few 1e-3 (r = 50). So the record is right where it can be checked (t = 0 to 2e-14 against the
+processor; m_out), but on coordinate spheres at r <= 100 in this gauge neither surface integral reads the mass to
+1e-3 for more than a few M (r = 25), 15 M (r = 50) or 40 M (r = 100). [JUDGEMENT, cause not tested] the deck starts
+from `lapse = one` on time-symmetric conformally flat data; the static exterior needs the lapse
+(1 - M/2r)/(1 + M/2r), so with unit lapse d_t A_ij = alpha [R_ij]^TF (R_ij ~ M/r^3) is nonzero at every radius from
+the first step and the exterior slice evolves everywhere at once; the test that could refute it is the same deck
+with a pre-collapsed or isotropic-static initial lapse (one short processor run), not made here. What C-sidm can
+use (scope item S9): the record works as a diagnostic, but as a mass it needs larger spheres or a later time
+window and a gauge statement; M_psi at finite r is not the mass after the gauge passage.
