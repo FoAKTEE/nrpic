@@ -169,6 +169,14 @@ u_i=\frac{\partial_i\delta_{\rm CMC}}{12H},\label{eq:coll-u}
 \end{equation}
 of order $\epsilon^3$ and a gradient: the growing mode has no vorticity. (General $w$:
 $u_i=2\partial_i\delta/[3(1+w)(3w+5)H]$; lapse on this slice $\alpha-1=-(1+3w)\delta/[3(1+w)]$.)
+The conformal factor has a correction at the same order as $h_{ij}$: with $K=-3H$ and zero shift
+$\partial_t\ln\sqrt\gamma=-\alpha K$, so the exponent obeys $\partial_t\zeta_{\rm tot}=H(\alpha-1)=
+-H\delta_{\rm CMC}/2$, and since $\delta_{\rm CMC}\propto a^2$,
+\begin{equation}
+\zeta_{\rm tot}=\zeta-\tfrac14\delta_{\rm CMC},\qquad\gamma_{ij}=a^2\ee^{2\zeta_{\rm tot}}(\delta_{ij}+h_{ij})
+\label{eq:coll-ztot}
+\end{equation}
+($-\delta_{\rm CMC}/[3(1+w)]$ in general).
 Eqs.~(\ref{eq:coll-Ah})--(\ref{eq:coll-u}) should be the long-wavelength solution of the literature
 \verify{Shibata, Sasaki gr-qc/9905064; Harada, Yoo, Nakama, Koga arXiv:1503.03934: coefficients and
 signs on the constant-mean-curvature slice}; the dust value $4/5$ of the metric coefficient is the one
@@ -177,8 +185,8 @@ Track A quotes from arXiv:2609.14218.
 \paragraph*{Construction: the constraints solved for the fluid.} A fluid lets both constraints be
 solved algebraically for the matter, so no elliptic solve is needed:
 (i) $\zeta$ on the torus, Fourier-interpolated to the root mesh, the peak moved to the centre by a
-phase; (ii) $\gamma_{ij}=\ee^{2\zeta}(\delta_{ij}+h_{ij})$ and $K_{ij}=-H_i\gamma_{ij}+A_{ij}$ from
-Eq.~(\ref{eq:coll-Ah}); (iii) $E\equiv(R[\gamma]+\tfrac23K^2-A_{ij}A^{ij})/16\pi$ and
+phase; (ii) $\gamma_{ij}=\ee^{2\zeta_{\rm tot}}(\delta_{ij}+h_{ij})$ and $K_{ij}=-H_i\gamma_{ij}+A_{ij}$ from
+Eqs.~(\ref{eq:coll-Ah}) and (\ref{eq:coll-ztot}); (iii) $E\equiv(R[\gamma]+\tfrac23K^2-A_{ij}A^{ij})/16\pi$ and
 $S_i\equiv D^jA_{ij}/8\pi$ from the \emph{full} $\gamma_{ij}$ with spectral derivatives, so that both
 constraints hold identically in the continuum and their residual in the code is the truncation error
 of its stencils; (iv) for $p=\rho/3$, $E=\rho(4W^2-1)/3$ and $S_i=\tfrac43\rho W^2v_i$ invert in closed
@@ -188,10 +196,33 @@ form,
 \end{equation}
 (v) tracer density $n\propto\rho^{3/4}$ (uniform entropy per tracer), $nm_b/\rho\le10^{-6}$;
 (vi) $\alpha=1$, $\beta^i=0$. On the torus there is no integrability condition, and the data need not
-be conformally flat. Their error is the next order of the expansion, $O(\epsilon_i^4)$; it is a
+be conformally flat. Their error is the next order of the expansion; it is a
 decaying mode and is measured by repeating a run at two start times. With a conformally flat file
-(drop $h_{ij}$) the constraints still hold exactly and the error is $O(\epsilon_i^2)$: a first step and
-a control.
+(drop $h_{ij}$) the constraints still hold exactly: a first step and a control.
+
+\paragraph*{Checks of the writer (processors only; no evolution yet).} The writer
+(\texttt{collapse/radiation\_id.py}) and a checker that recomputes both constraints from the output
+fields along a different algebraic path were run on four kinds of input
+(runs \texttt{orch-20261204-155233-d5ef56f}, \texttt{-155338-97eb8ea}, \texttt{-155749-8b3f79b}).
+(a) Constraints, as rms residual over rms perturbation source. Smooth map (six modes, $|\zeta|\le0.8$):
+$3\times10^{-13}$ at $64^3$. The first-order map $\zeta_1$ of a $128^3$ smoke member of the
+inflation runs (run \texttt{orch-20261204-135738-3535433}; rms 0.129, maximum 0.62, band limit $n=32$; no nonlinear map of these members
+exists), started at $k_{\max}/H=0.3$: $2.7\times10^{-3}$ (Hamiltonian) and $8.9\times10^{-4}$ (momentum)
+on the member's own mesh, $2.2\times10^{-5}$ and $5.4\times10^{-6}$ on $192^3$, i.e.\ spectral
+convergence of the aliasing error; $E>0$ and $|S|/E<4\times10^{-4}$ everywhere. With fourth-order
+differences in the checker, which is what an evolution code sees, the same data give $0.078$ and $0.050$
+at four points per shortest wavelength and $0.018$ and $0.011$ at six: the shortest wavelength carried
+needs more points than the inflation mesh gives it, so the restart mesh must be finer than the member's.
+(b) Linear wave against the exact growing mode on uniform-expansion slices,
+$\Phi\propto(\sin y-y\cos y)/y^3$, $y=x/\sqrt3$, $x=k/(aH)$: the momentum density is high by
+$(4/15)x^2$ (the next order of $A_{ij}$ is not in the data); the density by $x^2/9$ with no metric
+correction, by $x^2/6$ with $h_{ij}$ alone, and by $-0.016\,x^4$ with $h_{ij}$ and
+Eq.~(\ref{eq:coll-ztot}). This check is what showed that Eq.~(\ref{eq:coll-ztot}) was missing from a
+first version. (c) Spherical peaks of the family of validation step V2 below ($q=0.5,1,3$ at the
+threshold amplitude, $128^3$, box $9.2\,r_m$): the compaction function recomputed from the data's
+energy density and conformal factor agrees with the input within $7\times10^{-3}\,\mathcal{C}_m$ out to
+$2r_m$ (a mesh floor near the centre; $5\times10^{-4}$, $1.3\times10^{-4}$, $3\times10^{-5}$ at $r_m$
+for $1/(Hr_m)=0.1,0.05,0.025$, $q=1$) and its maximum sits at $r_m$ within $10^{-3}$.
 
 \paragraph*{The box is the member's own.} The members are periodic with four wavelengths of the peak
 scale per side; for a narrow peak $r_m\simeq2.74/k_p$, so $L\simeq9.2\,r_m$. The $\zeta$ map is

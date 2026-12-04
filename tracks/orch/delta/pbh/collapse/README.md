@@ -353,3 +353,25 @@ If the leg does not deliver in time, the collapse step is reported as a measured
 - exp(nu^4 s^2/2) at nu = 8: nu^4 = 4096; s = 0.01, 0.02, 0.03: exp(0.205), exp(0.819), exp(1.843) = 1.23,
   2.27, 6.3.
 - Shock tube: p* = 0.314, v* = 0.463, V_s = 0.752 (by hand; the script gives the digits).
+
+## 9. The initial-data writer and its checks (2026-12-04, JOURNAL entries 4 to 8)
+
+Files: `radiation_id.py` (writer `radiation_id(zeta, L, H, order)`, orders `cf`, `h`, `full`; independent
+checker `constraints(data, D)` with spectral or finite-difference derivatives; the docstring lists the 20
+arrays C1 must read), `qfamily.py` (the spherical family in full, zeta(r) table and lay-down on the torus),
+`scripts/check_id.py`, `scripts/check_cusp.py`, `refprofiles/` (q = 0.5, 1, 3 at C_m = delta_c x 0.90,
+0.95, 1.00, 1.05, 1.10; columns r/r_m, zeta, C, R/r_m; written by run orch-20261204-155749-8b3f79b).
+Nothing is written in a code format yet: `radiation_id` returns arrays, and the file layout waits for C1.
+
+| Check | Result | Runs |
+|---|---|---|
+| (a) constraints, smooth map | 3e-13 at 64^3 (rms residual / rms perturbation source) | 155233-d5ef56f, 155749-8b3f79b |
+| (a) constraints, real map (zeta_1 of M1 smoke member p1e-2_n128; FIRST ORDER only) | native 128^3: 2.7e-3 (H), 8.9e-4 (M); 192^3: 2.2e-5, 5.4e-6. E > 0, S/E < 4e-4. My predicted bound 1e-3 for the native Hamiltonian residual failed by 2.7; convergence is spectral. | 155338-97eb8ea, 155749-8b3f79b |
+| (a) the same seen with fourth-order differences | 0.078, 0.050 native (4 points per shortest wavelength); 0.018, 0.011 at 6 points. Requirement on the restart mesh, section 4. | same |
+| (b) linear wave against the exact growing mode | momentum +(4/15) x^2; density +x^2/9 (cf), +x^2/6 (h), -0.016 x^4 (full). Found (C.2b) missing. | 155233-d5ef56f, 155749-8b3f79b |
+| (c) spherical peaks give back C(r) | within 7e-3 C_m to 2 r_m (mesh floor at the centre), maximum at r_m within 1e-3; at r_m the difference is 5e-4, 1.3e-4, 3e-5 for 1/(H r_m) = 0.1, 0.05, 0.025 (q = 1). | 155749-8b3f79b |
+| q = 0.5 profile | NOT smooth at the centre (r^3 term): constraints 2.8e-2 and 9.3e-2 at 128^3, 6.9e-3 and 4.2e-2 at 192^3; q = 0.75: 1.8e-3 and 8.3e-3; q = 1: 3e-7; q = 3: 1e-9. | 155749-8b3f79b, 161153-5550e18 (stopped), 161527-df21fd7 |
+
+Open: the real-map check is on a first-order zeta with rms 0.13 (maximum 0.62; times 1.6, maximum 0.99,
+gives 7.0e-3 and 2.3e-3 native, 9.6e-5 and 2.3e-5 at 192^3). It has to be repeated on a nonlinear zeta map
+of a production member when one exists, and on the peak sub-box at the restart resolution.

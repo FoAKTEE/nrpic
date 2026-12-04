@@ -10,10 +10,11 @@ import threshold as th
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 res = []
-for q in (0.5, 0.75):
+# second pass (the first, run orch-20261204-161153-5550e18, was cut by my own time limit after q = 0.5, images 1)
+for q, images, meshes in ((0.5, 3, (96, 128)), (0.75, 1, (96, 128, 192))):
     tab = qf.table(q, float(th.delta_c(q)))
-    for images in (1, 3):
-        for n in (96, 128, 192):
+    if True:
+        for n in meshes:
             L = 9.2
             z = qf.zeta_on_mesh(tab, n, L, 1.0, images=images)
             for order in ("full", "cf"):

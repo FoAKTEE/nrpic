@@ -295,3 +295,26 @@ both residuals by less than a factor 2; with mesh size they fall only algebraica
 at least 10 times smaller than the full data (no second derivatives of h_ij) but a similar momentum
 residual. Refuted (cause is (2)) if three images lower the residuals by more than 10. For comparison the
 same at q = 0.75 (R^3.5: one more half power) should be at least 5 times better than q = 0.5 at 128^3.
+
+## 2026-12-04 10:20 CST, entry 8: outcome of P-ID-d (the q = 0.5 profile)
+
+First pass orch-20261204-161153-5550e18 was killed by my own 170 s limit on the srun line after the six
+cases q = 0.5, images 1 (its run.log holds them; closed as stopped). Second pass
+orch-20261204-161527-df21fd7 (completed) ran the rest, reduced to what the limit allows: three images at
+96 and 128 only, q = 0.75 with one image at 96, 128, 192. Code at c6f388491 plus the reduced loop.
+
+| Clause | Outcome |
+|---|---|
+| three images against one change the residuals by less than 2 | HOLDS: unchanged to 6 digits (0.0750299 against 0.0750298 at 96^3; 0.0283762 both at 128^3). The image sum is not the cause; cause (1), the centre, stands. |
+| fall from 96^3 to 192^3 less than a factor 10 | Hamiltonian **FAILS narrowly**: 0.0750, 0.0284, 0.0069 (factor 10.9, order 3.4). Momentum HOLDS: 0.158, 0.093, 0.042 (factor 3.7, order 1.9). Algebraic, as the claim behind the clause says; my bound on the Hamiltonian order was half an order too low. |
+| conformally flat Hamiltonian residual at least 10 times smaller than full | **FAILS**: 0.0788, 0.0311, 0.0086, slightly larger than full. So the second derivatives of h_ij are not what limits it; the r^3 term of zeta itself is (through e^{2 zeta} and the curvature of the conformal factor). |
+| q = 0.75 at least 5 times better at 128^3 | HOLDS: 1.8e-3 and 8.3e-3 against 2.8e-2 and 9.3e-2 (factors 16 and 11); 3.2e-4 and 2.9e-3 at 192^3. |
+
+At the worst point (the centre) the q = 0.5 Hamiltonian residual is 3.0 times the rms source at 128^3 and
+1.05 times at 192^3. Consequence for V2: the profile with q = 0.5 is not representable to better than a
+few per cent on a uniform mesh of this size by ANY method, because the profile itself has a kink in its
+third derivative at the centre; with mesh refinement at the centre the error is local and falls with the
+finest spacing (momentum at second order only). Proposal: do V2 first at q = 1 and 3 (residuals 3e-7 and
+1e-9 on the same mesh), and take the broad end of the family at q = 0.75 unless the literature number for
+exactly q = 0.5 is wanted, in which case the data go on the refined mesh and the tolerance of V2 for that
+profile is set from a two-resolution run, not from the 1 per cent of the other two.
