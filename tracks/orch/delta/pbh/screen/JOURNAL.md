@@ -321,3 +321,45 @@ true s. It costs 1e-2 to 1e-3 of the seeds a full field each: affordable up to 1
 Segment 1 of the M1 screen: registered, processor lane 24978047, 32 workers, batch 4,
 `scratch/orch/pbh-screen/m1_p1e-2_proxy64_32`, seeds from 2e13, chunks of 131 072, records kept above 4.5.
 The large M0 screen stays at its 32 chunks (4 194 304 seeds) for now: M1 has the lane (orchestrator's order).
+
+## 2026-12-04 10:30 CST, entry 8: M1 at P_max = 1e-2: 6.5e7 seeds screened, first strata table and member list
+
+Runs: orch-20261204-153312-0884128 (segment 1 of the screen: 494 chunks = 64 749 568 seeds from 2e13 in 46
+minutes on 32 cores; 727 seeds/s per worker over the segment, 820 at the end with the single-pass reductions:
+2.6e4 seeds/s for 32 cores; exit 0); orch-20261204-162225-5f5d88b (bulk screen of 2^20 seeds from 2.1e13 with
+every record; strata; the members' full s; exit 0). The card lane has been pending since 08:47; three card
+tasks wait in the card queue (`25-pbhscreen-cardtests`: P-S3 (b), (c) and the card build of P-S1;
+`35-pbhscreen-m1-card0/1`: the screen from the far end, two cards).
+
+Strata of s' (proxy 64,32; unit: sigma of the full Cbar_l), 64 749 568 seeds, the maximum tail (sign -1 of the
+`.modes` record, [TO VERIFY I2]; the minimum tail is in the same records):
+
+| s' | n_b | pi_b | binomial error | members listed | full s of the members (min, mean, max) |
+|---|---|---|---|---|---|
+| below 2.5 | 0 | 0 | (below 4.6e-8 at 95 per cent) | - | - |
+| 2.5 to 3.0 | 77 730 | 1.2005e-3 | 4.3e-6 | 32 (bulk) | 3.16, 3.37, 3.82 |
+| 3.0 to 3.5 | 14 890 840 | 0.22998 | 5.2e-5 | 32 (bulk) | 3.45, 3.74, 4.11 |
+| 3.5 to 4.0 | 35 927 200 | 0.55486 | 6.2e-5 | 32 (bulk) | 3.65, 3.99, 4.36 |
+| 4.0 to 4.5 | 11 978 818 | 0.18500 | 4.8e-5 | 32 (bulk) | 4.08, 4.39, 4.87 |
+| 4.5 to 5.0 | 1 702 619 | 2.6295e-2 | 2.0e-5 | 32 | 4.49, 4.91, 5.46 |
+| 5.0 to 5.5 | 160 582 | 2.4800e-3 | 6.2e-6 | 32 | 4.77, 5.41, 5.81 |
+| 5.5 to 6.0 | 11 144 | 1.7211e-4 | 1.6e-6 | 32 | 5.37, 5.78, 6.29 |
+| 6.0 to 6.5 | 610 | 9.42e-6 | 3.8e-7 | 32 | 5.93, 6.33, 6.88 |
+| 6.5 to 7.0 | 25 | 3.86e-7 | 7.7e-8 | 25 (all there are) | 6.42, 6.83, 7.37 |
+| 7.0 and above | 0 | 0 | (below 4.6e-8) | 0 | - |
+
+Largest s' in the screen 6.978 (maximum tail), 7.073 (minimum tail). Files (copies in `results/`):
+`strata_m1_p1e-2_full.json` (per stratum: n_b, pi, errors, the seeds, their s', cell on the 32^3 sub-lattice,
+second separated maximum, full s) and `strata_m1_p1e-2.list` (one line per member: name, deck, `job/rng_seed=`).
+Members are drawn uniformly without replacement inside a stratum (numpy default_rng(20261204 + b)); the lower
+four strata from the bulk screen (a uniform subsample of seeds), the upper from the main screen.
+
+P-S5 (b) is **REFUTED in every number**: P(s' > 4) = 0.214 (I wrote 0.01 to 0.03), P(s' > 5) = 2.66e-3 (1e-4 to
+5e-4), P(s' > 6) = 9.8e-6 (5e-7 to 5e-6; inside the refutation bound 2e-5), P(s' > 6.5) = 3.9e-7 (3e-8 to 3e-7).
+"183 patches" undercounts the independent places of this CV field by a factor of order ten (the box holds about
+3e3 effective patches at nu = 5 to 6 if one divides by Q(nu)). Consequences, all favourable to the method:
+the stratum [6.5, 7) of s' (full s 6.4 to 7.4) is filled by 1e8 seeds, not 1e9; one more half unit costs a
+factor 24 (610 against 25), so [7, 7.5) needs about 2e9 seeds for 32 members and [7.5, 8) about 5e10.
+(a) and (c) of P-S5 are judged by `test1e6.py` on the bulk screen in the next step.
+The member's true height: s exceeds s' by 0.15 to 0.42 on average (less in the upper strata), spread 0.2 to 1.0
+inside a stratum, as P-S4's outcome said.
