@@ -25,7 +25,7 @@ run() {  # <label> <ntasks> <exe> <extra env>
   mkdir -p "$d"; t0=$(date +%s.%N)
   srun --jobid="$jid" --overlap -N1 -n"$n" --gpus-per-task=1 --cpus-per-task=4 --mem=100g \
        --gpu-bind=verbose,per_task:1 \
-       env $envs bash -c "cd '$d' && exec '$exe' -i '$deck'" > "$d/athena.log" 2>&1
+       /usr/bin/env $envs bash -c "cd '$d' && exec '$exe' -i '$deck'" > "$d/athena.log" 2>&1
   local rc=$?; t1=$(date +%s.%N)
   printf "%s ntasks=%s exit=%s wall_s=%.1f\n" "$label" "$n" "$rc" "$(echo "$t1 - $t0" | bc)" >> "$out/RESULT"
 }
