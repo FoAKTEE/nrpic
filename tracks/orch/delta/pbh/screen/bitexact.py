@@ -37,6 +37,9 @@ from nrpic import sf_tt2 as t2                    # noqa: E402
 from nrpic import sf_tt2_mean as tm               # noqa: E402
 
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", ".."))
+if not os.path.isdir(os.path.join(REPO, ".work")):       # a worktree: the builds are in the main checkout
+    REPO = os.path.dirname(os.path.abspath(subprocess.run(
+        ["git", "-C", REPO, "rev-parse", "--git-common-dir"], capture_output=True, text=True, check=True).stdout.strip()))
 
 
 def run_code(exe, deck, modefile, out, seed, window, gpu):

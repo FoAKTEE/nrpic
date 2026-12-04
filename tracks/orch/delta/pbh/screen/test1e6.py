@@ -242,10 +242,10 @@ def main():
                    color=fs.PAL["red"], lw=1.0, label="screen / lattice")
     ax[2].plot(lev, -np.expm1(-thr["npk"]) / pt, **fs.GUIDE, label="continuum / lattice")
     ax[2].axhline(1.0, color="k", lw=1.0)
-    ax[2].set_ylim(0.5, 1.6)
+    ax[2].set_ylim(0.0, 3.5)
     ax[2].set_xlabel(r"$\nu$")
     ax[2].set_ylabel(r"$P(s>\nu)$ / expectation")
-    ax[2].legend(loc="upper left", fontsize=8)
+    ax[2].legend(loc="lower right", fontsize=8)
     fs.save(fig, os.path.join(a.out, "fig_screen_1e6"))
 
     # ---- report

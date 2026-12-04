@@ -134,3 +134,73 @@ Refuted by: any of (a) (that would be a wrong draw key, a wrong normalisation or
 transform); (c) or (d) (the twin's draws are not fair, or the two routes differ); (b) tests the peak formula
 with its crude clipping more than the screen, and a failure there with (a), (c), (d) holding is recorded as the
 formula's.
+
+## 2026-12-04 09:10 CST, entry 4: outcomes of P-S1 (processor build), P-S3 (processors), P-S2
+
+Registered runs (all scouting, G0, from the main checkout inside steps of the processor lane 24976152, cn137;
+scripts of this branch at fa0821ec3 plus the path fix noted below):
+
+| Run | What | Exit |
+|---|---|---|
+| orch-20261204-145303-29c6abf | M0 deck to t = 10.5, release processor build, 214 cycles, 475 s: `.modes` records 0 to 21 | 0 |
+| orch-20261204-145337-c7ed690 | S1, first attempt: VOID, my mistake (looked for the build inside the worktree); no number | 1 |
+| orch-20261204-145405-03b1401 | S1, processor build, 5 seeds x window off/on | 1 (clause (e)) |
+| orch-20261204-145522-c7b7ac9 | S3 on processors | 0 |
+| orch-20261204-150155-5a4275b | S2 part 1: screen of 2^20 seeds from 1e13, every record kept | 0 |
+| orch-20261204-150555-7fa63e1 | S2 part 2: the comparison and the figure | 1 (clause (b)) |
+
+The shell factor of the screens: `inputs/m0_usr32_t10.5.modes`, a copy of `usr.sf.00021.modes` of the first run
+(sha256 bc7bb68a...58aeb6; time 10.5, ln a = 10.06, eps1 = 1.0e-12; |R_q| from 1.42e-2 at n2 = 1 to 1.9e-2: nearly
+the same for every shell, with dR/R of 7e-5 per unit time: frozen), sign -1. With the kernel `one` the screen's
+field is therefore close to band-limited white noise: gamma = 0.930, R_* = 1.30 CELLS, 242 maxima per box.
+
+**P-S1.** (a) HOLDS: window off, all five seeds, max |dA|, |dB| = 0.9e-10 to 2.8e-10 (I expected 1e-12 to
+1e-10; the conditioning of the 2 x 2 system is 1.3). The two large seeds (1e13 + 123, 2^64 - 59) and 2^32 + 5 as
+good as the small ones: the 64-bit path of the parser and of the twin agree. (b) HOLDS: twin of seed + 1: 3.9 to
+4.2; A and B exchanged: 3.5 to 4.0 (order one). (c) HOLDS: |nu_recovered - nu_twin| <= 3.5e-11 at every cell,
+same arg-max cell, s equal to 1e-11 (3.421692078668 against 3.421692078665 for the deck's seed). (d) HOLDS:
+batched route against the twin 1.3e-15 to 1.8e-15; normals equal bit for bit (the self check of every run, here
+on 3 x 5 seeds; `probe.py` on 7 seeds x 4913 wave vectors on processors and on one A100). (e) **FAILS as
+written**: with the window on, the shells n2 <= 4 are read back to 0.5e-7 to 2.8e-7, not 1e-8 (n2 = 1 alone:
+4e-10; then 2e-7 at n2 = 5, 1e-5 at 19, 1e-3 at 29, 1e-2 above 50, up to 0.43): the window's suppression enters
+already at the second shell, which I had not worked out. As (e) said, this is the reading, not the draws: the
+same seeds with the window off agree to 3e-10 on EVERY shell, and core's T2 measure (coefficients against the
+prediction with the twin's draws, relative to the largest) is 1e-11 to 1.5e-10 in both settings. Consequence
+worth knowing: a run of the deck as it is does not carry the high shells' draws on its initial slice above
+rounding; they enter through the kicks. What rests on S1: the screen's draws are those of the release build
+for every wave vector, shown on the slice without the window; the card build is still to be compared (entry 6).
+
+**P-S3 on processors** (cn137, one thread unless said). Reference route: 272 seeds/s at 32^3 (P-S3 (d), 100 to
+400: HOLDS), 8.9 at 128^3 / n_max = 32. Batched route, 32^3: 904 seeds/s per core at batch 32 (draws 0.29 ms,
+transform 0.20 ms, the reductions 0.62 ms per seed: the two masked second maxima and the six cell counts cost
+more than the draws); 16 threads in one process: 1642 seeds/s (the torch part does not scale; processes do the
+scaling). (a) "800 to 2500 per core": HOLDS for one process alone, **FAILS on a busy node**: the registered
+screen with 32 concurrent single-thread workers ran at 177 seeds/s per worker (5.7e3 seeds/s for 32 cores),
+five times below the single-process rate. I read this as memory traffic (a batch of 32 fields with its
+temporaries is about 80 MB) but have not tested that reading; the next processor segment uses batch 4 (entry 5).
+128^3, n_max = 32 (the I3 mesh): 12.7 seeds/s per core, 24 on 16 threads: a factor 71 below 32^3 (I wrote 64).
+
+**P-S2** (run 7fa63e1; figure `fig/fig_screen_1e6.png` looked at).
+(a) HOLDS, all nine exact identities within 2 standard errors: cells above 3, 4, 5 per seed 44.255, 1.0406,
+9.49e-3 against 44.233, 1.0378, 9.393e-3 (pulls +1.2, +1.8, +1.0); below -3, -4, -5: pulls 0.0, +1.1, +0.2;
+variance over all cells 1.000008 +- 0.000034; at the centre mean 0.0019 +- 0.0010 (pull +1.9), variance
+1.0002 +- 0.0013.
+(c) HOLDS: against 200 000 numpy fields chi-square 31.7 (max tail) and 36.8 (min tail) for 27 degrees of
+freedom (p = 0.24, 0.10); tail fractions at 4.5, 5.0: pulls -0.3, -0.7 (and -0.3, -0.5, -0.8 at 5.5, 6, 6.5).
+(d) HOLDS: smax against smin chi-square 34.6 for 30 (p = 0.26); corr(smax, smin) = 0.023.
+(b) **FAILS**: P(s > nu) over the lattice-corrected Bardeen et al. number is 1.18, 1.31, 1.49 at 4.5, 5.0, 5.5
+(bound 1.25), rising with nu (2.2 +- 0.25 at 6); over the continuum number it is 0.38, 0.29, 0.23 (not above 1:
+that sub-clause holds). So at R_* = 1.3 cells the lattice loses 60 to 77 per cent of the continuum maxima above
+nu, and `peaks.lattice_clip_dnu` (a quadratic top, dnu = gamma^2 nu/(8 R_*^2) = 0.32 at nu = 5) overcorrects
+by 20 to 50 per cent. As written before the run, with (a), (c), (d) holding this is the formula's failure, not
+the screen's; phase A met the same formula at R_* about 2.5 cells and found it "crude, at the edge". The
+Gaussian-field expectation is not a usable check of the upper strata for this CV on this mesh; the brute-force
+fields and the exact cell counts are. For M1 (compaction kernel, n_p = 4, R_* of several cells) the formula
+should do better: to be measured when the M1 table exists, not assumed.
+(e) recorded: largest smax 6.522, largest smin 6.648 in 2^20 seeds (hand estimate 6.5 to 7.0 for a blue
+spectrum); P(s > nu) = 0.490, 0.0800, 7.76e-3, 5.5e-4, 3.7e-5 at 4, 4.5, 5, 5.5, 6 (both tails pooled).
+Figure, three panels: the screen's two histograms and the numpy fields lie on each other over five decades,
+peak at s = 3.95, nothing below 3.1; the survival curves of the screen run between the lattice (dash-dotted)
+and the continuum (dashed) expectations, parallel to neither; the ratio to the lattice expectation climbs
+steadily from 1.01 at 3.6 to 1.5 at 5.5. (Defects of the figure: the ratio panel's range cuts the points above
+5.6 and its legend sits on them; fixed in `test1e6.py` for the next use, not rerun.)
