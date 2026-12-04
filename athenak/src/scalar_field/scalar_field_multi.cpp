@@ -372,6 +372,8 @@ void ScalarField::MultiNoiseTables() {
 //! of their deviations from the means
 
 void ScalarField::MultiMeans(Real mphi[], Real mpi[], Real rphi[], Real rpi[]) {
+  // several ranks, box_sums = ordered: the sums in the fixed order (scalar_field_mpi.cpp)
+  if (sums_ordered) { OrderedMultiMeans(mphi, mpi, rphi, rpi); return; }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   auto &size = pmy_pack->pmb->mb_size;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
@@ -792,6 +794,7 @@ void ScalarField::MultiHistoryColumns(std::FILE *fp, bool header) {
   }
   Real mphi[kSfMaxFields], mpi[kSfMaxFields], rphi[kSfMaxFields], rpi[kSfMaxFields];
   MultiMeans(mphi, mpi, rphi, rpi);
+  if (fp == nullptr) return;   // several ranks: a rank that does not write (WriteHistory)
   const bool ny = (static_cast<int>(y0.size()) >= 2 + 2*n);
   for (int f=1; f<n; ++f) {
     std::fprintf(fp, " %.17e %.17e %.17e %.17e %.17e %.17e", mphi[f], mpi[f], rphi[f],

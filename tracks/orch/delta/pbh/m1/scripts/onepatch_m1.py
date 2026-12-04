@@ -23,6 +23,7 @@ import onepatch_table as OT  # noqa: E402
 import m1_gauss as G  # noqa: E402
 
 NUS = [0.0, 2.0, 4.0, 6.0, 8.0]
+KICK_AT = "end"      # see analysis/onepatch_table.band_noise; "start" reproduces run orch-20261204-141837-ee45900
 LAM = 0.5          # growing exponent of the stage after USR: zeta = -(1/LAM) ln(1 - LAM zeta_G)  (P-M1-7)
 
 
@@ -38,6 +39,11 @@ def finv(z):
     return -np.expm1(-LAM*np.asarray(z, float))/LAM
 
 
+def map_mean(sig):
+    """Mean of -(1/LAM) ln(1 - LAM g), g ~ N(0, sig^2), to sig^6: LAM s^2/2 + 3 LAM^3 s^4/4 + 5 LAM^5 s^6/2."""
+    return LAM*sig**2/2 + 3*LAM**3*sig**4/4 + 5*LAM**5*sig**6/2
+
+
 def q_of(nu):
     return 0.5*erfc(np.asarray(nu, float)/np.sqrt(2.0))
 
@@ -49,7 +55,7 @@ def nu_of(p):
 def one_case(results, inputs, tag, nmax, n_per, workers, out):
     c = OT.m1_case(results, tag, inputs)
     case, bg = c["case"], c["bg"]
-    st = OT.band_noise(case, bg, nmax, sigma=0.01, lattice=True, dn=2e-3)
+    st = OT.band_noise(case, bg, nmax, sigma=0.01, lattice=True, dn=2e-3, kick_at=KICK_AT)
     p0, w0 = bg.state(st["n0"])
     r = OT.run_batches(c["table"], case["code"]["v0"], float(p0), float(w0), st, c["phi_end"], NUS, n_per,
                        workers=workers, seed=int(1000*float(tag)*1e3) + nmax, chunk=max(n_per*len(NUS)//(2*workers), 1000))
@@ -61,7 +67,7 @@ def one_case(results, inputs, tag, nmax, n_per, workers, out):
     sig_inj = np.sqrt(st["var_lin"])
     g = case["gauss"][str(4*nmax)]
     sig_lat = np.sqrt(g["var_zeta"])
-    res = dict(tag=tag, nmax=nmax, n_per=n_per, nus=NUS, window=[st["n0"], st["n_b"]], n_e=c["n_e"],
+    res = dict(tag=tag, nmax=nmax, n_per=n_per, nus=NUS, kick_at=KICK_AT, window=[st["n0"], st["n_b"]], n_e=c["n_e"],
                sigma_injected=float(sig_inj), sigma_lattice_sum=float(sig_lat),
                sum_w=OT.wmean(w, np.ones_like(w)), p_trapped=OT.wmean(w, trapped.astype(float)),
                n_trapped=int(trapped.sum()))
@@ -73,16 +79,16 @@ def one_case(results, inputs, tag, nmax, n_per, workers, out):
                var_over_lattice_sum=var/sig_lat**2, mean_unbiased=float(z[ub].mean()),
                var_unbiased=float(z[ub].var()), se_var_unbiased=float(z[ub].var()*np.sqrt(2.0/ub.sum())),
                skew_unbiased=float(np.mean((z[ub] - z[ub].mean())**3)/z[ub].var()**1.5),
-               pred_mean=float(LAM*sig_inj**2/2), pred_skew=float(3*LAM*sig_inj))
+               pred_mean=float(map_mean(sig_inj)), pred_skew=float(3*LAM*sig_inj))
     # tails in units of the injected linear sigma, zeta measured from its mean
     xs = np.arange(1.0, 10.01, 0.5)
     tail = []
     for x in xs:
         p, se = OT.wmean(w, (zz - mean > x*sig_inj).astype(float))
-        zg = finv(x*sig_inj + LAM*sig_inj**2/2)               # the map's zeta_G for this zeta (mean of the map removed)
+        zg = finv(x*sig_inj + map_mean(sig_inj))               # the map's zeta_G for this zeta (mean of the map removed)
         tail.append(dict(x=float(x), p=p, se=se, gauss=float(q_of(x)), ratio=p/float(q_of(x)),
                          nu_eff=float(nu_of(p)) if p > 0 else None,
-                         map_pred=float(q_of(zg/sig_inj)) if LAM*(x*sig_inj + LAM*sig_inj**2/2) < 50 else None))
+                         map_pred=float(q_of(zg/sig_inj)) if LAM*(x*sig_inj + map_mean(sig_inj)) < 50 else None))
     res["tail"] = tail
     # the map: conditional quantiles of zeta in bins of the linear height S1
     edges = np.arange(-3.0, 11.01, 0.5)
@@ -145,7 +151,7 @@ def figures(res, out):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fs.use_style()
-    cols = [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"], "k"]
+    cols = [fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"], fs.PAL["orange"], "k", "grey"]
     fig, axs = plt.subplots(1, 3, figsize=(11.5, 3.6))
     fig.subplots_adjust(left=0.07, right=0.98, bottom=0.15, top=0.92, wspace=0.3)
     xs = np.linspace(1, 10, 200)
@@ -168,18 +174,18 @@ def figures(res, out):
             sel = [u for u in m if u["s1"] > 0.75]
             axs[2].plot([u["s1"] for u in sel], [u["rel"] for u in sel], mk + "-", ms=3, lw=0.7,
                         mfc="none" if nmax == 32 else c, color=c)
-    zz = np.linspace(-0.4, 1.4, 300)
+    zz = np.linspace(-0.4, 1.95, 400)
     axs[1].plot(zz, fmap(zz), color="k", lw=1.0, label=r"$-2\ln(1-\zeta_G/2)$")
     axs[1].plot(zz, zz, color="grey", lw=0.8, ls=":", label="linear")
     axs[1].plot(zz[zz < 0.33], -np.log1p(-3*zz[zz < 0.33])/3, color="grey", lw=0.8, ls="--",
                 label=r"$-\frac{1}{3}\ln(1-3\zeta_G)$")
     axs[0].set_ylim(1e-24, 1)
     axs[0].set_xlabel(r"$(\zeta-\langle\zeta\rangle)/\sigma_{\rm lin}$")
-    axs[0].set_ylabel(r"$P(>)$: points one-patch (3 s.e.), lines: map")
+    axs[0].set_ylabel(r"$P(>)$: points one-patch, lines map")
     axs[0].legend(fontsize=7, title=r"$P_{\max}$ (filled $n_{\max}$=64)")
     axs[1].set_xlabel(r"linear height of the path $\zeta_G = S_1\sigma_{\rm lin}$")
     axs[1].set_ylabel(r"median $\zeta$ of the one-patch paths")
-    axs[1].set_ylim(-0.5, 3.0)
+    axs[1].set_ylim(-0.5, 6.0)
     axs[1].legend(fontsize=7)
     axs[2].axhline(0.0, **fs.THIN)
     axs[2].axhspan(-0.02, 0.02, color="grey", alpha=0.2)
@@ -196,10 +202,21 @@ def main():
     ap.add_argument("--bands", default="32,64")
     ap.add_argument("--n", type=int, default=100000)
     ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--figures-only", default=None, help="a (merged) onepatch_m1.json: only draw the figure")
+    ap.add_argument("--nus", default=None, help="tilts, comma separated (default 0,2,4,6,8)")
+    ap.add_argument("--kick-at", default="end", choices=("start", "end"))
     ap.add_argument("--results", default=os.path.join(HERE, "..", "results", "m1_build.json"))
     ap.add_argument("--inputs", default=os.path.join(HERE, "..", "inputs"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.figures_only:
+        res = json.load(open(a.figures_only))
+        figures({k: v for k, v in res.items() if k != "nu_c"}, a.out)
+        return
+    global NUS, KICK_AT
+    if a.nus:
+        NUS = [float(x) for x in a.nus.split(",")]
+    KICK_AT = a.kick_at
     res = {}
     tags = a.amps.split(",")
     for tag in tags:

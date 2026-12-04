@@ -92,6 +92,8 @@ void ScalarField::Startup(bool res_flag) {
 //! mean = (phi, Pi, K, chi, alpha, phi^2, Pi^2) and mean[7] = the volume
 
 void ScalarField::MeshMeans(Real mean[8]) {
+  // several ranks, box_sums = ordered: the sums in the fixed order (scalar_field_mpi.cpp)
+  if (sums_ordered) { OrderedMeshMeans(mean); return; }
   auto &indcs = pmy_pack->pmesh->mb_indcs;
   auto &size = pmy_pack->pmb->mb_size;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
@@ -165,6 +167,9 @@ void ScalarField::WriteHistory(Real time, int ncycle, bool header) {
 
   array_sum::GlobalSum sum;
   Real hmax = 0.0, mmax = 0.0;
+  if (sums_ordered) {   // several ranks, box_sums = ordered (scalar_field_mpi.cpp)
+    OrderedHistorySums(mphi, mpi, sum.the_array, hmax, mmax);
+  } else   // NOLINT(readability/braces): the reduction of one rank, left as it was
   Kokkos::parallel_reduce("sf_hist", Kokkos::RangePolicy<>(DevExeSpace(), 0, nmkji),
   KOKKOS_LAMBDA(const int &idx, array_sum::GlobalSum &lsum, Real &lhmax, Real &lmmax) {
     int m = (idx)/nkji;
@@ -216,6 +221,13 @@ void ScalarField::WriteHistory(Real time, int ncycle, bool header) {
   }, Kokkos::Sum<array_sum::GlobalSum>(sum), Kokkos::Max<Real>(hmax),
      Kokkos::Max<Real>(mmax));
   const Real vol = mean[7];
+  // several ranks: one lockstep state on all of them; rank 0 writes the record, and the
+  // sums of the columns of several fields are formed by every rank
+  MpiLockstepSame();
+  if (global_variable::my_rank != 0) {
+    if (nfields > 1) { MultiHistoryColumns(nullptr, false); }
+    return;
+  }
 
   const std::string fname = basename + ".sf.hst";
   std::FILE *fp = std::fopen(fname.c_str(), header ? "w" : "a");
@@ -280,14 +292,17 @@ void ScalarField::WriteDump(Real time) {
 
   char fname[512];
   std::snprintf(fname, sizeof(fname), "%s.sf.%05d.dump", basename.c_str(), dump_number);
-  std::FILE *fp = std::fopen(fname, "wb");
+  // one file with the MeshBlocks of all ranks (MpiFileOpen, MpiFileMark, MpiFileClose in
+  // scalar_field_mpi.cpp; fopen and fclose on one rank)
+  std::FILE *fp = MpiFileOpen(fname);
   if (fp == nullptr) { IoFatal(std::string("cannot open ") + fname); }
   const char magic[8] = {'N', 'R', 'S', 'F', 'D', 'M', 'P', '1'};
   std::fwrite(magic, 1, 8, fp);
-  const std::int64_t head[7] = {nmb, nx1, nx2, nx3, nvar, cycle, nnoise};
+  const std::int64_t head[7] = {pm->nmb_total, nx1, nx2, nx3, nvar, cycle, nnoise};
   std::fwrite(head, sizeof(std::int64_t), 7, fp);
   const double t = time;
   std::fwrite(&t, sizeof(double), 1, fp);
+  MpiFileMark(fp);
   const int ichi = z4c::Z4c::I_Z4C_CHI, ikh = z4c::Z4c::I_Z4C_KHAT;
   const int ith = z4c::Z4c::I_Z4C_THETA, ial = z4c::Z4c::I_Z4C_ALPHA;
   const int icH = z4c::Z4c::I_CON_H, icMx = z4c::Z4c::I_CON_MX;
@@ -326,7 +341,7 @@ void ScalarField::WriteDump(Real time) {
       std::fwrite(buf.data(), sizeof(double), buf.size(), fp);
     }
   }
-  std::fclose(fp);
+  MpiFileClose(fp);
   NoiseWriteState(time, dump_number, false);
   ++dump_number;
 }
@@ -336,6 +351,8 @@ void ScalarField::WriteDump(Real time) {
 //! \brief writes the state of the scalar field next to the mesh restart file
 
 void ScalarField::WriteRestart(const std::string &fname) {
+  // several ranks: the same file with the MeshBlocks of all ranks (scalar_field_mpi.cpp)
+  if (global_variable::nranks > 1) { MpiWriteRestart(fname); return; }
   std::FILE *fp = std::fopen(fname.c_str(), "wb");
   if (fp == nullptr) { IoFatal("cannot open " + fname); }
   const char magic[8] = {'N', 'R', 'S', 'F', 'R', 'S', 'T', '1'};
@@ -361,6 +378,8 @@ void ScalarField::WriteRestart(const std::string &fname) {
 //! \brief reads the state written by WriteRestart (the mesh must be the same)
 
 void ScalarField::ReadRestart(const std::string &fname) {
+  // several ranks: every rank reads its own MeshBlocks (scalar_field_mpi.cpp)
+  if (global_variable::nranks > 1) { MpiReadRestart(fname); return; }
   std::FILE *fp = std::fopen(fname.c_str(), "rb");
   if (fp == nullptr) { IoFatal("cannot open " + fname); }
   char magic[9] = {0};

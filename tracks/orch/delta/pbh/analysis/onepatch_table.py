@@ -208,10 +208,16 @@ def lattice_factor(nmax, dln=0.05):
     return f, (edges, ratio, nn, c)
 
 
-def band_noise(case, bg, nmax, sigma=0.01, lattice=True, dn=2e-3, ngrid=None, scale=1.0, mode_bg=None):
+def band_noise(case, bg, nmax, sigma=0.01, lattice=True, dn=2e-3, ngrid=None, scale=1.0, mode_bg=None,
+               kick_at="end"):
     """Noise of the lattice band 1 <= |n| <= nmax of an M1 deck entering a patch at k = sigma a H.
 
     case: the entry of m1 results.json (n_star, delta_n, v_cmb, code.kref, code.h_star_planck ...);
+    kick_at: the e-fold at which the covariance of a step's increment is evaluated. langevin() adds the
+    increment AFTER the drift of the step, i.e. at the END of the step: "end" (default since m1 journal entry
+    9) is consistent with that; "start" (the first version) applies the kick of e-fold N one step late, which
+    in the stage phi_N ~ e^{0.5 N} lowers the linear response by the factor e^{-0.5 dn} (a first-order bias
+    of the step, 1e-3 in sigma at dn = 2e-3, found through the far tail; test T4).
     bg: Background in the table from N*. Mode functions R, dR/dN: Mukhanov-Sasaki in the model
     background (E:sigw_model.ms_mode; the table background agrees with it to 2e-8 on the shell factors,
     m1 results `table_vs_model_shell_factor`). Returns the per-step arrays of langevin()."""
@@ -229,7 +235,7 @@ def band_noise(case, bg, nmax, sigma=0.01, lattice=True, dn=2e-3, ngrid=None, sc
     n_b = brentq(lambda n: ln_n_of(n) - np.log(nmax), n_star, n_star + 14.0, xtol=1e-12)
     nsteps = int(np.ceil((n_b - n_a)/dn))
     ns = n_a + dn*np.arange(nsteps)
-    grid = np.linspace(n_a, n_a + nsteps*dn, ngrid or max(121, int((n_b - n_a)/0.02) + 1))
+    grid = np.linspace(n_a, n_a + (nsteps + 1)*dn, ngrid or max(121, int((n_b - n_a)/0.02) + 1))
     cg = np.zeros((grid.size, 2, 2))
     pr = np.zeros(grid.size)
     for i, n in enumerate(grid):
@@ -240,15 +246,18 @@ def band_noise(case, bg, nmax, sigma=0.01, lattice=True, dn=2e-3, ngrid=None, sc
         c = k**3/(2*np.pi**2)*(1.0 - bg.eps(n))
         cg[i] = c*np.array([[abs(q)**2, (q*np.conj(p)).real], [(q*np.conj(p)).real, abs(p)**2]])
         pr[i] = c*abs(r[0])**2
+    if kick_at not in ("start", "end"):
+        raise ValueError(kick_at)
+    ne = ns + (dn if kick_at == "end" else 0.0)            # where the increment of each step is evaluated
     fl = lattice_factor(nmax)[0](np.array([ln_n_of(n) for n in ns])) if lattice else np.ones(nsteps)
     cs = np.empty((nsteps, 2, 2))
     for a in range(2):
         for b in range(2):
-            cs[:, a, b] = np.interp(ns, grid, cg[:, a, b])*fl*scale**2
-    zrate = np.interp(ns, grid, pr)*fl*scale**2            # variance of zeta injected per e-fold
+            cs[:, a, b] = np.interp(ne, grid, cg[:, a, b])*fl*scale**2
+    zrate = np.interp(ne, grid, pr)*fl*scale**2            # variance of zeta injected per e-fold
     steps = steps_from_cov(cs, dn, direction=+1.0, zrate=zrate)
     steps.update(n0=float(n_a), n_window_end=float(n_a + nsteps*dn), n_b=float(n_b), sigma=sigma,
-                 var_lin=float(np.sum(zrate)*dn), grid=grid, pr_grid=pr, lattice=bool(lattice))
+                 var_lin=float(np.sum(zrate)*dn), grid=grid, pr_grid=pr, lattice=bool(lattice), kick_at=kick_at)
     return steps
 
 

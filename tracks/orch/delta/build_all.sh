@@ -5,8 +5,8 @@
 #
 #   build_all.sh <name>        name: cpu | cpu_nofma | omp | cpu_mpi | gpu | gpu_mpi | gpu_h200 | gpu_mpi_h200
 #
-# Build directories .work/build_<name>_v13 of the clone (the names of the machine file and of
-# the handoff); the log of each is <dir>/build.log, written by scripts/_build.sh. JOBS=16 (the
+# Build directories .work/build_<name>_${VER:-v13} of the tree the script sits in (VER=v14 for release
+# core-v0.14, journal entry 35; a core-role worktree uses its own suffix, e.g. VER=s6); the log of each is <dir>/build.log, written by scripts/_build.sh. JOBS=16 (the
 # cap of _build.sh). Toolchain flags only: nothing under athenak/src/ is changed.
 #   cpu_mpi, gpu_mpi: MPI_CXX_COMPILER is Cray MPICH's mpicxx. gpu_mpi also links Cray's
 #   card-aware library (GTL) with two flags without spaces (CMAKE_EXTRA is split on spaces):
@@ -22,7 +22,7 @@ module reset >/dev/null 2>&1 || true
 export CUDA_HOME=${CUDA_HOME:-$(dirname "$(dirname "$(command -v nvcc)")")}
 export HOST_ARCH=${HOST_ARCH:-ZEN3} JOBS=${JOBS:-16}
 mpicxx=$(command -v mpicxx)
-dir=.work/build_${name}_v13
+dir=.work/build_${name}_${VER:-v13}
 echo "build_all $name on $(hostname -s) $(date -Is); CUDA_HOME=$CUDA_HOME HOST_ARCH=$HOST_ARCH"
 case $name in
   cpu)       scripts/build_cpu.sh "$dir" ;;
