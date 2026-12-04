@@ -596,3 +596,131 @@ def design_numbers():
                                   options=dict(xatol=1e-12))
     return dict(y_g=float(r1.x), max_yj1=float(-r1.fun), var_factor=float((4.0 / 3.0 * -r1.fun) ** 2),
                 y_gbar=float(r2.x), max_j2=float(-r2.fun), patches_np4=float((2 * np.pi * 4 / r1.x) ** 3 / (4 * np.pi / 3)))
+
+
+# ================================================================================================ allocation study
+import multiprocessing as mp
+
+import allocation as al
+
+ALLOC_RANGE = (5.0, 11.0)          # tail strata of width 0.25 on [5, 11) plus [11, inf)
+ALLOC_NUC = 8.0
+ALLOC_KINDS = ("plain", "lognormal", "jeffreys", "anchored")
+
+
+def _pmap(fn, args, nproc=None):
+    nproc = nproc or int(os.environ.get("PBH_NPROC", "16"))
+    with mp.get_context("fork").Pool(nproc) as pool:
+        return pool.map(fn, args, chunksize=1)
+
+
+@cached
+def alloc_oracle():
+    """Variance factors with the true sigmoid known: relative variance of beta = R/n."""
+    st = al.TailStrata(*ALLOC_RANGE)
+    rows = []
+    for w_c in (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5):
+        o = al.oracle(st, ALLOC_NUC, w_c)
+        # the same with the allocation made for a width 1.5 times too large (what the procedure does on purpose)
+        p_wide = st.pcoll(ALLOC_NUC, max(1.5 * w_c, 0.15))
+        sc = st.prob * np.sqrt(p_wide * (1 - p_wide))
+        frac = sc / sc.sum()
+        sd2 = st.prob ** 2 * o["p"] * (1 - o["p"])
+        ok = frac > 0
+        r_wide = float(np.sum(sd2[ok] / frac[ok]) / o["beta"] ** 2)
+        rows.append(dict(w_c=w_c, beta=o["beta"], beta_full=ab.beta_patch_exact(ALLOC_NUC, w_c), r_neyman=o["r_neyman"],
+                         r_equal=o["r_equal"], r_inflated=r_wide, nu_star=o["nu_star"],
+                         n_for_015dex=o["r_neyman"] / (0.15 * np.log(10)) ** 2,
+                         n_for_015dex_inflated=r_wide / (0.15 * np.log(10)) ** 2))
+    return dict(rows=rows, edges=st.edges, prob=st.prob)
+
+
+def _alloc_sigmoid_one(arg):
+    w_c, n_total, seed = arg
+    st = al.TailStrata(*ALLOC_RANGE)
+    rng = np.random.default_rng(seed)
+    ens = al.run_adaptive(rng, st, lambda v: ndtr((v - ALLOC_NUC) / w_c), n_total)
+    wy, wst = al.single_patch_wy(st, ens)
+    iv = al.all_intervals(wy, ens["stratum"], st.k, st.pcoll(*ens["fit"]), wst, rng=rng)
+    return dict(est=iv["est"], se=iv["se"], fit=ens["fit"], n_s=ens["n_s"], k_s=ens["k_s"],
+                **{k: iv[k] for k in ALLOC_KINDS})
+
+
+def _alloc_summary(res, exact, n_total):
+    est = np.array([r["est"] for r in res])
+    out = dict(exact=exact, n=n_total, nrep=len(res), mean_ratio=float(est.mean() / exact),
+               sem_ratio=float(est.std(ddof=1) / np.sqrt(est.size) / exact),
+               median_ratio=float(np.median(est) / exact), frac_zero=float(np.mean(est <= 0)),
+               log10_std=float(np.std(np.log10(est[est > 0]))) if (est > 0).any() else np.nan,
+               r_eff=float(n_total * est.var(ddof=1) / exact ** 2), est=est)
+    for k in ALLOC_KINDS:
+        lo = np.array([r[k][0] for r in res])
+        hi = np.array([r[k][1] for r in res])
+        out["cover_" + k] = float(np.mean((lo <= exact) & (exact <= hi)))
+        out["miss_low_" + k] = float(np.mean(hi < exact))            # the interval lies below the truth
+        with np.errstate(divide="ignore", invalid="ignore"):
+            wd = np.log10(hi / np.where(lo > 0, lo, np.nan))
+        out["width_dex_" + k] = float(np.nanmedian(wd)) if np.isfinite(wd).any() else np.inf
+        out["lo_" + k], out["hi_" + k] = lo, hi
+    return out
+
+
+@cached
+def alloc_sigmoid(wc_milli, n_total, nrep):
+    """The whole procedure (scouting, batches with refits, Neyman on the inflated fit) on the synthetic sigmoid,
+    nu_c = 8; `nrep` replicas; coverage of the four intervals."""
+    w_c = wc_milli / 1000.0
+    st = al.TailStrata(*ALLOC_RANGE)
+    exact = al.oracle(st, ALLOC_NUC, w_c)["beta"]
+    res = _pmap(_alloc_sigmoid_one, [(w_c, n_total, 7_000_000 + 1000 * wc_milli + 17 * n_total + i) for i in range(nrep)])
+    out = _alloc_summary(res, exact, n_total)
+    out.update(w_c=w_c, n_s_mean=np.mean([r["n_s"] for r in res], 0), k_s_mean=np.mean([r["k_s"] for r in res], 0),
+               fit_nu_c=np.array([r["fit"][0] for r in res]), fit_w_c=np.array([r["fit"][1] for r in res]),
+               edges=st.edges)
+    return out
+
+
+_LAT = {}
+
+
+def _alloc_lattice_one(arg):
+    n, w_c, counts, seed = arg
+    if n not in _LAT:
+        _LAT[n] = i0_setup(n)
+    setup = _LAT[n]
+    st = al.TailStrata(*ALLOC_RANGE)
+    dens = al.TailDensity(st, counts)
+    rng = np.random.default_rng(seed)
+    stratum, nu_t = dens.allocate(rng)
+    nm = setup["nvec"].shape[0]
+    wy = np.zeros(dens.n)
+    w = np.zeros(dens.n)
+    for i in range(dens.n):
+        a, b = wt.draws_numpy(rng, nm)
+        own = wt.nu_field(a, b, setup["nvec"], setup["a_n"], setup["b_n"], n)
+        nu, _ = wt.conditioned_member(own, setup["kappa"], nu_t[i])
+        w[i] = wt.mixture_weight(nu, dens)
+        thr = max(ALLOC_NUC + w_c * rng.standard_normal(), ALLOC_RANGE[0])
+        wy[i] = w[i] * np.count_nonzero(nu > thr) / n ** 3
+    fit = al.fit_probit_map(nu_t, wy > 0)
+    scale = np.array([w[stratum == s].mean() if np.any(stratum == s) else 1.0 for s in range(st.k)])
+    iv = al.all_intervals(wy, stratum, st.k, st.pcoll(*fit), scale, rng=rng)
+    return dict(est=iv["est"], se=iv["se"], fit=fit, sum_w=float(w.mean()), **{k: iv[k] for k in ALLOC_KINDS})
+
+
+@cached
+def alloc_lattice(n, wc_milli, n_total, nrep):
+    """The scheme on the I0 lattice set-up (idealised Case I, N^3): tail strata with the mixture weight (3.3),
+    FIXED allocation (Neyman for the true nu_c and 1.5 times the true width, at least 2 per stratum; the
+    adaptive part is tested in alloc_sigmoid). Functional: number of cells above max(nu_c + w_c eps, 5) with one
+    standard normal eps per member, over N_x: exact E = int phi(eps) Q(max(nu_c + w_c eps, 5)) deps."""
+    w_c = wc_milli / 1000.0
+    st = al.TailStrata(*ALLOC_RANGE)
+    counts = al.neyman(st.prob, st.pcoll(ALLOC_NUC, max(1.5 * w_c, 0.15)), n_total, floor=2)
+    exact = integrate.quad(lambda e: wt.phi(e) * ndtr(-max(ALLOC_NUC + w_c * e, ALLOC_RANGE[0])), -12, 12,
+                           epsabs=0, epsrel=1e-11, points=[(ALLOC_RANGE[0] - ALLOC_NUC) / w_c])[0]
+    res = _pmap(_alloc_lattice_one, [(n, w_c, counts, 9_000_000 + 1000 * wc_milli + 13 * n_total + i) for i in range(nrep)])
+    out = _alloc_summary(res, exact, n_total)
+    out.update(w_c=w_c, counts=counts, edges=st.edges, sum_w=np.array([r["sum_w"] for r in res]),
+               fit_nu_c=np.array([r["fit"][0] for r in res]), fit_w_c=np.array([r["fit"][1] for r in res]))
+    return out

@@ -320,3 +320,45 @@ What this changes for the design (for the orchestrator; nothing in DESIGN.md was
 3. Peak finding at the production ratio n_max = N/4 loses about 10 per cent of the lattice maxima of Cbar_l and
    clips heights by dnu about gamma^2 nu/(8 R_*^2): never threshold lattice values; use the polished maximum.
 4. (2.8) against the f_PBH conversion (entry 1); the lattice of the translation mixture (entry 1).
+
+## 2026-12-04 08:14 CST, entry 6: allocation study (orchestrator's task after phase A): the scheme and its predictions, before any run
+
+Task (orchestrator, journal entry 22 of `tracks/orch/delta/JOURNAL.md`; `delta/port` merged at 7b6d96450):
+a strata layout and member count with +-3 s.e. coverage of at least 95 per cent over 200 replicas at
+w_c = 0.1, 0.2, 0.3 on the T-a8 sigmoid and the I0 set-up, or another interval that reaches it; member counts
+per amplitude; what changes in DESIGN 6.1.
+
+Scheme (`allocation.py`; reasons in its header): (1) tail strata of width 0.25 on [5, 11) plus [11, inf), the
+target nu_t drawn from the Gaussian tail INSIDE each stratum, so that g/phi is constant on a stratum and a
+single patch has one weight per stratum (beta = Sum_s P_s k_s/n_s, a sum of binomials); (2) members steered by
+Neyman allocation n_s ~ P_s sqrt(p_s(1 - p_s)) on a probit fit of the members so far (2 scouting members per
+stratum, then batches of 48, refit each batch, width inflated by 1.5 with a floor of 0.15 for the allocation
+only); (3) four intervals compared: plain +-3 s.e.; log-normal; "Jeffreys" (Beta(k + 1/2, n - k + 1/2) per
+stratum, no model); "anchored" (Beta with one pseudo-observation at the fitted probability of the stratum,
+event sizes resampled, 99.73 per cent central range). The estimator is always the direct sum.
+
+Arithmetic done by hand before the run (no machine): with the sigmoid known the best possible relative
+variance is R/n, R = (Int phi sqrt(p(1 - p)))^2/beta^2. In the variable t = (nu - nu_c)/w_c with a = nu_c w_c the
+integrand of the numerator peaks near t = -a/(w_c^2 + 1/2), where sqrt(p) is about e^(-t^2/4): members must sit
+where p_coll is 1e-2 to 1e-4 at w_c = 0.3. My estimate: **R about 5, 30, 150 at w_c = 0.1, 0.2, 0.3, within a
+factor 2** [ESTIMATE, asymptotics pushed outside their range]; a standard error of 0.15 dex (design P-4) needs
+n = R/0.119, about 40, 250, 1300 members per amplitude, more with the inflated allocation.
+
+Predictions (tests in `tests/test_allocation.py`; cases `alloc_oracle`, `alloc_sigmoid`, `alloc_lattice`):
+- **A-1 (oracle).** R as above; equal filling of the same strata costs more than 3 times the Neyman R.
+- **A-2 (unbiased).** Adaptive allocation does not bias the direct sum: mean over 200 replicas within
+  3 s.e.m. + 2 per cent of the exact value at every (w_c, n) of n = 192, 384, 768, 1536. Refuted by a larger
+  offset (adaptive stopping bias).
+- **A-3 (plain s.e.).** The plain +-3 s.e. interval does NOT reach 95 per cent at w_c = 0.3 for n <= 384 even
+  with this layout (strata without an event still carry zero variance); it may at w_c = 0.1.
+- **A-4 (Jeffreys).** Covers (>= 95 per cent) but is useless: the scouting members of the low strata, where
+  P_s is 1e7 times beta, make the upper end many decades wide.
+- **A-5 (anchored, the candidate).** Coverage >= 95 per cent of 200 replicas at every (w_c, n) above; misses
+  split on both sides; median width shrinking as n^-1/2.
+- **A-6 (precision).** Scatter of log10 beta <= 0.15 dex at n = 192 (w_c = 0.1), 384 (0.2), 1536 (0.3); at
+  w_c = 0.3 with 384 members I expect about 0.3 dex. These three counts are the "recommended" ones the test
+  `test_sigmoid_coverage_anchored` judges; they may be revised ONCE after this scan, in entry 7, before the
+  lattice run.
+- The lattice part (I0 set-up, mixture weight, 64^3) gets its prediction in entry 7, after the scan fixes n.
+What would send me back: A-5 refuted (then the interval is not honest and the scheme is not ready), or A-2
+refuted.
