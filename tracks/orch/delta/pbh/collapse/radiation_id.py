@@ -38,25 +38,34 @@ PI = np.pi
 SYM = [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
 
 
+def _three(v, typ):
+    """A scalar or a triple as a tuple of three."""
+    return tuple(typ(x) for x in v) if np.ndim(v) else (typ(v),) * 3
+
+
 class Spectral:
     """Derivatives on the torus by FFT. The Nyquist mode is dropped from odd derivatives."""
 
     def __init__(self, n, L, workers=8):
+        n, L = _three(n, int), _three(L, float)             # (n1, n2, n3) cells, box lengths
         self.n, self.L, self.workers = n, L, workers
-        k1 = 2 * PI * np.fft.fftfreq(n, L / n)
-        kr = 2 * PI * np.fft.rfftfreq(n, L / n)
-        kd1, kdr = k1.copy(), kr.copy()
-        if n % 2 == 0:
-            kd1[n // 2] = 0.0
-            kdr[-1] = 0.0
-        self.k = [k1[:, None, None], k1[None, :, None], kr[None, None, :]]
-        self.kd = [kd1[:, None, None], kd1[None, :, None], kdr[None, None, :]]
+        self.k, self.kd = [], []
+        for ax in range(3):
+            f = np.fft.rfftfreq if ax == 2 else np.fft.fftfreq
+            k1 = 2 * PI * f(n[ax], L[ax] / n[ax])
+            kd = k1.copy()
+            if n[ax] % 2 == 0:
+                kd[n[ax] // 2] = 0.0
+            sh = [1, 1, 1]
+            sh[ax] = -1
+            self.k.append(k1.reshape(sh))
+            self.kd.append(kd.reshape(sh))
 
     def fwd(self, f):
         return sfft.rfftn(f, workers=self.workers)
 
     def inv(self, fk):
-        return sfft.irfftn(fk, s=(self.n,) * 3, workers=self.workers)
+        return sfft.irfftn(fk, s=self.n, workers=self.workers)
 
     def d(self, f, i):
         return self.inv(1j * self.kd[i] * self.fwd(f))
@@ -80,13 +89,14 @@ class FiniteDifference:
     COEF = {2: [0.5], 4: [2.0 / 3.0, -1.0 / 12.0], 6: [0.75, -0.15, 1.0 / 60.0]}
 
     def __init__(self, n, L, order=4):
-        self.n, self.L, self.h, self.c = n, L, L / n, self.COEF[order]
+        n, L = _three(n, int), _three(L, float)
+        self.n, self.L, self.h, self.c = n, L, [L[a] / n[a] for a in range(3)], self.COEF[order]
 
     def d(self, f, i):
         out = np.zeros_like(f)
         for m, c in enumerate(self.c, start=1):
             out += c * (np.roll(f, -m, axis=i) - np.roll(f, m, axis=i))
-        return out / self.h
+        return out / self.h[i]
 
     def grad(self, f):
         return [self.d(f, i) for i in range(3)]
@@ -143,7 +153,7 @@ def ricci_scalar(g, D):
 
 def radiation_id(zeta, L, H, order="full", workers=8):
     """The data of the module docstring. Returns a dict of arrays and scalars."""
-    n = zeta.shape[0]
+    n = zeta.shape                                  # (n1, n2, n3); L a length or three
     D = Spectral(n, L, workers)
     eye = np.eye(3)[:, :, None, None, None]
     z1, z2 = D.grad_hess(zeta)
