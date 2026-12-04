@@ -5316,7 +5316,7 @@ by less than the floor and also hold as written); P75-4 HELD (largest D/Y 1.75).
 Consequence fixed at 03:48: K1 and K3 held, every K2 part held -> step (3) of the batch (merge, builds, regression,
 tests, publish), and the release file's first line follows from those tests.
 
-### Step 3 of the batch: merge, builds, tests; predictions before any of them (03:58 PST)
+### Step 3 of the batch: merge, builds, tests; predictions before any of them (03:50 PST)
 
 Plan: `git merge --no-ff origin/core/sf-mpi` into core/nrpic; builds from the merged tree in `.work/` of this worktree:
 serial `build_cpu_v14rc`, MPI `build_cpu_mpi_v14rc`, threaded `build_cpu_omp_v14rc`, card `build_gpu_v14rc`, card with
