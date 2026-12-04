@@ -5,12 +5,13 @@
 #   clone_check.sh <outdir> [tag]
 #
 # Needs: network access to the remote, the Kokkos clone of the main checkout (by reference),
-# the release executable .work/build_cpu_v13/src/athena of the main checkout. JOBS (default 6).
+# the release executable of the main checkout (REF_EXE, default .work/build_cpu_v14/src/athena).
+# JOBS (default 6).
 # Writes <outdir>/RESULT (one line per compared file, then the verdict). Removes nothing.
 set -euo pipefail
-out=$(mkdir -p "$1" && cd "$1" && pwd); tag=${2:-delta-handoff-20261204}
+out=$(mkdir -p "$1" && cd "$1" && pwd); tag=${2:-delta-handoff-v0.14}
 home=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
-ref=$home/.work/build_cpu_v13/src/athena
+ref=${REF_EXE:-$home/.work/build_cpu_v14/src/athena}
 [[ -x $ref ]] || { echo "no release executable: $ref" >&2; exit 2; }
 git clone -q --branch "$tag" --depth 1 "$(git -C "$home" remote get-url origin)" "$out/clone"
 git -C "$out/clone" submodule update -q --init --reference "$home/athenak/kokkos" athenak/kokkos
@@ -36,7 +37,7 @@ run() {  # <label> <deck relative to the clone> [athena args]
   [[ $bad -eq 0 && $n -gt 0 && $n -eq $m ]]
 }
 ok=1
-run z4c  problems/tests/z4c_bench.athinput time/nlim=4 || ok=0
+run adm  problems/tests/adm_mass_puncture.athinput || ok=0   # a vacuum deck WITH outputs (entry 1 of the journal)
 run sf   problems/scalar/sr_stochastic_draws.athinput time/nlim=8 || ok=0
 if [[ $ok -eq 1 ]]; then echo "VERDICT: HOLDS" >> "$out/RESULT"; else echo "VERDICT: FAILS" >> "$out/RESULT"; fi
 tail -n 4 "$out/RESULT"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run AthenaK on one A100 through Slurm (partition preempt).
+# Run AthenaK on one card through Slurm (default: one A100 of anta, partition preempt).
 #
 #   scripts/gpu_run.sh <rundir> <athinput | file.rst> [extra athena args...]
 #
@@ -18,8 +18,15 @@
 #   inside an existing Slurm job that already sees a GPU: runs directly, no new srun
 #
 # Environment: ATHENA_EXE (default build_gpu/src/athena), TIME (Slurm limit, default
-#   00:30:00, max 01:00:00), CPUS (default 1), PARTITION (default preempt),
-#   JOB_NAME (default athena), SLURM_EXTRA (extra srun/sbatch options)
+#   00:30:00, max 01:00:00 on anta), CPUS (default 1), PARTITION (default preempt),
+#   JOB_NAME (default athena),
+#   GPU_REQUEST (the card request, default --gres=gpu:1; e.g. --gpus-per-node=1, the form
+#   of NCSA Delta's examples; "none": no card option at all),
+#   SLURM_EXTRA (further srun/sbatch options, split at blanks: the ONE way an account,
+#   a memory request or any other option of the batch system reaches every script of this
+#   directory, e.g. SLURM_EXTRA="--account=<alloc>-delta-gpu --mem=60g"; scripts/README.md,
+#   "Options of the batch system").
+# With GPU_REQUEST unset the sbatch and srun argument lists are those of release core-v0.13.
 # The marker of the shared card queue (NRPIC_QUEUE_DISPATCH, and every other variable
 # NRPIC_QUEUE_*) is removed from this script's environment before anything is submitted
 # or run, so that no job, srun step or executable carries it (decision 0037 item 4).
@@ -40,6 +47,12 @@ PARTITION=${PARTITION:-preempt}
 JOB_NAME=${JOB_NAME:-athena}
 # shellcheck disable=SC2206
 SLURM_EXTRA=( ${SLURM_EXTRA:-} )
+# the card request: words split at blanks; "none" gives no card option
+gpu_request=${GPU_REQUEST:---gres=gpu:1}
+if [[ $gpu_request == none ]]; then gpu_request=(); else
+  # shellcheck disable=SC2206
+  gpu_request=( $gpu_request )
+fi
 
 mkdir -p "$1"
 rundir=$(cd "$1" && pwd)
@@ -66,7 +79,7 @@ athargs=("$inflag" "$input" -d "$rundir" "$@")
 if [[ ${BATCH:-0} == 1 ]]; then
   snap=$rundir/athena.$ts.exe
   cp "$EXE" "$snap"
-  jid=$(sbatch --parsable -p "$PARTITION" --gres=gpu:1 -c "$CPUS" -t "$TIME" \
+  jid=$(sbatch --parsable -p "$PARTITION" "${gpu_request[@]}" -c "$CPUS" -t "$TIME" \
           -J "$JOB_NAME" -o "$rundir/slurm-%j.out" "${SLURM_EXTRA[@]}" \
           "$SCRIPTS/_athena_job.sh" "$rundir" "$log" "$snap" "${athargs[@]}")
   echo "submitted job $jid  (log: $log)"
@@ -78,7 +91,7 @@ if [[ -n ${SLURM_JOB_ID:-} ]] && nvidia-smi -L >/dev/null 2>&1; then
   "$SCRIPTS/_athena_job.sh" "$rundir" "$log" "$EXE" "${athargs[@]}"
   rc=$?
 else
-  srun -p "$PARTITION" --gres=gpu:1 -c "$CPUS" -t "$TIME" -J "$JOB_NAME" \
+  srun -p "$PARTITION" "${gpu_request[@]}" -c "$CPUS" -t "$TIME" -J "$JOB_NAME" \
        "${SLURM_EXTRA[@]}" "$SCRIPTS/_athena_job.sh" "$rundir" "$log" "$EXE" "${athargs[@]}"
   rc=$?
 fi

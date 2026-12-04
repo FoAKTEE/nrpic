@@ -1,0 +1,29 @@
+1dd5d86cecd071c79c62c5710f893735da0d8367
+release core-v0.14 (core/nrpic at 1dd5d86ce = release core-v0.13 + branch core/sf-mpi 3f320f0e (merged with its
+texts up to a587b9a7d); athenak/src tree 69166a4d79e16c5ad6dfbf81781ddf5e90904891, the tree of the branch's
+executables; git diff origin/core/sf-mpi 1dd5d86ce -- athenak/src python scripts problems is empty). Released by
+the release session of batch 75 (tracks/core/RELEASE-v0.14.md): card check q0176 held as written; R1 to R4 held.
+HEAD of core/nrpic at publication: eb328a269823c38793af557d31c37a5a308302de (and the text commits after it).
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+  athena_cpu      serial: wt/core/.work/build_cpu_v14rc (scripts/build_cpu.sh, JOBS=4, 2026-12-04 03:55 PST; g++ 11.4.0,
+                  Kokkos Serial, -O2 -g, -march=icelake-server; tree 69166a4d). R1: 75 of 75 regression items identical to
+                  core-v0.13 (core-20261204-115541-61a0cc9); R2: 180 of 180 scalar-field files (core-20261204-120457-48946e9);
+                  R3 restart test; R4 serial reference of the rank tests (core-20261204-121624-19135a5).
+  athena_cpu_mpi  MPI: wt/core/.work/build_cpu_mpi_v14rc (CMAKE_EXTRA=-DAthena_ENABLE_MPI=ON, JOBS=2, 2026-12-04 04:03 PST;
+                  Open MPI 5.0.1 of this machine). R3 MPI smoke test of the particle module; R4: one rank = serial, 2, 4, 8
+                  ranks = one rank with box_sums = ordered, restart N -> M, pair, draws, sectors, stops; byte identical
+                  outputs to the branch's athena_cpu_mpi on the 32-cell byte group (160 files).
+  athena_cpu_omp  threaded: wt/core/.work/build_cpu_omp_v14rc (scripts/build_cpu_omp.sh, JOBS=2, 2026-12-04 04:12 PST;
+                  Kokkos OpenMP, -O3 -DNDEBUG -g). Run in no test of this release (not a byte reference).
+  athena_gpu_mpi  card with MPI: copy of scratch/core/exe/core_sf-mpi/athena_gpu_mpi (built 2026-12-03 in wt/core-s1 from
+                  3f320f0e, athenak/src tree 69166a4d; nvcc CUDA 12.6, host g++ 11.4.0, A100, CUDA-aware Open MPI 5.0.1).
+                  The executable of the card check q0176 (job 6177; one rank and two ranks sharing one card): K1, K2, K3
+                  held as written (judge core-20261204-114835-c4949e4).
+  athena_gpu      card without MPI: copy of scratch/core/exe/core_sf-mpi/athena_gpu (same build session and tree). Run in no
+                  test of this release.
+  athena_gpu_ranks.sh  wrapper of the branch's analysis/sf_mpi/athena_gpu_ranks.sh with the path of this directory's
+                  athena_gpu_mpi (machine-specific: mpirun of this machine).
+Built but not published: wt/core/.work/build_gpu_mpi_v14rc (the merged checkout's card build with MPI, rc 0, f37d9e51...:
+it shows that the merged tree builds for cards; not run); wt/core/.work/build_cpu_nofma_v14rc (the same tree with
+-ffp-contract=off, the yardstick build of decision 0083 item 5 and of the Delta reference set).
+published 2026-12-04 by the lead of core (batch 75, session core-lead-75)
