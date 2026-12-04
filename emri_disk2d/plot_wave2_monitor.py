@@ -226,16 +226,20 @@ def main():
 
     _, cm_w1_q100_nu = read_hst_safe(Path(cases1["W1_Q100_nu01_sink_M16"]["dir"]) / "emri_disk.user.hst")
     _, cm_w1_q100_al = read_hst_safe(Path(cases1["W1_Q100_alpha01_ss_M16"]["dir"]) / "emri_disk.user.hst")
+    _, cm_w1_q50_nu_sink = read_hst_safe(Path(cases1["W1_Q50_nu01_sink_M16"]["dir"]) / "emri_disk.user.hst")
     _, cm_w1_q1000_nu = read_hst_safe(Path(cases1["W1_Q1000_nu01_M16"]["dir"]) / "emri_disk.user.hst")
 
-    # Bottom-middle: Preferential accretion fraction f2(t) vs viscosity magnitude & prescription (Q=100)
+    # Bottom-middle: Preferential accretion fraction f2(t) across all 8 sink runs (Q=100 & Q=50)
     ax = fig.add_subplot(gs_bot[0, 1])
     for cm, lab, col, ls in [
-        (cm_w1_q100_nu,                           r"const $\nu$, $\alpha_0=0.10$", cz.PAL["blue"],   "-"),
-        (hsts2.get("W2_Q100_nu003_M16", {}),      r"const $\nu$, $\alpha_0=0.03$", cz.PAL["green"],  "-"),
-        (hsts2.get("W2_Q100_nu001_M16", {}),      r"const $\nu$, $\alpha_0=0.01$", cz.PAL["orange"], "-"),
-        (cm_w1_q100_al,                           r"$\alpha$-disk, $\alpha=0.10$", cz.PAL["red"],    "--"),
-        (hsts2.get("W2_Q100_alpha003_ss_M16", {}),r"$\alpha$-disk, $\alpha=0.03$", "#7B2CBF",        "--"),
+        (cm_w1_q100_nu,                           r"$Q=100$, $\nu$ ($\alpha_0=0.10$)", cz.PAL["blue"],   "-"),
+        (hsts2.get("W2_Q100_nu003_M16", {}),      r"$Q=100$, $\nu$ ($\alpha_0=0.03$)", cz.PAL["green"],  "-"),
+        (hsts2.get("W2_Q100_nu001_M16", {}),      r"$Q=100$, $\nu$ ($\alpha_0=0.01$)", cz.PAL["orange"], "-"),
+        (cm_w1_q100_al,                           r"$Q=100$, $\alpha=0.10$",           cz.PAL["red"],    "--"),
+        (hsts2.get("W2_Q100_alpha003_ss_M16", {}),r"$Q=100$, $\alpha=0.03$",           "#7B2CBF",        "--"),
+        (cm_w1_q50_nu_sink,                       r"$Q=50$, $\nu$ ($\alpha_0=0.10$)",  cz.PAL["blue"],   "-."),
+        (hsts2.get("W2_Q50_nu003_M16", {}),       r"$Q=50$, $\nu$ ($\alpha_0=0.03$)",  cz.PAL["green"],  "-."),
+        (hsts2.get("W2_Q50_alpha01_ss_M16", {}),  r"$Q=50$, $\alpha=0.10$",            cz.PAL["red"],    ":"),
     ]:
         if cm:
             torb = cm["time"] / T_ORB
@@ -245,34 +249,41 @@ def main():
             f2_a = m2_a / np.maximum(m1_a + m2_a, 1e-12)
             ax.plot(torb[mask], f2_a, color=col, ls=ls, lw=1.6, label=lab)
     ax.set_xlim(0, max(orb_act, 10.0))
-    ax.set_ylim(0.0, 1.0)
+    ax.set_ylim(0.0, 1.05)
     ax.set_xlabel(r"$t / T_{\rm orb}$"); ax.set_ylabel(r"$f_2 = \dot{M}_2 / (\dot{M}_1 + \dot{M}_2)$")
-    ax.set_title(r"Preferential Accretion vs Viscosity ($Q=100$)")
-    ax.legend(frameon=False, ncol=1, loc="lower right", fontsize=7.5)
+    ax.set_title(r"Preferential Accretion $f_2$ (All Sink Runs)")
+    ax.legend(frameon=False, ncol=2, loc="lower right", fontsize=5.6, columnspacing=0.6, handlelength=1.6)
 
-    # Bottom-right: Normalized GR torque T_cut / Gamma_0 across viscosity (Q=100 sink & Q=1000)
+    # Bottom-right: Normalized GR torque T_cut / Gamma_0 across viscosity (Q=1000 + Q=100/50 sink runs)
     ax = fig.add_subplot(gs_bot[0, 2])
     ax.axhline(0.0, color="k", lw=0.8, ls=":")
     for cm, qv, lab, col, ls in [
-        (cm_w1_q1000_nu,                          1000.0, r"$Q=1000$, $\nu$ ($\alpha_0=0.10$)", cz.PAL["blue"],   "-"),
-        (hsts2.get("W2_Q1000_nu003_M16", {}),     1000.0, r"$Q=1000$, $\nu$ ($\alpha_0=0.03$)", cz.PAL["green"],  "-"),
-        (hsts2.get("W2_Q1000_nu001_M16", {}),     1000.0, r"$Q=1000$, $\nu$ ($\alpha_0=0.01$)", cz.PAL["orange"], "-"),
-        (hsts2.get("W2_Q1000_alpha01_ss_M16", {}),1000.0, r"$Q=1000$, $\alpha=0.10$",           cz.PAL["red"],    "--"),
-        (hsts2.get("W2_Q100_nu003_M16", {}),      100.0,  r"$Q=100$, $\nu$ ($\alpha_0=0.03$)",  "#7B2CBF",        ":"),
-        (hsts2.get("W2_Q100_nu001_M16", {}),      100.0,  r"$Q=100$, $\nu$ ($\alpha_0=0.01$)",  "k",              ":"),
+        (cm_w1_q1000_nu,                          1000.0, r"$Q=1000$, $\nu$ ($0.10$)", cz.PAL["blue"],   "-"),
+        (hsts2.get("W2_Q1000_nu003_M16", {}),     1000.0, r"$Q=1000$, $\nu$ ($0.03$)", cz.PAL["green"],  "-"),
+        (hsts2.get("W2_Q1000_nu001_M16", {}),     1000.0, r"$Q=1000$, $\nu$ ($0.01$)", cz.PAL["orange"], "-"),
+        (hsts2.get("W2_Q1000_alpha01_ss_M16", {}),1000.0, r"$Q=1000$, $\alpha=0.10$",  cz.PAL["red"],    "--"),
+        (cm_w1_q100_nu,                           100.0,  r"$Q=100$s, $\nu$ ($0.10$)", cz.PAL["blue"],   ":"),
+        (hsts2.get("W2_Q100_nu003_M16", {}),      100.0,  r"$Q=100$s, $\nu$ ($0.03$)", cz.PAL["green"],  ":"),
+        (hsts2.get("W2_Q100_nu001_M16", {}),      100.0,  r"$Q=100$s, $\nu$ ($0.01$)", cz.PAL["orange"], ":"),
+        (cm_w1_q100_al,                           100.0,  r"$Q=100$s, $\alpha=0.10$",  cz.PAL["red"],    ":"),
+        (hsts2.get("W2_Q100_alpha003_ss_M16", {}),100.0,  r"$Q=100$s, $\alpha=0.03$",  "#7B2CBF",        ":"),
+        (cm_w1_q50_nu_sink,                       50.0,   r"$Q=50$s, $\nu$ ($0.10$)",  "#555555",        "-."),
+        (hsts2.get("W2_Q50_nu003_M16", {}),       50.0,   r"$Q=50$s, $\nu$ ($0.03$)",  "k",              "-."),
+        (hsts2.get("W2_Q50_alpha01_ss_M16", {}),  50.0,   r"$Q=50$s, $\alpha=0.10$",   cz.PAL["red"],    "-."),
     ]:
         if cm:
             torb = cm["time"] / T_ORB
             mask = torb <= max(orb_act, 10.0)
             g0 = gamma0_ttw(1.0 / qv)
             y = smooth_orbits(torb[mask], cm["T_grav_cut"][mask] / g0, 2.0)
-            ax.plot(torb[mask], y, color=col, ls=ls, lw=1.6, label=lab)
+            ax.plot(torb[mask], y, color=col, ls=ls, lw=1.5, label=lab)
     ax.set_xlim(0, max(orb_act, 10.0))
-    ax.set_yscale("symlog", linthresh=0.1, linscale=0.5)
-    ax.set_ylim(-12.0, 3.0)
+    ax.set_yscale("symlog", linthresh=0.03, linscale=0.5)
+    ax.set_ylim(-20.0, 2.5)
+    ax.set_yticks([-10.0, -1.0, -0.1, 0.0, 0.1, 1.0])
     ax.set_xlabel(r"$t / T_{\rm orb}$"); ax.set_ylabel(r"$T_{\rm grav,cut} / \Gamma_0$")
     ax.set_title(r"Normalized GR Torque vs Viscosity ($M/16$)")
-    ax.legend(frameon=False, ncol=2, loc="lower center", fontsize=6.3)
+    ax.legend(frameon=False, ncol=2, loc="lower center", fontsize=5.3, columnspacing=0.6, handlelength=1.6)
 
     fname = f"wave2_M16_orb_{args.orbit:04d}.png"
     out_wt = FIG_LIVE_DIR / fname
