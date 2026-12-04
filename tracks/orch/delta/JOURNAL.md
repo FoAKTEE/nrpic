@@ -191,3 +191,64 @@ continues; it adds only what entry 4 lacks.
 - `nrpic-run` refuses local runs above 6 cores (allotment of decision 0006, made for anta); on Delta
   the handoff says "what the job asked for": the allotment needs a Delta value before processor
   tests on 16 or more cores are registered.
+
+## 2026-12-04 07:12 CST, entry 6 (session_01RFWVJY): this session continues; D10 efficiency and scaling
+
+The user's later instructions (A100 and H200 only, never A40: the runs are FP64; MeshBlocks of 32^3 or
+64^3; "bench efficiency and weak scaling before production"; spend the allocation) came to this
+session, so it continues; the other session has been idle since 06:44. A lapse first: the D10
+benchmarks below were run without a prediction written here beforehand. They are measurements of
+cost, not tests of a claim, but the rule was not followed; from here every benchmark gets a
+prediction first.
+
+- D10 round 1, single card (run orch-20261204-125502-b09c39b, one case per card, card build, no
+  output). zone-cycles/s and peak card memory:
+
+  | case | MeshBlock 64^3 | MeshBlock 32^3 |
+  |---|---|---|
+  | Z4c 128^3 | 2.00e7, 3.0 GB | 1.87e7, 4.4 GB |
+  | Z4c 256^3 | 2.16e7, 21.2 GB | 2.01e7, 32.2 GB |
+  | USR stochastic 128^3 | 1.64e7, 3.9 GB | 1.51e7, 5.6 GB |
+  | USR stochastic 256^3 | 1.79e7, 27.3 GB | ABORT (exit 134) at 39.5 GB: out of card memory |
+
+  Ruling: 64^3 MeshBlocks for production (7 to 9 % faster, 30 % less memory); 32^3 only where a mesh
+  needs more blocks than ranks. A 256^3 stochastic member with 32^3 blocks does not fit a 40 GB A100.
+- Weak and strong scaling of Z4c with the card MPI build, launch form of entry 5
+  (`tracks/orch/delta/bench/scaling_mpi.sh`, hand run, no manifest: srun steps cannot run inside a
+  local run; output `scratch/orch/bench-z4c-scaling-a100x4-20261204-0657/scaling.csv`), 64^3 blocks,
+  30 cycles, one node:
+
+  | case | cards | cells | zone-cycles/s | efficiency |
+  |---|---|---|---|---|
+  | weak_1 | 1 | 256^3 | 2.13e7 | 1 |
+  | weak_2 | 2 | 512x256x256 | 4.40e7 | 1.03 |
+  | weak_4 | 4 | 512x512x256 | 8.68e7 | 1.02 |
+  | strong_2 | 2 | 256^3 | 4.35e7 | 1.02 |
+  | strong_4 | 4 | 256^3 | 8.57e7 | 1.01 |
+
+  Within a node the MPI build scales perfectly to 4 cards. Not yet measured: 8 cards (A100x8
+  interactive, job 24972991, pending: nodes down or reserved) and 2 nodes over Slingshot.
+  The rate printed by athena omits start-up; wall includes it (weak_1 30 s for 30 cycles).
+- Ensemble throughput (`scratch/orch/bench-ensemble-0659`, hand run): one 128^3 stochastic member
+  alone on a card 1.74e7; four on four cards at once 1.67e7 to 1.72e7 each (2 to 4 % loss). Ensembles
+  of independent members fill a node.
+- Member cost (run orch-20261204-130129-ec8232c): a whole 128^3 member of the USR deck (tlim 10.5,
+  dumps off) is 856 cycles, 1.78e7 zone-cycles/s, about 100 s on one A100 (0.028 card-hours); 192^3
+  and 256^3 in that run (next entry).
+- Harness: the machine file may now set NRPIC_CORES_PER_OWNER (delta.sh: 512), which replaces the
+  core allotment of decision 0006 for every owner, orch included (HANDOFF-DELTA.md section 4 item 4).
+  anta.sh sets nothing, so anta is unchanged. `tests/test_nrpic_run.py` rerun on cpu-interactive.
+- Card workers: `tracks/orch/delta/node_worker.sh` (one worker per card in any job, tasks from the file
+  queue `scratch/orch/queue/`, requeue on SIGTERM), `enqueue.sh`, `run_cases.sh`. Production worktree
+  `wt/prod` on branch `delta/prod` (from delta/port f4dfb638b): the workers run tasks from there, so
+  development in the main clone never changes the code of a running ensemble.
+- Queue at 07:09: gpuA100x4 batch projects Dec 13 (one card or one node alike), gpuH200x8 batch Dec 30,
+  gpuA100x4-preempt Dec 5 07:39, cpu batch Dec 7, cpu-preempt about 4 h. Until the batch queues move,
+  the interactive lanes are the card supply.
+- Port-test map (an Explore agent, files only): D2's dep, east and os cases need anta's
+  `scratch/core/regress/ic/` (five files, checksums in the core manifests); D5's table twin compiles
+  with `-march=icelake-server` (needs `znver3` here); D7 must run with MPICH_GPU_SUPPORT_ENABLED=0 (the
+  processor MPI build has no GTL library) and srun in place of anta's mpirun; D8's five card lists
+  hard-code anta paths (most files have tracked copies with equal checksums; six tracks_acf inputs
+  and three defects tables must be regenerated or copied). Recipes kept in the session transcript;
+  to be turned into `tracks/orch/delta/port/*.sh`.
