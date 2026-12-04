@@ -1,0 +1,101 @@
+# PBH program, model M1 = "Case I" of arXiv:2410.23942 / 2604.03628 (eta_H = 0 -> 3.5 -> -0.5, tanh joins of
+# width 0.5) at tree-level peak power P_max = 0.005 (Delta N_USR = 1.932701), 128^3, band |n| <= 32.
+# Written by tracks/orch/delta/pbh/m1/scripts/m1_build.py (run orch-20261204-134248-9ccbecb); potential and mode functions by Track E's
+# reconstruction (origin/track/E-stoch-inf cd43d9e9d026, future/sigw_prep/scripts/sigw_model.py), anchor of
+# 2410.23942 at N_CMB = -2, V rescaled by 1.002617 so that the tree-level peak is P_max.
+# Box (DESIGN.md section 4): L k_sigma(N*) = 2 pi (L = 2 pi, a* = 1, H* = 1) and the peak k_p = 4.257549 k_ref at
+# lattice wave number n_p = 4: N* = 0.062502 e-folds after N_in (N_cross(k_p) = 1.449093).
+# Units: G = c = 1, time 1/H(N*), phi_code = -phi/sqrt(8 pi); H*/Mpl = 3.2387665086e-05.
+# tlim = t(N_f), N_f = N* + ln 64 + 3 = 7.221385; dumps every tlim/7 (the last two: N_f - 1.023 and N_f).
+# Two draws per pair of wave vectors (noise_draws = independent), level-0 sources, window sigma = 1, s = 5.
+# Run from the repository root (table_file and noise_mode_file are relative to it) or override both.
+# Based on problems/scalar/usr_stochastic_draws.athinput. Release core-v0.13.
+
+<comment>
+problem   = PBH M1 Case I, P_max = 0.005, 128^3
+
+<job>
+basename  = pbh
+rng_seed  = 20261204
+
+<mesh>
+nghost    = 4
+nx1       = 128
+x1min     = 0.0
+x1max     = 6.283185307179586
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 128
+x2min     = 0.0
+x2max     = 6.283185307179586
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 128
+x3min     = 0.0
+x3max     = 6.283185307179586
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 64
+nx2       = 64
+nx3       = 64
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 7.160951292585695
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 0.0     # geodesic slicing
+lapse_harmonic  = 0.0
+lapse_kdriver   = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0     # zero shift
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = table
+table_file       = tracks/orch/delta/pbh/m1/inputs/p5e-3/table_caseI_p5e-3.txt
+v_offset         = 1.19308156203997887e-01
+diss             = 0.0
+hist_dcycle      = 4
+con_dcycle       = 8          # record of |H|/[H], |M|/[M]: <basename>.sf.con.hst
+con_signed       = true
+dump_dt          = 1.022993041797956
+dump_metric      = false
+dump_vars        = phi Pi chi K
+dump_magnitudes  = false
+dump_constraints = false
+dump_noise       = false
+noise            = mukhanov_sasaki
+noise_nmax2      = 1024
+noise_sharpness  = 5.0
+noise_sigma      = 1.0        # k_sigma = sigma a H
+noise_level      = 0          # background: Friedmann equations in lockstep
+noise_projector  = stencil
+noise_kick_pi    = true
+noise_kick_k     = true
+noise_kick_a     = true
+noise_pi_sign    = 1.0
+noise_mode_file  = tracks/orch/delta/pbh/m1/inputs/p5e-3/modes_caseI_p5e-3_n1024.txt
+noise_mode_scale = 1.0
+noise_draws      = independent
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = -6.56705109762036776e-01
+pi0            = 1.07750744706125810e-02
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected

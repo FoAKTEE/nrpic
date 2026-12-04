@@ -1,0 +1,50 @@
+% Owner: orchestrator (definitions); estimator details in 06-measurement.tex (owner: estimator agent).
+\section{Observables, and what each one tests}\label{sec:obs}
+\owner{orchestrator; estimators in Sec.~\ref{sec:measure}}
+
+Every observable is computed for the three variables $\zeta$, $\zeta_{\rm S}$, $\delta\phi$ of
+Sec.~\ref{sec:conv} (and $\Cl$, $\Cbar$ where stated), on the same members, at the reading time $N_f$
+and, for the time evolution, at every dump.
+
+\begin{table}[h]
+\caption{Observables of the program. ``Ensemble'' says which members measure it: plain members (no
+conditioning; can run now with the released code) or conditioned members (need S6 or the screened
+strata of DESIGN 13.2).}\label{tab:obs}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+Observable & Variables & Ensemble & Tests \\
+\hline
+$\Pz(k,N)$, time evolution through USR & $\zeta_{\rm S},\delta\phi$ & plain & linear rung, gauge, sources \\
+$\Pz(k)$ at $N_f$ & $\zeta,\zeta_{\rm S}$ & plain & tree level, one loop \\
+$B_\zeta(k_1,k_2,k_3)$, $\fnl$ shapes & $\zeta,\zeta_{\rm S},\delta\phi$ & plain & in-in tree level, $\delta N$ \\
+cumulants $S_3,S_4$ of $\zeta$, $\Cl$ & $\zeta,\Cl$ & plain & Edgeworth rungs, $\gnl,\taunl$ \\
+tail $P(\Cbar>c)$, $p_{\rm coll}(\nu)$ & $\Cbar$, $\mathcal C$ & conditioned & all-order rungs, NR \\
+$\beta(M)$, $P_{\max}$ for $f_{\rm PBH}=1$ & & conditioned & the headline \\
+$\Omega_{\rm GW}(f)$ for LISA and PTAs (later) & $\Pz$, $B$, $T$ & plain + conditioned & Sec.~\ref{sec:gw} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Power spectrum.} Shell-binned estimator on the lattice,
+$\hat P(k_b)=\frac{1}{L^3 N_b}\sum_{|\bm n|\in b}|\tilde\zeta_{\bm n}|^2$, averaged over members; the error
+from the ensemble (members are independent). The discrete mode set and the window of the sources
+enter the theory, not the estimator: the theory is evaluated on the same $\bm n$
+(Secs.~\ref{sec:pt-linear},~\ref{sec:measure}).
+
+\paragraph*{Bispectrum.} Binned FFT estimator over closed triangles of lattice modes,
+$\hat B(k_1,k_2,k_3)=\frac{1}{L^3 N_\triangle}\sum_{\bm n_1+\bm n_2+\bm n_3=\bm 0}\mathrm{Re}\,
+\tilde\zeta_{\bm n_1}\tilde\zeta_{\bm n_2}\tilde\zeta_{\bm n_3}$ over bins of $(k_1,k_2,k_3)$,
+computed with three filtered maps per bin \verify{standard binned estimator, e.g.\ Sefusatti et al.};
+reported as $\fnl(k_1,k_2,k_3)$ through Eq.~(\ref{eq:fnl}) with the measured $\hat P$, in squeezed,
+equilateral and folded configurations, and as amplitudes of templates (local, equilateral, and the
+USR template from Sec.~\ref{sec:pt-ng}). The signal is small against the Gaussian variance; the number
+of members for a given error on $\fnl$ is computed before the runs (Sec.~\ref{sec:measure}).
+
+\paragraph*{One-point statistics and the tail.} Cumulants of $\zeta$ and of $\Cl$ at the peak scale
+from plain members; the tail and $p_{\rm coll}$ from conditioned members with the estimator and
+allocation of Sec.~\ref{sec:abundance}.
+
+\paragraph*{Abundance and the amplitude for $f_{\rm PBH}=1$.} $\beta(M)$ from DESIGN (2.8); the PRX
+headline is the shift of the peak amplitude $P_{\max}$ that gives $f_{\rm PBH}=1$ at fixed mass,
+between rungs of the ladder: because $\beta$ is exponentially sensitive, a factor 10 in $\beta$ is a
+shift of a few per cent in amplitude, which is what model building and the induced-wave signal see.

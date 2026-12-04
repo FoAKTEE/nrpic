@@ -1,0 +1,22 @@
+% Owner: orchestrator.
+\section{Numerics on Delta: port, cost, scaling}\label{sec:numerics}
+\owner{orchestrator}
+
+Port tests of core-v0.13 to NCSA Delta (A100-40GB, H200; Cray MPICH; CUDA 13.2; gcc 14), journal
+\texttt{tracks/orch/delta/JOURNAL.md}:
+\begin{itemize}
+\item D5 (draws, RNG bytes equal to anta's), D6a, D7 (MPI smoke on processors), D8 noise\_draws
+  (card against processor: PASS), D9(a) Z4c byte-identical on 1--8 ranks, D9(c) Track F's refined
+  mesh and core's particle cluster on 1, 2, 4 cards (fields at $6\times10^{-12}$ of one card, as on
+  processors), D4(a) Kerr reference: hold.
+\item D8 kick\_family: one part fails the rule of decision 0083 (initial-slice Hamiltonian residual,
+  16 instead of at most 10 yardsticks); held for ruling; not used by the PBH decks.
+\end{itemize}
+
+\paragraph*{Cost and scaling} (MeshBlock $64^3$, double precision, A100-40GB): Z4c $2.16\times10^7$
+zone-cycles/s per card at $256^3$; stochastic deck $1.79\times10^7$ at $256^3$ (27.3\,GB); $64^3$ blocks
+7--9 per cent faster and 30--34 per cent lighter than $32^3$; member of the inflection deck: 103\,s at
+$128^3$, 505\,s at $192^3$, about 26\,min at $256^3$; weak scaling of Z4c 1.02 to 8 cards on one node,
+0.92 on two four-card nodes over Slingshot; eight independent members per node without interference.
+H200: \tbd{benchmarks queued for the H200 hour}. The stochastic deck on several cards waits for
+core-v0.14 (D9(d)); $384^3$ needs about 90\,GB, i.e.\ one H200.

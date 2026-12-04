@@ -1,0 +1,54 @@
+% Technical paper of the PBH program on Delta: tracks the whole program in full. Owner of this file:
+% the orchestrator. Section files have one owner each (first line of the file). README.md: rules.
+\documentclass[aps,prd,onecolumn,superscriptaddress,nofootinbib,floatfix,notitlepage]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+\newcommand{\verify}[1]{\textcolor{orange}{[verify: #1]}}
+\newcommand{\owner}[1]{\noindent\textcolor{gray}{\small Owner: #1.}\par}
+\newcommand{\Mpl}{M_{\rm Pl}}
+\newcommand{\Pz}{\mathcal{P}_\zeta}
+\newcommand{\Cl}{\mathcal{C}_{\rm l}}
+\newcommand{\Cbar}{\bar{\mathcal{C}}_{\rm l}}
+\newcommand{\fnl}{f_{\rm NL}}
+\newcommand{\gnl}{g_{\rm NL}}
+\newcommand{\taunl}{\tau_{\rm NL}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vk}{\bm{k}}
+\newcommand{\vx}{\bm{x}}
+
+\begin{document}
+\title{Primordial black holes, primordial non-Gaussianity and induced gravitational waves from
+numerical-relativity simulations of stochastic inflation: technical record}
+\author{\tbd{authors}}
+\date{\today}
+\begin{abstract}
+Working technical record of the program that computes the abundance of primordial black holes, the
+power spectrum and bispectrum of the curvature perturbation, and (later) the scalar-induced
+gravitational-wave background for LISA and pulsar-timing arrays, from three-dimensional
+numerical-relativity (NR) simulations of the inflationary stage with stochastic sources, and that
+compares each observable with a ladder of field-theory approximations: tree-level Gaussian, tree-level
+bispectrum and trispectrum, one loop, separate-universe $\delta N$ to all orders, stochastic $\delta
+N$, and full NR. Everything is written as it is done; numbers cite registered runs.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\input{sections/00-status}
+\input{sections/01-conventions}
+\input{sections/02-model-nr}
+\input{sections/03-observables}
+\input{sections/04-pt-linear}
+\input{sections/05-pt-nongaussian}
+\input{sections/06-measurement}
+\input{sections/07-ladder}
+\input{sections/08-abundance}
+\input{sections/09-collapse}
+\input{sections/10-gw}
+\input{sections/11-numerics}
+\appendix
+\input{sections/A-ledger}
+
+\bibliography{../note/refs}
+\end{document}

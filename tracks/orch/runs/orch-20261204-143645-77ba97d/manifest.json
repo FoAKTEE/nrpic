@@ -1,0 +1,94 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "orch-20261204-143645-77ba97d",
+  "track": "orch",
+  "gate": "G0",
+  "kind": "scouting",
+  "purpose": "PBH analysis suite with the member-allocation study (tail strata, Neyman on a fitted sigmoid, direct above / model below, anchored interval): coverage over 200 replicas, single patch and I0 lattice",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "tracks/orch/delta/pbh/analysis/scripts/run_suite.sh",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "77ba97d1b5528286f6b0f047befecba43af0981c",
+    "branch": "delta/pbh-analysis",
+    "dirty": false,
+    "package": [],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "wt/pbh-analysis"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "delta",
+    "env_hash": "4e585989293036b4a9bfd2ee15a9c78faa65393c22095123c01f8f9517ab1371",
+    "machine_file_sha256": "286898584f8ba0b774cdce3436fa048eda02ebb3af7620656f07d4f5f823d017",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 14.2.1",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.22 /work/hdd/bfvt/hwang57/nrpic/wt/pbh-analysis/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/orch/delta/pbh/analysis/scripts/run_suite.sh",
+      "role": "argv",
+      "sha256": "6bbceb08f5c9caec2a9792d0cef197ecf93dd17a4311f7fb5dd60f63b06d0b96",
+      "bytes": 1027,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 16,
+    "walltime_s": 928.987,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/orch/orch-20261204-143645-77ba97d",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "e4d31ea5e3e3aa4e57a16f7e36a250c82f85013a38a2d5ab8a8419562e957a4b",
+    "bytes": 1730668,
+    "files": 59
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-04T14:37:09Z",
+  "started": "2026-12-04T14:37:12Z",
+  "ended": "2026-12-04T14:52:41Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 512,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 32,
+    "runs": 48,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + delta.sh: NRPIC_CORES_PER_OWNER=512"
+  },
+  "finished": "2026-12-04T14:52:41Z"
+}

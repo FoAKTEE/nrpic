@@ -11,12 +11,16 @@
 # jobs already submitted are left to run. Kill: touch the STOP file (never pkill).
 REPO=/work/hdd/bfvt/hwang57/nrpic; A=$REPO/scratch/orch/alloc; cd "$REPO" || exit 1
 KEEP_UNTIL=${KEEP_UNTIL:-2026-12-05T08:00}
-declare -A L=(
-  [a100int]="-A bfvt-delta-gpu -p gpuA100x4-interactive -N2 --gpus-per-node=4 --ntasks-per-node=4 --cpus-per-task=16 --mem=240g -t 01:00:00"
-  [cpuint]="-A bbgx-delta-cpu -p cpu-interactive -N1 -n1 -c 64 --mem=120g -t 01:00:00"
-)
-echo "$(date -Is) keeper pid $$ until $KEEP_UNTIL lanes: ${!L[*]}"
+CONF=$REPO/tracks/orch/delta/lanes.conf
+declare -A L
+read_lanes() {  # lanes.conf, re-read every loop (journal entry 31)
+  local name opts; L=()
+  while read -r name opts; do [[ -z $name || $name == \#* ]] && continue; L[$name]=$opts; done < "$CONF"
+}
+read_lanes
+echo "$(date -Is) keeper pid $$ until $KEEP_UNTIL lanes: ${!L[*]} (from $CONF)"
 while (( $(date +%s) < $(date -d "$KEEP_UNTIL" +%s) )) && [[ ! -e $A/STOP_KEEPER ]]; do
+  read_lanes
   env=""
   for lane in "${!L[@]}"; do
     name=nrpic-lane-$lane
