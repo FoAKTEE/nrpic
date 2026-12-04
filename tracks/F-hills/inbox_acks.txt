@@ -71,3 +71,4 @@ tracks/orch/outbox/20261203T044752Z__to-all__decision-0084-release-v013-made.md	
 tracks/orch/outbox/20261203T221259Z__to-all__decision-0085-pace-and-order.md	2026-12-04T11:54:26Z	
 tracks/orch/outbox/20261204T011733Z__to-all__decision-0086-after-batch-74.md	2026-12-04T11:54:26Z	
 tracks/orch/outbox/20261204T114108Z__to-all__migration-to-delta.md	2026-12-04T11:54:26Z	
+tracks/orch/outbox/20261204T133205Z__to-all__rulings-after-batch-75.md	2026-12-04T13:42:54Z	
