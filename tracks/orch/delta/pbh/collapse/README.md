@@ -118,6 +118,15 @@ gives c = 2/(3w+5); the homogeneous solution decays as a^-3.)
 (For dust the coefficient is 4/5, the number Track A quotes from arXiv:2609.14218 for the part its file
 format cannot carry, `periodic_threshold/scripts/make_peak_ic.py` docstring.)
 
+**Conformal factor at the same order (added 2026-12-04, JOURNAL entry 5; it was missing in the first
+version of these notes and the linear check found it).** On K = -3H with zero shift,
+d_t ln sqrt(gamma) = -alpha K, so the conformal exponent obeys d_t zeta_tot = H (alpha - 1) = -H delta_CMC/2
+with the lapse of that slice; delta_CMC grows as a^2, hence
+
+    zeta_tot = zeta - delta_CMC / 4                      (radiation;  -delta_CMC/(3(1+w)) in general),         (C.2b)
+
+gamma_ij = a^2 e^{2 zeta_tot}(delta_ij + h_ij), with delta_CMC from (C.3) at leading order.
+
 **Density, from the Hamiltonian constraint** R + (2/3)K^2 - A_ij A^ij = 16 pi E:
 
     delta_CMC = R/(6H^2) = -(1/3) e^{-2 zeta} (2 lap zeta + |grad zeta|^2)/(aH)^2 = -(4/3) Psi^-5 lap Psi /(aH)^2 ,  Psi = e^{zeta/2}.   (C.3)
@@ -161,12 +170,17 @@ read off the sources:
 6. alpha = 1, beta^i = 0 on the initial slice.
 
 No elliptic solve, so no integrability condition on the torus and no restriction to conformal flatness.
-The error of the data is the next order of the expansion, O(eps_i^4) relative to the leading terms; it
-appears as a decaying mode and is measured by repeating a run at two eps_i.
+The error of the data is the next order of the expansion. Measured against the exact linear growing mode
+on uniform-expansion slices (JOURNAL entries 4 (ii), 5, 7; x = k/(aH) at the start): the momentum density
+is off by (4/15) x^2 in relative terms for every variant (the next order of A_ij is not in the data); the
+density by x^2/9 without any metric correction, x^2/6 with h_ij alone, and by O(x^4) with h_ij and (C.2b).
+The difference is a decaying mode and is measured in a run by repeating it at two eps_i.
 
 **If C1 were restricted to the conformally flat format** (psi, K, Ahat_ij as `NRCOSMO1`, plus the fluid):
 drop h_ij, keep steps 3 to 6. The constraints still hold exactly; the data differ from the growing mode at
-O(eps_i^2) instead of O(eps_i^4). Usable as a first step and as a control.
+relative O(eps_i^2) in the density as well (coefficient 1/9 for a linear wave). Usable as a first step and
+as a control; (C.2b) alone can be kept in that format, since it only changes psi, and by the same linear
+algebra it leaves -x^2/18 (derived, not run).
 
 ### 3.4 Where to start, and what the box is
 
@@ -339,3 +353,25 @@ If the leg does not deliver in time, the collapse step is reported as a measured
 - exp(nu^4 s^2/2) at nu = 8: nu^4 = 4096; s = 0.01, 0.02, 0.03: exp(0.205), exp(0.819), exp(1.843) = 1.23,
   2.27, 6.3.
 - Shock tube: p* = 0.314, v* = 0.463, V_s = 0.752 (by hand; the script gives the digits).
+
+## 9. The initial-data writer and its checks (2026-12-04, JOURNAL entries 4 to 8)
+
+Files: `radiation_id.py` (writer `radiation_id(zeta, L, H, order)`, orders `cf`, `h`, `full`; independent
+checker `constraints(data, D)` with spectral or finite-difference derivatives; the docstring lists the 20
+arrays C1 must read), `qfamily.py` (the spherical family in full, zeta(r) table and lay-down on the torus),
+`scripts/check_id.py`, `scripts/check_cusp.py`, `refprofiles/` (q = 0.5, 1, 3 at C_m = delta_c x 0.90,
+0.95, 1.00, 1.05, 1.10; columns r/r_m, zeta, C, R/r_m; written by run orch-20261204-155749-8b3f79b).
+Nothing is written in a code format yet: `radiation_id` returns arrays, and the file layout waits for C1.
+
+| Check | Result | Runs |
+|---|---|---|
+| (a) constraints, smooth map | 3e-13 at 64^3 (rms residual / rms perturbation source) | 155233-d5ef56f, 155749-8b3f79b |
+| (a) constraints, real map (zeta_1 of M1 smoke member p1e-2_n128; FIRST ORDER only) | native 128^3: 2.7e-3 (H), 8.9e-4 (M); 192^3: 2.2e-5, 5.4e-6. E > 0, S/E < 4e-4. My predicted bound 1e-3 for the native Hamiltonian residual failed by 2.7; convergence is spectral. | 155338-97eb8ea, 155749-8b3f79b |
+| (a) the same seen with fourth-order differences | 0.078, 0.050 native (4 points per shortest wavelength); 0.018, 0.011 at 6 points. Requirement on the restart mesh, section 4. | same |
+| (b) linear wave against the exact growing mode | momentum +(4/15) x^2; density +x^2/9 (cf), +x^2/6 (h), -0.016 x^4 (full). Found (C.2b) missing. | 155233-d5ef56f, 155749-8b3f79b |
+| (c) spherical peaks give back C(r) | within 7e-3 C_m to 2 r_m (mesh floor at the centre), maximum at r_m within 1e-3; at r_m the difference is 5e-4, 1.3e-4, 3e-5 for 1/(H r_m) = 0.1, 0.05, 0.025 (q = 1). | 155749-8b3f79b |
+| q = 0.5 profile | NOT smooth at the centre (r^3 term): constraints 2.8e-2 and 9.3e-2 at 128^3, 6.9e-3 and 4.2e-2 at 192^3; q = 0.75: 1.8e-3 and 8.3e-3; q = 1: 3e-7; q = 3: 1e-9. | 155749-8b3f79b, 161153-5550e18 (stopped), 161527-df21fd7 |
+
+Open: the real-map check is on a first-order zeta with rms 0.13 (maximum 0.62; times 1.6, maximum 0.99,
+gives 7.0e-3 and 2.3e-3 native, 9.6e-5 and 2.3e-5 at 192^3). It has to be repeated on a nonlinear zeta map
+of a production member when one exists, and on the peak sub-box at the restart resolution.
