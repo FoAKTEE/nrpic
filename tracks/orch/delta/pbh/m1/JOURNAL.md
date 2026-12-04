@@ -298,7 +298,7 @@ cost 2e6 patches x 3 configurations do not fit one lane step: the registered T3 
 configuration (s.e. of the variance 0.14 per cent; the 0.5 per cent criterion is unchanged). The production
 runs of entry 6 use 1e5 patches per tilt (5 tilts) per case for the same reason.
 
-## Entry 6 (2026-12-04 08:50 CST): outcomes: one-patch tests, the M1 one-patch reference, the seed test, the capped 256^3 members
+## Entry 6 (2026-12-04 08:40 CST): outcomes: one-patch tests, the M1 one-patch reference, the seed test, the capped 256^3 members
 
 ### 6.1 Tests of `analysis/onepatch_table.py` (run `orch-20261204-141822-3921fc1`, exit 0; `results/onepatch_tests.json`)
 
