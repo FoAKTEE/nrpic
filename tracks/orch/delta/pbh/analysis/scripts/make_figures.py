@@ -147,7 +147,7 @@ def fig_weights():
     x = np.linspace(3, 10, 50)
     p.semilogy(x, 128 ** 3 * 8 * np.exp(-0.5 * x * x) / np.sqrt(2 * np.pi), **fs.GUIDE, label=r"bound $N_x\phi/g$")
     p.set_xlabel(r"target $\nu_t$"); p.set_ylabel("weight"); p.legend(fontsize=7)
-    p.set_title(r"280 conditioned members, $128^3$", fontsize=10)
+    p.set_title(r"280 conditioned, $128^3$", fontsize=10)
     fs.save(fig, os.path.join(OUT, "fig_weights"))
 
 
@@ -205,7 +205,7 @@ def fig_allocation():
     sd = st.prob * np.sqrt(st.pcoll(cases.ALLOC_NUC, 0.2) * (1 - st.pcoll(cases.ALLOC_NUC, 0.2)))
     p.step(e, sd / sd.sum(), where="post", color="k", ls="--", lw=1.0, label="Neyman, exact sigmoid")
     p.axvline(np.median(r["nu_lo"]), color="0.5", alpha=0.4)
-    p.set_xlim(6.0, 9.5); p.set_xlabel(r"stratum edge $\nu$"); p.set_ylabel("fraction"); p.legend(fontsize=8)
+    p.set_xlim(6.0, 9.5); p.set_xlabel(r"stratum edge $\nu$"); p.set_ylabel("fraction"); p.legend(fontsize=7, loc="upper right")
     p.set_title(r"$w_c=0.2$, 768 members: where they go", fontsize=10)
     p = ax[0, 1]
     w = [row["w_c"] for row in orc["rows"]]
