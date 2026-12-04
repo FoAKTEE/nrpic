@@ -12,7 +12,7 @@
 #   name,card,exit,cells,meshblock,nmb,cycles,wall_s,zone_cycles_per_s,peak_MiB,gpu_name
 # Safe inside `nrpic-run submit --launcher local` (no srun or sbatch is called).
 set -uo pipefail
-cases=${1:?casefile}; out=${2:?outdir}; repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)
+cases=${1:?casefile}; out=${2:?outdir}; repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 exe=${3:-$repo/.work/build_gpu_v13/src/athena}
 mkdir -p "$out"; out=$(cd "$out" && pwd)
 # the cards: those of CUDA_VISIBLE_DEVICES when it is set (a card worker of node_worker.sh), else all
@@ -22,10 +22,11 @@ ncard=${#cards[@]}; (( ncard > 0 )) || { echo "no card visible" >&2; exit 2; }
 echo "name,card,exit,cells,meshblock,nmb,cycles,wall_s,zone_cycles_per_s,peak_MiB,gpu_name" > "$out/bench.csv"
 run_case() {  # <card> <name> <deck> [args]
   local card=$1 name=$2 deck=$3; shift 3
+  local dk=$deck; [[ $deck == /* ]] || dk=$repo/$deck   # absolute, or relative to the repository
   local d=$out/$name; mkdir -p "$d"
   nvidia-smi -i "$card" --query-gpu=memory.used --format=csv,noheader,nounits -lms 500 > "$d/mem.txt" 2>/dev/null &
   local mon=$! t0; t0=$(date +%s.%N)
-  ( cd "$d" && ulimit -c 0 && CUDA_VISIBLE_DEVICES=$card OMP_NUM_THREADS=1 "$exe" -i "$repo/$deck" "$@" > athena.log 2>&1 ); local rc=$?
+  ( cd "$d" && ulimit -c 0 && CUDA_VISIBLE_DEVICES=$card OMP_NUM_THREADS=1 "$exe" -i "$dk" "$@" > athena.log 2>&1 ); local rc=$?
   local t1; t1=$(date +%s.%N); kill "$mon" 2>/dev/null; wait "$mon" 2>/dev/null
   local zc cyc nx mb nmb peak gname
   zc=$(sed -n 's/^zone-cycles\/cpu_second = //p' "$d/athena.log" | tail -1)
@@ -47,3 +48,5 @@ while read -r name deck args; do
 done < "$cases"
 wait
 column -s, -t "$out/bench.csv"
+# exit status: the number of cases whose exit status was not 0 (so a registered run fails with them)
+exit "$(awk -F, 'NR > 1 && $3 != 0' "$out/bench.csv" | wc -l)"

@@ -1,0 +1,17 @@
+# Delta copy of tracks/core/analysis/noise_draws/card.list (port test D8): anta's examples directory
+# /data/haiyangw/nrpic/scratch/core/exe/core_noise-draws/examples/ replaced by the clone's problems/scalar/ (decks
+# and mode files, absolute: the twin runner starts athena inside each run directory); same sha256.
+# Card check of branch core/noise-draws (<scalar_field> noise_draws = independent; entry 8 of
+# tracks/core/JOURNAL-noise-draws.md, prediction and judging rule there). Decks of the published
+# directory, 32^3, to t = 1, a dump every 0.2454 (cycles 0, 5, .., 20), seed 20261202: C_SRa the
+# slow-roll deck without the option (the baseline of the rule), C_SRi, C_USi the slow-roll and
+# inflection decks with two draws, C_UTi the inflection deck with both sectors and two draws.
+# Judged by nd_card.py against the processor twins P_* and their rounding realisations Pu_*, Pd_*
+# (the step changed by 1e-12 either way) of nd_card_runs.py.
+#   harness/bin/nrpic-queue add --label core-nd-card --priority 2 -- --kind scouting --gate G2 --launcher batch \
+#     --list tracks/core/analysis/noise_draws/card.list --exe /data/haiyangw/nrpic/scratch/core/exe/core_noise-draws/athena_gpu \
+#     --gpu-hours 0.25 --wall 00:30:00 --purpose "..."
+C_SRa /work/hdd/bfvt/hwang57/nrpic/problems/scalar/sr_stochastic.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 job/rng_seed=20261202 time/tlim=1.0 scalar_field/dump_dt=0.2454 scalar_field/hist_dcycle=10 scalar_field/con_dcycle=10 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/sr_stochastic_modes.txt
+C_SRi /work/hdd/bfvt/hwang57/nrpic/problems/scalar/sr_stochastic_draws.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 job/rng_seed=20261202 time/tlim=1.0 scalar_field/dump_dt=0.2454 scalar_field/hist_dcycle=10 scalar_field/con_dcycle=10 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/sr_stochastic_modes.txt
+C_USi /work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_draws.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 job/rng_seed=20261202 time/tlim=1.0 scalar_field/dump_dt=0.2454 scalar_field/hist_dcycle=10 scalar_field/con_dcycle=10 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt
+C_UTi /work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_tensor_draws.athinput mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 meshblock/nx1=32 meshblock/nx2=32 meshblock/nx3=32 job/rng_seed=20261202 time/tlim=1.0 scalar_field/dump_dt=0.2454 scalar_field/hist_dcycle=10 scalar_field/con_dcycle=10 scalar_field/noise_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_modes.txt scalar_field/noise_tensor_mode_file=/work/hdd/bfvt/hwang57/nrpic/problems/scalar/usr_stochastic_tensor_modes.txt
