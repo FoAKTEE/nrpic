@@ -119,3 +119,15 @@ Chains now in the queue, both with retention set at entry (decisions 0067, 0068,
 |---|---|---|---|
 | q0162 F-m24r12-to30 (bin_m24r12, 0-30 M) | at dispatch | newest 3 + hills.00000.rst | below 0.03 TB |
 | q0166 F-m16r12-to30 (bin_m16r12, 0-30 M), entered 14:12 UTC | at dispatch | newest 3 + hills.00000.rst | below 0.02 TB |
+
+## Batch 75 update (2026-12-04 12:00 UTC; q0162 and q0166 ended and closed; sizes from `nrpic-run finish` and the registered reading F-20261204-114833-4a5537b)
+
+Nothing deleted. Two chains ended since batch 64, both with retention set at entry:
+| entry | run | outputs hashed | restart files left |
+|---|---|---:|---|
+| q0162 F-m24r12-to30 (bin_m24r12, 0-30 M) | F-20261202-152136-83588e1 | 19.64 GB (95 files) | hills.00000.rst (t = 0), hills.00010-00012.rst (00012 at t = 30 M: start of the 80-M member if allotted); 4.75-5.19 GB each |
+| q0166 F-m16r12-to30 (bin_m16r12, 0-30 M) | F-20261202-225041-da61d34 | 15.19 GB (69 files) | hills.00000.rst, hills.00007-00009.rst (00009 at t = 30 M); 3.46-4.07 GB each |
+Together 34.8 GB, as P61-4 predicted (below 0.03 TB each). All of `scratch/F-hills/`: about 2615 GiB
+(batch 64's estimate 2580 plus 32.4 GiB; not measured). Thinnable intermediate files of ended chains
+unchanged (about 2290 GiB; batch 64 list); the two new runs hold none beyond the retention rule.
+The 80-M member, if allotted, adds below 0.03 TB (keep-rst 3).
