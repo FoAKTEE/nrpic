@@ -2605,3 +2605,32 @@ the da of a mesh step is set in the first 30 M and grows roughly as t^2 after.
   close: 44.13 used, 15.87 left before q0162 (cap 8) and q0166 (cap 4) dispatch: 3.87 free after
   both caps. The reading above was made on the ended chain's final outputs before the checksum pass
   completed (the run had ended at 05:24 PST; no file changed after).
+
+## Batch 75 (2026-12-04 11:45 UTC-, lead session; the day of the Delta handoff, decision 0087)
+
+Start: `git merge main` (decisions 0075 to 0087 new; 0087: production moves to NCSA Delta, whose A100
+cards hold 40 GB), no pause flag. Both 1.2-m members of decision 0072 item 5 ended: q0162
+`F-m24r12-to30` (F-20261202-152136-83588e1, chain STATUS DONE at tlim 30, 17:33 PST 2026-12-03) and
+q0166 `F-m16r12-to30` (F-20261202-225041-da61d34, DONE at tlim 30, 14:23 PST). Both closed with
+`nrpic-run finish` (ionice idle) before the reading below is relied on.
+
+### Reader, fixed before it runs: `stage/review_wave3/b75_pair12.py`
+
+Joins as b64_pair_close (b11_cards trackers and finders; b60_pair_start osculating elements, quadratic
+fits over +-2 M, M = 0.25). Members: M24r (bin_m24r12), M16r (bin_m16r12), B (bin_m16 = R16n + B +
+B2, 1.8 m), R12x (bin_m12 = R12 + B12, 1.8 m). Judged as written in batch 61 (no clause changed):
+P61-1 on M24r - M16r (5 deg, 0.15 M at every tracker sample to 30 M); P61-2 on |da(M24r - M16r)| at
+30 M against 0.022 M (expected FAIL with da in 0.04-0.16 M; refuted below 0.022 or above 0.16); P61-3
+on M16r - B over 0-30 M (t = 0 member masses within 3e-4; |da| at 30 M in 0.03-0.16 M; |dphi| < 2 deg
+and |ds| < 0.08 M at every sample; |da| <= 0.08 M lets the 1.2-m family stand in); P61-4 from the
+chain events, the segment logs and the run directories. Before 15 M the elements are gauge.
+
+### Prediction P75-M (memory on the card, for decision 0087) before the same reader
+
+Memory is set by max_nmb_per_rank, not by the blocks in use (batch 60, ten chains): M24r (3000 slots)
+peaks at 78787-78789 MiB, M16r (2400 slots) at 58589 MiB, to 0.1 per cent, from the gpumem csv and
+the `gpu_mem_peak_MiB` lines of the segment logs. Over every card chain of this owner with segment
+logs, runs with equal slots agree to 1 per cent. Then a Delta A100 at 38 GB (36240 MiB) holds about
+1400-1500 slots [JUDGEMENT, 24.4-26.3 MiB per slot], below the trees of every pair and passage deck
+of this track (1674 blocks and more): none of them fits one Delta A100 as decked. Refuted if a peak
+differs from its slot class by more than 1 per cent, or if blocks in use, not slots, set the peak.
