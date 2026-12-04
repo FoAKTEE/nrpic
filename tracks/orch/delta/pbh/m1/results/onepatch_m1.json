@@ -6856,11 +6856,5 @@
     }
    }
   }
- },
- "_runs": {
-  "1e-3,2e-3,5e-3,1e-2": "orch-20261204-154508-6fa01bf",
-  "1.5e-2,2e-2": "orch-20261204-154849-60e9037",
-  "kick_at": "end",
-  "superseded": "results/onepatch_m1_v1.json (orch-20261204-141837-ee45900, kick_at=start: sigma low by 1e-3)"
  }
 }
