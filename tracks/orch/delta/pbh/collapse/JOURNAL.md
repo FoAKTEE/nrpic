@@ -118,3 +118,74 @@ that the growing mode of a linear wave is reproduced).
 
 The registered run's manifest was committed on the main checkout (delta/port) by nrpic-run; I did not push
 that branch.
+
+## 2026-12-04 09:48 CST, entry 4: the initial-data writer; predictions for its checks (written before any run)
+
+(Entry 3 is stamped 09:50; it was written about ten minutes earlier, my stamp was fast. Order of the entries is right.)
+
+Coordinator's next step (branch merged as efc6ee6fd; delta/port merged here first): the Python writer
+zeta map -> radiation-slice data (C.1) to (C.5), checked numerically before anything else. Modules:
+`radiation_id.py` (writer, and a constraint checker that does NOT share the writer's algebra),
+`qfamily.py` (the spherical family), `scripts/check_id.py` (all checks, one registered run).
+
+Derived before coding, because the checks need them (by hand):
+
+**(i) The family is settled by a calculation, not only by the literature.** With C(r) = C_m r^2
+exp[(1 - r^(2q))/q] in the AREAL coordinate (r_m = 1), the areal volume average inside r_m is
+3 C_m e^(1/q) Int_0^1 r^4 exp(-r^(2q)/q) dr; with t = r^(2q)/q this is an incomplete gamma function of
+index 5/(2q) and argument 1/q, the structure of the formula in `analysis/threshold.py`. So if the family
+and the coordinate are what I believe, the averaged compaction of the profile with C_m = delta_c(q) is
+exactly 2/5. This removes the doubt of entry 3: the factor 1 - (3/2)C of DESIGN 2.4 is the change from the
+areal to the zeta coordinate, since d ln R/d ln r_zeta = 1 + r zeta' = sqrt(1 - (3/2)C). The profile in the
+zeta coordinate: zeta(R) = Int_R^inf [(1 - (3/2)C)^(-1/2) - 1] dR'/R', r_zeta = R e^(-zeta).
+
+**(ii) Exact linear solution on uniform-expansion slices (radiation), for check (b).** Conformal Newtonian
+potential Phi = 3 Phi_p (sin y - y cos y)/y^3, y = x/sqrt3, x = k/(aH) = k eta. Energy constraint:
+delta_N = -(2/3) x^2 Phi - 2 x Phi_x - 2 Phi. Expansion of the Newtonian slices: delta theta =
+-3H(Phi + x Phi_x). A time shift T changes delta theta by -(3 Hdot - k^2/a^2) T (flat-space check: the
+slice t = c - T(x) has theta = -lap T), so the uniform-expansion slice has
+H T = 3 (Phi + x Phi_x)/(6 + x^2), and
+
+    delta_UE = delta_N + 4 H T = -x^2 Phi_p (1 - x^2/9 + ...),
+    S_i^UE   = -(H/4 pi) [x^2/(6 + x^2)] d_i (Phi + x Phi_x)      (from D^j K_ij - d_i K = 8 pi S_i in the
+               Newtonian gauge, S_i^N = -d_i(H Phi + Phidot)/4 pi, and S_i -> S_i + (rho + p) d_i T).
+
+Leading order agrees with (C.3), (C.4) for zeta = -(3/2) Phi_p. At the next order the writer's data
+(metric e^{2 zeta}(delta + h), linear R = 4 k^2 zeta (1 + x^2/18)) give delta = -x^2 Phi_p (1 + x^2/18):
+the data are NOT the growing mode of amplitude Phi_p = -(2/3) zeta to relative O(x^2) but differ by x^2/6
+in the density and (4/15) x^2 in the momentum. Part of it is a relabelling of the amplitude (the curvature
+variable on this slice itself drifts as 1 - x^2/9), the rest (x^2/10 in the momentum) is decaying mode.
+README 3.3 said "error O(eps^4) relative to the leading terms": true in absolute size, but relative to
+the density contrast it is O(eps^2), which is what a threshold sees. To be corrected in README after the
+run, with the measured coefficients.
+
+Predictions (refuted by the clause not holding):
+
+- **P-ID-0 (family).** For q = 0.5, 1, 3 the areal volume average of the profile with C_m = delta_c(q) is
+  0.4 within 1e-6; the zeta-coordinate table gives back C from (2/3)[1 - (1 + r zeta')^2] within 1e-5; the
+  shape parameter of DESIGN 2.4 computed in the zeta coordinate equals q within 1e-3.
+- **P-ID-a1 (smooth map).** zeta = six modes with |n| <= 3, max |zeta| about 0.8, k_max/H = 0.3. With the
+  independent checker (conformal variables, spectral derivatives): Hamiltonian residual rms over rms of
+  16 pi (E - rho_b) below 1e-6 at 64^3, momentum residual rms over rms of 8 pi S below 1e-4; both fall by
+  more than 100 from 48^3 to 96^3 (spectral convergence; what is left is aliasing of e^{2 zeta}).
+- **P-ID-a2 (real map).** zeta_1 of the last dump of the M1 smoke member p1e-2_n128 (run
+  orch-20261204-135738-3535433; FIRST ORDER in the field, the only reading that exists for these members:
+  zeta_1 = -(1/2) ln(chi/<chi>) - (H/Pi)(phi - <phi>), `m1/scripts/smoke_read.py`; sigma 0.129, maximum
+  0.62), low-passed at |n| <= 32, k_max/H = 0.3. Native 128^3: Hamiltonian residual below 1e-3, momentum
+  below 1e-2 (relative, as above); on the map Fourier-interpolated to 192^3 each at least 30 times
+  smaller. Everywhere E > 0, S < E, det(delta + h) > 0, max |h_ij| < 0.1. The same map times 1.6 (maximum
+  about 1): bounds ten times looser. The raw map (not low-passed): reported, no prediction.
+- **P-ID-a3 (what the code will see; information for C1).** With fourth-order centred differences in the
+  checker the residuals on the native 128^3 are above 0.05 (the band edge has four cells per wave) and
+  fall by at least 3 on 192^3. If this holds, the root mesh of a collapse run must be finer than the
+  member's, or the map low-passed harder, for the constraint residual of the initial slice to be small.
+- **P-ID-b (linear wave).** zeta = 1e-6 cos(k.x), n = (1, 2, 2), 32^3, x = 0.05, 0.1, 0.2, 0.4.
+  delta(data)/delta_UE(exact) - 1 = x^2/6 and S(data)/S_UE(exact) - 1 = (4/15) x^2, each coefficient within
+  20 per cent for x <= 0.2. Conformally flat variant: x^2/9 in the density, (4/15) x^2 in the momentum.
+  The fluid velocity u_i equals S_i/((4/3) rho) to 1e-9 relative.
+- **P-ID-c (spherical peak).** q = 0.5, 1, 3 at C_m = delta_c(q), 128^3, box 9.2 r_m with 27 periodic
+  images summed, start at 1/(H r_m) = 0.05. The compaction recovered from the WRITER'S density and metric
+  (C = (2 H^2/R) Int delta R^2 dR on spheres, areal R from the conformal factor) agrees with the input
+  C(r) within 1e-2 C_m for q = 0.5 and 1 and within 3e-2 C_m for q = 3 (sharper, so larger local eps) out to
+  2 r_m; the position of its maximum within 1 per cent. Between 1/(H r_m) = 0.1 and 0.05 the difference
+  from the input falls by a factor 3 to 5 where the O(eps^2) part dominates.
