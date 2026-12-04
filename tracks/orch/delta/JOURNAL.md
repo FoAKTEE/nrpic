@@ -963,3 +963,20 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   A100 lane 24977995 still pending (since 09:14); three batch gpuA100x4 jobs 24972856-59 pending. No card
   has run since 08:47. Unchanged plan: hold the interactive submissions; the preempt partitions remain
   the user's decision.
+
+## 2026-12-04 12:37 CST, entry 46: P-v14 HOLDS on processors; processor default moved to v14
+
+- Run orch-20261204-182123-eaa6a8c (completed, exit 0; 36 files checksummed): serial processor builds v13
+  (c66b210fcf8c933f) and v14 (0ff1d963c250c97d), the multi-rank option absent. adm_mass_puncture 6 of 6 files
+  identical (history, mass, four restart files); sr_stochastic_draws, 8 cycles, run from its own directory,
+  4 of 4 identical (dump, modes, both histories); M1 deck P_max = 1e-2 at 128^3, 2 cycles, 4 of 4 identical.
+  Prediction P-v14 (entry 40): HOLDS.
+- Deviation from entry 40, stated: that entry moved both defaults on this result, but the check ran the
+  processor builds only. NRPIC_CPU_EXE moves to v14 now (harness/env/machines/delta.sh, a commit of its
+  own); NRPIC_GPU_EXE stays at v13 until the same three decks agree byte for byte between the v13 and v14
+  card builds: queue task 13-port-p-v14-card, same prediction (identical). The production member script
+  run_member.sh uses its own ATHENA_GPU default (v13) and is unaffected either way.
+- Builds: gpu_mpi_v14 linked (12:34). cpu_mpi_v14 failed at link: scalar_field_noise.cpp.o had been
+  truncated when the lane ended at 12:17 (file(1) says "data"). My own build artefact, deleted; rebuild
+  started. CPU batch re-measured: cpu partition 1 node, 4-12 h -> 2026-12-07/08; the interactive
+  processor lane stays the only processor resource today, shared by all agents.
