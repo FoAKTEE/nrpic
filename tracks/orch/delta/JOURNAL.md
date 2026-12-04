@@ -812,3 +812,24 @@ written from estimates and were up to 45 minutes late; they now come from the ru
 of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
 
 ## End of the entries written on anta; the Delta entries continue below (entry 36 on)
+
+## 2026-12-04 11:51 CST, entry 36: release core-v0.14 merged into delta/port; v14 builds; core-role agents started
+
+- origin/main 097b1bdf2 merged through wt/merge-v014 (branch delta/merge-v014: be1af8b9b, 3c243a216),
+  then into delta/port (153f0b695, pushed). athenak/src of delta/port is now the tree of tag core-v0.14
+  (empty diff against 1dd5d86ce). Conflicts: harness/env/machines/delta.sh (Delta's filled values kept;
+  main's CPU_PARTITION, CPU_SLURM_EXTRA added with bbgx-delta-cpu; MPICH_GPU_SUPPORT_ENABLED=1 kept for
+  the Delta srun scripts, main's mpi_run.sh sets it per run itself) and this journal (anta's entries
+  appended under a separator with an end marker; numbers in this file mean Delta entries).
+  NRPIC_GPU_EXE / NRPIC_CPU_EXE deliberately left at the v13 builds until the v14 builds exist and hold
+  (main had moved them to v14).
+- v14 builds (build_all.sh now takes VER): cpu and gpu started 11:5x on the processor lane
+  (24979146, cn011, load 65 from the agents' work). First attempt died at once: inside srun,
+  "env VER=v14 ..." resolved to ~/.atuin/bin/env (not executable on compute nodes, status 13); use
+  srun --export=ALL,VER=... instead (told to the agents).
+- Core-role agents (Fable, xhigh) started per entry 35: S6 on delta/core-s6, C1 on delta/core-c1.
+  The collapse agent supplies C1's references (NRCOSMO2 writer, F2 file, F3 wave and transfer
+  function, F6 deck). Notice to core on anta in the outbox (not sent: the user forwards outbox items).
+- Next for the port: when cpu/gpu v14 exist, prediction then check: v14 against v13 bytes on a
+  stochastic deck with the multi-rank option absent (the release says v13 bytes); then D9(d), the
+  stochastic M1 deck on 1, 2 and 4 cards with box_sums = ordered, when a card lane runs.
