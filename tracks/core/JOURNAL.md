@@ -5375,7 +5375,7 @@ build or regression defect) or "HELD FOR RULING" (a test outcome that a standing
   Refuted: DR1 by a non-zero status or a structural difference; DR2 by fewer than 5 or all 75 identical; DR3 by a
   differing item above 1e-6 or below 1e-17; DR4 by one differing byte.
 
-### Step 4: q0173 read against OS-M (04:02 PST): run core-20261204-120106-cd3929e (`release_v14/os_mass_read.py`)
+### Step 4: q0173 read against OS-M (04:01 PST): run core-20261204-120106-cd3929e (`release_v14/os_mass_read.py`)
 
 Card run core-20261203-210001-59a2ae9 (job 6163, released card executable of core-v0.13, 20:14 wall, 0.3372
 card-hours, 61 records t = 0 to 60 M) closed with `nrpic-run finish` (aa9b98049).
