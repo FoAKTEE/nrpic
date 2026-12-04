@@ -1108,3 +1108,20 @@ The program is written for PRX. What that adds to the PRD-length plan above, and
    the member's mesh or the band limit lower; V2 runs first at q = 1 and 3 (q = 0.5 has an r^3 cusp and
    converges only algebraically; use q = 0.75 or a two-resolution tolerance). Still open: the check on a
    non-linear zeta map of a production member and on a peak sub-box at restart resolution.
+12. Seed screen built and run (delta/pbh-screen 8cccb2359, merged cda8139a8; screen/JOURNAL.md entries 0-9).
+   Twin of the code's draws exact to 0.9e-10-2.8e-10 per wave vector on five seeds (processor build; card
+   half queued as task 25-pbhscreen-cardtests); exact Gaussian identities and brute-force fields hold on
+   2^20 M0 seeds. On meshes above 32^3 a full-field seed costs 12.7 seeds/s per core, so the screen
+   stratifies on a proxy s' (max over a 32^3 sub-lattice of Cbar_l/sigma with |n|^2 <= 64, 95.5 per cent
+   of the variance; s - s' = +0.30 +- 0.165, correlation 0.875) and records the full s of every selected
+   member; stratification is exact for any function of the draws, so the proxy costs variance, not bias.
+   M1 at P_max = 1e-2: 1.05e8 seeds, nine strata of 0.5 in s' from 2.5 to 7.0 with 32 members each
+   (results/strata_m1_p1e-2_full.json, .list: 288 members, full s up to 7.37); the tail is fatter than
+   predicted (P(s' > 6) = 9.8e-6); [7, 7.5) needs about 2e9 seeds (11 lane-hours at 32 cores). M0: strata
+   for both tails from 4.2e6 seeds. Open before production: the sign of zeta against the code's R (I2),
+   which decides whether the maximum-tail lists are the peaks; the lists assume the minus sign of 3.2 and
+   every record holds both tails. Adopted for 13.2 (the agent's proposal): s may be any function of the
+   draws; above 32^3 the screen uses the proxy and records the full s of members; the Gaussian-maxima
+   expectation is a check only where R_* exceeds about 2 cells (it failed by up to 1.49 on the M0 field with
+   R_* = 1.3 cells, held to 1.03-1.09 for the M1 proxy); the `.modes` record holds shell factors, not draws.
+

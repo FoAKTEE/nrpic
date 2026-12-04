@@ -833,3 +833,23 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
 - Next for the port: when cpu/gpu v14 exist, prediction then check: v14 against v13 bytes on a
   stochastic deck with the multi-rank option absent (the release says v13 bytes); then D9(d), the
   stochastic M1 deck on 1, 2 and 4 cards with box_sums = ordered, when a card lane runs.
+
+## 2026-12-04 11:55 CST, entry 37: seed screen merged; M1 strata at 1e-2; sign of zeta (I2) before production
+
+- Screen agent (delta/pbh-screen 8cccb2359, merged cda8139a8; its journal entries 0-9, predictions
+  committed before runs). Outcome in DESIGN 14 item 12. Figure fig_screen_m1_p1e-2_bulk.png looked at:
+  the screen's histogram of s = max nu_x lies on brute-force numpy fields; max and -min tails agree (the
+  screen sees the linear, Gaussian draws, so it is symmetric by construction); P(s > nu) over the lattice
+  maxima expectation 1.0-1.1 to nu = 5.7, scatter beyond. Failed predictions recorded by the agent:
+  P-S1 window clause (a reading limit), the Gaussian-maxima bound on M0 (1.49 against 1.25), P-S4
+  tolerances (proxy kept by its pre-set rule), P-S5 (b) (tail fatter: P(s' > 6) = 9.8e-6).
+- The 288-member list at 1e-2 is NOT enqueued yet: the maximum-tail lists assume the minus sign of
+  DESIGN 3.2 between zeta and the code's R; a wrong sign would put every member in the voids. The
+  check (I2) is given to the M1 agent (independent of the screen code: it built the reader): the
+  correlation of its mesh zeta_1 with the screen twin's field for the same seed, and the full s of a few
+  listed seeds recomputed from the code's own initial slice.
+- Next for the screen agent: P_max = 2e-2 and 1.5e-2 (nu_c with the map 4.5 and 5.2: a few 1e7 seeds
+  reach them), 16 cores at a time while the core-role agents build.
+- Housekeeping, for the user: the agent left scratch/orch/tmp/nbprobe.py (its own probe file); its
+  deletion was refused by the session's safety check. Not deleted by me either (nothing on disk is
+  deleted without the user's word); listed in the report to the user.
