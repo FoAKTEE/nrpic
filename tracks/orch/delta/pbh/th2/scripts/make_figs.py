@@ -25,6 +25,9 @@ def jl(res, name):
     return json.load(open(p)) if os.path.exists(p) else None
 
 
+M1OP = os.path.normpath(os.path.join(HERE, "..", "..", "m1", "results", "onepatch_m1.json"))
+
+
 def fig_fnl(res, figd, tag="1e-2"):
     d = np.load(os.path.join(res, f"inin_{tag}.npz"))
     j = jl(res, f"inin_{tag}.json")
@@ -48,7 +51,22 @@ def fig_fnl(res, figd, tag="1e-2"):
     a.set_ylim(-1.7, 0.8)
     a.set_xlabel("$k/k_p$")
     a.set_ylabel(r"$f_{\rm NL}$ at $N_0=7.2$")
-    a.legend(fontsize=8, loc="lower right")
+    a.legend(fontsize=7.5, loc="lower right")
+    ins = a.inset_axes([0.53, 0.45, 0.43, 0.27])
+    cols = plt.cm.viridis(np.linspace(0.0, 0.9, len(TAGS)))
+    for tg, c in zip(TAGS, cols):
+        p = os.path.join(res, f"inin_{tg}.npz")
+        if not os.path.exists(p):
+            continue
+        dd = np.load(p)
+        e2 = (dd["tri"][:, 0] == dd["tri"][:, 1]) & (dd["tri"][:, 1] == dd["tri"][:, 2])
+        ins.plot(dd["nlist"][dd["tri"][e2, 0]]/4, dd["f"][e2], "-", color=c, lw=1.0)
+    ins.axhline(5/12, color="grey", lw=0.8)
+    ins.set_xscale("log")
+    ins.set_xlim(0.25, 8)
+    ins.set_ylim(0.38, 0.42)
+    ins.tick_params(labelsize=6.5)
+    ins.set_title("equilateral, six amplitudes", fontsize=6.5, pad=2)
     a = ax[1]
     t = d["times"]
     for i, (ls, lab) in enumerate(zip((":", "-", "--"), ("$k_p/4$", "$k_p$", "$4k_p$"))):
@@ -57,10 +75,10 @@ def fig_fnl(res, figd, tag="1e-2"):
     a.plot(d["N"], 5/6*d["eta"], color="grey", lw=1.0, label=r"$5\eta_H/6$")
     a.axhline(5/12, color="grey", lw=1.0)
     a.set_xlim(0.4, 7.2)
-    a.set_ylim(-1.0, 3.2)
+    a.set_ylim(-1.0, 4.0)
     a.set_xlabel("$N$")
     a.set_ylabel(r"equilateral $f_{\rm NL}(N)$")
-    a.legend(fontsize=8, ncol=2, loc="upper right")
+    a.legend(fontsize=7.5, ncol=2, loc="center right", bbox_to_anchor=(1.0, 0.62))
     fs.save(fig, os.path.join(figd, "fig_fnl"))
     plt.close(fig)
 
@@ -120,10 +138,11 @@ def fig_tail(res, figd, tag="1e-2"):
     a.plot(nu, d["tail_R2f"], color=COL["R2"], ls="--", lw=1.0, label="field level, to $g_{\\rm NL}$")
     r.plot(nu, d["tail_R1f"]/d["tail_R3"], color=COL["R1"], ls="--", lw=1.0)
     r.plot(nu, d["tail_R2f"]/d["tail_R3"], color=COL["R2"], ls="--", lw=1.0)
-    if b is not None:
-        for k, c in (("R0", COL["R0"]), ("R3", COL["R3"])):
-            if "nu_c" in b[k]:
-                a.axvline(b[k]["nu_c"], color=c, lw=0.8, ls=":")
+    try:
+        g = json.load(open(M1OP))["nu_c"][tag]["128"]["gauss"]
+        a.axvline(g["nu_c_avg"]*g["sigma_y"]/j["sig_c"], color="grey", lw=0.9, ls=":")
+    except Exception as e:
+        print("no threshold line", tag, repr(e))
     a.set_yscale("log")
     a.set_xlim(3, 9)
     a.set_ylim(1e-21, 1e-2)
@@ -168,25 +187,28 @@ def fig_tail(res, figd, tag="1e-2"):
 
 
 def fig_oneloop(res, figd):
-    fig, ax = plt.subplots(1, 2, figsize=(8, 3.2))
-    fig.subplots_adjust(left=0.09, right=0.985, bottom=0.15, top=0.97, wspace=0.26)
+    fig, ax = plt.subplots(1, 2, figsize=(8, 3.3))
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.15, top=0.97, wspace=0.27)
     for tag, c in zip(("2e-3", "1e-2", "2e-2"), (fs.PAL["blue"], fs.PAL["red"], fs.PAL["green"])):
         j = jl(res, f"pdf_{tag}.json")
         if j is None:
             continue
         d = np.load(os.path.join(res, f"pdf_{tag}.npz"))
         n = np.arange(d["power_ratio"].size)
-        sel = (n >= 1) & (n <= 32)
-        ax[0].plot(n[sel]/4, d["power_ratio"][sel] - 1, "o", ms=3, color=c, label=f"all orders (lattice), $P_{{\\max}}$ = {tag}")
+        sel = (n >= 1) & (n <= 31)
+        err = 1.0/np.sqrt(np.maximum(d["cnt"][sel], 1)/2.0*j["mc_free"]["n_fields"]/2.0)  # Gaussian sampling noise; a sign-flipped pair shares it
+        ax[0].errorbar(n[sel]/4, 100*(d["power_ratio"][sel] - 1), yerr=100*err, fmt="o", ms=2.5, lw=0.7, color=c,
+                       label=f"all orders (lattice), $P_{{\\max}}$ = {tag}")
         sh = j["one_loop"]["shells"]
         nn = sorted(int(k) for k in sh)
-        ax[0].plot([k/4 for k in nn], [sh[str(k)]["p22_over_p"] + sh[str(k)]["p13_over_p"] for k in nn], "-", color=c,
+        ax[0].plot([k/4 for k in nn], [100*(sh[str(k)]["p22_over_p"] + sh[str(k)]["p13_over_p"]) for k in nn], "-", color=c,
                    label="one loop of the map")
+        ax[0].axhline(100*sh["4"]["p13_over_p"], color=c, lw=0.7, ls=":")
     ax[0].set_xscale("log")
-    ax[0].set_yscale("log")
+    ax[0].set_ylim(-0.5, 5.5)
     ax[0].set_xlabel("$k/k_p$")
-    ax[0].set_ylabel(r"$\Delta\mathcal{P}_\zeta/\mathcal{P}_\zeta$")
-    ax[0].legend(fontsize=7.5)
+    ax[0].set_ylabel(r"$\Delta\mathcal{P}_\zeta/\mathcal{P}_\zeta$ [per cent]")
+    ax[0].legend(fontsize=6.5, loc="upper left", ncol=2)
     amps, v1, vm = [], [], []
     for tag in TAGS:
         j = jl(res, f"pdf_{tag}.json")
@@ -195,16 +217,16 @@ def fig_oneloop(res, figd):
         amps.append(j["pmax"])
         v1.append(j["one_loop"]["var_c_ratio"] - 1)
         vm.append(j["mc_free"]["var_c_ratio"] - 1)
-    ax[1].loglog(amps, v1, "-", color=fs.PAL["blue"], label=r"one loop, var $\bar{\mathcal{C}}_l$")
-    ax[1].loglog(amps, vm, "o", color=fs.PAL["red"], label="all orders (lattice)")
+    ax[1].plot(amps, 100*np.array(v1), "-", color=fs.PAL["blue"], label=r"one loop, var $\bar{\mathcal{C}}_l(r_0)$")
+    ax[1].plot(amps, 100*np.array(vm), "o", color=fs.PAL["red"], label="all orders (lattice)")
+    ax[1].set_xscale("log")
     ax[1].set_xlabel(r"$P_{\max}$")
-    ax[1].set_ylabel(r"$\Delta\sigma^2/\sigma^2$ of $\bar{\mathcal{C}}_l(r_0)$")
-    ax[1].legend(fontsize=8)
+    ax[1].set_ylabel(r"$\Delta\sigma^2/\sigma^2$ [per cent]")
+    ax[1].legend(fontsize=8, loc="upper left")
     fs.save(fig, os.path.join(figd, "fig_oneloop"))
     plt.close(fig)
 
 
-M1OP = os.path.normpath(os.path.join(HERE, "..", "..", "m1", "results", "onepatch_m1.json"))
 RT = ("R0", "R1", "R2", "R1f", "R2f", "R3")
 
 
@@ -281,13 +303,12 @@ def summary(res, figd):
                label="$Q(\\nu_c)$, mean profile with the map (M1 agent)")
     ax[0].axhline(tgt, color="grey", lw=1.0)
     ax[0].set_xscale("log")
-    ax[0].set_ylim(-160, 0)
-    ax[0].set_yscale("symlog", linthresh=30)
+    ax[0].set_ylim(-45, 0)
     ax[0].set_xlabel(r"$P_{\max}$")
     ax[0].set_ylabel(r"$\log_{10}\beta$,  $\beta=P(\bar{\mathcal{C}}_l>c_c)$")
-    ax[0].legend(fontsize=7, loc="lower right")
+    ax[0].legend(fontsize=6.3, loc="upper left")
     ax[1].set_xscale("log")
-    ax[1].set_yscale("symlog", linthresh=1)
+    ax[1].set_ylim(-9, 0.5)
     ax[1].set_xlabel(r"$P_{\max}$")
     ax[1].set_ylabel(r"$\log_{10}(\beta_R/\beta_{R3})$")
     fs.save(fig, os.path.join(figd, "fig_beta"))

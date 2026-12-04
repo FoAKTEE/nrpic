@@ -221,3 +221,43 @@ started (same defect, 15 to 25 minutes each on a shared node).
 Prediction **P-TH2-14** (before the PDF runs are read): with c_c = 0.883 the amplitude for beta = 2.6e-15 is
 1.2e-2 for R0 (nu = 7.82) and between 7e-3 and 9e-3 for R3; R1 (Edgeworth) is negative or wrong by more than
 a factor 10 there; R2f within a factor 3 of R3.
+
+## Entry 6 (2026-12-04): outcomes of the in-in run A2 and the PDF runs
+
+Runs (all exit 0): A2 `orch-20261204-173833-267b3ca` (in-in, 1.5e-2, 2e-3, 1e-3);
+`orch-20261204-174006-1cb018f` (PDF, 1e-2, 5e-3, 2e-2; the 2e-2 zeta-tail columns of this run are NaN: the
+Gauss-Hermite nodes of the mean of the map reached beyond the pole at 10.4 sigma; NOT used);
+`orch-20261204-175257-312bbbc` (PDF 2e-2 after the fix, used); `orch-20261204-175609-85a0575` (PDF 1.5e-2, 2e-3,
+1e-3, with 128 instead of 256 conditioned fields to fit the lane hour). Launcher scripts and logs:
+`scratch/orch/tmp/pbh-th2/` (chain1.sh, *.log). The three later entries of chain1.sh (a duplicate PDF run and
+the pipeline runs at 2e-2 and 5e-3) were blanked before they started. Post-processing (no new numbers):
+`scripts/tab_inin.py` -> `results/inin_table.json`; `scripts/make_figs.py` -> `fig/`, `results/summary.json`.
+All figures opened and looked at; changes made after looking: inset with six amplitudes in fig_fnl, legend
+moved; fig_oneloop in per cent with sampling errors; fig_beta linear axes; the threshold line in fig_tail_proto.
+
+**P-TH2-2** at the three new amplitudes: PASSED (peak within 6e-6 of P_max with M1's v_cmb).
+**P-TH2-3(a)** over six amplitudes: PASSED (all 350 triangles with k >= 2 k_p, in the box: 0.402 to 0.417, mean
+0.4156 to 0.4160). New and not predicted: the equilateral value near the peak falls with the amplitude:
+0.384 (1e-3), 0.392, 0.399, 0.404, 0.406, 0.407 (2e-2); bulk part up to -0.033 at 1e-3.
+**P-TH2-4**: peak of f_NL(N) at k_p: 2.14, 2.27, 2.44, 2.56, 2.62, 2.67 (inside "between 2 and 3").
+**P-TH2-7**: PASSED. Delta P/P at n = 4: sigma^2/2 + P22/P = 0.92 + 0.14 = 1.06 per cent at 1e-2 (1.06 P_max);
+at n = 1: 0.98 P_max. With the in-in kernel P22 is 5 per cent smaller. The lattice (all orders) agrees within
+its sampling noise (0.1 to 0.3 per cent per shell beyond n = 6, 3 per cent at n = 1). The variance of Cbar_l:
+one loop +0.109, 0.218, 0.546, 1.09, 1.64, 2.19 per cent; lattice +0.34, 0.45, 0.78, 1.35, 1.92, 2.51: a common
+offset 0.23 per cent (the same seeds at every amplitude: the sampling fluctuation of the Gaussian variance),
+after which the residual 0.00, 0.00, 0.00, 0.03, 0.05, 0.09 grows as P_max^2 (two loops of the map: 0.667
+sigma^4 = 0.09 per cent at 2e-2 for zeta).
+**P-TH2-8**: S_3, S_4 of zeta 1.5, 5 by construction. Cbar_l: tree, local: S_3 = 0.9963, S_4 = 2.720: S_3 is
+0.004 BELOW the predicted range 1.0 to 2.0: FAILED by that margin; S_4 passed. In-in shape dependence lowers
+S_3 to 0.931, 0.946, 0.961, 0.970, 0.974, 0.976 (2.0 to 6.5 per cent; passed "less than 15"). Lattice, all
+orders: S_3 = 1.000 to 1.016 +- 0.006; S_4 = 2.9 to 4.1 (noisy at small amplitude, not used).
+**P-TH2-9** (1e-2): R1 leaves R3 by a factor 2 at nu = 4.51 (predicted 3.5 to 5: passed), R2 at 5.46 (4 to 6:
+passed). At nu = 8: R1 6.1e-15, R2 4.1e-14, R3 3.1e-12: wrong by 2.7 and 1.9 decades; "many decades" was too
+strong at nu = 8 (it holds at the threshold of smaller amplitudes: 37 decades at 1e-3).
+**P-TH2-14**: PASSED. Amplitude for beta = 2.6e-15 with c_c = 0.883: R0 1.150e-2, R1 1.070e-2, R2 1.006e-2,
+R1f 8.86e-3, R2f 8.48e-3, R3 8.38e-3. At 1e-2 and c_c: R1 is 3.2 decades below R3 (not negative), R2f a
+factor 1.4 below. M1's mean-profile thresholds give 1.147e-2 (Gaussian) and 6.53e-3 (with the map).
+log10 beta_R3 is linear in 1/P_max to 1 per cent over the whole grid (slope -0.1135): the R3 tail at c_c
+is a Gaussian tail with the threshold lowered to 0.761 (from 0.883).
+The pole: no trapped cell in any of the 512 free fields at any amplitude, nor in the conditioned fields up to
+the top of the nu grid; at 2e-2 zeta_g = 2 is 10.4 sigma_zeta away.
