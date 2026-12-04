@@ -4,6 +4,7 @@
 #   th1_ensemble.sh OUT NPAR DECK "SEED[:tag[:extra overrides,comma separated]] ..." [athena overrides...]
 # A member directory is OUT/<tag or s<seed>>.  The script's status is the number of failed members.
 set -u
+ulimit -c 0
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 EXE=${ATHENA_EXE:-/work/hdd/bfvt/hwang57/nrpic/.work/build_cpu_v13/src/athena}
 PY=${TH1_PY:-/work/hdd/bfvt/hwang57/nrpic/.venv/bin/python3}

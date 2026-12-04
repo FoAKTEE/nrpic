@@ -174,16 +174,34 @@ def sweep(out, items):
     for cc, b in zip(COL, bins):
         y = np.array([d["zeta1_resid"][-1, b] for d in ds])
         axs[1].loglog(sc, y, "o-", color=cc, label=f"$|n|={b+1}$")
-        y2 = np.array([abs(d["zeta1_ratio"][-1, b] - 1) for d in ds])
-        axs[2].loglog(sc, np.maximum(y2, 1e-12), "o-", color=cc, label=f"$|n|={b+1}$")
-    axs[1].loglog(sc, 0.03*sc/sc[len(sc)//2], "k--", lw=0.7, label=r"$\propto$ scale")
-    axs[2].loglog(sc, 0.003*(sc/sc[len(sc)//2])**2, "k--", lw=0.7, label=r"$\propto$ scale$^2$")
+        if all("reader_resid" in d and d["reader_resid"].shape[0] for d in ds):
+            y = np.array([d["reader_resid"][-1, b] for d in ds])
+            axs[1].loglog(sc, y, "s--", mfc="none", color=cc)
+    mid = sc[len(sc)//2]
+    axs[1].set_title(r"per bin at $N_f$: solid $\zeta_1$ (state), dashed full reader", fontsize=10)
     axs[1].axhline(0.1, color="0.5", lw=0.6)
     axs[1].set_xlabel("noise_mode_scale (amplitude)")
-    axs[1].set_ylabel(r"paired residual of $\zeta_1$ at $N_f$")
-    axs[2].set_xlabel("noise_mode_scale (amplitude)")
-    axs[2].set_ylabel(r"$|\,$paired power ratio $-1\,|$ of $\zeta_1$ at $N_f$")
+    axs[1].set_ylabel(r"paired residual at $N_f$")
     axs[1].legend(fontsize=7)
+    sty = {"zeta1": ("o-", COL[0], r"$\zeta_1$"), "phi": ("x:", COL[0], r"$\delta\phi$"),
+           "reader": ("s-", "k", r"full reader $\zeta$"), "zetaS": ("^-", COL[1], r"$\zeta_{\rm S}$"),
+           "K": ("v-", COL[2], r"$\delta K$")}
+    for k, (m, cc, l) in sty.items():
+        key = k + "_tot_resid"
+        if not all(key in d and np.size(d[key]) for d in ds):
+            continue
+        y = np.array([np.atleast_1d(d[key])[-1] for d in ds])
+        axs[2].loglog(sc, y, m, color=cc, mfc="none", label=l)
+    if all("reader_tot_ratio" in d and np.size(d["reader_tot_ratio"]) for d in ds):
+        y = np.array([abs(np.atleast_1d(d["reader_tot_ratio"])[-1] - 1) for d in ds])
+        axs[2].loglog(sc, y, "k:", label=r"full reader: $|$power ratio$-1|$")
+        yr = np.array([np.atleast_1d(d["reader_tot_resid"])[-1] for d in ds])
+        axs[2].loglog(sc, yr[-1]*sc/sc[-1], "--", color="0.5", lw=0.7, label=r"$\propto$ scale")
+        axs[2].loglog(sc, y[-1]*(sc/sc[-1])**2, "-.", color="0.5", lw=0.7, label=r"$\propto$ scale$^2$")
+    axs[2].set_title(r"all bins at $N_f$", fontsize=10)
+    axs[2].set_xlabel("noise_mode_scale (amplitude)")
+    axs[2].set_ylabel(r"paired residual at $N_f$")
+    axs[2].legend(fontsize=7)
     fig.tight_layout()
     fig.savefig(out, dpi=130)
 

@@ -34,7 +34,7 @@ for b in "$@"; do case $b in
   b32b) run 24 "TH-1 run B32 part 2 (P-TH1-8, journal entry 5): 8 plain NR members of M1 P_max=1e-3 at 32 cells, seeds 20270005-12" $M1DECK "$(seq -s' ' 20270005 20270012)" $OV32 ;;
   c32a) run 24 "TH-1 run C32 part 1 (P-TH1-9, journal entry 5): M1 P_max=1e-3 deck at 32 cells, noise_mode_scale 3.162 and 10, seeds 20270001-4" $M1DECK "$(sc 3.162 $S4)$(sc 10 $S4)" $OV32 ;;
   c32b) run 24 "TH-1 run C32 part 2 (P-TH1-9, journal entry 5): M1 P_max=1e-3 deck at 32 cells, noise_mode_scale 0.01 and 0.3, seeds 20270001-4" $M1DECK "$(sc 0.01 $S4)$(sc 0.3 $S4)" $OV32 ;;
-  m0) run 34 "TH-1 run M0-32 (P-TH1-9 M0 part, journal entry 5): usr_stochastic_draws at 32 cells, noise_mode_scale 0.01 and 1, seeds 20270001-4" $M0DECK "$(sc 0.01 $S4)$(sc 1 $S4)" $M0OV ;;
+  m0) run 20 "TH-1 run M0-32 (P-TH1-9 M0 part, journal entry 5): usr_stochastic_draws at 32 cells, noise_mode_scale 0.01 and 1, seeds 20270001-4" $M0DECK "$(sc 0.01 $S4)$(sc 1 $S4)" $M0OV ;;
   m0b) run 34 "TH-1 run M0-32 part 2 (journal entry 5): usr_stochastic_draws at 32 cells, noise_mode_scale 0.01 seeds 20270005-8 and 0.1 seeds 20270001-4" $M0DECK "$(sc 0.01 20270005 20270006 20270007 20270008)$(sc 0.1 $S4)" $M0OV ;;
 esac; done
 echo "$(date +%T) driver done"

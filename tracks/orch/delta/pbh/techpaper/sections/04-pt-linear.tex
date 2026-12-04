@@ -20,7 +20,12 @@ compares it with plain NR members. What it finds:
   $\delta\phi$, $\zeta_{\rm S}$ and $\delta K$ are window dependent at first order (4, 40 and 4 per cent
   in slow roll between sharpness 5 and 10); $\mathcal{R}^>$ is not; the reader's $\zeta$ is, through
   the threading term $\frac13k^2L$ only ($5\times10^{-3}$ in slow roll, below $4\times10^{-6}$ in M1).
-\item NR against R0: Sec.~\ref{sec:th1-nr}.
+\item NR against R0 (Sec.~\ref{sec:th1-nr}): in slow roll, M0 and M1 the spectra of $\delta\phi$ and of the
+  first-order $\zeta_1$ follow R0 at every dump through USR within the estimator's error, and paired
+  with the same draws to $5\times10^{-5}$ (slow roll), $5\times10^{-4}$ (M0), $3\times10^{-4}$ (M1 at
+  $P_{\max}=10^{-3}$). The state on the NR slice stays linear to $3\times10^{-3}$ up to peak power $0.1$;
+  what leaves R0 is the reader's non-linear map (and $\zeta_{\rm S}$, $\delta K$): $0.33\,\sigma_\zeta$ of the
+  amplitude of every mode, 1 per cent of the power at $\sigma_\zeta=0.13$.
 \end{enumerate}
 
 \subsection{The system, and its linearisation}\label{sec:th1-system}
@@ -260,4 +265,189 @@ r_b=\Big[\frac{\sum_{\bm n\in b}|c^{\rm NR}_{\bm n}-c^{\rm lin}_{\bm n}|^2}{\sum
 \end{equation}
 are free of sample variance and measure the departure of NR from R0 directly.
 
-%%NR-SECTION%%
+\subsection{Comparison with NR members}\label{sec:th1-nr}
+
+All members are plain NR runs of the registered decks with \texttt{noise\_draws = independent}; the
+reduction (\texttt{th1\_reduce.py}) Fourier transforms $\phi$, $\Pi$, $-\frac12\ln\chi$ and $\hat K$ of every
+dump and keeps the coefficients with $|\bm n|^2\le\min(n_{\max}^2,256)$; the reader's $\zeta$ (Track~E,
+\texttt{zv\_lib.efolds\_to\_surface}, the full non-linear $\delta N$ of every cell) is transformed at the last
+two dumps. Bins are unit shells in $|\bm n|$. Theory is the mesh transfer function of
+Sec.~\ref{sec:th1-spectra} with each member's own draws. Two NR quantities for $\zeta$ are kept distinct
+throughout: the \emph{first-order} $\zeta_1=\zeta_{\rm S}-(H/\Pi_b)\delta\phi$ formed from the NR state, and the
+\emph{full reader}. Runs: Table~\ref{tab:th1-runs}.
+
+\begin{table}
+\caption{Runs of this section. ``Members'' are plain NR; ``analysis'' reduces and compares.}
+\label{tab:th1-runs}
+\begin{tabular}{llll}
+\hline
+what & run id & members & mesh, band\\
+\hline
+theory-only check & orch-20261204-154327-14358ec & -- & --\\
+A: slow roll, \texttt{sr\_stochastic\_draws}, $t_{\lim}=8.44$ & orch-20261204-153909-3ead31a & 16 & $32^3$, $|n|\le8$\\
+B32: M1, $P_{\max}=10^{-3}$ & orch-20261204-155415-af1bf3b, -172228-0419988 & 12 & $32^3$, $|n|\le8$\\
+C32: M1 $10^{-3}$ deck, amplitude $\times$\,0.01, 0.3, 3.162, 10 & orch-20261204-174033-d419491, -173135-82282a9 & 4 each & $32^3$, $|n|\le8$\\
+M0: \texttt{usr\_stochastic\_draws}, amplitude $\times$\,0.01, 1 & orch-20261204-174919-978c8ef & 4 each & $32^3$, $|n|\le8$\\
+M1 agent's members, $P_{\max}=10^{-3}\ldots10^{-2}$ & orch-20261204-135738-3535433, -143355-3bf428d & 1, 1, 1, 4 & $128^3$, $|n|\le16$ (of 64)\\
+their reduction & orch-20261204-155032-0e2bc64 & & \\
+analysis (tables, figures) & orch-20261204-180615-8868063 & & \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph*{(a) Slow roll.} Run A, $\mathcal R\sim6\times10^{-5}L^{-3/2}$ per mode, $\sigma_\zeta=2\times10^{-5}$.
+From $N-N_*=2$ to $N_f=7.91$ the paired residual (\ref{eq:paired}) of $\delta\phi$ and $\zeta_1$ is
+$3\times10^{-6}$ for $|n|\le3$, $1.2\times10^{-5}$, $1.1\times10^{-4}$ and $2.3\times10^{-4}$ for $|n|=4,6,8$,
+constant in time, $5.4\times10^{-5}$ over all bins; the paired power ratio differs from one by
+$2.5\times10^{-5}$. $\zeta_{\rm S}$ and $\delta K$, whose linear values are $\mathcal{O}(\epsilon_1)$, agree to the same
+level ($7\times10^{-6}$ to $2.3\times10^{-4}$): the closed form (\ref{eq:TL}), including the kick of $T$
+and the integral (\ref{eq:zetaSint}), is what the code does. The full reader equals its first-order
+transfer to $5.4\times10^{-5}$. The residual grows as $|n|^{4\text{--}5}$ and does not move after the mode
+has passed the window: it is the time step of the members ($\Delta t=0.049/H_*$) against the adaptive
+integration of the twin, not physics. One corner fails the prediction made before the run (residual
+below $10^{-3}$ in every bin at every dump): at the first dump, $N-N_*=0.29$, the residual is
+$1.1\times10^{-3}$ and $1.9\times10^{-2}$ at $|n|=6,8$, where the mode is under the leading edge of the window
+($W=2\times10^{-8}$, amplitude $3\times10^{-5}$ of the final one) and the source grows by $e^{0.49}$ per step.
+The amplitude sweep of (c) identifies it: there the same residual \emph{falls} as the amplitude rises
+($0.15$, $7\times10^{-3}$, $2\times10^{-3}$, $10^{-3}$ at amplitude $\times0.01$, $0.3$, $1$, $\ge3$), so it is
+an absolute error, the rounding of $\phi=\mathcal{O}(1)$ against a mode $10^{-5}$ of its final size, above a
+time-step part of $10^{-3}$; neither a wrong term nor second order.
+The ensemble estimate lies within the predicted error (\ref{eq:estvar}): $z=+1.9,+1.0,-0.3,-1.3,-2.1,+0.3$ in
+the six bins at $N_f$ ($\chi^2=11.7$ for 6); after the window the dumps of a bin are one number, so the
+$\chi^2$ per bin and dump ($2.05$) that I predicted to be $1\pm0.5$ is not a test and was the wrong
+statistic to predict.
+
+\paragraph*{(b) M1 at $P_{\max}=10^{-3}$, through USR.} B32: the M1 deck at $32^3$ ($n_p=4$, band
+$|n|\le8$, 31 dumps), 12 members, $\sigma_\zeta=0.037$; and the M1 agent's $128^3$ member (8 dumps,
+$|n|\le16$). Figures~\ref{fig:th1-fig1} and \ref{fig:th1-fields}. The ensemble spectrum of $\zeta_1$ and
+$\delta\phi$ follows R0 at every dump through the growth by ten decades: $\chi^2$ per bin and dump $0.97$,
+largest $|z|=1.9$; at $N_f$, $z=-0.1,+1.8,+0.6,-0.8,-1.5,+0.2$. Paired, the residual of $\zeta_1$ at $N_f$ is
+$3.2$, $2.8$, $2.8$, $2.7$, $1.7$, $3.9\times10^{-4}$ in the six bins ($2.7\times10^{-4}$ together;
+$1.5\times10^{-4}$ in the $128^3$ member, $|n|\le16$); it is $1.0\times10^{-4}$ at the first dump, rises
+during the last part of USR and the transition ($N-N_*=1$ to $3$) and is frozen afterwards. The paired
+power ratio is within $2\times10^{-4}$ of one in every bin at every dump of the $128^3$ member (the M1
+agent's unpaired $0.9989$ against the continuum shell factor is sample scatter). The full reader at $N_f$
+differs from its first-order transfer by $0.7$ to $1.6$ per cent per bin ($1.18\times10^{-2}$ together) and
+has $9\times10^{-4}$ more power; its one-point skewness is $+0.062\pm0.019$, that of $\zeta_1$
+$+0.007\pm0.019$. $\zeta_{\rm S}$ and $\delta K$ leave R0 at $1.1$ and $1.2$ per cent; the ensemble spectrum of
+$\zeta_{\rm S}$ is up to $8$ standard errors from R0 during the transition.
+
+\begin{figure}
+\includegraphics[width=\textwidth]{../th1/fig/fig1_m1b32.png}
+\caption{Prototype of the left panel of Figure~1: M1 at $P_{\max}=10^{-3}$, 12 members at $32^3$ (run
+ids in Table~\ref{tab:th1-runs}). Left: $\Delta^2_\zeta(k,N)$ of the first-order $\zeta_1$ for four shells;
+lines and bands are R0 and the standard error (\ref{eq:estvar}) for this member count, points the NR
+ensemble; below, the ratio (points: ensemble against theory; thin lines: paired, same draws), and the
+paired residual (squares: the full reader at $N_f$). Grey: $\epsilon_2>3$. Right: spectra at fixed $N$, and
+the full reader's spectrum at $N_f$ (black squares); bottom right, the departure from R0 at $N_f$: the
+state ($\zeta_1$) and the full reader.}\label{fig:th1-fig1}
+\end{figure}
+
+\begin{figure}
+\includegraphics[width=\textwidth]{../th1/fig/fields_m1b32.png}
+\caption{The three dumped variables and $\zeta_1$ in the same runs: power of $\delta\phi$, $\zeta_{\rm S}$,
+$\delta K$ (lines: R0; points: NR) and the paired residual. $\zeta_{\rm S}$ and $\delta K$ leave R0 at the per
+cent level at the end of USR; $\delta\phi$ and $\zeta_1$ do not.}\label{fig:th1-fields}
+\end{figure}
+
+\paragraph*{(c) Where NR leaves R0.} C32: the same deck and seeds with
+\texttt{noise\_mode\_scale}\,$=0.01$, $0.3$, $1$, $3.162$, $10$ (peak power $10^{-7}$ to $10^{-1}$ in one
+background, $\sigma_\zeta=3.6\times10^{-4}$ to $0.36$), four members each, all completed;
+Table~\ref{tab:th1-sweep}, Fig.~\ref{fig:th1-sweep}.
+
+\begin{table}
+\caption{Amplitude sweep of M1 (C32) at $N_f$: paired residual (\ref{eq:paired}) against R0 over all bins
+$|n|\le8$; the full reader's power excess and skewness; and the estimate from the one-patch map on a
+Gaussian field, $\sigma/2\sqrt2$, $\frac58\sigma^2$, $\frac32\sigma$.}\label{tab:th1-sweep}
+\begin{tabular}{llllllllll}
+\hline
+scale & $\sigma_\zeta$ & $\zeta_1$ & $\zeta_{\rm S}$ & $\delta K$ & reader & est. & power${}-1$ & est. & skewness (est.)\\
+\hline
+0.01 & $3.6\times10^{-4}$ & $9.9\times10^{-5}$ & $2.1\times10^{-4}$ & $2.2\times10^{-4}$ & $1.5\times10^{-4}$ & $1.3\times10^{-4}$ & $-5\times10^{-5}$ & $8\times10^{-8}$ & $-0.01\pm0.04$ ($0.00$)\\
+0.3 & $0.0108$ & $1.2\times10^{-4}$ & $3.3\times10^{-3}$ & $3.5\times10^{-3}$ & $3.4\times10^{-3}$ & $3.8\times10^{-3}$ & $-2\times10^{-5}$ & $7\times10^{-5}$ & $+0.01\pm0.04$ ($0.02$)\\
+1 & $0.0360$ & $2.4\times10^{-4}$ & $1.09\times10^{-2}$ & $1.15\times10^{-2}$ & $1.12\times10^{-2}$ & $1.27\times10^{-2}$ & $+5.6\times10^{-4}$ & $8.1\times10^{-4}$ & $+0.04\pm0.05$ ($0.05$)\\
+3.162 & $0.114$ & $7.1\times10^{-4}$ & $3.4\times10^{-2}$ & $3.6\times10^{-2}$ & $3.6\times10^{-2}$ & $4.0\times10^{-2}$ & $+7.0\times10^{-3}$ & $8.1\times10^{-3}$ & $+0.16\pm0.05$ ($0.17$)\\
+10 & $0.360$ & $2.7\times10^{-3}$ & $0.109$ & $0.115$ & $0.130$ & $0.127$ & $+8.3\times10^{-2}$ & $8.1\times10^{-2}$ & $+0.58\pm0.07$ ($0.54$)\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\includegraphics[width=\textwidth]{../th1/fig/sweep_m1c32.png}
+\caption{Amplitude sweep of M1 at $32^3$ (runs C32 of Table~\ref{tab:th1-runs}). Left: paired residual of
+$\zeta_1$ (solid) and $\delta\phi$ (dotted) in the peak bin against $N$. Middle: at $N_f$ per bin, the state
+(solid) and the full reader (dashed). Right: all bins, every variable. The state departs from R0 by
+$3\times10^{-3}$ at peak power $0.1$; the reader, $\zeta_{\rm S}$ and $\delta K$ by $0.11$ to $0.13$.}
+\label{fig:th1-sweep}
+\end{figure}
+
+Mode by mode and in time: (i) the \emph{state} ($\delta\phi$, $\zeta_1$) has
+$r^2=r_0^2+(c\times{\rm scale})^2$ with an amplitude-independent floor $r_0=2.5\times10^{-5}$ ($|n|=2$ to $4$),
+$8\times10^{-5}$ ($|n|=1$), $3.7\times10^{-4}$ ($|n|=8$), and a second-order part $c=2.2\times10^{-4}$, i.e.\
+$6\times10^{-3}\sigma_\zeta$, the same in all bins within 30 per cent; it appears during USR (a transient of
+$2.8\times10^{-3}$ at scale 10 near $N-N_*=0.8$), and is set at the transition, $N-N_*=1.5$ to $3$. It
+never reaches one per cent in this sweep. (ii) The \emph{full reader}, $\zeta_{\rm S}$ and $\delta K$ depart in
+proportion to the amplitude, $0.31$ to $0.36\,\sigma_\zeta$ over all bins, more above the peak than below it
+($0.086$ at $|n|\le2$ against $0.18$ at $|n|=8$ for scale 10): 10 per cent of the amplitude of a mode is
+second order at $\sigma_\zeta\simeq0.29$ (peak power $6\times10^{-2}$), and the \emph{power} of the reader
+exceeds R0 by 1 per cent at $\sigma_\zeta\simeq0.13$ (scale 3.7, peak power $1.4\times10^{-2}$) and by 10 per
+cent at $\sigma_\zeta\simeq0.39$. $\delta K$ and $\zeta_{\rm S}$ leave R0 at the end of USR
+($N-N_*=1.5$ to $2.5$, Fig.~\ref{fig:th1-fields}); the reader is evaluated at $N_f$ only. (iii) The decks of
+the M1 agent at $128^3$ ($P_{\max}=1,2,5,10\times10^{-3}$, each its own background) give the same: state
+$1.5$, $1.8$, $2.2$, $3.5\times10^{-4}$, reader $1.32$, $1.87$, $2.98$, $4.60\times10^{-2}$.
+
+\emph{M0} (\texttt{usr\_stochastic\_draws} at $32^3$, USR from $N-N_*=3.0$ to $6.5$, $N_f=10.06$), four
+members at amplitude $\times0.01$ and $\times1$ ($\sigma_\zeta=6.6\times10^{-4}$ and $0.066$): the paired
+residual of $\zeta_1$ is $3.9$ to $5.2\times10^{-4}$ ($4.76\times10^{-4}$ together) at \emph{both} amplitudes,
+to three digits, with the power ratio $+9.2\times10^{-4}$ in every bin: an amplitude-independent, coherent
+$4.6\times10^{-4}$ difference of the growth through USR between the time step of the members and the
+twin (a floor; a member at half the step would confirm it and was not run). The amplitude-dependent
+part of the state is below $10^{-4}$, and of the reader $4.3\times10^{-4}=6.5\times10^{-3}\sigma_\zeta$; the
+skewness is $+0.024\pm0.014$ (reader), $+0.022$ ($\zeta_1$). At this amplitude M0 is Gaussian in state and
+reader, and R0 describes NR through 3.5 e-folds of USR; the ensemble has $\chi^2=0.88$ per bin and dump,
+largest $|z|=1.9$ (\texttt{fig1\_m0c32\_sc1.png}).
+
+\paragraph*{What disagrees, and why.}
+\begin{enumerate}
+\item \emph{The state is linear; the reader is not.} At every amplitude run, up to peak power $0.1$,
+  the Fourier coefficients of $\delta\phi$ and of $\zeta_1$ on the NR slice follow R0 mode by mode to
+  better than $3\times10^{-3}$, through USR and after it; the second-order part of the state is
+  $6\times10^{-3}\sigma_\zeta$ in M1, fifty times smaller than that of $\zeta$. I predicted $10^{-2}$ to $10^{-1}$
+  at $P_{\max}=10^{-3}$ (second order, $f_{\rm NL}\sigma$) before reading the members and was wrong by two
+  orders. The reason [JUDGEMENT, after the fact]: on geodesic slices the field of a cell evolves, after
+  the window, as its own homogeneous universe; the M1 potential is quadratic through USR and the stage
+  after it (the Wands-dual pair of the M1 build, constant $V''/H^2$), so that evolution is linear in
+  $\delta\phi$ up to the feedback of gravity, of relative order $\epsilon_1\le10^{-3}$. The non-Gaussianity
+  of $\zeta$ at these amplitudes is then almost entirely the non-linearity of the map from $(\phi,\Pi,K)$
+  to $\delta N$. The M0 run does not test this reason (its second order is below the floor at
+  $\sigma_\zeta=0.066$).
+\item \emph{The full reader against its first-order part.} Over $|n|\le16$ the paired residual is
+  $1.32$, $1.87$, $2.98$, $4.60\times10^{-2}$ at $P_{\max}=1,2,5,10\times10^{-3}$ ($128^3$), and the power
+  exceeds R0 by $1.4$, $2.5$, $5.9$, $11.4\times10^{-3}$. With the one-patch map of the M1 agent,
+  $\zeta=-2\ln(1-\zeta_G/2)=\zeta_G+\frac14\zeta_G^2+\frac1{12}\zeta_G^3+\dots$ applied to the Gaussian R0 field,
+  the residual is $\sigma/2\sqrt2$ if all of the quadratic term lies in the band, and the power shift
+  $(\frac18+\frac12)\sigma^2$: $1.44$, $2.03$, $3.21$, $4.75\times10^{-2}$ and $1.0$, $2.1$, $5.2$,
+  $11.3\times10^{-3}$ for the measured $\sigma=0.0406$, $0.0575$, $0.0909$, $0.134$ [ESTIMATE; a tree and
+  one-loop statement that TH-2 owns]. The measured residual is $0.92$ to $0.97$ of the estimate. The
+  one-point skewness of the full reader, $0.081$, $0.105$, $0.155$, $0.211\pm0.014$, against $1.5\sigma=0.061$,
+  $0.086$, $0.136$, $0.201$, and of $\zeta_1$, $0.001\pm0.015$ at $10^{-2}$ (the three single members share a
+  seed and a sample value of $+0.02$).
+\item \emph{$\zeta_{\rm S}$ and $\delta K$ are not linear observables.} Their first-order values are
+  $\mathcal{O}(\epsilon_1)$ of $\mathcal R$ (Sec.~\ref{sec:th1-gauge}), their second-order parts are not suppressed:
+  at $P_{\max}=10^{-3}$ the paired residual is $0.7$ to $2$ per cent per bin after USR, up to $0.67$ in
+  single bins during it, and the ensemble spectrum of $\zeta_{\rm S}$ is $11$ standard errors from R0
+  ($17$ at $10^{-2}$). In slow roll at $\sigma_\zeta=2\times10^{-5}$ both follow R0 to $10^{-5}$. The
+  residual of $\delta K$ after USR equals that of the full reader bin by bin ($6.1$ against $6.0$,
+  $20.6$ against $20.7\times10^{-3}$): $K$ of a cell is the Hubble rate of its separate universe, a
+  non-linear function of the same $\delta N$.
+\item \emph{Numerical floor.} Amplitude-independent residuals, to be subtracted in quadrature from any
+second-order measurement: $3\times10^{-6}$ ($|n|\le3$) to $2.3\times10^{-4}$ ($|n|=8$) in slow roll and
+$2.5\times10^{-5}$ to $3.7\times10^{-4}$ in M1 at $32^3$ with $\Delta t=0.049$; $4.8\times10^{-4}$ in M0;
+and the rounding error under the leading edge of the window (up to $0.15$ of a mode that is $10^{-5}$ of
+its final size). The first-order values of $\zeta_{\rm S}$ and $\delta K$ at amplitude $\times0.01$ are below
+the rounding of $\chi$ and $K$ at early dumps (ensemble $z$ up to $146$): not a physical departure.
+\item \emph{Not run.} The $128^3$ card ensembles of this section (16 members at $P_{\max}=10^{-3}$, the
+  sweep and the other three decks, 13 queue tasks \texttt{30-th1-B*}, \texttt{31-th1-C-*},
+  \texttt{32-th1-D-*}) were enqueued and had no card worker; (b) and (c) therefore rest on $32^3$ ensembles
+  (8 cells per wavelength at the peak) and on single $128^3$ members.
+\end{enumerate}

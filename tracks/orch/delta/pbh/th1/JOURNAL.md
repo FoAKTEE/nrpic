@@ -283,3 +283,99 @@ From entries 6 and 7: resid^2 of zeta_1 at N_f = floor^2 + (c x scale)^2 with fl
   grows as scale^2: 5.6e-4 x scale^2 within a factor 2 (5.6e-3 at 3.162, 5.6e-2 at 10).
 - zeta_S and dK: resid proportional to the scale (7e-5 to 2e-4 at scale 0.01 unless the floor is higher).
 Refuted: zeta_1 resid above 2e-2 at scale 10, or a reader resid that does not grow with the scale.
+
+## Entry 8 (11:50 CST): M0-32 launched (prediction of entry 5 stands, with one addition)
+
+B32 part 2 (`orch-20261204-172228-0419988`, seeds 20270005-12), C32 part 1 (`orch-20261204-173135-82282a9`,
+scales 3.162 and 10) and part 2 (`orch-20261204-174033-d419491`, scales 0.01 and 0.3): all 24 members exit 0.
+Not yet analysed. B32 stops at 12 members (seeds 1-12), not 16: the lane hour is spent on the sweep instead.
+M0-32 now: scales 0.01 and 1, seeds 20270001-4 (scale 0.1 dropped for time). Entry 5's prediction stands
+(scale 0.01: resid of zeta_1, dphi below 1e-2; scale 1: order one after N = 6 or a guard stop). Addition after
+entries 6, 7 [before the run]: M0's potential is an inflection point, not quadratic, so unlike M1 I still
+expect the STATE to leave R0 at scale 1 (power of order one): zeta_1 resid above 0.1 at N_f. If it stays
+below 1e-2 there too, the "quadratic potential" reason of entry 6 is not the reason.
+Incident (mine): stopping my own waiting driver with a pattern match also killed the shell issuing it; only
+my own processes were affected, no run was in progress.
+
+## Entry 9 (12:20 CST): outcomes of B32, C32, M0-32 (analysis run `orch-20261204-180615-8868063`); rule changes
+
+Rule changes received 12:00 and 12:05 (delta/port 67c865014, 92938caf9): no registered run output is deleted;
+`ulimit -c 0` before every run. Done: `th1_reduce.py` no longer deletes dumps (changed before the M0 members
+reached their reduction, so the M0 dumps are on disk; the dumps of run A, B32 and C32 had already been deleted
+by my own reducer before the rule); `th1_ensemble.sh` (used by my 13 queued card tasks) sets `ulimit -c 0` and,
+because kept 128-cell dumps would be about 105 GB against my 50 GB limit, keeps the 30-dump cadence only for
+the first card ensemble (8 GB) and writes 8 dumps for the other twelve (2.3 GB each; 36 GB in all).
+`th1_ens.sh` (processor batches) gets `ulimit -c 0` for any later run; the batches already run did not have it
+(no core file was written: checked below).
+
+All numbers at N_f, 32 cells, bins |n| = 1, 2, 3, 4, 6, 8 (unit shells, the last two are the shells 5-6, 7-8).
+
+**P-TH1-8 (B32, 12 members, runs `orch-20261204-155415-af1bf3b` + `orch-20261204-172228-0419988`):**
+- All exit 0: PASSED. Ensemble dphi, zeta_1: chi^2 per bin-dump 0.97, max |z| 1.9; z at N_f = -0.1, +1.8,
+  +0.6, -0.8, -1.5, +0.2: PASSED (and not refuted).
+- Paired resid of zeta_1: 3.2e-4, 2.8e-4, 2.8e-4, 2.7e-4, 1.7e-4, 3.9e-4 (all bins 2.67e-4). **FAILED**: I
+  predicted 5e-3 to 8e-2, and more at |n| = 1, 2. No enhancement in the weak bins.
+- zeta_S: resid 1.1e-2 over all bins, 40 times that of dphi; ensemble max |z| = 8.3: PASSED ("at least ten
+  times", "the variable where linear theory fails first").
+- Skewness: full reader +0.062 +- 0.019 (predicted 0.05 to 0.08: PASSED), zeta_1 +0.007 +- 0.019 (PASSED).
+  Full reader against first-order transfer: 7.4e-3 to 1.6e-2 per bin, 1.18e-2 together (predicted 0.01 to
+  0.05: PASSED for the total and the bins above |n| = 3, just below at |n| <= 3). Power ratio - 1 = +9.2e-4.
+
+**P-TH1-9 (written before any run): FAILED** for the state: the resid of zeta_1 is not proportional to the
+scale and never reaches 0.1 (2.7e-3 at scale 10). The M0 part FAILED: no order-one resid at scale 1 (I had the
+M0 amplitude wrong: sigma_zeta = 0.066 at scale 1, not order one).
+
+**P-TH1-9b (C32, 4 seeds per scale; runs `orch-20261204-174033-d419491`, `-173135-82282a9`, scale 1 = seeds
+1-4 of B32):**
+
+| scale | sigma_zeta (lin) | zeta_1 resid, all bins | zeta_1 per bin (1, 2, 4, 8) | full reader resid | reader power ratio - 1 | reader skew | zeta_S resid | dK resid |
+|---|---|---|---|---|---|---|---|---|
+| 0.01 | 3.6e-4 | 9.9e-5 | 7.8e-5, 2.5e-5, 2.5e-5, 3.7e-4 | 1.49e-4 | -5e-5 | -0.007 +- 0.045 | 2.1e-4 | 2.2e-4 |
+| 0.3 | 0.0108 | 1.18e-4 | 1.1e-4, 7.3e-5, 7.5e-5, 3.7e-4 | 3.35e-3 | -2e-5 | +0.008 +- 0.045 | 3.3e-3 | 3.5e-3 |
+| 1 | 0.0360 | 2.40e-4 | 2.8e-4, 2.3e-4, 2.4e-4, 3.9e-4 | 1.12e-2 | +5.6e-4 | +0.044 +- 0.045 | 1.09e-2 | 1.15e-2 |
+| 3.162 | 0.1139 | 7.10e-4 | 8.5e-4, 7.3e-4, 7.6e-4, 5.1e-4 | 3.58e-2 | +7.0e-3 | +0.157 +- 0.048 | 3.44e-2 | 3.63e-2 |
+| 10 | 0.360 | 2.73e-3 | 3.0e-3, 2.7e-3, 2.9e-3, 1.9e-3 | 0.130 | +8.3e-2 | +0.58 +- 0.07 | 0.109 | 0.115 |
+
+- "scale 0.01 and 0.3 within a factor 1.5 of the scale-1 value": **FAILED** (factor 2.4 and 2.0 below; per
+  bin |n| = 2, 4 a factor 9). So the 2.4e-4 at scale 1 is NOT all floor: the state has a second-order part,
+  resid^2 = floor^2 + (c scale)^2 with floor 1.0e-4 (2.5e-5 at |n| = 2 to 4, 3.7e-4 at |n| = 8: the time
+  step and the mesh) and c = 2.2e-4 (2.2e-4, 6.9e-4, 2.2e-3 predicted at scales 1, 3.162, 10 against 2.2e-4,
+  7.0e-4, 2.7e-3 after removing the floor). The alternative I wrote down ("falls in proportion to the scale:
+  my reading of entry 6 is wrong") is half right: entry 6's "floor near 1.3e-4" was second order plus floor.
+  The state's second order is c/sigma = 6e-3 sigma_zeta, fifty times below the reader's 0.31 sigma_zeta.
+- First dump, under the window edge, |n| = 8: 0.154, 7.0e-3, 2.0e-3, 1.1e-3, 1.0e-3 at scales 0.01 ... 10.
+  **Neither of my two candidates**: the resid FALLS as the amplitude rises, about as 1/scale: an absolute
+  error (rounding of phi of order one in double precision against a mode amplitude 1e-5 of the final one),
+  with a time-step part of 1e-3 under it. The same explains the 1.9e-2 of run A (smallest amplitude of all).
+- scale 3.162: zeta_1 at the peak bins 7.3e-4 to 8.5e-4, predicted 3e-4 to 6e-4: FAILED by 30 per cent.
+  scale 10: 1.9e-3 to 3.0e-3, predicted 6e-4 to 3e-3: PASSED. All 16 members complete: PASSED. Not refuted
+  (zeta_1 resid at scale 10 is 2.7e-3 < 2e-2).
+- Full reader, all bins: 3.35e-3, 1.12e-2, 3.58e-2, 0.130 against 1.1e-2 x scale = 3.4e-3, 1.1e-2, 3.5e-2,
+  0.11: PASSED (within 30 per cent; 16 per cent above at scale 10). At scale 0.01: 1.5e-4, the floor: PASSED.
+  Power ratio - 1: 7.0e-3 and 8.3e-2 at scales 3.162 and 10 against 5.6e-3 and 5.6e-2: PASSED (factor 2).
+- zeta_S and dK proportional to the scale: PASSED (3.3e-3 ... 0.11; 2.1e-4 at scale 0.01).
+- Estimate from the M1 map zeta = -2 ln(1 - zeta_G/2) on a Gaussian field [ESTIMATE, mine, after the fact]:
+  resid = sigma/(2 sqrt 2) = 3.8e-3, 1.27e-2, 4.03e-2, 0.127; power shift 0.625 sigma^2 = 7e-5, 8.1e-4, 8.1e-3,
+  8.1e-2; skew 1.5 sigma = 0.016, 0.054, 0.171, 0.54. Measured resid is 0.88 to 1.02 of it.
+
+**M0-32 (run `orch-20261204-174919-978c8ef`; scales 0.01 and 1, 4 seeds; tlim 10.5, USR from N = 3.0 to 6.5):**
+- scale 0.01: resid of zeta_1 3.9e-4 (|n| <= 4) to 5.2e-4, all bins 4.76e-4; dphi 1.35e-4: PASSED (< 1e-2).
+  Ensemble chi^2 0.88, max |z| 1.9.
+- scale 1 (sigma_zeta = 0.066): resid of zeta_1 3.9e-4 to 5.2e-4, all bins 4.76e-4: THE SAME as at scale 0.01
+  to three digits. My addition of entry 8 ("above 0.1") FAILED. By the rule I wrote there this does not
+  support the quadratic-potential reason, but the test did not discriminate: with M1's c the second order at
+  sigma = 0.066 would be 4e-4 times (0.066/0.036) = 4e-4, and M0 shows less than 1e-4 of amplitude-dependent
+  part. So the state of M0 is linear to better than 1e-4 at sigma_zeta = 0.066, through 3.5 e-folds of USR.
+- The 4.76e-4 is amplitude independent and coherent (power ratio - 1 = +9.2e-4 = twice the resid, the same in
+  every bin, built between N = 5 and 7.7): a 4.6e-4 difference of the growth through USR between the code's
+  time step and the twin. A floor, to be confirmed by a member at half the time step (not run).
+- Full reader against first order: 4.8e-4 (scale 0.01), 6.4e-4 (scale 1): the reader's own second order at
+  sigma = 0.066 is 4.3e-4 = 6.5e-3 sigma, against 0.31 sigma in M1. Skew of the reader +0.024 +- 0.014, of
+  zeta_1 +0.022. M0 at this amplitude is Gaussian in state and reader.
+- zeta_S and dK at scale 0.01 in both models: the ensemble z is up to 146 (M1) and 33 (M0) at early dumps,
+  where their linear values are below the rounding of chi and K; not a physical departure.
+
+**P-TH1-11 (card decks D at 128 cells)**: not run (no card worker since 09:40); the existing single members
+(entry 6) are the only data: zeta_1 resid 1.5e-4, 1.8e-4, 2.2e-4, 3.5e-4 at P_max = 1, 2, 5, 10 e-3.
+
+Card-hours used by TH-1: 0. Processor: about 4.5 core-hours of lane time in 6 member runs.

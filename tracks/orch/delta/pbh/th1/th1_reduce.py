@@ -9,7 +9,7 @@ phi, Pi, zeta_S = -(1/2) ln chi and K on the wave vectors of the mode set of the
 the box means, and one-point moments.  For the last K dumps (default 2) also the full
 reader zeta of DESIGN (2.1) (Track E's zv_lib.efolds_to_surface per cell, y = Pi/H_loc,
 H_loc = -K/3, end surface phi_e = background 2 e-folds after the dump time).
-Writes MEMBERDIR/th1_modes.npz and deletes the dumps unless --keep.
+Writes MEMBERDIR/th1_modes.npz. The dumps are kept (no file is deleted; rule of 2026-12-04).
 """
 import glob
 import os
@@ -104,7 +104,7 @@ def main():
              reader=np.array(rd_co), reader_mom=np.array(rd_mom),
              reader_time=np.array(rd_t), reader_info=np.array(rd_info),
              **{"c_" + k: v for k, v in co.items()})
-    if not keep:
+    if False:   # rule of 2026-12-04 (delta/port 67c865014): nothing on disk is deleted; dumps stay
         for fn in dumps:
             os.remove(fn)
     print("reduced", mdir, nt, "dumps", n.shape[0], "modes; reader dumps", len(rd_co))
