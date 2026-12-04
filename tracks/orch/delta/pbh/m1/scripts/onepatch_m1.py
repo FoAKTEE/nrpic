@@ -174,18 +174,18 @@ def figures(res, out):
             sel = [u for u in m if u["s1"] > 0.75]
             axs[2].plot([u["s1"] for u in sel], [u["rel"] for u in sel], mk + "-", ms=3, lw=0.7,
                         mfc="none" if nmax == 32 else c, color=c)
-    zz = np.linspace(-0.4, 1.4, 300)
+    zz = np.linspace(-0.4, 1.95, 400)
     axs[1].plot(zz, fmap(zz), color="k", lw=1.0, label=r"$-2\ln(1-\zeta_G/2)$")
     axs[1].plot(zz, zz, color="grey", lw=0.8, ls=":", label="linear")
     axs[1].plot(zz[zz < 0.33], -np.log1p(-3*zz[zz < 0.33])/3, color="grey", lw=0.8, ls="--",
                 label=r"$-\frac{1}{3}\ln(1-3\zeta_G)$")
     axs[0].set_ylim(1e-24, 1)
     axs[0].set_xlabel(r"$(\zeta-\langle\zeta\rangle)/\sigma_{\rm lin}$")
-    axs[0].set_ylabel(r"$P(>)$: points one-patch (3 s.e.), lines: map")
+    axs[0].set_ylabel(r"$P(>)$: points one-patch, lines map")
     axs[0].legend(fontsize=7, title=r"$P_{\max}$ (filled $n_{\max}$=64)")
     axs[1].set_xlabel(r"linear height of the path $\zeta_G = S_1\sigma_{\rm lin}$")
     axs[1].set_ylabel(r"median $\zeta$ of the one-patch paths")
-    axs[1].set_ylim(-0.5, 3.0)
+    axs[1].set_ylim(-0.5, 6.0)
     axs[1].legend(fontsize=7)
     axs[2].axhline(0.0, **fs.THIN)
     axs[2].axhspan(-0.02, 0.02, color="grey", alpha=0.2)
@@ -202,12 +202,17 @@ def main():
     ap.add_argument("--bands", default="32,64")
     ap.add_argument("--n", type=int, default=100000)
     ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--figures-only", default=None, help="a (merged) onepatch_m1.json: only draw the figure")
     ap.add_argument("--nus", default=None, help="tilts, comma separated (default 0,2,4,6,8)")
     ap.add_argument("--kick-at", default="end", choices=("start", "end"))
     ap.add_argument("--results", default=os.path.join(HERE, "..", "results", "m1_build.json"))
     ap.add_argument("--inputs", default=os.path.join(HERE, "..", "inputs"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.figures_only:
+        res = json.load(open(a.figures_only))
+        figures({k: v for k, v in res.items() if k != "nu_c"}, a.out)
+        return
     global NUS, KICK_AT
     if a.nus:
         NUS = [float(x) for x in a.nus.split(",")]
