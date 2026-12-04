@@ -789,3 +789,39 @@ sigma_injected (the json has both).
   tail deficit: a step bias, predicted, measured, removed), 4 (labels), 5 (paper text, entry 12).
 - Still an estimate: nu_c "with the map" (a local map on a mean profile). The residual -0.4 to -1.2 per cent
   of the conditional median is attributed to the bin's mean-median offset by an estimate only.
+
+## Entry 15 (2026-12-04 12:05 CST): third brief (coordinator): the sign of zeta against the screen's twin (I2) and seed -> code -> s end to end; predictions before the runs
+
+**P-M1-14 (I2, the sign).** Member: seed 20261204, P_max = 1e-2, 128^3, last dump of run
+`orch-20261204-135738-3535433`. My mesh zeta_1 = -(1/2) ln(chi/<chi>) - (H/Pi)(phi - <phi>) (delta N of the
+slice's cells to the uniform-field surface, first order). The screen's twin field: `screen.setup(deck,
+mode_file = screen/inputs/m1_p1e-2_n128_Nf.modes, sign = -1, kernel = "one")`, `screen.nu_reference(seed, S)`
+(zeta_twin/sigma on the 128^3 grid), and with `kernel = "gbar", r0 = 0.7225` its nu field. Argument for the
+sign [BACKGROUND]: the code kicks delta Pi by +R Pi_b/H (`kick_pi_fac = pi_sign * alpha * Pi_b / H`,
+`noise_pi_sign = 1`), i.e. delta phi = +R phi_dot/H in the flat-like gauge of the sources, so
+zeta_1 = -H delta phi/phi_dot = -R: the minus sign of DESIGN 3.2.
+Prediction: the correlation coefficient of zeta_1 with the twin field (which carries sign -1) is **+1 up to the
+non-linear part: above +0.98** once the two grids are aligned. Alignment is not known to me in advance (my
+zeta_1 lives at cell centres, the twin's grid is "x_c + j h" at corners; index order of the dump (x, y, z)):
+the script tries the three shifts 0, +h/2, -h/2 of the twin field (a phase in Fourier space) and both index
+orders, reports all, and the largest |rho| decides; the others should be visibly lower (half a cell is a
+phase of pi n/128 per axis: rho about 0.9 for the full band, 0.99 for |n| <= 8) or near 0 (wrong index
+order). Also reported: rho restricted to |n| <= 8, the same for the Cbar_l fields, and s of this seed from
+the mesh against the twin's. Refuted (THE SIGN IS WRONG) if the aligned rho is below -0.98. If |rho| < 0.9 in
+every alignment, the twin's draws are not the code's and the screen is void whatever the sign. For peaks of
+zeta the screen must take the maximum of +Cbar_l[zeta] (kernel 4 j2(k r0) on zeta: positive at a maximum of
+zeta), i.e. of -Cbar_l[R] if zeta = -R.
+
+**P-M1-15 (end to end).** The brief asks to run three screened seeds "only as far as the initial slice, or one
+step" and to compute s from the slice. That cannot work as asked, [VERIFIED in the source,
+`scalar_field_slice.cpp`/`scalar_field_noise.cpp`]: the slice holds only the part of each mode already
+outside the coarse-graining scale at N* (window tanh(5 ln(k_sigma/k)), k_sigma(N*) = 1: half of |n| = 1,
+3e-4 of |n| = 4, nothing of the rest); the other modes enter as sources during the run. So the test is made
+with WHOLE 128^3 members of the processor build (OpenMP build `.work/build_omp_v13`, 16 threads, one rank; the
+deck unchanged but for the seed), read at N_f with my reader: zeta_1 of the last dump, Cbar_l(x; r0) = inverse
+FFT of 4 j2(k r0) zeta_1(k), r0 = 0.7225, s = max over the 128^3 cells / 0.105376, with the sign P-M1-14 finds.
+Seeds: the first of the list in strata [3.0, 3.5), [5.5, 6.0), [6.5, 7.0). Prediction: s_mesh/s_full(strata
+file) = 1.00 +- 0.03 for each (first-order reader on a field whose growing-mode amplitude is linear in the
+draws; the mesh maximum is at cell centres, the screen's at corners: below 1e-3), and the cell of the maximum
+within 2 cells of the recorded one. Refuted by a ratio outside [0.9, 1.1] on any seed, or by a maximum
+elsewhere in the box. Cost [ESTIMATE]: unknown for this build; measured in a 4-cycle debug pass first.
