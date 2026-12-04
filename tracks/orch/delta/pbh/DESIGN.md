@@ -1069,4 +1069,17 @@ The program is written for PRX. What that adds to the PRD-length plan above, and
    (ii) NR differs from the best separate-universe rung (R3 or R4) by more than its interval in the
    amplitude for f_PBH = 1, or agrees at a precision that closes the question; (iii) w_c <= 0.2.
    Otherwise return to the user with the alternative (PRL with a PRD companion).
+10. M1 built and smoke-tested (delta/pbh-m1, merged; m1/JOURNAL.md entry 7.1 lists the design points
+   found wrong). Memory: 128^3 4.0 GB, 256^3 27.4-28.9 GB, 384^3 92-98 GB (one H200; not one
+   A100), 512^3 about 220 GB. Cost: 0.022 card-h per 128^3 member, 0.47 per 256^3 member. The
+   non-linear map for Case I is zeta = -2 ln(1 - zeta_G/2) (one-patch delta N, within about 1 per
+   cent to 10 sigma), not -(1/3) ln(1 - 3 zeta_G); local f_NL = 5/12 at second order. The
+   cutoff-safe collective variable is Cbar_l at r0 k_p = 2.89 (var = 1.11 P_max); the averaged
+   criterion is the stable one (shell criterion with fixed delta_c differs by five decades in Q at
+   1e-2). Gaussian nu_c: 26.5, 18.7, 11.9, 8.4 at P_max = 1e-3, 2e-3, 5e-3, 1e-2 (with the map
+   20.0, 14.2, 9.0, 6.3). Amplitude grid from now on: 1e-3 (linear anchor of the ladder), 2e-3, 5e-3
+   (needs S6), 1e-2, 1.5e-2, 2e-2 (screening reaches the last three); the first production
+   ensembles are the screened strata at 1e-2 and 2e-2 plus unscreened plain members at every
+   amplitude (they also serve the power spectrum and bispectrum, section 15 item 4). Dumps: keep
+   zeta maps and catalogues for every member, raw dumps for every 16th (all dumps about 0.85 TB).
 

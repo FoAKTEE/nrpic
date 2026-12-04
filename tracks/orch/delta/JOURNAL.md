@@ -623,3 +623,30 @@ P-D9c-tri (d) on two nodes; D9(d) after core-v0.14.
   manifest orch-20261204-145522-c7b7ac9. Fixed by resetting that path to HEAD, aborting, and merging
   again (only that manifest differed between the two HEADs; checked). Rule: merges in the main
   checkout are retried after an abort, never committed from a half-updated state.
+
+## 2026-12-04 09:15 CST, entry 31: M1 ready (merged); amplitude reach; one-node A100 lane
+
+- M1 agent (delta/pbh-m1 23997a83f, merged 09c3315f4; its journal m1/JOURNAL.md entries 0-8): decks,
+  tables and mode files for P_max = 1e-3, 2e-3, 5e-3, 1e-2 at 128^3 and 256^3 (MeshBlock 64^3,
+  n_p = 4); background checks pass (|d eta| <= 1.2e-6); one-patch delta N reference with three
+  passing tests (flat-well exact tail to 2.45e-11, fitted rate 2.4644 +- 0.0022 against pi^2/4);
+  smoke members at 128^3 exit 0 (79-89 s, 0.022 card-h, 4.0 GB; normalisation on the mesh 0.9989);
+  256^3 capped at 600 cycles (1.44 s per cycle, 0.47 card-h per member extrapolated, 27.4-28.9 GB;
+  rate prediction 1.6-1.8e7 failed: 1.17e7). Figure fig_onepatch_m1.png looked at: the one-patch
+  medians follow zeta = -2 ln(1 - zeta_G/2) within about 1 per cent (systematically 1 per cent below)
+  out to 10 sigma; P(> 8 sigma_lin) at n_max = 64: 9.7e-14, 6.1e-13, 1.66e-11, 3.66e-10 against
+  6.2e-16 Gaussian. The form -(1/3) ln(1 - 3 zeta_G) of DESIGN section 4 is excluded for Case I.
+  Expanded, the map gives local f_NL = 5/12: a target for TH-2's in-in rung.
+- Reach (the agent's entry 7.1): the real spectrum gives var(Cbar_l(r0 k_p = 2.89)) = 1.11 P_max,
+  so the Gaussian nu_c is 26.5, 18.7, 11.9, 8.4 at the four amplitudes (with the map 20.0, 14.2,
+  9.0, 6.3): only 1e-2 is reachable by seed screening, 5e-3 needs S6, 1e-3 and 2e-3 test the
+  linear chain and the map only. Decision (orchestrator, before P1, to be read by the user): add
+  P_max = 1.5e-2 and 2e-2 (nu_c with map about 4.5 at 2e-2: collapse statistics by screening
+  alone); keep 1e-3 as the linear anchor of the ladder. The 384^3 leg goes to one H200 (92-98 GB;
+  the stochastic source runs on one rank in core-v0.13, DESIGN section 5, D9(d) waits for v0.14).
+- GPU lane: the two-node interactive request (24977570) waited 26 min behind single-card jobs with
+  no start estimate; batch gpuA100x4 projects 2026-12-21. The keeper now reads its lanes from
+  tracks/orch/delta/lanes.conf every loop, and the A100 lane is one node with four cards (members
+  are single-card); keeper restarted (old pid 2423894 killed by pid, new 811455); 24977570 cancelled
+  by id; 24977995 projected 09:54. P-D9c-tri (d), the two-node case, is deferred to a two-node
+  allocation; its watcher was stopped before it ran.
