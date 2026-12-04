@@ -188,3 +188,15 @@ both; (4) the lead's count "278 of 860 face/generic class-shells below |n| = 32 
 (5) the lead's axis/diag ranges of P_E(256)/P_TT(128) to |n|^2 = 1024 (0.947-1.186 and 0.955-1.104) are reproduced
 within 0.01 with my projector, because on axis and body vectors the two projectors coincide. Refuted by (1) or (5)
 deviating by more than 1e-2, or (2) by more than 1e-6 relative.
+- First comparison run E-20261204-135159-f4b8aac (completed): (1) FAILED as written: the lead's class-shell power is
+  not a constant multiple of mine; lead/mine = (2 pi)^3/count exactly on every low class-shell (2.0 for six vectors,
+  0.5 for 24, 0.25 for 48, times 20.67/...): the lead stores the box volume times the MEAN per vector, I store the SUM.
+  No effect on any ratio within a class-shell (all of (b)-(d) are such ratios). (2) HOLDS: (c) deviations agree to
+  1.2e-7 at most (mine 2.3364e-4, 3.9632e-4, -4.1737e-5, -4.0268e-4; lead 2.3364e-4, 3.9633e-4, -4.1722e-5,
+  -4.0279e-4); (d) both n2 = 553 generic. (3) HOLDS: band ratio lead/mine per class-shell 0.987 to 39.2, median 1.29;
+  the 39.2 is n2 = 940 (mine 61.6, lead 2414), so that dip is a property of the continuum projector, not of the pair.
+  (4) HOLDS: O > E on 275 (mine) and 278 (lead) of the 860 face/generic class-shells below |n| = 32. (5) HOLDS:
+  E256/TT128 on axis 0.94697-1.18561 (mine) against 0.94698-1.18574 (lead), body 0.95467-1.10343 against
+  0.95467-1.10348; largest difference 1.3e-4. The projector-dependence numbers and the E-bump bins of that run used
+  the wrong normalisation and are not used; the script now compares per-vector means (lead / (2 pi)^3, mine / count)
+  and is rerun. Prediction for the rerun: low-shell per-vector ratios 1 within 1e-3; (2)-(5) unchanged.

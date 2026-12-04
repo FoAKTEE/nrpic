@@ -13,6 +13,16 @@ import sys
 import numpy as np
 
 LEAD_CLS = {"axis": "axis", "diag": "body", "face": "face", "generic": "generic"}
+VOL = (2*np.pi)**3     # the lead's class-shell power is VOL times the mean per vector (found in run
+                       # E-20261204-135159-f4b8aac: lead/mine = VOL/count on every class-shell)
+
+
+def pv_mine(r, key, cnt="count"):
+    return r[key]/r[cnt]
+
+
+def pv_lead(l, key):
+    return l[key]/VOL
 
 
 def lead_rows(d):
@@ -43,9 +53,10 @@ def main():
     res["n_common_class_shells"] = len(keys)
     # (1) normalisation on |n|^2 <= 16
     low = [k for k in keys if k[0] <= 16]
-    fE = np.array([L[k]["PE"]/mine[k]["tt_E"] for k in low])
-    fR = np.array([L[k]["Pref"]/mine[k]["tt_one"] for k in low if "Pref" in L[k]])
-    fO = np.array([L[k]["PO"]/mine[k]["tt_O"] for k in low])
+    fE = np.array([pv_lead(L[k], "PE")/pv_mine(mine[k], "tt_E") for k in low])
+    fR = np.array([pv_lead(L[k], "Pref")/pv_mine(mine[k], "tt_one", "count128") for k in low
+                   if "Pref" in L[k]])
+    fO = np.array([pv_lead(L[k], "PO")/pv_mine(mine[k], "tt_O") for k in low])
     res["norm_E_low"] = dict(median=float(np.median(fE)), maxdev=float(np.abs(fE/np.median(fE) - 1).max()))
     res["norm_ref_low"] = dict(median=float(np.median(fR)), maxdev=float(np.abs(fR/np.median(fR) - 1).max()))
     res["norm_O_low"] = dict(median=float(np.median(fO)), maxdev=float(np.abs(fO/np.median(fO) - 1).max()))
@@ -83,7 +94,8 @@ def main():
     for nm, lk, mk, f in (("E", "PE", "tt_E", res["norm_E_low"]["median"]),
                           ("O", "PO", "tt_O", res["norm_O_low"]["median"]),
                           ("ref", "Pref", "tt_one", res["norm_ref_low"]["median"])):
-        q = np.array([L[k][lk]/mine[k][mk]/f for k in band])
+        cn = "count128" if mk == "tt_one" else "count"
+        q = np.array([pv_lead(L[k], lk)/pv_mine(mine[k], mk, cn)/f for k in band])
         res["band_projector"][nm] = dict(min=float(q.min()), median=float(np.median(q)),
                                          max=float(q.max()))
     # (5) axis/body E256/TT128 to n2 <= 1024
@@ -104,8 +116,8 @@ def main():
         for grp, cl in (("fg", ("face", "generic")), ("ab", ("axis", "body"))):
             sel = [k for k in keys if k[1] in cl and lo**2 < k[0] <= (lo + 2)**2]
             if sel:
-                row[grp + "_mine"] = float(np.median([mine[k]["tt_E"]/mine[k]["count"] for k in sel]))
-                row[grp + "_lead"] = float(np.median([L[k]["PE"]/L[k]["count"] for k in sel])
+                row[grp + "_mine"] = float(np.median([pv_mine(mine[k], "tt_E") for k in sel]))
+                row[grp + "_lead"] = float(np.median([pv_lead(L[k], "PE") for k in sel])
                                            / res["norm_E_low"]["median"])
         bump.append(row)
     res["E_per_vector_bins"] = bump
@@ -132,7 +144,8 @@ def figure(mine, L, keys, res, path):
     for nm, lk, mk, col in (("E", "PE", "tt_E", fs.PAL["blue"]), ("O", "PO", "tt_O", fs.PAL["red"]),
                             ("TT128", "Pref", "tt_one", fs.PAL["yellow"])):
         f = res[{"E": "norm_E_low", "O": "norm_O_low", "TT128": "norm_ref_low"}[nm]]["median"]
-        q = np.array([L[k][lk]/mine[k][mk]/f for k in sel])
+        cn = "count128" if mk == "tt_one" else "count"
+        q = np.array([pv_lead(L[k], lk)/pv_mine(mine[k], mk, cn)/f for k in sel])
         ax.semilogy(x[fg], q[fg], "o", ms=2, color=col, alpha=0.5, label=nm + " (face/generic)")
         ax.semilogy(x[~fg], q[~fg], "^", ms=3, color="k", alpha=0.6,
                     label="axis/body (all three)" if nm == "E" else None)
