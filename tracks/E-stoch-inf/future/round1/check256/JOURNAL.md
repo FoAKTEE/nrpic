@@ -215,3 +215,12 @@ deviating by more than 1e-2, or (2) by more than 1e-6 relative.
   median within 0.9-1.1 (my figure of run E-20261204-134902-94ecb55, bottom left, already shows the points near 1).
   Refuted by a median outside 0.5-2. Also the like-for-like 128^3 crossover (first face/generic class-shell with
   A128 > B128): expected near |n| = 11-13.
+- Run E-20261204-135407-5576c26 (completed; `fig_compare_lead.png` looked at): HOLDS. E256/B128 on face/generic
+  class-shells: |n| <= 10 median 0.994 (p10-p90 0.975-1.008, 82 class-shells); 10-20 median 0.984 (0.954-1.014, 254);
+  20-32 median 0.986 (0.949-1.018, min 0.774, max 1.078, 524). Axis/body: 1.001, 0.987, 1.007 (15, 16, 19
+  class-shells; p10-p90 at most 0.816-1.121). So E on face/generic to |n| = 32 is the mesh-converged second-order part
+  (a second-order leak would differ by about 1e3 between the meshes). Like-for-like 128^3 crossover (first face/generic
+  class-shell with A128 > B128): n2 = 130, |n| = 11.40; the 256^3 one is 23.52, a factor 2.06.
+- Prediction for the last comparison run (adds one statistic): if the lead's "bump" were a sub-population of
+  face/generic class-shells at |n| 20-32 with high E, some class-shells would lie above 3 times the median of their
+  2-wide |n| bin; I expect none (the medians fall monotonically and E256/B128 has p90 1.02).

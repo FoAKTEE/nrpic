@@ -132,6 +132,16 @@ def main():
                 res[f"E256_over_B128_{grp}_{lo}_{hi}"] = dict(
                     n=len(q), median=float(np.median(q)), p10=float(np.percentile(q, 10)),
                     p90=float(np.percentile(q, 90)), min=float(q.min()), max=float(q.max()))
+    # outliers of E per vector on face/generic 20 < |n| <= 32 against the median of their 2-wide bin
+    outl = []
+    for lo in range(20, 32, 2):
+        sel = [k for k in fg if lo**2 < k[0] <= (lo + 2)**2]
+        med = np.median([pv_mine(mine[k], "tt_E") for k in sel])
+        outl += [pv_mine(mine[k], "tt_E")/med for k in sel]
+    outl = np.array(outl)
+    res["E_fg_20_32_over_bin_median"] = dict(n=len(outl), max=float(outl.max()), min=float(outl.min()),
+                                             n_above_3=int((outl > 3).sum()),
+                                             n_above_2=int((outl > 2).sum()))
     # like-for-like crossover at 128^3: first face/generic class-shell with A128 > B128
     first128 = next((k for k in fg if mine[k].get("tt_A", 0) > mine[k].get("tt_B", np.inf)), None)
     res["first_A128_gt_B128_face_generic"] = None if first128 is None else dict(
