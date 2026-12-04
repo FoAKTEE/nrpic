@@ -85,7 +85,7 @@ def test_model_averages_flat_spectrum():
     assert np.allclose(m["t_equil"], 3.6 * 4.0)          # equals the local template for a flat spectrum
     f = lambda k1, k2, k3: k1 * k2 * k3
     avg, cnt = grid.template_average(f)
-    assert np.allclose(cnt, grid.ntri)
+    assert np.allclose(cnt, grid.ntri * 6.0 / grid.sym)      # every ordering of the three shells is visited
 
 
 def test_template_average_matches_separable():

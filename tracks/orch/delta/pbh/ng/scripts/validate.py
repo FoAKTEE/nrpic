@@ -78,8 +78,9 @@ def main():
              ntri=grid.ntri, edges2=grid.edges2, p_input=pfine, neff=grid.neff, nmodes=grid.nmodes)
     js = analyse(grid, pfine, kp, fnls, pf, bs, mo)
     js["case"], js["members"], js["n"], js["seconds"] = a.case, a.members, a.n, time.time() - t0
-    json.dump(js, open(os.path.join(a.out, f"validate_{tag}.json"), "w"), indent=1, default=float)
-    print(json.dumps(js["summary"], indent=1, default=float))
+    json.dump(js, open(os.path.join(a.out, f"validate_{tag}.json"), "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o))
+    print(json.dumps(js["summary"], indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o)))
+    print("sigma1", js["sigma1_local_unbinned"], js["sigma1_local_binned"], js["sigma1_equil_binned"], "seconds", js["seconds"])
 
 
 def analyse(grid, pfine, kp, fnls, pf, bs, mo):
