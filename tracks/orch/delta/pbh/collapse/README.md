@@ -118,6 +118,15 @@ gives c = 2/(3w+5); the homogeneous solution decays as a^-3.)
 (For dust the coefficient is 4/5, the number Track A quotes from arXiv:2609.14218 for the part its file
 format cannot carry, `periodic_threshold/scripts/make_peak_ic.py` docstring.)
 
+**Conformal factor at the same order (added 2026-12-04, JOURNAL entry 5; it was missing in the first
+version of these notes and the linear check found it).** On K = -3H with zero shift,
+d_t ln sqrt(gamma) = -alpha K, so the conformal exponent obeys d_t zeta_tot = H (alpha - 1) = -H delta_CMC/2
+with the lapse of that slice; delta_CMC grows as a^2, hence
+
+    zeta_tot = zeta - delta_CMC / 4                      (radiation;  -delta_CMC/(3(1+w)) in general),         (C.2b)
+
+gamma_ij = a^2 e^{2 zeta_tot}(delta_ij + h_ij), with delta_CMC from (C.3) at leading order.
+
 **Density, from the Hamiltonian constraint** R + (2/3)K^2 - A_ij A^ij = 16 pi E:
 
     delta_CMC = R/(6H^2) = -(1/3) e^{-2 zeta} (2 lap zeta + |grad zeta|^2)/(aH)^2 = -(4/3) Psi^-5 lap Psi /(aH)^2 ,  Psi = e^{zeta/2}.   (C.3)
@@ -161,12 +170,17 @@ read off the sources:
 6. alpha = 1, beta^i = 0 on the initial slice.
 
 No elliptic solve, so no integrability condition on the torus and no restriction to conformal flatness.
-The error of the data is the next order of the expansion, O(eps_i^4) relative to the leading terms; it
-appears as a decaying mode and is measured by repeating a run at two eps_i.
+The error of the data is the next order of the expansion. Measured against the exact linear growing mode
+on uniform-expansion slices (JOURNAL entries 4 (ii), 5, 7; x = k/(aH) at the start): the momentum density
+is off by (4/15) x^2 in relative terms for every variant (the next order of A_ij is not in the data); the
+density by x^2/9 without any metric correction, x^2/6 with h_ij alone, and by O(x^4) with h_ij and (C.2b).
+The difference is a decaying mode and is measured in a run by repeating it at two eps_i.
 
 **If C1 were restricted to the conformally flat format** (psi, K, Ahat_ij as `NRCOSMO1`, plus the fluid):
 drop h_ij, keep steps 3 to 6. The constraints still hold exactly; the data differ from the growing mode at
-O(eps_i^2) instead of O(eps_i^4). Usable as a first step and as a control.
+relative O(eps_i^2) in the density as well (coefficient 1/9 for a linear wave). Usable as a first step and
+as a control; (C.2b) alone can be kept in that format, since it only changes psi, and by the same linear
+algebra it leaves -x^2/18 (derived, not run).
 
 ### 3.4 Where to start, and what the box is
 

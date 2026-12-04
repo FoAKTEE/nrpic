@@ -263,3 +263,35 @@ matters for the first steps of a collapse run. It sets a requirement for C1/V3: 
 refined (or the map band limit lowered) until the shortest wavelength carried has at least ~8 to 12 points,
 not 4. This is a property of any data on that mesh, so it goes in the report as a requirement, not as a
 failure of the writer.
+
+## 2026-12-04 10:11 CST, entry 7: outcome of P-ID-b2, P-ID-c, a1/a2 with the trace term; prediction P-ID-d
+
+Run orch-20261204-155749-8b3f79b (processors, 8 cores, 11.5 min; code at 9ff58f770). Figures
+`fig/fig_id_linear.png`, `fig/fig_id_sphere.png`, `fig/fig_id_real.png` (all three looked at).
+
+| Clause | Outcome |
+|---|---|
+| P-ID-b2, density has no x^2 term | HOLDS. (data/exact - 1)/x^2 = 1.6e-4, -5e-5, -1.6e-4, -6.3e-4 at x = 0.025, 0.05, 0.1, 0.2 (bound 0.01); the deviation is -0.0157 x^4 (-2.5e-5 at x = 0.2, -6.2e-3 at x = 0.8). At x = 0.025 it is at the rounding of a 1e-6 amplitude. |
+| P-ID-b2, momentum coefficient 4/15 within 5 per cent | HOLDS: 0.2667 to 0.2677 for x <= 0.2, the same for all three orders. |
+| P-ID-b2, h and cf unchanged | HOLDS: 0.1667 and 0.1111 as in entry 5. |
+| a1 with the new full | 64^3: 2.8e-13 and 3.5e-13; 48^3: 9.9e-10 and 2.5e-9. As before. |
+| a2 with the new full | native 2.67e-3 (still above the 1e-3 bound: the same failed clause) and 8.9e-4; 192^3: 2.21e-5 and 5.4e-6; fourth-order differences 0.078 and 0.050 native, 0.018 and 0.011 on 192^3. The trace term changes nothing at this level. E/rho_b in [0.985, 1.006]. |
+| P-ID-c, C recovered within 1e-2 C_m (q = 0.5, 1), 3e-2 C_m (q = 3) out to 2 r_m | HOLDS: worst deviation from the input 6.7e-3, 2.5e-3, 7.3e-3 of C_m over the three start times. |
+| P-ID-c, position of the maximum within 1 per cent | HOLDS: r_m recovered as 1.000 (search step 0.001) in all 18 cases; C at r_m = 0.4567 to 0.4568, 0.4889 to 0.4892, 0.5525 to 0.5531. |
+| P-ID-c, error falls by 3 to 5 between 1/(H r_m) = 0.1 and 0.05 | **FAILS for q = 0.5 and 1** (ratios 0.89, 0.99), holds for q = 3 (3.6). The worst deviation is not the expansion error: it sits at r < 0.2 r_m, is the same for the conformally flat data (which have no such error by construction, since their Hamiltonian constraint is the compaction identity) and does not move with the start time. It is the floor of the measurement on a 128^3 mesh with 14 points per r_m. Away from the centre the expected term is there and visible in the figure: at r = r_m the deviation of the full data is 5.2e-4, 1.3e-4, 3e-5 C_m-units for q = 1 (C at r_m 0.48892, 0.48912, 0.48917 against 0.48919), a factor 4 per halving, as an O(x^2) term must. |
+
+Not predicted, and it matters for V2: **the q = 0.5 profile is not smooth and its spectral data are poor.**
+Independent-checker residuals at 128^3, box 9.2 r_m: q = 1: 3e-7 and 7e-7; q = 3: 1e-9 and 2e-9;
+q = 0.5: 2 to 3 per cent (Hamiltonian) and 9 per cent (momentum). Also for q = 0.5 the +-1 image sum is not
+enough (C from the periodic zeta differs from the input by 1.8e-3 C_m; 5e-10 for q = 1).
+
+**P-ID-d (before the run).** Two candidate causes for q = 0.5. (1) The centre: C contains R^(2q+2) = R^3,
+so zeta has an r^3 term, its third derivatives jump at the origin, and D^j A_ij and the second derivatives
+of h_ij (order 1/r) are singular there. (2) The image sum cut at +-1 box leaves a slope jump of order
+C(8.7 R_m) ~ 1e-5 on the box faces. My guess is (1). Run: q = 0.5 at C_m = delta_c, 1/(H r_m) = 0.05, box
+9.2 r_m, images 1 and 3, meshes 96, 128, 192, orders full and cf. Prediction: images 3 against 1 changes
+both residuals by less than a factor 2; with mesh size they fall only algebraically (less than a factor
+10 from 96 to 192, i.e. slower than third order); the conformally flat data have a Hamiltonian residual
+at least 10 times smaller than the full data (no second derivatives of h_ij) but a similar momentum
+residual. Refuted (cause is (2)) if three images lower the residuals by more than 10. For comparison the
+same at q = 0.75 (R^3.5: one more half power) should be at least 5 times better than q = 0.5 at 128^3.
