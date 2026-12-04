@@ -1,10 +1,12 @@
 # Interface: the scalar field and its stochastic sources on several MPI ranks
 
-Owner: core (branch `core/sf-mpi`, source item S1 of `coord/PLAN-cluster-stochastic-inflation.md`
-section 5, decision 0085 item 3(a), batch 74, 2026-12-03). For Track E (boxes larger than one
-card: programmes P2 and P3 of the plan). Journal with the design, the predictions and the
-outcomes: `tracks/core/JOURNAL-sf-mpi.md`. Base: release `core-v0.13`. Not released: scouting
-executables under `scratch/core/exe/core_sf-mpi/` (READY there).
+Owner: core. RELEASED in `core-v0.14` (batch 75, 2026-12-04; `tracks/core/RELEASE-v0.14.md`, changelog section
+core-v0.14): branch `core/sf-mpi` (source item S1 of `coord/PLAN-cluster-stochastic-inflation.md` section 5,
+decision 0085 item 3(a), batch 74) merged into `core/nrpic` at 1dd5d86ce, athenak/src tree 69166a4d. For Track E
+(boxes larger than one card: programmes P2 and P3 of the plan; on Delta, decision 0087 item 3, every box above
+about 38 GB on one A100 of 40 GB). Journal with the design, the predictions and the outcomes:
+`tracks/core/JOURNAL-sf-mpi.md` (entries 1 to 7). Executables: `scratch/core/exe/core_nrpic_v14/` (READY there;
+its texts also under `tracks/core/analysis/release_v14/`).
 
 Labels: [VERIFIED] read in the source of this branch or measured in a registered run (run id
 given); [JUDGEMENT] a design choice; [TO VERIFY] not checked.
@@ -77,8 +79,8 @@ What this gives and what it does not [VERIFIED where a run is named in section 6
   `noise_mode_eq = mesh`, `noise_level = 2`.
 
 The same order on a card: the three inner levels are loops inside kernels, so a card forms the
-sums in the order of the processors. That two ranks sharing one card write the bytes of one
-rank on the card is clause K1 of the card check (section 7), not yet run.
+sums in the order of the processors. Two ranks sharing one card write the bytes of one rank on
+the card: clause K1 of the card check held (section 7).
 
 ## 4. What stops on several ranks (message at start-up)
 
@@ -171,7 +173,7 @@ ordered` unless "legacy" is said. Script `tracks/core/analysis/sf_mpi/t_mpi.py`,
 - None of this touches the statement that matters for several ranks: N ranks and one rank with
   `box_sums = ordered` write the same bytes.
 
-## 7. Card check (one queue entry, pending)
+## 7. Card check q0176: held as written
 
 `tracks/core/analysis/sf_mpi/card.list`, queue entry q0176 (label `core-sfmpi-card`, priority
 2, 0.2 card-hours asked): three decks (SR1 slow-roll level 1, US0 inflection level 0, UT0
@@ -183,6 +185,14 @@ of the two yardsticks (step changed by 1e-12; processor build without contractio
 floor 1e-13 of the rms; K3 status 0. Amended before the card ran (journal entry 5): at the slice of the twins Y1 is zero and Y2 is 3.3e-12 to 8.0e-10 of the rms, below one unit in the last place of phi (about 8e-10 of its rms), so `card_judge.py` reports K2 as written and with an absolute floor of 4 x 2^-52 max|field| beside it. Twins and yardsticks: run core-20261204-003028-84f2121. Judge:
 `card_judge.py <card run dir> scratch/core/core-20261204-003028-84f2121 <out>`.
 
+Outcome (batch 75; card run core-20261204-013510-aa2eb3b, job 6177, 30 s of card; judged by run
+core-20261204-114835-c4949e4, figure `fig_card.png` looked at) [VERIFIED]: every clause holds AS
+WRITTEN; no standing rule was needed. K1: two ranks on the card write the 8 (SR1, US0) and 12 (UT0)
+files of one rank byte for byte. K2: 72 of 72 field parts and every history column within ten
+times the larger yardstick; at the slice the card equals the processor twin bit for bit in SR1 and
+US0 (UT0: gxx 4.0e-10 of the rms against Y2 = 8.1e-10); after 50 steps D/Y from 0.0013 to 1.11
+(fields) and at most 1.75 (history columns, US0 `.sf.con.hst` column 14). K3: six runs status 0.
+
 Several CARDS (one rank per card) are tested by nobody: the partition gives this program one
 card per job. The MPI card build exists and links (section 9); the exchange of device buffers
 between two cards was exercised by the particle package on Z4c (job 4733, `mpi.md` section 8),
@@ -193,7 +203,7 @@ not with the scalar field.
 - More than 8 ranks; more than 64 MeshBlocks; meshes above 64 cells on several ranks; a run on
   several NODES (every test is one node: the lockstep check for mixed processors has never
   fired and never been made to fire).
-- Several cards. Two ranks on one card: entered, not run (section 7).
+- Several CARDS (one rank per card): tested by nobody. Two ranks sharing one card: held (section 7).
 - On several ranks, run by nobody: `potential = table`, three and four fields, `noise_tensor_mode_eq
   = lattice`, `noise_draws = equal`, the lean dump `dump_vars`, `dump_magnitudes`, layout
   `NRSFDMP1`, the `<z4c_guard>` stop (its record is that of rank 0), a restart on the signal.
@@ -217,11 +227,13 @@ not with the scalar field.
 - Example decks: `problems/scalar/sr_stochastic_mpi.athinput` (64 cells in eight MeshBlocks of
   32^3, level 1), `problems/scalar/usr_stochastic_tensor_draws_mpi.athinput` (32 cells, both
   sectors, two draws).
-- `scratch/core/exe/core_sf-mpi/`: `athena_cpu` (serial), `athena_cpu_mpi`, `athena_gpu` (card,
-  no MPI), `athena_gpu_mpi` (card with MPI: the machine's Open MPI 5.0.1 is built with CUDA
-  support and the card build with `-DAthena_ENABLE_MPI=ON` compiles and links against it
-  [VERIFIED: build of this session]; run on a card by nobody yet), `athena_gpu_ranks.sh` (N
-  ranks on one card for a batch list), COMMIT, SHA256SUMS, READY, examples.
+- Release executables `scratch/core/exe/core_nrpic_v14/` (READY, COMMIT, SHA256SUMS; texts also in
+  `tracks/core/analysis/release_v14/`): `athena_cpu` (serial; the byte reference), `athena_cpu_mpi`,
+  `athena_cpu_omp` (threaded, run in no test), `athena_gpu_mpi` (card with MPI: the machine's Open MPI 5.0.1
+  with CUDA support; the executable of the card check q0176, one and two ranks on one card), `athena_gpu`
+  (card without MPI, one rank only, same tree; run in no test of this release), `athena_gpu_ranks.sh` (N
+  ranks sharing ONE card in a batch list; give its line `sfmpi_np=N`). The branch's scouting executables
+  `scratch/core/exe/core_sf-mpi/` stay as they were.
 - Cost on processors (64 cells in 64 MeshBlocks of 16^3, 50 steps, one run at a time, machine
   shared): wall time of 20 steps 402 s on 1 rank, 205 s on 2, 101 s on 4, 70 s on 6 (speed-up 1.96, 3.99, 5.74); 8 ranks pinned to 6 cores 108 s (not a scaling point); run core-20261204-004225-b52fb4d. Each stage does one gather of the per-MeshBlock sums (eight numbers per MeshBlock) and the ghost exchange of 64 MeshBlocks of 16^3 with four ghost layers (the ghost layers hold 2.4 times the cells of the interior): the exchange, not the sums, is what a larger MeshBlock would cut.
 
