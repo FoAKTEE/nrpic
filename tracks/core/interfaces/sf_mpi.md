@@ -148,6 +148,11 @@ ordered` unless "legacy" is said. Script `tracks/core/analysis/sf_mpi/t_mpi.py`,
 | an evolving lapse (`sr_stochastic_gauge`, `lapse_harmonic = 0.05`, level 0), 50 steps: 4 ranks against one rank, and against the LEGACY run with the yardsticks | every file identical and within the yardsticks; lapse between 1.568339 and 1.568340 at the end; D = 5.3e-07 of the rms, largest D/Y 0.71 | core-20261204-010707-12b191e |
 | wall time, 64 cells in 64 MeshBlocks, 20 steps, one run at a time | 402, 205, 101, 70 s on 1, 2, 4, 6 ranks; speed-up 1.96, 3.99, 5.74 | core-20261204-004225-b52fb4d |
 
+Release tests of the merged tree (batch 75, `tracks/core/RELEASE-v0.14.md`): the merged serial build writes the bytes
+of core-v0.13 (75 of 75, run core-20261204-115541-61a0cc9; 180 of 180, core-20261204-120457-48946e9); the byte,
+restart, pair, draws, sectors and stops groups at 32 cells with the merged builds repeat every identity above
+(core-20261204-121624-19135a5), and the merged MPI build writes the bytes of the branch's MPI build (160 files).
+
 ### 6.1 What failed as written, and why [VERIFIED by the runs named]
 
 - Prediction "at noise level 0 with geodesic slicing N ranks equal the LEGACY one-rank run bit for bit":

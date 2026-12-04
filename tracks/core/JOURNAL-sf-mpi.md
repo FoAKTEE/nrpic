@@ -341,3 +341,18 @@ meshes on several ranks (stopped); the options listed in section 8 of the interf
 nobody; a ruling on the absolute floor (entries 4, 5); the guard's record on several ranks
 (`guard.txt` holds the counts of rank 0); `tracks/core/STATUS.md` and `HANDOFF.md` are the lead's
 on `core/nrpic` and are not touched from this branch.
+
+## Entry 7 (2026-12-04 03:49 PST, release session of batch 75, written on core/nrpic after the merge): the card check q0176
+
+Card run core-20261204-013510-aa2eb3b (job 6177, 30 s on one A100) judged with `card_judge.py` (run
+core-20261204-114835-c4949e4) against the twins and yardsticks of core-20261204-003028-84f2121. **K1, K2, K3 held as
+written** (prediction and judging rule in `tracks/core/JOURNAL.md`, batch 75, written before the judge ran):
+- K1: two ranks sharing the card write the 8 (SR1, US0) and 12 (UT0) files of one rank byte for byte.
+- K2: 72 of 72 field parts and every history column within ten times the larger yardstick. At the slice the card
+  equals the processor twin bit for bit in SR1 and US0; UT0 gxx 4.0e-10 of the rms against Y2 = 8.1e-10. After 50
+  steps D/Y 0.0013 to 1.11 (fields), at most 1.75 (US0 `.sf.con.hst` column 14). The amended floor of entry 5 was
+  not needed by any part.
+- K3: six runs status 0.
+Entry 5's worry (Pi, gxx, Axx at the slice exceeding 4 ulp because the card's sine and cosine tables differ) did
+not materialise: the slice is the processor's to the bit in two of three decks. Released in core-v0.14
+(`tracks/core/RELEASE-v0.14.md`).
