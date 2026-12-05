@@ -1,0 +1,27 @@
+1bf92df8f98b6f5c1e630c6ba472a00db36d69c9
+release core-v0.12 (source tree of branch core/multi-field at 1bf92df8, merged into core/nrpic
+at b1947f42; git diff 1bf92df8 b1947f42 -- athenak python problems docs is empty; -- scripts
+holds only scripts/submit_chain.sh and scripts/tests/test_keep_rst.py, the retention option
+KEEP_RST of core/nrpic, which no executable reads).
+HEAD of core/nrpic at publication: 84ff47a7512804931021cec7120bdd4eaed4dd8b
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+  athena_cpu      serial: JOBS=3 scripts/build_cpu.sh in the trial-merge clone
+                  scratch/core/tmp/trial_v012 (commit fdbcaf36, athenak/ tree f526b49f, the same as
+                  the merge's), .work/build_cpu_v12rc, 2026-12-01 21:10Z (batch 52; g++ 11.4.0, Kokkos
+                  Serial, -O2 -g). The build of R12 and R12m (byte regression 75 of 75 against
+                  core-v0.11, runs core-20261201-211748-585fb5d and core-20261202-071342-dd86d31), T12 (scalar-field
+                  decks, 180 files, core-20261201-212314-caf3ac2), M12, B12 and B12m (the branch's
+                  tests on two, three and four fields), Q12 and Q12m (restart_test.py ALL OK).
+  athena_cpu_mpi  JOBS=2 CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" scripts/build_cpu.sh in the same clone,
+                  .work/build_cpu_mpi_v12rc, 2026-12-02 05:43Z (batch 55). Smoke test MP12, run
+                  core-20261202-055328-8f4cd8d: one rank writes the 17 output files of athena_cpu
+                  byte for byte; two ranks equal one rank (0.0).
+  athena_gpu      copy of scratch/core/exe/core_multi-field/athena_gpu (scripts/build_gpu.sh in
+                  wt/core-s8, source 1bf92df8; nvcc CUDA 12.6, host g++ 11.4.0, one A100): the
+                  executable of the card check q0145, run core-20261202-042915-2bbc068 (job 6045):
+                  CARD CHECK PASS with clause K3c failed as written and restated by decision 0068
+                  item 3 (judged by core-20261202-071225-1ac5d04; tracks/core/RELEASE-v0.12.md).
+  athena_cpu_omp  threaded: JOBS=3 scripts/build_cpu_omp.sh in the same clone, .work/build_omp_v12rc,
+                  2026-12-02 05:43Z (batch 55; Kokkos OpenMP). Compiled from the same tree; run in no
+                  test of this release (the threaded build is not a byte reference).
+published 2026-12-02 by the lead of core (batch 58, session core-lead-58)

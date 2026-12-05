@@ -1,0 +1,167 @@
+READY of core_nrpic_v07: release candidate core-v0.7, release core-v0.6 with four more
+source branches of core merged on core/nrpic (noise-level2, step-limit, gauge-2,
+clump-table). Written 2026-11-25 UTC (2026-11-24 PST) by the lead of core.
+Record of the release: tracks/core/RELEASE-v0.7.md and tracks/core/CHANGELOG.md (section
+core-v0.7) on branch core/nrpic; predictions and outcomes: tracks/core/JOURNAL.md (entry
+of 2026-11-25T02:12Z). The READY of every merged branch is copied into branches/ here:
+it has the full description of the options, the choice of their values and the tests of
+the work package; this file is the list. Everything of release core-v0.6 is here
+unchanged (its options: scratch/core/exe/core_nrpic_v06/READY).
+
+FILES
+  athena_cpu      processor executable, one core (scripts/build_cpu.sh: Kokkos Serial,
+                  g++ 11.4.0, -O2 -g): the reference for byte comparisons
+  athena_gpu      card executable (scripts/build_gpu.sh: CUDA 12.6, one A100, no MPI)
+  athena_cpu_omp  THREADED processor executable (scripts/build_cpu_omp.sh: Kokkos
+                  OpenMP, -O3 -DNDEBUG -g); start it with scripts/cpu_run.sh
+  athena_cpu_mpi  processor executable WITH MPI (Open MPI 5.0.1 of
+                  /home/emost/codes/openmpi); started without mpirun it is a one-rank run
+  COMMIT          source commit (5f75e5b9) and how the builds were made
+  SHA256SUMS      checksums of the four executables (sha256sum -c SHA256SUMS)
+  branches/       READY.noise-level2, READY.step-limit, READY.gauge-2, READY.clump-table
+                  as published by the branches
+
+STATUS
+  athena_cpu      TESTED: byte regression against release core-v0.6 on the twelve
+                  set-ups of wave 1 with every new option absent (PASS, 75 of 75 items
+                  identical, run core-20261125-023046-30aba6c); one example per merged
+                  branch against the executable the branch published, and the first
+                  pass of lapse_leak against release core-v0.6 (65 of 65 files
+                  identical in five cases); the two combinations the merge creates;
+                  the stop on SIGTERM (term_test.py S1, S2) and the chain script (58
+                  checks): QUICK PASS, run core-20261125-023641-7a1c47d.
+  athena_cpu_mpi  TESTED on one rank only: started without mpirun it gives the bytes
+                  of release core-v0.6 on the twelve set-ups (75 of 75, run
+                  core-20261125-023646-eca713c). None of the new options was run on
+                  several ranks; the stop on SIGTERM was not run on several ranks.
+  athena_cpu_omp  BUILT; at one thread on the twelve set-ups every run ends with
+                  status 0, 32 of 75 items identical with release core-v0.6, module
+                  histories within 1.2e-15 and constraint statistics within 1.1e-10
+                  (east) and 6.0e-12 (c4) (runs core-20261125-025505-10f6611,
+                  core-20261125-030151-8c0c306). NOT A BYTE REFERENCE. The new options
+                  were not run with this executable (the branches ran their own
+                  threaded builds: branches/READY.noise-level2, READY.step-limit).
+  athena_gpu      BUILT, NOT YET RUN ON A CARD. Its check K7 waits in the shared card
+                  queue: entry q0039, label core-v07-card (22 cases: seven new, the
+                  fifteen of core-v0.6; 0.3 card-hours asked). Until
+                  tracks/core/RELEASE-v0.7.md reports it, run a short deck of your own
+                  first. Card runs of the branch executables, the same source per
+                  capability: gauge-2 ran (job F, branches/READY.gauge-2); clump-table
+                  ran and was judged at the merge (M2: 50 M against the build before
+                  its merge, lapse within 3.3e-15, run core-20261125-021225-382dbc7);
+                  noise-level2 (q0035) and step-limit (q0036) wait in the queue.
+
+NEW OPTIONS (every one is read only if it is present; without them the processor
+executable writes the bytes of release core-v0.6 on the regression set-ups)
+
+  Stochastic backreaction of level 2, R on the mesh (interface: tracks/core/interfaces/
+  noise_level2.md; branches/READY.noise-level2). Block <scalar_field>, only with
+  noise = mukhanov_sasaki. Uniform mesh, one rank.
+    noise_level = 2              local coefficients of the mode equation of the noise
+                                 (0, 1 as before; 2 was a fatal error before)
+    noise_mode_eq = shells | mesh   R and Pi_R as mesh fields (default mesh at level 2,
+                                 shells at levels 0, 1)
+    noise_level2_background = means | friedmann
+    noise_level2_laplacian = metric | covariant | flat
+    noise_background_eq = constraint | evolved   lockstep background (levels 0, 1 too)
+    noise_rmodes_dump = true     <basename>.sf.NNNNN.rmodes at every dump
+      example (all six): problems/scalar/sr_stochastic_l2.athinput
+      (run it from problems/scalar/ or give noise_mode_file with an absolute path)
+
+  Step limit of the gauge sectors (interface: tracks/core/interfaces/step_limit.md;
+  branches/READY.step-limit). Block <z4c>.
+    dt_gauge = 0.9               keeps the step at or below 0.9 of the stability bound
+                                 of rk3/rk4 for shift, lapse and (conformal factor,
+                                 Theta); 0 or absent: off (a warning at start-up
+                                 instead). The input must declare it to change it on
+                                 the command line.
+      example: problems/tests/z4c_step_limit.athinput
+      (the same with z4c/dt_gauge=0.0: warning, guard stop at cycle 9, exit status 3)
+
+  Relaxed lapse switched off around black holes: a MITIGATION, not a cure (interface:
+  tracks/core/interfaces/cosmo_gauge.md section 9; branches/READY.gauge-2). Block <z4c>.
+    lapse_leak_hole = r_h        the relaxation of lapse_leak is off within r_h of every
+                                 compact-object tracker (<z4c> co_<n>_type = BH, co_<n>_x,
+                                 _y, _z) and acts in full beyond 2 r_h. Tested value 16 M
+                                 for Track D's bubble. It delays the shrinking of the
+                                 horizon in the coordinates by about 100 M at cells of
+                                 M/8; the level of plain 1+log is not reached.
+      example: problems/es/es_gauge_hole.athinput (card; data of make_es.py), and for
+      processors tracks/core/analysis/gauge2/inputs/v8_var.athinput with
+      mesh_refinement/refinement=none time/tlim=10.0 z4c/lapse_leak_hole=8.0 (the deck
+      of this release's quick test: scratch/core/core-20261125-023641-7a1c47d/g_hole/new/
+      in.athinput)
+
+  Table components of nrpic_cf with momentum: boosted equilibrium clusters (interface:
+  tracks/core/interfaces/moving_clusters.md; branches/READY.clump-table). Block
+  <problem>, component <c> of type table (format 1).
+    comp<c>_boost_file           boost table (format bst1, docs/FORMATS.md); without it
+                                 nothing below is read for this component
+    comp<c>_p1, _p2, _p3         momentum of the cluster (sum m u_i of its particles)
+    comp<c>_corr = table, comp<c>_corr_file, comp<c>_corr_axis1..3
+                                 second-order correction of psi (format mp1)
+    comp<c>_boost_shift = true   comoving shift at t = 0
+      examples: problems/tests/clump_table_static.athinput (one cluster, t = 0),
+      problems/tests/clump_table_binary.athinput (two, t = 0),
+      problems/tests/clump_table_idsolve.athinput (under id_solve),
+      problems/clump/cluster_moving.athinput, cluster_binary.athinput (card, evolution)
+      generator: python3 problems/ic/make_ic.py boosted --cluster yc,mass,x,y,z,vx,vy,vz
+                 --N <n> --seed 1 --prefix <stem> --out <dir>
+      SET z4c/shift_eta = 0.03/M to 0.1/M for a moving cluster (with 2/M it moves at 0.7 v
+      in the coordinates); sum m u_i is a coordinate component, not a conservation monitor.
+
+ACTS WITHOUT AN OPTION (tracks/core/CHANGELOG.md, section core-v0.7)
+  1. Warning at start-up (log only) when cfl_number and the gauge allow a step above a
+     stability bound of the gauge sectors. No output file changes.
+  2. SIGTERM (preemption, scancel, time limit): the run finishes the cycle in progress,
+     writes its restart outputs (file_type = rst) and nothing else, prints "Terminating
+     on signal SIGTERM", exits with status 143. Continue with athena -r rst/<newest>.rst.
+     examples: problems/tests/term_signal_periodic.athinput, term_signal_particles.athinput
+     A run that gets no signal writes the bytes it wrote before (regression above).
+  3. scripts/submit_chain.sh: an attempt cut by a signal before ATHENA_WALL is not
+     counted against MAX_SEGMENTS; no job is queued after the last segment;
+     MAX_TERM_IN_A_ROW (20). Use the script of this release with executables of this
+     release: the script of core-v0.6 ends a chain FAILED ("athena exit status 143")
+     when an executable with the handler is signalled from outside the job.
+
+TESTED BY THE QUICK TEST (run core-20261125-023641-7a1c47d, processors; decks under
+<run>/<case>/new/in.athinput)
+  n_l2      level-2 example, 24 cycles: 8 of 8 files identical with core_noise-level2
+  s_lim     step-limit example: 33 of 33 files identical with core_step-limit; step
+            0.1316 = 0.421 cells = 0.9 x 0.468; s_off (dt_gauge = 0): warning, guard stop at
+            cycle 9, exit status 3
+  g_hole    coarse vacuum mesh, lapse_leak_hole = 8, 10 M: 9 of 9 files identical with
+            core_gauge-2; g_leak (the first pass): 9 of 9 identical with release
+            core-v0.6; the two differ in 7 of 9 files (the weight acts)
+  c_static  moving table cluster at 32 cells, t = 0: 6 of 6 files identical with
+            core_clump-table (a core-v0.5 source); c_solve (the same under id_solve
+            with the far field of core-v0.6): 25 outer iterations, max|H| 1.7e-3 ->
+            2.0e-12
+  x_l2dt    level 2 with dt_gauge = 0.9: status 0, histories identical with n_l2 (the
+            limit never sets the step; with geodesic slicing and zero shift only the
+            sector "light" has a bound, 0.575 cells; the other two print 1.7e+39)
+  x_holedt  lapse_leak_hole = 8 with dt_gauge = 0.9: status 0, histories finite, bounds
+            0.561 (shift), 0.443 (lapse), 0.551 (light) cells at the start
+  SIGTERM   S1 (Z4c, periodic) and S2 (particles with Z4c): status 143, restart file
+            0.28 s after the signal, continuation byte-identical in the final state
+  chain     scripts/tests/test_submit_chain.py: TEST PASS
+
+NOT TESTED, KNOWN DEFECTS (tracks/core/stage/G2/OPEN.md, section core-v0.7)
+  - athena_gpu on a card (q0039), and with it every new option on a card with the
+    merged build.
+  - Level 2: refined meshes (refused), several ranks (the field refuses them), a lapse
+    that varies in space and a shift (not tested), the power model (not supported).
+  - lapse_leak_hole: a mitigation; runs longer than 200 M, other radii than 6 and 16 M,
+    several trackers, a moving hole, MPI.
+  - dt_gauge: punctures, horizons, shift_eta_profile, rk3, nghost 2 and 3, adaptive
+    refinement, several ranks; with lapse_leak_hole the bound counts the relaxation
+    also where the option has switched it off.
+  - SIGTERM: several ranks, a card, the companions .amr and .sf of a restart file,
+    asymptotically flat set-ups, a real preemption by Slurm.
+  - Two older restart defects (also in core-v0.6): <basename>.cons.hst loses one record
+    when a run continues from a restart file written one or two cycles before the record
+    is due; the mesh history file gets its header lines again at every continuation.
+  - Table clusters: cross terms of several bodies, a cluster beside a puncture in an
+    evolution, several ranks, the threaded build, adaptive refinement.
+  - The capability tests of the packages and the verification ladder were not rerun on
+    the merged executables.

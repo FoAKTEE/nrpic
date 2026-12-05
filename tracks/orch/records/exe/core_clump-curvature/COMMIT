@@ -1,0 +1,6 @@
+e1a4d0c8f51d7e1332c46bef249532aab4fbbaca
+Both executables and generator/ are built from this commit of branch
+core/clump-curvature (base: main 4ebb05f, whose athenak/src is release core-v0.3).
+Branch tip at publication: e1c8d8276eda38343599b327debfa54b5ceb4727. Its athenak/src differs from the commit above only in
+two comment lines of pgen/nrpic/nrpic_clump_curvature.hpp; the processor executable
+rebuilt from the tip is byte-identical. examples/ are taken from the tip.

@@ -1,0 +1,9 @@
+87da91ef1d04067f91cc8319a9dd19bafe532f31
+source: branch core/deposit-restart of /data/haiyangw/nrpic (worktree wt/core-s6), the last commit that
+touches athenak/src; on main at 96c01260 (release core-v0.9, tag on ad54460e) merged with core/nrpic at
+63301bc5 (records only). git diff 87da91ef HEAD -- athenak/src python problems scripts is empty at
+publication (later commits add records and test scripts under tracks/core/ only).
+athena_cpu: JOBS=3 scripts/build_cpu.sh .work/build_cpu_dr2   (g++ 11.4.0, Kokkos Serial, -O2 -g, asserts on)
+athena_gpu: JOBS=2 scripts/build_gpu.sh .work/build_gpu_dr   (nvcc 12.6, host g++ 11.4.0, one A100)
+athena_cpu_omp: JOBS=4 scripts/build_cpu_omp.sh .work/build_omp_dr   (g++ 11.4.0, Kokkos OpenMP, -O3 -DNDEBUG -g)
+published 2026-11-28T20:32Z by the source session deposit-restart (batch 43a)

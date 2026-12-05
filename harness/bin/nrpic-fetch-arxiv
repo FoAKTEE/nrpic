@@ -6,6 +6,7 @@
     python3 -I harness/bin/nrpic-fetch-arxiv --meta [--service arxiv|inspire|both] <id> [...]
     python3 -I harness/bin/nrpic-fetch-arxiv --inspire-query "<query>" [--size N]
     python3 -I harness/bin/nrpic-fetch-arxiv --check <id> [...]             content check of the store, no network
+    python3 -I harness/bin/nrpic-fetch-arxiv --refusal-status               is a service stopped? no network
   common: --ids-from FILE (one id per line, # comments), --refresh (fetch again what is stored),
           --batch N (ids per metadata request: arXiv API up to 50, default 20; INSPIRE up to 25, default 10)
 
@@ -16,8 +17,27 @@ user or the project.
 
 Services and their locks (one per service for the whole machine, at least three seconds between
 two requests to it; failures back off exponentially, 429/503 honour Retry-After):
-  arxiv    locks/arxiv.lock     arxiv.org/e-print/<id>, arxiv.org/pdf/<id>, export.arxiv.org/api/query
+  arxiv    locks/arxiv.lock     export.arxiv.org/e-print/<id>, export.arxiv.org/pdf/<id>, export.arxiv.org/api/query
   inspire  locks/inspire.lock   inspirehep.net/api/literature
+Every request to arXiv goes to export.arxiv.org, the host the service names for programmatic access
+(decision 0073 item 5), never to arxiv.org: there is no fallback, and a redirect to another host
+(or scheme) is not followed (the download fails, recorded as such). Redirects within the host are
+followed as before.
+
+Stop on refusal (decision 0073 item 5). A request answered with HTTP 403 writes the service's marker
+    arxiv    locks/arxiv.refused       inspire  locks/inspire.refused
+(under the main checkout, the same file from every worktree and directory) with the UTC time, the
+service, the host and path of the refused request, its ids (no query text), the status and reason,
+and how the marker is removed. While a marker exists, every request to that service is refused
+before anything is sent (checked before the service's lock is taken and again under it): the
+call prints a STOPPED line naming the marker, sends nothing more to that service, still serves
+what the store holds and still asks the other service, and exits 77. Only a person removes the
+marker, by hand: the orchestrator once, after reading the refusal; the user if a refusal repeats.
+The tool never removes it, never changes its client name to get past a refusal, and nobody of
+this program contacts the service. With arXiv stopped, metadata come from INSPIRE:
+--meta --service inspire. --refusal-status prints each service's state and its marker (exit 77
+if one is stopped, 0 otherwise). Other failures (404, 5xx, a 429 that outlasts the retries, a
+content check) write no marker, as before.
 
 Layout under kb-data/ (the store; read-only for everyone but kb, written only by this command):
   raw/arxiv/<key>/<vN>/source.bin, src/     e-print as served and its safe extraction; record
@@ -42,7 +62,9 @@ e-print that is not TeX (gzipped PostScript) is still stored as src/main.tex, as
 executed; XML with a DOCTYPE or an entity is refused before parsing.
 
 An id already complete in the store is not fetched again; its path is printed. Exit status: 0 if
-every id succeeded, 1 otherwise; failures are recorded and do not stop the list.
+every id succeeded, 1 otherwise; failures are recorded and do not stop the list. 77 (EX_NOPERM of
+sysexits.h) if a request to a stopped service was refused or a request was answered 403 in this
+call (that service's remaining requests are not sent; its marker is on disk). 2: usage, --help.
 """
 import fcntl
 import hashlib
@@ -82,13 +104,38 @@ INSPIRE_FIELDS = ("control_number,titles.title,arxiv_eprints,dois.value,authors.
                   "texkeys,references.reference.arxiv_eprint,references.reference.dois,"
                   "references.reference.publication_info,references.reference.title,references.record")
 
-ENDPOINTS = {"eprint": "https://arxiv.org/e-print/", "pdf": "https://arxiv.org/pdf/",
+ENDPOINTS = {"eprint": "https://export.arxiv.org/e-print/", "pdf": "https://export.arxiv.org/pdf/",
              "api": "https://export.arxiv.org/api/query", "inspire": "https://inspirehep.net/api/literature"}
 SERVICE_OF = {"eprint": "arxiv", "pdf": "arxiv", "api": "arxiv", "inspire": "inspire"}
+SERVICES = ("arxiv", "inspire")
+STOPPED = 77                    # exit status: a service is stopped by a refusal (decision 0073 item 5)
 
 
 class Refused(Exception):
-    """A download that is not recorded as ok (content check, size limit)."""
+    """A download that is not recorded as ok (content check, size limit, redirect to another host)."""
+
+
+class ServiceStopped(Exception):
+    """A request to a service that is stopped by a refusal (decision 0073 item 5). refusal is the
+    HTTPError of the request this process sent and the service refused with 403 (its marker was
+    written for it); None when the marker was there before and nothing was sent."""
+
+    def __init__(self, service, marker, refusal=None, request=None, note=""):
+        self.service, self.marker, self.refusal, self.request, self.note = service, marker, refusal, request, note
+        super().__init__(self.message())
+
+    def message(self):
+        tail = (f"only a person removes it (the orchestrator, after reading the refusal; the user if a "
+                f"refusal repeats); state: --refusal-status")
+        if self.refusal is None:
+            return (f"STOPPED {self.service}: nothing sent; a refusal of the service is on record in {self.marker}"
+                    f"{self.note}, and no request goes to {self.service} while that file exists; {tail}")
+        return (f"REFUSED by {self.service}: HTTP {self.refusal.code} {printable(self.refusal.reason)} for GET "
+                f"{self.request}. Every request to {self.service} is stopped on this machine: marker {self.marker} "
+                f"written{self.note}; {tail}")
+
+    def record_error(self):
+        return f"{self.refusal}; requests to {self.service} stopped, marker {self.marker}{self.note}"[:300]
 
 
 def say(*a, err=False):
@@ -97,6 +144,17 @@ def say(*a, err=False):
 
 def utc():
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def printable(s, n=120):
+    """Text from a server (a reason phrase, a redirect target) as one short line of printable ASCII."""
+    return "".join(ch if 32 <= ord(ch) < 127 else "?" for ch in str(s or ""))[:n]
+
+
+def marker_path(root, service):
+    """The service's stop marker: beside its lock in the main checkout's locks/, so the same file
+    from every worktree and every current directory."""
+    return os.path.join(root, "locks", f"{service}.refused")
 
 
 def main_checkout():
@@ -137,13 +195,31 @@ def read_json(path):
 
 # ------------------------------------------------------------------ network: one lock per service
 
+class SameHostRedirect(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only within the scheme and host that were asked: every request to arXiv
+    goes to export.arxiv.org (decision 0073 item 5), so a redirect to another host (arxiv.org
+    included) is not followed and the download fails."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        old, new = urllib.parse.urlsplit(req.full_url), urllib.parse.urlsplit(newurl)
+        if (new.scheme, new.netloc) != (old.scheme, old.netloc):
+            try:
+                fp.close()
+            except Exception:                   # closing the unread answer is a courtesy only
+                pass
+            raise Refused(f"redirect ({code}) to another host or scheme ({printable(new.scheme, 10)}://"
+                          f"{printable(new.netloc, 80)}) not followed: requests go only to {old.netloc}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class Net:
-    def __init__(self, root, test_base=None, gap=GAP):
+    def __init__(self, root, test_base=None, gap=GAP, opener=None):
         self.root = root
         self.test_base = test_base
         self.gap = gap
-        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        self.opener = opener or urllib.request.build_opener(urllib.request.ProxyHandler({}), SameHostRedirect)
         self.requests = 0
+        self.stopped = {}                       # service -> marker, for a marker this process could not write
 
     def url(self, kind, tail=""):
         base = ENDPOINTS[kind]
@@ -151,24 +227,73 @@ class Net:
             base = self.test_base.rstrip("/") + urllib.parse.urlsplit(base).path
         return base + tail
 
-    def get(self, kind, url, limit):
+    def check_stop(self, service):
+        """Raise ServiceStopped, before anything is sent, if the service's marker exists."""
+        marker = marker_path(self.root, service)
+        if os.path.lexists(marker):
+            raise ServiceStopped(service, marker)
+        if service in self.stopped:
+            raise ServiceStopped(service, marker, note=" (in this run only: the marker could not be written)")
+
+    def get(self, kind, url, limit, ids=()):
         """One request under the service's lock; the lock is held for GAP seconds after it, so two
-        requests to one service are always at least GAP apart, whichever session sends them."""
+        requests to one service are always at least GAP apart, whichever session sends them. The
+        service's stop marker is tested before the lock is taken and again under it, before every
+        attempt; a 403 writes it (decision 0073 item 5)."""
         service = SERVICE_OF[kind]
+        self.check_stop(service)
         os.makedirs(os.path.join(self.root, "locks"), exist_ok=True)
         with open(os.path.join(self.root, "locks", f"{service}.lock"), "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
+            sent = self.requests
             try:
-                return self._fetch(url, limit)
+                return self._fetch(service, url, limit, ids)
             finally:
-                time.sleep(self.gap)
+                if self.requests > sent:
+                    time.sleep(self.gap)
                 fcntl.flock(lock, fcntl.LOCK_UN)
 
-    def _fetch(self, url, limit):
+    def refused(self, service, url, ids, err):
+        """Write the service's marker for a 403 (under its lock) and return the ServiceStopped to raise.
+        A marker already there is kept as it is."""
+        marker = marker_path(self.root, service)
+        u = urllib.parse.urlsplit(url)
+        request = f"{u.scheme}://{u.netloc}{u.path}"
+        text = "\n".join([
+            f"nrpic-fetch-arxiv: every request to {service} is stopped (decision 0073 item 5)",
+            f"time_utc: {utc()}",
+            f"service: {service}",
+            f"request: GET {request}",
+            f"ids: {', '.join(ids) if ids else 'none (a free query; its text is not recorded)'}",
+            f"status: {err.code} {printable(err.reason)}",
+            f"removal: by hand only, rm {marker} -- by the orchestrator once, after reading this refusal; "
+            f"by the user if a refusal repeats; the tool never removes it, and nobody of this program contacts "
+            f"the service",
+        ]) + "\n"
+        note = ""
+        try:
+            os.makedirs(os.path.dirname(marker), exist_ok=True)
+            tmp = f"{marker}.part{os.getpid()}"
+            with open(tmp, "w") as f:
+                f.write(text)
+            os.chmod(tmp, 0o644)
+            try:
+                os.link(tmp, marker)            # never replaces a marker that is already there
+            except FileExistsError:
+                note = " (a marker was already there and is kept)"
+            finally:
+                os.unlink(tmp)
+        except OSError as e:
+            self.stopped[service] = marker
+            note = f" -- NOT written ({e}): the stop holds for this run only; tell the orchestrator"
+        return ServiceStopped(service, marker, refusal=err, request=request, note=note)
+
+    def _fetch(self, service, url, limit, ids=()):
         wait = 2 * self.gap
         for attempt in range(5):
             if attempt:
                 time.sleep(self.gap)
+            self.check_stop(service)
             self.requests += 1
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": AGENT})
@@ -187,7 +312,9 @@ class Net:
                         chunks.append(b)
                     return b"".join(chunks), {k.lower(): v for k, v in r.headers.items()}, r.status
             except urllib.error.HTTPError as e:
-                if e.code in (400, 403, 404, 410) or attempt == 4:
+                if e.code == 403:
+                    raise self.refused(service, url, ids, e) from e
+                if e.code in (400, 404, 410) or attempt == 4:
                     raise
                 ra = e.headers.get("Retry-After", "") if e.headers else ""
                 time.sleep(min(120.0, float(ra)) if ra.isdigit() else wait)
@@ -345,8 +472,13 @@ def fetch_source(net, aid, refresh):
         return 0
     url = net.url("eprint", aid)
     try:
-        blob, headers, status = net.get("eprint", url, MAX_DOWNLOAD)
+        blob, headers, status = net.get("eprint", url, MAX_DOWNLOAD, ids=(aid,))
         kind, data, content = check_eprint(blob)
+    except ServiceStopped as e:
+        if e.refusal is not None:                       # this request was refused: recorded; nothing else is
+            write_json(meta_path, {"id": aid, "status": "failed", "url": url, "error": e.record_error(),
+                                   "tried_utc": utc()})
+        raise
     except (Refused, urllib.error.URLError, OSError, ValueError, RuntimeError) as e:
         write_json(meta_path, {"id": aid, "status": "failed", "url": url, "error": str(e)[:300], "tried_utc": utc()})
         say(f"FAILED {aid}: {e}", err=True)
@@ -406,11 +538,16 @@ def fetch_pdf(net, aid, refresh):
     version = version or version_from_api(root, aid)
     url = net.url("pdf", aid + (version or ""))
     try:
-        blob, headers, status = net.get("pdf", url, MAX_PDF)
+        blob, headers, status = net.get("pdf", url, MAX_PDF, ids=(aid,))
         if blob[:4] != b"%PDF":
             raise Refused(f"content check: not a PDF ({content_of(blob)}; first bytes {blob[:40]!r})")
         if b"%%EOF" not in blob[-4096:]:
             raise Refused("content check: the PDF has no %%EOF at its end (truncated?)")
+    except ServiceStopped as e:
+        if e.refusal is not None:
+            write_json(rec_path, {"id": aid, "status": "failed", "url": url, "error": e.record_error(),
+                                  "tried_utc": utc()})
+        raise
     except (Refused, urllib.error.URLError, OSError, ValueError, RuntimeError) as e:
         write_json(rec_path, {"id": aid, "status": "failed", "url": url, "error": str(e)[:300], "tried_utc": utc()})
         say(f"FAILED {aid} (pdf): {e}", err=True)
@@ -488,10 +625,16 @@ def meta_arxiv(net, ids, refresh, batch):
         url = net.url("api", "?" + urllib.parse.urlencode({"id_list": ",".join(chunk), "max_results": len(chunk)}))
         fetched = utc()
         try:
-            blob, headers, status = net.get("api", url, MAX_META)
+            blob, headers, status = net.get("api", url, MAX_META, ids=chunk)
             feed = safe_xml(blob, "the arXiv API answer")
             if feed.tag != ATOM + "feed":
                 raise Refused(f"content check: the arXiv API answer is <{feed.tag}>, not an Atom feed")
+        except ServiceStopped as e:
+            if e.refusal is not None:
+                for a in chunk:
+                    write_json(os.path.join(d, key_of(a) + ".json"), {"id": a, "status": "failed", "url": url,
+                                                                       "error": e.record_error(), "tried_utc": fetched})
+            raise
         except (Refused, urllib.error.URLError, OSError, ValueError, RuntimeError) as e:
             for a in chunk:
                 write_json(os.path.join(d, key_of(a) + ".json"),
@@ -534,10 +677,10 @@ def inspire_eprints(hit):
     return [e.get("value") for e in md.get("arxiv_eprints", []) or [] if isinstance(e, dict)]
 
 
-def inspire_get(net, query, size, fields):
+def inspire_get(net, query, size, fields, ids=()):
     url = net.url("inspire", "?" + urllib.parse.urlencode({"q": query, "size": size, "fields": fields,
                                                             "sort": "mostrecent"}))
-    blob, headers, status = net.get("inspire", url, MAX_META)
+    blob, headers, status = net.get("inspire", url, MAX_META, ids=ids)
     if looks_html(blob):
         raise Refused("content check: INSPIRE answered with an HTML page")
     try:
@@ -565,7 +708,13 @@ def meta_inspire(net, ids, refresh, batch, fields=INSPIRE_FIELDS):
         query = " or ".join(f"arxiv:{a}" for a in chunk)
         fetched = utc()
         try:
-            url, blob, doc = inspire_get(net, query, 2 * len(chunk) + 2, fields)
+            url, blob, doc = inspire_get(net, query, 2 * len(chunk) + 2, fields, ids=chunk)
+        except ServiceStopped as e:
+            if e.refusal is not None:
+                for a in chunk:
+                    write_json(os.path.join(d, key_of(a) + ".json"), {"id": a, "status": "failed", "query": query,
+                                                                       "error": e.record_error(), "tried_utc": fetched})
+            raise
         except (Refused, urllib.error.URLError, OSError, ValueError, RuntimeError) as e:
             for a in chunk:
                 write_json(os.path.join(d, key_of(a) + ".json"),
@@ -607,6 +756,10 @@ def inspire_query(net, query, size):
     fetched = utc()
     try:
         url, blob, doc = inspire_get(net, query, size, INSPIRE_FIELDS)
+    except ServiceStopped as e:
+        if e.refusal is not None:
+            write_json(path, {"query": query, "status": "failed", "error": e.record_error(), "tried_utc": fetched})
+        raise
     except (Refused, urllib.error.URLError, OSError, ValueError, RuntimeError) as e:
         write_json(path, {"query": query, "status": "failed", "error": str(e)[:300], "tried_utc": fetched})
         say(f"FAILED INSPIRE query {query!r}: {e}", err=True)
@@ -659,6 +812,34 @@ def check_store(root, aid):
     return 1 if probs else 0
 
 
+def refusal_status(root):
+    """--refusal-status: for each service, whether it is stopped, and its marker's content. Reads
+    only: sends nothing, writes nothing, removes nothing. Exit 77 if a service is stopped, 0 otherwise."""
+    stopped = 0
+    for service in SERVICES:
+        m = marker_path(root, service)
+        if not os.path.lexists(m):
+            say(f"{service}: not stopped (no marker at {m})")
+            continue
+        stopped += 1
+        say(f"{service}: STOPPED, marker {m} (only a person removes it: the orchestrator after reading the "
+            f"refusal, the user if a refusal repeats)")
+        try:
+            with open(m, errors="replace") as f:
+                text = f.read(8192)
+        except OSError as e:
+            text = f"(cannot read the marker: {e})"
+        for line in text.splitlines():
+            say("    " + line)
+    return STOPPED if stopped else 0
+
+
+def report_stop(e, untried=()):
+    say(str(e), err=True)
+    if untried:
+        say(f"not tried ({len(untried)}): {' '.join(untried[:10])}{' ...' if len(untried) > 10 else ''}", err=True)
+
+
 # ------------------------------------------------------------------ command line
 
 def parse(argv):
@@ -670,7 +851,7 @@ def parse(argv):
         if a in ("-h", "--help"):
             say(__doc__)
             sys.exit(2)
-        elif a in ("--pdf", "--meta", "--check"):
+        elif a in ("--pdf", "--meta", "--check", "--refusal-status"):
             o["mode"] = a[2:]
         elif a == "--refresh":
             o["refresh"] = True
@@ -733,8 +914,14 @@ def parse(argv):
 def main(argv):
     o = parse(argv)
     root = main_checkout()
+    if o["mode"] == "refusal-status":
+        return refusal_status(root)
     if o["mode"] == "inspire-query":
-        return inspire_query(Net(root, o["test_base"], o["gap"]), o["query"], o["size"])
+        try:
+            return inspire_query(Net(root, o["test_base"], o["gap"]), o["query"], o["size"])
+        except ServiceStopped as e:
+            report_stop(e)
+            return STOPPED
     if not o["ids"]:
         say(__doc__)
         return 2
@@ -742,16 +929,24 @@ def main(argv):
         return max(check_store(root, a) for a in o["ids"])
     net = Net(root, o["test_base"], o["gap"])
     if o["mode"] == "meta":
-        bad = 0
-        if o["service"] in ("arxiv", "both"):
-            bad += meta_arxiv(net, o["ids"], o["refresh"], max(1, min(50, o["batch"] or 20)))
-        if o["service"] in ("inspire", "both"):
-            bad += meta_inspire(net, o["ids"], o["refresh"], max(1, min(25, o["batch"] or 10)))
-        return 1 if bad else 0
+        bad, stopped = 0, False
+        for service, fn, most, default in (("arxiv", meta_arxiv, 50, 20), ("inspire", meta_inspire, 25, 10)):
+            if o["service"] not in (service, "both"):
+                continue
+            try:                                # a stop of one service leaves the other one asked
+                bad += fn(net, o["ids"], o["refresh"], max(1, min(most, o["batch"] or default)))
+            except ServiceStopped as e:
+                report_stop(e)
+                stopped = True
+        return STOPPED if stopped else 1 if bad else 0
     fn = fetch_pdf if o["mode"] == "pdf" else fetch_source
     rc = 0
-    for a in o["ids"]:
-        rc = max(rc, fn(net, a, o["refresh"]))
+    for k, a in enumerate(o["ids"]):
+        try:
+            rc = max(rc, fn(net, a, o["refresh"]))
+        except ServiceStopped as e:             # the rest of the list is not tried: no request is sent
+            report_stop(e, o["ids"][k + (e.refusal is not None):])
+            return STOPPED
     return rc
 
 

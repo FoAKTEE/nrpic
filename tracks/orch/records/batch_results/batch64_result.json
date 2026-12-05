@@ -1,0 +1,375 @@
+{
+ "result": {
+  "A-emd-pbh:lead": {
+   "paused": false,
+   "summary": "Track A lead, batch 64 (2026-12-02, 06:11 to 06:26 PST). Both chains are closed and read against the predictions written before they ran. Every figure was looked at. Everything is committed and pushed (track/A-emd-pbh at f56e42149).\n\nWhat was established:\n- **RR2** (q0139, run A-20261202-062750-f188241, 1.7525 card-hours, continued only under core-v0.10). First J crossing is in (340, 345] = (34.77, 35.28] t_H, the same snapshot pair as the old v0.8 chain (reader A-20261202-141539-0ec39e9). Prediction (i) holds. S1L-q's c = 1.37-1.68 is now a gate result. No number of conditions (b)-(d) rests on a chain continued under an older build any more; P0L6's restart files serve (b) only with their build stated (0069 item 5).\n- **RR2 finder record** (A-20261202-141735-b0c4680): 512 searches from t = 40 to 360, none accepted. Every search stopped at reason 4 after 2 iterations. In-run, the deck had trapped_tol and start_scan off, so this clause only shows that nothing was falsely accepted, not that a candidate was tested and rejected.\n- **RR2-F** (A-20261202-142005-3900379, processors, prediction written at 06:19 before the run). F1-F3 hold. The offline repeat reproduces the run's search. With start_scan and trapped_tol 0.05 the search ends at reason 8 (no trapped start sphere). Every round sphere from r = 0.01 to 0.3 has a positive expansion. So the clause holds in the strong form, but at t = 360 only; earlier slices were not probed.\n- **DL, faces at 64** (q0140, run A-20261202-102910-0e8d04c, 0.7003 card-hours; readers A-20261202-141538-e0e59ca and A-20261202-141656-539be16):\n  - DL1 holds: the outer part is 2.6-4.0 times smaller than with faces at 32 (0.0089 against 0.0323 of the box E at t = 0, at detection).\n  - DL2 holds: detection at 45.9375 on both, area mass equal to 1.4e-5, inner part equal to 1e-4.\n  - Condition (a) as written: 0.973 at detection, NOT met.\n  - Against the box E at the same time: 0.068. Against the box E at t = 0: 0.371 at detection, 0.077-0.097 after the matter is excised. The x-line ratio outside the finder: 0.679.\n  - The outer leg of 0051 item 4 now holds. The inner leg fails: the part inside r = 4.25 is the same on both domains (0.9723 at detection) and did not fall with the mesh earlier.\n\nGate status: G0 and G1 were already signed. G2 stays NOT passed. Of its conditions, (a) is NOT met, (b) is met as written, (c) is NOT JUDGED until P2p is read, and (d) is NOT met (0.514). The stage report says FAIL only because P2p is still running; C1 and C3 are failures on record.\n\nFailed: prediction DL3 at t = 20. The x-line violation between r = 13 and 32 is the same as with faces at 32 (ratio 1.007; predicted at least 2 times lower), so on that line it is made inside before the faces' signal arrives.\n\nCard-hours: 2.4528 closed this session; none dispatched.\n\nStill pending: q0144 P2p (A-20261202-125122-f42448f, job 6080) has been running since 06:16 PST. q0165 (the spread pair) is waiting at priority 2 behind core's card check q0163; if a member is cut before its crossing, decision 0074 item 9 already approves one continuation of at most 0.5 card-hours.",
+   "gates_complete": [],
+   "failed": [
+    "DL3 refuted at t = 20: the x-line rms of con_H over 13 < |x| < 32 is equal with faces at 64 and at 32 (ratio 1.007). Predicted at least 2 times lower; at t = 30 the ratio is 1.49 (A-20261202-141656-539be16)",
+    "Condition (a) as written is still not met on DL: 0.973 at detection, and the inner part (0.9723) is unchanged by the faces",
+    "RR2 clause (ii): the crossing axis is not tested by a2_invariant.py, which gives the centre only",
+    "Two journal headings were first written with planned rather than printed times; both corrected"
+   ],
+   "next": [
+    "P2p (q0144, run A-20261202-125122-f42448f): when it ends, close it and read prediction (ii') and the cap clause with a2_invariant.py --n 128. Then hand the fresh reader the list in stage/G2/OPEN.md, which (c) needs (decision 0061 item 7)",
+    "Spread pair q0165: when it ends, read PS1'/PS2' with a2_invariant.py and deposit_t0.py. Use the one continuation decision 0074 item 9 approves if a member is cut before its crossing. No gate use before core's card check q0163 is judged",
+    "Inner leg of (a): build the smooth-profile bracket pair approved by decision 0056 item 3 (about 1.0 card-hours of its 1.7 remain after DL): smoothed-edge data, a mesh-B deck, a processor smoke test, and predictions in threshold_ball JOURNAL before the entry. One chain slot of A is free"
+   ],
+   "requests_to_orch": [
+    "Condition (a): DL shows the outer leg of 0051 item 4 (the outer part falls 2.6-4.0 times when the faces move from 32 to 64). The inner part is the same on both domains and does not fall with the mesh. After excision, DL's ratio against the box E at t = 0 is 0.077-0.097, below 0.1. Please say which normalisation the second review will weigh, or confirm that the smooth-profile pair (0056 item 3) is still the route",
+    "Condition (b): RR2's quarter-amplitude clause is now met as written, and in the strong form at t = 360 (RR2-F). Please confirm that no earlier slice has to be probed"
+   ],
+   "runs_pending": [
+    "q0144 P2p, run A-20261202-125122-f42448f, job 6080, RUNNING since 06:16 PST (3 segments). Output in scratch/A-emd-pbh/A-20261202-125122-f42448f/; reader a2_invariant.py --n 128",
+    "q0165 spread pair (P0S + P0C, one batch job, 1.0 card-hours), WAITING at priority 2 behind core's card check q0163. Run id assigned at dispatch; readers a2_invariant.py and deposit_t0.py"
+   ]
+  },
+  "E-stoch-inf:future/f1_kernel": {
+   "status": "done",
+   "established": [
+    "Kernel: my own Kohri-Terada radiation-era kernel (scripts/kt.py, written from 1804.08577v2 L126-128, L154, L203, L233, L300-306; the same kernel as 2604.03628:L247-273) passes its tests against the closed forms (runs E-20261202-143122-191faa9 and E-20261202-143744-b488b63). The monochromatic closed form L322-323 is reproduced to 5.6e-13. For a flat spectrum Q(1) = 0.8222435635; three grids agree to 5e-8, and the value is 6e-9 from the source comment (0.8222435684) against the printed 0.8222 (L349). Every printed digit of the power-law table L377-379 is reproduced except n_s = 0.8, where I get 0.795859 against the printed 0.7956. My curve is smooth through that point, so the printed entry is probably a slip in KT's table [JUDGEMENT]. Q(0.9655) = 0.8149, as at L367.",
+    "Infrared tail of a narrow peak: the review's erf formula (2109.01398:L954-961) overstates the tail of a narrow lognormal by a factor 1/0.54 for k much smaller than Delta k_p. The measured ratio equals the kernel's average across the triangle to 0.08-0.45 per cent and tends to 8/15 (T7b). The k^3 law itself holds. A finite width fills the zero of the delta-peak result at k/k* = sqrt(2/3), and the excess scales as Delta^2 (a factor 4.003 when Delta is halved).",
+    "Broken power law (n_IR = 4, n_UV = 2): the infrared coefficient is 2.71, 2.60 and 2.46 at k/k_p = 1e-4, 1e-3 and 1e-2. This matches kb run kb-20261202-092032-3a4a920 to 3e-4 and is 4.4-4.9 times below the review's 12 (L1012). Broad lognormal: the review's 0.125 A^2/Delta^2 (L986) uses KT's normalisation. My value over it is 0.83, 0.96, 1.02 and 1.04 at Delta = 1, 2, 4 and 8, tending to 1.047.",
+    "Linear spectrum of paper B's inflection potential, whole range (run E-20261202-142856-7921c7a): it reproduces usr/results/usr_spectrum_Nf.csv on 3414 shells to 3.9e-8 (S1). The spectrum dips to 5e-15 at k = 0.059 a*H* and peaks at 1.150 at k = 170. It then stays on a slowly falling plateau (1.107 at k = 1000, 1.009 at k = 2.9e4); inflation lasts 155 e-folds after N*. The induced Omega_GW peaks at k = 207 with Omega = 1.07 = 0.81 Delta_peak^2 (run E-20261202-143650-ccf76da). This is outside the kernel's perturbative regime, so only ratios mean anything [JUDGEMENT].",
+    "Runs' spectra inside their bands (runs E-20261202-142906-b9fe50c and E-20261202-143650-ccf76da), using USF256 (card run E-20261123-021204-2f573ec, dump pass E-20261124-130628-6790851) and the 256 G3 maps at 128^3. USF256's Omega against its own realisation's linear field is higher by 5e-4 to 9e-4 at every k in the band (at most 1.9e-3 up to k = 64), well inside the exact bound of 1.5e-2. The G3 ensemble R^NR against MS differs by at most 2.8e-3 in the band. Zeta against R^NR is +3.2e-4 at every k. No surprise: all ratios are inside their bounds.",
+    "Band problem (run E-20261202-143650-ccf76da): a 256^3 box (band 1-64) holds 0.79, 0.69, 0.55, 0.40 and 0.24 of the full Omega at k = 1, 8, 16, 32 and 64. A 128^3 box (band 1-32) holds 0.34 to 0.07. Omega's peak at k = 207 lies outside both boxes. To get Omega at its peak to 10 per cent the box must cover [82, 708] a*H* (a factor 8.6, about 35 cells per side at nmax = N/4). For 1 per cent it must cover [44, 1780] (a factor 40, about 160 cells per side).",
+    "Non-Gaussianity: I derived the hybrid term myself; it has the form of 2109.01398:L586 with F replaced by a = 3 f_NL/5. At the G3 maps' f_NL = 0.011074 it changes Delta by 3.3e-4 at its peak and Omega by 7.9e-4 at Omega's peak (1.4e-3 at most). The C and Z terms were not computed; I judge them to be of the same order [JUDGEMENT].",
+    "Published comparison: no induced-wave spectrum is published in the corpus for the potentials of paper A, paper B or 2405.10692 (searched at PRD_v2.tex L562, Stochastic_Inflation.tex L735 and draft_JCAP.tex L776). The nearest published case is 2604.03628 (USR toy models, table at L395-419; the same operation is its dotted curves, L466 and L472). Its numbers appear only in figures, so nothing was compared."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/scripts/kt.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/scripts/tests.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/scripts/tests2.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/scripts/usr_linear.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/scripts/g3spec.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/scripts/apply.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/results/apply.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/results/tests.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/results/tests2.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/results/usr_linear_spectrum.csv",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/fig/fig_omega.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/fig/fig_runs.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/fig/fig_band.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f1_kernel/fig/fig_tests.png"
+   ],
+   "commits": [
+    "a30148957 predictions before any run",
+    "553e0f922 kernel and tests",
+    "09db7a292 fix keyword",
+    "06c30ea69 numpy json; spectrum scripts",
+    "191faa9c7 factor singular-line logs; apply.py",
+    "ccf76da39 apply outputs to k=1000",
+    "b488b6362 test outcomes and T7 predictions",
+    "05ad36fca applications, band, NG, follow-up tests",
+    "b42d887fa README with results, note paragraph, requests"
+   ],
+   "failed_or_open": [
+    "Predictions that failed as written are kept on record in JOURNAL entries 3 and 4. T0 failed its 1e-12 bound by rounding (geometric factor off by 1.6e-12). T1b and T4a failed: the erf form misses a factor of about 0.54 in the infrared, and k/k* = 0.8 sits next to the zero of the delta result. T3 failed at n_s = 0.8 (KT's printed value). T4a's slope window ignored the ln^2 factor. T5's windows for Delta = 1 and 2 were too narrow. T6: the refined grid is an outlier at 5e-8. T7a failed at k/k* = 0.9. A3 failed: the band holds more of Omega than I predicted. A4 failed its maximum bound (1.4e-3 against 1e-3).",
+    "Three runs failed or were stopped and are kept on record: E-20261202-142626-553e0f9, E-20261202-142634-09db7a2 and E-20261202-142856-06c30ea.",
+    "Not done: the C and Z non-Gaussian terms, the O(F^4) terms, and the hybrid term on the runs' own spectra.",
+    "The Pi-Sasaki paper (arXiv:2005.12306, the source of the review's L954 and L986) is not in the corpus, so the 0.54 infrared factor is shown only against the review's transcription.",
+    "No second agent has checked this package yet (decision 0009). The band scan is on a coarse grid (a factor 1.36 per step), and the box design for the peak is a judgement, not a tested deck.",
+    "Commits were not pushed (helper rule). Card-hours used: 0."
+   ],
+   "requests": [
+    "kb: fetch arXiv:2005.12306 (Pi-Sasaki, lognormal peak) and arXiv:2105.01659 (Adshead, Lozanov and Weiner, complete local non-Gaussian terms). The ids come from the review's bibliography (2109.01398v2 template_review.bbl L532-537 and L595-598). This would let the 0.54 infrared factor and the C and Z terms be checked at their own locators.",
+    "Lead of E: have a second agent check scripts/kt.py against the tests and the band numbers in apply.py (decision 0009). Also decide whether a box placed on the induced peak is wanted (about 64^3 at L/82, starting about 4.4 e-folds after N*); its cost is not estimated.",
+    "Lead of E: the paragraph for the working note is in README.md under 'Paragraph for the working note', worded within decision 0074 item 4(b)."
+   ]
+  },
+  "E-stoch-inf:tt2/check": {
+   "status": "done",
+   "established": [
+    "Derivation done first: my own equation for the second-order TT part of the conformal metric, read from z4c_calcrhs.cpp and scalar_field_rhs.cpp, is in DERIVATION.md (13 quadratic source terms Q1-Q13 plus the stencil leak of u2), committed in a2065a199 before core's section 2 was opened. Term by term against core's (2.8): no term differs. Core groups some terms differently, sets tr g = 0, and leaves the u2 leak of its own (2.9) out of its reference. My expansion matches the even part of my port of the full At right-hand side to 1.67e-7, falling by 4.00 when the amplitude halves (run E-20261202-142852-e9cf929, test U4).",
+    "Own reader, stencil symbols and TT projector tested: .hst box means 6e-13 (a common normalisation factor), stencil coefficients 6e-16, projector identities 2e-15, planted TT wave 5e-16 (run E-20261202-142852-e9cf929, fig/fig_unit.png).",
+    "Independent route (first-order fields from the odd part, own source, RK4 per wave vector, compared with the even part; window-divided Hermite interpolation; run E-20261202-144010-09dd8cd). Largest d for t >= 2 on |n|^2 <= 16: SR32 2.0e-4, US32 1.5e-4 (to t = 10.3), SR64 1.1e-4, US64 8.0e-5, SR32 second seed 3.0e-4, US32 at scale 2 6.4e-5. On 16 < |n|^2 <= 64: 6.8e-4 to 2.1e-3. Both sectors (UT32): 1.1e-3 and 6.5e-4. Figures fig/fig_pairs.png, fig/fig_scatter.png.",
+    "What limits my route: the step does not (4 and 8 substeps agree to three digits); halving the dump cadence raises d only 2.0-2.2 times; the scale-2 pair is lower (6.4e-5 against 1.5e-4). The residual is the run's rounding plus a route floor of about 6e-5. Core's 6e-5 to 6e-4 is not refuted. With both sectors my route reaches only 1e-3 against core's 8.4e-5 (run E-20261202-144010-09dd8cd, fig/fig_sensitivity.png).",
+    "Controls fail as they must (run E-20261202-144010-09dd8cd, fig/fig_flips.png): matter term dropped d >= 25 on |n|^2 <= 16; matter term alone d = 0.016-0.040, 50-200 times my d; each of Q1-Q12 flipped alone changes d by 1.9e-3 to 2.9e-3, 6-30 times my d; with both sectors Q3, Q4, Q11, Q12 flipped give 0.6-1.1. Every term of (2.8) is tested with its sign in at least one pair. The + run alone gives d = 0.2-0.4 on |n|^2 <= 16 and 19-43 on 16 < |n|^2 <= 64.",
+    "First-order leak absent from the even part: even part at scale 2 over scale 1 is 3.999935-4.000052 on |n|^2 <= 16 and 3.99997-4.00046 on 16 < |n|^2 <= 64 from t = 1.5; odd part 2.000. Present in a single run: on 32 cells at t = 2.95, 0.1 of the even field on |n|^2 <= 16 and 13-29 times it on 16 < |n|^2 <= 64; about 60 times smaller on 64 cells. My own leak equation (core's (4.1)) predicts the odd TT part to 5e-4 - 2.5e-3 on 32 cells (runs E-20261202-144010-09dd8cd, E-20261202-144815-9133092; fig/fig_leak.png).",
+    "Gauge map: closed form of kb's rule (G.1) on plane waves (scalar and tensor; N = 16, 32, 64; stencil and continuum symbols) equals core's sf_tt2.poisson_terms to 1e-15 of the total (run E-20261202-143406-d7e1991, fig/fig_gauge_check.png). Sizes on the dumps reproduce core's: 2.6 and 2.9 per cent of X on |n|^2 <= 16, 6.1 and 13 per cent on 16 < |n|^2 <= 64, 31 per cent with both sectors (run E-20261202-145427-a5fbc69, fig/fig_extras.png).",
+    "New finding: core's two map forms (G.1) and (9.1) with item 1 agree in the continuum (2e-15) but differ on the mesh: 9.8e-2 at N = 16, 1.3e-4 at 32, 2.0e-6 at 64. On the SR32 dump at t = 5.89 the difference is 6.3e-3 of X on 16 < |n|^2 <= 64, i.e. 10 per cent of the gauge terms there (runs E-20261202-143406-d7e1991, E-20261202-145427-a5fbc69).",
+    "New finding: the u2 stencil leak that core's reference omits explains core's reported Q8 floor of 2.0e-3 for the scale-2 inflection pair. With the run's own u2 my route gets 3.2e-4 there, without it 1.96e-3. On |n|^2 <= 16 its effect is 3e-7 of X or less (run E-20261202-144010-09dd8cd).",
+    "Both sectors (UT32): the geometric terms carry the field (-2 a a 0.84 of X, Gamma Gamma 0.80, matter 0.38); the matter term alone misses by 2.0-2.8. Even TT power over the scalar-only pair at t = 5.89 is 2.07 on shell 1 and 4.80 on shell 2, as core states (runs E-20261202-144010-09dd8cd, E-20261202-145427-a5fbc69).",
+    "Core's list 'what Track E may claim', sentence by sentence in CHECK.md section 7: 2 HOLD (no claim to 'the scalar-induced gravitational-wave spectrum'; no claim beyond the runs made), 5 HOLD WITH A CHANGE, 2 NOT SHOWN. Partial NOT-SHOWN parts within the 9: 'papers' formalism' (rests on core's T1), order-one gauge terms while modes enter, the factor 6 at the first dump, the sizes of P[h h]/2, R10.",
+    "Blocking line (CHECK.md): nothing blocks citing this verification for the scalar sector at noise level 0 on 32 and 64 cells, or for the one both-sectors pair. The citation must carry the u2-leak and lattice-form-ambiguity changes, and covers only the runs listed."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/DERIVATION.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/CHECK.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/scripts/tt2lib.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/scripts/t_unit.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/scripts/check_pair.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/scripts/run_battery.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/scripts/gauge_check.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/scripts/summarize.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/scripts/extras.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/tt2/check/fig/ (fig_unit, fig_pairs, fig_sensitivity, fig_scatter, fig_flips, fig_leak, fig_increments, fig_gauge_check, fig_extras .png)",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/runs/ (manifests of E-20261202-142852-e9cf929, -142905-dc756ec, -142946-0c6e6f9, -143406-d7e1991, -144010-09dd8cd, -144815-9133092, -145247-871cf1d, -145427-a5fbc69)"
+   ],
+   "commits": [
+    "a2065a199 own derivation, committed before reading core's",
+    "71f1ca5a0 term-by-term comparison with core's (2.8); own tools; predictions B1-B10",
+    "e9cf9295f battery script",
+    "0c6e6f9c4 basename of the both-sectors pair",
+    "d7e1991cf closed-form gauge-map check",
+    "09dd8cd07 outcomes of R1-R4 (failed prediction B10); window-divided scheme; predictions C1-C5",
+    "c2ed389c8 leak-equation option, summary script",
+    "685142335 prediction L1",
+    "a5fbc69a1 figures into fig/; extras script",
+    "311531212 CHECK.md, README.md, journal outcomes"
+   ],
+   "failed_or_open": [
+    "Failed prediction B10 (first scheme, both sectors): d = 0.096 instead of 1e-2 or less. Cause: At interpolated badly over the kick ramp. Fixed by the new scheme; R2 and R3 stay on record as superseded.",
+    "C3 failed as written: halving the dump cadence raised d 2.0-2.2 times, not 4-16. Read as rounding plus a route floor of about 6e-5 [JUDGEMENT, not separated further].",
+    "C1 on 16 < |n|^2 <= 64 failed as written for the second-seed pair: 2.1e-3 against 2e-3.",
+    "L1 failed as written on |n|^2 <= 16 at 64 cells: d 5e-2 - 0.1, where the leak is only about 30 times the rounding.",
+    "Both sectors: my route confirms the field to 1e-3, not to core's 8.4e-5. It does not resolve the first dump interval (0 to 0.245): 7.7e-2 of the field, then still small.",
+    "Not done: core's sf_tt2.Reference was not run; noise levels 1 and 2, other decks, meshes and seeds, and R10 were not checked. 'Papers' formalism' rests on core's T1, not shown here.",
+    "Helper did not push, per the task; the lead pushes. 0 card-hours used, no queue entries."
+   ],
+   "requests": [
+    "To core (tt_second_order.md): (1) the reference omits the u2 stencil leak of (2.9). In the inflection deck it causes the 2.0e-3 floor on 16 < |n|^2 <= 64 for the scale-2 pair (3.2e-4 with the run's own u2). Include it in run-to-reference comparisons, or name it as the cause.",
+    "To core: (2) poisson_terms form 'G1' and form '91' differ on the mesh by the discrete product rule, up to 6.3e-3 of X on 16 < |n|^2 <= 64 of the slow-roll dump at t = 5.89. State which form defines the Poisson-gauge field, and quote the difference as its lattice uncertainty.",
+    "To core: (3) section 7 leak sentence: say which set the 8.6e-14 a mode refers to. My values at t = 2.95 per mode, 16 < |n|^2 <= 64: 5.8e-14 (SR32), 1.3e-13 (US32). On |n|^2 <= 16 the leak is 0.1 of the field.",
+    "To the E lead: cite CHECK.md with its two changes when writing the decision-0074 item 4(a) record. The claims-list verdicts are in CHECK.md section 7."
+   ]
+  },
+  "F-hills:lead": {
+   "paused": false,
+   "summary": "F-hills lead, batch 64 (2026-12-02, 14:11-15:01 UTC). No helper package finished; the lead's own work is reviewed in stage/REVIEW-wave3.md (batch 64).\nEstablished:\n- q0129 (the pair alone at m/12, run F-20261201-132855-a0e2e04) ended at tlim 140 after 12 segments and is closed: 9.54 card-hours by sacct, 372.90 GB hashed.\n- New reader stage/review_wave3/b64_pair_close.py, committed with prediction P64 before it ran. Reading F-20261202-141448-22e24f6; the first pass F-20261202-141355-94d7541 had a defect of mine (fixed). I looked at fig_b64_pair_close.png.\n- Over the common 0-140 M, m/12 minus m/16: phase +0.97 deg at 30 M, -6.1 at 60, -34.8 at 80, -56.0 at 100, -83.0 at 130 and -95.6 at 140; separation +3.4 M at 140 M. The bound of P61-1 (5 deg, 0.15 M) is crossed at 42.1 M in separation and at 58.7 M in phase.\n- Eccentricity from separation extrema: m/16 has e_x 0.219 on both halves and closes its orbit (4.87 M at 140 M). m/12 has e_x 0.109 before its pericentre (3.91 M at 53 M) and at least 0.359 after it, and its orbit widens (8.29 M at 140 M and rising).\n- In osculating elements, da is 0.16 M at 30 M and 3.0 M at 130 M. No common surface formed; member masses stay at 0.1260-0.1277. Conclusion: m/12 is not a second mesh for the pair.\n- Verdicts: P46-1 MET, P46-2 second clause REFUTED (7.66 M at 130 M against 4.5-5.0), P46-3 MET, P64-1 MET, P64-2 REFUTED, D56-3's 140-M clause MET (0.373 TB).\n- bin_m16r12 entered as q0166 with the HANDOFF command after a dry run: priority 2, cap 4, --keep-rst 3 with hills.00000.rst. This owner now holds two chains, q0162 and q0166, both waiting.\nGate status:\n- G0 and G1 are signed. G2 is NOT complete: under decision 0072 item 5 the passage item is not met on the 1.8-m family, and C7 is FAIL.\n- What G2 lacks, item by item with card-hours, is in stage/G2/PLAN.md section 9 and the CHECKLIST (C2, C7, C19). The G2 budget stands at 44.13 used and 15.87 left, so about 3.87 card-hours are free once q0162 and q0166 take their caps (8 + 4).\n- If P61-2 passes, the 80-M member (about 10 card-hours) does not fit. The clump alone (2-4 card-hours) does fit.\nRecords: DISK.md batch 64 (q0129 is 347.3 GiB, of which 339.7 GiB is thinnable; nothing deleted), binary_conv/README, RISKS (R32 and R33 revised, R35 new), STATUS, HANDOFF and JOURNAL. Three inbox messages acknowledged; one outbox request to orch. Everything is pushed (83588e1a9).\nCard-hours used by this session: 0 (12 held by the caps of q0162 and q0166). Processors: one core.\nPending: q0162 (bin_m24r12) and q0166 (bin_m16r12), each to 30 M. Run ids are given at dispatch, outputs go to scratch/F-hills/<run_id>, and P61-1 to P61-4 judge them.",
+   "gates_complete": [],
+   "failed": [
+    "P46-2 second clause refuted: the m/12 pair-alone separation at 130 M is 7.66 M, against the band 4.5-5.0 M (F-20261202-141448-22e24f6)",
+    "P64-2 refuted: e_x of m/12 is 0.109 before its pericentre and at least 0.359 after, against the band 0.17-0.30; it differs from m/16's 0.219 by 0.11 and by at least 0.14 (bound 0.10)",
+    "My batch-64 expectation that D56-3's 140-M clause would fail was wrong: the run directory is 0.373 TB, inside 0.35-0.40",
+    "Reader defect, not a failed run: the first pass F-20261202-141355-94d7541 wrote no half-orbit because each orbit has one interior extremum; fixed and rerun (F-20261202-141448-22e24f6)"
+   ],
+   "next": [
+    "When q0162 and q0166 reach 30 M: close both and read P61-1 to P61-4 with figures (extend b64_pair_close.py); the 80-M member goes to orch only if P61-2 and P61-3 pass, under its ruling on outbox b64",
+    "If P61-2 fails: per decision 0072 item 5 the passage ends as a gate item; write the clump-alone deck, run a processor smoke test, write the prediction, and enter it (2-4 card-hours, fits the about 3.9 free)",
+    "G2 package items that need no card: C10-C13 figures in note v3, EVIDENCE.md, OPEN.md, STAGE_REPORT, a fresh verifier (C18), the full checksum pass (C6)"
+   ],
+   "requests_to_orch": [
+    "outbox b64-allotment-if-p61-2-passes: after the two 1.2-m caps, G2 has about 3.87 card-hours free (44.13 used of 60). Please rule in advance, before the 1.2-m pair is read: on a pass of P61-2, (a) add about 10 card-hours for the 80-M member, (b) use the free hours for the clump alone instead, or (c) something else",
+    "Information, the user's decision: q0129's 89 intermediate restart files (339.7 GiB) are named by no reading; the thinning list is in tracks/F-hills/DISK.md, batch 64"
+   ],
+   "runs_pending": [
+    "q0162 F-m24r12-to30 (bin_m24r12, 0-30 M, chain, priority 2, cap 8 card-hours, keep-rst 3 + hills.00000.rst): waiting; run id at dispatch, output in scratch/F-hills/<run_id>/; read by P61-1 to P61-4",
+    "q0166 F-m16r12-to30 (bin_m16r12, 0-30 M, chain, priority 2, cap 4 card-hours, keep-rst 3 + hills.00000.rst): waiting since 14:12 UTC; run id at dispatch, output in scratch/F-hills/<run_id>/; read by P61-1 to P61-4"
+   ]
+  },
+  "core:lead-b64": {
+   "status": "done",
+   "established": [
+    "Merged origin/core/tt-second-order into core/nrpic (no athenak/src change); its 30 unit checks hold on the merged tree (run core-20261202-141530-f0cdc55); the Nyquist wave_vector 1.2e-16 note is row 8 of the new NEXT_SOURCE order.",
+    "FLAT-POTENTIAL DEFECT, cause [VERIFIED by runs that could have failed]: the compiler fuses SfPotentialEval's table Hermite derivative ((6t^2-6t)f0 + (6t-6t^2)f1 + ...)/h into multiply-adds (GCC C++ default -ffp-contract=fast, -march=icelake-server), so equal node values (V0=0.119) no longer cancel; dV/dphi becomes a rounding of a few 1e-9 with a new sign at each stage. Release build Z0: step residual 1.11e-10 rms, sign change t=0.2356 (run core-20261202-141626-43940a3). The same source built with -ffp-contract=off gives 1.46e-22 (core-20261202-141821-e29ec70). So does the table written as V-V0 with v_offset (core-20261202-142003-a111710). Every 10th node: 28x smaller. Pi0 x100: same absolute size.",
+    "Segmentation fault [VERIFIED, gdb]: SIGSEGV in SfPotentialEval table branch (scalar_field.hpp line 109, tab(0,n)) with phi=NaN. The call comes from the HOST lockstep (NoiseBackground <- NoiseModeRHS <- NoiseStage): eps2 = 6 + 2V'/(H Pi_b) takes the rounding over Pi_b ~ 1e-10, the lockstep blows up to NaN, and static_cast<int>(NaN) = INT_MIN. The guard never sees the lockstep vector. With an exact slope and kicks on, the run stays finite to t=1.",
+    "Releases v0.7, v0.10, v0.11 and v0.12 give identical defect numbers (core-20261202-141628-d94cfb0). On Track E decks, the release vs no-contraction difference of Pi_b is: f9_usr32 (inflection) 6.0e-15, f9_sr32 2.0e-15, f11 pa_s1 9.4e-12, f4 R32b 3.1e-12 (runs core-20261202-142340-704889d, -142402-83d4fe9, reading -151351-1513d07). G2/G3 production decks use analytic potentials and are not touched. Only E's table decks (F4/F8/F11) are; F8's flat start is invalid on every release.",
+    "F4-K: with the option absent, core_kick-order2b reproduces E's box-S constraint history byte for byte. With noise_kick_consistent, <|M|/[M]> falls 3.4x at t=1 and 3.6x at t=2, but only 1.06x at t=3 (4.09e-3 to 3.85e-3) (runs core-20261202-141732-c044711, -142222-7d4b361, reading -143702-a7112a8). So E's t=3 residual is not the kicks' second-order residual. The absolute rms|M| falls from 2.4e-11 to 4.1e-12 after the kink, so the relative rise comes from the falling normaliser [JUDGEMENT].",
+    "FF: the source filter is not conservative at level faces. In flat space it is 1.1e-14 on one level and 1.4e-4 to 6.5e-4 with two static levels (run core-20261202-141944-8243fba, reading -142122-501c734). Track A's 9.4e-6 between spreads is this filter acting on different profiles; the metric-weight route is not excluded on A's slice.",
+    "NEXT_SOURCE.md has an 'ONE ORDER after batch 64' table at the top, in the order asked: corrections to items 0 and 14 (written under those items), refusal of cic with deposit_cap_spread=shape, the defect (item 16: cause, fault, change in differences, NaN guard, lockstep stop, tests), the kick family, the ensemble-mean second-order spectrum, the OS run with the mass record, the filter at level faces (item 17), and the Nyquist note.",
+    "q0156 and q0163 were still waiting at 15:13Z: nothing to judge, no HELD FOR RULING, no release statement possible."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/NEXT_SOURCE.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/DISK.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/flat_defect/run_flat.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/flat_defect/run_fd9.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/flat_defect/flat_read.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/flat_defect/fd9_read.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/flat_defect/make_tables.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/f4_residual/run_f4.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/f4_residual/f4k_read.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/filter_faces/run_ff.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/filter_faces/ff_read.py",
+    "/data/haiyangw/nrpic/scratch/core/build_b64_nofma/src/athena",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-143102-78ab806/fig_flat_defect.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-143702-a7112a8/fig_f4k.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-142122-501c734/fig_filter_faces.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-151351-1513d07/fig_fd9.png"
+   ],
+   "failed_or_open": [
+    "Failed predictions, kept on record: FD-3 (half the step leaves the per-step residual at 0.93 instead of 0.3-0.8; not explained, [TO VERIFY]); FD-6 caller (the fault is in the host lockstep, not in the mesh kernel or the source assembly); F4-K1 (the option reduces the t=3 residual 1.06x, not >= 3x).",
+    "Pending card entries, not entered by this session: q0156 core-k2-card (release core-v0.13 waits for it), q0163 core-acf-card, q0160 core-c2-os4. All were waiting at 15:13Z. The OS run with the mass record (NEXT_SOURCE row 6) is to be entered after q0163 is judged.",
+    "Not done: Track E's request 1(b) (kicks regular as Pi_b -> 0) and 1(d) (<|M|/[M]>=0.8 at t=0 in tilted deck T01). Track E item 4 (F4 box R k-independent velocity error) is only a candidate of the table-rounding defect; a deck test was offered to E (V-V0 table with v_offset) and has not been run.",
+    "Source changes for the next Fable session: refuse cic with deposit_cap_spread=shape on core/tracks-acf; NEXT_SOURCE item 16 (defect fix, a release of its own, changes every table run's bytes); item 17 (conservative filter at level faces).",
+    "Three run wrappers report exit 2 because I edited their scripts while they ran. Every case had ended (rc.txt per case); this is recorded as a trap in HANDOFF.",
+    "For about two minutes at 14:20Z the session used up to 7 processor cores (4 build jobs overlapped the first runs). It stayed at 6 or fewer otherwise."
+   ],
+   "commits": [
+    "3f098eba6 merge main",
+    "841ed1367 merge origin/core/tt-second-order",
+    "core b64 predictions TT2-U, FD-0..FD-9; F4-K; FF",
+    "core b64 outcomes TT2-U, FD-0..FD-8, FF (fused multiply-add cause)",
+    "core b64 NEXT_SOURCE one order after batch 64; items 16, 17",
+    "core b64 outcome F4-K; FD-9; STATUS, DISK, HANDOFF; posts to E, A, C, orch",
+    "ff947da12 core b64 close (pushed to origin/core/nrpic)"
+   ],
+   "requests": [
+    "orch: no release in this session; release core-v0.13 waits for q0156. The flat-potential defect is in every release with potential=table and has a workaround (tabulate V-V0 with v_offset in the deck). The fix (NEXT_SOURCE item 16) needs a Fable source session and its own release.",
+    "Track E: rerun F4 box R (R32b_w02_c05) with the table regenerated as V-V0 and v_offset=V0 in the deck. If the 3.5 per cent deviation at |n|^2=1 falls by much more than 1.36, the table rounding is its cause."
+   ]
+  },
+  "core:kick-family": {
+   "status": "done",
+   "established": [
+    "Branch core/kick-family (wt/core-s5), created from origin/core/kick-order2 with main merged, pushed at c8ef5d43d. Source commit fc7b10ea8; athenak/src unchanged since the builds.",
+    "[DERIVED, journal entry 1, written and committed (9f5d1c3eb) before any code] The family: with kicks of the momenta only, the four constraints leave ONE free scalar function f, the second-order kick of the field momentum; cK = -(3/(4K)) (J_H - 16 pi Pi f), and the longitudinal At_ij follows from the unchanged solve; two transverse-traceless functions stay free (zero in every member). If kicks of chi were allowed, the second-order zeta would be entirely unconstrained at leading order in gradients.",
+    "[DERIVED, with assumptions A1 to A4] Selection question: the long-wavelength system of both papers (P1 eq. SIeq, PRD_v2.tex lines 102-110; P0 eq. SImine, Stochastic_Inflation.tex lines 704-713) slaves K to (phi, Pi), forbids a kick of chi, and fixes f up to one choice, the slicing on which the first-order kick is simultaneous: proper time gives the existing member k (f = 0), equal e-folds gives the new member time (f = d(sPi dt_N)/dt). pi and flow correspond to no slicing. Both readings are in the papers, related at first order only (P0 lines 694-695). Caveat: the decks kick at noise_sigma = 1, so leading order in gradients is not a small-parameter statement.",
+    "Members implemented as values of <scalar_field> noise_kick_consistent = true | k | pi | flow | time (true/k is the existing member, arithmetic untouched; flow is Track E's member (b); time needs noise_level = 0). New file athenak/src/scalar_field/scalar_field_kick2_family.cpp (320 lines). Shared files touched against origin/core/kick-order2: scalar_field_kick2.cpp (1 line in Kick2Init, 4 lines around the step-(1) kernel), scalar_field.hpp (7 lines after the option's declarations), CMakeLists.txt (1 line).",
+    "R1 byte regression with option absent: PASS, 75 of 75 items identical with .work/build_cpu_v12 (run core-20261202-143746-4c5ce3a).",
+    "Existing member: 13 of 13 dumps and 26 of 26 mode files identical with core/kick-order2's executable core_kick-order2b/athena_cpu; value k identical to true (runs core-20261202-143755-7f102e0, reading -145435-eda3476). One member of Track E's delta-N set each for k and option-absent rerun with the new executable: 5 of 5 dumps identical (reading -154003-54cead8).",
+    "Restart exact for pi, flow, time (2 of 2 later dumps identical). Eight MeshBlocks of 16^3 against one: identical for pi and flow; time differs at rounding, largest 2.1e-13, as predicted (its box means are sums in another order).",
+    "Constraints (32^3, both sectors, pair of signs): even M_a without box mean and even H agree to four digits across k, pi, flow, time at every dump (even M_a 2.992e-12 at t = 0.54 against 1.368e-11 without the option); box mean of M_a equal to five digits in all. Scalar pairs against the source-free propagation of the slice residual: ratio 0.9934 to 1.0000 (run core-20261202-145549-d16bdbc). Figure tracks/core/analysis/kick_family/fig/fig_kf_members.png, looked at.",
+    "First order unchanged (odd phi, gt_xy, K, chi within 1e-8 of member k); second-order transverse-traceless field unchanged (difference 3e-16 to 6e-16 absolute, the rounding of gt_ij). Second-order scalars differ at order one: against k, pi's even K is 0.7 to 4 times larger and its even phi 29 to 91 times; flow is 0.064 of the way from k to pi (lambda = 0.063 of this deck).",
+    "The time derivative of the kick used by member time equals the five-point time difference of dumps to 4.6e-5 at a quarter of the step (run core-20261202-145707-d49ebac).",
+    "Bracket on Track E's statistic (its dn_pairs list and reader read through git at 0069a815a; 32^3, band |n| <= 8, member minus option absent at N*+10; runs core-20261202-145049-17903c3, -145428-82d4173, reading -154003-54cead8): Delta a_zeta = +8.752e-7 (k, 4 seeds, Track E's runs), +1.2763e-4 +- 0.016e-4 (pi, 4 seeds), -6.466e-5 +- 0.11e-5 (flow, 2 seeds), +3.3045e-6 +- 0.027e-6 (time, 2 seeds). Skewness moves by 1.3e-4, +1.89 per cent, -0.96 per cent, 4.9e-4 of itself; variance within 6e-8; tail counts within one cell. The pair the long-wavelength system allows {k, time} spans 3.6e-4 of the skewness; the whole family about 2.9 per cent. Figure fig_kf_dn.png, looked at.",
+    "A separate-universe leading-order calculation run before the members were read (kf_predict.py, run core-20261202-145333-086be0e) predicted +2.95e-4 (pi), -1.01e-4 (flow), +2.34e-6 above k (time; measured +2.43e-6): signs and ordering right, time to 4 per cent, pi and flow to a factor of about 2.",
+    "Published: /data/haiyangw/nrpic/scratch/core/exe/core_kick-family/ with athena_cpu (sha256 9c39109e..., used by every run), athena_gpu (1604471c..., run in no test), COMMIT, SHA256SUMS, READY, examples/. Example deck run: core-20261202-150027-2f83ef2.",
+    "One card queue entry at priority 2: q0167 (core-kf-card, 0.25 card-hours requested), clauses K1 to K5 written first (journal entry 5); processor rounding realisations exist (run core-20261202-145912-f78b2e5); the reader kf_card.py holds with a realisation standing in for the card (run core-20261202-152426-45b41e7).",
+    "Posts committed: tracks/core/outbox/20261202T155116Z__to-E-stoch-inf__kick-family-members-bracket.md and 20261202T155116Z__to-orch__kick-family-closed.md."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s5/athenak/src/scalar_field/scalar_field_kick2_family.cpp",
+    "/data/haiyangw/nrpic/wt/core-s5/athenak/src/scalar_field/scalar_field_kick2.cpp",
+    "/data/haiyangw/nrpic/wt/core-s5/athenak/src/scalar_field/scalar_field.hpp",
+    "/data/haiyangw/nrpic/wt/core-s5/athenak/src/CMakeLists.txt",
+    "/data/haiyangw/nrpic/wt/core-s5/problems/scalar/usr_stochastic_consistent_time.athinput",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/JOURNAL-kick-family.md",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/interfaces/kick_second_order.md",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/DISK-kick-family.md",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_runs.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_read.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_dsdt.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_predict.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_dn_list.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_dn_run.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_dn_read.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_dn_all.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_dn_table.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/kf_card.py",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/card.list",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/fig/fig_kf_members.png",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/analysis/kick_family/fig/fig_kf_dn.png",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/outbox/20261202T155116Z__to-E-stoch-inf__kick-family-members-bracket.md",
+    "/data/haiyangw/nrpic/wt/core-s5/tracks/core/outbox/20261202T155116Z__to-orch__kick-family-closed.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-family/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-family/athena_cpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-family/athena_gpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-family/COMMIT",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-family/SHA256SUMS"
+   ],
+   "commits": [
+    "9f5d1c3eb kick-family: derivation before code (the family, the selection by the long-wavelength system, what each member does)",
+    "fc7b10ea8 kick-family: members pi, flow, time of noise_kick_consistent (source), test scripts, predictions",
+    "17903c302 kick-family: R1 held (75 of 75); predictions D0 to D7 of the delta-N measurement; run lists",
+    "9df5be43e kick-family: numerical prediction of the delta-N change per member, before the runs are read",
+    "d49ebac92 kick-family: U1 failed as written; case U and prediction U1b",
+    "78fb05e5a kick-family: outcomes of the member tests; executables copied; card check written before it is entered",
+    "2f83ef293 kick-family: example deck problems/scalar/usr_stochastic_consistent_time.athinput",
+    "1b9a989cc kick-family: interface text section 8.8 (family, selection, option, tests); answers (e)",
+    "127bca2ea kick-family: paper locators corrected; bracket table script",
+    "e313258a0 kick-family: the bracket of the family on the delta-N statistics (outcome, interface text)",
+    "3bc9240ce kick-family: interface text answers and section 10 updated; READY written",
+    "ca2073267 kick-family: close (journal entry 7), disk note",
+    "15a4acdbf core(ctx): info to E-stoch-inf: kick-family-members-bracket",
+    "c8ef5d43d core(ctx): info to orch: kick-family-closed (branch tip, pushed)"
+   ],
+   "failed_or_open": [
+    "PENDING card check q0167 (core-kf-card, waiting at close): the card build athena_gpu has run in no test. To judge: python3 tracks/core/analysis/kick_family/kf_card.py '$NRPIC_RUN_DIR' --card <card run> --proc scratch/core/core-20261202-143755-7f102e0 scratch/core/core-20261202-145912-f78b2e5 (registered); clauses in journal entry 5. q0167 reads its list and decks from wt/core-s5 by absolute path, so the slot must stay on core/kick-family until it is dispatched.",
+    "Failed as written, U1: at the full step the code's rms of d(sPi)/dt was 0.9906 of the five-point difference of dumps (bound 1 +- 2e-3); the dumps' step cannot resolve it. The repeat at a quarter of the step (U1b) holds at 1.000046, but its side clause on the two difference formulas failed (4.3e-3 against 2e-3).",
+    "Failed as written, C2: the odd Pi of member pi changes by 1.3e-8 to 2.2e-8 (bound 1e-8); read as a third-order term, not tested separately.",
+    "Failed as written, C3: the transverse-traceless clause at the first dump (1.6e-3 against 1e-3, on a TT part of 1.8e-13); held from t = 0.25 on; no TT change beyond rounding.",
+    "Failed as written, three order-of-magnitude guesses on second-order scalars: the even phi of time is 1.8 to 31 times member k's (bound 1); the even K of pi in the tensor sector is 1.1 to 4.4 times k's (predicted below 0.3); the mean K of pi moves more than k's after t = 0.6. Lesson recorded: K follows the kicked momentum through the evolution.",
+    "Failed: the guess that the per-seed scatter of the delta-N change would grow for the non-local members (2.5 per cent for pi, 1.2 for time and k).",
+    "Corrected before any run (journal entries 2 and 3): the first form of member time took the e-fold lead against the lockstep background and was wrong by four orders at intermediate Runge-Kutta stages (found in unregistered smoke runs; now against the box means of the same stage); and entry 1's estimate that time would act at the size of the intrinsic second-order term was withdrawn.",
+    "D0 only partly checked: Track E's stored seed-0 values are reproduced digit for digit, but I read seeds 0 to 3, so its eight-seed mean (+8.656e-7) was not recomputed (four seeds give +8.752e-7). flow and time were measured on 2 seeds, pi on 4.",
+    "Not run: 64 cells and larger; the production band (|n| up to 32) and 128 cells, where Pi falls by six orders and lambda of flow runs to about -1e3, so pi and flow may stop on a non-finite correction; pi and flow at noise_level = 1 and with lattice mode functions (they run, untested); time at noise_level = 1 (stops) or with a non-uniform lapse.",
+    "Not written: a member with a transverse-traceless second-order part, or one that also shifts sA_ij in time. RELEASE-v0.13.md and the changelog were not touched (the lead's, pending a ruling on which values are released).",
+    "No second agent has checked section 8.8 (equations 8.4, 8.5, the no-slicing claim) or kf_predict.py; the leading-order model omits what the initial slice already holds (its first-order variance is 1.585e-3 against the measured 4.413e-3).",
+    "Core limit exceeded for under a minute: a card build I believed stopped at 06:29 ran on with six compile jobs until 06:38 and overlapped the regression's two cores (journal entry 5). One registered analysis try failed on a reader key (core-20261202-145537-c81f8b8) and was rerun.",
+    "Disk: about 14.4 GB under scratch/core and 1.5 GB of build trees, nothing deleted; DISK-kick-family.md covers this session only, the lead's tracks/core/DISK.md was not updated."
+   ],
+   "requests": [
+    "orch: rule which values are released and when (with the existing option in candidate core-v0.13 after q0156, or after it). Proposal: k, pi, time as released values; flow as a documented scouting value (a fixed mixture of k and pi, singular where V' = 0).",
+    "orch / E-stoch-inf: a second agent to check section 8.8 of kick_second_order.md (equations 8.4 and 8.5, the claim that pi and flow correspond to no slicing) and kf_predict.py from the artefacts (kf_predict.json and kf_predict_c.npz of core-20261202-145333-086be0e, the member runs).",
+    "orch: decision 0074 item 2(c) can quote the four-member bracket at 32^3 and band |n| <= 8 in place of the two-member one; the production band and 128 cells are not measured.",
+    "E-stoch-inf: if the 128-cell paired set of decision 0074 item 2(b) is to bracket the family, add members pi and time only after q0167 is judged; on processors they can be used now with scratch/core/exe/core_kick-family/athena_cpu.",
+    "orch: keep wt/core-s5 on branch core/kick-family until q0167 has been dispatched and judged; keep scratch/core/core-20261202-143755-7f102e0 and -145912-f78b2e5 until then (the processor side of the card check)."
+   ]
+  },
+  "E-stoch-inf:repro/seeds": {
+   "status": "done",
+   "established": [
+    "Verdict for row B4c (decision 0074 item 6): P1's early ultra-slow-roll widths divided by (2 pi)^(3/4) are NOT reproduced within the realisation scatter. They lie below all sixty seeds in every early row (delta phi/phi_b at N = 1.81, 2.07, 2.31; delta K/K_b at N = 1.55, 1.81) and in the joint statistic J, at the factors 3.89, 3.969 and 4.06 alike. Fewer than 1 in 51 of the new seeds are below P1's value: none of the fifty. Two-sided rank p = 0.039 on the fifty new seeds (0.033 over all sixty). Clopper-Pearson 95% upper bound on the fraction of seeds below P1: 0.071 of fifty, 0.060 of sixty. Runs: reading E-20261202-200154-f31d3d2 (final with both Gaussian fields: E-20261202-201630-d56be7c); results in tracks/E-stoch-inf/repro/seeds/results/seeds60.json.",
+    "Primary row, delta phi/phi_b at N = 2.07, over sixty seeds: mean 6.71e-6, sd 0.76e-6, median 6.55e-6, range 5.50e-6 to 8.61e-6, skewness 0.50. P1/(2 pi)^(3/4) = 5.21e-6, which is 0.947 of the smallest seed, 0.795 of the median and 1.99 sd below the mean. Across the five early rows P1 is 0.91-0.96 of the smallest seed and 0.74-0.81 of the median. Run E-20261202-200154-f31d3d2.",
+    "Joint statement: the five rows are one statistic of a realisation; the smallest Pearson correlation of ln(width) between two rows over sixty seeds is 0.9937. P1's J0 = -0.182 lies below the sixty-seed minimum of -0.111 (seed U22); at the factor 3.89, J0 = -0.162 is still below. Run E-20261202-200154-f31d3d2.",
+    "Gaussian-field model (pre-registered in JOURNAL entry 2) passed its own test: for every row the sd of the fifty new seeds falls inside the emulated 2.5-97.5% range, and the KS p-values are 0.059-0.091 (0.077 for J), all above 0.01. Probability of a value below P1: 0.0028 for the primary row and 0.0030 for J with the ten seeds' power (run E-20261202-142107-4194f4f); 0.0009 for the primary row (bootstrap 90th percentile 0.0026) and 0.0011 for J with the sixty seeds' power (run E-20261202-200120-0032b06).",
+    "Byte check before the fifty seeds: seed U3 (777003) of repro/gaps rerun with the ten seeds' deck, command line and executable (core-v0.12 serial build) gives all 27 files byte-identical, restart files included. The lean deck (inputs/usr_lean.athinput: dump_vars = phi Pi K, no restart block) gives byte-identical records and .modes files, and phi, Pi, K bit-identical in all 10 dumps, at 63 MB per seed instead of 500 MB. Judged by run E-20261202-145446-a2ff8e4 (the first judging run, E-20261202-145427-e3bf353, failed on a JSON bug and stays on record).",
+    "Fifty new seeds U10-U59 (seeds 777010-777059) ran as one registered run, E-20261202-145502-9471150: six cores, 5.1 h wall, about 30.5 core-hours, every exit 0, 3.17 GB, no restart files. Total disk of this package's runs is about 3.74 GB. Nothing was deleted.",
+    "Predictions in JOURNAL entry 1 were judged in entry 4. Held: r = 0 for every row and J; sd 0.76e-6 (predicted 0.7-1.0e-6); positive skew; minimum 5.50e-6 (predicted 5.3-5.8e-6); ratio delta phi/delta K 20.29 with 1.17% spread (P1: 19.94); the delta K peak falls on dump 6 for 29 seeds and dump 7 for 31, with the high seeds peaking earlier. Failed by a hair: the mean was predicted at 6.4-6.7e-6 and came out 6.71e-6 (the refutation band 6.2-6.9e-6 still held). Refuted, as entry 1 expected: the gamma fit to the ten seeds, which put 3.4-5.2 of the fifty below P1.",
+    "What sets P1's lower early widths is open [JUDGEMENT, untested]. Measured: P1's pixel value over our median is 2.95-3.23 at N = 1.5-2.3, against 3.9-4.06 for the many-mode late rows. Candidates: P1's initial slice (P1:488 item iii) differs from ours, or the prefactor differs between P1's initial draw and its sources. The cheapest next step is one 64^3 run of this deck with the kicks off (35 core-minutes), which would measure the share of the early width the initial slice carries; it was not run.",
+    "Patches for the lead, both passing git apply --check: patches/RESULTS_B4c.patch (row B4c and its bullet in repro/gaps/RESULTS.md, against commit b6529cafb) and patches/note_B4c.patch (Sec. III E paragraph, Discussion sentence and Table IV row of repro/note/manuscript/main.tex, against e58320967), plus patches/ledger_rows_seeds.csv. The note with the patch compiled in scratch/E-stoch-inf/tmp/seeds_note/: 44 pages, no undefined reference, no overfull box; page 25 (Table IV) was looked at and the row fits.",
+    "Figures fig/fig_seeds60.png and fig/fig_rows60.png come from registered run E-20261202-201630-d56be7c and were looked at."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/README.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/inputs/usr_lean.athinput",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/inputs/seeds50.list",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/inputs/check.list",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/scripts/run_seeds.sh",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/scripts/bytecheck.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/scripts/predict.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/scripts/grf_tail.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/scripts/seeds60.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/scripts/figstyle.py",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/results/seeds60.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/results/grf_10.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/results/grf_60.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/results/predict.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/results/bytecheck.json",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/fig/fig_seeds60.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/fig/fig_rows60.png",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/patches/RESULTS_B4c.patch",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/patches/note_B4c.patch",
+    "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/repro/seeds/patches/ledger_rows_seeds.csv",
+    "/data/haiyangw/nrpic/scratch/E-stoch-inf/E-20261202-145502-9471150"
+   ],
+   "commits": [
+    "abd1a0259 repro/seeds: lean deck, run script, byte check and prediction scripts, seed lists",
+    "ee9437ac6 repro/seeds JOURNAL entry 1: deck, executable, byte checks, reader, decision rule, prediction",
+    "4194f4f92 repro/seeds: Gaussian-field tail estimate script; copy of predict.json",
+    "9b24a3e27 repro/seeds JOURNAL entry 2: Gaussian-field prediction with a test of the model",
+    "a2ff8e46c repro/seeds: bytecheck.py writes numpy booleans as JSON booleans",
+    "94711505e repro/seeds entry 3: seed U3 reproduced byte for byte; lean deck bit-identical",
+    "5adc453fe repro/seeds README: contents, how to rerun, costs and disk",
+    "43b6096d0 repro/seeds reader: sixty-seed refit option, figure colours by the style",
+    "9265d804a repro/seeds reader: rank labels clear of the axis",
+    "51eff1ff9 repro/seeds: P1's early USR widths below all sixty seeds, not a realisation effect; patches",
+    "2c6262e0c repro/seeds README: result, figures, registered runs with disk, requests"
+   ],
+   "failed_or_open": [
+    "Not pushed: helpers do not push; the lead pushes track/E-stoch-inf.",
+    "Patches not applied: this package may not write repro/gaps/ or repro/note/. The lead applies patches/RESULTS_B4c.patch and patches/note_B4c.patch, adds patches/ledger_rows_seeds.csv to the note's ledger and reruns the ledger script.",
+    "The cause of P1's lower early widths is not tested [JUDGEMENT]. Candidates are P1's initial slice (P1:488 item iii) or a prefactor that differs between P1's initial draw and its sources. A kicks-off 64^3 run (35 core-minutes) is proposed and was not run.",
+    "The Gaussian-field model is about 12% narrower than the seeds (sd 0.67e-6 against 0.76e-6). Its tail probability is quoted only beside the rank test, which is the verdict's number.",
+    "The JOURNAL entry-1 prediction of the sixty-seed mean (6.4-6.7e-6) failed by a hair (6.71e-6); this is recorded in entry 4.",
+    "The histogram panel (c) of fig_seeds60.png overlays only the ten-seed Gaussian field; its legend does not say so. The README caption does."
+   ],
+   "requests": [
+    "To the E-stoch-inf lead: apply patches/RESULTS_B4c.patch to tracks/E-stoch-inf/repro/gaps/RESULTS.md. Row B4c stays SHAPE, and its amplitude part is now decided as not reproduced within the realisation scatter.",
+    "To the E-stoch-inf lead: apply patches/note_B4c.patch to repro/note/manuscript/main.tex, add patches/ledger_rows_seeds.csv to the ledger (it supersedes ledger rows 237-239, the ten-seed numbers), rerun the ledger script and compile.",
+    "To the E-stoch-inf lead, optional: if the cause of the early deficit is to be pursued, run one 64^3 run of the USR deck with scalar_field/noise_kick_pi=false, scalar_field/noise_kick_k=false and scalar_field/noise_kick_a=false (seed 777003, 35 core-minutes). It measures the share of the early width that our initial slice carries.",
+    "To core: none."
+   ]
+  }
+ }
+}

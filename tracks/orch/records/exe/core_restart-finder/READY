@@ -1,0 +1,134 @@
+READY: executables of branch core/restart-finder (core, batch 18, 2026-11-25)
+==============================================================================
+athena_cpu (serial), athena_cpu_omp (threaded), athena_gpu (one A100): release core-v0.7
+(main at 0b5c3e7d) plus three items for release core-v0.8. Source commit, build lines
+and checksums: COMMIT, SHA256SUMS. Interface texts (what, why, every test with its run
+id), on the branch:
+  tracks/core/interfaces/restart_outputs.md   outputs of a continued run
+  tracks/core/interfaces/finder_stop.md       horizon finder, excision guard
+Journal with predictions and outcomes, also the failed ones:
+tracks/core/JOURNAL-restart-finder.md. Changelog entries: tracks/core/CHANGELOG.md, top
+section. No output file of a run changes when the two options are absent and the run is
+not continued: byte regression against core-v0.7 PASS, 75 of 75 items, final serial
+build (run core-20261125-142602-33f4005).
+
+1. Acts without an option: a run started with -r <restart file>
+----------------------------------------------------------------
+a. Tracker file <base>.co_<n>.txt: kept and appended to (release core-v0.7 started it
+   again at every start, so a chain kept only its last segment). Records of cycles at or
+   after the first cycle of the continued run are removed first; header only in a new
+   file. A wrapper that saves the tracker files before each segment is no longer needed
+   and does no harm.
+b. Mesh history (<base>.z4c.user.hst and the others of file_type = hst): no second
+   header.
+c. <base>.cons.hst (<particles> cons_dcycle > 0, uniform mesh, one rank): the record
+   due one or two cycles after the restart is no longer lost. The particle restart file
+   <rst>.prt ends with a block NRPCNS01 (32 bytes per cell) when a record is due at the
+   cycle after the dump (docs/FORMATS.md).
+Restart files of core-v0.7 can be continued with these executables and the other way;
+only the one conservation record of that restart is then missing.
+  Example input:  problems/tests/restart_outputs.athinput
+      python3 cosmo/ic/make_lattice.py --n 16 --ppc 1 --L 4 --noise-x 0.05 --noise-u 0.05 --seed 7 --out DIR
+      athena -i problems/tests/restart_outputs.athinput particles/particle_file=DIR/particles.nrp -d RUN
+      (send SIGTERM, or let Slurm preempt it)   athena -r RUN/rst/<newest>.rst -d RUN
+  Test script:    tracks/core/analysis/restart_finder/restart_test.py
+
+2. New options (both read only when present; to set one on the command line the input
+   must declare it)
+-------------------------------------------------------------------------------------
+<fastflow> polish_iterations_<n> = N   (integer, 0 when absent, below flow_iterations_<n>)
+    After the mass rule mass_tol_<n> is first met the flow goes on for N iterations; the
+    surface is accepted at the first iteration after them at which the rule holds
+    again; a flow that does not settle ends "not found" at flow_iterations_<n>.
+    Use with mass_tol at 1e-5 (the value of puncture_setup) or below, N = 100,
+    flow_iterations 400 or more. NOT with the finder's default mass_tol 1e-2: it then
+    accepts unconverged surfaces while a horizon jumps.
+<particles> ah_exc_max_growth = g      (real > 0, 4 when absent)
+    A horizon is used for excision (ah_exc_factor) while its smallest radius is below
+    g times <fastflow> initial_radius_<n> (1 when absent). A hole that grows past that
+    radius loses its horizon excision; raise g or initial_radius.
+  Example input:  problems/tests/finder_polish.athinput
+      (particles: make_infall of tracks/core/analysis/restart_finder/finder_test.py)
+      athena -i problems/tests/finder_polish.athinput particles/particle_file=infall.nrp \
+             fastflow/polish_iterations_0=100
+  Test scripts:   tracks/core/analysis/restart_finder/finder_test.py, finder_probe.py
+
+Reading horizon files (finder_stop.md section 2): <base>.horizon_summary_<n>.txt repeats
+the last accepted surface when a search fails; found or not, the reason and the number
+of flow iterations are in <base>.horizon_status_<n>.txt (<fastflow> diagnostics = true).
+Column 1 of the summary is the stage of the integrator, not the cycle.
+
+3. python/nrpic/figstyle.py
+---------------------------
+save() writes PDF files without a creation date (with SOURCE_DATE_EPOCH set: that
+date), so a figure script run twice gives the same bytes. The vendored copy
+harness/style/figstyle.py is unchanged (proposal to the orchestrator).
+
+4. Tested (processors; runs under scratch/core/<run id>/)
+----------------------------------------------------------
+Continued runs, final serial build:
+- problems/tests/restart_outputs.athinput (periodic, particles, Z4c, a moving tracker,
+  conservation record every 4 cycles) cut by SIGTERM at cycle 24, 25, 26, 27 and twice
+  (14, 27), continued: all 17 output files byte-identical to the uninterrupted run, the
+  last restart file and its .prt too; core-v0.7 differs in the tracker file (24 to 27
+  records missing), the header (4 lines against 2) and, cut at 26 or 27, the record at
+  t = 1.6875 [core-20261125-142556-a424739; first builds core-20261125-133539-961dcbd]
+- continued from the restart file before the newest (first segment ran past it): the
+  tracker file is that of the uninterrupted run; the other appended files hold the
+  overlap twice, as before [same runs]
+- cases S2 and S1 of tracks/core/analysis/preempt/term_test.py: no file of the
+  continued run differs (21 and 27 files); a restart file with the block continued by
+  core-v0.7 and a core-v0.7 file continued by the new build: status 0, one record
+  missing [core-20261125-134353-9f7fdc3; builds before the correction of the finder
+  rule, which differ in z4c/fastflow.cpp only]
+- problems/puncture/by_binary.athinput at three refinement levels (outflow faces), 8
+  cycles cut at 4, threaded build: both tracker files of the continued run byte-identical
+  to the uninterrupted run; core-v0.7 keeps the last 4 records only
+  [core-20261125-142953-bf5a228, figure core-20261125-145908-fbd5598]
+Finder, final threaded build:
+- first 2 M of a puncture (cells M/8, 16 searches, the horizon jumps from 0.465 to
+  0.61 M): mass_tol 1e-5 with 100 polishing iterations is found at the same ten
+  searches as the tight rule (1e-9) and agrees within 6.3e-8; not found at six, where
+  the tight rule is not found either; mass_tol 1e-5 alone is found at twelve (within
+  2.3e-5 at the ten); mass_tol 1e-2 with polishing reports three unconverged surfaces
+  as found. Without the option: 8 files byte-identical to core-v0.7
+  [core-20261125-141832-01d4aee, judged again in core-20261125-144217-15cea77]
+- Track D's V-1L dumps (settled puncture, cells M/8), t = 100, 250, 400, 500 M: 1e-5
+  with polishing within 6.3e-9 of the tight rule from the stored radius (102 to 111
+  iterations) and within 6.1e-9 from 2 M outside (148 to 150)
+  [core-20261125-144142-5858c3d]; first form of the rule at eleven dumps, 100 to 500 M:
+  within 6.3e-9, where mass_tol 1e-5 from outside ends 6.0e-5 to 6.8e-5 low
+  [core-20261125-131950-1fb387d]
+- cost on processors (two threads): 6 to 8 ms per flow iteration, 0.7 s per search for
+  100 polishing iterations
+Guard: 237 particles removed inside the horizon without the option and with
+ah_exc_max_growth = 4.0 (outputs byte-identical); none with 0.4, which puts the guard
+radius inside the horizon [core-20261125-141832-01d4aee]
+figstyle: two runs of one script give byte-identical PDF files; the old save() does not
+[core-20261125-135435-e82c50d]
+
+5. NOT tested, not done
+-----------------------
+- No run of athena_gpu at all yet. Its first is the card check, shared-queue entry
+  q0049 (label core-rf-card, priority 2; list
+  tracks/core/analysis/restart_finder/card/card_rf.list, judged by card_check.py): the
+  restart deck on a card, a card continuing a restart file of the processor build, the
+  finder with polishing and its cost per search on a card, the guard. Until the journal
+  reports it, a track that uses athena_gpu runs it first on a short deck of its own.
+- Conservation record on several ranks: the block is not written there; the record due
+  at the next cycle is still lost, the one due two cycles later recovered. Not run on
+  several ranks at all.
+- Only the tracker file is cleaned of records beyond the restart. After a kill without
+  a restart file at the end (SIGKILL, node failure) the other appended files hold the
+  cycles since the last restart file twice, as before.
+- Tracker file on an adaptive mesh across a regrid at the restart; several trackers in
+  a periodic box; several ranks.
+- A horizon that grows through the guard radius during a run (Track D's ES-FL deck at
+  219.5 M with ah_exc_max_growth above 4): the test puts the guard radius inside the
+  horizon from the start. Track D's deck to 240 M is a card run of Track D.
+- Polishing with a moving puncture, a common horizon of a pair, a horizon in matter,
+  several ranks, a periodic box. An intermediate tolerance (1e-3, 1e-4) with polishing.
+- Why the flow of the example deck does not settle below 1e-5 at t = 1.75 and 1.875
+  (it does not with or without the option).
+- The angular offset of ntheta 16 against 32 (1.8e-4, finder_stop.md) is Track D's
+  measurement, not repeated.

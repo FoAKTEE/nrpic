@@ -1,0 +1,32 @@
+9dfa9eaddb9454d7e97944f87542177967226b23
+release core-v0.13 (source tree of branch core/noise-draws at 9dfa9eadd, athenak/src tree
+08f070fa04afed66e0819ab7aa02eb3b8f307aab, merged into core/nrpic at 7644b0ed3 in batch 73; git diff
+9dfa9eadd 7644b0ed3 -- athenak/src python scripts problems is empty). The tree holds the branches
+core/tracks-acf, core/defects, core/kick-order2, core/kick-family (through the trial merge
+core/union-v13), core/tt2-ensemble and core/noise-draws on release core-v0.12. Released by decision
+0083 items 2 to 4 (tracks/core/RELEASE-v0.13.md).
+HEAD of core/nrpic at publication: 7644b0ed3b942bd34fb6cdfadc9dd33320fd6679 (and the text commits after it).
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+  athena_cpu      serial: copy of scratch/core/exe/core_noise-draws/athena_cpu = wt/core-s3/.work/build_cpu_nd
+                  (scripts/build_cpu.sh, JOBS=6, 2026-12-02 13:11 PST; g++ 11.4.0, Kokkos Serial, -O2 -g,
+                  -march=icelake-server; source b5c14a8cc, athenak/src tree 08f070fa, the same as the release's).
+                  Byte regression 75 of 75 against core-v0.12 (core-20261202-213914-6f3f4cc); processor side of
+                  the card check q0171 (core-20261202-214547-30ca8ce); CT1, CT2, CT5 of batch 72
+                  (core-20261203-032038-4260563); Y0 of batch 73: writes the twins of q0156 and q0167 byte for byte
+                  (core-20261203-035235-bc6f28b).
+  athena_gpu      card: copy of scratch/core/exe/core_noise-draws/athena_gpu = wt/core-s3/.work/build_gpu_nd
+                  (scripts/build_gpu.sh, JOBS=4, 2026-12-02 13:31 PST; nvcc CUDA 12.6, host g++ 11.4.0, -O3
+                  -DNDEBUG, A100; same source). The executable of the card check q0171 (job 6128, run
+                  core-20261203-021930-6b7d3f8): K2 failed as written in two labels and restated by decision 0083
+                  (judge run core-20261203-041639-d8181bb). The card checks q0156, q0163, q0167, q0168 ran on the
+                  branches' own card builds (RELEASE-v0.13.md section 1).
+  athena_cpu_omp  threaded: JOBS=4 scripts/build_cpu_omp.sh in the clone scratch/core/tmp/trial_v013 (detached at
+                  9dfa9eadd), .work/build_cpu_omp_v13rc, 2026-12-02 19:10 PST (batch 72; Kokkos OpenMP, -O3 -DNDEBUG -g).
+                  Run in no test of this release (the threaded build is not a byte reference).
+  athena_cpu_mpi  MPI: JOBS=4 CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" scripts/build_cpu.sh in the same clone,
+                  .work/build_cpu_mpi_v13rc, 2026-12-02 19:15 PST (batch 72). Smoke test CT3
+                  (core-20261203-032038-4260563): one rank writes the 17 files of athena_cpu byte for byte; two ranks
+                  equal one rank (0.0).
+Not published (a yardstick, not a release executable): the same tree built with -ffp-contract=off,
+scratch/core/tmp/trial_v013/.work/build_cpu_nofma_v13rc (sha256 d8722e07..., batch 73; decision 0083 item 3).
+published 2026-12-02 20:25 PST by the lead of core (batch 73, session core-lead-73)

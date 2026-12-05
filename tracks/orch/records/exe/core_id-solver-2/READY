@@ -1,0 +1,178 @@
+READY of core/id-solver-2 (work package idsolve2 of core, waves 3a and 3: the
+initial-data solver inside the code, second pass). Second publication, 2026-11-21
+(the first, source 76add0c of 2026-11-20, is kept beside this directory as
+core_id-solver-2.old.*). Source: the branch merged with main at release core-v0.5
+(merge commit 395e17d; athenak/src unchanged in the publishing commit, see COMMIT):
+THESE EXECUTABLES ARE RELEASE core-v0.5 PLUS THE SECOND PASS OF THE SOLVER.
+Evidence and every number: branch core/id-solver-2, tracks/core/JOURNAL-idsolve2.md
+(entries 1 to 19) and tracks/core/interfaces/id_solver2.md (with the first pass,
+id_solver.md, still valid for everything not changed here). Test scripts, numbers,
+figures: tracks/core/analysis/idsolve2/ (test_*.py, regress_*.py, check_threads.py,
+*_numbers.json, figs/). Inputs and particle-file maker: problems/idsolve/ (README.md).
+
+STATUS
+  Tested branch executables for scouting runs (decision 0013):
+    athena_cpu      processors, serial (scripts/build_cpu.sh: g++ -O2, asserts on)
+    athena_cpu_omp  processors, threaded (scripts/build_cpu_omp.sh: OpenMP, -O3; run it
+                    with scripts/cpu_run.sh, tracks/core/interfaces/threaded_build.md)
+    athena_gpu      one A100 (CUDA 12.6). COMPILED, NOT RUN ON A CARD (see below).
+  Single rank (with id_solve a run on more than one rank stops with a message).
+  WHICH BUILD RAN WHAT
+    The tests R0 to K below ran the builds of 76add0c (the branch before the merge with
+    main), R2 and P5b the build of 4266c2d (one branch of the solver changed: BEFORE
+    USE 5). The executables published here are tied to them on processors:
+    M0  without id_solve: all 59 output files of nine set-ups byte-identical to
+        release core-v0.5 (run core-20261121-080113-2230974)
+    M1  with id_solve, the four example inputs of the first pass at 32 cells against
+        release core-v0.5: with id_far = robin byte-identical for matter at rest and on
+        the torus (run core-20261121-080151-4db2e1d)
+    M2  eight second-pass cases replayed write the bytes of the runs before the merge,
+        79 files, an evolution and three refined meshes included; the moving Gaussian
+        at 128 cells likewise (runs core-20261121-080135-890689a, -081010-968d6d6)
+    T   athena_cpu_omp with 4 threads: same iterations as athena_cpu in four cases, psi
+        to 2e-15, W to 2e-14, a repeated case byte-identical, 3.6 to 4.5 times faster
+        (run core-20261121-081048-0c563b2); with 6 threads the Zel'dovich ball at 128
+        cells with its evolution: same iterations as the serial run of test B, psi to
+        1e-15, W to 4e-13, solve 2.5 minutes and 16 steps 5.7 minutes against 31 and 58
+        (run core-20261121-082948-264c21a)
+    N   id_solve together with the region norms of core-v0.5 (run
+        core-20261121-082710-5866399)
+    athena_gpu: the card check of this build is staged and was NOT submitted (two card
+    jobs of core were queued on 2026-11-20 and on 2026-11-21): journal entry 16 has the
+    list, the references and the analysis command. Card check K ran the card build of
+    76add0c (uniform meshes, 128 cells). Never run on a card with any build: refined
+    meshes, the torus, punctures with matter, the change of 4266c2d.
+
+CHANGES AGAINST RELEASE core-v0.5 (only in runs with id_solve = true; M0, M1)
+  1. On a mesh with no periodic face the far field is ON by default: psi changes by
+     1e-8 (Gaussian at rest), 4e-8 (expanding ball), 1.5e-6 (moving Gaussian), W of the
+     moving Gaussian by 2.7e-3 of its maximum (the closure error of the first pass);
+     id_far = robin gives the release's bytes for matter at rest. A torus: no change.
+  2. Moving matter: the Jacobian of the scalar part holds the trace of the deposited
+     stress (psi 6e-15, W 5e-16; same iterations).
+  3. Puncture components of nrpic_cf enter the solve (psi = psi_s + u); refined meshes
+     are accepted; the record has two more comment lines.
+
+BEFORE USE
+  1. Judge data in the matter region, never over the whole mesh: the outflow faces of
+     Z4c dominate whole-mesh norms of |H| and |M| within a few steps whatever the data
+     (test B: the face layer has the same mean |H|, 1.3e-4, in solved and unsolved
+     data). The code writes norms inside and outside spheres itself (release
+     core-v0.5: <particles> region_dcycle = n, region_radius1..4 -> <basename>.region.hst;
+     test N: on the solved ball the record equals the field dumps to 9e-9 and the run
+     is otherwise unchanged). The shell between two spheres:
+     H2^2 = (V_in2 H2_in2^2 - V_in1 H2_in1^2)/(V_in2 - V_in1).
+  2. M_psi of the far-field line is the monopole of psi inside the sphere of the
+     moments: it is NOT the ADM mass of Bowen-York data (low by 0.026 of 1.1456 for
+     P = 0.5 m with the faces at 16 m) and NOT the mass of an expanding table of format
+     2 (flat slices: the mass is in K). P_ADM and J_ADM are sums of the deposit and the
+     punctures inside that sphere.
+  3. Punctures: use id_residual = stencil, or code with id_puncture_radius >= 3. With
+     momentum or spin the error of u has a floor set by the distance of the faces, not
+     by the cell size: 2.7e-4 (16 m/R)^2 for P = 0.5 m and faces at R (1 per cent of u at
+     the puncture at R = 16 m; tests P1, P6): put the faces far. The source of a
+     puncture peaks at r = 3m/8 (momentum) and m/12 (spin): refine about each puncture
+     to cells of m/8 or smaller (test P7: then u at the punctures is converged to 0.7
+     per cent or better; uniform dx = 0.25 was 5.7 per cent off for a spinning one).
+  4. Vector part on refined meshes (id_vector_residual = code): the monitor of the
+     momentum constraint stalls at level boundaries (max|M| 2.0e-2 on the refined torus
+     against 2.6e-4 on the uniform one); away from them it solves as on a uniform mesh.
+     The scalar part is not affected.
+  5. FIXED HERE (was a defect of the first publication, source 76add0c): id_vector =
+     true together with a puncture that has momentum or spin put a spurious right side
+     into the outermost layer of active cells (the ghost cells at the faces hold the
+     trial curvature as extrapolated by the outflow condition of Z4c, from which the
+     closed-form Bowen-York curvature of the ghost position was subtracted): 3.2e-5 per
+     cell in test P5, P_ADM of the record off by 5.6e-5. Now the remainder is continued
+     linearly into those ghost cells: 8e-18 per cell, P_ADM equal to the puncture's
+     momentum plus the particle sum to 13 digits (P5b).
+  6. Cost on one processor core: a solve with millions of particles is slow (moving
+     Gaussian at 128 cells, 5.9 million particles: 12 minutes with the writing of its
+     particle file; Zel'dovich ball at 128 cells: 31 minutes for the solve); use
+     athena_cpu_omp (the same ball: 2.5 minutes with 6 threads) or a card.
+
+NEW OPTIONS (all in <particles>, read only if present; with id_solve = true)
+  id_far = multipole       DEFAULT on a mesh with no periodic face: the 1/r fill of the
+                           faces acts on psi - psi_far and W - W_far, the exterior
+                           multipole expansion (l <= id_far_lmax) of the right sides about
+                           the Robin centre; removes the closure error of W of the first
+                           pass. id_far = robin restores the first pass (byte-identical
+                           for matter at rest, tests R1 and M1).
+  id_far_lmax = 4          0 to 4
+  id_far_radius = 1.0      moments over the sphere of this fraction of the distance from
+                           the Robin centre to the nearest face
+  id_lin_solver            bicgstab (default on a refined mesh) or cg (default otherwise)
+  id_punctures = true      use the puncture components of nrpic_cf: psi = psi_s + u,
+                           psi_s = 1 + sum m/(2 r) in closed form, u solved
+  id_puncture_radius = 1.0 in bare masses: inside, the residual is the seven-point form
+                           whatever id_residual
+  (no option) refined meshes (static refinement): the solve on the level structure of
+                           the run; <gravity> mg_bc = robin is accepted there now
+  (no option) moving particles: the Jacobian of the scalar part includes the trace of
+                           the deposited stress
+  Outputs: <basename>.idsolve.txt gets "# second pass: ..." and "# far field: M_psi,
+  P_ADM, J_ADM"; on a refined mesh id_dump writes <basename>.idsolve.blk.bin
+  (docs/FORMATS.md).
+  An option absent from the input file cannot be set on the command line: add the line
+  to the <particles> block of a copy of the input.
+
+EXAMPLES (one input each; commands in their headers and in problems/idsolve/README.md)
+  problems/idsolve/puncture.athinput      boosted Bowen-York puncture, vacuum
+                                          (id_punctures, id_puncture_radius, id_far);
+                                          with particle_file a matter shell
+                                          (make_ic.py shell)
+  problems/idsolve/gaussian_boost.athinput moving Gaussian: far field (default now;
+                                          id_far = robin, id_far_lmax, id_far_radius
+                                          as lines of the <particles> block)
+  problems/idsolve/ball.athinput          expanding ball; Zel'dovich particles
+                                          (make_ic.py zeldovich) with id_vector = true,
+                                          id_vector_residual = code
+  problems/idsolve/torus.athinput         torus; id = file for a field file (CMC data)
+  refined mesh: add <mesh_refinement> refinement = static and <refined_regionN> blocks
+  to any of them (id_lin_solver = bicgstab is then the default;
+  tracks/core/analysis/idsolve2/test_c.py and test_p.py write such inputs)
+
+WHAT IS TESTED (processor builds before the merge unless stated; run ids in the
+interface, section 5; M0, M1, M2, T above tie this publication to them)
+  R0  no id_solve: byte-identical to release core-v0.3 (nine set-ups, 59 files)
+  R1  id_far = robin, matter at rest: byte-identical to the first pass
+  W1  moving Gaussian, far field against the semi-analytic W: error of W_x at the face
+      centres 9.3e-4, 2.4e-4, 5.9e-5 at 32, 64, 128 cells (plain fill: 9e-3 at every
+      resolution); P_ADM of the record = sum m u_x to round-off
+  W2  off-centre moving Gaussian: J_ADM = x times P to 6e-10
+  C1  coupled solve with fast particles (Lorentz factor 1.4): max|H| 0.57 -> 2e-11,
+      max|M| 0.20 -> 3e-7
+  B   Zel'dovich ball of Track A at 32, 64, 128 cells with evolution to t = 2: after
+      the solve max|H| 1e-13 to 2e-12 in the matter; in the evolution the solved ball
+      keeps the mean |H| of the solved sphere (ratio 1.00, 1.02 at 32, 64 cells; 1.15 to
+      1.43 at 128), the unsolved data are 12.5 times worse in the shell at 128 cells
+  C   static refinement (one and two levels), torus with a refined cube: the run's own
+      monitor at t = 0 at 1e-12 to 1e-9 on every level, level boundaries included;
+      refined Zel'dovich ball evolves as the uniform run to 1 per cent
+  G   Track A's CMC peak (K = -3H, torus of 100 Hubble lengths) from psi = 1: converges
+      for mu = 0.03 to 0.7, psi_GE recovered to 1e-7 to 6e-7 at 64^3
+  P1  vacuum Bowen-York puncture against the multipole reference (floor 2.8e-4, see
+      BEFORE USE 3); P2 puncture in a matter shell, second order in both modes;
+      P3 the same on two static levels; P4 three punctures (P_ADM, J_ADM exact);
+      P5 puncture with momentum in a moving shell (converges; P5b with the source of
+      4266c2d: P_ADM exact); P6 the floor of P1 falls as R^-2 with the faces at 32 and
+      64; P7 three punctures on static levels down to cells of 1/32: u at the punctures
+      converged (self-convergence; no independent reference)
+  R2  the processor build of 4266c2d against the build of 76add0c: seven cases
+      byte-identical
+  K   card build of 76add0c on one A100, four cases at 128 cells: same iterations as
+      the processor build, psi to 2e-15, W to 3.5e-13 (NOT repeated with the card build
+      published here)
+
+NOT TESTED / LIMITS
+  MPI (stops on more than one rank); adaptive refinement beyond the level structure at
+  t = 0, and id_solve together with <amr_criterion0> method = user of core-v0.5; thread
+  counts other than 4 and 6, deposit_threads = private, the torus with threads; a
+  fourth-order L W for the vector part at level boundaries; a far field on meshes with
+  some periodic and some open faces (plain fill there); trial metrics that are not
+  conformally flat (fatal error); punctures with a table of format 2 or with nrpic_cosmo;
+  spinning punctures with matter; on a card: the card build published here at all, and
+  with any build refined meshes, the torus, the CMC peak, P2 to P7. Lapse and shift stay
+  those of the problem generator. The l = 3, m = 0 term of the multipole faces of the
+  Newtonian multigrid (mg_bc = multipole) is not harmonic (journal entry 1): not
+  changed here.

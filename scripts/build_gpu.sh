@@ -9,5 +9,8 @@
 #
 # Environment: PROBLEM=z4c/z4c_one_puncture  DEBUG=1  JOBS=16  CUDA_HOME=/usr/local/cuda-12.6
 #              HOST_ARCH=ICX  CMAKE_EXTRA="..."  RECONFIGURE=1   (see scripts/_build.sh)
+#              another machine: GPU_ARCH=HOPPER90 (an H200; default AMPERE80), MPI=1 (several
+#              cards), ARGS_ONLY=1 (print the cmake arguments, build nothing); CUDA_HOME
+#              unset where /usr/local/cuda-12.6 does not exist: from the nvcc on PATH
 # Prints the absolute path of the executable as the last line of output.
 exec "$(dirname "${BASH_SOURCE[0]}")/_build.sh" gpu "$@"

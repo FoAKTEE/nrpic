@@ -1,0 +1,7 @@
+branch core/id-solver-2 (work package idsolve2 of core, wave 3a)
+source of athenak/src: 76add0c209db1abdd08ff3e661c38733dc9afc0e (76add0c)
+publishing commit: 5b5a1aba43b85f5b19dec03efed0e49702bdd510
+athenak/src between the two: no change
+athena_cpu: scripts/build_cpu.sh into wt/core-idsolve2/.work/build_cpu (g++ 11.4.0, -O2 -g, asserts on)
+athena_gpu: scripts/build_gpu.sh into wt/core-idsolve2/.work/build_gpu (CUDA 12.6, A100)
+published: 2026-11-20T22:16:37Z

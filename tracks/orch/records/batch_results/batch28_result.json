@@ -1,0 +1,57 @@
+[
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "Track A, lead of batch 28 (13:19-14:17 PST). All work is committed and pushed to track/A-emd-pbh at a14c2b67c. Pause flag was never set.\n\nResults:\n- A2H holds. S1L-h, the triaxial peak run at half amplitude (A-20261126-125306-0653547, 1.18 card-hours), first crosses along z at the centre in (13.85, 14.36] t_H. The predicted band was [12.5, 15.2]. The central particle's proper time is at least 14.07 t_H, no horizon was found, and alpha_min was 0.92 (A-20261126-213147-f274b2e, -213150-1441107, -213153-563fb0a; periodic_threshold/JOURNAL.md \"Outcome A2H\"). The lag shrinks with amplitude, as an effect first order in the curvature perturbation would. A2 stays FAILED as ruled.\n- C3: H holds for the evolution. With eight particles per cell the line ratio at t = 1, 1.5 and 2 stays within 8, 2 and 4 per cent of the one-particle run (A-20261126-212340-4ea9fb2, threshold_ball entry 15), so particle sampling is excluded as the cause. No run has shown the cause, so the floor is stated as unexplained. stage/G2/OPEN.md records the retest after core fixes its two deposit defects at level faces (source session after 2026-11-27).\n- Szekeres (entries 13, 14): the 256-cell member reaches tau 40 with finite fields (A-20261125-231808-0784bc9). Orders from 128 to 256 are 3.2-5.2 at tau 10-30, and the error stays 79 to 1376 times below the non-spherical signal. P19 and P20 hold to tau 20, and P20 also at tau 30.\n- G2 package:\n  - Note v2 has a new section \"Verification of the code paths\" with a ladder schematic, a convergence figure, a slice mosaic and Table V. The architecture schematic now shows release core-v0.8 (runs A-20261126-213903-08eaf25, A-20261126-214059-b32377a). It compiles with 0 undefined references and 0 overfull boxes, and I read the new pages.\n  - Rerun list stage/G2/RERUN.md and stage/G2/VERIFY written.\n  - Checklist: 17 PASS, 2 FAIL (C1, C3), 1 OPEN (C18).\n  - nrpic-stage verify passes at 8a1c50997 (checksums from the cache; one --full pass is still needed before the gate review). nrpic-stage report gives FAIL, as expected from the failures on record and the missing verifier.\n- Three script defects found and fixed: edge_compare.py left the eight-particle members out of its figure; a2_invariant.py and a2_crossing.py drew S1L's band and labels for S1L-h. The first runs stay on record and the reruns are registered.\n\nFailed predictions (all on record): H's t = 0 clause (ratio rose 9.6-fold); P17's lapse clause on N128 and N256 (rounding drift of 1.4e-15 per cycle); P18 for N256 at tau 10 (better than predicted) and at tau 40; P19's second clause at tau 30; P21 a",
+   "gates_complete": [
+    "G2"
+   ],
+   "failed": [
+    "H (threshold_ball entry 15): the t = 0 clause was refuted; the ratio rose 9.6-fold from CIC smoothing inside the ball (A-20261126-212340-4ea9fb2); the evolution clause holds",
+    "P17 (szekeres): the lapse clause 'alpha = 1 to 1e-12' was refuted on N128 (1.7e-12) and N256 (3.6e-12) by rounding drift; the completion clause holds for N256",
+    "P18 (szekeres): refuted for N256 at tau 10 (2.8e-4, better than 1e-3) and at tau 40 (0.041)",
+    "P19 (szekeres): second clause refuted at tau 30; the 128->256 order is 0.9 below 64->128, whose value at tau 30 is inflated because N64 was already blowing up",
+    "P21 (szekeres): refuted at tau 20; the constraint order is 4.65 against 3.62 for K",
+    "P24 (szekeres): refuted at tau 30 (0.00365, below [0.004, 0.04]); holds at tau 40"
+   ],
+   "next": [
+    "Fresh-context verifier of the whole G2 gate (C18): recompute the numbers added since VERIFIER-C18 (Szekeres readers, A2/A2H, P0L6, smoothed edge and its particle leg, note Table V) from stage/G2/RERUN.md; run nrpic-stage verify --full once before the",
+    "Note pass: add the Szekeres tau 30/40 rows (entry 14) to ledger_g2.py and Table V, then the registered run_all, compile and checker",
+    "After core's source session that fixes the two deposit defects at level faces (after 2026-11-27): write the prediction first, then retest C3 with S2c-A (M/16) and S2c-B (M/32) to t = 1 on the fixed processor build; also rerun the P0L6 finder with pol"
+   ],
+   "requests_to_orch": [
+    "Outbox g2-package-batch-28 (tracks/A-emd-pbh/outbox/20261126T215535Z__to-orch__g2-package-batch-28.md): assign a fresh-context verifier for the whole G2 gate (C18), working from stage/G2/RERUN.md",
+    "Same outbox: rule that G2 is judged with C3, A2 and the horizon part of C1 (ii) as failures on record (decisions 0039-0043), and that the C3 retest after core's deposit fixes is a G3 precondition rather than a G2 one"
+   ],
+   "runs_pending": []
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 28 (2026-11-26, 13:20 to 14:04 PST). Branch track/B-emd-gw is pushed (36899cd1b) and the worktree is clean.\n\nEstablished:\n- q0060 (run B-20261126-105021-6343c13): the 256^3 Gamma-driver box reached a = 143 with no guard stop, and the largest K in the box stayed below zero after t = 9, so GM1 holds. The run is closed as completed: 3.75 card-h against a prediction of 3.5-5, which holds.\n- GM4 is refuted. Hr_mean at 128^3 over 256^3 is only 1.11 at a = 141 (1.1-1.4 at earlier epochs), while Mr_mean is 0.88, inside the predicted 20 per cent. Histories in B-20261126-212502-e9e4f4e.\n- The three detached analyses of batch 23 are closed and judged with equal particle masses (B-20261126-212541-b647c59, -212604-a508e94):\n  - M2: halo counts hold; the largest masses fail at a = 64-72 (ratios 1.35-1.37).\n  - M3: holds to a = 50; the band strain misses narrowly at a = 100 (1.214 against 1.2); the high-k part holds (4-23 times larger with the mesh).\n  - Q1 high-k part: refuted (8 per cell over 1 per cell 0.98-1.01).\n  - S2, S3: hold at the same stage a' = 2a (largest masses within 9 per cent, raw strain ratio 3.84-4.76).\n  - All figures were looked at.\n- C15 is done. The four multi-figure analysis scripts now write numbers only, and every G2 figure has a script of its own. All fifteen figures match the previous drawings pixel for pixel (B-20261126-213450-f833a78).\n- Note v3: section VI, the abstract, summary and ledger rows g2_gm1 to g2_s3 are written, and the schematics are refreshed (B-20261126-213742-dcee645, B-20261126-215051-2a5e90d). It compiles to 25 pages; the checker reports 0 undefined references and 0 overfull boxes.\n- Two requests went to orch; three inbox messages are acknowledged.\n\nFailed predictions: GM4 (first part), M2 largest masses at a = 64-72, M3 first part at a = 100, Q1 high-k part. No run failed.\n\nGates: G0 and G1 are signed. G2 is not complete:\n- C1 (shearing-dust L2) and C3 (constraints do not fall with the mesh at 1 particle per cell) fail as written; rulings requested.\n- C2 and C11 wait for the GM2/GM3 analysis.\n- C17 needs one GM paragraph; C18 needs the fresh verifier.\n- nrpic-stage verify (without checksums) fails only on 'runs', because the GM analysis is still running.\n\nCard-hours: none submitted this session; G2 total 11.61.\n\nStill running: processor analysis B-20261126-212212-c54d979 (GM2, GM3; 5 cores, started 13:22). Its output appears in scratch/B-emd-gw/B-20261126-212212-c54d979/analysis_gr_m256gd.json. Nothing of B is in the card queue.\n\nNext actions:\n1. Close the GM analysis; run compare_legs.py against the",
+   "gates_complete": [],
+   "failed": [
+    "GM4 first part: Hr_mean 128^3/256^3 in the Gamma-driver gauge 1.11 at a = 141 (predicted >= 1.5, refuted below 1.2); B-20261126-212502-e9e4f4e",
+    "M2 largest-mass part: 256^3/128^3 zero shift 1.37, 1.35 at a = 64, 72 (bound 10 per cent); B-20261126-212541-b647c59",
+    "M3 first part at a = 100: band strain ratio 1.214 (bound 1.2); B-20261126-212541-b647c59",
+    "Q1 high-k part: Omega_cor above 16 k_f, 8 over 1 per cell 0.98-1.01 at a = 56-132 (predicted at least 2x smaller); B-20261126-212541-b647c59",
+    "G2 items failing as written (rulings requested): C1 shearing-dust L2 not mesh-converged; C3 constraints not falling with the mesh at one particle per cell"
+   ],
+   "next": [
+    "Close B-20261126-212212-c54d979, run compare_legs.py --base B-20261125-115558-2ab4161/analysis_gr_gd.json --halo-base B-20261126-022407-87e8803/analysis_gr_gd.json --leg m256gd:<json> (registered), judge GM2/GM3 with the figure; then C2, C11 and the ",
+    "Apply the orchestrator's rulings on C1 (L2) and C3 (constraint level follows particles per cell) to the G2 checklist",
+    "After the fresh verifier's VERIFIER.md (C18): nrpic-stage verify B-emd-gw G2 --full and report for the gate review"
+   ],
+   "requests_to_orch": [
+    "Rulings on two G2 items that fail as written (tracks/B-emd-gw/outbox/20261126T213945Z__to-orch__g2-rulings-l2-and-constraints.md): C1, shearing-dust L2 not converged in the mesh (failure on record now, or the stream-crossing-free run required for G2?). C3, the constraints fall with particles per cel",
+    "A fresh-context verifier for C18 of Track B's G2 once GM2/GM3 are in note section VI (tracks/B-emd-gw/outbox/20261126T213945Z__to-orch__g2-fresh-verifier-c18.md)"
+   ],
+   "runs_pending": [
+    "B-20261126-212212-c54d979 (processor, registered, running since 13:22 PST, 5 cores): analyze_gr.py --equal-mass on the 256^3 Gamma-driver box for GM2/GM3; output scratch/B-emd-gw/B-20261126-212212-c54d979/analysis_gr_m256gd.json; close with nrpic-run finish"
+   ]
+  }
+ }
+]

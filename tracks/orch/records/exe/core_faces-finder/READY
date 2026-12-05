@@ -1,0 +1,131 @@
+READY: executables of branch core/faces-finder (core, source session of batch 34a, 2026-11-27)
+===============================================================================================
+athena_cpu (serial), athena_cpu_omp (threaded), athena_gpu (one A100): release core-v0.8
+(main at f65fafd2) plus the items below, candidate for core-v0.9. No MPI build here. Source commit,
+build lines and checksums: COMMIT, SHA256SUMS. Interface texts (what, why, every test
+with its run id), on the branch core/faces-finder:
+  tracks/core/interfaces/level_faces.md          deposit at faces between levels
+  tracks/core/interfaces/restart_parameters.md   parameters added to a continued run
+  tracks/core/interfaces/finder_box.md           horizon finder in periodic boxes
+Journal with predictions and outcomes, also the failed ones:
+tracks/core/JOURNAL-faces-finder.md. Changelog: tracks/core/CHANGELOG.md, top section.
+
+STATE OF THE TESTS
+  processors   all done, see below
+  byte regression against release core-v0.8: PASS, 75 of 75 items identical
+               (run core-20261128-000404-015d78b, serial build of this directory)
+  card         ONE check queued in the shared queue, entry q0086 (label core-ff-card),
+               NOT RUN at publication: the card executable is built and untested.
+               [2026-11-28T02:20Z, lead of core] q0086's job 5544 was PREEMPTED after 5 s
+               (sacct; the queue listed it as done); queued again as q0094
+               (core-ff-card2, priority 2). Merged into core/nrpic at 8139c969; the
+               merged tree passed R9 (75 of 75), T9 and Q9 on processors. Judge:
+               tracks/core/analysis/faces_finder/card_check.py (prediction K, journal
+               entry 5). Until it has run, card runs with this executable are scouting
+               at the user's own risk; processor results below do not cover the device
+               kernel of item 1b.
+               [2026-11-28T07:37Z, lead of core] q0094 RAN: job 5601 COMPLETED; CARD
+               CHECK PASS, K1 to K4 held (run core-20261128-052151-e5a2d55, judged by
+               core-20261128-072820-d5fa2ca). Release core-v0.9 is published with the
+               same source and this athena_gpu at scratch/core/exe/core_nrpic_v09/: use
+               that directory.
+
+1. Act without an option
+-------------------------
+a. Linear cloud with deposit_fine_shape on a refined mesh: the cells beside a cloud get a
+   share only if the cloud lies on the lattice of its level cap. Without a cap the option
+   is inert (was: a dipole of -+1/8 of the density in the two fine cells at a level face).
+   Changes: deposit_shape = cic with deposit_fine_shape = true and refinement.
+b. Compensation of the cloud (deposit_comp_c > 0) on a refined mesh: conservative across
+   faces between levels (flux of the fine side for both sides; ghost cells filled before
+   each direction; the plain pass in flux form). Was: 0.02 to 0.1 per cent of the mass
+   per deposit in the tests. Changes: EVERY run with refinement and deposit_comp_c > 0,
+   from its first deposit (coarse cells at level faces by c times the jump of the
+   deposit; with the plain pass all cells at rounding level). Track A's nested meshes
+   with the cubic cloud and compensation are of this kind.
+   Several ranks: a level face between blocks of different ranks is not corrected.
+c. A run continued with -r takes parameters that its restart file does not hold from
+   the command line (block/name=value) as from -i <file>; one line per addition in the
+   log ("Parameter added on restart from the command line: <block> name = value"). A
+   fresh start still refuses an unknown name.
+Uniform meshes, refined meshes without these two deposit settings, and runs that are not
+continued with new parameters write the bytes of core-v0.8.
+  Example inputs:  the decks of tracks/core/analysis/faces_finder/card.list (uniform
+                   lattice across a level face; random particles on three levels)
+  Example (c):     athena -r run.00012.rst fastflow/diagnostics=true z4c/dt_gauge=0.9
+
+2. Options of the horizon finder (off when absent)
+---------------------------------------------------
+<fastflow>
+start_scan_<n>      = N    # 0 or >= 2: start radius from a scan of N round spheres for the
+                           # outermost one with a negative expansion integral; none: no
+                           # flow, not found, reason 8
+start_scan_rmax_<n> = r    # absent: initial_radius_<n>
+start_scan_rmin_<n> = r    # absent: start_scan_rmax_<n>/32
+trapped_tol_<n>     = x    # accept only if smallest radius > 0 and rms expansion times
+                           # area mass < x; otherwise the flow goes on (reason 7 at the cap)
+Status file (diagnostics = true): reasons 7 and 8; with either option columns 16 (rms
+expansion times area mass), 17 (start radius of the scan), 18 (trapped spheres of the scan).
+  Example input:   tracks/core/analysis/faces_finder/case_new_s1l_shear.json, run by
+                   finder_box.py on a restart file (it writes probe.athinput into the run
+                   directory: scratch/core/core-20261127-235215-27c6606/probe.athinput)
+
+3. For periodic boxes, with ANY release: <fastflow> flow = shear
+-----------------------------------------------------------------
+The finder's default flow function moves the surface by a step that is not invariant
+under the unit of length (about 0.5/(4 m^2) of the distance to a horizon of mass m per
+iteration). That, and not the start radius, is why the box runs of Track A hit their
+cap of iterations. With flow = shear (in the deck, or fastflow/flow=shear on the command
+line of a continued run; the key exists in every release):
+  S1L  t = 220: found from 0.6, 0.2, 0.1, 0.03, 1.5 in 125 to 139 iterations (100 of them
+       polishing), area mass 10.73958041, mean radius 0.16195874
+  P0L6 t = 140: found from 0.15, 0.6, 0.05 in 138 to 144 iterations, 6.30324213, 0.10398630
+  P0L6 t = 130 (nothing trapped): not found after 16 and 18 iterations (reason 4)
+Recommended for a box: flow = shear, mass_tol_<n> = 1e-5, polish_iterations_<n> = 100,
+flow_iterations_<n> = 400, trapped_tol_<n> = 0.01, diagnostics = true. Puncture runs with
+masses about one (Tracks C, D, F) keep the default flow: not tested with the other.
+
+4. What is tested (processors; numbers and run ids in the interface texts)
+---------------------------------------------------------------------------
+- 16 cases of a uniform lattice across a level face, core-v0.8 against this build: 14
+  tables byte-identical; cic with fine shape now equals cic; line sum of the compensated
+  cubic cloud 32 (was 32.0413)                              run core-20261127-234848-7d666df
+- linear cloud with fine shape and a cap between the levels (levels 2, 1, 0, cap 1): uniform
+  to the last digit at both faces; core-v0.8 has -+1/64 at the face between levels 0 and 1
+                                                            run core-20261128-002502-76a25c3
+- random particles moving across three levels (faces, edges, corners), 11 records: the
+  integral of E equals the particle sum within 3.3e-14 for the cubic cloud with c2
+  (Track A's settings), with the limiter, and for the plain pass with the quadratic and
+  the linear cloud (core-v0.8: 2.4e-4 to 9.9e-4); uniform mesh and no compensation:
+  histories byte-identical                                  run core-20261127-234843-fa6c2e9
+- continued run with fastflow/diagnostics=true on the command line: starts, status file
+  as with -i; fresh start with an unknown name refused      run core-20261127-234458-4baaaa4
+- finder on Track A's restart files (S1L t = 220; P0L6 t = 140 and 130), both flow
+  functions, with and without the options: nine runs, table and figure in
+  scratch/core/core-20261128-000846-a3722c7/
+- a false acceptance reproduced and refused: mass_tol 1e-2 with the default flow is
+  "found" at iteration 2 on S1L (radius 0.5998) and on P0L6 at t = 130 where nothing is
+  trapped (radius 0.5996); with trapped_tol 0.05 not found, reason 7
+- threaded build, three threads: the same surfaces on S1L as the serial build (masses
+  equal to 1e-14, same iteration counts; run core-20261128-001900-aefdc7b, 81 s); the four
+  compensated deposit cases conserve to 1.1e-14 (run core-20261128-002140-cf20022; that
+  run's check of byte-identical histories against the serial release fails as it must:
+  the threaded build is not a byte reference)
+- without the options the finder's files equal core-v0.8 byte for byte on
+  problems/tests/by_horizon_coarse.athinput (6 files) and finder_polish.athinput
+  (8 files, 8 cycles with polishing)                        run core-20261128-000807-e413b5e
+
+5. What is NOT tested or not done
+----------------------------------
+- the card executable (entry q0086 queued); timing of the two extra ghost exchanges
+- Track A's own set-up: the constraint floor was not rerun by core; whether the
+  conservative compensation lowers it is the track's retest (decision 0047 item 2(a))
+- the false acceptance of P0L6 at t = 118.12: no restart file between 110 and 120; its
+  recorded surface (smallest radius -3.59) fails trapped_tol by the numbers of the status
+  file, not by a run
+- several ranks (level faces across ranks are not corrected); the threaded build beyond
+  the two runs of section 4 (no scaling, no byte comparison between thread counts)
+- the weighted flow on punctures; the scan for a horizon tied to a puncture (not applied)
+- inside a chain: the added parameters were tested on a single continued run
+- the ripple of the deposit at a level face for a lattice of particles (0.2 to 0.34 of
+  the density in the cells at the face) is not removed by item 1b

@@ -1,0 +1,208 @@
+[
+ {
+  "label": "B-emd-gw:gate-G1",
+  "r": {
+   "gate": "G1",
+   "recommendation": "PASS WITH RESERVATIONS. Review: /data/haiyangw/nrpic/wt/B-emd-gw/tracks/B-emd-gw/stage/G1/GATE_REVIEW.md, commit 16e95534 on track/B-emd-gw, pushed. No tag stage/B-emd-gw/G1-pass-* existed when the review started.",
+   "reasons": [
+    "Criterion 1 (the two diagnostics agree on analytic linear waves) is met. My own registered run B-20261121-212222-3260317 read the raw double-precision dumps of test F at N = 16, 32, 48 and 64. It used AthenaK's upstream reader, plus my own TT projector, helicity basis and full nonlinear Weyl E and B. It reproduces every amplitude and phase error the track states: within 0.8 per cent for amplitude and 0.16 per cent for phase. The local orders agree within 0.02. The fourth-order Weyl route lies on its stencil symbol to 1e-7 of the deviation.",
+    "After evolution the two routes differ by 1.3e-10 of the wave at every N. My run B-20261121-212429-7812339 (amplitude scan at N = 16) shows this is a third-order effect: it scales exactly as A^2 (ratio 100.01 for ten times the amplitude) and grows as t^2. It is not a defect of either diagnostic.",
+    "Criterion 2 (the Newtonian baseline reproduces the scaling of the literature) is met. I read the cited lines of arXiv:2403.15126 (pII_GW_Vir_C2_Arx.tex:1007, 1031, 1074): delta_L^(7/2), sigma^(7/2), omega_peak proportional to sigma^(3/2), Omega_GW proportional to sigma^(7/2). From the raw Newtonian-mode histories, the code holds the single-patch (2 alpha)^(7/2) law across four alphas to a spread of 7.5e-15 and 3.1e-14. The crossing time converges at order 2.28 to within 5e-5 of the ODE value.",
+    "Criterion 3 (stand-in matter) is struck by decision 0013 and counts as not applicable.",
+    "The common items are met: baseline results without the NRPIC coupling, interface proposals (35 outbox messages, answered in core's REQUESTS_B.md), the schematics, and the working note (21 pages, 0 undefined references, 0 overfull boxes; every data row of the ledger names a run). Four verifier reports cover every ledger row (C18b: 56 of 58 confirmed, none wrong; line 59 reworded). Failed runs and failed predictions are on record. I looked at six figures with Read: fig_waves, fig_newton, schem_architecture, schem_dataflow and my two figures.",
+    "I reran harness/bin/nrpic-stage verify B-emd-gw G1 on 43834604. It fails only the 'runs' check, on G2 runs still in flight when it read them: flrw_conv chain J3 (B-20261121-202335-3e6a898, still submitted) and the population initial data (B-20261121-202946-ec4a156, completed by 21:31 UTC). Neither is G1 evidence. All other checks pass: rerun 11 of 11 scripts, compare and regenerate 22 of 22 files, figure scripts, style, package. The verify outputs are kept in scratch/B-emd-gw/gate_review_G1/, and the stage copies were restored to their committed state.",
+    "Two of my own sub-predictions failed and are recorded in GATE_REVIEW.md. F1: the two helicities differ by 1.6e-3 and 3.6e-3 of the error at N = 48 and 64, which is at the rounding level. F4: the spectral Weyl and TT routes differ by 1.3e-10, above the 1e-10 I predicted but below the 1e-9 refutation threshold. Before the registered runs I ran one unregistered debugging pass by hand; its numbers are not used. No card-hours were used."
+   ],
+   "reservations": [
+    "Criterion 1 wording: the package's agreement levels (1.2e-11 in the ledger, <= 6.4e-11 in the report) depend on how the Weyl tensor is constructed. State the agreement as linear-order agreement with a measured third-order difference proportional to A^2 t^2 (1.3e-10 for A = 1e-6 after four periods), and name the construction in the ledger row.",
+    "The pipeline is validated only on single-mode linear waves (one direction per test, amplitude 1e-6). At linear order the Weyl route is an algebraic re-expression of the TT route (verifier3, weakest point 1). The regime of the science runs (scalar tidal fields, shift, power up to the Nyquist scale) still needs a check at G2.",
+    "Criterion 2 rests on an exact symmetry of the Newtonian single-patch problem. The energy constant converges at first order only: 0.0621, 0.0772 and 0.0855 at 32, 64 and 128 cells against the ODE value 0.0946. The ensemble average of arXiv:2403.15126 is not redone. The Omega-today exponent (7/2 at line 1074 against 5/2 from its eq. result_OmZ) stays [TO VERIFY].",
+    "The architecture schematic predates core-v0.6: it still marks the species quadrupole history and the improved Newtonian force as to be written.",
+    "The manuscript checker was not rerun on note v3.",
+    "This review did not recheck test X or F2. Verifier3 covered X; the lead remeasured F2 with verifier3's code (run B-20261121-154933-a79da09).",
+    "The harness verdict will stay FAIL on 'runs' until the G2 chain flrw_conv J3 (B-20261121-202335-3e6a898) finishes; rerun verify after that."
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:periodic_diag",
+  "r": {
+   "status": "done",
+   "established": [
+    "Cause of the t = 2.5 jump in card job 4799 (A-20261121-131600-02b5d41): the Gamma-driver shift becomes unstable at the grid scale once the step on the finest level passes dt/dx = 0.685. The deck runs cfl_number 1.0 with dt_lightspeed 0.25. The light-speed limit (z4c_newdt.cpp) uses alpha sqrt(chi gt^dd) + |beta|, about 0.3 in the expanding box, so the level-4 step grows to 0.83 dx. The Gamma-drive",
+    "Test B (von Neumann stability analysis with the code's nghost=4 stencils, RK4 and Kreiss-Oliger diss 0.5), run A-20261121-212800-d7f31a4: the shift subsystem is unstable above dt/dx 0.685 on level 4 and 0.65 on the 64^3 root mesh (0.77 and 0.80 without Kreiss-Oliger), first at the 3D grid-scale corner. Light is stable to 1.2. The 1+log lapse with leak 20 is stable to 0.97 on level 4 but only to 0.",
+    "Test A (card outputs read again), run A-20261121-222539-c4e42fe: the level-4 step passed 0.685 at t = 1.70 (P0L) and t = 1.77 (S1L). The Test B amplification accumulated over the card's own steps reaches 10^8.4 and 10^9.1 at the first jump line, matching both the rise and S1L's later jump. The two members' steps agree to 1.8% up to t = 2.3. At t = 4 the grid-scale part of Gam^x sits on levels 2-4 ",
+    "Uniform 64^3 mesh with the lapse frozen, runs A-20261121-212941-9e68be1 and A-20261121-220510-6c46032: the Gamma-driver at cfl 1.0 grows at the grid scale in beta^x and Gam^x (G0 at t = 8.1, G5 one cycle earlier). G1 (cfl 0.5), G2 (zero shift) and G6 (cfl 0.6, seeded with 1e-10 white noise) stay smooth to t = 10-12. Analysis A-20261121-222626-2cb28d0, figures/fig_uniform.png.",
+    "R2, run A-20261121-212853-4a52dea: the card deck itself on the core-v0.6 threaded processor build, with the shift switched off and nothing else changed, runs to t = 3.0 without a jump. The level-4 step reaches 0.83-0.94 dx and H_max ends at 7.6e-3, against 179 in the card's P0L at t = 2.51. Analysis A-20261121-230816-3d85012, figures/fig_refined.png."
+   ],
+   "open": [
+    "Not run, because of processor cost: R0 (the card deck with the Gamma-driver reproduced on processors, about 1.7 h on 4 threads) and R1 (cfl 0.5 on the card deck, about 3.5 h). The remedy cfl_number 0.5 is tested on the uniform mesh only (G1, G6). The first card job of the corrected deck is its refin",
+    "Not run: the uniform cases U1-U7 (they carry the coarse-mesh leak stiffness that U0 showed), G3/G4 (S1 data, TSC deposit), and G7 (shift_Gamma 0.3; made moot by Test B').",
+    "Predictions refuted, all on record in JOURNAL.md: U0 as a reproduction of the card's mechanism; the G0 onset time and the claim that G0 grows from round-off; the Test B threshold band [0.70, 0.78] (actual 0.685); 'level 4 far above outside' at t = 4.0 (level 3 is larger by then); shift_Gamma 0.3 mak",
+    "Where the instability first appeared within the refined mesh is not shown by a run (card snapshots are only every 2.0 time units). Origin on level 4 is a judgement supported by the guard cells and by Test B.",
+    "Run A-20261121-220411-b7dd9ce is recorded as 'completed' by nrpic-run but produced no result (noise_amp was not declared in the deck). The journal and README say so."
+   ],
+   "requests": [
+    "To the lead of A-emd-pbh: post tracks/A-emd-pbh/periodic_diag/outbox_draft/20261121T2300Z__to-core__periodic-gamma-driver-step.md to core as an outbox request. It closes our request periodic-relaxed-lapse-blowup (20261121T204327Z).",
+    "To the lead: set cfl_number = 0.5 in periodic_threshold/inputs/peak_leak.athinput before the next periodic card job (the header's 1+log-speed rationale is superseded). That job doubles as the refined-mesh test of the remedy: about 41 card-minutes for",
+    "To core (in the draft): (i) a step limit that counts the gauge speeds (Gamma-driver sqrt(4 shift_Gamma/3 gt^dd), 1+log sqrt(2 alpha chi gt^dd)) with the RK4/KO threshold of 0.685, or at least the rule cfl_number <= 0.6 with a Gamma-driver in the dt_l"
+   ]
+  }
+ },
+ {
+  "label": "F-hills:khsr_note",
+  "r": {
+   "status": "done",
+   "established": [
+    "(1) A KHSR result (arXiv:1201.4794, Sec. 6.2 and Fig. 4: ejection on elliptic orbits of the centre of mass) is reproduced with newton3 on processors. The source was found with kb show and kb search. Scan F-20261121-212757-77cdc15; checks and figure F-20261121-213405-6596be1; results in tracks/F-hills/khsr_note/results/khsr_checks.json; figure tracks/F-hills/khsr_note/figures/fig_khsr_ecc.png (read",
+    "K1 met: the orbital energy is -2.667 at r_a/r_t=100, and KHSR prints -2.7 (ms.tex:746). K2 met: the start radii are 12.22 and 17.42 r_t, and KHSR prints 12.2 and 17.4 (ms.tex:624-626). K3a met: with the parabola neither member is preferred (ratio 0.98-1.01). K3b met: prograde ejection falls to 0.45-0.57 of P_dis at r_a/r_t=100, and primary/secondary there is 0.08-0.15. This matches KHSR's text at ",
+    "K3c and K3d are refuted at the edge D=2. The parabolic approximation agrees with the direct three-body integration within 0.012 in probability everywhere else. At D=2, r_a/r_t=100 the direct integration ejects 0 of 512 against 0.037 from the approximation, because the energy change on the elliptic orbit is 1.6-3.1 percent smaller at D=2.",
+    "The first KHSR scan (F-20261121-212049-d91381f, checks F-20261121-212703-276a88b) counted 26 failed integrations in its statistics. The defect was fixed and the scan rerun; both runs stay on record in the journal.",
+    "(2) P1 was read to its end, 280 M (runs F-20261121-212240-c43f35f with package p1's readers, and F-20261121-212441-1911b7d with khsr_note/scripts/p1_280.py; figures fig_p1_280.png and the p1 track plots read). The remnant (0.268) comes closest to M at a coordinate distance of 6.99 M at t=154.6 M and recedes to 24.3 M at 280 M. No common horizon with M forms."
+   ],
+   "open": [
+    "The note close-out lives in tracks/F-hills/khsr_note/note/, not in tracks/F-hills/note/: this package was allowed to write only khsr_note/. The lead must copy it over (command in khsr_note/README.md, Requests). The real note's README and JOURNAL are not updated.",
+    "Predictions refuted: K3c and K3d at D=2; P1-a in its time window (and marginally in distance, 6.99 against 7 M); P1-b (0.022 against below 0.01); P1-e (written on my misreading of the history norm, corrected before the analysis); P1-g tree range (736 blocks); the form of the first note-run ledger pr",
+    "No second agent has checked the KHSR result or the P1 numbers.",
+    "Cosmetic: the right panel of Fig. 4 (fig_elliptic) repeats the line legend.",
+    "LaTeX still reports stuck floats. The floats are placed before Sec. VI by a \\clearpage, so Figs. 10-14 sit on pages 13-16, away from their text."
+   ],
+   "requests": [
+    "F-hills lead: copy tracks/F-hills/khsr_note/note/{main.tex,main.pdf,references.bib,scripts,figures,tables} into tracks/F-hills/note/, then git rm -r the copy. common.py finds tracks/F-hills from either place. Name run F-20261121-214141-256f945 as the",
+    "F-hills lead: update stage/G1/STATUS.md T1 (KHSR reproduced: runs F-20261121-212757-77cdc15, F-20261121-213405-6596be1), retire RISKS R14, and enter P1's end-of-run facts in G1 T4 (runs F-20261121-212240-c43f35f, F-20261121-212441-1911b7d). P1 is com",
+    "F-hills lead: remove the duplicated line legend in the right panel of note/scripts/fig_elliptic.py at the next note rerun.",
+    "orch or reviewer: a second agent should check K3 from khsr_note/scripts/khsr_ecc.py, scan F-20261121-212757-77cdc15 and KHSR ms.tex:737-778, and the P1 numbers in khsr_note/results/p1_280.json, given the artefacts only."
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:note_v2",
+  "r": {
+   "status": "done",
+   "established": [
+    "Working note v2 exists at /data/haiyangw/nrpic/wt/D-bh-dress/tracks/D-bh-dress/note_v2/main.pdf. It has 22 pages and was built from the final registered build D-20261121-220728-a41c2f0, where all 14 scripts ran without error. The checker (check_manuscript.py --compile, with the forbid list) reports 0 undefined references, 0 undefined citations and 0 overfull boxes. Its remaining hits are run ids a",
+    "Every change that stage/G1/GATE_REVIEW.md asks of the note is made. The old main.tex lines 198-200 are rewritten. The note now says the infall criterion was changed after the first runs by decision 0021 item 2, and that the r^-9/4 power law itself is not tested, with the reason from errata row 1.7. Q16 is in the text, in a new figure fig_q16 and in ledger part 7, which also carries the gate review",
+    "The relaxed-lapse finding (decisions 0022 item 3 and 0025 item 3) has its own subsection, with ledger part 8 numbers from D-20261121-154912-27e91c6. V-1GB drifts from -5.60e-4 to +1.26e-3. ES-1G and ES-1GB agree to 4.2e-9 up to 188 M, so the growth comes from the slicing, not the boundary. The null test with the relaxed lapse gives 3.53e-3 at 188 M.",
+    "ES-F (run D-20261121-144631-aa7ce9b) has its own subsection, a new figure fig_esf and ledger part 9. My own reading of the raw outputs, by scripts/fig_esf.py, reproduces the pre-registered numbers of D-20261121-202142-ce0f509 and -202137-7bc388e exactly: closure raw 9.88e-3 and 1.47e-3 after subtracting the control, removed energy 0.24137, median of M_AH over the exact LTB mass minus 1 equal to 2.",
+    "Kerr spike, second sampler seed: the pre-registered test (JOURNAL N1, committed in 7b6374b8 before the run) held, so no bias is indicated. The sum of the three inner z values of seed 2 is -0.84, above the threshold of -1.5. Seed-2 deviations in 0-4, 4-6 and 6-10 M are -1.06, -1.04 and -0.04 per cent, against seed 1's -4.10, -1.77 and -1.04. Runs: initial data D-20261121-211717-7b6374b; AthenaK D-2"
+   ],
+   "open": [
+    "v2 lives in tracks/D-bh-dress/note_v2/ because this package could write only there. tracks/D-bh-dress/note/ is still v1, and nrpic-stage verify reads note/: the lead has to replace it or repoint the stage package.",
+    "The 'Looked at' column of stage/G1/STAGE_REPORT.md is not filled. That file belongs to the lead and is not mine to edit; the list of figures I looked at is in the README under Requests.",
+    "Kerr: the pre-registered test held, but two side predictions failed (one plunged particle; 10-16 M at +2.1 sigma). A 1-2 per cent deficit inside 10 M remains possible. A direct sampler test at t = 0 with many more particles, or more seeds on a release that has analytic-metric excision, was not run.",
+    "No second agent has checked ledger parts 7-10, including the seed comparison and my independent reading of the ES-F closure.",
+    "The v1 claims check (tables/claims.md) still counts 76 statements, but 15 of its locators no longer resolve because the lead's documents were rewritten after v1. The values are unchanged; the check was not re-anchored."
+   ],
+   "requests": [
+    "Lead of D-bh-dress: replace tracks/D-bh-dress/note/ with note_v2/ (same layout), or point the stage package at note_v2/.",
+    "Lead of D-bh-dress: fill the 'Looked at' column of stage/G1/STAGE_REPORT.md. Every note figure (fig_es, fig_constraints, fig_floor, fig_esrun, fig_spike, fig_kerr, fig_infall, fig_newton, schem_architecture, schem_timeline, plus the new fig_esf, fig_",
+    "Lead of D-bh-dress: for G1 reservation 3 (Kerr), the second seed indicates no bias but does not exclude a 1-2 per cent inner deficit. If it must be settled, run a direct sampler test at t = 0 on processors, with several million particles from spike/s",
+    "Lead of D-bh-dress: have a second agent check ledger parts 7-10 of note v2, in particular the ES-F closure and the seed comparison."
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:flrw_conv",
+  "r": {
+   "status": "partial",
+   "established": [
+    "VERDICT on G2 criterion (a) at 16, 32 and 64 cells: MET, with one stated floor. The 128^3 row (J3) is still running, so the verdict is not yet final at 128 cells. Details: tracks/B-emd-gw/flrw_conv/README.md section 'Verdict' and JOURNAL entries 7, 9, 10, 11.",
+    "Leg F, lattices (homogeneous dust, a = 1 to 1000). Largest scale-factor error from the extrema of alpha: 3.81e-7 (16 cells), 1.86e-7 (32), 1.23e-8 (64). From 32 to 64 cells it falls by 15.1, i.e. fourth order in the step. At 32 cells, 8 and 27 particles per cell match 1 per cell to 2.3e-12 relative. Hamiltonian constraint Hr_max is at most 1.8e-7. Analysis run B-20261121-211951-b735833 on data run",
+    "Leg F with position noise (largest error 5.3e-5 at amplitude A2, 16 cells). The noise part of the alpha extrema scales as 1 : 0.32 : 0.16 for 1, 8, 27 particles per cell (predicted 1 : 0.354 : 0.192). It is 10.0 times larger at A2 than at A1, and scales as 1 : 0.54 : 0.26 for 16, 32, 64 cells (predicted proportional to the cell size h). The noise part of the volume at a = 30 scales as 1 : 0.10 : 0",
+    "Optional Poisson-like start (P2, run B-20261121-212128-67b349a; displacements up to half a cell, 32 cells, 1 per cell). The scale factor stays sub-percent to a = 1000. Largest errors: alpha extrema 4.69e-3, chi extrema 4.26e-3, proper volume 2.93e-3, mean K 2.13e-3. The noise part of the volume follows the A^2 law to 10 percent (3.7e-4 at a = 30, 1.86e-3 at a = 300). Analysis run B-20261121-220428",
+    "Leg B, test B of arXiv:1904.07841 (references checked in kb-data/raw/arxiv/1904.07841/v2/src/Main.tex lines 413-415, 629, 633 and 673). Largest |f - f_ref| from the density estimators: 8.4e-5 (16 cells), 6.5e-6 (32), 4.9e-6 (64). Here f_ref = a/(a + 3/k^2) for delta, which is the relativistic dictionary at the box scale and differs from the Einstein-de Sitter value 1 by 0.12 at a = 1.1; f_ref = 1 "
+   ],
+   "open": [
+    "Pending: J3 = run B-20261121-202335-3e6a898, a chain of submit_chain.sh (leg B at 128^3 to a = 1001). Segment 1 (Slurm 4825) ran 12:44-13:34 PST to t = 25.5 (a = 189). Segment 2 is Slurm 4849, PENDING at 14:59 PST, with about 13,600 steps left. Predictions (JOURNAL entries 4, 8, 9): the f plateau ke",
+    "Not pushed. The helper instructions say 'Do not push' and forbid git pull, so the commits on track/B-emd-gw are local (23 ahead of origin, including other helpers' commits). The lead must pull and push.",
+    "Not tested: the early part of the f error (about 5e-6 for a <= 2 at 64 and 128 cells) could not be separated from the step at 32 cells, because the plateau there (5.6e-6) is just as large. The part of the fitted decaying mode that does not depend on the step (about 3.3e-6 at 32 cells, 1 per cell, af",
+    "Not run: test B at the production step limit 0.01. I estimate a start error of about 5e-5 in the amplitude (JUDGEMENT). Also not run: a 64^3 step series that would confirm the second-order start error at 64 cells.",
+    "Not done: a 64^3 run with more than one particle per cell, so the particle-number leg exists only at 32 cells. Not requested by the brief beyond 32 cells."
+   ],
+   "requests": [
+    "To the lead: after the J3 chain ends, add \"b_n128_p1\": \"B-20261121-202335-3e6a898\" to tracks/B-emd-gw/flrw_conv/inputs/runs.json, rerun scripts/analyze_b.py as a registered run (the reader handles restarted segments), and record the outcome against e",
+    "To the lead: push branch track/B-emd-gw (the helper did not push).",
+    "To the lead (optional, cards, about 0.1 card-hour): run test B at 64^3 to a = 9 with step limits 0.002, 0.001 and 0.0005. This would confirm the second-order start error and separate the early f floor from the plateau. Also run test B at the producti",
+    "To core (no action needed for criterion (a)): the relative momentum constraint Mr in .cstat.hst is rounding divided by rounding on a homogeneous slice. It reads 1.41 for lattices at rest while |M| is about 1e-11 (run B-20261121-211951-b735833). A flo"
+   ]
+  }
+ },
+ {
+  "label": "kb:ingest3",
+  "r": {
+   "status": "done",
+   "established": [
+    "Baseline [VERIFIED] (run kb-20261121-212037-0b37880): 710 papers, ok 684, review 23, pdf 3. 20 TeX papers had no bibliography entry, 11 of them ok. Only 9 of those ok papers had citation rows but no entry, not 10: gr-qc/0304002 also cites through a 'ct' alias of cite. Strict rate 95.07 %, recorded rate 96.34 %. 21 claims touch the 20 papers: 171-186 on 2403.15126 and 658-662 on 1201.4794.",
+    "Two of the lead's causes were wrong [VERIFIED] (tracks/kb/ingest3/JOURNAL.md entry 1). 2602.00155 is a pandoc CSLReferences list, and its main file does include paper.tex (arXiv_paper.tex:348). 2403.15126 does have a list, written with a 'sortbibitem' macro.",
+    "Parser change (commit 776288ad; kb/kbtool/tex_structure.py, bib_parse.py, papers_ingest.py, papers_cli.py). It reads the REVTeX-3/AASTeX references, thereferences and CSLReferences environments, harvarditem, and AASTeX reference items (keys #n). Macros that stand for bibitem or cite are found from their definitions, including xparse NewDocumentCommand (pandoc citeproc). A .tex the main file does n",
+    "Claim chunk remap: new kb/kbtool/claims_remap.py and the option kb ingest arxiv --remap-claims. It runs in the paper's writer-lock hold and transaction and writes one claim_events 'remap' row per claim. Also new: --dry-run --out. Tests: kb/tests/test_bib_formats.py (14) and kb/tests/test_claims_remap.py (2). The remap test shifts flat.tex and checks the result against an independent resolution; it",
+    "Dry run of the 20 (run kb-20261121-213314-f5e7cc2): entry counts equal the lead's item counts (46, 103, 38, 18, 28) and the REVTeX-3 counts of zero_bib.tsv; 2403.15126 gets 117. In all 14 papers that now have a list, every cited key has an entry."
+   ],
+   "open": [
+    "One kb test now fails: kb/tests/test_meta_papers.py::test_additions_file_is_valid. It hard-codes 26 additions, 684+26 and 710, and the manifest now has 61 additions (745 papers). That file is outside this package's write list, so it was left unedited; the kb lead needs to update the counts. All othe",
+    "Optional, not done: the six old-style papers astro-ph/0306304, astro-ph/9306009, astro-ph/9510056, astro-ph/9607124, gr-qc/9604001 and gr-qc/9906015 still have no entries. Their lists sit under a 'References' heading as item, ref or refh paragraphs, with no cite commands. Plain-TeX eqno numbers and ",
+    "No snapshot was taken (the lead takes it). Readers on db/current still see kb-20261119-a782f1e.",
+    "The QA report (qa_*.py, not this package's code) still states no parse rate against the 95 % bar. The rates are in tracks/kb/ingest3/README.md and fig_parse_status.png.",
+    "Served claims (658-662, keys starting 'served:') are not reached by kb claim check. Their remap is checked only by the remap rule itself and by the synthetic test."
+   ],
+   "requests": [
+    "kb lead: update kb/tests/test_meta_papers.py::test_additions_file_is_valid to 61 rows, 684+61 and 745.",
+    "kb lead: take the snapshot. Then do the C6b item (show the snapshot id in kb show, kb cites and JSON hits), which can now proceed because papers_cli.py has landed.",
+    "kb lead: schedule the six old-style reference lists and plain-TeX headings for a later package. Add the parse rate against the 95 % bar to kb qa run (qa_report.py).",
+    "orch: information only. The 35 additions and their groups are in tracks/kb/outbox/20261121T220221Z__to-orch__additions-wave3.md; reply only if a group should change. The earlier request on the 26 wave-2b additions is still open."
+   ]
+  }
+ },
+ {
+  "label": "kb:claims_tracks",
+  "r": {
+   "status": "done",
+   "established": [
+    "All 159 claims in the evidence queue of the six tracks and core (labels to_verify, judgement or background, baseline run kb-20261120-222240-f9db7eb) are processed under definitions (a)-(e) written in tracks/kb/claims_tracks/README.md. Result: 98 read and now fulltext/checked (26 of them at a corrected or added locator); 19 kept as to_verify, each with a recorded reason; 42 judgement or background ",
+    "By track (before -> checked / kept / annotated): A 17 -> 14/1/2 (run kb-20261120-222903-226b273); B 15 -> 4/0/11 (kb-20261120-223013-5330e45, plus claim 186 in kb-20261121-213033-484dc64); C 14 -> 5/0/9 (kb-20261121-211743-d9dfe56); D 28 -> 9/9/10 (kb-20261121-211759-c80bb03); E 7 -> 0/0/7 (kb-20261121-211809-38a04d0); F 54 -> 47/5/2 (kb-20261121-212452-61968d0, kb-20261121-212459-e68e5f8, kb-2026",
+    "kb.sqlite after the package: 700 claims. fulltext 639, of which 175 checked by a person and 464 located by machine (before: 39 and 502). Also to_verify 19 (was 117), judgement 41, background 1. Every claim still in the queue carries an event by kb-claims_tracks (query in run kb-20261121-213126-ee2e15a).",
+    "Audit of 40 of the 502 machine-located fulltext claims (seed 20261121, stratified by track; draw run kb-20261121-212635-c33885e, writes run kb-20261121-212918-9b5b9df, plus claim 183 in L1): 37 right, 1 incomplete locator (claim 102, relocated to 2507.18312v3 L502), 0 wrong statements, 2 fragments with no statement (85, 620). 38 are now checked. The prediction (36-39 right) held. Write-up: tracks/",
+    "D request: claims 682 and 683 now carry D's run ids and are fulltext/checked. I checked the values of 682 in D-bh-dress-20261115-145636-5259f48 reference.json (2.5897 and 0.0922). Claims 697-700 had stale statuses and are refreshed (697 located; 698, 699, 700 partial; labels unchanged). D's sign correction of eq. lmax in 1707.06302 (claim 697) is checked numerically: R = 0 to 4e-12 with Delta, whi"
+   ],
+   "open": [
+    "Not done in this package (left for round 2): the newer kb-requests of A (Szekeres conformal flatness, 20261121T080816Z) and C (conductivity sources, 20261121T081156Z). They need searches and possibly downloads, which this package does not do.",
+    "B's request to record a new claim on 2312.12499 (L324 against L581) is answered with a reading only. The claim is not recorded, because this package may write only claims that already exist.",
+    "19 claims stay to_verify, each with a reason. Paper not in the store: 409, 447, 449, 450, 452. Original predates arXiv: 413, 416. A track to-do or repository statement: 9, 346, 381, 412, 414, 538, 601, 687. Fragment: 549. Needs a second recomputation: 699, 700. Metadata not stored: 456.",
+    "The 462 machine-located claims that were not drawn stay at status located. A read-only lookup suggests about 17 of the machine-located claims are seeding fragments with no statement.",
+    "ingest3 has not yet remapped chunk ids. Claims 658-662, 183 and 186 were processed last, before the remap, and kb claim check reached only 183 (658-662 are served rows, not seeds). ingest3 should run the check again after its remap."
+   ],
+   "requests": [
+    "kb lead: guard kb claim check --id so that it does not rewrite locator rows after verify --locator or relocate (claims_cli.py). This package never ran check on such claims.",
+    "kb lead: re-seed the note rows that the seeder split into fragments (for example 85, 620, 549, and about 17 machine-located claims listed in AUDIT.md). Note that kb claim check skips served:/manual-* claims; scripts/annotate.py refresh handles the ma",
+    "kb lead: record B-emd-gw's new claim on 2312.12499 v2 main.tex L324 against L581-582 (a factor of 3 in delta by my reading).",
+    "ingest3: after the chunk remap, run kb claim check --id on the 21 claims on its 20 papers (171-186, 658-662)."
+   ]
+  }
+ },
+ {
+  "label": "core:verify/verifier_g2",
+  "r": {
+   "status": "done",
+   "established": [
+    "Fresh-context verifier report written and pushed: /data/haiyangw/nrpic/wt/core/tracks/core/stage/G2/VERIFIER.md. It covers 14 claims across every met ladder row and releases core-v0.3 to core-v0.6. Predictions were committed before any check (41766638).",
+    "V1, ladder row 1 (Kerr geodesics), CONFIRMED. All 12 largest relative errors of E, L_z, Q match to 4 digits and round to the paper's two digits (main.tex 825-833). Orders 2.0003/2.0001, 1.9991/1.9998, 1.9989/1.9997 against my own DOP853 reference. Pericentre 1.898327 M at 98.948 M. Run core-20261121-212008-6986d13.",
+    "V2/V5a, ladder row 2 (Oppenheimer-Snyder), CONFIRMED. First horizon 16.3894 M, M_AH 1.000353, largest error to 25 M 6.345e-4, deposition identity 9.6e-16. In nocap_sc: 1.338e-3, and the error stays above the paper's 1e-3 from 31 M on. Run core-20261121-212106-131e909.",
+    "V3, ladder row 4 met part (fates of the five clusters), CONFIRMED. Lapse ranges 0.886-0.892 and 0.787-0.819; horizons at 191.0 M and 104.3 M with M_AH 1.0000 and 1.0001; 0.976 at 270 M; wave-2 y_c=0.72 gives 0.7079. Run core-20261121-212244-3f782d9.",
+    "V4, C3 homogeneous universe: numbers CONFIRMED (H-norm2 3.696e-10; agrees with my own EdS solution to 1e-6). The label '|Theta| 1.1e-11' is WRONG: that value is the Theta-norm2 volume integral, and the pointwise max |Theta| is 2.27e-7. Run core-20261121-212248-a7972d1."
+   ],
+   "open": [
+    "Failed attempts, kept on record: V6 core-20261121-212800-3365cf3 (a block cannot be created from the command line) and -212817-0f0f28b (restart-cycle parse failed, so run B never ran). V11 -214423-6aa60c3 (relative input path) and -214458-603e123 (ghost_falloff cannot be set from the command line). ",
+    "Not checked: ladder row 3 and the partial parts of row 4; the byte regressions themselves; the card checks (jobs 4772 and 4800, e.g. the Bowen-York max|H| of 6.4e-12); collisions-2; scalar_field_2/3; cosmo_amr; the threaded build; rng; the multi-puncture and format-2 sixth-order residuals; far-field",
+    "The cause of the inexact OS restart (outflow ghost refill or refinement) was not separated by a run that could tell them apart.",
+    "C16 asks for every number of the Supplemental Material to be recomputed. A sample cannot meet that, and core has no working note (C15).",
+    "Comparison with core's own journal conclusions after my verdicts was not done (not required; it would have cost more of the usage budget)."
+   ],
+   "requests": [
+    "core lead: correct five texts. (1) CHECKLIST C3 '|Theta| 1.1e-11' is the Theta-norm2 volume integral; the pointwise max is 2.27e-7. (2) scalar_field.md test 1: -1.2e-8 should be -1.21e-9 to -1.31e-9. (3) newtonian_mode.md 5.2: 846 tracers should be 7",
+    "core lead and orch: record in OPEN.md, and in CLAUDE.md through orch, that restarts on core-v0.6 are bit-exact for periodic set-ups and for the particle state, but not for the Z4c mesh state with outflow faces and refinement. Runs core-20261121-21371",
+    "core lead: register the pre-program run directories that carry ladder rows 2 and 4 (runs/os/nocap_sc, runs/st/*), or rerun those cases on a release executable.",
+    "core lead: mark CHECKLIST C16 with this VERIFIER.md (sample verification, 14 claims)."
+   ]
+  }
+ }
+]

@@ -1,0 +1,227 @@
+{
+ "result": {
+  "F-hills:lead": {
+   "paused": false,
+   "summary": "F-hills lead, batch 56 (2026-12-01, 21:34-21:55 PST). Branch track/F-hills pushed (77b264087); worktree clean.\nESTABLISHED\n- q0129, the pair alone at m/12 (run F-20261201-132855-a0e2e04), is still running: 8 segments, 6.68 card-hours, at 105.18 M. I read it to that point with F-20261202-053757-ad526bd (figure read). Pair phase, m/12 minus m/16: +0.34, +1.40, -6.1, -34.8, -56.0 deg at 20, 40, 60, 80, 100 M. That is 74-79 per cent of the passage's split, starting at the same time. The m/12 pair's first minimum is 3.91 M at 53 M (m/16: 3.12 M at 74 M), and its orbit then grows to 5.74 M at 105 M.\n- So under 0059 item 3(c), m/12 is not an admissible mesh for the pair past about 50 M. No further member goes on it, and the gauge leg on m/12 is withdrawn. Whether m/16 is admissible is unknown: m/8, m/12 and m/16 do not change monotonically.\n- A 1PN (EIH) and Newtonian pair-alone reference built from the deck (F-20261202-054247-1cf066a) cannot decide between the meshes. Depending on how the momenta are read, it gives anything from a 3.79-M first minimum to an unbound pair.\n- tracks/F-hills/stage/G2/PHASE_PLAN.md is written (0059 item 3(e)), with costs: (a) later start 41-50 card-hours, (b) wider pair above 120, (c) state-continued Newton/EIH 0 card-hours, (d) pair alone at m/24 to 80 M 13-18 card-hours.\n- I tried (c) at once and withdrew it (F-20261202-055400-1b90d16, figure read): continuing the tracker states does not reproduce the runs' own fates. First step is now (d); no passage before its outcome.\n- DISK.md (F-20261202-053707-be52f71): scratch/F-hills holds 2.42 TiB, of which restart files are 2.25 TiB.\n  - Thinning the ended chains to their first, last and named restart files would free 1.90 TiB; A2 and C2 alone 1.32 TiB.\n  - Named files kept: A2 00024, 00078 (110 M), 00105, 00166, 00180 (200 M); C2 00007, 00072, 00144. Nothing deleted.\n- What G2 lacks, item by item, is in stage/G2/PLAN.md section 7.\nFAILED\n- Predictions refuted: P56-1, P56-2, P56-4, P56-5a, P56-5c, P56-5b (one of four variants) and D56-3 (first clause).\n- Failed run: F-20261202-055350-fe02508 (a t_eval bug, fixed and rerun).\nGATES: G0 and G1 signed. G2 is not complete: C7 FAIL, the passage has one admissible mesh past about 50 M, and the quick verify fails only because q0129 is still running. No gate passed by me.\nCARD-HOURS: 0 used by new entries this session; q0129 (entered in batch 46) has used 6.68 so far. About 22 of the 25 card-hours remain after q0129 ends.\nOutbox: b56-m12-not-admissible-phase-plan (request), b56-disk-thinning-list (info), b56-phase-plan-option-c-withdrawn (info). Seven inbox messages acknowledged.",
+   "gates_complete": [],
+   "failed": [
+    "P56-1 refuted: the pair alone at m/12 departs from m/16 by 56 deg at 100 M (bound 15) (F-20261202-053757-ad526bd)",
+    "P56-2 (= P46-2, first clause) refuted: the m/12 first minimum is 3.91 M at 53 M (band 2.9-3.3 M at 65-90 M)",
+    "P56-4 refuted: the EIH/Newton pair-alone variants spread from a 3.79-M minimum to an unbound pair and do not land near m/16 (F-20261202-054247-1cf066a)",
+    "P56-5a refuted: no state-continued Newton/EIH run reproduces A's fate (m1 joins M); EIH gives other fates for C (F-20261202-055400-1b90d16)",
+    "P56-5b refuted in one of four variants (EIH with horizon masses: A and C differ at 40 M)",
+    "P56-5c refuted: the continued separations leave NR's by 0.23-1.42 M within 10 M of t_ref",
+    "D56-3 refuted in its first clause: scratch/F-hills is 2.66 TB (2.42 TiB), above the 1.6-2.4 TB band",
+    "Run F-20261202-055350-fe02508 FAILED (t_eval outside the span; fixed and rerun as F-20261202-055400-1b90d16)"
+   ],
+   "next": [
+    "When q0129 (F-20261201-132855-a0e2e04) ends: nrpic-run finish, rerun b56_pair_alone.py registered, judge P46-1 (no common surface to 140 M), P46-2's 130-M clause, P46-3 (cost) and D56-3's 140-M clause",
+    "PHASE_PLAN option (d): write a bin_m24 deck (R12's deck plus one refinement level, restart files every 5 M), smoke-test it on processors at t = 0 (MeshBlocks, memory) and write the prediction; then queue the m/24 pair alone to 80 M (13-18 card-hours, priority 5, build bc-ak05-gpu) if orch agrees",
+    "Clump alone (PLAN 4.4, clump_alone/DESIGN.md): deck, processor smoke test, prediction, 2-4 card-hours; then the finder-grid 200-M cases (G46-2) on processors on a quiet machine"
+   ],
+   "requests_to_orch": [
+    "b56-m12-not-admissible-phase-plan (i): may the m/24 pair alone to 80 M (13-18 card-hours of the about 22 left, a chain at priority 5) come before the clump items (2-4 and 2-9 card-hours)?",
+    "b56-m12-not-admissible-phase-plan (ii): the passage's second admissible mesh (an m/24 passage, 25-33 card-hours per 100 M, may not fit on one card) and a gauge leg on m/16 (19-26 card-hours) do not fit the allotment. May a gauge leg of the pair alone (0.109 card-hours per M at m/16) stand for C2's gauge leg at G2?",
+    "b56-disk-thinning-list: put the thinning list before the user (1.90 TiB of intermediate restart files of ended chains, literal paths in b56_disk.tsv of run F-20261202-053707-be52f71); nothing is deleted by the track"
+   ],
+   "runs_pending": [
+    "q0129 F-B12-to140 = run F-20261201-132855-a0e2e04 (pair alone at m/12, 21 -> 140 M): chain RUNNING, 8 segments done (jobs 5998-6043, 6.68 card-hours, at 105.18 M), Slurm job 6050 pending; output in /data/haiyangw/nrpic/scratch/F-hills/F-20261201-132855-a0e2e04/; read by tracks/F-hills/stage/review_wave3/b56_pair_alone.py"
+   ]
+  },
+  "E-stoch-inf:lead": {
+   "paused": false,
+   "summary": "E-stoch-inf lead, batch 56 (2026-12-01, 21:34 to about 22:10 PST). Branch track/E-stoch-inf pushed, tip 4d2e534fd.\n\nGates: G0, G1, G2, the tensor addendum G2T (first order only, decision 0065) and G3 (narrowed claim, decision 0066) are signed. STATUS.md now records G2T and G3 as signed. G4 (the paper) is next; its list is decision 0066 item 4.\n\nEstablished:\n- Decision 0066 item 3 is done.\n  - The note (tracks/E-stoch-inf/repro/note/manuscript/main.tex) now words the claim the way the gate review does, in the intro item (v), abstract, Sec. \"Tail statistics\" and summary: a null result of stated precision; the lattice reading and the reference share the end-surface map; no statement on the variance.\n  - New paragraph with the review's decomposition: the map alone gives skewness 0.0206; the bound on what the evolution adds is 0.0026 at three standard errors, 13 per cent of the delta-N skewness; the eight judged items follow one quadratic coefficient.\n- Schematics C9 (new parameter-space sketch, schem_params.py) and C15 (architecture and timeline redrawn for G3) drawn with the vendored paperfig library. I looked at all three renders.\n- Three new ledger rows:\n  - level 2: change of zeta per box 0.0484 to 0.0493 of its width, E-20261201-134431-f4001b0\n  - one minus the field-momentum correlation: 2.94e-6 for the boxes, 2.92e-6 for the one-patch reference, E-20261201-164232-8de7071\n  - the review's decomposition, E-20261202-002155-26bd4c4\n- Note regeneration run R23, E-20261202-053925-9f05fd2: every prediction written before it (repro/note JOURNAL entries 39-40) held. The data figures are byte-identical to the previous run. 41 pages, no undefined references, 4.84 MB after ghostscript. I read pages 1, 2, 14 and 41.\n- G3 checklist: C9 and C15 now PASS; the stale C2 line is fixed.\n- The G3 stage report was regenerated. Its verdict still reads FAIL for one reason only: the last verify was run before the merge of main. Every checklist item passes. A cached verify did not finish in 15 minutes and I stopped it before it wrote anything, so the rerun is owed.\n- DISK.md updated from a low-priority size reading (E-20261202-054412-565bec7): 24 new run directories, 0.30 GB; /data has 5.9 TB free. Nothing deleted.\n- Not done: review finding F6, a ledger-wording item that does not affect the claim.\n\nCard runs: none of q0147, q0148 or q0150-q0154 has ended, so nothing was closed or read. Points 3(c) and 3(e) of decision 0065 wait for q0150 and q0151. Release core-v0.12 is not on main yet (no tag), so no 256-cell deck was written. First runs once it lands:\n- F7: F7-a, then F7-b, both on processors.\n- F12: M0-M7 on processors, then M8 (0.1 card-hours), then the 256^3 turn with dump_vars.\n\nFailed predictions and failed runs: none. Card-hours used: 0.\n\nThe committed note PDF is 4.84 MB, above the 1 MB guideline; decision 0066 item 5 allows it to stay committed. I sent an info message to orch saying the owed items are done and the note can now be cited for G3. The inbox was empty.",
+   "gates_complete": [],
+   "failed": [
+    "None this session: every prediction of note run R23 held (repro/note JOURNAL entries 39-40).",
+    "The cached G3 stage verify did not finish within the session (over 15 minutes). I stopped it before it wrote anything, so the stage report verdict stays FAIL, only because the verify predates the merge of main."
+   ],
+   "next": [
+    "Close and read whichever of q0147, q0148 and q0150-q0154 have ended, against the predictions already committed: q0150 decides decision 0065 item 3(c) (criterion A10); q0150 and q0151 decide 3(e); q0152-q0154 are the variance mesh limit (g3 JOURNAL entry-24). Then rerun the cached G3 stage verify and the report.",
+    "G4 preparation on processors: the reference at sigma = 0.01, 0.005 and 0.0025 with the same random numbers and halved step; an account of each side against the common lattice sum; a second-order one-patch prediction of the state's quadratic coefficient (the review's sharp test). Also note finding F6 (Check column of ledger rows 180-182; estimator named in rows 162-163), with a new note run whose predictions are written first.",
+    "Future work: F7-a then F7-b now, on processors. F12 tests M0-M7 as soon as release core-v0.12 is on main, then M8, then the 256^3 turn using dump_vars. Read core's derivation on branch core/kick-order2 against the measured momentum field when it is posted."
+   ],
+   "requests_to_orch": [
+    "Info message tracks/E-stoch-inf/outbox/20261202T054600Z__to-orch__g3-owed-items-0066-done.md: decision 0066 item 3 is done, so the note can be cited for G3 from commit 565bec7bd on; review finding F6 remains, a wording item only.",
+    "Keep q0150-q0154 at priority 2. q0152-q0154 are the first variance step that G4 needs."
+   ],
+   "runs_pending": [
+    "q0147 E-f1-amp128: submitted, Slurm job 6049 pending. Output in scratch/E-stoch-inf/E-20261202-052337-ff9c6f1; reader future/round1/scripts/f1pair.py.",
+    "q0148 E-f3c-seeds128: waiting (future/round1 entry 1).",
+    "q0150 E-t128-mech: waiting. Tests G2T criterion A10 and the A6 pair; reader future/round2/scripts/mech.py; predictions future/round2 entry 1.",
+    "q0151 E-fs128-r1: waiting (future/round2 entry 2).",
+    "q0152 E-g3-mesh160, q0153 E-g3-mesh192a, q0154 E-g3-mesh192b: waiting. Paired mesh set, about 1.9 card-hours and 63 GB; predictions g3/JOURNAL.md entry-24; the reader is still to be written (HANDOFF)."
+   ]
+  },
+  "A-emd-pbh:lead": {
+   "paused": false,
+   "summary": "Track A lead, batch 56 (21:34 to about 22:00 PST). Gate G2 is still not passed. Everything is committed and pushed to track/A-emd-pbh (f1882415c), and the worktree is clean.\n\nWhat is established:\n- RR1 (S1L-F rerun on core-v0.10, run A-20261201-123639-06316f0, 1.05 card-hours over jobs 5995 and 6041; reader A-20261202-054047-714cd8a): all four predictions (i)-(iv) hold.\n  - First horizon found at t = 169.28 with area mass 5.829. The section-3 ratio outside the horizon is 0.514 at detection.\n  - On the t = 180 restart file the mass is 6.679 on the 16/8 grid, 6.684 on 17/16 and 6.682 on 32/16 (within 0.07 per cent). Figures looked at.\n- NB holds (A-20261201-172403-ac06e1b): the box of twice the side gives the same bracket as N-P0, (4.863, 5.041] t_H, so there is no box effect.\n- N2 holds (A-20261201-182112-b4bcbab): (4.036, 4.193] t_H. The Newtonian spherical lateness falls from 32.4 to 12.5 per cent when particle spacing and mesh are halved together.\n  - My own reader (crossing_check.py, run A-20261202-053908-7d13e37) gives N2 the same bracket.\n- Effect on the judgement \"the spherical member is late because the peak is under-resolved\": verified for the Newtonian control, but particles and mesh are not yet separated (NP and NM do that). For the GR member only the initial-data part is shown; the evolution part waits for P2p. Condition (c) stays not judged.\n- Core's answer on the deposit steps (decision 0064 item 5) is in stage/G2/OPEN.md. Every periodic GR member deposits the peak at the root level at t = 0 (one particle per root cell). P2p has eight per root cell but stays at the root level below 4 rho_m.\n  - Gate results that depend on the steps: (a) no; (b) no (judgement); (c) in part; (d) possibly, not tested.\n- DISK.md (readings A-20261202-054122-c85e779 and A-20261202-054345-d4496b2): 946.7 GB in 399 run directories. 49 GB of whole directories are superseded or failed, and 600.6 GB of intermediate restart files could be thinned by rule. Nothing deleted.\n- Conditions: (a) not met; (b) partly met (the periodic-chain half rests on P0L6, continued under v0.6); (c) not judged; (d) not met (0.514 against the bound 0.1).\n\nWhat failed:\n- The checker's N2 figure (\"below about 10 per cent\") is not met as written: 12.5 per cent interpolated.\n- My own clause for the NB check failed. Measured as J = det(dx/dq), NB crosses one snapshot earlier than by axis separation. The Newtonian controls were read by separation and the GR members by J, so the two are not yet compared on the same measure (RISKS 70).\n- Three journal headings carried planned times instead of the time date printed; corrected in separate commits.\n\nCards: none of my entries were dispatched this session, so 0 card-hours were used. Track A has three chain entries waiting (q0139, q0140, q0144), so under decision 0064 item 6 nothing new is entered until two have ended. The first I would give up is RR2 (q0139).\n\nFresh-reader list: not written as final, because P2p has not run. HANDOFF.md holds a draft with the paths.",
+   "gates_complete": [],
+   "failed": [
+    "Checker's N2 prediction 'lateness below ~10 per cent': not met as written (8.6-12.8, interpolated 12.5 per cent)",
+    "My J clause of the NB own-reader check: J inverted one snapshot earlier (eta 6.3) than predicted; exposes a measure mismatch between Newtonian (separation) and GR (J) crossing readers",
+    "Condition (d) not met on core-v0.10: ratio outside the found horizon 0.514 at detection (bound 0.1), RR1",
+    "Three journal headings written with planned instead of printed times (corrected)"
+   ],
+   "next": [
+    "Read P2p (q0144) against P2p (ii') of 10:06 and the root-level-cap clause of 21:46 when it runs; then name, or not, the cause of the GR spherical lateness, and only then judge (c)",
+    "Close NP (A-20261202-054520-4963fc5) and NM (A-20261202-055650-2153618) against the 21:45 predictions; run crossing_check.py on N-P0, N-q128, NP and NM so that every Newtonian crossing is also stated in the J measure (RISKS 70)",
+    "Condition (a): read DL (q0140) and build the smooth-profile bracket pair once a chain slot frees; add the detection-time restart files to DISK.md's keep list"
+   ],
+   "requests_to_orch": [
+    "Chain limit: Track A holds three chain entries. Please dispatch q0144 (P2p) before q0139 (RR2), or remove q0139 if A must be within two now; RR2 is the one to give up first (outbox 20261202T055130Z__to-orch__b56-chains-b-disk.md)",
+    "Condition (b): ruling needed on whether P0L6's restart files (chain continued under v0.6) must be redone on core-v0.10 (~5 card-hours), or whether RR1 on v0.10 plus FD's reading of P0L6 is enough",
+    "Disk: tracks/A-emd-pbh/DISK.md lists 49.0 GB of whole directories that are superseded or failed (A-20261121-075916-0b98e86, A-20261128-074500-daf8285, A-20261121-235851-d2200d7), about 34 GB of S1L and S1L-F restart files and snapshots, and 600.6 GB of thinnable restart files (keep list still owed for detection-time files); nothing deleted"
+   ],
+   "runs_pending": [
+    "q0144 a-p2p-sph2x (P2p chain, waiting; registered at dispatch; output scratch/A-emd-pbh/<run_id>/)",
+    "q0139 a-rr2-s1lq-4seg (RR2 chain, waiting)",
+    "q0140 a-dl-faces64-3seg (DL chain, waiting)",
+    "A-20261202-054520-4963fc5 NP, processors, 3 threads; output /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261202-054520-4963fc5/NP/a2/a2.json",
+    "A-20261202-055650-2153618 NM, processors, 3 threads; output /data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261202-055650-2153618/NM/a2/a2.json"
+   ]
+  },
+  "kb:lead": {
+   "paused": false,
+   "summary": "kb lead, batch 56 (2026-12-01 21:34 to 22:17 PST). Worktree is clean, kb/main pushed at 3ea888864, nothing of kb still running, 0 card-hours used.\n\nWhat is established:\n- Both helper packages hold up when checked against their own outputs. The tensor_sota reference script reruns to the bit (run kb-20261202-054634-929d124): all 29 numbers match and modes.csv is identical. The future_work reference script also reruns to the bit (run kb-20261202-054940-09a4e3e): all 139 numbers match and both CSV files are identical. I read every figure. One defect was found and fixed: SURVEY.md F9 wrongly said AthenaK holds the stochastic source fixed over the stages; it does so only for `power`, and `mukhanov_sasaki` evaluates it at every stage. The review is in tracks/kb/stage/REVIEW-wave3.md, section batch 56.\n- I read 16 of the 51 new claims at their source lines (seeded sample, run kb-20261202-054331-38b1109; verdicts in tracks/kb/lead_b56/work/verdicts.tsv). 14 of 16 are right as worded. Claim 958 is right but missed one source line. Claim 940 misread how paper B describes the USR case.\n- None of the 51 claims covers the draw-prefactor recipe of arXiv:2502.06783 that Track E's audit rests on, so I read the three older claims on it (604, 824, 825). The paper prints the prefactor in two lines that disagree: line 880 reduces to (2\u03c0)^(3/2) L^(-3/2), line 881 to (2\u03c0)^(3/4) L^(-3/2). Claim 604 named only line 880; Track E's factor comes from line 881.\n- Corrections are applied (run kb-20261202-060745-dea329a): 940 is replaced by 988, 604 by 989 (which names both lines), and 958 has the missing line added.\n- The six fetched sources are ingested: 4 parse cleanly; 2201.10333 and astro-ph/0210603 were marked \"review\". Ingest run kb-20261202-054129-cde73e1; equation tags and search vectors run kb-20261202-060405-7a007ee.\n- The new snapshot kb-20261202-20e36ad is now current, with QA (run kb-20261202-060803-c3d535f): 768 papers, 989 claims, parse rate 741/768 = 96.5 %, golden questions 28/32 papers and 23/32 locations.\n- Track B answered (outbox 20261202T055356Z; run kb-20261202-055029-7484dd1): the matter-era correction to the induced tensor amplitude is 3(x cos x \u2212 sin x)/x\u00b3, from Kohri-Terada arXiv:1804.08577 L406 and L411. On B's box it is 7.6e-2 at most (n=1, a=16) and falls to 2.9e-4 (n=8, a=66). There is a gauge caveat: 1912.00785 L266-271 and 2111.09163 L516-540.\n- Track E answered (outbox 20261202T055416Z):\n  - The published lattice run with Starobinsky's linear potential (2405.10692) uses a 64\u00b3 grid and a sharp coarse-graining shell with \u03c3 = 0.1.\n  - Neither gauge reference (1912.00785, 2111.09163) treats inflation.\n  - The factor 4-5 between the review 2109.01398 and Kohri-Terada comes from the review printing its tail formulas with the curvature amplitude while its kernel uses the potential, a factor (9/4)\u00b2 = 5.06, times the accuracy of its own fit.\n- tracks/kb/DISK.md written: kb-data is 23.1 GB and scratch/kb 5.0 GB. Nothing deleted.\n\nWhat failed:\n- Prediction M1 in part: the arXiv API refused the metadata requests (HTTP 403, run kb-20261202-053928-a33c161); INSPIRE answered and the titles fit.\n- Prediction I1 in part: two of the six papers were marked \"review\" instead of ok.\n- Prediction Q1 in part: the equation check came out 39/41, not 40/41, because the QA sample is redrawn when the corpus grows.\n- Run kb-20261202-054129-cde73e1 is recorded as failed: I stopped it during equation tagging after its ingest had finished. The steps were redone in run kb-20261202-060405-7a007ee.\n- My first dry run of the corrections hung on the writer lock and was stopped by its timeout; nothing was written.\n\nGates: KB-G0 to KB-G3 are all signed and nothing this session changes them.\n\nRequests to orch:\n- Check why the arXiv API refuses the fetch tool's metadata requests (403).\n- Rule on whether about 7 GB of kb disk listed in DISK.md may be deleted.\n\nNo run is pending.",
+   "gates_complete": [],
+   "failed": [
+    "M1 in part: arXiv API metadata fetch refused with HTTP 403 for all six ids (run kb-20261202-053928-a33c161, recorded failed exit 1); INSPIRE answered",
+    "I1 in part: 2201.10333 and astro-ph/0210603 parse as 'review', not 'ok'; parse rate 741/768 = 96.5 %, at the lower bound I predicted",
+    "Q1 in part: QA equation check 39/41 exact, not the predicted 40/41; the QA sample is redrawn when the corpus grows",
+    "Run kb-20261202-054129-cde73e1 recorded failed (exit -15): I stopped it during equation tagging after its ingest had finished; tagging and vectors were redone in run kb-20261202-060405-7a007ee",
+    "My first dry run of the correction plan hung on the writer lock held by the ingest and was stopped by its timeout; nothing was written"
+   ],
+   "next": [
+    "Answer Track E's remaining requests 2-5 at their locators: a published two-field spectrum with its parameters, a curvaton or spectator case with an analytic delta-N f_NL, the units of Florio-Shellard's Delta_k = L/30, and the mapping of Artigas et al.'s anisotropic momentum-constraint variable",
+    "Retry the arXiv API metadata fetch for the six papers, then load the metadata",
+    "Read the 198 unread uncited claims (class R) and run the second-agent sample of claims5's verdicts (HANDOFF of batch 37)"
+   ],
+   "requests_to_orch": [
+    "The arXiv API refused the metadata requests of harness/bin/nrpic-fetch-arxiv --meta with HTTP 403 for all six ids (run kb-20261202-053928-a33c161); INSPIRE answered. Please check whether the tool's client is blocked or rate-limited.",
+    "Disk (decisions 0063/0064): rule on whether kb may delete about 7 GB listed in tracks/kb/DISK.md: four uncited snapshots (2.5 GB), scratch/kb/tmp/stage-verify (2.1 GB), tmp/uvcache (1.2 GB) and the ingest3 outputs (1.5 GB). Nothing was deleted."
+   ],
+   "runs_pending": []
+  },
+  "C-sidm:lead": {
+   "paused": false,
+   "summary": "C-sidm lead, batch 56 (2026-12-02, 05:34 to 06:18 UTC). Pushed to track/C-sidm (HEAD 73b597c2b).\n\nEstablished, with run ids (JOURNAL 2026-12-02, 05:40Z to 06:16Z):\n- Mesh C (M/4), q0116 plus q0123 (C-20261129-104548-586c485): the 0.60 member does not collapse in 600 M. No round sphere is trapped at 340 or 600 M (reader C-20261202-054425-1e35f25; offline scans C-20261202-054027-d9e087b). M/4 cannot hold this core, so mesh C drops out of the mesh series.\n- Seed 2 on mesh A matches seed 1. q0133 (0.60, C-20261201-214830-32ec9c4) collapses at t_c 232.70 M; its in-run lmax-32 horizon reads 1.0004 at t_H + 100 (reader -061318-0c96000). q0134 (0.56, C-20261201-222241-029f6b3) holds to 600 M (reader -061538-07ab5bb). So the bracket (0.56, 0.60) holds on mesh A for seeds 1 and 2.\n- Finder or mesh on mesh B: the mesh.\n  - FV (C-20261202-055700-272d9c8, reader -061412-8e5f5ae): with the G3 settings the finder finds Track D's vacuum M/16 horizon at every grid (0.99998 at lmax 32, residual 2e-10).\n  - FM (C-20261202-055316-dc12714, reader -055741-b74fee2): on the cluster slices the converged flow lands on the zero of the round-sphere expansion, on both A (1.0005) and B (0.9643). B's expansion field is rough at the scale of one M/16 cell, and B's horizon is still growing (0.977 at t_H + 151).\n  - The ADM mass of B's slice in shells equals A's to within 4e-4.\n- DISK.md (reading C-20261202-054413-f023ac3, thinning estimate -054541-6b417a8): 1926 GB in use, 1554 GB of it restart files. Thinning frees about 1234 GB. Nothing deleted.\n\nFailed:\n- Predictions: M4.1 (mesh C collapses) and M4.2 (nothing to read).\n- FM.1 missed its band by 1.2e-3; FM.2 missed its 0.5 per cent band (0.79). The conclusions of both stand.\n- K1b fails as written.\n- Q56B is expected to fail: q0132's status file shows a horizon from 268 M; it is judged when the chain closes.\n- Run: the scan cases of C-20261202-054027-d9e087b were refused at start-up because of my driver; they were repeated.\n\nGates: G0, G1 and G2 are signed; G3 is not complete. Its lacks, item by item, are in stage/G3/OPEN.md:\n- F1 on mesh B: if q0132 collapses, the threshold moves with the mesh.\n- F4 (monoenergetic family) not started.\n- Step 2 (the Kn scan) waits for the review.\n\nCard-hours: G3 has used 19.48 of 80 and has 9.83 reserved, leaving 50.69. None were started this session; 5.33 were closed.\n\nChain limit: two chains, at the limit, nothing new entered. If a place is needed I give up q0132 first (its fate is decided; it needs one more segment, about 0.4 card-hours). q0135 needs 3 to 4 segments.",
+   "gates_complete": [],
+   "failed": [
+    "M4.1 refuted: G3M4-60 (mesh C, M/4) does not collapse in 600 M (C-20261202-054425-1e35f25)",
+    "M4.2: nothing to read (no horizon on mesh C)",
+    "FM.1 refuted as worded: m0(B)-m0(A) = -0.0362, outside the predicted -0.015 to -0.035 band; its conclusion (slice, not finder) holds",
+    "FM.2 refuted as worded: round-sphere areas differ by up to 0.79 per cent (predicted within 0.5); refutation clause (>1 per cent) not met",
+    "K1b fails as written (mesh C has no horizon; B reads 0.036 below A at t_H + 100)",
+    "Q56B expected to fail (q0132 shows a found horizon from 268 M; to be judged at close)",
+    "Run C-20261202-054027-d9e087b: its five scan cases were refused at start-up (flow_iterations_0 = 1 below polish_iterations_0); repeated as C-20261202-055316-dc12714"
+   ],
+   "next": [
+    "When q0132 (G3M16-56, run C-20261201-175551-8a611f0) ends: close it with nrpic-run finish in the background, read it with g3a_read beside G3M16-60, and judge Q56B and F1 on mesh B (SCOPE_G3 0d, stage/G3/OPEN.md)",
+    "Act on the orchestrator's ruling on F1 per mesh. The proposal is 0.52 on mesh B (about 8.6 card-hours) before G3A-56-s3 or step 2; enter it only when a chain place frees (0064 item 6)",
+    "Processor work while the cards wait: the deck generator for F4 (the monoenergetic family), and the source of the rough expansion field on mesh B (remnant particles, excision, or Z4c noise at M/16)"
+   ],
+   "requests_to_orch": [
+    "Rule on F1 failing on mesh B once q0132 is read (outbox 20261202T061631Z). The 0.56 member is stable on M/8 and collapses on M/16, and M/4 holds 0.60 stable. My proposal: 0.52 on mesh B first, state the bracket per mesh, and claim no converged location",
+    "Put DISK.md before the user: thinning the restart files of 29 finished chains frees about 1234 GB, and about 0.1 TB more is superseded. Thinning G2 directories would make a later nrpic-stage verify of G2 fail its runs item. Nothing has been deleted",
+    "Chain limit statement: q0132 and q0135 are the only chains, so the limit is met. q0132 is the one to give up first if a place is needed; it can end after its running segment"
+   ],
+   "runs_pending": [
+    "q0132 G3M16-56: run C-20261201-175551-8a611f0, mesh B, 0.56, at 731.9 of 800 M; next segment queued as Slurm job 6053. Output: /data/haiyangw/nrpic/scratch/C-sidm/C-20261201-175551-8a611f0; read by g3a_read.py (Q56B, F1)",
+    "q0135 G3A-60-s3: waiting in the shared queue (mesh A, 0.60, seed 3, 600 M); prediction Q60S3; output under scratch/C-sidm/<run id from nrpic-queue list>"
+   ]
+  },
+  "core:kick-order2": {
+   "status": "done",
+   "established": [
+    "(a) The second-order residual is derived in the code's variables and predicts Track E's measured field cell by cell. A kick on At_ij that is transverse and trace-free with delta_ij is not transverse with the metric it is added to: the momentum diagnostic gains J_a = Q_a[H, s] (quadratic in the first-order metric H and the kick s), the Hamiltonian one J_H = -2 a_ij s_ij, and the slice leaves M_a = Q_a[H, a]. From the mode file, keys and deck alone the reference gives M_a of member U32TO (run E-20261201-211309-cf82fa8) at t = 0 with correlation 0.99999998 (rms difference 2.1e-4) and at the ten dumps to t = 5.01 with correlation 0.989 to 1.000 and rms ratio 0.968 to 1.046 (run core-20261202-055055-1fc89ba). Controls that could have passed and did not: no kick source (ratio 0.070 at t = 0.54), no coupling to Theta and Gam^i (0.77 falling to 0.05 from t = 2.5).",
+    "The scalar kicks (Pi, Khat, At_ij) leave the same kind of term at the same order: pair of signs, even part of M against the reference with correlation 0.99999 to 1.00000 and ratio 0.9995 to 1.0005 to t = 1.18; the first-order part of the scalar source is 6.7e-19 against 2.3e-11 (runs core-20261202-061933-73ab34b, -062047-27c0b2b). The papers claim first order only (P1 PRD_v2.tex line 392, P0 Stochastic_Inflation.tex line 682), read at the lines.",
+    "(b) With the decks' damping (damp_kappa1 = damp_kappa2 = 0, geodesic slicing, zero shift) nothing damps and nothing grows exponentially: H and M fall by the expansion (a^-3, then a^-2 times a slow factor), Theta freezes, Gam^i - Gamtd^i freezes or grows linearly. The linearised constraint subsystem of Z4c on the Friedmann background is verified symbolically (eight residuals identically zero, unit test U4, run core-20261202-060731-9fc10c6). The run that could refute it: damp_kappa1 = 1 makes rms M smaller for an e-fold and then larger, measured 0.813, 0.618, 0.632, 0.980, 1.554, 2.356 of the undamped run at t = 2.5 to 5.0 against predicted 0.811, 0.598, 0.629, 1.012, 1.600, 2.399 (runs core-20261202-060423-4badb3e, -061040-c3a29dd). The even transverse-traceless part of gt differs by 7.7e-5 to 1.5e-4 between the two while even M differs by 0.37 to 3.2 (run core-20261202-061506-51185a7).",
+    "(c) A kick consistent at second order exists, is not unique (Hamiltonian part into Khat, chi or Pi; a free second-order transverse-traceless part), and is cheap on a uniform periodic mesh. It is implemented as <scalar_field> noise_kick_consistent = true (plus noise_kick_consistent_report = N) in the new file athenak/src/scalar_field/scalar_field_kick2.cpp with four hook lines: per stage Khat += -(3/4) J_H/K and a longitudinal At_ij correction from a Fourier solve. On a periodic box the box mean of the momentum source cannot be cancelled by any such correction (a divergence has no mean); this was found by measurement, not foreseen.",
+    "Option absent, the bytes of release core-v0.11: REGRESSION PASS, 75 of 75 items identical, for the final processor build (run core-20261202-065741-454610c); the scalar-field deck usr_stochastic_tensor.athinput writes 42 of 42 output files identical to core_nrpic_v11/athena_cpu (run core-20261202-070349-9bf5e47); 14 of 14 dumps of the tensor-only member identical to Track E's U32TO with the build one source commit earlier (run core-20261202-064107-ae576a1).",
+    "The code applies the reference's correction: the four rms numbers of the report line at t = 0 (J_H 1.583890691e-10, cK 3.959726726e-11, J_a - (2/3) D_a cK 1.772208534e-11, cA 1.499676520e-11) equal python/nrpic/sf_kick2.py within 3e-10 relative (runs core-20261202-065158-fcc39b6, -065205-a66d959).",
+    "Measured effect of the option, 32^3 on processors, tensor kicks alone (pair of signs): the kick part of M at non-zero wave vectors falls from 8.40e-12 to 1.07e-14 (transverse) and 3.82e-12 to 2.6e-14 (longitudinal) at t = 0.54, stays below 1 per cent to t = 1.52, and is 6 to 15 per cent from t = 2.01; with modes |n| <= 4 only, 0.6 and 0.4 per cent remain at t = 1.52 and 2.01, so the later remainder belongs to the modes above |n| = 4 on 32 cells. Even H without its mean equals the slice's propagated residual at t = 0.54, 1.03, 1.52 (1.040e-12, 4.434e-13, 2.345e-13 against 1.038e-12, 4.434e-13, 2.316e-13) and is 2.6 to 4 times it from t = 2. The box mean |<M_a>| is identical with and without the option (8.131e-13, 1.114e-12, 1.659e-12, 2.686e-12 at t = 0.54 to 2.01) and then falls as a^-3 (runs core-20261202-063108-8c3774b, -065301-b45b446, -065350-3897a46, -065503-ed3a6a1, -070121-7af6ac3). Not a step effect: remainder ratio 1.00 at half the Courant number (runs -064647-28b2611, -064810-a260536, -064819-6b5a65e).",
+    "Scalar kicks alone with the option: even M without its box mean equals the source-free propagation of the slice's residual, ratio 0.9982 to 0.9998 and correlation 0.9981 to 1.0000 at twelve times to t = 1.18 (run core-20261202-065409-4fd6d41).",
+    "What the option changes in second-order observables: nothing in the transverse-traceless field (even TT part of gt within 0.9e-4 to 1.9e-4, rounding level; first-order TT coefficients within 2.7e-11 to 8.1e-11), order one in second-order scalars (even K of a tensor-only run 1.28e-13 without and 1.67e-12 with at t = 0.54, a factor 13; second-order phi of the scalar pair changes by 4 to 46 per cent) (run core-20261202-064107-ae576a1). So the first-order formalism does not fix second-order scalar quantities: runs with and without the correction are two members of a family the constraints do not narrow.",
+    "Example deck with both sectors at once (problems/scalar/usr_stochastic_consistent.athinput against its twin, final build): both exit 0 with finite fields; rms M of one run falls to 0.376 (t = 0.54) and 0.240 (t = 1.03) of the run without, as predicted (0.2 to 0.6, 0.1 to 0.45); phi within 7.2e-8, K and chi within 1.1e-5 (run core-20261202-065910-c91c748). Cost of the option: 6 per cent (386 s against 365 s, tensor only) and 8 per cent (73.3 s against 68.1 s, both sectors) on one processor core.",
+    "(d) The transverse-traceless part of gt_ij in geodesic slicing is gauge dependent at second order. What a stochastic-inflation run can feed into the published radiation-era kernel is its P_zeta, not its TT field. The transformation of the TT field from the synchronous to the Poisson gauge and the conformal-against-physical term are written in section 9 of the interface text (own derivation, not checked against a source).",
+    "Python reference with unit tests U1 to U5 passing (python/nrpic/sf_kick2.py, tracks/core/analysis/kick_order2/t_unit.py, run core-20261202-060731-9fc10c6); the reference has not changed since that run.",
+    "Executables published in the new directory /data/haiyangw/nrpic/scratch/core/exe/core_kick-order2/ with COMMIT (source commit fcc39b667), SHA256SUMS (verified), READY (both options, example deck with mode files, what is tested and what is not) and examples/. athena_cpu sha256 ce42dee0... is the tested build; athena_gpu sha256 1c79b176... compiled with exit 0 and has run in no test.",
+    "Posts made to E-stoch-inf (info) and orch (request), slug kick-second-order; branch core/kick-order2 pushed at 6ece71352, worktree clean, no run of this session still writing. 36 registered runs, 18.47 GB under scratch/core/, listed with sizes in journal entry 13; nothing deleted."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/interfaces/kick_second_order.md",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/JOURNAL-kick-order2.md",
+    "/data/haiyangw/nrpic/wt/core-s7/python/nrpic/sf_kick2.py",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field_kick2.cpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field.hpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field.cpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/scalar_field/scalar_field_noise.cpp",
+    "/data/haiyangw/nrpic/wt/core-s7/athenak/src/CMakeLists.txt",
+    "/data/haiyangw/nrpic/wt/core-s7/problems/scalar/usr_stochastic_consistent.athinput",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/t_unit.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_tensor.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_runs.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_pairs.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_scalar.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_option.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_left.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_left2.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_report.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_example.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/k2_neutral.py",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/usr_tensor.athinput",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/usr_tensor_k2.athinput",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/fig/fig_k2_u32to_time.png",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/fig/fig_k2_u32to_maps.png",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/fig/fig_k2_k1p_time.png",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/fig/fig_k2_scalar.png",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/fig/fig_k2_option.png",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/fig/fig_k2_ckp_nomean_time.png",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/fig/fig_k2_c16_nomean_time.png",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/fig/fig_k2_example.png",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/outbox/20261202T070826Z__to-E-stoch-inf__kick-second-order.md",
+    "/data/haiyangw/nrpic/wt/core-s7/tracks/core/outbox/20261202T070826Z__to-orch__kick-second-order.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-order2/READY",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-order2/COMMIT",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-order2/SHA256SUMS",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-order2/athena_cpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-order2/athena_gpu",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-order2/examples/usr_stochastic_consistent.athinput"
+   ],
+   "failed_or_open": [
+    "The option does not bring the whole residual to the next order. Test Q1 failed as written: rms M with the option is 0.12, 0.069, 0.053, 0.086 of the run without at t = 0.54 to 2.01, not the slice's propagated residual. Two reasons: the box mean of M_a, which no correction on a periodic box can cancel (5 to 9 per cent of the uncorrected rms while the modes enter), and from t = 1.5 a remainder of 6 to 15 per cent at non-zero wave vectors. Without the box mean the prediction holds at t = 0.54 and 1.03 only.",
+    "The cause of the 6 to 15 per cent remainder from t = 2 is narrowed, not separated: it is absent with modes |n| <= 4 only (0.4 to 0.6 per cent), so it belongs to the modes above |n| = 4 on 32 cells; whether it is truncation of the differences, aliasing of the products or something else is untested. Both option runs also show an unexplained excess over the reference at t = 1.52.",
+    "Other predictions that failed as written (all in the journal with the measured values): unit test U2's absolute bound (orders 8.0005 and 16.000 were right); P7 at t = 3.53 and 4.03 (rounding floor of the low-mode run); P8 with the box mean of H in; Q5 after t = 0.6 with the box mean in (holds without it); the estimate of Q6 (second-order phi changes by 4 to 46 per cent, my estimate was too low by about ten); the low-mode run C16 at one dump of four (correlation 0.88 at t = 1.52); the bound on gt_xy of the example pair (2.3e-6 to 3.1e-6 against 1e-6; the measure included the longitudinal part the correction feeds).",
+    "athena_gpu is compiled only: no card run was made (no card time was named for this item), so the option is untested on a card.",
+    "Untested with the option: several MeshBlocks, nghost 2 or 3, noise_tensor_mode_eq = lattice, noise_level = 1, a restart, meshes other than 32^3, lapses other than geodesic, a production deck. Both sectors at once are covered by one pair of single runs only (no pair of signs, no reference). The option stops by design on several MPI ranks, refined or non-periodic meshes, nfields > 1 and noise_level = 2.",
+    "The option tests Q0 to Q6 and the step test ran on the build one source commit before the published one (8c3774b72 against fcc39b667; the difference is the report line, off when absent). The regression, the neutrality run, the report check, C16 and the example pair ran on the published build.",
+    "The initial slice is not corrected: its own second-order residual stays and decays by the expansion.",
+    "The gauge formula (9.1) of section 9 is my own derivation and is not verified against arXiv:1912.00785 or any other source; it is not implemented as an analysis tool, and the second-order transverse-traceless reference in the code's variables is not written.",
+    "The effect of the option on Track E's delta N statistics (variance, skewness of the curvature perturbation) is not measured; the statement that second-order scalars move by order one rests on even K, chi and phi of 32^3 pairs.",
+    "Theta and Gam^i - Gamtd^i of a run are not in a dump, so the reference's values for them are tested only through M and H.",
+    "The published executable also contains the unreleased source of branch core/multi-field (candidate of core-v0.12), which this item did not test.",
+    "No second agent has checked this item; section 11 of the interface text lists the commands and the JSON files to start from.",
+    "tracks/core/DISK.md was not rewritten (it is the lead's file); this item's 36 run directories and sizes are in journal entry 13. The two regression directories take 16.0 GB of the 18.47 GB.",
+    "The interface text pushed at 22:25 PST said the option was not written; it was rewritten after the option existed, and the pushed head 6ece71352 holds the current text."
+   ],
+   "commits": [
+    "6ece713526d4754b3400172562ce93501ccea456 (head of core/kick-order2, pushed)",
+    "fcc39b667b9ead78f96430fcdee618a01514bcf0 (source commit of the published executables: report line)",
+    "8c3774b72 (option noise_kick_consistent)",
+    "1fc89ba6a (Python reference sf_kick2 and comparison script, before its first run)",
+    "92205aba7 (post to orch)",
+    "0e5748966 (post to E-stoch-inf)"
+   ],
+   "requests": [
+    "orch: decide whether Track E's production may use noise_kick_consistent. The correction is one member of a family (Hamiltonian part into Khat rather than chi or Pi, no second-order TT part) and second-order scalar quantities differ by order one between runs with and without it; this is a science decision, not core's.",
+    "orch: a second agent to check the item from the artefacts (interface text sections 5, 8.4 and 11, the JSON files of the runs named there).",
+    "orch or core lead: a card check of athena_gpu through the shared queue if the option is to run on cards, and a decision whether the option joins the release after core-v0.12 or is merged alone (it rides on core/multi-field).",
+    "kb: verify equation (9.1) of tracks/core/interfaces/kick_second_order.md (second-order change of the TT field from the synchronous to the Poisson gauge) against arXiv:1912.00785 and the second-order gauge literature, which the corpus holds at abstract level only.",
+    "E-stoch-inf: read the predicted field with a reader of its own, and say whether a paired production deck with the option is worth card time for its delta N statistics.",
+    "orch: say whether a corrected initial slice and a treatment of the box mean of M_a (a kick ensemble without net momentum) are wanted; neither is done.",
+    "core lead: enter this item's run directories into tracks/core/DISK.md from journal entry 13 (two regression directories of 8.02 GB each are the first candidates if space is needed)."
+   ]
+  }
+ }
+}

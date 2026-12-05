@@ -1,0 +1,119 @@
+READY of core/id-solver-2 (work package idsolve2 of core, waves 3a and 3: the
+initial-data solver inside the code, second pass). Published 2026-11-20. Source of
+athenak/src: commit 76add0c (unchanged in the publishing commit, see COMMIT). Evidence
+and every number: branch core/id-solver-2, tracks/core/JOURNAL-idsolve2.md (entries 1 to
+12) and tracks/core/interfaces/id_solver2.md (with the first pass, id_solver.md, still
+valid for everything not changed here). Test scripts, numbers, figures:
+tracks/core/analysis/idsolve2/ (test_*.py, *_numbers.json, figs/). Inputs and
+particle-file maker: problems/idsolve/ (README.md).
+
+STATUS
+  Tested branch executables for scouting runs (decision 0013): athena_cpu (processors,
+  g++ -O2, asserts on) and athena_gpu (CUDA 12.6, A100). Single rank. Without id_solve
+  nothing is read or called: all 59 output files of nine set-ups are byte-identical to
+  release core-v0.3 (test R0, run core-20261119-154842-de22625). With id_solve and
+  id_far = robin the first pass is recovered byte for byte for matter at rest (R1).
+  One known defect (BEFORE USE, 5).
+
+BEFORE USE
+  1. Judge data in the matter region, never over the whole mesh: the outflow faces of
+     Z4c dominate whole-mesh norms of |H| and |M| within a few steps whatever the data
+     (test B: the face layer has the same mean |H|, 1.3e-4, in solved and unsolved data).
+  2. M_psi of the far-field line is the monopole of psi inside the sphere of the
+     moments: it is NOT the ADM mass of Bowen-York data (low by 0.026 of 1.1456 for
+     P = 0.5 m with the faces at 16 m) and NOT the mass of an expanding table of format
+     2 (flat slices: the mass is in K). P_ADM and J_ADM are sums of the deposit and the
+     punctures inside that sphere.
+  3. Punctures: use id_residual = stencil, or code with id_puncture_radius >= 3. With
+     momentum or spin the error of u has a floor set by the distance of the faces, not
+     by the cell size (2.8e-4, 1 per cent of u at the puncture, for P = 0.5 m and faces
+     at 16 m): put the faces far. The source of a puncture peaks at r = 3m/8 (momentum)
+     and m/12 (spin): refine about each puncture (three punctures on uniform meshes are
+     not converged at dx = 0.25, test P4).
+  4. Vector part on refined meshes (id_vector_residual = code): the monitor of the
+     momentum constraint stalls at level boundaries (max|M| 2.0e-2 on the refined torus
+     against 2.6e-4 on the uniform one); away from them it solves as on a uniform mesh.
+     The scalar part is not affected.
+  5. DEFECT, not fixed here: id_vector = true together with a puncture that has momentum
+     or spin puts a spurious right side into the outermost layer of active cells (ghost
+     cells at the faces hold the outflow copy of the trial curvature, from which the
+     closed-form Bowen-York curvature of the ghost position is subtracted). Test P5: up
+     to 3.2e-5 per cell, 2.9e-4 of momentum over the layer (0.6 per cent of the
+     matter's), P_ADM of the record off by 5.6e-5 (1e-4 of the puncture's momentum).
+     Punctures at rest, and runs without id_vector, are not affected.
+
+NEW OPTIONS (all in <particles>, read only if present; with id_solve = true)
+  id_far = multipole       DEFAULT on a mesh with no periodic face: the 1/r fill of the
+                           faces acts on psi - psi_far and W - W_far, the exterior
+                           multipole expansion (l <= id_far_lmax) of the right sides about
+                           the Robin centre; removes the closure error of W of the first
+                           pass. id_far = robin restores the first pass (byte-identical
+                           for matter at rest, test R1).
+  id_far_lmax = 4          0 to 4
+  id_far_radius = 1.0      moments over the sphere of this fraction of the distance from
+                           the Robin centre to the nearest face
+  id_lin_solver            bicgstab (default on a refined mesh) or cg (default otherwise)
+  id_punctures = true      use the puncture components of nrpic_cf: psi = psi_s + u,
+                           psi_s = 1 + sum m/(2 r) in closed form, u solved
+  id_puncture_radius = 1.0 in bare masses: inside, the residual is the seven-point form
+                           whatever id_residual
+  (no option) refined meshes (static refinement): the solve on the level structure of
+                           the run; <gravity> mg_bc = robin is accepted there now
+  (no option) moving particles: the Jacobian of the scalar part includes the trace of
+                           the deposited stress
+  Outputs: <basename>.idsolve.txt gets "# second pass: ..." and "# far field: M_psi,
+  P_ADM, J_ADM"; on a refined mesh id_dump writes <basename>.idsolve.blk.bin
+  (docs/FORMATS.md).
+
+EXAMPLES (one input each; commands in their headers)
+  problems/idsolve/puncture.athinput      boosted Bowen-York puncture, vacuum
+                                          (id_punctures, id_puncture_radius, id_far);
+                                          with particle_file a matter shell
+                                          (make_ic.py shell)
+  problems/idsolve/gaussian_boost.athinput moving Gaussian: far field (default now;
+                                          id_far = robin, id_far_lmax, id_far_radius
+                                          on the command line)
+  problems/idsolve/ball.athinput          expanding ball; Zel'dovich particles
+                                          (make_ic.py zeldovich) with id_vector = true,
+                                          id_vector_residual = code
+  problems/idsolve/torus.athinput         torus; id = file for a field file (CMC data)
+  refined mesh: add <mesh_refinement> refinement = static and <refined_regionN> blocks
+  to any of them (id_lin_solver = bicgstab is then the default;
+  tracks/core/analysis/idsolve2/test_c.py and test_p.py write such inputs)
+
+WHAT IS TESTED (processor build unless stated; run ids in the interface, section 5)
+  R0  no id_solve: byte-identical to release core-v0.3 (nine set-ups, 59 files)
+  R1  id_far = robin, matter at rest: byte-identical to the first pass
+  W1  moving Gaussian, far field against the semi-analytic W: error of W_x at the face
+      centres 9.3e-4, 2.4e-4, 5.9e-5 at 32, 64, 128 cells (plain fill: 9e-3 at every
+      resolution); P_ADM of the record = sum m u_x to round-off
+  W2  off-centre moving Gaussian: J_ADM = x times P to 6e-10
+  C1  coupled solve with fast particles (Lorentz factor 1.4): max|H| 0.57 -> 2e-11,
+      max|M| 0.20 -> 3e-7
+  B   Zel'dovich ball of Track A at 32, 64, 128 cells with evolution to t = 2: after
+      the solve max|H| 1e-13 to 2e-12 in the matter; in the evolution the solved ball
+      keeps the mean |H| of the solved sphere (ratio 1.00, 1.02 at 32, 64 cells; 1.15 to
+      1.43 at 128), the unsolved data are 12.5 times worse in the shell at 128 cells
+  C   static refinement (one and two levels), torus with a refined cube: the run's own
+      monitor at t = 0 at 1e-12 to 1e-9 on every level, level boundaries included;
+      refined Zel'dovich ball evolves as the uniform run to 1 per cent
+  G   Track A's CMC peak (K = -3H, torus of 100 Hubble lengths) from psi = 1: converges
+      for mu = 0.03 to 0.7, psi_GE recovered to 1e-7 to 6e-7 at 64^3
+  P1  vacuum Bowen-York puncture against the multipole reference (floor 2.8e-4, see
+      BEFORE USE 3); P2 puncture in a matter shell, second order in both modes;
+      P3 the same on two static levels; P4 three punctures (P_ADM, J_ADM exact);
+      P5 puncture with momentum in a moving shell (converges; defect 5)
+  K   card build on one A100, four cases at 128 cells: same iterations as the
+      processor build, psi to 2e-15, W to 3.5e-13
+
+NOT TESTED / LIMITS
+  MPI (single rank); adaptive refinement beyond the level structure at t = 0; a
+  fourth-order L W for the vector part at level boundaries; a far field on meshes with
+  some periodic and some open faces (plain fill there); trial metrics that are not
+  conformally flat (fatal error); punctures with a table of format 2 or with nrpic_cosmo;
+  spinning punctures with matter; on a card: refined meshes, the torus, the CMC peak,
+  P2 to P5. Lapse and shift stay those of the problem generator. The l = 3, m = 0 term
+  of the multipole faces of the Newtonian multigrid (mg_bc = multipole) is not harmonic
+  (journal entry 1): not changed here.
+  Tests P6 (face distance for a Bowen-York puncture) and P7 (three punctures on refined
+  meshes) were running when this file was written: journal entry 12 and the interface.

@@ -1,0 +1,8 @@
+branch core/gauge
+source commit (athenak/src of the executables): b4430da64df8892bb68b2d633959da3faa0255d8
+HEAD at publication (same athenak/src): 5d32b5e330ba8c8ea1eac5aaafce90a9d627f4a2
+built 2026-11-15 by scripts/build_cpu.sh and scripts/build_gpu.sh (CUDA 12.6) from
+the source of b4430da; copies of /data/haiyangw/nrpic/scratch/core/gauge/exe/athena_{cpu,gpu}_b4430da
+published: 2026-11-15T19:36:53Z
+sha256 athena_cpu: 07af4a6ca2daf886f67a804a3b3c631c4879bf6739f431209bff5b56a8919917
+sha256 athena_gpu: c3560e53988ad855cc93a9f444c48c728249950242e736d0828cc44dbcd85e72

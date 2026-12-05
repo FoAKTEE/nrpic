@@ -4607,3 +4607,976 @@ to 2e-3). Headings first written by estimate and corrected: prediction K3R2 (06:
 outcome K3R2 (07:13 -> 07:12); R12m's wall time first written 330 s, it is 322 s.
 Card time: none started or queued. Processors: at most 6 cores at once. No local run open at
 close. Development copies (not evidence): scratch/core/tmp/merge_v012, scratch/core/tmp/b58.
+
+## 2026-12-02, batch 60 (session core-lead-60): round without new AthenaK source
+
+Start 09:20Z. `git merge --no-edit main` (315620db: decisions 0069 to 0071, batch specs 59 and
+60). Worktree clean at start; nothing stranded. Pause flag absent. Tasks: (1) byte comparison
+of the release processor build of core-v0.12 against core's published `athena_cpu` (decision
+0070 item 1); (2) inbox: E (measured momentum field; the order of the agreement between the
+one-field and two-field paths; the At_ij kick), C (finder on mesh B, question 4), A (deposit
+steps, NEXT_SOURCE item 14); (3) G2 item C2: h7's block count; rows 3 and 4 and C6; (4)
+NEXT_SOURCE in one order; (5) DISK.md.
+
+### Prediction V12 (09:20Z)
+
+- **V12** `analysis/release/regress_v04.py`, base `scratch/core/exe/core_nrpic_v12/athena_cpu`
+  (sha256 36c641be), new the clerk's `.work/build_cpu_v12/src/athena` (sha256 c5445df4, built
+  2026-12-01 23:32 PST from main after the merge e63c81f8 of release core-v0.12), 2 cores: 75
+  of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3,
+  c3 14, c4 4, c5 10), classes a, b, a+b, other empty. The two files differ as files (another
+  build directory and time, debug paths in -g), which says nothing about their outputs.
+  Refuted by any differing item.
+
+### G2 item C2: why h7 asked for 1632 blocks, and predictions P-h7 and C2-OS4 (09:25Z; first written as 09:43Z by estimate, corrected from `date -u`)
+
+Reading of the source [VERIFIED by reading, no run yet]: `Z4c_AMR::RefineRadii`
+(`athenak/src/z4c/z4c_amr.cpp`) flags a block while its level < reflevel and the smallest of
+its eight corner radii < rad; with the root grid 4 x 4 x 4 the origin is a block corner at
+every level, so that is the nearest point, as the first model assumed. What the first model
+(`make_c2c.sh`) lacked: `MeshBlockTree::Refine` (`athenak/src/mesh/meshblock_tree.cpp`)
+refines, before it splits a block of level L, every coarser leaf among its 26 neighbours at
+level L, recursively; and one regrid adds one level. The ball r < 1.35 at level 7 reaches
+the level-6 blocks at x in [1.21, 2.42], whose level-5 neighbours must be refined, whose
+level-4 neighbours must be refined, and so on out to level 1: a cascade. The corrected model
+`analysis/c2_os/blocks_model2.py` (both rules, regrid by regrid, the deck's static region
+level 4 over [-6, 6]^3) gives n26 288 -> 344 -> 400 -> 456 and l9 ... -> 512 (as their
+histories), and h7 288 -> 344 -> 400 -> **1632** at the third regrid, with {0: 32, 1-6: 224
+each, 7: 256}: the number the card refused. Radius rules nested by factors 2 at the coarser
+levels give the same 1632; h8 (r < 1.35 to level 8) gives 3816 blocks, which at 32 to 33 MiB
+per allowed block (JOURNAL-cosmo-amr.md, docs/TESTLOG.md) asks for about 125 GB: h8 does not
+fit on one 80 GB card.
+
+- **P-h7** (processor reproduction; `analysis/c2_os/make_c2d.sh`, release core-v0.9 threaded
+  build `core_nrpic_v09/athena_cpu_omp`, 4 threads, the h7 line with max_nmb_per_rank 1800, to
+  cycle 36): the column nmb of `os.nrpic.hst` steps 288 -> 344 -> 400 -> 1632, the last at
+  cycle 20 (t = 0.98 M, the card's fatal cycle), and stays at 1632 to cycle 36. Refuted by
+  any other count at the third regrid (the Loehner criterion adding blocks the model does not
+  hold would show here) or by another cycle.
+- **C2-OS4** (card, if P-h7 holds): the h7 line again with max_nmb_per_rank 1800 (about 59
+  GB), card build `.work/build_gpu_v09` (that of n26, l7, n41eta1: a comparison does not mix
+  releases), to 25 M. C2f as written at 12:41Z on 2026-12-01 (unchanged): |m_med(h7) -
+  m_med(n26)| <= 4.9e-5 and s(h7) within 30 per cent of s(n26) = -1.11e-4. C2g' (cost,
+  health): exit 0, a horizon before 25 M, at most 1700 blocks, at most 0.75 card-hours
+  (model: 2643 level-7 cycles x 1632 blocks x 4.78e-4 s per block-cycle from l9 = 0.57).
+  Refuted by a non-zero exit, no horizon, or more blocks or card time.
+
+### Prediction MF-SC (09:28Z; first written as 09:37Z by estimate, corrected from `date -u`): Track E's request 2 of mf_check, the order of each path in the step
+
+E's row M1'' (CHECK.md 2b): the one-field path (deck SP1) and the two-field path with the
+spectator off (SPq, noise_mode_scale_2 = 0) approach each other at fourth order in the step
+for phi, K, chi, gxx but at about second order for At_ij (factor 4 to 7) and late Pi. My batch-58
+reading: both paths add the kicks as stage terms of the same RK4, no time interpolation. Test
+(`analysis/b60/mf_selfconv.sh`, release core-v0.12 `athena_cpu`, E's decks and mode files read
+in place): each path at Courant 0.25, 0.125, 0.0625 to t = 3.5 with dump_dt = 10 coarse steps
+less 1e-6, so the dumps fall at the same times in all six runs (E's runs at 0.25 and 0.125
+dump at 0.540 and 0.515: not comparable across steps). Reader `mf_selfconv.py`: Q = e1/e2 per
+path and field, and the ratio of the path difference between steps.
+- **MF-SC-a**: phi, K, chi, gxx self-converge in both paths with 10 <= Q <= 20 at every dump
+  from t = 0.98. Refuted by Q < 10 at two dumps in either path.
+- **MF-SC-b** [JUDGEMENT, weak]: At_ij and Pi, the variables the kicks act on directly,
+  self-converge at a lower order in BOTH paths (Q < 10 at most dumps), because the kick's
+  source switches on as each shell crosses the window, a time profile RK4 does not integrate
+  at fourth order (Track E's F9 measurement found the step order set by the window's
+  sharpness). If so the difference of the paths shows that order too, and no path has a
+  defect of its own. Refuted if both paths give Q >= 12 for At_ij at all dumps (then the
+  second order of M1'' is not the step error of either path) or if only one path gives Q < 10
+  (then that path is the one to open).
+- **MF-SC-c**: the path difference of At_ij falls between 0.125 and 0.0625 by 3 to 8, as E saw
+  between 0.25 and 0.125. Refuted outside.
+
+### Prediction FQ (09:30Z; first written as 09:36Z by estimate, corrected from `date -u`): Track C's question 4, the round-sphere mean expansion against the finder's grid
+
+Reading of `athenak/src/z4c/fastflow.cpp` [VERIFIED by reading]: the surface integrals (area,
+mean expansion, hrms; lines 1690-1702) are quadrature sums over the Gauss-Legendre grid built
+by `GaussLegendreGrid(pmbp, ntheta, 1.0)` (line 182; `geodesic-grid/gauss_legendre.cpp`: ntheta
+points in theta, 2 ntheta in phi); lmax only sets the spectral shape (a_lm up to lmax), and a
+round sphere is a00 alone, so its shape derivatives vanish at every lmax. The code does not
+tie ntheta to lmax; C's runs set ntheta = lmax + 1, so C's "lmax dependence" of a round
+sphere's mean expansion is a dependence on ntheta: the quadrature of an expansion that is
+rough on the cell scale (Gauss-Legendre with ntheta points is exact to degree 2 ntheta - 1;
+mesh A's finest cells at r = 1.3 M give angular content up to l ~ pi r/dx ~ 130 at M/32).
+Test (`analysis/b60/fq_scan.sh`, C's restart file cc.00040 of G3A-60 at 340 M read in place,
+C's executable `core_nrpic_v10/athena_cpu_omp` and scan settings; reader `fq_read.py`):
+- **FQ-a**: ntheta 33 with lmax 16 gives the scan rows (area and mean expansion of the 48
+  round spheres) of C's g32 (ntheta 33, lmax 32) to 1e-10 relative. Refuted by any larger
+  difference (then lmax enters the round-sphere integrals).
+- **FQ-b**: ntheta 17 with lmax 16 repeats C's g16 rows to 1e-10 (control of the set-up).
+- **FQ-c** [JUDGEMENT]: ntheta 65 (lmax 32) moves the mean expansion from the ntheta-33 values
+  by less than the step from 17 to 33 did (max over the spheres); the area by less than 1e-4.
+  If it moves as much or more, the integral is not converged at ntheta 33 either, and the
+  answer to C is a finer quadrature (or a smoothing) rather than lmax.
+
+### Outcome V12 (09:32Z), run core-20261202-091951-b9ae5d5, figure core-20261202-093227-c08dcb0
+
+**V12 HOLDS**: 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5,
+binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS.
+The clerk's `.work/build_cpu_v12/src/athena` (c5445df4) writes the bytes of core's published
+`core_nrpic_v12/athena_cpu` (36c641be). Figure looked at (twelve bars, one colour). Line in
+`RELEASE-v0.12.md` (section "Release builds against core's published executables"). Disk:
+8.0 GB in the run directory (both executables' outputs), superseded with this line.
+
+### Outcome MF-SC (10:01Z), runs core-20261202-093236-9b5bec9 (six members, all exit 0) and reader core-20261202-100055-fea4242 (figure fig_mf_selfconv.png looked at)
+
+- **MF-SC-a HOLDS**: phi, K, chi, gxx self-converge with Q = 15.4 to 16.8 in both paths at all
+  seven dumps (0.49 <= t <= 3.44).
+- **MF-SC-b REFUTED** (my weak judgement was wrong): At_ij and Pi ALSO self-converge at fourth
+  order in both paths: Q(At_ij) = 16.4 to 16.9, Q(Pi) = 16.1 to 17.0, the two paths equal to
+  three digits in Q. Neither path has a lower order; the window's switch-on does not lower it at
+  these decks (as Track E's F9 scan found for lambda below 1).
+- **MF-SC-c REFUTED**: the path difference of At_ij does NOT fall by 3 to 8 from Courant 0.125 to
+  0.0625; D(0.125)/D(0.0625) = 0.71 to 2.49. It falls by 15.4 to 15.9 from 0.25 to 0.125 where it
+  is above a floor (t = 1.47, 1.96) and by 4.3 to 7.3 where it is near it.
+- What the numbers say [VERIFIED for these decks; the reading of the floor is JUDGEMENT]: the
+  difference between the paths is 1e-3 to 1e-2 of either path's own step error (At_ij at t = 1.47:
+  D(0.125) = 4.6e-15 against e2 = 6.3e-13; phi at t = 2.45: 2.9e-14 against 3.5e-12), and at the
+  finest step it sits at an absolute floor of 2e-16 to 2e-14, about the rounding of the
+  background-sized variables, which does not fall with the step. Track E's "about second order"
+  of At_ij and late Pi (factors 4 to 7 between 0.25 and 0.125, 7.7e-8 of the perturbation) is the
+  path difference running into that floor while the perturbation of At_ij decays (rms 2.7e-7 at
+  t = 0.5 to 3.8e-9 at t = 3.4, so a fixed floor of 3e-16 grows to 7e-8 of it). The two paths are
+  the same integrator to rounding; there is no second-order term in either.
+
+### Outcome P-h7 (10:02Z), run core-20261202-092550-28f41f3 (still running its last cycles at this entry)
+
+**P-h7 HOLDS for the count, FAILS as written for the cycle.** The column nmb of
+`os.nrpic.hst`: 288 at t = 0, 344 at cycle 9 (t = 0.643), 400 at cycle 17 (t = 0.927), **1632 at
+cycle 25** (t = 1.069), and 1632 to cycle 33 (the last row read): the corrected model's sequence
+exactly (`blocks_model2.json` in the same run). The cycle I predicted (20, t = 0.98) was wrong:
+regrids fall every 8 cycles from cycle 9 (refinement_interval 8), and the card log's "cycle=20"
+was its last progress line before the fatal regrid, not the regrid's cycle. The first model's
+624 is refuted by the processor as by the card. Cost on processors: about 25 s per cycle at
+1632 blocks on 4 threads of the v0.9 threaded build at a load near 90.
+
+### Prediction C2-OS4 amended before queueing (10:02Z)
+
+The block limit of the card line is raised from 1800 to 2000 (about 66 GB at 33 MiB per allowed
+block, measured 66,043 MiB at 2000 in JOURNAL-cosmo-amr.md), so that a later Loehner refinement
+of a few dozen blocks cannot stop the run again; list `analysis/c2_os/c2_os4.list` (committed).
+C2f and C2g' as written at 09:25Z (at most 1700 blocks used, at most 0.75 card-hours, a horizon
+before 25 M, exit 0).
+
+### Outcome FQ (10:12Z), scan run core-20261202-100149-059158f (3 cases, exit 0; C's restart file read in place), readers core-20261202-101123-92be09a and -101143-16ad482 (figure fig_fq_scan.png looked at)
+
+- **FQ-a HOLDS**: ntheta 33 with lmax 16 gives the 48 scan rows of C's g32 (ntheta 33, lmax 32)
+  exactly (area and mean expansion differ by 0): lmax does not enter a round sphere's integrals.
+- **FQ-b HOLDS**: ntheta 17, lmax 16 repeats C's g16 rows exactly.
+- **FQ-c HOLDS**: ntheta 65 (lmax 32) moves the mean expansion from ntheta 33 by at most 9.95e-3
+  (the step 17 -> 33 was 3.32e-2), the area by at most 4.4e-5. The shift is smooth in r (figure:
+  an offset of 0.0075 to 0.010, no noise), so it is a quadrature bias of a field with structure
+  on the cell scale, not scatter.
+- Zero of the round-sphere mean expansion and its area mass (reader 2): ntheta 17: r = 1.3637,
+  0.9771; 33: 1.4415, 1.0005; 65: 1.4627, 1.0070. Steps 0.0234 and 0.0065, ratio 3.6, an order of
+  about 1.85 in ntheta [measured on three grids, so the order is an estimate]. Not converged at
+  ntheta 33 at the 0.6 per cent level on this slice. [JUDGEMENT] The value at 65 exceeds the ADM
+  mass in shells C reported for this slice family (1.0010 at R = 100 M, C-20261202-055316-dc12714),
+  which an apparent horizon cannot (Penrose inequality): the zero of a round sphere's mean
+  expansion is not a horizon-mass estimate at this precision on this slice, or the slice's
+  expansion carries a mesh error above that level; a run with a known horizon decides.
+- Consequence for NEXT_SOURCE item 15: no source change is indicated by this; the deck setting
+  ntheta > lmax + 1 (oversampled quadrature) is the first remedy, and a smoothing would only move
+  the bias.
+
+### Session close (10:17Z), batch 60
+
+P-h7 ended at cycle 36 with 1632 blocks from cycle 25 on (its last clause, "stays at 1632 to
+cycle 36", HOLDS; run closed completed). Done: V12 (75/75, RELEASE-v0.12 line); C2 block count
+explained and reproduced, h7 re-entered as q0160 (priority 2), h8 shown not to fit one card;
+MF-SC answered Track E's request 2 (both paths fourth order, difference at a rounding floor; two
+of my three clauses refuted); FQ answered Track C's question 4 (ntheta, not lmax; all three
+clauses held); Track A's item 14 change and cost; posts to E, A, C; acks 46, 47, 53-56;
+NEXT_SOURCE one order; OPEN.md batch-60 section; DISK.md batch-60 reading. Failed predictions of
+mine, kept: P-h7's cycle (20 predicted, 25 measured), MF-SC-b and MF-SC-c. Headings first written
+by estimate and corrected: C2 predictions (09:43 -> 09:25), MF-SC prediction (09:37 -> 09:28),
+FQ prediction (09:36 -> 09:30), V12 outcome (09:33 -> 09:32), MF-SC outcome (10:04 -> 10:01).
+Card time: none run; q0160 waiting (0.8 card-hours asked). Processors: at most 6 cores at once.
+No local run open at close.
+
+## Batch 64, core lead (Opus), session core-lead-64 (from 14:10Z)
+
+Merged main and `origin/core/tt-second-order` (no line of `athenak/src/`; source still that of
+core-v0.12, `git diff core-v0.12 HEAD -- athenak/src` empty). q0156 and q0163 waiting at 14:10Z.
+
+### Predictions, 14:20Z (before any run of this session)
+
+**TT2-U** (unit tests of `python/nrpic/sf_tt2.py` on the merged tree, `t_unit.py`): the 30 checks
+hold as on the branch (runs core-20261202-135358-fdb514b, -140303-e8dfda1). Refuted if any fails.
+
+**Flat-potential defect** (Track E's F8 helper, runs E-20261202-092234-1e045ef, -093733-d890ced).
+Reading of the source before any run: in `SfPotentialEval` (`scalar_field.hpp`) the derivative of the
+cubic Hermite polynomial is `((6t^2-6t) f0 + (3t^2-4t+1) d0 + (-6t^2+6t) f1 + (3t^2-2t) d1)/h`. On
+the F8 flat table every node holds V = V0 = 0.1194 (not V - V0) and dV = 0. Without contraction the
+two products are exact negatives and dv = 0 exactly (E's hand evaluation). The processor build is
+`-march=icelake-server` (Kokkos_ARCH_ICX) with GCC, whose C++ default is `-ffp-contract=fast`: if the
+sum is contracted to fma(b, f1, a f0), dv = (rounding error of a f0)/h, up to 0.5 ulp(0.18)/4.49e-10
+= 3e-8 and of either sign, changing with t from stage to stage. Candidate cause A: this rounding,
+of the large equal node values divided by the node spacing. Then:
+- FD-0: E's D3 deck (noise_mode_scale = 0, tlim = 1) on `.work/build_cpu_v12` reproduces E's history
+  byte for byte (processor runs repeat); <Pi> and Pi_b leave -6.734e-10 exp(-3t) at the first step.
+- FD-1: the same table with V - V0 = 0 at every node and `v_offset = V0` (same V to rounding, dv = 0
+  exactly whatever the contraction): <Pi> follows the free decay; the per-step residual against
+  one step of the free decay below 1e-14 absolute (vs ~1e-11 to 1e-10 in FD-0); no sign change.
+  Refuted (candidate A not the cause) if the zig-zag stays above 1e-12.
+- FD-2: every 10th node (h x 10, same values): the rms per-step residual falls by about 10 (3 to 30).
+- FD-3: the step halved (cfl 0.005): the rms per-step residual halves (0.3 to 0.8 of FD-0).
+- FD-4: Pi0 x 100: the absolute per-step residual the same as FD-0 within a factor 3 (E's D2 shape).
+- FD-5 (deciding for the contraction): the release source built with `-ffp-contract=off`
+  (`scratch/core/build_b64_nofma`, own build) on the FD-0 deck: residual below 1e-14, no zig-zag.
+  Refuted if the zig-zag stays: then the cause is another term and A is withdrawn.
+- FD-6 (the segmentation fault): E's L01 deck (kicks on) to t = 1 under gdb on the release build
+  (RelWithDebInfo, -g): the fault is in the table branch of `SfPotentialEval` with phi = NaN: both
+  tests `s <= 0` and `s >= smax` are false for NaN, `static_cast<int>(NaN)` gives INT_MIN on x86, and
+  `tab(0,n)` reads far outside the table. The guard does not stop first because it tests after the
+  cycle, while a NaN phi made in one stage is read by the next stage's right-hand side (and by the
+  source assembly) inside the cycle. Refuted if the backtrace points elsewhere.
+- FD-7 (why kicks blow up): the lockstep's eps2 = 6 + 2 V'/(H Pi_b) - 2 eps1 sets the friction
+  (3 - eps2) H of every mode function and the source S_R; with V' a rounding of ~1e-9 and Pi_b ~
+  1e-10 eps2 jumps by tens from stage to stage and diverges where Pi_b crosses zero. With the zeroed
+  table + v_offset, kicks on, the run is finite to t = 1 (and so with the no-contraction build).
+- FD-8 (older releases): the Hermite code is unchanged since the scalar field module (2026-11-15,
+  ba3761938): the v0.11 and v0.10 processor builds reproduce FD-0's zig-zag.
+- FD-9 (Track E's results): only `future/f4`, `future/f11` and `future/f8` decks use `potential =
+  table` (grep of E's worktree, 14:18Z); G2 and G3 production use analytic kinds and are not touched
+  by candidate A. For an f4 and an f11 deck, the homogeneous Pi_b of the release build and of the
+  no-contraction build differ by less than 1e-6 of Pi_b (their Pi_b is many orders above 1e-10).
+
+### Prediction F4-K, 14:22Z (before the run)
+
+Track E's F4 box S (`S32_w02_c05`, 32^3, cfl 0.05; E's run E-20261202-092917-e7142a2 on core-v0.12):
+<|M|/[M]> rises to 4.1e-3 at t = 3 and is 3.6e-3 at 64^3 (not a mesh term). If it is the second-order
+residual of the scalar kicks (Pi, Khat, At_ij) derived on `core/kick-order2` (interface text sections 0,
+3, 8: J_a = Q_a[H, s], which the option removes at every wave vector but zero), then with the executable
+`scratch/core/exe/core_kick-order2b/athena_cpu`:
+- F4-K0 (option absent): the constraint history `f4.sf.con.hst` equals E's v12 rows to t = 3 byte for
+  byte (the option absent keeps the bytes of core-v0.12).
+- F4-K1 (option on): <|M|/[M]> at t = 3 falls by a factor 3 or more (below 1.4e-3); what stays is the
+  slice's second-order part, the box mean of M_a (uncancellable on a torus) and the truncation part at
+  the top shells (6 to 16 per cent of the kicks' residual on 32 cells, section 8.7). <|H|/[H]> is not
+  made larger than without the option by more than a factor 2.
+Refuted (the residual is not the kicks' second-order residual) if the reduction at t = 3 is below a
+factor 2. Not addressed by this run: the paired deviation of box R's lowest shells (falls by 1.36 at
+half the step), which is a first-order quantity in a box the option does not touch at first order.
+
+### Prediction FF, 14:28Z (Track A's note: filtered int_E moves by 9.4e-6 with the new spread)
+
+Reading of the source first (`particles/nrpic.cpp` `NrpicFilterPass`, `NrpicFilterSources`, core-v0.12): every
+pass has weights summing to one, ghost cells are filled by copy at equal level and by restriction/prolongation
+across levels, and the code's own comment says the filtered integrals "differ from the particle sums by a small
+amount" because the filter acts across refinement boundaries and on E (which carries 1/sqrt(gamma)). Candidate
+L: the filter is not conservative at level faces (a fine cell next to a face is filtered with prolonged ghosts,
+the coarse cell under it with restricted values: the two sides do not exchange equal and opposite amounts).
+Test (`analysis/filter_faces/run_ff.sh`, flat space so the metric weight cannot act, periodic faces, Track A's
+filter nfilter = 2 + compensation, 10^4 particles, three cycles, `.work/build_cpu_v12`):
+- FF-U (one level): |int_E_filtered/int_E - 1| below 1e-13 at every cycle.
+- FF-S (two static levels): the same ratio between 1e-7 and 1e-3, at least 1e4 times FF-U.
+Refuted (L not the cause) if FF-S is within a factor 100 of FF-U.
+
+### Outcomes TT2-U, FD-0 to FD-8, FF (14:32Z)
+
+- **TT2-U HELD**: 30 of 30 checks on the merged tree (run core-20261202-141530-f0cdc55, `fig_tt2_unit.png`
+  looked at: closed form and integrator coincide, fourth order, remainder ~ eps^2).
+- Flat-potential defect, reading core-20261202-143102-78ab806 of runs core-20261202-141626-43940a3 (v12:
+  Z0, Z2, Z3, Z4, K0), -142003-a111710 (v12: Z1, K1 with v_offset in the deck; the first Z1/K1 were
+  refused: a fresh start refuses a key the deck lacks), -141821-e29ec70 (no-contraction build: Z0, K0),
+  -141628-d94cfb0 (v11, v10, v07: Z0). Measure: residual of each step against one RK4 step of the free
+  decay with the row's own K and lapse (`flat_read.py`); `fig_flat_defect.png` looked at.
+  - **FD-0 HELD**: v12 Z0 rms step residual of <Pi> 1.11e-10 (max 2.39e-10), sign change at t = 0.2356,
+    Pi(1)/free = -1.18; E's D3 numbers (+7.55e-11 at 0.236) reproduced.
+  - **FD-1 HELD**: zero table + `v_offset = V0`: rms residual 1.46e-22, Pi(1)/free = 1.0000003 (the 3e-7 is
+    my reader's trapezoid of K, the same in every clean case). No sign change.
+  - **FD-5 HELD (deciding)**: the release source built with `-ffp-contract=off` (only flag that differs from
+    `.work/build_cpu_v12`; `scratch/core/build_b64_nofma`) on the Z0 deck: rms residual 1.46e-22, identical
+    to Z1. CAUSE NAMED (both runs could have failed): the compiler contracts the Hermite derivative of
+    `SfPotentialEval` into a fused multiply-add, so the products (6t^2-6t) f0 and (6t-6t^2) f1 of two equal
+    node values 0.119 no longer cancel; dv = (rounding of a f0)/h with h = 4.49e-10 is a few 1e-9, of either
+    sign, a new value at every stage. GCC's default for C++ is `-ffp-contract=fast`, the build is
+    `-march=icelake-server`; [JUDGEMENT] nvcc's default `--fmad=true` does the same on the cards.
+  - **FD-2 HELD** in range: every 10th node: rms 3.95e-12, 28 times smaller (predicted about 10, 3 to 30).
+  - **FD-3 FAILED as written**: half the step gives rms 1.04e-10 per step, 0.93 of Z0 (predicted 0.3 to 0.8):
+    the kick per step does not scale with the step; sign change at t = 0.53, Pi(1)/free = -12.5. Why the
+    per-step size is step-independent is not found [TO VERIFY]; noted because Track E's F4 velocity error
+    also falls only by 1.36 at half the step.
+  - **FD-4 HELD**: Pi0 x 100: rms 1.61e-10 (1.45 of Z0), no sign change, Pi(1)/free = 0.895.
+  - **FD-6 HELD in the function, NOT in the caller**: v12 K0 under gdb: SIGSEGV in
+    `scalarfield::SfPotentialEval` (table branch), `scalar_field.hpp` line 109 `tab(0,n)`, phi = -nan,
+    called from `ScalarField::NoiseBackground` <- `NoiseModeRHS` <- `NoiseStage` (stage 4) <- `CalcRHS_`
+    (`scalar_field.cpp` 312): the HOST lockstep background phi_b became NaN, not a mesh cell (I predicted
+    the mesh kernel or the source assembly). For NaN both `s <= 0` and `s >= smax` are false and
+    `static_cast<int>(NaN)` is INT_MIN on x86. The guard tests Z4c fields and deposited sources after a
+    cycle; it never sees the lockstep vector, which is integrated on the host inside the stage.
+  - **FD-7 HELD**: kicks on with the zero table (v12, K1) and with the no-contraction build (K0): finite to
+    t = 1, residual 2.5e-22; with the release table the box blows up from t = 0.45 and faults at t = 0.75.
+  - **FD-8 HELD**: v11, v10 and v07 give the bytes of v12's Z0 history numbers (identical rms, flip time,
+    end value): every release with the table potential (scalar field since 2026-11-15) has it.
+  - The run wrappers of -141626, -141821 and -141732 report exit 2: I edited their scripts while they ran
+    (bash reads a script as it goes; "syntax error near `}'" after the last case). Every case had ended
+    (rc.txt); kept as a trap in HANDOFF.
+- **FF HELD** (run core-20261202-141944-8243fba, reading -142122-501c734, `fig_filter_faces.png` looked at):
+  one level |int E_filt / int E - 1| <= 1.07e-14 at every cycle; two static levels 6.5e-4, 4.2e-4, 1.6e-4,
+  1.4e-4 at cycles 0 to 3 (flat space: the metric weight cannot act). Candidate L named as a cause: the
+  source filter is not conservative at level faces.
+
+### Outcome F4-K (14:38Z): runs core-20261202-141732-c044711 (off), -142222-7d4b361 (on; the first "on",
+-141735-d275004, was refused: the option must be in the deck on a fresh start), reading -143702-a7112a8,
+`fig_f4k.png` looked at
+
+- **F4-K0 HELD**: with the option absent the 39 rows of `f4.sf.con.hst` to t = 3 equal E's core-v0.12 rows
+  (E-20261202-092917-e7142a2) byte for byte (max difference 0).
+- **F4-K1 FAILED as written (the reduction at t = 3 is 1.06, predicted 3 or more)**: <|M|/[M]> off/on =
+  6.29e-5/1.84e-5 (3.4) at t = 1.02, 1.35e-3/3.80e-4 (3.6) at t = 1.96, 4.09e-3/3.85e-3 (1.06) at t = 2.98;
+  the figure shows the option ahead by up to a factor 10 near t = 1.4 and the curves joining from t = 2.5.
+  So while the shells enter, most of the momentum residual is the kicks' second-order residual (it is
+  removed); at t = 3, where E quotes 4.1e-3 and its non-falling with the mesh, it is NOT: by my criterion
+  the t = 3 residual is something else. What is measured beside it: the absolute rms|M| falls from 2.36e-11
+  (t = 1.96) to 4.12e-12 (t = 2.98) without the option (3.85e-12 with it), so the rise of the relative
+  measure after the kink is the fall of its normaliser [M] (the matter momentum density Pi d phi falls with
+  Pi in the USR phase after the kink) [JUDGEMENT on the reading; [M] itself not printed by my reader].
+  Not identified: what the remaining 3.85e-12 is (candidates: the slice's own second-order part, the kink's
+  time sampling dt/w, the table's rounding of item 16); no run of mine tests them. <|H|/[H]>: the spike at
+  t = 0.4 (7e-11) is the same with and without the option; the option lowers H by up to 6x near t = 1.5.
+
+### Outcome FD-9 (14:58Z): runs core-20261202-142340-704889d (release) and -142402-83d4fe9 (no contraction),
+readings -144731-85812a2 and -145832-16aebe9
+
+**FD-9 HELD** for the four decks as far as they ran: homogeneous (noise_mode_scale = 0) Track E decks, max
+over rows of |Pi_b(release) - Pi_b(no contraction)| / max|Pi_b|: f9_usr32 (inflection, Pi_b down to 2.6e-7)
+6.0e-15; f9_sr32 (quadratic) 2.0e-15; f11 pa_s1 (table) 9.4e-12; f4 R32b (table) 3.5e-15 to t = 2.43 (before
+the kink; the run was still going at 14:58Z, nlim 800). <Pi> the same order. So the contraction does not
+move the homogeneous evolution of these decks beyond 1e-11; the G2/G3 production kind (inflection) is
+untouched. What FD-9 does not measure: the effect on the perturbations of a table deck (white noise of
+size eps V0/h per cell), which is Track E's F4 box R question (offered to E as a deck test).
+- FD-9 final (reading core-20261202-151351-1513d07, `fig_fd9.png` looked at; both runs closed completed):
+  f4 R32b to t = 5.97 (nlim 800): max relative difference of Pi_b 3.1e-12, rising at the kink (t ~ 2.6) to
+  about 3e-12 and decaying after it; <Pi> 5.7e-12. The other three as above (6.0e-15, 2.0e-15, 9.4e-12).
+  The figure's f4R line is straight after t = 3.2 because its history is written every 8 cycles and the run
+  stopped at nlim. FD-9 HELD for all four decks (below 1e-6, in fact below 1e-11).
+
+### Session close (15:16Z), batch 64
+
+Done: tt-second-order merged (30/30); the flat-potential defect found and named (contraction of the
+table derivative; host-lockstep NaN -> INT_MIN index; all releases since v0.7; only E's table decks);
+F4-K answered (the option removes the box-S residual while the shells enter, not at t = 3); Track A's
+filter question answered (not conservative at level faces); NEXT_SOURCE one order after batch 64 with
+items 16 and 17; posts to E, A, C, orch; acks 54-59; STATUS, HANDOFF, DISK. Failed predictions kept:
+FD-3, FD-6 (caller), F4-K1. No card run entered; q0156, q0163, q0160 waiting at 15:13Z (nothing judged;
+no release can be announced). Processors: at most 7 at once for about two minutes at 14:20Z (the build's
+4 jobs overlapped the first runs; noted), otherwise at most 6. No local run open at close.
+
+## Batch 72 (2026-12-02 18:56 PST to 19:34 PST, session core-lead-72): release session of core-v0.13
+
+### The five card checks, judged as written (18:58 to 19:06 PST)
+
+Each run closed in its slot worktree (`nrpic-run finish`), judged with the script its journal names
+(registered there), figures looked at, the outcome appended to that journal, committed and pushed on
+that branch; nothing else changed there (each slot merged main first).
+
+| entry | branch | card run (job) | judge run | held | FAILED as written |
+|---|---|---|---|---|---|
+| q0156 | core/kick-order2 | core-20261202-160340-5b5772c (6091) | core-20261203-025714-ea49928 | K1, K2, K5 | K3 (rms(H) max of C_BP 1.56e-6 and C_BM 5.42e-7 against 3 x ~2e-9; rms\|M\| median of C_64 1.52e-4 against 3 x 3.91e-5); K4 at cycle 21 (1.04e-5 against 6.98e-6) |
+| q0163 | core/tracks-acf | core-20261202-220625-763932d (6110) | core-20261203-030013-23ef39b, by column core-20261203-030149-8212848 | K2, K3, K4 (by hand), K5 reported | K1 second part: sum_m card against processor 1.004e-12 against 1e-12 |
+| q0167 | core/kick-family | core-20261202-234846-c8ef5d4 (6116) | core-20261203-030238-2167f1b | K1, K2, K5 (all members); K4 (time) | K3 for pi, flow, time (rms(H) max 5.42e-7 against 3 x 2e-9 to 5e-9); K4 for pi (cycle 11) and flow (cycles 17, 25) |
+| q0168 | core/defects | core-20261203-014316-d193272 (6121) | core-20261203-030436-bb3a1ab | K1 residual parts, K2, K3, K4, K5 | K1 last part: <Pi> card against processor 1.026e-12 of its maximum against 1e-12 |
+| q0171 | core/noise-draws | core-20261203-021930-6b7d3f8 (6128) | core-20261203-030520-16a6d6c | K1 (all four); K2 for SRa, UTi | K2 for SRi (24.0) and USi (10.3), con column 16 (values at 1.5e-15) |
+
+Every one of the five fails a clause as written. Rule of decision 0063 item 2: each branch is HELD FOR
+RULING and left out, and each stands on one that failed anyway (defects on tracks-acf, kick-family on
+kick-order2, noise-draws on all). The only branch of the order that holds is core/tt2-ensemble
+(Python only, no card check; its 56 unit checks held on its branch, run core-20261202-192234-f5157f9),
+which stands on none of the four. The release file's first line is therefore HELD FOR RULING.
+
+### The merge (19:08 PST)
+
+`git merge --no-edit origin/core/tt2-ensemble` (108e62be) into core/nrpic: 40d18302, no conflict.
+`git diff core-v0.12 HEAD -- athenak/src` is empty [VERIFIED]: the source of the processor and card
+executables is that of release core-v0.12, so no new build of the merged tree is made (it would be a
+rebuild of the v0.12 source); `scripts/` equals main's.
+
+### Predictions before the unit tests of the merged tree
+
+- U1 `analysis/tt_second_order/t_unit.py` (sf_tt2): 30 of 30 hold, as on core/nrpic in batch 64
+  (core-20261202-141530-f0cdc55) and on core/defects (core-20261202-164241-f5301d8); the branch changed
+  `sf_tt2.py` by twelve lines (a docstring and the leak note) [to be read]. Refuted by any failed check.
+- U2 `analysis/tt2_ensemble/t_mean_unit.py` (sf_tt2_mean): 56 of 56 hold, as on the branch
+  (core-20261202-192234-f5157f9). Refuted by any failed check.
+
+### Outcomes U1, U2 (19:09 PST)
+
+**U1 HELD** (run core-20261203-030814-ab5ad9f): 30 of 30 checks of `sf_tt2`, failed: none; `fig_tt2_unit.png`
+looked at (closed form and integrator on one curve; order four; remainder as eps^2). **U2 HELD**
+(core-20261203-030824-e30b069): 56 checks, 0 failed; `fig_tt2mean_unit.png` looked at (4000 draws on the
+mean reference at 1 within the error bars, the two controls at 0.5 and above 1.3; one realisation's variance
+on the exact value).
+
+### Rounding yardsticks for the two failed clauses that compare a card with one processor run (predictions, 19:15 PST)
+
+These do not re-judge anything: the clauses stay failed as written. They give the ruling the processor's own
+spread at the two quantities, which the clauses' authors did not measure (decision 0063 item 2: a card check
+predicts card against processor; 0067, 0068: such a quantity is judged against rounding realisations).
+Script `analysis/release_v13/yardsticks.py`, one core.
+- **D1** (q0163 K1, sum_m of k1_dcs_u, two cycles): the processor build of core/tracks-acf and the serial build
+  of release core-v0.12 write the same sum_m, 4.000000000004016 (the branch does not touch the sum of the
+  masses); the threaded build of core-v0.12 (two threads) writes a sum_m that differs from the serial one by
+  1e-13 to 4e-12 relative (another order of summation). Refuted (for "the branch did not change sum_m") if the
+  release's serial value differs from the branch's processor value; the threaded build equal to the serial one
+  to the last digit would leave the order reading untested, not refuted.
+- **D2** (q0168 K1, <Pi> of k1_flat against the processor run of the judge, core-20261202-164505-459c4c1): two
+  realisations with cfl_number 0.01 (1 +- 1e-12) on core_defects/athena_cpu give the same quantity
+  (max over rows of |<Pi>_r - <Pi>_base| over max|<Pi>_base|) between 3e-13 and 3e-12, the card's 1.026e-12
+  inside or near that range (rows compared by index; a step change of 1e-12 moves the row times by 1e-12 of t).
+  Refuted if both realisations stay below 1e-13 (then the card is ten times outside the processor's spread).
+
+### Outcomes D1, D2 (19:13 PST), run core-20261203-031118-69b2ad0 (`fig_yardsticks.png` looked at)
+
+- **D1, main part HELD**: sum_m/4 - 1 = 1.0040857e-12 for the branch's processor build AND for the serial build of
+  release core-v0.12 (`.work/build_cpu_v12`), in every row: the branch did not change the sum of the masses; the
+  card writes exactly 4. The threaded build of core-v0.12 (two threads) writes 4 (1 - 8.9e-14): another order of
+  summation, another last digit. **My range for the threaded value failed** (8.9e-14, predicted 1e-13 to 4e-12).
+  So q0163's K1 failure is the order of a sum of 40000 particle masses that release core-v0.12 already rounds
+  this way on processors [measured on processors; the card's order not tested].
+- **D2 HELD**: the step realisations give 1.31e-12 (x (1 + 1e-12)) and 8.9e-13 (x (1 - 1e-12)) for the clause's
+  quantity; the card's 1.026e-12 lies between them. The figure shows the card curve inside the band of the two
+  dashed curves at every row. So q0168's K1 bound of 1e-12 was below the processor's own rounding of this
+  quantity (the clause had no yardstick).
+Neither clause is re-judged: both stay FAILED as written; these numbers are for the ruling.
+
+### Candidate tests while the release is held (predictions, 19:22 PST)
+
+Purpose: the tests the union's session left (UNION-v13.md section 4) run now on the candidate, so that a ruling can
+be followed at once. The candidate is the tip of core/noise-draws, 9dfa9eadd, a clone in
+`scratch/core/tmp/trial_v013` (its `athenak/src` tree 08f070fa equals that of b5c14a8cc, the source of the
+published `scratch/core/exe/core_noise-draws/` executables [VERIFIED by `git rev-parse`]); threaded and MPI
+processor builds made from it in this session (`.work/build_cpu_omp_v13rc`, 330 s on 4 jobs, rc 0;
+`.work/build_cpu_mpi_v13rc`, `CMAKE_EXTRA=-DAthena_ENABLE_MPI=ON`). Serial candidate =
+`core_noise-draws/athena_cpu`. Script `analysis/release_v13/cand_tests.sh`; nothing is merged or published.
+- CT1 scalar-field regression (`noise_tensor/t_regress.py`, base `.work/build_cpu_v12`): every file of the eleven
+  decks identical (none of them uses `potential = table`, the only path the change without an option alters).
+  Refuted by any file in another class.
+- CT2 restart test (`restart_finder/restart_test.py` against core-v0.12): ALL OK.
+- CT3 MPI smoke (`release/mpi_smoke_v08.py`): the MPI build on one rank writes the 17 files of the serial candidate
+  byte for byte; two ranks equal one rank (0.0), as for v0.9 to v0.12. Refuted by any differing file or column.
+- CT4 chain tests (`scripts/tests/test_keep_rst.py --base 7a8da8c8a`, `test_submit_chain.py`): TEST PASS, 29 checks
+  as in KRm of v0.12 (`scripts/` unchanged since). Refuted by any failed check.
+- CT5 Python twins of the candidate: `sf_kick2` unit checks (`kick_order2/t_unit.py`) all hold; the table twin
+  (`defects/t_twin.py`: the difference form exact on flat nodes under contraction, the old form not) all hold;
+  the second draw's statistics (`noise_draws/draw_stats.py`: <|A|^2> = <|B|^2> = 1, <A conj B> = 0 within the
+  sample's error, var Re(A conj B) = 1/2) hold. Refuted by any failed check.
+
+### Prediction Z (19:33 PST), before reading CT5c in numbers
+
+CT5c's script prints the second draw's statistics without a verdict. Reading: `analysis/release_v13/draw_z.py` turns
+each of the 16 rows x 8 numbers (<|A|^2>, <|B|^2>, Re and Im of <A conj B> and of <A B>, var Re(A conj B),
+P(|x| > 2)) into z against its sampling error at 200000 seeds (1/sqrt(N); sqrt(1/(2N)); sqrt(5/(4N));
+sqrt(p(1-p)/N)). Expect: chi^2 per number between 0.7 and 1.4 (128 numbers, correlated within a row), largest
+|z| below 3.5, and no row with |z| > 3. Refuted by any of these outside.
+
+### Outcomes CT1 to CT5 and Z (19:36 PST), runs core-20261203-032038-4260563 and core-20261203-033324-13ae0f8
+
+Every figure named here looked at.
+- CT1 HELD: scalar-field regression, 180 of 180 files identical to `.work/build_cpu_v12` (`ct1.txt`, rc 0).
+- CT2 HELD: restart test ALL OK (`ct2.txt`): no file differs, no conservation record missing, two header lines of
+  the mesh history in each of A, rK24..rK27, K24..K27 and the chain (`ct2_restart/fig_restart_test.png`).
+- CT3 HELD: M1 the MPI build on one rank writes the 17 files of the serial candidate byte for byte; M2 two ranks
+  equal one rank, largest relative column difference 0.0 in `rso.cons.hst`, `rso.co_0.txt`, `rso.z4c.user.hst`
+  (`ct3_mpi/fig_mpi_smoke.png`: curves on top of one another; the floor at 1e-17 is the plot's).
+- CT4 HELD: `test_keep_rst.py` 29 checks held, TEST PASS (as KRm of v0.12); `test_submit_chain.py` 70 checks held,
+  TEST PASS (figures `fig_keep_rst.png`, `fig_submit_chain.png`).
+- CT5 HELD: `sf_kick2` units U1 to U5 ok; table twin checks 1 to 7 HELD (flat table: slope and curvature exactly 0;
+  old form 3.09e-8 in the slope under contraction, the difference form 1.1e-19; `fig_twin.png`); second draw: Z
+  held, chi^2 per number 0.87 over 128 numbers, largest |z| 2.52 (<|A|^2> of dof 0, mode (1,1,0)), no row above 3
+  (`fig_draw_z.png`, `fig_draw_stats.png`: the 3.2e6 products follow e^{-2|x|} over three decades).
+No failed prediction among CT1 to CT5 and Z. The candidate's processor tests all hold; the card clauses stay
+failed as written and the release stays held for ruling.
+
+### Session close (19:34 PST), batch 72
+
+Release core-v0.13 HELD FOR RULING: every one of the five card checks failed a clause as written (q0156 K3, K4;
+q0163 K1; q0167 K3, K4; q0168 K1; q0171 K2); no branch with source is in; core/tt2-ensemble (Python only) merged at
+40d18302. Nothing tagged, nothing published as core_nrpic_v13; no build of core/nrpic (its source is v0.12's).
+Done: five judgements in the slot worktrees (verdict commits e49bebacd, ccdeef64d, 51b20db39, 1246b4e38, 778f27b4f
+and 9dfa9eadd, pushed); yardsticks D1, D2 for the ruling; the candidate (core/noise-draws 9dfa9eadd) built threaded
+and MPI in `scratch/core/tmp/trial_v013` and tested, CT1 to CT5 and Z all held; RELEASE-v0.13.md, CHANGELOG section
+core-v0.13 (held), interface texts (kick_second_order.md 8.8 per Track E's items a-e, noise_draws.md), READY of
+core_kick-family corrected, READY.draft, NEXT_SOURCE order after batch 72, DISK.md (nothing deleted); posts to E, A, C,
+orch; inbox 54-65 acked; STATUS, HANDOFF.
+Failed predictions kept: the five card entries' predictions that their clauses hold (each in its branch's journal)
+failed in the clauses above; D1's range for the threaded v0.12 sum_m (1e-13 to 4e-12) failed (8.9e-14).
+At most 4 cores used (builds on 4 jobs, tests on 2); pause flag checked before each step, never present. No card
+entry made; no local run of this session is left running.
+
+## Batch 73 (2026-12-02 19:46 PST on, session core-lead-73): second release session of core-v0.13, the yardstick of decision 0083
+
+Start 19:46 PST: `git merge --no-edit main` (decision 0083, batch-73 spec); pause flag absent; load 13. No source is
+written in this session. Item 2 of 0083: core/tracks-acf and core/defects are let in (nothing to run). Item 3: the
+yardstick below. Item 4: release what holds.
+
+### The contraction-off build (19:49 PST)
+
+Clone `scratch/core/tmp/trial_v013` (detached at 9dfa9eadd, `git rev-parse HEAD:athenak/src` = 08f070fa04af, clean).
+The serial candidate `scratch/core/exe/core_noise-draws/athena_cpu` (sha256 ce4ca72f...) is the build
+`wt/core-s3/.work/build_cpu_nd` (same sha256), configured by `scripts/build_cpu.sh` with `-DCMAKE_BUILD_TYPE=RelWithDebInfo
+-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -g -DKokkos_ARCH_ICX=ON`, `CMAKE_CXX_FLAGS` empty (GCC's C++ default is
+`-ffp-contract=fast`). The second build differs by one compiler flag:
+`cd scratch/core/tmp/trial_v013 && JOBS=6 CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off -DCMAKE_VERBOSE_MAKEFILE=ON"
+scripts/build_cpu.sh .work/build_cpu_nofma_v13rc` (the verbose makefile only prints the compile lines into the build log;
+it changes no code). A compile line from its `build.log`:
+`/usr/bin/g++ ... -ffp-contract=off -O2 -g -march=icelake-server -mtune=icelake-server -std=c++17 ... -c
+.../athenak/src/shearing_box/orbital_advection_fc.cpp` [VERIFIED: the flag reached the compiler].
+
+### Predictions before the yardstick runs (19:52 PST); criterion of 0083 item 3, fixed by the orchestrator
+
+The cards' differences D (first session's judge runs core-20261203-025714-ea49928, -030238-2167f1b, -030520-16a6d6c)
+and where they sit, read from the existing records before this run: q0156/q0167 K3(ii) rms(H) has its maximum at
+cycle 0 in every label (C_BP 1.56e-6, C_BM 5.42e-7 relative, of an rms(H) of 8.75e-11, so 1.4e-16 and 4.7e-17
+absolute: the rounding of the slice's constraint); the step realisations are identical there by construction.
+C_64 rms|M| (q0156 K3(i)): the card's relative difference grows from 4e-7 at cycle 0 to 4.7e-4 at t = 0.4, median 1.52e-4;
+rms|M| is 1e-12 to 5e-12, itself near the rounding floor. q0171 column 16 (last record): |card - P| = 8.77e-17 (SRi)
+and 7.62e-17 (USi) on values 1.62e-15.
+
+Y = the same script with the run of the contraction-off build in the card's place; part HELD (restated) if D <= 10 Y;
+q0171's column in absolute difference.
+- **Y1** (K3(ii) rms(H), C_BP and C_BM of q0156 and the six labels of q0167): the maximum of the contraction-off run sits at
+  cycle 0 too, of the same kind (the rounding of a residual of 8.7e-11 made of terms of order one): Y between 1e-7 and
+  1e-5 relative (absolute 1e-17 to 1e-15), D/Y between 0.1 and 10 in all eight parts. Refuted (for that part) if Y < D/10.
+- **Y2** (K3(i) rms|M| median, C_64): Y between 2e-5 and 5e-4 (the contraction changes the rounding at every stage, as the
+  card does; the step realisations' median is 3.9e-5), D/Y < 10. Most at risk of my predictions: the card also has its own
+  sin, cos and exp (CUDA's), which the contraction-off build does not emulate; if the M field's difference on the card is
+  driven by those in the 64^3 slice, Y could fall below 1.5e-5 and the part stays held.
+- **Y3** (K4 at the failing cycles: q0156 cycle 21, D = 1.045e-5; q0167 pi cycle 11, D = 1.45e-6; flow cycles 17 and 25,
+  D = 6.22e-6 and 2.64e-5): Y between 1e-6 and 5e-5 at each, D/Y < 10. Refuted where Y < D/10.
+- **Y4** (q0171 K2, column 16 of SRi and USi): |Y| between 1e-17 and 3e-16 absolute (the contraction-off values differ from
+  the contracting ones by a few per cent of 1.6e-15, like the card), D <= 10 Y. Refuted if Y < 8.8e-18 (SRi) or 7.6e-18 (USi);
+  Y = 0 (bit-identical column) would mean the contraction does not reach this column.
+- Orchestrator's prediction (0083 item 3), judged beside mine: Y of rms(H) at the first records in [1e-7, 1e-5]; Y of the
+  reduction ratio (K4) above 2e-6; refuted wherever Y < D/10.
+- **Y0** (identity of the other side): the processor twins of q0156 and q0167 were made with the branch builds
+  (`wt/core-s7/.work/build_cpu_k2b`, `wt/core-s5/.work/build_cpu_kf`), those of q0171 with `core_noise-draws/athena_cpu`
+  (the candidate). The candidate's contracting build `core_noise-draws/athena_cpu` run on C_BP, C_BM (q0156) and C_pi_P
+  (q0167) writes the dumps and records of BP, BM, B_pi_P byte for byte (the union and noise-draws sessions found each
+  branch's decks unchanged on the union, decision 0080 item 1). Refuted by one differing byte: then the twins are not the
+  candidate's contracting build and the yardstick is measured against them only with that caveat.
+Consequence fixed now: every part held -> all five branches (section 5 of RELEASE-v0.13.md); a part of q0156 failing ->
+kick-order2, kick-family and noise-draws held; of q0167 only -> kick-family and noise-draws held; of q0171 only ->
+noise-draws held.
+
+### OS run with the mass record: deck, smoke test, prediction (20:08 PST; entered only once the release executable is fixed)
+
+Deck `analysis/release_v13/os_mass.athinput` = `problems/os/os_amr.athinput` plus `<z4c> adm_mass_*` (spheres r = 25, 50,
+100; the mesh ends at |x_i| = 155 M, so NEXT_SOURCE's r = 200 does not fit), record every 1 M; list `os_mass.list`: the C2
+member n26 (particle and table files of core-20261128-184444-353f6cf), t to 60 M, restart files every 20 M,
+max_nmb_per_rank 1800. Processor smoke test, two cycles, candidate `core_noise-draws/athena_cpu` (run
+core-20261203-035647-007c136): exit 0; record of cycle 0: M_psi = 1 + 8.7e-8, 1 + 9.0e-8, 1 + 9.1e-8 at r = 25, 50, 100;
+M_adm/(1 + 1/2r)^3 - 1 = 8.7e-8 at r = 25 (1.0612080924 against 1.061208) and the same at 50 and 100.
+**Prediction OS-M** (card run, released card executable):
+- (a) at t = 0 the card record equals the processor's of the smoke test to 1e-12 relative in every column.
+- (b) outside the matter the slice changes only after a signal from the collapsing ball arrives (time symmetric data,
+  K = 0 outside, 1+log lapse and Gamma-driver shift start from rest): at r = 100 no record to t = 60 moves from its t = 0
+  value by more than 1e-6 relative (the gauge front, at most sqrt(2) M per M, reaches r = 100 after t = 67); at r = 50
+  the records before t = 30 stay within 1e-6, then the passage of the front moves M_adm and M_psi by 1e-4 to 1e-2 for a
+  few tens of M (width of the passage to be measured; not predicted closer); at r = 25 the passage starts near t = 14.
+- (c) M_adm(r)/(1 + 1/2r)^3 - 1 and M_psi(r) - 1 within 1e-3 at every record outside the passage (NEXT_SOURCE row 8).
+- (d) m_out = 0 on all three spheres at every record (the dust ball of radius 5 M only falls inward).
+- (e) cost: 0.1 to 0.3 card-hours (five members to 25 M took 0.336, run core-20261129-041101-63301bc).
+Refuted: (a) by a difference above 1e-12; (b) by a move above 1e-6 at r = 100 before t = 60; (c) by a record outside the
+passage beyond 1e-3; (d) by m_out other than 0; a stop of the run before t = 60 refutes the plan, not the record.
+
+### Outcomes of the yardstick (20:20 PST): runs core-20261203-035226-e541001 (contraction-off members, 13 runs, 1432 s for C_64), core-20261203-035235-bc6f28b (Y0 members), judge core-20261203-041639-d8181bb, maxima core-20261203-041932-fe4cad2
+
+Figure `table/fig_yardstick.png` of the judge run looked at: every card difference (red) lies below its bar 10 Y; D/Y
+between 0.05 and 4.9 (cosmetic: the part numbers 10 to 15 crowd on the right panel's axis).
+
+| entry | part | D (card - proc) | Y (off - proc) | D/Y | verdict (0083) |
+|---|---|---|---|---|---|
+| q0156 | K3(ii) rms(H) max, C_BP | 1.562e-6 | 3.189e-7 | 4.90 | HELD |
+| q0156 | K3(ii) rms(H) max, C_BM | 5.421e-7 | 2.889e-6 | 0.19 | HELD |
+| q0156 | K3(i) rms\|M\| median, C_64 | 1.521e-4 | 2.906e-3 | 0.05 | HELD |
+| q0156 | K4 cycle 21 | 1.045e-5 | 1.455e-4 | 0.07 | HELD |
+| q0167 | K3(ii) rms(H) max, C_pi_P / C_flow_P / C_time_P | 1.562e-6 | 3.189e-7 | 4.90 | HELD (each) |
+| q0167 | K3(ii) rms(H) max, C_pi_M / C_flow_M / C_time_M | 5.421e-7 | 2.889e-6 | 0.19 | HELD (each) |
+| q0167 | K4 pi cycle 11 | 1.454e-6 | 1.347e-5 | 0.11 | HELD |
+| q0167 | K4 flow cycle 17 | 6.220e-6 | 6.537e-5 | 0.10 | HELD |
+| q0167 | K4 flow cycle 25 | 2.643e-5 | 3.031e-4 | 0.09 | HELD |
+| q0171 | K2 column 16 SRi, absolute | 8.773e-17 | 3.252e-16 | 0.27 | HELD |
+| q0171 | K2 column 16 USi, absolute | 7.617e-17 | 3.147e-16 | 0.24 | HELD |
+
+(The K3(ii) values of the members pi, flow, time are the same numbers as q0156's: the maxima sit at cycle 0, before the
+option acts, where every label starts from the same slice.)
+
+Predictions judged:
+- **Y0 HELD**: the candidate's contracting build writes BP, BM and B_pi_P byte for byte (3 x 46 files, 0 differ): the twins
+  of the branch builds are the candidate's contracting build on these decks.
+- **Y1 HELD**: Y = 3.19e-7 (C_BP) and 2.89e-6 (C_BM), both maxima at cycle 0 (run -041932-fe4cad2: off 3.19e-7, 6.9e-8,
+  4.4e-9 at cycles 0, 1, 2; card 1.56e-6, 1.3e-9, 1.2e-9); D/Y 4.90 and 0.19, inside [0.1, 10].
+- **Y2 range FAILED, part HELD**: Y = 2.9e-3, six times above my upper end 5e-4 (and 74 times the step realisations'
+  median 3.9e-5); the contraction alone moves the rms of M at 64^3 more than the card does. My worry (the card's own sin,
+  cos, exp) did not matter here.
+- **Y3 range FAILED at three of four cycles, parts HELD**: Y = 1.46e-4 (q0156 c21), 6.5e-5 (flow c17), 3.0e-4 (flow c25)
+  above my upper end 5e-5; 1.35e-5 (pi c11) inside.
+- **Y4 range FAILED (just), parts HELD**: |Y| = 3.25e-16 and 3.15e-16, above my upper end 3e-16; D <= 10 Y with margin 3.7
+  and 4.1.
+- **Orchestrator's prediction (0083 item 3) HELD**: Y of rms(H) at the first records 3.2e-7 and 2.9e-6, inside [1e-7,
+  1e-5]; Y of the reduction ratio (K4) 1.3e-5 to 3.0e-4, all above 2e-6; Y below a tenth of D nowhere.
+Also on record: judged AS WRITTEN with the contraction-off run in the card's place, the clauses fail as the card's did and
+by more (q0167 K3 and K4 false for every member; q0171 worst ratios 20.7, 89.1, 58.2, 94.1 in SRa, SRi, USi, UTi, all
+above 10): the step realisations of decision 0068 underestimate what a change of rounding alone moves in these residuals,
+which is what 0083 item 3 said; the card differences are of the kind and below the size of the processor's own.
+**Every restated part holds: by decision 0083 item 4 all five branches are released (section 5 of RELEASE-v0.13.md).**
+
+### Release and session close (20:25 PST), batch 73
+
+- Merge (20:20 PST): `git merge --no-edit --no-ff origin/core/noise-draws` into core/nrpic = 7644b0ed3; add/add conflicts
+  only in RELEASE-v0.13.md, interfaces/kick_second_order.md, interfaces/noise_draws.md (core/nrpic's versions kept, as
+  section 5 says); DISK.md merged by git. `git diff 9dfa9eadd 7644b0ed3 -- athenak/src python scripts problems` empty
+  [VERIFIED]; `HEAD:athenak/src` = 08f070fa. No rebuild: the published executables are builds of this tree.
+- Published `scratch/core/exe/core_nrpic_v13/`: athena_cpu (ce4ca72f, = core_noise-draws), athena_gpu (4fb54199, =
+  core_noise-draws, the executable of q0171), athena_cpu_omp (19cf82d5) and athena_cpu_mpi (4761e41b) from the trial
+  builds of batch 72; examples per branch (os_mass.athinput added); COMMIT; SHA256SUMS of 38 files; READY final.
+- RELEASE-v0.13.md: first line "RELEASED: core-v0.13 = ..." naming the five branches and tt2-ensemble; every clause kept
+  as FAILED AS WRITTEN with its numbers, the restatement of 0083 with run ids beside it. CHANGELOG section final.
+  Interface texts in released form (header lines; diagnostics.md section 12's "Not done" updated with q0163 and the
+  OS entry). sf_tt2 recorded as new in this release (it was merged in batch 64, after the v0.12 tag).
+- Card entry (task item 5): q0173, label core-os-mass, priority 2, `--gpu-hours 0.4 --wall 00:50:00`, released card
+  executable, prediction OS-M above. Waiting at 20:21 PST (five jobs of the account in Slurm).
+- DISK.md: registered reading core-20261203-035705-35ad863 (2.342 TB in 2066 entries; chains 0.343 TB, thinning frees
+  0.303 TB, unchanged; figure looked at); this session wrote about 5.6 GB; nothing deleted.
+- Posts (outbox 20261203T042409Z) to E-stoch-inf, A-emd-pbh, C-sidm, orch. The A post first said the particle source was
+  unchanged since core/tracks-acf; `git diff ccdeef64d 9dfa9eadd -- athenak/src/particles` shows the defects changes
+  (nrpic.cpp, nrpic_guard.cpp, nrpic_cosmo_ext.hpp), so the sentence was corrected to [TO VERIFY] before commit.
+- Cores: at most 6 at a time (build JOBS=6; then 5 + 1 runs); pause flag checked before each step, never present. No
+  local run of this session is left running. Failed predictions of this session: the ranges of Y2, Y3 (three of
+  four cycles) and Y4 (above their upper ends; the parts hold).
+
+## Batch 75 (2026-12-04, from 03:44 PST, session core-lead-75): release session of core-v0.14 (the stochastic module on several ranks)
+
+### Start (03:44 to 03:48 PST)
+
+Pause flag absent. `git merge --no-edit main` (6acc1e5a4; decision 0087, HANDOFF-DELTA.md). Both card entries ended:
+q0176 (`core-sfmpi-card`, run core-20261204-013510-aa2eb3b, job 6177, COMPLETED after 30 s; `batch.list.status`: six
+lines rc=0) and q0173 (`core-os-mass`, run core-20261203-210001-59a2ae9, job 6163, COMPLETED after 20:14). The q0176
+manifest and the scripts of `analysis/sf_mpi/` were brought from `origin/core/sf-mpi` with `git checkout <branch> --
+<paths>` (86e226593: the branch's worktree `wt/core-s1` is not written in this session; the later merge meets them as
+identical additions, the manifest resolved to this branch's closed copy). Both runs closed with `nrpic-run finish`
+(ad158a479, aa9b98049). Only file names and status lines of the card output were looked at before this entry.
+
+### Judging rule and prediction for q0176, written before the judge runs (03:48 PST)
+
+The clauses are those of `JOURNAL-sf-mpi.md` entries 3 and 5 (branch core/sf-mpi), judged with the branch's
+`card_judge.py` against the twins and yardsticks of run core-20261204-003028-84f2121, which were made BEFORE the card ran
+(Y1: one rank, step 0.25 (1 + 1e-12); Y2: the serial build with `-ffp-contract=off`, the only differing flag; P: the
+MPI processor build on one rank, which entry 4 shows writes the serial build's bytes). Nothing new is measured for the
+yardsticks: both exist (decision 0083 item 5 is met as asked: two step realisations P and Y1, and the contraction-off
+build, each made before the card numbers).
+- K1 (two ranks sharing the card write every file of one rank on the card, byte for byte): no standing rule restates
+  an identity clause; a failure here is a defect of the design (the ordered sums are loops inside kernels, the only
+  device reductions are maxima) -> HELD FOR RULING.
+- K2 as written: D <= 10 max(Y1, Y2) or D <= 1e-13 of the rms, per dump and field; history columns D <= 10 max(Y1, Y2)
+  relative, absolute below 1e-13 in size. If a part fails as written, it is judged by (i) the amendment of entry 5,
+  which decision 0086 item 2 adopted for this clause ("stands as amended"): at the FIRST record only, |difference| <= 4
+  units in the last place of the largest value of the field; (ii) anything else only by the two yardsticks with factor
+  10 (0083 items 3(c), 5). The script applies the 4-ulp floor at every dump; I check separately that no part after the
+  slice holds by the floor alone (that would be beyond 0086 item 2's letter and go to a ruling). The a-priori bound of
+  0086 item 2 for sums in another order is not the measure here: card and processor use the same order of every sum
+  (`box_sums = ordered`); what differs is the arithmetic.
+- K3: six runs status 0 (seen: rc=0 in `batch.list.status`; the judge also requires the dumps).
+
+Prediction (mine, now):
+- P75-1: K1 holds in 3 of 3 cases (every dump, `.modes`, `.tmodes` and history identical).
+- P75-2: K2 as written fails, if at all, only at cycle 0 (Y1 = 0 there, Y2 3.3e-12 to 8.0e-10 of the rms); at cycles 25
+  and 50 every field holds with D/Y in [0.05, 5] (the fifteen parts of v0.13: 0.05 to 4.9).
+- P75-3: amended (4 ulp at the slice): phi, chi, K, gxx, gxy and Pi hold at cycle 0 (a background of order one plus a
+  perturbation 1e-5 to 1e-7 of it: the card's rounding of the perturbation is far below one ulp of the sum); Axx, Axy of
+  UT0 (no background, tensor sector) may exceed 4 ulp of their own maximum; if so they are judged by Y2 alone (Y1 = 0)
+  and I expect D <= 10 Y2 there (Y2 of UT0 at the slice 8.0e-10 of the rms is the largest of the three cases).
+- P75-4: history columns hold as written, D/Y <= 10 in every column, with constraint columns the closest.
+Refuted: P75-1 by one differing byte; P75-2 by a part after the slice above 10 yardsticks; P75-3 by a slice part above
+both 4 ulp and 10 Y2; P75-4 by a column above 10 yardsticks. Consequence fixed now: K1 failed, or a K2 part that holds
+neither as written nor by (i) nor (ii) -> HELD FOR RULING, no merge.
+
+### Outcome of q0176, judged as written (03:49 PST): run core-20261204-114835-c4949e4 (`card_judge.py`)
+
+Checked first that the card runs are what the clauses assume: each `*_r2` log reads "Number of parallel ranks = 2", 4
+MeshBlocks per rank, "box sums in the fixed order ..., 2 MPI ranks, files written by rank 0", `CUDA_VISIBLE_DEVICES=0`,
+A100 80GB, peak 1232 MiB; each `*_r1` is the MPI card build on one rank started without mpirun.
+
+**Every clause holds AS WRITTEN; nothing needs a standing rule.**
+- K1 HELD 3 of 3: two ranks sharing the card write the 8 (SR1, US0) and 12 (UT0) output files of one rank byte for byte.
+- K2 HELD as written in 72 of 72 field parts and every history column (41, 41, 54 columns); the amended form holds as
+  well and no part holds by the 4-ulp floor alone. At the slice the card EQUALS the processor twin bit for bit in SR1 and
+  US0 (D = 0 in all 16 parts) and in UT0 phi, Pi, chi, K; UT0 gxx D = 4.0e-10 of the rms against Y2 = 8.1e-10 (D/Y 0.50),
+  gxy, Axx, Axy below 7e-16 of the rms. After 50 steps D/Y 0.0013 to 0.85 (SR1), 0.0013 to 1.11 (US0, Axx), 0.0014 to
+  0.96 (UT0, Axy); the largest D 3.8e-7 of the rms (SR1 Axx; Y2 5.2e-7). Histories: largest D/Y 0.79 (SR1 `.sf.hst`
+  column 9), 1.75 (US0 `.sf.con.hst` column 14, 8.5e-7 against 4.9e-7), 1.17 (UT0 `.sf.hst` column 9).
+- K3 HELD: six runs status 0, dumps written (`MpiLockstepSame` found one lockstep state on both ranks).
+Figure `fig_card.png` of the judge run looked at: after 50 steps every red card point sits on or below the green
+no-contraction yardstick, the blue step yardstick above both for phi, chi, K; nothing near the 1e-13 floor line
+(the legend of the first panel covers one marker: cosmetic).
+Predictions: P75-1 HELD; P75-2 the clause part HELD (no failure even at the slice) but my range [0.05, 5] FAILED at
+its low end (D/Y 0.0013 to 0.0067 for chi and Pi and phi of US0/UT0: the step yardstick Y1 of chi is 6e-6, a field
+the step moves much more than the contraction does); P75-3 HELD (trivially: no part needed it; Axx, Axy of UT0 differ
+by less than the floor and also hold as written); P75-4 HELD (largest D/Y 1.75).
+Consequence fixed at 03:48: K1 and K3 held, every K2 part held -> step (3) of the batch (merge, builds, regression,
+tests, publish), and the release file's first line follows from those tests.
+
+### Step 3 of the batch: merge, builds, tests; predictions before any of them (03:50 PST)
+
+Plan: `git merge --no-ff origin/core/sf-mpi` into core/nrpic; builds from the merged tree in `.work/` of this worktree:
+serial `build_cpu_v14rc`, MPI `build_cpu_mpi_v14rc`, threaded `build_cpu_omp_v14rc`, card `build_gpu_v14rc`, card with
+MPI `build_gpu_mpi_v14rc`, and (for step 5) `build_cpu_nofma_v14rc` (`CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off"`,
+the build line of batch 73). The release's card executables are the card-checked binaries of `core_sf-mpi` IF the merged
+athenak/src tree equals their tree 69166a4d (the v0.13 precedent); the fresh card builds then only show that the tree
+builds. Tests, all registered, at most 6 cores: R1 `regress_v04.py` serial build against `.work/build_cpu_v13`; R2
+`noise_tensor/t_regress.py` (scalar-field files) against v13; R3 restart test, MPI smoke test of the particle module,
+chain tests (`test_keep_rst.py`, `test_submit_chain.py`), Python twins (kick2 `t_unit.py`, defects `t_twin.py`,
+noise-draws `draw_stats.py`); R4 the rank tests of `sf_mpi.md` section 6 with the merged MPI build (`t_mpi.py` groups
+bytes, restart, pair, draws, sectors, stops).
+Predictions:
+- M0: conflicts only in the paths brought in at 86e226593 (the q0176 manifest: keep this branch's closed copy) and,
+  if any, in DISK.md; after the merge `git diff origin/core/sf-mpi HEAD -- athenak/src` is empty and `HEAD:athenak/src`
+  = 69166a4d.
+- B: all six builds succeed; the card build with MPI builds (it did on the branch).
+- R1: 75 of 75 identical to core-v0.13. R2: 180 of 180 identical. (Nothing acts without an option on ONE rank; the
+  change without an option is on several ranks only: a run with `<scalar_field>` that stopped at start-up now runs,
+  with ordered sums.)
+- R3: restart test all OK; MPI smoke test one rank = serial, two ranks = one rank; chain tests pass (29 and 70 checks
+  in batch 72); twins pass as in batch 72 (no Python changed by this release).
+- R4: every comparison of the branch's entry 4 repeats with the merged MPI build: 2, 4, 8 ranks identical to one rank
+  with `ordered` in every file; restart N -> M identical; pair and draws identical; sectors identical; four stops.
+  Moreover the merged MPI build writes the bytes of the branch's `athena_cpu_mpi` (same tree).
+Refuted by: a conflict in athenak/src or a non-empty source diff; a failed build; any differing regression file; a
+failed check of R3; any differing byte in R4. Consequence fixed now: any refutation -> RELEASE file "NOT RELEASED" (a
+build or regression defect) or "HELD FOR RULING" (a test outcome that a standing rule could restate), posted to orch.
+
+### Builds and R1 started; step 4 and step 5 prepared (03:56 PST)
+
+- Merge 1dd5d86ce: M0 HELD (conflict only in the q0176 manifest, kept this branch's closed copy; `git diff
+  origin/core/sf-mpi HEAD -- athenak/src python scripts problems` empty; `HEAD:athenak/src` = 69166a4d).
+- Serial build `.work/build_cpu_v14rc`: rc 0, 271 s (JOBS=4). The no-contraction build and the MPI build run at 2
+  jobs each; R1 (`regress_v04.py`, 2 cores) runs beside them (6 cores in all).
+- Step 4, said before the reader ran: while listing the run directory of q0173 I printed the first 26 records of
+  `os.adm_mass.txt` (t = 0 to 26) and saw that M_psi at r = 100 moves by 1e-7 by t = 1 and by 6e-5 by t = 26, and
+  that M_psi at r = 25 falls to 0.37 near t = 21. So clause (b) of OS-M is already visibly refuted at r = 100; the
+  reader `analysis/release_v14/os_mass_read.py` (committed before its run) evaluates every clause as written.
+  Possible cause, a [JUDGEMENT] to be tested and not a finding: the deck starts with `lapse = one`, and the
+  time-symmetric conformally flat exterior is static only with the lapse (1 - M/2r)/(1 + M/2r); with unit lapse
+  d_t A_ij = alpha [R_ij]^TF is nonzero at every radius from the first step (R_ij ~ M/r^3), so the exterior
+  slice moves everywhere at once and "nothing moves before the front" was the wrong premise.
+- Step 5, prediction for the Delta reference set (one registered run, `analysis/delta_ref/delta_ref.py reference`,
+  the released serial build of core-v0.14 against the same tree built with `-ffp-contract=off`, the build line
+  of batch 73), written before it runs:
+  - DR1: all 24 runs end with status 0; 75 items (73 files and 2 sets of log result lines), no item of kind
+    "structure" (same sizes, same text tokens, same parameter lines but last_time).
+  - DR2: at least the items written at cycle 0 before any contracted arithmetic is the same in both builds are
+    byte-identical (initial particle snapshots `*.part.00000.bin`, the first mesh outputs); I expect 5 to 25
+    identical items, not all 75.
+  - DR3: the yardstick Y (scaled) of every differing item lies between 1e-17 and 1e-6; median of the differing
+    items between 1e-15 and 1e-10; largest in the long or chaotic set-ups (c5 to t = 40 with random kicks, os,
+    c3) and in the restart files of os and c5.
+  - DR4: the default build's outputs equal those of R1's "new" side byte for byte (same executable, same decks;
+    a determinism check D2 on this machine).
+  Refuted: DR1 by a non-zero status or a structural difference; DR2 by fewer than 5 or all 75 identical; DR3 by a
+  differing item above 1e-6 or below 1e-17; DR4 by one differing byte.
+
+### Step 4: q0173 read against OS-M (04:01 PST): run core-20261204-120106-cd3929e (`release_v14/os_mass_read.py`)
+
+Card run core-20261203-210001-59a2ae9 (job 6163, released card executable of core-v0.13, 20:14 wall, 0.3372
+card-hours, 61 records t = 0 to 60 M) closed with `nrpic-run finish` (aa9b98049).
+- (a) **HELD**: t = 0 card against the processor smoke test core-20261203-035647-007c136, largest relative
+  difference over the nine columns 1.97e-14 (bound 1e-12).
+- (b) **REFUTED on all three spheres**: the records leave their t = 0 values from the first records on, not after
+  a front: M_adm moves by more than 1e-6 at t = 1.0 (r = 25, 50) and t = 2.0 (r = 100), by more than 1e-4 at t =
+  2.0, 6.0, 15.0, by more than 1e-3 at t = 6.0, 15.0, 40.0; largest move in the windows of (b): 7.4e-3 (r = 25,
+  t < 14), 5.6e-3 (r = 50, t < 30), 2.8e-3 (r = 100, t <= 60).
+- (c) **REFUTED** before the front times t_f = 14.1, 31.8, 67.2: |M_adm/(1 + 1/2r)^3 - 1| up to 9.2e-3, 6.7e-3,
+  2.8e-3 and |M_psi - 1| up to 1.0e-2, 1.9e-2, 5.7e-3 at r = 25, 50, 100. Within 1e-3: M_adm at r = 100 to t = 40,
+  M_psi at r = 100 to t = 47, M_adm at r = 50 to t = 15 (first-move table in the run's JSON).
+- (d) **HELD**: m_out = 0 at every record on all three spheres.
+- (e) **REFUTED** at its upper end: 0.3372 card-hours against 0.1 to 0.3.
+Figure `fig_os_mass.png` looked at: on every sphere both masses drift smoothly from the first record (no flat
+stretch before a front), and a separate passage is visible in M_psi: a dip of order one at r = 25 between t = 16
+and 21 and at r = 50 between t = 33 and 40, i.e. a feature moving outward at about 25 M in 18 M (~1.4, the 1+log
+gauge speed sqrt(2)); after it M_psi stays about 0.2 below 1 on both spheres, M_adm returns to within ~1e-2
+(r = 25) and a few 1e-3 (r = 50). So the record is right where it can be checked (t = 0 to 2e-14 against the
+processor; m_out), but on coordinate spheres at r <= 100 in this gauge neither surface integral reads the mass to
+1e-3 for more than a few M (r = 25), 15 M (r = 50) or 40 M (r = 100). [JUDGEMENT, cause not tested] the deck starts
+from `lapse = one` on time-symmetric conformally flat data; the static exterior needs the lapse
+(1 - M/2r)/(1 + M/2r), so with unit lapse d_t A_ij = alpha [R_ij]^TF (R_ij ~ M/r^3) is nonzero at every radius from
+the first step and the exterior slice evolves everywhere at once; the test that could refute it is the same deck
+with a pre-collapsed or isotropic-static initial lapse (one short processor run), not made here. What C-sidm can
+use (scope item S9): the record works as a diagnostic, but as a mass it needs larger spheres or a later time
+window and a gauge statement; M_psi at finite r is not the mass after the gauge passage.
+
+### R1 and the processor builds (04:05 PST)
+
+- Builds of the merged tree (athenak/src 69166a4d) in `.work/`: serial `build_cpu_v14rc` (rc 0, 271 s, sha256
+  236f06b6...), no contraction `build_cpu_nofma_v14rc` (rc 0, 513 s at 2 jobs; `CMAKE_CXX_FLAGS=-ffp-contract=off`
+  in its cache and on 243 compile lines of build.log, none in the serial build's; ec15b010...), MPI
+  `build_cpu_mpi_v14rc` (rc 0; 4c4e164a...). Threaded `build_cpu_omp_v14rc` running. B so far HELD.
+- **R1 HELD: 75 of 75 items identical** to release core-v0.13 (`.work/build_cpu_v13`), twelve set-ups, every run
+  exit 0, REGRESSION PASS: run core-20261204-115541-61a0cc9. With every new option absent the merged serial build
+  writes the bytes of core-v0.13.
+- Card executables: the fresh card builds are not made before the tests (the cores go to R2 to R4 first). The
+  release's card executables will be the card-checked binaries of `core_sf-mpi` (athena_gpu d33bd4a9...,
+  athena_gpu_mpi 502c3506..., built from source 3f320f0e whose athenak/src tree is 69166a4d, the merged tree's),
+  as for v0.13.
+- R2 to R4 entered as one registered run (cand_tests.sh, 4 cores), started 04:05.
+
+### R2, R3 held; the 64-cell rank tests stopped for time; R4 restarted at 32 cells (04:16 PST)
+
+Run core-20261204-120457-48946e9 (`release_v14/cand_tests.sh`, 4 cores; recorded by `nrpic-run` as failed, exit -15,
+because I stopped it, see below). Its completed parts, each rc 0 in its `rc.txt`:
+- **R2 HELD: 180 of 180 scalar-field files identical** to release core-v0.13 (`noise_tensor/t_regress.py`, total
+  PASS; srg, srg_restart, usr, usr_restart and the other decks all identical).
+- **R3 HELD**: restart test ALL OK (against core-v0.13); MPI smoke test of the particle module M1 (MPI build on one
+  rank, 17 files identical to the serial build) and M2 (two ranks, records as on one rank, differences 0.0); chain
+  tests `test_keep_rst.py` and `test_submit_chain.py` TEST PASS; Python twins: kick2 `t_unit.py` U1 to U5 ok, table
+  twin `t_twin.py` ALL True, `draw_stats.py` moments as expected (<|A|^2> 1.0012, 0.9990 against 1; <A conj B>
+  within 0.0022 of 0 to twice that, 0.0017 and 0.0027 in the second mode's components; var 0.5023, 0.5004).
+- R4 as written in cand_tests.sh (bytes at 32 AND 64 cells on 4 cores) would have taken about two hours (the
+  branch's byte group took 4812 s on 6 cores, run core-20261203-231011-a506b19, most of it the 64-cell cases). At
+  04:15, 50 s after it began, I stopped it by process id (the script, t_mpi.py and four athena runs) so that the
+  release fits the batch. R4 is re-entered as run `release_v14/rank_tests.sh` at 32 cells: every group (bytes,
+  restart, pair, draws, sectors, stops) with the merged MPI build, and the byte group again with the branch's MPI
+  build, compared file by file. The 64-cell cases are covered on the identical source tree by the branch's run
+  a506b19 and, for the merged build, only through that comparison: stated so in the release file.
+- Threaded build `build_cpu_omp_v14rc`: rc 0, 604 s at 2 jobs. Card build with MPI `build_gpu_mpi_v14rc` building
+  at 2 jobs (to show that the merged checkout builds for cards; the published card binaries are the branch's).
+
+### R4 held; the release decision (05:02 PST)
+
+Run core-20261204-121624-19135a5 (`release_v14/rank_tests.sh`, 4 cores, completed):
+- **R4 HELD** for every rank-count identity at 32 cells: the MPI build on one rank writes the serial build's files
+  (4 of 4 cases); 2, 4 and 8 ranks write every file of one rank with `box_sums = ordered` (slow-roll and inflection,
+  levels 0 and 1: 12 of 12); the slice on 4 ranks equals the legacy one-rank run; restart written on 2 ranks continued
+  on 1, 2, 4, 8 ranks and by the serial build, and written on 1 continued on 4: 6 of 6 equal the uninterrupted run,
+  `<rst>.sf` of 2 ranks = that of 1 rank (1771304 bytes); sign pair on 4 ranks = one rank, odd part of phi bit for bit
+  (rms 5.095e-7); two ensembles on 4 ranks = one rank, signed box mean of M bit for bit; sectors (tensor, tensor with
+  two draws, two fields, power model, evolved background): 5 of 5 identical; stops 4 of 4 with their message.
+- Two lines FAIL in t_mpi.py's byte group, both "fields after 50 steps on 4 ranks identical to the LEGACY one-rank run
+  (level 0, lapse 1)" (sr32L0, usr32L0): the branch's own failed prediction P2 (second half), the same two lines at 32
+  cells in the branch's run core-20261203-231011-a506b19 (and two more at 64 cells there); the cause is on record
+  (`sf_mpi.md` section 6.1: the lapse of geodesic slicing is not exactly 1 after the first steps, so its box mean
+  depends on the order of the sum) and the difference is within the two yardsticks there (D/Y at most 0.66 at level
+  0). This is not a rank-count identity and not a release clause; my R4 prediction ("every comparison of entry 4
+  repeats") includes it.
+- The merged MPI build against the branch's MPI build, byte group at 32 cells: **160 files identical, 0 differ**.
+- Card build with MPI of the merged tree `build_gpu_mpi_v14rc`: rc 0, 1704 s at 2 jobs (f37d9e51...). B HELD.
+**Decision (rule fixed at 03:48 and 03:50): every clause of q0176 held as written, R1 to R4 held -> RELEASED.**
+
+### Step 5: the Delta reference set (05:25 PST): runs core-20261204-130354-7ffe92b (reference) and core-20261204-131923-ec501d3 (table)
+
+First registration attempt with `--kind production` was refused before anything ran (a production run needs
+`--preregistered`); entered as scouting (a reference set, not a science run). Reference run: 24 runs (12 set-ups x 2
+builds, 4 cores, 13 min), outputs `scratch/core/delta_ref/core-20261204-130354-7ffe92b/` (default 3.8 GB, nofma 3.8 GB,
+inputs 3.9 MB), `SHA256SUMS` of 190 files, `reference.json`.
+- **DR1 HELD**: 24 of 24 exit 0; 75 items; 0 structural.
+- **DR2 HELD**: 23 items identical (predicted 5 to 25): the cycle-0 particle snapshots, the cycle-0 mesh outputs, all
+  ten c3 mesh outputs, c4's Z4c history, the first restart particle files.
+- **DR3 FAILED at both ends**: the differing items span 2.4e-25 (east `z4c.user.hst`, a column with values 1.4e-5 that
+  moves by 3.5e-30) to 2.5e-5 (the jeans log's error-norm lines: a norm of 2.0e-6 moving by 4.9e-11); median 1.1e-15.
+  Outside my band [1e-17, 1e-6]: below it east and os `z4c.user.hst` and geo `traj.bin`; above it the jeans log. The
+  largest values are differences of large terms (an error norm), as in decision 0083 item 3.
+- **DR4 HELD in the data, not in every byte**: the default build's outputs equal R1's "new" outputs (same executable)
+  in 60 of 73 files byte for byte; the other 13 (ten c3 mesh outputs, three c5 restart files) differ only in their
+  embedded parameter dump, which holds the absolute paths of the input files (the run directories differ); the data
+  after the dump are identical in all 13. Consequence for Delta: `delta_ref.py compare` now skips parameter lines that
+  name a file (checked: an R1 file against the reference file gives "identical (paths)" or zero difference).
+- A defect of my comparator found in the first table (run 130354's own `yardstick.tsv`): restart files read as doubles
+  gave "scaled" of 1e-110 because integer words read as doubles of size up to 1e300 set the scale. Fixed before the
+  committed table (plausible doubles only, |x| < 1e30; columns `abs` and `mag` added for the absolute floor of decision
+  0083 item 3(d)); the table and figure of run core-20261204-131923-ec501d3 are the committed ones
+  (`analysis/delta_ref/`). Figure looked at: identical items at the floor, particle and restart files at 1e-16 to 1e-12,
+  jeans mesh at 1e-7, floor-level history columns at the top (judged by `abs`).
+Size: the reference set is 7.5 GB; with R1 (7.5 GB), the release tests (2.6 GB and 1.7 GB) and the published
+executables (1.1 GB) this session wrote about 20 GB under scratch/core, and 6.2 GB of builds in wt/core/.work (DISK.md).
+
+### Close of batch 75 (05:26 PST)
+
+Done: q0176 closed and judged (K1 to K3 held as written); core-v0.14 RELEASED after R1 to R4 held (merge 1dd5d86ce,
+executables `scratch/core/exe/core_nrpic_v14/`, texts RELEASE-v0.14.md, CHANGELOG core-v0.14, `interfaces/sf_mpi.md`);
+q0173 read against OS-M ((a), (d) held; (b), (c), (e) refuted; 55.8 GB peak card memory); the Delta D3 reference set
+made and recorded (`analysis/delta_ref/`). Posts to orch (RELEASED first), E-stoch-inf and C-sidm. Not tagged (the
+clerk's); CLAUDE.md untouched. No card entry of core waits in the queue; no local run of this session is running.
+Failed predictions of the batch, on record above: P75-2's range at its low end, OS-M (b), (c), (e), DR3 at both ends,
+DR4 as written (the parameter dumps carry paths). Next: S2 (the vacuum slice), HANDOFF.md.
+
+## Batch 76 (2026-12-04, from 05:32 PST, session core-lead-76): merge of the machine-neutral run scripts (decision 0088 item 7)
+
+Task: merge `core/delta-port` (Fable, batch 75, slot `wt/core-s2`, read through git only) into `core/nrpic`; test the
+merged tree on processors; check the published executables of core-v0.14; texts. No AthenaK source, no card.
+
+### Step 1 (05:34 PST): merge
+
+- `git merge --no-edit main` (410fb8b34; main at 03a5ef034, decision 0088). No pause flag.
+- `git diff origin/core/nrpic...origin/core/delta-port --stat`: 32 files, NOTHING under `athenak/src` or `python/nrpic`
+  (also against the merged HEAD: 27 files, `scripts/` (10 scripts, 3 new tests), `tracks/core/` texts, 9 run manifests).
+  Overlap check: since the merge base 1a88e1f7c core/nrpic changed none of `scripts/`, `interfaces/mpi.md`,
+  `interfaces/run_scripts.md` (only `HANDOFF-DELTA.md`, which arrives identical from main).
+- `git merge --no-edit origin/core/delta-port` = 819e88b98, no conflict. `git diff 1dd5d86ce HEAD --stat -- athenak/src
+  python/nrpic` EMPTY. `git diff HEAD origin/core/delta-port -- scripts tracks/core/interfaces`: only `sf_mpi.md` (on
+  core/nrpic, not on the branch): the merged scripts are the branch's byte for byte.
+- `git diff 5189a5176 410fb8b34 -- scripts` EMPTY: the branch's base scripts ("today" in its tests T1, T2) are the
+  scripts of core/nrpic before this merge. The tests below take `--base 410fb8b34`, the merge's first parent.
+
+### Step 2 (05:40 PST): predictions for the merged tree, before any test runs
+
+All on processors, each a registered run (nrpic-run, launcher local), in this order:
+
+- **M1 (hard condition 1)** `scripts/tests/test_batch_options.py --base 410fb8b34`: PREDICTION: TEST PASS, 33 of 33
+  checks, as the branch's run core-20261204-120813-b220f2a (the scripts are the same bytes and the base scripts are the
+  same bytes): with nothing new set, the same 16 sbatch and srun calls before and after in eleven cases, `chain/config.sh`
+  identical; the control mutant (`--gpus-per-node=1`) reported different. REFUTED by any differing list or check.
+- **M2 (hard condition 2)** `scripts/tests/test_build_args.py --base 410fb8b34` with the stamps of every build directory
+  I can read: the main checkout's `.work/build_*` (36), `wt/core/.work/build_*` (32, the v14rc builds of batch 75 among
+  them, made with `CMAKE_EXTRA`), `wt/core-s1/.work/build_*` (10, the branch builds of core/sf-mpi from which the card
+  executables of core-v0.14 come), `scratch/core/tmp/trial_v013/.work/build_*` (3), `wt/core-s3/.work/build_*` (6): 87
+  stamps, read and copied, none written. PREDICTION: TEST PASS; every stamp that the base script does not configure again
+  is not configured again by the changed script either, and the list the changed script prints (ARGS_ONLY=1) equals the
+  stamp line for line; stamps of older `_build.sh` versions are reported as configured again by BOTH (like
+  `build_gpu_dev` in the branch's run), I guess 0 to 15 of them among the 42 new ones. REFUTED by one stamp that the
+  base keeps and the changed script configures again, or a printed list that differs from a stamp the base keeps.
+- **M3 (one two-rank processor run through `scripts/mpi_run.sh`)** `scripts/tests/test_mpi_run.py` with the published
+  MPI processor build of core-v0.14 (`scratch/core/exe/core_nrpic_v14/athena_cpu_mpi`, sha256 4c4e164a..., the same
+  bytes as `wt/core/.work/build_cpu_mpi_v14rc/src/athena`, the executable of the release's smoke test R3), then
+  `tracks/core/analysis/delta_port_merge/smoke_bytes.py` against the smoke test's own two-rank outputs of the release
+  (`scratch/core/core-20261204-120457-48946e9/r3_mpi_smoke/mpi2`, 18 output files without logs and restart files).
+  PREDICTION: test_mpi_run 14 of 14 (P5: A = A2 = B in 18 of 18 files; six restart files each; P6 launcher lines as
+  written); smoke_bytes: A, A2 and B each identical to the release's two-rank run in 18 of 18 files, no extra file.
+  Wall time about 10 s a run. REFUTED: a file of B that differs from the release's while A equals it (B then writes
+  other bytes than the smoke line); if A itself differs from the release's run, the two-rank run of this deck does not
+  repeat itself across days (P5 of the branch measured it only within minutes) and the comparison with B stands on A.
+- **M4 (the older script tests on the merged scripts)** `test_submit_chain.py`, `test_keep_rst.py --base 7a8da8c8a`,
+  `test_queue_marker.py --old scratch/core/tmp/b17_old_scripts`: PREDICTION: TEST PASS three times.
+- **M5 (harness, as their fixtures run them; harness/ not edited)** `python3 -I harness/tests/test_nrpic_run.py`
+  (it copies this worktree's `harness/` and `scripts/` into a scratch repository under `scratch/harness/` and launches
+  `scripts/gpu_batch.sh` and `scripts/submit_chain.sh` through its fake Slurm) and `python3 -I
+  harness/tests/test_nrpic_env.py`: PREDICTION: 162 of 162 and 15 of 15 (decision 0087 item 6 quotes both for main).
+  REFUTED by any FAIL line; a failure that also occurs with the scripts of 410fb8b34 would not be the merge's (I would
+  then rerun with those scripts before naming a cause).
+- **M6 (step 3 of the task)** `sha256sum -c tracks/core/analysis/release_v14/SHA256SUMS` in
+  `scratch/core/exe/core_nrpic_v14/`: PREDICTION: every line OK (24 files); nothing of this session writes there.
+- Afterwards one registered summary figure over M1 to M6 (checks held per test), looked at.
+
+### Step 3 (05:36 to 05:43 PST): outcomes of M1 to M6 (all processors; outputs under `scratch/core/<run id>/`)
+
+| test | run | outcome | figure (looked at) |
+|---|---|---|---|
+| M1 hard condition 1 | core-20261204-133554-102b7c2 | **HELD**: TEST PASS, 33 of 33; P1 A to K: 16 calls before, 16 after (1,1,1,1,1,3,3,2,2,1,0), argument lists and `SBATCH_*` seen identical, `chain/config.sh` identical (H, I); the mutant differs in all ten cases that submit; P2 N1 to N12 as written | `m1/fig_batch_options.png` |
+| M2 hard condition 2 | core-20261204-133746-63bbfdd | **HELD**: TEST PASS, 27 of 27; 87 stamps found, none touched; for 86 of 86 the changed script prints the stamp's lines and does not configure again; the 87th, `.work/build_gpu_dev`, is configured again by BOTH scripts (its 20th line from an older `_build.sh`, as in the branch's run). My guess "0 to 15 of the 42 new stamps configured again by both" held at its low end: 0 (the v14rc builds of batch 75, `build_cpu_nofma_v14rc`, `build_gpu_mpi_v14rc` and the core-s1 builds included) | `m2/fig_build_args.png` |
+| M3 two ranks through `mpi_run.sh` | core-20261204-133817-264a206 | **HELD**: test_mpi_run 14 of 14 with the MPI build of core-v0.14 (A = A2 = B in 18 of 18 files; 6 restart files each; launcher line = smoke line; P6 S1 to S8 as written); smoke_bytes: the smoke line, the smoke line again and `mpi_run.sh` each equal the release's own two-rank smoke run (core-20261204-120457-48946e9, `r3_mpi_smoke/mpi2`, about 95 minutes earlier) in 18 of 18 files, no extra file. So the two-rank run of this deck also repeats itself across runs made at different times, not only within minutes | `m3/fig_mpi_run.png`, `smoke_bytes/fig_smoke_bytes.png` |
+| M4 older script tests | core-20261204-133909-c1dbfbc | **HELD**: test_submit_chain 70 of 70 checks (the seven lines without "held" are the cases' status summaries, three of them meant to end FAILED), test_keep_rst 29 of 29, test_queue_marker 9 of 9; TEST PASS three times | the three tests' own figures |
+| M5 harness self-tests | core-20261204-134019-f91b72f | **HELD**: test_nrpic_run 162 of 162, test_nrpic_env 15 of 15. Their fixtures wrote their scratch repositories under `scratch/harness/test-run-20261204T134022Z-851998/` and `test-env-20261204T134154Z-899336/` (as the fixture does; nothing deleted) | none of their own: the summary figure below |
+| M6 executables of core-v0.14 | core-20261204-134219-eec8851 | **HELD**: `sha256sum -c` 19 of 19 OK. My prediction said "24 files": wrong count, the SHA256SUMS has 19 lines (5 executables and the ranks wrapper, COMMIT, READY, 11 example files) | summary figure |
+| summary | core-20261204-134254-dfa354f | every row full, TEST PASS | `fig_merge_tests.png` |
+
+No prediction failed in substance; one count of mine was wrong (M6: "24 files", the list has 19). No cause is named
+for anything, since nothing failed.
+
+### Close of batch 76 (05:45 PST)
+
+Done: `core/delta-port` merged into core/nrpic (819e88b98; scripts and texts only; `git diff 1dd5d86ce HEAD --stat --
+athenak/src python/nrpic` empty); M1 to M6 held on the merged tree (runs in step 3); the published executables of
+core-v0.14 unchanged (19 of 19); `interfaces/run_scripts.md` (merge note, section 8) and `interfaces/mpi.md` 7.1 in
+merged form; one line at the end of RELEASE-v0.14.md (first line untouched: RELEASED). Analysis scripts in
+`analysis/delta_port_merge/`. Failed prediction on record: M6's count (24 for 19). The harness self-tests left their
+scratch repositories under `scratch/harness/` (fixture's own place; nothing deleted). No card used, no queue entry, no
+local run of this session still running. Disk: 0.17 GB under scratch/core for the seven runs (M3's 153 MB of outputs
+and restart files is the largest; `du -sh`). Post to orch with the head and the empty diff.

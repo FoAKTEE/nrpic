@@ -103,10 +103,88 @@ def read_modes(fname):
 
 
 # -------------------------------------------------------------------------- potentials
+def read_potential_table(fname):
+    """(phi, V, dV/dphi) of a table file of <scalar_field> potential = table: lines
+    "phi V dV/dphi", equally spaced in phi, '#' starts a comment (the reader of
+    scalar_field.cpp)."""
+    rows = []
+    with open(fname) as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            tok = line.split()
+            if len(tok) >= 3:
+                try:
+                    rows.append([float(tok[0]), float(tok[1]), float(tok[2])])
+                except ValueError:
+                    pass
+    a = np.array(rows)
+    if len(a) < 2:
+        raise ValueError("the potential table %s has fewer than 2 rows" % fname)
+    return a[:, 0], a[:, 1], a[:, 2]
+
+
+def table_eval(tab, x):
+    """V, V', V'' of the table potential at x (without v_offset): twin of
+    SfPotentialEval (kind table) and SfTableD2 of scalar_field.hpp.  Between the nodes
+    the cubic Hermite polynomial written in differences of the node values,
+
+        df = f1 - f0, m = df/h, e0 = D0 - m, e1 = D1 - m, t in [0, 1),
+        V   = f0 + t df + h t (1 - t) ((1 - t) e0 - t e1),
+        V'  = m + (1 - t)(1 - 3t) e0 + t (3t - 2) e1,
+        V'' = ((6t - 4) e0 + (6t - 2) e1)/h,
+
+    so that a flat table gives V = f0, V' = 0 and V'' = 0 exactly; beyond the end points
+    the tangent (V'' = 0); a NaN argument gives NaN.  tab = (phi, V, dV/dphi)."""
+    tp, tv, td = (np.asarray(c, dtype=float) for c in tab)
+    nt = len(tp)
+    h = (tp[-1] - tp[0])/(nt - 1)
+    x = np.asarray(x, dtype=float)
+    s = (x - tp[0])/h
+    smax = float(nt - 1)
+    lo, hi = s <= 0.0, s >= smax
+    mid = (s > 0.0) & ~hi
+    v = np.full(s.shape, np.nan)
+    dv = np.full(s.shape, np.nan)
+    d2 = np.full(s.shape, np.nan)
+    with np.errstate(invalid="ignore"):
+        if np.any(lo):
+            dv = np.where(lo, td[0], dv)
+            v = np.where(lo, tv[0] + td[0]*(x - tp[0]), v)
+            d2 = np.where(lo, 0.0, d2)
+        if np.any(hi):
+            dv = np.where(hi, td[-1], dv)
+            v = np.where(hi, tv[-1] + td[-1]*(x - (tp[0] + smax*h)), v)
+            d2 = np.where(hi, 0.0, d2)
+        if np.any(mid):
+            n = np.clip(np.where(mid, s, 0.0).astype(int), 0, nt - 2)
+            t = s - n
+            f0 = tv[n]
+            df = tv[n+1] - f0
+            m = df/h
+            e0, e1 = td[n] - m, td[n+1] - m
+            u = 1.0 - t
+            v = np.where(mid, f0 + t*df + h*t*u*(u*e0 - t*e1), v)
+            dv = np.where(mid, m + u*(1.0 - 3.0*t)*e0 + t*(3.0*t - 2.0)*e1, dv)
+            d2 = np.where(mid, ((6.0*t - 4.0)*e0 + (6.0*t - 2.0)*e1)/h, d2)
+    return v, dv, d2
+
+
+def _table_of(p):
+    if "table" in p:
+        return tuple(np.asarray(c, dtype=float) for c in p["table"])
+    return read_potential_table(p["table_file"])
+
+
 def potential(kind, **p):
     """V(phi) and V'(phi) of the kinds of the code: quadratic (mass), quartic (mass,
-    lam), plateau (v0, mu), inflection (lam, vev)."""
+    lam), plateau (v0, mu), inflection (lam, vev), table (table_file, or table = (phi,
+    V, dV/dphi); table_eval)."""
     off = p.get("v_offset", 0.0)
+    if kind == "table":
+        tab = _table_of(p)
+        return ((lambda x: table_eval(tab, x)[0] + off),
+                (lambda x: table_eval(tab, x)[1]))
     if kind == "quadratic":
         m2 = p["mass"]**2
         return (lambda x: 0.5*m2*x*x + off), (lambda x: m2*x)
@@ -136,6 +214,9 @@ def potential(kind, **p):
 
 def potential_d2(kind, **p):
     """V''(phi) of the kinds of potential() (the mass term of linear perturbations)."""
+    if kind == "table":
+        tab = _table_of(p)
+        return lambda x: table_eval(tab, x)[2]
     if kind == "quadratic":
         m2 = p["mass"]**2
         return lambda x: m2 + 0.0*x

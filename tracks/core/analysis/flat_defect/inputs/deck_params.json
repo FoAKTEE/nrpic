@@ -1,0 +1,56 @@
+{
+ "out": "/data/haiyangw/nrpic/wt/E-stoch-inf/tracks/E-stoch-inf/future/f8/inputs",
+ "mu": 1.0,
+ "beta": 0.0001,
+ "gamma": 0.0001,
+ "wedge": 0.25,
+ "x0": 1.0,
+ "y0": 0.001,
+ "n": 32,
+ "H_planck": 1e-05,
+ "nmax2": 64,
+ "dphi_planck": 1.1253953951963827e-06,
+ "v0_planck": 3.0000000000000005e-10,
+ "edge_m_over_H": 44.71350268287271,
+ "decks": [
+  {
+   "deck": "f8w32_s0.1.athinput",
+   "sigma": 0.1,
+   "flat": false,
+   "cfl": 0.01,
+   "dt": 0.019634954084936207,
+   "box": 62.83185307179586,
+   "eps1_star": 5.6992823840846086e-18,
+   "eps2_star": 6.0,
+   "H_star": 1e-05,
+   "phi0_code": 2.2448390198300752e-07,
+   "pi0_code": -6.734496876172814e-10
+  },
+  {
+   "deck": "f8l32_s0.1.athinput",
+   "sigma": 0.1,
+   "flat": true,
+   "cfl": 0.01,
+   "dt": 0.019634954084936207,
+   "box": 62.83185307179586,
+   "eps1_star": 5.6992823840846086e-18,
+   "eps2_star": 6.0,
+   "H_star": 1e-05,
+   "phi0_code": 2.2448390198300752e-07,
+   "pi0_code": -6.734496876172814e-10
+  },
+  {
+   "deck": "f8w32_s1.athinput",
+   "sigma": 1.0,
+   "flat": false,
+   "cfl": 0.0998,
+   "dt": 0.019595684176766333,
+   "box": 6.283185307179586,
+   "eps1_star": 5.6992823840846086e-18,
+   "eps2_star": 6.0,
+   "H_star": 1e-05,
+   "phi0_code": 2.2448390198300752e-07,
+   "pi0_code": -6.734496876172814e-10
+  }
+ ]
+}

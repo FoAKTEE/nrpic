@@ -1,0 +1,13 @@
+source commit 64f150ec of branch core/noise-level2 (worktree wt/core-s2), the source after
+the review on Fable of 2026-11-24 = 6ca93cba (release core-v0.6 + level 2 of the stochastic
+backreaction) + 746869ef (V = Pi_R/Z of level 2 once per stage; option
+noise_level2_laplacian) + 64f150ec (option noise_background_eq). The later commits of the
+branch change no source: git diff 64f150ec HEAD -- athenak/ scripts/ is empty at
+publication (HEAD b90ce894 and later, after merging main 8995f32a).
+athena_cpu      scripts/build_cpu.sh .work/build_cpu_nl2      (Kokkos Serial, g++ 11.4.0, RelWithDebInfo)
+athena_gpu      scripts/build_gpu.sh .work/build_gpu_nl2      (CUDA 12.6, Kokkos AMPERE80, Release, no MPI)
+athena_cpu_omp  scripts/build_cpu_omp.sh .work/build_omp_nl2  (Kokkos OpenMP, RelWithDebInfo)
+built 2026-11-24 06:12 (cpu), 06:17 (gpu), 06:26 (omp) PST
+The set of 6ca93cba that stood here until 2026-11-24 13:18 PST is in
+../core_noise-level2_6ca93cba/ (Track E's runs with this directory used it).
+64f150ecbb4cf1e8bc16515a1027a98e4154f4a7

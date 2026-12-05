@@ -1,0 +1,30 @@
+[
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh, lead of batch 31 (2026-11-26, 15:30-16:00 PST). Processors only, 0 card-hours. Branch track/A-emd-pbh pushed at 6d6a53994.\nGATE: G2 is NOT PASSED (coord/GATES.md, decision 0047, stage/G2/GATE_REVIEW.md). STATUS and HANDOFF say so plainly. G0 and G1 were signed earlier. The state of the five conditions of 0047 is in tracks/A-emd-pbh/stage/G2/OPEN.md.\nESTABLISHED:\n- Condition (b), the finder, is partly met on processors. The core-v0.8 processor build reads the v0.6 card restart files.\n  - P0L6 at t=140: the horizon is found from the deck's start radius when flow_iterations is 4000 (3444 iterations used). Area mass 6.309 at mean radius 0.104; the line reader gives 6.28 at 0.103.\n  - S1L at t=220: the horizon is found only when the search starts at r=0.16 (10.73 at 0.161). From the decks' start radii it does not converge in 4000 iterations.\n  - No surface was accepted where no round sphere is trapped. First trapped round spheres: P0L6 in t (130,140], S1L in (180,190].\n  - Polishing cannot cure reason 6; the card runs failed on the 400-iteration cap.\n  - Runs: A-20261126-233542-fd9f9f0, A-20261126-234232-84f3e98; figures redrawn in A-20261126-234818-3c83420.\n- Condition (a), the constraint floor:\n  - C3-F (A-20261126-234222-dbf8624, reader -234642-8a4784b): no jump in the first step. The early rise of H is the t=0 momentum residual, and it converges with the mesh.\n  - C3-G (A-20261126-235005-d58354f, readers -235421-58014f6, -235445-452a93a): with the gauge frozen and the particles at rest, the floor stays. Line ratio 0.21 at t=1, against 0.129 with the live gauge. So neither the gauge dynamics nor particle motion across cells causes it; the cause is still not named.\n- Condition (e), corrections: done.\n  - Note: V.A-V.D, VI, Summary, Fig. 7(a) ticks, Table V orders as ranges and the signal used. Run A-20261126-234358-f761d8d, compiled clean.\n  - CHECKLIST: C18 set to PASS; the SCOPE section 7 criteria added as C21-C23, open.\n  - READMEs, EVIDENCE and OPEN updated; S1-S3 of S1L judged (A-20261126-234332-ec02d47); A2X (ii) corrected; RISKS 45-47 added.\n- Stage verify (cached): PASS. The gate reviewer's full checksum pass, which read every byte (3fcd428), also PASS; kept beside it.\nFAILED: FP4 (P0L6 is found once given more iterations), FP6 (S1L traps earlier than predicted), CF1 as written (its normalization was wrong), G1 of C3-G (the floor got worse with the gauge frozen). Run A-20261126-234811-9e42dae failed on a script argument and is kept on record.\nCARD-HOURS: 0. No runs pending; nothing of A is in the queue.\nOUTBOX: to core, finder-slow-conver",
+   "gates_complete": [],
+   "failed": [
+    "FP4 refuted for P0L6: the core-v0.8 finder FINDS the horizon at t=140 with 4000 flow iterations (A-20261126-233542-fd9f9f0)",
+    "FP6 refuted: S1L's first trapped round sphere is in t (180,190], not (190,210] (A-20261126-234232-84f3e98)",
+    "CF1 refuted as written: S_x = 0 on the x line at t=0, so the momentum-constraint ratio is undefined; normalization of the prediction wrong (A-20261126-234642-8a4784b)",
+    "C3-G prediction G1 refuted: with the gauge frozen the line ratio at t=1 is 0.210, higher than 0.129 (A-20261126-235005-d58354f)",
+    "Run A-20261126-234811-9e42dae failed (replot required --exe); fixed and rerun as A-20261126-234818-3c83420",
+    "C3 (constraint floor) still FAILED, cause unnamed; S1L's horizon not found from the decks' start radii; the card run's false acceptance at t=118.1 untested (no restart file)"
+   ],
+   "next": [
+    "C3, condition (a): on processors, run a smooth ball member with no refinement-level faces inside the matter and the gauge frozen (prediction first). After core's deposit fixes, rerun B-d0.42/B-d0.40 on two meshes to the horizon on cards at priority 2",
+    "Finder, condition (b): when core answers finder-slow-convergence-box, rerun the S1L restart-file probe with core's setting. Change the G3 box decks to flow_iterations_0=4000 with polishing, and set the start radius from a round-sphere scan.",
+    "Condition (c), A2: a run that could refute a named first-order cause of the triaxial lag (gate review section 5 item 3). No threshold amplitude is compared with arXiv:2609.14218 before this closes."
+   ],
+   "requests_to_orch": [
+    "A processor session for the next C3 tests: a ball member with no level faces inside the matter (frozen gauge), then the review's offline-H check from a 3D dump on two meshes.",
+    "After core's two deposit fixes at level faces: cards for the condition (a) retest at priority 2, about 2-3 card-hours, two meshes run to the horizon.",
+    "Make sure core's first source session after the weekly reset takes finder-slow-convergence-box (S1L restart-file reproducer; the open false-acceptance question) alongside the deposit fixes (decision 0047 item 4).",
+    "Limit the second G2 review to conditions (a)-(d); (e) is done in batch 31."
+   ],
+   "runs_pending": []
+  }
+ }
+]

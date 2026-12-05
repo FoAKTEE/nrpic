@@ -438,11 +438,12 @@ The only way to download from arXiv and INSPIRE; call the main checkout's copy f
 
 | Mode | Fetches | Writes under `kb-data/` |
 |---|---|---|
-| `<id>...` | `arxiv.org/e-print/<id>` | `raw/arxiv/<key>/<vN>/source.bin`, `src/`; record `meta/arxiv/<key>.json` |
-| `--pdf <id>...` | `arxiv.org/pdf/<id><vN>` (entries without TeX) | `raw/arxiv/<key>/<vN>/source.pdf`; `meta/arxiv-pdf/<key>.json` |
-| `--meta [--service arxiv\|inspire\|both] <id>...` | arXiv API (batches of 20, at most 50), INSPIRE (10, at most 25) | `meta/arxiv-api/<key>.{xml,json}`, `meta/inspire/<key>.json`; answers as served in `batches/` |
+| `<id>...` | `export.arxiv.org/e-print/<id>` | `raw/arxiv/<key>/<vN>/source.bin`, `src/`; record `meta/arxiv/<key>.json` |
+| `--pdf <id>...` | `export.arxiv.org/pdf/<id><vN>` (entries without TeX) | `raw/arxiv/<key>/<vN>/source.pdf`; `meta/arxiv-pdf/<key>.json` |
+| `--meta [--service arxiv\|inspire\|both] <id>...` | arXiv API `export.arxiv.org/api/query` (batches of 20, at most 50), INSPIRE (10, at most 25) | `meta/arxiv-api/<key>.{xml,json}`, `meta/inspire/<key>.json`; answers as served in `batches/` |
 | `--inspire-query "<q>"` | INSPIRE literature search | `meta/inspire/query/<sha16>.json` |
 | `--check <id>...` | nothing (content checks of the store) | nothing |
+| `--refusal-status` | nothing (is a service stopped? the markers' content) | nothing |
 
 `<key>` is the id with `/` as `_`; `--ids-from FILE`, `--refresh`. Metadata lives where this
 command writes it (decision 0016 item 6): `kb-data/meta/arxiv-api/<key>.{xml,json}` and
@@ -454,6 +455,25 @@ generic client name, no proxy or variable from the environment. Limits: download
 ok: an HTML or error page, an empty answer, a PDF without `%%EOF`, an API answer without the
 requested ids, XML with a DOCTYPE. Gzipped PostScript stays `src/main.tex` (as before) with
 `"content": "postscript"` and a hint to use `--pdf`.
+
+Every request to arXiv, e-prints and PDFs included, goes to `export.arxiv.org`, the host the
+service names for programmatic access (decision 0073 item 5); none goes to `arxiv.org`, there is no
+fallback to it, and a redirect to another host is not followed (the download is recorded as
+failed). **Stop on refusal** (decision 0073 item 5): a request answered with HTTP 403 writes the
+service's marker, `/data/haiyangw/nrpic/locks/arxiv.refused` or
+`/data/haiyangw/nrpic/locks/inspire.refused` (beside the locks of the main checkout, the same file
+from every worktree), holding the UTC time, the service, the host and path of the refused request,
+its ids (no query text), the status and reason, and how it is removed. While a marker exists the
+command sends nothing to that service: every request to it is refused before sending, with a
+`STOPPED` line naming the marker and exit status 77 (a 403 in the call: `REFUSED`, also 77); what
+the store holds is still served and the other service is still asked (with arXiv stopped, metadata
+come from INSPIRE: `--meta --service inspire`). Only a person removes a marker, by hand with
+`rm` and its literal path: the orchestrator once, after reading the refusal (`--refusal-status`
+prints it; exit 77 while a service is stopped, 0 otherwise); the user if a refusal repeats. The
+command has no way to remove it, and its client name is never changed to get past a refusal.
+Nobody of this program contacts arXiv or INSPIRE (CLAUDE.md rule 9); such steps are the group's.
+Other failures (404, 5xx, a 429 that outlasts the retries, content checks) write no marker. Exit
+status: 0 every id succeeded, 1 a failure recorded, 2 usage, 77 a service stopped.
 
 ## nrpic-env, the pre-commit hook
 
@@ -531,9 +551,9 @@ of decision 0033, included), nrpic-queue (`test_nrpic_queue.py`, 108: fake Slurm
 the regressions of both reviews; the keeper reports and cancels nothing),
 the style libraries
 (10), nrpic-stage (50, the stage-check rehearsal, with the waivers of `coord/WAIVERS.md`), the hooks
-(99), the proposed configuration (51), nrpic-fetch-arxiv (29, against a loopback server: no request
-leaves the machine), the pre-commit hook (25), its dry run over a history (`test_precommit_dryrun.py`,
-9) and nrpic-usage (`test_nrpic_usage.py`, 25: recorded streams, simulated clock); each test's log is
+(99), the proposed configuration (51), nrpic-fetch-arxiv (57, against a loopback server and a fake
+opener with outgoing connections disabled: no request leaves the machine), the pre-commit hook
+(25), its dry run over a history (`test_precommit_dryrun.py`, 9) and nrpic-usage (`test_nrpic_usage.py`, 25: recorded streams, simulated clock); each test's log is
 kept in `scratch/harness/logs/`. Tests never touch the live branches: anything that needs
 branches or worktrees of its own runs in a scratch repository.
 

@@ -1,0 +1,57 @@
+[
+ {
+  "label": "A-emd-pbh:stage/G2/verifier",
+  "r": {
+   "status": "done",
+   "established": [
+    "Szekeres series [VERIFIED, runs A-20261126-222856-952faf8 and A-20261126-224402-693c506]. I wrote my own exact reference: a closed form per fluid element for simultaneous-bang Szekeres. It matches the integrated dust equations to 2.1e-12, and it predicts the KL of the initial-data files to 2e-9 H_i in every cell. Table V's shell rms of |K-K_ex|/H is reproduced within 4 per cent: N64 0.0268/0.0599/",
+    "Szekeres stops: N64 at tau 30.25 and N128 at tau 37.47 (both guard stops). N256 reaches tau 40 with finite fields, but there its error (max 0.59) equals the non-spherical signal. P17's lapse clause fails (N256 max |alpha-1| 1.8e-12 at tau 20, growing with the step count). P21 fails at tau 20. P18 fails for N256 at tau 40 (0.041). P24 fails at tau 30 (0.00377).",
+    "Szekeres non-spherical signal: Table V compares Szekeres and LTB at the same code cell, which includes the displaced shell centres. The invariant same-shell signal is 0.17-0.23 H, 3.5 to 15 times smaller. Against it, P20 fails for N256 at tau 30 (factor 5.1) and for N128 at tau 20 and 30. Against Table V's signal it holds. (verifier/JOURNAL.md entry 4)",
+    "Triaxial runs [VERIFIED, run A-20261126-223151-8310871]. Zel'dovich tensor from snapshot 0: lambda = 0.06258/0.03935/0.01613, giving 4.346 t_H. The half-amplitude member S1L-h gives exactly half, 12.29 t_H. Sign of det(dx/dq): S1L crosses in (6.192, 7.213] t_H, S1L-h in (13.847, 14.358]. On the particles' own proper time: (5.99, 6.94] and (13.68, 14.17] t_H. Newtonian controls: N-z (4.52, 4.69], N",
+    "New finding: the particle snapshots carry each particle's proper time (nrpic_io.cpp 1115-1117). The lead's statement that the dust-clock bound was 'not decidable' (A2X (ii)) is therefore wrong for these files."
+   ],
+   "open": [
+    "The full stage verify (harness/bin/nrpic-stage verify A-emd-pbh G2 --full, pid 499738, started 14:18 PST) was still running after about 57 minutes, and its log is still empty (it is written at the end): scratch/A-emd-pbh/tmp/stage-verify-full-verifier-20261126-141818.log. It exported the branch tip ",
+    "Independence caveat: while locating the A2 predictions I read the lead's A2/A2X/A2H outcome entries (periodic_threshold/JOURNAL.md lines 924-1207), and decision 0046 quotes the A2H bracket. My item-2 numbers come from my own reader, but my judgement there was not blind. This is disclosed in VERIFIER",
+    "Not recomputed: the exact horizon times of the expanding ball (conv_ball; the earlier verifier did them); Delta t_trap(C) = -0.00775 was found in the output but not traced; the particle-number, radius and boundary legs of C1 (i), C2, C7 and C8; the Newtonian member N-f (prediction AZ2).",
+    "Defective or failed runs, kept on record: A-20261126-223902-c94b32f (Table V checker stopped on an inf in an output) and A-20261126-223953-c6606f6 (LTB crossing check used one bang time for all shells).",
+    "My own predictions that failed: V1.3 (my signal is a different quantity), V1.5 at tau 10 (0.14 against my 0.1 tolerance), V3.1 for the collapse phase, V4.2 (top-hat growth size)."
+   ],
+   "requests": [
+    "To the lead of A-emd-pbh, note: state which non-spherical signal Table V uses (same code cell), add the invariant same-shell signal, or soften 'far below' at tau 30.",
+    "To the lead of A-emd-pbh, note: replace 'through turnaround and collapse' for the P0L6 shells with 'within 3 per cent to turnaround', and give the collapse-phase departures (up to 42 per cent at r0 = 1.52).",
+    "To the lead of A-emd-pbh: correct A2X (ii). The snapshots carry each particle's proper time, so the dust-clock bound can be read directly.",
+    "To the lead of A-emd-pbh, note: Table V's detection-time orders '1.5, 2' should carry the corrected range from CHECKLIST C2 (1.2-1.5 and 1.75-2.1)."
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 29 (2026-11-26, 14:18 to 15:05 PST), following decision 0046 item 2. Everything is committed and pushed to track/B-emd-gw (66824b9b9).\n\nWhat is established:\n- C1, the shearing-dust run without stream crossing: series 7 (B-20261126-222544-f3a5176, judged by B-20261126-230056-294b265; I looked at series7.png). It uses beta = 0.125, H L = 4 and N_y = 64, 128, 256 at 4 particles per cell, on the release v0.8 processor build.\n  - No stream crosses before the light rays arrive at t_A = 4.118. The first crossing comes at t = 9.0 to 9.25.\n  - Delta is 0.053749, 0.053800 and 0.053821. The mesh differences are 5.1e-5 and 2.1e-5 (ratio 0.40, order 1.3). The Richardson value is 0.05383 with error 1.4e-5.\n  - So the observable converges with the mesh where streams do not cross, while L2 moved away with each refinement. L2's failure is now attributed to stream crossing, tested by a run that could have refuted it. L2 as run stays failed on record. Outcome entry: shear/JOURNAL.md 15:02.\n- The design estimate is recorded (B-20261126-222532-5ab01ea, nocross_design.py, figure looked at). New scripts: crossing.py and series7_judge.py.\n- C3: predictions C3a and C3b are written in population/JOURNAL 14:25. The 64^3 initial data at 8 per cell are running (B-20261126-222552-2e44186). Its first outer iteration matches the 128^3 data (change of psi 2.57e-4 against 2.58e-4).\n- GM2 and GM3 are not judged. The analysis they wait for was rerun in the background as B-20261126-221911-a0531db (4 workers).\n\nWhat failed:\n- The earlier GM analysis B-20261126-212212-c54d979 ended with SIGTERM after 42 minutes, with no output. It was closed as failed.\n- N7b constraint part: the constraint means fall only 1.0 to 1.4 times per mesh doubling (predicted at least 1.5). They sit at a floor of Hr 2.6e-6 and Mr 1.6e-4, four to five orders of magnitude below L2. No cause is named.\n- The design's claim of no crossing before tlim = 10 is refuted: the Zel'dovich estimate was too optimistic by a factor of 2 to 3.\n- The 64^3 initial data need about 3 hours, not the predicted 30 to 60 minutes.\n\nGate status: G0 and G1 are signed. G2 is not met. No stage package was made in this session.\n\nCard-hours: none used. Nothing of B is in the card queue; the C3 member is queued once its data exist. The exact queue line is in HANDOFF.md: priority 2, v0.8 card build, about 0.1 card-hour.",
+   "gates_complete": [],
+   "failed": [
+    "B-20261126-212212-c54d979 (GM analysis): killed by SIGTERM with its session after 42 min, no output; closed failed and rerun as B-20261126-221911-a0531db",
+    "N7b constraint part: Hr and Mr means over 1 <= t <= t_A fall only 1.32 and 1.07 (Hr) and 1.40 and 1.01 (Mr) per doubling, against the predicted 1.5 (series 7, B-20261126-230056-294b265)",
+    "Design claim of no stream crossing before tlim = 10 at beta = 0.125 refuted: the streams cross at t = 9.0 to 9.25 (after t_A, so N7a holds)",
+    "Wall-time expectation for the 64^3 initial data refuted: about 3 h, not 30-60 min (B-20261126-222552-2e44186)",
+    "C1 (L2) and C3 (one particle per cell) stay failed as written on record (decision 0046)"
+   ],
+   "next": [
+    "When B-20261126-222552-2e44186 ends (near 17:30 PST): nrpic-run finish, check meta.json (146 modes, sigma1 0.012343, residual below 1e-10), queue the 64^3 eight-per-cell card member with the HANDOFF line (priority 2, v0.8 card build), then judge C3a ",
+    "When B-20261126-221911-a0531db ends: nrpic-run finish, register compare_legs.py (gauge base, equal-mass halo base), look at pop_legs.png, judge GM2 and GM3, then close C2 and C11",
+    "Note section VI: paragraphs on GM2/GM3, series 7 (C1) and C3, with ledger rows (C17); update OPEN.md and CHECKLIST for C1 and C3 with the run ids; G2 stage collect, verify and report for the fresh verifier"
+   ],
+   "requests_to_orch": [
+    "Decision 0046: C1's run without stream crossing is done and judged (series 7, B-20261126-222544-f3a5176 and B-20261126-230056-294b265; shear/JOURNAL 2026-11-26 15:02). The C3 mesh pair waits for its 64^3 initial data (about 17:30 PST) and then one card segment at priority 2. Please send the fresh ve",
+    "No outbox post this session: there is no new request beyond the verifier that 0046 already schedules."
+   ],
+   "runs_pending": [
+    "B-20261126-221911-a0531db: GM2/GM3 analysis, processor background, 4 workers; output in scratch/B-emd-gw/B-20261126-221911-a0531db/analysis_gr_m256gd.json; close with nrpic-run finish",
+    "B-20261126-222552-2e44186: 64^3 initial data at 8 per cell for C3, processor background, about 3 h (end near 17:30 PST); output in scratch/B-emd-gw/B-20261126-222552-2e44186/gr_L8_n64/",
+    "C3 card member (64^3, 8 per cell): not yet in the queue; queued after the initial data are checked, with the line in tracks/B-emd-gw/HANDOFF.md"
+   ]
+  }
+ }
+]
