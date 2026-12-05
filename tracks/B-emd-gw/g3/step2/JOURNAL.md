@@ -498,3 +498,22 @@ B2). The statement at a = 32 is the bound X(32) = |Delta R| + e = 0.037 (0.042 w
 What this rules out [JUDGEMENT]: the reference's own force mesh is not the cause of the a = 25-32
 offset; the measured terms left that could be are none; unmeasured: the shift's share after a ~ 30 and
 a second GR mesh member at 0.028 (M8b).
+
+## 2026-12-05 09:28 PST: K3 read (catalogues B-20261205-170615-ba105f2, judgement B-20261205-172713-4efb7a1; k3.png looked at)
+
+Second try: five catalogues in two single-process streams, 21 min, no worker lost; FoF 218-483 s, loop
+5-14 s per catalogue. My cost prediction of 09:06 ("each 8-20 min") FAILED as written on the fast side
+(3.7-8.3 min each); "both streams within 60 min, none dies" HELD. The judgement script's first try
+(B-20261205-172713... preceded by B-20261205-172705-d50ba15) failed on a numpy bool in the JSON; fixed, rerun.
+- K3 HOLDS as written: halos above 100 m_N, M8 (256^3, 8 ppc) against q0060 (256^3, 1 ppc): 9/8, 11/13,
+  14/15, 8/15, 11/22 at a = 64, 81, 100, 121, 132; band 2 sqrt(N) + 2 = 7.7, 9.2, 9.7, 9.7, 11.4; at
+  a = 132 the difference (11) sits just inside the band.
+- The refutation K3 names (the 8-ppc counts rising past the band toward the 128^3 counts 11, 13, 24,
+  31, 30) did not happen: the counts stay with q0060 or fall below it. As K3 was written, GM3's failure
+  (256^3 fewer halos than 128^3) is then NOT a sampling effect of one particle per cell.
+- Not predicted: M8's largest group is 6.1 and 6.0 (mass units of the catalogue) at a = 121, 132
+  against 1.9 and 1.8 in q0060 (2.0 against 1.4 at a = 100). [JUDGEMENT, untested] At eight particles
+  per cell friends-of-friends at b = 0.2 of the (eight times smaller) mean spacing links neighbouring
+  halos through better-sampled bridges, so the counts above the limit fall at late times because groups
+  merge in the catalogue, not because fewer halos form. A test: the same catalogue with b = 0.1 or a
+  spherical-overdensity finder on M8 at a = 121 (processors, about 10 min); not run.
