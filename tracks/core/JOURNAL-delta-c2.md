@@ -326,3 +326,37 @@ case shows derefinement of the groups outside the band, not the band itself.
   (the level-1 mesh of a1 at cycles 3 and 4), no change after cycle 2, no block created again.
 Refuted by other counts (the count 7 rests on my reading of the tool's a3 output: 24 flagged up at
 cycle 1 = 5 root blocks + 19 level-1 blocks).
+
+## 2026-12-04 19:00 CST, entry 7: restart of an adaptive run without particles loses the counters; a second source file
+
+Found while preparing the restart of the dynamic run (the restart test c1, launched 18:57 with the
+executable of entry 1, is still running; **I have not seen its result**): run A wrote `dyn.0000N.rst`
+and no `dyn.0000N.rst.amr`. The counters of the adaptive driver (cycles since a block last changed)
+and the mark "the regrid of this cycle is still due" are written next to a restart file by
+`nrpic::CosmoRefineWriteRestart`, but `outputs/restart.cpp:641-644` calls it only inside
+`if (ppart != nullptr && ppart->is_nrpic)`: with the particle module. Without it (vacuum, scalar
+field, and the radiation fluid of C1, which is the case C2 exists for) the restarted run prints "no
+... .amr (restart file of an earlier executable): the refinement counters start at zero", so
+(1) every flag is dropped until `refinement_interval` cycles have passed, and (2) a regrid due in the
+cycle of the file is not made. On Delta a lane lasts an hour, so every long run is a chain of restarts.
+
+**What this does to P-c, stated before reading the result of the run under way:** it fails. Restart
+from the file of cycle 3: counters zero, the regrid of cycle 4 is dropped (counter 1 < 2) and made at
+cycle 5; level 2 is listed from cycle 6 instead of 5 and level 3 from cycle 8 instead of 7. Restart
+from the file of cycle 4: its pending regrid is lost, the next is made at cycle 6; level 2 from cycle 7
+instead of 5, no level 3 by cycle 8. If instead the restarts reproduce the uninterrupted run, my
+reading of `restart.cpp` is wrong.
+
+**The second file, and why** (the brief: "If you need another file, say why in your journal first").
+The counters belong to the mesh, not to `z4c_amr.*`; nothing in my two files can write them at the
+right moment (the restart output, after the outputs of a cycle and before its regrid). The change is
+in `athenak/src/outputs/restart.cpp`: the call `nrpic::CosmoRefineWriteRestart(pm, fname + ".amr")`
+moves out of the particle condition, nothing else. The function already returns at once unless the
+generator is `nrpic_cosmo` and the mesh is adaptive, and the reading side (`CosmoRefineInit`,
+`Driver::Initialize` taking the pending regrid) does not depend on particles. Effect on existing
+decks: none on any file written before; a run of `nrpic_cosmo` on an adaptive mesh without particles
+now also writes `<file>.rst.amr` (20 + 20 bytes per MeshBlock), and its restart continues the
+schedule instead of starting the counters at zero. With particles nothing changes (same two files in
+the same order). Other generators: nothing (they never enrol). The byte regression P-B is repeated
+with the changed executable (the run under way tests the executable before this change).
+Prediction for the restart tests after the change: c1 as written in entry 5.

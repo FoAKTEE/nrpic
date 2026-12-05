@@ -7,7 +7,9 @@
 #     first 2 cores of the list and A (the ladder) on the rest, side by side.
 # S   the static-level equivalent of A: static levels over the boxes that hold A's final levels
 #     (make_static.py reads A's log), <z4c_amr> method = trivial, on all cores of the list.
-# R   restart of A from its restart file number 2 (t = 0.4) to the end, on as many ranks as A.
+# R   restart of A from its restart file number RFILE (default 2, t = 0.4) on the cores of the
+#     list (one rank per core), to RTLIM if given (else to the end), with room for RNMB
+#     MeshBlocks per rank (default 150).
 # Then dyn_analyse.py on what exists (U, A from <dir that holds A> for S and R).
 # Writes <outdir>/RESULT.  Removes nothing.
 set -uo pipefail
@@ -36,9 +38,11 @@ if [[ $stage == S ]]; then
   grep -h "Total number of MeshBlocks\|Physical level" "$out/S/athena.log" | head -8 >> "$res"
 fi
 if [[ $stage == R ]]; then
-  rst=$adir/A/rst/dyn.00002.rst
-  ls -l "$rst" "$rst.amr" >> "$res" 2>&1
-  RST=$rst NP=$ncpu CPUS=$cpus "$here/run_case.sh" "$out/R" "$exe" unused; note R $?
+  rst=$(printf '%s/A/rst/dyn.%05d.rst' "$adir" "${RFILE:-2}")
+  ls -l "$rst"* >> "$res" 2>&1
+  extra=(mesh_refinement/max_nmb_per_rank="${RNMB:-150}"); [[ -n ${RTLIM:-} ]] && extra+=(time/tlim="$RTLIM")
+  echo "restart on $ncpu rank(s) with ${extra[*]}" >> "$res"
+  RST=$rst NP=$ncpu CPUS=$cpus "$here/run_case.sh" "$out/R" "$exe" unused "${extra[@]}"; note R $?
 fi
 python3 "$here/dyn_analyse.py" "$out" --adir "$adir" --dip "${dip[@]}" >> "$res" 2>&1
 tail -n 80 "$res"
