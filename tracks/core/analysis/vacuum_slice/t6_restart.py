@@ -8,8 +8,12 @@ Member A: the F6 deck (32 cells) with `<problem> slice_constraints = solved` to 
 (20 cycles), restart files every 0.3054 (cycle 10), a dump at the start and at the end.
 Member B: continued from A's restart file of cycle 10 in its own directory.  Compared:
 the dump of the end byte for byte, and every record of the two histories that B writes
-with the record of the same cycle of A.  Also member C: the restart file is read with a
-command line that asks for the solve again (it must not run: the slice is not rebuilt).
+with the record of the same cycle of A; the solve must not run again in B.
+Also: members M1 and M8, the solved slice on one MeshBlock and on eight (16 cells each):
+the fields of their dumps of cycle 0 must be bit-identical; and member KC, the deck
+problems/scalar/usr_stochastic_consistent.athinput (kicks consistent at second order,
+which share the transforms and the work array) with the solve, three cycles: it must
+run and keep the kicks' log line.
 Writes OUT/t6.json; exit status 1 on a difference.
 """
 import filecmp
@@ -72,6 +76,28 @@ def main():
             diff = [c for c in b if a.get(c) != b[c]]
             res[h] = dict(records_b=len(b), differ=diff, last_cycle=max(b) if b else None)
             ok = ok and len(b) >= 9 and not diff
+    # division into MeshBlocks
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "python"))
+    import numpy as np
+    from nrpic import scalar_field as sf
+    r1 = vs_runs.member("M1:tlim=0.05,padd=slice_constraints = solved", out, exe, "")
+    r8 = vs_runs.member("M8:mb=16,tlim=0.05,padd=slice_constraints = solved", out, exe, "")
+    f1 = sf.read_dump(sorted(glob.glob(os.path.join(r1["rundir"], "*.sf.00000.dump")))[0])["fields"]
+    f8 = sf.read_dump(sorted(glob.glob(os.path.join(r8["rundir"], "*.sf.00000.dump")))[0])["fields"]
+    differ = [v for v in f1 if not np.array_equal(f1[v], f8[v])]
+    res["division"] = dict(exit=[r1["exit"], r8["exit"]], variables=len(f1), differ=differ,
+                           largest={v: float(np.abs(f1[v] - f8[v]).max()) for v in differ})
+    ok = ok and r1["exit"] == 0 and r8["exit"] == 0 and not differ
+    # with the kicks consistent at second order
+    kc = vs_runs.member("KC:deck=problems/scalar/usr_stochastic_consistent.athinput,"
+                        "copy=usr_stochastic_modes.txt;usr_stochastic_tensor_modes.txt,"
+                        "tlim=0.15,padd=slice_constraints = solved", out, exe, "")
+    log = open(os.path.join(kc["rundir"], "athena.log")).read()
+    res["with_consistent_kicks"] = dict(exit=kc["exit"],
+                                        solved="both constraints solved" in log,
+                                        kicks="kicks consistent at second order" in log)
+    ok = ok and kc["exit"] == 0 and res["with_consistent_kicks"]["solved"] \
+        and res["with_consistent_kicks"]["kicks"]
     res["pass"] = bool(ok)
     with open(os.path.join(out, "t6.json"), "w") as fp:
         json.dump(res, fp, indent=1)

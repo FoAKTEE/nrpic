@@ -194,3 +194,46 @@ rule with Poff in the card's place must PASS trivially (its D equals one of its
 yardsticks) and is run only to prove the scripts. What would refute: a card slice that
 differs from the processor slice by more than 1e-13 in chi or K (then the transforms or
 the stencil port behave differently on the device), or a different number of corrections.
+
+## Entry 4 (08:54): outcomes of T2, T3, T4
+
+Members core-20261205-163835-a3403ea (32 members, branch processor build of the source of
+commit 06d3631fd, sha256 9e393cb1ab692a6b...); readings core-20261205-165058-d87bf89
+(`t2_twin.py`, PASS) and core-20261205-165118-6b78e30 (`t34_read.py`, PASS on the
+scripted criteria). Figures `fig_t2_twin.png`, `fig_t3.png`, `fig_t4.png` looked at (the
+order panel of fig_t3 had a cut label, fixed in the script afterwards; the numbers are
+those of the run).
+
+- T2 HELD. Twin minus code at most 1.7e-15 (chi), 4.4e-16 (K), 4.1e-16 (At_ij) on the
+  three cases; phi, Pi, gt_ij bit-identical with and without the option; K shifted by
+  one constant (spread 0); clone of the diagnostic within 3.4e-13 (H) and 5.7e-15 (M).
+  A Hamiltonian-only solve changes M by 3.2e-7 and 2.9e-7 of its rms on the two F6 cases
+  (held); on the tensor example by 1.7e-4, FAILED AS WRITTEN: M is 1.1e-11 there and the
+  change 1.9e-15 is rounding of the residual. The alternative completion would carry a
+  second-order K of 0.64 and 0.56 per cent of the first-order delta K.
+- T3 (i) HELD: today's rms H and rms M scale by 4.0000 at 32 and 64 cells.
+  (ii) HELD: rms H after the solve 1.2e-13 (32 cells) and 4.9e-13 (64 cells) on all
+  eight members; the record's rms M equals the log's "not removed" within 1e-3 and
+  scales by 4.0000; with two draws it is 0.0109 (32) and 0.0044 (64) of today's rms M
+  (bounds 0.05 and 0.03); with one draw 0.406 and 0.411.
+  (iii) HELD: shift of K_0 negative, scaling 4.0000. Not predicted and the most
+  consequential number of the test: it is -3.77e-7 at 32 cells and -6.01e-6 at 64 (factor
+  15.97): the zero-point energy of the lattice modes, fourth power of the cut-off.
+  (iv) HELD: two corrections on all eight (three on the 128-cell ladder member).
+  (v) HELD: order 5.99 (shift of K_0), 5.57 (mean At_ij At_ij), 5.81 (mean square change
+  of chi) on 32, 64, 128 cells at the fixed band.
+- T4 (i) HELD: maximum of <|M|/[M]> 0.19479 (solved) against 0.19482 (today), 1.3e-4
+  apart. (ii) HELD: odd part of phi and Pi changed by at most 2.9e-7 of its rms.
+  (iii) HELD for the resolved member as scripted (the worst ratio solved/today over
+  t <= 0.5 is 0.18 for M and 0.049 for H; H lower by 2e7 at t*). THE REFUTATION CLAUSE AS
+  I WROTE IT ("raises a ratio anywhere in t <= 0.5") IS MET on the F6 members: the
+  solved slice has <|H|/[H]> higher by 4e-4 (one draw) and 8e-4 (two draws) and <|M|/[M]>
+  higher by 1.5e-4 (two draws) at some record. I had not thought the truncation part
+  would take over within one step (after one step <|M|/[M]> is 9.05e-3 against 8.65e-3,
+  from 3.3e-3 and 2.8e-3 at t*); the clause was too strong for a band the mesh does not
+  resolve, and stays on record as failed there.
+
+What this says about the item: on the F6 form at its amplitude the solved slice changes
+nothing that a run can see after the first step; it pays where the band is resolved and
+the amplitude is larger (the published set-up of arXiv:2412.19731 by its 19 to 36 per
+cent violation of H, decision 0077 item 4: not run here).

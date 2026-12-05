@@ -68,7 +68,7 @@ void SolveFatal(const std::string &msg) {
 
 // components of the work array k2_w during the solve
 enum {VS_G = 0, VS_K = 6, VS_PHI = 12, VS_PI = 13, VS_EL = 14, VS_H = 15, VS_M = 17,
-      VS_A = 23, VS_B = 25, VS_NCOMP = 27};
+      VS_A = 23, VS_B = 25, VS_TRK = 27, VS_CHI = 28, VS_NCOMP = 29};
 
 //! minus the symbol of the centred second difference times h^2 (as in
 //! scalar_field_slice.cpp)
@@ -231,11 +231,8 @@ void ScalarField::SliceSolve(ParameterInput *pin) {
   int it = 0;
   while (true) {
     // (1) physical metric, extrinsic curvature and field of every cell
-    Real sum_k = 0.0, sum_c = 0.0;
-    Kokkos::parallel_reduce("sf_solve_load", Kokkos::MDRangePolicy<Kokkos::Rank<4>>(
-        DevExeSpace(), {0, ks, js, is}, {nmb1+1, ke+1, je+1, ie+1}),
-    KOKKOS_LAMBDA(const int m, const int k, const int j, const int i, Real &a0,
-                  Real &a1) {
+    par_for("sf_solve_load", DevExeSpace(), 0, nmb1, ks, ke, js, je, is, ie,
+    KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
       const int gi = off(m,0) + i - is, gj = off(m,1) + j - js, gk = off(m,2) + k - ks;
       const Real chi = z0(m,ichi,k,j,i);
       const Real psi4 = pow(chi, psipow);
@@ -252,8 +249,17 @@ void ScalarField::SliceSolve(ParameterInput *pin) {
       w(VS_PHI,gk,gj,gi) = phi;
       w(VS_PI,gk,gj,gi) = pif;
       w(VS_EL,gk,gj,gi) = 0.5*pif*pif + v;
-      a0 += trk;
-      a1 += chi;
+      w(VS_TRK,gk,gj,gi) = trk;
+      w(VS_CHI,gk,gj,gi) = chi;
+    });
+    // box means of K and chi, summed over the array of the mesh (the same order for any
+    // division into MeshBlocks)
+    Real sum_k = 0.0, sum_c = 0.0;
+    Kokkos::parallel_reduce("sf_solve_means", Kokkos::MDRangePolicy<Kokkos::Rank<3>>(
+        DevExeSpace(), {0, 0, 0}, {n3, n2, n1}),
+    KOKKOS_LAMBDA(const int k, const int j, const int i, Real &a0, Real &a1) {
+      a0 += w(VS_TRK,k,j,i);
+      a1 += w(VS_CHI,k,j,i);
     }, sum_k, sum_c);
     kbar = sum_k/ncell;
     cbar = sum_c/ncell;

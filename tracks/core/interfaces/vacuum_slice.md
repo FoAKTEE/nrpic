@@ -152,8 +152,9 @@ keeps its first-order inhomogeneous part and is otherwise homogeneous.** Why: th
 content and the first-order slice stay bit for bit; one vector solve, the one of the
 kicks consistent at second order (`kick_second_order.md` section 3), and no second
 scalar inversion. **What the alternative would change:** a second-order K of rms
-[T2: filled in section 8] of the first-order delta K on the F6 deck, i.e. a second-order
-displacement of the slice on which the first-order field is laid down; by section 3
+0.64 and 0.56 per cent of the first-order delta K on the F6 deck with one and two draws
+(7.1e-8 and 6.4e-8 against 1.12e-5 and 1.14e-5; run core-20261205-165058-d87bf89), i.e. a
+second-order displacement of the slice on which the first-order field is laid down; by section 3
 that changes the second-order part of the field by Pi_b T, suppressed by the same
 gravitational coupling. It is the freedom decision 0076 item 2 met for the kicks. Not
 implemented.
@@ -178,8 +179,9 @@ the mesh, at the order of the stencils, is the solution (section 8, T3).
 
 **To which order M survives the solve of H:** changing chi and K_0 changes M only
 through chi-weighted products with first-order terms, at third order. A
-Hamiltonian-only solve (`slice_solve_momentum = false`) changes M by [T2: section 8]. The
-coupled iteration removes this as well.
+Hamiltonian-only solve changes M by 3.0e-13 against its rms 9.17e-7 on the F6 deck
+(3.2e-7 of it; twin, run core-20261205-165058-d87bf89). The coupled iteration removes
+this as well.
 
 ## 6. Integrability on the torus, and the two statements put to the orchestrator
 
@@ -195,8 +197,11 @@ equation [BACKGROUND, not read at a source here]. <chi> = 1 is kept (the code's 
 clock, -ln<chi>/2 = 0 at t*).
 *Statement (ii) for the orchestrator.* With every lattice mode in its vacuum state this
 energy is the zero-point energy of the lattice, and it grows as the fourth power of the
-cut-off: the shift of K_0 is [T3: section 8] at 32 and 64 cells of the F6 form. Scaled to
-512 cells it is of the order of a per cent of K_0. The lockstep background of
+cut-off: the shift of K_0 (= -3) is -3.77e-7 at 32 cells and -6.01e-6 at 64 cells of
+the F6 form, a factor 15.97 (run core-20261205-165118-6b78e30). Scaled with the fourth
+power to 512 cells it would be 0.8 per cent of K_0 [JUDGEMENT: an extrapolation, not a
+run]. Today's slice has the same energy as a violation of H (rms 2.1e-6 and 3.4e-5 at 32
+and 64 cells). The lockstep background of
 `noise_level = 0` (the mode functions, the linear reference) does not know of it. The
 alternative is a counter-term: a constant taken from the potential (`v_offset`, no source
 change) so that K_0 keeps the Friedmann value at t*; it stops matching as the modes
@@ -223,7 +228,9 @@ momentum changes at first order by c.k, relative size 1/sqrt(pairs) with two dra
 of order one with one draw); (B) equal moduli of the two draws of a pair (changes the
 statistics of every mode); (C) a first-order tensor or metric part carrying the opposite
 momentum (arbitrary). **None is implemented: the option leaves the box mean of M_i as
-today's slice has it and prints it.** Its measured size is in section 8. Use
+today's slice has it and prints it.** Measured on the F6 form (run
+core-20261205-165118-6b78e30): with one draw per pair what stays is 0.406 (32 cells) and
+0.411 (64 cells) of today's rms M; with two draws 0.0109 and 0.0044. Use
 `noise_draws = independent` with the option.
 
 ## 7. Option, messages, what is touched
@@ -242,7 +249,7 @@ non-periodic mesh, with MeshBlocks in more than one pack, with `nfields > 1`, wi
 iteration does not converge. It runs with the tensor slice, with either `noise_draws`,
 with any potential kind, with `slice_window` on or off. The log has one line per
 iteration and a summary (corrections, rms H, removable and remaining part of M, the box
-mean of M_i, K_0 and its change). Memory: 27 doubles per cell during the solve (the work
+mean of M_i, K_0 and its change). Memory: 29 doubles per cell during the solve (the work
 array of the kicks consistent at second order, released at the end); cost: one
 evaluation of the constraints and eleven transforms per correction.
 
@@ -263,3 +270,32 @@ Lines of files that existed (against `origin/core/nrpic` at dba5596db):
 The solve uses `Kick2Setup`, `Kick2Lines` and the members `k2_*` of
 `scalar_field_kick2.cpp` without changing them; it sets `kick2_ready = false` at its end
 so that the kicks build their own work array at their first use.
+
+## 8. What is verified
+
+Predictions were written before the registered runs (journal entries 1, 3, 5), outcomes in
+entries 2, 4, 6. Executable: the branch processor build of the source of commit 06d3631fd
+(`.work/build_cpu_vs`; published copy: section 10). Deck unless said otherwise: Track E's
+large-NG F6 deck at 32 cells (`tracks/core/analysis/vacuum_slice/inputs/`). Figures (each
+looked at): `fig_cause.png`, `fig_t2_twin.png`, `fig_t3.png`, `fig_t4.png` in the run
+directories named.
+
+| Statement | Evidence |
+|---|---|
+| T2. The code's solve equals the Python twin: largest difference over the cells 1.7e-15 (chi), 4.4e-16 (K), 4.1e-16 (At_ij) on three cases (F6 with one and with two draws per pair, the tensor example deck); the same number of corrections and the same residual at each. phi, Pi and gt_ij are bit-identical with and without the option; K changes by one constant (spread 0). The clone of the diagnostic agrees with the code's own H and M_i within 3.4e-13 and 5.7e-15 | run core-20261205-165058-d87bf89, `fig_t2_twin.png` |
+| T3. At t*, the code's own record at cycle 0, today's slice against the solved one, 32 cells: rms H 2.12e-6 against 1.2e-13; rms M 9.17e-7 against 3.72e-7 (one draw: what stays is the box mean) and 7.59e-7 against 8.2e-9 (two draws). 64 cells: rms H 3.38e-5 against 4.9e-13; rms M 1.47e-5 against 6.06e-6 (one draw), 1.20e-5 against 5.3e-8 (two draws). The removable part of M after the solve is 3e-15 to 4e-15. Two corrections on every member | members core-20261205-163835-a3403ea, reading core-20261205-165118-6b78e30, `fig_t3.png` |
+| T3. Amplitude 1 against 1/2: today's rms H and rms M scale by 4.0000 (second order already; "first order" holds only during the run, section 4); after the solve what stays of M scales by 4.0000 and the shift of K_0 by 4.0000 | the same |
+| T3. The solution converges at the order of the stencils: at the fixed band \|n\| <= 6 (no window, two draws) on 32, 64, 128 cells the shift of K_0 is -3.10885e-8, -3.11559e-8, -3.11570e-8 (order 5.99), the box mean of At_ij At_ij has order 5.57, the mean square change of chi 5.81. rms H after the solve 3e-13, 5e-13, 2e-12 (rounding grows as 1/dx^2) | the same |
+| T4. Evolution of the F6 deck to t = 3.2: the maximum of <\|M\|/[M]> over 0.2 <= t <= 3 is 0.19482 from today's slice and 0.19479 from the solved one (two draws: 0.19599 and 0.19598). After ONE step the two runs differ by 4 per cent in <\|M\|/[M]> (9.05e-3 against 8.65e-3) and from t = 0.25 on by less than 2e-3: the truncation error of section 4 takes over at once | the same, `fig_t4.png` |
+| T4. The first-order field is unchanged: the part of phi and of Pi odd in the amplitude (sign pairs) from the solved slice differs from today's by at most 2.9e-7 of its rms at the nine dumps to t = 3.2 (bound stated before: 1e-4) | the same |
+| T4. Where the band is resolved and the amplitude larger (\|n\| <= 4 at 32 cells, amplitude 10, two draws) the solve pays through the whole run: maximum of <\|M\|/[M]> 7.7e-4 against 5.8e-3; <\|H\|/[H]> 3.1e-10 against 1.07e-7 at t = 0.1 and 4.7e-10 against 6.9e-9 at t = 1; equal from t = 2 on | the same |
+
+Failed predictions and criteria kept (journal entries 2 to 4): the axis wave vectors
+(P-a4); the odd share at t = 3.2 (P-a2); the first twin criterion (relative to what the
+solve changed: chi is of order one, restated as absolute before the registered run); the
+refutation clause of T4 as I wrote it ("the solved slice raises no ratio anywhere in
+t <= 0.5") is met on the F6 members by 4e-4 (H, one draw), 8e-4 (H, two draws) and 1.5e-4
+(M, two draws): there the truncation part dominates after the first steps and the solved
+slice is not better; the bound "a Hamiltonian-only solve changes M by less than 1e-5 of
+its rms" fails as written on the tensor example (1.7e-4) where M itself is 1.1e-11 and
+the change 1.9e-15, rounding.
