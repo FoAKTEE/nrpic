@@ -395,3 +395,42 @@ the 17 jobs 6002-6115): 13.82 card-h.
   [JUDGEMENT] The term is shown beside e, not inside A12's definition, which already holds the
   64/128 change of R_rel; whether the 128/256 change of the 0.014 member should replace or join it is
   for the gate review. The PM leg (running) is still the one unmeasured term of the reference.
+
+## 2026-12-05 08:06 PST (lead of batch 77): PM leg ended; how it is read; K3 routine; predictions before any number
+
+State read from the files: the PM leg B-20261203-030147-148a354 ended with `# exit=0 end=2026-12-03T13:20:42Z`
+(run.log; s014 and s028 both exit 0; cpu 37108 s and 25085 s); its close (`nrpic-run finish`, 106 GiB)
+was started 08:03:57 PST detached (log `$S/tmp/finish_pm.log`). M8's close ended (`finished
+B-20261201-143118-79d4c7a: completed`, commit 90c67a4fa, pushed). PM-a can be judged now from the logs:
+both members started on the 64^3 Fourier mesh with 128^3 particles and ended with exit 0, s014 in 10.3 h
+wall (03:01:47Z to 13:20:42Z), s028 in 7.0 h of cpu: PM-a HOLDS (the 10-14 h was the leg's wall).
+
+How e_pm is read (after the close, no number before it). Delta R in the budget is formed against the
+check's reference `own_wave.py` (lin128, seed 1, B-20261201-141229-a17e8db); `wave_seed.py` runs that
+reader unchanged on any pair of member directories (as for seed 2, B-20261202-093714-2f21ec1). So:
+- reader 1 (the budget's): `wave_seed.py --s014 PM64/newton_s014_pm64 --s028 PM64/newton_s028_pm64`;
+  e_pm = |R^{N,wave}_lin128(PM 64) - R^{N,wave}_lin128(PM 128, B-20261201-141229-a17e8db)| at a = 16, 25,
+  32, 49, 66 (and the same on lin64 beside it).
+- reader 2 (the task's): `newton_wave.py` (quasi-static source through the tensor equation, ng 64) with a
+  new `--members` switch on the PM 64 pair, against its seed-1 run B-20261201-124716-b4fcace.
+PM-b and PM-c stand as written on 2026-12-02 19:00. New, written now [JUDGEMENT]: PM-d, the two readers
+give e_pm of the same size: reader 2's |dR_wave| within a factor 2 of reader 1's lin64 value at every
+epoch where both exceed 0.002; refuted outside a factor 2 at two or more such epochs (then the reference
+term depends on the reader and both are quoted). PM-e: the 64^3 force mesh softens the force below two
+128^3 cells, so the PM 64 band power at 2a is LOWER than PM 128 for the 0.014 member at a >= 32 (both
+members lose small-scale power; R = sqrt(P028/P014)/4 - 1 moves by less than either member) [JUDGEMENT];
+refuted if the PM 64 band power of s014 at a = 64 exceeds that of PM 128.
+
+K3 routine (`scripts/halo_sorted.py`): the labels are sorted once with a stable argsort, so each halo's
+member array is the one `np.nonzero(lab == h)[0]` gives. Planted test first (110592 Poisson background
+particles, clumps of 50, 150, 400, 1000, 3000 with sigma 0.02, the largest across two faces). Prediction:
+(T1) old and new routine give identical catalogues, every field to the bit; (T2) four halos, the four
+clumps of >= 100, each with >= 99 per cent of its planted particles and N at most planted + 5 (Poisson
+neighbours inside b = 0.2 spacing), the 50-clump not a halo; (T3) new not slower than old. Refuted:
+any field different (then the routine is not a drop-in and K3 is not run with it).
+K3 run cost on M8, written now [JUDGEMENT]: the friends-of-friends step itself (cKDTree on 2^27 points,
+pairs, connected components) 10-25 min and 60-100 GB per worker, the catalogue loop after the sort a
+few minutes; five catalogues on 2 workers 40-90 min. Refuted if one catalogue takes over 60 min (then
+the FoF step, not the loop, was the cost, and my judgement of batch 72 was wrong). K3 itself as written
+on 2026-11-27 19:02 (population/JOURNAL.md): counts above 100 m_N of M8 against q0060 (8, 13, 15, 15, 22
+at a = 64, 81, 100, 121, 132) within 2 sqrt(N) + 2.
