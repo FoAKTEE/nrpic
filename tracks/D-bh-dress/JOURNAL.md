@@ -779,7 +779,8 @@ open: q0159 and q0161 waiting; A2's reader; Claim N probes; note figures in the 
   6/6 windows, median r -0.66): readings A and B refuted, my expectation A failed; entry 22's G3-G1 band and mass bands
   failed. Horizon-mass part of the gauge difference +2.0e-3 (M/8), -2.9e-4 (M/12).
 - R2 at M/8 (D-20261205-160825-465898a, 6 cores, 7 min): held (grid offset 2.04e-4 against 2.20e-4). R2 at M/12
-  (D-20261205-162551-a00a5dd, 3 cores) started 08:26 PST; read in this session if it ends, else by the next one.
+  (D-20261205-162551-a00a5dd, 3 cores, 30 min): held (2.05e-4 against 2.22e-4; reproduction 4.1e-7); figure
+  D-20261205-165659-f19f26e looked at; g3/amend entry 25: the finder grid is not a candidate; R3 not needed.
 - Card memory of every card run from the log footers (gpumem_read.py, D-20261205-161441-3a3bfd8, figure looked at):
   above 38 GB only G-12u, G-12u-e1 and the T-16u timing; Delta table in STATUS.md (G-16u fits no single Delta card).
 - stage/G3/OPEN.md rewritten (claim by claim; G3 waits on no card run); REVIEW-wave3 section 31; DISK.md batch 77;
@@ -787,4 +788,4 @@ open: q0159 and q0161 waiting; A2's reader; Claim N probes; note figures in the 
   to a partial verifier).
 - No new card entry (OPEN.md names no card run G3 waits for). First submission of the reader refused (production
   needs --preregistered; trap 34) and resubmitted; one OPEN.md header written 5 min ahead of the clock, corrected.
-open: R2 at M/12 read; A2's per-particle reader; Claim N probes; note text and figures; package and verifier.
+open: A2's per-particle reader; Claim N probes; note text and figures; package and verifier.

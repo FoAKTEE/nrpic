@@ -9,24 +9,18 @@ the M/12 gauge member read NEITHER (entry 24). What G3 lacks is processor work o
 Owner D-bh-dress, branch `track/D-bh-dress`, worktree `wt/D-bh-dress`.
 
 Run next: `cd /data/haiyangw/nrpic/wt/D-bh-dress && git merge --no-edit main && harness/bin/nrpic-ctx inbox &&
-  git status --short && harness/bin/nrpic-run status D-20261205-162551-a00a5dd && squeue -u $USER`
+  git status --short && squeue -u $USER`
 
-Files to read first: `STATUS.md` (with the Delta table); `stage/G3/OPEN.md`; `g3/amend/JOURNAL.md` entries 22-24;
+Files to read first: `STATUS.md` (with the Delta table); `stage/G3/OPEN.md`; `g3/amend/JOURNAL.md` entries 22-25;
 the answer of orch to outbox `20261205T163038Z__to-orch__g3-16n-and-gauge-m12-read.md` (partial verifier for Claim G?).
 
-## Local run possibly still going at the end of batch 77
+## Local runs
 
-- R2 at M/12: D-20261205-162551-a00a5dd (polish_probe.py on g3g12ue1.00026 = 400 M of G-12u-e1, grids A16/A32/A48,
-  3 jobs x 1 thread, started 08:26 PST). Output `scratch/D-bh-dress/D-20261205-162551-a00a5dd/r2e12/probes.json`.
-  If its manifest says completed, read it against entry 23: (A48 - A16)/M_AH in [1.5e-4, 3e-4] and within 5e-5 of
-  G-12u's 2.22e-4 (entry 17: G-12u A16 1.4906834150, A48 1.4910139520); refuted if it differs by more than 1e-4.
-  Reproduction: G-12u-e1 has its own search at 400.0 M (summary): the A16 probe should agree within 5e-6. Write entry 25.
-  If it is still "running" with no process left, close it with `nrpic-run finish <id> --status failed` and rerun.
+None running. R2 at M/12 (D-20261205-162551-a00a5dd) ended and was read (g3/amend entry 25: held; R3 not needed).
 
 ## What waits, in order
 
-1. Entry 25 (R2 at M/12). R3 (the 200 M slices g3g8e1.00009, g3g12ue1.00013, g3g8.00016, g3g12u.00013, twelve probes,
-   about 1.5 hours on 6 cores) only if R2 at M/12 leaves the finder open as a candidate.
+1. (Done: R2 at both meshes, entries 24-25; the finder grid is not a candidate; R3 is not needed.)
 2. A2's per-particle reader (SCOPE_G3 A2, A4 S4): dtau_p = tau_p - tau_LTB(R_p; R0_p) per particle of a snapshot,
    areal radius from the z4c slice at the same time; map test on t = 0 data; then D1* = twice FN4's largest |median
    dtau| on G2's snapshots (FK, FN4, FNQ, FL16 to 190 M; prediction P-A2, g3/amend entry 4), committed before any G3
@@ -43,7 +37,8 @@ card-hours, to measure card run-to-run scatter (the third candidate of entry 22)
 
 - Closed q0159 G-8-16N (D-20261203-023747-73b83c7) and q0161 G-12u-e1 (D-20261203-222421-27e4f97); read both with
   g4r_read.py (D-20261205-162620-187076f): G3-G4 holds as written; the M/12 gauge leg reads NEITHER.
-- R2 at M/8 held (D-20261205-160825-465898a). Card-memory reading of all card runs (D-20261205-161441-3a3bfd8).
+- R2 held at M/8 (D-20261205-160825-465898a) and M/12 (D-20261205-162551-a00a5dd; figure D-20261205-165659-f19f26e).
+  Card-memory reading of all card runs (D-20261205-161441-3a3bfd8).
 - OPEN.md, STATUS (Delta table), REVIEW-wave3 section 31, DISK.md, RISKS (R35, R37 closed, R38, R39), outbox to orch.
 
 ## Traps (kept; new ones marked)

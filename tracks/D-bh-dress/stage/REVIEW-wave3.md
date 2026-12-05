@@ -765,7 +765,7 @@ predictions of entries 19, 21 and 22 were written before the runs. Figures looke
 | G-12u-e1 D-20261203-222421-27e4f97 (q0161, core-v0.9, jobs 6167..6232) | card chain, 8.43 card-h | run items held; radius ratio 0.481 held; G3-G1 holds (-0.03..+0.05 %) but entry 22's band failed (below); G3-G5 holds; r per window: NEITHER (Delta_12 opposite in sign to Delta_8 in 6/6 windows, median r -0.66); readings A and B refuted, my expectation A failed; mass difference 300-400 M -2.9e-4, outside both predicted bands |
 | reader D-20261205-162620-187076f | processors, 1 core | the read above; its Delta_8 reproduces entry 22's table (entry 20) to the printed digits |
 | R2 at M/8 D-20261205-160825-465898a | processors, 6 cores, 7 min | held: (A48 - A16)/M_AH 2.04e-4 against 2.20e-4 for G-8 |
-| R2 at M/12 (started 08:26 PST) | processors, 3 cores | not read in this section (entry 25 / next session) |
+| R2 at M/12 D-20261205-162551-a00a5dd, figure D-20261205-165659-f19f26e | processors, 3 cores, 30 min | held (2.05e-4 against 2.22e-4; reproduction 4.1e-7); R3 not needed (entry 25) |
 | card memory D-20261205-161441-3a3bfd8 | processors, 1 core | three runs above 38 GB: G-12u, G-12u-e1 (69-70 GiB), timing T-16u (failed allocation at 74.4 GiB) |
 
 Confirmed from the artefacts: the particle leg converges at M/8 (the N to 4N step of the window means is three times

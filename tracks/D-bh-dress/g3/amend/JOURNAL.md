@@ -765,3 +765,19 @@ A16 1.494148672, A32 1.494424941, A48 1.494453638; (A48 - A16)/M_AH = +2.04e-4 a
 (entry 17): in [1.5e-4, 3e-4] and 1.6e-5 apart (bound 5e-5): HELD at M/8; (A48 - A32) = 2.9e-5, below a third of
 (A32 - A16) = 2.76e-4: HELD. The finder's angular grid moves M_AH(e1) - M_AH(G-8) by 2.4e-5 of 2.0e-3: not a candidate
 at M/8. The M/12 half (g3g12ue1.00026, run started 08:26 PST) is read in entry 25 or by the next session.
+
+## Entry 25 (2026-12-05 08:57 PST, lead of batch 77): outcome of R2 at M/12; the finder grid is not a candidate at either mesh
+
+R2 at M/12: run D-20261205-162551-a00a5dd (g3g12ue1.00026 = 400.0 M by header; v0.10 threaded build, 3 jobs x 1
+thread, 29-30 min each; every probe found, exit 0): A16 1.490457959, A32 1.490736182, A48 1.490764222. Figure and
+table: r2_fig.py, run D-20261205-165659-f19f26e (`r2_fig.png` looked at: the two e1 curves lie on each other, as do
+the two base-gauge curves). Against entry 23:
+- (A48 - A16)/M_AH = 2.054e-4, in [1.5e-4, 3e-4]; G-12u's 2.217e-4 differs by 1.6e-5 (bound 5e-5): HELD. At M/8 the
+  same difference is 1.6e-5 (entry 24): the e1 offset is smaller by the same 1.6e-5 at both meshes.
+- (A48 - A32) = 2.8e-5, below a third of (A32 - A16) = 2.78e-4: HELD.
+- Reproduction: the run's own search at 400.0 M gave 1.4904575459 (g4r_read); the A16 probe 1.4904579588: 4.1e-7
+  (bound 5e-6): HELD.
+Consequence: on the converged grid the gauge differences of the horizon mass change by -1.6e-5 x M_AH = -2.4e-5 at
+both meshes, against +2.0e-3 (M/8) and -2.9e-4 (M/12): the finder's angular truncation is not a candidate for the
+gauge difference. R3 (200 M) is not run: entry 23 tied it to R2 leaving the finder open, and R2 closes it at 400 M on
+both meshes. Of entry 22's candidates the card scatter (not measured) and, added in entry 24, the removal moment remain.

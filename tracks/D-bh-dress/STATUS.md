@@ -9,18 +9,19 @@ headline:    The code reproduces the exact LTB growth law within +-0.5 % in ever
              3e-4, the 4N error about 1e-4. Gauge leg: FAILED as written (0072 item 4); the M/12 member reads
              NEITHER of entry 22's readings: the window-mean difference changes sign (+1e-3 at M/8,
              -4e-4..-8e-4 at M/12), the horizon-mass part falls from +2.0e-3 to -2.9e-4. Quoted as a
-             systematic of up to 1.0e-3. Finder grid not the cause at M/8 (R2, D-20261205-160825-465898a).
-last-result: g3/amend/JOURNAL.md entries 23-24; stage/G3/OPEN.md; REVIEW-wave3 section 31.
+             systematic of up to 1.0e-3. Finder grid not the cause at either mesh (R2: D-20261205-160825-465898a,
+             D-20261205-162551-a00a5dd, figure D-20261205-165659-f19f26e).
+last-result: g3/amend/JOURNAL.md entries 23-25; stage/G3/OPEN.md; REVIEW-wave3 section 31.
 failed:      entry 22's readings A and B and my expectation (A); its G3-G1 and mass-difference bands; entry
              19's ratio band [1.4, 3] (three windows above 3); OPEN.md header written 5 min ahead (fixed).
-next:        1. R2 at M/12 (probes of g3g12ue1.00026, running since 08:26 PST): read, entry 25
-             2. A2's per-particle reader (t = 0 map test, D1* from G2 snapshots), then G3-L1, Claim D and the
+next:        1. A2's per-particle reader (t = 0 map test, D1* from G2 snapshots), then G3-L1, Claim D and the
                 removal-moment split of the gauge leg on the six members (processors)
-             3. Claim N probes (ES-1L, V-1L at M/8 and M/16, 100-300 M); then note, package, verifier
+             2. Claim N probes (ES-1L, V-1L at M/8 and M/16, 100-300 M)
+             3. note text and figures (16N, M/12 gauge leg), then the G3 package and its verifier
 blockers:    none on cards; G3 waits on processor work only.
 needs:       orch: g3-16n-and-gauge-m12-read (outbox, info and one question: a partial verifier for Claim G).
 offers:      g3/amend/tools/g4r_read.py, gauge_read.py, legs_read.py, polish_probe.py, gpumem_read.py.
-budget:      G3: 60 card-hours; used 30.90 (sacct); queued 0. Processors this session: about 1.5 core-hours.
+budget:      G3: 60 card-hours; used 30.90 (sacct); queued 0. Processors this session: about 2.5 core-hours.
 card jobs:   none queued or running.
 disk:        +71.1 GB this batch (DISK.md); nothing deleted.
 
