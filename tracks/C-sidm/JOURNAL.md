@@ -2715,3 +2715,32 @@ Q52B (stable to 800 M: no found search, alpha_min > 0.3, 20 M block means of alp
   24 of the scan, 0.1 to 4 M) [JUDGEMENT, 85 per cent]. Refuted: any trapped round sphere, or a found
   surface on either grid (then a horizon the in-run finder missed exists at 800 M and Q52B's "no found
   search" is not a fate).
+
+## 2026-12-05T16:14Z  batch 77: outcomes Q52B (HOLDS), OF52B (holds), Q52B-CD (holds but for one block), Q52B-FL (holds)
+
+q0155 = run C-20261203-024021-8922c3a (G3M16-52, 0.52 on mesh B, N = 1e6): chain DONE at tlim 800 M in 11 jobs
+(6136 to 6220). Its close (`nrpic-run finish`, started 16:03Z) was still hashing when the readers ran; they read
+the history and status files the chain had finished writing at 2026-12-04 15:31Z (the same deviation as batch 71,
+noted). Readers: g3a_read.py C-20261205-161012-6da7ff3 (fig_g3a.png looked at: B-52's lapse minimum flat at
+0.64-0.66 to 800 M; its central-lapse block means swing within +-0.016 with a period of about 500 M, like A-52's;
+panel d's legend says "no horizon to 600 M" for B-52, a fixed string of the reader, the run went to 800 M);
+cd_read.py C-20261205-161024-3e2472f (fig_cd.png looked at); offline horizon C-20261205-160519-1237419 with
+of_grid_fig.py C-20261205-160957-aef541e (fig_of_grid.png looked at); a smaller run of the particle files below.
+- Q52B HOLDS: 400 searches 0 to 798 M, none found (all "mean radius negative"); alpha_min >= 0.6416 (at 637.25 M);
+  20 M block means of alpha_c - alpha_c(0) in [-0.0160, +0.0094] (bound +-0.04), turned back. Q52B.2 not
+  applicable. With this run mesh B's bracket is (0.52, 0.56) at 800 M, and it overlaps A's (0.56, 0.60) only at
+  the point 0.56; by scope 0g and decision 0082 neither bracket is a converged threshold (the fates of members past
+  the binding-energy maximum 0.5404 move with particles per cell). The 0.52 member lies below the maximum and is
+  stable on both meshes: the test of decision 0082 item 1(a) ("a stable member stays stable") HOLDS on mesh B at
+  N = 1e6 (1.6 particles per central M/16 cell) to 800 M.
+- OF52B HOLDS: case a at 800 M: not found, reason 4 (as the in-run rows); g32 (ntheta 33) and g32n65 (ntheta 65):
+  not found, reason 8, "no round sphere of the start scan has a negative expansion integral" (the scan's outer
+  sphere, r = 4 M, area mass 2.4639 and 2.4640, is a round sphere, not a horizon). No trapped surface at 800 M.
+- Q52B-CD HOLDS except one block: B-52 / A-52 central energy density block means 1.013, 1.018, 1.034, 1.011, 1.047,
+  1.043, 1.062, 1.075 at 10 to 150 M (the 70 M block, +1.1 per cent, lies below the stated 2 per cent lower edge),
+  then 1.064, 1.087, 1.103, 1.100, 1.104, 1.091, 1.078 to 290 M: no run-away (maximum 1.104 at 250 M, falling
+  after it). The refutation (within 1 per cent to 150 M, or above 1.3) is not met. Scatter ratio 2.58 (predicted
+  1.8-3.5). Reading [JUDGEMENT]: on B the 0.52 centre settles about 10 per cent denser than on A, as the 0.56
+  centre did before it ran away; below the binding-energy maximum the excess saturates.
+- Q52B-FL HOLDS: |int E_filtered / int E - 1| at most 2.92e-4 over 0-800 M (at 578 M; A-52 1.73e-4), never above
+  3e-4 (B-56 before its collapse 2.34e-4).
