@@ -45,8 +45,8 @@ nx3       = 8
 refinement          = adaptive
 num_levels          = 4
 max_nmb_per_rank    = 1000
-ncycle_check        = 2
-refinement_interval = 4
+ncycle_check        = 1
+refinement_interval = 2
 
 <amr_criterion0>
 method = user
@@ -66,7 +66,7 @@ stop_nonfinite = true
 <time>
 evolution  = dynamic
 integrator = rk4
-cfl_number = 0.02           # root step 0.03: the step resolves the expansion, not the cell
+cfl_number = 0.04           # root step 0.06: the step resolves the expansion, not the cell
 nlim       = -1
 tlim       = 1.0
 ndiag      = 10

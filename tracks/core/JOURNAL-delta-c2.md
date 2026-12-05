@@ -219,3 +219,67 @@ flag; I do not change that.
 **Deck change for the cases still to run (a6, the restart test, the card test):** none; the drift by
 dissipation is part of what the prediction must absorb, and 1e-6 per step is far inside the band. The
 clause "1e-12 on the root mesh" is dropped as wrong.
+
+## 2026-12-04 18:50 CST, entry 5: the two differing flags; predictions for the dynamic test (P-b), the restart (P-c) and unit case a6
+
+**The two flags of a1** (statement of entry 4, checked 18:41 with the extended `predict.py compare` on
+the registered output): the blocks are (level 3; 3, 22, 21) and (level 3; 7, 26, 21), mirror images
+about the dip. Predicted ratio 0.659996540, which is 3.5e-6 below the derefinement threshold
+1.1 x 0.6 = 0.66; the run has 0.660005527, 5.5e-6 above it. The statement held: both lie within 1e-4
+of the deciding threshold and on the other side of it. Neither flag changes the mesh (their siblings
+are not all flagged). Case a2 (ladder cut at 2): held at all 12 checks, no differing flag, 566 blocks.
+
+Also seen while reading another run: C1's start of the F6 deck with the renamed blocks
+(`orch-20261205-004458-9d282e7`) reports 1856 MeshBlocks, the number of entry 3, not 687. My own
+mesh-only run is under way.
+
+**P-b, the dynamic test** (`decks/dyn_dip.athinput`, `run_dyn.sh`; MPI executable, U on 2 ranks, A on
+8). Vacuum Kasner universe with exponents (0, 0, 1), K = -3 on the initial slice, zero shift,
+d_t alpha = -(1/3) alpha^2 K; box 72^3, root 48^3, blocks 8^3; initial lapse 1 - 0.25 exp(-r^2/(2 6^2))
+about (30.9, 38.7, 33.6). Where gradients do not matter every point keeps alpha/a_local = c, with
+a_local^2 = 1 + 2 c t, so alpha = c sqrt(1 + 2 c t) and the ratio at the dip falls from c towards
+c^(3/2). Gauge signals travel 0.17, 0.44, 0.81 by t = 0.26, 0.6, 1.0 against the width 6. Ladder
+0.9, 0.72, 0.70, hysteresis 0.05, check every cycle, `refinement_interval = 2`, `cfl_number = 0.04`
+(root step 0.06), to t = 1. Hand numbers (root cell nearest the dip c = 0.750858, box mean of c
+0.997721): ratio 0.75257 at t = 0, 0.72092 at 0.25, 0.70217 at 0.55, 0.70001 at 0.60, 0.68776 at 1.0;
+it passes 0.72 at t = 0.261 and 0.70 at t = 0.600 on root cells.
+- (U1) Uniform mesh against the closed form evaluated on the root cells (`dyn_analyse.py`):
+  |difference| below 1e-4 for t <= 0.3 and below 1e-3 to t = 1, U above the closed form (the Laplacian
+  of the lapse at a minimum drives K down there, which lets the lapse recover a little). Refuted by a
+  difference above 3e-3 anywhere: then the closed form or my reading of the gauge is wrong.
+- (A1) Level 1 exists from cycle 3 (flagged at the first check, refined when the blocks are 2 cycles
+  old). Level 2 is first listed at t = 0.285 (flagged at the check of t = 0.27; finer cells sit nearer
+  the minimum and lower the ratio by 5e-4, which moves the crossing from 0.261 to 0.255); window
+  0.27 to 0.32. Level 3 is first listed between t = 0.58 and 0.63 (crossing 0.600 on root cells, 0.017
+  earlier on level-2 cells, 0.007 later by the recovery). Refuted outside the windows.
+- (A2) No flicker: the number of MeshBlocks never falls, no group of eight is merged back, no block
+  location is created twice, over the whole run. Refuted by one such event.
+- (A3) 300 to 700 MeshBlocks at t = 1; the level-1 region is the root blocks within about 8 to 9 of
+  the dip (at most 12 of them), level 2 within about 2.9, level 3 within about 1.8.
+- (S1) Constraint norms (proper-volume rms of H and of M from the history file): A within a factor 3
+  of S (static levels over the boxes of A's final mesh, from t = 0) for t >= 0.7, in both. Refuted by
+  a factor above 3 either way at any record after t = 0.7.
+- (S2) A and S lie ABOVE U in rms H at t = 1: the dip is 4 root cells wide per sigma, the sixth-order
+  stencils leave about 1e-5 relative there, and level boundaries (prolongation of lower order) cost
+  more than that. A guess with a sign; refuted if A is below U at t = 1.
+
+**P-c, restart.** (c1, `run_rst_unit.sh`, serial, the unit deck with a restart file every cycle):
+restarts from the files of cycle 5 (between two regrids) and cycle 6 (written before the regrid of its
+cycle) give, at every later check, the MeshBlock sets and flags of the uninterrupted run and ratios
+within 1e-12; I expect the criterion's lines to be the same text but do not claim the last digit
+(the interface of the cosmology generator says values agree to rounding after a restart inside a
+stretch on a refined mesh). (c2, `run_dyn.sh R`) restart of A at t = 0.4 on the same ranks: the same
+schedule of mesh changes at the same cycles to t = 1, flags equal, ratios within 1e-10. Refuted by a
+mesh change at another cycle or a differing flag away from a threshold.
+
+**P-a6, minimum levels with the ladder** (`decks/unit_origin.athinput`; the combination the proposed F6
+variant uses). Box [-3, 3)^3, the same dip at the origin (a block corner on every level), static level 1
+over the 64 root blocks with |x_i| < 2, `radius_0_rad = 1.5`, `radius_0_reflevel = 1`, ladder 0.9, 0.75,
+0.6. By hand, before the predictor has run for this case: 664 blocks at cycles 1 and 2 (152 + 512);
+at cycle 2 the eight root blocks at the corners of the cube (nearest corner 1.73 from the origin, so
+not held by the radius, ratio above 0.99) are merged back, and 32 level-1 blocks (the 8 at the origin
+and the 24 sharing a face with them; nearest cell 0.533 < 0.583) go to level 2: 832 blocks at cycles 3
+and 4; at cycle 4 the 32 level-2 blocks nearest the origin (0.267 < 0.329) go to level 3: 1056 blocks
+(160, 416, 224, 256 on levels 0 to 3) from cycle 5 to 12, no change after. The 56 held root blocks keep
+their level-1 children although the ladder flags most of them for derefinement. Refuted by any other
+count. The block-by-block clause is that of entry 4.

@@ -23,6 +23,7 @@ ap.add_argument("--n", type=int, default=48)
 ap.add_argument("--box", type=float, nargs=2, default=(0.0, 72.0))
 ap.add_argument("--ladder", type=float, nargs="+", default=(0.9, 0.72, 0.70))
 ap.add_argument("--hyst", type=float, default=0.05)
+ap.add_argument("--adir", default=None, help="directory that holds U and A if not <out>")
 a = ap.parse_args()
 
 
@@ -42,9 +43,17 @@ def closed_form(t):
     return al.min()/al.mean(), al.mean()
 
 
+def where(case, name):
+    """<out>/<case>/<name>, or the same under --adir"""
+    p = os.path.join(a.out, case, name)
+    if not os.path.exists(p) and a.adir:
+        p = os.path.join(a.adir, case, name)
+    return p
+
+
 logs = {}
 for case in ("U", "A", "R"):
-    p = os.path.join(a.out, case, "athena.log")
+    p = where(case, "athena.log")
     if os.path.exists(p):
         logs[case] = read_log(p)
         print(f"{case}: {len(logs[case])} checks, last cycle {max(logs[case])}, "
@@ -124,7 +133,7 @@ if "A" in logs:
 # ---- constraint norms
 H = {}
 for case in ("U", "A", "S", "R"):
-    p = os.path.join(a.out, case, "dyn.z4c.hst")
+    p = where(case, "dyn.z4c.hst")
     if os.path.exists(p):
         H[case] = hst(p)
 if H:
