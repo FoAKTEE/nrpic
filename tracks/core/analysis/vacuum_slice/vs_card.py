@@ -143,7 +143,7 @@ def main():
     ax[0].set_xticks(range(len(FIELDS)))
     ax[0].set_xticklabels(FIELDS, rotation=90, fontsize=7)
     ax[0].set_ylabel("slice: D/Y (dashed: the bound)")
-    ax[1].set_xlabel("column of the last records (.sf.hst, then .sf.con.hst)")
+    ax[1].set_xlabel("column of the last records")
     ax[1].set_ylabel("end of the run: D/Y")
     fs.save(fig, os.path.join(a.out, "fig_vs_card"))
     print("VERDICT", "PASS" if ok else "FAIL")
