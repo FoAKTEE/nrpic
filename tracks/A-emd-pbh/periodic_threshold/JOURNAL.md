@@ -2734,3 +2734,16 @@ lateness measures, not part of the reference. Until the orchestrator or a second
 against the continuum is quoted as the bracket over A and B (B = 1.4695 at the cell centre, crunch 50.63-51.36):
 P0L 40.1-57.1 (A alone 46.7-57.1), P0K 44.6-55.4 (A 51.4-55.4), P0C 45.0-56.1 (A 51.9-56.1), P0S 30.8-41.3 (A
 37.0-41.3), P2p 0.0-11.9 (A 4.8-11.9) per cent (run A-20261205-161711-036e9f1, lateness_percent).
+
+### Smoke test, first half (run A-20261205-162138-0300b77, nlim = 1 members finished) and the entry of P2C-a - 08:31 PST
+- SC1 HOLDS: C8 (P2p's 8-ppc data, pcs uniform, P0C's deck on core/tracks-acf athena_cpu) exits 0; no refusal.
+- Cost (one core, nlim = 1, start-up plus one cycle, wall): K1 2:26, C1 3:00, K8 3:12, C8 7:40. The pcs surplus is 34 s
+  at 1 ppc and 268 s at 8 ppc: it scales with the particle count (x7.9 for x8 particles). On the card the pcs surplus at
+  1 ppc is 0.29 - 0.172 = 0.12 s per cycle (P0C against P0K); scaled by 8: P2C-a ~0.27 + 0.96 ~ 1.2 s per cycle
+  [ESTIMATE; the nlim = 6 members measure the per-cycle ratio]. A 56-minute job then makes ~2800 cycles and reaches
+  t ~ 21-31 (P2p: cycle 2000 at t = 17.0, dt 9.77e-3 after): it will be CUT long before PC1's window (55-62.5).
+- Amended before the entry (nothing has run on the card): PC1 cannot be judged by this job; it is judged only if the
+  orchestrator approves its continuation from its own restart files on the same executable (about 2.2 more card-hours
+  to t = 62.5, 3.2 to t = 92.5 [ESTIMATE]); asked in the outbox. PC2 is what this job can judge, at t = 10 and 20 (and
+  30 if reached). Restart files every 5 code units (~10 minutes of wall) so that a continuation loses little.
+- Entered: ONE job, priority 2, wall 1 hour, athena -t 00:56:00, list lists/spread_p2c.list.

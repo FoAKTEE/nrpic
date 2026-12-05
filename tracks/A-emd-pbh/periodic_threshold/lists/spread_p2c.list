@@ -1,0 +1,11 @@
+# periodic_threshold, batch 77: P2C-a, the single test approved by decision 0089 item 4 (the fresh reader's "best single
+# run"): P2p's 8-ppc data (A-20261201-172832-0d02a5e/P2p_mu0.3, 128^3 particles, one on the peak) on P0C's executable
+# (scratch/core/exe/core_tracks-acf/athena_gpu, sha256 606aa112...) and deck (inputs/peak_leak_pcs.athinput: pcs cloud,
+# uniform spread, deposit_adaptive, deposit_ppc 2), P0C's arguments: finder off, particle snapshots every 2.5, restart
+# every 5 code units (about every 10 minutes of wall at the measured cost), tlim 92.5. ONE job of one hour at
+# priority 2, not a chain; if the wall cuts it before its crossing it is
+# read in part (prediction PC2) and nothing is continued without a new ruling. The deposit_ppc = 16 variant is NOT
+# entered before this one is read. Predictions: periodic_threshold JOURNAL 2026-12-05 08:21 PST (PC1, PC2) and the
+# outcome of the smoke test A-20261205-162138-0300b77 (pcs at 8 ppc costs ~4.5x cic per cycle: the job is expected to
+# reach only t ~ 20-30 and to be read in part). Disk about 8 GB for this job; card memory about 10.8 GiB.
+P2C /data/haiyangw/nrpic/wt/A-emd-pbh/tracks/A-emd-pbh/periodic_threshold/inputs/peak_leak_pcs.athinput -t 00:56:00 problem/id_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261201-172832-0d02a5e/P2p_mu0.3/fields.bin particles/particle_file=/data/haiyangw/nrpic/scratch/A-emd-pbh/A-20261201-172832-0d02a5e/P2p_mu0.3/particles_track.nrp particles/traj_ntrack=317 particles/deposit_cap_spread=uniform time/tlim=92.5 particles/snap_dt=2.5 output7/dt=5.0 fastflow/start_time_0=1000.0
