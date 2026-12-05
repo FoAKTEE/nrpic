@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <iostream>
 #include <limits>
 #include <string>
@@ -149,6 +150,13 @@ struct EmriDiskParams {
   bool sink_2_enable;
   Real sink_2_radius;
   Real sink_2_rate;
+  int sink_2_mode;
+  bool sink_diag_enable;
+  bool radprof_enable;
+  int radprof_nbin;
+  Real radprof_rmin;
+  Real radprof_rmax;
+  int radprof_stride;
 
   // Dynamic AMR radii and target levels
   Real r_lev1;
@@ -676,6 +684,154 @@ void SetADMVariablesEmriDisk(MeshBlockPack *pmbp) {
 }
 
 //----------------------------------------------------------------------------------------
+//! Shared secondary sink accretion rate helper (mode=0: standard; mode=1: torque-free).
+//! Pass bdt > 0 for step-integrated update in source terms; bdt <= 0 for instantaneous rate.
+KOKKOS_INLINE_FUNCTION
+bool EvalSink2Rates(const EmriDiskParams &ed, const OrbitDualState &st,
+                    const Real x1v, const Real x2v,
+                    const Real g00, const Real g01, const Real g02,
+                    const Real g11, const Real g12, const Real g22,
+                    const Real alpha, const Real bx, const Real by, const Real bz,
+                    const Real rho, const Real ux, const Real uy, const Real uz,
+                    const Real press, const Real u_cov[3], const Real W,
+                    const Real vol, const Real gm1, const Real bdt,
+                    Real &dD, Real &dSx, Real &dSy, Real &dSz, Real &dTau,
+                    Real &vx_star, Real &vy_star) {
+  dD = 0.0;
+  dSx = 0.0;
+  dSy = 0.0;
+  dSz = 0.0;
+  dTau = 0.0;
+  vx_star = 0.0;
+  vy_star = 0.0;
+  if (!ed.sink_2_enable || st.m2.v <= 0.0 || ed.sink_2_radius <= 0.0) return false;
+  const Real dx2 = x1v - st.x2[0].v;
+  const Real dy2 = x2v - st.x2[1].v;
+  const Real r2 = sqrt(dx2 * dx2 + dy2 * dy2);
+  const Real rho_sink_floor = 10.0 * ed.dfloor;
+  if (r2 >= ed.sink_2_radius || rho <= rho_sink_floor) return false;
+
+  const Real qrad = r2 / ed.sink_2_radius;
+  const Real w_s = (1.0 - qrad * qrad) * (1.0 - qrad * qrad);
+  const Real g_sink = ed.sink_2_rate * ed.omega_orb * w_s;
+  const Real excess_frac = 1.0 - rho_sink_floor / rho;
+  Real fac = (bdt > 0.0) ? (excess_frac * (1.0 - exp(-g_sink * bdt)))
+                         : (excess_frac * g_sink);
+  if (bdt > 0.0 && ed.sink_2_mode == 1) {
+    fac = fmin(fac, 0.5 * excess_frac);
+  }
+
+  const Real vx = alpha * ux / W - bx;
+  const Real vy = alpha * uy / W - by;
+  const Real vz = alpha * uz / W - bz;
+  Real vx_s = vx, vy_s = vy, vz_s = vz;
+  Real u_cov_s[3] = {u_cov[0], u_cov[1], u_cov[2]};
+  Real W_s = W;
+
+  if (ed.sink_2_mode == 1 && r2 > 1.0e-12) {
+    const Real phix = -dy2 / r2;
+    const Real phiy = dx2 / r2;
+    const Real dvphi = (vx - st.v2[0].v) * phix + (vy - st.v2[1].v) * phiy;
+    vx_s = vx - dvphi * phix;
+    vy_s = vy - dvphi * phiy;
+    vz_s = vz;
+
+    const Real ialp = 1.0 / fmax(alpha, 1.0e-12);
+    Real vbx = (vx_s + bx) * ialp;
+    Real vby = (vy_s + by) * ialp;
+    Real vbz = (vz_s + bz) * ialp;
+    Real vb2 = g00 * vbx * vbx + 2.0 * g01 * vbx * vby + 2.0 * g02 * vbx * vbz +
+               g11 * vby * vby + 2.0 * g12 * vby * vbz + g22 * vbz * vbz;
+    if (vb2 > 0.90) {
+      const Real scl = sqrt(0.90 / vb2);
+      vbx *= scl;
+      vby *= scl;
+      vbz *= scl;
+      vb2 = 0.90;
+    }
+    W_s = 1.0 / sqrt(fmax(1.0 - vb2, 1.0e-6));
+    const Real utx = W_s * vbx;
+    const Real uty = W_s * vby;
+    const Real utz = W_s * vbz;
+    u_cov_s[0] = g00 * utx + g01 * uty + g02 * utz;
+    u_cov_s[1] = g01 * utx + g11 * uty + g12 * utz;
+    u_cov_s[2] = g02 * utx + g12 * uty + g22 * utz;
+  }
+
+  const Real h_cur = 1.0 + (ed.gamma_adi / gm1) * (press / fmax(rho, 1.0e-30));
+  dD = vol * fac * rho * W;
+  dSx = dD * h_cur * u_cov_s[0];
+  dSy = dD * h_cur * u_cov_s[1];
+  dSz = dD * h_cur * u_cov_s[2];
+  dTau = dD * (h_cur * W_s - 1.0) - vol * fac * press;
+  vx_star = vx_s;
+  vy_star = vy_s;
+  return true;
+}
+
+//----------------------------------------------------------------------------------------
+//! Shared GR + Newtonian gravitational force and torque densities from secondary h^{(2)}.
+KOKKOS_INLINE_FUNCTION
+void EvalGRGravForce2(const EmriDiskParams &ed, const OrbitDualState &st,
+                      const Real x1v, const Real x2v,
+                      const Real sdetg, const Real alpha,
+                      const Real bx, const Real by, const Real bz,
+                      const Real uxx, const Real uxy, const Real uxz,
+                      const Real uyy, const Real uyz, const Real uzz,
+                      const Real rho, const Real ux, const Real uy, const Real uz,
+                      const Real press, const Real W, const Real h_ent,
+                      Real &fx_gas, Real &fy_gas,
+                      Real &dT_bh2, Real &dT_gas_extract, Real &dT_newt) {
+  fx_gas = 0.0;
+  fy_gas = 0.0;
+  dT_bh2 = 0.0;
+  dT_gas_extract = 0.0;
+  dT_newt = 0.0;
+  if (st.m2.v <= 0.0) return;
+
+  const Real u0 = W / alpha;
+  const Real u4[4] = {u0, ux - u0 * bx, uy - u0 * by, uz - u0 * bz};
+  const Real ialp2 = 1.0 / (alpha * alpha);
+  const Real gu[4][4] = {
+    {-ialp2, bx * ialp2, by * ialp2, bz * ialp2},
+    {bx * ialp2, uxx - bx * bx * ialp2, uxy - bx * by * ialp2, uxz - bx * bz * ialp2},
+    {by * ialp2, uxy - by * bx * ialp2, uyy - by * by * ialp2, uyz - by * bz * ialp2},
+    {bz * ialp2, uxz - bz * bx * ialp2, uyz - bz * by * ialp2, uzz - bz * bz * ialp2}
+  };
+  const Real rhoh_loc = rho * h_ent;
+  Real T4[4][4];
+  for (int mu = 0; mu < 4; ++mu) {
+    for (int nu = mu; nu < 4; ++nu) {
+      const Real tv = rhoh_loc * u4[mu] * u4[nu] + press * gu[mu][nu];
+      T4[mu][nu] = tv;
+      T4[nu][mu] = tv;
+    }
+  }
+
+  Dual4 h2[4][4], r_ks2;
+  EvalSoftIsoPert(st.x2, st.v2, st.m2, ed.soft_2, x1v, x2v, 0.0, h2, r_ks2);
+
+  const Real vol4 = 0.5 * alpha * sdetg;
+  for (int mu = 0; mu < 4; ++mu) {
+    for (int nu = 0; nu < 4; ++nu) {
+      fx_gas += vol4 * T4[mu][nu] * h2[mu][nu].dx;
+      fy_gas += vol4 * T4[mu][nu] * h2[mu][nu].dy;
+    }
+  }
+
+  dT_bh2 = -(st.x2[0].v * fy_gas - st.x2[1].v * fx_gas);
+  dT_gas_extract = -(x1v * fy_gas - x2v * fx_gas);
+
+  const Real dx2 = x1v - st.x2[0].v;
+  const Real dy2 = x2v - st.x2[1].v;
+  const Real r2 = sqrt(dx2 * dx2 + dy2 * dy2);
+  const Real r_soft2 = sqrt(r2 * r2 + ed.soft_2 * ed.soft_2);
+  const Real D_cons = sdetg * rho * W;
+  dT_newt = D_cons * st.m2.v * (st.x2[0].v * x2v - st.x2[1].v * x1v) /
+            (r_soft2 * r_soft2 * r_soft2);
+}
+
+//----------------------------------------------------------------------------------------
 //! User source terms: covariant beta-cooling, outer wave-damping sponge, optional sink_2.
 void EmriDisk2DSrcTerms(Mesh *pm, const Real bdt) {
   if (bdt <= 0.0) return;
@@ -793,29 +949,21 @@ void EmriDisk2DSrcTerms(Mesh *pm, const Real bdt) {
       u0(m, IEN, k, j, i) -= vol * rel_fac * (tau_cur - tau_eq);
     }
 
-    // 3. Optional secondary sink accretion (drains excess mass/momentum/energy at fixed (u_tilde, T))
+    // 3. Optional secondary sink accretion (mode=0: standard; mode=1: torque-free)
     if (ed.sink_2_enable && st.m2.v > 0.0 && ed.sink_2_radius > 0.0) {
-      const Real dx2 = x1v - st.x2[0].v;
-      const Real dy2 = x2v - st.x2[1].v;
-      const Real r2 = sqrt(dx2 * dx2 + dy2 * dy2);
-      const Real rho_sink_floor = 10.0 * ed.dfloor;
-      if (r2 < ed.sink_2_radius && rho > rho_sink_floor) {
-        const Real qrad = r2 / ed.sink_2_radius;
-        const Real w_s = (1.0 - qrad * qrad) * (1.0 - qrad * qrad);
-        const Real g_sink = ed.sink_2_rate * ed.omega_orb * w_s;
-        const Real excess_frac = 1.0 - rho_sink_floor / rho;
-        const Real d_frac = excess_frac * (1.0 - exp(-g_sink * bdt));
-
-        const Real h_cur = 1.0 + (ed.gamma_adi / gm1) * (press / fmax(rho, 1.0e-30));
-        const Real D_cur = rho * W;
-        const Real rhohW_cur = rho * h_cur * W;
-        const Real tau_cur = rhohW_cur * W - press - D_cur;
-
-        u0(m, IDN, k, j, i) -= vol * d_frac * D_cur;
-        u0(m, IM1, k, j, i) -= vol * d_frac * rhohW_cur * u_cov[0];
-        u0(m, IM2, k, j, i) -= vol * d_frac * rhohW_cur * u_cov[1];
-        u0(m, IM3, k, j, i) -= vol * d_frac * rhohW_cur * u_cov[2];
-        u0(m, IEN, k, j, i) -= vol * d_frac * tau_cur;
+      const Real bx_loc = adm.beta_u(m, 0, k, j, i);
+      const Real by_loc = adm.beta_u(m, 1, k, j, i);
+      const Real bz_loc = adm.beta_u(m, 2, k, j, i);
+      Real dD_s, dSx_s, dSy_s, dSz_s, dTau_s, vxs_dummy, vys_dummy;
+      if (EvalSink2Rates(ed, st, x1v, x2v, g00, g01, g02, g11, g12, g22,
+                         alpha, bx_loc, by_loc, bz_loc, rho, ux, uy, uz, press,
+                         u_cov, W, vol, gm1, bdt,
+                         dD_s, dSx_s, dSy_s, dSz_s, dTau_s, vxs_dummy, vys_dummy)) {
+        u0(m, IDN, k, j, i) -= dD_s;
+        u0(m, IM1, k, j, i) -= dSx_s;
+        u0(m, IM2, k, j, i) -= dSy_s;
+        u0(m, IM3, k, j, i) -= dSz_s;
+        u0(m, IEN, k, j, i) -= dTau_s;
       }
     }
 
@@ -1016,6 +1164,440 @@ void EmriDisk2DRefinement(MeshBlockPack *pmbp) {
 
   refine_flag.template modify<HostMemSpace>();
   refine_flag.template sync<DevExeSpace>();
+}
+
+//----------------------------------------------------------------------------------------
+//! Optional extended diagnostics: Newtonian + GR gravitational & accretion torques
+//! (emri_disk.sink_diag.hst) and radial angular momentum profiles (emri_disk.radprof.dat).
+void EmriDisk2DSinkDiagAndRadProf(Mesh *pm, const OrbitDualState &st,
+                                  const array_sum::GlobalSum &base_sum) {
+  const EmriDiskParams ed = g_ed;
+  if (!ed.sink_diag_enable && !ed.radprof_enable) return;
+
+  MeshBlockPack *pmbp = pm->pmb_pack;
+  auto &indcs = pm->mb_indcs;
+  const int is = indcs.is, ie = indcs.ie, nx1 = indcs.nx1;
+  const int js = indcs.js, je = indcs.je, nx2 = indcs.nx2;
+  const int ks = indcs.ks, ke = indcs.ke, nx3 = indcs.nx3;
+  const int nmb = pmbp->nmb_thispack;
+  const int nmkji = nmb * nx3 * nx2 * nx1;
+  const int nkji = nx3 * nx2 * nx1;
+  const int nji = nx2 * nx1;
+
+  auto &size = pmbp->pmb->mb_size;
+  auto &w0 = pmbp->pmhd->w0;
+  auto &adm = pmbp->padm->adm;
+  auto exc_floor = pmbp->pcoord->excision_floor;
+  const bool check_exc = pmbp->pcoord->coord_data.bh_excise;
+  const Real gm1 = ed.gamma_adi - 1.0;
+
+  // 1. Extended scalar sink + Newtonian/GR torque diagnostics
+  if (ed.sink_diag_enable) {
+    Real base_glob[NREDUCTION_VARIABLES];
+    for (int n = 0; n < NREDUCTION_VARIABLES; ++n) {
+      base_glob[n] = base_sum.the_array[n];
+    }
+
+    array_sum::GlobalSum sink_sum;
+    Kokkos::parallel_reduce("emri_disk_sink_diag", Kokkos::RangePolicy<>(DevExeSpace(), 0, nmkji),
+    KOKKOS_LAMBDA(const int &idx, array_sum::GlobalSum &lsum) {
+      const int m = idx / nkji;
+      const int k = (idx - m * nkji) / nji + ks;
+      const int j = (idx - m * nkji - (k - ks) * nji) / nx1 + js;
+      const int i = (idx - m * nkji - (k - ks) * nji - (j - js) * nx1) + is;
+
+      array_sum::GlobalSum v;
+      for (int n = 0; n < NREDUCTION_VARIABLES; ++n) {
+        v.the_array[n] = 0.0;
+      }
+
+      if (check_exc && exc_floor(m, k, j, i)) {
+        lsum += v;
+        return;
+      }
+
+      const Real x1v = CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max);
+      const Real x2v = CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max);
+      const Real dA = size.d_view(m).dx1 * size.d_view(m).dx2;
+      const Real r_cyl = sqrt(x1v * x1v + x2v * x2v);
+      const Real dx1 = x1v - st.x1[0].v;
+      const Real dy1 = x2v - st.x1[1].v;
+      const Real r1 = sqrt(dx1 * dx1 + dy1 * dy1);
+      if (r1 <= 2.0 * st.m1.v || r_cyl >= ed.r_damp) {
+        lsum += v;
+        return;
+      }
+
+      const Real dx2 = x1v - st.x2[0].v;
+      const Real dy2 = x2v - st.x2[1].v;
+      const Real r2 = sqrt(dx2 * dx2 + dy2 * dy2);
+
+      const Real g00 = adm.g_dd(m, 0, 0, k, j, i);
+      const Real g01 = adm.g_dd(m, 0, 1, k, j, i);
+      const Real g02 = adm.g_dd(m, 0, 2, k, j, i);
+      const Real g11 = adm.g_dd(m, 1, 1, k, j, i);
+      const Real g12 = adm.g_dd(m, 1, 2, k, j, i);
+      const Real g22 = adm.g_dd(m, 2, 2, k, j, i);
+      const Real detg = adm::SpatialDet(g00, g01, g02, g11, g12, g22);
+      const Real sdetg = sqrt(fmax(detg, 1.0e-30));
+      const Real alpha = adm.alpha(m, k, j, i);
+      const Real bx = adm.beta_u(m, 0, k, j, i);
+      const Real by = adm.beta_u(m, 1, k, j, i);
+      const Real bz = adm.beta_u(m, 2, k, j, i);
+
+      Real uxx, uxy, uxz, uyy, uyz, uzz;
+      adm::SpatialInv(1.0 / fmax(detg, 1.0e-30), g00, g01, g02, g11, g12, g22,
+                      &uxx, &uxy, &uxz, &uyy, &uyz, &uzz);
+
+      const Real rho = w0(m, IDN, k, j, i);
+      const Real ux = w0(m, IVX, k, j, i);
+      const Real uy = w0(m, IVY, k, j, i);
+      const Real uz = w0(m, IVZ, k, j, i);
+      const Real press = w0(m, IPR, k, j, i);
+      const Real u_cov[3] = {
+        g00 * ux + g01 * uy + g02 * uz,
+        g01 * ux + g11 * uy + g12 * uz,
+        g02 * ux + g12 * uy + g22 * uz
+      };
+      const Real W = sqrt(1.0 + fmax(ux * u_cov[0] + uy * u_cov[1] + uz * u_cov[2], 0.0));
+      const Real h_ent = 1.0 + (ed.gamma_adi / gm1) * (press / fmax(rho, 1.0e-30));
+      const Real D_cons = sdetg * rho * W;
+
+      if (st.m2.v > 0.0) {
+        Real fx_gas, fy_gas, dT_bh2, dT_gas_ex, dT_newt_a;
+        EvalGRGravForce2(ed, st, x1v, x2v, sdetg, alpha, bx, by, bz,
+                         uxx, uxy, uxz, uyy, uyz, uzz,
+                         rho, ux, uy, uz, press, W, h_ent,
+                         fx_gas, fy_gas, dT_bh2, dT_gas_ex, dT_newt_a);
+        const Real dT_newt = dT_newt_a * dA;
+        const Real r_cut = fmax(0.5 * ed.r_hill, 0.25 * ed.h_over_r * ed.r_orb);
+        const Real w_cut = 1.0 - exp(-(r2 * r2) / (r_cut * r_cut));
+        v.the_array[0] = dT_newt * w_cut;
+        if (r2 > 0.5 * ed.r_hill) {
+          if (r_cyl < ed.r_orb) {
+            v.the_array[1] = dT_newt;
+          } else {
+            v.the_array[2] = dT_newt;
+          }
+        }
+        v.the_array[12] = dT_gas_ex * dA;
+
+        if (ed.sink_2_radius > 0.0 && r2 < ed.sink_2_radius) {
+          v.the_array[11] = D_cons * dA;
+        }
+
+        Real dD_s, dSx_s, dSy_s, dSz_s, dTau_s, vx_st, vy_st;
+        if (EvalSink2Rates(ed, st, x1v, x2v, g00, g01, g02, g11, g12, g22,
+                           alpha, bx, by, bz, rho, ux, uy, uz, press,
+                           u_cov, W, sdetg, gm1, -1.0,
+                           dD_s, dSx_s, dSy_s, dSz_s, dTau_s, vx_st, vy_st)) {
+          const Real v2x = st.v2[0].v;
+          const Real v2y = st.v2[1].v;
+          v.the_array[3] = dSx_s * dA;
+          v.the_array[4] = dSy_s * dA;
+          v.the_array[5] = (dx2 * (dSy_s - dD_s * v2y) - dy2 * (dSx_s - dD_s * v2x)) * dA;
+          v.the_array[6] = dD_s * vx_st * dA;
+          v.the_array[7] = dD_s * vy_st * dA;
+          v.the_array[8] = dD_s * (dx2 * (vy_st - v2y) - dy2 * (vx_st - v2x)) * dA;
+          v.the_array[9] = (x1v * dSy_s - x2v * dSx_s) * dA;
+          v.the_array[10] = dD_s * (x1v * vy_st - x2v * vx_st) * dA;
+          v.the_array[13] = dD_s * dA;
+        }
+      }
+
+      lsum += v;
+    }, Kokkos::Sum<array_sum::GlobalSum>(sink_sum));
+
+    Real rho_sink_max_loc = 0.0;
+    if (ed.sink_2_radius > 0.0 && st.m2.v > 0.0) {
+      Kokkos::parallel_reduce("emri_disk_sink_rmax", Kokkos::RangePolicy<>(DevExeSpace(), 0, nmkji),
+      KOKKOS_LAMBDA(const int &idx, Real &l_rmax) {
+        const int m = idx / nkji;
+        const int k = (idx - m * nkji) / nji + ks;
+        const int j = (idx - m * nkji - (k - ks) * nji) / nx1 + js;
+        const int i = (idx - m * nkji - (k - ks) * nji - (j - js) * nx1) + is;
+        if (check_exc && exc_floor(m, k, j, i)) return;
+        const Real x1v = CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max);
+        const Real x2v = CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max);
+        const Real dx2 = x1v - st.x2[0].v;
+        const Real dy2 = x2v - st.x2[1].v;
+        if (dx2 * dx2 + dy2 * dy2 < ed.sink_2_radius * ed.sink_2_radius) {
+          l_rmax = fmax(l_rmax, w0(m, IDN, k, j, i));
+        }
+      }, Kokkos::Max<Real>(rho_sink_max_loc));
+    }
+
+#if MPI_PARALLEL_ENABLED
+    MPI_Allreduce(MPI_IN_PLACE, base_glob, NREDUCTION_VARIABLES, MPI_ATHENA_REAL, MPI_SUM,
+                  MPI_COMM_WORLD);
+    MPI_Allreduce(MPI_IN_PLACE, sink_sum.the_array, NREDUCTION_VARIABLES, MPI_ATHENA_REAL, MPI_SUM,
+                  MPI_COMM_WORLD);
+    MPI_Allreduce(MPI_IN_PLACE, &rho_sink_max_loc, 1, MPI_ATHENA_REAL, MPI_MAX, MPI_COMM_WORLD);
+#endif
+
+    if (global_variable::my_rank == 0) {
+      const Real x2 = st.x2[0].v;
+      const Real y2 = st.x2[1].v;
+      const Real v2x = st.v2[0].v;
+      const Real v2y = st.v2[1].v;
+      const Real mdot2 = sink_sum.the_array[13];
+      const Real sdotx = sink_sum.the_array[3];
+      const Real sdoty = sink_sum.the_array[4];
+      const Real pdotx = sink_sum.the_array[6];
+      const Real pdoty = sink_sum.the_array[7];
+
+      const Real t_acc_orb_gr = x2 * sdoty - y2 * sdotx;
+      const Real t_acc_exc_gr = x2 * (sdoty - mdot2 * v2y) - y2 * (sdotx - mdot2 * v2x);
+      const Real t_acc_spin_gr = sink_sum.the_array[5];
+      const Real t_acc_orb_newt = x2 * pdoty - y2 * pdotx;
+      const Real t_acc_exc_newt = x2 * (pdoty - mdot2 * v2y) - y2 * (pdotx - mdot2 * v2x);
+      const Real t_acc_spin_newt = sink_sum.the_array[8];
+
+      FILE *fp = std::fopen("emri_disk.sink_diag.hst", "a");
+      if (fp != nullptr) {
+        if (std::ftell(fp) == 0) {
+          std::fprintf(
+              fp,
+              "# EMRI 2D extended sink + Newtonian/GR torque diagnostics (sink_2_mode=%d)\n"
+              "# [1]=time [2]=dt [3]=Mdot_bh1 [4]=Mdot_sink2 [5]=T_grav_tot [6]=T_grav_cut "
+              "[7]=T_newt_tot [8]=T_newt_cut [9]=T_newt_in [10]=T_newt_out "
+              "[11]=T_acc_orb_gr [12]=T_acc_exc_gr [13]=T_acc_spin_gr "
+              "[14]=T_acc_orb_newt [15]=T_acc_exc_newt [16]=T_acc_spin_newt "
+              "[17]=T_sink_tot_gr [18]=T_sink_tot_newt [19]=M_sink_zone "
+              "[20]=M_hill [21]=rho_sink_max\n",
+              ed.sink_2_mode);
+        }
+        std::fprintf(
+            fp,
+            "%20.15e %20.15e %20.15e %20.15e %20.15e %20.15e "
+            "%20.15e %20.15e %20.15e %20.15e "
+            "%20.15e %20.15e %20.15e "
+            "%20.15e %20.15e %20.15e "
+            "%20.15e %20.15e %20.15e %20.15e %20.15e\n",
+            pm->time, pm->dt, base_glob[4], mdot2, base_glob[6], base_glob[9],
+            base_glob[10], sink_sum.the_array[0], sink_sum.the_array[1], sink_sum.the_array[2],
+            t_acc_orb_gr, t_acc_exc_gr, t_acc_spin_gr,
+            t_acc_orb_newt, t_acc_exc_newt, t_acc_spin_newt,
+            sink_sum.the_array[9], sink_sum.the_array[10], sink_sum.the_array[11],
+            base_glob[2], rho_sink_max_loc);
+        std::fclose(fp);
+      }
+    }
+  }
+
+  // 2. Radial angular momentum & mass flux profiles (emri_disk.radprof.dat)
+  if (ed.radprof_enable) {
+    static int radprof_call_count = 0;
+    const int stride = (ed.radprof_stride > 0) ? ed.radprof_stride : 1;
+    const bool do_radprof = (radprof_call_count % stride) == 0;
+    radprof_call_count++;
+    if (do_radprof) {
+      const int nbin = (ed.radprof_nbin >= 8) ? ed.radprof_nbin : 160;
+      const Real rmin = ed.radprof_rmin;
+      const Real rmax = (ed.radprof_rmax > rmin) ? ed.radprof_rmax : ed.r_damp;
+      const Real dlnr = log(rmax / rmin) / static_cast<Real>(nbin);
+
+      Kokkos::View<Real *[12], DevExeSpace> d_prof("emri_radprof", nbin);
+      Kokkos::deep_copy(d_prof, 0.0);
+
+      par_for("emri_disk_radprof", DevExeSpace(), 0, nmb - 1, ks, ke, js, je, is, ie,
+      KOKKOS_LAMBDA(const int m, const int k, const int j, const int i) {
+        if (check_exc && exc_floor(m, k, j, i)) return;
+        const Real x1v = CellCenterX(i - is, nx1, size.d_view(m).x1min, size.d_view(m).x1max);
+        const Real x2v = CellCenterX(j - js, nx2, size.d_view(m).x2min, size.d_view(m).x2max);
+        const Real r_cyl = sqrt(x1v * x1v + x2v * x2v);
+        if (r_cyl < rmin || r_cyl >= rmax) return;
+        const Real dx1 = x1v - st.x1[0].v;
+        const Real dy1 = x2v - st.x1[1].v;
+        const Real r1 = sqrt(dx1 * dx1 + dy1 * dy1);
+        if (r1 <= 2.0 * st.m1.v) return;
+
+        int b = static_cast<int>(floor(log(r_cyl / rmin) / dlnr));
+        if (b < 0) b = 0;
+        if (b >= nbin) b = nbin - 1;
+
+        const Real dx1_c = size.d_view(m).dx1;
+        const Real dx2_c = size.d_view(m).dx2;
+        const Real dA = dx1_c * dx2_c;
+
+        const Real g00 = adm.g_dd(m, 0, 0, k, j, i);
+        const Real g01 = adm.g_dd(m, 0, 1, k, j, i);
+        const Real g02 = adm.g_dd(m, 0, 2, k, j, i);
+        const Real g11 = adm.g_dd(m, 1, 1, k, j, i);
+        const Real g12 = adm.g_dd(m, 1, 2, k, j, i);
+        const Real g22 = adm.g_dd(m, 2, 2, k, j, i);
+        const Real detg = adm::SpatialDet(g00, g01, g02, g11, g12, g22);
+        const Real sdetg = sqrt(fmax(detg, 1.0e-30));
+        const Real alpha = adm.alpha(m, k, j, i);
+        const Real bx = adm.beta_u(m, 0, k, j, i);
+        const Real by = adm.beta_u(m, 1, k, j, i);
+        const Real bz = adm.beta_u(m, 2, k, j, i);
+
+        Real uxx, uxy, uxz, uyy, uyz, uzz;
+        adm::SpatialInv(1.0 / fmax(detg, 1.0e-30), g00, g01, g02, g11, g12, g22,
+                        &uxx, &uxy, &uxz, &uyy, &uyz, &uzz);
+
+        const Real rho = w0(m, IDN, k, j, i);
+        const Real ux = w0(m, IVX, k, j, i);
+        const Real uy = w0(m, IVY, k, j, i);
+        const Real uz = w0(m, IVZ, k, j, i);
+        const Real press = w0(m, IPR, k, j, i);
+        const Real u_cov[3] = {
+          g00 * ux + g01 * uy + g02 * uz,
+          g01 * ux + g11 * uy + g12 * uz,
+          g02 * ux + g12 * uy + g22 * uz
+        };
+        const Real W = sqrt(1.0 + fmax(ux * u_cov[0] + uy * u_cov[1] + uz * u_cov[2], 0.0));
+        const Real h_ent = 1.0 + (ed.gamma_adi / gm1) * (press / fmax(rho, 1.0e-30));
+        const Real D_cons = sdetg * rho * W;
+        const Real rhohW = sdetg * rho * h_ent * W;
+        const Real Sx = rhohW * u_cov[0];
+        const Real Sy = rhohW * u_cov[1];
+
+        const Real vx = alpha * ux / W - bx;
+        const Real vy = alpha * uy / W - by;
+        const Real inv_r = 1.0 / fmax(r_cyl, 1.0e-12);
+        const Real vr_cyl = (x1v * vx + x2v * vy) * inv_r;
+        const Real vphi_cyl = (-x2v * vx + x1v * vy) * inv_r;
+
+        // Cell-centered viscous stress matching EmriDisk2DSrcTerms
+        Real r_Pi_rphi = 0.0;
+        if ((ed.visc_nu0 > 0.0 || ed.visc_alpha > 0.0) && rho > 2.0 * ed.dfloor) {
+          const Real w_hor = PolyC4((r1 - 2.0 * st.m1.v) / fmax(0.8 * st.m1.v, 1.0e-6));
+          const bool nb_exc = check_exc && (exc_floor(m, k, j, i + 1) ||
+                                            exc_floor(m, k, j, i - 1) ||
+                                            exc_floor(m, k, j + 1, i) ||
+                                            exc_floor(m, k, j - 1, i));
+          if (w_hor > 0.0 && !nb_exc) {
+            auto eval_v = [&](const int jj, const int ii, Real &vx_o, Real &vy_o) {
+              const Real g00_l = adm.g_dd(m, 0, 0, k, jj, ii);
+              const Real g01_l = adm.g_dd(m, 0, 1, k, jj, ii);
+              const Real g02_l = adm.g_dd(m, 0, 2, k, jj, ii);
+              const Real g11_l = adm.g_dd(m, 1, 1, k, jj, ii);
+              const Real g12_l = adm.g_dd(m, 1, 2, k, jj, ii);
+              const Real g22_l = adm.g_dd(m, 2, 2, k, jj, ii);
+              const Real alp_l = adm.alpha(m, k, jj, ii);
+              const Real bx_l = adm.beta_u(m, 0, k, jj, ii);
+              const Real by_l = adm.beta_u(m, 1, k, jj, ii);
+              const Real ux_l = w0(m, IVX, k, jj, ii);
+              const Real uy_l = w0(m, IVY, k, jj, ii);
+              const Real uz_l = w0(m, IVZ, k, jj, ii);
+              const Real usq_l = g00_l * ux_l * ux_l + 2.0 * g01_l * ux_l * uy_l +
+                                 2.0 * g02_l * ux_l * uz_l + g11_l * uy_l * uy_l +
+                                 2.0 * g12_l * uy_l * uz_l + g22_l * uz_l * uz_l;
+              const Real W_l = sqrt(1.0 + fmax(usq_l, 0.0));
+              vx_o = alp_l * ux_l / W_l - bx_l;
+              vy_o = alp_l * uy_l / W_l - by_l;
+            };
+            Real vx_ip, vy_ip, vx_im, vy_im, vx_jp, vy_jp, vx_jm, vy_jm;
+            eval_v(j, i + 1, vx_ip, vy_ip);
+            eval_v(j, i - 1, vx_im, vy_im);
+            eval_v(j + 1, i, vx_jp, vy_jp);
+            eval_v(j - 1, i, vx_jm, vy_jm);
+            const Real dvx_dx = 0.5 * (vx_ip - vx_im) / dx1_c;
+            const Real dvy_dx = 0.5 * (vy_ip - vy_im) / dx1_c;
+            const Real dvx_dy = 0.5 * (vx_jp - vx_jm) / dx2_c;
+            const Real dvy_dy = 0.5 * (vy_jp - vy_jm) / dx2_c;
+            const Real div_v = dvx_dx + dvy_dy;
+            const Real r_eff_l = sqrt(x1v * x1v + x2v * x2v + ed.r_temp_soft * ed.r_temp_soft);
+            const Real nu_l = (ed.visc_nu0 > 0.0)
+                ? ed.visc_nu0
+                : (ed.visc_alpha * ed.h_over_r * ed.h_over_r * sqrt(ed.m_tot * r_eff_l));
+            const Real eta_l = alpha * sdetg * rho * h_ent * W * nu_l * w_hor;
+            const Real Pixx = eta_l * (2.0 * dvx_dx - (2.0 / 3.0) * div_v);
+            const Real Piyy = eta_l * (2.0 * dvy_dy - (2.0 / 3.0) * div_v);
+            const Real Pixy = eta_l * (dvy_dx + dvx_dy);
+            r_Pi_rphi = ((x1v * x1v - x2v * x2v) * Pixy + x1v * x2v * (Piyy - Pixx)) * inv_r;
+          }
+        }
+
+        Real fx_gas = 0.0, fy_gas = 0.0, dT_bh2 = 0.0, dT_gas_ex = 0.0, dT_newt_a = 0.0;
+        if (st.m2.v > 0.0) {
+          EvalGRGravForce2(ed, st, x1v, x2v, sdetg, alpha, bx, by, bz,
+                           uxx, uxy, uxz, uyy, uyz, uzz,
+                           rho, ux, uy, uz, press, W, h_ent,
+                           fx_gas, fy_gas, dT_bh2, dT_gas_ex, dT_newt_a);
+        }
+
+        Real dD_s = 0.0, dSx_s = 0.0, dSy_s = 0.0, dSz_s = 0.0, dTau_s = 0.0;
+        Real vxs_dummy = 0.0, vys_dummy = 0.0;
+        EvalSink2Rates(ed, st, x1v, x2v, g00, g01, g02, g11, g12, g22,
+                       alpha, bx, by, bz, rho, ux, uy, uz, press,
+                       u_cov, W, sdetg, gm1, -1.0,
+                       dD_s, dSx_s, dSy_s, dSz_s, dTau_s, vxs_dummy, vys_dummy);
+
+        Kokkos::atomic_add(&d_prof(b, 0), dA);
+        Kokkos::atomic_add(&d_prof(b, 1), D_cons * dA);
+        Kokkos::atomic_add(&d_prof(b, 2), -D_cons * vr_cyl * dA);
+        Kokkos::atomic_add(&d_prof(b, 3), -(x1v * Sy - x2v * Sx) * vr_cyl * dA);
+        Kokkos::atomic_add(&d_prof(b, 4), -D_cons * (x1v * vy - x2v * vx) * vr_cyl * dA);
+        Kokkos::atomic_add(&d_prof(b, 5), r_Pi_rphi * dA);
+        Kokkos::atomic_add(&d_prof(b, 6), dT_bh2 * dA);
+        Kokkos::atomic_add(&d_prof(b, 7), dT_gas_ex * dA);
+        Kokkos::atomic_add(&d_prof(b, 8), dT_newt_a * dA);
+        Kokkos::atomic_add(&d_prof(b, 9), (x1v * dSy_s - x2v * dSx_s) * dA);
+        Kokkos::atomic_add(&d_prof(b, 10), dD_s * dA);
+        Kokkos::atomic_add(&d_prof(b, 11), D_cons * vphi_cyl * dA);
+      });
+
+      auto h_prof = Kokkos::create_mirror_view_and_copy(HostMemSpace(), d_prof);
+#if MPI_PARALLEL_ENABLED
+      MPI_Allreduce(MPI_IN_PLACE, h_prof.data(), nbin * 12, MPI_ATHENA_REAL, MPI_SUM,
+                    MPI_COMM_WORLD);
+#endif
+      if (global_variable::my_rank == 0) {
+        FILE *fp = std::fopen("emri_disk.radprof.dat", "a");
+        if (fp != nullptr) {
+          if (std::ftell(fp) == 0) {
+            std::fprintf(
+                fp,
+                "# EMRI 2D radial angular momentum & mass flux profiles\n"
+                "# [1]=r_mid [2]=dr [3]=Sigma_avg [4]=Mdot_in [5]=Jdot_adv [6]=Jdot_adv_newt "
+                "[7]=Jdot_visc [8]=dT_grav_dr [9]=dT_grav_gas_dr [10]=dT_newt_dr "
+                "[11]=dT_sink_dr [12]=dMdot_sink_dr [13]=Jdot_grav_cum [14]=Jdot_newt_cum "
+                "[15]=Jdot_sink_cum [16]=vphi_avg\n");
+          }
+          std::fprintf(fp, "# time=%.12e dt=%.12e orb=%.6f nbin=%d\n",
+                       pm->time, pm->dt, pm->time / ed.t_orb, nbin);
+          Real j_grav_cum = 0.0;
+          Real j_newt_cum = 0.0;
+          Real j_sink_cum = 0.0;
+          for (int b = 0; b < nbin; ++b) {
+            const Real r_lo = rmin * exp(dlnr * static_cast<Real>(b));
+            const Real r_hi = rmin * exp(dlnr * static_cast<Real>(b + 1));
+            const Real r_mid = sqrt(r_lo * r_hi);
+            const Real dr = r_hi - r_lo;
+            const Real inv_dr = 1.0 / fmax(dr, 1.0e-30);
+
+            const Real area_b = h_prof(b, 0);
+            const Real mass_b = h_prof(b, 1);
+            const Real sig_avg = (area_b > 0.0) ? (mass_b / area_b) : 0.0;
+            const Real mdot_in = h_prof(b, 2) * inv_dr;
+            const Real j_adv = h_prof(b, 3) * inv_dr;
+            const Real j_adv_newt = h_prof(b, 4) * inv_dr;
+            const Real j_visc = h_prof(b, 5) * inv_dr;
+            const Real dt_grav_dr = h_prof(b, 6) * inv_dr;
+            const Real dt_grav_gas_dr = h_prof(b, 7) * inv_dr;
+            const Real dt_newt_dr = h_prof(b, 8) * inv_dr;
+            const Real dt_sink_dr = h_prof(b, 9) * inv_dr;
+            const Real dmdot_sink_dr = h_prof(b, 10) * inv_dr;
+            j_grav_cum += h_prof(b, 7);
+            j_newt_cum += h_prof(b, 8);
+            j_sink_cum += h_prof(b, 9);
+            const Real vphi_avg = (mass_b > 0.0) ? (h_prof(b, 11) / mass_b) : 0.0;
+
+            std::fprintf(
+                fp,
+                "%.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e %.8e\n",
+                r_mid, dr, sig_avg, mdot_in, j_adv, j_adv_newt, j_visc,
+                dt_grav_dr, dt_grav_gas_dr, dt_newt_dr, dt_sink_dr, dmdot_sink_dr,
+                j_grav_cum, j_newt_cum, j_sink_cum, vphi_avg);
+          }
+          std::fclose(fp);
+        }
+      }
+    }
+  }
 }
 
 //----------------------------------------------------------------------------------------
@@ -1294,6 +1876,10 @@ void EmriDisk2DHistory(HistoryData *pdata, Mesh *pm) {
   pdata->hdata[17] = (global_variable::my_rank == 0) ? st.x2[0].v : 0.0;
   pdata->hdata[18] = (global_variable::my_rank == 0) ? st.x2[1].v : 0.0;
   pdata->hdata[19] = sum_loc.the_array[19];
+
+  if (ed.sink_diag_enable || ed.radprof_enable) {
+    EmriDisk2DSinkDiagAndRadProf(pm, st, sum_loc);
+  }
 }
 
 }  // namespace
@@ -1360,6 +1946,14 @@ void ProblemGenerator::EmriDisk2D(ParameterInput *pin, const bool restart) {
   g_ed.sink_2_enable = pin->GetOrAddBoolean("problem", "sink_2_enable", false);
   g_ed.sink_2_radius = pin->GetOrAddReal("problem", "sink_2_radius", 0.35);
   g_ed.sink_2_rate = pin->GetOrAddReal("problem", "sink_2_rate", 0.5);
+  g_ed.sink_2_mode = pin->GetOrAddInteger("problem", "sink_2_mode", 0);
+  g_ed.sink_diag_enable = pin->GetOrAddBoolean("problem", "sink_diag_enable", false);
+  g_ed.radprof_enable = pin->GetOrAddBoolean("problem", "radprof_enable", false);
+  g_ed.radprof_nbin = pin->GetOrAddInteger("problem", "radprof_nbin", 160);
+  g_ed.radprof_rmin = pin->GetOrAddReal("problem", "radprof_rmin", 2.05);
+  const Real rp_rmax_in = pin->GetOrAddReal("problem", "radprof_rmax", -1.0);
+  g_ed.radprof_rmax = (rp_rmax_in > g_ed.radprof_rmin) ? rp_rmax_in : g_ed.r_damp;
+  g_ed.radprof_stride = pin->GetOrAddInteger("problem", "radprof_stride", 20);
 
   g_ed.r_lev1 = pin->GetOrAddReal("problem", "r_lev1", 64.0);
   g_ed.r_lev2 = pin->GetOrAddReal("problem", "r_lev2", 36.0);

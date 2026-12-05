@@ -58,6 +58,13 @@ def make_athinput(
     sink_2_enable: bool = False,
     sink_2_radius: float = 0.35,
     sink_2_rate: float = 0.5,
+    sink_2_mode: int = 0,
+    sink_diag_enable: bool = False,
+    radprof_enable: bool = False,
+    radprof_nbin: int = 160,
+    radprof_rmin: float = 2.05,
+    radprof_rmax: float = -1.0,
+    radprof_stride: int = 20,
     bh1_level: int = 5,
     bh2_level: int = 5,
     r_track1: float = 4.5,
@@ -285,6 +292,13 @@ const_mdot_feed = {"true" if const_mdot_feed else "false"}
 sink_2_enable   = {"true" if sink_2_enable else "false"}
 sink_2_radius = {sink_2_radius:.6f}
 sink_2_rate   = {sink_2_rate:.6f}
+sink_2_mode   = {sink_2_mode}
+sink_diag_enable = {"true" if sink_diag_enable else "false"}
+radprof_enable   = {"true" if radprof_enable else "false"}
+radprof_nbin     = {radprof_nbin}
+radprof_rmin     = {radprof_rmin:.6f}
+radprof_rmax     = {radprof_rmax:.6f}
+radprof_stride   = {radprof_stride}
 r_lev1        = {r_lev1:.4f}
 r_lev2        = {r_lev2:.4f}
 r_lev3        = {r_lev3:.4f}
@@ -1063,6 +1077,226 @@ def write_sep_sweep_m4(norbits: float = 300.0) -> Path:
     return sbatch_path
 
 
+def write_sink_study(norbits: float = 150.0) -> tuple[Path, Path]:
+    """Generate 12-run sink parameter convergence study (Q=1e3, 1e4 at r_orb=10 M)
+    strictly assigned to vacant B200 GPU lanes (0, 1, 4, 5) with extended Newtonian+GR
+    torque diagnostics (sink_diag.hst) and radial angular momentum profiles (radprof.dat)."""
+    study_name = "sink_study_Q1e3_Q1e4_r10"
+    out_dir = RUN_ROOT / study_name
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    r_orb = 10.0
+    h_over_r = 0.07
+    alpha_eff = 0.10
+    beta_cool = 0.10
+    cst0 = orbit_constants(1000.0, r_orb=r_orb, h_over_r=h_over_r)
+    t_orb = cst0["t_orb"]
+    tlim = norbits * t_orb
+    visc_nu0 = alpha_eff * (h_over_r ** 2) * math.sqrt(r_orb)
+    mdot0_target = 3.0 * math.pi * visc_nu0
+
+    # (lane_gpu, stage, name, Q, sink_enable, sink_mode, rs_over_rhill, sink_rate, bh2_level)
+    # Standard sink (mode=0) convergence study tuning sink radius (r_s/r_H) & rate (gamma_s/Omega_orb)
+    specs = [
+        # Lane GPU 0 (~8.4 h total)
+        (0, 1, "SK01_Q1000_r05_g05_M16",   1000.0,  True,  0, 0.50,  0.5, 5),
+        (0, 2, "SK05_Q1000_r025_g5_M16",   1000.0,  True,  0, 0.25,  5.0, 5),
+        (0, 3, "SK09_Q1000_nosink_M16",    1000.0,  False, 0, 0.50,  0.0, 5),
+        # Lane GPU 1 (~13.8 h total)
+        (1, 1, "SK02_Q1000_r05_g5_M16",    1000.0,  True,  0, 0.50,  5.0, 5),
+        (1, 2, "SK06_Q1000_r025_g20_M32",  1000.0,  True,  0, 0.25, 20.0, 6),
+        (1, 3, "SK11_Q1e4_r05_g5_M32",     10000.0, True,  0, 0.50,  5.0, 6),
+        # Lane GPU 4 (~8.4 h total)
+        (4, 1, "SK03_Q1000_r05_g20_M16",   1000.0,  True,  0, 0.50, 20.0, 5),
+        (4, 2, "SK07_Q1e4_r05_g05_M16",    10000.0, True,  0, 0.50,  0.5, 5),
+        (4, 3, "SK10_Q1e4_nosink_M16",     10000.0, False, 0, 0.50,  0.0, 5),
+        # Lane GPU 5 (~11.1 h total)
+        (5, 1, "SK04_Q1e4_r05_g5_M16",     10000.0, True,  0, 0.50,  5.0, 5),
+        (5, 2, "SK08_Q1e4_r05_g20_M16",    10000.0, True,  0, 0.50, 20.0, 5),
+        (5, 3, "SK12_Q1e4_r025_g5_M32",    10000.0, True,  0, 0.25,  5.0, 6),
+    ]
+
+    lanes: dict[int, list[dict]] = {0: [], 1: [], 4: [], 5: []}
+    manifest_cases = []
+    for gid, stage, cname, q_val, s_en, s_mode, rs_frac, s_rate, bh2_lev in specs:
+        cst = orbit_constants(q_val, r_orb=r_orb, h_over_r=h_over_r)
+        r_hill = cst["r_hill"]
+        r_sink = rs_frac * r_hill
+        dx_bh2 = 2.0 / (2 ** bh2_lev)
+
+        txt = make_athinput(
+            f"{cname}_{int(norbits)}orb",
+            q_val,
+            tlim,
+            r_orb=r_orb,
+            t_ramp_orbits=1.0,
+            h_over_r=h_over_r,
+            r_cut=2.5,
+            n_cut=4.0,
+            sigma_slope=0.0,
+            visc_alpha=0.0,
+            visc_nu0=visc_nu0,
+            beta_cool=beta_cool,
+            r_damp=96.0,
+            r_feed=116.0,
+            damp_rate=2.0,
+            const_mdot_feed=True,
+            sink_2_enable=s_en,
+            sink_2_radius=r_sink,
+            sink_2_rate=s_rate,
+            sink_2_mode=s_mode,
+            sink_diag_enable=True,
+            radprof_enable=True,
+            radprof_nbin=160,
+            radprof_rmin=2.05,
+            radprof_rmax=96.0,
+            radprof_stride=20,
+            bh1_level=5,
+            bh2_level=bh2_lev,
+            r_lev1=64.0,
+            r_lev2=36.0,
+            r_lev3=22.0,
+            r_lev4=14.5,
+            r_track1=4.5,
+            r_track2=max(2.5 * r_hill, 2.5),
+            r_track1_l6=3.0,
+            r_track2_l6=max(1.5 * r_hill, 1.25),
+            domain_half=128.0,
+            base_nx=128,
+            mb_nx=32,
+            cfl=0.40,
+            hst_dt=5.0,
+            bin_dt=15.0 * t_orb,
+            adm_dt=75.0 * t_orb,
+            rst_dt=25.0 * t_orb,
+            ncycle_check=32,
+            max_nmb_per_rank=1024,
+            ndiag=2000,
+        )
+        cdir = out_dir / cname
+        cdir.mkdir(parents=True, exist_ok=True)
+        inp_path = cdir / f"{cname}.athinput"
+        inp_path.write_text(txt)
+
+        entry = {
+            "gpu_id": gid,
+            "stage": stage,
+            "name": cname,
+            "Q": q_val,
+            "q": 1.0 / q_val,
+            "r_orb": r_orb,
+            "omega_orb": cst["omega_orb"],
+            "t_orb": t_orb,
+            "norbits": norbits,
+            "tlim": tlim,
+            "soft_2": cst["soft_2"],
+            "r_hill": r_hill,
+            "bh1_level": 5,
+            "bh2_level": bh2_lev,
+            "dx_bh1": 0.0625,
+            "dx_bh2": dx_bh2,
+            "visc_mode": "const_nu",
+            "alpha_eff": alpha_eff,
+            "visc_nu0": visc_nu0,
+            "mdot0_target": mdot0_target,
+            "sink_2_enable": s_en,
+            "sink_2_mode": s_mode,
+            "sink_2_mode_label": ("nosink" if not s_en else ("tf" if s_mode == 1 else "std")),
+            "rs_over_rhill": rs_frac if s_en else 0.0,
+            "sink_2_radius": r_sink if s_en else 0.0,
+            "sink_2_rate": s_rate if s_en else 0.0,
+            "dir": str(cdir),
+            "athinput": str(inp_path),
+        }
+        manifest_cases.append(entry)
+        lanes[gid].append(entry)
+
+    manifest = {
+        "wave": study_name,
+        "r_orb": r_orb,
+        "t_orb": t_orb,
+        "norbits": norbits,
+        "const_mdot_feed": True,
+        "h_over_r": h_over_r,
+        "alpha_eff": alpha_eff,
+        "beta_cool": beta_cool,
+        "vacant_gpu_lanes": [0, 1, 4, 5],
+        "cases": manifest_cases,
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+    def build_runner_body() -> list[str]:
+        body = [
+            "set -euo pipefail",
+            f'echo "=== {study_name} (4-GPU vacant lanes 0,1,4,5; 12 sink convergence runs, {norbits:.0f} orbits) started on $(hostname -s) job=${{SLURM_JOB_ID:-none}} ==="',
+            "",
+            "run_case_1gpu() {",
+            '  local gid="$1"',
+            '  local rdir="$2"',
+            '  local inp="$3"',
+            '  if [[ -f "${rdir}/.done" ]]; then echo "[GPU ${gid}] Already done: ${rdir}"; return 0; fi',
+            "  local latest_rst",
+            '  latest_rst=$(ls -1 "${rdir}/rst/"*.rst 2>/dev/null | sort | tail -n 1 || true)',
+            '  if [[ -n "${latest_rst}" ]]; then',
+            '    echo "[GPU ${gid}] Resuming ${rdir} from ${latest_rst}"',
+            f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -r "${{latest_rst}}" -t 14:00:00',
+            "  else",
+            '    echo "[GPU ${gid}] Starting ${rdir} fresh"',
+            f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -i "${{inp}}" -t 14:00:00',
+            "  fi",
+            '  if grep -qE "Terminating on time limit|Terminating because simulation time reached tlim" "${rdir}/stdout.log" 2>/dev/null; then',
+            '    touch "${rdir}/.done"',
+            '    echo "[GPU ${gid}] Completed ${rdir}"',
+            "  fi",
+            "}",
+            "",
+        ]
+        for gid in (0, 1, 4, 5):
+            body.append(f"run_lane_{gid}() {{")
+            for c in lanes[gid]:
+                body.append(f'  run_case_1gpu {gid} "{c["dir"]}" "{c["athinput"]}"')
+            body.append("}")
+            body.append("")
+        body.extend([
+            "pids=()",
+            'run_lane_0 & pids+=("$!")',
+            'run_lane_1 & pids+=("$!")',
+            'run_lane_4 & pids+=("$!")',
+            'run_lane_5 & pids+=("$!")',
+            "fail=0",
+            'for pid in "${pids[@]}"; do wait "${pid}" || fail=1; done',
+            'if [[ "${fail}" -ne 0 ]]; then echo "One or more sink study runs exited non-zero" >&2; exit 1; fi',
+            f'echo "=== {study_name} segment finished cleanly ==="',
+        ])
+        return body
+
+    runner_path = WT_ROOT / "emri_disk2d" / "sink_study_vacant4gpu.sh"
+    runner_path.write_text("\n".join(["#!/usr/bin/env bash", "", *build_runner_body()]) + "\n")
+    runner_path.chmod(0o755)
+
+    sbatch_path = WT_ROOT / "emri_disk2d" / f"{study_name}.sbatch"
+    log_pattern = out_dir / f"slurm_{study_name}_%j.log"
+    sbatch_hdr = [
+        "#!/usr/bin/env bash",
+        "#SBATCH --job-name=emri_sink_st",
+        "#SBATCH --partition=b200",
+        "#SBATCH --reservation=ssci-haiyangw-nov2026",
+        "#SBATCH --nodelist=gb211",
+        "#SBATCH --nodes=1",
+        "#SBATCH --ntasks=4",
+        "#SBATCH --cpus-per-task=8",
+        "#SBATCH --mem=256G",
+        "#SBATCH --gres=gpu:4",
+        "#SBATCH --time=16:00:00",
+        f"#SBATCH --output={log_pattern}",
+        f"#SBATCH --error={log_pattern}",
+        "",
+    ]
+    sbatch_path.write_text("\n".join([*sbatch_hdr, *build_runner_body()]) + "\n")
+    sbatch_path.chmod(0o755)
+    return runner_path, sbatch_path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cpu-checks", action="store_true")
@@ -1074,6 +1308,8 @@ def main():
     ap.add_argument("--pilot-orbits", type=float, default=200.0)
     ap.add_argument("--sep-sweep", action="store_true")
     ap.add_argument("--sep-orbits", type=float, default=300.0)
+    ap.add_argument("--sink-study", action="store_true")
+    ap.add_argument("--sink-orbits", type=float, default=150.0)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--scale-orbits", type=float, default=1.0)
     ap.add_argument("--diag-orbits", type=float, default=20.0)
@@ -1100,6 +1336,9 @@ def main():
     if args.sep_sweep:
         p = write_sep_sweep_m4(args.sep_orbits)
         print(f"Wrote 8x1-GPU M/4 separation sweep sbatch: {p}")
+    if args.sink_study:
+        r, s = write_sink_study(args.sink_orbits)
+        print(f"Wrote 4-GPU sink study launcher: {r} and sbatch: {s}")
 
 
 if __name__ == "__main__":
