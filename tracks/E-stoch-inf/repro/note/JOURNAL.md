@@ -862,3 +862,11 @@ with the kicks-off sentence and row): exit 0, 245 rows. Compile E-20261202-22381
 45 pages (predicted 44 or 45), 5.47 MB before ghostscript, 4.89 MB after. Pages 6 (the one-point paragraph with the
 sixty-seed statement and the kicks-off sentence) and 26 (Table IV, the early-amplitudes row) read at 70 dpi: in place.
 Entry 45's predictions hold.
+
+## entry 47 (2026-12-05 16:13 UTC, lead of E, batch 77): predictions before R28 and its compile
+
+Decision 0089 item 3: the four wordings of future/round1/check256/CHECK.md enter the note (Sec. "Beyond the two papers",
+paragraph on sign pairs and first reading (i)); seven ledger rows quote CHECK.md lines 42 (twice), 43, 44, 47, 62, 73.
+- R28 (run_all): exit 0, no ledger stop (every needle is on its line), 252 rows (245 + 7); the tables differ from R27's
+  only by the seven rows of "Beyond the two papers". Refuted by a stop, another row count or any other changed row.
+- Compile: 0 undefined references, 45 or 46 pages; the sign-pair paragraph and reading (i) read on their page.
