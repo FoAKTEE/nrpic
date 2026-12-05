@@ -631,3 +631,19 @@ sub-cell centre against the interpolated mesh about its origin must give the sam
 other agents on it and waited; I stopped my own srun after 3 minutes (no run was registered). Relaunched
 with 56 GB and the largest mesh 320^3 instead of 384^3; the prediction and the later note stand with 320
 in place of 384.
+
+## 2026-12-04 18:49 CST, entry 15: outcome of P-M7
+
+Run orch-20261205-004204-f47a5ad (16 cores; code at 6da69ddcf).
+
+| Clause | Outcome |
+|---|---|
+| P-M7 as written: with resolution the geometric value moves to the data's (-0.047) | **FAILS**: +0.0700 (128^3, order 4), +0.0720 (128^3, order 6), +0.0723 and +0.0724 (256^3), +0.0723 and +0.0724 (320^3). Largest difference from the data's curve inside 1.5 r_m: 0.30 at every resolution. Resolution is not the cause. |
+| The later note: it stays within 0.03 of +0.07 | HOLDS (0.0724, converged to 1e-4). |
+| Recentring | Verified: the native mesh about the sub-cell centre and the interpolated meshes about their origin agree to 4e-4 (the fourth-order error of the native mesh); the mean Ricci scalar converges to -605.6 = -10 <e^(-2 zeta)|grad zeta|^2> (spectral: -605.62). |
+| Areal radius in my compaction (angular mean of zeta against <e^(2 zeta)>) | Changes the data's curve by at most 0.011: not the cause either. |
+
+Conclusion: the weighting identities of the note are the explanation (coordinate, area, proper-volume
+means of the curvature differ at second order as -10 : -2 : +2). `compaction_from_data` is correct for
+spherical profiles and is NOT a comparator for the reader on a member; the comparator that tests the path
+is the geometric compaction of the same field before and after recentring, which agrees to 4e-4.
