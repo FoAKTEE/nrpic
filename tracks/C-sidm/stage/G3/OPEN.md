@@ -1,11 +1,12 @@
-# G3 of C-sidm: what is still lacking, item by item (batch 71, 2026-12-02)
+# G3 of C-sidm: what is still lacking, item by item (batch 77, 2026-12-05)
 
 Scope: `scope/SCOPE_G3.md` (sections 0, 0b, 0c, 5) after the independent review
 (`g3/scope_review/SCOPE_REVIEW.md`) and rulings 0048, 0056, 0057, 0059, 0064. Allotment: 80
 card-hours toward G3 (decision 0048). Numbers: JOURNAL entries of 2026-12-02 with their run ids;
 card-hours from the manifests (`nrpic-run finish`, sacct ElapsedRaw). Batch 60: decision 0069 item 3
 (a bracket per mesh; no statistic that depends on the threshold's location until two successive meshes
-overlap), scope section 0e.
+overlap), scope section 0e. Batch 77: decision 0082 item 1(a) redefines what G3 delivers: the collapse
+time t_c against particles per cell on mesh A (scope section 0h, criterion C-PPC, law L1 with numbers).
 
 ## Card-hours
 
@@ -20,12 +21,15 @@ overlap), scope section 0e.
 | batch 63: q0135 closed (1.8192 over 3 jobs); `nrpic-run budget` after it: used 26.65 | 26.65 used |
 | batch 63: test (d) G3A-56-N8 entered (q0164, waiting, priority 2; 3 requested) | 3 |
 | batch 71: q0164 ended (jobs 6094 50:04, 6103 33:56): 1.40 used of 3 requested | 28.05 used |
-| **left of 80 after q0155 (10 requested, waiting)** | **about 42.0** |
+| batch 77: q0155 closed (7.9831 over 11 jobs); `nrpic-run budget` after it: used 36.03 | 36.03 used |
+| batch 77: G3A-56-N4 (q0181) and G3A-56-N2 (q0182) entered, priority 5, 3 requested each | 6 |
+| **left of 80 after q0181 and q0182 (6 requested, waiting)** | **about 38.0** |
 
 ## Item by item
 
 | Item | State | What is lacking | Card-hours |
 |---|---|---|---:|
+| C-PPC (scope 0h; decision 0082 item 1(a)): t_c against particles per cell on mesh A | N/8 read (t_c 278.61 M, t_H 288.0 M, q0164); N stable to 600 M in seeds 1, 2; the stable member stays stable: 0.52 on B to 800 M (q0155, batch 77, Q52B held; no trapped sphere offline at 800 M) | N/4 (q0181) and N/2 (q0182) waiting; prediction PPC (JOURNAL 2026-12-05T16:13Z); then the verdict on L1. On Delta: the series N/8 to 4N to 1200 M in one build (`longruns/lists/delta_ppc.list`) | 6 requested (about 4.7 expected) |
 | F1 (bracket in 3 seeds on A, seed 1 on B) | **FAILED on mesh B** (batch 60). A, seeds 1 and 2: 0.56 stable, 0.60 collapses. B, seed 1: 0.60 collapses (t_c 179.96 M), 0.56 collapses (t_c 258.89 M, t_H 268.0 M; C-20261201-175551-8a611f0, reader C-20261202-093943-a7d61a7). C: 0.60 stable. Brackets per mesh: C above 0.60, A (0.56, 0.60), B below 0.56: no two successive meshes overlap | 0.52 on B (q0155, waiting, Q52B). Test (d) READ (batch 71, scope 0g): 0.56 on A at N/8 collapses (t_c 278.61 M, t_H 288.0 M; C-20261202-165348-9a5f815, reader C-20261202-232055-43ff178): candidate (d), particles per cell, carries the difference of the brackets (0072 item 3 as set out). Seed 3 on A: 0.60 collapses (q0135, batch 63). G3A-56-s3 no longer wanted (scope 0g). Next by ruling only: t_c against particles per cell (A at N/2 or N/4; B at 8 N if it fits) | q0155: 10 requested |
 | mesh C (M/4) | the 0.60 member does not collapse in 600 M; no trapped sphere at 340 or 600 M (runs C-20261202-054425-1e35f25, -054027-d9e087b) | nothing more: M/4 does not hold this core (as G1 found for King on M/4); mesh C leaves the series | 0 |
 | F2 | held (step 1a) | - | 0 |
@@ -53,6 +57,10 @@ overlap), scope section 0e.
   it approaches the binding-energy maximum 0.5404 at finer cells is the open question; q0155 (0.52 on
   B) is the first test.
 - Step 2 (Kn scan) cannot start: its members are chosen relative to the threshold (scope 0e).
+- Batch 77: below the binding-energy maximum the member is stable on both meshes (0.52 on A to 600 M,
+  on B to 800 M at 1.6 particles per central cell; q0155): "a stable member stays stable" holds. What G3
+  can state after q0181 and q0182: the table t_c(N) on mesh A at N/8, N/4, N/2 (N > 600 M) and the
+  verdict on L1 by the numbers of scope 0h; not a threshold.
 
 ## Total wanted against what is left
 

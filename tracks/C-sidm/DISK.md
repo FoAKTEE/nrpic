@@ -42,6 +42,14 @@ The reader runs of this session (C-20261202-232055-43ff178, -232108-484b281, -23
 -232218-234ac53) hold under 1 MB each. Total of scratch/C-sidm now about 2.18 TB (2020 GB at 09:41Z plus
 q0135 74, q0164 70, the batch-63 processor readings about 25, this session about 3).
 
+Batch 77 (2026-12-05 16:25Z; `du -sh scratch/C-sidm` 2.2 T): q0155 G3M16-52 (C-20261203-024021-8922c3a)
+closed at 50.3 GB (34 restart files kept by `--keep-rst 3` with every third number named, as planned;
+without retention it would have been about 100 GB). Local runs of this session: offline horizon at 800 M
+(C-20261205-160519-1237419) 3.7 GB (one-cycle cases), smoke test SM77 (C-20261205-161216-39336cb) 4.4 GB,
+particle files (C-20261205-160656-8c51476) 0.13 GB, readers under 1 MB. Entered (waiting): q0181
+G3A-56-N4 (about 36 GB) and q0182 G3A-56-N2 (about 39 GB), both with `--keep-rst 3` and the list 0 to
+90 by three; each under the 0.15 TB rule of this batch. Nothing deleted.
+
 ## A. Thinning: intermediate restart files of finished chains (the large item)
 
 Keep, per run, the first and the last restart file and those a gate record or a journal entry names;
@@ -99,6 +107,8 @@ they go with the thinning of A if the user wants.
 ## C. Must stay
 
 - The queued chain G3M16-52 (q0155); G3A-60-s3's files named in A; G3A-56-N8's files named above (batch 71).
+- Batch 77: q0155's 34 restart files (its retention already thinned it; cc.00090.rst at 800 M was read
+  offline); the particle files of C-20261205-160656-8c51476 (read by q0181, q0182 and the Delta list).
 - Every G3 run's last restart file and those named in A (offline searches, ADM mass in shells),
   among them G3M16-56's cc.00029.rst (260 M) and cc.00040.rst (370 M).
 - The G1 box tests and heat runs (reduced snapshots are their evidence; 41 GB).
