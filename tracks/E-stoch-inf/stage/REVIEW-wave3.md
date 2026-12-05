@@ -1283,3 +1283,16 @@ two-draw ensemble). Gates G0, G1, G2, G2T and G3 are signed (`coord/GATES.md`); 
 - Failed or open: none of this batch's predictions failed. Open from earlier: the 2.2-s.e. variance deviation (24 seeds
   approved, not run), the isotropic late M residual (core's list), the slice question (repro/seeds entry 6), (V) steps
   2-3, the note's sentence "A 256^3 sign pair ... is queued" (now read; a ledger row is owed before the note says so).
+
+## X. Batch 77 (2026-12-05 16:05- UTC, lead of E alone): check256 reviewed, the four wordings, the second amplitude
+
+### X.1 check256 (helper of batch 76; future/round1/check256/), from its artefacts
+Predictions before my reruns (written 16:16 UTC):
+- (X1) `check256.py read` rerun with the package's own command (README "How to rerun") on the same four dumps, 4
+  threads: every verdict of `check256_summary` equals that of E-20261204-134902-94ecb55 ((b) minimum 61.62 at n2 =
+  940, median 1536.4; (c) largest 4.027e-4; (d) n2 = 553; (f), (g)), and every row with |n|^2 <= 1024 equals the
+  committed row to 1e-10 relative (same code and inputs; only the FFT threading can change the rounding). Refuted by
+  any changed verdict or a row difference above 1e-8.
+- (X2) `check256.py selftest --real` on ONE member (the last dump of USR256P): the package's reader is bit-identical to
+  `nrpic.scalar_field.read_dump` on all sixteen variables of that 256^3 dump, and the synthetic checks hold as in
+  E-20261204-134422-0b9af65 (E, O, A128, B128 to 1.4e-11). Refuted by any byte difference or a synthetic check failing.
