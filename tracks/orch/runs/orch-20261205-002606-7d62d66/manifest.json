@@ -1,0 +1,113 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "orch-20261205-002606-7d62d66",
+  "track": "orch",
+  "gate": "G0",
+  "kind": "scouting",
+  "purpose": "C1 byte regression of the file path without <mhd> (core-c1 journal entry 4, P-B): east deck 16^3 with an NRCOSMO1 file made here, uniform and with a refined octant, against build_cpu_v14",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "python3",
+    "/work/hdd/bfvt/hwang57/nrpic/wt/core-c1/tracks/core/analysis/fluid_cosmo/byte_file_cases.py",
+    "--base",
+    "/work/hdd/bfvt/hwang57/nrpic/.work/build_cpu_v14/src/athena",
+    "--new",
+    "/work/hdd/bfvt/hwang57/nrpic/wt/core-c1/.work/build_cpu_c1/src/athena",
+    "--out",
+    "$NRPIC_RUN_DIR"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "e016ba5463e77858069dc85f6da507e8f90ec527",
+    "branch": "delta/port",
+    "dirty": false,
+    "package": [],
+    "outside_package": {
+      "count": 0,
+      "first": []
+    },
+    "merge_base_main": "b141e3e07d5dbde7ce6b3238b043da7972cf77d8",
+    "worktree": "."
+  },
+  "code": {
+    "core_tag": "core-v0.14",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "delta",
+    "env_hash": "5e1fa0905e11e525699011954f261e668c56a4bb3487f2266cba15c4915bd9ed",
+    "machine_file_sha256": "24ce63c350de37cbb1bf94a76a2bf7aa6371233c71cd7061946f3b5371bd68aa",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 14.2.1",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.22 /work/hdd/bfvt/hwang57/nrpic/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "wt/core-c1/tracks/core/analysis/fluid_cosmo/byte_file_cases.py",
+      "role": "argv",
+      "sha256": "f418e7d265ddb159d1f20f2b0a5397ac71838b2b84ee532400e4ad9ea44b8671",
+      "bytes": 3727,
+      "tracked": false
+    },
+    {
+      "path": ".work/build_cpu_v14/src/athena",
+      "role": "argv",
+      "sha256": "0ff1d963c250c97d6524e68e3bed41519d38fc8a41eae7b13779e94663f229d1",
+      "bytes": 299894384,
+      "tracked": false
+    },
+    {
+      "path": "wt/core-c1/.work/build_cpu_c1/src/athena",
+      "role": "argv",
+      "sha256": "e32fc3e6604e09155db71d7cb20f5d3bb07fcf88ae2ad6c9c82cc3f8469bdfe0",
+      "bytes": 300638288,
+      "tracked": false
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": 22.461,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/orch/orch-20261205-002606-7d62d66",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "a545531f7ea1104540dbc6751aeade90a523b81434cd08c8c9f5cb0b30fdbd4a",
+    "bytes": 4919483,
+    "files": 35
+  },
+  "status": "failed",
+  "exit_code": 1,
+  "registered": "2026-12-05T00:26:10Z",
+  "started": "2026-12-05T00:26:11Z",
+  "ended": "2026-12-05T00:26:33Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 0.0,
+    "cores_allotted": 512,
+    "gpu_hours_used": 0.0,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 0.0,
+    "cores_busy": 11,
+    "runs": 139,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md + delta.sh: NRPIC_CORES_PER_OWNER=512"
+  },
+  "finished": "2026-12-05T00:26:34Z"
+}

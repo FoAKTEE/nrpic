@@ -963,3 +963,96 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   A100 lane 24977995 still pending (since 09:14); three batch gpuA100x4 jobs 24972856-59 pending. No card
   has run since 08:47. Unchanged plan: hold the interactive submissions; the preempt partitions remain
   the user's decision.
+
+## 2026-12-04 12:37 CST, entry 46: P-v14 HOLDS on processors; processor default moved to v14
+
+- Run orch-20261204-182123-eaa6a8c (completed, exit 0; 36 files checksummed): serial processor builds v13
+  (c66b210fcf8c933f) and v14 (0ff1d963c250c97d), the multi-rank option absent. adm_mass_puncture 6 of 6 files
+  identical (history, mass, four restart files); sr_stochastic_draws, 8 cycles, run from its own directory,
+  4 of 4 identical (dump, modes, both histories); M1 deck P_max = 1e-2 at 128^3, 2 cycles, 4 of 4 identical.
+  Prediction P-v14 (entry 40): HOLDS.
+- Deviation from entry 40, stated: that entry moved both defaults on this result, but the check ran the
+  processor builds only. NRPIC_CPU_EXE moves to v14 now (harness/env/machines/delta.sh, a commit of its
+  own); NRPIC_GPU_EXE stays at v13 until the same three decks agree byte for byte between the v13 and v14
+  card builds: queue task 13-port-p-v14-card, same prediction (identical). The production member script
+  run_member.sh uses its own ATHENA_GPU default (v13) and is unaffected either way.
+- Builds: gpu_mpi_v14 linked (12:34). cpu_mpi_v14 failed at link: scalar_field_noise.cpp.o had been
+  truncated when the lane ended at 12:17 (file(1) says "data"). My own build artefact, deleted; rebuild
+  started. CPU batch re-measured: cpu partition 1 node, 4-12 h -> 2026-12-07/08; the interactive
+  processor lane stays the only processor resource today, shared by all agents.
+
+## 2026-12-04 12:50 CST, entry 47: TeX installed (user's permission); both papers compile; estimator merged
+
+- The user: "feel free to install a tex yourself". TeX Live 2026 (scheme-basic + collection-latexrecommended,
+  collection-fontsrecommended, revtex, natbib, latexmk), official installer from CTAN (sha512 OK), under
+  /projects/bfvt/hwang57/tex/texlive (327 MB), installed on the processor lane; my download directory deleted.
+  Page renderer: PyMuPDF in a separate venv /projects/bfvt/hwang57/envs/pdftools (the project .venv untouched).
+- tracks/orch/delta/pbh/build_papers.sh compiles note/ and techpaper/ into <paper>/build/ (ignored). Fixes: a
+  double subscript in section 05 (\Cbar_{,g} -> \bar{\mathcal C}_{{\rm l},g}; TH-2's file, one token);
+  techpaper \bibliography{refs} with BIBINPUTS on ../note (bibtex refuses ../ paths). Both compile with no
+  undefined reference or citation: note 2 pages, techpaper 35. Pages looked at: note p1, techpaper p1-2; the
+  status table overflowed the margin, rewritten with wrapped columns and brought up to date; the note's
+  introduction no longer says the collapse is not computed.
+- Estimator agent (delta/pbh-ng 34cc8fff9, merged 44b61a94b): estimators validated on synthetic fields (no
+  bias at f_NL = 0, 5/12; member scatter used for errors; counts: 4 members give sigma(f_NL) = 0.1 at 1e-2);
+  336 plain members queued (39-41-ng-*). No member has run (no card). Added by me: the 64 members at 1.5e-2
+  (41-ng-m1-s*-p1.5e-2, its deck and tables checked to exist); disk is not the limit (81 of 1000 GB).
+  Second-agent check of its validation: owed before citing.
+
+## 2026-12-04 18:25 CST, entry 48: the PRX paper drafted with the user's paper-writing skill; stale git lock removed
+
+- The user: "use this paper-writing skill to write paper" (/u/hwang57/paper-writing-emri.skill, a zip of
+  SKILL.md, templates, sources and check_manuscript.py; unpacked to the job's tmp; the checker read before
+  use: it only runs latexmk). Procedure 10.1 for a new paper: WRITING_GUIDE.md and NOTATION.md one level
+  above note/ (journal PRX, readers, outline, allowed numbers, expert dictionary, project names the paper
+  never uses); notes/story.md with the story, the 300- and 1000-word versions; three reviewer agents
+  (first-year graduate students in cosmology, numerical relativity, PBH/GW phenomenology; Opus xhigh)
+  read the 1000-word version; their shared points and the revision are recorded in story.md section 4 (the
+  main one: say outright that the separate-universe step survives in this model and NR's job moves to the
+  collapse; state the sampling problem before the fix; equations displayed; terms defined once).
+- note/main.tex rewritten from the revision: abstract without symbols; introduction closing with one
+  sentence per section; model, curvature perturbation, compaction and threshold, numerical methods;
+  the exact map and what full GR adds (TH-1, TH-2 results, flagged "independent check pending"); field
+  theory against the exact tail; collapse of realistic peaks; abundance, figures and appendices as \tbd.
+  No run ids, machines, numbers outside the allowed list, or project names (skill 7.5, 7.7, 4.1); the
+  checker reports 0 of 23 checks; compiled (5 pages) and every page looked at; Table I rewrapped after the
+  first look. 24 references added from memory to refs.bib, each marked "to verify"; the bib header's
+  project notes removed. ledger.md and the note README moved out of note/ (skill 7.1).
+- The user (mid-turn): Fable only for high-intelligence thinking; Opus xhigh for normal jobs (monitoring,
+  scripts). Recorded in memory; reviewers ran on Opus xhigh. All Fable agents had stopped at the account's
+  5-hour limit (~13:19); resumed after the reset: C1, C2, collapse, criterion (the collapse line). Paused:
+  TH-1/TH-2 cross-checks, S6, M1, screen.
+- A stale .git/index.lock (empty, 13:19, no git process) had blocked every commit in the main checkout for
+  4.7 h; removed at 18:01. The harness's unfinished finish record of orch-20261204-185033-9297f26 (failed,
+  exit -15) committed on its behalf (12a94704e).
+
+## 2026-12-04 18:54 CST, entry 49: the user asks for the full formalism against Launay et al.; roadmap note started; collapse leg merged
+
+- The user: "everything here is too simple, we do know that our setup should be as complicated as
+  [Launay, INSPIRE author 2750519] achieved and not achieved, you should look into all related literatures
+  and offer a roadmap formalism as a working note paper with all necessary derivations"; then "always pull
+  tex" (saved as a standing rule).
+- Launay's six physics papers (2401.08530, 2412.16143, 2502.06783, 2512.14649, 2606.07467, thesis
+  2610.32592) pulled as TeX to /work/hdd/bfvt/hwang57/lit-src (outside git; never committed). INSPIRE
+  metadata of the 50 citing papers and the thesis's 644 references in lit-src/_meta.
+- Roadmap note tracks/orch/delta/pbh/roadmap/ (skeleton 3c599f46d; scope section 3b6aec08a, with the
+  thesis conclusion's own achieved / not-achieved lists). Agents: librarian (Opus xhigh; the only arXiv
+  fetcher, paced, TeX only; CORPUS.md, CITES.md, REQUESTS.md in lit-src); SIGR (Fable; sections 01-02,
+  Launay's formalism derived in full and compared item by item with our code; delta/roadmap-sigr);
+  inflation (Fable; 03-05, beyond separate universes, USR non-Gaussianity and loops, lattice and NR
+  inflation; delta/roadmap-infl); collapse theory (Fable; 06-08, compaction and thresholds, initial data
+  and 3D collapse, abundance and induced GWs; delta/roadmap-coll). Section 09 (the ordered roadmap) is
+  the orchestrator's, after the reports.
+- Collapse leg merged (delta/pbh-collapse at 32df5f52b, merge 6171abfa6). The NR member -> radiation-era
+  file path holds the constraints to 1e-6 (spectral) on the 256^3 file mesh. The start time is moved to
+  k_max/H = 0.3 for members: at 1/(H r_m) = 0.1, the n = 32 modes sit inside the Hubble radius. A V2 plan
+  with inputs exists, and so does a pilot specification with gates. Figures looked at
+  (fig_member, fig_member_compaction): consistent with the report.
+- Open, and relayed: on a real 3D peak the compaction depends on its weighting (reader +0.107, geometric
+  +0.072, separate means -0.047 at the shell radius; order-three spread at the finder's radius). The leg's
+  reading, by parts on the torus: the coordinate, area and proper-volume means of the 3-curvature are
+  -10, -2 and +2 times <|grad zeta|^2>. This is one author's result, so not citable. The criterion agent
+  re-derives it independently and says whether "no threshold on the averaged criterion" survives under
+  each weighting; the collapse-theory agent sets out what the literature defines for non-spherical peaks.
+  Which radius is r_m of a lattice peak is also open (finder 0.215 of the box, against an innermost shell
+  maximum of 0.051).
