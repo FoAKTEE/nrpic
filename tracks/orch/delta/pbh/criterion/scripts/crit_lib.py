@@ -301,7 +301,7 @@ def shellq_lambda(clm, qlin):
 LAM = np.concatenate([np.arange(0.20, 0.60, 0.01), np.arange(0.60, 2.2005, 0.0025)])
 
 
-def analyse_profile(mm, s, rbar, mcut=None, nfine=480, rfac=1.6, h=None, levels=(0.4,), lam_grid=LAM):
+def analyse_profile(mm, s, rbar, mcut=None, nfine=320, rfac=1.6, h=None, levels=(0.4,), lam_grid=LAM):
     """Everything the candidates need from the angle-averaged profile about one centre.
     rbar: the averaging radius of the pipeline (arg-max over r of Cbar_l). Grid: nfine intervals to rbar, continued
     to rfac * rbar. Returns a flat dict."""
@@ -312,6 +312,8 @@ def analyse_profile(mm, s, rbar, mcut=None, nfine=480, rfac=1.6, h=None, levels=
     ib = nfine
     o = dict(rbar=float(rbar), zeta0=float(zb[0]), zbar_rbar=float(zb[ib]), cbl_rbar=float(p["cbl"][ib]),
              cl_rbar=float(cl[ib]))
+    for f in (0.5, 0.7, 0.85, 1.2, 1.4):                      # Cbar_l at fixed fractions of rbar (shape, UV-safe)
+        o[f"cbl_f{int(round(100 * f)):03d}"] = float(p["cbl"][int(round(f * nfine))])
     # ---- shell radius: largest C_l on (0, rfac rbar]; parabola through the grid maximum
     i = int(np.argmax(cl[1:])) + 1
     o["rsh_edge"] = bool(i == nall)
@@ -481,7 +483,8 @@ def study_map(z, r0, ladder=None, extra_mcut=(), start=None):
         b = analyse_profile(mm, s, pk["r"], mcut=mc, h=fld.h)
         o.update({f"{k}_m{mc}": v for k, v in b.items() if k in (
             "rsh", "clm", "qlin", "A_rbar", "A_rsh", "lamB", "lamA_bar_0.4", "lamA_sh_0.4", "gmax_bar", "gmax_sh",
-            "cbl_rbar", "lam2", "rin", "Cc_rbar")})
+            "cbl_rbar", "lam2", "lam2_in", "rin", "Cc_rbar", "Cc_rsh", "crossA_sh_0.4", "crossA_bar_0.4", "zeta0",
+            "slope_sh", "slope_bar", "cl2_rbar")})
     # zeta peak: largest lattice value within rbar of the centre
     n = fld.n
     ax = np.arange(n)
