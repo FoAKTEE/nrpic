@@ -59,10 +59,10 @@ def main():
                 per_field[f] = max(per_field.get(f, 0.0), d)
                 if f.startswith("tt_"):
                     pts.append((k[0], d))
-    res = dict(orig=a.orig, new=a.new, rows_orig=len(ra), rows_new=len(rb), same_class_shells=keys_same,
-               verdicts_differing_above_1e-8=vdiff, verdict_numbers_max_rel=vmax,
-               rows_max_rel_per_field=per_field, rows_max_rel=max(per_field.values()) if per_field else None,
-               X1_holds=bool(keys_same and not vdiff and per_field and max(per_field.values()) <= 1e-8))
+    res = {"orig": a.orig, "new": a.new, "rows_orig": len(ra), "rows_new": len(rb), "same_class_shells": keys_same,
+           "verdicts_differing_above_1e-8": vdiff, "verdict_numbers_max_rel": vmax,
+           "rows_max_rel_per_field": per_field, "rows_max_rel": max(per_field.values()) if per_field else None,
+           "X1_holds": bool(keys_same and not vdiff and per_field and max(per_field.values()) <= 1e-8)}
     json.dump(res, open(out / "x1_compare.json", "w"), indent=1)
     print(json.dumps({k: res[k] for k in res if k != "rows_max_rel_per_field"}, indent=1))
     print("max rel per field (top 6):", sorted(per_field.items(), key=lambda t: -t[1])[:6])
