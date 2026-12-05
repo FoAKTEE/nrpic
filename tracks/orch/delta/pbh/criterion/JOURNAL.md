@@ -309,7 +309,7 @@ D is fed by k^2 P(k): by the SHORT modes. This is the same disease as the tangen
 q_lin of entry 3, in a second place: every non-linear compaction of a lattice peak contains the short
 modes at second order with a weight that depends on the construction.
 
-## Entry 6 (2026-12-04 19:05 CST): the three constructions on my members: definitions, an identity, predictions (before run E)
+## Entry 6 (2026-12-04 19:01 CST): the three constructions on my members: definitions, an identity, predictions (before run E)
 
 Read after entry 5 was committed: collapse/README sections 12 and 13 and `collapse/scripts/check_id.py`
 `compaction_from_data` (definitions only). The three constructions, all with the same outer form
