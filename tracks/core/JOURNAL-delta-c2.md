@@ -384,3 +384,69 @@ after run S, which uses the old one (sha 69fa557d; S has no adaptive mesh, so th
   the file of cycle 2 (regrid pending) and of cycle 6. Same clause. Here the lapse evolves, so a
   restart that changed a field in the last digits would show in the 17-digit ratios.
 - Refuted by a MeshBlock set or a flag that differs at any check after the restart.
+
+## 2026-12-04 19:10 CST, entry 9: outcomes of the unit cases on ranks and of a5 to a8, of the dynamic runs U and A; prediction for the card
+
+**Clause (iv), 1 and 4 ranks** (run `orch-20261205-004450-56940e7`, MPI executable sha 69fa557d; two
+earlier starts, `004133-557ff8f` and `004306-cb4a62d`, ran nothing: a refusing `srun` wrapper inside
+the registration, then `MPICH_GPU_SUPPORT_ENABLED=1` from the login environment): **held**. The
+criterion's lines, every block and every summary with 17 digits, are the same text on 1 rank, on 4
+ranks and from the serial executable: 7308 lines for a1, 8960 for a3. The history files of 1 rank,
+4 ranks and serial are also the same bytes (checked with `cmp` on `unit.z4c.user.hst`; the driver
+looked for another file name and printed "differ", which was wrong, as was my remark in entry 2 that
+they might differ).
+
+**Case a5** (mesh allows two refined levels): held at all 12 checks; the criterion flags +30 at every
+check from cycle 5 and the driver drops it; 566 blocks.
+**Case a6** (minimum level about the origin; run `orch-20261205-005644-3fd4bd0`): the MeshBlock sets
+are the predicted ones at all 12 checks: 664, 664, 832, 832, then 1056 with 160, 416, 224, 256 on
+levels 0 to 3; my hand numbers of entry 5 and the tool agree. The comparison prints 24 differing
+flags at every check: these are the level-1 blocks that the ladder flags -1 (ratio 0.9975) and the
+radius holds; the run's line shows the ladder's flag (it is printed before the radii act) and the
+tool compared the flag after the radii. Not a difference of the code; the tool now keeps both
+(`predict.py`) and the comparison is repeated below.
+**Case a7** (ladder cut at level 1, over-refined start, hysteresis 0.1): held, 377 blocks from cycle 3,
+23 refined root blocks, hand and tool and run. **Case a8** (hysteresis 0): the tool predicted 342 blocks
+(18 refined root blocks) and the run has 342, every flag equal; **my hand number 328 failed**. I took
+the groups kept without hysteresis to be the 16 root blocks the ladder flags; but a level-1 block looks
+at cells nearer the dip than its parent's cells, so two root blocks whose own ratio is just above 0.9
+hold a child below 0.9 and stay. The band is what the difference shows: 23 groups with it, 18 without.
+
+**P-b, U and A** (run `orch-20261205-005114-e799220`, U 2 ranks 2 min 13 s, A 8 ranks 8 min 11 s; its
+own analysis step did not run because I edited the driver script while it was running; the numbers
+are from `orch-20261205-010303-9a87c9a`, the same script on its output):
+- (U1) partly failed. U lies above the closed form at every time (sign as predicted), by 3.0e-5 at
+  t = 0.12, 1.0e-4 at 0.22, 2.2e-4 at 0.32, 5.7e-4 at 0.50, 8.1e-4 at 0.58, 1.2e-3 at 0.70, 2.8e-3 at
+  1.0. My bounds were 1e-4 to t = 0.3 and 1e-3 to t = 1: the recovery of the dip is about three times
+  what I estimated. It stays under the 3e-3 at which I would have called the closed form wrong, and
+  grows as t^2, as a gradient term should.
+- (A1) held: level 1 from cycle 3; level 2 flagged at the check of t = 0.2710 (ratio 0.71875; 0.72080
+  one check earlier) and first listed at t = 0.2853 (predicted 0.285, window 0.27 to 0.32); level 3
+  first listed at t = 0.6062 (window 0.58 to 0.63). The step is not the constant 0.04 dx I assumed:
+  it is limited cell by cell by the coordinate speed of light (alpha here), so the times of the
+  checks are not multiples of 0.03; the agreement of 0.2853 with 0.285 is partly luck.
+- (A2) held: 12 changes of the mesh, all refinements; no group merged back, no block location
+  created twice, the number of blocks never falls (216, 286, 293, 300, 314, 363, 440, 517, 559, 566,
+  573, 580, 587).
+- (A3) 587 blocks at t = 1 (300 to 700: held). "At most 12 refined root blocks" **failed as a
+  statement about the mesh**: the ladder flags 12 (by cycle 14), but 27 root blocks are refined at
+  the end, the others by the 2:1 rule around levels 2 and 3, which I left out. Level 3 is 8 parent
+  blocks (64 blocks), added one at a time between t = 0.61 and 0.89 as the dip deepens.
+- A's smallest ratio lies 6e-4 (level 1) to 1.0e-3 (level 3) below U's: finer cells sit nearer the
+  minimum (5e-4 and 8e-4 expected from that alone).
+- The static equivalent S (run `orch-20261205-010153-ce5ad1d`, under way): its mesh, from the boxes
+  of A's last check, is exactly A's final mesh (587 blocks: 189, 198, 136, 64).
+
+**P-d, the card** (`run_card.sh`, queue task `12-c2-card`, one A100, executable `build_gpu_c2` sha
+d83b99c2, the source of commit 0814b01ca). (d1) unit case a1 on the card: at all 12 checks the
+MeshBlocks and flags of the serial processor run (`orch-20261205-003201-f4c41bf`), ratios within 1e-13.
+(d2) the dynamic run A on the card to t = 1: at every check the MeshBlocks and flags of the processor
+run A, ratios within 1e-10; the times of the checks agree to 1e-12. The floors are stated, not measured
+(decision 0083 allows a stated floor): a card differs from a processor by contraction of products and
+sums in the right-hand side, 1e-16 per stage, which 48 stages (d1) leave below 1e-13 and 400 stages
+of a smooth, non-chaotic evolution (d2) below 1e-10; the mean itself is added in the same order with
+exact weights on both. Flags are integers: a flag can differ only if a ratio lies within the floor of
+a threshold at a check, and the smallest margins are 3.5e-6 (d1) and about 1e-4 (d2, the ratio moves
+1e-3 per check near a crossing). Refuted by a differing MeshBlock set or flag at any check, or a ratio
+beyond the floor. If the card lane does not come before I report, the task stays in the queue and the
+report says so.

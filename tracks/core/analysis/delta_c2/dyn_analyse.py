@@ -133,7 +133,7 @@ if "A" in logs:
 # ---- constraint norms
 H = {}
 for case in ("U", "A", "S", "R"):
-    p = where(case, "dyn.z4c.hst")
+    p = where(case, "dyn.z4c.user.hst")
     if os.path.exists(p):
         H[case] = hst(p)
 if H:
@@ -150,15 +150,21 @@ if H:
         print(row)
     if "A" in H and "S" in H:
         ts = H["S"]["time"]
-        fa = np.sqrt(H["A"]["H-norm2"]/H["A"]["Volume"])
-        fs = np.sqrt(H["S"]["H-norm2"]/H["S"]["Volume"])
-        late = ts >= 0.7
-        ratio = np.interp(ts[late], H["A"]["time"], fa)/fs[late]
-        print(f"  H rms of A over S for t >= 0.7: {ratio.min():.3f} to {ratio.max():.3f}")
-        ma = np.sqrt(H["A"]["M-norm2"]/H["A"]["Volume"])
-        ms = np.sqrt(H["S"]["M-norm2"]/H["S"]["Volume"])
-        ratio = np.interp(ts[late], H["A"]["time"], ma)/ms[late]
-        print(f"  M rms of A over S for t >= 0.7: {ratio.min():.3f} to {ratio.max():.3f}")
+        for name in ("H-norm2", "M-norm2", "C-norm2"):
+            fa = np.sqrt(H["A"][name]/H["A"]["Volume"])
+            fs = np.sqrt(H["S"][name]/H["S"]["Volume"])
+            for lo, hi in ((0.7, 1.01), (0.3, 0.7), (0.05, 0.3)):
+                w = (ts >= lo) & (ts < hi)
+                if w.any():
+                    ratio = np.interp(ts[w], H["A"]["time"], fa)/fs[w]
+                    print(f"  rms {name[0]} of A over S for {lo} <= t < {hi}: {ratio.min():.3f} to "
+                          f"{ratio.max():.3f} ({w.sum()} records of S)")
+    if "A" in H and "U" in H:
+        for name in ("H-norm2", "M-norm2"):
+            for c in ("A", "S"):
+                if c in H:
+                    print(f"  rms {name[0]} at the last record: {c} {np.sqrt(H[c][name][-1]/H[c]['Volume'][-1]):.4e}, "
+                          f"U {np.sqrt(H['U'][name][-1]/H['U']['Volume'][-1]):.4e}")
 
 # ---- restart
 if "R" in logs and "A" in logs:

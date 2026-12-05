@@ -75,6 +75,7 @@ def predict(a):
         for key in sorted(tree.leaves):
             ratio = cache[key][0]/mean
             f = flag_of(key[0], ratio, a.ladder, a.hyst)
+            f_ladder = f    # what the criterion's line of the run shows (before the radii)
             # <z4c_amr> radius_<n>_rad, radius_<n>_reflevel (Z4c_AMR::RefineRadii, which
             # follows every method): a block with a corner nearer the origin than the radius
             # is refined below that level and not derefined on it
@@ -90,7 +91,7 @@ def predict(a):
                         elif lev == int(rl) and f == -1:
                             f = 0
             flags[key] = f
-            rows.append([*key, ratio, f])
+            rows.append([*key, ratio, f_ladder, f])
             lev = key[0]
             if lev < len(a.ladder):
                 margin = min(margin, abs(ratio - a.ladder[lev]))
@@ -155,6 +156,7 @@ def main():
             ok = False
             continue
         want = {tuple(r[:4]): (r[4], r[5]) for r in ch["blocks"]}
+        held = sum(1 for r in ch["blocks"] if len(r) > 6 and r[6] != r[5])
         have = got["blocks"]
         same_set = set(want) == set(have)
         nflag = sum(1 for k in want if k in have and want[k][1] != have[k][1])
@@ -167,7 +169,8 @@ def main():
               f"{'equal' if same_set else 'DIFFERS'}; flags differing {nflag}; flagged "
               f"+{got['nup']} -{got['ndown']} (predicted +{ch['nup']} -{ch['ndown']}); "
               f"max |ratio - predicted| {dr:.3e}; |mean - predicted| {dm:.3e}; "
-              f"margin {ch['margin']:.3e}  {'ok' if good else 'FAIL'}")
+              f"margin {ch['margin']:.3e}" + (f"; flags changed by the radii {held}" if held else "")
+              + f"  {'ok' if good else 'FAIL'}")
         if not same_set:
             print("   only predicted:", sorted(set(want) - set(have))[:12])
             print("   only in the run:", sorted(set(have) - set(want))[:12])
