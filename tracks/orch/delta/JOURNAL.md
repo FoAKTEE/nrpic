@@ -862,3 +862,139 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   that ("never delete what you did not create"), which is weaker than the user's rule (nothing on disk is
   deleted without the user's word). Rule tightened: no agent deletes any file, its own included; leave it
   and list it in the report; ulimit -c 0 before runs. All running agents told.
+
+## 2026-12-04 12:02 CST, entry 39: the user's answer on deletions
+
+- The user: "no, you can delete those, I am just asking". Entry 38's tightening reverted to a middle rule:
+  agents may delete their own temporary files (core dumps, probe scripts, their own redundant queue tasks)
+  and say so in their report; never other agents' files, registered run outputs, results or data.
+  scratch/orch/tmp/nbprobe.py (the screen agent's probe) deleted. Agents told.
+
+## 2026-12-04 12:06 CST, entry 40: v14 builds; port check P-v14 (prediction before the run)
+
+- Builds (VER=v14, cn011, 16 jobs each): build_cpu_v14 in 8 min (sha256 0ff1d963...), build_gpu_v14 in
+  15 min (910bcaf9...); logs scratch/orch/builds/v14_{cpu,gpu}.out. Next: cpu_mpi, gpu_mpi (for D9(d)),
+  cpu_nofma, omp, the H200 pair.
+- Prediction P-v14: tracks/orch/delta/port/v14_bytes.sh runs build_cpu_v13 and build_cpu_v14 on three
+  decks (adm_mass_puncture; sr_stochastic_draws 8 cycles; the M1 deck p1e-2 n128, 2 cycles) and every
+  output file is identical byte for byte, as many files from each, because RELEASE-v0.14 says the option
+  absent keeps the bytes of v13 and the compiler and flags are the same. Refuted by any differing or
+  missing file. If it holds, NRPIC_GPU_EXE / NRPIC_CPU_EXE move to v14 in a commit of their own.
+
+## 2026-12-04 12:20 CST, entry 41: P-v14 first attempt (cut by the lane's end; one deck void by my script)
+
+- Run orch-20261204-180704-cbab230 (finished "failed", exit -15: the processor lane 24979146 ended at
+  12:17 and cancelled every step). adm_mass_puncture: 6 of 6 files identical, v13 against v14. The
+  stochastic deck failed on both executables ("cannot open the mode file sr_stochastic_modes.txt"):
+  my script ran it from the repository root, but decks under problems/ name their mode files relative
+  to their own directory (clone_check.sh does cd there). Void, a script error, no statement about the
+  code. The M1 deck was cut before the v13 side finished. The two MPI builds were cut too (incremental).
+- Script fixed (per-deck working directory); rerun on the new lane 24982918 (cn137) with the same
+  prediction P-v14 (entry 40), unchanged.
+
+## 2026-12-04 12:24 CST, entry 42: sign check I2 holds; the 288 strata members enqueued
+
+- M1 agent (delta/pbh-m1 0352b1280, merged; its entries 15-17): I2 HOLDS. Mesh zeta_1 of seed 20261204
+  against the screen twin (sign -1): rho = +0.99999996 once the half-cell offset is applied (twin point j is
+  the dump's cell centre j + 1/2; without it 0.973); s of the seed 3.5401 (mesh) against 3.5414 (twin) at
+  the same cell. Figure fig_sign_check.png looked at: the two maps are the same field. Its own reader's
+  sign tested separately (phi_dot = +Pi measured; the flipped sign gives -0.99999996). Slice test of three
+  screened seeds (noise_sigma = 100, nlim = 0): code draws equal the twin's to 1 - 4e-12, the strata file's
+  s_full equals the reference route to 4e-15. Whole members of those seeds: card task 15-pbhm1-e2e-3seeds.
+  For the estimator: Cbar_l read from -1/2 ln chi at N_f is zero to 1e-6; peaks are read through delta N.
+- Enqueued (tracks/orch/delta/pbh/prod/enqueue_strata.sh, from wt/prod at ee52306ef): the 288 members of
+  strata_m1_p1e-2.list as 36 tasks 35-pbhP1-p1e-2-gNN-sXX of 8 members each, highest stratum first, one
+  registered run per task, release card build, full dumps (288 x 537 MB = 155 GB; /work/hdd/bfvt holds
+  73 of 1000 GB). Ahead of them in the queue: 15 (e2e), 25 (screen card tests), 30 (whole 256^3 member,
+  TH-1 B), 31-32 (TH-1 C, D).
+
+## 2026-12-04 12:24 CST, entry 43: TH-1 and TH-2 merged; M1 is a validation model for NR against delta N
+
+- TH-1 (delta/pbh-th1 0a4eea5ec, merged 62e17ad24^) and TH-2 (delta/pbh-th2 1d04d6be0, merged 62e17ad24):
+  outcomes in DESIGN 14 items 13-14. Figures looked at: TH-1 sweep_m1c32.png (state residual flat in
+  time after the USR exit, 1e-4 to 3e-3 against amplitude; the full reader rises as the amplitude), TH-2
+  fig_beta.png (beta rung by rung; R3 with the fixed threshold crosses the f_PBH = 1 line at 8.4e-3).
+- Failed predictions recorded by the agents: TH-1 P-TH1-7 (one corner), -8, -9, -9b, -10, M0 amplitude;
+  TH-2 the peak pipeline (no threshold with the averaged criterion). TH-1 deleted the raw dumps of three of
+  its processor runs before the no-delete notice (mode coefficients kept).
+- Orchestrator's reading, for the user: in M1 the NR state stays linear and the reader is the exact delta N
+  map (the potential is quadratic after the first join), so NR must reproduce R3/R4 there; M1 validates the
+  machinery to a stated precision but cannot show NR differing from separate universes. That needs a model
+  whose potential is not quadratic through the transition, the evolution after N_f, or the collapse.
+- Second-agent checks: TH-1 reads TH-2's section 05 (map exactness, coefficients, one loop, beta), TH-2
+  reads TH-1's section 04 and reconciles zeta_S; a new agent re-derives the criterion failure independently.
+- The user asked (mid-turn) whether this needs AMR on the regions to be refined: answered in the report;
+  recorded in entry 44 after the answer.
+
+## 2026-12-04 12:28 CST, entry 44: the user's decision: the collapse is the NR result (C1); AMR for collapse
+
+- The user asked mid-turn "this might require AMR onto the need-to-refine region?". Answer given: not for the
+  inflation stage of M1 (the NR state is linear to 1e-4-1e-3 at 32^3 and 128^3 alike, the band is far outside
+  the Hubble radius at N_f, and a refined MeshBlock evaluates the same band of noise modes: refinement sharpens
+  derivatives but adds no shorter modes; noise_draws stops on refined meshes today); yes for the collapse (C1's
+  F6 nests four static levels on the known peak; C2 is the adaptive ladder); a zoom-in with extra modes during
+  inflation would be a new source item, later.
+- Then: "yes, agree on b (b) Make the collapse the NR result, through C1." Recorded as DESIGN 15 item 7; the
+  PRX note's abstract sentence "the collapse itself is not simulated" replaced (old text kept as a comment).
+  Read as also approving the second, non-quadratic model at low priority (the "yes" answered that question);
+  told to the user as an interpretation.
+- Housekeeping: DESIGN items 10-14 (written as section 14 items) had been appended after section 15; moved
+  back into section 14, text unchanged.
+- Actions: C2 core-role agent started now (adaptive refinement onto the collapsing region, z4c_amr), not
+  after F6; C1 and C2 card tasks get queue priority 12 (ahead of everything); the collapse agent plans the
+  pilot from the screened members; the M1 agent builds the sharp-family model at low priority.
+
+## 2026-12-04 12:32 CST, entry 45: the collapse line staffed; queue re-measured
+
+- Collapse agent (delta/pbh-collapse 1008fc775, merged feb0c2804): NRCOSMO2 writer and reader (round trip
+  bit for bit), F2/F3 files, transfer tables for both lapses (two derivations agree to 3.7e-7), F6 data
+  (C_m = 0.587 and 0.391, root 64^3 and 256^3 files), proposed F6 deck (one A100 card-hour per run,
+  estimate). Three corrections relayed to C1: 19 arrays not 20; F3's zeta clause becomes "phi follows the
+  table"; C1.2 accepts a file mesh 2^p x root (root 64^3 data are 2.4e-2 off in the Hamiltonian above
+  threshold: enough for F6's yes/no, not for a 1 per cent threshold). Failed predictions recorded by it
+  (file size; root data above threshold; 256^3 on the finest level 5.6e-3 against 1e-3).
+- Started: C2 core-role agent (delta/core-c2: <z4c_amr> method = lapse_ratio with hysteresis, ordered box
+  mean, z4c_amr.* only). Collapse agent: V2 spherical validation plan to 1 per cent, the NR member ->
+  NRCOSMO2 path (whole periodic box, environment included), the pilot specification. M1 agent: second model
+  scoped before any build (low priority, processors). Criterion agent (entry 43) supplies the peaks.
+  Collapse-path card tasks take prefix 12-.
+- Queue re-measured 2026-12-04 12:32 (--test-only): gpuA100x4 1 or 4 cards, 2-4 h -> 2026-12-21
+  (4443 pending); gpuA100x8 2 cards 4 h -> 2026-12-11; gpuH200x8 1 card 2 h -> 2027-01-06. Interactive
+  A100 lane 24977995 still pending (since 09:14); three batch gpuA100x4 jobs 24972856-59 pending. No card
+  has run since 08:47. Unchanged plan: hold the interactive submissions; the preempt partitions remain
+  the user's decision.
+
+## 2026-12-04 12:37 CST, entry 46: P-v14 HOLDS on processors; processor default moved to v14
+
+- Run orch-20261204-182123-eaa6a8c (completed, exit 0; 36 files checksummed): serial processor builds v13
+  (c66b210fcf8c933f) and v14 (0ff1d963c250c97d), the multi-rank option absent. adm_mass_puncture 6 of 6 files
+  identical (history, mass, four restart files); sr_stochastic_draws, 8 cycles, run from its own directory,
+  4 of 4 identical (dump, modes, both histories); M1 deck P_max = 1e-2 at 128^3, 2 cycles, 4 of 4 identical.
+  Prediction P-v14 (entry 40): HOLDS.
+- Deviation from entry 40, stated: that entry moved both defaults on this result, but the check ran the
+  processor builds only. NRPIC_CPU_EXE moves to v14 now (harness/env/machines/delta.sh, a commit of its
+  own); NRPIC_GPU_EXE stays at v13 until the same three decks agree byte for byte between the v13 and v14
+  card builds: queue task 13-port-p-v14-card, same prediction (identical). The production member script
+  run_member.sh uses its own ATHENA_GPU default (v13) and is unaffected either way.
+- Builds: gpu_mpi_v14 linked (12:34). cpu_mpi_v14 failed at link: scalar_field_noise.cpp.o had been
+  truncated when the lane ended at 12:17 (file(1) says "data"). My own build artefact, deleted; rebuild
+  started. CPU batch re-measured: cpu partition 1 node, 4-12 h -> 2026-12-07/08; the interactive
+  processor lane stays the only processor resource today, shared by all agents.
+
+## 2026-12-04 12:50 CST, entry 47: TeX installed (user's permission); both papers compile; estimator merged
+
+- The user: "feel free to install a tex yourself". TeX Live 2026 (scheme-basic + collection-latexrecommended,
+  collection-fontsrecommended, revtex, natbib, latexmk), official installer from CTAN (sha512 OK), under
+  /projects/bfvt/hwang57/tex/texlive (327 MB), installed on the processor lane; my download directory deleted.
+  Page renderer: PyMuPDF in a separate venv /projects/bfvt/hwang57/envs/pdftools (the project .venv untouched).
+- tracks/orch/delta/pbh/build_papers.sh compiles note/ and techpaper/ into <paper>/build/ (ignored). Fixes: a
+  double subscript in section 05 (\Cbar_{,g} -> \bar{\mathcal C}_{{\rm l},g}; TH-2's file, one token);
+  techpaper \bibliography{refs} with BIBINPUTS on ../note (bibtex refuses ../ paths). Both compile with no
+  undefined reference or citation: note 2 pages, techpaper 35. Pages looked at: note p1, techpaper p1-2; the
+  status table overflowed the margin, rewritten with wrapped columns and brought up to date; the note's
+  introduction no longer says the collapse is not computed.
+- Estimator agent (delta/pbh-ng 34cc8fff9, merged 44b61a94b): estimators validated on synthetic fields (no
+  bias at f_NL = 0, 5/12; member scatter used for errors; counts: 4 members give sigma(f_NL) = 0.1 at 1e-2);
+  336 plain members queued (39-41-ng-*). No member has run (no card). Added by me: the 64 members at 1.5e-2
+  (41-ng-m1-s*-p1.5e-2, its deck and tables checked to exist); disk is not the limit (81 of 1000 GB).
+  Second-agent check of its validation: owed before citing.

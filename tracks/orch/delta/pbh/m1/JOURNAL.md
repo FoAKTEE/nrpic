@@ -789,3 +789,140 @@ sigma_injected (the json has both).
   tail deficit: a step bias, predicted, measured, removed), 4 (labels), 5 (paper text, entry 12).
 - Still an estimate: nu_c "with the map" (a local map on a mean profile). The residual -0.4 to -1.2 per cent
   of the conditional median is attributed to the bin's mean-median offset by an estimate only.
+
+## Entry 15 (2026-12-04 12:00 CST): third brief (coordinator): the sign of zeta against the screen's twin (I2) and seed -> code -> s end to end; predictions before the runs
+
+**P-M1-14 (I2, the sign).** Member: seed 20261204, P_max = 1e-2, 128^3, last dump of run
+`orch-20261204-135738-3535433`. My mesh zeta_1 = -(1/2) ln(chi/<chi>) - (H/Pi)(phi - <phi>) (delta N of the
+slice's cells to the uniform-field surface, first order). The screen's twin field: `screen.setup(deck,
+mode_file = screen/inputs/m1_p1e-2_n128_Nf.modes, sign = -1, kernel = "one")`, `screen.nu_reference(seed, S)`
+(zeta_twin/sigma on the 128^3 grid), and with `kernel = "gbar", r0 = 0.7225` its nu field. Argument for the
+sign [BACKGROUND]: the code kicks delta Pi by +R Pi_b/H (`kick_pi_fac = pi_sign * alpha * Pi_b / H`,
+`noise_pi_sign = 1`), i.e. delta phi = +R phi_dot/H in the flat-like gauge of the sources, so
+zeta_1 = -H delta phi/phi_dot = -R: the minus sign of DESIGN 3.2.
+Prediction: the correlation coefficient of zeta_1 with the twin field (which carries sign -1) is **+1 up to the
+non-linear part: above +0.98** once the two grids are aligned. Alignment is not known to me in advance (my
+zeta_1 lives at cell centres, the twin's grid is "x_c + j h" at corners; index order of the dump (x, y, z)):
+the script tries the three shifts 0, +h/2, -h/2 of the twin field (a phase in Fourier space) and both index
+orders, reports all, and the largest |rho| decides; the others should be visibly lower (half a cell is a
+phase of pi n/128 per axis: rho about 0.9 for the full band, 0.99 for |n| <= 8) or near 0 (wrong index
+order). Also reported: rho restricted to |n| <= 8, the same for the Cbar_l fields, and s of this seed from
+the mesh against the twin's. Refuted (THE SIGN IS WRONG) if the aligned rho is below -0.98. If |rho| < 0.9 in
+every alignment, the twin's draws are not the code's and the screen is void whatever the sign. For peaks of
+zeta the screen must take the maximum of +Cbar_l[zeta] (kernel 4 j2(k r0) on zeta: positive at a maximum of
+zeta), i.e. of -Cbar_l[R] if zeta = -R.
+
+**P-M1-15 (end to end).** The brief asks to run three screened seeds "only as far as the initial slice, or one
+step" and to compute s from the slice. That cannot work as asked, [VERIFIED in the source,
+`scalar_field_slice.cpp`/`scalar_field_noise.cpp`]: the slice holds only the part of each mode already
+outside the coarse-graining scale at N* (window tanh(5 ln(k_sigma/k)), k_sigma(N*) = 1: half of |n| = 1,
+3e-4 of |n| = 4, nothing of the rest); the other modes enter as sources during the run. So the test is made
+with WHOLE 128^3 members of the processor build (OpenMP build `.work/build_omp_v13`, 16 threads, one rank; the
+deck unchanged but for the seed), read at N_f with my reader: zeta_1 of the last dump, Cbar_l(x; r0) = inverse
+FFT of 4 j2(k r0) zeta_1(k), r0 = 0.7225, s = max over the 128^3 cells / 0.105376, with the sign P-M1-14 finds.
+Seeds: the first of the list in strata [3.0, 3.5), [5.5, 6.0), [6.5, 7.0). Prediction: s_mesh/s_full(strata
+file) = 1.00 +- 0.03 for each (first-order reader on a field whose growing-mode amplitude is linear in the
+draws; the mesh maximum is at cell centres, the screen's at corners: below 1e-3), and the cell of the maximum
+within 2 cells of the recorded one. Refuted by a ratio outside [0.9, 1.1] on any seed, or by a maximum
+elsewhere in the box. Cost [ESTIMATE]: unknown for this build; measured in a 4-cycle debug pass first.
+
+### Entry 15, addendum (12:10 CST): the end-to-end test is split in two; prediction for the slice part (before it runs)
+
+Debug pass (unregistered, `scratch/orch/tmp/pbh-m1/dbg_omp`): the OpenMP processor build needs 47 s per cycle
+at 128^3 on 16 threads of the shared node (4.5e4 zone-cycles/s): a whole member would take 7.6 hours. Whole
+members on processors are out. So:
+(a) **Whole members on a card**, three screened seeds, through the card queue (80 s each when a card worker
+    runs; none has run since 08:47). Prediction P-M1-15 stands for them.
+(b) **Slice test on processors, now** (P-M1-16): the same three seeds with `noise_sigma = 100` and `nlim = 0`,
+    so that the window is open for every band mode at N* and the initial slice holds the whole band with the
+    mode file's R_q(N*). zeta_1 of dump 0 against the twin field made by the screen's code from the deck's
+    own mode file (R at N*, sign -1, kernel one), twin shifted by +h/2 as found in P-M1-14's run. This tests
+    seed (three 14-digit seeds above 2^32) -> code draws -> field without the twin on the code's side.
+    Prediction: rho >= 0.9999 and slope 1 +- 1e-3 for each seed; and the twin's full s (reference route, no
+    proxy, N_f shell factors) equals the strata file's s_full to 1e-6. Refuted by |rho| < 0.99 for any seed
+    (then the code's draws for large seeds are not the twin's). If zeta_1 of a sub-horizon slice is not the
+    field the twin makes (the slice's window or the delta Pi correction enter), rho will be between and the
+    test says nothing: stated in advance as a possible inconclusive outcome.
+
+## Entry 16 (2026-12-04 12:14 CST): outcomes of P-M1-14 (the sign) and P-M1-16 (slice); one more check of my own reader, predicted before it runs
+
+**P-M1-14: PASSED. The screen's sign -1 is right.** Run `orch-20261204-180226-26e8875` (figure
+`fig/fig_sign_check`, looked at: the two maps are the same map, the scatter is the diagonal).
+Mesh zeta_1 of the last dump (t = 7.161) against the twin's field with sign -1, band |n|^2 <= 1024:
+
+| index order | twin shift (cells) | rho(zeta) | rho, n <= 8 | rho(Cbar_l) | slope |
+|---|---|---|---|---|---|
+| (x, y, z) | +1/2 | **+0.99999996** | +0.99999996 | +0.99999996 | 0.999975 |
+| (x, y, z) | 0 | +0.9731 | +0.9933 | +0.9917 | 0.9731 |
+| (x, y, z) | -1/2 | +0.9024 | +0.9736 | +0.9676 | 0.9024 |
+| (z, y, x) | any | +0.04 | +0.05 | +0.06 | |
+
+So zeta_1(mesh) = -R(twin) to 3e-4 sigma rms in Cbar_l, with the twin's grid half a cell from the cell
+centres: the twin's point j is the cell centre j + 1/2 of the dump (its "corners" are at x_min + (j+1) h in
+the dump's indexing, or the dump's cell j is the twin's point shifted by -h/2: which of the two names is a
+convention of the estimator's, not of this test; the estimator must use the +h/2 shift when it places the
+conditioning centre). The prediction "above +0.98" passed, and my guess of 0.9 for a half-cell misalignment
+was right in size (0.973 and 0.902: the wrong shifts are not symmetric because one of them is a whole cell
+off). The non-linear part is invisible at first order here (1 - rho = 4e-8), as it must be: both fields are
+first order by construction and the member's own `.modes` record supplies the shell factors.
+s of this seed: mesh max(+Cbar_l)/sigma = 3.5401 at cell (15, 6, 4), twin 3.5414 at the same cell (at
+corners); the other tail 3.8224 against 3.8218.
+**Which sign of Cbar_l:** peaks of zeta are maxima of +Cbar_l[zeta] = -Cbar_l[R_lockstep]: the screen's
+`--sign -1` with `--tail max` (smax). The lists stand as they are.
+
+**P-M1-16 (slice): PASSED.** Run `orch-20261204-180935-bb52a68` (serial v13 processor build, three slices
+with the whole band, nlim = 0):
+
+| seed | stratum of s' | rho (+h/2) | slope | twin full s (reference route) | strata file s_full | difference |
+|---|---|---|---|---|---|---|
+| 21000000061637 | [3.0, 3.5) | 0.999999999996 | 0.9999981 | 3.653764183311577 | 3.6537641833115746 | 2e-15 |
+| 20000001878366 | [5.5, 6.0) | 0.999999999996 | 0.9999981 | 5.381836350694288 | 5.381836350694284 | 4e-15 |
+| 20000001272205 | [6.5, 7.0) | 0.999999999996 | 0.9999981 | 6.480866586452462 | 6.480866586452461 | 2e-15 |
+
+The code's draws for 14-digit seeds are the twin's, mode by mode (1 - rho = 4e-12), and the file's s_full is
+the reference route's. Note for readers of the strata file: the strata are bins of the PROXY s' (|n|^2 <= 64
+on 32^3); the full s of a member can lie outside its bin (first seed: s' = 3.33, s = 3.65; second: s' = 5.52,
+s = 5.38). That is by design (DESIGN 14 item 12) and the weights use s', but "a member of [5.5, 6)" does not
+mean s in [5.5, 6).
+The slope 0.9999981 (the same for the three) is the first-order reader on a slice with sigma = 2.1e-3.
+
+**P-M1-17 (my reader's own sign, before the run).** P-M1-14 rests on the sign convention of MY zeta_1. Two
+conventions enter: -(1/2) ln chi is the local ln a (chi falls as the volume grows), and phi_dot = +Pi at
+unit lapse in -(H/Pi) delta phi. If the code's Pi had the other sign, my second term would be wrong, and if
+that term dominated, the I2 answer would flip. Check on the smoke member: (i) d<phi>/dt between the last two
+dumps against <Pi>: predicted equal in sign and within 20% (lapse 1, Pi changes over the interval);
+d<ln chi>/dt = -2H = (2/3)<K> < 0. (ii) the two terms separately against the twin: at N_f the member is in
+the code's own slicing, so I do not know the split; predicted: with the wrong sign of the second term
+(t_chi - t_phi), rho and slope against the twin are NOT both 1 (if they were, the second term would be
+negligible and the check empty, which would also settle it: then zeta_1 = -(1/2) ln chi alone, whose sign is
+not in doubt). Refuted if d<phi>/dt and <Pi> have opposite signs.
+
+## Entry 17 (2026-12-04 12:18 CST): P-M1-17 outcome; state at the third hand-back
+
+**P-M1-17: PASSED, and it shows where the sign lives.** Run `orch-20261204-181423-0ec27ba`
+(`results/sign_terms.json`). d<phi>/dt between the last two dumps = +1.994e-4, <Pi> = 1.532e-4 and 2.542e-4
+at the two ends (mean 2.04e-4): same sign, 2% from the mean, so phi_dot = +Pi. d<ln chi>/dt = -1.9994 =
+(2/3)<K>. The two terms of zeta_1 at N_f: the chi term has sigma 1.6e-7, the phi term 0.1286. The mesh at N_f
+is in a flat slicing to 1e-6 of zeta (epsilon is tiny: the metric does not yet carry the perturbation), and
+zeta_1 IS -(H/Pi) delta phi. With the other sign of Pi the correlation with the twin is -0.99999996, as
+predicted "not both 1": the check was not empty. So the I2 answer rests on one convention, zeta = -H delta
+phi/phi_dot on flat slices (delta N: where the field is ahead along its motion, less expansion remains), with
+phi_dot = +Pi measured. [BACKGROUND, not tested here] zeta = -H delta phi/phi_dot equals -H delta rho/rho_dot
+only on the attractor; at N_f the member is 3 e-folds into the eta_H = -0.5 phase, so this holds up to the
+decaying mode; an overdensity is zeta > 0 in this convention.
+Consequence for the estimator: Cbar_l taken from -(1/2) ln chi of a dump at N_f is ZERO to 1e-6. Peaks at
+N_f must be read through delta N (my reader) or after the field has decayed into the metric.
+
+**Done:** I2 (sign -1 right, smax is the peak tail, lists stand); slice test for three screened seeds
+(code's draws = twin's for 14-digit seeds; file's s_full = reference route to 4e-15).
+**Not done:** s from WHOLE members at N_f for the three seeds (P-M1-15). The processor build needs 47 s per
+cycle at 128^3 (7.6 h a member); the card lane has been pending since 08:47 (projected start 14:04). Queue
+task `15-pbhm1-e2e-3seeds` holds the three members (registered inside, 5 minutes of one A100); to read:
+`sign_check.py OUT s screen/results/strata_m1_p1e-2_full.json 1 0 <run>/seed_<seed>=<seed> ...` (mesh at cell
+centres; expect s_mesh/s_full = 1 +- 0.03 and the maximum at the cell the twin gives after the +h/2 shift).
+What the two finished tests already imply for it: for seed 20261204 the mesh at N_f equals the twin with the
+N_f shell factors to 3e-4 sigma, and for the three seeds the code draws what the twin draws. What they do not
+cover: a non-linear effect at s = 5.4 to 6.5 (zeta_1 up to 0.7 at the peak) on the first-order reader.
+Still open from before: whole 256^3 member (task `30-pbhm1-whole256-p1e-2`), rerun of T1-T3.
+Unregistered debug output of mine, left in place: `scratch/orch/tmp/pbh-m1/dbg_omp` (two history files).
+Nothing deleted.

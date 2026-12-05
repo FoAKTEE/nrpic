@@ -1040,36 +1040,6 @@ this file). Orchestrator's journal entries 22 and 28. Where they agree, the text
    Open: skewness against steering bias at small n; the model share tested only against an exact
    probit; the model share must be fitted on the functional it is applied to.
 
-## 15. Target: Physical Review X (the user's decision, 2026-12-04)
-
-The program is written for PRX. What that adds to the PRD-length plan above, and what decides it.
-
-1. Claims. (A) A full-GR computation of the PBH abundance from inflation ["first" only after K1-K4
-   and the user's reading]. (B) The ladder: field theory, order by order, against NR for the power
-   spectrum, the bispectrum and the tail, modelled on the post-Minkowskian-against-NR figure of
-   arXiv:2204.05194 (its Fig. 1); the regime where perturbation theory diverges (sigma nu^3 of order
-   one) is where black holes form. (C) The amplitude for f_PBH = 1 rung by rung, and (later phase)
-   its scalar-induced gravitational-wave signal for LISA and pulsar-timing arrays.
-2. Two papers, both in git and written as the work happens: the PRX paper `note/main.tex`, and the
-   technical record `techpaper/main.tex` (one owner per section file; status table updated with
-   every outcome; numbers only from registered runs).
-3. New work, assigned 2026-12-04: TH-1 (linear rung in the code's variables and gauge: geodesic
-   slicing, zero shift, the code's sources and initial slice; branch delta/pbh-th1); TH-2 (in-in
-   bispectrum through USR, delta N to all orders, g_NL and tau_NL, one loop, the PDF rung by rung;
-   delta/pbh-th2); the estimator agent (P, B, cumulants of the NR output, validated on synthetic
-   fields, member counts for sigma(f_NL); delta/pbh-ng); the collapse agent (scoping an end-to-end
-   leg from the NR peaks through re-entry to collapse in GR hydrodynamics; delta/pbh-collapse).
-4. Plain members for P and B need neither S6 nor screening: M0 and M1 at 128^3 (about 100 s per
-   member on one A100), at P_max = 1e-3 (where R0 must hold), 2e-3, 5e-3, 1e-2; counts from the
-   estimator agent's sigma(f_NL). They run now on the card queue.
-5. What PRX needs that the plan did not guarantee: the dark-matter window (nu = 8 to 9) needs S6
-   (screening reaches s = 6 to 7); the collapse step is the main referee target (end-to-end leg if
-   the scoping says it is feasible, else robustness across threshold prescriptions); generality:
-   M2 becomes required, with the amplitude scan of M1; honest errors: item 9 above.
-6. Go/no-go for the PRX framing, after P1: (i) the perturbative rungs spread where NR is measured;
-   (ii) NR differs from the best separate-universe rung (R3 or R4) by more than its interval in the
-   amplitude for f_PBH = 1, or agrees at a precision that closes the question; (iii) w_c <= 0.2.
-   Otherwise return to the user with the alternative (PRL with a PRD companion).
 10. M1 built and smoke-tested (delta/pbh-m1, merged; m1/JOURNAL.md entry 7.1 lists the design points
    found wrong). Memory: 128^3 4.0 GB, 256^3 27.4-28.9 GB, 384^3 92-98 GB (one H200; not one
    A100), 512^3 about 220 GB. Cost: 0.022 card-h per 128^3 member, 0.47 per 256^3 member. The
@@ -1124,4 +1094,74 @@ The program is written for PRX. What that adds to the PRD-length plan above, and
    draws; above 32^3 the screen uses the proxy and records the full s of members; the Gaussian-maxima
    expectation is a check only where R_* exceeds about 2 cells (it failed by up to 1.49 on the M0 field with
    R_* = 1.3 cells, held to 1.03-1.09 for the M1 proxy); the `.modes` record holds shell factors, not draws.
+13. Linear rung R0 in the code's gauge (TH-1, delta/pbh-th1 0a4eea5ec, merged; techpaper section 04).
+   On geodesic slices zeta_S is not zeta even at order (k/aH)^0: zeta_S = -H Int eps1 R dt + ..., 8e-6 of R
+   in M1 at N_f; the curvature perturbation sits in delphi and the reader's map carries it (adopted: leg
+   5.4(f) judges the reader, not zeta_S or delphi; the zeta_S entry of the observables table reads
+   H Int eps1 R dN). NR against R0, paired with each member's own draws: the STATE (delphi, zeta_1) is
+   linear to 1e-4-1e-3 up to peak power 0.1 (second order 6e-3 sigma_zeta, set at the USR exit), while the
+   READER departs as 0.31-0.36 sigma_zeta, reproduced within 0.88-1.02 by the one-patch map applied to a
+   Gaussian field (an estimate). 32^3 processor ensembles plus single 128^3 members; the 13 card tasks at
+   128^3 (30-32-th1-*) are queued.
+14. Non-Gaussian rungs R1-R3 (TH-2, delta/pbh-th2 1d04d6be0, merged; techpaper section 05). After the first
+   join Case I is one quadratic potential (V''/H^2 = -7/4, Wands dual), so delphi is Gaussian and
+   zeta = -2 ln(1 - zeta_g/2) exactly; f_NL = 5/12, g_NL = 25/108, tau_NL = 1/4. In-in tree bispectrum on
+   1239 box triangles 0.384-0.417, local in shape (the bulk part -0.033 to -0.010 is the only shape
+   dependence); one loop Delta P/P = sigma^2/2 plus a convolution term below 0.5 per cent. Section 4's map
+   for M1 is -2 ln(1 - zeta_g/2) (adopted). beta with ONE fixed threshold on Cbar_l (c_c = 0.883):
+   P_max for beta = 2.6e-15 is 1.150e-2 (R0), 1.070e-2 (R1), 1.006e-2 (R2), 8.38e-3 (R3), 6.53e-3 (M1's
+   mean profile with the map). FAILED: the peak pipeline with the averaged criterion has no threshold at
+   1e-2 (the non-linear averaged compaction of located peaks sits at 0.39-0.42 with scatter 0.02-0.03 for
+   linear Cbar_l from 0.65 to 0.94); its beta values are artefacts. Adopted for 2.5: the criterion is
+   defined, and checked to have a sharp threshold on lattice peaks, before any beta is quoted.
+   CONSEQUENCE for the PRX claim (orchestrator, journal entry 43): with items 13 and 14, M1 is a model in
+   which full NR to N_f is linear in the field and the reader is the exact delta-N map, so NR should
+   reproduce R3/R4 by construction: M1 is a precision validation (NR = delta N to a stated per cent), not
+   the place where NR can differ. Where NR can differ: models whose potential is not quadratic through and
+   after the transition (the sharp family with finite h, M0 at larger amplitude, M2), the evolution after
+   N_f, and the collapse itself (C1). Decision on the model for the PRX claim: the user's (asked).
+
+## 15. Target: Physical Review X (the user's decision, 2026-12-04)
+
+The program is written for PRX. What that adds to the PRD-length plan above, and what decides it.
+
+1. Claims. (A) A full-GR computation of the PBH abundance from inflation ["first" only after K1-K4
+   and the user's reading]. (B) The ladder: field theory, order by order, against NR for the power
+   spectrum, the bispectrum and the tail, modelled on the post-Minkowskian-against-NR figure of
+   arXiv:2204.05194 (its Fig. 1); the regime where perturbation theory diverges (sigma nu^3 of order
+   one) is where black holes form. (C) The amplitude for f_PBH = 1 rung by rung, and (later phase)
+   its scalar-induced gravitational-wave signal for LISA and pulsar-timing arrays.
+2. Two papers, both in git and written as the work happens: the PRX paper `note/main.tex`, and the
+   technical record `techpaper/main.tex` (one owner per section file; status table updated with
+   every outcome; numbers only from registered runs).
+3. New work, assigned 2026-12-04: TH-1 (linear rung in the code's variables and gauge: geodesic
+   slicing, zero shift, the code's sources and initial slice; branch delta/pbh-th1); TH-2 (in-in
+   bispectrum through USR, delta N to all orders, g_NL and tau_NL, one loop, the PDF rung by rung;
+   delta/pbh-th2); the estimator agent (P, B, cumulants of the NR output, validated on synthetic
+   fields, member counts for sigma(f_NL); delta/pbh-ng); the collapse agent (scoping an end-to-end
+   leg from the NR peaks through re-entry to collapse in GR hydrodynamics; delta/pbh-collapse).
+4. Plain members for P and B need neither S6 nor screening: M0 and M1 at 128^3 (about 100 s per
+   member on one A100), at P_max = 1e-3 (where R0 must hold), 2e-3, 5e-3, 1e-2; counts from the
+   estimator agent's sigma(f_NL). They run now on the card queue.
+5. What PRX needs that the plan did not guarantee: the dark-matter window (nu = 8 to 9) needs S6
+   (screening reaches s = 6 to 7); the collapse step is the main referee target (end-to-end leg if
+   the scoping says it is feasible, else robustness across threshold prescriptions); generality:
+   M2 becomes required, with the amplitude scan of M1; honest errors: item 9 above.
+6. Go/no-go for the PRX framing, after P1: (i) the perturbative rungs spread where NR is measured;
+   (ii) NR differs from the best separate-universe rung (R3 or R4) by more than its interval in the
+   amplitude for f_PBH = 1, or agrees at a precision that closes the question; (iii) w_c <= 0.2.
+   Otherwise return to the user with the alternative (PRL with a PRD companion).
+7. The user's decision of 2026-12-04 (afternoon; journal entry 44), after items 13-14 of section 14 showed that
+   in M1 NR to N_f is linear in the field and the reader is the exact delta N map: THE NR RESULT OF THE PRX PAPER
+   IS THE COLLAPSE, through C1 (and C2): full-GR collapse of realistic three-dimensional non-Gaussian peaks, taken
+   with their environment from the NR inflation members, evolved through re-entry to a trapped surface or
+   dispersal; this replaces "published radiation-era thresholds applied to the slice" (claim A) and supplies the
+   collapse criterion that the averaged compaction does not give on lattice peaks (section 14 item 14). M1 is the
+   validation model (NR = delta N to a stated precision; the ladder of claim B). A second model whose potential is
+   not quadratic through the transition (the sharp family of TH-2, f_NL = (5/2) h^2/(h - 6)^2) is built at low
+   priority, processors only until the collapse path is served. Critical path: C1 (F1-F6), C2 started at once
+   (adaptive refinement onto the collapsing region, the user's question of the same afternoon), the program's
+   initial-data writer and references, then the collapse pilot on screened members (16 peaks, then 32), with
+   card priority over every other task. Go/no-go (ii) of item 6 becomes: the collapse threshold and its
+   scatter measured on NR peaks, and beta with it, against beta from the best criterion on the slice.
 

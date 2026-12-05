@@ -1,20 +1,28 @@
 % Owner: orchestrator. Updated with every outcome.
 \section*{Status (updated with every outcome)}
 \owner{orchestrator}
+\noindent The NR result of the program is the collapse of realistic peaks (the user's decision of
+2026-12-04, DESIGN 15 item 7); model M1 is the validation model (NR against $\delta N$), since after
+its first join the potential is quadratic and the reader is the exact $\delta N$ map
+(Secs.~\ref{sec:pt-linear}, \ref{sec:pt-ng}).
 \begin{ruledtabular}
-\begin{tabular}{llll}
+\begin{tabular}{p{0.24\linewidth}p{0.22\linewidth}p{0.40\linewidth}l}
 Item & Owner, branch & State & Where \\
 \hline
-Port of core-v0.13 to Delta & orchestrator, delta/port & D1, D4(a), D5--D7, D8nd, D9(a,c) hold; D8kf held & Sec.~\ref{sec:numerics} \\
+Port of core-v0.13/v0.14 to Delta & orchestrator, delta/port & D1, D4(a), D5--D7, D8nd, D9(a,c) hold; D8kf held for the user; v0.14 merged, byte check P-v14 holds on processors (card check queued) & Sec.~\ref{sec:numerics} \\
 Estimator, I0, independent check & analysis, delta/pbh-analysis; check, delta/pbh-check & done & Sec.~\ref{sec:abundance} \\
 Allocation with honest errors & analysis, delta/pbh-analysis & done: 192/384/1536 per amplitude & Sec.~\ref{sec:abundance} \\
-M1 tables, decks, one-patch $\delta N$ & M1 agent, delta/pbh-m1 & done (4 amplitudes); 1.5e-2, 2e-2 and a whole $256^3$ member running & Sec.~\ref{sec:model} \\
-Seed screening (no S6) & screen agent, delta/pbh-screen & M1 $10^{-2}$: $1.05\times10^8$ seeds, 288 members in 9 strata; sign check I2 open; cards untested & Sec.~\ref{sec:abundance} \\
-Linear rung in the code's gauge (R0) & TH-1, delta/pbh-th1 & started & Sec.~\ref{sec:pt-linear} \\
-Non-Gaussian rungs R1--R3 & TH-2, delta/pbh-th2 & started & Sec.~\ref{sec:pt-ng} \\
-$P$, $B$, cumulants of NR output & estimator agent, delta/pbh-ng & started & Sec.~\ref{sec:measure} \\
-Collapse leg (scoping) & collapse agent, delta/pbh-collapse & scoped: feasible after core item C1 (drafted, not sent); $p=e/3$ shock tube passes & Sec.~\ref{sec:collapse} \\
-Source item S6 & core (anta or Delta): user's decision & open & DESIGN 7 \\
+M1 tables, decks, one-patch $\delta N$ & M1 agent, delta/pbh-m1 & done, six amplitudes; sign check I2 holds; whole $256^3$ member and end-to-end check queued & Sec.~\ref{sec:model} \\
+Seed screening (no S6) & screen agent, delta/pbh-screen & M1 $10^{-2}$: $1.05\times10^8$ seeds, 288 members in 9 strata, queued for the cards & Sec.~\ref{sec:abundance} \\
+Linear rung in the code's gauge (R0) & TH-1, delta/pbh-th1 & done at $32^3$ (state linear to $10^{-4}$--$10^{-3}$; reader departs as $0.33\sigma_\zeta$); $128^3$ card tasks queued; check by TH-2 running & Sec.~\ref{sec:pt-linear} \\
+Non-Gaussian rungs R1--R3 & TH-2, delta/pbh-th2 & done, six amplitudes ($\fnl=5/12$ exact); the averaged criterion has no threshold on lattice peaks; check by TH-1 running & Sec.~\ref{sec:pt-ng} \\
+Collapse criterion on lattice peaks & criterion agent, delta/pbh-criterion & running: independent reproduction of the TH-2 finding, a criterion with a sharp threshold, peaks for C1 & Sec.~\ref{sec:abundance} \\
+$P$, $B$, cumulants of NR output & estimator agent, delta/pbh-ng & estimators validated on synthetic fields; member counts; 400 plain members queued; no member run yet & Sec.~\ref{sec:measure} \\
+Collapse leg (the NR result) & collapse agent, delta/pbh-collapse & C1 inputs written and checked (NRCOSMO2, F2/F3/F6 data, transfer tables); planning V2 (spherical, 1 per cent), member initial data, pilot & Sec.~\ref{sec:collapse} \\
+Source item C1 (radiation fluid) & core role on Delta, delta/core-c1 & building & Sec.~\ref{sec:collapse} \\
+Source item C2 (refinement ladder on the lapse) & core role on Delta, delta/core-c2 & building & Sec.~\ref{sec:collapse} \\
+Source item S6 & core role on Delta, delta/core-s6 & building & DESIGN 7 \\
+Second model (potential not quadratic through the transition) & M1 agent & scoping, low priority & DESIGN 15 \\
 Induced GWs, LISA/PTA & later & planned & Sec.~\ref{sec:gw} \\
 \end{tabular}
 \end{ruledtabular}
