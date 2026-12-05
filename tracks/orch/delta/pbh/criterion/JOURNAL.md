@@ -138,3 +138,55 @@ Run C (384 members; probit of "lambda_c <= 1" against nu_t; R3 unless said):
   short power, smaller largest C_l), of Bfull by more than 3 per cent rms.
 
 Run D: predictions written before it, in its own entry.
+
+## Entry 2 (2026-12-04 12:52 CST, written up 18:05 after a forced stop of the session): outcome of run A
+
+Debug pass before it (unregistered, NOT a result): `scripts/test_lib.py` on an analytic Gaussian bump on a
+96^3 lattice at a sub-cell centre: kernels exact to 2e-15, Newton maximum to 1e-14 cells and 2e-9 in r, areal
+average against an adaptive quadrature of the analytic profile to 1e-6 (at lambda 0.6, 1, 1.3), the kernel-free
+sphere route to 6e-9. Run A: **`orch-20261204-185054-47b86ec`** (exit 0; scripts at 5e2b3c242;
+`meanprofile.json`, `meanprofile_curves.npz`). Three shell tables give the same numbers to four digits: the
+build's X_f in the bands 32 and 64, and the code's own lockstep record at N_f (`screen/inputs/..._Nf.modes`).
+Band 32 unless said; a = nu sigma, sigma = 0.105376, r_0 k_p = 2.889.
+
+**P-CR-1: PASSED.** Averaging inside r_sh (largest C_l): Cbar = 2/5 at a_c = 0.8849 (nu_c = 8.397; M1 8.379,
+0.2 per cent, my radial grid is finer), r_sh k_p = 2.448, C(r_sh) = 0.6393, zeta(0) = 0.8232, q = 20.1. The M1
+agent's number is right.
+
+**P-CR-2: PASSED. On M1's own mean profile the criterion is a tangency.** max over amplitude of
+Cbar_areal(r_sh) = **0.40065**, at a = 0.926 = 1.046 a_c, well before type II at a = 1.110; d ln Cbar/d ln a at
+the crossing = **0.070**. Crossing amplitude against the criterion value:
+
+| criterion value | 0.380 | 0.390 | 0.392 | 0.396 | 0.400 | 0.404 and above |
+|---|---|---|---|---|---|---|
+| a_c (Gaussian mean profile, r_sh) | 0.701 | 0.763 | 0.779 | 0.817 | 0.885 | no crossing |
+| nu_c | 6.65 | 7.24 | 7.39 | 7.76 | 8.40 | (type II: 10.53) |
+
+So the literature's stated accuracy of the averaged criterion (2 per cent \verify{arXiv:1907.13311: the
+threshold of the averaged compaction is 2/5 "within 2 per cent" over the profiles tested}) is, on this profile,
+anything between nu_c = 7.4 and "never before type II at 10.5": 12 decades of Q.
+
+**P-CR-3: PASSED.** Averaging inside the pipeline's radius (r_0 = argmax_r Cbar_l, 18 per cent larger than
+r_sh) gives Cbar = 0.4256 at the SAME amplitude (+0.026), so the crossing of 2/5 moves to **a = 0.644,
+nu_c = 6.12** (27 per cent lower), slope there 0.39, maximum 0.4259 at a = 0.862. The pipeline's criterion and
+the M1 agent's are different functionals and differ by 2.3 sigma in nu on the same noiseless profile.
+TH-2's probit for R0 (5.8 +- 1.0) is this number.
+
+**P-CR-4:** coordinate-weighted average at a_c: 0.540 (r_sh), 0.572 (r_0): inside the predicted 0.50 to 0.58.
+Its slope: read from the curves in the analysis run (entry to come).
+
+With the map applied to the spherical mean field (R3): the profile is LESS extreme (q = 8.2, C(r_sh) = 0.591,
+close to a sinc profile's 0.587): Cbar_areal(r_sh) = 2/5 at a = 0.6668 (nu_c = 6.328: the M1 agent's 6.33),
+slope 0.39, maximum 0.417 at a = 0.822, type II at 0.954. Criterion value 0.392 / 0.408: a_c = 0.634 / 0.709,
+nu_c = 6.01 / 6.73 (a factor 110 in Q); at 0.42 no crossing.
+
+Candidates on the mean profile (nu_c; band 32 / band 64 where they differ by more than 0.01):
+
+| | K0=A1 (pipeline radius) | S587 | A2 (r_sh) | B (delta_c(q)) | Z | L1 | L0 | T2 |
+|---|---|---|---|---|---|---|---|---|
+| R0 | 6.12 | 6.89 / 6.92 | 8.40 / 8.42 | 8.28 / 7.86 | 8.38 | 8.38 | 8.38 | 10.53 / 10.57 |
+| R3 | 5.32 | 6.25 | 6.33 / 6.38 | 6.82 / 6.76 | 6.87 | 7.24 | 7.27 | 9.06 |
+
+(L0, L1, Z take their constants 0.883 and 0.8214 from the R0 column by construction.) B moves by 5 per cent
+with the band on the Gaussian profile (q_lin = 2.45 against 1.97: the second derivative of C_l at its maximum
+is fed by the k^-1 tail); the averages do not (0.3 per cent).
