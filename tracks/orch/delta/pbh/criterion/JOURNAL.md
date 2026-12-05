@@ -362,7 +362,7 @@ relayed numbers of the collapse leg's test peak: 0.107 - 0.072 at r = 0.32; I ha
 Refuted: the identities by more than 5 per cent (then my derivation or my spectral code is wrong); P-CR-16
 if more than a quarter of the members reach 2/5 under G; P-CR-17 if G' has a probit width below 1.
 
-## Entry 7 (2026-12-04 19:08 CST): outcomes of runs B, C, D (analysis run `orch-20261205-004945-fa1705c`)
+## Entry 7 (2026-12-04 19:05 CST): outcomes of runs B, C, D (analysis run `orch-20261205-004945-fa1705c`)
 
 Runs: B `orch-20261205-002631-c2f7193` (86 members of TH-2), C `orch-20261205-002931-5979f6b` (384
 conditioned members, nu_t 5.0 to 9.5, both rungs, Gaussian band 32 and the same realisation cut to 16),
@@ -401,7 +401,7 @@ the whole excursion of the mean curve above 2/5 (0.026). (c) R0 PASSED (0.0023 r
 FAILED (0.011); and cutting to |n| <= 8 RAISES Cbar by 0.023 on average (rms 0.032 / 0.044): the modes
 with 8 < |n| <= 16 matter, I had said short modes do not. (d) R0 PASSED (0.36), R3 FAILED (0.27; in logs
 0.54 and 0.44). (e) FAILED: the innermost maximum of C_l lies below 0.7 r_sh for 21 per cent (18 of 86;
-22 per cent of run C's 384), not "more than 30".
+22 and 28 per cent of run C's 384 for R0 and R3), not "more than 30".
 
 ### Run C: every candidate on the same 384 members
 Probit of "lambda_c <= 1" against nu_t; nu_eff = nu_c / sqrt(1 + w_c^2); Q the Gaussian tail;
