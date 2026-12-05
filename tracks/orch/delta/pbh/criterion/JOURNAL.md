@@ -486,3 +486,77 @@ the full profile: 7, 10, 21, 20 (no order in the strata); pipeline radius A1: 16
 I drop it. sd of ln[lambda_c(A2,8)/lambda_c(L1)] = 3.7 per cent (said 2 to 6), mean +0.4; B(8) against L1:
 3.7 per cent, mean +1.8; Z against L1: 10.9 per cent, mean -27. The ambiguous range and the list for the
 collapse leg: entry 9, after analysis 2 counts them without Z.
+
+## Entry 8 (2026-12-04 19:20 CST): outcome of run E (P-CR-15 to 18); the finding under each weighting; the two derivations compared
+
+Run E: `orch-20261205-010334-99ef62b` (16 cores, 230 s; `scripts/run_weightings.py`; the 384 members of run C,
+regenerated, max |zg0 - run C| = 0; table in `results/runE_weightings_run.log`). Figure:
+`fig/fig_weightings.png` (looked at: five curves per panel, the reader's black curve on the 2/5 line in the
+upper panels and the plain shell mean far below and, with the box mean removed, far above; in the lower
+panels the reader and the geometric curves lie on each other).
+
+| Clause | Outcome |
+|---|---|
+| P-CR-15 identities | HOLD exactly: -10.0000 and +2.0000 for every member, both rungs, both bands (no aliasing at four digits). Closed form against quadrature: 1.8e-4 (R0), 3.8e-4 (R3): HOLDS. Box mean <\|grad zeta\|^2> = 1.540 +- 0.012 (R0): HOLDS. R3: 1.566 +- 0.014, larger by 1.7 per cent, not 5 to 30: **FAILS** (the box mean is the typical field, not the peak). On \|n\| <= 8: 0.260 and 0.266: the modes 8 < \|n\| <= 32 carry 83 per cent of the gradient energy. |
+| P-CR-16 full field, as is | C_G - C_R at r_sh: -0.066 +- 0.018 (R0, HOLDS at the edge), -0.090 +- 0.024 (R3, **FAILS** narrowly: -0.10 to -0.30). C_S - C_R: -0.333 +- 0.088 (R0, HOLDS; R3 -0.432). Mean A_G(r_sh): 0.348 (R0) and 0.342 (R3): both **FAIL** narrowly on the high side (0.27 to 0.34; 0.20 to 0.33). Members with A_G >= 2/5: R0 31 of 384 at r_sh (8 per cent) and 77 at rbar (20): **FAILS** (below 5 per cent); R3 34 (9 per cent, HOLDS) and 50 (13.0, **FAILS** narrowly). No member with A_S >= 2/5 at any radius, both rungs: HOLDS. Slope of A_G against X: 0.158 at r_sh (R0, **FAILS** narrowly: below 0.15), 0.146 at rbar, 0.051 and 0.005 (R3). Not refuted (the stated condition was a quarter of the members). |
+| P-CR-17 box mean removed | C_G' - C_R at r_sh: +0.124 +- 0.032 (R0), +0.104 +- 0.038 (R3): **FAILS, sign wrong for both**. A_G'(r_sh) bin means 0.418 to 0.498 (R0): **FAILS** (inside [0.33, 0.42]); slope 0.219 (R0, **FAILS**), 0.121 (R3). Probit of "A_G' >= 2/5": R0 nu_c 4.70 +- 0.29, w_c 1.44 (**FAILS** narrowly: wider than 1.5), 347 of 384 above; R3 nu_c 2.9 +- 1.1, w_c 4.1 (HOLDS), 324 above. Not refuted (the condition was a width below 1). A_S': every member above 2/5; sd of C_S' - C_R 0.16 to 0.19: HOLDS. |
+| P-CR-18 smooth field | C_G - C_R at r_sh(8): -0.0045 +- 0.0030 (R0), -0.0027 +- 0.0038 (R3): **FAILS on the good side** (-0.01 to -0.04). C_S - C_R: -0.026, -0.023: **FAILS on the good side** (-0.05 to -0.20). Probit widths of "A_X >= 2/5 inside r_sh(8) at the member's own amplitude": R0 0.326 (R), 0.334 (G): HOLDS. R3: 2.47 (R), 1.79 (G): **FAILS** (see below). nu_c(G) - nu_c(R) = +0.003 (R0): **FAILS on the good side** (0.1 to 0.6). Under S: +0.58 (R0; **FAILS** narrowly: more than 0.8). |
+
+Why my estimates were off [DERIVED after the run, order of magnitude only, not checked by a run]. (a) The
+local deficit is (1/(3R)) int (-2 D / <e^(2 zeta)>) R^2 dR with R^2 dR / <e^(2 zeta)> = r^2 e^zbar (1 + u) dr,
+and 1 + u = 1 - 3 C_l/4 is about 0.5 at r_sh of a peak near threshold: the deficit is about two thirds of
+(2/9) D r^2 (measured ratio 0.67 to 0.69). At the low test peak of the collapse leg (C_l small, 1 + u near 1)
+the leading term is the whole of it: (2/9) x 1.534 x 0.319^2 = 0.0347 against its 0.107 - 0.072 = 0.035, and
+its ratio (reader - separate)/(reader - geometric) = 4.4 against my 5.0 (R0) and 4.8 (R3), the -10 : -2 of the
+derivation. (b) The uniform term goes with the AREAL radius, (c/9) R^2 = (c/9) r^2 e^(2 zbar), and
+e^(2 zbar(r_sh)) is about 2 at these peaks: removing the box mean adds 0.19, twice the local deficit, and
+overshoots. So "the box mean removed" is not a neutral correction either: it is a third construction.
+
+**R3 on the smooth field: the decision rule matters.** The R3 bin means of the reader's average inside
+r_sh(8) are 0.380, 0.400, 0.413, 0.419, 0.415, 0.401 for nu_t 5.0 to 9.5: the average rises through 2/5,
+passes its maximum (entry 3: it falls again before type II) and comes back to 2/5 at the top of the range.
+"The value at the member's own amplitude is at least 2/5" (run E: 268 of 384, width 2.5) is therefore not a
+threshold rule; "the amplitude is beyond the FIRST crossing of 2/5 along zeta -> lambda zeta" (run C's A2,8:
+295 of 384, nu_c 6.03, width 0.43) is. The pipeline's `threshold.classify` uses the value at the member's own
+amplitude with type II as an override; any rule built on the areal average must use the first crossing.
+
+### The answer asked for: does "no threshold on the averaged criterion" survive under each weighting?
+
+The finding of TH-2 and my reproduction of it (entries 2 and 7) used the **reader's construction**: the
+angular mean of zeta about the centre, C = C_l - (3/8) C_l^2, the areal average inside rbar (pipeline) or
+r_sh (literature). Under the other constructions, on the same 384 members, same centres and radii, all modes:
+
+| construction (full field) | mean A(r_sh), R0 / R3 | members >= 2/5 of 384, R0 / R3 | probit nu_c, w_c: R0 | R3 |
+|---|---|---|---|---|
+| R: reader | 0.378 / 0.388 | 106 / 168 | 8.92 +- 0.26, 2.45 | 8.5 +- 0.7, 7.6 |
+| G: geometric (area-weighted Ricci, `analysis/ricci_compaction.py`) | 0.348 / 0.342 | 31 / 34 | 10.6 +- 0.6, 2.0 | 13.9 +- 2.3, 4.7 |
+| G': the same, box mean removed | 0.462 / 0.458 | 347 / 324 | 4.70 +- 0.29, 1.44 | 2.9 +- 1.1, 4.1 |
+| S: plain shell mean of the curvature (coordinate weight; `check_id.py compaction_from_data`) | 0.219 / 0.165 | 0 / 0 | none | none |
+| S': the same, box mean removed | 0.819 / 0.750 | 384 / 384 | none | none |
+
+**It survives under every weighting, and gets worse.** No construction gives a transition narrower than
+1.4 sigma inside the sampled range nu_t 5 to 9.5. What the weighting changes is the LEVEL of the plateau,
+from 0.17 to 0.82, so the verdict at 2/5 runs from "nothing collapses" (S) through 8 to 9 per cent (G), 28 to 44
+per cent (R), 84 to 90 per cent (G') to "everything collapses" (S'). On the full field the non-linear
+averaged compaction of a lattice peak is not a defined number: it contains the gradient energy of the short
+modes at second order with a coefficient set by the construction (0 for the reader, -2 for the area weight,
+-10 for the coordinate weight, and a uniform term of the opposite sign if the box mean is removed), and that
+gradient energy is 83 per cent cutoff (8 < |n| <= 32). On the field restricted to |n| <= 8 the reader and the
+geometric constructions are the same thing to 0.005 in C(r_sh) and 0.003 in nu_c (R0: 7.062 and 7.065, width
+0.33), the plain shell mean is 0.026 lower (nu_c + 0.58), and the box-mean-removed versions are higher
+(G': +0.026 to +0.030, nu_c 6.30; S': +0.13 to +0.14, nu_c 4.79). So a threshold exists on the smooth field
+under every construction, R and G agree on where, and the treatment of the box mean is the one choice that
+still moves it (0.8 in nu_c for G' against G).
+
+**The two derivations compared** (collapse/JOURNAL entries 13 to 15, read at 19:14 after entries 5 and 6 and
+run E were done). The same formula for R[e^(2 zeta) delta], the same integration by parts, the same three
+numbers; the collapse leg writes the area-weighted identity unnormalised, I carry the weights
+(<e^(2 zeta) R>/<e^(2 zeta)> = -2 <|grad zeta|^2>/<e^(2 zeta)>). Mine adds the general weight e^(p zeta) with
+coefficient 4p - 10 (sign change at p = 5/2), the statement that the spherical mass excess uses the areal
+element, which is none of the three, and the Hawking-mass identity of entry 6 (the reader's value is an upper
+bound; the geometric construction is the one with a quasi-local-mass meaning). Its measured box mean
+(-605.6 = -10 <e^(-2 zeta)|grad zeta|^2> in units of the box, i.e. 1.534 in mine) agrees with my 1.54 to 1.57.
+I agree with its conclusion that `compaction_from_data` is not a comparator for the reader on a member.
+One sentence of the relay I would tighten: "the difference vanishes for spherical profiles" holds about the
+centre of symmetry, and on a lattice peak it does NOT become small near threshold: at r_sh it is 0.07 to
+0.09 (G) and 0.33 to 0.43 (S) for the peaks that matter.
