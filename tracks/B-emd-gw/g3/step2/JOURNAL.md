@@ -434,3 +434,17 @@ few minutes; five catalogues on 2 workers 40-90 min. Refuted if one catalogue ta
 the FoF step, not the loop, was the cost, and my judgement of batch 72 was wrong). K3 itself as written
 on 2026-11-27 19:02 (population/JOURNAL.md): counts above 100 m_N of M8 against q0060 (8, 13, 15, 15, 22
 at a = 64, 81, 100, 121, 132) within 2 sqrt(N) + 2.
+
+## 2026-12-05 08:15 PST: outcome of the K3 routine test (B-20261205-160651-2cb5752, closed; halo_sorted_test.png looked at)
+
+- T1 HOLDS: the old routine (`analyze.halo_catalog`) and `halo_catalog_sorted` give the same catalogue
+  in every field to the bit (N, M, centre, r_half, sigma_v, GM/r, member tags; 4 halos, 5 groups of
+  >= 32).
+- T2 HOLDS: four halos at the four planted clumps of >= 100 (150 -> 149 members, 99.3 per cent of the
+  planted ones; 400 -> 401; 1000 -> 1000; 3000 -> 3001 across two faces, centre within 1e-4); the
+  50-clump is not a halo. The figure shows the four groups on the planted centres, the 3000-clump split
+  over the x = 0/8 face as it should be.
+- T3 HOLDS: 0.37 s against 3.42 s (the old call ran first and carried the start-up cost; the loop
+  itself is not resolved at four halos).
+The routine replaces the scan per halo only; the friends-of-friends step is unchanged. K3 on M8 started
+08:10 PST with it (B-20261205-161002-ff96350, 2 workers, background).
