@@ -1123,3 +1123,52 @@ Runs pending: none of this owner in Slurm or the queue. All 14 inbox messages ac
 
 **runs_pending**
 
+
+
+## Batch 76 (2026-12-04), F-hills:lead
+
+**paused**: False
+
+**summary**: F-hills, batch-76 lead session (2026-12-04, 13:32-13:50 UTC). No helper packages had finished. Branch track/F-hills pushed at 5868ebb4e.
+
+Done:
+- Two card runs entered. Each prediction was committed before its entry.
+- q0177 `F-m24r12-to80`: the 80-M member (decision 0088 item 4). Run F-20261204-133539-46cbefe, job 6202, pending.
+  - bin_m24r12 continues from hills.00012.rst (t = 30 M) of F-20261202-152136-83588e1 to tlim 80, on the same build bc-ak05-gpu.
+  - Chain of 12 segments, cap 12 card-hours, keep-rst 3, priority 5. No restart file is named in --keep-rst-list: the reading uses only the trackers, and the start file stays in the parent run's directory.
+  - Prediction P76-1 is P60-1 as written. It has four clauses: 5 deg and 0.15 M at every sample to 80 M, and the first separation minimum within 2 M and 0.15 M of bin_m16's 73.9 M and 3.120 M. Committed as 46cbefe1e. P76-2 covers cost and disk.
+- Clump alone (PLAN 4.4; checklist C4, C8):
+  - Deck `tracks/F-hills/clump_alone/inputs/clump_alone_m2.athinput`: y_c 0.819 cluster of mass 1, 1e4 particles, cells M/2, 0-1600 M, release core-v0.13.
+  - Processor smoke test F-20261204-133725-31ae175: P76-3a met (400 MeshBlocks, dt 0.125, central lapse 0.8094, all 10000 particles kept).
+  - New reader `clump_alone/scripts/read_clump.py`, registered run F-20261204-134113-c816cb0. I read fig_clump.png: at t = 0, r10 = 3.135 M, r50 = 5.886 M, r90 = 8.027 M.
+  - Entered as q0178 `F-clump-alone-m2`: cap 2 card-hours, keep-rst 3, priority 5; waiting.
+  - The C8 rule was fixed before the run (P76-3d): met only if the 2-sigma lower bound of the relaxation time is at least 16000 cluster masses. My expectation is that one member at 1e4 particles leaves C8 undecided.
+- Written: stage/G2/EVIDENCE.md and OPEN.md. OPEN says what is met, what waits for the 80-M member, and what a fresh verifier must be given. Also PLAN section 11, CHECKLIST C2/C4/C5/C7/C8, REVIEW-wave3 for batch 76, DISK, RISKS (new R37), STATUS, HANDOFF and JOURNAL.
+- Inbox acknowledged. Outbox b76-80m-and-clump-entered is information only.
+
+Failed: no prediction was judged this session and no run failed. `nrpic-stage verify G2 --no-rerun` FAILs one check, `runs`: the open chain q0177 has no sha256sums.txt until it is closed.
+
+Gates: G0 and G1 are signed. G2 is not complete. C7 stays FAIL until q0177 is read, and C8 waits for q0178.
+
+Card-hours: none used by this session. 13.8 are reserved (11.8 + 2.0). The G2 allotment of 70 has 53.02 used and 3.18 free.
+
+Still running: q0177 (output in scratch/F-hills/F-20261204-133539-46cbefe/) and q0178 (run id given at dispatch). That is two chains, the most this owner may have.
+
+**gates_complete**
+
+**failed**
+- No prediction was judged and no run failed this session.
+- nrpic-stage verify G2 --no-rerun FAILs one check (runs): the open chain q0177 has no sha256sums.txt until it is closed.
+
+**next**
+- When q0177 ends: close it with nrpic-run finish, write stage/review_wave3/b76_pair80.py from b75_pair12.py, and judge P76-1 and P76-2 with figures. A pass means C7 is judged on the m/16 passage (A + A2); a fail ends the passage as a gate item (decision 0072 item 5).
+- When q0178 ends: close it, run read_clump.py, and judge P76-3b..e (C8 rule fixed). If C8 is undecided, run the 1e5-particle member (1-2 card-hours, if q0177 ends below its cap).
+- Package items that need no card: C10-C13 figures, note v3, STAGE_REPORT, the full checksum pass, then a fresh verifier with the artefacts listed in OPEN.md section 3.
+
+**requests_to_orch**
+- None. Outbox b76-80m-and-clump-entered is information only: q0177 and q0178 are entered under decision 0088 item 4, and 3.18 card-hours of the 70 are free.
+
+**runs_pending**
+- q0177 F-m24r12-to80: run F-20261204-133539-46cbefe, Slurm job 6202 pending; output /data/haiyangw/nrpic/scratch/F-hills/F-20261204-133539-46cbefe/; read by b76_pair80.py (to be written) against P76-1 and P76-2
+- q0178 F-clump-alone-m2: waiting in the shared queue (run id given at dispatch, see nrpic-queue show q0178); read by tracks/F-hills/clump_alone/scripts/read_clump.py against P76-3
+

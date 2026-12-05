@@ -933,6 +933,8 @@ void ScalarField::NoiseFieldsOfState() {
 
 void ScalarField::NoiseWriteState(Real time, int number, bool header) {
   if (!noise_ready) return;
+  // several ranks: rank 0 writes (the lockstep data are the same on every rank)
+  if (global_variable::my_rank != 0) return;
   if (nfields > 1) {   // several fields: the mode matrices (scalar_field_multi.cpp)
     MultiWriteState(time, number);
     if (topt.on && topt.modes_dump) { NoiseTensorWriteState(time, number); }
