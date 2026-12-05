@@ -463,3 +463,21 @@ with D <= 10 max(Y1, Y2) or D <= 1e-13.
 **Card tasks enqueued at 18:55** (`enqueue_card.sh`, prefix 12-): four F6 chains of three segments
 (above and below threshold from the 256^3 files, the same from the 64^3 files), the 8^3 deck of c1 for
 decision 0083, and the draft's 32^3 F1. No card lane exists yet (pending since the morning).
+
+## 2026-12-04 19:07 CST, entry 11: the card lane is open; prediction P-F6c for the 64^3 files
+
+A correction: entry 10 names the yardstick run by a wrong, cut-off id. It is
+orch-20261205-005459-726c1e9.
+
+The card lane (job 24977995) opened at 18:30 and ends at 19:30. The F6 segments of 3000 s do not fit
+into its rest, so I enqueued short ones (12-c1-0-f6-*: 12.5 and 10 minutes of AthenaK). The first,
+above threshold from the 256^3 file, started at 19:01 (run orch-20261205-010120-9a8be80) and makes 5
+steps per second, so a whole run to t = 60 takes about 9 minutes and not the 0.7 to 2.5 hours of P-F6.
+At the time of writing it is at t = 35 with the lapse ratio at 0.20 and falling and no accepted
+surface; nothing below is written with knowledge of how it ends, nor of any run from the 64^3 files.
+
+**P-F6c (the same two runs from the 64^3 files, which start with a Hamiltonian residual 33 times
+larger).** The yes or no is the same as from the 256^3 files for both amplitudes. The smallest lapse
+ratio of the run below threshold differs by less than 10 per cent between the two files, and so does
+the time of the first accepted surface above threshold, if there is one. Refuted by a different yes or
+no or a larger difference; in that case the 64^3 files are unfit even for scouting.
