@@ -845,6 +845,224 @@ def write_prod_1000orb_waves(norbits: float = 1000.0):
     return p1, p2
 
 
+def write_sep_sweep_m4(norbits: float = 300.0) -> Path:
+    """Generate 8x1-GPU M/4 separation sweep (Q=1e3, 1e4; r_orb=15,25,40,60 M)."""
+    import json
+    import math
+    import re
+
+    wave_name = "sep_sweep_Q1e3_Q1e4_M4"
+    job_name = "emri_sep_m4"
+    out_dir = RUN_ROOT / wave_name
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    h_over_r = 0.07
+    alpha_eff = 0.10
+    beta_cool = 0.10
+
+    # Separation-dependent domain and AMR geometry preserving dx_min = 0.25 M (M/4)
+    # with root spacing dx0 = 4.0 M (2*domain_half/base_nx = 4.0) and bh_level = 4.
+    sep_cfg = {
+        15.0: dict(
+            domain_half=256.0, base_nx=128, r_damp=192.0, r_feed=232.0,
+            r_lev=(128.0, 64.0, 28.0, -1.0), r_track1=5.5, r_track2=4.0,
+        ),
+        25.0: dict(
+            domain_half=256.0, base_nx=128, r_damp=192.0, r_feed=232.0,
+            r_lev=(160.0, 80.0, 38.0, -1.0), r_track1=5.5, r_track2=4.5,
+        ),
+        40.0: dict(
+            domain_half=512.0, base_nx=256, r_damp=384.0, r_feed=464.0,
+            r_lev=(256.0, 112.0, 56.0, -1.0), r_track1=5.5, r_track2=7.0,
+        ),
+        60.0: dict(
+            domain_half=512.0, base_nx=256, r_damp=384.0, r_feed=464.0,
+            r_lev=(320.0, 144.0, 76.0, -1.0), r_track1=5.5, r_track2=10.5,
+        ),
+    }
+
+    specs = [
+        (0, "S_Q1000_r15_M4", 1000.0,  15.0),
+        (1, "S_Q1000_r25_M4", 1000.0,  25.0),
+        (2, "S_Q1000_r40_M4", 1000.0,  40.0),
+        (3, "S_Q1000_r60_M4", 1000.0,  60.0),
+        (4, "S_Q1e4_r15_M4",  10000.0, 15.0),
+        (5, "S_Q1e4_r25_M4",  10000.0, 25.0),
+        (6, "S_Q1e4_r40_M4",  10000.0, 40.0),
+        (7, "S_Q1e4_r60_M4",  10000.0, 60.0),
+    ]
+
+    manifest_cases = []
+    run_cmds = []
+    for gid, cname, q_val, r_orb in specs:
+        cfg = sep_cfg[r_orb]
+        omega_orb = r_orb ** (-1.5)
+        t_orb = 2.0 * math.pi / omega_orb
+        tlim = norbits * t_orb
+        visc_nu0 = alpha_eff * (h_over_r ** 2) * math.sqrt(r_orb)
+        soft_2 = 0.5 * h_over_r * r_orb
+        mdot0_target = 3.0 * math.pi * visc_nu0
+        r_hill = r_orb * ((1.0 / (3.0 * q_val)) ** (1.0 / 3.0))
+
+        r_lev1, r_lev2, r_lev3, r_lev4 = cfg["r_lev"]
+        domain_half = cfg["domain_half"]
+        base_nx = cfg["base_nx"]
+        dx0 = (2.0 * domain_half) / base_nx
+        bh_level = 4
+        dx_min = dx0 / (2 ** bh_level)
+
+        txt = make_athinput(
+            f"{cname}_{int(norbits)}orb",
+            q_val,
+            tlim,
+            r_orb=r_orb,
+            t_ramp_orbits=1.0,
+            h_over_r=h_over_r,
+            r_cut=2.5,
+            n_cut=4.0,
+            sigma_slope=0.0,
+            visc_alpha=0.0,
+            visc_nu0=visc_nu0,
+            beta_cool=beta_cool,
+            r_damp=cfg["r_damp"],
+            r_feed=cfg["r_feed"],
+            damp_rate=2.0,
+            const_mdot_feed=True,
+            sink_2_enable=False,
+            bh1_level=bh_level,
+            bh2_level=bh_level,
+            r_track1=cfg["r_track1"],
+            r_track2=cfg["r_track2"],
+            r_track1_l6=-1.0,
+            r_track2_l6=-1.0,
+            r_lev1=r_lev1,
+            r_lev2=r_lev2,
+            r_lev3=r_lev3,
+            r_lev4=r_lev4,
+            domain_half=domain_half,
+            base_nx=base_nx,
+            mb_nx=32,
+            cfl=0.40,
+            hst_dt=round(t_orb / 40.0, 2),
+            bin_dt=10.0 * t_orb,
+            adm_dt=100.0 * t_orb,
+            rst_dt=25.0 * t_orb,
+            ncycle_check=32,
+            max_nmb_per_rank=1024,
+            ndiag=2000,
+        )
+        # Ensure secondary softening scales cleanly with local disk scale height 0.5*(H/r)*r_orb.
+        txt, n_sub = re.subn(
+            r"(?m)^(soft_2\s*=\s*).*$",
+            rf"\g<1>{soft_2:.8g}",
+            txt,
+        )
+        if n_sub != 1:
+            raise RuntimeError(f"Expected 1 soft_2 line in athinput for {cname}, got {n_sub}")
+
+        case_dir = out_dir / cname
+        case_dir.mkdir(parents=True, exist_ok=True)
+        inp_path = case_dir / f"{cname}.athinput"
+        inp_path.write_text(txt)
+
+        manifest_cases.append(
+            {
+                "gpu_id": gid,
+                "name": cname,
+                "Q": q_val,
+                "q": 1.0 / q_val,
+                "r_orb": r_orb,
+                "omega_orb": omega_orb,
+                "t_orb": t_orb,
+                "norbits": norbits,
+                "tlim": tlim,
+                "soft_2": soft_2,
+                "bh_level": bh_level,
+                "dx0": dx0,
+                "dx_min": dx_min,
+                "domain_half": domain_half,
+                "base_nx": base_nx,
+                "r_damp": cfg["r_damp"],
+                "r_feed": cfg["r_feed"],
+                "r_hill": r_hill,
+                "visc_mode": "const_nu",
+                "alpha_eff": alpha_eff,
+                "visc_nu0": visc_nu0,
+                "visc_alpha": 0.0,
+                "sigma_slope": 0.0,
+                "mdot0_target": mdot0_target,
+                "sink_2_enable": False,
+                "dir": str(case_dir),
+                "athinput": str(inp_path),
+            }
+        )
+        run_cmds.append(
+            f'run_case_1gpu {gid} "{case_dir}" "{inp_path}" & pids+=("$!")'
+        )
+
+    manifest = {
+        "wave": wave_name,
+        "resolution": "M/4",
+        "norbits": norbits,
+        "const_mdot_feed": True,
+        "h_over_r": h_over_r,
+        "alpha_eff": alpha_eff,
+        "beta_cool": beta_cool,
+        "cases": manifest_cases,
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+    sbatch_path = WT_ROOT / "emri_disk2d" / f"{wave_name}.sbatch"
+    log_pattern = out_dir / f"slurm_{wave_name}_%j.log"
+    sbatch_lines = [
+        "#!/usr/bin/env bash",
+        f"#SBATCH --job-name={job_name}",
+        "#SBATCH --partition=b200",
+        "#SBATCH --reservation=ssci-haiyangw-nov2026",
+        "#SBATCH --nodelist=gb211",
+        "#SBATCH --nodes=1",
+        "#SBATCH --ntasks=8",
+        "#SBATCH --cpus-per-task=8",
+        "#SBATCH --mem=512G",
+        "#SBATCH --gres=gpu:8",
+        "#SBATCH --time=24:00:00",
+        f"#SBATCH --output={log_pattern}",
+        f"#SBATCH --error={log_pattern}",
+        "",
+        "set -euo pipefail",
+        f'echo "=== {wave_name} (8x1-GPU M/4 Q=1e3,1e4 Separation Sweep r_orb=15..60 M) started on $(hostname -s) job=${{SLURM_JOB_ID}} ==="',
+        "",
+        "run_case_1gpu() {",
+        '  local gid="$1"',
+        '  local rdir="$2"',
+        '  local inp="$3"',
+        '  if [[ -f "${rdir}/.done" ]]; then echo "[GPU ${gid}] Already done: ${rdir}"; return 0; fi',
+        "  local latest_rst",
+        '  latest_rst=$(ls -1 "${rdir}/rst/"*.rst 2>/dev/null | sort | tail -n 1 || true)',
+        '  if [[ -n "${latest_rst}" ]]; then',
+        '    echo "[GPU ${gid}] Resuming ${rdir} from ${latest_rst}"',
+        f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -r "${{latest_rst}}" -t 23:30:00',
+        "  else",
+        '    echo "[GPU ${gid}] Starting ${rdir} fresh"',
+        f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -i "${{inp}}" -t 23:30:00',
+        "  fi",
+        '  if grep -qE "Terminating on time limit|Terminating because simulation time reached tlim" "${rdir}/stdout.log" 2>/dev/null; then',
+        '    touch "${rdir}/.done"',
+        "  fi",
+        "}",
+        "",
+        "pids=()",
+        *run_cmds,
+        "fail=0",
+        'for pid in "${pids[@]}"; do wait "${pid}" || fail=1; done',
+        'if [[ "${fail}" -ne 0 ]]; then echo "One or more runs exited non-zero" >&2; exit 1; fi',
+        f'echo "=== {wave_name} segment finished cleanly ==="',
+    ]
+    sbatch_path.write_text("\n".join(sbatch_lines) + "\n")
+    sbatch_path.chmod(0o755)
+    return sbatch_path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cpu-checks", action="store_true")
@@ -854,6 +1072,8 @@ def main():
     ap.add_argument("--prod1000", action="store_true")
     ap.add_argument("--pilot200", action="store_true")
     ap.add_argument("--pilot-orbits", type=float, default=200.0)
+    ap.add_argument("--sep-sweep", action="store_true")
+    ap.add_argument("--sep-orbits", type=float, default=300.0)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--scale-orbits", type=float, default=1.0)
     ap.add_argument("--diag-orbits", type=float, default=20.0)
@@ -877,6 +1097,9 @@ def main():
     if args.pilot200:
         p = write_pilot_200orb(args.pilot_orbits)
         print(f"Wrote 4x2-GPU 200-orbit pilot sbatch: {p}")
+    if args.sep_sweep:
+        p = write_sep_sweep_m4(args.sep_orbits)
+        print(f"Wrote 8x1-GPU M/4 separation sweep sbatch: {p}")
 
 
 if __name__ == "__main__":
