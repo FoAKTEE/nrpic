@@ -1,0 +1,9 @@
+branch core/id-solver-2 (work package idsolve2 of core, waves 3a and 3; second publication)
+source of athenak/src and scripts/: 395e17d8030c42b1435e4572d30c6d36c3bc6d7a (395e17d, the merge of main at release core-v0.5, tag core-v0.5 = cc88ce3fd13f610bf3db08a61800fbe3998a3a02, into the branch)
+publishing commit: 59a60f6185973504e58393758e87379cd1c9c2c2
+athenak/ and scripts/ between the two: no change
+athena_cpu: scripts/build_cpu.sh into wt/core-idsolve2/.work/build_cpu (g++ 11.4.0, Kokkos Serial, -O2 -g, asserts on)
+athena_cpu_omp: scripts/build_cpu_omp.sh into wt/core-idsolve2/.work/build_omp (g++ 11.4.0, Kokkos OpenMP, -O3 -DNDEBUG -g)
+athena_gpu: scripts/build_gpu.sh into wt/core-idsolve2/.work/build_gpu (CUDA 12.6, A100); compiled, not run on a card
+published: 2026-11-21T08:29:00Z
+READY rewritten 2026-11-21T08:40:20Z at commit 7dc68b64cb18a408b794be84a0c38194ee64593b (test T128 added; executables unchanged)

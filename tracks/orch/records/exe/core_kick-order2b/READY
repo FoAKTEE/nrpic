@@ -1,0 +1,103 @@
+READY: executables of branch core/kick-order2 on release core-v0.12 (core, source item kick-order2, second round, batch 59, 2026-12-02)
+=====================================================================================================================================
+athena_cpu (serial, tested), athena_gpu (one A100; its card check is queued as q0156 and has NOT RUN at publication).
+Source: the merge 15abbe339 of main (release core-v0.12) into core/kick-order2; the option's source is unchanged
+since round 1 (fcc39b667). Build lines and checksums: COMMIT, SHA256SUMS. A scouting executable of a tested branch
+(decision 0013), the candidate of release core-v0.13, NOT a release: tracks/core/RELEASE-v0.13.md reads
+"NOT RELEASED: CARD CHECK MISSING; TRACK E CHECK PENDING". The round-1 directory scratch/core/exe/core_kick-order2/
+(built on the candidate of core-v0.12) stays as it was; prefer this one.
+Interface text with the derivation, every test and its run id:
+  tracks/core/interfaces/kick_second_order.md      (branch core/kick-order2; sections 8.2, 8.4, 8.7, 10, 11)
+Journal with predictions and outcomes, the failed ones included:
+  tracks/core/JOURNAL-kick-order2.md               (round 1: entries 0 to 13; round 2: entries 14 to 25)
+Python reference and scripts: python/nrpic/sf_kick2.py, tracks/core/analysis/kick_order2/ (round 2: k2b_runs.py,
+k2b_cases.py, k2b_card.py, k2_shells.py, card.list).
+
+READ FIRST: nothing changes without the option. Option absent: REGRESSION PASS, 75 of 75 items identical with the
+release processor build .work/build_cpu_v12 (run core-20261202-092303-b6d2e0d); and on a scalar-field deck with both
+sectors (the regression items hold none) every field of 13 dumps, 26 mode files and every record row identical with
+core-v0.12 (BNP against BNPv12; runs core-20261202-092323-2023478, -093747-2deba0b, reading -093909-bfeebdf).
+The baseline of every reproduction stays the first-order kick, option absent (decision 0069 item 2(a)). Any statistic
+of the curvature perturbation beyond first order depends on the second-order completion of the kicks (decision 0069):
+with the option it is that of one member of a family the constraints do not narrow.
+
+1. Options (<scalar_field>, each read only if present; need noise = mukhanov_sasaki)
+------------------------------------------------------------------------------------
+  noise_kick_consistent = true      in every stage, after the first-order stochastic kicks (scalar: Pi, Khat,
+                                    At_ij; tensor: At_ij), a second-order correction that cancels the sources the
+                                    kicks leave in the constraints: Khat += -(3/4) J_H / K per cell, and a
+                                    longitudinal At_ij += D_i W_j + D_j W_i - (2/3) delta_ij D.W from a Fourier solve
+                                    of the momentum source (nine transforms of the mesh per stage). No state, nothing
+                                    new in a restart file, no new output.
+                                    STOPS with a message on: several MPI ranks, a refined or non-periodic mesh,
+                                    MeshBlocks in more than one pack, nfields > 1, noise_level = 2, a cell number
+                                    with a prime factor above 7.
+  noise_kick_consistent_report = N  a log line for each of the first N calls: time and rms of J_H, cK,
+                                    J_a - (2/3) D_a cK, cA_ij (0 when absent)
+
+2. Example (examples/; run from there, the mode files are named relatively)
+---------------------------------------------------------------------------
+  usr_stochastic_consistent.athinput   inflection deck, 32^3, noise_nmax2 = 64, scalar and tensor sources,
+                                       noise_kick_consistent = true
+  usr_stochastic_tensor.athinput       its twin without the option (release deck)
+  usr_stochastic_modes.txt, usr_stochastic_tensor_modes.txt   their mode files
+    ../athena_cpu -i usr_stochastic_consistent.athinput time/tlim=1.26 -d <outdir>
+  (26 cycles, about 75 s on one core)
+
+3. What is tested (processors; round 1 in brackets, round 2 with this build)
+---------------------------------------------------------------------------
+  Round 1 (32^3, one MeshBlock; journal entries 6 to 13; interface text section 8.4), with the build on the
+  candidate of core-v0.12: the code's correction equals the Python reference (report line within 3e-10); the tensor
+  kicks' residual at non-zero wave vectors removed to 0.1 to 2 per cent while the modes |n| <= 4 enter, 6 to 15 per
+  cent from t = 2 with modes |n| = 8; the scalar kicks' residual removed to the slice's part within 0.2 per cent;
+  first-order fields unchanged (1e-10); second-order TT field unchanged (1e-4, rounding); second-order scalars changed
+  by order one (even K of a tensor-only run x13, second-order phi by 4 to 46 per cent).
+  Round 2, this build (journal entries 14 to 25; interface text section 8.7):
+  - Option absent: R1 75 of 75 against core-v0.12 (core-20261202-092303-b6d2e0d); scalar-field deck with both sectors
+    identical to core-v0.12 in every value, mode file and record row (core-20261202-093747-2deba0b, -093909-bfeebdf).
+  - One MeshBlock against eight (16^3), both sectors, with and without the option: every field of every dump
+    identical (core-20261202-090655-8f44089); records differ by box-sum order only.
+  - Restart with the option: the continued run equals the uninterrupted one in every value, mode file and record row
+    (core-20261202-092300-06ccb87).
+  - noise_tensor_mode_eq = lattice: same slice as shells; with the option rms M (no box mean) 0.070 and 0.008 of the
+    run without at t = 0.54, 1.03 (same run).
+  - noise_level = 1, scalar pair: the kicks' residual removed (even M without box mean on the slice's source-free
+    propagation, ratio 0.9989 to 0.9998) (core-20261202-093414-734bd7a, -093719-6618e87).
+  - Both sectors as a pair of signs: even M without box mean 0.22 of the run without at t = 0.54, 0.03 to 0.013 from
+    t = 1.0; first-order (odd) parts changed only at the rounding level (core-20261202-092323-2023478).
+  - 64 cells (tensor only): with the option 0.25 to 0.7 per cent of the uncorrected M left from t = 2; before t = 1.5
+    M sits on a rounding floor of 1e-13 to 2e-13 (a step change of 1e-12 moves it by 6 to 23 per cent)
+    (core-20261202-090410-9302835, -095809-9d6d1cd, -093249-a65b0c2, -100206-00b3c13).
+  - The 6 to 15 per cent left on 32 cells is truncation of the mesh's differences at k h above 1: 0.25 to 0.8 per
+    cent on 64 cells with the same modes; 4 to 7 per cent on 32 cells without the top shells (no product at the
+    Nyquist plane) (core-20261202-095150-59d2a8a, -094420-5fa6f85, -095738-b6fea6a).
+  - Cost: 6 to 8 per cent at 32^3, 12 per cent at 64^3 (one core).
+
+4. What it does not do, and what is NOT tested
+----------------------------------------------
+NOT-  Round 1 (32^3, one MeshBlock; journal entries 6 to 13; interface text section 8.4), with the build on the
+  candidate of core-v0.12: the code's correction equals the Python reference (report line within 3e-10); the tensor
+  kicks' residual at non-zero wave vectors removed to 0.1 to 2 per cent while the modes |n| <= 4 enter, 6 to 15 per
+  cent from t = 2 with modes |n| = 8; the scalar kicks' residual removed to the slice's part within 0.2 per cent;
+  first-order fields unchanged (1e-10); second-order TT field unchanged (1e-4, rounding); second-order scalars changed
+  by order one (even K of a tensor-only run x13, second-order phi by 4 to 46 per cent).
+  Round 2, this build (journal entries 14 to 25; interface text section 8.7):
+  - Option absent: R1 75 of 75 against core-v0.12 (core-20261202-092303-b6d2e0d); scalar-field deck with both sectors
+    identical to core-v0.12 in every value, mode file and record row (core-20261202-093747-2deba0b, -093909-bfeebdf).
+  - One MeshBlock against eight (16^3), both sectors, with and without the option: every field of every dump
+    identical (core-20261202-090655-8f44089); records differ by box-sum order only.
+  - Restart with the option: the continued run equals the uninterrupted one in every value, mode file and record row
+    (core-20261202-092300-06ccb87).
+  - noise_tensor_mode_eq = lattice: same slice as shells; with the option rms M (no box mean) 0.070 and 0.008 of the
+    run without at t = 0.54, 1.03 (same run).
+  - noise_level = 1, scalar pair: the kicks' residual removed (even M without box mean on the slice's source-free
+    propagation, ratio 0.9989 to 0.9998) (core-20261202-093414-734bd7a, -093719-6618e87).
+  - Both sectors as a pair of signs: even M without box mean 0.22 of the run without at t = 0.54, 0.03 to 0.013 from
+    t = 1.0; first-order (odd) parts changed only at the rounding level (core-20261202-092323-2023478).
+  - 64 cells (tensor only): with the option 0.25 to 0.7 per cent of the uncorrected M left from t = 2; before t = 1.5
+    M sits on a rounding floor of 1e-13 to 2e-13 (a step change of 1e-12 moves it by 6 to 23 per cent)
+    (core-20261202-090410-9302835, -095809-9d6d1cd, -093249-a65b0c2, -100206-00b3c13).
+  - The 6 to 15 per cent left on 32 cells is truncation of the mesh's differences at k h above 1: 0.25 to 0.8 per
+    cent on 64 cells with the same modes; 4 to 7 per cent on 32 cells without the top shells (no product at the
+    Nyquist plane) (core-20261202-095150-59d2a8a, -094420-5fa6f85, -095738-b6fea6a).
+  - Cost: 6 to 8 per cent at 32^3, 12 per cent at 64^3 (one core).

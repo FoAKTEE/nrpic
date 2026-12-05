@@ -1,0 +1,201 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-160340-5b5772c",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "kick-order2b card check (journal entry 16): noise_kick_consistent on a card, both sectors as a pair of signs at 32^3 to t = 1.26 and tensor only at 64^3 to t = 1.55, against the processor members BP, BM, R64C and their rounding realisations (clauses K1 to K5; about 0.45 GB)",
+  "preregistered_in": null,
+  "launcher": "batch",
+  "command": [
+    "scripts/gpu_batch.sh",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-160340-5b5772c/batch.list"
+  ],
+  "cwd": "scratch/core/core-20261202-160340-5b5772c",
+  "git": {
+    "sha": "5b5772ca3b1a79e0a344215b5b0ddb488816d00f",
+    "branch": "core/kick-order2",
+    "dirty": false,
+    "merge_base_main": "6458637cb90f859263d6243914768904baa916a5",
+    "worktree": "wt/core-s7"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": "scalar_field",
+    "exe": "/data/haiyangw/nrpic/scratch/core/exe/core_kick-order2b/athena_gpu",
+    "exe_sha256": "b85c633fcd21606503811edddaf7ced007398c54a4c2d0ad238693bfb1e2c342",
+    "cmake_flags": null,
+    "toolchain": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": "NVIDIA A100 80GB (Slurm partition preempt)",
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s7/.venv"
+  },
+  "input": {
+    "file": "tracks/core/analysis/kick_order2/inputs/usr_tensor_k2.athinput",
+    "sha256": "7e7626ad1a22c935e808e2e09b3103344b9cc8b0805512d873ae54e4abe0d121",
+    "overrides": {
+      "mesh/nx1": "32",
+      "mesh/nx2": "32",
+      "mesh/nx3": "32",
+      "meshblock/nx1": "32",
+      "meshblock/nx2": "32",
+      "meshblock/nx3": "32",
+      "scalar_field/noise_nmax2": "64",
+      "scalar_field/noise_mode_file": "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/modes_usr_n64.txt",
+      "scalar_field/noise_tensor_mode_file": "/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/modes_tensor_usr_n64.txt",
+      "scalar_field/dump_magnitudes": "true",
+      "scalar_field/dump_dt": "0.1",
+      "time/tlim": "1.26",
+      "scalar_field/noise_mode_scale": "1.0"
+    }
+  },
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_kick-order2b/athena_gpu",
+      "role": "exe",
+      "sha256": "b85c633fcd21606503811edddaf7ced007398c54a4c2d0ad238693bfb1e2c342",
+      "bytes": 114635704,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "tracks/core/analysis/kick_order2/card.list",
+      "role": "list",
+      "sha256": "fe331f18f090795f1e7367b0fd05f0f0dffcdb4e1d4a962cbc43b6539f70794c",
+      "bytes": 2385,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/kick_order2/inputs/usr_tensor_k2.athinput",
+      "role": "athinput:C_BP",
+      "sha256": "7e7626ad1a22c935e808e2e09b3103344b9cc8b0805512d873ae54e4abe0d121",
+      "bytes": 3388,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/kick_order2/inputs/usr_tensor_k2.athinput",
+      "role": "athinput:C_BM",
+      "sha256": "7e7626ad1a22c935e808e2e09b3103344b9cc8b0805512d873ae54e4abe0d121",
+      "bytes": 3388,
+      "tracked": true
+    },
+    {
+      "path": "tracks/core/analysis/kick_order2/inputs/usr_tensor_k2.athinput",
+      "role": "athinput:C_64",
+      "sha256": "7e7626ad1a22c935e808e2e09b3103344b9cc8b0805512d873ae54e4abe0d121",
+      "bytes": 3388,
+      "tracked": true
+    }
+  ],
+  "batch_entries": [
+    {
+      "name": "C_BP",
+      "input": "tracks/core/analysis/kick_order2/inputs/usr_tensor_k2.athinput",
+      "args": [
+        "mesh/nx1=32",
+        "mesh/nx2=32",
+        "mesh/nx3=32",
+        "meshblock/nx1=32",
+        "meshblock/nx2=32",
+        "meshblock/nx3=32",
+        "scalar_field/noise_nmax2=64",
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/modes_usr_n64.txt",
+        "scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/modes_tensor_usr_n64.txt",
+        "scalar_field/dump_magnitudes=true",
+        "scalar_field/dump_dt=0.1",
+        "time/tlim=1.26",
+        "scalar_field/noise_mode_scale=1.0"
+      ]
+    },
+    {
+      "name": "C_BM",
+      "input": "tracks/core/analysis/kick_order2/inputs/usr_tensor_k2.athinput",
+      "args": [
+        "mesh/nx1=32",
+        "mesh/nx2=32",
+        "mesh/nx3=32",
+        "meshblock/nx1=32",
+        "meshblock/nx2=32",
+        "meshblock/nx3=32",
+        "scalar_field/noise_nmax2=64",
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/modes_usr_n64.txt",
+        "scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/modes_tensor_usr_n64.txt",
+        "scalar_field/dump_magnitudes=true",
+        "scalar_field/dump_dt=0.1",
+        "time/tlim=1.26",
+        "scalar_field/noise_mode_scale=-1.0",
+        "scalar_field/noise_tensor_scale=-1.0"
+      ]
+    },
+    {
+      "name": "C_64",
+      "input": "tracks/core/analysis/kick_order2/inputs/usr_tensor_k2.athinput",
+      "args": [
+        "scalar_field/noise_nmax2=64",
+        "scalar_field/noise_mode_file=/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/modes_usr_n64.txt",
+        "scalar_field/noise_tensor_mode_file=/data/haiyangw/nrpic/wt/core-s7/tracks/core/analysis/kick_order2/inputs/modes_tensor_usr_n64.txt",
+        "scalar_field/dump_dt=0.5",
+        "scalar_field/dump_magnitudes=true",
+        "scalar_field/noise_mode_scale=0.0",
+        "mesh/nx1=64",
+        "mesh/nx2=64",
+        "mesh/nx3=64",
+        "meshblock/nx1=64",
+        "meshblock/nx2=64",
+        "meshblock/nx3=64",
+        "time/tlim=1.55"
+      ]
+    }
+  ],
+  "resources": {
+    "nodes": 1,
+    "gpus": 1,
+    "cores": 1,
+    "walltime_s": null,
+    "wall_limit": "00:30:00",
+    "segments_max": null,
+    "gpu_hours_requested": 0.25,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": {
+    "partition": "preempt",
+    "job_name": "core-20261202-160340-5b5772c",
+    "job_ids": []
+  },
+  "outputs": {
+    "dir": "scratch/core/core-20261202-160340-5b5772c",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": null,
+    "bytes": null,
+    "files": null
+  },
+  "status": "submitted",
+  "exit_code": null,
+  "registered": "2026-12-02T16:03:45Z",
+  "started": null,
+  "ended": null,
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 1936,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  }
+}

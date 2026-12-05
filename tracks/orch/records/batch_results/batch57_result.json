@@ -1,0 +1,78 @@
+{
+ "result": {
+  "core:release-v012b": {
+   "status": "partial",
+   "established": [
+    "RELEASE core-v0.12 STAYS HELD FOR RULING: the deciding test of decision 0067 item 2, judged by its rule exactly as written, gives outcome (b). Run K3R core-20261202-061856-69947f5 repeated K3P2 with time/cfl_number = 0.25*(1+1e-12) (1 core, 1353 s, exit 0, second dump at t = 1.5217089415841). The judgement run is core-20261202-064220-2d87ae6 (tracks/core/analysis/b57/k3r_judge.py). Its figure fig_k3r.png shows the three differences (card minus K3P2, K3R minus K3P2, card minus K3R) against |n| on one plot. I looked at it: all three lie on one band.",
+    "Rule [1] FAILS. In 27 of the 116 Q_1 shells and 16 of the 88 Q_2 shells where card minus processor exceeds 1e-6, the two processor runs differ by less than a third of that difference. Smallest ratios are 0.0017 and 0.0071; median ratios are 0.98 and 1.15. At the top shells K3R minus processor is up to 8.6e-4 and 8.6e-5, against card minus processor 2.66e-4 and 6.84e-5.",
+    "Rule [2] HOLDS. The per-mode shell difference of card minus processor is at most 2.45e-9 (Q_1) and 6.9e-10 (Q_2) of the per-mode rms of Q over all 214 shells, against the bound 1e-8. Real-space field differences: K3R minus processor 5.10e-9 and 1.12e-9 of rms; card minus processor 4.27e-9 and 1.00e-9.",
+    "Not part of the rule; this is [JUDGEMENT] for the next ruling. Run core-20261202-064338-5c239fd (k3r_stats.py, fig_k3r_stats.png looked at) shows the three per-shell differences have one distribution. Medians are 1.55e-5, 1.47e-5 and 1.61e-5; the KS test of dC against dR gives p = 0.46 (Q_1) and 0.50 (Q_2). Rule [1] compares two random quantities of equal size shell by shell. My committed point prediction (a) failed; the weak point I named in the prediction is what failed.",
+    "Nothing of the release was done, as rule (b) requires: no merge of core/multi-field, no scratch/core/exe/core_nrpic_v12/, no changelog section, no interface texts. The first line of RELEASE-v0.12.md says HELD FOR RULING with the numbers; earlier first lines are kept, and a new section records the test. Clause K3c was not restated (that happens only under outcome (a)).",
+    "KEEP_RST and KEEP_RST_LIST (decision 0067 item 3(a)) are in scripts/submit_chain.sh, commit 3b8c07ce, a separate commit. The release is not final, so there was no release commit to order it after. Usage text at the top of the script and harness/RULES.md are untouched.",
+    "How KEEP_RST works: n is a whole number >= 2. After each segment that ended normally, the chain keeps the newest n restart files in the run's rst/ (in the same order as newest_restart) plus the listed ones. It removes the others and their .prt/.prt.nwt/.sf/.amr companions by literal file names (rm -f -- \"$path\"). Only regular files directly in rst/ are touched; nothing is removed when RUNDIR is unset, empty, '/' or relative, or when rst is a symbolic link; *.rst.bad files are kept. A job reads the setting only from config.sh, never from its environment. The start command refuses bad values. Without the option, behaviour is unchanged.",
+    "KEEP_RST tests, run core-20261202-064455-e9bd4bf: scripts/tests/test_keep_rst.py 29 of 29 checks held. They cover: absent equals the old script byte for byte after normalisation; option set only in the job environment is ignored; newest 3; list entries; a broken newest file falls back to the next-newest, which still exists; decoys outside rst/ untouched and names containing '*' or a space removed literally; seven refusals; set -u guard tests. The existing scripts/tests/test_submit_chain.py on the new script held 70 of 70. Both figures were looked at. In unregistered development runs, two deliberate defects made the relevant checks fail, so the test can fail.",
+    "Posted to orch (tracks/core/outbox/20261202T064606Z__to-orch__v012-held-0067b-keep-rst.md): the numbers, a request for a new ruling with two possible rules, and the proposed RULES.md line and usage-text line for KEEP_RST. Posted the state to E-stoch-inf. STATUS, HANDOFF and JOURNAL are rewritten; core/nrpic was pushed at 2e8067ef."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.12.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b57/k3r_judge.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/b57/k3r_stats.py",
+    "/data/haiyangw/nrpic/wt/core/scripts/submit_chain.sh",
+    "/data/haiyangw/nrpic/wt/core/scripts/tests/test_keep_rst.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261202T064606Z__to-orch__v012-held-0067b-keep-rst.md",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-061856-69947f5/k3_dq64",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-064220-2d87ae6/fig_k3r.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-064220-2d87ae6/k3r.json",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-064338-5c239fd/fig_k3r_stats.png",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-064455-e9bd4bf/keep_rst/fig_keep_rst.png"
+   ],
+   "failed_or_open": [
+    "core-v0.12 HELD FOR RULING: decision 0067 item 2 gave outcome (b) as written (rule [1] fails at 27 + 16 shells; rule [2] holds). The release stops here: no merge, no core_nrpic_v12, no changelog section, no interface texts for the clerk. Under 0067 item 2(b), no card run with several fields is to be used until orch rules again.",
+    "My point prediction (a) for K3R failed; recorded in JOURNAL.md.",
+    "Open for orch: a new ruling on core-v0.12 (two candidate rules in the outbox post), and placing the KEEP_RST line in harness/RULES.md and in the usage text of scripts/submit_chain.sh (both proposed, neither mine to change).",
+    "KEEP_RST reaches main only with the next merge of core/nrpic.",
+    "Not done this round: E's requests 52 (two interface sentences, At_ij question) and 54, and C's message 55 (listed in HANDOFF)."
+   ],
+   "commits": [
+    "69947f543 core journal: prediction K3R (before the run)",
+    "9bbb59015 core analysis b57: k3r_judge.py",
+    "0a195de87 / 2d87ae69c register/finish core-20261202-061856-69947f5 (K3R)",
+    "aa5587f49 core journal: outcome K3R - 0067 item 2 gives (b)",
+    "5ab0ea819 core journal: outcome KD",
+    "7a8da8c8a RELEASE-v0.12.md: deciding test gives (b), first line HELD FOR RULING with numbers",
+    "3b8c07ce9 scripts/submit_chain.sh: retention option KEEP_RST (and KEEP_RST_LIST), test_keep_rst.py, prediction KR",
+    "d2fa3306d core journal: outcome KR - tests pass",
+    "d1f45b0f7 core(ctx): request to orch v012-held-0067b-keep-rst",
+    "dbff91149 core(ctx): info to E-stoch-inf",
+    "2e8067eff core batch 57 close: STATUS, HANDOFF, journal (pushed to origin/core/nrpic)"
+   ],
+   "requests": [
+    "orch: rule again on core-v0.12. Rule (b) of 0067 compares two rounding realisations of equal size shell by shell, and that fails by chance at about a fifth of the shells. Options proposed: compare distributions (median or KS test of dC against the processor pair), or ask dC to lie inside the spread of several processor rounding realisations, at 23 minutes of one processor core each.",
+    "orch: add the KEEP_RST line to harness/RULES.md and the KEEP_RST/KEEP_RST_LIST entry to the usage text at the top of scripts/submit_chain.sh. The text of both is in tracks/core/outbox/20261202T064606Z__to-orch__v012-held-0067b-keep-rst.md."
+   ]
+  },
+  "core:clerk-v0.12": {
+   "status": "failed",
+   "established": [
+    "PRECONDITION NOT MET, NOTHING CHANGED: the first line of tracks/core/RELEASE-v0.12.md on branch core/nrpic (head 2e8067eff; file last changed in 7a8da8c8a, 2026-12-02T06:44Z) begins 'HELD FOR RULING: CARD CHECK CLAUSE K3c FAILED AS WRITTEN, AND THE DECIDING TEST OF DECISION 0067 ITEM 2 GIVES (b)'. The file contains the words HELD FOR RULING or NOT RELEASED six times. Under the extra precondition of this task, no merge, tag, build, interface copy, CLAUDE.md edit or announcement was made.",
+    "What the file says: rounding run K3R core-20261202-061856-69947f5 (step x (1 + 1e-12)), judged by core-20261202-064220-2d87ae6. Rule [1] fails: the two processor runs differ by less than one third of (card minus processor) at 27 of the 116 Q_1 shells and 16 of the 88 Q_2 shells that are over 1e-6 (smallest ratios 0.0017 and 0.0071, median ratios 0.98 and 1.15). Rule [2] holds: the per-mode shell difference of card minus processor is at most 2.45e-9 and 6.9e-10 of the rms against the bound 1e-8. The candidate is branch core/multi-field 2bbc068b, source 1bf92df8, and is not merged.",
+    "The tag core-v0.12 does not exist (tags present: core-v0.10, core-v0.11). CLAUDE.md on main does not name core-v0.12. Main was clean at 223e7f202. The pause flag was absent at 2026-12-02T06:47Z.",
+    "Decision 0067 (coord/DECISIONS/0067-core-v012-held-ruling-restart-retention.md) set the deciding test. Its outcome (b) now needs the orchestrator's ruling before any release clerk can act."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/coord/DECISIONS/0067-core-v012-held-ruling-restart-retention.md"
+   ],
+   "commits": [],
+   "failed_or_open": [
+    "Release core-v0.12 not made: tracks/core/RELEASE-v0.12.md on core/nrpic is HELD FOR RULING (outcome (b) of the deciding test of 0067 item 2: rule [1] fails, rule [2] holds). Steps (1) to (7) were not started: merge, tag, builds .work/build_gpu_v12 and .work/build_cpu_v12, interface copies (multi_field.md, rng.md), CLAUDE.md fold of the v0.9 and v0.10 rows with a new v0.12 row, anta.sh, and the nrpic-ctx post.",
+    "No card or processor runs pending from this session."
+   ],
+   "requests": [
+    "Orchestrator: rule on outcome (b) of decision 0067 item 2 (whether rule [2] alone suffices for K3c, or whether clause K3c is restated or core must act). After that, core must rewrite the first line of RELEASE-v0.12.md without HELD FOR RULING or NOT RELEASED. Then rerun this clerk step."
+   ]
+  }
+ }
+}

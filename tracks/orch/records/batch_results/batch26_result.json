@@ -1,0 +1,26 @@
+[
+ {
+  "label": "D-bh-dress:stage/G2/verifier",
+  "r": {
+   "status": "done",
+   "established": [
+    "Exact reference rebuilt independently and checked against closed forms (tools/ltb.py, v1_reference.py; runs D-20261126-061541-31e3b4e, D-20261126-061848-ed8f297). The cycloid matches the closed-form fall time to 2e-16 and a DOP853 integration to 3.6e-12. The continuum mass taken from the evolved table esf.tab (m = M + R^3 K_T^2/2) gives M_LTB(tau) equal to the data maker's esf_growth.csv to 1.9e-8",
+    "Null test N reproduced to 3 digits (run D-20261126-062005-99c2399; v2_null.png). M/8: 2.283e-4 against a bound of 2.506e-4. M/16: 1.986e-4 against 2.685e-4. M/4: 4.572e-3, which fails the pass condition (3.952e-3) by 16 per cent against its own floor; N's refutation clause is not met because the M/4 vacuum control itself drifts by -2e-3. No failed finder search (NaN or bit-identical repeat) after ",
+    "Growth criterion G reproduced to 3 digits in all six members, using my own removal reader and reference (run D-20261126-062152-b7144de; v3_growth.png). Largest (iii) bin medians: ES-FL 0.620, FL16 0.485, FK 0.249, FN4 0.239, FNQ 0.290, FF4 0.685 per cent, with the lead's bin counts. D2 holds at every sample: 960, 760, 760, 760, 1120 samples. D3 fails at N/4 (8352 violations, all after 221.6 M) and",
+    "Excision finding reproduced: ES-FL's last dust removal by the horizon rule is at 218.9 M and its first by the lapse rule at 224.0 M, while the horizon's minimum radius reaches 4 x 0.8 M at 219.5 M. FK removes only by the horizon rule up to 400 M, and its (iii) medians for tau_rem 285-500 M stay at 0.16-0.24 per cent (ES-FL 0.52-0.62). FK and ES-FL agree to 2.2e-7 in M_AH up to 219 M; they are bit-",
+    "Open point (6) decided (run D-20261126-062436-72c04d3; v6_tracers.png). The clock is right: the code's proper time equals my integral of alpha/W dt to 6e-7. Dust is not removed outside the horizon. The simulated shells run ahead of the exact LTB solution and reach each areal radius early: 0.78 M of proper time at R0 = 28 M in ES-FL and FK, 0.55 M in FN4 (4N), 0.40 M in FL16 (M/16), so the error sh"
+   ],
+   "open": [
+    "Not checked, with reasons in VERIFIER.md section 6: the converged-finder null difference 6.53e-5 and the FP/FE readings (these need the probe outputs); the plane constraint norms XC/XN/XQ (these need the con slices); predictions V2, E1 and F1 (comparisons with the older V-1B, ES-1 and ES-F runs); th",
+    "nrpic-stage verify --full is still running (pid 1210002; log scratch/D-bh-dress/tmp/stage_verify_G2_full_20261125-220931.log). Its result was not available when this report was written; the lead should read it before the gate review.",
+    "My own failed predictions, on record in the journal: V1b (the lattice mass inside a particle sits up to 2e-3 from the continuum, not within 2e-4), and the first V1c reading (my reader mixed the two branches of the areal radius inside the throat; fixed and rerun). Run D-20261126-061734-6b49970 failed",
+    "The cause of the shells running ahead of the exact solution is still open: some combination of mesh and deposit-noise error around turnaround. It is shown to converge (M/16 about half the M/8 lead, 4N about 0.7x), but its source is not identified; it matters for a G3 growth-law or spike reading.",
+    "Commits are on track/D-bh-dress and were not pushed (helper rule)."
+   ],
+   "requests": [
+    "To the lead of D-bh-dress: (1) describe the early removals (R28 and the TO VERIFY of C8) as early arrival of the shells, i.e. the evolution running ahead of exact LTB by about 0.2 per cent of proper time at R0 = 28 M and converging with mesh and N, n",
+    "To core: none required. Note for G3: because the lattice scatters the mass inside each particle, compare per-particle crossing times with the continuum reference only in bins."
+   ]
+  }
+ }
+]

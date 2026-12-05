@@ -1,0 +1,107 @@
+[
+ {
+  "label": "C-sidm:gate-G1",
+  "r": {
+   "gate": "C-sidm G1",
+   "recommendation": "PASS WITH RESERVATIONS",
+   "reasons": [
+    "No tag stage/C-sidm/G1-pass-* existed; the review was written to tracks/C-sidm/stage/G1/GATE_REVIEW.md, committed in 4b0297a9 and pushed to track/C-sidm.",
+    "C6 (all tests of C-pre-1 pass): every test the brief names in C-pre-1 now has a second, independent check. Rate (T2) was checked by the verifier's V2. Relaxation (T3) and entropy (T5) were recomputed by the reviewer in run C-20261121-165320-a2e557b with an estimator not taken from the track. D(0) matches the quadrature reference (|z| <= 0.38). There is no increase above 1.7 combined standard errors. The end state matches MJ(theta_eq) with chi-square p 0.26-0.57. Mean W is conserved to 1e-15. All four predictions held.",
+    "C6, long mean free path: T6(a) was recomputed by the reviewer in run C-20261121-165856-01f1503. The reviewer's slab sums equal the package's reduced data exactly. The rms deviation from the ensemble collisionless curve is 0.95-1.43 noise units against a limit of 1.5. Initial slopes are 1.006 and 0.998 of the ensemble value. Prediction R2.2 failed as worded: the bound on the deviation from the same sample was set too tight. This is on record and does not bear on the T6(a) criterion.",
+    "C6, short mean free path: T6(b) and T7 were checked by the verifier (V1b, V1c). The reviewer opened the T8 results file: the card seed passes (changes -0.52, -0.006, -1.04 percent). The processor set's failures of the 2-percent test were predicted and are on record as unable to judge the criterion.",
+    "C7 (baseline reproduced): run C-sidm-20261115-120722-38ab057 verifies by checksum. F21 Table 1 is reproduced to median 1e-6 relative; the outliers are printed typos already in BRIEF_ERRATA. Two rows were checked against main.tex:490 and :503. The verifier's own solver confirms the exact onset 0.634817 and King y_max 0.334032.",
+    "C1-C5 and C9-C19: the interface documents were adopted by core in collisions.md and rng.md. The reviewer looked at 8 of the 11 figures (four data figures, three schematics, relax_T345). In the note, all 79 ledger rows carry a run id or a source locator, and the body states no measured number outside the ledger. The manuscript checker reports 0 undefined references. Failed runs and failed predictions are on record in every journal.",
+    "nrpic-stage verify was rerun twice. At 59f352d9 every check passed except sync, which failed because main received commits during the run; those commits touch none of the track's files. After merging main again, at 96f35eb0, verify PASSED with 0 failed checks: 11 of 11 scripts reran and 22 of 22 figures were regenerated within tolerance. Copies of the results are under scratch/C-sidm/tmp/gate_review_G1/. The package's own VERIFY_RESULTS files were left untouched."
+   ],
+   "reservations": [
+    "Conductivity is not settled at the percent level. T8 rests on one card seed (margin 1.6 sd for dx), and conductivity grows with the collision cell in a form not yet known. The zero-cell-size value may lie 1-3 percent below the relativistic Chapman-Enskog value of V1a, which no second agent has checked [TO VERIFY]. Run the cell-size and step series (about 0.3 card-hours) before any G2 claim relies on kappa below 3 percent.",
+    "Growth rates on cluster runs are window-dependent, so the G2 threshold must come from one of: collapse times, the zero of omega^2 on the controls, or contraction against a control of the same mesh and seed. Use at least three seeds near the threshold.",
+    "Definitions in collide/TESTS.md section 2c were named after the data: the T4 window and the T6(b) and T9 reference temperatures. They are accepted for G1 only because the tests the brief names do not hinge on them. The strict T9 reading failed and stays on record. G2 tests must name their reference quantities, windows and noise model before the run.",
+    "Still without a second check: T8 on the card, T6(c), the card T7 measurements at theta 0.1 and 1, T0b, T10b, T11, R6 (King defect), most growth-fit rows, and all card cluster runs. A G2 verifier must cover the ones G2 uses.",
+    "The T6(a) pass is close to its bound under an exact per-particle noise model: rms 1.43 for M(W-1), seed 1. State the noise model whenever T6(a) is quoted.",
+    "Capability gaps for G2 sit with core: collisions on refined meshes, collisions on several MPI ranks, and an ADM-energy diagnostic. The M/4 mesh does not hold the equilibrium within the stability margin.",
+    "Cosmetic: the 'Looked at' column of the figure table in STAGE_REPORT.md still holds template text."
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:gate-G1",
+  "r": {
+   "gate": "G1 of D-bh-dress",
+   "recommendation": "PASS WITH RESERVATIONS",
+   "reasons": [
+    "No tag stage/D-bh-dress/G1-pass-* existed (only G0-pass-20261120), so the gate was reviewed.",
+    "All 19 checklist items were judged against evidence I opened: 15 PASS and 4 PASS WITH RESERVATION (C7, C13, C16, C17). Nothing failed.",
+    "C6, D-pre-1: DERIVATION.md was read in full. The symbolic run D-bh-dress-20261115-042626-f3da881 has 48 [OK] lines and no failures. The offline run -042704-f3da881 gives orders 3.85-4.07 at the finest spacings. My own quadrature reproduces a = 0.9765922286441 and m_p = 1.023968828206 to 5e-15.",
+    "C7, D-pre-2: the Schwarzschild spike matches SFW Fig. 1 to 0.02 per cent at the peak and 0.26 per cent over the curve. The constant-f Kerr curves match FdRW within 0.85-0.88 per cent (verifier V3). AthenaK keeps the Kerr a = 0.8 distribution stationary for 20000 M (kerr_main_profile.png). The locator kerrdm.tex:127 was checked in kb-data.",
+    "C7, D-pre-3, judged as decision 0021 item 2 rules: Q16 (D-20261121-085652-7e189a2) M_ta is +0.16 to +0.80 per cent against the hybrid_cc shells from a/a_i = 4 to 16, and the dress is within 0.5 per cent. The profile deviates at most 15.9 per cent, rms 7.6, against a bound of 20 per cent written before the run. My two estimators give M_ta 9.2934 and 9.3030 against the claimed 9.3017, and all 520048 particles are kept.",
+    "C8, D-pre-4: my own reading of the raw finder output gives drifts of +2.955e-4 (M/8) and +3.672e-5 (M/16) over 50-490 M, against the claimed +2.9529e-4 and +3.6743e-5. The V-1B floor comes out at 4.84e-5, against the claimed 4.8e-5.",
+    "My own check, run D-20261121-165428-8440947: all five predictions committed before the run (5d1c2455) held. Its first attempt, D-20261121-165420-5d1c245, failed on an overflow and stays on record.",
+    "The common criteria hold: eight interface proposals went to core, and core's REQUESTS_ADF and coord/INTERFACES document them. The fresh verifier's report has verdicts committed before it read the track's material.",
+    "nrpic-stage verify on 3771509c (output checksums of every run): every content check passes (rerun 10/10, compare 28 files, regenerate 20 figures, checksums of all 237 finished runs including Q16's 6.1 GB). Three formal checks fail: clean (three untracked drift_controls tools), sync (main moved while verify ran), and runs (ES-F D-20261121-144631-aa7ce9b, a G2 card run, still running).",
+    "The manuscript checker with --compile, run on a clean export of the committed note: 0 undefined references, 0 undefined citations, 0 overfull boxes, 18 pages. Every one of the 94 data rows of the ledger names a run id.",
+    "Failed predictions and null results are on record: the Q2 band at a/a_i = 16, P192 failing after a/a_i of about 12, W2 as worded, and the ES-1 drift and level predictions (shown in fig_esrun.png)."
+   ],
+   "reservations": [
+    "D-pre-3 margins: the pre-registered Q2 band failed at a/a_i = 16 (M_ta +0.80 per cent over hybrid_cc, against a band of +0.5). The profile bound goes from 15.9 per cent to 21.6-24.9 per cent when r_ta moves by 3 per cent, and is about 25 per cent at a/a_i = 8. Q16 has one resolution, no clean run exists beyond a/a_i = 16, and the range lambda = 0.01-0.06 is not shown.",
+    "D-pre-3 is judged under decision 0021, which replaced the brief's r^(-9/4) after the wave-2 data. The note and the paper must state that the power law itself is not tested (errata row 1.7).",
+    "Kerr reference: the 4.5 per cent gap to FdRW's a = 0.8 Hernquist peak is assigned to FdRW's curve by judgement. The axis curve has no second-agent check, and the inner-range AthenaK deficits (3.1, 1.8, 0.9 per cent) need a second sampler seed. Both should be closed before G3 compares with the literature.",
+    "Note v1 predates Q16, decision 0021 and V-1B. main.tex line 200 still says the D-pre-3 criterion is open and asks for a ruling, and line 198 says the run to a larger scale factor belongs to the next version. The next version should be updated before G2 is presented.",
+    "Eight ledger rows of the note have no independent second value (verifier V5).",
+    "For the null test, quote the matched-control floor (V-1B, 4.8e-5 over 100-200 M, 1+log, faces at +-384 M), not D-pre-4. Half of D-pre-4's M/8 drift comes from the rise between 50 and 100 M, and its excursions are unattributed (R4). Decision 0022 item 3 keeps the null test off lapse_leak.",
+    "Formal fixes: regenerate VERIFY_RESULTS and STAGE_REPORT once the drift_controls tools are committed, ES-F is closed and main is merged. Fill the 'Looked at' column of the figure table. Name hybrid_cc as the reference in CHECKLIST C7's 'within 0.2 per cent'. Update the stale header of schem_timeline.png.",
+    "Pending, not mine: ES-F (Slurm 4806) was running at review time. Review written to /data/haiyangw/nrpic/wt/D-bh-dress/tracks/D-bh-dress/stage/G1/GATE_REVIEW.md, committed 0d8efbd2 and pushed to track/D-bh-dress. My verify output is in /data/haiyangw/nrpic/scratch/D-bh-dress/tmp/gate_review_G1/; the committed stage copies of VERIFY_RESULTS were restored."
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:stage/G1/verifier_c18b",
+  "r": {
+   "status": "done",
+   "established": [
+    "Ledger lines 34-36, 49-63, 70-71, 124, 199 and 217 were recomputed from the raw outputs with my own code: 58 numbers on 22 lines. 56 are CONFIRMED, line 59 (two numbers) is NOT CONFIRMED as worded, and none are WRONG. Report: tracks/B-emd-gw/stage/G1/VERIFIER-C18b.md",
+    "Line 59 is NOT CONFIRMED as worded: the printed 0.00706 and 0.00203 are the largest of five dump epochs (a = 22, 25, 30, 35, 41.9), not the largest over a = 22-42. The largest over all cstat records is 0.00751 (a = 22.56) and 0.00254 (a = 23.31), 6 and 25 per cent higher (run B-20261121-170003-23f500e)",
+    "Lines 49-58 and 60 (pancake) are CONFIRMED: crossings 21.03/21.81/21.38/21.27/21.55/21.22/22.85/22.28/21.35; differences at a = 10 0.003216/0.003203/0.003202/0.05168, ratio 16.14; Zel'dovich departures; Hr/Mr from cstat; plane symmetry 4.51e-14 and 1.25e-12. My own mean |H| from the field dumps equals the code's Hr_mean to 1e-9 where the times coincide (B-20261121-170003-23f500e)",
+    "Line 56: the 'a = 10' values are those of the record at a = 9.96. At a = 10.00 they are 4 and 12 per cent higher, because the two-per-cell curve oscillates there",
+    "Lines 34-36, 61, 63, 70, 71 are CONFIRMED (B-20261121-170159-535438f). Line 34: the printed 0.81 and 3.57 are values on a sampled grid; the closed form 12 sqrt(delta/0.56) gives 0.802 and 3.586 at the endpoints (1 per cent). Cost rates were rebuilt from the AthenaK logs (checksums match). Line 61 matches sacct (1023 s and 710 s). The ellipsoid energy agrees at 50 digits; the second-order lapse is "
+   ],
+   "open": [
+    "Ledger line 59 needs rewording or new values in note v3: 'largest at the dumps a = 22, 25, 30, 35, 42', or print 0.0075 and 0.0025",
+    "Optional wording for line 34 (printed values are on a sampled delta grid; closed-form endpoints 0.802 and 3.59) and line 56 (values at the nearest record, a = 9.96)",
+    "Line 63: the provenance gap (cstat.hst not among the manifest's checksummed inputs) is not fixed; the request is to the lead",
+    "Not done, outside this package's ledger-row list: P16' per-shell fractions and P16'(v) of round 3",
+    "Not checked: what AthenaK's finite differences do with the momentum-source part on the Nyquist planes in the jittered data"
+   ],
+   "requests": [
+    "To the B-emd-gw lead (note v3): reword or recompute ledger line 59; optionally state the sampling behind lines 34 and 56; add the cstat.hst of runs/cosmo/dtexp_test/lim (sha256 ed6353a8...) to the checksummed inputs of the run behind line 63, or cite",
+    "No requests to other owners"
+   ]
+  }
+ },
+ {
+  "label": "core:gauge-2",
+  "r": {
+   "status": "partial",
+   "established": [
+    "SUMMARY: the cause is found and a new option `<z4c> lapse_leak_hole` reduces the late vacuum drift about sixfold, but it does NOT bring a black hole in vacuum to the level of the plain 1+log control, and it delays the horizon shrinking rather than stopping it. Branch core/gauge-2 (renamed from core/s1, worktree /data/haiyangw/nrpic/wt/core-s1), pushed, HEAD 61c8fc4d. Card time 1.49 of 1.5 card-hou",
+    "[VERIFIED] Cause: on the Einstein-Straus slice the vacuum bubble has diverging normal observers (K_T = -f sqrt(2M/R^3), header of v1.tab), so the first-pass term acts on the whole bubble outside about 7 M and holds its lapse at 1.04 to 1.015 where plain 1+log lets it rise to 1.4-1.7 and fall back. The horizon then never gets the coordinate size plain 1+log gives it (1.38 M against 2.06 M at 20 M) ",
+    "[JUDGEMENT, consistent with every run] Mechanism: without shift 1+log keeps alpha - 2 ln sqrt(gamma) constant along normal observers; the relaxation term breaks this, so wherever the lapse is held above alpha_0 the volume element grows by (1/2T) int ln(alpha/alpha_0) dt. In dust that is the intended expansion, in the vacuum bubble a coordinate stretching that reaches the hole. How it is transporte",
+    "[VERIFIED] Candidate causes excluded by runs in which they could have held (job B core-20261121-175300-77c17ae, analysis core-20261121-185349-b7f87a8): the kink of max(.,0) (smooth onset delta = 0.02: horizon radius 1.411/1.388/1.418 M at 15/20/30 M against 1.400/1.375/1.415 M first pass); the term's action within 6 M of the hole (switched off there: 1.439/1.429/1.440 M). Settling-puncture oversho",
+    "[VERIFIED] Fewer cells across the shrinking horizon is what turns the shrinking into a mass error: at finest cells M/4 (faces 128 M, 100 M; job F core-20261121-190709-8b205e5, analysis core-20261121-201340-af2287a) the first pass has a horizon mass band of 3.1e-2 over 40-99 M (radius falling to 1.04 M = 4.2 cells) against 1.7e-3 for plain 1+log (2.12 M = 8.5 cells). This is the cheapest set-up tha"
+   ],
+   "open": [
+    "NOT ACHIEVED: 'a black hole in vacuum left as with plain 1+log to the level of the control'. With r_h = 16 M the late drift band (100-199.5 M) is 2.1e-4 against the control's 6.8e-5, there is a transient of up to 2e-4 before 116 M, and the mass settles 2.5e-4 above the control.",
+    "NOT A CURE: with r_h = 16 M the horizon radius falls again after about 110 M (1.31 M at 200 M, -3.5e-3 per M at the end). Extrapolated [JUDGEMENT] it is back at 0.9 M near 320 M, so for runs much longer than 200 M the defect returns. Why the stretching of the held far zone arrives after only about 1",
+    "Cost of the option at the wall of the Einstein-Straus bubble: 3.4 times less accurate than the first pass at 30 M (2.1e-4 against 6.2e-5). Only r_h = 6 M (no help) and 16 M were tried; nothing in between or larger.",
+    "NOT RUN: the first pass on the same Einstein-Straus mesh to 100 M (job D cancelled for card time), so the 100 M horizon and wall comparison uses Track D's ES-1G (finer dust lattice) and the first-pass 30 M run. Einstein-Straus beyond 100 M with the option is untested.",
+    "NOT RUN: L1, L2, L3 on a card with the option (covered only by processor byte-identity without a tracker); several trackers, a moving hole, MPI; the tracker candidate at M/4."
+   ],
+   "requests": [
+    "core lead / release clerk: decide whether core/gauge-2 goes into v0.7 as it is. It is one source file (athenak/src/z4c/z4c_gauge_ext.hpp), bit-identical when the option is absent, but the option is a mitigation, not the correction decision 0022 item ",
+    "orchestrator: decision 0022 item 3 offered two remedies. The first (relaxation only where matter expands) is refuted by L2, L3 and the Einstein-Straus run; the second (switch off around a tracked hole) delays the defect by about 100 M. A cure needs a",
+    "Track D: the G2 null test should still be made without lapse_leak, or with `lapse_leak_hole = 16` plus a tracker at the puncture (co_0_type = BH, co_0_x/y/z) and measured only after the transient (from about 120 M). The direct check is ES-1GB and V-1",
+    "Track A: nothing here helps holes formed by collapse; the first pass's advice (cells of M/16 or finer at the centre) stands. Do not use a density-tied relaxation: it broke the collapse test."
+   ]
+  }
+ }
+]

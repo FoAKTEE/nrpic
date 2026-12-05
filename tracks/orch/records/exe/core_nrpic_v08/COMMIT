@@ -1,0 +1,25 @@
+01d4aeeb847925b25a9a831c97b7f2aea8127310
+release core-v0.8 (source tree of branch core/restart-finder at 01d4aeeb, merged into
+core/nrpic at b755cdcf; git diff b755cdcf bc3a642e6974d4c66d44b0d1967b4cb8f557af82 -- athenak/src python problems scripts
+docs is empty: the commits after the merge add records under tracks/core/ only).
+HEAD of core/nrpic at publication: bc3a642e6974d4c66d44b0d1967b4cb8f557af82
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+  athena_cpu      serial: scripts/build_cpu.sh scratch/core/b23_build_cpu in wt/core,
+                  2026-11-26 (batch 23; 628 s on 4 jobs; g++ 11.4.0, Kokkos Serial, -O2 -g).
+                  The build of R8 (byte regression 75 of 75 against core-v0.7, run
+                  core-20261126-024438-1fa17dd) and Q8 (restart_test.py ALL OK, run
+                  core-20261126-024518-e1e16dc).
+  athena_cpu_mpi  JOBS=4 CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" scripts/build_cpu.sh
+                  .work/build_cpu_mpi_v08rc in wt/core, finished 2026-11-26T11:53:45Z
+                  (Open MPI 5.0.1 of /home/emost/codes/openmpi, found through the run path).
+                  Smoke test run core-20261126-115451-893a30e: one rank without mpirun
+                  writes the 17 output files of athena_cpu byte for byte; two ranks give the
+                  same cons.hst, tracker file and mesh history (relative difference 0.0).
+  athena_cpu_omp  copy of scratch/core/exe/core_restart-finder/athena_cpu_omp
+                  (scripts/build_cpu_omp.sh in wt/core-s4, source 01d4aeeb; Kokkos OpenMP,
+                  -O3 -DNDEBUG -g; the build of the branch's finder tests).
+  athena_gpu      copy of scratch/core/exe/core_restart-finder/athena_gpu
+                  (scripts/build_gpu.sh in wt/core-s4, source 01d4aeeb; nvcc CUDA 12.6, one
+                  A100): the executable of the card check q0049, run
+                  core-20261126-070946-7971fde, judged by core-20261126-114747-a6f2385.
+published 2026-11-26T11:56:09Z by the lead of core (batch 27); a new directory, nothing replaced.

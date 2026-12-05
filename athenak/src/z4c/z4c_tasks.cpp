@@ -445,6 +445,7 @@ TaskStatus Z4c::CalcWeylScalar(Driver *pdrive, int stage) {
 }
 
 TaskStatus Z4c::CalcWaveForm(Driver *pdrive, int stage) {
+  AdmMassStep(pdrive, stage);   // <z4c> adm_mass_nrad (z4c_adm_mass.cpp); nothing when 0
   if (pmy_pack->pz4c->nrad == 0) {
     return TaskStatus::complete;
   } else {

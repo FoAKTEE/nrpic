@@ -1,0 +1,5 @@
+fc7b10ea868dfc0694e71343b49cf8bb06539ccf
+branch core/kick-family (origin/core/kick-order2 at 5b5772ca3 + main at 30b62c0ad + the members); the commit above is
+the last one that touches athenak/src (git log -1 -- athenak/src); built 2026-12-02 in wt/core-s5:
+  athena_cpu: scripts/build_cpu.sh .work/build_cpu_kf   (g++ 11.4.0, Kokkos Serial; 06:32 PST)
+  athena_gpu: scripts/build_gpu.sh .work/build_gpu_kf   (nvcc 12.6, host g++ 11.4.0; 06:38 PST)

@@ -1,0 +1,53 @@
+[
+ {
+  "label": "E-stoch-inf:repro/figs",
+  "r": {
+   "status": "done",
+   "established": [
+    "RSF256's fourth continuation (queue q0034) ran as E-20261124-214913-5956891 and stopped at its time limit (t = 8.5, cycle 1386, dumps 00017-00034). I closed it with nrpic-run finish as completed (commit e93cf790).",
+    "Join check E-20261124-225720-444aecc ran repro/continue's join_check.py with this package's own copy conts_rsf256.json. Every check passed: complete, J1-J4 and records_gapless true; 958 of 958 duplicated lines identical; dumps 17-21 byte-identical. The joined record covers cycles 0-1386 and dumps 0-34 (journal entry 15, K2' PASS).",
+    "Dump pass E-20261124-225826-0bf3842 covered all 35 RSF256 dumps: dump 0 from the original, 1-16 from 0b1ce0c, 17-34 from 5956891. Scope P1 for slow roll passes to the end: RSF256 dumps at t = 0, 4.0006 and 8.5 are bit-identical to P256v6's in all 17 common variables (bitcheck_rsf256.json). The records match at all 1387 cycles in the 20 common columns, max relative difference 0 (fig/joins.json).",
+    "Figure run E-20261124-230839-0e1e13a produced the new RSF256 figures: fig2_sr_contrast (all six panels, including the constraint panels), fig3_sr_spec, fig3_sr_spec_ratio and fig6a_sr_Kspec. I opened and looked at each, plus fig_joins and the join check's fig_join. All other outputs are byte-equal to the earlier figure run E-20261124-213739-9776185.",
+    "Scope P2, record maxima over the whole run (prediction not blind): <|H|/[H]> 5.10e-11 at N = 4.432 and <|M|/[M]> 3.99e-4 at N = 4.763. Both are inside P2's bands, but they come after the N <= ln 64 window that P2 named; inside that window M stays FAILED as written (fig/fig_signflip.json, keys proper_*_run)."
+   ],
+   "open": [
+    "Figure run E-20261124-230810-9ae014e failed: joins.py's print loop hit the new P1 record entry, which has no reader_equal key. It is kept on record as failed; fixed in 0e1e13af and rerun as E-20261124-230839-0e1e13a.",
+    "repro/continue's scripts/conts.json still lacks E-20261124-214913-5956891, and that package has not recorded K2 in its own journal. This helper may not edit that package; the request is in repro/figs/HANDOFF.md and RESULTS.md section 6.",
+    "The 99th percentile itself was not stored, only the 0, 0.5, 2.5, 16, 50, 84, 97.5, 99.5 and 100 percentiles. P2's bar of 1e-9 is met through the 99.5th percentile, an upper bound on the 99th, but the lower end of my predicted band (1e-10) for the 99th is not decided: the value lies between 8.9e-11 a",
+    "Two layout points, no number depends on them. The RSF256 panel of fig_joins is cramped (two junctions 652 cycles apart in one panel). The legend of fig6a_sr_Kspec covers part of the N = 0 floor of the K panel, as in the P256v6 version.",
+    "Not pushed: the task said not to push."
+   ],
+   "requests": [
+    "repro/continue: append E-20261124-214913-5956891 to \"RSF256\" in scripts/conts.json and record K2. This package's join check E-20261124-225720-444aecc, run with your join_check.py on tracks/E-stoch-inf/repro/figs/conts_rsf256.json, found every check t",
+    "repro/note: the RSF256 rows the note marks pending are now complete (figure run E-20261124-230839-0e1e13a; RESULTS.md sections 2, 3 and 6): the Fig. 2 constraint panels, Figs. 3 and 6a from RSF256, scope P1 slow roll at t = 8.5, P2 (whole-run maxima ",
+    "Lead of E: the earlier RESULTS.md requests in section 6 still stand: the Fig. 7 floor test at half the noise amplitude, the CARD_COSTS copy into scope/CARD_PLAN.md, the SETUP_AUDIT item 4 correction, and the core questions on the backreaction levels."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/note",
+  "r": {
+   "status": "done",
+   "established": [
+    "The two rows that waited for RSF256 are filled and no pending marker is left in the note. The slow-roll one-point figure now has all six rows, constraint rows included, and comes from the RSF256 pass E-20261124-225826-0bf3842 (figure built in R9, E-20261124-231835-dba3192; R10 reproduces every PNG byte for byte). The abstract, the intro, the contrasts caption, Sec. III G, the discussion, the Table",
+    "Slow-roll per-cell rows of 'Hamiltonian violation at the next order', from R10 E-20261124-232241-08e1705, ledger Table IX. Definition: percentiles over the 256^3 cells of one dump of |H|/[H], where [H] is the sum of the magnitudes of the terms of H; 35 dumps from N = 0 to N_f. Values: the 99.5th percentile peaks at 1.78e-10 at N = 4.39 (the last crossings), against Paper II's printed ~1e-10 at P1:",
+    "Other RSF256 rows in Table IX: |M|/[M] 99.5th percentile peaks at 1.84e-3 at N = 4.86, and the largest over cells is 4.47e-2. The largest record mean <|H|/[H]> is 5.10e-11 at N = 4.43; the check confirms it (VERIFIER.md line 272). Dump means equal the record to 4.1e-15 (H) and 3.8e-15 (M), also confirmed (line 271).",
+    "The seven per-cell percentile rows carry the check 'run joined: values not recomputed' (VERIFIER.md line 269). The independent check joined RSF256 and compared its records with the dump means, but did not recompute these percentiles.",
+    "Verdict: Paper II's 'Hamiltonian violation at the next order' stays 'in part'. Both scenarios are second order and damped. The slow-roll per-cell tail reaches the stated order at the last crossings; the ultra-slow-roll tail stays a few times lower (99.5th percentile at most 2.4e-11); the box-mean plateaus are one to two decades lower. Paper II Figs. 2 and 4 stay 'in part' (shape and timing, constr"
+   ],
+   "open": [
+    "R9's prediction P4 failed: the constraints table ran off page 19. Fixed in R10 by giving the per-cell rows their own table; both outcomes are in the journal. In R9's P1 I had predicted 17 jsons; there were 16 (a count error before the run, not a failed check).",
+    "Not recomputed by the independent check: the seven 'run joined' per-cell percentile rows of RSF256 (ledger Table IX).",
+    "Not done in this pass, unchanged from before: the half-amplitude run that would test whether the 256^3 spectral floor scales with the amplitude squared (about 0.5 card-hours, the lead's decision); the cause of the amplitude factor; step 4 of skill 10.1 (parallel reviewers; no subagent tool in this s",
+    "Minor layout issue, no number depends on it: in the one-point figures the top tick label of the |H|/[H] row touches the R^NR row above it (repro/figs' script, copied as is).",
+    "The note's `\\pending` macro stays defined but is unused. ledger.py keeps its unused 'pending' kind so the committed scripts stay the ones R10 ran."
+   ],
+   "requests": [
+    "repro/verify (optional): recompute the seven 'run joined' rows of the note's ledger Table IX (SR per-cell percentiles of |H|/[H] and |M|/[M] over RSF256's 35 dumps; definitions in the table caption; values in tracks/E-stoch-inf/repro/note/manuscript/",
+    "repro/figs (minor): RESULTS.md S14 calls the USR per-cell value the '99th percentile', but `pct_H_p99_max` holds the 99.5th percentile. Lines that the note quotes should stay put, or the note's ledger.py line numbers must follow them.",
+    "repro/continue: append E-20261124-214913-5956891 to RSF256 in scripts/conts.json (repro/figs' request, unchanged).",
+    "Lead of E: SETUP_AUDIT item 4 still says N* + 8.04 for SR while the note uses 8.10 (unchanged). Decide on the half-amplitude run for the floor (about 0.5 card-hours). Push the branch."
+   ]
+  }
+ }
+]

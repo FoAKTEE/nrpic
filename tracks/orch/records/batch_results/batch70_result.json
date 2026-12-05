@@ -1,0 +1,31 @@
+{
+ "result": {
+  "E-stoch-inf:lead": {
+   "paused": false,
+   "summary": "Track E lead, batch 70 (2026-12-02, 13:56-15:03 PST). Everything is committed and pushed (track/E-stoch-inf at cd4ab4614).\n\nWhat is now established:\n1. repro/seeds review. I recomputed the primary row from the fifty new dumps with my own quantile code (stage/review_b70.py, E-20261202-222931-afb3a48). It matches the package to 6.7e-16, and none of the 50 seeds lies below P1. I applied the patches (RESULTS row B4c, the note paragraph, the Table IV row, eight new ledger rows) and recompiled the note: R26 E-20261202-222958-620db5a, R27 E-20261202-223638-399c887, compile E-20261202-223819-38f7569, 45 pages, 0 undefined references. I read pages 6 and 26.\n2. Kicks-off member (E-20261202-220138-4a0a2fc, reading E-20261202-223600-c76996d). With the kicks off, the early widths keep 0.70-0.78 of their value, so our initial slice carries 49-60 per cent of the early variance. That is more than paper B's 34-45 per cent shortfall. Both candidate causes act through the slice and either is large enough; this run cannot separate them, and I name no cause. The note now has one sentence and one ledger row on this.\n3. q0154 is closed. The mesh read (E-20261202-222926-1bb3c8e) gives order p = 5.54 on four seeds; the mesh-dependent part of the 128^3 value is 7.7e-4, about half of the lattice-side excess and a quarter of the (V) excess. P24-1 to P24-3 and entry 26 hold. Criterion (V) still fails as written; stage/G3/OPEN.md now states it with these numbers and without a cause.\n4. Draws: 8 seeds x 2 signs per ensemble at 32^3 (members E-20261202-220215-015ea59, readings -223858-697c3bf and -225200-f7f7997). The pair members are byte-identical across the two executables (D1). With one draw the box mean of the momentum constraint is 51 s.e. from zero and equals 8 pi <Pi D_x phi> to 0.3 per cent; with two draws it is within 2.1 s.e. of zero. a_zeta, a_R, the map part, skewness and tails are unchanged within 2 s.e. stage/DRAWS.md lists which statements of the note and of G2, G2T and G3 can depend on the ensemble.\n5. Large-NG table rebuilt from the package's joins and anchor (E-20261202-223859-223a090): tree-level peak 9.970e-4 at 4.2181 k_ref against the package's 9.948e-4 at 4.2181 (+0.22 per cent). The new tables and _pkg decks are committed; three of the committed files are 1.3-1.4 MB, as in the helper's earlier commit.\n\nWhat failed: my kicks-off prediction (about 0.2) was refuted at 0.70-0.78. Draws D2 (var zeta -2.97 +- 1.21 per cent, 2.45 s.e.) and D5 (one norm at N_f, 2.85 s.e.) failed as written but are not refuted. An isotropic box-mean M residual appeared from t = 5.25 in both ensembles; I had not predicted it. Draws figure panel (d) shows half the variance (a plotting slip, recorded in the draws journal).\n\nGates: G0, G1, G2, G2T and G3 are signed; this batch offers no new package. Card-hours: 0. Processor: about 4.3 core-hours, at most 6 cores.\n\nNext: read the 256^3 pair (q0169/q0170) when it ends; settle the draws variance deviation with more seeds; find what makes our slice carry half the early variance (slice_window=false and halved-sigma members).\n\nRuns pending: q0169 and q0170, waiting in the queue. Nothing is running locally.",
+   "gates_complete": [],
+   "failed": [
+    "repro/seeds entry 5 prediction (kicks-off w_off/w_on about 0.2) REFUTED: measured 0.70-0.78 (E-20261202-220138-4a0a2fc)",
+    "draws D2 failed as written: var(zeta) independent/pair - 1 = -2.97 +- 1.21 per cent (2.45 s.e.), not refuted",
+    "draws D5 failed as written at N_f: <|M|/[M]> +1.9 +- 0.7 per cent (2.85 s.e.), not refuted",
+    "draws: isotropic box-mean M residual from t = 5.25 in both ensembles was not predicted",
+    "P24-4 (reported, not judged): mesh part 7.70e-4 is 4 per cent below the predicted band; the 0.74e-3 remainder is just above its band",
+    "two submits refused (missing --preregistered; reader not yet committed) and resubmitted; no failed run"
+   ],
+   "next": [
+    "Read the 256^3 sign pair q0169/q0170 when it ends (write pair256.py; predictions future/round1 entry 6)",
+    "Settle the draws variance deviation (24 more seeds per ensemble at 32^3, if the orchestrator approves) and pass the isotropic M residual to core",
+    "Test what makes our initial slice carry half the early USR variance (members with slice_window = false and with sigma halved, 35 core-minutes each, prediction first), then (V) steps 2-3 and the G4 minimum set"
+   ],
+   "requests_to_orch": [
+    "Rule whether 24 more seeds per ensemble at 32^3 (about 7 core-hours with the pair members) are wanted to settle the var(zeta) deviation of the draws (outbox batch70-seeds-mesh-draws-package)",
+    "Approve the two 64^3 members (slice_window = false; sigma halved; 35 core-minutes each) that test what makes our slice carry half the early variance",
+    "A second agent should check stage/DRAWS.md and the draws readers before the note cites them (decision 0009)"
+   ],
+   "runs_pending": [
+    "q0169 E-f1-pair256p (waiting, priority 2; output under scratch/E-stoch-inf/<run id> once dispatched; read per future/round1 entry 6)",
+    "q0170 E-f1-pair256m (waiting, priority 2; same)"
+   ]
+  }
+ }
+}

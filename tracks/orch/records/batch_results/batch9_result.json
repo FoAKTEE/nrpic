@@ -1,0 +1,25 @@
+[
+ {
+  "label": "kb:lead",
+  "r": {
+   "paused": false,
+   "summary": "kb lead, wave 3 batch 9: all six task items are done. kb/main is pushed at 57cdc82a and the worktree is clean.\n\nWhat is established:\n(1) The additions test now counts 60 additions and 744 papers, and the whole kb test suite passes. I commented gr-qc/0608095 out of kb/manifests/arxiv_additions.tsv and removed it from the papers table under decision 0024 item 2 (run kb-20261121-234427-d6031d4). The 61/745 in the task and in decision 0027 still included that paper.\n(2) `kb claim check` and re-seeding now report a claim as 'pinned' and leave it alone after a relocate or a verify with a locator (kb/kbtool/claims_db.py, tested). The check on ingest3's papers reported 'same 16' (run kb-20261121-234437-8747d17). Claims 658-662 are served rows that the check does not reach. No claim and no vector points at a missing chunk.\n(3) Two snapshots were taken: kb-20261121-bbaafe5, then kb-20261121-aa0a2ae, which is now db/current. It holds 744 papers, 861 claims, ingest3's bibliography and the code index at main 47ab19ab.\n- Item C6b is done: `kb show` views, `kb cites` rows and every JSON hit of `kb search` and `kb eq` now carry the snapshot id.\n- `kb qa run` now states the parse rate against the 95 % bar: 719/744 = 96.6 %, strict reading also 96.6 %, bar met (run kb-20261121-234721-b3aecfe).\n- The 35 wave-3 additions had no download records, which made the QA counts disagree; `kb verify-downloads` now records all 60 additions as ok (run kb-20261121-235128-dcd72a4).\n(4) The 17 corrected but unlabelled brief statements were not made claims: brief 12.8 seeds only labelled statements, so one becomes a claim when a track cites it.\n- B's statement on 2312.12499 is claim 861 (judgement; v2 main.tex L325 and L582).\n- The stale header of kb/curated/paper_code_links.tsv is corrected.\n- Refutations sent: claims 766 and 767 to F-hills, claim 742 to A-emd-pbh.\n(5) A's Szekeres request was answered from the store:\n- 1612.08222v3 kbmk-arxiv3.tex L162 says the Cotton-York tensor is zero, which supports A's conformal-flatness result.\n- 2605.30145v1 main.tex L535 says the future apparent horizon forms at R = 2M.\n- C's conductivity request was answered with the second-order Chapman-Enskog formula in 2610.28745v1 main.tex L276-291 and 2312.09296v1 smfp.tex L347. The DSMC discretisation papers are not in the store and are listed for the next ingest package.\n(6) I rechecked the four packages (ingest3, claims_tracks, claims_brief, code_kb) with my own SQL; every count held (tracks/kb/stage/REVIEW-wave3.md, last section). The KB-G2 open items were closed after the signature (stage/KB-G2/OPEN.m",
+   "gates_complete": [],
+   "failed": [
+    "Prediction B1: kb claim add writes the locator string only, no locator rows; a kb claim relocate wrote the two rows (runs kb-20261121-234903-f8e0b41, kb-20261121-234914-e160024)",
+    "Not predicted: QA C1 reported that the counts disagree, because the 35 wave-3 additions had no download records; fixed by kb verify-downloads (run kb-20261121-235128-dcd72a4), which still exits 1 on t"
+   ],
+   "next": [
+    "Stage package for KB-G3 (nrpic-stage collect KB-G3), preceded by an independent verifier package that re-reads a stratified sample of the claims_tracks and claims_brief claims at their locators (decision 0016 item 4)",
+    "Ingest package: Krasinski-Bolejko 2012 (Szekeres horizons) and a source for conformal flatness of the Szekeres slices for A; a DSMC cell-size paper and the relativistic conductivity for C; the 13 papers claims_tracks named for F and D; the six old-st",
+    "Claims upkeep: re-seed the fragment claims (85, 620, 549 and about 17 in AUDIT.md); after core answers, change the M23 symbol and the five claimed paper-code links"
+   ],
+   "requests_to_orch": [
+    "Note that the manifest holds 744 papers, not 745: gr-qc/0608095 is dropped under decision 0024 item 2 (message kb-batch9-snapshot-and-0608095)",
+    "Close the coord/REQUESTS.md row 'kb paper-code-links' (25 verdicts from code_kb; what remains is core's answer on M18-M25)",
+    "Schedule an independent verifier package for KB-G3 in a coming batch, then one ingest package for the sources A and C asked for"
+   ],
+   "runs_pending": []
+  }
+ }
+]

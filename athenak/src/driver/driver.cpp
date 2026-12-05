@@ -506,6 +506,9 @@ void Driver::Initialize(Mesh *pmesh, ParameterInput *pin, Outputs *pout, bool re
     RefreshSTSCycleState(pmesh);
   }
 
+  // ADM mass on coordinate spheres: record of the initial state (z4c/z4c_adm_mass.cpp)
+  if (pz4c != nullptr) { pz4c->AdmMassStartup(res_flag); }
+
   //---- Step 3.  Cycle through output Types and load data / write files.
   if (!res_flag) { // only write outputs at the beginning of the run
     for (auto &out : pout->pout_list) {

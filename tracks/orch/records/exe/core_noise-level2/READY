@@ -1,0 +1,117 @@
+READY of core_noise-level2: branch core/noise-level2 after the review on Fable of
+2026-11-24 (decisions 0029 item 2, 0031 item 4); published 2026-11-24 by the closing
+session of batch R3. Source commit in COMMIT: 64f150ec = 6ca93cba plus three changes of
+the review (V = Pi_R/Z of level 2 formed once per stage; the options
+noise_level2_laplacian and noise_background_eq). NOT a release. Interface, verdicts of the
+review and the verdict for release v0.7: tracks/core/interfaces/noise_level2.md (section
+12); predictions and outcomes: tracks/core/JOURNAL-noise-level2.md entries 6 to 17
+(branch core/noise-level2).
+
+WHICH EXECUTABLE
+  This directory holds the reviewed set (64f150ec). The set of 6ca93cba, which stood here
+  until 2026-11-24 13:18 PST, is unchanged in ../core_noise-level2_6ca93cba/ (same files,
+  same SHA256SUMS): Track E's runs that name this directory in their manifests used it
+  (X0, T5SMK, AL0S, AL0U, AL1S, AL1U, AL2S, AL2U and the continuation of AL2S; list
+  in that directory's READY). Continue a run with the executable it started with.
+  On processors the two sources give the same bytes wherever the new options are absent
+  (TESTED: R1, R1f, R6). athena_gpu of this directory has NOT yet run on a card: core's
+  card job R5 (tracks/core/analysis/noise_level2/card_review.list: the two 64^3 level-2
+  decks against Track E's smoke runs of 6ca93cba, and the cost of a cycle at 256^3) waits
+  in the shared queue. Until R5 has passed use athena_gpu for scouting only, after a short
+  run of your own. Level 2 with the card executable of 6ca93cba costs 63 per cent more per
+  cycle than level 0 on the mesh at 256^3; the reviewed source removes the cause (not yet
+  timed on a card).
+
+FILES
+  athena_cpu      processor executable, one core: the reference for byte comparisons
+  athena_gpu      card executable (one A100)
+  athena_cpu_omp  threaded processor executable (start with scripts/cpu_run.sh)
+  COMMIT          source commit and builds; SHA256SUMS: checksums
+
+OPTIONS (block <scalar_field>, only with noise = mukhanov_sasaki; every one read only if
+present; without them the executable is release core-v0.6 byte for byte, see TESTED)
+  noise_level = 2            local coefficients of the mode equation of the noise: R and
+                             Pi_R = Z n.d R (Z = 9 Pi^2/K^2) evolved on the mesh with
+                             d_t R = beta.dR + alpha Pi_R/Z,
+                             d_t Pi_R = beta.dPi_R + alpha (K Pi_R + Z psi^-4 gt^ij d_i d_j R)
+                             (local alpha, beta, K, Pi, metric), projected onto the mode set
+                             at every stage; the noise S_R per mode from the projections.
+                             Window, H, eps1, eps2 and kick factors uniform, from the box
+                             means (as level 1).
+  noise_mode_eq = shells | mesh   shells (default for levels 0, 1): one mode function per
+                             shell, continuum k^2 (as released); mesh: R on the mesh with
+                             the uniform coefficients of the level; level 2 implies mesh.
+  noise_level2_background = means | friedmann   level 2: background of the window and the
+                             kicks (default means). Measured: changes the level-2 effect
+                             by 1.6e-4 of itself (32^3, slow roll).
+  noise_level2_laplacian = metric | covariant | flat   NEW (review). level 2: reading of
+                             d_i d^i R of arXiv:2512.14649 eq. (ReqISTORIZ1): metric
+                             (default) psi^-4 gt^ij d_i d_j R; covariant D^i D_i R; flat
+                             psi^-4 delta^ij d_i d_j R. A sensitivity option: the three
+                             differ at the order of level 2 itself; measured 0.20 per cent
+                             (covariant) and 0.27 per cent (flat) of the level-2 effect.
+  noise_background_eq = constraint | evolved   NEW (review). The lockstep background (the
+                             background of level 0): constraint (default, as released):
+                             phi_b, Pi_b, ln a with H from the Friedmann constraint;
+                             evolved: also chi_b and K_b by the equations of the mesh, H =
+                             -K_b/3, a = chi_b^(2/p). With evolved, level 0 and level 1 on
+                             the mesh take the same time step on a homogeneous mesh (equal
+                             to 8e-12); with constraint they differ at fourth order in dt
+                             (5.7e-5 in the mode coefficients at 32^3, 7.0e-6 at 256^3),
+                             which is what "level 1 against level 0" then shows. Two more
+                             lockstep values in the restart file and one more header line
+                             in .modes with the option.
+  noise_rmodes_dump = true   <basename>.sf.NNNNN.rmodes next to each dump, per mode
+                             "nx ny nz n2 Re_R Im_R Re_dR Im_dR" = the projections divided
+                             by L^-3/2 alpha_n. 60 MB per dump at 256^3.
+  Restrictions: uniform mesh (no static refinement), one rank (as the field), not with
+  the power model. Memory at 256^3: +0.9 GB (two more variables) +0.2 GB work arrays
+  +0.13 GB at level 2.
+
+EXAMPLES
+  problems/scalar/sr_stochastic_l2.athinput    slow roll, 32^3, nmax2 = 64, level 2, with
+                             every option of this file written out at its default
+  tracks/core/analysis/noise_level2/inputs/card/{sr,usr}64_l2.athinput   64^3, nmax2 = 256
+  tracks/core/analysis/noise_level2/inputs/ablation/{sr,usr}256_{l0m,l1m,l2}.athinput
+                             the ablation of P1 Fig. 9 at 256^3 (Track E's set-up); for a
+                             level 0 that takes the step of the mesh add
+                             noise_background_eq = evolved to the l0m decks
+  Laplacian readings, evolved background, a lapse that is not 1: the decks written by
+  tracks/core/analysis/noise_level2/{review_tests,level0_evolved}.py into their run
+  directories (scratch/core/core-20261124-133135-2cbebd5, core-20261124-141250-48042a3).
+
+TESTED (processors, 32^3, nmax2 = 64 unless said; run ids are directories of scratch/core/)
+  - Byte regression against release core-v0.6 with the new options absent, this source:
+    the ten wave-1 scalar-field cases and the three stochastic examples with their
+    restarts every file identical; the release driver twelve set-ups, 75 of 75 items,
+    PASS (core-20261124-142019-4e1c3a5, core-20261124-142032-79291d0).
+  - This source against 6ca93cba on the fifteen tests of the branch (T1 to T4, T6,
+    restart; cpu_tests.py): 366 of 366 output files identical (R1f:
+    core-20261124-143147-2ff64b9 against core-20261124-130250-0a4a7cb, comparison
+    core-20261124-211517-b90ce89).
+  - athena_cpu_omp of this directory against that of 6ca93cba, level 2 at 64^3,
+    nmax2 = 256, three threads each, 12 cycles: 22 of 22 output files identical (R6:
+    core-20261124-211548-60896c5)
+  - Example sr_stochastic_l2.athinput: runs; 8 of 8 files those of sr_stochastic.athinput
+    with noise_level = 2 (core-20261124-142347-bd744f6).
+  - Level 2 on a homogeneous slice equals level 1 on the mesh to the rounding of the box
+    means: 3.7e-12 with alpha = 1, 8.1e-12 with alpha = a up to 6.4
+    (core-20261123-025040-384fbdd, core-20261124-133135-2cbebd5).
+  - Projection at t* against the mode file 1.1e-14; level 2 adds an even part only in the
+    sign of the amplitude; restart at cycle 10 byte-identical at cycle 20 (also with
+    noise_background_eq = evolved, core-20261124-141250-48042a3).
+  - Laplacian readings: covariant and flat change the level-2 effect (1.447e-4 rms in the
+    mode coefficients) by 2.0e-3 and 2.7e-3 of itself, second order in the amplitude
+    (core-20261124-133135-2cbebd5).
+  - noise_background_eq = evolved: level 0 against level 1 on the mesh 7.6e-12
+    (homogeneous) and 6.5e-12 (perturbed, kicks on) where the constraint form gives
+    5.7e-5 (core-20261124-141250-48042a3).
+  - Guard: Pi = 0 at level 2 with a kick on stops with exit status 3.
+
+NOT TESTED
+  - athena_gpu of this directory on a card (R5 pending in the shared queue; see WHICH
+    EXECUTABLE), and with it the cost of level 2 at 256^3 after the review.
+  - Level 2 with a shift, and with a lapse that varies in space.
+  - noise_background_eq = evolved in the inflection case and at 256^3.
+  - With every kick off a non-finite mesh R does not stop the run (warning at the next
+    dump): <z4c_guard> tests the spacetime fields only.

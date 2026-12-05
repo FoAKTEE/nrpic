@@ -1,0 +1,104 @@
+# The scalar sector in the form Track E calls F6: the initial slice holds every mode of
+# the mesh below the window (here at three quarters of the Nyquist wave number, |n| = 12 of
+# 32 cells; noise_sigma = k_w/(a* H*), a tanh window of fixed width in k) in its
+# Bunch-Davies state at t*, and the three scalar kicks are OFF: a classical lattice of the
+# field from sub-horizon vacuum fluctuations, the set-up nearest to arXiv:2604.03628.
+# Derived from tracks/E-stoch-inf/future/round2/inputs/fs128_tensor.athinput (Track E,
+# track/E-stoch-inf at f11f4d179: the set-up of arXiv:2412.19731, quadratic potential, box
+# L H* = 2.458) by turning the tensor sector off and the scalar sector on.  Example deck
+# of the ensemble-mean reference python/nrpic/sf_tt2_mean.py (tracks/core/interfaces/
+# tt_second_order_mean.md, tests R5 and F6); the half window: noise_sigma =
+# 15.337213302262281, noise_sharpness = 1.2566370614359172.  Lean dump (dump_vars).
+# Run from the directory of this file or give the mode file with an absolute path.
+
+<comment>
+problem   = every mode of the mesh in its vacuum state on the slice, kicks off (scalar sector, form F6)
+
+<job>
+basename  = f6s
+rng_seed  = 20261201
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = 0.0
+x1max     = 2.4580157490224637
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 32
+x2min     = 0.0
+x2max     = 2.4580157490224637
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 32
+x3min     = 0.0
+x3max     = 2.4580157490224637
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 32
+nx2       = 32
+nx3       = 32
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = -1
+tlim       = 2.02
+ndiag      = 20
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonic  = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.0
+damp_kappa1     = 0.0
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<scalar_field>
+couple           = true
+potential        = quadratic
+mass             = 1.220496655154907e-01
+diss             = 0.0
+hist_dcycle      = 10
+con_dcycle       = 10
+con_signed       = true
+dump_dt          = 0.4
+dump_metric      = true
+dump_magnitudes  = false
+dump_constraints = true
+dump_noise       = false
+dump_vars        = phi Pi chi K gxx gxy gxz gyy gyz gzz Axx Axy Axz Ayy Ayz Azz
+noise            = mukhanov_sasaki
+noise_nmax2      = 225
+noise_sharpness  = 2.5132741228718345
+noise_sigma      = 30.674426604524562
+noise_level      = 0
+noise_projector  = stencil
+noise_kick_pi    = false
+noise_kick_k     = false
+noise_kick_a     = false
+noise_pi_sign    = 1.0
+noise_mode_file  = f6_scalar_modes.txt
+noise_mode_scale = 1.0
+noise_tensor            = false
+noise_background_eq     = constraint
+
+<problem>
+pgen_name      = scalar_field
+id             = stochastic
+phi0           = -4.0
+pi0            = 1.9861545729188072e-02
+slice_window   = true
+slice_k2       = stencil
+slice_delta_pi = corrected
+
+<output1>
+file_type  = rst
+dt         = 100.0

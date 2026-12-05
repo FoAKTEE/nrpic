@@ -80,6 +80,12 @@ bool GuardCheck(Mesh *pm);
 //! exit status of the executable: 0, or kGuardStatus after a stop by the guard
 int GuardExitStatus();
 constexpr int kGuardStatus = 3;
+//! true when the guard stops a run that is not finite (<z4c_guard> stop_nonfinite)
+bool GuardStopsNonfinite();
+//! a module whose state the guard does not see (the lockstep data of the stochastic
+//! sources, scalar_field_lockstep.cpp) tells it that this state is not finite: the next
+//! GuardCheck stops the run with this reason and prints the detail
+void GuardTell(const std::string &reason, const std::string &detail);
 // ---- its tests of the particle module (nrpic_depstate.cpp) ----
 //! number of non-finite values in the deposited matter sources on this rank; first: the
 //! first cell with one

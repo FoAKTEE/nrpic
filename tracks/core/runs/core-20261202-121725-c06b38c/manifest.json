@@ -1,0 +1,105 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261202-121725-c06b38c",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "tracks-acf: disk reading of the package's directories (du at low priority)",
+  "preregistered_in": null,
+  "launcher": "local",
+  "command": [
+    "bash",
+    "tracks/core/analysis/tracks_acf/acf_disk.sh",
+    "$NRPIC_RUN_DIR",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-110214-b596d2a",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-110235-bc21433",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-111428-44b5130",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-112116-314c2c7",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-112132-473b42e",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-113643-d613eaa",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-115215-6906bf3",
+    "/data/haiyangw/nrpic/scratch/core/core-20261202-121135-156e029",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_tracks-acf",
+    ".work/build_cpu_acf",
+    ".work/build_omp_acf",
+    ".work/build_gpu_acf",
+    ".work/build_cpu_dr",
+    ".work/build_cpu_dr2",
+    ".work/build_gpu_dr",
+    ".work/build_omp_dr"
+  ],
+  "cwd": ".",
+  "git": {
+    "sha": "c06b38ce1d1824bf43d5bb341ff62fc2c1dab924",
+    "branch": "core/tracks-acf",
+    "dirty": false,
+    "merge_base_main": "7e506fca213fd0be37dc853942e9c2f0500b7bf4",
+    "worktree": "wt/core-s6"
+  },
+  "code": {
+    "core_tag": "core-v0.12",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "72d77c8e908f4b1b4629ea9c0af9b15567935511e7cdb1b5ddb877dfa1508200",
+    "machine_file_sha256": "6315d9572b0022ac6565bcd1d95e5ac33c8173226b94f7d46dd194263074a65e",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": null,
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s6/.venv"
+  },
+  "input": null,
+  "inputs": [
+    {
+      "path": "tracks/core/analysis/tracks_acf/acf_disk.sh",
+      "role": "argv",
+      "sha256": "9b853d54f9019157ea5891bbe86b40c254703709756a8e4921305ba7b1013fcf",
+      "bytes": 200,
+      "tracked": true
+    }
+  ],
+  "batch_entries": null,
+  "resources": {
+    "nodes": 1,
+    "gpus": 0,
+    "cores": 1,
+    "walltime_s": 1.151,
+    "wall_limit": null,
+    "segments_max": null,
+    "gpu_hours_requested": 0.0,
+    "gpu_hours": null,
+    "particles": null
+  },
+  "slurm": null,
+  "outputs": {
+    "dir": "scratch/core/core-20261202-121725-c06b38c",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "fad015d63a194bfed8ad1affa972db893abe367ecf1205e7243d91dd3fecf5cd",
+    "bytes": 3386,
+    "files": 2
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-02T12:17:27Z",
+  "started": "2026-12-02T12:17:27Z",
+  "ended": "2026-12-02T12:17:29Z",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7094,
+    "gpu_hours_reserved": 0.0,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 1885,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  },
+  "finished": "2026-12-02T12:17:29Z"
+}

@@ -120,6 +120,17 @@ def stochastic_mode_stream(dof=0):
     return stream(STREAM_STOCHASTIC, d | np.uint64(STOCHASTIC_MODE_BIT))
 
 
+STOCHASTIC_SECOND_DRAW_BIT = 1 << 8
+
+
+def stochastic_second_draw(dof):
+    """Degree of freedom of the second draw of ``dof`` (<scalar_field> noise_draws =
+    independent: two independent draws per pair of opposite wave vectors): ``dof | 2**8``,
+    so 256 (scalar, quantum mode 1), 257 and 258 (tensor polarisations), 259 to 261
+    (quantum modes 2 to 4).  Twin of StochasticSecondDraw, utils/rng_mesh.hpp."""
+    return int(dof) | STOCHASTIC_SECOND_DRAW_BIT
+
+
 def stochastic_field_dof(row):
     """Degree of freedom of quantum mode alpha = row + 1 of several scalar fields: 0 for
     the first (the draws of the single field), 2 + row for the others, clear of the two

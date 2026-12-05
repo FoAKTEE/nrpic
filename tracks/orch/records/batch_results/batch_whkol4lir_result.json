@@ -1,0 +1,97 @@
+[
+ {
+  "label": "E-stoch-inf:repro/continue",
+  "r": {
+   "status": "partial",
+   "established": [
+    "[VERIFIED: chain logs] None of the five runs is broken. All five were only cut: every stop was a SIGTERM from outside or the wall-clock limit, followed by 'MAX_SEGMENTS reached'. How far each got against its tlim: RSF256 cycle 82 of 1386, newest restart sr.00000.rst (t=0); RNC256 cycle 116 of 734 (tlim 4.5), restart sr.00000.rst (t=0); CL256U t=4.77 of 10.44, restart usr.00002.rst (t=4.000622, cyc",
+    "[VERIFIED: run E-20261124-131957-94811a9] All five newest restart files are intact, and so are their .sf sidecars. Each restart's size equals header + nmb x data_size, there are no holes, chi and alpha are finite on the mid-plane, and the sidecars have the right magic and size. Their sha256 equals the line in the original run's sha256sums.txt. Figure (looked at): fig_progress.png of run E-20261124",
+    "[VERIFIED: sha256] The byte copies the continuations run (scratch/E-stoch-inf/tmp/continue/exe/rc-v06-gpu and rc-nl2-gpu) have the same sha256 as the originals' executables: release core-v0.6 card build ea473498... and branch build core_noise-level2 46810949.... They are named without 'athena' so that another project's `pkill -x athena` cannot hit them.",
+    "Five continuations are registered and submitted. Gate G2, production, same executable, deck and overrides, first segment `-r <original restart>` through the wrapper scripts/athena_resume.sh, one segment each, 4.92 card-hours asked: RSF256 E-20261124-130529-da8c917 (job 5160), RNC256 E-20261124-130629-61fe0b0 (5161), CL256U E-20261124-130711-a5dec67 (5165), CL256S E-20261124-130952-4be980b (5166), ",
+    "[VERIFIED: runs E-20261124-134613-d730016, E-20261124-134642-a9271b9] Prediction D held. Where an original recorded the same cycles twice, the lines are identical: RSF256 63/63, CL256S 84/84, AL2S 303/303. So a card segment that restarts from a t=0 restart file repeats its records bit for bit, including on the level-2 branch build. Figure fig_dup.png looked at."
+   ],
+   "open": [
+    "paused: the pause flag locks/PAUSE appeared at 06:14 PST, so this session stopped there (JOURNAL.md entry 8). Not pushed: the task says helpers do not push.",
+    "None of the five continuations has run yet; all five are pending in Slurm: jobs 5160 (RSF256), 5161 (RNC256), 5165 (CL256U), 5166 (CL256S), 5168 (AL2S). They are blocked because another user's job 5162 holds both cards (priority partition, possibly until 2026-11-25 05:09 PST). So nothing is done yet",
+    "Risk: when the cards free up, the priority partition may preempt the continuations again. With one segment each, a preempted chain shows FAILED. The sequencer then continues it from its newest restart, at most 3 times per label, but only once the card time already asked falls back under the 5 card-h",
+    "scripts/conts.json lists only this session's five runs. Any later continuations appear only in scratch/E-stoch-inf/repro_continue_seq/state.tsv; the next session should copy them into conts.json and commit.",
+    "The original predictions (repro/scope entry 1: P1, P2, P3, P6, P7; repro/ablation entry 1: P-A1, P-A3) remain unjudged. Package repro/figs judges them once the runs are joined."
+   ],
+   "requests": [
+    "To the E-stoch-inf lead: note in STATUS/HANDOFF that the sequencer of repro/continue (pid 493587, scratch/E-stoch-inf/repro_continue_seq/) is running and can be stopped with its STOP file. Once it has exited, read its join-check run and judge J1-J4 (",
+    "To package repro/figs: read the five continued runs only after the join check has run. Use the joined files <label>.sf.hst, <label>.sf.con.hst and <label>.dumps.tsv in its output directory, or apply the join rule in HANDOFF.md. Take the run lists fro",
+    "To harness/orch (already accepted as decision 0026 item 7, not yet built): an nrpic-run option to start a chain from another run's restart file, so that the wrapper athena_resume.sh is no longer needed."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/figs",
+  "r": {
+   "status": "partial",
+   "established": [
+    "Card costs of the fifteen reproduction runs, read from their manifests: scope runs 2.61 card-hours, ablation runs 4.81. AL2S (1.04) and AL2U (1.16) went over the 1.0 card-hour refutation bar of the ablation cost prediction. In both, segment 1 was preempted and part of the work was rerun (chain/events.log). File: tracks/E-stoch-inf/repro/figs/CARD_COSTS.md. The sequencer had already closed all fift",
+    "Fig. 1 and scope prediction P5 pass. Box means of M64S/M64U match my own Friedmann integration: SR to 9.8e-13 in V, 6.3e-12 in eps1 and 2.2e-11 in eps2; USR to 1.1e-9, 4.6e-5 and 4.4e-5, with eps2(N_f) = -0.02760. eps2 = 3 is crossed at N = 2.5234 and 6.5503; the eps1 minimum is 9.716e-13 at N = 8.335. The SR run ends at N* + 8.10 e-folds, not the 8.04 that SETUP_AUDIT item 4 states. Script: figur",
+    "Scope P1, USR half, passes: USF256 and U256ap are bit-identical at t = 0, 5.22 and 10.44 in all 17 common variables (run E-20261124-130628-6790851, bitcheck_usr256.json). The level-0 mesh t=0 dumps AL0S and AL0U are bit-identical to P256v6 and U256ap (run E-20261124-133251-42e8aab).",
+    "Reader check (F2 a): my per-cell means of |H|/[H] and |M|/[M] equal the constraint record at all 41 USF256 dump cycles to 2.6e-15 relative.",
+    "USR (USF256), Figs. 4, 5, 6b. The R^NR one-point width at N_f is 0.890, against the linear expectation 0.894 (P7 passes: rms 0.8945, max |R| 4.57). delta K falls by 5e5 after the entry, delta Pi/Pi_b is 1.24e-2 at N_f, and the phi contrast shows the double feature P1 describes. NR/linear spectrum agrees within 5.0e-3 at every one of 3395 shells (3.6e-4 for k <= k_max/2); 99.6 per cent of shells li"
+   ],
+   "open": [
+    "paused: the pause flag /data/haiyangw/nrpic/locks/PAUSE was set at 06:14 PST (five-hour window at 80 per cent). Work stopped at 06:30 PST and is committed (not pushed, as the task said). The next steps are written as exact commands in JOURNAL.md entry 4.",
+    "The registered figure run (figures/make_figs.py) has not been made, so fig/ holds no PNG yet. Every figure was made only as a test on the registered pass outputs, under scratch/E-stoch-inf/tmp/figs_test/, and I looked at each one. The numbers in JOURNAL and RESULTS come from those tests.",
+    "Run E-20261124-141807-8352509 has finished but its outputs are not judged: the USR Kt spectra with the fixed script (F6 b/c in USR) and the SR level-2 ablation at t = 7.5.",
+    "PENDING on repro/continue: all five continuations were still in the Slurm queue at 06:19 PST. RSF256 (E-20261124-130529-da8c917) is needed for Fig. 2's constraint panels and for scope P1/P2 in SR. CL256S (E-20261124-130952-4be980b) gives Fig. 7 at N=256 and P6(c). CL256S and CL256U (E-20261124-13071",
+    "Verdicts are provisional in RESULTS.md: Figs. 1, 3, 5 REPRODUCED; Figs. 4, 6, 7, 8, 9 IN PART. Fig. 2 has field panels from P256v6 only; its constraint panels wait for RSF256."
+   ],
+   "requests": [
+    "Lead of E: copy CARD_COSTS.md into the second table of repro/scope/CARD_PLAN.md (this package may not edit repro/scope). Also correct SETUP_AUDIT item 4 and the SR deck header: tlim = 8.5 is N* + 8.10 e-folds, not 8.04.",
+    "core: (1) Please confirm that the last-bit differences of the level-1 and level-2 t=0 dumps from level 0 come from roundoff in the box-mean background of the slice. They are up to 7.2e-10 of the perturbation range in 36-8140 cells, and appear in the ",
+    "repro/note: present the factor of about 4 between P1's one-point bands (its Figs. 2 and 4) and the width implied by P1's own spectra, our spectra and the linear normalisation as a judgement from reading P1's figures. Asking the authors is the group's",
+    "repro/continue: name the continuation runs in HANDOFF.md when they end; figures/runs.py CONTINUED already lists all five."
+   ]
+  }
+ },
+ {
+  "label": "core:noise-level2",
+  "r": {
+   "status": "partial",
+   "established": [
+    "RESULTS UNCHANGED: the six ablation runs made with 6ca93cba stand",
+    "Stopped on the pause flag (locks/PAUSE found 06:31 PST); branch core/noise-level2 is committed and pushed (tip 8c0e157e). The review by reading and derivation is complete; two closing checks, the publication of the reviewed executables and the card job are not done (see open).",
+    "No defect found in what the six runs computed. The reviewed source (746869ef: V = Pi_R/Z formed once per stage, Laplacian option not selected) gives the bytes of 6ca93cba on the branch's fifteen processor tests: 366 of 366 files (runs core-20261124-131622-50359df, comparison core-20261124-133348-9d8c01f). The branch's own tests repeat byte for byte with the published executable (R0: core-20261124-",
+    "[VERIFIED by derivation] Well-posed form: with Z = 9 phidot_b^2/K_b^2 = 2 eps1 Mpl^2 (P1:171) the printed pair P1:316-317 at alpha_b = 1, beta = 0 is eq. (Req) of P1:183; the code's pair is that system with the code's shift sign, Z outside the derivative as printed.",
+    "[VERIFIED] phidot_b read as Pi is the right reading (P1:237 alpha_b = 1 where phidot_b is defined; P1:485 lists Pi_b as background input; with a uniform alpha_b(t) the system is the MS equation in proper time only for phidot_b = dphi_b/dtau). The other reading is the same number in every cell at alpha = 1, beta = 0 (the gauge of every Track E run) and wrong at zeroth order for any other lapse."
+   ],
+   "open": [
+    "paused: locks/PAUSE found at 06:31 PST; nothing was started after it was read. Exact next commands are in journal entry 15.",
+    "My error: the pause check and the submission of run core-20261124-143147-2ff64b9 (R1f, final source against 6ca93cba on the fifteen tests, five cores, about eleven minutes) were chained in one shell command, so the run started before I read the flag. I left it running; it is registered, NOT closed a",
+    "Reviewed executables NOT published: scratch/core/exe/core_noise-level2/ still holds the set of 6ca93cba, untouched. The three executables of the final source 64f150ec are built in wt/core-s2/.work/build_{cpu,gpu,omp}_nl2/src/athena (sha256 0222e5f0.., d7069a4e.., 31210622..); READY draft in scratch/",
+    "Card job R5 NOT submitted (core had two eligible card jobs queued, 5154 and 5155, plus four held): the reviewed card executable has not run a step on a card, and the cost of level 2 at 256^3 after the fix is unmeasured (prediction: level 0 on the mesh over level 2 at most 1.18, was 1.63). No card-ho",
+    "R6 (threaded build, old against new, level 2 at 64^3) NOT run; script and both executables exist."
+   ],
+   "requests": [
+    "orch: after the pause, restart this step; it continues from journal entry 15 (close and compare run core-20261124-143147-2ff64b9, run R6, publish the reviewed executables beside the 6ca93cba set, submit card job R5 when core has a free queue slot).",
+    "orch: core's two card-queue slots were held by the row-4 bisection of the other core session throughout; R5 needs about 0.15 card-hours (ceiling 0.33). Either free a slot or let Track E's sequencer carry tracks/core/analysis/noise_level2/card_review.",
+    "Track E (posted, outbox 20261124T143303Z): nothing to repeat. Read the level-2 curve as the local backreaction and the level-1 curve as a time-integration difference, and say so in the note. If the figure is to carry a level-1 curve that shows a back",
+    "Track E: add to SETUP_AUDIT a fifth difference from the paper's set-up, the form of the level-0 background (constraint form in the released lockstep; the paper lists K_b and X_b as background variables)."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/note",
+  "r": {
+   "status": "no report"
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/verify",
+  "r": {
+   "status": "no report"
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/note",
+  "r": {
+   "status": "no report"
+  }
+ }
+]

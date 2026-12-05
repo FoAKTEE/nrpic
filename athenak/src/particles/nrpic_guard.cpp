@@ -64,6 +64,8 @@ struct GuardState {
   std::string basename;
   Real last_good_time = -1.0;  // time of the last check that passed
   int last_good_cycle = -1;
+  std::string told_reason;     // GuardTell: a state outside the mesh is not finite
+  std::string told_detail;
 };
 
 GuardState gst;
@@ -104,6 +106,22 @@ int GuardExitStatus() {
 }
 
 //----------------------------------------------------------------------------------------
+//! \fn bool GuardStopsNonfinite, void GuardTell
+//! \brief for a module whose state the guard does not see (the lockstep data of the
+//! stochastic sources of the scalar field, on the host): whether a non-finite state is
+//! to stop the run, and the message that one was found.  The first message is kept.
+
+bool GuardStopsNonfinite() {
+  return gst.init && gst.on;
+}
+
+void GuardTell(const std::string &reason, const std::string &detail) {
+  if (!gst.init || !gst.on || !gst.told_reason.empty()) return;
+  gst.told_reason = reason;
+  gst.told_detail = detail;
+}
+
+//----------------------------------------------------------------------------------------
 //! \fn bool GuardCheck
 //! \brief true if the run must stop.  The state tested is that of Mesh::time.
 
@@ -119,7 +137,9 @@ bool GuardCheck(Mesh *pm) {
   particles::Particles *ppart = pmbp->ppart;
   const bool nrp = (ppart != nullptr && ppart->is_nrpic);
   if (nrp && pm->nprtcl_total > 0) { gst.had_particles = true; }
-  if (pm->ncycle % gst.dcycle != 0) return false;
+  // a told stop is honoured at the end of its cycle whatever check_dcycle
+  const bool told = gst.on && !gst.told_reason.empty();
+  if (pm->ncycle % gst.dcycle != 0 && !told) return false;
 
   auto &indcs = pm->mb_indcs;
   const int is = indcs.is, js = indcs.js, ks = indcs.ks;
@@ -178,7 +198,9 @@ bool GuardCheck(Mesh *pm) {
 
   std::string reason;
   bool src_stop = false;
-  if (test_fin && nbad > 0) {
+  if (told) {
+    reason = gst.told_reason;    // found inside the cycle, before the fields were tested
+  } else if (test_fin && nbad > 0) {
     reason = "non-finite values in the evolved fields of the spacetime solver";
   } else if (test_fin && nsrc > 0) {
     reason = "non-finite values in the deposited matter sources";
@@ -214,6 +236,7 @@ bool GuardCheck(Mesh *pm) {
     if (out == nullptr) continue;
     std::fprintf(out, "\n### NRPIC guard: the run stops at time %.15e, cycle %d, dt %.6e\n"
                  "reason: %s\n", pm->time, pm->ncycle, pm->dt, reason.c_str());
+    if (told) { std::fprintf(out, "%s\n", gst.told_detail.c_str()); }
     std::fprintf(out, "last check that passed: time %.15e, cycle %d\n",
                  gst.last_good_time, gst.last_good_cycle);
     std::fprintf(out, "MeshBlocks %d, cells %d, non-finite values %lld, cells with "

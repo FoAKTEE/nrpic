@@ -1,0 +1,11 @@
+branch core/build-openmp
+source commit (last change of athenak/): a9c34e7a246d44ba50e755ee91f08465a05ccf45
+HEAD at publication (same athenak/): fa242139d3982ff761fd8c25a024b606a4e73f49
+built in wt/core-omp/.work/{build_omp,build_cpu,build_gpu} from the clean worktree
+(git status of athenak/ and scripts/ empty; incremental make compiled nothing):
+  athena_cpu         scripts/build_cpu_omp.sh   (Kokkos OpenMP, g++ 11.4.0, -O3 -DNDEBUG -g, ICX)
+  athena_cpu_serial  scripts/build_cpu.sh       (Kokkos Serial, -O2 -g)
+  athena_gpu         scripts/build_gpu.sh       (CUDA 12.6, sm_80)
+Kokkos 6739bc623
+published: 2026-11-19T16:47:33Z
+READY text replaced 2026-11-21T03:23:24Z from HEAD 8e22e996c1db16d934329921e789034838622bdf (executables unchanged, SHA256SUMS verified)

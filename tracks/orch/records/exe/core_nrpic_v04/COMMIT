@@ -1,0 +1,18 @@
+f93231854cf038db56bd8c37a47c39c2ba6b1f14
+branch core/nrpic; release candidate core-v0.4. The trees athenak/, python/, problems/
+and scripts/ of this commit (the merge of core/collisions-2, the last of the seven
+merges) are the source both executables were built from, in new build directories of
+wt/core after the last merge (2026-11-20 22:05:31 UTC):
+  athena_cpu  scripts/build_cpu.sh .work/build_cpu_v04rc   22:05:56 to 22:08:31 UTC,
+              221 objects compiled, g++ 11.4.0, Kokkos Serial, RelWithDebInfo
+  athena_gpu  scripts/build_gpu.sh .work/build_gpu_v04rc   22:16:11 to 22:35:00 UTC,
+              225 objects compiled, nvcc 12.6 (host g++ 11.4.0), Release
+The worktree was clean at those times (git.dirty = false in the manifests of the runs
+registered at 22:08:49, 22:16:07 and 22:27:24 UTC). These trees are unchanged up to the
+tip of core/nrpic at publication, abbea8ac67f440282581caa6905272392f000700
+(git diff f9323185 abbea8ac -- athenak python problems scripts is empty; later commits
+add records under tracks/core/, docs/COLLISIONS.md and merges of main).
+Kokkos 6739bc623081648af9e752b616d9671527922cbf (4.7.02).
+sha256 athena_cpu 8bff31070127aa0ca508b15a95f7b4f5de1c9b33625b6dd7c55b52828955d506
+sha256 athena_gpu ab3ee2a6c7c1d29a615f9c19ad9b2c3b3371eacfb1ee5f2f87fe328a4143623b
+published 2026-11-21 by the lead of core (copies of the two build products).

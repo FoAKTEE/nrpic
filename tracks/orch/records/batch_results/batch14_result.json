@@ -1,0 +1,103 @@
+[
+ {
+  "label": "core:merge-v0.7",
+  "r": {
+   "status": "done",
+   "established": [
+    "Release candidate core-v0.7 is on core/nrpic, pushed (tip dcc9ea16). First line of tracks/core/RELEASE-v0.7.md: 'RELEASE core-v0.7 5f75e5b9cd02fee45eead0b4c3445189d8362dde REGRESSION PASS'. Source commit 5f75e5b9 is from git rev-parse; git diff 5f75e5b9 HEAD -- athenak python problems scripts docs is empty [VERIFIED].",
+    "Four branches merged on top of core-v0.6, one merge commit each, no conflict: core/noise-level2 (da904f55), core/step-limit (76ac67a2), core/gauge-2 (31ae23e6, as a mitigation), core/clump-table (5f75e5b9). CMakeLists.txt, docs/FORMATS.md and CHANGELOG.md were merged by git and read afterwards. core/oblate left out as instructed.",
+    "core/clump-table was taken: its branch is closed (READY of 2026-11-21, no commit since) and its one outstanding card check M2 had run on 2026-11-21 (Slurm 4803) without being judged. Judged now with the branch's own script and prediction (run core-20261125-021225-382dbc7): over 401 records to 50 M the minimum lapse agrees within 3.3e-15, sum m u_x 2.2e-16, sum m W 1.1e-15. Prediction M2 held; my o",
+    "Byte regression on processors against release core-v0.6 (.work/build_cpu_v06), twelve set-ups, every new option absent: 75 of 75 items identical, classes a, b, other empty (run core-20261125-023046-30aba6c; figure core-20261125-030148-94dcc0b looked at). MPI build started without mpirun: 75 of 75 (core-20261125-023646-eca713c).",
+    "No file differs because of the changes that act without an option. The stop on SIGTERM changes none (no signal is sent); the start-up warning of the step limit goes to the log only, which is not a compared file; noise_level = 2 (formerly a fatal error) is set by no regression set-up."
+   ],
+   "open": [
+    "PENDING card run q0039 (core-v07-card): card check K7 of the merged card executable athena_gpu, 22 cases, 0.3 card-hours asked; waiting in the shared queue, not run. The merged card executable has never run on a card. Judge with the three commands in tracks/core/RELEASE-v0.7.md, section 'Card checks",
+    "PENDING card runs of two branch builds, judged by their packages: q0035 (nl2-review-R5, reviewed level-2 build) and q0036 (step-limit-card, first card run of the step-limit source). Both still waiting.",
+    "Row 4 level 3 of the ladder, unchanged by this session: q0029-q0033 waiting; q0028 has run (job 5221) and is not yet finished or read (HANDOFF.md has the commands).",
+    "Not done: the capability tests of the four packages and the verification ladder were not rerun on the merged executables; nothing of the new options ran on several MPI ranks, with the threaded build, or on a card with the merged build. The release rests on the byte regression, one example per branch",
+    "lapse_leak_hole enters as a mitigation only: by the package's own 200 M vacuum run it delays the shrinking of the horizon by about 100 M at cells of M/8 and does not stop it (numbers of the package, not rerun by me)."
+   ],
+   "requests": [
+    "orch (release clerk): merge core/nrpic into main, tag core-v0.7 (source commit 5f75e5b9 or the merge on main with the same source tree), build .work/build_gpu_v07 and .work/build_cpu_v07, and compare the release processor build with the candidate by ",
+    "orch: copy to coord/INTERFACES/ the new noise_level2.md, step_limit.md, preempted_runs.md, moving_clusters.md and the changed cosmo_gauge.md (section 9); take up the CLAUDE.md text proposed by core/step-limit (outbox 20261125T004353Z).",
+    "orch: announce to all owners that every run now writes its restart outputs on SIGTERM and exits with status 143, and that executables of core-v0.7 must be chained with the scripts/submit_chain.sh of this release (the core-v0.6 script fails a chain on",
+    "orch: tell Track A (dt_gauge = 0.9), Track D (lapse_leak_hole is a mitigation, not a cure), Track E (level 2: uniform mesh, one rank, lapse varying in space untested), Track F (moving table clusters need shift_eta of 0.03/M to 0.1/M)."
+   ]
+  }
+ },
+ {
+  "label": "core:clerk-v0.7",
+  "r": {
+   "status": "done",
+   "established": [
+    "Precondition held: the first line of tracks/core/RELEASE-v0.7.md on core/nrpic reads 'RELEASE core-v0.7 5f75e5b9cd02fee45eead0b4c3445189d8362dde REGRESSION PASS'. Tag core-v0.7 did not exist before, so the release was not already complete.",
+    "Merge: 'git merge --no-ff --no-edit core/nrpic' on main gave merge commit b399f946 with no conflict. A legacy merge-tree dry run beforehand found no file changed on both sides. The source trees match: 'git diff 5f75e5b9 b399f946 -- athenak python problems scripts docs' is empty, because core/nrpic had already merged main at 4f4e0e81.",
+    "Tag: annotated tag core-v0.7 on 5f75e5b9 (tag object 0905a256), with the one-line message: level 2 of the stochastic backreaction, z4c dt_gauge, restart outputs on SIGTERM and chains that do not count a signalled attempt, lapse_leak_hole as a mitigation, table clusters of nrpic_cf with momentum. Main and the tag are pushed (git ls-remote shows both).",
+    "Release builds, from main after the merge (source identical to the tag), JOBS=3 each, run in the background with logs, both ending EXIT 0 and using no card. .work/build_gpu_v07/src/athena: 236 objects, 1073 s, sha256 2992fe8ff3b8ce21696a23078be00a8e60cb3201114f56157a2811342b5e3222. .work/build_cpu_v07/src/athena: 232 objects, 310 s, sha256 8515223016c6adaa63f19adee1cb35a3b9a8dfb632ea503ea086768952",
+    "Interfaces (commit 4ca8ce79): five documents copied verbatim to coord/INTERFACES/. New: noise_level2, step_limit, preempted_runs, moving_clusters. Changed: cosmo_gauge, section 9. The other interface documents were already the same as core's. The REQUESTS_* triage, SECTION2_CORRECTIONS, README and JOURNAL stay under tracks/core/interfaces/."
+   ],
+   "open": [
+    "Pending card checks, all waiting in the shared queue and not submitted by me: q0039 (core-v07-card, priority 2, 22 cases) runs the candidate's athena_gpu; core judges it with card_v07.py, card_v06.py and card_v05.py as RELEASE-v0.7.md says. q0035 (nl2-review-R5) and q0036 (step-limit-card) are the b",
+    "No run has yet compared the release builds .work/build_{gpu,cpu}_v07 with the candidate's executables in scratch/core/exe/core_nrpic_v07/. They were built in other directories, so checksums differ; the comparison is by outputs with regress_v04.py. I did not run it because this task runs no simulatio",
+    "Once core has judged q0039, the core-v0.7 row of CLAUDE.md should be changed from 'pending at tagging: q0039' to the outcome, as was done for the core-v0.6 row.",
+    "Historical batch specs under harness/workflows/ (batch-3/4a/5/6/14/R1.json, nrpic-batch-1.js, nrpic-core-wave-3.js) still hard-code the v06 executables. They are historical and outside this task's write scope; future specs should name v07 or point to the machine file."
+   ],
+   "requests": [
+    "orch: when q0039 has been judged, update the core-v0.7 row of CLAUDE.md with the card-check outcome, as was done for core-v0.6.",
+    "core: register a comparison of the release builds .work/build_cpu_v07 (and one short card case of .work/build_gpu_v07, once the cards are free) against the candidate with tracks/core/analysis/release/regress_v04.py, and record it in RELEASE-v0.7.md.",
+    "orch: future batch specs should name the core-v0.7 release executables or the machine-file defaults, not the v06 paths."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:stage/G2/verifier",
+  "r": {
+   "status": "done",
+   "established": [
+    "I recomputed every number SCOPE 4c judges, using my own NRSFDMP2 reader, my own R^NR extraction (TH appendix.tex:515-521, including the gt_ij term), my own background and Mukhanov-Sasaki reference, and alpha from the track's own philox_ref. Every recomputed number agrees with the g2prod package's number and verdict, so each criterion is CONFIRMED and none is WRONG. Table: tracks/E-stoch-inf/stage/",
+    "The tools were tested before any verdict. A synthetic dump with 40 known plane waves came back to 9.6e-13 of the rms (4.4e-15 with amplitudes 1e3 times larger). The floor formula recovered a planted floor to 0.15%. alpha matched core's twin exactly. At t=0 the extracted R^NR equals L^-3/2 W R alpha to 5e-12, sign included. Runs E-20261125-022126-26671c3, E-20261125-022507-b13c79b, E-20261125-02271",
+    "U-A0 max |dN| 1.61e-9 (256^3) and 6.6e-10 (320^3). U-A1 max 4.17e-5 in <Pi>, second order in s. U-A4'(c): <|H'|/[H]> 1.19e-12 to 3.03e-12 and <|M|/[M]> 8.09e-3 to 2.52e-2 on the proper runs, all PASS (run E-20261125-022200-68c072e). The M record maximum is the same at s = 1, 1/2 and 1/4, so it does not double as the note in 4c says.",
+    "U-A2' max D_n (k <= 32 dk): seed A 1.0894e-4, seed B 1.0871e-4; up to k_max 4.506e-3. U-A3: 0.99230-1.00161 (A), 0.99678-1.00185 (B). U-R: (i) factor 2.10, (ii) 1.18e-4 and 4.6e-3, (iii) 3.5e-5. U-S: band rms 0.894109, 4.49e-4 above 0.89366. All PASS (run E-20261125-022710-0eb5db0). U-W: 1.87e-4 and 9.13e-3, PASS (run E-20261125-022612-d2d99fa).",
+    "U-A4'(a) as written: H within 3.992-4.042 at its 9 judged dumps; M is outside at one of 11 judged dumps, 3.9245 at cN 6.525. The failure on record is CONFIRMED (run E-20261125-022309-d346f12). U-A4'(d): ratio of the maxima 2.38e5, PASS."
+   ],
+   "open": [
+    "U-A4'(a) FAILS as written: M is 3.9245 at cN 6.525. The three-amplitude floor reading explains the miss, but it uses the quarter pair, which 4c did not define, and ruling 0030 item 2 forbids rewording. Whether the reading may stand beside the failure at review is for orch to decide.",
+    "Run E-20261125-022137-182e82c (first reference try) is on record as failed: I stopped it by PID at 39 GB of dense output. Its rerun E-20261125-022507-b13c79b completed.",
+    "Not checked: the mode file at N* against Bunch-Davies data at N0; a 320^3 half pair (the 320^3 linear part was estimated by subtracting the third-order part measured at 256^3); what the per-run part is (shown deterministic, not shown to be rounding); any processor rerun of the card runs; nrpic-stage",
+    "The package's records are incomplete. CHECKLIST C3/C5/C7 cite g2prod/JOURNAL.md entry 4 for the quarter-pair reading, and that entry does not exist. My numbers refute Q-a; Q-b and Q-c hold.",
+    "Weakest points of the package (VERIFIER.md section 5): (1) the 4c floor is ill-conditioned late in USR, and U-A4'(a) judges nothing for cN < 2.5; (2) U-R(i) passes by only 5%, and at 320^3 its maximum is set by the third-order part, so it does not measure convergence; (3) the quarter-pair reading is"
+   ],
+   "requests": [
+    "To the E-stoch-inf lead: write g2prod/JOURNAL.md entry 4 (Q-a refuted by the verifier's numbers, Q-b and Q-c hold), or reconcile g2prod/scripts/judge_q.py with those numbers. Point CHECKLIST C3/C5/C7 to entry 4; C18 can cite stage/G2/VERIFIER.md. For",
+    "To orch: rule whether the three-amplitude floor reading (VERIFIER.md section 3.3) may stand beside the U-A4'(a) failure at the independent review (ruling 0030 item 2).",
+    "None to core; no card time asked."
+   ]
+  }
+ },
+ {
+  "label": "kb:claims3",
+  "r": {
+   "status": "done",
+   "established": [
+    "Item 1, seed 803 (stability of matter-dominated FLRW under Einstein-Vlasov): answered by new claim 869 (fulltext, checked, all 13 locator rows resolve), with pointers from seeds 803 and 790. Stability is proven with Lambda > 0, for the Milne model with Vlasov matter (1709.00267 L363, L392-393), for massless Vlasov on decelerating FLRW (2306.17774 L49) and toward the past (2402.08544 L152). For mat",
+    "Item 1, seed 805 (three derivations to check): all three were re-derived by the tracks with symbolic checks and runs: A and core for the dust ball, D for Einstein-Straus (four corrections), F for the Hills scale (run F-hills-20261115-045435-f62d553, verifier V3). 805 is annotated with the file commits and run ids, and keeps its to_verify label because it is an instruction. Run kb-20261125-023541-5",
+    "Item 2: `kb claim supersede` closes a claim whose own text is wrong and points to the claim that replaces it, either a new claim (--text) or an existing one (--to). The old claim becomes refuted with the new status superseded; both get an event; a claim_links table joins them; `kb claim show` prints superseded_by. I also added `kb claim withdraw` for heading fragments that nothing replaces (status",
+    "Item 3, the weak class (claims labelled as supported by a source whose label was set by a pipeline step and that no person has read against their own wording): the query in tracks/kb/claims3/scripts/weak_class.py finds 573 claims (WA 426, WQ 90, WB 43, WM 14). Seed 20261125 was committed before the draw (run kb-20261125-021654-6799dfd). Of the 30 drawn, 26 are right as worded: 86.7 per cent, Clopp",
+    "Item 4: all 20 fragments are closed. 13 are superseded by 12 new whole-sentence claims (870-881), each read at the source; 84 and 85 share one. 4 point to the existing sibling that carries the row's statement (623->624, 290->289, 314->313, 431->430). 3 headings with no statement are withdrawn (171, 187, 549). Run kb-20261125-023542-f420d93."
+   ],
+   "open": [
+    "I wrote outside tracks/kb/claims3 and tracks/kb/runs. Item 2 asks for an action of the claims tool, which lives in kb/kbtool (kb's own path per tracks/kb/OWNERSHIP), and item 5 needed the inventory to skip the listed ids. Those changes are committed together with the package, as the earlier claims_b",
+    "The rest of the weak class is not re-read: about 543 claims, of which the sample suggests roughly 70 are not right as worded (4-31 per cent) [JUDGEMENT]. Texts that start with a cut ('and', 'i.e.', 'which', 'see ...') are not caught by the existing fragment query. Other short candidates seen but not",
+    "Claims 289, 313 and 624 now stand in for fragments but are still only machine-located; I did not read them against their sources.",
+    "OPEN.md item O4 is solved only in part: older abstract-level readings stored as fulltext (448, 753, 765, 409, 447, 449, 450) are unchanged.",
+    "No snapshot was taken and QA was not rerun (the lead does both); db/current does not yet show these writes."
+   ],
+   "requests": [
+    "kb lead: take a snapshot and run QA (C9 will now show the statuses superseded and withdrawn).",
+    "kb lead: send a fresh KB-G3 verifier (decision 0016 item 4) to the processed claims, including 869, 865-868 and 870-881.",
+    "kb lead: update OPEN.md items O1, O2, O3 and O5 to closed.",
+    "kb lead: tell the tracks which claims were superseded or withdrawn (see tracks/kb/claims3/LEDGER.tsv): A 29->865, 126->866, 81->876, 84 and 85->875; B 619-622 and 625->870-874, 623->624, 179->878, 192->879, 213->880, 171 and 187 withdrawn; C 277->881"
+   ]
+  }
+ }
+]

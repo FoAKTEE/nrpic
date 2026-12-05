@@ -159,8 +159,13 @@ def polarisation(kappa):
     return ep, ec
 
 
-def amplitudes(seed, n):
-    """beta^+_n and beta^x_n of the modes n (M, 3) with the keys of the code."""
+def amplitudes(seed, n, second=False):
+    """beta^+_n and beta^x_n of the modes n (M, 3) with the keys of the code; second =
+    True: the second draws of <scalar_field> noise_draws = independent (degrees of
+    freedom 257 and 258)."""
+    if second:
+        return (sf.mode_alpha(seed, rng.stochastic_second_draw(DOF_TENSOR_PLUS), 0, n),
+                sf.mode_alpha(seed, rng.stochastic_second_draw(DOF_TENSOR_CROSS), 0, n))
     return (sf.mode_alpha(seed, DOF_TENSOR_PLUS, 0, n),
             sf.mode_alpha(seed, DOF_TENSOR_CROSS, 0, n))
 

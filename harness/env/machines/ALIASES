@@ -1,0 +1,10 @@
+# Host names that share one machine file (read by host() of harness/lib/nrpic_harness.py).
+# One line: <regular expression, matched against the whole short host name> <machine>
+# The machine file is then harness/env/machines/<machine>.sh. First match wins; a host that
+# matches nothing uses its own short name (anta).
+#
+# NCSA Delta: login nodes dt-login01 to dt-login04; compute nodes cn### (processors) and
+# gpu<letter>### (cards). Written from the public documentation on 2026-12-04; check with
+# `hostname -s` on a login node and inside a job, and correct this file if a name differs.
+dt-login\d+          delta
+(cn|gpu[a-z])\d+     delta

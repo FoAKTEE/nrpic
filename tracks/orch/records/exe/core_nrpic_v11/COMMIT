@@ -1,0 +1,26 @@
+01202bb73d6adae7307055bd1636bf3ecd93f503
+release core-v0.11 (source tree of branch core/noise-tensor at 01202bb7, merged into
+core/nrpic at 794cf797; git diff 01202bb7 2c49c2d2533474d0d20f351316a5598ca77cf129 -- athenak python problems scripts
+is empty: the commits after the merge add records under tracks/core/ only).
+HEAD of core/nrpic at publication: 2c49c2d2533474d0d20f351316a5598ca77cf129
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+  athena_cpu      serial: JOBS=3 scripts/build_cpu.sh /data/haiyangw/nrpic/wt/core/.work/build_cpu_v11rc,
+                  2026-12-01 (batch 50; g++ 11.4.0, Kokkos Serial, -O2 -g, 430 s). The build of R11
+                  (byte regression 75 of 75 against core-v0.10, run core-20261201-202347-756f17e),
+                  T11 (scalar-field decks, 180 files identical, run core-20261201-202358-b87f621) and
+                  Q11 (restart_test.py ALL OK, run core-20261201-202403-b4cf7f3).
+  athena_cpu_mpi  JOBS=3 CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" scripts/build_cpu.sh
+                  /data/haiyangw/nrpic/wt/core/.work/build_cpu_mpi_v11rc, 2026-12-01 (batch 50; Open MPI
+                  of /home/emost/codes/openmpi; 395 s). Smoke test M11, run core-20261201-202817-ba9896a:
+                  one rank writes the 17 output files of athena_cpu byte for byte; two ranks equal
+                  one rank (0.0).
+  athena_gpu      copy of scratch/core/exe/core_noise-tensor/athena_gpu (scripts/build_gpu.sh in
+                  wt/core-s7, source 01202bb7; nvcc CUDA 12.6, host g++ 11.4.0, one A100): the
+                  executable of the card check q0136, run core-20261201-173333-701937c (job 6012),
+                  judged by core-20261201-195530-2e8ab13 and core-20261201-201357-0d36ff3: CARD CHECK
+                  PASS (three clauses failed as written, tracks/core/RELEASE-v0.11.md); also the
+                  executable of Track E's q0137 (run E-20261201-153921-9bc2b1f).
+  athena_cpu_omp  threaded: JOBS=4 scripts/build_cpu_omp.sh /data/haiyangw/nrpic/wt/core/.work/build_omp_v11rc,
+                  2026-12-01 (batch 50; Kokkos OpenMP, -O3 -DNDEBUG -g). Compiled from the same tree;
+                  run in no test of this release (the threaded build is not a byte reference).
+published 2026-12-01 by the lead of core (batch 50, session core-lead-50)

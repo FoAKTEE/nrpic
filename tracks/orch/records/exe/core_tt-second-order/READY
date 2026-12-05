@@ -1,0 +1,72 @@
+READY: tools of branch core/tt-second-order (core, source item tt-second-order, batch 59, 2026-12-02)
+====================================================================================================
+NO NEW EXECUTABLE AND NO NEW OPTION. This item changes no source of athenak/. athena_cpu and athena_gpu
+in this directory are symbolic links to the release executables of core-v0.12 (COMMIT, SHA256SUMS);
+every run of the item used athena_cpu (serial, processors). No card run was made.
+Module at: e8dfda191653adc8d6997cfac9ee5339f3928d6f (last commit of python/nrpic/sf_tt2.py; branch core/tt-second-order, pushed)
+  python/nrpic/sf_tt2.py                              reference, reader of sign pairs, gauge map
+  tracks/core/analysis/tt_second_order/               t_unit.py, tt2_runs.py, tt2_compare.py, tt2_mesh.py, tt2_step.py, fig/
+  tracks/core/interfaces/tt_second_order.md           derivation with every step, tests with run ids, what is not done
+  tracks/core/JOURNAL-tt-second-order.md              predictions before the runs, outcomes, the failed ones included
+
+1. What it is
+-------------
+The second-order transverse-traceless (TT) part of the conformal metric of a stochastic-inflation run
+(geodesic slicing, zero shift, <scalar_field> noise = mukhanov_sasaki at noise_level = 0, uniform periodic
+mesh), predicted per wave vector from the deck, the mode file(s) and the seed alone, and read from a pair
+of runs whose stochastic scales are flipped (noise_mode_scale = +s, -s; with the tensor sources also
+noise_tensor_scale = +s, -s): the even part of the pair holds the second-order field, the odd part the
+first-order fields and the leak of the stencil. No option of the code is involved; the runs need dumps with
+gt_ij and At_ij (dump_metric = true, or dump_vars = phi Pi chi K gxx gxy gxz gyy gyz gzz Axx Axy Axz Ayy Ayz
+Azz written into the deck: a fresh start takes dump_vars only from the deck).
+
+2. Example (examples/example.py; inputs examples/usr_stochastic.athinput, usr_stochastic_modes.txt)
+---------------------------------------------------------------------------------------------------
+  PYTHONPATH=<repository>/python python3 examples/example.py                      # prediction alone (cycle 20)
+  PYTHONPATH=<repository>/python python3 examples/example.py <dump +1> <dump -1>  # against a pair
+With the dumps usr.sf.00008.dump of the members US32P, US32M of run core-20261202-125400-767e4c2 it prints:
+t = 1.9635, rms of the predicted even TT coefficient on |n|^2 <= 16: 3.6013e-14; correlation 1.0000000,
+ratio 1.00000, difference 6.44e-05; gauge terms over the code-gauge field 0.034.
+The functions: sf_tt2.read_deck, model_from_deck, Reference(...).run(cycles), pair_tt, Projector, compare,
+poisson_terms, quadratic_source, at_rhs_clone (a port of the right-hand side of At_ij of z4c_calcrhs.cpp).
+
+3. What is tested (every number: tracks/core/interfaces/tt_second_order.md, sections 6 and 7)
+--------------------------------------------------------------------------------------------
+  unit tests (30 checks, run core-20261202-140303-e8dfda1): projector identities; exactness of the sign-pair
+    separation through dump files; closed form of the response to two plane waves of a frozen field on de
+    Sitter space (4.6e-8); the term-by-term source against the even part of the port of the code's right-hand
+    side (1.08e-7, remainder of fourth order); the leak's symbol; two forms of the gauge map (1.1e-15); a
+    flat space in synchronous coordinates has no Poisson-gauge second-order TT field (5.6e-7).
+  against runs, release executable, processors (sign pairs, noise_nmax2 = 64):
+    scalar sector alone, both decks, 32 cells, to t = 10.3 (inflection) and 5.9 (slow roll): even TT field
+      per wave vector, |n|^2 <= 16: correlation >= 0.9999998, amplitude within 5e-5, difference 6e-5 to 6e-4
+      (the rounding of the run); 16 < |n|^2 <= 64: within 1.7 per cent; 64 < |n|^2 <= 256: 0.6 to 7 per cent.
+    the same on 64 cells to t = 2.95; a second seed (slow roll); the amplitude pair (ratio 4.0000).
+    both sectors (inflection deck with the tensor sources, 32 cells, to t = 5.9): first-order tensor field
+      to 3.5e-7, even TT field to 8.4e-5 (|n|^2 <= 16), 7.3e-3 (rest of the kick set).
+    controls that fail as they must: matter term dropped (factor 18 or more); matter term alone (2 to 6 per
+      cent off with the scalar sector alone, a factor 2.7 to 5.7 with both sectors).
+    the first-order leak of the stencil (odd TT part of a scalar-only run): predicted mode by mode, 51 to 59
+      times smaller on 64 cells than on 32.
+    the map to the Poisson gauge on dumps: gauge terms 0.75 of the field when the modes enter, 2.6 to 2.9
+      per cent later (scalar sector alone); 31 per cent at the end with both sectors.
+
+4. What is NOT tested or not done
+---------------------------------
+  noise_level = 1 and 2, noise_mode_eq = mesh, noise_background_eq = evolved, noise_tensor_mode_eq = lattice,
+  several fields, a lapse other than geodesic, a shift, damping, dissipation (the reference refuses such a
+  deck); both sectors on 64 cells, on the slow-roll deck or with a second seed; more than two seeds; meshes
+  above 64 cells and mode sets above noise_nmax2 = 64 (the reference costs 90 transforms of the mesh per
+  stage: 0.55 s a step at 32 cells, 7 s at 64); cards; the second-order SCALAR sector (not in the reference:
+  it depends on the second-order completion of the kicks, decision 0069, and reaches the TT field only
+  through the mesh's Hessian at large q h); a check by a second agent.
+
+5. For Track E
+--------------
+  The quantity is "the TT part of the second-order part of gamma_ij/a^2 in geodesic slicing with zero shift,
+  for the coarse-grained mode set of the run"; it is not the scalar-induced gravitational-wave spectrum of
+  the radiation-era literature (interface text, sections 5 and 8). One run without its sign partner shows
+  the odd part: the leak (scalar sector alone, larger than the signal on 32 cells) or the first-order tensor
+  field (6e5 times the signal). Track E's estimate R10 is 2.3 to 28 times above the scalar-only power of this
+  set-up on the shells |n|^2 <= 16.
+published 2026-12-02 06:05 PST by the session of source item tt-second-order (core, batch 59)
