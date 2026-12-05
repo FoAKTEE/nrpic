@@ -842,3 +842,40 @@ Checked from the artefacts (no helpers this batch; numbers recomputed by registe
 - What the track does: (c) stays NOT JUDGED; the fresh reader's request stands with P0S added; P0K is read when it
   ends; the within-build ladder of particles per cell with both spreads becomes the Delta run list
   periodic_threshold/lists/delta_spherical_ppc.list (nothing run). RISKS 82 resolved, 84 new.
+
+## 28. Batch 77 (2026-12-05 08:03-~08:45 PST, lead; the fresh reader's report placed; the continuum reference; P0K read; P2C-a entered)
+
+Package reviewed: `stage/G2/fresh_reader/` (helper of batch 76; committed e9e03dea6 and before). Checked from the
+artefacts, not from its summary:
+- CONFIRMED by rerunning against its outputs: its brackets of the four GR members (fresh_reader.json `gr`) equal the
+  ones my readers print (a2x.json of A-20261201-125233-f505653/P0L_inv, A-20261203-221538-974ef8f,
+  A-20261204-115456-b8eca29, A-20261202-200859-69ca8b4); its crunch function reproduces in my own continuum_ref.py
+  (48.37 at 1.4763 and 50.63 at 1.4695 with its H0 1.12625; A-20261205-161711-036e9f1, CR4). Its figures
+  fig_fresh_reader.png and fig_levels.png were looked at in batch 76 by the helper; I relied on its json, not on them.
+- WRONG in the reader's attribution (my finding, with locator, run A-20261205-161711-036e9f1): "1.4695 rho_m (id.json
+  maxima ... no box-mean removal)". id.json's max_abs_psiN (0.1759748) is the maximum of the builder's ZERO-MEAN psi_N
+  (cosmo/ic/make_field.py:38-39, 171); 1 + delta_N_max + 2 max_abs_psiN = 1.469529 equals the mesh value at the cell
+  centres nearest the peak (r = 0.2706; make_peak_ic.py:39 puts no cell centre on the peak) to 1e-9. Without the removal
+  the numbers would be 1.4800 (peak) and 1.4732 (cell centre). So the 4-7-point difference is the evaluation point, not
+  the convention of psi_N. The reader's own json key ("continuum_dictionary_grid_max_1p4695") says grid maximum; its text
+  says box mean. The reader's Richardson value 1.4688 extrapolates deposits whose evaluation point moves with h (the
+  nearest cell centre is at sqrt(3) h/2), so it is not an estimate of the peak density [JUDGEMENT].
+- What the track does about each NOT CONFIRMED item: (1) continuum: reference A named with its reason and locators
+  (OPEN.md section "Latenesses against the references"), bracket over A and B quoted until a second reader accepts it
+  (request to orch); (2) the decomposition into "initial data" and "evolution" points and the "13 points of sawtooth":
+  withdrawn from STATUS.md and OPEN.md; the "own slice" reference is named (the r0 = 0.30 shell from the slice's metric)
+  with the two central elements carried as a bracket; (3) P0S-P0C as a t = 0 source difference: recorded as the reader's
+  JUDGEMENT, not tested; P2C-a (and, after it, deposit_ppc = 16) is the test of the resolution reading.
+- REPORT.md: the helper's Write tool refused it; my Write tool refused it in the same way (the guard keeps report files
+  for session replies). Its text is placed unchanged in substance as section "Report" of fresh_reader/README.md (commit
+  c80d0da5f). No shell work-around was used; orch is told.
+
+Own work of this batch, checked by its own predictions (periodic_threshold JOURNAL 2026-12-05 08:11, 08:21):
+- q0175 (P0K, A-20261204-062923-b2aaa21, job 6192, COMPLETED 28:01) CLOSED with nrpic-run finish (405 files, 9.27 GB).
+  Read: P0K equals P0L to 1.3e-14..2.8e-13 relative in min J at t = 10-80 and to 1e-14 in the probe's tau (two card
+  builds, v0.6 and v0.13); first J <= 0 in (85.0, 87.5]. PK1 FAILED as written, refuted in favour of the cloud;
+  figures fig_a2x.png and fig_spread_partial.png (P0K in the S slot; the script now takes --s-name/--s-label and its
+  fixed-title defect of batch 75 is fixed) looked at.
+- CR1, CR3, CR4 HOLD; CR2's 1e-6 clause FAILED (5.2e-4; the substantive clause holds). fig_continuum_ref.png looked at
+  (panel (c)'s legend overlaps the P0L bars slightly; readable).
+- P2C-a: smoke test A-20261205-162138-0300b77 and one card job (see STATUS.md and HANDOFF.md for its queue id).

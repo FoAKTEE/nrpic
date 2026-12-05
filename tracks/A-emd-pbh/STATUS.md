@@ -1,49 +1,55 @@
 # STATUS of A-emd-pbh
 
 gate:        G0 PASSED 2026-11-19; G1 PASSED with reservations 2026-11-21. G2 NOT PASSED on the independent review
-             (coord/GATES.md; decision 0047) and stays not passed. Second review limited to (a)-(d); state in
-             stage/G2/OPEN.md (batch 75): (a) NOT met, stays as written (0075 item 8; inner leg not shown);
-             (b) MET AS WRITTEN (strong form at both restart files after RR2's crossing); (c) NOT JUDGED: the fresh
-             reader (0085 item 4) first; both spread members now read to their crossings, the cic twin P0K pending;
-             (d) NOT met (0.514). Second review NOT yet to be asked.
-headline:    On ONE card build (core/tracks-acf), the smooth shape spread at one particle per root cell (P0S) first
-             inverts in code (75.0, 77.5], probe tau (67.18, 68.33]: four snapshots before the uniform spread (P0C,
-             (74.49, 75.50]). Against the P0 slice's own crunch (56.83): P0S 18.2-20.2 per cent late, P0C 31.1-32.9.
-             The sawtooth of the uniform spread carries about 13 of those points [JUDGEMENT: one member each]; 18-20
-             remain with a smooth source at 1 ppc. PS1' P0S (resolution reading) HOLDS.
-last-result: batch 75 (03:44-~04:25 PST):
-             - q0174 closed (A-20261204-012854-2a002f8, job 6176, 0.89 card-hours; t = 32.27 -> 97.5 in one job, not
-               cut; same executable as its first part, sha256 606aa112...). No second job needed.
-             - Joined reader A-20261204-115456-b8eca29 (fig_a2x.png looked at); pair A-20261204-115545-4a29881
-               (fig_spread_partial.png looked at; its left title still says "P0S cut at t = 32.27": fixed string).
-             - PSc2 HOLDS (8.3, 10.2 per cent below P0C at t = 32.5, 35; the join is continuous). PSc1 FAILED early
-               (predicted code (80, 87.5]; the lead over P0C accelerates: 0.94, 3.08, 8.42 at t = 30, 50, 70).
-             - Preempted first attempt of q0175 closed (A-20261204-041718-91b75c0, 24 min, failed).
-cards:       q0175 a-spread-p0k: job 6192 PENDING (attempt 2, run A-20261204-062923-b2aaa21; P0K, P0C's deck with the
-             cic cloud on core-v0.13, tlim 92.5; prediction PK1, periodic_threshold JOURNAL 2026-12-03 14:21). Read it
-             on anta when it ends (a2_invariant.py --n 64; spread_partial.py with P0K in a member slot). No chain.
-processors:  none running. Closed this session: two readers (1 core each, under a minute).
+             (coord/GATES.md; decision 0047) and stays not passed. Second review limited to (a)-(d), NOT asked for
+             (0089 item 4); state in stage/G2/OPEN.md (batch 77): (a) NOT met, stays as written (inner leg not shown);
+             (b) MET AS WRITTEN; (c) NOT JUDGED (fresh reader ran in batch 76; its findings answered in batch 77;
+             the approved single test P2C-a entered); (d) NOT met (0.514).
+headline:    P0K (cic, core-v0.13) equals P0L (cic, core-v0.6) to 3e-13 relative at every snapshot t = 10-90: the
+             build carries nothing on this deck, and P0C's mid-time lead over P0L is the cubic cloud's (PK1 failed as
+             written, refuted in favour of the cloud). The continuum densities 1.4763 (peak) and 1.4695 (cell centre
+             r = 0.27) BOTH remove the box mean of psi_N (make_field.py:38-39, 117-119); the lead names A = 1.4763
+             [JUDGEMENT, awaiting a second reader]; latenesses are quoted as the bracket over A and B.
+last-result: batch 77 (08:03-~08:45 PST):
+             - Fresh reader's report placed as section "Report" of stage/G2/fresh_reader/README.md (REPORT.md refused
+               by the Write tool of helper and lead alike; no work-around).
+             - q0175 closed (A-20261204-062923-b2aaa21, job 6192, 28 min, 0.47 card-hours); readers
+               A-20261205-161116-f2ce0d8 (a2_invariant --n 64), A-20261205-161846-7176a08 (spread_partial, P0K in the
+               S slot): first J <= 0 in code (85.0, 87.5], probe tau (74.25, 75.18].
+             - Continuum check A-20261205-161711-036e9f1 (continuum_ref.py, figure looked at): CR1, CR3, CR4 hold;
+               CR2's 1e-6 clause failed (5.2e-4), its substance holds.
+             - Latenesses, first J <= 0, bracket over continuum A (48.36-49.05) and B (50.63-51.36): P0L 40.1-57.1,
+               P0K 44.6-55.4, P0C 45.0-56.1, P0S 30.8-41.3, P2p 0.0-11.9 per cent. Against the own slice: the named
+               reference is the r0 = 0.30 shell (56.83 for P0), bracket with the two central elements: P0L 18.0-33.7,
+               P0C 21.5-32.8, P0S 16.3-26.8, P2p 8.6-20.8 (fresh_reader.json).
+             - WITHDRAWN (0089 item 4): the split into "initial data" and "evolution" points; "the sawtooth carries
+               about 13 points".
+cards:       q0183 a-p2c-8ppc-pcs (WAITING at 08:31 PST, five jobs in Slurm): P2C-a, P2p's 8-ppc data on P0C's
+             executable (core/tracks-acf athena_gpu) and deck (pcs, uniform, deposit_ppc 2), ONE job of one hour,
+             priority 2; expected to be CUT at t ~ 20-30 (pcs at 8 ppc ~1.2 s per cycle [ESTIMATE], smoke test
+             A-20261205-162138-0300b77); read in part (PC2); continuation asked (outbox 20261205T163137Z). ~8 GB of
+             disk, 10.8 GiB on the card. The deposit_ppc = 16 variant is NOT entered before it is read. No chain of A.
+processors:  smoke test A-20261205-162138-0300b77 (4 cores, eight short runs; closed this session, see HANDOFF).
 delta:       (decision 0087; nothing of it run here)
              Above 38 GB on the card (peak card memory, log footers on anta's 80 GB A100): only BALL members on mesh C
              (finest M/64): conv_ball C 41429-42127 MiB (A-20261121-083336-6a82131), C-R1.25 42255
              (A-20261122-141100-f00cfc2), C-d0.42 50045 (A-20261122-173202-f98c79f); wave-1/2b runs SR-1 M/4
              41191-41209 and BH-1R 80633 (A-20261119-164634-f1fe887). NONE of them is planned; a repeat goes to an
              H200 (A40's 48 GB hold the 41-42 GB ones, not 50 GB).
-             Planned runs that FIT one 40 GB A100: periodic members (P0 at 1 ppc 10383-10417 MiB; P2p at 8 ppc 10781,
-             A-20261202-125122-f42448f; RR1-RR3 10383; 27 and 64 ppc ~11.6 and ~13.6 GiB [ESTIMATE, 227 bytes per
-             particle]); (a)'s smooth-profile pair on mesh B (DL on mesh B 15279 MiB, A-20261202-102910-0e8d04c);
-             (d)'s triaxial member at 8 ppc (~10.8 GiB [ESTIMATE, as P2p]).
+             Planned runs that FIT one 40 GB A100: periodic members (P0 at 1 ppc 10383-10417 MiB, P0K 10417; P2p at
+             8 ppc 10781, A-20261202-125122-f42448f; P2C-a ~10.8 GiB; 27 and 64 ppc ~11.6 and ~13.6 GiB [ESTIMATE,
+             227 bytes per particle]); (a)'s smooth-profile pair on mesh B (DL on mesh B 15279 MiB); (d)'s triaxial
+             member at 8 ppc (~10.8 GiB [ESTIMATE, as P2p]).
              The spherical member at 8 and more ppc as ONE 48-hour job: periodic_threshold/lists/delta_spherical_ppc.list
-             (P0S-D, P0C-D, P2L-D, P2C, P2S, P3S at 27 ppc, P4S at 64 ppc; one build for all; 12-40 card-hours for
-             the first six [ESTIMATE from P0S 1.35, P0C 0.81, P2p 0.84 card-hours measured]; a timing job of P2S and
-             the port tests D1, D2, D4, D6(a), D8 (tracks_acf card list) first; data of P3/P4 made in a cpu job).
-next:        1. q0175 (P0K) when it ends: close, read, judge PK1 (cloud against build; RISKS 81).
-             2. The fresh reader (0085 item 4): OPEN.md's artefact list (now with P0S joined) and question (vi).
+             (approved by 0088 item 5 as A's first production step there, after the port tests D1, D2, D4, D6(a), D8).
+next:        1. P2C-a when it ends: close, a2_invariant.py --n 128, pair with P2p and P0C; judge PC1/PC2; then ask for
+                the deposit_ppc = 16 variant.
+             2. The second reader (or a ruling) of continuum reference A (outbox 20261205T162503Z); until then brackets.
              3. (a) inner leg: the smooth-profile bracket pair (0056 item 3; ~1.0 card-hours left), not yet built.
-blockers:    G2 not passed; (c) waits for the fresh reader and P0K; (d) 0.514; (a) inner part.
-needs:       orch: the fresh reader (request 20261202T201343Z, update 20261203T222532Z); a ruling on whether the
-             8+ ppc run list goes to Delta as A's first production step (HANDOFF-DELTA section 7 step 4).
-offers:      periodic_threshold/lists/delta_spherical_ppc.list (run list with measured costs); spread_partial.py.
-budget:      card-hours closed this session: 0.89 (q0174) + 0.41 (q0175 attempt 1, preempted). 0083 item 6 approved
-             about 1.7 in all: used 0.89 + 0.41 so far, q0175 (0.92 requested) pending.
-disk:        DISK.md batch-75 line: +14.2 GB (q0174 7.5, q0175 preempted attempt 6.6); nothing deleted.
+blockers:    G2 not passed; (c) waits for P2C-a and the reference; (d) 0.514; (a) inner part.
+needs:       orch: a ruling or second reader for continuum reference A (outbox 20261205T162503Z b77-continuum-reference);
+             approval to continue P2C-a from its restart files (~2.2-3.2 card-hours; outbox 20261205T163137Z).
+offers:      continuum_ref.py (reference densities and crunches); spread_partial.py with --s-name/--s-label.
+budget:      card-hours closed this session: 0.47 (q0175 attempt 2). q0183 requested 1.0 (one job). Allotment to the
+             next gate: 60 card-hours (nrpic-run budget).
+disk:        DISK.md batch-77 line: +8.7 GB (q0175 run directory, checksummed); P2C-a will add ~15 GB; nothing deleted.

@@ -900,3 +900,26 @@ failed: PSc1 (predicted code (80.0, 87.5], tau [72.0, 75.5]; measured (75.0, 77.
 extrapolation of an accelerating lead).
 open: q0175 (P0K, job 6192 pending); the fresh reader; (a) inner leg; (d); the Delta run list waits for the port tests
 and a ruling.
+
+## 2026-12-05 08:03-~08:50 PST (lead, batch 77; decision 0089 item 4: the fresh reader's report, the continuum reference, P0K, P2C-a)
+done: merged main (0087-0089). Placed the fresh reader's report as section "Report" of stage/G2/fresh_reader/README.md
+(REPORT.md refused by the Write tool of helper and lead; no work-around). Closed q0175 (P0K, A-20261204-062923-b2aaa21,
+405 files) and read it (A-20261205-161116-f2ce0d8 a2_invariant --n 64; A-20261205-161846-7176a08 spread_partial.py,
+which now takes --s-name/--s-label and has its batch-75 title defect fixed). Wrote continuum_ref.py and ran it
+(A-20261205-161711-036e9f1). Predictions first for both (periodic_threshold JOURNAL 08:11). Wrote predictions PC1/PC2
+for P2C-a (08:21), ran its processor smoke test (A-20261205-162138-0300b77, 4 cores) and entered ONE card job (q0183,
+priority 2). OPEN.md: (c) rewritten, lateness table over both continuum references, the fresh reader's confirmed and
+unconfirmed items, the decomposition withdrawn, failed predictions; STATUS rewritten; review section 28; RISKS 81
+resolved for the build, 84 amended (attribution withdrawn), 85 and 86 new; DISK line (+8.7 GB, nothing deleted). Three
+inbox messages acknowledged; three outbox messages to orch (continuum reference; fresh-reader answers and P0K; P2C-a
+continuation).
+established: P0K (cic, core-v0.13) equals P0L (cic, core-v0.6) to 3e-13 relative at every P0L snapshot (t = 10-90):
+the build carries nothing on this deck, and P0C's mid-time lead over P0L is the cubic cloud's [VERIFIED]. 1.4763 and
+1.4695 rho_m both remove the box mean of psi_N; they are the continuum at the peak and at the nearest cell centre
+(r = 0.271) [VERIFIED, make_field.py:38-39, 117-119]; the lead names 1.4763 [JUDGEMENT]. Latenesses against the
+continuum, bracket over both: P0L 40.1-57.1, P0K 44.6-55.4, P0C 45.0-56.1, P0S 30.8-41.3, P2p 0.0-11.9 per cent. The
+pcs cloud's start-up surplus on processors scales with the particle count (34 s at 1 ppc, 268 s at 8 ppc).
+failed: PK1 as written (P0K far from P0C, equal to P0L); CR2's 1e-6 clause (5.2e-4). Withdrawn: the "initial data /
+evolution" split and the "13 points of sawtooth" (0089 item 4).
+open: q0183 (P2C-a, waiting in the queue at 08:31; expected to be cut at t ~ 20-30); its continuation and the
+continuum reference wait for orch; (a) inner leg; (d); the Delta run list after the port tests; STAGE_REPORT of G2.
