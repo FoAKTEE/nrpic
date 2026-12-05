@@ -499,12 +499,12 @@ What this rules out [JUDGEMENT]: the reference's own force mesh is not the cause
 offset; the measured terms left that could be are none; unmeasured: the shift's share after a ~ 30 and
 a second GR mesh member at 0.028 (M8b).
 
-## 2026-12-05 09:28 PST: K3 read (catalogues B-20261205-170615-ba105f2, judgement B-20261205-172713-4efb7a1; k3.png looked at)
+## 2026-12-05 09:27 PST: K3 read (catalogues B-20261205-170615-ba105f2, judgement B-20261205-172713-4efb7a1; k3.png looked at)
 
 Second try: five catalogues in two single-process streams, 21 min, no worker lost; FoF 218-483 s, loop
 5-14 s per catalogue. My cost prediction of 09:06 ("each 8-20 min") FAILED as written on the fast side
 (3.7-8.3 min each); "both streams within 60 min, none dies" HELD. The judgement script's first try
-(B-20261205-172713... preceded by B-20261205-172705-d50ba15) failed on a numpy bool in the JSON; fixed, rerun.
+(B-20261205-172705-d50ba15) failed on a numpy bool in the JSON; fixed and rerun as B-20261205-172713-4efb7a1.
 - K3 HOLDS as written: halos above 100 m_N, M8 (256^3, 8 ppc) against q0060 (256^3, 1 ppc): 9/8, 11/13,
   14/15, 8/15, 11/22 at a = 64, 81, 100, 121, 132; band 2 sqrt(N) + 2 = 7.7, 9.2, 9.7, 9.7, 11.4; at
   a = 132 the difference (11) sits just inside the band.

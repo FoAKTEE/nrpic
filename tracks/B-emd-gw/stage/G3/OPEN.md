@@ -21,7 +21,7 @@ this batch. Nothing of this owner is in the queue or in Slurm.
 | G3-6 Delta R with e (A12) | e with every term of A12 R1-R3 | **every A12 term now measured**: e_pm (the reference's force mesh, PM leg) = 0.0001, 0.0013, 0.0014, 0.0065, 0.0109 (B-20261205-171234-35d33fc). |Delta R|/e = 0.09, 1.02, 2.35, 0.38, 0.37; with M8's term 0.09, 0.98, 1.66, 0.33, 0.37 | done (PM leg B-20261203-030147-148a354 closed) | 0 |
 | G3-7 first source (item 8) | F256 for F1, F2 | not entered (disk rule of batch 77; planned for Delta, `DELTA_RUNS.md`) | chain, priority 5, --keep-rst 3, about 0.12 TiB | 6-9 |
 | G3-8 literature | sigma^(7/2) law at equal stage; 0.014 band against the near-field estimate | not done; processors on existing dumps | none | 0 |
-| K3 (halo counts, M8 against q0060) | FoF at a = 64-132 on 2^27 particles | routine fixed and tested (B-20261205-160651-2cb5752); first try lost a catalogue (B-20261205-161002-ff96350, stopped); second try B-20261205-170615-ba105f2 running (see HANDOFF) | processors, 2 cores | 0 |
+| K3 (halo counts, M8 against q0060) | FoF at a = 64-132 on 2^27 particles | **HOLDS**: 9/8, 11/13, 14/15, 8/15, 11/22 at a = 64-132, inside 2 sqrt(N) + 2 (B-20261205-172713-4efb7a1 on B-20261205-170615-ba105f2; k3.png); no rise toward the 128^3 counts. Caveat: M8's largest group is 3 times q0060's at a = 121-132 (FoF merging at 8 ppc [JUDGEMENT, untested]) | done | 0 |
 | C3 comparison with literature | as G3-8; R5 (A13) | partly | - | 0 |
 | C5, C11-C13 figures | main result, robustness, literature | budget_pm.png (B-20261205-171234-35d33fc) is the current draft of the main figure | - | 0 |
 | C6 ledger | numbers with run ids | not started for G3 | - | 0 |
@@ -62,5 +62,6 @@ places a cause of the a = 25-32 offset could still sit].
 Unchanged: every population, step-1 and step-2 member, M8 included, runs on one uniform periodic level
 with `nfilter = 0`; the level-face defect cannot touch a statement of this track.
 
-Not ready for an independent review: K3 is being read, F256 is not run (planned for Delta), and the
-note, ledger and verifier are not done.
+Not ready for an independent review: F256 is not run (planned for Delta, `../../DELTA_RUNS.md`),
+G3-8 (literature) is not done, and the note, ledger and verifier are not done. Every population
+reading the scope names is now read (steps 1-3, K1-K3, the reference with every A12 term).

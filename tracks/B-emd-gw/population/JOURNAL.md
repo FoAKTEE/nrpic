@@ -1764,9 +1764,9 @@ and K_max < 0 after t = 9 hold; K2 holds (M8/q0060 within 1.0e-4 at 21 common du
 (M8/q0107 1.012, 1.011, 0.998 at a = 64, 100, 132; at most 0.021 off one to a = 132); E2' holds
 (13.82 card-h); K3 not read (the catalogue run on 2^27 particles did not end in the session).
 
-## 2026-12-05 09:28 PST (lead of batch 77): K3 of M8 read (pointer)
+## 2026-12-05 09:27 PST (lead of batch 77): K3 of M8 read (pointer)
 
 K3 (2026-11-27 19:02) HOLDS: counts above 100 m_N of M8 against q0060 9/8, 11/13, 14/15, 8/15, 11/22 at
 a = 64-132, inside 2 sqrt(N) + 2 at every epoch (B-20261205-172713-4efb7a1 on catalogues
 B-20261205-170615-ba105f2). The counts did not rise toward the 128^3 counts. Details, the merged-group
-caveat and the first try lost to a pool worker: `../g3/step2/JOURNAL.md` entries 2026-12-05 09:06, 09:28.
+caveat and the first try lost to a pool worker: `../g3/step2/JOURNAL.md` entries 2026-12-05 09:06, 09:27.

@@ -742,3 +742,20 @@ first PM start (no restart files). K3 not read.
 changed my mind about: a 0.9 TB close fits in a session (it does not: hours); restarted it detached.
 open: e_pm (PM leg); K3 with a faster catalogue; F256; G3-8; note, ledger, verifier.
 Card-hours this session: none run (M8's 13.82 were used by its chain, now closed in the records).
+
+## 2026-12-05T16:03Z-17:30Z  lead batch 77  runs B-20261205-160651-2cb5752, -161002-ff96350 (stopped), -162823-384dc6d, -162828-75a7098, -170615-ba105f2, -171234-35d33fc, -172705-d50ba15 (failed), -172713-4efb7a1; closed B-20261203-030147-148a354
+did: closed the PM leg (exit 0 on 2026-12-03 13:20Z; 113 GB hashed); read it with both readers
+(wave_seed.py unchanged, newton_wave.py with a new --s014/--s028 switch) and formed e_pm and the budget
+with it (budget_pm.py); wrote the sort-once halo catalogue (halo_sorted.py), tested it on a planted box,
+ran K3 on M8 (second try in single-process streams) and judged it (k3_judge.py); OPEN.md with the budget
+table and K3; DELTA_RUNS.md and the Delta lists in STATUS; RISKS R29, R46, R48; review section; nine
+acks; outbox to orch. Predictions first (commit 2cb57520e, 08:06 PST; 09:06 for the K3 second try).
+found: e_pm = 0.0013, 0.0014 at a = 25, 32 (2.5-5 times below the GR mesh term); with every A12 term
+in, a = 32 stays at 2.35 e (1.66 e with M8's term): no departure claimed (A12), X(32) = 0.037. K3 holds;
+the 8-ppc counts did not rise toward the 128^3 counts. The planted test: the routine is a drop-in.
+failed: PM-b (refuted), PM-c (first clause refuted); the K3 first try (a pool worker vanished, the task
+was lost, nothing written); my "8-20 min per catalogue" (3.7-8.3 min); k3_judge first try (numpy bool).
+changed my mind about: the per-halo scan being the whole cost of batch 72's K3 stop (FoF alone is
+4-18 min per catalogue on 2^27 particles); the PM term covering a = 25 (it does not; only M8's term does).
+open: G3-8; ledger; note section; C18 verifier; F256 on Delta; the K3 merging caveat (untested).
+Card-hours this session: none.
