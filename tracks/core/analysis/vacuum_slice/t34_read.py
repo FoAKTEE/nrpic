@@ -222,8 +222,11 @@ def main():
             d = [abs(lad[i][q] - lad[2][q])/abs(lad[2][q]) for i in range(2)]
             ax[2].loglog(ns[:2], d, "o-", color=c, label=lab)
         ax[2].loglog(ns[:2], [d[0], d[0]/64.0], **fs.GUIDE)
-        ax[2].set_xlabel("cells (difference to 128 cells; dashed: order 6)")
-        ax[2].set_ylabel("relative difference")
+        ax[2].set_xlabel("cells (dashed: order 6)")
+        ax[2].set_ylabel("relative difference to 128 cells")
+        ax[2].set_xticks(ns[:2])
+        ax[2].set_xticklabels([str(q) for q in ns[:2]])
+        ax[2].minorticks_off()
         ax[2].legend(fontsize=7)
     fs.save(fig, os.path.join(a.out, "fig_t3"))
 
