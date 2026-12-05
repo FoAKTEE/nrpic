@@ -270,7 +270,7 @@ Reader: not yet written. Before any read, a four-member reader (check256.py's NR
 projector, plus the stencil projector of pair256.py for the face/generic rows) is tested on synthetic members with
 planted h1..h4 (recovered to 1e-10). Nothing in (P1), (K1)-(K3) changes after the outputs exist.
 
-## entry-10 (2026-12-05 16:20 UTC, lead of E, batch 77): entry 8 reworded after the second agent's read (decision 0089 item 3)
+## entry-10 (2026-12-05 16:15 UTC (commit time), lead of E, batch 77): entry 8 reworded after the second agent's read (decision 0089 item 3)
 
 check256/CHECK.md (runs E-20261204-134902-94ecb55, E-20261204-135530-3566e60) recomputed (a)-(d) of entry 6 from the
 dumps with its own reader: all four hold as written. Four sentences of entry 8 are superseded (entry 8 itself is left

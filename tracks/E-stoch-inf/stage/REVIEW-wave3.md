@@ -1284,10 +1284,10 @@ two-draw ensemble). Gates G0, G1, G2, G2T and G3 are signed (`coord/GATES.md`); 
   approved, not run), the isotropic late M residual (core's list), the slice question (repro/seeds entry 6), (V) steps
   2-3, the note's sentence "A 256^3 sign pair ... is queued" (now read; a ledger row is owed before the note says so).
 
-## X. Batch 77 (2026-12-05 16:05- UTC, lead of E alone): check256 reviewed, the four wordings, the second amplitude
+## X. Batch 77 (2026-12-05 16:03- UTC (`date`), lead of E alone): check256 reviewed, the four wordings, the second amplitude
 
 ### X.1 check256 (helper of batch 76; future/round1/check256/), from its artefacts
-Predictions before my reruns (written 16:16 UTC):
+Predictions before my reruns (committed 16:14 UTC):
 - (X1) `check256.py read` rerun with the package's own command (README "How to rerun") on the same four dumps, 4
   threads: every verdict of `check256_summary` equals that of E-20261204-134902-94ecb55 ((b) minimum 61.62 at n2 =
   940, median 1536.4; (c) largest 4.027e-4; (d) n2 = 553; (f), (g)), and every row with |n|^2 <= 1024 equals the
