@@ -13,7 +13,7 @@ set -uo pipefail
 ulimit -c 0
 out=${1:?outdir}; exe=${2:?exe}; deck=${3:?deck}; shift 3
 mkdir -p "$out"; cd "$out"
-export OMP_NUM_THREADS=1 MPICH_GPU_SUPPORT_ENABLED=${MPICH_GPU_SUPPORT_ENABLED:-0}
+export OMP_NUM_THREADS=1 MPICH_GPU_SUPPORT_ENABLED=0   # the login environment sets 1; a processor build has no GTL library
 if [[ -n ${RST:-} ]]; then in=(-r "$RST"); else in=(-i "$deck"); fi
 bind=(-c 1)   # with a cpu list the step asks for all 64 cores of the lane (a mask outside the step's cores is refused)
 if [[ -n ${CPUS:-} && -n ${NP:-} ]]; then bind=(-c $((64/NP)) --cpu-bind=map_cpu:"$(cut -d, -f1-"$NP" <<< "$CPUS")"); fi
