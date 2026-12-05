@@ -1297,6 +1297,250 @@ def write_sink_study(norbits: float = 150.0) -> tuple[Path, Path]:
     return runner_path, sbatch_path
 
 
+def write_sink_hr1000(norbits: float = 1000.0) -> tuple[Path, Path, Path]:
+    """Generate 8-run high-resolution (M/32 at BH2, 64^2 MeshBlocks) 1000-orbit
+    standard-sink (mode=0, r_s = 0.25 r_H) convergence study across
+    gamma_s / Omega_orb in {0.1, 0.5, 1.0, 5.0} for Q = 1e3 and Q = 1e4."""
+    study_name = "sink_hr1000_r025_mb64"
+    out_dir = RUN_ROOT / study_name
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    r_orb = 10.0
+    h_over_r = 0.07
+    alpha_eff = 0.10
+    beta_cool = 0.10
+    rs_frac = 0.25
+    bh1_lev = 5
+    bh2_lev = 6
+    mb_nx = 64
+    cst0 = orbit_constants(1000.0, r_orb=r_orb, h_over_r=h_over_r)
+    t_orb = cst0["t_orb"]
+    tlim = norbits * t_orb
+    visc_nu0 = alpha_eff * (h_over_r ** 2) * math.sqrt(r_orb)
+    mdot0_target = 3.0 * math.pi * visc_nu0
+
+    # (gpu_id, batch, name, Q, sink_rate)
+    specs = [
+        # Batch 1: Q=1e3 immediately on vacant GPUs 0, 1, 4, 5
+        (0, 1, "HR01_Q1000_r025_g01_M32", 1000.0,  0.1),
+        (1, 1, "HR02_Q1000_r025_g05_M32", 1000.0,  0.5),
+        (4, 1, "HR03_Q1000_r025_g1_M32",  1000.0,  1.0),
+        (5, 1, "HR04_Q1000_r025_g5_M32",  1000.0,  5.0),
+        # Batch 2: Q=1e4 on GPUs 2, 6 once r=40 M finishes; GPUs 3, 7 in chained 8-GPU job
+        (2, 2, "HR05_Q1e4_r025_g01_M32",  10000.0, 0.1),
+        (6, 2, "HR06_Q1e4_r025_g05_M32",  10000.0, 0.5),
+        (3, 3, "HR07_Q1e4_r025_g1_M32",   10000.0, 1.0),
+        (7, 3, "HR08_Q1e4_r025_g5_M32",   10000.0, 5.0),
+    ]
+
+    manifest_cases = []
+    for gid, batch, cname, q_val, s_rate in specs:
+        cst = orbit_constants(q_val, r_orb=r_orb, h_over_r=h_over_r)
+        r_hill = cst["r_hill"]
+        r_sink = rs_frac * r_hill
+        dx_bh1 = 2.0 / (2 ** bh1_lev)
+        dx_bh2 = 2.0 / (2 ** bh2_lev)
+
+        txt = make_athinput(
+            f"{cname}_{int(norbits)}orb",
+            q_val,
+            tlim,
+            r_orb=r_orb,
+            t_ramp_orbits=1.0,
+            h_over_r=h_over_r,
+            r_cut=2.5,
+            n_cut=4.0,
+            sigma_slope=0.0,
+            visc_alpha=0.0,
+            visc_nu0=visc_nu0,
+            beta_cool=beta_cool,
+            r_damp=96.0,
+            r_feed=116.0,
+            damp_rate=2.0,
+            const_mdot_feed=True,
+            sink_2_enable=True,
+            sink_2_radius=r_sink,
+            sink_2_rate=s_rate,
+            sink_2_mode=0,
+            sink_diag_enable=True,
+            radprof_enable=True,
+            radprof_nbin=160,
+            radprof_rmin=2.05,
+            radprof_rmax=96.0,
+            radprof_stride=40,
+            bh1_level=bh1_lev,
+            bh2_level=bh2_lev,
+            r_lev1=64.0,
+            r_lev2=36.0,
+            r_lev3=22.0,
+            r_lev4=14.5,
+            r_track1=4.5,
+            r_track2=max(2.5 * r_hill, 2.5),
+            r_track1_l6=3.0,
+            r_track2_l6=max(1.5 * r_hill, 1.25),
+            domain_half=128.0,
+            base_nx=128,
+            mb_nx=mb_nx,
+            cfl=0.40,
+            hst_dt=5.0,
+            bin_dt=20.0 * t_orb,
+            adm_dt=200.0 * t_orb,
+            rst_dt=25.0 * t_orb,
+            ncycle_check=32,
+            max_nmb_per_rank=1024,
+            ndiag=4000,
+        )
+        cdir = out_dir / cname
+        cdir.mkdir(parents=True, exist_ok=True)
+        inp_path = cdir / f"{cname}.athinput"
+        inp_path.write_text(txt)
+
+        manifest_cases.append({
+            "gpu_id": gid,
+            "stage": batch,
+            "name": cname,
+            "Q": q_val,
+            "q": 1.0 / q_val,
+            "r_orb": r_orb,
+            "omega_orb": cst["omega_orb"],
+            "t_orb": t_orb,
+            "norbits": norbits,
+            "tlim": tlim,
+            "soft_2": cst["soft_2"],
+            "r_hill": r_hill,
+            "mb_nx": mb_nx,
+            "bh1_level": bh1_lev,
+            "bh2_level": bh2_lev,
+            "dx_bh1": dx_bh1,
+            "dx_bh2": dx_bh2,
+            "visc_mode": "const_nu",
+            "alpha_eff": alpha_eff,
+            "visc_nu0": visc_nu0,
+            "mdot0_target": mdot0_target,
+            "sink_2_enable": True,
+            "sink_2_mode": 0,
+            "sink_2_mode_label": "std",
+            "rs_over_rhill": rs_frac,
+            "sink_2_radius": r_sink,
+            "sink_2_rate": s_rate,
+            "dir": str(cdir),
+            "athinput": str(inp_path),
+        })
+
+    manifest = {
+        "wave": study_name,
+        "r_orb": r_orb,
+        "t_orb": t_orb,
+        "norbits": norbits,
+        "mb_nx": mb_nx,
+        "bh1_level": bh1_lev,
+        "bh2_level": bh2_lev,
+        "rs_over_rhill": rs_frac,
+        "const_mdot_feed": True,
+        "h_over_r": h_over_r,
+        "alpha_eff": alpha_eff,
+        "beta_cool": beta_cool,
+        "cases": manifest_cases,
+    }
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+    def build_concurrent_body(selected: list[dict], soft_wall: str, banner: str) -> list[str]:
+        body = [
+            "set -euo pipefail",
+            f'echo "=== {banner} started on $(hostname -s) job=${{SLURM_JOB_ID:-none}} ==="',
+            "",
+            "run_case_1gpu() {",
+            '  local gid="$1"',
+            '  local rdir="$2"',
+            '  local inp="$3"',
+            '  if [[ -f "${rdir}/.done" ]]; then echo "[GPU ${gid}] Already done: ${rdir}"; return 0; fi',
+            "  local latest_rst",
+            '  latest_rst=$(ls -1 "${rdir}/rst/"*.rst 2>/dev/null | sort | tail -n 1 || true)',
+            '  if [[ -n "${latest_rst}" ]]; then',
+            '    echo "[GPU ${gid}] Resuming ${rdir} from ${latest_rst}"',
+            f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -r "${{latest_rst}}" -t {soft_wall}',
+            "  else",
+            '    echo "[GPU ${gid}] Starting ${rdir} fresh"',
+            f'    SINGLE_GPU_ID="${{gid}}" "{MPIRUN_B200}" 1 "${{rdir}}" "{B200_EXE}" -i "${{inp}}" -t {soft_wall}',
+            "  fi",
+            '  if grep -q "Terminating on time limit" "${rdir}/stdout.log" 2>/dev/null; then',
+            '    touch "${rdir}/.done"',
+            '    echo "[GPU ${gid}] Completed ${rdir}"',
+            "  fi",
+            "}",
+            "",
+            "pids=()",
+        ]
+        for c in selected:
+            body.append(f'run_case_1gpu {c["gpu_id"]} "{c["dir"]}" "{c["athinput"]}" & pids+=("$!")')
+        body.extend([
+            "fail=0",
+            'for pid in "${pids[@]}"; do wait "${pid}" || fail=1; done',
+            'if [[ "${fail}" -ne 0 ]]; then echo "One or more high-res sink runs exited non-zero" >&2; exit 1; fi',
+            f'echo "=== {banner} segment finished cleanly ==="',
+        ])
+        return body
+
+    batch1 = [c for c in manifest_cases if c["stage"] == 1]
+    batch2 = [c for c in manifest_cases if c["stage"] == 2]
+
+    runner4 = WT_ROOT / "emri_disk2d" / "sink_hr1000_vacant4gpu.sh"
+    runner4.write_text(
+        "\n".join([
+            "#!/usr/bin/env bash",
+            "",
+            *build_concurrent_body(
+                batch1, "13:30:00",
+                f"{study_name} (4-GPU vacant lanes 0,1,4,5; Q=1e3 M/32 64^2 {norbits:.0f} orbits)",
+            ),
+        ]) + "\n"
+    )
+    runner4.chmod(0o755)
+
+    runner2 = WT_ROOT / "emri_disk2d" / "sink_hr1000_vacant2gpu.sh"
+    runner2.write_text(
+        "\n".join([
+            "#!/usr/bin/env bash",
+            "",
+            *build_concurrent_body(
+                batch2, "12:30:00",
+                f"{study_name} (2-GPU vacant lanes 2,6; Q=1e4 M/32 64^2 {norbits:.0f} orbits)",
+            ),
+        ]) + "\n"
+    )
+    runner2.chmod(0o755)
+
+    sbatch_path = WT_ROOT / "emri_disk2d" / f"{study_name}.sbatch"
+    log_pattern = out_dir / f"slurm_{study_name}_%j.log"
+    sbatch_hdr = [
+        "#!/usr/bin/env bash",
+        "#SBATCH --job-name=emri_sink_hr",
+        "#SBATCH --partition=b200",
+        "#SBATCH --reservation=ssci-haiyangw-nov2026",
+        "#SBATCH --nodelist=gb211",
+        "#SBATCH --nodes=1",
+        "#SBATCH --ntasks=8",
+        "#SBATCH --cpus-per-task=8",
+        "#SBATCH --mem=512G",
+        "#SBATCH --gres=gpu:8",
+        "#SBATCH --time=24:00:00",
+        f"#SBATCH --output={log_pattern}",
+        f"#SBATCH --error={log_pattern}",
+        "",
+    ]
+    sbatch_path.write_text(
+        "\n".join([
+            *sbatch_hdr,
+            *build_concurrent_body(
+                manifest_cases, "23:30:00",
+                f"{study_name} (8-GPU M/32 64^2 r_s=0.25r_H {norbits:.0f} orbits)",
+            ),
+        ]) + "\n"
+    )
+    sbatch_path.chmod(0o755)
+    return runner4, runner2, sbatch_path
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cpu-checks", action="store_true")
@@ -1310,6 +1554,8 @@ def main():
     ap.add_argument("--sep-orbits", type=float, default=300.0)
     ap.add_argument("--sink-study", action="store_true")
     ap.add_argument("--sink-orbits", type=float, default=150.0)
+    ap.add_argument("--sink-hr1000", action="store_true")
+    ap.add_argument("--hr-orbits", type=float, default=1000.0)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--scale-orbits", type=float, default=1.0)
     ap.add_argument("--diag-orbits", type=float, default=20.0)
@@ -1339,6 +1585,9 @@ def main():
     if args.sink_study:
         r, s = write_sink_study(args.sink_orbits)
         print(f"Wrote 4-GPU sink study launcher: {r} and sbatch: {s}")
+    if args.sink_hr1000:
+        r4, r2, sb = write_sink_hr1000(args.hr_orbits)
+        print(f"Wrote high-res 1000-orbit launchers: {r4} , {r2} , {sb}")
 
 
 if __name__ == "__main__":

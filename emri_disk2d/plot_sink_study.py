@@ -33,7 +33,7 @@ import numpy as np
 
 WT_ROOT = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/wt_emri_disk2d")
 RUN_ROOT = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/runs/emri_disk2d")
-STUDY_DIR = RUN_ROOT / "sink_study_Q1e3_Q1e4_r10"
+STUDY_DIR = RUN_ROOT / "sink_hr1000_r025_mb64"
 WAVE1_DIR = RUN_ROOT / "prod1000_wave1_nu01"
 DEFAULT_ART_DIR = Path(
     "/home/schmidt/ssci-haiyangw/.gemini/antigravity/brain/b2991c8d-90ca-4816-b43a-a3e1210e1a8a"
@@ -48,6 +48,16 @@ H_OVER_R = 0.07
 R_CUT = 2.5
 
 CASE_STYLE = {
+    # High-res M/32 64^2 1000-orbit campaign (r_s = 0.25 r_H)
+    "HR01_Q1000_r025_g01_M32": dict(color=cz.PAL["orange"], label=r"$0.25r_{\rm H}$, $\gamma=0.1$"),
+    "HR02_Q1000_r025_g05_M32": dict(color=cz.PAL["blue"],   label=r"$0.25r_{\rm H}$, $\gamma=0.5$"),
+    "HR03_Q1000_r025_g1_M32":  dict(color=cz.PAL["green"],  label=r"$0.25r_{\rm H}$, $\gamma=1$"),
+    "HR04_Q1000_r025_g5_M32":  dict(color=cz.PAL["red"],    label=r"$0.25r_{\rm H}$, $\gamma=5$"),
+    "HR05_Q1e4_r025_g01_M32":  dict(color=cz.PAL["orange"], label=r"$0.25r_{\rm H}$, $\gamma=0.1$"),
+    "HR06_Q1e4_r025_g05_M32":  dict(color=cz.PAL["blue"],   label=r"$0.25r_{\rm H}$, $\gamma=0.5$"),
+    "HR07_Q1e4_r025_g1_M32":   dict(color=cz.PAL["green"],  label=r"$0.25r_{\rm H}$, $\gamma=1$"),
+    "HR08_Q1e4_r025_g5_M32":   dict(color=cz.PAL["red"],    label=r"$0.25r_{\rm H}$, $\gamma=5$"),
+    # Archival M/16 pilot study (sink_study_Q1e3_Q1e4_r10)
     "SK01_Q1000_r05_g05_M16":  dict(color=cz.PAL["orange"], label=r"$0.5r_{\rm H}$, $\gamma=0.5$"),
     "SK02_Q1000_r05_g5_M16":   dict(color=cz.PAL["blue"],   label=r"$0.5r_{\rm H}$, $\gamma=5$"),
     "SK03_Q1000_r05_g20_M16":  dict(color=cz.PAL["green"],  label=r"$0.5r_{\rm H}$, $\gamma=20$"),
@@ -303,14 +313,18 @@ def smooth_orbits(t_orbs: np.ndarray, y: np.ndarray, win_orbs: float = 3.0) -> n
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--study-dir", type=Path, default=STUDY_DIR)
     ap.add_argument("--artifact-dir", type=Path, default=DEFAULT_ART_DIR)
     ap.add_argument("--no-copy", action="store_true")
     args = ap.parse_args()
 
-    manifest = json.loads((STUDY_DIR / "manifest.json").read_text())
+    manifest = json.loads((args.study_dir / "manifest.json").read_text())
     cases = manifest["cases"]
     t_orb = float(manifest["t_orb"])
     r_orb = float(manifest["r_orb"])
+    norbits_target = float(manifest.get("norbits", 1000.0))
+    mb_nx_meta = int(manifest.get("mb_nx", 32))
+    rs_meta = manifest.get("rs_over_rhill", None)
     omega_orb = r_orb ** (-1.5)
 
     sink_data: dict[str, np.ndarray | None] = {}
@@ -383,13 +397,15 @@ def main():
         ax_t = axes1[1, col_idx]
         q_cases = [c for c in cases if int(round(c["Q"])) == int(round(q_val))]
         g0 = gamma0_ttw(1.0 / q_val, r_orb)
-        max_o = 2.0
+        max_o = 0.0
+        has_active = False
 
         for c in q_cases:
             cname = c["name"]
             sarr = sink_data.get(cname)
             if sarr is None or len(sarr) < 2:
                 continue
+            has_active = True
             orbs = sarr[:, 0] / t_orb
             max_o = max(max_o, float(orbs[-1]))
             st = CASE_STYLE[cname]
@@ -408,27 +424,41 @@ def main():
                 t_acc_exc = smooth_orbits(orbs, sarr[:, 14] / g0, win_orbs=win)
                 ax_t.plot(orbs, t_acc_exc, color=st["color"], ls=":", lw=1.25, alpha=0.9)
 
-        # Overlay Wave 1 10 M no-sink baseline (M/16) up to active time window (max 150 orbits)
-        w1_name = "W1_Q1000_nu01_M16" if int(round(q_val)) == 1000 else "W1_Q1e4_nu01_M16"
-        w1_arr = read_table_safe(WAVE1_DIR / w1_name / "emri_disk.user.hst", 22)
-        if w1_arr is not None and len(w1_arr) >= 2:
-            w1_orbs = w1_arr[:, 0] / t_orb
-            cap = min(150.0, max(10.0, 1.04 * max_o))
-            wmask = w1_orbs <= cap
-            if np.count_nonzero(wmask) >= 2:
-                w1_o = w1_orbs[wmask]
-                w1_win = min(3.0, max(0.25, 0.15 * float(w1_o[-1])))
-                w1_t = smooth_orbits(w1_o, w1_arr[wmask, 11] / g0, win_orbs=w1_win)
-                ax_t.plot(
-                    w1_o, w1_t, color="#555555", ls="-", lw=1.1, alpha=0.75, zorder=1,
-                    label=r"Wave 1 no-sink ($M/16$)",
-                )
+        # Overlay Wave 1 10 M no-sink baseline (M/16) up to active time window (up to norbits_target)
+        if has_active:
+            w1_name = "W1_Q1000_nu01_M16" if int(round(q_val)) == 1000 else "W1_Q1e4_nu01_M16"
+            w1_arr = read_table_safe(WAVE1_DIR / w1_name / "emri_disk.user.hst", 22)
+            if w1_arr is not None and len(w1_arr) >= 2:
+                w1_orbs = w1_arr[:, 0] / t_orb
+                cap = min(norbits_target, max(2.0, 1.04 * max_o))
+                wmask = w1_orbs <= cap
+                if np.count_nonzero(wmask) >= 2:
+                    w1_o = w1_orbs[wmask]
+                    w1_win = min(3.0, max(0.25, 0.15 * float(w1_o[-1])))
+                    w1_t = smooth_orbits(w1_o, w1_arr[wmask, 11] / g0, win_orbs=w1_win)
+                    ax_t.plot(
+                        w1_o, w1_t, color="#555555", ls="-", lw=1.1, alpha=0.75, zorder=1,
+                        label=r"Wave 1 no-sink ($M/16$)",
+                    )
+        else:
+            ax_m.text(
+                0.5, 0.5, rf"Awaiting Batch 2 ($Q={q_tex}$)",
+                transform=ax_m.transAxes, ha="center", va="center", color="#444444",
+            )
+            ax_t.text(
+                0.5, 0.5, rf"Awaiting Batch 2 ($Q={q_tex}$)",
+                transform=ax_t.transAxes, ha="center", va="center", color="#444444",
+            )
 
         ax_m.axhline(1.0, color="grey", ls=":", lw=1.0, alpha=0.6)
-        ax_m.set_title(rf"$Q = {q_tex}$ ($r_{{\rm orb}} = 10\,M$, $M/16$–$M/32$)", fontsize=11.0, pad=5)
+        if mb_nx_meta == 64 and rs_meta is not None:
+            title_sub = rf"$r_{{\rm orb}} = 10\,M$, $M/32$, $64^2$, $r_s={rs_meta:g}\,r_{{\rm H}}$"
+        else:
+            title_sub = r"$r_{\rm orb} = 10\,M$, $M/16$–$M/32$"
+        ax_m.set_title(rf"$Q = {q_tex}$ ({title_sub})", fontsize=10.5, pad=5)
         if col_idx == 0:
             ax_m.set_ylabel(r"$\dot{M}_2 / \dot{M}_0$")
-        ax_m.set_xlim(0.0, max(10.0, 1.04 * max_o))
+        ax_m.set_xlim(0.0, max(2.0, 1.04 * max_o) if has_active else 10.0)
         if ax_m.get_legend_handles_labels()[0]:
             ax_m.legend(loc="best", ncol=2, fontsize=7.5, frameon=False)
 
@@ -463,9 +493,15 @@ def main():
 
         # Pick fiducial standard-sink case (or first available with radprof blocks) for Jdot decomposition
         fid_order = (
-            ["SK02_Q1000_r05_g5_M16", "SK01_Q1000_r05_g05_M16", "SK03_Q1000_r05_g20_M16"]
+            [
+                "HR02_Q1000_r025_g05_M32", "HR03_Q1000_r025_g1_M32", "HR01_Q1000_r025_g01_M32",
+                "SK02_Q1000_r05_g5_M16", "SK01_Q1000_r05_g05_M16", "SK03_Q1000_r05_g20_M16",
+            ]
             if int(round(q_val)) == 1000
-            else ["SK04_Q1e4_r05_g5_M16", "SK11_Q1e4_r05_g5_M32", "SK08_Q1e4_r05_g20_M16"]
+            else [
+                "HR06_Q1e4_r025_g05_M32", "HR07_Q1e4_r025_g1_M32", "HR05_Q1e4_r025_g01_M32",
+                "SK04_Q1e4_r05_g5_M16", "SK11_Q1e4_r05_g5_M32", "SK08_Q1e4_r05_g20_M16",
+            ]
         )
         fid_case = None
         for fn in fid_order:
@@ -578,8 +614,8 @@ def main():
 
         if len(snapped) <= 6:
             ncol = len(snapped)
-            fig3, axes3 = plt.subplots(2, ncol, figsize=(3.1 * ncol + 1.15, 6.6), squeeze=False)
-            fig3.subplots_adjust(left=0.065, right=0.895, top=0.89, bottom=0.08, wspace=0.14, hspace=0.26)
+            fig3, axes3 = plt.subplots(2, ncol, figsize=(3.1 * ncol + 1.15, 6.8), squeeze=False)
+            fig3.subplots_adjust(left=0.065, right=0.895, top=0.89, bottom=0.105, wspace=0.14, hspace=0.26)
             for j, (c, snap) in enumerate(snapped):
                 uarr = user_data.get(c["name"])
                 plot_wave_global_panel(
@@ -610,8 +646,8 @@ def main():
             q1e3 = [(c, s) for c, s in snapped if int(round(c["Q"])) == 1000]
             q1e4 = [(c, s) for c, s in snapped if int(round(c["Q"])) == 10000]
             ncol = max(len(q1e3), len(q1e4), 1)
-            fig3, axes3 = plt.subplots(4, ncol, figsize=(2.85 * ncol + 1.15, 11.8), squeeze=False)
-            fig3.subplots_adjust(left=0.055, right=0.90, top=0.94, bottom=0.05, wspace=0.14, hspace=0.30)
+            fig3, axes3 = plt.subplots(4, ncol, figsize=(2.85 * ncol + 1.15, 12.0), squeeze=False)
+            fig3.subplots_adjust(left=0.055, right=0.90, top=0.94, bottom=0.06, wspace=0.14, hspace=0.30)
             for row_base, group in [(0, q1e3), (2, q1e4)]:
                 for j in range(ncol):
                     if j < len(group):
