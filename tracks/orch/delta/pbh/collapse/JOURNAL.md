@@ -579,3 +579,31 @@ of the first run, no peak finder).**
   unchanged; (b) within 0.05 out to 1.2 r_m; (c) the uniform term alone is larger than 1 in magnitude
   at that radius (the compaction relative to 3H^2/8 pi is meaningless there), and after removing it the
   two agree within 0.1.
+
+## 2026-12-04 18:37 CST, entry 14: outcome of P-M6 and of the V2 inputs (P-V1, P-V2); prediction P-M7
+
+Runs orch-20261205-002357-12a9470 (P-M6) and orch-20261205-002626-1df20ae (V2 inputs); code at 9012b2c2e.
+
+| Clause | Outcome |
+|---|---|
+| P-M6 (a) box mean of delta = -(5/3)<e^(-2 zeta)|grad zeta|^2>/H^2 within 2 per cent | HOLDS for the early starts (ratio 0.990: -2.224e-4 against -2.247e-4). **FAILS for the late starts** (0.887 at k_max/H = 1.02, 0.758 at 4.3): the O(x^2) terms of the data are not small there, which is the point of starting early. |
+| P-M6 (b) the independent geometric compaction within 0.02 of the data's | **FAILS**: at r_m (shell radius, 6.5 cells) the data give -0.047, `compaction_ricci` on the native 128^3 mesh +0.070, the angular-mean formula +0.107; largest difference inside 1.5 r_m 0.30. |
+| P-M6 (c) data minus the uniform term within 0.05 of the reader's value at r_m | **FAILS narrowly**: +0.057 (uniform term -0.211, data minus it +0.164, reader +0.107). |
+| P-M6 (d) finder's radius (27 cells): uniform term above 1 in magnitude | HOLDS: -2.91. After removing it agreement within 0.1: **FAILS**, 0.147. Geometric against data: 3.1 inside 1.2 r_m (the geometric value at r_m is -0.32, the data's -2.58). |
+| P-V1 delta_c(q) | 0.474732 (q = 0.75), 0.511720 (1.5), 0.528745 (2), 0.582426 (5): HOLD. q = 10: 0.615195 against 0.60 +- 0.015: **FAILS by 2e-4**. Areal average 0.4 at all eight q to better than 1e-9: HOLDS. |
+| P-V2 finest-level residual from the 256^3 file | q = 1 at 1.05 delta_c: 3.6e-3 (HOLDS); at 0.95: 2.9e-3. q = 3 at 1.05: 1.1e-3 Hamiltonian, **below my range** (2e-3 to 3e-2: failed on the good side), momentum 4.9e-3; at 0.95: 7.9e-4 and 5.8e-3. Level 2: 5e-5 to 7e-5 (q = 1), 1e-5 (q = 3). |
+
+P-M6 (b) is not understood yet. Mean Ricci scalar of the native mesh with fourth-order differences: -587.6
+(box units) against -10 <e^(-2 zeta)|grad zeta|^2> = -605.6 spectrally: 3 per cent low, so the uniform
+terms of the two codes agree (-0.207 and -0.211) and the disagreement of 0.12 is in the fluctuating part.
+Candidates: (1) `compaction_ricci` differentiates and spline-interpolates a field whose shortest waves
+have 4 cells (the fourth-order residual of the data on this mesh is 8 per cent, entry 6), and the mean of
+R over a sphere of radius 6.5 cells is a small remainder of a large fluctuating field; (2) my areal radius
+uses the angular mean of zeta, the other code the proper area; (3) an error in one of the two.
+
+**P-M7 (before the run).** `compaction_ricci` on the same zeta Fourier-interpolated to 256^3 (8 cells
+per shortest wave) and to 384^3, orders 4 and 6, about the same peak, against the data's C(r) on 128^3
+(exact spectral angular means). If (1) is the cause the geometric value at the shell radius moves from
++0.070 towards the data's -0.047 and is within 0.03 of it at 384^3 with order 6, and the largest
+difference inside 1.5 r_m falls below 0.05. If it stays near +0.07, the cause is (2) or (3) and my
+compaction-from-data is suspect on non-spherical fields; the constraint checks do not depend on it.
