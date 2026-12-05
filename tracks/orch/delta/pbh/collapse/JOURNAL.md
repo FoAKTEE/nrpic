@@ -602,7 +602,7 @@ R over a sphere of radius 6.5 cells is a small remainder of a large fluctuating 
 uses the angular mean of zeta, the other code the proper area; (3) an error in one of the two.
 
 **P-M7 (before the run).** `compaction_ricci` on the same zeta Fourier-interpolated to 256^3 (8 cells
-per shortest wave) and to 384^3, orders 4 and 6, about the same peak, against the data's C(r) on 128^3
+per shortest wave) and to 384^3 (run at 320^3: the lane could not give the memory for 384^3; changed before the run), orders 4 and 6, about the same peak, against the data's C(r) on 128^3
 (exact spectral angular means). If (1) is the cause the geometric value at the shell radius moves from
 +0.070 towards the data's -0.047 and is within 0.03 of it at 384^3 with order 6, and the largest
 difference inside 1.5 r_m falls below 0.05. If it stays near +0.07, the cause is (2) or (3) and my
@@ -626,3 +626,8 @@ non-spherical field (it drops the correlation), and the prediction of P-M7 as wr
 the geometric value to the data's) should FAIL: I now expect the geometric value at the shell radius to
 stay within 0.03 of +0.07 at 256^3 and 384^3. What P-M7 still tests: the recentring (native mesh about the
 sub-cell centre against the interpolated mesh about its origin must give the same geometric curve).
+
+**18:41 CST.** The first launch of P-M7 never started: the step asked for 96 GB of a lane holding 120 GB with
+other agents on it and waited; I stopped my own srun after 3 minutes (no run was registered). Relaunched
+with 56 GB and the largest mesh 320^3 instead of 384^3; the prediction and the later note stand with 320
+in place of 384.

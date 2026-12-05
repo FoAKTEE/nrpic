@@ -2,7 +2,10 @@
 \section{From the end of inflation to the black hole: the collapse leg}\label{sec:collapse}
 \owner{collapse agent (branch delta/pbh-collapse)}
 
-\emph{Status: scoping finished 2026-12-04; nothing implemented; one test run.} The abundance of
+\emph{Status 2026-12-04: by the user's decision the collapse of NR peaks is the NR result of the paper
+(DESIGN 15 item 7). Source item C1 is being built by core, C2 with it; the initial-data writer, the
+file format, the references for C1's tests and the path from an inflation member to radiation-era data
+exist and are checked on processors (this section); no collapse has been run.} The abundance of
 Sec.~\ref{sec:abundance} stops at the end of inflation: it reads the compaction function of the simulated
 slice and applies radiation-era thresholds taken from the literature. This section scopes the
 end-to-end alternative: selected peaks of the conditioned NR members, with their full three-dimensional
@@ -223,6 +226,43 @@ threshold amplitude, $128^3$, box $9.2\,r_m$): the compaction function recompute
 energy density and conformal factor agrees with the input within $7\times10^{-3}\,\mathcal{C}_m$ out to
 $2r_m$ (a mesh floor near the centre; $5\times10^{-4}$, $1.3\times10^{-4}$, $3\times10^{-5}$ at $r_m$
 for $1/(Hr_m)=0.1,0.05,0.025$, $q=1$) and its maximum sits at $r_m$ within $10^{-3}$.
+
+\paragraph*{From an inflation member to a file (tested).} The path is: the reader's $\zeta$ of the
+last dump (Sec.~\ref{sec:measure}; never $\zeta_S$), box mean removed; the peak (centre and $r_m$,
+supplied by the criterion); units $H_i=a_i=1$ with the start fixed by the shortest carried wave,
+$k_{\max}/H_i=0.3$; Fourier interpolation to a file mesh $2^p$ times the root mesh with the peak moved
+to the origin; the construction above; the file (\texttt{NRCOSMO2}: 19 arrays, $\psi$, $K$, $\alpha$,
+$\hat A_{ij}$, $\tilde\gamma_{ij}$, $\rho$, $u_i$); static levels about the origin. On a $128^3$
+member of M1 at peak power $10^{-2}$ (run \texttt{orch-20261204-183906-1ab37be}; reader's $\zeta$ with
+rms 0.129 and maximum 0.74) the $256^3$ file satisfies the Hamiltonian and momentum constraints to
+$7.5\times10^{-7}$ and $2.1\times10^{-7}$ of the rms perturbation source with spectral derivatives, and
+to $6.0\times10^{-3}$ and $3.7\times10^{-3}$ with fourth-order differences ($5.0\times10^{-3}$ and
+$0.078$ for the Hamiltonian constraint on the member's own mesh, which is why the file mesh is finer
+than the member's). $E/\rho_b\in[0.987,1.006]$. A start at $1/(H_ir_m)=0.1$ instead would put the short
+waves of the map at $k/H_i$ of one to four, where the data are not the growing mode (the box-mean
+density then departs from its gradient-expansion value by 11 to 24 per cent, against 1 per cent).
+
+\paragraph*{Which compaction: a second-order ambiguity on real peaks.} For
+$R[\ee^{2\zeta}\delta]=-\ee^{-2\zeta}(4\nabla^2\zeta+2|\nabla\zeta|^2)$ on the torus, integration by
+parts gives
+\begin{equation}
+\langle R\rangle=-10\,\langle\ee^{-2\zeta}|\nabla\zeta|^2\rangle,\qquad
+\langle\ee^{2\zeta}R\rangle=-2\,\langle|\nabla\zeta|^2\rangle,\qquad
+\langle\ee^{3\zeta}R\rangle=+2\,\langle\ee^{\zeta}|\nabla\zeta|^2\rangle
+\label{eq:coll-weights}
+\end{equation}
+for the coordinate, area and proper-volume weights. A compaction built as $\tfrac23\langle\delta\rangle
+(HR)^2$-like integrals of the density therefore carries a term of order $\langle|\nabla\zeta|^2\rangle
+r^2$ whose size and sign depend on the weighting, and which is absent from the compaction built from
+the angular mean of $\zeta$. It does not depend on the start time. On the test peak of the member
+above, at its shell radius of 6.5 cells, the three constructions give $+0.107$ (angular mean of
+$\zeta$), $+0.070$ (area-weighted mean Ricci scalar, an independent code) and $-0.047$ (density and
+conformal factor averaged separately); at 27 cells the spread is of order three
+(runs \texttt{orch-20261205-002357-12a9470}, \texttt{-003...}). For a spherical profile all agree
+(check (c) above). On the slice $K=-3H$ the box-mean energy density is not $3H^2/8\pi$:
+$\langle\delta\rangle=-(5/3)\langle\ee^{-2\zeta}|\nabla\zeta|^2\rangle/H^2$, verified to one per cent.
+A criterion on lattice peaks must state its weighting, and only the evolution can say which
+construction, if any, predicts collapse: this is what the pilot measures.
 
 \paragraph*{The box is the member's own.} The members are periodic with four wavelengths of the peak
 scale per side; for a narrow peak $r_m\simeq2.74/k_p$, so $L\simeq9.2\,r_m$. The $\zeta$ map is

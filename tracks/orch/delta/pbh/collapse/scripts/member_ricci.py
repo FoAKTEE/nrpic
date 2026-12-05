@@ -40,7 +40,7 @@ res = dict(rm_box=rm_box, c_data_at_rm=float(cd[40]), c_data_area_variant_at_rm=
            max_diff_variants_1p5=float(np.abs(cd - cd_area)[rr <= 1.5].max()))
 print(json.dumps(res), flush=True)
 curves = {"rr": rr, "data": cd, "data_area": cd_area}
-for m in (128, 256, 384):
+for m in (128, 256, 320):
     zf = nm.recentre(zeta, m, x0, workers=16) if m != 128 else None
     for order in (4, 6):
         if m == 128:
