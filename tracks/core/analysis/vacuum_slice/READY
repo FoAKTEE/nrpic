@@ -38,9 +38,13 @@ tracks/core/JOURNAL-vacuum-slice.md.
    - at t*: rms H 2.1e-6 -> 1.2e-13 (32 cells), 3.4e-5 -> 4.9e-13 (64 cells); the removable
      part of M 3e-15; amplitude scalings 4.0000; order 5.99 of the solution at a fixed band;
    - evolution of the F6 deck to t = 3.2: the first-order field unchanged to 2.9e-7;
-   - with the option absent: the bytes of release core-v0.14 (75 regression items, 180
-     scalar-field files); restart exact; MeshBlock division.
-   See the READY's last section for the outcome of these three if it is filled in.
+   - with the option absent: the bytes of release core-v0.14 (75 of 75 regression items,
+     180 of 180 scalar-field files);
+   - restart exact (dump and records of cycle 20 from the restart file of cycle 10); one
+     against eight MeshBlocks bit-identical; runs with noise_kick_consistent.
+   Card: NOT TESTED. The check is entry q0184 (core-vs-card) of the shared queue; judge
+   tracks/core/analysis/vacuum_slice/vs_card.py with the twins of run
+   core-20261205-171214-23fd27e (both yardsticks made before the card run).
 
 3. What it does NOT do (read before planning a run)
    - The first-order violation of the momentum constraint of the F6 form (0.2 to 0.35 of its

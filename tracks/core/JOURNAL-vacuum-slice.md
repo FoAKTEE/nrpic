@@ -237,3 +237,63 @@ What this says about the item: on the F6 form at its amplitude the solved slice 
 nothing that a run can see after the first step; it pays where the band is resolved and
 the amplitude is larger (the published set-up of arXiv:2412.19731 by its 19 to 36 per
 cent violation of H, decision 0077 item 4: not run here).
+
+## Entry 6 (09:18): T5, T6, the twins of T7; one source change after T2 to T4
+
+Source change at 08:55, after T2 to T4 and before T5 and T6: the box means of K and chi
+inside the solve are summed over the array of the mesh, not over the MeshBlocks, so that
+the solved slice does not depend on the division of the mesh (commit 2085a7a59, the
+source of the published executables). Checked that it does not touch the earlier
+results: the rebuilt executable writes the dump of cycle 0 and both histories of the
+members S32p1 and S32i1 of run core-20261205-163835-a3403ea byte for byte (single
+MeshBlock: the two orders of summation are the same). [A debug comparison with `cmp`,
+not a registered run; the registered evidence of the division is T6 below.]
+
+- T5 HELD. R1, 75 of 75 items identical to release core-v0.14 (run
+  core-20261205-165614-2085a7a; a first run on the build before the source change was
+  stopped and is recorded as stopped, core-20261205-165236-d16c325). R2, scalar-field
+  regression 180 of 180 files identical (run core-20261205-170937-d0221ec; its first
+  start core-20261205-170628-c64c4eb failed: I gave the executable by a relative path
+  to a script that changes directory).
+- T6 HELD (run core-20261205-170738-3312c1e; the first, core-20261205-170633-633539b,
+  failed in my script: the continued member lacked the table file). The dump of cycle 20
+  and the ten records after the restart of each history are byte-identical to the
+  uninterrupted run; the solve is not repeated on a restart. One MeshBlock against
+  eight: the 20 variables of the dump of cycle 0 bit-identical. With
+  `noise_kick_consistent` the deck runs with both log lines.
+- T7 NOT RUN (cards full: five jobs of other owners in Slurm at 09:17). Before the card:
+  twins and yardsticks, run core-20261205-171214-23fd27e (20 members, the contraction-off
+  build `.work/build_cpu_vs_off`, CMAKE_CXX_FLAGS = -ffp-contract=off); dry run of the
+  judge with the contraction-off members in the card's place, run
+  core-20261205-171616-15a954f: PASS as it must (K3 at D/Y = 1 by construction), and it
+  measures that the slice of the two processor builds differs by at most 1.8e-15 (chi),
+  below the floor of clause K1. Figure `fig_vs_card.png` looked at. Queue entry q0184
+  (`core-vs-card`, priority 2, 0.3 card-hours asked, about 3 minutes needed).
+- Second reading of T3, T4 for the corrected figure label: run
+  core-20261205-171656-3231066, `t34.json` identical to the first.
+
+## Handoff (09:20), for a reader with no memory
+
+State: branch `core/vacuum-slice` (worktree `wt/core-s2`), source commit 2085a7a59,
+executables published in `/data/haiyangw/nrpic/scratch/core/exe/core_vacuum-slice/`
+(READY). Everything named in the task is done except the card run.
+
+1. PENDING: queue entry q0184 (`core-vs-card`). When it has run: close its run
+   (`harness/bin/nrpic-run finish <run id of nrpic-queue show q0184>`), then
+   `python3 tracks/core/analysis/vacuum_slice/vs_card.py OUT --card <its output
+   directory> --proc /data/haiyangw/nrpic/scratch/core/core-20261205-171214-23fd27e` as a
+   registered run; the rule and the prediction are entry 5. The dispatcher commits the
+   run's manifest on this branch in `wt/core-s2`: push it. The entry needs this worktree
+   clean and on this branch when it is dispatched.
+2. RULINGS ASKED of the orchestrator (post `vacuum-slice-result-and-rulings`): the band
+   of P2 and P3; the net momentum; and the consequence that the zero-point energy of the
+   lattice modes goes into the mean expansion.
+3. ASKED of Track E (post `vacuum-slice-what-to-check`): three independent checks.
+4. No planned run of this item needs more than 38 GB on a card (the largest test was
+   128 cells on processors). Disk written by this session: 0.57 GB + 1.6 GB + 2 GB + 1 GB
+   + 0.3 GB + small, under `scratch/core/core-20261205-16*` and `-17*` (below 10 GB:
+   `tracks/core/DISK.md` not changed).
+5. Not done, stated plainly: card run; several ranks; several fields; meshes above 128
+   cells; the set-up of arXiv:2412.19731; any of the alternatives of sections 3, 5, 6 of
+   the interface text; a release.
+Run next: harness/bin/nrpic-queue show q0184
