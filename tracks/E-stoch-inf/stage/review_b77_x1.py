@@ -8,7 +8,10 @@ the relative differences against |n|^2 (log scale; exact equality drawn at 1e-18
 import argparse
 import json
 import math
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "python"))
 
 
 def flat(d, pre=""):
