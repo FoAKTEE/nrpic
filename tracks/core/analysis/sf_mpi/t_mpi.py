@@ -19,8 +19,8 @@ scripts/mpi_run.sh (ATHENA_EXE = the --mpi build, NP = N, CPUS = 1, GPUS_PER_RAN
 which writes mpirun where the program exists and srun where it does not (Cray MPICH, NCSA
 Delta).  With mpirun the line is that of release core-v0.14, "mpirun --bind-to none -np N
 --oversubscribe <exe> -i <deck> -d <case>" (MPIRUN_EXTRA, default --oversubscribe); the
-program is --mpirun, else $MPIRUN, else mpirun on PATH, else Open MPI of this machine
-(MPIRUN_ANTA) if it exists; none of them: srun (SRUN_EXTRA, default --overcommit, so that a
+program is --mpirun, else $MPIRUN, else Open MPI of anta (MPIRUN_ANTA) if it exists, else
+mpirun on PATH; none of them: srun (SRUN_EXTRA, default --overcommit, so that a
 job of fewer tasks than N still starts N [TO VERIFY ON DELTA]).  MPI_LAUNCH chooses by hand.
 One rank (the MPI build without a launcher) and the serial builds run as before.  Logs of a
 case on N ranks: athena.log -> athena.<stamp>.log (header, athena's output, footer with the
@@ -51,8 +51,12 @@ LAUNCH_FILES = re.compile(r"^(launch\.log|athena\.\d{8}-\d{6}\.(log|gpumem\.csv|
 
 
 def find_mpirun(given=None):
-    """the mpirun program, or None (then scripts/mpi_run.sh starts the ranks with srun)"""
-    for c in (given, os.environ.get("MPIRUN"), shutil.which("mpirun"), MPIRUN_ANTA):
+    """the mpirun program, or None (then scripts/mpi_run.sh starts the ranks with srun).
+    Order: --mpirun, $MPIRUN, Open MPI of anta (the MPI the release's builds link and the
+    release's line named), mpirun on PATH.  Open MPI of anta comes before PATH because the
+    harness PATH of anta holds /usr/bin/mpirun, the system's Open MPI 4.1.2 (run
+    core-20261205-161212-0c45891 started its ranks with it: same bytes, other program)."""
+    for c in (given, os.environ.get("MPIRUN"), MPIRUN_ANTA, shutil.which("mpirun")):
         if c and (shutil.which(c) or (os.path.isfile(c) and os.access(c, os.X_OK))):
             return shutil.which(c) or c
     return None

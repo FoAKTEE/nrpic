@@ -124,11 +124,15 @@ def part_b(a, out, S):
                 "-i", deck, "-d", d]
         il = cmd_line(inner) if os.path.exists(inner) else None
         footer = [ln for ln in open(outer, errors="replace") if ln.startswith("# exit=")]
+        # the published wrapper of the release started its ranks with Open MPI of anta by path
+        prog = (il or "").split()[:1]
         r = dict(status=rc, outer_log=os.path.basename(outer), inner_log=os.path.basename(inner),
                  two_logs=os.path.basename(inner) != os.path.basename(outer),
                  outer_cmd=cmd_line(outer), inner_cmd=il, launch_as_expected=(il or "").split() == want,
+                 release_program=(prog == [t_mpi.MPIRUN_ANTA]) if os.path.exists(t_mpi.MPIRUN_ANTA) else None,
                  outer_footer=footer[-1].strip() if footer else None, compare=cmp_)
-        r["holds"] = (rc == 0 and r["two_logs"] and r["launch_as_expected"] and bool(footer)
+        r["holds"] = (rc == 0 and r["two_logs"] and r["launch_as_expected"] and r["release_program"] is not False
+                      and bool(footer)
                       and footer[-1].startswith("# exit=0")
                       and all(c["equal"] == c["of"] > 0 and not c["extra"] for c in cmp_.values()))
         ok = ok and r["holds"]
@@ -146,16 +150,19 @@ def figure(out, S):
     for name, r in S["part_a"].items():
         labels.append("t_mpi %s" % name)
         frac.append((r["equal"], r["of"], len(r["extra"])))
-        notes.append("launch line %s" % ("as expected" if r["launch_as_expected"] else "OTHER"))
+        notes.append("line %s; release's mpirun %s" % ("as expected" if r["launch_as_expected"] else "OTHER",
+                                                       "yes" if r["release_options_same"] else "NO"))
     for name, r in S["part_b"].items():
         for rn, c in r["compare"].items():
             labels.append("wrapper K_%s_r2 vs %s" % (name, rn))
             frac.append((c["equal"], c["of"], len(c["extra"])))
-            notes.append("logs %s; line %s" % ("2" if r["two_logs"] else "SHARED",
-                                               "as expected" if r["launch_as_expected"] else "OTHER"))
+            notes.append("logs %s; line %s; release's mpirun %s" % (
+                "2" if r["two_logs"] else "SHARED", "as expected" if r["launch_as_expected"] else "OTHER",
+                {True: "yes", False: "NO", None: "n/a"}[r["release_program"]]))
     n = len(labels)
-    fig, ax = plt.subplots(figsize=(6.4, 0.26 * n + 1.3))
-    fig.subplots_adjust(left=0.40, right=0.80, bottom=0.14, top=0.90)
+    fig, ax = plt.subplots(figsize=(7.2, 0.26 * n + 1.3))
+    fig.subplots_adjust(left=0.36, right=0.68, bottom=0.14, top=0.90)
+    ax.set_xlim(0, max(of for _, of, _ in frac) + 4)
     for i, (e, of, x) in enumerate(frac):
         good = e == of and x == 0 and of > 0
         ax.barh(i, of, color=fs.PAL["red"], alpha=0.35, height=0.7)
@@ -196,11 +203,13 @@ def main():
         json.dump(S, f, indent=1, default=str)
         f.write("\n")
     for name, r in S["part_a"].items():
-        print("A %-12s status %d  %d/%d files = release, extra %s, deck text same %s, line as expected %s"
-              % (name, r["status"], r["equal"], r["of"], r["extra"], r["same_deck_text"], r["launch_as_expected"]))
+        print("A %-12s status %d  %d/%d files = release, extra %s, deck text same %s, line as expected %s, "
+              "release's mpirun and options %s" % (name, r["status"], r["equal"], r["of"], r["extra"],
+                                                   r["same_deck_text"], r["launch_as_expected"],
+                                                   r["release_options_same"]))
     for name, r in S["part_b"].items():
-        print("B K_%s_r2  status %d  two logs %s  line as expected %s  footer %s" %
-              (name, r["status"], r["two_logs"], r["launch_as_expected"], r["outer_footer"]))
+        print("B K_%s_r2  status %d  two logs %s  line as expected %s  release's mpirun %s  footer %s" %
+              (name, r["status"], r["two_logs"], r["launch_as_expected"], r["release_program"], r["outer_footer"]))
         for rn, c in r["compare"].items():
             print("    vs %-18s %d/%d files, differ %s, extra %s" % (rn, c["equal"], c["of"],
                                                                     c["differ_or_missing"], c["extra"]))

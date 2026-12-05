@@ -64,3 +64,13 @@ sums in another order the a-priori bound of decision 0086 item 2.
      dump_magnitudes, NRSFDMP1, the guard's record (rank 0's counts), a restart on the signal.
    - noise_kick_consistent, noise_mode_eq = mesh, noise_level = 2, refined meshes on several ranks: they stop.
    - athena_gpu (no MPI) and athena_cpu_omp: run in no test of this release.
+
+Added after publication (batch 77, 2026-12-05; this paragraph is in the tracked copy only, the published READY in
+scratch/core/exe/core_nrpic_v14/ and every file there are unchanged)
+   - The rank tools start their ranks through scripts/mpi_run.sh (decision 0089 item 2): the new form of the wrapper
+     is tracks/core/analysis/sf_mpi/athena_gpu_ranks.sh (several ranks: mpirun where it exists, with the release's
+     line "--bind-to none -np N --map-by :OVERSUBSCRIBE" and no per-rank binding; srun where it does not; the card
+     build from SFMPI_EXE, default this directory's athena_gpu_mpi). The copy athena_gpu_ranks.sh in this directory
+     is the published form and still calls Open MPI's mpirun by its path; use the tracked form on another machine.
+     tracks/core/analysis/sf_mpi/t_mpi.py starts its N-rank cases the same way.
+   - Test (processors; journal batch 77): run core-20261205-161212-0c45891, tracks/core/analysis/sf_mpi/mpi_run_bytes.py.

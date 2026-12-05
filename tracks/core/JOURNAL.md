@@ -5635,3 +5635,33 @@ whose sha256 equal those of the rc builds the release's rank tests ran, `release
   task), the srun form (no srun here), a job's environment (NRPIC_SCRIPTS is set by hand as gpu_batch.sh sets it).
 - Cost: about 6 minutes on 4 cores (release case times 62 s on 2 ranks and 31 s on 4); disk about 0.3 GB (the
   release's case directories hold dumps of 1 to 10 MB). One figure, looked at.
+
+### Step 2 (08:12 to 08:22 PST): outcome of MB, run core-20261205-161212-0c45891 (4 cores, 10 min, 0.19 GB)
+
+`TEST FAIL`, and the failure is mine, in the launcher choice, not in the bytes:
+- **Bytes: held.** A: all eight 2- and 4-rank cases ended with status 0 and wrote every output file of the release's
+  case with the same bytes, 8 of 8 each (my count "9 files per case" was wrong: 8, i.e. 3 dumps, 3 `.modes`, `.sf.hst`,
+  `.sf.con.hst`), no further output file, deck text identical. B: the wrapper on 2 ranks wrote the bytes of the card
+  check's processor twins (SR1 8/8, US0 8/8, UT0 12/12) and, for SR1 and US0, of the release's byte-group cases
+  (8/8 each); two logs with different names in every run, the outer ending `# exit=0`.
+- **The line: refuted.** Under `nrpic-run` the PATH (machine file of anta) holds `/usr/bin/mpirun`, the system's Open
+  MPI 4.1.2 (`/etc/alternatives/mpirun -> orterun`), not Open MPI 5.0.1 (`/home/emost/codes/openmpi/bin/mpirun`) that
+  the release's builds link (`ldd athena_cpu_mpi`: `libmpi.so.40 => /home/emost/codes/openmpi/lib/`) and that the
+  release's line named. My rule put "mpirun on PATH" before Open MPI of anta, so both tools started their ranks with
+  `/usr/bin/mpirun`. The 4.1.2 launcher did start 4 real ranks of the 5.0.1 build (log: "Number of parallel ranks =
+  4", 2 MeshBlocks each) and the bytes are the release's, but it is not the release's program: the check "the
+  release's words in another order" failed in all eight A cases, as it should. Not a cause named for anything else.
+- Side observation: `_athena_job.sh` writes an `athena.<stamp>.gpumem.csv` even where no card is visible (the NVML
+  error text lands in the baseline field); the comparison leaves these files out by name, as planned.
+- Figure `fig_mpi_run_bytes.png` (looked at): every bar full; it did not show the program check, so the figure script
+  now prints "release's mpirun yes/NO" per row and gives the last label room.
+
+### Step 3 (08:24 PST): the fix, and the prediction for MB2 before it runs
+
+Fix: the program is `--mpirun`, else `$MPIRUN`, else Open MPI of anta when it exists, else mpirun on PATH (t_mpi.py
+`find_mpirun`; the wrapper the same); `mpi_run_bytes.py` also checks in B that the inner line names Open MPI of anta.
+MB2, the same test, same executables, 4 cores. PREDICTION: as MB in every point, now with the release's program:
+A 8 of 8 cases, 8 of 8 files each, line `/home/emost/codes/openmpi/bin/mpirun --bind-to none -np N --oversubscribe
+<exe> -i <deck> -d <case>` (the release's six words before the executable, reordered); B SR1 8/8 (+8/8), US0 8/8
+(+8/8), UT0 12/12, inner line with Open MPI of anta and `--map-by :OVERSUBSCRIBE`; `TEST PASS`. Refuted by any file
+differing, missing or extra, any other program or word, any status other than 0.

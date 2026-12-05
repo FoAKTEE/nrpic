@@ -8,7 +8,7 @@
 # Several ranks start through scripts/mpi_run.sh (batch 77, decision 0089 item 2; the form
 # published with release core-v0.14 in scratch/core/exe/core_nrpic_v14/ called Open MPI's
 # mpirun by its path):
-#   - mpirun where the program exists (MPIRUN, else mpirun on PATH, else Open MPI of anta):
+#   - mpirun where the program exists (MPIRUN, else Open MPI of anta, else mpirun on PATH):
 #     GPUS_PER_RANK=0 and MPIRUN_EXTRA="--map-by :OVERSUBSCRIBE", so the line is the release's
 #     "mpirun --bind-to none -np N --map-by :OVERSUBSCRIBE <exe> -i <deck> -d <run> ..."; no
 #     per-rank binding: every rank sees the job's card, as before;
@@ -52,12 +52,15 @@ SCRIPTS=${NRPIC_SCRIPTS:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../script
 [[ -x $SCRIPTS/mpi_run.sh ]] || {
   echo "athena_gpu_ranks.sh: no scripts/mpi_run.sh under '$SCRIPTS' (set NRPIC_SCRIPTS)" >&2; exit 2; }
 
-# the launcher, by the rule of mpi_run.sh, with Open MPI of anta when mpirun is not on PATH
+# the launcher, by the rule of mpi_run.sh; the program: MPIRUN, else Open MPI of anta (the MPI
+# the release's builds link; the harness PATH of anta finds the system's Open MPI 4.1.2 in /usr/bin
+# first, run core-20261205-161212-0c45891), else mpirun on PATH
 if [[ -z ${MPI_LAUNCH:-} ]]; then
   if [[ -z ${MPIRUN:-} ]]; then
-    MPIRUN=$(command -v mpirun 2>/dev/null || true)
-    if [[ -z $MPIRUN && -x /home/emost/codes/openmpi/bin/mpirun ]]; then
+    if [[ -x /home/emost/codes/openmpi/bin/mpirun ]]; then
       MPIRUN=/home/emost/codes/openmpi/bin/mpirun
+    else
+      MPIRUN=$(command -v mpirun 2>/dev/null || true)
     fi
   fi
   if [[ -n ${MPIRUN:-} ]] && command -v "$MPIRUN" >/dev/null 2>&1; then MPI_LAUNCH=mpirun; else MPI_LAUNCH=srun; fi
