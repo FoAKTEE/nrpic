@@ -231,3 +231,31 @@ started. What follows is algebra, labelled [DERIVED]; numbers quoted are those o
    d log10 beta / d ln c_c = -19 (R3) and -31 (R0) at 1e-2 (TH-2): +1.0 / -1.2 decades for R3; +3.9 / at
    least -7.0 decades for R0. This is before any lattice effect and is the floor of what a compaction
    criterion can say for this spectrum without a collapse run.
+
+## Entry 4 (2026-12-04 18:33 CST): runs B and C started; predictions for run D (before it)
+
+Lane back at 18:23. Debug pass (unregistered, NOT a result; 4 members of each set on 4 cores) to exercise
+`run_members.py`, which had never been executed. What I saw in it and cannot unsee: TH-2's first four members
+come out equal to its file to 5 digits; the four screened members of stratum 8 that were drawn have my
+nu_max equal to the strata file's `s_full` to 1e-6, X = 0.84 to 0.90, rbar = 0.45 to 0.65, and
+lambda_c(A2 on |n| <= 8) = 0.84 to 0.87. Run B: `orch-20261205-002631-c2f7193` (exit 0); run C started 18:30.
+Their outcomes: next entry, from the registered analysis run.
+
+Run D: the screened members of `screen/results/strata_m1_p1e-2.list`, strata 5 to 8 (4 x 32 seeds, full
+s = 4.76 to 7.38), the code's own Gaussian draw (`weights.draws_twin`, sign -1) through the map (R3), the
+global maximum of Cbar_l[zeta] over centre and radius, every candidate's lambda_c. Predictions:
+- **P-CR-11 (the field is the member's).** My max_x Cbar_l,G(x; r_0)/sigma equals `s_full` of the strata file
+  to 1e-5 for all 128. Refuted otherwise (then nothing below is about the listed members).
+- **P-CR-12 (the peak's own scale).** rbar k_p between 1.7 and 3.1 with a median BELOW the screening radius
+  (r_0 k_p = 2.89; the maximum over r of an unconditioned draw picks smaller radii); X/(sigma s_full)
+  between 1.05 and 1.55 (the map and the maximum over r). No trapped cell (zeta_g >= 2) in any member.
+- **P-CR-13 (who collapses).** Members with lambda_c <= 1, by stratum (5, 6, 7, 8), of 32 each:
+  L1 with the R3 mean-profile constant (X >= 0.7558): 0-10, 8-24, 24-32, 30-32.
+  A2 on the |n| <= 8 profile: 0-6, 4-18, 18-30, 28-32.
+  L1 with the Gaussian constant 0.883: 0, 0-3, 1-10, 6-20.
+  Type II on the |n| <= 8 profile: 0 to 2 in all.
+- **P-CR-14 (the ambiguous range).** Members on which the four candidates A2(|n|<=8), B(|n|<=8), L1(0.7558),
+  Z(R3 mean-profile constant) do not all agree: between 15 and 50 of 128, most of them in strata 6 and 7.
+  Member-to-member scatter of ln[lambda_c(A2,8)/lambda_c(L1)]: 2 to 6 per cent; of ln[lambda_c(Z)/
+  lambda_c(L1)]: 4 to 12 per cent. Refuted if fewer than 8 are ambiguous (then the list for C1 cannot
+  discriminate and must be built differently).
