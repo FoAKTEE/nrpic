@@ -455,3 +455,195 @@ HOLD. The three files written again have the checksums of the first run (fc6a1c5
 4f6eb725...). Below threshold from the 256^3 file: finest level at the centre 2.2e-3 (Hamiltonian),
 4.5e-4 (momentum); level 2: 2.7e-5 at the centre, 2.0e-5 at r_m. Checksums of all four F6 files:
 `c1_inputs/SHA256SUMS.f6`. The files to use are those of this run directory.
+
+## 2026-12-04 12:36 CST, entry 11: the collapse is the main line; path from an NR member to radiation-era data; predictions
+
+Coordinator: branch merged (delta/port feb0c2804); the three corrections went to the C1 builder, C1.2 now
+takes a file mesh 2^p x root; the user's decision (DESIGN 15 item 7): the NR result of the paper is the
+collapse of NR peaks with their environment; C2 is being built now. My six step logs in scratch/orch
+(collapse_a2, p3, p4, c1a, c1b, c1c .log), my own temporary files, deleted at the coordinator's word.
+Tasks: (1) V2 plan and inputs, (2) the path member -> NRCOSMO2 and its test on an existing M1 member,
+(3) the pilot specification, then section 09. Up to 16 cores per step.
+
+### The path (module `nr_member_id.py`)
+
+1. Last dump of the member (N_f): chi, K, phi, Pi. zeta = the READER's map of DESIGN (2.1),
+   -(1/2) ln chi + Delta N(phi, Pi/H_loc), through `th1/th1_reduce.full_reader` (Track E's table of the
+   homogeneous map); never zeta_S. Box mean removed (it is a constant rescaling of a).
+2. Peak list by `analysis/peaks.find_peaks` on the reader's zeta (for the test: the peak with the largest
+   Cbar_l; in production the criterion agent's choice is passed in as centre and r_m).
+3. The whole periodic box is kept. Units of the radiation run: H_i = 1, a_i = 1, so the box is
+   L = (L/r_m)/x_m with x_m = 1/(H_i r_m).
+4. Fourier interpolation of zeta to the file mesh 2^p x root, with a phase shift that puts the peak at the
+   origin of [-L/2, L/2)^3 (a cell corner on every level), then `radiation_id(..., order = "full")` and
+   `nrcosmo2.write_data`.
+5. Static levels nested about the origin, in units of r_m (deck written per peak).
+
+Assumption carried by step 1 to 3, stated for the paper: zeta is conserved from N_f to the radiation era
+on the scales of the box (all of them far outside the Hubble radius between the two), with an
+instantaneous transition to p = rho/3; the transfer through reheating is not computed.
+
+**A conflict with the instruction "at 1/(H r_m) = 0.1", to be reported.** The data are the growing mode
+only for wavelengths outside the Hubble radius at the start (error (4/15)(k/H)^2 in the momentum, entry 5).
+The map of a member carries modes to n_max = 32 with L about 9 r_m, so k_max r_m is about 22 and at
+x_m = 0.1 the shortest modes have k/H = 2.2: inside the Hubble radius, where (C.1) to (C.5) are not a
+solution of anything (the constraints still hold; the data are simply not what the inflation member
+evolves into). The start must satisfy k_max/H <= 0.3, x_m = 0.3/(k_max r_m), about 0.014 (README 3.4 of
+the scoping said this). In the conformal-time gauge the earlier start costs 0.086 r_m of conformal time
+out of 5. The module takes x_kmax (default 0.3) and derives x_m; the test below runs both.
+
+### Predictions (run: member p1e-2_n128 of orch-20261204-135738-3535433, last dump)
+
+- **P-M1.** Reader's zeta: rms between 0.125 and 0.17 (zeta_1 gave 0.129; the reader departs by a third of
+  sigma at the tail, not in the rms), maximum between 0.6 and 1.1; fraction of the variance above n = 32
+  between 1e-7 and 1e-2 (the map is non-linear, so the field is no longer band limited).
+- **P-M2 (constraints, spectral checker, start k_max/H = 0.3, k_max at n = 32).** File mesh 256^3: both
+  residuals below 1e-3; native 128^3: Hamiltonian between 2e-3 and 5e-2. Fourth-order differences on
+  256^3: below 0.02 (8 cells per shortest carried wave; 192^3 gave 0.018 at 6).
+- **P-M3 (compaction).** About the test peak, C(r) rebuilt from the data's energy density and conformal
+  factor agrees with the reader's C(r) = C_l - (3/8) C_l^2 from the angular mean of zeta within 0.02 of
+  its maximum out to 1.5 r_m, and the position of the maximum within 2 per cent.
+- **P-M4 (the late start as instructed, x_m = 0.1).** E stays positive, but the density contrast of the
+  data is no longer small: max |E/rho_b - 1| above 0.3, against below 0.03 for the early start; and
+  C(r) of P-M3 still agrees within 0.05 near r_m (the compaction is an integral over the large scale and
+  does not show the problem; the density field does).
+- **P-M5.** The file is deterministic: writing it twice gives the same sha256.
+
+## 2026-12-04 12:40 CST, entry 12: V2 inputs, predictions (before the run)
+
+`scripts/make_v2_inputs.py`: the threshold table of the family at q = 0.5, 0.75, 1, 1.5, 2, 3, 5, 10
+(the formula of `analysis/threshold.py`), and the first bracket of the bisection as 256^3 files
+(q = 1 and 3 at C_m = 0.95 and 1.05 delta_c; r_m = 10, box 92).
+
+- **P-V1.** delta_c: 0.475 +- 0.005 (q = 0.75), 0.515 +- 0.01 (1.5), 0.53 +- 0.01 (2), 0.575 +- 0.01
+  (5), 0.60 +- 0.015 (10); the areal average at each is 0.4 to 1e-8 (the identity of entry 4 holds for
+  every q, not only the three checked).
+- **P-V2.** Finest-level Hamiltonian residual at the centre from the 256^3 file (as entry 10): q = 1 at
+  1.05 delta_c between 1e-3 and 5.6e-3 (less steep than 1.2 delta_c, which gave 5.6e-3); q = 3 at
+  1.05 delta_c (C_m = 0.581, close to the 2/3 limit) between 2e-3 and 3e-2.
+
+## 2026-12-04 18:02 CST, entry 13: outcome of the member test (P-M1 to P-M5); one large failure and its reading; P-M6
+
+(The session was stopped by an account limit between the run and this entry; worktree and run were intact.)
+Run orch-20261204-183906-1ab37be (16 cores, 28 min, of which 12 in the peak finder with every candidate
+characterised: 118 peaks kept, 5578 edge maxima, 10832 removed by cloud-in-cloud; code at 62ecb9ffe).
+Test peak: the largest Cbar_l (0.269), at x = (3.23, -0.43, 11.05) cells; the finder's r_m (maximum of the
+averaged linear compaction) is 0.2147 of the box, its innermost shell maximum of C_l is at 0.0506 of the
+box (6.5 cells), and the script took the SHELL radius as r_m: box = 19.7 r_m, k_max r_m = 10.2, early start
+at 1/(H r_m) = 0.0295. (Which radius is "the" r_m of a lattice peak is the criterion agent's question; the
+path takes it as an input.)
+
+| Clause | Outcome |
+|---|---|
+| P-M1 reader's zeta | HOLDS: rms 0.1294 (zeta_1: 0.1286; rms difference 0.0059), maximum 0.736 (zeta_1: 0.618), minimum -0.481; variance above n = 32: 3.1e-5, above 48: 8e-7. (Above n = 16: 9.4 per cent; above 8: 28 per cent: the spectrum of the member is broad.) |
+| P-M2 256^3 below 1e-3 | HOLDS by three orders: 7.5e-7 (Hamiltonian), 2.1e-7 (momentum); worst point 4e-5. |
+| P-M2 native 128^3 between 2e-3 and 5e-2 | HOLDS: 5.0e-3 (momentum 1.0e-3). |
+| P-M2 fourth-order on 256^3 below 0.02 | HOLDS: 6.0e-3 and 3.7e-3 (native 128^3: 0.078 and 0.050, as for zeta_1). |
+| P-M3 C(r) of the data against the reader's C(r) within 0.02 of the maximum | **FAILS, grossly**: the data give C(r_m) = -0.047 where the reader's formula gives +0.107; largest difference 3.5 times the reader's maximum inside 1.5 r_m. The maximum sits at 0.964 r_m against 1.000. |
+| P-M4 late start: max contrast above 0.3 | **FAILS**: E/rho_b within [0.883, 1.067] at 1/(H r_m) = 0.1 (k_max/H = 1.02 with this small r_m, not 2.2); the early start gives [0.987, 1.006] (holds). Constraints equally good (8e-7). |
+| P-M5 deterministic | HOLDS: the 256^3 file written twice has the same sha256 (a98fd9d3...). |
+
+So the path works as a constraint solver on a real member: 256^3 data from a 128^3 member satisfy both
+constraints to better than 1e-6 of the perturbation source, and to 6e-3 as a fourth-order code sees them.
+
+**Reading of the P-M3 failure (to be tested, P-M6).** The two compactions are different objects on a
+non-spherical field. The reader's C(r) = C_l - (3/8) C_l^2 is built from the ANGULAR MEAN of zeta. The
+data's is the mass excess, (2 H^2/R) Int delta R^2 dR with delta = R[gamma]/(6 H^2): the angular mean of
+the full non-linear curvature. They agree for a spherical zeta (check (c), entry 7). For a general zeta,
+by parts,
+
+    <delta> H^2 = -(1/3) <e^(-2 zeta)(2 lap zeta + |grad zeta|^2)> = -(5/3) <e^(-2 zeta) |grad zeta|^2>  < 0
+
+over the box: the constant-mean-curvature slice K = -3H of a box with fluctuations has mean density
+BELOW 3 H^2/(8 pi) (negative mean curvature), and in the compaction this enters as (2/3) <delta> (H R)^2,
+which does not depend on the start time and grows as r^2. With sigma = 0.13 and a broad spectrum,
+<|grad zeta|^2> r_m^2 is of order 0.1: the size of the failure. Not a defect of the writer, and not
+small: it is the second-order gradient energy of the short modes, which the angular-mean formula drops.
+It matters for the paper: (i) the criterion variable on NR peaks must say which compaction it is;
+(ii) the collapse run does not care, it evolves the full data; (iii) rho_b of the file is 3 H^2/(8 pi)
+while the box mean of E is lower, which is correct general relativity for K = -3H, but any diagnostic
+"relative to the background" in the run must use the box mean at that time.
+
+**P-M6 (before the run; `scripts/member_compaction.py`, native 128^3 only, peak and radii from the JSON
+of the first run, no peak finder).**
+- (a) Box mean of the data's delta equals -(5/3) <e^(-2 zeta)|grad zeta|^2>/H^2 (spectral gradient of
+  the same zeta) within 2 per cent, at both starts.
+- (b) An independent code, `analysis/ricci_compaction.compaction_ricci` on gamma = e^(2 zeta) delta
+  of the reader's zeta (finite differences of order 4, proper areas, spheres by spline interpolation),
+  gives the data's C(r) within 0.02 (absolute) out to 1.5 r_m for the early start. This is the
+  validation of the path that P-M3 was meant to be.
+- (c) After removing the uniform term (2/3) <delta> (H R)^2 the data's C(r_m) differs from the reader's
+  angular-mean value by less than 0.05 in magnitude (what is left is the difference between the gradient
+  energy inside the ball and its box mean).
+- (d) The same three statements with r_m = the finder's 0.2147 of the box (radius 27 cells): (a)
+  unchanged; (b) within 0.05 out to 1.2 r_m; (c) the uniform term alone is larger than 1 in magnitude
+  at that radius (the compaction relative to 3H^2/8 pi is meaningless there), and after removing it the
+  two agree within 0.1.
+
+## 2026-12-04 18:37 CST, entry 14: outcome of P-M6 and of the V2 inputs (P-V1, P-V2); prediction P-M7
+
+Runs orch-20261205-002357-12a9470 (P-M6) and orch-20261205-002626-1df20ae (V2 inputs); code at 9012b2c2e.
+
+| Clause | Outcome |
+|---|---|
+| P-M6 (a) box mean of delta = -(5/3)<e^(-2 zeta)|grad zeta|^2>/H^2 within 2 per cent | HOLDS for the early starts (ratio 0.990: -2.224e-4 against -2.247e-4). **FAILS for the late starts** (0.887 at k_max/H = 1.02, 0.758 at 4.3): the O(x^2) terms of the data are not small there, which is the point of starting early. |
+| P-M6 (b) the independent geometric compaction within 0.02 of the data's | **FAILS**: at r_m (shell radius, 6.5 cells) the data give -0.047, `compaction_ricci` on the native 128^3 mesh +0.070, the angular-mean formula +0.107; largest difference inside 1.5 r_m 0.30. |
+| P-M6 (c) data minus the uniform term within 0.05 of the reader's value at r_m | **FAILS narrowly**: +0.057 (uniform term -0.211, data minus it +0.164, reader +0.107). |
+| P-M6 (d) finder's radius (27 cells): uniform term above 1 in magnitude | HOLDS: -2.91. After removing it agreement within 0.1: **FAILS**, 0.147. Geometric against data: 3.1 inside 1.2 r_m (the geometric value at r_m is -0.32, the data's -2.58). |
+| P-V1 delta_c(q) | 0.474732 (q = 0.75), 0.511720 (1.5), 0.528745 (2), 0.582426 (5): HOLD. q = 10: 0.615195 against 0.60 +- 0.015: **FAILS by 2e-4**. Areal average 0.4 at all eight q to better than 1e-9: HOLDS. |
+| P-V2 finest-level residual from the 256^3 file | q = 1 at 1.05 delta_c: 3.6e-3 (HOLDS); at 0.95: 2.9e-3. q = 3 at 1.05: 1.1e-3 Hamiltonian, **below my range** (2e-3 to 3e-2: failed on the good side), momentum 4.9e-3; at 0.95: 7.9e-4 and 5.8e-3. Level 2: 5e-5 to 7e-5 (q = 1), 1e-5 (q = 3). |
+
+P-M6 (b) is not understood yet. Mean Ricci scalar of the native mesh with fourth-order differences: -587.6
+(box units) against -10 <e^(-2 zeta)|grad zeta|^2> = -605.6 spectrally: 3 per cent low, so the uniform
+terms of the two codes agree (-0.207 and -0.211) and the disagreement of 0.12 is in the fluctuating part.
+Candidates: (1) `compaction_ricci` differentiates and spline-interpolates a field whose shortest waves
+have 4 cells (the fourth-order residual of the data on this mesh is 8 per cent, entry 6), and the mean of
+R over a sphere of radius 6.5 cells is a small remainder of a large fluctuating field; (2) my areal radius
+uses the angular mean of zeta, the other code the proper area; (3) an error in one of the two.
+
+**P-M7 (before the run).** `compaction_ricci` on the same zeta Fourier-interpolated to 256^3 (8 cells
+per shortest wave) and to 384^3 (run at 320^3: the lane could not give the memory for 384^3; changed before the run), orders 4 and 6, about the same peak, against the data's C(r) on 128^3
+(exact spectral angular means). If (1) is the cause the geometric value at the shell radius moves from
++0.070 towards the data's -0.047 and is within 0.03 of it at 384^3 with order 6, and the largest
+difference inside 1.5 r_m falls below 0.05. If it stays near +0.07, the cause is (2) or (3) and my
+compaction-from-data is suspect on non-spherical fields; the constraint checks do not depend on it.
+
+**18:38 CST, while P-M7 runs (its result not yet read): the figure of P-M6 points to cause (2), a weighting,
+not to resolution.** `fig/fig_member_compaction.png` (looked at): at both radii the geometric curve is
+the reader's curve plus about ONE FIFTH of the uniform term of the data (shell radius: 0.107 - 0.2 x 0.211
+= 0.065 against 0.070; finder's radius: 0.189 - 0.2 x 2.91 = -0.39 against -0.32). By parts, for
+R[e^(2 zeta) delta] = -e^(-2 zeta)(4 lap zeta + 2 |grad zeta|^2) on the torus:
+
+    coordinate mean   <R>            = -10 <e^(-2 zeta) |grad zeta|^2>     (my compaction-from-data: angular means of delta and of zeta taken separately)
+    area weight       <e^(2 zeta) R> =  -2 <|grad zeta|^2>                 (`compaction_ricci`: area-weighted mean on spheres, DESIGN (2.5))
+    volume weight     <e^(3 zeta) R> =  +2 <e^(zeta) |grad zeta|^2>        (proper-volume integral of the density excess)
+
+The three second-order terms are in the ratio -10 : -2 : +2. They differ because the curvature and the
+conformal factor are correlated on the short scales (R is about 4 k^2 zeta), so the mean of a product is
+not the product of means; in spherical symmetry about the centre there is nothing to correlate and all
+agree (check (c)). So: neither code is wrong, my `compaction_from_data` is the wrong comparator on a
+non-spherical field (it drops the correlation), and the prediction of P-M7 as written (resolution brings
+the geometric value to the data's) should FAIL: I now expect the geometric value at the shell radius to
+stay within 0.03 of +0.07 at 256^3 and 384^3. What P-M7 still tests: the recentring (native mesh about the
+sub-cell centre against the interpolated mesh about its origin must give the same geometric curve).
+
+**18:41 CST.** The first launch of P-M7 never started: the step asked for 96 GB of a lane holding 120 GB with
+other agents on it and waited; I stopped my own srun after 3 minutes (no run was registered). Relaunched
+with 56 GB and the largest mesh 320^3 instead of 384^3; the prediction and the later note stand with 320
+in place of 384.
+
+## 2026-12-04 18:49 CST, entry 15: outcome of P-M7
+
+Run orch-20261205-004204-f47a5ad (16 cores; code at 6da69ddcf).
+
+| Clause | Outcome |
+|---|---|
+| P-M7 as written: with resolution the geometric value moves to the data's (-0.047) | **FAILS**: +0.0700 (128^3, order 4), +0.0720 (128^3, order 6), +0.0723 and +0.0724 (256^3), +0.0723 and +0.0724 (320^3). Largest difference from the data's curve inside 1.5 r_m: 0.30 at every resolution. Resolution is not the cause. |
+| The later note: it stays within 0.03 of +0.07 | HOLDS (0.0724, converged to 1e-4). |
+| Recentring | Verified: the native mesh about the sub-cell centre and the interpolated meshes about their origin agree to 4e-4 (the fourth-order error of the native mesh); the mean Ricci scalar converges to -605.6 = -10 <e^(-2 zeta)|grad zeta|^2> (spectral: -605.62). |
+| Areal radius in my compaction (angular mean of zeta against <e^(2 zeta)>) | Changes the data's curve by at most 0.011: not the cause either. |
+
+Conclusion: the weighting identities of the note are the explanation (coordinate, area, proper-volume
+means of the curvature differ at second order as -10 : -2 : +2). `compaction_from_data` is correct for
+spherical profiles and is NOT a comparator for the reader on a member; the comparator that tests the path
+is the geometric compaction of the same field before and after recentring, which agrees to 4e-4.
