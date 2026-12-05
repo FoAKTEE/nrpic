@@ -388,3 +388,78 @@ at k is within 1 per cent of the table at the code's time for 0.1 <= k/(aH) <= 3
 cent (0.65 from the mesh, measured at the code's scale factor in the run at the full step, plus the
 background's lag of 0.06 per cent at a = 60). phi within 4e-3 of the table (units of zeta). Refuted
 above 1 per cent.
+
+## 2026-12-04 18:58 CST, entry 10: outcomes of F3, of the F6 start, of the damping run; yardsticks; card tasks
+
+**F3** (run orch-20261205-002559-1f56840; second analysis orch-20261205-005147-1a3e5c9, figure f3.png
+looked at: the code's contrast follows the table's rise to the maximum at k/(aH) = 4.75 and sits
+slightly above it, the 32-cell curves more than the 64-cell one; the error curves reach a plateau by
+k/(aH) = 0.3 and stay there, 2 per cent at 32 cells and 0.3 to 0.7 per cent at 64; the 64-cell error
+at the code's time climbs to 2 per cent after k/(aH) = 4 while the same error at the code's scale
+factor does not; the history norm of the Hamiltonian is the same curve for 32 and 64 cells and a
+factor 8 lower at half the step; harmonics 2 to 8 are 1e-3 of the fundamental in every run, with a
+sign change near k/(aH) = 1.8; the sine part is 1e-11.) Files cut to 8 cells across the wave: exactly
+uniform in y and z (deviation 0).
+
+| Clause | Outcome |
+|---|---|
+| P-F3a, ratios on the initial slice | HOLDS. nghost 3: Hamiltonian 1.1639e-10 to 7.293e-12 (15.96), momentum 9.688e-13 to 6.071e-14 (15.96). nghost 4: 7.240e-13 to 1.212e-14 (59.7; momentum 35.5, at rounding). |
+| P-F3a, absolute values within a factor 3 of mine | **FAILS, by my arithmetic**: I multiplied the collapse agent's relative numbers by 16 pi rho_b = 6 too much. With their normalisation (rms of delta, 1.178e-6) the fourth-order values agree with theirs to three digits (1.162e-10 and 7.29e-12 predicted from their 9.863e-5 and 6.186e-6); the sixth-order ones are 0.76 and 0.81 of theirs (another sixth-order stencil for second derivatives). The momentum residual being this small also fixes the sign and convention of u_i and of Ahat_ij. |
+| P-F3a', finer file | nghost 3: HOLDS (1.16396e-10 against 1.16388e-10). nghost 4: **FAILS on the low side**: 8.04e-13 against 7.24e-13, a factor 1.11 where I said 1.5 to 6. The interpolation acts on psi and rho alike, so the linear constraint survives it; my estimate treated the two errors as independent. |
+| P-F3b, contrast within 1 per cent for 0.1 <= k/(aH) <= 6 | **FAILS as run.** Largest deviation at the code's time: 4.8 per cent (32 cells), 3.6 (32 cells, half step), 2.2 (64 cells). At the code's own scale factor: 2.7, 3.3, 0.71 per cent. |
+| P-F3c, phi within 1e-3; -9.2e-3 at 0.3 | The relative change at k/(aH) = 0.30 is -9.36e-3 (32), -9.33e-3 (64) against the table's -9.33e-3: HOLDS, and the draft's relative reading is refuted as foretold. "Within 1e-3 throughout" **FAILS** beyond k/(aH) = 1: 8e-3 (32 cells), 3.8e-4 up to 3 and 2e-2 at 6 (64 cells, the background's lag). |
+| P-F3d, half step changes less than 1e-3, 64 against 32 less than 2e-3 | **FAILS**: 1.9e-2 and 2.5e-2. |
+| P-F3e, history norm set by the step | HOLDS: largest value 5.3639e-6 for 32 and for 64 cells (equal to six digits), 6.680e-7 at half the step (8.03). |
+
+Two causes, separated by the second analysis:
+1. **The background at H_0 dt = 0.039.** The scale factor of the run is 1.19 per cent behind 1 + t at
+   a = 120 (0.146 per cent at half the step, ratio 8.1): F1's growing lag at a larger step. I chose the
+   step before F1 had shown that the lag grows with a. Comparing at the code's own scale factor removes
+   it.
+2. **The wave itself converges at second order.** At the code's scale factor the error falls from 0.79,
+   1.7, 2.3, 2.7 per cent (32 cells; in k/(aH) below 0.3, 0.3 to 1, 1 to 3, 3 to 6) to 0.20, 0.42, 0.65,
+   0.71 per cent (64 cells): factors 4.0, 4.0, 3.6, 3.8. The constraints of the initial slice converge
+   at the order of the differences; the fluid and its coupling to the metric do not (the module takes
+   cell averages for point values and averages the metric to the faces). The error is there from the
+   first time units and is not a phase drift.
+So the request's resolution rule (8 to 12 points per shortest wavelength) holds for the metric and not
+for the fluid: 1 per cent on the contrast through re-entry needs about 64 cells per wavelength, and
+about 45 for 2 per cent. For the F6 deck, r_m/28 at r_m is on the safe side of that for a profile
+whose wavelength is about 2 r_m.
+
+**P-F6s (start of the F6 deck).** First run orch-20261205-004458-9d282e7: KILLED for memory at 48 GB.
+The proposed regions (half widths 22.9, 17.15, 8.525, 4.2125) give 1856 MeshBlocks of 16^3, not 687:
+they cut through MeshBlocks, AthenaK refines every block a region touches and then the neighbours for
+the 2:1 rule. (687 blocks times 16^3 is 2.8e6 cells, which is what the same regions give with
+MeshBlocks of 8^3, 5496 of them.) At about 150 doubles per cell with ghosts that is 31 GB: too much for
+a 40 GB card with the file on it. I changed my copy of the deck to regions that are the inner
+2 x 2 x 2 MeshBlocks of the level above (half widths 23, 11.5, 5.75, 2.875): 288 MeshBlocks, 1.18e6
+cells, finest spacing r_m/111 inside 0.29 r_m (the proposal wanted 0.43 r_m).
+Second run orch-20261205-005011-c3a5340, 4 ranks, two steps: **HOLDS.** 288 MeshBlocks with both files.
+Hamiltonian rms of the history at cycle 0: 5.15e-4 (64^3 file) against 1.54e-5 (256^3 file), a factor
+33. Along the x axis per level (64^3 / 256^3 file): root 6.0e-4 / 5.7e-9; level 1 4.2e-4 / 1.6e-8;
+level 2 8.5e-4 / 4.1e-9; level 3 3.0e-3 / 8.6e-6; level 4 5.0e-3 to 6.3e-3 / 4.4e-4 to 5.5e-4 (factor
+11). In the collapse agent's normalisation the finest level is 0.14 (theirs 0.16) and 1.3e-2 (theirs
+5.6e-3, from a centred patch with fourth-order differences). The 256^3 file has the spacing of level
+2; on the two levels below it the residual is the kinks of the piecewise cubic seen by second
+differences on a finer mesh. Speed on 4 ranks 3.1e4 to 4.3e4 cell updates per second in all.
+
+**P-F1g (damping 0.5 instead of 0.02; run orch-20261205-004538-f4891d5): REFUTED.** Hamiltonian norm
+over 16 pi rho at a = 2, 5, 10, 18, 30, 61, 100: 1.1e-7, 8.8e-8, 4.8e-7, 2.5e-6, 1.0e-5, 5.9e-5, 1.8e-4
+with kappa1 = 0.02 and 1.5e-7, 6.2e-7, 2.1e-6, 4.8e-6, 9.1e-6, 2.1e-5, 3.5e-5 with 0.5: lower by 5 at
+a = 100 (I said below 1e-7), higher before a = 30. The lapse does gain: alpha sqrt(chi) - 1 = -2.4e-6
+(from -9.4e-5), alpha/a - 1 = -1.2e-5 (from -1.6e-4). The damping moves the error between the lapse
+and the constraint; the step is the handle on both. At the F6 deck's step (2.9 times this one, error
+times 24) the homogeneous Hamiltonian violation is then about 1e-4 of 16 pi rho at re-entry and 5e-4
+at a = 61: harmless for a yes or no at 20 per cent, to be halved in step for a threshold.
+
+**Yardsticks of decision 0083, prepared before any card run** (orch-20261205-005418... see the list
+of runs in the report; values at t = 99 relative to the processor run c1): Y1 (step times 1 + 1e-12)
+3.7e-12 (alpha-mean), 2.3e-12 (chi-mean), 4.5e-12 (rho-mean), 4.5e-14 (rhoa4-mean); Y2 (build without
+contraction, run orch-20261205-004037-3b54cfc, whose driver I broke by editing it while it ran, after
+the AthenaK run had ended with status 0) 1.1e-11, 9.0e-12, 1.8e-11, 3.8e-15. The card passes a column
+with D <= 10 max(Y1, Y2) or D <= 1e-13.
+
+**Card tasks enqueued at 18:55** (`enqueue_card.sh`, prefix 12-): four F6 chains of three segments
+(above and below threshold from the 256^3 files, the same from the 64^3 files), the 8^3 deck of c1 for
+decision 0083, and the draft's 32^3 F1. No card lane exists yet (pending since the morning).
