@@ -212,3 +212,60 @@ looked at). Shell powers per class to |n|^2 <= 16384 (256^3) and 4096 (128^3).
 - Cost: 32.2 min of card per member (16:55:48-17:28:00 and 09:40:46-10:12:59 PST), 1.07 card-hours for the pair
   (requested 2.0; entry 6 expected 0.6 each); peak card memory 19243 MiB each (athena.log footer). Disk 17.92 GB per
   member, of which 2 x 3.24 GB restart files (entry 6 counted the dumps only, 10.7 GB).
+
+## entry-9 (2026-12-05 16:10 UTC, lead of E, batch 77): the second amplitude at 256^3 for U1 (before entry)
+
+Decision 0089 item 3: U1 of check256/CHECK.md section 4 item 1 (on the low shells and on the axis and body classes the
+odd part of the sign pair is NOT the stencil leak; its order in the noise amplitude is not determined). Entries
+E-f1-half256p and E-f1-half256m: lists inputs/f1_half256p.list and f1_half256m.list, deck usr256_pair.athinput
+unchanged (sha256 1dc904b1...), noise_mode_scale = +0.5 and -0.5, same seed, mode file and executable as q0169/q0170
+(.work/build_gpu_v12, sha256 07a75f7c...: the comparison is made on one build); priority 2; 1.0 card-hours requested
+each, 0.54 expected each (manifests of q0169/q0170: 0.5369 each), 1.07 the two; peak card memory 19243 MiB each; disk
+17.92 GB each (five dumps 10.7 GB and two restart files 3.24 GB), 35.8 GB the two.
+
+Quantities, at the last dump (t = 10.437508874065651, the time of the s = +-1 pair) per wave vector, TT part of
+h = gt - delta: Eh = (h(+1/2) + h(-1/2))/2, Oh = (h(+1/2) - h(-1/2))/2, beside E and O of the s = +-1 pair. With
+h(s) = sum_k s^k h_k (noise_mode_scale scales slice and sources together, coord/INTERFACES/scalar_field_2.md line 74;
+the sign partner is "exactly minus", noise_draws.md line 94): O = h1 + h3 + h5, Oh = h1/2 + h3/8 + h5/32,
+E = h2 + h4, Eh = h2/4 + h4/16; so h1 = (8 Oh - O)/3 + O(h5), h3 = (4/3)(O - 2 Oh) + O(h5), h2 = (16 Eh - E)/3,
+h4 = (4/3)(E - 4 Eh). Per class-shell R_O = P(Oh)/P(O), R_E = P(Eh)/P(E). A part of pure order k gives R = 4^-k in
+power: first order 0.25, second 0.0625, third 0.0156, an s-independent part 1. U1 set as the check defined it: all
+classes with |n|^2 <= 40, and the axis and body classes with 40 < |n|^2 <= 1024 (80 class-shells).
+
+What each candidate order of the odd part on the U1 set would mean:
+- (i) First order (R_O = 1/4): a TT field linear in the noise where the static stencil leak vanishes by symmetry (on
+  axis and body vectors the first-derivative symbol is parallel to n and the Hessian symbol lies in span(n n, delta),
+  so the TT projection of every linear scalar-sector term is zero) or is negligible (|n| <= 6). A linear,
+  translation-invariant scheme gives no first-order TT there, so this would point to a linear mechanism outside the
+  static symbol (the kicks inside the Runge-Kutta stages, the slice, a term that is not translation-invariant): a
+  lattice artefact (it falls by about 2.2 in power per halving, check), to be located with core on processors (a
+  single axis-vector sign pair at 32^3 would show it); E is unaffected (the pair separates it at every order).
+- (ii) Third order (R_O = 1/64): the odd nonlinear response (products of three first-order fields, or the
+  second-order field carried by an odd homogeneous offset of the first-order fields, which would make O nearly
+  parallel to E, as the check saw: |cos| 0.88 on the low shells). Physics of the coarse-grained set if it is
+  mesh-converged; then the 128^3 "A128" on these shells is not first order but -h3/2 - 3h4/4 and its ratio 1.6-5 to
+  O256 is not a mesh ratio of one quantity.
+- (iii) Even order inside O (R_O = 1/16; the "fourth power" of decision 0089's wording): impossible if the sign flip is
+  exact; seen, it would mean something is not flipped by noise_mode_scale, E would carry an odd part too, and the
+  premise of every pair reading of this track would fail.
+- (iv) Independent of s (R_O near 1): the rounding difference of two members; it has no sign relation to A128.
+
+Prediction [JUDGEMENT]: (i). Reason: on the U1 set the signed per-vector cosine of O256 against A128 = 4h(1/2) - h(1)
+of the 128^3 amplitude pair has median 0.99999 (74 of 80 class-shells >= 0.96, minimum 0.56), and only the first
+order enters A128 with a positive coefficient (A128 = h1 - h3/2 - 3h4/4 - 7h5/8); a fourth-order share of A128, bounded
+from the 128^3 ratio 16 P(h(1/2))/P(h(1)) of the even-dominated power, is at most 0.65 and has median 0.17 (run
+E-20261205-160933-194e5ab, `u1_stats.json`, `fig_u1_stats.png` looked at). Against it: the symbol argument of (i).
+- (P1) On the U1 set the median of R_O lies in [0.20, 0.30] and at least 75 per cent of the 80 class-shells lie in
+  [0.18, 0.35]; P(h3)/P(h1) from the four members has median below 0.1 there.
+  Refuted if the median of R_O lies outside [0.18, 0.35]. Read as (ii) if it lies in [0.010, 0.025], as (iii) in
+  [0.045, 0.090], as (iv) above 0.6; a median between the bands is a mixture, given as P(h3)/P(h1) per class.
+- (K1, control: the leak is linear) Face and generic class-shells with 16 < |n| <= 32: median R_O in [0.23, 0.27].
+  Refuted outside [0.20, 0.30].
+- (K2, control: no first-order field above the mode set |n|^2 <= 1024) All classes with 32 < |n| <= 40: median R_O
+  in [0.012, 0.022]. Refuted outside [0.008, 0.035].
+- (K3, control: second order) R_E on |n|^2 <= 16 within [0.058, 0.067] on every class-shell, and median R_E on face
+  and generic class-shells with 20 < |n| <= 32 within [0.055, 0.070]. Refuted outside.
+- (a) Both members rc 0, five lean dumps each with the sixteen names, last dump at t = 10.437508874065651 (cycle 1702).
+Reader: not yet written. Before any read, a four-member reader (check256.py's NRSFDMP2 reader and continuum
+projector, plus the stencil projector of pair256.py for the face/generic rows) is tested on synthetic members with
+planted h1..h4 (recovered to 1e-10). Nothing in (P1), (K1)-(K3) changes after the outputs exist.
