@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Diagnostic plots for the 12-run Q=1e3, 1e4 sink convergence study (r_orb = 10 M).
 
-Produces two publication-style figures (cz-figure-style):
+Produces three publication-style figures (cz-figure-style):
   1. sink_study_torques.png:
        2x2 (Q=1e3 left, Q=1e4 right):
-       - Top: Mdot_2 / Mdot_0 (solid) and f_2 = Mdot_2 / (Mdot_1 + Mdot_2) (dashed, twin or stacked)
+       - Top: Mdot_2 / Mdot_0
        - Bottom: Gravitational torque (T_grav_cut/Gamma_0 solid, T_newt_cut/Gamma_0 dashed)
                  + Newtonian excess accretion torque (T_acc_exc_newt/Gamma_0 dotted)
+                 + Wave 1 10 M no-sink baseline overlay (thin grey)
   2. sink_study_radprof.png:
        2x2 (Q=1e3 left, Q=1e4 right):
        - Top: Time-averaged radial angular momentum fluxes (Jdot_adv, Jdot_visc,
               -Jdot_grav_cum, -Jdot_sink_cum, and conserved sum Jdot_net) / Jdot_0
-       - Bottom: Mdot(r) / Mdot_0 and differential torque density dT_grav/dr (GR & Newt)
+       - Bottom: Mdot(r) / Mdot_0 across all active cases
+  3. sink_study_waves_2d.png:
+       Global 2D spiral density waves Sigma(x, y) + zoomed circumsecondary/minidisk
+       snapshots around BH2 with Hill (r_H) and sink (r_s) circles.
 """
 
 import argparse
@@ -23,19 +27,25 @@ from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+from matplotlib.colors import LogNorm
+from matplotlib.patches import Circle
 import numpy as np
 
 WT_ROOT = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/wt_emri_disk2d")
 RUN_ROOT = Path("/weka/scratch/schmidt/ssci-anima/ssci-haiyangw/nrpic_grlbv/runs/emri_disk2d")
 STUDY_DIR = RUN_ROOT / "sink_study_Q1e3_Q1e4_r10"
+WAVE1_DIR = RUN_ROOT / "prod1000_wave1_nu01"
 DEFAULT_ART_DIR = Path(
     "/home/schmidt/ssci-haiyangw/.gemini/antigravity/brain/b2991c8d-90ca-4816-b43a-a3e1210e1a8a"
 )
 
 sys.path.insert(0, "/home/schmidt/ssci-haiyangw/.gemini/config/skills/cz-figure-style/resources")
+sys.path.insert(0, str(WT_ROOT / "athenak" / "vis" / "python"))
+import bin_convert  # noqa: E402
 import czstyle as cz  # noqa: E402
 
 H_OVER_R = 0.07
+R_CUT = 2.5
 
 CASE_STYLE = {
     "SK01_Q1000_r05_g05_M16":  dict(color=cz.PAL["orange"], label=r"$0.5r_{\rm H}$, $\gamma=0.5$"),
@@ -88,7 +98,7 @@ def read_table_safe(path: Path, ncols: int) -> np.ndarray | None:
 def parse_radprof_blocks(path: Path) -> list[tuple[float, np.ndarray]]:
     if not path.exists():
         return []
-    blocks: list[tuple[float, np.ndarray]] = []
+    by_key: dict[float, tuple[float, np.ndarray]] = {}
     cur_orb = None
     cur_rows = []
     with path.open("r", encoding="utf-8", errors="ignore") as f:
@@ -98,7 +108,7 @@ def parse_radprof_blocks(path: Path) -> list[tuple[float, np.ndarray]]:
                 continue
             if s.startswith("# time="):
                 if cur_rows and cur_orb is not None:
-                    blocks.append((cur_orb, np.asarray(cur_rows, dtype=np.float64)))
+                    by_key[round(cur_orb, 3)] = (cur_orb, np.asarray(cur_rows, dtype=np.float64))
                 cur_rows = []
                 cur_orb = None
                 for tok in s.split():
@@ -120,8 +130,156 @@ def parse_radprof_blocks(path: Path) -> list[tuple[float, np.ndarray]]:
             if all(math.isfinite(v) for v in vals):
                 cur_rows.append(vals)
     if cur_rows and cur_orb is not None:
-        blocks.append((cur_orb, np.asarray(cur_rows, dtype=np.float64)))
-    return blocks
+        by_key[round(cur_orb, 3)] = (cur_orb, np.asarray(cur_rows, dtype=np.float64))
+    return [by_key[k] for k in sorted(by_key)]
+
+
+def load_latest_bin(case_dir: Path) -> tuple[dict | None, Path | None]:
+    bin_dir = case_dir / "bin"
+    if not bin_dir.exists():
+        return None, None
+    files = sorted(bin_dir.glob("emri_disk.mhd_w.*.bin"))
+    for p in reversed(files):
+        try:
+            if p.stat().st_size < 1024:
+                continue
+            data = bin_convert.read_binary(str(p))
+            if "mb_data" in data and "dens" in data["mb_data"] and data.get("n_mbs", 0) > 0:
+                return data, p
+        except Exception:
+            continue
+    return None, None
+
+
+def bh2_pos(uarr: np.ndarray | None, t_snap: float, q: float, r_orb: float) -> tuple[float, float]:
+    if uarr is not None and len(uarr) >= 2:
+        t_hst = uarr[:, 0]
+        if t_hst[0] <= t_snap <= t_hst[-1]:
+            x2 = float(np.interp(t_snap, t_hst, uarr[:, 19]))
+            y2 = float(np.interp(t_snap, t_hst, uarr[:, 20]))
+            return x2, y2
+    r2 = r_orb / (1.0 + q)
+    phi = (r_orb ** (-1.5)) * t_snap
+    return r2 * math.cos(phi), r2 * math.sin(phi)
+
+
+def plot_wave_global_panel(
+    ax: plt.Axes,
+    case: dict,
+    uarr: np.ndarray | None,
+    snap: dict,
+    cmap,
+    norm: LogNorm,
+    show_x: bool,
+    show_y: bool,
+):
+    r_orb = float(case["r_orb"])
+    q = float(case["q"])
+    q_tex = "10^3" if int(round(case["Q"])) == 1000 else "10^4"
+    t_orb = float(case["t_orb"])
+    r_hill = float(case["r_hill"])
+    half = 22.0
+
+    ax.set_aspect("equal")
+    ax.set_xlim(-half, half)
+    ax.set_ylim(-half, half)
+    ax.set_facecolor("#12081b")
+
+    t_snap = float(snap["time"])
+    orb_snap = t_snap / t_orb
+    geom = snap["mb_geometry"]
+    dens = snap["mb_data"]["dens"]
+    for mb in range(int(snap["n_mbs"])):
+        x0, x1, y0, y1, _, _ = geom[mb]
+        if x1 < -half or x0 > half or y1 < -half or y0 > half:
+            continue
+        vals = np.maximum(dens[mb][0, :, :], 1e-12)
+        ny_blk, nx_blk = vals.shape
+        xe = np.linspace(x0, x1, nx_blk + 1, dtype=np.float64)
+        ye = np.linspace(y0, y1, ny_blk + 1, dtype=np.float64)
+        ax.pcolormesh(xe, ye, vals, cmap=cmap, norm=norm, shading="auto", rasterized=True)
+
+    x2, y2 = bh2_pos(uarr, t_snap, q, r_orb)
+    ax.add_patch(Circle((0.0, 0.0), r_orb, fill=False, ec="w", ls="--", lw=0.75, alpha=0.6))
+    ax.add_patch(Circle((0.0, 0.0), R_CUT, fill=False, ec="w", ls=":", lw=0.75, alpha=0.7))
+    ax.add_patch(Circle((x2, y2), r_hill, fill=False, ec="w", ls="-", lw=0.95, alpha=0.95))
+    ax.plot(x2, y2, marker="+", color="w", ms=4.5, mew=0.85)
+
+    ticks = [-15.0, 0.0, 15.0]
+    fmt = mpl.ticker.FuncFormatter(lambda v, _: "0" if abs(v) < 1e-9 else f"{v:g}")
+    ax.set_xticks(ticks)
+    ax.set_yticks(ticks)
+    ax.xaxis.set_major_formatter(fmt)
+    ax.yaxis.set_major_formatter(fmt)
+    if show_x:
+        ax.set_xlabel(r"$x\,[M]$", labelpad=1)
+    if show_y:
+        ax.set_ylabel(r"$y\,[M]$", labelpad=1)
+    else:
+        ax.yaxis.set_major_formatter(mpl.ticker.NullFormatter())
+
+    st_lbl = CASE_STYLE[case["name"]]["label"]
+    ax.set_title(
+        rf"$Q={q_tex}$: {st_lbl}" + "\n" + rf"($t={orb_snap:.0f}\,T_{{\rm orb}}$)",
+        fontsize=8.6, pad=4,
+    )
+
+
+def plot_wave_zoom_panel(
+    ax: plt.Axes,
+    case: dict,
+    uarr: np.ndarray | None,
+    snap: dict,
+    cmap,
+    norm: LogNorm,
+    show_x: bool,
+    show_y: bool,
+):
+    r_orb = float(case["r_orb"])
+    q = float(case["q"])
+    r_hill = float(case["r_hill"])
+    half_h = 2.8
+    half_m = half_h * r_hill
+
+    t_snap = float(snap["time"])
+    x2, y2 = bh2_pos(uarr, t_snap, q, r_orb)
+
+    ax.set_aspect("equal")
+    ax.set_xlim(-half_h, half_h)
+    ax.set_ylim(-half_h, half_h)
+    ax.set_facecolor("#12081b")
+
+    geom = snap["mb_geometry"]
+    dens = snap["mb_data"]["dens"]
+    for mb in range(int(snap["n_mbs"])):
+        x0, x1, y0, y1, _, _ = geom[mb]
+        if x1 < x2 - half_m or x0 > x2 + half_m or y1 < y2 - half_m or y0 > y2 + half_m:
+            continue
+        vals = np.maximum(dens[mb][0, :, :], 1e-12)
+        ny_blk, nx_blk = vals.shape
+        xe = (np.linspace(x0, x1, nx_blk + 1, dtype=np.float64) - x2) / r_hill
+        ye = (np.linspace(y0, y1, ny_blk + 1, dtype=np.float64) - y2) / r_hill
+        ax.pcolormesh(xe, ye, vals, cmap=cmap, norm=norm, shading="auto", rasterized=True)
+
+    ax.add_patch(Circle((0.0, 0.0), 1.0, fill=False, ec="w", ls="-", lw=1.0, alpha=0.95))
+    if case.get("sink_2_enable"):
+        rs_h = float(case["rs_over_rhill"])
+        if rs_h > 0.0:
+            ax.add_patch(Circle((0.0, 0.0), rs_h, fill=False, ec="#00e5ff", ls="--", lw=1.0, alpha=0.95))
+    ax.plot(0.0, 0.0, marker="+", color="w", ms=5.0, mew=0.9)
+
+    ticks = [-2.0, 0.0, 2.0]
+    fmt = mpl.ticker.FuncFormatter(lambda v, _: "0" if abs(v) < 1e-9 else f"{v:g}")
+    ax.set_xticks(ticks)
+    ax.set_yticks(ticks)
+    ax.xaxis.set_major_formatter(fmt)
+    ax.yaxis.set_major_formatter(fmt)
+    if show_x:
+        ax.set_xlabel(r"$(x - x_2) / r_{\rm H}$", labelpad=1)
+    if show_y:
+        ax.set_ylabel(r"$(y - y_2) / r_{\rm H}$", labelpad=1)
+    else:
+        ax.yaxis.set_major_formatter(mpl.ticker.NullFormatter())
 
 
 def smooth_orbits(t_orbs: np.ndarray, y: np.ndarray, win_orbs: float = 3.0) -> np.ndarray:
@@ -250,6 +408,22 @@ def main():
                 t_acc_exc = smooth_orbits(orbs, sarr[:, 14] / g0, win_orbs=win)
                 ax_t.plot(orbs, t_acc_exc, color=st["color"], ls=":", lw=1.25, alpha=0.9)
 
+        # Overlay Wave 1 10 M no-sink baseline (M/16) up to active time window (max 150 orbits)
+        w1_name = "W1_Q1000_nu01_M16" if int(round(q_val)) == 1000 else "W1_Q1e4_nu01_M16"
+        w1_arr = read_table_safe(WAVE1_DIR / w1_name / "emri_disk.user.hst", 22)
+        if w1_arr is not None and len(w1_arr) >= 2:
+            w1_orbs = w1_arr[:, 0] / t_orb
+            cap = min(150.0, max(10.0, 1.04 * max_o))
+            wmask = w1_orbs <= cap
+            if np.count_nonzero(wmask) >= 2:
+                w1_o = w1_orbs[wmask]
+                w1_win = min(3.0, max(0.25, 0.15 * float(w1_o[-1])))
+                w1_t = smooth_orbits(w1_o, w1_arr[wmask, 11] / g0, win_orbs=w1_win)
+                ax_t.plot(
+                    w1_o, w1_t, color="#555555", ls="-", lw=1.1, alpha=0.75, zorder=1,
+                    label=r"Wave 1 no-sink ($M/16$)",
+                )
+
         ax_m.axhline(1.0, color="grey", ls=":", lw=1.0, alpha=0.6)
         ax_m.set_title(rf"$Q = {q_tex}$ ($r_{{\rm orb}} = 10\,M$, $M/16$–$M/32$)", fontsize=11.0, pad=5)
         if col_idx == 0:
@@ -377,9 +551,116 @@ def main():
     plt.close(fig2)
     print(f"Saved radial Jdot figure: {out2}")
 
+    # ------------------------------------------------------------------
+    # Figure 3: 2D Spiral Density Waves + Circumsecondary/Minidisk Zoom
+    # ------------------------------------------------------------------
+    style_order = list(CASE_STYLE.keys())
+    ordered_cases = sorted(
+        cases,
+        key=lambda c: style_order.index(c["name"]) if c["name"] in style_order else 999,
+    )
+    snapped: list[tuple[dict, dict]] = []
+    for c in ordered_cases:
+        snap, _ = load_latest_bin(Path(c["dir"]))
+        if snap is not None:
+            snapped.append((c, snap))
+
+    out3 = fig_dir / "sink_study_waves_2d.png"
+    saved_paths = [out1, out2]
+    if snapped:
+        cmap_d = cz.CMAP["dens"]
+        norm_glob = LogNorm(0.08, 3.0)
+        norm_zoom = LogNorm(0.05, 5.0)
+        sm_glob = mpl.cm.ScalarMappable(norm=norm_glob, cmap=cmap_d)
+        sm_glob.set_array([])
+        sm_zoom = mpl.cm.ScalarMappable(norm=norm_zoom, cmap=cmap_d)
+        sm_zoom.set_array([])
+
+        if len(snapped) <= 6:
+            ncol = len(snapped)
+            fig3, axes3 = plt.subplots(2, ncol, figsize=(3.1 * ncol + 1.15, 6.6), squeeze=False)
+            fig3.subplots_adjust(left=0.065, right=0.895, top=0.89, bottom=0.08, wspace=0.14, hspace=0.26)
+            for j, (c, snap) in enumerate(snapped):
+                uarr = user_data.get(c["name"])
+                plot_wave_global_panel(
+                    axes3[0, j], c, uarr, snap, cmap_d, norm_glob,
+                    show_x=True, show_y=(j == 0),
+                )
+                plot_wave_zoom_panel(
+                    axes3[1, j], c, uarr, snap, cmap_d, norm_zoom,
+                    show_x=True, show_y=(j == 0),
+                )
+            fig3.canvas.draw()
+            p0 = axes3[0, -1].get_position()
+            p1 = axes3[1, -1].get_position()
+            cax0 = fig3.add_axes([p0.x1 + 0.015, p0.y0, 0.016, p0.height])
+            cb0 = fig3.colorbar(sm_glob, cax=cax0)
+            cb0.set_label(r"$\Sigma$ (global)", fontsize=9.5)
+            cb0.set_ticks([0.1, 0.3, 1.0, 3.0])
+            cb0.ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+            cz.no_minor_labels(cb0.ax, "y")
+
+            cax1 = fig3.add_axes([p1.x1 + 0.015, p1.y0, 0.016, p1.height])
+            cb1 = fig3.colorbar(sm_zoom, cax=cax1)
+            cb1.set_label(r"$\Sigma$ (zoom)", fontsize=9.5)
+            cb1.set_ticks([0.1, 0.3, 1.0, 3.0])
+            cb1.ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+            cz.no_minor_labels(cb1.ax, "y")
+        else:
+            q1e3 = [(c, s) for c, s in snapped if int(round(c["Q"])) == 1000]
+            q1e4 = [(c, s) for c, s in snapped if int(round(c["Q"])) == 10000]
+            ncol = max(len(q1e3), len(q1e4), 1)
+            fig3, axes3 = plt.subplots(4, ncol, figsize=(2.85 * ncol + 1.15, 11.8), squeeze=False)
+            fig3.subplots_adjust(left=0.055, right=0.90, top=0.94, bottom=0.05, wspace=0.14, hspace=0.30)
+            for row_base, group in [(0, q1e3), (2, q1e4)]:
+                for j in range(ncol):
+                    if j < len(group):
+                        c, snap = group[j]
+                        uarr = user_data.get(c["name"])
+                        plot_wave_global_panel(
+                            axes3[row_base, j], c, uarr, snap, cmap_d, norm_glob,
+                            show_x=True, show_y=(j == 0),
+                        )
+                        plot_wave_zoom_panel(
+                            axes3[row_base + 1, j], c, uarr, snap, cmap_d, norm_zoom,
+                            show_x=True, show_y=(j == 0),
+                        )
+                    else:
+                        axes3[row_base, j].set_visible(False)
+                        axes3[row_base + 1, j].set_visible(False)
+            fig3.canvas.draw()
+            for r_glob, r_zoom in [(0, 1), (2, 3)]:
+                pg = axes3[r_glob, 0].get_position()
+                pz = axes3[r_zoom, 0].get_position()
+                x_right = max(axes3[r_glob, j].get_position().x1 for j in range(ncol))
+                cax_g = fig3.add_axes([x_right + 0.014, pg.y0, 0.015, pg.height])
+                cbg = fig3.colorbar(sm_glob, cax=cax_g)
+                cbg.set_label(r"$\Sigma$ (global)", fontsize=9.0)
+                cbg.set_ticks([0.1, 0.3, 1.0, 3.0])
+                cbg.ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+                cz.no_minor_labels(cbg.ax, "y")
+
+                cax_z = fig3.add_axes([x_right + 0.014, pz.y0, 0.015, pz.height])
+                cbz = fig3.colorbar(sm_zoom, cax=cax_z)
+                cbz.set_label(r"$\Sigma$ (zoom)", fontsize=9.0)
+                cbz.set_ticks([0.1, 0.3, 1.0, 3.0])
+                cbz.ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+                cz.no_minor_labels(cbz.ax, "y")
+
+        fig3.text(
+            0.065, 0.012,
+            r"Top: global spiral density waves (dashed $r_{\rm orb}=10\,M$, dotted $r_{\rm cut}=2.5\,M$, white $r_{\rm H}$).  "
+            r"Bottom: zoom $\pm 2.8\,r_{\rm H}$ around BH2 (white $r_{\rm H}$, cyan dashed $r_s$).",
+            fontsize=8.0, color="#333333",
+        )
+        fig3.savefig(out3, dpi=220)
+        plt.close(fig3)
+        saved_paths.append(out3)
+        print(f"Saved 2D wave figure: {out3}")
+
     if not args.no_copy and args.artifact_dir is not None:
         args.artifact_dir.mkdir(parents=True, exist_ok=True)
-        for p in (out1, out2):
+        for p in saved_paths:
             dst = args.artifact_dir / p.name
             shutil.copy2(p, dst)
             print(f"Copied to artifact dir: {dst}")
