@@ -998,3 +998,61 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   336 plain members queued (39-41-ng-*). No member has run (no card). Added by me: the 64 members at 1.5e-2
   (41-ng-m1-s*-p1.5e-2, its deck and tables checked to exist); disk is not the limit (81 of 1000 GB).
   Second-agent check of its validation: owed before citing.
+
+## 2026-12-04 18:25 CST, entry 48: the PRX paper drafted with the user's paper-writing skill; stale git lock removed
+
+- The user: "use this paper-writing skill to write paper" (/u/hwang57/paper-writing-emri.skill, a zip of
+  SKILL.md, templates, sources and check_manuscript.py; unpacked to the job's tmp; the checker read before
+  use: it only runs latexmk). Procedure 10.1 for a new paper: WRITING_GUIDE.md and NOTATION.md one level
+  above note/ (journal PRX, readers, outline, allowed numbers, expert dictionary, project names the paper
+  never uses); notes/story.md with the story, the 300- and 1000-word versions; three reviewer agents
+  (first-year graduate students in cosmology, numerical relativity, PBH/GW phenomenology; Opus xhigh)
+  read the 1000-word version; their shared points and the revision are recorded in story.md section 4 (the
+  main one: say outright that the separate-universe step survives in this model and NR's job moves to the
+  collapse; state the sampling problem before the fix; equations displayed; terms defined once).
+- note/main.tex rewritten from the revision: abstract without symbols; introduction closing with one
+  sentence per section; model, curvature perturbation, compaction and threshold, numerical methods;
+  the exact map and what full GR adds (TH-1, TH-2 results, flagged "independent check pending"); field
+  theory against the exact tail; collapse of realistic peaks; abundance, figures and appendices as \tbd.
+  No run ids, machines, numbers outside the allowed list, or project names (skill 7.5, 7.7, 4.1); the
+  checker reports 0 of 23 checks; compiled (5 pages) and every page looked at; Table I rewrapped after the
+  first look. 24 references added from memory to refs.bib, each marked "to verify"; the bib header's
+  project notes removed. ledger.md and the note README moved out of note/ (skill 7.1).
+- The user (mid-turn): Fable only for high-intelligence thinking; Opus xhigh for normal jobs (monitoring,
+  scripts). Recorded in memory; reviewers ran on Opus xhigh. All Fable agents had stopped at the account's
+  5-hour limit (~13:19); resumed after the reset: C1, C2, collapse, criterion (the collapse line). Paused:
+  TH-1/TH-2 cross-checks, S6, M1, screen.
+- A stale .git/index.lock (empty, 13:19, no git process) had blocked every commit in the main checkout for
+  4.7 h; removed at 18:01. The harness's unfinished finish record of orch-20261204-185033-9297f26 (failed,
+  exit -15) committed on its behalf (12a94704e).
+
+## 2026-12-04 18:54 CST, entry 49: the user asks for the full formalism against Launay et al.; roadmap note started; collapse leg merged
+
+- The user: "everything here is too simple, we do know that our setup should be as complicated as
+  [Launay, INSPIRE author 2750519] achieved and not achieved, you should look into all related literatures
+  and offer a roadmap formalism as a working note paper with all necessary derivations"; then "always pull
+  tex" (saved as a standing rule).
+- Launay's six physics papers (2401.08530, 2412.16143, 2502.06783, 2512.14649, 2606.07467, thesis
+  2610.32592) pulled as TeX to /work/hdd/bfvt/hwang57/lit-src (outside git; never committed). INSPIRE
+  metadata of the 50 citing papers and the thesis's 644 references in lit-src/_meta.
+- Roadmap note tracks/orch/delta/pbh/roadmap/ (skeleton 3c599f46d; scope section 3b6aec08a, with the
+  thesis conclusion's own achieved / not-achieved lists). Agents: librarian (Opus xhigh; the only arXiv
+  fetcher, paced, TeX only; CORPUS.md, CITES.md, REQUESTS.md in lit-src); SIGR (Fable; sections 01-02,
+  Launay's formalism derived in full and compared item by item with our code; delta/roadmap-sigr);
+  inflation (Fable; 03-05, beyond separate universes, USR non-Gaussianity and loops, lattice and NR
+  inflation; delta/roadmap-infl); collapse theory (Fable; 06-08, compaction and thresholds, initial data
+  and 3D collapse, abundance and induced GWs; delta/roadmap-coll). Section 09 (the ordered roadmap) is
+  the orchestrator's, after the reports.
+- Collapse leg merged (delta/pbh-collapse at 32df5f52b, merge 6171abfa6). The NR member -> radiation-era
+  file path holds the constraints to 1e-6 (spectral) on the 256^3 file mesh. The start time is moved to
+  k_max/H = 0.3 for members: at 1/(H r_m) = 0.1, the n = 32 modes sit inside the Hubble radius. A V2 plan
+  with inputs exists, and so does a pilot specification with gates. Figures looked at
+  (fig_member, fig_member_compaction): consistent with the report.
+- Open, and relayed: on a real 3D peak the compaction depends on its weighting (reader +0.107, geometric
+  +0.072, separate means -0.047 at the shell radius; order-three spread at the finder's radius). The leg's
+  reading, by parts on the torus: the coordinate, area and proper-volume means of the 3-curvature are
+  -10, -2 and +2 times <|grad zeta|^2>. This is one author's result, so not citable. The criterion agent
+  re-derives it independently and says whether "no threshold on the averaged criterion" survives under
+  each weighting; the collapse-theory agent sets out what the literature defines for non-spherical peaks.
+  Which radius is r_m of a lattice peak is also open (finder 0.215 of the box, against an innermost shell
+  maximum of 0.051).
