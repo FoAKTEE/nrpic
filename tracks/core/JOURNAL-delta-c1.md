@@ -481,3 +481,87 @@ larger).** The yes or no is the same as from the 256^3 files for both amplitudes
 ratio of the run below threshold differs by less than 10 per cent between the two files, and so does
 the time of the first accepted surface above threshold, if there is one. Refuted by a different yes or
 no or a larger difference; in that case the 64^3 files are unfit even for scouting.
+
+## 2026-12-04 19:25 CST, entry 12: outcomes of F6 (four card runs), F1 on a card (8^3), P-F3f, F4; prediction P-F6e
+
+**F6.** Card runs on gpua014 (A100, 40 GB), one card each, root 64^3 with four static levels (288
+MeshBlocks of 16^3, 1.18e6 cells), t = 0 to 60 in 2672 steps, all ended with status 0 in one segment:
+
+| Run | Id | Code time | Cell updates per second | Wall, with start and outputs | Card memory, peak | Host memory |
+|---|---|---|---|---|---|---|
+| above, 256^3 file | orch-20261205-010120-9a8be80 | 545 s | 5.78e6 | 556 s | 13.3 GiB | 2.65 GB |
+| below, 256^3 file | orch-20261205-011023-5ad6e63 | 529 s | 5.96e6 | 538 s | 13.2 GiB | 2.65 GB |
+| above, 64^3 file | orch-20261205-011033-3bf5dac | 535 s | 5.89e6 | 540 s | 13.3 GiB | 1.12 GB |
+| below, 64^3 file | orch-20261205-011045-e8c2750 | 539 s | 5.85e6 | 544 s | 10.9 GiB | 1.12 GB |
+
+3.15e9 cell updates and 0.15 card-hours per run. Analysis: orch-20261205-012010-35087dd (first run
+alone: orch-20261205-011137-a0a8f1c). Figure f6.png, looked at: the lapse ratio of the two runs above
+threshold falls without a turn to 0.027, that of the two runs below turns at t = 23 and is back at
+0.92; the density maximum over the mean rises to 545 above and peaks at 10 near t = 31 below; the
+curves from the 64^3 and the 256^3 files lie on each other in every panel but the constraint one; the
+smallest Theta R/2 on the axis falls in a straight line from t = 18 and crosses zero just before
+t = 60 above threshold and stays at 1.0 below; the last profile above threshold is negative between
+x = 5.3 and 9.
+
+| Clause | Outcome |
+|---|---|
+| P-F6, below: no surface, lapse returns | HOLDS. Finder: none in 70 calls. Lapse minimum over maximum (my reading of "centre over corner") dips to 0.594 at t = 23.0 and is 0.918 at t = 60. Density maximum over mean 10.2 at most, 1.80 at the end. No coordinate sphere on the axis is trapped (Theta R/2 >= 1.006). |
+| P-F6, above: the finder accepts a surface between t = 17 and 60 | **FAILS as written: the finder accepts nothing** (70 calls, each ends "iteration limit reached without convergence of the mass"; its trial surface stays between radius 2.83 and 2.99, started from 3.0). **A trapped surface is there all the same, from t = 58**: the expansion of the outgoing rays of the coordinate spheres, computed from the slices along the x axis (R = x sqrt(gamma_yy), Theta = (2/R) dR/dl - 2 K_yy/gamma_yy), first turns negative in the slice t = 58.02 at x = 7.0 (areal radius 319) and at t = 60 is negative for 5.3 < x < 9.0 (areal radii 260 to 385; smallest Theta R/2 = -0.065 at x = 7.0). The outer zero gives R/2 = 190, against a horizon mass of 162 at re-entry (a = 18). The lapse ratio is 0.0268 and falling, the density 545 times the mean and rising, the largest Lorentz factor 1.08. |
+| P-F6, cost 0.7 to 2.5 card-hours, below 16 GB | Time **FAILS on the low side**: 0.15 card-hours. I had counted the 7.6e9 cell updates of the proposed regions and 1e6 to 3e6 updates per second; the mesh is 2.4 times smaller and the card does 5.8e6. Memory HOLDS: 13.3 GiB. |
+| P-F6c, 64^3 files | HOLDS. Same yes and no. Below: smallest lapse ratio 0.59419 against 0.59406. Above: lapse ratio at t = 60 0.02705 against 0.02680, first trapped slice the same (t = 58.02), smallest Theta R/2 -0.0643 against -0.0653. For a yes or no at these amplitudes the 64^3 file is enough; the start residual (33 times larger in the history norm) is forgotten. |
+
+Three things found on the way:
+1. **The horizon finder as the deck sets it cannot find this surface.** It starts every call from
+   radius 3.0, inside the inner edge (5.3) of the trapped shell, and its flow moves the surface by 0.17
+   in 400 iterations at t = 10 and by 0.01 at t = 57: the step falls with the proper size of the
+   surface (areal radius 180 at coordinate radius 3). Its "mean expansion" column is the expansion
+   times the area (1800 where mine is 0.0043 times 4.1e5). The finder is not part of C1; the fluid and
+   the metric it reads are right as far as the axis check goes.
+2. **The constraint history of these four runs is blank after t = 3**: the history norms leave out
+   cells with chi below `<z4c> excise_chi` (default 1/16), and chi = 1/a^2 is below it everywhere
+   from a = 4. The proposed deck lacks `excise_chi = 0.0` (my F1 to F4 decks have it); added to my
+   copy now. From the slices on the x axis, the largest Hamiltonian residual over 16 pi times the mean
+   density: above, 1.4e-4 (256^3 file; 1.5e-3 for 64^3) at the start, 1.6 (2.9) at t = 60 at x = 0.40,
+   where the density is 545 times the mean, so 3e-3 to 5e-3 of the local source; below, 6e-5 (9e-4) at
+   the start, 4.6e-2 (4.8e-2) at most and 3.1e-2 (3.5e-2) at the end, at x = 2.83, the edge of the
+   finest level. Late in the run the violation is that of the mesh and not of the file.
+3. **The horizon forms outside the finest level** (half width 2.875): on levels 3 and 2, spacing
+   r_m/56 and r_m/28. The finest level sits on the lapse minimum. A threshold measurement should put
+   the fine levels where the surface forms and run past t = 60, since at 1.2 delta_c the surface
+   appears two time units before the end.
+
+**F1 on a card, 8^3 (decision 0083).** Card run orch-20261205-005909-ea2b419 (36 s, 1.8e5 cell updates
+per second on this tiny mesh), check orch-20261205-010044-b96c41e: D = 1.2e-14 (alpha-mean), 1.3e-14
+(chi-mean), 6.8e-15 (rho-mean), 1.2e-15 (rhoa4-mean) against yardsticks of 3.7e-12 to 1.8e-11, and
+exactly 0 for alpha-min, rho-max and D-min at t = 99 after 12672 steps: PASS. The cells of the card run
+equal those of the processor run bit for bit here; only the sums differ. The draft's 32^3 run
+(12-c1-2-f1-card32) is still in the queue.
+
+**P-F3f (64 cells, half the step, to k/(aH) = 3): HOLDS.** Run orch-20261205-005652-24a18b2, analysis
+orch-20261205-011527-c9663a0: contrast within 0.52 per cent of the table at the code's time (0.57 at
+the code's scale factor; my number 0.7), phi within 2.4e-3, the background 4.2e-4 behind at a = 60. So
+F3's 1 per cent clause holds with 64 cells per wavelength and H_0 dt = 0.02, through k/(aH) = 3.
+
+**P-F4** (run orch-20261205-004028-eb71c76, 6 ranks, 18 MeshBlocks, completed; analysis of the first
+5.4 units of k/(aH) orch-20261205-011711-6e406fc with the figure, looked at; the run's own f4.txt goes
+to 6). Contrast against the table: 4.0 per cent at the code's time, 2.0 at the code's scale factor
+(uniform 32 cells: 4.8 and 2.7): the 1 per cent clause **FAILS** as it does for the uniform run, for
+the same two reasons. Against the uniform run: 7.1e-3, where I said 2e-3: **FAILS**; the refined half
+is better resolved and the difference is the size of the truncation error it removes. Reflection: the
+sine part (the part a refined half would make by breaking the mirror symmetry) grows to 3.9e-5 of the
+cosine part, far below my 1e-3: HOLDS. **My harmonic measure is not valid on this mesh**: it reads
+1e-2 on the first record, where the data are the interpolated initial data (the projection sums over
+cells of two sizes, each half covering half a period, and is not exact for a cosine); its 4.8e-2 says
+nothing. The inhomogeneous Hamiltonian residual starts at 3.1e-9 (uniform: 7.2e-13), the mark of the
+level boundary, peaks at 3.7e-8 (uniform 3.3e-9) and is on the uniform run's curve from k/(aH) = 1.5.
+
+**Queue.** The F6 chains each finished in their short segment, so I removed my thirteen remaining
+segment tasks (12-c1-0-f6-b256-s0 and the twelve -s1, -s2, -s3), which would only have started and
+ended.
+
+**Prediction P-F6e (the run above threshold continued from its restart file at t = 60 to t = 90, the
+finder started at radius 8; fluid excision off as before).** The run reaches t = 90. The trapped shell
+on the axis stays and widens: smallest Theta R/2 below -0.3 at t = 90, outer zero between x = 9 and
+12 with areal radius 450 to 800 (R/2 between 225 and 400). The finder still accepts nothing, its
+trial surface staying within 0.05 of radius 8. Refuted if AthenaK stops before t = 90 (then the fluid
+needs the excision the deck's comment foresees), if the shell closes again, or if the finder accepts.

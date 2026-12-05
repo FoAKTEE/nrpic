@@ -1,5 +1,5 @@
 # F6 of source item C1 as run by the core role (tracks/core/JOURNAL-delta-c1.md): the collapse
-# agent's proposed deck tracks/orch/delta/pbh/collapse/decks/f6_peak.athinput with five changes:
+# agent's proposed deck tracks/orch/delta/pbh/collapse/decks/f6_peak.athinput with six changes:
 #   <coord> a = 0.0     coordinates.cpp reads it without a default when a fluid lives on a
 #                       dynamical metric
 #   <problem> user_hist = true   the record of the lapse, chi and the energy density
@@ -12,6 +12,8 @@
 #                       of 16^3; AthenaK refines every block a region touches and then the neighbours
 #                       for the 2:1 rule, which gives 1856 MeshBlocks (7.6e6 cells, more than 48 GB),
 #                       not the 687 the deck expects (run orch-20261205-004458-9d282e7)
+#   <z4c> excise_chi = 0.0   (added after the first four card runs, whose constraint history is
+#                       therefore blank after t = 3)
 # Everything else, and the description that follows, is the collapse agent's.
 #
 # (original header) F6 of source item C1 (request collapse-leg, tracks/orch/delta/pbh/outbox): a spherical peak of the
@@ -148,6 +150,8 @@ chi_div_floor   = 1.0e-8
 damp_kappa1     = 0.5
 damp_kappa1_over_alpha = true
 damp_kappa2     = 0.0
+excise_chi      = 0.0      # C1: the history norms leave out cells with chi below this (default 1/16):
+                           # without the key the constraint history is all zeros from a = 4 on
 dt_lightspeed   = 1.0
 
 <z4c_amr>

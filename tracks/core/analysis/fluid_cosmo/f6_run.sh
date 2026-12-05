@@ -35,7 +35,8 @@ beat=$!
 trap 'kill $beat 2>/dev/null; rm -f "$chain/lock/beat"; rmdir "$chain/lock" 2>/dev/null' EXIT
 [[ $exe == *build_gpu* ]] || export MPICH_GPU_SUPPORT_ENABLED=0
 last=$(ls "$chain"/*.rst 2>/dev/null | sort | tail -1)
-if [[ -n $last ]]; then args=(-r "$last"); else args=(-i "$deck" "$@"); fi
+# (the key=value arguments are passed on a restart too: AthenaK lets the command line change a key)
+if [[ -n $last ]]; then args=(-r "$last" "$@"); else args=(-i "$deck" "$@"); fi
 t0=$(date +%s)
 /usr/bin/time -v -o "$run/time.txt" "$repo/scripts/_athena_job.sh" "$run" "$run/athena.log" "$exe" "${args[@]}" -d "$run" -t "$wall"
 rc=$?
