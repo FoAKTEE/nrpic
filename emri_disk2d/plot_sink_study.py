@@ -389,8 +389,8 @@ def main():
     # ------------------------------------------------------------------
     # Figure 1: Sink convergence — Mdot_2 / f_2 & Gravitational + Accretion Torques
     # ------------------------------------------------------------------
-    fig1, axes1 = plt.subplots(2, 2, figsize=(11.5, 7.6), sharex="col")
-    fig1.subplots_adjust(left=0.08, right=0.98, top=0.93, bottom=0.08, wspace=0.22, hspace=0.14)
+    fig1, axes1 = plt.subplots(2, 2, figsize=(11.5, 7.8), sharex="col")
+    fig1.subplots_adjust(left=0.08, right=0.98, top=0.93, bottom=0.115, wspace=0.22, hspace=0.14)
 
     for col_idx, (q_val, q_tex) in enumerate([(1000.0, r"10^3"), (10000.0, r"10^4")]):
         ax_m = axes1[0, col_idx]
@@ -466,14 +466,14 @@ def main():
         ax_t.set_xlabel(r"$t / T_{\rm orb}$", labelpad=1)
         if col_idx == 0:
             ax_t.set_ylabel(r"Torque $/ \Gamma_0$")
-        # Style guide note inside torque panel
-        ax_t.text(
-            0.02, 0.04,
-            r"solid: $T_{\rm grav,cut}$ (GR)  |  dashed: $T_{\rm newt,cut}$  |  dotted: $\delta T_{\rm acc,newt}$",
-            transform=ax_t.transAxes, fontsize=7.3, color="#333333",
-        )
         if ax_t.get_legend_handles_labels()[0]:
             ax_t.legend(loc="best", ncol=2, fontsize=7.3, frameon=False)
+
+    fig1.text(
+        0.08, 0.018,
+        r"Bottom panels — solid: $T_{\rm grav,cut}$ (GR)  |  dashed: $T_{\rm newt,cut}$  |  dotted: $\delta T_{\rm acc,newt}$  |  grey: Wave 1 no-sink ($M/16$).",
+        fontsize=8.0, color="#333333",
+    )
 
     out1 = fig_dir / "sink_study_torques.png"
     fig1.savefig(out1, dpi=220)
