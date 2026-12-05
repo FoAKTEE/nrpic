@@ -3,7 +3,8 @@
 
   predict.py predict <pred.json> --n N --nb NB --box X1MIN X1MAX --dip AMP SIGMA X Y Z
              --ladder R1 R2 ... --hyst H --levels NUM_LEVELS --check NC --interval NI
-             --cycles NCYC [--static LEVEL X1MIN X1MAX X2MIN X2MAX X3MIN X3MAX]
+             --cycles NCYC [--static LEVEL X1MIN X1MAX X2MIN X2MAX X3MIN X3MAX]...
+             [--radii RADIUS LEVEL ...]
   predict.py compare <pred.json> <athena.log> [--tol T]
 
 predict: the lapse is the analytic dip at the cell centres of every leaf (frozen lapse);
@@ -40,19 +41,24 @@ def block_stats(key, a):
 def predict(a):
     nroot = a.n//a.nb
     tree = Tree(nroot)
-    if a.static:
-        # <refinement1>: every root block that overlaps the region starts on its level
-        lev = int(a.static[0])
-        lo, hi = a.static[1::2], a.static[2::2]
+    for st in (a.static or []):
+        # <refined_region>: every block of the level below that the region overlaps is
+        # refined whole (build_tree.cpp: the index range of the region on its level, the
+        # lower end made even, the upper end odd)
+        lev = int(st[0])
+        lo, hi = st[1::2], st[2::2]
         width = (a.box[1] - a.box[0])/(nroot << lev)
         changed = set()
         n = nroot << lev
-        for k, j, i in itertools.product(range(n), repeat=3):
-            xl = [a.box[0] + q*width for q in (i, j, k)]
-            if all(xl[q] < hi[q] and xl[q] + width > lo[q] for q in range(3)):
-                tree.add_node((lev, i, j, k), changed)
-        for key in tree.leaves:
-            tree.leaves[key] = 0
+        rng = []
+        for q in range(3):
+            i0 = min(n - 1, max(0, int((lo[q] - a.box[0])/width)))
+            i1 = min(n - 1, max(0, int((hi[q] - a.box[0])/width)))
+            rng.append(range(i0 - i0 % 2, i1 + (1 - i1 % 2) + 1, 2))
+        for i, j, k in itertools.product(*rng):
+            tree.add_node((lev, i, j, k), changed)
+    for key in tree.leaves:
+        tree.leaves[key] = 0
     cache = {}
     out = {"args": vars(a), "checks": {}}
     for cyc in range(1, a.cycles + 1):
@@ -69,6 +75,20 @@ def predict(a):
         for key in sorted(tree.leaves):
             ratio = cache[key][0]/mean
             f = flag_of(key[0], ratio, a.ladder, a.hyst)
+            # <z4c_amr> radius_<n>_rad, radius_<n>_reflevel (Z4c_AMR::RefineRadii, which
+            # follows every method): a block with a corner nearer the origin than the radius
+            # is refined below that level and not derefined on it
+            if a.radii:
+                lev = key[0]
+                w = (a.box[1] - a.box[0])/(nroot << lev)
+                rmin2 = min(sum((a.box[0] + (key[1 + q] + c[q])*w)**2 for q in range(3))
+                            for c in itertools.product((0, 1), repeat=3))
+                for rad, rl in zip(a.radii[0::2], a.radii[1::2]):
+                    if rmin2 < rad*rad:
+                        if lev < int(rl):
+                            f = 1
+                        elif lev == int(rl) and f == -1:
+                            f = 0
             flags[key] = f
             rows.append([*key, ratio, f])
             lev = key[0]
@@ -102,7 +122,8 @@ def main():
     p.add_argument("--check", type=int, default=1)
     p.add_argument("--interval", type=int, default=5)
     p.add_argument("--cycles", type=int, required=True)
-    p.add_argument("--static", type=float, nargs=7)
+    p.add_argument("--static", type=float, nargs=7, action="append")
+    p.add_argument("--radii", type=float, nargs="+")
     c = sub.add_parser("compare")
     c.add_argument("pred")
     c.add_argument("log")
@@ -150,6 +171,19 @@ def main():
         if not same_set:
             print("   only predicted:", sorted(set(want) - set(have))[:12])
             print("   only in the run:", sorted(set(have) - set(want))[:12])
+        if nflag:
+            lad, hy = pred["args"]["ladder"], pred["args"]["hyst"]
+            shown = 0
+            for k in sorted(want):
+                if k in have and want[k][1] != have[k][1] and shown < 6:
+                    thr = [lad[k[0]]] if k[0] < len(lad) else []
+                    if 1 <= k[0] <= len(lad):
+                        thr.append((1.0 + hy)*lad[k[0] - 1])
+                    near = min(abs(want[k][0] - t) for t in thr) if thr else float("nan")
+                    print(f"   flag of {k}: predicted {want[k][1]} at ratio {want[k][0]:.9f}, run "
+                          f"{have[k][1]} at ratio {have[k][0]:.9f}; predicted ratio is {near:.2e} "
+                          f"from its nearest threshold")
+                    shown += 1
     extra = sorted(c for c in log if str(c) not in pred["checks"])
     if extra:
         print(f"checks in the log beyond the prediction: {extra[:10]}")

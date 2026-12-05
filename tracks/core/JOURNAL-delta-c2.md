@@ -181,3 +181,41 @@ cube reaching +-23, which makes every root block a neighbour of level 2 and so r
 levels 0 to 4 with 0, 448, 448, 448, 512 leaves, 1856 blocks, 7.6e6 cells, 2.7 times the deck's
 estimate. Refuted (and entry 2's number confirmed) if the mesh-only run reports 687. C1's working deck
 has the blocks renamed since about 18:25 and still expects 687 (its P-F6s).
+
+## 2026-12-04 18:39 CST, entry 4: first outcome of the unit test (case a1), and what I state before looking further
+
+Run `orch-20261205-003201-f4c41bf` (serial, cases a1 to a5 in turn; a1 has finished, 5 min 38 s, 10.7 GB).
+Case a1 against `pred_a1.json` (written 18:32:07, before the executable started):
+
+| Clause | Prediction | Outcome |
+|---|---|---|
+| (i) MeshBlocks | the predicted set at every check | **held**: 216, 216, 328, 328, 566, 566, then 846 at cycles 7 to 12, the same set as predicted at all 12 checks |
+| (i) flags | every flag equal | cycles 1 to 6: all equal (+16 -0, +23 -18, +30 -106). **Cycles 7 to 12: 2 flags of 846 differ** (run +0 -197, predicted +0 -195) |
+| (ii) ratio, refined mesh | within 1e-3 of the analytic value | held: at most 3.9e-5 |
+| (ii) ratio, root mesh | within 1e-12 (cycles 1, 2) | **failed**: 9.7e-7 at cycle 1, 1.9e-6 at cycle 2 |
+| (iii) regrids | cycles 2, 4, 6, none after; 600 to 1100 blocks | held (846) |
+
+The failed clause (ii) is my error about the deck, not about the criterion: the lapse is not frozen.
+Every lapse coefficient is zero, but the Kreiss-Oliger dissipation (`diss = 0.5`) acts on the lapse
+like on every field, and on a Gaussian of width one third of a root block it moves the minimum by 1e-6
+per step (the difference doubles from cycle 1 to cycle 2). The mean agrees to 1.7e-15 at cycle 1, which
+is the order of the sum; that part of the clause was right.
+
+The two differing flags: the predictor reported, before the run, a smallest margin of 3.5e-6 at
+cycles 7 to 12 (distance of a predicted ratio from a threshold that decides its flag), which is below
+the 3.9e-5 by which the fields of prolonged blocks differ from the analytic dip. Entry 2 said that
+such a case cannot be predicted to the block. **Stated now, before I have seen which two blocks they
+are:** both are blocks whose predicted ratio lies within 1e-4 of the threshold that decides the flag
+(the derefinement threshold 1.1 ratio_l of their level, since the count of -1 flags is what differs),
+and the run's ratio lies on the other side of it. Refuted if either block is farther than 1e-4 from
+every deciding threshold: then the rule in the source and the rule in `c2lib.flag_of` differ and
+one of them is wrong. `predict.py compare` now prints the differing blocks.
+
+For the remaining cases and for every later comparison the flag clause is therefore read as: the
+MeshBlock sets are equal, and every flag is equal except on blocks whose predicted ratio is within 1e-4
+of a deciding threshold (counted and listed). The comparison tool still prints FAIL for any differing
+flag; I do not change that.
+
+**Deck change for the cases still to run (a6, the restart test, the card test):** none; the drift by
+dissipation is part of what the prediction must absorb, and 1e-6 per step is far inside the band. The
+clause "1e-12 on the root mesh" is dropped as wrong.
