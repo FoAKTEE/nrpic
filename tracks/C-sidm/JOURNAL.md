@@ -2765,3 +2765,23 @@ on processors; refuted if a deck, table or particle file fails to load or the fi
   [JUDGEMENT, 80 per cent].
 - Cost: 2.1 (N/4) and 2.6 (N/2) card-hours to 800 M if stable (line through the measured members, scope 0h);
   3 requested each. Disk about 36 and 39 GB with --keep-rst 3 and every third restart file named.
+
+## 2026-12-05T16:26Z  session C-sidm lead (batch 77)  commits 1237419af..(this entry's commit)  runs C-20261205-160519-1237419, -160656-8c51476, -160957-aef541e, -161012-6da7ff3, -161024-3e2472f, -161216-39336cb (closed: C-20261203-024021-8922c3a); entered q0181 (C-20261205-162439-c71aa28, job 6254), q0182 (C-20261205-162440-7a2af1e, job 6255)
+
+- did: merged main (0082-0089 read: 0082 item 1 redefines G3; 0087/0088 the Delta move and measured memory);
+  closed q0155 (7.98 card-hours, 50.3 GB) and read it (Q52B, OF52B, Q52B-CD, Q52B-FL); wrote scope 0h (G3 as
+  t_c against particles per cell on mesh A, law L1 with numbers, criterion C-PPC, cost, disk); particle files
+  and decks at N/4, N/2 (make_decks_g3e.py --N), smoke test SM77, prediction PPC, then entered both chains at
+  priority 5 with --keep-rst 3; Delta: peak card memory of every member from the log footers (13.2-16.7 GiB,
+  none above 38 GB) and the run list longruns/lists/delta_ppc.list; review 27, OPEN.md, DISK.md, RISKS 36/42/43;
+  thirteen acks; outbox 20261205T162454Z (to orch, requests A and B).
+- found: the 0.52 member holds 800 M on mesh B with nothing trapped at 800 M; below the binding-energy maximum
+  the member is stable on A and B, and its centre on B settles about 10 per cent denser than on A.
+- changed my mind about: nothing new; the reading of 0g (fates past the maximum measure noise-driven growth)
+  gains one consistent case and is still a judgement until q0181/q0182.
+- failed predictions: none refuted this session; Q52B-CD held except one block (70 M, +1.1 per cent against a
+  stated lower edge of 2 per cent). Failed runs: none. Deviations on record: the readers read q0155 before its
+  close ended (as in batch 71); two journal headers first written from an estimate, corrected (16:05Z, 16:11Z).
+- open: q0181, q0182 (waiting/running); requests A, B; B1(c) waits for the conservative filter and core's
+  record on large spheres; the g3a_read legend string.
+- card-hours: closed this session 7.98 (q0155); G3 used 36.03 of 80; 6 requested by q0181, q0182.
