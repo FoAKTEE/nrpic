@@ -2692,7 +2692,7 @@ did not fit these case names: C-20261202-232837-6dd3f49 failed, on record); fig_
 - card-hours: none started this session; closed this session 1.40 (q0164); G3 used 28.05 of 80
   (`nrpic-run budget`), 10 requested by q0155.
 
-## 2026-12-05T16:06Z  batch 77: q0155 ended; seen before writing; predictions for the readings (Q52B stands as written 2026-12-02T09:22Z)
+## 2026-12-05T16:05Z  batch 77: q0155 ended; seen before writing; predictions for the readings (Q52B stands as written 2026-12-02T09:22Z)
 
 q0155 (G3M16-52, run C-20261203-024021-8922c3a, 0.52 on mesh B, N = 1e6) ended: chain DONE (tlim) at
 800 M in 11 segments, last job 6220 (events.log 2026-12-04 15:31:32). Being closed now (nrpic-run finish
