@@ -5665,3 +5665,29 @@ A 8 of 8 cases, 8 of 8 files each, line `/home/emost/codes/openmpi/bin/mpirun --
 <exe> -i <deck> -d <case>` (the release's six words before the executable, reordered); B SR1 8/8 (+8/8), US0 8/8
 (+8/8), UT0 12/12, inner line with Open MPI of anta and `--map-by :OVERSUBSCRIBE`; `TEST PASS`. Refuted by any file
 differing, missing or extra, any other program or word, any status other than 0.
+
+### Step 4 (08:23 to 08:32 PST): outcome of MB2, run core-20261205-162335-31eaf21 (5 cores, 9 min, 184 MB)
+
+**HELD as predicted in every point, `TEST PASS`.** A: 8 of 8 cases, status 0, 8 of 8 files each with the release's
+bytes, no further file, deck text identical; the line in each log is `/home/emost/codes/openmpi/bin/mpirun --bind-to
+none -np N --oversubscribe <athena_cpu_mpi> -i <deck> -d <case>`, the release's six words before the executable in
+another order. B: SR1 8/8 against the twin and 8/8 against `sr32L1_m2`, US0 8/8 and 8/8 against `usr32L0_m2`, UT0
+12/12 against the twin; inner line `/home/emost/codes/openmpi/bin/mpirun --bind-to none -np 2 --map-by :OVERSUBSCRIBE
+<exe> -i <deck> -d <run>`; two logs per run (e.g. `athena.20261205-082904.log`, the batch line's, ending `# exit=0`;
+`athena.20261205-082905.log`, mpi_run.sh's, which `athena.log` names). Figure `fig_mpi_run_bytes.png` looked at: 13
+rows full, "release's mpirun yes" in every row. So the rank tests that t_mpi.py and the wrapper drive (2 and 4
+ranks at 32 cells, `box_sums` ordered) give through `scripts/mpi_run.sh` the bytes they gave before the change. What
+this does not show: the card form (no card in this task), the srun form, a job's environment.
+
+### Close of batch 77 (08:34 PST)
+
+Done: item 1 (t_mpi.py and athena_gpu_ranks.sh through mpi_run.sh; MB refuted on the launcher program, MB2 held);
+item 2 (`interfaces/rng.md` byte-equal to `coord/INTERFACES/rng.md`, sha256 71d4dbc5..., `diff` empty: nothing
+remains different); item 3 (two lines at the top of `stage/G2/OPEN.md`). Failed predictions on record: MB's line
+(system Open MPI 4.1.2 from the harness PATH), and my count "9 files per case" (8). A slip of mine on record: while
+syntax-checking I removed `analysis/sf_mpi/__pycache__/t_mpi.cpython-310.pyc` (an untracked bytecode cache that the
+next import rewrote; nothing else removed). The published `scratch/core/exe/core_nrpic_v14/` is untouched
+(sha256 not re-run; no write there). Texts not named in the task that still describe the old launch (left for the
+next session or orch): `interfaces/mpi.md` end of 7.1, `interfaces/run_scripts.md` end of section 8,
+`HANDOFF-DELTA.md` section 8 item 4. No card used, no queue entry; no local run of this session still running. Disk:
+0.37 GB under scratch/core for the two runs.

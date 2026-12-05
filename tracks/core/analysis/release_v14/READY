@@ -73,4 +73,7 @@ scratch/core/exe/core_nrpic_v14/ and every file there are unchanged)
      build from SFMPI_EXE, default this directory's athena_gpu_mpi). The copy athena_gpu_ranks.sh in this directory
      is the published form and still calls Open MPI's mpirun by its path; use the tracked form on another machine.
      tracks/core/analysis/sf_mpi/t_mpi.py starts its N-rank cases the same way.
-   - Test (processors; journal batch 77): run core-20261205-161212-0c45891, tracks/core/analysis/sf_mpi/mpi_run_bytes.py.
+   - Test (processors; journal batch 77; tracks/core/analysis/sf_mpi/mpi_run_bytes.py): run core-20261205-162335-31eaf21
+     held (2 and 4 ranks at 32 cells, 8 cases, and the wrapper on 2 ranks with the three card decks: the release's
+     bytes in every file, the release's mpirun line); the first run core-20261205-161212-0c45891 had the same bytes
+     but took /usr/bin/mpirun (Open MPI 4.1.2) from the harness PATH, since fixed.
