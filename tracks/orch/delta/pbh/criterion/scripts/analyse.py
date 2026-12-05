@@ -422,6 +422,7 @@ def main():
                        rbar=o["rbar"], rsh8=o["rsh_m64"], rsh=o["rsh"], cm8=float(cl.c_of_cl(o["clm_m64"])),
                        A_rsh=o["A_rsh"], q8_at_B=float(o["qlin_m64"] / ((1 - 0.375 * o["lamB_m64"] * o["clm_m64"])
                                                                          * (1 - 0.75 * o["lamB_m64"] * o["clm_m64"]))))
+            row["x"] = [float(v) % 128.0 for v in o["x"]]
             row["lam"] = {c: float(lam_c(o, c, const["R3"])) for c in CANDS}
             rows.append(row)
         ds = np.array([abs(r["s_full"] - r["s_file"]) for r in rows if r["s_file"] == r["s_file"]])

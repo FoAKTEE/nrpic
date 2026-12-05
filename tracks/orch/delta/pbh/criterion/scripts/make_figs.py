@@ -89,7 +89,7 @@ def make(out, mp, cv, key, memB, memC, res, memE=None):
     # ---------------------------------------------------------------- 3: collapse fraction per candidate
     if memC is not None:
         nu = np.array(res["C_nu"])
-        show = ["K0", "A1", "A2", "A2_8", "Bfull", "B8", "S587", "S587_8", "L1g", "L1m", "Zm", "T2_8"]
+        show = ["K0", "A1", "A2", "A2_8", "Bfull", "B8", "S587", "S587_8", "L1g", "L1p", "Zm", "T2_8"]
         fig, axs = plt.subplots(3, 4, figsize=(fs.FULL_WIDTH, 6.0), sharex=True, sharey=True)
         fig.subplots_adjust(left=0.07, right=0.985, bottom=0.08, top=0.94, wspace=0.06, hspace=0.30)
         ed = np.arange(5.0, 9.51, 0.25)
@@ -117,7 +117,7 @@ def make(out, mp, cv, key, memB, memC, res, memE=None):
         plt.close(fig)
 
         # ------------------------------------------------------------ 4: critical scale against height
-        show = ["A1", "A2", "A2_8", "B8", "L1m", "Zm"]
+        show = ["A1", "A2", "A2_8", "B8", "L1p", "Zm"]
         fig, axs = plt.subplots(2, 3, figsize=(fs.FULL_WIDTH, 5.0), sharex=True, sharey=True)
         fig.subplots_adjust(left=0.08, right=0.985, bottom=0.10, top=0.94, wspace=0.06, hspace=0.18)
         for ax, c in zip(axs.ravel(), show):
@@ -190,7 +190,7 @@ def make(out, mp, cv, key, memB, memC, res, memE=None):
                 if i == 1:
                     ax.set_xlabel("$\\nu_t$")
             axs[i, 0].set_ylabel("areal average of $\\mathcal{C}$ inside $r_{\\rm sh}$")
-        axs[0, 0].set_ylim(0.0, 1.0)
+        axs[0, 0].set_ylim(0.0, 1.38)
         axs[1, 0].set_ylim(0.30, 0.56)
         axs[0, 0].legend(loc="upper left", fontsize=7)
         fig.savefig(os.path.join(out, "fig_weightings.png"), dpi=200)
