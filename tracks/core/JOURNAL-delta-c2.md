@@ -360,3 +360,27 @@ schedule instead of starting the counters at zero. With particles nothing change
 the same order). Other generators: nothing (they never enrol). The byte regression P-B is repeated
 with the changed executable (the run under way tests the executable before this change).
 Prediction for the restart tests after the change: c1 as written in entry 5.
+
+## 2026-12-04 19:06 CST, entry 8: the restart test failed as stated; the changed executable; prediction for its repeat
+
+Run `orch-20261205-005744-d45f9ef` (c1 with the executable of entry 1, sha 9186249a): the restart from
+the file of cycle 3 gives the uninterrupted run's lines at cycle 4 and other MeshBlocks from cycle 5 on;
+the restart from the file of cycle 4 differs from cycle 5 on. Both as stated in entry 7 before the
+result was read. No `.rst.amr` file exists next to any restart file of that run. P-c (entry 5) failed
+on the released writing of the counters, not on the criterion.
+
+`outputs/restart.cpp` changed as announced (commit 0814b01ca, 3 lines in, 1 out); serial executable
+rebuilt 19:05 (sha cc4fdf3a...); the card executable is being rebuilt; the MPI executable is rebuilt
+after run S, which uses the old one (sha 69fa557d; S has no adaptive mesh, so the change cannot touch it).
+
+**Predictions for the repeat with the changed executable.**
+- c1 again (`run_rst_unit.sh`): every restart file has its `.amr` file; both restarted runs print
+  "refinement counters of N MeshBlocks read", the one from cycle 4 with "the regrid of this cycle
+  follows"; at every later check the MeshBlocks and flags of the uninterrupted run. Lines the same text
+  expected, not claimed.
+- c2 (`run_rst_dyn.sh`, replacing the 8-rank restart of entry 5: the brief asks for one rank): the
+  dynamic deck on one rank to t = 0.33 (12 cycles: level 1 at the end of cycle 2, one more block at
+  cycle 3, level 2 at the end of cycle 8, as in run A), restart files at cycles 2, 6, 11; restarts from
+  the file of cycle 2 (regrid pending) and of cycle 6. Same clause. Here the lapse evolves, so a
+  restart that changed a field in the last digits would show in the 17-digit ratios.
+- Refuted by a MeshBlock set or a flag that differs at any check after the restart.

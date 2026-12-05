@@ -33,12 +33,14 @@ wait "${pids[0]}"; echo "--- r3: exit $?" >> "$res"; wait "${pids[1]}"; echo "--
 for n in 3 4; do
   echo "--- r$n against full" >> "$res"
   python3 "$here/cmp_lines.py" "$out/full/athena.log" "$out/r$n/athena.log" >> "$res" || ok=0
-  for f in unit.z4c.hst $(cd "$out/full" && ls tab/* 2>/dev/null | tail -1); do
+  grep -h "NRPIC: \(no\|refinement counters\)" "$out/r$n/athena.log" | cut -c1-200 >> "$res"
+  for f in $(cd "$out/full" && ls *.hst tab/* 2>/dev/null); do
     if [[ $f == *.hst ]]; then
-      if cmp -s <(grep -v '^#' "$out/r$n/$f") <(grep -v '^#' "$out/full/$f" | tail -n "$(grep -vc '^#' "$out/r$n/$f")"); then echo "$f: the records of r$n are the last records of full, same text" >> "$res"
-      else echo "$f: records of r$n differ from those of full (or the restart rewrote earlier ones)" >> "$res"; fi
-    elif cmp -s "$out/full/$f" "$out/r$n/$f"; then echo "$f of full and r$n: identical bytes" >> "$res"
-    else echo "$f of full and r$n: differ" >> "$res"; fi
+      nr=$(grep -vc '^#' "$out/r$n/$f")
+      if [[ $nr -gt 0 ]] && cmp -s <(grep -v '^#' "$out/r$n/$f") <(grep -v '^#' "$out/full/$f" | tail -n "$nr"); then echo "$f: the $nr records of r$n are the last records of full, same text" >> "$res"
+      else echo "$f: the $nr records of r$n are not the last records of full as text" >> "$res"; fi
+    elif [[ -f $out/r$n/$f ]] && cmp -s "$out/full/$f" "$out/r$n/$f"; then echo "$f of full and r$n: identical bytes" >> "$res"
+    elif [[ -f $out/r$n/$f ]]; then echo "$f of full and r$n: differ" >> "$res"; fi
   done
 done
 if [[ $ok -eq 1 ]]; then echo "VERDICT (criterion lines the same text after restart): HOLDS" >> "$res"; else echo "VERDICT (criterion lines the same text after restart): FAILS" >> "$res"; fi
