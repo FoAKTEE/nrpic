@@ -302,3 +302,40 @@ trapped surface between t = 17 (re-entry) and t = 60. Below: no surface up to t 
 lapse, divided by the lapse at the box corner, returns to within 10 per cent of 1 after its dip.
 Cost: 0.7 to 2.5 card-hours per run (my nominal 1.3; the collapse agent's 0.4 to 1.1), below 16 GB on
 the card. Refuted by a surface below threshold, none above, or a cost outside that range.
+
+## 2026-12-04 18:34 CST, entry 7: outcomes of F5, F2 and the byte regression; a wrong block name in three decks
+
+Processor lane 24996087 from 18:23. My runs sit on sixteen cores of my own choice (80-87, 96-103 of
+the node; `reg_run.sh`): a step opened over the whole allocation without binding, the command
+confined with taskset. On a quiet core the fluid with Z4c runs at 2.6e4 cell updates per second
+(8^3 cells, one MeshBlock), twice the figure of entry 6, which was taken on shared cores.
+
+**P-F5 HOLDS** (run orch-20261205-002613-ae7e468). 40 steps of the 32-cell wave in one piece against
+a restart from the restart file of cycle 18: all 40 files of the restarted run (27 history lines in
+three history files, the binary dumps of the fluid and of Z4c, the table outputs, the restart files)
+have the bytes of the uninterrupted run after the embedded parameter dump. Serial build, one rank.
+
+**P-F2 HOLDS** (run orch-20261205-002620-7e0257f; 64 steps, 32^3). The file of my minimal writer and
+the collapse agent's `f2_flrw_radiation_n32.nrcosmo2` are the same bytes (cmp). From either, with
+`id = file`: 14 files compared with those of `id = flrw`, 3 identical (the history files) and 11
+identical after the parameter dump (binary dumps of fluid, Z4c and constraints, two restart files,
+which hold `id` and `id_file`), none different. So the file path (interpolation branch for exact
+cell centres, division by det^(1/3), trace removal, psi^4 and psi^-2 factors) is exact where it must be.
+
+**P-B HOLDS, 46 of 46 and 21 of 21**, with two incidents of mine on the way:
+- release suite, nine cases (run orch-20261205-002538-d5ad765): geo 2/2, boris 2/2, jeans 5/5, c1 5/5,
+  c2 3/3, c3 14/14, c4 4/4, c5 10/10 identical; `binary` FAILED there because the release executable's
+  run was killed for memory (exit -9; I had given 16 GB to four cases at once). Alone with 56 GB (run
+  orch-20261205-003146-4277e11): binary 1/1, REGRESSION PASS. Sum 46 items, none "other".
+- file path (`byte_file_cases.py`): first run orch-20261205-002606-7d62d66 FAILED in the refined
+  case with both executables: my deck named the static region `<refinement1>`, and AthenaK stops on a
+  block name it does not know (the name is `<refined_region1>`). Second run
+  orch-20261205-002851-28b441b: east 12/12, east_smr 9/9 identical.
+Not covered: `dep` and `os` (inputs on the other machine), the MPI build, the card build.
+
+**Finding for the collapse agent: `decks/f6_peak.athinput` cannot start.** It names its four static
+regions `<refinement1>` to `<refinement4>`; AthenaK reads `<refined_regionN>` and stops at start-up
+on the unknown name (the same mistake as mine above, found by the byte test before any card time was
+spent). It also lacks `<coord> a` (entry 3). My copy `tracks/core/analysis/fluid_cosmo/decks/
+f6_peak_c1.athinput` has both corrected; whether the regions then give the 687 MeshBlocks the deck
+expects is part of the start test P-F6s.

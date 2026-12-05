@@ -32,7 +32,7 @@ SMR = """
 refinement       = static
 max_nmb_per_rank = 64
 
-<refinement1>
+<refined_region1>
 level = 1
 x1min = 0.1
 x1max = 1.9

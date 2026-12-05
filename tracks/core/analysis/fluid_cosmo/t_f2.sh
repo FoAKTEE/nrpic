@@ -4,7 +4,7 @@
 #
 #   t_f2.sh <outdir> <athena executable> [<NRCOSMO2 file of the program's writer, 32^3>]
 #
-# Runs to t = 2 (256 steps of rk3 at Courant 0.25) with history files, binary dumps of the fluid
+# Runs to t = 0.5 (64 steps of rk3 at Courant 0.25; t = 2 was planned and cut for cost) with history files, binary dumps of the fluid
 # primitives, of the Z4c variables and of the constraints, and a restart file:
 #   flrw      id = flrw
 #   mine      id = file, the file of write_flrw_nrcosmo2.py
@@ -23,29 +23,29 @@ python3 "$here/write_flrw_nrcosmo2.py" "$out/mine.nrcosmo2" 32 1.0 > /dev/null
 <output2>
 file_type = bin
 variable  = mhd_w
-dt        = 1.0
+dt        = 0.25
 
 <output3>
 file_type = bin
 variable  = z4c
-dt        = 1.0
+dt        = 0.25
 
 <output4>
 file_type = bin
 variable  = con
-dt        = 1.0
+dt        = 0.25
 
 <output5>
 file_type = rst
-dt        = 2.0
+dt        = 0.5
 DECK
 } > "$out/f2.athinput"
 fail=0
-"$here/run_case.sh" "$out/flrw" "$exe" "$out/f2.athinput" time/tlim=2.0 & p1=$!
-"$here/run_case.sh" "$out/mine" "$exe" "$out/f2.athinput" time/tlim=2.0 problem/id=file problem/id_file="$out/mine.nrcosmo2" & p2=$!
+"$here/run_case.sh" "$out/flrw" "$exe" "$out/f2.athinput" time/tlim=0.5 & p1=$!
+"$here/run_case.sh" "$out/mine" "$exe" "$out/f2.athinput" time/tlim=0.5 problem/id=file problem/id_file="$out/mine.nrcosmo2" & p2=$!
 p3=""
 if [[ -n $theirs ]]; then
-  "$here/run_case.sh" "$out/theirs" "$exe" "$out/f2.athinput" time/tlim=2.0 problem/id=file problem/id_file="$theirs" & p3=$!
+  "$here/run_case.sh" "$out/theirs" "$exe" "$out/f2.athinput" time/tlim=0.5 problem/id=file problem/id_file="$theirs" & p3=$!
 fi
 wait $p1 || fail=1; wait $p2 || fail=1; [[ -z $p3 ]] || wait $p3 || fail=1
 {

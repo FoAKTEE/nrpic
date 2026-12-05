@@ -47,7 +47,7 @@ nx3       = 8
 refinement       = static
 max_nmb_per_rank = 64
 
-<refinement1>
+<refined_region1>
 level = 1
 x1min = 65.0                           # blocks [lambda/2, lambda): the wave crosses two level boundaries
 x1max = 123.0

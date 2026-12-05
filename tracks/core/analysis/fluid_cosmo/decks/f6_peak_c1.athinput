@@ -1,9 +1,11 @@
 # F6 of source item C1 as run by the core role (tracks/core/JOURNAL-delta-c1.md): the collapse
-# agent's proposed deck tracks/orch/delta/pbh/collapse/decks/f6_peak.athinput with three changes:
+# agent's proposed deck tracks/orch/delta/pbh/collapse/decks/f6_peak.athinput with four changes:
 #   <coord> a = 0.0     coordinates.cpp reads it without a default when a fluid lives on a
 #                       dynamical metric
 #   <problem> user_hist = true   the record of the lapse, chi and the energy density
 #   restart files every 20 instead of 10 (2.4 GB each)
+#   <refinementN> renamed <refined_regionN>: AthenaK reads the static regions under that name and
+#                       stops on a block name it does not know
 # Everything else, and the description that follows, is the collapse agent's.
 #
 # (original header) F6 of source item C1 (request collapse-leg, tracks/orch/delta/pbh/outbox): a spherical peak of the
@@ -59,7 +61,7 @@ max_nmb_per_rank = 720      # 687 blocks expected (root 56, then 37, 189, 189, 2
 
 # Edges are set 0.1 inside the block faces they are meant to reach (block sizes 11.5, 5.75, 2.875,
 # 1.4375 on levels 1 to 4), so that rounding cannot pull in one more layer of blocks.
-<refinement1>
+<refined_region1>
 level = 1
 x1min = -22.9
 x1max = 22.9
@@ -68,7 +70,7 @@ x2max = 22.9
 x3min = -22.9
 x3max = 22.9
 
-<refinement2>
+<refined_region2>
 level = 2
 x1min = -17.15
 x1max = 17.15
@@ -77,7 +79,7 @@ x2max = 17.15
 x3min = -17.15
 x3max = 17.15
 
-<refinement3>
+<refined_region3>
 level = 3
 x1min = -8.525
 x1max = 8.525
@@ -86,7 +88,7 @@ x2max = 8.525
 x3min = -8.525
 x3max = 8.525
 
-<refinement4>
+<refined_region4>
 level = 4
 x1min = -4.2125
 x1max = 4.2125
