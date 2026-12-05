@@ -151,3 +151,33 @@ emulation of the driver from its source (entry 0, finding 5; `c2lib.Tree`). Clau
 Refuted by any differing set or flag, a ratio error above 1e-3, or one differing character in (iv).
 If the predictor's smallest margin (distance of a ratio from a deciding threshold) is below 1e-3 in a
 case, that case cannot be predicted to the block and I say so instead of calling it held.
+
+## 2026-12-04 18:31 CST, entry 3: two runs lost to memory limits; a second look at the static levels of the F6 deck
+
+The processor lane came up at 18:23 (job 24996087, node cn137, 64 of its 128 cores). Two findings on
+the lane itself: an overlapping step of n cores is given the first n cores of the allocation, where
+every agent's steps then run on top of each other, and a mask outside them is refused ("CPU binding
+outside of job step allocation"); a step that asks for all 64 cores accepts the mask. `reg.sh` does
+that, and my steps sit on cores 96 to 103 and 112 to 119.
+
+**Runs that tested nothing** (both registered, both failed for memory, no prediction touched):
+- `orch-20261205-002747-c2aa9bd` (P-B): `adm_mass_puncture` ran and held (6 files identical); both
+  `by_eta` cases were killed in both executables (status 137) under the step's 8 GB: the deck reserves
+  room for 2048 MeshBlocks of 16^3 cells, about 34 GB. It has 428 blocks at the start. The driver
+  now passes `mesh_refinement/max_nmb_per_rank=640` to both executables.
+- `orch-20261205-002736-1da0062` (P-a): every case killed at start-up (status 137) under 6 GB: room
+  for 1400 blocks of 8^3 cells is 6.2 GB at the least. Repeated with 20 GB.
+
+**P-f6mesh, an addition before the run** (entry 2 predicted 687 blocks for the renamed deck, taking the
+count from the deck's comment; that stands as written and may now fail). Reading `build_tree.cpp`
+again for the proposed variant deck: a region of level l is turned into the range of level-l block
+indices it overlaps, the lower end is rounded down to an even index and the upper end up to an odd one,
+and nodes are added in steps of two. So a region refines every block of level l-1 it touches, whole;
+it cannot make 6 blocks of level l per direction about a point that is a block corner on every level,
+which is what the comment's "216 leaves" per level assumes. With the F6 regions (half widths 22.9,
+17.15, 8.525, 4.2125 about the origin; level-1 blocks 11.5 wide) I expect instead 8 blocks per
+direction on every refined level: 512 blocks on levels 2, 3 and 4 before leaves are counted, the level-2
+cube reaching +-23, which makes every root block a neighbour of level 2 and so refines the whole root:
+levels 0 to 4 with 0, 448, 448, 448, 512 leaves, 1856 blocks, 7.6e6 cells, 2.7 times the deck's
+estimate. Refuted (and entry 2's number confirmed) if the mesh-only run reports 687. C1's working deck
+has the blocks renamed since about 18:25 and still expects 687 (its P-F6s).

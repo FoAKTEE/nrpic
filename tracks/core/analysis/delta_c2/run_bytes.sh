@@ -6,7 +6,8 @@
 #
 # Decks: problems/tests/adm_mass_puncture.athinput as it stands (Z4c_AMR constructed, no
 # adaptive mesh); problems/puncture/by_eta.athinput for 32 cycles (adaptive mesh,
-# <z4c_amr> method = tracker); the same with z4c_amr/method=chi.  Each through
+# <z4c_amr> method = tracker); the same with z4c_amr/method=chi; both with room for 640
+# MeshBlocks instead of the 2048 of the deck (34 GB of memory otherwise).  Each through
 # tracks/orch/delta/compare_deck.sh. Writes <outdir>/RESULT.
 set -uo pipefail
 out=$(mkdir -p "$1" && cd "$1" && pwd); ref=$2; new=$3
@@ -18,8 +19,8 @@ cmpd=$wt/tracks/orch/delta/compare_deck.sh
   echo "ref $ref $(sha256sum < "$ref" | cut -c1-16)"; echo "new $new $(sha256sum < "$new" | cut -c1-16)"; } > "$out/RESULT"
 ok=1
 "$cmpd" "$out/adm" "$ref" "$new" "$wt/problems/tests" adm_mass_puncture.athinput > "$out/adm.txt" 2>&1 &
-"$cmpd" "$out/bye_tracker" "$ref" "$new" "$wt/problems/puncture" by_eta.athinput time/nlim=32 > "$out/bye_tracker.txt" 2>&1 &
-"$cmpd" "$out/bye_chi" "$ref" "$new" "$wt/problems/puncture" by_eta.athinput time/nlim=32 z4c_amr/method=chi > "$out/bye_chi.txt" 2>&1 &
+"$cmpd" "$out/bye_tracker" "$ref" "$new" "$wt/problems/puncture" by_eta.athinput time/nlim=32 mesh_refinement/max_nmb_per_rank=640 > "$out/bye_tracker.txt" 2>&1 &
+"$cmpd" "$out/bye_chi" "$ref" "$new" "$wt/problems/puncture" by_eta.athinput time/nlim=32 mesh_refinement/max_nmb_per_rank=640 z4c_amr/method=chi > "$out/bye_chi.txt" 2>&1 &
 wait
 for c in adm bye_tracker bye_chi; do
   { echo "--- $c"; cat "$out/$c/RESULT"; grep -h "MeshBlocks\|nmb\|Number of MeshBlocks" "$out/$c/new.log" | tail -2; } >> "$out/RESULT"
