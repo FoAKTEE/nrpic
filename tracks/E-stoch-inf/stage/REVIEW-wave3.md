@@ -1296,3 +1296,57 @@ Predictions before my reruns (committed 16:14 UTC):
 - (X2) `check256.py selftest --real` on ONE member (the last dump of USR256P): the package's reader is bit-identical to
   `nrpic.scalar_field.read_dump` on all sixteen variables of that 256^3 dump, and the synthetic checks hold as in
   E-20261204-134422-0b9af65 (E, O, A128, B128 to 1.4e-11). Refuted by any byte difference or a synthetic check failing.
+
+Outcomes:
+- (X1) HOLDS. Rerun E-20261205-161620-ef3e059 (the package's command, 4 threads); comparison
+  E-20261205-162019-1649c24 (`stage/review_b77_x1.py`, figure looked at: every tt_* row at exact equality): 910
+  class-shell rows, the same class-shells, every verdict and every row field identical (largest relative difference
+  0). The full `check256.json` differs from the helper's only in four wall-time log lines; both figures are
+  byte-identical. Two earlier tries of the comparison failed on my script errors and stay on record
+  (E-20261205-161959-a333c93: a keyword that is not an identifier; E-20261205-162008-930ba55: `nrpic` not on the path).
+- (X2) HOLDS. Selftest with `--real` on ONE member, the last dump of USR256P (E-20261205-162036-d5da15b, figure looked
+  at): the package's NRSFDMP2 reader equals `nrpic.scalar_field.read_dump` to 0.0 on that 256^3 dump (the helper had
+  shown it on the 128^3 USR128S dump only); synthetic checks as in E-20261204-134422-0b9af65 (1.4232726e-11, T5/T6/T7
+  identical, PASS).
+- My own statistics of the U1 set from the committed summary (E-20261205-160933-194e5ab, `fig_u1_stats.png` looked
+  at): A128/O256 1.58 to 5.42, median 2.20 (CHECK.md: "1.6 to 5, mostly 2.0-2.25": confirmed, the top is 5.4); signed
+  cosine median 0.99999 but six body class-shells with |n|^2 >= 432 lie at 0.56 to 0.93 (CHECK.md line 62 says "+0.96 to
+  +1.00": NOT confirmed as written for those six; the statement holds for axis and for all classes at |n|^2 <= 40).
+  This does not touch (a)-(d) or the note (the note quotes the ratio only). The fourth-order share of A128, bounded from
+  the 128^3 half/one ratio of the even-dominated power, is at most 0.65 (median 0.17): A128 on the U1 set is not
+  dominated by the fourth order.
+- Confirmed from the artefacts: (a)-(d) of round1 entry 6 by an independent reader (now reproduced bit for bit), the
+  projector dependence of (b), the E256/B128 reading (median 0.986), the like-for-like crossover 11.40. Not checked by
+  me: the stencil-projector numbers (465, 2301) beyond the helper's side-by-side with the lead's pair256.json
+  (E-20261204-135530-3566e60); the lead's cross term X.
+- What the track does with each item of CHECK.md section 4: items 1-4 are the four wordings, applied in
+  future/round1/JOURNAL.md entry 10 (entry 8 is not edited) and in the note (page 21, ledger R28 rows quoting CHECK.md
+  lines 42, 43, 44, 47, 62, 73); item 5 (the earlier "recomputation" covered (c), (d) only) is recorded in entry 10;
+  item 6 (like for like 11.40, move 2.06) is what the note now says; item 7 needs nothing. Section 6 (U1 open): the
+  second amplitude at 256^3 is entered (X.3).
+
+### X.2 The four wordings (decision 0089 item 3)
+- Journal: future/round1/JOURNAL.md entry 10; README of round1 updated. STATUS rewritten. stage/DRAWS.md does not
+  quote the 256^3 pair (no "256" in it): unchanged.
+- Note: the sentence "A 256^3 sign pair ... is queued" replaced by the pair as read twice (projector named, leak
+  restricted, induced power mesh-converged, separation at every shell, U1 open, second amplitude entered); reading (i)
+  "is the test of whether the crossover moves" replaced by "moves out from |n| = 11.4 to 23.5". Ledger first: seven rows
+  (R28 E-20261205-161212-cd3ea0a, 252 rows, nothing else changed; repro/note entries 47-48), compile
+  E-20261205-161535-926b947 (45 pages, 0 undefined), page 21 read.
+
+### X.3 U1: the second amplitude
+- Prediction committed first (round1 entry 9, commit ef2ab3d47 at 16:10:22 UTC): first order (R_O = P(Oh)/P(O) median
+  in [0.20, 0.30] on the U1 set), with what each candidate order would mean (first: a lattice term outside the static
+  symbol; third: odd nonlinear response; an even order inside O: a broken sign symmetry; s-independent: rounding) and
+  controls K1-K3. Decision 0089's "second order as the fourth power" is read as candidate (iii): the odd part of an
+  exact sign pair holds only odd orders.
+- Entered after the commit: q0179 E-f1-half256p (job 6252), q0180 E-f1-half256m (job 6253), priority 2, v0.12 card
+  build as q0169/q0170, 1.0 card-h requested each (0.54 expected), 17.9 GB each. Pending at 16:21 UTC.
+
+### X.4 Failed or open
+- Failed: two registered comparison runs of this session on script errors (above); no prediction of this session
+  failed (R28 252 rows, compile 45 pages, X1, X2 as predicted).
+- Four clock times in records were written from estimates and corrected to their commit times (repro/note entries 47
+  and 48, round1 entry 10, this part's header).
+- Open: U1 read (q0179/q0180 and a four-member reader with a planted test); core's four-rank check; draws seeds;
+  slice question; (V) steps 2-3; G4.

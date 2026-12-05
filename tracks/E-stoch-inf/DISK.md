@@ -91,3 +91,12 @@ for the pair against the 21.5 GB the queue entry stated (the restart files were 
 agent has read the pair (round1 entry 8), then class B for the restart files (the pair needs no continuation). The
 session's other runs together below 50 MB. Nothing deleted. Planned for Delta (future/delta/PLAN.md): P1 256 GB, P4
 1.69 TB, on Delta's /work/hdd, not here.
+
+## Update of batch 77 (2026-12-05, lead of E)
+
+Entered q0179 E-f1-half256p and q0180 E-f1-half256m (round1 entry 9; deck usr256_pair.athinput, output1 dt = 100):
+expected 17.92 GB each as for q0169/q0170 (five dumps 10.7 GB and two restart files 3.24 GB each), 35.8 GB together,
+under the 0.15 TB limit of a single entry. The pair q0169/q0170 has now been read by a second agent
+(check256/CHECK.md): its two restart files per member (13.0 GB) become class B (the pair needs no continuation); the
+dumps stay class C until U1 is read with the half-amplitude members. This session's processor runs together below
+60 MB. Nothing deleted.
