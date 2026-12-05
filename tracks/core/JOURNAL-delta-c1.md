@@ -339,3 +339,38 @@ on the unknown name (the same mistake as mine above, found by the byte test befo
 spent). It also lacks `<coord> a` (entry 3). My copy `tracks/core/analysis/fluid_cosmo/decks/
 f6_peak_c1.athinput` has both corrected; whether the regions then give the 687 MeshBlocks the deck
 expects is part of the start test P-F6s.
+
+## 2026-12-04 18:45 CST, entry 8: outcome of F1 on processors; a prediction on the constraint damping
+
+A correction first: entry 7 says the fluid with Z4c runs at 2.6e4 cell updates per second on a quiet
+core. That was my misreading of a wall time. The code's own figure for the three F1 runs is 1.35e4
+per second and core, the same as on the shared cores of entry 6.
+
+Runs: orch-20261205-002553-560a55e (c1: H_0 dt = 1/128; c2: 1/256; y1: the second step realisation;
+8^3 cells, one MeshBlock, a = 1 to 100, 12672 and 25344 steps, status 0; the run is marked failed
+because my analysis step looked for a history file under a wrong name) and the analysis
+orch-20261205-004258-dee0b5f (figure f1.png, looked at: the lapse error and the Hamiltonian norm rise
+steadily with a, the two step sizes run parallel a factor 8 apart; the radiation part of rho a^4 is
+flat after the first half unit of time; the momentum norm is rounding noise; the homogeneity curves
+sit on the plotting floor, being exactly zero).
+
+| Clause | Outcome |
+|---|---|
+| P-F1a (runs, homogeneous, W = 1) | HOLDS, trivially on one MeshBlock: max - min of lapse and density exactly 0, W exactly 1. The multi-block statement waits for the 32^3 run on a card. |
+| P-F1b (alpha sqrt(chi) within 1e-5 of 1; my number 1e-6) | **FAILS at H_0 dt = 1/128**: -9.4e-5 at a = 100 (alpha/a - 1 = -1.6e-4); -1.2e-5 and -2.0e-5 at 1/256. Third order in the step (ratios 8.05 and 8.13), so the draft's 1e-5 needs H_0 dt <= 1/300 and my 1e-6 was wrong by two orders. The error is not made early and kept: it grows roughly as a^1.3 through the run. |
+| P-F1c (rho a^4: tracer 9.9e-7 plus truncation 0.3e-6 to 7e-6) | The sum is +1.15e-6 (1.01e-6 at half the step), so the draft's "1e-6" fails by the tracer, as foretold. **My truncation range FAILS on the low side**: the radiation part alone is off by 1.6e-7 (2.0e-8 at half the step), nine times below my nominal; it is made in the first half unit of time and flat afterwards. Measured with the code's own chi (rho/chi^2); with the exact a the lag of the lapse shows instead (2.6e-4). |
+| P-F1d (half the step: factor 6 to 10) | HOLDS: 8.07 (radiation part), 8.05 (alpha sqrt(chi)), 8.05 (Hamiltonian norm), constant through the run. The deviations are the time integrator's. |
+| P-F1e (Hamiltonian 1e-8 to 1e-5 of 16 pi rho, largest in the first e-fold; momentum below 1e-12) | **FAILS**: 8e-8 after the first records, then it grows about as a^2.5 to 1.8e-4 at a = 100 (2.2e-5 at half the step). Momentum 1e-13: holds. The violation is seeded by the first steps (where H dt is largest) and then grows relative to the falling 16 pi rho; in absolute terms it falls. |
+| P-F1f (tracer conserved) | HOLDS, better than said: D chi^(-3/2) constant to 2e-14. |
+
+What this means for the collapse leg: at the F6 deck's step (H_0 dt = 0.022 at the start, 2.9 times
+the step of c1) the same curve gives a homogeneous Hamiltonian violation of about 5e-5 of 16 pi rho at
+re-entry (a = 18) and 1e-3 at a = 60, if the damping of the F6 deck (kappa1 = 0.5 per unit of
+coordinate time, against 0.02 in the F1 deck) does not change it. That is the next question.
+
+**Prediction P-F1g (damping).** The run c1 with `<z4c> damp_kappa1 = 0.5` (and nothing else changed):
+the damping rate 0.5 exceeds the growth rate 2.5/(1 + t) of the violation from t = 4 on, so the
+Hamiltonian norm stays below 1e-6 of 16 pi rho for a > 10 and is below 1e-7 at a = 100 (against
+1.8e-4); the error of alpha sqrt(chi) at a = 100 falls by more than a factor 3 from 9.4e-5. Refuted if
+the Hamiltonian norm at a = 100 is above 1e-5, in which case the damping does not act on this mode and
+the step is the only handle.

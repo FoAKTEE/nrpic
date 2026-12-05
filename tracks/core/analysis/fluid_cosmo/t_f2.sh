@@ -57,7 +57,7 @@ wait $p1 || fail=1; wait $p2 || fail=1; [[ -z $p3 ]] || wait $p3 || fail=1
     echo "== flrw against theirs"
     python3 "$here/cmp_runs.py" "$out/flrw" "$out/theirs" || fail=1
   fi
-  for d in flrw mine theirs; do [[ -d $out/$d ]] && { echo "$d: $(tail -1 "$out/$d/athena.log"), $(grep -c . "$out/$d"/*.user.hst) history lines"; }; done
+  for d in flrw mine theirs; do [[ -d $out/$d ]] && { echo "$d: $(tail -1 "$out/$d/athena.log"), $(cat "$out/$d"/*.hst | grep -vc "^#") history records"; }; done
 } 2>&1 | tee "$out/f2.txt"
 [[ ${PIPESTATUS[0]} -eq 0 ]] || true
 grep -q "DIFFER\|MISSING" "$out/f2.txt" && fail=1

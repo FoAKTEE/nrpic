@@ -22,3 +22,22 @@ def read(path):
             tmin = a[i, 0]
     a = a[keep]
     return {n: a[:, i] for i, n in enumerate(names)}
+
+
+def find(run, kind):
+    """path of a history file of a run directory: kind 'user' (the generator's record),
+    'z4c' (constraint norms) or 'mhd'. The Z4c file is <base>.z4c.user.hst, so a pattern
+    *.user.hst alone would match two files."""
+    import glob
+    import os
+    fs = sorted(glob.glob(os.path.join(run, "*.hst")))
+    if kind == "z4c":
+        fs = [f for f in fs if ".z4c." in os.path.basename(f)]
+    elif kind == "mhd":
+        fs = [f for f in fs if os.path.basename(f).endswith(".mhd.hst")]
+    else:
+        fs = [f for f in fs if os.path.basename(f).endswith(".user.hst")
+              and ".z4c." not in os.path.basename(f)]
+    if len(fs) != 1:
+        raise FileNotFoundError("%d history files of kind %s in %s" % (len(fs), kind, run))
+    return fs[0]

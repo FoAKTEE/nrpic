@@ -28,7 +28,6 @@ fail=0
 for p in "${pids[@]}"; do wait "$p" || fail=1; done
 for c in ${cases//,/ }; do
   echo "$c: $(grep -h "zone-cycles/cpu_second\|cpu time used" "$out/$c/athena.log" | tr '\n' ' ') $(tail -1 "$out/$c/athena.log")"
-  tail -1 "$out/$c"/*.user.hst | cut -c1-140
 done | tee "$out/f1_runs.txt"
 if [[ -d $out/c1 && -d $out/c2 ]]; then
   python3 "$here/f1_analyse.py" "$out" "$out/c1" "$out/c2" | tee "$out/f1.txt" || fail=1

@@ -27,11 +27,11 @@ export OMP_NUM_THREADS=1
 if [[ -n $np && -n $cpus ]]; then
   # one listed core per rank: the step is opened over the whole allocation, each rank pins itself
   /usr/bin/time -v -o time.txt /usr/bin/srun --jobid="${lane:?--lane}" --overlap -N1 -n "$np" -c $((64/np)) \
-      --mem="${MEMG:-32}"g --cpu-bind=none --mpi=cray_shasta --kill-on-bad-exit=1 \
+      --mem="${MEMG:-48}"g --cpu-bind=none --mpi=cray_shasta --kill-on-bad-exit=1 \
       bash -c 'IFS=, read -ra C <<< "$0"; exec taskset -c "${C[$SLURM_PROCID]}" "$@"' "$cpus" \
       "$exe" -i "$deck" "$@" -d "$out" > athena.log 2>&1 < /dev/null
 elif [[ -n $np ]]; then
-  /usr/bin/time -v -o time.txt /usr/bin/srun --jobid="${lane:?--lane}" --overlap -N1 -n "$np" -c 1 --mem="${MEMG:-32}"g \
+  /usr/bin/time -v -o time.txt /usr/bin/srun --jobid="${lane:?--lane}" --overlap -N1 -n "$np" -c 1 --mem="${MEMG:-48}"g \
       --mpi=cray_shasta --kill-on-bad-exit=1 "$exe" -i "$deck" "$@" -d "$out" > athena.log 2>&1 < /dev/null
 else
   /usr/bin/time -v -o time.txt "$exe" -i "$deck" "$@" -d "$out" > athena.log 2>&1 < /dev/null

@@ -21,7 +21,7 @@ COLS = ("alpha-mean", "chi-mean", "rho-mean", "rhoa4-mean", "D-min", "alpha-min"
 
 
 def main():
-    runs = [hst.read(glob.glob(os.path.join(r, "*.user.hst"))[0]) for r in sys.argv[1:]]
+    runs = [hst.read(hst.find(r, "user")) for r in sys.argv[1:]]
     n = min(len(r["time"]) for r in runs)
     i = n - 1
     print("last common record: t = %.6f (%d records)" % (runs[0]["time"][i], n))

@@ -22,8 +22,8 @@ RHOB = 3.0*H0*H0/(8.0*math.pi)
 
 
 def one(run):
-    u = hst.read(glob.glob(os.path.join(run, "*.user.hst"))[0])
-    z = hst.read(glob.glob(os.path.join(run, "*.z4c.hst"))[0])
+    u = hst.read(hst.find(run, "user"))
+    z = hst.read(hst.find(run, "z4c"))
     t = u["time"]
     a = 1.0 + H0*t
     d0 = u["D-min"][0]
@@ -132,7 +132,7 @@ def main():
         x.set_xlabel("a = 1 + H0 t")
         x.legend(fontsize=7)
         x.grid(alpha=0.3)
-    fig.suptitle("F1: homogeneous radiation, 32^3, rk3")
+    fig.suptitle("F1: homogeneous radiation, rk3, H0 dt = 1/128 and 1/256 (processors: 8^3 cells)")
     fig.tight_layout()
     fig.savefig(os.path.join(out, "f1.png"), dpi=110)
 

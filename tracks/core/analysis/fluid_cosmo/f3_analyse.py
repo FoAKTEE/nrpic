@@ -87,7 +87,7 @@ def one(run):
         r["H_rms_inh"].append(math.sqrt(np.sum(q["w"]*(q["con_H"] - hm)**2)/np.sum(q["w"])))
         r["ncell"].append(len(x))
     r = {k: np.array(v) for k, v in r.items()}
-    z = hst.read(glob.glob(os.path.join(run, "*.z4c*.hst"))[0])
+    z = hst.read(hst.find(run, "z4c"))
     r["hst_t"] = z["time"]
     r["hst_H"] = np.sqrt(np.abs(z["H-norm2"])/z["Volume"])
     r["hst_M"] = np.sqrt(np.abs(z["M-norm2"])/z["Volume"])

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Start of the F6 deck on processors (source item C1): the initial slice on five levels, and a few steps.
 #
-#   t_f6_start.sh <outdir> <athena executable (MPI)> <lane job id> <ranks> <deck> <label>=<NRCOSMO2 file> ...
+#   t_f6_start.sh <outdir> <athena executable (MPI)> <lane job id> <ranks> <deck> [block/key=value ...] <label>=<NRCOSMO2 file> ...
 #   (environment: NLIM, default 2; MEMG, memory of the step in GB, default 32)
 #
 # Per file, one run of NLIM steps; then, from the history file and the table output of the constraints
@@ -15,10 +15,13 @@ cpus=(); [[ $np == *:* ]] && { cpus=(--cpus "${np#*:}"); np=${np%%:*}; }
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 mkdir -p "$out"; cd "$out"
 fail=0
-for lf in "$@"; do
+# arguments block/key=value are overrides for every run; the others are <label>=<file>
+extra=(); cases=()
+for a in "$@"; do if [[ ${a%%=*} == */* ]]; then extra+=("$a"); else cases+=("$a"); fi; done
+for lf in "${cases[@]}"; do
   lab=${lf%%=*}; file=${lf#*=}
   "$here/run_case.sh" --np "$np" --lane "$lane" "${cpus[@]}" "$out/$lab" "$exe" "$deck" time/nlim="${NLIM:-2}" \
-      job/basename="$lab" problem/id_file="$file" || fail=1
+      job/basename="$lab" problem/id_file="$file" "${extra[@]}" || fail=1
   {
     echo "== $lab ($file)"
     grep -h "Total number of MeshBlocks\|zone-cycles/cpu_second\|cpu time used\|FATAL\|Elapsed\|Maximum resident" -A1 \
