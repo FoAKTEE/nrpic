@@ -259,3 +259,52 @@ global maximum of Cbar_l[zeta] over centre and radius, every candidate's lambda_
   Member-to-member scatter of ln[lambda_c(A2,8)/lambda_c(L1)]: 2 to 6 per cent; of ln[lambda_c(Z)/
   lambda_c(L1)]: 4 to 12 per cent. Refuted if fewer than 8 are ambiguous (then the list for C1 cannot
   discriminate and must be built differently).
+
+## Entry 5 (2026-12-04 19:02 CST): a relay from the collapse leg; my own derivation of its three coefficients, before reading its
+
+Runs C (`orch-20261205-002931-5979f6b`), D (`orch-20261205-004620-803fdae`) and the analysis
+(`orch-20261205-004945-fa1705c`) are done; their outcomes are entry 7. Before writing them up, a message
+from the orchestrator: the collapse leg found that on a lattice peak the compaction depends on how the
+average is taken (reader: angular mean of zeta, then C_l - 3 C_l^2/8; geometric: area-weighted mean Ricci
+scalar, `analysis/ricci_compaction.py`; density and conformal factor averaged separately,
+`collapse/nr_member_id.py`), and reads it as: the coordinate, area and proper-volume means of the
+3-curvature are -10, -2, +2 times <|grad zeta|^2>. I am asked to re-derive the three coefficients without
+reading its derivation, and to say whether "no threshold on the averaged criterion" survives under each
+weighting. I have NOT opened collapse/JOURNAL entries 13 to 15 or README section 13 at this point; from the
+collapse leg I have read only README sections 0 to 8 (this morning) and, just now, the docstring and code of
+`analysis/ricci_compaction.py` (the definition of the geometric construction, not a derivation).
+
+**Derivation [DERIVED].** gamma_ij = e^(2 zeta) delta_ij = psi^4 delta_ij with psi = e^(zeta/2). In three
+dimensions R = -8 psi^-5 lap psi, and lap psi = e^(zeta/2) (lap zeta / 2 + |grad zeta|^2 / 4), so
+
+    R = -e^(-2 zeta) (4 lap zeta + 2 |grad zeta|^2).
+
+On the torus, for a weight e^(p zeta): int e^(p zeta) R = -int e^((p-2) zeta) (4 lap zeta + 2 |grad zeta|^2),
+and int e^(s zeta) lap zeta = -s int e^(s zeta) |grad zeta|^2 (one integration by parts, no boundary), hence
+
+    int e^(p zeta) R d^3x = (4p - 10) int e^((p-2) zeta) |grad zeta|^2 d^3x        (exact, any amplitude).
+
+- coordinate mean (p = 0): <R> = **-10** <e^(-2 zeta) |grad zeta|^2>;
+- area weight (p = 2): <e^(2 zeta) R> / <e^(2 zeta)> = **-2** <|grad zeta|^2> / <e^(2 zeta)> (the Laplacian
+  integrates to zero: no approximation);
+- proper-volume weight (p = 3): <e^(3 zeta) R> / <e^(3 zeta)> = **+2** <e^zeta |grad zeta|^2> / <e^(3 zeta)>.
+
+The three numbers -10, -2, +2 are right, as exact statements with the weights shown; at leading order all
+three multiply the same <|grad zeta|^2>. The sign changes at p = 5/2. For a spherical profile the same
+identity is the statement that C(r) = (1/3R) int_0^R R[gamma] R'^2 dR' = (2/3)[1 - (1 + r zeta')^2] with the
+AREAL element R^2 dR = e^(3 zeta)(1 + r zeta') r^2 dr (I checked the total derivative term by term): the
+measure that makes the mass excess a boundary term is neither the coordinate, nor the area, nor the proper
+volume one, and for non-spherical data no shell-by-shell measure does it. The box-mean density on the
+constant-mean-curvature slice follows from the Hamiltonian constraint with 16 pi G rho_b = 6 H^2:
+<delta> = <R>/(6 H^2) = -(5/3) <e^(-2 zeta)|grad zeta|^2>/H^2, the collapse leg's checked number.
+Honesty about the order: I did this derivation before writing any expectation down, so there is no
+prediction to score for it; the result agrees with the relayed coefficients.
+
+**What it means for a lattice peak** [DERIVED]. With the angular mean zbar(r) and the angular variance of
+the gradient, D(r) = <|grad zeta|^2>_shell - zbar'(r)^2 >= 0 (all multipoles above the monopole and all
+radial structure that averages out of zbar), the area-weighted shell mean of e^(2 zeta) R is the reader's
+integrand minus 2 D(r): to leading order the geometric compaction is the reader's less
+(2/9) <D> R^2, and a coordinate-weighted density gives about -(10/9) <D> R^2 before the correlation terms.
+D is fed by k^2 P(k): by the SHORT modes. This is the same disease as the tangency of entry 2 and the
+q_lin of entry 3, in a second place: every non-linear compaction of a lattice peak contains the short
+modes at second order with a weight that depends on the construction.
