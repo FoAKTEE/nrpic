@@ -2618,3 +2618,37 @@ continuation, nrpic.hst the two histories concatenated; a2_invariant.py --n 64 -
 - Card cost: P0S_cont 6680 cycles in 3199 s, 0.48 s per cycle on average (0.89 card-hours of the job); P0S in all
   (q0165 share + q0174) about 1.3 card-hours to t = 97.5. Peak card memory 10417 MiB (1 ppc, 64^3 root).
 - No further job: q0174 reached tlim 97.5 with its crossing at 75-77.5; the second single job of 0083 item 6 is NOT needed.
+
+## 2026-12-05 08:11 PST (date printed 08:10:54) (lead of batch 77): q0175 (P0K) closed; the continuum reference of decision 0089 item 4; predictions before the two readings
+Facts. q0175 = run A-20261204-062923-b2aaa21, job 6192, COMPLETED (00:28:01 in Slurm), "Terminating on time limit" at
+t = 92.50 (cycle 9732), exit 0, peak card memory 10417 MiB (log footer); closed today with nrpic-run finish (405 files,
+9.27 GB, checksummed). Executable .work/build_gpu_v13/src/athena (core-v0.13, sha256 7e741caa...). Snapshots
+peak.part.00000-00037 (t = 0-92.5, every 2.5). One part, never continued. [VERIFIED from the files]
+Reading P0K (no new data): a2_invariant.py --n 64 --reference 4.638 --band 4.865 5.783 --label P0K on its P0K dir; then
+spread_partial.py with P0S joined (A-20261204-115456-b8eca29), P0C joined (A-20261203-221538-974ef8f) and P0K in the
+P0L slot (as HANDOFF of batch 75 says; P0L stays read by A-20261201-125233-f505653). PK1 of 2026-12-03 14:21, UNCHANGED:
+P0K's min J within 5 per cent of P0C's at t = 10, 20, 30, 40, 50 and P0K's first J <= 0 in code (82.5, 90.0]. Refuted in
+favour of the cloud: P0K within 5 per cent of P0L's min J at t = 10-50. Otherwise a split, recorded as such.
+Continuum check (decision 0089 item 4; scripts/continuum_ref.py, processors, 1 core). What I expect from reading
+make_peak_ic.py and cosmo/ic/make_field.py before running anything:
+- CR1: BOTH 1.4763 and 1.4695 have the box mean of psi_N removed. make_peak_ic.py:125 hands delta_N to make_field.build,
+  which forms psi_N spectrally with the k = 0 mode set to zero (cosmo/ic/make_field.py:38-39) and the particle density
+  rho_p = rho_m (1 + delta_N - 2 psi_N) from that zero-mean psi_N (make_field.py:117-119); make_peak_ic.py:140 records
+  the removed mean, max|psi_N(tool) + 0.6 zeta| = 0.0018413 = 0.6 <zeta>. 1.4763 is the continuum value AT THE PEAK
+  (r = 0: 1 + 0.4 mu + 1.2 mu - 1.2 <zeta> with mu = 0.3); 1.4695 is the same field at the mesh cell centres nearest the
+  peak (r = sqrt(3) h/2 = 0.271; the mesh has no cell centre at the peak, make_peak_ic.py:39; id.json's delta_N_max and
+  max_abs_psiN are mesh maxima). Without the removal: 1.4800 at the peak, 1.4732 at the nearest cell centre. Refuted:
+  1.4695 reproduced only without the removal, or any of the four values off by more than 2e-4.
+- CR2: the density the builder gives the central particle (tag 0 at the origin; the staggered lattice of odd ppc puts a
+  particle on the peak) is the cubic-spline value of the zero-mean fields at the origin (make_field.py:117-119,
+  cosmo_id.py:72-76), within 1e-3 of 1.4763; recovered from the data file itself (m of tag 0 in track.json over
+  rho_m psi^6 J h^3) it agrees with that to 1e-6. Refuted: nearer 1.4695 than 1.4763.
+- CR3: at fixed L the nearest-cell-centre value rises toward 1.4763 as h^2 (n = 64, 128, 256: about 1.4695, 1.4746,
+  1.4759). Refuted: not monotone, or a limit other than the peak value by more than 2e-4.
+- CR4: the central closed-Friedmann element reproduces the reader's 48.37 (1.4763) and 50.63 (1.4695) with its H0 =
+  1.12625 (which I expect to be the analytic divergence) and CHECK.md's 49.05 with H0 = 1.1271 (finite-difference
+  divergence), to 0.01. Refuted: off by more than 0.05.
+If CR1-CR3 hold, the one reference is 1.4763 at the peak: the continuum the member samples (zero-mean psi_N is how the
+data were built, and the only choice for which the box mean density is rho_m, the background's), evaluated at the
+centre, where the central element and the probe particle sit; 1.4695 is a point 0.27 from the centre. The 4-7-point move
+of the reader would then not be a convention of psi_N but the evaluation point. [JUDGEMENT until the run]
