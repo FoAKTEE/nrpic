@@ -65,10 +65,7 @@ ScalarField::ScalarField(MeshBlockPack *ppack, ParameterInput *pin) :
             "the spacetime is a test background)");
   }
   if (!(pm->three_d)) { SfFatal("<scalar_field> requires a 3D mesh"); }
-  if (global_variable::nranks > 1) {
-    SfFatal("<scalar_field>: the diagnostics and the stochastic sources run on a single "
-            "MPI rank");
-  }
+  // several MPI ranks: MpiInit at the end of this constructor (scalar_field_mpi.cpp)
   if (pm->adaptive) {
     SfFatal("<scalar_field>: adaptive mesh refinement is not supported (uniform and "
             "statically refined meshes are)");
@@ -175,6 +172,7 @@ ScalarField::ScalarField(MeshBlockPack *ppack, ParameterInput *pin) :
   NoiseInit(pin);
   Kick2Init(pin);   // kicks consistent at second order (off when absent)
   DiagInit(pin);
+  MpiInit(pin);     // several ranks and <scalar_field> box_sums (scalar_field_mpi.cpp)
 }
 
 //----------------------------------------------------------------------------------------

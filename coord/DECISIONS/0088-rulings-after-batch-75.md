@@ -1,6 +1,6 @@
 # 0088 Rulings after batch 75 (amends 0006): release core-v0.14 is made; the measured card memory changes the sizing for Delta; Track F's 80-M member
 
-Status: ACCEPTED · 2026-12-04 (05:55 PST) · orchestrator (decision 0017)
+Status: ACCEPTED · 2026-12-04 (05:32 PST) · orchestrator (decision 0017)
 
 To the next gate: F 70. The other allotments stand.
 

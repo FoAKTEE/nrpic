@@ -2,6 +2,23 @@
 
 Nothing is deleted by core; every deletion waits for the user's word (decision 0071 item 2).
 
+## Batch 75 (release session of core-v0.14, 2026-12-04; sizes by `du -sh` at 05:25 PST)
+
+`/data`: 3.6 TB free (97 per cent used). This session wrote about 20 GB under `scratch/core/` (more than 10 GB, so
+listed) and 6.2 GB of builds in `wt/core/.work/` (untracked). Nothing deleted.
+
+| What | Size |
+|---|---:|
+| R1 byte regression core-20261204-115541-61a0cc9 (75 items, v13 and v14 sides) | 7.5 GB |
+| Delta reference set `delta_ref/core-20261204-130354-7ffe92b` (default 3.8, nofma 3.8, inputs 0.004) | 7.5 GB |
+| release tests core-20261204-120457-48946e9 (R2, R3; stopped R4) and core-20261204-121624-19135a5 (R4) | 2.6 GB, 1.7 GB |
+| published `exe/core_nrpic_v14/` | 1.1 GB |
+| builds `wt/core/.work/build_{cpu,cpu_nofma,cpu_mpi,cpu_omp,gpu_mpi}_v14rc` | 6.2 GB |
+
+Keep: the reference set (the user takes `default/` and `inputs/` to Delta; `SHA256SUMS.reference` in
+`analysis/delta_ref/`). Could go after the tag (the user's word first): R1's base side (3.8 GB, the bytes of core-v0.13
+regenerable from `.work/build_cpu_v13`), the stopped run's `r4_ranks/` part (0.2 GB).
+
 ## Batch 73 (second release session; registered reading core-20261203-035705-35ad863)
 
 Reading: `analysis/release_v13/disk_b72.py` again (one `ionice -c3 nice -n 19 du -x --max-depth=1` over
@@ -376,3 +393,23 @@ keep until the release session builds its own), `.work/build_cpu_nd` 1143 and
 `.work/build_gpu_nd` 285 (published copies exist: could go). `core-20261202-203011-ff947da`
 (107, in the listing by its name) is another core session's run. No chain, no restart file to
 thin. Nothing was deleted.
+
+## Batch 74, source session sf-mpi (branch core/sf-mpi; registered reading core-20261203-231238-513ee34)
+
+Reading: `analysis/release_v13/disk_b72.py` once more at 15:12 PST (one `ionice -c3 nice -n 19 du`),
+`fig_disk_b72.png` looked at: the same largest entries as in batch 73 (`tmp/` 61.6 GB first, the runs of 11-15
+to 11-19, the chain series). All of `scratch/core/`: 2.360 TB in 2074 entries. `/data`: 3.7 TB free (97 per cent
+used, `df -h` at 15:23 PST).
+
+| Written by this session | Size |
+|---|---:|
+| byte regression core-20261203-223317-3f320f0 (twelve set-ups, both builds) | 7.5 GB |
+| scalar-field regression core-20261203-223927-ed7488c | 1.7 GB |
+| tests on several ranks: -225806-d937d0b, -231011-a506b19, core-20261204-003028-84f2121, -010707-12b191e, -004225-b52fb4d | 1.0, 3.0, 0.47, 0.08, 0.0003 GB |
+| published `exe/core_sf-mpi/` (four executables, examples) | 0.8 GB |
+| builds in the worktree `wt/core-s1/.work/` (five of this session beside the older ones of the slot) | 7.8 GB in all |
+| card entry q0176 will write six runs of 32 cells with three dumps each | below 0.1 GB |
+
+Nothing deleted. Superseded once the branch is merged or dropped (the user's word first): the two regression
+directories (their verdicts are in the journal), the contraction-off build `wt/core-s1/.work/build_cpu_nofma_sfmpi`.
+No chain was run; no restart series exists.

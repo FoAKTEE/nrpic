@@ -123,3 +123,50 @@
   "next harness session after the resume: continue from coord/digests/harness-wave-3.md, section 'Not done': (f) board and requests, hourly hook_watch sweeps, the live B G1 verify, the full run-runs-config-tests."
  ]
 }
+
+## Batch 76 (2026-12-04), core:clerk-v0.14
+
+**status**: done
+
+**established**
+- Precondition held. The first line of tracks/core/RELEASE-v0.14.md on core/nrpic is the single word RELEASED, and the release commit it names is 1dd5d86ce (the merge of core/sf-mpi into core/nrpic; athenak/src tree 69166a4d). The tag core-v0.14 did not exist before this session.
+- The branch head differs from the release commit only in records and run scripts. `git diff 1dd5d86ce origin/core/nrpic -- athenak/src python/nrpic` is empty: the head dba5596db holds core's batch-76 records and core/delta-port, which core's lead merged at 819e88b98. So main merged the head of core/nrpic, as the task allows.
+- The merge into main had no conflict. Main's head 03a5ef034 was the merge base, so `git merge --no-ff --no-edit core/nrpic` gave merge commit 351732231. After it, HEAD:athenak/src is 69166a4d, the same tree as the release commit.
+- Tag core-v0.14 is pushed: an annotated tag (e2a8d889) on 1dd5d86ce, the release commit and not the branch head, with the message 'core-v0.14: the scalar field and its stochastic module on several MPI ranks (slice, kicks at noise levels 0 and 1, tensor sector, two draws, two to four fields; <scalar_field> box_sums = legacy | ordered)'. `git ls-remote` shows the tag peeled to 1dd5d86ce and main at 66a440d3b.
+- Both release builds were made from the merged main with JOBS=3 each and finished with EXIT 0. The card build .work/build_gpu_v14 took 1087 s (log .work/build_gpu_v14.log) and the processor build .work/build_cpu_v14 took 329 s (log .work/build_cpu_v14.log). Both executables exist in src/athena. The background wrapper reported exit 1 only because of a misused `tail` at its end, not because of either build.
+- Three interface texts were copied to coord/INTERFACES/ (commit a4df1537c): sf_mpi.md (new), run_scripts.md (new) and mpi.md (section 7.1 added). rng.md was deliberately not copied: coord's copy is newer, since it holds the v0.13 dof 256-261 rows that core's copy lacks. Drafts, journals and REQUESTS triage files were left out.
+- CLAUDE.md has one new row for core-v0.14 after the core-v0.13 row; the row is 1487 characters (with the newline, 1488 bytes; at most 1500 allowed). It covers which parts run on several MPI ranks, box_sums = legacy | ordered with ordered giving one rank's bytes on 2, 4 and 8 ranks, what still stops, that on one rank nothing acts without an option while on several ranks a <scalar_field> deck that stopped now runs, the tests by run id, card check q0176 job 6177, the published executables including athena_gpu_mpi, and what is not done.
+- The Machine section of CLAUDE.md now names .work/build_{gpu,cpu}_v14 and core_nrpic_v14 (with athena_gpu_mpi) as newest, keeping v13 and older in the list. The HANDOFF-DELTA pointer and the QUEUE CAP bullet are untouched, and CLAUDE.md is 226 lines (limit 227). harness/env/machines/anta.sh now sets NRPIC_GPU_EXE and NRPIC_CPU_EXE to the v14 builds, with v13 kept in the comment (commit fbf547b63).
+- The anta.sh and CLAUDE.md changes were committed only after both builds returned EXIT 0. The machine file was held back while the builds ran, because main-checkout sessions read it.
+- The release was announced to all with harness/bin/nrpic-ctx post (type info): tracks/orch/outbox/20261204T141748Z__to-all__release-core-v0.14.md, commit 66a440d3b. It gives the release and tag, the changes without an option, the box_sums option with the READY path, the stops, tests and not-done items, a note that the delta-port run scripts are not part of what the release tested, the executables, and what tracks must do (nrpic-ctx sync).
+- All commits were path-limited and pushed; main and origin/main agree, and the working tree is clean. The pause flag was absent at every check, and no card or simulation was used.
+
+**files**
+- /data/haiyangw/nrpic/CLAUDE.md
+- /data/haiyangw/nrpic/harness/env/machines/anta.sh
+- /data/haiyangw/nrpic/coord/INTERFACES/sf_mpi.md
+- /data/haiyangw/nrpic/coord/INTERFACES/run_scripts.md
+- /data/haiyangw/nrpic/coord/INTERFACES/mpi.md
+- /data/haiyangw/nrpic/tracks/orch/outbox/20261204T141748Z__to-all__release-core-v0.14.md
+- /data/haiyangw/nrpic/.work/build_gpu_v14/src/athena
+- /data/haiyangw/nrpic/.work/build_cpu_v14/src/athena
+- /data/haiyangw/nrpic/.work/build_gpu_v14.log
+- /data/haiyangw/nrpic/.work/build_cpu_v14.log
+
+**commits**
+- 351732231 Merge branch 'core/nrpic' (head dba5596db; release commit 1dd5d86ce inside it)
+- tag core-v0.14 (annotated e2a8d889) on 1dd5d86ce
+- a4df1537c Interfaces of release core-v0.14 copied to coord/INTERFACES/ (sf_mpi, run_scripts new; mpi section 7.1)
+- fbf547b63 CLAUDE.md and the machine file name release core-v0.14 (row, v14 builds, core_nrpic_v14)
+- 66a440d3b orch(ctx): info to all: release-core-v0.14
+
+**failed_or_open**
+- No smoke run of the new release executables. As in earlier clerk rounds, they were only built and checked for EXIT 0 and existence; their byte identity with core's v14rc builds was not compared.
+- The run scripts of core/delta-port reached main with this merge but are not part of what the release tested. The announcement and the CLAUDE.md row both say so.
+- coord/INTERFACES/rng.md is newer than tracks/core/interfaces/rng.md, which lacks the v0.13 section 6.2 text on dof 256-261. Core should fold that text back into its own copy; this is the same open item as decision 0084 item 4.
+- Temporary files remain under scratch/harness/ (tmp_changelog.md, tmp_main_side.txt, tmp_core_side.txt, and tmp/ with row_v14.txt, anta.sh.v14, announce_v14.md). They are untracked and harmless.
+
+**requests**
+- Orchestrator: write the ruling or decision that records that release core-v0.14 is on main (tag on 1dd5d86ce, merge 351732231), as decision 0084 did for v0.13, if wanted.
+- Core: fold the v0.13 rng.md section 6.2 rows (dof 256-261 and the second-draw paragraph) from coord/INTERFACES/rng.md back into tracks/core/interfaces/rng.md, so the next clerk can copy it without losing text.
+

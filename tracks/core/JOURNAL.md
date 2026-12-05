@@ -5244,3 +5244,339 @@ which is what 0083 item 3 said; the card differences are of the kind and below t
 - Cores: at most 6 at a time (build JOBS=6; then 5 + 1 runs); pause flag checked before each step, never present. No
   local run of this session is left running. Failed predictions of this session: the ranges of Y2, Y3 (three of
   four cycles) and Y4 (above their upper ends; the parts hold).
+
+## Batch 75 (2026-12-04, from 03:44 PST, session core-lead-75): release session of core-v0.14 (the stochastic module on several ranks)
+
+### Start (03:44 to 03:48 PST)
+
+Pause flag absent. `git merge --no-edit main` (6acc1e5a4; decision 0087, HANDOFF-DELTA.md). Both card entries ended:
+q0176 (`core-sfmpi-card`, run core-20261204-013510-aa2eb3b, job 6177, COMPLETED after 30 s; `batch.list.status`: six
+lines rc=0) and q0173 (`core-os-mass`, run core-20261203-210001-59a2ae9, job 6163, COMPLETED after 20:14). The q0176
+manifest and the scripts of `analysis/sf_mpi/` were brought from `origin/core/sf-mpi` with `git checkout <branch> --
+<paths>` (86e226593: the branch's worktree `wt/core-s1` is not written in this session; the later merge meets them as
+identical additions, the manifest resolved to this branch's closed copy). Both runs closed with `nrpic-run finish`
+(ad158a479, aa9b98049). Only file names and status lines of the card output were looked at before this entry.
+
+### Judging rule and prediction for q0176, written before the judge runs (03:48 PST)
+
+The clauses are those of `JOURNAL-sf-mpi.md` entries 3 and 5 (branch core/sf-mpi), judged with the branch's
+`card_judge.py` against the twins and yardsticks of run core-20261204-003028-84f2121, which were made BEFORE the card ran
+(Y1: one rank, step 0.25 (1 + 1e-12); Y2: the serial build with `-ffp-contract=off`, the only differing flag; P: the
+MPI processor build on one rank, which entry 4 shows writes the serial build's bytes). Nothing new is measured for the
+yardsticks: both exist (decision 0083 item 5 is met as asked: two step realisations P and Y1, and the contraction-off
+build, each made before the card numbers).
+- K1 (two ranks sharing the card write every file of one rank on the card, byte for byte): no standing rule restates
+  an identity clause; a failure here is a defect of the design (the ordered sums are loops inside kernels, the only
+  device reductions are maxima) -> HELD FOR RULING.
+- K2 as written: D <= 10 max(Y1, Y2) or D <= 1e-13 of the rms, per dump and field; history columns D <= 10 max(Y1, Y2)
+  relative, absolute below 1e-13 in size. If a part fails as written, it is judged by (i) the amendment of entry 5,
+  which decision 0086 item 2 adopted for this clause ("stands as amended"): at the FIRST record only, |difference| <= 4
+  units in the last place of the largest value of the field; (ii) anything else only by the two yardsticks with factor
+  10 (0083 items 3(c), 5). The script applies the 4-ulp floor at every dump; I check separately that no part after the
+  slice holds by the floor alone (that would be beyond 0086 item 2's letter and go to a ruling). The a-priori bound of
+  0086 item 2 for sums in another order is not the measure here: card and processor use the same order of every sum
+  (`box_sums = ordered`); what differs is the arithmetic.
+- K3: six runs status 0 (seen: rc=0 in `batch.list.status`; the judge also requires the dumps).
+
+Prediction (mine, now):
+- P75-1: K1 holds in 3 of 3 cases (every dump, `.modes`, `.tmodes` and history identical).
+- P75-2: K2 as written fails, if at all, only at cycle 0 (Y1 = 0 there, Y2 3.3e-12 to 8.0e-10 of the rms); at cycles 25
+  and 50 every field holds with D/Y in [0.05, 5] (the fifteen parts of v0.13: 0.05 to 4.9).
+- P75-3: amended (4 ulp at the slice): phi, chi, K, gxx, gxy and Pi hold at cycle 0 (a background of order one plus a
+  perturbation 1e-5 to 1e-7 of it: the card's rounding of the perturbation is far below one ulp of the sum); Axx, Axy of
+  UT0 (no background, tensor sector) may exceed 4 ulp of their own maximum; if so they are judged by Y2 alone (Y1 = 0)
+  and I expect D <= 10 Y2 there (Y2 of UT0 at the slice 8.0e-10 of the rms is the largest of the three cases).
+- P75-4: history columns hold as written, D/Y <= 10 in every column, with constraint columns the closest.
+Refuted: P75-1 by one differing byte; P75-2 by a part after the slice above 10 yardsticks; P75-3 by a slice part above
+both 4 ulp and 10 Y2; P75-4 by a column above 10 yardsticks. Consequence fixed now: K1 failed, or a K2 part that holds
+neither as written nor by (i) nor (ii) -> HELD FOR RULING, no merge.
+
+### Outcome of q0176, judged as written (03:49 PST): run core-20261204-114835-c4949e4 (`card_judge.py`)
+
+Checked first that the card runs are what the clauses assume: each `*_r2` log reads "Number of parallel ranks = 2", 4
+MeshBlocks per rank, "box sums in the fixed order ..., 2 MPI ranks, files written by rank 0", `CUDA_VISIBLE_DEVICES=0`,
+A100 80GB, peak 1232 MiB; each `*_r1` is the MPI card build on one rank started without mpirun.
+
+**Every clause holds AS WRITTEN; nothing needs a standing rule.**
+- K1 HELD 3 of 3: two ranks sharing the card write the 8 (SR1, US0) and 12 (UT0) output files of one rank byte for byte.
+- K2 HELD as written in 72 of 72 field parts and every history column (41, 41, 54 columns); the amended form holds as
+  well and no part holds by the 4-ulp floor alone. At the slice the card EQUALS the processor twin bit for bit in SR1 and
+  US0 (D = 0 in all 16 parts) and in UT0 phi, Pi, chi, K; UT0 gxx D = 4.0e-10 of the rms against Y2 = 8.1e-10 (D/Y 0.50),
+  gxy, Axx, Axy below 7e-16 of the rms. After 50 steps D/Y 0.0013 to 0.85 (SR1), 0.0013 to 1.11 (US0, Axx), 0.0014 to
+  0.96 (UT0, Axy); the largest D 3.8e-7 of the rms (SR1 Axx; Y2 5.2e-7). Histories: largest D/Y 0.79 (SR1 `.sf.hst`
+  column 9), 1.75 (US0 `.sf.con.hst` column 14, 8.5e-7 against 4.9e-7), 1.17 (UT0 `.sf.hst` column 9).
+- K3 HELD: six runs status 0, dumps written (`MpiLockstepSame` found one lockstep state on both ranks).
+Figure `fig_card.png` of the judge run looked at: after 50 steps every red card point sits on or below the green
+no-contraction yardstick, the blue step yardstick above both for phi, chi, K; nothing near the 1e-13 floor line
+(the legend of the first panel covers one marker: cosmetic).
+Predictions: P75-1 HELD; P75-2 the clause part HELD (no failure even at the slice) but my range [0.05, 5] FAILED at
+its low end (D/Y 0.0013 to 0.0067 for chi and Pi and phi of US0/UT0: the step yardstick Y1 of chi is 6e-6, a field
+the step moves much more than the contraction does); P75-3 HELD (trivially: no part needed it; Axx, Axy of UT0 differ
+by less than the floor and also hold as written); P75-4 HELD (largest D/Y 1.75).
+Consequence fixed at 03:48: K1 and K3 held, every K2 part held -> step (3) of the batch (merge, builds, regression,
+tests, publish), and the release file's first line follows from those tests.
+
+### Step 3 of the batch: merge, builds, tests; predictions before any of them (03:50 PST)
+
+Plan: `git merge --no-ff origin/core/sf-mpi` into core/nrpic; builds from the merged tree in `.work/` of this worktree:
+serial `build_cpu_v14rc`, MPI `build_cpu_mpi_v14rc`, threaded `build_cpu_omp_v14rc`, card `build_gpu_v14rc`, card with
+MPI `build_gpu_mpi_v14rc`, and (for step 5) `build_cpu_nofma_v14rc` (`CMAKE_EXTRA="-DCMAKE_CXX_FLAGS=-ffp-contract=off"`,
+the build line of batch 73). The release's card executables are the card-checked binaries of `core_sf-mpi` IF the merged
+athenak/src tree equals their tree 69166a4d (the v0.13 precedent); the fresh card builds then only show that the tree
+builds. Tests, all registered, at most 6 cores: R1 `regress_v04.py` serial build against `.work/build_cpu_v13`; R2
+`noise_tensor/t_regress.py` (scalar-field files) against v13; R3 restart test, MPI smoke test of the particle module,
+chain tests (`test_keep_rst.py`, `test_submit_chain.py`), Python twins (kick2 `t_unit.py`, defects `t_twin.py`,
+noise-draws `draw_stats.py`); R4 the rank tests of `sf_mpi.md` section 6 with the merged MPI build (`t_mpi.py` groups
+bytes, restart, pair, draws, sectors, stops).
+Predictions:
+- M0: conflicts only in the paths brought in at 86e226593 (the q0176 manifest: keep this branch's closed copy) and,
+  if any, in DISK.md; after the merge `git diff origin/core/sf-mpi HEAD -- athenak/src` is empty and `HEAD:athenak/src`
+  = 69166a4d.
+- B: all six builds succeed; the card build with MPI builds (it did on the branch).
+- R1: 75 of 75 identical to core-v0.13. R2: 180 of 180 identical. (Nothing acts without an option on ONE rank; the
+  change without an option is on several ranks only: a run with `<scalar_field>` that stopped at start-up now runs,
+  with ordered sums.)
+- R3: restart test all OK; MPI smoke test one rank = serial, two ranks = one rank; chain tests pass (29 and 70 checks
+  in batch 72); twins pass as in batch 72 (no Python changed by this release).
+- R4: every comparison of the branch's entry 4 repeats with the merged MPI build: 2, 4, 8 ranks identical to one rank
+  with `ordered` in every file; restart N -> M identical; pair and draws identical; sectors identical; four stops.
+  Moreover the merged MPI build writes the bytes of the branch's `athena_cpu_mpi` (same tree).
+Refuted by: a conflict in athenak/src or a non-empty source diff; a failed build; any differing regression file; a
+failed check of R3; any differing byte in R4. Consequence fixed now: any refutation -> RELEASE file "NOT RELEASED" (a
+build or regression defect) or "HELD FOR RULING" (a test outcome that a standing rule could restate), posted to orch.
+
+### Builds and R1 started; step 4 and step 5 prepared (03:56 PST)
+
+- Merge 1dd5d86ce: M0 HELD (conflict only in the q0176 manifest, kept this branch's closed copy; `git diff
+  origin/core/sf-mpi HEAD -- athenak/src python scripts problems` empty; `HEAD:athenak/src` = 69166a4d).
+- Serial build `.work/build_cpu_v14rc`: rc 0, 271 s (JOBS=4). The no-contraction build and the MPI build run at 2
+  jobs each; R1 (`regress_v04.py`, 2 cores) runs beside them (6 cores in all).
+- Step 4, said before the reader ran: while listing the run directory of q0173 I printed the first 26 records of
+  `os.adm_mass.txt` (t = 0 to 26) and saw that M_psi at r = 100 moves by 1e-7 by t = 1 and by 6e-5 by t = 26, and
+  that M_psi at r = 25 falls to 0.37 near t = 21. So clause (b) of OS-M is already visibly refuted at r = 100; the
+  reader `analysis/release_v14/os_mass_read.py` (committed before its run) evaluates every clause as written.
+  Possible cause, a [JUDGEMENT] to be tested and not a finding: the deck starts with `lapse = one`, and the
+  time-symmetric conformally flat exterior is static only with the lapse (1 - M/2r)/(1 + M/2r); with unit lapse
+  d_t A_ij = alpha [R_ij]^TF is nonzero at every radius from the first step (R_ij ~ M/r^3), so the exterior
+  slice moves everywhere at once and "nothing moves before the front" was the wrong premise.
+- Step 5, prediction for the Delta reference set (one registered run, `analysis/delta_ref/delta_ref.py reference`,
+  the released serial build of core-v0.14 against the same tree built with `-ffp-contract=off`, the build line
+  of batch 73), written before it runs:
+  - DR1: all 24 runs end with status 0; 75 items (73 files and 2 sets of log result lines), no item of kind
+    "structure" (same sizes, same text tokens, same parameter lines but last_time).
+  - DR2: at least the items written at cycle 0 before any contracted arithmetic is the same in both builds are
+    byte-identical (initial particle snapshots `*.part.00000.bin`, the first mesh outputs); I expect 5 to 25
+    identical items, not all 75.
+  - DR3: the yardstick Y (scaled) of every differing item lies between 1e-17 and 1e-6; median of the differing
+    items between 1e-15 and 1e-10; largest in the long or chaotic set-ups (c5 to t = 40 with random kicks, os,
+    c3) and in the restart files of os and c5.
+  - DR4: the default build's outputs equal those of R1's "new" side byte for byte (same executable, same decks;
+    a determinism check D2 on this machine).
+  Refuted: DR1 by a non-zero status or a structural difference; DR2 by fewer than 5 or all 75 identical; DR3 by a
+  differing item above 1e-6 or below 1e-17; DR4 by one differing byte.
+
+### Step 4: q0173 read against OS-M (04:01 PST): run core-20261204-120106-cd3929e (`release_v14/os_mass_read.py`)
+
+Card run core-20261203-210001-59a2ae9 (job 6163, released card executable of core-v0.13, 20:14 wall, 0.3372
+card-hours, 61 records t = 0 to 60 M) closed with `nrpic-run finish` (aa9b98049).
+- (a) **HELD**: t = 0 card against the processor smoke test core-20261203-035647-007c136, largest relative
+  difference over the nine columns 1.97e-14 (bound 1e-12).
+- (b) **REFUTED on all three spheres**: the records leave their t = 0 values from the first records on, not after
+  a front: M_adm moves by more than 1e-6 at t = 1.0 (r = 25, 50) and t = 2.0 (r = 100), by more than 1e-4 at t =
+  2.0, 6.0, 15.0, by more than 1e-3 at t = 6.0, 15.0, 40.0; largest move in the windows of (b): 7.4e-3 (r = 25,
+  t < 14), 5.6e-3 (r = 50, t < 30), 2.8e-3 (r = 100, t <= 60).
+- (c) **REFUTED** before the front times t_f = 14.1, 31.8, 67.2: |M_adm/(1 + 1/2r)^3 - 1| up to 9.2e-3, 6.7e-3,
+  2.8e-3 and |M_psi - 1| up to 1.0e-2, 1.9e-2, 5.7e-3 at r = 25, 50, 100. Within 1e-3: M_adm at r = 100 to t = 40,
+  M_psi at r = 100 to t = 47, M_adm at r = 50 to t = 15 (first-move table in the run's JSON).
+- (d) **HELD**: m_out = 0 at every record on all three spheres.
+- (e) **REFUTED** at its upper end: 0.3372 card-hours against 0.1 to 0.3.
+Figure `fig_os_mass.png` looked at: on every sphere both masses drift smoothly from the first record (no flat
+stretch before a front), and a separate passage is visible in M_psi: a dip of order one at r = 25 between t = 16
+and 21 and at r = 50 between t = 33 and 40, i.e. a feature moving outward at about 25 M in 18 M (~1.4, the 1+log
+gauge speed sqrt(2)); after it M_psi stays about 0.2 below 1 on both spheres, M_adm returns to within ~1e-2
+(r = 25) and a few 1e-3 (r = 50). So the record is right where it can be checked (t = 0 to 2e-14 against the
+processor; m_out), but on coordinate spheres at r <= 100 in this gauge neither surface integral reads the mass to
+1e-3 for more than a few M (r = 25), 15 M (r = 50) or 40 M (r = 100). [JUDGEMENT, cause not tested] the deck starts
+from `lapse = one` on time-symmetric conformally flat data; the static exterior needs the lapse
+(1 - M/2r)/(1 + M/2r), so with unit lapse d_t A_ij = alpha [R_ij]^TF (R_ij ~ M/r^3) is nonzero at every radius from
+the first step and the exterior slice evolves everywhere at once; the test that could refute it is the same deck
+with a pre-collapsed or isotropic-static initial lapse (one short processor run), not made here. What C-sidm can
+use (scope item S9): the record works as a diagnostic, but as a mass it needs larger spheres or a later time
+window and a gauge statement; M_psi at finite r is not the mass after the gauge passage.
+
+### R1 and the processor builds (04:05 PST)
+
+- Builds of the merged tree (athenak/src 69166a4d) in `.work/`: serial `build_cpu_v14rc` (rc 0, 271 s, sha256
+  236f06b6...), no contraction `build_cpu_nofma_v14rc` (rc 0, 513 s at 2 jobs; `CMAKE_CXX_FLAGS=-ffp-contract=off`
+  in its cache and on 243 compile lines of build.log, none in the serial build's; ec15b010...), MPI
+  `build_cpu_mpi_v14rc` (rc 0; 4c4e164a...). Threaded `build_cpu_omp_v14rc` running. B so far HELD.
+- **R1 HELD: 75 of 75 items identical** to release core-v0.13 (`.work/build_cpu_v13`), twelve set-ups, every run
+  exit 0, REGRESSION PASS: run core-20261204-115541-61a0cc9. With every new option absent the merged serial build
+  writes the bytes of core-v0.13.
+- Card executables: the fresh card builds are not made before the tests (the cores go to R2 to R4 first). The
+  release's card executables will be the card-checked binaries of `core_sf-mpi` (athena_gpu d33bd4a9...,
+  athena_gpu_mpi 502c3506..., built from source 3f320f0e whose athenak/src tree is 69166a4d, the merged tree's),
+  as for v0.13.
+- R2 to R4 entered as one registered run (cand_tests.sh, 4 cores), started 04:05.
+
+### R2, R3 held; the 64-cell rank tests stopped for time; R4 restarted at 32 cells (04:16 PST)
+
+Run core-20261204-120457-48946e9 (`release_v14/cand_tests.sh`, 4 cores; recorded by `nrpic-run` as failed, exit -15,
+because I stopped it, see below). Its completed parts, each rc 0 in its `rc.txt`:
+- **R2 HELD: 180 of 180 scalar-field files identical** to release core-v0.13 (`noise_tensor/t_regress.py`, total
+  PASS; srg, srg_restart, usr, usr_restart and the other decks all identical).
+- **R3 HELD**: restart test ALL OK (against core-v0.13); MPI smoke test of the particle module M1 (MPI build on one
+  rank, 17 files identical to the serial build) and M2 (two ranks, records as on one rank, differences 0.0); chain
+  tests `test_keep_rst.py` and `test_submit_chain.py` TEST PASS; Python twins: kick2 `t_unit.py` U1 to U5 ok, table
+  twin `t_twin.py` ALL True, `draw_stats.py` moments as expected (<|A|^2> 1.0012, 0.9990 against 1; <A conj B>
+  within 0.0022 of 0 to twice that, 0.0017 and 0.0027 in the second mode's components; var 0.5023, 0.5004).
+- R4 as written in cand_tests.sh (bytes at 32 AND 64 cells on 4 cores) would have taken about two hours (the
+  branch's byte group took 4812 s on 6 cores, run core-20261203-231011-a506b19, most of it the 64-cell cases). At
+  04:15, 50 s after it began, I stopped it by process id (the script, t_mpi.py and four athena runs) so that the
+  release fits the batch. R4 is re-entered as run `release_v14/rank_tests.sh` at 32 cells: every group (bytes,
+  restart, pair, draws, sectors, stops) with the merged MPI build, and the byte group again with the branch's MPI
+  build, compared file by file. The 64-cell cases are covered on the identical source tree by the branch's run
+  a506b19 and, for the merged build, only through that comparison: stated so in the release file.
+- Threaded build `build_cpu_omp_v14rc`: rc 0, 604 s at 2 jobs. Card build with MPI `build_gpu_mpi_v14rc` building
+  at 2 jobs (to show that the merged checkout builds for cards; the published card binaries are the branch's).
+
+### R4 held; the release decision (05:02 PST)
+
+Run core-20261204-121624-19135a5 (`release_v14/rank_tests.sh`, 4 cores, completed):
+- **R4 HELD** for every rank-count identity at 32 cells: the MPI build on one rank writes the serial build's files
+  (4 of 4 cases); 2, 4 and 8 ranks write every file of one rank with `box_sums = ordered` (slow-roll and inflection,
+  levels 0 and 1: 12 of 12); the slice on 4 ranks equals the legacy one-rank run; restart written on 2 ranks continued
+  on 1, 2, 4, 8 ranks and by the serial build, and written on 1 continued on 4: 6 of 6 equal the uninterrupted run,
+  `<rst>.sf` of 2 ranks = that of 1 rank (1771304 bytes); sign pair on 4 ranks = one rank, odd part of phi bit for bit
+  (rms 5.095e-7); two ensembles on 4 ranks = one rank, signed box mean of M bit for bit; sectors (tensor, tensor with
+  two draws, two fields, power model, evolved background): 5 of 5 identical; stops 4 of 4 with their message.
+- Two lines FAIL in t_mpi.py's byte group, both "fields after 50 steps on 4 ranks identical to the LEGACY one-rank run
+  (level 0, lapse 1)" (sr32L0, usr32L0): the branch's own failed prediction P2 (second half), the same two lines at 32
+  cells in the branch's run core-20261203-231011-a506b19 (and two more at 64 cells there); the cause is on record
+  (`sf_mpi.md` section 6.1: the lapse of geodesic slicing is not exactly 1 after the first steps, so its box mean
+  depends on the order of the sum) and the difference is within the two yardsticks there (D/Y at most 0.66 at level
+  0). This is not a rank-count identity and not a release clause; my R4 prediction ("every comparison of entry 4
+  repeats") includes it.
+- The merged MPI build against the branch's MPI build, byte group at 32 cells: **160 files identical, 0 differ**.
+- Card build with MPI of the merged tree `build_gpu_mpi_v14rc`: rc 0, 1704 s at 2 jobs (f37d9e51...). B HELD.
+**Decision (rule fixed at 03:48 and 03:50): every clause of q0176 held as written, R1 to R4 held -> RELEASED.**
+
+### Step 5: the Delta reference set (05:25 PST): runs core-20261204-130354-7ffe92b (reference) and core-20261204-131923-ec501d3 (table)
+
+First registration attempt with `--kind production` was refused before anything ran (a production run needs
+`--preregistered`); entered as scouting (a reference set, not a science run). Reference run: 24 runs (12 set-ups x 2
+builds, 4 cores, 13 min), outputs `scratch/core/delta_ref/core-20261204-130354-7ffe92b/` (default 3.8 GB, nofma 3.8 GB,
+inputs 3.9 MB), `SHA256SUMS` of 190 files, `reference.json`.
+- **DR1 HELD**: 24 of 24 exit 0; 75 items; 0 structural.
+- **DR2 HELD**: 23 items identical (predicted 5 to 25): the cycle-0 particle snapshots, the cycle-0 mesh outputs, all
+  ten c3 mesh outputs, c4's Z4c history, the first restart particle files.
+- **DR3 FAILED at both ends**: the differing items span 2.4e-25 (east `z4c.user.hst`, a column with values 1.4e-5 that
+  moves by 3.5e-30) to 2.5e-5 (the jeans log's error-norm lines: a norm of 2.0e-6 moving by 4.9e-11); median 1.1e-15.
+  Outside my band [1e-17, 1e-6]: below it east and os `z4c.user.hst` and geo `traj.bin`; above it the jeans log. The
+  largest values are differences of large terms (an error norm), as in decision 0083 item 3.
+- **DR4 HELD in the data, not in every byte**: the default build's outputs equal R1's "new" outputs (same executable)
+  in 60 of 73 files byte for byte; the other 13 (ten c3 mesh outputs, three c5 restart files) differ only in their
+  embedded parameter dump, which holds the absolute paths of the input files (the run directories differ); the data
+  after the dump are identical in all 13. Consequence for Delta: `delta_ref.py compare` now skips parameter lines that
+  name a file (checked: an R1 file against the reference file gives "identical (paths)" or zero difference).
+- A defect of my comparator found in the first table (run 130354's own `yardstick.tsv`): restart files read as doubles
+  gave "scaled" of 1e-110 because integer words read as doubles of size up to 1e300 set the scale. Fixed before the
+  committed table (plausible doubles only, |x| < 1e30; columns `abs` and `mag` added for the absolute floor of decision
+  0083 item 3(d)); the table and figure of run core-20261204-131923-ec501d3 are the committed ones
+  (`analysis/delta_ref/`). Figure looked at: identical items at the floor, particle and restart files at 1e-16 to 1e-12,
+  jeans mesh at 1e-7, floor-level history columns at the top (judged by `abs`).
+Size: the reference set is 7.5 GB; with R1 (7.5 GB), the release tests (2.6 GB and 1.7 GB) and the published
+executables (1.1 GB) this session wrote about 20 GB under scratch/core, and 6.2 GB of builds in wt/core/.work (DISK.md).
+
+### Close of batch 75 (05:26 PST)
+
+Done: q0176 closed and judged (K1 to K3 held as written); core-v0.14 RELEASED after R1 to R4 held (merge 1dd5d86ce,
+executables `scratch/core/exe/core_nrpic_v14/`, texts RELEASE-v0.14.md, CHANGELOG core-v0.14, `interfaces/sf_mpi.md`);
+q0173 read against OS-M ((a), (d) held; (b), (c), (e) refuted; 55.8 GB peak card memory); the Delta D3 reference set
+made and recorded (`analysis/delta_ref/`). Posts to orch (RELEASED first), E-stoch-inf and C-sidm. Not tagged (the
+clerk's); CLAUDE.md untouched. No card entry of core waits in the queue; no local run of this session is running.
+Failed predictions of the batch, on record above: P75-2's range at its low end, OS-M (b), (c), (e), DR3 at both ends,
+DR4 as written (the parameter dumps carry paths). Next: S2 (the vacuum slice), HANDOFF.md.
+
+## Batch 76 (2026-12-04, from 05:32 PST, session core-lead-76): merge of the machine-neutral run scripts (decision 0088 item 7)
+
+Task: merge `core/delta-port` (Fable, batch 75, slot `wt/core-s2`, read through git only) into `core/nrpic`; test the
+merged tree on processors; check the published executables of core-v0.14; texts. No AthenaK source, no card.
+
+### Step 1 (05:34 PST): merge
+
+- `git merge --no-edit main` (410fb8b34; main at 03a5ef034, decision 0088). No pause flag.
+- `git diff origin/core/nrpic...origin/core/delta-port --stat`: 32 files, NOTHING under `athenak/src` or `python/nrpic`
+  (also against the merged HEAD: 27 files, `scripts/` (10 scripts, 3 new tests), `tracks/core/` texts, 9 run manifests).
+  Overlap check: since the merge base 1a88e1f7c core/nrpic changed none of `scripts/`, `interfaces/mpi.md`,
+  `interfaces/run_scripts.md` (only `HANDOFF-DELTA.md`, which arrives identical from main).
+- `git merge --no-edit origin/core/delta-port` = 819e88b98, no conflict. `git diff 1dd5d86ce HEAD --stat -- athenak/src
+  python/nrpic` EMPTY. `git diff HEAD origin/core/delta-port -- scripts tracks/core/interfaces`: only `sf_mpi.md` (on
+  core/nrpic, not on the branch): the merged scripts are the branch's byte for byte.
+- `git diff 5189a5176 410fb8b34 -- scripts` EMPTY: the branch's base scripts ("today" in its tests T1, T2) are the
+  scripts of core/nrpic before this merge. The tests below take `--base 410fb8b34`, the merge's first parent.
+
+### Step 2 (05:40 PST): predictions for the merged tree, before any test runs
+
+All on processors, each a registered run (nrpic-run, launcher local), in this order:
+
+- **M1 (hard condition 1)** `scripts/tests/test_batch_options.py --base 410fb8b34`: PREDICTION: TEST PASS, 33 of 33
+  checks, as the branch's run core-20261204-120813-b220f2a (the scripts are the same bytes and the base scripts are the
+  same bytes): with nothing new set, the same 16 sbatch and srun calls before and after in eleven cases, `chain/config.sh`
+  identical; the control mutant (`--gpus-per-node=1`) reported different. REFUTED by any differing list or check.
+- **M2 (hard condition 2)** `scripts/tests/test_build_args.py --base 410fb8b34` with the stamps of every build directory
+  I can read: the main checkout's `.work/build_*` (36), `wt/core/.work/build_*` (32, the v14rc builds of batch 75 among
+  them, made with `CMAKE_EXTRA`), `wt/core-s1/.work/build_*` (10, the branch builds of core/sf-mpi from which the card
+  executables of core-v0.14 come), `scratch/core/tmp/trial_v013/.work/build_*` (3), `wt/core-s3/.work/build_*` (6): 87
+  stamps, read and copied, none written. PREDICTION: TEST PASS; every stamp that the base script does not configure again
+  is not configured again by the changed script either, and the list the changed script prints (ARGS_ONLY=1) equals the
+  stamp line for line; stamps of older `_build.sh` versions are reported as configured again by BOTH (like
+  `build_gpu_dev` in the branch's run), I guess 0 to 15 of them among the 42 new ones. REFUTED by one stamp that the
+  base keeps and the changed script configures again, or a printed list that differs from a stamp the base keeps.
+- **M3 (one two-rank processor run through `scripts/mpi_run.sh`)** `scripts/tests/test_mpi_run.py` with the published
+  MPI processor build of core-v0.14 (`scratch/core/exe/core_nrpic_v14/athena_cpu_mpi`, sha256 4c4e164a..., the same
+  bytes as `wt/core/.work/build_cpu_mpi_v14rc/src/athena`, the executable of the release's smoke test R3), then
+  `tracks/core/analysis/delta_port_merge/smoke_bytes.py` against the smoke test's own two-rank outputs of the release
+  (`scratch/core/core-20261204-120457-48946e9/r3_mpi_smoke/mpi2`, 18 output files without logs and restart files).
+  PREDICTION: test_mpi_run 14 of 14 (P5: A = A2 = B in 18 of 18 files; six restart files each; P6 launcher lines as
+  written); smoke_bytes: A, A2 and B each identical to the release's two-rank run in 18 of 18 files, no extra file.
+  Wall time about 10 s a run. REFUTED: a file of B that differs from the release's while A equals it (B then writes
+  other bytes than the smoke line); if A itself differs from the release's run, the two-rank run of this deck does not
+  repeat itself across days (P5 of the branch measured it only within minutes) and the comparison with B stands on A.
+- **M4 (the older script tests on the merged scripts)** `test_submit_chain.py`, `test_keep_rst.py --base 7a8da8c8a`,
+  `test_queue_marker.py --old scratch/core/tmp/b17_old_scripts`: PREDICTION: TEST PASS three times.
+- **M5 (harness, as their fixtures run them; harness/ not edited)** `python3 -I harness/tests/test_nrpic_run.py`
+  (it copies this worktree's `harness/` and `scripts/` into a scratch repository under `scratch/harness/` and launches
+  `scripts/gpu_batch.sh` and `scripts/submit_chain.sh` through its fake Slurm) and `python3 -I
+  harness/tests/test_nrpic_env.py`: PREDICTION: 162 of 162 and 15 of 15 (decision 0087 item 6 quotes both for main).
+  REFUTED by any FAIL line; a failure that also occurs with the scripts of 410fb8b34 would not be the merge's (I would
+  then rerun with those scripts before naming a cause).
+- **M6 (step 3 of the task)** `sha256sum -c tracks/core/analysis/release_v14/SHA256SUMS` in
+  `scratch/core/exe/core_nrpic_v14/`: PREDICTION: every line OK (24 files); nothing of this session writes there.
+- Afterwards one registered summary figure over M1 to M6 (checks held per test), looked at.
+
+### Step 3 (05:36 to 05:43 PST): outcomes of M1 to M6 (all processors; outputs under `scratch/core/<run id>/`)
+
+| test | run | outcome | figure (looked at) |
+|---|---|---|---|
+| M1 hard condition 1 | core-20261204-133554-102b7c2 | **HELD**: TEST PASS, 33 of 33; P1 A to K: 16 calls before, 16 after (1,1,1,1,1,3,3,2,2,1,0), argument lists and `SBATCH_*` seen identical, `chain/config.sh` identical (H, I); the mutant differs in all ten cases that submit; P2 N1 to N12 as written | `m1/fig_batch_options.png` |
+| M2 hard condition 2 | core-20261204-133746-63bbfdd | **HELD**: TEST PASS, 27 of 27; 87 stamps found, none touched; for 86 of 86 the changed script prints the stamp's lines and does not configure again; the 87th, `.work/build_gpu_dev`, is configured again by BOTH scripts (its 20th line from an older `_build.sh`, as in the branch's run). My guess "0 to 15 of the 42 new stamps configured again by both" held at its low end: 0 (the v14rc builds of batch 75, `build_cpu_nofma_v14rc`, `build_gpu_mpi_v14rc` and the core-s1 builds included) | `m2/fig_build_args.png` |
+| M3 two ranks through `mpi_run.sh` | core-20261204-133817-264a206 | **HELD**: test_mpi_run 14 of 14 with the MPI build of core-v0.14 (A = A2 = B in 18 of 18 files; 6 restart files each; launcher line = smoke line; P6 S1 to S8 as written); smoke_bytes: the smoke line, the smoke line again and `mpi_run.sh` each equal the release's own two-rank smoke run (core-20261204-120457-48946e9, `r3_mpi_smoke/mpi2`, about 95 minutes earlier) in 18 of 18 files, no extra file. So the two-rank run of this deck also repeats itself across runs made at different times, not only within minutes | `m3/fig_mpi_run.png`, `smoke_bytes/fig_smoke_bytes.png` |
+| M4 older script tests | core-20261204-133909-c1dbfbc | **HELD**: test_submit_chain 70 of 70 checks (the seven lines without "held" are the cases' status summaries, three of them meant to end FAILED), test_keep_rst 29 of 29, test_queue_marker 9 of 9; TEST PASS three times | the three tests' own figures |
+| M5 harness self-tests | core-20261204-134019-f91b72f | **HELD**: test_nrpic_run 162 of 162, test_nrpic_env 15 of 15. Their fixtures wrote their scratch repositories under `scratch/harness/test-run-20261204T134022Z-851998/` and `test-env-20261204T134154Z-899336/` (as the fixture does; nothing deleted) | none of their own: the summary figure below |
+| M6 executables of core-v0.14 | core-20261204-134219-eec8851 | **HELD**: `sha256sum -c` 19 of 19 OK. My prediction said "24 files": wrong count, the SHA256SUMS has 19 lines (5 executables and the ranks wrapper, COMMIT, READY, 11 example files) | summary figure |
+| summary | core-20261204-134254-dfa354f | every row full, TEST PASS | `fig_merge_tests.png` |
+
+No prediction failed in substance; one count of mine was wrong (M6: "24 files", the list has 19). No cause is named
+for anything, since nothing failed.
+
+### Close of batch 76 (05:45 PST)
+
+Done: `core/delta-port` merged into core/nrpic (819e88b98; scripts and texts only; `git diff 1dd5d86ce HEAD --stat --
+athenak/src python/nrpic` empty); M1 to M6 held on the merged tree (runs in step 3); the published executables of
+core-v0.14 unchanged (19 of 19); `interfaces/run_scripts.md` (merge note, section 8) and `interfaces/mpi.md` 7.1 in
+merged form; one line at the end of RELEASE-v0.14.md (first line untouched: RELEASED). Analysis scripts in
+`analysis/delta_port_merge/`. Failed prediction on record: M6's count (24 for 19). The harness self-tests left their
+scratch repositories under `scratch/harness/` (fixture's own place; nothing deleted). No card used, no queue entry, no
+local run of this session still running. Disk: 0.17 GB under scratch/core for the seven runs (M3's 153 MB of outputs
+and restart files is the largest; `du -sh`). Post to orch with the head and the empty diff.

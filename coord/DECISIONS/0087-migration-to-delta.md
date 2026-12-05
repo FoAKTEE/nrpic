@@ -1,6 +1,6 @@
 # 0087 Migration to NCSA Delta: what was made ready, the tests of the port, the rules there
 
-Status: ACCEPTED · 2026-12-04 (04:10 PST) · orchestrator (decision 0017)
+Status: ACCEPTED · 2026-12-04 (03:41 PST) · orchestrator (decision 0017)
 
 The user's instruction of 2026-12-04: "we want to do migration and production running for
 numerical relativity simulation on delta cluster, you need to git track and push everything
