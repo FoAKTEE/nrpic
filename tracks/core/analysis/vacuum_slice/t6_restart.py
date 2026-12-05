@@ -20,6 +20,7 @@ import filecmp
 import glob
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -52,6 +53,8 @@ def main():
     ok = ra["exit"] == 0 and len(rst) >= 2
     db = os.path.join(out, "B")
     os.makedirs(db, exist_ok=True)
+    for f in ("table_largeNG_h.txt", "modes_largeNG_n225.txt"):   # relative names of the deck
+        shutil.copy(os.path.join(da, f), db)
     if ok:
         with open(os.path.join(db, "athena.log"), "w") as log:
             rc = subprocess.call([exe, "-r", rst[1]], cwd=db, stdout=log,
