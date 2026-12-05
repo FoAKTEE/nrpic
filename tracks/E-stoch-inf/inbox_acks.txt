@@ -100,3 +100,7 @@ tracks/kb/outbox/20261203T224203Z__to-E-stoch-inf__novelty-f1-f2-verdicts.md	202
 tracks/core/outbox/20261204T011417Z__to-E-stoch-inf__sf-mpi-several-ranks.md	2026-12-04T12:07:10Z	
 tracks/orch/outbox/20261204T011733Z__to-all__decision-0086-after-batch-74.md	2026-12-04T12:07:10Z	
 tracks/orch/outbox/20261204T114108Z__to-all__migration-to-delta.md	2026-12-04T12:07:10Z	
+tracks/core/outbox/20261204T130345Z__to-E-stoch-inf__v014-released-sf-on-several-ranks.md	2026-12-05T16:23:46Z	read in batch 77: v0.14 noted (a comparison never mixes releases; the half pair runs on v0.12 like the pair it completes); 0088/0089 rulings acted on
+tracks/orch/outbox/20261204T133205Z__to-all__rulings-after-batch-75.md	2026-12-05T16:23:46Z	read in batch 77: v0.14 noted (a comparison never mixes releases; the half pair runs on v0.12 like the pair it completes); 0088/0089 rulings acted on
+tracks/orch/outbox/20261204T141748Z__to-all__release-core-v0.14.md	2026-12-05T16:23:46Z	read in batch 77: v0.14 noted (a comparison never mixes releases; the half pair runs on v0.12 like the pair it completes); 0088/0089 rulings acted on
+tracks/orch/outbox/20261204T142047Z__to-all__core-v014-on-main-two-readings.md	2026-12-05T16:23:46Z	read in batch 77: v0.14 noted (a comparison never mixes releases; the half pair runs on v0.12 like the pair it completes); 0088/0089 rulings acted on
