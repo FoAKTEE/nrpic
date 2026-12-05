@@ -1,39 +1,39 @@
-# STATUS of core
+# STATUS of core (2026-12-04 05:45 PST, batch 76, session core-lead-76: merge of the machine-neutral run scripts)
 
-gate:        G2 NOT MET (tracks/core/stage/G2/: CHECKLIST 14 PASS, 4 FAIL: C1 and C7 ladder
-             rows 3, 4 partial; C2 three-way convergence; C6 reproducibility package).
-             What closes each and its cost: OPEN.md, first section (batch 46).
-             Batch 58 (2026-12-02T06:49-07:27Z): round without new AthenaK source.
-headline:    (1) RELEASE core-v0.12 FINAL on core/nrpic (several scalar fields; source 1bf92df8;
-             merge b1947f42). Decision 0068 item 3: K3R2 (K3P2 with the step x (1 - 1e-12),
-             run core-20261202-064958-2a716ac), judged by core-20261202-071225-1ac5d04: all four
-             criteria hold for both fields ((i) 0.70, 0.74 of 3 allowed; (ii) 2.66e-4 vs
-             3 x 2.11e-3, 6.84e-5 vs 3 x 1.19e-4; (iii) per mode 4.6e-9, 1.1e-9 vs 1e-8; (iv)
-             5.7e-9, 4.1e-9 vs 1e-7). Clause K3c recorded as failed as written and under 0067's
-             first rule, restated (dated) as (i)-(iv).
-             (2) Checks on the merged tree: R12m 75/75 (core-20261202-071342-dd86d31), KRm
-             29/29 + 70/70 (-071345-8b0dc5e), Q12m ALL OK (-071418-820af7d), B12m 88/88
-             (-071426-e32085a). RELEASE-v0.12.md first line RELEASE ...; earlier first lines
-             in its section History. CHANGELOG core-v0.12; interface texts multi_field.md (new
-             keys in the deck on a fresh start), noise_tensor.md 5 (eps2 sign), rng.md 6.2.
-             Executables scratch/core/exe/core_nrpic_v12/ (COMMIT, SHA256SUMS, READY).
-             (3) KEEP_RST in the usage text of scripts/submit_chain.sh (1d8d8e41).
-             (4) Posts: E (inbox 52: both sentences; the At_ij kick is a stage term in both
-             paths, no time interpolation), C (finder-or-mesh closed; NEXT_SOURCE item 15),
-             orch (release final; RULES.md line).
-last-result: release core-v0.12 final (RELEASE-v0.12.md, commit 221d6f51)
-pending:     clerk: merge core/nrpic to main, tag core-v0.12, release builds, INTERFACES,
-             CLAUDE.md row, RULES.md KEEP_RST line. No card job queued by core; no local run
-             open at close.
-next:        1. E's inbox 54 (measured momentum field, U32TO)
-             2. if E asks: At_ij self-convergence of the two paths (Courant 0.25/0.125/0.0625)
-             3. C2: reproduce h7's block count on processors before re-queueing it
-             4. NEXT_SOURCE items 14, 15
-blockers:    none
-needs:       orch: RULES.md line on KEEP_RST (outbox 20261202T064606Z (a))
-offers:      analysis/b58/k3r2_judge.py (four criteria of 0068 on three runs)
-budget:      card-hours: none used or queued. Processors: at most 6 cores at once (K3R2 1 core
-             1325 s; R12m 3 cores 322 s; Q12m 1; B12m 2; readings under a minute). Disk
-             written: K3R2 0.05 GB, R12m about 7.5 GB (outputs of both executables),
-             B12m 0.23 GB, Q12m 0.69 GB, core_nrpic_v12 0.97 GB, merge clone
-             scratch/core/tmp/merge_v012 0.18 GB (development, not evidence).
+**Release core-v0.14: RELEASED** (first line of `tracks/core/RELEASE-v0.14.md`; merge of core/sf-mpi at 1dd5d86ce;
+athenak/src tree 69166a4d; executables `scratch/core/exe/core_nrpic_v14/`, checksums 19 of 19 OK this session). Tag
+and CLAUDE.md row: the clerk's (batch 76). Gate G2 of core NOT met (`stage/G2/OPEN.md`).
+
+**core/nrpic now also holds the run scripts of `core/delta-port`** (decision 0088 item 7): merge 819e88b98, no conflict,
+nothing under `athenak/src` or `python/nrpic` changed (`git diff 1dd5d86ce HEAD --stat -- athenak/src python/nrpic`
+empty). NOT part of what release core-v0.14 tested (one line at the end of RELEASE-v0.14.md). Texts in merged form:
+`interfaces/run_scripts.md` (section 8: the merged tree), `interfaces/mpi.md` section 7.1.
+
+## This session (journal batch 76; every number with its run id there)
+| test on the merged tree | run | held |
+|---|---|---|
+| M1 hard condition 1: sbatch/srun lists, nothing new set, against 410fb8b34 | core-20261204-133554-102b7c2 | 33/33 |
+| M2 hard condition 2: cmake lists; 87 build-directory stamps read, none touched | core-20261204-133746-63bbfdd | 27/27, 86/86 kept |
+| M3 two ranks through `scripts/mpi_run.sh` (v0.14 MPI build) | core-20261204-133817-264a206 | 14/14; 18/18 files x3 = release smoke bytes |
+| M4 test_submit_chain, test_keep_rst, test_queue_marker | core-20261204-133909-c1dbfbc | 70/70, 29/29, 9/9 |
+| M5 harness test_nrpic_run, test_nrpic_env | core-20261204-134019-f91b72f | 162/162, 15/15 |
+| M6 `sha256sum -c` of core_nrpic_v14 | core-20261204-134219-eec8851 | 19/19 |
+| summary figure | core-20261204-134254-dfa354f | all rows full |
+Failed prediction: one count (M6 "24 files"; the list has 19). Nothing else failed.
+
+## Delta: card memory of core's runs (decision 0087 item 3; from batch 75)
+| run | peak on one A100 | fits 40 GB? |
+|---|---:|---|
+| card check decks of sf-mpi (32^3, 1 and 2 ranks) | 1.2 GB | yes |
+| OS collapse with the mass record (C2 member n26) | 55.8 GB | NO: H200 or several cards |
+| planned: vacuum slice S2 tests, card checks at 32^3 | about 1 GB (expected) | yes |
+
+## Pending / open
+- Nothing in the card queue from core. No local run of this session is running.
+- Next source item: S2 (the vacuum slice of the F6 form with the constraints; NEXT_SOURCE row 2; decision 0087 item
+  8(c)); then S6 (consistent kicks on several ranks, decision 0088 item 3).
+- The rank tools of v0.14 (`analysis/sf_mpi/t_mpi.py`, `athena_gpu_ranks.sh`) still call `mpirun` by path: on Delta
+  they need the srun line (mpi.md 7.1); not ported in this merge.
+- Requests of run_scripts.md section 7 for the harness (orch): delta.sh lines, `nrpic-queue` paths, a cpu launcher.
+- Not done: consistent kicks, mesh mode equation, noise level 2 and refined meshes on several ranks; more than 8
+  ranks; several cards (D9 on Delta); everything [TO VERIFY ON DELTA] in run_scripts.md.

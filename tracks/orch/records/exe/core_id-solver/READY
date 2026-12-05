@@ -1,0 +1,173 @@
+READY of core/id-solver (work package idsolve of core, wave 2: elliptic solver for
+initial data inside the code). Second publication, 2026-11-15 (the first, from 87e189e,
+had the scalar equation only; these executables add the vector equation, option 4, and
+give the same bytes as the first ones without it). This file updated 2026-11-19 (wave
+2b) with the card test V4; the executables are unchanged (source a7a32cd, COMMIT).
+Evidence and every number: branch core/id-solver, tracks/core/JOURNAL-idsolve.md
+(entries 2 to 16) and tracks/core/interfaces/id_solver.md (git show
+core/id-solver:<path>). Test scripts, case lists and run ids:
+tracks/core/analysis/idsolve/ (runs.json, *_numbers.json); figures: figs/ there. Inputs
+and particle-file maker: problems/idsolve/ (README.md).
+
+STATUS
+  athena_cpu  processor executable (scripts/build_cpu.sh, -O2 -g, asserts on): TESTED.
+              Scalar equation: T0 to T4, restart, evolution checks (built from 87e189e,
+              whose solver source is unchanged here except inside the id_vector
+              branches). Vector equation: V0 to V3, V5, V6. This executable itself: V7
+              (byte-identical to the first publication without id_vector for the T1 and
+              T4 cases and seven existing set-ups; the stencil form of the vector part
+              byte-identical to the build of 7f118b9 that ran V1 to V3).
+  athena_gpu  card executable (scripts/build_gpu.sh, CUDA 12.6): built from the same
+              source (a7a32cd). TESTED ON ONE A100 (V4, Slurm job 4487, 2026-11-15): the
+              scalar solve (Gaussian at rest), the vector part in stencil form and in
+              mode code (moving Gaussian), each at 64 cells, against the processor runs
+              of the same cases: 17 outer iterations in all three as on the processor;
+              conjugate-gradient steps and V cycles of the scalar step equal in every
+              iteration; psi equal to 1.1e-15, 7.4e-16, 7.4e-16 and W to 5.0e-16
+              (stencil) and 1.7e-16 (mode code) relative; max|H| after the solve
+              about 1.1e-11 on both. One count differs: in the stencil form the vector
+              step after iteration 16 took 18 V cycles on the card and 19 on the
+              processor (322 against 323 in all), where the vector residual is at
+              round-off; no effect on W. Card runs core-20261115-205113, -205121,
+              -205150-692336d; analysis core-20261119-140543-8a3077f; figure
+              figs/card_v4. Card runs are not byte-identical to processor runs (sums in
+              another order).
+Without <particles> id_solve nothing new is called and nothing is added to the parameter
+dump: every output file of geo, boris, dep, east, os (Z4c on a refined mesh), jeans,
+binary (multigrid on four levels) and of the Newtonian mode is byte-identical to the
+build of the unchanged source (T0, runs core-20261115-154817 to -160227-87e189e) and to
+the first publication (V7).
+
+BEFORE USE (interface section 9, first list)
+  - Judge solved data in the matter region, not over the whole mesh. At t = 0 the
+    largest |H| of solved data sits in the outermost cells, whose neighbours are the
+    ghost cells of the Z4c outflow boundary, not the Robin fill of the solver: up to
+    1.9e-3 within four cells of a face for the Gaussian (box half-width 16), 7.9e-6 for
+    the ball (half-width 32), against 2e-12 inside. The whole-mesh H_max of
+    <basename>.cstat.hst at t = 0 is that face value; <basename>.idsolve.txt shows the
+    solve. After a few steps the outflow faces dominate: at t = 2 the outer 4 length
+    units hold 75 to 96 per cent of the integral of |H| for the ball, the same mean
+    1.3e-4 with and without the solve (test F). Whole-mesh means (H_mean, M_mean of
+    cstat.hst) then measure the outer boundary, not the data. In the matter region the
+    solved ball stays 5 to 6 times below the trial through t = 2 at dx = 0.5.
+  - The vector part (option 4) has a closure error at the faces: the Robin fill does
+    not represent the direction-dependent far field of moving matter; W at the face
+    centres is 0.9 per cent off the continuum W for a moving Gaussian with the faces at
+    8 sigma, at 32 and at 64 cells (does not fall with resolution; V2, stencil form;
+    mode code uses the same fill, not measured separately). Abar near the faces and
+    momenta read from surface integrals at the faces carry an error of order one per
+    cent. Inside the box the constraints are solved to the tolerance.
+  - Use id_vector_residual = code.
+
+NEW OPTIONS (read only if present; off by default)
+1. <particles> id_solve = true: at the start of a NEW run (never after a restart),
+   between the creation of the particles and the first deposit, solve the Hamiltonian
+   constraint for the conformal factor on the mesh of the run,
+       lap psi = -(1/8) psi^-7 Abar_ij Abar_ij + (1/12) psi^5 K^2 - 2 pi psi^5 E[psi],
+   with E[psi] deposited by the module itself (cloud, compensation, filter of the run)
+   for the metric psi^4 delta_ij, K and Abar_ij = psi_t^2 (K_ij - gamma_ij K/3) taken
+   from the trial state of the problem generator and held fixed (option 4 corrects
+   Abar). The Z4c state then holds the solved data. The trial metric must be
+   conformally flat.
+     id_residual  = code     code (default): the residual is the constraint monitor of
+                             the code, so max|H| at t = 0 is at the tolerance away from
+                             the faces (see BEFORE USE); stencil: seven-point Laplacian
+                             (leaves the monitor at the difference of the operators:
+                             not recommended)
+     id_psi_init  = trial    start value: trial or one
+     id_tol       = 1e-10    largest residual over the largest term of the equation
+     id_maxit     = 60       outer iterations (not converged: fatal error)
+     id_lin_tol   = 1e-3     conjugate gradients, relative
+     id_lin_maxit = 50
+     id_mg_tol    = 1e-3     multigrid preconditioner, relative defect
+     id_dump      = false    true: <basename>.idsolve.bin (psi, K, Abar^2, E, H before
+                             and after); <basename>.idsolve.txt is always written
+                             (docs/FORMATS.md; readers tracks/core/analysis/idsolve/idlib.py)
+   REQUIRES a <gravity> block (it creates the Poisson solver used as preconditioner):
+     four_pi_G = 1.0, threshold = 0.0, and on a mesh that is not periodic in all
+     directions mg_bc = robin (option 2). Without a gas the block costs memory only. Do
+     not combine with hydro/MHD (the block would add Newtonian self-gravity of the gas).
+   REQUIRES metric = mesh, a <z4c> block, deposit = true, a uniform mesh, cubic cells, one
+   rank, no <scalar_field>; on the torus K or matter.
+   Examples (particle files from problems/idsolve/make_ic.py or problems/ic/make_ball.py,
+   commands in the headers):
+     problems/idsolve/gaussian.athinput  Gaussian at rest, K = 0, Robin faces
+     problems/idsolve/ball.athinput      expanding dust ball, curvature of its table of
+                                         format 2 (nrpic_cf), Robin faces
+     problems/idsolve/torus.athinput     plane wave in an expanding universe
+                                         (nrpic_cosmo id = flrw), periodic
+   One run from start to finish:
+     python3 problems/idsolve/make_ic.py gaussian --h 0.5 --out RUN
+     cd RUN && athena_cpu -i <repo>/problems/idsolve/gaussian.athinput mesh/nx1=32 \
+         mesh/nx2=32 mesh/nx3=32 particles/particle_file=gauss_h0p5.nrp
+     cat gauss.idsolve.txt
+2. <gravity> mg_bc = robin, robin_x1 = robin_x2 = robin_x3 = 0.0: new boundary kind of
+   the multigrid solver: the solution (here psi - 1, W_i and every correction) falls
+   off as 1/r about (robin_x1, robin_x2, robin_x3); exact for a monopole about that
+   centre. Uniform meshes only (fatal error on a refined mesh). Put the centre at the
+   centre of mass of off-centre matter.
+3. (no option) Outputs: <basename>.idsolve.txt, .idsolve.bin, .idvector.bin
+   (docs/FORMATS.md).
+4. <particles> id_vector = true (with id_solve): also solve the momentum constraint for
+   a vector potential W_i, Abar_ij = Abar_ij(trial) + (L W)_ij,
+       lap W_i + (1/3) d_i d_j W_j = 8 pi Stilde_i + (2/3) psi^6 d_i K - d_j Abar_ij(trial),
+   with Stilde_i = psi^6 S_i the momentum density deposited by the module, alternating
+   with the scalar equation in one outer iteration (four multigrid solves per step).
+     id_vector_residual = code   RECOMMENDED: the residual is psi^6 M_i of the
+                                 constraint monitor; W is frozen once the residual is at
+                                 id_vector_tol or has fallen by less than 2 over ten
+                                 iterations ("stalled" in the record; the modes at the
+                                 Nyquist wavenumber of a deposited source cannot be
+                                 removed by any central-difference monitor)
+                        stencil  (default when the option is absent) compact
+                                 second-order form; spoils data that already satisfy
+                                 the constraint (V3: the monitor's |M| doubles)
+     id_vector_tol      = 1e-6 (code), id_tol (stencil)
+   Example: problems/idsolve/gaussian_boost.athinput (moving Gaussian, u_x = 0.1). For
+   the recommended mode copy it and add the line "id_vector_residual = code" to its
+   <particles> block (the input of the card test V4 is exactly that); a command-line
+   override of an option that is absent from the input file stops AthenaK
+   (parameter_input.cpp, ModifyFromCmdline).
+     python3 problems/idsolve/make_ic.py gaussian --h 0.5 --out RUN
+     python3 problems/idsolve/make_ic.py boost --in RUN/gauss_h0p5.nrp --u 0.1 --out RUN
+     cd RUN && athena_cpu -i <repo>/problems/idsolve/gaussian_boost.athinput \
+         mesh/nx1=32 mesh/nx2=32 mesh/nx3=32 particles/particle_file=gauss_h0p5_u0p1.nrp
+
+WHAT IS TESTED (processor build unless stated)
+  T1 Gaussian, K = 0, against the exact format-1 psi: the same discrete system solved by
+     an independent sparse direct solver agrees to 1.1e-13; error of psi - 1 second order
+     (code mode: -1.92e-2, -5.22e-3, -1.33e-3 relative at dx = 1, 0.5, 0.25); monitor after
+     the solve 1.5e-11 to 2.6e-11; Robin faces: 8.3e-5, 2.1e-5, 5.2e-6 at the faces.
+  T2 expanding ball (exact psi = 1): solved psi - 1 second order (2.3e-3, 5.2e-4, 1.2e-4
+     at dx = 2, 1, 0.5, sharp surface; 4.2e-4, 1.1e-4, 2.8e-5 smooth edge); max|H| 6e-3 ->
+     2e-12. Sharp surface: the monopole at the faces changes by -3.1e-2, -4.6e-3, -6.3e-4 M
+     (use a smooth edge at coarse resolution).
+  T3 ball strained by (1.05, 1, 0.95): max|H| 1e-2 -> 2e-12; quadrupole of psi converged.
+  T4 plane wave on the torus against cosmo/ic/cosmo_id.py: stencil mode equals the
+     seven-point reference to 1e-13; code mode max|H| about 1e-9.
+  T5 card (87e189e): Gaussian at 64 cells equal to the processor run to 1.1e-15.
+  V4 card (a7a32cd, this athena_gpu): see STATUS.
+  A, C restart: a restart does not solve again and continues the solved state.
+  B, D, E, F evolution of the strained ball: over the whole mesh the outflow faces
+     dominate |H| within a few steps (75 to 96 per cent of its integral at t = 2, the
+     same in every run); in the matter region at dx = 0.5 the solved data stay 5 to 6
+     times below the trial through t = 2.
+  V1 moving Gaussian: right side = 8 pi times the deposit of m u_x to 8e-16; the W of the
+     code solves the compact system to 6e-11 (checked in numpy).
+  V2 against the continuum W: second order at the centre (-1.18e-2, -3.6e-3 at dx = 1,
+     0.5); 0.9 per cent at the faces, not falling with resolution (Robin closure of a
+     direction-dependent far field).
+  V5 mode code: balls (format-2 tables, sphere and strained): mean |M| 7.1e-6 -> 1.9e-7,
+     max|H| 1.7e-12, 44 outer iterations; moving Gaussian: max|M| 2.3e-2 -> 4.0e-8,
+     17 iterations.
+  V6 evolution with both solves: the same |H| and |M| over the mesh at t = 2 as with the
+     scalar solve alone (the faces dominate).
+
+LIMITS (tracks/core/interfaces/id_solver.md, sections 9 and 10)
+  - Uniform meshes, one rank; no punctures (design in section 7 of the interface).
+  - Moving matter with curvature together, nrpic_cosmo id = file, Bowen-York curvature,
+    a cosmological constant, the vector part on the torus: not tested.
+  - Lapse and shift are those of the problem generator.
+  - Cost: Gaussian in code mode 10, 87, 655 s on one core at 32, 64, 128 cells (5.5 s on
+    one A100 at 64); moving Gaussian at 64 cells with id_vector: 88 s (stencil) and
+    78 s (code) on one core, 26 s and 16 s on one A100.

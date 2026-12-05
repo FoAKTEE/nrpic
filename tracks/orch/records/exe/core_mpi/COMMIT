@@ -1,0 +1,11 @@
+ca46836aa5fb9cbc8920cf05b129e5d1fac598f5
+branch core/mpi; the tree athenak/ of this commit is the source both executables were
+built from (scripts/build_cpu.sh and scripts/build_gpu.sh with
+CMAKE_EXTRA="-DAthena_ENABLE_MPI=ON" in wt/core-mpi, .work/build_cpu_mpi finished
+2026-11-19 07:47:52 PST, .work/build_gpu_mpi 08:04:33 PST; the last source edit was
+committed as ca46836 at 07:48:08 PST with no edit in between); athenak/ is unchanged up to
+the branch tip at the time of publication (cc52d361: git diff ca46836 cc52d361 -- athenak/ is
+empty). Kokkos 6739bc623081648af9e752b616d9671527922cbf. MPI: Open MPI 5.0.1,
+/home/emost/codes/openmpi (CUDA-aware, UCX-CUDA), found through the run path.
+sha256 athena_cpu 45c8d5a477a265d8c4c81c71f079d71cf440422c81c379ffc69223d2074650cd
+sha256 athena_gpu d53b855082e1375b1ee4c25be4463321e0b073f1cc6b298b7ee2dc5c41df8eec

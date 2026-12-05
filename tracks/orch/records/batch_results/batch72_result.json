@@ -1,0 +1,141 @@
+{
+ "result": {
+  "A-emd-pbh:lead": {
+   "paused": false,
+   "summary": "A-emd-pbh lead, batch 72 (2026-12-02, 18:56 to about 19:10 PST). The work is committed and pushed: track/A-emd-pbh is at c67390c0c and the worktree is clean.\n\nEstablished:\n- The spread pair q0165 has been closed (run A-20261202-220619-cbbdd1b, job 6109, 0.90 card-hours). Both members were cut by their 27-minute wall before the first J inversion: P0S (shape spread) stopped at t = 32.27 and P0C (uniform spread) at t = 53.30. P0L's crossing lies at code time (80, 90], so PS1' cannot be judged yet. On the card a cycle cost 0.51 s for P0S and 0.29 s for P0C, against P0L's 0.17 s.\n- PS2' holds (A-20261203-030333-2d5bc06, figure looked at): the card t = 0 deposits equal the processor S0 deposits. P0S's face steps are 0.069 and 0.26 per cent (below 0.3), and its peak value is 1.4607.\n- PJ2 holds (A-20261203-030330-be45d4d, new script spread_partial.py, figure looked at). At equal code time P0S's minimum J is 0.3, 2.3 and 6.7 per cent below P0C's at t = 10, 20 and 30, so P0S is 0.94 code units ahead at t = 30 and the lead is still growing. The member readers are A-20261203-030111-216d84e (P0S) and A-20261203-030109-1da6b29 (P0C).\n- What the pair says about the two parts: removing the uniform spread's sawtooth advances the collapse at fixed particles and level cap, in the direction of the resolution reading. The sawtooth reading's size (a lead of 20 or more) is not seen.\n- What the pair does not say: whether the face steps or the peak deficit carries the lead (they change together here), how large the lead is at the crossing, or anything about P2p, whose cap is one level finer.\n- Conditions (a) to (d) in stage/G2/OPEN.md, as they stand: (a) not met, stays as written; (b) met as written; (c) not judged, waiting for the fresh reader after the usage reset (0079 item 7) and for q0172; (d) not met (0.514).\n\nFailed:\n- PJ1 is refuted. P0C's minimum J lies 4 to 41 per cent below P0L's at t = 10 to 50, so P0C is about 5 code units ahead by t = 45. P0C and P0L differ in the cloud (pcs against cic) and the build (v0.12 branch against v0.6); which one carries the difference is not separated. The 04:37 premise \"P0C is P0L redone\" therefore holds at t = 0 only, and the P2p-P0L comparison also crosses builds (RISKS 81).\n- The 27-minute wall of q0165 was too short for both members.\n\nGates: G0 and G1 are signed. G2 is not passed, and the second review should not yet be asked for.\n\nCard-hours: 0.90 closed; 0.5 entered as q0172, the one continuation approved by 0074 item 9. By the rule written before the reading (PJ1 failed), it continues P0C from its t = 53.30 restart file; prediction in the periodic_threshold JOURNAL at 19:04 PST.\n\nRecords: periodic_threshold/JOURNAL (18:59 and 19:04 PST), stage/G2/OPEN.md, REVIEW-wave3 section 25, STATUS, HANDOFF, JOURNAL, RISKS 81, a DISK line (+9.5 GB, nothing deleted), outbox request 20261203T030740Z, four inbox messages acknowledged.\n\nStill going: q0172 is waiting at priority 2. Its output will appear under scratch/A-emd-pbh/<run id registered at dispatch>/P0C_cont; the reader steps are in HANDOFF.",
+   "gates_complete": [],
+   "failed": [
+    "PJ1 (periodic_threshold JOURNAL 2026-12-02 18:59 PST): P0C's minimum J within 2 per cent of P0L's at t = 10-50. Measured 4.0 to 41.0 per cent below, so P0C is about 5 code units ahead by t = 45 (A-20261203-030330-be45d4d).",
+    "The batch-63 premise that P0C is P0L redone on this build holds at t = 0 only, not for the evolution.",
+    "q0165 (A-20261202-220619-cbbdd1b): both members cut by the 27-minute wall before the crossing (P0S at t = 32.27, P0C at t = 53.30). The pcs cloud and the shape spread cost 1.7 and 3.0 times P0L's card step, which was not measured before the entry. PS1' is not judged."
+   ],
+   "next": [
+    "When q0172 ends: close it, join P0C's snapshots 0-21 with the continuation's, and read P0C-cont (a2_invariant.py --n 64, then spread_partial.py) against the 19:04 PST prediction. Then estimate P0S's crossing as P0C's crossing minus P0S's lead (a judgement, extrapolated from t <= 30).",
+    "The fresh reader's check of the spherical-lateness reading, scheduled after the usage reset (0079 item 7), with the q0165 reading and RISKS 81 (members compared only within one build). Condition (c) is judged only after it.",
+    "Condition (a), inner leg: build the approved smooth-profile bracket pair (0056 item 3; about 1.0 card-hours left), with a processor smoke test and predictions before any entry."
+   ],
+   "requests_to_orch": [
+    "Ruling: should P0S be run to its crossing? It needs about 1.1 card-hours from rst/peak.00003.rst at t = 32.27 (outbox 20261203T030740Z__to-orch__b72-spread-pair-cut-rulings.md).",
+    "Ruling: is a cic-uniform twin of P0C on the same branch build wanted (to t = 97.5, about 0.5-0.6 card-hours)? It would separate the cloud from the build in the 5-unit lead of P0C over P0L.",
+    "Give the fresh reader of 0079 item 7 the q0165 reading and RISKS 81: the P2p (v0.10) against P0L (v0.6) comparison crosses builds."
+   ],
+   "runs_pending": [
+    "q0172 a-spread-p0c-cont: waiting, priority 2. One batch job, 0.5 card-hours, core/tracks-acf athena_gpu. Continues P0C of q0165 from scratch/A-emd-pbh/A-20261202-220619-cbbdd1b/P0C/rst/peak.00004.rst (t = 53.30) to tlim 97.5. Output under scratch/A-emd-pbh/<run id registered at dispatch>/P0C_cont; prediction in the periodic_threshold JOURNAL at 2026-12-02 19:04 PST."
+   ]
+  },
+  "core:release-v13": {
+   "status": "done",
+   "established": [
+    "HELD FOR RULING: release core-v0.13 is not made. Every one of the five card checks failed at least one clause as written (q0156 K3, K4; q0163 K1; q0167 K3, K4; q0168 K1; q0171 K2). No branch with source is in. Only core/tt2-ensemble (Python only) is merged into core/nrpic (40d18302). Nothing is tagged and nothing is published as core_nrpic_v13. git diff core-v0.12 core/nrpic -- athenak/src is empty.",
+    "Branches held under decision 0063 item 2: core/kick-order2 (q0156, job 6091), core/tracks-acf (q0163, job 6110), core/kick-family (q0167, job 6116; also stands on kick-order2), core/defects (q0168, job 6121; also stands on tracks-acf) and core/noise-draws (q0171, job 6128; stands on all four). Each was judged in its slot worktree with the script its journal names. The judge runs are core-20261203-025714-ea49928, -030013-23ef39b (+ -030149-8212848), -030238-2167f1b, -030436-bb3a1ab and -030520-16a6d6c. Each verdict was appended to its branch journal and pushed (e49bebacd, ccdeef64d, 51b20db39, 1246b4e38, 9dfa9eadd).",
+    "Evidence for the ruling; no clause was re-judged (run core-20261203-031118-69b2ad0). D1: release v0.12's own serial build writes the same sum_m as tracks-acf's processor build, 4(1+1.004e-12), so q0163's failed K1 is rounding in a sum the branch does not touch. D2: two step realisations of k1_flat give 1.31e-12 and 8.9e-13; q0168's card value of 1.026e-12 lies between them. The K3 maxima of q0156 and q0167 are the same number, 5.42e-7, in every member [JUDGEMENT: they sit at the first records].",
+    "Merged tree core/nrpic: unit tests U1 sf_tt2 30/30 (core-20261203-030814-ab5ad9f) and U2 sf_tt2_mean 56/56 (core-20261203-030824-e30b069) held.",
+    "The candidate (tip of core/noise-draws 9dfa9eadd, athenak/src tree 08f070fa = source of scratch/core/exe/core_noise-draws/) was tested while held, and every test held. CT1 scalar-field regression: 180/180 files identical to v0.12. CT2 restart test: ALL OK. CT3 MPI smoke: one rank gives the 17 files of the serial build byte for byte; two ranks equal one rank (0.0). CT4 chain tests: 29 + 70 checks, TEST PASS. CT5 Python twins: sf_kick2 U1-U5, table twin checks 1-7, second draw chi^2 per number 0.87 with max |z| 2.52. Runs: core-20261203-032038-4260563 and core-20261203-033324-13ae0f8. Threaded and MPI builds of the candidate are in scratch/core/tmp/trial_v013/.work/.",
+    "Texts written: RELEASE-v0.13.md (first line HELD FOR RULING; section 5 is the exact procedure if the ruling lets the branches in); CHANGELOG section core-v0.13 (marked held); interfaces/kick_second_order.md (section 8.8 and section 0 corrected per Track E's items a-e); interfaces/noise_draws.md (one draw per pair is paper B's printed prescription, decision 0079 item 2); READY of core_kick-family corrected; READY.draft; NEXT_SOURCE order after batch 72 (conservative filter at level faces first; OS run with the mass record waits for the ruling on tracks-acf); DISK.md (2.339 TB, nothing deleted).",
+    "Posts sent to E-stoch-inf, A-emd-pbh, C-sidm and orch; inbox 54-65 acked. core/nrpic and all five slot branches are pushed with clean worktrees. No card entry was made, and no local run of this session is still running."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/wt/core/tracks/core/RELEASE-v0.13.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/CHANGELOG.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/kick_second_order.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/interfaces/noise_draws.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/NEXT_SOURCE.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/DISK.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/STATUS.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/HANDOFF.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/JOURNAL.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/READY.draft",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/yardsticks.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/acf_card_fig.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/cand_tests.sh",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/draw_z.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/disk_b72.py",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261203T033423Z__to-orch__v013-held-for-ruling-five-checks.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261203T032800Z__to-E-stoch-inf__v013-held-executables-table-decks.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261203T032800Z__to-A-emd-pbh__v013-held-tracks-acf-options.md",
+    "/data/haiyangw/nrpic/wt/core/tracks/core/outbox/20261203T032800Z__to-C-sidm__v013-held-adm-mass-os-run-waits.md",
+    "/data/haiyangw/nrpic/scratch/core/exe/core_kick-family/READY",
+    "/data/haiyangw/nrpic/scratch/core/core-20261203-032038-4260563",
+    "/data/haiyangw/nrpic/scratch/core/core-20261203-033324-13ae0f8",
+    "/data/haiyangw/nrpic/scratch/core/core-20261203-031118-69b2ad0",
+    "/data/haiyangw/nrpic/scratch/core/tmp/trial_v013/.work/build_cpu_omp_v13rc",
+    "/data/haiyangw/nrpic/scratch/core/tmp/trial_v013/.work/build_cpu_mpi_v13rc"
+   ],
+   "failed_or_open": [
+    "Release core-v0.13 is HELD FOR RULING. Five branches with source are out: core/kick-order2, core/tracks-acf, core/kick-family, core/defects and core/noise-draws. Each failed its own card clauses as written, and the last three also stand on a held branch. No tag was made and core_nrpic_v13 was not published.",
+    "If the ruling lets the branches in, follow RELEASE-v0.13.md section 5: merge origin/core/noise-draws, keeping core/nrpic's RELEASE-v0.13.md, kick_second_order.md and noise_draws.md; check that the athenak/src diff against 9dfa9eadd is empty; publish core_nrpic_v13 from the core_noise-draws executables plus the two trial_v013 builds, with COMMIT, SHA256SUMS and the final READY; the clerk then copies the interface texts. If only some branches are let in, merge them in the order tracks-acf, defects, kick-order2, kick-family and rebuild.",
+    "The Oppenheimer-Snyder card run with the mass record (decision 0073 item 3) waits for the ruling on core/tracks-acf.",
+    "The candidate's threaded build (build_cpu_omp_v13rc) was built and run in no test.",
+    "Failed predictions kept on record: each of the five card entries' predictions that its clauses would hold, and D1's range for the threaded v0.12 sum_m (1e-13 to 4e-12; measured 8.9e-14)."
+   ],
+   "commits": [
+    "40d183024 (merge origin/core/tt2-ensemble into core/nrpic)",
+    "426056398 (interface texts kick_second_order.md, noise_draws.md)",
+    "1f0ec0969 (candidate test predictions and script)",
+    "35a225f32 (DISK.md batch 72, NEXT_SOURCE item tied to Track E)",
+    "c38ea359e (inbox acks 54-65)",
+    "193c84f3e, eeb873fbe, 10dae7b2e (posts to E, A, C)",
+    "a43a4cde7 (prediction Z and draw_z.py)",
+    "2cea0f3ac (candidate tests all held)",
+    "531e7767c (post to orch)",
+    "d0895b8dd (session close; pushed to origin/core/nrpic)",
+    "slot verdict commits: e49bebacd (core/kick-order2), ccdeef64d (core/tracks-acf), 51b20db39 (core/kick-family), 1246b4e38 (core/defects), 778f27b4f and 9dfa9eadd (core/noise-draws)"
+   ],
+   "requests": [
+    "orch: rule on the five held branches. tracks-acf and defects failed only on 1e-12 card-against-one-processor bounds: D1 shows v0.12's own serial build gives the same sum_m, and D2 shows two step realisations bracket the card value. Precedents are decisions 0063 item 1 and 0067/0068 (a clause restated against two processor realisations). kick-order2 and kick-family failed K3 at the first records, where a step-change yardstick is zero by construction, and K4 at isolated cycles. noise-draws failed K2 on a column of values about 1.5e-15. Details are in tracks/core/RELEASE-v0.13.md section 2 and the orch post 20261203T033423Z.",
+    "orch/clerk: the first line of RELEASE-v0.13.md is HELD FOR RULING, so the clerk's precondition should refuse a release copy until the ruling."
+   ]
+  },
+  "B-emd-gw:lead": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 72 (2026-12-02, 18:55-19:55 PST). The branch track/B-emd-gw is pushed (de8b61985).\n\nEstablished, with the figures looked at:\n- M8 (q0127, B-20261201-143118-79d4c7a) ran to a = 143 in 13.82 card-h (sacct over jobs 6002-6115). Prediction E2' (8.0-16.4 card-h) holds.\n- The reader is B-20261203-030511-ac62c8b (m8_final.png). G3-2 holds: the 256^3 band divided by the 128^3 band at 8 ppc is 1.012, 1.011 and 0.998 at a = 64, 100 and 132. It is never more than 2.1% from 1 up to a = 132, and 0.990 at a = 143.\n- K2 holds: going from 1 to 8 particles per cell at 256^3 changes the band by at most 1.0e-4 over 21 common dumps.\n- G3-5 holds for M8: Mr(132) = 0.040, inside my prediction of 0.03-0.07. M64a stays quoted as failed as written at 0.103 (decision 0082 item 2).\n- K1: the run had no guard stop and K_max stayed below 0 after t = 9.\n- Budget with M8 beside it (B-20261203-033830-2d9aff0): the 128-to-256 mesh term of the 0.014 member is 0.0001, 0.005, 0.011, 0.013 and 0.001 at a = 16 to 66. It is smaller than the 64-to-128 term at a = 25, 32 and 66. With it, |Delta R| is covered at a = 25 (0.98 of e) but not at a = 32 (1.66 of e). No claim is made.\n- The approved Newtonian 64^3 particle-mesh leg is running: B-20261203-030147-148a354, two members on one core each, started 19:01 PST, about 11-13 h. The prediction PM-a..c is in g3/step2/JOURNAL.md (19:00). Its first part holds: the 64^3 Fourier mesh accepts the 128^3 particles.\n- DISK.md: M8 takes 863 GiB (restart files 558, particle snapshots 198, field dumps 107). No reading names the 74 restart files pop.00001-00037 (529 GiB); their list is in B-20261203-030228-63008f6/m8_disk.json, for the user's decision. Nothing was deleted.\n- stage/G3/OPEN.md now has M8 and the budget table. I acknowledged decision 0082 and posted the report to the orchestrator (outbox 20261203T034016Z).\n\nFailed:\n- K1 memory part, failed as written: 39.6 GiB against the predicted 40-48.\n- One part of the budget prediction failed as written: the M8 mesh term at a = 32 is 0.0113, above the 0.01 written.\n- K3 (halo counts) was not read. The halo-finder run on 2^27 particles had not finished one catalogue after 40 min, so I stopped it (B-20261203-030028-e16f186). My cost estimate for it was wrong.\n- Two first tries were stopped and are on record: the first reader (B-20261203-030023-2aa3b50), whose memory-mapped reads ran at 1.3 MB/s, and the first PM-leg start (B-20261203-030017-e031838), which wrote no restart files.\n\nGates: G0, G1 and G2 are signed; G3 is open and not ready for review.\nCard-hours this session: none. Toward G3: 16.91 of 60.\n\nStill running:\n- The PM leg, with output in scratch/B-emd-gw/B-20261203-030147-148a354/newton_s0{14,28}_pm64.\n- The close of M8 (nrpic-run finish), detached and hashing 0.86 TB for several hours. Its log is scratch/B-emd-gw/tmp/finish_M8.log, and it commits the manifest itself when it ends.\n- Nothing is in the card queue.",
+   "gates_complete": [],
+   "failed": [
+    "K1 memory part failed as written: 39.6 GiB peak against the predicted 40-48 GiB (not refuted)",
+    "Budget prediction of 19:07, part '<= 0.01 at a = 32', failed as written: the M8 128/256 term is 0.0113",
+    "K3 not read: FoF halo catalogue on 2^27 particles did not finish one catalogue in 40 min (run B-20261203-030028-e16f186 stopped); my cost prediction (10-40 min and 30-120 GB per catalogue) failed",
+    "First band-reader try B-20261203-030023-2aa3b50 stopped: memory-mapped cold reads ran at 1.3 MB/s per process",
+    "First PM-leg start B-20261203-030017-e031838 stopped after one minute: no restart files; restarted with them as B-20261203-030147-148a354",
+    "The session-bound nrpic-run finish of M8 was stopped after 17 min without a cache; restarted detached"
+   ],
+   "next": [
+    "Close the PM leg B-20261203-030147-148a354 when its run.log shows exit 0. Run newton_wave.py on the two 64^3 members (add a --members switch) to get e_pm, add it to budget.py and budget_m8.py, and judge PM-a..c (g3/step2/JOURNAL.md 19:00).",
+    "K3: rewrite analyze.halo_catalog to sort the labels once instead of looping per halo. Rerun the equal-mass halos-only catalogue on M8 at t = 14, 16, 18, 20, 21 on 2 cores and compare with q0060's counts (8, 13, 15, 15, 22).",
+    "F256 (G3-7/C7), when decision 0080 item 4 allows: priority 5, --keep-rst 3. Then G3-8, the note, the ledger and a fresh verifier (C17, C6, C18)."
+   ],
+   "requests_to_orch": [
+    "Confirm that the PM leg may use two cores (one per amplitude member, about 11-13 h) instead of one core for about 26 h. R^{N,wave} needs both s014 and s028 (outbox 20261203T034016Z).",
+    "Pass to the user the list of M8 restart files that no reading names: pop.00001-00037, 74 files, 529 GiB. The paths are in scratch/B-emd-gw/B-20261203-030228-63008f6/m8_disk.json under unnamed_paths (DISK.md, batch 72). Keep pop.00000 and pop.00038."
+   ],
+   "runs_pending": [
+    "B-20261203-030147-148a354: Newtonian 64^3 PM leg on processors (2 cores), started 19:01 PST 2026-12-02, about 11-13 h. Output in scratch/B-emd-gw/B-20261203-030147-148a354/newton_s014_pm64 and newton_s028_pm64. Close it with nrpic-run finish.",
+    "nrpic-run finish B-20261201-143118-79d4c7a (the close of M8): detached, hashing 0.86 TB for several hours. Log at scratch/B-emd-gw/tmp/finish_M8.log; it commits the manifest itself when it ends.",
+    "Card queue: nothing of B-emd-gw is queued or running."
+   ]
+  },
+  "core:clerk-v0.13": {
+   "status": "failed",
+   "established": [
+    "The precondition refused the release, so I changed nothing. The first line of tracks/core/RELEASE-v0.13.md on branch core/nrpic (head d0895b8dd, file last changed in 2cea0f3ac, 2026-12-02 19:34 -0800) begins 'HELD FOR RULING'. It says every one of the five card checks failed a clause as written (q0156 K3, K4; q0163 K1; q0167 K3, K4; q0168 K1; q0171 K2), no branch with source is in core-v0.13, only core/tt2-ensemble (Python only) is merged into core/nrpic (40d18302), nothing is tagged and nothing is published as core_nrpic_v13.",
+    "Pause flag /data/haiyangw/nrpic/locks/PAUSE was absent at 2026-12-03 03:42 UTC. The main checkout is clean on main at 0d28f45c4.",
+    "The tag core-v0.13 does not exist (tags go up to core-v0.12) and CLAUDE.md does not name core-v0.13 (0 matches). So this is not an 'already complete' case.",
+    "Release file section 1 (how each branch was judged): core/kick-order2 q0156 job 6091; core/tracks-acf q0163 job 6110 (K1: 1.004e-12 against 1e-12); core/kick-family q0167 job 6116; core/defects q0168 job 6121 (K1: 1.026e-12 against 1e-12); core/noise-draws q0171 job 6128 (K2: ratios 24.0 and 10.3 on values near 1.5e-15). Each is marked HELD FOR RULING under decision 0063 item 2.",
+    "Release file section 2 gives rounding yardsticks for the ruling (run core-20261203-031118-69b2ad0). The q0163 and q0168 K1 differences lie inside the spread of two step realisations or the rounding of the serial v0.12 build itself.",
+    "Release file section 4: the candidate (core/noise-draws tip 9dfa9eadd) already passed the 75-of-75 byte regression and the tests CT1 to CT5 (run core-20261203-032038-4260563).",
+    "Release file section 5: if a ruling lets the branches in, merge origin/core/noise-draws into core/nrpic and publish scratch/core/exe/core_nrpic_v13/. The interface texts to copy are then new kick_second_order.md, noise_draws.md and table_potential.md, and changed deposit.md, diagnostics.md, finder_stop.md, rng_6.2_noise_draws.md and tt_second_order.md."
+   ],
+   "files": [
+    "/data/haiyangw/nrpic/tracks/core/RELEASE-v0.13.md (read only, via git show core/nrpic:...; on main it is unchanged)"
+   ],
+   "commits": [],
+   "failed_or_open": [
+    "Release core-v0.13 was not made because the precondition refused it: the release file's first line says HELD FOR RULING. Nothing was merged, tagged or built (.work/build_gpu_v13 and .work/build_cpu_v13 were not built), nothing was copied to coord/INTERFACES/, CLAUDE.md is unchanged (the fold of the v0.11 and v0.12 rows and the v0.13 row are not done), harness/env/machines/anta.sh is unchanged, and no nrpic-ctx post was sent.",
+    "Open for the orchestrator: a ruling on the five failed clauses (q0156, q0163, q0167, q0168, q0171) under decision 0063 item 2, with decisions 0067 and 0068 as precedent. After it, core must rewrite the first line of RELEASE-v0.13.md, and the clerk step can then run again unchanged.",
+    "No card runs were started or are pending from this step."
+   ],
+   "requests": [
+    "Orchestrator: rule on the held clauses in tracks/core/RELEASE-v0.13.md sections 1 and 2 (core/nrpic d0895b8dd), then re-dispatch this release-clerk step once core has rewritten the first line of that file."
+   ]
+  }
+ }
+}

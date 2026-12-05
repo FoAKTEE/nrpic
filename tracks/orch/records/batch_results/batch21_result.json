@@ -1,0 +1,82 @@
+[
+ {
+  "label": "F-hills:lead",
+  "r": {
+   "paused": false,
+   "summary": "F-hills lead, batch 21 (processors only, 0 card-hours). The branch track/F-hills is pushed (dd928d76d). No helper package had finished since batch 12, so there was nothing to re-review.\n\nPassage A2 (q0001, F-20261124-210400-902c650), PARTIAL to 96.23 M. Registered analysis F-20261125-170453-1175d44, fig_b21_a2_state read:\n- Nothing of the trajectory is lost. The wrapper athena_resume_bc.sh copies the tracker files before each start. The 12 kept copies plus the live file join to 0-96.23 M (A + A2) with no gap; re-run stretches agree to 1.1e-12 M.\n- Horizon summaries, history and waveforms are appended across restarts: 137/137 waveform samples (S1-S3 met).\n- The pair passed its own closest approach, 2.110 M at 76.37 M, without merging. A2-1 is REFUTED on timing (window was 63-75 M).\n- The pair's centre of mass is 13.06 M from M and closing at 0.24 M per M, so A2-2 is still open. Masses are flat and rms H is at most 3.1e-5.\n- The passage reader (F-20261125-170646-6dd4ae4) shows NR running late against Newton; both members are still bound at 96 M.\n\nDecision (JOURNAL batch 21): continue the chain as it is, keeping its core-v0.5 build. No switch of executable: restart files must be read by the build that wrote them, and q0049 is unjudged. No rerun. Nothing was submitted.\n- Prediction: the segment cap stops the chain at 125-140 M after 10-14 card-hours in total.\n- Found in the source: `fastflow/diagnostics=true` cannot be added to a chain. A parameter missing from the restart file is fatal at start-up, so A2, B2 and C2 can never have status files.\n\nHorizon recheck under decision 0040 item 3 (F-20261125-170540-aa39bea, F-20261125-170632-5aa9786, figure read). No run of this track has a status file, so every horizon number now says \"made without the diagnostics\" and the check uses the failure signature instead.\n- H1 MET: no failed search in any m/12 or m/16 member finder.\n- H3 MET: P1's common horizon is accepted at 48.81 M.\n- H2 refuted in part: R8's drift is 0.92e-3 per M, below the predicted band; wording corrected to 0.9-1.7e-3.\n- H4 refuted: P1's heavy hole is off by more than 1 percent only at t <= 0.125 M.\n\nRuns and gates:\n- B (F-20261121-203156-03efdd3) is closed as stopped: 9.28 card-hours.\n- Gate status: G0 is signed. G1 is NOT met. Missing: C8, the passage, now at 96.23 of the at least 170 M needed; and C18, the fresh verifier. OPEN.md lists the verifier's material.\n- nrpic-stage verify --no-checksums fails only on A2, which is still running; the report is written.\n\nCard-hours: A2 has used 5.64 of its 19.5. G1 budget: 30.19 used and 18.68 reserved of 6",
+   "gates_complete": [],
+   "failed": [
+    "A2-1 (batch 11 prediction) REFUTED on timing: the pair's closest approach was 2.110 M at 76.37 M, outside the window 63-75 M (run F-20261125-170453-1175d44)",
+    "H2 refuted in part: R8's m/8 member drift is 0.92e-3 per M (10-21 M), below the band 1.0-1.7e-3; C's member drift is 1.71e-4, above the band 1.2-1.7e-4 (F-20261125-170632-5aa9786)",
+    "H4 refuted as written: P1's heavy-hole mass is more than 1 percent off its median in its first three searches (t <= 0.125 M); after 1 M it stays within 0.70 percent (F-20261125-170632-5aa9786)"
+   ],
+   "next": [
+    "Once the cards return and A2 passes the pair's closest approach to M (about 100-125 M): rerun b21_a2_state.py and b11_passage.py as registered runs, judge A2-2 and the cap prediction (125-140 M, 10-14 card-hours)",
+    "When the chain reaches its segment cap: raise MAX_SEGMENTS and continue A2 through one --cmd queue entry within 19.5 card-hours (after orch's answer), to the separation (at least 170 M); then judge A2-3 to A2-5 and finish the run",
+    "Ask a fresh G1 verifier (C18) with the material in stage/G1/OPEN.md item 2; then note v3 with the passage, and the junk radiation at P1b's spheres from the A + A2 waveforms"
+   ],
+   "requests_to_orch": [
+    "A2 tail plan (outbox 20261125T171002Z__to-orch__a2-tail-plan): at the segment cap, may the lead raise MAX_SEGMENTS and continue A2 through one --cmd queue entry (priority 2, G1) within its 19.5 card-hours? And if preemption eats the margin before the separation at about 170 M, may A2 take up to 5 mo",
+    "Note for the record: no run of F-hills has the horizon finder's status files, and chains that continue from restart files cannot switch them on; every horizon number is labelled 'made without the diagnostics' and was rechecked by the failure signature, as decision 0041 item 4 accepted for Track D (r"
+   ],
+   "runs_pending": [
+    "A2: queue q0001, run F-20261124-210400-902c650, Slurm 5294 PENDING (cards held until about 2026-11-26 06:46 PST). Output in scratch/F-hills/F-20261124-210400-902c650/ (live tracker file, trk_keep/, horizon summaries, waveforms/); read by stage/review_wave3/b21_a2_state.py and b11_passage.py",
+    "B2: queue q0002, waiting (pair alone at m/16, 107.85 to 140 M, G2); read by b11_cards.py",
+    "C2: queue q0003, waiting after F-B2 (P1b at m/12, 20 to 200 M, G2); read by b11_passage.py and b11_cards.py",
+    "Background, processors: checksum-cache build by nrpic-run verify for A, C, P1, R16n, R8, R12 (log scratch/F-hills/tmp/cache_warm_b21.log; commits nothing)"
+   ]
+  }
+ },
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 21 (2026-11-25, 08:56 to 09:24 PST, processors only, no card-hours used). Everything is committed and pushed (track/B-emd-gw at 5100a2286).\n\nWhat is established:\n- The Newtonian reference analysis B-20261125-122434-060d53d is closed (exit 0). Its package copies (results/analysis_n128.json and three figures) had been left uncommitted; they are committed now.\n- compare_newton.py was run against both relativistic gauges: B-20261125-165836-70b17b6 (zero shift) and B-20261125-165845-0621554 (Gamma driver). I recomputed every number from the JSON and looked at both figures.\n- N2 holds in both gauges. Halo counts stay inside the noise band at every catalogue. At a = 121 all ten largest halos are matched, with median mass differences of 2.5% (zero shift) and 2.8% (Gamma driver).\n- N3 holds: in the Newtonian runs, amplitude 0.028 at a matches 0.014 at 2a.\n- Cause of the N4 excess found (the run that could have refuted it is B-20261125-170535-84c9ba5): analyze_gr.py deposits the rest-mass weight W psi^6 stored in the GR particle file as if it were Newtonian mass (2.8% spread). With equal masses, the GR and Newtonian particles agree within 6% at a = 2.3 to 36. Their velocities agree within 0.6%, and the GR metric agrees with the Newtonian particles within 11% at a = 4 to 36.\n- Halo masses depend on the gauge (risk R23). For the largest halo, zero shift gives 2 to 5% below Newton and the Gamma driver 7 to 11% above. The earlier statement that the two gauges \"bracket\" the Newtonian mass is withdrawn.\n- G2 products that need no card:\n  - Note section VI (the population box in two gauges against the Newtonian mode) and ledger Table VIII (G2 numbers with run ids).\n  - Figure fig_pop_gauge.py and the G2 schematics (architecture and timeline on release core-v0.7), all from run B-20261125-171148-563a6f0 and all looked at.\n  - The note compiles; the manuscript checker passes with --compile (0 undefined references, 0 overfull boxes), and I read the new pages.\n- Also: stage/G2/REPRODUCE.md (C6), C16 marked PASS, REVIEW-wave3 batch 21 section, OPEN.md rewritten, new risk R25 (mass weight in GR particle files). Posted an info note on it to all owners, and acknowledged three inbox messages.\n\nWhat failed:\n- N4 failed in both parts. The radiated part gave a ratio of 0.29 against the predicted factor of 2 (B-20261125-172136-3e920ab); its cause is untested.\n- GN1 (shifted gauge closer to Newton) was refuted. GN2 failed after a = 36.\n- NB1 was refuted: the excess is not the grid.\n- VC1 failed in its second part, and VC2's side statements failed.\n- The first band ",
+   "gates_complete": [],
+   "failed": [
+    "N4 (population/JOURNAL 2026-11-24 05:48), quasi-static part: GR-particle Omega_qs is 11.7x the Newtonian at a = 2.3 and 1.17x at a = 36 (predicted within 10%). Cause found in B-20261125-170535-84c9ba5",
+    "N4, radiated part: Omega_rad at a = 120 is 0.29 of the sigma^(7/2)-scaled fidL8 value (predicted within a factor 2), B-20261125-172136-3e920ab; cause not tested",
+    "GN1 refuted: the Gamma driver does not bring halo masses closer to Newton (mean median |dM| 6.0% against 2.9% with zero shift)",
+    "GN2 failed after a = 36: the N4 ratio differs between gauges (1.55 against 2.19 at a = 132)",
+    "NB1 refuted: the N4 excess is not the 128^3 grid; nothing lies above 8 k_f before a = 40",
+    "VC1 second part refuted: through one estimator the GR set still gives 11.6x at a = 2.3"
+   ],
+   "next": [
+    "Add an equal-mass option to population/scripts/analyze_gr.py hqs_particles. Write a prediction, rerun on B-20261123-014847-f295ab4 and B-20261124-210431-6bf48af (about 1 h on 2 cores), and redo the A1-A3 and GD3 particle-estimate numbers.",
+    "When q0042, q0044 and q0007 end: finish the runs, judge P8C/Q1, S1-S3 and M1-M4, write C1-C3/C11 into note section VI, then a fresh G2 verifier on ledger Table VIII (C18).",
+    "C15: split the figures drawn by analyze_b.py, analyze_f.py, analyze_gr.py and analyze.py into one script each. Add a proper-distance halo mass for R23, and repeat the N4 radiated test at one snapshot cadence."
+   ],
+   "requests_to_orch": [],
+   "runs_pending": [
+    "q0007 pop_s014_gr256: B-20261125-093500-242d3a3, Slurm 5283 pending (segment 2 of up to 5). Output: /data/haiyangw/nrpic/scratch/B-emd-gw/B-20261125-093500-242d3a3/. Read by M1-M4.",
+    "q0042 pop_s014_gr_p8_cont: waiting in the shared queue (continuation of B-20261124-223926-33194d9 from t = 16). Read by P8C1-2 and Q1.",
+    "q0044 pop_s028_gd2: waiting after q0042 (shifted 0.028 box from t = 8). Read by S1-S3."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:g3/zeta_verify",
+  "r": {
+   "status": "done",
+   "established": [
+    "Verdict (tracks/E-stoch-inf/g3/zeta_verify/VERIFY.md): the reader in zeta/zeta_reader.py may judge G3 runs as it is. Nothing found needs a change to the reader; two changes to the tests are recommended (README Requests 1-2).",
+    "My reader is my own code (scripts/zv_lib.py): a parser for the NRSFDMP2 dumps, a long-double fixed-step RK4 integrator for the homogeneous Friedmann-Klein-Gordon background in e-folds, and first- and second-order variational equations that give the exact end-surface map derivatives. It was tested against closed forms in run E-20261125-170519-fa5ad33. Exponential potential, up to 50% off the attrac",
+    "Linear relation (run E-20261125-172002-6890cad): zeta = -R^NR at first order. The slope of O_zeta on O_R is -1.0000301 at s = 1/4 and -1.0000302 at s = 1/2. Z0 = 3.01e-5 and 3.03e-5 against a bar of 1e-3.",
+    "Quadratic coefficient (same run): a_zeta = 6.762717e-3 at s = 1/4 and 6.762708e-3 at s = 1/2, so Z2(i) agrees to 1.4e-6; a_R = 1.8385e-4. a_map along the box relation, taken at the lockstep state, is 6.962410e-3. Z2(iii) = -2.87% (fails the 2% bar as written); Z2(iii') = -0.228% (passes the 0.5% bar). The remainder in (iii') is the momentum's own second-order part, N_Pi E_Pi = -0.240% of a_map; ad",
+    "Exact map coefficients at N_f (same run; step change below 6.3e-13): N_phi = -3.515664e6, N_Pi = -1.225513e6, N_phiphi = 1.721056e11, N_phiPi = 6.013639e10, N_PiPi = 2.098822e10. Normalised second coefficient a = N''/(2N'^2): field alone 6.96226e-3, momentum alone 6.98730e-3, box relation 6.96241e-3 (r = 0.0132235). The choice of end surface does not matter: a_map changes by 1.7e-10 relative."
+   ],
+   "open": [
+    "P5's predicted mechanism was wrong: end-surface quantisation is too small to explain the failure. The actual floor is accumulated rounding of the absolute field (P7). P5's conclusion held: the finite-difference test is ill-conditioned; the map itself is fine.",
+    "P8 narrowly failed on the trajectory: the lead's map is within 1.8e-9 against a 1e-9 bar, far below the 1e-6 refutation level. Its cause (float64 cancellation in dV near the inflection point) comes from reading the code and is [JUDGEMENT], not tested.",
+    "Not done: the Z1 clause asking for the same check on homogeneous runs with noise off (no such run was made).",
+    "Not done: a cell-by-cell comparison of the two readers on 128^3 G3 dumps, because none exist yet (the cards are held). Agreement at G3 amplitudes is shown for the map only.",
+    "The bound on the one-point error at G3 assumes the 128^3 band keeps the box-relation slope measured at 32^3; this is [TO VERIFY] on the first G3 dumps."
+   ],
+   "requests": [
+    "To the lead of E-stoch-inf: record Z1 along the momentum alone as a failure of the reference (DOP853 in t is below its precision at eps = box rms), not of the reader. Use the variational coefficients as expected values: results/pairs.json 'map' and r",
+    "To the lead of E-stoch-inf: take the expected values of the tests (the Z1 state, a_map in Z2(iii) and (iii')) at the box's lockstep background at N_f rather than at the own DOP853 background, which is 0.03 e-folds away. a_map differs by 2.1e-4 relati",
+    "Optional, to the lead of E-stoch-inf: once the first G3 pilot dumps exist, compare the two readers cell by cell (scripts/zv_lib.py reads 128^3 dumps; about 10 minutes per dump on one core)."
+   ]
+  }
+ }
+]

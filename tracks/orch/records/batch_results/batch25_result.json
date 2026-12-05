@@ -1,0 +1,55 @@
+[
+ {
+  "label": "F-hills:lead",
+  "r": {
+   "paused": false,
+   "summary": "F-hills lead, batch 25. Processors only, 0 card-hours used. Branch track/F-hills pushed (89eaff8a2).\n\nWhat is established:\n- A2 (q0001, F-20261124-210400-902c650) stopped at its segment cap at 133.0 M after 11.15 card-hours (sacct, jobs 5207-5349). The batch-21 forecast of where the cap would stop it held on both counts (125-140 M, 10-14 card-hours).\n- Both readers were rerun as registered runs and their figures read: F-20261126-054946-a21f229 (b21_a2_state.py, after a fix to its axis limits) and F-20261126-054957-6cdb7cf (b11_passage.py).\n- The joined record A + A2 has no gaps from 0 to 133.0 M: gaps are at most one step, recomputed stretches agree to 1.25e-9 M, and no waveform sample is missing.\n- The binary broke up between 120 and 133 M (pair energy +1.59 units). m1 falls almost radially into M (2.49 M from M, deeply bound). m2 swings past at 8.74 M with marginal energy (+0.08).\n- Newton from the same deck gives the opposite fates (m1 ejected, m2 bound). This rests on tracker positions and coordinate energies only (RISKS R24); the horizons have not confirmed it yet.\n- R25 passed (F-20261126-054626-7301561, fig_diag_restart read). On the core-v0.5 processor build, through A2's chain wrapper, a restart with `-i` holding `<fastflow> diagnostics = true` writes the horizon_status file. Every other output is byte-identical to the control, and a second restart with the same `-i` also runs.\n- The A2 continuation is queued as q0069 with the diagnostics file (C25 predictions in JOURNAL).\n- Verifier requests (a)-(d) applied:\n  - Drifts are now labelled as fractions of the mass per M.\n  - No order of convergence is claimed between mesh members.\n  - The Newtonian centre-of-mass pass is quoted as 9.76 M at 104.34 M (three-body); 9.81 M is the conic.\n  - p1_280.json's d_at_112 is the distance at 112.38 M (p1_280.py line 63).\n- F1 (the heavy hole's mass on two finder branches) is recorded as open; it will be decided from the continuation's status file.\n- The junk-energy criterion (iii) is met at its edge (the four radii agree within 19.8 percent against the 20 allowed).\n\nWhat failed:\n- A2-2 refuted: the pair's centre of mass did not turn at 8-11 M by 115 M. At 133 M it is at 5.42 M and still closing.\n- The batch-21 forecast that the centre of mass would turn before the cap is refuted with it.\n- A2-5's heavy-hole clause is refuted: its mass changed by 1.55e-3, above the 1e-3 allowed.\n\nGates: G0 signed. G1 NOT met. C8 (one complete vacuum passage) needs A2 to at least 170 M. C18 (verifier) is partial: the passage beyond 96.23 M, F-pre-1, F-pre-2, eih and most of the n",
+   "gates_complete": [],
+   "failed": [
+    "A2-2 refuted: the pair's centre of mass did not turn at 8-11 M by 115 M; at 133 M it is at 5.42 M and still closing (F-20261126-054946-a21f229)",
+    "B25-2 and the batch-21 forecast that the centre of mass turns before the cap (100-125 M) refuted",
+    "A2-5 heavy-hole clause refuted: mass change 1.55e-3 > 1e-3 by 133 M (verifier F1 still open)",
+    "A2 chain F-20261124-210400-902c650 ended FAILED at MAX_SEGMENTS=19 (expected; continued as q0069)",
+    "My own edit dropped checklist items C19 and C20; restored after collect"
+   ],
+   "next": [
+    "When q0069 has records past 145 M: rerun b21_a2_state.py and b11_passage.py (registered), judge C25-1..5 (m1 merger with M), decide F1 from finder 2's horizon_status rows",
+    "At >= 170 M: judge A2-3..A2-5 and C8, nrpic-run finish A2 (in background), send a verifier for the passage beyond 96.23 M (rerun verifier/scripts/run_all.sh)",
+    "Note v3: passage with the reversed fates, ledger row 194 without an order, verifier (f) wording"
+   ],
+   "requests_to_orch": [],
+   "runs_pending": [
+    "q0069 F-A2c: A2 continuation F-20261124-210400-902c650 from 133.0 M (cap 28 counted segments, about 7.5 card-hours, with <fastflow> diagnostics via -i); waiting; output in /data/haiyangw/nrpic/scratch/F-hills/F-20261124-210400-902c650/; read by tracks/F-hills/stage/review_wave3/b21_a2_state.py and b11_passage.py",
+    "q0002 F-B2: F-20261126-052133-10f9a5f, Slurm 5357 pending (G2)",
+    "q0003 F-C2: waiting after F-B2 (G2)"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "D-bh-dress lead, batch 25 (2026-11-25, 21:40 to 22:05 PST). Branch track/D-bh-dress was pushed at 0f7bd90dc.\n\nResults\n- Both runs are closed with nrpic-run finish:\n  - FNQ (N/4): D-20261124-172725-2f426b6, 1.90 card-hours.\n  - FL16 (M/16): D-20261124-172745-72472ed, 3.66 card-hours.\n- Predictions were committed before any reading (g2long entry 25, 1fdfb6719). Outcomes are in g2long/JOURNAL.md entries 26-27. Every figure was looked at.\n- Q1 holds. Criterion G at N/4: 50 bins, largest median 0.290 per cent, D2 holds at all 760 samples (D-20261126-054616-a13a888).\n- Q2 holds. Removed m E_K is within -0.86 to +0.49 per cent of N (D-20261126-054636-93618ee).\n- Q3 holds (1.90 card-hours).\n- XQ holds. The N/4-over-N plane norms are 1.65-1.89 (D-20261126-054718-afa783e). Region shells FNQ/FN4 stay at 3.2-5.2 up to 400 M (D-20261126-054736-10c837a).\n- L1 to L5 all hold:\n  - L1: FL16 is finite to 299.75 M.\n  - L2: criterion G at M/16 with the V-1L16 control: 38 bins, largest median 0.485 per cent, D2 holds at all 1120 samples (D-20261126-055158-30ae09c).\n  - L4: 3.66 card-hours.\n  - L5: the A1 norm of M/16 over M/8 is 2.11 at 100 M and 1.08 at 200 M (D-20261126-055159-6c40115).\n  - L3 holds as written, with Delta M measured from 20 M.\n- C2, three-way convergence (conv3 D-20261126-055249-505b079):\n  - Particle number: N/4, N and 4N are ordered at all 4 named times. The scatter ratio is 1.9-3.1, against 2 expected for N^-1/2 noise.\n  - Mesh: M/8 and M/16 agree in Delta M to within 4.4e-4. M/4 is shown in the figure and labelled outside the convergent regime (ruling 0039 item 4). No order of convergence is claimed.\n- Horizon numbers: none of these runs used `<fastflow> diagnostics`, and this is labelled in the package. A check of the finder output for failed searches finds none after 20 M in FNQ or FL16 (D-20261126-055208-4e0fd0e).\n- Note v3 is built: section V, the C2 convergence figure, ledger part 11, and schematics updated to release core-v0.7. Build run D-20261126-055502-fbb1bec. The manuscript checker with --compile is clean.\n\nFailed or not confirmed\n- D3 fails at N/4 after about 220 M (8352 of 29984 removals). It was not predicted, and criterion G sets no bound on D3.\n- The first conv3 reading (D-20261126-055207-0137c53) left out the 300 M mesh time. I changed the reader after that reading, reran it, and labelled the change post hoc.\n- np_partial still says \"partial\" even when every run is read whole. This is a label defect only.\n\nGates\n- G0 PASS and G1 PASS with reservations, both already signed.\n- G2: every checklist item is PASS except C17, the fresh-contex",
+   "gates_complete": [
+    "G2"
+   ],
+   "failed": [
+    "D3 at N/4 (FNQ) fails after ~220 M: 8352 of 29984 removals below -3e-4 (D-20261126-054616-a13a888); not predicted; D3 is not part of criterion G",
+    "conv3 first registered reading D-20261126-055207-0137c53 dropped the named 300 M mesh time; the reader was changed after that reading (labelled post hoc) and rerun as D-20261126-055249-505b079",
+    "np_partial.py labels a whole reading 'PARTIAL' (label defect only; D-20261126-054636-93618ee)",
+    "On record from earlier sessions: P5 (null test at M/4, factor 20; ruling 0039 item 4), P6, P11, P13, P12 with the M/8 control, FF4 D3 early, FP4, FP-ext (ii), XC2 expected fall, R1 as written, T1 for "
+   ],
+   "next": [
+    "Orchestrator sends the fresh-context G2 verifier (C17), then the gate review; D answers each finding with new registered runs",
+    "Run nrpic-stage verify D-bh-dress G2 --full (detached, hours over ~300 GB) before the gate review",
+    "G3: core's excision-guard test (ah_exc_max_growth = 8, <fastflow> diagnostics = true, prediction first) after core judges q0049; then the growth-law and spike scan design with an allotment request"
+   ],
+   "requests_to_orch": [
+    "Send the fresh-context G2 verifier and then the gate review for D-bh-dress (outbox 20261126T060235Z__to-orch__g2-package-ready-for-verifier.md): artefacts are stage/G2/{CHECKLIST,EVIDENCE,OPEN,LADDER}.md, rerun_plan.json, rerun_g2.py, note/",
+    "Decide who runs the full-checksum stage verify (--full) before the review: the next D session or the orchestrator",
+    "No card time is asked for G2. G3 card work (core's excision-guard test) waits for core's judgement of q0049 and will come with an allotment request"
+   ],
+   "runs_pending": []
+  }
+ }
+]

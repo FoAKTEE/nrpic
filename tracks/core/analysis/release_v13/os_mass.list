@@ -1,0 +1,6 @@
+# Oppenheimer-Snyder collapse with the record of the mass (decision 0073 item 3, decision 0083 item 4 /
+# batch-73 task item 5): ONE card job at priority 2 with the released card executable of core-v0.13.
+# The C2 member n26 (N = the particle number of regression O; deck of ladder row 2) to t = 60 M with the
+# record on spheres r = 25, 50, 100 every 1 M; restart files every 20 M; max_nmb_per_rank as c2_os4.list.
+# Prediction: tracks/core/JOURNAL.md, batch 73, "OS run with the mass record".
+os_mass /data/haiyangw/nrpic/wt/core/tracks/core/analysis/release_v13/os_mass.athinput time/tlim=60.0 particles/deposit_adaptive=false output2/dt=20.0 mesh_refinement/max_nmb_per_rank=1800 particles/particle_file=/data/haiyangw/nrpic/scratch/core/core-20261128-184444-353f6cf/ic/os_nlat26.nrp problem/comp0_file=/data/haiyangw/nrpic/scratch/core/core-20261128-184444-353f6cf/ic/os_nlat26.tab

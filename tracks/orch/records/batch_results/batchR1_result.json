@@ -1,0 +1,78 @@
+[
+ {
+  "label": "E-stoch-inf:repro/scope",
+  "r": {
+   "status": "done",
+   "established": [
+    "REPRO_MAP.md maps all 9 figures, Table I and 33 numbered statements (S1-S33, each with its P1 line) of arXiv:2512.14649 to registered runs, or marks them A (analysis only), R (new run) or O (code option). Nothing is read off P1's figures: tracks/E-stoch-inf/repro/scope/REPRO_MAP.md",
+    "Existing runs already cover several statements [VERIFIED, run ids in the map]. R freezing S5: ladder final E-20261115-194633-9e04ed8. Spectrum against MS in slow roll S6: P256 E-20261115-172618-f948386, 1.21e-4 per mode. USR landmarks S8: E-20261119-143905-f2bcde3. eps2 at N_f S9: -0.0276 against P1's -2.8e-2. Sign flip S16: NC64/NC128 in job C E-20261115-172625-416fec0 (4e4-1.5e5 times the proper",
+    "Two documented differences from P1: our USR <|H|/[H]> record is 2.9e-12, about 30 times below P1's stated order 1e-10 (S14). Strict second-order momentum constraint fails at k_max = N/4 (S15), as P1:541 itself hints. Both are in REPRO_MAP.md",
+    "SETUP_AUDIT.md checks 26 set-up items, each marked same / equivalent / different with locators. Different: (11) Z4c with zero damping, where P1 says BSSN at L477 but CCZ4 at L483, so only constraint-order effects differ; (18) our backreaction level 0 against P1's level 2, which P1 bounds at about 1e-4; (19) continuum k^2 in the noise mode equation against P1's lattice Laplacian, 2.7e-2 at k_max; (",
+    "Sixth-order stencils confirmed by reading athenak/src/utils/finite_diff.hpp:44 (NGHOST==4, used with nghost=4). Time integrator rk4 is RK4()4[2S] of Ketcheson (athenak/src/driver/driver.cpp:146-147). Level 2 is refused by athenak/src/scalar_field/scalar_field_noise.cpp:162-166"
+   ],
+   "open": [
+    "Card runs pending, so no outcome of predictions P1-P7 (JOURNAL entry 1) is recorded yet. SMALL E-20261123-020704-2b99463 (Slurm 4929) and USF256 E-20261123-021204-2f573ec (Slurm 4931) are PENDING in the shared queue. RSF256, UL1, RL1, RNC256, CL256U and CL256S are queued in the sequencer behind them",
+    "Fig. 9 cannot be fully reproduced: backreaction level 2 is not implemented (request drafted, not posted). Our level-0 runs stand in for P1's level-2 runs only within P1's own bound of about 1e-4 [JUDGEMENT]",
+    "No figure of P1 is redrawn yet; that is the next package (repro/figs). Analysis-only rows of REPRO_MAP (S4, S7, S10-S13, S24-S26, Fig. 6, binned spectra with the more-than-10-modes rule) remain to do",
+    "Open TO VERIFY items in SETUP_AUDIT: (3) effect of the SR high shells starting Bunch-Davies at k/aH=100 rather than at N0 (a reference analysis would settle it); (11) whether GRTeclyn ran BSSN or CCZ4 with zero damping; (16) P1's Courant factor; (20b) whether P1's slice is spectral; (21) whether P1 ",
+    "Optional control for P1:488 (homogeneous slice at N* with the kicks on) is not queued (REPRO_MAP S27)"
+   ],
+   "requests": [
+    "core: implement <scalar_field> noise_level = 2 (P1's level-2 backreaction: R and Pi_R as mesh fields evolved with local coefficients, mode coefficients by projection onto the mode set, no FFT library). Draft with tests and cost: tracks/E-stoch-inf/re",
+    "lead of E-stoch-inf: post the outbox draft. Push the run manifests that the sequencer commits. Note that the sequencer counts the lead's E- card jobs toward the two-job limit. Judge U-A2' and U256nc in batch 10a as planned (the map cites them as pend",
+    "orch: none; the plan stays within the 8 card-hour package cap and the G2 allotment (left 8.25 at submission)"
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/langevin",
+  "r": {
+   "status": "done",
+   "established": [
+    "The paper's background reaches the slope only with forward Euler at step 0.01. That run crosses phi_c at N_b = 3.0435, matching the paper's 'about 3.04' (SI.tex:842). The converged background (RK4, and the analytic plateau formula) stops at phi = 9.06402, above phi_c = 9.056, so it never reaches the slope. Euler at step 0.005 stops at 9.0600. This explains the paper's footnote that the tuning depe",
+    "My own derivation confirms the deterministic part of the lapse equation SI.tex:825 and the e-fold equation SI.tex:806. The printed Ito term alpha^3 <S^2> differs from what Ito's lemma gives (alpha^5) when the noise is alpha S_Pi; the paper says this multiplier is left undecided (SI.tex:814). Details in JOURNAL.md entry 0.",
+    "Linear check: in the linear regime the run follows the linear-theory covariance on the same background to 0.2% (alpha) and 0.4% (N) at N_b = 3, and to 0.7% at 3.5. Same runs; fig/fig_linear.png.",
+    "The four figures are reproduced (fig1_paths, fig2_moments, fig3_pdfs, fig4_logpdfs, each made in both readings). The Ito reading of the printed equations (Euler-Maruyama at step 0.01 on the Euler-0.01 background, seeds 1-3) matches all six widths read off the paper at N_b = 4, 5, 6 within 0.3-2.6%. It also matches the skewness of alpha (about 1.1) and the shapes of the skewness and kurtosis of N. ",
+    "Statements tested, each in a run where it could fail: USR from N_b = 1.06 (REPRODUCED). Exponential tails: REPRODUCED for the lapse; IN PART for the e-folds, whose tails are heavier than Gaussian (KS p < 1e-22) but lie between Gaussian and exponential. Noise off at 6 (REPRODUCED): median |alpha-1| = 2.8e-7 at N_b = 10, and N - N_b changes by 0.5% of its spread. alpha^3 -> 1 gives left-skewed PDFs "
+   ],
+   "open": [
+    "Open: which integrator and which interpretation Mathematica actually used. The data favour Euler-type Ito integration of the printed drift, against the paper's word 'Stratonovich'. This is a judgement from statistics against values read off the figures (reading accuracy about 3-5%); only the authors",
+    "The comparison with the paper rests on values read off its PNG figures. Following rule 9 they appear only in README/JOURNAL text, never in a data file.",
+    "Single-time kurtosis of alpha is not a stable statistic: a few paths near blow-up dominate it (from 6.4 to 3143 at N_b = 5 across seeds). The comparison uses window medians over [4.5, 6] instead.",
+    "The e-fold tails are only partly exponential: KS against the exponential gives p from 4e-5 to 0.034, so the statement is graded IN PART.",
+    "Not done: no second-agent check of these results (decision 0009 asks for one; requested from the lead). No computer-algebra check of the alpha^5 Ito term (passed to repro/equations). Nothing pushed (the task says not to push)."
+   ],
+   "requests": [
+    "To the E-stoch-inf lead (repro/verify): have a fresh verifier check, from these artefacts, the claim that the paper's figures are matched by the Ito reading at step 0.01 and not by the Stratonovich reading. Also have it check that the converged backg",
+    "To the E-stoch-inf lead (repro/equations): check with computer algebra the Ito-lemma term of SI.tex:817 (alpha^5 <S_Pi^2>/phidot_b^2 for noise alpha S_Pi, against the printed alpha^3).",
+    "To the E-stoch-inf lead (repro/note): the verdict table and the list of ambiguities are in tracks/E-stoch-inf/repro/langevin/README.md, ready for the working note.",
+    "None to core: nothing in this package needs athenak/src/."
+   ]
+  }
+ },
+ {
+  "label": "E-stoch-inf:repro/equations",
+  "r": {
+   "status": "done",
+   "established": [
+    "(a) The linear field, trace-free and Hamiltonian equations of 2401.08530 (P0:231-248) are exactly the linearised nonlinear ADM left-hand sides. Two need a correction. The momentum constraint prefactor is -2/3, not the printed -2 (P0:249, P1:610). The K equation equals the linearisation minus the linear Hamiltonian constraint (P0:231 against P0:174). Run E-20261123-022009-a53e7ee, equations/results",
+    "(a) All five gauge families (comoving, flat, Newtonian, uniform N, synchronous), with arbitrary gauge functions, satisfy all six linear equations once R obeys the MS equation. The gauge-invariant relations P0:286-289 (= P1:164-167) hold in every family. Corrections: Newtonian delta phi (P0:350, a missing factor H) and the delta N sign (P0:371). Same run, keys a4 and a5.",
+    "(b) Coarse-grained equations: with Psi_B> of P0:613 / P1:201, the residuals are exactly S_Pi = sqrt(2 eps1) M S_R, S_K = -eps1 S_R and S_Kt = a^2 eps1 (delta_ij/3 - k_i k_j/k^2) S_R in all five families. They do not depend on the gauge functions, and both constraints leave zero. Same run, key b1.",
+    "(b) Constraint propagation in the code's gauge (Psi = B = 0): with the printed sources, dH/dt = dM/dt = 0 on H = M = 0. Flipping the sign of any one source (S_Pi, S_K or S_Kt) gives a first-order violation. Same run, key b5.",
+    "(b) BSSN: S_K^BSSN = S_K, because the two K equations differ by the Hamiltonian constraint. S_A = a^-2 S_Kt, because the A_ij left-hand side is X_b times the ADM one. The usual stochastic-inflation limit (P0 section IV E) holds, with Sigma = S_Pi/H rather than the S_Pi stated at P0:730. Same run, keys b3 and b4."
+   ],
+   "open": [
+    "One prediction failed and is on record (JOURNAL entry 2, B2): I expected that setting Psi_B> = Phi_B> would make the residuals depend on the gauge functions. They do not; they depend only on the gauge family.",
+    "The Hcheck P0:911 (Hddot) misprint was not predicted in entry 1; it was found by the run. The expected-FAIL list in make_figures.py was written after the smoke runs, so the matrix figure is not itself a test of the predictions. JOURNAL entry 2 is.",
+    "Two labels in code_map.json cite scalar_field_noise.cpp:549/550 for the window derivatives; the actual lines are 550/551. EQUATIONS.md cites the correct lines; the labels were not rerun.",
+    "The BSSN A_ij misprint (extra alpha, E17) cannot be tested at first order and is labelled [JUDGEMENT]. The Ito/Stratonovich double-counting question for the authors' Mathematica run (P0:836) is [JUDGEMENT] and cannot be decided from the text.",
+    "Not pushed, as the task instructed. A review of these derivations on Fable (decision 0028 item 4) is for the lead to decide."
+   ],
+   "requests": [
+    "To repro/langevin (same owner): the Ito term is alpha^5 <S^2> (or use the Stratonovich form with no correction term). The printed USR amplitude of P0 appendix D is not what the paper's own window treatment gives (sigma^2/3 of it). To reproduce P0's f",
+    "To the E lead and the note package: ERRATA E1-E17 for the working note; none of them changes the code.",
+    "To core: nothing required. For information: level-2 backreaction (P1:487, 520) is not implemented (scalar_field_noise.cpp:162-165)."
+   ]
+  }
+ }
+]

@@ -1,0 +1,9 @@
+1d19e13a3e53163396b2ccef73cae45839fd7641
+branch core/oblate; the tree athenak/ of commit 1d19e13 is the source both executables
+were built from (scripts/build_cpu.sh .work/build_cpu, scripts/build_gpu.sh
+.work/build_gpu in wt/core-oblate; the changed file athenak/src/pgen/nrpic/nrpic_cf.cpp
+was recompiled and both executables linked 2026-11-19 14:37 UTC, after the last source
+edit; make -n compiles nothing in either build directory at the time of publication,
+and git diff 1d19e13 HEAD -- athenak/ is empty at the branch tip 3f6d18e6).
+Kokkos 6739bc623081648af9e752b616d9671527922cbf.
+The card job core-20261119-144923-1a7c274 runs a copy of athena_gpu (same sha256).

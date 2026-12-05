@@ -1,0 +1,31 @@
+[
+ {
+  "label": "B-emd-gw:lead",
+  "r": {
+   "paused": false,
+   "summary": "B-emd-gw lead, batch 39 (2026-11-27 19:31-20:15 PST). Gate G2 is HELD, not signed (decision 0050). C2 (three-way convergence) is met for the band strain only up to a = 49 and now reads FAIL in stage/G2/CHECKLIST.md. After a = 49 the two gauges differ by 5, 20 and 36 per cent at a = 64, 100 and 132 (reviewer's run B-20261128-032405-7c4aa64).\n\nEstablished:\n- (1) q0107 is queued at priority 2 with the core-v0.8 release build: 128^3, eight particles per cell, Gamma-driver shift. Its run is B-20261128-034731-640f4f4, Slurm job 5585, pending at the end. Predictions G8a-G8c were committed before it was queued (population/JOURNAL 19:36). Not judged.\n- (2) Condition (a) was measured on processors and is NOT met.\n  - The magnetic Weyl reader was tested on an analytic wave first (B-20261128-034232-f589717): exact to 1e-4 at 64^3, and it moves by at most 2e-5 under three families of coordinate maps.\n  - On the 128^3 pair the slices are the same: volume, <K> and <alpha> agree to 3e-4 (W1 holds).\n  - The invariant still differs between the gauges (B-20261128-040834-8e1587d). At a = 100 and 132 the median ratio is 0.936 and 0.821, the larger-lapse half 0.957 and 0.883, the mean 0.837 and 0.841.\n  - In amplitude this is far less than the band strain (0.80, 0.64). So most of the gauge dependence is a coordinate effect, but up to 9 per cent is not.\n  - Figure population/figs/weyl_gauge.png (B-20261128-041012-0e5b3f2), looked at.\n- (3) All corrections from the gate review are made:\n  - C1 now lists the pancake row.\n  - C2 and the note say the particle-number leg was run with zero shift only.\n  - The gauge ratio is quoted as a function of a (ledger row g2_gauge_a).\n  - The shearing-dust L2 cause is open again: the reference codes are particle codes (draft.tex:360, read).\n  - Note Sec. VII is rewritten and the ladder schematic redrawn (B-20261128-035439-399549b).\n  - EVIDENCE and REPRODUCE are updated, and scope/SCOPE.md has two dated amendments (2026-11-27).\n  - Note v6 (run_all B-20261128-035351-296cf80) compiles; the checker found no undefined references or overfull boxes.\n- (4) Stage collect, verify and report are done. Verify fails only on `runs`, because three runs are still running or queued. Everything is pushed (8c58ad03a).\n\nFailed: W0's claim that the coordinate maps would shift the TT band by more than 10 per cent (refuted three times). W2 (I_B within 5 per cent) failed. W4 was refuted. Two data runs were stopped by hand and are on record: B-20261128-033853-e516942 (row keys) and B-20261128-034914-1e7a68f (too slow).\n\nCard-hours used: 0; q0107 will use about 0.85 ",
+   "gates_complete": [],
+   "failed": [
+    "W0 discrimination clause (coordinate maps were predicted to move the TT band by more than 10 per cent; they moved it by 2e-4 to 4e-2), refuted for all three map families (B-20261128-034232-f589717)",
+    "W2: I_B gauge ratio predicted within 5 per cent; measured 0.913, 0.837, 0.841 at a = 64, 100, 132 (B-20261128-040834-8e1587d)",
+    "W4 refuted: the larger-lapse half and the median differ 4-18 per cent at a = 100, 132; the gauges differ where both resolve the field, not only in the cores",
+    "Condition (a) of decision 0050 not met by the magnetic Weyl measure",
+    "First W0 run B-20261128-033804-a68e9a1 failed (inv3 returns a pair)",
+    "Data run B-20261128-033853-e516942 stopped by hand (rows keyed by dump time)"
+   ],
+   "next": [
+    "When q0107 (B-20261128-034731-640f4f4, job 5585) ends: nrpic-run finish, judge G8a-G8c (band strain 8/1 per cell in the Gamma-driver gauge at a = 64, 100, 132; guard stop, constraints), then the Weyl split statistics at eight per cell in both gauges ",
+    "Finish and judge W5 (B-20261128-040950-1404d91, 256^3 mesh scale of the invariant) against the gauge difference; regenerate weyl_gauge.png; then one outbox line asking for the second review limited to C2",
+    "G3 scope text: lapse-condition leg, the late strain gauge-qualified (or a <= 49), eight particles per cell; written and reviewed before any production run"
+   ],
+   "requests_to_orch": [
+    "Second review of G2 limited to C2 (decision 0050 item 3) after q0107 and W5 are read. Condition (a) is measured and not met by the magnetic Weyl invariant; outbox 20261128T041156Z__to-orch__g2-held-condition-a-not-met-b-pending.md"
+   ],
+   "runs_pending": [
+    "q0107 pop_s014_gr_p8_gd: run B-20261128-034731-640f4f4, Slurm job 5585 (pending, priority 2, about 0.85 card-h); output scratch/B-emd-gw/B-20261128-034731-640f4f4/; read by population/JOURNAL predictions G8a-G8c",
+    "W5 background processor run B-20261128-040950-1404d91 (256^3 Weyl statistics, 3 cores); output scratch/B-emd-gw/B-20261128-040950-1404d91/weyl_split.json; close with nrpic-run finish",
+    "Initial data 256^3 at eight per cell B-20261128-030420-33ccdca (one core since 19:04 PST, about two days); checks I1-I4"
+   ]
+  }
+ }
+]

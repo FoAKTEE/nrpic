@@ -1,0 +1,196 @@
+{
+  "schema": "nrpic-run-manifest/1",
+  "run_id": "core-20261204-013510-aa2eb3b",
+  "track": "core",
+  "gate": "G2",
+  "kind": "scouting",
+  "purpose": "sf-mpi card check (journal entry 3): slow-roll level 1, inflection level 0, inflection with both sectors and two draws at 32 cells, each on one rank and on two MPI ranks sharing one card; K1 bytes, K2 against processor twins with two yardsticks, K3 status",
+  "preregistered_in": null,
+  "launcher": "batch",
+  "command": [
+    "scripts/gpu_batch.sh",
+    "/data/haiyangw/nrpic/scratch/core/core-20261204-013510-aa2eb3b/batch.list"
+  ],
+  "cwd": "scratch/core/core-20261204-013510-aa2eb3b",
+  "git": {
+    "sha": "aa2eb3bebdceb8b71200a92b7254072b063d7d58",
+    "branch": "core/sf-mpi",
+    "dirty": false,
+    "merge_base_main": "791ba29c29191fa9c9d3c8813b3bd869289ea3fa",
+    "worktree": "wt/core-s1"
+  },
+  "code": {
+    "core_tag": "core-v0.13",
+    "athenak_upstream_sha": "c5a0d7f",
+    "kokkos_sha": "6739bc623081648af9e752b616d9671527922cbf",
+    "problem": "scalar_field",
+    "exe": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/athena_gpu_ranks.sh",
+    "exe_sha256": "e54b5238941c116906822367086f31aa5eee2b4e7cfa5627bfc739b590c6c61c",
+    "cmake_flags": null,
+    "toolchain": null
+  },
+  "env": {
+    "host": "anta",
+    "env_hash": "040b34837b3725dc9a2a7e457d99262093c965ddbe35bf73fc056adca7f8ed99",
+    "machine_file_sha256": "74821f6262cded3406ddb1a5e2307e0e4b2bb54a8845261b06abe69997d67148",
+    "uv_lock_sha256": "5417f6ba318b914aa3800e5d55f7b11fdd8df13c2688bdda7d419240aa1d5863",
+    "track_requirements_sha256": null,
+    "container_digest": null,
+    "compiler": "g++ 11.4.0",
+    "mpi": "none (Athena_ENABLE_MPI=OFF)",
+    "gpu": "NVIDIA A100 80GB (Slurm partition preempt)",
+    "python": "3.10.12 /data/haiyangw/nrpic/wt/core-s1/.venv"
+  },
+  "input": {
+    "file": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_SR1.athinput",
+    "sha256": "1e7129f6379ecb1cdc4720075b977c67a9b94a199360dfb34a56838112b47f06",
+    "overrides": {}
+  },
+  "inputs": [
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/athena_gpu_ranks.sh",
+      "role": "exe",
+      "sha256": "e54b5238941c116906822367086f31aa5eee2b4e7cfa5627bfc739b590c6c61c",
+      "bytes": 782,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/card.list",
+      "role": "list",
+      "sha256": "a5aa453872ba8c12c1bb4266926fc4b5a58415d8beeed6a740c370b0543943c2",
+      "bytes": 1672,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_SR1.athinput",
+      "role": "athinput:K_SR1_r1",
+      "sha256": "1e7129f6379ecb1cdc4720075b977c67a9b94a199360dfb34a56838112b47f06",
+      "bytes": 3227,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_SR1.athinput",
+      "role": "athinput:K_SR1_r2",
+      "sha256": "1e7129f6379ecb1cdc4720075b977c67a9b94a199360dfb34a56838112b47f06",
+      "bytes": 3227,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_US0.athinput",
+      "role": "athinput:K_US0_r1",
+      "sha256": "cc37a7474efd4345fd1434e4970c6ee826e9fe929cb9d181b01c2cd8d0775adf",
+      "bytes": 3613,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_US0.athinput",
+      "role": "athinput:K_US0_r2",
+      "sha256": "cc37a7474efd4345fd1434e4970c6ee826e9fe929cb9d181b01c2cd8d0775adf",
+      "bytes": 3613,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_UT0.athinput",
+      "role": "athinput:K_UT0_r1",
+      "sha256": "4e09ab31b0652f5c0837c9056a587007d162b4bc22d26e743d2142eac4668086",
+      "bytes": 4396,
+      "tracked": false,
+      "location": "main checkout data root"
+    },
+    {
+      "path": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_UT0.athinput",
+      "role": "athinput:K_UT0_r2",
+      "sha256": "4e09ab31b0652f5c0837c9056a587007d162b4bc22d26e743d2142eac4668086",
+      "bytes": 4396,
+      "tracked": false,
+      "location": "main checkout data root"
+    }
+  ],
+  "batch_entries": [
+    {
+      "name": "K_SR1_r1",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_SR1.athinput",
+      "args": []
+    },
+    {
+      "name": "K_SR1_r2",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_SR1.athinput",
+      "args": [
+        "sfmpi_np=2"
+      ]
+    },
+    {
+      "name": "K_US0_r1",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_US0.athinput",
+      "args": []
+    },
+    {
+      "name": "K_US0_r2",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_US0.athinput",
+      "args": [
+        "sfmpi_np=2"
+      ]
+    },
+    {
+      "name": "K_UT0_r1",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_UT0.athinput",
+      "args": []
+    },
+    {
+      "name": "K_UT0_r2",
+      "input": "/data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_UT0.athinput",
+      "args": [
+        "sfmpi_np=2"
+      ]
+    }
+  ],
+  "resources": {
+    "nodes": 1,
+    "gpus": 1,
+    "cores": 1,
+    "walltime_s": 30.0,
+    "wall_limit": "00:20:00",
+    "segments_max": null,
+    "gpu_hours_requested": 0.2,
+    "gpu_hours": 0.0083,
+    "particles": null
+  },
+  "slurm": {
+    "partition": "preempt",
+    "job_name": "core-20261204-013510-aa2eb3b",
+    "job_ids": [
+      "6177"
+    ]
+  },
+  "outputs": {
+    "dir": "scratch/core/core-20261204-013510-aa2eb3b",
+    "sha256sums": "sha256sums.txt",
+    "sha256sums_sha256": "6f166522c0a745fd6ae9c029e76da72070d3db9d2f3f88d83ef0fd5e58c28701",
+    "bytes": 104418686,
+    "files": 79
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "registered": "2026-12-04T01:35:13Z",
+  "started": "2026-12-03T20:16:11-08:00",
+  "ended": "2026-12-03T20:16:40-08:00",
+  "parents": [],
+  "notes": "",
+  "budget_at_submit": {
+    "gpu_hours_allotted": 40.0,
+    "cores_allotted": 16,
+    "gpu_hours_used": 21.7366,
+    "gpu_hours_reserved": 1.2,
+    "gpu_hours_without_gate": 5.8713,
+    "cores_busy": 0,
+    "runs": 2054,
+    "allotment_from": "coord/DECISIONS/0006-compute-budget.md + 0014-budgets-after-wave-1.md + 0026-cards-loaded-allotment-cost.md + 0031-level2-branch-and-ablation.md + 0032-new-account-preemption-allotments.md + 0038-track-e-g2-signed-g3-scope.md + 0039-rulings-after-batch-17.md + 0045-track-d-g2-signed-release-v08.md + 0048-rulings-after-batch-34.md + 0051-track-b-g2-signed-rulings-after-batch-40.md + 0058-future-work-of-the-two-papers-in-scope.md"
+  },
+  "finished": "2026-12-04T11:46:02Z"
+}

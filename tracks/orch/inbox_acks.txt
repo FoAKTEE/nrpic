@@ -266,3 +266,19 @@ tracks/kb/outbox/20261202T202323Z__to-orch__data-package-record-2604-03628.md	20
 tracks/kb/outbox/20261202T203940Z__to-orch__data-package-2604-03628-read.md	2026-12-02T21:55:44Z	batch 69 read; rulings in decision 0080
 tracks/core/outbox/20261202T215152Z__to-orch__union-v13-tested-noise-draws-ready.md	2026-12-02T21:55:44Z	batch 69 read; rulings in decision 0080
 tracks/E-stoch-inf/outbox/20261202T225440Z__to-orch__batch70-seeds-mesh-draws-package.md	2026-12-02T23:04:01Z	batch 70 read; rulings in decision 0081
+tracks/C-sidm/outbox/20261202T232432Z__to-orch__test-d-read-candidate-d-filter-statements.md	2026-12-02T23:35:08Z	batch 71 read; rulings in decision 0082
+tracks/B-emd-gw/outbox/20261202T232823Z__to-orch__b71-step2-read-g3-5-ruling-pm-leg.md	2026-12-02T23:35:08Z	batch 71 read; rulings in decision 0082
+tracks/A-emd-pbh/outbox/20261203T030740Z__to-orch__b72-spread-pair-cut-rulings.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
+tracks/core/outbox/20261203T033423Z__to-orch__v013-held-for-ruling-five-checks.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
+tracks/B-emd-gw/outbox/20261203T034016Z__to-orch__b72-m8-read-pm-leg-running.md	2026-12-03T03:45:27Z	batch 72 read; rulings in decision 0083
+tracks/core/outbox/20261203T042409Z__to-orch__v013-released-by-0083.md	2026-12-03T04:47:53Z	batch 73 read; release core-v0.13 made; decision 0084
+tracks/A-emd-pbh/outbox/20261203T222532Z__to-orch__b74-fresh-reader-spread-pair-risk81.md	2026-12-04T01:17:33Z	batch 74 read; rulings in decision 0086
+tracks/kb/outbox/20261203T224148Z__to-orch__novelty-f1-f2-verdicts.md	2026-12-04T01:17:33Z	batch 74 read; rulings in decision 0086
+tracks/core/outbox/20261204T011417Z__to-orch__sf-mpi-done-card-pending.md	2026-12-04T01:17:33Z	batch 74 read; rulings in decision 0086
+tracks/F-hills/outbox/20261204T115421Z__to-orch__b75-80m-member-allotment.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/A-emd-pbh/outbox/20261204T120154Z__to-orch__b75-p0s-fresh-reader-and-delta-run-list.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/E-stoch-inf/outbox/20261204T120706Z__to-orch__batch75-pair256-delta-plan-memory.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/core/outbox/20261204T121707Z__to-orch__delta-port-run-scripts.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/core/outbox/20261204T132537Z__to-orch__v014-RELEASED-delta-ref-made.md	2026-12-04T13:32:05Z	read for decision 0088 (rulings after batch 75)
+tracks/F-hills/outbox/20261204T134314Z__to-orch__b76-80m-and-clump-entered.md	2026-12-04T14:20:48Z	read for decision 0089
+tracks/core/outbox/20261204T134536Z__to-orch__delta-port-merged.md	2026-12-04T14:20:48Z	read for decision 0089

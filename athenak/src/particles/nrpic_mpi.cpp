@@ -192,6 +192,10 @@ void Particles::NrpicMpiInit(ParameterInput *pin) {
   if (nropt.deposit_fine) {
     what = "deposit_fine_shape (the part of a cloud on another rank has no fine shape)";
   }
+  if (nropt.deposit_cap_shape) {
+    what = "deposit_cap_spread = shape (the part of a cloud on another rank is spread "
+           "uniformly)";
+  }
   if (!what.empty()) {
     MpiFatal("<particles> " + what + " has not been ported to more than one MPI rank "
              "(tracks/core/interfaces/mpi.md, section 6)");

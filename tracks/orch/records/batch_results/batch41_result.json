@@ -1,0 +1,84 @@
+[
+ {
+  "label": "F-hills:lead",
+  "r": {
+   "paused": false,
+   "summary": "F-hills, batch 41 lead (processors only; the pause flag was never set). Pushed as 1e85be8a5 on track/F-hills.\n\nEstablished:\n- q0091 ended DONE at t = 200.0 M. Job 5676 COMPLETED; jobs 5570-5664 were PREEMPTED, and events.log shows each was resubmitted. The continuation used 2.69 card-hours (sum of sacct ElapsedRaw); A2 has used 22.39 in all.\n- A2 (F-20261124-210400-902c650) is closed with nrpic-run finish: completed, 641 files checksummed.\n- The full checksum pass (`nrpic-stage verify F-hills G1 --full`, commit f0e18c850) was started first, detached, at 08:06 PST, pid 1346011. It is still running (about 2 TB, hours). Log: /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify-full-G1-20261128-080654.log.\n- Registered readers on the record to 200 M: F-20261128-160721-f0e18c8 (b21_a2_state) and F-20261128-160749-2ba694f (b34_horizons). I looked at all three figures.\n- Record: trackers joined from 0 to 199.998 M, step 2^-9 M, restart overlaps at most 1.25e-9 M. Over 186-200 M: rms H at most 1.80e-5, MeshBlocks 2206-2318, card memory peak 78789 MiB.\n- End state at 200 M: m2 is 21.07 M from M and still receding (v_rel 0.354, radial 0.260). m1 sits on M. Finder 0 found no surface in the 517 searches after 186 M.\n- Remnant: area mass 1.1137, Christodoulou mass 1.12283, S/M^2 0.2528, summary hrms 3.8e-4, so the surface is not converged (finding F5). m2: 0.12963 with hrms 1.5e-6.\n- Predictions D35-2 to D35-9 are met.\n- Correction from core's answer: status column 10 (\"mean_expansion\") is the integral of H over the surface, not a mean. Texts written this session use the right name; older texts and the note still say \"mean expansion\".\n- Stage G1: CHECKLIST C8 is now met including the 200-M clause; OPEN.md, EVIDENCE.md, STATUS T4 and REVIEW-wave3 are updated. Collect kept all 20 items, verify with the checksum cache passed with 0 failed checks, and the report is regenerated. RISKS: R27 retired, R25 revised.\n- Five inbox messages acknowledged; one line sent to orch (g1-passage-200m).\n\nFailed:\n- D35-1's clause \"3 counted segments\": only one segment was counted, because preemption cut twelve attempts. Its refutation criteria (chain not DONE, a fifth counted segment, more than 3.5 card-hours) did not occur.\n- Decision 0048's \"about one card-hour\" was low by a factor of 2.7, as D35-1 predicted.\n\nGates: G0 is signed. For G1, the 200-M clause and the verifier's corrections are both done. Decision 0048 item 2 signs it on the outbox line plus the full checksum pass, which is still running. I did not pass the gate myself.\n\nCard-hours this session: 0 submitted (q0091's 2.69 ran",
+   "gates_complete": [
+    "G1"
+   ],
+   "failed": [
+    "D35-1 clause '3 counted segments': one counted segment (job 5676); twelve attempts cut by preemption, not counted (refutation clauses not met; 2.69 card-hours, inside the predicted 2.4-3.2)",
+    "Decision 0048 item 2(a)'s 'about one card-hour' for the continuation: 2.69 used"
+   ],
+   "next": [
+    "Read the full checksum pass (log scratch/F-hills/tmp/stage-verify-full-G1-20261128-080654.log, pid 1346011) when it ends; commit stage/G1/VERIFY_RESULTS.*, regenerate the report, and send one line to orch with the result",
+    "Note v3: the passage to 200 M with a figure script and ledger rows from F-20261128-160721-f0e18c8 and -160749-2ba694f, quoting hrms and the integral of H (status column 10) beside each horizon mass; correct the older 'mean expansion' wording",
+    "G2: continue C2 at m/12 past 145 M; run F1's polished-search test on A2's restart files from 87 to 133 M (core's one-cycle check of a v0.5 restart file under v0.8/v0.9 first); then the first clump passage"
+   ],
+   "requests_to_orch": [
+    "Sign G1 under decision 0048 item 2 on the outbox line g1-passage-200m (runs F-20261124-210400-902c650, F-20261128-160721-f0e18c8, F-20261128-160749-2ba694f) and the full checksum pass, which is running: log /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify-full-G1-20261128-080654.log",
+    "Decide how long the passage's restart files are kept (sizes in tracks/F-hills/HANDOFF.md; A2 alone is 791 GB; nothing deleted)"
+   ],
+   "runs_pending": [
+    "Full checksum pass of stage G1 (processors, detached, pid 1346011, started 08:06 PST 2026-11-28 on commit f0e18c850): log /data/haiyangw/nrpic/scratch/F-hills/tmp/stage-verify-full-G1-20261128-080654.log; when it ends it rewrites tracks/F-hills/stage/G1/VERIFY_RESULTS.{json,md} in the worktree. No card job of F-hills is queued or running."
+   ]
+  }
+ },
+ {
+  "label": "A-emd-pbh:lead",
+  "r": {
+   "paused": false,
+   "summary": "A-emd-pbh lead, batch 41 (07:58 to 08:20 PST). The pause flag was never set. Branch track/A-emd-pbh is pushed (9ce7b8aa7) and the worktree is clean.\n\nWhat is established:\n- Condition (c), run A2Q: the prediction held. The quarter-amplitude triaxial run (q0089, run A-20261128-011607-3e2d530) first crosses along z at the centre, between 34.77 and 35.28 t_H. That lies inside the band of 32.0 to 35.5 t_H written before the run. No horizon was found in 592 searches, and the central lapse stays at 0.964. Readers: A-20261128-160444-e6c646e, A-20261128-160447-c41d66a, A-20261128-160446-6c171f3.\n  - The lag grows linearly with the curvature amplitude over a factor 4, with c = ln(lag_a)/zeta of about 1.5 at all three amplitudes. The gradient-expansion version (c = 2) is refuted.\n  - Which first-order effect causes the lag is still not separated.\n- q0108 (run A-20261128-081045-1e001cd, coarse mesh A) was not a set-up error. The release-v0.9 run stopped at the non-finite-field guard at t = 48.140625, in MeshBlock 31 (level 4) at (-0.4375, -0.4375, -1.4375). That is inside the collapsing matter, not at the outer faces.\n  - It is the same cell where the v0.6 run stopped at t = 47.92, so this is the known coarse-mesh blow-up after collapse.\n  - It reproduces exactly on processors from the t = 48.0 restart file in 9 cycles, about 48 s (run A-20261128-160727-0d75d4e; script threshold_ball/scripts/ga_repro.sh). Sent to core as information.\n  - The stop comes after the reading time of 45.875, so the run's data are usable; the queue entry is marked done.\n- Constraint ratio of mesh A under decision 0051 item 4 (reader A-20261128-160831-6fd1da1): 0.907 over the exterior at the first record that holds the found horizon (t = 46.0).\n  - Parts: inside r = 4.25 0.890, 4.25 to 13 0.085, beyond 13 (outer faces) 0.150.\n  - 95 per cent of the matter term lies inside the horizon at that time, so the exterior ratio divides by a small number.\n  - The outer-face options cut the outer-face part 6 to 7 times over 45 M.\n- Condition (d), test DR (reader A-20261128-161728-cabd2c5): in the box, two more refinement levels with the same particles do not remove the violation. The four-level to six-level ratio is 0.94 at t = 100 and 1.75 at t = 130, so the cause is not mainly mesh resolution at the peak.\n\nFailed: run q0108 (guard stop). RA2 was refuted at t = 45.75 (factor 1.59 against the bound of 1.5). DR's 1.5 clause failed at t = 130. Both refutations are on record in the package journals.\n\nGates (G2 not passed): (a) not met; (b) met; (c) partly met, ruling asked; (d) not met. No gate package i",
+   "gates_complete": [],
+   "failed": [
+    "Run q0108 a-rt2a-A (A-20261128-081045-1e001cd): chain FAILED at the NRPIC guard, t = 48.140625, MeshBlock 31 (level 4) at (-0.4375,-0.4375,-1.4375), inside the matter; reproduced on processors (A-2026",
+    "RA2 (threshold_ball entry 21) refuted at t = 45.75: matter part of the v0.6 member is 1.59 times the v0.9 member's (bound 1.5); holds at t = 46.0",
+    "DR (periodic_threshold, 08:22 PST) fails its within-1.5 clause at t = 130: P0L/P0L6 = 1.75; holds at t = 50 and 100; neither written refutation reached",
+    "Condition (a) bound missed on mesh A: exterior ratio 0.907 at the first held horizon (bound 0.1)",
+    "Condition (d) still not met: two more mesh levels do not lower the box violation"
+   ],
+   "next": [
+    "Read q0109 (RT2a-B, mesh B) when it ends: rt2a_read.py with A-F and B-F plus analyse.py; judge R1-R3 of threshold_ball entry 20 and condition (a) under 0051 item 4 (inner part against the mesh, outer part against the face distance); then a domain-leg",
+    "Condition (d): sampling leg at fixed mesh (P0L deck with 8x the particles, processors to t ~ 50 or one card member), prediction first, since DR showed two more levels at the same particles do not remove the box violation",
+    "Condition (c): after orch's ruling, either nothing more or a run separating the data's zeta-delta relation from the dynamics; in either case the Newtonian quarter control N-z128 at mu = 0.075 on processors (~2 h) to replace the scaled premise of 28.7"
+   ],
+   "requests_to_orch": [
+    "Ruling on condition (c) of decision 0047: does 'cause named within the class the half-amplitude run narrowed' mean (i) the first-order class confirmed with its coefficient measured (c ~ 1.5 at three amplitudes; c = 2 refuted, psi^4 factor disfavoured; A-20261128-011607-3e2d530), or (ii) a run separa",
+    "For the record on (a) under 0051 item 4: at detection 95 per cent of the matter term (||16 pi E||) is inside the found horizon on mesh A, so the exterior ratio (0.907) divides by the matter still outside; the outer-face part is 0.0071 of the whole-box matter term, the same as before detection, but 0"
+   ],
+   "runs_pending": [
+    "q0109 a-rt2a-B: waiting in the shared queue (priority 2; five jobs of other owners in Slurm at 08:20 PST); bracket member d0.42 on mesh B, deck threshold_ball/decks/nest32_L32_fr, release core-v0.9 card build, to t = 51, cap 1.2 card-hours; run id assigned at dispatch, output under /data/haiyangw/nrpic/scratch/A-emd-pbh/<run_id>/; read with threshold_ball/scripts/rt2a_read.py and analyse.py"
+   ]
+  }
+ },
+ {
+  "label": "D-bh-dress:lead",
+  "r": {
+   "paused": false,
+   "summary": "Track D lead, batch 41 (07:58-08:43 PST). No helper package ended since batch 40. Everything is committed and pushed (track/D-bh-dress at a0fa938ec).\n\nWhat is established:\n- G-8 (queue entry q0100, run D-20261128-062142-c5666c4). sacct shows ten jobs: seven were preempted and resumed, three completed (5673, 5684, 5691), and the chain finished at 400 M. Closed with nrpic-run finish, 2.20 card-hours.\n- G-8 read with g8_read.py (run D-20261128-160553-b500509, figure g8_read.png looked at). Its predictions (g3/amend entry 8) were committed before the run.\n  - Criterion G3-G1 holds: all 45 bins of 10 M of the swallowed dust's proper time, from 50 to 492 M, lie 0.172 to 0.254 per cent above the exact LTB growth (bound 0.5 per cent). With the shells' lead carried as a bias they lie 0.100 to 0.241 per cent above. Prediction P-G1 holds.\n  - The slope d ln M / d ln a agrees with the exact one to 3e-3.\n  - All 119848 dust removals were by the horizon rule; the finder found 795 of 795 searches.\n- SCOPE_G3 amendment A6 (dated 08:08) applies decision 0051 item 3. G-6u qualifies only through two tests, Q1 and Q2 (the timing run and the null test at M/6). It rewrites G3-G2 and G3-G3 for h = 1/6, 1/8, 1/12, makes G-12u the finest member, sets one build per family, and gives a new budget.\n- Processor checks of the A6 decks (run D-20261128-160418-b618bff):\n  - At M/6 the finder does not find the horizon at t = 0 (reason 6), both in G-6u's deck and in the two null-pair decks, so G-6u fails Q1 on processors. By A6 (written before the test) G-6u is not run and the null pair is not queued. The mesh error will be |e8 - e12| with no order, with FL16 shown beside it.\n  - core-v0.9 gives every output of the G-8 deck byte for byte as core-v0.8, restart files included. No G3 deck uses deposit compensation (deposit_comp_c defaults to 0) or deposit_fine_shape, so new members run on v0.9 and G-8 counts as the same build.\n- Smoke tests of the particle-leg and gauge-leg decks (run D-20261128-162112-e80048d): the t = 0 masses equal G-8's, both use 456 blocks, and memory peaks at 31 GiB.\n\nWhat failed:\n- My band for the size of the lead correction (low end 1.05e-4 against a predicted 2e-4).\n- \"Found at t = 0\" at M/6, in all three decks.\n- The 4N particle count (my prediction left out the 140 tracers).\n- \"Identical t = 0 row\" for the gauge-leg deck: two columns differ at round-off.\n- The first reader run D-20261128-160544-089d6f8 (syntax error in the reader).\n- Not predicted: the polished finder's mass minus FK's (unpolished) grows from 6.5e-5 to 1.6e-4 over the run.\n\nGates: G0, G1 and G2 ar",
+   "gates_complete": [],
+   "failed": [
+    "Lead-bias size band (g3/amend entry 8): shift after 100 M 1.05e-4 to 6.3e-4, low end below the predicted 2e-4",
+    "K2: the finder's search at t = 0 not found at M/6 (reason 6) in g3g6u, n6es, n6v (run D-20261128-160418-b618bff); G-6u fails Q1 on processors",
+    "S-4N particle count: 3402772 read, predicted 3402632 (140 tracers left out of the prediction)",
+    "S-e1 'identical t = 0 row': expansion columns differ from S-G8 at round-off (masses equal)",
+    "Reader run D-20261128-160544-089d6f8 failed (syntax error in g8_read.py), rerun as D-20261128-160553-b500509",
+    "Not predicted: G-8 minus FK finder mass rises from 6.5e-5 to 1.6e-4 over 400 M (median inside band as written)"
+   ],
+   "next": [
+    "Read q0111 G-12u when DONE (G3-G1, e-bar_12 vs e-bar_8 without order, lead) with g8_read.py's method",
+    "Processor work of A5/A6 before any G-12u criterion is read: Claim D reader on G2 snapshots (D1*), polished re-searches of V-1L4/V-1L/V-1L16 restart files, G3-G3 power on measured noise",
+    "Queue G-8-e1 (gauge leg, smoke test held) when a D chain ends; produce the 16N data and check its memory"
+   ],
+   "requests_to_orch": [
+    "Confirm the reading of decision 0051 item 3: G-6u's search at t = 0 is not found on processors (reason 6 at M/6, same deck as the timing run), so G-6u is not run and the mesh error is |e-bar_8 - e-bar_12| with no order; or ask for a retest with other finder settings (outbox 20261128T162656Z__to-orch"
+   ],
+   "runs_pending": [
+    "q0110 D-T6u (batch, cap 0.2, core-v0.9): output scratch/D-bh-dress/<run_id>/t6u/; read the t = 0 status row against g3/amend entry 10",
+    "q0111 D-G3-G12u (chain, cap 11, core-v0.9, deck g3/amend/decks/g3g12u.athinput): read when chain/STATUS is DONE",
+    "q0112 D-G3-G8-4N (chain, cap 4, core-v0.9, deck g3/amend/decks/g3g84n.athinput): read when chain/STATUS is DONE"
+   ]
+  }
+ }
+]

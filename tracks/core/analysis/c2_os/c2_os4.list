@@ -1,0 +1,3 @@
+# C2 on the Oppenheimer-Snyder collapse, fourth job (batch 60): h7 with a block limit
+# for the 1632 MeshBlocks the 2:1 rule gives (blocks_model2.py, processor run P-h7 core-20261202-092550-28f41f3); limit 2000 (about 66 GB).
+h7 /data/haiyangw/nrpic/scratch/core/core-20261202-092550-28f41f3/os_amr_h7.athinput time/tlim=25.0 particles/deposit_adaptive=false output2/dt=1.0e6 particles/particle_file=/data/haiyangw/nrpic/scratch/core/core-20261128-184444-353f6cf/ic/os_nlat26.nrp problem/comp0_file=/data/haiyangw/nrpic/scratch/core/core-20261128-184444-353f6cf/ic/os_nlat26.tab mesh_refinement/max_nmb_per_rank=2000

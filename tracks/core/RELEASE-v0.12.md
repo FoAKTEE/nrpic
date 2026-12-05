@@ -195,6 +195,21 @@ chains are described (decision 0068 item 4; the text proposed in core's outbox
 20261202T064606Z). Compare a release build with core's `athena_cpu` by `regress_v04.py` as for
 v0.11 (V11).
 
+## Release builds against core's published executables (batch 60, 2026-12-02; decision 0070 item 1)
+
+The clerk built `.work/build_cpu_v12` and `.work/build_gpu_v12` (processors 2026-12-01 23:32
+PST) from main after the merge e63c81f8 of this release. The processor build is compared with
+the published `core_nrpic_v12/athena_cpu`; the two files differ as files (other build
+directory and time), which says nothing about their outputs.
+
+| Test | Run | Outcome |
+|---|---|---|
+| `.work/build_cpu_v12/src/athena` (sha256 c5445df4) against `scratch/core/exe/core_nrpic_v12/athena_cpu` (36c641be), `regress_v04.py`, twelve set-ups, 2 cores | core-20261202-091951-b9ae5d5 (figure core-20261202-093227-c08dcb0) | 75 of 75 items identical (geo 2, boris 2, dep 1, east 12, os 16, jeans 5, binary 1, c1 5, c2 3, c3 14, c4 4, c5 10), classes a, b, a+b, other empty: REGRESSION PASS (V12 held, prediction of 2026-12-02T09:20Z in `JOURNAL.md`). Figure looked at: twelve bars, one colour. The run directory holds 8.0 GB of outputs of both executables (superseded now; `DISK.md`) |
+
+The card build `.work/build_gpu_v12` is not compared here (card runs with deposition are not
+byte-reproducible from run to run); it is the build of the release's source, as the clerk
+states.
+
 ## History
 
 The first line of this file had three earlier versions; each is quoted here so that

@@ -255,6 +255,22 @@ class Z4c {
   bool waveform_at_new_time;
   Real WeylStepTime() const;
 
+  // NRPIC (z4c/z4c_adm_mass.cpp): surface integrals of the total (ADM) mass on coordinate
+  // spheres, written to <basename>.adm_mass.txt.  <z4c> adm_mass_nrad = 0: off.
+  int adm_mass_nrad = 0;               // number of spheres
+  int adm_mass_ntheta = 24;            // Gauss-Legendre points in theta; 2 ntheta in phi
+  int adm_mass_nstencil = 0;           // points per direction of the interpolation
+  Real adm_mass_dt = 0.0;              // a record whenever a step crosses a multiple
+  Real adm_mass_center[3] = {0.0, 0.0, 0.0};
+  std::vector<Real> adm_mass_radius;
+  bool adm_mass_continued = false;     // run started with -r: the file is appended to
+  bool adm_mass_file_ready = false;
+  std::string adm_mass_fname;
+  void AdmMassInit(ParameterInput *pin);
+  void AdmMassStartup(bool res_flag);          // record of the initial state
+  void AdmMassStep(Driver *d, int stage);      // record at the end of a step, when due
+  void AdmMassRecord(int cycle, Real time);
+
   // CCE
   Real cce_dump_dt;
   Real cce_dump_last_output_time;

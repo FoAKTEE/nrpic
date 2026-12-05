@@ -1,0 +1,18 @@
+# Card check of branch core/sf-mpi (the scalar field and its stochastic sources on several MPI
+# ranks; prediction K1 to K3 and the judging rule in tracks/core/JOURNAL-sf-mpi.md, entry 3).
+# One card; the runs *_r2 are two MPI ranks sharing it (sfmpi_np=2 is read by the wrapper
+# athena_gpu_ranks.sh and not passed on).  Decks: 32^3 in eight MeshBlocks of 16^3, 50 steps,
+# dumps at cycles 0, 25, 50, box_sums = ordered: SR1 the slow-roll deck at noise level 1, US0 the
+# inflection deck at level 0, UT0 the inflection deck with both sectors and two draws.
+# Judged by card_judge.py against the processor twins twin_P_* and the two yardsticks twin_Y1_*
+# (step changed by 1e-12) and twin_Y2_* (processor build without floating-point contraction) of
+# the registered run named in the journal.
+#   harness/bin/nrpic-queue add --label core-sfmpi-card --priority 2 -- --kind scouting --gate G2 --launcher batch \
+#     --list tracks/core/analysis/sf_mpi/card.list --exe /data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/athena_gpu_ranks.sh \
+#     --gpu-hours 0.2 --wall 00:20:00 --purpose "..."
+K_SR1_r1 /data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_SR1.athinput
+K_SR1_r2 /data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_SR1.athinput sfmpi_np=2
+K_US0_r1 /data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_US0.athinput
+K_US0_r2 /data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_US0.athinput sfmpi_np=2
+K_UT0_r1 /data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_UT0.athinput
+K_UT0_r2 /data/haiyangw/nrpic/scratch/core/exe/core_sf-mpi/examples/card/card_UT0.athinput sfmpi_np=2
