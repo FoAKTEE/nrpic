@@ -527,3 +527,48 @@ and 23:22Z (outcomes)]
   to 1e-12 is a particle sum, not the filtered field; the collision energy budget is pairwise): not
   carried. No cause is named for the excursion at t_c, when the matter is inside the finest level,
   away from the faces.
+
+## 0h. Amended 2026-12-05 (batch 77): q0155 read; G3 as redefined by decision 0082 item 1(a): the collapse time against particles per cell on mesh A
+
+Nothing above is deleted. [VERIFIED by the runs named; numbers in JOURNAL 2026-12-05T16:05Z (predictions) and
+16:11Z (outcomes); the law and its numbers below are written before the runs they judge]
+- q0155 (G3M16-52, 0.52 on mesh B to 800 M, C-20261203-024021-8922c3a; readers C-20261205-161012-6da7ff3,
+  -161024-3e2472f; offline horizon at 800 M C-20261205-160519-1237419 on 33 and 65 angular points): no found search
+  in 400, alpha_min >= 0.6416, central-lapse block means within +-0.016, no trapped round sphere offline at 800 M.
+  Q52B holds. Decision 0082 item 1(a)'s test "a stable member stays stable" holds on mesh B at 1.6 particles per
+  central M/16 cell to 800 M: below the binding-energy maximum (0.5404) the member is stable on A and on B.
+
+What G3 delivers now (decision 0082 item 1(a), replacing the bracket per mesh of 0e as the G3 statement; sections
+1-11 stand where they do not concern the threshold's location):
+- Members: the b = 0.1 member 0.56 (past the maximum), kicked 1 per cent inward, on mesh A (M/8 finest, the decks of
+  the series, release card build core-v0.10, finder ntheta 33, lmax 32 every 2 M), stratified sampler seed 1, at
+  N = 125000 (N/8, read: q0164), 250000 (N/4, new), 500000 (N/2, new), 1e6 (N, read: seeds 1 and 2, 600 M). The
+  sampler prints 42.2, 84.5, 169.0 particles per M/4 cell inside the core at N/8, N/4, N/2 (runs
+  C-20261202-122420-072e792, C-20261205-160656-8c51476); particles per cell are proportional to N on a fixed mesh.
+  New decks `longruns/inputs/G3A_tmb01_Z0p5600_N{250k,500k}_s1_kin.athinput` (make_decks_g3e.py --N; they differ
+  from the N/8 deck in the particle file, its table and tlim 800 M alone).
+- Statistic: t_c, the first linear crossing of alpha_min = 0.3 (g3a_read.py), with t_H (first of five consecutive
+  found searches, H1) as its check; a member with no crossing is "stable to tlim" (no found search, alpha_min >
+  0.3), a lower bound t_c > tlim.
+- The law of decision 0082 (L1), with its numbers now: if the unstable mode grows as exp(s t) from an amplitude
+  proportional to N^(-1/2), then t_c = t_0 + b ln N with b = 1/(2 s). The members already read fix
+  b > (600 - 278.61) / ln 8 = 154.6 M (N/8 at 278.61 M; N holds 600 M in two seeds), i.e. s < 3.2e-3 per M. So L1
+  requires t_c(N/4) >= 278.61 + 154.6 ln 2 = 385.8 M and t_c(N/2) >= 492.9 M (or stable to 800 M), and, when N/4
+  and N/2 both collapse, equal steps: |[t_c(N/2) - t_c(N/4)] - [t_c(N/4) - t_c(N/8)]| <= 23 M (twice the spread
+  11.4 M of t_c over three seeds of 0.60 on A, 0f). The alternative L2 (a secular, noise-driven drift whose time
+  grows as N, as a relaxation time does): t_c - t_* proportional to N, steps doubling.
+- Criterion of G3 (C-PPC): the statement is the table of fates t_c(N) at N/8, N/4, N/2 and N on mesh A, each with
+  H1 or "stable to tlim", and the verdict on L1 by the numbers above: L1 is refuted if t_c(N/4) < 385.8 M (then L1
+  through N/8 and N/4 puts t_c(N) below 600 M, against two seeds), or if the steps differ by more than 23 M, or if
+  N/2 is stable to 800 M while L1 through N/8 and N/4 puts t_c(N/2) below 777 M. A collapse at larger N earlier
+  than at smaller N by more than 11.4 M refutes "t_c grows with particles per cell" (and with it the reading of 0g).
+- Cost (from measured runs): mesh A to 600 M took 2.63, 2.66, 2.56 card-hours at N = 1e6 (C-20261128-140309-671b7ff,
+  -150913-51d43ec, C-20261201-222241-029f6b3) and 1.40 at N/8 (C-20261202-165348-9a5f815, collapsed at 279 M); a
+  line through them, 1.23 + 1.37 N/1e6 per 600 M, gives 2.1 (N/4) and 2.6 (N/2) card-hours to 800 M if stable,
+  less if they collapse; 3 requested each, about 3 and 4 segments of 50 min. G3 used 28.05 (+ q0155's, closing).
+- Disk: restart files of mesh A are 1.11 GB each; with --keep-rst 3 and every third number named (0 to 90) about
+  31 files, about 37 GB a member with snapshots (N/4 36 GB, N/2 39 GB) [ESTIMATE]; under 0.15 TB each.
+- Order and stop: both chains at priority 5 with --keep-rst 3 (two chains of this owner at most). If N/4 collapses
+  before 385.8 M, L1 is refuted whatever N/2 does, and N/2 is still read (it fixes the shape of t_c(N)). Delta:
+  the whole series in one build to 1200 M, with 2N and 4N, is the run list `longruns/lists/delta_ppc.list`
+  (STATUS.md); nothing of it runs from here.
