@@ -283,3 +283,46 @@ and 4; at cycle 4 the 32 level-2 blocks nearest the origin (0.267 < 0.329) go to
 (160, 416, 224, 256 on levels 0 to 3) from cycle 5 to 12, no change after. The 56 held root blocks keep
 their level-1 children although the ladder flags most of them for derefinement. Refuted by any other
 count. The block-by-block clause is that of entry 4.
+
+## 2026-12-04 18:56 CST, entry 6: outcomes of the small checks and of cases a3, a4; two more unit cases on the hysteresis
+
+**P-f6mesh** (run `orch-20261205-004731-9b1bf37`). The deck as it stands does not give 64 blocks: it
+**stops at once** ("Allowed <input_block> names in input file are: ...", `parameter_input.cpp:126`,
+status 134). My statement in entry 0 that the reader accepts unknown blocks was wrong; the prediction
+"64 MeshBlocks" of entry 2 failed, in the safe direction (the deck cannot run unrefined by accident).
+With the blocks renamed: **1856 MeshBlocks, levels 0 to 4 with 0, 448, 448, 448, 512**. Entry 2's 687
+failed; entry 3's 1856 with that split held to the block. A static region refines whole parent blocks.
+For the collapse agent and C1 (C1's own start run shows the same 1856): the mesh of the F6 deck is 2.7
+times the size its header states (7.6e6 cells), level 2 fills the cube of half width 23 and the root
+level has no leaf left.
+
+**P-pamr** (same run): held. The release executable with the ladder under `<particles_amr>`, no
+`<particles>` block and `<z4c_amr> method = trivial` runs the unit deck to cycle 12 with status 0, and
+at all 12 checks its line agrees with the new method's line of case a1: the same number of blocks
+(216, 216, 328, 328, 566, 566, 846...), the same number flagged up, the same number flagged down once
+the 189 to 216 root blocks are counted (the released function reports -1 for a root block, the new one
+0), and the smallest ratio to the seven digits it prints (largest relative difference 9.9e-8). So the
+draft's reason for C2 ("`<particles_amr>` needs the particle module") does not hold in `nrpic_cosmo`;
+what the new method adds is the list in entry 0, finding 1, and the two implementations, written
+independently, agree on this case.
+
+**Case a3** (over-refined start, serial): the MeshBlock set is the predicted one at all 12 checks
+(552, 552, 538, 538, 846 from cycle 5); 30 of the 48 start groups are merged back at cycle 2, as
+predicted by the tool; flags all equal at cycles 1 to 4, and from cycle 5 the same two blocks as in a1
+differ (the final mesh is a1's; ratio error up to 2.9e-4 here, since values pass through restriction
+and prolongation). **My hand clause for a3 was not tested by it**: I wrote that groups in the band stay
+"although a1 never creates them", but the final level counts of a3 and a1 are the same (189, 183, 234,
+240): the groups the band keeps are also the ones the 2:1 rule needs once levels 2 and 3 exist. The
+case shows derefinement of the groups outside the band, not the band itself.
+**Case a4** (no dip): held; 216 blocks, no flag at any check, mean and ratio 1 to 2e-14.
+
+**Two more cases for the band** (`run_unit2.sh`), by hand before the predictor runs for them:
+- a7: the start of a3 with the ladder cut at level 1 (`z4c_amr/max_level=1`), hysteresis 0.1. No finer
+  level, so nothing is needed for balance. At cycle 2 the 30 groups go and the 5 root blocks beyond
+  the periodic face that the ladder flags are refined; 18 start groups stay, of which 11 hold a ratio
+  below 0.9 and 7 only a ratio between 0.9 and 0.99. **23 refined root blocks, 377 blocks, from cycle 3
+  to 12.**
+- a8: the same with `z4c_amr/hysteresis=0.0`: the 7 go as well. **16 refined root blocks, 328 blocks**
+  (the level-1 mesh of a1 at cycles 3 and 4), no change after cycle 2, no block created again.
+Refuted by other counts (the count 7 rests on my reading of the tool's a3 output: 24 flagged up at
+cycle 1 = 5 root blocks + 19 level-1 blocks).
