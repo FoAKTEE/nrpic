@@ -15,6 +15,10 @@ MEMBER = label:key=value,key=value,...   keys:
     add    lines added to <scalar_field>, separated by ';'
     padd   lines added to <problem>, separated by ';'
     vars   dump_vars (default: the deck's 16 plus H Mx My Mz)
+    modes  mode file of inputs/ (default modes_largeNG_n225.txt; 64 cells: .._n961.txt)
+    deck   another deck (path from the repository root) instead of the F6 deck: then only
+           tlim, set, add and padd act, and `copy` names the files of the deck's
+           directory it needs, separated by ';'
 Each member runs in <out>/<label>/ with a copy of the deck (deck.athinput) and of its two
 input files; <out>/runs.json lists members, commands, wall times and exit codes.
 """
@@ -56,6 +60,8 @@ def add_lines(text, block, lines):
 def member(spec, out, exe, mpi):
     label, _, rest = spec.partition(":")
     kv = dict(x.split("=", 1) for x in rest.split(",") if x)
+    if "deck" in kv:
+        return other_deck(label, spec, kv, out, exe)
     n = int(kv.get("n", 32))
     mb = int(kv.get("mb", n))
     nproc = int(kv.get("np", 1))
@@ -70,7 +76,8 @@ def member(spec, out, exe, mpi):
     text = set_key(text, "scalar_field", "dump_dt", kv.get("ddt", "100.0"))
     text = set_key(text, "scalar_field", "dump_vars", kv.get("vars", VARS))
     text = set_key(text, "scalar_field", "table_file", "table_largeNG_h.txt")
-    text = set_key(text, "scalar_field", "noise_mode_file", "modes_largeNG_n225.txt")
+    modes = kv.get("modes", "modes_largeNG_n225.txt")
+    text = set_key(text, "scalar_field", "noise_mode_file", modes)
     if "sigma" in kv:
         text = set_key(text, "scalar_field", "noise_sigma", kv["sigma"])
     for s in [x for x in kv.get("set", "").split(";") if x]:
@@ -87,7 +94,7 @@ def member(spec, out, exe, mpi):
         text = add_lines(text, "problem", pextra)
     rundir = os.path.join(out, label)
     os.makedirs(rundir, exist_ok=True)
-    for f in ("table_largeNG_h.txt", "modes_largeNG_n225.txt"):
+    for f in ("table_largeNG_h.txt", modes):
         shutil.copy(os.path.join(INP, f), rundir)
     with open(os.path.join(rundir, "deck.athinput"), "w") as fp:
         fp.write(text)
@@ -100,6 +107,37 @@ def member(spec, out, exe, mpi):
     with open(os.path.join(rundir, "athena.log"), "w") as log:
         rc = subprocess.call(cmd, cwd=rundir, stdout=log, stderr=subprocess.STDOUT, env=env)
     return dict(label=label, spec=spec, cmd=cmd, rundir=rundir, exit=rc, cores=nproc,
+                wall=time.time() - t0)
+
+
+def other_deck(label, spec, kv, out, exe):
+    root = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+    src = os.path.join(root, kv["deck"])
+    text = open(src).read()
+    if "tlim" in kv:
+        text = set_key(text, "time", "tlim", kv["tlim"])
+    for s in [x for x in kv.get("set", "").split(";") if x]:
+        bk, v = s.split("=", 1)
+        b, k = bk.split("/")
+        text = set_key(text, b, k, v)
+    extra = [x for x in kv.get("add", "").split(";") if x]
+    if extra:
+        text = add_lines(text, "scalar_field", extra)
+    pextra = [x for x in kv.get("padd", "").split(";") if x]
+    if pextra:
+        text = add_lines(text, "problem", pextra)
+    rundir = os.path.join(out, label)
+    os.makedirs(rundir, exist_ok=True)
+    for f in [x for x in kv.get("copy", "").split(";") if x]:
+        shutil.copy(os.path.join(os.path.dirname(src), f), rundir)
+    with open(os.path.join(rundir, "deck.athinput"), "w") as fp:
+        fp.write(text)
+    cmd = [exe, "-i", "deck.athinput"]
+    t0 = time.time()
+    env = dict(os.environ, OMP_NUM_THREADS="1")
+    with open(os.path.join(rundir, "athena.log"), "w") as log:
+        rc = subprocess.call(cmd, cwd=rundir, stdout=log, stderr=subprocess.STDOUT, env=env)
+    return dict(label=label, spec=spec, cmd=cmd, rundir=rundir, exit=rc, cores=1,
                 wall=time.time() - t0)
 
 

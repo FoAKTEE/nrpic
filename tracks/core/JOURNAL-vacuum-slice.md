@@ -80,3 +80,96 @@ violation of the F6 form; it is the price of populating modes up to 3/4 of the N
 wave number in a finite-difference evolution, and what a slice CAN remove is the part
 present at t* (second order: the momentum density delta Pi d delta phi of the vacuum
 modes, the homogeneous residual of the net momentum, and the Hamiltonian constraint).
+
+## Entry 2 (08:35): outcome of test (a)
+
+Runs: members core-20261205-161446-db7e198 (release core-v0.14 processor builds; sign
+pairs of the F6 deck at amplitude 1 and 1/2, 32 cells, dumps every 0.4 to t = 3.2; mesh
+ladder at the fixed band |n| <= 6, amplitude 1e-3, 16, 32, 64 cells), reading
+core-20261205-163438-06d3631 (`cause.py`; figure `fig_cause.png` looked at: the four
+panels show what the numbers say). The clone of the diagnostic reproduces the record
+(box mean of |M| equal to the record's column to five digits at every dump).
+
+- P-a1 HELD. At t* the odd part of M_i has rms 1.85e-15 against 9.14e-5 of its largest
+  linear term (2.0e-11; 4.1e-11 at amplitude 1/2): rounding. The even part scales by
+  4.0000 between the amplitudes. The slice builds the metric part of every mode.
+- P-a2 HELD from t = 0.43 to 2.81, FAILED at t = 3.2. The odd part carries 0.989 to
+  0.9997 of the squared rms of M at amplitude 1 (0.997 to 0.9999 at 1/2) and scales by
+  2.0000 (2.0001 at t = 2.81); it is 0.07 to 0.31 of the largest linear term. At
+  t = 3.2, after the end of ultra slow roll, the EVEN part is 98 per cent (odd share
+  0.018): a second-order violation that I did not predict there.
+- P-a3 HELD: 0.9955 to 0.9967 of the power of the odd part lies in shells |n| > 8.
+- P-a4 FAILED. Wave vectors along an axis carry the same relative odd part as oblique
+  ones (median ratio to the largest term 0.11 to 0.61 against 0.12 to 0.51). My
+  mechanism (only the mixed derivatives) is refuted: the evolved conformal connection
+  Gamma^i enters the Ricci tensor through a first difference and meets the second
+  difference of the metric on the same axis. What the runs support is the statement
+  without the mechanism: a truncation error of the evolution.
+- P-a5 HELD: maximum of <|M|/[M]> over 0.2 <= t <= 3 at 16, 32, 64 cells 0.170,
+  8.12e-3, 1.88e-4: it falls by 21.0 and 43.1 per doubling (from the symbols I had
+  written about 24 and 50); at t = 0 it is 8.8e-7 to 9.0e-7 on all three (amplitude
+  1e-3: second order).
+
+CAUSE, as far as a run could have refuted it: the first-order violation of the momentum
+constraint of the F6 form is absent at t* and is made by the evolution within the first
+0.3 time units; it sits in the shells with k dx > pi/2 and converges away at fixed band
+at the rate of 1 - kappa^2/q^2 (0.60, 0.11, 0.025, 2.6e-3, 4.9e-4 at k dx = 3 pi/4,
+pi/2, 3 pi/8, pi/4, 3 pi/16; `sf_vacuum.mixed_defect`). The ratio peaks at the end of
+ultra slow roll because [M] falls there, not because M grows. NO INITIAL SLICE REMOVES
+IT. The premise of the task for (b) ("the metric perturbation that belongs to each
+field mode" is missing) is refuted; what a slice can remove is second order at t*:
+rms H 2.12e-6, rms M 9.17e-7 of which the box mean (the net momentum of one draw per
+pair of wave vectors) is 3.72e-7.
+
+## Entry 3 (08:38): the solve, and predictions of T2 to T7 before the registered runs
+
+Derivation: `tracks/core/interfaces/vacuum_slice.md`. Design: keep phi, Pi, gt_ij and
+the inhomogeneous K of today's slice exactly; chi from H at k != 0, the homogeneous K_0
+from the box mean of H, a longitudinal At_ij from M; residuals from a port of
+Z4c::ADMConstraints on one array of the mesh; repeat. Source
+`scalar_field_slice_solve.cpp`, twin `sf_vacuum.solve`.
+
+Debug passes that are not results (unregistered, `scratch/core/tmp/vs_dbg1`, `vs_dbg2`,
+`vs_smoke`), and what they already showed, so that the predictions below are not blind:
+the first build diverged (the symbol of the second difference at k = 0 is 5e-17 by
+rounding, not 0: fixed in both codes by setting it to zero); then on the F6 deck at 32
+cells two corrections take rms H from 2.12e-6 to 1.3e-13 and the solvable part of M from
+8.4e-7 to 3e-15, twin and code agree to 1.3e-15 in chi; my first twin criterion
+("1e-9 of what the solve changed") FAILED at 7.6e-8 because chi is of order one (its
+rounding is 1e-8 of the change) and is restated as absolute.
+
+PREDICTIONS (registered runs follow; executable `.work/build_cpu_vs` of this commit):
+- T2 (twin). On the F6 deck at 32 cells (one draw and two draws per pair) and on the
+  tensor example deck `problems/scalar/usr_stochastic_tensor.athinput`: |twin - code|
+  below 1e-13 in chi, K and At_ij; phi, Pi and gt_ij bit-identical with and without the
+  option; K changed by one constant (spread below 1e-14); the clone of the diagnostic
+  within 1e-11 (H) and 1e-12 (M_i) of the code's. A Hamiltonian-only solve changes M by
+  less than 1e-5 of its rms (third order).
+- T3 (at t*; 32 and 64 cells, amplitudes 1 and 1/2, one and two draws). (i) Today's
+  slice: rms H and rms M scale by 4.00 +- 0.02 (second order; "today: as amplitude" of
+  the task is already refuted at t*). (ii) Solved: the code's record at cycle 0 has
+  rms H below 1e-11 on every member; rms |M| equals the part that cannot be removed
+  within 1e-3 and scales by 4.00 +- 0.02; with two draws per pair it is below 0.05 of
+  today's rms M at 32 cells and below 0.03 at 64 (a debug pass gave 0.011 at 32). (iii)
+  The shift of K_0 is negative and scales by 4.00 +- 0.01. (iv) At most 4 corrections.
+  (v) Order: at the fixed band |n| <= 6 (no window, two draws) on 32, 64, 128 cells the
+  shift of K_0 and the box mean of At_ij At_ij converge with an order between 5 and 7.
+  The task's criterion "H at the truncation level, converging at the order of the
+  stencil" is replaced by this: H is at ROUNDING on every mesh because the solve uses
+  the diagnostic's own operators; what converges at the stencil order is the solution.
+- T4 (evolution of the F6 deck, 32 cells, to t = 3.2, sign pairs). (i) The maximum of
+  <|M|/[M]> over 0.2 <= t <= 3 with the solved slice equals today's within 2 per cent
+  (about 0.195): the slice cannot change a truncation error. (ii) The odd part of phi
+  and of Pi (the first-order field) of the solved pair equals that of today's pair
+  within 1e-4 of its rms at every dump (expected 1e-6): the linear evolution of the
+  field and its agreement with the linear reference per shell are unchanged. (iii) A
+  resolved, louder member (band |n| <= 4, no window, amplitude 10, two draws): the
+  solved slice has both ratios <|H|/[H]> and <|M|/[M]> at or below today's at every
+  record with t <= 0.5, and H lower by more than 100 at t*.
+  REFUTED IF the solved slice raises a ratio anywhere in t <= 0.5, or changes the odd
+  part of the field by more than 1e-4.
+- T5: with the option absent 75 of 75 regression items and 180 of 180 scalar-field
+  files equal those of `.work/build_cpu_v14`.
+- T6: a run from the solved slice continued from the restart file of cycle 10 writes
+  the dump and the records of cycle 20 of the uninterrupted run byte for byte.
+- T7 (card): written with its yardsticks in entry 5 before the card run.
