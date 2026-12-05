@@ -226,3 +226,79 @@ the rank count did not reach it through the registration wrapper (it started one
 MPICH stops a processor build when the environment asks for card support
 (`MPICH_GPU_SUPPORT_ENABLED` must be 0). `run_case.sh` now takes `--np` and `--lane` as
 arguments and sets the variable. No physics in this failure.
+
+## 2026-12-04 18:10 CST, entry 6: five hours lost, what the processors cost, and the predictions for F3, F4, F5, F6
+
+I was stopped at 12:53 (a usage limit of the account, not of the cluster) and resumed at 18:00. The
+worktree was as committed (ab488121c) plus the wrapper fix; nothing half-written. delta/port merged
+(83380aeb2; no change under `athenak/`, so the builds stand). The card executable was finished at
+13:06 with the diagnostic fix in it (`.work/build_gpu_c1`, object of z4c_tasks.cpp of 13:05).
+
+**F1 third start, orch-20261204-185033-9297f26: CUT by the lane's end at t = 6 (768 of 12672 steps
+in 28 minutes).** Two facts from it, both seen before the predictions below were written:
+- the lapse at a = 7 is 6.99998703, alpha/a - 1 = -1.85e-6: above "my number" 1e-6 of P-F1b
+  (as far as alpha/a goes; alpha sqrt(chi) I have not looked at), below the draft's 1e-5;
+- **cost**: the fluid with Z4c runs at 1.35e4 cell updates per second and core on the processors
+  (smoke case, serial; 2.0e4 without the fluid), and eight ranks on eight blocks of 16^3 gave 1.3e4
+  in total: no gain at all. The ranks sat on cores that every agent's steps share (the lane binds each
+  overlapping step to the same first cores; two of my ranks had 40 per cent of a core), and the
+  message passing of eight tiny blocks does the rest. The draft's F1 (32^3, a = 1 to 100, 12672 steps)
+  is 4.2e8 cell updates: an hour of eight undisturbed cores, minutes of a card.
+
+**Plan changed by that cost** (what is tested stays, where it runs changes):
+- F1 on processors on **8^3 cells in one MeshBlock**, serial, at the same steps (H_0 dt = 1/128 and
+  1/256): the solution is homogeneous, the cell count does not enter it. The draft's 32^3 run goes to
+  the card queue (its card part), with the 8^3 deck beside it for the comparison of decision 0083.
+- F2 to t = 0.5 (64 steps) instead of 2: the claim is about bytes, not about duration.
+- F3 on (32, 8, 8) and (64, 8, 8) cells: the program's files are (n, 16, 16) of a wave that depends
+  on x alone; `f3_prep.py` keeps 8 cells across after checking uniformity. Step H_0 dt = 0.039
+  (3035 steps to k/(aH) = 6) with one run at half the step.
+- F6 cannot run on processors at the deck's resolution (7.6e9 cell updates: ten hours of sixteen
+  cores). On processors: a start of the deck (two steps) with the 64^3 and the 256^3 file, which tests
+  the finer-file reader on five levels and measures cost per step and memory.
+
+**P-F3 (plane wave, zeta = 1e-3, conformal-time lapse, table transfer_mu0.txt).**
+- a (initial slice, the code's own differences, history norms at cycle 0): with nghost = 3 the
+  Hamiltonian and momentum rms fall by 15.9 (accepted 15 to 17) from 32 to 64 cells per wavelength.
+  With nghost = 4 (sixth order) the ratio would be 63.6; the 64-cell value (about 1e-13 by my
+  estimate, 1.3e-8 of a source of 7e-6) sits near the rounding of terms of size 16 pi rho = 6, so I
+  accept 20 to 70. Absolute values within a factor 3 of 7e-10 and 4.4e-11 (nghost 3), 5.7e-12 (nghost
+  4, 32 cells).
+- a' (finer file): the 64-cell file read onto the 32-cell root, every cell interpolated at mid-points:
+  the interpolation error is (3/128)(k h)^4 = 2.2e-6 of the perturbation. With nghost = 3 the
+  Hamiltonian rms equals that of the 32-cell file within 10 per cent (truncation 9.9e-5 dominates);
+  with nghost = 4 it is 1.5 to 6 times that of the 32-cell file (8.1e-7).
+- b: the density contrast at k, per unit zeta, is within 1 per cent of the table for 0.1 <= k/(aH) <= 6
+  (32 and 64 cells); my number 3e-3. At the start 1.6662e-3.
+- c: phi = -(1/2) ln chi at k follows the table within 1e-3 (units of zeta) throughout, and
+  phi/phi_i - 1 = -9.2e-3 (accepted -8.7e-3 to -9.7e-3) at k/(aH) = 0.3: the draft's "constant to 1e-4"
+  fails as a relative statement.
+- d: half the step changes the contrast by less than 1e-3 relative; 64 against 32 cells less than 2e-3.
+- e: the Hamiltonian norm of the history during the run is the truncation of rk3 on the background
+  (uniform in space, about 1e-5 of 16 pi rho at this step, larger than the wave's own source of 1.7e-6):
+  32 and 64 cells give the same norm within 25 per cent, half the step gives 6 to 10 times less. So the
+  draft's "residuals fall by 2^p" can be read on the initial slice (a) and not on the history norm.
+Refuted by: a contrast off by more than 1 per cent in [0.1, 6]; a ratio of (a) at nghost 3 outside 15
+to 17; phi off the table by more than 5e-3.
+
+**P-F4 (the wave across one static level; root (32, 8, 8), blocks [lambda/2, lambda) refined; same
+step).** The contrast at k stays within 1 per cent of the table and within 2e-3 of the uniform 32-cell
+run. "No reflection above the truncation": the content the uniform run does not have, measured as the
+harmonics 2 to 8 and as the sine part (the refined half breaks the mirror symmetry about x = 0), stays
+below 1e-3 of the fundamental above the uniform run's own; I accept up to 1e-2 and call it refuted
+beyond. If MeshBlocks of 8^3 with four ghost cells cannot be refined, the test runs with nghost = 3.
+
+**P-F5 (restart on one rank).** 40 steps of the 32-cell wave in one piece against a restart at cycle
+18: every file of the restarted run (history lines, binary dumps of fluid and Z4c, restart files) has
+the bytes of the uninterrupted run. Refuted by one differing data byte.
+
+**P-F6s (start of the F6 deck on processors, two steps, 16 ranks).** 687 MeshBlocks; starts with both
+files; the Hamiltonian rms of the history at cycle 0 is lower with the 256^3 file than with the 64^3
+file by more than a factor 3 (above threshold), and along the x axis on the finest level by more than
+10 (the collapse agent's patch numbers: 0.16 against 5.6e-3). Refuted otherwise.
+
+**P-F6 (card; above = 1.2 delta_c, below = 0.8 delta_c; the 256^3 files).** Above: the finder accepts a
+trapped surface between t = 17 (re-entry) and t = 60. Below: no surface up to t = 60 and the central
+lapse, divided by the lapse at the box corner, returns to within 10 per cent of 1 after its dip.
+Cost: 0.7 to 2.5 card-hours per run (my nominal 1.3; the collapse agent's 0.4 to 1.1), below 16 GB on
+the card. Refuted by a surface below threshold, none above, or a cost outside that range.

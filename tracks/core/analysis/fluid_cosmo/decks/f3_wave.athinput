@@ -1,16 +1,18 @@
 # Test F3 of source item C1 (tracks/core/JOURNAL-delta-c1.md): a plane wave of the curvature
 # perturbation, amplitude 1e-3, in a radiation universe, from k/(aH) = 0.05 through re-entry.
 # Data: the program's writer (tracks/orch/delta/pbh/collapse/scripts/make_c1_inputs.py),
-#   f3_wave_n32.nrcosmo2 on (32, 16, 16) cells over (lambda, lambda/2, lambda/2),
-#   f3_wave_n64.nrcosmo2 on (64, 16, 16) cells over (lambda, lambda/4, lambda/4),
-#   lambda = 2 pi/0.05 = 125.66370614359172, hubble = 1; cubic cells.
+#   f3_wave_n32.nrcosmo2 (32, 16, 16) and f3_wave_n64.nrcosmo2 (64, 16, 16) cells, cubic,
+#   lambda = 2 pi/0.05 = 125.66370614359172, hubble = 1; cut to 8 cells across the wave by
+#   f3_prep.py for the processor runs (the wave depends on x alone).
+# Mesh here: (32, 8, 8) cells over (lambda, lambda/4, lambda/4) in MeshBlocks of 8^3; for 64 cells
+#   per wavelength mesh/nx1=64 and x2max = x3max = lambda/8 = 15.707963267948966.
 # Gauge: conformal-time lapse, zero shift (the table transfer_mu0.txt): alpha = a = 1 + t on
 # the background, k/(aH) = 0.05 (1 + t).
-# Step: no step limit by the expansion rate exists without particles, and one cell is 3.9
-# Hubble times wide at the start: the Courant number is set so that H_0 dt = 0.0196
-# (0.005 at 32 cells, 0.01 at 64 cells per wavelength).
+# Step: nothing limits the step by the expansion rate without particles, and one cell is 3.9
+# Hubble times wide at the start: the Courant number is set so that H_0 dt = 0.039
+# (0.01 at 32 cells, 0.02 at 64 cells per wavelength).
 # Overrides per run: mesh/nx1, mesh/x2max, mesh/x3max, time/cfl_number, problem/id_file,
-# job/basename, time/tlim; F4 adds <mesh_refinement> and <refinement1> on the command line.
+# job/basename, time/tlim, mesh/nghost.
 
 <comment>
 problem   = plane wave of zeta in a radiation universe (C1 test F3)
@@ -25,26 +27,26 @@ x1min     = 0.0
 x1max     = 125.66370614359172
 ix1_bc    = periodic
 ox1_bc    = periodic
-nx2       = 16
+nx2       = 8
 x2min     = 0.0
-x2max     = 62.83185307179586
+x2max     = 31.41592653589793
 ix2_bc    = periodic
 ox2_bc    = periodic
-nx3       = 16
+nx3       = 8
 x3min     = 0.0
-x3max     = 62.83185307179586
+x3max     = 31.41592653589793
 ix3_bc    = periodic
 ox3_bc    = periodic
 
 <meshblock>
-nx1       = 16
-nx2       = 16
-nx3       = 16
+nx1       = 8
+nx2       = 8
+nx3       = 8
 
 <time>
 evolution  = dynamic
 integrator = rk3
-cfl_number = 0.005
+cfl_number = 0.01
 nlim       = -1
 tlim       = 119.0                     # k/(aH) = 6, past the first maximum of the contrast
 ndiag      = 500

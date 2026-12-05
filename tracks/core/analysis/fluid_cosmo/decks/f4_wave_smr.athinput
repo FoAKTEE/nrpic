@@ -1,0 +1,136 @@
+# Test F3 of source item C1 (tracks/core/JOURNAL-delta-c1.md): a plane wave of the curvature
+# perturbation, amplitude 1e-3, in a radiation universe, from k/(aH) = 0.05 through re-entry.
+# Data: the program's writer (tracks/orch/delta/pbh/collapse/scripts/make_c1_inputs.py),
+#   f3_wave_n32.nrcosmo2 (32, 16, 16) and f3_wave_n64.nrcosmo2 (64, 16, 16) cells, cubic,
+#   lambda = 2 pi/0.05 = 125.66370614359172, hubble = 1; cut to 8 cells across the wave by
+#   f3_prep.py for the processor runs (the wave depends on x alone).
+# Mesh here: (32, 8, 8) cells over (lambda, lambda/4, lambda/4) in MeshBlocks of 8^3; for 64 cells
+#   per wavelength mesh/nx1=64 and x2max = x3max = lambda/8 = 15.707963267948966.
+# Gauge: conformal-time lapse, zero shift (the table transfer_mu0.txt): alpha = a = 1 + t on
+# the background, k/(aH) = 0.05 (1 + t).
+# Step: nothing limits the step by the expansion rate without particles, and one cell is 3.9
+# Hubble times wide at the start: the Courant number is set so that H_0 dt = 0.039
+# (0.01 at 32 cells, 0.02 at 64 cells per wavelength).
+# Overrides per run: mesh/nx1, mesh/x2max, mesh/x3max, time/cfl_number, problem/id_file,
+# job/basename, time/tlim, mesh/nghost.
+
+<comment>
+problem   = plane wave of zeta across one static level (C1 test F4)
+
+<job>
+basename  = f4
+
+<mesh>
+nghost    = 4
+nx1       = 32
+x1min     = 0.0
+x1max     = 125.66370614359172
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 8
+x2min     = 0.0
+x2max     = 31.41592653589793
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 8
+x3min     = 0.0
+x3max     = 31.41592653589793
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 8
+nx2       = 8
+nx3       = 8
+
+<mesh_refinement>
+refinement       = static
+max_nmb_per_rank = 64
+
+<refinement1>
+level = 1
+x1min = 65.0                           # blocks [lambda/2, lambda): the wave crosses two level boundaries
+x1max = 123.0
+x2min = 0.1
+x2max = 31.3
+x3min = 0.1
+x3max = 31.3
+
+<time>
+evolution  = dynamic
+integrator = rk3
+cfl_number = 0.02                      # the fine cells are lambda/64: H_0 dt = 0.039
+nlim       = -1
+tlim       = 119.0                     # k/(aH) = 6, past the first maximum of the contrast
+ndiag      = 500
+
+<coord>
+a           = 0.0
+excise      = false
+
+<mhd>
+eos         = ideal
+dyn_eos     = ideal
+dyn_error   = reset_floor
+reconstruct = wenoz
+rsolver     = hlle
+gamma       = 1.3333333333333333
+dfloor      = 1.0e-40
+tfloor      = 1.0e-40
+dthreshold  = 1.0
+dyn_scratch = 0
+fofc        = false
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.3333333333333333   # d_t alpha = -(1/3) alpha^2 K
+lapse_volume    = 0.0
+lapse_kdriver   = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_alpha2Gamma = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.5
+chi_div_floor   = 1.0e-12
+damp_kappa1     = 0.02
+damp_kappa1_over_alpha = true
+damp_kappa2     = 0.0
+excise_chi      = 0.0
+
+<problem>
+pgen_name  = nrpic_cosmo
+id         = file
+id_file    = f3_wave_n32.nrcosmo2
+hubble     = 1.0
+user_hist  = true
+
+<output1>
+file_type   = hst
+dt          = 1.0
+data_format = %24.16e
+
+<output2>
+file_type   = tab
+variable    = mhd_w
+data_format = %24.16e
+dt          = 1.0
+slice_x2    = 1.0
+slice_x3    = 1.0
+
+<output3>
+file_type   = tab
+variable    = z4c
+data_format = %24.16e
+dt          = 1.0
+slice_x2    = 1.0
+slice_x3    = 1.0
+
+<output4>
+file_type   = tab
+variable    = con
+data_format = %24.16e
+dt          = 1.0
+slice_x2    = 1.0
+slice_x3    = 1.0
