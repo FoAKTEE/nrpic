@@ -2682,3 +2682,55 @@ Prediction for P2C-a (a2_invariant.py --n 128, the lattice of P2p's reader A-202
 Disk: P2p's run directory (du, 08:22 PST) 14 GB: 22 snapshots of 151 MB (128^3 particles) and 10 GB of restart files.
 P2C-a at snapshots every 2.5 to t = 92.5 (38 x 151 MB = 5.7 GB) and restart files every 15 (about 7 x 1.25 GB): about
 15 GB, far below the 0.15 TB per entry. Card memory 10.8 GiB (P2p's peak 10781 MiB; fits a 40 GB A100).
+
+### Outcome PK1 (reader A-20261205-161116-f2ce0d8, a2_invariant.py --n 64, fig_a2x.png looked at; pair A-20261205-161846-7176a08, spread_partial.py with P0K in the S slot, fig_spread_partial.png looked at) - 08:23 PST
+- P0K's first J <= 0 in code (85.0, 87.5] (min J +3.5e-6 at 85.0, -1.4e-6 at 87.5), probe tau (74.25, 75.18], t/t_H by
+  the probe 7.646-7.741; the central J one snapshot later, (87.5, 90.0]. Lattice one-to-one at every snapshot.
+- P0K EQUALS P0L: at every snapshot P0L has (t = 10, 20, ..., 90) P0K's min J agrees with P0L's to 1.3e-14 (t = 10)
+  growing to 2.8e-13 (t = 80) relative, and the probe tau to 1e-14 (A-20261205-161846-7176a08, spread_partial.json;
+  rows printed in the session). Two card executables five releases apart (core-v0.6, core-v0.13) give the same
+  evolution to round-off on this cic deck. [VERIFIED for this deck and these two builds]
+- PK1 FAILED as written: P0K is NOT within 5 per cent of P0C at t = 10-50 (P0K above P0C by 4.2, 15.5, 29.4, 46.2, 69.6
+  per cent at t = 10, 20, 30, 40, 50). Its refutation clause "in favour of the cloud" is MET to round-off (P0K within
+  3e-13 of P0L at t = 10-50). Its crossing clause holds ((85.0, 87.5] inside (82.5, 90.0]). Why my prediction failed: I
+  argued that a wider cloud should delay the collapse and so attributed P0C's 4-5-unit mid-time lead over P0L to the
+  build; the cubic cloud ADVANCES the mid-time collapse at one particle per root cell. [VERIFIED: one member each, but
+  the build-to-build agreement at 1e-13 bounds card scatter and build together far below the cloud's effect]
+- Consequences: (1) question (vi) is answered: P0C's mid-time lead over P0L is the cloud's (pcs against cic), not the
+  build's; (2) RISKS 81's concern does not apply between core-v0.6 and core-v0.13 on this cic deck, so P2p (cic,
+  core-v0.10) against P0L (cic, core-v0.6) is very probably a within-physics pair [JUDGEMENT: v0.10 not run on this
+  deck]; (3) P0K refines P0L's crossing: P0L's own snapshots are 10 apart ((71.95, 76.00] in probe tau), P0K's 2.5
+  apart give (74.25, 75.18] for the same evolution; (4) at the crossing the cloud does not matter within one snapshot
+  (P0C and P0K both (85.0, 87.5]): the cubic cloud's mid-time lead closes from 5.1 units at t = 55 to 3.3 at t = 85.
+
+### Outcome CR1-CR4 (run A-20261205-161711-036e9f1, continuum_ref.py, fig_continuum_ref.png looked at) - 08:23 PST
+- CR1 HOLDS. Continuum at the peak with the box mean of psi_N removed 1.476317 (= 1 + 0.4 mu + 1.2 mu - 1.2 <zeta>,
+  <zeta> = 0.0030689); at the cell centres nearest the peak (r = 0.2706) 1.469529 = 1 + id.json delta_N_max
+  (0.1175793) + 2 max_abs_psiN (0.1759748) to 1e-9: id.json's maxima are mesh values of the ZERO-MEAN psi_N. Without the
+  removal 1.4800 at the peak and 1.4732 at the cell centre. The box mean of 1 + delta_N - 2 psi_N is 1.000000 with the
+  removal and 1.003683 without. So the fresh reader's attribution ("1.4695 without the box-mean removal") is not what
+  the data hold: BOTH numbers remove the mean; they differ in the point where the density is taken. [VERIFIED]
+- CR2: the cubic spline of the zero-mean fields at the peak (what make_field.py:117-119 gives the particle there)
+  1.476301, 1.6e-5 below the peak value (holds). The density recovered from the data file for tag 0
+  (m / rho_m psi^6 J h^3 with fields.bin's psi) 1.475786: 5.2e-4 below the spline value, so the 1e-6 clause FAILED as
+  written; it is nearer 1.4763 than 1.4695 by a factor 12 (the substantive clause holds). The ratio m / (rho_m rho_p W
+  psi^6 J h^3) over all 262144 particles has median 0.99998 and spread 4.7e-4, tag 0's 0.99965: the masses were not
+  formed with fields.bin's psi to better than a few 1e-4 [JUDGEMENT: the builder's outer loop stopped at a change of
+  psi of 2.6e-5 (id.json outer_last_change_of_psi) and rescales the masses after each pass (make_field.py:150); not
+  tested further].
+- CR3 HOLDS: nearest-cell-centre value 1.469529, 1.474611, 1.475890 at n = 64, 128, 256 (fixed L = 20), linear in h^2
+  toward 1.4763 (figure panel b).
+- CR4 HOLDS: crunch of the central closed-Friedmann element 48.365 (1.4763, H0 = 1.12625, the reader's, which is the
+  analytic divergence), 49.045 (1.4763, H0 = 1.1271, CHECK.md's finite-difference divergence), 50.627 (1.4695,
+  1.12625; the reader's 50.63), 51.363 (1.4695, 1.1271); with the mean kept at the peak 47.21-47.86.
+Reference named [JUDGEMENT, the lead's, not yet read by a second agent]: A = 1.4763 rho_m at the peak, crunch
+48.36-49.05 (the spread is the divergence of the slice, analytic or finite-difference). Reasons: (i) the builder's
+psi_N has zero box mean by construction (make_field.py:38-39) and the particle densities are formed from it
+(make_field.py:117-119), so the matter and the metric the member starts from are those of the zero-mean continuum, and
+only with the removal is the box mean density rho_m, the background's (1.000000 against 1.003683); (ii) the central
+element and the probe particle sit at the peak (r = 0), not at the cell centre r = 0.27; (iii) the cell-centre value
+tends to the peak value as h -> 0 (CR3), so 1.4695 is a resolution property of the 64^3 mesh, i.e. part of what the
+lateness measures, not part of the reference. Until the orchestrator or a second reader accepts this, every lateness
+against the continuum is quoted as the bracket over A and B (B = 1.4695 at the cell centre, crunch 50.63-51.36):
+P0L 40.1-57.1 (A alone 46.7-57.1), P0K 44.6-55.4 (A 51.4-55.4), P0C 45.0-56.1 (A 51.9-56.1), P0S 30.8-41.3 (A
+37.0-41.3), P2p 0.0-11.9 (A 4.8-11.9) per cent (run A-20261205-161711-036e9f1, lateness_percent).
