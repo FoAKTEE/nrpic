@@ -710,3 +710,36 @@ the card entry that ended (q0164, test (d) of decision 0072 item 3) from its out
 What the track does: candidate (d) is named as carrying the difference of the brackets (0072 item 3 as
 set out); the third seed of 0.56 on A is withdrawn; the filter's size is stated for each statement it
 touches (scope 0g); nothing new is entered (0080 item 4); G3 is not ready for a gate review.
+
+## 27. Batch 77 (2026-12-05 UTC, lead session; no helper package ended): what the lead checked
+
+No helper package of this owner ended since batch 71. This section records what the lead checked of the card
+entry that ended (q0155, the 0.52 member on mesh B, decision 0069 item 3 and 0082 item 1(a)) and of the work of
+this session, from the outputs.
+- q0155 (G3M16-52, C-20261203-024021-8922c3a): chain/events.log shows 11 jobs (6136 to 6220), every stop a
+  wall-clock stop except the last (DONE, tlim 800 M, 2026-12-04 15:31Z); retention kept 34 restart files (every
+  third number 0 to 90 and 88, 89, 90), as the plan named; restart times read from the headers (rst_times.py):
+  numbering drifted from t/10 by one per few stops (cc.00090.rst is 800 M), so the offline case used the header
+  time. The close (`nrpic-run finish`) was still hashing 47 GB beside closes of B and D when the readers ran; they
+  read files the chain had stopped writing 25 hours before (the same deviation as batch 71; JOURNAL 16:11Z).
+- Status file read row by row (awk) before any reader: 400 searches, all reason 4, none found.
+  g3a_read.py (C-20261205-161012-6da7ff3), fig_g3a.png read: Q52B holds (alpha_min >= 0.6416; block means within
+  +-0.016). Defect found in the figure, small: panel (d)'s legend prints "no horizon to 600 M" for every stable
+  member, also for B-52 (800 M); the numbers are right; the string is fixed in g3a_read.py, not corrected this
+  session (listed in HANDOFF).
+- cd_read.py (C-20261205-161024-3e2472f), fig_cd.png read: Q52B-CD holds but for the 70 M block (+1.1 per cent,
+  below the predicted 2 per cent edge; refutation not met); Q52B-FL holds (2.92e-4).
+- Offline horizon at 800 M on 33 and 65 points (C-20261205-160519-1237419, 3 cases, 36 s each on the threaded
+  core-v0.10 build) and of_grid_fig.py (C-20261205-160957-aef541e; figure read: three crosses, nothing trapped):
+  case a repeats the in-run "not found, reason 4"; both scan cases reason 8. OF52B holds.
+- New this session: particle files at N = 250000 and 500000 (C-20261205-160656-8c51476; the sampler's printed
+  model numbers Eb 0.035155, Z_c 0.56000, R 20.7133 M equal those of the N/8 file, rest-mass sums within 7e-5);
+  make_decks_g3e.py gained --N/--icdir/--tlim and still writes the N/8 deck byte for byte (--check "same"); the
+  two new decks differ from it only in the particle file, its table, the name and tlim (diff read); smoke test
+  SM77 (C-20261205-161216-39336cb) loads both decks and writes the finder's status file.
+- Clock times: two journal headers of this session were first written from an estimate (16:06Z, 16:14Z) and
+  corrected to the commit time (16:05Z) and to `date` (16:11Z); the purposes of runs C-20261205-160519-1237419
+  and -161024-3e2472f cite "16:06Z" for the prediction entry, which is the 16:05Z entry.
+What the track does: Q52B holds and closes the bracket work on mesh B; G3 is redefined by decision 0082 as t_c
+against particles per cell on mesh A (scope 0h written, law L1 with numbers before the runs, prediction PPC);
+the members N/4 and N/2 are entered (HANDOFF); G3 is not ready for a gate review.
