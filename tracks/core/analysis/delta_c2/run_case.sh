@@ -14,10 +14,10 @@ out=${1:?outdir}; exe=${2:?exe}; deck=${3:?deck}; shift 3
 mkdir -p "$out"; cd "$out"
 export OMP_NUM_THREADS=1 MPICH_GPU_SUPPORT_ENABLED=${MPICH_GPU_SUPPORT_ENABLED:-0}
 if [[ -n ${RST:-} ]]; then in=(-r "$RST"); else in=(-i "$deck"); fi
-bind=()
-if [[ -n ${CPUS:-} && -n ${NP:-} ]]; then bind=(--cpu-bind=map_cpu:"$(cut -d, -f1-"$NP" <<< "$CPUS")"); fi
+bind=(-c 1)   # with a cpu list the step asks for all 64 cores of the lane (a mask outside the step's cores is refused)
+if [[ -n ${CPUS:-} && -n ${NP:-} ]]; then bind=(-c $((64/NP)) --cpu-bind=map_cpu:"$(cut -d, -f1-"$NP" <<< "$CPUS")"); fi
 if [[ -n ${NP:-} ]]; then
-  /usr/bin/time -v -o time.txt srun --jobid="${LANE:?LANE}" --overlap -N1 -n "$NP" -c 1 --mem=${MEMG:-16}g \
+  /usr/bin/time -v -o time.txt srun --jobid="${LANE:?LANE}" --overlap -N1 -n "$NP" --mem=${MEMG:-16}g \
       "${bind[@]}" --mpi=cray_shasta --kill-on-bad-exit=1 "$exe" "${in[@]}" "$@" -d "$out" > athena.log 2>&1 < /dev/null
 else
   /usr/bin/time -v -o time.txt "$exe" "${in[@]}" "$@" -d "$out" > athena.log 2>&1 < /dev/null
