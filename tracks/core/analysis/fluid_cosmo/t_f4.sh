@@ -10,11 +10,13 @@
 set -uo pipefail
 ulimit -c 0
 out=${1:?}; exe=${2:?}; lane=${3:?}; np=${4:?}; f32=${5:?}; table=${6:?}; ref=${7:?}; shift 7
+# <ranks> may be N:CPULIST (one core per rank, see run_case.sh --cpus)
+cpus=(); [[ $np == *:* ]] && { cpus=(--cpus "${np#*:}"); np=${np%%:*}; }
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 mkdir -p "$out"; cd "$out"
 python3 "$here/f3_prep.py" "$f32" "$out/w32.nrcosmo2" 8 > "$out/prep.txt" || exit 1
 fail=0
-"$here/run_case.sh" --np "$np" --lane "$lane" "$out/smr" "$exe" "$here/decks/f4_wave_smr.athinput" \
+"$here/run_case.sh" --np "$np" --lane "$lane" "${cpus[@]}" "$out/smr" "$exe" "$here/decks/f4_wave_smr.athinput" \
     problem/id_file="$out/w32.nrcosmo2" "$@" || fail=1
 grep -h "Total number of MeshBlocks\|zone-cycles/cpu_second\|cpu time used\|FATAL" -A1 "$out/smr/athena.log" | cut -c1-200 | head -12
 tail -1 "$out/smr/athena.log"

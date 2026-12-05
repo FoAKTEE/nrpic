@@ -10,12 +10,14 @@
 set -uo pipefail
 ulimit -c 0
 out=${1:?}; exe=${2:?}; lane=${3:?}; np=${4:?}; deck=${5:?}; shift 5
+# <ranks> may be N:CPULIST (one core per rank, see run_case.sh --cpus)
+cpus=(); [[ $np == *:* ]] && { cpus=(--cpus "${np#*:}"); np=${np%%:*}; }
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 mkdir -p "$out"; cd "$out"
 fail=0
 for lf in "$@"; do
   lab=${lf%%=*}; file=${lf#*=}
-  "$here/run_case.sh" --np "$np" --lane "$lane" "$out/$lab" "$exe" "$deck" time/nlim="${NLIM:-2}" \
+  "$here/run_case.sh" --np "$np" --lane "$lane" "${cpus[@]}" "$out/$lab" "$exe" "$deck" time/nlim="${NLIM:-2}" \
       job/basename="$lab" problem/id_file="$file" || fail=1
   {
     echo "== $lab ($file)"
