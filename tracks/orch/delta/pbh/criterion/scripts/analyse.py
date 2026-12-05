@@ -82,6 +82,47 @@ def fmt(v, f="{:.3f}"):
     return "  -  " if v is None or not np.isfinite(v) else f.format(v)
 
 
+def diagnose(o, curve, rung):
+    """Diagnostics of a list of per-member results o (one rung, band 32)."""
+    A = np.array([x["A_rbar"] for x in o])
+    X = np.array([x["X"] for x in o])
+    Ash = np.array([x["A_rsh"] for x in o])
+    gsh = np.array([x["gmax_sh"] for x in o])
+    gbar = np.array([x["gmax_bar"] for x in o])
+    cc = np.array([x["Cc_rbar"] for x in o])
+    diag = dict(
+        slope_A_vs_X=float(np.polyfit(X, A, 1)[0]), slope_Cc_vs_X=float(np.polyfit(X, cc, 1)[0]),
+        dln_Cc_dln_X=float(np.polyfit(np.log(X), np.log(cc), 1)[0]),
+        dln_A_dln_X=float(np.polyfit(np.log(X), np.log(A), 1)[0]),
+        resid_mean=float((A - curve(rung, "A_rbar", X)).mean()),
+        resid_sd=float((A - curve(rung, "A_rbar", X)).std(ddof=1)),
+        resid_sh_mean=float((Ash - curve(rung, "A_rsh", X)).mean()),
+        resid_sh_sd=float((Ash - curve(rung, "A_rsh", X)).std(ddof=1)),
+        gmax_sh_mean=float(np.nanmean(gsh)), gmax_sh_sd=float(np.nanstd(gsh)),
+        gmax_sh_below_04=int((gsh < 0.4).sum()), gmax_bar_mean=float(np.nanmean(gbar)),
+        gmax_bar_sd=float(np.nanstd(gbar)), gmax_bar_below_04=int((gbar < 0.4).sum()),
+        lowpass16_rms=float(np.sqrt(np.mean([(x["A_rbar_m256"] - x["A_rbar"]) ** 2 for x in o]))),
+        lowpass8_rms=float(np.sqrt(np.mean([(x["A_rbar_m64"] - x["A_rbar"]) ** 2 for x in o]))),
+        lowpass8_mean=float(np.mean([(x["A_rbar_m64"] - x["A_rbar"]) for x in o])),
+        rin_below_07=int(sum((x["rin"] < 0.7 * x["rsh"]) if x["rin"] == x["rin"] else False for x in o)),
+        rin_nan=int(sum(x["rin"] != x["rin"] for x in o)),
+        rsh_over_rbar_mean=float(np.mean([x["rsh"] / x["rbar"] for x in o])),
+        rsh_over_rbar_sd=float(np.std([x["rsh"] / x["rbar"] for x in o])),
+        rsh8_over_rbar_mean=float(np.mean([x["rsh_m64"] / x["rbar"] for x in o])),
+        rsh8_over_rbar_sd=float(np.std([x["rsh_m64"] / x["rbar"] for x in o])),
+        rsh_edge=int(sum(x["rsh_edge"] for x in o)), rbar_edge=int(sum(x["rbar_edge"] for x in o)),
+        not_conv=int(sum(not x["conv"] for x in o)), trapped=int(sum(x["trapped"] for x in o)),
+        rbar_kp_mean=float(4 * np.mean([x["rbar"] for x in o])),
+        rbar_kp_sd=float(4 * np.std([x["rbar"] for x in o])),
+        clm_minus_clm8_mean=float(np.mean([x["clm"] - x["clm_m64"] for x in o])),
+        clm_minus_clm8_sd=float(np.std([x["clm"] - x["clm_m64"] for x in o])),
+        qlin_mean=float(np.mean([x["qlin"] for x in o])), qlin_sd=float(np.std([x["qlin"] for x in o])),
+        qlin8_mean=float(np.mean([x["qlin_m64"] for x in o])), qlin8_sd=float(np.std([x["qlin_m64"] for x in o])),
+        cross_sh=int(sum(x["crossA_sh_0.4"] for x in o)), cross_bar=int(sum(x["crossA_bar_0.4"] for x in o)),
+        cross_sh8=int(sum(x["crossA_sh_0.4_m64"] for x in o)))
+    return diag
+
+
 def load(d, name):
     return json.load(open(os.path.join(d, name)))
 
@@ -180,6 +221,7 @@ def main():
             row["resid_meanprofile_mean"], row["resid_meanprofile_sd"] = float(resid.mean()), float(resid.std(ddof=1))
             row["resid_meanprofile_maxabs"] = float(np.abs(resid).max())
             row["probit_K0"] = probit_row(nu, np.where(k0, 0.5, 2.0))
+            row["diag"] = diagnose(o, curve, rung)
             rb[rung] = row
             print(f"B {rung}: same peak as the file {row['n_same_peak']} of {len(o)}; on those max |dX| "
                   f"{row['max_dX_same']:.1e}, max |dCbar| {row['max_dA_same']:.1e} (rms {row['rms_dA_same']:.1e}), "
@@ -194,6 +236,8 @@ def main():
                   f"against the mean-profile curve at the same X: mean {row['resid_meanprofile_mean']:+.4f}, sd "
                   f"{row['resid_meanprofile_sd']:.4f}, max |.| {row['resid_meanprofile_maxabs']:.4f}; probit of K0: "
                   f"nu_c {fmt(row['probit_K0']['nu_c'])} w_c {fmt(row['probit_K0']['w_c'])}")
+            print("   diag: " + json.dumps({k: (round(v, 4) if isinstance(v, float) else v)
+                                           for k, v in row["diag"].items()}))
         sp = [m for m in memB if "sphere_A_rbar" in m]
         if sp:
             d = np.array([m["sphere_A_rbar"] - m["R3_b32"]["A_rbar"] for m in sp])
@@ -249,36 +293,7 @@ def main():
             gsh = np.array([x["gmax_sh"] for x in o])
             gbar = np.array([x["gmax_bar"] for x in o])
             cc = np.array([x["Cc_rbar"] for x in o])
-            diag = dict(
-                slope_A_vs_X=float(np.polyfit(X, A, 1)[0]), slope_Cc_vs_X=float(np.polyfit(X, cc, 1)[0]),
-                dln_Cc_dln_X=float(np.polyfit(np.log(X), np.log(cc), 1)[0]),
-                dln_A_dln_X=float(np.polyfit(np.log(X), np.log(A), 1)[0]),
-                resid_mean=float((A - curve(rung, "A_rbar", X)).mean()),
-                resid_sd=float((A - curve(rung, "A_rbar", X)).std(ddof=1)),
-                resid_sh_mean=float((Ash - curve(rung, "A_rsh", X)).mean()),
-                resid_sh_sd=float((Ash - curve(rung, "A_rsh", X)).std(ddof=1)),
-                gmax_sh_mean=float(np.nanmean(gsh)), gmax_sh_sd=float(np.nanstd(gsh)),
-                gmax_sh_below_04=int((gsh < 0.4).sum()), gmax_bar_mean=float(np.nanmean(gbar)),
-                gmax_bar_sd=float(np.nanstd(gbar)), gmax_bar_below_04=int((gbar < 0.4).sum()),
-                lowpass16_rms=float(np.sqrt(np.mean([(x["A_rbar_m256"] - x["A_rbar"]) ** 2 for x in o]))),
-                lowpass8_rms=float(np.sqrt(np.mean([(x["A_rbar_m64"] - x["A_rbar"]) ** 2 for x in o]))),
-                lowpass8_mean=float(np.mean([(x["A_rbar_m64"] - x["A_rbar"]) for x in o])),
-                rin_below_07=int(sum((x["rin"] < 0.7 * x["rsh"]) if x["rin"] == x["rin"] else False for x in o)),
-                rin_nan=int(sum(x["rin"] != x["rin"] for x in o)),
-                rsh_over_rbar_mean=float(np.mean([x["rsh"] / x["rbar"] for x in o])),
-                rsh_over_rbar_sd=float(np.std([x["rsh"] / x["rbar"] for x in o])),
-                rsh8_over_rbar_mean=float(np.mean([x["rsh_m64"] / x["rbar"] for x in o])),
-                rsh8_over_rbar_sd=float(np.std([x["rsh_m64"] / x["rbar"] for x in o])),
-                rsh_edge=int(sum(x["rsh_edge"] for x in o)), rbar_edge=int(sum(x["rbar_edge"] for x in o)),
-                not_conv=int(sum(not x["conv"] for x in o)), trapped=int(sum(x["trapped"] for x in o)),
-                rbar_kp_mean=float(4 * np.mean([x["rbar"] for x in o])),
-                rbar_kp_sd=float(4 * np.std([x["rbar"] for x in o])),
-                clm_minus_clm8_mean=float(np.mean([x["clm"] - x["clm_m64"] for x in o])),
-                clm_minus_clm8_sd=float(np.std([x["clm"] - x["clm_m64"] for x in o])),
-                qlin_mean=float(np.mean([x["qlin"] for x in o])), qlin_sd=float(np.std([x["qlin"] for x in o])),
-                qlin8_mean=float(np.mean([x["qlin_m64"] for x in o])), qlin8_sd=float(np.std([x["qlin_m64"] for x in o])),
-                cross_sh=int(sum(x["crossA_sh_0.4"] for x in o)), cross_bar=int(sum(x["crossA_bar_0.4"] for x in o)),
-                cross_sh8=int(sum(x["crossA_sh_0.4_m64"] for x in o)))
+            diag = diagnose(o, curve, rung)
             rc[rung + "_diag"] = diag
             print("   diag: " + json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in diag.items()}))
             # what predicts the averaged criterion's own threshold in X?  y = ln(lambda_c X)
@@ -342,7 +357,8 @@ def main():
             row = dict(seed=m["seed"], stratum=m["stratum"], s_full=m["nu_max"], s_file=m["s_full_file"], X=o["X"],
                        rbar_kp=4 * o["rbar"], zeta_pk=o["zpk"] - o["zmean"], clm=o["clm"], clm8=o["clm_m64"],
                        A_rbar=o["A_rbar"], A_rsh8=o["A_rsh_m64"], gmax_sh8=o["gmax_sh_m64"], trapped=o["trapped"],
-                       x=o["x"], conv=o["conv"])
+                       x=o["x"], conv=o["conv"], qlin8=o["qlin_m64"], rsh8_over_rbar=o["rsh_m64"] / o["rbar"],
+                       zeta0=o["zeta0"], cross8=bool(o["crossA_sh_0.4_m64"]), rbar_edge=bool(o["rbar_edge"]))
             row["lam"] = {c: float(lam_c(o, c, const["R3"])) for c in CANDS}
             rows.append(row)
         ds = np.array([abs(r["s_full"] - r["s_file"]) for r in rows if r["s_file"] == r["s_file"]])
@@ -361,11 +377,36 @@ def main():
             r["ambiguous"] = bool(v.min() <= 1.0 < v.max())
         amb = [r for r in rows if r["ambiguous"]]
         print(f"   ambiguous among {core} (some say collapse, some not): {len(amb)} members")
-        print("   seed            str  s_full  X      r k_p  zpk    clm8   lam: " + " ".join(f"{c:>6s}" for c in use))
-        for r in sorted(rows, key=lambda r: -r["X"])[:60]:
+        dd = dict(
+            n=len(rows), rbar_kp_min=float(min(r["rbar_kp"] for r in rows)),
+            rbar_kp_max=float(max(r["rbar_kp"] for r in rows)),
+            rbar_kp_median=float(np.median([r["rbar_kp"] for r in rows])),
+            ratio_min=float(min(r["X"] / (sig * r["s_full"]) for r in rows)),
+            ratio_max=float(max(r["X"] / (sig * r["s_full"]) for r in rows)),
+            trapped=int(sum(r["trapped"] for r in rows)), not_conv=int(sum(not r["conv"] for r in rows)),
+            rbar_edge=int(sum(r["rbar_edge"] for r in rows)), ambiguous=len(amb),
+            ambiguous_by_stratum={int(st): int(sum(r["ambiguous"] for r in rows if r["stratum"] == st))
+                                  for st in sorted({r["stratum"] for r in rows})},
+            sd_ln_A28_over_L1=float(np.std([np.log(r["lam"]["A2_8"] / r["lam"]["L1m"]) for r in rows], ddof=1)),
+            mean_ln_A28_over_L1=float(np.mean([np.log(r["lam"]["A2_8"] / r["lam"]["L1m"]) for r in rows])),
+            sd_ln_B8_over_L1=float(np.std([np.log(r["lam"]["B8"] / r["lam"]["L1m"]) for r in rows], ddof=1)),
+            mean_ln_B8_over_L1=float(np.mean([np.log(r["lam"]["B8"] / r["lam"]["L1m"]) for r in rows])),
+            sd_ln_Z_over_L1=float(np.std([np.log(r["lam"]["Zm"] / r["lam"]["L1m"]) for r in rows], ddof=1)),
+            mean_ln_Z_over_L1=float(np.mean([np.log(r["lam"]["Zm"] / r["lam"]["L1m"]) for r in rows])),
+            cross8=int(sum(r["cross8"] for r in rows)),
+            hits={c: {int(st): int(sum(r["lam"][c] <= 1 for r in rows if r["stratum"] == st))
+                      for st in sorted({r["stratum"] for r in rows})} for c in CANDS})
+        res["D"]["summary"] = dd
+        print("   summary: " + json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in dd.items()
+                                           if k != "hits"}))
+        print("   seed            str  s_full  X      r k_p  zpk    clm8   q8    rs/rb lam: "
+              + " ".join(f"{c:>6s}" for c in use) + "  spread")
+        for r in sorted(rows, key=lambda r: -r["X"]):
             print(f"   {r['seed']}  s{r['stratum']:02d}  {r['s_full']:.3f}  {r['X']:.4f} {r['rbar_kp']:.3f}  "
-                  f"{r['zeta_pk']:.3f}  {r['clm8']:.3f}       " + " ".join(f"{r['lam'][c]:6.3f}" for c in use)
-                  + ("  AMB" if r["ambiguous"] else ""))
+                  f"{r['zeta_pk']:.3f}  {r['clm8']:.3f}  {r['qlin8']:.2f}  {r['rsh8_over_rbar']:.3f}     "
+                  + " ".join(f"{r['lam'][c]:6.3f}" for c in use) + f"  {r['spread']:.3f}"
+                  + ("  AMB" if r["ambiguous"] else "") + ("" if r["cross8"] else "  noX")
+                  + ("" if r["conv"] else "  NC"))
     json.dump(res, open(os.path.join(a.out, "analysis.json"), "w"), indent=1, default=float)
     if not a.nofig:
         import make_figs
