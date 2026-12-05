@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Restart test (c1) of source item C2 on the unit deck (frozen lapse, one rank).
+# Restart test (c1) of source item C2 on the unit deck (one rank, serial executable).
 #
 #   run_rst_unit.sh <outdir> <exe>
 #
-# full: case a1 of run_unit.sh with a restart file every cycle, 12 cycles.  r5: restart from the
-# file of cycle 5 (between the regrids of cycles 4 and 6).  r6: restart from the file of cycle 6
-# (written before the regrid of its cycle: the restarted run performs it first).  The criterion's
-# lines of every cycle the restarted runs share with the full run must be the same text.
+# full: case a1 of run_unit.sh for 8 cycles with a restart file every cycle (regrids at
+# cycles 2, 4, 6).  r3: restart from the file of cycle 3 (between the regrids of cycles 2
+# and 4).  r4: restart from the file of cycle 4 (written before the regrid of its cycle: the
+# restarted run performs it first).  Clause: at every check the restarted runs share with
+# the full run, the same MeshBlocks and flags; reported: whether the criterion's lines are
+# the same text, and the largest ratio difference if not.  Writes <outdir>/RESULT.
 set -uo pipefail
 out=$(mkdir -p "$1" && cd "$1" && pwd); exe=$2
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -15,22 +17,30 @@ res=$out/RESULT
 { echo "run_rst_unit $(date -Is) on $(hostname -s); worktree $wt at $(git -C "$wt" rev-parse HEAD) ($(git -C "$wt" status --porcelain | wc -l) uncommitted paths)"
   echo "exe $exe $(sha256sum < "$exe" | cut -c1-16)"; } > "$res"
 python3 "$here/make_id.py" "$out/unit_dip.bin" --kind flat --n 48 --box 0.0 6.0 --dip 0.5 0.5 0.45 3.3 2.6 >> "$res"
-{ cat "$here/decks/unit_dip.athinput"
-  printf '\n<output2>\nfile_type = rst\ndcycle    = 1\n\n<output3>\nfile_type = tab\nvariable  = z4c\ndcycle    = 12\nslice_x2  = 3.3\nslice_x3  = 2.6\n'; } > "$out/unit_rst.athinput"
+{ sed 's/^nlim       = 12/nlim       = 8/; s/^max_nmb_per_rank    = 1400/max_nmb_per_rank    = 1000/' "$here/decks/unit_dip.athinput"
+  printf '\n<output2>\nfile_type = rst\ndcycle    = 1\n\n<output3>\nfile_type = tab\nvariable  = z4c\ndcycle    = 8\nslice_x2  = 3.3\nslice_x3  = 2.6\n'; } > "$out/unit_rst.athinput"
+grep -n "^nlim\|^max_nmb" "$out/unit_rst.athinput" >> "$res"
 "$here/run_case.sh" "$out/full" "$exe" "$out/unit_rst.athinput" problem/id_file="$out/unit_dip.bin"
-echo "--- full: exit $?" >> "$res"
+echo "--- full: exit $?, $(grep -c '^Z4c_AMR lapse_ratio:' "$out/full/athena.log") checks" >> "$res"
 ok=1
-for n in 5 6; do
+pids=()
+for n in 3 4; do
   rst=$(printf '%s/full/rst/unit.%05d.rst' "$out" $n)
-  ls -l "$rst" "$rst.amr" >> "$res" 2>&1
-  RST=$rst "$here/run_case.sh" "$out/r$n" "$exe" unused
-  echo "--- r$n: exit $?" >> "$res"
+  ls -l "$rst"* >> "$res" 2>&1
+  RST=$rst "$here/run_case.sh" "$out/r$n" "$exe" unused & pids+=($!)
+done
+wait "${pids[0]}"; echo "--- r3: exit $?" >> "$res"; wait "${pids[1]}"; echo "--- r4: exit $?" >> "$res"
+for n in 3 4; do
+  echo "--- r$n against full" >> "$res"
   python3 "$here/cmp_lines.py" "$out/full/athena.log" "$out/r$n/athena.log" >> "$res" || ok=0
-  for f in $(cd "$out/full" && ls tab 2>/dev/null | tail -1); do
-    if cmp -s "$out/full/tab/$f" "$out/r$n/tab/$f"; then echo "tab/$f of full and r$n: identical bytes" >> "$res"
-    else echo "tab/$f of full and r$n: differ (see cmp_lines for the lapse; other fields to rounding on a refined mesh, cosmo_amr.md 4.2)" >> "$res"; fi
+  for f in unit.z4c.hst $(cd "$out/full" && ls tab/* 2>/dev/null | tail -1); do
+    if [[ $f == *.hst ]]; then
+      if cmp -s <(grep -v '^#' "$out/r$n/$f") <(grep -v '^#' "$out/full/$f" | tail -n "$(grep -vc '^#' "$out/r$n/$f")"); then echo "$f: the records of r$n are the last records of full, same text" >> "$res"
+      else echo "$f: records of r$n differ from those of full (or the restart rewrote earlier ones)" >> "$res"; fi
+    elif cmp -s "$out/full/$f" "$out/r$n/$f"; then echo "$f of full and r$n: identical bytes" >> "$res"
+    else echo "$f of full and r$n: differ" >> "$res"; fi
   done
 done
-if [[ $ok -eq 1 ]]; then echo "VERDICT: HOLDS" >> "$res"; else echo "VERDICT: FAILS" >> "$res"; fi
+if [[ $ok -eq 1 ]]; then echo "VERDICT (criterion lines the same text after restart): HOLDS" >> "$res"; else echo "VERDICT (criterion lines the same text after restart): FAILS" >> "$res"; fi
 cat "$res"
 [[ $ok -eq 1 ]]
