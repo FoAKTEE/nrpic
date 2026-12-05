@@ -1,8 +1,3 @@
-% Working paper of the PBH-abundance program on Delta. Outline: ../DESIGN.md section 8.
-% Every number comes from a registered run named in the Numerical ledger (Appendix C, and ledger.md);
-% \tbd{...} marks a blank that a run will fill. "First" is not written until the knowledge-base
-% checks K1-K4 are back and read by the user.
-% Target: Physical Review X (the user's decision 2026-12-04; DESIGN section 15). Technical record: ../techpaper/.
 \documentclass[aps,prx,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
 \usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,bm}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
@@ -11,160 +6,338 @@
 \newcommand{\Pz}{\mathcal{P}_\zeta}
 \newcommand{\Cl}{\mathcal{C}_{\rm l}}
 \newcommand{\Cbar}{\bar{\mathcal{C}}_{\rm l}}
+\newcommand{\fnl}{f_{\rm NL}}
+\newcommand{\dd}{\mathrm{d}}
 
 \begin{document}
 
-\title{Primordial black hole abundance from numerical-relativity simulations of stochastic inflation}
-% alternatives (DESIGN section 8): "The tail of the curvature perturbation in full general
-% relativity ..."; "Rare-event sampling for stochastic inflation in numerical relativity ..."
+\title{Primordial black holes from an ultra-slow-roll phase in full general relativity}
 
 \author{\tbd{authors}}
 \date{\today}
 
 \begin{abstract}
-The abundance of primordial black holes is exponentially sensitive to the tail of the primordial
-curvature perturbation, which is usually computed in the separate-universe approximation. We compute
-it from three-dimensional simulations of the inflationary stage in full general relativity, in which
-quantum fluctuations enter the Einstein--scalar system as stochastic sources. Because these sources
-are Gaussian with known covariance, we condition each simulation on the linear compaction of one
-patch and weight it exactly, which reaches mass fractions of \tbd{$10^{-XX}$} with \tbd{N} simulations
-of \tbd{$256^3$} cells. For a single-field model with a transient ultra-slow-roll phase and peak power
-\tbd{$P_{\max}$} we find $\beta=\tbd{..}$ at $M=\tbd{..}\,M_H$, \tbd{a factor .. above/below |
-consistent with} stochastic $\delta N$ for the same modes and \tbd{..} orders above the Gaussian
-estimate. Gradients and the constraints change the collapse threshold in the linear variable by
-\tbd{..} per cent; the choices that the first-order stochastic formalism leaves open change $\beta$
-by a factor \tbd{..}. The peaks are then followed through horizon re-entry to collapse in full general
-relativity with a radiation fluid, with their three-dimensional shape and environment, which fixes the
-collapse threshold on realistic peaks \tbd{after C1 and the collapse pilot; DESIGN section 15 item 7}.
-% Earlier text (before the user's decision of 2026-12-04, DESIGN 15 item 7): The collapse itself is not
-% simulated: we use the compaction function of the simulated slice with published radiation-era
-% thresholds, and quantify the dependence on that step.
+Primordial black holes form from the rarest peaks of the curvature perturbation left by inflation, so
+their abundance depends exponentially on the far tail of that perturbation and on the threshold above
+which a peak collapses. Standard estimates take the tail from separate universes, which neglect spatial
+gradients once a scale leaves the Hubble radius, and the threshold from spherical simulations of the
+radiation era. We follow both steps in full general relativity. Quantum fluctuations enter the
+Einstein--scalar equations as stochastic sources drawn from a finite set of Gaussian amplitudes, so each
+simulation can be steered to a rare peak and weighted exactly. For a single-field model whose
+ultra-slow-roll phase ends on its dual attractor, the separate-universe map from the Gaussian curvature
+perturbation to the full one is exact, and the simulations confirm it: the field stays linear, and its
+non-Gaussianity is the map. Every perturbative expansion of the tail departs from this exact answer before
+the collapse threshold; only maps applied to the field reach it. On realistic three-dimensional peaks the
+standard averaged compaction criterion gives no sharp threshold, so we evolve the peaks with their
+surroundings through Hubble re-entry to collapse in full general relativity with a radiation fluid.
+\tbd{The threshold on realistic peaks, the abundance, and the amplitude of the power spectrum for which
+black holes make up the dark matter, after the collapse simulations.}
 \end{abstract}
 
 \maketitle
 
-% PRX requires a popular summary (separate field at submission); drafted here so it is tracked.
-% \section*{Popular summary}
-% \tbd{after the pilot: the question (how many black holes the early universe made), why the usual
-% shortcut may fail exactly where black holes form, what full general relativity says, and what it
-% means for dark matter and for the gravitational-wave background LISA and pulsar timing can see.}
-
-% Figure 1 (specification: ../techpaper/sections/07-ladder.tex): the ladder of field-theory
-% approximations against NR, modelled on Fig. 1 of arXiv:2204.05194 (post-Minkowskian orders against
-% NR). Left: power spectrum and f_NL through the USR phase, rungs R0-R2 against NR. Right: the tail
-% P(Cbar > c) against nu, rungs R0-R4 as curves, NR as points. Figure 2: beta against P_max and the
-% amplitude for f_PBH = 1 rung by rung. Later: Omega_GW for LISA and PTAs.
-
 %--------------------------------------------------------------------------------------------------
 \section{Introduction}\label{sec:intro}
-% Fed by K1-K7 (knowledge base). DESIGN 1.1-1.3.
-The question; what separate-universe methods assume~\cite{jackson,raat1,raat2,forest1,forest2,stolas1,stolas2};
-lattice simulations without gravity~\cite{caravano1,caravano2,caravano3}; numerical relativity of
-individual fluctuations through a USR phase and their collapse~\cite{kination,voids}; the stochastic
-NR method this work builds on~\cite{paperA,paperB}. What is computed in full GR here: the
-inflationary stage, and the collapse of the resulting peaks through horizon re-entry with their
-three-dimensional shape and environment (DESIGN 15 item 7). \tbd{text after K1-K4}
+
+Black holes formed in the early universe could make up the dark matter, seed supermassive black holes,
+and leave a background of gravitational waves for pulsar timing arrays and LISA~\cite{carr75,pbhreview,sigwreview}.
+They form when an overdense region, stretched outside the Hubble radius during inflation, re-enters it in
+the radiation era and its own gravity overcomes the pressure of the radiation. Only the rarest regions
+collapse. Their number therefore depends exponentially on the far tail of the curvature perturbation and on
+the collapse threshold, and so does the amplitude of the primordial power spectrum that a model needs to
+produce the dark matter in black holes.
+
+Two approximations stand between inflation and that number. The curvature perturbation is the
+perturbation of the local number of expansion e-folds. The separate-universe approach computes it by
+evolving each Hubble patch as an independent homogeneous universe once its scale has left the Hubble
+radius~\cite{sasakistewart,lms}, and its stochastic version adds the quantum kicks each patch receives
+from modes that leave later~\cite{starobinsky,pattison,jackson,stolas1,stolas2}. It drops spatial
+gradients, the shear, and the momentum constraint of general relativity at the moment the perturbation is
+generated, which in a transient ultra-slow-roll phase is the moment the modes that collapse are amplified.
+The collapse is judged by the compaction function, twice the mass excess inside a sphere divided by its
+areal radius, against thresholds calibrated on spherical simulations of the radiation
+era~\cite{shibatasasaki,musco19,escriva,harada13,germanimusco}. The peaks of a real realization are
+three-dimensional and non-Gaussian.
+
+Numerical relativity removes both approximations in principle. Stochastic sources have been added to the
+Einstein equations~\cite{paperA,paperB}, lattice simulations without gravity follow an ultra-slow-roll
+phase non-linearly~\cite{caravano1,caravano2,caravano3}, and single fluctuations have been followed
+through such a phase to collapse~\cite{kination,voids}. Lattices of separate universes give abundances
+with importance sampling~\cite{stolas1,stolas2}, and stochastic patches give compaction
+functions~\cite{raat1,raat2,forest1,forest2}. An abundance with both steps in full general relativity
+needs two further pieces: a way to reach the tail with a finite number of simulations, and the collapse of
+the peaks the simulations produce.
+
+We compute the abundance from a single-field model with a transient ultra-slow-roll phase, with both steps
+in full general relativity. The model's ultra-slow-roll phase ends on its dual attractor, and steering
+each simulation to a rare patch with an exact weight brings the tail within reach (Sec.~\ref{sec:model}).
+For this model the separate-universe map is exact, and full general relativity reproduces it
+(Sec.~\ref{sec:exact}). Every perturbative expansion of the tail departs from the exact answer before the
+collapse threshold (Sec.~\ref{sec:ladder}). On realistic peaks the averaged compaction criterion gives no
+sharp threshold, and we evolve the peaks themselves to collapse (Sec.~\ref{sec:collapse}). The weighted
+fraction of collapsing realizations gives the abundance (Sec.~\ref{sec:abundance}).
 
 %--------------------------------------------------------------------------------------------------
-\section{Stochastic inflation in numerical relativity}\label{sec:method}
-% Fed by the interfaces of core (scalar_field_3.md and successors) and Track E's note. DESIGN 1.1.
-Z4c with a minimally coupled scalar field; stochastic sources from the modes crossing the
-coarse-graining scale, two independent draws per mode, consistent kicks; gauge; what is first order
-in the stochastic formalism. \tbd{text}
+\section{Black holes from a transient ultra-slow-roll phase}\label{sec:model}
+
+\subsection{The model}
+
+The inflaton rolls slowly, enters a short phase in which the Hubble friction brakes it hard, and leaves
+that phase on a second slow-roll attractor. The second Hubble-flow parameter,
+\begin{equation}
+\eta_H\equiv-\frac{\ddot\phi}{H\dot\phi},
+\end{equation}
+follows this history:
+\begin{equation}
+\eta_H:\;0\;\to\;\tfrac72\;\to\;-\tfrac12 ,
+\end{equation}
+with smooth transitions. This is the model that lattice studies call Case~I~\cite{caravano1,caravano3}.
+During each phase of constant $\eta_H$ the potential has the curvature
+\begin{equation}
+\frac{V''}{H^2}=\eta_H\left(3-\eta_H\right).
+\end{equation}
+The braking phase and the final attractor are duals~\cite{wands,pisasaki}: both values of $\eta_H$ give
+\begin{equation}
+\frac{V''}{H^2}=-\frac74 .
+\end{equation}
+Once the first transition is over, the inflaton therefore moves in a single inverted quadratic potential,
+and its perturbation obeys a linear equation with constant mass. The power spectrum of the curvature
+perturbation $\Pz$ rises steeply to a peak at the wave number $k_{\rm p}$ and falls. We study six peak
+amplitudes $P_{\max}$, from a nearly Gaussian tail to one that the non-Gaussianity dominates
+(Table~\ref{tab:params}).
+
+\subsection{The curvature perturbation}
+
+On slices of uniform field, the spatial metric at late times takes the form
+\begin{equation}
+\gamma_{ij}=a^2(t)\,e^{2\zeta(\bm x)}\,\delta_{ij},
+\end{equation}
+so the curvature perturbation $\zeta$ is the local excess of e-folds of expansion, $\zeta\equiv\delta N$.
+Its linear part $\zeta_{\rm g}$ is Gaussian. The simulations give $\zeta$ on their final slice from the
+conformal factor of the metric and the local field and expansion rate, mapped to a surface of fixed field
+(Appendix~\ref{app:methods}).
+
+\subsection{The compaction function and the collapse threshold}
+
+For a spherical region of comoving radius $r$, the compaction function is twice the mass excess inside the
+sphere divided by its areal radius. On scales outside the Hubble radius it follows from the curvature
+perturbation alone~\cite{shibatasasaki,musco19}:
+\begin{equation}
+\mathcal{C}(r)=\frac23\left[1-\left(1+r\zeta'(r)\right)^2\right].
+\end{equation}
+Its linear part,
+\begin{equation}
+\Cl\equiv-\frac43\,r\zeta' ,
+\end{equation}
+carries the Gaussian statistics, and the two are related by
+\begin{equation}
+\mathcal{C}=\Cl-\frac38\Cl^2 .
+\end{equation}
+The compaction function reaches its largest value, $2/3$, where the linear part equals $4/3$; peaks below
+that point are of type~I and peaks above it of type~II~\cite{typeII1,typeII2}. In spherical simulations of
+the radiation era a peak collapses when the compaction function, averaged over the volume inside the radius
+$r_{\rm m}$ of its maximum, exceeds a nearly universal value close to $2/5$~\cite{escriva,geomorig,thr2023}.
+
+The mass fraction $\beta$ of the universe that collapses is the probability of exceeding the threshold. For
+a Gaussian linear compaction of standard deviation $\sigma$ and a threshold $\bar{\mathcal C}_{\rm c}$, it
+falls as
+\begin{equation}
+\beta\simeq\operatorname{erfc}\!\left(\frac{\bar{\mathcal C}_{\rm c}}{\sqrt2\,\sigma}\right),
+\end{equation}
+so a small change of the threshold, or a modest skewness of the curvature perturbation, changes $\beta$ by
+orders of magnitude~\cite{youngbyrnes,atal}.
+
+\subsection{Numerical methods}\label{sec:methods}
+
+The simulations evolve the Einstein equations in the Z4c formulation~\cite{z4c} with a minimally coupled
+scalar field in a periodic box, using the AthenaK code~\cite{athenak,athenakz4c}. Every Fourier mode of
+the box enters as a classical perturbation when it crosses a fixed fraction of the Hubble radius, with the
+amplitude of its quantum mode function and kicks consistent with the constraints~\cite{paperA,paperB}.
+From then on its evolution is non-linear and relativistic. The box holds the peak scale at its fourth
+harmonic, so every realization contains many peak-sized regions together with their surroundings.
+
+Black holes come from patches far in the tail, too rare to appear in any feasible number of random
+realizations. The randomness of a realization is a finite set of Gaussian amplitudes, drawn once, so the
+linear compaction $\nu$ of one patch, in units of its standard deviation, is an exactly Gaussian linear
+function of those amplitudes. We set $\nu$ to a chosen tail value, keep the part of the draw orthogonal to
+it~\cite{hoffmanribak}, and weight the realization by the known ratio of probabilities. Translating the
+conditioned patch over the box makes the weight exact and bounded (Appendix~\ref{app:sampling}). The
+parameters of the model and the simulations are in Table~\ref{tab:params}.
 
 %--------------------------------------------------------------------------------------------------
-\section{From the simulated slice to $\beta$}\label{sec:observable}
-% DESIGN section 2: zeta from chi, the compaction function C_l and its average, the thresholds.
-$\zeta = -\tfrac12\ln(\chi/\langle\chi\rangle)+\Delta N_{\rm bg}$, the compaction
-$\mathcal{C} = \tfrac23\left[1-(1+r\zeta')^2\right]$, its linear part $\Cl$ and average $\Cbar$;
-type I and II; thresholds from radiation-era simulations~\cite{escriva,typeII1,typeII2,geomorig,thr2023}
-\tbd{after K5, K6}; $\beta\to f_{\rm PBH}$ \tbd{after K7}. Derivations in Appendix~\ref{app:compaction}.
+\section{An exact separate-universe map, and what full general relativity adds}\label{sec:exact}
+
+\subsection{The map}
+
+In the inverted quadratic potential the field perturbation stays Gaussian, and the separate-universe
+approach gives the full curvature perturbation from its Gaussian part in closed form (Appendix~\ref{app:map}):
+\begin{equation}
+\zeta=-2\ln\!\left(1-\frac{\zeta_{\rm g}}{2}\right).
+\end{equation}
+The factor $1/2$ is the growth rate of the field velocity on the final attractor. Expanded in powers of
+$\zeta_{\rm g}$, the map gives the local non-Gaussianity parameters
+\begin{align}
+\fnl&=\frac{5}{12},\\
+g_{\rm NL}&=\frac{25}{108},\\
+\tau_{\rm NL}&=\frac14 .
+\end{align}
+The map diverges as the Gaussian part approaches two. Patches beyond that value never reach the final
+attractor: they are trapped regions, a separate channel of black-hole formation~\cite{bubbles1,bubbles2},
+and none appears at the amplitudes studied here. Below it the tail of $\zeta$ is heavier than Gaussian,
+which raises the abundance.
+
+\subsection{The bispectrum through the transition}
+
+The tree-level bispectrum, computed with the in-in formalism through the whole transition~\cite{maldacena,namjoo,caietal},
+is local in shape on every triangle of the box. It equals the separate-universe value plus a small
+shape-dependent part generated while the modes cross the first transition, which a separate-universe
+calculation started after that transition cannot see. At one loop, the power at every scale of the box
+shifts by $\sigma_\zeta^2/2$ plus a small convolution term, with no enhancement of the longest modes of
+the box~\cite{kristiano}. \tbd{Independent check of this subsection pending.}
+
+\subsection{Full general relativity}
+
+The simulations test the separate-universe approach where it is weakest: gradients, the shear and the
+momentum constraint act while the modes cross the transition. Pairing each realization with its own linear
+prediction on the same draws separates the two. The field perturbation on the simulation slice stays linear
+to well within the sampling noise after the transition, with its second-order part set at the exit from
+the braking phase. The curvature perturbation read from the same slice departs from its Gaussian part as
+the map predicts. \tbd{At reduced resolution; the conditioned ensembles at full resolution are queued.}
+
+In this model the first approximation of the standard chain survives. The tail of the curvature
+perturbation is the map of a Gaussian field, and full general relativity agrees with it. What numerical
+relativity can still change during inflation is the shape-dependent bispectrum \tbd{measured on the
+ensembles}; what it must decide is the collapse.
 
 %--------------------------------------------------------------------------------------------------
-\section{Rare-event sampling}\label{sec:sampling}
-% DESIGN section 3; validation I0 (phase A), I2 (V2), I3 (V3).
-Conditioning on the linear compaction $\nu$ of one patch, the translation-mixture weight and its
-proof; validation against the exact Gaussian tail (I2) and against one-patch stochastic $\delta N$
-(I3) down to \tbd{$10^{-12}$}. \tbd{text after phase A and V1-V3}
-% Settled by two independent readings (DESIGN section 14): with a sampling density g of bounded
-% support the estimator is exact for E_p[F ; S], S = "some patch centre has nu in supp g", and
-% E_q[w] = P_p(S), not 1; exact control identity E_q[w N_in] = N_x [Q(nu_lo) - Q(nu_hi)]. The nu
-% grid must contain the conditioning point and move by whole cells (half a cell off: +4 per cent).
-% The naive weight phi/g(nu_0) is biased low by orders of magnitude with a normal-looking n_eff:
-% worth one sentence and a figure panel (analysis/fig/fig_weights.png, middle).
-% Second route without a source change: exact strata by screening seeds (DESIGN 13.2).
+\section{Field theory against the exact tail}\label{sec:ladder}
+
+The exact map lets each order of field theory be judged against the right answer, in the way that
+post-Minkowskian orders are judged against numerical relativity for binary scattering~\cite{snowmassamp}.
+Two families of approximations exist. The first expands the probability distribution around a Gaussian:
+the Edgeworth series to first order in $\fnl$, and the series with $g_{\rm NL}$ and the one-loop power. The
+second expands the field: the quadratic map and the cubic map of $\zeta_{\rm g}$, and the full map.
+
+For the linear compaction averaged over the collapse scale, every approximation of the first family departs from
+the exact tail at a fraction of the collapse threshold, at every amplitude (Fig.~\ref{fig:ladder}). The
+quadratic map applied to the field follows the tail further and still falls short of the threshold. The
+cubic map reaches it at the largest amplitudes only. \tbd{Numerical-relativity points on the conditioned
+ensembles.}
+
+\begin{figure}[t]
+\centering
+\vspace{3em}\tbd{Figure 1: the ladder}\vspace{3em}
+\caption{Tail of the averaged linear compaction at the collapse scale, from each order of field theory and
+from numerical relativity, at two peak amplitudes. The vertical line marks the collapse threshold.
+\tbd{after the conditioned ensembles}}
+\label{fig:ladder}
+\end{figure}
+
+The abundance moves by orders of magnitude between orders (Fig.~\ref{fig:beta}). With the full map, the
+logarithm of the abundance falls linearly in the inverse peak amplitude, as for a Gaussian tail whose
+threshold has been lowered: the non-Gaussian tail lowers the amplitude needed for black-hole dark matter.
+The choice of collapse criterion moves that amplitude by as much again. \tbd{Independent check of this
+section pending.}
+
+\begin{figure}[t]
+\centering
+\vspace{3em}\tbd{Figure 2: abundance order by order}\vspace{3em}
+\caption{Mass fraction in black holes against the peak amplitude, order by order, with a fixed threshold on
+the averaged linear compaction. The horizontal line marks the abundance of black-hole dark matter.
+\tbd{figure to be redrawn to the figure rules}}
+\label{fig:beta}
+\end{figure}
 
 %--------------------------------------------------------------------------------------------------
-\section{Model and numerical set-up}\label{sec:setup}
-% DESIGN section 4 (models), 5 (numerics); D10 costs measured on Delta, 2026-12-04.
-Model M1 (``Case I'' of Refs.~\cite{caravano1,caravano3}): $\eta_H = 0\to3.5\to-0.5$ with smooth
-joins, amplitudes $P_{\max} = 2\times10^{-3}, 5\times10^{-3}, 10^{-2}$ (and $10^{-3}$), peak at the
-fourth harmonic of the box. Model M0 (inflection point of Ref.~\cite{paperB}) for validation only.
+\section{Collapse of realistic peaks}\label{sec:collapse}
 
-\paragraph*{Numerics and cost.} The simulations use AthenaK with the Z4c formulation on NVIDIA A100
-(40\,GB) cards of the NCSA Delta cluster, in double precision, with $64^3$-cell MeshBlocks, which
-are 7--9\% faster and use 30--34\% less card memory than $32^3$ blocks (Table~\ref{tab:cost}). A whole
-member of the inflection-point deck at $128^3$ cells costs about 100\,s on one A100, at $192^3$
-about 505\,s; at $256^3$ \tbd{about 26 min, measured to 600 cycles}. The card-parallel Z4c solver
-scales with an efficiency of 1.02 to eight cards of one node and 0.92 across two four-card nodes
-(weak scaling, $256^3$ cells per card), and independent members on the cards of a node run without
-measurable interference. \tbd{M1 deck costs; H200 numbers}
+\subsection{The averaged criterion on lattice peaks}
 
-\begin{table}[t]
-\caption{Throughput on one A100-40GB card, double precision (zone-cycles per second) and peak card
-memory. Runs: Appendix~\ref{app:ledger}.}\label{tab:cost}
+The threshold enters the abundance as strongly as the tail does. On the three-dimensional, non-Gaussian
+peaks of a realization, the non-linear averaged compaction of the located peaks stays close to the
+threshold value over the whole range of their linear amplitude, so the averaged criterion cannot tell the
+peaks that collapse from those that disperse. \tbd{Diagnosis and independent check pending.}
+
+\subsection{Collapse in full general relativity}
+
+We follow the peaks themselves. Shortly before the peak scale re-enters the Hubble radius, the curvature
+perturbation read at the end of inflation sets long-wavelength initial data for a radiation fluid coupled
+to the Einstein equations, with the constraints satisfied to the order of the gradient expansion. The whole
+periodic box is evolved, so each peak keeps its surroundings. Mesh refinement follows the collapsing region
+as the lapse falls, and each run ends when a horizon forms or the region disperses and the lapse returns to
+its background value. Spherical peaks of known threshold calibrate the method. \tbd{Collapse simulations
+and calibration pending.}
+
+\begin{figure}[t]
+\centering
+\vspace{3em}\tbd{Figure 3: a realistic peak collapsing}\vspace{3em}
+\caption{A peak from the conditioned ensemble collapsing in full general relativity, beside the spherical
+mean profile of the same amplitude. \tbd{after the collapse simulations}}
+\label{fig:collapse}
+\end{figure}
+
+%--------------------------------------------------------------------------------------------------
+\section{The abundance}\label{sec:abundance}
+
+\tbd{The weighted fraction of collapsing realizations against the peak amplitude; comparison with the
+orders of Sec.~\ref{sec:ladder} and with the spherical criteria; the amplitude for black-hole dark matter.}
+
+%--------------------------------------------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+
+The exactness of the separate-universe map rests on the dual exit of the model, which makes the potential
+quadratic through and after the transition. A potential that changes curvature during the transition
+breaks it, and there the simulations can differ from separate universes during inflation as well.
+\tbd{Second model.} The stochastic formalism used here is first order in the noise; quantities at second
+order depend on choices it leaves open. The power spectrum at the peak sets the scalar-induced
+gravitational waves that pulsar timing arrays and LISA target~\cite{sigwreview}. \tbd{Discussion after the
+results.}
+
+%--------------------------------------------------------------------------------------------------
+\section{Conclusions}\label{sec:conclusions}
+
+When an ultra-slow-roll phase ends on its dual attractor, the separate-universe map of the curvature
+perturbation is exact and full general relativity confirms it. The field stays linear through the
+transition, its non-Gaussianity is the map, and the tail is heavier than Gaussian. Perturbative expansions
+of the probability fail before the collapse threshold, so the abundance needs the map applied to the field.
+
+What remains uncertain is the collapse. \tbd{The threshold on realistic peaks and the abundance, after the
+collapse simulations.}
+
+\appendix
+
+%--------------------------------------------------------------------------------------------------
+\section{Numerical methods}\label{app:methods}
+
+\tbd{Stochastic sources in the Z4c equations; gauge; constraint monitoring; reading of the curvature
+perturbation from the final slice; the radiation fluid and the mesh refinement of the collapse runs.}
+
+\begin{table}[h]
+\caption{Parameters of the model and of the simulations.}\label{tab:params}
 \begin{ruledtabular}
-\begin{tabular}{lcc}
-Case & MeshBlock $64^3$ & MeshBlock $32^3$ \\
+\begin{tabular}{p{0.36\columnwidth}p{0.56\columnwidth}}
+Quantity & Value \\
 \hline
-Z4c, $128^3$ & $2.00\times10^7$, 3.0\,GB & $1.87\times10^7$, 4.4\,GB \\
-Z4c, $256^3$ & $2.16\times10^7$, 21.2\,GB & $2.01\times10^7$, 32.2\,GB \\
-Stochastic, $128^3$ & $1.64\times10^7$, 3.9\,GB & $1.51\times10^7$, 5.6\,GB \\
-Stochastic, $256^3$ & $1.79\times10^7$, 27.3\,GB & does not fit \\
+Hubble-flow history $\eta_H$ & $0\to 7/2\to -1/2$; transitions of width $1/2$ e-fold \\
+Peak amplitudes $P_{\max}$ & $10^{-3}$, $2\times10^{-3}$, $5\times10^{-3}$, $10^{-2}$, $1.5\times10^{-2}$, $2\times10^{-2}$ \\
+Box & four peak wavelengths across \\
+Cells & $128^3$ and $256^3$ \\
+Injected modes & up to a quarter of the cell number per side \\
+Slicing & geodesic, zero shift \\
+Final slice & \tbd{e-folds after the box scale left the Hubble radius} \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
-%--------------------------------------------------------------------------------------------------
-\section{Results}\label{sec:results}
-% P1, X1: p_coll(nu); profiles; type I/II; beta(M) at three amplitudes; ratio to delta N and to
-% Gaussian; where the difference arises (state at N_f against the map).
-\tbd{after P1 and X1}
+\section{Rare-event sampling and its exact weight}\label{app:sampling}
+\tbd{Conditioning on the linear compaction of one patch; the translation-mixture weight; exact strata from
+screened random draws; validation against exact Gaussian tails.}
 
-%--------------------------------------------------------------------------------------------------
-\section{Systematics}\label{sec:systematics}
-% DESIGN 6.5; P2, X2, X3.
-\tbd{after P2, X2, X3}
+\section{The separate-universe map of the model}\label{app:map}
+\tbd{Derivation of the map from the inverted quadratic potential; the coefficients; the trapped patches.}
 
-%--------------------------------------------------------------------------------------------------
-\section{Discussion}\label{sec:discussion}
-% The collapse threshold on realistic peaks against the spherical and slice criteria; trapped
-% regions~\cite{bubbles1,bubbles2}; the second model (potential not quadratic through the transition).
-\tbd{after X4}
-
-\appendix
-\section{The compaction function of the simulated slice}\label{app:compaction}
-% Derivations of DESIGN (2.3) and (2.5); reader tests Z0-Z2.
-\tbd{from phase A}
-
-\section{Variance of the estimator}\label{app:estimator}
-\tbd{from phase A}
-
-\section{Numerical ledger}\label{app:ledger}
-% One row per number in the text: the registered run (tracks/orch/runs/<id>/manifest.json on
-% branch delta/port or delta/prod) or the hand run named in tracks/orch/delta/JOURNAL.md.
-\begin{ruledtabular}
-\begin{tabular}{ll}
-Quantity & Run \\
-\hline
-Single-card throughput, Table~\ref{tab:cost} & orch-20261204-125502-b09c39b \\
-Member cost, inflection deck, $128^3$, $192^3$, $256^3$ & orch-20261204-130129-ec8232c \\
-Weak/strong scaling, 1--4 cards & hand run, journal entry 6 \\
-Weak/strong scaling, 8 cards one node & hand run, journal entry 14 \\
-Weak/strong scaling, two nodes & hand run, journal entry 17 \\
-Eight members at once on one node & orch-20261204-134321-8eaf18b \ldots\ -134350-91a3790 \\
-\end{tabular}
-\end{ruledtabular}
+\section{The compaction function on a lattice}\label{app:compaction}
+\tbd{Spherical averaging around lattice peaks; the radius of the maximum; type~I and type~II.}
 
 \bibliography{refs}
 \end{document}

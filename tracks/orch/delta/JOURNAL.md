@@ -998,3 +998,30 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
   336 plain members queued (39-41-ng-*). No member has run (no card). Added by me: the 64 members at 1.5e-2
   (41-ng-m1-s*-p1.5e-2, its deck and tables checked to exist); disk is not the limit (81 of 1000 GB).
   Second-agent check of its validation: owed before citing.
+
+## 2026-12-04 18:25 CST, entry 48: the PRX paper drafted with the user's paper-writing skill; stale git lock removed
+
+- The user: "use this paper-writing skill to write paper" (/u/hwang57/paper-writing-emri.skill, a zip of
+  SKILL.md, templates, sources and check_manuscript.py; unpacked to the job's tmp; the checker read before
+  use: it only runs latexmk). Procedure 10.1 for a new paper: WRITING_GUIDE.md and NOTATION.md one level
+  above note/ (journal PRX, readers, outline, allowed numbers, expert dictionary, project names the paper
+  never uses); notes/story.md with the story, the 300- and 1000-word versions; three reviewer agents
+  (first-year graduate students in cosmology, numerical relativity, PBH/GW phenomenology; Opus xhigh)
+  read the 1000-word version; their shared points and the revision are recorded in story.md section 4 (the
+  main one: say outright that the separate-universe step survives in this model and NR's job moves to the
+  collapse; state the sampling problem before the fix; equations displayed; terms defined once).
+- note/main.tex rewritten from the revision: abstract without symbols; introduction closing with one
+  sentence per section; model, curvature perturbation, compaction and threshold, numerical methods;
+  the exact map and what full GR adds (TH-1, TH-2 results, flagged "independent check pending"); field
+  theory against the exact tail; collapse of realistic peaks; abundance, figures and appendices as \tbd.
+  No run ids, machines, numbers outside the allowed list, or project names (skill 7.5, 7.7, 4.1); the
+  checker reports 0 of 23 checks; compiled (5 pages) and every page looked at; Table I rewrapped after the
+  first look. 24 references added from memory to refs.bib, each marked "to verify"; the bib header's
+  project notes removed. ledger.md and the note README moved out of note/ (skill 7.1).
+- The user (mid-turn): Fable only for high-intelligence thinking; Opus xhigh for normal jobs (monitoring,
+  scripts). Recorded in memory; reviewers ran on Opus xhigh. All Fable agents had stopped at the account's
+  5-hour limit (~13:19); resumed after the reset: C1, C2, collapse, criterion (the collapse line). Paused:
+  TH-1/TH-2 cross-checks, S6, M1, screen.
+- A stale .git/index.lock (empty, 13:19, no git process) had blocked every commit in the main checkout for
+  4.7 h; removed at 18:01. The harness's unfinished finish record of orch-20261204-185033-9297f26 (failed,
+  exit -15) committed on its behalf (12a94704e).
