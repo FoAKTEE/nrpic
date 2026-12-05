@@ -2,11 +2,232 @@
 \section{Measuring power spectrum, bispectrum and cumulants in the NR output}\label{sec:measure}
 \owner{estimator agent (branch delta/pbh-ng)}
 
-\emph{Task.} Estimators of Sec.~\ref{sec:obs} for the dumps of the code (reader of Track E for
-$\zeta$, $\chi$ for $\zeta_{\rm S}$, $\phi$ for $\delta\phi$), validated on synthetic Gaussian and
-local-$\fnl$ fields on the same lattice (bias and error of $\hat P$, $\hat B$, $\hat\fnl$ against
-input); the number of plain members per model and amplitude for an error $\sigma(\fnl)$ at the peak
-of 0.1 and 0.3; then the measurement on plain M0 and M1 members (run lists for the card workers),
-with figures looked at.
+Code: \texttt{tracks/orch/delta/pbh/ng/} (\texttt{estimators.py}, \texttt{ngreader.py},
+\texttt{synthetic.py}, \texttt{scripts/}, \texttt{tests/}); record of predictions and outcomes:
+\texttt{ng/JOURNAL.md}; numbers below carry their run ids (\texttt{tracks/orch/runs/}).
 
-\tbd{estimators, validation, member counts, measurements}
+\subsection{The three variables from a dump}\label{sec:measure-reader}
+A dump holds $\phi$, $\Pi$, $\chi$, $K$ per cell (layout NRSFDMP2, 67.1~MB at $128^3$). From it
+(\texttt{ngreader.py}):
+$\zeta_{\rm S}=-\tfrac12(\ln\chi-\langle\ln\chi\rangle)$, $\delta\phi=\phi-\langle\phi\rangle$, and
+$\zeta$ by the reader of Eq.~(\ref{eq:zeta}): per cell $y=-3\Pi/K$ and
+$\Delta N_{\rm bg}(\phi,y;\phi_e)$, the e-folds of the homogeneous Friedmann--Klein--Gordon system to
+$\phi=\phi_e$. The map is Track E's, unchanged (recorded copy \texttt{analysis/track\_e/}: fixed-step
+fourth-order Runge--Kutta in $N$ with a Newton last step, evaluated through the table along the box's
+own relation between $\phi$ and $y$, $4097\times7$ nodes). Added here: the tabulated potential of the M1
+decks (cubic Hermite interpolant of the table's $V$ and $V'$), and the end surface, $\phi_e$ = the
+lockstep background of the dump advanced to $N_*+N_{\rm end}$ with $N_{\rm end}=15$ (M0, Track E's
+choice) and $12$ (M1, the end surface of the one-patch reference of Sec.~\ref{sec:model}). For
+comparison only, the first-order reader $\zeta_1=\zeta_{\rm S}-(H/\Pi)\,\delta\phi$ with box means.
+$\delta\phi$ is quoted in the units of $\zeta$, as $\zeta_\phi\equiv-(H/\Pi)\,\delta\phi$, so that its
+$\fnl$ is comparable.
+
+\subsection{Estimators}\label{sec:measure-est}
+\paragraph*{Mode set and shells.} With $\tilde\zeta_{\bm n}=\Delta x^3\,\mathrm{FFT}[\zeta]$
+(Sec.~\ref{sec:conv}) only the band of the sources is measured: $|\bm n|^2\le64$ for the M0 deck (2108
+wave vectors), $|\bm n|^2\le1024$ for M1 at $128^3$ (the same shells on $256^3$ members). Shells:
+unit shells $b-\tfrac12\le|\bm n|<b+\tfrac12$, $b=1,\dots,8$ (M0: all; the last closed at the band edge);
+for M1 continued by $[8.5,10.5)$, $[10.5,12.5)$, $[12.5,16.5)$, $[16.5,20.5)$, $[20.5,25.5)$, $[25.5,32]$
+(14 shells). The spectrum is also kept per distinct $|\bm n|^2$, which is what the theory on the
+lattice is given on.
+
+\paragraph*{Power spectrum.} $\hat P(b)=\sum_{\bm n\in b}|\tilde\zeta_{\bm n}|^2/(L^3N_b)$ per member,
+mean and error of the mean over members.
+
+\paragraph*{Bispectrum.} For shells $b_1\le b_2\le b_3$,
+$\hat B=\sum\mathrm{Re}\,\tilde\zeta_{\bm n_1}\tilde\zeta_{\bm n_2}\tilde\zeta_{\bm n_3}/(L^3N_\triangle)$ over
+ordered triples $\bm n_i\in b_i$ with $\bm n_1+\bm n_2+\bm n_3=0$. With one filtered map per shell,
+$I_b(\vx)=\sum_{\bm n\in b}\tilde\zeta_{\bm n}\ee^{i\vk\cdot\vx}$ on a grid of $G$ points per side,
+$\sum_{\vx}I_{b_1}I_{b_2}I_{b_3}/G^3$ is the sum over triples closed modulo $G$; with $|n_i|\le m$ per axis and
+$G\ge3m+1$ only exactly closed triangles contribute, so the maps are built on a reduced grid ($G=30$ for
+$m=8$, $G=100$ for $m=32$) from the band's modes alone. $N_\triangle$ is the same sum with
+$\tilde\zeta\to1$. The estimator was checked against the enumeration of every triple on a $16^3$ box with
+$|\bm n|^2\le9$ (counts exact, sums to $10^{-9}$; \texttt{tests/test\_estimators.py}).
+
+\paragraph*{Triangle averages of a template.} The same sums with $\tilde\zeta\to$ a function of
+$|\bm n|^2$ give the exact average over the lattice triangles of a bin of any separable shape; so
+$\langle P_1P_2+{\rm perm}\rangle_\triangle$, $\langle P_1P_2P_3\rangle_\triangle$ and the equilateral
+template are evaluated with the spectrum per $|\bm n|^2$, without an effective-$k$ approximation.
+A shape given as a function of $(k_1,k_2,k_3)$ (the USR template of Sec.~\ref{sec:pt-ng}) is averaged
+by enumeration of the pairs of the band (M0: $4.4\times10^6$) or by sampled pairs (M1)
+(\texttt{BispecGrid.template\_average}).
+
+\paragraph*{$\fnl$ per bin and template amplitudes.}
+$\hat f_{\rm NL}(b_1,b_2,b_3)=\hat B/\big[\tfrac65\langle P_1P_2+P_2P_3+P_3P_1\rangle_\triangle\big]$
+(Eq.~\ref{eq:fnl}). For a Gaussian field (derivation: journal entry 2)
+\begin{equation}
+\mathrm{Var}\,\hat B=\frac{s\,L^3\langle P_1P_2P_3\rangle_\triangle}{N_\triangle},\qquad s=6,2,1
+\ \text{for three, two, no equal shells,}\label{eq:varB}
+\end{equation}
+and different bins are uncorrelated. The amplitude of a template $T$ (at unit amplitude) over a set
+$S$ of bins is the inverse-variance combination
+\begin{equation}
+\hat A_T=\frac{\sum_{b\in S}\hat B_bT_b/\mathrm{Var}_b}{\sum_{b\in S}T_b^2/\mathrm{Var}_b},\qquad
+\sigma_1(A_T)=\Big[\sum_{b\in S}T_b^2/\mathrm{Var}_b\Big]^{-1/2}\ \text{(one member, Gaussian)},\label{eq:amp}
+\end{equation}
+with the local template $T=\tfrac65(P_1P_2+{\rm perm})$ and the equilateral template
+$T=\tfrac{18}5[-(P_1P_2+{\rm perm})-2(P_1P_2P_3)^{2/3}+(P_1^{1/3}P_2^{2/3}P_3+5\ {\rm perm})]$
+\verify{Creminelli, Nicolis, Senatore, Tegmark, Zaldarriaga 2006: the factorisable equilateral
+template}; several templates are fitted jointly with the same weights. Named sets: ``peak'' = every
+bin whose three shells lie in $k_p/2\le k\le2k_p$ (this is what ``$\fnl$ at the peak'' means below);
+the single equilateral bin of the peak shell; squeezed ($k_2\ge3k_1$); folded ($k_3$ within half a
+shell of $k_1+k_2$); all bins. The error quoted for a measurement is the scatter of the per-member
+amplitudes over $\sqrt M$; the Gaussian $\sigma_1/\sqrt M$ is given beside it. Templates and weights
+use the ensemble-mean $\hat P$ of the same variable per $|\bm n|^2$.
+
+\paragraph*{Cumulants.} $S_3$, $S_4$ (Sec.~\ref{sec:conv}) from the box moments about the box mean,
+pooled over members; errors by the delete-one jackknife over members. For $\Cl$: the map
+$\sum_{\bm n}\tilde\zeta_{\bm n}G(k_{\bm n}r)\ee^{i\vk\cdot\vx}$ with $G(y)=\tfrac43yj_1(y)$
+(\texttt{analysis/compaction.py}) at $rk_p=2.44$ (the mean critical profile of the M1 build), $2.74$
+(the maximum of $G$, a monochromatic peak) and $3.2$ (the maximum of $\sigma[\Cl]$ of the M1 build).
+
+\subsection{Validation on synthetic fields with the box's mode set}\label{sec:measure-val}
+Fields: Gaussian $g$ with a given spectrum per $|\bm n|^2$ on the band and nothing outside
+(\texttt{synthetic.py}; white noise coloured in Fourier space), and
+$\zeta=g+\tfrac35\fnl(g^2-\langle g^2\rangle)$ from the same $g$ for $\fnl=0$, $5/12$ (the value of the
+one-patch map of M1, $\zeta=-2\ln(1-\zeta_G/2)$, Sec.~\ref{sec:model}) and $5/2$. Cases, 256 members at
+$128^3$ each, predictions written before the runs (journal entries 3, 6): the M1 tree-level shell
+factors at $P_{\max}=10^{-2}$ and $10^{-3}$ (runs orch-20261204-160520-fa5092b, -161550-5ccdeb0; summaries
+-162318-d10e2f2, -172333-46dd119), and a stand-in for the M0 band, $|\bm n|\le8$ with
+$\Pz=2\times10^{-3}(|\bm n|/8)^4$ (-161246-14acede, -162442-75cb3ef; second seed set -172221-5c03700).
+Figure~\ref{fig:ng-validate}.
+
+\begin{table}[h]
+\caption{Synthetic validation, M1 spectrum at $P_{\max}=10^{-2}$, 256 members: mean $\pm$ error of the
+mean of the local amplitude, Eq.~(\ref{eq:amp}), with the input spectrum; in brackets the member scatter
+and the Gaussian $\sigma_1$.}\label{tab:ng-val}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+input $\fnl$ & all 314 bins & 53 peak bins & equilateral bin at $k_p$ \\
+\hline
+0 & $-0.0002\pm0.0008$ (0.0124; 0.0126) & $-0.002\pm0.011$ (0.172; 0.168) & $-0.08\pm0.16$ (2.48; 2.56) \\
+$5/12$ & $0.4186\pm0.0014$ (0.0231; 0.0126) & $0.418\pm0.011$ (0.182; 0.168) & $0.33\pm0.16$ (2.51; 2.56) \\
+$5/2$ & $2.706\pm0.009$ (0.141; 0.0126) & $2.619\pm0.027$ (0.426; 0.168) & $2.43\pm0.18$ (2.90; 2.56) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{itemize}
+\item $\hat P$: for Gaussian fields the ratio to the input is within $[0.997,1.013]$ in every shell
+  (largest deviation 3.1 standard errors in 14 shells; scatter over $\sqrt{2/N_b}$ between 0.93 and 1.11).
+  For the local fields the measured spectrum is $P+2(\tfrac35\fnl)^2(P\ast P)$: an excess of 0.2 to 0.5 per
+  cent at $\fnl=5/12$ and of 3 (at $|\bm n|=1$) to 17 per cent (above the peak) at $\fnl=5/2$,
+  $P_{\max}=10^{-2}$.
+\item $\hat B$, Gaussian: bin means consistent with zero (rms pull 1.02 and 1.00); the variance over
+  Eq.~(\ref{eq:varB}) is $1.009$ on average over the 314 bins of M1 and $1.027$ over the 98 of the M0
+  band, every bin within $[0.74,1.31]$ (expected scatter of one bin: 0.089); rms correlation between
+  bins $0.0624$ against $1/\sqrt{255}=0.0626$.
+\item $\hat f_{\rm NL}$: no bias at $\fnl=0$ and $5/12$ in any selection (largest 1.3 standard errors,
+  Table~\ref{tab:ng-val}; at $10^{-3}$: $0.4173\pm0.0028$ over all bins, $0.414\pm0.034$ over the peak
+  bins). At $\fnl=5/2$, $P_{\max}=10^{-2}$ the amplitude is 5 to 8 per cent above the input, the size of the
+  $O(\fnl^3P^3)$ terms of the local model; at $10^{-3}$ it is $2.527\pm0.008$.
+\item Variance beyond Gaussian: the peak-bins amplitude scatters by $1.09\,\sigma_1$ at $\fnl=5/12$ and
+  $2.5\,\sigma_1$ at $5/2$; the all-bins amplitude, which is carried by squeezed bins that share a few long
+  modes, by $1.84\,\sigma_1$ and $11\,\sigma_1$ (a prediction of mine refuted: I expected at most 1.15 at
+  $5/12$). Errors below are therefore the member scatter, and the member counts use the peak bins with
+  a factor 1.2.
+\item Which spectrum normalises: with the measured ensemble $\hat P$ in place of the input the
+  amplitude at $\fnl=5/12$ is $0.4147\pm0.0014$ (all) and $0.413\pm0.011$ (peak); unchanged at $\fnl=0$.
+  This is the loop term in the spectrum above, not noise: $\fnl$ \emph{defined} by Eq.~(\ref{eq:fnl})
+  with the field's own spectrum is below the parameter of the local map by about one per cent at
+  $5/12$ and 12 to 20 per cent at $5/2$. The NR numbers use the measured spectrum; a theory curve
+  compared with them has to be normalised by the theory's own spectrum at the same order.
+\item Binning: $\sigma_1$ of the binned local amplitude over the unbinned Fisher value is 1.018 (M1)
+  and 1.001 (M0 band).
+\item Cumulants of $\zeta$ ($10^{-2}$): $S_3=0.003\pm0.022$, $1.498\pm0.022$, $8.090\pm0.027$ against the
+  exact $0$, $1.4955$, $8.097$; $S_4=0.03\pm0.21$, $2.99\pm0.28$, $88.1\pm1.1$ against $0$, $2.98$, $88.5$.
+  $\Cl$ at $rk_p=2.44$, $2.74$, $3.2$, $\fnl=5/12$: $S_3=0.578\pm0.020$, $0.500\pm0.021$, $0.414\pm0.023$
+  against the tree-level triangle sum $0.606$, $0.520$, $0.413$; at $\fnl=5/2$ the measured values are 11
+  to 12 per cent below tree level. (The tree sum must keep the third side of the triangle outside the
+  band, since $g^2$ has modes to twice the band edge and the kernel passes them; my first version did
+  not and was wrong by a factor 3 on the rising M0-like spectrum, journal entry 6.)
+\item One fluctuation followed up: on the M0 band the Gaussian fields of the first seed set gave a
+  local amplitude $0.21\pm0.08$ over the peak bins (2.7 standard errors) with the same excess in $S_3$;
+  a second set of 256 members with new seeds gave $0.005\pm0.074$ and $S_3=-0.02\pm0.09$ (the prediction ``it was the draw'' was written before that run), and $0.423\pm0.075$, $S_3=1.48\pm0.09$ at $\fnl=5/12$.
+\end{itemize}
+
+\begin{figure}[h]
+\includegraphics[width=0.8\textwidth]{../ng/fig/fig_validate_m1_1e-2.png}
+\caption{Synthetic validation with the M1 mode set at $P_{\max}=10^{-2}$ (256 members). Top left: $\hat P$
+over the input per shell. Top right: variance of $\hat B$ of Gaussian fields over
+Eq.~(\ref{eq:varB}) against the number of triangles of the bin; grey band: $\pm3$ expected scatters. Bottom
+left: $\hat f_{\rm NL}$ per bin (bins with small error) and the inputs (dashed). Bottom right: the
+per-member local amplitude over the peak bins minus the input, and the Gaussian of width $\sigma_1$.}
+\label{fig:ng-validate}
+\end{figure}
+
+\subsection{Member counts for a given error of $\fnl$}\label{sec:measure-counts}
+From Eq.~(\ref{eq:amp}) with the M1 tree-level spectrum (run orch-20261204-161323-20e4db6);
+$\sigma_1\propto P_{\max}^{-1/2}$ at fixed shape (ratio $10^{-3}$ to $10^{-2}$: 3.164). Members
+$M=\lceil1.2\,(\sigma_1/\sigma)^2\rceil$; card-hours at the measured 0.022 per $128^3$ member (79~s; the
+brief's 100~s gives 0.028) and 0.47 per $256^3$ member.
+
+\begin{table}[h]
+\caption{One-member Gaussian error of $\fnl^{\rm local}$ for M1 (peak at $n_p=4$) and plain members for
+$\sigma(\fnl)=0.1$ and $0.3$ over the peak bins.}\label{tab:ng-counts}
+\begin{ruledtabular}
+\begin{tabular}{lllllll}
+$P_{\max}$ & $\sigma_1$ peak bins & with equil.\ marginalised & equil.\ bin at $k_p$ & all bins $128^3$ / $256^3$ &
+$M(0.1)$ / $M(0.3)$ & card-h $128^3$ ($256^3$) for 0.1 \\
+\hline
+$10^{-3}$ & 0.531 & 1.014 & 8.08 & 0.0398 / 0.0135 & 34 / 4 & 0.75 (16.0) \\
+$2\times10^{-3}$ & 0.375 & 0.718 & 5.72 & 0.0281 / 0.0096 & 17 / 2 & 0.37 (8.0) \\
+$5\times10^{-3}$ & 0.237 & 0.454 & 3.62 & 0.0178 / 0.0060 & 7 / 1 & 0.15 (3.3) \\
+$10^{-2}$ & 0.168 & 0.321 & 2.56 & 0.0126 / 0.0043 & 4 / 1 & 0.09 (1.9) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The error over the peak bins is the same on a $256^3$ member (same box and shells; equal to four
+digits), which costs 21 times more: for $\fnl$ at the peak the members are $128^3$. The single
+equilateral bin of the peak shell would need 7843, 3922, 1569, 785 members for 0.1 and is not a
+target. If the equilateral amplitude is fitted jointly the local error grows by 1.91 (3.65 times the
+members: 124, 62, 25, 13). The all-bins error is not usable as it stands (non-Gaussian variance,
+Sec.~\ref{sec:measure-val}). M0 (band $|\bm n|\le8$, rising spectrum): for the stand-in spectrum of Sec.~\ref{sec:measure-val} $\sigma_1=0.99$ over all 98 bins and $1.22$ over the bins of the upper shells; \tbd{the count for M0 with its measured spectrum, after the M0 members have run}.
+The plain ensemble that was run is 64 members per amplitude (the brute-force bulk of the M1 agent,
+shared): expected $\sigma(\fnl^{\rm local})=0.073$, $0.051$, $0.032$, $0.023$ over the peak bins, and $0.14$,
+$0.10$, $0.062$, $0.044$ with the equilateral amplitude marginalised.
+
+\subsection{Plain members: run lists and the state of the measurement}\label{sec:measure-nr}
+\paragraph*{Run lists (card queue, one registered run per member, each with its own seed).}
+\begin{itemize}
+\item M0: 16 members of \texttt{problems/scalar/usr\_stochastic\_draws.athinput} at $128^3$, MeshBlocks
+  $64^3$, seeds 20270101--20270116, lean dumps (\texttt{dump\_vars=phi,Pi,chi,K}) every $0.75/H_*$ (15
+  dumps, 1.0~GB per member); tasks \texttt{40-ng-m0-s<seed>}.
+\item M1: 64 members per amplitude at $128^3$ with the decks of Sec.~\ref{sec:model},
+  $P_{\max}=10^{-3}$, $2\times10^{-3}$, $5\times10^{-3}$, $10^{-2}$, $2\times10^{-2}$, the same seeds
+  20270201--20270264 at every amplitude (paired draws: differences between amplitudes carry no sample
+  variance; the ensembles are not independent of each other), 8 dumps (0.54~GB) per member; tasks
+  \texttt{41-ng-m1-s<seed>-p<tag>}, the first 16 seeds at $2\times10^{-2}$ ahead of everything as
+  \texttt{39-ng-m1-s<seed>-p2e-2}.
+\item Budget: 336 members, 7.5 card-hours, 188~GB of dumps (limits: 64 card-hours, 200~GB).
+  $1.5\times10^{-2}$ is not enqueued (it would pass the disk limit).
+\end{itemize}
+\paragraph*{State on 2026-12-04, 12:40 CST.} \tbd{No member has run.} No card has been available since
+the tasks were enqueued at 09:13 (A100 batch start projected for 2026-12-21; the interactive lane's
+projected start moved from 12:33 to 14:14 during the morning). The 336 tasks wait in the queue; the
+reduction, measurement and figure steps are scripted (\texttt{ng/scripts/after\_cards.sh}: reader and
+estimator inputs per member, 64~s per member on one core as timed on an existing M1 member; ensemble
+numbers; Figure~1 left) and were exercised end to end on that member, whose numbers are not used.
+
+\paragraph*{Predictions on record before any member is read} (journal entry 7). M1: $\Pz$ of $\zeta$
+within $\max(3\ \text{s.e.},3\%)$ of the tree-level shell factors in every shell, including the lowest;
+$\fnl^{\rm local}$ of $\zeta$ over the peak bins in $[0.30,0.55]$ at each amplitude ($5/12$ from the
+one-patch map) with a paired difference between $10^{-3}$ and $10^{-2}$ below 0.1; $S_3[\zeta]\in[1.2,1.8]$,
+$S_4[\zeta]\in[3,7]$ at $10^{-2}$; $S_3[\Cl]$ at $rk_p=2.74$ at the tree value 0.52; the first-order reader
+$\zeta_1$ with a skewness several times smaller than $\zeta$; freezing between $N_f-1.02$ and $N_f$ below
+$10^{-2}$ of the rms. No numerical prediction for $\zeta_{\rm S}$ and $\zeta_\phi$, which are
+separately gauge dependent on the synchronous slice. M0: spectrum against the code's own mode
+record at the last dump within 3 standard errors per shell; $\fnl^{\rm local}\in[0,2.5]$ with an error
+of 0.1 to 0.6 from 16 members.
+
+\tbd{measured $\Pz$, $\fnl$ (per bin and templates), $S_3$, $S_4$ of $\zeta$, $\zeta_{\rm S}$, $\delta\phi$
+with ensemble errors; the NR side of the left panel of Fig.~1 (\texttt{ng/fig/fig1\_left\_nr}); the USR
+template amplitude once Sec.~\ref{sec:pt-ng} provides the shape}
+
+\paragraph*{What this section needs from the other sections.} From Sec.~\ref{sec:pt-linear} (TH-1): the
+linear spectra of $\zeta_{\rm S}$ and $\delta\phi$ on the synchronous slice per $|\bm n|^2$ at the dump
+times (the same lattice modes, $L=2\pi$), to set beside $\Pz(k,N)$. From Sec.~\ref{sec:pt-ng} (TH-2):
+the tree-level bispectrum of $\zeta$ at $N_f$ as a function of $(k_1,k_2,k_3)$ in box units for each
+amplitude, or $\fnl(k_1,k_2,k_3)$ with its own tree-level spectrum, to be averaged over the lattice
+triangles of the bins; and the tree-level $S_3$, $S_4$ of $\zeta$ and of $\Cl$ on the band.

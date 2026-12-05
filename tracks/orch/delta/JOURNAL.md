@@ -943,3 +943,85 @@ of decisions 0087, 0088 and 0089. No run id, number or outcome changed.
 - Actions: C2 core-role agent started now (adaptive refinement onto the collapsing region, z4c_amr), not
   after F6; C1 and C2 card tasks get queue priority 12 (ahead of everything); the collapse agent plans the
   pilot from the screened members; the M1 agent builds the sharp-family model at low priority.
+
+## 2026-12-04 12:32 CST, entry 45: the collapse line staffed; queue re-measured
+
+- Collapse agent (delta/pbh-collapse 1008fc775, merged feb0c2804): NRCOSMO2 writer and reader (round trip
+  bit for bit), F2/F3 files, transfer tables for both lapses (two derivations agree to 3.7e-7), F6 data
+  (C_m = 0.587 and 0.391, root 64^3 and 256^3 files), proposed F6 deck (one A100 card-hour per run,
+  estimate). Three corrections relayed to C1: 19 arrays not 20; F3's zeta clause becomes "phi follows the
+  table"; C1.2 accepts a file mesh 2^p x root (root 64^3 data are 2.4e-2 off in the Hamiltonian above
+  threshold: enough for F6's yes/no, not for a 1 per cent threshold). Failed predictions recorded by it
+  (file size; root data above threshold; 256^3 on the finest level 5.6e-3 against 1e-3).
+- Started: C2 core-role agent (delta/core-c2: <z4c_amr> method = lapse_ratio with hysteresis, ordered box
+  mean, z4c_amr.* only). Collapse agent: V2 spherical validation plan to 1 per cent, the NR member ->
+  NRCOSMO2 path (whole periodic box, environment included), the pilot specification. M1 agent: second model
+  scoped before any build (low priority, processors). Criterion agent (entry 43) supplies the peaks.
+  Collapse-path card tasks take prefix 12-.
+- Queue re-measured 2026-12-04 12:32 (--test-only): gpuA100x4 1 or 4 cards, 2-4 h -> 2026-12-21
+  (4443 pending); gpuA100x8 2 cards 4 h -> 2026-12-11; gpuH200x8 1 card 2 h -> 2027-01-06. Interactive
+  A100 lane 24977995 still pending (since 09:14); three batch gpuA100x4 jobs 24972856-59 pending. No card
+  has run since 08:47. Unchanged plan: hold the interactive submissions; the preempt partitions remain
+  the user's decision.
+
+## 2026-12-04 12:37 CST, entry 46: P-v14 HOLDS on processors; processor default moved to v14
+
+- Run orch-20261204-182123-eaa6a8c (completed, exit 0; 36 files checksummed): serial processor builds v13
+  (c66b210fcf8c933f) and v14 (0ff1d963c250c97d), the multi-rank option absent. adm_mass_puncture 6 of 6 files
+  identical (history, mass, four restart files); sr_stochastic_draws, 8 cycles, run from its own directory,
+  4 of 4 identical (dump, modes, both histories); M1 deck P_max = 1e-2 at 128^3, 2 cycles, 4 of 4 identical.
+  Prediction P-v14 (entry 40): HOLDS.
+- Deviation from entry 40, stated: that entry moved both defaults on this result, but the check ran the
+  processor builds only. NRPIC_CPU_EXE moves to v14 now (harness/env/machines/delta.sh, a commit of its
+  own); NRPIC_GPU_EXE stays at v13 until the same three decks agree byte for byte between the v13 and v14
+  card builds: queue task 13-port-p-v14-card, same prediction (identical). The production member script
+  run_member.sh uses its own ATHENA_GPU default (v13) and is unaffected either way.
+- Builds: gpu_mpi_v14 linked (12:34). cpu_mpi_v14 failed at link: scalar_field_noise.cpp.o had been
+  truncated when the lane ended at 12:17 (file(1) says "data"). My own build artefact, deleted; rebuild
+  started. CPU batch re-measured: cpu partition 1 node, 4-12 h -> 2026-12-07/08; the interactive
+  processor lane stays the only processor resource today, shared by all agents.
+
+## 2026-12-04 12:50 CST, entry 47: TeX installed (user's permission); both papers compile; estimator merged
+
+- The user: "feel free to install a tex yourself". TeX Live 2026 (scheme-basic + collection-latexrecommended,
+  collection-fontsrecommended, revtex, natbib, latexmk), official installer from CTAN (sha512 OK), under
+  /projects/bfvt/hwang57/tex/texlive (327 MB), installed on the processor lane; my download directory deleted.
+  Page renderer: PyMuPDF in a separate venv /projects/bfvt/hwang57/envs/pdftools (the project .venv untouched).
+- tracks/orch/delta/pbh/build_papers.sh compiles note/ and techpaper/ into <paper>/build/ (ignored). Fixes: a
+  double subscript in section 05 (\Cbar_{,g} -> \bar{\mathcal C}_{{\rm l},g}; TH-2's file, one token);
+  techpaper \bibliography{refs} with BIBINPUTS on ../note (bibtex refuses ../ paths). Both compile with no
+  undefined reference or citation: note 2 pages, techpaper 35. Pages looked at: note p1, techpaper p1-2; the
+  status table overflowed the margin, rewritten with wrapped columns and brought up to date; the note's
+  introduction no longer says the collapse is not computed.
+- Estimator agent (delta/pbh-ng 34cc8fff9, merged 44b61a94b): estimators validated on synthetic fields (no
+  bias at f_NL = 0, 5/12; member scatter used for errors; counts: 4 members give sigma(f_NL) = 0.1 at 1e-2);
+  336 plain members queued (39-41-ng-*). No member has run (no card). Added by me: the 64 members at 1.5e-2
+  (41-ng-m1-s*-p1.5e-2, its deck and tables checked to exist); disk is not the limit (81 of 1000 GB).
+  Second-agent check of its validation: owed before citing.
+
+## 2026-12-04 18:25 CST, entry 48: the PRX paper drafted with the user's paper-writing skill; stale git lock removed
+
+- The user: "use this paper-writing skill to write paper" (/u/hwang57/paper-writing-emri.skill, a zip of
+  SKILL.md, templates, sources and check_manuscript.py; unpacked to the job's tmp; the checker read before
+  use: it only runs latexmk). Procedure 10.1 for a new paper: WRITING_GUIDE.md and NOTATION.md one level
+  above note/ (journal PRX, readers, outline, allowed numbers, expert dictionary, project names the paper
+  never uses); notes/story.md with the story, the 300- and 1000-word versions; three reviewer agents
+  (first-year graduate students in cosmology, numerical relativity, PBH/GW phenomenology; Opus xhigh)
+  read the 1000-word version; their shared points and the revision are recorded in story.md section 4 (the
+  main one: say outright that the separate-universe step survives in this model and NR's job moves to the
+  collapse; state the sampling problem before the fix; equations displayed; terms defined once).
+- note/main.tex rewritten from the revision: abstract without symbols; introduction closing with one
+  sentence per section; model, curvature perturbation, compaction and threshold, numerical methods;
+  the exact map and what full GR adds (TH-1, TH-2 results, flagged "independent check pending"); field
+  theory against the exact tail; collapse of realistic peaks; abundance, figures and appendices as \tbd.
+  No run ids, machines, numbers outside the allowed list, or project names (skill 7.5, 7.7, 4.1); the
+  checker reports 0 of 23 checks; compiled (5 pages) and every page looked at; Table I rewrapped after the
+  first look. 24 references added from memory to refs.bib, each marked "to verify"; the bib header's
+  project notes removed. ledger.md and the note README moved out of note/ (skill 7.1).
+- The user (mid-turn): Fable only for high-intelligence thinking; Opus xhigh for normal jobs (monitoring,
+  scripts). Recorded in memory; reviewers ran on Opus xhigh. All Fable agents had stopped at the account's
+  5-hour limit (~13:19); resumed after the reset: C1, C2, collapse, criterion (the collapse line). Paused:
+  TH-1/TH-2 cross-checks, S6, M1, screen.
+- A stale .git/index.lock (empty, 13:19, no git process) had blocked every commit in the main checkout for
+  4.7 h; removed at 18:01. The harness's unfinished finish record of orch-20261204-185033-9297f26 (failed,
+  exit -15) committed on its behalf (12a94704e).

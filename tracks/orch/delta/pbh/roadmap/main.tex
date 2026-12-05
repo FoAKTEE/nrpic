@@ -1,0 +1,39 @@
+\documentclass[aps,prd,onecolumn,superscriptaddress,nofootinbib,floatfix,notitlepage]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,bm,longtable}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+\newcommand{\verify}[1]{\textcolor{orange}{[verify: #1]}}
+\newcommand{\owner}[1]{\noindent\textcolor{gray}{\small Owner: #1.}\par}
+\newcommand{\Mpl}{M_{\rm Pl}}
+\newcommand{\Pz}{\mathcal{P}_\zeta}
+\newcommand{\Cl}{\mathcal{C}_{\rm l}}
+\newcommand{\Cbar}{\bar{\mathcal{C}}_{\rm l}}
+\newcommand{\fnl}{f_{\rm NL}}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+\title{Primordial black holes from inflation in full general relativity:\\ a roadmap of the formalism, with derivations}
+\author{\tbd{authors}}
+\date{\today}
+\begin{abstract}
+Working note. It collects, with derivations, the formalism needed to compute the abundance of primordial
+black holes from a single-field model of inflation in full general relativity: stochastic inflation in
+general relativity as far as it has been developed, the curvature perturbation beyond separate universes,
+non-Gaussianity through ultra-slow roll, lattice and numerical-relativity simulations of inflation, the
+compaction function and the collapse threshold in three dimensions, long-wavelength initial data for the
+radiation era, collapse simulations, and the abundance. For each piece it states what the literature has
+achieved, what it has not, and what this program must build, in order.
+\end{abstract}
+\maketitle
+\tableofcontents
+\input{sections/00-scope}
+\input{sections/01-sigr-formalism}
+\input{sections/02-sigr-achieved}
+\input{sections/03-beyond-separate-universe}
+\input{sections/04-usr-nongaussianity}
+\input{sections/05-lattice-nr-inflation}
+\input{sections/06-compaction-threshold}
+\input{sections/07-collapse-nr}
+\input{sections/08-abundance-gw}
+\input{sections/09-roadmap}
+\bibliography{refs-sigr,refs-inflation,refs-collapse,refs-orch}
+\end{document}
