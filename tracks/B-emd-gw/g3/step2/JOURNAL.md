@@ -448,3 +448,22 @@ at a = 64, 81, 100, 121, 132) within 2 sqrt(N) + 2.
   itself is not resolved at four halos).
 The routine replaces the scan per halo only; the friends-of-friends step is unchanged. K3 on M8 started
 08:10 PST with it (B-20261205-161002-ff96350, 2 workers, background).
+
+## 2026-12-05 09:08 PST: K3 on M8, first try with the sort-once routine (B-20261205-161002-ff96350): four catalogues computed, the fifth lost; stopped; prediction for the second try
+
+Outcome: four of five catalogues ended (2152, 1472, 3160, 3011 groups of >= 100 particles; FoF 488, 410,
+613, 1058 s; the loop after the sort 10, 42, 11, 16 s). At about 08:52 one of the two pool workers
+disappeared and the pool started a fresh one; the task it held was lost and `pool.map` waited for ever
+(both workers idle: futex and pipe waits at 09:05). No catalogue was written: analyze_gr writes its
+JSON only at the end. Stopped 09:05 (`nrpic-run stop`), closed as stopped. Cause NOT named: the
+kernel log is not readable here; a memory kill is possible (worker RSS 17-29 GB, 104 GB free at 08:26
+with other users' jobs) [JUDGEMENT, untested]. My cost prediction of 08:06 (FoF 10-25 min, loop a few
+minutes, five catalogues 40-90 min on 2 workers) HELD for the four that ended (FoF 7-18 min, loop
+under a minute); "refuted if one catalogue takes over 60 min" not reached. Batch 72's judgement (the
+per-halo scan was the cost) is only partly right: the FoF step alone takes 7-18 min per catalogue.
+
+Second try (now): two streams of one process each, every catalogue its own invocation with its own
+output directory (t14 t18 t21 | t16 t20), so a lost worker loses one time only and every finished
+catalogue is on disk. Prediction [JUDGEMENT]: each catalogue 8-20 min, both streams end within 60 min;
+refuted (memory as the cause becomes likely) if a stream dies again. K3 itself stands as written
+(population/JOURNAL 2026-11-27 19:02); read with `k3_judge.py` over the five directories.

@@ -97,3 +97,18 @@ column names the measurement that decides. Sources: `scope/SCOPE.md` section 8,
   read the run's outputs while it hashes (they no longer change).
 - R47 (new): cold memory-mapped reads of 256^3 dumps ran at about 1.3 MB/s per process (first M8
   reader, stopped); sequential reads first (read_m8.py --final) brought 87 dumps to 33 min.
+
+## Batch 77 (2026-12-05)
+- R29 update: the catalogue routine that sorts labels once (`g3/step2/scripts/halo_sorted.py`, identical
+  catalogue to the bit on a planted test, B-20261205-160651-2cb5752) runs M8's friends-of-friends at
+  410-613 s per catalogue on 2^27 particles with 10-42 s for 1472-3160 groups (B-20261205-161002-ff96350).
+  The per-halo scan was not the only cost: the FoF step alone is 7-10 min; batch 72's stop at 38 min had
+  slow cold reads beside it. K3 is read with it (journal 2026-12-05).
+- R46 update: the PM leg's close read 113 GB in 24 min (about 78 MB/s) while M8's K3 read beside it;
+  M8's close (0.93 TB) ended by itself (commit 90c67a4fa). Detached closes work; nothing is open.
+- R48 (new, Delta, decision 0087): M8-class members (39.6 GiB, M8 B-20261201-143118-79d4c7a) do not
+  fit a 40 GB A100; an A40 holds them but its double-precision rate is far below an A100's [TO VERIFY
+  on Delta, D10]; a 512^3 member needs 240-310 GiB [ESTIMATE, DELTA_RUNS.md] on 8-16 cards, and the
+  population deck has never run on several ranks. Response: `DELTA_RUNS.md` names the card per member;
+  a two-rank processor test of `pop_gr_run` at 64^3 before any multi-card member; measure the first
+  segment of F256 before choosing A100 or A40.

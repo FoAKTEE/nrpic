@@ -5,7 +5,9 @@ B-20261126-221911-a0531db), within 2 sqrt(N) + 2 with N the q0060 count, at a = 
 The 128^3 equal-mass catalogue of the same gauge (B-20261126-022407-87e8803, GM3's base) is drawn
 beside it: K3's refutation is the 8-per-cell count rising past the band toward the 128^3 counts.
 
-    python3 k3_judge.py OUT M8_CATALOGUE_DIR
+    python3 k3_judge.py OUT M8_CATALOGUE_DIR [M8_CATALOGUE_DIR ...]
+
+Several directories (one catalogue time each, batch 77's second K3 run) are merged by time.
 """
 import json
 import os
@@ -28,11 +30,14 @@ B128 = f"{S}/B-20261126-022407-87e8803/analysis_gr_gd.json"
 EPOCHS = (64.0, 81.0, 100.0, 121.0, 132.25)
 
 
-def counts(path):
-    r = json.load(open(path))
-    if isinstance(r, list):
-        r = r[0]
-    return {round(c["a"], 2): c for c in r["halos"]}
+def counts(*paths):
+    out = {}
+    for path in paths:
+        r = json.load(open(path))
+        if isinstance(r, list):
+            r = r[0]
+        out.update({round(c["a"], 2): c for c in r["halos"]})
+    return out
 
 
 def near(d, a):
@@ -41,14 +46,19 @@ def near(d, a):
 
 
 def main():
-    out, m8dir = sys.argv[1], sys.argv[2]
+    out, m8dirs = sys.argv[1], sys.argv[2:]
     os.makedirs(out, exist_ok=True)
-    m8 = counts(os.path.join(m8dir, "analysis_gr_m8.json"))
+    m8files = [os.path.join(d, "analysis_gr_m8.json") for d in m8dirs
+               if os.path.exists(os.path.join(d, "analysis_gr_m8.json"))]
+    m8 = counts(*m8files)
     q60 = counts(Q60)
     b128 = counts(B128) if os.path.exists(B128) else {}
     rows = []
     for a in EPOCHS:
         cm, cq = near(m8, a), near(q60, a)
+        if cm is None:
+            print("no M8 catalogue at a =", a, flush=True)
+            continue
         cb = near(b128, a) if b128 else None
         n_q = cq["n_halos_common"]
         band = 2*np.sqrt(n_q) + 2
@@ -65,7 +75,7 @@ def main():
                "rises_past_band_toward_128": [r["a"] for r in rows if r["n_128"] is not None
                                               and r["diff"] > r["band"] and r["n_128"] > r["n_q0060"]]}
     print("verdict", json.dumps(verdict), flush=True)
-    json.dump({"rows": rows, "verdict": verdict, "inputs": [os.path.join(m8dir, "analysis_gr_m8.json"), Q60, B128]},
+    json.dump({"rows": rows, "verdict": verdict, "inputs": m8files + [Q60, B128]},
               open(os.path.join(out, "k3.json"), "w"), indent=1)
     fs.use_style()
     fig, ax = plt.subplots(1, 2, figsize=(10, 4.2))
