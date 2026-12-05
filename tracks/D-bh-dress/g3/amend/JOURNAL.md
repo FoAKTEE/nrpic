@@ -709,3 +709,59 @@ and the gauge differences are re-read on A48). Reproduction: where the run has i
 the A16 probe agrees with it within 5e-6.
 R3 (the same at 200 M on g3g8e1.00009, g3g12ue1.00013, g3g8.00016, g3g12u.00013: twelve probes, about 1.5 hours on 6
 cores) is NOT run in this session (time); it follows only if R2 or the r reading leaves the finder open.
+
+## Entry 24 (2026-12-05 08:29 PST, lead of batch 77): outcomes of G-8-16N (q0159), G-12u-e1 (q0161) and R2 at M/8
+
+Closed by `nrpic-run finish` before any read: G-8-16N D-20261203-023747-73b83c7 (196 files, 27.32 GB, 5.1292
+card-hours by sacct over 7 jobs); G-12u-e1 D-20261203-222421-27e4f97 (226 files, 43.79 GB, 8.4261 card-hours over 11
+jobs). Read with `tools/g4r_read.py` (entry 23), run D-20261205-162620-187076f (`g4r_read.json`; figures `g4_read.png`
+and `gauge12_read.png`, both looked at). Peak card memory from the log footers: D-20261205-161441-3a3bfd8
+(`gpumem.png` looked at): G-8-16N 33009 MiB, G-12u-e1 69043 MiB.
+
+G-8-16N against entries 19 and 21 (and SCOPE_G3 section 4 with A4 S1):
+- Run items HELD: 400 M reached in 6 counted segments plus one cut attempt (cost 5.13 in [4.5, 8], about 5.5 predicted);
+  every dust removal by reason 3 (1916224), none by 2 or 5, no badmetric or guard file; 795 of 795 searches after 2 M
+  found; t = 0 found at 0.9915146860704989 (G-8's value in every digit).
+- G3-G1 HOLDS at 16N: 45 bins, +0.228 to +0.246 per cent.
+- G3-G4 HOLDS AS WRITTEN: rms(4N - 16N) below rms(N - 4N) in all 7 windows of t after 50 M (1.10e-4..2.23e-4 against
+  2.86e-4..6.60e-4); ratio 2.38 to 3.84 (median 2.96), inside the refutation band [1.2, 4] in every window; window means
+  of e_h of N, 4N, 16N within 3.7e-4 (bound 1e-3). Entry 19's predicted band [1.4, 3] FAILED in three windows (150 M
+  3.14, 200 M 3.21, 250 M 3.84): the noise falls faster than N^-1/2 there. The standard deviations about the window
+  means give the same ratios (2.3 to 3.3), so the ordering is not carried by an offset alone.
+- What the window means show (not a criterion): e-bar rises with N and converges: late (tau >= 200 M) N 0.195-0.210 %,
+  4N 0.224-0.232 %, 16N 0.230-0.240 %; |e_4N - e_16N| 0.4e-4 to 1.2e-4 against |e_N - e_4N| 1.7e-4 to 3.2e-4 (ratio 2.4
+  to 4.3). Entry 16's "4N above N late" is confirmed and continues to 16N by a smaller step: a systematic of N that
+  converges, not scatter alone. The particle-number error at N is about 3e-4 of the window means; at 4N about 1e-4.
+
+G-12u-e1 against entry 22, AS WRITTEN:
+- Run items HELD: cost 8.43 in [7.5, 10.5]; 11 jobs (one preempted) within the cap 12; every dust removal by reason 3
+  (119896), none by 2 or 5; no badmetric or guard file; 1194 of 1194 searches after 2 M found; t = 0 mass equal to
+  G-12u's (0.999747733976307, difference 0).
+- Radius ratio HELD: minimum radius at 400 M 2.1746 (e1) / 4.5211 (G-12u) = 0.481 in [0.40, 0.60] (M/8: 0.482).
+- G3-G1 HOLDS (45 bins, -0.025 to +0.049 per cent); entry 22's band [+0.03, +0.25] per cent FAILED (below it).
+- G3-G5 HOLDS: largest |s - s_LTB| 0.0028.
+- The decisive reading: Delta_12 = e-bar(G-12u-e1) - e-bar(G-12u) is NEGATIVE in all six windows 200-450 M (-4.36e-4,
+  -5.23e-4, -5.95e-4, -6.81e-4, -7.88e-4, -7.87e-4, each beyond 4 standard errors), while Delta_8 is positive (+6.97e-4
+  .. +9.86e-4). r = Delta_12/Delta_8 = -0.63, -0.61, -0.60, -0.69, -0.81, -0.91 (sigma 0.10-0.31), median -0.66.
+  Delta_12 has the sign opposite to Delta_8 in six of six windows: by entry 22's rule the outcome is NEITHER. Reading A
+  (r about q = 0.32-0.47) REFUTED; reading B (r about 1) REFUTED. My expectation (A, median r in [0.3, 0.6]) FAILED.
+- M_AH(G-12u-e1) - M_AH(G-12u) over 300-400 M of t: -2.86e-4 (sd 0.6e-4); entry 22's A (+0.7e-3..+0.9e-3) and B
+  (+2.0e-3) both FAILED. At M/8 the same difference is +2.02e-3 (this reader, as entry 20): the horizon-mass part of the
+  gauge difference falls from +2.0e-3 to -2.9e-4 between M/8 and M/12, by a factor 7 and with a change of sign.
+- Observed and not yet a cause [JUDGEMENT]: at M/12 the window-mean difference (-4e-4 to -8e-4) is two to four times the
+  relative horizon-mass difference (-2.9e-4 / 1.49 = -1.9e-4). The window means pair M_AH at the removal time with
+  M_LTB at the removed particle's proper time, so they carry the moment of removal as well as the horizon mass; with the
+  horizon's coordinate radius halved by shift_eta 1, the excision radius (0.8 of it) and with it the removal moment
+  change with the gauge. A run that could fail on this: A2's per-particle reader (lead dtau_p at removal) on G-8,
+  G-8-e1, G-12u, G-12u-e1 - it splits each Delta into a removal-moment part and a horizon-mass part. Entry 22's two
+  other candidates stay named: card run-to-run scatter (not measured; each window is beyond 4 standard errors of the
+  bin scatter, but two card runs of one deck were never compared) and the finder (R2, below).
+- Consequence for G3-E1 (already FAILED as written, ruling 0072 item 4): the gauge systematic is not a mesh error that
+  falls as q, and its sign at M/12 is opposite; quoted as measured: |Delta_8| <= 9.9e-4 at M/8, |Delta_12| <= 7.9e-4 at
+  M/12 (window means after 150 M), horizon-mass part 2.0e-3 (M/8) and 2.9e-4 (M/12).
+
+R2 at M/8 (run D-20261205-160825-465898a, g3g8e1.00018 at 400 M, v0.10 threaded build, every probe found, exit 0):
+A16 1.494148672, A32 1.494424941, A48 1.494453638; (A48 - A16)/M_AH = +2.04e-4 against the base gauge's +2.20e-4
+(entry 17): in [1.5e-4, 3e-4] and 1.6e-5 apart (bound 5e-5): HELD at M/8; (A48 - A32) = 2.9e-5, below a third of
+(A32 - A16) = 2.76e-4: HELD. The finder's angular grid moves M_AH(e1) - M_AH(G-8) by 2.4e-5 of 2.0e-3: not a candidate
+at M/8. The M/12 half (g3g12ue1.00026, run started 08:26 PST) is read in entry 25 or by the next session.

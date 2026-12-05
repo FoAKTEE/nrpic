@@ -80,3 +80,13 @@ D-20261121-125900-ea4c442 (11.6 GiB, ES-1GB, failed). Every failed run stays on 
 - q0161 G-12u-e1 (cap 12, KEEP_RST 3, KEEP_RST_LIST 12,13,14): restart pair 6.90 GB; at rest at most six pairs
   (41 GB), up to three more within a segment before the trim (62 GB), plus about 2.2 GB of other outputs: at most
   about 65 GB, below the 0.3 TB bound for a new chain (without retention about 190 GB, as G-12u).
+
+## Batch 77 (2026-12-05): the two chains ended and closed; no new reading of the whole directory
+
+Sizes from `nrpic-run finish` (bytes hashed, every output file; GB = 1e9 bytes): G-8-16N D-20261203-023747-73b83c7
+196 files, 27.32 GB (KEEP_RST 3: rst 00020-00022 at 350, 375, 400 M kept, 2.63 GB + 1.09 GB particle restart each);
+G-12u-e1 D-20261203-222421-27e4f97 226 files, 43.79 GB (KEEP_RST 3 + list 12,13,14: rst 00012-00014 at 178.25,
+200.0, 218.06 M and 00024-00026 at 375.0, 376.77, 400.0 M kept, 6.84 GB each). Together 71.1 GB, below the 101 GB the
+two entries announced (36 + 65). Processor runs of this batch: under 0.1 GB. Named restart files to keep (R2/R3 of
+g3/amend entries 22-23): g3g12ue1.00026 (400 M) and g3g12ue1.00013 (200 M, time read from the header), beside the
+ones named above. Nothing deleted.
