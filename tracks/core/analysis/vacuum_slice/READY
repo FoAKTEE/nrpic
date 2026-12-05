@@ -1,0 +1,59 @@
+core_vacuum-slice: <problem> slice_constraints = solved (source item S2, batch 77)
+Built 2026-12-05 from branch core/vacuum-slice (origin/core/nrpic dba5596db + main 9451d6dc6:
+release core-v0.14 with the run scripts of core/delta-port), source commit in COMMIT, in
+wt/core-s2:
+  athena_cpu  serial processor build (g++ 11.4.0, Kokkos Serial)       sha256 in SHA256SUMS
+  athena_gpu  card build (nvcc 12.6, A100)                              sha256 in SHA256SUMS
+Scouting executables (decision 0013), NOT a release: the card check has not run (entry
+core-vs-card of the shared queue; judge and both yardsticks are ready).
+Interface text: tracks/core/interfaces/vacuum_slice.md (branch core/vacuum-slice); journal
+tracks/core/JOURNAL-vacuum-slice.md.
+
+1. New options (each read only when present; a fresh start wants the line in the deck)
+   <problem> slice_constraints = none | solved      (pgen scalar_field, id = stochastic)
+     absent, none   the slice of release core-v0.14, to the byte.
+     solved         at the end of the slice both constraints are solved, as the diagnostic
+                    (Z4c::ADMConstraints with the field's sources) evaluates them, for chi,
+                    the homogeneous part K_0 of K and a longitudinal At_ij. phi, Pi, gt_ij
+                    and the inhomogeneous part of K are not changed. The log has one line per
+                    iteration and a summary. Two corrections on the test decks.
+   <problem> slice_solve_tol = 1e-13, slice_solve_maxit = 60, slice_solve_momentum = true
+                    stop of the iteration; largest number of corrections; false solves the
+                    Hamiltonian constraint alone (a control).
+   There is no value "linear": the slice without the option satisfies the linearised
+   constraints for every mode already.
+   Stops: several MPI ranks; refined or non-periodic mesh; MeshBlocks in more than one pack;
+   nfields > 1; couple = false; a cell number with a prime factor above 7; an iteration that
+   does not converge.
+   Use it with <scalar_field> noise_draws = independent (see 3).
+   Example (examples/; run from there, or give the mode files absolutely):
+     ../athena_cpu -i usr_stochastic_solved.athinput time/tlim=1.0 -d <outdir>
+   Other decks of the card list: f6_largeNG_n32.athinput (Track E's F6 deck with the keys
+   noise_draws and slice_constraints written out; table_largeNG_h.txt, modes_largeNG_n225.txt,
+   and modes_largeNG_n961.txt for 64 cells), usr_stochastic_tensor_solved.athinput.
+
+2. What is tested (processors; run ids in the interface text, section 8)
+   - the solve against the Python twin python/nrpic/sf_vacuum.py: 1.7e-15 in chi, 4.4e-16 in K,
+     4.1e-16 in At_ij (F6 deck with one and two draws, tensor example);
+   - at t*: rms H 2.1e-6 -> 1.2e-13 (32 cells), 3.4e-5 -> 4.9e-13 (64 cells); the removable
+     part of M 3e-15; amplitude scalings 4.0000; order 5.99 of the solution at a fixed band;
+   - evolution of the F6 deck to t = 3.2: the first-order field unchanged to 2.9e-7;
+   - with the option absent: the bytes of release core-v0.14 (75 regression items, 180
+     scalar-field files); restart exact; MeshBlock division.
+   See the READY's last section for the outcome of these three if it is filled in.
+
+3. What it does NOT do (read before planning a run)
+   - The first-order violation of the momentum constraint of the F6 form (0.2 to 0.35 of its
+     norm at the end of ultra slow roll) is NOT in the slice: it is a truncation error of the
+     evolution for modes with k dx > pi/2 and is unchanged by the option (peak 0.19479 against
+     0.19482). It falls by 21 and 43 per doubling of the mesh at a fixed band. Keep the band
+     below 3/8 of the Nyquist wave number for 1e-2, 3/16 for 2e-4.
+   - The box mean of M_i (8 pi times the net momentum of the realisation) is left: with one
+     draw per pair of wave vectors 41 per cent of today's rms M stays, with two draws 1.1 per
+     cent (32 cells) and 0.44 per cent (64 cells). A ruling is asked.
+   - The box mean of H goes into the mean expansion: K_0 changes by -3.8e-7 at 32 cells and
+     -6.0e-6 at 64 cells of the F6 form (fourth power of the cut-off: the zero-point energy of
+     the lattice modes). The lockstep background does not follow it.
+   - Not run: a card; several ranks (stops); nfields > 1 (stops); noise_level = 2; meshes above
+     128 cells; the published set-up of arXiv:2412.19731.
+   Memory during the solve: 29 doubles per cell on the device, released at its end.
