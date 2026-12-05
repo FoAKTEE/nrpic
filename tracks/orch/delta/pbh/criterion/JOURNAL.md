@@ -560,3 +560,331 @@ I agree with its conclusion that `compaction_from_data` is not a comparator for 
 One sentence of the relay I would tighten: "the difference vanishes for spherical profiles" holds about the
 centre of symmetry, and on a lattice peak it does NOT become small near threshold: at r_sh it is 0.07 to
 0.09 (G) and 0.33 to 0.43 (S) for the peaks that matter.
+
+## Entry 9 (2026-12-04 19:23 CST): analyses 2 and 3; the diagnosis; the proposed criterion; r_m; the peaks for the collapse leg
+
+Analysis 2 `orch-20261205-011039-25c0275` and analysis 3 `orch-20261205-011148-68489bb` (the same tables;
+3 reduces the centres modulo the box and corrects figure labels; `results/analysis3_run.log`,
+`results/analysis.json`, `results/pilot_peaks.txt`, six figures in `fig/`, all six opened and looked at in
+the version of analysis 3). **No prediction was written before these two runs.** They recount outputs of
+runs A to E (the ambiguous set without Z, the X_c statistics of three more candidates, the pilot selection by
+a fixed rule) and add ONE new computation, the candidates on the Gaussian mean profile against the band of
+the profile. That one should have had a prediction; it has none, and I do not score it.
+
+**Recount of P-CR-14 without Z.** Among {A2(8), B(8), S587(8), L1 with 0.77} 22 of the 128 screened members
+are ambiguous (strata 5 to 8: 0, 5, 17, 0), X from 0.730 to 0.829, `s_full` from 5.56 to 6.77. This is not
+the set of the prediction (Z dropped, S587(8) added, the constant moved from 0.7558 to 0.77), so the count,
+though inside the predicted 15 to 50, does not rescue it: P-CR-14 stays failed as scored in entry 7.
+Collapse by stratum (5, 6, 7, 8; of 32) with X_c = 0.77: 0, 3, 20, 32.
+
+**The mean profile against the band of the profile** (statistics of the full band, profile restricted to
+|n| <= n_cut; amplitudes in units of sigma = 0.105376):
+
+| n_cut | areal average inside r_sh: first crossing of 2/5 | largest average at type-I amplitudes | shell delta_c(q) | C_l(r_sh) = 0.872 | type II | q_lin | r_sh k_p |
+|---|---|---|---|---|---|---|---|
+| 4 | 13.74 | 0.4106 | 14.06 | 13.98 | 21.37 | 1.29 | 3.47 |
+| 6 | 7.78 | 0.4184 | 7.93 | 8.04 | 12.28 | 1.21 | 2.54 |
+| 8 | 7.26 | 0.4202 | 7.38 | 7.61 | 11.64 | 1.14 | 2.31 |
+| 12 | none | 0.3898 | 7.70 | 7.07 | 10.80 | 1.69 | 2.36 |
+| 16 | none | 0.3971 | 7.96 | 6.94 | 10.61 | 2.04 | 2.39 |
+| 24 | none | 0.3995 | 8.21 | 6.89 | 10.54 | 2.37 | 2.43 |
+| 32 | 8.41 | 0.4006 | 8.28 | 6.89 | 10.53 | 2.45 | 2.45 |
+
+The areal criterion exists for n_cut <= 8, has NO threshold short of type II for 12 to 24 and comes back by
+6e-4 at 32: on this spectrum the largest areal average of the mean profile sits within 2.6 per cent of 2/5
+for every band above 8. That is the finding of TH-2 on one line, without a lattice: the criterion is tangent.
+It also says what my band limit costs: between n_cut 6 and 8 the three smooth candidates move by 6 to 8 per
+cent in amplitude. The band limit is a smoothing choice and X_c inherits it (below).
+
+### Diagnosis (for the report)
+
+1. **Not a bug.** Reproduced with independent code (entry 7: same members, 54 of 86 for R0 as the file,
+   bin means 0.395 to 0.418, widths 4.4 and 3.6; the real-space sphere route agrees to 3e-6).
+2. **The areal average is not monotone in the amplitude.** Its weight d(R^3) vanishes at type II
+   (dR/dr = e^zbar (1 - 3 C_l/4)), 2/5 is the top hat at the type-II limit, and for a profile whose C_l(r)
+   is sharply peaked the average reaches its maximum near 2/5 and falls: on the Gaussian mean profile it
+   is at or above 2/5 only for nu between 8.40 and 9.19 (run A), on 207 (R0) and 171 (R3) of 384 members
+   it never reaches 2/5 at a type-I amplitude, and the pipeline's rule (the value at the member's own
+   amplitude) loses the peaks that have passed the maximum.
+3. **The short modes make the profile sharp.** q_lin = 4.6 +- 2.4 (R0), 3.9 +- 2.1 (R3) on the full
+   profile, 1.17 +- 0.10 and 1.15 +- 0.07 on |n| <= 8, where 383 of 384 members cross 2/5 and the
+   transition has a width of 0.33 (R0) and 0.43 (R3) in nu_t. Against the spherical mean profile: the
+   members scatter by 0.024 (R0) and 0.038 (R3) about its curve (largest 0.076 and 0.11), which is the whole
+   lever of the criterion, because the curve itself is flat (d ln A/d ln a = 0.07 at the crossing for R0).
+4. **The radius.** The pipeline averages inside rbar (the arg-max radius of Cbar_l); the literature's radius
+   is the maximum of the compaction function. Same peaks, first-crossing rule: nu_c 5.13 against 6.78 (R3),
+   6.16 against 8.75 (R0). Neither is sharp (widths 1.9 to 2.5).
+5. **The construction** (entry 8): on the full field the level of the plateau is anything from 0.17 to
+   0.82. All constructions agree at linear order, which is why the proposal below is linear.
+
+### The proposed criterion
+
+**A peak collapses when X = max over centre and radius of Cbar_l[zeta] >= X_c, with X_c = 0.77 until the
+collapse runs measure it.** Cbar_l(x; r) = (3/r^3) int_0^r C_l r'^2 dr' = sum_k 4 j_2(kr) zeta_k e^(ikx) is
+linear in the full non-linear zeta: it is the same number under the reader's, the geometric and the
+separate constructions, and it is cutoff-safe (band 16 against 32 on the same realisation: +0.7 per cent
+mean, 1.2 per cent rms in lambda_c). X_c = 0.77 is where the literature's criterion sits when it is applied
+where it is calibrated, on the profile restricted to |n| <= 8: the first crossing of the areal average 2/5
+inside r_sh gives X_c = 0.778 (R0) and 0.765 (R3) with a member scatter of 3.4 and 3.2 per cent; the shell
+criterion delta_c(q) gives 0.790 and 0.777 (3.4 per cent), C(r_sh) = 0.587 gives 0.810 and 0.800 (3.0).
+On lattice peaks (384 members, R3 / R0): nu_c = 6.05 +- 0.05 / 7.07 +- 0.04, probit width in nu_t 0.38 /
+0.19 (the width is the spread of X at fixed nu_t, not a spread of the rule: in X the rule is a step).
+Shape-corrected form, if the collapse runs show the scatter is real: ln X_c = 0.324 - 0.291 Cbar_l(0.7 rbar)/X
+- 0.402 Cbar_l(1.2 rbar)/X - 0.018 zeta(0)/X reproduces the areal criterion on |n| <= 8 to 1.4 per cent
+(R3; R0 coefficients 0.401, -0.338, -0.439, -0.033); all three shape numbers are linear and cutoff-safe.
+
+What is NOT settled by the literature, and why "until the collapse runs measure it": the smoothing. The
+candidates span X_c = 0.756 (the mean profile's own crossing, R3) to 0.883 (the pipeline's constant) to 0.91
+(the shell criterion on the full profile); 0.77 is the areal criterion at one smoothing, |n| <= 8 = 2 k_p,
+k r_m about 4.2. The physical argument for a smoothing of this order [DERIVED, qualitative]: the
+long-wavelength construction treats all modes as outside the horizon, but k_max r_m is about 17, so the
+shortest modes enter and turn into sound waves long before r_m enters; the gradient energy they put into
+the non-linear compaction at second order (83 per cent of it) is not there when the peak collapses. The
+collapse leg's transfer function is the tool that would turn this into a number; I have not used it.
+
+### Sensitivity across the candidates (384 members, band 32, first-crossing rule; R3 unless said)
+
+P_f1 = 1e-2 (nu_eff/7.822)^2 with nu_eff = nu_c/sqrt(1 + w_c^2) is TH-2's single-patch convention for the
+amplitude at which f_PBH = 1 (Q = 2.6e-15); only ratios between rows mean something.
+
+| candidate | nu_c | w_c | nu_eff | log10 Q | P_f1 (R3) | P_f1 (R0) | X_c, sd of ln X_c | band 16 vs 32: rms d ln lambda_c, decisions changed |
+|---|---|---|---|---|---|---|---|---|
+| K0 pipeline rule (value at own amplitude, inside rbar) | 4.77 +- 0.48 | 3.24 | 1.41 | -1.1 | (3.2e-4) | (4.5e-4) | none | 39 |
+| A1 areal 2/5 inside rbar | 5.13 | 2.04 | 2.26 | -1.9 | (8.3e-4) | (8.9e-4) | 0.625, 7.6 %, 312 cross | 9.0 %, 19 |
+| A2 areal 2/5 inside r_sh, full profile | 6.78 | 1.86 | 3.21 | -3.2 | (1.7e-3) | (2.0e-3) | 0.703, 10.7 %, 213 cross | 15.8 %, 46 |
+| A2 on \|n\| <= 16 | 7.00 | 1.68 | 3.57 | -3.8 | (2.1e-3) | (2.7e-3) | | 9.8 %, 18 |
+| **A2 on \|n\| <= 8** | 6.03 +- 0.05 | 0.43 | 5.54 | -7.8 | 5.01e-3 | 7.34e-3 | 0.765, 3.2 % | 0.8 %, 1 |
+| B shell delta_c(q), full profile | 7.13 | 0.63 | 6.03 | -9.1 | 5.94e-3 | 6.39e-3 | 0.908, 9.7 % | 15.7 % (mean -11), 65 |
+| B on \|n\| <= 16 | 6.44 | 0.66 | 5.38 | -7.4 | 4.73e-3 | 7.80e-3 | 0.814, 8.2 % | 3.8 %, 10 |
+| **B on \|n\| <= 8** | 6.22 +- 0.06 | 0.47 | 5.62 | -8.0 | 5.16e-3 | 7.86e-3 | 0.777, 3.4 % | 0.8 %, 6 |
+| S587: C_l(r_sh) >= 0.872, full profile | 5.52 | 0.45 | 5.04 | -6.6 | 4.15e-3 | 4.90e-3 | | 5.0 % (mean +2.9), 24 |
+| **S587 on \|n\| <= 8** | 6.34 +- 0.06 | 0.48 | 5.71 | -8.2 | 5.33e-3 | 8.30e-3 | 0.800, 3.0 % | 0.8 %, 2 |
+| L0: Cbar_l at the fixed radius r_0 >= 0.883 | 7.08 | 0.26 | 6.84 | -11.4 | 7.65e-3 | 1.09e-2 | 0.883 | 1.0 %, 8 |
+| L1: X >= 0.883 (pipeline constant) | 6.97 | 0.36 | 6.56 | -10.6 | 7.02e-3 | 1.07e-2 | 0.883 | 1.2 %, 8 |
+| L1: X >= 0.7558 (mean-profile crossing) | 5.87 | 0.37 | 5.51 | -7.7 | 4.95e-3 | (1.09e-2 at its own 0.885) | 0.756 | 1.2 %, 5 |
+| **L1: X >= 0.77 (proposed)** | 6.05 +- 0.05 | 0.38 | 5.65 | -8.1 | **5.21e-3** | 7.88e-3 | 0.770 | 1.2 %, 6 |
+| Z: zeta at the profile centre (dropped) | 4.69 | 0.83 | 3.62 | -3.8 | (2.1e-3) | (4.9e-3) | | 9.3 %, 23 |
+| T2: type II on the full profile | 8.54 | 0.43 | 7.85 | -14.7 | 1.01e-2 | 1.17e-2 (3 hits) | | 5.0 %, 25 |
+| T2 on \|n\| <= 8 | 9.16 | 0.32 | 8.73 | -17.9 | 1.25e-2 | none | | 0.8 %, 3 |
+
+Brackets mark rows whose width makes the single number meaningless. Reading: the four sharp, cutoff-safe
+rows agree on P_f1 to +- 4 per cent (4.95e-3 to 5.33e-3; half a decade in beta at fixed amplitude). The
+pipeline's constant 0.883 instead of 0.77 moves P_f1 by +35 per cent (2.5 decades in beta); the full-profile
+shell rule by +14 per cent with a cutoff dependence of 16 per cent; type II is the upper bound, a factor 1.9
+to 2.4 in P_f1 (7 to 10 decades in beta). Between the rungs the ratio P_f1(R3)/P_f1(R0) is 0.64 to 0.68
+for the sharp rows (TH-2's table: 0.73).
+
+Figures (analysis 3): `fig/fig_candidates.png` (twelve panels, collapse fraction against nu_t with probit
+curves: K0, A1, A2 never reach a step, the smooth and the linear rows do), `fig/fig_lambda.png` (lambda_c
+against nu_t: A1 and A2 in two bands with a gap, A2 on |n| <= 8, B on |n| <= 8 and L1 as one tight band each),
+`fig/fig_meanprofile.png` (coordinate weight rises to 0.59 to 0.61 at type II, the two areal curves turn over
+at 0.40 to 0.44; the members' averages on |n| <= 8 lie on the red curve), `fig/fig_repro.png` (left: my
+Cbar(rbar) against the file's on the 86 members, on the diagonal but for the 13 that found another peak;
+right: the plateau), `fig/fig_profiles.png` (eight members: the full C_l has a narrow peak on top of the
+smooth one), `fig/fig_weightings.png` (entry 8).
+
+### r_m of a lattice peak (my choice, as asked)
+
+**Construction: the reader's (angular mean of zeta about the centre). Centre: the point that maximises
+Cbar_l[zeta](x; r) jointly over x and r (sub-cell). Radius: r_m = r_sh(8), the radius of the largest
+C_l(r) = -(4/3) r zbar'(r) of the angular-mean profile restricted to |n| <= 8.** Reasons: it is the
+literature's r_m (the maximum of the compaction function) taken on the profile on which that maximum is
+single and stable; the innermost maximum of the full profile is a short-mode feature on a low peak (the
+collapse leg's test peak, Cbar_l = 0.27: 6.5 cells against the finder's 27.5); rbar is the arg-max of an
+averaged quantity and is larger. On the pilot peaks r_m is 10.0 to 14.5 cells of the 128^3 mesh (0.078 to
+0.113 of the box, box = 8.9 to 12.8 r_m), rbar/r_m is 0.87 to 1.41 (both are listed; the refined region
+should hold the larger). On the 384 members r_sh(8)/rbar = 0.82 +- 0.06 (R3).
+
+### The peaks for the collapse leg (README section 13)
+
+Criterion variable X (above), expected threshold X_c = 0.77, bins of X/X_c: 0.85-0.95, 0.95-1.00, 1.00-1.05,
+1.05-1.15 (they hold 38, 20, 19 and 28 of the 128 screened members of strata 5 to 8; the 3 members whose
+Newton search did not converge are excluded). One main peak per member, 16 members. Rule, fixed before
+looking at the names: in each bin the largest and the smallest ln[lambda_c(A2,8)/lambda_c(L1)] ("shape+",
+"shape-") and the largest and the smallest ln[lambda_c(A2,full)/lambda_c(A2,8)] ("short+", "short-").
+Field: the R3 model field zeta = -2 ln(1 - zeta_g/2) of the member's own Gaussian draw at P_max = 1e-2
+(128^3, |n| <= 32; `s_full` reproduces the strata file to 6e-15). Member name as in
+`screen/results/strata_m1_p1e-2.list` (all 32 names are in it). Centre in index units of the 128^3 array
+(the convention of `nr_member_id.recentre`), periodic. lambda_c: the scale of zeta -> lambda zeta at which
+each candidate predicts the threshold (X_c of the peak = lambda_c X).
+
+| bin | rule | member | X | X/X_c | centre (index units) | r_m/box | r_m cells | rbar cells | C(r_m) | lambda_c: L1 | A2(8) | B(8) | S587(8) | A2 full | type II (8) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | shape+ | s05_20000072127864 | 0.7068 | 0.918 | (15.050, 109.243, 86.418) | 0.0816 | 10.45 | 9.13 | 0.521 | 1.089 | 1.167 | 1.181 | 1.229 | 1.466 | 1.878 |
+| 0 | shape- | s07_20000096356729 | 0.7301 | 0.948 | (126.925, 46.601, 4.939) | 0.0804 | 10.29 | 14.52 | 0.583 | 1.055 | 0.972 | 0.988 | 1.014 | 0.803 | 1.549 |
+| 0 | short+ | s06_20000073810202 | 0.6796 | 0.883 | (27.869, 24.310, 29.828) | 0.0825 | 10.57 | 10.64 | 0.559 | 1.133 | 1.059 | 1.080 | 1.093 | 1.654 | 1.671 |
+| 0 | short- | s05_20000007931501 | 0.7298 | 0.948 | (61.707, 88.570, 127.628) | 0.0783 | 10.03 | 12.13 | 0.556 | 1.055 | 1.053 | 1.067 | 1.104 | 0.807 | 1.688 |
+| 1 | shape+ | s05_20000007830243 | 0.7354 | 0.955 | (10.280, 76.311, 60.516) | 0.0786 | 10.06 | 9.94 | 0.536 | 1.047 | 1.124 | 1.141 | 1.175 | 1.313 | 1.796 |
+| 1 | shape- | s07_20000096100255 | 0.7475 | 0.971 | (36.023, 61.791, 25.690) | 0.0953 | 12.20 | 13.04 | 0.585 | 1.030 | 0.965 | 0.978 | 1.007 | 1.447 | 1.539 |
+| 1 | short+ | s07_20000027710379 | 0.7547 | 0.980 | (43.615, 44.348, 25.942) | 0.0852 | 10.90 | 12.42 | 0.576 | 1.020 | 0.991 | 1.008 | 1.036 | 1.449 | 1.583 |
+| 1 | short- | s06_20000017908085 | 0.7455 | 0.968 | (0.722, 45.166, 86.115) | 0.0829 | 10.62 | 10.55 | 0.576 | 1.033 | 0.991 | 1.006 | 1.038 | 0.818 | 1.586 |
+| 2 | shape+ | s06_20000092706040 | 0.7792 | 1.012 | (6.982, 26.223, 21.365) | 0.1130 | 14.46 | 17.19 | 0.581 | 0.988 | 1.093 | 1.076 | 1.021 | 1.290 | 1.561 |
+| 2 | shape- | s07_20000009358316 | 0.7878 | 1.023 | (33.298, 92.561, 115.138) | 0.0866 | 11.09 | 14.00 | 0.595 | 0.977 | 0.909 | 0.914 | 0.974 | 0.750 | 1.488 |
+| 2 | short+ | s07_20000034637066 | 0.7831 | 1.017 | (27.146, 81.096, 116.960) | 0.0881 | 11.27 | 13.27 | 0.576 | 0.983 | 0.983 | 0.997 | 1.036 | 1.355 | 1.583 |
+| 2 | short- | s07_20000015871921 | 0.7982 | 1.037 | (59.788, 113.509, 40.759) | 0.0801 | 10.26 | 13.35 | 0.595 | 0.965 | 0.930 | 0.943 | 0.975 | 0.718 | 1.490 |
+| 3 | shape+ | s07_20000064084449 | 0.8521 | 1.107 | (16.563, 7.715, 103.819) | 0.0812 | 10.39 | 11.05 | 0.588 | 0.904 | 0.949 | 0.962 | 0.997 | 0.889 | 1.524 |
+| 3 | shape- | s08_20000056887361 | 0.8202 | 1.065 | (126.179, 15.074, 18.168) | 0.0874 | 11.18 | 13.51 | 0.614 | 0.939 | 0.862 | 0.874 | 0.911 | 0.693 | 1.393 |
+| 3 | short+ | s08_20000047574783 | 0.8494 | 1.103 | (104.688, 87.523, 115.479) | 0.0811 | 10.37 | 12.60 | 0.613 | 0.907 | 0.872 | 0.886 | 0.912 | 1.377 | 1.394 |
+| 3 | short- | s07_20000068667162 | 0.8353 | 1.085 | (121.409, 5.246, 15.165) | 0.0797 | 10.20 | 11.13 | 0.595 | 0.922 | 0.938 | 0.956 | 0.973 | 0.748 | 1.486 |
+
+Machine-readable, with the 16 peaks of the second stage (8 in each middle bin, the same cycle continued):
+`results/pilot_peaks.txt` (centre in cells, rbar and r_m in units with box = 2 pi; r_m cells = r_m x 20.372).
+What the as-is runs of this set can show: across the four smooth candidates 10 peaks are unanimous (4 "no"
+in bins 0 and 1, 6 "yes" in bins 2 and 3: if the true X_c is 0.88 or 0.91 these six do NOT collapse) and 6
+split them: A2(8) against L1 on 96356729, 96100255, 27710379, 17908085 (yes/no) and 92706040 (no/yes);
+S587(8) against the other three on 34637066. On two of the unanimous ones the full profile says the
+opposite of the smooth one: 07931501 (full: yes, smooth: no) and 47574783 (full: no, smooth: yes). **For the bisection in lambda (8 of 16): the eight "shape" peaks**
+(two per bin): on each the L1 and A2(8) predictions differ by 5 to 10 per cent, which a 3 per cent bisection
+resolves. Notes: (i) 92706040 has box = 8.85 r_m, below the README's 9; if that is a limit, take
+s06_20000016146265 of the second stage in its place (X 0.7714, r_m 10.40 cells, lambda_c 0.998 / 1.030).
+(ii) The list is for X_c = 0.77; if the first stage puts X_c elsewhere by more than 3 per cent, the second
+stage should be re-drawn about the measured value by the same rule (`analyse.py`, `pilot`, one constant).
+(iii) Anchors above the top bin, if wanted: s08_20000070164954 (X 0.9375), s08_20000047802707 (0.9232),
+s08_20000053024626 (0.9126), s08_20000017030447 (0.9012); their centres and radii are in
+`results/analysis.json` under D/rows. (iv) These centres and radii belong to the model field. On an NR dump
+of the same seed they must be refined again by the same construction (`crit_lib.study_map` with
+`extra_mcut=(64,)` and `start` at the listed centre; keys `x`, `rbar`, `rsh_m64`); for the first stage the
+model field itself can be the input, since the question (which functional of zeta predicts collapse) does
+not depend on where zeta came from.
+
+### What only a collapse simulation can decide; what C1 should calibrate
+
+1. **Smooth or full profile**: whether the threshold follows the profile with the short modes removed
+   (A2(8), B(8), L1) or the full one (A2 full, B full, S587 full). Nothing in the long-wavelength analysis
+   can tell; the two differ by 14 per cent in P_f1 and by 16 per cent in cutoff dependence.
+2. **X_c and its scatter s** from peak to peak: the candidates say 0.756 to 0.81 with 3 per cent scatter,
+   1.4 per cent after the shape term; the pilot's logistic fit and the eight bisections measure both.
+3. **The smoothing scale** behind X_c (2 k_p here): a 6 to 8 per cent effect between n_cut 6 and 8.
+4. **Past the maximum of the areal average and at type II** (R0-like peaks, nu_t above 8.5): the first
+   crossing rule says they collapse; no run of mine can check it.
+5. **Non-sphericity**: the Hawking deficit of entry 6 and the box mean of entry 8 are real properties of the
+   data; whether they shift the threshold is a question for the full run.
+6. **Periodic images**: the box is 9 to 13 r_m.
+
+C1's spherical runs should calibrate, in this order: (a) the q family at **q = 5 as well as 1 and 3**
+(the smooth lattice profiles next to the threshold, bins 1 and 2 of the table, have C(r_m) = 0.54 to 0.60, seven of the eight 0.576 to 0.595: the
+regime of delta_c(q = 5) = 0.582, the collapse leg's value, not of q = 1); (b) the **Gaussian mean profile of this spectrum restricted to |n| <= 8** (predicted threshold
+amplitudes 7.26 (areal), 7.38 (shell), 7.61 (C = 0.587) sigma: three candidates, 5 per cent apart) and
+(c) **the same with all modes** (8.41, 8.28, 6.89, type II at 10.53: a spherical profile with a sharp C_l,
+on which the candidates are 20 per cent apart and the areal one is tangent): (c) is the cheapest decisive
+test of point 1, short of the non-spherical pilot. On the pilot peaks: L1 (X_c), A2(8), B(8), S587(8),
+with A2 full and type II as the contrasts.
+
+## Entry 10 (2026-12-04 19:27 CST): text proposed for the technical paper and for DESIGN; failed predictions; temporary files
+
+### Proposed subsection for `techpaper/sections/08-abundance.tex` (after "Estimator"; not mine to edit)
+
+Every literature statement is inside `\verify{}`: none of them was checked against a source in this work
+(no fetching), they are from memory.
+
+```latex
+\paragraph*{Collapse criterion on lattice peaks} (branch delta/pbh-criterion; runs
+orch-20261205-002931-5979f6b, orch-20261205-010334-99ef62b, orch-20261205-011148-68489bb).
+The criterion of the literature is stated for a spherical profile: with $\Cl(r)=-\tfrac43 r\bar\zeta'(r)$,
+$\mathcal{C}=\Cl-\tfrac38\Cl^2$ \verify{Harada, Yoo, Nakama, Koga 2015; Young, Musco, Byrnes 2019: non-linear
+compaction of a long-wavelength profile, type II for $\Cl>4/3$} and $r_m$ the radius of the largest
+$\mathcal{C}$ \verify{Shibata and Sasaki 1999; Musco 2019}, a peak collapses when the average of $\mathcal{C}$
+over the areal volume inside $r_m$ exceeds $2/5$, a value that holds within 2 per cent over a family of
+profiles \verify{Escriv\`a, Germani, Sheth 2020, arXiv:1907.13311: universality of the averaged compaction,
+the family of profiles and its range in $q$, the equivalent $\delta_c(q)$}. On the peaks of a lattice field
+with power to $k_{\max}=8k_p$ this rule has no threshold. Of 384 members conditioned on the height $\nu_t$
+of the Gaussian $\Cbar$ between 5 and 9.5, the fraction above $2/5$ rises from 0.2 to a plateau near 3/4
+(Gaussian $\zeta$); a probit fit has width 3.2 to 3.6 in $\nu_t$ (pipeline rule) and 1.9 to 2.3 (first
+crossing inside $r_m$), against 0.4 for a usable criterion. Three properties of the average cause this,
+none of them an error of implementation.
+(i) The areal weight $\dd(R^3)$, $R=r\ee^{\bar\zeta}$, vanishes at the type-II limit, where the top-hat value
+of the average is exactly $(3/5)(2/3)=2/5$; along $\zeta\to\lambda\zeta$ the average has a maximum before
+type II, and for a profile with a narrow maximum of $\Cl$ that maximum is at $2/5$: $0.4006$ for the
+Gaussian mean profile of this spectrum, and $0.390$ to $0.3995$ when the profile is restricted to
+$|n|\le12$ to $24$.
+(ii) The modes $2k_p<k\le8k_p$ make $\Cl(r)$ narrow: the linear curvature parameter
+$q_{\rm l}=-r_m^2\Cl''/(4\Cl)$ is $4.6\pm2.4$ on the full profile and $1.17\pm0.10$ on the profile
+restricted to $|n|\le8$.
+(iii) Away from spherical symmetry the non-linear compaction depends on its construction. For
+$\gamma_{ij}=\ee^{2\zeta}\delta_{ij}$,
+\begin{equation}
+  R[\gamma]=-\ee^{-2\zeta}\bigl(4\nabla^2\zeta+2|\nabla\zeta|^2\bigr),\qquad
+  \int \ee^{p\zeta}R\,\dd^3x=(4p-10)\int \ee^{(p-2)\zeta}|\nabla\zeta|^2\,\dd^3x
+\end{equation}
+on the torus, so the coordinate, area and proper-volume means of the curvature are $-10$, $-2$ and $+2$
+times a mean of $|\nabla\zeta|^2$, 83 per cent of which comes from $|n|>8$. The compaction built from the
+angular mean of $\zeta$ carries none of it and is an upper bound of the Hawking-mass compaction of the same
+coordinate sphere, $\tfrac23[1-(1+r\bar\zeta')^2]-\tfrac23r^2\,{\rm Var}_{S^2}(\partial_r\zeta)$. On the same
+members the mean areal average inside $r_m$ is 0.38 to 0.39 (angular mean of $\zeta$), 0.34 to 0.35
+(area-weighted curvature), 0.17 to 0.22 (coordinate-weighted curvature), and 0.46 and 0.75 to 0.82 for the
+last two with the box mean of the curvature removed: the verdict at $2/5$ runs from none to all of the
+members. All constructions coincide at first order in $\zeta$.
+
+We therefore decide collapse on a quantity that is linear in $\zeta$,
+\begin{equation}
+  X\equiv\max_{\vx,\,r}\Cbar(\vx;r)\ \ge\ X_c,\qquad
+  \Cbar(\vx;r)=\frac{3}{r^3}\int_0^r\Cl\,r'^2\,\dd r'=\sum_{\vk}4j_2(kr)\,\zeta_{\vk}\,\ee^{\mathrm{i}\vk\cdot\vx},
+\end{equation}
+which is the same under every construction and changes by 1.2 per cent (rms) when the band is halved.
+$X_c$ is set where the criterion of the literature is inside its calibrated range, on the profile
+restricted to $k\le2k_p$ ($q_{\rm l}=1.15\pm0.07$): the first crossing of $2/5$ along $\zeta\to\lambda\zeta$
+gives $X_c=0.765$ (0.778 for a Gaussian $\zeta$) with a peak-to-peak scatter of 3.2 per cent, 1.4 per cent
+after a shape term linear in $\Cbar(0.7\bar r)/X$ and $\Cbar(1.2\bar r)/X$; the shell form $\delta_c(q)$
+gives 0.777 and $\mathcal{C}(r_m)=0.587$ gives 0.800. We adopt $X_c=0.77$ \tbd{replace by the value and the
+scatter measured by the collapse runs}. On the 384 members the transition is at $\nu_t=6.05\pm0.05$ with
+width 0.38 (M1 map; $7.07\pm0.04$ and 0.19 for a Gaussian $\zeta$). The amplitude at which
+$f_{\rm PBH}=1$ changes by $\pm4$ per cent among the criteria evaluated on the smooth profile, by $+35$ per
+cent for $X_c=0.883$, by $+14$ per cent for the shell criterion on the full profile (which itself changes
+by 16 per cent when the band is halved), and by a factor 1.9 to 2.4 if only type-II peaks collapse
+\tbd{table of candidates}. What the long-wavelength analysis cannot decide is the smoothing: modes with
+$kr_m\gg1$ enter the horizon and disperse before the peak does, so the profile that collapses is not the
+profile of the initial slice \verify{Young 2019; Kalaja et al.\ 2019: dependence of the threshold on the
+window function, linear transfer function at horizon entry; Musco, De Luca, Franciolini, Riotto 2021:
+threshold from the shape of the power spectrum}; between cuts at $1.5k_p$ and $2k_p$ the threshold amplitude
+of the mean profile moves by 6 to 8 per cent. The collapse runs measure $X_c$, its scatter, and whether the
+full or the smooth profile decides \tbd{pilot of 16 peaks; spherical runs of the mean profile with and
+without the modes above $2k_p$}.
+```
+
+### Proposed text for DESIGN (not edited by me)
+
+- **2.4, step 3**: replace "r_m,shell = innermost maximum of C_l(r)" by "r_m = the radius of the largest
+  C_l(r) of the profile restricted to |n| <= 2 n_p, searched inside 1.6 rbar (criterion/JOURNAL entry 9); the
+  innermost maximum of the full profile is recorded, not used".
+- **2.5, primary criterion**: "collapse iff X = max over (x, r) of Cbar_l >= X_c, X_c = 0.77 [PROVISIONAL:
+  the areal criterion of arXiv:1907.13311 applied with the first-crossing rule to the profile restricted to
+  |n| <= 2 n_p; to be replaced by C1's measured value and scatter]. The areal average of the full profile is
+  a diagnostic, never a decision: it has no threshold on lattice peaks (TH-2; criterion/JOURNAL entries 7 to
+  9). Any rule built on an areal average uses the first crossing along zeta -> lambda zeta, not the value at
+  the member's own amplitude."
+- **2.5, after (2.5)**: "On a member (2.5) and (2.4) agree at first order only. C_R <= C by the angular
+  variance of the radial gradient (Hawking-mass identity, criterion/JOURNAL entry 6); the coordinate, area
+  and proper-volume means of the curvature are -10, -2, +2 times a mean of |grad zeta|^2
+  (collapse/JOURNAL 14, criterion/JOURNAL 5). Quote which construction every non-linear compaction uses."
+- **2.5, mass**: the X of M = K M_H (X - X_c)^gamma is then the linear X; its K and gamma need C1.
+
+### Failed predictions (all of them, for the report)
+
+- P-CR-5: same peak as the file for R3 on 79 of 86, not at least 80; slope of the average against X 0.07
+  and -0.01, not 0.1 to 0.3.
+- P-CR-6: (b) member scatter about the mean-profile curve 0.024 and 0.038 (largest 0.076 and 0.11) with a
+  bias of -0.019 for R3; (c) R3 (0.011 rms; the cut at |n| <= 8 raises the average by 0.023); (d) R3 (0.27);
+  (e) 21 to 28 per cent, not above 30.
+- P-CR-7: widths of A2 (1.86), B on |n| <= 8 (0.47), L0 (0.26), L1 (0.36), Z (0.83 to 0.96). L0, L1 and Z
+  were refuted outright: the map decorrelates X from nu_t, and zeta at the centre is not a criterion.
+- P-CR-8: Z 5.07; R0 L0 8.19; R0 S587 6.24.
+- P-CR-9: the central pair (factors 1.40 and 1.36, above 1.35).
+- P-CR-10: the linear candidates under the cutoff test (1.0 to 1.3 per cent rms, not below 0.5).
+- P-CR-12: range of rbar k_p (up to 3.52). P-CR-13: three of twelve cells. P-CR-14: the count (69, through Z).
+- P-CR-15: the box mean of |grad zeta|^2 under the map (+1.7 per cent, not +5 to 30).
+- P-CR-16: R3 deficit of G (-0.090), mean A_G (0.348, 0.342), shares above 2/5 (8 and 20 per cent for R0,
+  13.0 at rbar for R3), slope 0.158: all narrowly; the plateau sinks by less than I said.
+- P-CR-17: the SIGN of C_G' - C_R (+0.12, +0.10: removing the box mean overshoots); the level and slope of
+  A_G' for R0; its width for R0 (1.44, not above 1.5).
+- P-CR-18: the constructions agree better on the smooth field than predicted (G - R -0.004 and -0.003,
+  S - R -0.026 and -0.023, nu_c(G) - nu_c(R) +0.003, S +0.58); and the width under R and G for R3 (2.5 and
+  1.8, not below 0.7): the areal average at the member's own amplitude is not monotone.
+- No prediction was written for analyses 2 and 3 (entry 9), and none for the derivation of entry 5.
+
+### Temporary files (mine)
+
+`scratch/orch/tmp/pbh-criterion/` in the main checkout: the launcher `sub.sh`, the debug outputs `dbg_th2/`,
+`dbg_grid/`, `dbg_screen/`, `dbg_an/`, `dbg_an2/`, `dbg_w/`, the logs `dbg_an.log`, `dbg_an2.log`, `an1.log`,
+`an2.log`, `an3.log`, `runC.log`, `runE.log`, and `collapse_journal_copy.md` (a copy of the collapse leg's
+journal as of delta/port, for reading). In my worktree: `criterion/scripts/__pycache__/`. Nothing of anyone
+else's was touched or deleted; I deleted nothing.
