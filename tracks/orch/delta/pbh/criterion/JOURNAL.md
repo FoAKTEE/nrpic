@@ -232,13 +232,13 @@ started. What follows is algebra, labelled [DERIVED]; numbers quoted are those o
    least -7.0 decades for R0. This is before any lattice effect and is the floor of what a compaction
    criterion can say for this spectrum without a collapse run.
 
-## Entry 4 (2026-12-04 18:33 CST): runs B and C started; predictions for run D (before it)
+## Entry 4 (2026-12-04 18:30 CST): runs B and C started; predictions for run D (before it)
 
 Lane back at 18:23. Debug pass (unregistered, NOT a result; 4 members of each set on 4 cores) to exercise
 `run_members.py`, which had never been executed. What I saw in it and cannot unsee: TH-2's first four members
 come out equal to its file to 5 digits; the four screened members of stratum 8 that were drawn have my
 nu_max equal to the strata file's `s_full` to 1e-6, X = 0.84 to 0.90, rbar = 0.45 to 0.65, and
-lambda_c(A2 on |n| <= 8) = 0.84 to 0.87. Run B: `orch-20261205-002631-c2f7193` (exit 0); run C started 18:30.
+lambda_c(A2 on |n| <= 8) = 0.84 to 0.87. Run B: `orch-20261205-002631-c2f7193` (exit 0); run C started 18:28.
 Their outcomes: next entry, from the registered analysis run.
 
 Run D: the screened members of `screen/results/strata_m1_p1e-2.list`, strata 5 to 8 (4 x 32 seeds, full
