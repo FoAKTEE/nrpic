@@ -449,7 +449,7 @@ at a = 64, 81, 100, 121, 132) within 2 sqrt(N) + 2.
 The routine replaces the scan per halo only; the friends-of-friends step is unchanged. K3 on M8 started
 08:10 PST with it (B-20261205-161002-ff96350, 2 workers, background).
 
-## 2026-12-05 09:08 PST: K3 on M8, first try with the sort-once routine (B-20261205-161002-ff96350): four catalogues computed, the fifth lost; stopped; prediction for the second try
+## 2026-12-05 09:06 PST: K3 on M8, first try with the sort-once routine (B-20261205-161002-ff96350): four catalogues computed, the fifth lost; stopped; prediction for the second try
 
 Outcome: four of five catalogues ended (2152, 1472, 3160, 3011 groups of >= 100 particles; FoF 488, 410,
 613, 1058 s; the loop after the sort 10, 42, 11, 16 s). At about 08:52 one of the two pool workers
