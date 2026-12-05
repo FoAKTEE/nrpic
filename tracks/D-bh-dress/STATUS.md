@@ -1,39 +1,40 @@
 # STATUS of D-bh-dress
 
 gate:        G0 PASS (2026-11-20), G1 PASS with reservations (2026-11-21), G2 PASS with reservations
-             (signed 2026-11-26, coord/GATES.md). G3 (growth law, infalling matter, null-test bound) open:
-             scope/SCOPE_G3.md A1-A6 and the note under A6 (confirmed, ruling 0059 item 2); what is missing in
-             stage/G3/OPEN.md. 60 card-hours toward G3; 17.34 used (EG8 1.47, timing 0.05, G-8 2.20, T-6u 0.01,
-             G-12u 8.55, G-8-4N 2.87, G-8-e1 2.19); queued caps 8 (q0159) + 12 (q0161). No G3 package is offered.
-headline:    The code reproduces the exact LTB growth law at M/12 to +0.04 to +0.13 per cent in every 10 M bin
-             from 50 to 494 M (G-12u), at M/8 to +0.17 to +0.25 (G-8), +0.22 to +0.24 with 4N, and +0.19 to
-             +0.34 with the shift damping halved (G-8-e1, gauge read D-20261202-094032-e24dab7).
-             Gauge leg G3-E1 (bound 3e-4): FAILED as written and stays recorded as failed; quoted as a
-             systematic of 1.0e-3 at M/8 (decision 0072 item 4). shift_eta 1 moves the M/8 window means by up
-             to 9.9e-4 after 150 M (a smooth drift of M_AH, -2.0e-3 at 300-400 M), below the mesh difference in
-             every window; the horizon's coordinate radius halves. Cause: the M/12 member G-12u-e1 (q0161) decides
-             between mesh error carried by the coordinates (r = Delta_12/Delta_8 about 0.32-0.47) and a slicing
-             change (r about 1), g3/amend entry 22.
-             Mesh error (no order): |e8 - e12| <= 1.7e-3 raw, 9.9e-4 with vacuum offsets, an offset set in the
-             first 20 M. Finder grid: (16,8) lies 2.2e-4 below (48,24) at both meshes.
-last-result: g3/amend/JOURNAL.md entries 18-22; stage/G3/OPEN.md; DISK.md; note/main.pdf (27 pages) committed.
-failed:      this session: none measured (no run read). Batch 60: G3-E1 (expected <= 1.5e-4, measured 9.9e-4),
-             P-E1b/c/d, G-8-e1's bin band at its top (0.342 against 0.30), the stated reason "slicing unchanged".
-next:        1. G-8-16N (q0159) read when it ends: G3-G4 (S-16N held, entry 21)
-             2. G-12u-e1 (q0161) read when it ends: r per window (entry 22), then probes R2/R3 on processors
-             3. A2's per-particle reader (t = 0 map test, D1* from G2's snapshots), then Claim D and G3-L1;
-                Claim N probes (ES-1L, V-1L at M/8 and M/16, 100-300 M)
-blockers:    G3-G4 needs G-8-16N; Claim D and G3-L1 need A2's reader; the cause of the gauge difference needs
-             G-12u-e1 (entered, waiting); whether G3 may go to review without it is the gate reviewer's question.
-needs:       none open (0072 item 4 answered g3-gauge-leg-refuted-16n).
-offers:      g3/amend/tools/gauge_read.py, legs_read.py, polish_probe.py, make_g3_decks.py (--only16n,
-             --only12ue1), stage/disk/disk_read.py, g2long/tools/continue_chain.sh (passes KEEP_RST on)
-budget:      G3: 60 card-hours; used 17.34, queued caps 20 (expected about 14). Processors this session: one
-             LaTeX build of the note; no simulation or analysis run.
-card jobs:   q0159 D-G3-G8-16N (chain, cap 8, priority 5, keep-rst 3) waiting since 01:56 PST;
-             q0161 D-G3-G12u-e1 (chain, cap 12, priority 5, keep-rst 3, keep-rst-list 12,13,14) waiting since
-             02:36 PST. Two chains: the limit (decision 0064 item 6).
-relaxed lapse: no run uses it; G3 states why no other slicing is possible (SCOPE_G3 section 8).
-disk:        1145 GiB under scratch/D-bh-dress (D-20261202-092720-6481ed2); 624 GiB of intermediate restart
-             files of ended runs could be thinned on the user's word (DISK.md, named files listed); nothing
-             deleted. New chains: about 36 GB (q0159) and at most about 65 GB (q0161).
+             (signed 2026-11-26, coord/GATES.md). G3 open: scope/SCOPE_G3.md A1-A6; what is missing in
+             stage/G3/OPEN.md. No G3 package is offered: Claims D and N and the lead need processor work.
+headline:    The code reproduces the exact LTB growth law within +-0.5 % in every 10 M bin at six members
+             (M/12: +0.04..+0.13 %; M/8 with 16N: +0.23..+0.25 %). Particle leg G3-G4 HOLDS as written with
+             16N (rms ratio 2.4-3.8, means within 3.7e-4; D-20261205-162620-187076f): the N error is about
+             3e-4, the 4N error about 1e-4. Gauge leg: FAILED as written (0072 item 4); the M/12 member reads
+             NEITHER of entry 22's readings: the window-mean difference changes sign (+1e-3 at M/8,
+             -4e-4..-8e-4 at M/12), the horizon-mass part falls from +2.0e-3 to -2.9e-4. Quoted as a
+             systematic of up to 1.0e-3. Finder grid not the cause at M/8 (R2, D-20261205-160825-465898a).
+last-result: g3/amend/JOURNAL.md entries 23-24; stage/G3/OPEN.md; REVIEW-wave3 section 31.
+failed:      entry 22's readings A and B and my expectation (A); its G3-G1 and mass-difference bands; entry
+             19's ratio band [1.4, 3] (three windows above 3); OPEN.md header written 5 min ahead (fixed).
+next:        1. R2 at M/12 (probes of g3g12ue1.00026, running since 08:26 PST): read, entry 25
+             2. A2's per-particle reader (t = 0 map test, D1* from G2 snapshots), then G3-L1, Claim D and the
+                removal-moment split of the gauge leg on the six members (processors)
+             3. Claim N probes (ES-1L, V-1L at M/8 and M/16, 100-300 M); then note, package, verifier
+blockers:    none on cards; G3 waits on processor work only.
+needs:       orch: g3-16n-and-gauge-m12-read (outbox, info and one question: a partial verifier for Claim G).
+offers:      g3/amend/tools/g4r_read.py, gauge_read.py, legs_read.py, polish_probe.py, gpumem_read.py.
+budget:      G3: 60 card-hours; used 30.90 (sacct); queued 0. Processors this session: about 1.5 core-hours.
+card jobs:   none queued or running.
+disk:        +71.1 GB this batch (DISK.md); nothing deleted.
+
+## Delta (decision 0087): peak card memory and the remaining legs
+
+Peak card memory of every card run, from the gpu_mem_peak_MiB footers (D-20261205-161441-3a3bfd8, gpumem.png):
+ABOVE 38 GB (Delta A100 40 GB): G-12u 70461 MiB = 73.9 GB (D-20261129-020450-a57f69b); G-12u-e1 69043 MiB =
+72.4 GB (D-20261203-222421-27e4f97); T-12u 69043 MiB, T-16u 76223 MiB at its failed allocation
+(D-20261128-055309-41ea07a). All others at or below 35.9 GB: FL16 35.85, ES-1L16 35.81, V-1L16 35.66,
+G-8-16N 34.6 (33009 MiB), G-8-4N 32.4, G-8/G-8-e1/EG8/ES-FL 31.9 GB.
+Remaining legs (the particle leg and both gauge members are done here; nothing is run on Delta from here):
+| run | deck | card memory | card-hours (A100) | Delta card | 48-h jobs |
+|---|---|---|---|---|---|
+| G-16u, third mesh member (A1; withdrawn here by 0051 item 3) | g3/amend/decks/g3g16u.athinput | 132.6 GiB = 142.4 GB est. (line through T-12u/T-16u peaks, entry 7) | 25.9 at one card's speed (G-12u's measured 73.8 s/M scaled, entry 7) | none: one H200 (141 GB) is 1 % short; with metric_drvts default about 122 GiB = 131 GB fits one H200 after a processor check of the finder at M/8 [TO VERIFY]; several cards need core to port removal_record and acc_nsphere to MPI (both stop on >1 rank, mpi.md 6) | 1 (H200) |
+| G-8 repeat, card scatter control (optional) | g3/amend/decks/g3g8.athinput | 31.9 GB (D-20261128-062142-c5666c4) | 2.20 | A100 40 GB | 1 |
+| G-12u repeat or G-12u-4N (optional, not in scope) | g3g12u.athinput (+4N data) | 73.9 GB (+0.5 GB for 4N) | 8.55 (+about 1) | H200 | 1 |
+Runs above 38 GB planned: G-16u only (and the optional M/12 repeat).

@@ -765,3 +765,26 @@ open: G-8-e1 (q0128) read; A2's reader and D1*; Claim N probes; G-8-16N data and
   deduced from each chain's restart sequence, to be confirmed before R3); the two queued chains' disk.
 - Card-hours run this session: none. No local run left running.
 open: q0159 and q0161 waiting; A2's reader; Claim N probes; note figures in the note's style.
+
+## 2026-12-05 08:03 PST on (entry written 08:31), lead of batch 77 (Opus): G-8-16N and G-12u-e1 closed and read; R2 at M/8; Delta sizing
+
+- Merged main (core-v0.14, Delta handoff); read decisions 0087-0089 (none names D since 0072); acked 20 messages.
+- Closed with `nrpic-run finish` before any read: q0159 G-8-16N D-20261203-023747-73b83c7 (196 files, 27.32 GB, 5.13
+  card-hours over 7 jobs, one preempted attempt) and q0161 G-12u-e1 D-20261203-222421-27e4f97 (226 files, 43.79 GB,
+  8.43 card-hours over 11 jobs). G3 total 30.90 of 60; nothing queued.
+- Reader `g3/amend/tools/g4r_read.py` and the R2 prediction committed first (entry 23, 465898a); read run
+  D-20261205-162620-187076f (figures g4_read.png, gauge12_read.png looked at); outcomes in g3/amend entry 24:
+  G3-G4 HOLDS as written (ratio 2.38-3.84 in [1.2, 4], ordering 7/7, means within 3.7e-4); entry 19's band [1.4, 3]
+  failed in three windows. G-12u-e1: every run item held; r per window NEITHER (Delta_12 opposite in sign to Delta_8 in
+  6/6 windows, median r -0.66): readings A and B refuted, my expectation A failed; entry 22's G3-G1 band and mass bands
+  failed. Horizon-mass part of the gauge difference +2.0e-3 (M/8), -2.9e-4 (M/12).
+- R2 at M/8 (D-20261205-160825-465898a, 6 cores, 7 min): held (grid offset 2.04e-4 against 2.20e-4). R2 at M/12
+  (D-20261205-162551-a00a5dd, 3 cores) started 08:26 PST; read in this session if it ends, else by the next one.
+- Card memory of every card run from the log footers (gpumem_read.py, D-20261205-161441-3a3bfd8, figure looked at):
+  above 38 GB only G-12u, G-12u-e1 and the T-16u timing; Delta table in STATUS.md (G-16u fits no single Delta card).
+- stage/G3/OPEN.md rewritten (claim by claim; G3 waits on no card run); REVIEW-wave3 section 31; DISK.md batch 77;
+  RISKS R35 updated, R37 closed, R38 and R39 new; outbox to orch g3-16n-and-gauge-m12-read (asks whether Claim G may go
+  to a partial verifier).
+- No new card entry (OPEN.md names no card run G3 waits for). First submission of the reader refused (production
+  needs --preregistered; trap 34) and resubmitted; one OPEN.md header written 5 min ahead of the clock, corrected.
+open: R2 at M/12 read; A2's per-particle reader; Claim N probes; note text and figures; package and verifier.
