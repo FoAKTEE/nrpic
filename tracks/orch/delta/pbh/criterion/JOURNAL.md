@@ -308,3 +308,56 @@ integrand minus 2 D(r): to leading order the geometric compaction is the reader'
 D is fed by k^2 P(k): by the SHORT modes. This is the same disease as the tangency of entry 2 and the
 q_lin of entry 3, in a second place: every non-linear compaction of a lattice peak contains the short
 modes at second order with a weight that depends on the construction.
+
+## Entry 6 (2026-12-04 19:05 CST): the three constructions on my members: definitions, an identity, predictions (before run E)
+
+Read after entry 5 was committed: collapse/README sections 12 and 13 and `collapse/scripts/check_id.py`
+`compaction_from_data` (definitions only). The three constructions, all with the same outer form
+C_X(r) = (1/(3 R_X)) int_0^r <R[gamma]>_X R_X^2 dR_X (on the constant-mean-curvature slice the density is
+R[gamma]/(6 H^2) at leading order, so 2 H^2 int delta R^2 dR / R is this):
+- **reader (R)**: R[gamma] of the angular mean zbar(r), R_R = r e^zbar; closed form (2/3)[1 - (1 + r zbar')^2].
+  Everything in entries 0 to 4, TH-2's run and `peaks.characterise`/`threshold.classify` use THIS one.
+- **geometric (G)**: area-weighted shell mean <e^(2 zeta) R>/<e^(2 zeta)> = -(4 <lap zeta> + 2 <|grad zeta|^2>)
+  / <e^(2 zeta)>, R_A = r <e^(2 zeta)>^(1/2) (`analysis/ricci_compaction.py`, DESIGN (2.5)).
+- **separate (S)**: plain shell mean of R[gamma] (of the density), R_S = r e^zbar (`check_id.py`).
+
+**An identity for the quasi-local mass [DERIVED].** The Hawking mass of the coordinate sphere on a slice
+with K = -3H gives the compaction (2/3)[1 - (1/16 pi) oint H_S^2 dA] (DESIGN 13.4). For gamma = e^(2 zeta)
+delta the mean curvature of the coordinate sphere is H_S = 2 e^(-zeta) (1/r + d_r zeta) and dA = e^(2 zeta)
+r^2 dOmega, so (1/16 pi) oint H_S^2 dA = <(1 + r d_r zeta)^2>_shell and
+
+    C_Hawking(r) = (2/3)[1 - (1 + r zbar')^2] - (2/3) r^2 Var_shell(d_r zeta)     (exact).
+
+The reader's value is an UPPER bound of the Hawking compaction of the same sphere; the deficit is the
+angular variance of the radial gradient, (1/3) <D> for isotropic short modes, i.e. (2/9) <D> r^2: the same
+leading term as the area-weighted Ricci mean. So G is the construction with a quasi-local-mass meaning, and
+its deficit against R measures how wrinkled the coordinate sphere is in the physical geometry, not a
+smaller mass inside a round surface. I do not compute C_Hawking in run E (it needs the l = 2 shell
+projections of grad zeta grad zeta); G stands for it.
+
+**Run E**: the 384 members of run C again (same seeds, both rungs, band 32), at the centre, rbar and r_sh
+that run C found with R; the angular means of e^(2 zeta), lap zeta, |grad zeta|^2 and R[gamma] by the same
+Fourier-shell route (derivatives spectral); C_R, C_G, C_S and their areal averages
+A_X(r) = (1/R_X^3) int C_X d(R_X^3) at lambda = 1; the same with the box mean of the curvature removed
+under the construction's own weight (C_G', C_S'); the same on the field low-passed to |n| <= 8.
+Predictions (an estimate of the box mean <|grad zeta|^2> of 1.3 to 1.6 at P_max = 1e-2 is inferred from the
+relayed numbers of the collapse leg's test peak: 0.107 - 0.072 at r = 0.32; I have not measured it):
+- **P-CR-15 (identities on the lattice).** mean(R)/mean(e^(-2 zeta)|grad zeta|^2) = -10 and
+  mean(e^(3 zeta) R)/mean(e^zeta |grad zeta|^2) = +2 within 2 per cent for every member (products on the
+  128^3 mesh alias a little for the mapped field); the trapezoid form of C_R equals the closed form to 2e-3.
+  Box mean <|grad zeta|^2> between 1.0 and 2.0 (R0), larger by 5 to 30 per cent for R3.
+- **P-CR-16 (full field, as is).** At r_sh: C_G - C_R between -0.06 and -0.18 (mean over members, R0) and
+  -0.10 to -0.30 (R3); C_S - C_R between -0.3 and -0.9 (R0). Averages: A_G(r_sh) mean between 0.27 and
+  0.34 (R0), 0.20 to 0.33 (R3); fewer than 5 per cent (R0) and 12 per cent (R3) of the members have
+  A_G >= 2/5 at r_sh or at rbar; no member has A_S >= 2/5. So with G or S "no threshold" turns into "no
+  collapse in the sampled range": the plateau stays (slope of A_G against X below 0.15) and sinks.
+- **P-CR-17 (box mean removed).** C_G' - C_R at r_sh: |mean| below 0.03 for R0; -0.02 to -0.12 for R3
+  (the gradient energy is larger near the peak after the map). A_G'(r_sh) has R0 bin means inside
+  [0.33, 0.42] at every nu_t, slope against X below 0.15, and the probit of "A_G' >= 2/5" is wider than
+  1.5: **the finding survives under G' as under R**. A_S': members scatter by more than 0.05 (rms) about R.
+- **P-CR-18 (smooth field, |n| <= 8).** The constructions come closer: C_G - C_R at r_sh(8) between -0.01
+  and -0.04, C_S - C_R between -0.05 and -0.20 (box mean kept). "A_X >= 2/5 inside r_sh(8)" has a probit
+  width below 0.7 under R and G for both rungs, nu_c(G) above nu_c(R) by 0.1 to 0.6; under S the threshold
+  rises by more than 0.8 or leaves the sampled range.
+Refuted: the identities by more than 5 per cent (then my derivation or my spectral code is wrong); P-CR-16
+if more than a quarter of the members reach 2/5 under G; P-CR-17 if G' has a probit width below 1.
