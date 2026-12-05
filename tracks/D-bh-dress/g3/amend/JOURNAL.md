@@ -677,3 +677,35 @@ owner: q0159 (waiting) and this one = two, the limit. Disk: a restart pair is 6.
 prt); at rest at most six pairs (three newest + three named) = 41 GB, up to three more during a segment before the trim
 = 62 GB, plus 2.2 GB of snapshots, slices and histories (G-12u without rst/): at most about 65 GB, below the 0.3 TB
 bound (without retention it would be about 190 GB, as G-12u).
+
+## Entry 23 (2026-12-05 08:10 PST, lead of batch 77, before any output of G-8-16N or G-12u-e1 is read): state, reader, card-hours, and the prediction for R2
+
+State, seen before writing this (no horizon, removal or snapshot file of either run opened): q0159 and q0161 `done`;
+both chain/STATUS DONE (tlim, 400 M). By sacct [VERIFIED]: G-8-16N (D-20261203-023747-73b83c7) jobs 6134, 6155, 6164,
+6172, 6179, 6186 (PREEMPTED after 9:01, the chain's SIGTERM path wrote a restart and resubmitted), 6196: 18465 s =
+5.13 card-hours in 6 counted segments + 1 cut attempt; entry 19's cost [4.5, 8] (about 5.5 in about 7) HELD.
+G-12u-e1 (D-20261203-222421-27e4f97) jobs 6167 ... 6232, eleven, 6183 PREEMPTED after 24:44: 30334 s = 8.43 card-hours
+in 11 jobs; entry 22's cost [7.5, 10.5] and cap 12 HELD. G3 total 17.34 + 5.13 + 8.43 = 30.90 of 60. Both runs are
+being closed by `nrpic-run finish` (16N first, then e1); nothing is read before each close ends.
+Restart files kept (headers read): G-8-16N rst 00020-00022 (350, 375, 400 M); G-12u-e1 rst 00012-00014 (178.25, 200.0,
+218.06 M; the named three) and 00024-00026 (375.0, 376.77, 400.0 M). R2/R3 partners confirmed by header: g3g8e1.00018 =
+400 M, g3g8e1.00009 = 200 M, g3g8.00016 = 200 M, g3g12u.00013 = 200 M (g3g8.00025 and g3g12u.00026 = 400 M, entry 17).
+
+Reader: `tools/g4r_read.py` (written now; legs_read.read_member per member; members G-8, G-8-4N, G-8-16N, G-12u,
+G-8-e1, G-12u-e1; vacuum offsets from D-20261201-125406-d4a8a2d as before), one registered processor run, figures
+`g4_read.png` (G3-G4) and `gauge12_read.png` (r per window). It applies entry 19/21 (G3-G4 as SCOPE_G3 section 4 with
+A4 S1) and entry 22 exactly as written; no criterion or band is changed here. Added (not criteria): the standard
+deviation of each mass difference about its window mean beside the rms, and sigma(r) from the window standard errors.
+
+R2 (entry 22's later reading; polished probes on grids A16 = (16,8), A32 = (32,16), A48 = (48,24) of the 400 M slices of
+G-8-e1 (g3g8e1.00018) and G-12u-e1 (g3g12ue1.00026), processors, polish_probe.py, the v0.10 threaded build as entry 17;
+the base-gauge partners g3g8.00025 and g3g12u.00026 were probed on all three grids in entry 17 and are not rerun).
+Prediction [JUDGEMENT: the angular truncation is set by the horizon's shape in angle, which the coordinate size does
+not change much]: every probe found, exit 0; (A48 - A16)/M_AH at each e1 slice in [1.5e-4, 3.0e-4] and within 5e-5 of
+its base gauge's (2.20e-4 at M/8, 2.22e-4 at M/12, entry 17), so the finder's grid moves M_AH(e1) - M_AH(base) by less
+than 1e-4 of 2.0e-3 (M/8) and is not a candidate for Delta; (A48 - A32) below a third of (A32 - A16). Refuted if
+either e1 offset differs from its base gauge's by more than 1e-4 (then at least that part of Delta is the finder's grid
+and the gauge differences are re-read on A48). Reproduction: where the run has its own search at exactly 400.0 M,
+the A16 probe agrees with it within 5e-6.
+R3 (the same at 200 M on g3g8e1.00009, g3g12ue1.00013, g3g8.00016, g3g12u.00013: twelve probes, about 1.5 hours on 6
+cores) is NOT run in this session (time); it follows only if R2 or the r reading leaves the finder open.
