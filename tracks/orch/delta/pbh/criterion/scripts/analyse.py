@@ -22,8 +22,10 @@ import crit_lib as cl  # noqa: E402
 PBH = os.path.normpath(os.path.join(HERE, "..", ".."))
 CL587 = 0.8724163728681704
 NU_F1 = float(norm.isf(2.6e-15))            # Q(nu) = 2.6e-15 (f_PBH = 1 at 1e-12 M_sun, DESIGN 2.6)
-CANDS = ["K0", "A1", "A2", "A2_16", "A2_8", "Bfull", "B16", "B8", "S587", "S587_8", "L0g", "L1g", "L1m", "Zg", "Zm",
-         "T2", "T2_8"]
+CANDS = ["K0", "A1", "A2", "A2_16", "A2_8", "Bfull", "B16", "B8", "S587", "S587_8", "L0g", "L1g", "L1m", "L1p", "Zg",
+         "Zm", "T2", "T2_8"]
+X_PROP = 0.77                               # proposed constant of the linear criterion (entry 8)
+PILOT_BINS = (0.85, 0.95, 1.00, 1.05, 1.15)  # collapse/README section 13
 INF = float("inf")
 
 
@@ -56,6 +58,8 @@ def lam_c(o, name, const):
         return 0.883 / o["X"]
     if name == "L1m":
         return const["X"] / o["X"]
+    if name == "L1p":
+        return X_PROP / o["X"]
     if name == "Zg":
         return 0.8214 / (o["zpk"] - o["zmean"])
     if name == "Zm":
@@ -123,6 +127,60 @@ def diagnose(o, curve, rung):
     return diag
 
 
+def meanprofile_bands(sig):
+    """Gaussian mean profile (band-32 statistics, run A's shell table): the candidates when the PROFILE is
+    restricted to |n|^2 <= mcut."""
+    d = np.load(os.path.join(PBH, "m1", "results", "shells_p1e-2.npz"))
+    lut = dict(zip(d["n2"].tolist(), d["mult"].tolist()))
+    rows = np.atleast_2d(np.loadtxt(os.path.join(PBH, "screen", "inputs", "m1_p1e-2_n128_Nf.modes")))
+    mm = rows[:, 0].astype(np.int64)
+    w = np.array([lut[int(v)] for v in mm]) * (rows[:, 1] ** 2 + rows[:, 2] ** 2) / cl.TWO_PI ** 3
+    q = np.sqrt(mm.astype(float))
+    rs = np.linspace(0.5, 1.0, 5001)
+    var = np.array([np.sum(w * (4.0 * cl.kj2(q * x)) ** 2) for x in rs])
+    j = int(np.argmax(var))
+    r0 = float(rs[j])
+    s1 = w * 4.0 * cl.kj2(q * r0) / var[j]
+    amps = np.arange(0.30, 1.6001, 0.0005)
+    out = {}
+    print(f"\nGaussian mean profile, the criterion applied to the profile of |n| <= n_cut (r0 {r0:.4f}, sigma "
+          f"{np.sqrt(var[j]):.6f}; this run's {sig:.6f}):")
+    for nc in (4, 6, 8, 12, 16, 24, 32):
+        o = cl.analyse_profile(mm, s1, r0, mcut=nc * nc, nfine=480, lam_grid=amps, levels=(0.4,))
+        row = dict(a_A2=o["lamA_sh_0.4"], cross=bool(o["crossA_sh_0.4"]), gmax=o["gmax_sh"], a_B=o["lamB"],
+                   a_S587=CL587 / o["clm"], a_T2=o["lam2"], qlin=o["qlin"], rsh_kp=4 * o["rsh"],
+                   X_of_a1=o["cbl_rbar"])
+        out[str(nc)] = row
+        print(f"   n_cut {nc:2d}: A2 nu_c {row['a_A2'] / sig:6.3f} ({'crossing' if row['cross'] else 'NO crossing: type II'}"
+              f", largest average {row['gmax']:.4f}); B {row['a_B'] / sig:6.3f}; S587 {row['a_S587'] / sig:6.3f}; "
+              f"T2 {row['a_T2'] / sig:6.3f}; q_lin {row['qlin']:.3f}; r_sh k_p {row['rsh_kp']:.3f}")
+    return out
+
+
+def pilot(rows):
+    """16 peaks in the four bins of X/X_PROP of collapse/README 13, four per bin, by a fixed rule: among the
+    converged members of the bin, in turn the largest and the smallest ln[lambda_c(A2,8)/lambda_c(L1)] (shape) and
+    the largest and the smallest ln[lambda_c(A2,full)/lambda_c(A2,8)] (short modes). A second stage of 8 per
+    middle bin continues the same cycle."""
+    keyf = [lambda r: -np.log(r["lam"]["A2_8"] / r["lam"]["L1p"]), lambda r: np.log(r["lam"]["A2_8"] / r["lam"]["L1p"]),
+            lambda r: -np.log(r["lam"]["A2"] / r["lam"]["A2_8"]), lambda r: np.log(r["lam"]["A2"] / r["lam"]["A2_8"])]
+    sel = {"stage1": [], "stage2": []}
+    for b, (lo, hi) in enumerate(zip(PILOT_BINS[:-1], PILOT_BINS[1:])):
+        pool = [r for r in rows if r["conv"] and not r["rbar_edge"] and lo <= r["X"] / X_PROP < hi]
+        n_in = len(pool)
+        want = 4 + (8 if b in (1, 2) else 0)
+        got = []
+        k = 0
+        while pool and len(got) < want:
+            r = min(pool, key=keyf[k % 4])
+            pool.remove(r)
+            got.append(dict(r, bin=b, rule=("shape+", "shape-", "short+", "short-")[k % 4], n_in_bin=n_in))
+            k += 1
+        sel["stage1"] += got[:4]
+        sel["stage2"] += got[4:]
+    return sel
+
+
 def load(d, name):
     return json.load(open(os.path.join(d, name)))
 
@@ -134,6 +192,7 @@ def main():
     ap.add_argument("--B")
     ap.add_argument("--C")
     ap.add_argument("--D")
+    ap.add_argument("--E")
     ap.add_argument("--nofig", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -304,8 +363,9 @@ def main():
                   "clm8/X": [x["clm_m64"] / x["X"] for x in o], "rsh8/rbar": [x["rsh_m64"] / x["rbar"] for x in o],
                   "cl2/X2": [x["cl2_rbar"] / x["X"] ** 2 for x in o], "X": X.tolist(), "nu_t": nu.tolist()}
             reg = {}
-            for cand, ck in (("A2", "crossA_sh_0.4"), ("A2_8", "crossA_sh_0.4_m64"), ("A1", "crossA_bar_0.4")):
-                ok = np.array([bool(x[ck]) for x in o])
+            for cand, ck in (("A2", "crossA_sh_0.4"), ("A2_8", "crossA_sh_0.4_m64"), ("A1", "crossA_bar_0.4"),
+                             ("B8", None), ("S587_8", None), ("B16", None), ("Bfull", None)):
+                ok = np.array([bool(x[ck]) for x in o]) if ck else np.ones(len(o), bool)
                 y = np.log(lam_all[(rung, 32)][cand] * X)
                 r = dict(n_cross=int(ok.sum()), mean_Xc=float(np.exp(y[ok].mean())) if ok.any() else None,
                          sd_ln_Xc=float(y[ok].std(ddof=1)) if ok.sum() > 2 else None,
@@ -358,17 +418,30 @@ def main():
                        rbar_kp=4 * o["rbar"], zeta_pk=o["zpk"] - o["zmean"], clm=o["clm"], clm8=o["clm_m64"],
                        A_rbar=o["A_rbar"], A_rsh8=o["A_rsh_m64"], gmax_sh8=o["gmax_sh_m64"], trapped=o["trapped"],
                        x=o["x"], conv=o["conv"], qlin8=o["qlin_m64"], rsh8_over_rbar=o["rsh_m64"] / o["rbar"],
-                       zeta0=o["zeta0"], cross8=bool(o["crossA_sh_0.4_m64"]), rbar_edge=bool(o["rbar_edge"]))
+                       zeta0=o["zeta0"], cross8=bool(o["crossA_sh_0.4_m64"]), rbar_edge=bool(o["rbar_edge"]),
+                       rbar=o["rbar"], rsh8=o["rsh_m64"], rsh=o["rsh"], cm8=float(cl.c_of_cl(o["clm_m64"])),
+                       A_rsh=o["A_rsh"], q8_at_B=float(o["qlin_m64"] / ((1 - 0.375 * o["lamB_m64"] * o["clm_m64"])
+                                                                         * (1 - 0.75 * o["lamB_m64"] * o["clm_m64"]))))
             row["lam"] = {c: float(lam_c(o, c, const["R3"])) for c in CANDS}
             rows.append(row)
         ds = np.array([abs(r["s_full"] - r["s_file"]) for r in rows if r["s_file"] == r["s_file"]])
         print(f"\nD: {len(rows)} screened members (R3). max |s_full - strata file| = "
               f"{(ds.max() if ds.size else float('nan')):.2e} on {ds.size}")
-        use = ["A1", "A2", "A2_8", "B8", "S587_8", "L1m", "Zm", "L1g", "T2_8"]
+        use = ["A1", "A2", "A2_8", "B8", "S587_8", "L1m", "L1p", "L1g", "T2_8"]
         print("   collapse (lambda_c <= 1) by stratum: " + "; ".join(
             f"s{st:02d}: " + " ".join(f"{c} {sum(r['lam'][c] <= 1 for r in rows if r['stratum'] == st)}" for c in use)
             + f" of {sum(r['stratum'] == st for r in rows)}" for st in sorted({r["stratum"] for r in rows})))
         res["D"] = dict(rows=rows, max_ds=float(ds.max()) if ds.size else None)
+        core3 = ["A2_8", "B8", "S587_8", "L1p"]
+        for r in rows:
+            v = np.array([r["lam"][c] for c in core3])
+            r["amb3"] = bool(v.min() <= 1.0 < v.max())
+        amb3 = [r for r in rows if r["amb3"]]
+        print(f"   ambiguous among {core3}: {len(amb3)} members; by stratum "
+              + str({int(st): sum(r['amb3'] for r in rows if r['stratum'] == st) for st in sorted({r['stratum'] for r in rows})})
+              + f"; their X from {min(r['X'] for r in amb3):.4f} to {max(r['X'] for r in amb3):.4f}, s_full from "
+              f"{min(r['s_full'] for r in amb3):.3f} to {max(r['s_full'] for r in amb3):.3f}")
+        res["D"]["amb3"] = dict(n=len(amb3), core=core3)
         core = ["A2_8", "B8", "L1m", "Zm"]
         for r in rows:
             v = np.array([r["lam"][c] for c in core])
@@ -407,10 +480,39 @@ def main():
                   + " ".join(f"{r['lam'][c]:6.3f}" for c in use) + f"  {r['spread']:.3f}"
                   + ("  AMB" if r["ambiguous"] else "") + ("" if r["cross8"] else "  noX")
                   + ("" if r["conv"] else "  NC"))
+        sel = pilot(rows)
+        res["D"]["pilot"] = sel
+        for stage in ("stage1", "stage2"):
+            print(f"   PILOT {stage}: X_c = {X_PROP}; bins of X/X_c {PILOT_BINS}; r_m = r_sh of the |n| <= 8 angular-mean "
+                  "profile (reader's construction); centre in index units of the 128^3 array")
+            print("   bin rule    seed            str  X       X/X_c  centre (cells)              rbar    r_m     "
+                  "r_m k_p  C(r_m)  lam_c: L1    A2(8)  B(8)   S587(8) A2full T2(8)")
+            for r in sel[stage]:
+                print(f"   {r['bin']}   {r['rule']:6s}  {r['seed']}  s{r['stratum']:02d}  {r['X']:.4f}  {r['X'] / X_PROP:.3f}  "
+                      f"({r['x'][0]:7.3f}, {r['x'][1]:7.3f}, {r['x'][2]:7.3f})  {r['rbar']:.4f}  {r['rsh8']:.4f}  "
+                      f"{4 * r['rsh8']:.3f}    {r['cm8']:.3f}        " + "  ".join(
+                          f"{r['lam'][c]:.3f}" for c in ("L1p", "A2_8", "B8", "S587_8", "A2", "T2_8"))
+                      + f"   (bin holds {r['n_in_bin']})")
+        with open(os.path.join(a.out, "pilot_peaks.txt"), "w") as fh:
+            fh.write("# pilot peaks for the collapse leg (criterion agent). Construction: reader (angular mean of zeta "
+                     "about the centre).\n# X = max over centre and radius of Cbar_l[zeta]; X_c = %.3f; r_m = radius of "
+                     "the largest C_l of the angular-mean profile\n# restricted to |n| <= 8; rbar = arg-max radius of "
+                     "Cbar_l; centre in index units (0..128) of the member's 128^3 array;\n# lambda_c: predicted "
+                     "critical scale of zeta -> lambda zeta for each candidate.\n" % X_PROP)
+            fh.write("# stage bin rule seed stratum X X/X_c cx cy cz rbar r_m lam_L1 lam_A2_8 lam_B_8 lam_S587_8 "
+                     "lam_A2_full lam_T2_8\n")
+            for stage in ("stage1", "stage2"):
+                for r in sel[stage]:
+                    fh.write(f"{stage} {r['bin']} {r['rule']} {r['seed']} {r['stratum']} {r['X']:.5f} "
+                             f"{r['X'] / X_PROP:.4f} {r['x'][0]:.4f} {r['x'][1]:.4f} {r['x'][2]:.4f} {r['rbar']:.5f} "
+                             f"{r['rsh8']:.5f} " + " ".join(f"{r['lam'][c]:.4f}" for c in (
+                                 "L1p", "A2_8", "B8", "S587_8", "A2", "T2_8")) + "\n")
+    res["meanprofile_bands"] = meanprofile_bands(sig)
     json.dump(res, open(os.path.join(a.out, "analysis.json"), "w"), indent=1, default=float)
     if not a.nofig:
         import make_figs
-        make_figs.make(a.out, mp, cv, key, memB, memC, res)
+        memE = load(a.E, "weightings.json")["members"] if a.E else None
+        make_figs.make(a.out, mp, cv, key, memB, memC, res, memE)
 
 
 if __name__ == "__main__":

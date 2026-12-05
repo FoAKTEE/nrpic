@@ -14,7 +14,7 @@ def _probit(nu, nu_c, w):
     return ndtr((nu - nu_c) / max(w, 1e-6))
 
 
-def make(out, mp, cv, key, memB, memC, res):
+def make(out, mp, cv, key, memB, memC, res, memE=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -42,11 +42,11 @@ def make(out, mp, cv, key, memB, memC, res):
             ax.plot([x["X"] for x in o], [x["A_rsh_m64"] for x in o], "s", ms=2.2, color=green, alpha=0.45, mew=0,
                     label="lattice peaks, areal inside $r_{\\rm sh}$ ($|n|\\leq 8$)")
         ax.set_xlim(0.45, 1.2)
-        ax.set_ylim(0.30, 0.62)
+        ax.set_ylim(0.30, 0.72)
         ax.set_xlabel("$\\bar{\\mathcal{C}}_l$ of the peak (maximum over centre and radius)")
         ax.set_title(title)
     axs[0].set_ylabel("volume average of $\\mathcal{C}$")
-    axs[0].legend(loc="upper left", fontsize=7.5)
+    axs[0].legend(loc="upper left", fontsize=7, ncol=1, handlelength=1.6, borderaxespad=0.3)
     fig.savefig(os.path.join(out, "fig_meanprofile.png"), dpi=200)
     plt.close(fig)
 
@@ -91,7 +91,7 @@ def make(out, mp, cv, key, memB, memC, res):
         nu = np.array(res["C_nu"])
         show = ["K0", "A1", "A2", "A2_8", "Bfull", "B8", "S587", "S587_8", "L1g", "L1m", "Zm", "T2_8"]
         fig, axs = plt.subplots(3, 4, figsize=(fs.FULL_WIDTH, 6.0), sharex=True, sharey=True)
-        fig.subplots_adjust(left=0.07, right=0.985, bottom=0.08, top=0.95, wspace=0.06, hspace=0.22)
+        fig.subplots_adjust(left=0.07, right=0.985, bottom=0.08, top=0.94, wspace=0.06, hspace=0.30)
         ed = np.arange(5.0, 9.51, 0.25)
         mid = 0.5 * (ed[:-1] + ed[1:])
         xs = np.linspace(5.0, 9.5, 300)
@@ -107,7 +107,7 @@ def make(out, mp, cv, key, memB, memC, res):
                     lab.append(f"{rung} {row['nu_c']:.2f}, {row['w_c']:.2f}")
                 else:
                     lab.append(f"{rung} none")
-            ax.set_title(c + "   " + "; ".join(lab), fontsize=7.5)
+            ax.set_title(c + "\n" + "; ".join(lab), fontsize=7)
             ax.set_ylim(-0.05, 1.05)
         for ax in axs[-1]:
             ax.set_xlabel("$\\nu_t$")
@@ -141,7 +141,7 @@ def make(out, mp, cv, key, memB, memC, res):
         # ------------------------------------------------------------ 5: profiles of some members
         pm = [m for m in memC if "prof_R3_b32" in m]
         if pm:
-            pm = pm[:8]
+            pm = pm[::2][:8]
             fig, axs = plt.subplots(2, 4, figsize=(fs.FULL_WIDTH, 4.4), sharex=True, sharey=True)
             fig.subplots_adjust(left=0.07, right=0.985, bottom=0.11, top=0.93, wspace=0.06, hspace=0.20)
             for ax, m in zip(axs.ravel(), pm):
@@ -155,6 +155,8 @@ def make(out, mp, cv, key, memB, memC, res):
                 ax.set_title(f"$\\nu_t$ = {m['nu_t']:.2f}", fontsize=8)
                 ax.set_ylim(-0.2, 1.6)
                 ax.set_xlim(0, 1.6)
+                ax.set_xticks([0, 0.5, 1.0, 1.5])
+                ax.set_xticklabels(["0", "0.5", "1", "1.5"])
             axs[0, 0].legend(loc="upper left", fontsize=6.5)
             for ax in axs[-1]:
                 ax.set_xlabel("$r/\\bar r$")
@@ -162,3 +164,34 @@ def make(out, mp, cv, key, memB, memC, res):
                 ax.set_ylabel("linear compaction")
             fig.savefig(os.path.join(out, "fig_profiles.png"), dpi=200)
             plt.close(fig)
+
+    # ---------------------------------------------------------------- 6: the three constructions (run E)
+    if memE is not None:
+        fig, axs = plt.subplots(2, 2, figsize=(fs.FULL_WIDTH, 5.6), sharex=True, sharey="row")
+        fig.subplots_adjust(left=0.085, right=0.985, bottom=0.09, top=0.94, wspace=0.05, hspace=0.16)
+        nu = np.array([m["nu_t"] for m in memE])
+        ed = np.arange(5.0, 9.51, 0.5)
+        mid = 0.5 * (ed[:-1] + ed[1:])
+        series = (("R", "k", "-", "reader (angular mean of $\\zeta$)"), ("G", blue, "-", "geometric (area-weighted Ricci)"),
+                  ("Gp", blue, "--", "geometric, box mean removed"), ("S", red, "-", "plain shell mean of the Ricci scalar"),
+                  ("Sp", red, "--", "plain shell mean, box mean removed"))
+        for i, (suffix, rowname) in enumerate((("", "all modes"), ("_8", "$|n|\\leq 8$"))):
+            for j, rung in enumerate(("R0", "R3")):
+                ax = axs[i, j]
+                for k, col, ls, lab in series:
+                    y = np.array([m[rung + suffix][f"A{k}_rsh"] for m in memE])
+                    mean = np.array([y[(nu >= lo) & (nu < hi)].mean() for lo, hi in zip(ed[:-1], ed[1:])])
+                    sd = np.array([y[(nu >= lo) & (nu < hi)].std() for lo, hi in zip(ed[:-1], ed[1:])])
+                    ax.plot(mid, mean, color=col, ls=ls, lw=1.5, label=lab)
+                    fs_band = dict(color=col, alpha=0.12, lw=0)
+                    ax.fill_between(mid, mean - sd, mean + sd, **fs_band)
+                ax.axhline(0.4, **fs.MASK_LINE)
+                ax.set_title(f"{rung}, {rowname}", fontsize=9)
+                if i == 1:
+                    ax.set_xlabel("$\\nu_t$")
+            axs[i, 0].set_ylabel("areal average of $\\mathcal{C}$ inside $r_{\\rm sh}$")
+        axs[0, 0].set_ylim(0.0, 1.0)
+        axs[1, 0].set_ylim(0.30, 0.56)
+        axs[0, 0].legend(loc="upper left", fontsize=7)
+        fig.savefig(os.path.join(out, "fig_weightings.png"), dpi=200)
+        plt.close(fig)
