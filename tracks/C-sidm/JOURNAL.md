@@ -2691,3 +2691,27 @@ did not fit these case names: C-20261202-232837-6dd3f49 failed, on record); fig_
   release, its OS calibration and a conservative filter.
 - card-hours: none started this session; closed this session 1.40 (q0164); G3 used 28.05 of 80
   (`nrpic-run budget`), 10 requested by q0155.
+
+## 2026-12-05T16:06Z  batch 77: q0155 ended; seen before writing; predictions for the readings (Q52B stands as written 2026-12-02T09:22Z)
+
+q0155 (G3M16-52, run C-20261203-024021-8922c3a, 0.52 on mesh B, N = 1e6) ended: chain DONE (tlim) at
+800 M in 11 segments, last job 6220 (events.log 2026-12-04 15:31:32). Being closed now (nrpic-run finish
+started 16:03Z). Seen before writing (finder status file only, awk): 400 searches 0 to 798 M, none found,
+every one reason 4 "mean radius negative". Nothing else seen (no lapse, probe or history column read). 34
+restart files kept (every third number 0 to 90 plus 88, 89, 90; 800 M is cc.00090.rst).
+Q52B (stable to 800 M: no found search, alpha_min > 0.3, 20 M block means of alpha_c - alpha_c(0) within
+[-0.04, +0.04]) and Q52B.2 are judged by g3a_read.py as written. Added now, before the readers:
+- Q52B-CD (cd_read.py, reference A-52 = G3A-52 on mesh A, C-20261128-150913-51d43ec, beside B-56 and
+  A-56): the 0.52 member on B has central energy density block means above A-52's by 2 to 15 per cent at
+  50-150 M (B denser at the centre from the start, as CT2 and CD.1 read for 0.56), and the ratio does not
+  run away (below 1.3 at every block to 300 M) [JUDGEMENT, 60 per cent]. Refuted: B/A within 1 per cent
+  of 1 to 150 M, or a ratio above 1.3 before 300 M without a collapse. The scatter ratio of single
+  samples B-52/A-52 lies between 1.8 and 3.5 (sqrt(8) noise per cell) [JUDGEMENT, 65 per cent].
+- Q52B-FL: |int_E_filtered / int_E - 1| below 3e-4 over 0-800 M (as A and B before collapse)
+  [JUDGEMENT, 70 per cent]. Refuted: above 1e-3 at any time.
+- OF52B (offline_grid.sh on cc.00090.rst at 800 M, grids "32 32n65", 64 cycles per M, threaded
+  core-v0.10 processor build, the series' release): case a reproduces the in-run row (not found, reason
+  4); g32 (ntheta 33) and g32n65 (ntheta 65) not found with reason 8 (no trapped round sphere among the
+  24 of the scan, 0.1 to 4 M) [JUDGEMENT, 85 per cent]. Refuted: any trapped round sphere, or a found
+  surface on either grid (then a horizon the in-run finder missed exists at 800 M and Q52B's "no found
+  search" is not a fate).
