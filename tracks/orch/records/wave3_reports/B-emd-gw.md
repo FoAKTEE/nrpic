@@ -1334,3 +1334,59 @@
   "Card queue: nothing of B-emd-gw is queued or running."
  ]
 }
+
+## Batch 77 (2026-12-05), B-emd-gw:lead
+
+**paused**: False
+
+**summary**: I closed the Newtonian particle-mesh run and measured its error term. Every error term the scope (A12) defines is now measured, and a = 32 is still not covered: no departure is claimed there, as A12 requires. I also wrote the halo catalogue routine that sorts labels once, and with it K3 holds. Nothing failed silently, nothing is running, no card-hours were used, and the branch is pushed (71d744441).
+
+**Runs left from batch 72.** Both had ended. M8's close finished on its own (commit 90c67a4fa). The particle-mesh run B-20261203-030147-148a354 exited 0 on 2026-12-03 at 13:20Z. I closed it this session; it hashed 113 GB.
+
+**Particle-mesh term (e_pm).** I read the run with both readers of the reference: wave_seed.py (B-20261205-162823-384dc6d) and newton_wave.py with a new two-member switch (B-20261205-162828-75a7098). The budget run is B-20261205-171234-35d33fc; I looked at budget_pm.png and newton_wave.png.
+- e_pm = 0.0001, 0.0013, 0.0014, 0.0065, 0.0109 at a = 16, 25, 32, 49, 66. That is 2.5 to 5 times smaller than the mesh error of the relativistic runs.
+- With e_pm in, |ΔR|/e = 0.09, 1.02, 2.35, 0.38, 0.37. Adding M8's 128/256 mesh term gives 0.09, 0.98, 1.66, 0.33, 0.37.
+- At a = 32, |ΔR| is 2.35 e (1.66 e with M8's term). What the runs support there is the bound X(32) = 0.037 (0.042 with M8's term). Two possible causes are not measured: the shift's share after a ≈ 30, and a 256³ member at amplitude 0.028 (M8b).
+
+**K3 (halo counts of M8).** The new routine halo_sorted.py gave the same catalogue as the old one to the bit on a planted test box (B-20261205-160651-2cb5752). Results are from catalogues B-20261205-170615-ba105f2 and judgement B-20261205-172713-4efb7a1; I looked at k3.png.
+- M8 halo counts are 9, 11, 14, 8, 11 against q0060's 8, 13, 15, 15, 22, inside 2√N+2 at every epoch.
+- The counts did not rise toward the 128³ counts.
+- Unexpected: M8's largest group is about 3 times q0060's at a = 121 to 132. I suspect groups merging in the finder at 8 particles per cell, but that is untested.
+
+**Failed:**
+- Prediction PM-b was refuted: e_pm is not within a factor 3 of the relativistic mesh term.
+- PM-c was refuted by its first clause: e_pm(25) = 0.0013, below the 0.006 needed to cover a = 25.
+- The first K3 run (B-20261205-161002-ff96350) lost a catalogue when a pool worker vanished and the pool hung. I stopped it; the cause is not known.
+- My K3 cost prediction ("8-20 min per catalogue") was wrong: they took 3.7 to 8.3 min.
+- The first try of the K3 judge script (B-20261205-172705-d50ba15) failed on a numpy bool; I fixed it and reran.
+
+**Gates.** G0, G1 and G2 are signed. G3 is not ready for review: F256, the literature item G3-8, the ledger, the note section and a verifier are missing (stage/G3/OPEN.md).
+
+**Delta (in STATUS.md, details in DELTA_RUNS.md):**
+- M8b at 39.6 GiB does not fit a 40 GB A100; it goes to an A40 or an H200.
+- F256 is estimated at 31 to 36 GiB. It runs on an A100 only if its first segment measures below 37 GiB, otherwise on an A40.
+- A 512³ member would need 240 to 310 GiB (estimate) on 8 to 16 cards. The population deck has never run on several ranks, so a two-rank test comes first.
+- F256 was not entered here because of the disk rule.
+
+All nine inbox messages are acknowledged. I posted one message to the orchestrator (20261205T172855Z).
+
+**gates_complete**
+
+**failed**
+- PM-b refuted: e_pm/(GR mesh 64/128 term) = 0.24, 0.20, 0.40, 0.19 at a = 25-66, outside a factor three at a = 25, 32, 66 (B-20261205-171234-35d33fc)
+- PM-c refuted by its first clause: e_pm(25) = 0.0013 < 0.006; a = 25 is not covered by e with e_pm (1.02 e), only with M8's term (0.98)
+- K3 first try B-20261205-161002-ff96350: a pool worker vanished and its task was lost, so nothing was written; stopped and closed as stopped; cause not known (a memory kill is possible, untested)
+- Cost prediction for the K3 second try ('each catalogue 8-20 min') failed on the fast side: 3.7-8.3 min
+- K3 judge first try B-20261205-172705-d50ba15 failed on a numpy bool in the JSON; fixed and rerun as B-20261205-172713-4efb7a1
+
+**next**
+- G3-8 on processors from existing dumps: the sigma^(7/2) law at equal stage, and the 0.014 band against the near-field estimate within 15 per cent at a = 6-20
+- Write the C6 ledger and the C17 note section for G3, then a fresh C18 verifier of the G3 numbers (steps 1-3, M8, the reference with e_pm, K1-K3)
+- F256 on Delta per DELTA_RUNS.md once the port tests allow, measuring the first segment to choose A100 or A40; optional ~10 min processor test of the K3 merging caveat (linking length 0.1, or a spherical-overdensity finder on M8 at a = 121)
+
+**requests_to_orch**
+- Once the G3 ledger exists, schedule a fresh C18 verifier session for the G3 numbers (outbox 20261205T172855Z)
+- Note for the Delta plan (information, no action needed now): M8b needs an A40 or an H200; F256 is an A100 or A40 depending on its measured first segment; a 512^3 member needs 8-16 cards and a two-rank test of the population deck first (DELTA_RUNS.md)
+
+**runs_pending**
+

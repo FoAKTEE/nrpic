@@ -1218,3 +1218,50 @@
   "q0161 D-G3-G12u-e1 (chain, cap 12, priority 5, keep-rst 3, keep-rst-list 12,13,14; core-v0.9 card build; deck g3/amend/decks/g3g12ue1.athinput) - waiting; read for the cause of the gauge difference (g3/amend entry 22)"
  ]
 }
+
+## Batch 77 (2026-12-05), D-bh-dress:lead
+
+**paused**: False
+
+**summary**: D-bh-dress lead, batch 77 (2026-12-05, 08:03 to 09:00 PST). Both chains were closed with `nrpic-run finish` before I read them. q0159 G-8-16N (D-20261203-023747-73b83c7) used 5.13 card-hours and q0161 G-12u-e1 (D-20261203-222421-27e4f97) used 8.43, both by sacct. G3 has now used 30.90 of its 60 card-hours, and nothing is queued.
+
+Established. The reader `g3/amend/tools/g4r_read.py` was committed with the R2 prediction before the read (entry 23). It ran as D-20261205-162620-187076f, and I looked at both figures (g4_read.png, gauge12_read.png). Details are in g3/amend/JOURNAL.md entries 24 and 25.
+- **G3-G4 (particle number) holds as written.** In all 7 windows the scatter of 4N against 16N is below that of N against 4N, with ratios 2.38 to 3.84, inside the [1.2, 4] band. The window means of N, 4N and 16N agree within 3.7e-4 (bound 1e-3). The error from particle number is about 3e-4 at N and 1e-4 at 4N.
+- **Other criteria.** G3-G1 holds at all six members (G-8-16N +0.23 to +0.25 %, G-12u-e1 -0.03 to +0.05 %). G3-G5 holds. Every run item of both chains held.
+- **Gauge leg at M/12: entry 22 reads NEITHER.** Delta_12 is -4.4e-4 to -7.9e-4, opposite in sign to Delta_8 in six of six windows (median r -0.66). Both readings A and B are refuted. The horizon-mass part of the gauge difference is +2.0e-3 at M/8 and -2.9e-4 at M/12. G3-E1 stays failed as written and is quoted as a systematic (decision 0072 item 4).
+- **The finder's angular grid is not the cause at either mesh.** R2 at M/8 (D-20261205-160825-465898a) and at M/12 (D-20261205-162551-a00a5dd, figure D-20261205-165659-f19f26e) both held. R3 is not needed.
+- **Delta memory.** From the job-log footers (D-20261205-161441-3a3bfd8), only G-12u (73.9 GB), G-12u-e1 (72.4 GB) and the T-16u timing run exceed 38 GB. The only remaining mesh member, G-16u (about 142 GB estimated, 25.9 A100 card-hours), fits no single Delta card. The table is in STATUS.md.
+
+Failed predictions and refusals:
+- Entry 22: readings A and B, my own expectation (A), its G3-G1 band and its mass-difference bands.
+- Entry 19: the ratio band [1.4, 3] was exceeded in three windows.
+- The first submission of the reader was refused because a production run needs --preregistered; I resubmitted it.
+- The OPEN.md header was written 5 minutes ahead of the clock; corrected.
+
+Gates: G0, G1 and G2 are signed. G3 is open, and no package is offered. Claim G is complete. Claims D and N and the lead reading are not read yet and need processor work only (stage/G3/OPEN.md).
+
+Card-hours used by this session: none (the 13.56 above ran between sessions).
+
+Records: REVIEW-wave3 section 31, OPEN.md, STATUS, HANDOFF, JOURNAL, RISKS (R35 updated, R37 closed, R38 and R39 added) and DISK.md (+71.1 GB). I acknowledged 20 inbox messages and posted outbox g3-16n-and-gauge-m12-read to the orchestrator. Everything is committed and pushed (d5f4e6eb7). No run is left going.
+
+**gates_complete**
+
+**failed**
+- Entry 22 (G-12u-e1): readings A and B both refuted; my expectation (A, median r in [0.3, 0.6]) failed; the outcome is NEITHER (median r -0.66, opposite sign in 6 of 6 windows)
+- Entry 22: predicted G3-G1 band [+0.03, +0.25] % failed (bins down to -0.025 %); mass-difference bands for 300-400 M failed (measured -2.9e-4 against A +0.7e-3..+0.9e-3 and B +2.0e-3)
+- Entry 19 (G-8-16N): predicted rms-ratio band [1.4, 3] failed in three windows (3.14, 3.21, 3.84); G3-G4 itself holds inside the refutation band [1.2, 4]
+- First submission of the reader was refused (a production run needs --preregistered); resubmitted as D-20261205-162620-187076f
+- stage/G3/OPEN.md header was written 5 minutes ahead of the clock (corrected in the same session)
+
+**next**
+- Write A2's per-particle reader on processors: map test at t = 0, D1* from G2's snapshots committed first, then the six G3 members (G3-L1, Claim D, and the split of the gauge difference into a removal-moment part and a horizon-mass part)
+- Claim N probes: polished re-searches of ES-1L and V-1L restart files at M/8 and M/16 over 100-300 M (about 20 probes), giving k_max(h); prediction first
+- Note: add the 16N result and the M/12 gauge leg with note-style figures, registered run_all and a rebuilt PDF; then the G3 package (collect, verify, report) and its independent verifier
+
+**requests_to_orch**
+- Yes or no: may Claim G (G3-G1, G3-G4, G3-G5, the mesh and gauge systematics) go to an independent verifier now as a partial check, while Claims D and N are finished? (outbox 20261205T163038Z__to-orch__g3-16n-and-gauge-m12-read.md)
+- Consider a helper package in the next batch for A2's per-particle reader; G3 now waits on processor work only
+- Delta: the remaining mesh member G-16u (about 142 GB on the card, estimated) fits no single Delta card. It needs either a processor check that the default metric_drvts setting (about 131 GB, which would fit one H200) leaves the finder unchanged, or core porting removal_record and acc_nsphere to several MPI ranks
+
+**runs_pending**
+
