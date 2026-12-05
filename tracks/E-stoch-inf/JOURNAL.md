@@ -1031,3 +1031,24 @@ corrections, two requests). Inbox 1-12 acknowledged. DISK.md (pair 35.8 GB), RIS
 Failed predictions this session: none. Failed runs: none.
 Card-hours: 0 new (the pair, 1.07, ran before the session). Processor: 7 registered runs, at most 2 cores, < 0.3
 core-hours.
+
+## 2026-12-05 16:03-16:23 UTC, lead of E, batch 77 (alone; decision 0089 item 3; 2 card entries)
+
+Prediction before every test (U1: future/round1 entry 9, committed 16:10:22 before the queue entries; note R28 and
+compile: repro/note entry 47; review reruns: stage/REVIEW-wave3.md X.1), outcomes after.
+- Four wordings of check256/CHECK.md applied (round1 entry 10 supersedes entry 8's sentences; note page 21: the
+  "queued" sentence replaced after seven ledger rows quoting CHECK.md; R28 E-20261205-161212-cd3ea0a 252 rows as
+  predicted; compile E-20261205-161535-926b947, 45 pages, 0 undefined; page read). DRAWS.md does not quote the pair.
+- U1: statistics from the committed summary (E-20261205-160933-194e5ab; signed cosine O256 vs A128 median 0.99999,
+  fourth-order share of A128 at most 0.65); prediction (first order, R_O median in [0.20, 0.30]; third order would be
+  1/64, an even order 1/16 = broken sign symmetry); entries q0179/q0180 (s = +-1/2, v0.12 card build, priority 2),
+  jobs 6252/6253 pending at 16:21.
+- check256 review: reader rerun bit for bit (E-20261205-161620-ef3e059, compare E-20261205-162019-1649c24); reader
+  equals read_dump on the USR256P 256^3 dump (E-20261205-162036-d5da15b). CHECK.md's cosine range not confirmed for six
+  body class-shells (0.56-0.93).
+- Failed runs: E-20261205-161959-a333c93 and E-20261205-162008-930ba55 (my comparison script: a keyword, an import
+  path). Failed predictions: none.
+- Records: four clock times first written from estimates corrected to commit times. RISKS R59 update, R69 (U1) new.
+  DISK.md (+35.8 GB expected for the half pair; q0169/q0170 restart files class B). Inbox 1-4 acknowledged; one info
+  to orch.
+Card-hours: 0 used; 2 entries (about 1.07 expected). Processor: 7 registered runs, at most 4 cores, under 0.2 core-hours.

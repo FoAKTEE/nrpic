@@ -16,7 +16,9 @@ last-result: Lead batch 77 (16:03- UTC, alone):
              - U1 statistics from the check256 summary (E-20261205-160933-194e5ab): signed cosine O256 vs A128 median
                0.99999 over 80 U1 class-shells; fourth-order share of A128 at most 0.65, median 0.17.
              - check256 read rerun (E-20261205-161620-ef3e059) equals the helper's run row for row (0 difference,
-               E-20261205-162019-1649c24); figures byte-identical. Selftest on one member: see REVIEW-wave3 X.1.
+               E-20261205-162019-1649c24); figures byte-identical. Its reader equals read_dump on the USR256P 256^3
+               dump to 0.0 (E-20261205-162036-d5da15b). CHECK.md's cosine range +0.96..+1.00 fails for six body
+               class-shells at |n|^2 >= 432 (0.56-0.93); nothing in (a)-(d) or the note rests on it.
              - Two registered comparisons failed on script errors and stay on record (E-20261205-161959-a333c93,
                E-20261205-162008-930ba55).
 cards:       q0179 E-f1-half256p (job 6252) and q0180 E-f1-half256m (job 6253): submitted, pending (Priority) at
