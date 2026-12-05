@@ -54,26 +54,35 @@ def main():
     ap.add_argument("--p0c", required=True)
     ap.add_argument("--p0l", required=True)
     ap.add_argument("--out", required=True)
+    # batch 77: the --p0s slot may hold another member read against P0C and P0L (P0K, q0175); its name and legend label
+    ap.add_argument("--s-name", default="P0S")
+    ap.add_argument("--s-label", default="P0S (pcs shape)")
     a = ap.parse_args()
+    SN = a.s_name
     os.makedirs(a.out, exist_ok=True)
     S, C, L = rows(a.p0s), rows(a.p0c), rows(a.p0l)
     res = {"members": {}, "relative_difference": {}, "lead": {}}
-    for name, (t, j, tau) in (("P0S", S), ("P0C", C), ("P0L", L)):
+    for name, (t, j, tau) in ((SN, S), ("P0C", C), ("P0L", L)):
         res["members"][name] = dict(t=t.tolist(), minJ=j.tolist(), tau_probe=tau.tolist(), t_last=float(t[-1]))
     # equal code time: P0S against P0C (same snapshot times within 1e-3), P0C against P0L at P0L's snapshots
     n = min(len(S[0]), len(C[0]))
     assert np.allclose(S[0][:n], C[0][:n], atol=5e-3)
-    res["relative_difference"]["P0S_vs_P0C"] = dict(t=S[0][:n].tolist(), rel=((S[1][:n] - C[1][:n]) / C[1][:n]).tolist())
+    res["relative_difference"][SN + "_vs_P0C"] = dict(t=S[0][:n].tolist(), rel=((S[1][:n] - C[1][:n]) / C[1][:n]).tolist())
     idx = [int(np.argmin(np.abs(C[0] - tl))) for tl in L[0] if tl <= C[0][-1] + 1e-6]
     res["relative_difference"]["P0C_vs_P0L"] = dict(
         t=[float(L[0][i]) for i in range(len(idx))],
         rel=[float((C[1][k] - L[1][i]) / L[1][i]) for i, k in enumerate(idx)])
+    # batch 77: the S member against P0L at P0L's snapshots as well (PK1's refutation clause)
+    idx_s = [int(np.argmin(np.abs(S[0] - tl))) for tl in L[0] if tl <= S[0][-1] + 1e-6]
+    res["relative_difference"][SN + "_vs_P0L"] = dict(
+        t=[float(L[0][i]) for i in range(len(idx_s))],
+        rel=[float((S[1][k] - L[1][i]) / L[1][i]) for i, k in enumerate(idx_s)])
     lsc = lead(S[0], S[1], C[0], C[1])
     lcl = lead(C[0], C[1], L[0], L[1])
     lsl = lead(S[0], S[1], L[0], L[1])
-    res["lead"]["P0S_over_P0C"] = dict(t=S[0].tolist(), lead=[None if np.isnan(x) else float(x) for x in lsc])
+    res["lead"][SN + "_over_P0C"] = dict(t=S[0].tolist(), lead=[None if np.isnan(x) else float(x) for x in lsc])
     res["lead"]["P0C_over_P0L"] = dict(t=C[0].tolist(), lead=[None if np.isnan(x) else float(x) for x in lcl])
-    res["lead"]["P0S_over_P0L"] = dict(t=S[0].tolist(), lead=[None if np.isnan(x) else float(x) for x in lsl])
+    res["lead"][SN + "_over_P0L"] = dict(t=S[0].tolist(), lead=[None if np.isnan(x) else float(x) for x in lsl])
     for k, v in res["relative_difference"].items():
         print(k, " ".join(f"{t:.1f}:{r*100:+.2f}%" for t, r in zip(v["t"], v["rel"]) if abs(t - round(t / 10) * 10) < 0.1))
     for k, v in res["lead"].items():
@@ -90,9 +99,10 @@ def main():
         pass
     fig, ax = plt.subplots(1, 2, figsize=(9.0, 3.6))
     for name, (t, j, _), m, c in (("P0L (cic uniform, v0.6)", L, "s", "0.4"), ("P0C (pcs uniform)", C, "o", "C0"),
-                                  ("P0S (pcs shape)", S, "^", "C3")):
+                                  (a.s_label, S, "^", "C3")):
         ax[0].semilogy(t, j, marker=m, ms=3.5, lw=1.2, color=c, label=name)
-    ax[0].axvline(32.27, color="C3", lw=0.8, ls=":")
+    if SN == "P0S":
+        ax[0].axvline(32.27, color="C3", lw=0.8, ls=":")
     ax[0].axvline(53.30, color="C0", lw=0.8, ls=":")
     ax[0].axvspan(80, 90, color="0.85", lw=0, label="P0L first J<=0 in (80, 90]")
     if C[0][-1] > 60:   # batch 74: P0C joined with its continuation q0172
@@ -102,9 +112,12 @@ def main():
     ax[0].set_ylabel("min J over the 64^3 lattice")
     ax[0].set_xlim(0, 95)
     ax[0].legend(fontsize=7, loc="lower left")
+    # batch 77: the title said "P0S cut at t = 32.27" also for the joined P0S (defect recorded in batch 75)
+    s_join = (SN == "P0S" and S[0][-1] > 40)
     ax[0].set_title("q0165 cut at t = 32.27 (P0S), 53.30 (P0C)" if C[0][-1] <= 60 else
-                    "P0S cut at t = 32.27; P0C joined at 53.30 (q0172)", fontsize=9)
-    for k, c, m in (("P0S_over_P0C", "C3", "^"), ("P0C_over_P0L", "C0", "o"), ("P0S_over_P0L", "C1", "v")):
+                    ("P0S joined at 32.27 (q0174); P0C joined at 53.30 (q0172)" if s_join else
+                     f"{SN} one part; P0C joined at 53.30 (q0172)"), fontsize=9)
+    for k, c, m in ((SN + "_over_P0C", "C3", "^"), ("P0C_over_P0L", "C0", "o"), (SN + "_over_P0L", "C1", "v")):
         v = res["lead"][k]
         tt = np.array(v["t"])
         ll = np.array([np.nan if x is None else x for x in v["lead"]])
