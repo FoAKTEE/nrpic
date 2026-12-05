@@ -1,0 +1,94 @@
+# Unit test (a) of source item C2 (tracks/core/JOURNAL-delta-c2.md): a prescribed, frozen
+# lapse with one Gaussian dip in a periodic box, refined by <z4c_amr> method = lapse_ratio.
+# Flat initial slice from decks' file unit_dip.bin (make_id.py --kind flat), every lapse
+# coefficient zero (the lapse keeps its initial values), zero shift.  Box [0, 6)^3, root
+# 48^3, MeshBlocks 8^3 (216 root blocks of side 1), up to three refined levels.
+# The prediction is predict.py with the same numbers (run_unit.sh passes both).
+# Variants on the command line: z4c_amr/max_level=2 (the ladder cut), mesh_refinement/
+# num_levels=3 (the mesh's own limit).  Case a3 (over-refined start): this file with the
+# block <refined_region1> of unit_dip_static.athinput appended (run_unit.sh does it).
+
+<comment>
+problem   = frozen lapse dip, unit test of the lapse-ratio ladder
+
+<job>
+basename  = unit
+
+<mesh>
+nghost    = 4
+nx1       = 48
+x1min     = 0.0
+x1max     = 6.0
+ix1_bc    = periodic
+ox1_bc    = periodic
+nx2       = 48
+x2min     = 0.0
+x2max     = 6.0
+ix2_bc    = periodic
+ox2_bc    = periodic
+nx3       = 48
+x3min     = 0.0
+x3max     = 6.0
+ix3_bc    = periodic
+ox3_bc    = periodic
+
+<meshblock>
+nx1       = 8
+nx2       = 8
+nx3       = 8
+
+<mesh_refinement>
+refinement          = adaptive
+num_levels          = 4
+max_nmb_per_rank    = 1400
+ncycle_check        = 1
+refinement_interval = 2
+
+<amr_criterion0>
+method = user
+
+<z4c_amr>
+method        = lapse_ratio
+lapse_ratio_1 = 0.9
+lapse_ratio_2 = 0.75
+lapse_ratio_3 = 0.6
+hysteresis    = 0.1
+max_level     = 3
+verbose       = 2
+
+<z4c_guard>
+stop_nonfinite = true
+
+<time>
+evolution  = dynamic
+integrator = rk4
+cfl_number = 0.25
+nlim       = 12
+tlim       = 100.0
+ndiag      = 1
+
+<z4c>
+lapse_oplog     = 0.0
+lapse_harmonicf = 1.0
+lapse_harmonic  = 0.0      # all lapse coefficients zero: d_t alpha = 0
+lapse_volume    = 0.0
+lapse_kdriver   = 0.0
+lapse_advect    = 0.0
+shift_Gamma     = 0.0
+shift_alpha2Gamma = 0.0
+shift_eta       = 0.0
+shift_advect    = 0.0
+diss            = 0.5
+chi_div_floor   = 1.0e-8
+damp_kappa1     = 0.02
+damp_kappa2     = 0.0
+
+<problem>
+pgen_name  = nrpic_cosmo
+id         = file
+id_file    = unit_dip.bin
+hubble     = 1.0
+
+<output1>
+file_type = hst
+dt        = 0.001

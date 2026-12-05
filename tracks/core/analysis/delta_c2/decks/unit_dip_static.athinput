@@ -1,0 +1,14 @@
+# Case a3 of the unit test of source item C2: unit_dip.athinput with an over-refined start,
+# a static level 1 over root blocks 0..2 x 1..4 x 1..4 (48 root blocks), which the ladder
+# must take back where min(alpha) > (1 + hysteresis) lapse_ratio_1 <alpha> and keep elsewhere.
+# The body is that of unit_dip.athinput; run_unit.sh builds this file by appending the
+# block below to it, so the two cannot drift apart.
+
+<refined_region1>
+level = 1
+x1min = 0.1
+x1max = 2.9
+x2min = 1.1
+x2max = 4.9
+x3min = 1.1
+x3max = 4.9

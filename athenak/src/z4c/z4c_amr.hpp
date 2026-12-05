@@ -21,7 +21,7 @@ class Z4c;
 //! \class Z4c_AMR
 //  \brief managing AMR for Z4c simulations
 class Z4c_AMR {
-  enum RefinementMethod { Trivial, Tracker, Chi, dChi, Lohner };
+  enum RefinementMethod { Trivial, Tracker, Chi, dChi, Lohner, LapseRatio };
 
  public:
   explicit Z4c_AMR(ParameterInput *pin);
@@ -32,6 +32,7 @@ class Z4c_AMR {
   void RefineChiMin(MeshBlockPack *pmbp);       // Refine based on min{chi}
   void RefineDchiMax(MeshBlockPack *pmbp);      // Refine based on max{dchi}
   void RefineLohner(MeshBlockPack *pmbp);       // Refine based on the Lohner indicator
+  void RefineLapseRatio(MeshBlockPack *pmbp);   // Refine based on min{alpha}/<alpha>
   void RefineRadii(MeshBlockPack *pmbp);        // Refine based on the radii
 
   RefinementMethod method;
@@ -45,6 +46,13 @@ class Z4c_AMR {
   // Lohner indicator of q = alpha psi^7: refine above lohner_refine, derefine below
   // lohner_derefine; lohner_eps weights the amplitude term of the denominator
   Real lohner_refine, lohner_derefine, lohner_eps;
+  // method = lapse_ratio: a MeshBlock of level l-1 (0: root) is refined where min(alpha)
+  // falls below lapse_ratio[l-1] times the coordinate-volume mean of alpha over the mesh,
+  // and a MeshBlock of level l may be derefined where min(alpha) exceeds
+  // (1 + lapse_hyst) lapse_ratio[l-1] times that mean.  The ladder is cut at max_level.
+  std::vector<Real> lapse_ratio;
+  Real lapse_hyst;
+  int lapse_verbose;
 };
 
 } // namespace z4c
